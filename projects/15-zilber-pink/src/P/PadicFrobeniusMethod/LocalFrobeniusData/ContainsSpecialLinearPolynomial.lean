@@ -28,7 +28,7 @@ structure EtaleCoordinatesMeetSubringXData (δ : FlipCondition D.n ℚ) (𝒜 : 
     Over c a η g 1 ∧ Over c b η' g' 1 ∧ RingHom.comp x'' η = x ∧ RingHom.comp x'' η' = x' ∧ ∃ E'', c.subringInProof_3 x'' y E''
   stabInProof_20 : ∃ k : ℕ, ∀ M j 𝓗, Stab v C j 𝓗 → ∀ a ∈ 𝒜 M, ∀ i f, OverSpecOpensData a i f → ∃ (B : Type) (_ : CommRing B) (ι : a.R →+* B),
     ∃ subringInProof_3 e g, EvalDistinctExpSymCondition a ι subringInProof_3 g k e i 𝓗 ∧ ∀ b ∈ 𝒜 3, ∀ i' f', OverSpecOpensData b i' f' → ForAllDataStdCondition a b ι subringInProof_3 g i' f'
-def ContainsSpecialLinearPolynomial (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, ContainsSpecialLinearImpl D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
+def ContainsSpecialLinearPolynomial (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, IsAdaptedMaximalAbelian D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
   (r N₀ : ℕ) (f : Polynomial ℤ), s.L = H.L ∧ ChevalleyGroups.Std H ∧ (∀ i, ((s.w i : ℕ) : ℤ) = 1 - H.wt i ⬝ᵥ μ) ∧ r.Prime ∧ ¬ r ∣ 3 * m ∧
   0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ f.Monic ∧ ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ N₀ → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧
     ((f.map (Int.castRingHom (ZMod p))).Splits → ∃ δ, SubMembershipCoprimeRedUData v (S.C D) r (3 * m) c 𝔱 δ ∧

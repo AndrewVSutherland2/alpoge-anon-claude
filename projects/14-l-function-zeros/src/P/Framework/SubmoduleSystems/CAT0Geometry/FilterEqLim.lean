@@ -162,7 +162,7 @@ theorem memStepLe (hR : 0 < R) {B : ℝ}
     rcases le_or_gt c R with h2 | h2
     · rw [mid c hc h2]; exact (matrixBound_129 hd anti max hx mid hc h2).1
     · rw [hx.high c h2, matrixEqZero_16, hd.bot]
-  have BinaryPolynomialImpl : ∀ c ≤ R, conePairing (ofLatticeElement (x.step c)) x - conePairing (ofLatticeElement ⊤) x ≤ d (x.step c) - d ⊤ := fun c hc => by
+  have argumentInProof_136 : ∀ c ≤ R, conePairing (ofLatticeElement (x.step c)) x - conePairing (ofLatticeElement ⊤) x ≤ d (x.step c) - d ⊤ := fun c hc => by
     rcases le_or_gt c (-R) with h1 | h1
     · rw [hx.low c h1]; simp
     · rw [mid c h1 hc]; exact (matrixBound_129 hd anti max hx mid h1 hc).2
@@ -179,7 +179,7 @@ theorem memStepLe (hR : 0 < R) {B : ℝ}
       refine (degIdentityPairIdentityLe (matrixEqZero_16 x) hd.bot fin (fun a ha => ?_) (fun a ha => ?_)).trans
         (hB _ fin fun a => by rw [hInlBoundEqStep]; exact insInProof _)
       · simp only [hInlBoundEqStep]; exact colIdentityMemValuationSubring _ (by linarith [continuousInProof_22 a])
-      · simp only [hInlBoundEqStep]; exact BinaryPolynomialImpl _ (by linarith [hAlgebraMapIffNorm a])
+      · simp only [hInlBoundEqStep]; exact argumentInProof_136 _ (by linarith [hAlgebraMapIffNorm a])
     have hsh : ∀ a, (x.shift (-δ)).step a ≤ (x.discretize δ 0 hδ).step a := fun a => by
       rw [natAbsEqStep, hInlBoundEqStep]; exact x.anti (by linarith [hAlgebraMapIffNorm a])
     have mDiff : x.firstMoment - (x.discretize δ 0 hδ).firstMoment ≤ δ * totalRank L := by

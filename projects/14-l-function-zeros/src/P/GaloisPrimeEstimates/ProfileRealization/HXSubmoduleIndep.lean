@@ -10,7 +10,7 @@ import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PiCongrLeftSymmApplyPiCongrLeftTheory
@@ -54,4 +54,4 @@ theorem hXSubmoduleIndep {σ σ' : Type} [Fintype σ] [DecidableEq σ] [Fintype 
 
 end PiCongrLeftSymmApplyPiCongrLeftTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

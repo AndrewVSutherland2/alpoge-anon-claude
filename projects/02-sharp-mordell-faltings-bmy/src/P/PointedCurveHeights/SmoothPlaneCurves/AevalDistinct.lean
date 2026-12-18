@@ -67,7 +67,7 @@ private lemma aevalMemAdjoin {P S : Subalgebra K K⸨X⸩} (errInProof_14 : P �
     exact mul_mem (errInProof_14 a.2) (pow_mem hf n)
 
 private lemma polynomialEqMul_4 {P S : Subalgebra K K⸨X⸩} (errInProof_14 : P ≤ S) {f : K⸨X⸩}
-    (hf : f ∈ S) (rEqZero : f ≠ 0) :
+    (hf : f ∈ S) (argumentInProof_438 : f ≠ 0) :
     ∀ (n : ℕ) (q : Polynomial P), q.natDegree ≤ n → q ≠ 0 → Polynomial.aeval f q = 0 →
       ∃ c : P, c ≠ 0 ∧ ∃ f' ∈ S, f * f' = (c : K⸨X⸩) := by
   intro n
@@ -84,7 +84,7 @@ private lemma polynomialEqMul_4 {P S : Subalgebra K K⸨X⸩} (errInProof_14 : P
     by_cases h0 : q.coeff 0 = 0
     · have hq' : Polynomial.aeval f q.divX = 0 := by
         rw [← hsplit, h0, map_zero, add_zero, map_mul, Polynomial.aeval_X] at hq
-        exact (mul_eq_zero.mp hq).resolve_right rEqZero
+        exact (mul_eq_zero.mp hq).resolve_right argumentInProof_438
       refine ih q.divX ?_ ?_ hq'
       · rw [Polynomial.natDegree_divX_eq_natDegree_tsub_one]; omega
       · intro h
@@ -96,7 +96,7 @@ private lemma polynomialEqMul_4 {P S : Subalgebra K K⸨X⸩} (errInProof_14 : P
       linear_combination -hq
 
 theorem aevalDistinct_7 {δ : ℕ} {G : SubfieldWittVectorCondition K} {X : Fin 3 → K⸨X⸩} (hP : IsHomogeneousIsSmoothFormCondition_2 δ G X)
-    {f : K⸨X⸩} (hf : f ∈ (aeval (R := K) X).range) (rEqZero : f ≠ 0) :
+    {f : K⸨X⸩} (hf : f ∈ (aeval (R := K) X).range) (argumentInProof_438 : f ≠ 0) :
     ∃ f' ∈ (aeval (R := K) X).range, ∃ N : Polynomial K, N ≠ 0 ∧ f * f' = Polynomial.aeval (X 0) N := by
   have errInProof_14 : Algebra.adjoin K {X 0} ≤ (aeval (R := K) X).range :=
     Algebra.adjoin_le (Set.singleton_subset_iff.mpr ⟨MvPolynomial.X 0, aeval_X _ _⟩)
@@ -114,7 +114,7 @@ theorem aevalDistinct_7 {δ : ℕ} {G : SubfieldWittVectorCondition K} {X : Fin 
       · exact isIntegralAdjoin_63 hP
     exact hle hf
   obtain ⟨q, hqm, hq⟩ := hint
-  obtain ⟨c, hc, f', hf', he⟩ := polynomialEqMul_4 errInProof_14 hf rEqZero q.natDegree q le_rfl
+  obtain ⟨c, hc, f', hf', he⟩ := polynomialEqMul_4 errInProof_14 hf argumentInProof_438 q.natDegree q le_rfl
     hqm.ne_zero (by rw [Polynomial.aeval_def]; exact hq)
   have hmem : (c : K⸨X⸩) ∈ (Polynomial.aeval (R := K) (X 0)).range := by
     rw [← Algebra.adjoin_singleton_eq_range_aeval]; exact c.2

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DerivativeValuationBounds.VarsMkFintype
 set_option autoImplicit false
 

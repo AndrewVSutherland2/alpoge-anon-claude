@@ -53,13 +53,13 @@ theorem sumEqRange {g r e n g₂ Gg TwoFamGenSymData A B d : ℕ} (hr : r + 1 �
   rw [e1]
   linarith
 
-theorem submoduleCompletionHdata_2 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hT : BallEtaleSizedIteratesData G) (ihxInProof_2 : FamGenCondition_3 G)
+theorem submoduleCompletionHdata_2 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hT : BallEtaleSizedIteratesData G) (ihxInProof_2 : FamGenCondition_3 G)
     (errInProof_14 : NumberFieldMvPolynomialCondition_106 G) (hqhomInProof_2 : CharZeroMvPolynomialCondition_20 G) (hqhomInProof_4 : CharZeroMvPolynomialCondition_48 G)
     (hqhomInProof_3 : NumberFieldMvPolynomialCondition_39 G (atSum G)) : NumberFieldMvPolynomialCondition_55 G' (atSum G') := by
   intro g k _ _ θ r ι _ ρ hρ ω submoduleCompletion hspImpl hclImpl hdata K _ _ o ξ hg hEqImpl ι' _ σ e hσ hcard sizedInProof_31 hcod hno
   classical
   haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
-  have filterInProof_55 : ValuationCondition G := hJImpl.1
+  have filterInProof_55 : IsGrowthFunction G := hJImpl.1
   have hlt : ∀ b, b < G b := (iterateSuccPos G filterInProof_55).1
   obtain ⟨hb1, hb2, coeffInProof_53, -, hBernoulliEqBernoulli'EqZeroOfOdd, hVAddEqB, hPowEqPowLeOfLeOne_2, hPowIdentity_15, hPowEqBy_20, hCoeffEqCoeffIdentity, -, -⟩ := normLeEval hJImpl g 0
   have hrgImpl : r + 1 ≤ g := hdata.2.2.2.1

@@ -28,7 +28,7 @@ theorem den (O : ValuationSubring K) {ι : Type} [Fintype ι] (f : ι → AddSub
   refine ⟨∏ i, u i, Finset.prod_ne_zero_iff.2 fun i _ => u0 i, fun i => ?_⟩
   obtain ⟨t, q⟩ := Finset.dvd_prod_of_mem u (Finset.mem_univ i)
   exact ⟨C t * g i, by rw [map_mul, map_C, e, q, MulMemClass.coe_mul, C_mul, O.subtype_apply, mul_left_comm, mul_assoc]⟩
-theorem equivEqZero {A : Type} [CommRing A] {J : Ideal (AddSubmonoidSubmoduleCarrier N A)} {π : A} (fl : Flat J) (hAlgebraMapNeZero_2 : π ≠ 0) (p0 : (inrBound (J ⊔ Ideal.span {C π})).IsPrime) {u : AddSubmonoidSubmoduleCarrier N A} (hu : u ∉ inrBound (J ⊔ Ideal.span {C π}))
+theorem equivEqZero {A : Type} [CommRing A] {J : Ideal (AddSubmonoidSubmoduleCarrier N A)} {π : A} (fl : Flat J) (argumentInProof_406 : π ≠ 0) (p0 : (inrBound (J ⊔ Ideal.span {C π})).IsPrime) {u : AddSubmonoidSubmoduleCarrier N A} (hu : u ∉ inrBound (J ⊔ Ideal.span {C π}))
     (l : Fin N) (m : ℕ) : ∀ t v, C π ^ m * t - u * v ∈ J → ∃ (e : ℕ) (v' : AddSubmonoidSubmoduleCarrier N A), X l ^ e * t - u * v' ∈ J := by
   induction m with
   | zero => exact fun t v h => ⟨0, v, by rwa [pow_zero] at h ⊢⟩
@@ -37,7 +37,7 @@ theorem equivEqZero {A : Type} [CommRing A] {J : Ideal (AddSubmonoidSubmoduleCar
     obtain ⟨e, s⟩ := (p0.mem_or_mem (x := u) (y := v) fun _ => ⟨0, Submodule.mem_sup.2 ⟨_, J.neg_mem h, _, Ideal.mem_span_singleton'.2 ⟨C π ^ m * t, rfl⟩, by ring⟩⟩).resolve_left hu l
     obtain ⟨j, jJ, _, hw, s⟩ := Submodule.mem_sup.1 s
     obtain ⟨w, rfl⟩ := Ideal.mem_span_singleton'.1 hw
-    obtain ⟨e', v', q⟩ := ih (X l ^ e * t) w (fl π _ hAlgebraMapNeZero_2 (by
+    obtain ⟨e', v', q⟩ := ih (X l ^ e * t) w (fl π _ argumentInProof_406 (by
       convert J.add_mem (J.mul_mem_left (X l ^ e) h) (J.mul_mem_left u jJ) using 1
       linear_combination (-u) * s))
     exact ⟨e' + e, v', by rwa [pow_add, mul_assoc]⟩

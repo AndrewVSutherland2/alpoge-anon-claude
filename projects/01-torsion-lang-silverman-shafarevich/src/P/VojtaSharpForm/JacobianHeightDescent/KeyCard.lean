@@ -42,12 +42,12 @@ theorem logLeJ_2 {P X Y : ℕ} {J : ℝ} (hP : 0 < P) (hX : 2 ≤ X)
       have h2 := Nat.ceil_lt_add_one (Real.exp_pos t).le
       have h3 : 1 ≤ Real.exp t := Real.one_le_exp ht0Impl
       linarith
-    have differentiableOnEqExp : Real.log Y ≤ Real.log 2 + t := by
+    have argumentInProof_397 : Real.log Y ≤ Real.log 2 + t := by
       calc Real.log Y ≤ Real.log (2 * Real.exp t) := Real.log_le_log hElimEqBy hE
         _ = Real.log 2 + t := by rw [Real.log_mul (by norm_num) (Real.exp_pos t).ne', Real.log_exp]
     have hEvalGtElim : (P : ℝ) * t = J / 2 := by
       rw [ht]; push_cast; field_simp
-    nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hP'.le, mul_le_mul_of_nonneg_left hX2 hP'.le]
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hP'.le, mul_le_mul_of_nonneg_left hX2 hP'.le]
 
 theorem systemUniv {σ τ : Type} [Fintype τ] (X L : ℕ) (p : σ → ℚ) (ω : τ → ℚ) :
     System X L p ω Finset.univ :=

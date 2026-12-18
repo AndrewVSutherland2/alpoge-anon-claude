@@ -11,7 +11,7 @@ open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.E
 
 variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {G : ℕ → ℕ}
 
-lemma addLePow_216 (hG : ValuationCondition G) (g : ℕ) :
+lemma addLePow_216 (hG : IsGrowthFunction G) (g : ℕ) :
     (1 + g + 2 * g * g) * (2 * g) ≤ G^[6] g := by
   have h1 : (1 + g + 2 * g * g) * (2 * g) ≤ (g + 2) ^ (g + 2) := by
     rcases Nat.lt_or_ge g 2 with hg | hg
@@ -36,7 +36,7 @@ lemma degreeLeDerivative {P : F[X][X]} {g : ℕ} (hP : DegreeLe P g) :
   rw [this, add_zero]
   exact hP.2 _
 
-lemma pointsLePow_3 (hV : DerivationValuationCondition) (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : ℕ}
+lemma pointsLePow_3 (hV : DerivationValuationCondition) (hG : IsGrowthFunction G) {P : F[X][X]} {t y : K} {g : ℕ}
     (hM : IsModel P t y) (hP : DegreeLe P g) {D : Derivation F K K} (hD : D t = 1) :
     {O : pointsImpl F K | ¬ (t ∈ O.1 ∧ y ∈ O.1 ∧ ∀ f ∈ O.1, D f ∈ O.1)}.encard ≤ G^[6] g := by
   classical
@@ -103,7 +103,7 @@ lemma valueIdentity_56 (hV : DerivationValuationCondition) {O : pointsImpl F K} 
   rw [hφ, hφ, hφ] at h
   simpa using h
 
-lemma powBoundInProof_1766 (hG : ValuationCondition G) (g : ℕ) : 8 * (g + 1) ^ 3 ≤ G^[6] g := by
+lemma powBoundInProof_1766 (hG : IsGrowthFunction G) (g : ℕ) : 8 * (g + 1) ^ 3 ≤ G^[6] g := by
   have hmono : G^[2] g ≤ G^[6] g := (iterateSuccPos G hG).2.2.2.1 2 6 g g (by norm_num) le_rfl
   have h2 : G^[2] g = G (G g) := rfl
   have liftInProof_38 := hG.2 (G g)
@@ -115,7 +115,7 @@ lemma powBoundInProof_1766 (hG : ValuationCondition G) (g : ℕ) : 8 * (g + 1) ^
   have e3Impl : 8 * (g + 1) ^ 3 ≤ (g + 4) ^ 4 := by nlinarith [sq_nonneg (g + 1), sq_nonneg (g + 4)]
   omega
 
-lemma pointsLePow (hV : DerivationValuationCondition) (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : ℕ}
+lemma pointsLePow (hV : DerivationValuationCondition) (hG : IsGrowthFunction G) {P : F[X][X]} {t y : K} {g : ℕ}
     {H : ℝ} (hM : IsModel P t y) (hP : DegreeLe P g) (coeffInProof_61 : height P ≤ H) {a : K}
     (ha : InlCondition F t y g H a) (ha0 : a ≠ 0) :
     {O : pointsImpl F K | valueImpl O a = 0 ∨
@@ -184,7 +184,7 @@ lemma pointsLePow (hV : DerivationValuationCondition) (hG : ValuationCondition G
       have e2 := evalEvalLeLog hBs (valueImpl O t) (valueImpl O y)
       rw [evalEval_C] at e2
       have e3Impl := evalEvalLeLog hA (valueImpl O t) (valueImpl O y)
-      have differentiableOnEqExp : Real.log (g + 1) ≤ g := by
+      have argumentInProof_397 : Real.log (g + 1) ≤ g := by
         have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < g + 1 by positivity)
         linarith
       set c : ℝ := ((G^[6] g : ℕ) : ℝ) with hc

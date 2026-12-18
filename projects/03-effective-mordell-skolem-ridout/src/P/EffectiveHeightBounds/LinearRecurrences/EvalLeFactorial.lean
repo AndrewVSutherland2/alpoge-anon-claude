@@ -51,12 +51,12 @@ theorem evalLeFactorial {K : Type} [Field K] [NumberField K] {s m : ℕ}
     (D₀ h : ℕ) (c : Fin m → K[X]) (e : Fin m → Fin s → ℤ) (he : ∀ i j, |e i j| ≤ D₀) (j : K)
     (hc : ∀ i, formHeightInProof ((c i).eval j) ≤ h) :
     formHeightInProof ((matrixLeadingCoeff D₀ c e).eval j) ≤
-      factorialInProof_32 ((2 * arithmeticRoth_8 s D₀) ^ s) (arithmeticRoth_14 s D₀) (arithmeticRoth_17 s m D₀ h) := by
+      factorialInProof_32 ((2 * penaltyExponent s D₀) ^ s) (matrixEntryDegBound s D₀) (matrixCoeffHeightBound s m D₀ h) := by
   rw [evalEqMatrix_6]
-  have hH := (cardFactorial_12 K (Fin s → Fin (2 * arithmeticRoth_8 s D₀)) (arithmeticRoth_14 s D₀)
-    (arithmeticRoth_17 s m D₀ h) (matrixInProof_309 D₀ (fun i => (c i).eval j) e)
+  have hH := (cardFactorial_12 K (Fin s → Fin (2 * penaltyExponent s D₀)) (matrixEntryDegBound s D₀)
+    (matrixCoeffHeightBound s m D₀ h) (matrixInProof_309 D₀ (fun i => (c i).eval j) e)
     (matrixBound_143 D₀ _ e) (matrixBound_144 D₀ h _ e he hc)).1
-  have hcard : Fintype.card (Fin s → Fin (2 * arithmeticRoth_8 s D₀)) = (2 * arithmeticRoth_8 s D₀) ^ s := by simp
+  have hcard : Fintype.card (Fin s → Fin (2 * penaltyExponent s D₀)) = (2 * penaltyExponent s D₀) ^ s := by simp
   rw [hcard] at hH
   exact hH _ _
 

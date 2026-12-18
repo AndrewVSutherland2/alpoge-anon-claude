@@ -92,15 +92,15 @@ theorem natDegreePos_9 (h : Polynomial ℚ) (hh : h ≠ 0) :
     ∃ K : ℝ, 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       (n : ℝ) ^ h.natDegree ≤ K * |((h.eval (n : ℚ) : ℚ) : ℝ)| := by
   set H := h.map (algebraMap ℚ ℝ) with hH
-  have hAlgebraMapNeZero : (h.leadingCoeff : ℝ) ≠ 0 := by
+  have argumentInProof_405 : (h.leadingCoeff : ℝ) ≠ 0 := by
     exact_mod_cast Polynomial.leadingCoeff_ne_zero.mpr hh
   obtain ⟨c, hc, hw⟩ := (Polynomial.isEquivalent_atTop_lead (P := H)).symm.isBigO.exists_pos
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (tendsto_natCast_atTop_atTop.eventually hw.bound)
-  refine ⟨c / |(h.leadingCoeff : ℝ)|, div_pos hc (abs_pos.mpr hAlgebraMapNeZero), N, fun n hn => ?_⟩
+  refine ⟨c / |(h.leadingCoeff : ℝ)|, div_pos hc (abs_pos.mpr argumentInProof_405), N, fun n hn => ?_⟩
   have hbound := hN n hn
   simp only [Real.norm_eq_abs, abs_mul, abs_pow, Nat.abs_cast, hH,
     Polynomial.eval_natCast_map] at hbound
-  rw [div_mul_eq_mul_div, le_div_iff₀ (abs_pos.mpr hAlgebraMapNeZero), mul_comm]
+  rw [div_mul_eq_mul_div, le_div_iff₀ (abs_pos.mpr argumentInProof_405), mul_comm]
   simpa using hbound
 
 theorem evalNeMax (f g : Polynomial ℚ) (hfg : IsCoprime f g) :

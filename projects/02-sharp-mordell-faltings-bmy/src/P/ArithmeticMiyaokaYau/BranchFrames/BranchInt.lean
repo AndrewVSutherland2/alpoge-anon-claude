@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 
-open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition DataImpl DynamicalSetting Filter IntermediateField NumberField
+open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition BranchFrames DynamicalSetting Filter IntermediateField NumberField
 open scoped Classical
 
 variable {g s M N : ℕ}
@@ -83,14 +83,14 @@ theorem finLeDisjointUnion {E : Type} [Field E] [NumberField E] [Algebra E Algeb
   exact (Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left fun _ _ _ => h0 _).trans
     (le_add_of_nonneg_left (Finset.sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (h0 _)))
 
-def PostCarrier (g N : ℕ) {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] (X : Frame AlgebraicClosureCarrier K) (b : Fin s → AlgebraicClosureCarrier) (A : ℝ) : Prop :=
+def SlopeInequalitiesUpTo (g N : ℕ) {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] (X : Frame AlgebraicClosureCarrier K) (b : Fin s → AlgebraicClosureCarrier) (A : ℝ) : Prop :=
   ∃ (V₁ V₂ V₃ : ℝ) (Z : Finset AlgebraicClosureCarrier), TendstoFinsetSumCondition X b N 1 V₁ ∧ TendstoFinsetSumCondition X b N 2 V₂ ∧ 4 * (g - 1) * V₁ ≤ g * (V₂ - V₁) + A ∧
     (g - 1) * V₃ ≤ (2 * g + 1) * (V₂ - V₁) + A ∧ PluricanonicalDegree.NumberFieldCondition_2 fun E _ _ _ => ∀ (T : Ext E)
       (S : Finset (FinitePlace E)) (y : FinitePlace E → ℝ), (∀ a ∈ Z, subalgebraInProof E a) →
         (∀ v ∈ S, ValFrameCondition g (T.fin v) X b N (y v)) → ∑ v ∈ S, y v ≤ finrank ℚ E * V₃
 
-theorem PostCarrier.mono {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] {X : Frame AlgebraicClosureCarrier K} {b : Fin s → AlgebraicClosureCarrier} {A A' : ℝ}
-    (h : PostCarrier g N X b A) (hA : A ≤ A') : PostCarrier g N X b A' := by
+theorem SlopeInequalitiesUpTo.mono {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] {X : Frame AlgebraicClosureCarrier K} {b : Fin s → AlgebraicClosureCarrier} {A A' : ℝ}
+    (h : SlopeInequalitiesUpTo g N X b A) (hA : A ≤ A') : SlopeInequalitiesUpTo g N X b A' := by
   obtain ⟨V₁, V₂, V₃, Z, h1, h2, h3, h4, h5⟩ := h
   exact ⟨V₁, V₂, V₃, Z, h1, h2, by linarith, by linarith, h5⟩
 
@@ -119,8 +119,8 @@ variable (k : SchemeBranchSmoothCurveIntegralData) (no : GenusConditionCondition
   (branchInProof_27 : GenusConditionMatrixCondition) (xiImpl : GenusCondition_3) (valuationSubringInProof_3 : FrameGenusCondition) (ixImpl : CardCarrier)
 include k no polynomialMvPolynomial_3 hp mapMulMulNeZeroEq sp branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl
 
-theorem comapSubmoduleIdentity_7 (U : Ultrafilter ℕ) (c : ℕ → FrameDimFixedBranchData g n N s A₀) {ε : ℝ} (hε : 0 < ε) :
-    ∃ C : ℝ, ∀ᶠ i in U, PostCarrier g (33 * N ^ 2) (c i).X (c i).b (ε * ht (c i).a + C) := by
+theorem exists_eventually_slopeInequalitiesUpTo (U : Ultrafilter ℕ) (c : ℕ → FrameDimFixedBranchData g n N s A₀) {ε : ℝ} (hε : 0 < ε) :
+    ∃ C : ℝ, ∀ᶠ i in U, SlopeInequalitiesUpTo g (33 * N ^ 2) (c i).X (c i).b (ε * ht (c i).a + C) := by
   have re := hcardHunit k.aevalEqAlgebraMap polynomialMvPolynomial_3.cardIffValuationIdentity
   have evalIdentity_4 := idealBoundTwo k.aevalEqAlgebraMap polynomialMvPolynomial_3.valuationInProof_4 re (powBoundEvalDistinct k.aevalEqAlgebraMap polynomialMvPolynomial_3 re)
     (twoFin k.aevalEqAlgebraMap polynomialMvPolynomial_3 polynomialMvPolynomial_3.valuationInProof_7 (evalIdentityValuation polynomialMvPolynomial_3.poly) re)
@@ -187,13 +187,13 @@ theorem comapSubmoduleIdentity_7 (U : Ultrafilter ℕ) (c : ℕ → FrameDimFixe
       ((finLeDisjointUnion T (a₃ E T hZImpl).1 (fun _ => le_max_left _ _) S).trans_eq (a₃ E T hZImpl).2)
 
 theorem iocLeB (hA : 0 ≤ A₀) {ε : ℝ} (hε : 0 < ε) (s : ℕ) :
-    ∃ A : ℝ, ∀ c : FrameDimFixedBranchData g n N s A₀, PostCarrier g (33 * N ^ 2) c.X c.b (ε * c.C.H + A) := by
+    ∃ A : ℝ, ∀ c : FrameDimFixedBranchData g n N s A₀, SlopeInequalitiesUpTo g (33 * N ^ 2) c.X c.b (ε * c.C.H + A) := by
   by_contra hc
   push Not at hc
   choose c hc using fun i : ℕ => hc (ε + i)
   set κ : ℝ := Fintype.card ((Fin (n + 1) × Fin (n + 1)) ⊕ Fin s) * (A₀ + 1) with hκ
   have hValueNonneg_22 : 0 ≤ κ := by positivity
-  obtain ⟨C, hC⟩ := comapSubmoduleIdentity_7 k no polynomialMvPolynomial_3 hp mapMulMulNeZeroEq sp branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl (hyperfilter ℕ) c (ε := ε / (κ + 1)) (by positivity)
+  obtain ⟨C, hC⟩ := exists_eventually_slopeInequalitiesUpTo k no polynomialMvPolynomial_3 hp mapMulMulNeZeroEq sp branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl (hyperfilter ℕ) c (ε := ε / (κ + 1)) (by positivity)
   obtain ⟨i, h1, h2⟩ := (hC.and (cLeI C)).exists
   have h3 : 0 ≤ (c i).C.H := valueNonneg_2 hp _
   have h4 := submoduleSpanInProof hp (disjointUnionUnion polynomialMvPolynomial_3.valuationInProof_4 hp) _ (c i).a ((A₀ + 1) * ((c i).C.H + 1)) (by

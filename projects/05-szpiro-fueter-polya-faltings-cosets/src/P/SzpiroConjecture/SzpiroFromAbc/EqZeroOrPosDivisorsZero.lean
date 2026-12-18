@@ -22,12 +22,12 @@ private lemma addLePow_86 {k : ℕ} (hk : 1 ≤ k) :
     1 + 1 / (2 * (k : ℝ)) ≤ (2 : ℝ) ^ (1 / (k : ℝ)) := by
   have hk0Impl : (0 : ℝ) < k := by exact_mod_cast hk
   rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
-  have differentiableOnEqExp : (1 : ℝ) / 2 < Real.log 2 := by
+  have argumentInProof_397 : (1 : ℝ) / 2 < Real.log 2 := by
     have := Real.log_two_gt_d9
     linarith
   have h1 : 1 / (2 * (k : ℝ)) ≤ Real.log 2 * (1 / (k : ℝ)) := by
     rw [show 1 / (2 * (k : ℝ)) = (1 / 2) * (1 / (k : ℝ)) by field_simp]
-    exact mul_le_mul_of_nonneg_right differentiableOnEqExp.le (by positivity)
+    exact mul_le_mul_of_nonneg_right argumentInProof_397.le (by positivity)
   calc 1 + 1 / (2 * (k : ℝ)) ≤ Real.log 2 * (1 / (k : ℝ)) + 1 := by linarith
     _ ≤ Real.exp (Real.log 2 * (1 / (k : ℝ))) := Real.add_one_le_exp _
 

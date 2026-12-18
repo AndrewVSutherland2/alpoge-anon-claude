@@ -409,7 +409,7 @@ theorem hprimOut : ArithmeticAbelianHeightsCondition_178 := by
     fun m => hM ι V s hprim hs (ResidueGeometry.PrimeFieldClosure p) (Q.coeff m) (fun S _ _ x hx hΔ =>
       aevalEqZero_24 p V A hvan k Q B (fun m hm => (hQ m hm).1) hEqImpl m S x hx hΔ)
   choose c' hTotalDegreeEqBy_4 matInProof_19 using hm
-  set Δ' := map (Int.castRingHom (ResidueGeometry.PrimeFieldClosure p)) V.Δ with hValueNeZero_15
+  set Δ' := map (Int.castRingHom (ResidueGeometry.PrimeFieldClosure p)) V.Δ with argumentInProof_429
   set N := p * (T s * (c + 1)) with hN
   have hexpImpl : ∀ m, T s * ((Q.coeff m).totalDegree + 1) ≤ N := fun m => by
     calc T s * ((Q.coeff m).totalDegree + 1) ≤ T s * (p * (c + 1)) :=

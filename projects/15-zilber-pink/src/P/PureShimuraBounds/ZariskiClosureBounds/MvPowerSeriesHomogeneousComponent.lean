@@ -237,7 +237,7 @@ theorem elimBound (S : α × β → Prop) (n : ℕ) [h : logDet intermediateFiel
     ⟨matrixInProof_46 q.1 ((relIntermediateField o).trans (s.up l)), q.2⟩
 theorem matrixIdentity_394 [mulIdentity s (contDiffAtEqFderiv ℂ α) i] [mulIdentity s (contDiffAtEqFderiv ℂ β) k] {a : α} {c : β} (h : MvPolynomialMatrixCondition ℂ (s.mvPolynomialInProof_3 j) a) (r : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 j) a c)
     (l : i ≤ j ∧ k ≤ j := by first | decide | omega) : MvPolynomialMatrixCondition ℂ (s.mvPolynomialInProof_3 (j + 1)) c :=
-  fun x => subringMono (OptMemAlgebraicClosureIffTheory.algebraicIndependentAlgebraic_2.1 α β _ (s.factorialBoundIdentity j) (subgroupEquivEval s _ _ l.1) (subgroupEquivEval s _ _ l.2) a c h r x) (relIntermediateField o)
+  fun x => subringMono (OptMemAlgebraicClosureIffTheory.algebraicIndependentAlgebraic_2.1 α β _ (s.factorialBoundIdentity j) (le_seq_of_le s _ _ l.1) (le_seq_of_le s _ _ l.2) a c h r x) (relIntermediateField o)
 theorem detLog (id : ContainsSpecialLinearCardCondition) (l : Fintype.card σ ≤ s.mvPolynomialInProof_3 1) (l' : Fintype.card τ ≤ s.mvPolynomialInProof_3 1) {Z : (σ → ℂ) → Prop} (d : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 1) Z) {a} {c : τ → ℂ} (m : Z a)
     (g : ∀ w, Z w → ∀ P : MvPolynomial σ AlgebraicNumbersImpl, aeval a P = 0 → aeval w P = 0) (r : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 1) a c) (P : MvPolynomial (σ ⊕ τ) AlgebraicNumbersImpl)
     (z : aeval (Sum.elim a c) P = 0) : map (algebraMap AlgebraicNumbersImpl ℂ) P ∈ Ideal.span {Q | matrixInProof_9 (s.mvPolynomialInProof_3 12) Q ∧ eval (Sum.elim a c) Q = 0} := by
@@ -247,7 +247,7 @@ theorem detLog (id : ContainsSpecialLinearCardCondition) (l : Fintype.card σ �
   have := (logDet.subringLinearMap (s := s) d).comp
   have := fun x => (valuationSubringInProof.subringLinearMap (s := s) (aevalIdentity_57 (p1 x))).comp
   have h := (id Unit (σ ⊕ τ) _
-    (fun w => Z (w.2 ∘ .inl) ∧ ∀ x, ev (w.2 ∘ .inl, w.2 (.inr x)) (p x) = 0) () (s.factorialBoundIdentity 11) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) (aMembership_2 s 11)).2
+    (fun w => Z (w.2 ∘ .inl) ∧ ∀ x, ev (w.2 ∘ .inl, w.2 (.inr x)) (p x) = 0) () (s.factorialBoundIdentity 11) (le_seq_of_le s _ _) (le_seq_of_le s _ _) (aMembership_2 s 11)).2
   have := RingHom.ker_isPrime (eval (Sum.elim a c))
   obtain ⟨J, j1Impl, j2Impl⟩ := Ideal.exists_minimalPrimes_le (J := RingHom.ker (eval (Sum.elim a c))) (I := vanishingIdeal ℂ
     {w : σ ⊕ τ → ℂ | Z (w ∘ .inl) ∧ ∀ x, ev (w ∘ .inl, w (.inr x)) (p x) = 0}) fun f u => u _ ⟨m, p2⟩

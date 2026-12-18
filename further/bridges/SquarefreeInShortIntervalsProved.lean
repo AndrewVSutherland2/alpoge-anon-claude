@@ -21,17 +21,17 @@ theorem arithmeticExplicitInequalities_5_agree :
 
 theorem explicitInequalities_11_agree :
     @SquarefreeInShortIntervals.explicitInequalities_11 =
-      @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11 := by
+      @Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11 := by
   unfold SquarefreeInShortIntervals.explicitInequalities_11
-    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11
+    Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11
   rw [arithmeticExplicitInequalities_5_agree, abcStatementTower_4_agree]
 
 theorem arithmeticInProof_131_agree :
     @SquarefreeInShortIntervals.arithmeticInProof_131 =
-      @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131 := by
+      @Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131 := by
   funext e H n
   unfold SquarefreeInShortIntervals.arithmeticInProof_131
-    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131
+    Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131
   rw [explicitInequalities_11_agree]
 
 theorem corollariesUpdateCondition_3_agree :
@@ -86,11 +86,11 @@ theorem statement_agree :
     SquarefreeInShortIntervals.Statement =
       Corollaries.PowerFreeValues.SquarefreeInShortIntervalBound fun a =>
         Corollaries.PowerFreeValues.squarefreeShortIntervalThreshold
-          Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131 a 1 := by
+          Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131 a 1 := by
   unfold SquarefreeInShortIntervals.Statement
   rw [SquarefreeInShortIntervalBound_agree, squarefreeShortIntervalThreshold_agree, arithmeticInProof_131_agree]
 
 theorem theoremProved : SquarefreeInShortIntervals.Statement :=
-  statement_agree.mpr Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_squarefree_shortInterval
+  statement_agree.mpr Arithmetic.AckermannBounds.PolynomialValueApplications.exists_squarefree_shortInterval
 
 end SquarefreeInShortIntervalsProof

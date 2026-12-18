@@ -53,8 +53,8 @@ theorem primeFactorsBound {m : ℕ} (hm : m ≠ 0) :
     (pow_card_le_prod _ _ _ fun p hp => (Nat.prime_of_mem_primeFactors hp).two_le).trans
       (Nat.le_of_dvd (Nat.pos_of_ne_zero hm) (Nat.prod_primeFactors_dvd m))
   have hPrimeFactorsIdentity : (2 : ℝ) ^ m.primeFactors.card ≤ m := by exact_mod_cast hpowImpl
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hPrimeFactorsIdentity
-  rw [Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hPrimeFactorsIdentity
+  rw [Real.log_pow] at argumentInProof_397
   have hk : (0 : ℝ) ≤ m.primeFactors.card := by positivity
   nlinarith [Real.log_two_gt_d9]
 

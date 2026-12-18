@@ -17,7 +17,7 @@ open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 
-private theorem arithmeticEq_10 {F' : Type} [Field F'] (B : GaussianGeometry F') (g : subgroupEquiv)
+private theorem arithmeticEq_10 {F' : Type} [Field F'] (B : GaussianGeometry F') (g : mixedRenamingGroup)
     {S : B.M.Sub Unit} (hS : (B.act.hom g).app Unit S = S) : B.actFiltration g (L2Filtration.ofLatticeElement S) = L2Filtration.ofLatticeElement S := by
   refine L2Filtration.ext (funext fun c => ?_)
   rw [GaussianGeometry.stepEqAct, L2Filtration.stepEqBot_2]
@@ -188,11 +188,11 @@ theorem degLogLeMatrix (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDe
   have hC : K.level.rootAck * (K.level.dimCondition : ℝ) * Real.log (2 * K.level.dimCondition) ≤
       K.J * (1 / (K.Q : ℝ) ^ 60) := by
     have hR : (1 : ℝ) ≤ K.level.dimCondition := by exact_mod_cast K.level.hOneLeDimCondition
-    have differentiableOnEqExp : Real.log (2 * K.level.dimCondition) ≤ 2 * K.level.dimCondition :=
+    have argumentInProof_397 : Real.log (2 * K.level.dimCondition) ≤ 2 * K.level.dimCondition :=
       (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
     calc K.level.rootAck * (K.level.dimCondition : ℝ) * Real.log (2 * K.level.dimCondition)
         ≤ K.level.rootAck * K.level.dimCondition * (2 * K.level.dimCondition) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg K.level.finrankFinrankPos_2.nonneg (by linarith))
+          mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg K.level.finrankFinrankPos_2.nonneg (by linarith))
       _ = 2 * K.level.rootAck * (K.level.dimCondition : ℝ) ^ 2 := by ring
       _ ≤ K.J / (K.Q : ℝ) ^ 60 := h.powLeAdd
       _ = _ := by ring

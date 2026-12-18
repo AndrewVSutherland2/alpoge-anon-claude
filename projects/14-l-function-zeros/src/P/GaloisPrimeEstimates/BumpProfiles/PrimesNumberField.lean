@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.BumpProfiles.ToNNReal
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 namespace MvPolynomialReflMoveIntegerCases
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
@@ -17,8 +17,8 @@ theorem monoInProof (w : PairMemDomUpperData L) {ω : TotalDegreeRegularConditio
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {β : L ≃ₐ[ℚ] L} {q : σ → ℕ} [∀ α, NeZero (q α)] {B B' e e' : ℝ}
     (h : w.SrcCompatAevalIffTgtData ω S n a β q B e) (hB : B ≤ B') (he : e ≤ e') : w.SrcCompatAevalIffTgtData ω S n a β q B' e' := by
   intro X hX
-  obtain ⟨y, f, hy, rEqZero, hsum, hP⟩ := h X hX
-  exact ⟨y, f, { hy with ht := hy.ht.trans hB }, rEqZero, hsum.trans he, hP⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hsum, hP⟩ := h X hX
+  exact ⟨y, f, { hy with ht := hy.ht.trans hB }, argumentInProof_438, hsum.trans he, hP⟩
 
 end MvPolynomialReflMoveIntegerCases
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

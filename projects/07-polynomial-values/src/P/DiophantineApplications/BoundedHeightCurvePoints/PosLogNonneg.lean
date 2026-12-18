@@ -30,7 +30,7 @@ theorem multLeHeight (w : InfinitePlace L) (x : L) :
 theorem logLeHeight_6 (σ : L →+* ℂ) (x : L) : log ‖σ x‖ ≤ Height.logHeight₁ x := by
   have h := multLeHeight (InfinitePlace.mk σ) x
   rw [InfinitePlace.apply] at h
-  have differentiableOnEqExp : log ‖σ x‖ ≤ log⁺ ‖σ x‖ := by
+  have argumentInProof_397 : log ‖σ x‖ ≤ log⁺ ‖σ x‖ := by
     rw [posLog_apply]
     exact le_max_right _ _
   have hmult : log⁺ ‖σ x‖ ≤ ((InfinitePlace.mk σ).mult : ℝ) * log⁺ ‖σ x‖ :=

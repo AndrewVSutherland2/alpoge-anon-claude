@@ -44,11 +44,11 @@ variable {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ}
 
 theorem subfieldIdentity_13 (X : SubfieldActSubgroupZModModulesData m Ω κ) {s : stableGLModPow p m} {i a : ℕ} (hs : EquivSwapCondition s i) (ha0 : a ≠ 0) (hai : a ≠ i) :
     X.subfieldInProof_8 s (X.nlImpl a) = X.nlImpl a := by
-  refine MatrixZModCondition.ext ?_ ?_
+  refine OppositeFiltrationPair.ext ?_ ?_
   · change X.act.linearMapIff s (X.nlImpl a).up = (X.nlImpl a).up
     rw [X.aevalIdentityIdentity_2, X.zMod_5 s _ (.inl (Submodule.fg_span_singleton _)), aevalIdentity_2, spanIdentity_21, Set.image_singleton,
       submoduleSubfieldIdentity_4 hs ha0 hai]
-  · change X.act.linearMapIff s (X.nlImpl a).totalDegreeIffEval = (X.nlImpl a).totalDegreeIffEval
+  · change X.act.linearMapIff s (X.nlImpl a).down = (X.nlImpl a).down
     rw [X.submoduleIdentityPowBoundEq, X.zMod_5 s _ (.inr (SupportedIUnionMemFrangeTheory.subgroupZMod_11 a)), mulIdentityMulOneEq hs ha0 hai]
 
 end PrimeSubfieldCondition_10

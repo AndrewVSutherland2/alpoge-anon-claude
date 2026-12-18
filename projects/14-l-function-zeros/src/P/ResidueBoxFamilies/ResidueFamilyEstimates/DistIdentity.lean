@@ -73,7 +73,7 @@ theorem distLeAdd_45 (hT : TendstoNhdsCondition sc) {q q' : ℕ} [NeZero q] [NeZ
   have he : 0 < sc.e := sc.valuePos
   have he1 : sc.e ≤ 1 / 100 := sc.oneDivLeOneDivOfLeLe
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
+  have argumentInProof_408 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
   have hcoordEach_2 : (0 : ℝ) < sc.T ^ 4 := by positivity
   have hqqImpl : (q' : ℝ) / q ≤ (sc.T ^ 4)⁻¹ := by
     rw [div_le_iff₀ hq0Impl, inv_mul_eq_div, le_div_iff₀ hcoordEach_2]; exact hq
@@ -127,7 +127,7 @@ theorem distLeAdd_45 (hT : TendstoNhdsCondition sc) {q q' : ℕ} [NeZero q] [NeZ
     have hmqImpl : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q ≤ sc.τ / 10 := by
       rw [div_le_iff₀ hq0Impl]; push_cast; linarith only [hSumMemRange, J.hat]
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q' ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]; push_cast; linarith only [hSumMemRange, J'.hat]
+      rw [div_le_iff₀ argumentInProof_408]; push_cast; linarith only [hSumMemRange, J'.hat]
     have hAddEqIndep : IsUniformLocal fun ω => E ω + hEInProof_18 ω := (Indep.mvPolynomialDvdAeval hIndepIff_2 hEi.symm fun c => Equiv.addLeft c).1
     obtain ⟨E₁, hCoeffMemExpBound⟩ := J.existsSubmoduleZMod_2 w hX' P hP
     have hpr := ZModCondition_2.integralBoundEqZero hCoeffMemExpBound (⟨hAddEqIndep, hsum⟩ : ZModCondition_2 _ (fun ω => E ω + hEInProof_18 ω) (lieLeNorm (mvPolynomialPolynomial_2 X (lieLeNorm Y'))))
@@ -136,26 +136,26 @@ theorem distLeAdd_45 (hT : TendstoNhdsCondition sc) {q q' : ℕ} [NeZero q] [NeZ
     have d₁ := h₁ E₁ (ZModCondition_2.mono hCoeffMemExpBound (by linarith))
     have d₂ := h₂ E ⟨squarefreeInProof_10, by linarith⟩
     have d₃ := h₃ hEInProof_18 ⟨hIndepIff_2, by linarith⟩
-    have hcone : w.coneImpl P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a' hEInProof_18 =
-        w.coneImpl P sc.n a E ⊞₂ w.coneImpl P sc.n a' hEInProof_18 := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18 =
+        w.localDigitFiltration P sc.n a E ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18 := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have := ZeroFreeHalfPlane.Cone.spanRangeIdentity_4 (w.sys P h7) J.of_applyInProof J'.of_applyInProof 0 (fun m μ _ => by simpa using ha m μ) 1 1 hEE
       simpa using this
-    have d₁' : dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y')))) (w.coneImpl P sc.n a fun ω => E ω + hEInProof_18 ω) ≤
+    have d₁' : dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y')))) (w.localDigitFiltration P sc.n a fun ω => E ω + hEInProof_18 ω) ≤
         sc.e + 4 * binEntropyBound τ₀ sc.T := (dist_triangle _ _ _).trans (add_le_add d₁ hc)
     calc dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
           (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
         ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
-            (w.coneImpl P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a' hEInProof_18) +
-          dist (w.coneImpl P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a' hEInProof_18)
+            (w.localDigitFiltration P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18) +
+          dist (w.localDigitFiltration P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18)
             (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y')) := dist_triangle _ _ _
       _ ≤ ((sc.e + 4 * binEntropyBound τ₀ sc.T) + sc.e) + (sc.e + sc.e) := by
           refine add_le_add (le_trans (distBound _ _ _ _) (add_le_add d₁' d₃)) ?_
           rw [hcone]
           refine le_trans (distBound _ _ _ _) ?_
-          rw [dist_comm (w.coneImpl P sc.n a E), dist_comm (w.coneImpl P sc.n a' hEInProof_18)]
+          rw [dist_comm (w.localDigitFiltration P sc.n a E), dist_comm (w.localDigitFiltration P sc.n a' hEInProof_18)]
           exact add_le_add d₂ d₃
       _ = 4 * sc.e + 4 * binEntropyBound τ₀ sc.T := by ring
   have hG : 100 ≤ sc.G := le_trans sc.tEqLeSelfPowLe sc.maxBound

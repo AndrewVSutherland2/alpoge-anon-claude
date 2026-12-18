@@ -9,7 +9,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 section
 variable {ι κ : Type} {s : ℕ}
@@ -26,10 +26,10 @@ def mvPolynomialInProof_76 {R : Type} [CommSemiring R] (w : ι → ℕ) (E : ℕ
       (E - Finsupp.weight w a))
     (U.coeff a)
 
-def relativeLogHeightImpl {R : Type} [CommRing R] (n k : ℕ) (τ : ι → ℝ) (E : κ → ℕ) (ρ : κ → MvPolynomial ι R)
+def homogenizedSystem {R : Type} [CommRing R] (n k : ℕ) (τ : ι → ℝ) (E : κ → ℕ) (ρ : κ → MvPolynomial ι R)
     (u : ℕ → ι) :
     ArithmeticCarrier_3 κ Unit s → MvPolynomial (ArithmeticCarrier ι Unit s) R
-  | Sum.inl i => mvPolynomialInProof_76 (zilberPinkHeightsIdentity n k τ) (E i) (ρ i)
+  | Sum.inl i => mvPolynomialInProof_76 (varWeight n k τ) (E i) (ρ i)
   | Sum.inr ((j, f), a) => (![X (Sum.inl (u j)) - X (inrInProof j f 0) * X (inrInProof j f 1),
       X (inrInProof j f 2) * X aevalIff_5 + X (inrInProof j f 3) * X (inrInProof j f 0) - 1] : Fin 2 →
           MvPolynomial (ArithmeticCarrier ι Unit s) R) a
@@ -49,14 +49,14 @@ def inlInr_19 (n k q : ℕ) (J : ℝ) (z : ι → 𝓞 F) (u : ℕ → ι) (c : 
       (q : 𝓞 F) ^ (logMvPolynomial n k q J + eeInProof q (z (u j)) + 1) - c j * z (u j), c j] : Fin 4 → 𝓞 F) a
 
 def inlInr_20 (n k q : ℕ) (J : ℝ) (τ : ι → ℝ) (z : ι → 𝓞 F) (u : ℕ → ι) : ArithmeticCarrier ι Unit s → ℕ
-  | Sum.inl l => logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => logMvPolynomial n k q J * varWeight n k τ l
   | Sum.inr (Sum.inl _) => logMvPolynomial n k q J
-  | Sum.inr (Sum.inr ((j, _), a)) => (![eeInProof q (z (u j)), logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ (u j),
+  | Sum.inr (Sum.inr ((j, _), a)) => (![eeInProof q (z (u j)), logMvPolynomial n k q J * varWeight n k τ (u j),
                                        eeInProof q (z (u j)) + 1,
       logMvPolynomial n k q J + 1] : Fin 4 → ℕ) a
 
 def supportSup_2 (n k : ℕ) (τ : ι → ℝ) (ρ : κ → MvPolynomial ι (𝓞 F)) (i : κ) : ℕ :=
-  (ρ i).support.sup fun a => Finsupp.weight (zilberPinkHeightsIdentity n k τ) a
+  (ρ i).support.sup fun a => Finsupp.weight (varWeight n k τ) a
 end Field
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization
@@ -72,7 +72,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 def finrankExp_2 (F : Type) [Field F] [NumberField F] : ℝ :=
   2 * (Module.finrank ℚ F : ℝ) ^ 2 * Real.exp (cfInProof F)
@@ -96,22 +96,22 @@ def CardMvPolynomialCondition_3 : Prop := ∀ (F : Type) [Field F] [NumberField 
 def NumberFieldCardCondition_6 : Prop := ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fintype ι] [Fintype κ]
     (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k →
-  ∀ (AevalIdentitySubmoduleSystem Q' : ℕ) (J : ℝ) (z : ι → 𝓞 F) (ρ : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (τ : ι → ℝ) (q : ℕ)
-    (c : ℕ → 𝓞 F), 0 < J → Q' + 1 ≤ AevalIdentitySubmoduleSystem → (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) →
-    (∀ i, TotalDegreeCoeffCondition k AevalIdentitySubmoduleSystem J (ρ i) ∧ eval z (ρ i) = 0) → q.Prime →
-  (∀ i : ArithmeticCarrier_3 κ Unit s, TotalDegreeCoeffCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) ρ u i) ∧
+  ∀ (argumentInProof_169 Q' : ℕ) (J : ℝ) (z : ι → 𝓞 F) (ρ : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (τ : ι → ℝ) (q : ℕ)
+    (c : ℕ → 𝓞 F), 0 < J → Q' + 1 ≤ argumentInProof_169 → (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) →
+    (∀ i, TotalDegreeCoeffCondition k argumentInProof_169 J (ρ i) ∧ eval z (ρ i) = 0) → q.Prime →
+  (∀ i : ArithmeticCarrier_3 κ Unit s, TotalDegreeCoeffCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (homogenizedSystem n k τ (supportSup_2 n k τ ρ) ρ u i) ∧
     aeval (fun l => (inlInr_19 n k q J z u c l : F) / (q : F) ^ inlInr_20 n k q J τ z u l)
-        (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) ρ u i) = 0) ∧
+        (homogenizedSystem n k τ (supportSup_2 n k τ ρ) ρ u i) = 0) ∧
   ∀ j < s, inlInr_19 n k q J z u c (arithmeticAllDegreesForm_6 (ι := ι) s j) = z (u j)
 
 def NumberFieldMvPolynomialCondition_33 : Prop := ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fintype ι] [Fintype κ]
     (n s k : ℕ)
   (τ : ι → ℝ) (ρ : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (R : Type) [CommRing R] (σ : 𝓞 F →+* R),
   (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) → (∀ i, (ρ i).totalDegree ≤ k) →
-  (∀ i : ArithmeticCarrier_3 κ Unit s, MvPolynomial.map σ (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) ρ u i) =
-      relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) (fun i => MvPolynomial.map σ (ρ i)) u i) ∧
+  (∀ i : ArithmeticCarrier_3 κ Unit s, MvPolynomial.map σ (homogenizedSystem n k τ (supportSup_2 n k τ ρ) ρ u i) =
+      homogenizedSystem n k τ (supportSup_2 n k τ ρ) (fun i => MvPolynomial.map σ (ρ i)) u i) ∧
   ∀ i, (MvPolynomial.map σ (ρ i)).totalDegree ≤ k ∧
-    (∀ a ∈ (MvPolynomial.map σ (ρ i)).support, Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ supportSup_2 n k τ ρ i) ∧
+    (∀ a ∈ (MvPolynomial.map σ (ρ i)).support, Finsupp.weight (varWeight n k τ) a ≤ supportSup_2 n k τ ρ i) ∧
     supportSup_2 n k τ ρ i ≤ (n + 1) * k ^ 3
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization
@@ -126,7 +126,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 def CardMvPolynomialCondition_4 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k →
@@ -134,11 +134,11 @@ def CardMvPolynomialCondition_4 : Prop := ∀ (ι κ : Type) [Fintype ι] [Finty
       (ρ : κ → MvPolynomial ι (WittVectorSubfieldCarrier p))
     (E : κ → ℕ), (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) →
         (∀ j < s, g j ≤ k ∧ 0 ≤ γ j ∧ γ j ≤ (k : ℝ) ^ 2 / 4) →
-    (∀ i, (ρ i).totalDegree ≤ k ∧ (∀ a ∈ (ρ i).support, Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ E i) ∧
+    (∀ i, (ρ i).totalDegree ≤ k ∧ (∀ a ∈ (ρ i).support, Finsupp.weight (varWeight n k τ) a ≤ E i) ∧
       E i ≤ (n + 1) * k ^ 3) →
   ∀ (m : WittVectorSubfieldCarrier p) (z' : ArithmeticCarrier ι Unit s → WittVectorSubfieldCarrier p), m * z' aevalIff_5 = 1 →
-    SubmoduleSubfieldSubfieldCondition p n s (traceEqMul k) z' (relativeLogHeightImpl n k τ E ρ u) (arithmeticAllDegreesForm_6 s) g (mvPolynomialInProof_70 n k τ u) (inrAevalIff_2 k γ) →
-    SubmoduleSubfieldSubfieldCondition p n s k (fun l => m ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) ρ u g τ γ
+    SubmoduleSubfieldSubfieldCondition p n s (traceEqMul k) z' (homogenizedSystem n k τ E ρ u) (arithmeticAllDegreesForm_6 s) g (mvPolynomialInProof_70 n k τ u) (inrAevalIff_2 k γ) →
+    SubmoduleSubfieldSubfieldCondition p n s k (fun l => m ^ varWeight n k τ l * z' (Sum.inl l)) ρ u g τ γ
 
 def PrimeCoprimeCondition_3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (q : ℕ), q.Coprime p → IsUnit ((q : ℕ) : WittVectorSubfieldCarrier p)
 
@@ -155,7 +155,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 theorem arithmeticAllDegreesForm_29 (h : NumberFieldInfinitePlaceCondition) : NumberFieldInfinitePlaceCondition_31 :=
   fun F _ _ a u hu => h F a u hu

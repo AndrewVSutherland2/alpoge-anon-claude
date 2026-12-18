@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2
 
 open NumberField IsDedekindDomain
 
@@ -96,8 +96,8 @@ theorem summablePrimeDiscr (σ : Gal(M/ℚ)) {s : ℂ} (hs : 1 < s.re) :
         _ ≤ N := by
             rw [Finset.sum_const, nsmul_eq_mul, mul_one, hN]
             exact_mod_cast (Finset.card_filter_le _ _).trans Finset.card_univ.le
-    have differentiableOnEqExp : 0 ≤ Real.log n := Real.log_natCast_nonneg n
-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (mul_nonneg differentiableOnEqExp hS0),
+    have argumentInProof_397 : 0 ≤ Real.log n := Real.log_natCast_nonneg n
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (mul_nonneg argumentInProof_397 hS0),
       Complex.norm_natCast_cpow_of_pos h.1.pos,
       show (-((j : ℂ) * s)).re = -((j : ℝ) * s.re) by simp]
     calc Real.log n * (∑ c ∈ Finset.univ.filter (fun c : Gal(M/ℚ) => c ^ j = σ),
@@ -109,4 +109,4 @@ theorem summablePrimeDiscr (σ : Gal(M/ℚ)) {s : ℂ} (hs : 1 < s.re) :
   · rw [norm_zero]
     exact hg0
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2

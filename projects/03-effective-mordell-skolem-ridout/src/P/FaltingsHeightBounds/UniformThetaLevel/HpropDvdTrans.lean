@@ -43,9 +43,9 @@ private lemma elimCexpIdentity {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) {m c 
   push_cast
   field_simp
 
-private lemma hdenseTwoPos_2 (hV : MatrixSiegelCondition_3) {k : ℕ → ℕ}
-    {m : ℕ → ℕ → ℕ → ℕ} (hk : MatrixSiegelCondition_45 k) (hm : MatrixMvPolynomialCondition_8 m)
-    {g M : ℕ} (hM : 0 < M) (hmM : m g 2 (k g) ∣ M) : MatrixSiegelCondition_138 g M := by
+private lemma hdenseTwoPos_2 (hV : ThetaVectorNeZeroEven) {k : ℕ → ℕ}
+    {m : ℕ → ℕ → ℕ → ℕ} (hk : ThetaImageCutOutInDegree k) (hm : MatrixMvPolynomialCondition_8 m)
+    {g M : ℕ} (hM : 0 < M) (hmM : m g 2 (k g) ∣ M) : ThetaEmbeddingBounds.ThetaTorsionMatchExtendsTwo g M := by
   intro τ τ' hτ hτ' hprop z
   have hCutEqMin := (hk g).2
   have hdenseImpl := (hm g 2 (k g) two_pos (dvd_refl 2) (hk g).1).2
@@ -66,9 +66,9 @@ private lemma hdenseTwoPos_2 (hV : MatrixSiegelCondition_3) {k : ℕ → ℕ}
   exact ⟨z', κ⁻¹, inv_ne_zero hκ, by rw [hz', smul_smul, inv_mul_cancel₀ hκ, one_smul]⟩
 
 private lemma hpropHF (hB : MatrixIsSymmCondition_2)
-    (liftInProof_39 : MatrixSiegelCondition_13) (hInj : MatrixSiegelCondition_9)
-    (hJImpl : MatrixSiegelCondition_51) {g M : ℕ} (dvdRefl : MatrixSiegelCondition_138 g M)
-    (hM : 0 < M) (h2 : 2 ∣ M) : MatrixSiegelCondition_112 g M := by
+    (liftInProof_39 : ThetaMatchAffineTwo) (hInj : ThetaFiberIsLatticeCosetTwo)
+    (hJImpl : AffineThetaMatchSymplecticTwo) {g M : ℕ} (dvdRefl : ThetaEmbeddingBounds.ThetaTorsionMatchExtendsTwo g M)
+    (hM : 0 < M) (h2 : 2 ∣ M) : ThetaConstDetermineOrbit g M := by
   intro τ τ' hτ hτ' hprop
   have isOfFinAddOrderInProof_6 := fun p q => hB g 2 M τ τ' p q hM h2 hτ.1 hτ'.1 hprop
   obtain ⟨R, b, hF'⟩ := liftInProof_39 g τ τ' hτ hτ' (dvdRefl τ τ' hτ hτ' isOfFinAddOrderInProof_6)

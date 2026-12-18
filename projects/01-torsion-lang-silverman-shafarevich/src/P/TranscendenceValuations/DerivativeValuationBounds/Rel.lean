@@ -1,11 +1,11 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DerivativeValuationBounds.LinearMapIff
 set_option autoImplicit false
 
 namespace UniformBounds.UnreachableTacticUnusedTacticTheory
 open UniformBoundedness.ReductionModP.J
 
-theorem rel (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) : UniformBounds.MvPolynomialCardCondition := by
+theorem rel (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) : UniformBounds.MvPolynomialCardCondition := by
   intro k F L _ _ _ _ _ _ _ _ σ τ _ _ _ _ z D D' e f f' hF
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
   have elimMono := tagIdentity_2 f.tb f.dual f'.dual hF

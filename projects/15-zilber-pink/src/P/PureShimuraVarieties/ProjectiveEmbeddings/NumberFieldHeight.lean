@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.ProjectiveEmbeddings.CenterInvariant
 import P.PureShimuraVarieties.ProjectiveEmbeddings.ProofCondition
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 
 set_option autoImplicit false
 noncomputable section
@@ -83,7 +83,7 @@ theorem arithmeticActionEqZero_4 (f : AddSubgroupEncardCondition D 3 Λ) (l : �
     exact ⟨⟨β, b⟩, (mul_eq_zero.1 e).resolve_left (pow_ne_zero _
       (((v.nu D).2 _ le_rfl).valueNeZero_11 ⟨s, subMembershipMembership v.lv (subgroupEquiv_2 v.lv (f.1 c))⟩ o))⟩
   exact ⟨_, t _ γ.2, e⟩
-variable (finrankEqProd : PtsTailGtCondition) (ar : DimCondition D.L D.y₀ Γ) (c : DerivationIsTranscendenceBasisDual D Γ k u)
+variable (finrankEqProd : PtsTailGtCondition) (ar : Arithmetic D.L D.y₀ Γ) (c : DerivationIsTranscendenceBasisDual D Γ k u)
 include finrankEqProd ar c
 theorem valuationIdentity_10 (B : D.Base 3 θ 𝒯) : ∃ s : Finset ℂ, ∀ σ : ℂ ≃+* ℂ, (∀ z ∈ s, σ z = z) → ∀ p p', ClosedConditionDimCondition_2 D.X θ σ p p' →
     ∃ γ ∈ D.subMembership 3, IdealIndRenameBindData (fun i => σ (u p i)) (u (arithmeticAction γ p')) := by

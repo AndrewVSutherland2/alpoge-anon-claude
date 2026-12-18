@@ -19,8 +19,8 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j d : ℕ}
 namespace SupportSingleSubsetIsDenseTheory
 
 theorem submoduleSize_6 [W.IsDense] {I : Finset MixedAlphabetIndex} {y : W.M.F} (hy : RenamingDisjointCondition I y) :
-    RadialMetricAction.IdealIndRenameBindData (negCoordinateFiltration W I) (entropyFiltration W (submoduleSize I)) y := by
-  have hk := FamElimInrDepNilData.topInProof_3 (W := W) (subringIff_3.2 hy)
+    RadialMetricAction.ConePairingsCancelAt (negCoordinateFiltration W I) (entropyFiltration W (submoduleSize I)) y := by
+  have hk := RenamedBlock.topInProof_3 (W := W) (subringIff_3.2 hy)
   rw [topEqSubmoduleSize_2, oneSmulSubringEq] at hk
   exact ((submoduleSize_3 I).iffStepAddComm.1 hk).symm
 
@@ -29,9 +29,9 @@ theorem spanRangeEqZero (I : Finset MixedAlphabetIndex) : negCoordinateFiltratio
 
 theorem elimSubmoduleSizeEq [W.IsDense] {I : Finset MixedAlphabetIndex} {x y : W.M.F} (hx : RenamingDisjointCondition I x)
     (hy : RenamingDisjointCondition I y) : x ⊞₂ (y ⊞₂ negCoordinateFiltration W I) = x ⊞₂ y ⊞₂ negCoordinateFiltration W I :=
-  (RadialMetricAction.IdealIndRenameBindData.elimInProof (spanRangeEqZero I) (submoduleSize_6 hx) (submoduleSize_6 hy)).symm
+  (RadialMetricAction.ConePairingsCancelAt.elimInProof (spanRangeEqZero I) (submoduleSize_6 hx) (submoduleSize_6 hy)).symm
 
-theorem spanIdentity_99 {g : stableGLModPow p j} (hg : stableGL.ActsBelow g d) {i : ℕ} (hi : i < d) : (matrixZModSubgroupZMod evenEmbedding g i).existsCharZeroIsAlgClosed W =
+theorem spanIdentity_99 {g : stableGLModPow p j} (hg : stableGL.ActsBelow g d) {i : ℕ} (hi : i < d) : (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W =
     boxSum ((Finset.range d).erase i) (fun i' => entropyFiltration W (evenForm (column g i'))) ⊞₂
       negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d) := by
   have hq := (Fact.out : p.Prime).two_le.trans (Nat.le_self_pow j.succ_ne_zero p)
@@ -98,7 +98,7 @@ variable [W.IsDense] {D : PrimeDigitModel W} {η l : ℝ} (h : IsAdmissibleWindo
 include h hG
 
 private theorem rangeImageSubmoduleZMod {n : ℕ} (hn : d ≤ n) :
-    FamElimInrDepNilData.subalgebraMvPolynomial W (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (j + 1)) evenEmbedding d)) (G.up (j + 1) (evenForm (basisVec n))) := by
+    RenamedBlock.InvSmulStepsMemDisjointStepClosure W (RenamedBlock.ofFinset (coordIndices (p ^ (j + 1)) evenEmbedding d)) (G.up (j + 1) (evenForm (basisVec n))) := by
   have hU : IsUniformLocal (evenForm (basisVec (p := p) (j := j) n)) :=
     submoduleZMod_15 (by rw [zModEqFinsupp]; exact Finsupp.single_ne_zero.2 one_ne_zero)
   refine IsFixedByStabilizer.existsMvPolynomialAeval (Eqv.aevalEqU (IsGoodRule.matrixGtIndicatorBase h hG j.le_succ).1.eqv hU)
@@ -118,7 +118,7 @@ theorem supportSubsetRange {g : stableGLModPow p j} (hg : stableGL.ActsBelow g d
       L2Filtration.PairingsCancelOnSteps (Vf G d) (hyperplaneCorrection D η l g d) (G.up (j + 1) (evenForm a)) := by
   obtain ⟨hCNImpl, hDerivationEqZero⟩ :=
     matrixConditionGtSubmoduleZMod_2 h hG g (Finset.range d) fun i hi => hg.2 i (Finset.mem_range.1 hi)
-  have hVfImpl : IsPolarToInvariants (Vf G d) ∧ (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (j + 1)) evenEmbedding d)).subringInProof_3 (Vf G d) :=
+  have hVfImpl : IsPolarToInvariants (Vf G d) ∧ (RenamedBlock.ofFinset (coordIndices (p ^ (j + 1)) evenEmbedding d)).subringInProof_3 (Vf G d) :=
     ⟨(matrixNonneg_2 h hG le_rfl).1, subringIff_3.2 (rangeImageOnePoint h hG le_rfl)⟩
   have hc := aevalIdentity_5 hVfImpl ⟨hCNImpl, subringIff_3.2 (IsFixedByStabilizer.renamingZIdentity hDerivationEqZero (dependsOnSubmoduleSize _))⟩
     (by rw [topEqSubmoduleSize_2]; exact spanEqSubmoduleSize h hG hg)
@@ -150,7 +150,7 @@ theorem supportSubsetRange {g : stableGLModPow p j} (hg : stableGL.ActsBelow g d
 
 theorem SupportSingleSubsetIsDenseTheory.submoduleMatrixEqRangeImage {g : stableGLModPow p j} (hg : stableGL.ActsBelow g d) {i : ℕ} (hi : i < d) :
     ∃ c : W.M.F, IsFixedByStabilizer (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d)) c ∧
-      lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).existsCharZeroIsAlgClosed W =
+      lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W =
         (Vf G d ⊞₂ c) ⊞₂ negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d) := by
   have hfi := fun i' => topMatrixCondition h hG (submoduleZModFinrankIdentity_3 g i')
   have adicAbvInProof : ∀ i' ∈ Finset.range d, ∀ x : W.M.F, IsFixedByStabilizer (evenForm (column g i')) x →
@@ -188,9 +188,9 @@ theorem SupportSingleSubsetIsDenseTheory.submoduleMatrixEqRangeImage {g : stable
     exacts [matrixConditionSubmodule (hfi i').topInProof_2 (hfi i').fix, topMatrixCondition h hG (submoduleZModFinrankIdentity_3 g i')]
 
 theorem submoduleZModEqMatrix (g : stableGLModPow p j) (i : ℕ) :
-    L2Filtration.IsOpposite (offWindowHighDigits D η l j (evenForm (column g i))) (lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).existsCharZeroIsAlgClosed W) ∧
+    L2Filtration.IsOpposite (offWindowHighDigits D η l j (evenForm (column g i))) (lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W) ∧
     ∀ᶠ d in atTop, ∀ BsImpl ≤ coordSubspace p d, conePairing (subspaceFiltration G BsImpl d) (offWindowHighDigits D η l j (evenForm (column g i))) = 0 ∧
-      conePairing (subspaceFiltration G BsImpl d) (lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).existsCharZeroIsAlgClosed W) = 0 := by
+      conePairing (subspaceFiltration G BsImpl d) (lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W) = 0 := by
   have hfnImpl := topMatrixCondition h hG (submoduleZModFinrankIdentity_3 g i)
   have hopImpl := (aevalIdentity_5 ⟨hfnImpl.matrixCondition_13, hfnImpl.fix'.on (submoduleZModFinrankIdentity_2 g i).ge⟩ ⟨hfnImpl.topInProof_2, hfnImpl.fix.on (submoduleZModFinrankIdentity_2 g i).ge⟩
       (by rw [RadialMetricAction.boxMidIdentityEq, IsGoodRule.indIndepEq h hG (submoduleZModFinrankIdentity_3 g i), (submoduleZModFinrankIdentity_2 g i).top])).1
@@ -207,13 +207,13 @@ theorem submoduleZModEqMatrix (g : stableGLModPow p j) (i : ℕ) :
     (Finset.mem_range.2 hi)
   refine ⟨ha, le_antisymm ?_ ?_⟩
   · have h3 := RadialMetricAction.matrixBound (subspaceFiltration G BsImpl d) (offWindowHighDigits D η l j (evenForm (column g i)))
-      (lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).existsCharZeroIsAlgClosed W)
+      (lowDigitExtension G (evenForm (column g i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W)
     rw [show _ ⊞₂ _ = (0 : W.M.F) from hopImpl, RadialMetricAction.matrixEqZero] at h3; linarith
   · obtain ⟨c, hc, e⟩ := submoduleMatrixEqRangeImage h hG hg hi
     have hVc : IsFixedByStabilizer (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d)) (Vf G d ⊞₂ c) :=
       (submoduleMatrixIsClosed _).1.box _ (matrixNonneg_2 h hG le_rfl).2.1 _ hc
-    have hp := submoduleSize_6 (W := W) (rangeImageOnePoint h hG hB); unfold RadialMetricAction.IdealIndRenameBindData at hp
-    rw [e, RadialMetricAction.IdealIndRenameBindData.matrixBound (spanRangeEqZero _) (submoduleSize_6 (IsFixedByStabilizer.renamingZIdentity hVc (dependsOnSubmoduleSize _)))
+    have hp := submoduleSize_6 (W := W) (rangeImageOnePoint h hG hB); unfold RadialMetricAction.ConePairingsCancelAt at hp
+    rw [e, RadialMetricAction.ConePairingsCancelAt.matrixBound (spanRangeEqZero _) (submoduleSize_6 (IsFixedByStabilizer.renamingZIdentity hVc (dependsOnSubmoduleSize _)))
       (submoduleSize_6 (rangeImageOnePoint h hG hB))]
     linarith [RadialMetricAction.matrixBound (subspaceFiltration G BsImpl d) (Vf G d) c, hz.2.2 c ⟨_, hc⟩, matrixIdentity_212 h hG hB]
 

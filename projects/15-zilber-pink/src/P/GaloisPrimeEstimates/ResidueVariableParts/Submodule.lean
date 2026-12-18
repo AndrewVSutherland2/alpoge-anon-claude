@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -18,4 +18,4 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 def submoduleInProof_48 (p : valuationSubringInProof L) {w : PairMemDomUpperData L} {N : ℕ} (Z : MixedSampleSpace → expIdentity w.D N) : MixedSampleSpace → AlgebraicClosureZMod p.1.P :=
   fun o => p.1.ι (w.submoduleInProof_5 1 Z o)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

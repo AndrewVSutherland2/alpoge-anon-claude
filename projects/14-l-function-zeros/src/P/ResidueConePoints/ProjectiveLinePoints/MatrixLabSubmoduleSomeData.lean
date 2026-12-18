@@ -7,7 +7,7 @@ public import P.ResidueConePoints.ProjectiveLinePoints.Matrix
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -64,4 +64,4 @@ structure MatrixLabSubmoduleSomeData (w : PairMemDomUpperData L) (ω : TotalDegr
   hε : (k + 2) * ε ≤ 1 / 2
   hΛ : ((k + 2) * (R + B + T + 100)) ^ 90 ≤ ω.Λ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

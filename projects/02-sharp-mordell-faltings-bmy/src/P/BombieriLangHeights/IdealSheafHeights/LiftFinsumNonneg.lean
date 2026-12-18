@@ -19,15 +19,15 @@ theorem exceptionalInProof {σ F : Type} [CommRing F] {e e' : ℕ} (h : e ≤ e'
   obtain ⟨H, hH, hb, hz⟩ := ht
   exact ⟨H, hH, boundedDegree h hb, hz⟩
 
-theorem sizeBound_3 (hG : Lift G G') (g : ℕ) : g ≤ G g := (hG.1.valuationStrictBound_2 g).le
+theorem sizeBound_3 (hG : Lift G G') (g : ℕ) : g ≤ G g := (hG.1.lt_apply g).le
 
 theorem leRflLe_4 (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (g : ℕ) : L (G g) ≤ G' g :=
   hG.le (i := 2) ((hL _).trans le_rfl) (by norm_num)
 
 theorem addBound_704 (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (g d : ℕ) : L (G g + d) ≤ G' (g + d) := by
   have h₁ : G g ≤ G^[1] (g + d) := hG.1.1 (Nat.le_add_right g d)
-  have h₂ : d ≤ G^[1] (g + d) := (Nat.le_add_left d g).trans (hG.1.bLePow 1 _)
-  exact hG.le (i := 3) ((hL _).trans (hG.1.powBoundInProof_4 (hG.1.add_memInProof h₁ h₂))) (by norm_num)
+  have h₂ : d ≤ G^[1] (g + d) := (Nat.le_add_left d g).trans (hG.1.le_iterate 1 _)
+  exact hG.le (i := 3) ((hL _).trans (hG.1.powBoundInProof_4 (hG.1.add_le_iterate_succ h₁ h₂))) (by norm_num)
 
 theorem valueNonneg_40 (P : Pair) {F : Type} [Field F] [NumberField F] (y : Fin (P.M + 1) → F) :
     0 ≤ P.heightOneSpectrumValuation y := by
@@ -47,9 +47,9 @@ theorem aevalIdentityLeMax (k : ℕ) {g g' : ℕ} (h : g ≤ g') {x : ℝ} (hx :
 
 theorem sizeBoundBoundedDegree_2 (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (hF : PairCondition_10 G) (hV : RegularConditionCondition L) :
     ProConditionPairConditionCondition G' := by
-  intro g P T m k N f p q hfb differentiableOnEqExp hp hq F _ _ y hy
+  intro g P T m k N f p q hfb argumentInProof_397 hp hq F _ _ y hy
   have hg := sizeBound_3 hG g
-  rcases hV (G g) P T m k N f p q (hsizeExceptional hg hfb) (hF g P T m k N f hfb.1 differentiableOnEqExp)
+  rcases hV (G g) P T m k N f p q (hsizeExceptional hg hfb) (hF g P T m k N f hfb.1 argumentInProof_397)
     (fun i => boundedDegree hg (hp i)) hq F y hy with hE | hI
   · exact Or.inl (exceptionalInProof (leRflLe_4 hG hL g) hE)
   · refine Or.inr (hI.trans ?_)
@@ -63,9 +63,9 @@ theorem sizeBoundBoundedDegree_2 (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (hF 
 
 theorem sizeBoundBoundedDegree (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (hF : PairCondition_10 G) (hV : PairMvPolynomialCondition L) :
     ProCondition_3 G' := by
-  intro g P T m k N f p q hfb differentiableOnEqExp hp hq F _ _ y hy
+  intro g P T m k N f p q hfb argumentInProof_397 hp hq F _ _ y hy
   have hg := sizeBound_3 hG g
-  rcases hV (G g) P T m k N f p q (hsizeExceptional hg hfb) (hF g P T m k N f hfb.1 differentiableOnEqExp)
+  rcases hV (G g) P T m k N f p q (hsizeExceptional hg hfb) (hF g P T m k N f hfb.1 argumentInProof_397)
     (fun i => boundedDegree hg (hp i)) hq F y hy with hE | hI
   · exact Or.inl (exceptionalInProof (addBound_704 hG hL g _) hE)
   · refine Or.inr (hI.trans ?_)
@@ -77,9 +77,9 @@ theorem sizeBoundBoundedDegree (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (hF : 
 
 theorem sizeBoundInl_2 (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (hF : PairCondition_10 G) (hV : RegularCondition L) :
     PairCondition_7 G' := by
-  intro g P T m f hfb differentiableOnEqExp hind F _ _ y hy
+  intro g P T m f hfb argumentInProof_397 hind F _ _ y hy
   have hg := sizeBound_3 hG g
-  rcases hV (G g) P T m f (hsizeExceptional hg hfb) (hF g P T m 0 _ f hfb.1 differentiableOnEqExp) hind F y hy with hE | hI
+  rcases hV (G g) P T m f (hsizeExceptional hg hfb) (hF g P T m 0 _ f hfb.1 argumentInProof_397) hind F y hy with hE | hI
   · exact Or.inl (exceptionalInProof (leRflLe_4 hG hL g) hE)
   · refine Or.inr (hI.trans ?_)
     have hA : (L (G g) : ℝ) ≤ G' g := by exact_mod_cast leRflLe_4 hG hL g
@@ -93,9 +93,9 @@ theorem sizeBoundInl_2 (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (hF : PairCond
 
 theorem sizeBoundInl (hG : Lift G G') (hL : ∀ b, L b ≤ G b) (hF : PairCondition_10 G) (hV : RegularPairCondition L) :
     PairCondition_8 G' := by
-  intro g P T m f hfb differentiableOnEqExp hind F _ _ y hy
+  intro g P T m f hfb argumentInProof_397 hind F _ _ y hy
   have hg := sizeBound_3 hG g
-  rcases hV (G g) P T m f (hsizeExceptional hg hfb) (hF g P T m 0 _ f hfb.1 differentiableOnEqExp) hind F y hy with hE | hI
+  rcases hV (G g) P T m f (hsizeExceptional hg hfb) (hF g P T m 0 _ f hfb.1 argumentInProof_397) hind F y hy with hE | hI
   · exact Or.inl (exceptionalInProof (addBound_704 hG hL g _) hE)
   · refine Or.inr (hI.trans ?_)
     have hA : (L (G g) : ℝ) ≤ G' g := by exact_mod_cast leRflLe_4 hG hL g

@@ -17,7 +17,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
   classical
   obtain ⟨c₁, ta⟩ := subgroupInProof_6.tor ta D
   obtain ⟨c₂, logBound_4⟩ := logBound_4 D
-  obtain ⟨c₀, hc⟩ : ∃ c₀, c₀ = (2 * D.n + 3).factorial * (isKillingDistinct D.L ℤ).det.natAbs := ⟨_, rfl⟩
+  obtain ⟨c₀, hc⟩ : ∃ c₀, c₀ = (2 * D.n + 3).factorial * (killingMatrix D.L ℤ).det.natAbs := ⟨_, rfl⟩
   refine ⟨c₁ + (c₁ + 2) * c₂ + 1 + c₀ + 2 * D.n, fun k y R U t B _ G p v σ E x w 𝔱 δ₀ sumLeIsNonarchimedean h => ?_⟩
   obtain ⟨-, N₀, z, f, d₁, n0, ta⟩ := ta h
   have nm := (subgroupInProof_6.powIdentity_19 st G h).2 _ ((ta.ker _).1.2 (valueEqZero_5 _))
@@ -46,7 +46,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
       ‖u⁻¹.1 * ((existsCastSubmatrix l (existsIsUnitFactorial (w N)))⁻¹.1 * canonicalHeights_3 (isAlgebraicIff (γ N)) * (existsCastSubmatrix l (existsIsUnitFactorial (w N))).1) * u.1‖ ≤ 1 := fun l m M M0 countableMvPolynomial => by
     obtain ⟨nd, W, w1Impl, pderivGt⟩ := (hB l).1 m
     obtain ⟨W', hSuccIdentity, w2Impl, -, -, submoduleExpSym⟩ := prodEqZero D _ _ y R σ p v r₀ γ c E e' x w 𝔱 δ₀ δ p3Impl mk hAppIdentity_4 l (factorialBound l m).2
-    obtain rfl := matrixEqRowCoordinates w1Impl hSuccIdentity v.hp.1 p3Impl (factorialBound l m).2
+    obtain rfl := limit_unique w1Impl hSuccIdentity v.hp.1 p3Impl (factorialBound l m).2
     have submoduleInProof_20 := subgroupInProof_6.isFractionRingIsAlgebraicIffMem_3 w1Impl v.hp.1 p3Impl (factorialBound l m).2 _ fun M q => subgroupInProof_6.canonicalHeightsMembership (h1 M q)
     simp only [hc, l.2.dvd_mul, not_or] at nd
     obtain ⟨s, q, A, s1, s2, s3Impl, s4Impl, cardGt, synthInstanceCheckSynthOrder⟩ := logBound_4 l M nd.1.1.1.2 M0 countableMvPolynomial
@@ -164,7 +164,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
     have := Nat.pow_pos (n := c₁) (show 0 < Y by omega)
     rw [pow_add]; omega
   refine ⟨d₁ * d₂ * N₁ * c₀, fin.toFinset.image (·.1), Nat.mul_pos (Nat.mul_pos (Nat.mul_pos ta.valuationBound_5.1 d2) totalDegreeIffEval.1) (hc ▸ Nat.mul_pos
-    (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))), ?_,
+    (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))), ?_,
     (Nat.pow_le_pow_right two_pos card_image_le).trans (logLeFinrank _ fin.coe_toFinset.le), fun l _ W a b c x m => ?_⟩
   · rw [← hY, pow_add, pow_add, pow_add, pow_add, pow_mul, pow_one]
     exact (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (ta.valuationBound_5.2.1.trans y1Impl) (d3.trans (Nat.pow_le_pow_left y2 _))) (by omega))

@@ -49,9 +49,9 @@ theorem evalIffArithmeticAction {d : MatrixAttributeFromColsData R A ι} {y} : y
     ∃ x, (∀ j, (fun _ => x j) ∈ (U (d.a j)).1) ∧ arithmeticAction M.W d.k x = 0 ∧ arithmeticAction M.W d.p x = y := by
   constructor
   · rintro ⟨x, ⟨hU, hk⟩, rfl⟩
-    exact ⟨x, Sub.submoduleSystemIff.1 (Sub.comapSubmoduleIff_2.1 hU), Sub.subIff_3.1 hk, rfl⟩
+    exact ⟨x, Sub.submoduleSystemIff.1 (Sub.comapIff_2.1 hU), Sub.subIff_3.1 hk, rfl⟩
   · rintro ⟨x, hU, hk, rfl⟩
-    exact ⟨x, ⟨Sub.comapSubmoduleIff_2.2 (Sub.submoduleSystemIff.2 hU), Sub.subIff_3.2 hk⟩, rfl⟩
+    exact ⟨x, ⟨Sub.comapIff_2.2 (Sub.submoduleSystemIff.2 hU), Sub.subIff_3.2 hk⟩, rfl⟩
 
 theorem genIdentity_9 (a : A) : (gen a).eval U = U a := Sub.ext fun y => by
   rw [evalIffArithmeticAction]
@@ -82,7 +82,7 @@ theorem evalIdentity_23 (d d' : MatrixAttributeFromColsData R A ι) : (d.submodu
     exact ⟨Sum.elim x x', Sum.rec hx hx', ⟨hk, hk'⟩, rfl⟩
 
 theorem directSumSubmodulesEqEval (d : MatrixAttributeFromColsData R A ι) (d' : MatrixAttributeFromColsData R A κ) : (d.directSumSubmodules d').eval U = (d.eval U).directSum (d'.eval U) := Sub.ext fun y => by
-  simp only [evalIffArithmeticAction, Sub.directSumSubmodulesIffInl, MatrixAttributeFromColsData.directSumSubmodules, arithmeticActionEqElim_2, arithmeticActionEqZero, add_zero, zero_add, elimIff_2]
+  simp only [evalIffArithmeticAction, Sub.directSumIffInl, MatrixAttributeFromColsData.directSumSubmodules, arithmeticActionEqElim_2, arithmeticActionEqZero, add_zero, zero_add, elimIff_2]
   constructor
   · rintro ⟨x, hx, hk, rfl⟩
     exact ⟨⟨_, fun j => hx (.inl j), hk.1, rfl⟩, ⟨_, fun j => hx (.inr j), hk.2, rfl⟩⟩

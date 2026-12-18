@@ -67,7 +67,7 @@ lemma submoduleElim_4 (hp : p.SubringLamCondition) (hψ : p.InjCenterInvariantIn
     adjoinEqTop (∀ g s n, p.src (g, c, s.1) s.2 = some n → (fun j => sl g (s, j)) = 𝓛.matrixNeNatAbs w y n) := by
   subst hx
   rw [submoduleInProof_93, @inlIdentity_3 Val.aevalEqZero_2]
-  refine propextExactsEq ((iffStatementEqProofTypeNeNoneIff (fun i : zMod 𝓛.T × 𝓛.ValuationSubringValuationCondition => p.submoduleInProof_110 c i.1 i.2) (fun i => i.2.isLeft) 𝓛.encodeBound_2
+  refine propextExactsEq ((pairing_iff_forall_eq_val (fun i : zMod 𝓛.T × 𝓛.ValuationSubringValuationCondition => p.submoduleInProof_110 c i.1 i.2) (fun i => i.2.isLeft) 𝓛.encodeBound_2
     𝓛.injectiveInProof_28 (𝓛.matrixNeNatAbs w y) (fun i => ?_) (fun i n hi => ?_) (fun i n hi => ?_)
     (fun i k n => iEqK hp hψ i k) (fun i n => isLeftIdentity_2 hp hψ i)
     fun i n hi li => elimExtendIdentity hψ hγ (sl i.1) hi li).trans ⟨fun h g s n hs => h (g, .inl s) n hs rfl, ?_⟩)

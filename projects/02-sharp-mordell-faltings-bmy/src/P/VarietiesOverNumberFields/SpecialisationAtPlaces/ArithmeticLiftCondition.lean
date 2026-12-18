@@ -15,31 +15,31 @@ def arithmeticLiftCondition_3 (G : ℕ → ℕ) (g : ℕ) : ℕ := (g + 1) * G (
 
 def arithmeticLiftCondition_4 (G : ℕ → ℕ) (e : ℕ → ℕ → ℕ) (g d : ℕ) : ℕ := e (arithmeticLiftCondition_3 G g) d + G (arithmeticLiftCondition_3 G g)
 
-private theorem addBound_28 (hG : ValuationCondition G) (c : ℕ) : c + 2 ≤ G c :=
+private theorem addBound_28 (hG : IsGrowthFunction G) (c : ℕ) : c + 2 ≤ G c :=
   (Nat.le_self_pow (by omega) (c + 2)).trans (hG.2 c)
 
-private theorem powBoundInProof_49 (hG : ValuationCondition G) (c : ℕ) : (c + 2) * (c + 2) ≤ G c := by
+private theorem powBoundInProof_49 (hG : IsGrowthFunction G) (c : ℕ) : (c + 2) * (c + 2) ≤ G c := by
   calc (c + 2) * (c + 2) = (c + 2) ^ 2 := (sq _).symm
     _ ≤ (c + 2) ^ (c + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G c := hG.2 c
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) :
     G^[i] b ≤ G^[j] b :=
   hG.1.monotone_iterate_of_le_map (by have := addBound_28 hG b; omega) hij
 
-private theorem powBoundInProof_753 (hG : ValuationCondition G) {x b k : ℕ} (hx : x ≤ G^[k] b) :
+private theorem powBoundInProof_753 (hG : IsGrowthFunction G) {x b k : ℕ} (hx : x ≤ G^[k] b) :
     G x ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hG.1 hx
 
-private theorem addLePow_100 (hG : ValuationCondition G) {x y b k : ℕ} (hx : x ≤ G^[k] b)
+private theorem addLePow_100 (hG : IsGrowthFunction G) {x y b k : ℕ} (hx : x ≤ G^[k] b)
     (hy : y ≤ G^[k] b) :
     x + y ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
   have := powBoundInProof_49 hG (G^[k] b)
   nlinarith
 
-private theorem mulLePow_36 (hG : ValuationCondition G) {x y b k : ℕ} (hx : x ≤ G^[k] b)
+private theorem mulLePow_36 (hG : IsGrowthFunction G) {x y b k : ℕ} (hx : x ≤ G^[k] b)
     (hy : y ≤ G^[k] b) :
     x * y ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
@@ -47,13 +47,13 @@ private theorem mulLePow_36 (hG : ValuationCondition G) {x y b k : ℕ} (hx : x 
   have := Nat.mul_le_mul hx hy
   nlinarith
 
-private theorem factorialBound_41 (hG : ValuationCondition G) (n : ℕ) : n.factorial ≤ G n :=
+private theorem factorialBound_41 (hG : IsGrowthFunction G) (n : ℕ) : n.factorial ≤ G n :=
   calc n.factorial ≤ n ^ n := Nat.factorial_le_pow n
     _ ≤ (n + 2) ^ n := Nat.pow_le_pow_left (by omega) n
     _ ≤ (n + 2) ^ (n + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G n := hG.2 n
 
-private theorem addLePow_107 (hG : ValuationCondition G) {g b : ℕ} (hg : g ≤ b) :
+private theorem addLePow_107 (hG : IsGrowthFunction G) {g b : ℕ} (hg : g ≤ b) :
     g + 1 ≤ G^[1] b ∧ G (arithmeticLiftCondition_2 G g) ≤ G^[5] b ∧ arithmeticLiftCondition_3 G g ≤ G^[6] b := by
   have h1 : g + 1 ≤ G^[1] b := by
     have := addBound_28 hG g
@@ -68,7 +68,7 @@ private theorem addLePow_107 (hG : ValuationCondition G) {g b : ℕ} (hg : g ≤
   refine ⟨h1, h5, ?_⟩
   exact mulLePow_36 hG (h1.trans (powBoundInProof_6 hG b (by omega))) h5
 
-private theorem factorialLePow_16 (hG : ValuationCondition G) {g d b : ℕ} (hg : g ≤ b) (hd : d ≤ b) :
+private theorem factorialLePow_16 (hG : IsGrowthFunction G) {g d b : ℕ} (hg : g ≤ b) (hd : d ≤ b) :
     G (arithmeticLiftCondition_3 G g + d) + (d * G (arithmeticLiftCondition_2 G g) + 2 * d * (G (arithmeticLiftCondition_2 G g)).factorial) ≤
       G^[9] b := by
   obtain ⟨-, h5, h6Impl⟩ := addLePow_107 hG hg
@@ -91,11 +91,11 @@ private theorem factorialLePow_16 (hG : ValuationCondition G) {g d b : ℕ} (hg 
 private theorem logLeFactorial_5 (d N : ℕ) :
     (d : ℝ) * N + 2 * d * Real.log (N.factorial : ℝ) ≤ (d : ℝ) * N + 2 * d * (N.factorial : ℝ) := by
   have hpos : (0 : ℝ) < N.factorial := by exact_mod_cast N.factorial_pos
-  have differentiableOnEqExp := Real.log_le_sub_one_of_pos hpos
+  have argumentInProof_397 := Real.log_le_sub_one_of_pos hpos
   have hd : (0 : ℝ) ≤ 2 * d := by positivity
   nlinarith
 
-theorem powLeLog (hG : ValuationCondition G) (e : ℕ → ℕ → ℕ) (g d : ℕ) :
+theorem powLeLog (hG : IsGrowthFunction G) (e : ℕ → ℕ → ℕ) (g d : ℕ) :
     g + 1 ≤ arithmeticLiftCondition_2 G g ∧ G (G (G g)) ≤ arithmeticLiftCondition_2 G g ∧ 0 < G (arithmeticLiftCondition_2 G g) ∧ G (arithmeticLiftCondition_2 G g) ≤ arithmeticLiftCondition_3 G g ∧
       (g + 1) * G (arithmeticLiftCondition_2 G g) ≤ arithmeticLiftCondition_3 G g + 1 ∧ e (arithmeticLiftCondition_3 G g) d ≤ arithmeticLiftCondition_4 G e g d ∧
       G (arithmeticLiftCondition_2 G g) ≤ arithmeticLiftCondition_4 G e g d := by
@@ -173,7 +173,7 @@ theorem powLeLog_2 {G' : ℕ → ℕ} (h : Lift G G') (g d : ℕ) :
     have hn := (factorialLePow_16 hG (Nat.le_add_right g d) (Nat.le_add_left d g)).trans hb
     have hn' := (Nat.cast_le (α := ℝ)).2 hn
     have hE := logLeFactorial_5 d (G (arithmeticLiftCondition_2 G g))
-    have differentiableOnEqExp : 0 ≤ Real.log ((G (arithmeticLiftCondition_2 G g)).factorial : ℝ) := Real.log_natCast_nonneg _
+    have argumentInProof_397 : 0 ≤ Real.log ((G (arithmeticLiftCondition_2 G g)).factorial : ℝ) := Real.log_natCast_nonneg _
     push_cast at hn'
     have hE0 : (0 : ℝ) ≤
         d * G (arithmeticLiftCondition_2 G g) + 2 * d * Real.log ((G (arithmeticLiftCondition_2 G g)).factorial : ℝ) := by

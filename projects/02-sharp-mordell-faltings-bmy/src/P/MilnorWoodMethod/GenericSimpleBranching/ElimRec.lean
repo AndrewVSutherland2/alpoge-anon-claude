@@ -6,7 +6,7 @@ open Set Filter Topology Metric
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData)
 open PointedCurveAlgebra (shift)
 
 variable {g k : ℕ}

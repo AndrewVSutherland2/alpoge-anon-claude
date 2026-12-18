@@ -20,7 +20,7 @@ theorem impImpLeft {f} (h : SubringMonoCondition m R f) (l : R ≤ R') : Subring
 theorem minpolyIdentityActEq (e : Ext m m') (y i) : inlEqPow m' y i = inlEqPow m (e.x y) (e.κ i) := (congrArg _ (e.minpolyIdentity.1 i)).trans ((e.act y).2.2 _)
 theorem notForallPts (e : Ext m m') (h : ModelElimCondition m R) : ModelElimCondition m' R := by
   obtain ⟨⟨h1, h2, h3, h4, h5, h6Impl⟩, h7⟩ := h
-  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T'.hNeInProof_2.1)
+  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T'.nu_ne_zero_and_weight_one.1)
   obtain ⟨c, k, -⟩ := ((m'.pts _).1 ⟨x, rfl⟩).1
   obtain ⟨I, n, -⟩ := m'.imm x
   have j := aevalEqDiagonal (IntegralExpansions.P.matrixInProof_181 I) (.mk0 2 two_ne_zero) x
@@ -54,7 +54,7 @@ theorem inrGt_3 {D : Dt} {o : SubgroupMatRangeMatData T D} {C : D.BaseBaseIsAlge
     exact ⟨fun z => let ⟨i, n⟩ := m.valueNeZero_12 x; n (by rw [q, z, zero_mul]), q⟩
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem matrixGt_84 (B : ContainsSpecialLinearImpl R) (L : matrixInProof_25 T T') {e : m.κ → ℕ} {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ}
+theorem matrixGt_84 (B : IsLarge R) (L : matrixInProof_25 T T') {e : m.κ → ℕ} {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ}
     {f : m.κ → Fin a → Fin r} {f' : m'.κ → Fin a' → Fin r'} {π : T'.X → Y} (p : ∀ x, π x ∈ U) (injectiveIdentity : ∀ y ∈ U, ∃ x, ∀ u : ℂˣ, π (u • x) = y)
     (v : ∀ x, ∃ s ≠ 0, ∀ i, inlEqPow m (L.l x) i = s * ∏ k, θ (π x) (f i k)) (v' : ∀ x, ∃ s ≠ 0, ∀ i, inlEqPow m' x i = s * ∏ k, θ' (π x) (f' i k))
     (g : ElimCardValuationSubringCondition R (MatrixCardCondition U θ' θ)) (l : r ≤ R ∧ r' ≤ R ∧ a ≤ R ∧ a' ≤ R ∧ Fintype.card m.κ ≤ R ∧ Fintype.card m'.κ ≤ R ∧ ∀ i, e i ≤ R) :

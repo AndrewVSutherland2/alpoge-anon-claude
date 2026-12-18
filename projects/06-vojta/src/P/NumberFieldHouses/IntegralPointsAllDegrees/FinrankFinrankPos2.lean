@@ -210,12 +210,12 @@ theorem finrankFinrankPos_9 : NumberFieldAbcStatementCondition := by
   have hexpImpl : 3 * μ * c ≤ Real.exp (∑ i ∈ s, AbcStatement.ht (x i) + 2 * cfInProof_2 F) := by
     rw [hc, ← Real.exp_log (by positivity : (0 : ℝ) < 3 * μ), ← Real.exp_add]
     exact Real.exp_le_exp.2 (by linarith [logLeMul_8 (F := F)])
-  obtain ⟨finsuppStrictBound⟩ := (inferInstance : Nonempty (InfinitePlace F))
+  obtain ⟨argumentInProof_399⟩ := (inferInstance : Nonempty (InfinitePlace F))
   refine ⟨m, y, fun h0 => ?_, ?_, fun i hi => ⟨hy i hi, ?_⟩⟩
-  · have h1 := (hu finsuppStrictBound).1
+  · have h1 := (hu argumentInProof_399).1
     rw [← hmuImpl, h0] at h1
     simp only [map_zero] at h1
-    linarith [mul_pos hMinpolyIdentity_3 (hNpos finsuppStrictBound)]
+    linarith [mul_pos hMinpolyIdentity_3 (hNpos argumentInProof_399)]
   · exact bBound_44 m hB0 (houseLeB_4 _ fun w => (hLogIdentity_57 w).trans hexpImpl)
   · exact bBound_44 (y i) hB0 (houseLeB_4 _ fun w => (elimDistinctLeAtTop i hi w).trans hexpImpl)
 

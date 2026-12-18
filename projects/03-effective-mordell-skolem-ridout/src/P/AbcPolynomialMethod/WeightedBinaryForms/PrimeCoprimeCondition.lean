@@ -24,7 +24,7 @@ def PrimeEvalIdentityCondition : Prop := ∀ (p : ℕ) [Fact p.Prime] (a b : ℕ
   evalIdentity_38 p a b x (Polynomial.C f) = eval (fun i => (x i : intermediateFieldAlgebraicClosure p)) f
 
 def PrimeSupIdentityCondition : Prop := ∀ (p : ℕ) [Fact p.Prime] (a b E : ℕ) (Q : submoduleBinaryPolynomial p), CoeffIsWeightedHomogeneousCondition p a b E Q →
-  supIdentity p a b Q ∈ submoduleDep p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) ((E : ℝ) / p)
+  supIdentity p a b Q ∈ submoduleDep p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) ((E : ℝ) / p)
 
 def PrimeSubmoduleDepCondition_6 : Prop := ∀ (p : ℕ) [Fact p.Prime] (ω : Fin 2 → ℝ) (n : ℕ) (F : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent) (G A : ℕ → idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent)
   (w : ℝ) (g : ℕ → ℝ), F ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) ω w → (∀ j, G j ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) ω (g j)) →
@@ -153,7 +153,7 @@ def PrimeMvPolynomialCondition_18 : Prop := ∀ (p : ℕ) [Fact p.Prime] (a b δ
   (∀ l m : ZMod p, IsRelPrime (ContainsSpecialLinearCardCondition_3 p l m Φ) (castRingHomInProof p Φ) → (a = b ∨ l * m = 0) →
     IsWeightedHomogeneousArithmetic p a b (castRingHomInProof p Φ) (polynomialAlgebraMap p a b l m Φ) (p * ν) Q) →
   ∀ i : Fin 2, ∃ (K : ℕ) (A : ℕ → idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent), K ≤ (δ + ν + 2) ^ 3 ∧
-    (∀ j, A j ∈ submoduleDep p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) ((E : ℝ) / p + arithmeticRoth_51 a b i * K - δ * ν)) ∧
+    (∀ j, A j ∈ submoduleDep p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) ((E : ℝ) / p + wtReal a b i * K - δ * ν)) ∧
     grpOver p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (X i) ^ K * supIdentity p a b Q = ∑ j ∈ Finset.range (ν + 1),
       (wittVectorSubfield_4 p Φ).coeff 0 ^ (p * (ν - j)) * (wittVectorSubfield_4 p Φ).coeff 1 ^ j * A j
 

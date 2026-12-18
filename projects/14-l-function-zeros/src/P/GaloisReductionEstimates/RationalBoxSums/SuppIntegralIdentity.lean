@@ -10,7 +10,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCo
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 
@@ -31,11 +31,11 @@ theorem submoduleSystem_16 {R : Type} [CommRing R] {M : SubmoduleSystem R} {𝒰
 theorem existsSubToFinset (h : Ext L) {y : h.W.M.F} (hy : h.RangeStepCondition y) : ∃ I : Finset MixedAlphabetIndex, RenamingDisjointCondition I y := by
   classical
   let f : h.W.M.Sub Unit → Finset MixedAlphabetIndex := fun S =>
-    if hS : h.W.IsStepGenerated S then (existsSubmoduleSystem (W := h.W) hS).choose else ∅
+    if hS : h.W.IsStepGenerated S then (exists_finset_generatedBy (W := h.W) hS).choose else ∅
   refine ⟨hy.1.toFinset.biUnion f, moveIdentity_3 fun t => FiniteMassSubmoduleSystem.aMembership_7 ?_⟩
   have hw : h.W.IsStepGenerated (y.step t) := hy.2 t
   have hf : SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration h.W.F (f (y.step t))) Unit (y.step t) := by
-    simp only [f, hw, ↓reduceDIte]; exact (existsSubmoduleSystem (W := h.W) hw).choose_spec
+    simp only [f, hw, ↓reduceDIte]; exact (exists_finset_generatedBy (W := h.W) hw).choose_spec
   exact submoduleSystem_16 (moveSubset (W := h.W) (Finset.subset_biUnion_of_mem f
     (hy.1.mem_toFinset.mpr ⟨t, rfl⟩))) hf
 
@@ -107,7 +107,7 @@ theorem ncardCard (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMaskD
       (w.surjectiveIffValuation p).isUnitIffEval (boxSum Finset.univ fun i => t p (pairVariables (moveVar g (elimInProof_4 i)) (moveVar g (submoduleInProof_680 i)))) := by
     intro p hp
     show (w.aevalEqValuationSubring p).shiftBoundSubtype g (ν.n p) = _
-    rw [hMem_29 p hp, ← SubmoduleMaskElimMaskData.artinLSeriesEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix, spanIdentity_2]
+    rw [hMem_29 p hp, ← SubmoduleMaskElimMaskData.realizeCentered_equivariant, ← GaussianGeometry.arithmeticActionLeftMulMatrix, spanIdentity_2]
     congr 2
     funext i
     exact (ht p).eqv g _ (hIndepEqAlgebraicIndependent i)
@@ -117,11 +117,11 @@ theorem ncardCard (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMaskD
   have hS : S = N * (w.algebraMapInProof * R + 2) := rfl
   have hRS : R ≤ S := by rw [hS]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * R / δ) := Real.log_nonneg (by rw [le_div_iff₀ hδ]; linarith)
-  have differentiableOnEqExp : Real.log (2 * R / δ) ≤ Real.log (2 * S / δ) :=
+  have argumentInProof_397 : Real.log (2 * R / δ) ≤ Real.log (2 * S / δ) :=
     Real.log_le_log (by positivity) (div_le_div_of_nonneg_right (by linarith) hδ.le)
   have homogeneousComponentMemMove : N * (w.algebraMapInProof * R * Real.log (2 * R / δ)) ≤ N * w.algebraMapInProof * S * Real.log (2 * S / δ) := by
     have h1 : w.algebraMapInProof * R * Real.log (2 * R / δ) ≤ w.algebraMapInProof * S * Real.log (2 * S / δ) :=
-      mul_le_mul (mul_le_mul_of_nonneg_left hRS (by linarith)) differentiableOnEqExp hLogNonneg (by nlinarith)
+      mul_le_mul (mul_le_mul_of_nonneg_left hRS (by linarith)) argumentInProof_397 hLogNonneg (by nlinarith)
     nlinarith
   have hmgImpl : powLeAdd = 2 * (N * w.algebraMapInProof * S * Real.log (2 * S / δ)) := by
     show 2 * N * w.algebraMapInProof * S * Real.log (2 * S / δ) = _; ring
@@ -143,4 +143,4 @@ theorem ncardCard (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMaskD
     rw [hmgImpl]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -36,7 +36,7 @@ theorem readIdentity_3 (q : Matrix μ ι ℚ) {U : ι → M.toSubmoduleSystem.Su
   classical
   have hV i : U i ⊔ B ≤ A := sup_le (hU i) hBA
   have hc (i : ι) : columnImage (fun m => q m i) (U i ⊔ B) ⊔ pow μ B ≤ pow μ A :=
-    sup_le ((scalarColumnImageBound _ _).trans (SubmoduleSystem.Sub.spanBound_2 (hV i))) (SubmoduleSystem.Sub.spanBound_2 hBA)
+    sup_le ((columnImageBound _ _).trans (SubmoduleSystem.Sub.spanBound_2 (hV i))) (SubmoduleSystem.Sub.spanBound_2 hBA)
   have key (s : Finset ι) :
       W.read μ ((s.sup fun i => columnImage (fun m => q m i) (U i ⊔ B)) ⊔ pow μ B) =
       s.sup fun i => columnImage (fun m => q m i) (W.read Unit (U i ⊔ B)) := by
@@ -50,16 +50,16 @@ theorem readIdentity_3 (q : Matrix μ ι ℚ) {U : ι → M.toSubmoduleSystem.Su
         ((hV j).trans_eq (nIdentity A).symm))
   refine Eq.trans (congrArg _ (le_antisymm (sup_le_sup_right (bBound_7 fun i => ?_) _)
     (sup_le (bBound_7 fun i => ?_) le_sup_right))) (key univ)
-  · exact (scalarColumnImageInclusion _ le_sup_left).trans (scalarColumnImageBound_4 q (fun i => U i ⊔ B) i)
-  · rw [scalarColumnImageIdentity]
-    exact sup_le ((scalarColumnImageBound_4 q U i).trans le_sup_left) ((scalarColumnImageBound _ _).trans le_sup_right)
+  · exact (columnImageInclusion _ le_sup_left).trans (columnImageBound_4 q (fun i => U i ⊔ B) i)
+  · rw [columnImageIdentity]
+    exact sup_le ((columnImageBound_4 q U i).trans le_sup_left) ((columnImageBound _ _).trans le_sup_right)
 
 theorem readIdentity_4 (p : Matrix κ μ ℚ) {K : κ → M.toSubmoduleSystem.Sub Unit} (hB : ∀ k, B ≤ K k)
     (hA : ∀ k, K k ≤ A) : W.read μ (pow μ A ⊓ mvPolynomialIffEval p K) = mvPolynomialIffEval p fun k => W.read Unit (K k) := by
   classical
   have hMatrixBound_13 := SubmoduleSystem.Sub.spanBound_2 (ι := μ) hBA
   have hr k : pow μ B ≤ (K k).comap fun _ m => p k m :=
-    comapSubmoduleIff_3.1 ((arithmeticActionSumMemLe _ B).trans ((nIdentity B).trans_le (hB k)))
+    comapIff_3.1 ((arithmeticActionSumMemLe _ B).trans ((nIdentity B).trans_le (hB k)))
   suffices ∀ s : Finset κ, W.read μ (pow μ A ⊓ s.inf fun k => (K k).comap fun _ m => p k m) =
       s.inf fun k => (W.read Unit (K k)).comap fun _ m => p k m from this univ
   intro s

@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory
+namespace ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory
 
 open NumberField IsDedekindDomain
 
@@ -101,4 +101,4 @@ theorem cardIdentity_74 [IsGalois K L] (v : HeightOneSpectrum (𝓞 K)) (j : ℕ
   congr 1
   ring
 
-end ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory
+end ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory

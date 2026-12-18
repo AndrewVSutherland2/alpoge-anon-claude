@@ -1,6 +1,6 @@
 import P.AbcRelativeForms.TaylorHenselLifting.IsAdmissible
 import P.FixedDegreeWittMethod.BlowupSubstitution.Shift
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialCondition
 
 namespace Arithmetic.V.GrowthSteps
@@ -47,7 +47,7 @@ structure MaxFieldWideLeafData : Prop where
 theorem bGtLtSuccSelf (s : MaxFieldWideLeafData)
     (maxInProof_9 : RationalAbc.UniformCriterionBudget IntegerPrimeVanishingCriterion (AbcPolynomialMethod.towerConstantsSize AbcPolynomialMethod.arithmeticInProof_7)) (pass : BlockSizeCardCondition blockSize)
     (clear : WittTaylorExpansion.PrimeCharPCondition_8) (elim : WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData) (lifts : IdealMvPolynomialCondition_9) (sizes : FinitePlaceCoreTheory.NumberFieldInfinitePlaceCondition_4) (a : ℕ) :
-    ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
+    HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
   have up : ∀ i j, i < j → MatrixTranslateIsSymmPhaseCases a (existsLogCard a i) (existsLogCard a j) := fun _ _ h => bGtPowLePowRight s.bGt h
   have leaf : ∀ {P}, IntermediateFieldSubmoduleMatrixData P → ∀ j, P (existsLogCard a (j + 1)) := fun h j => h a _ _ (up 0 _ j.succ_pos)
   have matrixEqFinitePlace : ∀ b Q, existsLogCard a 2 (b + Q) ≤ (Q + 2) ^ existsLogCard a 2 b := fun b Q => by

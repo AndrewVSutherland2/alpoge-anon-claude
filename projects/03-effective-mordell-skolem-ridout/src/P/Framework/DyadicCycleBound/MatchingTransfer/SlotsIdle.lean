@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.SumProductFormulas.AddMonoidAlgebraSi
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -160,4 +160,4 @@ lemma addLeCard_5 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ ide
   omega
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

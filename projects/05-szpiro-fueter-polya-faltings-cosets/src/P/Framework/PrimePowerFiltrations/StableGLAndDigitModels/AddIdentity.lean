@@ -13,10 +13,10 @@ variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {Γ : Type} [
 
 theorem lamEqFinrankIdentity {a c : (MixedSampleSpace → Γ) → W.M.F} (ha : IsCenteredEquivariant a) (hc : IsCenteredEquivariant c) (flat : Le c c)
     (compl : ∀ E, IsUniformLocal E → a E ⊞₂ c E = entropyFiltration W E) {E E' : MixedSampleSpace → Γ} (hE : IsUniformLocal (pairVariables E E')) :
-    ∃ a', a E' ⊞₂ a' = 0 ∧ (∀ v, IsFixedByStabilizer E v → RadialMetricAction.IdealIndRenameBindData (a E') a' v) ∧
-      (∀ x, IsFixedByStabilizer E' x → IsPolarToInvariants x → conePairing x (entropyFiltration W E') ≤ conePairing x (a E') + conePairing x (c E') → RadialMetricAction.IdealIndRenameBindData (a E') a' x) ∧
+    ∃ a', a E' ⊞₂ a' = 0 ∧ (∀ v, IsFixedByStabilizer E v → RadialMetricAction.ConePairingsCancelAt (a E') a' v) ∧
+      (∀ x, IsFixedByStabilizer E' x → IsPolarToInvariants x → conePairing x (entropyFiltration W E') ≤ conePairing x (a E') + conePairing x (c E') → RadialMetricAction.ConePairingsCancelAt (a E') a' x) ∧
       ∀ b, IsFixedByStabilizer (fun ω => E ω + E' ω) b → IsPolarToInvariants b →
-        conePairing b (entropyFiltration W fun ω => E ω + E' ω) ≤ conePairing b (c fun ω => E ω + E' ω) → RadialMetricAction.IdealIndRenameBindData (a E') a' b := by
+        conePairing b (entropyFiltration W fun ω => E ω + E' ω) ≤ conePairing b (c fun ω => E ω + E' ω) → RadialMetricAction.ConePairingsCancelAt (a E') a' b := by
   obtain ⟨Z, -, hZImpl⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity hZImpl.symm
   have u₁ := submoduleSubmoduleHA hE
@@ -41,7 +41,7 @@ theorem lamEqFinrankIdentity {a c : (MixedSampleSpace → Γ) → W.M.F} (ha : I
     ⟨(polynomialIffMatrixCondition ind (matrixCondition u₁.1) F₁ (hc.eqv.aevalEqU lamSubmodule)).2 (hc.isCentered _ lamSubmodule),
       (subringIsClosed B).1.box _ (hBoxIdentity _ F₁) _ (hLamIdentity_9 _ (hc.eqv.aevalEqU lamSubmodule))⟩ sum
   have par : ∀ u, B.subringInProof_3 u → conePairing u (entropyFiltration W E ⊞₂ entropyFiltration W E') ≤ conePairing u (a E') + conePairing u (entropyFiltration W E ⊞₂ c E') →
-      RadialMetricAction.IdealIndRenameBindData (a E') ((entropyFiltration W E ⊞₂ c E') ⊞₂ B.existsCharZeroIsAlgClosed W) u := fun u hu h =>
+      RadialMetricAction.ConePairingsCancelAt (a E') ((entropyFiltration W E ⊞₂ c E') ⊞₂ B.smulNegCoordinateFiltration W) u := fun u hu h =>
     (topInProof.sEqStep u).1 ((comapBound u hu).2 (top ▸ h))
   refine ⟨_, topInProof, fun v hvImpl => par v (hBoxIdentity v hvImpl) ?_, fun x hx hN h => par x (hLamIdentity_9 x hx) ?_,
     fun b hb hN h => par b (hBoxIdentity_2 b hb) ?_⟩
@@ -77,11 +77,11 @@ theorem addIdentity_56 {a c x b : (MixedSampleSpace → Γ) → W.M.F} (ha : IsC
   have aIdentity_69 := (submoduleMatrixIsClosed (X := W.M.F) E').1.smul ϱ _ (ha.eqv.aevalEqU lamSubmodule)
   have split : (x E' ⊞₂ ϱ • a E') ⊞₂ (x S ⊞₂ b S) = (x E' ⊞₂ (x S ⊞₂ b S)) ⊞₂ ϱ • a E' := by
     rw [boxMidIdentityEq, (distIdentity_3 ind₂.symm (hxb.isCentered _ u₃) (hxb.eqv.aevalEqU u₃) (hx.eqv.aevalEqU lamSubmodule) aIdentity_69).2, boxMidIdentityEq _ (x E')]
-  have comapBoundZeroLeOneLe : RadialMetricAction.IdealIndRenameBindData (a E') a' (x E' ⊞₂ (x S ⊞₂ b S)) := by
+  have comapBoundZeroLeOneLe : RadialMetricAction.ConePairingsCancelAt (a E') a' (x E' ⊞₂ (x S ⊞₂ b S)) := by
     rw [(distIdentity_3 ind₂ (hx.isCentered _ lamSubmodule) (hx.eqv.aevalEqU lamSubmodule) (hx.eqv.aevalEqU u₃) (hb.eqv.aevalEqU u₃)).2, boxMidIdentityEq (x E'),
       eqvInProof_58 E E' hE]
-    exact RadialMetricAction.IdealIndRenameBindData.box topInProof
-      (RadialMetricAction.IdealIndRenameBindData.box topInProof (hTopFlat_3 _ (hx.eqv.aevalEqU u₁)) (hTopFlat _ (hx.eqv.aevalEqU lamSubmodule) (hx.isCentered _ lamSubmodule) (add _ lamSubmodule)))
+    exact RadialMetricAction.ConePairingsCancelAt.box topInProof
+      (RadialMetricAction.ConePairingsCancelAt.box topInProof (hTopFlat_3 _ (hx.eqv.aevalEqU u₁)) (hTopFlat _ (hx.eqv.aevalEqU lamSubmodule) (hx.isCentered _ lamSubmodule) (add _ lamSubmodule)))
       (hTopFlat_2 _ (hb.eqv.aevalEqU u₃) (hb.isCentered _ u₃) (disjointSpan _ u₃))
   have shift : x E' ⊞₂ (x S ⊞₂ b S) = x E ⊞₂ (x S ⊞₂ b S) := by
     have := le (fun ω => -E ω) S (submoduleIndep (addGt_2 hE) ((Equiv.neg Γ).prodCongr (Equiv.refl Γ)))
@@ -89,7 +89,7 @@ theorem addIdentity_56 {a c x b : (MixedSampleSpace → Γ) → W.M.F} (ha : IsC
   have cone := submoduleMatrixIsClosed (X := W.M.F) E
   rw [projFixedByStabilizer, projectionToBase_congr cone.1 cone.2 (z' := x E) fun v hvImpl => ?_]
   · exact projEqX (cone.1.projIdentitySmul cone.2) (hx.eqv.aevalEqU u₁)
-  · rw [split, matrixIdentity, RadialMetricAction.IdealIndRenameBindData.matrixBound (valueEqZero_12 topInProof ϱ) (comapBoundZeroLeOneLe.stepCondition ϱ) ((hTopFlat_3 v hvImpl).stepCondition ϱ), shift,
+  · rw [split, matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound (valueEqZero_12 topInProof ϱ) (comapBoundZeroLeOneLe.stepCondition ϱ) ((hTopFlat_3 v hvImpl).stepCondition ϱ), shift,
       matrixIdentity v, matrixIdentity v, matrixEqZero_3 (indepInProof_6 hE).symm ((ha.isCentered _ lamSubmodule).smul ϱ) aIdentity_69 hvImpl, add_zero, boxMidIdentityEq,
       matrixIdentity_167 hIndepEqMono_15.symm (hxb.isCentered _ u₃) (hxb.eqv.aevalEqU u₃) (hx.eqv.aevalEqU u₁) hvImpl]
 

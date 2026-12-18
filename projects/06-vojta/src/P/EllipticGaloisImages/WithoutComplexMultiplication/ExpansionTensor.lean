@@ -112,7 +112,7 @@ theorem existsSubtypeIsomorphic {κ : Type} [Finite κ] {b : κ → ℍ → ℂ}
     (hu : ∀ k e, σ' (β k e) = β (u k) e) (τ : ℍ) :
     ∃ τ', modularFormDiscriminant τ' = σ (modularFormDiscriminant τ) ∧ ∀ k, σ (b k τ) = b (u k) τ' := by
   have hb : ∀ i j, b i = b j ↔ β i = β j := fun i j => ⟨fun h => funext fun k =>
-    Subtype.ext (congrFun ((ex i).isomorphicImpl (h ▸ ex j)) k), fun h => fIdentity_48 (ex i) (h ▸ ex j)⟩
+    Subtype.ext (congrFun ((ex i).unique (h ▸ ex j)) k), fun h => fIdentity_48 (ex i) (h ▸ ex j)⟩
   have m : ∀ a : Set.range b, ∃ i, b i = a.1 := fun a => a.2
   choose x hx using m
   let act : MulAction SL(2, ℤ) (Set.range b) :=
@@ -204,7 +204,7 @@ theorem powGt_60 (C : Core i N A r b β n m R) (c : MvPolynomialSubringCondition
   have lv : ∀ U e, MvPolynomialSubringCondition i U → PolynomialIdentityCondition_3 O p A (γ U e) := fun U e c g => by
     refine ⟨fun l τ => by simp only [γ, C.level g _ l], ?_⟩
     have c' := polynomialIdentity_211 c 1 g
-    rw [show (fun τ => γ U e (g • τ)) = γ _ e from funext fun τ => congrFun ((e2 U _ c).isomorphicImpl (by
+    rw [show (fun τ => γ U e (g • τ)) = γ _ e from funext fun τ => congrFun ((e2 U _ c).unique (by
       convert e2 _ τ c' using 1
       funext t
       rw [← C.continuousPlaceEq U 1 g τ t c, one_smul])) e, e1]

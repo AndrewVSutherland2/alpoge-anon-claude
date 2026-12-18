@@ -1,5 +1,5 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.ProjectiveLineCones.SpanRangeGam
 public import P.WittLinearExtension.ProjectiveLineCones.ToNNRealGt
@@ -74,7 +74,7 @@ theorem coneRevIdentity_6 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U)
     {x : OnePoint (ZMod p) → W.M.F} (hx : ∀ v ∈ N, OnePointInftyCondition (gamSubmoduleZMod S U lam ι r ℓ) (x v))
     (hxl : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (S.spanRange_6 (gam U) lam ι 0 (r + 1)) (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (x v))
     (s : OnePoint (ZMod p)) :
-    fibZMod p N (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
+    fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
         (submoduleZMod_53 ι r) (ℓ v) ⊞₂ x v) s =
       coneRev S 1 (coneGam_3 r U (onePointZMod_7 N a) (∑ v ∈ N, (b v + (r : ℝ≥0) * a v / 2))) (submoduleZMod_53 ι r) (ℓ (onePointZMod_14 N a s)) ⊞₂
         fibZMod p N x s := by
@@ -83,17 +83,17 @@ theorem coneRevIdentity_6 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U)
   have hZN : S.wittVector_4 (gam U) ι (low p 0 (r + 1)) ⊞₂ S.spanRange_6 (gam U) lam ι 0 (r + 1) = 0 := ihInProof_2
   have hNZ : S.spanRange_6 (gam U) lam ι 0 (r + 1) ⊞₂ S.wittVector_4 (gam U) ι (low p 0 (r + 1)) = 0 := by
     rw [ZeroSmulMetricSpaceTheory.boxMidIdentityEq]; exact hZN
-  have hP : ∀ u : SpecAlgebraicClosureCarrier, RadialMetricAction.IdealIndRenameBindData (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (S.spanRange_6 (gam U) lam ι 0 (r + 1))
+  have hP : ∀ u : SpecAlgebraicClosureCarrier, RadialMetricAction.ConePairingsCancelAt (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (S.spanRange_6 (gam U) lam ι 0 (r + 1))
       (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) u) := fun u =>
     (LevelLift.evalIffSmul_2 ihInProof_2.symm (IsOpenIsDenseTheory.spanRangeGam S hW hUo hUI hok (r := r) (ι := ι) u)).symm
-  have hptImpl : ∀ u : SpecAlgebraicClosureCarrier, RadialMetricAction.IdealIndRenameBindData (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (S.spanRange_6 (gam U) lam ι 0 (r + 1))
+  have hptImpl : ∀ u : SpecAlgebraicClosureCarrier, RadialMetricAction.ConePairingsCancelAt (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (S.spanRange_6 (gam U) lam ι 0 (r + 1))
       (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) u ⊞₂ ((r : ℝ≥0) / 2) • S.spanRange_6 (gam U) lam ι 0 (r + 1)) :=
-    fun u => IdealIndRenameBindData.box hZN (hP u) ((matrixIdentitySmul hNZ).symm.smul _)
+    fun u => ConePairingsCancelAt.box hZN (hP u) ((matrixIdentitySmul hNZ).symm.smul _)
   have hUT : ∀ u : SpecAlgebraicClosureCarrier, coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) u =
       (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) u ⊞₂ ((r : ℝ≥0) / 2) • S.spanRange_6 (gam U) lam ι 0 (r + 1)) ⊞₂
         ((r : ℝ≥0) / 2) • S.wittVector_4 (gam U) ι (low p 0 (r + 1)) :=
-    fun u => (IdealIndRenameBindData.equivEqZero (valueEqZero_12 hNZ _) ((hP u).symm.stepCondition _)).symm
-  have hxp : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (S.spanRange_6 (gam U) lam ι 0 (r + 1)) (x v) :=
+    fun u => (ConePairingsCancelAt.equivEqZero (valueEqZero_12 hNZ _) ((hP u).symm.stepCondition _)).symm
+  have hxp : ∀ v ∈ N, RadialMetricAction.ConePairingsCancelAt (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (S.spanRange_6 (gam U) lam ι 0 (r + 1)) (x v) :=
     fun v hvImpl => (LevelLift.evalIffSmul_2 ihInProof_2.symm (hxl v hvImpl)).symm
   have hmul : ∀ (t c : ℝ≥0) (u : SpecAlgebraicClosureCarrier),
       t • coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) u ⊞₂ c • S.wittVector_4 (gam U) ι (low p 0 (r + 1)) =
@@ -103,17 +103,17 @@ theorem coneRevIdentity_6 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U)
     conv_lhs => rw [hUT u]
     rw [ZeroSmulMetricSpaceTheory.boxIdentity, smul_smul, ZeroSmulMetricSpaceTheory.addIdentity_100]
   have hA : ∀ v ∈ N,
-      coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂
+      coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂
           x v =
         (a v • (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ ((r : ℝ≥0) / 2) • S.spanRange_6 (gam U) lam ι 0 (r + 1)) ⊞₂
           x v) ⊞₂ (a v * ((r : ℝ≥0) / 2) + b v) • S.wittVector_4 (gam U) ι (low p 0 (r + 1)) := by
     intro v hvImpl
-    rw [coneRevIdentity_11 S hW hUo hUI hok (T := artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
+    rw [coneRevIdentity_11 S hW hUo hUI hok (T := affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
       (a v) (b v) ?_ (ℓ v), hmul]
     · exact OnePointMeasurableRealToNNRealTheory.elimHyEq ihInProof_2 ((hptImpl _).smul _) (hxp v hvImpl) _
     · funext i j μ
       by_cases hj : j < 1 <;>
-        simp [artinLSeries_15, coneInProof_6, ZeroFreeHalfPlane.Cone.coneInProof_2, hj, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
+        simp [affineProfileNsmul, coneInProof_6, ZeroFreeHalfPlane.Cone.coneInProof_2, hj, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
   have htriImpl : fibZMod p N (fun v => a v • (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ v) ⊞₂
         ((r : ℝ≥0) / 2) • S.spanRange_6 (gam U) lam ι 0 (r + 1)) ⊞₂ x v) s =
       onePointZMod_7 N a • (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ (onePointZMod_14 N a s)) ⊞₂
@@ -148,7 +148,7 @@ theorem coneRevIdentity_6 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U)
         simp [coneGam_3, coneInProof_6, ZeroFreeHalfPlane.Cone.coneInProof_2, hj, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
       ring
   rw [OnePointMeasurableRealToNNRealTheory.memMapInvFunEq N s hA,
-    ZeroFreeHalfPlane.Cone.OnePointConeTheory_2.sumIdentity_83 ihInProof_2 (fun v hvImpl => IdealIndRenameBindData.box hZN ((hptImpl _).smul _) (hxp v hvImpl))
+    ZeroFreeHalfPlane.Cone.OnePointConeTheory_2.sumIdentity_83 ihInProof_2 (fun v hvImpl => ConePairingsCancelAt.box hZN ((hptImpl _).smul _) (hxp v hvImpl))
       (fun v => a v * ((r : ℝ≥0) / 2) + b v) s, htriImpl, hT,
     OnePointMeasurableRealToNNRealTheory.elimHyEq ihInProof_2 ((hptImpl _).smul _) (OnePointMeasurableRealToNNRealTheory.invFunCard N s ihInProof_2 hxp) _]
 

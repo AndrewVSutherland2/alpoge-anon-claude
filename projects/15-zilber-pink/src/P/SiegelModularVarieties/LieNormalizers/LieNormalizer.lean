@@ -47,7 +47,7 @@ def ConstVarSaturationData (𝔥 : Lie g) (B : Submodule ℚ (subringInProof_9 g
 def evalEqCoeff {G : ℕ} (𝔩 : Lie G) (T : Pt G) : Submodule ℂ (Pt G) :=
   Submodule.span ℂ ((fun A => matrixInProof_36 T * toC A * matrixInProof_37 T) '' (𝔩 : Set (matrixSymplecticGroup G ℚ)))
 def MorGtSubmoduleCondition (c : ℝ) (T : Pt (g + r)) : Prop :=
-  T ∈ detEqUniv g r ∧ MatrixIsSymmHermiteHermiteData c (rankLeMinpoly T) ∧ (∀ i j, |morGt T i j| ≤ 1) ∧ ∀ i j, |(ssImpl T i j).re| ≤ 1
+  T ∈ upperLeftSiegelDomain g r ∧ MatrixIsSymmHermiteHermiteData c (rankLeMinpoly T) ∧ (∀ i j, |morGt T i j| ≤ 1) ∧ ∀ i j, |(ssImpl T i j).re| ≤ 1
 def SubmoduleSpanCondition {m n : Type} (U : Submodule ℚ (Matrix m n ℚ)) (N : ℕ) : Prop :=
   U ≤ Submodule.span ℚ {A ∈ U | ∃ B : Matrix m n ℤ, (∀ i j, |B i j| ≤ N) ∧ B.map (Int.cast : ℤ → ℚ) = A}
 structure LieMinpolyIdentityIsOpenData (𝔩 : Lie (g + r)) (T : Pt (g + r)) (D : Set (Fin (minpolyIdentity 𝔩 T) → ℂ))
@@ -91,66 +91,66 @@ def CharZeroSymplecticGroupCondition : Prop := ∀ g r, (∀ (R : Type) [Field R
     derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) ((2 : ℚ)⁻¹ • c.map Int.cast)) ∧
   ∀ (γ₀ : submoduleAddSubmonoid g) (b : subringInProof_9 g r ℤ) (x : subalgebraInProof_3 r ℝ), x.IsSymm → ∃ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ ∧ ∃ c : subalgebraInProof_3 r ℚ,
     derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) c ∧ ∀ i j, |x i j + c i j| ≤ 1 / 2
-def MorGtIsSymmCondition : Prop := ∀ g r, (∀ T ∈ detEqUniv g r, mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T) = T ∧ (ssImpl T).IsSymm ∧
-    (T ∈ pNeEval (g + r) ↔ ((ssImpl T).map im).PosDef) ∧ ∀ S, T + distBound_6 g S = mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T + S)) ∧
-  (∀ τ ∈ pNeEval g, ∀ (v : subringInProof_9 g r ℝ) s, s.IsSymm → mvPolynomialEqAeval τ v s ∈ detEqUniv g r ∧ rankLeMinpoly (mvPolynomialEqAeval τ v s) = τ ∧ morGt (mvPolynomialEqAeval τ v s) = v ∧
+def MorGtIsSymmCondition : Prop := ∀ g r, (∀ T ∈ upperLeftSiegelDomain g r, mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T) = T ∧ (ssImpl T).IsSymm ∧
+    (T ∈ pNeEval (g + r) ↔ ((ssImpl T).map im).PosDef) ∧ ∀ S, T + lowerRightBlock g S = mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T + S)) ∧
+  (∀ τ ∈ pNeEval g, ∀ (v : subringInProof_9 g r ℝ) s, s.IsSymm → mvPolynomialEqAeval τ v s ∈ upperLeftSiegelDomain g r ∧ rankLeMinpoly (mvPolynomialEqAeval τ v s) = τ ∧ morGt (mvPolynomialEqAeval τ v s) = v ∧
     ssImpl (mvPolynomialEqAeval τ v s) = s ∧ ∀ γ ∈ symplecticGroup (Fin g) ℚ, ∀ b c, c.IsSymm → castToBlocks (mulMembership γ b c) (mvPolynomialEqAeval τ v s) =
       mvPolynomialEqAeval (castToBlocks γ τ) (toR γ * v + matrixInProof_4 b) (s + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) (toR γ * v)))) ∧
   (∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → ∀ T, (den γ.1 T).det = (den (coeffMembership γ.1) (rankLeMinpoly T)).det) ∧
-  ContinuousOn morGt (detEqUniv g r) ∧ ContinuousOn ssImpl (detEqUniv g r) ∧
+  ContinuousOn morGt (upperLeftSiegelDomain g r) ∧ ContinuousOn ssImpl (upperLeftSiegelDomain g r) ∧
   (Continuous fun p : Pt g × subringInProof_9 g r ℝ × Pt r => mvPolynomialEqAeval p.1 p.2.1 p.2.2) ∧
-  ∀ c, (∀ τ ∈ pNeEval g, ∃ γ : submoduleAddSubmonoid g, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ)) → ∀ T ∈ detEqUniv g r, ∃ γ, baseVarInProof γ ∧ MorGtSubmoduleCondition c (arithmeticActionImpl γ.1 T)
-def DetMatrixCondition : Prop := ∀ g r, ∀ T ∈ detEqUniv g r, (vEqZero T).det ≠ 0 ∧ (∀ A, FromRowsStarCondition T A ↔ A = grImpl T) ∧
+  ∀ c, (∀ τ ∈ pNeEval g, ∃ γ : submoduleAddSubmonoid g, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ)) → ∀ T ∈ upperLeftSiegelDomain g r, ∃ γ, baseVarInProof γ ∧ MorGtSubmoduleCondition c (arithmeticActionImpl γ.1 T)
+def DetMatrixCondition : Prop := ∀ g r, ∀ T ∈ upperLeftSiegelDomain g r, (vEqZero T).det ≠ 0 ∧ (∀ A, FromRowsStarCondition T A ↔ A = grImpl T) ∧
   grImpl T = analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) (I • matrixInProof_12 (morGt T) - matrixInProof_12 (ofRealIdentity (rankLeMinpoly T) * morGt T))
     ((2 * I) • ssImpl T - (2 : ℂ)⁻¹ • matrixInProof_12 (bkImpl (morGt T) (ofRealIdentity (rankLeMinpoly T) * morGt T))) ∧
-  ∀ α, mapMatrixIdentity_2 α → castToBlocks α T ∈ detEqUniv g r ∧ grImpl (castToBlocks α T) = toC α * grImpl T * (toC α)⁻¹ ∧
+  ∀ α, mapMatrixIdentity_2 α → castToBlocks α T ∈ upperLeftSiegelDomain g r ∧ grImpl (castToBlocks α T) = toC α * grImpl T * (toC α)⁻¹ ∧
     ∀ β, mapMatrixIdentity_2 β → castToBlocks (β * α) T = castToBlocks β (castToBlocks α T)
 def LieIntegralBoundCondition : Prop := ∀ g r, (∀ 𝒮 : Set (Lie (g + r)), integralBound (sInf 𝒮) = ⨅ 𝔥 ∈ 𝒮, integralBound 𝔥) ∧
-  (∃ 𝔭 : Lie (g + r), (∀ A, A ∈ 𝔭 ↔ LowLieCondition A) ∧ ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔭 T ∧ submoduleSubmodule 𝔭 T = detEqUniv g r ∧
+  (∃ 𝔭 : Lie (g + r), (∀ A, A ∈ 𝔭 ↔ LowLieCondition A) ∧ ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition 𝔭 T ∧ submoduleSubmodule 𝔭 T = upperLeftSiegelDomain g r ∧
     minpolyIdentity 𝔭 T = (g + r) * (g + r + 1) / 2) ∧
-  ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition (subDep T) T ∧ (∀ 𝔥, grImpl T ∈ integralBound 𝔥 → subDep T ≤ 𝔥) ∧ (∀ 𝔥, IntegralIdentityLogCondition 𝔥 T → SubSubmoduleCondition 𝔥 T ∧ submoduleSubmodule 𝔥 T = submoduleSpanInProof_5 𝔥) ∧
+  ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition (subDep T) T ∧ (∀ 𝔥, grImpl T ∈ integralBound 𝔥 → subDep T ≤ 𝔥) ∧ (∀ 𝔥, IntegralIdentityLogCondition 𝔥 T → SubSubmoduleCondition 𝔥 T ∧ submoduleSubmodule 𝔥 T = submoduleSpanInProof_5 𝔥) ∧
     (∀ 𝔩 : Lie (g + r), (∀ A ∈ 𝔩, LowLieCondition A) → (SubSubmoduleCondition 𝔩 T ↔ subDep T ≤ 𝔩.normalizer)) ∧
     (∀ 𝔥, T ∈ submoduleSpanInProof_5 𝔥 → ∃ lieInProof_140, IntegralIdentityLogCondition lieInProof_140 T ∧ submoduleSpanInProof_5 lieInProof_140 = submoduleSpanInProof_5 𝔥) ∧
     ∀ 𝔲 : Sub r, (∀ S ∈ 𝔲, S.IsSymm) → IntegralIdentityLogCondition (lieInProof_2 𝔲 T) T ∧ SubSubmoduleCondition (detNeAlgebraMap g 𝔲) T ∧ minpolyIdentity (detNeAlgebraMap g 𝔲) T = Module.finrank ℚ 𝔲 ∧
-      submoduleSubmodule (detNeAlgebraMap g 𝔲) T = {T' | ∃ S ∈ submoduleMatrix_6 ℂ 𝔲, T' = T + distBound_6 g S}
+      submoduleSubmodule (detNeAlgebraMap g 𝔲) T = {T' | ∃ S ∈ submoduleMatrix_6 ℂ 𝔲, T' = T + lowerRightBlock g S}
 def SubDerivationCondition : Prop := ∀ g r (α : matrixSymplecticGroup (g + r) ℚ), mapMatrixIdentity_2 α → mapMatrixIdentity_2 α⁻¹ ∧ (∀ 𝔲 : Sub r, numberFieldHeight α (detNeAlgebraMap g 𝔲) (detNeAlgebraMap g 𝔲)) ∧
-  (∀ 𝔲, ∀ T ∈ detEqUniv g r, numberFieldHeight α (lieInProof_2 𝔲 T) (lieInProof_2 𝔲 (castToBlocks α T))) ∧ ∀ 𝔩 lieInProof_138, numberFieldHeight α 𝔩 lieInProof_138 →
+  (∀ 𝔲, ∀ T ∈ upperLeftSiegelDomain g r, numberFieldHeight α (lieInProof_2 𝔲 T) (lieInProof_2 𝔲 (castToBlocks α T))) ∧ ∀ 𝔩 lieInProof_138, numberFieldHeight α 𝔩 lieInProof_138 →
     (∀ γ : submoduleAddSubmonoid (g + r), α = derivationInProof γ.1 → ∀ N, TotalDegreeCondition 𝔩 N → TotalDegreeCondition lieInProof_138 N) ∧ (∀ A, A ∈ sMemEval 𝔩 → (∀ B ∈ 𝔩, LowLieCondition B) → α * A * α⁻¹ ∈ sMemEval lieInProof_138) ∧
-    ∀ T ∈ detEqUniv g r, (SubSubmoduleCondition 𝔩 T → SubSubmoduleCondition lieInProof_138 (castToBlocks α T)) ∧ (IntegralIdentityLogCondition 𝔩 T → IntegralIdentityLogCondition lieInProof_138 (castToBlocks α T)) ∧
+    ∀ T ∈ upperLeftSiegelDomain g r, (SubSubmoduleCondition 𝔩 T → SubSubmoduleCondition lieInProof_138 (castToBlocks α T)) ∧ (IntegralIdentityLogCondition 𝔩 T → IntegralIdentityLogCondition lieInProof_138 (castToBlocks α T)) ∧
       castToBlocks α '' submoduleSubmodule 𝔩 T = submoduleSubmodule lieInProof_138 (castToBlocks α T) ∧ minpolyIdentity lieInProof_138 (castToBlocks α T) = minpolyIdentity 𝔩 T
-def IsSymmSubDepCondition : Prop := ∀ g r, ∀ T ∈ detEqUniv g r, (∃ v₀ s₀, s₀.IsSymm ∧ submatrixIdentity_2 g r ∈ subDep (castToBlocks (mulMembership 1 v₀ s₀) T)) ∧
+def IsSymmSubDepCondition : Prop := ∀ g r, ∀ T ∈ upperLeftSiegelDomain g r, (∃ v₀ s₀, s₀.IsSymm ∧ submatrixIdentity_2 g r ∈ subDep (castToBlocks (mulMembership 1 v₀ s₀) T)) ∧
   (∀ 𝔥 B L, ConstVarSaturationData 𝔥 B L → (IntegralIdentityLogCondition (mk true 𝔥 B L) T ↔ SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T) ∧ morGt T ∈ submoduleMatrix_6 ℝ B ∧ ssImpl T ∈ submoduleMatrix_6 ℂ L) ∧
     (SubSubmoduleCondition (mk false 𝔥 B L) T ↔ SiegelModularVarieties.SubSubmoduleCondition 𝔥 (rankLeMinpoly T) ∧ (∀ b ∈ B, ofRealIdentity (rankLeMinpoly T) * matrixInProof_4 b ∈ submoduleMatrix_6 ℝ B ∧ bkImpl (morGt T) (matrixInProof_4 b) ∈ submoduleMatrix_6 ℝ L) ∧
       ∀ a ∈ 𝔥, toR a * morGt T ∈ submoduleMatrix_6 ℝ B)) ∧
   (∀ 𝔩 : Lie (g + r), (∀ A ∈ 𝔩, LowLieCondition A) → submatrixIdentity_2 g r ∈ 𝔩.normalizer → ConstVarSaturationData (valuationBound_7 𝔩) (valuationEqOne_3 𝔩) (subInProof_7 𝔩) ∧
     mk false (valuationBound_7 𝔩) (valuationEqOne_3 𝔩) (subInProof_7 𝔩) ≤ 𝔩 ∧ (submatrixIdentity_2 g r ∈ 𝔩 → 𝔩 = mk true (valuationBound_7 𝔩) (valuationEqOne_3 𝔩) (subInProof_7 𝔩)) ∧
     (SubSubmoduleCondition 𝔩 T → SubSubmoduleCondition (mk false (valuationBound_7 𝔩) (valuationEqOne_3 𝔩) (subInProof_7 𝔩)) T ∧
-      submoduleSubmodule 𝔩 T = {T' ∈ detEqUniv g r | rankLeMinpoly T' ∈ SiegelModularVarieties.submoduleSubmodule (valuationBound_7 𝔩) (rankLeMinpoly T) ∧ morGt T' - morGt T ∈ submoduleMatrix_6 ℝ (valuationEqOne_3 𝔩) ∧
+      submoduleSubmodule 𝔩 T = {T' ∈ upperLeftSiegelDomain g r | rankLeMinpoly T' ∈ SiegelModularVarieties.submoduleSubmodule (valuationBound_7 𝔩) (rankLeMinpoly T) ∧ morGt T' - morGt T ∈ submoduleMatrix_6 ℝ (valuationEqOne_3 𝔩) ∧
         ssImpl T' - ssImpl T ∈ submoduleMatrix_6 ℂ (subInProof_7 𝔩)} ∧
       2 * minpolyIdentity 𝔩 T = 2 * SiegelModularVarieties.minpolyIdentity (valuationBound_7 𝔩) (rankLeMinpoly T) + Module.finrank ℚ (valuationEqOne_3 𝔩) + 2 * Module.finrank ℚ (subInProof_7 𝔩))) ∧
   (submatrixIdentity_2 g r ∈ subDep T → valuationBound_7 (subDep T) = SiegelModularVarieties.subDep (rankLeMinpoly T))
 def LieSubmoduleSubmoduleCondition_7 : Prop := ∀ g r (𝔩 : Lie (g + r)) T, SubSubmoduleCondition 𝔩 T → ∃ D Φ Ξ, LieMinpolyIdentityIsOpenData 𝔩 T D Φ Ξ
 def LieSubmoduleSubmoduleCondition_4 : Prop := ∀ g r (𝔩 : Lie (g + r)) T, SubSubmoduleCondition 𝔩 T → T ∈ submoduleSubmodule 𝔩 T ∧
   (∀ T' ∈ submoduleSubmodule 𝔩 T, SubSubmoduleCondition 𝔩 T' ∧ submoduleSubmodule 𝔩 T' = submoduleSubmodule 𝔩 T ∧ minpolyIdentity 𝔩 T' = minpolyIdentity 𝔩 T) ∧
-  (∀ T' ∈ detEqUniv g r, T' ∈ closure (submoduleSubmodule 𝔩 T) → T' ∈ submoduleSubmodule 𝔩 T) ∧
+  (∀ T' ∈ upperLeftSiegelDomain g r, T' ∈ closure (submoduleSubmodule 𝔩 T) → T' ∈ submoduleSubmodule 𝔩 T) ∧
   (∀ 𝔨, SubSubmoduleCondition 𝔨 T → SubSubmoduleCondition (𝔩 ⊓ 𝔨) T ∧ submoduleSubmodule (𝔩 ⊓ 𝔨) T = submoduleSubmodule 𝔩 T ∩ submoduleSubmodule 𝔨 T ∧ evalEqCoeff (𝔩 ⊓ 𝔨) T = evalEqCoeff 𝔩 T ⊓ evalEqCoeff 𝔨 T ∧
     (submoduleSubmodule 𝔩 T ⊆ submoduleSubmodule 𝔨 T ↔ minpolyIdentity 𝔩 T ≤ minpolyIdentity (𝔩 ⊓ 𝔨) T) ∧ (𝔨 ≤ 𝔩.normalizer → SubSubmoduleCondition (𝔩 ⊔ 𝔨) T ∧
       minpolyIdentity (𝔩 ⊔ 𝔨) T + minpolyIdentity (𝔩 ⊓ 𝔨) T = minpolyIdentity 𝔩 T + minpolyIdentity 𝔨 T)) ∧
-  (∀ S : subalgebraInProof_3 r ℚ, distBound_6 g (matrixInProof_12 (matrixInProof_4 S)) ∈ evalEqCoeff 𝔩 T → analyticAtIdentity 0 0 0 S ∈ 𝔩)
+  (∀ S : subalgebraInProof_3 r ℚ, lowerRightBlock g (matrixInProof_12 (matrixInProof_4 S)) ∈ evalEqCoeff 𝔩 T → analyticAtIdentity 0 0 0 S ∈ 𝔩)
 def IsOpenIsConnectedCondition_5 : Prop := ∀ g r (κ : Type) [Fintype κ] (D : Set (κ → ℂ)) (β : (κ → ℂ) → Pt (g + r))
   (𝒳 : Set (Set (Pt (g + r)))), IsOpen D → IsConnected D → (∀ i j, AnalyticOnNhd ℂ (fun w => β w i j) D) →
-    𝒳.Countable → (∀ X ∈ 𝒳, ∃ 𝔩 T, SubSubmoduleCondition 𝔩 T ∧ X = submoduleSubmodule 𝔩 T) → β '' D ⊆ detEqUniv g r →
+    𝒳.Countable → (∀ X ∈ 𝒳, ∃ 𝔩 T, SubSubmoduleCondition 𝔩 T ∧ X = submoduleSubmodule 𝔩 T) → β '' D ⊆ upperLeftSiegelDomain g r →
     (∃ w ∈ D, ∀ᶠ w' in 𝓝 w, β w' ∈ ⋃₀ 𝒳) → ∃ X ∈ 𝒳, β '' D ⊆ X
 def LieCondition : Prop := ∀ g₁ r₁ g r, (∀ (s : Pt (g₁ + r₁)) (T : Pt (g + r)),
-    (boundedDegreeMembership s T ∈ detEqUniv _ _ ↔ s ∈ detEqUniv g₁ r₁ ∧ T ∈ detEqUniv g r) ∧ (∀ c, MorGtSubmoduleCondition c s → MorGtSubmoduleCondition c T → MorGtSubmoduleCondition c (boundedDegreeMembership s T)) ∧
-    (boundedDegreeMembership s T ∈ detEqUniv _ _ → grImpl (boundedDegreeMembership s T) = rootMultiplicityEqD (grImpl s) (grImpl T))) ∧
+    (boundedDegreeMembership s T ∈ upperLeftSiegelDomain _ _ ↔ s ∈ upperLeftSiegelDomain g₁ r₁ ∧ T ∈ upperLeftSiegelDomain g r) ∧ (∀ c, MorGtSubmoduleCondition c s → MorGtSubmoduleCondition c T → MorGtSubmoduleCondition c (boundedDegreeMembership s T)) ∧
+    (boundedDegreeMembership s T ∈ upperLeftSiegelDomain _ _ → grImpl (boundedDegreeMembership s T) = rootMultiplicityEqD (grImpl s) (grImpl T))) ∧
   (∀ (γ₁ : submoduleAddSubmonoid (g₁ + r₁)) (γ : submoduleAddSubmonoid (g + r)), baseVarInProof γ₁ → baseVarInProof γ → ∃ δ, baseVarInProof δ ∧ δ.1 = rootMultiplicityEqD γ₁.1 γ.1 ∧
-    ∀ s ∈ detEqUniv g₁ r₁, ∀ T ∈ detEqUniv g r, arithmeticActionImpl δ.1 (boundedDegreeMembership s T) = boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 T)) ∧
+    ∀ s ∈ upperLeftSiegelDomain g₁ r₁, ∀ T ∈ upperLeftSiegelDomain g r, arithmeticActionImpl δ.1 (boundedDegreeMembership s T) = boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 T)) ∧
   (∀ 𝔥 (s : Pt (g₁ + r₁)) (T : Pt (g + r)), IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T) → ∃ 𝔨, SubSubmoduleCondition 𝔨 T ∧
     submoduleSubmodule 𝔨 T = {T' | IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T')} ∧ ∀ Δ, Δ ∈ evalEqCoeff 𝔨 T ↔ boundedDegreeMembership 0 Δ ∈ evalEqCoeff 𝔥 (boundedDegreeMembership s T)) ∧
   ∀ 𝔮 𝔟 lieInProof_139 : Lie (g + r), (∀ A ∈ 𝔮, LowLieCondition A) → 𝔟 ≤ 𝔮 → 𝔮 ≤ 𝔟.normalizer → lieInProof_139 ≤ 𝔮 → ∃ 𝔥 : Lie ((g + g) + (r + r)),
     ∀ X, IntegralIdentityLogCondition 𝔥 X ↔ ∃ T T', X = boundedDegreeMembership T T' ∧ IntegralIdentityLogCondition 𝔮 T ∧ IntegralIdentityLogCondition lieInProof_139 T' ∧ T' ∈ submoduleSubmodule 𝔟 T
-def MatrixPullCondition : Prop := ∀ g r r' (D : Matrix (Fin r) (Fin r') ℚ), (∀ T ∈ detEqUniv g r, pull D T ∈ detEqUniv g r' ∧
+def MatrixPullCondition : Prop := ∀ g r r' (D : Matrix (Fin r) (Fin r') ℚ), (∀ T ∈ upperLeftSiegelDomain g r, pull D T ∈ upperLeftSiegelDomain g r' ∧
     subDep (pull D T) = natDegreeNeEval_2 D (subDep T) ∧ zzImpl (pull D T) = zzImpl T * matrixInProof_12 (matrixInProof_4 D) ∧
     (pull D T).submatrix (Fin.natAdd g) (Fin.natAdd g) =
       (matrixInProof_12 (matrixInProof_4 D))ᵀ * T.submatrix (Fin.natAdd g) (Fin.natAdd g) * matrixInProof_12 (matrixInProof_4 D) ∧
@@ -175,7 +175,7 @@ def LieSubmoduleSubmoduleCondition_2 : Prop := ∀ g r, (∀ 𝔩 : Lie (g + r),
   (∀ (c : ℝ) N, 0 < c → ∃ 𝒩 : Set (Lie (g + r)), 𝒩.Finite ∧ ∀ 𝔩 T, MorGtSubmoduleCondition c T → TotalDegreeCondition 𝔩 N →
     (IntegralIdentityLogCondition 𝔩 T → 𝔩 ∈ 𝒩) ∧ (SubSubmoduleCondition 𝔩 T → ∃ lieInProof_138 ∈ 𝒩, lieInProof_138 ≤ 𝔩 ∧ SubSubmoduleCondition lieInProof_138 T ∧ submoduleSubmodule lieInProof_138 T = submoduleSubmodule 𝔩 T ∧ ∀ 𝔲, detNeAlgebraMap g 𝔲 ≤ 𝔩 → detNeAlgebraMap g 𝔲 ≤ lieInProof_138)) ∧
   ∀ (Γ : Subgroup (submoduleAddSubmonoid (g + r))) 𝔥 T, (∀ γ ∈ Γ, baseVarInProof γ) → IntegralIdentityLogCondition 𝔥 T →
-    ∀ T' ∈ detEqUniv g r, T' ∈ closure (fixedFieldMemIcc Γ (submoduleSubmodule 𝔥 T)) → T' ∈ fixedFieldMemIcc Γ (submoduleSubmodule 𝔥 T)
+    ∀ T' ∈ upperLeftSiegelDomain g r, T' ∈ closure (fixedFieldMemIcc Γ (submoduleSubmodule 𝔥 T)) → T' ∈ fixedFieldMemIcc Γ (submoduleSubmodule 𝔥 T)
 def powerSeries : Prop := ∀ g (𝔫 : Lie g), ∃ t ∈ 𝔫, ∀ τ, SiegelModularVarieties.SubSubmoduleCondition 𝔫 τ → ∃ τ' ∈ SiegelModularVarieties.submoduleSubmodule 𝔫 τ, ofRealIdentity τ' * toR t = toR t * ofRealIdentity τ' ∧
   ∀ A ∈ 𝔫, A * t = t * A → ofRealIdentity τ' * toR A = toR A * ofRealIdentity τ'
 def LieSubCondition : Prop := ∀ g r (𝔮 𝔟 lieInProof_139 : Lie (g + r)) (𝔲 subInProof_23 : Sub r) a a', LieSubNormalizerClsData 𝔮 𝔟 lieInProof_139 subInProof_23 → detNeAlgebraMap g 𝔲 ≤ 𝔟 → IntegralIdentityLogCondition 𝔮 a →

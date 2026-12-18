@@ -51,12 +51,12 @@ theorem spanIdentity_40 (T : ClosedSubmoduleSystem) (ω : Module.Basis D ℤ O) 
     hRelIdentity_3 := fun A B => relIdentity_70 ω T hf A B
     hRelIdentity_4 := fun _ _ => rfl
     castInProof_5 := fun t A => subtypeEqInProof_2 ω T t A
-    matrixSub_13 := fun t B => comapSubmoduleIdentity_48 ω T t B
-    subInProof_139 := fun A B => directSumSubmodulesIdentity_17 ω T A B
+    matrixSub_13 := fun t B => comapIdentity_48 ω T t B
+    subInProof_139 := fun A B => directSumIdentity_17 ω T A B
     matrixSub_4 := fun t A => subtypeEqInProof_5 ω T t A
-    matrixSub_10 := fun t B => comapSubmoduleIdentity_66 ω T t B
+    matrixSub_10 := fun t B => comapIdentity_66 ω T t B
     iso_map := fun t A => subtypeEqInProof_6 ω T t A
-    matrixSub_5 := fun t B => comapSubmoduleIdentity_65 ω T t B
-    subInProof_101 := fun A B => directSumSubmodulesIdentity_20 ω T A B }⟩
+    matrixSub_5 := fun t B => comapIdentity_65 ω T t B
+    subInProof_101 := fun A B => directSumIdentity_20 ω T A B }⟩
 
 end ZeroFreeHalfPlane.Field

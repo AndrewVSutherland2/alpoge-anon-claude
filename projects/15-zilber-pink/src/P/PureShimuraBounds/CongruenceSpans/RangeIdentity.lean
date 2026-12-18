@@ -138,7 +138,7 @@ theorem rangeIdentity_3 (submoduleFiniteDimensional : MBImpl.AlgSubfieldConditio
   have fx := aIdentity_53 hp.ne_zero inrLeValuation.isAdicCompleteIdeal.1 pr i
   obtain ⟨powMemAddSubmonoid, ⟨u, mk⟩, -⟩ := traceEqZero σ fun a h => fx a (le.2.1 h)
   obtain ⟨_, _, _, _, ⟨⟨pt, -⟩, -⟩, -⟩ := inrLeValuation.finiteDimensionalEqFinrank.colIdentity
-  have cg : ∀ M : ℕ, M.Coprime p → expSym M (u M) 1 := fun M c => ((inrLeValuation.oneLtLog.towerImpl M 0 c).2.1 AlgebraicNumbersImpl σ _ u (fun i i' => by
+  have cg : ∀ M : ℕ, M.Coprime p → expSym M (u M) 1 := fun M c => ((inrLeValuation.oneLtLog.prime_to_p_levels M 0 c).2.1 AlgebraicNumbersImpl σ _ u (fun i i' => by
     simpa only [valuationEqOne_20] using mem_algebraicClosure_iff.2 (((b.2.1 x).2.1 rat).2 i i'))
       (fun a h k => i a h (isIntegral_trans a k.isIntegral).isAlgebraic) (evalEqZero_7 t colIdentity pt) mk).1
   obtain ⟨B, L, q, -⟩ := b.2.2.2.2 M lv.1 lv.2

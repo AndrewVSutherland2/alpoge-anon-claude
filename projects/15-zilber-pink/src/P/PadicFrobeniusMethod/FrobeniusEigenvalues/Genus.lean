@@ -35,20 +35,20 @@ theorem matrixMembership_24 {A : Subring S} (h : P ∈ A.matrix) : matrixInProof
   rintro (a | a) (b | b)
   exacts [A.mul_mem (h _ _) (h _ _), zero_mem _, zero_mem _, h _ _]
 variable (Λ S) in
-def adjugateMatrix := adjugate (isKillingDistinct Λ S ⊗ₖ isKillingDistinct Λ S)
+def adjugateMatrix := adjugate (killingMatrix Λ S ⊗ₖ killingMatrix Λ S)
 variable (Λ S) in
-def matrixInProof_19 : Matrix (intermediateFieldAlgebraicClosure n) (intermediateFieldAlgebraicClosure n) S := fromBlocks 0 (-(adjugateMatrix Λ S * (matrixInProof_20 Λ S)ᵀ * isKillingDistinct Λ S)) ((isKillingDistinct Λ S ⊗ₖ isKillingDistinct Λ S).det • matrixInProof_20 Λ S) 0
+def matrixInProof_19 : Matrix (intermediateFieldAlgebraicClosure n) (intermediateFieldAlgebraicClosure n) S := fromBlocks 0 (-(adjugateMatrix Λ S * (matrixInProof_20 Λ S)ᵀ * killingMatrix Λ S)) ((killingMatrix Λ S ⊗ₖ killingMatrix Λ S).det • matrixInProof_20 Λ S) 0
 theorem matrixIdentity_1066 (f : S →+* S') : (matrixInProof_19 Λ S).map f = matrixInProof_19 Λ S' := by
-  have k : f.mapMatrix (isKillingDistinct Λ S ⊗ₖ isKillingDistinct Λ S) = isKillingDistinct Λ S' ⊗ₖ isKillingDistinct Λ S' := by ext; simp [isKillingDistinct]
+  have k : f.mapMatrix (killingMatrix Λ S ⊗ₖ killingMatrix Λ S) = killingMatrix Λ S' ⊗ₖ killingMatrix Λ S' := by ext; simp [killingMatrix]
   rw [matrixInProof_19, matrixInProof_19, adjugateMatrix, adjugateMatrix, ← k, ← f.map_adjugate, ← f.map_det]
-  generalize isKillingDistinct Λ S ⊗ₖ isKillingDistinct Λ S = K
+  generalize killingMatrix Λ S ⊗ₖ killingMatrix Λ S = K
   generalize adjugate K = K', K.det = d
-  ext (a | a) (b | b) <;> simp [matrixInProof_20, isKillingDistinct, mul_apply]
+  ext (a | a) (b | b) <;> simp [matrixInProof_20, killingMatrix, mul_apply]
 theorem matrixMembership_51 (A : Subring S) : matrixInProof_19 Λ S ∈ A.matrix := matrixIdentity_1066 (Int.castRingHom S) ▸ fun i j => intCast_mem A (matrixInProof_19 Λ ℤ i j)
-theorem detNeZero_20 {F : Type} [Field F] [CharZero F] (D : Dt) : (isKillingDistinct D.L F ⊗ₖ isKillingDistinct D.L F).det ≠ 0 := by
+theorem detNeZero_20 {F : Type} [Field F] [CharZero F] (D : Dt) : (killingMatrix D.L F ⊗ₖ killingMatrix D.L F).det ≠ 0 := by
   rw [det_kronecker]; exact mul_ne_zero (pow_ne_zero _ (L.detNeZero D.mem)) (pow_ne_zero _ (L.detNeZero D.mem))
-theorem matrixIdentity_1089 (u : IsUnit (isKillingDistinct Λ S ⊗ₖ isKillingDistinct Λ S)) (h : MvPolynomialIsHomogeneousCondition Λ P) (e : P * Q = 1) : matrixInProof_19 Λ S * matrixInProof_24 P = matrixInProof_24 P * matrixInProof_19 Λ S := by
-  have k1Impl : isKillingDistinct Λ S * P = Qᵀ * isKillingDistinct Λ S := by
+theorem matrixIdentity_1089 (u : IsUnit (killingMatrix Λ S ⊗ₖ killingMatrix Λ S)) (h : MvPolynomialIsHomogeneousCondition Λ P) (e : P * Q = 1) : matrixInProof_19 Λ S * matrixInProof_24 P = matrixInProof_24 P * matrixInProof_19 Λ S := by
+  have k1Impl : killingMatrix Λ S * P = Qᵀ * killingMatrix Λ S := by
     nth_rewrite 2 [← h.isKillingDistinct e]
     rw [← mul_assoc, ← mul_assoc, ← transpose_mul, e, transpose_one, one_mul]
   have k2Impl : (P ⊗ₖ P) * adjugateMatrix Λ S = adjugateMatrix Λ S * (Q ⊗ₖ Q)ᵀ := u.mul_left_cancel (by
@@ -59,10 +59,10 @@ theorem matrixIdentity_1089 (u : IsUnit (isKillingDistinct Λ S ⊗ₖ isKilling
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, k2Impl, Matrix.mul_assoc _ _ P, k1Impl, Matrix.mul_assoc _ _ (matrixInProof_20 Λ S)ᵀ, ← transpose_mul,
     ← mapMatrixIff.1 (h.fderivIdentity e), transpose_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
 theorem matrixIdentity_933 (D : Dt) : (matrixInProof_19 D.L ℝ)ᵀ * matrixInProof_24 (D.summableGtExp D.y₀) = matrixInProof_24 (D.summableGtExp D.y₀) * matrixInProof_19 D.L ℝ := by
-  have q : D.summableGtExp D.y₀ = -((matrixInProof_21 D.L D.y₀)ᵀ * isKillingDistinct D.L ℝ) := by rw [R.idealInProof_2 D.mem]; rfl
+  have q : D.summableGtExp D.y₀ = -((matrixInProof_21 D.L D.y₀)ᵀ * killingMatrix D.L ℝ) := by rw [R.idealInProof_2 D.mem]; rfl
   have subIsSymm : (D.summableGtExp D.y₀)ᵀ = D.summableGtExp D.y₀ := D.mem.2.1
-  have a1 : ((isKillingDistinct D.L ℝ ⊗ₖ isKillingDistinct D.L ℝ).det • matrixInProof_20 D.L ℝ)ᵀ * D.summableGtExp D.y₀ =
-      (D.summableGtExp D.y₀ ⊗ₖ D.summableGtExp D.y₀) * -(adjugateMatrix D.L ℝ * (matrixInProof_20 D.L ℝ)ᵀ * isKillingDistinct D.L ℝ) := by
+  have a1 : ((killingMatrix D.L ℝ ⊗ₖ killingMatrix D.L ℝ).det • matrixInProof_20 D.L ℝ)ᵀ * D.summableGtExp D.y₀ =
+      (D.summableGtExp D.y₀ ⊗ₖ D.summableGtExp D.y₀) * -(adjugateMatrix D.L ℝ * (matrixInProof_20 D.L ℝ)ᵀ * killingMatrix D.L ℝ) := by
     rw [q, show ∀ X : FlipCondition D.n ℝ, (-X) ⊗ₖ (-X) = X ⊗ₖ X from fun X => by ext; simp, mul_kronecker_mul, kroneckerMap_transpose,
       Matrix.mul_neg, Matrix.mul_neg, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.mul_assoc _ _ (adjugateMatrix D.L ℝ),
       adjugateMatrix, mul_adjugate, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, ← transpose_mul (matrixInProof_20 D.L ℝ), ← mapMatrixIff.1 (matrixInProof_71 D.mem.1),
@@ -83,7 +83,7 @@ theorem sumIdentity_13 (s3Impl : SiegelModularVarieties.NumberFieldIndepConditio
   obtain ⟨C, H⟩ := mulBoundInProof cardGt (intermediateFieldAlgebraicClosure D.n) m0
   obtain ⟨N, hN⟩ := exists_nat_ge (C * (|(matrixInProof_19 D.L ℝ * matrixInProof_19 D.L ℝ).trace| + 1))
   refine ((Set.Finite.pi' fun _ => Set.Finite.pi' fun _ => Set.finite_Icc (-N : ℤ) N).image fun Z : Matrix (intermediateFieldAlgebraicClosure D.n) (intermediateFieldAlgebraicClosure D.n) ℤ =>
-    (isKillingDistinct D.L ℚ ⊗ₖ isKillingDistinct D.L ℚ).det⁻¹ • (Z.map (Int.cast : ℤ → ℚ)).toBlocks₂₁).subset ?_
+    (killingMatrix D.L ℚ ⊗ₖ killingMatrix D.L ℚ).det⁻¹ • (Z.map (Int.cast : ℤ → ℚ)).toBlocks₂₁).subset ?_
   rintro _ ⟨⟨P, ⟨_, genIdentity⟩, χ, w⟩, rfl⟩
   have w2Impl := ((s3Impl _ _ c _ χ hc w).2 _ χ w).1
   have submoduleExpSym := ((s3Impl _ _ _ _ _ m0 ((s3Impl _ Unit _ _ _ (pow_pos hc 2) w2Impl).1 _ m0 (min_le_right _ _))).2 _ χ
@@ -156,7 +156,7 @@ theorem algebraMapIdentity {p N : ℕ} (hp : p.Prime) {a : U D.n p} (h : MvPolyn
   · let f := Pi.evalRingHom (fun q : primesSubringMonomial p => ℚ_[q.1.1]) ⟨l.1, e⟩
     exact ⟨evalGtIdentity f a, evalGtIdentity f (a⁻¹ * aLePow p P₀), mapMatrixInProof f h, (iffDualNumberOnePos.1 k ⟨l.1, e⟩).1, (iffDualNumberOnePos.1 k ⟨l.1, e⟩).2, by
       rw [← map_mul, mul_inv_cancel_left]; rfl⟩
-theorem genusImpl (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) : PrimeLieCondition_2 := fun D => by
+theorem exists_finite_representatives (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) : PrimeLieCondition_2 := fun D => by
   obtain ⟨c, hc, H⟩ := R.castRingHomIdentity fractionRingAlgebraMap l2Impl D.n
   let ρ := evalGtIdentity (n := D.n) (Rat.castHom ℝ)
   have ex : ∀ P, subgroupInProof_3 D P → ∃ (γ : memPts D.n) (y : mvPowerSeries D c), y.1 = P * evalGtIdentity (Int.castRingHom ℚ) γ := fun P h => by
@@ -176,7 +176,7 @@ theorem genusImpl (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHo
     simp only [β, Matrix.mul_assoc, ← mul_kronecker_mul, Units.mul_inv, one_kronecker_one, Matrix.mul_one] at this
     simpa only [← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul, Units.val_mul] using this.symm)
   have h1 : ∀ y, MvPolynomialIsHomogeneousCondition D.L (ρ _).1 := fun y => mapMatrixInProof _ (hm (Function.invFun β (β y)) y (Function.invFun_eq ⟨y, rfl⟩))
-  choose Y z z1Impl z2Impl powMemAddSubmonoid using fun y => R.aevalIffImp _ _ _ D.mem _ ((h1 y).pts (Units.mul_inv _) D.mem)
+  choose Y z z1Impl z2Impl powMemAddSubmonoid using fun y => R.aevalIffImp _ _ _ D.mem _ ((h1 y).mulVec_mem_periodPoints (Units.mul_inv _) D.mem)
   have finCasesExacts := fun y => (powMemAddSubmonoid y).symm ▸ L.expMembership (Y y) (mem_connectedComponentIn (z1Impl y))
   let f := fun y => (β y, z y)
   have fin : (Set.range f).Finite := ((sumIdentity_13 s3Impl cardGt hc).prod (R.existsRangeAtTop D.mem)).subset

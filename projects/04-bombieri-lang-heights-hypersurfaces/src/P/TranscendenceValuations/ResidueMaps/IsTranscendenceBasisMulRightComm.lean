@@ -29,7 +29,7 @@ theorem subalgebraGtPow (h : subalgebraInProof_8 D μ m w g) (n : ℕ) : subalge
   | zero => simpa using g0Impl
   | succ n ih => simpa only [← pow_succ, ← Nat.mul_succ] using subalgebraGtMul_2 uniformBounds_4 f ih h
 
-theorem zMemSubmodule (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) {y : σ → K} (tb : IsTranscendenceBasis k y) (n : g ≠ 0)
+theorem zMemSubmodule (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {y : σ → K} (tb : IsTranscendenceBasis k y) (n : g ≠ 0)
     (h : subalgebraInProof_8 D μ m (fun O => (ht y O)⁻¹) g) : ∃ c ≠ 0, subalgebraInProof_8 D μ (m * (2 * Fintype.card σ) + 1) (fun _ => 1) c := by
   obtain ⟨⟨D', f', -⟩, r⟩ := vEqZero k K f.fg σ y tb
   have := subalgebraGtMul_2 uniformBounds_4 f (subalgebraGtPow uniformBounds_4 f h (2 * Fintype.card σ)) ((uniformBounds_4 k K f.fg σ z D f μ 1 fun O => ht y O ^ (2 * Fintype.card σ)).2.1

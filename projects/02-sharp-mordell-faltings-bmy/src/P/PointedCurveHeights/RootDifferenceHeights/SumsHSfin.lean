@@ -131,9 +131,9 @@ theorem idealEqFinrank_4 (F L : Type) [Field F] [NumberField F] [Field L]
 end sumsHSfin
 
 theorem sumsHSfin : AbelianHeightsPointsCondition := by
-  intro hloc sumsImpl F L _ _ _ _ _ _ S hSfinImpl isDedekindDomainHeightOneSpectrum_8
+  intro hloc argumentInProof_160 F L _ _ _ _ _ _ S hSfinImpl argumentInProof_385
   classical
-  have hFinrankIdentity_6 : (aevalEqZero_3 L S).Finite := (sumsImpl.2.2.1 F L).2.1 S hSfinImpl
+  have hFinrankIdentity_6 : (aevalEqZero_3 L S).Finite := (argumentInProof_160.2.2.1 F L).2.1 S hSfinImpl
   set S' : Finset (Ideal (𝓞 F)) := hSfinImpl.toFinset.image (fun w ↦ w.maximalIdeal.asIdeal)
     with hS'
   set T : Finset (Ideal (𝓞 L)) := hFinrankIdentity_6.toFinset.image (fun v ↦ v.maximalIdeal.asIdeal)
@@ -145,7 +145,7 @@ theorem sumsHSfin : AbelianHeightsPointsCondition := by
     have hvImpl : (FinitePlace.mk v).maximalIdeal = v := FinitePlace.maximalIdeal_mk v
     have hmem : FinitePlace.mk v ∉ S := fun h ↦
       hnot (Finset.mem_image.mpr ⟨_, hSfinImpl.mem_toFinset.mpr h, by rw [hvImpl]⟩)
-    have := isDedekindDomainHeightOneSpectrum_8 _ hmem
+    have := argumentInProof_385 _ hmem
     rwa [hvImpl] at this
   have hPowEqPolynomial : ∀ P ∈ T, P.IsPrime ∧ P ≠ ⊥ ∧ P.under (𝓞 F) ∈ S' := by
     intro P hP

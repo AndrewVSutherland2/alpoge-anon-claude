@@ -25,9 +25,9 @@ private theorem idealDistinct {α : Type} {q p n : ℕ} (hp : p.Prime) (hpq : ¬
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ}
 
 theorem constantTuple_2 (hι : Fintype.card ι ≤ k) (hκ : Fintype.card κ ≤ k)
-    (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) (hs : s ≤ k) {AevalIdentitySubmoduleSystem : ℕ} {J : ℝ}
+    (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) (hs : s ≤ k) {argumentInProof_169 : ℕ} {J : ℝ}
     {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ} {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ}
-    {τ : ι → ℝ} {γ : ℕ → ℝ} {q : ℕ} (hJImpl : 0 < J) (hC : ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ)
+    {τ : ι → ℝ} {γ : ℕ → ℝ} {q : ℕ} (hJImpl : 0 < J) (hC : ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ)
     (p : ℕ) [Fact p.Prime] (hpq : ¬ (p : ℤ) ∣ q)
     (hkill : ∀ z', ZMODCondition q ((p : ℤ) ^ n) (inlInr_43 n k q J z u)
         (inlLog n k q J τ z u) z' →

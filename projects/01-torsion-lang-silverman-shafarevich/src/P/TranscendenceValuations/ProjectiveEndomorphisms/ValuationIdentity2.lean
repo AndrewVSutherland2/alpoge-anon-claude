@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.ExistsCardGen2
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open ProjectiveDynamics MvPolynomial Module IntermediateField Filter ValuationHeightToolkit FunctionFieldHeights ENNReal
 noncomputable section
 variable {ν : ℕ}
@@ -83,4 +83,4 @@ theorem valuationIdentity_4 {L : Type} [Field L] [IsAlgClosed L] [CharZero L] (�
   · rw [mul_pow, pow_right_comm, d2, mul_pow, ← pow_mul, ← pow_mul, ← pow_mul]
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

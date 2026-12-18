@@ -224,7 +224,7 @@ theorem subfieldArithmetic_2 (p : ℕ) [Fact p.Prime] (r s l m k : ℕ)
     (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 < p) (hk : arithmeticSubmodule_2 r s l m ≤ k)
     (hP : P ∈ submoduleInProof_14 p (PrimeFieldClosure p) m (r ^ 2) l ((8 * (m + 1) ^ 2 : ℕ) : ℝ) s)
     (hE : ev (p := p) (PrimeFieldClosure p) (depInProof 2 (m + 1)) (arithmeticInProof_112 p (PrimeFieldClosure p) r m) P =
-      (arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.coeffGt * arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.equivPerm_2) ^ arithmeticSubmodule
+      (arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.aPowerBase * arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.bPowerBase) ^ arithmeticSubmodule
           r s l m * Pt) :
     Pt ∈ (Submodule.span (PrimeFieldClosure p) {arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.maxLeRange ^ (Arithmetic.modularFormCard.submoduleInProof_26 m *
         (l - (2 * s + 1)))} ⊔

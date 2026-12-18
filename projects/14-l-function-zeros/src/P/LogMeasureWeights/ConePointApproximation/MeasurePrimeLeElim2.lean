@@ -121,13 +121,13 @@ theorem measurePrimeLeElim_2 (hW : IooCondition) (hA : MeasurableCondition n A) 
       · calc (ρ j m μ : ℝ) * ((A m μ : ℝ) - C m μ) ≤ p * fMemTop :=
               mul_le_mul (realInProof_127.trans hμp) hAB hSubEqBy_4 (by linarith)
           _ = fMemTop * p := by ring
-    · have rEqZero : f μ = 0 := by simp only [hf, ZeroFreeHalfPlane.aevalEqRange, Set.indicator_of_notMem hμ, NNReal.coe_zero, zero_mul]
+    · have argumentInProof_438 : f μ = 0 := by simp only [hf, ZeroFreeHalfPlane.aevalEqRange, Set.indicator_of_notMem hμ, NNReal.coe_zero, zero_mul]
       have hs0 : s μ = 0 := by
         simp only [hs]
         refine Finset.sum_eq_zero   fun i _ => ?_
         have hi : μ ∉ U i := fun    h => hμ (hUI i h)
         simp only [gam, Set.indicator_of_notMem hi, NNReal.coe_zero, mul_zero]
-      rw [rEqZero, hs0]
+      rw [argumentInProof_438, hs0]
       refine ⟨le_rfl, le_rfl, ?_,   by positivity⟩
       simp only [zero_add]
       positivity

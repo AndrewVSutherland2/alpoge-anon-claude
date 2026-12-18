@@ -18,7 +18,7 @@ private theorem logBound_436 {z : ℝ} (hz : 0 ≤ z) :
   have hymImpl : Real.exp (z / 2) < LiftData.finInf z + 1 := by
     rw [hm]
     exact Nat.lt_floor_add_one _
-  have differentiableOnEqExp : Real.log (Real.exp (z / 2)) = z / 2 := Real.log_exp _
+  have argumentInProof_397 : Real.log (Real.exp (z / 2)) = z / 2 := Real.log_exp _
   constructor
   · have := Real.log_le_log (by linarith) subringIdentity_57
     linarith

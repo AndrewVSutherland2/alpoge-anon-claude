@@ -2,7 +2,7 @@ import P.ArithmeticVariants.GrowthSteps.MvPolynomialAlgebraicIndependent
 import P.ArithmeticVariants.GrowthSteps.DomainGtForm
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.LiftCondition_6 (coeffEqAeval_2 boundedDegreeMvPolynomial_12)
@@ -37,4 +37,4 @@ theorem arithmeticMapZero (G : ℕ → ℕ) (hQ : NumberFieldQuotOfSizeCondition
     rw [← MvPolynomial.coe_aeval_eq_eval]
     exact this.symm.trans hz
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

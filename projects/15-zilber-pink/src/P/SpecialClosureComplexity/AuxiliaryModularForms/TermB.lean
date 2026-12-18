@@ -9,7 +9,7 @@ open Polynomial Module Algebra Finset
 variable {F E : Type} [Field F] [Field E] [Algebra F E] (A : ValuationSubring F)
 local notation "B" => integralClosure A E
 local notation "ι" => algebraMap F E
-theorem langSilvermanConjectureArithmetic {a : F} (h : a ∈ A) : ι a ∈ B := (B).algebraMap_mem ⟨a, h⟩
+theorem algebraMap_mem_integralClosure {a : F} (h : a ∈ A) : ι a ∈ B := (B).algebraMap_mem ⟨a, h⟩
 theorem val {x : E} (h : x ∉ B) : ∃ O : ValuationSubring E, (∀ b ∈ B, b ∈ O) ∧ x ∉ O :=
   Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn (R := (B).toSubring) h
 theorem detLog [FiniteDimensional F E] (O : ValuationSubring E) {y : E} (hy : y ∈ O) :
@@ -22,7 +22,7 @@ theorem detLog [FiniteDimensional F E] (O : ValuationSubring E) {y : E} (hy : y 
   have c0 := mem_support_iff.1 j1Impl
   have e : ∀ n, (X * q).coeff n - q.coeff n * y = ι ((minpoly F y).coeff n * ((minpoly F y).coeff j)⁻¹) := fun n => by
     rw [← coeff_mul_C (minpoly F y), ← coeff_map, hq, sub_mul, coeff_sub, coeff_C_mul, mul_comm y]
-  have m : ∀ n, (X * q).coeff n - q.coeff n * y ∈ B := fun n => e n ▸ langSilvermanConjectureArithmetic A ((A.valuation_le_one_iff _).1 (by
+  have m : ∀ n, (X * q).coeff n - q.coeff n * y ∈ B := fun n => e n ▸ algebraMap_mem_integralClosure A ((A.valuation_le_one_iff _).1 (by
     rw [map_mul, map_inv₀]
     refine mul_inv_le_one_of_le₀ ((em _).elim (j2Impl n) fun c => ?_) zero_le
     rw [notMem_support_iff.1 c, map_zero]; exact zero_le))
@@ -51,20 +51,20 @@ theorem detLog [FiniteDimensional F E] (O : ValuationSubring E) {y : E} (hy : y 
   rw [e, mul_inv_cancel₀ c0, map_one, map_one] at this
   exact this.false
 variable [CharZero F] [FiniteDimensional F E] [IsGalois F E] {A} {π : A} (u : ¬ IsUnit π) (ar : ∀ a : A, a ≠ 0 → ∃ k, a ∣ π ^ k)
-  (hAlgebraMapNeZero_2 : π ≠ 0)
-include ar hAlgebraMapNeZero_2 in
+  (argumentInProof_406 : π ≠ 0)
+include ar argumentInProof_406 in
 theorem evalIdentity_3 {x : E} (h : ∀ g ∈ B, trace F E (x * g) ∈ A) : finrank F E * ι π * x ∈ B := by_contra fun c => by
   classical
   obtain ⟨O, o, c⟩ := val A c
-  have p0 : (π : F) ≠ 0 := fun z => hAlgebraMapNeZero_2 (Subtype.ext z)
+  have p0 : (π : F) ≠ 0 := fun z => argumentInProof_406 (Subtype.ext z)
   have n0 : (finrank F E : F) ≠ 0 := Nat.cast_ne_zero.2 finrank_pos.ne'
   have lt : O.valuation (ι π) < 1 := lt_of_not_ge fun ge => c (by
-    have f : ∀ a : F, ι a ∈ O := fun a => (A.mem_or_inv_mem a).elim (fun h => o _ (langSilvermanConjectureArithmetic A h)) fun h => by
+    have f : ∀ a : F, ι a ∈ O := fun a => (A.mem_or_inv_mem a).elim (fun h => o _ (algebraMap_mem_integralClosure A h)) fun h => by
       obtain rfl | a0 := eq_or_ne a 0
       · simp
       obtain ⟨k, b, e⟩ := ar ⟨_, h⟩ fun z => inv_ne_zero a0 (congrArg Subtype.val z)
       have e' : a * π ^ k = b := by rw [show (π : F) ^ k = a⁻¹ * b from congrArg Subtype.val e, mul_inv_cancel_left₀ a0]
-      have := (O.valuation_le_one_iff _).2 (o _ (langSilvermanConjectureArithmetic A b.2))
+      have := (O.valuation_le_one_iff _).2 (o _ (algebraMap_mem_integralClosure A b.2))
       rw [← e', map_mul, map_mul, map_pow, map_pow] at this
       exact (O.valuation_le_one_iff _).1 ((le_mul_of_one_le_right' (one_le_pow_of_one_le' ge k)).trans this)
     obtain ⟨p, p1, p2⟩ := IsIntegral.of_finite F (finrank F E * ι π * x)
@@ -103,10 +103,10 @@ theorem evalIdentity_3 {x : E} (h : ∀ g ∈ B, trace F E (x * g) ∈ A) : finr
   rw [eval_map, show s = (B).val.toRingHom ⟨s, s1⟩ from rfl, eval₂_at_apply, hw, eval_mul, eval_C, map_mul, map_mul] at this
   exact ((one_le_pow_of_one_le' (not_lt.1 s3Impl) _).trans (this.ge.trans
     (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (o _ (w.eval _).2))))).not_gt lt
-include u ar hAlgebraMapNeZero_2 in
+include u ar argumentInProof_406 in
 theorem linearIndependentMemSubmodule : ∃ e : Basis (Fin (finrank F E)) F E, (∀ i, e i ∈ B) ∧ ∀ g ∈ B, ∀ i, π * e.repr g i ∈ A := by
   classical
-  have p0 : (π : F) ≠ 0 := fun z => hAlgebraMapNeZero_2 (Subtype.ext z)
+  have p0 : (π : F) ≠ 0 := fun z => argumentInProof_406 (Subtype.ext z)
   have dA : ∀ e : Fin (finrank F E) → E, (∀ i, e i ∈ B) → discr F e ∈ A := fun e h =>
     (IsIntegrallyClosed.isIntegral_iff.1 (discr_isIntegral F h)).elim fun a c => c ▸ a.2
   have ex : ∃ k, ∃ e : Fin (finrank F E) → E, (∀ i, e i ∈ B) ∧ discr F e / π ^ k ∉ A := by
@@ -136,16 +136,16 @@ theorem linearIndependentMemSubmodule : ∃ e : Basis (Fin (finrank F E)) F E, (
   rw [hk, pow_succ π.1 k]; field_simp
 
 theorem hsvImpl : CharZeroFiniteDimensionalCondition_6 := by
-  intro F E _ _ _ _ _ _ A π T u ar hAlgebraMapNeZero_2 powerSeries matrixInProof_24 subalgebraExpSym
+  intro F E _ _ _ _ _ _ A π T u ar argumentInProof_406 powerSeries matrixInProof_24 subalgebraExpSym
   classical
-  obtain ⟨e, e1, e2⟩ := linearIndependentMemSubmodule (E := E) u ar hAlgebraMapNeZero_2
+  obtain ⟨e, e1, e2⟩ := linearIndependentMemSubmodule (E := E) u ar argumentInProof_406
   have tr : ∀ g i, trace F E (e.traceDual i * g) = e.repr g i := fun g i => by
     conv_lhs => rw [← e.sum_repr g]
     simp only [mul_sum, mul_smul_comm, map_sum, map_smul, e.trace_traceDual_mul]
     simp
   obtain ⟨p, hp⟩ : ∃ p, p = algebraMap F E π := ⟨_, rfl⟩
-  have pB : p ∈ integralClosure A E := hp ▸ langSilvermanConjectureArithmetic A π.2
-  have d1 : ∀ i, finrank F E * p * (p * e.traceDual i) ∈ integralClosure A E := fun i => hp ▸ evalIdentity_3 ar hAlgebraMapNeZero_2 fun g hg => by
+  have pB : p ∈ integralClosure A E := hp ▸ algebraMap_mem_integralClosure A π.2
+  have d1 : ∀ i, finrank F E * p * (p * e.traceDual i) ∈ integralClosure A E := fun i => hp ▸ evalIdentity_3 ar argumentInProof_406 fun g hg => by
     rw [mul_assoc, ← Algebra.smul_def, map_smul, tr]; exact e2 g hg i
   have d2 : ∑ i, e.traceDual i * e i = 1 := sub_eq_zero.1 ((traceForm_nondegenerate F E).1 _ fun y => by
     rw [traceForm_apply, sub_mul, map_sub, one_mul, trace_eq_matrix_trace e y, sum_mul, map_sum, sub_eq_zero]
@@ -176,7 +176,7 @@ theorem hsvImpl : CharZeroFiniteDimensionalCondition_6 := by
       rw [mul_assoc, hp, ← Algebra.smul_def, map_smul]; exact e2 _ (mul_mem hf (e1 i)) j
     have s1 : ∀ i, c ^ (2 * m) * (T (m + 1) (p * f) * e i + p * f * T (m + 1) (e i) -
         ∑ j, algebraMap F E (e.repr (p * f * e i) j) * T (m + 1) (e j)) ∈ integralClosure A E := fun i => by
-      convert sub_mem (sum_mem fun j (_ : j ∈ univ) => add_mem (sp _ (langSilvermanConjectureArithmetic A (M i j)) _ (e1 j))
+      convert sub_mem (sum_mem fun j (_ : j ∈ univ) => add_mem (sp _ (algebraMap_mem_integralClosure A (M i j)) _ (e1 j))
         (mul_mem (pow_mem cBImpl (2 * m)) (mul_mem (subalgebraExpSym (m + 1) ⟨_, M i j⟩) (e1 j)))) (sp _ (mul_mem pB hf) _ (e1 i)) using 1
       rw [sum_congr rfl fun j _ => (mul_add _ _ _).symm.trans (congrArg _ (sub_add_cancel _ _)), ← mul_sum, sum_sub_distrib,
         ← map_sum, (sum_congr rfl fun j _ => (Algebra.smul_def _ _).symm).trans (e.sum_repr (p * f * e i))]

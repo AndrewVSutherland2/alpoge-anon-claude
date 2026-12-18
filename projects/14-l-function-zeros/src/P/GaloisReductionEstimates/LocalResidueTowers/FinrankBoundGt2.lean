@@ -7,9 +7,9 @@ public import P.GaloisReductionEstimates.LocalResidueTowers.RedDataGt
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 variable {S : LogCondition_3} {D : Type} [Fintype D] [DecidableEq D] (L : RedData S D)
 
@@ -117,4 +117,4 @@ theorem finrankBoundGt (j : ℕ) (hj : j < S.r) :
         exact Int.modEq_iff_dvd.2 h2
   exact (iffUnfoldMulPow L i ω ω' c (ha i)).2 (key (j + 1) le_rfl i i.isLt)
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink

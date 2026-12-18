@@ -426,7 +426,7 @@ def MatrixIsUnitCondition_4 (k : ℕ) (x : Matrix (ComplexCarrier g) (ComplexCar
       D * C = k • 1 ∧
       zMod_151 k C = t.2
 
-theorem MatrixIsUnitCondition_4.isomorphicImpl (k₀ : k ≠ 0) {x y : Matrix (ComplexCarrier g) (ComplexCarrier g) ℝ × Matrix (ComplexCarrier g)
+theorem MatrixIsUnitCondition_4.exists_isUnit_intertwining (k₀ : k ≠ 0) {x y : Matrix (ComplexCarrier g) (ComplexCarrier g) ℝ × Matrix (ComplexCarrier g)
     (ComplexCarrier g) ℤ} {t}
     (hx : MatrixIsUnitCondition_4 k x t) (hy : MatrixIsUnitCondition_4 k y t) :
       ∃ a, IsUnit a ∧ ComplexCondition_2 x.1 y.1 a ∧ aᵀ * y.2 * a = x.2 := by

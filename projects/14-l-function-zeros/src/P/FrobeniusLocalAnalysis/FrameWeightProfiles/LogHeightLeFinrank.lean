@@ -36,7 +36,7 @@ theorem localResolutionDataLeM {ι κ : Type} [Fintype κ] [DecidableEq ι] (det
     rw [Finset.sum_eq_zero h]
     exact Nat.zero_le _
 
-theorem logHeightLeFinrank_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem logHeightLeFinrank_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
@@ -45,7 +45,7 @@ theorem logHeightLeFinrank_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
       s ≤ E.A → E.g.β ≤ s →
     ∀ f : κ → MvPolynomialSubringCondition L, (∀ k τ j, f k τ j ≤ m) →
       (∀ k k', k ≠ k' → detEqFromCols k = detEqFromCols k' → ∀ τ j, f k τ j ≠ 0 → f k' τ j = 0) →
-      E.S.b (boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)
+      E.S.b (boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb)
             (E.S.isUnitIffEval (E.spanUniv_23 detEqFromCols Θ s X Xb)) ≤
           ∑ b, (E.A : ℝ) * rangeIoi_6 m (Θ b) + s * E.cardLog κ q + E.g.β * (E.Z ^ k)⁻¹ := by
   intro infinitePlaceInProof k
@@ -59,7 +59,7 @@ theorem logHeightLeFinrank_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
   have squarefreeInProof_10 := hE.mono (le_trans (le_max_right c₁ isUnitComap) (le_max_left _ _))
   have rEPred_3 := hE.mono (le_trans (le_max_left cm cs) (le_max_right _ _))
   have submoduleSpanInProof_53 := hE.mono (le_trans (le_max_right cm cs) (le_max_right _ _))
-  have hArtinLSeriesIdentity_24 := (ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF).1
+  have argumentInProof_263 := (ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF).1
   obtain ⟨hm1, realInProof_34, -, hAddBound_27, -, hPowerSeries_11, -, -, hHnormal, -, -, hTopEqLeTrans_2⟩ := id hF
   have hZ1 : (1 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound
   have hZ0 : (0 : ℝ) < E.Z := lt_of_lt_of_le one_pos hZ1
@@ -78,17 +78,17 @@ theorem logHeightLeFinrank_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
   have hmn : m ≤ E.sc.n := by exact_mod_cast realInProof_34.trans E.hZLeSc
   have hAddBound_18 := localResolutionDataLeM detEqFromCols f m hf hd
   obtain ⟨hY0Impl, hSqrtBound_2, hu0, hunImpl⟩ := hsh E submoduleSpanInProof_53 detEqFromCols m q q' X Xb hF Θ s' hdiscInProof_2 hgInProof_2 f hAddBound_18
-  have hU : E.spanUniv_23 detEqFromCols Θ s X Xb = E.A • (E.spanUniv Θ (fun _ => q') Xb ⊞₂ s' • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by
+  have hU : E.spanUniv_23 detEqFromCols Θ s X Xb = E.A • (E.spanUniv Θ (fun _ => q') Xb ⊞₂ s' • E.shiftedEntropyFiltration detEqFromCols X Xb) := by
     have hc : E.A * s' = s.toNNReal := by
       apply NNReal.coe_injective
       rw [NNReal.coe_mul, hValueNonneg_136, Real.coe_toNNReal _ hs0]
     rw [LocalResolutionData.spanUniv_23, LocalResolutionData.spanUniv, RadialMetricAction.boxIdentity, ZeroFreeHalfPlane.spanIdentity_3, smul_smul, hc]
   rw [hU]
-  set Y := boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb with hAlgebraMapEqAeval
-  set Y' := E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb with updateLimUnder
-  set u' := E.spanUniv Θ (fun _ => q') Xb ⊞₂ s' • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb with maxInProof_126
+  set Y := boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb with hAlgebraMapEqAeval
+  set Y' := E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb with updateLimUnder
+  set u' := E.spanUniv Θ (fun _ => q') Xb ⊞₂ s' • E.shiftedEntropyFiltration detEqFromCols X Xb with maxInProof_126
   have hM : dist Y Y' ≤ (E.Z ^ (k + infinitePlaceInProof + 5))⁻¹ := h₁ E hCoeffMemExpBound detEqFromCols m q q' X Xb hF f hf hd
-  have hlip := E.S.surjectiveIffValuation.distSubSelf Y Y' (ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.A • u'))
+  have hlip := E.S.surjectiveIffValuation.distSubSelf Y Y' (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.A • u'))
   have hAbsLeIdentity : E.S.b Y (E.S.isUnitIffEval (E.A • u')) - E.S.b Y' (E.S.isUnitIffEval (E.A • u')) ≤
       2 * dist Y Y' * dist (E.S.isUnitIffEval (E.A • u')) L2Point.o := (abs_le.mp hlip).2
   have spanUniv_33 : (E.A • u').firstMoment = 0 := by
@@ -113,7 +113,7 @@ theorem logHeightLeFinrank_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
     rw [← hΓ]
     exact hm E rEPred_3 m r (fun b => E.idealInclusion (LocalResolutionData.univFilter_19 detEqFromCols f b)) Θ (fun _ => q') Xb
       (fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) s' hAddBound_27 hr hExpIdentityIdentity_5 hgInProof_2 hIdealInclusionIdentity_5 hLeTransIdentity_88 hInsertNotMem (fun _ => hS')
-      (fun _ => hTopEqLeTrans_2) hArtinLSeriesIdentity_24
+      (fun _ => hTopEqLeTrans_2) argumentInProof_263
   have hzkImpl : (0 : ℝ) ≤ (E.Z ^ k)⁻¹ := inv_nonneg.2 (pow_nonneg hZ0.le _)
   have hZne : E.Z ≠ 0 := hZ0.ne'
   have e1 : E.Z ^ (infinitePlaceInProof + 2) * E.Z * (E.Z ^ (k + infinitePlaceInProof + 5))⁻¹ = (E.Z ^ (k + 2))⁻¹ := by

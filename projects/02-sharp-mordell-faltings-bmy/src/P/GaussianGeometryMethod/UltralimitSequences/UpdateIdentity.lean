@@ -13,7 +13,7 @@ namespace ArithmeticProofFramework.Ultralimits.AsymptoticsUpdateTheory
 open ConeActMulActionDepthData
 
 variable {R : UltrafilterFilterAtTopUniformOnData} {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c)
-variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z F : σ → submoduleProjectiveVarieties} {z f : σ → ℕ → ℝ} {α γ : σ}
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z F : σ → IntVariableSeq} {z f : σ → ℕ → ℝ} {α γ : σ}
 
 omit [DecidableEq σ] in
 theorem sqEqSqDistNonnegEq (hZImpl : FamImpl R Z) (hF : FamImpl R F) (w : σ × Fin R.n → ℝ≥0) : idealEqLog (W.K F w) = idealEqLog (W.K Z w) := by
@@ -21,7 +21,7 @@ theorem sqEqSqDistNonnegEq (hZImpl : FamImpl R Z) (hF : FamImpl R F) (w : σ × 
 
 omit [DecidableEq σ] in
 theorem distBound_245 (hn : 0 < R.n) (hF : ∀ δ, R.MeasureUniformOnCondition (F δ) (f δ)) (hi : R.MeasureUniformOnCondition_2 F) {t : σ → ℝ}
-    (ht : ∀ δ, 0 ≤ t δ ∧ t δ ≤ R.logHeightLeFinrank_2 (f δ)) (hu : R.subfieldInProof_2 F t) (w : σ × Fin R.n → ℝ≥0) (x : W.X) :
+    (ht : ∀ δ, 0 ≤ t δ ∧ t δ ≤ R.scaledUltralimit (f δ)) (hu : R.subfieldInProof_2 F t) (w : σ × Fin R.n → ℝ≥0) (x : W.X) :
     ∑ δ, t δ * eNNRealLeMetric R.n W.κ (fun j => w (δ, j)) - (∑ δ, t δ) * √W.toConeActMulActionDepthData.z2Impl * dist x (W.K F w) ≤ W.D x := by
   have evalEqZero_3 : FamImpl R F := ⟨fun δ => ⟨_, hF δ⟩, hi⟩
   refine le_trans ?_ (W.matrixBound_68 hn hF ht hu x)
@@ -55,18 +55,18 @@ theorem signType_2 {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamConditio
 
 theorem updateIdentity_9 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (hd : 0 < 𝔭.depth R) (hZImpl : R.LocMeasureCondition_2 Z z)
     (hNeInProof : α ≠ γ) (hz : ∀ᶠ i in (R.U : Filter ℕ), z γ i + 2 * Real.log (R.J i) ≤ z α i)
-    (heightLeFinrank : R.logHeightLeFinrank_2 (z α) = R.logHeightLeFinrank_2 (z γ)) (hdt : 𝔭.depth R ≤ R.logHeightLeFinrank_2 (z γ)) {w : σ × Fin R.n → ℝ≥0}
+    (heightLeFinrank : R.scaledUltralimit (z α) = R.scaledUltralimit (z γ)) (hdt : 𝔭.depth R ≤ R.scaledUltralimit (z γ)) {w : σ × Fin R.n → ℝ≥0}
     (hw : SubMembershipCondition (fun j => w (α, j)) fun j => w (γ, j)) {lowOnePoint : ℕ → ℝ} (hL : R.MeasureUniformOnCondition (𝔭.natDegreeIdentity (Z α) (Z γ)) lowOnePoint)
-    (hIntermediateFieldMembership : R.logHeightLeFinrank_2 lowOnePoint = R.logHeightLeFinrank_2 (z γ) + 𝔭.depth R) {Y : submoduleProjectiveVarieties} {y : ℕ → ℝ} (hY : R.MeasureUniformOnCondition Y y) (hy : R.logHeightLeFinrank_2 y = R.logHeightLeFinrank_2 (z γ))
+    (hIntermediateFieldMembership : R.scaledUltralimit lowOnePoint = R.scaledUltralimit (z γ) + 𝔭.depth R) {Y : IntVariableSeq} {y : ℕ → ℝ} (hY : R.MeasureUniformOnCondition Y y) (hy : R.scaledUltralimit y = R.scaledUltralimit (z γ))
     (hF : F = Function.update (Function.update Z γ Y) α (𝔭.natDegreeIdentity (Z α) (Z γ))) (hi : R.MeasureUniformOnCondition_2 F)
-    (hu : R.subfieldInProof_2 F (Function.update (Function.update (fun δ => R.logHeightLeFinrank_2 (z δ)) γ (R.logHeightLeFinrank_2 (z γ) - 𝔭.depth R)) α
-      (R.logHeightLeFinrank_2 (z γ) + 𝔭.depth R)))
+    (hu : R.subfieldInProof_2 F (Function.update (Function.update (fun δ => R.scaledUltralimit (z δ)) γ (R.scaledUltralimit (z γ) - 𝔭.depth R)) α
+      (R.scaledUltralimit (z γ) + 𝔭.depth R)))
     (hK : W.K (Function.update Z α (𝔭.natDegreeIdentity (Z α) (Z γ))) w = W.K F w) :
     W.ν 𝔭 (W.K (Function.update Z α (𝔭.natDegreeIdentity (Z α) (Z γ))) w) = W.ν 𝔭 (W.K Z w) := by
-  set t := Function.update (Function.update (fun δ => R.logHeightLeFinrank_2 (z δ)) γ (R.logHeightLeFinrank_2 (z γ) - 𝔭.depth R)) α
-    (R.logHeightLeFinrank_2 (z γ) + 𝔭.depth R) with ht
+  set t := Function.update (Function.update (fun δ => R.scaledUltralimit (z δ)) γ (R.scaledUltralimit (z γ) - 𝔭.depth R)) α
+    (R.scaledUltralimit (z γ) + 𝔭.depth R) with ht
   let f := Function.update (Function.update z γ y) α lowOnePoint
-  have data : ∀ δ, R.MeasureUniformOnCondition (F δ) (f δ) ∧ 0 ≤ t δ ∧ t δ ≤ R.logHeightLeFinrank_2 (f δ) := fun δ => by
+  have data : ∀ δ, R.MeasureUniformOnCondition (F δ) (f δ) ∧ 0 ≤ t δ ∧ t δ ≤ R.scaledUltralimit (f δ) := fun δ => by
     by_cases h₁ : δ = α
     · simp only [hF, ht, f, h₁, Function.update_self]
       exact ⟨hL, by linarith, hIntermediateFieldMembership.ge⟩
@@ -81,6 +81,6 @@ theorem updateIdentity_9 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (h : �
   rw [hK]
   refine signType_2 W h hd hZImpl hNeInProof hz hw ⟨_, hL⟩ hK (sqEqSqDistNonnegEq W (FamImpl.famInProof_2 hZImpl) evalEqZero_3 w) hC fun x => ?_
   have low := distBound_245 W hn (fun δ => (data δ).1) hi (fun δ => (data δ).2) hu w x
-  rwa [ht, updateEqSum hNeInProof (fun δ => R.logHeightLeFinrank_2 (z δ)) _ _ heightLeFinrank, ← W.sumIdentity_75 hn hZImpl, ← ht] at low
+  rwa [ht, updateEqSum hNeInProof (fun δ => R.scaledUltralimit (z δ)) _ _ heightLeFinrank, ← W.sumIdentity_75 hn hZImpl, ← ht] at low
 
 end ArithmeticProofFramework.Ultralimits.AsymptoticsUpdateTheory

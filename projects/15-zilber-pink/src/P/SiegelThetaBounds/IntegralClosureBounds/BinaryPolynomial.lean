@@ -10,7 +10,7 @@ def MonicNatDegreeCondition_2 {σ : Type} (p : Polynomial (MvPolynomial σ ℤ))
 
 def colIdentityMemValuationSubring : Prop := ∀ (σ : Type) [Fintype σ] (f : MvPolynomial σ ℤ) (D : ℕ) (B : ℝ), submoduleInProof_10 f D B →
   f.totalDegree ≤ D ∧ ∀ μ, |((f.coeff μ : ℤ) : ℝ)| ≤ B
-def BinaryPolynomialImpl : Prop := ∀ (σ : Type) [Fintype σ] (f : MvPolynomial σ ℤ) (D : ℕ) (B : ℝ), f.totalDegree ≤ D →
+def GrowthBoundOfCoeffBound : Prop := ∀ (σ : Type) [Fintype σ] (f : MvPolynomial σ ℤ) (D : ℕ) (B : ℝ), f.totalDegree ≤ D →
   (∀ μ, |((f.coeff μ : ℤ) : ℝ)| ≤ B) → submoduleInProof_10 f D (((D : ℝ) + 1) ^ Fintype.card σ * B)
 def subIff : Prop := ∀ (σ : Type) (f : MvPolynomial σ ℤ) (D : ℕ) (B : ℝ) (i : σ),
   (submoduleInProof_10 f D B → submoduleInProof_10 (pderiv i f) D (2 ^ D * B)) ∧ (∀ m : ℕ, submoduleInProof_10 (X i ^ m * f) D B → submoduleInProof_10 f D B) ∧

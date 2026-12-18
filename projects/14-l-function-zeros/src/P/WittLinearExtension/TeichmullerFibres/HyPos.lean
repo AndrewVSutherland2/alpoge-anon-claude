@@ -16,11 +16,11 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules
 namespace PrimeSubfieldCondition_2
 variable {L : Type} [CompleteRankLattice L]
 
-theorem distBound_35 {x y : L2Filtration L} {δ : ℝ} (hδ : 0 ≤ δ) (h : CondSuccCondition x y δ) : dist x y ≤ δ * √(totalRank L) :=
+theorem distBound_35 {x y : L2Filtration L} {δ : ℝ} (hδ : 0 ≤ δ) (h : ShiftClose x y δ) : dist x y ≤ δ * √(totalRank L) :=
   L2Filtration.distLeMul_4 hδ (fun a => h.1 a) fun a => h.2 a
 
-theorem isClosedInProof_8 (x : L2Filtration L) (δ : ℝ) : IsClosed {z : L2Filtration L | CondSuccCondition x z δ} := by
-  have eq : {z : L2Filtration L | CondSuccCondition x z δ} = {z | x.shift (-δ) ≤ z} ∩ {z | z ≤ x.shift δ} := by
+theorem isClosedInProof_8 (x : L2Filtration L) (δ : ℝ) : IsClosed {z : L2Filtration L | ShiftClose x z δ} := by
+  have eq : {z : L2Filtration L | ShiftClose x z δ} = {z | x.shift (-δ) ≤ z} ∩ {z | z ≤ x.shift δ} := by
     ext z
     refine ⟨fun h => ⟨fun a => ?_, fun a => h.2 a⟩, fun h => ⟨fun a => ?_, fun a => h.2 a⟩⟩
     · simpa only [L2Filtration.natAbsEqStep, sub_neg_eq_add, add_sub_cancel_right] using h.1 (a + δ)
@@ -34,7 +34,7 @@ theorem tendstoPeriodic (p : ℕ) [Fact p.Prime] (C : ℝ) :
   tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt (by exact_mod_cast (Fact.out : p.Prime).one_lt))
 
 theorem xEqY_2 (p : ℕ) [Fact p.Prime] {y y' : L2Filtration L} {c : ℝ}
-    (h : ∀ᶠ D in atTop, CondSuccCondition y y' (c / (p : ℝ) ^ D)) : y = y' := by
+    (h : ∀ᶠ D in atTop, ShiftClose y y' (c / (p : ℝ) ^ D)) : y = y' := by
   have lim := (tendstoPeriodic p |c|).mul_const √(totalRank L)
   rw [zero_mul] at lim
   refine dist_le_zero.1 (ge_of_tendsto lim ?_)

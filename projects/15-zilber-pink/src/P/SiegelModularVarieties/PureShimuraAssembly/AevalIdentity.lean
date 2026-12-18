@@ -17,7 +17,7 @@ open PureShimuraBounds.submoduleInProof_11 (aevalEqCoeff auImpl inrGtEqMatrix po
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {c : MatrixIsOpenConvexIsConnectedData D} {k : ℕ} {α : FlipCondition D.n ℚ} {y : MatrixMvPolynomialCondition D.n ℝ} {ζ z : ℂ} {A : Type} [CommRing A] [Algebra ℂ A]
   {R : elimCard A c.N} {τ : subalgebraInProof_6 D →ₐ[ℂ] A} {e e' : A} {B : Matrix (Fin D.n) (Fin c.N) ℂ} {G : Matrix (Fin c.N) (Fin D.n) ℂ} {ν : ℂ}
   (X : matrixInProof_7 c y R τ e B G ν)
-  (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
+  (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
   (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) (pc : AdelicGaloisAction.submoduleInProof_14) (hk : AdelicGaloisAction.YPairCondition) (w : mvPolynomialInProof_2.submoduleInProof_3 D 3 (C.θ 3) k) (g : EvalBallCondition C c k ζ z) (h : D.FiniteDimensionalStarCondition y)
   {i₀ : Fin (C.r 3)} {I : Fin (c.N + 1) → Fin (C.r 3)} (h0 : polynomialMvPolynomial C i₀ y ≠ 0) (hI : pderivDivisibility c (matrixGtEval C 3 ∘ I) y ≠ 0)
   (he : e' = (R.ev e ^ k * polynomialMvPolynomial C i₀ y)⁻¹ • e ^ k)
@@ -115,8 +115,8 @@ theorem aevalIdentity_525 (a : D.subsemiringDep D α) {M k' : ℕ} (p : 0 < M) (
     exact Finset.sum_congr rfl fun r _ => by simp only [Function.comp]; ring
 
 variable {t : Fin (C.r 3) → subalgebraInProof_6 D} (ht : ∀ i, (t i).1 = polynomialMvPolynomial C i) (a : D.subsemiringDep D α) (b : valuationStrictBound D α y = y) (ch : PureShimura.N.EqvSymCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition)
-  (zilberPinkConjectureEqToL : F.SubringLinearIndependentCondition) (pd : PureShimuraBounds.submoduleInProof_11.MatrixConditionSubmoduleCondition) {submoduleInProof_30 : ℕ} (J₀ : JzImpl C c k submoduleInProof_30 ζ z y α)
-include ht a b ch subringInProof_501 zilberPinkConjectureEqToL pd J₀
+  (argumentInProof_167 : F.SubringLinearIndependentCondition) (pd : PureShimuraBounds.submoduleInProof_11.MatrixConditionSubmoduleCondition) {submoduleInProof_30 : ℕ} (J₀ : JzImpl C c k submoduleInProof_30 ζ z y α)
+include ht a b ch subringInProof_501 argumentInProof_167 pd J₀
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem aevalIdentity_267 : ∃ (ι : Type) (_ : Fintype ι) (Γ : ι → A) (u : Fin (C.r 3) ⊕ Fin (C.r 3) → ι) (P : MvPolynomial ι ℂ)
@@ -212,7 +212,7 @@ theorem aevalIdentity_267 : ∃ (ι : Type) (_ : Fintype ι) (Γ : ι → A) (u 
     rw [show (Γ ∘ fun r => (t₀, .inl (I r))) = (fun i => e' * τ (t i)) ∘ I from funext fun r => primrecGtPair _ _ (ht _)]
     exact fun q => detNeZero_12 X wo w h0 hI he ht (by rw [← detIdentity_23, q, map_zero])
   case subgroupInProof_2 =>
-    obtain ⟨f, pairIdentity, v⟩ := AdelicGaloisAction.EvalZeroDenseComplSingletonTheory.rel subringInProof_501 zilberPinkConjectureEqToL p d (AutomorphicForms.IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c)
+    obtain ⟨f, pairIdentity, v⟩ := AdelicGaloisAction.EvalZeroDenseComplSingletonTheory.rel subringInProof_501 argumentInProof_167 p d (AutomorphicForms.IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c)
       (G := fun o => primrecGtUnpair_2 C k M α (o.elim q fun r => (t₀, .inl (I r)))) fun o => baseSuppIdentity _
     obtain ⟨n, f', q0, o, u⟩ := E.top pairIdentity
     exact ⟨n, f', q0, o, (zzImpl _ n f' o).2 fun x m => u _ (v x m)⟩

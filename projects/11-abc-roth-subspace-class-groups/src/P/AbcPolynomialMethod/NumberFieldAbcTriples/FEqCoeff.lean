@@ -132,13 +132,13 @@ theorem fEqCoeff {F : Type} [Field F] [NumberField F] (r : ℕ) (hr : 2 ≤ r) (
   refine ⟨u, n, y₂, ?_, ?_, (by rw [← hy₂, mul_comm]), fun k hk => ?_, ?_⟩
   · rw [hn]
     exact Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (by exact_mod_cast (hm0 j).ne')
-  · have differentiableOnEqExp : Real.log |(n : ℝ)| = ∑ j, (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ) := by
+  · have argumentInProof_397 : Real.log |(n : ℝ)| = ∑ j, (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ) := by
       rw [hn]
       push_cast
       rw [abs_of_nonneg (by positivity),
         Real.log_prod fun j _ => pow_ne_zero _ (by exact_mod_cast (hm0 j).ne')]
       simp only [Real.log_pow]
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     calc ∑ j, (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ)
         ≤ ∑ j, (ex r j : ℝ) * (finrank ℚ F * Arithmetic.modularFormCard.logDiscr F) :=
           Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hmdImpl j) (Nat.cast_nonneg _)

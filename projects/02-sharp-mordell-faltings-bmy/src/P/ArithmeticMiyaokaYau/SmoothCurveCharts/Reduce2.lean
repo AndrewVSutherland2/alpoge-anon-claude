@@ -138,7 +138,7 @@ theorem SubfieldWittVectorCondition.existsIdealMvPolynomial (hW : PresentationDe
   algebraize [(algebraMap S K).comp (algebraMap A S)]
   choose ex hex using fun E : Derivation A S S => algebraMapIdentity_159 h1 ((Algebra.linearMap S T).compDer E)
   replace hex : ∀ E s, ex E (algebraMap S T s) = algebraMap S T (E s) := hex
-  obtain ⟨δ, E, E', d1, d2, d3, mulLePow, valuationIdentity_8, valueEqZero_18, hPrimrecGtZip, eventuallyMem⟩ := hypersurfaceImpl hW (K := K) g hg F
+  obtain ⟨δ, E, E', d1, d2, d3, mulLePow, valuationIdentity_8, argumentInProof_441, hPrimrecGtZip, eventuallyMem⟩ := hypersurfaceImpl hW (K := K) g hg F
   replace eventuallyMem := eventuallyMem fun D => by
     rw [IsScalarTower.algebraMap_apply S T, ← hex, e]
     simp [hx]
@@ -164,7 +164,7 @@ theorem SubfieldWittVectorCondition.existsIdealMvPolynomial (hW : PresentationDe
         exact (congrArg D (Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span hE))).trans (map_zero D)
     have := dEqZero_15 (x 0) (x 1) c (algebraMap S T (g (.X 0))) (algebraMap S T (g (.X 1))) (hx 0) (hx 1) hc
       (fun D a b => h6Impl D (Fin.forall_fin_two.mpr ⟨a, b⟩)) (ex E) (ex E') (by rw [hex, mulLePow, map_zero])
-      (by rw [hex, valuationIdentity_8, map_zero]) (by rw [hex]; exact valueEqZero_18) (by rw [hex]; exact hPrimrecGtZip) D' (h0 E d2) (h0 E' d3)
+      (by rw [hex, valuationIdentity_8, map_zero]) (by rw [hex]; exact argumentInProof_441) (by rw [hex]; exact hPrimrecGtZip) D' (h0 E d2) (h0 E' d3)
     ext z
     obtain ⟨z, rfl⟩ := sj z
     exact (hD z).symm.trans (by rw [this]; rfl)

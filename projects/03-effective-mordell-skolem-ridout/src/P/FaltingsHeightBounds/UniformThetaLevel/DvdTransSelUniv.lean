@@ -226,7 +226,7 @@ private lemma matrixLeB {g M : ℕ} (hA : MatrixSymplecticGroupCondition)
     have hq : 0 < η * δ ^ n / C := by positivity
     have hlt : η * δ ^ n / C < Real.exp (-(δ * ∑ i, ((matrixInProof_70 γ τ') i i).im)) := by
       rw [div_lt_iff₀ hCPos]; linarith
-    have differentiableOnEqExp := (Real.log_lt_iff_lt_exp hq).2 hlt
+    have argumentInProof_397 := (Real.log_lt_iff_lt_exp hq).2 hlt
     rw [le_div_iff₀ hδ]
     linarith
 
@@ -256,7 +256,7 @@ private lemma mulDivCancelLeft {g M K : ℕ} (hM : 0 < M) (hK : 0 < K)
 
 private lemma matrixDistinct_7 {g M : ℕ}
     (symplecticGroupInProof_21 : MatrixSymplecticGroupCondition_5) (hA : MatrixSymplecticGroupCondition)
-    (hNZ : MatrixSiegelCondition_3) (hM : 0 < M) (hM2 : 2 ∣ M) :
+    (hNZ : ThetaVectorNeZeroEven) (hM : 0 < M) (hM2 : 2 ∣ M) :
     ∃ L : ℕ, 0 < L ∧ ∀ δ ∈ symplecticGroup (Fin g) ℤ, ArithmeticAbelianHeightsCondition_3 L δ →
       ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∃ A : Matrix (Fin g) (Fin g) ℂ,
         ∀ z : Fin g → ℂ, ∃ μ : ℂ, μ ≠ 0 ∧
@@ -385,14 +385,14 @@ theorem dvdTransSelUniv : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition
   set S₀ := {σ : Matrix (Fin g) (Fin g) ℂ | σ.IsSymm ∧ MinCondition c σ ∧
     ∑ i, (σ i i).im ≤ B} with symplecticGroupInProof_22
   have hCardIdentity_4 : IsCompact S₀ := isCompactBound_5 hc B
-  have hSiegelIdentity_5 : ∀ σ ∈ S₀, SiegelImpl σ := fun σ hσ => siegel_3 hc hσ.1 hσ.2.1
+  have argumentInProof_358 : ∀ σ ∈ S₀, SiegelImpl σ := fun σ hσ => siegel_3 hc hσ.1 hσ.2.1
   set matrixInProof_991 := ⋃ ρ ∈ R, matrixInProof_70 ρ '' S₀ with matrixInProof_996
   have hIsCompactEqIsCompactBiUnion : IsCompact matrixInProof_991 := R.isCompact_biUnion fun ρ hρ =>
-    hCardIdentity_4.image_of_continuousOn ((continuousOnMatrix_2 hA (hSymplecticGroup_8 ρ hρ)).mono hSiegelIdentity_5)
-  have hSiegelEqBy_3 : ∀ σ ∈ matrixInProof_991, SiegelImpl σ := by
+    hCardIdentity_4.image_of_continuousOn ((continuousOnMatrix_2 hA (hSymplecticGroup_8 ρ hρ)).mono argumentInProof_358)
+  have argumentInProof_352 : ∀ σ ∈ matrixInProof_991, SiegelImpl σ := by
     intro σ hσ
     obtain ⟨ρ, hρ, σ₀, hValuationGt, rfl⟩ := Set.mem_iUnion₂.1 hσ
-    exact (hA g ρ (hSymplecticGroup_8 ρ hρ) σ₀ (hSiegelIdentity_5 σ₀ hValuationGt)).2.1
+    exact (hA g ρ (hSymplecticGroup_8 ρ hρ) σ₀ (argumentInProof_358 σ₀ hValuationGt)).2.1
   set subgroupElim : Set (Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ)) :=
     (fun q : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℝ) × (Fin g → ℝ) =>
       (q.1, q.1 *ᵥ (fun j => (q.2.1 j : ℂ)) + fun j => (q.2.2 j : ℂ))) ''
@@ -408,7 +408,7 @@ theorem dvdTransSelUniv : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition
         ((continuous_apply j).comp (continuous_snd.comp continuous_snd))
   have hSubgroupElimEqBy : subgroupElim ⊆ {p | SiegelImpl p.1} := by
     rintro _ ⟨q, ⟨hq, -, -⟩, rfl⟩
-    exact hSiegelEqBy_3 _ hq
+    exact argumentInProof_352 _ hq
   have hvalImpl : ContinuousOn (fun p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) =>
       elimInProof_13 M p.1 p.2 1 1) {p | SiegelImpl p.1} :=
     (symplecticGroupInProof_19 g M).comp (by fun_prop : Continuous fun p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) =>
@@ -455,7 +455,7 @@ theorem dvdTransSelUniv : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition
     obtain ⟨μ₀, hμ₀, hValuePos_26⟩ := mvPolynomialCastRingHom_6 0
     obtain ⟨μ₁, hμ₁, hElimCexpEqBy⟩ := mvPolynomialCastRingHom_6 z
     rw [mulVec_zero] at hValuePos_26
-    obtain ⟨a, b, ha, hb, μ₂, hμ₂, prodMulDistribHprod⟩ := iccNeAdd hM (hSiegelEqBy_3 _ hMatrixEqBy_7) (A *ᵥ z)
+    obtain ⟨a, b, ha, hb, μ₂, hμ₂, prodMulDistribHprod⟩ := iccNeAdd hM (argumentInProof_352 _ hMatrixEqBy_7) (A *ᵥ z)
     set τ'' := matrixInProof_70 (ρ * γ₀) τ' with isSymmInProof_33
     set w : Fin g → ℂ := τ'' *ᵥ (fun j => (a j : ℂ)) + fun j => (b j : ℂ) with hw
     have hwK : (τ'', w) ∈ subgroupElim := ⟨(τ'', a, b), ⟨hMatrixEqBy_7, fun j _ => ha j, fun j _ => hb j⟩, rfl⟩

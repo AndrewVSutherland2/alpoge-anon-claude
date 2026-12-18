@@ -43,13 +43,13 @@ theorem NeZeroSubmoduleZModData_2.distLeLog {p n H N' H' : ℕ} [Fact p.Prime] (
     have hX : Loc fun o => (L.E₁ o, submoduleZMod_136 o, L.R o, L.R' o) :=
       AbsSubLeExpectEqSumDivCardTheory.locGt L.valuationIdentity_2.1 toNNRealInProof_27.1 fun t e => (t.1, e.2, t.2.2.1, t.2.2.2)
     have hM : 1 ≤ H * N' := by nlinarith
-    have differentiableOnEqExp : ∀ k : ℕ, k ≤ 3 * (H * N') * (H * N') → Real.log k ≤ 2 * Real.log (H * N') + 2 := by
+    have argumentInProof_397 : ∀ k : ℕ, k ≤ 3 * (H * N') * (H * N') → Real.log k ≤ 2 * Real.log (H * N') + 2 := by
       intro k hk
       have := logBound_93 hM hk
       push_cast at this
       exact this
     refine distLeMul_11 W hT hX f g Finset.univ Finset.univ (fun _ => Finset.mem_univ _)
-      (fun _ => Finset.mem_univ _) isSymmInProof_32 hf hg (differentiableOnEqExp _ ?_) (differentiableOnEqExp _ ?_)
+      (fun _ => Finset.mem_univ _) isSymmInProof_32 hf hg (argumentInProof_397 _ ?_) (argumentInProof_397 _ ?_)
     · rw [Finset.card_univ, sizeEqMul hH hN]
       calc H * (N' * N') = (H * N') * N' := by ring
         _ ≤ (H * N') * (H * N') := Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left N' (by omega))

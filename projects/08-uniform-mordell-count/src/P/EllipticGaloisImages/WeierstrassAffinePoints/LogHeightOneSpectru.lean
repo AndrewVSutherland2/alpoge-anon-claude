@@ -106,10 +106,10 @@ theorem logHeightOneSpectru : CorollariesCondition_487 := by
     have h1 : 1 ≤ B * ((p : ℝ) ^ 12 * (max 1 ‖σ j‖ * ‖σ ρ‖)) := by
       simpa only [mul_assoc] using hembImpl σ
     have hB : 0 < B := (pos_iff_pos_of_mul_pos (one_pos.trans_le h1)).2 hX
-    have differentiableOnEqExp := Real.log_le_log one_pos h1
+    have argumentInProof_397 := Real.log_le_log one_pos h1
     rw [Real.log_one, Real.log_mul hB.ne' hX.ne', Real.log_mul hpp.ne' (mul_pos hM hn).ne',
-      Real.log_mul hM.ne' hn.ne', Real.log_pow] at differentiableOnEqExp
-    push_cast at differentiableOnEqExp
+      Real.log_mul hM.ne' hn.ne', Real.log_pow] at argumentInProof_397
+    push_cast at argumentInProof_397
     linarith
   have boundedDegree_142 : -∑ σ : F →+* ℂ, log ‖σ ρ‖ ≤
       d * (log B + 12 * log p) + ∑ σ : F →+* ℂ, log (max 1 ‖σ j‖) := by

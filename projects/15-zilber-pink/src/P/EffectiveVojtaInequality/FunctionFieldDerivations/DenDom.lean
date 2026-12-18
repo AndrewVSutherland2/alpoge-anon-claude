@@ -28,12 +28,12 @@ theorem powBoundInProof_159 (ζ φ : Type) [Fintype ζ] [Fintype φ] (A g : ℕ)
       ≤ 100 * ((g : ℝ) + 2) * ((g : ℝ) + 2) ^ 2 * ((g : ℝ) + 2) := by gcongr
     _ = ((100 * (g + 2) ^ 4 : ℕ) : ℝ) := by push_cast; ring
 
-theorem powBoundInProof_1721 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (g : ℕ) : 100 * (g + 2) ^ 4 ≤ G^[4] g := by
+theorem powBoundInProof_1721 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (g : ℕ) : 100 * (g + 2) ^ 4 ≤ G^[4] g := by
   have h₂ : 1000 ≤ G^[2] g := hG.powBoundInProof_7 g
   have hb : g + 2 ≤ G^[2] g := hG.up (i := 1) (by simpa using hG.addBound_4 g) (by norm_num)
-  have hp : (g + 2) ^ 4 ≤ G^[3] g := hG.derivIdealSheafIterate_pow_le hb (by omega)
+  have hp : (g + 2) ^ 4 ≤ G^[3] g := hG.pow_le_iterate_succ hb (by omega)
   have hc : 100 ≤ G^[3] g := hG.up (i := 2) (by omega) (by norm_num)
-  exact hG.mulLeMax hc hp
+  exact hG.mul_le_iterate_succ hc hp
 
 end ExplicitInequalitiesCondition
 

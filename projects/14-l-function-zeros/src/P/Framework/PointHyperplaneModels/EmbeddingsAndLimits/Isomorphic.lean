@@ -52,7 +52,7 @@ theorem integralLeDist (x y : L2Filtration L) (A : ℝ≥0) :
 end One
 
 variable {I : Type} {𝒰 : Ultrafilter I} {L : I → Type u} [∀ i, CompleteRankLattice (L i)] {N : Type u} [CompleteRankLattice N]
-  (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N) {x y : ∀ i, L2Filtration (L i)}
+  (U : CompleteRankLattice.Ultraproduct 𝒰 L N) {x y : ∀ i, L2Filtration (L i)}
 
 theorem FilterDistCondition.filterBound_7 (hx : FilterDistCondition 𝒰 x) (hy : FilterDistCondition 𝒰 y) (ε : ℝ) (hε : 0 < ε) :
     ∃ A, ∀ᶠ i in (𝒰 : Filter I), ∫ p, evalInProof_2 A p ∂jointRankMeasure (x i) (y i) ≤ ε := by
@@ -176,7 +176,7 @@ theorem existsIntMeasurable (hx : FilterDistCondition 𝒰 x) : ∃ z, StepIciDa
 
 variable {U} {z w : L2Filtration N}
 
-theorem StepIciData.isomorphicImpl (h : StepIciData U x z) (h' : StepIciData U x w) : z = w :=
+theorem StepIciData.unique (h : StepIciData U x z) (h' : StepIciData U x w) : z = w :=
   L2Filtration.ext (funext fun a => (h.step a).trans (h'.step a).symm)
 
 theorem StepIciData.tendstoGtIntegral (hx : StepIciData U x z) (hy : StepIciData U y w) {f : ℝ × ℝ → ℝ} (hf : Continuous f)

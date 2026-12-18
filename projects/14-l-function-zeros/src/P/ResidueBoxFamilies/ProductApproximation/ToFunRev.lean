@@ -1,9 +1,9 @@
 module
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
 public import P.ResidueBoxFamilies.ProductApproximation.FinProdFinEquivMin
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.ProductApproximation.OneBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.ProductApproximation.MatrixLeMul
 public import P.ResidueConePoints.GaloisConjugateShifts.ValueEqZero
 
@@ -14,9 +14,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData ArtinLSeries.CutOutInWeightImpl.PermCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
 
@@ -39,7 +39,7 @@ theorem matrixGt_78 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {h₀ N₂
   show matrixInProof_171 h₀ (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η)
       (((φ, Fin.rev s), (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).1), (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).2) = _
   rw [matrixInProof_643 hN φ (Fin.rev s) (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).1 (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).2]
-  unfold FilterExpCondition.matrixInProof_106 FilterExpCondition.artinLSeries_10 PostCarrier.rangeFilter_10
+  unfold FilterExpCondition.matrixInProof_106 FilterExpCondition.shiftedProfile PostCarrier.rangeFilter_10
   congr 1
   funext k
   have hs := s.isLt
@@ -168,4 +168,4 @@ theorem matrixMatrix_12 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {h₀ 
     Finset.sum_congr rfl fun a _ => by rw [matrixGt_78 hN a]
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory

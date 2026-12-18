@@ -22,7 +22,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 open Classical in
@@ -31,7 +31,7 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
       w.algebraMapInProof ≤ sc.T →
     ∀ (σ₀ σ₁ : Type) [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁]
       (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-      (N : ℕ) [NeZero N] (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c' σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl),
+      (N : ℕ) [NeZero N] (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c' σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130),
     ∀ (k : ℕ), (k : ℝ) ≤ sc.T ^ 61 →
     ∀ v : ℤ, |v| ≤ (k : ℤ) + 2 →
     ∃ z : w.W.M.F, w.RangeStepCondition z ∧ IsIntegerStepWithin z (⌈2 * divisorsImage.matrixInProof_19 * sc.T ^ 4⌉₊ + 4) ∧ w.heightImpl z ≤ (g.β * sc.T) ^ c' ∧
@@ -43,7 +43,7 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
             g.β * (sc.T ^ 190)⁻¹ := by
   obtain ⟨cH, hCLeH⟩ := hH 200
   refine ⟨3 * cH + 1001, by omega, ?_⟩
-  intro w sc g finProdFinEquivInProof_8 hIn hcLT σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ AlgebraicNumbersImpl _ divisorsImage k hk v hvImpl
+  intro w sc g finProdFinEquivInProof_8 hIn hcLT σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ argumentInProof_130 _ divisorsImage k hk v hvImpl
   have hMonoIdentity_15 : w.AlgebraMapCondition_4 cH sc g sc.T := (PairMemDomUpperData.RpowNonnegCondition.mono w (by omega) finProdFinEquivInProof_8).2
   obtain ⟨⟨he, -⟩, -, -, hPowBound_72, hlo, hΛ, -, -, -⟩ := finProdFinEquivInProof_8.1
   have hT := sc.tEqLeSelfPowLe
@@ -89,8 +89,8 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
   have hLogEqBy_5 : ∀ x : ℕ, 0 < x → (Fintype.card w.D : ℝ) * Real.log x ≤ sc.T → (x : ℝ) ≤ Real.exp sc.T := by
     intro x hx h
     have hx' : (0 : ℝ) < x := by exact_mod_cast hx
-    have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg (by exact_mod_cast hx)
-    have : Real.log x ≤ sc.T := le_trans (le_mul_of_one_le_left hAlgebraMapNeZero hCardIdentity_75) h
+    have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg (by exact_mod_cast hx)
+    have : Real.log x ≤ sc.T := le_trans (le_mul_of_one_le_left argumentInProof_405 hCardIdentity_75) h
     exact (Real.log_le_iff_le_exp hx').1 this
   have hMonotoneIdentity : ∀ x : ℝ, sc.Y ^ sc.n * (g.β * sc.T) ^ (3 * cH + 1001) ≤ x → 0 ≤ x →
       sc.Y ^ sc.n * (g.β * sc.T) ^ cH ≤ x := by
@@ -100,21 +100,21 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
       linarith
     · have := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hBaseIdentity_4 (by omega : cH ≤ 3 * cH + 1001)) h.le
       linarith
-  have hAlgebraicNumbersEqBy : (AlgebraicNumbersImpl (.inr divisorsImage.j) : ℝ) ≤ N := by
-    have : (AlgebraicNumbersImpl (.inr divisorsImage.j) : ℝ) ≤ AlgebraicNumbersImpl (.inr divisorsImage.j) * sc.T ^ (3 * cH + 1001) :=
+  have hAlgebraicNumbersEqBy : (argumentInProof_130 (.inr divisorsImage.j) : ℝ) ≤ N := by
+    have : (argumentInProof_130 (.inr divisorsImage.j) : ℝ) ≤ argumentInProof_130 (.inr divisorsImage.j) * sc.T ^ (3 * cH + 1001) :=
       le_mul_of_one_le_right (by positivity) (one_le_pow₀ coefficientNormInProof)
     linarith [divisorsImage.hAlgebraicNumbersLeCard.1]
-  have hAlgebraicNumbersIdentity_2 : ∀ α, sc.Y ^ sc.n * (g.β * sc.T) ^ cH ≤ (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N AlgebraicNumbersImpl α : ℝ) := fun α => by
+  have hAlgebraicNumbersIdentity_2 : ∀ α, sc.Y ^ sc.n * (g.β * sc.T) ^ cH ≤ (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N argumentInProof_130 α : ℝ) := fun α => by
     cases α with
     | none => exact hMonotoneIdentity _ (((divisorsImage.hPowLeAlgebraicNumbers _).1).trans hAlgebraicNumbersEqBy) (by positivity)
     | some γ => exact hMonotoneIdentity _ (divisorsImage.hPowLeAlgebraicNumbers γ).1 (by positivity)
-  have hAlgebraicNumbersIdentity : ∀ α, (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N AlgebraicNumbersImpl α : ℝ) ≤ Real.exp sc.T := fun α => by
+  have hAlgebraicNumbersIdentity : ∀ α, (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N argumentInProof_130 α : ℝ) ≤ Real.exp sc.T := fun α => by
     cases α with
     | none => exact hLogEqBy_5 N (NeZero.pos N) divisorsImage.hAlgebraicNumbersLeCard.2
     | some γ => exact hLogEqBy_5 _ (NeZero.pos _) (divisorsImage.hPowLeAlgebraicNumbers γ).2
-  have J : ∀ i : Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω i.2 (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N AlgebraicNumbersImpl i.1) sc.n (divisorsImage.a i)
+  have J : ∀ i : Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω i.2 (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N argumentInProof_130 i.1) sc.n (divisorsImage.a i)
       (sc.T ^ cH) (g.β * sc.T ^ cH) (sc.T ^ 200)⁻¹ (sc.T ^ (4 * 200 + 4))⁻¹ (sc.T ^ 200)⁻¹ := fun i =>
-    Classical.choice (hCLeH w i.2 sc g hMonoIdentity_15 (divisorsImage.a i) (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N AlgebraicNumbersImpl i.1) (divisorsImage.of_applyInProof i) (divisorsImage.lamCondition i)
+    Classical.choice (hCLeH w i.2 sc g hMonoIdentity_15 (divisorsImage.a i) (IsGaloisNeZeroTheory_6.submoduleMatrixProjectiveVarieties N argumentInProof_130 i.1) (divisorsImage.of_applyInProof i) (divisorsImage.lamCondition i)
       (divisorsImage.le_one i) (hAlgebraicNumbersIdentity_2 i.1) (hAlgebraicNumbersIdentity i.1))
   have filterInProof_54 := g.hValuePos
   have hValueNonneg_27 : (g.β * sc.T) ^ (3 * cH + 1000) ≤ sc.ω.Λ := le_trans (pow_le_pow_right₀ hBaseIdentity_4 (by omega)) hΛ
@@ -127,28 +127,28 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
   have hTrdegIdentity := PairMemDomUpperData.subringInProof_7.smul w divisorsImage.of_applyInProof hTranscendentalEqIsAlgebraic divisorsImage.matrixInProof_19.toNNReal
   have hy1 := IsRat.isRatInProof hyR divisorsImage.matrixInProof_19.toNNReal
   have hb : ∀ i, MeasurableCondition sc.n (divisorsImage.b i) := fun i => MeasurableCondition.smul (divisorsImage.of_applyInProof i) divisorsImage.matrixInProof_19.toNNReal
-  have hInrGt_2 : (Fintype.card w.D : ℝ) * ((((k + 2) * AlgebraicNumbersImpl (.inr divisorsImage.j) : ℕ)) : ℝ) / N ≤ 3 * (sc.T ^ 939)⁻¹ := by
-    have hAevalGtElim : (0 : ℝ) < AlgebraicNumbersImpl (.inr divisorsImage.j) := by exact_mod_cast NeZero.pos _
+  have hInrGt_2 : (Fintype.card w.D : ℝ) * ((((k + 2) * argumentInProof_130 (.inr divisorsImage.j) : ℕ)) : ℝ) / N ≤ 3 * (sc.T ^ 939)⁻¹ := by
+    have hAevalGtElim : (0 : ℝ) < argumentInProof_130 (.inr divisorsImage.j) := by exact_mod_cast NeZero.pos _
     have hD0 : (0 : ℝ) < Fintype.card w.D := by linarith
     have inlInr : (0 : ℝ) < N := by exact_mod_cast NeZero.pos N
-    have polynomialCondition_12 : (AlgebraicNumbersImpl (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) ≤ N / Fintype.card w.D := by
+    have polynomialCondition_12 : (argumentInProof_130 (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) ≤ N / Fintype.card w.D := by
       rw [le_div_iff₀ hD0]
       have h1 := divisorsImage.hAlgebraicNumbersLeCard.1
       have e1 : sc.T ^ (3 * cH + 1001) = sc.T ^ (3 * cH + 1000) * sc.T := pow_succ _ _
       rw [e1] at h1
-      have hp : 0 ≤ (AlgebraicNumbersImpl (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) := by positivity
-      calc (AlgebraicNumbersImpl (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) * Fintype.card w.D
-          ≤ (AlgebraicNumbersImpl (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) * sc.T := mul_le_mul_of_nonneg_left hbalanced hp
-        _ = (AlgebraicNumbersImpl (.inr divisorsImage.j) : ℝ) * (sc.T ^ (3 * cH + 1000) * sc.T) := by ring
+      have hp : 0 ≤ (argumentInProof_130 (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) := by positivity
+      calc (argumentInProof_130 (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) * Fintype.card w.D
+          ≤ (argumentInProof_130 (.inr divisorsImage.j) : ℝ) * sc.T ^ (3 * cH + 1000) * sc.T := mul_le_mul_of_nonneg_left hbalanced hp
+        _ = (argumentInProof_130 (.inr divisorsImage.j) : ℝ) * (sc.T ^ (3 * cH + 1000) * sc.T) := by ring
         _ ≤ N := h1
     have h2 := algebraicNumbersLePow hT hLeTransIdentity_18 hk hAevalGtElim polynomialCondition_12
-    have e : (Fintype.card w.D : ℝ) * ((((k + 2) * AlgebraicNumbersImpl (.inr divisorsImage.j) : ℕ)) : ℝ) / N
-        = ((k : ℝ) + 2) * AlgebraicNumbersImpl (.inr divisorsImage.j) / (N / Fintype.card w.D) := by
+    have e : (Fintype.card w.D : ℝ) * ((((k + 2) * argumentInProof_130 (.inr divisorsImage.j) : ℕ)) : ℝ) / N
+        = ((k : ℝ) + 2) * argumentInProof_130 (.inr divisorsImage.j) / (N / Fintype.card w.D) := by
       push_cast
       field_simp
     rw [e]
     exact h2
-  have hsum : 2 * (sc.τ / 4) + Fintype.card w.D * ((((k + 2) * AlgebraicNumbersImpl (.inr divisorsImage.j) : ℕ)) : ℝ) / N ≤
+  have hsum : 2 * (sc.τ / 4) + Fintype.card w.D * ((((k + 2) * argumentInProof_130 (.inr divisorsImage.j) : ℕ)) : ℝ) / N ≤
       (sc.T ^ (4 * 200 + 4))⁻¹ := by
     have := addLePow_14 hT sc.valuePos_2.le hPowEqValuePos hInrGt_2
     linarith
@@ -175,10 +175,10 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
         exact_mod_cast (by omega : 1 ≤ (P : ℕ))
       have hPY : ((P : ℕ) : ℝ) ≤ sc.Y := (sc.existsComputableEffectiveCase P hP).2
       have hLogLeS : Real.log ((P : ℕ) : ℝ) ≤ Real.log sc.Y := Real.log_le_log (by linarith) hPY
-      have hAlgebraMapNeZero : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
+      have argumentInProof_405 : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
       have hnl : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T :=
         le_trans (mul_le_mul_of_nonneg_left hLogLeS (Nat.cast_nonneg _)) sc.hLogLeT
-      have key := mul_le_mul hNBound_4 hnl (mul_nonneg (Nat.cast_nonneg _) hAlgebraMapNeZero) hT0Impl.le
+      have key := mul_le_mul hNBound_4 hnl (mul_nonneg (Nat.cast_nonneg _) argumentInProof_405) hT0Impl.le
       calc Real.sqrt (Fintype.card (Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L)) * sc.n * Real.log ((P : ℕ) : ℝ))
           ≤ Real.sqrt (sc.T * sc.T) := Real.sqrt_le_sqrt (by rw [mul_assoc]; exact key)
         _ = sc.T := Real.sqrt_mul_self hT0Impl.le
@@ -211,4 +211,4 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
             (sc.T ^ 200)⁻¹) := add_le_add (w.distBound_52 P z _) hd
       _ ≤ g.β * (sc.T ^ 190)⁻¹ := by linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

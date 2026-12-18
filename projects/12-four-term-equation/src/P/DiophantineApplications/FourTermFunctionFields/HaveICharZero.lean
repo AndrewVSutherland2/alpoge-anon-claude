@@ -4,7 +4,7 @@ import P.DiophantineApplications.WronskianRatioBounds.InjectiveGt
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} {u : Fin 4 → F} {v w : Valuation F Γ}
@@ -15,16 +15,16 @@ theorem levelSevenUnion : (subringIdentityPderivDivisibility D u).Finite := (lev
       exacts [Or.inl ⟨(i, j), rfl⟩, Or.inr h]))
 theorem placeIsEquivEq (e : v.IsEquiv w) {i : Fin 4} (h : v (u i) = maxCoordinateValuation v u) : w (u i) = maxCoordinateValuation w u :=
   maxIdentity_3.2 fun j => (e _ _).1 (maxIdentity_3.1 h j)
-theorem valuationIdentityIdentity_116 (hu : ∀ i, u i ≠ 0) (hvImpl : PlaceImpl K v) (hw : PlaceImpl K w) (e : v.IsEquiv w) {s t : F} (hs : primrecSucc (v s) = 1)
-    (ht : primrecSucc (w t) = 1) (i : Fin 4) : valuationIdentity v u i = valuationIdentity w u i := by
+theorem valuationIdentityIdentity_116 (hu : ∀ i, u i ≠ 0) (hvImpl : PlaceImpl K v) (hw : PlaceImpl K w) (e : v.IsEquiv w) {s t : F} (hs : ord (v s) = 1)
+    (ht : ord (w t) = 1) (i : Fin 4) : valuationIdentity v u i = valuationIdentity w u i := by
   have s0 : s ≠ 0 := fun z => by simp [z, primrecSuccEqZero] at hs
-  have key : ∀ g, g ≠ 0 → v g ≤ 1 → primrecSucc (w g) = primrecSucc (v g) * primrecSucc (w s) := fun g g0Impl h => by
+  have key : ∀ g, g ≠ 0 → v g ≤ 1 → ord (w g) = ord (v g) * ord (w s) := fun g g0Impl h => by
     obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le ((primrecSuccIff_2 hvImpl).1 h)
-    have a : primrecSucc (v g) = primrecSucc (v (s ^ n)) := by rw [map_pow, primrecSuccIdentity_2 (valuationPos v s0).ne', hs, hn, mul_one]
+    have a : ord (v g) = ord (v (s ^ n)) := by rw [map_pow, primrecSuccIdentity_2 (valuationPos v s0).ne', hs, hn, mul_one]
     rw [le_antisymm ((e _ _).1 ((powBoundInProof_53 hvImpl g0Impl (pow_ne_zero n s0)).2 a.ge))
       ((e _ _).1 ((powBoundInProof_53 hvImpl (pow_ne_zero n s0) g0Impl).2 a.le)), map_pow, primrecSuccIdentity_2 (valuationPos w s0).ne', hn]
   have a := key t (fun z => by simp [z, primrecSuccEqZero] at ht) (e.le_one_iff_le_one.2 ((primrecSuccIff_2 hw).2 (by omega)))
-  have b : primrecSucc (w s) = 1 := Int.eq_one_of_mul_eq_one_left
+  have b : ord (w s) = 1 := Int.eq_one_of_mul_eq_one_left
     ((primrecSuccIff_2 hw).1 (e.le_one_iff_le_one.1 ((primrecSuccIff_2 hvImpl).2 (by omega)))) (a.symm.trans ht)
   obtain ⟨k, hk⟩ := existsExistsMemEqSupUniv_2 v u
   rw [valuationIdentity, valuationIdentity, ← placeIsEquivEq e hk, ← hk, ← primrecSuccIdentity_5 (hu i) (hu k), ← primrecSuccIdentity_5 (hu i) (hu k), key _ (div_ne_zero (hu i) (hu k))
@@ -66,7 +66,7 @@ theorem haveICharZero_6 (existsEqNegOfNatSmul : PlaceMaxCondition_2) (valueNonpo
         fun _ h => Or.inr (Set.mem_iUnion.2 ⟨σ, Or.inr (Or.inl h)⟩),
         fun _ h => Or.inr (Set.mem_iUnion.2 ⟨σ, Or.inr (Or.inr h)⟩)⟩⟩
   obtain ⟨C, ⟨l, hl⟩, subringEqOne⟩ := hA B T specInProof_3 hSpec_5
-  have b0Impl : ∀ σ : Equiv.Perm (Fin 4), LevelSeven.algebraMapIdentity (u ∘ σ) ⊆ B := fun σ _ h => b1Impl σ (Or.inl h)
+  have b0Impl : ∀ σ : Equiv.Perm (Fin 4), LevelSeven.baseSet (u ∘ σ) ⊆ B := fun σ _ h => b1Impl σ (Or.inl h)
   have ub : ∀ i, u i ∈ B := fun i => b0Impl 1 (Or.inl ⟨i, rfl⟩)
   obtain ⟨x0, d0, v', e', hv'⟩ := subringEqOne v hvImpl (by_contra fun c => hj.not_ge ((powBoundInProof_53 hvImpl (s.ne j) (s.ne 0)).2 (by
     rw [not_not.1 fun z => c ⟨_, ub 0, z⟩, not_not.1 fun z => c ⟨_, ub j, z⟩])))
@@ -75,10 +75,10 @@ theorem haveICharZero_6 (existsEqNegOfNatSmul : PlaceMaxCondition_2) (valueNonpo
   have hk' : ∀ i l, v' (u i) = v' (u l) → v' (subringIdentity D (u i / u l) - algebraMap K F (k i l)) < 1 := fun i l a =>
     e.lt_one_iff_lt_one.1 (hk i l (le_antisymm ((e _ _).2 a.le) ((e _ _).2 a.ge)))
   have key : ∀ x d w, PlacePrimrecSuccCondition_2 (C.S x) (C.q x d) (T ((C.S x).δ d) (C.q x d)) d w → ∀ i, valuationIdentity w u i = 0 ∨ valuationIdentity w u i = 8 := by
-    by_cases z : NonnegativeMaxNonnegativeCondition D (C.S C.root).finsuppStrictBound u
+    by_cases z : NonnegativeMaxNonnegativeCondition D (C.S C.root).baseValuation u
     · obtain ⟨i, hi⟩ := z
       obtain ⟨σ, hValueNonneg_29, hσ⟩ : ∃ σ : Equiv.Perm (Fin 4), σ 0 = 0 ∧
-          LevelSeven.pairedWronskianRatio D (C.S C.root).finsuppStrictBound (u ∘ σ) < LevelSeven.maxWronskianRatio D (C.S C.root).finsuppStrictBound (u ∘ σ) :=
+          LevelSeven.pairedWronskianRatio D (C.S C.root).baseValuation (u ∘ σ) < LevelSeven.maxWronskianRatio D (C.S C.root).baseValuation (u ∘ σ) :=
         ⟨Equiv.swap 1 i.succ, Equiv.swap_apply_of_ne_of_ne (by decide) i.succ_ne_zero.symm, hi.trans_eq (unfoldProdCongrEq _ _ _).symm⟩
       obtain ⟨L, Θ, h⟩ := hR K F D _ (s.cardLeFactorial σ) (fpImpl σ) B (b0Impl σ) (C.mono fun δ q => (t2 σ δ q).1) C.root hσ
       replace h : ∀ y, PrimrecSuccOneCondition (u ∘ σ) (C.S y) L Θ ∧ IsNeronIsProperCondition (u ∘ σ) (C.S y) L Θ := h
@@ -88,14 +88,14 @@ theorem haveICharZero_6 (existsEqNegOfNatSmul : PlaceMaxCondition_2) (valueNonpo
       intro x d w hw i
       simpa only [valuationIdentityIdentity_123, Equiv.apply_symm_apply] using this x d w hw (σ.symm i)
     · have C1 : ∀ δ q, univImageUniv D δ q u ⊆ T δ q := fun δ q => (t2 1 δ q).1
-      have bu : LevelSeven.algebraMapIdentity u ⊆ B := b0Impl 1
+      have bu : LevelSeven.baseSet u ⊆ B := b0Impl 1
       obtain ⟨notBallCountable, L, hLNonneg, hPrimrecSuccEqZero_10, hL⟩ := existsEqNegOfNatSmul hG hQ K F D u s f B bu (C.mono C1) ⟨C.root, z⟩
       obtain ⟨x, mv⟩ := (C.mono C1).atTopAlgebraMap s bu
       obtain ⟨E, θ, η, t, h⟩ := logHeightLeMul s f (fun m => ⟨ub m, b2Impl m⟩) t1 hl ⟨⟨x, (C.differentiableOnGtFderiv s bu x).some⟩, mv⟩
         (fun e m a i => notBallCountable e.1 e.2 m i a) hLNonneg hPrimrecSuccEqZero_10 hL (e0 := ⟨x0, d0⟩) hv' v0 (hk' 1 3) (hk' 2 3)
       exact fun x d w hw => h.mulEqInr (e := ⟨x, d⟩) hw
   rintro w hw ⟨t, ht⟩ i
-  by_cases c : ∃ g ∈ B, primrecSucc (w g) ≠ 0
+  by_cases c : ∃ g ∈ B, ord (w g) ≠ 0
   · obtain ⟨x, d, w', a, b⟩ := subringEqOne w hw c
     obtain ⟨t', ht'⟩ := b.2.1
     rw [valuationIdentityIdentity_116 s.ne hw b.1 (Valuation.isEquiv_iff_val_le_one.2 (a _)) ht ht']

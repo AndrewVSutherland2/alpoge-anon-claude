@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -71,7 +71,7 @@ theorem matrixEqIco_3 (P : MatrixInProof) {h η β₀ μ : ℝ} (hh : 0 < h) (h�
   obtain ⟨hμ1, coeffFinsupp_4⟩ := hμ
   have hμ0 : 0 < μ := hh.trans hμ1
   have hq : 0 < μ / h := div_pos hμ0 hh
-  have differentiableOnEqExp : 0 < Real.log (μ / h) := Real.log_pos ((one_lt_div hh).mpr hμ1)
+  have argumentInProof_397 : 0 < Real.log (μ / h) := Real.log_pos ((one_lt_div hh).mpr hμ1)
   have hLogBound_53 : Real.log (μ / h) ≤ β₀ := by
     rw [Real.log_le_iff_le_exp hq, div_le_iff₀ hh, mul_comm]; exact coeffFinsupp_4
   set k₀ : ℤ := ⌈Real.log (μ / h) / η⌉ - 1 with hk₀
@@ -79,7 +79,7 @@ theorem matrixEqIco_3 (P : MatrixInProof) {h η β₀ μ : ℝ} (hh : 0 < h) (h�
   have hIcoEqBy_3 : k₀ ∈ Finset.Ico 0 ⌈β₀ / η⌉ := by
     rw [Finset.mem_Ico]
     constructor
-    · have : 0 < ⌈Real.log (μ / h) / η⌉ := Int.ceil_pos.mpr (div_pos differentiableOnEqExp hη)
+    · have : 0 < ⌈Real.log (μ / h) / η⌉ := Int.ceil_pos.mpr (div_pos argumentInProof_397 hη)
       omega
     · have : ⌈Real.log (μ / h) / η⌉ ≤ ⌈β₀ / η⌉ :=
         Int.ceil_le_ceil (div_le_div_of_nonneg_right hLogBound_53 hη.le)
@@ -114,9 +114,9 @@ variable {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
 
 theorem matrixOfApply_7 (r : ℕ) (hh : 0 < h) (β : Fin N × Fin k × Fin M)
     (hsupp : ∀ j μ, matrixOfApply f h η β j μ ≠ 0 → μ ≤ 3 * h) (j : ℕ) (μ : ℝ) :
-    ∑ i : Fin (r + 1), artinLSeries_7 (n := k) f h η r h β i j μ = ∑ i : Fin (r + 1), artinLSeries (n := k) f h η r β i j μ := by
+    ∑ i : Fin (r + 1), tiltedStepProfile (n := k) f h η r h β i j μ = ∑ i : Fin (r + 1), shiftedStepProfile (n := k) f h η r β i j μ := by
   by_cases hb : matrixOfApply f h η β j μ = 0
-  · simp [artinLSeries_7, artinLSeries, matrixZModToNNReal, artinLSeries_2, hb]
+  · simp [tiltedStepProfile, shiftedStepProfile, matrixZModToNNReal, affineProfile, hb]
   have hμ0 : 0 < μ := by
     by_contra hμ
     exact hb (by simp [matrixOfApply, MatrixInProof.of_applyInProof, hμ])
@@ -138,7 +138,7 @@ theorem matrixOfApply_7 (r : ℕ) (hh : 0 < h) (β : Fin N × Fin k × Fin M)
   have e1 : ∀ i : Fin (r + 1), (r : ℝ) - i = (r : ℝ) / 2 + ProjectiveLineCones.matrixZMod r i := fun i => by
     simp only [ProjectiveLineCones.matrixZMod]; ring
   apply NNReal.eq
-  simp only [artinLSeries_7, artinLSeries, matrixZModToNNReal, artinLSeries_2, NNReal.coe_sum, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast, hnn,
+  simp only [tiltedStepProfile, shiftedStepProfile, matrixZModToNNReal, affineProfile, NNReal.coe_sum, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast, hnn,
     hsub, e1]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, add_comm]
   congr 1
@@ -158,8 +158,8 @@ theorem rangeEqMul_7 {D : ℕ} {Θ : ℝ} (hΘ : 0 < Θ) (a : ℕ → ℝ → �
 
 theorem rangeIocEqMatrix (P : MatrixInProof) (hh : 0 < h) (hη : 0 < η) (hβ₀ : 0 < β₀) (n : ℕ)
     (hP : ∀ j k', P j k' ≠ 0 → 0 ≤ k' ∧ (k' + 1) * η ≤ β₀) :
-    rangeIoc (MatrixInProof.of_applyInProof P h η) h β₀ n = MatrixInProof.wt P η n 0 (artinLSeries_8 β₀ η) := by
-  unfold rangeIoc MatrixInProof.wt artinLSeries_8
+    rangeIoc (MatrixInProof.of_applyInProof P h η) h β₀ n = MatrixInProof.wt P η n 0 (windowSteps β₀ η) := by
+  unfold rangeIoc MatrixInProof.wt windowSteps
   refine Finset.sum_congr rfl fun j _ => ?_
   have hint : ∀ k ∈ Finset.Ico (0 : ℤ) ⌈β₀ / η⌉,
       Integrable ((CeilLeCeilIocSubsetIocTheory.tendstoGtElimDistinct h η k).indicator fun _ => (P j k : ℝ) / h)

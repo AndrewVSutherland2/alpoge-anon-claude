@@ -12,7 +12,7 @@ namespace Arithmetic.SearchHeights
 
 open V.SchemeSetting
 
-theorem towerFactorial_2 : PairAlgebraicIndependentCondition_6 ExplicitHeights.jumpVojtaConst := fun g P T m f a b c d e i j k l F _ _ y s =>
+theorem towerFactorial_2 : PairAlgebraicIndependentCondition_6 ExplicitHeights.jumpAckBound13 := fun g P T m f a b c d e i j k l F _ _ y s =>
   (AddAddOneLeAckAckMonoRightTheory.tendstoGtCompletion_2.2.2.2.1 g P T m f ⟨⟨a, b, c, d⟩, e, i⟩ ⟨j, k⟩ l F y s).imp_right fun h => by simpa using h
 
 theorem computableLePair : ComputableConditionCondition := dualDim (towerFactorial_2.mono AddAddOneLeAckAckMonoRightTheory.ackBound_32) prodMembershipPowZero

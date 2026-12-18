@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory
 
 theorem matrixLePow_16 {T β matrixInProof_19 k : ℝ} (hT : 100 ≤ T) (hβ : 1 ≤ β) (isCoprimeAlgebraMap_2 : β ≤ matrixInProof_19) (hk : 0 < k) :
     4 * T ^ (-9 : ℤ) + √(2 * (k * matrixInProof_19 * (β * T ^ 2) * (6 * (4 * T ^ (-9 : ℤ)) * √T + T ^ (-8 : ℤ))) / k) / matrixInProof_19 ≤
@@ -53,9 +53,9 @@ theorem matrixLePow_16 {T β matrixInProof_19 k : ℝ} (hT : 100 ≤ T) (hβ : 1
 
 theorem bindLeSubmoduleZMod {submoduleZMod_30 T β ε t nz resInProof_6 hNormIdentity_5 o₂ bindInProof quantitativeRes_2 Q quantitativeRes o₁ g : ℝ} (hT : 100 ≤ submoduleZMod_30) (hTT : T = submoduleZMod_30 ^ 30) (hβ : 1 ≤ β)
     (hε : β / (2 * submoduleZMod_30) ≤ ε) (ht0Impl : 0 ≤ t) (ht : t ≤ β * submoduleZMod_30 ^ 3) (hz0Impl : 0 ≤ nz) (hz : nz ≤ β * submoduleZMod_30 ^ 4)
-    (mvPowerSeriesConstantCoeff_4 : 0 ≤ resInProof_6) (hΦ : resInProof_6 ≤ submoduleZMod_30 ^ 3) (hValueNeZero_18 : 0 ≤ hNormIdentity_5) (hω : hNormIdentity_5 ≤ 2 * submoduleZMod_30 ^ 3) (hValueNonneg_129 : 0 ≤ o₂)
+    (mvPowerSeriesConstantCoeff_4 : 0 ≤ resInProof_6) (hΦ : resInProof_6 ≤ submoduleZMod_30 ^ 3) (argumentInProof_431 : 0 ≤ hNormIdentity_5) (hω : hNormIdentity_5 ≤ 2 * submoduleZMod_30 ^ 3) (hValueNonneg_129 : 0 ≤ o₂)
     (ho₂ : o₂ ≤ 9 * T ^ (-3 : ℤ)) (hBindNonneg_2 : 0 ≤ bindInProof) (hBindLeSubmoduleZMod : bindInProof ≤ submoduleZMod_30 ^ (-145 : ℤ)) (hAevalGtElim : 0 ≤ Q) (hQ : Q ≤ 3 * submoduleZMod_30 ^ 3)
-    (hAlgebraMapNeZero : 0 ≤ quantitativeRes_2) (hl : quantitativeRes_2 ≤ 3 * β * submoduleZMod_30 ^ 3) (hPowIdentity_19 : quantitativeRes = 20 * β * T ^ (-20 : ℤ)) (hValueNonneg_85 : 0 ≤ o₁)
+    (argumentInProof_405 : 0 ≤ quantitativeRes_2) (hl : quantitativeRes_2 ≤ 3 * β * submoduleZMod_30 ^ 3) (hPowIdentity_19 : quantitativeRes = 20 * β * T ^ (-20 : ℤ)) (hValueNonneg_85 : 0 ≤ o₁)
     (ho₁ : o₁ ≤ (resInProof_6 + 1) * T ^ (-8 : ℤ)) (hg0 : 0 ≤ g)
     (hg : g ≤ quantitativeRes_2 * bindInProof + Q * (20 * β * T ^ (-20 : ℤ)) + β * (resInProof_6 + 1) * T ^ (-8 : ℤ) + nz * (4 * T ^ (-9 : ℤ))) :
     t * bindInProof - -quantitativeRes + o₂ * (nz + ε * resInProof_6) + hNormIdentity_5 * √(ε ^ 2 * o₁ + 2 * ε * g) ≤ ε * submoduleZMod_30 ^ (-31 : ℤ) := by
@@ -174,4 +174,4 @@ theorem bindLeSubmoduleZMod {submoduleZMod_30 T β ε t nz resInProof_6 hNormIde
   have hPowEqMulNonneg_21 : 0 ≤ ε * x ^ 31 := mul_nonneg hε0.le (hxp 31)
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory

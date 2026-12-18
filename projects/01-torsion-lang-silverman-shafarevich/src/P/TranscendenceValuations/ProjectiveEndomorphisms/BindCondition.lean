@@ -8,7 +8,7 @@ open MvPolynomial Module FunctionFieldHeights ProjectiveDynamics ProjectiveDynam
 noncomputable section
 
 def arithmeticActionSubring {K : Type} [Field K] [NumberField K] {N e : ℕ} (f : ProjectiveDynamics.EncPrimrecCondition K N e) (ε : ℝ) : Set (MvPolynomialCarrier K N) :=
-  {x | x ≠ 0 ∧ ∃ C : ℝ, ∀ n, ht (f.arithmeticActionImpl^[n] x) ≤ ε * (e : ℝ) ^ n + C}
+  {x | x ≠ 0 ∧ ∃ C : ℝ, ∀ n, ht (f.evalVec^[n] x) ≤ ε * (e : ℝ) ^ n + C}
 def submoduleSize : Prop := ∀ N (f : subringInProof_17 N) (q : P N), 2 ≤ f.d → Prime q → SubfieldWittVectorCondition q → submoduleMatrix_2 f q → q.IsHomogeneous 1
 def SubringPrimeCondition : Prop := ∀ N (f f' : subringInProof_17 N) (G H : Fin (N + 1) → P N) (l M : P N) (e e' s : ℕ) (a c : AlgebraicClosureCarrier), s < f.d →
   s + 1 = e * e' → a ≠ 0 → c ≠ 0 → Prime l → l.IsHomogeneous 1 → submoduleMatrix_2 f l → M.IsHomogeneous s →

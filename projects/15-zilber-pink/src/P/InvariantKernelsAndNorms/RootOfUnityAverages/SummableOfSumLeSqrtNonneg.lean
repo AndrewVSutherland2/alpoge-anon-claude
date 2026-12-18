@@ -85,7 +85,7 @@ theorem powBoundInProof_1290 {g : ℝ} (g0Impl : 0 ≤ g) (g1 : g ≤ 1) : g ^ k
 
 variable (cn : BasisAevalIdentityCondition) (normLeR : ModelClosedConditionCondition)
 include cn
-theorem arithmeticActionIdentity_108 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : derivLogDeriv D (arithmeticAction γ x) (arithmeticAction γ y) = derivLogDeriv D x y := by
+theorem arithmeticActionIdentity_108 (h : IsAut D.L D.y₀ γ) : derivLogDeriv D (arithmeticAction γ x) (arithmeticAction γ y) = derivLogDeriv D x y := by
   have a := ((cn D).2.2.1 γ h).1
   rw [subIdentity_134, subIdentity_134, arithmeticAction, arithmeticAction, ← mulVec_sub, AutomorphicForms.P.matrixIdentity_77 a, mulVec_mulVec, mul_assoc, nonsing_inv_mul_cancel_right _ _ a.1,
     ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, mulVec_mulVec, nonsing_inv_mul _ a.1, one_mulVec]
@@ -123,7 +123,7 @@ theorem arithmeticActionGt_5 (addBound_2 : MonodromyFramework.BasisDifferentiabl
   obtain ⟨ch, -⟩ := addBound_2 D
   obtain ⟨C, n, g, -⟩ := (cn D).2.2.2.2
   obtain ⟨A, A0Impl, hA⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (D.summableGtExp D.y₀))
-  have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (hNormLeB _ mvPolynomialEqSum)
+  have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (hNormLeB _ mvPolynomialEqSum)
   have tb : ∀ (γ : Γ), ∀ x ∈ D.X, ‖castGtSubMembership k y γ.1 x‖ ≤ √(matrixZMod D D.y₀ (arithmeticAction γ.1⁻¹ y) ^ (e * 2)) *
       (((2 * (1 + √A * (1 + ‖D.y₀‖)) ^ (c + 2) * c) ^ c) ^ e * |C| ^ k) * (1 + ‖x‖) ^ ((c + 2) * c * e + n * k) := by
     intro γ x q
@@ -158,9 +158,9 @@ theorem arithmeticActionGt_5 (addBound_2 : MonodromyFramework.BasisDifferentiabl
     (fun γ => mulGt_117 (AutomorphicForms.P.arithmeticActionMembership_2 ch (subgroupEquiv_2 (le γ.2)) hψ).1 (AutomorphicForms.P.powGt ((AutomorphicForms.P.subalgebraInProof_6 D).algebraMap_mem _).1
       (castGtMembership cn _).1 (fun x q => (castGtNeMatrixZMod (k := 0) cn normLeR (le γ.2) q hy).1) k))
     ((smImpl.mul_right (((2 * (1 + √A * (1 + ‖D.y₀‖)) ^ (c + 2) * c) ^ c) ^ e * |C| ^ k)).mul_left B)
-    fun γ => ⟨mul_nonneg constantZeroImpl (by positivity), fun x q => ?_⟩).1, fun δ d x q => ?_⟩
+    fun γ => ⟨mul_nonneg argumentInProof_141 (by positivity), fun x q => ?_⟩).1, fun δ d x q => ?_⟩
   · rw [norm_mul, mul_assoc]
-    exact mul_le_mul (hNormLeB _ (arithmeticActionMembership (subgroupEquiv_2 (le γ.2)) q)) (tb γ x q) (norm_nonneg _) constantZeroImpl
+    exact mul_le_mul (hNormLeB _ (arithmeticActionMembership (subgroupEquiv_2 (le γ.2)) q)) (tb γ x q) (norm_nonneg _) argumentInProof_141
   · rw [← tsum_mul_left, ← (Equiv.mulRight (⟨δ, d⟩ : Γ)).tsum_eq]
     refine tsum_congr fun γ => ?_
     show ψ (arithmeticAction γ.1 (arithmeticAction δ x)) * castGtSubMembership k y γ.1 (arithmeticAction δ x) =
@@ -183,16 +183,16 @@ theorem powBoundInProof_617 (K V k : ℕ) (K1 : 1 ≤ K) (Vleft : 1 ≤ V) (hk :
     _ = (32 ^ 3 * K * V ^ 4) * j ^ 3 := by ring
     _ ≤ j * j ^ 3 := by gcongr
     _ = j ^ 4 := by ring
-  have valueEqZero_27 : (0 : ℝ) < V := by exact_mod_cast Vleft
+  have argumentInProof_442 : (0 : ℝ) < V := by exact_mod_cast Vleft
   have h1 : (K : ℝ) * k ^ 3 ≤ ((j : ℝ) / V) ^ 4 := by
     rw [div_pow, le_div_iff₀ (by positivity)]; exact_mod_cast nat
-  have lieLeNorm : (0 : ℝ) ≤ 1 / V := div_nonneg zero_le_one valueEqZero_27.le
+  have lieLeNorm : (0 : ℝ) ≤ 1 / V := div_nonneg zero_le_one argumentInProof_442.le
   have h2 : (j : ℝ) / V ≤ (1 + 1 / (V : ℝ)) ^ j := by
     have := one_add_mul_le_pow (by linarith : (-2 : ℝ) ≤ 1 / V) j
     rw [mul_one_div] at this
     linarith
   calc (K : ℝ) * k ^ 3 ≤ ((j : ℝ) / V) ^ 4 := h1
-    _ ≤ ((1 + 1 / (V : ℝ)) ^ j) ^ 4 := pow_le_pow_left₀ (div_nonneg (Nat.cast_nonneg _) valueEqZero_27.le) h2 4
+    _ ≤ ((1 + 1 / (V : ℝ)) ^ j) ^ 4 := pow_le_pow_left₀ (div_nonneg (Nat.cast_nonneg _) argumentInProof_442.le) h2 4
     _ = (1 + 1 / (V : ℝ)) ^ (4 * j) := by rw [← pow_mul, mul_comm]
     _ ≤ _ := pow_le_pow_right₀ (by linarith) h4
 
@@ -216,7 +216,7 @@ theorem subringEqPow_4 (subringInProof_7 : ℝ) (T c₀ c₂ : ℕ) (submoduleIn
 theorem powBoundInProof_601 (K V k c₀ c₂ : ℕ) (R : ℝ) (hVarsSubsetV : R / c₂ = 1 / (V : ℝ)) (mvPolynomialInProof_23 : (K : ℝ) = 2 * (1 + c₀) * c₂ * 2 ^ c₂)
     (ar : (K : ℝ) * k ^ 3 ≤ (1 + 1 / (V : ℝ)) ^ (k / 4)) (k1Impl : 1 ≤ k) :
     2 * (1 + (c₀ : ℝ)) * (c₂ * 2 ^ c₂ / (1 + R / c₂) ^ (k / 4)) ≤ 1 / (k : ℝ) ^ 3 := by
-  have valueEqZero_27 : (0 : ℝ) ≤ 1 / (V : ℝ) := by positivity
+  have argumentInProof_442 : (0 : ℝ) ≤ 1 / (V : ℝ) := by positivity
   have mvPolynomialInProof : (0 : ℝ) < k := by exact_mod_cast k1Impl
   rw [hVarsSubsetV, ← mul_div_assoc, ← mul_assoc, ← mvPolynomialInProof_23, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   exact ar

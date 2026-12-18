@@ -127,7 +127,7 @@ private lemma aevalAevalIdentity_6 (N : ℕ) [NeZero (2 * N ^ 2)] (q : ι → ZM
   funext i; simp [polynomialIdentity]
 
 theorem coefficientNormInProof_10 : submoduleMatrix_10 → BallEncardCondition → IntermediateFieldFiniteDimensional_3 → MvPolynomialAlgebraicNumbers → MatrixIntermediateFieldCondition → MatrixIntermediateFieldCondition_3 → AddSubgroupCardCondition → C2Impl := by
-  intro hA1 hA3 hMap_12 hcomapImpl submoduleMatrix_60 hMap_19 frameInProof_28 ι _ _ E J θ k _ η L N' M ω y intermediateFieldInProof_131 hD hN' hL hω hValueNeZero_18 schemeInProof_20 hM
+  intro hA1 hA3 hMap_12 hcomapImpl submoduleMatrix_60 hMap_19 frameInProof_28 ι _ _ E J θ k _ η L N' M ω y intermediateFieldInProof_131 hD hN' hL hω argumentInProof_431 schemeInProof_20 hM
     hy hineq n
   obtain ⟨argumentInProof_22, hshift, hSpanGtWithLp⟩ := submoduleMatrix_60 ι E J θ intermediateFieldInProof_131
   obtain ⟨N, hXIdentity_2⟩ : ∃ N : ℕ, N = 2 ^ (n + 1) * M * N' := ⟨_, rfl⟩
@@ -183,7 +183,7 @@ theorem coefficientNormInProof_10 : submoduleMatrix_10 → BallEncardCondition �
   let ω' : ι → ℝ := (1 / M : ℝ) • toSubmoduleInProof ω
   have hScIdentity_4 : 0 < detIdentity E J ω' := by
     rw [normIdentity_3]
-    refine mul_pos (by positivity) (intermediateFieldInProof_131.mNePolynomial.pos _ fun h => hValueNeZero_18 ?_)
+    refine mul_pos (by positivity) (intermediateFieldInProof_131.mNePolynomial.pos _ fun h => argumentInProof_431 ?_)
     funext l; simpa [toSubmoduleInProof] using congr_fun h l
   let ε : ℝ := 3 * Real.exp (-1 / (90 * detIdentity E J ω'))
   have hstab : ∀ γ : 𝒢, ∀ x ∈ S₀, γ • x ∈ S₀ := by
@@ -259,7 +259,7 @@ theorem coefficientNormInProof_10 : submoduleMatrix_10 → BallEncardCondition �
     funext l
     simp only [finrankIdentity, toSubmoduleInProof, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply]
     push_cast; simp only [realInProof_33, hMultiplicityEqBy]; field_simp
-  have differentiableOnEqExp : 2 * ((2 ^ Fintype.card ι : ℕ) : ℝ) * (Module.finrank ℚ k : ℝ) *
+  have argumentInProof_397 : 2 * ((2 ^ Fintype.card ι : ℕ) : ℝ) * (Module.finrank ℚ k : ℝ) *
       Real.log ((2 * ((M ^ Fintype.card ι : ℕ) : ℝ) + 1) * Real.exp η) < -Real.log ε := by
     have hs : 0 < detIdentity E J (toSubmoduleInProof ω) := by
       have h := hScIdentity_4
@@ -284,11 +284,11 @@ theorem coefficientNormInProof_10 : submoduleMatrix_10 → BallEncardCondition �
   have : Finite ((ι → ZMod (2 * N ^ 2)) ≃ₗ[ℤ] (ι → ZMod (2 * N ^ 2))) :=
     Finite.of_injective (fun e => (e : (ι → ZMod (2 * N ^ 2)) → ι → ZMod (2 * N ^ 2)))
       fun _ _ h => LinearEquiv.ext (congr_fun h)
-  obtain ⟨ξ, hValueNeZero_17, hξ⟩ := hMap_12 K (ι → ZMod (2 * N ^ 2)) 𝒢 (ι → ZMod (2 * N ^ 2))
+  obtain ⟨ξ, argumentInProof_430, hξ⟩ := hMap_12 K (ι → ZMod (2 * N ^ 2)) 𝒢 (ι → ZMod (2 * N ^ 2))
     ((MonoidHom.fst _ _).comp 𝒢.subtype) S₀ w n (2 ^ Fintype.card ι) (Module.finrank ℚ k)
     (M ^ Fintype.card ι) Φ (Real.exp η) ε y' hstab hw ((frameInProof_28 ι).2 N hN) hdegImpl
-    (Real.one_le_exp hD.nonneg) (by positivity) hint hconj hMem_20 hzeroImpl hP differentiableOnEqExp
-  refine ⟨ξ, hValueNeZero_17, fun j a ha => ?_⟩
+    (Real.one_le_exp hD.nonneg) (by positivity) hint hconj hMem_20 hzeroImpl hP argumentInProof_397
+  refine ⟨ξ, argumentInProof_430, fun j a ha => ?_⟩
   have h := hξ (redIdx (M • a)) ⟨M • a, nsmul_mem ha M, rfl⟩ (j * M)
   have hx : redIdx (M • a) + (j * M) • w = polynomialIdentity N (m • M • a + (j * M * (2 * N' : ℕ)) • ω) := by
     show polynomialIdentity N (m • M • a) + (j * M) • polynomialIdentity N ((2 * N') • ω) = _

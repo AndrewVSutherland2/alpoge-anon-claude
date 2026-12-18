@@ -167,7 +167,7 @@ theorem rBoundContainsSpecialLinear (G : DomIntegralIdentityFinFaceData) (l : su
   classical
   intro g M lv r 𝔲 D R ⟨finiteTypeEqSpec, hn, hα, sp⟩
   have hM : M ≤ R := (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1
-  have hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R := le_trans (Nat.le_add_left _ g) ((SiegelOptimalBounds.rBound 7 _).trans ((Nat.self_le_factorial _).trans
+  have hR : SiegelOptimalBounds.IsLarge R := le_trans (Nat.le_add_left _ g) ((SiegelOptimalBounds.rBound 7 _).trans ((Nat.self_le_factorial _).trans
     ((Nat.le_of_dvd lv.1 lv.2).trans hM)))
   have hg : g ≤ R := (Nat.le_add_right g r).trans finiteTypeEqSpec.2
   have hr : r ≤ R := (Nat.le_add_left r g).trans finiteTypeEqSpec.2
@@ -182,7 +182,7 @@ theorem rBoundContainsSpecialLinear (G : DomIntegralIdentityFinFaceData) (l : su
   obtain ⟨C, eCImpl⟩ : ∃ C, (B + 8 * M ^ 2) ^ Fintype.card (Option (elimAddCases g r M)) +
     Fintype.card (elimAddCases g r M × elimAddCases g r M) * (2 * (D.n * B)) + 1 = C := ⟨_, rfl⟩
   obtain ⟨c, toAffinePoint, hc⟩ := ((((ElimInlCondition_2.const C).mul ElimInlCondition_2.idImpl).pow (SiegelOptimalBounds.E 40 R)).add (ElimInlCondition_2.const R)).matrixAckMembership (c' := SiegelOptimalBounds.E 45 R) (by
-    rw [← eCImpl, ← eB]; exact (SiegelOptimalBounds.polynomialIdentity_2 (k := 44) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))))
+    rw [← eCImpl, ← eB]; exact (SiegelOptimalBounds.polynomialIdentity_2 (k := 44) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))))
   have M0 := lv.1
   generalize SiegelOptimalBounds.E 40 R = c₁ at lc hc
   generalize SiegelOptimalBounds.E 45 R = c₂ at toAffinePoint

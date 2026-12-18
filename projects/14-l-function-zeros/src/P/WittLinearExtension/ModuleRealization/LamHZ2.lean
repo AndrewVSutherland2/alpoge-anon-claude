@@ -20,7 +20,7 @@ namespace LamSubmoduleCondition_3
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem locIdentity_4 {Γ : Type} (a b : subgroupEquiv) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) :=
+theorem locIdentity_4 {Γ : Type} (a b : mixedRenamingGroup) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) :=
   rfl
 
 theorem vIdentity_24 {m : ℕ} (v : IsUnitRealZMODConditionCarrier p) : sumMvPolynomial (1 : stableGLModPow p m) v = v := by

@@ -39,20 +39,20 @@ theorem mvPolynomialInProof_7 (colIdentity : AlgebraicCoordinates.ElimMvPolynomi
   rintro D n R R' factorialBoundIdentity sz ⟨addBound, k, prodEqZero, wt⟩ ⟨c₁, l1, submoduleInProof_2⟩ ⟨c, lc, r, z, polynomialMvPolynomial, starIdentity_2⟩ lR hp
   have kl := detBound_2 factorialBoundIdentity sz
   have R1Impl : R ≤ R' := (powIdentity_2 le_rfl).trans lR
-  have hSupportHouseEqBy_4 : ContainsSpecialLinearImpl R' := factorialBoundIdentity.trans R1Impl
+  have hSupportHouseEqBy_4 : IsLarge R' := factorialBoundIdentity.trans R1Impl
   refine ⟨c, powIdentity_2 (lc.trans R1Impl), r, z, polynomialMvPolynomial, fun w em => ?_⟩
   obtain ⟨Δ, hΔ⟩ : ∃ Δ, Δ = (detBound D + 5) ^ c + k + (S.C D).r 3 + 3 := ⟨_, rfl⟩
   have hTransLeIdentity_11 : Δ ≤ A 11 R := hΔ.trans_le (ValInvImpTheory.ad factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity (finrankEqSubmodule factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity kl (coeffEqSupport factorialBoundIdentity (by decide))) (powIdentity_2 lc)) (powIdentity_2 prodEqZero)) (powIdentity_2 addBound)) (coeffEqSupport factorialBoundIdentity (by decide)))
   obtain ⟨Ξ, s1, s2⟩ := starIdentity_2 ((Δ + 2) ^ c₁)
   have hLogBound_58 : (detBound D + (Δ + 2) ^ c₁ + 5) ^ c ≤ A 20 R := up (finrankEqSubmodule factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity (up kl) (finrankEqSubmodule factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity hTransLeIdentity_11 (coeffEqSupport factorialBoundIdentity (by decide))) (powIdentity_2 l1)))
     (coeffEqSupport factorialBoundIdentity (by decide))) (powIdentity_2 lc))
-  obtain ⟨-, -, -, finsuppStrictBound, lw⟩ := em.pos
+  obtain ⟨-, -, -, argumentInProof_399, lw⟩ := em.pos
   obtain ⟨r', μ, m1, prodEqMul, maxLeMaxRightMap⟩ := evalIdentity_65 D.X ((S.C D).θ 3) w
   have modelInProof : ∀ i, (monomial (μ i) (1 : ℂ)).IsHomogeneous w := fun i => isHomogeneous_monomial _ (m1 i)
   have sizeInProof : ∀ i, D.subringInProof_4 3 (k * w) fun y => eval ((S.C D).θ 3 y) (monomial (μ i) 1) := fun i => (wt.2 _ _).2 ⟨_, modelInProof i, fun _ _ => rfl⟩
-  have B1Impl : (R' : ℝ) ≤ (w * R' : ℕ) := Nat.cast_le.2 (Nat.le_mul_of_pos_left _ finsuppStrictBound)
+  have B1Impl : (R' : ℝ) ≤ (w * R' : ℕ) := Nat.cast_le.2 (Nat.le_mul_of_pos_left _ argumentInProof_399)
   obtain ⟨d, ρ, d0, hz, t⟩ := submoduleInProof_2 D _ 3 w (z D 3) Δ le_rfl (by omega) (supIdentityBound em (by omega)) k w _ _ r' ((S.C D).θ 3) (z D 3)
-    (fun y i => eval ((S.C D).θ 3 y) (monomial (μ i) 1)) Ξ (w * R' : ℕ) (Nat.cast_nonneg _) wt.1 finsuppStrictBound (by omega) s1 (HeckeWronskians.P.subringGt wt) em.isHomogeneousIdentity prodEqMul
+    (fun y i => eval ((S.C D).θ 3 y) (monomial (μ i) 1)) Ξ (w * R' : ℕ) (Nat.cast_nonneg _) wt.1 argumentInProof_399 (by omega) s1 (HeckeWronskians.P.subringGt wt) em.isHomogeneousIdentity prodEqMul
     (fun f => (wt.2 _ _).trans ⟨fun ⟨P, a, b⟩ => (maxLeMaxRightMap P a).imp fun _ e y m => (b y m).trans (e y m), fun ⟨x, e⟩ =>
       ⟨∑ i, C (x i) * monomial (μ i) 1, IsHomogeneous.sum _ _ _ fun i _ => (modelInProof i).C_mul _, fun y m => by
         rw [e y m, map_sum]; exact Finset.sum_congr rfl fun i _ => by rw [map_mul, eval_C]⟩⟩)
@@ -70,7 +70,7 @@ theorem mvPolynomialInProof_7 (colIdentity : AlgebraicCoordinates.ElimMvPolynomi
     rintro rfl
     obtain ⟨i, n1⟩ := Function.ne_iff.1 (supIdentityEqNone em AutomorphicForms.P.mvPolynomialEqSum)
     have := (valueNonposIsIntegral (t.2 i) AutomorphicForms.P.mvPolynomialEqSum).2 (.refl ℂ)
-    rw [zero_smul, show (RingEquiv.refl ℂ) ∘ (0 : Fin ((S.C D).r 3) → ℂ) = 0 from rfl, norm_zero, zero_pow finsuppStrictBound.ne', mul_zero] at this
+    rw [zero_smul, show (RingEquiv.refl ℂ) ∘ (0 : Fin ((S.C D).r 3) → ℂ) = 0 from rfl, norm_zero, zero_pow argumentInProof_399.ne', mul_zero] at this
     exact mul_ne_zero d0 (pow_ne_zero _ n1) (norm_le_zero_iff.1 this)
   obtain ⟨τ, e⟩ := IsAlgClosed.exists_pow_nat_eq (ρ⁻¹ ^ w) wt.1
   have t2 := onePosLeRflGt t (σ := fun _ => ρ⁻¹) (τ := fun _ => τ) fun _ => e.symm

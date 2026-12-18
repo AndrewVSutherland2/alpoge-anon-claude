@@ -111,7 +111,7 @@ theorem gamEqAdd (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀)
   exact hallImpl i le_rfl
 
 theorem matrixIdentity_231 (i : ℕ) :
-    d e al primrecGtUnpair_2 ω n i = rankLeMinpoly e al primrecGtUnpair_2 ω i + 2 * zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i + (mvPolynomialBound_3 e al primrecGtUnpair_2 ω i - toNNRealInProof_4 e ω i) := by
+    d e al primrecGtUnpair_2 ω n i = rankLeMinpoly e al primrecGtUnpair_2 ω i + 2 * cappedT e al primrecGtUnpair_2 ω i + (mvPolynomialBound_3 e al primrecGtUnpair_2 ω i - toNNRealInProof_4 e ω i) := by
   unfold d minInProof toNNRealInProof_9 p
   ring
 
@@ -175,11 +175,11 @@ theorem addIdentity_654 {T κ τ Δ al primrecGtUnpair_2 g : ℝ} (hτ : τ = T 
 theorem zModLeSqrt (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) (hd : d e al primrecGtUnpair_2 ω n i ≤ 1) :
     max (2 * min (d e al primrecGtUnpair_2 ω n i) al - d e al primrecGtUnpair_2 ω n i - 2 * primrecGtUnpair_2) 0 =
         rankLeMinpoly e al primrecGtUnpair_2 ω i + (mvPolynomialBound_3 e al primrecGtUnpair_2 ω i - toNNRealInProof_4 e ω i) ∧
-      (0 < rankLeMinpoly e al primrecGtUnpair_2 ω i → zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i = primrecGtUnpair_2 ∧ d e al primrecGtUnpair_2 ω n i ≤ al) := by
+      (0 < rankLeMinpoly e al primrecGtUnpair_2 ω i → cappedT e al primrecGtUnpair_2 ω i = primrecGtUnpair_2 ∧ d e al primrecGtUnpair_2 ω n i ≤ al) := by
   rw [matrixIdentity_231] at hd ⊢
-  have hκ : (al - primrecGtUnpair_2 < T e al primrecGtUnpair_2 ω i ∧ zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i = T e al primrecGtUnpair_2 ω i) ∨
-      (T e al primrecGtUnpair_2 ω i ≤ al - primrecGtUnpair_2 ∧ zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i = min (T e al primrecGtUnpair_2 ω i) primrecGtUnpair_2) := by
-    unfold zilberPinkHeightsIdentity
+  have hκ : (al - primrecGtUnpair_2 < T e al primrecGtUnpair_2 ω i ∧ cappedT e al primrecGtUnpair_2 ω i = T e al primrecGtUnpair_2 ω i) ∨
+      (T e al primrecGtUnpair_2 ω i ≤ al - primrecGtUnpair_2 ∧ cappedT e al primrecGtUnpair_2 ω i = min (T e al primrecGtUnpair_2 ω i) primrecGtUnpair_2) := by
+    unfold cappedT
     split_ifs with hc
     · exact Or.inl ⟨hc, rfl⟩
     · exact Or.inr ⟨not_lt.mp hc, rfl⟩

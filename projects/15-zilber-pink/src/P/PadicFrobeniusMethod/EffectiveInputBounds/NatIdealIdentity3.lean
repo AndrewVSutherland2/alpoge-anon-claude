@@ -43,11 +43,11 @@ theorem natIdealIdentity_9 : MvPolynomialTopCondition_66 := fun D C g s => by
     exact ⟨P'.a, P'.y, P'.E, fun M => ⟨m, 1, oneMemExistsSingle, by rwa [one_mul]⟩⟩
   obtain ⟨i, c, x, j, a, f, u⟩ := id natDegreeEqQ
   have a : DerivationSubmoduleDiagonalCondition e.H ⊤ j := ⟨a, fun _ _ _ => trivial⟩
-  refine ⟨fun M k y F ⟨_, _, _, w⟩ => (matrixIff_21 lx (relativeInequalityAtIff u w) (nonsing_inv_mul_cancel_left _ _ ((isUnit_iff_isUnit_det _).1 i))
+  refine ⟨fun M k y F ⟨_, _, _, w⟩ => (matrixIff_21 lx (presentedInChartIff u w) (nonsing_inv_mul_cancel_left _ _ ((isUnit_iff_isUnit_det _).1 i))
     (aevalIdentity_7 a _).1).2 (kerRange f _), fun z s => ?_⟩
   obtain ⟨Z, rfl, t⟩ := evalEqZero_16 s
   rw [pow_one]
   have t := contDiffAtGtFderiv t p
-  obtain ⟨x', Y, -, y, -, f'⟩ := subgroupEquivEval (E.K ⊤) (subalgebraSubring u.1) E.idealSpan x (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) fun _ _ => trivial) a) (mulDivisibility_2 f)
+  obtain ⟨x', Y, -, y, -, f'⟩ := exists_congr_lift_factor (E.K ⊤) (subalgebraSubring u.1) E.idealSpan x (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) fun _ _ => trivial) a) (mulDivisibility_2 f)
   exact ⟨(E.mk' t i a f u y f').1, fun Q s => ⟨E.natDegreeEqQ t natDegreeEqQ s, fun _ => E.toPIdentity t natDegreeEqQ s⟩⟩
 end PureShimura.PowerSeriesExpansions.T

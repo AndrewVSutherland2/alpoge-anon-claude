@@ -62,7 +62,7 @@ theorem gamCone (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCond
   have hConeEqBy_3 : MeasurableConditionCondition (m + 1) (fun i : Fin (r + 1) => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U)) := by
     rw [coneEqGam_2 (fun i : Fin (r + 1) => (i : ℕ)) (m + 1) U]
     exact MeasureTheoryBigOperatorsTheory.gam_7 (antitoneConditionGt _ _) measurableSetInProof_34 hUI
-  have hdn : conePairing (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval (gamEncodeBound (U := U) (m := m) S ι c) =
+  have hdn : conePairing (powBoundFinsuppSingle hφ (X := X) r).down (gamEncodeBound (U := U) (m := m) S ι c) =
       coneInProof_3 p (m + 1) (fun i : Fin (r + 1) => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U)) (gam_2 c U) := by
     rw [(coneGam_2 S ι hφ hU hUI ok hX).1, gamEncodeBound, ← unfoldAevalIdentityEq S hConeEqBy_3 (addGtCone_2 (m + 1) U) hZImpl 1]
     exact matrixIdentity_32 S hConeEqBy_3 ha hZImpl (some 1)

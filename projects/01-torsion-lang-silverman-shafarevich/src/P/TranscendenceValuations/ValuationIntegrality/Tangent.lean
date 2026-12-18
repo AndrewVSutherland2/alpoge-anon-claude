@@ -105,7 +105,7 @@ theorem valuationEqOne_4 (ξ : ι → K) (top : IntermediateField.adjoin k (rang
   rw [show ξ ∘ J = (↑) ∘ e from funext hJImpl, e.surjective.range_comp]
   exact ht.isAlgebraic
 
-theorem tangentImpl [Fintype σ] (ξ : ι → K) (top : IntermediateField.adjoin k (range ξ) = ⊤) (z : σ → K) (tb : IsTranscendenceBasis k z)
+theorem exists_tangent_coords_injective [Fintype σ] (ξ : ι → K) (top : IntermediateField.adjoin k (range ξ) = ⊤) (z : σ → K) (tb : IsTranscendenceBasis k z)
     [Algebra.FormallySmooth k (Algebra.adjoin k (range ξ))] (q : ι → k) (hq : ∀ F : MvPolynomial ι k, aeval ξ F = 0 → aeval q F = 0) :
     ∃ J : σ → ι, ∀ w : ι → k, (∀ F : MvPolynomial ι k, aeval ξ F = 0 → ∑ i, w i * eval q (pderiv i F) = 0) → w ∘ J = 0 → w = 0 := by
   classical

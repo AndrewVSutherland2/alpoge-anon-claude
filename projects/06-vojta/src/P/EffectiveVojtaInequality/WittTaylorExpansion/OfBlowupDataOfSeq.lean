@@ -46,12 +46,12 @@ theorem cardLePow_67 (Φ B : Type) [Fintype Φ] [Fintype B] (s g : ℕ) (h : s +
         gcongr <;> omega
     _ = (g + 2) ^ (2 * g + 5) := by ring
 
-theorem addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-theorem powBoundInProof_1242 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : (g + 2) ^ (2 * g + 5) ≤ G (G g) := by
+theorem powBoundInProof_1242 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : (g + 2) ^ (2 * g + 5) ≤ G (G g) := by
   have hc : (g + 2) ^ 2 ≤ G g :=
     (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 g)
   have h1 : 2 * g + 5 ≤ G g + 2 := by nlinarith
@@ -60,12 +60,12 @@ theorem powBoundInProof_1242 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : 
     _ ≤ (G g + 2) ^ (G g + 2) := Nat.pow_le_pow_left h2 _
     _ ≤ G (G g) := hG.2 (G g)
 
-theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   induction n with
   | zero => exact le_rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact ih.trans (addBound_9 hG _)
 
-theorem powBoundInProof_1457 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : G (G g) ≤ G^[99] g := by
+theorem powBoundInProof_1457 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : G (G g) ≤ G^[99] g := by
   have h : G^[99] g = G^[97] (G^[2] g) := Function.iterate_add_apply G 97 2 g
   rw [h]
   exact bLePow hG 97 _

@@ -139,7 +139,7 @@ def AlgOfSizeCondition_2 : Prop := ∀ (s n : ℕ) (P : SubmoduleLogEtaleCoordin
 def LogConditionLiftCondition : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → SubmoduleENNRealCondition
 def LogConditionLiftCondition_2 : Prop := CharZeroIntermediateFieldCondition_15 → ValuationSubringMvPolynomial_7 → ExpPrimesCondition → SubmoduleValuationSubringCondition_4
 def LogConditionLiftCondition_3 : Prop := SubmoduleValuationSubringCondition_4 → LogCondition_38
-def LiftCutOutInWeightCondition : Prop := CharZeroIntermediateFieldCondition_15 → ∀ G G', Lift G G' → FamMvPolynomialCondition G → FamIsIntegralCondition G → ValuationSubringFamCondition G → CutOutInWeightImpl G →
+def LiftCutOutInWeightCondition : Prop := CharZeroIntermediateFieldCondition_15 → ∀ G G', Lift G G' → FamMvPolynomialCondition G → FamIsIntegralCondition G → ValuationSubringFamCondition G → IntegralCombinationsHyperplane G →
   SubmoduleMvPolynomialCondition_7 G'
 def AvoidsCentersCondition : Prop := ∀ G G', Lift G G' → AvoidsCenters G'
 def LiftSubmoduleConditionCondition : Prop := SubmoduleENNRealCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → IsHomogeneousGenCondition_2 G → SubmoduleCondition_78 G'
@@ -147,10 +147,10 @@ def LiftAvoidsCentersCondition_3 : Prop := DerivationCharZeroTheory.CharZeroInte
   SubmoduleMvPolynomialCondition_7 G → AvoidsCenters G → FamCondition_7 G'
 def LiftCondition_158 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → SubmoduleMvPolynomialCondition_7 G → SubmoduleFamCondition_6 G → SubmoduleFamCondition_5 G'
 def LiftCondition_152 : Prop := EtaleCoordinatesAlgOfSizeCondition → CharZeroValuationSubringCondition_32 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → AppSubMatrixDistribSMulData G → DerivationIntermediateFieldCondition G → SubmoduleValuationSubringCondition_6 G'
-def LiftLogConditionCondition : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → SubmoduleValuationSubringCondition_6 G → SubmoduleValuationSubringCondition_5 G'
+def LiftLogConditionCondition : Prop := ∀ G G', JumpLift 1 G G' → SubmoduleValuationSubringCondition_6 G → SubmoduleValuationSubringCondition_5 G'
 def ArithmeticFixedDegreeCondition_4 : Prop := SubmoduleENNRealCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → SubmoduleMvPolynomialCondition_7 G → SubmoduleFamCondition_5 G → SubmoduleValuationSubringCondition_5 G →
   NumberFieldFinrankCondition_27 G'
-def LogConditionLiftCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldFinrankCondition_27 G → FamAlgOfSizeCondition_5 G'
+def LogConditionLiftCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldFinrankCondition_27 G → FamAlgOfSizeCondition_5 G'
 def LogConditionLiftCondition_5 : Prop := SubmoduleENNRealCondition → LogCondition_38 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → AvoidsCenters G → FamCondition_7 G →
   FamAlgOfSizeCondition_5 G → AlgOfSizeCondition_2 G'
 

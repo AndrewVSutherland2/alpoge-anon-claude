@@ -26,7 +26,7 @@ public import P.FaltingsHeightBounds.CyclotomicThetaRelations.AlgebraicIndepende
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.OneIdentityMulOne
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HcongEqZeroOrPos
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.HcompHuniq
-public import P.FaltingsHeightBounds.CyclotomicThetaRelations.HcompHuniq2
+public import P.FaltingsHeightBounds.CyclotomicThetaRelations.EvalThetaValuesEqZeroIff
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.HmonoEvalGt
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.HsuppSupport
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.InjectiveMapInjective
@@ -56,10 +56,10 @@ public import P.FaltingsHeightBounds.CyclotomicThetaRelations.LcmLcmPos
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HcongIsUnitIffNeZero3
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HVHcong
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.DvdReflTwoPos
-public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.MatrixSiegelMatrix
+public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ThetaMultiplierSqEqDet
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.HimageDvdTrans
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.MulPosDvdTrans
-public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ContinuousOnMatrix
+public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ContinuousOnTheta
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.DvdTransDvdMulRight
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HaffineLeRfl
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HcongMatrix
@@ -101,13 +101,13 @@ noncomputable section
 namespace Arithmetic.AbelianHeights
 
 theorem hdescHtwist_2
-    (hdescInProof_7 : ZeroLocusEvalCondition) (hχ : MatrixSiegelCondition_2)
-    (dependsOnInProof_16 : MatrixSiegelCondition_59) (matrixInProof_959 : MatrixSiegelCondition_16)
-    (hprime : MatrixSiegelCondition_19) (hdescInProof_5 : MatrixSiegelCondition_24)
-    (hvImpl : MatrixSiegelCondition_12) (hdescInProof_2 : MatrixSiegelCondition_3) (hInj : MatrixSiegelCondition_17)
-    (hdescInProof_19 : MatrixIsSymmCondition_2) (hdescInProof_23 : MatrixSiegelCondition_67) (liftInProof_39 : MatrixSiegelCondition_48)
-    (hdescInProof_3 : MatrixSiegelCondition_52) (haffine : MatrixSiegelCondition_32) (hJImpl : MatrixSiegelCondition_36)
-    (hdescInProof_25 : MatrixSiegelCondition_41) (hdescInProof_6 : ArithmeticAbelianHeightsCondition_17)
+    (hdescInProof_7 : ZeroLocusEvalCondition) (hχ : ExistsQuarterCharThetaNullProdNeZero)
+    (dependsOnInProof_16 : ExistsThetaJacobianNeZero) (matrixInProof_959 : ExistsThetaFrameDetNeZero)
+    (hprime : TwistedThetaRelationIdealPrime) (hdescInProof_5 : TwistedThetaRelationTrdeg)
+    (hvImpl : ThetaVectorNeZero) (hdescInProof_2 : ThetaVectorNeZeroEven) (hInj : ThetaFiberIsLatticeCoset)
+    (hdescInProof_19 : MatrixIsSymmCondition_2) (hdescInProof_23 : ThetaTorsionMatchExtends) (liftInProof_39 : ThetaMatchHolomorphicLift)
+    (hdescInProof_3 : ThetaMatchLiftQuasiPeriodic) (haffine : QuasiPeriodicEntireMapIsAffine) (hJImpl : AffineThetaMatchSymplectic)
+    (hdescInProof_25 : ExistsCongruentThetaNullNeZero) (hdescInProof_6 : ArithmeticAbelianHeightsCondition_17)
     (naturalInProof_73 : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → PolynomialMvPolynomialCondition_10 g M) :
     ArithmeticAbelianHeightsCondition_21 := by
   have hU : ∀ g : ℕ, MatrixIsSymmCondition_3 g := hsuppSupport summableMFourier
@@ -117,7 +117,7 @@ theorem hdescHtwist_2
     (fun g M => maxUniv (g := g) (M := M)) keyProdGt
     summableMFourier (fun g M => subsetToSubtype (g := g) (M := M))
     submoduleSpanInProof_2 mapDomainEquiv mvPolynomialInductionOn_3
-  have hValuationIff : MatrixSiegelCondition_39 := haffineHT hdescInProof_19 hdescInProof_23 liftInProof_39 hdescInProof_3 haffine
+  have hValuationIff : ThetaProportionalOfNullsProportional := haffineHT hdescInProof_19 hdescInProof_23 liftInProof_39 hdescInProof_3 haffine
     hInj hJImpl hcongEqZeroOrPos hdescInProof_25
   have hconj : ArithmeticAbelianHeightsCondition_38 := eqZeroOrPosOnePos_3 subfieldCondition hdesc
     htwist hspanSubmodule lcmLcmPos_3 hdescInProof_7 hχ oneIdentityKey
@@ -126,20 +126,20 @@ theorem hdescHtwist_2
   have hHdesc_2 : MatrixSymplecticGroupCondition_2 := hcongIsUnitIffNeZero_3 hInj hvImpl
   have hHdesc_4 : MatrixSymplecticGroupCondition_6 := hLHSInProof hHdesc_2
     (hFHcong
-      (hVHcong dvdReflTwoPos matrixSiegelMatrix))
-  have lcmPos_2 : MatrixSiegelCondition_44 := haffineHT_2 hdescInProof_19 hdescInProof_23 liftInProof_39 hdescInProof_3
+      (hVHcong dvdReflTwoPos thetaMultiplierSq_eq_det))
+  have lcmPos_2 : ScaledThetaJacobianWellDefined := haffineHT_2 hdescInProof_19 hdescInProof_23 liftInProof_39 hdescInProof_3
     haffine hInj hJImpl hcongEqZeroOrPos hdescInProof_25 hvImpl
     (hLHN hHdesc_2 hHdesc_4)
-  have hHdesc_5 : MatrixSiegelCondition_64 := mulPosDvdTrans_2
+  have hHdesc_5 : ThetaMapNearbyParams := mulPosDvdTrans_2
     continuousOnMatrix
     (dvdTransDvdMulRight continuousOnMatrix
       hcongEqZeroOrPos hdescInProof_2)
     (haffineLeRfl hdescInProof_19 hdescInProof_23 liftInProof_39 hdescInProof_3 haffine hInj hJImpl
       hcongMatrix_2 hdescInProof_25)
-  have hHdesc_6 : ContinuousOnMatrixSiegelCondition :=
+  have hHdesc_6 : ContinuousOnImageFrameDet :=
     himageDvdTrans lcmPos_2 sumBoundCard hdescInProof_7 hHdesc_5
-  have hHdesc_3 : MatrixSiegelCondition_63 := dvdMulRightMulRight hχ
-    matrixSiegel_4 (mulPosDvdMulRight matrixInProof_959 dependsOnInProof_16 sumBoundCard)
+  have hHdesc_3 : ExistsMonicPresentationNear := dvdMulRightMulRight hχ
+    isPrime_vanishingIdeal_universalThetaCone (mulPosDvdMulRight matrixInProof_959 dependsOnInProof_16 sumBoundCard)
     (mulPosDvdTrans hdescInProof_7 hχ hHdesc_5)
     (hcovNhds isPrimeGinj
       coordSep coordEval hpresContinuousOn
@@ -148,11 +148,11 @@ theorem hdescHtwist_2
         (coordInProof_7 aeIffMeasureMonoNull
           coordFiniteMinimalPrimesOfIs))
       isEmptyOrNonemptyFilter hstrictHasStrictFDerivAt)
-  have hHdesc_7 : MatrixSiegelCondition_88 := expIdentityHdesc
+  have hHdesc_7 : ExistsCyclotomicFrameDetIdentity := expIdentityHdesc
     hdescHA lcmLcmPos naturalInProof_73 lcmPos_2 hHdesc_6 hHdesc_3
     (hpresHcont
       (hbaseLogDistinct arithmeticAbelianHeights_30))
-    hpresIrreducible matrixSiegel_4 arithmeticAbelianHeights_39
+    hpresIrreducible isPrime_vanishingIdeal_universalThetaCone arithmeticAbelianHeights_39
     lamLamBound polynomialClosureMono hχ
     (fun g M => huniqSubfieldHuniq (matrixSupport (g := g) (M := M))
       (subsetOfFinite g M) (hU g))

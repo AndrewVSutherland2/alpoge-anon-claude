@@ -44,7 +44,7 @@ theorem aevalInProof_15 [Fintype ι] (z : ι → Ω) {p : MvPolynomial ι Algebr
       (Finset.mem_univ i))) _))).trans ?_
   rw [one_mul, Finset.prod_pow_eq_pow_sum]
   exact pow_le_pow_right' (le_max_left _ _) ((le_totalDegree hm).trans h)
-theorem existsMatrixTrace (int : MvPolynomialTopCondition) (fix : CharZeroIsAlgClosedCondition) (valuationBound_5 : IntermediateFieldIsAlgClosed) (N : ℕ) : ∃ c : ℕ, ∀ (T : ℕ) (S : Set (BinaryPolynomialImpl N)) (E : IntermediateField ℚ AlgebraicClosureCarrier)
+theorem existsMatrixTrace (int : MvPolynomialTopCondition) (fix : CharZeroIsAlgClosedCondition) (valuationBound_5 : IntermediateFieldIsAlgClosed) (N : ℕ) : ∃ c : ℕ, ∀ (T : ℕ) (S : Set (PairMvPolynomial N)) (E : IntermediateField ℚ AlgebraicClosureCarrier)
     (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω] (ξ specCommRingCat_9 : Fin N → Ω) (C : Finset (Fin N → Ω)) (l : Fin N), 2 ≤ T →
     TotalDegreeTopCondition S T → matrixCardIdentity S N → AlgebraicIndependentIntermediate ξ → specCommRingCat_9 ∈ C → C.card ≤ T → (∀ η ∈ C, AlgebraicIndependentIntermediate η ∧ subringInProof_3 S (Sum.elim ξ η)) →
     (∀ g : Ω ≃+* Ω, subgroupRingAut E g → g ∘ specCommRingCat_9 ∈ C → ∀ η ∈ C, g ∘ η ∈ C) → ∃ A B : colIdentityMemValuationSubring N, subringMvPolynomial_3 E A ∧ subringMvPolynomial_3 E B ∧ B ≠ 0 ∧
@@ -100,7 +100,7 @@ theorem valuationSubringInProof.mprInProof {O : ValuationSubring Ω} {r : Ω →
     rw [Finset.sum_cons, Finset.sum_cons, P.red.add _ (sub_mem h k.1) _ (sum_mem fun j m => sub_mem h (k.2 j m)), ih k.2,
       eq_sub_of_add_eq this.symm]
 theorem fin (int : MvPolynomialTopCondition_49) (hq : NumberFieldCondition_11) (N : ℕ) : ∃ c : ℕ, ∀ E p₀ D θ (μ : CastMatrixCondition E p₀ D θ) (P T : ℕ) (I : Type) (cc : I → μ.X → AlgebraicClosureCarrier)
-    (S : Set (BinaryPolynomialImpl N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω] (ξ specCommRingCat_9 : Fin N → Ω) (C : Finset (Fin N → Ω))
+    (S : Set (PairMvPolynomial N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω] (ξ specCommRingCat_9 : Fin N → Ω) (C : Finset (Fin N → Ω))
     (l : Fin N) (A B : colIdentityMemValuationSubring N) (Dg : subalgebraInProof_9 N) (H : ℝ), 2 ≤ T → TotalDegreeTopCondition S T → matrixCardIdentity S N → AlgebraicIndependentIntermediate ξ → specCommRingCat_9 ∈ C → C.card ≤ T → C.card ≤ P →
     C.card ≤ p₀ → C.card * (2 * H + 2) ≤ θ * P → polynomialInProof_3 (N := N) μ P cc → subringMvPolynomial_3 E A → subringMvPolynomial_3 E B → A.totalDegree ≤ T →
     (∀ a b, Dg a b → (∀ x, μ.τ x ∘ a = b) ∧ ∀ l, b l ∈ E) → BinaryPolynomialTotalDegreeCondition_2 ξ specCommRingCat_9 (T ^ c) Dg →

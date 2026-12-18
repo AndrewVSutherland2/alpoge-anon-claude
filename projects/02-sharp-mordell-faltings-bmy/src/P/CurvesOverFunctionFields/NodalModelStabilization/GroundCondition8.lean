@@ -84,7 +84,7 @@ theorem groundCondition_3 : GroundCondition_20 := by
     have primrecGtUnpair := hu.2 (S.topInProof β) (.inr rfl)
     have h1 := (hI L Ω F t hB X b S M hM β c C.m hc0 hc.idealMembership hc.mid).1 u hu.genMembership_2
     rw [β.2.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 (c := 1) (by simpa using u1.2), map_one] at h1
-    have h2 := hW.smulSubMulLtMulOfPosLeftEq hC hR g2 P (a := algebraMap Ω F 1) (a' := u) (by simpa [CutOutInWeightImpl.scaleInProof] using h1)
+    have h2 := hW.smulSubMulLtMulOfPosLeftEq hC hR g2 P (a := algebraMap Ω F 1) (a' := u) (by simpa [RationalComponent.scaleInProof] using h1)
     rw [hW.algebraMapEqZero_11 hC hR P one_ne_zero] at h2
     have z1Impl := valueEqZero_413 (p := fun x => M.Over x β ∧ C.τ x = l) fun x hx => (hu.1 x hx.1).1
     simp only [φ, h2, hV.valuationIdentityIdentity_37 hC hR _ u1.1, hV.valuationIdentityIdentity_37 hC hR _ primrecGtUnpair.1, β.2.valuationIdentityEqZero_2 hC u1.2,
@@ -94,7 +94,7 @@ theorem groundCondition_3 : GroundCondition_20 := by
     have hmid := hm ξ hξ
     obtain ⟨d1, d2, -⟩ := existsNumberFieldSubalgebra ξ hmid
     have hNeInProof : M.par β - algebraMap Ω F ξ ≠ 0 := fun h => by simp [h] at d1
-    have hValueNeZero_17 : ξ ≠ 0 := by
+    have argumentInProof_430 : ξ ≠ 0 := by
       rintro rfl
       simpa using hmid.2 hβ
     refine ⟨hNeInProof, ?_⟩
@@ -114,7 +114,7 @@ theorem groundCondition_3 : GroundCondition_20 := by
     have e6 : M.par β - algebraMap Ω F ξ - algebraMap Ω F (-ξ) = M.par β := by simp
     have powBoundInProof := hV.smulSubMulLtMulOfPosLeftEq hC hR (g1 _) (S.topInProof β).2 (a := algebraMap Ω F (-ξ)) (a' := M.par β - algebraMap Ω F ξ)
       (by rw [e6, hV.ext, Valuation.map_neg]; exact hmid.2 hβ)
-    rw [hV.algebraMapEqZero_11 hC hR _ (neg_ne_zero.mpr hValueNeZero_17)] at powBoundInProof
+    rw [hV.algebraMapEqZero_11 hC hR _ (neg_ne_zero.mpr argumentInProof_430)] at powBoundInProof
     simp only [φ, z1Impl, powBoundInProof, hV.valuationIdentityIdentity_37 hC hR _ d1, d2, hx1]
     rcases hτ : C.τ y with _ | r
     · have hlt := (hc.out y hy).mp hτ
@@ -123,7 +123,7 @@ theorem groundCondition_3 : GroundCondition_20 := by
       rw [map_zero, sub_zero, map_zero, max_eq_left zero_le] at hmxImpl
       have oneBound := hW.smulSubMulLtMulOfPosLeftEq hC hR g2 P (a := algebraMap Ω F (-ξ)) (a' := M.par β - algebraMap Ω F ξ)
         (by rw [e6, hW.ext, Valuation.map_neg]; exact hmxImpl.le.trans_lt hlt)
-      rw [hW.algebraMapEqZero_11 hC hR _ (neg_ne_zero.mpr hValueNeZero_17)] at oneBound
+      rw [hW.algebraMapEqZero_11 hC hR _ (neg_ne_zero.mpr argumentInProof_430)] at oneBound
       rw [oneBound]
       rcases l with _ | l <;> simp
     · rw [key ξ r (hyv ▸ (hc.dir y hy r).mp hτ)]

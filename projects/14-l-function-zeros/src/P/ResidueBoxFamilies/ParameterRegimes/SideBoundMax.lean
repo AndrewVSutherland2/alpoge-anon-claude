@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.LogBound2
 public import P.ResidueBoxFamilies.BoxSideParameters.LeTransMaxBound
 public import P.ResidueBoxFamilies.ParameterRegimes.XALeLog
 public import P.ResidueBoxFamilies.BoxSideParameters.SideBound2
-public import P.ResidueBoxFamilies.ParameterRegimes.ACondition
+public import P.ResidueBoxFamilies.ParameterRegimes.RefinementStep
 
 @[expose] public section
 
@@ -13,11 +13,11 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition ArtinLSeries.RampProfiles
 
-theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) (hF : ArtinLSeries.Filter.LogCondition_11) :
+theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) (hF : ArtinLSeries.Filter.LogCondition_11) :
     RpowLeRpowOfExponentLeRpowOneTheory.ACondition := by
   obtain ⟨hSide_7, C₁, hA⟩ := sideBound_3 hH hT hF
   obtain ⟨hPowBound_160, C₃', hLogBound_122, hB⟩ := logBound_268 hH
@@ -46,7 +46,7 @@ theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
     (by linarith : (0 : ℝ) ≤ C) hβ₀)
   refine ⟨x₀, ?_⟩
   intro x hx η hη₁ hη₂ n hn₁ hn₂ m Λ _ _ _ f e₀ G G' hMulLeM_2 hmn hcard hIcoInclusion hcardHG_2 hfm he₀ hG'
-  obtain ⟨hxA, hxB, hx2, differentiableOnEqExp, hHnpos_6, hPowIdentity_121, shortInProof_3, hSupportMembership_2, hsum⟩ := hx₀ x hx
+  obtain ⟨hxA, hxB, hx2, argumentInProof_397, hHnpos_6, hPowIdentity_121, shortInProof_3, hSupportMembership_2, hsum⟩ := hx₀ x hx
   have hx0 : 0 < x := by linarith
   have hx1 : 1 ≤ x := by linarith
   have hValueNonneg_21 : 0 < η := lt_of_lt_of_le (Real.rpow_pos_of_pos hx0 _) hη₁
@@ -85,7 +85,7 @@ theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
   have realInProof_36 : Real.log x ≤ Real.log x ^ 3 := by
     simpa using pow_le_pow_right₀ hLogLeLx (show 1 ≤ 3 by norm_num)
   have hLogEqBy_310 : (n : ℝ) * Real.log x ^ 3 / 2 ≤ eq := by
-    linarith [mul_le_mul_of_nonneg_left realInProof_36 hnpos.le, mul_le_mul_of_nonneg_right differentiableOnEqExp hnpos.le, hseq, hEquivIdentity]
+    linarith [mul_le_mul_of_nonneg_left realInProof_36 hnpos.le, mul_le_mul_of_nonneg_right argumentInProof_397 hnpos.le, hseq, hEquivIdentity]
   have hLogIdentity_404 : (eq : ℝ) ≤ ⌈(n : ℝ) * Real.log x ^ 3 / Real.log 2⌉₊ := by exact_mod_cast heqs
   have hLogIdentity_224 : (eq : ℝ) ≤ 2 * n * Real.log x ^ 3 := hLogIdentity_404.trans hSBound_4
   obtain ⟨hHMInProof_3, M', realInProof_104, hM', hNM, h2h, hbEq_2, hW⟩ :=
@@ -136,4 +136,4 @@ theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
   exact hW2Impl E _ _ _ _ (sc.T ^ (1 / 1000 : ℝ) / 4 / 2) _ _ _ S ζ hE0 hAddBound_21 le_rfl le_rfl le_rfl le_rfl
     (by linarith) (by linarith) hLe_104 hPowIdentity_569 hζ hMaxEqBy_11 valuationAlgebraMap_5
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier

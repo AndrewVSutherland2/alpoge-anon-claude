@@ -181,7 +181,7 @@ theorem bMemO {A L : Type} [CommRing A] [Field L] [Algebra A L] {S : Subring L} 
     ((Polynomial.lifts_iff_coeff_lifts _).2 fun n => by rw [Polynomial.coeff_map]; exact h (p.coeff n).2) (finsuppAntidiagIffDegree.map _)
   exact ⟨q, mvPolynomialInProof_5, by rw [← Polynomial.eval_map, hq, Polynomial.eval_map, z]⟩
 
-theorem subEqSubmoduleSystem (O : Type) [CommRing O] [IsDomain O] [IsIntegrallyClosed O] (T : Type) [Finite T] : IsIntegrallyClosed (MvPolynomial T O) := by
+theorem isIntegrallyClosed_mvPolynomial (O : Type) [CommRing O] [IsDomain O] [IsIntegrallyClosed O] (T : Type) [Finite T] : IsIntegrallyClosed (MvPolynomial T O) := by
   induction T using Finite.induction_empty_option with
   | of_equiv e h => exact IsIntegrallyClosed.of_equiv (renameEquiv O e).toRingEquiv
   | h_empty => exact IsIntegrallyClosed.of_equiv (isEmptyRingEquiv O _).symm
@@ -232,7 +232,7 @@ theorem rangeEqIdeal {O F L k : Type} [CommRing O] [IsDomain O] [IsIntegrallyClo
       ∀ G : Fin c → MvPolynomial (Fin N) O, (∀ j, G j ∈ I) → (∀ g ∈ I, eval₂ π x g = 0) →
         eval₂ π x (Matrix.of fun i j => pderiv (κ j) (G i)).det ≠ 0 →
           ∃ u ≠ 0, ∀ j, eval₂ π x (pderiv (κ j) f) = u * eval₂ π x (pderiv (κ j) l) := by
-  have := subEqSubmoduleSystem O {i // i ∉ Set.range κ}
+  have := isIntegrallyClosed_mvPolynomial O {i // i ∉ Set.range κ}
   have ev : ∀ (S : Type) [CommRing S] [Algebra (MvPolynomial {i // i ∉ Set.range κ} O) S] (z : Fin N → S) (g : MvPolynomial (Fin N) O),
       aeval z (map (C : O →+* MvPolynomial {i // i ∉ Set.range κ} O) g) = eval₂ ((algebraMap _ S).comp C) z g := fun S _ _ z g => by
     rw [aeval_def, eval₂_map]

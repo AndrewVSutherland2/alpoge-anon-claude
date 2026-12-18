@@ -39,7 +39,7 @@ theorem killingFormEqZero (E : matrixInProof_7 R.ω g d) {x y : 𝔤} (a : x ∈
   have := E.idealEqLog m' fun z => c.2 (by rw [z, map_zero])
   have r : Q R.ω (μ + μ') (μ + μ') = 4 * d := by
     rw [R.matrixInProof_58, Int.cast_eq_zero] at h
-    simp only [map_add, LinearMap.add_apply, AevalIdentitySubmoduleSystem μ' μ]
+    simp only [map_add, LinearMap.add_apply, Q_comm μ' μ]
     omega
   have := E.num
   obtain z | ⟨k, z⟩ := E.mprInProof m m' r.le
@@ -80,7 +80,7 @@ theorem existsMvPolynomialIdeal : ∃ (k : σ → κ) (y : σ → ι → ℤ), �
       obtain ⟨c, a⟩ := (t i).aevalNeIdeal nd sc ((𝔲.mem_normalizer_iff _).1 (nm (R.hMembership x)) _ (b.e i).2)
         (zero_add (R.ω (k i)) ▸ (t i).mvPolynomialAddBound.lieSub fun z m => by simpa using R.differentiableOnIdentity z m.2 _ (R.hMembership x))
       have := isNonarchimedeanFactorial (R.ez x) (b.e i) (b.f i)
-      rw [a, (t i).t.lie_e_f, R.matrixInProof_58, ← w i _ (R.hMembership x) c a, R.uniformPointsDotProductEq, map_smul, LinearMap.smul_apply, smul_eq_mul, AevalIdentitySubmoduleSystem] at this
+      rw [a, (t i).t.lie_e_f, R.matrixInProof_58, ← w i _ (R.hMembership x) c a, R.uniformPointsDotProductEq, map_smul, LinearMap.smul_apply, smul_eq_mul, Q_comm] at this
       exact_mod_cast (by rw [← this, ← (t i).k2Impl]; ring : (2 * Q R.ω (y i) x : ℂ) = Q R.ω (y i) (y i) * (R.ω (k i) ⬝ᵥ x : ℤ))⟩ c1
     have := c1.2.2 x trivial
     rw [c2] at this
@@ -90,7 +90,7 @@ theorem existsMvPolynomialIdeal : ∃ (k : σ → κ) (y : σ → ι → ℤ), �
 theorem sym : b.Aᵀ = b.A ∧ Fintype.card σ ≤ Fintype.card ι := by
   obtain ⟨k, y, t⟩ := existsMvPolynomialIdeal nd sc E nm b
   refine ⟨Matrix.ext fun i j => mul_left_cancel₀ (show g ≠ 0 by have := E.num; omega) ?_, ?_⟩
-  · rw [transpose_apply, ← (t i).2.2.2, ← (t j).2.2.2, ← (t i).2.2.1, ← (t j).2.2.1, AevalIdentitySubmoduleSystem]
+  · rw [transpose_apply, ← (t i).2.2.2, ← (t j).2.2.2, ← (t i).2.2.1, ← (t j).2.2.1, Q_comm]
   simpa using (LinearIndependent.of_comp (v := fun i j => (y i j : ℂ)) R.el (by
     convert b.linInd.map' 𝔲.toSubmodule.subtype (Submodule.ker_subtype _) using 1
     exact funext fun i => (t i).2.1)).fintype_card_le_finrank
@@ -136,7 +136,7 @@ theorem rangeIdentityIdentity_3 {n : ℕ} (b : LieAlgebra.Basis (Fin (n + 1)) (H
   have ofNatCond_2 : ∀ i v, R.ω (k i) ⬝ᵥ ∑ j, (Y *ᵥ v) j • y j = δ * v i := fun i v => by rw [c2, mulVec_mulVec, d1, smul_mulVec, one_mulVec]; rfl
   have G : 0 < g := by have := E.num; omega
   have mu : δ • μ = ∑ j, (Y *ᵥ fun i => R.ω (k i) ⬝ᵥ μ) j • y j := sub_eq_zero.1 (subringInProof_60 R.evalEqDerivative_2 (Int.cast_eq_zero.1 ((R.matrixInProof_58 _ _).symm.trans
-    (sp _ (fun i => by rw [R.matrixInProof_58, AevalIdentitySubmoduleSystem, (t i).2.2.1, dotProduct_sub, ofNatCond_2]; simp) _ ⟨sub_mem (zsmul_mem m.1 _) (c3Impl _), R.hMembership _⟩))).le)
+    (sp _ (fun i => by rw [R.matrixInProof_58, Q_comm, (t i).2.2.1, dotProduct_sub, ofNatCond_2]; simp) _ ⟨sub_mem (zsmul_mem m.1 _) (c3Impl _), R.hMembership _⟩))).le)
   have T : ∀ i (s : ℤ), s = 1 ∨ s = -1 → Q R.ω (s • y i) (s • y i) = 2 * g ∧ ∃ e ∈ 𝔲, ∃ f, R.ConstVarSaturationData ⊤ (s • R.ω (k i)) (s • y i) e f := fun i s a => by
     obtain ⟨t, -, v, -⟩ := t i
     obtain ⟨k', r⟩ := E.neg (k i)

@@ -21,9 +21,9 @@ theorem limTendstoMem (Y : PointHyperplaneModel a) {𝒦 : Set M.F} (hc : IsClos
     (h : ∀ l > n, ∀ s, a.smul (subgroupZMod_5 p 1 l) (Y.pointFiltration s) ∈ 𝒦) :
     Y.f 0 ∈ 𝒦 ∧ Y.h 0 ∈ 𝒦 := by
   obtain ⟨t₀, t₁⟩ := tendstoGtSetoid Y n
-  have m : ∀ s k, succBoxMem (fun l => a.smul (subgroupZMod_5 p 1 (l + n + 1)) (Y.pointFiltration s)) k ∈ 𝒦 := fun s k => by
+  have m : ∀ s k, partialBoxSum (fun l => a.smul (subgroupZMod_5 p 1 (l + n + 1)) (Y.pointFiltration s)) k ∈ 𝒦 := fun s k => by
     induction k with
-    | zero => simpa [succBoxMem] using hs 0 _ (h (n + 1) (by omega) s)
+    | zero => simpa [partialBoxSum] using hs 0 _ (h (n + 1) (by omega) s)
     | succ k ih => exact hb _ ih _ (h _ (by omega) s)
   have mulMemOfReal : ∀ y : M.F, (1 / 2 : ℝ≥0) • y ∈ 𝒦 → y ∈ 𝒦 := fun y hy => by
     simpa [_root_.smul_smul] using hs 2 _ hy

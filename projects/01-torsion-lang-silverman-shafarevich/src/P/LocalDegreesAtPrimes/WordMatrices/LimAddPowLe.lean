@@ -77,7 +77,7 @@ theorem tendstoGtMatrix_13 (h : l.WordCondition) (hS : ∀ J, A.IsStepGenerated 
   refine lim.congr fun J => ?_
   rw [xGtFromCols, equivFinEquivEq]
   congr 1
-  refine submoduleSystemSubEq d ((Equiv.refl _).sumCongr (Fintype.equivFin Unit)) (submoduleSystemDirectSumSubmodules (l.word J) (hS J))
+  refine rationalMapDegreeDefect_reindex d ((Equiv.refl _).sumCongr (Fintype.equivFin Unit)) (submoduleSystemDirectSumSubmodules (l.word J) (hS J))
     (fun x => and_congr Iff.rfl iffSub) ?_
   rintro k (i | i) <;> rfl
 

@@ -16,7 +16,7 @@ theorem dvdRflMk (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (ten
   choose g₀ e₀ using fun l => h.cp.2.2.1 (g l)
   have submoduleInProof_2 : ∀ z : a.R →+* v.V, IsUnit (∑ l, b l * z (g l)) ↔ ∑ l, residue _ (b l) * residue _ (z (ι (g₀ l))) ≠ 0 := fun z => by
     simp only [← residue_ne_zero_iff_isUnit, map_sum, map_mul, fun l => residueIdentity_3 (uniformBounds z (e₀ l))]
-  have t := relativeInequalityAt h t
+  have t := isEvalAt_of_chartPoint h t
   have etaleLam := lamEtale A mvPolynomialEval_4 δ
   obtain ⟨Q, _, η, η', cm, -, e, -, un, -⟩ := algebraizeAlgebraMap δ.S (MvPolynomial (Fin n) δ.S) R MvPolynomial.C δ.lam
   have algebraMapEqSingle : ∀ (ζ : Q →+* ResidueField v.V) (z : a.R →+* v.V) (ε : δ.S →+* v.V), ζ.comp η = (residue _).comp (eval₂Hom ε b) →

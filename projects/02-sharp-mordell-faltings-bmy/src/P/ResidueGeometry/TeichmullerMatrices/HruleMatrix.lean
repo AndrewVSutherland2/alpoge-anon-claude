@@ -7,7 +7,7 @@ open scoped NNReal
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace SystemLeadCondition_2
 
@@ -29,7 +29,7 @@ private theorem tendstoGtMax (μ : Measure ℝ) [IsFiniteMeasure μ] (a : ℝ) :
   exact (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp lim
 
 private theorem gIdentity_14 {L : Type} [CompleteRankLattice L] {y : L2Filtration L} {G : Measure ℝ} [IsFiniteMeasure G]
-    (h : ∀ δ > 0, ∃ x : L2Filtration L, x.rankMeasure = G ∧ CondSuccCondition x y δ) : y.rankMeasure = G := by
+    (h : ∀ δ > 0, ∃ x : L2Filtration L, x.rankMeasure = G ∧ ShiftClose x y δ) : y.rankMeasure = G := by
   have pos : ∀ k : ℕ, (0 : ℝ) < 1 / ((k : ℝ) + 1) := fun k => by positivity
   refine L2Filtration.measureExtOfIciEq y fun a => le_antisymm ?_ ?_
   · rw [← L2Filtration.rankMeasure_Ici_eq_val_step]
@@ -43,7 +43,7 @@ private theorem gIdentity_14 {L : Type} [CompleteRankLattice L] {y : L2Filtratio
     exact L2Filtration.strictMonotoneLe (isOpenMemTarget.2 a)
 
 private theorem sIdentity_43 {L : Type} [CompleteRankLattice L] {y : L2Filtration L} {s : ℝ}
-    (h : ∀ δ > 0, ∃ x : L2Filtration L, radius x = s ∧ CondSuccCondition x y δ) : radius y = s := by
+    (h : ∀ δ > 0, ∃ x : L2Filtration L, radius x = s ∧ ShiftClose x y δ) : radius y = s := by
   refine eq_of_forall_dist_le fun ε hε => ?_
   have root : (0 : ℝ) < √(totalRank L) + 1 := by positivity
   obtain ⟨x, hx, isOpenMemTarget⟩ := h (ε / (√(totalRank L) + 1)) (div_pos hε root)
@@ -73,7 +73,7 @@ theorem hruleMatrix : SystemLeadCondition_2 := by
   obtain ⟨E, hE, valuationAlgebraMap_5⟩ := htrImpl (I := Unit) (τ := fun _ => σ) Z w (fun _ => 1) (fun _ => a) hZImpl hw
     fun _ => matrixInProof_136
   have base := hrule.base E a hE
-  have isOpenMemTarget : ∀ δ > 0, ∃ x : W.M.F, (x.rankMeasure = (ζ E a).rankMeasure ∧ radius x = radius (ζ E a)) ∧ CondSuccCondition x (ξ Z w a) δ := by
+  have isOpenMemTarget : ∀ δ > 0, ∃ x : W.M.F, (x.rankMeasure = (ζ E a).rankMeasure ∧ radius x = radius (ζ E a)) ∧ ShiftClose x (ξ Z w a) δ := by
     intro δ hδ
     obtain ⟨Φ, Ψ, hΦ, hΨ, -, h⟩ := valuationAlgebraMap_5 δ hδ
     refine ⟨isHomogeneousInProof hΦ (ζ E a), ⟨FiniteMassSubmoduleSystem.coneIdentity_3 _ _ _, PrimePowerModules.distEqEq _ _ _⟩, ?_⟩

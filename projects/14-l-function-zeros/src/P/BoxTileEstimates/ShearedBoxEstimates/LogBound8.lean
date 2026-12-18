@@ -65,11 +65,11 @@ theorem famLeCard_5 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
     (hst : ∀ α, MeasurableCondition m (st α)) (h1 : ∀ α j μ, st α j μ ≤ 1)
     (hs : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) (hhi : hi ≤ 19 / 10 * lo) (hlo : 0 < lo) (hlh : lo ≤ hi)
     (he : 100 * sc.e * sc.T ≤ 1) (V : MixedSampleSpace → Box Q) (hV : IsUniformLocal V) :
-    radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V) ^ 2 ≤ Fintype.card σ * ((m : ℝ) + 1) := by
+    radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V) ^ 2 ≤ Fintype.card σ * ((m : ℝ) + 1) := by
   have hBc := (iffCardSubmoduleIndep (E := fun α ω => V ω α)).1 hV
   have prodApply : ∀ α, (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl.Y (fun o => V o α) ∈ submoduleMatrix_14 w.A (fun o => V o α) :=
     fun α => ⟨(J α).toNeZeroSubmoduleZModDigitsData.toFamImpl.fix _ (hBc.1 α), (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl.mean _ (hBc.1 α)⟩
-  have P : radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V) ^ 2 =
+  have P : radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V) ^ 2 =
       ∑ α, radius ((J α).toNeZeroSubmoduleZModDigitsData.toFamImpl.Y fun o => V o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
@@ -138,7 +138,7 @@ theorem logBound_403 (hS : NeZeroMeasurableConditionCondition) :
   have hFrameIdentity_4 : 0 ≤ Θ := le_trans (Nat.cast_nonneg _) hMBound_6
   have hlo : (0 : ℝ) < lo := by linarith
   have hX1 : IsUniformLocal fun o => zMod_2 (B' o) (Z o) := IsUniformLocal.comp hBZ boxGtZMod
-  have hV : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) := IsUniformLocal.comp hX1 (e.submoduleCondition_3 u)
+  have hV : IsUniformLocal fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) := IsUniformLocal.comp hX1 (e.submoduleCondition_3 u)
   have submoduleZMod_124 : radius ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y (fun o => zMod_2 (B' o) (Z o))) ^ 2 ≤
       Fintype.card σ * ((m : ℝ) + 1) :=
     famLeCard_5 J hCS.of_applyInProof hCS.le_one hsupp hhi hlo hlh he _ hV
@@ -179,10 +179,10 @@ theorem logBound_403 (hS : NeZeroMeasurableConditionCondition) :
       funext x
       simp only [submoduleZMod_34, h]
     have h1 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e Z)) ^ 2 ≤ Fintype.card σ * Θ := by
-      rw [radius_sq_entropyFiltration_eq_entropy (Loc.rootSharpMordellConjecture hZImpl.1 hLinearIndependentEqBy_3)]
+      rw [radius_sq_entropyFiltration_eq_entropy (Loc.of_isDeterminedBy hZImpl.1 hLinearIndependentEqBy_3)]
       exact (logIdentityCardBoundLe hZImpl.1 hLinearIndependentEqBy_3).trans (by rw [logIdentity_68 hZImpl]; exact hNsImpl)
     have h2 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e B')) ^ 2 ≤ Fintype.card σ * Θ := by
-      rw [radius_sq_entropyFiltration_eq_entropy (Loc.rootSharpMordellConjecture hB'.1 hfB)]
+      rw [radius_sq_entropyFiltration_eq_entropy (Loc.of_isDeterminedBy hB'.1 hfB)]
       exact (logIdentityCardBoundLe hB'.1 hfB).trans (by rw [logIdentity_68 hB']; exact hQs)
     have h3 := powBoundInProof_1925 (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e Z)) (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e B'))
     linarith

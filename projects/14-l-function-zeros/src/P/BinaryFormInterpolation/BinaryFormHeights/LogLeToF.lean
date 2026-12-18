@@ -1,7 +1,7 @@
 module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.ActIdentity
 public import P.GaloisGeometryBaseChange.BaseChangeData.ToFCast
-public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegBound
+public import P.BinaryFormInterpolation.NodeTaylorMatrices.DirectSumBound3
 
 @[expose] public section
 

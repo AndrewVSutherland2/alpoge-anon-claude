@@ -47,8 +47,8 @@ def zMod_91 (σ : Type) (r q : ℕ) :
 
 def famBox_5 (r : ℕ) {q : ℕ} [NeZero q] (y : FamImpl w (Box fun _ : σ => q)) :
     FamImpl w (Box fun _ : σ × Fin (r + 1) => q) :=
-  comapSubmodule (zMod_91 σ r q) (FamilyOperations.uniqueApplySymmApply _)
-    (FamImpl.productSubmodules fun l : Fin (r + 1) => FamImpl.smul ((r - (l : ℕ) : ℕ) : ℝ≥0) y)
+  comap (zMod_91 σ r q) (FamilyOperations.uniqueApplySymmApply _)
+    (FamImpl.pi fun l : Fin (r + 1) => FamImpl.smul ((r - (l : ℕ) : ℕ) : ℝ≥0) y)
 
 def famBox_10 (r : ℕ) {q : ℕ} [NeZero q] (y : FamImpl w (Box fun _ : σ => q)) (q' : ℕ) [NeZero q'] (ϖ : ℝ≥0)
     (R : ℕ) : FamImpl w (Box fun _ : σ × Fin (r + 1) => q') :=
@@ -66,12 +66,12 @@ structure NeZeroMatrixSubringBoxData (sc : UltrafilterTendstoAtTopRepData) (h η
     (a b : σ → MatrixInProof) (θ c : ℝ≥0) (D R o ν e lo U δ δ₁ subringInProof_5 neZeroSubring em : ℝ) where
   y : FamImpl w (Box fun _ : σ => q)
   rat : RationalPointInProof y R D o
-  filterLeB : submoduleInProof_46 y ≤ ν
+  filterLeB : uniformRadius y ≤ ν
   isOpenMemTarget : ∃ ζ : ∀ α, NeZeroFamZModCellData w sc q ((a α).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) ∧
-    CondSuccCondition y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (e * Real.sqrt (Fintype.card σ))
+    CondSuccCondition y (FamImpl.pi fun α => (ζ α).toFamImpl) (e * Real.sqrt (Fintype.card σ))
   abv : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α => (a α).of_applyInProof h η) y lo U δ
   upper : ∀ ζ₁ : ∀ α, NeZeroFamZModCellData w sc q₁ ((b α).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
-    Le zMod_2 y (FamilyOperations.add (FamImpl.filterLocal θ) (FamImpl.smul c (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl)))
+    Le zMod_2 y (FamilyOperations.add (FamImpl.filterLocal θ) (FamImpl.smul c (FamImpl.pi fun α => (ζ₁ α).toFamImpl)))
       (δ₁ * Real.sqrt (Fintype.card σ))
   mod : distLeAdd y subringInProof_5 neZeroSubring em
 
@@ -94,17 +94,17 @@ structure NeZeroMatrixSubringBoxData_2 (sc : UltrafilterTendstoAtTopRepData) (h 
     [NeZero q₂] [NeZero q₃] (a b : σ → MatrixInProof) (θ c : ℝ≥0) (D R o ν e lo U δ δ₁ subringInProof_5 neZeroSubring em : ℝ) where
   y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))
   rat : RationalPointInProof y R D o
-  filterLeB : submoduleInProof_46 y ≤ ν
+  filterLeB : uniformRadius y ≤ ν
   isOpenMemTarget : ∃ (hMinGt : ∀ α, NeZeroFamZModCellData w sc q ((matrixInProof_146 (a α) θ).of_applyInProof h η))
       (minInProof_12 : ∀ α, NeZeroFamZModCellData w sc q₂ ((matrixInProof_111 (a α) θ).of_applyInProof h η)),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (hMinGt α)) ∧ (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (minInProof_12 α)) ∧
-    CondSuccCondition y (FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl))
+    CondSuccCondition y (FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl))
       (e * Real.sqrt (Fintype.card σ))
   abv : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (Sum.elim (fun α => (matrixInProof_146 (a α) θ).of_applyInProof h η) fun α => (matrixInProof_111 (a α) θ).of_applyInProof h η)
-    (comapSubmodule (Equiv.sumPiEquivProdPi fun s : σ ⊕ σ => ZMod (Sum.elim (fun _ : σ => q) (fun _ : σ => q₂) s))
+    (comap (Equiv.sumPiEquivProdPi fun s : σ ⊕ σ => ZMod (Sum.elim (fun _ : σ => q) (fun _ : σ => q₂) s))
       (ResidueGeometry.uniqueApplySymmApply _) y) lo U δ
   upper : ∀ ζ : ∀ α, NeZeroFamZModCellData w sc q₃ ((b α).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-    Le boxInProof_17 y (FamImpl.smul c (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (δ₁ * Real.sqrt (Fintype.card σ))
+    Le boxInProof_17 y (FamImpl.smul c (FamImpl.pi fun α => (ζ α).toFamImpl)) (δ₁ * Real.sqrt (Fintype.card σ))
   mod : distLeAdd y subringInProof_5 neZeroSubring em
 
 end ArtinLSeries.RampProfiles

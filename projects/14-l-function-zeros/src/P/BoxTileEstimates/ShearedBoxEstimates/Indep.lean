@@ -133,7 +133,7 @@ theorem famBoxEqZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_4 
     (u : ℤ) (B' : MixedSampleSpace → Box Q) (Z : MixedSampleSpace → Box N) :
     (BoxNeZeroTheory.famBox_4 e J u N).Y (pairVariables B' Z) =
       (famBox e J u).Y (fun o => zMod_2 (B' o) (Z o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B' := by
-  simp [BoxNeZeroTheory.famBox_4, FamilyOperations.distDistBound, FamilyOperations.comapSubmodule]
+  simp [BoxNeZeroTheory.famBox_4, FamilyOperations.distDistBound, FamilyOperations.comap]
   rfl
 
 

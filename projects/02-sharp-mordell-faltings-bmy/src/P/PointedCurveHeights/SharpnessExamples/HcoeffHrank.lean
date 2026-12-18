@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem powEqOrder {k : Type} [Field k] (n : ℕ) (F : k⸨X⸩) (c : k)
     (hn : (n : k) ≠ 0) (hc : c ≠ 0) (hordImpl : F.order = 0) (hcoeff : F.coeff 0 = c ^ n) :

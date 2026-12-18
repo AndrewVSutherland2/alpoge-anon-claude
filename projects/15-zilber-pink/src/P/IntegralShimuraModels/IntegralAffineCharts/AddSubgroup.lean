@@ -357,7 +357,7 @@ theorem toRingHomInjective : SubMembershipIsFormCondition := by
   set z := m.z (ε.symm i) with ratFunc_83
   have mulIdentity_600 : ∀ l', T.φ (ψ (W.ζ 1 l')) * T.ι T.ν = T.ι (m.z (ε.symm l')) := fun l' => by
     simpa using htlImpl.subringInProof_18 1 l'
-  have hν : T.ι T.ν ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective T.R T.Ω)).2 T.hNeInProof_2.1
+  have hν : T.ι T.ν ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective T.R T.Ω)).2 T.nu_ne_zero_and_weight_one.1
   have hCircleIdentity : T.φ (ψ (W.ζ 1 i)) ≠ 0 := (map_ne_zero_iff _ hΦ).2 hζ
   have hz : T.ι z ≠ 0 := by rw [ratFunc_83, ← mulIdentity_600 i]; exact mul_ne_zero hCircleIdentity hν
   have hfi : ∀ l', T.φ (ψ (W.f i l')) * T.ι z = T.ι (m.z (ε.symm l')) := fun l' => by
@@ -396,8 +396,8 @@ theorem toRingHomInjective : SubMembershipIsFormCondition := by
   refine ⟨c1 a, c2 a, fun M A hM hA => ?_⟩
   have hFullIdentity : ∀ g ∈ A, T.ρ g z = z := fun g hg => by
     obtain ⟨γ, hγ, hNumberFieldEqBy⟩ := hA g |>.1 hg
-    have hSubmoduleSystemIdentity_3 : g ∈ m.Γ := (htlImpl.is.1.subMembership g).2 ⟨γ, subMembershipLePow hM.2 hγ, hNumberFieldEqBy⟩
-    exact (m.full z).2 (Algebra.subset_adjoin ⟨_, rfl⟩) g hSubmoduleSystemIdentity_3
+    have argumentInProof_375 : g ∈ m.Γ := (htlImpl.is.1.subMembership g).2 ⟨γ, subMembershipLePow hM.2 hγ, hNumberFieldEqBy⟩
+    exact (m.full z).2 (Algebra.subset_adjoin ⟨_, rfl⟩) g argumentInProof_375
   rw [DetIdentityAlgAlgebraicNumbersToData.B, Subring.mem_inf, subringIffSubMembership, isIntegralIff_4]
   constructor
   · rintro ⟨basisInProof_18, hIc⟩

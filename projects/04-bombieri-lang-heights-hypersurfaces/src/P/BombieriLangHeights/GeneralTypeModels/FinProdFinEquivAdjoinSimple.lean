@@ -320,7 +320,7 @@ theorem addGtFinProdFinEquiv_2 {F : Type} [Field F] [NumberField F] (logInProof_
         (fun j hj => by simp only [Pi.sub_apply, Pi.smul_apply, hlinImpl q hq j hj, hlinImpl p hp j hj])
         (by rw [← hcaseExfalsoEq_2, map_sub, map_smul, hc, sub_self])
       exact sub_eq_zero.mp h0
-  have differentiableOnEqExp := logInProof_179 (IntermediateField.adjoin ℚ {t'}) X.K Y X.n r e a'
+  have argumentInProof_397 := logInProof_179 (IntermediateField.adjoin ℚ {t'}) X.K Y X.n r e a'
     (fun l => natDegreeIdentity b v0 (IntermediateField.AdjoinSimple.gen ℚ t') (B l))
     (natDegreeIdentity b v0 (IntermediateField.AdjoinSimple.gen ℚ t') h) hValuePos_32 htrImpl
     (fun l => isHomogeneousInProof_47 b v0 _ (hB l).1)
@@ -330,7 +330,7 @@ theorem addGtFinProdFinEquiv_2 {F : Type} [Field F] [NumberField F] (logInProof_
     (isHomogeneousInProof_47 b v0 _ hh.1) (fun h0 => hNeInProof hh.1 hyh ((hform h).symm.trans h0)) hSpaceInProof_2
   exact containsSpecialLinearLog (neIffLeSelfPow.dim M g) (r * (M + 1)) (M + 1) r e X _ (IntermediateField.adjoin ℚ {t'})
     (fun l => natDegreeIdentity b v0 (IntermediateField.AdjoinSimple.gen ℚ t') (B l))
-    (inlMemCone b v0) hValuePos_32 differentiableOnEqExp fun O bbImpl hfinComp onePointInfty_2 => logOffBoundary b hB hz (fun j => hform (B j)) (existsEquivSwap hvb)
+    (inlMemCone b v0) hValuePos_32 argumentInProof_397 fun O bbImpl hfinComp onePointInfty_2 => logOffBoundary b hB hz (fun j => hform (B j)) (existsEquivSwap hvb)
       hfinComp.2.2 onePointInfty_2
 
 end hcaseExfalso

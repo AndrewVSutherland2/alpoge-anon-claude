@@ -59,12 +59,12 @@ theorem mulBoundInProof_40 {X z} (h : R.MeasureUniformOnCondition X z) (t : ℝ�
   rw [W.powIdentity_73 h, mul_pow, Real.sq_sqrt hz, z2Impl]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ho W.hValuePos_7.le) (sq_nonneg _)
 
-theorem rangeMembership_4 {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (t : ℝ≥0) (α : σ) :
+theorem rangeMembership_4 {Z : σ → IntVariableSeq} (h : FamImpl R Z) (t : ℝ≥0) (α : σ) :
     W.elimInProof_26 o t (Z α) ∈ Set.range (W.K Z) := by
   classical
   exact ⟨_, W.iteEqRightIteEqLeftGt h α (elimInProof_7 o t)⟩
 
-theorem sumEqZeroGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (a : σ × Fin R.n → ℝ≥0) (α : σ)
+theorem sumEqZeroGt [DecidableEq σ] {Z : σ → IntVariableSeq} (h : FamImpl R Z) (a : σ × Fin R.n → ℝ≥0) (α : σ)
     {t : ℝ≥0} (ha : ∀ j, a (α, j) = elimInProof_7 o t j) :
     W.K Z a = W.elimInProof_26 o t (Z α) ⊞ W.K Z (fun p => if p.1 = α then 0 else a p) ∧
       matrixInProof (W.elimInProof_26 o t (Z α)) (W.K Z fun p => if p.1 = α then 0 else a p) = 0 := by
@@ -82,7 +82,7 @@ theorem sumEqZeroGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} (
   refine Finset.sum_eq_zero fun β _ => ?_
   by_cases hβ : β = α <;> simp [hβ]
 
-private theorem distLeMul_34 {X Y : submoduleProjectiveVarieties} {x y} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y]) (r : ℕ) :
+private theorem distLeMul_34 {X Y : IntVariableSeq} {x y} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y]) (r : ℕ) :
     dist (W.K ![X, Y] (ofDiscreteInProof (infInProof o) r)) (W.elimInProof_26 o r X) ≤ (o : ℕ) * √W.z2Impl := by
   have hF := FamImpl.famInProof_2 h
   have hs : W.elimInProof_26 o r X = W.K ![X, Y] fun p => if p.1 = 0 then elimInProof_7 o r p.2 else 0 :=
@@ -100,18 +100,18 @@ private theorem distLeMul_34 {X Y : submoduleProjectiveVarieties} {x y} (h : R.L
   linarith
 
 theorem distLeMul_68 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z} (hr : 0 < r)
-    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![Z, Y] ![z 0, z r]) :
+    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : IntVariableSeq} (h : R.LocMeasureCondition_2 ![Z, Y] ![z 0, z r]) :
     dist (W.ν 𝔭 (W.elimInProof_26 o r Z)) (W.ν 𝔭 (W.elimInProof_26 o r (Z + (𝔭.finInf ^ r) • Y))) ≤
       2 * (o : ℕ) * √W.z2Impl := by
-  obtain ⟨h', statement_eq_proof_type⟩ := finInfIdentity (W := W) (leSelfAddLtOrGe o) hWeightedHomogeneousComponent hc hr hl h
+  obtain ⟨h', argumentInProof_159⟩ := finInfIdentity (W := W) (leSelfAddLtOrGe o) hWeightedHomogeneousComponent hc hr hl h
   have d := (W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans (W.distLeMul_34 (o := o) h r)
   have d' := (W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans (W.distLeMul_34 (o := o) h' r)
-  rw [← statement_eq_proof_type] at d'
+  rw [← argumentInProof_159] at d'
   exact (dist_triangle_left _ _ _).trans ((add_le_add d d').trans_eq (by ring))
 
 theorem distLeMul_23 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z}
-    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : submoduleProjectiveVarieties} (hZImpl : R.MeasureUniformOnCondition Z (z 0)) (hY : ∀ i, Loc (Y i))
-    (hi : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
+    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : IntVariableSeq} (hZImpl : R.MeasureUniformOnCondition Z (z 0)) (hY : ∀ i, Loc (Y i))
+    (hi : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
     (hb : R.BelowInProof Y fun i => Real.exp (z r i) / R.J i) :
     dist (W.ν 𝔭 (W.elimInProof_26 o r Z)) (W.ν 𝔭 (W.elimInProof_26 o r (Z + (𝔭.finInf ^ r) • Y))) ≤
       4 * (o : ℕ) * √W.z2Impl := by
@@ -147,7 +147,7 @@ theorem distLeMul_23 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousCompo
   exact (dist_triangle_right _ _ _).trans ((add_le_add d₁ d₂).trans_eq (by ring))
 
 theorem distLePow_8 [DecidableEq σ] {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖)
-    {Z : σ → submoduleProjectiveVarieties} {z} (hz : ∀ α, z α ∈ 𝔖) (α : σ) {Z' : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 Z z)
+    {Z : σ → IntVariableSeq} {z} (hz : ∀ α, z α ∈ 𝔖) (α : σ) {Z' : IntVariableSeq} (h : R.LocMeasureCondition_2 Z z)
     (h' : R.LocMeasureCondition_2 (Function.update Z α Z') z) (a : σ × Fin R.n → ℝ≥0) {t : ℝ≥0}
     (ha : ∀ j, a (α, j) = elimInProof_7 o t j) {δ : ℝ}
     (hδ : dist (W.ν 𝔭 (W.elimInProof_26 o t (Z α))) (W.ν 𝔭 (W.elimInProof_26 o t Z')) ≤ δ) :

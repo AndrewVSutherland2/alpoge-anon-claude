@@ -46,7 +46,7 @@ theorem castGtDistinct (h : Ab 𝒲) (hx : x ∈ D.X) (m : Z ∈ 𝒲) (m' : Z' 
   have t := (mulIdentity_6 comapIdentityConnectedComponentIn hx (h.subgroupEquiv_2 m) (epsilonSpecOfReal o) (h.subgroupEquiv_2 m')).1 (epsilonSpecOfReal o')
   exact ⟨⟨_, by rw [h.add m' m]; exact t⟩, by rw [val, val, h.add m' m, trdegIdentity comapIdentityConnectedComponentIn hx (mulAssocMulNonsingInvCancelLeft (h.subgroupEquiv_2 m') (h.subgroupEquiv_2 m)) t,
     ((cn D).1 _ (h.subgroupEquiv_2 m) x hx _ (epsilonSpecOfReal o)).2.1, mul_pow, div_div]⟩
-theorem valuationIdentity_10 {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ) (l : ∀ y ∈ D.X, ψ (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * ψ y) (hx : x ∈ D.X)
+theorem valuationIdentity_10 {γ : memPts D.n} (g : IsAut D.L D.y₀ γ) (l : ∀ y ∈ D.X, ψ (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * ψ y) (hx : x ∈ D.X)
     (posOfNeZero : IsUnitCondition D (D.e2 Z)) (o : SubringLamCondition x Z) : SubringLamCondition (arithmeticAction γ x) (adjoinEqA D γ *ᵥ Z) ∧
       val ψ k (arithmeticAction γ x) (adjoinEqA D γ *ᵥ Z) = val ψ k x Z * D.castGt (adjoinEqA D γ) x ^ k := by
   have auImpl := comapIdentityConnectedComponentIn
@@ -65,7 +65,7 @@ theorem valuationIdentity_10 {γ : memPts D.n} (g : ArithmeticActionCondition_2 
   rw [val, val, trdegIdentity auImpl s.1 aG t2, l _ t.1, div_mul_eq_mul_div, div_eq_div_iff (pow_ne_zero _ ((cn D).1 _ aG _ s.1 _ t2).1)
     (pow_ne_zero _ j2Impl.1)]
   linear_combination (-ψ (epsilonEpsilonSpec x (D.e2 Z))) * e
-theorem OnePointSignIdentityDistAbsData.conj (d : OnePointSignIdentityDistAbsData ψ k n P c) (h : Ab 𝒲) (m : n ∈ 𝒲) {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ)
+theorem OnePointSignIdentityDistAbsData.conj (d : OnePointSignIdentityDistAbsData ψ k n P c) (h : Ab 𝒲) (m : n ∈ 𝒲) {γ : memPts D.n} (g : IsAut D.L D.y₀ γ)
     (l : ∀ y ∈ D.X, ψ (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * ψ y) : OnePointSignIdentityDistAbsData ψ k (adjoinEqA D γ *ᵥ n) P c := by
   have q := fun x hx (ζ : ℂ) z => valuationIdentity_10 cn g l hx (h.subgroupEquiv_2 (𝒲.smul_mem ζ m)) (d.ok x hx ζ z)
   simp only [mulVec_smul] at q

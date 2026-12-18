@@ -16,8 +16,8 @@ namespace ArtinLSeries.Filter
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
-def iocExp (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) : Set ℝ :=
-  Set.Ioc (g.β * Real.exp (((i₀ - kl : ℕ) : ℝ) * g.η)) (g.β * Real.exp (((i₀ + hMap : ℕ) : ℝ) * g.η))
+def iocExp (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) : Set ℝ :=
+  Set.Ioc (g.β * Real.exp (((i₀ - kl : ℕ) : ℝ) * g.η)) (g.β * Real.exp (((i₀ + argumentInProof_413 : ℕ) : ℝ) * g.η))
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} in
 def famInProof_10 {sc' : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q' : Fin (m + 1) → ℕ} [∀ i, NeZero (Q' i)] {a : ℕ → ℝ → ℝ≥0}
@@ -85,11 +85,11 @@ private theorem existsTop_4 {c j k m : ℕ} {sc : UltrafilterTendstoAtTopRepData
   exact ⟨⟨⟨he, hArithmeticActionMemSubmodule⟩, SubringOrderExponentTestData.oneLePowOneLeMulOfOneLeOfOneLe hW coefficientNormInProof hj⟩, (pow_le_pow_right₀ logInProof_149 hj).trans hbig,
     (pow_le_pow_right₀ hG1Impl hj).trans invAnti, ⟨hExpBound_10, hLogEqRpowNonneg, hE2Nonneg⟩⟩
 
-private theorem iocExpIdentity (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) : RLeIndicatorTheory.iocExp g i₀ kl hMap = iocExp g i₀ kl hMap := by
+private theorem iocExpIdentity (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) : RLeIndicatorTheory.iocExp g i₀ kl argumentInProof_413 = iocExp g i₀ kl argumentInProof_413 := by
   have hf : Monotone fun i : ℕ => g.β * Real.exp ((i : ℝ) * g.η) := fun a b hab =>
     mul_le_mul_of_nonneg_left
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by exact_mod_cast hab) g.hValuePos_2.le)) g.hValuePos.le
-  have h := hf.biUnion_Ico_Ioc_map_succ (i₀ - kl) (i₀ + hMap)
+  have h := hf.biUnion_Ico_Ioc_map_succ (i₀ - kl) (i₀ + argumentInProof_413)
   unfold RLeIndicatorTheory.iocExp iocExp
   rw [← h]
   ext x
@@ -98,19 +98,19 @@ private theorem iocExpIdentity (g : TendstoFinsetSumCondition) (i₀ kl hMap : �
 
 theorem neZeroLeSc_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition),
     padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     (∀ (α : matrixInProof_2 κ m) (Q₀ : ℕ) [NeZero Q₀], sc.T ^ (1 / 2000 : ℝ) ≤ Real.log Q₀ →
-      Real.log Q₀ ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q₀ (icoIndicator_2 g i₀ kl hMap α))) →
+      Real.log Q₀ ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q₀ (icoIndicator_2 g i₀ kl argumentInProof_413 α))) →
     ∀ qInProof : ℝ, Real.log qInProof ≤ Θ ^ 2 →
     ∃ (R' : ℕ) (sc' : UltrafilterTendstoAtTopRepData) (Q' : Fin (m + 1) → ℕ) (_ : ∀ i, NeZero (Q' i)),
       (ϖ : ℝ) * sc.G ^ 2 ≤ R' ∧ (R' : ℝ) ≤ sc.G ^ 4 ∧
       padicAlgCl c' sc' g ∧ sc'.ω = sc.ω ∧ sc'.T = sc.T ∧ sc'.G = sc.G ∧ sc'.n = m ∧
       UnivFilterCondition_2 ((g.β * sc.T) ^ c') Q' ∧ (∀ i, qInProof * (g.β * sc.T) ^ c' ≤ Q' i) ∧
       (∀ i, sc.T ^ (1 / 2000 : ℝ) ≤ Real.log (Q' i)) ∧ (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) ∧
-      Nonempty (∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α)) ∧
+      Nonempty (∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α)) ∧
       Nonempty (∀ i, w.AtTopMeasureCondition sc' (Q' i)
-        (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0)))) ∧
+        (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0)))) ∧
       ∃ B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q', IsUniformLocal B := by
   obtain ⟨idealInProof_17, subringInProof_20, hJImpl⟩ := RLeIndicatorTheory.neZeroLeLog_2 hH c'
   obtain ⟨c, hc⟩ : ∃ c : ℕ, c = 3000 * (subringInProof_20 + c' + 21) * (subringInProof_20 + 1) := ⟨_, rfl⟩
@@ -125,7 +125,7 @@ theorem neZeroLeSc_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ 
   clear hc
   have hPowNePowNeZero_2 : (subringInProof_20 + c' + 20 + 1) * 20 ≤ c := by linarith
   refine ⟨idealInProof_17 + 1, c, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS hsigImpl qInProof matrixInProof_955
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS hsigImpl qInProof matrixInProof_955
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have hW := hE.logBound.2
@@ -160,7 +160,7 @@ theorem neZeroLeSc_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ 
     rw [le_div_iff₀ hε0]
     push_cast
     linarith [(Nat.cast_nonneg idealInProof_17 : (0 : ℝ) ≤ idealInProof_17), hS.cardDepLe]
-  have hS' : PairFilterLogUpdateCommData idealInProof_17 subringInProof_20 (existsTop sc m (subringInProof_20 + c' + 20) hm1 hmn hk1Impl hτ' hValueNonneg_27) g ε Θ m κ m N ϖ i₀ kl hMap := by
+  have hS' : PairFilterLogUpdateCommData idealInProof_17 subringInProof_20 (existsTop sc m (subringInProof_20 + c' + 20) hm1 hmn hk1Impl hτ' hValueNonneg_27) g ε Θ m κ m N ϖ i₀ kl argumentInProof_413 := by
     refine ⟨hS.ε_pos, hS.cardDepLe, hS.hLe_3, hS.hPowIdentity, le_rfl, hm1, le_rfl, ?_, hS.realInProof_6, hS.hLe_36, hS.hLogBound_13,
       hS.leTransLe, ?_, ?_, hS.nBound_2, hS.hAddBound_4, hS.hExpIdentity, hS.hLogIdentity, hS.finCasesEq, ?_, hS.hLogBound_19⟩
     · exact (Nat.cast_le.mpr hS.hMLeR).trans hS.r_le
@@ -217,7 +217,7 @@ theorem neZeroLeSc_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ 
       exact inv_anti₀ (pow_pos hT0Impl _) (pow_le_pow_right₀ coefficientNormInProof realInProof_40)
     exact sc.hPowBound_2.trans (h2.trans (h1.trans (hE.logBound.1.1.trans h3)))
   obtain ⟨Q', hAevalGtElim, hQR, hPosOfNeZeroIdentity, hLogIdentity_16, hPowIdentity_101, ⟨Jb⟩, R', hR1, hR2Impl⟩ :=
-    hJImpl w (existsTop sc m (subringInProof_20 + c' + 20) hm1 hmn hk1Impl hτ' hValueNonneg_27) g hELeJ ε Θ m κ m N ϖ i₀ kl hMap hS' hLogEqBy_202
+    hJImpl w (existsTop sc m (subringInProof_20 + c' + 20) hm1 hmn hk1Impl hτ' hValueNonneg_27) g hELeJ ε Θ m κ m N ϖ i₀ kl argumentInProof_413 hS' hLogEqBy_202
       (by show SubringOrderExponentTestData subringInProof_20 sc g ((sc.T ^ (subringInProof_20 + c' + 20))⁻¹)⁻¹; rw [inv_inv]; exact hSubmoduleEqValuationSubring)
       (by show (g.β * ((sc.T ^ (subringInProof_20 + c' + 20))⁻¹)⁻¹) ^ subringInProof_20 ≤ sc.G; rw [inv_inv]; exact hb.trans hE.factorialBound)
       (by show sc.τ ≤ ((((sc.T ^ (subringInProof_20 + c' + 20))⁻¹)⁻¹) ^ subringInProof_20)⁻¹; rw [inv_inv]; exact hCardLeG)
@@ -233,7 +233,7 @@ theorem neZeroLeSc_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ 
           mul_le_mul_of_nonneg_right (le_max_right _ _) hPowEqPowPos_3
       _ ≤ Q' i := hQR i
   · exact ⟨fun α => (hsigImpl α (Q' α.2) (hPosOfNeZeroIdentity _) (hLogIdentity_115 _)).some⟩
-  · rw [← iocExpIdentity g i₀ kl hMap]
+  · rw [← iocExpIdentity g i₀ kl argumentInProof_413]
     exact ⟨Jb⟩
 
 end ArtinLSeries.Filter

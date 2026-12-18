@@ -114,27 +114,27 @@ theorem polynomialNeZero_17 {K L : Type} [Field K] [CharZero K] [Field L] [CharZ
   have hIsIntegralEqTowerTop_2 : IsIntegral ℚ ζ := hζ.tower_top
   have hminImpl : minpoly ℚ ζ = (minpoly ℤ ζ).map (algebraMap ℤ ℚ) :=
     minpoly.isIntegrallyClosed_eq_field_fractions' ℚ hζ
-  have hValueNeZero_18 : Polynomial.aeval ω (minpoly ℚ ζ) = 0 := by
+  have argumentInProof_431 : Polynomial.aeval ω (minpoly ℚ ζ) = 0 := by
     rw [hminImpl, Polynomial.aeval_map_algebraMap]
     exact oneLeExpExp _ (minpoly.aeval ℤ ζ)
   have heq : minpoly ℚ ζ = minpoly ℚ ω :=
-    minpoly.eq_of_irreducible_of_monic (minpoly.irreducible hIsIntegralEqTowerTop_2) hValueNeZero_18 (minpoly.monic hIsIntegralEqTowerTop_2)
+    minpoly.eq_of_irreducible_of_monic (minpoly.irreducible hIsIntegralEqTowerTop_2) argumentInProof_431 (minpoly.monic hIsIntegralEqTowerTop_2)
   have hdvd : minpoly ℚ ω ∣ q.map (algebraMap ℤ ℚ) :=
     minpoly.dvd ℚ ω (by rw [Polynomial.aeval_map_algebraMap]; exact hCoeffEqBy_2)
   apply hq
   rw [← Polynomial.aeval_map_algebraMap ℚ]
   exact Polynomial.aeval_eq_zero_of_dvd_aeval_eq_zero (heq ▸ hdvd) (minpoly.aeval ℚ ζ)
 
-theorem addLePow_222 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : 3 * (g * g + g) + 3 ≤ G^[9] g := by
+theorem addLePow_222 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : 3 * (g * g + g) + 3 ≤ G^[9] g := by
   have h0 : g ≤ G^[0] g := le_rfl
-  have h1 : g * g ≤ G^[1] g := hG.mulLeMax h0 h0
-  have h2 : g * g + g ≤ G^[2] g := hG.add_memInProof (hG.up h1 (by norm_num)) (hG.up h0 (by norm_num))
+  have h1 : g * g ≤ G^[1] g := hG.mul_le_iterate_succ h0 h0
+  have h2 : g * g + g ≤ G^[2] g := hG.add_le_iterate_succ (hG.up h1 (by norm_num)) (hG.up h0 (by norm_num))
   have lamInProof_81 : 3 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-  have h3 : 3 * (g * g + g) ≤ G^[3] g := hG.mulLeMax lamInProof_81 h2
-  have h4 : 3 * (g * g + g) + 3 ≤ G^[4] g := hG.add_memInProof h3 (hG.up lamInProof_81 (by norm_num))
-  exact h4.trans (hG.powLeSize (by norm_num) le_rfl)
+  have h3 : 3 * (g * g + g) ≤ G^[3] g := hG.mul_le_iterate_succ lamInProof_81 h2
+  have h4 : 3 * (g * g + g) + 3 ≤ G^[4] g := hG.add_le_iterate_succ h3 (hG.up lamInProof_81 (by norm_num))
+  exact h4.trans (hG.iterate_mono (by norm_num) le_rfl)
 
-theorem polynomialNeZero (G : ℕ → ℕ) (hG : ValuationCondition G) (hS : PairFilterLogUpdateCommData G) (hL : CharZeroIntermediateFieldCondition_2 G) (E : FieldCharZeroCharZeroQuotData) (g : ℕ) (ι : Type)
+theorem polynomialNeZero (G : ℕ → ℕ) (hG : IsGrowthFunction G) (hS : PairFilterLogUpdateCommData G) (hL : CharZeroIntermediateFieldCondition_2 G) (E : FieldCharZeroCharZeroQuotData) (g : ℕ) (ι : Type)
     [Fintype ι] (w : ι → E.K) (u : MvPolynomial ι ℤ) (Φ : Polynomial ℤ) (hw : E.FamImpl g w) (hu : Bounded g u)
     (hΦ : Φ.Monic) (hdegImpl : Φ.natDegree ≤ g) (hcoeff : ∀ i, (Φ.coeff i).natAbs ≤ 2 ^ g)
     (hPolynomialMembership_2 : Polynomial.aeval u Φ ∈ evalEqZero_4 w)

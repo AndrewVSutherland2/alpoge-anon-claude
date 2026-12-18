@@ -1,6 +1,6 @@
 module
 
-public import P.CellFunctionalCalculus.CellStabilisers.CellStab
+public import P.CellFunctionalCalculus.CellStabilisers.OppositeFiltrationPair
 
 @[expose] public section
 

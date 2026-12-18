@@ -198,10 +198,10 @@ theorem countableSubmodule (h : U ≤ D.cenImpl U) : {x ∈ integralBound U | ad
 theorem colLeSpan (h : ∀ x, ∀ z ∈ U, ad D.L ℚ x *ᵥ z ∈ U) : ∃ a : FlipCondition D.n ℂ, (a ^ 3 = -a ∧ ∀ x, a * ad D.L ℂ x = ad D.L ℂ x * a) ∧
     (∀ j, a.col j ∈ integralBound U) ∧ integralBound U ≤ span ℂ (range a.col) := by
   have o : D.SubSubmoduleCondition U D.y₀ := ⟨mem_connectedComponentIn D.mem, fun x _ => h x, fun x p => toRMemSubmodule.2 fun φ => matrixIdentityMapNegEq (L := D.L) φ _ x ▸ h _ x p⟩
-  have nd : ∀ w ∈ U, (∀ x ∈ U, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) → w = 0 := fun w a k => funext fun j => Rat.cast_eq_zero.1
+  have nd : ∀ w ∈ U, (∀ x ∈ U, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) → w = 0 := fun w a k => funext fun j => Rat.cast_eq_zero.1
     (congrFun (wEqZero_2 o _ (submoduleMembership a) (valueEqZero_60 k)) j)
   choose b b1Impl b2Impl using fun i => subEqZero_6 U nd (Pi.single i 1)
-  have k : ∀ z, (of b)ᵀ *ᵥ z ∈ U ∧ ∀ x ∈ U, (z - (of b)ᵀ *ᵥ z) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := fun z => by
+  have k : ∀ z, (of b)ᵀ *ᵥ z ∈ U ∧ ∀ x ∈ U, (z - (of b)ᵀ *ᵥ z) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := fun z => by
     rw [show (of b)ᵀ *ᵥ z = ∑ i, z i • b i from funext fun j => by simp [mulVec, dotProduct, mul_comm]]
     refine ⟨sum_mem fun i _ => U.smul_mem _ (b1Impl i), fun x a => ?_⟩
     rw [congrArg (· - _) (pi_eq_sum_univ' z), ← Finset.sum_sub_distrib, sum_dotProduct]
@@ -225,14 +225,14 @@ theorem colLeSpan (h : ∀ x, ∀ z ∈ U, ad D.L ℚ x *ᵥ z ∈ U) : ∃ a : 
   · rw [mulVecLin_apply, smul_mulVec, mulVec_smul, smul_inv_smul₀ Complex.I_ne_zero]
     exact (funext fun j => ((Rat.castHom ℂ).map_mulVec _ u j).symm).trans (congrArg idealEqFinrank (f u m))
 theorem linearIndependentEqInl {T : Set (MatrixMvPolynomialCondition D.n ℂ)} (t : ∀ x, x ∈ U ↔ ∀ l ∈ T, l ⬝ᵥ idealEqFinrank x = 0) (s : S ⊆ U) (h : U ≤ span ℚ S) (i z) :
-    of (Sum.elim (fun l : T => l.1) fun x : S => idealEqFinrank (isKillingDistinct D.L ℚ *ᵥ x)) *ᵥ idealEqFinrank z = Sum.elim (fun _ => 0) (fun x : S => idealEqFinrank (isKillingDistinct D.L ℚ *ᵥ x) i) ↔
-      z ∈ U ∧ ∀ x ∈ U, (Pi.single i 1 - z) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := by
+    of (Sum.elim (fun l : T => l.1) fun x : S => idealEqFinrank (killingMatrix D.L ℚ *ᵥ x)) *ᵥ idealEqFinrank z = Sum.elim (fun _ => 0) (fun x : S => idealEqFinrank (killingMatrix D.L ℚ *ᵥ x) i) ↔
+      z ∈ U ∧ ∀ x ∈ U, (Pi.single i 1 - z) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := by
   rw [funext_iff, Sum.forall, t, Subtype.forall, Subtype.forall]
-  have e : ∀ x, idealEqFinrank (isKillingDistinct D.L ℚ *ᵥ x) ⬝ᵥ idealEqFinrank z = idealEqFinrank (isKillingDistinct D.L ℚ *ᵥ x) i ↔ (Pi.single i 1 - z) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := fun x => by
+  have e : ∀ x, idealEqFinrank (killingMatrix D.L ℚ *ᵥ x) ⬝ᵥ idealEqFinrank z = idealEqFinrank (killingMatrix D.L ℚ *ᵥ x) i ↔ (Pi.single i 1 - z) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := fun x => by
     rw [castHomMapDotProductEq, sub_dotProduct, single_one_dotProduct, sub_eq_zero, dotProduct_comm, eq_comm]; exact Rat.cast_inj
   exact and_congr_right fun _ => ⟨fun a x p => (traceIdentityTraceMulCommEq ..).trans (supportIdentity (fun x p => (traceIdentityTraceMulCommEq ..).trans ((e x).1 (a x p))) (h p)),
     fun a x p => (e x).2 (a x (s p))⟩
-theorem denIffCastRingHom (o : 0 < d) : D.MatrixSubmoduleCondition U d ↔ ∀ i, ∃ z, (z ∈ U ∧ ∀ x ∈ U, (Pi.single i 1 - z) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) ∧ ∀ j, ∃ a : ℤ, d * z j = a := by
+theorem denIffCastRingHom (o : 0 < d) : D.MatrixSubmoduleCondition U d ↔ ∀ i, ∃ z, (z ∈ U ∧ ∀ x ∈ U, (Pi.single i 1 - z) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) ∧ ∀ j, ∃ a : ℤ, d * z j = a := by
   have d0 : (d : ℚ) ≠ 0 := Nat.cast_ne_zero.2 o.ne'
   refine ⟨fun h i => ?_, fun h => ⟨o, fun a => ?_⟩⟩
   · obtain ⟨b, p, q⟩ := h.2 (Pi.single i 1)

@@ -32,15 +32,15 @@ theorem submoduleMatrixFoldr_4 {κ : Type} {Γ : Type} {V : MixedSampleSpace →
 theorem spanIdentity_114 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) {Z₁ : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)}
     (hGt_19 : IsUniformLocal fun ω => (Z ω, Z₁ ω)) {κ : Type} (s : Finset κ) (I : κ → Set ℝ)
     (hI : ∀ k, MeasurableSet (I k)) (hdis : Set.PairwiseDisjoint (s : Set κ) I) (t m : κ → FinSignTypeAttributeData r)
-    (ht : ∀ k, MeasurableConditionCondition n (t k)) (hm : ∀ k, MeasurableConditionCondition n (m k)) (indicatorInProof_20 : ∀ k, ArtinLSeriesCondition_9 (I k) (t k))
-    (hmI : ∀ k, ArtinLSeriesCondition_9 (I k) (m k)) (u : κ → SpecAlgebraicClosureCarrier) :
+    (ht : ∀ k, MeasurableConditionCondition n (t k)) (hm : ∀ k, MeasurableConditionCondition n (m k)) (indicatorInProof_20 : ∀ k, SupportedIn (I k) (t k))
+    (hmI : ∀ k, SupportedIn (I k) (m k)) (u : κ → SpecAlgebraicClosureCarrier) :
     boxSum s (fun k => coneRev S n (t k) Z (u k)) ⊞₂ boxSum s (fun k => coneRev S n (m k) Z₁ (u k)) =
       boxSum s fun k => coneRev S n (t k) Z (u k) ⊞₂ coneRev S n (m k) Z₁ (u k) := by
   classical
   obtain ⟨hZImpl, dependsOnInProof_15, hind⟩ := indepIff.1 hGt_19
-  have hoff : ∀ (l : List κ) (k : κ), k ∉ l → k ∈ s → (∀ j ∈ l, j ∈ s) → ∀ j ∈ l, ArtinLSeriesCondition_9 (I k)ᶜ (t j) := by
-    intro l k existsDenCast mulIdentity_8 hs j hj i a μ hμ
-    have hjk : j ≠ k := fun h => existsDenCast (h ▸ hj)
+  have hoff : ∀ (l : List κ) (k : κ), k ∉ l → k ∈ s → (∀ j ∈ l, j ∈ s) → ∀ j ∈ l, SupportedIn (I k)ᶜ (t j) := by
+    intro l k argumentInProof_398 mulIdentity_8 hs j hj i a μ hμ
+    have hjk : j ≠ k := fun h => argumentInProof_398 (h ▸ hj)
     have hd : Disjoint (I j) (I k) := hdis (Finset.mem_coe.2 (hs j hj)) (Finset.mem_coe.2 mulIdentity_8) hjk
     exact indicatorInProof_20 j i a μ fun hFinsuppIdentity => Set.disjoint_left.1 hd hFinsuppIdentity (by simpa using hμ)
   have hN : ∀ l : List κ, l.Nodup → (∀ k ∈ l, k ∈ s) →

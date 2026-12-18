@@ -82,9 +82,9 @@ theorem isIntegrallyClosedInProof_7 (R B : Type*) [CommRing R] [IsDomain R] [IsN
   have : Algebra.IsSmoothAt R p :=
     Algebra.FormallySmooth.of_equiv ((IsLocalization.algEquiv p.primeCompl B (Localization.AtPrime p)).restrictScalars R)
   obtain ⟨f, hfp, n, _, _, _⟩ := Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial (R := R) (p := p)
-  have rEqZero : f ≠ 0 := fun h => hfp (h ▸ p.zero_mem)
+  have argumentInProof_438 : f ≠ 0 := fun h => hfp (h ▸ p.zero_mem)
   have : IsDomain (Localization.Away f) :=
-    IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors rEqZero)
+    IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors argumentInProof_438)
   have := isIntegrallyClosedMvPolynomial_3 R n
   have : IsIntegrallyClosed (Localization.Away f) := isIntegrallyClosedInProof_2 (MvPolynomial (Fin n) R) _
   have hdis : Disjoint (Submonoid.powers f : Set S) p := (Ideal.disjoint_powers_iff_notMem_of_isPrime _).mpr hfp

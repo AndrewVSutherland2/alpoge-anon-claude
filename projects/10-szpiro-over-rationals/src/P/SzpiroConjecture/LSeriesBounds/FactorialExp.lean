@@ -190,7 +190,7 @@ theorem factorialExp : CorollariesCondition_250 := by
   refine ⟨max C₀ 0 + A + 16, fun M f a G hM hf ha hG s hs0 hUnionIdentity => ?_⟩
   have hM1 : (1 : ℝ) ≤ M := by exact_mod_cast hM
   have hMp : (0 : ℝ) < M := by linarith
-  have differentiableOnEqExp : 0 ≤ log M := Real.log_nonneg hM1
+  have argumentInProof_397 : 0 ≤ log M := Real.log_nonneg hM1
   obtain ⟨-, hMvPolynomialEqZero⟩ := (hMellinEqIoi M f a hM hf).2 G hG s
   rw [hMvPolynomialEqZero, div_eq_mul_inv, norm_mul, norm_mul]
   have hm : ‖mellin (fun t : ℝ => f (ofComplex (Complex.I * t))) s‖ ≤ K * (M : ℝ) ^ 16 * π :=
@@ -217,6 +217,6 @@ theorem factorialExp : CorollariesCondition_250 := by
     _ ≤ exp ((max C₀ 0 + A + 16) * (1 + |s.im| + log M)) := by
         apply exp_le_exp.mpr
         have := abs_nonneg s.im
-        nlinarith [mul_nonneg hA0Impl this, mul_nonneg hA0Impl differentiableOnEqExp, mul_nonneg hMaxEqLeMaxRight_6 differentiableOnEqExp]
+        nlinarith [mul_nonneg hA0Impl this, mul_nonneg hA0Impl argumentInProof_397, mul_nonneg hMaxEqLeMaxRight_6 argumentInProof_397]
 
 end Corollaries

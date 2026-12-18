@@ -14,7 +14,7 @@ theorem logBound_302 {K : Type} [Field K] [NumberField K] {ι : Type} (s : Finse
     {C : ℝ} (hC : 0 < C) (e : ℕ) (h : mulHeight₁ x ≤ C ^ totalWeight K * ∏ i ∈ s, mulHeight₁ (y i) ^ e) :
     ht x ≤ Real.log C + e * ∑ i ∈ s, ht (y i) := by
   have hw : (0 : ℝ) < finrank ℚ K := Nat.cast_pos.mpr finrank_pos
-  have differentiableOnEqExp : Real.log (mulHeight₁ x) ≤ totalWeight K * Real.log C + e * ∑ i ∈ s, Real.log (mulHeight₁ (y i)) := by
+  have argumentInProof_397 : Real.log (mulHeight₁ x) ≤ totalWeight K * Real.log C + e * ∑ i ∈ s, Real.log (mulHeight₁ (y i)) := by
     have hpos : ∀ i ∈ s, 0 < mulHeight₁ (y i) ^ e := fun i _ => pow_pos (mulHeight₁_pos _) e
     refine (Real.log_le_log (mulHeight₁_pos x) h).trans (le_of_eq ?_)
     rw [Real.log_mul (pow_pos hC _).ne' (Finset.prod_pos hpos).ne', Real.log_pow,
@@ -26,7 +26,7 @@ theorem logBound_302 {K : Type} [Field K] [NumberField K] {ι : Type} (s : Finse
     simp only [hFinrankIdentity, totalWeight_eq_finrank, ← Finset.sum_div]
     field_simp
   rw [key, hFinrankIdentity]
-  exact div_le_div_of_nonneg_right differentiableOnEqExp hw.le
+  exact div_le_div_of_nonneg_right argumentInProof_397 hw.le
 
 end NumberFieldLogHeightCondition_6
 

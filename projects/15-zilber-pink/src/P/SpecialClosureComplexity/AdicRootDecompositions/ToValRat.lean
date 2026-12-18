@@ -73,8 +73,8 @@ theorem matrixIdentity_1085 (x : MatrixMvPolynomialCondition n ℝ) : matrixInPr
   simp only [map_add, map_one, map_pow]; rfl
 theorem triImpl {J : Matrix (Fin m) (Fin n) ℂ} {J' : Matrix (Fin n) (Fin m) ℂ} {ε π : FlipCondition n ℂ} (p : MatrixCenDecData L L₁ J J' ε) (hJBound_3 : Jᴴ = Jᵀ)
     (hEqInProof_79 : J'ᴴ = J'ᵀ) {x : MatrixMvPolynomialCondition n ℂ} {x₁ : MatrixMvPolynomialCondition m ℂ} (e : J' *ᵥ x₁ = ε *ᵥ x) (i : π * ε * π = π * ε ∨ π * ε * π = ε * π)
-    (k : πᴴ * isKillingDistinct L ℂ = isKillingDistinct L ℂ * π) (t : matrixInProof_21 L x * π = π ∨ matrixInProof_21 L x * π = -π) (a : FlipCondition m ℂ) (h : a = J * π * J') :
-    a * a = a ∧ aᴴ * isKillingDistinct L₁ ℂ = isKillingDistinct L₁ ℂ * a ∧ (matrixInProof_21 L₁ x₁ * a = a ∨ matrixInProof_21 L₁ x₁ * a = -a) := by
+    (k : πᴴ * killingMatrix L ℂ = killingMatrix L ℂ * π) (t : matrixInProof_21 L x * π = π ∨ matrixInProof_21 L x * π = -π) (a : FlipCondition m ℂ) (h : a = J * π * J') :
+    a * a = a ∧ aᴴ * killingMatrix L₁ ℂ = killingMatrix L₁ ℂ * a ∧ (matrixInProof_21 L₁ x₁ * a = a ∨ matrixInProof_21 L₁ x₁ * a = -a) := by
   subst h
   have u : ad L₁ ℂ x₁ * J = J * ad L ℂ x := by rw [← p.mulIdentity_162, e, depIdentity_8 p.e, ← Matrix.mul_assoc, p.b]
   have w : matrixInProof_21 L₁ x₁ * (J * π * J') = J * (matrixInProof_21 L x * π) * J' := by
@@ -117,7 +117,7 @@ theorem valuationBound_14 (constantCoeffEqAlgebraMap : UltrafilterDerivationCond
   have jp := (integralBound_2 κ.b s.detBound.1.fa.2.2.1).map σ
   obtain ⟨k, e⟩ := (rtImpl.pr j).2.2.2.2.2 σ
   have hx := comapIdentityIffSubmodule rtImpl.pt.1.2.2
-  have kkImpl : ∀ k, (s.R'.π k)ᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * s.R'.π k := fun k => by
+  have kkImpl : ∀ k, (s.R'.π k)ᴴ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * s.R'.π k := fun k => by
     rw [← valuationSubringEqMul, ← (rtImpl.pr k).2.2.2.2.1]; rfl
   have T := fun π => triImpl (π := π) jp (matrixSubmoduleEq s.fl.1 κ.b.rat.1 σ) (matrixSubmoduleEq s.fl.1 κ.b.rat.2.1 σ) (comapIdentityIdentity_68 κ σ)
   have := constantCoeffEqAlgebraMap κ.D₁ g (κ.b.J.map σ * s.R'.π k * κ.b.J'.map σ) (κ.b.J.map σ * (1 - ∑ j, s.R'.π j) * κ.b.J'.map σ) _ κ.x'

@@ -22,7 +22,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 
@@ -59,7 +59,7 @@ theorem existsPrimesCard (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (
     ∀ (σ : L ≃ₐ[ℚ] L) (q₀ : Nat.Primes) (p₀ : valuationSubringInProof L), p₀.1.P = q₀ → (q₀ : ℕ) ∈ identityFrobeniusPrimes L →
       (q₀ : ℝ) ≤ sc.T →
     ∀ (κ : Type) [Fintype κ] [DecidableEq κ], (Fintype.card κ : ℝ) ≤ sc.T →
-    ∀ (Lp : ℕ) (finiteTypeEqSpec : κ → TowerConstantsImpl g Lp) (iA tA : κ → ℕ), g.K ≤ 2 * Lp →
+    ∀ (Lp : ℕ) (finiteTypeEqSpec : κ → AntitoneWindowProfile g Lp) (iA tA : κ → ℕ), g.K ≤ 2 * Lp →
       Real.exp (Lp * g.η) ≤ q₀ * (1 - 1 / sc.T) →
       (∀ α, Lp ≤ iA α ∧ iA α ≤ tA α ∧ tA α ≤ g.K) →
       (∀ α i, iA α ≤ i → i < tA α → (finiteTypeEqSpec α).finiteTypeEqSpec i = 1) → (∀ α i, tA α ≤ i → (finiteTypeEqSpec α).finiteTypeEqSpec i = 0) →
@@ -106,7 +106,7 @@ theorem existsPrimesCard (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (
   obtain ⟨B, hB⟩ : ∃ B : ℕ, B = k * c₁ := ⟨_, rfl⟩
   refine ⟨c' + c'' + A + B + 20 * c₁ + 2, ?_⟩
   intro w sc sc₁ g h1 hω hT he hτ hG hlo hY invLeInv hη σ q₀ p₀ hp₀ hBaseInProof_5 hq₀ κ _ _ hκ Lp finiteTypeEqSpec iA tA hK expInProof_155 hIABound
-    hft1Impl hValueEqZero_30 hLe_91 d hi top Qs hQs N₀ u v' v₁ adjoinMembership _ powIdentityMembership _ z hqA coeffInProof_55 hu hv₁ hN₀ hz hzT adjoinMembership_3 JB R DA basisDerivation_2 ε absoluteValueInProof_13 logHeightInProof_8
+    hft1Impl argumentInProof_427 hLe_91 d hi top Qs hQs N₀ u v' v₁ adjoinMembership _ powIdentityMembership _ z hqA coeffInProof_55 hu hv₁ hN₀ hz hzT adjoinMembership_3 JB R DA basisDerivation_2 ε absoluteValueInProof_13 logHeightInProof_8
     hR1 hPowBound_112 hDA hbal hε0 hSubMemPow Ps hPs s valuationSubringInProof_6 hs hValuationSubringBound_2 hValuationSubringNonneg_2 a₂ ha₂ hStepStrictBound htop
   have hCNotMemAdjoin : 1000 * (mvPolynomialBound + 2) * (k + 2) * (c₁ + 2) ≤ c' + c'' + A + B + 20 * c₁ + 2 := by rw [← hA]; omega
   have hCBound_2 : k * c₁ + 1 ≤ c' + c'' + A + B + 20 * c₁ + 2 := by rw [← hB]; omega
@@ -126,7 +126,7 @@ theorem existsPrimesCard (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (
     { sc := sc, sc₁ := sc₁, g := g, n₁ := h1, ω₁ := hω, T₁ := hT, e₁ := he, τ₁ := hτ, G₁ := hG, lo₁ := hlo,
       Y₁ := hY, logBound := invLeInv, hPowBound_8 := hη, σ := σ, q₀ := q₀, p₀ := p₀, hEqInProof_12 := hp₀, hPrimeDiscrEqOne := hBaseInProof_5,
       hSubalgebraBound := hq₀, card_le := hκ, Lp := Lp, finiteTypeEqSpec := finiteTypeEqSpec, iA := iA, tA := tA, monotoneLe_2 := hK, hExpLeMul := expInProof_155,
-      tiles := hIABound, hOneIdentity_8 := hft1Impl, hValueEqZero_6 := hValueEqZero_30, hLe_23 := hLe_91, Qs := Qs, hValuationConditionDistinct := hQs, u := u, v' := v',
+      tiles := hIABound, hOneIdentity_8 := hft1Impl, hValueEqZero_6 := argumentInProof_427, hLe_23 := hLe_91, Qs := Qs, hValuationConditionDistinct := hQs, u := u, v' := v',
       v₁ := v₁, z := z, hAdjoinMembershipEqProd := hqA, hAdjoinMembershipIdentity := coeffInProof_55, hCardBound_2 := hu, hPowBound_28 := hv₁, hPowLeProd := hN₀, hCardLeZ_2 := hz,
       mulLeDim := hzT, adjoinMembership_3 := adjoinMembership_3, JB := JB, R := R, DA := DA, basisDerivation_2 := basisDerivation_2, ε := ε, adjoinMembership_5 := absoluteValueInProof_13, basisDerivation_3 := logHeightInProof_8,
       hOneLeR_2 := hR1, hPowBound_26 := hPowBound_112, hLe_38 := hDA, hBasisDerivationBound := hbal, hValueNonneg_6 := hε0, cardDepLe := hSubMemPow, Ps := Ps,
@@ -215,7 +215,7 @@ theorem existsPrimesCard (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (
     ⟨hS1, hS2, frameInProof_2⟩ hIsRatEqBy_2 hFa hcap hip sqrtLog_7 hOneBound_56 hValueNonneg_72 hValueNonneg_78 hValueNonneg_86 hδ hδ1 hδ hδ1 hρ hAlgebraMapIdentity_83 hValueNonneg_69
   have hG' : Real.log (D.g.β * D.sc'.G) ≤ D.sc'.T := InnerScTheory.logBound_352 hc₁ hin'.2.2.2.2.2.2.2.2.2.2.2.2.1
   exact D.scLog (mapDomainEqDegree := w.suppLog_2 (D.ν X)) hScInProof_37 (by omega) hCNotMemAdjoin rfl rfl (Nat.le_ceil _) hValueNonneg_78 hB₁ hValueNonneg_86 hB₂
-    hValueNonneg_69 le_rfl (ZeroFreeHalfPlane.Field.QuantitativeImpl.valueNonneg_25 _) (D.suppLogLeMin hX) hG' (fun p hp α => D.expLeLeRfl hp α)
+    hValueNonneg_69 le_rfl (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.valueNonneg_25 _) (D.suppLogLeMin hX) hG' (fun p hp α => D.expLeLeRfl hp α)
     D.sumEqLog_2 D.disjointInProof_5 hc₁ hOneBound_56 hPowIdentity_141 hValueNonneg_72 hPowEqBy_218 hMonoIdentity_16
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

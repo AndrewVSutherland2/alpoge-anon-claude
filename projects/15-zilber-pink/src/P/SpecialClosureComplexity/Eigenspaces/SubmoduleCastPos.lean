@@ -33,11 +33,11 @@ theorem rangeLePow (ln : n < l) (h : ‖t‖ ≤ l) {M : ℕ → FlipCondition n
   rw [norm_smul, norm_div, valuationEqOne_17 fun d => ((Fact.out : l.Prime).dvd_factorial.1 d).not_gt (m.trans_lt ln), div_one, norm_pow]
   exact mul_le_mul ((pow_le_pow_left₀ (norm_nonneg _) h k).trans (pow_le_pow_right₀ (Nat.one_le_cast.2 (Fact.out : l.Prime).pos) m)) (b k)
     (norm_nonneg _) (by positivity)
-theorem topEquivFin (d : ‖(isKillingDistinct L ℚ_[l]).det‖ = 1) (h : ∀ y, ‖y‖ ≤ 1 → ‖(ad L ℚ_[l] y * ad L ℚ_[l] x).trace‖ < 1) : ‖x‖ < 1 := by
-  have a : ‖(isKillingDistinct L ℚ_[l]).adjugate‖ ≤ 1 := by
+theorem topEquivFin (d : ‖(killingMatrix L ℚ_[l]).det‖ = 1) (h : ∀ y, ‖y‖ ≤ 1 → ‖(ad L ℚ_[l] y * ad L ℚ_[l] x).trace‖ < 1) : ‖x‖ < 1 := by
+  have a : ‖(killingMatrix L ℚ_[l]).adjugate‖ ≤ 1 := by
     rw [← mapMatrixIdentity_6 (Int.castRingHom ℚ_[l]), ← RingHom.map_adjugate]
     exact (normLeHouse zero_le_one).2 fun i j => Padic.norm_int_le_one _
-  have := normBoundInProof_3 a (isKillingDistinct L ℚ_[l] *ᵥ x)
+  have := normBoundInProof_3 a (killingMatrix L ℚ_[l] *ᵥ x)
   rw [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec, norm_smul, d, one_mul] at this
   refine this.trans_lt ((pi_norm_lt_iff one_pos).2 fun i => ?_)
   rw [← single_one_dotProduct i (_ *ᵥ _), traceIdentity]
@@ -50,7 +50,7 @@ theorem submoduleCastPos (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (i
   have hLbInProof : n < l := by omega
   obtain ⟨P, p1, p2, p3Impl, primrecGtPair, primrecGt, mulVecAddMulVecSmul, baseInProof⟩ := proj pxImpl hJImpl t neBotIffMemIff (fun x m => (fx x m).1) (r := ((l : ℝ) ^ (2 * n))⁻¹) (by positivity)
     (inv_le_one_of_one_le₀ (one_le_pow₀ (Nat.one_le_cast.2 (Fact.out : l.Prime).pos)))
-  have mvPolynomialInProof : ∀ x : MatrixMvPolynomialCondition n ℚ_[l], (∀ y, y ⬝ᵥ isKillingDistinct L ℚ_[l] *ᵥ x = 0) → x = 0 := fun x e =>
+  have mvPolynomialInProof : ∀ x : MatrixMvPolynomialCondition n ℚ_[l], (∀ y, y ⬝ᵥ killingMatrix L ℚ_[l] *ᵥ x = 0) → x = 0 := fun x e =>
     eq_zero_of_mulVec_eq_zero (detNeZero hJImpl) (funext fun i => (single_one_dotProduct i _).symm.trans (e _))
   have c := primrecGt π (ext_of_mulVec_single fun i => sub_eq_zero.1 (mvPolynomialInProof _ fun y => by
     have e := fun x => xIdentity_50 pj (normalizerIffMul.1 sumLeMul _ (aevalIdentityMembership_5 pj x))

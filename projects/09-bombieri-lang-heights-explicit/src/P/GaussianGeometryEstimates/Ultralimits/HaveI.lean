@@ -33,15 +33,15 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {u : �
 
 abbrev IntegralIdentityPrimesCarrier : Type := {n ∈ P.v.B | P.v.integralIdentity n = 0}
 
-theorem integralIdentityMembership (g : ProjectiveVarietiesImpl) (n : IntegralIdentityPrimesCarrier P) : P.mv g n.1 ∈ {n ∈ P.v.B | P.v.integralIdentity n = 0} :=
+theorem integralIdentityMembership (g : RenamingSeq) (n : IntegralIdentityPrimesCarrier P) : P.mv g n.1 ∈ {n ∈ P.v.B | P.v.integralIdentity n = 0} :=
   ⟨P.subsemiringDepMemOfEqOfMemMem g _ n.2.1, (P.hIntegralIdentityIdentity g _).trans n.2.2⟩
 
-instance : MulAction ProjectiveVarietiesImpl (IntegralIdentityPrimesCarrier P) where
+instance : MulAction RenamingSeq (IntegralIdentityPrimesCarrier P) where
   smul g n := ⟨P.mv g n.1, integralIdentityMembership P g n⟩
   one_smul n := Subtype.ext (by change P.mv 1 n.1 = n.1; rw [map_one]; rfl)
   mul_smul g h n := Subtype.ext (by change P.mv (g * h) n.1 = P.mv g (P.mv h n.1); rw [map_mul]; rfl)
 
-instance : IsIsometricSMul ProjectiveVarietiesImpl (IntegralIdentityPrimesCarrier P) := ⟨fun g n n' => (P.mv g).isometry n.1 n'.1⟩
+instance : IsIsometricSMul RenamingSeq (IntegralIdentityPrimesCarrier P) := ⟨fun g n n' => (P.mv g).isometry n.1 n'.1⟩
 
 def haveIInProof_3 (ι : S.X → L2Filtration P.𝔏) : S.MetricSpaceBotGtMulActionRepData :=
   haveI := P.v.integralIdentityIdentity_5.iccHaveI
@@ -58,7 +58,7 @@ theorem haveIInProof_5 : (haveIInProof_3 P ι).ModelCondition := by
   have base : ((haveIInProof_3 P ι).ν 0).1 = L2Point.o := by
     change P.v.isUnitIffEval (ι 0) = L2Point.o
     rw [h.aevalIff, P.v.integralIdentityEq]
-  have hProjectiveVarietiesInl : ∀ (g : ProjectiveVarietiesImpl) (x : S.X) c y, S.InlCondition y x.1 → S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y →
+  have hProjectiveVarietiesInl : ∀ (g : RenamingSeq) (x : S.X) c y, S.InlCondition y x.1 → S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y →
       ι (g • x) = P.cls fun i => S.A.toGaussianGeometry.actFiltration (g i) (y i) := fun g x c y hy sl =>
     val (g • x) c _ (hy.valuationStrictBound g).1 (T2SpaceCeilNatCastTheory.lamGt_11 sl g)
   refine ⟨fun g x => Subtype.ext ?_, fun x y => ?_, fun x => ?_, fun x p q t ht => ?_, fun x => ?_,
@@ -66,7 +66,7 @@ theorem haveIInProof_5 : (haveIInProof_3 P ι).ModelCondition := by
   · refine continuousExtOnEq (f := fun x => P.v.isUnitIffEval (ι (g • x))) (g := fun x => P.mv g (P.v.isUnitIffEval (ι x)))
       (P.v.continuousInProof_52.comp (cont.comp (isometryGt g).continuous))
       ((P.mv g).continuous.comp (P.v.continuousInProof_52.comp cont)) (fun x c y hy sl => ?_) x
-    rw [hProjectiveVarietiesInl g x c y hy sl, val x c y hy sl, P.artinLSeriesEq c y g sl]
+    rw [hProjectiveVarietiesInl g x c y hy sl, val x c y hy sl, P.realizeCentered_equivariant c y g sl]
   · exact (P.v.integralIdentityIdentity (ι x) (ι y)).1.trans_eq (by rw [isMaximalIffAlgebraMap, isMaximalIffAlgebraMap, h.distIdentity_32])
   · change dist (P.v.isUnitIffEval (ι x)) ((haveIInProof_3 P ι).ν 0).1 = _
     rw [base, P.v.distIdentity_5, isMaximalIffAlgebraMap, h.idealEqLog]

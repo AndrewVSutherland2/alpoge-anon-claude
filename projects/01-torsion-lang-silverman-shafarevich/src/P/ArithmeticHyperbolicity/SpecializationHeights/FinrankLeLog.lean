@@ -235,7 +235,7 @@ theorem finrankLeLog_6 {E : Type} [Field E] [NumberField E] {n m : ℕ} {g : Pol
     refine le_trans (by simpa using h) ?_
     exact pow_le_pow_left₀ (norm_nonneg _) hdetImpl 2
   have hpos : 0 < |(discr E : ℝ)| := abs_pos.2 (Int.cast_ne_zero.2 (discr_ne_zero E))
-  have differentiableOnEqExp := Real.log_le_log hpos hD
+  have argumentInProof_397 := Real.log_le_log hpos hD
   set L := Real.log (1 + n * B) with hL
   have hL0Impl : 0 ≤ L := Real.log_nonneg h1
   have hLogCard : Real.log (((d.factorial : ℝ) * c ^ d) ^ 2) =
@@ -257,7 +257,7 @@ theorem finrankLeLog_6 {E : Type} [Field E] [NumberField E] {n m : ℕ} {g : Pol
     mul_le_mul hDLeN (Real.log_le_log (by linarith) hDLeN) (Real.log_nonneg hIsAbsoluteValue) (by linarith)
   have hdm : (d : ℝ) * (n * m * L) ≤ (n : ℝ) ^ m * (n * m * L) :=
     mul_le_mul_of_nonneg_right hDLeN (by positivity)
-  rw [hLogCard] at differentiableOnEqExp
+  rw [hLogCard] at argumentInProof_397
   linarith
 
 end Arithmetic.BombieriLang.NatDegreeMapTotalWeightTheory

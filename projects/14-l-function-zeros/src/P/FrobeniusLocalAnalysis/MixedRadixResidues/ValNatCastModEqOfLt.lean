@@ -41,7 +41,7 @@ theorem rLePow_4 (E : LocalResolutionData L) (r : ℕ) (hr : (r : ℝ) ≤ E.Z ^
     have := Real.log_le_log (by norm_num) ncardInProof_6
     linarith
   have hupImpl : ((E.P : ℝ)) ^ E.υ ≤ (E.P : ℝ) * E.sc.lo ^ 2 := E.hPowBound_21
-  have differentiableOnEqExp : (E.υ : ℝ) * Real.log (E.P : ℝ) ≤ Real.log (E.P : ℝ) + 2 * Real.log E.sc.lo := by
+  have argumentInProof_397 : (E.υ : ℝ) * Real.log (E.P : ℝ) ≤ Real.log (E.P : ℝ) + 2 * Real.log E.sc.lo := by
     have := Real.log_le_log (pow_pos hPosOfMulPosRightIdentity _) hupImpl
     rw [Real.log_pow, Real.log_mul hPosOfMulPosRightIdentity.ne' (pow_pos (by linarith) 2).ne', Real.log_pow] at this
     push_cast at this
@@ -218,7 +218,7 @@ theorem expIdentityLeCard_15 {D ι : Type} [Fintype D] [DecidableEq D] [Fintype 
       left_inv := fun p => rfl
       right_inv := fun b => rfl }
   have extInProof : IsUniformLocal (fun o => e (pairVariables (fun o i => X i o) V o)) := ExportDependsOnTheory.submoduleIndep pairInProof_27 e
-  have hU2Impl := extInProof.comp (toFunInvFunGt_6 (D := D)
+  have argumentInProof_197 := extInProof.comp (toFunInvFunGt_6 (D := D)
     (fun i (p : ZMod (q i) × (ZMod m × ZMod M)) => (zMod_244 m (q i) p.1 p.2.1, p.2.2))
     (fun i => zModGt_106 m (q i) M))
   let polynomialEqMvPolynomial : (ι → D → ZMod m × ZMod M) ≃ (ι × D → ZMod m) × (ι × D → ZMod M) :=
@@ -226,7 +226,7 @@ theorem expIdentityLeCard_15 {D ι : Type} [Fintype D] [DecidableEq D] [Fintype 
       invFun := fun z i j => (z.1 (i, j), z.2 (i, j))
       left_inv := fun y => rfl
       right_inv := fun z => rfl }
-  have hNormLeExp := ExportDependsOnTheory.submoduleIndep hU2Impl polynomialEqMvPolynomial
+  have hNormLeExp := ExportDependsOnTheory.submoduleIndep argumentInProof_197 polynomialEqMvPolynomial
   obtain ⟨hR, hclosedInProof_4⟩ := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.zModIdentity_15 (D := ι × D) (k := m) (M := M)
     (fun o k => zMod_244 m (q k.1) (X k.1 o k.2) (V o k.1 k.2).1) (fun o k => (V o k.1 k.2).2) hNormLeExp
   refine ⟨fun i o j => (((zMod_244 m (q i) (X i o j) (V o i j).1).val + m * (V o i j).2.val : ℕ) :

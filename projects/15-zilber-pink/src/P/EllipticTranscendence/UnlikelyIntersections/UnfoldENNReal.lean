@@ -176,13 +176,13 @@ theorem mvPolynomialIdentity_376 : ∀ (E E' ι κ : Type) [Field E] [Field E'] 
   haveI : I.IsPrime := RingHom.ker_isPrime axImpl
   let fx : (MvPolynomial ι ℚ ⧸ I) →ₐ[ℚ] E := Ideal.kerLiftAlg axImpl
   have hfx : Function.Injective fx := Ideal.kerLiftAlg_injective axImpl
-  let xEqZero : (MvPolynomial ι ℚ ⧸ I) →ₐ[ℚ] E' := Ideal.Quotient.liftₐ I (MvPolynomial.aeval y)
+  let argumentInProof_444 : (MvPolynomial ι ℚ ⧸ I) →ₐ[ℚ] E' := Ideal.Quotient.liftₐ I (MvPolynomial.aeval y)
     (fun a ha => (hQ a).1 (RingHom.mem_ker.mp ha))
-  have hIdealEqMvPolynomial_3 : ∀ q : MvPolynomial ι ℚ, xEqZero (Ideal.Quotient.mk I q) = MvPolynomial.aeval y q :=
+  have hIdealEqMvPolynomial_3 : ∀ q : MvPolynomial ι ℚ, argumentInProof_444 (Ideal.Quotient.mk I q) = MvPolynomial.aeval y q :=
     fun q => rfl
   have hIdealEqMvPolynomial_2 : ∀ q : MvPolynomial ι ℚ, fx (Ideal.Quotient.mk I q) = MvPolynomial.aeval x q :=
     fun q => rfl
-  have hfy : Function.Injective xEqZero := by
+  have hfy : Function.Injective argumentInProof_444 := by
     rw [injective_iff_map_eq_zero]
     intro r hr
     obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective r

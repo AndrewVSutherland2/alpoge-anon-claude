@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.FiniteDimensionalFinrankCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 
 namespace NumberFieldIsIntegralCondition
 
@@ -58,4 +58,4 @@ theorem hspanLinearMap : NumberFieldIsIntegralCondition := by
   rw [Algebra.smul_def, smul_eq_mul, mul_comm]
   rfl
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

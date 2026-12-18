@@ -82,8 +82,8 @@ theorem powLeLog_15 (CP ϑ ofRealIdentity_2 A' h₀ B : ℝ) (cG cS countableAlg
   have hx3 : x ^ 3 ≤ T ^ (1 / 2000 : ℝ) :=
     RpowInvRpowIsLittleOPowLogIdAtTopTheory.powBoundInProof_577 (k := 3) hx1 hT (r := 1 / 2000) (by norm_num) (by push_cast; linarith)
   have cardBound_23 : 2 * n * Real.log x ^ 3 ≤ T ^ (1 / 2000 : ℝ) := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log x ^ 3 := pow_nonneg (by linarith) 3
-    have a1 : 2 * (n : ℝ) * Real.log x ^ 3 ≤ 2 * x * x := mul_le_mul (by linarith) hL3 hAlgebraMapNeZero (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log x ^ 3 := pow_nonneg (by linarith) 3
+    have a1 : 2 * (n : ℝ) * Real.log x ^ 3 ≤ 2 * x * x := mul_le_mul (by linarith) hL3 argumentInProof_405 (by linarith)
     have a2 := mul_le_mul_of_nonneg_left (show (2 : ℝ) ≤ x by linarith) (sq_nonneg x)
     linarith
   have hz : x ≤ T ^ (1 / 2000 : ℝ) := by

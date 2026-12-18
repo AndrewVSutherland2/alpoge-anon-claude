@@ -104,12 +104,12 @@ theorem measurableNNRealLog {e : ℝ → ℝ≥0} {q q₀ : ℕ} [NeZero q] [NeZ
   have hAevalGtElim : Nat.sqrt q ≠ 0 := by
     intro h0
     exact NeZero.ne q₀ (by simp [hq₀, h0])
-  have differentiableOnEqExp : Real.log q₀ = Real.log (Nat.sqrt q) + Real.log b := by
+  have argumentInProof_397 : Real.log q₀ = Real.log (Nat.sqrt q) + Real.log b := by
     rw [hq₀]; push_cast
     exact Real.log_mul (by exact_mod_cast hAevalGtElim) (by exact_mod_cast hb0Impl)
   have key := addBound_110 (B := B) (d := errInProof_2 l e) (d' := errInProof_2 l (measurableNNReal K e))
     (logSqrt_2 := Real.log (Nat.sqrt q)) (hFinrankEqBBound := Real.log b) (logSqrt_3 := Real.log q) (ex := X)
-    (by rw [← differentiableOnEqExp]; exact hBle) (logBound_113 q) (valueNonneg_46 hs.lPos.le _)
+    (by rw [← argumentInProof_397]; exact hBle) (logBound_113 q) (valueNonneg_46 hs.lPos.le _)
   linarith
 
 theorem logInProof_35 {e : ℝ → ℝ≥0} {q q' : ℕ} [NeZero q] [NeZero q'] {X E : ℝ} (he : MeasurableIccCondition l e)

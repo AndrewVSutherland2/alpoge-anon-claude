@@ -120,10 +120,10 @@ theorem matrixInProof_339 (c : d.Coprime p) (l : L' * d ^ 2 ∣ L) (h : DenEqvCo
 omit expLeNorm
 variable (ha : a ∈ e.𝒜 L)
 include ha
-theorem existsSubring_18 (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (e3Impl : IsHausdorffCondition) (zilberPinkConjectureEqToL : U.TrdegOverCondition) {x : a.R →+* U.S} {w} (s : w ∈ U.mvPowerSeries_2) (o : a.subringInProof_3 ((e.ι.comp w).comp x) y E)
+theorem existsSubring_18 (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (e3Impl : IsHausdorffCondition) (argumentInProof_167 : U.TrdegOverCondition) {x : a.R →+* U.S} {w} (s : w ∈ U.mvPowerSeries_2) (o : a.subringInProof_3 ((e.ι.comp w).comp x) y E)
     (z : U.S →+* e.w.V) (t : z.comp U.j = e.ι) : ∃ y E, a.subringInProof_3 (z.comp x) y E := by
   obtain ⟨n, ε, _, h⟩ := coeffEqSupport (valuationSubringInProof_3 κ.elimBound _) e1 e2 e3Impl U
-  obtain ⟨i, (u : ε i = 1)⟩ := comapEqValuation h.1 (nontrivialOfNeNeTop U.pad.2.toIsHausdorff zilberPinkConjectureEqToL) (.id _)
+  obtain ⟨i, (u : ε i = 1)⟩ := comapEqValuation h.1 (nontrivialOfNeNeTop U.pad.2.toIsHausdorff argumentInProof_167) (.id _)
   exact subringInProof_91 ha h x (i := i) (u ▸ map_one _) (u ▸ map_one _) (t.trans (freeAlgebraLePow s).symm) o
 theorem matrixMapMulEq_5 (P : IsRegularIsAdicCompleteCondition p A) {ψ φ x G} (l : Lift p ψ) (l' : matrixInProof_3.Lift a φ) (h : MatrixLiftCondition e a ψ x G) {B : Type} [CommRing B] (o : (p : B) = 0)
     (z : A →+* B) : G.map z = (e.Φ a φ).map (z.comp x) := by
@@ -152,8 +152,8 @@ theorem ext (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (x : 
   have w := valuationSubringInProof_3 κ.elimBound e.toLoc
   obtain ⟨B, _, i, y, P, f, k, r⟩ := toAffinePoint p _ _ U.S η w.1 ⟨a.aevalMemSubmodule_2, a.tendstoGtCompletion⟩ (etaleLamEval κ ha hb o) x U.pad.1
   obtain ⟨v, ⟨rfl, rfl⟩, -⟩ := r _ z ζ w.2.1.2 t
-  obtain ⟨T, π, v, hm, zilberPinkConjectureEqToL, rfl⟩ := aevalIdentity_5 (U := U.up _ P f) w e1 w.2.1.2 w.2.2.1.isPrime v
-  exact ⟨T, π.comp i, π.comp y, v, hm, zilberPinkConjectureEqToL, congrArg π.comp k, rfl, rfl⟩
+  obtain ⟨T, π, v, hm, argumentInProof_167, rfl⟩ := aevalIdentity_5 (U := U.up _ P f) w e1 w.2.1.2 w.2.2.1.isPrime v
+  exact ⟨T, π.comp i, π.comp y, v, hm, argumentInProof_167, congrArg π.comp k, rfl, rfl⟩
 theorem submoduleElim_7 (x : a.R →+* U.S) : dualNumber a b x (x.comp η) (g.1.map x) :=
   (submoduleInProof_18.existsMatrixLift e ha).elim fun _ l => valuationBoundFlatMap (submoduleInProof_18.phiReplace e ha l) o U.pad x
 omit o
@@ -162,12 +162,12 @@ omit κ ha hb in
 theorem ofRealIdentity_4 (z : U.S →+* A) (s : FlipCondition _ a'.R) (u : FlipCondition e.s.N a.R) : (s.map x' * (G * u.map x)).map z =
     s.map (z.comp x') * (G.map z * u.map (z.comp x)) := Matrix.map_mul.trans (congrArg _ Matrix.map_mul)
 include ha' hb' e3Impl expLeNorm
-theorem existsEval_2 [NeZero L] (l : 3 ∣ L') (o : Over a b η g 1) (o' : Over a' b' η' g' 1) (zilberPinkConjectureEqToL : U.TrdegOverCondition) (fa : AddSubgroupDiffDifferentiableData b N b' k U (x.comp η) (x'.comp η') G)
+theorem existsEval_2 [NeZero L] (l : 3 ∣ L') (o : Over a b η g 1) (o' : Over a' b' η' g' 1) (argumentInProof_167 : U.TrdegOverCondition) (fa : AddSubgroupDiffDifferentiableData b N b' k U (x.comp η) (x'.comp η') G)
     (on : ∀ z : U.S →+* e.w.V, z.comp U.j = e.ι → (∃ y E, a.subringInProof_3 (z.comp x) y E) ∧ ∃ y E, a'.subringInProof_3 (z.comp x') y E) :
     ∃ τ, ∃ h : EtaleIdealCondition p (eval₂Hom U.j τ), ∃ k', AddSubgroupDiffDifferentiableData a N a' k' (existsEncArr U h) x x' (g'⁻¹.1.map x' * (G * g.1.map x)) := by
   obtain ⟨k, hk⟩ := idealInclusion (p := p) (L := L) D (2 * N)
   obtain ⟨ψ, lb⟩ := submoduleInProof_18.existsMatrixLift e hb
-  obtain ⟨i, totalDegreeIffEval⟩ := existsNotForallIdeal zilberPinkConjectureEqToL (𝒪 := fun i => {z | ∃ α y, SingleLieSubalgebraCases e N α y ∧ ConstVarSaturationData e N a a' (k i) α y ((e.ι.comp z).comp x)
+  obtain ⟨i, totalDegreeIffEval⟩ := existsNotForallIdeal argumentInProof_167 (𝒪 := fun i => {z | ∃ α y, SingleLieSubalgebraCases e N α y ∧ ConstVarSaturationData e N a a' (k i) α y ((e.ι.comp z).comp x)
       ((e.ι.comp z).comp x') ((g'⁻¹.1.map x' * (G * g.1.map x)).map (e.ι.comp z))}) (fa.totalDegreeIffEval.mono fun z s ⟨α, y, rangeLeStar, t⟩ => by
     obtain ⟨⟨_, _, u⟩, _, _, u'⟩ := on _ (freeAlgebraLePow s)
     obtain ⟨α, rfl, t, hTopUniqueIdentity⟩ := existsY t (X.subringSubtype_2 κ.submoduleSubgroup expLeNorm o u) (X.subringSubtype_2 κ.submoduleSubgroup expLeNorm o' u')
@@ -189,7 +189,7 @@ theorem existsEvalMatrix (c : d.Coprime p) (l : L' * d ^ 2 ∣ L) (h : DenEqvCon
 omit κ ha hb ha' hb' e3Impl expLeNorm
 
 theorem mulIdentityCard (elimBound : SubringCountableCondition) (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (e3Impl : IsHausdorffCondition) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) (matrixEtaleLam : SubgroupEquivMatrixCondition) : SubringComapIdentityCondition :=
-  (((subfieldInProof_5 elimBound).depGt (Q := fun {D _ _ _} _ => PureShimura.E.SubfieldExplicitInequalities D) (langSilvermanConjectureCanonical fun D _ _ _ e s _ => (derivationEqTop D _ s e.factorialBound).1)).depGt matrixEtaleLam).mono
+  (((subfieldInProof_5 elimBound).depGt (Q := fun {D _ _ _} _ => PureShimura.E.SubfieldExplicitInequalities D) (largePrimes_of_forall_gt_three fun D _ _ _ e s _ => (derivationEqTop D _ s e.factorialBound).1)).depGt matrixEtaleLam).mono
     fun {D _ p _} e ⟨⟨κ, notBallCountable⟩, matrixEtaleLam⟩ N α y β β' α' ⟨_, M₀, c₀, b, hb, b', hb', U, x, x', Γ, fa, z, s, t⟩ ⟨d, cd, h⟩ ⟨d', hContDiffOnEqBy, h'⟩ r r'
       M countableMvPolynomial a ha a' ha' ξ finiteIndexInProof E E' u u' => by
   obtain ⟨d, cd, h, h'⟩ : ∃ d, Nat.Coprime d p ∧ DenEqvCondition D D d β ∧ DenEqvCondition D D d β' :=
@@ -201,11 +201,11 @@ theorem mulIdentityCard (elimBound : SubringCountableCondition) (toAffinePoint :
   obtain ⟨r, -, _, _, v, v', -⟩ := id t
   obtain ⟨c, m, η, g, θ, f, ζ, _, o, q, s₁, rfl, v⟩ := evalEqFderiv κ (ξ := z.comp x) hb ha countableMvPolynomial cd h algebraMapInProof l l' v u
   obtain ⟨c', m', η', g', θ', f', ζ', _, o', q', s₂, rfl, v'⟩ := evalEqFderiv κ (ξ := z.comp x') hb' ha' countableMvPolynomial cd h' algebraMapInProof l l' v' u'
-  obtain ⟨T, π, x₁, x₂, w, hm, zilberPinkConjectureEqToL, k₁, k₂, rfl, rfl, rfl⟩ : ∃ (T : supportSup e) (π : _) (x₁ : c.R →+* T.S) (x₂ : c'.R →+* T.S) (w : T.S →+* e.W),
+  obtain ⟨T, π, x₁, x₂, w, hm, argumentInProof_167, k₁, k₂, rfl, rfl, rfl⟩ : ∃ (T : supportSup e) (π : _) (x₁ : c.R →+* T.S) (x₂ : c'.R →+* T.S) (w : T.S →+* e.W),
       MvPolynomialIsHomogeneousCondition U T π ∧ T.TrdegOverCondition ∧ π.comp x = x₁.comp η ∧ π.comp x' = x₂.comp η' ∧ w.comp π = z ∧ w.comp x₁ = ζ ∧ w.comp x₂ = ζ' := by
     obtain ⟨T₁, π₁, x₁, w₁, h1, -, k1Impl, rfl, rfl⟩ := ext κ m hb o toAffinePoint e1 x z ζ s₁
-    obtain ⟨T, π, x₂, w, h2, zilberPinkConjectureEqToL, k2Impl, rfl, rfl⟩ := ext κ m' hb' o' toAffinePoint e1 (π₁.comp x') w₁ ζ' s₂
-    exact ⟨T, _, π.comp x₁, x₂, w, h1.comp h2, zilberPinkConjectureEqToL, congrArg π.comp k1Impl.symm, k2Impl.symm, rfl, rfl, rfl⟩
+    obtain ⟨T, π, x₂, w, h2, argumentInProof_167, k2Impl, rfl, rfl⟩ := ext κ m' hb' o' toAffinePoint e1 (π₁.comp x') w₁ ζ' s₂
+    exact ⟨T, _, π.comp x₁, x₂, w, h1.comp h2, argumentInProof_167, congrArg π.comp k1Impl.symm, k2Impl.symm, rfl, rfl, rfl⟩
   have s : w ∈ T.mvPowerSeries_2 := (hm.jjImpl w).symm.trans s
   have fa := (matrixEtaleLam M₀ c₀ b hb b' hb' N _ U x x' Γ fa).2.2.2.2.2.1 T π hm
   change ConstVarSaturationData e N b b' _ α y ((e.ι.comp w).comp (π.comp x)) ((e.ι.comp w).comp (π.comp x')) ((Γ.map π).map (e.ι.comp w)) at t
@@ -213,8 +213,8 @@ theorem mulIdentityCard (elimBound : SubringCountableCondition) (toAffinePoint :
   have expLeNorm := dvd_mul_right 3 L
   have l' : 3 * M * d ^ 2 ∣ 3 * L := by rw [mul_assoc]; exact mul_dvd_mul_left 3 l'
   have := NeZero.of_pos (Nat.mul_pos three_pos (X.powIdentity_29 algebraMapInProof))
-  obtain ⟨_, etaleLam, k, fa⟩ := existsEval_2 κ expLeNorm m hb m' hb' e3Impl (dvd_mul_right _ _) o o' zilberPinkConjectureEqToL fa fun z j =>
-    ⟨existsSubring_18 κ m e1 e2 e3Impl zilberPinkConjectureEqToL s v z j, existsSubring_18 κ m' e1 e2 e3Impl zilberPinkConjectureEqToL s v' z j⟩
+  obtain ⟨_, etaleLam, k, fa⟩ := existsEval_2 κ expLeNorm m hb m' hb' e3Impl (dvd_mul_right _ _) o o' argumentInProof_167 fa fun z j =>
+    ⟨existsSubring_18 κ m e1 e2 e3Impl argumentInProof_167 s v z j, existsSubring_18 κ m' e1 e2 e3Impl argumentInProof_167 s v' z j⟩
   have t := adjoinIffSingleIdentity κ expLeNorm o o' (dvd_mul_right _ _) v v' t expSym_3 (ofRealIdentity_4 (x := x₁) (x' := x₂) (e.ι.comp w) _ _)
   obtain ⟨_, _, -, t'⟩ := (matrixEtaleLam L algebraMapInProof c m c' m' N _ _ _ _ _ fa).2.2.2.2.1 _ (freeAlgebraLePow s)
   obtain ⟨_, e', t', -⟩ := existsY t' v v'

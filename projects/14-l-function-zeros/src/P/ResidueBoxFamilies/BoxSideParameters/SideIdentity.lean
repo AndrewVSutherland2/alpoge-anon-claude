@@ -3,18 +3,18 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.RampProfiles.LogLeSqrt
 public import P.ResidueBoxFamilies.RampProfiles.LogLeSqrt3
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroUnpairPair2
 public import P.ResidueBoxFamilies.BoxSideParameters.LeTransMaxBound
 public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.BoxSideParameters.SubmoduleLeSqrt
 public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity2
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.BoxSideParameters.ExpBound
 
@@ -31,7 +31,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 open Classical
 
 set_option maxHeartbeats 800000 in
-theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ C : ℝ, C₀ ≤ C →
+theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ C : ℝ, C₀ ≤ C →
     ∀ A : ℝ, 0 ≤ A → ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m r : ℕ) (G : Type) [Fintype G] [DecidableEq G]
       (κ : ℕ) (g : G × Fin κ → ℤ → ℕ) (ε₁ : ℝ) (side eq e₁ : ℕ) (D R o ε U δ X : ℝ),
@@ -60,11 +60,11 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
       (C * δ + C * r ^ 2 * o + Θ ^ (-A)) (C * r ^ 3 * Real.sqrt ε₁ + C * r ^ 2 * o + ResidueFamilyEstimates.oneInProof sc 9)
       (sc.T ^ (1 / 1000 : ℝ)) 100 (C / sc.T)) := by
   obtain ⟨hPowBound_159, C₂, hSide_16, hK2⟩ := logLeSqrt hH
-  obtain ⟨hArtinLSeriesLog, subgroupInProof_124⟩ := logLeSqrt_3 hH hT
+  obtain ⟨argumentInProof_273, subgroupInProof_124⟩ := logLeSqrt_3 hH hT
   obtain ⟨hSide_5, extInProof_14⟩ := existsNeZeroUnpairPair hH hT
-  refine ⟨max hPowBound_159 (max hArtinLSeriesLog hSide_5), fun ce hce => ?_⟩
+  refine ⟨max hPowBound_159 (max argumentInProof_273 hSide_5), fun ce hce => ?_⟩
   have hLeTransIdentity_178 : hPowBound_159 ≤ ce := le_trans (le_max_left _ _) hce
-  have hLeTransIdentity_137 : hArtinLSeriesLog ≤ ce := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce
+  have hLeTransIdentity_137 : argumentInProof_273 ≤ ce := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce
   have hLeTransIdentity_176 : hSide_5 ≤ ce := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce
   obtain ⟨c₂, hContDiffAtIdentity_8⟩ := hK2 ce hLeTransIdentity_178
   obtain ⟨C₃, hSide_39, hMulLeMulOfNonnegLeftIdentity_31⟩ := subgroupInProof_124 ce hLeTransIdentity_137
@@ -146,7 +146,7 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
           _ = Θ ^ 3 := by ring
       have d : Θ ^ 7 ≤ C' * Θ ^ 7 := le_mul_of_one_le_left (by positivity) hHCIdentity
       linarith
-  have hHcIdentity_5 : ∀ c' : ℕ, c' ≤ c → RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c' B x sc h := fun c' hc' => CutOutInWeightImpl.PostCarrier.leTransMaxBound hx hc' hSE
+  have hHcIdentity_5 : ∀ c' : ℕ, c' ≤ c → RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c' B x sc h := fun c' hc' => ProductFamilyEstimates.PostCarrier.leTransMaxBound hx hc' hSE
   have hP0 : 0 ≤ 2 / 5 * h * C' * Θ ^ 6 :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (by linarith)) (pow_nonneg hFrameIdentity_4 6)
   obtain ⟨unpairPair, sqrtInProof_23, unpairPair_7⟩ : ∃ unpairPair : ℕ, 2 / 5 * h * C' * Θ ^ 6 ≤ unpairPair ∧ (unpairPair : ℝ) ≤ 2 / 5 * h * C' * Θ ^ 6 + 1 :=
@@ -213,10 +213,10 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
   have hSideIdentity := hSide_28 (C' * Θ ^ 7) B x w sc h η m r G κ g ε₁ (2 ^ side) (2 ^ eq) (2 ^ e₁) unpairPair D R o ε U δ
     (hHcIdentity_5 c₄ hc₄) (stepsInProof c₄ (by omega)) hr hrm hmn hg hη existsCongr hG hε₁ hMulNonnegIdentity_14 (le_trans hqHbalanced_2 hPowEqBy_450) hκ hq2Impl hlq hPowBound_155
     hPowEqBy_347 hPowEqBy_787 (hrc C₄ hByIdentity_214 hSide_12).1 (hrc C₄ hByIdentity_214 hSide_12).2 hD0 hbalanced hR1 hONonneg_2 ho hδ hUT S
-  have hPowBound_82 : submoduleInProof_46 S.st.y ≤ (ε + Real.sqrt (m + 1)) * Real.sqrt (Fintype.card (G × Fin κ)) :=
+  have hPowBound_82 : uniformRadius S.st.y ≤ (ε + Real.sqrt (m + 1)) * Real.sqrt (Fintype.card (G × Fin κ)) :=
     submoduleLeSqrt_2 hη (by linarith) coefficientNormInProof hg hε0 S
-  have realInProof_32 : 0 ≤ submoduleInProof_46 S.st.y := by
-    unfold submoduleInProof_46
+  have realInProof_32 : 0 ≤ uniformRadius S.st.y := by
+    unfold uniformRadius
     split_ifs
     · exact dist_nonneg
     · exact le_refl 0
@@ -283,7 +283,7 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
       rw [Real.sqrt_mul (by positivity), Real.sqrt_mul (by positivity)]
     rw [e2]
     have hsr : Real.sqrt (r : ℝ) ≤ Real.sqrt ((r : ℝ) + 1) := Real.sqrt_le_sqrt (by linarith)
-    have b1Impl : Real.sqrt (r : ℝ) * (submoduleInProof_46 S.st.y + 1) ≤
+    have b1Impl : Real.sqrt (r : ℝ) * (uniformRadius S.st.y + 1) ≤
         Real.sqrt ((r : ℝ) + 1) * (3 * Real.sqrt ((m : ℝ) + 1) * Real.sqrt (Fintype.card (G × Fin κ))) :=
       mul_le_mul hsr a1 (by linarith) (Real.sqrt_nonneg _)
     have b2Impl := mul_le_mul_of_nonneg_left b1Impl (by linarith : (0 : ℝ) ≤ C₂)
@@ -296,7 +296,7 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
     have c1 : C₃ * ε ≤ C * ε := mul_le_mul_of_nonneg_right hC3 hε0
     have c2 := mul_le_mul_of_nonneg_right hC3 hro
     exact mul_le_mul_of_nonneg_right (by linarith) hSqrtEqMulNonneg
-  · refine BoxShearEstimates.artinLSeriesAct ?_ ?_ hSideUnpairPair_4
+  · refine BoxShearEstimates.productApprox_mono ?_ ?_ hSideUnpairPair_4
     · have a : C₃ * (sc.n : ℝ) ≤ C * sc.n := mul_le_mul_of_nonneg_right hC3 (Nat.cast_nonneg _)
       have b : (c₃ : ℝ) * Real.log sc.T ≤ c * Real.log sc.T :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast hc₃) hLogEqLogNonneg_5

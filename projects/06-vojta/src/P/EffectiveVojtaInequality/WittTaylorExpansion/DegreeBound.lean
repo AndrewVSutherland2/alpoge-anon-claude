@@ -116,7 +116,7 @@ theorem natDegreeInProof_5 : RootGenCondition 𝓜 c (natDegreeInProof_7 c 𝓜 
 
 end Frame
 
-theorem degreeBoundBound {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : degreeBoundImpl g + g ≤ G g := by
+theorem degreeBoundBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : degreeBoundImpl g + g ≤ G g := by
   refine le_trans ?_ (hG.2 g)
   unfold degreeBoundImpl
   rcases Nat.eq_zero_or_pos g with h | h

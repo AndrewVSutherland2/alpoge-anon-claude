@@ -9,7 +9,7 @@ open scoped NNReal Classical Matrix
 
 set_option linter.unusedVariables false
 
-theorem algebraicIndependentAlgebraic (k : SchemeBranchSmoothCurveIntegralData) (it : ArithmeticConditionCondition_7) (h1 : IndepCondition) (h2 : ValuationSubringIdealCondition_2) (h3 : UniformImpl) (h4 : NumberFieldFinrankCondition_13) (h5 : SubmoduleSpanCondition_30)
+theorem algebraicIndependentAlgebraic (k : SchemeBranchSmoothCurveIntegralData) (it : ArithmeticConditionCondition_7) (h1 : IndepCondition) (h2 : ValuationSubringIdealCondition_2) (h3 : GoodRulesAtAllPlaces) (h4 : NumberFieldFinrankCondition_13) (h5 : SubmoduleSpanCondition_30)
     (h6Impl : PrimesENNRealCondition) (h7 : SubmoduleConditionMatrixCondition_2) (h8Impl : SubmoduleConditionMatrixCondition) (h9Impl : IntermediateFieldAlgebraicClosure) (h10Impl : SpaceAnalyticAtCondition) (h11Impl : MeasurableSpaceMeasureCondition_4) (h12 : PrimeCondition_16) (h13 : PrimeCharPCondition_11)
     (depCondition_6 : AlgebraMapFinrankCondition_2) (depInProof_131 : FinrankAlgebraMapCondition) (expInProof_148 : ValuationSubringIntermediateField) : MvPolynomialIsHomogeneousCondition_6 := by
   intro L Ω F _ _ _ _ _ _ t hB hg C r ξ d₀ a hd hL ha hk φ hφ hc
@@ -29,12 +29,12 @@ theorem algebraicIndependentAlgebraic (k : SchemeBranchSmoothCurveIntegralData) 
   obtain ⟨b₀, -⟩ := hπ₀ (@Nonempty.some _ (@Infinite.nonempty _ (k.aevalEqAlgebraMap.ratFunc_8 L N.1)))
   have hadm := (hG b₀).1.adm
   obtain ⟨ν, hν, hball⟩ := h5 L Ω t hB F ρ d hadm.base.1 hadm.base.2
-  have differentiableOnEqExp := h6Impl L Ω t hB ρ ν hν E.κ fun b => by
+  have argumentInProof_397 := h6Impl L Ω t hB ρ ν hν E.κ fun b => by
     obtain ⟨c, hc⟩ := (hG b).1.hTailGtLeOne
     exact ⟨c, fun v hvImpl => hc v ((hball b v).1 hvImpl)⟩
   obtain ⟨-, hls, hl⟩ := h7 L Ω t hB ρ ν hν r E.Ξ
   obtain ⟨n', π, κ', ν', hν', hle, hκ', hFinrankIdentity_3, hst, hdegImpl⟩ :=
-    h8Impl L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ differentiableOnEqExp (by positivity)
+    h8Impl L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ argumentInProof_397 (by positivity)
   have s1 : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y) := aevalEqZero.map₂ (fun u _ => (1 / 3 : ℝ) * u) y y (by simp) hy hy
   have s2 : SubmoduleColIdentityCondition ((-χ / 3) • logInProof ν E.Ξ) := aevalEqZero.map₂ (fun u _ => (-χ / 3) * u) _ _ (by simp) hls hls
   have hz : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y + (-χ / 3) • logInProof ν E.Ξ) := aevalEqZero.map₂ (fun u v => u + v) _ _ (by simp) s1 s2
@@ -104,7 +104,7 @@ theorem valDual
   have hPointsConditionIdentity_2 : GenusFrameCondition_2 := pointsCondition_6 k prodEqZero
   have hPointsConditionIdentity_3 : CastMatrixCondition := pointsCondition_4 k prodEqZero
   have hPointsConditionIdentity : SubmoduleSpanCondition_12 := pointsCondition_3 k prodEqZero hPointsConditionIdentity_3
-  have hPointsIdentity_2 : PointsImpl := hTsubHTcard k prodEqZero
+  have hPointsIdentity_2 : DualSpannedByPlaceEvals := hTsubHTcard k prodEqZero
   have hModelPreIdentity : LamFramesCondition_2 := modelPre_2 k prodEqZero hPointsConditionIdentity_3 hPointsIdentity_2
   have hSpanConditionIdentity_5 : DerivationParCondition := spanCondition_4 k prodEqZero
   have hSpanConditionIdentity_6 : LamFramesCondition_4 := spanCondition k prodEqZero hGenTopIdentity hSpanConditionIdentity_5
@@ -138,10 +138,10 @@ theorem valDual
   have hPrimeConditionIdentity : PrimeCondition_16 := meanAnalyticAt k hHball_3 hUnfoldCanIdentity hMeanInfiniteIdentity hHball_19 hFrameIdentity_16
   have hRulesConditionIdentity : RulesCondition := rulesCondition hPointsConditionIdentity hModelPreIdentity hSpanConditionIdentity_6 hSpanConditionIdentity hArithmeticConditionIdentity_8 hLamModelIdentity
     hLamCentreIdentity hLamHballIdentity hCountConditionEqLamModel hArithmeticConditionIdentity_25 hHball_6
-  have hBoundedDegreeIdentity_31 : BoundedDegreeImpl := adjoinSimpleGen k prodEqZero hUnfoldCanIdentity
+  have hBoundedDegreeIdentity_31 : ExistsRescalingTestSet := adjoinSimpleGen k prodEqZero hUnfoldCanIdentity
   have hMeanHdIdentity : TailGtCountCondition := meanHd k prodEqZero hUnfoldCanIdentity
   have hMeanAdmIdentity : MvPolynomialLenData := meanAdm k prodEqZero hUnfoldCanIdentity hMeanHdIdentity
-  have hUniformIdentity : UniformImpl := twistRepIdentity k hHball_7 hRulesConditionIdentity hFamilyLiftIdentity hFormIdentity_2 hHball_17 hFamilyMeanIdentity
+  have hUniformIdentity : GoodRulesAtAllPlaces := twistRepIdentity k hHball_7 hRulesConditionIdentity hFamilyLiftIdentity hFormIdentity_2 hHball_17 hFamilyMeanIdentity
   have hHball_16 : NumberFieldFinrankCondition_13 := inlInrMean k hFamilyLiftIdentity hFormIdentity_2 hHball_17 hHball_18 hHball_13 hBoundedDegreeIdentity_31 hMeanHdIdentity hMeanAdmIdentity hDomHmonoIdentity
   have hHball_21 : IntermediateFieldAlgebraicClosure := repIdentityIdealIdentity k hFamilyLiftIdentity hHball_17 hMeanHdIdentity hHball_23 hUnfoldCanIdentity
   have hHball_2 : SpaceAnalyticAtCondition := letIToRingHom k prodEqZero hHball_8 hUnfoldCanIdentity hMeanHdIdentity

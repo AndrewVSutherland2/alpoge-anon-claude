@@ -44,8 +44,8 @@ theorem ModulesCondition.fEqCoeff (h : ModulesCondition N) : ∃ g, ArithmeticCo
     exact ⟨g, d, j, hj, .inl eq⟩
   · obtain ⟨d, hd⟩ := Filter.eventually_atTop.1 cof
     obtain ⟨g, j, hg, -, hj, eq⟩ := tendstoBound_2 (N := N ⊓ low p m d) inf_le_right
-    have statement_eq_proof_type : signIdentity g d = signIdentity 1 d := congrArg (Submodule.span _) (Set.image_congr fun l hl => hg.1 l hl)
-    exact ⟨g, d, j, hj, .inr (by rw [statement_eq_proof_type, ← eq]; exact cEqLow hd)⟩
+    have argumentInProof_159 : signIdentity g d = signIdentity 1 d := congrArg (Submodule.span _) (Set.image_congr fun l hl => hg.1 l hl)
+    exact ⟨g, d, j, hj, .inr (by rw [argumentInProof_159, ← eq]; exact cEqLow hd)⟩
 
 theorem chainClear (hN : N.FG) (le : N₀ ≤ N) {P : subringInProof_5 p m → Prop} (h₀ : P N₀)
     (step : ∀ (g : stableGLModPow p m) (d : ℕ) (j : Fin d → ℕ) (l : Fin d), (∀ l, j l ≤ m + 1) → j l ≤ m → N₀ ≤ wittVector_3 g j →
@@ -59,11 +59,11 @@ theorem chainClear (hN : N.FG) (le : N₀ ≤ N) {P : subringInProof_5 p m → P
     have le := Relation.reflTransGen_le_of_le (r := (· ≤ ·)) (fun _ _ => CovBy.le) _ _ chain
     obtain ⟨d, hd⟩ := lowIff.1 hN
     obtain ⟨g, j, -, -, hj, rfl⟩ := tendstoBound_2 hd
-    obtain ⟨g', l, -, pos, statement_eq_proof_type, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj evalEqFderiv
+    obtain ⟨g', l, -, pos, argumentInProof_159, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj evalEqFderiv
     have hl := hj l
     have up := step _ d _ l
       (fun k => (update_le_self_iff.2 (Nat.sub_le _ _) k).trans (hj k))
       (by rw [Function.update_self]; omega) le below
-    rwa [Function.update_idem, Function.update_self, Nat.sub_add_cancel pos, Function.update_eq_self, ← statement_eq_proof_type] at up
+    rwa [Function.update_idem, Function.update_self, Nat.sub_add_cancel pos, Function.update_eq_self, ← argumentInProof_159] at up
 
 end ArithmeticProofFramework.PrimePowerModules

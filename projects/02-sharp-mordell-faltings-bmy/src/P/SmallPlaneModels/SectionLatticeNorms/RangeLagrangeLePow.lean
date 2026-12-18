@@ -65,15 +65,15 @@ theorem rangeLagrangeLePow_2 (D : ℕ) : rangeLagrange D ≤ 1 + ((D : ℝ) + 1)
         push_cast
         ring
 
-theorem rangeLagrangeLePow {G : ℕ → ℕ} (hG : ValuationCondition G) {i b D : ℕ} (hD : D ≤ G^[i] b) :
+theorem rangeLagrangeLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b D : ℕ} (hD : D ≤ G^[i] b) :
     rangeLagrange D ≤ (G^[i + 10] b : ℕ) := by
   have h1 : D + 1 ≤ G^[i + 1] b := hG.succLeCastSucc hD
-  have h2 : (D + 1) * (D + 1) ≤ G^[i + 2] b := hG.mulLeMax h1 h1
+  have h2 : (D + 1) * (D + 1) ≤ G^[i + 2] b := hG.mul_le_iterate_succ h1 h1
   have h8Impl : 8 ≤ G^[i + 2] b := hG.subalgebraBound (by norm_num)
-  have h3 : 8 * ((D + 1) * (D + 1)) ≤ G^[i + 3] b := hG.mulLeMax h8Impl h2
-  have h4 : (8 * ((D + 1) * (D + 1))) ^ D ≤ G^[i + 4] b := hG.derivIdealSheafIterate_pow_le h3 (hG.up hD (by omega))
+  have h3 : 8 * ((D + 1) * (D + 1)) ≤ G^[i + 3] b := hG.mul_le_iterate_succ h8Impl h2
+  have h4 : (8 * ((D + 1) * (D + 1))) ^ D ≤ G^[i + 4] b := hG.pow_le_iterate_succ h3 (hG.up hD (by omega))
   have h5 : (D + 1) * (D + 1) * (8 * ((D + 1) * (D + 1))) ^ D ≤ G^[i + 5] b :=
-    hG.mulLeMax (hG.up h2 (by omega)) h4
+    hG.mul_le_iterate_succ (hG.up h2 (by omega)) h4
   have h6Impl : (D + 1) * (D + 1) * (8 * ((D + 1) * (D + 1))) ^ D + 1 ≤ G^[i + 10] b :=
     hG.up (hG.succLeCastSucc h5) (by omega)
   refine (rangeLagrangeLePow_2 D).trans ?_

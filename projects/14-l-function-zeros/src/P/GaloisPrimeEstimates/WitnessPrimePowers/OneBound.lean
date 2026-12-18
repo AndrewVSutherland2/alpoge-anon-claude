@@ -6,8 +6,8 @@ public import P.GaloisPrimeEstimates.WitnessPrimePowers.LogIdealIdentity
 
 noncomputable section
 open scoped NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerIsPrimeIsPrimeTheory
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerIsPrimeIsPrimeTheory
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -15,4 +15,4 @@ theorem oneBound_67 (p : valuationSubringInProof L) : 1 ≤ logIdealRingHom p :=
   haveI : (RingHom.ker p.1.ι).IsPrime := RingHom.ker_isPrime _
   exact (logIdealIdentity (RingHom.ker p.1.ι) (ringHomMembership p.1.ι)).1
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerIsPrimeIsPrimeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerIsPrimeIsPrimeTheory

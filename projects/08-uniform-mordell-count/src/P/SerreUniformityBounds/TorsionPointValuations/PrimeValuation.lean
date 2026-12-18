@@ -124,7 +124,7 @@ private lemma valuationLeOne_84 (q : (w.valuation L).integer[X])
 
 end hbcInProof_2
 
-section Curves
+section CurvesImpl
 
 private lemma unfoldWeierstrassCurveEq {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S) (j₀ : ℤ)
     (t : R) : (weierstrassCurve_2 j₀ t).map φ = weierstrassCurve_2 j₀ (φ t) := by
@@ -163,14 +163,14 @@ private lemma xRepIdentity_6 {K : Type} [Field K] {W : WeierstrassCurve K}
 
 private lemma xRepDistinct_4 {K : Type} [Field K] [CharZero K] (W : WeierstrassCurve K)
     (h1 : W.a₁ = 0) (h2 : W.a₂ = 0) (h3 : W.a₃ = 0) (R : W.toAffine.Point) (hR : R ≠ 0)
-    (hAddNeZero_3 : R + R ≠ 0) :
+    (argumentInProof_401 : R + R ≠ 0) :
     4 * (R.xRep 0 ^ 3 + W.a₄ * R.xRep 0 + W.a₆) ≠ 0 ∧
       (R + R).xRep 0 = (R.xRep 0 ^ 4 - 2 * W.a₄ * R.xRep 0 ^ 2 - 8 * W.a₆ * R.xRep 0 + W.a₄ ^ 2) /
         (4 * (R.xRep 0 ^ 3 + W.a₄ * R.xRep 0 + W.a₆)) := by
   cases R with
   | zero => exact absurd rfl hR
   | some x y h =>
-    have hy : y ≠ W.toAffine.negY x y := fun hy => hAddNeZero_3 (Affine.Point.add_self_of_Y_eq hy)
+    have hy : y ≠ W.toAffine.negY x y := fun hy => argumentInProof_401 (Affine.Point.add_self_of_Y_eq hy)
     have hy0 : y ≠ 0 := by
       intro h0
       apply hy
@@ -207,7 +207,7 @@ private lemma xRepIdentity_29 {K : Type} [Field K] (W : WeierstrassCurve K)
     field_simp
     linear_combination 2 * e₁ + 2 * e₂
 
-end Curves
+end CurvesImpl
 
 section Reduction
 

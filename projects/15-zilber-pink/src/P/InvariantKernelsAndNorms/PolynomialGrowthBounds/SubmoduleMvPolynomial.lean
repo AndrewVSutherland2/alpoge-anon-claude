@@ -30,8 +30,8 @@ theorem submoduleMvPolynomial_14 [Sc] {S : EvenAevalIdentityValuationData} (addB
     (avImpl : FixedLocusForms.MvPolynomialTopCondition_90) (fa : InvariantKernel.MatrixSubringCondition_28) (mulIdentity_9 : FixedLocusForms.MatrixSubringCondition_26) : X.submoduleInProof_61 (ValuationSubringValuationCondition (mvPolynomialInProof_3 105)) S := by
   rintro D n R ⟨y, t, c⟩ d l
   obtain ⟨cr, z⟩ := addSubgroupInProof_58 c
-  have b : ContainsSpecialLinearImpl R := (submoduleIff_6.1 z.1.1.1).1
-  have cut : InvariantKernel.CutOutInWeightImpl D y t := let ⟨_, _, _, _, _, _, h⟩ := cr; h.cut
+  have b : IsLarge R := (submoduleIff_6.1 z.1.1.1).1
+  have cut : InvariantKernel.FixingInvolutionPair D y t := let ⟨_, _, _, _, _, _, h⟩ := cr; h.cut
   have m : ∀ k x, Nat.ble k (mvPolynomialInProof_3 104) = true → ValuationSubringValuationCondition k x ≤ ValuationSubringValuationCondition (mvPolynomialInProof_3 104) x := fun k x h => monotoneInProof_5 (Nat.le_of_ble_eq_true h) le_rfl
   have m' : ∀ k, Nat.ble k (mvPolynomialInProof_3 104) = true → ValuationSubringValuationCondition k R ≤ ValuationSubringValuationCondition (mvPolynomialInProof_3 104) (ValuationSubringValuationCondition (mvPolynomialInProof_3 104) R) := fun k h => (m k R h).trans (rBound_3 _ _)
   have u : ∀ {P : ℕ → Prop} k, Nat.ble k (mvPolynomialInProof_3 104) = true → (∃ c ≤ ValuationSubringValuationCondition k R, P c) → ∃ c ≤ ValuationSubringValuationCondition (mvPolynomialInProof_3 104) (ValuationSubringValuationCondition (mvPolynomialInProof_3 104) R), P c :=
@@ -39,10 +39,10 @@ theorem submoduleMvPolynomial_14 [Sc] {S : EvenAevalIdentityValuationData} (addB
   have v : ∀ {P : ℕ → Prop} k, Nat.ble k (mvPolynomialInProof_3 104) = true → (∃ c ≤ A k R, P c) → ∃ c ≤ ValuationSubringValuationCondition (mvPolynomialInProof_3 104) (ValuationSubringValuationCondition (mvPolynomialInProof_3 104) R), P c :=
     fun k h => .imp fun _ a => ⟨a.1.trans ((powBoundInProof_5 k R).trans (m' k h)), a.2⟩
   obtain ⟨c₁, l₁, h⟩ := (zp D y t cr n).matrixAckMembership (R := R) ⟨z, l, trivial⟩
-  obtain ⟨w₀, l₂, finsuppStrictBound, h⟩ := h.matrixAckMembership (R := R) ⟨z, l, trivial⟩
-  obtain ⟨c₂, l₃, e⟩ := (em w₀ finsuppStrictBound D y t cut n).matrixAckMembership (R := ValuationSubringValuationCondition (mvPolynomialInProof_3 104) R) ⟨(ZcImpl D y t).mono z.1 (rBound_3 _ _), l.trans (rBound_3 _ _), l₂⟩
+  obtain ⟨w₀, l₂, argumentInProof_399, h⟩ := h.matrixAckMembership (R := R) ⟨z, l, trivial⟩
+  obtain ⟨c₂, l₃, e⟩ := (em w₀ argumentInProof_399 D y t cut n).matrixAckMembership (R := ValuationSubringValuationCondition (mvPolynomialInProof_3 104) R) ⟨(ZcImpl D y t).mono z.1 (rBound_3 _ _), l.trans (rBound_3 _ _), l₂⟩
   obtain ⟨c, lc, h⟩ := AlgebraicCoordinates.T.submoduleInProof_234 (w₀ := w₀) (b.trans (m' 0 rfl)) addBound_2 colIdentity logDetEqMax aevalMemSubmodule cut (l.trans (m' 0 rfl)) d
-    ⟨c₁, le_trans l₁ (rBound_3 _ _), finsuppStrictBound, fun D ι X t a b c d M w B e f g => let ⟨r, z, w', v, h1, h2, h3, h4, h5⟩ := h D ι X t a b c d M w B e f g
+    ⟨c₁, le_trans l₁ (rBound_3 _ _), argumentInProof_399, fun D ι X t a b c d M w B e f g => let ⟨r, z, w', v, h1, h2, h3, h4, h5⟩ := h D ι X t a b c d M w B e f g
       ⟨r, z, w', v, h1, h2, h3, h4, fun l y a b c d e => (h5 l y a b c d e).imp_right (.imp fun _ x => ⟨x.1, fun i => ⟨(x.2 i).1, (x.2 i).2⟩⟩)⟩⟩
     ⟨c₂, le_trans l₃ (m _ _ rfl), e.toLexIdentity.elim fun _ x => x⟩
     (u _ rfl (((starIdentity_2 D y t cut n).matrixAckMembership (R := R) ⟨z.1, l, trivial⟩).imp fun _ x => ⟨x.1, x.2.toLexIdentity.elim fun _ x => x⟩))

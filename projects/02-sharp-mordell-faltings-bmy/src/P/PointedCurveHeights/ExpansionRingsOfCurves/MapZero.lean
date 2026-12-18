@@ -304,11 +304,11 @@ theorem mapZero_3 : ArithmeticSmoothCurveCondition_24 := by
   obtain ⟨κ, L, _, _, _, ρ, hV, hρ, hc, hGLeSize, hr, hd⟩ := hk
   rcases hψ with rfl | rfl
   · exact mapZero_3.sMemEval hB g w O hO hg V κ L ρ φ hV hρ hc hGLeSize hr hd
-  · have hConstantCoeffEqZero : ρ φ ≠ 0 := fun h => hr ⟨0, by rw [h, map_zero]⟩
-    have hOneIdentity_17 : (φ : K) ≠ 0 := fun h => hConstantCoeffEqZero (by rw [show φ = 0 from Subtype.ext h, map_zero])
+  · have argumentInProof_407 : ρ φ ≠ 0 := fun h => hr ⟨0, by rw [h, map_zero]⟩
+    have hOneIdentity_17 : (φ : K) ≠ 0 := fun h => argumentInProof_407 (by rw [show φ = 0 from Subtype.ext h, map_zero])
     have hMatrixDistinct_2 : (φ : K)⁻¹ ∈ V := by
       by_contra hn
-      apply hConstantCoeffEqZero
+      apply argumentInProof_407
       have hkerImpl : RingHom.ker ρ = IsLocalRing.maximalIdeal V :=
         IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective ρ hρ)
       have : φ ∈ RingHom.ker ρ := by

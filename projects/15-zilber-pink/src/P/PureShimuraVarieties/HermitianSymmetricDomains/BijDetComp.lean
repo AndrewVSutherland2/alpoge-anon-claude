@@ -49,7 +49,7 @@ theorem centerInvariant {O : Set (Fin e → ℂ)} (o : IsOpen O) (S T : (Fin e �
   rw [LinearMap.det_toMatrix', (q v m).2, ← LinearMap.det_conj _ T.symm.toLinearEquiv] at j
   rw [← mul_one (LinearMap.det _), ← j, mul_left_comm, ← LinearMap.det_comp]
   exact congrArg (_ * LinearMap.det ·) (LinearMap.ext fun x => by simp)
-theorem invMemNonunitsIff {γ : memPts D.n} (r : StarCastGtCondition D (idealIdentity ℝ γ)) (r' : StarCastGtCondition D (idealIdentity ℝ γ⁻¹)) : ArithmeticActionCondition_2 D.L D.y₀ γ := by
+theorem invMemNonunitsIff {γ : memPts D.n} (r : StarCastGtCondition D (idealIdentity ℝ γ)) (r' : StarCastGtCondition D (idealIdentity ℝ γ⁻¹)) : IsAut D.L D.y₀ γ := by
   have mp : ∀ y : MatrixMvPolynomialCondition D.n ℤ, (Int.castRingHom ℝ).mapMatrix (ad D.L ℤ y) = ad D.L ℝ fun i => y i := fun y => by
     ext p q
     simp only [RingHom.mapMatrix_apply, eq_intCast, ad, Matrix.sum_apply, Matrix.smul_apply, map_apply, smul_eq_mul, Int.cast_sum,
@@ -91,17 +91,17 @@ theorem lieAddBound (cn : BasisAevalIdentityCondition) (addBound_2 : BasisDiffer
     (norm_nonneg _)
 
 theorem cjImpl {n N M : ℕ} {L L' : LieLattice n} {g g' : FlipCondition n ℝ} (i : Is L' L g g') {A γ : FlipCondition n ℤ} (a : A.map (↑) = (N : ℤ) • g)
-    (h : expSym (M * N ^ 2 * (isKillingDistinct L' ℤ).det.natAbs) γ 1) : ∃ Z : FlipCondition n ℤ, expSym M Z 1 ∧ Z.map (↑) * g = g * γ.map (↑) := by
-  choose E hE using fun p q => show (M * N ^ 2 * (isKillingDistinct L' ℤ).det : ℤ) ∣ (γ - 1) p q from
+    (h : expSym (M * N ^ 2 * (killingMatrix L' ℤ).det.natAbs) γ 1) : ∃ Z : FlipCondition n ℤ, expSym M Z 1 ∧ Z.map (↑) * g = g * γ.map (↑) := by
+  choose E hE using fun p q => show (M * N ^ 2 * (killingMatrix L' ℤ).det : ℤ) ∣ (γ - 1) p q from
     Dvd.dvd.trans (by push_cast; exact mul_dvd_mul_left _ (self_dvd_abs _)) (h p q)
   let φ : FlipCondition n ℤ →+* FlipCondition n ℝ := (Int.castRingHom ℝ).mapMatrix
-  have k : ∀ L : LieLattice n, φ (isKillingDistinct L ℤ) = isKillingDistinct L ℝ := fun _ => rfl
+  have k : ∀ L : LieLattice n, φ (killingMatrix L ℤ) = killingMatrix L ℝ := fun _ => rfl
   have a1 : φ A = (N : ℤ) • g := a
   have a2 : φ Aᵀ = (N : ℤ) • gᵀ := congrArg transpose a
-  have t : φ (adjugate (isKillingDistinct L' ℤ) * (Aᵀ * isKillingDistinct L ℤ)) * g = ((N : ℤ) * (isKillingDistinct L' ℤ).det) • 1 := by
+  have t : φ (adjugate (killingMatrix L' ℤ) * (Aᵀ * killingMatrix L ℤ)) * g = ((N : ℤ) * (killingMatrix L' ℤ).det) • 1 := by
     rw [map_mul, map_mul, a2, k, mul_assoc, smul_mul_assoc, smul_mul_assoc, i.isKillingDistinct, ← k, mul_smul_comm, ← map_mul, adjugate_mul,
       map_zsmul, map_one, smul_smul]
-  refine ⟨1 + (M : ℤ) • (A * of E * (adjugate (isKillingDistinct L' ℤ) * (Aᵀ * isKillingDistinct L ℤ))), fun p q => ⟨_, by rw [add_sub_cancel_left]; rfl⟩, ?_⟩
+  refine ⟨1 + (M : ℤ) • (A * of E * (adjugate (killingMatrix L' ℤ) * (Aᵀ * killingMatrix L ℤ))), fun p q => ⟨_, by rw [add_sub_cancel_left]; rfl⟩, ?_⟩
   change φ _ * g = g * φ γ
   rw [eq_add_of_sub_eq' (Matrix.ext hE : γ - 1 = (_ : ℤ) • of E), map_add, map_add, map_zsmul, map_zsmul, map_mul, map_mul, map_one, add_mul,
     mul_add, smul_mul_assoc, mul_assoc, t, a1]

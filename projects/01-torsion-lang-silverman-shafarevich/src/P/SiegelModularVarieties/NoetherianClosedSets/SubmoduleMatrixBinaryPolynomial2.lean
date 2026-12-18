@@ -103,7 +103,7 @@ end SiegelModularVarieties.F
 
 open MvPolynomial
 
-theorem SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.FlipClosedCondition → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff := by
+theorem SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.FlipClosedCondition → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.GenericPointDimEqTrdeg → SiegelModularVarieties.F.subIff := by
   intro hN1 hTR hMulDistinct_2 subgroupInProof_124 hP2 A κ _ X θ 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ hM hS
   have dimBound_9 : ∀ W W', W ⊆ W' → dim X (isHomogeneousIdentity θ) W ≤ dim X (isHomogeneousIdentity θ) W' :=
     (hN1 A X (isHomogeneousIdentity θ) (hMulDistinct_2 A κ X θ 𝒯 hM).1).2.2.2.1

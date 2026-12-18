@@ -71,7 +71,7 @@ theorem boundedDegreeRename {σ τ : Type} {f : σ → τ} (hf : Function.Inject
     (hP : Bounded b P) : Bounded b (rename f P) :=
   ⟨(totalDegree_rename_le _ _).trans hP.1, (renameIdentity_3 hf P).trans_le hP.2⟩
 
-theorem boundedDegreeMatrixCard {g e : ℕ} (hg : 𝓛.CardNatAbsCondition g) (equivFinInProof_5 : e ≤ g) (hξ : ∀ i, Bounded e (ξ i)) (δ : VariantsImpl 𝓛 a ξ) :
+theorem boundedDegreeMatrixCard {g e : ℕ} (hg : 𝓛.CardNatAbsCondition g) (equivFinInProof_5 : e ≤ g) (hξ : ∀ i, Bounded e (ξ i)) (δ : AuxVarIndex 𝓛 a ξ) :
     Bounded (2 * g + 1) (matrixCard 𝓛 a ξ δ) := by
   have h2 : ∀ n : ℕ, n ≤ g → 2 ^ n * 2 ^ n ≤ 2 ^ (2 * g) := fun n hn => by
     rw [← pow_add]

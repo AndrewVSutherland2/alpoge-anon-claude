@@ -9,7 +9,7 @@ open L (MvPolynomialIsHomogeneousCondition)
 open SubgroupZModCondition (subringInProof isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
 open SpecialPointFrobenius (rtImpl finiteRangeSubset)
 open PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory (ofRealIdentity_4 subringMvPowerSeries_2)
-theorem redReplace (derivationCondition_2 : E.DerivationCondition) (aut : SpecialPointFrobenius.DetMatrixCondition_2) : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.SubringRelativeInequalityAtCondition_2 := fun D C p hp e h3 ofNatCond c2 c3Impl r₀ c₁ c' notBallCountable logLeFinrank red withLpEqStar tendstoGtAtTop hc
+theorem redReplace (derivationCondition_2 : E.DerivationCondition) (aut : SpecialPointFrobenius.DetMatrixCondition_2) : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.FrobeniusGeneratorBound := fun D C p hp e h3 ofNatCond c2 c3Impl r₀ c₁ c' notBallCountable logLeFinrank red withLpEqStar tendstoGtAtTop hc
     P b γ u E f x W 𝔱 δ₀ δ bs mk lieSubalgebraLieSpan prodEqZero => by
   replace withLpEqStar := withLpEqStar.2
   have smImpl := powLtCoprime D.n (ofRealIdentity_4 D.n) (mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _))

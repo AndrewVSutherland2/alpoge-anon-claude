@@ -24,18 +24,18 @@ theorem mvPolynomialEqAdjoin {S : subalgebraInProof_3 r ℝ} (hS : S.IsSymm) {c 
   change -(c / 2 * (r * (x ⬝ᵥ x) + r * (x ⬝ᵥ x))) ≤ _ at h2
   linarith
 
-theorem symEqDistBound (c : ℂ) : sym (isTranscendenceBasisEqTrdeg (distBound_6 g (1 : Pt r))) = distBound_6 g 1 ∧ c • distBound_6 g (1 : Pt r) = distBound_6 g (c • 1) := by
+theorem symEqDistBound (c : ℂ) : sym (isTranscendenceBasisEqTrdeg (lowerRightBlock g (1 : Pt r))) = lowerRightBlock g 1 ∧ c • lowerRightBlock g (1 : Pt r) = lowerRightBlock g (c • 1) := by
   constructor
   · exact symIdentity_2 ((isSymm_zero.fromBlocks transpose_zero isSymm_one).submatrix _)
   · ext i j
-    simp only [distBound_6, reindex_apply, Matrix.smul_apply, submatrix_apply]
+    simp only [lowerRightBlock, reindex_apply, Matrix.smul_apply, submatrix_apply]
     rcases finSumFinEquiv.symm i with i | i <;> rcases finSumFinEquiv.symm j with j | j <;> simp
 
-theorem shift (maxLeMaxRightMap : MorGtIsSymmCondition) {β : ℂ → submoduleInProof_9 (g + r)} (hβ : AnalyticOnNhd ℂ β HsInProof) (hm : ∀ u ∈ HsInProof, sym (β u) ∈ detEqUniv g r) {C : ℝ}
+theorem shift (maxLeMaxRightMap : MorGtIsSymmCondition) {β : ℂ → submoduleInProof_9 (g + r)} (hβ : AnalyticOnNhd ℂ β HsInProof) (hm : ∀ u ∈ HsInProof, sym (β u) ∈ upperLeftSiegelDomain g r) {C : ℝ}
     (hC : ∀ u ∈ HsInProof, ∀ i j, |(ssImpl (sym (β u)) i j).im| ≤ C * (1 + u.im)) : ∃ (N : ℝ) (w : submoduleInProof_9 (g + r)),
       AnalyticOnNhd ℂ (fun u => β u + (N * (u + I)) • w) HsInProof ∧ ∀ u ∈ HsInProof, β u + (N * (u + I)) • w ∈ submoduleInProof_11 (g + r) ∧
         rankLeMinpoly (sym (β u + (N * (u + I)) • w)) = rankLeMinpoly (sym (β u)) ∧ morGt (sym (β u + (N * (u + I)) • w)) = morGt (sym (β u)) := by
-  refine ⟨r * C + 1, isTranscendenceBasisEqTrdeg (distBound_6 g 1), fun u hu => (hβ u hu).add
+  refine ⟨r * C + 1, isTranscendenceBasisEqTrdeg (lowerRightBlock g 1), fun u hu => (hβ u hu).add
     ((analyticAt_const.mul (analyticAt_id.add analyticAt_const)).smul analyticAt_const), fun u hu => ?_⟩
   obtain ⟨-, a1, -, a2⟩ := (maxLeMaxRightMap g r).1 _ (hm u hu)
   rw [submoduleInProof_11, Set.mem_setOf_eq, symIdentity_22, (symEqDistBound 0).1, (symEqDistBound _).2, a2]
@@ -51,7 +51,7 @@ theorem shift (maxLeMaxRightMap : MorGtIsSymmCondition) {β : ℂ → submoduleI
   · rw [mul_one, mul_one, im_ofReal_mul, add_im, I_im, add_comm u.im]
   · simp
 
-theorem valueNonneg_23 {u : ℂ} (hu : u ∈ HsInProof) : 0 ≤ zilberPinkHeightsIdentity u := div_nonneg (sq_nonneg _) (le_of_lt hu)
+theorem valueNonneg_23 {u : ℂ} (hu : u ∈ HsInProof) : 0 ≤ halfPlaneWeight u := div_nonneg (sq_nonneg _) (le_of_lt hu)
 theorem aIdentity_122 {a a' : matrixSymplecticGroup g ℚ} {b b' : subringInProof_9 g r ℚ} {c c' : subalgebraInProof_3 r ℚ} (h : mulMembership a b c = mulMembership a' b' c') :
     a = a' ∧ b = b' ∧ c = c' := by
   obtain ⟨h1, h2, -, h3⟩ := fromBlocks_inj.1 ((reindex (e3Impl g r) (e3Impl g r)).injective h)

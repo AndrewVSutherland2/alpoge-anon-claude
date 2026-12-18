@@ -32,12 +32,12 @@ theorem valueEqZero_758 [CharZero k] [Fintype ι] [Algebra K L] [Algebra k L] [I
   obtain ⟨q, q1Impl, q2Impl, q3Impl⟩ := Polynomial.lifts_and_natDegree_eq_and_monic ((Polynomial.lifts_iff_coeff_lifts (f := algebraMap k K) _).2 fun n => by
     obtain ⟨y, hy⟩ := (Polynomial.lifts_iff_coeff_lifts _).1 (integralClosure.mem_lifts_of_monic_of_dvd_map K (minpoly.monic ia) finsuppAntidiagIffDegree (minpoly.dvd_map_of_isScalarTower k K _)) n
     exact IntermediateField.mem_bot.1 (hg _ (hy ▸ IsIntegral.isAlgebraic y.2))) finsuppAntidiagIffDegree
-  have zilberPinkConjectureEqToL : pb.dim ≤ (minpoly K (pb.gen : L)).natDegree := q2Impl ▸ pb.dim_le_natDegree_of_root q3Impl.ne_zero (E.val.injective (by
+  have argumentInProof_167 : pb.dim ≤ (minpoly K (pb.gen : L)).natDegree := q2Impl ▸ pb.dim_le_natDegree_of_root q3Impl.ne_zero (E.val.injective (by
     refine (Polynomial.aeval_algHom_apply E.val pb.gen q).symm.trans (Eq.trans ?_ (map_zero _).symm)
     rw [← Polynomial.aeval_map_algebraMap K, q1Impl]
     exact minpoly.aeval K _))
   have polynomialEqMvPolynomial : ∀ i, c i = ∑ l : Fin (minpoly K (pb.gen : L)).natDegree, (f i).coeff l • (pb.gen : L) ^ (l : ℕ) := fun i => by
-    rw [← Finset.sum_range fun l => (f i).coeff l • (pb.gen : L) ^ l, ← Polynomial.aeval_eq_sum_range' ((differentiableOnGtEval i).trans_le zilberPinkConjectureEqToL)]
+    rw [← Finset.sum_range fun l => (f i).coeff l • (pb.gen : L) ^ l, ← Polynomial.aeval_eq_sum_range' ((differentiableOnGtEval i).trans_le argumentInProof_167)]
     exact (congrArg E.val (hf i)).trans (Polynomial.aeval_algHom_apply E.val pb.gen _).symm
   have z := Fintype.linearIndependent_iff.1 (linearIndependent_pow (K := K) (pb.gen : L)) (fun l => ∑ i, (f i).coeff l • ψ i) (by
     rw [← h]

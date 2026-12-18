@@ -1,7 +1,7 @@
 module
 
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
@@ -11,18 +11,18 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.RpowNonnegRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.RpowNonnegRpowAddTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
 theorem mvPolynomialMono_2 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {Λ : Type} [Fintype Λ] [DecidableEq Λ]
     {f : Λ → ℤ → ℕ} {e : ℕ → ℕ} {E ρ o ε lo U δ o' ε' U' δ' : ℝ} (ho : o ≤ o') (hε : ε ≤ ε') (hU : U' ≤ U)
-    (hδ : δ ≤ δ') (hL : ArtinLSeriesCondition_4 w sc h η m f e E ρ o ε lo U δ) : ArtinLSeriesCondition_4 w sc h η m f e E ρ o' ε' lo U' δ' := by
+    (hδ : δ ≤ δ') (hL : ExistsApproximant w sc h η m f e E ρ o ε lo U δ) : ExistsApproximant w sc h η m f e E ρ o' ε' lo U' δ' := by
   obtain ⟨S, hS⟩ := hL
   obtain ⟨S', hy⟩ := mvPolynomialInProof_2.mono le_rfl le_rfl ho hε S
   refine ⟨S', ?_⟩
   rw [hy]
-  exact artinLSeriesAct hU hδ hS
+  exact productApprox_mono hU hδ hS
 
 theorem powBoundInProof_364 {A C : ℝ} (hA : 0 < A) (hC : 0 ≤ C) :
     ∀ᶠ x : ℝ in Filter.atTop, C * x ^ (-A) + x ^ (-(A / 3)) ≤ x ^ (-(A / 4)) := by
@@ -127,4 +127,4 @@ theorem xALeLog {xA aevalSubalgebraCoe C ϑ cp β₀ cr h₀ A₁ : ℝ} (hValue
     powBoundInProof_364 hA₁ hC] with x h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl
   exact ⟨h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl⟩
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.RpowNonnegRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.RpowNonnegRpowAddTheory

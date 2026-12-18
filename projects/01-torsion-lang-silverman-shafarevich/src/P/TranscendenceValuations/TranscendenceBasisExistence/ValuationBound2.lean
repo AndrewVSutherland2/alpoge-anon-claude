@@ -8,8 +8,8 @@ namespace UniformBounds.CompEquivPosIffTheory
 open IntermediateField GT ValuationHeightToolkit Set MvPolynomial
 
 theorem valuationBound_15 (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) : UniformBounds.ValuationSubringMvPolynomial_2 := by
-  intro k F L _ _ _ _ _ _ _ _ K _ _ j submoduleZMod_8 submoduleZMod_2 ge fr τ σ _ _ _ _ valuationSubringRatFunc_4 u i z natDegreeBound un tb
-  obtain ⟨comapInProof, mulNotMemNonunits, -, -, -, submoduleInProof_2⟩ := uniformBounds k F submoduleZMod_2 τ valuationSubringRatFunc_4 u i natDegreeBound
+  intro k F L _ _ _ _ _ _ _ _ K _ _ j submoduleZMod_8 argumentInProof_439 ge fr τ σ _ _ _ _ valuationSubringRatFunc_4 u i z natDegreeBound un tb
+  obtain ⟨comapInProof, mulNotMemNonunits, -, -, -, submoduleInProof_2⟩ := uniformBounds k F argumentInProof_439 τ valuationSubringRatFunc_4 u i natDegreeBound
   let _ : Algebra k valuationSubringRatFunc_4 := ((algebraMap k F).codRestrict valuationSubringRatFunc_4 comapInProof.2).toAlgebra
   obtain ⟨L', _, _, _, _, j', fr'⟩ := evalEqSum.2 k K submoduleZMod_8 (IsLocalRing.ResidueField valuationSubringRatFunc_4)
   obtain ⟨O, hc, hP, hs⟩ := valuationIdentity_66 j j' valuationSubringRatFunc_4 (fun _ => rfl) ⟨IsLocalRing.residue valuationSubringRatFunc_4, fun _ => rfl⟩

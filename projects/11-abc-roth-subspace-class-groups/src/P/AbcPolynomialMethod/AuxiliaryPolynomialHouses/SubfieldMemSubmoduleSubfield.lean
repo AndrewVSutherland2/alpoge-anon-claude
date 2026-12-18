@@ -5,7 +5,7 @@ namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
 open Arithmetic Arithmetic.Roth Arithmetic.Roth.Subspace
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial Arithmetic BinaryAevalXLeftTheory
 
-theorem arithmeticRothBound {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
+theorem kappa22_bounds {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
     d * explicitBounds_35 N q d t ≤ primeWittVector N q d t u ∧
     d * (explicitBounds_8 N q d t + explicitBounds_35 N q d t) ≤ primeWittVector N q d t u ∧
     d * (explicitBounds_8 N q d t + explicitBounds_27 N q d t + explicitBounds_35 N q d t) + d * explicitBounds_38 N (explicitBounds_10 N q t) (explicitBounds_27 N q d t) +

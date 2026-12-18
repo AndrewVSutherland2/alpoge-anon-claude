@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.CardIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ExpPos2
 import P.ClassFieldTheory.LSeriesContinuation.SubmoduleIdentity2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -83,4 +83,4 @@ theorem submoduleIdentity_172 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ �
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

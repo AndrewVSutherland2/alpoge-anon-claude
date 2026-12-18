@@ -55,7 +55,7 @@ theorem inlIff_5 {l l' : SubMatrixWordWordData A σ} {J : ℕ} {x} : x ∈ (subI
   rfl
 
 theorem wordInProof_5 (l l' : SubMatrixWordWordData A σ) (J : ℕ) : A.IsStepGenerated (subInProof_158 l l' J) :=
-  submoduleSystemInf (submoduleSystemDirectSumSubmodules (l.word J) (l'.word J)) (comapSubmoduleSub _ subInProof_21)
+  submoduleSystemInf (submoduleSystemDirectSumSubmodules (l.word J) (l'.word J)) (comapSub _ subInProof_21)
 
 def cellLeExp (l l' : SubMatrixWordWordData A σ) : SubMatrixWordWordData A σ :=
   subringLinearMap (subInProof_158 l l') (fun J => Matrix.fromCols 0 (l'.t J)) (wordInProof_5 l l') (filterLeMul_4 l l') (existsFilterMatrix_3 l l')
@@ -71,7 +71,7 @@ theorem belowIffMatrixGtLe (l l' : SubMatrixWordWordData A σ) : l' ≤ xGtFromC
     exact ⟨⟨(l.S J).1.zero_mem, hx⟩, by simp [← Pi.zero_def]⟩⟩
 
 theorem lBound_13 (l l' : SubMatrixWordWordData A σ) : cellLeExp l l' ≤ l :=
-  belowIff_3.2 ⟨_, (selGt fun _ => .inl).existsCharZeroIsAlgClosed, .of_forall fun J x hx => by
+  belowIff_3.2 ⟨_, (selGt fun _ => .inl).neg, .of_forall fun J x hx => by
     rw [arithmeticActionIdentity_11, arithmeticActionIdentity_7, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, map_neg]
     exact ⟨(l.S J).1.neg_mem (inlIff_5.1 hx).1.1, eq_neg_of_add_eq_zero_right (inlIff_5.1 hx).2⟩⟩
 
@@ -93,13 +93,13 @@ theorem WordCondition.cellLeExp {l l' : SubMatrixWordWordData A σ} (h : l.WordC
   obtain ⟨φ', hφ'⟩ := h'
   obtain ⟨g, hg, e⟩ := belowIff.1 ((lBoundSubNonnegLe o (neg_le_neg (le_max_left φ φ'))).trans hφ)
   obtain ⟨g', hg', e'⟩ := belowIff.1 ((lBoundSubNonnegLe o (neg_le_neg (le_max_right φ φ'))).trans hφ')
-  refine ⟨max φ φ', belowIff_2.2 ⟨_, hg.existsCharZeroIsAlgClosed.matrixGt_20 hg', ?_⟩⟩
+  refine ⟨max φ φ', belowIff_2.2 ⟨_, hg.neg.matrixGt_20 hg', ?_⟩⟩
   filter_upwards [e, e'] with J e e' x hx
   rw [arithmeticActionEqElim, arithmeticActionIdentity_11, inlIff_5, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, Sum.elim_comp_inl, Sum.elim_comp_inr,
     map_neg, ← (e x hx).2, ← (e' x hx).2]
   exact ⟨⟨⟨(l.S J).1.neg_mem (e x hx).1, (e' x hx).1⟩, neg_add_cancel _⟩, (e' x hx).2⟩
 
-theorem submoduleSystemEqMatrix_3 (d : ArakelovDegree A) {ι ι' : Type} [Fintype ι] [Fintype ι'] {S : A.M.Sub ι} {S' : A.M.Sub ι'}
+theorem rationalMapDegreeDefect_kernel_eq (d : ArakelovDegree A) {ι ι' : Type} [Fintype ι] [Fintype ι'] {S : A.M.Sub ι} {S' : A.M.Sub ι'}
     (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t : Matrix Unit ι ℚ} (t' : Matrix Unit ι' ℚ)
     (ht : (S.map t : A.M.Sub Unit) = ⊤) :
     d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (Matrix.fromCols t t') ⊥) (Matrix.fromCols 0 t') =
@@ -109,7 +109,7 @@ theorem submoduleSystemEqMatrix_3 (d : ArakelovDegree A) {ι ι' : Type} [Fintyp
   set pr : Matrix ι' (ι ⊕ ι') ℚ := Matrix.fromCols 0 1 with hpr
   have arithmeticActionIdentity_36 : ∀ x, ArithmeticProofFramework.arithmeticAction A.M.W pr x = fun k => x (.inr k) := fun x => by
     rw [arithmeticActionIdentity_6, arithmeticActionEqZero, arithmeticActionEqEval, zero_add]
-  have wK : A.IsStepGenerated K := submoduleSystemInf (submoduleSystemDirectSumSubmodules hS hS') (comapSubmoduleSub _ subInProof_21)
+  have wK : A.IsStepGenerated K := submoduleSystemInf (submoduleSystemDirectSumSubmodules hS hS') (comapSub _ subInProof_21)
   have mul : t' * pr = Matrix.fromCols 0 t' := by simp [hpr, Matrix.mul_fromCols]
   have gEqInl : (K.map pr : A.M.Sub ι') = S' := by
     refine SubmoduleSystem.Sub.ext fun y => ⟨fun ⟨x, hx, e⟩ => ?_, fun hy => ?_⟩
@@ -121,18 +121,18 @@ theorem submoduleSystemEqMatrix_3 (d : ArakelovDegree A) {ι ι' : Type} [Fintyp
       exact add_eq_zero_iff_eq_neg.2 e
   have ker : K ⊓ SubmoduleSystem.Sub.comap (t' * pr) ⊥ = directSumSubspace (S ⊓ SubmoduleSystem.Sub.comap t ⊥) (S' ⊓ SubmoduleSystem.Sub.comap t' ⊥) := by
     refine SubmoduleSystem.Sub.ext fun x => ?_
-    simp only [hK, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_6, arithmeticActionIdentity, arithmeticActionIdentity_36]
+    simp only [hK, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_6, arithmeticActionIdentity, arithmeticActionIdentity_36]
     exact ⟨fun ⟨⟨h, e⟩, e'⟩ => ⟨⟨h.1, by simpa [e'] using e⟩, h.2, e'⟩,
       fun ⟨h, h'⟩ => ⟨⟨⟨h.1, h'.1⟩, by rw [h.2, h'.2, add_zero]⟩, h'.2⟩⟩
   have zero : ∀ {X : A.M.Sub ι} {X' : A.M.Sub ι'}, A.IsStepGenerated X → A.IsStepGenerated X' → d.rationalMapDegreeDefect (directSumSubspace X X') pr = 0 := by
     intro X X' hX hX'
-    have := d.matrixEqSubmoduleSystem hX hX' (0 : Matrix Unit ι ℚ) 0 (by simp)
+    have := d.rationalMapDegreeDefect_fromCols hX hX' (0 : Matrix Unit ι ℚ) 0 (by simp)
     rw [Matrix.fromCols_zero, d.valueEqZero_62 hX (by simp), d.valueEqZero_62 (submoduleSystemDirectSumSubmodules hX hX') (by simp),
-      SubmoduleSystem.Sub.comapSubmoduleEqTop, inf_top_eq] at this
+      SubmoduleSystem.Sub.comapEqTop, inf_top_eq] at this
     linarith
-  have h₁ := d.matrixEqSubmoduleSystem hS hS' t t' (ht ▸ le_top)
-  have h₂ := d.submoduleSystemEqSub_2 wK t' pr
-  rw [ker, zero (submoduleSystemInf hS (comapSubmoduleSub _ subInProof_21)) (submoduleSystemInf hS' (comapSubmoduleSub _ subInProof_21)), gEqInl, mul] at h₂
+  have h₁ := d.rationalMapDegreeDefect_fromCols hS hS' t t' (ht ▸ le_top)
+  have h₂ := d.rationalMapDegreeDefect_mul wK t' pr
+  rw [ker, zero (submoduleSystemInf hS (comapSub _ subInProof_21)) (submoduleSystemInf hS' (comapSub _ subInProof_21)), gEqInl, mul] at h₂
   linarith
 
 variable {d : ArakelovDegree A} (R : (linearIndependentEqInl d σ).Real)
@@ -160,7 +160,7 @@ theorem leInfMonoEq {l l' : SubMatrixWordWordData A σ} (h : l.WordCondition) (h
       (a := ⟨_, hWord_4⟩) (b := ⟨_, mem⟩ ⊓ ⟨_, mem'⟩) le ?_)
     exact (eq_sub_of_add_eq' cNePow).le.trans integralIdentity.ge
   · filter_upwards [h.subEqTop_9] with J hJImpl
-    rw [cellLeExp, xGtFromCols, equivFinEquivEq, equivFinEquivEq, subInProof_158, submoduleSystemEqMatrix_3 d (l.word J) (l'.word J) _ hJImpl, sub_div, add_div]
+    rw [cellLeExp, xGtFromCols, equivFinEquivEq, equivFinEquivEq, subInProof_158, rationalMapDegreeDefect_kernel_eq d (l.word J) (l'.word J) _ hJImpl, sub_div, add_div]
 
 theorem monoActLe (g : ℕ → renamingGroup MixedAlphabetIndex) {l l' : SubMatrixWordWordData A σ} (h : l ≤ l') : valuationStrictBound g l ≤ valuationStrictBound g l' := by
   obtain ⟨k, hk, e⟩ := h

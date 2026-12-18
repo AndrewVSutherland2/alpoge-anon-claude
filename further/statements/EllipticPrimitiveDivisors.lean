@@ -9,7 +9,7 @@ set_option maxSynthPendingDepth 3
 `y² = x³ + Ax + B` with `A, B ∈ ℤ`, `4A³ + 27B² ≠ 0` and `IsScalingMinimal A B` (required at every prime,
 2 and 3 included), every non-torsion rational point `P` and every `n ≥ N`, some prime divides the denominator
 of `x(nP)` but not the denominator of `x(mP)` for any `0 < m < n`.
-Proved in the source as `Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.exists_ellipticPrimitiveDivisor`
+Proved in the source as `Arithmetic.AckermannBounds.ExplicitConsequences.exists_ellipticPrimitiveDivisor`
 (project 05). -/
 
 namespace EllipticPrimitiveDivisors

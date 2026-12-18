@@ -10,7 +10,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField IsDedekindDomain Module AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField IsDedekindDomain Module AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 variable {F : Type} [Field F] [NumberField F]
 
@@ -147,7 +147,7 @@ theorem liftCondition_170 : LiftCondition_177 := by
   set Y : Finset F := Finset.univ.image p ∪ Finset.univ.image q ∪
     Finset.univ.image (fun ijImpl : Fin M × Fin M => p ijImpl.1 - p ijImpl.2) ∪
     Finset.univ.image (fun ijImpl : Fin M × Fin M => q ijImpl.1 - q ijImpl.2) with hY
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := (Real.log_le_sub_one_of_pos two_pos).trans (by norm_num)
+  have argumentInProof_397 : Real.log 2 ≤ 1 := (Real.log_le_sub_one_of_pos two_pos).trans (by norm_num)
   have hFinrankIdentity : ∀ y ∈ Y, ht y ≤ 2 * g + 1 := by
     intro y hy
     simp only [hY, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and,
@@ -189,10 +189,10 @@ theorem liftCondition_170 : LiftCondition_177 := by
     omega
   have hG' : 2 * (2 * g + 2 * g ^ 2) * (2 * g + 1) ≤ G' g := by
     have h2 := hG.1.powBoundInProof_7 g
-    have hg2 : g ≤ G^[2] g := hG.1.bLePow 2 g
-    have h3 := hG.1.mulLeMax h2 hg2
-    have h4 := hG.1.mulLeMax h3 (hG.1.bLePow 3 g)
-    have h5 := hG.1.mulLeMax h4 (hG.1.bLePow 4 g)
+    have hg2 : g ≤ G^[2] g := hG.1.le_iterate 2 g
+    have h3 := hG.1.mul_le_iterate_succ h2 hg2
+    have h4 := hG.1.mul_le_iterate_succ h3 (hG.1.le_iterate 3 g)
+    have h5 := hG.1.mul_le_iterate_succ h4 (hG.1.le_iterate 4 g)
     exact (powLeMul_70 g).trans (hG.le h5 (by norm_num))
   have hSLeSubmoduleCompletion : logIdeal_2 S ≤ G' g := by
     refine hS.trans (le_trans ?_ (Nat.cast_le.2 hG'))

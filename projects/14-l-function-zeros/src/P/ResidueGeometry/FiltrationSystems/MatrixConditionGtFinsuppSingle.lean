@@ -17,7 +17,7 @@ variable {p m : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDi
 namespace PrimePowerFiltrationSystem
 include ok
 
-theorem coneLam_2 (g : stableGLModPow p m) : SmulBoxMatrixInfixlData {y | Cone (S.wittVectorLow γ lam ι '' {N | ArithmeticCondition g N}) y} where
+theorem coneLam_2 (g : stableGLModPow p m) : IsPairingAdditiveCone {y | Cone (S.wittVectorLow γ lam ι '' {N | ArithmeticCondition g N}) y} where
   zero := .zero
   smul c _ h := .smul c h
   box _ h _ h' := .box h h'

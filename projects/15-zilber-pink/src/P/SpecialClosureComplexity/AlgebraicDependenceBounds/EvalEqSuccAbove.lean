@@ -27,13 +27,13 @@ theorem logLeNatAbs (fr : CharZeroIsAlgClosedCondition_8) : LogCondition_5 := fu
   replace p := ((p.add p).add (valuationSubringInProof.const 2)).pow c
   obtain ⟨c', h2⟩ := ((((valuationSubringInProof.idImpl.pow e).mul p).add p).add ((((valuationSubringInProof.const e).mul valuationSubringInProof.idImpl).add (valuationSubringInProof.const 1)).mul valuationSubringInProof.idImpl)).exists
   refine ⟨c', fun κ _ ω j o o' q Q w B hn h => ?_⟩
-  obtain ⟨LatticeSubmoduleCondition, placeValuation_2, constantZeroImpl⟩ := h.num
+  obtain ⟨LatticeSubmoduleCondition, placeValuation_2, argumentInProof_141⟩ := h.num
   obtain ⟨X, hX⟩ : ∃ X : ℝ, X = _ := ⟨_, rfl⟩
   choose! d d0 hd le using fun f r => h1 κ ω j o o' q Q w B hn h f r X hX
   have xNeZeroIsHomogeneousXNotMem : 0 ≤ X := hX ▸ by positivity
   have valuationLePow : (Q ^ e : ℕ) * X + X + (e * w + 1 : ℕ) * (Q : ℝ) ≤ (Q + B + 2) ^ c' := by
     refine le_trans ?_ ((le_abs_self _).trans (h2 _ (by positivity)))
-    have a : (Q : ℝ) ≤ Q + B := le_add_of_nonneg_right constantZeroImpl
+    have a : (Q : ℝ) ≤ Q + B := le_add_of_nonneg_right argumentInProof_141
     have a' : (w : ℝ) ≤ Q + B := (Nat.cast_le.2 placeValuation_2).trans a
     rw [hX, add_comm B]
     push_cast

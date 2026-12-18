@@ -18,7 +18,7 @@ import P.EffectiveVojtaInequality.WittTaylorExpansion.EtaleLamElim2
 import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition6
 import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition2
 import P.EffectiveVojtaInequality.SizeCalculusRules.ArithmeticBoundedDegree
-import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition2
+import P.EffectiveVojtaInequality.ModelProximityRelations.IterateMono
 import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHc
 import P.EffectiveVojtaInequality.ModelProximityRelations.AevalEqRange
 import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition7
@@ -147,7 +147,7 @@ import P.EffectiveVojtaInequality.FunctionFieldDerivations.HunitNotLt
 import P.EffectiveVojtaInequality.FunctionFieldDerivations.Derivation
 import P.EffectiveLogDerivatives.AckermannBounds.VojtaBoundBlockSize
 
-namespace Arithmetic.VojtaEffective.ClosedImpl
+namespace Arithmetic.VojtaEffective.AckermannConstant
 
 open Arithmetic Arithmetic.V Arithmetic.V.EffectiveForm
 
@@ -236,4 +236,4 @@ theorem ackInProof_16 : MvPolynomialIsHomogeneousCondition_11 ackInProof_2 (atSu
 
 theorem ackInProof_17 : AbcStatementPairCondition ackInProof_2 (atSum ackInProof_2) := ackInProof_14.2.2.2.2.2
 
-end Arithmetic.VojtaEffective.ClosedImpl
+end Arithmetic.VojtaEffective.AckermannConstant

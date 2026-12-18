@@ -107,7 +107,7 @@ theorem zModIdentity_15 {k M : ℕ} [NeZero k] [NeZero M] (E : MixedSampleSpace 
 theorem indepGt_9 {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} (Z : ∀ i, MixedSampleSpace → Γ i)
     (hZImpl : ∀ i, Loc (Z i)) (Θ : Type) [Fintype Θ] [Nonempty Θ] :
     ∃ W : MixedSampleSpace → Θ, IsUniformLocal W ∧ Indep (fun o i => Z i o) W := by
-  obtain ⟨W, hW, hi⟩ := ArithmeticProofFramework.ResidueGeometry.isRatLeSqrt Θ (ArithmeticProofFramework.ResidueGeometry.Loc.productSubmodules hZImpl)
+  obtain ⟨W, hW, hi⟩ := ArithmeticProofFramework.ResidueGeometry.isRatLeSqrt Θ (ArithmeticProofFramework.ResidueGeometry.Loc.pi hZImpl)
   exact ⟨W, hW, hi.symm⟩
 
 theorem injectiveGt_6 {Θ Γ : Type} [Fintype Θ] [DecidableEq Θ] [Fintype Γ] [DecidableEq Γ] (W : MixedSampleSpace → Θ)
@@ -116,7 +116,7 @@ theorem injectiveGt_6 {Θ Γ : Type} [Fintype Θ] [DecidableEq Θ] [Fintype Γ] 
       Function.Injective (fun θ => (h θ, C θ)) := by
   exact DivEqOfEqMulLeftSigmaEquivProdTheory.injectiveGt_6 W hW h hH
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L}
 
 theorem infinitePlaceLeCard {q : ℕ} [NeZero q] (X : MixedSampleSpace → expIdentity w.D q) {Δ : Type} [Fintype Δ] (Z : MixedSampleSpace → Δ)
     (hXZ : IsUniformLocal (pairVariables X Z)) (infinitePlaceInProof : Δ → 𝓞 L) {MvPolynomialCardCondition_2 : ℕ} (hB : ∀ δ, univSup_2 (w.linearIndependentMemSubmodule 1) (infinitePlaceInProof δ) ≤ MvPolynomialCardCondition_2) :

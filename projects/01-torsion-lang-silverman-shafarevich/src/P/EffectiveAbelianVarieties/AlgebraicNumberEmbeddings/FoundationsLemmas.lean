@@ -1,7 +1,7 @@
 import P.EffectiveAbelianVarieties.QuasiPeriodicFunctions.SpecMap
 import P.EffectiveAbelianVarieties.AnalyticCones.FinInf
 import P.EffectiveAbelianVarieties.ComplexUniformization.Chart
-import P.EffectiveAbelianVarieties.ComplexUniformization.RelativeInequalityAt
+import P.EffectiveAbelianVarieties.ComplexUniformization.HasHomogeneousCoords
 import P.EffectiveAbelianVarieties.ComplexUniformization.TopLeSpec
 import P.EffectiveAbelianVarieties.ComplexUniformization.EvalEqProd
 import P.EffectiveAbelianVarieties.ComplexUniformization.ProdGt
@@ -99,7 +99,7 @@ import P.EffectiveAbelianVarieties.ComplexTori.AddSubgroupIntermediateField
 import P.EffectiveAbelianVarieties.ComplexTori.IsOpenIsConnectedCondition
 import P.EffectiveAbelianVarieties.ComplexTori.DistBound
 import P.EffectiveAbelianVarieties.ComplexTori.PosDecAltData
-import P.EffectiveAbelianVarieties.ComplexTori.ExistsExpSymAddSubgroup
+import P.EffectiveAbelianVarieties.ComplexTori.ExistsHasHomogeneousCoordsXIdentity
 import P.EffectiveAbelianVarieties.ComplexTori.TopLeXIdentity
 import P.EffectiveAbelianVarieties.AnalyticCones.QuotientAddGroupMkSurjective
 import P.EffectiveAbelianVarieties.AnalyticCones.PadicAlgClEqOne
@@ -114,7 +114,7 @@ import P.EffectiveAbelianVarieties.AnalyticCones.HasMapToMul
 import P.EffectiveAbelianVarieties.QuasiPeriodicFunctions.IsOpenEmbeddingAway
 import P.EffectiveAbelianVarieties.EtaleCoordinates.ToMulProductMap
 import P.EffectiveAbelianVarieties.AnalyticCones.XIdentityEqSpecMap
-import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.Invariant
+import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.IsGaloisAlgebraicNumbers
 import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.FinitePlaceIsUnramifiedIn
 import P.EffectiveAbelianVarieties.AnalyticCones.PowIdentity
 import P.EffectiveAbelianVarieties.AnalyticCones.ZIdentity

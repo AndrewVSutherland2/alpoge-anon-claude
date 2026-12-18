@@ -38,7 +38,7 @@ theorem zModIdentity_56 {H N' : ℕ} (hH : 2 ≤ H) (hN : 2 ≤ N') [NeZero (H *
     obtain ⟨h1, h2⟩ := mulNonneg_4 hH hN o
     rw [ZMod.val_intCast]
     exact Int.emod_eq_of_lt h1 (by exact_mod_cast h2)
-  refine ⟨fun o => (submoduleInProof_92 H N' o : ZMod (H * N')), ⟨(hU.1.rootSharpMordellConjecture hf).comp _, fun c => ?_⟩, ?_⟩
+  refine ⟨fun o => (submoduleInProof_92 H N' o : ZMod (H * N')), ⟨(hU.1.of_isDeterminedBy hf).comp _, fun c => ?_⟩, ?_⟩
   · have e1 : eventProbability (fun o => (submoduleInProof_92 H N' o : ZMod (H * N')) = c) =
         eventProbability (fun o => ((coordVar H 0 o).val : ℤ) + (H : ℤ) * ((coordVar N' 1 o).val : ℤ) + 0 = (c.val : ℤ)) := by
       refine ExportDependsOnTheory.propextSubmoduleEq fun o => ?_
@@ -185,7 +185,7 @@ theorem zModLeSubmodule_4 {H N' m : ℕ} [NeZero m] (hH : 2 ≤ H) (hN : 2 ≤ N
   have hDependsOnCoord : DependsOn (pairVariables (pairVariables (submoduleInProof_92 H N') E₁) (coordVar N' 1))
       ((((({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ (∅ ∪ ({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ U₁)) ∪ {coordIndex N' 1} : Finset MixedAlphabetIndex)) : Set MixedAlphabetIndex) :=
     ExportDependsOnTheory.dependsOnInProof (ExportDependsOnTheory.dependsOnInProof hDependsOnEqBy_4 hDependsOnIdentity_12) (AbsSubLeExpectEqSumDivCardTheory.dependsOnCoord N' 1)
-  have memComplSingletonIff : coordIndex N' 2 ≠ coordIndex H 0 := by
+  have argumentInProof_436 : coordIndex N' 2 ≠ coordIndex H 0 := by
     intro h; have := congrArg Prod.snd h; simp [coordIndex] at this
   have h21 : coordIndex N' 2 ≠ coordIndex N' 1 := by
     intro h; have := congrArg Prod.snd h; simp [coordIndex] at this
@@ -194,7 +194,7 @@ theorem zModLeSubmodule_4 {H N' m : ℕ} [NeZero m] (hH : 2 ≤ H) (hN : 2 ≤ N
       ((({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ (∅ ∪ ({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ U₁)) ∪ {coordIndex N' 1}) := by
     rw [Finset.disjoint_singleton_left]
     simp only [Finset.mem_union, Finset.mem_singleton, Finset.notMem_empty, false_or, not_or]
-    exact ⟨⟨⟨memComplSingletonIff, h21⟩, ⟨memComplSingletonIff, h21⟩, h2U⟩, h21⟩
+    exact ⟨⟨⟨argumentInProof_436, h21⟩, ⟨argumentInProof_436, h21⟩, h2U⟩, h21⟩
   have hind : Indep (coordVar N' 2) (pairVariables (pairVariables (submoduleInProof_92 H N') E₁) (coordVar N' 1)) :=
     indepInProof (AbsSubLeExpectEqSumDivCardTheory.dependsOnCoord N' 2) hDependsOnCoord hdis
   obtain ⟨E', hEImpl, hHA, hSubmoduleBound_2⟩ := AbsSubLeExpectEqSumDivCardTheory.subgroupEquivEqApp (m := m) hmN (AbsSubLeExpectEqSumDivCardTheory.coordInProof_2 hN 2) hind

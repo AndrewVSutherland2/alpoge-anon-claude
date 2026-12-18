@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 public import P.RationalPointApproximation.BoxShearEstimates.AddBound
 public import P.RationalPointApproximation.BoxShearEstimates.SubmoduleBound
@@ -76,14 +76,14 @@ private theorem powBoundInProof_466 {T M : ℝ} (hT : 100 ≤ T) (hM : T ≤ M) 
   nlinarith
 
 private theorem inlSymmApplyApplyEq {σ : Type} [Fintype σ] [DecidableEq σ] (e : InjectiveElimCondition Unit Empty σ) {Q : σ → ℕ}
-    (u : ℤ) (X : Box Q) : e.mvPolynomialDvdAeval u X (e.lo ()) = X (e.lo ()) := by
+    (u : ℤ) (X : Box Q) : e.boxShearEquiv u X (e.lo ()) = X (e.lo ()) := by
   have hslImpl : e.symm (e.lo ()) = Sum.inl ((), 1) := e.symm_apply_apply _
-  simp [InjectiveElimCondition.mvPolynomialDvdAeval, InjectiveElimCondition.boxInProof_10, hslImpl]
+  simp [InjectiveElimCondition.boxShearEquiv, InjectiveElimCondition.boxInProof_10, hslImpl]
 
 private theorem addBound_118 {σ : Type} [Fintype σ] [DecidableEq σ] (e : InjectiveElimCondition Unit Empty σ) {Q : σ → ℕ}
     [∀ α, NeZero (Q α)] {u : ℤ} {H K : ℝ} (hK : 0 < K) (hu : (|u| : ℝ) ≤ H)
     (hQ : H * K * Q (e.lo ()) ≤ Q (e.up ())) {B : MixedSampleSpace → Box Q} (hB : IsUniformLocal B) :
-    eventProbability (fun o => ((e.mvPolynomialDvdAeval u (B o) (e.up ())).val : ℤ) ≠
+    eventProbability (fun o => ((e.boxShearEquiv u (B o) (e.up ())).val : ℤ) ≠
       ((B o (e.up ())).val : ℤ) + u * ((B o (e.lo ())).val : ℤ)) ≤ K⁻¹ := by
   classical
   have hYLePow : IsUniformLocal fun o => B o (e.up ()) := evalAddMonoidHomZModGt_2 hB _
@@ -102,7 +102,7 @@ private theorem addBound_118 {σ : Type} [Fintype σ] [DecidableEq σ] (e : Inje
   rcases le_or_gt 0 u with h0 | h0
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le h0
     have key : ∀ Z : Box Q, ¬ (Q (e.up ()) ≤ (Z (e.up ())).val + m * Q (e.lo ())) →
-        ((e.mvPolynomialDvdAeval (m : ℤ) Z (e.up ())).val : ℤ) = ((Z (e.up ())).val : ℤ) + (m : ℤ) * ((Z (e.lo ())).val : ℤ) := by
+        ((e.boxShearEquiv (m : ℤ) Z (e.up ())).val : ℤ) = ((Z (e.up ())).val : ℤ) + (m : ℤ) * ((Z (e.lo ())).val : ℤ) := by
       intro Z hZImpl
       rw [not_le] at hZImpl
       have hxl : (Z (e.lo ())).val < Q (e.lo ()) := ZMod.val_lt _
@@ -127,7 +127,7 @@ private theorem addBound_118 {σ : Type} [Fintype σ] [DecidableEq σ] (e : Inje
       _ ≤ K⁻¹ := hfin
   · obtain ⟨m, hm'⟩ : ∃ m : ℕ, u = -(m : ℤ) := ⟨u.natAbs, by omega⟩
     have key : ∀ Z : Box Q, ¬ ((Z (e.up ())).val < m * Q (e.lo ())) →
-        ((e.mvPolynomialDvdAeval u Z (e.up ())).val : ℤ) = ((Z (e.up ())).val : ℤ) + u * ((Z (e.lo ())).val : ℤ) := by
+        ((e.boxShearEquiv u Z (e.up ())).val : ℤ) = ((Z (e.up ())).val : ℤ) + u * ((Z (e.lo ())).val : ℤ) := by
       intro Z hZImpl
       rw [not_lt] at hZImpl
       have hxl : (Z (e.lo ())).val < Q (e.lo ()) := ZMod.val_lt _
@@ -170,10 +170,10 @@ theorem powBoundInProof_172 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
       sc.ω.EvalGtNcardCondition (sc.T ^ c₁)⁻¹ (fun P =>
         ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), SubmoduleCondition_2 sc.τ E (fun α => lieLeNorm fun o => B o α) →
           dist (w.A.reduceFiltration P ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y B))
-              (w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
-                E (e.lo ()) ω) ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ (sc.T ^ c₁)⁻¹ ∧
-            |(w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
-                E (e.lo ()) ω) ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))).firstMoment| ≤ (sc.T ^ c₁)⁻¹) := by
+              (w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
+                E (e.lo ()) ω) ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ (sc.T ^ c₁)⁻¹ ∧
+            |(w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
+                E (e.lo ()) ω) ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))).firstMoment| ≤ (sc.T ^ c₁)⁻¹) := by
   refine ⟨4 * (c₁ + 2), ?_⟩
   intro c hc σ _ _ w sc e Q _ st J u H hH hu hMatrixBound he B hB
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -208,13 +208,13 @@ theorem powBoundInProof_172 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
     have h0 : 0 ≤ sc.e / sc.T := by positivity
     have h3 : (sc.e / sc.T) ^ 4 ≤ sc.e / sc.T := pow_le_of_le_one h0 h2 (by norm_num)
     linarith [sc.hPowBound_2]
-  set submoduleExpIdentity_32 : MixedSampleSpace → ZMod (Q (e.up ())) := fun o => e.mvPolynomialDvdAeval u (B o) (e.up ()) with submoduleZMod_159
+  set submoduleExpIdentity_32 : MixedSampleSpace → ZMod (Q (e.up ())) := fun o => e.boxShearEquiv u (B o) (e.up ()) with submoduleZMod_159
   set hExpIdentityIdentity : MixedSampleSpace → ZMod (Q (e.lo ())) := fun o => B o (e.lo ()) with neZeroIffExists_8
-  have hSU : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (B o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hB
+  have hSU : IsUniformLocal fun o => e.boxShearEquiv u (B o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hB
   have hXLeExp : IsUniformLocal submoduleExpIdentity_32 := evalAddMonoidHomZModGt_2 hSU (e.up ())
   have hExpLeMul_4 : IsUniformLocal hExpIdentityIdentity := evalAddMonoidHomZModGt_2 hB (e.lo ())
   have hY : (famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y B = (J (e.up ())).Y submoduleExpIdentity_32 ⊞₂ (J (e.lo ())).Y hExpIdentityIdentity := by
-    have h : (fun o => e.mvPolynomialDvdAeval u (B o) (e.lo ())) = hExpIdentityIdentity := funext fun o => inlSymmApplyApplyEq e u (B o)
+    have h : (fun o => e.boxShearEquiv u (B o) (e.lo ())) = hExpIdentityIdentity := funext fun o => inlSymmApplyApplyEq e u (B o)
     rw [← h]
     exact MeasureTheoryBigOperatorsTheory_2.famIdentity_7 e _ _
   obtain ⟨yx, hyx, hdx⟩ := (J (e.up ())).approx submoduleExpIdentity_32 hXLeExp
@@ -258,10 +258,10 @@ theorem powBoundInProof_172 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
         have h1 : ((c₁ : ℝ) + 2) * Real.log sc.T ≤ ((c₁ : ℝ) + 2) * sc.G :=
           mul_le_mul_of_nonneg_left hLogBound_37 (by positivity)
         linarith
-      have hAlgebraMapNeZero : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+      have argumentInProof_405 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
       have hc3 : (0 : ℝ) ≤ (c₁ : ℝ) + 3 := by positivity
       have k1Impl : 10 ^ 4 * (sc.G + sc.G + 1) * Real.log S ≤ 10 ^ 4 * (3 * sc.G) * (((c₁ : ℝ) + 3) * sc.G) := by
-        apply mul_le_mul _ hLogBound_40 hAlgebraMapNeZero (by positivity)
+        apply mul_le_mul _ hLogBound_40 argumentInProof_405 (by positivity)
         linarith
       have k2Impl : sc.G + sc.G ≤ ((c₁ : ℝ) + 3) * sc.G ^ 2 := by
         have h1 : sc.G ≤ sc.G ^ 2 := by nlinarith
@@ -321,7 +321,7 @@ theorem powBoundInProof_172 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
       calc eventProbability (fun o => subringIdentityIdentity_14 o ≠ submoduleInProof_2 _ (lieLeNorm submoduleExpIdentity_32) o) ≤
             eventProbability (fun o => (E (e.up ()) o ≠ submoduleInProof_2 _ (lieLeNorm fun o => B o (e.up ())) o ∨
               E (e.lo ()) o ≠ submoduleInProof_2 _ (lieLeNorm fun o => B o (e.lo ())) o) ∨
-              ((e.mvPolynomialDvdAeval u (B o) (e.up ())).val : ℤ) ≠
+              ((e.boxShearEquiv u (B o) (e.up ())).val : ℤ) ≠
                 ((B o (e.up ())).val : ℤ) + u * ((B o (e.lo ())).val : ℤ)) := by
             refine unfoldMeasureRealMonoLe_7 fun o h => ?_
             by_contra hn
@@ -348,23 +348,23 @@ theorem powBoundInProof_172 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
         (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32) ⊞₂ w.A.reduceFiltration P ((J (e.lo ())).Y hExpIdentityIdentity)) ≤ sc.e + sc.e :=
       (distBound _ _ _ _).trans (add_le_add ((w.distBound_9 P _ _).trans hdx) ((w.distBound_9 P _ _).trans hdy))
     have mulLePow : dist (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32) ⊞₂ w.A.reduceFiltration P ((J (e.lo ())).Y hExpIdentityIdentity))
-        (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))) ≤
+        (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))) ≤
         (sc.e + 4 * toFunToLex (2 * τ') sc.T) + (sc.e + 4 * toFunToLex (2 * τ') sc.T) :=
       (distBound _ _ _ _).trans (add_le_add hxE nonnegativeGt)
     have d := dist_triangle4 (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32 ⊞₂ (J (e.lo ())).Y hExpIdentityIdentity)) (w.A.reduceFiltration P z)
-      (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43) (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ())))
+      (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43) (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ())))
     have hDistTriangleIdentity_2 := dist_triangle (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43)
       (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32) ⊞₂ w.A.reduceFiltration P ((J (e.lo ())).Y hExpIdentityIdentity))
-      (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ())))
+      (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ())))
     have hAevalDistinct_4 : toFunToLex (2 * τ') sc.T ≤ M⁻¹ / 2 := by rw [matrixInProof_983]; exact hk
     have hdist : dist (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32 ⊞₂ (J (e.lo ())).Y hExpIdentityIdentity))
-        (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ t := by
+        (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ t := by
       linarith
     rw [hY]
     refine ⟨hdist, ?_⟩
     have hResEqMatrixIdentity : totalRank ((w.A.res P).M.Sub Unit) = 1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.matrixIdentity_7 (w.A.res P)
     have hm := ArithmeticProofFramework.L2Filtration.subLeDist_2 hResEqMatrixIdentity (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32 ⊞₂ (J (e.lo ())).Y hExpIdentityIdentity))
-      (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ())))
+      (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ())))
     rw [(resIdentity_2 P _).1, ArithmeticProofFramework.L2Filtration.addIdentity, (J (e.up ())).mean submoduleExpIdentity_32 hXLeExp, (J (e.lo ())).mean hExpIdentityIdentity hExpLeMul_4, add_zero,
       zero_sub, abs_neg] at hm
     exact hm.trans hdist

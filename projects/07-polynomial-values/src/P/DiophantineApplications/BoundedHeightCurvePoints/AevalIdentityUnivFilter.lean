@@ -172,8 +172,8 @@ private lemma univFilterLeLog [Nonempty (Fin n)] (β : Fin n → L) (hβ : ∀ a
   rw [← hQeq, ← hE] at hleInProof
   have hQPos : 0 < V Q := V.pos hQ
   have hM : 0 < V (β a₀) := V.pos (hβ a₀)
-  have differentiableOnEqExp := Real.log_le_log hQPos hleInProof
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log hQPos hleInProof
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at argumentInProof_397
   rw [hsup, map_mul, map_inv₀, map_pow, Real.log_mul (by positivity) (by positivity), Real.log_inv,
     Real.log_pow]
   linarith

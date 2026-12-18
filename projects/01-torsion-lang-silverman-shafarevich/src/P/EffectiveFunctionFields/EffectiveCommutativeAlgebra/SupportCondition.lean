@@ -210,12 +210,12 @@ theorem hGGInjective : LiftEtaleCoordinatesCondition_4 := by
     exact hH0 ((optionEquivLeft ℤ E.τ).injective (h.trans (map_zero _).symm))
   have hQe : Q.eval q = 0 := by rw [optionEquivLeftEqAeval_9, hP0]
   have hG := hGG'.1
-  have h1 : g + 1 ≤ G^[1] g := by simpa using hG.valuationStrictBound_2 g
+  have h1 : g + 1 ≤ G^[1] g := by simpa using hG.lt_apply g
   have h0 : g ≤ G^[1] g := (Nat.le_succ g).trans h1
-  have h2 : (g + 1) ^ g ≤ G^[2] g := hG.derivIdealSheafIterate_pow_le h1 h0
-  have h3 : g * (g + 1) ^ g ≤ G^[3] g := hG.mulLeMax (hG.up h0 (by norm_num)) h2
-  have h4 : 2 * (g * (g + 1) ^ g) ≤ G^[4] g := by rw [two_mul]; exact hG.add_memInProof h3 h3
-  have h5 : 2 * (g * (g + 1) ^ g) + g ≤ G^[5] g := hG.add_memInProof h4 (hG.up h0 (by norm_num))
+  have h2 : (g + 1) ^ g ≤ G^[2] g := hG.pow_le_iterate_succ h1 h0
+  have h3 : g * (g + 1) ^ g ≤ G^[3] g := hG.mul_le_iterate_succ (hG.up h0 (by norm_num)) h2
+  have h4 : 2 * (g * (g + 1) ^ g) ≤ G^[4] g := by rw [two_mul]; exact hG.add_le_iterate_succ h3 h3
+  have h5 : 2 * (g * (g + 1) ^ g) + g ≤ G^[5] g := hG.add_le_iterate_succ h4 (hG.up h0 (by norm_num))
   have hg : g ≤ G' g := hGG'.le h0 (by norm_num)
   have hE : 2 * (g * (g + 1) ^ g) + g ≤ G' g := hGG'.le h5 (by norm_num)
   by_cases hq0Impl : q = 0

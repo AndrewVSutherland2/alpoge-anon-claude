@@ -55,8 +55,8 @@ private lemma isOpenInProof_9 (T : ValuationAlgebraMapNatTraceDualData X n) : Is
   isOpen_ball.inter (isOpen_ne_fun (MvPolynomial.continuous_eval _) continuous_const)
 
 private lemma pullEqProj [TopologicalSpace X] (orderInProof_5 : TopologicalSpaceSpaceCondition_10) (orderInProof_6 : TopologicalSpaceMulActionCondition_9)
-    {U : SpaceMvPolynomialIsCoveringMapOnData X n} {A : TowerConstantsImpl X} {T : ValuationAlgebraMapNatTraceDualData X n} {θ : X → ℝ} {a : Fin n → ℕ} (hU : U.IsConnectedCondition) (hT : T.MonoMonotoneFiniteSetoidData U)
-    (hθ : T.IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {isOfFinOrderInProof_8 : Space n} {ρ : Fin n → ℝ}
+    {U : SpaceMvPolynomialIsCoveringMapOnData X n} {A : CoveringTower X} {T : ValuationAlgebraMapNatTraceDualData X n} {θ : X → ℝ} {a : Fin n → ℕ} (hU : U.IsConnectedCondition) (hT : T.MonoMonotoneFiniteSetoidData U)
+    (hθ : T.BoundedDiffLogNormSq θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {isOfFinOrderInProof_8 : Space n} {ρ : Fin n → ℝ}
     (hsub : starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ ⊆ ball T.c (2 * T.r)) (hO : ∀ ζ ∈ starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ, ∀ i, 0 < a i → ζ i ≠ 0)
     (j : ℕ) (z : A.GenElimCondition j) (hz : A.proj j z = T.ι isOfFinOrderInProof_8) :
     ∃ τ, (T.V.pull (A.proj j)).IsOpenDifferentiableOnCondition (starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ ∩ T.mvPolynomialEqAdjoin) τ ∧ τ isOfFinOrderInProof_8 = z ∧
@@ -98,8 +98,8 @@ private lemma pullEqProj [TopologicalSpace X] (orderInProof_5 : TopologicalSpace
       show T.V.p (A.proj j _) = ζ by rw [hπ]; exact (circleMapInProof_4.2.2 ζ hζ.2).2⟩
 
 private lemma logHbound [TopologicalSpace X] (orderInProof_5 : TopologicalSpaceSpaceCondition_10) (orderInProof_6 : TopologicalSpaceMulActionCondition_9)
-    {U : SpaceMvPolynomialIsCoveringMapOnData X n} {A : TowerConstantsImpl X} {T : ValuationAlgebraMapNatTraceDualData X n} {θ κ φ : X → ℝ} {a : Fin n → ℕ} (hU : U.IsConnectedCondition)
-    (hT : T.MonoMonotoneFiniteSetoidData U) (hθ : T.IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {j : ℕ}
+    {U : SpaceMvPolynomialIsCoveringMapOnData X n} {A : CoveringTower X} {T : ValuationAlgebraMapNatTraceDualData X n} {θ κ φ : X → ℝ} {a : Fin n → ℕ} (hU : U.IsConnectedCondition)
+    (hT : T.MonoMonotoneFiniteSetoidData U) (hθ : T.BoundedDiffLogNormSq θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {j : ℕ}
     {f : A.GenElimCondition j → ℂ} {M C hfholInProof_5 : ℝ}
     (hcan : ∀ ζ ∈ T.mvPolynomialEqAdjoin, T.J (T.ι ζ) / divNatInProof a ζ ≠ 0 ∧
       |κ (T.ι ζ) - Real.log (‖T.J (T.ι ζ) / divNatInProof a ζ‖ ^ 2)| ≤ hfholInProof_5) (hC : 0 ≤ C * M)
@@ -170,8 +170,8 @@ private lemma logHbound [TopologicalSpace X] (orderInProof_5 : TopologicalSpaceS
     simp only [hρ, mul_pow, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← pow_mul, hw]
   have hValuePos_35 : ‖T.J x‖ ^ 2 ≤ Real.exp (κ x + hfholInProof_5) * ‖divNatInProof a isOfFinOrderInProof_8‖ ^ 2 := by
     have hpos : 0 < ‖T.J x / divNatInProof a isOfFinOrderInProof_8‖ ^ 2 := by positivity
-    have differentiableOnEqExp : Real.log (‖T.J x / divNatInProof a isOfFinOrderInProof_8‖ ^ 2) ≤ κ x + hfholInProof_5 := by linarith [(abs_le.1 hκ).1]
-    have h := (Real.log_le_iff_le_exp hpos).1 differentiableOnEqExp
+    have argumentInProof_397 : Real.log (‖T.J x / divNatInProof a isOfFinOrderInProof_8‖ ^ 2) ≤ κ x + hfholInProof_5 := by linarith [(abs_le.1 hκ).1]
+    have h := (Real.log_le_iff_le_exp hpos).1 argumentInProof_397
     rw [norm_div, div_pow, div_le_iff₀ (by positivity)] at h
     exact h
   have hW : 0 < ‖divNatInProof a isOfFinOrderInProof_8‖ ^ 2 := by positivity

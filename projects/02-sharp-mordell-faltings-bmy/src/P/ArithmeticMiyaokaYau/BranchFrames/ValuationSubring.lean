@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -81,4 +81,4 @@ theorem powBoundEvalDistinct : ValRegularCondition_2 := by
   refine le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Real.iInf_nonneg fun _ => NNReal.coe_nonneg _)
     (ciInf_le (Finite.bddBelow_range _) i) w) (NNReal.coe_nonneg _)) (by exact_mod_cast h4)
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

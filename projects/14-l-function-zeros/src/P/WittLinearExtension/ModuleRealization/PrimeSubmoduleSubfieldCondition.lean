@@ -15,11 +15,11 @@ namespace ArtinLSeries.WittLinearExtension.ModuleRealization.IsAlgClosedCharZero
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArithmeticProofFramework.PrimePowerModules ArtinLSeries.WittLinearExtension
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow stableGLModPow basisVec)
 
-def ArithmeticAllDegreesFormCondition_33 : Prop := ∀ (L : Type) [CompleteRankLattice L] (x y : L2Filtration L), CondSuccCondition x y 0 → x = y
+def ArithmeticAllDegreesFormCondition_33 : Prop := ∀ (L : Type) [CompleteRankLattice L] (x y : L2Filtration L), ShiftClose x y 0 → x = y
 
 def PrimeSubfieldCondition_17 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ) (x y : Ω.F) (k : ℕ) (c : ℝ),
   k ≤ m + 1 → X.Over {N | FinrankIdentityCondition 1 0 N} x → X.Over {N | FinrankIdentityCondition 1 0 N} y →
-  CondSuccCondition ((x ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0))) ((y ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0))) c → CondSuccCondition x y c
+  ShiftClose ((x ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0))) ((y ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0))) c → ShiftClose x y c
 
 def PrimeSubfieldCondition_15 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ) (𝒩 : Set (subringInProof_5 p m)) (x : ℕ → Ω.F) (y : Ω.F),
   (∀ D, X.Over 𝒩 (x D)) → AtTopCondition_2 p x y → X.Over 𝒩 y

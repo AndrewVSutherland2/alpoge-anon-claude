@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.CountableIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace AnalyticOrderNatAtLogDerivTheory
 
@@ -32,8 +32,8 @@ private lemma analyticOrderNatAtIdentity_2 {ι : Type*} (S : Finset ι) (F : ι 
       funext s
       simp [Finset.prod_insert ha]
     rw [hfunImpl, analyticOrderNatAt_mul (hFa.analyticAt z) (hNatDegreeLeN.analyticAt z)
-      (DeductionImpl.Core.TendstoIioCondition.analyticOrderAtNeTop (F a) hFa s₀ hMemInsertSelfDistinct_2 z)
-      (DeductionImpl.Core.TendstoIioCondition.analyticOrderAtNeTop _ hNatDegreeLeN s₀ hP0 z), ih flatAlgebraMap hMemInsertOfMemDistinct, Finset.sum_insert ha]
+      (ClassFieldTheory.Core.TendstoIioCondition.analyticOrderAtNeTop (F a) hFa s₀ hMemInsertSelfDistinct_2 z)
+      (ClassFieldTheory.Core.TendstoIioCondition.analyticOrderAtNeTop _ hNatDegreeLeN s₀ hP0 z), ih flatAlgebraMap hMemInsertOfMemDistinct, Finset.sum_insert ha]
 
 private lemma supportInclusion_4 (F : ℂ → ℂ) (g : ℂ → ℝ) :
     Function.support (fun ρ : ℂ => (analyticOrderNatAt F ρ : ℝ) * g ρ) ⊆ {ρ | F ρ = 0} := by
@@ -74,4 +74,4 @@ theorem prodEqSum_20 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ)
 
 end AnalyticOrderNatAtLogDerivTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

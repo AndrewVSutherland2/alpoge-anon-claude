@@ -270,8 +270,8 @@ private lemma subIff_26 {m : ℕ} {p q : MvPolynomial (Fin r) R} :
     DegreeCoeffCondition m p q ↔ p - q ∈ idealMvPolynomial_11 R r m := by
   simp only [DegreeCoeffCondition, coeffEqZero_59, coeff_sub, sub_eq_zero]
 
-private lemma ltOfLtOfLeLe_2 {k l : ℕ} (existsDenCast : k ≤ l) : idealMvPolynomial_11 R r l ≤ idealMvPolynomial_11 R r k :=
-  fun _ hp μ hμ => hp μ (lt_of_lt_of_le hμ existsDenCast)
+private lemma ltOfLtOfLeLe_2 {k l : ℕ} (argumentInProof_398 : k ≤ l) : idealMvPolynomial_11 R r l ≤ idealMvPolynomial_11 R r k :=
+  fun _ hp μ hμ => hp μ (lt_of_lt_of_le hμ argumentInProof_398)
 
 private lemma pMembership_12 (p : MvPolynomial (Fin r) R) : p ∈ idealMvPolynomial_11 R r 0 :=
   fun _ hμ => absurd hμ (Nat.not_lt_zero _)

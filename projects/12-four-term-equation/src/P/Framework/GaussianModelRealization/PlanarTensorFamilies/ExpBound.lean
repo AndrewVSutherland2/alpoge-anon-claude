@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Slice
 
 @[expose] public section
@@ -8,7 +8,7 @@ import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Slice
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd SumFiberwiseProdNeZeroIffTheory
+open WeightedLabelledTensor SumFiberwiseProdNeZeroIffTheory
 open Flat (Vleft)
 
 theorem expBound_135 {ι : Type} [Fintype ι] {γ : ι → ℝ} {Γ g G : ℝ} (hG : 0 < G) (h : G ≤ g)
@@ -30,12 +30,12 @@ theorem expBound_135 {ι : Type} [Fintype ι] {γ : ι → ℝ} {Γ g G : ℝ} (
         rw [← sum_mul, hsplit Γ]
         gcongr
 
-theorem expBound_52 (F : Flat) (a : kroneckerMapTraceEnd) {M ι : Type} [DecidableEq M] [Fintype ι] (S : Finset a.V)
+theorem expBound_52 (F : Flat) (a : WeightedLabelledTensor) {M ι : Type} [DecidableEq M] [Fintype ι] (S : Finset a.V)
     (c : ∀ v, a.X v → M) (hc : ∀ x, a.T x ≠ 0 → ∀ u ∈ S, ∀ v ∈ S, c u (x u) = c v (x v)) {v₀ : a.V} (h₀ : v₀ ∈ S)
     {G : ℝ} (hG : 0 < G) (h : G ≤ Vleft fun v : S => a.y v) (e : ι → M)
     (hT : ∀ i, (fun x => if c v₀ (x v₀) = e i then a.T x else 0) ≠ 0) (he : Function.Injective e) :
-    ∑ i, Real.exp ((a.evalIffShift fun x => if c v₀ (x v₀) = e i then a.T x else 0).zMod_7 F / G) ≤
-      Real.exp (a.zMod_7 F / G) := by
+    ∑ i, Real.exp ((a.withTensor fun x => if c v₀ (x v₀) = e i then a.T x else 0).flatValue F / G) ≤
+      Real.exp (a.flatValue F / G) := by
   classical
   rcases isEmpty_or_nonempty ι with hι | ⟨⟨i₀⟩⟩
   · simpa using (Real.exp_pos _).le
@@ -56,9 +56,9 @@ theorem expBound_52 (F : Flat) (a : kroneckerMapTraceEnd) {M ι : Type} [Decidab
     (fun v x => if v ∈ S then c v x.1 = e x.2 else x.2 = i₀) (fun _ x => x.1) (T := a.T) (fun z hz => ?_) hp a.wt
   · have h3 := h1.trans h2
     rw [← le_div_iff₀' hg, Real.log_le_iff_le_exp (sum_pos (fun _ _ => Real.exp_pos _) ⟨i₀, mem_univ _⟩)] at h3
-    have h4 := mul_le_mul_of_nonneg_right (expBound_135 hG h h3) (Real.exp_pos (a.finsuppStrictBound / G)).le
+    have h4 := mul_le_mul_of_nonneg_right (expBound_135 hG h h3) (Real.exp_pos (a.weightOffset / G)).le
     rw [sum_mul] at h4
-    simp only [zMod_7, add_div, Real.exp_add]
+    simp only [flatValue, add_div, Real.exp_add]
     exact h4
   · have hS (v) (hvImpl : v ∈ S) : c v (z v).1 = e (z v).2 := (ite_eq_left hvImpl).mp (hz v)
     rw [sumEqSingleIteEqRightNotMem h₀]

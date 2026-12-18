@@ -39,12 +39,12 @@ private theorem isCoveringMapGt_3 {p : Z → B} (hp : IsCoveringMap p) {y : X �
       H', fun _ => rfl⟩
 
 @[instance_reducible]
-private def mulActionInProof_5 (A : TowerConstantsImpl B) (y : X → B) : MulAction A.G {q : X × A.Z // y q.1 = A.π q.2} where
+private def mulActionInProof_5 (A : CoveringTower B) (y : X → B) : MulAction A.G {q : X × A.Z // y q.1 = A.π q.2} where
   smul g q := ⟨(q.1.1, g • q.1.2), q.2.trans (A.principal.inv g q.1.2).symm⟩
   one_smul _ := Subtype.ext (Prod.ext rfl (one_smul _ _))
   mul_smul _ _ _ := Subtype.ext (Prod.ext rfl (mul_smul _ _ _))
 
-private def towerConstants_13 (A : TowerConstantsImpl B) (y : X → B) (hy : Continuous y) : TowerConstantsImpl X := by
+private def towerConstants_13 (A : CoveringTower B) (y : X → B) (hy : Continuous y) : CoveringTower X := by
   letI := mulActionInProof_5 A y
   exact
   { G := A.G
@@ -73,7 +73,7 @@ private def towerConstants_13 (A : TowerConstantsImpl B) (y : X → B) (hy : Con
     isDiag := A.isDiag
     matrixCastMulEq := A.matrixCastMulEq }
 
-private theorem towerConstants_14 (A : TowerConstantsImpl B) (y : X → B) (hy : Continuous y) (σ : ℂ → X) (P : A.G → Prop)
+private theorem towerConstants_14 (A : CoveringTower B) (y : X → B) (hy : Continuous y) (σ : ℂ → X) (P : A.G → Prop)
     (h : A.MonoFamIsClosedIInterData (y ∘ σ) P) : (towerConstants_13 A y hy).MonoFamIsClosedIInterData σ P := by
   refine h.mono fun r hr γ hγ hlift g hg => hr (fun θ => (γ θ).1.2) ?_ ?_ g ?_
   · exact (continuous_snd.comp continuous_subtype_val).comp_continuousOn hγ

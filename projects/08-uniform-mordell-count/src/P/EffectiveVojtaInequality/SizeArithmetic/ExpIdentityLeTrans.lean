@@ -87,15 +87,15 @@ private theorem polynomialEqZero_16 (hM : PolynomialMvPolynomialCondition_5) (hC
   exact ⟨⟨S.charpoly, S.charpoly_monic, boundedDegree_7 hle (hC S (2 * n) fun i j => (hSP i j).1), hS⟩,
     ⟨P.charpoly, P.charpoly_monic, boundedDegree_7 hle (hC P (2 * n) fun i j => (hSP i j).2), hP⟩⟩
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   induction n with
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact ih.trans ((Nat.le_add_right _ 2).trans (mulLePow_3 hG _))
 
-private theorem coeffLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) {m x : ℕ} (hm : m ≤ x) (hx : 2 ≤ x) :
+private theorem coeffLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m x : ℕ} (hm : m ≤ x) (hx : 2 ≤ x) :
     (m ^ 2 + 2 * m + 1) ^ 2 ≤ G x := by
   have h1 : (m ^ 2 + 2 * m + 1) ^ 2 = (m + 1) ^ 4 := by ring
   rw [h1]
@@ -144,9 +144,9 @@ theorem expIdentityLeTrans : ArithmeticEffectiveFormCondition_19 := by
         (aeval E.y c) = 0 := fun c => by simp
     obtain ⟨-, U1Impl, extInProof, hPolynomialMonicXSubC, hPolynomialMonicXSubC_2⟩ := polynomialEqZero_16 hM hC E.y n0 Wa _ _ _ hWa (Polynomial.monic_X_sub_C cbImpl)
       hBoundedDegreeIdentity_15 (polynomialMvPolynomial_37 hLeSumOfSubadditive (boundedDegree (by omega) hcb)) hCharpolyMonic (oneLeExpExp cbImpl)
-    obtain ⟨-, U2Impl, hU2Impl, hSubmodulePolynomial, hSubmodulePolynomial_2⟩ := polynomialEqZero_16 hM hC E.y n0 submoduleInProof_29 _ _ _ hsizeInProof_2 (Polynomial.monic_X_sub_C caImpl)
+    obtain ⟨-, U2Impl, argumentInProof_197, hSubmodulePolynomial, hSubmodulePolynomial_2⟩ := polynomialEqZero_16 hM hC E.y n0 submoduleInProof_29 _ _ _ hsizeInProof_2 (Polynomial.monic_X_sub_C caImpl)
       hSubmoduleEqBoundedDegree (polynomialMvPolynomial_37 hLeSumOfSubadditive (boundedDegree (by omega) hca)) hSubmodule_19 (oneLeExpExp caImpl)
-    obtain ⟨⟨U, hU, hUbImpl, mvPolynomialEval_44⟩, -⟩ := polynomialEqZero_16 hM hC E.y n1 U1Impl U2Impl _ _ extInProof hU2Impl hPolynomialMonicXSubC hSubmodulePolynomial hPolynomialMonicXSubC_2 hSubmodulePolynomial_2
+    obtain ⟨⟨U, hU, hUbImpl, mvPolynomialEval_44⟩, -⟩ := polynomialEqZero_16 hM hC E.y n1 U1Impl U2Impl _ _ extInProof argumentInProof_197 hPolynomialMonicXSubC hSubmodulePolynomial hPolynomialMonicXSubC_2 hSubmodulePolynomial_2
     refine algOfSize hIndepGt (expIdentity_35 E.y n2Impl (caImpl * cbImpl) U (a + b) hc hc0 hU hUbImpl ?_)
     rw [← mvPolynomialEval_44, map_mul]; ring_nf
   ·

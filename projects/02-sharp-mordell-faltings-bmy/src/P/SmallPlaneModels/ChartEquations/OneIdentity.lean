@@ -80,8 +80,8 @@ theorem cNeNatDegree (hx : CoeffSubfieldCondition k x) (hc : Algebra.norm k⟮x�
   change b.1 (Algebra.norm k⟮x⟯ (u * (x ^ D)⁻¹)) = 1 at hn
   have e : (x ^ D)⁻¹ = algebraMap k⟮x⟯ L ((AdjoinSimple.gen k x ^ D)⁻¹) := by
     rw [map_inv₀, map_pow, AdjoinSimple.algebraMap_gen]
-  have hValueNeZero_17 : AdjoinSimple.gen k x ≠ 0 := by rintro h0; simp [h0, valuationSubringInProof.valuationIdentity] at hb1
-  have hξ : b.1 (AdjoinSimple.gen k x) = WithZero.exp 1 := by rw [b.subtypeIdentity hValueNeZero_17, hb1, neg_neg]
+  have argumentInProof_430 : AdjoinSimple.gen k x ≠ 0 := by rintro h0; simp [h0, valuationSubringInProof.valuationIdentity] at hb1
+  have hξ : b.1 (AdjoinSimple.gen k x) = WithZero.exp 1 := by rw [b.subtypeIdentity argumentInProof_430, hb1, neg_neg]
   rw [e, map_mul, Algebra.norm_algebraMap, hc, map_mul, map_pow, map_inv₀, map_pow,
     aevalEqNatDegree_3 (hξ ▸ by decide) hc0, hξ, ← WithZero.exp_nsmul, ← WithZero.exp_nsmul,
     ← WithZero.exp_neg, ← WithZero.exp_nsmul, ← WithZero.exp_add, ← WithZero.exp_zero,

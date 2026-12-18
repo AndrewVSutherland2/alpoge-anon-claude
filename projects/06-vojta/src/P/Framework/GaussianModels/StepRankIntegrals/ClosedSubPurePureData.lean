@@ -43,7 +43,7 @@ theorem existsAtomMapF (M : FiniteMassSubmoduleSystem.{0} ℚ) (hm : M.mass = 1)
     have hS := (f ι S).2
     have hB := (f κ B).2
     refine (f ι _).2.sIdentity_3 (hS.comapSubmodule_2 t hB) (le_inf (mono ι inf_le_left)
-      (comapSubmoduleIff.1 ((map_le t _).trans (mono κ (comapSubmoduleIff.2 inf_le_right))))) (le_of_eq ?_)
+      (comapIff.1 ((map_le t _).trans (mono κ (comapIff.2 inf_le_right))))) (le_of_eq ?_)
     have h₁ := inrBoundIdentity_8 (hS.comapSubmodule_2 t hB) t
     have h₂ := inrBoundIdentity_8 hS t
     have h₃ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ t) (S ⊓ B.comap (intMatrixCast ℚ t))
@@ -52,7 +52,7 @@ theorem existsAtomMapF (M : FiniteMassSubmoduleSystem.{0} ℚ) (hm : M.mass = 1)
       rw [← hAtomMapF, map_f]; rfl
     have h₆ : T.localRank (T.inrBound ((f ι S).1.map t) ⊓ (f κ B).1) = FiniteMassSubmoduleSystem.rank (S.map (intMatrixCast ℚ t) ⊓ B : M.Sub κ) := by
       rw [← hAtomMapF, valEqInf, map_f]; rfl
-    rw [comapSubmoduleIdentity_2, inf_assoc, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_bot_eq] at h₁ h₃
+    rw [comapIdentity_2, inf_assoc, ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq] at h₁ h₃
     rw [inrBoundIdentity_4 (T.map_mem_C t _ hS.1) (monoIdentityLe t hS.2.1) hB.1 hB.2.1, inrBoundEqS hB] at h₁
     rw [hAtomMapF] at h₂ ⊢
     linarith
@@ -61,8 +61,8 @@ theorem existsAtomMapF (M : FiniteMassSubmoduleSystem.{0} ℚ) (hm : M.mass = 1)
   refine ⟨⟨fun {ι} _ => ⟨fun S => (f ι S).1, mono ι⟩, fun S => ⟨(f _ S).2, hAtomMapF _ S⟩, fun {ι κ} _ _ S B => ?_,
     comap_f, map_le⟩, atom⟩
   change (f _ (S.directSum B)).1 = (f ι S).1.directSum (f κ B).1
-  rw [directSumSubmodulesEqComap, ← top_inf_eq (S.comap _), ← selIdentity_2 (R := ℚ), ← selIdentity_2 (R := ℚ), comap_f, comap_f, hTopIdentity_29,
-    inf_assoc, ← directSumSubmodulesEqComap, directSumSubmodulesIdentity_2, inf_eq_right.2 (directSumSubmodulesBound (f ι S).2.2.1 (f κ B).2.2.1)]
+  rw [directSumEqComap, ← top_inf_eq (S.comap _), ← selIdentity_2 (R := ℚ), ← selIdentity_2 (R := ℚ), comap_f, comap_f, hTopIdentity_29,
+    inf_assoc, ← directSumEqComap, directSumIdentity_2, inf_eq_right.2 (directSumBound (f ι S).2.2.1 (f κ B).2.2.1)]
 
 namespace ClosedSubPurePureData
 variable {M : FiniteMassSubmoduleSystem.{0} ℚ} {T : ClosedSubmoduleSystem} (b : ClosedSubPurePureData M T) {ι κ : Type} [Fintype ι] [Fintype κ]
@@ -120,7 +120,7 @@ private theorem appIdentity_54 (hm : M.mass = 1) {𝒰 : Set (M.Sub Unit)}
       a'.inrBound g (T.map_mem_C t _ hA.1) (monoIdentityLe t hA.2.1), a'.map g t _ hA.1, e]
   | @comap _ _ _ _ t B _ e =>
     obtain ⟨c, t, hc, rfl⟩ := isUnitIdentity_4 t
-    rw [comapSubmoduleIdentity_6 hc, SubmoduleSystem.Hom.app_comap, ← top_inf_eq (B.comap _),
+    rw [comapIdentity_6 hc, SubmoduleSystem.Hom.app_comap, ← top_inf_eq (B.comap _),
       ← top_inf_eq (((a.hom g).app _ B).comap _), b.comap, b.comap, b.subIdentity_2 hm,
       a'.inf_comap g t _ hSSIdentityMem _ (b.pure B).1.1, a'.o, e]
 end Action

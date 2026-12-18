@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.MapInvRfl
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.SameParabolicCoset
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.MatrixSubringCondition
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.MvPolynomialTopCondition4
@@ -30,7 +30,7 @@ theorem selGood (good : MvPolynomialTopCondition_114) (grp : MvPolynomialTopCond
   obtain ⟨dvdRflAlg, -, natIdealIdentity_2⟩ := natIdealIdentity_2 D C g selImpl
   obtain ⟨dvdRflMk, -, isHomogeneousEqSum⟩ := isHomogeneousEqSum D C g selImpl
   obtain ⟨mvPolynomialInProof, hk0Impl⟩ : ∃ mvPolynomialInProof, mvPolynomialInProof = c1 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg + dvdRflMk + cG + 3 := ⟨_, rfl⟩
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hk0Impl.le
+  have := PureShimuraBounds.Y.SizeBoundAt.differentiableOnGtEval hk0Impl.le
   have hk : 0 < cG * mvPolynomialInProof := Nat.mul_pos hG (by omega)
   have le : mvPolynomialInProof ≤ cG * (cG * mvPolynomialInProof) := (Nat.le_mul_of_pos_left _ hG).trans (Nat.le_mul_of_pos_left _ hG)
   refine ⟨cG * (cG * mvPolynomialInProof), Nat.mul_pos hG hk,
@@ -76,12 +76,12 @@ theorem selGood (good : MvPolynomialTopCondition_114) (grp : MvPolynomialTopCond
   have hIsUnitIdentity_9 := isUnitInProof_13 σ t1.1
   have inlInrSubmodule := isUnitInProof_13 σ on.2.2.2.2.1
   have hIsUnitIdentity_4 := ((isUnitInProof_13 σ hΛ).map e.K.subtype.mapMatrix).mul (expIdentity_40 mvPolynomialInProof_15)
-  have subfieldInProof_4 : GenDirectSumSubmodulesMatrixSubCases e.H e.μ (ϱ * w) (g' * Δ.k.map fun f => (ev f).1) :=
-    ((GenDirectSumSubmodulesMatrixSubCases.subringLinearMap (hIsUnitIdentity_9.mul (isUnitInProof_13 σ hw.1)) hIsUnitIdentity_4 (by rw [← Matrix.mul_assoc]; exact subringInProof_8)).trans (GenDirectSumSubmodulesMatrixSubCases.subringLinearMap inlInrSubmodule hIsUnitIdentity_4 fg).symm).trans
+  have subfieldInProof_4 : SameParabolicCoset e.H e.μ (ϱ * w) (g' * Δ.k.map fun f => (ev f).1) :=
+    ((SameParabolicCoset.subringLinearMap (hIsUnitIdentity_9.mul (isUnitInProof_13 σ hw.1)) hIsUnitIdentity_4 (by rw [← Matrix.mul_assoc]; exact subringInProof_8)).trans (SameParabolicCoset.subringLinearMap inlInrSubmodule hIsUnitIdentity_4 fg).symm).trans
       ⟨inlInrSubmodule, _, Δ.iso.1.1.map (e.w.V.subtype.comp ev).mapMatrix, Δ.iso.2.1.map (e.w.V.subtype.comp ev), rfl⟩
-  have hcoordEach : ∀ η ∈ e.subfieldOneMem, ∀ c x h, RelativeInequalityAt (Z.existsDetNatAbs η) c x h → GenDirectSumSubmodulesMatrixSubCases e.H e.μ h (ϱ * w) := fun η m c x h a =>
+  have hcoordEach : ∀ η ∈ e.subfieldOneMem, ∀ c x h, PresentedInChart (Z.existsDetNatAbs η) c x h → SameParabolicCoset e.H e.μ h (ϱ * w) := fun η m c x h a =>
     let ⟨k, a, b, d⟩ := (addBound _ _ _ _ az).2.2.2.2 η m c x h a
-    GenDirectSumSubmodulesMatrixSubCases.trans ⟨isUnit_of_mul_isUnit_left (d ▸ subfieldInProof_4.u), k, isUnitInProof_13 σ a, b, d⟩ subfieldInProof_4.symm
+    SameParabolicCoset.trans ⟨isUnit_of_mul_isUnit_left (d ▸ subfieldInProof_4.u), k, isUnitInProof_13 σ a, b, d⟩ subfieldInProof_4.symm
   have hExistsSingleIdentity : ∀ n : ℕ, γ ^ n ∈ e.subfieldOneMem ∧ γ ^ n ∈ existsSingle D p 3 := fun n => by
     have : γ ^ n ∈ existsSingle D p 3 := Nat.rec (pow_zero γ ▸ K.oneMemExistsSingle) (fun n ih => pow_succ γ n ▸ K.mulMemExistsSingle ih hBsInProof) n
     exact ⟨kMembership_2 this, this⟩

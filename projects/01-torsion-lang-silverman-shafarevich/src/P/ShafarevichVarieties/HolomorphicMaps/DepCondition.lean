@@ -21,13 +21,13 @@ theorem depCondition_5 : BinaryPolynomialSourceConditionSub → ContinuousOnDepC
   have he : ∀ t, ∃ e : (K t).S →L[ℂ] K₀.S, ∀ ht : t ∈ O, TargetRepCondition K₀ (K t) (Φ ⟨t, ht⟩) e := by
     intro t
     by_cases ht : t ∈ O
-    · obtain ⟨e, he, -⟩ := h.BinaryPolynomialImpl n V G (Z t) (K t) Z₀ K₀ (Φ ⟨t, ht⟩) (hV ⟨t, ht⟩).1
+    · obtain ⟨e, he, -⟩ := h.exists_isometric_pullback n V G (Z t) (K t) Z₀ K₀ (Φ ⟨t, ht⟩) (hV ⟨t, ht⟩).1
       exact ⟨e, fun _ => he⟩
     · exact ⟨0, fun h' => absurd h' ht⟩
   have heImpl : ∀ t, ∃ e : K₀.S →L[ℂ] (K t).S, ∀ ht : t ∈ O, TargetRepCondition (K t) K₀ (Φ ⟨t, ht⟩).symm e := by
     intro t
     by_cases ht : t ∈ O
-    · obtain ⟨e, he, -⟩ := h.BinaryPolynomialImpl n V G Z₀ K₀ (Z t) (K t) (Φ ⟨t, ht⟩).symm
+    · obtain ⟨e, he, -⟩ := h.exists_isometric_pullback n V G Z₀ K₀ (Z t) (K t) (Φ ⟨t, ht⟩).symm
         ((h.colIdentityMemValuationSubring n Z₀ (Z t) (Φ ⟨t, ht⟩)).1 (hV ⟨t, ht⟩).1).1
       exact ⟨e, fun _ => he⟩
     · exact ⟨0, fun h' => absurd h' ht⟩

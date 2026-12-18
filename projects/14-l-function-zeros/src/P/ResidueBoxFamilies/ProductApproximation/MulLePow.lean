@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.Base
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory
 namespace Base
 
 variable {T h Y carrierInProof_13 Θ η s c K : ℝ} {n : ℕ} (b : Base T h Y carrierInProof_13 Θ η s c K n)
@@ -15,13 +15,13 @@ theorem powIdentity_485 : T ^ (1 / 1000 : ℝ) = s ^ 100 := by rw [b.powMemMul_5
 theorem powIdentity_1019 : T ^ (1 / 2000 : ℝ) = s ^ 50 := by rw [b.powMemMul_5]; norm_num
 theorem powIdentity_955 : T ^ (1 / 4000 : ℝ) = s ^ 25 := by rw [b.powMemMul_5]; norm_num
 
-theorem logBound {U z M' : ℝ} (extInProof : T ^ (1 / 1000 : ℝ) / 32 ≤ U) (hU2Impl : U ≤ T ^ (1 / 1000 : ℝ) / 2)
+theorem logBound {U z M' : ℝ} (extInProof : T ^ (1 / 1000 : ℝ) / 32 ≤ U) (argumentInProof_197 : U ≤ T ^ (1 / 1000 : ℝ) / 2)
     (hz : z ≤ carrierInProof_13) (hM' : M' ≤ Θ) :
     3 * (n : ℝ) * Real.log Y ≤ T ^ (1 / 2000 : ℝ) ∧ U + 30 * Real.log T ≤ T ^ (1 / 1000 : ℝ) ∧
       z + 20 * Real.log T + T ^ (1 / 2000 : ℝ) ≤ U ∧ Real.log h ≤ T ^ (1 / 4000 : ℝ) ∧
       3 * (n : ℝ) * Real.log Y + 2 * T ^ (1 / 4000 : ℝ) + 40 * Real.log T ≤ T ^ (1 / 1000 : ℝ) ∧
       M' ≤ T ^ (1 / 100000 : ℝ) ∧ 3 * (n : ℝ) * Real.log Y ≤ carrierInProof_13 ^ 2 := by
-  rw [b.powIdentity_485] at extInProof hU2Impl ⊢
+  rw [b.powIdentity_485] at extInProof argumentInProof_197 ⊢
   rw [b.powIdentity_1019, b.powIdentity_955, ← b.hSEqPow]
   have logInProof_151 := b.oneLeMulOfOneLeOfOneLe
   have hL := b.logBound_211
@@ -160,7 +160,7 @@ theorem logBound_33 {z : ℝ} (hz : z ≤ carrierInProof_13) :
   rw [b.powIdentity_485]
   have hn := b.addBound_6
   have hl : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
-  have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hΘ := b.leTransLe
   have hEInProof_7 := b.hLe_14
   have h2 : Θ ^ 2 ≤ s := b.powLeS_6 (by norm_num)
@@ -189,4 +189,4 @@ theorem mulLePow_69 {M' z : ℝ} (hValueNonneg_63 : 0 ≤ M') (hM' : M' ≤ Θ) 
 
 end Base
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory

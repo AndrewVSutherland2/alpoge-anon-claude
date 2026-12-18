@@ -108,45 +108,45 @@ theorem algebraicIndependentEqZero {A : FlipCondition n F} {B : FlipCondition m 
   rw [← hx, s, hx, mulVec_mulVec, e']
 variable (l : SubalgebraMatrixCondition_2 L' L P)
 include l
-theorem algebraMapMemV (u v : MatrixMvPolynomialCondition m ℚ) : u ⬝ᵥ isKillingDistinct L' ℚ *ᵥ v = Algebra.trace ℚ F ((P *ᵥ subIffIdeal F u) ⬝ᵥ isKillingDistinct L F *ᵥ P *ᵥ subIffIdeal F v) := by
+theorem algebraMapMemV (u v : MatrixMvPolynomialCondition m ℚ) : u ⬝ᵥ killingMatrix L' ℚ *ᵥ v = Algebra.trace ℚ F ((P *ᵥ subIffIdeal F u) ⬝ᵥ killingMatrix L F *ᵥ P *ᵥ subIffIdeal F v) := by
   rw [traceIdentity, traceIdentity]
   refine h.algebraicIndependentEqZero ?_ ?_
   · rw [mvPolynomialIdentity_15, ← mvPolynomialIdentity_24, ← mvPolynomialIdentity_24, ← Matrix.mul_assoc, l, Matrix.mul_assoc, l, Matrix.mul_assoc]
   · rw [mul_assoc, ← mvPolynomialIff_2.1 h.cf, ← polynomialEqCastHom h.cf, mulVec_mulVec _ ε, h.aevalEqU]
 theorem evalIdentity_3 {u : MatrixMvPolynomialCondition m ℚ} {i : Fin n} {t : F} (e : P *ᵥ subIffIdeal F u = ε *ᵥ Pi.single i t) (x : MatrixMvPolynomialCondition m ℚ) :
-    u ⬝ᵥ isKillingDistinct L' ℚ *ᵥ x = Algebra.trace ℚ F ((isKillingDistinct L F *ᵥ P *ᵥ subIffIdeal F x) i * t) := by
+    u ⬝ᵥ killingMatrix L' ℚ *ᵥ x = Algebra.trace ℚ F ((killingMatrix L F *ᵥ P *ᵥ subIffIdeal F x) i * t) := by
   rw [h.algebraMapMemV l, e, traceIdentityMulAssocEq h.cf, mulVec_mulVec _ ε, h.aevalEqU, single_dotProduct, mul_comm]
-theorem det {J : MatrixMvPolynomialCondition n ℝ} (p : J ∈ pts L) : (isKillingDistinct L' ℚ).det ≠ 0 := fun z => by
+theorem det {J : MatrixMvPolynomialCondition n ℝ} (p : J ∈ periodPoints L) : (killingMatrix L' ℚ).det ≠ 0 := fun z => by
   obtain ⟨x, x0, e⟩ := exists_mulVec_eq_zero_iff.2 z
   refine x0 (h.inj x (eq_zero_of_mulVec_eq_zero (detNeZero p) (funext fun i => by_contra fun w => ?_)))
-  obtain ⟨u, hu⟩ := h.existsInlInrExistsIntegralMultiples (Pi.single i ((isKillingDistinct L F *ᵥ P *ᵥ subIffIdeal F x) i)⁻¹)
+  obtain ⟨u, hu⟩ := h.existsInlInrExistsIntegralMultiples (Pi.single i ((killingMatrix L F *ᵥ P *ᵥ subIffIdeal F x) i)⁻¹)
   have := h.evalIdentity_3 l hu x
   rw [e, dotProduct_zero, mul_inv_cancel₀ w, ← map_one (algebraMap ℚ F), Algebra.trace_algebraMap, nsmul_one] at this
   exact finrank_pos.ne' (Nat.cast_eq_zero.1 this.symm)
-theorem den {x : MatrixMvPolynomialCondition m ℚ} {z : MatrixMvPolynomialCondition m ℤ} (e : isKillingDistinct L' ℚ *ᵥ x = zeroLocusGt z) : ∃ x', zeroLocusGt x' = ((discr F * (isKillingDistinct L ℤ).det : ℤ) : ℚ) • x := by
-  have : ∀ i, ∃ b : 𝓞 F, (discr F : F) * (isKillingDistinct L F *ᵥ P *ᵥ subIffIdeal F x) i = b := fun i => isIntegralFinrank fun b => by
+theorem den {x : MatrixMvPolynomialCondition m ℚ} {z : MatrixMvPolynomialCondition m ℤ} (e : killingMatrix L' ℚ *ᵥ x = zeroLocusGt z) : ∃ x', zeroLocusGt x' = ((discr F * (killingMatrix L ℤ).det : ℤ) : ℚ) • x := by
+  have : ∀ i, ∃ b : 𝓞 F, (discr F : F) * (killingMatrix L F *ᵥ P *ᵥ subIffIdeal F x) i = b := fun i => isIntegralFinrank fun b => by
     obtain ⟨u, hu⟩ := h.gEqInl (Pi.single i b)
     rw [show elimSubmodule F ∘ Pi.single i b = Pi.single i (b : F) from funext fun a => by
       by_cases q : a = i <;> simp [Pi.single_apply, q]] at hu
     exact ⟨u ⬝ᵥ z, by rw [← h.evalIdentity_3 l hu, e]; simp [dotProduct, zeroLocusGt]⟩
   choose b hb using this
-  obtain ⟨x', q⟩ := h.gEqInl ((isKillingDistinct L ℤ).adjugate.map (Int.cast : ℤ → 𝓞 F) *ᵥ b)
+  obtain ⟨x', q⟩ := h.gEqInl ((killingMatrix L ℤ).adjugate.map (Int.cast : ℤ → 𝓞 F) *ᵥ b)
   refine ⟨x', h.xEqY_12 ?_⟩
-  have s : elimSubmodule F ∘ b = (discr F : F) • (isKillingDistinct L ℤ).map (Int.cast : ℤ → F) *ᵥ P *ᵥ subIffIdeal F x := funext fun i => (hb i).symm
-  have t : ((isKillingDistinct L ℤ).adjugate.map (Int.cast : ℤ → 𝓞 F)).map (elimSubmodule F) = (isKillingDistinct L ℤ).adjugate.map (Int.cast : ℤ → F) :=
+  have s : elimSubmodule F ∘ b = (discr F : F) • (killingMatrix L ℤ).map (Int.cast : ℤ → F) *ᵥ P *ᵥ subIffIdeal F x := funext fun i => (hb i).symm
+  have t : ((killingMatrix L ℤ).adjugate.map (Int.cast : ℤ → 𝓞 F)).map (elimSubmodule F) = (killingMatrix L ℤ).adjugate.map (Int.cast : ℤ → F) :=
     Matrix.ext fun _ _ => map_intCast (elimSubmodule F) _
   rw [q, mapMatrixIdentity, s, t, mulVec_smul, ← countableLeIntermediateField, smul_smul, mulVec_smul, mulVec_mulVec _ ε, h.aevalEqU, castMulCastSubEq, mulVec_smul,
     Rat.cast_intCast, Int.cast_mul]
-theorem bound {J : MatrixMvPolynomialCondition n ℝ} (p : J ∈ pts L) : (isKillingDistinct L' ℤ).det.natAbs ≤ ((discr F).natAbs * (isKillingDistinct L ℤ).det.natAbs) ^ m := by
-  choose x hx using fun i => h.den l (x := (isKillingDistinct L' ℚ)⁻¹ *ᵥ zeroLocusGt (Pi.single i 1)) (z := Pi.single i 1) (by
+theorem bound {J : MatrixMvPolynomialCondition n ℝ} (p : J ∈ periodPoints L) : (killingMatrix L' ℤ).det.natAbs ≤ ((discr F).natAbs * (killingMatrix L ℤ).det.natAbs) ^ m := by
+  choose x hx using fun i => h.den l (x := (killingMatrix L' ℚ)⁻¹ *ᵥ zeroLocusGt (Pi.single i 1)) (z := Pi.single i 1) (by
     rw [mulVec_mulVec, mul_nonsing_inv _ (h.det l p).isUnit, one_mulVec])
-  have e : isKillingDistinct L' ℤ * of (fun a i => x i a) = (discr F * (isKillingDistinct L ℤ).det) • 1 := Matrix.ext fun a i => by
-    have := congrFun (congrArg (isKillingDistinct L' ℚ).mulVec (hx i)) a
+  have e : killingMatrix L' ℤ * of (fun a i => x i a) = (discr F * (killingMatrix L ℤ).det) • 1 := Matrix.ext fun a i => by
+    have := congrFun (congrArg (killingMatrix L' ℚ).mulVec (hx i)) a
     rw [mulVec_smul, mulVec_mulVec, mul_nonsing_inv _ (h.det l p).isUnit, one_mulVec] at this
     refine Int.cast_injective (α := ℚ) (Eq.trans ?_ (this.trans ?_))
-    · simp [mul_apply, mulVec, dotProduct, zeroLocusGt, isKillingDistinct]
+    · simp [mul_apply, mulVec, dotProduct, zeroLocusGt, killingMatrix]
     · simp only [zeroLocusGt, Matrix.smul_apply, Pi.smul_apply, one_apply, Pi.single_apply, smul_eq_mul, Int.cast_mul]
-  have d : (isKillingDistinct L ℤ).det ≠ 0 := fun z => detNeZero (R := ℚ) p ((Int.cast_det (isKillingDistinct L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
+  have d : (killingMatrix L ℤ).det ≠ 0 := fun z => detNeZero (R := ℚ) p ((Int.cast_det (killingMatrix L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
   rw [← Int.natAbs_mul, ← Int.natAbs_pow]
   refine Int.natAbs_le_of_dvd_ne_zero ⟨(of fun a i => x i a).det, ?_⟩ (pow_ne_zero _ (mul_ne_zero (discr_ne_zero F) d))
   rw [← det_mul, e, det_smul, det_one, mul_one, Fintype.card_fin]

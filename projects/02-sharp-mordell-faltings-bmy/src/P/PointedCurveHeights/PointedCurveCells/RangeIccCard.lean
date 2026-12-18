@@ -6,7 +6,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open NormalForms Cone
 
 private theorem sStrictBound (n : ℕ) : n < ex n := by
@@ -32,18 +32,18 @@ private theorem yLeGenus (g k : ℕ) : k ≤ ex^[k] g := by
   | zero => exact Nat.zero_le _
   | succ k ih => rw [Function.iterate_succ_apply']; exact Nat.succ_le_of_lt (ih.trans_lt (sStrictBound _))
 
-private theorem genusBound_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : ex^[k] b ≤ G^[k] b := by
+private theorem genusBound_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : ex^[k] b ≤ G^[k] b := by
   induction k with
   | zero => exact le_rfl
   | succ k ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact (monotoneInProof_8 ih).trans (hG.2 _)
 
-private theorem monotoneGtPow_5 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : Monotone fun k => G^[k] b :=
+private theorem monotoneGtPow_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : Monotone fun k => G^[k] b :=
   monotone_nat_of_le_succ fun k => by
     rw [Function.iterate_succ_apply']; exact (sStrictBound _).le.trans (hG.2 _)
 
-private theorem iterateSuccApplyGenusBoundLe {G G' : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G G') (g : ℕ) : ex (powLeAck_2 g) ≤ G' g := by
+private theorem iterateSuccApplyGenusBoundLe {G G' : ℕ → ℕ} (h : JumpLift 1 G G') (g : ℕ) : ex (powLeAck_2 g) ≤ G' g := by
   have h10Impl : ex^[9] g + 1 ≤ ex^[10] g := by
     rw [Function.iterate_succ_apply']; exact sStrictBound _
   have hT : ex^[9] g + 1 ≤ G^[99] g :=
@@ -157,14 +157,14 @@ variable {g N q : ℕ} {S₀ S : Finset ℕ} {co : Fin N → ℕ × ℤ}
 
 private def CharZeroIsFormCondition (g : ℕ) (S₀ S : Finset ℕ) (co : Fin N → ℕ × ℤ)
     (P : Fin q → MvPolynomial (Fin N ⊕ Fin N ⊕ Fin (2 * g + 3)) ℤ) : Prop :=
-  ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (C : MvPolynomialPolynomialConstBallData L g), C.IsFormImpl S₀ →
+  ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (C : MvPolynomialPolynomialConstBallData L g), C.IsNormalForm S₀ →
     ∀ (z : Fin N → R) (b : Fin (2 * g) → R),
       ((∃ D, (C.map ρ).SmoothMatrixMembershipCondition S b D ∧ D.imLmEqReLm co = z) ↔
         ∃ u : Fin 3 → R, ∀ i, aeval (Sum.elim (ρ ∘ C.imLmEqReLm co) (Sum.elim z (Fin.append b u))) (P i) = 0) ∧
       {u : Fin 3 → R | ∀ i, aeval (Sum.elim (ρ ∘ C.imLmEqReLm co) (Sum.elim z (Fin.append b u))) (P i) = 0}.Subsingleton
 
 private theorem aevalIff_47 (hP : CharZeroIsFormCondition g S₀ S co P) {L : Type} [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g)
-    (hC : C.IsFormImpl S₀) (z : Fin N → L) :
+    (hC : C.IsNormalForm S₀) (z : Fin N → L) :
     (∃ w : Fin (2 * g + 3) → L, ∀ i, aeval (Sum.elim (C.imLmEqReLm co) (Sum.elim z w)) (P i) = 0) ↔
       ∃ b D, C.SmoothMatrixMembershipCondition S b D ∧ D.imLmEqReLm co = z := by
   have hidImpl : ∀ b : Fin (2 * g) → L, (∃ D, C.SmoothMatrixMembershipCondition S b D ∧ D.imLmEqReLm co = z) ↔
@@ -179,7 +179,7 @@ private theorem aevalIff_47 (hP : CharZeroIsFormCondition g S₀ S co P) {L : Ty
     exact ⟨Fin.append b u, hu⟩
 
 private theorem vEqZero_23 (hg : 0 < g) (hSLImpl : IsUnitSmallCondition) (dualNumber_36 : CoeffFrameCondition) (hP : CharZeroIsFormCondition g S₀ S co P)
-    {L : Type} [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g) (hC : C.IsFormImpl S₀) (w : Fin N ⊕ Fin (2 * g + 3) → L)
+    {L : Type} [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g) (hC : C.IsNormalForm S₀) (w : Fin N ⊕ Fin (2 * g + 3) → L)
     (hw : ∀ i, aeval (Sum.elim (C.imLmEqReLm co) w) (P i) = 0) (v : Fin N ⊕ Fin (2 * g + 3) → L)
     (hvImpl : ∀ i, ∑ l, v l * aeval (Sum.elim (C.imLmEqReLm co) w) (pderiv (Sum.inr l) (P i)) = 0) : v = 0 := by
   classical
@@ -278,4 +278,4 @@ theorem rangeIccCard : ArithmeticFixedDegreeCondition_2 := by
   show 2 * (rangeIccInProof g).card + (2 * g + 3) + cells.card + powLeAck_2 g + small g + small g * (1 + ∑ i ∈ S₀, i) ≤ G' g
   omega
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

@@ -20,13 +20,13 @@ theorem algebraicIndependent : ValueGroupValuationSubringCondition := fun k L _ 
   have g0Impl : ∀ i, g * (H i / g) = H i := fun i => (eq_or_ne g 0).elim (fun z => by
     have : s i = 0 := by simpa [z, A0Impl.ne'] using supportLeLog y (by simp) i
     rw [z, zero_mul, (pow_eq_zero_iff A0Impl.ne').1 ((hH i).trans this)]) (mul_div_cancel₀ _)
-  obtain ⟨W, z, a, i₀, o', -, b, i2Impl, valuationLtIsAlgebraic, e⟩ := towerImpl c.tb.1 (n + 1) le_rfl O o 
+  obtain ⟨W, z, a, i₀, o', -, b, i2Impl, valuationLtIsAlgebraic, e⟩ := exists_generic_valuationSubring c.tb.1 (n + 1) le_rfl O o 
     (by_contra fun u => oneLtValuation (eq_top_iff.2 fun a _ => by_contra fun m => u ⟨a, top a, m⟩)) l (fun i => H i / g) (fun _ => top _) fun z b i => by
       have := supportLeLog z b i
       rw [← hH, map_pow, pow_le_pow_iff_left₀ zero_le' zero_le' A0Impl.ne', map_mul] at this
       rw [pa, map_div₀]
       exact div_le_of_le_mul₀ zero_le' zero_le' (this.trans_eq (mul_comm _ _))
-  have finsuppStrictBound : ∀ i, z i / a i ≠ 0 := fun i => div_ne_zero (instMaxInProof_2 i _ (b i).1) (b i).2.2
+  have argumentInProof_399 : ∀ i, z i / a i ≠ 0 := fun i => div_ne_zero (instMaxInProof_2 i _ (b i).1) (b i).2.2
   obtain ⟨ε, e1, e2, e3Impl⟩ : ∃ ε : Fin (n + 1) → ℤ, (∀ i, ε i = 1 ∨ ε i = -1) ∧ (∀ i, i ≠ i₀ → ε i = 1) ∧
       W.valuation ((z i₀ / a i₀) ^ ε i₀) < 1 := by
     rcases not_and_or.1 i2Impl with u | u <;> replace u := (div_lt_one₀ (zero_le'.trans_lt (not_le.1 u))).2 (not_le.1 u)
@@ -48,10 +48,10 @@ theorem algebraicIndependent : ValueGroupValuationSubringCondition := fun k L _ 
       rw [map_sub, c.dual, if_pos rfl, sub_eq_zero] at d
       have := instMaxInProof_2 i _ (b i).1
       have := (b i).2.2
-      have := zpow_ne_zero (ε i) (finsuppStrictBound i)
+      have := zpow_ne_zero (ε i) (argumentInProof_399 i)
       have : M i i * z i = ε i := by
         rw [hM, Matrix.of_apply, Derivation.leibniz_zpow, Derivation.leibniz_div_const _ _ _ (kill i _ (b i).2.1), ← d,
-          zpow_sub_one₀ (finsuppStrictBound i), smul_eq_mul, smul_eq_mul, zsmul_eq_mul]
+          zpow_sub_one₀ (argumentInProof_399 i), smul_eq_mul, smul_eq_mul, zsmul_eq_mul]
         generalize (z i / a i) ^ ε i = w at *
         field_simp
       rcases e1 i with u | u <;> simp [this, u, -map_mul]
@@ -60,7 +60,7 @@ theorem algebraicIndependent : ValueGroupValuationSubringCondition := fun k L _ 
       Finset.prod_eq_one fun i _ => u i]
     rcases Int.units_eq_one_or π.sign with u | u <;> simp [u]
   have e4 : ∀ i, ε (i₀.succAbove i) = 1 := fun i => e2 _ (i₀.succAbove_ne i)
-  refine (reg W (fun i => (z (π i) / a (π i)) ^ ε (π i)) ⟨o', zpow_ne_zero _ (finsuppStrictBound _), by simpa only [p0] using e3Impl, fun P r => ?_⟩).not_ge ?_
+  refine (reg W (fun i => (z (π i) / a (π i)) ^ ε (π i)) ⟨o', zpow_ne_zero _ (argumentInProof_399 _), by simpa only [p0] using e3Impl, fun P r => ?_⟩).not_ge ?_
   · simp only [p1, e4, zpow_one]
     refine le_antisymm ?_ (pEqZero o' _ (fun i => intermediateFieldInProof_12 k y (i₀.succAbove i.rev)) (fun i => ⟨valuationLtIsAlgebraic i, fun j u =>
       mm _ _ (Fin.succAbove_lt_succAbove_iff.2 (Fin.rev_lt_rev.2 u))⟩) P r)

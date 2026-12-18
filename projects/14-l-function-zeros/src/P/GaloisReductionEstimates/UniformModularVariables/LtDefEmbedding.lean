@@ -3,7 +3,7 @@ module
 public import P.GaloisReductionEstimates.UniformModularVariables.DistLeAdd2
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
-import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 
@@ -79,7 +79,7 @@ theorem coneIdentity_96 (S : PrimePowerFiltrationSystem D) {n r : ℕ} {ν : Typ
 
 theorem distLeAdd_28 (S : PrimePowerFiltrationSystem D) {n r : ℕ} {ν Θ : Type} [Fintype ν] [DecidableEq ν] [Fintype Θ]
     {A : Fin (r + 1) × ν → ℕ → ℝ → ℝ≥0} (hA : ∀ x, ZeroFreeHalfPlane.MeasurableCondition n (A x)) {ϱ : ℝ≥0}
-    (hLamBound_3 : ∀ x, ∀ μ ∈ windowRange p, A x 0 μ ≤ ϱ) (B : Fin (r + 1) → FamElimInrDepNilData) {Γ Γ' : Fin (r + 1) → Type}
+    (hLamBound_3 : ∀ x, ∀ μ ∈ windowRange p, A x 0 μ ≤ ϱ) (B : Fin (r + 1) → RenamedBlock) {Γ Γ' : Fin (r + 1) → Type}
     [∀ l, Fintype (Γ l)] [∀ l, Fintype (Γ' l)] (G : ∀ l, MixedSampleSpace → Γ l) (hG : ∀ l, (B l).Is (G l))
     (G' : ∀ l, MixedSampleSpace → Γ' l) (η₁ η₂ : Fin (r + 1) → ℝ) (h₁ : ∀ l, dist (entropyFiltration W (G l)) (entropyFiltration W (G' l)) ≤ η₁ l)
     {T : MixedSampleSpace → Θ} {E : MixedSampleSpace → Fin (r + 1) × ν → ZMod (p ^ n)} (hT : ∀ l, IsDeterminedBy T (G' l))
@@ -91,7 +91,7 @@ theorem distLeAdd_28 (S : PrimePowerFiltrationSystem D) {n r : ℕ} {ν Θ : Typ
     (hyBImpl : ∀ l, ∃ y₀ : W.M.F, (B l).subringInProof_3 y₀ ∧
       dist (ZeroFreeHalfPlane.Cone.lNeCard S n (fun x : {x : Fin (r + 1) × ν // x.1 < l} => A x)
         fun ω x => (u x : ZMod (p ^ n)) * E ω x + φ x (T ω) (E ω)) y₀ ≤ η₂ l)
-    (algebraMapInProof_155 : ∀ l, ∃ z₀ : W.M.F, (B l).subalgebraMvPolynomial W z₀ ∧
+    (algebraMapInProof_155 : ∀ l, ∃ z₀ : W.M.F, (B l).InvSmulStepsMemDisjointStepClosure W z₀ ∧
       dist (ZeroFreeHalfPlane.Cone.lNeCard S n (fun x : {x : Fin (r + 1) × ν // l ≤ x.1} => A x) fun ω x => E ω x) z₀ ≤ η₂ l)
     (l : Fin (r + 1)) :
     dist (toExtLeMatrix W (B l) ϱ (ZeroFreeHalfPlane.Cone.lNeCard S n A fun ω x =>

@@ -33,9 +33,9 @@ theorem logHeightBound_2 [NumberField K] {σ ι : Type} [Fintype σ] [Fintype ι
     conv_lhs => rw [← e i, monomial_add_single]
     simp
 theorem evalIdentity_296 (Φ : EncPrimrecCondition K N s) (a b : ℕ) (x : MvPolynomialCarrier K N) (p) :
-    eval x (gen Φ a b p) = eval (Φ.arithmeticActionImpl x) (monomial p.1.1 1) * eval x (monomial p.2.1 1) := by
+    eval x (gen Φ a b p) = eval (Φ.evalVec x) (monomial p.1.1 1) * eval x (monomial p.2.1 1) := by
   rw [gen, map_mul, aeval_monomial]
-  simp [EncPrimrecCondition.arithmeticActionImpl, eval_monomial, map_finsuppProd]
+  simp [EncPrimrecCondition.evalVec, eval_monomial, map_finsuppProd]
 
 def linearMapAeval : ModelEmbZetaZetaData K N →ₗ[K] (Fin N → K) → K := LinearMap.pi fun a => (aeval (mvPolynomialIsHomogeneous_2 a)).toLinearMap
 def IsHomogeneousEvalCondition_4 (k : ℕ) (S : Set (Fin N → K)) : Prop := ∀ G : ModelEmbZetaZetaData K N, G.IsHomogeneous k → (∀ a ∈ S, eval (mvPolynomialIsHomogeneous_2 a) G = 0) → G = 0

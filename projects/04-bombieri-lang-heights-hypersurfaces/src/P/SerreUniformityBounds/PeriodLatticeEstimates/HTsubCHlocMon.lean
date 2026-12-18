@@ -180,8 +180,8 @@ end CorollariesCondition_181
 open CorollariesCondition_181 in
 theorem hTsubCHlocMon : CorollariesCondition_181 := by
   intro polynomialInProof_117 cardInProof_125 hTsubC p _ L _ j Λ A hp hG
-  obtain ⟨M, hM, c₄, c₆, hlocMon, hc₄, hValueNeZero_19, hpts⟩ := polynomialInProof_117 p L j Λ A hp hG
-  have hc : c₄ ^ 3 - c₆ ^ 2 = 1728 := univIdentity_16 Λ c₄ c₆ hG.1 hc₄ hValueNeZero_19
+  obtain ⟨M, hM, c₄, c₆, hlocMon, hc₄, argumentInProof_432, hpts⟩ := polynomialInProof_117 p L j Λ A hp hG
+  have hc : c₄ ^ 3 - c₆ ^ 2 = 1728 := univIdentity_16 Λ c₄ c₆ hG.1 hc₄ argumentInProof_432
   choose! X Y hP hX hY hT using hpts
   let φ : M →+* ℂ := ((algebraicClosure ℚ ℂ).val.comp M.val).toRingHom
   have hφ : ∀ t : M, ((t : AlgebraicImpl) : ℂ) = φ t := fun _ => rfl

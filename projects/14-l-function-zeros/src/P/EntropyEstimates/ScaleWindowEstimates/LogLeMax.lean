@@ -54,7 +54,7 @@ theorem mulLePow_16 {T t τ : ℝ} (hT : 100 ≤ T) {b c : ℕ} (hbc : 4 * b + 3
     _ = i ^ b := Real.sqrt_sq (by positivity)
     _ = (T ^ b)⁻¹ := by rw [hi, inv_pow]
 
-theorem logLeMax {T M f : ℝ} (hT : 100 ≤ T) (hM0Impl : 0 ≤ M) (hM : M ≤ T) (c₁ : ℕ) (rEqZero : 0 ≤ f)
+theorem logLeMax {T M f : ℝ} (hT : 100 ≤ T) (hM0Impl : 0 ≤ M) (hM : M ≤ T) (c₁ : ℕ) (argumentInProof_438 : 0 ≤ f)
     (hf : f ≤ (T ^ (c₁ + 2))⁻¹) :
     Real.sqrt M * (50 * ((4 * T) ^ (c₁ + 2 + 1))⁻¹) + M * (20 * ((4 * T) ^ (c₁ + 2 + 1))⁻¹ + 20 * f) ≤
       (T ^ c₁)⁻¹ := by

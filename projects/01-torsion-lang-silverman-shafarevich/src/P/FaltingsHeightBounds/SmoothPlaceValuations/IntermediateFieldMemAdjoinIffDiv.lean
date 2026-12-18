@@ -127,7 +127,7 @@ public theorem intermediateFieldMemAdjoinIffDiv : IsAlgClosedAlgebraicIndependen
         rw [← pow_add, Nat.sub_add_cancel (Nat.lt_succ_iff.1 (Finset.mem_range.1 hl))]
       rw [e]; ring
     let f : Polynomial k := ∑ l ∈ Finset.range (m + 1), Polynomial.C (eval α (r l)) * Polynomial.X ^ l
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       intro h
       apply hEvalEqZero_3
       have := congrArg (Polynomial.coeff · m) h
@@ -136,7 +136,7 @@ public theorem intermediateFieldMemAdjoinIffDiv : IsAlgClosedAlgebraicIndependen
         f = 0 := by
       simpa [f, map_sum, Polynomial.aeval_C, Polynomial.aeval_X] using hsum
     have hint : IsIntegral k (eval (fun i => algebraMap k E (α i)) P / eval (fun i => algebraMap k E (α i)) Q) :=
-      (show IsAlgebraic k _ from ⟨f, rEqZero, hfu⟩).isIntegral
+      (show IsAlgebraic k _ from ⟨f, argumentInProof_438, hfu⟩).isIntegral
     have hd := IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible hint)
     obtain ⟨c, hc⟩ := minpoly.natDegree_eq_one_iff.1 (Polynomial.natDegree_eq_of_degree_eq_some hd)
     exact ⟨c, by rw [hc]; exact hAsIdealIff⟩

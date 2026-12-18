@@ -42,7 +42,7 @@ structure _root_.AlgebraicNumberSetting.ComputableAlgebraicNumbersSatData (e : p
   add : Computable₂ fun a b : AlgebraicNumbers => a + b
   mul : Computable₂ fun a b : AlgebraicNumbers => a * b
   sat : ComputablePred fun x : (ℕ × ℕ) × List AlgebraicNumbers => ∃ (_ : Fact x.1.1.Prime) (φ : BaseIntNotPairCases),
-    φ.encodeBound_2 = x.1.2 ∧ φ.IsSaturatedImpl x.1.1 fun i => e x.1.1 (x.2.getD i 0)
+    φ.encodeBound_2 = x.1.2 ∧ φ.Realize x.1.1 fun i => e x.1.1 (x.2.getD i 0)
 
 theorem _root_.AlgebraicNumberSetting.ComputableAlgebraicNumbersSatData.rootSubalgebraMatrix {e : primeAlgebraicNumbers} (he : ComputableAlgebraicNumbersSatData e) : PrimcodableAlgebraicNumbersClass := ⟨he.add, he.mul⟩
 

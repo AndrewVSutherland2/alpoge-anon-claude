@@ -326,7 +326,7 @@ theorem aevalMemAdjoin_9 [CharZero k] (s : σ → Ω) {β : MvPolynomial σ k} (
   | add _ _ _ _ h h' => exact add_mem h h'
   | mul _ _ _ _ h h' => exact mul_mem h h'
 
-theorem condImpl [CharZero k] (s : σ → Ω) {β : MvPolynomial σ k} (hβ : β ≠ 0) (h : colLeSpan k s = Ideal.span {β}) {z : Ω}
+theorem pderiv_mul_mem_of_isIntegral [CharZero k] (s : σ → Ω) {β : MvPolynomial σ k} (hβ : β ≠ 0) (h : colLeSpan k s = Ideal.span {β}) {z : Ω}
     (hz : z ∈ adjoin k (Set.range s)) (hi : IsIntegral (Algebra.adjoin k (Set.range s)) z) (i : σ) :
     ∃ P : MvPolynomial σ k, aeval s P = aeval s (pderiv i β) * z := by
   classical

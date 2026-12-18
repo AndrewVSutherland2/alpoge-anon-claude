@@ -220,7 +220,7 @@ noncomputable section
 
 theorem hcoordEachLinearCombination : IntermediateFieldFiniteDimensional_12 := by
   intro F hF τ a b c hτ ha hp hq hRangeNeSubtype
-  obtain ⟨l, hAlgebraMapNeZero, hl1Impl, hjl, hcoordEach, hHcoordEachAlgebraMap, hLFDistinct, hF1Impl, hMinpolyIdentity_2⟩ := algebraMapInProof_24 F hF (upperHalfPlaneOfComplex τ) hRangeNeSubtype
+  obtain ⟨l, argumentInProof_405, hl1Impl, hjl, hcoordEach, hHcoordEachAlgebraMap, hLFDistinct, hF1Impl, hMinpolyIdentity_2⟩ := algebraMapInProof_24 F hF (upperHalfPlaneOfComplex τ) hRangeNeSubtype
   set r : ℂ := 2 * (a : ℂ) * τ + b with hr
   have hr2Impl : r ^ 2 = ((b ^ 2 - 4 * a * c : ℤ) : ℂ) := by
     rw [hr]
@@ -238,7 +238,7 @@ theorem hcoordEachLinearCombination : IntermediateFieldFiniteDimensional_12 := b
     rw [e]
     exact mul_mem (sub_mem hHcoordEach_3 (intCast_mem NumberFieldLamCondition b)) (inv_mem (intCast_mem NumberFieldLamCondition 2))
   have hMInProof_2 : l ∈ NumberFieldLamCondition := hFactorialBoundIdentity hLFDistinct
-  obtain ⟨hLNonneg, -, hPeriodPair_2⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l hAlgebraMapNeZero hl1Impl
+  obtain ⟨hLNonneg, -, hPeriodPair_2⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l argumentInProof_405 hl1Impl
   obtain ⟨hJ1, hJ2, idealCondition⟩ := JInvariantUnlikelyIntersections.J.idealCondition_4.2.1
   have hMInProof : JInvariantUnlikelyIntersections.P.germInProof (LtImpl τ hτ) = JInvariantUnlikelyIntersections.P.germInProof hLNonneg := by
     rw [hJ2 hLNonneg l hPeriodPair_2, hjl, hJ1 (LtImpl τ hτ) (by show 0 < (τ / 1).im; simpa using (show 0 < τ.im from hτ))]

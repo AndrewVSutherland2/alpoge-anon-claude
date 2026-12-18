@@ -20,7 +20,7 @@ theorem relBound_60 (a b a' b' : L) : rel a b ≤ rel a' b' + rankDistance a a' 
 
 section Extend
 variable {P : L → L' → Prop} (short : ∀ {a a' b b'}, P a a' → P b b' → rel a' b' ≤ rel a b)
-  (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'})
+  (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'})
 include short
 
 theorem addLeAddShortLe {a b : L} {a' b' : L'} (ha : P a a') (hb : P b b') : rankDistance a' b' ≤ rankDistance a b := by
@@ -66,7 +66,7 @@ theorem existsShortDense (val_eq : ∀ {a a'}, P a a' → val a' = val a) :
     aEqB_5 (le_antisymm ((hg a a a' ha).trans (valueEqZero_30 a).le) (valueNonneg_8 _ _)), hvalImpl⟩
 end Extend
 
-theorem cBound_5 {s : Set L} (dense : ∀ a, a ∈ isAlgClosedIsLocalRing s) {f : L → ℝ} {c : ℝ}
+theorem cBound_5 {s : Set L} (dense : ∀ a, a ∈ rankClosure s) {f : L → ℝ} {c : ℝ}
     (hf : ∀ a, ∀ ε > 0, ∃ δ > 0, ∀ b, rankDistance a b < δ → f a ≤ f b + ε) (h : ∀ a ∈ s, f a ≤ c)
     (a : L) : f a ≤ c := by
   refine le_of_forall_pos_le_add fun ε hε => ?_

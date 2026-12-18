@@ -61,7 +61,7 @@ theorem addLeDist_2 {y u : L2Filtration 𝔏} (hy : y.firstMoment = 0) (hu : u.f
   set a := v.isUnitIffEval ((2 * t) • y)
   set a' := v.isUnitIffEval ((2 * t) • u)
   set m := v.isUnitIffEval (t • w)
-  have charZeroSubEqZero : dist m a ^ 2 ≤ (t : ℝ) ^ 2 * D0Impl ^ 2 := by
+  have argumentInProof_395 : dist m a ^ 2 ≤ (t : ℝ) ^ 2 * D0Impl ^ 2 := by
     have h := (v.integralIdentityIdentity (t • w) ((2 * t) • y)).1
     rw [xIdentity_3 hm, xIdentity_3 ha] at h
     exact (pow_le_pow_left₀ dist_nonneg h 2).trans (distBound_187 y u t)
@@ -78,7 +78,7 @@ theorem addLeDist_2 {y u : L2Filtration 𝔏} (hy : y.firstMoment = 0) (hu : u.f
   have hmp : dist m p = 0 := by
     have h := dist_sq_geodesicPoint_le a a' m hExpBound_9
     rw [haaImpl] at h
-    have h0 : dist m p ^ 2 ≤ 0 := xNonpos h charZeroSubEqZero hDistEqBy_6
+    have h0 : dist m p ^ 2 ≤ 0 := xNonpos h argumentInProof_395 hDistEqBy_6
     have hsq : dist m p ^ 2 = 0 := le_antisymm h0 (sq_nonneg _)
     exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsq
   have hMinpolyIdentity_9 : m = p := dist_eq_zero.mp hmp

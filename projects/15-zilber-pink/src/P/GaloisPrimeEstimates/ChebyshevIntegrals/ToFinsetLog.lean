@@ -28,11 +28,11 @@ theorem AtTopIccCondition.atTopLePow {𝒬 : Set ℕ} (h : AtTopIccCondition �
 theorem logLePow_105 {x δ : ℝ} (hx : 1 ≤ x) (hδ : δ ≤ 1 / 2) :
     (25 / 12 + Real.log x) / x ≤ 49 / 12 * x ^ (-δ) := by
   have hx0 : 0 < x := by linarith
-  have differentiableOnEqExp : Real.log x ≤ x ^ (1 / 2 : ℝ) / (1 / 2) :=
+  have argumentInProof_397 : Real.log x ≤ x ^ (1 / 2 : ℝ) / (1 / 2) :=
     Real.log_le_rpow_div hx0.le (by norm_num)
   have honeImpl : 1 ≤ x ^ (1 / 2 : ℝ) := Real.one_le_rpow hx (by norm_num)
   have hnum : 25 / 12 + Real.log x ≤ 49 / 12 * x ^ (1 / 2 : ℝ) := by
-    rw [div_div_eq_mul_div, div_one] at differentiableOnEqExp
+    rw [div_div_eq_mul_div, div_one] at argumentInProof_397
     linarith
   have hsub : x ^ (1 / 2 : ℝ) / x = x ^ (-(1 / 2) : ℝ) := by
     rw [← Real.rpow_sub_one hx0.ne']

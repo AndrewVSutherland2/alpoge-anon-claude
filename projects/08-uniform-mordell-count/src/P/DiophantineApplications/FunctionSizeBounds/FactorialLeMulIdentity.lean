@@ -168,7 +168,7 @@ theorem submoduleLeCard_3 {ρ κ : Type} [Fintype κ] (M : Matrix ρ κ F) (C : 
         simp only [Pi.smul_apply, Pi.sub_apply, Finset.sum_apply, smul_eq_mul, hs,
           Pi.single_eq_same, mul_zero, Finset.sum_const_zero, sub_zero, mul_one]
         field_simp
-      · intro k _ existsDenCast
+      · intro k _ argumentInProof_398
         by_cases hk : k ∈ Set.range c
         · simp only [v]
           rw [ite_eq_left_of_eq_true _ _ (eq_true hk)]
@@ -176,7 +176,7 @@ theorem submoduleLeCard_3 {ρ κ : Type} [Fintype κ] (M : Matrix ρ κ F) (C : 
         · simp only [v]
           rw [ite_eq_right_of_eq_false _ _ (eq_false hk)]
           simp only [Pi.smul_apply, Pi.sub_apply, Finset.sum_apply, smul_eq_mul, hs,
-            Pi.single_eq_of_ne (Ne.symm existsDenCast), mul_zero, Finset.sum_const_zero, sub_zero]
+            Pi.single_eq_of_ne (Ne.symm argumentInProof_398), mul_zero, Finset.sum_const_zero, sub_zero]
       · simp
     set w := x - ∑ k, (x k / Δ) • v k with hw
     have hInlIdentity_3 : M.mulVec w = 0 := by
@@ -259,7 +259,7 @@ theorem coeffLeAdd_3 {p q : F[X]} {D : ℕ} {C₁ C₂ : ℝ} (hp : p.natDegree 
     split_ifs
     · exact hC₂ _
     · simpa using hValueNonneg_73
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
   have h1 := Finset.sum_le_sum htermImpl
@@ -332,7 +332,7 @@ theorem coeffIdentity_319 {P : F[X][X]} (hP : P.Monic) {g : ℕ} {H : ℝ}
       rw [hcoeff]
       refine (natDegree_sub_le _ _).trans (max_le ((hD j).trans (by omega)) ?_)
       exact natDegree_mul_le.trans (add_le_add hComputableGt (hzDImpl j))
-    have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+    have argumentInProof_397 : Real.log 2 ≤ 1 := by
       have := Real.log_two_lt_d9
       linarith
     have hC' : ∀ i j, ht ((A'.coeff i).coeff j) ≤ (D + 2) * (C + H + 1) := by
@@ -455,11 +455,11 @@ theorem factorialLeMulIdentity {N mulIdentity : ℕ} {C0 H : ℝ} (hN : N ≤ mu
   have hLogBound : (N : ℝ) ≤ mulIdentity := by exact_mod_cast hN
   have hf : (N.factorial : ℝ) ≤ mulIdentity.factorial := by exact_mod_cast Nat.factorial_le hN
   have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg _
-  have rEqZero : (0 : ℝ) ≤ N.factorial := Nat.cast_nonneg _
+  have argumentInProof_438 : (0 : ℝ) ≤ N.factorial := Nat.cast_nonneg _
   have h1 : (N.factorial : ℝ) * (N * (C0 * (1 + H)) + 1) ≤
       N.factorial * (N * C0 + 1) * (1 + H) := by
     have : (N : ℝ) * (C0 * (1 + H)) + 1 ≤ (N * C0 + 1) * (1 + H) := by nlinarith
-    calc _ ≤ (N.factorial : ℝ) * ((N * C0 + 1) * (1 + H)) := mul_le_mul_of_nonneg_left this rEqZero
+    calc _ ≤ (N.factorial : ℝ) * ((N * C0 + 1) * (1 + H)) := mul_le_mul_of_nonneg_left this argumentInProof_438
       _ = _ := by ring
   have h2 : (N : ℝ) * (C0 * (1 + H) + N.factorial * (N * (C0 * (1 + H)) + 1)) + N ≤
       N * (C0 + N.factorial * (N * C0 + 1) + 1) * (1 + H) := by

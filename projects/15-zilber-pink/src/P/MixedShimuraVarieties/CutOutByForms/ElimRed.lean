@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds
 open PureShimura MixedShimura MvPolynomial
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion SubmoduleCompletionPairIdentityData casesZero mvPolynomialPolynomial IsAlgebraicSubringCondition)
+open PureShimuraBounds (IsLarge A submoduleCompletion SubmoduleCompletionPairIdentityData casesZero mvPolynomialPolynomial IsAlgebraicSubringCondition)
 open MixedSiegelBounds (NumberFieldFinrankCondition_4)
 open SiegelModularVarieties (IdealIndRenameBindData)
 
@@ -13,7 +13,7 @@ def PrImpl {S S' : FinModelModelPData} (R : S.ValuationSubmonoidCondition S') (�
   (∀ f : MvPolynomial (Unit ⊕ S.κ ⊕ S'.κ) ℤ, SiegelModularVarieties.IntegralClosureBounds.submoduleInProof_10 f b (2 ^ b) → aeval (Sum.elim (fun _ => ρ) (Sum.elim u u')) f = 0 →
     aeval (Sum.elim (fun _ => ρ) (Sum.elim x x')) f = 0) → (∀ i, u i ≠ 0 → x i ≠ 0) → (∀ i, u' i ≠ 0 → x' i ≠ 0) →
     ∃ T T', R.R T T' ∧ IdealIndRenameBindData (S.θ T) x ∧ IdealIndRenameBindData (S'.θ T') x'
-def ContainsSpecialLinearCardCondition_27 : Prop := ∀ b, ContainsSpecialLinearImpl b → ∃ ρ : ℂ, NumberFieldFinrankCondition_4 (fun _ : Unit => ρ) (A 20 b) (A 20 b) ∧ (∀ σ : ℂ ≃+* ℂ, σ ρ = ρ → ∀ x, IsAlgebraicSubringCondition b x → σ x = x) ∧
+def ContainsSpecialLinearCardCondition_27 : Prop := ∀ b, IsLarge b → ∃ ρ : ℂ, NumberFieldFinrankCondition_4 (fun _ : Unit => ρ) (A 20 b) (A 20 b) ∧ (∀ σ : ℂ ≃+* ℂ, σ ρ = ρ → ∀ x, IsAlgebraicSubringCondition b x → σ x = x) ∧
   ∀ (S S' : FinModelModelPData) (R : S.ValuationSubmonoidCondition S'), Fintype.card S.κ ≤ b → Fintype.card S'.κ ≤ b → recInl R b → PrImpl R ρ (A 20 b)
 def ExplicitInequalitiesRedCondition : Prop := PureShimuraBounds.K.ContainsSpecialLinearCardCondition → PureShimuraBounds.K.ContainsSpecialLinearNcardCondition → ContainsSpecialLinearCardCondition_27
 structure MvPolynomialCarrier_2 (F : ℕ → ℕ) (S : EvenAevalIdentityValuationData) : Prop where

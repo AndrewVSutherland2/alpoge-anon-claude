@@ -10,26 +10,26 @@ noncomputable section
 namespace Corollaries.GeneratedCotangent.AevalMvPowerSeriesTheory
 open NumberField Height Module MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem bStrictBound_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   calc b < b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private theorem algOfSizeEffectiveForm_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G)
+private theorem algOfSizeEffectiveForm_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G)
     (E : FieldCharZeroCharZeroQuotData) {ι κ : Type} (W : ι → E.K) (m : ℕ) (hW : ∀ l, AlgOfSize (G m) E.y (W l))
     (a : κ → E.K) (ha : ∀ j, QuotOfSize (EffectiveFormImpl.effectiveForm m) W (a j)) (j : κ) :
     AlgOfSize (G (G (EffectiveFormImpl.effectiveForm m))) E.y (a j) :=
   (toSInProof E (G (EffectiveFormImpl.effectiveForm m)) ι).1 W (a j) (fun l ↦ AlgOfSize.mono (hG.1 (EffectiveFormImpl.mBound_8 m)) (hW l))
     (QuotOfSize.mono (bStrictBound_3 hG _).le (ha j))
 
-theorem algOfSizeEffectiveForm {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (E : FieldCharZeroCharZeroQuotData)
+theorem algOfSizeEffectiveForm {G : ℕ → ℕ} (filterInProof_55 : IsGrowthFunction G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (E : FieldCharZeroCharZeroQuotData)
     {ι κ : Type} (W : ι → E.K) (m : ℕ) (hW : ∀ l, AlgOfSize (G m) E.y (W l))
     (a : κ → E.K) (ha : ∀ j, QuotOfSize (EffectiveFormImpl.effectiveForm m) W (a j)) (j : κ) :
     AlgOfSize (EffectiveFormImpl.effectiveForm_4 G m) E.y (a j) :=
   AlgOfSize.mono (filterInProof_55.1 (bStrictBound_3 filterInProof_55 _).le)
     (algOfSizeEffectiveForm_2 filterInProof_55 toSInProof E W m hW a ha j)
 
-theorem mvPolynomialNeAeval_10 {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G)
+theorem mvPolynomialNeAeval_10 {G : ℕ → ℕ} (filterInProof_55 : IsGrowthFunction G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G)
     (integralNormalizationInProof : SizeCalculus.InrInlCarrier G) (E : FieldCharZeroCharZeroQuotData) {ι κ : Type} [Fintype κ] (W : ι → E.K)
     (m : ℕ) (hτ : Fintype.card E.τ ≤ m) (hW : ∀ l, AlgOfSize (G m) E.y (W l))
     (hκ : Fintype.card κ ≤ EffectiveFormImpl.effectiveForm m) (a : κ → E.K)

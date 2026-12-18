@@ -7,17 +7,17 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 UltrafilterT
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 
 theorem relMulLeMulOfNonnegRight (hVolumeBound : ArithmeticPrimeCondition_2) (isOpenInProof_31 : ArithmeticOrderReductionHypotheses_2) (injectiveAlgebraMap_27 : LatticeRelCondition) {T : Arithmetic.FinDecDepRulesData} {s : UltrafilterTendstoAtTopRepData} {m : ℕ}
-    {dp : T.V → T.ι → ℝ} {w : ℕ} {ε : ℝ} (L : RelativeInequalityAtArithmeticData T s m dp w ε) (hH : OrderReductionHypotheses T s m) (hε : 0 ≤ ε)
+    {dp : T.V → T.ι → ℝ} {w : ℕ} {ε : ℝ} (L : AtomArithmeticData T s m dp w ε) (hH : OrderReductionHypotheses T s m) (hε : 0 ≤ ε)
     (hw : 35 * m ^ 3 ≤ w) {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} (ζ : Ultralimits.BotStepLinesCases W T.n)
     (σ : ℝ) (E : G.matrixInProof_2 T.dep → ResidueGeometry.MixedSampleSpace → ZMod (p ^ T.n)) (y' : T.V → T.ι → ℤ)
     (hy : ∀ l, ((y' T.o l : ℤ) : ZMod (p ^ T.n)) = 0)
-    (hRed : L.DepForAllDataCondition_2 T (uniformMordellCountSharpEqRoot T s) ζ σ E (fun v l => ((y' v l : ℤ) : ZMod (p ^ T.n))))
-    (b b' : Bool) (u u' : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V)) (h₁ : up T s b u ∈ uniformMordellCountSharpEqRoot T s)
-    (h₂ : (up T s b u ⊓ up T s b' u') ∈ uniformMordellCountSharpEqRoot T s) :
+    (hRed : L.DepForAllDataCondition_2 T (ruleTerms T s) ζ σ E (fun v l => ((y' v l : ℤ) : ZMod (p ^ T.n))))
+    (b b' : Bool) (u u' : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V)) (h₁ : up T s b u ∈ ruleTerms T s)
+    (h₂ : (up T s b u ⊓ up T s b' u') ∈ ruleTerms T s) :
     |RealValuedLattice.rel (L.ev T b u) (L.ev T b' u') - RealValuedLattice.rel (G.subInProof_4 s ζ E σ y' u) (G.subInProof_4 s ζ E σ y' u')| ≤
       2 * (w * ε) := by
   have univInvFun := (isOpenInProof_31 T s m hH).1
-  have heightLeFinrank : ∀ x ∈ uniformMordellCountSharpEqRoot T s, (subalgebraMvPolynomial_2 x : ℝ) * ε ≤ w * ε := fun x hx =>
+  have heightLeFinrank : ∀ x ∈ ruleTerms T s, (subalgebraMvPolynomial_2 x : ℝ) * ε ≤ w * ε := fun x hx =>
     mul_le_mul_of_nonneg_right (by exact_mod_cast le_trans (univInvFun x hx).2 hw) hε
   have e₁ := le_trans (hRed _ h₁) (heightLeFinrank _ h₁)
   have e₂ := le_trans (hRed _ h₂) (heightLeFinrank _ h₂)

@@ -23,11 +23,11 @@ private lemma mulIdentity_1397 {p : ℕ} [Fact p.Prime] (hp : 3 ≤ p)
   have h2 := zModNeZero_19 hp
   have mulIdentity_22 := congrFun (congrFun h 0) 0
   have hPermIdentity := congrFun (congrFun h 0) 1
-  have subNeZero := congrFun (congrFun h 1) 0
+  have argumentInProof_440 := congrFun (congrFun h 1) 0
   have e11 := congrFun (congrFun h 1) 1
-  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at mulIdentity_22 hPermIdentity subNeZero e11
+  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at mulIdentity_22 hPermIdentity argumentInProof_440 e11
   rw [Matrix.det_fin_two] at hP
-  have statement_eq_proof_type : ε₂ = ε₁ → ε₁ ≠ 0 → P 1 0 = 0 ∧ P 0 0 * n₁ = P 1 1 * n₂ := by
+  have argumentInProof_159 : ε₂ = ε₁ → ε₁ ≠ 0 → P 1 0 = 0 ∧ P 0 0 * n₁ = P 1 1 * n₂ := by
     intro hLe_73 hε0
     rw [hLe_73] at hPermIdentity e11
     have h10Impl : P 1 0 = 0 := by
@@ -44,9 +44,9 @@ private lemma mulIdentity_1397 {p : ℕ} [Fact p.Prime] (hp : 3 ≤ p)
     linear_combination n₁ * k' - P 1 1 * hr
   have topInProof : ε₂ = -ε₁ → ε₁ * ε₁ = 1 → False := by
     intro hLe_73 hsq
-    rw [hLe_73] at mulIdentity_22 subNeZero e11
+    rw [hLe_73] at mulIdentity_22 argumentInProof_440 e11
     have hMulLeMulOfNonnegLeftIdentity_4 : P 1 0 = 0 := by
-      have : 2 * P 1 0 = 0 := by linear_combination ε₁ * subNeZero - 2 * P 1 0 * hsq
+      have : 2 * P 1 0 = 0 := by linear_combination ε₁ * argumentInProof_440 - 2 * P 1 0 * hsq
       exact (mul_eq_zero.1 this).resolve_left h2
     have hGcdDvdLeftIdentity : P 0 0 = 0 := by
       have : 2 * P 0 0 = 0 := by linear_combination ε₁ * mulIdentity_22 - 2 * P 0 0 * hsq - ε₁ * ε₁ * r₂ * hMulLeMulOfNonnegLeftIdentity_4
@@ -58,10 +58,10 @@ private lemma mulIdentity_1397 {p : ℕ} [Fact p.Prime] (hp : 3 ≤ p)
     rw [hGcdDvdLeftIdentity, hMulLeMulOfNonnegLeftIdentity_4, hGcdDvdRightIdentity]
     ring
   rcases hε₁ with rfl | rfl <;> rcases hε₂ with rfl | rfl
-  · exact statement_eq_proof_type rfl one_ne_zero
+  · exact argumentInProof_159 rfl one_ne_zero
   · exact (topInProof rfl (by ring)).elim
   · exact (topInProof (by ring) (by ring)).elim
-  · exact statement_eq_proof_type rfl (neg_ne_zero.2 one_ne_zero)
+  · exact argumentInProof_159 rfl (neg_ne_zero.2 one_ne_zero)
 
 private lemma mulIdentityMatrixEq_4 {p : ℕ} [Fact p.Prime]
     {A : Matrix (Fin 2) (Fin 2) (ZMod p)} {ε r c : ZMod p} (hε : ε ≠ 0) (hr : r ≠ 0)
@@ -69,13 +69,13 @@ private lemma mulIdentityMatrixEq_4 {p : ℕ} [Fact p.Prime]
     A 1 0 = 0 ∧ A 0 0 = A 1 1 := by
   have mulIdentity_22 := congrFun (congrFun h 0) 0
   have hPermIdentity := congrFun (congrFun h 0) 1
-  have subNeZero := congrFun (congrFun h 1) 0
+  have argumentInProof_440 := congrFun (congrFun h 1) 0
   have e11 := congrFun (congrFun h 1) 1
-  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at mulIdentity_22 hPermIdentity subNeZero e11
+  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at mulIdentity_22 hPermIdentity argumentInProof_440 e11
   have oneMulMulOne : A 0 0 + r * A 1 0 = c * A 0 0 := mul_left_cancel₀ hε (by linear_combination mulIdentity_22)
   have aIdentity_3 : A 0 1 + r * A 1 1 = c * (A 0 0 * r + A 0 1) :=
     mul_left_cancel₀ hε (by linear_combination hPermIdentity)
-  have mulOneMonomialIdentityGt : A 1 0 = c * A 1 0 := mul_left_cancel₀ hε (by linear_combination subNeZero)
+  have mulOneMonomialIdentityGt : A 1 0 = c * A 1 0 := mul_left_cancel₀ hε (by linear_combination argumentInProof_440)
   have hPowEqLeTrans_20 : A 1 1 = c * (A 1 0 * r + A 1 1) := mul_left_cancel₀ hε (by linear_combination e11)
   by_cases hc : c = 1
   · subst hc

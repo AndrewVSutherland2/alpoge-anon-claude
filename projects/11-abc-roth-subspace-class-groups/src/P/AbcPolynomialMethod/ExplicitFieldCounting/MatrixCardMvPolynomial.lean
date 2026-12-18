@@ -65,8 +65,8 @@ theorem powLeJ_7 {A L m X : ℕ} {J : ℝ} (hX : 2 ≤ X)
   generalize (m + 2) ^ 2 ^ 2 ^ dimLog A L = T at h1 hJImpl
   have h1Impl : 2 * (A : ℝ) ^ 2 ≤ T := by exact_mod_cast h1
   have hT : (0 : ℝ) ≤ T := Nat.cast_nonneg T
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ Real.log 2 := by linarith
-  nlinarith [mul_le_mul h1Impl hl hAlgebraMapNeZero hT, sq_nonneg (A : ℝ)]
+  have argumentInProof_405 : (0 : ℝ) ≤ Real.log 2 := by linarith
+  nlinarith [mul_le_mul h1Impl hl argumentInProof_405 hT, sq_nonneg (A : ℝ)]
 
 theorem coeffHeightLePow {A n : ℕ} {J : ℝ} (hA : 1 ≤ A) (hJImpl : 1 ≤ J) (hn : n ≤ A + 1) :
     (n : ℝ) * (((2 ^ A + 2 : ℕ) : ℝ) * (A * (2 ^ A * J) + 1)) ≤
@@ -114,8 +114,8 @@ theorem matrixCardMvPolynomial : ExpConditionCondition_7 := by
   intro matrixCard mvPolynomialInProof_4 mono height submoduleLeSum
   intro A L m X s ι Φ _ _ e ρ y ξ J hA hCoeffMemL hs hX hρ het hξ hy hJImpl
   classical
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ X))
-  have hJ0Impl : 0 ≤ J := le_trans (mul_nonneg (Nat.cast_nonneg _) differentiableOnEqExp) hJImpl
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ X))
+  have hJ0Impl : 0 ≤ J := le_trans (mul_nonneg (Nat.cast_nonneg _) argumentInProof_397) hJImpl
   by_cases hz : ∃ a, y (e a) = 0
   · obtain ⟨a, ha⟩ := hz
     exact Or.inr (ExpConditionCondition_7.xNeZeroTotalDegreeX_3 (y ∘ e) a Nat.one_le_two_pow hJ0Impl ha)

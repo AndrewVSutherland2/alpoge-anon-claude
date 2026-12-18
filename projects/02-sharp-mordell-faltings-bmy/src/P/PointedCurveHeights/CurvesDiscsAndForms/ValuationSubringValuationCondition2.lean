@@ -7,11 +7,11 @@ open Set
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves
-open Cone GenusImpl GenusImpl.MetricBallCondition
+open Cone PointedCurveNormalForms PointedCurveNormalForms.MetricBallCondition
 
 def FiniteTypeIsAdmissibleCondition_2 : Prop := ∀ (G : FieldCharCharZeroMeromorphicAtData) (g n N : ℕ) (e : ℤ) (R : Type) [CommRing R] [Algebra ℚ R]
   [Algebra.FiniteType ℚ R] (M : CellData R g n) (ρ : ℂ → R →+* ℂ) ρ' (D : CellData G.O g n) Φ, 0 < g → 0 < N → M.IsAdmissibleImpl →
-  G.StepSubmoduleSystemCondition ρ N ρ' → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → (M.map ρ').subsemiringDep (D.map G.O.subtype) (G.s ^ e) Φ →
+  G.IsGermLiftPow ρ N ρ' → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → (M.map ρ').subsemiringDep (D.map G.O.subtype) (G.s ^ e) Φ →
     ∃ M', IdealMvPolynomialCutMoveData (fun s => M.map (ρ s)) N e M' ∧ M' 0 = D.map G.ev
 
 def IsUnitSmallCondition_3 : Prop := ∀ (g n : ℕ) (R R' ι : Type) [CommRing R] [CommRing R'] (ρ : R →+* R') (M : CellData R g n),
@@ -20,7 +20,7 @@ def IsUnitSmallCondition_3 : Prop := ∀ (g n : ℕ) (R R' ι : Type) [CommRing 
 
 def CellCharZeroCondition_2 (P : ∀ {g n r : ℕ} {K : Type} [Field K] (Q : System), (Fin Q.N → CardCarrier n) → CellData K g n →
     (Fin r → CellData K g n) → Prop) : Prop := ∀ g n S₀ Q co cell, 0 < g → DenMinpolyCondition g n S₀ Q co cell → ∀ (K : Type)
-  [Field K] [CharZero K] (r : ℕ) (M : CellData K g n) (M' : Fin r → CellData K g n), M.IsFormImpl S₀ →
+  [Field K] [CharZero K] (r : ℕ) (M : CellData K g n) (M' : Fin r → CellData K g n), M.IsNormalForm S₀ →
     Q.IsPointInProof (M.evalIdentity_2 ∘ co) → M.CellDataCondition M' → P Q co M M'
 
 def EvalIdentityFormsCondition : Prop := CellCharZeroCondition_2 fun {g n r _} _ Q co M M' => Q.LowOrbitRangeActionData (M.evalIdentity_2 ∘ co) ∧ 0 < r ∧

@@ -131,21 +131,21 @@ theorem polynomialEqCoeff_8 {R : Type} [CommRing R] (f q : Polynomial R) (m n : 
 theorem subgroupIffMatrix {G G' : ℕ → ℕ} (hL : Arithmetic.V.EffectiveForm.Lift G G') (g : ℕ) : (g + 1) ^ g ≤ G' g ∧ 2 * g * g ≤ G' g ∧
     2 * g ≤ G' g ∧ (2 * g).factorial * ((g + 1) * (g * g + 1) ^ g * (g + 1) ^ g) ^ (2 * g) ≤ G' g := by
   have hG := hL.1
-  have h0 : g ≤ G^[2] g := hG.bLePow 2 g
+  have h0 : g ≤ G^[2] g := hG.le_iterate 2 g
   have h1 : 1 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
   have h2 : 2 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-  have a1 : g + 1 ≤ G^[3] g := hG.add_memInProof h0 h1
-  have a2 : 2 * g ≤ G^[3] g := hG.mulLeMax h2 h0
-  have a3 : g * g ≤ G^[3] g := hG.mulLeMax h0 h0
-  have b1Impl : (g + 1) ^ g ≤ G^[4] g := hG.derivIdealSheafIterate_pow_le a1 (hG.up h0 (by norm_num))
-  have b2Impl : g * g + 1 ≤ G^[4] g := hG.add_memInProof a3 (hG.up h1 (by norm_num))
-  have b3Impl : 2 * g * g ≤ G^[4] g := hG.mulLeMax a2 (hG.up h0 (by norm_num))
-  have b4Impl : (2 * g).factorial ≤ G^[4] g := hG.factorialLeExp a2
-  have c1 : (g * g + 1) ^ g ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le b2Impl (hG.up h0 (by norm_num))
-  have d1 : (g + 1) * (g * g + 1) ^ g ≤ G^[6] g := hG.mulLeMax (hG.up a1 (by norm_num)) c1
-  have e1 : (g + 1) * (g * g + 1) ^ g * (g + 1) ^ g ≤ G^[7] g := hG.mulLeMax d1 (hG.up b1Impl (by norm_num))
-  have f1 : ((g + 1) * (g * g + 1) ^ g * (g + 1) ^ g) ^ (2 * g) ≤ G^[8] g := hG.derivIdealSheafIterate_pow_le e1 (hG.up a2 (by norm_num))
-  have g1 := hG.mulLeMax (hG.up b4Impl (by norm_num)) f1
+  have a1 : g + 1 ≤ G^[3] g := hG.add_le_iterate_succ h0 h1
+  have a2 : 2 * g ≤ G^[3] g := hG.mul_le_iterate_succ h2 h0
+  have a3 : g * g ≤ G^[3] g := hG.mul_le_iterate_succ h0 h0
+  have b1Impl : (g + 1) ^ g ≤ G^[4] g := hG.pow_le_iterate_succ a1 (hG.up h0 (by norm_num))
+  have b2Impl : g * g + 1 ≤ G^[4] g := hG.add_le_iterate_succ a3 (hG.up h1 (by norm_num))
+  have b3Impl : 2 * g * g ≤ G^[4] g := hG.mul_le_iterate_succ a2 (hG.up h0 (by norm_num))
+  have b4Impl : (2 * g).factorial ≤ G^[4] g := hG.factorial_le_iterate_succ a2
+  have c1 : (g * g + 1) ^ g ≤ G^[5] g := hG.pow_le_iterate_succ b2Impl (hG.up h0 (by norm_num))
+  have d1 : (g + 1) * (g * g + 1) ^ g ≤ G^[6] g := hG.mul_le_iterate_succ (hG.up a1 (by norm_num)) c1
+  have e1 : (g + 1) * (g * g + 1) ^ g * (g + 1) ^ g ≤ G^[7] g := hG.mul_le_iterate_succ d1 (hG.up b1Impl (by norm_num))
+  have f1 : ((g + 1) * (g * g + 1) ^ g * (g + 1) ^ g) ^ (2 * g) ≤ G^[8] g := hG.pow_le_iterate_succ e1 (hG.up a2 (by norm_num))
+  have g1 := hG.mul_le_iterate_succ (hG.up b4Impl (by norm_num)) f1
   exact ⟨hL.le b1Impl (by norm_num), hL.le b3Impl (by norm_num), hL.le a2 (by norm_num), hL.le g1 (by norm_num)⟩
 
 theorem totalDegreeLeSupportCoeff_6 {m g : ℕ} {h : ℝ} (φ : Fin g → MvPolynomial (Fin (m + 1)) ℤ) (hφ : ∀ k, SizedImpl g h (φ k))

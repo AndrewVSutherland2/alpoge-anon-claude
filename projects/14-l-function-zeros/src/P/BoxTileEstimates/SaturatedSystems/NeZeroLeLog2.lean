@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 @[expose] public section
 
 noncomputable section
-namespace ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory
+namespace ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory
 
 theorem neZeroLeLog_2 {y b T β τ Θ : ℝ} {r c : ℕ} (hy : 1 ≤ y) (hLogBound_51 : Real.log y ≤ Θ) (hb : 100 ≤ b)
     (hlb : Real.log b ≤ Θ) (coefficientNormInProof : 1 ≤ T) (hEqInProof_35 : T ≤ b) (hr : (r : ℝ) ≤ Θ) (hΘ : 100 ≤ Θ)
@@ -99,4 +99,4 @@ theorem neZeroLeLog_2 {y b T β τ Θ : ℝ} {r c : ℕ} (hy : 1 ≤ y) (hLogBou
       _ ≤ β⁻¹ * q' := mul_le_mul_of_nonneg_left hLeCeilIdentity_2 (inv_nonneg.2 hβ.le)
       _ ≤ τ * q' := mul_le_mul_of_nonneg_right hτ (by linarith)
 
-end ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory
+end ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory

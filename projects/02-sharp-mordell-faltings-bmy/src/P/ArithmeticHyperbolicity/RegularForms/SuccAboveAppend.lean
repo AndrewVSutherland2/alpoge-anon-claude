@@ -373,14 +373,14 @@ end zeroLeOneOneBound
 theorem zeroLeOneOneBound : SchemeSettingIsCMConditionCondition := by
   intro hquotInProof hEval hEval_13 hconsInProof hRootInProof_3 injectiveAlgebraMap_26 K _ _ X p t O D z c y i hMulDistinct_3 htrImpl hdInProof hD hzO hMem_2
     hu differentiableOnEqExp
-  obtain ⟨torsionPoints_3, hAlgebraMapNeZero_2, hValueNeZero⟩ := hquotInProof ℂ K X O hdInProof
+  obtain ⟨torsionPoints_3, argumentInProof_406, argumentInProof_428⟩ := hquotInProof ℂ K X O hdInProof
   have hValuationLtOne : O.valuation (z i) < 1 := (hu.2 (z i)).2 le_rfl
   have hdisc : ValuationConditionValuationCondition O (z i) := by
     refine ⟨hu, fun a ha => ?_⟩
-    obtain ⟨j, hj⟩ := hValueNeZero.2 a ha
-    have h1 : O.valuation hAlgebraMapNeZero_2 < 1 := (hValueNeZero.1.2 hAlgebraMapNeZero_2).2 le_rfl
-    have e : O.valuation hAlgebraMapNeZero_2 = O.valuation (z i) :=
-      le_antisymm ((hu.2 hAlgebraMapNeZero_2).1 h1) ((hValueNeZero.1.2 (z i)).1 hValuationLtOne)
+    obtain ⟨j, hj⟩ := argumentInProof_428.2 a ha
+    have h1 : O.valuation argumentInProof_406 < 1 := (argumentInProof_428.1.2 argumentInProof_406).2 le_rfl
+    have e : O.valuation argumentInProof_406 = O.valuation (z i) :=
+      le_antisymm ((hu.2 argumentInProof_406).1 h1) ((argumentInProof_428.1.2 (z i)).1 hValuationLtOne)
     exact ⟨j, by rw [hj, e]⟩
   obtain ⟨κ, _, _, φ, D', -, hφ, hPolynomialEqEval, hclosedInProof_6, hHDInProof_3, hHDInProof_2, hD'⟩ :=
     injectiveAlgebraMap_26 ℂ K X (p + 1) O D (fun l => ⟨z l, hzO l⟩) i hMem_2 htrImpl hdInProof hD hu

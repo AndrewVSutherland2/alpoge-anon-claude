@@ -26,8 +26,8 @@ theorem fderivIdentity_5 (ha : x ∈ a.source) : fderiv ℝ (a ∘ a.symm) (a x)
   (show a ∘ a.symm =ᶠ[𝓝 (a x)] id from a.eventually_right_inverse (a.map_source ha)).fderiv_eq.trans fderiv_id
 theorem fderivIdentity (ha : x ∈ a.source) (hb : x ∈ b.source) (h : ContDiffAt ℝ ∞ (b ∘ a.symm) (a x)) (h' : ContDiffAt ℝ ∞ (a ∘ b.symm) (b x)) :
     fderiv ℝ (a ∘ b.symm) (b x) ∘L fderiv ℝ (b ∘ a.symm) (a x) = .id ℝ F := (contDiffAtEqFderiv a ha hb h h').2.symm.trans (fderivIdentity_5 ha)
-theorem zilberPinkConjectureEqToL (A B : F →L[ℝ] F) : (A ∘L B).det = A.det * B.det := LinearMap.det_comp A.toLinearMap B.toLinearMap
-theorem ackMembership {A B : F →L[ℝ] F} (h : A ∘L B = .id ℝ F) : A.det * B.det = 1 := (zilberPinkConjectureEqToL A B).symm.trans ((congrArg _ h).trans LinearMap.det_id)
+theorem det_comp (A B : F →L[ℝ] F) : (A ∘L B).det = A.det * B.det := LinearMap.det_comp A.toLinearMap B.toLinearMap
+theorem ackMembership {A B : F →L[ℝ] F} (h : A ∘L B = .id ℝ F) : A.det * B.det = 1 := (det_comp A B).symm.trans ((congrArg _ h).trans LinearMap.det_id)
 theorem aIdentity {A B : F →L[ℝ] F} (h : A ∘L B = .id ℝ F) (p : 0 < B.det) : 0 < A.det := (pos_iff_pos_of_mul_pos ((ackMembership h).symm ▸ one_pos)).2 p
 theorem natDegreeNeEval {f : F → F} {y : F} (h : DifferentiableAt ℂ f y) (v : F) : fderiv ℝ f y (Complex.I • v) = Complex.I • fderiv ℝ f y v := by
   rw [(h.hasFDerivAt.restrictScalars ℝ).fderiv]
@@ -52,6 +52,6 @@ def R (a b : OpenPartialHomeomorph M F) (x : M) : Prop :=
   ContDiffAt ℝ ∞ (b ∘ a.symm) (a x) ∧ ContDiffAt ℝ ∞ (a ∘ b.symm) (b x) ∧ 0 < (fderiv ℝ (b ∘ a.symm) (a x)).det
 theorem R.symm (h : R a b x) (ha : x ∈ a.source) (hb : x ∈ b.source) : R b a x := ⟨h.2.1, h.1, aIdentity (fderivIdentity ha hb h.1 h.2.1) h.2.2⟩
 theorem R.trans {c : OpenPartialHomeomorph M F} (h : R a b x) (h' : R b c x) (ha : x ∈ a.source) (hb : x ∈ b.source) (hc : x ∈ c.source) : R a c x :=
-  ⟨(contDiffAtEqFderiv c ha hb h.1 h'.1).1, (contDiffAtEqFderiv a hc hb h'.2.1 h.2.1).1, by rw [(contDiffAtEqFderiv c ha hb h.1 h'.1).2, zilberPinkConjectureEqToL]; exact mul_pos h'.2.2 h.2.2⟩
+  ⟨(contDiffAtEqFderiv c ha hb h.1 h'.1).1, (contDiffAtEqFderiv a hc hb h'.2.1 h.2.1).1, by rw [(contDiffAtEqFderiv c ha hb h.1 h'.1).2, det_comp]; exact mul_pos h'.2.2 h.2.2⟩
 
 end ProjectiveVarieties.Hodge.ContDiffAtSymmCoeToContinuousTheory

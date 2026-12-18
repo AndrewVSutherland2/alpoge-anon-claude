@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 def NumberFieldMaxCondition : Prop := ∀ (F : Type) [Field F] [NumberField F] (x y : 𝓞 F),
   (x ≠ 0 → 1 ≤ house (x : F)) ∧ (∀ w : InfinitePlace F, w (x : F) ≤ house (x : F)) ∧
@@ -14,9 +14,9 @@ def NumberFieldMaxCondition : Prop := ∀ (F : Type) [Field F] [NumberField F] (
 
 def MvPolynomialCondition_3 : Prop := ∀ (ι : Type) (n s k : ℕ) (τ : ι → ℝ) (u : ℕ → ι), 0 < n → n ≤ k →
   (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) →
-  (∀ l, (mvPolynomialSupport n k : ℝ) * τ l ≤ zilberPinkHeightsIdentity n k τ l ∧ zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2) ∧
+  (∀ l, (mvPolynomialSupport n k : ℝ) * τ l ≤ varWeight n k τ l ∧ varWeight n k τ l ≤ (n + 1) * k ^ 2) ∧
   (∀ l : ArithmeticCarrier ι Unit s, 0 ≤ mvPolynomialInProof_70 (s := s) n k τ u l ∧ mvPolynomialInProof_70 (s := s) n k τ u l ≤ 1 / 4) ∧
-  ∀ j : Fin s, mvPolynomialInProof_70 (s := s) n k τ u (inrInProof j () 1) = zilberPinkHeightsIdentity n k τ (u j) * subgroupInProof_14 n k
+  ∀ j : Fin s, mvPolynomialInProof_70 (s := s) n k τ u (inrInProof j () 1) = varWeight n k τ (u j) * subgroupInProof_14 n k
 
 def NumberFieldCondition_30 : Prop := NumberFieldMaxCondition → ∀ (F : Type) [Field F] [NumberField F] (ι : Type) (n s k : ℕ), 0 < n → n ≤ k → s ≤ k →
   ∀ (J : ℝ) (z : ι → 𝓞 F) (u : ℕ → ι) (g : ℕ → ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (M : 𝓞 F), 0 < J →
@@ -63,15 +63,15 @@ def NumberFieldPrimeCondition_10 : Prop := NumberFieldMaxCondition → ∀ (F : 
       mvPolynomialSupport_2 k * J
 
 def NumberFieldMvPolynomialCondition_73 : Prop := ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) (n s k : ℕ), 0 < n → n ≤ k →
-  ∀ (AevalIdentitySubmoduleSystem Q' : ℕ) (J : ℝ) (ρ : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (τ : ι → ℝ), 0 < J → Q' + 1 ≤ AevalIdentitySubmoduleSystem →
-    (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) → (∀ i, TotalDegreeCoeffCondition k AevalIdentitySubmoduleSystem J (ρ i)) →
-  ∀ i : ArithmeticCarrier_3 κ Unit s, TotalDegreeCoeffCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) ρ u i)
+  ∀ (argumentInProof_169 Q' : ℕ) (J : ℝ) (ρ : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (τ : ι → ℝ), 0 < J → Q' + 1 ≤ argumentInProof_169 →
+    (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) → (∀ i, TotalDegreeCoeffCondition k argumentInProof_169 J (ρ i)) →
+  ∀ i : ArithmeticCarrier_3 κ Unit s, TotalDegreeCoeffCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (homogenizedSystem n k τ (supportSup_2 n k τ ρ) ρ u i)
 
 def NumberFieldMvPolynomialCondition_50 : Prop := ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) (n s k : ℕ)
   (J : ℝ) (z : ι → 𝓞 F) (ρ : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (τ : ι → ℝ) (q : ℕ) (c : ℕ → 𝓞 F), q.Prime →
     (∀ i, eval z (ρ i) = 0) →
   (∀ i : ArithmeticCarrier_3 κ Unit s,
-    aeval (fun l => (inlInr_19 n k q J z u c l : F) / (q : F) ^ inlInr_20 n k q J τ z u l) (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) ρ u i) = 0) ∧
+    aeval (fun l => (inlInr_19 n k q J z u c l : F) / (q : F) ^ inlInr_20 n k q J τ z u l) (homogenizedSystem n k τ (supportSup_2 n k τ ρ) ρ u i) = 0) ∧
   ∀ j < s, inlInr_19 n k q J z u c (arithmeticAllDegreesForm_6 (ι := ι) s j) = z (u j)
 
 def MvPolynomialCondition_24 : Prop := ∀ (ι : Type) (s : ℕ) (R R' : Type) [CommRing R] [CommRing R'] (σ : R →+* R') (w : ι → ℕ) (E : ℕ)
@@ -81,7 +81,7 @@ def NumberFieldMvPolynomialCondition_70 : Prop := ∀ (F : Type) [Field F] [Numb
   (τ : ι → ℝ) (ρ : κ → MvPolynomial ι (𝓞 F)) (R : Type) [CommRing R] (σ : 𝓞 F →+* R),
   (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) → (∀ i, (ρ i).totalDegree ≤ k) →
   ∀ i, (MvPolynomial.map σ (ρ i)).totalDegree ≤ k ∧
-    (∀ a ∈ (MvPolynomial.map σ (ρ i)).support, Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ supportSup_2 n k τ ρ i) ∧
+    (∀ a ∈ (MvPolynomial.map σ (ρ i)).support, Finsupp.weight (varWeight n k τ) a ≤ supportSup_2 n k τ ρ i) ∧
     supportSup_2 n k τ ρ i ≤ (n + 1) * k ^ 3
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization

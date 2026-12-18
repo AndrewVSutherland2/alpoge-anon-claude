@@ -53,7 +53,7 @@ theorem transferHeightTransfer (arith : ∃ A : ArithmeticGaussianGeometry, Prim
     (st : BirationalData) : NumberFieldOrderReductionCondition := by
   have finishInProof : NumberFieldCondition_3 := evalEqPow.finishInProof finishInProof_18
   have arithmeticAllDegreesForm_7 : NumberFieldExpCondition_2 := evalEqPow.arithmeticAllDegreesForm_7
-  have transfer : HeightTransferImpl := evalEqPow.transfer finishInProof
+  have transfer : ReductionTransfer := evalEqPow.transfer finishInProof
   have finishInProof_9 : ArithmeticAllDegreesFormCondition_12 := evalEqPow.finishInProof_9
   have finishInProof_4 : TypCondition_2 := evalEqPow.finishInProof_4
   have finishInProof_3 : SubmoduleDecCondition := evalEqPow.finishInProof_3
@@ -178,7 +178,7 @@ theorem transferHeightTransfer (arith : ∃ A : ArithmeticGaussianGeometry, Prim
   obtain ⟨S₀, num, factorialBound, sizes, -, ξ, cont⟩ := level d₀ T.n J t _ n0 par.level.1 par.level.2.1 par.level.2.2
     (fun z hz => ⟨(s₁ z hz).1, (s₁ z hz).2.1⟩) s₂
   let A : SubmoduleMaskElimMaskData := ⟨F, A₀, d₀, B, dg⟩
-  obtain ⟨S, pMemIdeal⟩ := finishInProof_16 (A := A) S₀ ξ (bGt A) (S₀.hValueNonneg_3.trans num.zilberPinkHeightsIdentity.2.1) cont
+  obtain ⟨S, pMemIdeal⟩ := finishInProof_16 (A := A) S₀ ξ (bGt A) (S₀.hValueNonneg_3.trans num.kappa_bounds.2.1) cont
   have pre : submoduleInProof_22 (A := A) S₀ S _ _ (100 * m ^ 3) V U p j₀ J t G Ω := ⟨par, num, factorialBound, pMemIdeal, sizes, elimInProof_3⟩
   exact liouvilleInProof_43 (A := A) T (insertRangeSubmodule S (100 * m ^ 3) V U j₀ J t Ω) s m _
     ⟨liouvilleInProof_48 pre, (liouvilleInProof_59 pre).1, (liouvilleInProof_59 pre).2⟩ hyp one rfl tol

@@ -86,7 +86,7 @@ private theorem hNeBoundedDegree (hH : NumberFieldLmulCharpolyCondition_2 G) (hS
     {X b s r m n : ℕ} (S₀ : MvPolynomialSmallAevalIsLeftData X b s r (lmulCharpoly d x₀)) (hsr : s + r = d) (hs : 0 < s)
     (hX : 2 ≤ X) (hb : d ≤ b) (hG : b ≤ G b) (hn : 2 * (n + 2) ≤ b)
     (hY : AbcStatement.ht x₀ / (n + 2) ≤ AbcStatement.ht x₀ - AbcStatement.logarithmicRadical x₀ - Real.log |(discr F : ℝ)| / d)
-    (hJImpl : 100 * ((G b : ℝ) + 1) ^ 5 ≤ AbcStatement.ht x₀) (hLogLeAbcStatement : Real.log X ≤ AbcStatement.ht x₀)
+    (hJImpl : 100 * ((G b : ℝ) + 1) ^ 5 ≤ AbcStatement.ht x₀) (argumentInProof_292 : Real.log X ≤ AbcStatement.ht x₀)
     (ht : finrankBound_3 (G b) m * Real.log X ≤ AbcStatement.ht x₀) :
     MvPolynomialAevalCondition_2 X (G b) S₀.imLmEqReLm ∨ SharpInequalityReduction.MvPolynomialTotalDegreeCondition_4 (G (G b)) m (AbcStatement.ht x₀)
         S₀.imLmEqReLm := by
@@ -96,17 +96,17 @@ private theorem hNeBoundedDegree (hH : NumberFieldLmulCharpolyCondition_2 G) (hS
   choose β π hβ hph using fun q => hfr (H q) (hq q).2.1
   obtain ⟨βi, -, -, hGenIdentity⟩ := hfr SubmoduleIndepCondition hi
   refine hW s S 𝓜 X (G b) m _ _ L ϑ w β τ βi hs (by omega) (hb.trans hG) hX hsmImpl ht hat
-    (hH X b s r d F x₀ S₀ hd hX hb hLogLeAbcStatement) (fun q => ⟨(hq q).1, fun hlt i h hh => ?_⟩) ?_
+    (hH X b s r d F x₀ S₀ hd hX hb argumentInProof_292) (fun q => ⟨(hq q).1, fun hlt i h hh => ?_⟩) ?_
   · obtain ⟨γ, ρ, hγ, hact, permInProof_11⟩ := (hq q).2.2.2.2 (hat.card.trans_lt hlt)
     rw [hβ]
-    have fix : γ ∈ MulAction.stabilizer (L ≃ₐ[ℚ] L) ((H q (π q i)).valueImpl ζ fun i => σ i x₀) :=
+    have fix : γ ∈ MulAction.stabilizer (L ≃ₐ[ℚ] L) ((H q (π q i)).resolventPow ζ fun i => σ i x₀) :=
       hF L ζ _ γ _ hgen.prim ((hq q).2.2.1 _) (by rwa [permInProof_11])
     exact (Subgroup.zpowers_le.2 fix (hγ.2 h hh) :)
   · have eps : ∀ q, 𝓜.valuationValue Empty.elim S₀.imLmEqReLm ϑ (w q) (β q) =
         valuationInProof_6 ζ (fun i => σ i x₀) (w q) (H q) := fun q => by
       rw [MvPolynomialPolynomialRootClsData.valuationValue, valuationInProof_6]
       refine if_congr ?_ rfl rfl
-      simp only [hβ, PermEquivPermData.valueImpl, valuationIff_22 _ _ d.factorial_ne_zero]
+      simp only [hβ, PermEquivPermData.resolventPow, valuationIff_22 _ _ d.factorial_ne_zero]
       exact (π q).forall_congr_right
         (q := fun a => (w q).valuation L ((H q a).algebraMapIdentity ζ fun i => σ i x₀) = 1)
     simp only [fun q => valuationAIdentityEq (w q) (q : Nat.Primes) (hph q), eps, logIdentity_58 τ hGenIdentity,

@@ -9,8 +9,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FinrankEqCardBasisSumSubtypeEqSumTheory
-open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FinrankEqCardBasisSumSubtypeEqSumTheory
+open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -143,4 +143,4 @@ theorem mulEqAdjoinMembership {w : PairMemDomUpperData L} {c c' subalgebraMatrix
     have := P.hLe_41 _ hn
     linarith only [this]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FinrankEqCardBasisSumSubtypeEqSumTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FinrankEqCardBasisSumSubtypeEqSumTheory

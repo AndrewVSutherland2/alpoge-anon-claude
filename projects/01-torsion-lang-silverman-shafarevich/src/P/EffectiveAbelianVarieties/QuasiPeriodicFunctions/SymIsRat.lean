@@ -220,7 +220,7 @@ theorem intermediateFieldIdentity_5 [NeZero m] (h : subringMvPolynomial Ω) (hm 
     congr 3
     push_cast
     ring
-  obtain ⟨c, hc⟩ := h.isomorphicImpl (h₁.algebraicIndependentEqZero h (-mvPolynomialEqAeval b)) fun l => by
+  obtain ⟨c, hc⟩ := h.exists_eq_smul_theta (h₁.algebraicIndependentEqZero h (-mvPolynomialEqAeval b)) fun l => by
     have e := congrArg (algebraicIndependentEqZero 1 (-mvPolynomialEqAeval b)) (h₂ l)
     rw [symIdentity_6, symEq_3, symEq_3, mulEqPow, smul_comm, ← inv_smul_eq_iff₀ (valueNeZero _)] at e
     rw [← e, symIdentity_6, add_comm, smul_smul, symIdentity_4 (weierstrassPIdentity l), symIdentity_10]
@@ -351,7 +351,7 @@ theorem subringMvPolynomial.cNePow (h : subringMvPolynomial Ω) (h' : subringMvP
     ∃ c : ℂ, c ≠ 0 ∧ (∀ a, intermediateFieldInProof Ω' (T a) = c * intermediateFieldInProof Ω a) ∧ ∀ m : ℕ,
       (∀ l, ∃ l', T (weierstrassPIdentity l) = weierstrassPIdentity l + (2 * m ^ 2 : ℝ) • weierstrassPIdentity l') →
         ∀ a, inlIdentity m Ω' (T a) = c • inlIdentity m Ω a := by
-  obtain ⟨c, hc⟩ := h.isomorphicImpl (intermediateFieldGt_6 h h' T M hM hs) fun l => (hT l).elim fun _ => traceIdentity_8 h' T hs
+  obtain ⟨c, hc⟩ := h.exists_eq_smul_theta (intermediateFieldGt_6 h h' T M hM hs) fun l => (hT l).elim fun _ => traceIdentity_8 h' T hs
   have k : ∀ a, intermediateFieldInProof Ω' (T a) = c * intermediateFieldInProof Ω a := congrFun hc
   refine ⟨c, fun e => castIdentity_16 h' T hs (by rw [hc, e, zero_smul]), k, fun m hm a => funext fun b => ?_⟩
   obtain ⟨l, hl⟩ := hm (up b)

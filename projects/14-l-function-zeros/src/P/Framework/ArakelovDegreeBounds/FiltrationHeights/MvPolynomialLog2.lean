@@ -115,7 +115,7 @@ theorem mvPolynomialLog_2 {v' u : ℤ} (hvImpl : v' ≠ 0) (hu : u ≠ 0) (r : �
   have hd : dist (((a + r * c : ℕ) : ℝ≥0) • z) ((c : ℝ≥0) • w) ≤
       a * radius z + c * dist w ((r : ℝ≥0) • z) := by
     refine (dist_triangle _ (((r * c : ℕ) : ℝ≥0) • z) _).trans_eq ?_
-    rw [RadialMetricAction.dist_smul_smul_eq_abs_sub, e, RadialMetricAction.distIdentity, dist_comm w]
+    rw [RadialMetricAction.dist_smul_smul_eq_abs_sub_mul, e, RadialMetricAction.distIdentity, dist_comm w]
     push_cast
     rw [add_sub_cancel_right, abs_of_nonneg (by positivity)]
     rfl

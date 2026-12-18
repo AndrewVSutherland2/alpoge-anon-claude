@@ -50,7 +50,7 @@ private lemma overMonomial {n : ℕ} {X : submoduleInProof_4 n} {F E : Type} [Fi
   obtain ⟨hn, hvImpl, r, w, hw, hg, ha⟩ := hz
   exact ⟨hn.trans h, hvImpl, r, w, famInProof_5 h hw, hg, ha⟩
 
-private lemma addBound_616 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 3 * b + 1 ≤ G b := by
+private lemma addBound_616 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 3 * b + 1 ≤ G b := by
   have h1 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have := hG.2 b
   nlinarith
@@ -253,7 +253,7 @@ theorem hgood_2 : LiftValuationConditionCondition_2 := by
   have hR₀ := hR
   obtain ⟨hQs, hspImpl, ⟨hptImpl, -, -, ⟨p₀, hSystem_9, hAlgebraMapNeMapNeZero_7⟩, hτ⟩, hfm⟩ := hR
   obtain ⟨s₁, hss₁, hSystem_20, locInProof_62⟩ := hLoc s
-  obtain ⟨m, j, L, f, hm, hj, hL, hSystem_17, hsmj, rEqZero, hAlgOfSizeIdentity_11, hsecImpl⟩ :=
+  obtain ⟨m, j, L, f, hm, hj, hL, hSystem_17, hsmj, argumentInProof_438, hAlgOfSizeIdentity_11, hsecImpl⟩ :=
     midInProof_2 (s₁ + 1) n Q X x hQ hQF (sizeDim (by omega) hR₀)
   have hFamIdentity_24 : Q.WittVectorMvPolynomialCondition X x s₁ m j L f := famInProof_44 (by omega) hsecImpl
   obtain ⟨s₂, hs₂⟩ : ∃ s₂, s₂ = s₁ + (j + L) + G (s₁ + 1) := ⟨_, rfl⟩
@@ -303,22 +303,22 @@ theorem hgood_2 : LiftValuationConditionCondition_2 := by
   choose p hp0 hIsMaximalEqIdeal using hMonomialIdentity
   obtain ⟨N, hNormalCoreEqBy, hSystem_12⟩ := hSV (G s₂)
   have hWDvdN : Q.W ∣ N := (Nat.dvd_factorial hPolynomialGtAlgebraMap (hW.trans (hInvZpow_3.trans hAddBoundIdentity_6))).trans hNormalCoreEqBy
-  have hSystem := fun q (hq : Q.pow x q ≠ 0) => locInProof_62 s₂ n m j L Q X F E z x f q hQ hR₀ hFamIdentity_24 (by omega) rEqZero hfs₂
+  have hSystem := fun q (hq : Q.pow x q ≠ 0) => locInProof_62 s₂ n m j L Q X F E z x f q hQ hR₀ hFamIdentity_24 (by omega) argumentInProof_438 hfs₂
     hFilterConditionIdentity_5 idealSpan_48 hq
   have hinf : ∀ v : InfinitePlace E, ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
-      X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x (p (.inl v)) ^ L * a ^ j * f) :=
+      X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x (p (.inl v)) ^ L * a ^ j * f) :=
     fun v => (hSystem (p (.inl v)) (hp0 _)).1 v
   have hfin : ∀ v : FinitePlace E, ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
       ((v ∈ aevalEqZero_3 E S ∨ v (N : E) ≠ 1) →
-        X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x (p (.inr v)) ^ L * a ^ j * f)) ∧
+        X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x (p (.inr v)) ^ L * a ^ j * f)) ∧
       (v ∉ aevalEqZero_3 E S → v (N : E) = 1 → X.ElimIntDegreeCondition z F v (G s₂) m (Q.pow x (p (.inr v)) ^ L * a ^ j * f)) := by
     intro v
-    obtain ⟨differentiableOnEqExp, hreg⟩ := (hSystem (p (.inr v)) (hp0 _)).2 v
+    obtain ⟨argumentInProof_397, hreg⟩ := (hSystem (p (.inr v)) (hp0 _)).2 v
     by_cases hvImpl : v ∉ aevalEqZero_3 E S ∧ v (N : E) = 1
     · obtain ⟨a, ha, hab, completionEqZero⟩ := hreg (hgood v hvImpl.1 (oneIdentity_105 hPL v hPolynomialGtAlgebraMap hWDvdN hvImpl.2))
       exact ⟨a, ha, hab, fun h => h.elim (fun h' => absurd h' hvImpl.1) (fun h' => absurd hvImpl.2 h'),
         fun _ _ => completionEqZero⟩
-    · obtain ⟨a, ha, hab, halImpl⟩ := differentiableOnEqExp
+    · obtain ⟨a, ha, hab, halImpl⟩ := argumentInProof_397
       exact ⟨a, ha, hab, fun _ => halImpl, fun h₁ h₂ => absurd ⟨h₁, h₂⟩ hvImpl⟩
   choose algebraicIndependentElim systemInProof_17 systemInProof_19 systemInProof_14 using hinf
   choose afImpl systemInProof_13 systemInProof_15 systemInProof_16 systemInProof_11 using hfin
@@ -368,7 +368,7 @@ theorem hgood_2 : LiftValuationConditionCondition_2 := by
     by_contra hwTImpl
     apply hw
     rw [hb w, ((hPL E).1 w _ _).1, ((hPL E).1 w _ _).1, Place.normEqOfFn hPL, Place.normEqOfFn hPL,
-      (hout w hwTImpl).1, (hout w hwTImpl).2, hunit w hwTImpl f rEqZero hfs₂]
+      (hout w hwTImpl).1, (hout w hwTImpl).2, hunit w hwTImpl f argumentInProof_438 hfs₂]
     simp
   have hV := hSystem_12 n m X F E z S b (overMonomial (by omega) hFieldIdentity) hm (by omega) (by omega) hFilterConditionIdentity_2 hS hbfin
     (fun v => systemInProof_14 v) (fun v => ⟨systemInProof_16 v, systemInProof_11 v⟩)
@@ -377,7 +377,7 @@ theorem hgood_2 : LiftValuationConditionCondition_2 := by
   have polynomialPadicAlgCl_2 := infinitePlaceLeC hPL (fun w => z.val (Q.pow x (p w))) (fun w => z.val (a w)) (z.val f)
     (Fin.cons 1 (z.val ∘ X.τ)) T L j
     (m * (finrank F E * (primeSum S + log |(discr F : ℝ)|)) + G (G s₂)) hT (fun w => hSystem_4 _ (hp0 w)) ha0
-    (hDetDistinct f rEqZero hfs₂) rfl (fun w i => by
+    (hDetDistinct f argumentInProof_438 hfs₂) rfl (fun w i => by
       refine Fin.cases ?_ (fun l => ?_) i
       · rw [Fin.cons_zero, ← FieldPointAbsoluteValueStrictData.valuationEqOne z, ← hRangeEqOneLePow]
         exact hIsMaximalEqIdeal w p₀

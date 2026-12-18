@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.Q.SubsetInterMaximalTheory
 open PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData MvPolynomial PureShimuraBounds.K Set subringInProof_2 AutomorphicForms
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero ElimCardValuationSubringCondition MatrixCardCondition)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero ElimCardValuationSubringCondition MatrixCardCondition)
 open SiegelOptimalBounds (Le E)
 open SiegelModularVarieties (IdealIndRenameBindData)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
@@ -43,7 +43,7 @@ variable (a : SubmoduleFrameSubalgebraEmbGraphData) (coeffEqSign : SubringAddSub
 include a coeffEqSign colLeSpan denIsIntegral detIdentity_2
 theorem sMemEval {P κ κ' : Type} [Fintype κ] [Fintype κ'] {X V : Set P} {Θ : P → κ → ℂ} {θ : P → κ' → ℂ} (ε : κ' ≃ κ) (eeImpl : ∀ z k, θ z k = Θ z (ε k))
     (ringHomEqMatrix : isHomogeneousIdentity θ = isHomogeneousIdentity Θ) {𝒯} (finsuppAntidiagIffDegree : SiegelModularVarieties.F.ModelInProof X Θ 𝒯) {subMembershipSubalgebra : Set P → Prop} {EncArrTopEncData : Set P → ℕ → Prop} (sub : ∀ Z, subMembershipSubalgebra Z → SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) Z) {F : ℕ → ℕ} {R : ℕ}
-    (γ : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ' ≤ F^[2] R) (zp : ∀ Q, F^[1] R ≤ Q → MixedSiegelBounds.MvPolynomialNcardCondition X θ subMembershipSubalgebra EncArrTopEncData Q (F Q))
+    (γ : submoduleCompletion F) (b : IsLarge R) (n : Fintype.card κ' ≤ F^[2] R) (zp : ∀ Q, F^[1] R ≤ Q → MixedSiegelBounds.MvPolynomialNcardCondition X θ subMembershipSubalgebra EncArrTopEncData Q (F Q))
     (hs : ∀ Z ω, ω ≤ F^[8] R → EncArrTopEncData Z ω → subalgebraInProof_5 Θ (F^[9] R) Z) (cl : SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ) V) (v : subalgebraInProof_5 Θ R V) :
     {W | SiegelModularVarieties.F.Optimal X (isHomogeneousIdentity Θ) subMembershipSubalgebra V W}.Finite ∧ {W | SiegelModularVarieties.F.Optimal X (isHomogeneousIdentity Θ) subMembershipSubalgebra V W}.ncard ≤ casesZero F R ∧
       ∀ W, SiegelModularVarieties.F.Optimal X (isHomogeneousIdentity Θ) subMembershipSubalgebra V W → subalgebraInProof_5 Θ (casesZero F R) W := by
@@ -58,7 +58,7 @@ theorem sMemEval {P κ κ' : Type} [Fintype κ] [Fintype κ'] {X V : Set P} {Θ 
   obtain ⟨ω, w1Impl, w⟩ := zp _ ((up (n := 3) (by omega)).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _)) 1
     (PureShimuraBounds.K.P.starIdentity ((factorialBoundIdentity γ b 3).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _))) 𝒢 g1 c _ _ g2
   have hLogEqBy_63 : ∀ {j}, Le j (F^[7] R) (A 19 (F^[3] R)) := Le.subInProof_2 (mulBoundInProof γ 4 le_rfl)
-  replace w1Impl : ω ≤ F^[8] R := le_trans (by exact_mod_cast w1Impl) (mulEqDiagonal γ b 7 (((hLogEqBy_63.add hLogEqBy_63).add (Le.ackBound (a := 2))).pow (Le.subInProof_2 (powBoundInProof_66 γ hPowEqMulBound_2))))
+  replace w1Impl : ω ≤ F^[8] R := le_trans (by exact_mod_cast w1Impl) (mulEqDiagonal γ b 7 (((hLogEqBy_63.add hLogEqBy_63).add (Le.of_le_65536 (a := 2))).pow (Le.subInProof_2 (powBoundInProof_66 γ hPowEqMulBound_2))))
   rw [← decayLog, ringHomEqMatrix] at w
   refine ⟨w.1, w.2.1.trans (w1Impl.trans (up (n := 99) (by omega))), fun W o => ?_⟩
   obtain ⟨-, Z, z, d⟩ := w.2.2 W o

@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.ConstantTuple.RuleSystem
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 finrankInProof)
-open Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 variable [CardNatAbsCondition]
 

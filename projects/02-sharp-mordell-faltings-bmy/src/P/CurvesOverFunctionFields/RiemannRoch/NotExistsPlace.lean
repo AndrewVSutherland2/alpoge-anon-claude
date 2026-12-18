@@ -59,7 +59,7 @@ theorem notExistsPlace : PlaceConditionCondition_6 := by
   have hTransport_2 : Q'.oneLeFinrank 1 f := by simpa [hByIdentity_572] using hf Q' ((hS Q').1 hQ.symm)
   have hHRIdentity_3 : ∀ R, R.finitePlaceEqFinrank F = Q.finitePlaceEqFinrank F → R ∉ fixedFieldMemIcc → R.oneLeFinrank 1 f := fun R hR hR' => by
     simpa [hR'] using hf R ((hS R).1 hR)
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h0
     rcases hSubIdentity_47 _ (hmem 1) with h | h
     · rw [h0] at h
@@ -72,7 +72,7 @@ theorem notExistsPlace : PlaceConditionCondition_6 := by
     have h0 : R.oneLeFinrank 0 f := by
       have := hA k E R 0 _ _ (R.leTransInProof (by norm_num) (hSubIdentity_47 R hR)) (hR1 R)
       rwa [sub_add_cancel] at this
-    have h0Impl : 0 ≤ R.valuationIdentity f := h0.resolve_left rEqZero
+    have h0Impl : 0 ≤ R.valuationIdentity f := h0.resolve_left argumentInProof_438
     by_contra hne0
     have h1 : R.oneLeFinrank 1 f := Or.inr (by omega)
     have h2 := R.subEqAddNeg hM hA h1 (hSubIdentity_47 R hR)
@@ -85,18 +85,18 @@ theorem notExistsPlace : PlaceConditionCondition_6 := by
     intro R hR
     by_cases hElimGtFlag : R ∈ fixedFieldMemIcc
     · rw [hValuationIdentityIdentity_37 R hElimGtFlag]
-    · have := (hHRIdentity_3 R hR hElimGtFlag).resolve_left rEqZero
+    · have := (hHRIdentity_3 R hR hElimGtFlag).resolve_left argumentInProof_438
       omega
-  have inlInr : Algebra.norm F f ≠ 0 := Algebra.norm_ne_zero_iff.mpr rEqZero
-  obtain ⟨S', hS', hPN⟩ := valuationCondition_92 k F E (Q.finitePlaceEqFinrank F) f rEqZero
+  have inlInr : Algebra.norm F f ≠ 0 := Algebra.norm_ne_zero_iff.mpr argumentInProof_438
+  obtain ⟨S', hS', hPN⟩ := valuationCondition_92 k F E (Q.finitePlaceEqFinrank F) f argumentInProof_438
   have hPosOfMulPosRightIdentity : 1 ≤ (Q.finitePlaceEqFinrank F).valuationIdentity (Algebra.norm F f) := by
     rw [hPN]
-    calc (1 : ℤ) ≤ Q'.valuationIdentity f := hTransport_2.resolve_left rEqZero
+    calc (1 : ℤ) ≤ Q'.valuationIdentity f := hTransport_2.resolve_left argumentInProof_438
       _ ≤ ∑ R ∈ S', R.valuationIdentity f :=
         Finset.single_le_sum (f := fun R => R.valuationIdentity f) (fun R hR => hContradiction_4 R ((hS' R).2 hR))
           ((hS' Q').1 hQ.symm)
   have polynomialCondition_12 : Q.valuationIdentity (algebraMap F E (Algebra.norm F f)) = 0 := by
-    rw [Algebra.norm_eq_prod_automorphisms, cardGt_6 hM Q _ _ fun σ _ => (map_ne_zero σ).mpr rEqZero]
+    rw [Algebra.norm_eq_prod_automorphisms, cardGt_6 hM Q _ _ fun σ _ => (map_ne_zero σ).mpr argumentInProof_438]
     apply Finset.sum_eq_zero
     intro σ _
     have h := (hTr k E E (CommAlgebraMapNeTopData.toRingEquivRingEquiv σ) (Q.injectiveIdentity_2 (CommAlgebraMapNeTopData.toRingEquivRingEquiv σ.symm)) f).1
@@ -105,7 +105,7 @@ theorem notExistsPlace : PlaceConditionCondition_6 := by
     rw [hσ] at h
     rw [h]
     exact hValuationIdentityIdentity_37 _ (hmem σ.symm)
-  have isDedekindDomainHeightOneSpectrum_8 : Q.hasDerivAtEqEta F ≠ 0 := by
+  have argumentInProof_385 : Q.hasDerivAtEqEta F ≠ 0 := by
     intro h0
     obtain ⟨a, ha⟩ : ∃ a : F, a ∉ (Q.finitePlaceEqFinrank F).R := by
       by_contra h
@@ -119,7 +119,7 @@ theorem notExistsPlace : PlaceConditionCondition_6 := by
     rw [h0] at h2
     exact hQa (Or.inr (by simp at h2; omega))
   rw [discrInProof_3 k F E Q _ inlInr] at polynomialCondition_12
-  have h1 : (1 : ℤ) ≤ Q.hasDerivAtEqEta F := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr isDedekindDomainHeightOneSpectrum_8
+  have h1 : (1 : ℤ) ≤ Q.hasDerivAtEqEta F := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr argumentInProof_385
   nlinarith
 
 end Arithmetic.FunctionFieldCurves

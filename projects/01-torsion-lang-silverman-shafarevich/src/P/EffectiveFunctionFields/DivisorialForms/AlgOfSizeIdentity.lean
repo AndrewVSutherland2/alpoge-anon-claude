@@ -158,7 +158,7 @@ private theorem addLePow_138 (L : ℕ) (hL : 7 ≤ L) :
   constructor <;> refine le_trans ?_ h7 <;> ring_nf <;> nlinarith [Nat.zero_le k, Nat.zero_le (k ^ 2), Nat.zero_le (k ^ 3), Nat.zero_le (k ^ 4),
     Nat.zero_le (k ^ 5), Nat.zero_le (k ^ 6), Nat.zero_le (k ^ 7)]
 
-theorem algOfSizeIdentity_2 {G : ℕ → ℕ} (hS : PairFilterLogUpdateCommData G) (hG : ValuationCondition G) (E : FieldCharZeroCharZeroQuotData) (ψ : FractionRingSubalgebraOpensCarrier g →+* E.K) {s : ℕ}
+theorem algOfSizeIdentity_2 {G : ℕ → ℕ} (hS : PairFilterLogUpdateCommData G) (hG : IsGrowthFunction G) (E : FieldCharZeroCharZeroQuotData) (ψ : FractionRingSubalgebraOpensCarrier g →+* E.K) {s : ℕ}
     (hs : g + M ≤ s) (hw : E.FamImpl s fun o => ψ (frameInProof_32 g M o)) {x : FractionRingSubalgebraOpensCarrier g}
     (hx : x ∈ subfieldInProof_36 g M) (hxs : AlgOfSize s E.y (ψ x)) {D : ℕ} {xs : ℕ → FractionRingSubalgebraOpensCarrier g}
     (hxd : ∀ d, SubalgebraOpensAlgebraMapCondition d (xs d) ∧ xs d ∈ subfieldInProof_36 g M) (hsum : x = ∑ d ∈ Finset.range D, xs d) :
@@ -177,12 +177,12 @@ theorem algOfSizeIdentity_2 {G : ℕ → ℕ} (hS : PairFilterLogUpdateCommData 
         _ ≤ (s + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
     exact h3.trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans hBaseChangeIdentity_2)
   have hG2Impl : (L + 2) ^ (L + 2) ≤ G^[2] s := hG.2 L
-  have hPowEqPowLePowRight_75 : G^[2] s < G^[3] s := ValuationCondition.valuationStrictBound_2 hG (G^[2] s)
-  have hPowEqPowLePowRight_32 : G^[3] s < G^[4] s := ValuationCondition.valuationStrictBound_2 hG (G^[3] s)
+  have hPowEqPowLePowRight_75 : G^[2] s < G^[3] s := IsGrowthFunction.lt_apply hG (G^[2] s)
+  have hPowEqPowLePowRight_32 : G^[3] s < G^[4] s := IsGrowthFunction.lt_apply hG (G^[3] s)
   have hlength : L * L ≤ (L + 2) ^ (L + 2) := by
     calc L * L ≤ (L + 2) ^ 2 := by nlinarith
       _ ≤ (L + 2) ^ (L + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-  have hsL : s ≤ G^[2] s := (ValuationCondition.valuationStrictBound_2 hG s).le.trans ((Nat.le_mul_self L).trans (hlength.trans hG2Impl))
+  have hsL : s ≤ G^[2] s := (IsGrowthFunction.lt_apply hG s).le.trans ((Nat.le_mul_self L).trans (hlength.trans hG2Impl))
   set m0 := L * L with hm0
   have hK : arithmeticAbelianHeights_2 g + g + 2 ≤ L := by
     have hgs : g ≤ s := by omega

@@ -214,7 +214,7 @@ open Classical in
 theorem finitePlaceLeLog {F : Type} [Field F] [NumberField F] (z : PointImpl K F) (w : FinitePlace F)
     (c : SpacePtsConditionCondition Δ (p := p)) (u : Fin p → K) (hc : IsAdmissibleImpl Δ D E c) (hu : fieldIdentity Δ c = some u)
     (hA : ∀ a ∈ isAdmissibleUnitUniv Δ D E m f c, a ∈ z.A ∧ w (z.val a) ≤ 1)
-    (hB : ∀ b ∈ subringSubringExt Δ D E c, b ∈ z.A ∧ w (z.val b) < 1) (hf : ∀ i, f i ∈ z.A) (rEqZero : z.val (f 0) ≠ 0)
+    (hB : ∀ b ∈ subringSubringExt Δ D E c, b ∈ z.A ∧ w (z.val b) < 1) (hf : ∀ i, f i ∈ z.A) (argumentInProof_438 : z.val (f 0) ≠ 0)
     (hJImpl : matrixDependent D u ∈ z.A) (hJ' : (matrixDependent D u)⁻¹ ∈ z.A) (hu' : ∀ i, u i ∈ z.A ∧ (u i)⁻¹ ∈ z.A)
     (hgood : Δ.IsSmoothIsSaturatedCondition z w) :
     Real.log (⨆ i, w (z.val (f i))) ≤
@@ -232,7 +232,7 @@ theorem finitePlaceLeLog {F : Type} [Field F] [NumberField F] (z : PointImpl K F
       Real.log (⨆ i, w (z.val (f i))) ≤ m * (Real.log (w (z.val (matrixDependent D u))) -
         if ∃ i, w (z.val (u i)) ≠ 1 then Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) else 0) := by
     intro h
-    have hS := logBound_116 w (fun i => z.val (f i)) hL rEqZero (mul_pos (pow_pos hwJ m) (pow_pos hNpos m)).le h
+    have hS := logBound_116 w (fun i => z.val (f i)) hL argumentInProof_438 (mul_pos (pow_pos hwJ m) (pow_pos hNpos m)).le h
     rw [Real.log_mul (pow_pos hwJ m).ne' (pow_pos hNpos m).ne', Real.log_pow, Real.log_pow, Real.log_inv] at hS
     split_ifs <;> nlinarith
   have hA' : ∀ a ∈ unitUniv Δ D m f c, a ∈ z.A ∧ w (z.val a) ≤ 1 := fun a ha =>
@@ -257,7 +257,7 @@ theorem finitePlaceLeLog {F : Type} [Field F] [NumberField F] (z : PointImpl K F
       rw [eqOrNeInvZeroEq z ha hb, map_inv₀, inv_le_one₀ (FinitePlace.pos_iff.2 hNeInProof)] at hb1
       exact le_antisymm ha1Impl hb1
     have hno : ¬ ∃ i, w (z.val (u' i)) ≠ 1 := not_exists.2 fun i h => h (hw1 i)
-    have hS := logBound_116 w (fun i => z.val (f i)) hL rEqZero (pow_pos hwJ m).le fun i => by
+    have hS := logBound_116 w (fun i => z.val (f i)) hL argumentInProof_438 (pow_pos hwJ m).le fun i => by
       have hq := hA' (adjoinRootMaximalIdeal Δ D m f u' 1 i) (by simp [unitUniv])
       refine (levelLeMatrixDependent Δ D m f z w u' 1 i (one_mem _) one_ne_zero hq.1 hq.2 (hf i) hJImpl hJ0Impl).trans ?_
       rw [valuationEqOne, map_one, one_pow, mul_one, pow_mul]

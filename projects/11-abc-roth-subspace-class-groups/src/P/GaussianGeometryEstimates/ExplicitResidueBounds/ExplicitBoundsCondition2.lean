@@ -61,13 +61,13 @@ theorem hEAddNonneg : SubmodulePrimesCondition_7 := by
   have hp : 0 ≤ p + p' :=
     add_nonneg (MeasureTheory.measureReal_nonneg.trans hE.2)
       (MeasureTheory.measureReal_nonneg.trans hEImpl.2)
-  have differentiableOnEqExp : Real.log (((P : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.realInProof_18 := by
+  have argumentInProof_397 : Real.log (((P : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.realInProof_18 := by
     rw [Nat.cast_pow, Real.log_pow]
     exact mul_le_mul_of_nonneg_left (S.hLogBound_17 P hP).2 n.cast_nonneg
   have hH (α : σ) : ResidueGeometry.H (fun ω => E α ω - E' α ω) ≤
       Real.binEntropy (p + p') + (p + p') * (n * S.realInProof_18) :=
     (hELoc_2 _ Z E E' p p' hE hEImpl hpp α).trans
-      (add_le_add le_rfl (mul_le_mul_of_nonneg_left differentiableOnEqExp hp))
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left argumentInProof_397 hp))
   have h := distLeSum_14 (S.lamInProof_16 P hP) E E' a hE.1 hEImpl.1 Finset.univ
   simp only [Finset.mem_univ, ↓reduceIte] at h
   refine h.trans ?_

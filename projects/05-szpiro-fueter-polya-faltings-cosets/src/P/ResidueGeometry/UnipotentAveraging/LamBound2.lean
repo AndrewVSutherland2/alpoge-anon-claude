@@ -36,7 +36,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.distLeMul_33 (a c : ℕ) (h
     Arithmetic.AbsoluteValueCastCondition.lamBound 1 c (Arithmetic.AbsoluteValueCastCondition.xLeSubring (by norm_num)) (Arithmetic.AbsoluteValueCastCondition.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.AbsoluteValueCastCondition.cBound 1 (Arithmetic.AbsoluteValueCastCondition.xLeSubring (by norm_num))] with s hd mulEqCard hat hP tiImpl erImpl ht hl hJImpl hJ₁ 𝒮 j hj B G hG
   clear hAddLeArithmetic_2 hAddLeArithmetic
-  have size : s.algebraMapIdentity n C₀ ≤ s.logHeightLeFinrank_2 n C₀ (ex n j) := (Nat.le_self_pow (by unfold ex; omega) _).trans (Nat.le_add_right _ _)
+  have size : s.algebraMapIdentity n C₀ ≤ s.powAddTwo n C₀ (ex n j) := (Nat.le_self_pow (by unfold ex; omega) _).trans (Nat.le_add_right _ _)
   have valuationIdentity_2 : IsUniformLocal B.Y := (indepIff.1 (B.valuationIdentity_2 (s.leAddLeftLamIdentityLe ..) (s.leAddLeftLamIdentityLe ..))).2.1
   have hSizeIdentity_7 := mulEqCard _ B.Y size valuationIdentity_2
   refine distBound_30 B.Y G fun g hg => ?_

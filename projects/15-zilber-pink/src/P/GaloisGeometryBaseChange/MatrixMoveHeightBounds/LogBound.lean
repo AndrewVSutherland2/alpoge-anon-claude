@@ -36,7 +36,7 @@ theorem logBound_49 {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] 
     have hs := h.matrixIdentity_85 P (s.filter fun q => q.1.P = P) (fun q hq => (Finset.mem_filter.1 hq).2) t S
     rw [ArithmeticGaussianGeometry.toRealIdentity, ← ENNReal.toReal_sum (fun q _ => hNeInProof q)]
     exact ENNReal.toReal_mono (hOfInjectiveIdentity P) hs
-  have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log (P : ℕ) := fun P =>
+  have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log (P : ℕ) := fun P =>
     Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
   have hSLeUniv : ∑ q ∈ s, ((h.detEqFromCols q).rankLeMinpoly t S).toReal * h.logCard q =
       (∑ P ∈ T, Real.log (P : ℕ) * ∑ q ∈ s with q.1.P = P, ((h.detEqFromCols q).rankLeMinpoly t S).toReal) /
@@ -54,9 +54,9 @@ theorem logBound_49 {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] 
   gcongr
   calc ∑ P ∈ T, Real.log (P : ℕ) * ∑ q ∈ s with q.1.P = P, ((h.detEqFromCols q).rankLeMinpoly t S).toReal
       ≤ ∑ P ∈ T, Real.log (P : ℕ) * h.A.localImageDefect P (idealMemAdjoin h.ω t) (h.e κ S) :=
-        Finset.sum_le_sum fun P _ => mul_le_mul_of_nonneg_left (hP P) (differentiableOnEqExp P)
+        Finset.sum_le_sum fun P _ => mul_le_mul_of_nonneg_left (hP P) (argumentInProof_397 P)
     _ ≤ ∑' P : Nat.Primes, Real.log (P : ℕ) * h.A.localImageDefect P (idealMemAdjoin h.ω t) (h.e κ S) :=
-        Summable.sum_le_tsum T (fun P _ => mul_nonneg (differentiableOnEqExp P)
+        Summable.sum_le_tsum T (fun P _ => mul_nonneg (argumentInProof_397 P)
           (by rw [ArithmeticGaussianGeometry.toRealIdentity]; exact ENNReal.toReal_nonneg)) (ArithmeticGaussianGeometry.summableGtLog hFiniteDimensionalEqIntermediate_2)
     _ = h.A.globalImageDefect (idealMemAdjoin h.ω t) (h.e κ S) := rfl
 

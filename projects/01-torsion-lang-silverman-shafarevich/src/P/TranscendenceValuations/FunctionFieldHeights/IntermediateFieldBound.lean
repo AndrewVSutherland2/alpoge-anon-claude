@@ -1404,9 +1404,9 @@ theorem pushNotMem_3 (a : Fin (T.t + 1)) : T.s u a / T.s u 0 ∈ T.Φ u := by
 theorem gEqSum {g : Ω} (hg : g ∈ T.polynomialMvPolynomial_6 u) (h : T.Int u g) : ∃ c : ℕ →₀ Ω, g = c.sum (fun _ x => x) ∧
     ∀ e, T.Int u (c e) ∧ T.IsIntegralAdjoinCondition_2 u (c e) e := by
   obtain ⟨htrImpl, hsup⟩ := T.transcendentalIdentity u
-  have hAlgebraMapNeZero : T.s u 0 ≠ 0 := htrImpl.ne_zero
+  have argumentInProof_405 : T.s u 0 ≠ 0 := htrImpl.ne_zero
   let r : Fin (T.t + 1) → T.Φ u := fun a => ⟨T.s u a / T.s u 0, T.pushNotMem_3 a⟩
-  have hr : ∀ a, (r a : Ω) * T.s u 0 = T.s u a := fun a => div_mul_cancel₀ _ hAlgebraMapNeZero
+  have hr : ∀ a, (r a : Ω) * T.s u 0 = T.s u a := fun a => div_mul_cancel₀ _ argumentInProof_405
   let ψ : MvPolynomial (Fin (T.t + 1)) AlgebraicClosureCarrier →ₐ[AlgebraicClosureCarrier] Polynomial (T.Φ u) :=
     MvPolynomial.aeval (fun a => Polynomial.C (r a) * Polynomial.X)
   have hψ : ((Polynomial.aeval (T.s u 0)).restrictScalars AlgebraicClosureCarrier).comp ψ = MvPolynomial.aeval (T.s u) := by
@@ -1514,7 +1514,7 @@ theorem gEqSum {g : Ω} (hg : g ∈ T.polynomialMvPolynomial_6 u) (h : T.Int u g
         simp [Polynomial.aeval_monomial]
       rw [key, Polynomial.eval₂_map, ← hcomp, ← Polynomial.hom_eval₂, hEvalIdentity_32, map_zero]
     · show (p.coeff e : Ω) * T.s u 0 ^ e / T.s u 0 ^ (e : ℤ) ∈ T.Φ u
-      rw [zpow_natCast, mul_div_cancel_right₀ _ (pow_ne_zero _ hAlgebraMapNeZero)]
+      rw [zpow_natCast, mul_div_cancel_right₀ _ (pow_ne_zero _ argumentInProof_405)]
       exact (p.coeff e).2
 theorem valueNeZero_432 (u : ℕ) : T.s u 0 ≠ 0 := (T.transcendentalIdentity u).1.ne_zero
 
@@ -3131,7 +3131,7 @@ theorem algebraicIndependentLeCard_2 {v : PlaceImpl AlgebraicClosureCarrier (T.p
     simp
 
 theorem cardBound_301 {v : PlaceImpl AlgebraicClosureCarrier (T.polynomialMvPolynomial_6 u)} (hvImpl : T.IsPrimitiveRootCondition u v) {ι : Type} [Finite ι] (f : ι → T.polynomialMvPolynomial_6 u)
-    (hf : ∀ i, (f i : Ω) ∈ T.Φ u) (rEqZero : ∀ i, v.WithTopCondition (f i) 0) (hr : AlgebraicIndependent AlgebraicClosureCarrier (fun i => polynomialIdentity v (f i))) :
+    (hf : ∀ i, (f i : Ω) ∈ T.Φ u) (argumentInProof_438 : ∀ i, v.WithTopCondition (f i) 0) (hr : AlgebraicIndependent AlgebraicClosureCarrier (fun i => polynomialIdentity v (f i))) :
     Nat.card ι + 1 ≤ T.t := by
   obtain ⟨_, a, hResIdentity_8, ha⟩ := hvImpl
   have ha0 : a ≠ 0 := by rintro rfl; exact ha v.valuationEqWithZero
@@ -3144,7 +3144,7 @@ theorem cardBound_301 {v : PlaceImpl AlgebraicClosureCarrier (T.polynomialMvPoly
         omega
       · rw [IntermediateField.coe_inv]
         exact inv_mem hResIdentity_8
-  have hg := algebraicIndependentGtElim_6 v f rEqZero hr hp hp0
+  have hg := algebraicIndependentGtElim_6 v f argumentInProof_438 hr hp hp0
   have hg' := hg.map' (f := (T.polynomialMvPolynomial_6 u).val) Subtype.val_injective
   let g' : Option ι → T.Φ u := fun o => ⟨((o.elim p f : T.polynomialMvPolynomial_6 u) : Ω), by
     cases o with
@@ -3756,11 +3756,11 @@ theorem gMembershipBound {v} (hvImpl : T.IsPrimitiveRootCondition u v) (c : ℕ 
     intro h0
     rw [h0, map_zero] at ha
     exact zero_ne_one ha
-  have rEqZero : f e0 ≠ 0 := by
+  have argumentInProof_438 : f e0 ≠ 0 := by
     intro h0
     apply hm0
     rw [h0, map_zero]
-  have hLamNonneg_2 : f e0 / T.placeValuationIdentity u a ^ e0 ≠ 0 := div_ne_zero rEqZero (pow_ne_zero _ algebraMapInProof_146)
+  have hLamNonneg_2 : f e0 / T.placeValuationIdentity u a ^ e0 ≠ 0 := div_ne_zero argumentInProof_438 (pow_ne_zero _ algebraMapInProof_146)
   have hPowIdentity_648 : v.val (f e0 / T.placeValuationIdentity u a ^ e0) = v.val (f e0) := by
     rw [map_div₀, map_pow, ha, one_pow, div_one]
   obtain ⟨b, hBoundedDegreeIdentity_10, hAddEqBy_10⟩ := hvImpl.2

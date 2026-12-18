@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -108,4 +108,4 @@ theorem summableGtNorm_2 {ι : Type*} (p : ι → ℂ) (μ : ι → ℝ) (hμ : 
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -23,11 +23,11 @@ end PureShimura.AdelicGaloisAction.LeAddOneMapMonoTheory
 namespace PureShimura.AdelicGaloisAction.CountGeneralPositionCondition
 open Matrix Module PureShimura.L PureShimura.Dt
 open SiegelModularVarieties (IdealIndRenameBindData)
-theorem existsSubmodule_47 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {D : Dt} (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (t : MatrixMvPolynomialCondition D.n ℤ) (ht : ∀ i, |t i| ≤ submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ (v : FlipCondition D.n ℤ) (s : ℕ), (∀ i j, |v i j| ≤ s) →
+theorem existsSubmodule_47 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {D : Dt} (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (t : MatrixMvPolynomialCondition D.n ℤ) (ht : ∀ i, |t i| ≤ submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ (v : FlipCondition D.n ℤ) (s : ℕ), (∀ i j, |v i j| ≤ s) →
     |lamNeZero_2 D (v *ᵥ t) (v *ᵥ t)| ≤ (B * s ^ 2 : ℕ) := by
   obtain ⟨T, hT⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ => abs_nonneg (t i))
   obtain ⟨K, hK⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ =>
-    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (isKillingDistinct D.L ℤ i j))
+    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (killingMatrix D.L ℤ i j))
   have := sz.1
   have : submoduleInProof_30 ≤ submoduleInProof_30 := le_rfl
   have : T ≤ PureShimuraBounds.A 1 submoduleInProof_30 := (Int.ofNat_le.1 (hT.symm.trans_le (PureShimuraBounds.NumberFieldFullCondition.infinitePlaceEqFinrank_6 ht))).trans (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity)
@@ -36,7 +36,7 @@ theorem existsSubmodule_47 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   refine ⟨T ^ 2 * K, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun v s h => ?_⟩
   have a : ∀ i, |(v *ᵥ t) i| ≤ s * T := fun i => hT ▸ normBoundInProof_4 (v i) t (h i)
   generalize v *ᵥ t = w at a
-  have b : ∑ i, |(isKillingDistinct D.L ℤ *ᵥ w) i| ≤ s * T * K := by
+  have b : ∑ i, |(killingMatrix D.L ℤ *ᵥ w) i| ≤ s * T * K := by
     rw [← hK, Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => (congrArg abs (dotProduct_comm _ w)).trans_le (normBoundInProof_4 w _ a)
   refine (normBoundInProof_4 w _ a).trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans_eq ?_)
@@ -46,7 +46,7 @@ end PureShimura.AdelicGaloisAction.CountGeneralPositionCondition
 namespace PureShimura.SpecialClosureComplexity.R
 open Matrix Module PureShimura.L PureShimura.AdelicGaloisAction PureShimura.E PureShimura.E.TraceCompCommExtIffMulVecTheory SiegelModularVarieties.IntegralClosureBounds
 open Top (SubfieldWittVectorCondition SubmoduleForAllDataCondition)
-theorem submoduleSubmoduleLePow_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (t1 : LieCastCondition) {D : Dt} (totalDegreeEqElim : PureShimuraBounds.NumberFieldFullCondition.SizedSubringUnivDescPochhammerClass D submoduleInProof_30) (p0 : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.SubgroupZModMemPtsCondition D submoduleInProof_30) {P : memPts D.n} {c : ℝ}
+theorem submoduleSubmoduleLePow_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (t1 : LieCastCondition) {D : Dt} (totalDegreeEqElim : PureShimuraBounds.NumberFieldFullCondition.SizedSubringUnivDescPochhammerClass D submoduleInProof_30) (p0 : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.SubgroupZModMemPtsCondition D submoduleInProof_30) {P : memPts D.n} {c : ℝ}
     {C : ℕ} (_ : C ≤ submoduleInProof_30) (leCiSupBddAboveRangeLe : PureShimuraBounds.NumberFieldFullCondition.submoduleContainsSpecialLinear D P c C) : ∃ k ≤ PureShimuraBounds.A 40 submoduleInProof_30, ∀ y U W (B : ℕ), 2 ≤ B → D.KillingFormToSubmoduleCondition P c y → y ∈ submoduleInProof_2 W → SubfieldWittVectorCondition D W → U ≤ W → PushLamCondition D U y → (∃ N ≤ B, D.MatrixSubmoduleCondition (aevalIdentity_2 D U) N) →
       (∃ N ≤ B, D.MatrixSubmoduleCondition W N) → ∃ t x, x ∈ D.submoduleSubmodule (D.cenImpl U) y ∧ x ∈ submoduleInProof_2 W ∧ subgroupInProof_4 D x U t (B ^ k) ∧ |AdelicGaloisAction.lamNeZero_2 D t t| ≤ (B ^ k : ℕ) := by
   have hC := LeAddOneMapMonoTheory.powBoundInProof_808 leCiSupBddAboveRangeLe
@@ -110,7 +110,7 @@ open Matrix Module PureShimura.L PureShimura.AdelicGaloisAction PureShimura.E Pu
 open Top (SubmoduleForAllDataCondition)
 open InvariantKernel (matrixInProof_8 PlaceValuationIdentityCondition)
 variable {S : EvenAevalIdentityValuationData} {D D' D'' : Dt}
-theorem existsSubmoduleSubalgebra_5 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (ty : AevalIdentitySubmoduleSubmodule) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (t1 : LieCastCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) {α : submoduleInProof_31 D D'} {𝒰 R₀}
+theorem existsSubmoduleSubalgebra_5 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (ty : AevalIdentitySubmoduleSubmodule) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (t1 : LieCastCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) {α : submoduleInProof_31 D D'} {𝒰 R₀}
     (ez : PureShimuraBounds.NumberFieldFullCondition.MoreCondition S 𝒰 R₀ α) (lR : R₀ ≤ submoduleInProof_30) (r1 : ∀ W ∈ 𝒰, ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.IntermediateFieldAdjoinCondition_10 S D' W c) : ∃ c ≤ PureShimuraBounds.A 60 submoduleInProof_30,
       ∀ y k η U (Z B : ℕ), (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → PushLamCondition D U y → finrank ℚ k + η + 2 ≤ Z → Z ^ c ≤ B →
         ∃ γ ∈ D'.subMembership 3, (∀ a ∈ U, α *ᵥ a = 0 → a = 0) → PosSubmoduleEquivTendstoLocallyData S U y 𝒰 (algebraMapIffMul γ * α) B := by
@@ -196,23 +196,23 @@ end PureShimura.SpecialClosureComplexity.R
 namespace PureShimura.SpecialClosureComplexity.R
 open Matrix Module PureShimura.L PureShimura.AdelicGaloisAction PureShimura.E PureShimura.LT SiegelModularVarieties.IntegralClosureBounds
 open InvariantKernel (matrixInProof_8)
-theorem existsSubmoduleMatrix_4 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {m n : ℕ} {β : AdelicGaloisAction.PrimrecConstCondition m n ℚ} (h : PureShimuraBounds.subalgebraInProof_3 submoduleInProof_30 β) : ∃ B ≤ PureShimuraBounds.A 1 submoduleInProof_30, IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 β) :=
+theorem existsSubmoduleMatrix_4 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {m n : ℕ} {β : AdelicGaloisAction.PrimrecConstCondition m n ℚ} (h : PureShimuraBounds.subalgebraInProof_3 submoduleInProof_30 β) : ∃ B ≤ PureShimuraBounds.A 1 submoduleInProof_30, IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 β) :=
   ⟨_, PureShimuraBounds.ValInvImpTheory.traceEqZero (j := 0) factorialBoundIdentity le_rfl, _, submoduleInProof_30.factorial_pos, le_rfl, fun i j =>
     (PureShimuraBounds.K.ForAllDataInProof.denIsIntegral submoduleInProof_30 _ (PureShimuraBounds.K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℂ) (h i j))).2.2.2.2.1⟩
-theorem existsSubmoduleMatrix_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {D : Dt} (h : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 6 submoduleInProof_30, IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (isKillingDistinct D.L ℚ)⁻¹) := by
-  refine ⟨_, (one_mul _).trans_le (PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity h), (castInProof_24 ((isKillingDistinct D.L ℤ).det.sign • (isKillingDistinct D.L ℤ).adjugate)).evalLePow (b := 1) (PureShimuraBounds.ValInvImpTheory.detPos_3 D) ?_⟩
-  have e : isKillingDistinct D.L ℂ * ((isKillingDistinct D.L ℤ).det.sign • (isKillingDistinct D.L ℤ).adjugate).map Int.cast = ((isKillingDistinct D.L ℤ).det.natAbs : ℂ) • 1 := by
-    refine (Matrix.map_mul (L := isKillingDistinct D.L ℤ) (f := Int.castRingHom ℂ)).symm.trans ?_
+theorem existsSubmoduleMatrix_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {D : Dt} (h : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 6 submoduleInProof_30, IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (killingMatrix D.L ℚ)⁻¹) := by
+  refine ⟨_, (one_mul _).trans_le (PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity h), (castInProof_24 ((killingMatrix D.L ℤ).det.sign • (killingMatrix D.L ℤ).adjugate)).evalLePow (b := 1) (PureShimuraBounds.ValInvImpTheory.detPos_3 D) ?_⟩
+  have e : killingMatrix D.L ℂ * ((killingMatrix D.L ℤ).det.sign • (killingMatrix D.L ℤ).adjugate).map Int.cast = ((killingMatrix D.L ℤ).det.natAbs : ℂ) • 1 := by
+    refine (Matrix.map_mul (L := killingMatrix D.L ℤ) (f := Int.castRingHom ℂ)).symm.trans ?_
     rw [mul_smul_comm, mul_adjugate, smul_smul, Int.sign_mul_self_eq_natAbs]
-    generalize (isKillingDistinct D.L ℤ).det.natAbs = a
+    generalize (killingMatrix D.L ℤ).det.natAbs = a
     ext i j
     rw [Matrix.map_apply, Matrix.smul_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.one_apply]
     split_ifs <;> simp
   rw [Nat.cast_one, one_smul, ← Matrix.mul_one (matrixInProof_8 _), ← mul_smul_comm, ← e, ← Matrix.mul_assoc, mul_eq_one_comm.1 (matrixEqOne_44 D),
     Matrix.one_mul]
-theorem _root_.PureShimuraBounds.NumberFieldFullCondition.polynomialIdentity (ty : AevalIdentitySubmoduleSubmodule) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (f3Impl : hscalarImpl) (m0 : modelInProof_2) (k : K)
+theorem _root_.PureShimuraBounds.NumberFieldFullCondition.polynomialIdentity (ty : AevalIdentitySubmoduleSubmodule) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (f3Impl : hscalarImpl) (m0 : modelInProof_2) (k : K)
     (addBound_2 : TorsionValuationSubringCondition) (canonicalHeights_4 : TypCondition) (pc : submoduleInProof_14) (sp : MvPolynomialSubgroupCondition) (t1 : LieCastCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (S : EvenAevalIdentityValuationData) : PureShimuraBounds.NumberFieldFullCondition.SubmoduleContainsSpecialLinear_5 S := fun D R₀ submoduleInProof_30 ι _ E α β 𝒰 b0Impl lR ln lc a0 a2 => by
-  have factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30 := b0Impl.trans lR
+  have factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30 := b0Impl.trans lR
   have := ln.trans lR; have := lc.trans lR
   have m : ∀ j, PureShimuraBounds.A j R₀ ≤ PureShimuraBounds.A j submoduleInProof_30 := fun j => (ack_mono_right 6).iterate j lR
   have a1 := fun j => (a0 j).1.hom
@@ -254,10 +254,10 @@ theorem _root_.PureShimuraBounds.NumberFieldFullCondition.polynomialIdentity (ty
     by_cases d : U = ⊥
     · exact ⟨1, Nat.one_le_pow _ _ (by positivity), one_pos, fun a => ⟨0, aevalIff_16 ▸ zero_mem U, fun x u => by
         rw [show x = 0 from d.le u, mulVec_zero, dotProduct_zero]⟩⟩
-    obtain ⟨V, V', v1, v2, v3, rfl, isDedekindDomainHeightOneSpectrum⟩ := split addBound_3 dimInProof_3 dimInProof_2 ex.1 ex.2.1 d
+    obtain ⟨V, V', v1, v2, v3, rfl, argumentInProof_181⟩ := split addBound_3 dimInProof_3 dimInProof_2 ex.1 ex.2.1 d
     obtain ⟨N, n1, n2Impl⟩ := aevalEqZero V (evalLeRange ex v1.1.1 le_sup_left) v1
-    obtain ⟨N', toNNRealSubmodule, powBoundInProof_3⟩ := ih V' isDedekindDomainHeightOneSpectrum (evalLeRange ex v2 isDedekindDomainHeightOneSpectrum.le)
-    exact ⟨N' * N, (Nat.mul_le_mul toNNRealSubmodule n1).trans (Nat.pow_le_pow_right (i := _ + 1) (by positivity) (Submodule.finrank_lt_finrank_of_lt isDedekindDomainHeightOneSpectrum)),
+    obtain ⟨N', toNNRealSubmodule, powBoundInProof_3⟩ := ih V' argumentInProof_181 (evalLeRange ex v2 argumentInProof_181.le)
+    exact ⟨N' * N, (Nat.mul_le_mul toNNRealSubmodule n1).trans (Nat.pow_le_pow_right (i := _ + 1) (by positivity) (Submodule.finrank_lt_finrank_of_lt argumentInProof_181)),
       supLeLeSupLeft (denIdentity n2Impl powBoundInProof_3.1) (mul_comm N N' ▸ denIdentity powBoundInProof_3 n2Impl.1) ((dimInProof_2 D V y).2 v1.1.1).2.1 v3⟩
   refine ⟨N, n2Impl, le_trans ?_ ((pow_le_pow_left₀ Z.cast_nonneg powMemAddSubmonoid _).trans_eq (pow_mul _ _ _).symm)⟩
   exact_mod_cast n1.trans ((Nat.pow_le_pow_right (by positivity) (U.finrank_le.trans_eq (finrank_fin_fun ℚ))).trans_eq

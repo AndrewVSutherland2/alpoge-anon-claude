@@ -78,10 +78,10 @@ open scoped Classical in
 theorem baseChangeAlgebraicClosure : NumberFieldWeierstrassCurveCondition_111 := by
   intro F _ _ W v δ p σ P c hvImpl hΔ _ _ _ hδ hσ hP hX
   set W' := W.baseChange (AlgebraicClosure F) with hW'
-  have hValueNeZero_15 : W'.Δ = algebraMap F _ W.Δ := by simp [W', WeierstrassCurve.baseChange]
+  have argumentInProof_429 : W'.Δ = algebraMap F _ W.Δ := by simp [W', WeierstrassCurve.baseChange]
   have hb₂ : W'.b₂ = algebraMap F _ W.b₂ := by simp [W', WeierstrassCurve.baseChange]
   have hPowDistinct_8 : δ ^ 12 ≠ 0 := by
-    rw [hδ, hValueNeZero_15]
+    rw [hδ, argumentInProof_429]
     exact (map_ne_zero _).mpr hΔ
   have hValueNonneg : δ ^ 2 ≠ 0 := by
     intro h0
@@ -96,7 +96,7 @@ theorem baseChangeAlgebraicClosure : NumberFieldWeierstrassCurveCondition_111 :=
       rw [pow_succ, AlgEquiv.mul_apply, show σ (δ ^ 2) = η * δ ^ 2 from
         (div_mul_cancel₀ _ hValueNonneg).symm, map_mul, ih, Finset.prod_range_succ]
       ring
-  have hfix : σ (δ ^ 12) = δ ^ 12 := by rw [hδ, hValueNeZero_15, AlgEquiv.commutes]
+  have hfix : σ (δ ^ 12) = δ ^ 12 := by rw [hδ, argumentInProof_429, AlgEquiv.commutes]
   have hPowIdentity_411 : η ^ 6 = 1 := by
     rw [habInProof, div_pow, ← map_pow, ← pow_mul, show 2 * 6 = 12 from rfl, hfix, div_self hPowDistinct_8]
   have hη : v η ≤ 1 := by

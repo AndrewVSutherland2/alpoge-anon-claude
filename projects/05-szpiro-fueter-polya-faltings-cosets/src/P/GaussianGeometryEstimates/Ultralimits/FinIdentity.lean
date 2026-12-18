@@ -32,7 +32,7 @@ theorem Top.logHeightLeFinrank_3 {W : ConeActMulActionDepthData R} (hWeightedHom
   refine le_of_mul_le_mul_left ?_ (NNReal.coe_pos.2 pos)
   linarith [upper (Θ ⊞ ς • x), sq_nonneg (idealEqLog (Θ ⊞ ς • x) - idealEqLog Θ)]
 
-private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (hc : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) (a b)
+private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → IntVariableSeq} (h : FamImpl R Z) (hc : W.IsClean 𝔭 (Set.range (W.K Z))) (a b)
     {s t : ℝ≥0} (hst : s ≤ t) :
     dist (W.ν 𝔭 (W.K Z (a + s • b))) (W.ν 𝔭 (W.K Z (a + t • b))) = (t - s) * idealEqLog (W.K Z b) := by
   have nonneg : 0 ≤ ((t : ℝ) - s) * idealEqLog (W.K Z b) := mul_nonneg (sub_nonneg.2 hst) dist_nonneg
@@ -40,17 +40,17 @@ private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCond
   simp only [Finset.mul_sum, Pi.add_apply, Pi.smul_apply, smul_eq_mul, NNReal.coe_add, NNReal.coe_mul]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
-theorem matrixPos_3 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (hc : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) (a b) :
+theorem matrixPos_3 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → IntVariableSeq} (h : FamImpl R Z) (hc : W.IsClean 𝔭 (Set.range (W.K Z))) (a b) :
     W.SubmoduleMatrixCondition_3 𝔭 (W.K Z a) (W.K Z b) := by
   intro x
   refine AsymptoticsMeasureRealNonnegTheory.xLeY_5 (W.limUnderAtTop 𝔭 x (W.ν 𝔭 (W.K Z a)) - matrixInProof x (W.K Z a)) fun ε pos le => ?_
   have mem : (ε : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨ε.coe_nonneg, le⟩
   have ne : (ε : ℝ) ≠ 0 := (NNReal.coe_pos.2 pos).ne'
-  have fueterPolyaConjectureStatement := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b (zero_le (a := ε⁻¹))
+  have argumentInProof_144 := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b (zero_le (a := ε⁻¹))
   have first := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b zero_le_one
   have second := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b ((one_le_inv₀ pos).2 le)
-  have aMemIntermediateField := IsCompleteCAT0.pIdentity mem (first.trans (by rw [fueterPolyaConjectureStatement]; push_cast; field_simp; ring)).le
-    (second.trans (by rw [fueterPolyaConjectureStatement]; push_cast; field_simp; ring)).le
+  have aMemIntermediateField := IsCompleteCAT0.pIdentity mem (first.trans (by rw [argumentInProof_144]; push_cast; field_simp; ring)).le
+    (second.trans (by rw [argumentInProof_144]; push_cast; field_simp; ring)).le
   have parInProof_4 := W.distSubZero 𝔭 x hWeightedHomogeneousComponent (W.ν 𝔭 (W.K Z (a + (0 : ℝ≥0) • b))) (W.ν 𝔭 (W.K Z (a + ε⁻¹ • b))) ε mem
   rw [← aMemIntermediateField, zero_smul, add_zero, one_smul, W.addIdentity_24 h a b] at parInProof_4
   have signIdentity : matrixInProof x (W.K Z a) + (ε : ℝ)⁻¹ * matrixInProof x (W.K Z b) ≤ W.limUnderAtTop 𝔭 x (W.ν 𝔭 (W.K Z (a + ε⁻¹ • b))) := by
@@ -66,8 +66,8 @@ end ConeActMulActionDepthData
 namespace DistGtValuationSubringFilterDepth
 variable {R : UltrafilterFilterAtTopUniformOnData} {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c) {σ : Type} [Fintype σ] {𝔭 : valuationSubringInProof}
 
-theorem matrixIdentity_245 (hn : 0 < R.n) {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n) {t : σ → ℝ≥0}
-    (ht : ∀ α, (t α : ℝ) = R.logHeightLeFinrank_2 (z α)) {w : σ × Fin R.n → ℝ≥0} (hw : ∀ α j, o α < j → w (α, j) = 0 ∨ t α = 0) :
+theorem matrixIdentity_245 (hn : 0 < R.n) {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n) {t : σ → ℝ≥0}
+    (ht : ∀ α, (t α : ℝ) = R.scaledUltralimit (z α)) {w : σ × Fin R.n → ℝ≥0} (hw : ∀ α j, o α < j → w (α, j) = 0 ∨ t α = 0) :
     W.D (W.K Z w) = matrixInProof (W.K Z w) (W.K Z (elimInProof_19 o t)) := by
   rw [W.sumIdentity_75 hn h, W.toConeActMulActionDepthData.matrixEqMin (.famInProof_2 h)]
   refine Finset.sum_congr rfl fun α _ => ?_
@@ -80,8 +80,8 @@ theorem matrixIdentity_245 (hn : 0 < R.n) {Z : σ → submoduleProjectiveVarieti
     ring
   · rcases hw α j hj with e | e <;> simp [e]
 
-theorem topInProof_21 (hn : 0 < R.n) (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 𝔭.depth R = 1) {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z)
-    (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ (t α : ℝ) = R.logHeightLeFinrank_2 (z α)) :
+theorem topInProof_21 (hn : 0 < R.n) (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 𝔭.depth R = 1) {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z)
+    (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ (t α : ℝ) = R.scaledUltralimit (z α)) :
     W.toConeActMulActionDepthData.Top 𝔭 (W.K Z (elimInProof_19 o t)) := by
   intro x
   have height := W.matrixIdentity_245 hn h o (fun α => (ht α).2) (w := elimInProof_19 o t) fun α j hj => by simp [elimInProof_19, elimInProof_7, hj.ne']
@@ -97,9 +97,9 @@ theorem topInProof_21 (hn : 0 < R.n) (hWeightedHomogeneousComponent : 𝔭.Subri
   rw [Fintype.sum_unique, one_smul, hd, one_mul, ConeActMulActionDepthData.contDiffAtEqFderiv, MetricSpaceZeroMulActionCombClass.matrixIdentity w x] at bound
   linarith
 
-private theorem distLeMul_78 (hn : 0 < R.n) (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 0 < 𝔭.depth R) (o : Fin R.n) {Z Y : submoduleProjectiveVarieties} {z}
-    (hZImpl : R.MeasureUniformOnCondition Z z) {ρ : ℕ} (hρ : (ρ + 1) * 𝔭.depth R < R.logHeightLeFinrank_2 z) (hY : ∀ i, Loc (Y i))
-    (hi : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
+private theorem distLeMul_78 (hn : 0 < R.n) (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 0 < 𝔭.depth R) (o : Fin R.n) {Z Y : IntVariableSeq} {z}
+    (hZImpl : R.MeasureUniformOnCondition Z z) {ρ : ℕ} (hρ : (ρ + 1) * 𝔭.depth R < R.scaledUltralimit z) (hY : ∀ i, Loc (Y i))
+    (hi : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
     (hb : R.MatrixDerivationCondition Y) :
     dist (W.ν 𝔭 (W.toConeActMulActionDepthData.elimInProof_26 o ρ Z)) (W.ν 𝔭 (W.toConeActMulActionDepthData.elimInProof_26 o ρ (Z + (𝔭.finInf ^ ρ) • Y))) ≤
       4 * (o : ℕ) * √W.toConeActMulActionDepthData.z2Impl :=
@@ -107,9 +107,9 @@ private theorem distLeMul_78 (hn : 0 < R.n) (hWeightedHomogeneousComponent : �
     (AsymptoticsMeasureRealNonnegTheory.belowGtExp hb (AsymptoticsMeasureRealNonnegTheory.tendstoGtFilter_2 hWeightedHomogeneousComponent (hZImpl.2.1 ()) ρ) (by linarith))
 
 private theorem distLeAdd_43 (hn : 0 < R.n) {u : ℕ → ℕ} (hu : (valuationSubringInProof.inf u).SubringLamCondition R) {r : ℝ≥0}
-    (hd : r * (valuationSubringInProof.inf u).depth R = 1) (o : Fin R.n) {Z Y : submoduleProjectiveVarieties} {z} (hZImpl : R.MeasureUniformOnCondition Z z)
-    (hZ' : R.MeasureUniformOnCondition (Z + Y) z) {t : ℝ≥0} (htzImpl : t ≤ R.logHeightLeFinrank_2 z) (hrtImpl : 2 ≤ r * t) (hY : ∀ i, Loc (Y i))
-    (hi : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
+    (hd : r * (valuationSubringInProof.inf u).depth R = 1) (o : Fin R.n) {Z Y : IntVariableSeq} {z} (hZImpl : R.MeasureUniformOnCondition Z z)
+    (hZ' : R.MeasureUniformOnCondition (Z + Y) z) {t : ℝ≥0} (htzImpl : t ≤ R.scaledUltralimit z) (hrtImpl : 2 ≤ r * t) (hY : ∀ i, Loc (Y i))
+    (hi : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
     (hb : R.MatrixDerivationCondition Y) :
     dist (W.ν (.inf u) (r • W.toConeActMulActionDepthData.elimInProof_26 o t (Z + Y))) (W.ν (.inf u) (r • W.toConeActMulActionDepthData.elimInProof_26 o t Z)) ≤
       (4 * (o : ℕ) + 6) * √W.toConeActMulActionDepthData.z2Impl := by
@@ -121,10 +121,10 @@ private theorem distLeAdd_43 (hn : 0 < R.n) {u : ℕ → ℕ} (hu : (valuationSu
     rw [hρ] at this
     push_cast at this
     linarith
-  have depth : (ρ + 1) * (valuationSubringInProof.inf u).depth R < R.logHeightLeFinrank_2 z := by
+  have depth : (ρ + 1) * (valuationSubringInProof.inf u).depth R < R.scaledUltralimit z := by
     calc (ρ + 1) * (valuationSubringInProof.inf u).depth R < r * t * (valuationSubringInProof.inf u).depth R := by gcongr; linarith
       _ = t := by rw [mul_right_comm, hd, one_mul]
-      _ ≤ R.logHeightLeFinrank_2 z := htzImpl
+      _ ≤ R.scaledUltralimit z := htzImpl
   have step := W.distLeMul_78 hn hu pos o hZImpl depth hY hi hb
   rw [valuationSubringInProof.finInf, one_pow, one_smul] at step
   have isOpenMemTarget : ∀ {X}, R.MeasureUniformOnCondition X z → dist (W.ν (.inf u) (r • W.toConeActMulActionDepthData.elimInProof_26 o t X))
@@ -141,9 +141,9 @@ private theorem distLeAdd_43 (hn : 0 < R.n) {u : ℕ → ℕ} (hu : (valuationSu
   linarith [isOpenMemTarget hZImpl, isOpenMemTarget hZ']
 
 theorem infIdentity_2 (hn : 0 < R.n) (hs : W.toConeActMulActionDepthData.UltrafilterTendstoAtTopRepData) {u : ℕ → ℕ} (hu : (valuationSubringInProof.inf u).SubringLamCondition R)
-    (hd : (valuationSubringInProof.inf u).depth R = 1) (o : Fin R.n) {Z Y : submoduleProjectiveVarieties} {z} (hZImpl : R.MeasureUniformOnCondition Z z) {t : ℝ≥0} (ht : 0 < t)
-    (htzImpl : t ≤ R.logHeightLeFinrank_2 z) (hY : ∀ i, Loc (Y i))
-    (hi : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
+    (hd : (valuationSubringInProof.inf u).depth R = 1) (o : Fin R.n) {Z Y : IntVariableSeq} {z} (hZImpl : R.MeasureUniformOnCondition Z z) {t : ℝ≥0} (ht : 0 < t)
+    (htzImpl : t ≤ R.scaledUltralimit z) (hY : ∀ i, Loc (Y i))
+    (hi : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
     (hb : R.MatrixDerivationCondition Y) :
     W.ν (.inf u) (W.toConeActMulActionDepthData.elimInProof_26 o t (Z + Y)) = W.ν (.inf u) (W.toConeActMulActionDepthData.elimInProof_26 o t Z) := by
   have ht' : (0 : ℝ) < t := ht
@@ -176,10 +176,10 @@ theorem infIdentity_2 (hn : 0 < R.n) (hs : W.toConeActMulActionDepthData.Ultrafi
   linarith
 
 theorem finIdentity_3 {u : ℕ → ℕ} (hu : (valuationSubringInProof.fin u).SubringLamCondition R) (hd : 0 < (valuationSubringInProof.fin u).depth R) {o : Fin R.n} (ho : (o : ℕ) = 0)
-    {Z Y : submoduleProjectiveVarieties} {z} (hZImpl : R.MeasureUniformOnCondition Z z) (hz : 2 * (valuationSubringInProof.fin u).depth R < R.logHeightLeFinrank_2 z) (hY : ∀ i, Loc (Y i))
-    (hi : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
+    {Z Y : IntVariableSeq} {z} (hZImpl : R.MeasureUniformOnCondition Z z) (hz : 2 * (valuationSubringInProof.fin u).depth R < R.scaledUltralimit z) (hY : ∀ i, Loc (Y i))
+    (hi : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
     (hb : R.MatrixDerivationCondition Y) :
-    W.ν (.fin u) (W.toConeActMulActionDepthData.elimInProof_26 o 1 (Z + coeffEqSupport u • Y)) = W.ν (.fin u) (W.toConeActMulActionDepthData.elimInProof_26 o 1 Z) := by
+    W.ν (.fin u) (W.toConeActMulActionDepthData.elimInProof_26 o 1 (Z + castNatSeq u • Y)) = W.ν (.fin u) (W.toConeActMulActionDepthData.elimInProof_26 o 1 Z) := by
   have step := W.distLeMul_78 o.pos hu hd o hZImpl (ρ := 1) (by push_cast; linarith) hY hi hb
   rw [ho, valuationSubringInProof.finInf, pow_one, Nat.cast_one, Nat.cast_zero, mul_zero, zero_mul] at step
   exact (dist_le_zero.1 step).symm

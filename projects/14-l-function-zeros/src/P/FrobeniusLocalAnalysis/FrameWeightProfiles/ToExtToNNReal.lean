@@ -25,19 +25,19 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace HUTToNNRealLeOneTheory
 
-theorem submoduleMatrix_91 (w : QuantitativeImpl.PairMemDomUpperData L) {Γ Δ : Type} {Y : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (h : IsDeterminedBy Y Z)
+theorem submoduleMatrix_91 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {Γ Δ : Type} {Y : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (h : IsDeterminedBy Y Z)
     {y : w.W.M.F} (hy : IsFixedByStabilizer Y y) : IsFixedByStabilizer Z y := by
   intro g hg
   apply hy g
   funext ω
   exact h _ _ (congrFun hg ω)
 
-theorem matrixCondition_82 (w : QuantitativeImpl.PairMemDomUpperData L) : IsPolarToInvariants (0 : w.W.M.F) := by
+theorem matrixCondition_82 (w : GaloisPrimeEstimates.PairMemDomUpperData L) : IsPolarToInvariants (0 : w.W.M.F) := by
   have h0 : IsPolarToInvariants (entropyFiltration w.W (fun _ : MixedSampleSpace => ())) := matrixCondition ⟨∅, fun _ _ _ => rfl⟩
   have := (w.toExt.isClosedMatrixCondition).2.2 0 _ h0
   rwa [RadialMetricAction.valueEqZero_3] at this
 
-theorem matrixConditionSpan_8 (w : QuantitativeImpl.PairMemDomUpperData L) {ι : Type} (s : Finset ι) (u : ι → w.W.M.F) (hu : ∀ i, IsPolarToInvariants (u i)) :
+theorem matrixConditionSpan_8 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {ι : Type} (s : Finset ι) (u : ι → w.W.M.F) (hu : ∀ i, IsPolarToInvariants (u i)) :
     IsPolarToInvariants (boxSum s u) := by
   unfold boxSum
   generalize s.toList = l
@@ -47,7 +47,7 @@ theorem matrixConditionSpan_8 (w : QuantitativeImpl.PairMemDomUpperData L) {ι :
     simp only [List.map_cons, List.foldr_cons]
     exact (w.toExt.isClosedMatrixCondition).2.1 _ _ (hu a) ih
 
-theorem distBound_18 (w : QuantitativeImpl.PairMemDomUpperData L) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {T : MixedSampleSpace → Γ} {T' : MixedSampleSpace → Δ}
+theorem distBound_18 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {T : MixedSampleSpace → Γ} {T' : MixedSampleSpace → Δ}
     (hT : IsUniformLocal (pairVariables T T')) {a b r : w.W.M.F} (ha : IsFixedByStabilizer T a) (hb : IsFixedByStabilizer T b) (hr : IsFixedByStabilizer T' r) (haN : IsPolarToInvariants a)
     (isIntegralAdjoin_72 : IsPolarToInvariants b) (hrN : IsPolarToInvariants r) : dist (a ⊞₂ r) (b ⊞₂ r) = dist a b := by
   have h1 := (submoduleMatrix_18 w hT ha hb hr hr haN isIntegralAdjoin_72 hrN hrN).2
@@ -75,7 +75,7 @@ theorem move : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : LocalResolut
       dist (E.spanUniv_23 detEqFromCols Θ s X Xb)
         (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁) ⊞₂
           (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-            (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb))) ≤ 3 * E.A * (E.sc.e * E.sc.T ^ 2) := by
+            (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb))) ≤ 3 * E.A * (E.sc.e * E.sc.T ^ 2) := by
   intro infinitePlaceInProof
   refine ⟨infinitePlaceInProof + 1, ?_⟩
   intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF Θ s hdiscInProof_2 hΘ hsA hSStrictBound k₁
@@ -125,18 +125,18 @@ theorem move : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : LocalResolut
   have hfR : ∀ b, b ≠ b₀ → IsDeterminedBy (Xb b) T' := fun b hb ω ω' h => congrFun h ⟨b, hb⟩
   set x := E.ℛ.fractionRingAlgebraMap (Θ b₀) q' (Xb b₀) with hx
   set y := E.ℛ.fractionRingAlgebraMap (Θ b₀) q (X k₁) with hy
-  set t := (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb with ht
+  set t := (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb with ht
   set sumMemSubmodule_2 := boxSum (Finset.univ.filter fun b => b ≠ b₀) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) with hrestImpl
   have hxF : IsFixedByStabilizer T x := submoduleMatrix_91 E.w hfB (E.ℛ.fix (Xb b₀) (initInProof_2 b₀) hHnormal hComputableGtIdentity_2)
   have nonnegativeGt : IsFixedByStabilizer T y := submoduleMatrix_91 E.w hfK (E.ℛ.fix (X k₁) (initInProof_2 b₀) hAdm hToExt_13)
-  have analyticAtInProof_74 : IsFixedByStabilizer T (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := submoduleMatrix_91 E.w hLinearIndependentEqBy_3 (submoduleMatrix_3 hCardEqCardLeUniv_2.1)
+  have analyticAtInProof_74 : IsFixedByStabilizer T (E.shiftedEntropyFiltration detEqFromCols X Xb) := submoduleMatrix_91 E.w hLinearIndependentEqBy_3 (submoduleMatrix_3 hCardEqCardLeUniv_2.1)
   have htF : IsFixedByStabilizer T t := (submoduleMatrixIsClosed T).1.smul _ _ analyticAtInProof_74
   have hGt_12 : IsFixedByStabilizer T' sumMemSubmodule_2 := (submoduleMatrixIsClosed T').1.spanInProof fun b hb =>
     submoduleMatrix_91 E.w (hfR b (Finset.mem_filter.1 hb).2) (E.ℛ.fix (Xb b) (initInProof_2 b) hHnormal (hUbImpl b))
   have hSubmoduleMatrixIdentity_111 : IsFixedByStabilizer T' (0 : E.w.W.M.F) := (submoduleMatrixIsClosed T').1.zero
   have hxNImpl : IsPolarToInvariants x := E.ℛ.topInProof_2 (Xb b₀) (initInProof_2 b₀) hHnormal hComputableGtIdentity_2
   have minpolyInProof_4 : IsPolarToInvariants y := E.ℛ.topInProof_2 (X k₁) (initInProof_2 b₀) hAdm hToExt_13
-  have hNormEqLtOfLeOfLt : IsPolarToInvariants t := (matrixCondition hCardEqCardLeUniv_2.1 : IsPolarToInvariants (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)).smul _
+  have hNormEqLtOfLeOfLt : IsPolarToInvariants t := (matrixCondition hCardEqCardLeUniv_2.1 : IsPolarToInvariants (E.shiftedEntropyFiltration detEqFromCols X Xb)).smul _
   have hrN : IsPolarToInvariants sumMemSubmodule_2 := matrixConditionSpan_8 E.w _ _ fun b => E.ℛ.topInProof_2 (Xb b) (initInProof_2 b) hHnormal (hUbImpl b)
   have hLtOfLeOfLtIdentity_2 : IsPolarToInvariants (0 : E.w.W.M.F) := matrixCondition_82 E.w
   have hP : (x ⊞₂ sumMemSubmodule_2) ⊞₂ t = (x ⊞₂ t) ⊞₂ sumMemSubmodule_2 := by

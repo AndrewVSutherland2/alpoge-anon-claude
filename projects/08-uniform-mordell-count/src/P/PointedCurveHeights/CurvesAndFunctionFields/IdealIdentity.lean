@@ -104,7 +104,7 @@ theorem finiteDimensionalQuot {R : Subalgebra k K} (hR : SubalgebraFiniteTypeFin
   have hI : I ≠ ⊥ := by
     obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.surj (nonZeroDivisors R) τ
     have hb : (b : R) ≠ 0 := nonZeroDivisors.ne_zero b.2
-    have hValueEqZero_18 : ((b : R) : K) ≠ 0 := fun h => hb (Subtype.ext h)
+    have argumentInProof_421 : ((b : R) : K) ≠ 0 := fun h => hb (Subtype.ext h)
     have hab' : τ * ((b : R) : K) = (a : K) := hab
     intro hbot
     have ha : a ∈ I := by
@@ -114,7 +114,7 @@ theorem finiteDimensionalQuot {R : Subalgebra k K} (hR : SubalgebraFiniteTypeFin
         (mul_one _)
     rw [hbot, Ideal.mem_bot] at ha
     rw [ha] at hab'
-    exact hτ ((mul_eq_zero.1 hab').resolve_right hValueEqZero_18)
+    exact hτ ((mul_eq_zero.1 hab').resolve_right argumentInProof_421)
   have := idealLeOrder hR I hI
   let e : R →ₗ[k] tailGt k W 1 :=
     { toFun := fun r => ⟨r, (tailGtIffFrame hW 1 r).2 (by

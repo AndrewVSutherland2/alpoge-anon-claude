@@ -2,9 +2,9 @@ import P.SerreUniformityBounds.PeriodLatticeEstimates.DegreeBound
 import P.EllipticTranscendence.AuxiliaryFunctionBounds.Arithmetic2
 import P.EllipticTranscendence.AuxiliaryFunctionBounds.StrongUniformity
 
-namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+namespace Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
-open Corollaries Corollaries.LargeModPImage Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition Module NumberField
+open Corollaries Corollaries.LargeModPImage Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition Module NumberField
 
 theorem powBoundInProof_1588 {a b c : ℕ} (ha : a + 1 ≤ c) (hb : b + 10 ≤ a) (h4 : 4 ≤ a) :
     1000 * 2 ^ 2 ^ a + (2 ^ 2 ^ b) ^ 600 + 20 ≤ 2 ^ 2 ^ c := by
@@ -54,4 +54,4 @@ theorem isEllipticIsUnit
   generalize IsogenyEstimates.k1Impl + 2 = k at h1 ⊢
   exact_mod_cast h1
 
-end Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+end Arithmetic.EllipticCurveBounds.GaloisImageBounds

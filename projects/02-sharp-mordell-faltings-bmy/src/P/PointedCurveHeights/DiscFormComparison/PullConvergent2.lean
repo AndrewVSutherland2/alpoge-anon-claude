@@ -6,7 +6,7 @@ open NumberField MeasureTheory Metric
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.DiscFormComparison
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 variable {E : Type} [Field E]
 

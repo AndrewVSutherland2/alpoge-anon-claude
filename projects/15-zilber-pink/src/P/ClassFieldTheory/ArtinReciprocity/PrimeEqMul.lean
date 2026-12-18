@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.PrimeDvdPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -45,4 +45,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

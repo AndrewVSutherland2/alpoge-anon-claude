@@ -13,7 +13,7 @@ public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.AlgebraMapBound
 
 namespace ArtinLSeries.SubTranscendentalCondition.IsLittleOLogIdAtTopFloorNatCastTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -62,9 +62,9 @@ theorem expLePow_8 (w₀ : PairMemDomUpperData L) (c c' : ℕ) (hc : 2 ≤ c) :
   have hW1Impl : 1 ≤ W := by
     have : 0 < (a + 2) * cm := Nat.mul_pos (by omega) (by omega)
     omega
-  have memComplSingletonIff : (W + c) * 20 ≤ Lx := by rw [hOneLeLog]; exact le_add_right le_rfl
+  have argumentInProof_436 : (W + c) * 20 ≤ Lx := by rw [hOneLeLog]; exact le_add_right le_rfl
   have hWcImpl : W * c ≤ Lx := by rw [hOneLeLog]; exact le_add_left le_rfl
-  have withTopInProof_5 : W ≤ Lx := (by omega : W ≤ (W + c) * 20).trans memComplSingletonIff
+  have withTopInProof_5 : W ≤ Lx := (by omega : W ≤ (W + c) * 20).trans argumentInProof_436
   have hLE : Lx ≤ E := by rw [hE]; exact le_add_right le_rfl
   have hPowPos : W ≤ E := withTopInProof_5.trans hLE
   have hA3 : c * cm * (3 * d) ≤ A := by rw [hA]; nlinarith [Nat.zero_le (c * E)]
@@ -83,7 +83,7 @@ theorem expLePow_8 (w₀ : PairMemDomUpperData L) (c c' : ℕ) (hc : 2 ≤ c) :
   have hx0 : (0 : ℝ) < x := by linarith
   have hAlgebraMapLeLog : w₁.algebraMapInProof ^ 10 ≤ Real.log x := (le_max_left _ _).trans hLogIdentity_8
   have hl2Impl : Real.log 2 ≤ Real.log x := (le_max_right _ _).trans hLogIdentity_8
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg hx1
+  have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg hx1
   obtain ⟨T, hT⟩ : ∃ T : ℝ, T = x ^ c := ⟨_, rfl⟩
   have hxTImpl : x ≤ T := by rw [hT]; exact le_self_pow₀ hx1 (by omega)
   have coefficientNormInProof : 1 ≤ T := hx1.trans hxTImpl
@@ -133,8 +133,8 @@ theorem expLePow_8 (w₀ : PairMemDomUpperData L) (c c' : ℕ) (hc : 2 ≤ c) :
     have h1 : Real.log Y ≤ B' * Real.log x := by
       have := Real.log_le_log hY0Impl hDepthLe_11
       rwa [Real.log_rpow hx0] at this
-    have h2 : B' * Real.log x ≤ |B'| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self _) hAlgebraMapNeZero
-    have h3 : 0 ≤ ((c * a : ℕ) : ℝ) * Real.log x := mul_nonneg (Nat.cast_nonneg _) hAlgebraMapNeZero
+    have h2 : B' * Real.log x ≤ |B'| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self _) argumentInProof_405
+    have h3 : 0 ≤ ((c * a : ℕ) : ℝ) * Real.log x := mul_nonneg (Nat.cast_nonneg _) argumentInProof_405
     have h4 : BtImpl * Real.log x = |B'| * Real.log x + Real.log x + ((c * a : ℕ) : ℝ) * Real.log x := by
       rw [hBt]; ring
     linarith
@@ -154,7 +154,7 @@ theorem expLePow_8 (w₀ : PairMemDomUpperData L) (c c' : ℕ) (hc : 2 ≤ c) :
       valuePos_2 := pow_pos (div_pos (inv_pos.2 (pow_pos hT0Impl c)) hT0Impl) 4, hPowBound_2 := le_rfl,
       hPowBound := by
         rw [div_inv_eq_mul, ← pow_add, ← pow_mul]
-        exact (IsLittleOLogIdAtTopFloorNatCastTheory_2.spanBound_2 coefficientNormInProof memComplSingletonIff).trans hValueNonneg_27 }
+        exact (IsLittleOLogIdAtTopFloorNatCastTheory_2.spanBound_2 coefficientNormInProof argumentInProof_436).trans hValueNonneg_27 }
   have hvT : ∀ v : ℝ, T ^ a ≤ v → v ≤ T ^ a * x → ∀ k : ℕ, k ≤ cm → (v * T) ^ k ≤ T ^ W := by
     intro v hv1 hv2Impl k hk
     have hv0Impl : 0 ≤ v := (pow_pos hT0Impl a).le.trans hv1

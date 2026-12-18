@@ -28,7 +28,7 @@ theorem appOnePoint_3 (φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem) (h : �
 namespace ClosedIsClosedSmulMemSpanPairData
 variable {𝒦 : Set (M.F × N.F)} (spanInProof_19 : ClosedIsClosedSmulMemSpanPairData p 𝒦)
 include spanInProof_19
-theorem comapSubmodule (φ : M'.toSubmoduleSystem.Hom M.toSubmoduleSystem) (h : ∀ A : M'.Sub Unit, FiniteMassSubmoduleSystem.rank (M := M) (φ.app Unit A) = FiniteMassSubmoduleSystem.rank A)
+theorem preimage (φ : M'.toSubmoduleSystem.Hom M.toSubmoduleSystem) (h : ∀ A : M'.Sub Unit, FiniteMassSubmoduleSystem.rank (M := M) (φ.app Unit A) = FiniteMassSubmoduleSystem.rank A)
     (ψ : N'.toSubmoduleSystem.Hom N.toSubmoduleSystem) (k : ∀ A : N'.Sub Unit, FiniteMassSubmoduleSystem.rank (M := N) (ψ.app Unit A) = FiniteMassSubmoduleSystem.rank A) :
     ClosedIsClosedSmulMemSpanPairData p {x : M'.F × N'.F | (FiniteMassSubmoduleSystem.mapFiltration φ h x.1, FiniteMassSubmoduleSystem.mapFiltration ψ k x.2) ∈ 𝒦} where
   closed := spanInProof_19.closed.preimage ((isometryCone_2 φ h).continuous.prodMap (isometryCone_2 ψ k).continuous)
@@ -53,8 +53,8 @@ theorem closedMemOfTendstoMem {x : ℕ → M.F} {y : ℕ → N.F} (h : ∀ i, (x
   simpa [← mul_smul] using spanInProof_19.smul 2 _ mulMemOfReal
 
 variable {a : Action (eventuallyFixingGL p) M} {b : Action (eventuallyFixingGL p) N}
-theorem arithmeticActionImpl (g g' : eventuallyFixingGL p) : ClosedIsClosedSmulMemSpanPairData p {x : M.F × N.F | (a.smul g x.1, b.smul g' x.2) ∈ 𝒦} :=
-  spanInProof_19.comapSubmodule _ (a.rank_hom_app g Unit) _ (b.rank_hom_app g' Unit)
+theorem preimage_smul (g g' : eventuallyFixingGL p) : ClosedIsClosedSmulMemSpanPairData p {x : M.F × N.F | (a.smul g x.1, b.smul g' x.2) ∈ 𝒦} :=
+  spanInProof_19.preimage _ (a.rank_hom_app g Unit) _ (b.rank_hom_app g' Unit)
 
 variable [IsAlgClosed K] (hM : M.mass = 1) (hN : N.mass = 1) {X : PointHyperplaneModel a} {X' : PointHyperplaneModel b}
   (B : SpectralRepresentation X) (B' : SpectralRepresentation X')
@@ -62,7 +62,7 @@ include hM hN
 theorem setoidMembership (g : eventuallyFixingGL p) (hF : ∀ s, (X.F (g.1 (pointVector s)), X'.F (g.1 (pointVector s))) ∈ 𝒦)
     (hH : ∀ s, (X.H (toLinearMapOnePoint g (pointCovector s)), X'.H (toLinearMapOnePoint g (pointCovector s))) ∈ 𝒦) (γ s) :
     (a.smul g ((B.ofWeight γ).pointFiltration s), b.smul g ((B'.ofWeight γ).pointFiltration s)) ∈ 𝒦 := by
-  have h := spanInProof_19.arithmeticActionImpl (a := a) (b := b) g g
+  have h := spanInProof_19.preimage_smul (a := a) (b := b) g g
   have setoidInProof : ∀ s, (X.pointFiltration s, X'.pointFiltration s) ∈ {x : M.F × N.F | (a.smul g x.1, b.smul g x.2) ∈ 𝒦} := fun s => by
     refine h.smul _ (_, _) (h.box (_, _) ?_ (_, _) ?_)
     · simpa only [Set.mem_ofPred_eq, PointHyperplaneModel.smul_F _ g _ (valueNeZero_5 s)] using hF s
@@ -75,7 +75,7 @@ theorem fieldIdentity (g : eventuallyFixingGL p) (n : ℕ)
     (hH : ∀ m > n, ∀ s, (X.H (toLinearMapOnePoint (g * subgroupZMod_5 p 1 m) (pointCovector s)), X'.H (toLinearMapOnePoint (g * subgroupZMod_5 p 1 m) (pointCovector s))) ∈ 𝒦)
     (γ) : ((B.ofWeight γ).F (g.1 (e p 0)), (B'.ofWeight γ).F (g.1 (e p 0))) ∈ 𝒦 ∧
       ((B.ofWeight γ).H (toLinearMapOnePoint g (coordFunctional p 0)), (B'.ofWeight γ).H (toLinearMapOnePoint g (coordFunctional p 0))) ∈ 𝒦 := by
-  have h := spanInProof_19.arithmeticActionImpl (a := a) (b := b) g g
+  have h := spanInProof_19.preimage_smul (a := a) (b := b) g g
   have setoidInProof : ∀ s l, (a.smul (subgroupZMod_5 p 1 (l + n + 1)) ((B.ofWeight γ).pointFiltration s), b.smul (subgroupZMod_5 p 1 (l + n + 1))
       ((B'.ofWeight γ).pointFiltration s)) ∈ {x : M.F × N.F | (a.smul g x.1, b.smul g x.2) ∈ 𝒦} := fun s l => by
     simpa only [Set.mem_ofPred_eq, ← Action.mulIdentity_47] using
@@ -187,7 +187,7 @@ private theorem addIdentity_872 {a : Action (eventuallyFixingGL p) M} (X : Point
   have hNeInProof : coordFunctional p i (e p i) ≠ 0 := by simp
   have topInProof := X.valueEqZero_32 (eventuallyGtAtTopMono i) hNeInProof
   rw [X.addIdentity_303 (linearIndependentZMod_12 h₀ hi)]
-  exact (IdealIndRenameBindData.equivEqZero topInProof ((topInProof.sEqStep _).1 (X.topConstSmul.impTopSmulEq (eventuallyGtAtTopMono i) hNeInProof h₀ (.inl hd)))).symm
+  exact (ConePairingsCancelAt.equivEqZero topInProof ((topInProof.sEqStep _).1 (X.topConstSmul.impTopSmulEq (eventuallyGtAtTopMono i) hNeInProof h₀ (.inl hd)))).symm
 
 namespace ClosedIsClosedSmulMemSpanPairData
 variable {𝒦 : Set (M.F × N.F)} (spanInProof_19 : ClosedIsClosedSmulMemSpanPairData p 𝒦) {a : Action (eventuallyFixingGL p) M} {b : Action (eventuallyFixingGL p) N}

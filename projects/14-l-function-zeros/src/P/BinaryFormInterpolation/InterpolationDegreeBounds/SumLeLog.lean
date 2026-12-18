@@ -31,9 +31,9 @@ theorem sumLeLog_9 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
   have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast (by omega : 1 ≤ k)
   have lamInProof_78 : 0 ≤ Real.log a := Real.log_nonneg (by exact_mod_cast ha)
   have hNode : 1 ≤ F.intermediateFieldFrame := F.hOneBound_6
-  obtain ⟨finsuppStrictBound⟩ : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩
-  have hp0 := nodeInProof_3 F ha hu finsuppStrictBound
-  have hConstantCoeffEqZero_3 : atTopElim (F.mvPolynomialEqAeval a finsuppStrictBound) ≠ 0 := hp0.1
+  obtain ⟨argumentInProof_399⟩ : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩
+  have hp0 := nodeInProof_3 F ha hu argumentInProof_399
+  have argumentInProof_409 : atTopElim (F.mvPolynomialEqAeval a argumentInProof_399) ≠ 0 := hp0.1
   have hNatDegreeEqNatDegreeComp := F.E.toData.stepIdentityUnusedVariablesEq hp0
   obtain ⟨K0, hK0⟩ : ∃ K0 : ℝ, K0 = (k * (2 * F.intermediateFieldFrame : ℕ) ^ 2 * Real.log 4 +
       RangeStepCondition_2 * (k * (2 * F.intermediateFieldFrame) : ℕ) * Real.log (2 * (k * (2 * F.intermediateFieldFrame) : ℕ))) + ∑ v, d.D (F.E.z v) -
@@ -67,26 +67,26 @@ theorem sumLeLog_9 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
         (Finset.sum_congr rfl fun w _ => (degIdentity_14 F d ha hu w).symm)
     linarith
   rw [sumEqLog_4 F a] at hsum
-  obtain ⟨y, hy⟩ : ∃ y : ℝ, y = radius ((F.E.ringHomBound (atTopElim (F.mvPolynomialEqAeval a finsuppStrictBound))).shift F.E.sumR) := ⟨_, rfl⟩
+  obtain ⟨y, hy⟩ : ∃ y : ℝ, y = radius ((F.E.ringHomBound (atTopElim (F.mvPolynomialEqAeval a argumentInProof_399))).shift F.E.sumR) := ⟨_, rfl⟩
   have hy0 : 0 ≤ y := by rw [hy]; exact dist_nonneg
   have hM0Impl := F.natAbsEqMatrixZMod hp0
   have hM1 := F.matrixZModLeNatAbs hp0
   have hM2 := F.natAbsLeMatrixZMod hp0
   rw [← hy] at hM0Impl hM1 hM2
-  have hbasisInr := F.matrixIdentity_740 hConstantCoeffEqZero_3
+  have hbasisInr := F.matrixIdentity_740 argumentInProof_409
   rw [hNatDegreeEqNatDegreeComp, ← hy] at hbasisInr
   have hip : ∀ v, conePairing (F.logDetEqMax v) ((F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1)).shift F.E.sumR) ≤ radius (F.logDetEqMax v) * y ∧
       conePairing (F.logDetEqMax v) ((F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1)).shift F.E.sumR) ≤
         (2 * F.intermediateFieldFrame : ℕ) * ((k * (2 * F.intermediateFieldFrame)) : ℕ) := fun v => by
-    have h := F.matrixLeNatAbs v hConstantCoeffEqZero_3
+    have h := F.matrixLeNatAbs v argumentInProof_409
     rw [hNatDegreeEqNatDegreeComp, ← hy] at h
     exact h
   have hLogIdentity_399 : Real.log (Real.exp 1 * k) = 1 + Real.log k := by
     rw [Real.log_mul (Real.exp_pos 1).ne' hk0Impl.ne', Real.log_exp]
   have hL1Impl : 1 ≤ Real.log (Real.exp 1 * k) := by rw [hLogIdentity_399]; linarith [Real.log_nonneg hk1Impl]
-  have hKn : ∀ v, 0 ≤ ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.zilberPinkHeightsIdentity v n := fun v =>
+  have hKn : ∀ v, 0 ≤ ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.nodeRank v n := fun v =>
     Finset.sum_nonneg fun n _ => F.valueNonneg_23 v n
-  have hKM : ∀ v, ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.zilberPinkHeightsIdentity v n -
+  have hKM : ∀ v, ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.nodeRank v n -
       ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), (((n : ℕ) : ℝ) / k - 1) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) ≤
       (k : ℝ) / 2 * radius (F.logDetEqMax v) ^ 2 + 2 * k * (2 * F.intermediateFieldFrame : ℕ) := fun v => by
     have h1 := F.sumLeMatrix_2 v
@@ -111,27 +111,27 @@ theorem sumLeLog_9 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
         rw [show ((F.node w - F.node v : ℤ) : ℝ) = -((F.node v - F.node w : ℤ) : ℝ) by push_cast; ring, abs_neg]
     rw [e1, e2]
   have hvImpl : ∀ v, (∑ w ∈ Finset.univ.erase v, (Real.log a + Real.log |((F.node w - F.node v : ℤ) : ℝ)| +
-        1 / |((F.node w - F.node v : ℤ) : ℝ)|)) * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.zilberPinkHeightsIdentity v n -
+        1 / |((F.node w - F.node v : ℤ) : ℝ)|)) * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.nodeRank v n -
       F.submoduleRatFunc v * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), (((n : ℕ) : ℝ) / k - 1) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) ≤
       ((k : ℝ) - 1) * Real.log a * conePairing (F.logDetEqMax v) ((F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1)).shift F.E.sumR) +
         F.submoduleRatFunc v * ((k : ℝ) / 2 * radius (F.logDetEqMax v) ^ 2 + 2 * k * (2 * F.intermediateFieldFrame : ℕ)) +
         2 * Real.log (Real.exp 1 * k) * ((2 * F.intermediateFieldFrame : ℕ) * ((k * (2 * F.intermediateFieldFrame)) : ℕ)) := fun v => by
     rw [hEqInProof_36 v]
-    have a1 : ((k : ℝ) - 1) * Real.log a * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.zilberPinkHeightsIdentity v n ≤
+    have a1 : ((k : ℝ) - 1) * Real.log a * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.nodeRank v n ≤
         ((k : ℝ) - 1) * Real.log a * conePairing (F.logDetEqMax v) ((F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1)).shift F.E.sumR) :=
       mul_le_mul_of_nonneg_left (F.sumLeMatrix_2 v) (mul_nonneg (by linarith) lamInProof_78)
     have a2 : (∑ w ∈ Finset.univ.erase v, 1 / |((F.node w - F.node v : ℤ) : ℝ)|) *
-        ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.zilberPinkHeightsIdentity v n ≤
+        ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.nodeRank v n ≤
         2 * Real.log (Real.exp 1 * k) * ((2 * F.intermediateFieldFrame : ℕ) * ((k * (2 * F.intermediateFieldFrame)) : ℕ)) :=
       mul_le_mul (F.univLeLog v) ((F.sumLeMatrix_2 v).trans (hip v).2) (hKn v) (by linarith)
     have a3 := mul_le_mul_of_nonneg_left (hKM v) (valueNonneg_39 F v)
     linarith
   have hVs := Finset.sum_le_sum fun v (_ : v ∈ Finset.univ) => hvImpl v
   have s1 : ∑ v, ((∑ w ∈ Finset.univ.erase v, (Real.log a + Real.log |((F.node w - F.node v : ℤ) : ℝ)| +
-        1 / |((F.node w - F.node v : ℤ) : ℝ)|)) * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.zilberPinkHeightsIdentity v n -
+        1 / |((F.node w - F.node v : ℤ) : ℝ)|)) * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.nodeRank v n -
       F.submoduleRatFunc v * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), (((n : ℕ) : ℝ) / k - 1) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n)) =
       ∑ v, (∑ w ∈ Finset.univ.erase v, (Real.log a + Real.log |((F.node w - F.node v : ℤ) : ℝ)| +
-        1 / |((F.node w - F.node v : ℤ) : ℝ)|)) * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.zilberPinkHeightsIdentity v n -
+        1 / |((F.node w - F.node v : ℤ) : ℝ)|)) * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), F.nodeRank v n -
       (∑ v, F.submoduleRatFunc v) * ∑ n : Fin (k * (2 * F.intermediateFieldFrame)), (((n : ℕ) : ℝ) / k - 1) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) := by
     rw [Finset.sum_sub_distrib, Finset.sum_mul]
   have t1 : ∑ v, ((k : ℝ) - 1) * Real.log a * conePairing (F.logDetEqMax v) ((F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1)).shift F.E.sumR) =

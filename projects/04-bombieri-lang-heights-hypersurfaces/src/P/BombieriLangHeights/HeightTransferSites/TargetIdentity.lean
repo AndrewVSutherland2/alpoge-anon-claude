@@ -28,7 +28,7 @@ variable {X : Type} [TopologicalSpace X] {n N : ℕ} {U : SpaceMvPolynomialIsCov
 
 theorem ptsLeEval (bound : TopologicalSpaceContinuousOn_2) {T : ValuationAlgebraMapNatTraceDualData X n} {κ Λ : X → ℝ} {a : Fin n → ℕ} (hU : U.IsConnectedCondition)
     (hT : T.MonoMonotoneFiniteSetoidData U) (hΛ : ContinuousOn Λ U.Ω) (principal : T.CharZeroSchemeCondition Λ)
-    (hκ : T.IsomorphicImpl_2 κ fun ζ => T.J (T.ι ζ) / divNatInProof a ζ) {f : X → ℂ} (hf : f ∈ U.countableLeIntermediateField Λ) :
+    (hκ : T.BoundedDiffLogNormSq κ fun ζ => T.J (T.ι ζ) / divNatInProof a ζ) {f : X → ℂ} (hf : f ∈ U.countableLeIntermediateField Λ) :
     ∃ C ≥ (0 : ℝ), ∀ ζ ∈ T.mvPolynomialEqAdjoin, ζ ∈ ball T.c T.r → ‖f (T.ι ζ)‖ ^ 2 ≤ C * Real.exp ((κ + Λ) (T.ι ζ)) := by
   obtain ⟨C, C₀, hC⟩ := bound n X U T Λ hU hT hΛ principal
   obtain ⟨E, hE⟩ := hκ
@@ -65,7 +65,7 @@ theorem ptsLeEval (bound : TopologicalSpaceContinuousOn_2) {T : ValuationAlgebra
 
 theorem addInclusion_3 (h : DomIntegralIdentityFinFaceData) {T : Fin N → ValuationAlgebraMapNatTraceDualData X n} {κ Λ : X → ℝ} {a : Fin N → Fin n → ℕ} (hU : U.IsConnectedCondition)
     (evalEqFderiv : ElimCondition_2 U T) (hκ : ContinuousOn κ U.Ω) (hΛ : ContinuousOn Λ U.Ω)
-    (hT : ∀ γ, (T γ).CharZeroSchemeCondition Λ ∧ (T γ).IsomorphicImpl_2 κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) :
+    (hT : ∀ γ, (T γ).CharZeroSchemeCondition Λ ∧ (T γ).BoundedDiffLogNormSq κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) :
     U.countableLeIntermediateField Λ ⊆ U.isBoundedAtImInftyGtModularForm (κ + Λ) := by
   intro f hf
   choose C C₀ hC using fun γ => ptsLeEval h.fderivIdentity_2 hU (evalEqFderiv.1 γ) hΛ (hT γ).1 (hT γ).2 hf

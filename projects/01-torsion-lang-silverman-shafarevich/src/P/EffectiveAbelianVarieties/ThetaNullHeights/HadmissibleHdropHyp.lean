@@ -11,15 +11,15 @@ namespace LiftConditionLiftCondition_8
 
 variable {G : ℕ → ℕ}
 
-theorem liftInProof_30 (h : ValuationCondition G) {a : ℕ} (ha : 0 < a) : Lift G^[a] G^[a * 99] :=
+theorem liftInProof_30 (h : IsGrowthFunction G) {a : ℕ} (ha : 0 < a) : Lift G^[a] G^[a * 99] :=
   ⟨h.iterate ha, fun b => by rw [Function.iterate_mul]⟩
 
-theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {m : ℕ} (hm : m ≤ 10 ^ 9) (b : ℕ) :
+theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {m : ℕ} (hm : m ≤ 10 ^ 9) (b : ℕ) :
     G^[m] b ≤ G' b :=
   (hJImpl.1.powLeJump_2 (hJImpl.1.up (hm.trans (hJImpl.1.powBoundInProof_54 b)) (by norm_num))).trans (hJImpl.2 b)
 
-theorem xLePow_4 (h : ValuationCondition G) {x b : ℕ} (hx : x ≤ b) (i : ℕ) : x ≤ G^[i] b :=
-  hx.trans (h.bLePow i b)
+theorem xLePow_4 (h : IsGrowthFunction G) {x b : ℕ} (hx : x ≤ b) (i : ℕ) : x ≤ G^[i] b :=
+  hx.trans (h.le_iterate i b)
 
 theorem subgroupIffMatrix {M₁ : ℕ → ℕ → ℕ} {N : ℕ → ℕ} {g n M : ℕ} (h₁ : 0 < M₁ g n) (hM : 0 < M)
     (hd : factorialInProof_114 M₁ N g n ∣ M) : M₁ g n ∣ M ∧ 4 ∣ M ∧ factorialInProof g ≤ M ∧
@@ -65,13 +65,13 @@ theorem hadmissibleHdropHyp : LiftConditionLiftCondition_8 := by
       refine ⟨L', _, _, _, i', w, hi, hw, hh.trans (add_le_add (le_of_eq (by push_cast; ring))
         (mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)))⟩
       have k₁ : D * (g + 1) + 2 * s ≤ G^[99] (g + n + M) :=
-        h.up (h.add_memInProof (h.mulLeMax (xLePow_4 h (by omega) 3)
-          (h.add_memInProof (xLePow_4 h (by omega) 2) (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 h (by norm_num) (by norm_num))))
-          (h.mulLeMax (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 h (by norm_num) (by norm_num)) (xLePow_4 h (by omega) 3)))
+        h.up (h.add_le_iterate_succ (h.mul_le_iterate_succ (xLePow_4 h (by omega) 3)
+          (h.add_le_iterate_succ (xLePow_4 h (by omega) 2) (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 h (by norm_num) (by norm_num))))
+          (h.mul_le_iterate_succ (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 h (by norm_num) (by norm_num)) (xLePow_4 h (by omega) 3)))
           (by norm_num)
-      have k₂ : G^[99] (g + M + s + D) ≤ G^[99] (g + n + M) := h.powLeSize le_rfl (by omega)
+      have k₂ : G^[99] (g + M + s + D) ≤ G^[99] (g + n + M) := h.iterate_mono le_rfl (by omega)
       have k₃ : g + M + (D * (g + 1) + 2 * s) + G^[99] (g + M + s + D) ≤ G^[101] (g + n + M) :=
-        h.add_memInProof (h.up (h.add_memInProof (xLePow_4 h (by omega) 99) k₁) (by norm_num)) (h.up k₂ (by norm_num))
+        h.add_le_iterate_succ (h.up (h.add_le_iterate_succ (xLePow_4 h (by omega) 99) k₁) (by norm_num)) (h.up k₂ (by norm_num))
       exact_mod_cast (h.powBoundInProof_32 (99 * 99) k₃).trans (powBoundInProof_38 hJImpl (by norm_num) _)
   · intro M hM hd τ hτ L _ _ i y hy
     obtain ⟨-, h₄, hslImpl, hN⟩ := subgroupIffMatrix (hdropHyp g n hg).1 hM hd
@@ -102,9 +102,9 @@ theorem hadmissibleHdropHyp : LiftConditionLiftCondition_8 := by
       (mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _))))
     have k₁ : g + 2 ≤ G^[99] (g + n + M) :=
       h.up (i := 1) ((by omega : g + 2 ≤ g + n + M + 2).trans (h.addBound_4 _)) (by norm_num)
-    have k₂ : G^[99] (g + M) ≤ G^[99] (g + n + M) := h.powLeSize le_rfl (by omega)
+    have k₂ : G^[99] (g + M) ≤ G^[99] (g + n + M) := h.iterate_mono le_rfl (by omega)
     have k₃ : g + M + (g + 2) + G^[99] (g + M) + n ≤ G^[102] (g + n + M) :=
-      h.add_memInProof (h.add_memInProof (h.add_memInProof (xLePow_4 h (by omega) 99) k₁) (h.up k₂ (by norm_num)))
+      h.add_le_iterate_succ (h.add_le_iterate_succ (h.add_le_iterate_succ (xLePow_4 h (by omega) 99) k₁) (h.up k₂ (by norm_num)))
         (xLePow_4 h (by omega) 101)
     exact_mod_cast (h.powBoundInProof_32 (99 * 99) k₃).trans (powBoundInProof_38 hJImpl (by norm_num) _)
 

@@ -1,5 +1,5 @@
 import P.GaussianGeometryMethod.UltralimitSequences.SubmoduleConditionCondition
-import P.GaussianGeometryMethod.UltralimitSequences.HeightTransfer
+import P.GaussianGeometryMethod.UltralimitSequences.ReductionTransfer
 import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
 import P.ResidueGeometry.PrimeErrorTerms.PrimesErr
 

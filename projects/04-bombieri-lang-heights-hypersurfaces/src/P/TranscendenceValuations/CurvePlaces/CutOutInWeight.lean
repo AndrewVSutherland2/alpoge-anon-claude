@@ -30,6 +30,6 @@ def MvPolynomialIdealCondition_2 : Prop := ∀ (ι ν : Type) [Fintype ι] [Fint
     ∀ (L : Type) [Field L] [Algebra k L] (ξ : ν → L), (∀ P : MvPolynomial ν k, aeval ξ P = 0 ↔ ∀ x, (∀ A ∈ T, aeval (Sum.elim c x) A = 0) → eval x P = 0) →
       (GeneralType k (adjoin k (Set.range ξ)) ↔ g)
 
-def QuantitativeImpl : Prop := UniformImpl ∧ UniformlyEncardCondition ∧ CountImpl
+def UniformLangCount : Prop := UniformImpl ∧ UniformlyEncardCondition ∧ CountImpl
 
 end UniformBounds.GeneralPosition

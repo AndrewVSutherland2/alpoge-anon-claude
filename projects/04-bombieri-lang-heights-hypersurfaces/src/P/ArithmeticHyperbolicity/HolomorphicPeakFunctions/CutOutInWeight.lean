@@ -113,7 +113,7 @@ def SpaceAnalyticAtCondition_2 : Prop := ∀ (n : ℕ) (y : Space n) (δ : ℝ),
   ∀ l : Space n → ℂ, AnalyticAt ℂ l y → ContDiffAt ℝ ∞ (fun z => Real.log (δ + ‖l z‖ ^ 2)) y ∧ ∀ v,
     fderivInProof (fun z => Real.log (δ + ‖l z‖ ^ 2)) y v = δ * ‖fderiv ℂ l y v‖ ^ 2 / (δ + ‖l y‖ ^ 2) ^ 2
 
-def CutOutInWeightImpl : Prop := ∃ c : ℝ, ∀ ε > (0 : ℝ), ∃ h : ℂ → ℂ, ContDiff ℝ ∞ h ∧
+def SmoothCutoffExists : Prop := ∃ c : ℝ, ∀ ε > (0 : ℝ), ∃ h : ℂ → ℂ, ContDiff ℝ ∞ h ∧
   ∀ z, ‖1 + z * h z‖ ≤ 1 ∧ ‖fderivInProof_2 h z 1‖ ≤ c / ε ^ 2 ∧ (ε / 2 ≤ ‖z‖ → 1 + z * h z = 0)
 
 def MvPolynomialSpaceCondition_2 : Prop := ∀ (n : ℕ) (Δ : MvPolynomial (Fin n) ℂ), ∃ B : ℕ → Set (Space n), Monotone B ∧

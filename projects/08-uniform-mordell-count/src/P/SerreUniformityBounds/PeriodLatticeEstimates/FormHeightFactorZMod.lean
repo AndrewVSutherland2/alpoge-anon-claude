@@ -85,7 +85,7 @@ private lemma expBound_183 {p N T : ℕ} {l w : ℝ} (hl : 10 ^ 8 ≤ l) (hw : 0
 
 private lemma powBoundInProof_1092 {l : ℝ} {T : ℕ} (hl : 1 ≤ l) (hT : 3 ≤ (T : ℝ)) :
     (corollariesInProof_69 l T : ℝ) ≤ 3 * T ∧ 2 * (l ^ 2 * T) ≤ corollariesInProof_69 l T * l ^ 7 := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hx0 : 0 ≤ l ^ 2 * T / l ^ 7 := by positivity
   have hxTImpl : l ^ 2 * T / l ^ 7 ≤ T := by
     rw [div_le_iff₀ (by positivity)]
@@ -163,7 +163,7 @@ private theorem finrankBoundExpBound : ExpFactorialCondition := by
   intro p N T l w hp hl hw hwl hplImpl hLogBound_42 hPowEqPolynomial hNLeP
   obtain ⟨hMulBound_47, hMemFilterIdentity_16⟩ := finrankBound_10 hl hLogBound_42
   have hTe := expBound_194 hplImpl hPowEqPolynomial
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have coefficientNormMvPolynomial : (3 : ℝ) ≤ T := by nlinarith
   have hT0Impl : (0 : ℝ) < T := by linarith
   obtain ⟨hn3, -⟩ := powBoundInProof_1092 (by linarith : (1 : ℝ) ≤ l) coefficientNormMvPolynomial
@@ -193,7 +193,7 @@ private theorem finrankBoundExpBound : ExpFactorialCondition := by
     have hσ : exp (-(T : ℝ)) ≤ ((8 * l) ^ (-(12 * l * l ^ 7))) ^ 2 := by
       rw [Real.rpow_def_of_pos hMulEqBy_11, ← Real.exp_nat_mul]
       apply Real.exp_le_exp.mpr
-      have differentiableOnEqExp : Real.log (8 * l) ≤ 8 * l := by
+      have argumentInProof_397 : Real.log (8 * l) ≤ 8 * l := by
         linarith [Real.log_le_sub_one_of_pos hMulEqBy_11]
       have h8Impl : 0 ≤ 12 * l * l ^ 7 := by positivity
       have hm : Real.log (8 * l) * (12 * l * l ^ 7) ≤ 8 * l * (12 * l * l ^ 7) := by gcongr

@@ -1,6 +1,6 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.ArithmeticSubmoduleCondition
 import P.GaussianGeometryMethod.RandomIntegerVariables.OfDiscreteIsProbabilityMeasure
-import P.GaussianGeometryMethod.RandomIntegerVariables.LocProductSubmodules
+import P.GaussianGeometryMethod.RandomIntegerVariables.JointlySizedStability
 import P.GaussianGeometryMethod.RandomIntegerVariables.HELoc
 import P.GaussianGeometryMethod.RandomIntegerVariables.DerivationDetLaw
 import P.GaussianGeometryMethod.RandomIntegerVariables.BoxMeasureIdentity
@@ -17,7 +17,7 @@ theorem arithmeticElimInr : SubmoduleConditionZSubmodule :=
   arithmeticSubmoduleCondition Arithmetic.E.elimInr.unfoldMeasure
     Arithmetic.E.elimInr.unfoldMeasure_2
     Arithmetic.E.elimInr.locSubmodule
-    Arithmetic.E.elimInr.locProductSubmodules
+    Arithmetic.E.elimInr.sized_of_prob_ne_le
     Arithmetic.E.elimInr.unfoldLeTrans
     Arithmetic.E.elimInr.keyMeasure
     Arithmetic.E.elimInr.inlInrAbsNonneg

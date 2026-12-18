@@ -76,14 +76,14 @@ def NumberFieldBasisCondition_3 : Prop := ∀ (A : ArithmeticGaussianGeometry) (
   (B : NumberFieldPrimesPlaceDegData A F), ReprExpCondition e → BasisFinrankSubMixedEmbeddingData (ω := ω) B → ∃ dg : NumberFieldDegSubDegData d B, MatrixSubCondition_2 dg
 
 theorem frobBasis (finsuppEqAdd : NumberFieldBasisCondition_7) (power : ClosedCondition_3) (act : ClosedSubgroupEquivCondition) (intermediateFieldAlgebraicNumbers : BasisCondition)
-    (filterLocal : BasisConditionNumberFieldCondition) (char : NumberFieldNormFinrankCondition_2) (prime : NumberFieldPrimesCondition_2) (uniformMordellCountSharpEqRoot : SubConditionCondition) (equivPerm : ArithmeticAllDegreesFormCondition_48)
+    (filterLocal : BasisConditionNumberFieldCondition) (char : NumberFieldNormFinrankCondition_2) (prime : NumberFieldPrimesCondition_2) (argumentInProof_166 : SubConditionCondition) (equivPerm : ArithmeticAllDegreesFormCondition_48)
     (mulBoundInProof : ArithmeticAllDegreesFormCondition_43) (pderivGt : ArithmeticAllDegreesFormCondition_42) (rw : ArithmeticAllDegreesFormCondition_38) (submoduleInProof_2 : ArithmeticAllDegreesFormCondition_49) (powers : NumberFieldBasisCondition)
     (mixedEmbeddingInProof : NumberFieldBasisCondition_8) (degree : NumberFieldBasisCondition_3) : NumberFieldCondition_23 := by
   intro A d F _ _ frob
   let ω : Basis (Fin (finrank ℚ F)) ℤ (𝓞 F) := finBasisOfFinrankEq ℤ (𝓞 F) (RingOfIntegers.rank F)
   obtain ⟨E⟩ := filterLocal intermediateFieldAlgebraicNumbers A.toGaussianGeometry F ω
-  have index := mulBoundInProof uniformMordellCountSharpEqRoot (equivPerm char uniformMordellCountSharpEqRoot)
-  obtain ⟨B, ⟨parInProof_2⟩⟩ := powers power act A F ω E (uniformMordellCountSharpEqRoot A F ω E) (index A F ω E) (pderivGt prime index A F ω E frob)
+  have index := mulBoundInProof argumentInProof_166 (equivPerm char argumentInProof_166)
+  obtain ⟨B, ⟨parInProof_2⟩⟩ := powers power act A F ω E (argumentInProof_166 A F ω E) (index A F ω E) (pderivGt prime index A F ω E frob)
     (rw A F ω E) (submoduleInProof_2 prime A F ω E)
   obtain ⟨e, he⟩ := finsuppEqAdd F
   obtain ⟨dg, torsionPoints⟩ := degree A d F ω e B he parInProof_2

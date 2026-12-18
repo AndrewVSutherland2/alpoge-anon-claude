@@ -63,9 +63,9 @@ theorem unfoldNatAbs : FactorialConditionCondition_10 := by
     push_cast at hl
     linarith [logBound_687]
   have hpos : (0 : ℝ) < Nat.factorial n := by exact_mod_cast Nat.factorial_pos n
-  have differentiableOnEqExp := Real.log_le_log hpos hfactImpl
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow] at differentiableOnEqExp
-  push_cast at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log hpos hfactImpl
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow] at argumentInProof_397
+  push_cast at argumentInProof_397
   have canonicalHeights_8 := hLog n
   have hL : 0 < Real.log 4 := Real.log_pos (by norm_num)
   have ha : 0 ≤ Real.log A := Real.log_nonneg hA1

@@ -60,7 +60,7 @@ theorem lowIffSubmoduleSubmodule (h4 : DetMatrixCondition) (𝔮 𝔟 lieInProof
     · rintro _ ⟨A, b1Impl, A', b2Impl, -, b4Impl, rfl⟩
       obtain ⟨c1, c, c2⟩ := hP A b1Impl
       exact ⟨iffMatrixOneApply.2 ⟨c1, (hP A' (hq b2Impl)).1⟩, c, (lowIff_2 c).2 ⟨c2, fun j => (b4Impl j).trans (c2 j)⟩⟩
-    · have e : ∀ T ∈ detEqUniv g r, (grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT =>
+    · have e : ∀ T ∈ upperLeftSiegelDomain g r, (grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT =>
         (lowIffInl _ _ j).2 fun y => by
           rw [Matrix.map_apply, (lowIffInl _ _ j).1 ((((h4 g r T hT).2.1 _).2 rfl).2.2 j), apply_ite f, map_zero]
       rw [e T a1.1, e T' a2.1]
@@ -169,7 +169,7 @@ end OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3
 namespace MixedSiegelBounds.S
 open SiegelModularVarieties OptimalSubvarieties Matrix MvPolynomial
 open OptimalSubvarieties.C (invNeZeroSmulSmul)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 
 theorem renameIsWeightedHomogeneous_4 {σ τ : Type} {w : τ → ℕ} {f : σ → τ} {P : MvPolynomial σ ℤ} {k : ℕ} (h : P.IsWeightedHomogeneous (w ∘ f) k) :
@@ -180,7 +180,7 @@ theorem renameIsWeightedHomogeneous_4 {σ τ : Type} {w : τ → ℕ} {f : σ �
 
 theorem mulBoundInProof_53 (l : submoduleFrame) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) (idealIdentity : SubringSubCondition_2) (htsImpl : SubringLieCondition) : SubringLieCondition_5 := by
   intro g M lv r R finiteTypeEqSpec 𝔮 𝔟 lieInProof_139 subInProof_23 γ a sl ha hγ hs
-  have hR : ContainsSpecialLinearImpl R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
+  have hR : IsLarge R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
   have b := submoduleInProof_8 g r M _ _ (idealIdentity g M (lv.mono (by norm_num) le_rfl)).good
   have b₂ := submoduleInProof_8 (g + g) (r + r) M _ _ (idealIdentity (g + g) M (lv.adjoinIdentity_2.mono (by norm_num) le_rfl)).good
   obtain ⟨a', hw, ha', -⟩ := sl.ex a ha

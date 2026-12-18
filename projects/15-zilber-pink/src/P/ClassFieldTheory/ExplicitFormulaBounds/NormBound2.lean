@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivEqSub2
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TsumDivConstTsumSubTheory
 
@@ -88,4 +88,4 @@ theorem normBoundInProof_71 (y : ℝ) (hy : 2 ≤ y) (ρ : ℂ) (hρ : ρ.re = 1
 
 end TsumDivConstTsumSubTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

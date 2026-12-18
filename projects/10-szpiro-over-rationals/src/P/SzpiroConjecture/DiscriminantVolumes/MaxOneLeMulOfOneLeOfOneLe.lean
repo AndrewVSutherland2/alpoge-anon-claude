@@ -124,7 +124,7 @@ private theorem logLePow_122 {P X : ℝ} (hP : 1 ≤ P) (hX : 1 ≤ X) (n : ℕ)
     rcases Nat.eq_zero_or_pos ⌊P * X ^ 9⌋₊ with h | h
     · rw [h, Nat.cast_zero, Real.log_zero]; exact Real.log_nonneg hdimLe_2
     · exact Real.log_le_log (by exact_mod_cast h) (Nat.floor_le (by linarith))
-  have differentiableOnEqExp : Real.log (P * X ^ 9) = Real.log P + 9 * Real.log X := by
+  have argumentInProof_397 : Real.log (P * X ^ 9) = Real.log P + 9 * Real.log X := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]; norm_num
   have hLogEqLogLeLog : Real.log X ≤ 2 * ((n : ℝ) + 1) * X ^ ε := by
     have h := Real.log_le_rpow_div hClosedBallMembership.le hε

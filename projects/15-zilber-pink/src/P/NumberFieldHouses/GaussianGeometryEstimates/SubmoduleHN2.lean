@@ -28,7 +28,7 @@ theorem submoduleHN_2 (evalIdentityEvalDistinct : ConvIndexTheory.PrimesIntegral
   unfold NumberFieldPrimesPlaceDegData.matrixSupportMonomial
   rw [h3, L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, matrixIdentity_9]
   have hm : (0 : ℝ) ≤ m := m.2
-  have hb : (A.natDegreeNeEval_2 q).b Θ ((A.natDegreeNeEval_2 q).isUnitIffEval (m • w)) ≤ A.B.scalarColumnImage q ((N : ℝ≥0) • w) Θ
+  have hb : (A.natDegreeNeEval_2 q).b Θ ((A.natDegreeNeEval_2 q).isUnitIffEval (m • w)) ≤ A.B.localBoxSumDefect q ((N : ℝ≥0) • w) Θ
       + m * radius w.shiftByNegFirstMoment * radius ((N : ℝ≥0) • w ⊞₂ Θ).shiftByNegFirstMoment - N * m * radius w.shiftByNegFirstMoment ^ 2 := by
     nlinarith
   have hm2Impl := mul_le_mul_of_nonneg_left hMatrixIdentity_28 (mul_nonneg hm hm)

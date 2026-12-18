@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Rules
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.CastNeOneIsOpenSphereTheory
-open Matrix BinaryPolynomialImpl Topology
+open Matrix MatrixLieAlgebras Topology
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2)
 
 theorem mapDomainEqDegree {R : Type} [Monoid R] {φ ψ a b c : R} (h : φ * a = b * φ) (k : ψ * b = c * ψ) : ψ * φ * a = c * (ψ * φ) := by

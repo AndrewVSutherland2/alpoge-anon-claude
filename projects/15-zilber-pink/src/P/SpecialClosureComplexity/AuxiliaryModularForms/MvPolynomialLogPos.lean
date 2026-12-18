@@ -33,7 +33,7 @@ theorem logPos_44 (addBound_2 : MonodromyFramework.BasisDifferentiableCondition)
   obtain ⟨w₀, e0, z0, -⟩ := (h D₀ 1 _ s0 (by omega) b0Impl (by omega)).1
   obtain ⟨ρ, d₀, k, B₀, ackBound_4, d0, mvPolynomialInProof, t0, -⟩ := mvPolynomialInProof_7 D₀ _ _ _ _ _ al e0 z0
   obtain ⟨b, hb⟩ := exists_nat_ge B₀
-  generalize (isKillingDistinct D₀.L ℤ).det.natAbs = a at b0Impl e0
+  generalize (killingMatrix D₀.L ℤ).det.natAbs = a at b0Impl e0
   have finrankEqSubmodule : ∀ (X : ℕ) (L : ℝ), 0 ≤ L → ((k + w₀ + b : ℕ) + 1) * ((X + (a + 3) : ℕ) + L + 2) ^ c ≤
       (X + L + 2) ^ (k + w₀ + b + (a + 3 + 1) * c) := fun X L l =>
     le_of_eq_of_le (by push_cast; ring) (powBoundInProof_29 (le_add_of_nonneg_left (by positivity)) (a + 3) _ c)
@@ -93,7 +93,7 @@ theorem mvPolynomialLogPos (addBound_2 : MonodromyFramework.BasisDifferentiableC
   obtain ⟨r, w, z, e0, z0, -, w₁, w₂, -, h⟩ := h D 1 _ s0 le_rfl detNatAbs
   obtain ⟨ρ, d, k, B₀, ackBound_4, d0, mvPolynomialInProof, -, t0⟩ := mvPolynomialInProof_7 D _ _ _ _ _ al e0 z0
   obtain ⟨b, hb⟩ := exists_nat_ge B₀
-  refine ⟨b + k + k * w₂ + ((isKillingDistinct D.L ℤ).det.natAbs + 3 + 1) * (c + 1), fun y q η α N hValuePos_3 p hm totalDegreeIffEval => ?_⟩
+  refine ⟨b + k + k * w₂ + ((killingMatrix D.L ℤ).det.natAbs + 3 + 1) * (c + 1), fun y q η α N hValuePos_3 p hm totalDegreeIffEval => ?_⟩
   have dα := denDvdQ_2 totalDegreeIffEval.1 (detIff.1 totalDegreeIffEval).2.2.1
   have m := hm.2 y q
   obtain ⟨-, s, s0, hs⟩ := (pl _ _ _ _ _ _ _ _ _ _ (h N α (detNatAbs_2 (idealIsGeneral hm totalDegreeIffEval.2.1) totalDegreeIffEval.1 dα) dα totalDegreeIffEval.1)).1 y q η hValuePos_3 (supIdentityEqNone e0 m) p
@@ -104,7 +104,7 @@ theorem mvPolynomialLogPos (addBound_2 : MonodromyFramework.BasisDifferentiableC
   rw [mul_pow, e, mul_assoc]
   refine W.ConsInjectiveIffLinearIndependentTheory.mono (actSmulExpAdd (valueNonposIsIntegral (t0 i) m) fun i => by
     rw [Pi.smul_apply, smul_eq_mul, ← mul_assoc, div_mul_cancel₀ _ ackBound_4]; exact hs i) (le_trans ?_ (powBoundInProof_29 (by linarith) _ _ _))
-  generalize (isKillingDistinct D.L ℤ).det.natAbs + 3 = a
+  generalize (killingMatrix D.L ℤ).det.natAbs + 3 = a
   have a0 : (0 : ℝ) ≤ a := a.cast_nonneg
   have u1 : 1 ≤ η + Real.log N + 2 + a := by linarith
   have primrecGtUnpair := (pow_le_pow_left₀ (by positivity) (show a + Real.log N + 2 ≤ η + Real.log N + 2 + a by linarith) c).trans

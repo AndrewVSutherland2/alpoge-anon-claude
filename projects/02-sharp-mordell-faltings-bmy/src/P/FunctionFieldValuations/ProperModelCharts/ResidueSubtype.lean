@@ -70,7 +70,7 @@ theorem valuationIff_15 {F : Type} [Field F] (U : ValuationSubring F) {x : F} (h
 theorem uMembership_15 {F : Type} [Field F] (U : ValuationSubring F) {x : F} (h : U.valuation x = 1) : x⁻¹ ∈ U :=
   (U.valuation_le_one_iff _).1 (by simp [h])
 
-theorem subEqSubmoduleSystem (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L} (hV : V ∈ isReducedCompleteOrthogonal W φ)
+theorem exists_integralClosure_lift (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L} (hV : V ∈ isReducedCompleteOrthogonal W φ)
     (cs : Finset (EtaleCoordinates K L m)) (hc : ∀ c ∈ cs, c.φ = φ ∧ c.ValuationCondition W.toSubring Q ∧ c.z ∈ subringInProof_23 W.toSubring φ ∧
       subringInProof_23 W.toSubring φ ≤ c.ring W.toSubring ∧ c.IsSmoothInProof W.toSubring) (β : EtaleCoordinates K L m → L)
     (hβ : ∀ c, β c ∈ subringInProof_23 W.toSubring φ) (sum : ∑ c ∈ cs, β c * c.val c.h = 1) {y : V.AlgebraicClosureMvPolynomialCarrier}

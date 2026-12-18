@@ -77,9 +77,9 @@ private lemma logMax_9 (hA : WeierstrassCurveMaxCondition_2) (hG : WeierstrassCu
   have hN := valuePos_68 W
   have hlowImpl : 0 < ((max (|W.c₄| ^ 3) (W.c₆ ^ 2) : ℤ) : ℝ) ^ (-(1 / 6 : ℝ)) :=
     Real.rpow_pos_of_pos hSPos _
-  have differentiableOnEqExp : log (((max (|W.c₄| ^ 3) (W.c₆ ^ 2) : ℤ) : ℝ) ^ (-(1 / 6 : ℝ))) ≤
+  have argumentInProof_397 : log (((max (|W.c₄| ^ 3) (W.c₆ ^ 2) : ℤ) : ℝ) ^ (-(1 / 6 : ℝ))) ≤
       log (curveArea (W.map (Int.castRingHom ℂ))) := Real.log_le_log hlowImpl hUopenInProof
-  rw [Real.log_rpow hSPos] at differentiableOnEqExp
+  rw [Real.log_rpow hSPos] at argumentInProof_397
   have hLogBound_40 := Real.log_le_log hSPos (hS W hΔ hW).1
   rw [Real.log_mul hC.ne' (Real.rpow_pos_of_pos hN _).ne', Real.log_rpow hN] at hLogBound_40
   unfold faltingsHeightInt
@@ -101,8 +101,8 @@ private lemma maxCastPos (hR : WeierstrassCurveMaxCondition) (hP : WeierstrassCu
     have h := hR _ hAevalEqInr
     rw [maxIdentity_24] at h
     nlinarith
-  · intro L hL ω hω hValueNeZero_18
-    have h := hP _ L hL ω hω hValueNeZero_18
+  · intro L hL ω hω argumentInProof_431
+    have h := hP _ L hL ω hω argumentInProof_431
     rw [maxIdentity_12] at h
     nlinarith
 

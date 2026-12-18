@@ -61,7 +61,7 @@ theorem matrixEqMul_16 (ζ : E) (β β' : ℝ) :
   · funext o
     cases o <;> rfl
   · funext _
-    simp [Tag.existsCharZeroIsAlgClosed]
+    simp [Tag.neg]
 
 end TagMatrixIccData
 end ArithmeticProofFramework.FlatRealization

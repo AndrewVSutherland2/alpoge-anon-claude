@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.MvPolynomialPrimeCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial ConstantTuple
 
 theorem leTransConstantSizeC (h1 : MvPolynomialAlgebraicNumbers) (lamInProof_79 : PrimeDepCondition_11) (h1f : PrimeDepCondition_5) (h2 : C2Impl) (mulNegOfNegOfPos_8 : CardSubgroupElimCondition) (cardCondition_65 : CardCondition_14) (mulNegOfNegOfPos : MvPolynomialCardCondition_23) (h9Impl : CardMvPolynomialCondition)
@@ -37,4 +37,4 @@ theorem leTransConstantSizeC (h1 : MvPolynomialAlgebraicNumbers) (lamInProof_79 
     (fun c => ⟨(hρ c).1.1, hdivImpl c⟩) (fun j _ f => by rw [totalDegree_X]; exact hk1Impl) hkp hkN hPowBound_4
     (fun _ _ => Int.ModEq.refl _) (fun _ _ => rfl) hG (hThree _ hrep) hA
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

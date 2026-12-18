@@ -85,7 +85,7 @@ theorem modOf [NumberField k] {K D A : V.Divisor} {g : ℕ} {Δ : _root_.VojtaCo
   ⟨fun F _ _ _ P w i => h.1 F (pt P) w i, fun F _ _ _ P w i => h.2.1 F (pt P) w i,
     fun F _ _ _ P w i => h.2.2.1 F (pt P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (pt P) hP⟩
 
-theorem rootIff_3 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.Arithmetic.TowerBounds.VojtaExplicitWith G T) :
+theorem explicitWith {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.Arithmetic.TowerBounds.VojtaExplicitWith G T) :
     _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaExplicitWith G T := by
   intro k _ _ V K D A hK hD hA
   obtain ⟨⟨g₀, ⟨wittVectorSubfield_16⟩⟩, h⟩ := H k (var V) (natDegreeBound K) (natDegreeBound D) (natDegreeBound A) hK hD hA
@@ -158,7 +158,7 @@ theorem modOf [NumberField k] {K D A : V.Divisor} {g : ℕ} {Δ : _root_.Arithme
   ⟨fun F _ _ _ P w i => h.1 F (pt P) w i, fun F _ _ _ P w i => h.2.1 F (pt P) w i,
     fun F _ _ _ P w i => h.2.2.1 F (pt P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (pt P) hP⟩
 
-theorem rootIff_3 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaExplicitWith G T) :
+theorem explicitWith {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaExplicitWith G T) :
     _root_.Arithmetic.TowerBounds.VojtaExplicitWith G T := by
   intro k _ _ V K D A hK hD hA
   obtain ⟨⟨g₀, ⟨wittVectorSubfield_16⟩⟩, h⟩ := H k (var V) (natDegreeBound K) (natDegreeBound D) (natDegreeBound A) hK hD hA
@@ -190,7 +190,7 @@ theorem LtaModOfTheory.iff : VojtaConjecture.Statement ↔
     (type_of% @Arithmetic.TowerBounds.vojtaExplicit) ∧ (type_of% @Arithmetic.TowerBounds.vojtaBothDegrees) := by
   unfold VojtaConjecture.Statement VojtaConjecture.Arithmetic.TowerBounds.vojtaExplicit VojtaConjecture.Arithmetic.TowerBounds.vojtaBothDegrees
   rw [LtaModOfTheory.vojtaConjectureEqArithmetic_2, LtaModOfTheory.vojtaConjectureEqArithmetic]
-  exact ⟨fun h => ⟨LtaModOfTheory.LtaModOfTheory_2.rootIff_3 h.1, LtaModOfTheory.LtaModOfTheory_2.both h.2⟩,
-    fun h => ⟨LtaModOfTheory.LtaModOfTheory_3.rootIff_3 h.1, LtaModOfTheory.LtaModOfTheory_3.both h.2⟩⟩
+  exact ⟨fun h => ⟨LtaModOfTheory.LtaModOfTheory_2.explicitWith h.1, LtaModOfTheory.LtaModOfTheory_2.both h.2⟩,
+    fun h => ⟨LtaModOfTheory.LtaModOfTheory_3.explicitWith h.1, LtaModOfTheory.LtaModOfTheory_3.both h.2⟩⟩
 
 end

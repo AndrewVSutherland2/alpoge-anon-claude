@@ -33,23 +33,23 @@ private theorem subfieldMemSubmodule_5 {p : ℕ} [Fact p.Prime] {ι κ : Type} [
   · rw [AlgHom.toLinearMap_apply, map_pow, map_pow]
 
 private theorem subfieldEqGrpOver_3 {p : ℕ} [Fact p.Prime] {n R : ℕ} (hn : 1 ≤ n) (F : MvPolynomial (Fin 2) ℤ) :
-    ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticRothCarrier_2 R => n) (subfieldInProof_19 p n R F)
-        (grpOver p (fun _ : ArithmeticRothCarrier_2 R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1))) =
-      grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1)) -
-        grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 3)) *
-          grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 4)) := by
+    ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : RadicalSystemRel R => n) (subfieldInProof_19 p n R F)
+        (grpOver p (fun _ : RadicalSystemRel R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1))) =
+      grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1)) -
+        grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 3)) *
+          grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 4)) := by
   have h0 : 0 < n := hn
   have hrel : subfieldInProof_19 p n R F (Sum.inl 1) =
-      aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 1) -
-        aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 3) *
-          aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 4) := by
+      aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 1) -
+        aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 3) *
+          aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 4) := by
     simp [subfieldInProof_19, mvPolynomialInProof_121]
-  have hX : (aevalIdentity p (fun _ : ArithmeticRothCarrier_2 R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 1)).coeff 0 =
-      X (⟨(Sum.inl 1, 0), h0⟩ : elimInr fun _ : ArithmeticRothCarrier_2 R => n) := by
+  have hX : (aevalIdentity p (fun _ : RadicalSystemRel R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 1)).coeff 0 =
+      X (⟨(Sum.inl 1, 0), h0⟩ : elimInr fun _ : RadicalSystemRel R => n) := by
     simp only [aevalIdentity, WittVector.coeff_mk, h0, dite_true]
     rfl
-  have logHeightLeFinrank : ∀ q : ℕ, ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticRothCarrier_2 R => n) (subfieldInProof_19 p n R F)
-      (X (⟨(Sum.inl 1, 0), h0⟩ : elimInr fun _ : ArithmeticRothCarrier_2 R => n) ^ q) =
+  have logHeightLeFinrank : ∀ q : ℕ, ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : RadicalSystemRel R => n) (subfieldInProof_19 p n R F)
+      (X (⟨(Sum.inl 1, 0), h0⟩ : elimInr fun _ : RadicalSystemRel R => n) ^ q) =
         WittVector.constantCoeff (subfieldInProof_19 p n R F (Sum.inl 1)) ^ q := fun q =>
     (map_pow _ _ q).trans (congrArg (· ^ q) (depEqCoeff _ _))
   simp only [grpOver, aeval_X]
@@ -59,16 +59,16 @@ private theorem subfieldEqGrpOver_3 {p : ℕ} [Fact p.Prime] {n R : ℕ} (hn : 1
   rfl
 
 private theorem grpOverMemSubmodule_15 {p : ℕ} [Fact p.Prime] {n k R K : ℕ} (F : MvPolynomial (Fin 2) ℤ)
-    {B : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n} (hn : 1 ≤ n) (hKBound_3 : K ≤ k)
-    (hB : B ∈ submoduleDep p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) 1 ((k - K : ℕ) : ℝ)) :
-    grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1)) ^ K * B ∈
-      (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 3)) ^ K} ⊔
-        submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_19 p n R F)) * submoduleDep p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
-  set y := grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1)) with hy
-  set a := grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 3)) with ha
-  set b := grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 4)) with hb
-  set ρ := ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticRothCarrier_2 R => n) (subfieldInProof_19 p n R F)
-    (grpOver p (fun _ : ArithmeticRothCarrier_2 R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1))) with hρ
+    {B : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n} (hn : 1 ≤ n) (hKBound_3 : K ≤ k)
+    (hB : B ∈ submoduleDep p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) 1 ((k - K : ℕ) : ℝ)) :
+    grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1)) ^ K * B ∈
+      (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 3)) ^ K} ⊔
+        submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_19 p n R F)) * submoduleDep p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
+  set y := grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1)) with hy
+  set a := grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 3)) with ha
+  set b := grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 4)) with hb
+  set ρ := ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : RadicalSystemRel R => n) (subfieldInProof_19 p n R F)
+    (grpOver p (fun _ : RadicalSystemRel R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 1))) with hρ
   have hLamBound_4 : ρ = y - a * b := subfieldEqGrpOver_3 hn F
   have hab : a * b = -ρ + y := by
     rw [hLamBound_4]
@@ -76,7 +76,7 @@ private theorem grpOverMemSubmodule_15 {p : ℕ} [Fact p.Prime] {n k R K : ℕ} 
   have hidImpl : y ^ K * B = a ^ K * (b ^ K * B) - ∑ m ∈ Finset.range K,
       ((-1) ^ (m + 1) * (K.choose (m + 1) : ℤ)) • (ρ ^ (m + 1) * (y ^ (K - (m + 1)) * B)) := by
     have h1 : a ^ K * (b ^ K * B) = (-ρ + y) ^ K * B := by rw [← hab, mul_pow, mul_assoc]
-    have h2 : ∀ m ∈ Finset.range K, (-ρ) ^ (m + 1) * y ^ (K - (m + 1)) * (K.choose (m + 1) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n) * B =
+    have h2 : ∀ m ∈ Finset.range K, (-ρ) ^ (m + 1) * y ^ (K - (m + 1)) * (K.choose (m + 1) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n) * B =
         ((-1) ^ (m + 1) * (K.choose (m + 1) : ℤ)) • (ρ ^ (m + 1) * (y ^ (K - (m + 1)) * B)) := by
       intro m _
       rw [zsmul_eq_mul]

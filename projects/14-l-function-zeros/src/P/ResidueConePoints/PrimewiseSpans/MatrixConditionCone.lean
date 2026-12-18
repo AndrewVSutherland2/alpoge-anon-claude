@@ -7,12 +7,12 @@ public import P.ResidueConePoints.TransvectionCones.AppIncGt
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.CoeUnionPrimesTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CoeUnionPrimesTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem matrixConditionCone (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
-    {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) : IsPolarToInvariants (w.coneImpl P n a E) := by
-  unfold PairMemDomUpperData.coneImpl
+    {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) : IsPolarToInvariants (w.localDigitFiltration P n a E) := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h
   · have hN : IsPolarToInvariants (spanRange (w.sys P h) n a E) := (ZeroFreeHalfPlane.Cone.spanRange_4 (w.sys P h) ha).isCentered E hE
     rw [matrixConditionIffPolynomialIff] at hN ⊢
@@ -20,4 +20,4 @@ theorem matrixConditionCone (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat
   · intro q _
     simp
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.CoeUnionPrimesTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CoeUnionPrimesTheory

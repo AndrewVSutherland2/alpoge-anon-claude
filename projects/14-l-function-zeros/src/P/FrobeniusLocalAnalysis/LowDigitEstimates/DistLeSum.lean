@@ -3,9 +3,9 @@ module
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IndicatorOfNotMemIfNeg
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.IndicatorBelow
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLePow
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSubring
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.TopSubmoduleConditionMono
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataIdealInclusion2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSubring2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LogPowPowPos
@@ -33,7 +33,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem localResolutionDataSubring (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataSubring (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r₀ : ℕ) (v : PrimesResLargeErrData L) (f : MvPolynomialSubringCondition L), 1 ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n → (r₀ : ℝ) ≤ E.Z ^ 3 →
       (∀ τ j, f τ j ≤ m) → MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe v) → (∀ τ j μ, E.coneAckMembershipNe v τ j μ ≤ E.idealInclusion f τ j μ) →
       (∀ V, E.univRange f V ≤ r₀) → E.NeZeroSubmoduleCondition m r₀ (E.Z ^ k)⁻¹ (E.coneAckMembershipNe v) := by
@@ -107,7 +107,7 @@ theorem localResolutionDataSubring (hH : QuantitativeImpl.NeZeroMeasurableCondit
     _ = (2 + (E.kernelInProof.card : ℝ)) * (E.Z ^ (k₁ + 3))⁻¹ := by ring
     _ ≤ (E.Z ^ k₁)⁻¹ := hsum
 
-theorem matrixGtIdealInclusion (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem matrixGtIdealInclusion (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₀ : ℕ) (f f' : MvPolynomialSubringCondition L) (q : ι → ℕ) [∀ i, NeZero (q i)]
       (X : ∀ i, MixedSampleSpace → expIdentity E.w.D (q i)), (Fintype.card ι : ℝ) ≤ E.Z ^ κ → 1 ≤ m → (m : ℝ) ≤ E.Z →
       m ≤ E.sc.n → (∀ τ j, f τ j ≤ m) → (∀ τ j, f' τ j ≤ m) → E.LogCondition_4 f f' →
@@ -136,7 +136,7 @@ theorem matrixGtIdealInclusion (hH : QuantitativeImpl.NeZeroMeasurableConditionC
   have flagInProof : ∀ g : MvPolynomialSubringCondition L, (∀ τ j, g τ j ≤ m) → (∀ V, E.univRange g V ≤ r₁) →
       E.NeZeroSubmoduleCondition m r₁ (E.Z ^ k₂)⁻¹ (E.idealInclusion g) := by
     intro g hg hgs
-    have h := hR E (hE.mono (by omega)) m r₁ (artinLSeriesLocalResolutionData_8 g) g hm1 realInProof_34 hmn hr₁ hg
+    have h := hR E (hE.mono (by omega)) m r₁ (indicatorBelow g) g hm1 realInProof_34 hmn hr₁ hg
       (by rw [idealInclusionIdentity_21]; exact IsGaloisNeZeroTheory_2.subringIdealInclusion E hg) (by rw [idealInclusionIdentity_21]; exact fun _ _ _ => le_rfl) hgs
     rwa [idealInclusionIdentity_21] at h
   obtain ⟨elimInProof_4, hXs, hagImpl⟩ := liftInProof_39 E (hE.mono (by omega)) m r₁ q X hr₁ hMinLeLeftIdentity_16 hX
@@ -167,7 +167,7 @@ theorem matrixGtIdealInclusion (hH : QuantitativeImpl.NeZeroMeasurableConditionC
     (fun i => ⟨hm1, hmn, realInProof_34, IsGaloisNeZeroTheory_2.subringIdealInclusion E hf', hAtop i⟩) hElimIdentity_24
   exact matrixLePow_29 E hι _ _ _ _ hd1Impl hd2Impl hn1 hn2 ho
 
-theorem localResolutionDataMatrix_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataMatrix_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {μ : Type} [Fintype μ] [DecidableEq μ] (m r₀ : ℕ) (f f' : MvPolynomialSubringCondition L) (a c : Option μ → MeasurableBddAboveCarrier L)
       (G : Matrix (Option μ) (Option μ) ℤ) (q q' : Option μ → ℕ) [∀ i, NeZero (q i)] [∀ i, NeZero (q' i)]
       (X : ∀ i, MixedSampleSpace → expIdentity E.w.D (q i)) (W : ∀ i, MixedSampleSpace → expIdentity E.w.D (q' i)), G = 1 ∨ G = matrixInProof_183 μ →
@@ -202,7 +202,7 @@ theorem localResolutionDataMatrix_3 (hH : QuantitativeImpl.NeZeroMeasurableCondi
   have flagInProof : ∀ g : MvPolynomialSubringCondition L, (∀ τ j, g τ j ≤ m) → (∀ V, E.univRange g V ≤ r₁) →
       ∀ b : MeasurableBddAboveCarrier L, MeasurableBddAboveCarrier.subringInProof_3 E.g m b → (∀ τ j μ', b τ j μ' ≤ E.idealInclusion g τ j μ') → E.NeZeroSubmoduleCondition m r₁ (E.Z ^ k₂)⁻¹ b := by
     intro g hg hgs b hb hbg
-    have h := hR E (hE.mono (by omega)) m r₁ (artinLSeriesLocalResolutionData_8 g) g hm1 realInProof_34 hmn hr₁ hg
+    have h := hR E (hE.mono (by omega)) m r₁ (indicatorBelow g) g hm1 realInProof_34 hmn hr₁ hg
       (by rw [idealInclusionIdentity_21]; exact IsGaloisNeZeroTheory_2.subringIdealInclusion E hg) (by rw [idealInclusionIdentity_21]; exact fun _ _ _ => le_rfl) hgs
     rw [idealInclusionIdentity_21] at h
     exact hLe E (hE.mono (by omega)) m r₁ b (E.idealInclusion g) hm1 realInProof_34 hmn hb (IsGaloisNeZeroTheory_2.subringIdealInclusion E hg) hr₁ hbg h
@@ -255,7 +255,7 @@ theorem localResolutionDataMatrix_3 (hH : QuantitativeImpl.NeZeroMeasurableCondi
   have hn2 := hN E (hE.mono (by omega)) m c (fun _ => E.top) submoduleInProof_90 hTopEqLeRfl hSubmoduleIdentity_138
   exact matrixLePow_29 E hι _ _ _ _ hd1Impl hd2Impl hn1 hn2 ho
 
-theorem distLeSum_6 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem distLeSum_6 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r₀ q : ℕ) [NeZero q] (v : PrimesResLargeErrData L) (f : MvPolynomialSubringCondition L) (X : MixedSampleSpace → expIdentity E.w.D q) (n : E.S.X), 1 ≤ m →
       (m : ℝ) ≤ E.Z → m ≤ E.sc.n → (r₀ : ℝ) ≤ E.Z ^ 3 → (∀ τ j, f τ j ≤ m) → MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe v) →
       (∀ τ j μ, E.coneAckMembershipNe v τ j μ ≤ E.idealInclusion f τ j μ) → (∀ V, E.univRange f V ≤ r₀) → IntegralIdentityLogCondition E.w E.sc m q →

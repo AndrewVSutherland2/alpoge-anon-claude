@@ -9,13 +9,13 @@ variable {n : ℕ} {X : Type} [TopologicalSpace X]
 
 private lemma existsHcontContinuousOnIff (hs : FderivMvPolynomialCondition) {U : SpaceMvPolynomialIsCoveringMapOnData X n} (hU : U.MvPolynomialEvalCondition)
     (hc : IsPreconnected U.Ω) {f g : X → ℂ} (hf : U.OpensDifferentiableAtToMulData f) (hg : U.OpensDifferentiableAtToMulData g)
-    (rEqZero : ∃ x ∈ U.Ω, f x ≠ 0) (hg0 : ∃ x ∈ U.Ω, g x ≠ 0) :
+    (argumentInProof_438 : ∃ x ∈ U.Ω, f x ≠ 0) (hg0 : ∃ x ∈ U.Ω, g x ≠ 0) :
     ∃ x ∈ U.Ω, f x ≠ 0 ∧ g x ≠ 0 := by
   obtain ⟨-, -, -, -, -, hcont, hidImpl, -⟩ := hs n X U hU
   obtain ⟨x, hx, hgx⟩ := hg0
   obtain ⟨V, hV, hVeqImpl⟩ := continuousOn_iff'.1 (hcont g hg) {0}ᶜ isOpen_compl_singleton
   have hxV : x ∈ V := ((hVeqImpl ▸ (⟨hgx, hx⟩ : x ∈ g ⁻¹' {0}ᶜ ∩ U.Ω)) : x ∈ V ∩ U.Ω).1
-  obtain ⟨y, hyV, hy⟩ := mem_closure_iff.1 ((hidImpl hc f hf rEqZero).1 hx) V hV hxV
+  obtain ⟨y, hyV, hy⟩ := mem_closure_iff.1 ((hidImpl hc f hf argumentInProof_438).1 hx) V hV hxV
   have hyg : y ∈ g ⁻¹' {0}ᶜ ∩ U.Ω := hVeqImpl ▸ ⟨hyV, hy.1⟩
   exact ⟨y, hy.1, hy.2, hyg.1⟩
 

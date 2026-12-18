@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.GaussianModels.UnivInductionOnGt
+public import P.Framework.GaussianModelRealization.GaussianModels.ColumnImageBound4
 public import P.Framework.SubmoduleSystems.L2Filtrations.MemLpGtMeasure
 
 @[expose] public section

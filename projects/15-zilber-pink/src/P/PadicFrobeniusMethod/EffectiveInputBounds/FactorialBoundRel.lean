@@ -1,7 +1,7 @@
 import P.PadicFrobeniusMethod.TorusFrobeniusComparison.Subgroup
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.EffectiveInputBounds.NatAbsLeMul
-import P.PadicFrobeniusMethod.EffectiveInputBounds.RelativeInequalityAtSubring
+import P.PadicFrobeniusMethod.EffectiveInputBounds.SizeBoundAtSubring
 import P.PureShimuraBounds.ZariskiClosureBounds.EvalMapAlgebraMap
 import P.PadicFrobeniusMethod.FrobeniusProofAssembly.MvPolynomialTopCondition2
 set_option synthInstance.maxSize 9999
@@ -36,9 +36,9 @@ theorem factorialBoundRel_2 (rel : ChevalleyGroups.MvPolynomialTopCondition_23) 
     rw [← e, isUnit_iff_isUnit_det, ← RingHom.map_det, isUnit_map_iff] at u₀
     exact ⟨(algebraMap _ ℂ).mapMatrix P⁻¹, by rw [← e, ← map_mul, mul_nonsing_inv _ u₀, map_one],
       fun i j => mem_algebraicClosure_iff.1 (P⁻¹ i j).2⟩
-  have bQ := PureShimuraBounds.EffectiveWitnesses.relativeInequalityAtSubring i₀
-  choose c hRelativeInequalityAtIdentity hc using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (al x.1 x.2)).ex
-  choose c' hRelativeInequalityAtIdentity hc' using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (hIsAlgebraicIdentity x.1 x.2)).ex
+  have bQ := PureShimuraBounds.EffectiveWitnesses.sizeBoundAtSubring i₀
+  choose c argumentInProof_314 hc using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (al x.1 x.2)).ex
+  choose c' argumentInProof_314 hc' using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (hIsAlgebraicIdentity x.1 x.2)).ex
   refine ⟨c₁ + c₂ + c₃ + Finset.univ.sup c + Finset.univ.sup c' + 3, by positivity, fun p _ e eg l d α h => ?_⟩
   subst eg
   have h3 : 3 < p := by omega
@@ -46,11 +46,11 @@ theorem factorialBoundRel_2 (rel : ChevalleyGroups.MvPolynomialTopCondition_23) 
   have algebraMapIdentity_5 : e.v.σ.mapMatrix Q₀ = Q₀ := right_inv_eq_right_inv (by
     rw [← show e.v.σ.mapMatrix _ = e.tosubgroupInProof_12.P₀ from Matrix.ext e.fix.2.2, ← map_mul]
     exact (congrArg _ i₀).trans (map_one _)) i₀
-  choose P colIdentityMemValuationSubring BinaryPolynomialImpl using fun i j => hc (i, j) p e.toLoc ι ((Finset.le_sup (Finset.mem_univ _)).trans_lt (by omega)) hι (e.fix.2.2 i j)
+  choose P colIdentityMemValuationSubring argumentInProof_136 using fun i j => hc (i, j) p e.toLoc ι ((Finset.le_sup (Finset.mem_univ _)).trans_lt (by omega)) hι (e.fix.2.2 i j)
   choose Q IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4 using fun i j => hc' (i, j) p e.toLoc ι ((Finset.le_sup (Finset.mem_univ _)).trans_lt (by omega)) hι (congrFun₂ algebraMapIdentity_5 i j)
   obtain ⟨P, colIdentityMemValuationSubring⟩ : ∃ P, ι.mapMatrix P = e.tosubgroupInProof_12.P₀ := ⟨P, Matrix.ext colIdentityMemValuationSubring⟩
   obtain ⟨Q, rfl⟩ : ∃ Q, ι.mapMatrix Q = Q₀ := ⟨Q, Matrix.ext IsNoetherianRingIsAlgebraicCondition⟩
-  rw [← colIdentityMemValuationSubring] at e₀ caImpl i₀ BinaryPolynomialImpl
+  rw [← colIdentityMemValuationSubring] at e₀ caImpl i₀ argumentInProof_136
   have ijImpl : Function.Injective (ι.mapMatrix (m := Fin D.n)) := Matrix.map_injective ι.injective
   have i₁ : P * Q = 1 := ijImpl (by rw [map_mul, i₀, map_one])
   have e₁ : ∀ x, P * ad e.tosubgroupInProof_12.H₀.L _ x = ad D.L _ (P *ᵥ x) * P := fun x => ijImpl (by
@@ -85,7 +85,7 @@ theorem factorialBoundRel_2 (rel : ChevalleyGroups.MvPolynomialTopCondition_23) 
     refine mul_mem (hCardEqPolynomialIdentity i) ((e.valuationLePow_2 _).2 ?_)
     rw [map_div₀, map_zpow₀, hι, t2, e.v.hp.2]
     exact div_self_le_one _
-  have subIff : ι.mapMatrix P ∈ e.w.V.toSubring.matrix := BinaryPolynomialImpl
+  have subIff : ι.mapMatrix P ∈ e.w.V.toSubring.matrix := argumentInProof_136
   have MatrixIntermediateFieldCondition_4 : ι.mapMatrix Q ∈ e.w.V.toSubring.matrix := valuationSubringInProof_4
   have m₃ := mul_mem (mul_mem (mul_mem subIff m₁) m₂) MatrixIntermediateFieldCondition_4
   rw [map_mul, map_mul, map_mul, map_mul, vanishingIdealIff (V := ι.mapMatrix v) (B := ι.mapMatrix (φ β)) i₀ (by rw [← map_mul, v2, map_mul]) (by

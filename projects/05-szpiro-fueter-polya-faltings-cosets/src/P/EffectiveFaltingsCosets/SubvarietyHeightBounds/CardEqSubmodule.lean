@@ -221,10 +221,10 @@ theorem cardEqSubmodule {F L α β : Type} [Field F] [NumberField F] [Field L] [
     have hsum : ∑ i, logHeight (r i) ≤ s * h := by
       calc ∑ i, logHeight (r i) ≤ ∑ _i : Fin s, h := Finset.sum_le_sum fun i _ => hh _
         _ = s * h := by simp
-    have differentiableOnEqExp := logLePow_74 hs
+    have argumentInProof_397 := logLePow_74 hs
     rw [totalWeight_eq_finrank]
     have : (finrank ℚ L : ℝ) * Real.log (s.factorial * 2) ≤ finrank ℚ L * s ^ 2 :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     linarith
 
 end Corollaries.LogCotangent.CorollariesLogCotangentCondition_7

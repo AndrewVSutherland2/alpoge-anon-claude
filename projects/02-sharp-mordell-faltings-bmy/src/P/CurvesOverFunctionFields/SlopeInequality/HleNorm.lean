@@ -34,7 +34,7 @@ theorem coeffNeZero_7 {b : Valuation k ℝ≥0} {ν : V → ℝ≥0} {r : ℕ} {
 theorem sumIdentity_820 {b : Valuation k ℝ≥0} {ν : V → ℝ≥0} {ν' : V' → ℝ≥0} {W : Submodule k V}
     {W' : Submodule k V'} {r r' : ℕ} {g : Fin r → V} {g' : Fin r' → V'} (hg : UnivSupCondition b ν g) (hg' : UnivSupCondition b ν' g')
     (hW : W ≤ Submodule.span k (Set.range g)) (hW' : W' ≤ Submodule.span k (Set.range g'))
-    {s : V ⊗[k] V'} (hs : s ∈ sumsImpl k (tailGt ν W) (tailGt ν' W')) :
+    {s : V ⊗[k] V'} (hs : s ∈ tmulClosure k (tailGt ν W) (tailGt ν' W')) :
     ∃ β : Fin r → Fin r' → k, (∀ l l', b (β l l') ≤ 1) ∧ s = ∑ l, ∑ l', β l l' • (g l ⊗ₜ[k] g' l') := by
   refine addSubgroupClosureInduction (p := fun s => ∃ β : Fin r → Fin r' → k, (∀ l l', b (β l l') ≤ 1) ∧
     s = ∑ l, ∑ l', β l l' • (g l ⊗ₜ[k] g' l')) ?_ ?_ ?_ ?_ hs

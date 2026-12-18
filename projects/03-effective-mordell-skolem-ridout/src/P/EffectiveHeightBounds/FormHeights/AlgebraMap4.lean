@@ -1,4 +1,4 @@
-import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth4
+import P.EffectiveHeightBounds.FormHeights.ExplicitCorollaryConstants
 import P.EffectiveHeightBounds.FormHeights.AlgebraMap
 import P.EffectiveHeightBounds.FormHeights.HaveIInfiniteNorm
 import P.EffectiveHeightBounds.FormHeights.HaveIFiniteNorm
@@ -9,7 +9,7 @@ import P.EffectiveHeightBounds.FormHeights.HAEqZeroOrPos
 namespace Arithmetic.Roth.Subspace
 
 noncomputable abbrev algebraMapInProof_61 :=
-  rangeSupAlgebraMap arithmeticRoth_72 (algebraMapInProof_16 (kappa40 arithmeticRoth_72) arithmeticRoth_27) arithmeticRoth_27
+  rangeSupAlgebraMap explicitKappa39 (algebraMapInProof_16 (kappa40 explicitKappa39) nonTorsionHeightConst) nonTorsionHeightConst
 
 theorem computableConditionAlgebraMap_3 : ComputableCondition_9 algebraMapInProof_61 :=
   algebraMapInProof_33 computableCondition_16 computableConditionAlgebraMap_2 finrankCastPos_3

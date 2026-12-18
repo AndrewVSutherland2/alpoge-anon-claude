@@ -18,9 +18,9 @@ variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFi
 
 theorem powBoundEqOne (D : ℕ) (s : (PrimeFieldClosure p)ˣ) : (X.powBoundInProof_16 0).tor p D s = 1 := by
   apply Units.ext
-  rw [MatrixZModCondition.torEqPow, Units.val_one]
+  rw [OppositeFiltrationPair.torEqPow, Units.val_one]
   unfold SubfieldActSubgroupZModModulesData.powBoundInProof_16
-  rw [comapSubmoduleCellEq (X.measurableSumMeasurablePiApply 0) ((GenerateFromOneDivMulCancelTheory.coeffFinsuppMeasurable p D).map fun i => (s : PrimeFieldClosure p) ^ i)]
+  rw [mapCellEq (X.measurableSumMeasurablePiApply 0) ((GenerateFromOneDivMulCancelTheory.coeffFinsuppMeasurable p D).map fun i => (s : PrimeFieldClosure p) ^ i)]
   have hf : ((fun a => (s : PrimeFieldClosure p) ^ coeffFinsuppMeasurableId p D a) ∘ natDegreeNeEval 0) = 1 := by
     funext x
     have hl : ArithmeticProofFramework.PrimePowerModules.natDegreeNeEval 0 x = 0 := by
@@ -37,7 +37,7 @@ theorem subgroupSubGt {k : ℕ →₀ ℤ} {ι : Type} {y : ℕ → ι → Ω.F}
       fun D i => subgroupSub ((X.powBoundInProof_16 k).tor p D (t i)) • y D i := by
   have hcomImpl : ∀ k' : ℕ →₀ ℤ, ∀ D i, (X.powBoundInProof_16 k').CommuteIsHomogeneousCondition (((X.powBoundInProof_16 (-k)).tor p D (t i))⁻¹).1 := fun k' D i => by
     have hc : (X.powBoundInProof_16 k').CommuteIsHomogeneousCondition ((X.powBoundInProof_16 (-k)).tor p D (t i)).1 := by
-      rw [MatrixZModCondition.torEqPow]
+      rw [OppositeFiltrationPair.torEqPow]
       exact X.powBoundInProof_116 k' (-k) _
     exact hc.fderivIdentity
   have hzkImpl := h.mvPolynomialIdentity (u := fun D i => ((X.powBoundInProof_16 (-k)).tor p D (t i))⁻¹) (hcomImpl k)

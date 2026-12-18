@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.HasSumGtLogDeriv
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -22,15 +22,15 @@ private theorem digammaLeLog (y : ℝ) (hy : 0 < y) :
     have h1 := hdc.real_of_complex
     simpa [Complex.Gamma_ofReal] using h1
   have hG : 0 < Real.Gamma y := Real.Gamma_pos_of_pos hy
-  have differentiableOnEqExp : HasDerivAt (Real.log ∘ Real.Gamma)
+  have argumentInProof_397 : HasDerivAt (Real.log ∘ Real.Gamma)
       ((deriv Complex.Gamma (y : ℂ)).re / Real.Gamma y) y := hdr.log hG.ne'
   have hreImpl : (Complex.digamma (y : ℂ)).re = (deriv Complex.Gamma (y : ℂ)).re / Real.Gamma y := by
     rw [Complex.digamma_def, logDeriv_apply, Complex.Gamma_ofReal, Complex.div_ofReal_re]
   have hc := Real.convexOn_log_Gamma
   have key := hc.deriv_le_slope (show y ∈ Set.Ioi (0 : ℝ) from hy)
     (show y + 1 ∈ Set.Ioi (0 : ℝ) from by simp only [Set.mem_Ioi]; linarith)
-    (by linarith) differentiableOnEqExp.differentiableAt
-  rw [differentiableOnEqExp.deriv, slope_def_field, show y + 1 - y = (1 : ℝ) by ring, div_one] at key
+    (by linarith) argumentInProof_397.differentiableAt
+  rw [argumentInProof_397.deriv, slope_def_field, show y + 1 - y = (1 : ℝ) by ring, div_one] at key
   have hrec : (Real.log ∘ Real.Gamma) (y + 1) = (Real.log ∘ Real.Gamma) y + Real.log y := by
     simp only [Function.comp_apply, Real.Gamma_add_one hy.ne', Real.log_mul hy.ne' hG.ne',
       add_comm]
@@ -57,4 +57,4 @@ theorem logDerivLeLog_3 (σ : ℝ) (hσ : 0 < σ) :
   linarith
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

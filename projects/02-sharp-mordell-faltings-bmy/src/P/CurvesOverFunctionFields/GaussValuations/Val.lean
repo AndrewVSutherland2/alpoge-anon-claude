@@ -15,7 +15,7 @@ import P.CurvesOverFunctionFields.GaussValuations.Derivation
 import P.CurvesOverFunctionFields.GaussValuations.ToFunFinrankBound
 import P.CurvesOverFunctionFields.GaussValuations.ConstantH
 import P.CurvesOverFunctionFields.GaussValuations.CharZeroFiniteDimensional
-import P.CurvesOverFunctionFields.GaussValuations.RootSharpMordellConjecture
+import P.CurvesOverFunctionFields.GaussValuations.GaussValuationLeTraceBound
 import P.CurvesOverFunctionFields.GaussValuations.AlgebraMapHtdef
 import P.CurvesOverFunctionFields.GaussValuations.FormHeightCharZero
 import P.CurvesOverFunctionFields.GaussValuations.PushNot
@@ -38,7 +38,7 @@ open FunctionFieldCurves
 theorem bGt : CardInjectiveSupportMonomialPrimes → FrameDerivationCondition → NodalReduction.IsAlgebraicValuationCondition_2 → NodalReduction.FramePlaceCondition → ModelCondition :=
   valDual valuationInProof_33 taylorIdentityGaussNormEqZeroIff algebraMapInProof_42 fIdentityAlgebraicClosure algebraicClosureMultiset finrankHcoef
     finiteDimensionalSumMax infinitePlaceInProof_13 isAlgClosedCharZero_3 unfoldVAddPlace_2 unfoldFrameCondition succPosHaveI
-    placePlaceCondition hTToFinset constantHInProof charZeroFiniteDimensional rootSharpMordellConjecture_9 algebraMapHtdef
+    placePlaceCondition hTToFinset constantHInProof charZeroFiniteDimensional gaussValuation_le_traceBound algebraMapHtdef
     formHeightCharZero_4 pushNotInProof_28 prodMax factorialMinpoly resHuHcard keyProdCongr
     submoduleInProof_417 unfoldQBound sumCongrMulAssoc injSubmodule formHeightSubmodule matrixMvPolynomial_21
     nNRealCoeNonneg_3

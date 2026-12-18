@@ -32,11 +32,11 @@ def detEqFromCols (T : J → M.Sub ι) : M.Sub (ι × Unit × J) :=
 private theorem subIdentity_151 (T : J → M.Sub ι) :
     detEqFromCols T = (Sub.pi T).map (selImpl R fun q : ι × Unit × J => (q.1, q.2.2)) := by
   classical
-  exact (Sub.comapSubmoduleIdentity (by rw [selIdentity]; exact oneIdentity_6) (by rw [selIdentity]; exact oneIdentity_6)
+  exact (Sub.comapIdentity (by rw [selIdentity]; exact oneIdentity_6) (by rw [selIdentity]; exact oneIdentity_6)
     _).symm
 
 theorem iffIffSubSub {T : J → M.Sub ι} {x} : x ∈ (detEqFromCols T).1 ↔ ∀ j, (fun i => x (i, (), j)) ∈ (T j).1 := by
-  rw [detEqFromCols, Sub.comapSubmoduleIff_2, Sub.submoduleSystemIff]
+  rw [detEqFromCols, Sub.comapIff_2, Sub.submoduleSystemIff]
   rfl
 
 theorem subGt_2 (S T : J → M.Sub ι) : detEqFromCols S ⊓ detEqFromCols T = detEqFromCols fun j => S j ⊓ T j := by
@@ -47,7 +47,7 @@ theorem monotoneSubLe {S T : J → M.Sub ι} (h : ∀ j, S j ≤ T j) : detEqFro
   Sub.iffIffConst.2 fun _ hx => iffIffSubSub.2 fun j => Sub.iffIffConst.1 (h j) (iffIffSubSub.1 hx j)
 
 theorem leAntisymmSupLeGt (S T : J → M.Sub ι) : detEqFromCols S ⊔ detEqFromCols T = detEqFromCols fun j => S j ⊔ T j := by
-  rw [subIdentity_151, subIdentity_151, subIdentity_151, ← Sub.subDirectSumSubmodules, Sub.subIdentity_10]
+  rw [subIdentity_151, subIdentity_151, subIdentity_151, ← Sub.map_sup, Sub.subIdentity_10]
 
 theorem subIdentity_29 (U : J → M.Sub Unit) : (Sub.pi U).mvPolynomialIffEval ι = detEqFromCols fun j => (U j).pow ι := by
   ext x
@@ -143,7 +143,7 @@ theorem liftIdentitySubIdentityGt (p : Fin C.n → Prop) :
   funext j
   rw [inf_eq_left.2 (spanBound_2 (C.castSuccBound_2 p j)), sup_eq_left.2 (spanBound_2 (C.succBound p j))]
 
-theorem injectiveSubSubmoduleSystemEq (p : Fin C.n → Prop) : (C.zMemRange Unit p).pow ι = C.zMemRange ι p := by
+theorem zMemRange_unit_pow (p : Fin C.n → Prop) : (C.zMemRange Unit p).pow ι = C.zMemRange ι p := by
   apply C.injectiveSub
   ext x
   rw [C.liftIdentitySubIdentityGt, iffIffSubSub]
@@ -215,7 +215,7 @@ theorem stepIdentity_81 (v : Fin C.n → ℝ) (a : ℝ) :
 
 theorem stepIdentity_62 (v : Fin C.n → ℝ) (a : ℝ) :
     (subInProof_49 ι (C.univTopIdentity v)).step a = C.zMemRange ι fun j => a ≤ v j := by
-  rw [stepIdentity_9, stepIdentity_81, injectiveSubSubmoduleSystemEq]
+  rw [stepIdentity_9, stepIdentity_81, zMemRange_unit_pow]
 
 theorem isComplGt {v : Fin C.n → ℝ} {a : ℝ} (ha : a ∉ Set.range v) :
     IsCompl (C.zMemRange ι fun j => a ≤ v j) (C.zMemRange ι fun j => -a ≤ -v j) := by

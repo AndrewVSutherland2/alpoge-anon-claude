@@ -16,15 +16,15 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem submoduleMemSubring : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem submoduleMemSubring : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       subalgebraInProof.sc.n ≤ R.r' ∧ (R.r' : ℝ) ≤ R.Z ∧ (subalgebraInProof.sc.n : ℝ) ≤ R.Z ∧ IntegralIdentityLogCondition subalgebraInProof.w R.sc' subalgebraInProof.sc.n subalgebraInProof.q ∧
       0 ≤ subalgebraInProof.spanInsert_2 ∧ subalgebraInProof.spanInsert_2 ≤ R.β * R.Z ∧ (R.r' : ℝ) * subalgebraInProof.a₀ ≤ subalgebraInProof.spanInsert_2 ∧
       2 * (R.β * (R.Z ^ 2)⁻¹) ≤ subalgebraInProof.I * subalgebraInProof.a₀ * subalgebraInProof.x ^ (-8 : ℝ) / (4 * (Fintype.card R.cardCharZero : ℝ)) := by
   intro β₀ A a K₀ Q cH
   obtain ⟨c₀, hF⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
-  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨algebraMapIdentity_13, hF⟩ := hF gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
+  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨algebraMapIdentity_13, hF⟩ := hF gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
   obtain ⟨aevalSubalgebraCoe, hFactorialBound_4, hB⟩ := LogLeRpowDivSqrtEqRpowTheory.factorialBound ((a + 12) * cH + 10 * (a + 8)) B K₀
   refine ⟨max algebraMapIdentity_13 aevalSubalgebraCoe, fun subalgebraInProof R hx => ?_⟩
   have hxF : algebraMapIdentity_13 ≤ subalgebraInProof.x := le_trans (le_max_left _ _) hx
@@ -35,7 +35,7 @@ theorem submoduleMemSubring : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ 
   have hx0 : (0 : ℝ) < subalgebraInProof.x := by linarith
   have hx1 : (1 : ℝ) ≤ subalgebraInProof.x := by linarith
   have hLogIdentity_8 : 0 ≤ Real.log subalgebraInProof.x := Real.log_nonneg hx1
-  have hS := subalgebraInProof.isDedekindDomainNeIsIntegral
+  have hS := subalgebraInProof.scales
   have coefficientNormInProof : (1 : ℝ) ≤ subalgebraInProof.sc.T := by linarith [subalgebraInProof.sc.tEqLeSelfPowLe]
   have hh1Impl : (1 : ℝ) ≤ subalgebraInProof.h := le_trans (one_le_pow₀ coefficientNormInProof) hS.hPowLeH
   have hOneLeLo : (1 : ℝ) ≤ subalgebraInProof.sc.lo :=

@@ -30,9 +30,9 @@ def ElimInrFrameCondition_6 : Prop := elimInr fun A B => ∀ e g g' (Φ : frameI
   Dual (G := A.toGrp) (H := B.toGrp) Φ.t Φ'.t (Hom Φ.L Φ'.L ⊤)
 def ElimInrFrameCondition_4 : Prop := elimInr fun A B => ∀ e g g' (Φ : frameInProof A g) (Φ' : frameInProof B g') u u', Real e Φ → Real e Φ' → LimitsPullbackCondition u → LimitsPullbackCondition u' →
   Dual (Φ.up u) (Φ'.up u') (Hom Φ.L Φ'.L ⊥)
-def ElimInrFrameCondition_8 : Prop := elimInr fun {K} _ A _ => ∀ e g (Φ : frameInProof A g) R, Real e Φ → SiegelOptimalBounds.ContainsSpecialLinearImpl R → g ≤ R → ∃ k : snocLast,
+def ElimInrFrameCondition_8 : Prop := elimInr fun {K} _ A _ => ∀ e g (Φ : frameInProof A g) R, Real e Φ → SiegelOptimalBounds.IsLarge R → g ≤ R → ∃ k : snocLast,
   FiniteDimensional ℚ k ∧ finrank ℚ k ≤ SiegelOptimalBounds.E 1 R * finrank ℚ K ∧ (∀ x : K, e x ∈ k) ∧
-    ∀ k', k ≤ k' → ∀ r : subgroupRingAut k' →* DualCondition K, MeasureSubgroupEquivCondition e r → intermediateFieldMatrix k' (Φ.L.comapSubmodule r)
+    ∀ k', k ≤ k' → ∀ r : subgroupRingAut k' →* DualCondition K, MeasureSubgroupEquivCondition e r → intermediateFieldMatrix k' (Φ.L.compHom r)
 def AnalyticOnNhdMapsToCondition : Prop := elimInr fun {K} _ A _ => ∀ σ, (∃ e : Algebraic →+* ℂ, e.comp (algebraMap K _) = σ) ∧ (∃ Λ, A.IsPeriodLattice σ Λ) ∧
   ∀ e g (Φ : frameInProof A g) Λ, Real e Φ → A.IsPeriodLattice (e.comp (algebraMap K _)) Λ → ∃ P, IsPeriodBasis Λ P Φ.L.j
 

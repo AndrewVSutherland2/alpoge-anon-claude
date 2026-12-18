@@ -212,7 +212,7 @@ private theorem filterBound_4 {g m n D : ℕ} (hg : 1 ≤ g) (hm : m ≤ g) (hn 
     _ ≤ (D + 1) ^ (n + 1) := by rw [pow_succ]; nlinarith [Nat.zero_le ((D + 1) ^ n)]
     _ ≤ (D + 1) ^ m := Nat.pow_le_pow_right (by omega) hn
 
-private theorem cardLePow {G : ℕ → ℕ} (hG : ValuationCondition G) {g D : ℕ} (hD : D = 2 * g ^ g * (g * (g + 1)) ^ g) :
+private theorem cardLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g D : ℕ} (hD : D = 2 * g ^ g * (g * (g + 1)) ^ g) :
     g * (g + 3) * D ≤ G (G g) := by
   have h1 : (g + 2) ^ (g + 2) ≤ G g := hG.2 g
   have h2 : (G g + 2) ^ (G g + 2) ≤ G (G g) := hG.2 (G g)
@@ -233,7 +233,7 @@ private theorem cardLePow {G : ℕ → ℕ} (hG : ValuationCondition G) {g D : �
     _ ≤ (G g + 2) ^ (G g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G (G g) := h2
 
-private theorem powBoundInProof_457 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : G (G g) ≤ G^[99] g := by
+private theorem powBoundInProof_457 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : G (G g) ≤ G^[99] g := by
   have hle : ∀ b, b ≤ G b := fun b => (Nat.le_add_right b 2).trans
     ((Nat.le_self_pow (by omega : b + 2 ≠ 0) (b + 2)).trans (hG.2 b))
   have : ∀ k, G^[2] g ≤ G^[2 + k] g := by

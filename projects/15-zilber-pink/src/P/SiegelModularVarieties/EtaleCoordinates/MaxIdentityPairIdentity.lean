@@ -42,36 +42,36 @@ theorem mvPolynomialZeroLocus_2 : ElimConditionHcoordEachCondition := by
       simp [spaceInProof_38, MvPolynomial.mem_zeroLocus_iff, MvPolynomial.aeval_eq_eval]
     rw [this]
     exact isClosed_biInter fun p _ => isClosed_eq (MvPolynomial.continuous_eval p) continuous_const
-  obtain ⟨finsuppStrictBound, σ, hσ, logHeightLeFinrank⟩ := f3Impl g m _ U Q Z i hclImpl hZImpl heq hdom
+  obtain ⟨argumentInProof_399, σ, hσ, logHeightLeFinrank⟩ := f3Impl g m _ U Q Z i hclImpl hZImpl heq hdom
   obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.1 (hσ.eventually_analyticAt.and logHeightLeFinrank.eventually_nhds)
-  have hsh : ∀ w ∈ ball finsuppStrictBound r, (w, σ w) ∈ openPartialHomeomorphEqTarget U Q := fun w hw =>
+  have hsh : ∀ w ∈ ball argumentInProof_399 r, (w, σ w) ∈ openPartialHomeomorphEqTarget U Q := fun w hw =>
     ⟨σ, (hball w hw).1, rfl, (hball w hw).2.mono fun _ h => h.1⟩
-  have h0 := mem_ball_self (x := finsuppStrictBound) hr
-  obtain ⟨Γ, hΓ, hcov⟩ := coreInProof_11 g _ _ Q.h _ U.Γ (c1 g m _ _ U Q) (finsuppStrictBound, σ finsuppStrictBound) (hsh _ h0)
-  have hgr : ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (finsuppStrictBound, σ finsuppStrictBound) := by
-    have hc : IsPreconnected ((fun w => (w, σ w)) '' ball finsuppStrictBound r) := (convex_ball finsuppStrictBound r).isPreconnected.image _
+  have h0 := mem_ball_self (x := argumentInProof_399) hr
+  obtain ⟨Γ, hΓ, hcov⟩ := coreInProof_11 g _ _ Q.h _ U.Γ (c1 g m _ _ U Q) (argumentInProof_399, σ argumentInProof_399) (hsh _ h0)
+  have hgr : ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (argumentInProof_399, σ argumentInProof_399) := by
+    have hc : IsPreconnected ((fun w => (w, σ w)) '' ball argumentInProof_399 r) := (convex_ball argumentInProof_399 r).isPreconnected.image _
       (fun w hw => (continuousAt_id.prodMk (hball w hw).1.continuousAt).continuousWithinAt)
-    have := hc.subset_connectedComponentIn (x := (finsuppStrictBound, σ finsuppStrictBound)) ⟨_, h0, rfl⟩
+    have := hc.subset_connectedComponentIn (x := (argumentInProof_399, σ argumentInProof_399)) ⟨_, h0, rfl⟩
       (by rintro _ ⟨w, hw, rfl⟩; exact hsh w hw)
     exact Filter.mem_of_superset (ball_mem_nhds _ hr) fun w hw => this ⟨w, hw, rfl⟩
-  have mvPowerSeriesPderiv : ∀ p ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (finsuppStrictBound, σ finsuppStrictBound), p.2.1 ∈ U.Ω := fun p hp => by
+  have mvPowerSeriesPderiv : ∀ p ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (argumentInProof_399, σ argumentInProof_399), p.2.1 ∈ U.Ω := fun p hp => by
     obtain ⟨s, -, h2, h3⟩ := connectedComponentIn_subset _ _ hp
     have := h3.self_of_nhds.2.1
     rwa [h2] at this
   have hconn := isConnected_connectedComponentIn_iff.2 (hsh _ h0)
-  have hx : ∀ p ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (finsuppStrictBound, σ finsuppStrictBound), ∀ j,
+  have hx : ∀ p ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (argumentInProof_399, σ argumentInProof_399), ∀ j,
       AnalyticAt ℂ (fun q : inrIdentitySubmodule g (Fin s.card) Empty => U.x q.2.1 j) p := fun p hp =>
     analyticAt_pi_iff.1 (AnalyticAt.comp (f := fun q : inrIdentitySubmodule g (Fin s.card) Empty => q.2.1) (U.analyticAtGtPolynomial _ (mvPowerSeriesPderiv p hp))
       (analyticAt_fst.comp analyticAt_snd))
-  have hS : ∀ p ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (finsuppStrictBound, σ finsuppStrictBound),
+  have hS : ∀ p ∈ connectedComponentIn (openPartialHomeomorphEqTarget U Q) (argumentInProof_399, σ argumentInProof_399),
       p.2.1 ∈ U.Ω ∧ U.x p.2.1 ∈ Z ∧ U.x p.2.1 ∘ i = p.1 := fun p hp => by
     refine ⟨mvPowerSeriesPderiv p hp, fun f hf => ?_, funext fun k => sub_eq_zero.1 ?_⟩
     · exact coreInProof_9 g _ _ _ _ Γ hcov hconn.isPreconnected (fun q => MvPolynomial.aeval (U.x q.2.1) f)
         (fun q hq => (AnalyticAt.aeval_mvPolynomial (hx q hq) f).restrictScalars)
-        ⟨finsuppStrictBound, σ, hσ.continuousAt, (hgr.and logHeightLeFinrank).mono fun w hw => ⟨hw.1, hw.2.2.1 f hf⟩⟩ p hp
+        ⟨argumentInProof_399, σ, hσ.continuousAt, (hgr.and logHeightLeFinrank).mono fun w hw => ⟨hw.1, hw.2.2.1 f hf⟩⟩ p hp
     · exact coreInProof_9 g _ _ _ _ Γ hcov hconn.isPreconnected (fun q => U.x q.2.1 (i k) - q.1 k)
         (fun q hq => ((hx q hq _).sub (analyticAt_pi_iff.1 analyticAt_fst k)).restrictScalars)
-        ⟨finsuppStrictBound, σ, hσ.continuousAt, (hgr.and logHeightLeFinrank).mono fun w hw =>
+        ⟨argumentInProof_399, σ, hσ.continuousAt, (hgr.and logHeightLeFinrank).mono fun w hw =>
           ⟨hw.1, sub_eq_zero.2 (congrFun hw.2.2.2 k)⟩⟩ p hp
   exact ⟨_, i, Q.h, _, Γ, hΓ, hcov, hconn, hS,
     f4 g m U _ P i Q.h _ Γ hP linearIndependentInProof_55 (fun j => ⟨R j, hR j, hR0Impl j⟩) hΓ hcov hconn.nonempty hS⟩

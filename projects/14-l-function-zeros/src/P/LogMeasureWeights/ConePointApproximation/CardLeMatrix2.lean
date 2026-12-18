@@ -1,5 +1,5 @@
 module
-public import P.LogMeasureWeights.ConePointApproximation.ArtinLSeriesCondition
+public import P.LogMeasureWeights.ConePointApproximation.WeightNormSqSum
 public import P.LogMeasureWeights.ConePointApproximation.SubfieldSubmonoidEnd
 
 @[expose] public section
@@ -102,7 +102,7 @@ private theorem subfieldSubmonoidEnd_4 (hW : IooCondition) {a c : ℕ → ℝ �
         submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p (v₀ : OnePoint (ZMod p))) (z v₀) η')
     (s : OnePoint (ZMod p))
     (hhs : 8 * √(n : ℝ) * radius (fibZMod p (insert (v₀ : OnePoint (ZMod p)) N) z s) ≤ p) :
-    N.card * σ * artinLSeries_11 p n a c - rangeMeasure_2 p n a c + lo * eNNRealLeMetric p n a - 2 ≤
+    N.card * σ * weightNormSqSum p n a c - rangeMeasure_2 p n a c + lo * eNNRealLeMetric p n a - 2 ≤
       conePairing (fibZMod p (insert (v₀ : OnePoint (ZMod p)) N) z s) (labSpanRange S n a c E₁ E₂ s) := by
   classical
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -110,7 +110,7 @@ private theorem subfieldSubmonoidEnd_4 (hW : IooCondition) {a c : ℕ → ℝ �
       unfold labSpanRange lab
       rw [ZeroFreeHalfPlane.Cone.MeasurableConstEqvTheory.spanRangeEqZero_2, ZeroFreeHalfPlane.Cone.MeasurableConstEqvTheory.spanRangeEqZero_2, boxEqTop]
     rw [hl]
-    simp [artinLSeries_11, rangeMeasure_2, cardEqT, ZeroFreeHalfPlane.Cone.eNNRealLeMetric]
+    simp [weightNormSqSum, rangeMeasure_2, cardEqT, ZeroFreeHalfPlane.Cone.eNNRealLeMetric]
   · have hcard : (insert (v₀ : OnePoint (ZMod p)) N).card = N.card + 1 := Finset.card_insert_of_notMem hv₀
     have hp' : 16 * (n : ℝ) ^ 2 * ((insert (v₀ : OnePoint (ZMod p)) N).card + 1) * hi ≤ p := by
       rw [hcard]
@@ -121,7 +121,7 @@ private theorem subfieldSubmonoidEnd_4 (hW : IooCondition) {a c : ℕ → ℝ �
     have hz' : ∀ v ∈ insert (v₀ : OnePoint (ZMod p)) N, ∀ η' : MonotoneCharZeroCondition p W.M,
         (∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η') →
         submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (labSpanRange S n (ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.coneInProof_21 n σ lo hi a (fIff v))
-          (ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.artinLSeries_38 σ c (fIff v)) E₁ E₂ v) η' ≤ submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (z v) η' := by
+          (ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.smulZeroZero σ c (fIff v)) E₁ E₂ v) η' ≤ submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (z v) η' := by
       intro v hvImpl
       rcases Finset.mem_insert.1 hvImpl with rfl | hNMembership
       · rw [hOneBound_32, if_pos rfl]
@@ -136,7 +136,7 @@ private theorem subfieldSubmonoidEnd_4 (hW : IooCondition) {a c : ℕ → ℝ �
         ∑ _v ∈ N, ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c 0 :=
       Finset.sum_congr rfl fun v hNMembership => by
         rw [hOneBound_32, if_neg (fun h : v = (v₀ : OnePoint (ZMod p)) => hv₀ (h ▸ hNMembership))]
-    have h0 : ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c 0 = σ * artinLSeries_11 p n a c := rfl
+    have h0 : ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c 0 = σ * weightNormSqSum p n a c := rfl
     have h1 : ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c (fIff (v₀ : OnePoint (ZMod p))) =
         lo * eNNRealLeMetric p n a := by
       rw [hOneBound_32, if_pos rfl]
@@ -167,7 +167,7 @@ theorem cardLeMatrix_15 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
       z v₀ = boxSum Finset.univ (fun π => labSpanRange S n (coneInProof_2 n fun _ => lo) 0 (E₁ π) (E₂ π) v₀) ⊞₂ e)
     (s : OnePoint (ZMod p)) (hs : s ∉ insert (v₀ : OnePoint (ZMod p)) N)
     (hhs : 8 * √(n : ℝ) * radius (fibZMod p (insert (v₀ : OnePoint (ZMod p)) N) z s) ≤ p) :
-    N.card * σ * (∑ π, artinLSeries_11 p n (a π) (c π) + ∑ i, cardEqT p n (d i) (d i)) - ∑ π, rangeMeasure_2 p n (a π) (c π) +
+    N.card * σ * (∑ π, weightNormSqSum p n (a π) (c π) + ∑ i, cardEqT p n (d i) (d i)) - ∑ π, rangeMeasure_2 p n (a π) (c π) +
         lo * ∑ π, eNNRealLeMetric p n (a π) - 2 * Fintype.card Pl ≤
       conePairing (fibZMod p (insert (v₀ : OnePoint (ZMod p)) N) z s)
         (boxSum Finset.univ (Sum.elim (fun π => labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s)
@@ -206,7 +206,7 @@ theorem cardLeMatrix_15 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
   have towResolveRightMem : ∀ π, IsFixedByStabilizer (fun o => ((fun π => E₁ π o), (fun π => E₂ π o), (fun i => F i o)))
       (labSpanRange S n (coneInProof_2 n fun _ => lo) 0 (E₁ π) (E₂ π) (v₀ : OnePoint (ZMod p))) :=
     fun π => submoduleMatrix_104 S hbl hz0Impl (U1Impl π) (hOnePoint π) _
-  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * artinLSeries_11 p n (a π) (c π) - rangeMeasure_2 p n (a π) (c π) +
+  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * weightNormSqSum p n (a π) (c π) - rangeMeasure_2 p n (a π) (c π) +
       lo * eNNRealLeMetric p n (a π) - 2 ≤
       conePairing (fibZMod p (insert (v₀ : OnePoint (ZMod p)) N) z s) (labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s) := by
     intro π

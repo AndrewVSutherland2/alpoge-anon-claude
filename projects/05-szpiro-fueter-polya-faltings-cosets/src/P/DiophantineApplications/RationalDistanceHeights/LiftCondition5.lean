@@ -132,7 +132,7 @@ theorem liftCondition_109 : LiftCondition_130 := by
   have hb : 2 ≤ b := (Nat.le_add_left 2 g).trans (hG.1.addBound_4 g)
   have hgb : g ≤ b := (Nat.le_add_right g 2).trans (hG.1.addBound_4 g)
   have hN : b ^ 78 ≤ G' g :=
-    hG.le (hG.1.derivIdealSheafIterate_pow_le (hG.1.up (i := 1) le_rfl (by norm_num))
+    hG.le (hG.1.pow_le_iterate_succ (hG.1.up (i := 1) le_rfl (by norm_num))
       ((by norm_num : 78 ≤ 1000).trans (hG.1.powBoundInProof_7 g))) (by norm_num)
   obtain ⟨a, k, -, hk, hka, complexInProof_8⟩ := powIdentity_961 hb hgb hw0 hw1
   have hk0Impl : 0 < k := by

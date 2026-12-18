@@ -4,7 +4,7 @@ import P.PointedCurveHeights.FamilyHeightBounds.Den
 noncomputable section
 namespace Arithmetic.SmoothCurve.lamInProof
 open MilnorWood NumberField IntermediateField Polynomial HahnSeries
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
 open scoped LaurentSeries
 
 private lemma normLeSingle_2 (k : ℤ) : LowStepFtopData {a : ℂ | ‖a‖ ≤ 1} (single k 1) := fun n => by
@@ -49,7 +49,7 @@ theorem convergentRootIff : ArithmeticSmoothCurveCondition_79 := by
   let φ : F[X] →+* PowerSeries ℂ :=
     Polynomial.coeToPowerSeries.ringHom.comp ((compRingHom (Polynomial.C r * .X)).comp (mapRingHom σ))
   have hφ : ∀ q, φ q = (((q.map σ).comp (Polynomial.C r * .X) : ℂ[X]) : PowerSeries ℂ) := fun _ => rfl
-  have hConstantCoeffEqZero : ∀ q, PowerSeries.constantCoeff (φ q) = σ (q.coeff 0) := fun q => by
+  have argumentInProof_407 : ∀ q, PowerSeries.constantCoeff (φ q) = σ (q.coeff 0) := fun q => by
     rw [hφ, Polynomial.constantCoeff_coe, comp_C_mul_X_coeff]; simp
   let θ : F[X] →+* ℂ⸨X⸩ := (ofPowerSeries ℤ ℂ).comp φ
   have inj : Function.Injective θ := by
@@ -90,7 +90,7 @@ theorem convergentRootIff : ArithmeticSmoothCurveCondition_79 := by
   let q : F[X] := (∏ j, (1 - Polynomial.C (β j) * .X)) ^ e
   have hq : aeval T q = (∏ j, (1 - algebraMap F K (β j) * T)) ^ e := by simp [q, map_prod]
   have hq0Impl : PowerSeries.constantCoeff (φ q) = 1 := by
-    rw [hConstantCoeffEqZero]; simp [q, coeff_zero_eq_eval_zero, eval_prod]
+    rw [argumentInProof_407]; simp [q, coeff_zero_eq_eval_zero, eval_prod]
   clear_value q
   have hη : Θ s * LaurentSeries.derivative ℂ (Θ T) ^ m =
       ofPowerSeries ℤ ℂ (φ p * (φ q)⁻¹ * PowerSeries.C r ^ m) := by
@@ -100,7 +100,7 @@ theorem convergentRootIff : ArithmeticSmoothCurveCondition_79 := by
     (fun f hf => orderNonpos_2 hf) ?_ hT ⟨?_, y, n, e, fun j => σ (β j) * r, singleInProof_34 1, ?_, ?_⟩ primeFactorsInProof_6
   · have h0 : ∀ w : PowerSeries ℂ, (ofPowerSeries ℤ ℂ w).coeff 0 = PowerSeries.constantCoeff w := fun w => by
       simpa using LaurentSeries.coeff_coe_powerSeries w 0
-    rw [hη, h0, map_mul, map_mul, PowerSeries.constantCoeff_inv, hq0Impl, hConstantCoeffEqZero, map_pow, PowerSeries.constantCoeff_C,
+    rw [hη, h0, map_mul, map_mul, PowerSeries.constantCoeff_inv, hq0Impl, argumentInProof_407, map_pow, PowerSeries.constantCoeff_C,
       inv_one, mul_one, norm_mul, norm_pow, hrn, inv_pow, mul_inv_le_iff₀ (by positivity)] at key
     exact key
   · apply le_antisymm

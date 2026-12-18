@@ -35,18 +35,18 @@ theorem subgroupLeComap (derivationCondition_2 : E.DerivationCondition) (xIdenti
   haveI := Fact.mk hp
   have c : p.Coprime l := (Nat.coprime_primes hp l.2).2 (by omega)
   obtain ⟨e, M', d, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd m.ne' l l.2.ne_one
-  obtain ⟨B, constantZeroImpl, hB⟩ := (Set.finite_range fun x : Fin D.n × Fin D.n => g⁻¹.1 x.1 x.2).isBounded.exists_pos_norm_le
+  obtain ⟨B, argumentInProof_141, hB⟩ := (Set.finite_range fun x : Fin D.n × Fin D.n => g⁻¹.1 x.1 x.2).isBounded.exists_pos_norm_le
   have o := valuePos_17 (p := l) (mul_pos m l.2.pos)
   obtain ⟨α, ⟨a1, ⟨j, a2⟩, a3⟩, a4Impl⟩ := derivationCondition_2 D l (p * M') y (notBallCountable s) (mul_pos hp.pos (Nat.pos_of_mul_pos_left m))
-    (c.mul_left (l.2.coprime_iff_not_dvd.2 d).symm) y1Impl _ (div_pos o constantZeroImpl)
+    (c.mul_left (l.2.coprime_iff_not_dvd.2 d).symm) y1Impl _ (div_pos o argumentInProof_141)
   obtain ⟨q, q1Impl, rfl⟩ := existsMatrixNormBound p (by omega) a1 c (dvd_mul_right _ _) a3
   refine ⟨q, q1Impl, fun l' => ?_⟩
   rw [MonoidHom.mulSingle_apply]
   obtain rfl | o' := eq_or_ne l' l
   · rw [Pi.mulSingle_eq_same]
     have t := matrixInProof_25.mul (v := subIffIdeal l') (A := g⁻¹.1) (B := (existsCastSubmatrix l' q).1 - g.1) (fun i j => hB _ ⟨(i, j), rfl⟩)
-      (fun i j => (y2 ▸ a4Impl i j :).le) constantZeroImpl.le (div_pos o constantZeroImpl).le
-    rw [mul_div_cancel₀ _ constantZeroImpl.ne', mul_sub, g.inv_mul] at t
+      (fun i j => (y2 ▸ a4Impl i j :).le) argumentInProof_141.le (div_pos o argumentInProof_141).le
+    rw [mul_div_cancel₀ _ argumentInProof_141.ne', mul_sub, g.inv_mul] at t
     exact pullIffSubring (norm_nonneg _) (logBound_23 _) (mul_mem (inv_mem (subgroupBound_9 xIdentity_6 _ (Subgroup.subset_closure ⟨y, y1Impl, y2⟩))) (subMembershipMvPolynomialMem q1Impl _))
       (matrixInProof_185 t (normBoundInProof_16 (dvd_mul_right _ _))) (matrixInProof_558 t o.le ((normBoundInProof_16 (dvd_mul_left _ _)).trans_lt Padic.norm_p_lt_one)
         (g⁻¹ * existsCastSubmatrix l' q).mul_inv matrixMatrix_2)

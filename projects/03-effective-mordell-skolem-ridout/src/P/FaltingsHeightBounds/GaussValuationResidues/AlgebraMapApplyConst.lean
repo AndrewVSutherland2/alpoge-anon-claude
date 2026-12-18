@@ -15,7 +15,7 @@ theorem algebraMapApplyConst : ValuationComapCondition_4 := by
   · rw [IsScalarTower.algebraMap_apply AlgebraicClosureCarrier E F c]
     exact hE.const c
   choose a ha using hrep
-  obtain ⟨K, π, hSK, hK0Membership, hValueNeZero, primrecSuccPolynomial, hKEqPeriodPair⟩ := hE.level
+  obtain ⟨K, π, hSK, hK0Membership, argumentInProof_428, primrecSuccPolynomial, hKEqPeriodPair⟩ := hE.level
     (S.biUnion (fun x => Finset.univ.image (a x)) ∪ {u} ∪
       (Finset.range p).image (fun j => algebraMap AlgebraicClosureCarrier E (β j)))
   have haK : ∀ x ∈ S, ∀ j, a x j ∈ K := fun x hx j => hSK (Finset.mem_coe.2
@@ -65,7 +65,7 @@ theorem algebraMapApplyConst : ValuationComapCondition_4 := by
     rw [h1, aeval_eq_sum_range' (hPolynomialIntegral ▸ natDegree_modByMonic_lt P hmonImpl hq1Impl),
       ← Fin.sum_univ_eq_sum_range]
     exact Finset.sum_congr rfl fun j _ => by rw [Algebra.smul_def]; rfl
-  refine ⟨(IntermediateField.adjoin K {y}).toSubfield, π, ?_, ?_, hValueNeZero, primrecSuccPolynomial, ?_⟩
+  refine ⟨(IntermediateField.adjoin K {y}).toSubfield, π, ?_, ?_, argumentInProof_428, primrecSuccPolynomial, ?_⟩
   · intro x hx
     refine (IntermediateField.mem_toSubfield _ _).2 ?_
     rw [ha x]

@@ -16,7 +16,7 @@ theorem germAtlas : SubmoduleMatrixSymConditionCondition := by
   have hz : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have hsym : ∀ t ∈ ball (0 : ℂ) 1, sym (isTranscendenceBasisEqTrdeg (T t)) = T t := fun t ht => symIdentity_2 (hs t ht).1
   set α : ℂ → submoduleInProof_9 (g + r) := fun t => isTranscendenceBasisEqTrdeg (T t) with hα
-  have hMatrixGt_2 : ∀ t ∈ ball (0 : ℂ) 1, sym (α t) ∈ detEqUniv g r := fun t ht => by rw [hsym t ht]; exact hs t ht
+  have hMatrixGt_2 : ∀ t ∈ ball (0 : ℂ) 1, sym (α t) ∈ upperLeftSiegelDomain g r := fun t ht => by rw [hsym t ht]; exact hs t ht
   have han : AnalyticOnNhd ℂ α (ball 0 1) := fun t ht =>
     analyticAt_pi_iff.2 fun p => (differentiableAtGtTop p.1).analyticOnNhd isOpen_ball t ht
   obtain ⟨Y, -, hY⟩ := hcov (α 0) (hMatrixGt_2 0 hz) (by rw [hsym 0 hz]; exact h0 0 hz)
@@ -108,7 +108,7 @@ theorem germAtlas : SubmoduleMatrixSymConditionCondition := by
   omega
 
 theorem containsSpecialLinearIff {g r M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} {x : elimAddCases g r M → ℂ} (h : subalgebraMvPolynomial 𝒯 x) :
-    ∃ 𝒰 : Finset (elimAddCases g r M), ContainsSpecialLinearImpl 𝒯 𝒰 ∧ ∀ k, k ∈ 𝒰 ↔ x k ≠ 0 := by
+    ∃ 𝒰 : Finset (elimAddCases g r M), IsAdmissibleIndexSet 𝒯 𝒰 ∧ ∀ k, k ∈ 𝒰 ↔ x k ≠ 0 := by
   classical
   obtain ⟨⟨T, hT, h1⟩, h2⟩ := h
   refine ⟨Finset.univ.filter fun k => x k ≠ 0, ⟨⟨T, hT, fun c hc => ?_⟩, fun o => (h2 o).imp fun c hc => ?_⟩,
@@ -116,7 +116,7 @@ theorem containsSpecialLinearIff {g r M : ℕ} {𝒯 : Finset (Finset (toLexInPr
   · simpa using Finset.prod_ne_zero_iff.1 h1 c hc
   · simpa using hc
 
-theorem prodNeZeroIffImp {g r M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} {𝒰 : Finset (elimAddCases g r M)} (h : ContainsSpecialLinearImpl 𝒯 𝒰)
+theorem prodNeZeroIffImp {g r M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} {𝒰 : Finset (elimAddCases g r M)} (h : IsAdmissibleIndexSet 𝒯 𝒰)
     {x : elimAddCases g r M → ℂ} (hx : ∏ k ∈ 𝒰, x k ≠ 0) : subalgebraMvPolynomial 𝒯 x := by
   obtain ⟨⟨T, hT, h1⟩, h2⟩ := h
   rw [Finset.prod_ne_zero_iff] at hx
@@ -128,20 +128,20 @@ theorem goodPairIdentity : ToBlocksCondition_2 := by
   refine ⟨M₀, hM0Impl, fun M hM hd r W hW => ?_⟩
   obtain ⟨c, 𝒯, hG⟩ := hlev M hM hd
   have hB := submoduleInProof_8 g r M c 𝒯 hG
-  have hWs : ∀ T ∈ W, T ∈ detEqUniv g r := fun T h => by
+  have hWs : ∀ T ∈ W, T ∈ upperLeftSiegelDomain g r := fun T h => by
     obtain ⟨_, -, rfl⟩ := hW.1
     exact h.1
   obtain ⟨T1, coefficientNormInProof⟩ := hW.2.1
   obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff (hB.off T1 (hWs _ coefficientNormInProof))
   obtain ⟨c₀, hc₀⟩ := hbig.2 none
   obtain ⟨U, ⟨hΓ, mvPowerSeriesPderiv, hx⟩, hU, -⟩ := (mulNotMemNonunits g r M c 𝒯 hG).2 𝒰 hbig _ hc₀
-  obtain ⟨hhom, hprime⟩ := pairIdentity_2 _ _ (detEqUniv g r) (co M) 𝒰 _ hc₀
+  obtain ⟨hhom, hprime⟩ := pairIdentity_2 _ _ (upperLeftSiegelDomain g r) (co M) 𝒰 _ hc₀
   obtain ⟨𝔭, -, hWeightedHomogeneousComponent⟩ := (symInProof_5 g r).2.1
   obtain ⟨P, hP, hZImpl, hiff⟩ := hprime (fun x hx0 hrel => by
     have := (cl g r M c 𝒯 hG 𝔭 T1 (hWeightedHomogeneousComponent T1 (hWs _ coefficientNormInProof)).1).2.2.2 x (prodNeZeroIffImp hbig hx0)
     rw [(hWeightedHomogeneousComponent T1 (hWs _ coefficientNormInProof)).2.1] at this
     exact this hrel) W hW ⟨T1, coefficientNormInProof, hWs _ coefficientNormInProof, Finset.prod_ne_zero_iff.2 fun k hk => (h𝒰 k).1 hk⟩
-  have hSymIdentity : ∀ T ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω ∧ U.x (isTranscendenceBasisEqTrdeg T) = elimCard_2 (co M) (none, c₀) 𝒰 T := fun T h => by
+  have hSymIdentity : ∀ T ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω ∧ U.x (isTranscendenceBasisEqTrdeg T) = elimCard_2 (co M) (none, c₀) 𝒰 T := fun T h => by
     rw [mvPowerSeriesPderiv, hx, Set.mem_preimage]
     simp only [symIdentity_2 h.1.1]
     exact ⟨h, trivial⟩
@@ -149,7 +149,7 @@ theorem goodPairIdentity : ToBlocksCondition_2 := by
     obtain ⟨T, hT, rfl⟩ := hZImpl hz
     exact ⟨_, (hSymIdentity T hT).1, (hSymIdentity T hT).2⟩
   have hBaseEqHCsubN : ∀ p ∈ S, p.2.1 ∈ U.Ω := fun p hp => (hS p hp).1.2.1
-  have hO : ∀ p ∈ S, sym p.2.1 ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰 := fun p hp => by
+  have hO : ∀ p ∈ S, sym p.2.1 ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 := fun p hp => by
     have := hBaseEqHCsubN p hp
     rwa [mvPowerSeriesPderiv] at this
   have hxp : ∀ v, U.x v = elimCard_2 (co M) (none, c₀) 𝒰 (sym v) := fun v => by rw [hx]

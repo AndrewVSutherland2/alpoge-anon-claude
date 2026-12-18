@@ -385,13 +385,13 @@ theorem subalgebraInProof_3.fin {j : G → X → ℂ} {w : X → ℝ} (J : S.Lst
   have hBLeMax : S.c * τ < δ := by linarith [mul_le_mul_of_nonneg_left (ackBound_3.trans ackBound_2) c0.le]
   have t2 : R * τ < 1 := by linarith [mul_le_mul_of_nonneg_right a2 t0.le]
   have t3Impl : τ < 1 := by linarith
-  have valueEqZero_27 := (Real.exp_pos _).trans_le hV
-  obtain ⟨M, hM⟩ : ∃ M : ℂ, ‖M‖ = V := ⟨V, Complex.norm_of_nonneg valueEqZero_27.le⟩
-  have M1Impl := norm_pos_iff.1 (hM ▸ valueEqZero_27)
+  have argumentInProof_442 := (Real.exp_pos _).trans_le hV
+  obtain ⟨M, hM⟩ : ∃ M : ℂ, ‖M‖ = V := ⟨V, Complex.norm_of_nonneg argumentInProof_442.le⟩
+  have M1Impl := norm_pos_iff.1 (hM ▸ argumentInProof_442)
   obtain ⟨φ, hφ, h⟩ := Q.detLog ap R1Impl hB s0 hδ s1 t0 t1 (W.valuationStrictBound p (m := fun x => (j p x ^ k * M)⁻¹) fun g i =>
     (((J.h1 p g i).pow k).mul_const M).inv fun a _ => mul_ne_zero (pow_ne_zero _ (J.evalIffFilter _ _)) M1Impl)
     (fun x hx => mvPowerSeriesPderiv _ (by rwa [S.submoduleMatrix_20])) fun a x hx hq => by
-      rw [← div_eq_mul_inv, ← div_div, norm_div, hM, div_le_one valueEqZero_27]
+      rw [← div_eq_mul_inv, ← div_div, norm_div, hM, div_le_one argumentInProof_442]
       exact (J.valuationLePow hk hq (hf a _ hx)).trans hV
   refine ⟨fun ξ => φ ξ * M, hφ.mul_const M, fun g hg => ⟨?_, fun a x hx hq => ?_⟩⟩
   · obtain ⟨a, -, u, hu, fa⟩ := W.den (p * g) (mvPowerSeriesPderiv _ (by rw [mul_smul, S.submoduleMatrix_20]; linarith)) 0

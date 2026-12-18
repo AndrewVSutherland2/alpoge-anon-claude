@@ -287,10 +287,10 @@ theorem toAlgebraOfAlgebraMapEq_2 : CharZeroTranscendentalCondition_8 := by
   let b := (Module.Free.chooseBasis (localizationAtPrime_6 k) (integralClosure (localizationAtPrime_6 k) K)).reindex
     (Fintype.equivFin _)
   let wittVector_5 := b.localizationLocalization k⟮t⟯ (nonZeroDivisors (localizationAtPrime_6 k)) K
-  have hValueEqZero_18 : ⇑wittVector_5 = fun l => (b l : K) := funext fun l => b.localizationLocalization_apply _ _ _ l
+  have argumentInProof_421 : ⇑wittVector_5 = fun l => (b l : K) := funext fun l => b.localizationLocalization_apply _ _ _ l
   have hinj : Function.Injective (algebraMap (localizationAtPrime_6 k) K) :=
     (algebraMap k⟮t⟯ K).injective.comp (injectiveInProof_130 ht)
-  refine ⟨_, fun l => (b l : K), hValueEqZero_18 ▸ wittVector_5.linearIndependent, hValueEqZero_18 ▸ wittVector_5.span_eq, fun x => ?_⟩
+  refine ⟨_, fun l => (b l : K), argumentInProof_421 ▸ wittVector_5.linearIndependent, argumentInProof_421 ▸ wittVector_5.span_eq, fun x => ?_⟩
   have hmem : x ∈ valuationSubringInProof_26 k K t ↔ x ∈ integralClosure (localizationAtPrime_6 k) K := by
     rw [xMemV_5 hK ht, isIntegralIff_7, mem_integralClosure_iff]
     exact isIntegralIff_14 hinj x

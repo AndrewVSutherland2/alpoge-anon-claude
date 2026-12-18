@@ -62,7 +62,7 @@ lemma submoduleElim_4 (hp : p.SubringLamCondition) (hψ : p.InjCenterInvariantIn
   subst hx
   rw [submoduleInProof_93, @inlIdentity_3 Val.aevalEqZero_2]
   apply propextExactsEq
-  refine (iffStatementEqProofTypeNeNoneIff (fun i : zMod 𝓛.T × 𝓛.ValuationSubringValuationCondition => p.submoduleInProof_110 c i.1 i.2) (fun i => i.2.isLeft) 𝓛.encodeBound_2
+  refine (pairing_iff_forall_eq_val (fun i : zMod 𝓛.T × 𝓛.ValuationSubringValuationCondition => p.submoduleInProof_110 c i.1 i.2) (fun i => i.2.isLeft) 𝓛.encodeBound_2
     𝓛.injectiveInProof_28 (𝓛.matrixNeNatAbs w y) ?_ ?_ ?_ ?_ ?_ ?_).trans ?_
   · intro i; by_cases h : p.submoduleInProof_110 c i.1 i.2 = none <;> simp [ShapeKindData.comapIffValuation, ShapeKindData.valuationBound_20, h]
   · intro i n hn; simp [ShapeKindData.comapIffValuation, ShapeKindData.valuationBound_20, hn]

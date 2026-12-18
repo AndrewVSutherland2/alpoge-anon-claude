@@ -190,7 +190,7 @@ private theorem DetModularGroupCondition.zModStrictBound_4 (H : DetModularGroupC
   have hu0 : 0 < u := hu ▸ norm_pos_iff.2 (qParam_ne_zero _)
   have hu1 : u < 1 := hu ▸ norm_qParam_lt_one hp τ₂.im_pos
   obtain ⟨r, hr⟩ : ∃ r, r = -Real.log u / (2 * K) := ⟨_, rfl⟩
-  have differentiableOnEqExp : Real.log u < 0 := Real.log_neg hu0 hu1
+  have argumentInProof_397 : Real.log u < 0 := Real.log_neg hu0 hu1
   have hr0 : 0 < r := hr ▸ div_pos (by linarith) (by positivity)
   have hρ : exp (K * r) * u < 1 := by
     rw [← Real.exp_log hu0, ← Real.exp_add, Real.exp_lt_one_iff, hr]

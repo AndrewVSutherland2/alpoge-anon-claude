@@ -13,7 +13,7 @@ section General
 variable {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [DiscreteMeasurableSpace α] [DiscreteMeasurableSpace β]
 
 theorem ciSupLeAbsSubLeIffLe {p q : Measure α} [IsProbabilityMeasure p] [IsProbabilityMeasure q] {ε : ℝ}
-    (h : ∀ A, p.real A ≤ q.real A + ε) : fderivEqAdd p q ≤ ε := by
+    (h : ∀ A, p.real A ≤ q.real A + ε) : tvDist p q ≤ ε := by
   refine ciSup_le fun A => abs_sub_le_iff.2 ⟨by linarith [h A], ?_⟩
   have hc := h Aᶜ
   rw [probReal_compl_eq_one_sub (MeasurableSet.of_discrete),
@@ -29,7 +29,7 @@ theorem uniformOnEqNcard {A : Set α} (hA : A.Finite) (S : Set α) :
 
 theorem uniformOnLeNcard {A B : Set α} (hA : A.Finite) (hB : B.Finite) (hA' : A.Nonempty) (hB' : B.Nonempty)
     {d : ℝ} (h₁ : ((A \ B).ncard : ℝ) ≤ d) (h₂ : ((B \ A).ncard : ℝ) ≤ d) :
-    fderivEqAdd (uniformOn A) (uniformOn B) ≤ 2 * d / A.ncard := by
+    tvDist (uniformOn A) (uniformOn B) ≤ 2 * d / A.ncard := by
   have := isProbabilityMeasure_uniformOn hA hA'
   have := isProbabilityMeasure_uniformOn hB hB'
   have ha : (0 : ℝ) < A.ncard := by exact_mod_cast (Set.ncard_pos hA).2 hA'
@@ -86,8 +86,8 @@ theorem uniformOnIdentity_3 [Countable α] [Countable β] {A : Set α} {B : Set 
 
 theorem prodLeReal [Countable α] [Countable β] (p p' : Measure α) (q : Measure β) [IsProbabilityMeasure p]
     [IsProbabilityMeasure p'] [IsProbabilityMeasure q] (f : β → α → α) (supportLeLog : Set β) {ε : ℝ} (hε : 0 ≤ ε)
-    (h : ∀ v ∉ supportLeLog, fderivEqAdd (p.map (f v)) p' ≤ ε) :
-    fderivEqAdd ((p.prod q).map fun c => (f c.2 c.1, c.2)) (p'.prod q) ≤ ε + q.real supportLeLog := by
+    (h : ∀ v ∉ supportLeLog, tvDist (p.map (f v)) p' ≤ ε) :
+    tvDist ((p.prod q).map fun c => (f c.2 c.1, c.2)) (p'.prod q) ≤ ε + q.real supportLeLog := by
   refine ciSupLeAbsSubLeIffLe fun A => ?_
   have key : ((p.prod q).map fun c => (f c.2 c.1, c.2)) A ≤ (p'.prod q) A + (ENNReal.ofReal ε + q supportLeLog) := by
     rw [Measure.map_apply Measurable.of_discrete MeasurableSet.of_discrete,
@@ -152,14 +152,14 @@ private theorem ncardLeD {S : Set ℤ} {a d : ℤ} (hd : 0 ≤ d) (h : S ⊆ Set
 private theorem measureLeExp_10 {z : ℝ} {B : Set ℤ} (hB : B.Finite) (hB' : B.Nonempty) {d : ℝ}
     (h₁ : ((Set.Icc (-⌊Real.exp z⌋) ⌊Real.exp z⌋ \ B).ncard : ℝ) ≤ d)
     (h₂ : ((B \ Set.Icc (-⌊Real.exp z⌋) ⌊Real.exp z⌋).ncard : ℝ) ≤ d) :
-    fderivEqAdd (measureInProof_4 z) (uniformOn B) ≤ 2 * d / Real.exp z := by
+    tvDist (measureInProof_4 z) (uniformOn B) ≤ 2 * d / Real.exp z := by
   have h0 := expNonneg_6 z
   have hd : 0 ≤ d := le_trans (Nat.cast_nonneg _) h₁
   refine (uniformOnLeNcard (Set.finite_Icc _ _) hB ⟨0, by simp [h0]⟩ hB' h₁ h₂).trans ?_
   gcongr
   exact expLeIcc z
 
-theorem measureLeExp_2 (z : ℝ) (m : ℤ) : fderivEqAdd ((measureInProof_4 z).map (· + m)) (measureInProof_4 z) ≤ 2 * |(m : ℝ)| / Real.exp z := by
+theorem measureLeExp_2 (z : ℝ) (m : ℤ) : tvDist ((measureInProof_4 z).map (· + m)) (measureInProof_4 z) ≤ 2 * |(m : ℝ)| / Real.exp z := by
   have h0 := expNonneg_6 z
   rw [absSubCommMeasureEq, measureInProof_4, uniformOnIdentity_2 (Set.finite_Icc _ _) (add_left_injective m), Set.image_add_const_Icc,
     ← Int.cast_abs]
@@ -186,7 +186,7 @@ theorem isProbabilityMeasureMeasure_2 (z : ℝ) {u : ℕ} (hu : 1 ≤ u) : IsPro
   infer_instance
 
 private theorem isProbabilityMeasureEqMeasure (z : ℝ) {u : ℕ} (hu : 1 ≤ u) : ∃ ρ : Measure ℤ, IsProbabilityMeasure ρ ∧
-    ρ.map (fun x => (x / (u : ℤ), x % (u : ℤ))) = measureInProof_10 z u ∧ fderivEqAdd (measureInProof_4 z) ρ ≤ 2 * u / Real.exp z := by
+    ρ.map (fun x => (x / (u : ℤ), x % (u : ℤ))) = measureInProof_10 z u ∧ tvDist (measureInProof_4 z) ρ ≤ 2 * u / Real.exp z := by
   have h0 := expNonneg_6 z
   have hu' : (0 : ℤ) < u := by exact_mod_cast hu
   have hM : ⌊Real.exp (z - Real.log u)⌋ = ⌊Real.exp z⌋ / u := by
@@ -229,13 +229,13 @@ private theorem isProbabilityMeasureEqMeasure (z : ℝ) {u : ℕ} (hu : 1 ≤ u)
       omega
 
 theorem measureLeExp_4 (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
-    fderivEqAdd ((measureInProof_4 z).map fun x => (x / (u : ℤ), x % (u : ℤ))) (measureInProof_10 z u) ≤ 2 * u / Real.exp z := by
+    tvDist ((measureInProof_4 z).map fun x => (x / (u : ℤ), x % (u : ℤ))) (measureInProof_10 z u) ≤ 2 * u / Real.exp z := by
   obtain ⟨ρ, _, h₁, h₂⟩ := isProbabilityMeasureEqMeasure z hu
   rw [← h₁]
   exact (ciSupLeMapMeasureRealApplyLe _ _ _).trans h₂
 
 theorem measureLeExp_3 (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
-    fderivEqAdd ((measureInProof_10 z u).map fun c => (u : ℤ) * c.1 + c.2) (measureInProof_4 z) ≤ 2 * u / Real.exp z := by
+    tvDist ((measureInProof_10 z u).map fun c => (u : ℤ) * c.1 + c.2) (measureInProof_4 z) ≤ 2 * u / Real.exp z := by
   obtain ⟨ρ, _, h₁, h₂⟩ := isProbabilityMeasureEqMeasure z hu
   rw [← h₁, Measure.map_map Measurable.of_discrete Measurable.of_discrete, absSubCommMeasureEq]
   have : ((fun c : ℤ × ℤ => (u : ℤ) * c.1 + c.2) ∘ fun x => (x / (u : ℤ), x % (u : ℤ))) = id :=
@@ -243,14 +243,14 @@ theorem measureLeExp_3 (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
   rwa [this, Measure.map_id]
 
 theorem measureLeExp_6 (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
-    fderivEqAdd ((measureInProof_4 z).map fun x => x / (u : ℤ)) (measureInProof_4 (z - Real.log u)) ≤ 2 * u / Real.exp z := by
+    tvDist ((measureInProof_4 z).map fun x => x / (u : ℤ)) (measureInProof_4 (z - Real.log u)) ≤ 2 * u / Real.exp z := by
   have := isProbabilityMeasureMeasure (u := u) (by exact_mod_cast hu)
   have h := (ciSupLeMapMeasureRealApplyLe _ _ Prod.fst).trans (measureLeExp_4 z hu)
   rwa [Measure.map_map Measurable.of_discrete Measurable.of_discrete, Measure.map_fst_prod, measure_univ,
     one_smul] at h
 
 theorem measureLeExp (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
-    fderivEqAdd ((measureInProof_4 z).map fun x => x % (u : ℤ)) (measureInProof_6 u) ≤ 2 * u / Real.exp z := by
+    tvDist ((measureInProof_4 z).map fun x => x % (u : ℤ)) (measureInProof_6 u) ≤ 2 * u / Real.exp z := by
   have := isProbabilityMeasureMeasure (u := u) (by exact_mod_cast hu)
   have h := (ciSupLeMapMeasureRealApplyLe _ _ Prod.snd).trans (measureLeExp_4 z hu)
   rwa [Measure.map_map Measurable.of_discrete Measurable.of_discrete, Measure.map_snd_prod, measure_univ,
@@ -265,8 +265,8 @@ theorem measureIdentity_14 (p : Measure ℤ) [IsProbabilityMeasure p] : p.map (f
   rfl
 
 theorem measureBound {σ : Type} [Fintype σ] (z : σ → ℝ) (Q : σ → ℕ) (hQ : ∀ α, 1 ≤ Q α) :
-    fderivEqAdd ((Measure.pi fun α => measureInProof_4 (z α)).map fun x α => x α % (Q α : ℤ)) (Measure.pi fun α => measureInProof_6 (Q α)) ≤
-      ∑ α, fderivEqAdd ((measureInProof_4 (z α)).map fun x => x % (Q α : ℤ)) (measureInProof_6 (Q α)) := by
+    tvDist ((Measure.pi fun α => measureInProof_4 (z α)).map fun x α => x α % (Q α : ℤ)) (Measure.pi fun α => measureInProof_6 (Q α)) ≤
+      ∑ α, tvDist ((measureInProof_4 (z α)).map fun x => x % (Q α : ℤ)) (measureInProof_6 (Q α)) := by
   have := fun α => isProbabilityMeasureMeasure (u := Q α) (by exact_mod_cast hQ α)
   rw [Measure.pi_map_pi (f := fun α (x : ℤ) => x % (Q α : ℤ)) fun _ => Measurable.of_discrete.aemeasurable]
   exact measureLeSum _ _

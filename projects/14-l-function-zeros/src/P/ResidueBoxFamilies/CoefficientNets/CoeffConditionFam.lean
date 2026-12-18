@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 public import P.EntropyEstimates.ScaleWindowEstimates.CoeffConditionFam
 
 @[expose] public section
@@ -21,7 +21,7 @@ theorem coeffCondition_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type}
 
 theorem coeffConditionFam_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type}
     [∀ α, Fintype (Γ α)] {F : ∀ α, FamImpl w (Γ α)} {r o : ℝ} (h : ∀ α, FamilyOperations.CoeffCondition_3 (F α) r o) :
-    FamilyOperations.CoeffCondition_3 (FamImpl.productSubmodules F) (Fintype.card σ * r) (Fintype.card σ * o) := by
+    FamilyOperations.CoeffCondition_3 (FamImpl.pi F) (Fintype.card σ * r) (Fintype.card σ * o) := by
   intro X hX
   have hHyx_2 : ∀ α, IsUniformLocal fun ω => X ω α := fun α => ((iffCardSubmoduleIndep (E := fun α ω => X ω α)).mp hX).1 α
   have hl : ∀ x ∈ ((Finset.univ : Finset σ).toList.map fun α => (F α).Y fun o => X o α),
@@ -129,14 +129,14 @@ theorem coeffConditionFam_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
   have algebraMapInProof_146 : 0 < σ := by rw [hRoots_5]; positivity
   have hσ : 1 ≤ σ := by rw [hRoots_5]; nlinarith
   have hPowIdentity_13 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ σ ^ 2 := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
     have k1Impl : (κ : ℝ) * (m + 1) ≤ Θ * (Θ + 1) := mul_le_mul hLe_51 (by linarith) (by positivity) (by positivity)
     have k2Impl : Real.log (3 * qInProof) ≤ 3 * Θ ^ 2 := by
       have q1Impl : 3 * Θ * Real.log Θ ≤ 3 * Θ * (Θ - 1) := mul_le_mul_of_nonneg_left hLogBound_55 (by positivity)
       have q2Impl : 3 * Θ * (Θ - 1) = 3 * Θ ^ 2 - 3 * Θ := by ring
       linarith
     have k3 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ Θ * (Θ + 1) * (3 * Θ ^ 2) :=
-      mul_le_mul k1Impl k2Impl hAlgebraMapNeZero (by positivity)
+      mul_le_mul k1Impl k2Impl argumentInProof_405 (by positivity)
     have k4 : Θ * (Θ + 1) * (3 * Θ ^ 2) ≤ σ ^ 2 := by
       have q1Impl : 3 * Θ ^ 3 ≤ Θ * Θ ^ 3 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       have q2Impl : Θ * (Θ + 1) * (3 * Θ ^ 2) = 3 * Θ ^ 4 + 3 * Θ ^ 3 := by ring

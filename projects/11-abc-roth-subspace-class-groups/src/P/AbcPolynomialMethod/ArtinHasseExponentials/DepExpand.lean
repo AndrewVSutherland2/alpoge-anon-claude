@@ -2,7 +2,7 @@ module
 public import P.AbcPolynomialMethod.ArtinHasseExponentials.Submodule
 public import P.AbcPolynomialMethod.ArtinHasseExponentials.WittVectorRangeCoeffToZModData
 import P.AbcPolynomialMethod.ArtinHasseExponentials.MvPolynomialElimInr
-import P.AbcPolynomialMethod.ArtinHasseExponentials.SubmonoidDep
+import P.AbcPolynomialMethod.ArtinHasseExponentials.MkCoordIndex
 
 @[expose] public section
 
@@ -49,8 +49,8 @@ section fac
 variable {c : ℕ → ℕ} {A : Type} [CommRing A]
 
 omit [Fact p.Prime] [Fintype ι] [DecidableEq ι] in
-private theorem aevalIdentityIdentity_119 (l : ι) (k : ℕ) (h : k < dep l) : (aevalIdentity p dep A l).coeff k = X (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l k h) :=
-  ConstantCoeffEqCoeffPderivTheory.aevalIdentityEqElimInr (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l k h)
+private theorem aevalIdentityIdentity_119 (l : ι) (k : ℕ) (h : k < dep l) : (aevalIdentity p dep A l).coeff k = X (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l k h) :=
+  ConstantCoeffEqCoeffPderivTheory.aevalIdentityEqElimInr (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l k h)
 
 omit [Fintype ι] [DecidableEq ι] in
 private theorem depIdentity_69 (hp : (p : A) = 0) (l : ι) (i : ℕ) (ν : A) {S : Type} [CommRing S] [Algebra A S]
@@ -67,7 +67,7 @@ private theorem depIdentity_69 (hp : (p : A) = 0) (l : ι) (i : ℕ) (ν : A) {S
 omit [Fintype ι] [DecidableEq ι] in
 private theorem depIdentity_48 (hp : (p : A) = 0) (l : ι) (i : ℕ) (ν : A) :
     cardEqAlgebraMap p dep c l i ν = ∏ k : Fin (dep l), ∑ j ∈ Finset.range (p ^ dep l),
-      monomial (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l k k.2) (p ^ i * j)) (c j * (ν ^ p ^ (k : ℕ)) ^ j) := by
+      monomial (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l k k.2) (p ^ i * j)) (c j * (ν ^ p ^ (k : ℕ)) ^ j) := by
   rw [cardEqAlgebraMap, rangeCoeff_3, Finset.prod_range]
   refine Finset.prod_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => ?_
   rw [ConstantCoeffEqCoeffPderivTheory.coeffIdentity_22 (ConstantCoeffEqCoeffPderivTheory.valueEqZero_216 hp _), aevalIdentityIdentity_119 l k k.2, ← C_mul_X_pow_eq_monomial]
@@ -80,7 +80,7 @@ private theorem depMemSubsemiringDep {σ : Type} [SetLike σ A] [AddSubmonoidCla
     cardEqAlgebraMap p dep c l i ν ∈ ConstantCoeffEqCoeffPderivTheory.subsemiringDep p dep Φ := by
   rw [depIdentity_48 hp]
   refine prod_mem fun k _ => sum_mem fun j _ => ConstantCoeffEqCoeffPderivTheory.monomialMemSubsemiringDep ?_
-  have e : mapDomainEqDegree p (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l k k.2) (p ^ i * j)) =
+  have e : mapDomainEqDegree p (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l k k.2) (p ^ i * j)) =
       (p ^ (k : ℕ) * j) • (Pi.single l (p ^ i) : ι → ℕ) := by
     rw [ConstantCoeffEqCoeffPderivTheory.finsuppEqSingle_3, ← Pi.single_smul, smul_eq_mul]
     congr 1
@@ -103,15 +103,15 @@ omit [Fintype ι] in
 private theorem depEqPow_5 (hc : WittVectorRangeCoeffToZModData p c) (hp : (p : A) = 0) (l : ι) (ν : A) (v : elimInr dep) :
     (cardEqAlgebraMap p dep c l 0 ν).coeff (Finsupp.single v 1) = if v.1.1 = l then ν ^ p ^ v.1.2 else 0 := by
   have hconst : ∀ k : Fin (dep l), constantCoeff (∑ j ∈ Finset.range (p ^ dep l),
-      monomial (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l k k.2) (p ^ 0 * j)) (c j * (ν ^ p ^ (k : ℕ)) ^ j)) = 1 := fun k => by
+      monomial (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l k k.2) (p ^ 0 * j)) (c j * (ν ^ p ^ (k : ℕ)) ^ j)) = 1 := fun k => by
     rw [map_sum, ← rangeEqOne_6 (p := p) hc.zero (dep l)]
     refine Finset.sum_congr rfl fun j _ => ?_
     rcases eq_or_ne j 0 with rfl | hj
     · simp
     · simp [constantCoeff_monomial, hj]
   have hlinImpl : ∀ k : Fin (dep l), (∑ j ∈ Finset.range (p ^ dep l),
-      monomial (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l k k.2) (p ^ 0 * j)) (c j * (ν ^ p ^ (k : ℕ)) ^ j) : idealMvPowerSeries A dep).coeff
-        (Finsupp.single v 1) = if ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l k k.2 = v then ν ^ p ^ (k : ℕ) else 0 := fun k => by
+      monomial (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l k k.2) (p ^ 0 * j)) (c j * (ν ^ p ^ (k : ℕ)) ^ j) : idealMvPowerSeries A dep).coeff
+        (Finsupp.single v 1) = if ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l k k.2 = v then ν ^ p ^ (k : ℕ) else 0 := fun k => by
     have h1 : 1 ∈ Finset.range (p ^ dep l) :=
       Finset.mem_range.2 (Nat.one_lt_pow k.pos.ne' (Fact.out : p.Prime).one_lt)
     rw [coeff_sum, Finset.sum_eq_single_of_mem 1 h1]
@@ -159,11 +159,11 @@ private theorem DepConstantCoeffDepData.depEqExpand {c : ℕ → ℕ} (hc : Witt
       DepConstantCoeffDepData p T' ∧ (∀ I, T'.coeff I ∈ submoduleInProof_113 p K T (p • mapDomainEqDegree p I)) ∧
       T = expand p T' * ∏ l, cardEqAlgebraMap p dep c l 0 (ν l) := by
   have := ConstantCoeffEqCoeffPderivTheory.gradedMonoidSubmodule K h
-  let ν : ι → A := fun l => if h0 : 0 < dep l then T.coeff (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l 0 h0) 1) else 0
+  let ν : ι → A := fun l => if h0 : 0 < dep l then T.coeff (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l 0 h0) 1) else 0
   have hmem : ∀ l, ν l ∈ submoduleInProof_113 p K T (Pi.single l (p ^ 0)) := fun l => by
     simp only [ν]
     split_ifs with h0
-    · have := ConstantCoeffEqCoeffPderivTheory.coeffMemSubmodule (p := p) K T (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.existsArithmeticAbelianHeights l 0 h0) 1)
+    · have := ConstantCoeffEqCoeffPderivTheory.coeffMemSubmodule (p := p) K T (Finsupp.single (ConstantCoeffEqCoeffPderivTheory.mkCoordIndex l 0 h0) 1)
       rwa [ConstantCoeffEqCoeffPderivTheory.finsuppEqSingle_3, one_mul] at this
     · exact zero_mem _
   have hnil : ∀ l, ν l ^ p ^ dep l = 0 := fun l => by

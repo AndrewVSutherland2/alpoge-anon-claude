@@ -126,6 +126,6 @@ theorem theoremProved : IntegralMultiples.Statement := by
   unfold IntegralMultiples.Statement
   rw [IntegralMultipleBound_agree, integralMultipleIndexBound_agree, integerConstant_agree,
     rangeInProof_25_agree, lamIdentity_11_agree]
-  exact Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.integralMultiples_natAbs_le
+  exact Arithmetic.AckermannBounds.ExplicitConsequences.integralMultiples_natAbs_le
 
 end IntegralMultiplesProof

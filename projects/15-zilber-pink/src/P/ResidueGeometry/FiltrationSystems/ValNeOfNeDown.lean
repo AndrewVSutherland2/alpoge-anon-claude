@@ -196,9 +196,9 @@ theorem addIdentity_194 (hNeInProof : α ≠ γ) (l : Λ) (j : Fin n) :
 omit [DecidableEq σ] in
 theorem expIff (h0 : 0 ≤ windowMass η) (h1 : windowMass η ≤ 1) (w : σ × Λ × Fin n → ℝ≥0) :
     natDegreeIdentity η w w ≤ (n * ∑ q, (w q : ℝ)) ^ 2 := by
-  have fueterPolyaConjectureStatement : ∑ q, (w q : ℝ) = ∑ α, ∑ l : Λ, ∑ j : Fin n, (w (α, l, j) : ℝ) := by simp only [Fintype.sum_prod_type]
+  have argumentInProof_144 : ∑ q, (w q : ℝ) = ∑ α, ∑ l : Λ, ∑ j : Fin n, (w (α, l, j) : ℝ) := by simp only [Fintype.sum_prod_type]
   have part : ∀ α (l : Λ), ∑ j : Fin n, (w (α, l, j) : ℝ) ≤ ∑ q, (w q : ℝ) := fun α l => by
-    rw [fueterPolyaConjectureStatement]; refine le_trans ?_ (single_le_sum (f := fun β => ∑ l' : Λ, ∑ j : Fin n, (w (β, l', j) : ℝ))
+    rw [argumentInProof_144]; refine le_trans ?_ (single_le_sum (f := fun β => ∑ l' : Λ, ∑ j : Fin n, (w (β, l', j) : ℝ))
       (fun _ _ => by positivity) (mem_univ α))
     exact single_le_sum (f := fun l' : Λ => ∑ j : Fin n, (w (α, l', j) : ℝ)) (fun _ _ => by positivity) (mem_univ l)
   have term : ∀ α l (j j' : Fin n), (w (α, l, j) * w (α, l, j') : ℝ) * (min (j : ℕ) j' + 1) * windowMass η ≤
@@ -218,7 +218,7 @@ theorem expIff (h0 : 0 ≤ windowMass η) (h1 : windowMass η ≤ 1) (w : σ × 
         have hS : (0 : ℝ) ≤ ∑ q, (w q : ℝ) := by positivity
         gcongr; exact (part α l).trans (le_mul_of_one_le_left hS hn)
     _ = (n * ∑ q, (w q : ℝ)) ^ 2 := by
-        simp only [← sum_mul, ← fueterPolyaConjectureStatement]; ring
+        simp only [← sum_mul, ← argumentInProof_144]; ring
 
 theorem sumBound_73 (l : Λ) (j : Fin n) : ∑ q, (existsMatrixTrace α γ l j q : ℝ) ≤ 2 := by
   have one : ∀ (δ : σ) (m : ℕ), m ≤ n → ∑ q : σ × Λ × Fin n, (gen δ l m q : ℝ) ≤ 1 := by

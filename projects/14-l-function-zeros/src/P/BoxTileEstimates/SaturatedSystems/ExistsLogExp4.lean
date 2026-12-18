@@ -1,10 +1,10 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp5
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp
-public import P.BoxTileEstimates.SaturatedSystems.RationalPointFromBlocks
+public import P.BoxTileEstimates.SaturatedSystems.PadicIntDistinctLeFour
 public import P.BoxTileEstimates.SaturatedSystems.TransitionMap
 public import P.BoxTileEstimates.SaturatedSystems.ZModGtCone
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
@@ -20,11 +20,11 @@ public import P.GaloisPrimeEstimates.ScaleParameters.ExistsNeZeroMeasurableCondi
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 set_option maxHeartbeats 800000 in
-theorem existsLogExp_6 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
+theorem existsLogExp_6 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
     ∃ C c : ℕ, 1 ≤ C ∧ ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
     ∀ (Θ : ℝ) (r : ℕ), 1 ≤ r → r ≤ sc.n → (r : ℝ) ≤ Θ → 100 ≤ Θ → Θ ^ c ≤ sc.T →
@@ -35,7 +35,7 @@ theorem existsLogExp_6 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
       (∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) →
       sc.ω.EvalGtNcardCondition (Θ ^ (-(A : ℝ))) fun P =>
         ∀ E : MixedSampleSpace → Unit × Fin (r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
-          dist (coreInProof (w := w) sc.n ϖ r 0 g f P E) (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.matrixInProof_55 r (rangeInProof_7 g f)) P E) ≤
+          dist (coreInProof (w := w) sc.n ϖ r 0 g f P E) (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.matrixInProof_55 r (rangeInProof_7 g f)) P E) ≤
             Θ ^ (-(A : ℝ)) := by
   obtain ⟨countablePolynomial, coneInProof_46⟩ := existsLogExp_8 hTS hdropHyp
   obtain ⟨cS, depInProof_133⟩ := existsLogExp
@@ -165,7 +165,7 @@ theorem existsLogExp_6 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     rw [div_mul_eq_mul_div, le_div_iff₀ hT0Impl]
     linarith
   have hPowEqPowLePowRight_15 : sc.G ^ (10000 + 20 * ce) ≤ sc.ω.Λ := (pow_le_pow_right₀ hG1Impl (by omega)).trans hPowEqPowLePowRight
-  have M2 := ContainsSpecialLinearImpl.polynomialIffLeAdd hByIdentity he hPowEqPowLePowRight_15 (by linarith : (100 : ℝ) ≤ 100 * Θ) hZT (by linarith) hτ' tendstoAtTop_25 hcard
+  have M2 := Rescaling.polynomialIffLeAdd hByIdentity he hPowEqPowLePowRight_15 (by linarith : (100 : ℝ) ≤ 100 * Θ) hZT (by linarith) hτ' tendstoAtTop_25 hcard
     (q := fun _ : Unit × Fin (r + 1) => q') (fun _ => hMapDivIdentity_2) (fun _ => by linarith) hAddNonneg_2 logHeightLeNum
     (fun P => SysMeasurableSumTheory.eqvCore sc.n ϖ r 0 g hfnImpl P) hsh
   have hcP : hCommIdentity ≤ c := by omega
@@ -176,7 +176,7 @@ theorem existsLogExp_6 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     linarith
   have M1Impl := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω (Finset.range (r + 1)) (fun _ => Θ ^ (-((2 * A + 10 : ℕ) : ℝ)))
     (fun k P => DistSubmoduleCondition (Θ ^ (-((2 * A + 10 : ℕ) : ℝ)))
-      (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k (IsSaturatedImpl.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P) (coreInProof sc.n ϖ r 0 g f P))
+      (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P) (coreInProof sc.n ϖ r 0 g f P))
     (fun k hk => hConeSys w sc g (ParWidthFactorialBoundTestData.mono (by omega) invLeInv) (SubringOrderExponentTestData.oneLePowOneLeMulOfOneLeOfOneLe hStepIdentity_2 coefficientNormInProof hcP)
       ((pow_le_pow_right₀ hBaseIdentity_4 hcP).trans hExpLeMul_5) hByIdentity ((pow_le_pow_right₀ hG1Impl hcP).trans hPowEqPowLePowRight) he Θ r k hr1
       (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)) hrn realInProof_61 hΘ ((pow_le_pow_right₀ hOneStrictBound_2 hcP).trans hPowBound_3) logInProof_151 hNeZeroIffExists_11 hη
@@ -216,7 +216,7 @@ theorem existsLogExp_6 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     push_cast
     linarith
   · obtain ⟨h7, asIdealInProof_4, hPowEqBy_24, hPY⟩ := hMemFilterIdentity_7 P hP
-    have hAddBound_23 := ArrowCongrApplyProdCongrApplyTheory.isSaturated_8 w.fueterPolyaConjectureStatement g f hfnImpl hf P (by linarith) hPowEqBy_24
+    have hAddBound_23 := ArrowCongrApplyProdCongrApplyTheory.isSaturated_8 w.window_spec g f hfnImpl hf P (by linarith) hPowEqBy_24
     have hValueNonneg : 0 ≤ (a ^ 2 * Θ ^ 10)⁻¹ + (20 * ResidueFamilyEstimates.oneInProof sc 6 + 4 * (10 * ResidueFamilyEstimates.oneInProof sc 5) + ResidueFamilyEstimates.oneInProof sc 6) := by
       linarith
     have hPowBound_153 : (a ^ 2 * Θ ^ 10)⁻¹ + (20 * ResidueFamilyEstimates.oneInProof sc 6 + 4 * (10 * ResidueFamilyEstimates.oneInProof sc 5) + ResidueFamilyEstimates.oneInProof sc 6) ≤
@@ -236,4 +236,4 @@ theorem existsLogExp_6 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
       exact le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log hP0 hPY) (Nat.cast_nonneg _)) logInProof_151
     exact ArrowCongrApplyProdCongrApplyTheory.addBound_325 hΘ ha (Nat.cast_nonneg r) realInProof_61 hL hValueNonneg hPowBound_153
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory

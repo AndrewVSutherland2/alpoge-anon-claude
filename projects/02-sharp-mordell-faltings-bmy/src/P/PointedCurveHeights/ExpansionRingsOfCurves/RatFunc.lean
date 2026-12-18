@@ -1,7 +1,7 @@
-import P.PointedCurveHeights.CurvesAndFunctionFields.SzpiroCount
+import P.PointedCurveHeights.CurvesAndFunctionFields.CurveFunctionFieldFacts
 import P.PointedCurveHeights.FunctionFieldModels.FilterGenus
 import P.PointedCurveHeights.ExpansionRingsOfCurves.Submodule
-import P.PointedCurveHeights.ExpansionRingsOfCurves.StatementEqProofType
+import P.PointedCurveHeights.ExpansionRingsOfCurves.ToSubringHom
 import P.PointedCurveHeights.ExpansionRingsOfCurves.LeadingCoeffEq
 import P.PointedCurveHeights.ExpansionRingsOfCurves.HsurjIsLocalRing
 import P.PointedCurveHeights.ExpansionRingsOfCurves.BeforeHahnSeries

@@ -14,16 +14,16 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem maxLeGam (a : ℝ) (ha : 0 ≤ a) (cH d gam_2 primitiveElementConstantImpl c' matrixInProof_11 gamPrimitiveElementConstant_8 : ℕ) (realInProof_152 : ℝ) (hOneBound_62 : 1 ≤ realInProof_152) (hcTImpl : 2 ≤ gam_2)
-    (epInProof_3 : gamPrimitiveElementConstant_8 ≤ gam_2) (hcR : matrixInProof_11 = gamPrimitiveElementConstant_8 + 8) (houseCoeff : matrixInProof_11 ≤ c') (intermediateFieldInProof_131 : 5 * gam_2 * realInProof_152 + 1 ≤ primitiveElementConstantImpl) :
+theorem maxLeGam (a : ℝ) (ha : 0 ≤ a) (cH d gam_2 argumentInProof_152 c' matrixInProof_11 gamPrimitiveElementConstant_8 : ℕ) (realInProof_152 : ℝ) (hOneBound_62 : 1 ≤ realInProof_152) (hcTImpl : 2 ≤ gam_2)
+    (epInProof_3 : gamPrimitiveElementConstant_8 ≤ gam_2) (hcR : matrixInProof_11 = gamPrimitiveElementConstant_8 + 8) (houseCoeff : matrixInProof_11 ≤ c') (intermediateFieldInProof_131 : 5 * gam_2 * realInProof_152 + 1 ≤ argumentInProof_152) :
     ∃ c₁ : ℕ, ∀ c : ℕ, c₁ ≤ c → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ (x T h lo Y Λ algebraMapInProof Z : ℝ), x₀ ≤ x → x ^ c ≤ T →
       T ^ c ≤ h → (h * T) ^ c ≤ lo → (h * T) ^ c ≤ Λ → lo ≤ Y → Real.log Y ≤ B * Real.log x → x ≤ Z →
       Z ≤ x ^ (40 * (d : ℝ) * ((a + 12) * cH + 11 * (a + 31))) → 10 * realInProof_152 * max algebraMapInProof 1 ≤ Z →
-      Z ^ (10 * (gam_2 + primitiveElementConstantImpl) + 100) ≤ h ∧ (Z ^ gam_2) ^ 20 ≤ T ∧ (Z ^ gam_2) ^ c' ≤ T ∧ (x ^ (a + 12)) ^ (cH + 1) ≤ T ∧
+      Z ^ (10 * (gam_2 + argumentInProof_152) + 100) ≤ h ∧ (Z ^ gam_2) ^ 20 ≤ T ∧ (Z ^ gam_2) ^ c' ≤ T ∧ (x ^ (a + 12)) ^ (cH + 1) ≤ T ∧
       (T ^ c)⁻¹ ≤ ((Z ^ gam_2) ^ (matrixInProof_11 + 2))⁻¹ ∧ (T ^ c)⁻¹ ≤ ((Z ^ gam_2) ^ matrixInProof_11)⁻¹ ∧ (T ^ c)⁻¹ ≤ (T ^ c')⁻¹ ∧
       (⌈Z⌉₊ : ℝ) * Real.log Y ≤ Z ^ gam_2 ∧ 1 ≤ h * x * Z ^ gam_2 ∧ (h * x * Z ^ gam_2) ^ c' ≤ lo ∧
       (h * x * Z ^ gam_2 * Z ^ gam_2) ^ c' ≤ Λ ∧ h * x * (Z ^ gam_2) ^ (c' + 1) ≤ Real.exp ((Z ^ gam_2) ^ 5) ∧
-      (c' : ℝ) ≤ Z ^ gam_2 ∧ Z ^ 2 * Real.exp (((Z ^ gam_2) ^ 5) ^ realInProof_152 * realInProof_152) ≤ Real.exp (Z ^ primitiveElementConstantImpl) ∧
+      (c' : ℝ) ≤ Z ^ gam_2 ∧ Z ^ 2 * Real.exp (((Z ^ gam_2) ^ 5) ^ realInProof_152 * realInProof_152) ≤ Real.exp (Z ^ argumentInProof_152) ∧
       realInProof_152 * max algebraMapInProof 1 * (Z ^ gam_2) ^ 2 * (10 * (((Z ^ gam_2) ^ matrixInProof_11)⁻¹ * (Z ^ gam_2) ^ 2)) ≤ ((Z ^ gam_2) ^ gamPrimitiveElementConstant_8)⁻¹ ∧
       ∀ β₁ : ℝ, h * x / (Real.exp 1 * Z) ≤ β₁ → β₁ ≤ h * x →
         (Z ^ gam_2) ^ c' ≤ β₁ ∧ (Z ^ gam_2) ^ matrixInProof_11 ≤ β₁ ∧ (β₁ * Z ^ gam_2) ^ matrixInProof_11 ≤ lo ∧ (β₁ * Z ^ gam_2) ^ matrixInProof_11 ≤ Λ ∧
@@ -32,7 +32,7 @@ theorem maxLeGam (a : ℝ) (ha : 0 ≤ a) (cH d gam_2 primitiveElementConstantIm
   obtain ⟨K, hK⟩ : ∃ K : ℕ, 40 * (d : ℝ) * ((a + 12) * cH + 11 * (a + 31)) ≤ K :=
     ⟨_, Nat.le_ceil _⟩
   obtain ⟨A, hA⟩ : ∃ A : ℕ, (a + 12) * ((cH + 1 : ℕ) : ℝ) ≤ A := ⟨_, Nat.le_ceil _⟩
-  refine ⟨K * (10 * (gam_2 + primitiveElementConstantImpl) + 100 + gam_2 * (c' + 2) + 20 * gam_2 + 2) + A + c' + 1,
+  refine ⟨K * (10 * (gam_2 + argumentInProof_152) + 100 + gam_2 * (c' + 2) + 20 * gam_2 + 2) + A + c' + 1,
     fun c hc B => ?_⟩
   obtain ⟨B', hB'⟩ : ∃ B' : ℝ, B' = 2 * (|B| + 1 + (K : ℝ) * gam_2 * (c' + 1)) := ⟨_, rfl⟩
   refine ⟨max 10 (max (c' : ℝ) (4 * B' ^ 2)), ?_⟩
@@ -56,7 +56,7 @@ theorem maxLeGam (a : ℝ) (ha : 0 ≤ a) (cH d gam_2 primitiveElementConstantIm
   have hT0Impl : 0 < T := by linarith
   have hHaIdentity_2 : ∀ m : ℕ, m ≤ c → x ^ m ≤ T := fun m hm =>
     le_trans (pow_le_pow_right₀ hx1 hm) hxTImpl
-  have hZT : ∀ n : ℕ, n ≤ 10 * (gam_2 + primitiveElementConstantImpl) + 100 + gam_2 * (c' + 2) + 20 * gam_2 + 2 →
+  have hZT : ∀ n : ℕ, n ≤ 10 * (gam_2 + argumentInProof_152) + 100 + gam_2 * (c' + 2) + 20 * gam_2 + 2 →
       Z ^ n ≤ T := by
     intro n hn
     calc Z ^ n ≤ (x ^ K) ^ n := pow_le_pow_left₀ hZ0.le boundedDegree_145 n
@@ -148,11 +148,11 @@ theorem maxLeGam (a : ℝ) (ha : 0 ≤ a) (cH d gam_2 primitiveElementConstantIm
     apply Real.rpow_le_rpow_of_exponent_le hZ1
     push_cast
     linarith [mul_le_mul hGamIdentity_7 hOneBound_62 zero_le_one (by positivity : (0 : ℝ) ≤ gam_2)]
-  have hGamEqBy_6 : Z * ((Z ^ gam_2) ^ 5) ^ realInProof_152 ≤ Z ^ primitiveElementConstantImpl := by
-    rw [hV, ← Real.rpow_natCast Z primitiveElementConstantImpl]
+  have hGamEqBy_6 : Z * ((Z ^ gam_2) ^ 5) ^ realInProof_152 ≤ Z ^ argumentInProof_152 := by
+    rw [hV, ← Real.rpow_natCast Z argumentInProof_152]
     calc Z * Z ^ ((gam_2 : ℝ) * 5 * realInProof_152) = Z ^ ((gam_2 : ℝ) * 5 * realInProof_152 + 1) := by
           rw [Real.rpow_add_one hZne]; ring
-      _ ≤ Z ^ (primitiveElementConstantImpl : ℝ) := Real.rpow_le_rpow_of_exponent_le hZ1 (by linarith)
+      _ ≤ Z ^ (argumentInProof_152 : ℝ) := Real.rpow_le_rpow_of_exponent_le hZ1 (by linarith)
   have hMulEqLeTrans_8 : 10 * realInProof_152 ≤ Z := le_trans (le_mul_of_one_le_right (by positivity)
     (le_max_right _ _)) hLocIdentity_6
   have hcM : 10 * realInProof_152 * max algebraMapInProof 1 ≤ (Z ^ gam_2) ^ 4 :=
@@ -199,7 +199,7 @@ theorem maxLeGam (a : ℝ) (ha : 0 ≤ a) (cH d gam_2 primitiveElementConstantIm
         ≤ Real.exp (Z ^ 2) * Real.exp (((Z ^ gam_2) ^ 5) ^ realInProof_152 * realInProof_152) := by
           gcongr; linarith [Real.add_one_le_exp (Z ^ 2)]
       _ = Real.exp (Z ^ 2 + ((Z ^ gam_2) ^ 5) ^ realInProof_152 * realInProof_152) := (Real.exp_add _ _).symm
-      _ ≤ Real.exp (Z ^ primitiveElementConstantImpl) := by
+      _ ≤ Real.exp (Z ^ argumentInProof_152) := by
           rw [Real.exp_le_exp]
           have hV0 : 0 ≤ ((Z ^ gam_2) ^ 5) ^ realInProof_152 := by positivity
           linarith [mul_nonneg (show 0 ≤ Z - realInProof_152 - 1 by linarith) hV0, hGamEqBy_6, hGamEqBy_8]

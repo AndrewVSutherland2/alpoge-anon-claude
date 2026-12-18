@@ -103,7 +103,7 @@ theorem matrixLePow_5 (hQ : (q : ℝ) * sc.T ^ 10 ≤ Q) (hLogLePow_11 : Real.lo
   have cBImpl := ζ'.cell Q hQ hLogLePow_12 indepInProof_52 B X pairInProof_27
   have countableMvPolynomial := hMinGt.cell Q hQ hLogLePow_12 hMinGt_4 B X pairInProof_27
   have fx : IsFixedByStabilizer X (ζ.Y X) := ζ.fix X hX
-  have xEqZero : IsFixedByStabilizer X (ζ'.Y X) := ζ'.fix X hX
+  have argumentInProof_444 : IsFixedByStabilizer X (ζ'.Y X) := ζ'.fix X hX
   have isHomogeneousIdentity : IsFixedByStabilizer X (hMinGt.Y X) := hMinGt.fix X hX
   have hAuxBnd := hXInProof_5.rangeIoiLeMul w hB'
   have powBoundInProof_14 := indepInProof_52.rangeIoiLeMul w hB'
@@ -156,7 +156,7 @@ theorem matrixLePow_5 (hQ : (q : ℝ) * sc.T ^ 10 ≤ Q) (hLogLePow_11 : Real.lo
       _ ≤ 5 * S * t ^ 4 := by linarith only [hSt]
   have hα := filterLocal u x fx isAdicCompleteIdeal_2 nu casesZero (by
     rw [abs_le] at hAuxBnd xA ⊢; constructor <;> linarith only [hAuxBnd.1, hAuxBnd.2, xA.1, xA.2, hmarkedImpl])
-  have hβ := filterLocal v y xEqZero cBImpl normedFieldEqNorm ny (by
+  have hβ := filterLocal v y argumentInProof_444 cBImpl normedFieldEqNorm ny (by
     rw [abs_le] at powBoundInProof_14 ofApplyExtIffEq ⊢; constructor <;> linarith only [powBoundInProof_14.1, powBoundInProof_14.2, ofApplyExtIffEq.1, ofApplyExtIffEq.2, hmarkedImpl])
   have hμ := filterLocal z matrixInProof_8 isHomogeneousIdentity countableMvPolynomial nz nm (by
     rw [abs_le] at powBoundInProof_57 mM ⊢; constructor <;> linarith only [powBoundInProof_57.1, powBoundInProof_57.2, mM.1, mM.2, hmarkedImpl])
@@ -186,7 +186,7 @@ theorem matrixLePow_5 (hQ : (q : ℝ) * sc.T ^ 10 ≤ Q) (hLogLePow_11 : Real.lo
     linarith only [hγ.1, hγ.2, hα.1, hβ.1, hμ.1, hμ.2]
   have comapInProof_11 := matrixValueNonneg u v F nu normedFieldEqNorm hLamEqLamSubmodule hValueNonneg
   have nextCoeffInProof := matrixValueNonneg x y F casesZero ny hLamEqLamSubmodule (δ := 0) (by
-    rw [hSpanIdentity_2 x fx, hSpanIdentity_2 y xEqZero, hSpanIdentity_2 (x ⊞₂ y) (ShareDistSmulTheory.submoduleMatrixGt fx xEqZero)]; norm_num)
+    rw [hSpanIdentity_2 x fx, hSpanIdentity_2 y argumentInProof_444, hSpanIdentity_2 (x ⊞₂ y) (ShareDistSmulTheory.submoduleMatrixGt fx argumentInProof_444)]; norm_num)
   simp only [mul_zero, Real.sqrt_zero, add_zero] at nextCoeffInProof
   have detLaw : dist (y ⊞₂ F) (v ⊞₂ F) ≤ t ^ 4 := by rw [dist_comm, ← hBlockTriangularEqMatrix]; exact cBImpl
   have dX : dist (x ⊞₂ F) (u ⊞₂ F) ≤ t ^ 4 := by rw [dist_comm, ← hBlockTriangularEqMatrix]; exact isAdicCompleteIdeal_2
@@ -230,7 +230,7 @@ theorem matrixLePow_5 (hQ : (q : ℝ) * sc.T ^ 10 ≤ Q) (hLogLePow_11 : Real.lo
     have memComplSingletonIff_5 : (25000 : ℝ) ≤ S := le_trans (by norm_num) frameInProof_12
     linarith only [mul_le_mul_of_nonneg_left pointsInProof_17 h0, mul_le_mul_of_nonneg_left memComplSingletonIff_5 h0]
   have hx0 := hSpanIdentity_2 x fx
-  have hy0 := hSpanIdentity_2 y xEqZero
+  have hy0 := hSpanIdentity_2 y argumentInProof_444
   rw [abs_le] at comapInProof_11 nextCoeffInProof hHBIdentity hα hβ t1 t2 ⊢
   constructor <;> linarith only [comapInProof_11.1, comapInProof_11.2, nextCoeffInProof.1, nextCoeffInProof.2, hHBIdentity.1, hHBIdentity.2, hα.1, hα.2, hβ.1, hβ.2, t1.1, t1.2,
     t2.1, t2.2, c1, c2, p1, p2, hx0, hy0, hmarkedImpl, q1Impl, q2Impl, q3Impl, hA1, hA2, hSt, fin]

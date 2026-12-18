@@ -130,8 +130,8 @@ theorem wittVectorSupport : FactorialConditionMonicCondition_4 := by
         by_contra h
         push Not at h
         exact hcP (g₁ n (d * M) p (hB₁ ▸ hB) K (θ / d) (c P) (div_pos hθ hd) hcle h)
-      have hValueNeZero_18 : ω = fun _ => ω 0 := funext fun i => by rw [Subsingleton.elim i 0]
-      rw [hValueNeZero_18, submoduleDep_4, Submodule.mem_comap, AlgHom.toLinearMap_apply, depIffSupport_5, ← htrImpl] at hnot
+      have argumentInProof_431 : ω = fun _ => ω 0 := funext fun i => by rw [Subsingleton.elim i 0]
+      rw [argumentInProof_431, submoduleDep_4, Submodule.mem_comap, AlgHom.toLinearMap_apply, depIffSupport_5, ← htrImpl] at hnot
       push Not at hnot
       obtain ⟨J, hJImpl, hMapDomain⟩ := hnot
       refine ⟨z + Pi.single l (ω 0), fun i => ?_, fun i hi => ?_, b + mapDomain (elimInr_7 l) J, ?_,

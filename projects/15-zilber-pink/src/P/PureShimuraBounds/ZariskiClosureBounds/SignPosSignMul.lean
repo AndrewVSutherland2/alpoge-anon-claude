@@ -214,14 +214,14 @@ theorem mvPolynomialEqAdjoin {ι : Type} {s : Finset ι} {c v : ι → ℝ} {M B
     (b : ∀ j, |c j| ≤ M) (l : 1 ≤ M * |c i|) (k : s.card * (M * M) < B) : sign (∑ j ∈ s, c j * v j) = sign (c i) := by
   classical
   have M0 := (abs_nonneg _).trans (b i)
-  have constantZeroImpl : 0 < B := lt_of_le_of_lt (by positivity) k
+  have argumentInProof_141 : 0 < B := lt_of_le_of_lt (by positivity) k
   have : |∑ j ∈ s.erase i, c j * v j| < |c i| * v i := by
     refine ((Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ (M * (v i / B)) fun j n => ?_).trans
-      (nsmul_le_nsmul_left (mul_nonneg M0 (div_pos (v0 i) constantZeroImpl).le) Finset.card_erase_le))).trans_lt ?_
+      (nsmul_le_nsmul_left (mul_nonneg M0 (div_pos (v0 i) argumentInProof_141).le) Finset.card_erase_le))).trans_lt ?_
     · rw [abs_mul, abs_of_pos (v0 j)]
-      exact mul_le_mul (b j) ((le_div_iff₀' constantZeroImpl).2 (h j (Finset.mem_of_mem_erase n) (Finset.ne_of_mem_erase n))) (v0 j).le M0
+      exact mul_le_mul (b j) ((le_div_iff₀' argumentInProof_141).2 (h j (Finset.mem_of_mem_erase n) (Finset.ne_of_mem_erase n))) (v0 j).le M0
     · have c0 : 0 < |c i| := abs_pos.2 fun e => by rw [e] at l; norm_num at l
-      rw [nsmul_eq_mul, ← mul_assoc, ← mul_div_assoc, div_lt_iff₀ constantZeroImpl, mul_right_comm |c i|]
+      rw [nsmul_eq_mul, ← mul_assoc, ← mul_div_assoc, div_lt_iff₀ argumentInProof_141, mul_right_comm |c i|]
       refine mul_lt_mul_of_pos_right (lt_of_le_of_lt ?_ (mul_lt_mul_of_pos_left k c0)) (v0 i)
       nlinarith [mul_le_mul_of_nonneg_left l (mul_nonneg s.card.cast_nonneg M0)]
   rw [← Finset.add_sum_erase _ _ m]

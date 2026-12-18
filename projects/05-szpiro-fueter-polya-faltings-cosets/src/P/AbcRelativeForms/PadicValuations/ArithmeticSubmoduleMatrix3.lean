@@ -58,15 +58,15 @@ theorem valuationIdentityIdentity_112 {w : PrImpl L} {γ : L ≃ₐ[ℚ] L} (hγ
 
 theorem valuationIdentityIdentity_73 {w : PrImpl L} {γ : L ≃ₐ[ℚ] L} (hγ : ValuationCondition_2 w γ) {π : L} (hπ : valuationIdentity w π = 1)
     {y : L} (hy : y ≠ 0) : valuationIdentity w (γ y) = valuationIdentity w y * valuationIdentity w (γ π) := by
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h] at hπ
     simp [valuationIdentity] at hπ
   obtain ⟨n, hn | hn⟩ := Int.eq_nat_or_neg (valuationIdentity w y)
   · have h1 : valuationIdentity w y = valuationIdentity w (π ^ n) := by rw [valuationIdentityIdentity_19, hπ, hn, mul_one]
-    rw [valuationIdentityIdentity_112 hγ hy (pow_ne_zero                   n hValueNeZero) h1, map_pow, valuationIdentityIdentity_19, hn]
+    rw [valuationIdentityIdentity_112 hγ hy (pow_ne_zero                   n argumentInProof_428) h1, map_pow, valuationIdentityIdentity_19, hn]
   · have h1 : valuationIdentity w y⁻¹ = valuationIdentity w (π ^ n) := by rw [valuationIdentityIdentity_76 w hy, valuationIdentityIdentity_19, hπ, hn, mul_one, neg_neg]
-    have h2 := valuationIdentityIdentity_112 hγ (inv_ne_zero                 hy) (pow_ne_zero n hValueNeZero) h1
+    have h2 := valuationIdentityIdentity_112 hγ (inv_ne_zero                 hy) (pow_ne_zero n argumentInProof_428) h1
     rw [map_inv₀, valuationIdentityIdentity_76 w ((map_ne_zero              γ).2 hy), map_pow, valuationIdentityIdentity_19] at h2
     rw [hn]
     linear_combination -h2
@@ -80,13 +80,13 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_55
     unfold Arithmetic.WittVectorMethod.Core.valuationIdentity
     rw [hValuationLtOne]
     simp
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h] at hπ
     simp [Arithmetic.WittVectorMethod.Core.valuationIdentity] at hπ
   have hk : 0 < Arithmetic.WittVectorMethod.Core.valuationIdentity w (γ π) :=
-    Arithmetic.WittVectorMethod.NumberFieldSide.valuationIdentityPos_9 hγ hValueNeZero (by rw [hπ]; exact one_pos)
-  have h1 := Arithmetic.WittVectorMethod.NumberFieldSide.valuationIdentityIdentity_73 hγ hπ ((map_ne_zero γ.symm).2 hValueNeZero)
+    Arithmetic.WittVectorMethod.NumberFieldSide.valuationIdentityPos_9 hγ argumentInProof_428 (by rw [hπ]; exact one_pos)
+  have h1 := Arithmetic.WittVectorMethod.NumberFieldSide.valuationIdentityIdentity_73 hγ hπ ((map_ne_zero γ.symm).2 argumentInProof_428)
   rw [AlgEquiv.apply_symm_apply, hπ] at h1
   have hk1Impl : Arithmetic.WittVectorMethod.Core.valuationIdentity w (γ π) = 1 := by
     have ha : 1 ≤ Arithmetic.WittVectorMethod.Core.valuationIdentity w (γ.symm π) := by

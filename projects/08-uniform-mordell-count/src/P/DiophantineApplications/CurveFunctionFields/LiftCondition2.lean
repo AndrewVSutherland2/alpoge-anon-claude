@@ -65,7 +65,7 @@ private theorem encardLeCard_5 {α β : Type} (f : α → β) (T : Finset β) {m
       _ ≤ m + (T.card : ℕ∞) * m := add_le_add (hm b) ih
       _ = ((T.card + 1 : ℕ) : ℕ∞) * m := by push_cast; ring
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (k x : ℕ) : x ≤ G^[k] x := by
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k x : ℕ) : x ≤ G^[k] x := by
   induction k generalizing x with
   | zero => rfl
   | succ k ih =>

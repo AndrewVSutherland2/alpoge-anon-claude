@@ -69,22 +69,22 @@ private theorem algOfSize_102 {G : ℕ → ℕ} (hs : SizeCalculus.ModelConditio
   simp only [Int.cast_zero, Int.cast_one] at h0 h1
   exact ⟨hmul, hinv, h0, h1⟩
 
-private theorem algOfSize_24 {G : ℕ → ℕ} (hs : SizeCalculus.ModelCondition G) (filterInProof_55 : ValuationCondition G) (X : EtaleCoordinates)
+private theorem algOfSize_24 {G : ℕ → ℕ} (hs : SizeCalculus.ModelCondition G) (filterInProof_55 : IsGrowthFunction G) (X : EtaleCoordinates)
     (hind : AlgebraicIndependent ℚ X.y) {d : ℕ} {a b : X.K} (ha : AlgOfSize d X.y a)
     (hb : AlgOfSize d X.y b) : AlgOfSize (G (G d)) X.y (a / b) := by
   have hi := (algOfSize_102 hs X hind hb hb).2.1
   rw [div_eq_mul_inv]
-  exact (algOfSize_102 hs X hind (algOfSize ha (filterInProof_55.valuationStrictBound_2 d).le) hi).1
+  exact (algOfSize_102 hs X hind (algOfSize ha (filterInProof_55.lt_apply d).le) hi).1
 
 private theorem algOfSizeDet {G : ℕ → ℕ} (hs : SizeCalculus.ModelCondition G) (X : EtaleCoordinates)
     (hind : AlgebraicIndependent ℚ X.y) {d r : ℕ} (hr : r ≤ d) (M : Matrix (Fin r) (Fin r) X.K)
     (hM : ∀ a b, AlgOfSize d X.y (M a b)) : AlgOfSize (G d) X.y M.det :=
   (hs.2.1 (indepInProof_26 X hind) d (Fin r)).2 M (by simpa using hr) hM
 
-private theorem algOfSize_56 {G : ℕ → ℕ} (hs : SizeCalculus.ModelCondition G) (filterInProof_55 : ValuationCondition G) (X : EtaleCoordinates)
+private theorem algOfSize_56 {G : ℕ → ℕ} (hs : SizeCalculus.ModelCondition G) (filterInProof_55 : IsGrowthFunction G) (X : EtaleCoordinates)
     (hind : AlgebraicIndependent ℚ X.y) {d r : ℕ} (hr : r ≤ d) (M : Matrix (Fin r) (Fin r) X.K)
     (hM : ∀ a b, AlgOfSize d X.y (M a b)) (a b : Fin r) : AlgOfSize (G^[4] d) X.y (M⁻¹ a b) := by
-  have hd : d ≤ G d := (filterInProof_55.valuationStrictBound_2 d).le
+  have hd : d ≤ G d := (filterInProof_55.lt_apply d).le
   obtain ⟨-, -, h0, h1⟩ := algOfSize_102 hs X hind (hM a a) (hM a a)
   have hM' : ∀ p q, AlgOfSize (G d) X.y (M p q) := fun p q => algOfSize (hM p q) hd
   have mulLeAdd : ∀ p q, AlgOfSize (G d) X.y (M.updateRow b (Pi.single a 1) p q) := by
@@ -98,7 +98,7 @@ private theorem algOfSize_56 {G : ℕ → ℕ} (hs : SizeCalculus.ModelCondition
   have hadj := algOfSizeDet hs X hind (hr.trans hd) _ mulLeAdd
   have hdetImpl := algOfSizeDet hs X hind (hr.trans hd) M hM'
   have hinv := (algOfSize_102 hs X hind hdetImpl hdetImpl).2.1
-  have := (algOfSize_102 hs X hind hinv (algOfSize hadj (filterInProof_55.valuationStrictBound_2 _).le)).1
+  have := (algOfSize_102 hs X hind hinv (algOfSize hadj (filterInProof_55.lt_apply _).le)).1
   rw [Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv', Matrix.adjugate_apply]
   exact this
 
@@ -232,15 +232,15 @@ theorem liftCondition_127 : LiftCondition_102 := by
   intro maximalIdealEqLog leading G G' hG hs hvalImpl hderImpl hvol injectiveWord valuationWithZero_4 X E Φ r n k m g v i y Λ η J pNat_3 hΦ
     transcendentalAlgebraMap_9 hFindEqBy orderInProof_44 hEqInProof_42 hy hlowImpl hNeInProof
   classical
-  have filterInProof_55 : ValuationCondition G := hG.1
+  have filterInProof_55 : IsGrowthFunction G := hG.1
   have hlev : ∀ j ≤ 99, G^[j] g ≤ G' g := fun j hj => hG.le le_rfl hj
-  have hmono : ∀ {j j' : ℕ}, j ≤ j' → G^[j] g ≤ G^[j'] g := fun h => filterInProof_55.powLeSize h le_rfl
+  have hmono : ∀ {j j' : ℕ}, j ≤ j' → G^[j] g ≤ G^[j'] g := fun h => filterInProof_55.iterate_mono h le_rfl
   have heightLeFinrank : X.CardNatAbsCondition g := pNat_3.1
   have hind : AlgebraicIndependent ℚ X.y := (heightLeFinrank : SizedImpl g X.toFieldCharZeroCharZeroContractionData X.y X.c X.w).indep
   have hsg : X.s ≤ g := by have := (heightLeFinrank : SizedImpl g X.toFieldCharZeroCharZeroContractionData X.y X.c X.w).card_le; omega
   have hgen : AlgOfSizeCondition (G' g) X.y X.z := pNat_3.2.2.2
   have hPowIdentity_881 : ∀ j ≤ 98, X.IntermediateFieldValMaskMaskData (G^[j] g) (G (G^[j] g)) J := fun j hj =>
-    sizeDim X pNat_3 (filterInProof_55.bLePow j g)
+    sizeDim X pNat_3 (filterInProof_55.le_iterate j g)
       (by rw [← Function.iterate_succ_apply' G j g]; exact hlev _ (by omega))
   have hOrder_7 : X.IntermediateFieldValMaskMaskData g (G g) J := hPowIdentity_881 0 (by omega)
   have hPolynomialDistinct_5 := hderImpl X g (Fin r) v heightLeFinrank transcendentalAlgebraMap_9
@@ -251,11 +251,11 @@ theorem liftCondition_127 : LiftCondition_102 := by
   have eqnCutSubIff : ∀ j, AlgOfSize g X.y (t j) := fun j => hΦ.1.2 _ (hMvPolynomialIdentity_64 j)
   have htA : ∀ j, t j ∈ X.z.A := fun j => X.mem.2.2 (i j)
   have hValuationDistinct_18 : ∀ j, X.z.val (t j) ≠ 0 := fun j => ((hvalImpl X g J).2 hOrder_7 (t j) (eqnCutSubIff j)).1 (ht0Impl j)
-  have hnk : n * k ≤ G^[1] g := filterInProof_55.mulLeMax (i := 0) (by simp; omega) (by simp; omega)
+  have hnk : n * k ≤ G^[1] g := filterInProof_55.mul_le_iterate_succ (i := 0) (by simp; omega) (by simp; omega)
   have hsum : ∀ p : Fin n → ℕ, (∀ j, p j ≤ k) → ∑ j, p j ≤ G^[1] g := fun p hp =>
     le_trans (by simpa using Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => hp j) hnk
   have hAlgOfSizeIdentity_51 : ∀ j, AlgOfSize (G^[1] g) X.y (t j) := fun j =>
-    algOfSize (eqnCutSubIff j) (filterInProof_55.bLePow 1 g)
+    algOfSize (eqnCutSubIff j) (filterInProof_55.le_iterate 1 g)
   have hOrder_11 : ∀ p q : Fin n → ℕ, (∀ j, p j ≤ k) → (∀ j, q j ≤ k) →
       AlgOfSize (G^[7] g) X.y ((∏ j, t j ^ p j) / ∏ j, t j ^ q j) := fun p q hp hq =>
     algOfSize (algOfSize_61 hs (indepInProof_26 X hind) t ht0Impl hAlgOfSizeIdentity_51 p q (hsum p hp) (hsum q hq))
@@ -283,9 +283,9 @@ theorem liftCondition_127 : LiftCondition_102 := by
     rwa [e] at this
   have hMf : ∀ f : X.K, f ∈ Φ → ∀ a, AlgOfSize (G^[3] g) X.y (v a f / f) := fun f hf a =>
     algOfSize_24 hs filterInProof_55 X hind (hPolynomialDistinct_5.2.1 a f (hΦ.1.2 f hf))
-      (algOfSize (hΦ.1.2 f hf) (filterInProof_55.valuationStrictBound_2 g).le)
+      (algOfSize (hΦ.1.2 f hf) (filterInProof_55.lt_apply g).le)
   have frameInProof_24 : G^[7] g ≤ G' g := hlev 7 (by norm_num)
-  have hGLeSize : g ≤ G^[7] g := filterInProof_55.bLePow 7 g
+  have hGLeSize : g ≤ G^[7] g := filterInProof_55.le_iterate 7 g
   have hValuation_3 : ∀ x, AlgOfSize (G^[7] g) X.y x → x ∈ X.z.A := fun x hx =>
     hgen x (algOfSize hx frameInProof_24)
   have hPowEqSizeBound : X.CardNatAbsCondition (G^[7] g) := sizeBound_2 X heightLeFinrank hGLeSize
@@ -307,8 +307,8 @@ theorem liftCondition_127 : LiftCondition_102 := by
     refine Finset.card_image_le.trans ?_
     rw [Finset.card_univ, Fintype.card_prod, Fintype.card_finset, Fintype.card_fun,
       Fintype.card_fin, Fintype.card_fin]
-    exact (filterInProof_55.mulLeMax (i := 1) (filterInProof_55.powLeExp (i := 0) (by simp; omega))
-      (filterInProof_55.derivIdealSheafIterate_pow_le (i := 0) (by simp; omega) (by simp; omega))).trans (hmono (by norm_num))
+    exact (filterInProof_55.mul_le_iterate_succ (i := 1) (filterInProof_55.powLeExp (i := 0) (by simp; omega))
+      (filterInProof_55.pow_le_iterate_succ (i := 0) (by simp; omega) (by simp; omega))).trans (hmono (by norm_num))
   obtain ⟨Φ', latticeInProof_18, hsub, hAevalEqPow⟩ := valuationWithZero_4 X E Φ S r m (G^[7] g) v J (hPowIdentity_881 7 (by norm_num))
     (unfoldInProof_2 X hΦ hGLeSize) hPowEqArithmetic ⟨hcardS, fun x hx => by
       obtain ⟨p, -, rfl⟩ := Finset.mem_image.1 hx
@@ -316,7 +316,7 @@ theorem liftCondition_127 : LiftCondition_102 := by
   obtain ⟨hv₁, hSupportEqBy, -, -⟩ := hvol X E Φ g (Fin r) v J hOrder_7 hΦ transcendentalAlgebraMap_9
   obtain ⟨hv', hfin', -, -⟩ := hvol X E Φ' (G (G^[7] g)) (Fin r) v J
     (by rw [hMap_15]; exact hPowIdentity_881 8 (by norm_num)) latticeInProof_18
-    (arithmeticInProof_55 X transcendentalAlgebraMap_9 (by rw [hMap_15]; exact filterInProof_55.bLePow 8 g))
+    (arithmeticInProof_55 X transcendentalAlgebraMap_9 (by rw [hMap_15]; exact filterInProof_55.le_iterate 8 g))
   refine ⟨Φ', unfoldInProof_2 X latticeInProof_18 (by rw [hMap_15]; exact hlev 8 (by norm_num)), hsub, ?_⟩
   have hOverBound : ∀ w x, surjectiveIffValuation w x = elimPadicNorm w x := maximalIdealEqLog.1
   have quotientGroup : ∀ w x, 0 ≤ elimPadicNorm w x := fun w x => by rw [← hOverBound]; exact (surjectiveIffValuation w).nonneg _
@@ -339,7 +339,7 @@ theorem liftCondition_127 : LiftCondition_102 := by
     have hAlgOfSizeIdentity_23 : ∀ p q, AlgOfSize (G^[7] g) X.y (C p q) := fun p q => by
       rw [← hMatrixIdentity_37]
       have := algOfSize_56 hs filterInProof_55 X hind (d := G^[3] g)
-        ((hrs.trans hsg).trans (filterInProof_55.bLePow 3 g)) Mf hAlgOfSizeIdentity_71 p q
+        ((hrs.trans hsg).trans (filterInProof_55.le_iterate 3 g)) Mf hAlgOfSizeIdentity_71 p q
       rwa [← Function.iterate_add_apply] at this
     have hCoeffEqMulPos : ∀ p q, Mf p q ∈ X.z.A := fun p q =>
       hValuation_3 _ (algOfSize (hAlgOfSizeIdentity_71 p q) (hmono (by norm_num)))
@@ -452,8 +452,8 @@ theorem liftCondition_127 : LiftCondition_102 := by
       _ = n * (η * J) := by simp
   have hN : ((Fintype.card (Fin m → Fin r) : ℝ) * Fintype.card (Fin n → Fin k)) ≤ G' g := by
     have h1 : r ^ m * k ^ n ≤ G' g :=
-      (filterInProof_55.mulLeMax (i := 1) (filterInProof_55.derivIdealSheafIterate_pow_le (i := 0) (by simp; omega) (by simp; omega))
-        (filterInProof_55.derivIdealSheafIterate_pow_le (i := 0) (by simp; omega) (by simp; omega))).trans (hlev 2 (by norm_num))
+      (filterInProof_55.mul_le_iterate_succ (i := 1) (filterInProof_55.pow_le_iterate_succ (i := 0) (by simp; omega) (by simp; omega))
+        (filterInProof_55.pow_le_iterate_succ (i := 0) (by simp; omega) (by simp; omega))).trans (hlev 2 (by norm_num))
     simp only [Fintype.card_fun, Fintype.card_fin]
     exact_mod_cast h1
   have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k

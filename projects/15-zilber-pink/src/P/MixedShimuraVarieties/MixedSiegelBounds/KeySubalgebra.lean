@@ -10,7 +10,7 @@ namespace MixedShimura.NumberFieldFinrankCondition_4
 open PureShimura SubmoduleFinAttributeCandData
 open SiegelModularVarieties (IdealIndRenameBindData Pt)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast rtImpl ht simpAllOneNeZero subNeIffGt closedBallMembership)
-open PureShimuraBounds (IsAlgebraicSubringCondition A ContainsSpecialLinearImpl casesZero)
+open PureShimuraBounds (IsAlgebraicSubringCondition A IsLarge casesZero)
 open OptimalSubvarieties (ElimInlCondition_2)
 open Module (finrank)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -28,14 +28,14 @@ theorem aevalIdentity_906 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCan
     (sz : OptimalSubvarieties.TotalDegreeCondition (OptimalSubvarieties.detNeAlgebraMap g 𝔲 ⊔ closedBallMembership ⊥ T) N) (n2Impl : B.E.LieMvPolynomialCondition (B.E.lieMvPolynomial (B.filterInProof_4 p)) N₁) : EncArrTopEncData M (aevalIdentity_2 M 𝔲 p) (N + N₁) := by
   have e1 : B.filterInProof_4 (T, p.2) = B.filterInProof_4 p := by
     obtain ⟨s, -, rfl⟩ := (((a.l.extInProof_3 g r).2.2 _ pm.1).2.2.2.2.2 𝔲 hu).2.2.2.le subgroupInProof
-    exact congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2) (Matrix.ext fun i j => by simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6])
+    exact congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2) (Matrix.ext fun i j => by simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock])
   obtain ⟨U, u1, primrecGtUnpair, wittVector⟩ := (((TorCondition.mulIdentityAndCongrRight b.lv b.addBound_3 b.dimInProof_3 b.mulVecLinArithmeticAction b.alg _ 3 _ _ _ three_pos dvd_rfl (Z.subringInProof.b3Impl (S.C B.E)) rfl).2 _ (filterMembership_2 pm)).2.2 _).1 n2Impl
   obtain ⟨w1Impl, w2Impl⟩ := submoduleSubmoduleInclusion_2 a.l hu pm.1 subgroupInProof (OptimalSubvarieties.ThetaGaloisOrbits.lieBound a.l OptimalSubvarieties.ThetaGaloisOrbits.subInProof_68 subgroupInProof.1).1 le_rfl
   have submoduleExpSym := ((b.dimInProof_3 _ _ _ (SubmoduleCondition_4.submoduleSubmoduleIdentity (b.addBound_3 _ _ _ (SubmoduleCondition_4.submoduleSubmoduleIdentity u1)).2.2.2.2.1)).2.1 U (SubmoduleCondition_4.submoduleSubmoduleIdentity u1)
     fun y m => ⟨m.1, SubmoduleCondition_4.submoduleBound (sInf_le u1.2) m.2⟩).2 primrecGtUnpair.le
   refine ⟨(_, U), (T, p.2), ⟨w1Impl, e1 ▸ u1⟩, ⟨OptimalSubvarieties.prodLeDegree sz (by omega), N₁, by omega, wittVector⟩, ?_⟩
   simp only [aevalIdentity_2, submoduleSubmodule, lieInProof_2, w2Impl, submoduleExpSym, e1]
-theorem finrankBound_101 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) {R : ℕ} (b : ContainsSpecialLinearImpl R) (k : snocLast) [NumberField k] : ∃ (K : snocLast) (_ : NumberField K), k ≤ K ∧
+theorem finrankBound_101 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) {R : ℕ} (b : IsLarge R) (k : snocLast) [NumberField k] : ∃ (K : snocLast) (_ : NumberField K), k ≤ K ∧
     (∀ z, IsAlgebraicSubringCondition R z → z ∈ K) ∧ finrank ℚ K ≤ finrank ℚ k * A 1 R := by
   obtain ⟨-, -, ζ, -, isIntegralInProof, ez, -, totalDegreeEqElim⟩ := fl R {z | IsAlgebraicSubringCondition R z} b fun _ u => u
   haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {z : ℂ | IsAlgebraicSubringCondition R z}) :=
@@ -43,7 +43,7 @@ theorem finrankBound_101 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCon
   haveI := OptimalSubvarieties.EffectiveLieBounds.existsNumberFieldFinrank (IntermediateField.adjoin ℚ {z : ℂ | IsAlgebraicSubringCondition R z})
   exact ⟨k ⊔ _, OptimalSubvarieties.EffectiveLieBounds.existsNumberFieldFinrank _, le_sup_left, fun z u => le_sup_right (a := k) (IntermediateField.subset_adjoin ℚ {z : ℂ | IsAlgebraicSubringCondition R z} u),
     (IntermediateField.finrank_sup_le _ _).trans (Nat.mul_le_mul_left _ totalDegreeEqElim.1)⟩
-theorem powBoundInProof_1447 {b c e : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl b) (h : e ≤ b) (h' : c ≤ A 1 b) : ∃ n ≤ A 20 b, ∀ X : ℝ, 2 ≤ X →
+theorem powBoundInProof_1447 {b c e : ℕ} (factorialBoundIdentity : IsLarge b) (h : e ≤ b) (h' : c ≤ A 1 b) : ∃ n ≤ A 20 b, ∀ X : ℝ, 2 ≤ X →
     0 ≤ X ^ e + b * (X * c) ^ b ∧ X ^ e + b * (X * c) ^ b ≤ X ^ n :=
   have : b ≤ b := le_rfl
   ((ElimInlCondition_2.idImpl.pow e).add ((ElimInlCondition_2.const b).mul ((ElimInlCondition_2.idImpl.mul (ElimInlCondition_2.const c)).pow b))).matrixAckMembership (by
@@ -54,7 +54,7 @@ theorem keySubalgebra (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonic
   replace pm : p ∈ i.B.X i.r := pm
   have grImpl := pxImpl.grImpl.tosubmoduleCompletion
   have hAckBound : 65536 ≤ R := h.2.1.1
-  have bindEqAlgebraMap : ContainsSpecialLinearImpl (F R) := hAckBound.trans (MixedShimuraBounds.rStrictBound grImpl R).le
+  have bindEqAlgebraMap : IsLarge (F R) := hAckBound.trans (MixedShimuraBounds.rStrictBound grImpl R).le
   have expLeNorm : PureShimuraBounds.subringInProof 3 R := ⟨three_pos, dvd_rfl, by omega⟩
   have n1 := i.𝒟.model.ne _ pm.1
   have n2Impl := ((S.C i.B.D).base M lv.1

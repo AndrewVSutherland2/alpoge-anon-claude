@@ -421,14 +421,14 @@ theorem normLeIsNilpotent {l : ℕ} [Fact l.Prime] (h Z : MatrixMvPolynomialCond
         (IsNilpotent.exp (s • ad L ℚ_[l] Z) * lam ^ (2 * n * B) * ϑ)⁻¹) := by
   set t : ℚ_[l] := (l : ℚ_[l]) ^ e with htdef
   have hl1Impl : (1 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).one_lt
-  have hAlgebraMapNeZero : (0 : ℝ) < l := zero_lt_one.trans hl1Impl
+  have argumentInProof_405 : (0 : ℝ) < l := zero_lt_one.trans hl1Impl
   have hnl : ‖(l : ℚ_[l])‖ = (l : ℝ)⁻¹ := Padic.norm_p
   have hnt : ‖t‖ = ((l : ℝ)⁻¹) ^ e := by rw [htdef, norm_pow, hnl]
   have ht0Impl : t ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : l.Prime).ne_zero)
   have hinv1 : (l : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hl1Impl
-  have ht1Impl : ‖t‖ < 1 := by rw [hnt]; exact pow_lt_one₀ (inv_nonneg.2 hAlgebraMapNeZero.le) hinv1 he.ne'
+  have ht1Impl : ‖t‖ < 1 := by rw [hnt]; exact pow_lt_one₀ (inv_nonneg.2 argumentInProof_405.le) hinv1 he.ne'
   have htlImpl : ‖t‖ ≤ (l : ℝ)⁻¹ := by
-    rw [hnt]; exact pow_le_of_le_one (inv_nonneg.2 hAlgebraMapNeZero.le) hinv1.le he.ne'
+    rw [hnt]; exact pow_le_of_le_one (inv_nonneg.2 argumentInProof_405.le) hinv1.le he.ne'
   have conjInProof_3 : T * ad L ℚ_[l] h = ad L ℚ_[l] h * T := by have := hT.2 h; rwa [intermediateFieldInProof_131] at this
   have hNatDegreeIdentity_2 : ∀ a b, w a ≠ w b → (idealAddSubmonoid_3 * T * Q) a b = 0 := by
     intro a b hab
@@ -567,8 +567,8 @@ theorem normLeIsNilpotent {l : ℕ} [Fact l.Prime] (h Z : MatrixMvPolynomialCond
   have hρ : ‖t‖ ^ m * (R ^ n * R ^ n) ≤ 1 := by
     rw [hCardLeR]
     calc ‖t‖ ^ m * (l : ℝ) ^ m ≤ ((l : ℝ)⁻¹) ^ m * (l : ℝ) ^ m :=
-          mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) htlImpl m) (pow_nonneg hAlgebraMapNeZero.le _)
-      _ = 1 := by rw [← mul_pow, inv_mul_cancel₀ hAlgebraMapNeZero.ne', one_pow]
+          mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) htlImpl m) (pow_nonneg argumentInProof_405.le _)
+      _ = 1 := by rw [← mul_pow, inv_mul_cancel₀ argumentInProof_405.ne', one_pow]
   have hfac : 0 ≤ (n : ℝ) * ((n : ℝ) * (etaleCoordinates * K1) * etaleCoordinates) := mulNonneg_15 (mulNonneg_15 hCE hK1) hCE
   calc (n : ℝ) * ((n : ℝ) * (etaleCoordinates * R ^ n * ((n : ℝ) * ((n : ℝ) * (countableAlgebraicNumbers * (‖t‖ ^ m * ratFunc_6)) * hQInProof_11))) * (etaleCoordinates * R ^ n))
       = (n : ℝ) * ((n : ℝ) * (etaleCoordinates * K1) * etaleCoordinates) * (‖t‖ ^ m * (R ^ n * R ^ n)) := by simp only [K1]; ring

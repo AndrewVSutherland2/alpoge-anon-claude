@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2.HermiteCondition
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2.HermiteCondition
 
 
 open NumberField IsDedekindDomain
@@ -95,4 +95,4 @@ theorem existsGalIsArithFrobAt {p : ℕ} (hp : p.Prime) {Q : Ideal (𝓞 M)}
     Ideal.finiteQuotientOfFreeOfNeBot Q (pNeBot hp hQ)
   exact IsArithFrobAt.exists_of_isInvariant ℤ Gal(M/ℚ) Q
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2.HermiteCondition
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2.HermiteCondition

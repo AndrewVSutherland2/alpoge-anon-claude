@@ -196,8 +196,8 @@ theorem bGtTaylor : TopologicalSpaceNcardCondition := by
       simp only [hG, norm_div, norm_mul, norm_pow, hEvalEqAeval_2]
     have hd : ∀ᶠ w in 𝓝 t, DifferentiableAt ℂ G w := by
       filter_upwards [han.eventually_analyticAt, P.continuous.continuousAt.eventually_ne hEvalGtElim]
-        with w hw hMvPolynomialEqZero_2
-      exact ((hw.differentiableAt.pow 2).mul (Q.differentiableAt.pow _)).div P.differentiableAt hMvPolynomialEqZero_2
+        with w hw argumentInProof_415
+      exact ((hw.differentiableAt.pow 2).mul (Q.differentiableAt.pow _)).div P.differentiableAt argumentInProof_415
     have evalRingHomInProof_6 : ‖G t‖ = F s := by
       rw [hNormEqEval, hh, ← ht]
       rfl

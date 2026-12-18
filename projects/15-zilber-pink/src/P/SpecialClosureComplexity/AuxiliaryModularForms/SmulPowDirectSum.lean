@@ -115,9 +115,9 @@ theorem mulMembership_58 (a : MvPolynomialIsHomogeneousCondition L G) (h : v ∈
   (singleIdentity_8 (toLin'.toLinearMap ∘ₗ matrixInProof_14 L ℚ_[l]) h h').imp fun R e m => by
     rw [smul_pow, smul_mulVec, (succPowSucc a m).colIdentity, matrixIdentity_13]; exact e m
 theorem valueEqZero_1360 (a : MvPolynomialIsHomogeneousCondition L G) (u : G * G' = 1) (h : v ∈ B1Impl (c • G)) (h' : w ∈ B1Impl (c' • G)) (d : 1 < ‖c * c'‖) :
-    v ⬝ᵥ isKillingDistinct L ℚ_[l] *ᵥ w = 0 := by_contra fun z => by
-  obtain ⟨R, e⟩ := singleIdentity_8 (toBilin' (isKillingDistinct L ℚ_[l])) h h'
-  obtain ⟨m, p⟩ := pow_unbounded_of_one_lt (R / ‖v ⬝ᵥ isKillingDistinct L ℚ_[l] *ᵥ w‖) d
+    v ⬝ᵥ killingMatrix L ℚ_[l] *ᵥ w = 0 := by_contra fun z => by
+  obtain ⟨R, e⟩ := singleIdentity_8 (toBilin' (killingMatrix L ℚ_[l])) h h'
+  obtain ⟨m, p⟩ := pow_unbounded_of_one_lt (R / ‖v ⬝ᵥ killingMatrix L ℚ_[l] *ᵥ w‖) d
   have := e m
   rw [toBilin'_apply', mulVec_mulVec, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, ← mul_assoc,
     (succPowSucc a m).isKillingDistinct (pow_mul_pow_eq_one m u), norm_smul, norm_pow] at this
@@ -158,15 +158,15 @@ theorem traceLePow_4 {e : ℕ} (e0 : 0 < e) {R : ℝ} (h : ∀ m, ‖(g ^ e) ^ m
 theorem lamEqResidue {V : ℤ → Submodule ℚ_[l] (MatrixMvPolynomialCondition n ℚ_[l])} (t : ⨆ i, V i = ⊤) {A B : FlipCondition n ℚ_[l]}
     (e : ∀ i, ∀ w ∈ V i, A *ᵥ w = B *ᵥ w) : A = B := mulVec_injective
   (funext fun w => (t.ge.trans (iSup_le (a := LinearMap.eqLocus A.mulVecLin B.mulVecLin) e)) (x := w) trivial)
-theorem evalLeUniv {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {V : ℤ → Submodule ℚ_[l] (MatrixMvPolynomialCondition n ℚ_[l])} (t : ⨆ i, V i = ⊤)
-    (o : ∀ i j, i + j ≠ 0 → ∀ v ∈ V i, ∀ w ∈ V j, v ⬝ᵥ isKillingDistinct L ℚ_[l] *ᵥ w = 0)
+theorem evalLeUniv {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {V : ℤ → Submodule ℚ_[l] (MatrixMvPolynomialCondition n ℚ_[l])} (t : ⨆ i, V i = ⊤)
+    (o : ∀ i j, i + j ≠ 0 → ∀ v ∈ V i, ∀ w ∈ V j, v ⬝ᵥ killingMatrix L ℚ_[l] *ᵥ w = 0)
     (colIdentity : ∀ i j, ∀ v ∈ V i, ∀ w ∈ V j, ad L ℚ_[l] v *ᵥ w ∈ V (i + j)) : ∃ h, ∀ i, V i ≤ submoduleInProof_3 (ad L ℚ_[l] h) i := by
   classical
   have ind : iSupIndep V := fun i => Submodule.disjoint_def.2 fun w p q => by
-    have k : ∀ j, V j ≤ LinearMap.ker (LinearMap.flip (toBilin' (isKillingDistinct L ℚ_[l])) w) := fun j v m => by
+    have k : ∀ j, V j ≤ LinearMap.ker (LinearMap.flip (toBilin' (killingMatrix L ℚ_[l])) w) := fun j v m => by
       rw [LinearMap.mem_ker, LinearMap.flip_apply]
       by_cases s : j + i = 0
-      · exact iSup₂_le (a := LinearMap.ker (toBilin' (isKillingDistinct L ℚ_[l]) v))
+      · exact iSup₂_le (a := LinearMap.ker (toBilin' (killingMatrix L ℚ_[l]) v))
           (fun k s' x y => (toBilin'_apply' _ _ _).trans (o j k (by omega) v m x y)) q
       · rw [toBilin'_apply']; exact o j i s v m w p
     refine eq_zero_of_mulVec_eq_zero (detNeZero hJImpl) (dotProduct_eq_zero_iff.1 fun v => ?_)
@@ -206,7 +206,7 @@ theorem commuteLeR (t : ⨆ i, VsImpl G G' i = ⊤) {A σ : FlipCondition n ℚ_
   rw [cm.mul_pow, ← mulVec_mulVec, this, mulVec_smul, ← smul_mulVec, ← smul_pow]
   exact e k
 
-theorem mulEqSubring {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (a : MvPolynomialIsHomogeneousCondition L g) (u : g * g' = 1) : ∃ (e : ℕ) (h : MatrixMvPolynomialCondition n ℚ_[l]) (s k k' : FlipCondition n ℚ_[l]) (R : ℝ),
+theorem mulEqSubring {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (a : MvPolynomialIsHomogeneousCondition L g) (u : g * g' = 1) : ∃ (e : ℕ) (h : MatrixMvPolynomialCondition n ℚ_[l]) (s k k' : FlipCondition n ℚ_[l]) (R : ℝ),
     0 < e ∧ ⨆ i, submoduleInProof_3 (ad L ℚ_[l] h) i = ⊤ ∧ Lie.IsUnitCondition L s ∧ (∀ w ∈ submoduleInProof_3 (ad L ℚ_[l] h) 0, s *ᵥ w = w) ∧ MvPolynomialIsHomogeneousCondition L k' ∧ k' * k = 1 ∧
       Commute s k ∧ g ^ e = s * k ∧ ∀ m, ‖k' ^ m‖ ≤ R ∧ ‖k ^ m‖ ≤ R := by
   classical

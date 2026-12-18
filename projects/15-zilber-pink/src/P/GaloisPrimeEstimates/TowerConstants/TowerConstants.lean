@@ -126,7 +126,7 @@ private lemma depthBound_8 {m : ℕ} (hm : 12 ≤ m) (A a : ℕ) {y : ℝ} (hy :
     linarith
 
 def towerConstants_2 {g : TendstoFinsetSumCondition} {L m A k : ℕ} {wd : ℝ} {r : ℕ → ℝ} {iA tA : ℕ → ℕ}
-    (h : MGeValuePosKPosMGeData g L m A k wd r iA tA) (α a : ℕ) (hα : α < A) : TowerConstantsImpl g L where
+    (h : MGeValuePosKPosMGeData g L m A k wd r iA tA) (α a : ℕ) (hα : α < A) : AntitoneWindowProfile g L where
   finiteTypeEqSpec := depthInProof_3 g L m A k wd (r α) (tA α) a
   anti := antitoneInProof_22.antitoneInProof_17 h hα a
   flat := by
@@ -276,7 +276,7 @@ theorem depthLeTowerConstants {α a : ℕ} (hα : α < A) (ha : a < A) {μ : ℝ
   have hupImpl : μ ≤ g.β * Real.exp ((i₀ + 1 : ℝ) * g.η) := by exact_mod_cast hspec
   have hILeK : i₀ < g.K := by omega
   have hft : (towerConstants_2 h α a hα).rangeIndicator μ = (depthInProof_3 g L m A k wd (r α) (tA α) a i₀ : ℝ) := by
-    simp only [TowerConstantsImpl.rangeIndicator, towerConstants_2, not_le.mpr hByIdentity_67, ↓reduceIte]
+    simp only [AntitoneWindowProfile.rangeIndicator, towerConstants_2, not_le.mpr hByIdentity_67, ↓reduceIte]
     rw [Finset.sum_eq_single i₀]
     · have hmem : μ ∈ g.tendstoGtElimDistinct i₀ := by
         simp only [TendstoFinsetSumCondition.tendstoGtElimDistinct, Set.mem_Ioc]

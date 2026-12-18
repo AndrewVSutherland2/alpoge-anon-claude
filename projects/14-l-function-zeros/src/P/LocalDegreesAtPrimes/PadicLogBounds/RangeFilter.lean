@@ -114,7 +114,7 @@ theorem submoduleEqSubmoduleSystem {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a
   unfold NodeInjInjectiveNodeData.submoduleInProof_106
   congr 1
   refine le_antisymm (submoduleSystemBound_20 F ha hu c n.2.le hQP) ?_
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.comapEqV, ← Matrix.mul_assoc, hb, SubmoduleSystem.Sub.comapSubmoduleEqTop]
+  rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.comapEqV, ← Matrix.mul_assoc, hb, SubmoduleSystem.Sub.comapEqTop]
 
 theorem submoduleEqMatrix_8 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k) (n : Fin (k * (2 * F.intermediateFieldFrame)))
     {idealAddSubmonoid_3 : Matrix (Fin (2 * F.intermediateFieldFrame) × Fin k) (Fin (k * (2 * F.intermediateFieldFrame))) ℚ}
@@ -129,15 +129,15 @@ theorem submoduleEqMatrix_8 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v �
       (k * (2 * F.intermediateFieldFrame))) ⊤).map (intMatrixCast ℚ F.matrixInProof_40 * F.matrixInProof_16 a) = SubmoduleSystem.Sub.map (polyMulMatrix (∏ m ∈ Finset.range n,
         F.ProjectiveVarietiesCondition_3 a c m) (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame))) (⊤ : A.M.Sub (Fin (k * (2 * F.intermediateFieldFrame) - n))) := by
     rw [SubmoduleSystem.Sub.hIdentity, ← Matrix.mul_assoc, hPQ, Matrix.one_mul]
-  have e3Impl := QuotKerEquivRangeSymmApplyImageTheory.comapSubmoduleIdentity_85 F ha hu c n (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame)) (by omega)
-  rw [submoduleEqSubmoduleSystem F ha hu c n hQP hPQ, SubmoduleSystem.Sub.comapSubmoduleIdentity hPQ hQP, SubmoduleSystem.Sub.comapSubmoduleIdentity_3,
-    ← SubmoduleSystem.Sub.comapSubmoduleIdentity hPQ hQP, ← SubmoduleSystem.Sub.comapSubmoduleIdentity hPQ hQP, e1, e2, ← e3Impl, SubmoduleSystem.Sub.comapSubmoduleEqSub,
+  have e3Impl := QuotKerEquivRangeSymmApplyImageTheory.comapIdentity_85 F ha hu c n (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame)) (by omega)
+  rw [submoduleEqSubmoduleSystem F ha hu c n hQP hPQ, SubmoduleSystem.Sub.comapIdentity hPQ hQP, SubmoduleSystem.Sub.comapIdentity_3,
+    ← SubmoduleSystem.Sub.comapIdentity hPQ hQP, ← SubmoduleSystem.Sub.comapIdentity hPQ hQP, e1, e2, ← e3Impl, SubmoduleSystem.Sub.comapEqSub,
     inf_comm]
 
 theorem submoduleIdentity_205 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.intermediateFieldFrame))) :
     F.submoduleInProof_106 a c ((n : ℕ) + 1) = F.submoduleInProof_106 a c n ⊓ SubmoduleSystem.Sub.comap (F.matrixInProof_372 a c n) ⊥ := by
   have key : ∀ (j : ℕ) (x : Fin (2 * F.intermediateFieldFrame) × Fin k → A.M.W), arithmeticAction A.M.W (F.matrixInProof_456 a c j) x = 0 ↔
-      ∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < j → arithmeticAction A.M.W (F.evalDistinctElim a c) x m = 0 := by
+      ∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < j → arithmeticAction A.M.W (F.taylorCoeffMatrix a c) x m = 0 := by
     intro j x
     rw [funext_iff]
     refine forall_congr' fun m => ?_
@@ -148,7 +148,7 @@ theorem submoduleIdentity_205 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.interme
         Finset.sum_const_zero, Pi.zero_apply]
       exact ⟨fun _ h => absurd h hm, fun _ => trivial⟩
   have hPolynomialEqInr : ∀ x : Fin (2 * F.intermediateFieldFrame) × Fin k → A.M.W,
-      arithmeticAction A.M.W (F.matrixInProof_372 a c n) x = 0 ↔ arithmeticAction A.M.W (F.evalDistinctElim a c) x n = 0 := by
+      arithmeticAction A.M.W (F.matrixInProof_372 a c n) x = 0 ↔ arithmeticAction A.M.W (F.taylorCoeffMatrix a c) x n = 0 := by
     intro x
     simp only [funext_iff, Unique.forall_iff, Pi.zero_apply, arithmeticActionEqSum, NodeInjInjectiveNodeData.matrixInProof_372, Matrix.of_apply]
   unfold NodeInjInjectiveNodeData.submoduleInProof_106
@@ -211,7 +211,7 @@ theorem torIdentity_10 (d : ArakelovDegree A) {a : ℕ} (ha : 1 ≤ a) (hu : ∀
   have hn := n.2
   obtain ⟨lam, hlam, hLamNonneg_2, mulLeAdd, -⟩ := existsLam_5 F ha hu c n hPQ
   have hp : F.E.subalgebraMvPolynomial (F.nodeInProof_4 a (F.mvPolynomialNeZero_3 c n)) := nodeOneNeZero F ha hu (F.mvPolynomialNeZero_3 c n)
-  have hW : A.IsStepGenerated (F.submoduleInProof_106 a c n) := submoduleSystemInf (QuotKerEquivRangeSymmApplyImageTheory.unfoldSubmoduleSystem F) (comapSubmoduleSub _ subInProof_21)
+  have hW : A.IsStepGenerated (F.submoduleInProof_106 a c n) := submoduleSystemInf (QuotKerEquivRangeSymmApplyImageTheory.unfoldSubmoduleSystem F) (comapSub _ subInProof_21)
   have hG : A.IsStepGenerated (F.E.sections (k * (2 * F.intermediateFieldFrame) - n)) := finInProof F.E.toData F.E.fin _
   have t1 := torIdentity_3 d hW (intMatrixCast ℚ F.matrixInProof_40 * F.matrixInProof_16 a) (F.matrixInProof_372 a c n * idealAddSubmonoid_3)
   rw [show F.matrixInProof_372 a c n * idealAddSubmonoid_3 * (intMatrixCast ℚ F.matrixInProof_40 * F.matrixInProof_16 a) = F.matrixInProof_372 a c n by
@@ -221,7 +221,7 @@ theorem torIdentity_10 (d : ArakelovDegree A) {a : ℕ} (ha : 1 ≤ a) (hu : ∀
     (k * (2 * F.intermediateFieldFrame))) (F.matrixInProof_372 a c n * idealAddSubmonoid_3)
   have z1Impl := QuotKerEquivRangeSymmApplyImageTheory.torEqZero F d (a := a) c n (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame)) (by omega) hG
   have z2Impl := QuotKerEquivRangeSymmApplyImageTheory.torEqZero F d (a := a) c n (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame)) (by omega)
-    (submoduleSystemInf hG (comapSubmoduleSub (F.matrixInProof_372 a c n * idealAddSubmonoid_3 * polyMulMatrix (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m)
+    (submoduleSystemInf hG (comapSub (F.matrixInProof_372 a c n * idealAddSubmonoid_3 * polyMulMatrix (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m)
       (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame))) subInProof_21))
   have e1 : tor d (F.E.sections (k * (2 * F.intermediateFieldFrame) - n)) (F.matrixInProof_372 a c n * idealAddSubmonoid_3 *
       polyMulMatrix (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m) (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame))) =
@@ -293,7 +293,7 @@ theorem torEqMatrix_2 (d : ArakelovDegree A) {a : ℕ} (ha : 1 ≤ a) (hu : ∀ 
       tor d (F.submoduleInProof_106 a c (j + 1)) (intMatrixCast ℚ F.matrixInProof_40 * F.matrixInProof_16 a)) _).trans (Finset.sum_range_sub' _ _)
   have hS0 : F.submoduleInProof_106 a c 0 = F.S := by
     unfold NodeInjInjectiveNodeData.submoduleInProof_106
-    rw [show F.matrixInProof_456 a c 0 = 0 by ext m fIff; simp [NodeInjInjectiveNodeData.matrixInProof_456], SubmoduleSystem.Sub.comapSubmoduleEqTop,
+    rw [show F.matrixInProof_456 a c 0 = 0 by ext m fIff; simp [NodeInjInjectiveNodeData.matrixInProof_456], SubmoduleSystem.Sub.comapEqTop,
       inf_top_eq]
   have hCsubN : F.submoduleInProof_106 a c (k * (2 * F.intermediateFieldFrame)) = ⊥ := by
     refine le_antisymm ?_ bot_le

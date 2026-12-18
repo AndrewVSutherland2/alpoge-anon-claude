@@ -1,6 +1,6 @@
 module
 public import P.EntropyEstimates.ShiftedEntropyInequality.CoeffGtIdentity
-public import P.EntropyEstimates.ShiftedEntropyInequality.ScalarColumnImage
+public import P.EntropyEstimates.ShiftedEntropyInequality.ScaledSymPowColumn
 public import P.EntropyEstimates.ShiftedEntropyInequality.CoeffGtEqLog
 public import P.EntropyEstimates.ShiftedEntropyInequality.MatrixBound
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -54,8 +54,8 @@ theorem natDegreeLeOne_9 (v : Fin 3) : (primrecGtUnpair_3 v).natDegree ≤ 1 := 
     exact zero_le_one
 
 theorem natDegreeLeAdd_5 (r : ℕ) (v : Fin 3) (l : ℕ) (hl : l ≤ r) :
-    (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage r v l).natDegree ≤ r := by
-  unfold ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage
+    (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r v l).natDegree ≤ r := by
+  unfold ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn
   have h1 := natDegree_pow_le_of_le (r - l) (succPosLeOne v)
   have h2 := natDegree_pow_le_of_le l (natDegreeLeOne_9 v)
   have h3 := natDegree_C_mul_le (Real.sqrt ((r.choose l : ℕ) : ℝ)) (succPos v ^ (r - l))
@@ -64,17 +64,17 @@ theorem natDegreeLeAdd_5 (r : ℕ) (v : Fin 3) (l : ℕ) (hl : l ≤ r) :
   omega
 
 theorem taylorEqMatrix {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) :
-    taylor (t : ℝ) (succPos v) = C (la v) + C ((matrixInProof_123 + artinLSeriesFilter_4 * t) / la v) * X := by
+    taylor (t : ℝ) (succPos v) = C (la v) + C ((matrixInProof_123 + formCrossCoeff * t) / la v) * X := by
   have hl := ProdUnivThreeSumUnivThreeTheory.valuePos_90 v
   have hsq : la v * la v = FInProof t t := by
     rw [← sq, ProdUnivThreeSumUnivThreeTheory.powEqCoeffGt, ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_8 h]
-  have e : (artinLSeriesFilter_5 + matrixInProof_123 * t) / la v + (matrixInProof_123 + artinLSeriesFilter_4 * t) / la v * t = la v := by
+  have e : (formConstCoeff + matrixInProof_123 * t) / la v + (matrixInProof_123 + formCrossCoeff * t) / la v * t = la v := by
     rw [div_mul_eq_mul_div, ← add_div, div_eq_iff hl.ne', hsq]
     simp only [FInProof]
     ring
   simp only [succPos, h, map_add, taylor_C, taylor_mul, taylor_X]
-  set p := (artinLSeriesFilter_5 + matrixInProof_123 * (t : ℝ)) / la v
-  set q := (matrixInProof_123 + artinLSeriesFilter_4 * (t : ℝ)) / la v
+  set p := (formConstCoeff + matrixInProof_123 * (t : ℝ)) / la v
+  set q := (matrixInProof_123 + formCrossCoeff * (t : ℝ)) / la v
   rw [← e, map_add, map_mul]
   ring
 
@@ -84,10 +84,10 @@ theorem taylorEqSqrt_2 {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) :
   ring
 
 theorem taylorEqSqrt {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) (r l : ℕ) :
-    taylor (t : ℝ) (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage r v l) = C (Real.sqrt ((r.choose l : ℕ) : ℝ)) *
-      (C (la v) + C ((matrixInProof_123 + artinLSeriesFilter_4 * t) / la v) * X) ^ (r - l) *
+    taylor (t : ℝ) (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r v l) = C (Real.sqrt ((r.choose l : ℕ) : ℝ)) *
+      (C (la v) + C ((matrixInProof_123 + formCrossCoeff * t) / la v) * X) ^ (r - l) *
         (C (Real.sqrt det / la v) * X) ^ l := by
-  rw [ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage, taylor_mul, taylor_mul, taylor_C, taylor_pow, taylor_pow, taylorEqMatrix h,
+  rw [ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn, taylor_mul, taylor_mul, taylor_C, taylor_pow, taylor_pow, taylorEqMatrix h,
     taylorEqSqrt_2 h]
 
 theorem coeffIdentity_289 (a x β c : ℝ) (m l k : ℕ) :
@@ -106,28 +106,28 @@ theorem coeffEqZero_103 (x β : ℝ) (m n : ℕ) (h : m < n) : ((C x + C β * X)
     (lt_of_le_of_lt ((natDegree_pow_le_of_le m (natDegreeLeOne_3 x β)).trans (mul_one m).le) h)
 
 theorem matrixTaylor {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) (r : ℕ) (k l : Fin (r + 1)) :
-    (matrixInProof_317 (R := ℝ) r v * matrixInProof_19 r v) k l = (taylor (t : ℝ) (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage r v l)).coeff k := by
+    (matrixInProof_317 (R := ℝ) r v * matrixInProof_19 r v) k l = (taylor (t : ℝ) (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r v l)).coeff k := by
   rw [taylorEqRange _ _ r _ (natDegreeLeAdd_5 r v l (Nat.lt_succ_iff.mp l.isLt))]
   refine Eq.trans ?_ (Fin.sum_univ_eq_sum_range (fun i => ((i.choose k : ℕ) : ℝ) * (t : ℝ) ^ (i - k) *
-    (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage r v l).coeff i) (r + 1))
-  simp only [Matrix.mul_apply, matrixInProof_317, h, matrixInProof_429, ChooseMulSuccEqEqOfInfiniteEvalEqTheory.matrixEqScalarColumnImage]
+    (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r v l).coeff i) (r + 1))
+  simp only [Matrix.mul_apply, matrixInProof_317, h, matrixInProof_429, ChooseMulSuccEqEqOfInfiniteEvalEqTheory.matrixEqScaledSymPowColumn]
   all_goals rfl
 
-theorem matrixScalarColumnImage (r : ℕ) (k l : Fin (r + 1)) :
-    (matrixInProof_317 (R := ℝ) r 2 * matrixInProof_19 r 2) k l = (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage r 2 l).coeff (r - k) := by
+theorem matrixScaledSymPowColumn (r : ℕ) (k l : Fin (r + 1)) :
+    (matrixInProof_317 (R := ℝ) r 2 * matrixInProof_19 r 2) k l = (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r 2 l).coeff (r - k) := by
   have h2 : mulEqZero 2 = none := rfl
   rw [Matrix.mul_apply]
   simp only [matrixInProof_317, h2, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, ChooseMulSuccEqEqOfInfiniteEvalEqTheory.matrixEqScalarColumnImage, Fin.val_rev]
+    Finset.mem_univ, if_true, ChooseMulSuccEqEqOfInfiniteEvalEqTheory.matrixEqScaledSymPowColumn, Fin.val_rev]
   congr 1
   omega
 
-theorem scalarColumnImageEqSqrt (r l n : ℕ) :
-    (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage r 2 l).coeff n = Real.sqrt ((r.choose l : ℕ) : ℝ) *
-      ((C (matrixInProof_123 / la 2) + C (artinLSeriesFilter_4 / la 2) * X) ^ (r - l)).coeff n * (Real.sqrt det / la 2) ^ l := by
-  rw [ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scalarColumnImage, ProdUnivThreeSumUnivThreeTheory.succPosEqAdd, ProdUnivThreeSumUnivThreeTheory.sqrtIdentity_7, ← C_pow, coeff_mul_C, coeff_C_mul]
+theorem scaledSymPowColumnEqSqrt (r l n : ℕ) :
+    (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r 2 l).coeff n = Real.sqrt ((r.choose l : ℕ) : ℝ) *
+      ((C (matrixInProof_123 / la 2) + C (formCrossCoeff / la 2) * X) ^ (r - l)).coeff n * (Real.sqrt det / la 2) ^ l := by
+  rw [ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn, ProdUnivThreeSumUnivThreeTheory.succPosEqAdd, ProdUnivThreeSumUnivThreeTheory.sqrtIdentity_7, ← C_pow, coeff_mul_C, coeff_C_mul]
 
-theorem divEqIffValuePosEq : artinLSeriesFilter_4 / la 2 = la 2 := by
+theorem divEqIffValuePosEq : formCrossCoeff / la 2 = la 2 := by
   rw [div_eq_iff (ProdUnivThreeSumUnivThreeTheory.valuePos_90 2).ne', ← sq, ProdUnivThreeSumUnivThreeTheory.powEqCoeffGt, ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_7]
 
 theorem sqrtSqSqrtLeSqrtLe (v : Fin 3) : (1 / 3 : ℝ) ≤ la v := by
@@ -164,7 +164,7 @@ theorem intermediateFieldIdentity_4 : det = ∏ v, A v := ProdUnivThreeSumUnivTh
 theorem coeffGtIdentity_8 {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) : FInProof t t = coeffGt v * A v :=
   ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_8 h
 
-theorem coeffGtIdentity_7 : artinLSeriesFilter_4 = coeffGt 2 * A 2 := ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_7
+theorem coeffGtIdentity_7 : formCrossCoeff = coeffGt 2 * A 2 := ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_7
 
 theorem powEqCoeffGt (v : Fin 3) : la v ^ 2 = coeffGt v * A v := ProdUnivThreeSumUnivThreeTheory.powEqCoeffGt v
 
@@ -185,11 +185,11 @@ theorem coeffGtEqMatrix_2 (r : ℕ) :
 
 theorem matrixIsLt (r : ℕ) (v : Fin 3) {k l : Fin (r + 1)} (h : k < l) :
     (matrixInProof_317 (R := ℝ) r v * matrixInProof_19 r v) k l = 0 := by
-  have existsDenCast : (k : ℕ) < l := h
+  have argumentInProof_398 : (k : ℕ) < l := h
   have hl := l.isLt
   rcases taylorMul.finCasesInlEq v with ⟨t, ht⟩ | rfl
   · rw [taylorMul.matrixTaylor ht, taylorMul.taylorEqSqrt ht, taylorMul.coeffIdentity_289, if_neg (by omega)]
-  · rw [taylorMul.matrixScalarColumnImage, taylorMul.scalarColumnImageEqSqrt, taylorMul.coeffEqZero_103 _ _ _ _ (by omega),
+  · rw [taylorMul.matrixScaledSymPowColumn, taylorMul.scaledSymPowColumnEqSqrt, taylorMul.coeffEqZero_103 _ _ _ _ (by omega),
       mul_zero, zero_mul]
 
 theorem matrixMatrixTaylor (r : ℕ) (v : Fin 3) (l : Fin (r + 1)) :
@@ -198,7 +198,7 @@ theorem matrixMatrixTaylor (r : ℕ) (v : Fin 3) (l : Fin (r + 1)) :
   · rw [taylorMul.matrixTaylor ht, taylorMul.taylorEqSqrt ht, taylorMul.coeffIdentity_289, if_pos le_rfl,
       Nat.sub_self, coeff_zero_eq_eval_zero]
     simp only [eval_mul, eval_C, eval_pow, eval_add, eval_X, mul_zero, add_zero, sd]
-  · rw [taylorMul.matrixScalarColumnImage, taylorMul.scalarColumnImageEqSqrt, taylorMul.coeffEqPow_13, taylorMul.divEqIffValuePosEq]
+  · rw [taylorMul.matrixScaledSymPowColumn, taylorMul.scaledSymPowColumnEqSqrt, taylorMul.coeffEqPow_13, taylorMul.divEqIffValuePosEq]
     rfl
 
 theorem powBoundInProof_210 (r : ℕ) (v : Fin 3) (l : Fin (r + 1)) : (1 / 3 : ℝ) ^ r ≤ sd r v l := by

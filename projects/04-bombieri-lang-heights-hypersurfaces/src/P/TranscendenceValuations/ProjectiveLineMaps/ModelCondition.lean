@@ -14,7 +14,7 @@ theorem oneLeMax_4 (de : ℕ) : (1 : ℝ) ≤ logInProof de := by
   exact_mod_cast Nat.mul_pos (by omega : 0 < 4 * de + 1) (by omega : 0 < 4 * de + 2)
 
 theorem coeffLeCard {de : ℕ} (hde : 1 ≤ de) (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K)
-    (hvImpl : v ≠ 0) : |logHeight (f.arithmeticActionImpl v) - de * logHeight v| ≤ logInProof de * logHeightLeFinrank_2 f := by
+    (hvImpl : v ≠ 0) : |logHeight (f.evalVec v) - de * logHeight v| ≤ logInProof de * logHeightLeFinrank_2 f := by
   have h4 := C.mvPolynomialInProof_142
   have h0 := mvPolynomialModel
   obtain ⟨n, rfl⟩ : ∃ n, de = n + 1 := ⟨de - 1, by omega⟩
@@ -37,8 +37,8 @@ theorem coeffLeCard {de : ℕ} (hde : 1 ≤ de) (K : Type) [Field K] [NumberFiel
       mul_nonneg hJ0Impl (mul_nonneg hn0Impl hn0Impl), mul_le_mul_of_nonneg_left hl2Impl hd0Impl]
 
 def ModelCondition (de : ℕ) (C : ℝ) : Prop := ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de)
-  (v : Fin 2 → K), v ≠ 0 → Tendsto (fun n : ℕ => logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n) atTop (𝓝 (hvImpl f v)) ∧
-    0 ≤ hvImpl f v ∧ |hvImpl f v - logHeight v| ≤ C * logHeightLeFinrank_2 f ∧ hvImpl f (f.arithmeticActionImpl v) = de * hvImpl f v ∧
+  (v : Fin 2 → K), v ≠ 0 → Tendsto (fun n : ℕ => logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n) atTop (𝓝 (hvImpl f v)) ∧
+    0 ≤ hvImpl f v ∧ |hvImpl f v - logHeight v| ≤ C * logHeightLeFinrank_2 f ∧ hvImpl f (f.evalVec v) = de * hvImpl f v ∧
     (∀ c : K, c ≠ 0 → hvImpl f (c • v) = hvImpl f v) ∧ hvImpl f (homogeneousCoords (abelianVarietyGrpProper v)) = hvImpl f v
 
 theorem bGt {de : ℕ} (hde : 2 ≤ de) : ModelCondition de (logInProof de) := by
@@ -50,23 +50,23 @@ theorem bGt {de : ℕ} (hde : 2 ≤ de) : ModelCondition de (logInProof de) := b
   have D0Impl : (0 : ℝ) < de := by linarith
   intro K _ _ f
   obtain ⟨-, -, -, -, -, -, -, ne, smImpl⟩ := m0 K de f
-  have it : ∀ v, v ≠ 0 → ∀ n, f.arithmeticActionImpl^[n] v ≠ 0 := fun v hvImpl n => by
+  have it : ∀ v, v ≠ 0 → ∀ n, f.evalVec^[n] v ≠ 0 := fun v hvImpl n => by
     induction n with
     | zero => exact hvImpl
     | succ n ih => rw [Function.iterate_succ_apply']; exact ne _ ih
   have s0 : 0 ≤ logHeightLeFinrank_2 f := add_nonneg (Nat.cast_nonneg _) (logHeight_nonneg _)
-  have constantZeroImpl : 0 ≤ max C 1 * logHeightLeFinrank_2 f := by positivity
-  have step : ∀ v, v ≠ 0 → ∀ n : ℕ, dist (logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n)
-      (logHeight (f.arithmeticActionImpl^[n + 1] v) / (de : ℝ) ^ (n + 1)) ≤ max C 1 * logHeightLeFinrank_2 f / 2 / 2 ^ n := fun v hvImpl n => by
+  have argumentInProof_141 : 0 ≤ max C 1 * logHeightLeFinrank_2 f := by positivity
+  have step : ∀ v, v ≠ 0 → ∀ n : ℕ, dist (logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n)
+      (logHeight (f.evalVec^[n + 1] v) / (de : ℝ) ^ (n + 1)) ≤ max C 1 * logHeightLeFinrank_2 f / 2 / 2 ^ n := fun v hvImpl n => by
     have h := (prodEqMul K f _ (it v hvImpl n)).trans (mul_le_mul_of_nonneg_right (le_max_left C 1) s0)
-    rw [dist_comm, Real.dist_eq, Function.iterate_succ_apply', show logHeight (f.arithmeticActionImpl (f.arithmeticActionImpl^[n] v)) / (de : ℝ) ^ (n + 1) -
-      logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n = (logHeight (f.arithmeticActionImpl (f.arithmeticActionImpl^[n] v)) - de * logHeight (f.arithmeticActionImpl^[n] v)) /
+    rw [dist_comm, Real.dist_eq, Function.iterate_succ_apply', show logHeight (f.evalVec (f.evalVec^[n] v)) / (de : ℝ) ^ (n + 1) -
+      logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n = (logHeight (f.evalVec (f.evalVec^[n] v)) - de * logHeight (f.evalVec^[n] v)) /
         (de : ℝ) ^ (n + 1) by field_simp; ring, abs_div, abs_of_pos (pow_pos D0Impl _), div_div, ← pow_succ']
-    exact div_le_div₀ constantZeroImpl h (by positivity) (pow_le_pow_left₀ zero_le_two D2 _)
-  have lim : ∀ v, v ≠ 0 → Tendsto (fun n : ℕ => logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n) atTop (𝓝 (hvImpl f v)) :=
+    exact div_le_div₀ argumentInProof_141 h (by positivity) (pow_le_pow_left₀ zero_le_two D2 _)
+  have lim : ∀ v, v ≠ 0 → Tendsto (fun n : ℕ => logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n) atTop (𝓝 (hvImpl f v)) :=
     fun v hvImpl => (cauchySeq_of_le_geometric_two (step v hvImpl)).tendsto_limUnder
   have scale : ∀ v (c : K), c ≠ 0 → hvImpl f (c • v) = hvImpl f v := fun v c hc => by
-    have : ∀ n, ∃ c' : K, c' ≠ 0 ∧ f.arithmeticActionImpl^[n] (c • v) = c' • f.arithmeticActionImpl^[n] v := fun n => by
+    have : ∀ n, ∃ c' : K, c' ≠ 0 ∧ f.evalVec^[n] (c • v) = c' • f.evalVec^[n] v := fun n => by
       induction n with
       | zero => exact ⟨c, hc, rfl⟩
       | succ n ih =>
@@ -100,9 +100,9 @@ theorem logInProof_10 {de : ℕ} (hde : 2 ≤ de) : NumberFieldFinrankCondition_
   have hC3 := oneLeMax_4 de
   generalize (logInProof de : ℝ) = fEqFinrank at h3 hC3
   have fac : ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K), v ≠ 0 →
-      0 ≤ mvPolynomialInProof_2.hvImpl f v ∧ |mvPolynomialInProof_2.hvImpl f v - logHeight v| ≤ fEqFinrank * mvPolynomialInProof_2.logHeightLeFinrank_2 f ∧ mvPolynomialInProof_2.hvImpl f (f.arithmeticActionImpl v) = de * mvPolynomialInProof_2.hvImpl f v :=
+      0 ≤ mvPolynomialInProof_2.hvImpl f v ∧ |mvPolynomialInProof_2.hvImpl f v - logHeight v| ≤ fEqFinrank * mvPolynomialInProof_2.logHeightLeFinrank_2 f ∧ mvPolynomialInProof_2.hvImpl f (f.evalVec v) = de * mvPolynomialInProof_2.hvImpl f v :=
     fun K _ _ f v hvImpl => ⟨(h3 K f v hvImpl).2.1, (h3 K f v hvImpl).2.2.1, (h3 K f v hvImpl).2.2.2.1⟩
-  have hNeInProof : ∀ (K : Type) [Field K] (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K), v ≠ 0 → f.arithmeticActionImpl v ≠ 0 :=
+  have hNeInProof : ∀ (K : Type) [Field K] (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K), v ≠ 0 → f.evalVec v ≠ 0 :=
     fun K _ f => (m0 K de f).2.2.2.2.2.2.2.1
   have hMvPolynomialEqBy_16 : ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de), 0 ≤ mvPolynomialInProof_2.logHeightLeFinrank_2 f := by
     intro K _ _ f
@@ -186,7 +186,7 @@ theorem logInProof_10 {de : ℕ} (hde : 2 ≤ de) : NumberFieldFinrankCondition_
     rw [mvPolynomialSubring] at hvv hitImpl
     obtain ⟨c, hc, hcvImpl⟩ := hitImpl J
     have hB : (![(mvPolynomialInProof_2.existsDifferentiableOnMetric g'.F).eval (s x), (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.G).eval (s x)] : Fin 2 → L) =
-        c • fun i => s (f.arithmeticActionImpl^[J] ![x, 1] i) := by
+        c • fun i => s (f.evalVec^[J] ![x, 1] i) := by
       rw [← hArithmeticActionIdentity_4, hg', hcvImpl]
     have hb1 := congrFun hB 1
     have hb0Impl := congrFun hB 0
@@ -195,7 +195,7 @@ theorem logInProof_10 {de : ℕ} (hde : 2 ≤ de) : NumberFieldFinrankCondition_
     · show (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.G).eval (s x) ≠ 0
       rw [hb1]
       exact mul_ne_zero hc ((_root_.map_ne_zero s).mpr hx1)
-    · show s (f.arithmeticActionImpl^[J] ![x, 1] 0 / f.arithmeticActionImpl^[J] ![x, 1] 1) =
+    · show s (f.evalVec^[J] ![x, 1] 0 / f.evalVec^[J] ![x, 1] 1) =
         (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.F).eval (s x) / (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.G).eval (s x)
       rw [hb0Impl, hb1, map_div₀, mul_div_mul_left _ _ hc]
     · show (P.E : ℝ) * P.s₀ * mvPolynomialInProof_2.hvImpl g ![s x, 1] ≤ U * finrank ℚ L

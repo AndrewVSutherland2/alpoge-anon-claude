@@ -69,7 +69,7 @@ theorem smulIdentity_19 (h₀ : NumberFieldTopFormModelCondition_14) (h₁ : Num
 
 end TopFormModel
 
-theorem existsMvPolynomial_14 (h : MatrixSiegelCondition_62) {g : ℕ} (M : ℕ) (L : Type) [Field L]
+theorem existsMvPolynomial_14 (h : ThetaRelationIdealIsPrime) {g : ℕ} (M : ℕ) (L : Type) [Field L]
     (i : L →+* ℂ) (τ : Matrix (Fin g) (Fin g) ℂ) (hτ : SiegelImpl τ) :
     ∃ (F : Type) (_ : Field F) (_ : Algebra L F) (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F),
       RingHomKerCondition L i τ M F ρ := by
@@ -108,12 +108,12 @@ theorem unfoldTopFormModelEq (h₅ : NumberFieldTopFormModelCondition_10) (h₆ 
 
 end TopFormModel
 
-theorem topFormModel_7 (h₁ : MatrixSiegelCondition_22) (h₂ : ArithmeticAbelianHeightsCondition_160)
-    (h₃ : MatrixSiegelCondition_29) (h₄ : ArithmeticAbelianHeightsCondition_358)
-    (h₅ : ArithmeticAbelianHeightsCondition_248) : MatrixSiegelCondition_144 :=
+theorem topFormModel_7 (h₁ : ThetaDifferentiableOnLines) (h₂ : ArithmeticAbelianHeightsCondition_160)
+    (h₃ : ThetaRelationIdealHomogeneous) (h₄ : ArithmeticAbelianHeightsCondition_358)
+    (h₅ : ArithmeticAbelianHeightsCondition_248) : ExistsRegularThetaModel :=
   h₅ (h₄ h₃ (h₂ h₁))
 
-theorem existsMatrixSiegel (hP : MatrixSiegelCondition_62) (hR : MatrixSiegelCondition_144) (g : ℕ) :
+theorem exists_regular_thetaModel_of_isPrime (hP : ThetaRelationIdealIsPrime) (hR : ExistsRegularThetaModel) (g : ℕ) :
     ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
       ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
         ArithmeticAbelianHeightsCondition i (expInProof M τ) y →

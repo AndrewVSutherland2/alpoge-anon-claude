@@ -70,11 +70,11 @@ theorem mulIdentity_442 {n j : ℕ} (B : Matrix (Fin n) (Fin j) ℝ) (K : FlipCo
   conv_rhs => rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
 
 theorem matrixOfReal_2 (D : Dt) (t P : FlipCondition D.n ℝ) (hI : IsAlgebraicInlIdentityCondition D t D.y₀)
-    (hW : ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧
+    (hW : ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧
       ∀ v ∈ D.pp D.y₀, t *ᵥ v = v → ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥)
     (hP : P * P = P) (c : ℕ) (β : (Fin 0 → ℂ) →L[ℂ] MatrixMvPolynomialCondition D.n ℂ) (χ : (Fin 0 → ℂ) → MatrixMvPolynomialCondition D.n ℝ)
     (hch : HasDerivAtCondition c D t D.y₀ (d := 0) β χ) (j : ℕ) (B : Matrix (Fin D.n) (Fin j) ℝ)
-    (hB : Bᵀ * isKillingDistinct D.L ℝ * B = 0) (hA : ∃ A : FlipCondition j ℝ, P * B = B * A) : P * B = 0 := by
+    (hB : Bᵀ * killingMatrix D.L ℝ * B = 0) (hA : ∃ A : FlipCondition j ℝ, P * B = B * A) : P * B = 0 := by
   have h0 : ∀ ξ : MatrixMvPolynomialCondition D.n ℂ, D.pm D.y₀ *ᵥ ξ = ξ → t.map ofReal *ᵥ ξ = ξ → ξ = 0 := by
     intro ξ h1 h2
     obtain ⟨a, rfl⟩ := (hch.mulMemLinearMap ξ).2 ⟨h1, h2⟩
@@ -102,11 +102,11 @@ theorem matrixOfReal_2 (D : Dt) (t P : FlipCondition D.n ℝ) (hI : IsAlgebraicI
   simpa [Matrix.mulVec_single_one] using this
 
 theorem matrixEqZeroOrPos (D : Dt) (t P : FlipCondition D.n ℝ) (hI : IsAlgebraicInlIdentityCondition D t D.y₀)
-    (hW : ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧
+    (hW : ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧
       ∀ v ∈ D.pp D.y₀, t *ᵥ v = v → ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥)
     (hP : P * P = P) (c d : ℕ) (β : (Fin d → ℂ) →L[ℂ] MatrixMvPolynomialCondition D.n ℂ) (χ : (Fin d → ℂ) → MatrixMvPolynomialCondition D.n ℝ)
     (hch : HasDerivAtCondition c D t D.y₀ (d := d) β χ) (j : ℕ) (B : Matrix (Fin D.n) (Fin j) ℝ)
-    (hB : Bᵀ * isKillingDistinct D.L ℝ * B = 0) (hA : ∃ A : FlipCondition j ℝ, P * B = B * A) (logHeightInProof_8 : P * B ≠ 0) : 0 < d := by
+    (hB : Bᵀ * killingMatrix D.L ℝ * B = 0) (hA : ∃ A : FlipCondition j ℝ, P * B = B * A) (logHeightInProof_8 : P * B ≠ 0) : 0 < d := by
   rcases Nat.eq_zero_or_pos d with hd | hd
   · subst hd
     exact absurd (matrixOfReal_2 D t P hI hW hP c β χ hch j B hB hA) logHeightInProof_8
@@ -126,7 +126,7 @@ theorem traceIdentity_92 (D : Dt) (i j : Fin D.n) :
   simp [Matrix.trace, Matrix.diag]
 
 theorem traceIdentity_99 (D : Dt) (x y : MatrixMvPolynomialCondition D.n ℝ) :
-    x ⬝ᵥ (isKillingDistinct D.L ℝ *ᵥ y) = (ad D.L ℝ x * ad D.L ℝ y).trace := by
+    x ⬝ᵥ (killingMatrix D.L ℝ *ᵥ y) = (ad D.L ℝ x * ad D.L ℝ y).trace := by
   have rhs : (ad D.L ℝ x * ad D.L ℝ y).trace =
       ∑ i, ∑ j, x i * (y j * (((D.L.c i * D.L.c j).trace : ℤ) : ℝ)) := by
     simp only [ad, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, Matrix.trace_sum,
@@ -135,11 +135,11 @@ theorem traceIdentity_99 (D : Dt) (x y : MatrixMvPolynomialCondition D.n ℝ) :
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     ring
   rw [rhs]
-  simp only [dotProduct, Matrix.mulVec, isKillingDistinct, Matrix.of_apply, Finset.mul_sum]
+  simp only [dotProduct, Matrix.mulVec, killingMatrix, Matrix.of_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
-theorem mulIdentity_1486 (D : Dt) (g : FlipCondition D.n ℝ) (hg : N.IsUnitCondition D g) : gᵀ * isKillingDistinct D.L ℝ * g = isKillingDistinct D.L ℝ := by
+theorem mulIdentity_1486 (D : Dt) (g : FlipCondition D.n ℝ) (hg : N.IsUnitCondition D g) : gᵀ * killingMatrix D.L ℝ * g = killingMatrix D.L ℝ := by
   obtain ⟨hu, hc⟩ := hg
   have hinv : g * g⁻¹ = 1 := Matrix.mul_nonsing_inv g hu
   have hinv' : g⁻¹ * g = 1 := Matrix.nonsing_inv_mul g hu
@@ -148,7 +148,7 @@ theorem mulIdentity_1486 (D : Dt) (g : FlipCondition D.n ℝ) (hg : N.IsUnitCond
     calc ad D.L ℝ (g *ᵥ x) = ad D.L ℝ (g *ᵥ x) * (g * g⁻¹) := by rw [hinv, mul_one]
       _ = (ad D.L ℝ (g *ᵥ x) * g) * g⁻¹ := by rw [mul_assoc]
       _ = g * ad D.L ℝ x * g⁻¹ := by rw [← hc x]
-  have hform : ∀ x y, x ⬝ᵥ ((gᵀ * isKillingDistinct D.L ℝ * g) *ᵥ y) = x ⬝ᵥ (isKillingDistinct D.L ℝ *ᵥ y) := by
+  have hform : ∀ x y, x ⬝ᵥ ((gᵀ * killingMatrix D.L ℝ * g) *ᵥ y) = x ⬝ᵥ (killingMatrix D.L ℝ *ᵥ y) := by
     intro x y
     rw [← mulIdentity_605, traceIdentity_99, traceIdentity_99, sumBound, sumBound]
     have e : g * ad D.L ℝ x * g⁻¹ * (g * ad D.L ℝ y * g⁻¹) = g * (ad D.L ℝ x * ad D.L ℝ y) * g⁻¹ := by
@@ -182,9 +182,9 @@ theorem powLeMatrix_30 (hG : BallSubmoduleSubmoduleCondition) (D : Dt) (x : Matr
     valuationLtOne (D.summableGtExp D.y₀) B ^ 2 ≤ valuationLtOne (D.summableGtExp x) B * valuationLtOne (D.summableGtExp (N.polynomialMvPolynomial D D.y₀ *ᵥ x)) B ∧
     (valuationLtOne (D.summableGtExp x) B * valuationLtOne (D.summableGtExp (N.polynomialMvPolynomial D D.y₀ *ᵥ x)) B ≤ valuationLtOne (D.summableGtExp D.y₀) B ^ 2 →
       ∃ A : FlipCondition j ℝ, (L.matrixInProof_21 D.L D.y₀ * L.matrixInProof_21 D.L x) * B = B * A) := by
-  have hy : D.y₀ ∈ pts D.L := D.mem
-  have hxp : x ∈ pts D.L := connectedComponentIn_subset _ _ hx
-  have hPtsEqConnectedComponentInSubset : N.polynomialMvPolynomial D D.y₀ *ᵥ x ∈ pts D.L := connectedComponentIn_subset _ _ hx'
+  have hy : D.y₀ ∈ periodPoints D.L := D.mem
+  have hxp : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx
+  have hPtsEqConnectedComponentInSubset : N.polynomialMvPolynomial D D.y₀ *ᵥ x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx'
   have extInProof_4 : (L.matrixInProof_21 D.L D.y₀ * L.matrixInProof_21 D.L x) * (L.matrixInProof_21 D.L x * L.matrixInProof_21 D.L D.y₀) = 1 := by
     simp only [mul_assoc]
     rw [← mul_assoc (L.matrixInProof_21 D.L x) (L.matrixInProof_21 D.L x), L.matrixEqOne_6 hxp.1, one_mul, L.matrixEqOne_6 hy.1]

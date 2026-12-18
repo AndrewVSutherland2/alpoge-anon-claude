@@ -62,11 +62,11 @@ theorem aevalMemSubmodule (pu : SubgroupPrimeCondition) (inj : ValuationSubringA
     have w2Impl := mul_mem (inv_mem (pow_mem (natCast_mem AlgebraicNumbersImpl p) M)) ((genMembership_2.1 h).2 J)
     rw [coeff_C_mul] at w1Impl w2Impl
     exact ⟨by rwa [inv_mul_cancel_left₀ (pow_ne_zero _ (Nat.cast_ne_zero.2 G.1.ne_zero))] at w2Impl, w1Impl⟩
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := (m.valuationBound_12.1 hf).2
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := (m.valuationBound_12.1 hf).2
   refine algebraMapAlgebraicNumbers_4 G.1 (valuationLtOne_40 G) (fun b => (h1 b).1) (fun b => ⟨(h1 b).2, fun J submoduleExpIdentity_5 => ?_⟩) (f := fun o : Option (Fin n) => idealInProof τ (o.elim f a))
     (A := fun o o' => o'.elim 0 fun i => μ * idealInProof τ (t o i) * u' ^ dg i) (fun _ => coeffMemAlgebraicNumbers_2 G c r _) (fun o o' => key _ ?_) (fun o => ?_) none
     ((idealInProof τ).toRingHom.comp (m.A V ⊤).subtype) (fun y => idealMemRange G c r (subringInProof_116 inj G c y.2))
-    ⟨P, colIdentityMemValuationSubring, (Polynomial.hom_eval₂ P _ (idealInProof τ).toRingHom f).symm.trans ((congrArg _ BinaryPolynomialImpl).trans (map_zero _))⟩
+    ⟨P, colIdentityMemValuationSubring, (Polynomial.hom_eval₂ P _ (idealInProof τ).toRingHom f).symm.trans ((congrArg _ argumentInProof_136).trans (map_zero _))⟩
   · have := mulMemNonunits (subringInProof_67 (constantCoeffEqZero_7 _) (fun b => (genMembership_2.1 (rangeMembership_23 _ b)).1) ((B.fr (I b.succ)).2 (I 0))) (genMembership_2.1 h2).1
     rw [← uIdentity_8 (constantCoeffEqZero_7 _), map_sub, map_mul, map_mul, map_pow, map_pow, sub_mul, mul_right_comm, h7, mul_right_comm, h6Impl, t2,
       ← map_pow C] at this

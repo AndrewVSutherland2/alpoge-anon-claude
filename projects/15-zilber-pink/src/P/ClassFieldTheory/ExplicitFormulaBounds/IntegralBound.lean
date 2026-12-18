@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.VonMangoldtArithmeticFunction
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -177,4 +177,4 @@ theorem integralBound_12 (Y : ℝ) (hY : 1 ≤ Y) :
     _ ≤ 2 := Real.tsum_le_of_sum_range_le valueNonneg_354 rangeBound_91
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

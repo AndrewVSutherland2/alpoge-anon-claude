@@ -5,7 +5,7 @@ public import P.WittLinearExtension.DenseCores.SubmoduleZModCondition
 public import P.Framework.PointHyperplaneModels.SL2Representations.HLMonoFibreGt
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Ultralimits
-export _root_.ArithmeticProofFramework.Ultralimits (subgroupEquiv cardEqT subMembership eNNRealLeMetric)
+export _root_.ArithmeticProofFramework.Ultralimits (mixedRenamingGroup cardEqT subMembership eNNRealLeMetric)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Ultralimits
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -51,7 +51,7 @@ structure SubmoduleZModSmulOnePointData {W : ResidueGeometry.ResidueGaussianGeom
     RadialMetricAction.conePairing (ζ E a) (ζ E b) = ∑ x, ∑ y, (a x : ℝ) * cardEqT σ n κ x y * b y
   sub : ∀ {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ] (E : σ → MixedSampleSpace → ZMod (p ^ n)) (i : τ ↪ σ) a,
     IsUniformLocal (fun ω α => E α ω) → (∀ q, q.1 ∉ Set.range i → a q = 0) → ζ E a = ζ (E ∘ i) fun q => a (i q.1, q.2)
-  zMod_5 : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → MixedSampleSpace → ZMod (p ^ n)) a (g : subgroupEquiv),
+  zMod_5 : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → MixedSampleSpace → ZMod (p ^ n)) a (g : mixedRenamingGroup),
     IsUniformLocal (fun ω α => E α ω) → g • ζ E a = ζ (fun α => moveVar g (E α)) a
   mvPolynomialDvdAeval : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → MixedSampleSpace → ZMod (p ^ n)) a (α γ : σ) (β χ : ZMod (p ^ n)),
     α ≠ γ → IsUnit β → IsUniformLocal (fun ω α => E α ω) → (∀ m, subMembership (fun j => a (α, j)) m ≤ subMembership (fun j => a (γ, j)) m) →

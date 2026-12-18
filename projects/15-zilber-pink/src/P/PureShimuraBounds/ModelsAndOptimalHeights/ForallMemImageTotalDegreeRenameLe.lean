@@ -43,7 +43,7 @@ theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap pa lv n L J M s m s
       rw [e]; exact h (t • Z z) ⟨z, a, t, b, rfl⟩⟩
   refine ⟨r', Θ, ζ, lamBinEntropy, fun V c => ⟨isUnitComap n L J r' Θ _ _ ζ Γ V lamBinEntropy inf_le_left c, fun δ d e K e0 f z matrixInProof_23 => ?_⟩,
     fun Γ' a S => ⟨fun ω c => ?_, (el Γ' a S).2⟩⟩
-  · have comapIffValuation : UniformlyEncardCondition L J θ (Γ ⊓ congruenceSubgroup L J M) Θ K (ackermannBound s) := ⟨lamBinEntropy.form.imp fun _ u => ⟨u.2.1, u.2.2.1⟩, lamBinEntropy.sep, fun σ fx y u => by
+  · have comapIffValuation : CompatibleSeparatingForms L J θ (Γ ⊓ congruenceSubgroup L J M) Θ K (ackermannBound s) := ⟨lamBinEntropy.form.imp fun _ u => ⟨u.2.1, u.2.2.1⟩, lamBinEntropy.sep, fun σ fx y u => by
       obtain ⟨𝓔, 𝓧, -, eq⟩ := lamBinEntropy.eqn
       have w := fun P x => aevalEqSupport (ι := Fin r') σ (fx ζ z) x P
       obtain ⟨y₀, a, b⟩ := (cn y u).1.ge ⟨y, rfl, 1, one_ne_zero, (one_smul _ _).symm⟩

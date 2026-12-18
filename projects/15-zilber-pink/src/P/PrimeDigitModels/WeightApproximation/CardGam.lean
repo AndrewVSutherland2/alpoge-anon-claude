@@ -104,11 +104,11 @@ theorem submoduleMatrix_141 {a c : ℕ → ℝ → ℝ≥0} (ha : MeasurableCond
 theorem topGam (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) (hUI : U ⊆ windowRange p) {m : ℕ}
     (hm : m < n) (hE : IsUniformLocal (pairVariables E₁ E₂)) {I J : Finset MixedAlphabetIndex} (hI : DependsOn (pairVariables E₁ E₂) (I : Set MixedAlphabetIndex))
     (hIJ : Disjoint I J) (w : OnePoint (ZMod p)) :
-    L2Filtration.PairingsCancelOnSteps (FamElimInrDepNilData.top W (FamElimInrDepNilData.cardLeMul J)) (FamElimInrDepNilData.existsCharZeroIsAlgClosed W (FamElimInrDepNilData.cardLeMul J))
+    L2Filtration.PairingsCancelOnSteps (RenamedBlock.top W (RenamedBlock.ofFinset J)) (RenamedBlock.smulNegCoordinateFiltration W (RenamedBlock.ofFinset J))
       (labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂ w) := by
   have hb := measurableConditionGam (n := n) hW hU hUI (j := m + 1) (by omega)
   have he := measurableConditionGam (n := n) hW hU hUI (j := m) (by omega)
-  apply FamElimInrDepNilData.lamInProof_4
+  apply RenamedBlock.lamInProof_4
   rw [LevelLift.iffInvOneOneSmul]
   exact ((submoduleMatrix_141 S hb he hE w).renamingZIdentity hI).existsMvPolynomialAeval hIJ.symm
 
@@ -119,14 +119,14 @@ def cardGam_3 (S : PrimePowerFiltrationSystem D) (n : ℕ) (N : Finset (OnePoint
 
 theorem cardGamEqSubmonoidEnd (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) (hUI : U ⊆ windowRange p) {m : ℕ}
     (hm : m < n) (hk : 3 ≤ N.card) (hE : IsUniformLocal (pairVariables E₁ E₂)) (c : ℝ≥0) {I J : Finset MixedAlphabetIndex} {M : ℕ}
-    {Z : MixedSampleSpace → Fin M → ZMod (p ^ n)} (indicatorInProof_21 : IsUniformLocal Z) (dependsOnInProof_16 : (FamElimInrDepNilData.cardLeMul J).Is Z) (hI : DependsOn (pairVariables E₁ E₂) (I : Set MixedAlphabetIndex))
+    {Z : MixedSampleSpace → Fin M → ZMod (p ^ n)} (indicatorInProof_21 : IsUniformLocal Z) (dependsOnInProof_16 : (RenamedBlock.ofFinset J).Is Z) (hI : DependsOn (pairVariables E₁ E₂) (I : Set MixedAlphabetIndex))
     (hIJ : Disjoint I J) :
     cardGam_3 S n N U m E₁ E₂ c Z = cardGam S n N U m E₁ E₂ ⊞₂ submonoidEnd.coeffEqSupport _ (c • entropyFiltration W Z) := by
   classical
   have hk0Impl : (N.card : ℝ≥0) ≠ 0 := by exact_mod_cast (show N.card ≠ 0 by omega)
   unfold cardGam_3 cardGam subfieldInvFun
   rw [← dependsOnInProof_16.top (W := W)]
-  rw [submoduleIdentity_28 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) _ (FamElimInrDepNilData.topInProof (FamElimInrDepNilData.cardLeMul J))
+  rw [submoduleIdentity_28 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) _ (RenamedBlock.topInProof (RenamedBlock.ofFinset J))
     (fun v _ => topGam S hW hU hUI hm hE hI hIJ _) (fun _ => c)]
   rw [boxIdentity, Finset.sum_const, Finset.card_map, ← submonoidEnd.matrixLintegralCongrEq, smul_smul, nsmul_eq_mul,
     ← mul_assoc, inv_mul_cancel₀ hk0Impl, one_mul]
@@ -265,26 +265,26 @@ theorem submonoidEnd_7 (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) 
 theorem submonoidEnd_9 (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) (hUI : U ⊆ windowRange p) {m : ℕ}
     (hm : m < n) (hk : 3 ≤ N.card) (hE : IsUniformLocal (pairVariables E₁ E₂)) {v : OnePoint (ZMod p)} (hvImpl : v ∉ N)
     {L L' : MixedSampleSpace → ZMod (p ^ n)} (hF : MatrixCondition_2 E₁ E₂ v L L') (c t : ℝ≥0) {I J : Finset MixedAlphabetIndex} {M : ℕ}
-    {Z : MixedSampleSpace → Fin M → ZMod (p ^ n)} (hZu : IsUniformLocal Z) (dependsOnInProof_16 : (FamElimInrDepNilData.cardLeMul J).Is Z)
+    {Z : MixedSampleSpace → Fin M → ZMod (p ^ n)} (hZu : IsUniformLocal Z) (dependsOnInProof_16 : (RenamedBlock.ofFinset J).Is Z)
     (hI : DependsOn (pairVariables E₁ E₂) (I : Set MixedAlphabetIndex)) (hIJ : Disjoint I J) :
     submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (t • spanRange S n (coneInProof_2 n (U.indicator 1)) L) (cardGam_3 S n N U m E₁ E₂ c Z) ≤
       submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (t • spanRange S n (coneInProof_2 n (U.indicator 1)) L) (cardGam S n N U m E₁ E₂) := by
   classical
   have hk0Impl : (N.card : ℝ≥0) ≠ 0 := by exact_mod_cast (show N.card ≠ 0 by omega)
-  set B := FamElimInrDepNilData.cardLeMul J with hBdefImpl
+  set B := RenamedBlock.ofFinset J with hBdefImpl
   set x := t • spanRange S n (coneInProof_2 n (U.indicator 1)) L with hxdef
   set ξ := cardGam S n N U m E₁ E₂ with intermediateFieldMemAdjoinSimple_2
-  have hF' : cardGam_3 S n N U m E₁ E₂ c Z = ξ ⊞₂ submonoidEnd.coeffEqSupport _ (c • FamElimInrDepNilData.top W B) := by
+  have hF' : cardGam_3 S n N U m E₁ E₂ c Z = ξ ⊞₂ submonoidEnd.coeffEqSupport _ (c • RenamedBlock.top W B) := by
     rw [cardGamEqSubmonoidEnd S hW hU hUI hm hk hE c hZu dependsOnInProof_16 hI hIJ, dependsOnInProof_16.top (W := W)]
-  have hdec : ξ = cardGam_3 S n N U m E₁ E₂ c Z ⊞₂ submonoidEnd.coeffEqSupport _ (c • FamElimInrDepNilData.existsCharZeroIsAlgClosed W B) := by
-    have hopImpl := FamElimInrDepNilData.topInProof (W := W) B
+  have hdec : ξ = cardGam_3 S n N U m E₁ E₂ c Z ⊞₂ submonoidEnd.coeffEqSupport _ (c • RenamedBlock.smulNegCoordinateFiltration W B) := by
+    have hopImpl := RenamedBlock.topInProof (W := W) B
     have edgeInProof_6 := fun w => topGam S hW hU hUI hm hE hI hIJ (J := J) w
     have hlab : ∀ w, labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂ w =
-        (labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂ w ⊞₂ c • FamElimInrDepNilData.top W B) ⊞₂
-          c • FamElimInrDepNilData.existsCharZeroIsAlgClosed W B := fun w =>
+        (labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂ w ⊞₂ c • RenamedBlock.top W B) ⊞₂
+          c • RenamedBlock.smulNegCoordinateFiltration W B := fun w =>
       ((hopImpl.smul c).xIdentity_4 (hopImpl.smulStepCondition (edgeInProof_6 w) c)).symm
-    have hTopInProof_3 : ∀ w, L2Filtration.PairingsCancelOnSteps (FamElimInrDepNilData.existsCharZeroIsAlgClosed W B) (FamElimInrDepNilData.top W B)
-        (labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂ w ⊞₂ c • FamElimInrDepNilData.top W B) := fun w =>
+    have hTopInProof_3 : ∀ w, L2Filtration.PairingsCancelOnSteps (RenamedBlock.smulNegCoordinateFiltration W B) (RenamedBlock.top W B)
+        (labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂ w ⊞₂ c • RenamedBlock.top W B) := fun w =>
       (hopImpl.stepInProof (edgeInProof_6 w) (hopImpl.smulStep hopImpl.constSmul c)).symm
     rw [intermediateFieldMemAdjoinSimple_2]
     unfold cardGam_3 cardGam subfieldInvFun
@@ -292,7 +292,7 @@ theorem submonoidEnd_9 (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) 
     conv_lhs => rw [show (fun v => labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂
         (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) = fun v =>
         (labSpanRange S n (coneInProof_2 (m + 1) (gam U)) (coneInProof_2 m (gam U)) E₁ E₂ (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v) ⊞₂
-          c • FamElimInrDepNilData.top W B) ⊞₂ (fun _ => c) v • FamElimInrDepNilData.existsCharZeroIsAlgClosed W B from funext fun v => hlab _]
+          c • RenamedBlock.top W B) ⊞₂ (fun _ => c) v • RenamedBlock.smulNegCoordinateFiltration W B from funext fun v => hlab _]
     rw [submoduleIdentity_28 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) _ hopImpl.symm (fun v _ => hTopInProof_3 _) (fun _ => c)]
     rw [boxIdentity, Finset.sum_const, Finset.card_map, ← submonoidEnd.matrixLintegralCongrEq, smul_smul, nsmul_eq_mul,
       ← mul_assoc, inv_mul_cancel₀ hk0Impl, one_mul]
@@ -300,9 +300,9 @@ theorem submonoidEnd_9 (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) 
   have hDetIdentityEqBy : (cardGam_3 S n N U m E₁ E₂ c Z).MatrixSubmonoidEndCondition := by
     rw [hF']
     exact hfin.box (submonoidEndValuationBound_4 _)
-  have hD := BinaryForms.submonoidEnd.addBound_18 {onePointEmbedding (K := PrimeFieldClosure p) p v} (fun _ => x) hDetIdentityEqBy (submonoidEndValuationBound_4 (c • FamElimInrDepNilData.existsCharZeroIsAlgClosed W B))
+  have hD := BinaryForms.submonoidEnd.addBound_18 {onePointEmbedding (K := PrimeFieldClosure p) p v} (fun _ => x) hDetIdentityEqBy (submonoidEndValuationBound_4 (c • RenamedBlock.smulNegCoordinateFiltration W B))
   rw [← hdec] at hD
-  have hD0 := BinaryForms.submonoidEnd.addBound_18 (∅ : Finset (OnePoint (PrimeFieldClosure p))) (fun _ => x) hfin (submonoidEndValuationBound_4 (c • FamElimInrDepNilData.top W B))
+  have hD0 := BinaryForms.submonoidEnd.addBound_18 (∅ : Finset (OnePoint (PrimeFieldClosure p))) (fun _ => x) hfin (submonoidEndValuationBound_4 (c • RenamedBlock.top W B))
   rw [← hF'] at hD0
   rw [submonoidEnd.matrixIdentity_49] at hD hD0
   unfold submonoidEnd.TotalDegreeTopCondition at hD hD0
@@ -318,12 +318,12 @@ theorem submonoidEnd_9 (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) 
   have h1b : ∃ B : ℝ≥0, ∀ μ, U.indicator (1 : ℝ → ℝ≥0) μ ≤ B := ⟨1, fun μ => by
     by_cases hμ : μ ∈ U <;> simp [hμ]⟩
   have hx := measurableCondition_19 (n := n) hMeasurableConstIdentity h1b
-  have hoff : StepIntegrableCondition W J (spanRange S n (coneInProof_2 n (U.indicator 1)) L) :=
+  have hoff : StepsMemDisjointStepClosure W J (spanRange S n (coneInProof_2 n (U.indicator 1)) L) :=
     ((submoduleMatrixSpanRange_2 S hx hL).renamingZIdentity coeFinsetProd_2).existsMvPolynomialAeval hIJ.symm
-  have hon : RenamingDisjointCondition J (FamElimInrDepNilData.existsCharZeroIsAlgClosed W B) := LevelLift.subringIff.1 (FamElimInrDepNilData.subringTop (W := W) B).2
-  have h0 : conePairing (FamElimInrDepNilData.existsCharZeroIsAlgClosed W B) (spanRange S n (coneInProof_2 n (U.indicator 1)) L) = 0 :=
-    matrixEqZero_36 (FamElimInrDepNilData.topInProof_2 (W := W) B).2 hon hoff
-  have hip : conePairing x (c • FamElimInrDepNilData.existsCharZeroIsAlgClosed W B) = 0 := by
+  have hon : RenamingDisjointCondition J (RenamedBlock.smulNegCoordinateFiltration W B) := LevelLift.subringIff.1 (RenamedBlock.subringTop (W := W) B).2
+  have h0 : conePairing (RenamedBlock.smulNegCoordinateFiltration W B) (spanRange S n (coneInProof_2 n (U.indicator 1)) L) = 0 :=
+    matrixEqZero_36 (RenamedBlock.topInProof_2 (W := W) B).2 hon hoff
+  have hip : conePairing x (c • RenamedBlock.smulNegCoordinateFiltration W B) = 0 := by
     rw [hxdef, matrixIdentity_2, matrixIdentity_4, matrixIdentity, h0]
     simp
   linarith

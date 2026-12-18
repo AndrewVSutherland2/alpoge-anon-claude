@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth8
+public import P.EffectiveHeightBounds.FormHeights.SimultaneousApproximationSetup
 public import P.EffectiveHeightBounds.LinearRecurrences.ConsInfinitePlace
 public import P.EffectiveHeightBounds.FormHeights.NeIffCastNeZero
 
@@ -25,20 +25,20 @@ theorem mulNeZero_12 {F : Type} [Field F] [CharZero F] {n : ℕ} {α : Fin n →
 theorem formHeightBound_6 {F : Type} [Field F] [NumberField F] {n : ℕ}
     (α : Fin n → F) (σ : F →+* ℝ) {q : ℤ} (hq : q ≠ 0) (i : Fin n) :
     formHeight ![(q : F) * α i - (consRound σ α q i.succ : F)] ≤
-      formHeight α + Real.log (2 * arithmeticRoth_4 (consRound σ α q)) := by
+      formHeight α + Real.log (2 * intSupNorm (consRound σ α q)) := by
   set x := consRound σ α q with hx
   set β : F := (q : F) * α i - (x i.succ : F) with hβ
-  have hxB : ∀ j, |(x j : ℝ)| ≤ arithmeticRoth_4 x := fun j ↦ Finite.le_ciSup_of_le j le_rfl
+  have hxB : ∀ j, |(x j : ℝ)| ≤ intSupNorm x := fun j ↦ Finite.le_ciSup_of_le j le_rfl
   have hx0 : x 0 = q := rfl
-  have hB : 1 ≤ arithmeticRoth_4 x := by
+  have hB : 1 ≤ intSupNorm x := by
     have h1 : (1 : ℝ) ≤ |(x 0 : ℝ)| := by
       rw [hx0]
       exact_mod_cast Int.one_le_abs hq
     exact h1.trans (hxB 0)
   set u : Fin (n + 1) → F := Fin.cons 1 α with hu
   set a : Fin (1 + 1) → F := Fin.cons 1 ![β] with ha
-  have hle : mulHeight a ≤ (2 * arithmeticRoth_4 x) ^ totalWeight F * mulHeight u := by
-    refine mulHeightLeTotalWeight_5 u a ![1, -x i.succ] ![0, q] ![0, 0] ![0, i.succ] (arithmeticRoth_4 x) hB
+  have hle : mulHeight a ≤ (2 * intSupNorm x) ^ totalWeight F * mulHeight u := by
+    refine mulHeightLeTotalWeight_5 u a ![1, -x i.succ] ![0, q] ![0, 0] ![0, i.succ] (intSupNorm x) hB
       (fun k ↦ ?_) (fun k ↦ ?_) (fun k ↦ ?_)
     · fin_cases k
       · simpa using hB
@@ -61,13 +61,13 @@ theorem formHeightBound_6 {F : Type} [Field F] [NumberField F] {n : ℕ}
   have hd : (0 : ℝ) < (Module.finrank ℚ F : ℝ) := by exact_mod_cast Module.finrank_pos
   have htwImpl : (totalWeight F : ℝ) = Module.finrank ℚ F := by
     exact_mod_cast totalWeight_eq_finrank F
-  have h2B : (0 : ℝ) < 2 * arithmeticRoth_4 x := by linarith
-  have differentiableOnEqExp : Real.log (mulHeight a) ≤
-      (Module.finrank ℚ F : ℝ) * Real.log (2 * arithmeticRoth_4 x) + Real.log (mulHeight u) := by
+  have h2B : (0 : ℝ) < 2 * intSupNorm x := by linarith
+  have argumentInProof_397 : Real.log (mulHeight a) ≤
+      (Module.finrank ℚ F : ℝ) * Real.log (2 * intSupNorm x) + Real.log (mulHeight u) := by
     rw [← htwImpl, ← Real.log_pow, ← Real.log_mul (pow_pos h2B _).ne' (mulHeight_pos u).ne']
     exact Real.log_le_log (mulHeight_pos a) hle
   show Real.log (relativeLogHeight a) / (Module.finrank ℚ F : ℝ) ≤
-    Real.log (relativeLogHeight u) / (Module.finrank ℚ F : ℝ) + Real.log (2 * arithmeticRoth_4 x)
+    Real.log (relativeLogHeight u) / (Module.finrank ℚ F : ℝ) + Real.log (2 * intSupNorm x)
   rw [e1, e2, div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
   linarith
 

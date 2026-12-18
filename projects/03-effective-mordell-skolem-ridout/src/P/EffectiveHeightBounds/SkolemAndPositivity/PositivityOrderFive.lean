@@ -1,17 +1,17 @@
 import P.EffectiveHeightBounds.SkolemAndPositivity.ClassFormExistsClassFormCount
 import P.EffectiveHeightBounds.SkolemAndPositivity.SignThresholdEffective
 import P.EffectiveHeightBounds.SkolemAndPositivity.ComputableCondition3
-import P.EffectiveHeightBounds.SkolemAndPositivity.ComputableCondition
+import P.EffectiveHeightBounds.SkolemAndPositivity.CountSixDominantFormWith
 import P.EffectiveHeightBounds.SkolemAndPositivity.ComputableCondition2
 import P.EffectiveHeightBounds.SkolemAndPositivity.ComputableCondition4
-import P.EffectiveHeightBounds.SkolemAndPositivity.FactorialSkolemPeriod
+import P.EffectiveHeightBounds.SkolemAndPositivity.ClassFormIntegralBound
 
 namespace Arithmetic.Roth.Positivity
 
 theorem classFormExistsClassFormCount_3 :
     ClassFormExists ∧ ClassFormCount ∧ SignThresholdEffective ∧ PositivityStableOrOscillating ∧
       PositivitySimpleDominant ∧ PositivityTame ∧ PositivityOrderFive :=
-  have trivSqZeroExt_11 : IsRecurrenceSkolemPeriodCondition := hformHconj natDegreeLeRfl hformFactorialPos
+  have trivSqZeroExt_11 : ClassFormNondegenerate := hformHconj natDegreeLeRfl hformFactorialPos
   have signThresholdEffective_3 : SignThresholdEffective := signThresholdEffective trivSqZeroExt_11 computableCondition_15
   have computableCondition_149 : ComputableCondition_17 := computableCondition_42 natDegreeLeRfl trivSqZeroExt_11 computableCondition_15 signThresholdEffective_3
   classFormExistsClassFormCount signThresholdEffective_3 computableCondition_30 computableCondition_149 (computableCondition_69 signThresholdEffective_3 computableCondition_149 computableCondition_58)

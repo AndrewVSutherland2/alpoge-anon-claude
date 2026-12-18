@@ -33,7 +33,7 @@ def MvPolynomialCardCondition_2 (D : Dt) (M w : ℕ) {r : ℕ} (η : MatrixMvPol
 def CasesZeroCondition_2 : Prop := CharPPerfectFieldCondition F fun D R => SrcCompatAevalIffTgtData F D (BaseBaseInjAckData D) R → SrcCompatAevalIffTgtData (casesZero (casesZero F)) D (MvPolynomialCardCondition_2 D) R
 
 def TraceCondition : Prop := ∀ (H D : Dt) (φ : Matrix (Fin D.n) (Fin H.n) ℚ), IsStarProjectionCondition H → (∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) →
-  ∃ q : ℚ, φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ
+  ∃ q : ℚ, φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ
 def MatrixSubringCondition_10 : Prop := ∀ (H D : Dt) (φ : Matrix (Fin D.n) (Fin H.n) ℚ) z M R, mvPowerSeries_3 H R → mvPowerSeries_3 D R → IsStarProjectionCondition H → subringInProof M R → subalgebraInProof_3 R φ → MvPolynomialMatrixCondition ℝ R z →
   (∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) → ad D.L ℝ z * matrixInProof_4 φ = 0 → matrixInProof_4 φ *ᵥ H.y₀ + z ∈ D.X → ∃ Γ, MatrixZModCondition H Γ (F R) ∧
     ∀ γ ∈ Γ, ∃ γ' ∈ D.subMembership M, algebraMapIffMul γ' * φ = φ * algebraMapIffMul γ ∧ ∀ t, ad D.L ℚ t * φ = 0 → algebraMapIffMul γ' *ᵥ t = t

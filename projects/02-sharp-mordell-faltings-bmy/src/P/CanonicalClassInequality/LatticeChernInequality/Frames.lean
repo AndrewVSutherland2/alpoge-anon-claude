@@ -91,12 +91,12 @@ def CardCondition_30 : Prop := ∀ (σ : Type) [Fintype σ] (m : ℕ) (I : Finse
 
 def BasisOverCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ _ _ => ∀ (W : Type) [AddCommGroup W] [Module K W]
   [Module.Finite K W] (G : Finset W), ∃ R : IsPrimeTrdegCondition K, ∀ (σ : Type) [Fintype σ] (e : Basis σ K W) m D φ, φ ≠ 0 →
-    (∀ V, Over L Ω V → SubmoduleFinrankBoundCondition_2 G e m D V φ) → EffectiveFormImpl L Ω (D + (m : ℚ) • R)
+    (∀ V, Over L Ω V → SubmoduleFinrankBoundCondition_2 G e m D V φ) → IsEffective L Ω (D + (m : ℚ) • R)
 
 def MonomialOrderBasisCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ _ _ => ∀ (W : Type) [AddCommGroup W] [Module K W]
   (o : monomialOrder (Fin 2)) (G : Finset W) (e : Basis (Fin 2) K W) M, MvPolynomialReflMoveIntegerCases L Ω o G e M → ∀ m D φ, φ ≠ 0 →
     (∀ V, Over L Ω V → SubmoduleFinrankBoundCondition_2 G e m D V φ) → ∃ (w : Fin m → W) (N : Fin m → IsPrimeTrdegCondition K),
-      (∀ i, MatrixTranslateIsSymmPhaseCases L Ω G ⊥ (w i) (N i)) ∧ EffectiveFormImpl L Ω (∑ i, N i + D)
+      (∀ i, MatrixTranslateIsSymmPhaseCases L Ω G ⊥ (w i) (N i)) ∧ IsEffective L Ω (∑ i, N i + D)
 
 def FiniteDimensionalSubalgebraCondition : Prop := ∀ ρ : ℕ, (∃ o : monomialOrder (Fin ρ), ∀ i j, FinsuppSingleCondition o i j ↔ i < j) ∧
   ∃ o : monomialOrder (Fin ρ), ∀ i j, FinsuppSingleCondition o i j ↔ j < i

@@ -17,8 +17,8 @@ theorem algebraMapEqZero_12 (b c : ZMod p) :
   obtain ⟨g, hirr, hgf⟩ : ∃ g : Polynomial (ZMod p), Irreducible g ∧ g ∣ f :=
     ⟨_, Polynomial.irreducible_factor f, Polynomial.factor_dvd_of_natDegree_ne_zero (by omega)⟩
   have : Fact (Irreducible g) := ⟨hirr⟩
-  have rEqZero : f ≠ 0 := fun h => by simp [h] at hdegImpl
-  have hle : g.natDegree ≤ 2 := hdegImpl ▸ Polynomial.natDegree_le_of_dvd hgf rEqZero
+  have argumentInProof_438 : f ≠ 0 := fun h => by simp [h] at hdegImpl
+  have hle : g.natDegree ≤ 2 := hdegImpl ▸ Polynomial.natDegree_le_of_dvd hgf argumentInProof_438
   have hpos : 0 < g.natDegree := hirr.natDegree_pos
   have hdvd : Module.finrank (ZMod p) (AdjoinRoot g) ∣
       Module.finrank (ZMod p) (GaloisField p 2) := by

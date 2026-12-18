@@ -59,7 +59,7 @@ private theorem logarithmicRadicalLeJInv (W : WeierstrassCurve F) (p : ℕ) (hΔ
   have hVAddIdentity_7 : ∀ v, vAdd v (jInv W - 1728) = 2 * vAdd v W.c₆ - vAdd v W.Δ := fun v => by
     rw [jInvEqPow W hΔ, vAddIdentity_18 v (pow_ne_zero 2 hc6Impl) hΔ, vAddIdentity_3 v hc6Impl]; push_cast; ring
   set l : HeightOneSpectrum (𝓞 F) → ℝ := fun v => log (Ideal.absNorm v.asIdeal : ℝ) with hl
-  have hAlgebraMapNeZero : ∀ v, 0 ≤ l v := fun v => (logPos_4 v).le
+  have argumentInProof_405 : ∀ v, 0 ≤ l v := fun v => (logPos_4 v).le
   have key : ∀ v ∈ T,
       (if v.valuation F (jInv W / 1728) ≠ 1 ∨ v.valuation F (jInv W / 1728 - 1) ≠ 1
         then l v else 0) ≤
@@ -72,7 +72,7 @@ private theorem logarithmicRadicalLeJInv (W : WeierstrassCurve F) (p : ℕ) (hΔ
       (1 / 3 * (max 0 (vAdd v (jInv W) : ℝ) * l v) +
         1 / 2 * (max 0 (vAdd v (jInv W - 1728) : ℝ) * l v)) := by
     intro v _
-    have hl := hAlgebraMapNeZero v
+    have hl := argumentInProof_405 v
     have powBoundInProof_12 : 0 ≤ 1 / 3 * (max 0 (vAdd v (jInv W) : ℝ) * l v) +
         1 / 2 * (max 0 (vAdd v (jInv W - 1728) : ℝ) * l v) := by positivity
     have fin : v.valuation F (jInv W / 1728) ≠ 1 ∨ v.valuation F (jInv W / 1728 - 1) ≠ 1 →
@@ -148,8 +148,8 @@ private theorem logarithmicRadicalLeJInv (W : WeierstrassCurve F) (p : ℕ) (hΔ
       push_cast at this
       have h1 : (1 : ℝ) ≤ max 0 (vAdd v (6 * p : F) : ℝ) :=
         le_max_of_le_right (by exact_mod_cast (by omega : (1 : ℤ) ≤ vAdd v (6 * p : F)))
-      have := hAlgebraMapNeZero v; nlinarith
-    · have := hAlgebraMapNeZero v; positivity
+      have := argumentInProof_405 v; nlinarith
+    · have := argumentInProof_405 v; positivity
   have hInrIdentity_4 := maxLeFinrank_2 hj T fun v h => yMemT v (Or.inl
     (by rwa [ne_eq, redIff_2 v hj] at h))
   have hInrIdentity_41 := maxLeFinrank_2 hj1 T fun v h => yMemT v (Or.inr (Or.inl
@@ -202,7 +202,7 @@ private theorem logarithmicRadicalLeJInv_2 (W : WeierstrassCurve F) (p k : ℕ) 
       redIff_2 v hΔ, redIff_2 v h1728]
     tauto
   set l : HeightOneSpectrum (𝓞 F) → ℝ := fun v => log (Ideal.absNorm v.asIdeal : ℝ) with hl
-  have hAlgebraMapNeZero : ∀ v, 0 ≤ l v := fun v => (logPos_4 v).le
+  have argumentInProof_405 : ∀ v, 0 ≤ l v := fun v => (logPos_4 v).le
   set E : HeightOneSpectrum (𝓞 F) → Prop := fun v => v.valuation F (6 * p : F) = 1 ∧
     0 ≤ vAdd v (jInv W) ∧ (vAdd v (jInv W) ≠ 0 ∨ vAdd v (jInv W - 1728) ≠ 0) ∧
     (k = 10 → (3 : ℤ) ∣ vAdd v W.Δ) with hE
@@ -215,7 +215,7 @@ private theorem logarithmicRadicalLeJInv_2 (W : WeierstrassCurve F) (p k : ℕ) 
         ¬ ((3 : ℕ) : ℤ) ∣ vAdd v W.Δ) then l v else 0) +
       (if E v then l v else 0) := by
     intro v _
-    have hl' := hAlgebraMapNeZero v
+    have hl' := argumentInProof_405 v
     have fin : v.valuation F (jInv W / 1728) ≠ 1 ∨ v.valuation F (jInv W / 1728 - 1) ≠ 1 →
         ¬ v.valuation F (6 * p : F) ≠ 1 → ¬ 1 < v.valuation F (jInv W) →
         ¬ (k = 10 ∧ (v.valuation F (6 * p : F) = 1 ∧ 0 ≤ vAdd v (jInv W) ∧
@@ -274,8 +274,8 @@ private theorem logarithmicRadicalLeJInv_2 (W : WeierstrassCurve F) (p k : ℕ) 
       push_cast at this
       have h1 : (1 : ℝ) ≤ max 0 (vAdd v (6 * p : F) : ℝ) :=
         le_max_of_le_right (by exact_mod_cast (by omega : (1 : ℤ) ≤ vAdd v (6 * p : F)))
-      have := hAlgebraMapNeZero v; nlinarith
-    · have := hAlgebraMapNeZero v; positivity
+      have := argumentInProof_405 v; nlinarith
+    · have := argumentInProof_405 v; positivity
   set S := T.filter E with hS
   have hSp : ∀ v ∈ S, v.valuation F (p : F) = 1 := by
     intro v hvImpl

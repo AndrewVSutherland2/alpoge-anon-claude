@@ -11,12 +11,12 @@ open scoped ComplexOrder
 variable {n r : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} {E : dualNumber} {A : Matrix (Fin r) (Fin r) ℤ} {ι : Type} [Fintype ι] [DecidableEq ι]
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-theorem xEqAlgebraMap_2 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (differentiableOnIdentity : Ab A (Set.range P.μ)) :
+theorem xEqAlgebraMap_2 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (differentiableOnIdentity : Ab A (Set.range P.μ)) :
     ∃ s : Finset (Fin r → ℤ), s.Nonempty ∧ ∃ R : InlCondition L J E s,
       (∀ x, R.ρ x = 0 ↔ ∀ i, colIdentity L ℂ x (P.e i) = 0 ∧ colIdentity L ℂ x (P.f i) = 0) ∧
         ∀ M, (∀ x, M * R.ρ x = R.ρ x * M) → ∃ w : ℂ, M = w • 1 := by
   have : LieAlgebra.IsKilling ℂ (G L) := letIInProof_2 L ℂ hJImpl
-  obtain ⟨ϖ, ⟨finsuppStrictBound, w⟩, mapDomainEqDegree⟩ := differentiableOnIdentity
+  obtain ⟨ϖ, ⟨argumentInProof_399, w⟩, mapDomainEqDegree⟩ := differentiableOnIdentity
   have d := detNeZero_3 P.aevalIff_3.1
   have t := P.aevalIff_3.1.two
   obtain ⟨s, a, ratFuncEqTop, valuationLePow⟩ := rangeLePow_2 d w
@@ -26,7 +26,7 @@ theorem xEqAlgebraMap_2 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (
   have ne := fun i => (P.mem i).1
   obtain ⟨ρ, lie, val, z⟩ := pderivGt.mulEqZero_4 d t ne r' matrixIdentity_163 top
   have o := (a 0).2 .z
-  have ne' : ∀ i, matrixInProof_97 s i ≠ 0 := fun i => (P.aevalIff_3.1.con {i | matrixInProof_97 s i ≠ 0} ((Function.ne_iff.1 finsuppStrictBound).imp fun i b q => b (by
+  have ne' : ∀ i, matrixInProof_97 s i ≠ 0 := fun i => (P.aevalIff_3.1.con {i | matrixInProof_97 s i ≠ 0} ((Function.ne_iff.1 argumentInProof_399).imp fun i b q => b (by
       simpa [q] using (congrFun₂ (matrixEqDiagonal t ratFuncEqTop valuationLePow i) ⟨0, o⟩ ⟨0, o⟩).symm)) fun i b j c q => b (by
       have := r'.he i j
       rw [q, zero_lie, zero_lie, ← Int.cast_smul_eq_zsmul ℂ] at this

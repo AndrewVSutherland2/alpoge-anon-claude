@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 private theorem orderEqLeadingCoeff_3 {R : Type} [CommRing R] {z : R⸨X⸩} {n : ℤ}
     (h0 : ∀ m < n, z.coeff m = 0) (hn : z.coeff n ≠ 0) : z.order = n ∧ z.leadingCoeff = z.coeff n := by
@@ -35,12 +35,12 @@ private theorem algebraMapEqHahnSeries_7 {F E : Type} [Field F] [Field E] [Algeb
 private theorem algebraMapIdentity_252 {F E : Type} [Field F] [Field E] [Algebra F E] (a : F) :
     toFunAlgebraMap F E (algebraMap F F⸨X⸩ a) = algebraMap F E⸨X⸩ a := by
   ext n
-  rw [coeffEqAlgebraMap, GenusImpl.algebraMapEqHahnSeries, algebraMapEqHahnSeries_7]
+  rw [coeffEqAlgebraMap, PointedCurveNormalForms.algebraMapEqHahnSeries, algebraMapEqHahnSeries_7]
   by_cases h : n = 0 <;> simp [h]
 
 private theorem algebraMapIdentity_206 {F E : Type} [Field F] [Field E] [Algebra F E] (a : F) :
     algebraMap F E⸨X⸩ a = algebraMap E E⸨X⸩ (algebraMap F E a) := by
-  rw [algebraMapEqHahnSeries_7, GenusImpl.algebraMapEqHahnSeries]
+  rw [algebraMapEqHahnSeries_7, PointedCurveNormalForms.algebraMapEqHahnSeries]
 
 theorem hboundUnits : ArithmeticGenusCondition_17 := by
   intro hS F E _ _ _ g A C Φ D Ψ μ v hC hΦ hA hD hΨ hμ hbound
@@ -120,7 +120,7 @@ theorem hboundUnits : ArithmeticGenusCondition_17 := by
         rw [map_add, map_add]
         exact Submodule.add_mem _ hz hz'
       | smul c z _ hz =>
-        rw [GenusImpl.mapMulAlgEquivEq, GenusImpl.mapMulAlgEquivEq]
+        rw [PointedCurveNormalForms.mapMulAlgEquivEq, PointedCurveNormalForms.mapMulAlgEquivEq]
         exact Submodule.smul_mem _ _ hz
     have hcoeff : ∀ n : ℤ, (μ ^ k • σ (D.f k)).coeff n = μ ^ k * (μ ^ n * (D.f k).coeff n) := fun n => by
       rw [HahnSeries.coeff_smul, cardInProof_127, valuationEvalSubring, smul_eq_mul]
@@ -142,4 +142,4 @@ theorem hboundUnits : ArithmeticGenusCondition_17 := by
       rw [heq]
       exact hbound k hk w
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

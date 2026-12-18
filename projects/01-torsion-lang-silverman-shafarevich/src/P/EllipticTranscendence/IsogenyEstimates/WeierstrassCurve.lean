@@ -21,9 +21,9 @@ theorem eqZeroOrPosZeroLe_3 : JInvariantUnlikelyIntersections.G.NumberFieldWeier
   rcases Nat.eq_zero_or_pos N with hN | hN
   · subst hN; exact Nat.zero_le _
   obtain ⟨ι, Λ, hMulEqMulNonneg_10, K1, _, _, complexInProof_18, l1, r, hl1Impl, hg, hd1Impl⟩ := mapB K W N l hValueNeZero_21 hst hN
-  have hHiLeMul : affineHeightImpl l1 = affineHeightImpl l := by
+  have hHiLeMul : absoluteLogHeight l1 = absoluteLogHeight l := by
     rw [← maxSynthPendingDepthInProof K1 ℂ complexInProof_18 l1, hl1Impl, maxSynthPendingDepthInProof _ ℂ ι l]
-  have hnn : 0 ≤ affineHeightImpl l := affineHeightNonneg_3 l
+  have hnn : 0 ≤ absoluteLogHeight l := affineHeightNonneg_3 l
   have hd : 1 ≤ Module.finrank ℚ K := Module.finrank_pos
   have hdR : (1 : ℝ) ≤ (Module.finrank ℚ K : ℝ) := by exact_mod_cast hd
   have hFinrankIdentity_9 : (Module.finrank ℚ K1 : ℝ) ≤ 36 * (Module.finrank ℚ K : ℝ) := by exact_mod_cast hd1Impl
@@ -32,13 +32,13 @@ theorem eqZeroOrPosZeroLe_3 : JInvariantUnlikelyIntersections.G.NumberFieldWeier
   have hLogIdentity_127 : Real.log (6 * (N : ℝ)) = Real.log 6 + Real.log (N : ℝ) :=
     Real.log_mul (by norm_num) (by positivity)
   have h6Impl := logStrictBound_3
-  have hH : 26 ≤ 3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ)) := by
+  have hH : 26 ≤ 3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ)) := by
     rw [hLogIdentity_127]; nlinarith
-  have hceil : 36000 * (Module.finrank ℚ K : ℝ) * (3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ))) ≤
-      (logInProof_39 (Module.finrank ℚ K) (affineHeightImpl l) N : ℝ) := Nat.le_ceil _
-  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ)) := by
+  have hceil : 36000 * (Module.finrank ℚ K : ℝ) * (3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ))) ≤
+      (logInProof_39 (Module.finrank ℚ K) (absoluteLogHeight l) N : ℝ) := Nat.le_ceil _
+  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ)) := by
     rw [canonicalHeights_2, hHiLeMul, hMulEqMulNonneg_10]
-  generalize hℓ : logInProof_39 (Module.finrank ℚ K) (affineHeightImpl l) N = ℓ at hceil ⊢
+  generalize hℓ : logInProof_39 (Module.finrank ℚ K) (absoluteLogHeight l) N = ℓ at hceil ⊢
   have hHceil : (46000 : ℝ) ≤ (ℓ : ℝ) := by nlinarith
   have hLe_16 : 46000 ≤ ℓ := by exact_mod_cast hHceil
   have hPowEqLeTrans_2 : 1000 * (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N ≤ ℓ := by
@@ -66,7 +66,7 @@ theorem eqZeroOrPosZeroLe_3 : JInvariantUnlikelyIntersections.G.NumberFieldWeier
 
 theorem finrankBound_136 (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic]
     (N : ℕ) (hno : JInvariantUnlikelyIntersections.G.AlgebraicClosurePeriodPairCondition W) (hst : AddOrderOfAlgebraicClosureCondition W N) :
-    (N : ℝ) ≤ isElliptic * ((Module.finrank ℚ K : ℝ) * (1 + affineHeightImpl W.j)) ^ isElliptic_2 := by
+    (N : ℝ) ≤ isElliptic * ((Module.finrank ℚ K : ℝ) * (1 + absoluteLogHeight W.j)) ^ isElliptic_2 := by
   obtain ⟨l, hValueNeZero_21⟩ := IsUnitAbsMulHeightTheory.existsAlgebraicClosure_3 W
   have := IsUnitAbsMulHeightTheory.addBound_69 _ _ _ _ Module.finrank_pos (IsUnitAbsMulHeightTheory.affineHeightNonneg _)
     (submonoidEndHcoverAdm K W l hValueNeZero_21) (eqZeroOrPosZeroLe_3 K W N l hValueNeZero_21 hno hst)
@@ -106,7 +106,7 @@ theorem unfoldOneLePow_3 : JInvariantUnlikelyIntersections.G.NumberFieldWeierstr
     have hc2Impl : (1 : ℝ) ≤ 6 * c ^ 2 := by nlinarith
     have hpos : 0 ≤ (2 * κ * (k ^ e *     k ^ 2)) ^ (2 * κ) := by linarith
     nlinarith
-  · have listHeightLog : 0 ≤ affineHeightImpl W.j := IsogenyEstimates.F.AbsLogHeightAbsMulHeightTheory_2.affineHeightNonneg _
+  · have listHeightLog : 0 ≤ absoluteLogHeight W.j := IsogenyEstimates.F.AbsLogHeightAbsMulHeightTheory_2.affineHeightNonneg _
     exact IsogenyEstimates.F.AbsLogHeightAbsMulHeightTheory_2.nLePow_4 N c κ k (k ^ e) _ _ hN' hc hκ (by linarith) hX
       (by positivity) hdk listHeightLog h2 hie
 

@@ -74,8 +74,8 @@ theorem eNNRealBound_5 {A : Type*} [Nonempty A] {sh : κ → ℝ} (hs : ∑ i, s
     · obtain ⟨n, hn⟩ := exists_nat_one_div_lt (NNReal.coe_pos.2 hδ)
       exact (hw n).2.trans (add_le_add le_rfl
         ((ENNReal.ofReal_le_ofReal hn.le).trans ENNReal.ofReal_coe_nnreal.le))
-  obtain ⟨finsuppStrictBound, hw0, -⟩ := key (Classical.arbitrary A)
-  obtain ⟨w, hw, hmax⟩ := (isCompactMatrix v sh).exists_isMaxOn ⟨finsuppStrictBound, hw0⟩
+  obtain ⟨argumentInProof_399, hw0, -⟩ := key (Classical.arbitrary A)
+  obtain ⟨w, hw, hmax⟩ := (isCompactMatrix v sh).exists_isMaxOn ⟨argumentInProof_399, hw0⟩
     (continuousInProof_31 v).continuousOn
   refine ⟨w, cardSumComm hs hw, fun a => ?_⟩
   obtain ⟨u, hu, hd⟩ := key a

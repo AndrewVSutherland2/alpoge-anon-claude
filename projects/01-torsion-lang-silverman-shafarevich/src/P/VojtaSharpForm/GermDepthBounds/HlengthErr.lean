@@ -220,7 +220,7 @@ theorem hlengthErr : ErrCondition_4 := by
     apply I.2
     unfold matrixDet_3
     exact Matrix.det_eq_zero_of_column_eq_zero t fun s => by simp [h0]
-  have key := LiftLangConditionCondition.sumLeInl hPL (fun I : B => matrixDet_3 x v I.1)
+  have key := LogJacobianPlaceSumBound.sumLeInl hPL (fun I : B => matrixDet_3 x v I.1)
     (fun (I : B) t => x (I.1 t)) (fun I => I.2) hxB c N ℓ hℓ fun w => by
       have h := hchainInProof_7 w
       rw [← (hkeyImpl (U w) (hchainInProof_4 w) (hLe_75 w)).1] at h

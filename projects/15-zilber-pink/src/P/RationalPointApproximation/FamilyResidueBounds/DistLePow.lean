@@ -175,7 +175,7 @@ theorem evalIdentityOnePoint (x y z : M.F) : let h := evalIdentity_7 p (onePoint
   simp only [inj.extend_apply] at main
   exact main
 omit hM in
-theorem evalIdentityIdentity_7 (W : GaussianGeometry K) (g : subgroupEquiv) {N : Fin k → OnePoint K} (hN : Function.Injective N)
+theorem evalIdentityIdentity_7 (W : GaussianGeometry K) (g : mixedRenamingGroup) {N : Fin k → OnePoint K} (hN : Function.Injective N)
     (z : Fin k → W.M.F) (s : OnePoint K) : g • evalIdentity_7 p N z s = evalIdentity_7 p N (fun v => g • z v) s := by
   classical
   refine (ResidueGeometry.appRangeCondition p _ _ s (W.act.hom g) (W.rank_act g Unit)).symm.trans (ResidueGeometry.rangeConditionOnePointEq p _ _ _ s fun v hvImpl => ?_)
@@ -194,7 +194,7 @@ theorem matrixEqMul_26 (l l' : ℝ≥0) {Z : MixedSampleSpace → Γ} {Z' : Mixe
 theorem distBound_73 (l : ℝ≥0) {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Loc Z) (h' : Loc Z') : dist (lab W l Z) (lab W l Z') ≤
     l * (√(ResidueGeometry.H (ResidueGeometry.pairVariables Z Z') - ResidueGeometry.H Z') + √(ResidueGeometry.H (ResidueGeometry.pairVariables Z Z') - ResidueGeometry.H Z)) :=
   (RadialMetricAction.distIdentity l _ _).trans_le (mul_le_mul_of_nonneg_left (ResidueGeometry.dist_entropyFiltration_le_sqrt_condEntropy_add h h') l.coe_nonneg)
-theorem labEqZIdentity (g : subgroupEquiv) (l : ℝ≥0) {Z : MixedSampleSpace → Γ} (h : Loc Z) : g • lab W l Z = lab W l (moveVar g Z) :=
+theorem labEqZIdentity (g : mixedRenamingGroup) (l : ℝ≥0) {Z : MixedSampleSpace → Γ} (h : Loc Z) : g • lab W l Z = lab W l (moveVar g Z) :=
   (W.subgroupEquivNatAbsEq g l _).trans (congrArg (l • ·) (ResidueGeometry.locIdentity g h))
 private theorem labEqGaussianReal (l : ℝ≥0) {Z : MixedSampleSpace → Γ} (h : Loc Z) :
     (lab W l Z).rankMeasure = (ProbabilityTheory.gaussianReal 0 1).map fun z => l * √(ResidueGeometry.H Z) * z := by

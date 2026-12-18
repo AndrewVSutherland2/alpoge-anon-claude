@@ -71,10 +71,10 @@ private theorem coneIffStep {f : M.toSubmoduleSystem.subalgebraEnd} {φ : M.toSu
 
 private theorem linearEquivOfBijective_2 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.Bijective f.1) :
     M.toSubmoduleSystem.InrInlCondition_6 (LinearEquiv.ofBijective f.1 hf).symm.toLinearMap := by
-  refine ⟨((SubmoduleSystem.evalDistinctEqComapSubmodule f).comap (selImpl R Sum.swap)).1, ((SubmoduleSystem.evalDistinctEqComapSubmodule f).comap (selImpl R Sum.swap)).2,
+  refine ⟨((SubmoduleSystem.endGraph f).comap (selImpl R Sum.swap)).1, ((SubmoduleSystem.endGraph f).comap (selImpl R Sum.swap)).2,
     fun x => ?_⟩
-  change arithmeticAction M.W (selImpl R Sum.swap) x ∈ (SubmoduleSystem.evalDistinctEqComapSubmodule f).1 ↔ _
-  rw [SubmoduleSystem.comapSubmoduleIffInr, arithmeticActionIdentity_7]
+  change arithmeticAction M.W (selImpl R Sum.swap) x ∈ (SubmoduleSystem.endGraph f).1 ↔ _
+  rw [SubmoduleSystem.mem_endGraph, arithmeticActionIdentity_7]
   simp [LinearEquiv.eq_symm_apply, eq_comm]
 
 private def subalgebraEnd_13 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.Bijective f.1) : M.toSubmoduleSystem.subalgebraEndˣ where
@@ -202,7 +202,7 @@ private theorem subalgebraEndIff_2 {K : Type} [Field K] {M : FiniteMassSubmodule
 theorem projInProof_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K} {α : K} (h₀ : α ≠ 0) (h₁ : α ≠ 1)
     {n n' m m' y : M.F} (h : L2Filtration.IsOpposite n n') (hn : n.firstMoment = 0) (hm : L2Filtration.IsOpposite m m')
     (km : L2Filtration.PairingsCancelOnSteps n n' m) (idemInProof : L2Filtration.PairingsCancelOnSteps n n' m')
-    (grpOverEqSpan : L2Filtration.PairingsCancelOnSteps n n' y) : L2Filtration.PairingsCancelOnSteps n n' (IsCompleteCAT0.proj {z | IdealIndRenameBindData m m' z} y) := by
+    (grpOverEqSpan : L2Filtration.PairingsCancelOnSteps n n' y) : L2Filtration.PairingsCancelOnSteps n n' (IsCompleteCAT0.proj {z | ConePairingsCancelAt m m' z} y) := by
   obtain ⟨E, hE, naturalInProof_42⟩ := subIff_33 h hn
   have hK := isClosedProjIdentity hm
   refine fun a => (naturalInProof_42 _).2 fun e he => ?_
@@ -210,11 +210,11 @@ theorem projInProof_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K}
   have fix : ∀ z : M.F, L2Filtration.PairingsCancelOnSteps n n' z → mapFiltration φ (hφ Unit) z = z := fun z hz =>
     (coneIffStep hφ (happ Unit) z).2 fun b =>
       (subalgebraEndIff_2 (hE e he) h₀ h₁ _).2 ((naturalInProof_42 _).1 (hz b) e he)
-  have ConjData : mapFiltration φ (hφ Unit) (IsCompleteCAT0.proj {z | IdealIndRenameBindData m m' z} y) ∈ {z | IdealIndRenameBindData m m' z} := by
+  have ConjData : mapFiltration φ (hφ Unit) (IsCompleteCAT0.proj {z | ConePairingsCancelAt m m' z} y) ∈ {z | ConePairingsCancelAt m m' z} := by
     show conePairing _ m + conePairing _ m' = 0
     rw [← fix m km, ← fix m' idemInProof, matrixIdentity_43, matrixIdentity_43, fix m km, fix m' idemInProof]
     exact IsCompleteCAT0.projMembership hK y
-  have d := fix y grpOverEqSpan ▸ (isometryCone φ (hφ Unit)).dist_eq y (IsCompleteCAT0.proj {z | IdealIndRenameBindData m m' z} y)
+  have d := fix y grpOverEqSpan ▸ (isometryCone φ (hφ Unit)).dist_eq y (IsCompleteCAT0.proj {z | ConePairingsCancelAt m m' z} y)
   exact (subalgebraEndIff_2 (hE e he) h₀ h₁ _).1 <|
     ((coneIffStep hφ (happ Unit)) _).1 (IsCompleteCAT0.pEqProj hK ConjData d.le) a
 end FiniteMassSubmoduleSystem

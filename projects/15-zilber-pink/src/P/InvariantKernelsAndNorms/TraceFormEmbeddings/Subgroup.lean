@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.HermitianSymmetricDomains.CanonicalHeights
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset NormedSpace Filter Topology
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition SecNilIsNilpotentSecData PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (instValuationSubringMax isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition AevalIffSubgroupCondition)
@@ -61,7 +61,7 @@ theorem singleEqProdIdentity (R : subsemiringMvPolynomial ρ ψ a z y t e X q) (
 theorem submoduleGtAct (fromBlocksEqZero : MemPtsSubMembershipCondition) (addBoundMinpolyIdentity_2 : SubsemiringDepMatrixCondition) (n m : ℕ) : ∃ c : ℕ, ∀ (D : Dt) ρ ψ a z y t e X q, D.n ≤ n → subsemiringMvPolynomial (D := D) (m := m) ρ ψ a z y t e X q →
     ∃ x d P P' N w w' Δ, P * P' = 1 ∧ matrixInProof_6 ψ * wyImpl ρ z x = Pᵀ * P ∧ (∀ b ∈ subgroupInProof_3 ρ a d, b ∈ matrixInProof_65.range) ∧ submoduleInProof_6 (N := N) {b | Commute b (matrixInProof_6 a)}
       (Submodule.span ℤ (subgroupInProof_3 ρ a d) ^ (m * m + 1)) (P * · * P') (X + 2) c w w' Δ := by
-  obtain ⟨⟨c1, h1⟩, ⟨c2, h2⟩, c3Impl, h3⟩ := And.intro (addBoundMinpolyIdentity_2 n) (And.intro (fromBlocksEqZero n) (uniformMordellCountSharpEqRoot m))
+  obtain ⟨⟨c1, h1⟩, ⟨c2, h2⟩, c3Impl, h3⟩ := And.intro (addBoundMinpolyIdentity_2 n) (And.intro (fromBlocksEqZero n) (exists_bounded_trace_dual_bases m))
   refine ⟨(n + (2 * c1 + 2) * c2 + 1) * c3Impl, fun D ρ ψ a z y t e X q l R => ?_⟩
   obtain ⟨p, a0, psImpl⟩ := R.pair
   have o : D.subsemiringDep D 1 := (p.inv 0).2.1 ▸ subsemiringDep_2 (p.inv 0).1 (p.inv 0).1
@@ -138,4 +138,4 @@ theorem submoduleGtAct (fromBlocksEqZero : MemPtsSubMembershipCondition) (addBou
     W.le.2.2⟩, fun j => ⟨le (W.mem j).1, le (W.mem j).2.1, fun p q => pow_mul (X + 2 : ℝ) _ _ ▸ (W.mem j).2.2.1 p q,
       fun p q => pow_mul (X + 2 : ℝ) _ _ ▸ (W.mem j).2.2.2.1 p q, (W.mem j).2.2.2.2⟩, ad ▸ W.eq⟩
 
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

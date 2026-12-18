@@ -39,9 +39,9 @@ theorem mvPolynomialGtAeval_3 {ι : Type} {ξ : ι → Ω} {y : ι → S.E} (hs 
     rw [aevalIdentity_153]
     exact congrArg (fun w => aeval w (S.G.law j l)) (funext fun i => by rcases i with i | i <;> rfl)
   have hy0 : aeval y (aeval (Sum.elim a b) (S.G.law j l₀)) ≠ 0 := by rw [logHeightLeFinrank]; exact hj
-  have hValueNeZero_17 : aeval ξ (aeval (Sum.elim a b) (S.G.law j l₀)) ≠ 0 := fun h => hy0 (hs _ h)
+  have argumentInProof_430 : aeval ξ (aeval (Sum.elim a b) (S.G.law j l₀)) ≠ 0 := fun h => hy0 (hs _ h)
   refine ⟨fun l => aeval (Sum.elim a b) (S.G.law j l), ?_, ?_⟩
-  · have h := S.G.sound Ω P Q _ _ hP hQ j l₀ (by rw [← logHeightLeFinrank]; exact hValueNeZero_17)
+  · have h := S.G.sound Ω P Q _ _ hP hQ j l₀ (by rw [← logHeightLeFinrank]; exact argumentInProof_430)
     simp only [← logHeightLeFinrank] at h
     exact h
   · have h := S.G.sound S.E p q _ _ hp hq j l₀ hj
@@ -76,7 +76,7 @@ theorem algebraMapIdentity_190 {x : Fin (S.r + 1) → Ω} {o : Fin (S.r + 1)} (h
     exact h
   obtain ⟨u, hu, tendstoAtTop_26⟩ := hx.existsAlgebraMapRange h0
   have hIsOpenIdentity : algebraMap S.E Ω (e o) = u := by simpa [ho] using congrFun tendstoAtTop_26 o
-  have hMulEqZero_10 : e o ≠ 0 := fun h => hu (by rw [← hIsOpenIdentity, h, map_zero])
+  have argumentInProof_414 : e o ≠ 0 := fun h => hu (by rw [← hIsOpenIdentity, h, map_zero])
   refine ⟨fun l => e l / e o, fun l => ?_⟩
   have hl : algebraMap S.E Ω (e l) = u * x l := by simpa using congrFun tendstoAtTop_26 l
   rw [map_div₀, hl, hIsOpenIdentity]

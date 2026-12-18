@@ -228,7 +228,7 @@ theorem cardBoundEqX (hι : Function.Injective ι) {x : Fin (V.M + 1) → L}
 
 theorem cardIdentity_59 (hι : Function.Injective ι) {x : Fin (V.M + 1) → L} (hx : V.IsPointInProof x) :
     BombieriLang.AdditiveToMulCondition (cardIdentity V hS) (x ∘ ι) := by
-  refine ⟨fun h => hx.1 ?_, fun G e hG hEvalNeZero => ?_⟩
+  refine ⟨fun h => hx.1 ?_, fun G e hG argumentInProof_412 => ?_⟩
   · rw [← cardBoundEqX V hS hι hx, h]
     funext i
     by_cases hi : i ∈ Set.range ι
@@ -236,7 +236,7 @@ theorem cardIdentity_59 (hι : Function.Injective ι) {x : Fin (V.M + 1) → L} 
       exact cardBoundIdentity hι _ j
     · exact cardBoundEqZero _ hi
   · rw [← aeval_rename]
-    exact hx.2 _ ((aevalIffRename V hS hι hG).1 hEvalNeZero)
+    exact hx.2 _ ((aevalIffRename V hS hι hG).1 argumentInProof_412)
 
 end Model
 

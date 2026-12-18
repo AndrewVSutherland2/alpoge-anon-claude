@@ -48,9 +48,9 @@ namespace Arithmetic.AbelianHeights
 open MvPolynomial IsDedekindDomain NumberField MeasureTheory Module ThetaEmbeddingBounds
 
 private theorem topFormModelNeHeightOneSpectrum {g M : ℕ} (hM : 0 < M) {N₁ δ : ℕ} {b₀ : ℝ}
-    (hN₁ : 0 < N₁) (hb₀ : 0 < b₀) (finrankLog_3 : MatrixSiegelCondition_60 g M b₀)
-    (iSupConstZero_3 : MatrixSiegelCondition_10 g M hM) (lKCondition : MatrixSiegelCondition_56 g M hM δ)
-    (iSupConstZero : MatrixSiegelCondition_33 g M hM) :
+    (hN₁ : 0 < N₁) (hb₀ : 0 < b₀) (finrankLog_3 : ThetaNullDetImLowerBound g M b₀)
+    (iSupConstZero_3 : ThetaFieldAeConstantInBase g M hM) (lKCondition : ThetaFieldProjectionDegreeLe g M hM δ)
+    (iSupConstZero : ThetaRatioMapAeInjective g M hM) :
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
       ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
         ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →

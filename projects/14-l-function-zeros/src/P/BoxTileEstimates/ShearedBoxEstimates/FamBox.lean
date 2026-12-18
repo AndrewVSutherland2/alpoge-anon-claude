@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 
 @[expose] public section
 
@@ -17,6 +17,6 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_4 σ : Type} [
 
 def famBox_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (N : σ → ℕ)
     [∀ α, NeZero (N α)] : FamImpl w (Box Q × Box N) :=
-  FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comapSubmodule (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod (famBox e J u))
+  FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comap (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod (famBox e J u))
 
 end ArtinLSeries.BoxTileEstimates.BoxNeZeroTheory

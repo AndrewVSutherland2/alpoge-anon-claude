@@ -31,7 +31,7 @@ private lemma valuationIdentityLeMin_2 {k F L ι : Type} [Field k] [NumberField 
   have hτ : ∀ z, w z = ‖τ z‖ := fun z => by
     rw [hw]
     exact (InfinitePlace.norm_embedding_eq W (ψ a z)).symm
-  have differentiableOnEqExp : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
+  have argumentInProof_397 : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
       w (algebraMap k F (valuationIdentity_9 (lmulCharpoly k d x₀) ((C * v) b) f)) ≤ 1 := by
     intro f hf
     by_cases hz : MvPolynomial.aeval (lmulCharpoly k d x₀) f = 0
@@ -45,7 +45,7 @@ private lemma valuationIdentityLeMin_2 {k F L ι : Type} [Field k] [NumberField 
   have hfac : max 1 (w (d.factorial : F))⁻¹ = 1 := by
     rw [hτ, map_natCast, Complex.norm_natCast]
     exact max_eq_left (inv_le_one_of_one_le₀ (Nat.one_le_cast.2 (Nat.factorial_pos d)))
-  have key := (hSB k F w d x₀ ((C * v) b) γ hd h0 h1 hγ (Or.inr ⟨τ, hτ⟩) differentiableOnEqExp).1
+  have key := (hSB k F w d x₀ ((C * v) b) γ hd h0 h1 hγ (Or.inr ⟨τ, hτ⟩) argumentInProof_397).1
   rw [hfac, mul_one, hw, hw, hw, map_sub, map_one] at key
   exact key
 

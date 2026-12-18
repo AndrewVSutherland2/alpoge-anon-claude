@@ -54,7 +54,7 @@ theorem maxIterateOne : LiftRangeConditionCondition_2 := by
   have filterInProof_55 := hL.1
   have hg₁ : max g ((g + 1) ^ g) ≤ G^[1] g := by
     rw [Function.iterate_one]
-    refine max_le (filterInProof_55.bLePow 1 g) (le_trans ?_ (filterInProof_55.2 g))
+    refine max_le (filterInProof_55.le_iterate 1 g) (le_trans ?_ (filterInProof_55.2 g))
     exact (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
   have hG : (G (max g ((g + 1) ^ g)) : ℝ) ≤ G' g := by
     exact_mod_cast hL.le (filterInProof_55.powBoundInProof_4 hg₁) (by norm_num)

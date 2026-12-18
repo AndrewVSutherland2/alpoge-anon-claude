@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.HermitianSymmetricDomains.OfRealAmToLinearMap
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
@@ -8,11 +8,11 @@ open Matrix Complex Finset Topology
 open NormedSpace (exp)
 variable {n : ℕ} {D : Dt} {y b : MatrixMvPolynomialCondition D.n ℝ} {w : MatrixMvPolynomialCondition D.n ℂ}
 
-theorem iffMvPolynomialComapIdentity (h : y ∈ pts D.L) : D.natDegreeNeEval_2 y *ᵥ w = w ↔ D.ofRealIdentity_2 y *ᵥ w = I • w := ⟨fun e => by
+theorem iffMvPolynomialComapIdentity (h : y ∈ periodPoints D.L) : D.natDegreeNeEval_2 y *ᵥ w = w ↔ D.ofRealIdentity_2 y *ᵥ w = I • w := ⟨fun e => by
   have := mvPolynomialInProof_6.wt (comapIdentity_5 h) (v := w) (comapIdentityIdentity_2 D y ▸ e :)
   rw [homogeneousComponentEqBind, smul_mulVec, ← Dt.ofRealIdentity_2] at this
   linear_combination (norm := module) -I • this + I_mul_I • D.ofRealIdentity_2 y *ᵥ w, fun e => (continuousInProof_10 e).2⟩
-theorem comapIdentityMulVecMulVecEq (h : y ∈ pts D.L) (e : D.pm y *ᵥ w = w) : D.ofRealIdentity_2 y *ᵥ w = -I • w := by
+theorem comapIdentityMulVecMulVecEq (h : y ∈ periodPoints D.L) (e : D.pm y *ᵥ w = w) : D.ofRealIdentity_2 y *ᵥ w = -I • w := by
   have : homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ D.pm y *ᵥ w = D.pm y *ᵥ w := by rw [mulVec_mulVec, comapIdentityIdentity_5, mulIdentity_212 (comapIdentity_5 h)]
   rw [e, homogeneousComponentEqBind, smul_mulVec, ← Dt.ofRealIdentity_2] at this
   linear_combination (norm := module) -I • this + I_mul_I • D.ofRealIdentity_2 y *ᵥ w

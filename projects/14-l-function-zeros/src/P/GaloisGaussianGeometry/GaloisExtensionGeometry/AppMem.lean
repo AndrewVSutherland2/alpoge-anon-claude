@@ -10,7 +10,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 
 section Closed
 

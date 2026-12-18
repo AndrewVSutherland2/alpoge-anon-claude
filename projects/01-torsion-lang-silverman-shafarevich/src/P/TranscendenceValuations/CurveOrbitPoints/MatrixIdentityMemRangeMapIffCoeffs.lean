@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.CurveOrbitPoints.ToIntLinearMapMk
-import P.TranscendenceValuations.CurveOrbitPoints.ProveClosedDistanceConstraints
+import P.TranscendenceValuations.CurveOrbitPoints.ExistsApplyEqOfIsIntegralElem
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 set_option pp.maxSteps 9
@@ -96,16 +96,16 @@ theorem matrixIdentityMemRangeMapIffCoeffs : AnalyticOnNhdMapsToCondition := fun
   have e2 : Λ a = μ (a i) * ∑ t ∈ a.support, C (b t) * w t := by
     rw [ev a _ subset_rfl, Finset.mul_sum]
     exact Finset.sum_congr rfl fun t _ => by rw [hw t, mul_left_comm]
-  have finsuppStrictBound : ∑ t ∈ a.support, C (b t) * w t ≠ 0 := fun z => a0 (analyticAtInProof a (by rw [e2, z, mul_zero]))
-  obtain ⟨c, e3Impl⟩ : ∃ c, ∑ t ∈ a.support, C (b t) * w t = C c := ⟨_, hF.const finsuppStrictBound (Eq.dvd (by
+  have argumentInProof_399 : ∑ t ∈ a.support, C (b t) * w t ≠ 0 := fun z => a0 (analyticAtInProof a (by rw [e2, z, mul_zero]))
+  obtain ⟨c, e3Impl⟩ : ∃ c, ∑ t ∈ a.support, C (b t) * w t = C c := ⟨_, hF.const argumentInProof_399 (Eq.dvd (by
     rw [map_sum]
     refine Finset.sum_congr rfl fun t _ => ?_
     have := e t
     rw [hw t, map_mul, mul_left_comm] at this
     rw [map_mul, bind₁_C_right, ← mul_left_cancel₀ (hF.evalIffFilter i0) (mul_left_cancel₀ i0 this)]))⟩
   rw [e2, e3Impl] at a1
-  rw [e3Impl] at finsuppStrictBound
-  refine matrixIdentity_580 hc hq i0 (fun α => ?_) (((Ne.isUnit (C_ne_zero.1 finsuppStrictBound)).map C).dvd_mul_right.1 a1)
+  rw [e3Impl] at argumentInProof_399
+  refine matrixIdentity_580 hc hq i0 (fun α => ?_) (((Ne.isUnit (C_ne_zero.1 argumentInProof_399)).map C).dvd_mul_right.1 a1)
   show (MvPolynomial.map k₀.subtype (a i)).coeff α ∈ k₀
   rw [coeff_map]
   exact ((a i).coeff α).2

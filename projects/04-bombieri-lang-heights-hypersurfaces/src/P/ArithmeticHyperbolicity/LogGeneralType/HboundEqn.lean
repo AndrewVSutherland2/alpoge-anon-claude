@@ -91,7 +91,7 @@ end Arithmetic.Hyperbolic.Log.DualSubfieldTheory
 namespace Arithmetic.Hyperbolic.Log
 
 open DualSubfieldTheory in
-theorem hboundEqn : AbcRelativeFixedDegreeCondition := by
+theorem hboundEqn : DominatedElementsOfGrowthDomination := by
   intro hbal k K _ _ _ _ n M x C ξ t Δ Z u E j r S hL hS hbound
   obtain ⟨m, c, F, hc, modMonomialInProof, hFc⟩ := coeffEqZero_11 k S
   have hZImpl := hL.1

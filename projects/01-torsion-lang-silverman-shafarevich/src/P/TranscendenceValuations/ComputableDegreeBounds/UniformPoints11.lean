@@ -15,11 +15,11 @@ variable {Γ : EncArrTopEncData} {n m C N s r u : Γ.α → ℕ} {κ : ∀ a, Fi
 include K
 theorem pairGt (h : PrimrecPredEncCondition Γ n) (h' : PrimrecPredEncCondition Γ u) : PrimrecPredEncCondition Γ fun a => (n a).pair (u a) := (K.num.1 Γ n u h h').1 Nat.pair Primrec₂.natPair
 theorem nonnegativeTraceBoundLt (hn : PrimrecPredEncCondition Γ n) {Φ : Γ.α → ℕ → Prop} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ i, PrimrecPredEncCondition Δ i → MatrixPderivGtNotAndCases Δ fun z => Φ (σ z) (i z)) : MatrixPderivGtNotAndCases Γ fun a => ∀ i < n a, Φ a i := by
-  refine continuousAtGt (nonnegativeInProof K (traceBound K hn (Φ := fun a i => i + 1 ≤ n a ∧ ¬ Φ a i) fun Δ σ μ i hi => ?_))
+  refine continuousAtGt (definable_not K (traceBound K hn (Φ := fun a i => i + 1 ≤ n a ∧ ¬ Φ a i) fun Δ σ μ i hi => ?_))
     fun _ => ⟨fun H i l => by_contra fun z => H ⟨i, l.le, l, z⟩, fun H ⟨i, _, l, z⟩ => z (H i l)⟩
   have n₁ := oneLtValuation K μ hn
   have a1 := le K (succLeMul hi) n₁
-  have a2 := nonnegativeInProof K (h Δ σ μ i hi)
+  have a2 := definable_not K (h Δ σ μ i hi)
   exact (analyticAtGtPolynomial K a1 a2 :)
 theorem preGt (he : MatrixMvPolynomialCondition Γ e) : MatrixMvPolynomialCondition Γ fun a => pre (e a) (n a) :=
   mvPolynomialMorGt K (x := fun a => pre (e a) (n a)) fun Δ σ μ i hi => by
@@ -47,7 +47,7 @@ theorem nonnegativeGt (hm : PrimrecPredEncCondition Γ m) (hC : PrimrecPredEncCo
   have computableGtMatrix := smoothHypersurfacesEffectiveFormGt K hN
   have yr := smoothHypersurfacesEffectiveFormGt K hr
   have ye := smImpl K (smoothHypersurfacesEffectiveFormGt K hs) yr
-  have a1 := nonnegativeInProof K (tendstoGtAtTop_2 K (matrixGt_18 K hf (matrixGt_29 K (Γ := Γ) (ι := fun a => Fin (r a)))))
+  have a1 := definable_not K (tendstoGtAtTop_2 K (matrixGt_18 K hf (matrixGt_29 K (Γ := Γ) (ι := fun a => Fin (r a)))))
   have a2 := algGt K (smImpl K ofApplyExtIffEq_2 yr) ye hC (analyticAtIdentity K ofApplyExtIffEq_2 hκ (inrGt_3 K hη)) hη
   have a3 := idealSpanMatrixGtGt K (smImpl K ofApplyExtIffEq_2 computableGtMatrix) ye hC (analyticAtIdentity K ofApplyExtIffEq_2 hκ hξ) hη
   have a4Impl := idealSpanMatrixGtGt K (smImpl K ofApplyExtIffEq_2 ye) (smoothHypersurfacesEffectiveFormGt_2 K yr) hC (analyticAtIdentity K ofApplyExtIffEq_2 hκ hη) hf
@@ -63,7 +63,7 @@ theorem addSubgroupDistinct_2 {R : ℕ → ℕ → ℕ} (hR : Primrec₂ R) (hn 
   have p₁ := comapIffValuation_3 K μ p
   have v : PrimrecPredEncCondition Δ fun z => R (n (σ z)) (b z) := (K.num.1 Δ _ _ n₁ hb).1 R hR
   have w : PrimrecPredEncCondition Δ fun z => R (n (σ z)) (b z) - 1 := (K.num.1 Δ _ _ v (coeffEqSupport 1)).1 _ Primrec.nat_sub
-  have a1 := nonnegativeInProof K (natTheorGt K (ι := fun _ => ℕ) v (coeffEqSupport 0))
+  have a1 := definable_not K (natTheorGt K (ι := fun _ => ℕ) v (coeffEqSupport 0))
   have a2 := addSubgroupGt_2 K y₁ w hb n₁ p₁
   exact (analyticAtGtPolynomial K a1 a2 :)
 section
@@ -89,7 +89,7 @@ theorem evalDistinct_18 (hr : PrimrecPredEncCondition Γ r) (hf : MatrixMvPolyno
       have b := mvPolynomialInProof_124 K y₂ A₂ hx
       exact (tendstoGtAtTop_2 K b :)
   have a2 := tendstoGtAtTop_2 K (mvPolynomialInProof_124 K y₁ hA v₁)
-  exact (analyticAtGtPolynomial K (nonnegativeInProof K a1) a2 :)
+  exact (analyticAtGtPolynomial K (definable_not K a1) a2 :)
 theorem idealSpanGt (hm : PrimrecPredEncCondition Γ m) (hs : PrimrecPredEncCondition Γ s) (hr : PrimrecPredEncCondition Γ r) (hη : MatrixMvPolynomialCondition Γ η) (hf : MatrixMvPolynomialCondition Γ f) : MatrixPderivGtNotAndCases Γ fun a => ∃ o, PbImpl (n a) (y a) (η a) (m a) (f a o) := by
   have yo := smoothHypersurfacesEffectiveFormGt_2 K (smoothHypersurfacesEffectiveFormGt K hr)
   refine nonnegativeNotForallNotGt K yo (Φ := fun a o => PbImpl (n a) (y a) (η a) (m a) (f a o)) fun Δ σ μ o ho => ?_
@@ -123,9 +123,9 @@ theorem evalGt_41 (hC : PrimrecPredEncCondition Γ C) (hN : PrimrecPredEncCondit
     have x := idealSpanPairGtGt K (N := fun z => N (σ (θ z))) C₂ κ₂ e₂ hi
     have v := mvPolynomialInProof_124 K y₂ P₂ x
     exact (tendstoGtAtTop_2 K v :)
-  have a2 := traceBound K n₁ (Φ := fun z i => eval (mvPolynomialEqAeval (N (σ z)) (κ (σ z)) (e (σ z)) i) (P z) ≠ 0) fun Θ θ μ' i hi => nonnegativeInProof K (w Θ θ μ' i hi)
+  have a2 := traceBound K n₁ (Φ := fun z i => eval (mvPolynomialEqAeval (N (σ z)) (κ (σ z)) (e (σ z)) i) (P z) ≠ 0) fun Θ θ μ' i hi => definable_not K (w Θ θ μ' i hi)
   have a3 := nonnegativeTraceBoundLt K b₁ (Φ := fun z i => eval (mvPolynomialEqAeval (N (σ z)) (κ (σ z)) (e (σ z)) i) (P z) = 0) w
-  have a := nonnegativeOrIffNotImpLeftGt K (analyticAtGtPolynomial K a1 a2) (analyticAtGtPolynomial K (nonnegativeInProof K a1) a3)
+  have a := nonnegativeOrIffNotImpLeftGt K (analyticAtGtPolynomial K a1 a2) (analyticAtGtPolynomial K (definable_not K a1) a3)
   exact a
 end
 end UniformPoints.NatPairUnusedSectionVarsTheory

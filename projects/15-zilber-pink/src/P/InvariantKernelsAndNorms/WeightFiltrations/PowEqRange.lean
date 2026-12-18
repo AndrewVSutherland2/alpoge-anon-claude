@@ -65,7 +65,7 @@ theorem mvPolynomialEqAdjoin {ι p : Type} {f : ι → p → ℤ} {j : ι → �
   linarith
 theorem logLeFinrank {p q : Type} [Fintype p] [Fintype q] (Z : memPts D.n → Matrix p q ℤ) {ν e r : ℕ} (l : Fintype.card (p × q) ≤ ν) {g : FlipCondition D.n ℂ}
     (mulIdentity_28 : ∀ γ γ', Z γ = Z γ' → D.castGt (g * adjoinEqA D γ) = D.castGt (g * adjoinEqA D γ')) {A : ℝ} (A1 : 1 ≤ A) (h : ∀ u ∈ D.X, ∃ Λ ≤ A * (1 + ‖u‖) ^ r,
-      ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → 1 ≤ Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((Z γ).map (Int.castRingHom ℝ)) ((Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2) ^ e)) :
+      ∀ γ, IsAut D.L D.y₀ γ → 1 ≤ Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((Z γ).map (Int.castRingHom ℝ)) ((Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2) ^ e)) :
     B.NormedAddCommGroupNormedSpace_2 g (3 ^ ν * A ^ (e * ν + 1)) ((r + 2) * (e * ν + 1)) := fun u mu => by
   obtain ⟨Λ, k1Impl, h⟩ := h u mu
   have s1 : 1 ≤ 1 + ‖u‖ := le_add_of_nonneg_right (norm_nonneg _)
@@ -140,7 +140,7 @@ theorem powEqRange (withLpEqStar : FixedLocusForms.SubsemiringDepCoprimeConditio
   have expLeNorm : Fintype.card (Fin d × (Fin N → Fin D.n)) ≤ ν * ν := by
     rw [Fintype.card_prod, Fintype.card_fin]
     exact Nat.mul_le_mul w1Impl l2Impl
-  have pt : ∀ u ∈ D.X, ∀ (F : FlipCondition D.n ℝ) (Q : memPts D.n) L ℓ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → (∀ j, 𝐐[D, u] (F *ᵥ Pi.single j 1) (F *ᵥ Pi.single j 1) = 1) →
+  have pt : ∀ u ∈ D.X, ∀ (F : FlipCondition D.n ℝ) (Q : memPts D.n) L ℓ γ, IsAut D.L D.y₀ γ → (∀ j, 𝐐[D, u] (F *ᵥ Pi.single j 1) (F *ᵥ Pi.single j 1) = 1) →
       MvPolynomialCardCondition_2 L ℓ → 0 ≤ ℓ → (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) * (matrixZMod (Fin N) F * L) =
         (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) * matrixZMod (Fin N) (idealIdentity ℝ Q) →
       T ≤ T ^ a * ℓ ^ 2 / cardEqT D u * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((W * matrixZMod (Fin N) γ.1 * matrixZMod (Fin N) Q.1).map (Int.castRingHom ℝ))

@@ -30,15 +30,15 @@ theorem submoduleEqTop_2 (hf : Transcendental K f) (Λ : AbsoluteValueCastCondit
   haveI : FiniteDimensional K⟮f⟯ L := finiteDimensionalInProof hf
   have cl := h.closure K L W hW f hf
   by_contra hS
-  obtain ⟨φ, hConstantCoeffEqZero, hφ⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hS)
+  obtain ⟨φ, argumentInProof_407, hφ⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hS)
   have hB := traceForm_nondegenerate K⟮f⟯ L
   set x := ((Algebra.traceForm K⟮f⟯ L).toDual hB).symm φ with hxdef
   have hx : ∀ z, Algebra.trace K⟮f⟯ L (x * z) = φ z := fun z => by
     rw [← Algebra.traceForm_apply, ← LinearMap.BilinForm.toDual_def hB, hxdef, LinearEquiv.apply_symm_apply]
-  have x0 : x ≠ 0 := fun e => hConstantCoeffEqZero (by
+  have x0 : x ≠ 0 := fun e => argumentInProof_407 (by
     ext z; rw [LinearMap.zero_apply, ← hx z, e, zero_mul, map_zero])
   have startInProof : ∀ i, φ (Λ.b i) = 0 := fun i => hφ (Submodule.subset_span ⟨i, rfl⟩)
-  obtain ⟨t, t0, ht, valueEqZero_27, hV0, h1⟩ := evalIff h hW cl.1 cl.2.1 x0
+  obtain ⟨t, t0, ht, argumentInProof_442, hV0, h1⟩ := evalIff h hW cl.1 cl.2.1 x0
   obtain ⟨p, hp1, hCoeffMemComap⟩ := cl.2.2.2.2.2.2.1 (x / algebraMap K L t) ht
   set x' := aeval f p * (x / algebraMap K L t) with truncateInProof_7
   let g : K⟮f⟯ := aeval (AdjoinSimple.gen K f) p * (algebraMap K K⟮f⟯ t)⁻¹
@@ -48,8 +48,8 @@ theorem submoduleEqTop_2 (hf : Transcendental K f) (Λ : AbsoluteValueCastCondit
     ring
   have hx' : ∀ z, Algebra.trace K⟮f⟯ L (x' * z) = g * φ z := fun z => by
     rw [hg, LinearMap.map_smul, smul_eq_mul, hx]
-  have hValuationIdentity_81 : valueEqZero_27.V.valuation x' = 1 := by rw [truncateInProof_7, Valuation.map_mul, hp1 valueEqZero_27 hV0, h1, one_mul]
-  refine (valuationLtOne_42 h hW hf x' hCoeffMemComap ?_ valueEqZero_27 hV0).ne hValuationIdentity_81
+  have hValuationIdentity_81 : argumentInProof_442.V.valuation x' = 1 := by rw [truncateInProof_7, Valuation.map_mul, hp1 argumentInProof_442 hV0, h1, one_mul]
+  refine (valuationLtOne_42 h hW hf x' hCoeffMemComap ?_ argumentInProof_442 hV0).ne hValuationIdentity_81
   intro β hβ q n hq
   have hXMembershipIdentity_2 : ∀ V ∈ isReducedCompleteOrthogonal W f, β ∈ V.V := xMembership_25 h hW hf hβ
   have hμ : ∀ i : (Σ V : isReducedCompleteOrthogonal W f, Fin (Λ.d V)), (((Λ.c i.1).repr (i.1.1.polynomialIdentity β) i.2 : _) : i.1.1.AlgebraicClosureMvPolynomialCarrier) ∈

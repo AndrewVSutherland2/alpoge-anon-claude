@@ -143,13 +143,13 @@ theorem injectiveBound_5 (hH : NeZeroMeasurableConditionCondition) : ∃ c : ℕ
         exact le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left (hleInProof _).2 hp1) hCastPosIdentity_2.le) hu0.le) hF
     · push_neg at hk
-      have differentiableOnEqExp := Real.log_lt_log hq0Impl hk
+      have argumentInProof_397 := Real.log_lt_log hq0Impl hk
       rw [Real.log_mul (mul_pos (mul_pos hp0 hT0Impl) hCastPosIdentity_2).ne' hu0.ne',
         Real.log_mul (mul_pos hp0 hT0Impl).ne' hCastPosIdentity_2.ne', Real.log_mul hp0.ne' hT0Impl.ne', ← starProjectionInProof,
-        Real.log_pow] at differentiableOnEqExp
+        Real.log_pow] at argumentInProof_397
       have hPowBound_72 : Real.log sc.T ≤ Real.log (g.β * sc.T) :=
         Real.log_le_log hT0Impl (le_mul_of_one_le_left hT0Impl.le hAddBound_15)
-      push_cast at differentiableOnEqExp
+      push_cast at argumentInProof_397
       linarith
 
 end ArtinLSeries

@@ -180,9 +180,9 @@ theorem mvPolynomialLePow_8 (h : Std k σ lo hi M Θ T ϖ s Φ K) (mvPolynomialB
   have hTBound_3 : Θ ^ 2 ≤ Φ := h.hPowBound_70
   have hMulIdentity_395 : 0 ≤ Φ * M := by linarith
   obtain ⟨x1, x0⟩ := h.powBoundInProof_1900
-  have hValueEqZero_27 : 0 ≤ σ / T ^ 2 := div_nonneg hσ.le (sq_nonneg T)
+  have argumentInProof_426 : 0 ≤ σ / T ^ 2 := div_nonneg hσ.le (sq_nonneg T)
   obtain ⟨u, hu⟩ : ∃ u, u = σ / T ^ 2 := ⟨_, rfl⟩
-  rw [← hu] at hip x0 x1 hValueEqZero_27
+  rw [← hu] at hip x0 x1 argumentInProof_426
   obtain ⟨Q, hQ⟩ : ∃ Q, Q = (k + 1) * (2 + u) * √M := ⟨_, rfl⟩
   obtain ⟨E, hE⟩ : ∃ E, E = mvPolynomialBound_4 * Θ ^ 2 * (M * (hi * ϖ + k) + Q) + k * σ * T⁻¹ := ⟨_, rfl⟩
   rw [← hQ, ← hE] at hip
@@ -281,9 +281,9 @@ theorem mulLeColIdentity_2 (h : Std k σ lo hi M Θ T ϖ s Φ K) {S Dg existsNum
     have a2 := mul_le_mul_of_nonneg_right h.hOneLeK_2 (mul_nonneg hk.le (by linarith : (0 : ℝ) ≤ s))
     have a3 : k ^ 2 * s ≤ M * (k ^ 2 * s) := le_mul_of_one_le_left (mul_nonneg (sq_nonneg k) (by linarith)) hM
     linarith
-  have valueEqZero_18 : (k * σ) ^ 2 ≤ colIdentity k σ hi M T ϖ s ^ 2 := pow_le_pow_left₀ hMulLeCard e1 2
+  have argumentInProof_441 : (k * σ) ^ 2 ≤ colIdentity k σ hi M T ϖ s ^ 2 := pow_le_pow_left₀ hMulLeCard e1 2
   have hColIdentityIdentity_7 : (k * σ) ^ 2 * (M * Θ) ≤ colIdentity k σ hi M T ϖ s ^ 2 * (Φ * M) :=
-    mul_le_mul valueEqZero_18 (by have := mul_le_mul_of_nonneg_left hStd (by linarith : (0 : ℝ) ≤ M); linarith)
+    mul_le_mul argumentInProof_441 (by have := mul_le_mul_of_nonneg_left hStd (by linarith : (0 : ℝ) ≤ M); linarith)
       (mul_nonneg (by linarith) (by linarith)) (sq_nonneg _)
   have hPowStrictBound_3 : 4 ≤ Φ * M * colIdentity k σ hi M T ϖ s := by
     have := mul_le_mul hMulEqOneLeMulOfOneLeOfOneLe_6 hB1 (by norm_num) (by linarith); linarith

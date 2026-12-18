@@ -48,15 +48,15 @@ theorem unfoldVAddScale : IdealConditionCondition_6 := by
   obtain ⟨i0⟩ := S.pos
   set m : ℝ≥0 := Finset.univ.inf' ⟨i0, Finset.mem_univ _⟩ (arithmeticInProof_21 M G) with hm
   have hm0 : 0 < m := (Finset.lt_inf'_iff _).mpr fun i _ => hSqrtPosIdentity i
-  obtain ⟨pairIdentity, rEqZero⟩ := k.approx L Ω F b.1 (k.scaleInProof_2 ht b) S.ι M.v hM.inj
+  obtain ⟨pairIdentity, argumentInProof_438⟩ := k.approx L Ω F b.1 (k.scaleInProof_2 ht b) S.ι M.v hM.inj
     (fun i => submatrixEqMul.offDiagInProof i) (fun i => h ⟨i, P0 i⟩) m hm0
-  have hValueEqZero_26 : ∀ i, M.v i (pairIdentity - h ⟨i, P0 i⟩) ≤ arithmeticInProof_21 M G i := fun i =>
-    (rEqZero i).le.trans (Finset.inf'_le _ (Finset.mem_univ i))
+  have argumentInProof_425 : ∀ i, M.v i (pairIdentity - h ⟨i, P0 i⟩) ≤ arithmeticInProof_21 M G i := fun i =>
+    (argumentInProof_438 i).le.trans (Finset.inf'_le _ (Finset.mem_univ i))
   have hB1 : ∀ β : S.endInProof, M.v β.1 (h β - pairIdentity) ≤ arithmeticInProof_21 M G β.1 := by
     intro β
     have e : h β - pairIdentity = (h β - h ⟨β.1, P0 β.1⟩) - (pairIdentity - h ⟨β.1, P0 β.1⟩) := by ring
     rw [e]
-    exact ((M.v β.1).map_sub _ _).trans (max_le (heightLeFinrank β.1 β.2 (P0 β.1)) (hValueEqZero_26 β.1))
+    exact ((M.v β.1).map_sub _ _).trans (max_le (heightLeFinrank β.1 β.2 (P0 β.1)) (argumentInProof_425 β.1))
   have hB : ∀ (β : S.endInProof) j, (j = β.1 ∨ j = (S.topInProof β).1) →
       M.v j (h β - pairIdentity) ≤ arithmeticInProof_21 M G j := by
     rintro β j (rfl | rfl)
@@ -112,7 +112,7 @@ theorem unfoldVAddScale : IdealConditionCondition_6 := by
     apply csInf_le (OrderBot.bddBelow _)
     refine ⟨g + ℓ, W.add_mem hgW (Submodule.mem_sup_left hℓ), ?_, rfl⟩
     simp only [map_add, Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero E).mpr hℓ, add_zero]
-  have hAlgebraMapNeZero : v - g ∈ E := by
+  have argumentInProof_405 : v - g ∈ E := by
     have := polynomialAeval_26
     simp only [Submodule.mkQ_apply] at this
     exact (Submodule.Quotient.eq E).mp this
@@ -159,7 +159,7 @@ theorem unfoldVAddScale : IdealConditionCondition_6 := by
       ring
     have h4 : x.oneLeFinrank (x.valuationIdentity (G β)) (v + pairIdentity - h β) := by
       rw [e2, e1]
-      exact placeCondition_9 _ _ x _ _ _ (placeCondition_9 _ _ x _ _ _ (hgood x) (hlength _ hAlgebraMapNeZero x)) h3
+      exact placeCondition_9 _ _ x _ _ _ (placeCondition_9 _ _ x _ _ _ (hgood x) (hlength _ argumentInProof_405 x)) h3
     have h5 := x.algebraMapInProof_3 fixInProof_3 (x.algebraMapInProof_4 cl.ratFunc r)
       ((unfoldVAddScale.valuationIdentityIff_18 fixInProof_3 x (hG.ne β)).mpr h4)
     rw [zero_add, ← Algebra.smul_def] at h5
@@ -245,7 +245,7 @@ theorem unfoldVAddScale : IdealConditionCondition_6 := by
       intro i _
       rw [div_lt_one (hSqrtPosIdentity i), Valuation.map_sub_swap]
       exact incInProof i
-    have hm2Impl := hminImpl (v - g - c⁻¹ • φ') (E.sub_mem hAlgebraMapNeZero (E.smul_mem _ algebraMapCoordBlowupChartRing))
+    have hm2Impl := hminImpl (v - g - c⁻¹ • φ') (E.sub_mem argumentInProof_405 (E.smul_mem _ algebraMapCoordBlowupChartRing))
     have e3Impl : g + (v - g - c⁻¹ • φ') = c⁻¹ • (c • v - φ') := by
       rw [smul_sub, inv_smul_smul₀ hc0]
       abel

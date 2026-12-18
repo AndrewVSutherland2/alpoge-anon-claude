@@ -90,7 +90,7 @@ theorem liftCondition_72 : LiftCondition_53 := by
       mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hN (pow_pos hb n).le) h2.le
     simp only [Option.elim] at hr
     linarith
-  have differentiableOnEqExp := Real.log_le_sub_one_of_pos hN
+  have argumentInProof_397 := Real.log_le_sub_one_of_pos hN
   linarith
 
 end Arithmetic.V.EffectiveLogDerivatives.PlaceDeterminants

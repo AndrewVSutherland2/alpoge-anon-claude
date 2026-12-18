@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.GrowthSteps.ClsPrimesCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 open AbcStatement (ht)
 open Fintype (card)
@@ -20,4 +20,4 @@ theorem algebraMapUniv : NumberFieldMvPolynomialCondition_102 := by
   · intro b I l k α
     simpa using hq b I l k α
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4

@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.RealToNNRealCoeNnrealRealTheory_2
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.RealToNNRealCoeNnrealRealTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 private lemma prevLeS {S g : ℝ} {om : ℕ → ℝ} (hg : g ≤ 1) (hom : ∀ i, om i ≤ S - 1) (i : ℕ) :
@@ -213,4 +213,4 @@ theorem lamLePow_4 {S G σ lam ρ₀ B c : ℝ} (hS : 100 ≤ S) (hSLeSubmoduleC
   rw [e]
   exact mul_le_mul hLamLeG hB' hMulNonneg_3 (by linarith)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.RealToNNRealCoeNnrealRealTheory_2
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.RealToNNRealCoeNnrealRealTheory_2

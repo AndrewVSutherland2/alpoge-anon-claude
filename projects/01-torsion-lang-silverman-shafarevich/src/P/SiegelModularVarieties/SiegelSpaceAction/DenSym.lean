@@ -48,26 +48,26 @@ private lemma inrIdentityEqQ_4 (hJImpl : SubmoduleSubalgebraSubringCondition) {�
   exact Prod.ext h.symm rfl
 
 private lemma selfOfNhds {U : IooCarrierCondition g m} {Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)} {p : inrIdentitySubmodule g d e}
-    (hp : p ∈ openPartialHomeomorphEqTarget U Q) : SubMatrixRelEqCases U Q p.1 p.2 := by
+    (hp : p ∈ openPartialHomeomorphEqTarget U Q) : IsSolutionAt U Q p.1 p.2 := by
   obtain ⟨σ, -, hσ, logHeightLeFinrank⟩ := hp
   simpa [hσ] using logHeightLeFinrank.self_of_nhds
 
 omit [Fintype d] [Fintype e] in
 private lemma inrIdentity_17 {U : IooCarrierCondition g m} {Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)} {w : d → ℂ} {q : ZModTailDistSigData g e} {γ : submoduleAddSubmonoid g}
-    (hγ : γ ∈ U.Γ) (hs : SubMatrixRelEqCases U Q w q) : SubMatrixRelEqCases U Q w (inrIdentity γ q) := by
+    (hγ : γ ∈ U.Γ) (hs : IsSolutionAt U Q w q) : IsSolutionAt U Q w (inrIdentity γ q) := by
   obtain ⟨hh, mvPowerSeriesPderiv, hP⟩ := hs
   obtain ⟨isSymmInProof_34, hx⟩ := U.intermediateFieldAlgebraicNumbers γ hγ q.1 mvPowerSeriesPderiv
   exact ⟨hh, isSymmInProof_34, fun j => by simpa [inrIdentity, hx] using hP j⟩
 
-private lemma ballInProof_10 {U : IooCarrierCondition g m} {Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)} {finsuppStrictBound w1Impl : d → ℂ} {r : ℝ}
-    {σ : (d → ℂ) → ZModTailDistSigData g e} (hσ : AnalyticOnNhd ℂ σ (ball finsuppStrictBound r))
-    (mvPowerSeriesPderiv : ∀ w ∈ ball finsuppStrictBound r, (σ w).1 ∈ U.Ω) (hh : ∀ w ∈ ball finsuppStrictBound r, MvPolynomial.eval w Q.h ≠ 0)
-    (hw1 : w1Impl ∈ ball finsuppStrictBound r) (logHeightLeFinrank : ∀ᶠ w in 𝓝 w1Impl, SubMatrixRelEqCases U Q w (σ w)) :
-    ∀ w ∈ ball finsuppStrictBound r, SubMatrixRelEqCases U Q w (σ w) := by
+private lemma ballInProof_10 {U : IooCarrierCondition g m} {Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)} {argumentInProof_399 w1Impl : d → ℂ} {r : ℝ}
+    {σ : (d → ℂ) → ZModTailDistSigData g e} (hσ : AnalyticOnNhd ℂ σ (ball argumentInProof_399 r))
+    (mvPowerSeriesPderiv : ∀ w ∈ ball argumentInProof_399 r, (σ w).1 ∈ U.Ω) (hh : ∀ w ∈ ball argumentInProof_399 r, MvPolynomial.eval w Q.h ≠ 0)
+    (hw1 : w1Impl ∈ ball argumentInProof_399 r) (logHeightLeFinrank : ∀ᶠ w in 𝓝 w1Impl, IsSolutionAt U Q w (σ w)) :
+    ∀ w ∈ ball argumentInProof_399 r, IsSolutionAt U Q w (σ w) := by
   intro w hw
   refine ⟨hh w hw, mvPowerSeriesPderiv w hw, fun j => ?_⟩
   have han : AnalyticOnNhd ℂ (fun w => subInProof_4 (Q.P j) w (Sum.elim (U.x (σ w).1) (σ w).2 j))
-      (ball finsuppStrictBound r) := by
+      (ball argumentInProof_399 r) := by
     intro w' hw'
     have hfst : AnalyticAt ℂ (fun w => (σ w).1) w' :=
       (analyticAt_fst (𝕜 := ℂ) (p := σ w')).comp (hσ w' hw')
@@ -79,7 +79,7 @@ private lemma ballInProof_10 {U : IooCarrierCondition g m} {Q : MvPolynomialTota
     cases j with
     | inl i => simpa using (analyticAt_pi_iff.mp hx) i
     | inr i => simpa using (analyticAt_pi_iff.mp hsnd) i
-  have hzeroImpl := han.eqOn_zero_of_preconnected_of_eventuallyEq_zero (convex_ball finsuppStrictBound r).isPreconnected
+  have hzeroImpl := han.eqOn_zero_of_preconnected_of_eventuallyEq_zero (convex_ball argumentInProof_399 r).isPreconnected
     hw1 (logHeightLeFinrank.mono fun w hw => hw.2.2 j)
   simpa using hzeroImpl hw
 
@@ -87,7 +87,7 @@ end
 
 theorem denSym : MvPolynomialSubgroupCondition_21 := by
   intro hJImpl _ hC g m d e _ _ _ U Q
-  refine ⟨Q.ne, fun p hp => ?_, fun γ hγ p hp => ?_, fun finsuppStrictBound hw0 => ?_, fun p hp => ?_⟩
+  refine ⟨Q.ne, fun p hp => ?_, fun γ hγ p hp => ?_, fun argumentInProof_399 hw0 => ?_, fun p hp => ?_⟩
   · have hs := selfOfNhds hp
     exact ⟨hs.1, fun γ hγ => U.arrGt_2 γ hγ _ hs.2.1⟩
   · have hs := selfOfNhds hp
@@ -96,8 +96,8 @@ theorem denSym : MvPolynomialSubgroupCondition_21 := by
       rw [hσ]; exact U.arrGt_2 γ hγ _ hs.2.1
     exact ⟨fun w => inrIdentity γ (σ w), (analyticAtInrIdentity_2 hJImpl hd).comp hAdjoinRootIdentity, by simp [hσ],
       logHeightLeFinrank.mono fun w hw => inrIdentity_17 hγ hw⟩
-  · obtain ⟨r, hr, 𝓑, hfin, hball, hb, hcov⟩ := hC g m d e U Q finsuppStrictBound hw0
-    refine ⟨r, hr, (fun b => b.1) '' {b ∈ 𝓑 | ∀ w ∈ ball finsuppStrictBound r, SubMatrixRelEqCases U Q w (b.1 w)},
+  · obtain ⟨r, hr, 𝓑, hfin, hball, hb, hcov⟩ := hC g m d e U Q argumentInProof_399 hw0
+    refine ⟨r, hr, (fun b => b.1) '' {b ∈ 𝓑 | ∀ w ∈ ball argumentInProof_399 r, IsSolutionAt U Q w (b.1 w)},
       (hfin.subset (Set.sep_subset _ _)).image _, ?_, ?_⟩
     · rintro _ ⟨b, ⟨analyticAtInProof_78, aevalElim_16⟩, rfl⟩
       refine ⟨(hb b analyticAtInProof_78).1, fun w hw => ⟨b.1, (hb b analyticAtInProof_78).1 w hw, rfl, ?_⟩⟩
@@ -114,7 +114,7 @@ theorem denSym : MvPolynomialSubgroupCondition_21 := by
         ((analyticAtInrIdentity_2 hJImpl hd).comp hAdjoinRootIdentity).continuousAt
       have valuationAlgebraMap_5 : ∀ᶠ w in 𝓝 p.1, inrIdentity γ (σ w) ∈ b.2 :=
         hcont.preimage_mem_nhds (hAnalyticAt_2.mem_nhds (by simpa [hσ] using hmem))
-      have hMvPolynomialIdentity_3 : ∀ᶠ w in 𝓝 p.1, SubMatrixRelEqCases U Q w (b.1 w) := by
+      have hMvPolynomialIdentity_3 : ∀ᶠ w in 𝓝 p.1, IsSolutionAt U Q w (b.1 w) := by
         filter_upwards [valuationAlgebraMap_5, logHeightLeFinrank, isOpen_ball.mem_nhds hp1] with w hwb hws hw
         have hsa := inrIdentity_17 hγ hws
         rwa [← hAnalyticAt_4 w hw _ hwb hsa]

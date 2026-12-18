@@ -201,8 +201,8 @@ private theorem logHeightBound_73 {κ : Type} [Fintype κ] (y : κ → ℚ) (R :
   refine (logHeight_linearMap_apply_le _ _).trans ?_
   rw [NumberField.totalWeight_eq_finrank, Module.finrank_self, Nat.card_eq_fintype_card]
   have hpos : (0 : ℝ) < card κ * R := by positivity
-  have differentiableOnEqExp := Real.log_le_sub_one_of_pos hpos
-  rw [Real.log_mul (by positivity) (by positivity)] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_sub_one_of_pos hpos
+  rw [Real.log_mul (by positivity) (by positivity)] at argumentInProof_397
   push_cast
   linarith
 

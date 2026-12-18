@@ -65,7 +65,7 @@ structure TopGoodCutEqnData : Prop where
   pair : SubringLieCondition_5
   isIntegralDistinct : SubringSubCondition_7
   existsIsAlgebraicFieldIntermediate : ModelSpecCondition_6
-  size : ∀ g M r 𝔲 (D : OptimalSubvarieties.distLeAdd g r M 𝔲) R, subringInProof 9 g M → repEqTop g r M R → D.EncArrTopEncData (OptimalSubvarieties.detEqUniv g r) (SiegelOptimalBounds.E 9 R)
+  size : ∀ g M r 𝔲 (D : OptimalSubvarieties.distLeAdd g r M 𝔲) R, subringInProof 9 g M → repEqTop g r M R → D.EncArrTopEncData (OptimalSubvarieties.upperLeftSiegelDomain g r) (SiegelOptimalBounds.E 9 R)
 
 theorem finrankIdentityIdealIdentity (c : SubringMvPolynomialCondition_5) : SubringConditionNcardCondition :=
   S.finrankIdentityIdealIdentity SiegelOptimalBounds.rangeIdentity_2 (coefficientNormCount ⟨⟩) (submoduleFrame_3 ⟨⟩) (tUConditionSubmoduleFrame ⟨⟩) N.polynomialIdentity_11 coefficientNormSubgroupRel c pairIdentity_2.alg hcSubalgebra

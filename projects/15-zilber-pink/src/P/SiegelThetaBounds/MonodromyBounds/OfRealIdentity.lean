@@ -67,7 +67,7 @@ theorem mvPolynomialInProof_2.mvPolynomialEqAeval (S : mvPolynomialInProof_2 Λ 
     exact congrArg _ (G.j.injective (((unfoldIsUnitEq φ G.j _).symm.trans (hg x)).trans (ok.2 false _).symm))
 
 theorem mvPolynomialInProof_2.ofRealIdentity_4 (S : mvPolynomialInProof_2 Λ I.c₀ p Ψ t N e M ν a i J T u V) (uniformPoints_3 : SubringSpanBoundCondition) (powDvdIdeal : ForAllDataIsLocalRingCondition) (pu : ForAllDataValuationSubringCondition) (algebraicIndependent : PureShimura.N.ValueGroupValuationSubringCondition) (aevalIff_3 : ExpSymCharZeroCondition C)
-    {x} {k : snocLast} [NumberField k] {y : Fin m' → k} {U N₀ v} {P NF j : ℕ} (loc : RelativeInequalityAt I ζ x fun i => y i) (ad : LieValuationPrimesCondition_3 D U (x false))
+    {x} {k : snocLast} [NumberField k] {y : Fin m' → k} {U N₀ v} {P NF j : ℕ} (loc : EncodesThetaRatios I ζ x fun i => y i) (ad : LieValuationPrimesCondition_3 D U (x false))
     (pr : D.AddSubmonoidFormIsHomogeneousData U N₀ v) (lp : l.Prime) (z0 : (y I.z : ℂ) ≠ 0) {O : ValuationSubring ℂ} (derivationGtGt : ∀ i, (y i : ℂ) ∈ O)
     (primrecSucc : ∀ ψ ∈ Ψ, a ψ ≤ P ∧ O.valuation (y (s ψ)) = O.valuation (y I.z) ^ a ψ) {π : k} (hValuationLtOne_5 : O.valuation π < 1)
     (valuationBound : ∀ z ∈ k, O.valuation z < 1 → O.valuation z ≤ O.valuation π) (evalIff_4 : O.valuation (y I.z) = O.valuation π ^ j) (valuationEqMatrix : ¬ l ∣ j)
@@ -157,7 +157,7 @@ theorem mvPolynomialInProof_2.ofRealIdentity_4 (S : mvPolynomialInProof_2 Λ I.c
       rw [← map_pow, conj_pow, this, ← conj_pow, e₀, map_pow, r1]
       exact (commuteInProof_37 (aevalIff_3 σ _ w U N₀ v mk ad pr l lp.pos)).pow_left c⟩
   have := (isTranscendenceBasisInProof_11 S.e0 S.bas).isAlgebraic_field
-  have := PureShimura.N.detIdentityLeM (K := submoduleMatrix_5 (up T (e * Nat.card Λ.G))) (L := L)
+  have := PureShimura.N.isGalois_of_isAlgClosed (K := submoduleMatrix_5 (up T (e * Nat.card Λ.G))) (L := L)
   obtain ⟨B, hB⟩ := (⟨isLocallyConstantGt (K := submoduleMatrix_5 (up T (e * Nat.card Λ.G))) V
     {f | ∃ γ, (∀ z, f z = Λ.mapDomainEqDegree γ V z) ∧ ¬ subgroupEquiv_3 Λ (fractionRingAlgebraMap l v) (g * γ * g⁻¹)}ᶜ⟩ :
     IsClosed {ι : L ≃ₐ[submoduleMatrix_5 (up T (e * Nat.card Λ.G))] L | ∃ γ, (∀ z, ι (V z) = Λ.mapDomainEqDegree γ V z) ∧ ¬ subgroupEquiv_3 Λ (fractionRingAlgebraMap l v) (g * γ * g⁻¹)}).isCompact.elim_finite_subcover

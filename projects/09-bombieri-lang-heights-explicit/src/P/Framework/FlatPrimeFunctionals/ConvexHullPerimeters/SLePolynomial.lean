@@ -60,18 +60,18 @@ theorem addLePolynomial [Nonempty V] (hγ : 0 < γ₀) (hR : ∀ b, D.valuationI
   have hNBound_4 : ((q * r * m : ℕ) : ℝ) = q * n := by rw [hn, mul_assoc, Nat.cast_mul]
   have hrn : (r : ℝ) ≤ n := by exact_mod_cast hn ▸ Nat.le_mul_of_pos_right r (Nat.pos_of_mul_pos_left hN)
   have hn0Impl : (0 : ℝ) < n := ((le_max_left _ _).trans_lt hr).trans_le hrn
-  have differentiableOnEqExp : ∀ (L : Type) [Fintype L], Real.log (Fintype.card (Fin n → L)) = n * Real.log (Fintype.card L) :=
+  have argumentInProof_397 : ∀ (L : Type) [Fintype L], Real.log (Fintype.card (Fin n → L)) = n * Real.log (Fintype.card L) :=
     fun L _ => by rw [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Real.log_pow]
   have hDistEqHcover := polynomialLeLog F hD (T.finrankEqSubmodule (q * r * m)) (T.finrankEqSubmodule n) (valueNeZero_8 h0 n) y (flatBound_2 hD hR) t hact
     (nodeGt F h0 hy hD hR _ n) fun i => le_trans (by
-      rw [differentiableOnEqExp, hNBound_4]
+      rw [argumentInProof_397, hNBound_4]
       have h1 := mul_le_mul_of_nonneg_left flatVleft_3 hn0Impl.le
       have h2 := mul_le_mul_of_nonneg_left (hD.hLe_35 i) (by positivity : 0 ≤ κ * (q * n))
       linarith) (hUnpairPairIdentity i)
   have hElimIdentity_3 := (mul_le_mul_of_nonneg_left hs hn0Impl.le).trans (polynomialBound_22 F T D.node n _)
   have existsSmall : Fintype.card D.C * (Flat.Vleft y * Real.log 2) ≤ n * η :=
     (div_le_iff₀ hη).1 (((le_max_right _ _).trans hr.le).trans hrn)
-  rw [differentiableOnEqExp, differentiableOnEqExp, hNBound_4] at hDistEqHcover
+  rw [argumentInProof_397, argumentInProof_397, hNBound_4] at hDistEqHcover
   rw [hNBound_4] at hvalImpl
   refine le_of_mul_le_mul_left ?_ hn0Impl
   linarith

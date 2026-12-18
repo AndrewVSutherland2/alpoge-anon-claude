@@ -32,7 +32,7 @@ theorem castSuccIdentity {κ κ' : Type} (x : κ' → ℂ) (f : κ → κ') (β 
   Finsupp.prod_mapDomain_index (fun _ => pow_zero _) fun _ _ _ => pow_add _ _ _
 theorem toNatIdentity_2 {κ : Type} (x t : κ → ℂ) (β : κ →₀ ℕ) : aevalEqZero (fun k => x k * t k) β = aevalEqZero x β * aevalEqZero t β := by
   simp only [aevalEqZero, Finsupp.prod, mul_pow, Finset.prod_mul_distrib]
-theorem detIdentityMembership_2 {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (K : Subfield ℂ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem detIdentityMembership_2 {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (K : Subfield ℂ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     {β β' : elimAddCases g r M →₀ ℕ} (h : DegreeSumCondition 𝔲 β β') : aevalEqZero (co M T) β / aevalEqZero (co M T) β' ∈ detIdentity_2 K (D.θ T) := by
   classical
   obtain ⟨γ, e, h0, hj⟩ := D.gen T hT {β, β'} (by
@@ -102,20 +102,20 @@ theorem inlIdentityIdentity_3 (o : Ox r) (j : Fin r) : inlIdentity o j = 0 ∨ i
   · exact Or.inl rfl
   · simp only [inlIdentity, Option.elim]; split_ifs <;> simp
 
-theorem distBoundEqMorGt (l : submoduleFrame) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) :
-    T + distBound_6 g S ∈ detEqUniv g r ∧ rankLeMinpoly (T + distBound_6 g S) = rankLeMinpoly T ∧ morGt (T + distBound_6 g S) = morGt T ∧
-      ssImpl (T + distBound_6 g S) = ssImpl T + S := by
+theorem distBoundEqMorGt (l : submoduleFrame) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) :
+    T + lowerRightBlock g S ∈ upperLeftSiegelDomain g r ∧ rankLeMinpoly (T + lowerRightBlock g S) = rankLeMinpoly T ∧ morGt (T + lowerRightBlock g S) = morGt T ∧
+      ssImpl (T + lowerRightBlock g S) = ssImpl T + S := by
   obtain ⟨-, a, -, b⟩ := (l.extInProof_8 g r).1 T hT
   obtain ⟨c1, c2, c3Impl, ofNatCond, -⟩ := (l.extInProof_8 g r).2.1 (rankLeMinpoly T) hT.2 (morGt T) (ssImpl T + S) (a.add hS)
   rw [b]; exact ⟨c1, c2, c3Impl, ofNatCond⟩
-theorem pullEqMorGt (l : submoduleFrame) {r' : ℕ} (D : Matrix (Fin r) (Fin r') ℚ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    pull D T ∈ detEqUniv g r' ∧ rankLeMinpoly (pull D T) = rankLeMinpoly T ∧ morGt (pull D T) = morGt T * matrixInProof_4 D ∧
+theorem pullEqMorGt (l : submoduleFrame) {r' : ℕ} (D : Matrix (Fin r) (Fin r') ℚ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    pull D T ∈ upperLeftSiegelDomain g r' ∧ rankLeMinpoly (pull D T) = rankLeMinpoly T ∧ morGt (pull D T) = morGt T * matrixInProof_4 D ∧
       ssImpl (pull D T) = (matrixInProof_12 (matrixInProof_4 D))ᵀ * ssImpl T * matrixInProof_12 (matrixInProof_4 D) := by
   have a : (ssImpl T)ᵀ = ssImpl T := ((l.extInProof_8 g r).1 T hT).2.1
   obtain ⟨c1, c2, c3Impl, ofNatCond, -⟩ := (l.extInProof_8 g r').2.1 (rankLeMinpoly T) hT.2 (morGt T * matrixInProof_4 D) ((matrixInProof_12 (matrixInProof_4 D))ᵀ * ssImpl T * matrixInProof_12 (matrixInProof_4 D))
     (by simp only [Matrix.IsSymm, transpose_mul, transpose_transpose, a, Matrix.mul_assoc])
   exact ⟨c1, c2, c3Impl, ofNatCond⟩
-theorem supIdentityEqInlIdentity (l : submoduleFrame) (b1Impl : B1Impl) {n M : ℕ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (w : Fin n → ℂ) {o : Ox (r + n)}
+theorem supIdentityEqInlIdentity (l : submoduleFrame) (b1Impl : B1Impl) {n M : ℕ} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (w : Fin n → ℂ) {o : Ox (r + n)}
     {o₁ : Ox r} (h : ∀ i, inlIdentity o (Fin.castAdd n i) = inlIdentity o₁ i) (c : toLexInProof g M) : co M (supIdentity T w) (o, c) = co M T (o₁, c) *
       ∏ j, ex ((inlIdentity o (Fin.natAdd r j) : ℂ) * (w j * inlIdentity o (Fin.natAdd r j)) / 2) := by
   obtain ⟨p1, p2, p3Impl, primrecGtPair⟩ := pullEqMorGt l (finrankStrictBound r n) hT
@@ -174,10 +174,10 @@ theorem linearIndependentGt_7 {n : ℕ} {κ : Fin n → ℂ} (h : AlgebraicIndep
   simp only [Pi.neg_apply] at h2
   omega
 
-theorem submoduleLeSum (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {n : ℕ} {X' : Pt (g + r)} (hX : X' ∈ detEqUniv g r) {𝔲 : Sub r} (hu : ∀ S ∈ 𝔲, S.IsSymm)
+theorem submoduleLeSum (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {n : ℕ} {X' : Pt (g + r)} (hX : X' ∈ upperLeftSiegelDomain g r) {𝔲 : Sub r} (hu : ∀ S ∈ 𝔲, S.IsSymm)
     (E : Fin n → subalgebraInProof_3 r ℚ) {w : ℕ → Fin n → ℂ} (hw : LinearIndependent ℚ fun p : ℕ × Fin n => w p.1 p.2)
     (hs : ∀ k, (∑ j, w k j • matrixInProof_12 (matrixInProof_4 (E j))).IsSymm) :
-    ∃ k, detNeAlgebraMap g (Submodule.span ℚ (Set.range E)) ≤ lieInProof_2 𝔲 (X' + distBound_6 g (∑ j, w k j • matrixInProof_12 (matrixInProof_4 (E j)))) := by
+    ∃ k, detNeAlgebraMap g (Submodule.span ℚ (Set.range E)) ≤ lieInProof_2 𝔲 (X' + lowerRightBlock g (∑ j, w k j • matrixInProof_12 (matrixInProof_4 (E j)))) := by
   by_contra hn
   simp only [not_exists] at hn
   let U : Set ℂ := insert 1 (Set.range (fun p : Fin r × Fin r => ssImpl X' p.1 p.2) ∪
@@ -186,7 +186,7 @@ theorem submoduleLeSum (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
   have key : ∀ k, ∃ β : Fin n → ℚ, β ≠ 0 ∧ ∑ j, β j • w k j ∈ Submodule.span ℚ U := fun k => by
     obtain ⟨c1, c2, c3Impl, ofNatCond⟩ := distBoundEqMorGt l hX (hs k)
     have hk := hn k
-    generalize X' + distBound_6 g (∑ j, w k j • matrixInProof_12 (matrixInProof_4 (E j))) = X at c1 c2 c3Impl ofNatCond hk
+    generalize X' + lowerRightBlock g (∑ j, w k j • matrixInProof_12 (matrixInProof_4 (E j))) = X at c1 c2 c3Impl ofNatCond hk
     obtain ⟨v₀, s₀, hs₀, hw₀⟩ := (l.extInProof_23 g r X c1).1
     have natDegreeEqEval : mapMatrixIdentity_2 (mulMembership 1 v₀ s₀) := (((l.extInProof_10 g r).1 ℚ).1 _).2 ⟨1, one_mem _, v₀, s₀, hs₀, rfl⟩
     obtain ⟨-, t1, t2, -⟩ := l.extInProof_20 g r _ natDegreeEqEval

@@ -1,5 +1,5 @@
 import P.MumfordTateHeights.EffectiveLieBounds.MulLeMulOff
-import P.MumfordTateHeights.EffectiveLieBounds.ComapSubmodule
+import P.MumfordTateHeights.EffectiveLieBounds.OfMap
 
 set_option autoImplicit false
 
@@ -10,7 +10,7 @@ open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl subm
 open ThetaFunctions (finrankIdentity toSubmoduleInProof subringInProof_7)
 variable {g r : ℕ}
 
-lemma finrankIdentityIdentity_15 (E : Ext) (M : ℕ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (k : elimAddCases g r M) :
+lemma finrankIdentityIdentity_15 (E : Ext) (M : ℕ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (k : elimAddCases g r M) :
     co M T k = polynomialMvPolynomial_3 T (finrankIdentity M fun i => ((k.2 i : ℕ) : ℤ)) (evalIff_4 k.1) := by
   rw [(((E.b.2.1 g r).1 T hT).2.2.2 M k).1, polynomialMvPolynomial_3, ringHomBound]
   simp only [← evalIffEqInlIdentity, Rat.cast_intCast]

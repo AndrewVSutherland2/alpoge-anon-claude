@@ -569,7 +569,7 @@ theorem toAffineIffEval (l : submoduleInProof) {L : Type} [Field L] [Algebra sub
     eval₂_mul, eval₂_sub, eval₂_X, eval₂_C, eval₂_one, map_zero, map_neg, map_add, map_one]
   constructor <;> intro h <;> linear_combination h
 
-theorem valueEqZero_1274 (mulLtOne_30 : IsogenyEstimates.V.SubmoduleCharZeroCondition_9) (l : submoduleInProof) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1)
+theorem valueEqZero_1274 (mulLtOne_30 : IsogenyEstimates.V.SubmoduleCharZeroCondition_9) (l : submoduleInProof) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1)
     (C : AddSubgroup (IsogenyEstimates.weierstrassCurveSubmodule l).toAffine.Point) [Finite C] : ratFuncSubmodule l C = 0 := by
   classical
   let L := AlgebraicClosure (RatFunc submoduleInProof)
@@ -712,7 +712,7 @@ theorem valueEqZero_1274 (mulLtOne_30 : IsogenyEstimates.V.SubmoduleCharZeroCond
             rw [map_sub, ← h1]; abel
           · apply hSC (-(Point.some x' y' h') - Point.some x y hTn) (C.sub_mem (C.neg_mem hHTInProof_10) hTsubC)
             rw [map_sub, map_neg, ← h1]; abel
-      obtain ⟨hv1, hv2Impl⟩ := mulLtOne_30 submoduleInProof l hAlgebraMapNeZero hl1Impl C L S hSC _ hTsubC
+      obtain ⟨hv1, hv2Impl⟩ := mulLtOne_30 submoduleInProof l argumentInProof_405 hl1Impl C L S hSC _ hTsubC
       have hxS : IsogenyEstimates.pointSubmodule S = ε⁻¹ := rfl
       have hyS : IsogenyEstimates.V.pointSubmodule_2 S = η := rfl
       rw [hxP, hxS] at hv1
@@ -787,15 +787,15 @@ namespace IsogenyEstimates.V
 open Polynomial IsogenyEstimates.V.IdealXDenomDvdTheory
 
 theorem submoduleSubEqZero : IsogenyEstimates.V.SubmoduleCharZeroCondition_17 := by
-  intro submoduleInProof _ _ _ l hAlgebraMapNeZero hl1Impl C _
-  exact sub_eq_zero.mp (valueEqZero_1274 IsogenyEstimates.V.submoduleAddDistinct l hAlgebraMapNeZero hl1Impl C)
+  intro submoduleInProof _ _ _ l argumentInProof_405 hl1Impl C _
+  exact sub_eq_zero.mp (valueEqZero_1274 IsogenyEstimates.V.submoduleAddDistinct l argumentInProof_405 hl1Impl C)
 
 theorem submoduleHcard : IsogenyEstimates.V.SubmoduleCharZeroCondition_10 := by
-  intro submoduleInProof _ _ _ l hAlgebraMapNeZero hl1Impl C _
+  intro submoduleInProof _ _ _ l argumentInProof_405 hl1Impl C _
   have hcard : 0 < IsogenyEstimates.valuationIdentity l C := Nat.card_pos
   have hn : (IsogenyEstimates.valuationIdentity l C : submoduleInProof) ≠ 0 := Nat.cast_ne_zero.mpr hcard.ne'
   have hnR : (IsogenyEstimates.valuationIdentity l C : RatFunc submoduleInProof) ≠ 0 := Nat.cast_ne_zero.mpr hcard.ne'
-  have h2aImpl := submoduleSubEqZero submoduleInProof l hAlgebraMapNeZero hl1Impl C
+  have h2aImpl := submoduleSubEqZero submoduleInProof l argumentInProof_405 hl1Impl C
   obtain ⟨N, hN⟩ := submoduleZModEqAlg_2 l C
   have hE0 : IsogenyEstimates.MvPolynomialIsHomogeneousCondition_2 l C ^ 2 ≠ 0 := pow_ne_zero _ (valueNeZero_340 l C)
   generalize IsogenyEstimates.MvPolynomialIsHomogeneousCondition_2 l C ^ 2 = E at hN hE0

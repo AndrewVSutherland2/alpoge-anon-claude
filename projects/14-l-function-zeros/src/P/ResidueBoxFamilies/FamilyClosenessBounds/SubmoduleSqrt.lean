@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardPosIff
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
@@ -13,11 +13,11 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RestrictRestrictContinuousOnInvTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RestrictRestrictContinuousOnInvTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.FilterExpCondition
 
-theorem ioiLeLog_4 {h c : ℝ} (hh : 0 < h) (hc : 1 ≤ c) {f : ℝ → ℝ} (rEqZero : ∀ μ, 0 ≤ f μ)
+theorem ioiLeLog_4 {h c : ℝ} (hh : 0 < h) (hc : 1 ≤ c) {f : ℝ → ℝ} (argumentInProof_438 : ∀ μ, 0 ≤ f μ)
     (hf1 : ∀ μ, f μ ≤ 1) (hs : ∀ μ, 0 < μ → f μ ≠ 0 → h < μ ∧ μ ≤ c * h) :
     ∫ μ in Set.Ioi (0 : ℝ), f μ / μ ≤ Real.log c := by
   have hch : h ≤ c * h := le_mul_of_one_le_left hh.le hc
@@ -30,7 +30,7 @@ theorem ioiLeLog_4 {h c : ℝ} (hh : 0 < h) (hc : 1 ≤ c) {f : ℝ → ℝ} (rE
       ≤ ∫ μ in Set.Ioi (0 : ℝ), (Set.Ioc h (c * h)).indicator (fun μ : ℝ => μ⁻¹) μ := by
         refine integral_mono_of_nonneg ?_ hg ?_
         · refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun μ hμ => ?_)
-          exact div_nonneg (rEqZero μ) (le_of_lt hμ)
+          exact div_nonneg (argumentInProof_438 μ) (le_of_lt hμ)
         · refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun μ hμ => ?_)
           have hμ0 : (0 : ℝ) < μ := hμ
           show f μ / μ ≤ _
@@ -60,12 +60,12 @@ theorem matrixEqMul_67 {h η : ℝ} (hh : 0 < h) (hη : 0 < η) {r : ℕ} {Λ : 
     · have hs := α.2.isLt
       have hd : f α.1 k ≠ 0 := by
         intro h0
-        unfold artinLSeries_10 at hj
+        unfold shiftedProfile at hj
         rw [h0] at hj
         omega
       obtain ⟨hk0Impl, hk1Impl⟩ := hW α.1 k hd
-      have hdl : artinLSeries_10 r f α k ≤ r := by
-        unfold artinLSeries_10
+      have hdl : shiftedProfile r f α k ≤ r := by
+        unfold shiftedProfile
         have := hf α.1 k
         omega
       have formHeightInProof_9 : 0 < μ / h := div_pos hμ hh
@@ -137,8 +137,8 @@ theorem submoduleSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
     [DecidableEq Φ] {qs : ℕ} [NeZero qs] {D R o ε : ℝ} (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hh : 1 ≤ h) (hη : 0 < η)
     (existsCongr : η ≤ 1 / 10 ^ 4) (hε : 0 ≤ ε)
     (s : ArtinLSeries.BoxShearEstimates.mvPolynomialInProof_2 w sc h η (ArtinLSeries.FilterExpCondition.matrixInProof_106 n (rangeFilter_12 η (1 / 20) n h₀ (Φ := Φ))) (fun _ => qs) D R o ε) :
-    FamilyOperations.submoduleInProof_46 s.y ≤ ε * Real.sqrt (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1))) +
-      Real.sqrt (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) * (n + 1)) := by
+    FamilyOperations.uniformRadius s.y ≤ ε * Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1))) +
+      Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) * (n + 1)) := by
   have coefficientNormInProof : 1 / sc.T ≤ 1 := by
     have h1 : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
     exact (div_le_one (by linarith)).2 h1
@@ -155,21 +155,21 @@ theorem submoduleSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
       linarith
     show radius ((s.ζ α).Y X) ≤ _
     exact (le_abs_self _).trans (Real.abs_le_sqrt h3)
-  have hpi := CondSuccCondition.productSubmodules hcell
-  unfold submoduleInProof_46
+  have hpi := CondSuccCondition.pi hcell
+  unfold uniformRadius
   split_ifs with hX
   · have hy := s.isOpenMemTarget _ hX.choose_spec
     have hp := hpi _ hX.choose_spec
-    have hz : (FamImpl.productSubmodules fun _ : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1) => (FamilyOperations.aevalIff : FamImpl w (ZMod qs))).Y
+    have hz : (FamImpl.pi fun _ : StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1) => (FamilyOperations.aevalIff : FamImpl w (ZMod qs))).Y
         hX.choose = 0 := spanEqZero_9 _
-    have hsum : ∑ _ : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1), Real.sqrt (n + 1) ^ 2 =
-        Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) * ((n : ℝ) + 1) := by
+    have hsum : ∑ _ : StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1), Real.sqrt (n + 1) ^ 2 =
+        Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) * ((n : ℝ) + 1) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sq_sqrt (by positivity)]
     rw [hz, hsum] at hp
     calc radius (s.y.Y hX.choose) = dist (s.y.Y hX.choose) 0 := rfl
-      _ ≤ dist (s.y.Y hX.choose) ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y hX.choose) +
-          dist ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y hX.choose) 0 := dist_triangle _ _ _
+      _ ≤ dist (s.y.Y hX.choose) ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y hX.choose) +
+          dist ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y hX.choose) 0 := dist_triangle _ _ _
       _ ≤ _ := add_le_add hy hp
   · positivity
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RestrictRestrictContinuousOnInvTheory_2
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RestrictRestrictContinuousOnInvTheory_2

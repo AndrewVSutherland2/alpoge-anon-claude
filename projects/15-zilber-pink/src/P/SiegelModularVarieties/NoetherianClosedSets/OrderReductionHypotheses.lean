@@ -76,7 +76,7 @@ namespace RealDepData
 variable (X : RealDepData)
 include X
 
-theorem orderReductionHypothesesArithmetic (hG : ValuationCondition g M c₀ 𝒯) {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem orderReductionHypothesesArithmetic (hG : ValuationCondition g M c₀ 𝒯) {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (hy : OrderReductionHypotheses 𝒯 Y (co M T)) : OrderReductionHypotheses 𝒯 Y (co M (arithmeticActionImpl γ.1 T)) := by
   have hM := hG.maxIdentity.1
   obtain ⟨e, he, H⟩ := X.mono (r := r) hG
@@ -100,7 +100,7 @@ theorem orderReductionHypothesesArithmetic (hG : ValuationCondition g M c₀ �
   simp only [Finset.prod_map, Equiv.coe_toEmbedding, norm_prod, hk', Finset.prod_mul_distrib, Finset.prod_const,
     hG.base.card U hU, h4]
 
-theorem logBound_703 (hG : ValuationCondition g M c₀ 𝒯) : ∃ C : ℝ, ∀ T ∈ detEqUniv g r, MatrixIsSymmHermiteHermiteData c₀ (rankLeMinpoly T) → ∀ Y, 2 ≤ Y →
+theorem logBound_703 (hG : ValuationCondition g M c₀ 𝒯) : ∃ C : ℝ, ∀ T ∈ upperLeftSiegelDomain g r, MatrixIsSymmHermiteHermiteData c₀ (rankLeMinpoly T) → ∀ Y, 2 ≤ Y →
     OrderReductionHypotheses 𝒯 Y (co M T) → relBoundArithmeticAction (rankLeMinpoly T) ≤ C * Real.log Y ∧ ∀ i j, |(ssImpl T i j).im| ≤ C * Real.log Y := by
   obtain ⟨C₁, δ, hδ, hd⟩ := hG.base.decay
   obtain ⟨C₂, hC₂, hl⟩ := hG.low
@@ -156,10 +156,10 @@ theorem logBound_703 (hG : ValuationCondition g M c₀ 𝒯) : ∃ C : ℝ, ∀ 
     have a3 := abs_le.1 (hI (ringHomEqSupport j))
     exact abs_le.2 ⟨by linarith [a1.1, a2.2, a3.2], by linarith [a1.2, a2.1, a3.1]⟩
 
-theorem continuousArithmeticAction {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) : ContinuousOn (arithmeticActionImpl γ.1) (detEqUniv g r) := by
+theorem continuousArithmeticAction {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) : ContinuousOn (arithmeticActionImpl γ.1) (upperLeftSiegelDomain g r) := by
   obtain ⟨-, γ₀, b, c, -, e⟩ := (X.prodEqMul g r).2.2.1 γ h
   obtain ⟨-, -, -, c1, c2, c3Impl, -⟩ := X.maxLeMaxRightMap g r
-  have c0 : ContinuousOn (fun T : Pt (g + r) => arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) (detEqUniv g r) := by
+  have c0 : ContinuousOn (fun T : Pt (g + r) => arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) (upperLeftSiegelDomain g r) := by
     simp only [(X.l2Impl g).1]
     exact ((X.l2Impl g).2.2.2 _ ((X.l2Impl g).2.1 γ₀).1).1.comp (continuous_id.matrix_submatrix _ _).continuousOn
       fun T hT => hT.2
@@ -178,7 +178,7 @@ theorem continuousArithmeticAction {γ : submoduleAddSubmonoid (g + r)} (h : bas
     (c2.add (ofNatCond_2.comp_continuousOn c1))))
 
 theorem formsLtDim (hG : ValuationCondition g M c₀ 𝒯) (K : Set (elimAddCases g r M → ℂ)) (hK : IsCompact K) (hO : ∀ x ∈ K, subalgebraMvPolynomial 𝒯 x) :
-    ∃ K' ⊆ detEqUniv g r, IsCompact K' ∧ ∀ T ∈ detEqUniv g r, ∀ s : ℂ, s • co M T ∈ K → T ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) K' := by
+    ∃ K' ⊆ upperLeftSiegelDomain g r, IsCompact K' ∧ ∀ T ∈ upperLeftSiegelDomain g r, ∀ s : ℂ, s • co M T ∈ K → T ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) K' := by
   classical
   obtain ⟨Y, hY, hIsIntegralIdentity⟩ := orderReductionHypothesesBound hK hO
   obtain ⟨C, hC⟩ := X.logBound_703 (r := r) hG
@@ -190,7 +190,7 @@ theorem formsLtDim (hG : ValuationCondition g M c₀ 𝒯) (K : Set (elimAddCase
       ((isCompact_closedBall _ _).matrix.inter_right (isClosed_eq continuous_id.matrix_transpose continuous_id)))).image
       (X.maxLeMaxRightMap g r).2.2.2.2.2.1
   generalize hK₀ : (fun p : Pt g × subringInProof_9 g r ℝ × Pt r => mvPolynomialEqAeval p.1 p.2.1 p.2.2) '' _ = K₀ at mvPolynomialInProof
-  have k1Impl : K₀ ⊆ detEqUniv g r := by
+  have k1Impl : K₀ ⊆ upperLeftSiegelDomain g r := by
     rw [← hK₀]
     rintro _ ⟨p, hp, rfl⟩
     exact ((X.maxLeMaxRightMap g r).2.1 _ hp.1.1.1 _ _ hp.2.2.2).1

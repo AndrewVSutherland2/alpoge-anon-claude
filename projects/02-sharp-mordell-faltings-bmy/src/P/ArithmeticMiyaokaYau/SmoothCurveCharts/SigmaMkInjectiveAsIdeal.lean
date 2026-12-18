@@ -62,7 +62,7 @@ theorem arithmeticSchemeSetting_13 (hS : ArithmeticSchemeSettingCondition_2) (hL
     obtain rfl : N = _ := funext hN
     have hs : ∀ φ : HeightOneSpectrum (𝓞 F) → ℝ, ∑ᶠ (l) (_ : rangeBound C l ≠ 0), φ l = ∑ l ∈ (hF F C).1.toFinset, φ l :=
       fun φ => finsum_mem_eq_finite_toFinset_sum φ (hF F C).1
-    have hG : C.PrimeIsDedekindDomainCondition (hF F C).1.toFinset := fun l hl => ((hF F C).2 l).1 (by simpa using hl)
+    have hG : C.IsGoodOutside (hF F C).1.toFinset := fun l hl => ((hF F C).2 l).1 (by simpa using hl)
     have := le_abs_self A1
     have := le_abs_self A2
     have := le_abs_self BallEncardCondition

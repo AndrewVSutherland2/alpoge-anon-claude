@@ -107,7 +107,7 @@ theorem distLePeriodPair (withTopInProof_5 : PrimeZModCondition) (k : Fin 3) {p 
   have algebraMapInProof_159 : ∀ i ∈ S, MDiff fun z => (corollariesInProof_2 k p : ℂ) * periodPair_2 k p (v i) z - c i :=
     fun i hi => (withTopInProof_5 k p (v i) (hvImpl i hi)).choose_spec.2.1.sub mdifferentiable_const
   set f : ℍ → ℂ := fun z => (corollariesInProof_2 k p : ℂ) * periodPair_2 k p (v i₀) z - c i₀ with hf
-  have rEqZero : f z₀ = 0 := by simp only [hf, hz₀, sub_self]
+  have argumentInProof_438 : f z₀ = 0 := by simp only [hf, hz₀, sub_self]
   obtain ⟨C₁, δ₁, hδ₁, hC₁⟩ := normLeDist (algebraMapInProof_159 i₀ hi₀) z₀
   set submoduleZMod_128 : ℍ → ℂ := fun z => ∏ i ∈ S.erase i₀,
     ((corollariesInProof_2 k p : ℂ) * periodPair_2 k p (v i) z - c i) ^ μ with corollariesPeriodPair
@@ -119,7 +119,7 @@ theorem distLePeriodPair (withTopInProof_5 : PrimeZModCondition) (k : Fin 3) {p 
   have hz₁ : dist z z₀ < δ₁ := lt_of_le_of_lt hz (hε.trans_le (min_le_left _ _))
   have hz₂ : dist z z₀ < δ₂ := lt_of_le_of_lt hz (hε.trans_le (min_le_right _ _))
   have hfz : ‖f z‖ ≤ max C₁ 0 * ε :=
-    calc ‖f z‖ = ‖f z - f z₀‖ := by rw [rEqZero, sub_zero]
+    calc ‖f z‖ = ‖f z - f z₀‖ := by rw [argumentInProof_438, sub_zero]
       _ ≤ C₁ * dist z z₀ := hC₁ z hz₁
       _ ≤ max C₁ 0 * dist z z₀ := mul_le_mul_of_nonneg_right (le_max_left _ _) hd0Impl
       _ ≤ max C₁ 0 * ε := mul_le_mul_of_nonneg_left hz (le_max_right _ _)

@@ -20,7 +20,7 @@ theorem differentiableEqProd (F : ℂ → ℂ) (hF : Differentiable ℂ F) (S : 
       apply ha
       have h' : a = j := sub_eq_zero.mp h
       exact h' ▸ hj
-    have hPolynomialEqZero_2 : G a = 0 := by
+    have argumentInProof_417 : G a = 0 := by
       have h := hFG a
       rw [hz a (Finset.mem_insert_self a S)] at h
       exact (mul_eq_zero.mp h.symm).resolve_left hPa
@@ -29,7 +29,7 @@ theorem differentiableEqProd (F : ℂ → ℂ) (hF : Differentiable ℂ F) (S : 
       have hd : DifferentiableOn ℂ (dslope G a) Set.univ :=
         (Complex.differentiableOn_dslope Filter.univ_mem).mpr hG.differentiableOn
       exact (hd z (Set.mem_univ z)).differentiableAt Filter.univ_mem
-    · have h := sub_smul_dslope_of_zero hPolynomialEqZero_2 z
+    · have h := sub_smul_dslope_of_zero argumentInProof_417 z
       rw [smul_eq_mul] at h
       rw [Finset.prod_insert ha, hFG z, ← h]
       ring

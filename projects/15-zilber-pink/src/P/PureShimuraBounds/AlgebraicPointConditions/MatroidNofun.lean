@@ -1,6 +1,6 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.AevalNeEval
 import P.PureShimuraBounds.AlgebraicPointConditions.ThreePosCountable
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.AlgebraicPointConditions.SubringMvPolynomial
 
 set_option autoImplicit false
@@ -13,7 +13,7 @@ open SiegelModularVarieties.F (isHomogeneousIdentity)
 open MixedSiegelBounds (MvPolynomialUnivCondition)
 open PureShimura.mvPolynomialInProof_2 (mvPolynomialIdentity_11)
 
-def ContainsSpecialLinearCardCondition_44 : Prop := ∀ (κ : Type) [Fintype κ] v d j R, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → d ≤ R → j ≤ R →
+def ContainsSpecialLinearCardCondition_44 : Prop := ∀ (κ : Type) [Fintype κ] v d j R, IsLarge R → Fintype.card κ ≤ R → d ≤ R → j ≤ R →
   ∀ c : Fin (evalGtIdentity (Fintype.card κ) d + j * v + 2) → Fin j → κ, ∃ (P : MvPolynomial _ ℂ) (k : ℕ), P ≠ 0 ∧ k ≤ A 45 R ∧ P.IsHomogeneous k ∧
     (∀ σ : ℂ ≃+* ℂ, (∀ z, IsAlgebraicSubringCondition (A 45 R) z → σ z = z) → ∀ m, σ (P.coeff m) = P.coeff m) ∧
     ∀ (B : Type) (X : Set B) (θ : B → κ → ℂ) 𝒯 V, SiegelModularVarieties.F.ModelInProof X θ 𝒯 → SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) V → SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) V = v →
@@ -23,7 +23,7 @@ theorem elimMapRatCast (h : SubringContainsSpecialLinear_3) : ContainsSpecialLin
 
 theorem valueNeZero_13 {σ : Type} {P : MvPolynomial σ ℂ} (h : P ≠ 0) : ∃ x, eval x P ≠ 0 :=
   not_forall.1 fun z => h (MvPolynomial.funext fun x => (z x).trans (map_zero _).symm)
-theorem mulEqZero (fl : ContainsSpecialLinearNcardCondition) {α : Type} [LstSubgroupCondition ℂ α] {R : ℕ} (b : ContainsSpecialLinearImpl R) {S : α → Prop} (h : ElimCardValuationSubringCondition R S) {a : α}
+theorem mulEqZero (fl : ContainsSpecialLinearNcardCondition) {α : Type} [LstSubgroupCondition ℂ α] {R : ℕ} (b : IsLarge R) {S : α → Prop} (h : ElimCardValuationSubringCondition R S) {a : α}
     (g : AlgebraicIndependent (algebraicClosure ℚ ℂ) (LstSubgroupCondition.e (K := ℂ) a)) (n : ¬ S a) : ∃ f ≠ 0, ∀ x, S x → ev (K := ℂ) x f = 0 := by
   classical
   have f : {P : MvPolynomial (LstSubgroupCondition.ι ℂ α) ℂ | matrixInProof_9 R P}.Finite := Finite.of_injOn (t := pi univ fun _ => {z | IsAlgebraicSubringCondition R z})
@@ -105,7 +105,7 @@ theorem cardOneNeZero (f : SiegelOptimalBounds.SubmoduleCondition_4.K.subgroupRi
   have : mulIdentity (sAImpl b) d 0 := ⟨h2⟩
   have : mulIdentity (sAImpl b) j 0 := ⟨h3⟩
   have : mulIdentity (sAImpl b) v 0 := ⟨le_trans (by omega) h1⟩
-  have : mulIdentity (sAImpl b) (evalGtIdentity (Fintype.card κ) d) 4 := ⟨by rw [evalGtIdentity]; exact subgroupEquivEval _ _ _⟩
+  have : mulIdentity (sAImpl b) (evalGtIdentity (Fintype.card κ) d) 4 := ⟨by rw [evalGtIdentity]; exact le_seq_of_le _ _ _⟩
   have supportEqUpdate : ElimCardValuationSubringCondition (A 36 R) fun p : Unit × _ => Val v d c p.2 := by unfold Val; exact aMembership_2 (sAImpl b) 36
   obtain ⟨z, g⟩ := (f.coeffX_5 SiegelModularVarieties.F.AlgebraicNumbersImpl ((Algebraic.countable ℚ ℂ).mono fun _ h => mem_algebraicClosure_iff.1 h).to_subtype).2
     (evalGtIdentity (Fintype.card κ) d + j * v + 2)
@@ -121,7 +121,7 @@ theorem cardOneNeZero (f : SiegelOptimalBounds.SubmoduleCondition_4.K.subgroupRi
     omega
   obtain ⟨P, ⟨p1, p2⟩, p0⟩ : ∃ P ∈ {f ∈ vanishingIdeal ℂ {x | Val v d c x} | matrixInProof_9 (A 9 (A 36 R)) f}, P ≠ 0 := by
     by_contra! n
-    exact t0 (rename_injective _ i ((Ideal.span_eq_bot.2 n).le ((((colLeSpan Unit _ _ _ () ((sAImpl b).factorialBoundIdentity 36) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) supportEqUpdate).2 _
+    exact t0 (rename_injective _ i ((Ideal.span_eq_bot.2 n).le ((((colLeSpan Unit _ _ _ () ((sAImpl b).factorialBoundIdentity 36) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) supportEqUpdate).2 _
       (mem_insert _ _)).2 nofun).le fun x w => (eval_rename _ x T).trans ((congrArg (eval · T) (q x).symm).trans (t1 _ w)))
         |>.trans (map_zero _).symm))
   rw [show A 9 (A 36 R) = A 45 R from (Function.iterate_add_apply _ 9 36 R).symm] at p2

@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictGtCard
@@ -24,7 +24,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem sqrtBound_15 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhdsCondition sc) {M Λ : ℝ} (hM0Impl : 0 ≤ M) (hM : M ≤ sc.T ^ (1 / 1000 : ℝ))
     (hValueNonneg_23 : 0 ≤ Λ) (hΛ : Λ ≤ sc.T ^ (1 / 100 : ℝ)) :
-    artinLSeries_4 sc / 2 * Real.sqrt M + Λ * toFunToLex (M * (sc.T ^ 4)⁻¹) (sc.T ^ (1 / 1000 : ℝ)) ≤ oneInProof sc 9 := by
+    tRpowNegInv27 sc / 2 * Real.sqrt M + Λ * toFunToLex (M * (sc.T ^ 4)⁻¹) (sc.T ^ (1 / 1000 : ℝ)) ≤ oneInProof sc 9 := by
   obtain ⟨hEqInProof_35, -, -⟩ := hT
   generalize hTdef : sc.T = T at hM hΛ hEqInProof_35 ⊢
   have expInProof_148 : (16 : ℝ) ≤ T :=
@@ -35,15 +35,15 @@ theorem sqrtBound_15 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhdsCond
     calc Real.sqrt M ≤ Real.sqrt (T ^ (1 / 1000 : ℝ)) := Real.sqrt_le_sqrt hM
       _ = T ^ (1 / 2000 : ℝ) := by
         rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hT0Impl.le]; norm_num
-  have hc : artinLSeries_4 sc = T ^ (-(1 / 27 : ℝ)) := by
-    rw [artinLSeries_4, oneInProof, hTdef]; norm_num
+  have hc : tRpowNegInv27 sc = T ^ (-(1 / 27 : ℝ)) := by
+    rw [tRpowNegInv27, oneInProof, hTdef]; norm_num
   have hExpEqBy_11 : oneInProof sc 9 = (T ^ ((1 / 3 : ℝ) ^ 9))⁻¹ := by
     rw [oneInProof, hTdef, Real.rpow_neg hT0Impl.le]
   rw [hExpEqBy_11]
   obtain ⟨b, hb⟩ : ∃ b : ℝ, b = T ^ ((1 / 3 : ℝ) ^ 9) := ⟨_, rfl⟩
   rw [← hb]
   have hb0Impl : 0 < b := hb ▸ Real.rpow_pos_of_pos hT0Impl _
-  have ht1Impl : artinLSeries_4 sc / 2 * Real.sqrt M ≤ b⁻¹ / 2 := by
+  have ht1Impl : tRpowNegInv27 sc / 2 * Real.sqrt M ≤ b⁻¹ / 2 := by
     rw [hc]
     have hexpImpl : T ^ (-(1 / 27 : ℝ)) * T ^ (1 / 2000 : ℝ) ≤ b⁻¹ := by
       rw [← Real.rpow_add hT0Impl, hb, ← Real.rpow_neg hT0Impl.le]

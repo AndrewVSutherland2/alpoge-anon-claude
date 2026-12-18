@@ -68,7 +68,7 @@ lemma MonoCondition.cardGt_12 (h : MonoCondition Γ c ν) (r : ι → B → R) (
   · exact (addBound_80 le_rfl ((castMatrix_2 (castMatrix_2 (castMatrix_2 (aLePow_3 400) (addLePow_4 hι (powBoundInProof_46 (c := 0) le_rfl))) (castMatrix_2 hB le_rfl)) k').trans
       powBoundInProof_79)).trans (powBoundLe (by omega))
 
-lemma MonoCondition.cardGt_9 (r : B → R) : MonoCondition Γ (card B * 414 + 412) fun ω b => ω (r b) := MonoCondition.productSubmodules fun b => MonoCondition.subInProof_8 (r b)
+lemma MonoCondition.cardGt_9 (r : B → R) : MonoCondition Γ (card B * 414 + 412) fun ω b => ω (r b) := MonoCondition.pi fun b => MonoCondition.subInProof_8 (r b)
 
 end
 end ArithmeticProofFramework.DyadicCycleBound.LevelReduction

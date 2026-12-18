@@ -6,8 +6,8 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
-open Arithmetic.MilnorWood.GenusImpl HahnSeries HPQHsuccTheory SumIcoIcoCommCoeffZeroXMulTheory_2 RingSeminormHineqTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
+open Arithmetic.MilnorWood.PointedCurveNormalForms HahnSeries HPQHsuccTheory SumIcoIcoCommCoeffZeroXMulTheory_2 RingSeminormHineqTheory
 
 variable {R : Type} [CommRing R]
 
@@ -373,4 +373,4 @@ theorem arithmeticGenus_3 : ArithmeticGenusCondition_9 := by
   exact ⟨existsCoeffCondition_5 hat hy hF, fun z ν s hz hr hν ht hysImpl hs hFs =>
     leTransLeMulOfPosRight ha hb hat hy hF hz hr ν s hν ht hysImpl hs hFs⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -52,4 +52,4 @@ theorem classGroupEqIsCoprime (𝔪 : Ideal (𝓞 K)) (hIdealDivisibility : 𝔪
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -19,14 +19,14 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 
 abbrev subalgebraInProof_3 : Type := ℕ → S.A.M.Sub Unit
 
-theorem subGt : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.UltrafilterSubmoduleSystemProduct R.U (fun _ => S.A.M.Sub Unit) N) :=
+theorem subGt : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.Ultraproduct R.U (fun _ => S.A.M.Sub Unit) N) :=
   CompleteRankLattice.subGt R.U _ 1 fun _ => S.A.mass.le
 
 def SubGtCarrier : Type := S.subGt.choose
 
 instance : CompleteRankLattice S.SubGtCarrier := S.subGt.choose_spec.choose
 
-def hyperfilterNeMul : CompleteRankLattice.UltrafilterSubmoduleSystemProduct R.U (fun _ => S.A.M.Sub Unit) S.SubGtCarrier := S.subGt.choose_spec.choose_spec.some
+def hyperfilterNeMul : CompleteRankLattice.Ultraproduct R.U (fun _ => S.A.M.Sub Unit) S.SubGtCarrier := S.subGt.choose_spec.choose_spec.some
 
 abbrev idealInclusion : LatticeHom S.subalgebraInProof_3 S.SubGtCarrier := S.hyperfilterNeMul.cls
 
@@ -40,7 +40,7 @@ theorem idealInclusionEqT (T : S.SubGtCarrier) : S.idealInclusion (S.matrixAckMe
 
 def hySumMem (y : ℕ → S.A.M.F) (i : ℕ) : S.A.M.F := (S.lam i : ℝ≥0)⁻¹ • y i
 
-def supIdentity (x : S.X) : L2Filtration S.SubGtCarrier := S.hyperfilterNeMul.mvPolynomialIffHyperfilter (S.hySumMem (S.rep x))
+def supIdentity (x : S.X) : L2Filtration S.SubGtCarrier := S.hyperfilterNeMul.ultralimitFiltration (S.hySumMem (S.rep x))
 
 structure matrixInProof_24 (T : S.subalgebraInProof_3) : Prop where
   word : ∀ i, S.A.IsStepGenerated (T i)
@@ -50,7 +50,7 @@ def lamNatAbs (T : S.subalgebraInProof_3) (i : ℕ) : S.A.M.F :=
   ((S.lam i : ℝ≥0) • L2Filtration.ofLatticeElement (T i)).shift (-(⌊(S.lam i : ℝ) * FiniteMassSubmoduleSystem.rank (T i)⌋ : ℤ))
 
 open Classical in
-def isAlgClosedIsLocalRing (T : S.subalgebraInProof_3) : S.X := if h : ∃ x : S.X, S.InlCondition (S.lamNatAbs T) x.1 then h.choose else 0
+def representedPointOrZero (T : S.subalgebraInProof_3) : S.X := if h : ∃ x : S.X, S.InlCondition (S.lamNatAbs T) x.1 then h.choose else 0
 
 def ringHomEqSupport (T : S.subalgebraInProof_3) : ℝ := ultralimit R.U fun i => S.d.deg (T i) / (S.lam i * R.J i)
 
@@ -58,7 +58,7 @@ abbrev P₀ (R : UltrafilterFilterAtTopUniformOnData) : valuationSubringInProof 
 
 def indepCondition (x z : S.X) : ℝ := S.valuationLePow_3.limUnderAtTop (P₀ R) x (S.valuationLePow_3.ν (P₀ R) z)
 
-def matrixPowerSeries (z : S.X) (T : S.subalgebraInProof_3) : ℝ := S.ringHomEqSupport T + S.indepCondition (S.isAlgClosedIsLocalRing T) z
+def matrixPowerSeries (z : S.X) (T : S.subalgebraInProof_3) : ℝ := S.ringHomEqSupport T + S.indepCondition (S.representedPointOrZero T) z
 
 def valuationPrimes (z : S.X) (T : S.subalgebraInProof_3) : Prop := S.matrixInProof_24 T ∧ S.matrixPowerSeries z T = 0
 

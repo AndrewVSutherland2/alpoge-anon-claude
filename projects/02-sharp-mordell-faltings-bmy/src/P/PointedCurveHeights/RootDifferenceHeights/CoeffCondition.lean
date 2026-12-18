@@ -121,14 +121,14 @@ lemma squarefreeRangeCoeff {K : Type*} [Field K] {p : K[X]} {d : ℕ} {t : K} (h
     ![MvPolynomial.X 0, MvPolynomial.X 1 - MvPolynomial.C t * MvPolynomial.X 0] with hS
   have hback : S ((rangeCoeff_13 p d t).homogenize d) = p.homogenize d := by
     rw [rangeCoeffEqMvPolynomial, hS, mvPolynomialEqHomogenize hp]
-  have rEqZero : rangeCoeff_13 p d t ≠ 0 := by
+  have argumentInProof_438 : rangeCoeff_13 p d t ≠ 0 := by
     intro h
     rw [h, homogenize_zero, map_zero] at hback
     rw [← hback] at hG
     exact not_squarefree_zero hG
   intro a ⟨b, hb⟩
-  have ha : a ≠ 0 := by rintro rfl; simp at hb; exact rEqZero hb
-  have hb0Impl : b ≠ 0 := by rintro rfl; simp at hb; exact rEqZero hb
+  have ha : a ≠ 0 := by rintro rfl; simp at hb; exact argumentInProof_438 hb
+  have hb0Impl : b ≠ 0 := by rintro rfl; simp at hb; exact argumentInProof_438 hb
   have hdegImpl : a.natDegree + a.natDegree + b.natDegree = d := by
     rw [← hd, hb, natDegree_mul (mul_ne_zero ha ha) hb0Impl, natDegree_mul ha ha]
   have key : (rangeCoeff_13 p d t).homogenize d = a.homogenize a.natDegree *
@@ -293,7 +293,7 @@ theorem totalDegreeSum : ArithmeticAllDegreesFormCondition_4 := by
     rw [totalDegreeSum.rangeCoeffEqRange]
     exact ht
   have hfd := natDegree_eq_of_le_of_coeff_ne_zero (totalDegreeSum.rangeCoeffLeD p d t) hfc
-  have rEqZero : totalDegreeSum.rangeCoeff_13 p d (t : ℤ) ≠ 0 := fun h => hfc (by rw [h, coeff_zero])
+  have argumentInProof_438 : totalDegreeSum.rangeCoeff_13 p d (t : ℤ) ≠ 0 := fun h => hfc (by rw [h, coeff_zero])
   have hSquarefreeEqBy_3 : Squarefree ((totalDegreeSum.rangeCoeff_13 p d (t : ℤ)).map (Int.castRingHom ℚ)) := by
     rw [totalDegreeSum.rangeCoeffIdentity_10]
     refine totalDegreeSum.squarefreeRangeCoeff (natDegree_map_le.trans hpd) ?_ ?_
@@ -306,7 +306,7 @@ theorem totalDegreeSum : ArithmeticAllDegreesFormCondition_4 := by
     have := hL (Finsupp.single 0 i + Finsupp.single 1 (d - i))
     rw [← resInProof_17, coeff_homogenize, if_pos (by simp; omega)] at this
     simpa using this
-  refine ⟨totalDegreeSum.rangeCoeff_13 p d t, t, htd, rEqZero, hfd,
+  refine ⟨totalDegreeSum.rangeCoeff_13 p d t, t, htd, argumentInProof_438, hfd,
     totalDegreeSum.discrNeZero hSquarefreeEqBy_3, ?_, ?_⟩
   · unfold size
     rcases (totalDegreeSum.rangeCoeff_13 p d (t : ℤ)).support.eq_empty_or_nonempty with he | hNeInProof

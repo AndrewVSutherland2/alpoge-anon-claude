@@ -20,10 +20,10 @@ theorem iterateSuccApply : ValuationConditionArithmetic_5 := by
   classical
   obtain ⟨⟨⟨phiInProof_4, toSInProof, integralNormalizationInProof, -, quotInProof_4, spanInProof_20, -, -, -, -, hInt, -⟩, -⟩, -, -, -, -, errInProof_14⟩ := hT
   have it : ∀ k, G (G^[k] g) = G^[k + 1] g := fun k => (Function.iterate_succ_apply' G k g).symm
-  have xLePow_2 : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun h => ValuationCondition.powLeSize hG h le_rfl
-  have subalgebraBound_2 : ∀ k, g ≤ G^[k] g := fun k => ValuationCondition.bLePow hG k g
+  have xLePow_2 : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun h => IsGrowthFunction.iterate_mono hG h le_rfl
+  have subalgebraBound_2 : ∀ k, g ≤ G^[k] g := fun k => IsGrowthFunction.le_iterate hG k g
   have pos : ∀ k, 1 ≤ G^[k + 1] g := fun k => by
-    rw [← it]; have := ValuationCondition.addBound_4 hG (G^[k] g); omega
+    rw [← it]; have := IsGrowthFunction.addBound_4 hG (G^[k] g); omega
   have hr : r ≤ g := by simpa using hFtImpl.2.1
   have hFamIdentity_7 : ∀ k, E.FamImpl (G^[k] g) t := fun k => FieldCharZeroCharZeroQuotData.FamImpl.mono' hFtImpl (subalgebraBound_2 k)
   have hx' : ∀ k, AlgOfSize (G^[k] g) E.y x := fun k => algOfSize (subalgebraBound_2 k) hx
@@ -48,7 +48,7 @@ theorem iterateSuccApply : ValuationConditionArithmetic_5 := by
     rw [← it]
     refine integralNormalizationInProof E (G^[12] g) (Option (Fin r)) (fun o => o.elim z t) ⟨(hFamIdentity_7 12).1, ?_, ?_⟩
       (algebraicIndependentGtElim hzi)
-    · simpa using ValuationCondition.add_memInProof hG (hr.trans (subalgebraBound_2 11)) (pos 10)
+    · simpa using IsGrowthFunction.add_le_iterate_succ hG (hr.trans (subalgebraBound_2 11)) (pos 10)
     · rintro (_ | k)
       · exact hz
       · exact (hFamIdentity_7 12).2.2 k
@@ -60,10 +60,10 @@ theorem iterateSuccApply : ValuationConditionArithmetic_5 := by
   have hAevalEqAlgebraMap_10 : E'.FamImpl (G^[13] g) fun j : Fin M.natDegree => x ^ (j : ℕ) :=
     ⟨hTopIdentity_9.1, by simpa using hm.trans (xLePow_2 (i := 10) (j := 13) (by norm_num)), fun j =>
       hDepPos_3 _ (hpowImpl j (by have := j.2; omega)) (hxi.pow _)⟩
-  have hAevalEqZero : M.eval₂ (aeval t).toRingHom x = 0 := (hM M).2 dvd_rfl
+  have argumentInProof_403 : M.eval₂ (aeval t).toRingHom x = 0 := (hM M).2 dvd_rfl
   have hmem : ∀ z ∈ IntermediateField.adjoin (gen t) {x},
       z ∈ Submodule.span (gen t) (Set.range fun j : Fin M.natDegree => x ^ (j : ℕ)) :=
-    fun z hz => submoduleMembership_19 t M monicInProof_38 x hAevalEqZero 1 one_ne_zero x (by simp) z hz
+    fun z hz => submoduleMembership_19 t M monicInProof_38 x argumentInProof_403 1 one_ne_zero x (by simp) z hz
   obtain ⟨a, p, q, hxa, hNatDegree_3⟩ := mvPolynomialEqAlgOfSize hG spanInProof_20 quotInProof_4 E' (G^[13] g) M.natDegree x
     (x ^ M.natDegree) hAevalEqAlgebraMap_10 hTopIdentity_9 (hDepPos_3 _ (hpowImpl M.natDegree hm) (hxi.pow _))
     (hmem _ (pow_mem (IntermediateField.mem_adjoin_simple_self _ _) _))
@@ -75,7 +75,7 @@ theorem iterateSuccApply : ValuationConditionArithmetic_5 := by
         change aeval t (q j) * a j = aeval t (p j) at h
         rw [map_add, map_mul, ← h]; ring) (by
         simp only [add_mul, Finset.sum_add_distrib]
-        rw [← hxa, natDegreeIdentity_8 t M monicInProof_38 x hAevalEqZero]
+        rw [← hxa, natDegreeIdentity_8 t M monicInProof_38 x argumentInProof_403]
         ring)
     exact fun j => eq_neg_of_add_eq_zero_left (h0 j)
   have hMc : ∀ j : Fin M.natDegree, Bounded (G^[16] g) (M.coeff j) := fun j => by

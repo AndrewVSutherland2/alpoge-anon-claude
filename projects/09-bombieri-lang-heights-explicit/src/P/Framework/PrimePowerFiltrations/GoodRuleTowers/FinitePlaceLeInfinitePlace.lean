@@ -30,15 +30,15 @@ theorem zMod_8 (h₁ : φ d ≠ 0) (h₂ : φ' d' ≠ 0) (h₃ : φ' d = 0) {k k
   have hd : d ≠ 0 := fun e => h₁ (by simp [e])
   have o₁ := B.topInProof hγ hφ h₁
   have o₂ := B.topInProof hγ' hφ' h₂
-  have p₁ : ∀ k, B.SuccCondition k → RadialMetricAction.IdealIndRenameBindData (B.F γ d) (B.H γ φ) k := fun k hk =>
+  have p₁ : ∀ k, B.SuccCondition k → RadialMetricAction.ConePairingsCancelAt (B.F γ d) (B.H γ φ) k := fun k hk =>
     (o₁.sEqStep k).1 ((hk.coneAckMembershipNe hγ).2.2 d φ hφ h₁)
-  have p₂ : ∀ k, B.SuccCondition k → RadialMetricAction.IdealIndRenameBindData (B.F γ' d') (B.H γ' φ') k := fun k hk =>
+  have p₂ : ∀ k, B.SuccCondition k → RadialMetricAction.ConePairingsCancelAt (B.F γ' d') (B.H γ' φ') k := fun k hk =>
     (o₂.sEqStep k).1 ((hk.coneAckMembershipNe hγ').2.2 d' φ' hφ' h₂)
-  have p₃ : RadialMetricAction.IdealIndRenameBindData (B.F γ' d') (B.H γ' φ') (B.F γ d) := by
-    rw [RadialMetricAction.IdealIndRenameBindData, B.matrixEqZero_7 hγ hγ' (linearIndependentZMod_7 hd h₃ h₂), B.matrixEqZero_13 hγ hγ' hφ' hd h₃, add_zero]
-  rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof o₂ (RadialMetricAction.IdealIndRenameBindData.box o₂ (p₂ k hk) p₃) (p₂ k' hk'), boxMidIdentityEq _ k',
-    ← RadialMetricAction.IdealIndRenameBindData.elimInProof o₁ (p₁ k' hk') (p₁ k hk), boxMidIdentityEq k' k,
-    RadialMetricAction.IdealIndRenameBindData.elimInProof o₂ (p₂ _ (B.succCondition.cone.box _ hk _ hk')) p₃]
+  have p₃ : RadialMetricAction.ConePairingsCancelAt (B.F γ' d') (B.H γ' φ') (B.F γ d) := by
+    rw [RadialMetricAction.ConePairingsCancelAt, B.matrixEqZero_7 hγ hγ' (linearIndependentZMod_7 hd h₃ h₂), B.matrixEqZero_13 hγ hγ' hφ' hd h₃, add_zero]
+  rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof o₂ (RadialMetricAction.ConePairingsCancelAt.box o₂ (p₂ k hk) p₃) (p₂ k' hk'), boxMidIdentityEq _ k',
+    ← RadialMetricAction.ConePairingsCancelAt.elimInProof o₁ (p₁ k' hk') (p₁ k hk), boxMidIdentityEq k' k,
+    RadialMetricAction.ConePairingsCancelAt.elimInProof o₂ (p₂ _ (B.succCondition.cone.box _ hk _ hk')) p₃]
 theorem integralLeMatrix (hδ : IsBoundedWeight p δ) (le : δ ≤ γ) (le' : δ ≤ γ') (h₁ : φ d = 1) (h₂ : φ d' = 0) (h₃ : φ' d = 0)
     (h₄ : φ' d' = 1) : ∫ μ, (δ μ * δ μ : ℝ) ∂B.m ≤ conePairing (B.F δ d) (B.F γ d' ⊞₂ B.F γ' (d + d')) := by
   have hd : d ≠ 0 := fun e => by simp [e] at h₁

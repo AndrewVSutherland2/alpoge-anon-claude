@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -128,4 +128,4 @@ theorem hprodDerivIdealSheafIteratePowLe : ArithmeticLocCondition_2 := by
   · rintro ⟨a, ha, rfl⟩
     exact ⟨(addGt_14 _).mpr ⟨a, ((finrankEqProd a).mp ha).1, rfl⟩, fun j => (cbImpl _).mpr ((key a j).mpr (((finrankEqProd a).mp ha).2 j))⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

@@ -67,10 +67,10 @@ theorem logHeightLeFinrank_20 {g : ℕ} {k : Type} [Field k] {θ : k}
         split_ifs with hvImpl
         · exact ((hbdImpl v).2 hvImpl).2
         · exact (hbdImpl v).1.2
-    have differentiableOnEqExp := Real.log_le_log (mul_pos hsup hcpos) hle
-    rw [Real.log_mul hsup.ne' hcpos.ne'] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log (mul_pos hsup hcpos) hle
+    rw [Real.log_mul hsup.ne' hcpos.ne'] at argumentInProof_397
     simp only [Y]
-    split_ifs at differentiableOnEqExp ⊢ <;> linarith [Real.log_one]
+    split_ifs at argumentInProof_397 ⊢ <;> linarith [Real.log_one]
   have hY : (Function.support fun w : FinitePlace F => Y w.1).Finite := by
     refine Set.finite_empty.subset fun w hw => hw ?_
     simp [Y, isNonarchimedeanInProof_5 w]
@@ -206,9 +206,9 @@ private lemma logHeightBound_76 {k : Type} [Field k] {θ : k} {g : ℕ}
           _ ≤ M ^ e * (C v * R ^ g) := le_mul_of_one_le_right (pow_nonneg hM.le _) subfieldInvFun
     have hpos : 0 < ⨆ j, v (![aeval z (specialise θ qs), z b ^ e] j) :=
       (v.pos (pow_ne_zero e hb)).trans_le (Finite.le_ciSup_of_le (1 : Fin 2) le_rfl)
-    have differentiableOnEqExp := Real.log_le_log hpos hsup
+    have argumentInProof_397 := Real.log_le_log hpos hsup
     rw [Real.log_mul (pow_pos hM _).ne' (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at differentiableOnEqExp
+      Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at argumentInProof_397
     have hValuationEqBy : Real.log R = Real.posLog (v t) := (Real.posLog_eq_log_max_one (v.nonneg t)).symm
     simp only [Y]
     rw [← hValuationEqBy]

@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ private theorem mulGt_114 {L : Type} [Field L] (s : L →+* ℂ)
     (fun c z => ε c * expInProof_2 M τ z (σ c)) (Pi.evalRingHom (fun _ : Fin g → ℂ => ℂ) z)
   exact (congrArg (fun φ : MvPolynomial (CharZeroDerivationRankGermData g M) L →+* ℂ => φ P) h).symm
 
-private theorem analyticOnNhdUniv_7 (hAn : MatrixSiegelCondition) {L : Type} [Field L]
+private theorem analyticOnNhdUniv_7 (hAn : ThetaEntireInZ) {L : Type} [Field L]
     (s : L →+* ℂ) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ)
     (P : MvPolynomial (CharZeroDerivationRankGermData g M) L) :
@@ -56,7 +56,7 @@ private theorem ringHomMemKerEq_3 {L : Type} [Field L] {F : Type} [Field F]
   rw [mulGt_114, mulGt_114, ← sub_eq_zero]
   simpa only [map_sub, Pi.sub_apply, Pi.zero_apply] using h0
 
-private theorem valueNeZero_64 (hAn : MatrixSiegelCondition) (reflInProof_12 : AnalyticOnNhdUnivCondition)
+private theorem valueNeZero_64 (hAn : ThetaEntireInZ) (reflInProof_12 : AnalyticOnNhdUnivCondition)
     {L : Type} [Field L] {F : Type} [Field F] [Algebra L F]
     {ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F} {s : L →+* ℂ}
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) {σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M}
@@ -78,7 +78,7 @@ private theorem valueNeZero_64 (hAn : MatrixSiegelCondition) (reflInProof_12 : A
   have mvPolynomialInProof_1019 := reflInProof_12 g _ (analyticOnNhdUniv_7 hAn s hτ σ ε Q) hz
   exact ae_iff.2 (by simpa only [ne_eq, not_not] using mvPolynomialInProof_1019)
 
-private theorem oneIdentity_447 (hAn : MatrixSiegelCondition) (reflInProof_12 : AnalyticOnNhdUnivCondition)
+private theorem oneIdentity_447 (hAn : ThetaEntireInZ) (reflInProof_12 : AnalyticOnNhdUnivCondition)
     {L : Type} [Field L] {F : Type} [Field F] [Algebra L F]
     (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F) (s : L →+* ℂ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M)

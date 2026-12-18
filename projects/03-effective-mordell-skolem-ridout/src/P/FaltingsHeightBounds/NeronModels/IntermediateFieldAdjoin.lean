@@ -24,11 +24,11 @@ public theorem intermediateFieldAdjoin_30 : NumberFieldHeightOneSpectrum_15 := b
   haveI : Algebra.IsAlgebraic F K := Algebra.IsAlgebraic.of_finite F K
   obtain ⟨O, hO, hOL, hq⟩ := valuationMembershipValuation L K g u w hu inferInstance
   obtain ⟨π, hπ⟩ := w.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
   have hDvdNegIdentity : w.valuation L π < 1 := by
     rw [hπ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
-  have hrank := (hq π hValueNeZero hDvdNegIdentity).2
+  have hrank := (hq π argumentInProof_428 hDvdNegIdentity).2
   have hValuationEqBy_20 : w.valuation L (l : L) < 1 := by
     have h := (w.valuation_lt_one_iff_mem (K := L) (l : 𝓞 L)).2 valuationInProof_86
     simpa using h
@@ -36,7 +36,7 @@ public theorem intermediateFieldAdjoin_30 : NumberFieldHeightOneSpectrum_15 := b
     rw [hValuationEqOne]; split_ifs <;> simp
   let G : ValuationSubring F := O.comap (algebraMap F K)
   haveI : IsDiscreteValuationRing G :=
-    isDiscreteValuationRingComap u w π O hu hO hOL hValueNeZero hDvdNegIdentity hrank
+    isDiscreteValuationRingComap u w π O hu hO hOL argumentInProof_428 hDvdNegIdentity hrank
   letI : Algebra G K := ((algebraMap F K).comp (algebraMap G F)).toAlgebra
   haveI : IsScalarTower G F K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let C := integralClosure G K
@@ -60,7 +60,7 @@ public theorem intermediateFieldAdjoin_30 : NumberFieldHeightOneSpectrum_15 := b
     hmemC _ (hMvPolynomialIdentity_128 P) ((hO P).2 hP)
   have hValuationBound_8 : ∀ P : MvPolynomial (Fin g) L, (∀ d, w.valuation L (P.coeff d) ≤ 1) →
       (∃ d, w.valuation L (P.coeff d) = 1) → (MvPolynomial.aeval u P)⁻¹ ∈ C := fun P hP hP1 =>
-    hmemC _ (inv_mem (hMvPolynomialIdentity_128 P)) (mvPolynomialMemO u w π O hO hValueNeZero hDvdNegIdentity hrank P hP hP1)
+    hmemC _ (inv_mem (hMvPolynomialIdentity_128 P)) (mvPolynomialMemO u w π O hO argumentInProof_428 hDvdNegIdentity hrank P hP hP1)
   have hIdealIdentity_10 : algebraMap L K π ∈ F := hAlgebraMapEqIntermediateField_4 π
   have hOMembership : algebraMap L K π ∈ O := (hOL π).2 hDvdNegIdentity.le
   let hOMembership_8 : G := ⟨⟨_, hIdealIdentity_10⟩, hOMembership⟩

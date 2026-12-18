@@ -6,7 +6,7 @@ open Set Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (CoeffCondition_2)
+open PointedCurveNormalForms (CoeffCondition_2)
 open PointedCurveAlgebra (existsMvPolynomialAeval_2 OrderEncardCondition CoeffConditionCondition pts shift)
 
 private lemma isRootInProof_4 {A : Subalgebra ℂ ℂ⸨X⸩} {k d : ℕ} {φ f : A} {u : ComputableIrreducibleCondition k d}

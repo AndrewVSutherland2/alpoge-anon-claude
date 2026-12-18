@@ -20,7 +20,7 @@ structure subgroupRingAut : Prop where
   subgroupInProof_21 : SiegelModularVarieties.F.subgroupInProof_7
   coeffX_2 : SiegelModularVarieties.F.ModelClosedConditionCondition
   submoduleMatrix_13 : SiegelModularVarieties.F.submoduleMatrix
-  binaryPolynomial : SiegelModularVarieties.F.BinaryPolynomialImpl
+  binaryPolynomial : SiegelModularVarieties.F.GenericPointDimEqTrdeg
   subIff_5 : SiegelModularVarieties.F.subIff
   coeffX_15 : SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition
   coeffX_5 : SiegelModularVarieties.F.SubfieldCountableCondition

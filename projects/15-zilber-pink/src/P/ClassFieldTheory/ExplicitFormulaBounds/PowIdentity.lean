@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -128,4 +128,4 @@ theorem powIdentity_54 (x : ℝ) (hx : 2 ≤ x) (s : ℂ) (h₀ : s ≠ 0) (h₁
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -49,7 +49,7 @@ private theorem mulIdentityLeMatrix_2 {k matrixInProof_20 T φ endInProof_3 mulI
   have e8 : matrixInProof_20 ^ 2 * T ≤ matrixInProof_20 ^ 2 * T ^ 4 := mul_le_mul_of_nonneg_left (hT2Impl.trans hPowEqLeTrans_35) (by positivity)
   have intermediateFieldIndepConditionMap : matrixInProof_20 ^ 2 * T ^ 2 ≤ matrixInProof_20 ^ 2 * T ^ 4 := mul_le_mul_of_nonneg_left hPowEqLeTrans_35 (by positivity)
   have hk2Impl : 0 ≤ k ^ 2 := by positivity
-  have subNeZero : k ^ 2 * (matrixInProof_20 ^ 2 * T ^ 2 * φ) ≤ k ^ 2 * (matrixInProof_20 ^ 2 * T ^ 4 * φ) := mul_le_mul_of_nonneg_left e7Impl hk2Impl
+  have argumentInProof_440 : k ^ 2 * (matrixInProof_20 ^ 2 * T ^ 2 * φ) ≤ k ^ 2 * (matrixInProof_20 ^ 2 * T ^ 4 * φ) := mul_le_mul_of_nonneg_left e7Impl hk2Impl
   nlinarith
 
 private theorem logBound_35 {p n M c₀ q : ℕ} [Fact p.Prime] [NeZero M] {T : ℝ} (hT : 1 ≤ T)
@@ -331,7 +331,7 @@ theorem inrOnePoint_2 (hW : IooCondition) (hT : 1 ≤ T) (hn : n * Real.log p �
     rw [hu, RadialMetricAction.valuationIdentity_3, ht]
     have := mul_le_mul (hlh.trans hhi) hF1Impl hF0 hMatrixNonneg_2
     linarith only [this]
-  have hConstantCoeffEqZero : 0 ≤ binEntropyBound (8 * c * τ) (3 * T ^ 2) := Real.sqrt_nonneg _
+  have argumentInProof_407 : 0 ≤ binEntropyBound (8 * c * τ) (3 * T ^ 2) := Real.sqrt_nonneg _
   have hscImpl : √(c : ℝ) ≤ T := by
     calc √(c : ℝ) ≤ √(T ^ 2) := Real.sqrt_le_sqrt (hcard.trans (le_self_pow₀ hT two_ne_zero))
       _ = T := Real.sqrt_sq hT0Impl
@@ -357,7 +357,7 @@ theorem inrOnePoint_2 (hW : IooCondition) (hT : 1 ≤ T) (hn : n * Real.log p �
             linarith only [this]
         _ = T := Real.sqrt_sq hT0Impl
     exact mul_le_mul_of_nonneg_left hs hMatrixNonneg_2
-  have hcountImpl := mulIdentityLeMatrix_2 (k := (N.card : ℝ)) (nu := radius u) (by exact_mod_cast hk) hMatrixNonneg_2 hT hConstantCoeffEqZero hMatrixEqBy_21 hMulIdentityNonneg hMulIdentityEqBy dist_nonneg hnuImpl
+  have hcountImpl := mulIdentityLeMatrix_2 (k := (N.card : ℝ)) (nu := radius u) (by exact_mod_cast hk) hMatrixNonneg_2 hT argumentInProof_407 hMatrixEqBy_21 hMulIdentityNonneg hMulIdentityEqBy dist_nonneg hnuImpl
     hlo.le (hlh.trans hhi) hByIdentity_197 computableInProof_142
   rw [ht] at hexact hbnd hcomp
   unfold matrixCard_3

@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.SqrtBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 namespace DivLeDivIffOfPosRightPrimesTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.DepTauCardDepData
 
@@ -99,7 +99,7 @@ theorem primesGtToNNReal_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularC
     have h2 : 18484 * (m : ℝ) ^ 8 / S ≤ 1 := by
       rw [div_le_one hS0]; linarith [hmp 9 (by norm_num)]
     linarith
-  have hL := ZeroFreeHalfPlane.Field.QuantitativeImpl.powGtMin w hreg hPowEqBy_28 hOneStrictBound_2 hSBound_6 hq₁ toNNRealInProof_28 unitInProof_3 ha realInProof_87 hB he unitInProof_2
+  have hL := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.powGtMin w hreg hPowEqBy_28 hOneStrictBound_2 hSBound_6 hq₁ toNNRealInProof_28 unitInProof_3 ha realInProof_87 hB he unitInProof_2
   have hfeq : (fun (_ : Nat.Primes) (a : Fin (2 ^ h)) (i : ℕ) (μ : ℝ) =>
       (matrixEqCard (2 ^ h) a (iccLog m k wd r μ i / logInProof_9 (mGe m))).toNNReal) =
       (fun P (α : Fin (2 ^ h)) i μ => min 1 (Real.toNNReal ((2 : ℝ) ^ h *
@@ -111,7 +111,7 @@ theorem primesGtToNNReal_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularC
     push_cast
     ring
   rw [hfeq]
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.DivLeDivIffOfPosRightPrimesTheory.monoInProof_4 hL ?_ ?_
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DivLeDivIffOfPosRightPrimesTheory.monoInProof_4 hL ?_ ?_
   · have hsum : H₀ + h * S ^ 46 ≤ (m : ℝ) ^ 2 * wd * (200 * ℓ) ^ κ := by
       have := mul_le_mul_of_nonneg_left hOneBound_39 hWdPos.le
       linarith
@@ -145,4 +145,4 @@ theorem primesGtToNNReal_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularC
     linarith
 
 end DivLeDivIffOfPosRightPrimesTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

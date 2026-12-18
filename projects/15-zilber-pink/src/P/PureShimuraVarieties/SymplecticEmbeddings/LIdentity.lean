@@ -95,13 +95,13 @@ theorem mulEqDiagonal_2 {p : ℂ[X]} (p0 : p ≠ 0) (h : ∀ Y ∈ 𝒴, aeval (
     exact sub_mem (st Y b _ (st Y' c w a)) (st Y' c _ (st Y b w a))) pf
   refine ⟨Module.finrank ℂ W, X * P - l • P, Nat.pos_of_ne_zero (mt Submodule.finrank_eq_zero.1
     ((Submodule.ne_bot_iff _).2 ⟨v, le l hl (ev hvImpl), v0⟩)), by simpa using W.finrank_le,
-    by rw [trace_sub, dDvdT p1 p2 st pf, trace_smul, traceMemSpan p1 p2, zero_sub, smul_eq_mul], fun t w finsuppStrictBound e => ?_⟩
+    by rw [trace_sub, dDvdT p1 p2 st pf, trace_smul, traceMemSpan p1 p2, zero_sub, smul_eq_mul], fun t w argumentInProof_399 e => ?_⟩
   by_cases t0 : t = 0
   · rwa [t0, add_zero]
   rw [sub_mulVec, smul_mulVec, ← mulVec_mulVec] at e
   have a : w ∈ W := (W.smul_mem_iff t0).1 (e ▸ sub_mem (mvPolynomialBound_2 _ (p1 w)) (W.smul_mem _ (p1 w)))
   rw [p2 w a, sub_eq_iff_eq_add', ← add_smul] at e
-  exact by_contra fun n => finsuppStrictBound (Submodule.disjoint_def.1 ((independent_maxGenEigenspace f).disjoint_biSup n) w (ev e) (hW ▸ a))
+  exact by_contra fun n => argumentInProof_399 (Submodule.disjoint_def.1 ((independent_maxGenEigenspace f).disjoint_biSup n) w (ev e) (hW ▸ a))
 
 variable (pf : X ∈ Submodule.span ℂ {Z | ∃ Y ∈ 𝒴, ∃ Y' ∈ 𝒴, Y * Y' - Y' * Y = Z})
 include pf

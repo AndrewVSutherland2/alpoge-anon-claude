@@ -82,7 +82,7 @@ theorem addEqEvalDistinct (hp : E.subalgebraMvPolynomial (atTopElim p)) (j : ℕ
     · simpa [atTopElim, Prod.ext_iff] using h
     · simp only [Data.natDegreeNeEval, atTopElim, Int.cast_neg] at h ⊢
       linarith
-  rw [restrictedKernel, rationalImage, castRingHomEq, submoduleSystemSub_2 hp.1, castRingHomEq_4, ← E.comapSubmoduleIdentity_5 off j, comapSubmoduleEqSub, inf_comm,
+  rw [restrictedKernel, rationalImage, castRingHomEq, submoduleSystemSub_2 hp.1, castRingHomEq_4, ← E.comapIdentity_5 off j, comapEqSub, inf_comm,
     Int.cast_neg]
   rfl
 

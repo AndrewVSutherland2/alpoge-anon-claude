@@ -192,7 +192,7 @@ theorem oneLeLog_18 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Ara
     Real.log_nonneg (by have h1 : (1 : ℝ) ≤ H := (by exact_mod_cast hH); linarith)
   have hS : (0 : ℝ) ≤ ∑ v, radius (E.z v) ^ 2 := Finset.sum_nonneg fun v _ => sq_nonneg _
   have hL0Impl : Real.log 2 ≤ Real.log (2 * k * R) := Real.log_le_log (by norm_num) (by nlinarith)
-  have differentiableOnEqExp : Real.log (2 * k * ((2 ^ (Nat.log 2 R + 1) : ℕ) : ℝ)) ≤ 2 * Real.log (2 * k * R) := by
+  have argumentInProof_397 : Real.log (2 * k * ((2 ^ (Nat.log 2 R + 1) : ℕ) : ℝ)) ≤ 2 * Real.log (2 * k * R) := by
     have e1 : Real.log (2 * k * ((2 ^ (Nat.log 2 R + 1) : ℕ) : ℝ)) ≤ Real.log (2 * (2 * k * R)) :=
       Real.log_le_log (by positivity) (by nlinarith)
     rw [Real.log_mul (x := 2) (y := 2 * (k : ℝ) * R) (by norm_num) (by positivity)] at e1
@@ -211,7 +211,7 @@ theorem oneLeLog_18 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Ara
         Real.log (2 * k * ((2 ^ (Nat.log 2 R + 1) : ℕ) : ℝ)) := by positivity
     have hY : k * ((2 ^ (Nat.log 2 R + 1) : ℕ) : ℝ) * Real.log (2 * k * ((2 ^ (Nat.log 2 R + 1) : ℕ) : ℝ)) ≤
         k * (2 * R) * (2 * Real.log (2 * k * R)) := by
-      apply mul_le_mul (mul_le_mul_of_nonneg_left hp2 (by positivity)) differentiableOnEqExp hLogEqLogNonneg_2 (by positivity)
+      apply mul_le_mul (mul_le_mul_of_nonneg_left hp2 (by positivity)) argumentInProof_397 hLogEqLogNonneg_2 (by positivity)
     have b1Impl := mul_le_mul_of_nonneg_right (le_abs_self C) hY0Impl
     have b2Impl := mul_le_mul_of_nonneg_left hY (abs_nonneg C)
     nlinarith [b1Impl, b2Impl]

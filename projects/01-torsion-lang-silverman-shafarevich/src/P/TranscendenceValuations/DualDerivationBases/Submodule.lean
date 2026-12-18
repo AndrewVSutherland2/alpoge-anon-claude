@@ -11,7 +11,7 @@ variable {k K L : Type} [Field k] [CharZero k] [Field K] [Field L] [Algebra k K]
 
 theorem valuationStrictBound_34 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) [Algebra K L] [IsScalarTower k K L] [Algebra.IsAlgebraic K L] {z : Fin (n + 1) → K} {D : Fin (n + 1) → Derivation k K K}
     (f : UniformBounds.subringInProof_4 z D) {D' : Fin (n + 1) → Derivation k L L} (c : ∀ b a, D' b (algebraMap K L a) = algebraMap K L (D b a)) (m0 : 0 < m) (g0Impl : g ≠ 0)
-    {ι : Type} [Fintype ι] {τ : ι → K} (G : ∀ O, KillKillData k O → ∃ i, RelativeInequalityAt D O m g (O.valuation (τ i))) (U : ValuationSubring L) (u : Fin (n + 1) → L) (u0 : u 0 ≠ 0)
+    {ι : Type} [Fintype ι] {τ : ι → K} (G : ∀ O, KillKillData k O → ∃ i, BoundedByJacobianPow D O m g (O.valuation (τ i))) (U : ValuationSubring L) (u : Fin (n + 1) → L) (u0 : u 0 ≠ 0)
     (p : U.valuation (u 0) < 1) (q : ∀ P : MvPolynomial (Fin n) k, P ≠ 0 → U.valuation (aeval (fun i => u i.succ) P) = 1) :
     U.valuation (algebraMap K L g) < U.valuation (valuationEqMatrix D' u) ^ m * valueGroupInProof U (algebraMap K L ∘ τ) := by
   obtain ⟨R, submoduleZMod_10, matrixInProof_60⟩ : ∃ R : IntermediateField K L, FiniteDimensional K R ∧ ∀ i, u i ∈ R :=
@@ -46,8 +46,8 @@ theorem valuationStrictBound_34 (vEqZero : MatrixIsHomogeneousCondition) (unifor
     (right_ne_zero_of_mul z0)))) l) zero_le m0.ne') (zero_lt_iff.2 (left_ne_zero_of_mul z0))).trans_le
       ((mul_comm _ _).trans_le (mul_le_mul' le_rfl (UniformBounds.valuationBound_24 U (algebraMap K L ∘ τ) i))))
 
-theorem addBoundSubmoduleBound (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds_2 : RelativeInequalityAtCardCondition) {z : Fin n → K} {D : Fin n → Derivation k K K} (f : UniformBounds.subringInProof_4 z D) (m0 : 0 < m) (O : ValuationSubring K) (o : Over k O)
-    (G : ∀ V, O ≤ V → KillKillData k V → RelativeInequalityAt D V m g 1) (st : g ≠ 0 → ∀ V, O ≤ V → V ≠ ⊤ → ∃ h, V.valuation g < V.valuation (valuationEqMatrix D h ^ m)) : RelativeInequalityAt D O m g 1 := by
+theorem addBoundSubmoduleBound (uniformBounds : UpdateSubringCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {z : Fin n → K} {D : Fin n → Derivation k K K} (f : UniformBounds.subringInProof_4 z D) (m0 : 0 < m) (O : ValuationSubring K) (o : Over k O)
+    (G : ∀ V, O ≤ V → KillKillData k V → BoundedByJacobianPow D V m g 1) (st : g ≠ 0 → ∀ V, O ≤ V → V ≠ ⊤ → ∃ h, V.valuation g < V.valuation (valuationEqMatrix D h ^ m)) : BoundedByJacobianPow D O m g 1 := by
   by_cases g0Impl : g = 0
   · exact ⟨0, fun _ => zero_mem O, by simp [g0Impl]⟩
   by_cases ne : O = ⊤
@@ -118,7 +118,7 @@ theorem valuationStrictBound_18 {z : Fin (n + 1) → K} {D : Fin (n + 1) → Der
   rw [map_mul, mul_pow, ← map_pow, hγ] at w
   rwa [prodIdentity_21 cr hz, map_inv₀, inv_pow, ← one_div, lt_div_iff₀ (pow_pos (valuationPos p) m), map_div₀, map_div₀, div_mul_eq_mul_div, div_lt_one₀ (zero_le.trans_lt w)]
 
-theorem submoduleInProof_301 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : submoduleInProof_65.UniformBoundsOverCondition := by
+theorem submoduleInProof_301 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : submoduleInProof_65.UniformBoundsOverCondition := by
   intro k K _ _ _ _ n z D cd m m0 ι _ s c g G O o topIdentity_2
   have f : UniformBounds.subringInProof_4 z D := ⟨cd.1, cd.2.1, fun a b => (congrFun₂ cd.2.2 a b).trans Matrix.one_apply⟩
   refine addBoundSubmoduleBound uniformBounds valuationIff uniformBounds_2 f m0 O o (fun V le d => (G V d).mono (pow_le_one' (heightLogHeight le_rfl fun i => (V.valuation_le_one_iff _).2 (le (topIdentity_2 i))) c)) fun g0Impl V le ne => ?_

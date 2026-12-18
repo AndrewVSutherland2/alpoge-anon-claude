@@ -14,10 +14,10 @@ namespace Arithmetic.HeightTransfer
 
 open V.EffectiveForm MilnorWood MilnorWood.TupleHeightInequality
 
-theorem jumpGt {G₀ G : ℕ → ℕ} (h₀ : ValuationCondition G) (hLe_70 : ∀ b, G₀ b ≤ G b) (v : DivisorialModels.PairMvPolynomialCondition G₀) :
-    ChainLiftValidData (jump^[11] G) fun H => MvPolynomialDataCondition_7 H ∧ MvPolynomialDataCondition_5 H := by
+theorem jumpGt {G₀ G : ℕ → ℕ} (h₀ : IsGrowthFunction G) (hLe_70 : ∀ b, G₀ b ≤ G b) (v : DivisorialModels.PairMvPolynomialCondition G₀) :
+    HoldsAbove (jump^[11] G) fun H => MvPolynomialDataCondition_7 H ∧ MvPolynomialDataCondition_5 H := by
   have t := denNum (h₀.valuationConditionEffectiveForm 3) fun _ h => liftConditionHmonoHG _ _ ⟨h₀, h⟩
-  have le := fun b => ((hLe_70 b).trans (h₀.jumpLeRoot 0 3 b)).trans ((h₀.valuationConditionEffectiveForm 3).xLeJump b)
+  have le := fun b => ((hLe_70 b).trans (h₀.jump_iterate_le_add 0 3 b)).trans ((h₀.valuationConditionEffectiveForm 3).xLeJump b)
   have hPowIdentity_259 : ∀ f : (ℕ → ℕ) → ℕ → ℕ, f^[11] G = f (f (f (f (f (f (f (f (f^[3] G)))))))) := fun _ => rfl
   rw [hPowIdentity_259]
   generalize jump (jump^[3] G) = H at t le

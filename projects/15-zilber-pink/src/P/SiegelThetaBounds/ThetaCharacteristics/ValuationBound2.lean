@@ -185,7 +185,7 @@ lemma valuationBound_14 {h : ℤ} {ζ : ℤ → ℂ} {u : LtImpl g → ℂ} (S :
     Complex.norm_eq_one_of_pow_eq_one (natAbsEqOne S n) (by have := Int.natAbs_pos.2 h0; positivity)
   obtain ⟨b, hb⟩ := finrankIdentityBound (fun a => ‖u a‖) (N := 2 * h) (by omega) fun a n => by rw [S.mapsToIdentity, norm_mul, nz, one_mul]
   refine (hb a).trans ?_
-  have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (hB 0)
+  have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
   rcases (norm_nonneg (u b)).eq_or_lt with z | z
   · rw [← z]; positivity
   have R := congrArg norm (S.cardEqSum.choose_spec b b b (-b) (-b) (by module))

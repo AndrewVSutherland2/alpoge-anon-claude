@@ -96,9 +96,9 @@ theorem mvPolynomialLeAdd_4 (m₀ : 𝓞 F) (m : Fin 5 →₀ ℕ) :
     · exact le_rfl
     · simp [NumberField.house]
   have houseInProof_8 := houseLeExp m₀
-  have hAlgebraMapNeZero : 0 ≤ varLocalHeight m₀ := Real.log_nonneg (le_max_left _ _)
+  have argumentInProof_405 : 0 ≤ varLocalHeight m₀ := Real.log_nonneg (le_max_left _ _)
   have hValueNonneg_40 := expBound_89
-  have e0 : 1 ≤ Real.exp (varLocalHeight m₀) := Real.one_le_exp hAlgebraMapNeZero
+  have e0 : 1 ≤ Real.exp (varLocalHeight m₀) := Real.one_le_exp argumentInProof_405
   have e4 : 6 * Real.exp (varLocalHeight m₀) ≤ Real.exp 2 * Real.exp (varLocalHeight m₀) :=
     mul_le_mul_of_nonneg_right hValueNonneg_40 (Real.exp_pos _).le
   have hb : house ((((MvPolynomial.C m₀ - MvPolynomial.X 3 * MvPolynomial.X 0 - MvPolynomial.X 4 *

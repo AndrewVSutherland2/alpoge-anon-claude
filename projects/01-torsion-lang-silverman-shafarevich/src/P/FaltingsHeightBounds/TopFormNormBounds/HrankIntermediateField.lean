@@ -235,13 +235,13 @@ private theorem rangeIdentity_246 (hU : IsAlgebraicValuationSubringCondition) [C
       congr 1
       simp only [smul_neg, nsmul_eq_mul, Nat.cast_mul]
       ring
-    have hValueNeZero : π' ≠ 0 := by
+    have argumentInProof_428 : π' ≠ 0 := by
       rintro rfl
       rw [map_zero] at hπ'
       exact WithZero.exp_ne_zero hπ'.symm
     have hElimEqWithZero : elimInProof_6.valuation E (algebraMap C E π') = WithZero.exp (-1) := by
       rw [HeightOneSpectrum.valuation_of_algebraMap, hπ']
-    refine ⟨algebraMap C E π', (map_ne_zero_iff _ (IsFractionRing.injective C E)).2 hValueNeZero,
+    refine ⟨algebraMap C E π', (map_ne_zero_iff _ (IsFractionRing.injective C E)).2 argumentInProof_428,
       Or.inl ?_⟩
     intro i hi c heq
     obtain ⟨hi0Impl, hilImpl⟩ := Finset.mem_Ioo.1 hi

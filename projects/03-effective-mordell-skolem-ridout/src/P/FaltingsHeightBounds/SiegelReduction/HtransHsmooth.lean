@@ -120,15 +120,15 @@ private theorem tendstoGtAtTop_70 {g M : ℕ} (hsmooth : MatrixSiegelCondition_5
   refine h.congr fun k => ?_
   rw [matrixInProof_77, sumIdentity_263 ((hsymm k).sub hσ.1), add_sub_cancel]
 
-private def MatrixSiegelCondition_156 (g M : ℕ) (c C δ : ℝ) : Prop :=
+private def ThetaConstBoundsOnReducedWith (g M : ℕ) (c C δ : ℝ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → MinCondition c τ →
     (∃ c' : CharZeroDerivationRankGermData g M, δ ≤ ‖expInProof M τ c'‖) ∧
     (∀ c' : CharZeroDerivationRankGermData g M, ‖expInProof M τ c'‖ ≤ C) ∧
     ∀ T : Finset (CharZeroDerivationRankGermData g M), BijOnCondition M T →
       ‖eval (expInProof_4 M τ) (mvPolynomialInProof_24 T)‖ ≤ C * Real.exp (-(δ * ∑ i, (τ i i).im))
 
-private theorem siegelEqMul {g M : ℕ} {c C δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)
-    (hsmooth : MatrixSiegelCondition_5) (hbdImpl : MatrixSiegelCondition_156 g M c C δ)
+private theorem exists_twistedThetaConst_of_tendsto {g M : ℕ} {c C δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)
+    (hsmooth : MatrixSiegelCondition_5) (hbdImpl : ThetaConstBoundsOnReducedWith g M c C δ)
     (π : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) {ζ : CharZeroDerivationRankGermData g M → ℂ}
     (hζ : ∀ c', ‖ζ c'‖ = 1) {T : Finset (CharZeroDerivationRankGermData g M)}
     (numberFieldHouse_2 : BijOnCondition M (T.map π.toEmbedding))
@@ -263,7 +263,7 @@ public theorem htransHsmooth : ArithmeticAbelianHeightsCondition_187 := by
       field_simp
   have hToEmbeddingEqBy : BijOnCondition M (T.map π₀.toEmbedding) := by
     simpa only [hHsmooth_3 0] using numberFieldHouse_2 (φ 0) T hT
-  obtain ⟨σ', hσ', μ', hx'⟩ := siegelEqMul hc hδ hsmooth hbdImpl π₀ isPrimitiveRoot_16 hToEmbeddingEqBy
+  obtain ⟨σ', hσ', μ', hx'⟩ := exists_twistedThetaConst_of_tendsto hc hδ hsmooth hbdImpl π₀ isPrimitiveRoot_16 hToEmbeddingEqBy
     (tendstoAtTop_26.comp hφ.tendsto_atTop) hxTImpl (fun n => (hact g _ (hγ (φ n)) _ (hτ (φ n))).2.1)
     (fun n => hsmoothInProof_4 (φ n)) key
   let G : symplecticGroup (Fin g) ℤ := ⟨γ (φ 0), hγ (φ 0)⟩

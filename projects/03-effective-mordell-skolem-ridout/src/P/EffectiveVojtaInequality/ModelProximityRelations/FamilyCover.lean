@@ -78,7 +78,7 @@ theorem familyCover : TaylorExpansionCondition_4 := by
     choose R hEvalGt hSubalgebraEndMembership using hR
     refine ⟨m, Q, A, R, h, hh, hdegImpl, hEqInProof_34, fun i => ⟨qMemDep (hA i).1 ?_, fun f => ⟨qMemDep (hEvalGt i f) ?_,
       formHeightImpl p n c f (Q i) (R i f) (hSubalgebraEndMembership i f)⟩⟩⟩ <;> exact Nat.cast_le.2 (le_max_left _ _)
-  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (TowerConstantsImpl Φ s) 𝒞 𝒜 I n (max e p₀) e d trivial hn (hEt I elimPos) unitInProof_2
+  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (FrameCoordIndex Φ s) 𝒞 𝒜 I n (max e p₀) e d trivial hn (hEt I elimPos) unitInProof_2
     1 one_pos (max (max C C') 0) r hr
   refine ⟨ρ, hρ, ?_⟩
   intro F _ _ hd J c t ϑ v u a b hdisc hc hcg hValuePos_4 hvImpl hu hdl hW hOneIdentity_13 ha hb horder

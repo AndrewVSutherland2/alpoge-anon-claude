@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.BranchedCoverFunctions.EvalDistinctEqComapSubmodule
+import P.MilnorWoodMethod.BranchedCoverFunctions.AffineGraph
 
 noncomputable section
 
@@ -48,9 +48,9 @@ theorem sliceEqCons_2 {n : ℕ} (X : Type) (U : SpaceMvPolynomialIsCoveringMapOn
     constructor
     · rintro ⟨h₁, h₂⟩
       obtain ⟨h₃, h₄⟩ := (sliceIff U a x).1 h₁
-      exact ⟨h₃, (h₄.symm.trans (congrArg (evalDistinctEqComapSubmodule a) h₂)).trans e⟩
+      exact ⟨h₃, (h₄.symm.trans (congrArg (affineGraph a) h₂)).trans e⟩
     · rintro ⟨h₁, h₂⟩
-      have h₃ : U.p x = evalDistinctEqComapSubmodule a (L.1 + U.p x (Fin.last (n + 1)) • L.2) := h₂.trans e.symm
+      have h₃ : U.p x = affineGraph a (L.1 + U.p x (Fin.last (n + 1)) • L.2) := h₂.trans e.symm
       have h₄ : (U.slice a).p x = L.1 + U.p x (Fin.last (n + 1)) • L.2 :=
         (congrArg Fin.tail h₃).trans (tailEqZ _ _)
       exact ⟨(sliceIff U a x).2 ⟨h₁, by rw [h₄, ← h₃]⟩, h₄⟩

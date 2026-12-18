@@ -38,7 +38,7 @@ theorem matrixEqY_3 {t θ N y} (h : intermediateFieldInProof D t θ N) (e : ad D
       exact ⟨d * c, by rw [mulIdentity_6, b, mul_smul, ← a]; exact mulVec_smul _ _ _, by rw [← mulVec_mulVec, b', mulVec_smul, a', mul_smul]⟩
   obtain ⟨c, a, b⟩ := k θ h.2.1
   rw [a, smul_left_injective ℚ z (b.symm.trans ((f _ (L.valueEqZero_5 _)).trans (one_smul _ _).symm)), one_smul]
-theorem selGrp_7 (logLeFinrank : SubgroupTopCondition_2 fun e c => addSubgroupLam e c) (grp : AddSubgroupMatrixCondition) (red : SubmoduleIsHomogeneousCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (evalEqSum : CoreConditionSpanInsertCondition) (vIdentityToLin : GroundNumberFieldCondition_5) : SubringRelativeInequalityAtCondition := fun D C g₀ selImpl => by
+theorem selGrp_7 (logLeFinrank : SubgroupTopCondition_2 fun e c => addSubgroupLam e c) (grp : AddSubgroupMatrixCondition) (red : SubmoduleIsHomogeneousCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (evalEqSum : CoreConditionSpanInsertCondition) (vIdentityToLin : GroundNumberFieldCondition_5) : TorusCentralizerCountBound := fun D C g₀ selImpl => by
   obtain ⟨c1, -, grp⟩ := grp D C g₀ selImpl
   obtain ⟨c2, -, red⟩ := red D C g₀ selImpl
   obtain ⟨c3Impl, oneBound, withLpEqStar⟩ := withLpEqStar D C g₀ selImpl

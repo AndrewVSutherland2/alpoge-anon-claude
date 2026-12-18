@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 
 noncomputable section
-namespace Arithmetic.PointsImpl.AbcStatementPairCondition_3
+namespace Arithmetic.ExplicitTowerBounds.AbcStatementPairCondition_3
 open AbcStatement NumberField Height MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds
 open Arithmetic.V.PairForm
 open Fintype (card)
@@ -177,12 +177,12 @@ private lemma topNonneg {a : ℕ} {G G' : ℕ → ℕ} (h : MatrixTranslateIsSym
   refine ⟨hfb b, le_trans ?_ (h9Impl b)⟩
   exact Function.monotone_iterate_of_id_le hidImpl (show 1 ≤ 9 by norm_num) b
 
-end Arithmetic.PointsImpl.AbcStatementPairCondition_3
+end Arithmetic.ExplicitTowerBounds.AbcStatementPairCondition_3
 
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open AbcStatement NumberField Height MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds
 open Arithmetic.V.PairForm
-open Arithmetic.PointsImpl.AbcStatementPairCondition_3
+open Arithmetic.ExplicitTowerBounds.AbcStatementPairCondition_3
 open Fintype (card)
 
 theorem hcalcTopNonneg : MonotoneConditionExplicitCondition_2 := by
@@ -403,4 +403,4 @@ theorem hcalcTopNonneg : MonotoneConditionExplicitCondition_2 := by
           rw [one_div_mul_eq_div, one_div_mul_eq_div, div_le_div_iff₀ hgs hg]
           nlinarith [mul_le_mul_of_nonneg_left hRealEqTrue hH0]
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

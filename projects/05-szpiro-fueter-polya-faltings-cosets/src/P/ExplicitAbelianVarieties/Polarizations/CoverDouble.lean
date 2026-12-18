@@ -162,7 +162,7 @@ variable {K : intermediateFieldInProof_5} [NumberField K] {A B : OverSpecGrpData
 
 theorem AlgebraicNumbersChartOpensComplex.IsThetaGenEvalIdentityActionData.lawInProof (h : F.IsThetaGenEvalIdentityActionData Y) {N T E χ}
     (map : ∀ a, Y.cover.map a = F.exp (N *ᵥ explicitBounds_3 Y.cover.Ω a))
-      (form : F.IsFormImpl Y.cover.Ω N T E) (hχ : AlgebraicNumbersCondition_2 χ)
+      (form : F.IsSymplecticBasisChange Y.cover.Ω N T E) (hχ : AlgebraicNumbersCondition_2 χ)
     (s : explicitBoundsDimCondition K) : ComplexCondition (F.law s) (χ s) E E := by
   obtain ⟨⟨N', hN', map'⟩, mor⟩ := h
   have t : IsAlgClosedValuationPrimesCondition.MatrixDimKerPullbackData (IsAlgClosedValuationPrimesCondition.grpProper A) Y.cover.Ω Y.cover.map :=

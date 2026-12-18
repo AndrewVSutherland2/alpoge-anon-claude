@@ -133,7 +133,7 @@ theorem matrixIdentity_365 {K : κ → W.N.Sub Unit} (hK : ∀ k, EvalDistinctCo
       comap (fun _ m => p k m) (K k) = comap (fun _ m => v m) (cardEqLinearMap W (fr τ)) := fun k => by
     rcases hK k with h | h | ⟨-, τ, -, hτ, -, h⟩
     · exact ⟨_, _, .inl rfl, by rw [h, botIdentity_18]⟩
-    · exact ⟨_, 0, .inl rfl, by rw [h]; exact (SubmoduleSystem.Sub.subEqTop_2 _).trans (SubmoduleSystem.Sub.comapSubmoduleEqTop _).symm⟩
+    · exact ⟨_, 0, .inl rfl, by rw [h]; exact (SubmoduleSystem.Sub.subEqTop_2 _).trans (SubmoduleSystem.Sub.comapEqTop _).symm⟩
     · exact ⟨τ, _, hτ, by rw [h]⟩
   choose b v hb hvImpl using this
   exact ⟨b, Matrix.of fun k m => v k m, hb, Finset.inf_congr rfl fun k _ => hvImpl k⟩

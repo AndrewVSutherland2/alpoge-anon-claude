@@ -36,7 +36,7 @@ structure AlgNumberFieldDegPadicValNatData {γ σ ν η ζ φ : Type} (𝒜 : Al
     (L : Type) [Field L] [NumberField L] (ϑ : L) : Prop where
   deg : 𝒜.W.natDegree ≤ δ ∧ ∀ f i, (𝒜.idealMvPolynomial f i).natDegree ≤ δ
   size : 1 ≤ J ∧ (∀ g, intLogHeight (c g) ≤ J) ∧ ∀ l, Height.logHeight₁ (t l) ≤ k * J
-  theoremProved : 𝒜.ValuationConditionConjCondition c ∧ polynomialAlgebraicNumbers c t 𝒜.D ≠ 0 ∧ ∀ f i, ((𝒜.idealMvPolynomial f i).map (polynomialAlgebraicNumbers c t)).Separable
+  relations_ne_separable : 𝒜.ValuationConditionConjCondition c ∧ polynomialAlgebraicNumbers c t 𝒜.D ≠ 0 ∧ ∀ f i, ((𝒜.idealMvPolynomial f i).map (polynomialAlgebraicNumbers c t)).Separable
   field : Nat.card (L ≃ₐ[ℚ] L) ≤ δ ∧ (𝒜.W.map (polynomialAlgebraicNumbers c (AlgImpl.mvPolynomialEqAeval t L))).Splits ∧
     (∀ f i, ((𝒜.idealMvPolynomial f i).map (polynomialAlgebraicNumbers c (AlgImpl.mvPolynomialEqAeval t L))).Splits) ∧ subInProof_4 c (AlgImpl.mvPolynomialEqAeval t L) ϑ 𝒜.W = 0
   ne : ∀ f, 𝒜.toSubmoduleAlg c t ϑ f ≠ 0
@@ -50,7 +50,7 @@ def PairFilterLogUpdateCommData : Prop :=
       S.Θ a₀ = ϑ ∧ Fintype.card A ≤ δ ∧ (∀ i, Fintype.card (E i) ≤ δ) ∧ 0 < V ∧ Real.log V ≤ e * J ∧
       (∀ (w : PrImpl L) (q : ℕ), Over w q →
         let v : ℚ[X] → L → L := fun a x => aeval x a / ((ptsIdentity 𝒜 g c t).D : L)
-        BoundedDegreeImpl S.Θ w q (padicValNat q V) ∧ (∀ i, BoundedDegreeImpl (S.ρ i) w q (padicValNat q V)) ∧
+        BoundedSeparated S.Θ w q (padicValNat q V) ∧ (∀ i, BoundedSeparated (S.ρ i) w q (padicValNat q V)) ∧
         (∀ a, WithTopCondition w q (-(padicValNat q V : ℤ)) (v (ptsIdentity 𝒜 g c t).be (S.Θ a)) ∧
           ∀ j, WithTopCondition w q (-(padicValNat q V : ℤ)) (v ((ptsIdentity 𝒜 g c t).y j) (S.Θ a))) ∧
         (∀ i σ, WithTopCondition w q (-(padicValNat q V : ℤ)) (v ((ptsIdentity 𝒜 g c t).zzImpl i) (S.ρ i σ))) ∧

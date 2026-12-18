@@ -76,19 +76,19 @@ theorem powLtExp {c K₀ E G m : ℕ} (hG : 0 < G)
   exact h1.trans_lt (mul_lt_mul_of_pos_right h2 (Real.exp_pos _))
 
 theorem addBound_557 {d k B : ℕ} (hd : d ≤ k.factorial) :
-    arithmeticRoth_25 d (B + 1) ≤ factorialInProof_144 k B := by
-  unfold factorialInProof_144 arithmeticRoth_25
+    modulusGapDenom d (B + 1) ≤ factorialInProof_144 k B := by
+  unfold factorialInProof_144 modulusGapDenom
   exact Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right (by norm_num) (Nat.mul_le_mul_right _ hd))
 
 theorem valuePos_202 (k B : ℕ) : 0 < factorialInProof_144 k B := by
-  unfold factorialInProof_144 arithmeticRoth_25
+  unfold factorialInProof_144 modulusGapDenom
   positivity
 
 theorem univStrictBound_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ → ℕ}
     (hA : ComputableCondition_9 A) (hC : ComputableCondition_8 C) {K : Type} [Field K] [NumberField K]
     (σ : K →+* ℂ) (τ : K →+* K) (hστ : ∀ x, σ (τ x) = starRingEnd ℂ (σ x)) {k B n : ℕ}
     (α : Fin n → K) (P : Fin n → K[X]) (hnk : n ≤ k) (hFinrankLeFactorial : Module.finrank ℚ K ≤ k.factorial)
-    (hα : ArithmeticRothCondition α) (hP0 : ∀ i, P i ≠ 0) (hdegImpl : ∀ i, (P i).natDegree ≤ k)
+    (hα : IsNondegenerateBases α) (hP0 : ∀ i, P i ≠ 0) (hdegImpl : ∀ i, (P i).natDegree ≤ k)
     (realInProof_99 : ∀ i, IsIntegralCondition ((B : ℝ) + 1) (α i))
     (logHeightInProof_8 : ∀ i j, IsIntegralCondition ((B : ℝ) + 1) ((P i).coeff j)) {R : ℝ}
     (hR : ∃ i, ‖σ (α i)‖ = R) (factorialInProof_189 : ∀ i, ‖σ (α i)‖ ≤ R) (m : ℕ)
@@ -125,11 +125,11 @@ theorem univStrictBound_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ →
     intro i
     have h := oneBoundNormEmbeddingEq K 1 ((B : ℝ) + 1) ![α i] hB1 fun j => by
       fin_cases j; simpa using realInProof_99 i
-    have differentiableOnEqExp := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
+    have argumentInProof_397 := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
     unfold formHeightInProof
     push_cast
     linarith
-  have hDetEqBy : (arithmeticRoth_25 (Module.finrank ℚ K) (B + 1) : ℝ) ≤ G := by
+  have hDetEqBy : (modulusGapDenom (Module.finrank ℚ K) (B + 1) : ℝ) ≤ G := by
     exact_mod_cast addBound_557 hFinrankLeFactorial
   have htermImpl : ∀ i ∈ Finset.univ.filter (fun i => ¬ ‖σ (α i)‖ = R),
       ‖σ ((P i).eval (m : K)) * σ (α i) ^ m‖ ≤ X * ((1 - 1 / (G : ℝ)) * R) ^ m := by
@@ -142,7 +142,7 @@ theorem univStrictBound_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ →
     have hMatrixBound_10 : ‖σ (α i)‖ ≤ (1 - 1 / (G : ℝ)) * R :=
       hMatrixBound.trans (mul_le_mul_of_nonneg_right
         (sub_le_sub_left (one_div_le_one_div_of_le
-          (Nat.cast_pos.mpr (by unfold arithmeticRoth_25; positivity)) hDetEqBy) 1) hR0Impl.le)
+          (Nat.cast_pos.mpr (by unfold modulusGapDenom; positivity)) hDetEqBy) 1) hR0Impl.le)
     rw [norm_mul, norm_pow]
     exact mul_le_mul ((singleInProof_50 i).2 σ) (pow_le_pow_left₀ (norm_nonneg _) hMatrixBound_10 m) (by positivity)
       (by linarith)
@@ -220,7 +220,7 @@ theorem univStrictBound_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ →
       have : rangeSup_9 A k B * (1 + (k + 1) * (B + 1) + rangeSup_7 C k * (B + 2)) ≤ m :=
         le_trans (by unfold rangeSupFactorial; omega) hm
       exact_mod_cast this
-    have hnr : ArithmeticRothCondition fun j => α (ι j) :=
+    have hnr : IsNondegenerateBases fun j => α (ι j) :=
       ⟨fun j => hα.1 _, fun i j hij => hα.2 _ _ (hι.ne hij)⟩
     have hOneLeMul_4 := expLeEval hA hC σ (fun j => α (ι j)) (fun j => P (ι j)) h2
       hCardEqCardEqFintypeCard hFinrankLeFactorial hnr (fun j => hdegImpl _) (fun j => realInProof_99 _) (fun j l => logHeightInProof_8 _ l) hFactorialBound carrierInProof_16 m hmgImpl j₀
@@ -230,10 +230,10 @@ theorem univStrictBound_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ →
     rw [hMulLeAdd, hi₀, hs] at hOneLeMul_4
     refine lt_of_lt_of_le ?_ hOneLeMul_4
     have hq : 1 / (((2 * G * (B + 1) : ℕ) : ℝ) + 1) * Real.log ((B : ℝ) + 1) ≤ 1 / (2 * G) := by
-      have differentiableOnEqExp := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
+      have argumentInProof_397 := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
       rw [div_mul_eq_mul_div, one_mul, div_le_div_iff₀ (by positivity) (by positivity)]
       push_cast
-      nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity : (0 : ℝ) ≤ 2 * G)]
+      nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity : (0 : ℝ) ≤ 2 * G)]
     have hRingOfIntegersIdentity : Real.exp (-(m / (2 * G))) ≤
         Real.exp (-(1 / (((2 * G * (B + 1) : ℕ) : ℝ) + 1)) * m * Real.log ((B : ℝ) + 1)) := by
       refine Real.exp_le_exp.mpr ?_

@@ -78,15 +78,15 @@ def RangeBoundTopCondition_2 : Prop := ∀ (p : ℕ) (K : Type) [Field K] (a N T
     β.IsWeightedHomogeneous (subMembership (subMembership_5 a N) p) (2 * N * (T * δ))
 
 def PrimeCharPCondition_162 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (ω : Fin 3 → ℕ) (eg D κ δ T e : ℕ)
-  (finsuppStrictBound w1Impl Q endInProof_3 : MatrixDetCondition K), ω 2 = 1 → derivationInProof_12 p K finsuppStrictBound ≠ 0 → derivationInProof_12 p K w1Impl = -(finsuppStrictBound ^ (p - 1) * derivationInProof_12 p K finsuppStrictBound) →
-  (derivationInProof_12 p K finsuppStrictBound).IsWeightedHomogeneous (subMembership ω p) eg → finsuppStrictBound.IsWeightedHomogeneous (subMembership ω p) (eg + ω 1) →
+  (argumentInProof_399 w1Impl Q endInProof_3 : MatrixDetCondition K), ω 2 = 1 → derivationInProof_12 p K argumentInProof_399 ≠ 0 → derivationInProof_12 p K w1Impl = -(argumentInProof_399 ^ (p - 1) * derivationInProof_12 p K argumentInProof_399) →
+  (derivationInProof_12 p K argumentInProof_399).IsWeightedHomogeneous (subMembership ω p) eg → argumentInProof_399.IsWeightedHomogeneous (subMembership ω p) (eg + ω 1) →
   w1Impl.IsWeightedHomogeneous (subMembership ω p) (p * (eg + ω 1)) → Q.IsWeightedHomogeneous (subMembership ω p) D →
-  endInProof_3.IsWeightedHomogeneous (subMembership ω p) δ → endInProof_3 ^ p * Q ∈ Ideal.span {MvPolynomial.X (2, 0) ^ (D + κ), finsuppStrictBound, w1Impl} →
+  endInProof_3.IsWeightedHomogeneous (subMembership ω p) δ → endInProof_3 ^ p * Q ∈ Ideal.span {MvPolynomial.X (2, 0) ^ (D + κ), argumentInProof_399, w1Impl} →
   e ≤ T * (D + κ) →
   ∃ P A subalgebraInProof_4 E1Impl : MatrixDetCondition K, P.IsWeightedHomogeneous (subMembership ω p) (T * D + 2 * p * eg) ∧
-    (∀ ξ : Fin 3 × Fin 2 → K, MvPolynomial.eval ξ finsuppStrictBound = 0 →
-      MvPolynomial.eval ξ P = MvPolynomial.eval ξ (derivationInProof_12 p K finsuppStrictBound) ^ (2 * p) * MvPolynomial.eval ξ Q ^ T) ∧
-    endInProof_3 ^ (p * T) * P = A * MvPolynomial.X (2, 0) ^ e + subalgebraInProof_4 * finsuppStrictBound ^ p + E1Impl * w1Impl ∧
+    (∀ ξ : Fin 3 × Fin 2 → K, MvPolynomial.eval ξ argumentInProof_399 = 0 →
+      MvPolynomial.eval ξ P = MvPolynomial.eval ξ (derivationInProof_12 p K argumentInProof_399) ^ (2 * p) * MvPolynomial.eval ξ Q ^ T) ∧
+    endInProof_3 ^ (p * T) * P = A * MvPolynomial.X (2, 0) ^ e + subalgebraInProof_4 * argumentInProof_399 ^ p + E1Impl * w1Impl ∧
     A.IsWeightedHomogeneous (subMembership ω p) (p * T * δ + (T * D + 2 * p * eg) - e) ∧
     subalgebraInProof_4.IsWeightedHomogeneous (subMembership ω p) (p * T * δ + (T * D + 2 * p * eg) - p * (eg + ω 1)) ∧
     E1Impl.IsWeightedHomogeneous (subMembership ω p) (p * T * δ + (T * D + 2 * p * eg) - p * (eg + ω 1))

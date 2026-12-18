@@ -8,7 +8,7 @@ namespace Arithmetic.Parshin.Loc
 open FunctionFieldCurves
 
 theorem hGGIndepHspanHsize (k : SchemeBranchSmoothCurveIntegralData) (l : UnderRingsCentreRedData) (v : Val.ModelCondition) : BallEtaleSizedIteratesData :=
-  have G : GroundImpl := ⟨k.aevalEqAlgebraMap, k.spanRange_3, k.algebraicIndependentIdentity⟩
+  have G : ReductionFoundations := ⟨k.aevalEqAlgebraMap, k.spanRange_3, k.algebraicIndependentIdentity⟩
   have K := k.loc
   have W := k.form
   have auxTerm := SkelParTheory.groundCondition G K (SkelParTheory.charZeroAlgebraRat G K W)

@@ -73,21 +73,21 @@ theorem inrIff_10 (Γ : M.Sub (Unit ⊕ Unit)) (total : ∀ w, ∃ x ∈ Γ.1, x
         rw [Pi.smul_apply, Pi.smul_apply, fst] at this
         exact this.symm }
   have graph : ∀ x, x ∈ Γ.1 ↔ x (.inr ()) = f (x (.inl ())) := fun x => ⟨value x, fun h => by
-    have statement_eq_proof_type : x = p (x (.inl ())) := funext fun
+    have argumentInProof_159 : x = p (x (.inl ())) := funext fun
       | .inl () => (fst _).symm
       | .inr () => h
-    exact statement_eq_proof_type ▸ mem _⟩
+    exact argumentInProof_159 ▸ mem _⟩
   exact ⟨⟨f, Γ.1, Γ.2, graph⟩, graph⟩
 
-theorem fromColsEqComapSubmodule (f : M.subalgebraEnd) : (evalDistinctEqComapSubmodule f).map (selImpl R Sum.inl) = (⊤ : M.Sub Unit) :=
-  top_unique fun y _ => selIff.2 ⟨Sum.elim y fun _ => f.1 (y ()), comapSubmoduleIffInr.2 rfl, rfl⟩
+theorem map_inl_graph_eq_top (f : M.subalgebraEnd) : (endGraph f).map (selImpl R Sum.inl) = (⊤ : M.Sub Unit) :=
+  top_unique fun y _ => selIff.2 ⟨Sum.elim y fun _ => f.1 (y ()), mem_endGraph.2 rfl, rfl⟩
 
 theorem selEqSub (f g : M.subalgebraEnd) :
-    (evalDistinctEqComapSubmodule f ⊓ evalDistinctEqComapSubmodule g).map (selImpl R Sum.inl) = (⊥ : M.Sub Unit).subInProof_18 (f - g) := by
+    (endGraph f ⊓ endGraph g).map (selImpl R Sum.inl) = (⊥ : M.Sub Unit).subInProof_18 (f - g) := by
   refine Sub.ext fun y => selIff.trans ⟨?_, fun hy => ?_⟩
   · rintro ⟨x, hx, rfl⟩
-    exact subIff_3.2 (funext fun _ => sub_eq_zero.2 ((comapSubmoduleIffInr.1 hx.1).symm.trans (comapSubmoduleIffInr.1 hx.2)))
-  · exact ⟨Sum.elim y fun _ => f.1 (y ()), ⟨comapSubmoduleIffInr.2 rfl, comapSubmoduleIffInr.2
+    exact subIff_3.2 (funext fun _ => sub_eq_zero.2 ((mem_endGraph.1 hx.1).symm.trans (mem_endGraph.1 hx.2)))
+  · exact ⟨Sum.elim y fun _ => f.1 (y ()), ⟨mem_endGraph.2 rfl, mem_endGraph.2
       (sub_eq_zero.1 (congrFun (subIff_3.1 (iffIffSub_2.1 hy)) ()))⟩, rfl⟩
 end Elements
 
@@ -113,24 +113,24 @@ theorem inrIff_2 (Γ : M.Sub (Unit ⊕ Unit)) (h₁ : rank (Γ.map (selImpl R Su
   refine inrIff_10 Γ (fun w => ?_) fun x hx h => ?_
   · obtain ⟨x, hx, e⟩ := selIff.1 (gEqInl.ge (xMemSub fun _ => w))
     exact ⟨x, hx, congrFun e ()⟩
-  · exact congrFun (subIff_3.1 (ker.le ⟨hx, comapSubmoduleIff_2.2 (subIff_3.2 (funext fun _ => h))⟩)) _
+  · exact congrFun (subIff_3.1 (ker.le ⟨hx, comapIff_2.2 (subIff_3.2 (funext fun _ => h))⟩)) _
 
-theorem selIdentity_5 {f : M.toSubmoduleSystem.subalgebraEnd} {G : M.Sub (Unit ⊕ Unit)} (h : G ≤ evalDistinctEqComapSubmodule f) :
+theorem selIdentity_5 {f : M.toSubmoduleSystem.subalgebraEnd} {G : M.Sub (Unit ⊕ Unit)} (h : G ≤ endGraph f) :
     rank (G.map (selImpl R Sum.inl) : M.Sub Unit) = rank G := by
   have ker : G ⊓ Sub.comap (selImpl R Sum.inl) (⊥ : M.Sub Unit) = ⊥ := bot_unique fun x hx => by
-    have fst : x (.inl ()) = 0 := congrFun (subIff_3.1 (comapSubmoduleIff_2.1 hx.2)) ()
+    have fst : x (.inl ()) = 0 := congrFun (subIff_3.1 (comapIff_2.1 hx.2)) ()
     refine subIff_3.2 (funext fun
       | .inl () => fst
-      | .inr () => by rw [comapSubmoduleIffInr.1 (h hx.1), fst, map_zero]; rfl)
+      | .inr () => by rw [mem_endGraph.1 (h hx.1), fst, map_zero]; rfl)
   rw [rank_eq_rank_map_add_rank_inf_ker (selImpl R (Sum.inl : Unit → Unit ⊕ Unit)) G, ker, FiniteMassSubmoduleSystem.rank_bot, add_zero]
 
-theorem selIdentityLeRfl (f : M.toSubmoduleSystem.subalgebraEnd) : rank (M := M) (evalDistinctEqComapSubmodule f) = M.mass := by
-  rw [← selIdentity_5 le_rfl, fromColsEqComapSubmodule, FiniteMassSubmoduleSystem.mass]
+theorem selIdentityLeRfl (f : M.toSubmoduleSystem.subalgebraEnd) : rank (M := M) (endGraph f) = M.mass := by
+  rw [← selIdentity_5 le_rfl, map_inl_graph_eq_top, FiniteMassSubmoduleSystem.mass]
 
-theorem subMeet (f g : M.toSubmoduleSystem.subalgebraEnd) : RealValuedLattice.rankDistance (L := M.Sub (Unit ⊕ Unit)) (evalDistinctEqComapSubmodule f) (evalDistinctEqComapSubmodule g) =
+theorem subMeet (f g : M.toSubmoduleSystem.subalgebraEnd) : RealValuedLattice.rankDistance (L := M.Sub (Unit ⊕ Unit)) (endGraph f) (endGraph g) =
     2 * rank ((⊤ : M.Sub Unit).subInProof_3 (f - g) : M.Sub Unit) := by
-  have meet := selIdentity_5 (M := M) (inf_le_left : evalDistinctEqComapSubmodule f ⊓ evalDistinctEqComapSubmodule g ≤ evalDistinctEqComapSubmodule f)
-  have cNePow := rank_sup_add_rank_inf (M := M) (evalDistinctEqComapSubmodule f) (evalDistinctEqComapSubmodule g)
+  have meet := selIdentity_5 (M := M) (inf_le_left : endGraph f ⊓ endGraph g ≤ endGraph f)
+  have cNePow := rank_sup_add_rank_inf (M := M) (endGraph f) (endGraph g)
   have rank := subIdentity_6 (f - g) (⊤ : M.Sub Unit)
   rw [selEqSub] at meet
   rw [selIdentityLeRfl, selIdentityLeRfl, FiniteMassSubmoduleSystem.mass] at cNePow
@@ -152,17 +152,17 @@ theorem relLeCard (f g : M.toSubmoduleSystem.subalgebraEnd) (S : M.Sub ι) : Rea
 theorem existsLimSig (f : ℕ → M.toSubmoduleSystem.subalgebraEnd)
     (h : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, rank (Sub.subInProof_3 (f m - f n) (⊤ : M.Sub Unit)) < ε) :
     ∃ g : M.toSubmoduleSystem.subalgebraEnd, Tendsto (fun n => rank (Sub.subInProof_3 (f n - g) (⊤ : M.Sub Unit))) atTop (𝓝 0) := by
-  obtain ⟨Γ, lim⟩ := RealValuedLattice.existsLimSig (L := M.Sub (Unit ⊕ Unit)) (fun n => evalDistinctEqComapSubmodule (f n)) fun ε hε =>
+  obtain ⟨Γ, lim⟩ := RealValuedLattice.existsLimSig (L := M.Sub (Unit ⊕ Unit)) (fun n => endGraph (f n)) fun ε hε =>
     (h _ (half_pos hε)).imp fun N hN m hm n hn => by linarith [subMeet (f m) (f n), hN m hm n hn]
   have length : rank Γ = M.mass := by
     refine (abs_sub_nonpos.1 (ge_of_tendsto' lim fun n => ?_)).symm
-    simpa only [subCardEq, selIdentityLeRfl] using RealValuedLattice.subBound (L := M.Sub _) (evalDistinctEqComapSubmodule (f n)) Γ
+    simpa only [subCardEq, selIdentityLeRfl] using RealValuedLattice.subBound (L := M.Sub _) (endGraph (f n)) Γ
   have gEqInl : rank (Γ.map (selImpl R Sum.inl) : M.Sub Unit) = M.mass := by
     refine (abs_sub_nonpos.1 (ge_of_tendsto' lim fun n => le_trans ?_ (subBound_7 (selImpl R Sum.inl) _ Γ))).symm
-    rw [fromColsEqComapSubmodule]
+    rw [map_inl_graph_eq_top]
     exact RealValuedLattice.subBound (L := M.Sub Unit) ⊤ (Γ.map (selImpl R Sum.inl))
   obtain ⟨g, hg⟩ := inrIff_2 Γ gEqInl length
-  obtain rfl : Γ = evalDistinctEqComapSubmodule g := Sub.ext fun x => (hg x).trans comapSubmoduleIffInr.symm
+  obtain rfl : Γ = endGraph g := Sub.ext fun x => (hg x).trans mem_endGraph.symm
   simp only [subMeet] at lim
   exact ⟨g, by simpa using lim.const_mul 2⁻¹⟩
 end absSubNonpos

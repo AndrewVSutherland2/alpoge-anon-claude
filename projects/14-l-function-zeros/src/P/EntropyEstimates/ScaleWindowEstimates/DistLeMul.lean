@@ -25,7 +25,7 @@ theorem distLeMul_10 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} [NeZero 
     (hpr : eventProbability (fun o => lieLeNorm X o ≠ κ (c o) + submoduleInProof_35 * lieLeNorm X' o) ≤ sc.τ / 4) :
     dist (J.Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry c) (J'.Y X' ⊞₂ entropyFiltration w.A.toGaussianGeometry c) ≤ 50 * sc.e := by
   have hτ : 0 < sc.τ := sc.valuePos_2
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
+  have argumentInProof_408 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
   have hDepGtIdentity : sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
       dist (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry c))
         (w.A.reduceFiltration P (J'.Y X') ⊞₂ w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry c)) ≤ 2 * sc.e := by
@@ -39,7 +39,7 @@ theorem distLeMul_10 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} [NeZero 
     obtain ⟨E', hInfinitePlaceIdentity, hAlgebraMapToAlgebra, hEImpl, -⟩ := zModLeDist hX' indepInProof_47 (fun _ => (0 : ℤ)) (b := 0)
       (fun _ => by simp) ((P : ℕ) ^ sc.n)
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q' ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]
+      rw [div_le_iff₀ argumentInProof_408]
       push_cast
       have hSumMemRange : ((P : ℕ) : ℝ) ^ sc.n ≤ sc.Y ^ sc.n := pow_le_pow_left₀ (by positivity) hPY _
       linarith only [hSumMemRange, J'.hat]
@@ -73,8 +73,8 @@ theorem distLeMul_10 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} [NeZero 
     have hZModConditionEqBy : ZModCondition_2 sc.τ E' (lieLeNorm X') := ⟨hInfinitePlaceIdentity, by linarith⟩
     have d₁ := h₁ E idealSpan_49
     have d₂ := h₂ E' hZModConditionEqBy
-    have hcone : w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c = w.coneImpl P sc.n a E' ⊞₂ entropyFiltration (w.A.res P) c := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c = w.localDigitFiltration P sc.n a E' ⊞₂ entropyFiltration (w.A.res P) c := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [← (w.core P).rangeStepEq hc, ← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have hs := ZeroFreeHalfPlane.Cone.spanRangeIdentity_3 (w.sys P h7) (fun d => ((κ d : ℤ) : ZMod ((P : ℕ) ^ sc.n))) J.of_applyInProof
@@ -86,8 +86,8 @@ theorem distLeMul_10 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} [NeZero 
       exact hs
     rw [resIdentity_4 P hc]
     calc dist (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) c) (w.A.reduceFiltration P (J'.Y X') ⊞₂ entropyFiltration (w.A.res P) c)
-        ≤ dist (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) c) (w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) +
-          dist (w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) (w.A.reduceFiltration P (J'.Y X') ⊞₂ entropyFiltration (w.A.res P) c) :=
+        ≤ dist (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) c) (w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) +
+          dist (w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) (w.A.reduceFiltration P (J'.Y X') ⊞₂ entropyFiltration (w.A.res P) c) :=
           dist_triangle _ _ _
       _ ≤ (sc.e + 0) + (sc.e + 0) := by
           refine add_le_add (le_trans (distBound _ _ _ _) ?_) ?_

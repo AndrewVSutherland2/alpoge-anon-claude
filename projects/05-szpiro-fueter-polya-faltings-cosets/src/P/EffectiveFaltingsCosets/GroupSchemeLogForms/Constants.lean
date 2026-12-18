@@ -28,27 +28,27 @@ theorem constantsEqE {R : Type} [CommRing R] (e : K →+* R) (P : Spec (.of R) �
 
 theorem evalEqDerivative : ∃ x : Fin (r + 1) → Γ(G.X.left, opensInProof_4 hψ j),
     letI := (constantsImpl hψ hj).toAlgebra
-    T.RelativeInequalityAt (algHomLiftEquiv (ψ := ψ) (isAffineOpenOpens hj hψ).fromSpec (fromSpecEqSpec hψ hj)) j x := by
+    T.HasChartCoords (algHomLiftEquiv (ψ := ψ) (isAffineOpenOpens hj hψ).fromSpec (fromSpecEqSpec hψ hj)) j x := by
   letI := (constantsImpl hψ hj).toAlgebra
-  refine (toMulIffRelativeInequalityAt hψ _ j).1 ?_
+  refine (top_le_preimage_iff_hasChartCoords hψ _ j).1 ?_
   rw [toMulInProof, (isAffineOpenOpens hj hψ).fromSpec_preimage_self]
 
 def matrixIdentity_3 : Fin (r + 1) → Γ(G.X.left, opensInProof_4 hψ j) := (evalEqDerivative hψ hj).choose
 
 theorem matrixIdentityEqOne : matrixIdentity_3 hψ hj j = 1 :=
   letI := (constantsImpl hψ hj).toAlgebra
-  (T.relativeInequalityAtIff (evalEqDerivative hψ hj).choose_spec).1
+  (T.eq_one_and_aeval_eq_zero (evalEqDerivative hψ hj).choose_spec).1
 
-theorem relativeInequalityAtGtValue {R : Type} [CommRing R] [Algebra K R] (P : T.Pt R)
+theorem hasChartCoords_value {R : Type} [CommRing R] [Algebra K R] (P : T.Pt R)
     (h : ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ j) :
-    T.RelativeInequalityAt P j fun i => value (ψ R P).toMul.left _ (matrixIdentity_3 hψ hj i) := by
+    T.HasChartCoords P j fun i => value (ψ R P).toMul.left _ (matrixIdentity_3 hψ hj i) := by
   letI := (constantsImpl hψ hj).toAlgebra
   have e₁ := specMapEqP (isAffineOpenOpens hj hψ) h
   have hc := constantsEqE hψ hj (algebraMap K R) _ (Over.w (ψ R P).toMul) h
   let eK : Γ(G.X.left, opensInProof_4 hψ j) →ₐ[K] R := { polynomialMvPolynomial_19 h with commutes' := fun a => congrArg (· a) hc }
   have ht : T.map eK (algHomLiftEquiv (ψ := ψ) _ (fromSpecEqSpec hψ hj)) = P :=
     pEqQ_12 (ψ := ψ) (by rw [hψ, toMulInProof]; exact e₁)
-  have := T.relativeInequalityAtIff_2 eK (evalEqDerivative hψ hj).choose_spec
+  have := T.hasChartCoords_map eK (evalEqDerivative hψ hj).choose_spec
   rw [ht] at this
   convert this using 2 with i
   exact valueIdentity_7 h _
@@ -93,12 +93,12 @@ include hj in
 theorem toMulIffIsUnit {i : Fin (r + 1)} (hi : T.CommGroupTopologicalSpaceOpenData i) {R : Type} [CommRing R] [Algebra K R]
     (P : T.Pt R) (h : ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ j) :
     ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ i ↔ IsUnit (value (ψ R P).toMul.left _ (matrixIdentity_3 hψ hj i)) := by
-  have hvImpl := relativeInequalityAtGtValue hψ hj P h
-  rw [toMulIffRelativeInequalityAt]
+  have hvImpl := hasChartCoords_value hψ hj P h
+  rw [top_le_preimage_iff_hasChartCoords]
   constructor
   · rintro ⟨y, hy⟩
     have e := congrFun (T.hXIdentity hvImpl hy) j
-    rw [(T.relativeInequalityAtIff hvImpl).1, Pi.smul_apply, smul_eq_mul] at e
+    rw [(T.eq_one_and_aeval_eq_zero hvImpl).1, Pi.smul_apply, smul_eq_mul] at e
     exact IsUnit.of_mul_eq_one _ e.symm
   · rintro ⟨u, hu⟩
     refine ⟨_, T.smul hi hvImpl (u := ↑u⁻¹) ?_⟩

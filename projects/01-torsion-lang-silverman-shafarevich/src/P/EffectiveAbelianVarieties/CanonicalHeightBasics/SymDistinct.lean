@@ -111,7 +111,7 @@ theorem sMemEval (canonicalHeights_6 : FactorialAckCondition) (hk : YPairConditi
   have hInfinitePlace_4 : (R : ℝ) + 65536 ≤ t := by exact_mod_cast ht2Impl
   have hHmonoIdentity_9 : 10 * (t : ℝ) ≤ t3Impl := by exact_mod_cast addBound_7
   have hR0Impl : (0 : ℝ) ≤ R := Nat.cast_nonneg R
-  have differentiableOnEqExp := Real.log_le_self (Nat.cast_nonneg (α := ℝ) t)
+  have argumentInProof_397 := Real.log_le_self (Nat.cast_nonneg (α := ℝ) t)
   have htF : (t : ℝ) * ht (co (symDistinct L) G) ≤ t * ht (co L G) := mul_le_mul_of_nonneg_left hF (Nat.cast_nonneg t)
   have hBB : ht (co L G) ≤ (t : ℝ) * ht (co L G) := le_mul_of_one_le_left hH (by linarith)
   have hAddIdentity_333 : 10 * (t : ℝ) * (ht (co L G) + 1) ≤ t3Impl * (ht (co L G) + 1) :=

@@ -447,7 +447,7 @@ theorem natTrailingDegreeCoeff {D N Q : F[X]} {e : ℕ} {c c' : ℝ} (hD0 : D �
   set K := c' + (e + 1) * (c + 1) + 1 with hK
   have hK0 : 0 ≤ K := by positivity
   have hLogNonneg : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     norm_num at this
     linarith

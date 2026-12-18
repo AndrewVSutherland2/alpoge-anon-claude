@@ -125,7 +125,7 @@ theorem submoduleMembership_2 (l : H ≤ 𝔥) : 𝔥 = ⊤ := by
   · convert w.lieSub t.wf using 1
     rw [← Multiset.sum_erase m, neg_add_cancel_left]
   have := t.dualNumber_4.2.2 y' (l (R.hMembership _))
-  rw [AevalIdentitySubmoduleSystem, t'.2.2 y trivial] at this
+  rw [Q_comm, t'.2.2 y trivial] at this
   exact (mul_pos_iff_of_pos_left (t'.aIdentity R.evalEqDerivative_2)).1 (this ▸ mul_pos (t.dualNumber_4.aIdentity R.evalEqDerivative_2) q)
 variable (sc : ∀ z ∈ 𝔥, (∀ x ∈ 𝔥 ⊓ H, ⁅x, z⁆ = 0) → z ∈ H) (sg : ToSubmoduleSubgroupCondition (⊤ : LieSubalgebra ℂ 𝔤)) (E : matrixInProof_7 R.ω g d)
 include nd sc sg E
@@ -177,7 +177,7 @@ theorem valueEqZero_442 (m : y ∈ R.T 𝔥) (a : R.ω k ⬝ᵥ y = 2) (b : Q R.
 omit sg in
 open Classical in
 theorem pre (s : ToSubmoduleSubgroupCondition 𝔥) (c : ∀ x ∈ 𝔥 ⊓ H, (∀ z ∈ 𝔥, ⁅x, z⁆ = 0) → x = 0) {J : Finset (ι → ℤ)}
-    (o : PostCarrier R.ω (R.T 𝔥) (R.matrixDep_2 𝔥) g μ J) : ∃ (v : (ι → ℤ) → ι → ℤ) (e f : (ι → ℤ) → 𝔤), (∀ y ∈ J, Pt J y (v y)) ∧
+    (o : SpanningFamilyWitness R.ω (R.T 𝔥) (R.matrixDep_2 𝔥) g μ J) : ∃ (v : (ι → ℤ) → ι → ℤ) (e f : (ι → ℤ) → 𝔤), (∀ y ∈ J, Pt J y (v y)) ∧
     (∀ y ∈ J, R.ConstVarSaturationData 𝔥 (v y) y (e y) (f y)) ∧ (∀ y ∈ J, ∀ u, Pt J y u ↔ ∀ x ∈ 𝔥 ⊓ H, R.w (v y) x = R.w u x) ∧
     (∀ k z, R.submoduleInProof_3 𝔥 (R.ω k) z → R.w (R.ω k) (R.ez μ) ≠ 0 → (∃ y ∈ J, R.submoduleInProof_3 𝔥 (v y) z ∨ R.submoduleInProof_3 𝔥 (-v y) z) ∨
       ∀ x, R.submoduleInProof_3 𝔥 0 x → (∀ y ∈ J, ⁅x, e y⁆ = 0) → ⁅x, z⁆ = 0) ∧
@@ -232,7 +232,7 @@ theorem pre (s : ToSubmoduleSubgroupCondition 𝔥) (c : ∀ x ∈ 𝔥 ⊓ H, (
         smul_zero]
     exact w _ x0 x1
 theorem starIdentity (s : ToSubmoduleSubgroupCondition 𝔥) (c : ∀ x ∈ 𝔥 ⊓ H, (∀ z ∈ 𝔥, ⁅x, z⁆ = 0) → x = 0) {J : Finset (ι → ℤ)}
-    (o : PostCarrier R.ω (R.T 𝔥) (R.matrixDep_2 𝔥) g μ J) : RangeIdentityLieSubalgebraCondition H 𝔥 := by
+    (o : SpanningFamilyWitness R.ω (R.T 𝔥) (R.matrixDep_2 𝔥) g μ J) : RangeIdentityLieSubalgebraCondition H 𝔥 := by
   classical
   have m : R.ez μ ∈ 𝔥 ⊓ H := ⟨o.mem.1, R.hMembership _⟩
   have n : R.ez μ ≠ 0 := fun z => o.mem.2.2 (subringInProof_60 R.evalEqDerivative_2 (by simpa [z] using (R.matrixInProof_58 μ μ).symm : _ = _).le)

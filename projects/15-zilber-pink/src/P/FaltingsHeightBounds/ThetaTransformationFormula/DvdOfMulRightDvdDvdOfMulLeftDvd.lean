@@ -15,7 +15,7 @@ private theorem matrixInclusion {g : ℕ} :
   rw [hT, Matrix.map_add _ Complex.add_im]
   exact hτ.2.add hτ.2
 
-private theorem siegelGt_4 (g : ℕ) :
+private theorem siegel_diagonal_I (g : ℕ) :
     SiegelImpl (Matrix.diagonal fun _ : Fin g => Complex.I) := by
   refine ⟨Matrix.isSymm_diagonal _, ?_⟩
   rw [Matrix.diagonal_map (by simp)]
@@ -62,7 +62,7 @@ private theorem pMembership_23 (emptyInProof_11 : MatrixContinuousOnCondition)
     P ∈ idealMvPolynomial_25 F :=
   (aevalEqZero_203 F P).2 (hSI g _ (aevalGt_21 emptyInProof_11 hF P).1 τ₀ isSymmInProof_32 h)
 
-private theorem siegelNeZero (F : σ → Matrix (Fin g) (Fin g) ℂ → ℂ)
+private theorem exists_aeval_ne_zero_of_notMem (F : σ → Matrix (Fin g) (Fin g) ℂ → ℂ)
     {P : MvPolynomial σ ℚ} (hP : P ∉ idealMvPolynomial_25 F) :
     ∃ τ, SiegelImpl τ ∧ aeval (fun s => F s τ) P ≠ 0 := by
   by_contra h
@@ -85,12 +85,12 @@ private theorem isPrimeInProof_20 (emptyInProof_11 : MatrixContinuousOnCondition
   refine ⟨?_, fun {P Q} hPQ => ?_⟩
   · intro htop
     have h1 : (1 : MvPolynomial σ ℚ) ∈ idealMvPolynomial_25 F := htop ▸ Submodule.mem_top
-    have := (aevalEqZero_203 F 1).1 h1 _ (siegelGt_4 g)
+    have := (aevalEqZero_203 F 1).1 h1 _ (siegel_diagonal_I g)
     simp at this
   · by_contra hcon
     push Not at hcon
     obtain ⟨hP, hQ⟩ := hcon
-    obtain ⟨τ₀, isSymmInProof_32, inrInProof_38⟩ := siegelNeZero F hQ
+    obtain ⟨τ₀, isSymmInProof_32, inrInProof_38⟩ := exists_aeval_ne_zero_of_notMem F hQ
     refine hP (pMembership_23 emptyInProof_11 hSI hF P isSymmInProof_32 ?_)
     filter_upwards [valueNeZero_73 emptyInProof_11 hF Q isSymmInProof_32 inrInProof_38, self_mem_nhdsWithin] with τ hτ hSMembership_3
     have := (aevalEqZero_203 F (P * Q)).1 hPQ τ hSMembership_3
@@ -158,7 +158,7 @@ private theorem continuousOnEqAeval [Finite σ] (emptyInProof_12 : MatrixContinu
     rw [← Polynomial.eval₂_at_apply, ← mul_div_cancel₀ (ψ P) hAevalEqEval,
       Polynomial.scaleRoots_eval₂_mul] at h0
     exact (mul_eq_zero.1 h0).resolve_left (pow_ne_zero _ hAevalEqEval)
-  obtain ⟨τ₀, isSymmInProof_32, inrInProof_38⟩ := siegelNeZero F hQ
+  obtain ⟨τ₀, isSymmInProof_32, inrInProof_38⟩ := exists_aeval_ne_zero_of_notMem F hQ
   obtain ⟨v, hvImpl, hValuationLtOne_3⟩ := emptyInProof_12 g σ F hF (MvPolynomial.map (algebraMap ℚ ℂ) P)
     (MvPolynomial.map (algebraMap ℚ ℂ) Q) (lieInProof_7.map (MvPolynomial.map (algebraMap ℚ ℂ)))
     (hmonImpl.map _) ⟨τ₀, isSymmInProof_32, by rwa [aeval_map_algebraMap]⟩ (fun τ hτ hScEqBy_3 => by

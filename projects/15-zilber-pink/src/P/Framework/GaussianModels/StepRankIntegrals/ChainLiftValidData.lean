@@ -17,7 +17,7 @@ theorem meanRepLe (hs : s.IsAdmissible PartitionPath.IsNonnegativeFiltration) (o
   rw [diteEqLeftOfFintypeGt, diteEqLeftOfFintypeGt]
   simp only [up, FilteredColumnSystem.mapLabels, fun i => m.liftEqValuationBound (hs.1 i) (on i) η]
   refine (cardBound_27 m.mass hs.2 _ _ _).trans_eq ?_
-  simp [L2Filtration.mulIdentity_2, (m.rep.addEqRange leTopImpMap m.uniformMordellCountSharpIffRoot (iteEqLeftEvalIff (I := I) le_rfl)).1]
+  simp [L2Filtration.mulIdentity_2, (m.rep.addEqRange leTopImpMap m.gaussianFunctionalAxioms (iteEqLeftEvalIff (I := I) le_rfl)).1]
 
 structure ChainLiftValidData (realInProof_75 : ℝ) (I : Finset N) {κ : Type} (x : κ → PartitionPath N) : Prop where
   nonneg : 0 ≤ realInProof_75
@@ -52,9 +52,9 @@ theorem existsAevalAevalRoots (hf : BGtIsAdmissibleSubData PartitionPath.IsNonne
 
 theorem atTopInProof_12 (m : GaussianSeedModel N) :
     FilterTendstoIsAdmissibleValidData atTop (integratedColumnRank m.F) (limUnderEpsilon atTop (integratedColumnRank m.F)) := by
-  refine tendstoEpsilonSpec le_rfl m.uniformMordellCountSharpIffRoot.columnFunctionalAxioms fun {ρ κ _ _ _ s I} hs on => ?_
+  refine tendstoEpsilonSpec le_rfl m.gaussianFunctionalAxioms.columnFunctionalAxioms fun {ρ κ _ _ _ s I} hs on => ?_
   obtain ⟨realInProof_75, h⟩ := existsEventuallyAtTopEventuallyGeAt (I := I) on
-  obtain ⟨a, _, hab⟩ := existsAevalAevalRoots m.uniformMordellCountSharpIffRoot.comapAlgebraMap h hs.2
+  obtain ⟨a, _, hab⟩ := existsAevalAevalRoots m.gaussianFunctionalAxioms.comapAlgebraMap h hs.2
   let g := fun ϱ => integratedColumnRank m.F (up (max ϱ realInProof_75) I s)
   refine ⟨_, (tendsto_atTop_ciInf (f := g) (fun a b hab' => antitoneOnGtIci m h hs.2
     (le_max_right _ _) (le_max_right _ _) (max_le_max hab' le_rfl))
@@ -108,12 +108,12 @@ end FilterTendstoIsAdmissibleValidData
 theorem atTopGt_3 (m : GaussianSeedModel N) {𝒰 : Ultrafilter ℝ} (h𝒰 : (𝒰 : Filter ℝ) ≤ atTop) :
     GaussianFunctionalAxioms IsFinitelySupportedFiltration (limUnderEpsilon atTop (integratedColumnRank m.F)) fun ℓ => limUnderEpsilon 𝒰 (m.Δ ℓ) :=
   have lim := atTopInProof_12 m
-  { columnFunctionalAxioms := lim.bGt le_rfl m.uniformMordellCountSharpIffRoot.columnFunctionalAxioms
+  { columnFunctionalAxioms := lim.bGt le_rfl m.gaussianFunctionalAxioms.columnFunctionalAxioms
     primeDefectAxioms := (⟨fun hs on => (lim.tendsto hs on).mono_left h𝒰⟩ : FilterTendstoIsAdmissibleValidData 𝒰 _ _).letIInProof h𝒰 m.primeDefectAxioms
-      fun _ hℓ => bGtEventuallyGeAtTop (m.uniformMordellCountSharpIffRoot.letIBGt hℓ) h𝒰
-    unit := fun _ i q hq => lim.limHsEq le_rfl fun t => m.uniformMordellCountSharpIffRoot.unit t i q hq
-    scale := fun _ _ => lim.evalIff m.uniformMordellCountSharpIffRoot
-    convex := fun _ => lim.convexOnGt m.uniformMordellCountSharpIffRoot
-    pair := fun _ _ _ ϑ _ _ hc => lim.evalEqZero m.uniformMordellCountSharpIffRoot hc ϑ }
+      fun _ hℓ => bGtEventuallyGeAtTop (m.gaussianFunctionalAxioms.letIBGt hℓ) h𝒰
+    unit := fun _ i q hq => lim.limHsEq le_rfl fun t => m.gaussianFunctionalAxioms.unit t i q hq
+    scale := fun _ _ => lim.evalIff m.gaussianFunctionalAxioms
+    convex := fun _ => lim.convexOnGt m.gaussianFunctionalAxioms
+    pair := fun _ _ _ ϑ _ _ hc => lim.evalEqZero m.gaussianFunctionalAxioms hc ϑ }
 
 end ArithmeticProofFramework.LeOfTendstoOfTendstoCongrTheory

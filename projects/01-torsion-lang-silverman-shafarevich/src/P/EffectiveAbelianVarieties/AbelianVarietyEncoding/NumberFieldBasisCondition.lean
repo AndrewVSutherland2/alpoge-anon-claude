@@ -12,7 +12,7 @@ instance : DecidableEq (ToLexDenseCarrier g k) := inferInstance
 
 instance : Fintype (ToLexDenseCarrier g k) := inferInstance
 
-instance : DecidableEq (ExplicitConstantsFormImpl n) := inferInstance
+instance : DecidableEq (EncodedEquations n) := inferInstance
 
 def RealZMODConditionElimCondition (q d : ℕ) (o : Fin m → DepSubalgebraEndDegreeDepData f) (v : Fin m → ToLexDenseCarrier g k → DepSubalgebraEndDegreeDepData f)
     (v' : Fin m' → ToLexDenseCarrier g k → DepSubalgebraEndDegreeDepData f) (S : Finset (ToLexDenseCarrier g k × ToLexDenseCarrier g k)) : Prop :=
@@ -34,7 +34,7 @@ instance (r : DepSubalgebraEndDegreeDepData f) (v : Fin m → ToLexDenseCarrier 
   infer_instance
 
 variable (f g k n) in
-abbrev ExplicitConstantsFormCarrier : Type := Σ m, ((Fin m → DepSubalgebraEndDegreeDepData f) × (Fin m → ToLexDenseCarrier g k → DepSubalgebraEndDegreeDepData f)) × ExplicitConstantsFormImpl n
+abbrev ExplicitConstantsFormCarrier : Type := Σ m, ((Fin m → DepSubalgebraEndDegreeDepData f) × (Fin m → ToLexDenseCarrier g k → DepSubalgebraEndDegreeDepData f)) × EncodedEquations n
 
 instance : DecidableEq (ExplicitConstantsFormCarrier n g k f) := @Sigma.instDecidableEqSigma _ _ _ fun _ => inferInstance
 
@@ -51,10 +51,10 @@ def RealZMODConditionCondition (x y : ExplicitConstantsFormCarrier n g k f) : Pr
 instance (x y : ExplicitConstantsFormCarrier n g k f) : Decidable (RealZMODConditionCondition Z κ q d x y) := @Fintype.decidableExistsFintype _ _
   (fun _ => @instDecidableAnd _ _ inferInstance (@instDecidableAnd _ _ inferInstance inferInstance)) _
 
-def ExplicitConstantsFormImpl.encodableEncode (x : ExplicitConstantsFormImpl n) : ℕ :=
+def EncodedEquations.encodableEncode (x : EncodedEquations n) : ℕ :=
   Encodable.encode (x.1.map List.ofFn, x.2.map (·.map (Prod.map List.ofFn id)))
 
-def explicitConstantsForm_7 (L : Finset (ExplicitConstantsFormCarrier n g k f)) : Finset (ExplicitConstantsFormImpl n) :=
+def explicitConstantsForm_7 (L : Finset (ExplicitConstantsFormCarrier n g k f)) : Finset (EncodedEquations n) :=
   {x ∈ L | ∀ y ∈ L, RealZMODConditionCondition Z κ q d x y → x.2.2.encodableEncode ≤ y.2.2.encodableEncode}.image (·.2.2)
 
 variable (T : Fin n → Matrix (Fin n) (Fin n) ℤ) (δ : Fin n → ℚ)
@@ -80,13 +80,13 @@ end
 
 variable {n : ℕ} (T : Fin n → Matrix (Fin n) (Fin n) ℤ) (δ : Fin n → ℚ)
 
-def explicitConstantsForm_5 (g k q d H B : ℕ) : Finset (Finset (ExplicitConstantsFormImpl n)) := (range B).biUnion fun s =>
+def explicitConstantsForm_5 (g k q d H B : ℕ) : Finset (Finset (EncodedEquations n)) := (range B).biUnion fun s =>
   (Fintype.piFinset fun _ : Fin (s + 1) => Icc (-B : ℤ) B).biUnion fun f =>
     {x ∈ (Fintype.piFinset fun _ : Fin n => piFinsetImage f (rangeImage_2 B)) ×ˢ piFinsetImage f (rangeImage_2 B) | LowOrbitRangeActionData T H B x.1 ∧
       x.2 ^ (2 * denseInProof_2 g k ^ 2) = 1 ∧ ∀ j ∈ Ioo 0 (2 * denseInProof_2 g k ^ 2), x.2 ^ j ≠ 1}.image fun x =>
         explicitConstantsForm_7 (degreeLeFinrank f B) x.1 q d (rangeBiUnion g k x.1 q T δ H B x.2)
 
-def explicitConstantsForm_2 (S : Finset (Finset (ExplicitConstantsFormImpl n))) : Finset (ExplicitConstantsFormImpl n) :=
+def explicitConstantsForm_2 (S : Finset (Finset (EncodedEquations n))) : Finset (EncodedEquations n) :=
   {o ∈ S | ∀ o' ∈ S, ∑ x ∈ o, 2 ^ x.encodableEncode ≤ ∑ x ∈ o', 2 ^ x.encodableEncode}.biUnion id
 
 def ackCondition_6 (b n S k : ℕ) : ℕ :=
@@ -95,7 +95,7 @@ def ackCondition_6 (b n S k : ℕ) : ℕ :=
   let H := 3 ^ (D * D)
   (H * H) ^ H * 2 ^ H * H ^ H + H + (k + D + D)
 
-def explicitConstantsForm_8 (E b : ℕ) : Finset (ExplicitConstantsFormImpl n) :=
+def explicitConstantsForm_8 (E b : ℕ) : Finset (EncodedEquations n) :=
   let S := towerConstFactorial (b + n) (factorialNatAbs T δ b) E
   let q := (factorialInProof_12 (b + n) S).factorial
   let d := 4 ^ factorialInProof_86 (b + n) S (q * q)
@@ -104,7 +104,7 @@ def explicitConstantsForm_8 (E b : ℕ) : Finset (ExplicitConstantsFormImpl n) :
     let H := ackCondition_6 (b + n) (factorialNatAbs T δ b) S k + 2 * denseInProof_2 g k ^ 2
     explicitConstantsForm_2 (explicitConstantsForm_5 T δ g k q d H (blockSizeLamIdentity T H))
 
-def explicitConstantsForm_3 (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) (b : ℕ) : Finset (ExplicitConstantsFormImpl n) :=
+def explicitConstantsForm_3 (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) (b : ℕ) : Finset (EncodedEquations n) :=
   explicitConstantsForm_8 T δ (factorialRange e C (b + n)) b
 
 open GaloisIsCommMonObjOfIsProperOfTheory

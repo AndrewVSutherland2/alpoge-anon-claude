@@ -73,17 +73,17 @@ theorem arithmeticLePow_4 {n k P : ℕ} (hP : 3 ≤ P) (hn : 26 ≤ n) (nlImpl :
     (by omega)
 
 theorem powBoundInProof_1353 {n d t P : ℕ} (hP : 3 ≤ P) (hn : 26 ≤ n) (nlImpl : n ≤ 2 ^ (5 * P)) (hd : d ≤ 2 ^ P)
-    (hdt : d * (t + 1) ≤ 2 ^ P) : arithmeticRoth_30 n d (arithmeticRoth_9 t) ≤ 2 ^ (45 * (P * n)) := by
+    (hdt : d * (t + 1) ≤ 2 ^ P) : sizeParam n d (twelveFoldIndex t) ≤ 2 ^ (45 * (P * n)) := by
   have u : 26 * P ≤ P * n := by nlinarith
-  have he : arithmeticRoth_13 n d (arithmeticRoth_9 t) ≤ 2 ^ (9 + 5 * P + P + P) :=
-    (show arithmeticRoth_13 n d (arithmeticRoth_9 t) = 384 * n * d * (d * (t + 1)) by unfold arithmeticRoth_13 arithmeticRoth_9; ring).trans_le
+  have he : auxParamE n d (twelveFoldIndex t) ≤ 2 ^ (9 + 5 * P + P + P) :=
+    (show auxParamE n d (twelveFoldIndex t) = 384 * n * d * (d * (t + 1)) by unfold auxParamE twelveFoldIndex; ring).trans_le
       (eNNRealBound_2 (eNNRealBound_2 (eNNRealBound_2 (show 384 ≤ 2 ^ 9 by norm_num) nlImpl) hd) hdt)
   have powBoundInProof_3 := eNNRealBound_2 (show 4 ≤ 2 ^ 2 by norm_num) nlImpl
-  have hE : explicitBoundsRothTheorem (2 * (n - 1)) (arithmeticRoth_13 n d (arithmeticRoth_9 t)) ≤ 2 ^ (44 * (P * n)) :=
+  have hE : eliminationDegreeBound (2 * (n - 1)) (auxParamE n d (twelveFoldIndex t)) ≤ 2 ^ (44 * (P * n)) :=
     xLePow_3 (powBoundInProof_45 (xLePow_3 (b := 11 * P) ((show _ ≤ _ + 4 * n by omega).trans (eNNRealBound he powBoundInProof_3 (by
         omega))) (by omega)) _)
       ((Nat.mul_le_mul_left _ (show _ ≤ 4 * n by omega)).trans_eq (by ring))
-  have hK : arithmeticRoth_12 n d (arithmeticRoth_9 t) ≤ 2 ^ (44 * (P * n)) :=
+  have hK : auxParamK n d (twelveFoldIndex t) ≤ 2 ^ (44 * (P * n)) :=
     xLePow_3 (eNNRealBound_2 (eNNRealBound_2 ((Nat.sub_le d 1).trans hd) ((show n + 2 ≤ 4 * n by omega).trans powBoundInProof_3))
         (addLePow_9 he)) (by omega)
   have h₁ := xLePow_3 (b := 44 * (P * n)) powBoundInProof_3 (by omega)
@@ -91,7 +91,7 @@ theorem powBoundInProof_1353 {n d t P : ℕ} (hP : 3 ≤ P) (hn : 26 ≤ n) (nlI
   have h₃ := xLePow_3 (b := 44 * (P * n)) (eNNRealBound_2 (show 8 ≤ 2 ^ 3 by norm_num) (addLePow_9 (addLePow_9 hd)))
       (by omega)
   refine xLePow_3 (a := 44 * (P * n) + 5) ?_ (by omega)
-  unfold arithmeticRoth_30 arithmeticRoth_53
+  unfold sizeParam paramH
   rw [pow_add]
   omega
 

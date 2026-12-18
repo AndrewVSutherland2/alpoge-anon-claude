@@ -161,15 +161,15 @@ theorem iffSubmonoid_2 [Fintype V] [Fintype V'] [Fintype (∀ v, X' v)] {A : Typ
 
 end kernels
 
-theorem kroneckerMapTraceEnd.iffSubmonoid {a b : kroneckerMapTraceEnd} {K : (∀ v, a.X v) → (∀ v, b.X v) → ℚ}
+theorem WeightedLabelledTensor.iffSubmonoid {a b : WeightedLabelledTensor} {K : (∀ v, a.X v) → (∀ v, b.X v) → ℚ}
     (hK : K ∈ submonoidInProof_11 a.X b.X a.y b.y) (hT : ∀ x, a.T x = ∑ x', K x x' * b.T x')
-    (hw : ∀ x x', b.T x' ≠ 0 → K x x' ≠ 0 → a.supportLeUniv x ≤ b.supportLeUniv x') : a.MatrixTranslateIsSymmPhaseCases b := by
+    (hw : ∀ x x', b.T x' ≠ 0 → K x x' ≠ 0 → a.totalWeight x ≤ b.totalWeight x') : a.MatrixTranslateIsSymmPhaseCases b := by
   obtain ⟨S, hS, hw'⟩ := (iffSubmonoid_2 (A := Unit) (fun _ => a.T) (fun _ => b.T)
-    fun x x' => a.supportLeUniv x ≤ b.supportLeUniv x').2 ⟨K, hK, fun _ => hT, fun _ => hw⟩
+    fun x x' => a.totalWeight x ≤ b.totalWeight x').2 ⟨K, hK, fun _ => hT, fun _ => hw⟩
   exact ⟨S, hS (), hw' ()⟩
 
-theorem kroneckerMapTraceEnd.ZXCondition.lamNeZero {a b : kroneckerMapTraceEnd} (h : a.ZXCondition b) (h0 : a.T ≠ 0) : b.T ≠ 0 := by
-  change Relation.ReflTransGen kroneckerMapTraceEnd.MatrixTranslateIsSymmPhaseCases a b at h
+theorem WeightedLabelledTensor.ZXCondition.lamNeZero {a b : WeightedLabelledTensor} (h : a.ZXCondition b) (h0 : a.T ≠ 0) : b.T ≠ 0 := by
+  change Relation.ReflTransGen WeightedLabelledTensor.MatrixTranslateIsSymmPhaseCases a b at h
   induction h with
   | refl => exact h0
   | tail _ hs ih =>
@@ -179,13 +179,13 @@ theorem kroneckerMapTraceEnd.ZXCondition.lamNeZero {a b : kroneckerMapTraceEnd} 
     funext x
     simp [hS x, hc]
 
-theorem kroneckerMapTraceEnd.notNotIteTrueEq (F : Flat) (G : ℝ) {a b : kroneckerMapTraceEnd} (h : a.ZXCondition b) (h' : b.ZXCondition a) :
+theorem WeightedLabelledTensor.notNotIteTrueEq (F : Flat) (G : ℝ) {a b : WeightedLabelledTensor} (h : a.ZXCondition b) (h' : b.ZXCondition a) :
     a.ex F G = b.ex F G := by
   by_cases h0 : a.T = 0
   · have hb : b.T = 0 := by_contra fun hb => h'.lamNeZero hb h0
-    simp [kroneckerMapTraceEnd.ex, h0, hb]
+    simp [WeightedLabelledTensor.ex, h0, hb]
   · have hb := h.lamNeZero h0
-    simp [kroneckerMapTraceEnd.ex, h0, hb, le_antisymm (kroneckerMapTraceEnd.ZXCondition.zModBound F h h0) (kroneckerMapTraceEnd.ZXCondition.zModBound F h' hb)]
+    simp [WeightedLabelledTensor.ex, h0, hb, le_antisymm (WeightedLabelledTensor.ZXCondition.zModBound F h h0) (WeightedLabelledTensor.ZXCondition.zModBound F h' hb)]
 
 theorem relationGt_2 {P : Type} [Finite P] {α : P → Type 1} {r : ∀ p, α p → α p → Prop}
     (hr : ∀ p a, r p a a) {a b : ∀ p, α p} (h : ∀ p, Relation.ReflTransGen (r p) (a p) (b p)) :

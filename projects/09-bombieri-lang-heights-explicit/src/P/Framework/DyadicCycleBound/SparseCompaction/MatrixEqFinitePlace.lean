@@ -25,7 +25,7 @@ lemma prodIdentity_64 [Fintype Q] [Fintype B] (powEqHasAntidiagonal : Q → B) (
     (h1 : ∀ q q', powEqHasAntidiagonal q = powEqHasAntidiagonal q' → tg q = tg q' → q = q') (h2 : ∀ q, (pl q).Injective)
     (z : Q × J × snocLast submoduleSubmonoidEnd Kv → F) (z' : B × J' × snocLast (Fin j ⊕ submoduleSubmonoidEnd) Kv → F)
     (hz : ∀ q i c, z' (powEqHasAntidiagonal q, pl q i, c) = (matrixEqFinitePlace (tg q) c).elim id fun c => z (q, i, c))
-    (h0 : ∀ b i', z' (b, i', arithmeticActionImpl) = 1 → ∃ q i, powEqHasAntidiagonal q = b ∧ pl q i = i') :
+    (h0 : ∀ b i', z' (b, i', flagIndex) = 1 → ∃ q i, powEqHasAntidiagonal q = b ∧ pl q i = i') :
     ∏ b, PrImpl (fun p => z' (b, p)) = ∏ q, PrImpl fun p => z (q, p) := by
   rw [← Fintype.prod_fiberwise powEqHasAntidiagonal]
   refine prod_congr rfl fun b _ => ?_
@@ -36,7 +36,7 @@ lemma prodIdentity_64 [Fintype Q] [Fintype B] (powEqHasAntidiagonal : Q → B) (
     (fun i' m => ?_) fun q i _ => ⟨fun _ => hz' .., fun _ => hz' .., fun q' i' m => ?_,
       fun i' _ => ⟨fun e => h2 _ e, ?_⟩⟩
   · obtain ⟨q, i, rfl, rfl⟩ := h0 b i' m
-    exact ⟨⟨q, rfl⟩, i, (hz q i arithmeticActionImpl).symm.trans m, rfl⟩
+    exact ⟨⟨q, rfl⟩, i, (hz q i flagIndex).symm.trans m, rfl⟩
   · refine Subtype.ext (h1 _ _ (q.2.trans q'.2.symm) (funext fun s => ?_))
     exact (hz' q i _).symm.trans ((m.2.2 (.inl s)).trans (hz' q' i' _))
   · simp [hz', matrixEqFinitePlace]

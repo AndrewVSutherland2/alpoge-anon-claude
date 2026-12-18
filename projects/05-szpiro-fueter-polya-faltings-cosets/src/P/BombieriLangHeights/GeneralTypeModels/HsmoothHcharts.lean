@@ -70,12 +70,12 @@ theorem hsmoothHcharts : LiftConditionDualConditionCondition_2 := by
   refine ⟨hsmoothHcharts_6 hclImpl (hsmoothHcharts_3 hcharts), fun h => ?_⟩
   obtain ⟨hHsmooth_6, -, hHsmooth_8⟩ := hwe
   obtain ⟨-, -, hHsmooth_9, -, -, -, -, -, hwjImpl, -, -⟩ := hframesInProof _ hHsmooth_6
-  have hValuePos_33 : ∀ b, EffectiveLogDerivatives.ackInProof b ≤ ExplicitHeights.jumpVojtaConst b := fun b => by
+  have hValuePos_33 : ∀ b, EffectiveLogDerivatives.ackInProof b ≤ ExplicitHeights.jumpAckBound13 b := fun b => by
     have := hwjImpl 0 (Nat.zero_le _) b
     rw [pow_zero, Function.iterate_one] at this
     exact this
-  let G₀ : ℕ → ℕ := fun b => ExplicitHeights.jumpVojtaConst b + rangeFind h b
-  have filterInProof_55 : ValuationCondition G₀ := ⟨fun a b hab => add_le_add (hHsmooth_9.1 hab) (monotoneRangeFind h hab),
+  let G₀ : ℕ → ℕ := fun b => ExplicitHeights.jumpAckBound13 b + rangeFind h b
+  have filterInProof_55 : IsGrowthFunction G₀ := ⟨fun a b hab => add_le_add (hHsmooth_9.1 hab) (monotoneRangeFind h hab),
     fun b => (hHsmooth_9.2 b).trans (Nat.le_add_right _ _)⟩
   obtain ⟨-, -, -, hiterImpl, -, -, -, hlift, lamTop, -, -⟩ := hframesInProof G₀ filterInProof_55
   have hle : ∀ j, 1 ≤ j → ∀ b, G₀ b ≤ G₀^[j] b := fun j hj b => by

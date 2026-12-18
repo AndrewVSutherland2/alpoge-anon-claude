@@ -75,7 +75,7 @@ theorem logFactorial_6 : ArithmeticAbelianHeightsCondition_146 := by
   have htower : (finrank ℚ L : ℝ) = d * finrank K L := by
     rw [← Module.finrank_mul_finrank ℚ K L, hd]; push_cast; ring
   rw [htower, hd, div_le_iff₀ (mul_pos hDPos hnpos)] at h
-  have differentiableOnEqExp : ∀ w : Ideal (𝓞 K), 0 ≤ Real.log (Ideal.absNorm w) := fun w =>
+  have argumentInProof_397 : ∀ w : Ideal (𝓞 K), 0 ≤ Real.log (Ideal.absNorm w) := fun w =>
     Real.log_natCast_nonneg _
   have himage : ∑ w ∈ S.image (·.asIdeal), Real.log (Ideal.absNorm w) =
       ∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) :=
@@ -84,7 +84,7 @@ theorem logFactorial_6 : ArithmeticAbelianHeightsCondition_146 := by
       ∑ w ∈ S.image (·.asIdeal), Real.log (Ideal.absNorm w) +
         ∑ w ∈ T, Real.log (Ideal.absNorm w) := by
     rw [← Finset.sum_union_inter]
-    exact le_add_of_nonneg_right (Finset.sum_nonneg fun w _ => differentiableOnEqExp w)
+    exact le_add_of_nonneg_right (Finset.sum_nonneg fun w _ => argumentInProof_397 w)
   have hFactorialIdentity_2 := normalizedFactorsLeFinrank (K := K) D.factorial (Nat.factorial_pos D)
   rw [hd] at hFactorialIdentity_2
   set n : ℝ := (finrank K L : ℝ)

@@ -80,7 +80,7 @@ private theorem mulDivisibility_8 {A S x y z : ℕ} (hx : x ∣ A !) (hy : y ∣
 
 theorem hgoodLevel : LiftPairCondition_5 := by
   intro G G' hL hT sigmaInProof_5 g M s P hgood hP
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hs : g + M ≤ s := hP.level
   have hg2 : 2 ≤ g := hgood.1
   obtain ⟨-, -, -, -, -, hcard, -⟩ := hP.sized
@@ -99,20 +99,20 @@ theorem hgoodLevel : LiftPairCondition_5 := by
   have h2g : 2 ^ g ≤ G^[1] s := hG.powLeExp (i := 0) (by show g ≤ s; omega)
   have h4 : 4 ^ g ≤ G^[2] s := by
     rw [show 4 ^ g = 2 ^ g * 2 ^ g by rw [← mul_pow]; norm_num]
-    exact hG.mulLeMax h2g h2g
+    exact hG.mul_le_iterate_succ h2g h2g
   have submoduleMatrix_8 : card (CharZeroDerivationRankGermData g 2) ≤ G^[2] s := by
     simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin]
-    exact hG.mulLeMax h2g h2g
+    exact hG.mul_le_iterate_succ h2g h2g
   have ht : card (CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M) ≤ G^[3] s := by
     rw [Fintype.card_fun]
-    exact hG.derivIdealSheafIterate_pow_le (hG.up (i := 0) htargetInProof_3 (by norm_num)) submoduleMatrix_8
-  have h1 : 1 ≤ G^[1] s := le_trans (by omega) (hG.bLePow 1 s)
-  have hMvPolynomialEqZero : G s + 1 ≤ G^[3] s := hG.up (hG.add_memInProof (i := 1) le_rfl h1) (by norm_num)
+    exact hG.pow_le_iterate_succ (hG.up (i := 0) htargetInProof_3 (by norm_num)) submoduleMatrix_8
+  have h1 : 1 ≤ G^[1] s := le_trans (by omega) (hG.le_iterate 1 s)
+  have hMvPolynomialEqZero : G s + 1 ≤ G^[3] s := hG.up (hG.add_le_iterate_succ (i := 1) le_rfl h1) (by norm_num)
   have hPowIdentity_911 : 4 ^ g + card (CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M) * (G s + 1) ≤ G^[5] s :=
-    hG.add_memInProof (hG.up h4 (by norm_num)) (hG.mulLeMax ht hMvPolynomialEqZero)
+    hG.add_le_iterate_succ (hG.up h4 (by norm_num)) (hG.mul_le_iterate_succ ht hMvPolynomialEqZero)
   set B := G^[5] s with hBdefImpl
-  have hsB : s ≤ B := hG.bLePow 5 s
-  have h2B : G^[2] s ≤ B := hG.powLeSize (by norm_num) le_rfl
+  have hsB : s ≤ B := hG.le_iterate 5 s
+  have h2B : G^[2] s ≤ B := hG.iterate_mono (by norm_num) le_rfl
   have supportCoeff_38 : ∀ f, Bounded B (W f) := fun f => boundedDegree (etaleInProof_14 f).2 h2B
   have hbal : ∀ E, Bounded B (D E) := fun E => boundedDegree (isHomogeneousTotalDegree_4 E).2 h2B
   have hBoundedDegreeIdentity_30 : ∀ k, Bounded B (ch k) := fun k => boundedDegree (boundedDegree_144 k) hPowIdentity_911
@@ -130,7 +130,7 @@ theorem hgoodLevel : LiftPairCondition_5 := by
   obtain ⟨Nf, hEvalEqNorm, hHgood_10, hSLeUniv⟩ := mvPolynomialNotMemRingThe hG hT hP hsB hgood pairInProof_27 hc W hW supportCoeff_38 D hD hbal ch hch
     hBoundedDegreeIdentity_30 k₁ k₂ hk₁ hk₂ (etaleInProof_15 k₁) (etaleInProof_15 k₂)
   have hPowEqHBdef : G^[7] B = G^[12] s := by rw [hBdefImpl, ← Function.iterate_add_apply]
-  have pointsInProof_16 : (G^[3] B)! ∣ (G^[7] B)! := Nat.factorial_dvd_factorial (hG.powLeSize (by norm_num) le_rfl)
+  have pointsInProof_16 : (G^[3] B)! ∣ (G^[7] B)! := Nat.factorial_dvd_factorial (hG.iterate_mono (by norm_num) le_rfl)
   have hASImpl : G^[3] (G^[7] B) ≤ G' s := by
     rw [hPowEqHBdef, ← Function.iterate_add_apply]
     exact hL.le le_rfl (by norm_num)
@@ -144,15 +144,15 @@ theorem hgoodLevel : LiftPairCondition_5 := by
   have hPowEqLeRfl : G^[2] s ≤ G' s := hL.le (i := 2) le_rfl (by norm_num)
   have hA3 : G^[7] B + G^[7] B + G^[7] B ≤ G' s := by
     rw [hPowEqHBdef]
-    have h13 : G^[12] s + G^[12] s ≤ G^[13] s := hG.add_memInProof le_rfl le_rfl
-    have depCondition_6 : G^[12] s + G^[12] s + G^[12] s ≤ G^[14] s := hG.add_memInProof h13 (hG.up (i := 12) le_rfl (by norm_num))
+    have h13 : G^[12] s + G^[12] s ≤ G^[13] s := hG.add_le_iterate_succ le_rfl le_rfl
+    have depCondition_6 : G^[12] s + G^[12] s + G^[12] s ≤ G^[14] s := hG.add_le_iterate_succ h13 (hG.up (i := 12) le_rfl (by norm_num))
     exact hL.le depCondition_6 (by norm_num)
   have hcyc : (Polynomial.cyclotomic (8 * M ^ 2) ℤ).natDegree ≤ G' s := by
     rw [Polynomial.natDegree_cyclotomic]
-    refine (Nat.totient_le _).trans (hL.le (i := 3) (hG.mulLeMax (hG.powBoundInProof_7 s |>.trans' (by norm_num))
-      (hG.up (hG.derivIdealSheafIterate_pow_le (i := 0) (by show M ≤ s; omega) (by show 2 ≤ s; omega)) (by norm_num))) (by norm_num))
+    refine (Nat.totient_le _).trans (hL.le (i := 3) (hG.mul_le_iterate_succ (hG.powBoundInProof_7 s |>.trans' (by norm_num))
+      (hG.up (hG.pow_le_iterate_succ (i := 0) (by show M ≤ s; omega) (by show 2 ≤ s; omega)) (by norm_num))) (by norm_num))
   have hrS : r ≤ G' s :=
-    hL.le (i := 4) (hr.trans (hG.add_memInProof ht (hG.up h1 (by norm_num)))) (by norm_num)
+    hL.le (i := 4) (hr.trans (hG.add_le_iterate_succ ht (hG.up h1 (by norm_num)))) (by norm_num)
   let d : FrameMvPolynomialCardCarrierAwayData P :=
     { c := c, ofRealPosDef := hc, W := W, hIsWeightedHomogeneousGt := fun f => (etaleInProof_14 f).1, hAevalEqAlgebraMap := hW,
       D := D, isWeightedHomogeneousCone_2 := fun E => (isHomogeneousTotalDegree_4 E).1, hAevalEqAlgebraMap_2 := hD,
@@ -163,7 +163,7 @@ theorem hgoodLevel : LiftPairCondition_5 := by
       N₁ := N₁, hValuePos_24 := hN₁, xMemIdeal := hradImpl, Nf := Nf, hNfPos := hEvalEqNorm, fibre := hSLeUniv }
   have hd : d.SizedImpl (G' s) := by
     refine ⟨?_, ?_, fun y => (hP.weight y).trans hsS, ?_, ?_, ?_⟩
-    · exact hL.le (i := 1) (hG.add_memInProof (i := 0) hs hLinearIndependentGt) (by norm_num)
+    · exact hL.le (i := 1) (hG.add_le_iterate_succ (i := 0) hs hLinearIndependentGt) (by norm_num)
     · have heq : (Sum.elim (fun l => fractionRingSubalgebraOpens g (P.cardCarrier l)) (submoduleField_2 g M) ∘ Sum.map id Sum.inr) =
           Sum.elim (fun l => fractionRingSubalgebraOpens g (P.cardCarrier l)) (algebraMapSubalgebraOpens M) := by
         funext x

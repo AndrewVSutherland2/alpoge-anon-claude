@@ -32,7 +32,7 @@ theorem dimRange : BoundedDegreeCondition_6 := by
   obtain ⟨_, p, hp⟩ := hT.submoduleIdentity
   have hF := formHeightImpl L Ω K t x ht hx B hB
   set A := isAlgClosedIsLocalRing K ({1, u} : Finset F) with hA
-  have eA : EffectiveFormImpl L Ω A := effectiveForm_6 (oneNeZeroInProof_2 u)
+  have eA : IsEffective L Ω A := effectiveForm_6 (oneNeZeroInProof_2 u)
   have pAImpl : sumInProof_7 K [u] = A := by simp [sumInProof_7, hA]
   rw [pAImpl] at hH
   let E : ℕ → IsPrimeTrdegCondition K := fun j => D + (j : ℚ) • A

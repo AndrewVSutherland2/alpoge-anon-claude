@@ -67,7 +67,7 @@ private lemma valuationBaseChange (hI : NumberFieldWeierstrassCurveCondition_20)
   have hBaseChange_3 : baseChangeToAffine_5 W σ S ≠ 0 := valueNeZero_176 W σ hS0
   have ballInProof_13 : p • baseChangeToAffine_5 W σ S = 0 := by rw [← map_nsmul, hS, map_zero]
   have hValuationIdentity_5 := valuationIdentity_64 hI hJImpl hG P₀ hP₀ hValueNeZero_45
-  have hValueNeZero_17 : w.valuation L (toAffinePoint_28 _ P₀) ≠ 0 := by
+  have argumentInProof_430 : w.valuation L (toAffinePoint_28 _ P₀) ≠ 0 := by
     intro h; rw [h, zero_pow (by norm_num)] at hValuationIdentity_3; exact hValueNonneg_26 hValuationIdentity_3.symm
   have hValueNonneg_21 : w.valuation L (toAffinePoint_30 _ P₀) ≠ 0 := by
     intro h; rw [h, zero_pow (by norm_num)] at hValuationIdentity_5; exact hValueNonneg_26 hValuationIdentity_5.symm
@@ -77,7 +77,7 @@ private lemma valuationBaseChange (hI : NumberFieldWeierstrassCurveCondition_20)
   have hLeadingCoeffEqHcoef : w.valuation L (toAffinePoint_30 _ S) ≤ w.valuation L (toAffinePoint_30 _ P₀) :=
     le_of_pow_le_pow_left₀ (n := 4) (by norm_num) zero_le
       (by rw [hValuationIdentity_5]; exact (valuationBound_55 hI hG S hS).2)
-  have hX := valuationStrictBound_3 (valuationStrictBound_9 hI hG hσ P₀ hValuationIdentity_3 S hS) h1 hAStrictBound_2 hValueNeZero_17
+  have hX := valuationStrictBound_3 (valuationStrictBound_9 hI hG hσ P₀ hValuationIdentity_3 S hS) h1 hAStrictBound_2 argumentInProof_430
   rw [one_mul] at hX
   have hPowEqPowMul : w.valuation L (toAffinePoint_28 _ (baseChangeToAffine_5 W σ S) - toAffinePoint_28 _ S) ^ 6 <
       w.valuation L (W.baseChange L).Δ := by
@@ -112,7 +112,7 @@ variable {F L : Type} [Field F] [Field L] [NumberField L] [Algebra F L]
   {w : HeightOneSpectrum (𝓞 L)} {W : WeierstrassCurve F} {p : ℕ}
 
 private lemma valuationIdentity_124 (hG : SubmoduleNumberFieldCondition w (W.baseChange L) p) {σ : L ≃ₐ[F] L}
-    (hσ : ValuationCondition_9 w σ) {mvPolynomialInProof_1018 η α χ : L} (hValueNeZero_17 : mvPolynomialInProof_1018 ≠ 0) (hValueNonneg_21 : η ≠ 0)
+    (hσ : ValuationCondition_9 w σ) {mvPolynomialInProof_1018 η α χ : L} (argumentInProof_430 : mvPolynomialInProof_1018 ≠ 0) (hValueNonneg_21 : η ≠ 0)
     (hValuationIdentity_3 : w.valuation L mvPolynomialInProof_1018 ^ 6 = w.valuation L (W.baseChange L).Δ)
     (hValuationIdentity_5 : w.valuation L η ^ 4 = w.valuation L (W.baseChange L).Δ)
     (aevalInProof_87 : σ mvPolynomialInProof_1018 = α * mvPolynomialInProof_1018) (hMulIdentity_22 : σ η = χ * η)
@@ -130,7 +130,7 @@ private lemma valuationIdentity_124 (hG : SubmoduleNumberFieldCondition w (W.bas
   set E := W.baseChange L with hE
   have hΔ := hG.hΔ
   have hValueNonneg_26 : w.valuation L E.Δ ≠ 0 := by simpa using hΔ
-  have hValuationDistinct_54 : w.valuation L mvPolynomialInProof_1018 ≠ 0 := by simpa using hValueNeZero_17
+  have hValuationDistinct_54 : w.valuation L mvPolynomialInProof_1018 ≠ 0 := by simpa using argumentInProof_430
   have hValuationDistinct_36 : w.valuation L η ≠ 0 := by simpa using hValueNonneg_21
   obtain ⟨h2, h3, -⟩ := valuationIdentity_44 w p hG.h6Impl
   have hValuationIdentity_85 : w.valuation L (σ mvPolynomialInProof_1018) = w.valuation L mvPolynomialInProof_1018 :=
@@ -149,7 +149,7 @@ private lemma valuationIdentity_124 (hG : SubmoduleNumberFieldCondition w (W.bas
     calc w.valuation L χ = w.valuation L χ * w.valuation L η / w.valuation L η := by
           rw [mul_div_assoc, div_self hValuationDistinct_36, mul_one]
       _ = 1 := by rw [hValuationIdentity_124, div_self hValuationDistinct_36]
-  have hValueEqZero_20 : χ ≠ 0 := by intro h; rw [h, map_zero] at hAlgebraMapIdentity_77; exact zero_ne_one hAlgebraMapIdentity_77
+  have argumentInProof_422 : χ ≠ 0 := by intro h; rw [h, map_zero] at hAlgebraMapIdentity_77; exact zero_ne_one hAlgebraMapIdentity_77
   have hValuationEqMapPow_2 : w.valuation L (χ ^ 2) = 1 := by rw [map_pow, hAlgebraMapIdentity_77, one_pow]
   have hValuationIdentity_17 : w.valuation L (1728 : L) = 1 := by
     rw [show (1728 : L) = 2 ^ 6 * 3 ^ 3 by norm_num, map_mul, map_pow, map_pow, h2, h3]
@@ -288,13 +288,13 @@ lemma valuationIdentity_112 (hI : NumberFieldWeierstrassCurveCondition_20) (hJIm
       w.valuation L (jInv (W.baseChange L)) < 1) := by
   have hValueNonneg_26 : w.valuation L (W.baseChange L).Δ ≠ 0 := by simpa using hG.hΔ
   have hValuationIdentity_5 := valuationIdentity_64 hI hJImpl hG P₀ hP₀ hValueNeZero_45
-  have hValueNeZero_17 : toAffinePoint_28 _ P₀ ≠ 0 := by
+  have argumentInProof_430 : toAffinePoint_28 _ P₀ ≠ 0 := by
     intro h; rw [h, map_zero, zero_pow (by norm_num)] at hValuationIdentity_3; exact hValueNonneg_26 hValuationIdentity_3.symm
   have hValueNonneg_21 : toAffinePoint_30 _ P₀ ≠ 0 := by
     intro h; rw [h, map_zero, zero_pow (by norm_num)] at hValuationIdentity_5; exact hValueNonneg_26 hValuationIdentity_5.symm
-  refine valuationIdentity_124 hG hσ hValueNeZero_17 hValueNonneg_21 hValuationIdentity_3 hValuationIdentity_5 ?_ ?_
+  refine valuationIdentity_124 hG hσ argumentInProof_430 hValueNonneg_21 hValuationIdentity_3 hValuationIdentity_5 ?_ ?_
     (valuationBaseChange hI hJImpl hG hσ P₀ hP₀ hValueNeZero_45 hValuationIdentity_3 S hS hSLeStep) ξ hξ
-  · rw [div_mul_cancel₀ _ hValueNeZero_17, (baseChangeMapAddEq_2 W σ P₀).1]
+  · rw [div_mul_cancel₀ _ argumentInProof_430, (baseChangeMapAddEq_2 W σ P₀).1]
   · rw [div_mul_cancel₀ _ hValueNonneg_21, (baseChangeMapAddEq_2 W σ P₀).2]
 
 end baseChangeInProof_10

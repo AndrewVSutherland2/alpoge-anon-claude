@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.GaloisPrimeEstimates.GaloisConjugateShifts.PrimesZModIdentity
 public import P.GaloisPrimeEstimates.ResidueCoordinates.AddLeCard
 public import P.ResidueConePoints.PrimewiseSpans.DistLeLog
@@ -15,7 +15,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.CurryArrowCongrTheory.NcardLeCardMeasureRealBiUnionTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem unfoldMeasureRealMonoLe_4 {A B : MixedSampleSpace → Prop} (h : ∀ o, A o → B o) : eventProbability A ≤ eventProbability B :=
   measureReal_mono fun o ho => h o ho

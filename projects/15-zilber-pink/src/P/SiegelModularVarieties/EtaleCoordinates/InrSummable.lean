@@ -9,20 +9,20 @@ open Matrix Complex
 variable {g : ℕ}
 
 private lemma prodGt_19 {ι : Type} [Fintype ι] [DecidableEq ι] (f : ι → ℤ → ℝ)
-    (rEqZero : ∀ i m, 0 ≤ f i m) (hf : ∀ i, Summable (f i)) :
+    (argumentInProof_438 : ∀ i m, 0 ≤ f i m) (hf : ∀ i, Summable (f i)) :
     Summable fun n : ι → ℤ => ∏ i, f i (n i) := by
   refine summable_of_sum_le (c := ∏ i, ∑' m, f i m)
-    (fun n => Finset.prod_nonneg fun i _ => rEqZero i (n i)) fun u => ?_
+    (fun n => Finset.prod_nonneg fun i _ => argumentInProof_438 i (n i)) fun u => ?_
   calc ∑ n ∈ u, ∏ i, f i (n i)
       ≤ ∑ n ∈ Fintype.piFinset fun i => u.image (· i), ∏ i, f i (n i) := by
         refine Finset.sum_le_sum_of_subset_of_nonneg (fun n hn => ?_)
-          fun n _ _ => Finset.prod_nonneg fun i _ => rEqZero i (n i)
+          fun n _ _ => Finset.prod_nonneg fun i _ => argumentInProof_438 i (n i)
         rw [Fintype.mem_piFinset]
         exact fun i => Finset.mem_image_of_mem _ hn
     _ = ∏ i, ∑ m ∈ u.image (· i), f i m := (Finset.prod_univ_sum _ _).symm
     _ ≤ ∏ i, ∑' m, f i m :=
-        Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun m _ => rEqZero i m)
-          fun i _ => (hf i).sum_le_tsum _ fun m _ => rEqZero i m
+        Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun m _ => argumentInProof_438 i m)
+          fun i _ => (hf i).sum_le_tsum _ fun m _ => argumentInProof_438 i m
 
 private lemma summableGtPow_12 (a : ℝ) :
     Summable fun m : ℤ => 1 / (1 + ((m : ℝ) - a) ^ 2) := by

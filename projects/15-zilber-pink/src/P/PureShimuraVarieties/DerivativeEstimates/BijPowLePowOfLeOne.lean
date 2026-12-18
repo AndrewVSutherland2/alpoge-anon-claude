@@ -9,12 +9,12 @@ open PureShimura.AutomorphicForms (IsCompactIsOpenCondition BasisAevalIdentityCo
 open SiegelModularVarieties (ex)
 variable {D : Dt}
 
-theorem isTranscendenceBasisEmpty {K B A t y l n : ℝ} (K0 : 0 ≤ K) (constantZeroImpl : 0 ≤ B) (A0Impl : 0 ≤ A) (t0 : 0 ≤ t) (y0Impl : 0 ≤ y) (h : n ≤ B)
+theorem isTranscendenceBasisEmpty {K B A t y l n : ℝ} (K0 : 0 ≤ K) (argumentInProof_141 : 0 ≤ B) (A0Impl : 0 ≤ A) (t0 : 0 ≤ t) (y0Impl : 0 ≤ y) (h : n ≤ B)
     (h1 : t ≤ K * l) (h2 : l ≤ A * t) (h4 : 2⁻¹ * l ≤ n + y) (h5 : y ≤ n + 2⁻¹ * l) :
     t ≤ (2 * K * (1 + B) + (B + A)) * (1 + y) ∧ y ≤ (2 * K * (1 + B) + (B + A)) * (1 + t) := by
-  have h6Impl : l ≤ 2 * ((1 + B) * (1 + y)) := by linarith [mul_nonneg constantZeroImpl y0Impl]
+  have h6Impl : l ≤ 2 * ((1 + B) * (1 + y)) := by linarith [mul_nonneg argumentInProof_141 y0Impl]
   exact ⟨by linarith [mul_le_mul_of_nonneg_left h6Impl K0, (by positivity : 0 ≤ (B + A) * (1 + y))],
-    by linarith [(by positivity : 0 ≤ 2 * K * (1 + B) * (1 + t)), mul_nonneg constantZeroImpl t0, mul_nonneg A0Impl t0]⟩
+    by linarith [(by positivity : 0 ≤ 2 * K * (1 + B) * (1 + t)), mul_nonneg argumentInProof_141 t0, mul_nonneg A0Impl t0]⟩
 theorem isTranscendenceBasisGtT {m n : ℕ} {v : Fin m → Fin n → ℝ} (h : LinearIndependent ℝ v) : ∃ K A : ℝ, 0 ≤ K ∧ 0 < A ∧
     ∀ t : Fin m → ℝ, ‖t‖ ≤ K * ‖∑ j, t j • v j‖ ∧ ‖∑ j, t j • v j‖ ≤ A * ‖t‖ := by
   obtain ⟨L, e⟩ : ∃ L : (Fin m → ℝ) →ₗ[ℝ] Fin n → ℝ, ∀ t, L t = ∑ j, t j • v j :=

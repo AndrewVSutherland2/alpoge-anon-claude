@@ -17,7 +17,7 @@ variable {s : DepTauCardDepData} {B B₁ U U' : Type} [CommRing B] [CommRing B�
 
 def MulSemiringActionCarrier (g : FlipCondition s.N U) : FlipCondition s.N U :=
   of fun b c => if s.w b = 1 then ∑ k, (s.L.c c (J b).1 k : U) * g k (J b).2 else if b = c then 1 else 0
-def detIdealIdentity (g : FlipCondition s.N U) : U := m * (2 * (isKillingDistinct s.L U).det) * (g.det * (MulSemiringActionCarrier J g).det)
+def detIdealIdentity (g : FlipCondition s.N U) : U := m * (2 * (killingMatrix s.L U).det) * (g.det * (MulSemiringActionCarrier J g).det)
 abbrev Yv (s : DepTauCardDepData) := Option (Fin s.N × Fin s.N)
 abbrev toLexInProof (s : DepTauCardDepData) := Option (Fin s.N ⊕ Option (Fin s.N) × Fin s.N × Fin s.N)
 def idealIdentity (y : Yv s → U) : FlipCondition s.N U := of fun i j => y (some (i, j))
@@ -34,9 +34,9 @@ theorem mulEqSum_11 (g : FlipCondition s.N U) (a : MatrixMvPolynomialCondition s
 theorem mulIdentity_1039 (g : FlipCondition s.N U) (a : MatrixMvPolynomialCondition s.N U) (b) :
     (MulSemiringActionCarrier J g *ᵥ a) b = if s.w b = 1 then (ad s.L U a * g) (J b).1 (J b).2 else a b := by
   split_ifs with h <;> simp [MulSemiringActionCarrier, h, mulVec, dotProduct, mulEqSum_11]
-theorem detIdentity_4 (L : LieLattice s.N) (ψ : U →+* U') : ψ (isKillingDistinct L U).det = (isKillingDistinct L U').det := (ψ.map_det _).trans (congrArg det (by ext; simp [isKillingDistinct]))
+theorem detIdentity_4 (L : LieLattice s.N) (ψ : U →+* U') : ψ (killingMatrix L U).det = (killingMatrix L U').det := (ψ.map_det _).trans (congrArg det (by ext; simp [killingMatrix]))
 theorem mapMatrixApplyIteEq (ψ : U →+* U') (g : FlipCondition s.N U) : ψ (detIdealIdentity m J g) = detIdealIdentity m J (g.map ψ) := by
-  have a : ψ.mapMatrix (isKillingDistinct s.L U) = isKillingDistinct s.L U' := by ext; simp [isKillingDistinct]
+  have a : ψ.mapMatrix (killingMatrix s.L U) = killingMatrix s.L U' := by ext; simp [killingMatrix]
   have b : ψ.mapMatrix (MulSemiringActionCarrier J g) = MulSemiringActionCarrier J (g.map ψ) := by ext; simp [MulSemiringActionCarrier, apply_ite ψ]
   simp only [detIdealIdentity, map_mul, map_natCast, map_ofNat, RingHom.map_det, a, b]
   rfl
@@ -172,7 +172,7 @@ where finally
     exact ⟨⟨η, RingHom.congr_fun c⟩, AlgHom.coe_ringHom_injective (idealQuotientEq ((AlgHom.comp_algebraMap _).trans θ.comp_algebraMap.symm)
       (yIdentity_97 (valueEqZero_522 h (mk I)) a e))⟩
 end
-theorem detNeZero_36 {K : Type} [Field K] {g : FlipCondition s.N K} (u : IsUnit g) (k : IsUnit (isKillingDistinct s.L K).det) : ∃ J, (MulSemiringActionCarrier J g).det ≠ 0 := by
+theorem detNeZero_36 {K : Type} [Field K] {g : FlipCondition s.N K} (u : IsUnit g) (k : IsUnit (killingMatrix s.L K).det) : ∃ J, (MulSemiringActionCarrier J g).det ≠ 0 := by
   let v (p : Fin s.N × Fin s.N) (c : {b // s.w b = 1}) : K := ∑ k, (s.L.c c p.1 k : K) * g k p.2
   have e (a : MatrixMvPolynomialCondition s.N K) (h : ∀ b, s.w b ≠ 1 → a b = 0) (p) : v p ⬝ᵥ (fun c => a c) = (ad s.L K a * g) p.1 p.2 := by
     rw [mulEqSum_11, ← Fintype.sum_subtype_add_sum_subtype (s.w · = 1), Finset.sum_eq_zero fun (c : {b // ¬s.w b = 1}) _ => by
@@ -215,7 +215,7 @@ variable {𝒬 : Finset (MvPolynomial (Fin s.N) ℤ)} {S : Finset (FlipCondition
 variable (P 𝒬 S) in
 structure filterInProof_5 : Prop where
   ok : P.SubringLamCondition
-  kl : IsUnit (isKillingDistinct s.L ℂ).det
+  kl : IsUnit (killingMatrix s.L ℂ).det
   ex : ∀ ε : B →+* ℂ, ∃ g, subsemiringDep P 𝒬 ε g
   out : ∀ (ε : B →+* ℂ) g, matrixSubmoduleZMod P ε g → ∃ δ ∈ S, ∀ Q ∈ 𝒬, mvPolynomialInProof_467 P ε g Q = MvPolynomial.map (Rat.castHom ℂ) (mvPolynomialInProof_482 δ Q)
 variable (𝒬 S) in
@@ -227,7 +227,7 @@ theorem subsemiringDepIffMvPolynomial (gi : matrixSubmoduleZMod P φ g) (ψ : U 
     simp only [coeff_map]
     rfl)
 variable (P 𝒬 J) in
-def SubMatrixRelEqCases (ε : B →+* ℂ) (n : Fin s.N → ℂ) (y : Yv s → ℂ) : Prop := aevalNeEval P 1 J ε n y = 0 ∧ subsemiringDep P 𝒬 ε (idealIdentity y)
+def IsSolution (ε : B →+* ℂ) (n : Fin s.N → ℂ) (y : Yv s → ℂ) : Prop := aevalNeEval P 1 J ε n y = 0 ∧ subsemiringDep P 𝒬 ε (idealIdentity y)
 variable (hy : filterInProof_5 P 𝒬 S)
 include hy
 theorem existsCharZeroIsAlgClosed_3 (gi : matrixSubmoduleZMod P φ g) : ∃ r : U, (∀ θ : U →+* ℂ, θ r ≠ 0 → subsemiringDep P 𝒬 (θ.comp φ) (g.map θ)) ∧
@@ -250,15 +250,15 @@ theorem existsCharZeroIsAlgClosed_3 (gi : matrixSubmoduleZMod P φ g) : ∃ r : 
     obtain ⟨d, b⟩ := Finset.mem_filter.1 d
     rw [map_sub, map_mul, (subsemiringDepIffMvPolynomial gi θ).1 h _ (hQ δ b), mul_zero, zero_sub, neg_ne_zero, map_intCast]
     exact mt (z δ d _ (hQ δ b) _) (he δ b)
-theorem isAlgClosedDistinct {φ : B →+* B₁} {n : Fin s.N → B₁} (c : B₁ →+* ℂ) {y} (h : SubMatrixRelEqCases P J 𝒬 (c.comp φ) (c ∘ n) y) :
+theorem isAlgClosedDistinct {φ : B →+* B₁} {n : Fin s.N → B₁} (c : B₁ →+* ℂ) {y} (h : IsSolution P J 𝒬 (c.comp φ) (c ∘ n) y) :
     ∃ (r : mvPolynomialIdeal_2 P 1 J φ n) (b : B₁), c b ≠ 0 ∧ (∀ (θ : mvPolynomialIdeal_2 P 1 J φ n →+* ℂ) x, θ.comp (algebraMapIdeal P 1 J φ n) = x → θ r ≠ 0 →
-      SubMatrixRelEqCases P J 𝒬 (x.comp φ) (x ∘ n) (θ ∘ derivationGtGt_2 P 1 J φ n)) ∧ ∀ (k : Type) [Field k] [IsAlgClosed k] (x : B₁ →+* k), x b ≠ 0 →
+      IsSolution P J 𝒬 (x.comp φ) (x ∘ n) (θ ∘ derivationGtGt_2 P 1 J φ n)) ∧ ∀ (k : Type) [Field k] [IsAlgClosed k] (x : B₁ →+* k), x b ≠ 0 →
         ∃ θ : mvPolynomialIdeal_2 P 1 J φ n →+* k, θ.comp (algebraMapIdeal P 1 J φ n) = x ∧ θ r ≠ 0 := by
   obtain ⟨θ, rfl, rfl⟩ := aevalIdentity_23 c h.1
   obtain ⟨r, r1, r2⟩ := existsCharZeroIsAlgClosed_3 hy (mvPolynomialPolynomial_3 (valueEqZero_682 P 1 J φ n)).1
   obtain ⟨b, b1Impl, b2Impl⟩ := IntegralAffineCharts.R.idealMembership_2 (t2SpaceEqSource 1 J φ n hy.ok) r _ (RingHom.ker_isPrime θ) (r2 ℂ θ numEqZeroCastEqZero h.2)
   exact ⟨r, b, b1Impl, fun η x e u => ⟨valueEqZero_1431 η e, e ▸ r1 η u⟩, b2Impl⟩
-theorem charpolyIdentity (ε : B →+* ℂ) : ∃ J, ∃ b : MvPolynomial (Fin s.N) ℂ, b ≠ 0 ∧ ∀ n, eval n b ≠ 0 → ∃ y, SubMatrixRelEqCases P J 𝒬 ε n y := by
+theorem charpolyIdentity (ε : B →+* ℂ) : ∃ J, ∃ b : MvPolynomial (Fin s.N) ℂ, b ≠ 0 ∧ ∀ n, eval n b ≠ 0 → ∃ y, IsSolution P J 𝒬 ε n y := by
   obtain ⟨g, h⟩ := hy.ex ε
   obtain ⟨J, d⟩ := detNeZero_36 h.1.1 hy.kl
   obtain ⟨y, rfl, e⟩ := subringMvPolynomial.ex (m := 1) (J := J) ⟨h.1, fun _ _ => rfl, ((Nat.cast_ne_zero.2 one_ne_zero).isUnit.mul
@@ -271,11 +271,11 @@ theorem charpolyIdentity (ε : B →+* ℂ) : ∃ J, ∃ b : MvPolynomial (Fin s
   rw [(a _).1, (a _).2] at this
   exact ⟨_, this⟩
 variable [IsDomain B] [CharZero B] [Algebra.FiniteType ℤ B]
-theorem valuationIdentity_6 {G : Set (Fin s.N → ℕ)} (hG : ∀ ε : B →+* ℂ, ∃ J, ∃ n ∈ G, ∃ y, SubMatrixRelEqCases P J 𝒬 ε (Nat.cast ∘ n) y) : ∃ M : ℤ, M ≠ 0 ∧
+theorem valuationIdentity_6 {G : Set (Fin s.N → ℕ)} (hG : ∀ ε : B →+* ℂ, ∃ J, ∃ n ∈ G, ∃ y, IsSolution P J 𝒬 ε (Nat.cast ∘ n) y) : ∃ M : ℤ, M ≠ 0 ∧
     ∀ (V : ValuationSubring ℂ) (x : B →+* V), IsUnit (M : V) → ∃ J, ∃ n ∈ G, ∃ y, (∀ j, y j ∈ V) ∧
-      SubMatrixRelEqCases P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y := by
+      IsSolution P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y := by
   obtain ⟨M, M0, h⟩ : ∃ M : ℤ, M ≠ 0 ∧ (M : B) ∈ Ideal.span {b | ∀ (V : ValuationSubring ℂ) (x : B →+* V), IsUnit (x b) →
-      ∃ J, ∃ n ∈ G, ∃ y, (∀ j, y j ∈ V) ∧ SubMatrixRelEqCases P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y} := by
+      ∃ J, ∃ n ∈ G, ∃ y, (∀ j, y j ∈ V) ∧ IsSolution P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y} := by
     by_contra! o
     obtain ⟨ε, o⟩ := jLeRingHom_3 _ o
     obtain ⟨J, n, hn, y, h⟩ := hG ε
@@ -316,8 +316,8 @@ theorem etaleEqPow {p e : ℕ} (hp : p.Prime) (he : 0 < e) {k : Type} [Field k] 
   have f : (u * g).map (iterateFrobenius k p e) = u * g := by
     conv_rhs => rw [← u4, mul_assoc, nonsing_inv_mul_cancel_right _ _ ((isUnit_iff_isUnit_det _).1 h.1.1)]
     exact Matrix.map_mul
-  obtain ⟨y, ⟨rfl, y2⟩, hRLeY⟩ := localizationAwayIdentity P (C ((2 * (isKillingDistinct s.L ℤ).det.natAbs : ℕ) : B) * 1) x _ i.1 (by
-    have : (isKillingDistinct s.L k).det = ((isKillingDistinct s.L ℤ).det : k) := ((Int.castRingHom k).map_det _).symm
+  obtain ⟨y, ⟨rfl, y2⟩, hRLeY⟩ := localizationAwayIdentity P (C ((2 * (killingMatrix s.L ℤ).det.natAbs : ℕ) : B) * 1) x _ i.1 (by
+    have : (killingMatrix s.L k).det = ((killingMatrix s.L ℤ).det : k) := ((Int.castRingHom k).map_det _).symm
     rw [mul_one, eval₂Hom_C, map_natCast, Nat.cast_mul]
     refine un.1.mul (Ne.isUnit fun o => un.2.ne_zero ?_)
     rw [this, ← Int.sign_mul_natAbs (det _), Int.cast_mul, Int.cast_natCast, o, mul_zero])
@@ -333,7 +333,7 @@ theorem etaleEqPow {p e : ℕ} (hp : p.Prime) (he : 0 < e) {k : Type} [Field k] 
 variable {M : ℕ} (ez : IntegralAffineCharts.SubmoduleSubalgebraMonoConditionData (algebraMap B (Localization.Away (M : B)) ∘ P.t))
 include ez
 theorem comp (d : M ∣ m) {V : ValuationSubring ℂ} (x : B →+* V) (u : IsUnit (m : V)) {n : Fin s.N → ℕ} {y} (v : ∀ j, y j ∈ V)
-    (h : SubMatrixRelEqCases P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y) : ∃ (e : mvPolynomialIdeal_2 P m J (.id B) (Nat.cast ∘ n)) (η : Localization.Away e →+* V),
+    (h : IsSolution P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y) : ∃ (e : mvPolynomialIdeal_2 P m J (.id B) (Nat.cast ∘ n)) (η : Localization.Away e →+* V),
       IsIdempotentElem e ∧ IsDomain (Localization.Away e) ∧ η.comp ((algebraMap _ _).comp (algebraMapIdeal P m J (.id B) (Nat.cast ∘ n))) = x ∧
         subsemiringDep P 𝒬 ((algebraMap _ (Localization.Away e)).comp (algebraMapIdeal P m J (.id B) (Nat.cast ∘ n)))
           (idealIdentity (algebraMap _ (Localization.Away e) ∘ derivationGtGt_2 P m J (.id B) (Nat.cast ∘ n : _ → B))) := by

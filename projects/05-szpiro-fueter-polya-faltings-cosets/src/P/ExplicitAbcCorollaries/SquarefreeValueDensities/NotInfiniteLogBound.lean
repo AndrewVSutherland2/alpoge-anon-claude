@@ -63,7 +63,7 @@ theorem notInfiniteLogBound (hB : CastRingHomSeparableCondition_20) (hP : RangeS
   intro f η hsep hdegImpl hloc hη hAlgebraMapEqMapPow_2 hUnivGtGood
   by_contra hfin
   rw [Set.not_infinite] at hfin
-  have rEqZero : f ≠ 0 := fun h => by simp [h] at hdegImpl
+  have argumentInProof_438 : f ≠ 0 := fun h => by simp [h] at hdegImpl
   obtain ⟨c₀, hc₀, helimInProof⟩ := hA f hsep hdegImpl hloc
   obtain ⟨z₀, K, hK⟩ := hB f η hsep hdegImpl hη hAlgebraMapEqMapPow_2 hUnivGtGood
   obtain ⟨z, hLogBoundMax, hz⟩ := logBound_649 z₀ (max K 0) (half_pos hc₀)
@@ -75,7 +75,7 @@ theorem notInfiniteLogBound (hB : CastRingHomSeparableCondition_20) (hP : RangeS
   have hSmoothHypersurfacesEqIdx : c₀ ≤ ((linearMapGt f z).card : ℝ) / (primorialInProof z).totient :=
     (le_div_iff₀ (by exact_mod_cast Nat.totient_pos.2 hQ)).2 (helimInProof z)
   have hroots : {n : ℕ | f.eval (n : ℤ) = 0}.Finite :=
-    ((Polynomial.finite_setOfPred_isRoot rEqZero).preimage Nat.cast_injective.injOn).subset fun n hn => hn
+    ((Polynomial.finite_setOfPred_isRoot argumentInProof_438).preimage Nat.cast_injective.injOn).subset fun n hn => hn
   obtain ⟨N, hN⟩ := (hfin.union hroots).bddAbove
   have hα : 0 ≤ max K 0 * Real.log z / z :=
     div_nonneg (mul_nonneg (le_max_right _ _) (Real.log_natCast_nonneg z)) (Nat.cast_nonneg z)

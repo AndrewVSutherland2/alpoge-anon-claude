@@ -18,7 +18,7 @@ abbrev subMembershipArithmeticAction_2 := Special D.L D.y₀ (D.subMembership M)
 def SubMembershipArithmeticAction_5 (PP : Finset (memPts D.n)) (c : ℝ) : Prop := ∀ y ∈ D.X, ∃ γ ∈ D.subMembership M, ∃ P ∈ PP, D.KillingFormToSubmoduleCondition P c (arithmeticAction γ y)
 def FlipConditionCondition (P : memPts D.n) (c C : ℝ) : Prop := ∀ U y N, D.KillingFormToSubmoduleCondition P c y → D.SubSubmoduleCondition U y → D.MatrixSubmoduleCondition U N →
   ∃ v : FlipCondition D.n ℤ, (∀ i j, |(v i j : ℝ)| ≤ C * N ^ 2) ∧ ∀ a, zeroLocusGt (v *ᵥ a) ∈ U ∧
-    ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0
+    ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0
 def SubMembershipUnivCondition (b : ℕ) : Prop := ∀ d, ∀ p ∈ D.X, SiegelModularVarieties.F.IntermediateFieldFiniteDimensional ⊥ d (θ p) → ∃ N ≤ b * d ^ b, SubMembershipArithmeticAction_9 D M (subMembership_17 D M p) N
 def UnivCastCondition (𝔉 : MatrixMvPolynomialCondition D.n ℝ → Prop) (C : ℕ → ℕ → ℕ) : Prop := ∀ (δ e : ℕ) V, 0 < e → MvPolynomialEvalCondition_5 D.X θ Set.univ δ V →
   ∀ (T : ℝ) (S : Finset (MatrixMvPolynomialCondition D.n ℝ)) (v : MatrixMvPolynomialCondition D.n ℝ → FlipCondition D.n ℤ), 1 ≤ T →

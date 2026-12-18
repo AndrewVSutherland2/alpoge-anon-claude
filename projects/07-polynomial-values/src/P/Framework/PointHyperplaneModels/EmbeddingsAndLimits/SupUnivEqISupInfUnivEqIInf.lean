@@ -48,7 +48,7 @@ theorem idealInclusionIdentity_16 {J : Type} [Fintype J] (S : J → ∀ i, (M i)
     exact funext fun i => (iSup_apply).symm
   rw [e, ← Finset.sup_univ_eq_iSup]
   exact map_finset_sup (U.boundedLatticeHomSub_2 ι) _ S
-def subInProof_110 {C : ℝ} (hC : ∀ i, (M i).mass ≤ C) : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 (fun i => (M i).Sub Unit) (N.Sub Unit) where
+def subInProof_110 {C : ℝ} (hC : ∀ i, (M i).mass ≤ C) : CompleteRankLattice.Ultraproduct 𝒰 (fun i => (M i).Sub Unit) (N.Sub Unit) where
   cls := (U.boundedLatticeHomSub_2 Unit).toLatticeHom
   surj := U.surjectiveComap
   hClsEqTendstoGt := U.idealInclusionIdentity_3

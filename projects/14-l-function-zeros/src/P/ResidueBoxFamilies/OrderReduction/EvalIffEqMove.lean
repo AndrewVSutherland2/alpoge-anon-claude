@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
@@ -156,7 +156,7 @@ theorem evalIffEqMove : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperD
       ((hS _ (hExpIdentity_19 α)).1 (matrixInProof_56 α) (hPosOfNeZeroIdentity α) (hLogIdentity_16 α)).some
       ((hS _ (matrixInProof_930 (hP α) (hExpIdentity_19 α))).1 (matrixInProof_56 α) (hPosOfNeZeroIdentity α) (hLogIdentity_16 α)).some
       (hPowEqOne α) (s.good α) (hζ' α)
-  have hpi := FamilyOperations.CondSuccCondition.productSubmodules hcell
+  have hpi := FamilyOperations.CondSuccCondition.pi hcell
   have he2Impl : 0 ≤ (1 + (κ : ℝ)) * ResidueFamilyEstimates.oneInProof sc 2 := by unfold ResidueFamilyEstimates.oneInProof; positivity
   have hsq : Real.sqrt (∑ _α : σ, ((1 + (κ : ℝ)) * ResidueFamilyEstimates.oneInProof sc 2) ^ 2) =
       (1 + (κ : ℝ)) * ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ) := by
@@ -164,7 +164,7 @@ theorem evalIffEqMove : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperD
       Real.sqrt_sq he2Impl, mul_comm]
   have zetaInProof_5 := addBound_707 coefficientNormInProof hMulLeOne_3 (k := 2) le_rfl
   have hSubmoduleZMod_6 : ∀ X : MixedSampleSpace → (∀ α, ZMod (q α)),
-      ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).smul κ).Y X = (FamImpl.productSubmodules fun α => FamImpl.smul κ (s.ζ α).toFamImpl).Y X :=
+      ((FamImpl.pi fun α => (s.ζ α).toFamImpl).smul κ).Y X = (FamImpl.pi fun α => FamImpl.smul κ (s.ζ α).toFamImpl).Y X :=
     fun X => ArithmeticProofFramework.ResidueGeometry.spanIdentity_3 κ Finset.univ _
   refine ⟨⟨ζ', hζ', s.y.smul κ, ?_, ?_⟩, rfl, ?_⟩
   · exact FamilyOperations.rationalPointSmul hr κ hIntermediateFieldEqTop_4 (by linarith [hr.hPowBound_6])
@@ -174,8 +174,8 @@ theorem evalIffEqMove : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperD
     have a1 := CondSuccCondition.smul κ s.isOpenMemTarget X hX
     have a2 := hpi X hX
     rw [hsq, ← hSubmoduleZMod_6 X] at a2
-    have t := dist_triangle ((s.y.smul κ).Y X) (((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).smul κ).Y X)
-      ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X)
+    have t := dist_triangle ((s.y.smul κ).Y X) (((FamImpl.pi fun α => (s.ζ α).toFamImpl).smul κ).Y X)
+      ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X)
     have hs0 : 0 ≤ Real.sqrt (Fintype.card σ : ℝ) := Real.sqrt_nonneg _
     have := mul_le_mul_of_nonneg_right zetaInProof_5 hs0
     nlinarith

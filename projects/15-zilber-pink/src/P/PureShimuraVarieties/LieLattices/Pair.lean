@@ -15,7 +15,7 @@ def SubmoduleMvPolynomialCondition {A κ : Type} [Fintype κ] (X : Set A) (B : �
 def aevalIff_2 {m n : ℕ} (α : Matrix (Fin m) (Fin n) ℚ) (y : MatrixMvPolynomialCondition n ℝ) : MatrixMvPolynomialCondition m ℝ := α.map (Rat.cast : ℚ → ℝ) *ᵥ y
 def DenMatrixCondition {m n : ℕ} (N : ℕ) (α : Matrix (Fin m) (Fin n) ℚ) : Prop := ∃ q, 0 < q ∧ q ≤ N ∧ ∀ i j, (α i j).den ∣ q
 def PrimeMatrixCondition (D₀ D : Dt) (ι : Matrix (Fin D.n) (Fin D₀.n) ℚ) (N X : ℕ) : Prop := DenMatrixCondition N ι ∧ ι.rank = D₀.n ∧
-  (∀ x, ι * ad D₀.L ℚ x = ad D.L ℚ (ι *ᵥ x) * ι) ∧ (∀ y ∈ D₀.X, aevalIff_2 ι y ∈ D.X) ∧ |(isKillingDistinct D.L ℤ).det| ≤ X ∧
+  (∀ x, ι * ad D₀.L ℚ x = ad D.L ℚ (ι *ᵥ x) * ι) ∧ (∀ y ∈ D₀.X, aevalIff_2 ι y ∈ D.X) ∧ |(killingMatrix D.L ℤ).det| ≤ X ∧
   ⊤ ≤ Submodule.span ℚ {v | ∃ (ω : FlipCondition D.n ℚ) (x : MatrixMvPolynomialCondition D₀.n ℚ), (∀ z, ω * ad D.L ℚ z = ad D.L ℚ z * ω) ∧ v = ω *ᵥ ι *ᵥ x}
 def matrixInProof_6 {m : ℕ} (A : FlipCondition m ℚ) : FlipCondition m ℝ := A.map (Rat.cast : ℚ → ℝ)
 def TrdegOverCondition_2 (D : Dt) : Set (FlipCondition D.n ℚ) := {ω | ∀ z, ω * ad D.L ℚ z = ad D.L ℚ z * ω}
@@ -29,7 +29,7 @@ structure Pair (D : Dt) (m : ℕ) (ρ : Fin D.n → FlipCondition m ℚ) (ψ a :
   two : ∀ i, ∀ y ∈ D.X, aevalIff_2 (t i) y = y → ((2 : ℝ) • ∑ k, y k • matrixInProof_6 (ρ k) + z) ^ 2 * matrixInProof_6 (e i) = -matrixInProof_6 (e i) ∧
     ∀ v, matrixInProof_6 (e i) *ᵥ v = v → v ≠ 0 → 0 < v ⬝ᵥ (matrixInProof_6 ψ * ((2 : ℝ) • ∑ k, y k • matrixInProof_6 (ρ k) + z)) *ᵥ v
   prop : ∃ q : ℝ, 0 < q ∧ ∀ i, ∀ y ∈ D.X, aevalIff_2 (t i) y = y → ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v →
-    ((∑ k, v k • matrixInProof_6 (ρ k)) ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)
+    ((∑ k, v k • matrixInProof_6 (ρ k)) ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)
   cross : (e 0).rank = (e 1).rank ∧ (e 0).rank ≤ (e 1 * e 0).rank + (minpoly ℚ a).natDegree ∧ ∃ y ∈ D.X,
     (∀ i, aevalIff_2 (t i) y = y) ∧ ∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0
 def PlaceValuationIdentityCondition (D : Dt) : Prop := ∃ m ρ ψ a z t e, Pair D m ρ ψ a z t e

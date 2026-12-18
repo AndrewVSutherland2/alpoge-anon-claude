@@ -3,7 +3,7 @@ import P.NumberFieldHouses.SlopeTwoReduction.FactorialOrderConditionTop
 open scoped BigOperators
 namespace Arithmetic.Flat.SlopeTwoReduction.FactorialOrderCondition
 
-theorem powBoundInProof_643 (r : ℕ) (hr : 1 ≤ r) : 100 * ((existsSubalgebraAlgebraicIndependent r : ℝ) * (r ^ 2 + 2)) ≤ (numberFieldAbcStatement r : ℝ) ^ 3 := by
+theorem powBoundInProof_643 (r : ℕ) (hr : 1 ≤ r) : 100 * ((existsSubalgebraAlgebraicIndependent r : ℝ) * (r ^ 2 + 2)) ≤ (complexityBound r : ℝ) ^ 3 := by
   have h₁ : 100 * (existsSubalgebraAlgebraicIndependent r * (r ^ 2 + 2)) ≤ 50 * existsSubalgebraAlgebraicIndependent r * symbolInProof r := by
     rw [show 100 * (existsSubalgebraAlgebraicIndependent r * (r ^ 2 + 2)) = 50 * existsSubalgebraAlgebraicIndependent r * (2 * (r ^ 2 + 2)) by ring]
     refine Nat.mul_le_mul_left _ ?_

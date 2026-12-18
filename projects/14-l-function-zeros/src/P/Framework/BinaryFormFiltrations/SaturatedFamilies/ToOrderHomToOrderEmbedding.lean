@@ -38,7 +38,7 @@ theorem SaturatedFiltration.submonoidEndGt (c : SaturatedFiltration M) (Λ : Fro
     submonoidEnd_2.ext fun _ => SaturatedFamily.constEqS S _
   let F : SaturatedFamily M → submonoidEnd_2 Λ M := fun x => ⨆ (y : SaturatedFamily M) (hy : y.HasFiniteDegree) (_ : y ≤ x), submonoidEnd_2.gen Λ f y hy
   have hF : ∀ x hx, F x = submonoidEnd_2.gen Λ f x hx := fun x hx => le_antisymm
-    (iSup_le fun _ => iSup_le fun _ => iSup_le fun h s => SaturatedFamily.iSupMonoSubmoduleSystemLe h _)
+    (iSup_le fun _ => iSup_le fun _ => iSup_le fun h s => SaturatedFamily.fiber_mono h _)
     (le_iSup_of_le x (le_iSup_of_le hx (le_iSup_of_le le_rfl le_rfl)))
   convert c.stepGt F
     (fun x y hxy => iSup_mono fun _ => iSup_mono fun _ => iSup_mono' fun h => ⟨h.trans hxy, le_rfl⟩)

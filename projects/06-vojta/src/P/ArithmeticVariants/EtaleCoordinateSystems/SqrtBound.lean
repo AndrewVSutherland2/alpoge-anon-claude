@@ -49,13 +49,13 @@ theorem quotOfSize_2 {g : ℕ} {τ K : Type} [Field K] {w : τ → K} {J : K} (h
   simp only [map_mul, ← hab, ← hab']
   field_simp
 
-theorem powBoundInProof_195 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 4 * x ^ 2 + 4 ≤ G x := by
+theorem powBoundInProof_195 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 4 * x ^ 2 + 4 ≤ G x := by
   have h1 : x < (x + 2) ^ x := Nat.lt_pow_self (by omega)
   have h2 : (x + 2) ^ (x + 2) = (x + 2) ^ x * (x + 2) ^ 2 := pow_add _ _ _
   have h3 : 4 * x ^ 2 + 4 ≤ (x + 2) ^ (x + 2) := by rw [h2]; nlinarith
   exact h3.trans (hG.2 x)
 
-theorem mulBoundInProof_125 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 3 * x ≤ G x := by
+theorem mulBoundInProof_125 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 3 * x ≤ G x := by
   have := powBoundInProof_195 hG x
   nlinarith
 

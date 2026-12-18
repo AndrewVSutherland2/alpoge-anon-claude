@@ -8,30 +8,30 @@ open SiegelModularVarieties MvPolynomial Finset MixedSiegelBounds SiegelOptimalB
 open OptimalSubvarieties.matrixInProof_45 (morSubalgebraEndGt)
 variable {P κ : Type} [Fintype κ] {Y : Set P} {θ : P → κ → ℂ} {𝒯 : Finset (Finset κ)} {subMembershipSubalgebra : Set P → Prop} {V : Set P}
 
-def ModelClosedConditionCondition_3 : Prop := ∀ (P κ : Type) [Fintype κ] X (θ : P → κ → ℂ) 𝒯 subMembershipSubalgebra b f, F.ModelInProof X θ 𝒯 → F.Subvariety X (F.isHomogeneousIdentity θ) X → PureShimuraBounds.ContainsSpecialLinearImpl b →
+def ModelClosedConditionCondition_3 : Prop := ∀ (P κ : Type) [Fintype κ] X (θ : P → κ → ℂ) 𝒯 subMembershipSubalgebra b f, F.ModelInProof X θ 𝒯 → F.Subvariety X (F.isHomogeneousIdentity θ) X → PureShimuraBounds.IsLarge b →
   Fintype.card κ ≤ b → MvPolynomialUnivCondition θ (F.dim X (F.isHomogeneousIdentity θ) X) b X → Monotone f → (∀ x, PureShimuraBounds.A 1 x ≤ f x) → ClosedConditionDimCondition_3 X θ subMembershipSubalgebra f →
     UnivSubmoduleCondition X θ subMembershipSubalgebra fun δ => f^[3 * b + 9] (δ + b)
 omit [Fintype κ] in
 theorem monoModel {ω ω' : ℕ} (h : NcardUnivCondition_2 Y θ subMembershipSubalgebra ω V) (l : ω ≤ ω') : NcardUnivCondition_2 Y θ subMembershipSubalgebra ω' V :=
   ⟨h.1, h.2.1.trans l, fun W o => A.MvPolynomialUnivCondition.mono (h.2.2 W o) l⟩
-theorem powGt_75 (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (evalEqSuccAbove : F.Subvariety Y (F.isHomogeneousIdentity θ) Y) {b : ℕ} {f : ℕ → ℕ} (hb : ContainsSpecialLinearImpl b) (hn : Fintype.card κ ≤ b)
+theorem powGt_75 (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (evalEqSuccAbove : F.Subvariety Y (F.isHomogeneousIdentity θ) Y) {b : ℕ} {f : ℕ → ℕ} (hb : IsLarge b) (hn : Fintype.card κ ≤ b)
     (hd : MvPolynomialUnivCondition θ (F.dim Y (F.isHomogeneousIdentity θ) Y) b Y) (f1 : Monotone f) (pairIdentity : ∀ x, x ≤ f x) (mulIdentity_5 : ClosedConditionDimCondition_3 Y θ subMembershipSubalgebra f) :
     UnivSubmoduleCondition Y θ subMembershipSubalgebra fun δ => (fun e => E 1 (f (E 1 e)))^[b + 2] (δ + E 1 b) := by
   rintro δ V ⟨𝒢, g1, hV⟩
   beta_reduce
   have hE := A.cardInProof_33 fx hM evalEqSuccAbove (Nat.add_le_add_right hn 2) (A.MvPolynomialUnivCondition.mono hd (Nat.le_add_right b 2))
-  have b1Impl : (b + 2) ^ A.kkImpl (Fintype.card κ) + 1 ≤ E 1 b := integralBoundEqMin hb (Le.add (Le.pow (Le.add (.subInProof_2 le_rfl) .ackBound)
-    (Le.mul (Le.pow .ackBound (Le.mul (Le.add (.subInProof_2 hn) .ackBound) (Le.add (.subInProof_2 hn) .ackBound))) (Le.pow (Le.add (.subInProof_2 hn) .ackBound) .ackBound))) .ackBound)
+  have b1Impl : (b + 2) ^ A.kkImpl (Fintype.card κ) + 1 ≤ E 1 b := integralBoundEqMin hb (Le.add (Le.pow (Le.add (.subInProof_2 le_rfl) .of_le_65536)
+    (Le.mul (Le.pow .of_le_65536 (Le.mul (Le.add (.subInProof_2 hn) .of_le_65536) (Le.add (.subInProof_2 hn) .of_le_65536))) (Le.pow (Le.add (.subInProof_2 hn) .of_le_65536) .of_le_65536))) .of_le_65536)
   generalize (b + 2) ^ A.kkImpl (Fintype.card κ) = b₀ at hE b1Impl
   have e := Fintype.equivFin κ
   generalize Fintype.card κ = n at e hn
   have hLogEqLogNatCastNonneg_3 : Monotone fun e => f (E 1 e) := fun _ _ h => f1 (stepIffWIdentityLe 1 h)
   have f2 : ∀ x, x ≤ f (E 1 x) := fun x => (rBound 1 x).trans (pairIdentity _)
   have b2Impl := rBound 1 b
-  have u := ackBound hb hn hLogEqLogNatCastNonneg_3 f2 (b2Impl.trans (Nat.le_add_left _ δ))
+  have u := iterate_pow_le_iterate_E_one hb hn hLogEqLogNatCastNonneg_3 f2 (b2Impl.trans (Nat.le_add_left _ δ))
   have b0Impl : 65536 ≤ b := hb
   have sY : ∀ W, F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra V W → W ⊆ Y := fun W h τ t => (hV.le (h.2.1 t)).1
-  choose! q q1Impl q2Impl q3Impl using fun W (h : F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra V W) => coneImpl fx hM e h.1
+  choose! q q1Impl q2Impl q3Impl using fun W (h : F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra V W) => exists_isPrime_vanishingIdeal fx hM e h.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ f (E 1 d) → 1 ≤ d → (∀ W, F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ f (E 1 d) ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) (f (E 1 d))
         Finset.univ F ∧ F ∉ p) ∧ ∀ r ∈ q '' {W | F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra V W}, p < r → ∃ F ∈ Fs, F ∈ r := fun {d p} G a1 a2 a3 a4Impl =>
@@ -121,7 +121,7 @@ theorem existsExistsDimImage (fx : subgroupRingAut) (hM : F.ModelInProof Y θ �
   choose! ω d using fun W (o : F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra V W) => existsDim_4 fx hM o.1
   obtain ⟨b, l⟩ := (h.image ω).bddAbove
   exact ⟨_ + b, h, le_self_add, fun W o => A.MvPolynomialUnivCondition.mono (d W o) ((l ⟨W, o, rfl⟩).trans le_add_self)⟩
-theorem submoduleMatrixBiUnion (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (z : F.ClosedConditionCondition_2 Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra) (h : F.ClosedImpl Y (F.isHomogeneousIdentity θ) V) :
+theorem submoduleMatrixBiUnion (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (z : F.OptFinite Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra) (h : F.ClosedImpl Y (F.isHomogeneousIdentity θ) V) :
     {W | F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra V W}.Finite := by
   obtain ⟨-, n2Impl, toNNRealSubmodule, -⟩ := fx.submoduleMatrix_13 _ _ _ (fx.coeffX_2 _ _ Y θ 𝒯 hM).1
   obtain ⟨f, e⟩ := n2Impl V h

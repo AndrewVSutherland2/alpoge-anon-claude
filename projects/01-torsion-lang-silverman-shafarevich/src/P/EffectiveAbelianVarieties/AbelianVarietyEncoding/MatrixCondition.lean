@@ -18,17 +18,17 @@ theorem existsComputableFactorial : ∃ H : (ℕ × ℕ) × ℕ → ℕ, Computa
       ((flatMapComputableGt ((H * H) ^ H * 2 ^ H * H ^ H) (H + 1)).map List.length).sum :=
     ⟨_, AlgebraicNumberSetting.affineHeightIdeal.computableGtSum (AlgebraicNumberSetting.affineHeightIdeal.map computableGtPow_2 (AlgebraicNumberSetting.affineHeightIdeal.computableGt_3 .snd)), fun _ => rfl⟩
   obtain ⟨Y, hY, y⟩ : ∃ Y : (ℕ × ℕ) × ℕ → ℕ, Computable Y ∧ ∀ n b D, Y ((n, b), D) =
-      towerConstImpl D * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n + 1) := by
+      discrBoundConst D * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n + 1) := by
     have addBound_2 := computableTowerConst
     have cp : Computable factorialInProof_21 := by
       unfold factorialInProof_21
       fun_prop
     obtain ⟨P, countablePolynomial, p⟩ : ∃ P : ℕ × ℕ → ℕ, Computable P ∧ ∀ n b, towerConstFactorial_2 b n = P (n, b) := by
       unfold towerConstFactorial_2
-      generalize towerConstImpl = τ, factorialInProof_21 = d at addBound_2 cp ⊢
+      generalize discrBoundConst = τ, factorialInProof_21 = d at addBound_2 cp ⊢
       exact ⟨fun x => d x.2 + x.1 + 3 ^ (τ (d x.2) * (x.1 * x.1.factorial + x.1 + 1)), by fun_prop, fun _ _ => rfl⟩
     simp only [p]
-    generalize towerConstImpl = τ at addBound_2 ⊢
+    generalize discrBoundConst = τ at addBound_2 ⊢
     exact ⟨fun x => τ x.2 * (P x.1 * (P x.1).factorial + P x.1 + 1), by fun_prop, fun _ _ _ => rfl⟩
   refine ⟨fun x => S ((W (3 ^ (x.1.1 * (1 + Y x) + x.2)) + 1) ^ x.1.1 + 16 * x.1.2) + 3 ^ (x.1.1 * (1 + Y x) + x.2),
     by fun_prop, fun M C h level b m D n hD hm hc he K _ A σ U t u hb hA hK good x => ?_⟩

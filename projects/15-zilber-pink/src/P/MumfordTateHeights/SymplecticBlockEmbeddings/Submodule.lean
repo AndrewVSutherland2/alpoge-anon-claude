@@ -114,7 +114,7 @@ theorem iffSubringCoeffMembership (m1 : SubringSubalgebraCondition) (t : ConstVa
     exact ⟨(iffSrc m1 t).2 ⟨evalLeAevalIdentity x, y, z⟩, (p c a v S).symm ▸ x⟩
 def submoduleInProof_7 (𝔲 : Sub r) (T : Pt (g + r)) (B : Submodule ℚ (subringInProof_9 g r ℚ)) (L₀ : Sub r) : Prop :=
   ConstVarSaturationData (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀ ∧ 𝔲 ≤ L₀ ∧ morGt T ∈ submoduleMatrix_6 ℝ B ∧ ssImpl T ∈ submoduleMatrix_6 ℂ L₀
-theorem lieEqFinrank (logLeMul : ModelSequenceOfBlowupsCondition) (m1 : SubringSubalgebraCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (hT : T ∈ detEqUniv g r) (s : submoduleInProof_7 𝔲 T B L₀) :
+theorem lieEqFinrank (logLeMul : ModelSequenceOfBlowupsCondition) (m1 : SubringSubalgebraCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (hT : T ∈ upperLeftSiegelDomain g r) (s : submoduleInProof_7 𝔲 T B L₀) :
     lieInProof_2 𝔲 T ≤ mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀ ∧ 2 * minpolyIdentity (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀) T =
       2 * sd (rankLeMinpoly T) + Module.finrank ℚ B + 2 * Module.finrank ℚ L₀ := by
   have a := ((lieInProof_5 g r T hT).2.1 _ B L₀ s.1).1.2 ⟨((logLeMul g).2.2.2.2 _ hT.2).1, s.2.2⟩
@@ -125,7 +125,7 @@ theorem lieEqFinrank (logLeMul : ModelSequenceOfBlowupsCondition) (m1 : SubringS
   · have := (((lieInProof_5 g r T hT).2.2.1 _ a.2.1 (LieSubalgebra.le_normalizer _
       ((iffSrc m1 s.1).2 ⟨zero_mem _, zero_mem _, zero_mem _⟩))).2.2.2 (((sizeInProof g r).2.2 T hT).2.2.1 _ a).1).2.2
     rwa [e0, e1, e2] at this
-theorem cNePolynomial (logLeMul : ModelSequenceOfBlowupsCondition) (m1 : SubringSubalgebraCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (hT : T ∈ detEqUniv g r) (hu : ∀ S ∈ 𝔲, S.IsSymm)
+theorem cNePolynomial (logLeMul : ModelSequenceOfBlowupsCondition) (m1 : SubringSubalgebraCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (hT : T ∈ upperLeftSiegelDomain g r) (hu : ∀ S ∈ 𝔲, S.IsSymm)
     (w : submatrixIdentity_2 g r ∈ subDep T) : ∃ B L₀, submoduleInProof_7 𝔲 T B L₀ ∧ lieInProof_2 𝔲 T = mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀ := by
   have a := (((sizeInProof g r).2.2 T hT).2.2.2.2.2 𝔲 hu).1
   have w' : submatrixIdentity_2 g r ∈ lieInProof_2 𝔲 T := (le_sup_left : subDep T ≤ lieInProof_2 𝔲 T) w
@@ -145,7 +145,7 @@ theorem mulMembershipIdentity_2 (prodEqMul : CharZeroSymplecticGroupCondition) (
     analyticAtIdentity t a (v - a * b + t • b) (S + bkImpl b v - (2 : ℚ)⁻¹ • bkImpl b (a * b) + (2 * t) • c) * mulMembership 1 b c := by
   simpa only [inv_one, one_mul, mul_one, Matrix.one_mul] using (((prodEqMul g r).1 ℚ).2.2 1 (one_mem _) b c).2.2 t a v S ha
 theorem submoduleMembership_2 (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition)
-    (hT : T ∈ detEqUniv g r) (hu : ∀ S ∈ 𝔲, S.IsSymm) (s : submoduleInProof_7 𝔲 T B L₀)
+    (hT : T ∈ upperLeftSiegelDomain g r) (hu : ∀ S ∈ 𝔲, S.IsSymm) (s : submoduleInProof_7 𝔲 T B L₀)
     (h : minpolyIdentity (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀) T ≤ minpolyIdentity (lieInProof_2 𝔲 T) T) : lieInProof_2 𝔲 T = mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀ := by
   obtain ⟨b, c, hc, w⟩ := (lieInProof_5 g r T hT).1
   obtain ⟨a1, a2, -⟩ := mulMembershipEqMorGt l2Impl maxLeMaxRightMap hT (one_mem _) b hc

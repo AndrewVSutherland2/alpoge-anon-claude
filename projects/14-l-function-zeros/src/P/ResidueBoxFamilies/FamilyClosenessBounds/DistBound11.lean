@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.FamilyClosenessBounds.IndepCondition
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLeAdd
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.RangeIoiLeMatrix
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLeAdd2
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound8
 public import P.ResidueBoxFamilies.FamilyOperations.BoxMatrixEq
@@ -13,7 +13,7 @@ public import P.Framework.SubmoduleSystems.CAT0Geometry.BoxMatrixIdentityEq
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
@@ -72,9 +72,9 @@ theorem distBound_203 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have hsnd : ∀ V : MixedSampleSpace → ZMod q × ZMod q', IsUniformLocal V → IsUniformLocal fun o => (V o).2 :=
     fun V hV => IsUniformLocal.snd (E := fun o => (V o).1) hV
   let submoduleSubfield_4 : FamImpl w (ZMod q × ZMod q') :=
-    lamInProof_95.toFamImpl.comapSubmodule (fun v : ZMod q × ZMod q' => v.1 - ((v.2.val : ℕ) : ZMod q)) hsh
-  let fractionRingSubring : FamImpl w (ZMod q × ZMod q') := add submoduleSubfield_4 (lamInProof_89.toFamImpl.comapSubmodule Prod.snd hsnd)
-  let famZMod_35 : FamImpl w (ZMod q × ZMod q') := (lamInProof_98.toFamImpl.comapSubmodule Prod.fst hfst).smul 2
+    lamInProof_95.toFamImpl.comap (fun v : ZMod q × ZMod q' => v.1 - ((v.2.val : ℕ) : ZMod q)) hsh
+  let fractionRingSubring : FamImpl w (ZMod q × ZMod q') := add submoduleSubfield_4 (lamInProof_89.toFamImpl.comap Prod.snd hsnd)
+  let famZMod_35 : FamImpl w (ZMod q × ZMod q') := (lamInProof_98.toFamImpl.comap Prod.fst hfst).smul 2
   let derivationGtGt_2 : FamImpl w (ZMod q × ZMod q') := submoduleSubfield_4.smul 2
   have hN1 : CondSuccCondition fractionRingSubring derivationGtGt_2 (Real.sqrt (rangeIoi sc.n ((1 - lam) • g') ((1 - lam) • g') +
       rangeIoi sc.n ((1 - lam) • g) ((1 - lam) • g) + 2 / sc.T)) := fun V hV =>

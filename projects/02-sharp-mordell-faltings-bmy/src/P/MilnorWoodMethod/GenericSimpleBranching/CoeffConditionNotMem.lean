@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
 

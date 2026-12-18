@@ -15,7 +15,7 @@ theorem powBoundInProof_27 {G : ℕ → ℕ} (m : Monotone G) (l : ∀ x, x ≤ 
   (m.iterate a h').trans (Function.monotone_iterate_of_id_le (fun x => l x) h y)
 theorem monotoneBound (j : ℕ) : Monotone (A j) ∧ ∀ x, x ≤ A j x := by
   induction j with
-  | zero => exact ⟨fun _ _ h => by rw [powIff_9, powIff_9]; exact EffectiveElimination.unfoldContainsSpecialLinearLe le_rfl h, fun x => by rw [powIff_9]; exact EffectiveElimination.xBound_2 99 x⟩
+  | zero => exact ⟨fun _ _ h => by rw [powIff_9, powIff_9]; exact EffectiveElimination.T_mono le_rfl h, fun x => by rw [powIff_9]; exact EffectiveElimination.xBound_2 99 x⟩
   | succ j ih => exact ⟨fun _ _ h => by rw [addEqPow_8, addEqPow_8]; exact powBoundInProof_27 ih.1 ih.2 (Nat.add_le_add_right h _) h,
       fun x => by rw [addEqPow_8]; exact powBoundInProof_27 ih.1 ih.2 (Nat.zero_le _) le_rfl⟩
 theorem monotoneInProof_5 (j : ℕ) : Monotone (A j) := (monotoneBound j).1
@@ -27,7 +27,7 @@ theorem ackBound_7 (j : ℕ) {n x y : ℕ} (h : n ≤ y + 99) (h' : x ≤ y) : (
 theorem powBoundInProof_5 {j j' x x' : ℕ} (h : j ≤ j') (h' : x ≤ x') : A j x ≤ A j' x' :=
   (monotoneInProof_5 j h').trans (monotone_nat_of_le_succ (f := fun j => A j x') (fun j => ackBound_7 j (n := 1) (by omega) le_rfl) h)
 theorem transEqPowIff {k x y : ℕ} (j : ℕ) (h : k ≤ 99 := by omega) (h' : x ≤ y := by omega) : EffectiveElimination.T k x ≤ A j y :=
-  ((EffectiveElimination.unfoldContainsSpecialLinearLe h h').trans_eq (powIff_9 y).symm).trans (powBoundInProof_5 (Nat.zero_le j) le_rfl)
+  ((EffectiveElimination.T_mono h h').trans_eq (powIff_9 y).symm).trans (powBoundInProof_5 (Nat.zero_le j) le_rfl)
 theorem powBoundInProof_347 {i j a x y : ℕ} (h : i ≤ j) (h' : x ≤ y) : (A i)^[a] x ≤ (A j)^[a] y := by
   induction a with
   | zero => exact h'
@@ -41,7 +41,7 @@ theorem eIInProof {i i' i'' j x y : ℕ} (e : i ≤ j := by omega) (e' : i' ≤ 
   (up (up (up (n := 0) h e'') e') e).trans (ackBound_7 j (by omega) le_rfl)
 theorem powBoundUnfold (j x : ℕ) : x + 65536 ≤ A j x := transEqPowIff (k := 0) (x := x) j
 theorem matrixMembership_3 {a x : ℕ} (j k : ℕ) (h : EffectiveElimination.Le k (EffectiveElimination.T 0 x) a) (hk : k ≤ 99 := by omega) : a ≤ A j x :=
-  (EffectiveElimination.cMFieldProperties (n := k) k 0 h).trans (transEqPowIff j)
+  (EffectiveElimination.le_T_of_tower_bound (n := k) k 0 h).trans (transEqPowIff j)
 
 variable {g g' : ℕ}
 theorem xLePow {σ : Type} {P : MvPolynomial σ ℤ} (e : g ≤ g') (h : Bounded g P) : Bounded g' P :=
@@ -53,7 +53,7 @@ theorem matrixInProof_2.zModIff {a : AlgebraicNumbersImpl} (h : matrixInProof_2 
 theorem adjoinMonoLe (e : g ≤ g') : intermediateFieldAlgebraicNumbers_2 g ≤ intermediateFieldAlgebraicNumbers_2 g' := adjoin.mono _ _ _ fun _ h => matrixInProof_2.mono h e
 theorem TotalDegreeCondition.mono {Ω τ : Type} [Field Ω] [Fintype τ] {y : τ → Ω} {u : Ω} (h : TotalDegreeCondition y g u) (e : g ≤ g') : TotalDegreeCondition y g' u :=
   ⟨h.1.trans e, monotoneInProof_8 e h.2⟩
-theorem proveClosedDistanceConstraintsIff {Ω : Type} [Field Ω] [Algebra AlgebraicNumbersImpl Ω] {s : Set Ω} {u : Ω} : u ∈ proveClosedDistanceConstraints s ↔ IsAlgebraic (adjoin AlgebraicNumbersImpl s) u :=
+theorem relAlgClosureIff {Ω : Type} [Field Ω] [Algebra AlgebraicNumbersImpl Ω] {s : Set Ω} {u : Ω} : u ∈ relAlgClosure s ↔ IsAlgebraic (adjoin AlgebraicNumbersImpl s) u :=
   mem_algebraicClosure_iff (F := adjoin AlgebraicNumbersImpl s)
 section
 end

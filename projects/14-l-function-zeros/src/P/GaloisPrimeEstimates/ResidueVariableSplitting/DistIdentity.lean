@@ -28,7 +28,7 @@ theorem distIdentity_26 (A : ArithmeticGaussianGeometry) {σ : Type} [Fintype σ
   have hN : ∀ α, ∀ y ∈ {y : A.M.F | IsFixedByStabilizer (subringInProof_16 α) y ∧ y.firstMoment = 0}, IsPolarToInvariants y ∧ IsFixedByStabilizer (subringInProof_16 α) y :=
     fun α y hy => ⟨matrixCondition_2 hy.2, hy.1⟩
   have h0 : IsFixedByStabilizer (fun _ : MixedSampleSpace => ()) (0 : A.M.F) := fun g _ => valueEqZero_4 g
-  obtain ⟨-, hd, hip, prodMulDistribHprod⟩ := matrixConditionEqDist (W := A.toGaussianGeometry) h (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules h.1)) hcone hN hx hx' h0 h0
+  obtain ⟨-, hd, hip, prodMulDistribHprod⟩ := matrixConditionEqDist (W := A.toGaussianGeometry) h (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi h.1)) hcone hN hx hx' h0 h0
   simp only [boxEqTop, dist_self, matrixEqZero] at hd hip
   exact ⟨by simpa using hd, by simpa using hip, prodMulDistribHprod⟩
 

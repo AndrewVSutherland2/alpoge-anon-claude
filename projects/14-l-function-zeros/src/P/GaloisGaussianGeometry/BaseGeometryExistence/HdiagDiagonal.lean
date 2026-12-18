@@ -73,7 +73,7 @@ theorem hdiagDiagonal (P : Matrix ι ι ℤ → Prop) (one : P 1)
     ext k l
     simp only [TransvectionStruct.toMatrix_mk, map_apply, mul_diagonal, diagonal_mul, transvection,
       Matrix.smul_apply, Matrix.add_apply, Matrix.single_apply, one_apply]
-    by_cases hk : k = i <;> by_cases hl : l = j <;> by_cases existsDenCast : k = l <;>
+    by_cases hk : k = i <;> by_cases hl : l = j <;> by_cases argumentInProof_398 : k = l <;>
       simp_all [Function.update_apply, hij.symm, eq_comm (a := i) (b := k),
         eq_comm (a := i) (b := l), eq_comm (a := j) (b := l)]
   obtain ⟨c, hc, A, ⟨-, absoluteValueInProof_13⟩, hmapImpl⟩ := diagonal_transvection_induction_of_det_ne_zero Q

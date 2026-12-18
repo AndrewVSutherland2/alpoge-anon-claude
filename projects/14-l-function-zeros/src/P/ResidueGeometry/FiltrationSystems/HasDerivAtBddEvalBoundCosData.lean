@@ -80,7 +80,7 @@ section Sum
 variable {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} [IsFiniteMeasure ν] {f f' : ℝ → ℝ} {L : ℝ}
 
 theorem HasDerivAtBddEvalBoundCosData.depBound_2 (h : HasDerivAtBddEvalBoundCosData f f' L) {X V : Ω → ℝ} (hX : MeasureMeasurableIntIsFiniteData ν X) (hV : Measurable V)
-    {c : ℝ} (hc : 0 ≤ c) (comapSubmodule_5 : ∫ ω, X ω * f (V ω) ∂ν = 0)
+    {c : ℝ} (hc : 0 ≤ c) (argumentInProof_176 : ∫ ω, X ω * f (V ω) ∂ν = 0)
     (var : ∫ ω, X ω ^ 2 * f' (V ω) ∂ν = c * ∫ ω, f' (V ω) ∂ν) :
     |∫ ω, X ω * f (V ω + X ω) ∂ν - c * ∫ ω, f' (V ω + X ω) ∂ν| ≤
       L * (∫ ω, |X ω| ^ 3 ∂ν + c * ∫ ω, |X ω| ∂ν) := by
@@ -92,7 +92,7 @@ theorem HasDerivAtBddEvalBoundCosData.depBound_2 (h : HasDerivAtBddEvalBoundCosD
         c * ∫ ω, (f' (V ω + X ω) - f' (V ω)) ∂ν := by
     simp_rw [mul_sub, ← mul_assoc, ← sq]
     rw [integral_sub ?_ (h.cosInProof.integrableGtGaussianReal (hX.pow 2).integrableInProof hV), integral_sub i1Impl i2Impl,
-      integral_sub (h.cosInProof.integrableInProof hEqInProof_39) (h.cosInProof.integrableInProof hV), comapSubmodule_5, var]
+      integral_sub (h.cosInProof.integrableInProof hEqInProof_39) (h.cosInProof.integrableInProof hV), argumentInProof_176, var]
     · ring
     · exact i1Impl.sub i2Impl
   have b1Impl : |∫ ω, X ω * (f (V ω + X ω) - f (V ω) - X ω * f' (V ω)) ∂ν| ≤
@@ -112,7 +112,7 @@ theorem HasDerivAtBddEvalBoundCosData.depBound_2 (h : HasDerivAtBddEvalBoundCosD
 
 theorem HasDerivAtBddEvalBoundCosData.infinitePlaceLeLogHeight (h : HasDerivAtBddEvalBoundCosData f f' L) {J : Type*} [Fintype J] {X : J → Ω → ℝ}
     (hX : ∀ j, MeasureMeasurableIntIsFiniteData ν (X j)) {c : J → ℝ} (hc : ∀ j, 0 ≤ c j)
-    (comapSubmodule_5 : ∀ j, ∫ ω, X j ω * f (∑ i, X i ω - X j ω) ∂ν = 0)
+    (argumentInProof_176 : ∀ j, ∫ ω, X j ω * f (∑ i, X i ω - X j ω) ∂ν = 0)
     (var : ∀ j, ∫ ω, X j ω ^ 2 * f' (∑ i, X i ω - X j ω) ∂ν =
       c j * ∫ ω, f' (∑ i, X i ω - X j ω) ∂ν) :
     |∫ ω, (∑ i, X i ω) * f (∑ i, X i ω) ∂ν - (∑ j, c j) * ∫ ω, f' (∑ i, X i ω) ∂ν| ≤
@@ -123,7 +123,7 @@ theorem HasDerivAtBddEvalBoundCosData.infinitePlaceLeLogHeight (h : HasDerivAtBd
     ← Finset.sum_sub_distrib, Finset.mul_sum]
   refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
   have hVjImpl : Measurable fun ω => ∑ i, X i ω - X j ω := hS.sub (hX j).measurableGtENNReal
-  simpa only [sub_add_cancel] using h.depBound_2 (hX j) hVjImpl (hc j) (comapSubmodule_5 j) (var j)
+  simpa only [sub_add_cancel] using h.depBound_2 (hX j) hVjImpl (hc j) (argumentInProof_176 j) (var j)
 end Sum
 
 section Char

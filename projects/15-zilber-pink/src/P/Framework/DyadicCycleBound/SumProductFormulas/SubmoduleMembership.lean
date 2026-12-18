@@ -93,7 +93,7 @@ variable {cd : ℕ → submoduleSubmonoidEnd → F} {lab : R → Option (ℕ × 
 
 lemma submoduleMembershipLab (h₀ : ∀ x, SignTypeExactsCondition (R₀ x)) (h₁ : ∀ x, SignTypeExactsCondition (R₁ x)) (z : zMod T → elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F) :
     SignTypeExactsCondition (submoduleMembership_2 cd lab σ σ₁ R₀ R₁ z) := by
-  unfold submoduleMembership_2 inlGt submoduleInProof_46 submoduleInProof_175
+  unfold submoduleMembership_2 inlGt zeroIndicatorOrRec recOrZeroIndicator
   refine SignTypeExactsCondition.mul (SignTypeExactsCondition.adjoinEqTop _) (SignTypeExactsCondition.mul (SignTypeExactsCondition.adjoinEqTop _) (SignTypeExactsCondition.mul (SignTypeExactsCondition.inlMemInr fun j => ?_) (SignTypeExactsCondition.inlMemInr fun j => ?_)))
   · exact SignTypeExactsCondition.mul (SignTypeExactsCondition.adjoinEqTop _) (SignTypeExactsCondition.computableGt_2 (SignTypeExactsCondition.adjoinEqTop _) (h₀ _))
   · exact SignTypeExactsCondition.computableGt_2 (h₁ _) (SignTypeExactsCondition.adjoinEqTop _)
@@ -202,7 +202,7 @@ theorem cardSubmoduleMembership {w x s₀ s₁ : ℕ} (hl : ∀ r j, lab r = som
       nlinarith
   have hq : ∀ q : Q, submoduleInProof_14 (3000 * (card R + (k + 1) * (T + 1 + 1)) + (10 * card (lab_2 × submoduleInProof_38) + 10 * s₀))
       fun v : elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F => adjoinEqTop (v (elimInr_13 q (.inl true)) = 1 ↔ ¬ ValuationCondition σ₁ lab fun r => v (submoduleZMod_9 q (.inl r))) *
-        submoduleInProof_46 R₀ (v (elimInr_13 q (.inl true))) (fun i => v (submoduleZMod_9 q i)) fun i => v (elimInr_29 q i) := by
+        zeroIndicatorOrRec R₀ (v (elimInr_13 q (.inl true))) (fun i => v (submoduleZMod_9 q i)) fun i => v (elimInr_29 q i) := by
     intro q
     have : Nonempty (elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38) := ⟨elimInr_13 q (.inl true)⟩
     have hAevalIdentity_18 : card R < 2 ^ (T + 1) := by
@@ -211,7 +211,7 @@ theorem cardSubmoduleMembership {w x s₀ s₁ : ℕ} (hl : ∀ r j, lab r = som
     exact submoduleInProof_14.mul (submoduleGtValuationCondition (σ := σ₁) hl hAevalIdentity_18 (κ := fun v r => v (submoduleZMod_9 q (.inl r))) (fun r => lit _) (lit (elimInr_13 q (.inl true))))
       (submoduleGt_21 h₀ (lit (elimInr_13 q (.inl true))) (fun i => lit (submoduleZMod_9 q i)) fun i => lit (elimInr_29 q i))
   have hbq : ∀ b : B, submoduleInProof_14 (10 * s₁ + 10 * (card (R ⊕ X) + card (Jb × submoduleInProof_38)))
-      fun v : elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F => submoduleInProof_175 R₁ (v (elimInr_63 b (.inl true))) (fun i => v (elimInr_38 b i)) fun i => v (elimInr_56 b i) := by
+      fun v : elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F => recOrZeroIndicator R₁ (v (elimInr_63 b (.inl true))) (fun i => v (elimInr_38 b i)) fun i => v (elimInr_56 b i) := by
     intro b
     have : Nonempty (elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38) := ⟨elimInr_63 b (.inl true)⟩
     exact submoduleGt_32 h₁ (lit (elimInr_63 b (.inl true))) (fun i => lit (elimInr_38 b i)) fun i => lit (elimInr_56 b i)

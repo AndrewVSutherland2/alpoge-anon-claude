@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ExplicitFormula.CardCoef
+public import P.ArtinLFunctions.ExplicitFormula.RampWeightMellin
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 @[expose] public section
@@ -12,7 +12,7 @@ open Complex MeasureTheory
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G] {sh : G → ℕ → ℝ}
 
 theorem normBoundInProof_19 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (hs : 0 < s.re) :
-    ‖artinLSeries_17 ξ h s‖ ≤ 2 * (ξ + h) ^ (s.re + 1) / (h * ‖s‖ * ‖s + 1‖) := by
+    ‖rampWeightMellin ξ h s‖ ≤ 2 * (ξ + h) ^ (s.re + 1) / (h * ‖s‖ * ‖s + 1‖) := by
   have hs0 : s ≠ 0 := by
     intro h0
     rw [h0, Complex.zero_re] at hs
@@ -35,7 +35,7 @@ theorem normBoundInProof_19 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (
     rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hh.le]
   have hd : 0 < h * ‖s‖ * ‖s + 1‖ :=
     mul_pos (mul_pos hh (norm_pos_iff.mpr hs0)) (norm_pos_iff.mpr hs1)
-  unfold artinLSeries_17
+  unfold rampWeightMellin
   rw [norm_div, e4, div_le_div_iff_of_pos_right hd]
   calc ‖((ξ + h : ℝ) : ℂ) ^ (s + 1) - ((ξ : ℝ) : ℂ) ^ (s + 1)‖
       ≤ ‖((ξ + h : ℝ) : ℂ) ^ (s + 1)‖ + ‖((ξ : ℝ) : ℂ) ^ (s + 1)‖ := norm_sub_le _ _
@@ -44,7 +44,7 @@ theorem normBoundInProof_19 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (
         linarith
 
 theorem differentiableAtInProof_4 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (hs : 0 < s.re) :
-    DifferentiableAt ℂ (artinLSeries_17 ξ h) s := by
+    DifferentiableAt ℂ (rampWeightMellin ξ h) s := by
   have hs0 : s ≠ 0 := by
     intro h0
     rw [h0, Complex.zero_re] at hs
@@ -63,9 +63,9 @@ theorem differentiableAtInProof_4 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : 
   have hdd : DifferentiableAt ℂ (fun w : ℂ => (h : ℂ) * w * (w + 1)) s := by fun_prop
   exact hn.div hdd (mul_ne_zero (mul_ne_zero (Complex.ofReal_ne_zero.mpr hh.ne') hs0) hs1)
 
-theorem addIdentity_539 {ξ h : ℝ} (hh : h ≠ 0) : artinLSeries_17 ξ h 1 = ξ + h / 2 := by
+theorem addIdentity_539 {ξ h : ℝ} (hh : h ≠ 0) : rampWeightMellin ξ h 1 = ξ + h / 2 := by
   have hh' : (h : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh
-  unfold artinLSeries_17
+  unfold rampWeightMellin
   rw [show (1 : ℂ) + 1 = 2 by norm_num, Complex.cpow_two, Complex.cpow_two]
   push_cast
   field_simp

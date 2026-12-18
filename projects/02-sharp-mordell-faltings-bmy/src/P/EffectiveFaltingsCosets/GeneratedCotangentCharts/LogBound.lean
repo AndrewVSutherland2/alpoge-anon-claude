@@ -152,10 +152,10 @@ theorem logBound_361 {X Y σ ζ ρ' Q : ℝ} {e N : ℕ} (hX : 0 < X) (hY : 0 < 
       field_simp
     rw [heq]
     gcongr
-  have differentiableOnEqExp := Real.log_le_log (by positivity) key
+  have argumentInProof_397 := Real.log_le_log (by positivity) key
   rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) (by positivity)] at differentiableOnEqExp
-  simp only [Real.log_pow] at differentiableOnEqExp
+    Real.log_mul (by positivity) (by positivity)] at argumentInProof_397
+  simp only [Real.log_pow] at argumentInProof_397
   linarith
 
 end Corollaries.GeneratedCotangent.EffectiveFormImpl.OptionEquivRightApplyOptionEquivTheory

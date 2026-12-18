@@ -7,12 +7,12 @@ public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
 
 namespace ZeroFreeHalfPlane.SqrtLeLeftSqrtNonnegTheory
 
-theorem subgroupZModLeBasisDerivation {N hZDistinct T T' β ε z Λ M DA basisDerivation_2 subgroupZMod SubmoduleMapMatrixCondition SSImpl submoduleInProof_120 UniformBoundsImpl XAImpl XB B₁ W b₁ b₂ evalTaylor_3 mapDomainEqDegree err E E' δ : ℝ}
+theorem subgroupZModLeBasisDerivation {N hZDistinct T T' β ε z Λ M DA basisDerivation_2 subgroupZMod SubmoduleMapMatrixCondition SSImpl submoduleInProof_120 argumentInProof_165 XAImpl XB B₁ W b₁ b₂ evalTaylor_3 mapDomainEqDegree err E E' δ : ℝ}
     (hN : 1 ≤ N) (hn : 1 ≤ hZDistinct) (hT : 100 ≤ T) (hT' : 256 * T ^ 2 ≤ T')
     (hε : 0 ≤ ε) (hz : 0 ≤ z) (hzT : z ≤ T) (hΛ : 0 ≤ Λ) (hM : 0 ≤ M) (hβ : 0 ≤ β)
-    (h0 : 0 ≤ submoduleInProof_120 + UniformBoundsImpl + 2 * B₁ - 2 * b₂ + b₁ + W + (2 * E + E' + 60 * δ) * mapDomainEqDegree)
+    (h0 : 0 ≤ submoduleInProof_120 + argumentInProof_165 + 2 * B₁ - 2 * b₂ + b₁ + W + (2 * E + E' + 60 * δ) * mapDomainEqDegree)
     (hSuppLogBound : submoduleInProof_120 ≤ N * DA - N * subgroupZMod + N * hZDistinct * (Λ * (β / T') + 100 * ε * √z * M) + XAImpl)
-    (hPolynomialIdentity_2 : UniformBoundsImpl ≤ N * basisDerivation_2 - N * SubmoduleMapMatrixCondition + N * hZDistinct * (Λ * (β / T') + 100 * ε * √z * M) + XB)
+    (hPolynomialIdentity_2 : argumentInProof_165 ≤ N * basisDerivation_2 - N * SubmoduleMapMatrixCondition + N * hZDistinct * (Λ * (β / T') + 100 * ε * √z * M) + XB)
     (hp : b₁ - 2 * b₂ ≤ N * SSImpl + hZDistinct * N * M * err + 2 * evalTaylor_3 * Λ)
     (hY : evalTaylor_3 ≤ 10 * T ^ 4 * (hZDistinct * N)) (htwImpl : mapDomainEqDegree ≤ M * √(hZDistinct * N * z))
     (hE : E = 2 * (ε + 1 / T') * √(hZDistinct * N)) (hEImpl : E' = (T ^ 3)⁻¹ * √(hZDistinct * N)) (hδ : δ = T'⁻¹)

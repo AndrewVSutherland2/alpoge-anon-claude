@@ -91,16 +91,16 @@ theorem valuationLtOne_63 {s : FieldPointAbsoluteValueStrictData} {v : Valuation
   classical
   by_cases hx0 : x = 0
   · simp [hx0]
-  obtain ⟨K, π, hS, -, hValueNeZero, primrecSuccPolynomial, hvalImpl⟩ := hP.level {x}
+  obtain ⟨K, π, hS, -, argumentInProof_428, primrecSuccPolynomial, hvalImpl⟩ := hP.level {x}
   obtain ⟨n, hn⟩ := hvalImpl x (hS (by simp)) hx0
-  have hValuationEqZeroLtIff_5 : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hValueNeZero)
+  have hValuationEqZeroLtIff_5 : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428)
   have hn1 : 1 ≤ n := by
     by_contra h
     have h' : 1 ≤ s.v π ^ n := one_le_zpow_of_nonpos₀ hValuationEqZeroLtIff_5 primrecSuccPolynomial.le (by omega)
     rw [← hn] at h'
     exact absurd hx (not_lt.2 h')
   have hValuationEqZeroLtIff_4 : v (algebraMap AlgebraicClosureCarrier F π) = s.v π := hP.const π
-  have hIdealIdentity_10 : algebraMap AlgebraicClosureCarrier F π ≠ 0 := (map_ne_zero _).2 hValueNeZero
+  have hIdealIdentity_10 : algebraMap AlgebraicClosureCarrier F π ≠ 0 := (map_ne_zero _).2 argumentInProof_428
   have hle : v (x / algebraMap AlgebraicClosureCarrier F π) ≤ 1 := by
     rw [map_div₀, hValuationEqZeroLtIff_4, hn, div_le_one₀ hValuationEqZeroLtIff_5]
     calc s.v π ^ n ≤ s.v π ^ (1 : ℤ) := zpow_le_zpow_right_of_le_one₀ hValuationEqZeroLtIff_5 primrecSuccPolynomial.le hn1

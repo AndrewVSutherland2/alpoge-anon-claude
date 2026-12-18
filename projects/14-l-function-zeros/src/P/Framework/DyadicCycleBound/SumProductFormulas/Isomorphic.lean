@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules2
+public import P.Framework.DyadicCycleBound.SumProductFormulas.Pi2
 
 @[expose] public section
 
@@ -36,7 +36,7 @@ lemma MatrixPosCardBitsData.mono {ac : Bool → ValuationSubringValuationConditi
 
 variable {ac : X → Bool → ValuationSubringValuationCondition → Prop} {Pl : Fin (J + 1) → Type} [∀ j, Fintype (Pl j)]
 
-lemma MvPolynomialSubringCondition.isomorphicImpl {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
+lemma MvPolynomialSubringCondition.unique {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
   by_contra hNeInProof
   rcases Nat.lt_or_gt_of_ne hNeInProof with l | l
   · exact hj.2.resolve_left (by omega) (hi.1.mono (by omega))
@@ -80,7 +80,7 @@ lemma equivFinIdentity_2 (hγ : 1 ≤ γ) (h1 : card ValuationSubringValuationCo
     (Nat.mul_pos (Nat.two_pow_pos _) hγ)
   refine ⟨⟨j, (Fintype.equivFin _).symm ⟨_, (cardLtCardEquivFinLt hj).trans_le hc⟩⟩, canonicalHeightsIff.2 ⟨hj, by simp⟩, ?_⟩
   rintro ⟨j', x⟩ h
-  obtain rfl := Fin.ext (MvPolynomialSubringCondition.isomorphicImpl (canonicalHeightsIff.1 h).1 hj)
+  obtain rfl := Fin.ext (MvPolynomialSubringCondition.unique (canonicalHeightsIff.1 h).1 hj)
   simp only [Sigma.mk.injEq, heq_eq_eq, true_and]
   exact (Fintype.equivFin _).injective (Fin.ext (by simpa using (canonicalHeightsIff.1 h).2.symm))
 
@@ -118,10 +118,10 @@ lemma submoduleGtEquivFin {N q σ : ℕ} [Fact (2 ≤ q)] (ac : (R → F) → X 
         fun _ y => y (true, true))
   have AddValuationCondition := submoduleInProof_4.submoduleCard_2 fun y : (Σ j, Pl j) × Bool × Fin (2 ^ J * γ + 1) × V =>
     submoduleInProof_4.submoduleGt_11 (fun _ : Unit => (y.1.1, (Fintype.equivFin _ y.1.2).castLE (h2 _), y.2)) fun z => z ()
-  refine ((((submonoidInProof.comp (submoduleInProof_4.productSubmodules fun vb : X × Bool => submoduleInProof_4.submoduleGtAct (V := Option V) (σ := σ)
+  refine ((((submonoidInProof.comp (submoduleInProof_4.pi fun vb : X × Bool => submoduleInProof_4.submoduleGtAct (V := Option V) (σ := σ)
     (n := 2 ^ J * γ + 1) (by omega) (fun j => (vb.1, j, .inl vb.2)) fun j o =>
     (vb.1, j, .inr o))).comp
-    MvPolynomialIdealCondition).comp (submoduleInProof_4.productSubmodules fun j : Fin (J + 1) => submoduleInProof_4.submoduleGtAct (V := Bool × Fin (2 ^ J * γ + 1) × V) (σ := σ)
+    MvPolynomialIdealCondition).comp (submoduleInProof_4.pi fun j : Fin (J + 1) => submoduleInProof_4.submoduleGtAct (V := Bool × Fin (2 ^ J * γ + 1) × V) (σ := σ)
     (n := N) (by omega) (fun v => .inl (v, j)) fun v t => .inr ((v, t.1), t.2.1, some t.2.2))).comp
     AddValuationCondition).le ?_ ?_
   · have hJq : J + 1 ≤ q := by omega

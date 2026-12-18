@@ -10,7 +10,7 @@ import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SupportMonomialEq
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.PullEqFam
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SatTendstoAtTopCiSup
 import P.Framework.SubmoduleSystems.MeasuredSystems.RelIdentity
-import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.GaussianModels.StepRankIntegrals.RangeGtRel
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.RelLeENNReal
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PadicValIntBound
@@ -67,7 +67,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree)
   have hIntegrableOnEqBy : I ≤ T.o.pow Unit := hpure.1.2.1
   have hg : (toF (matrixInProof_31 u) : Matrix (Fin 2) (Fin 2) 𝔽).det ≠ 0 := by
     simp [matrixInProof_31, Matrix.det_fin_two]
-  set hTermAevalIdentity : M.Sub (Fin n) := 𝔟.supportMemIdeal (toF (matrixInProof_31 u)) n with hLogIdentity_41
+  set hTermAevalIdentity : M.Sub (Fin n) := 𝔟.truncComap (toF (matrixInProof_31 u)) n with hLogIdentity_41
   have hN : hTermAevalIdentity.map (BinaryForms.polyMulMatrix (Polynomial.X : 𝔽[X]) n n) ≤ hTermAevalIdentity := SaturatedFamily.chartMatrixLe 𝔟 hg Polynomial.X n
   have hMulIdentityIdentity_2 : FiniteMassSubmoduleSystem.rank hTermAevalIdentity = n * 𝔟.rank := SaturatedFamily.mulIdentity_17 𝔟 hg n
   have hfin : (Set.range z.step).Finite := rangeStep_8 hz
@@ -108,7 +108,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree)
       rw [hG', hToFEqSupportMonomial, SubmoduleSystem.Sub.hIdentity, ← BinaryForms.matrixIdentity_16, hprodImpl, BinaryForms.matrixEqOne_3, SubmoduleSystem.Sub.matrixEqS]
     have hJImpl : G'.map (BinaryForms.trunc 𝔽 n e) ≤ hTermAevalIdentity := by
       have hDetEqBy : G' ≤ (𝔟.b e).comap (BinaryForms.symPowMatrix (toF (matrixInProof_31 u)) e) := by
-        rw [← SubmoduleSystem.Sub.comapSubmoduleIff, hback]
+        rw [← SubmoduleSystem.Sub.comapIff, hback]
       exact le_trans (SubmoduleSystem.Sub.monoIdentity _ hDetEqBy) (le_iSup (fun e' =>
         ((𝔟.b e').comap (BinaryForms.symPowMatrix (toF (matrixInProof_31 u)) e')).map (BinaryForms.trunc 𝔽 n e')) e)
     have logHeightLeFinrank : BinaryForms.monomialRow (s - u, 1) e * F' = BinaryForms.monomialRow (s, 1) e := by
@@ -119,10 +119,10 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree)
       rw [← logHeightLeFinrank, ← B.xIdentity_19]
       exact (B.galoisConnectionInProof _).monotone_l (B.toLinearMapIdentity F' (𝔟.b e))
     have h3 := B.grpOverBound hFinitePlaceIdentity_6 hJImpl
-    set submoduleSystemSub_37 := B.optionEquivLeftEqAeval_3 (BinaryForms.monomialRow (s, 1) e) (B.grpOver (𝔟.b e)) with hDifferentiableOnIdentity
-    have hMatrixIdentity_54 : submoduleSystemSub_37 ∈ T.C Unit := B.matrixInProof_159 _ _ (B.hGrpOverIdentity (𝔟.b e)).1.1
-    have t1 : T.rel I N ≤ T.rel I (submoduleSystemSub_37 ⊔ T.scale ((w : ℕ) * (2 * R : ℝ)) I) +
-        T.rel (submoduleSystemSub_37 ⊔ T.scale ((w : ℕ) * (2 * R : ℝ)) I) N :=
+    set argumentInProof_393 := B.optionEquivLeftEqAeval_3 (BinaryForms.monomialRow (s, 1) e) (B.grpOver (𝔟.b e)) with hDifferentiableOnIdentity
+    have hMatrixIdentity_54 : argumentInProof_393 ∈ T.C Unit := B.matrixInProof_159 _ _ (B.hGrpOverIdentity (𝔟.b e)).1.1
+    have t1 : T.rel I N ≤ T.rel I (argumentInProof_393 ⊔ T.scale ((w : ℕ) * (2 * R : ℝ)) I) +
+        T.rel (argumentInProof_393 ⊔ T.scale ((w : ℕ) * (2 * R : ℝ)) I) N :=
       MeasuredSubmoduleSystem.relBound_2 _ _ _ _
     have hPadicValIntEqBy : T.scale ((w : ℕ) * (2 * R : ℝ)) I ≤ N := by
       refine le_trans ?_ hTraceIdentity
@@ -130,10 +130,10 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree)
         rw [hn]; push_cast; ring
       rw [hAlgebraMapEqAeval, e1]
       exact (T.monotoneInProof _ hpure.1.1 T.hSSIdentityMem).2 hIntegrableOnEqBy
-    have t2 : T.rel (submoduleSystemSub_37 ⊔ T.scale ((w : ℕ) * (2 * R : ℝ)) I) N ≤ T.rel ratFuncSubmodule_2 N := by
-      calc _ ≤ T.rel submoduleSystemSub_37 N + T.rel (T.scale ((w : ℕ) * (2 * R : ℝ)) I) N := by
-            simpa using RelAddEdistTheory.relBound_9 _ submoduleSystemSub_37 N _ N
-        _ = T.rel submoduleSystemSub_37 N := by rw [T.rel_eq_zero_of_le hPadicValIntEqBy, add_zero]
+    have t2 : T.rel (argumentInProof_393 ⊔ T.scale ((w : ℕ) * (2 * R : ℝ)) I) N ≤ T.rel ratFuncSubmodule_2 N := by
+      calc _ ≤ T.rel argumentInProof_393 N + T.rel (T.scale ((w : ℕ) * (2 * R : ℝ)) I) N := by
+            simpa using RelAddEdistTheory.relBound_9 _ argumentInProof_393 N _ N
+        _ = T.rel argumentInProof_393 N := by rw [T.rel_eq_zero_of_le hPadicValIntEqBy, add_zero]
         _ ≤ T.rel (ratFuncSubmodule_2 ⊔ Y) N := RelAddEdistTheory.relBound_3 _ (h2.trans h3) N
         _ ≤ T.rel ratFuncSubmodule_2 N + T.rel Y N := by simpa using RelAddEdistTheory.relBound_9 _ ratFuncSubmodule_2 N Y N
         _ = T.rel ratFuncSubmodule_2 N := by rw [T.rel_eq_zero_of_le hTraceIdentity, add_zero]

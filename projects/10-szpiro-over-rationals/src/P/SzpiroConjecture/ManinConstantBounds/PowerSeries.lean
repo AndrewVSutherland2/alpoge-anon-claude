@@ -126,9 +126,9 @@ theorem summableGtPowerSeries_3 {P Q : PowerSeries ℂ} {q : ℂ}
         (PowerSeries.coeff kl.1 P * q ^ kl.1) * (PowerSeries.coeff kl.2 Q * q ^ kl.2) := by
     intro n
     rw [PowerSeries.coeff_mul, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-    rw [← existsDenCast, pow_add]
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+    rw [← argumentInProof_398, pow_add]
     ring
   set f : ℕ → ℂ := fun n => PowerSeries.coeff n P * q ^ n
   set g : ℕ → ℂ := fun n => PowerSeries.coeff n Q * q ^ n

@@ -50,7 +50,7 @@ theorem subfieldWittVector (p : ℕ) [Fact p.Prime] (y : subgroupInProof ι κ �
   exact DepWittVectorTheory.wittVectorIffCoeff.1 ht v.1.2 v.2
 
 private theorem addBound_32 (hn : 0 < n) (l : subgroupInProof ι κ φ s) : subgroupInProof_11 ι κ φ n s l ≤ n := by
-  rcases l with m | c | castGt | maxScaledMinorRatio | u
+  rcases l with m | c | castGt | matrixMvPolynomial | u
   all_goals first | exact le_rfl | exact hn
 
 end chain
@@ -92,11 +92,11 @@ variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ}
 theorem univMemFilter (hs : 0 < s) : subgroupInProof_10 (ι := ι) (φ := φ) κ (⟨s - 1, by omega⟩ : Fin s) = Finset.univ := by
   ext l
   simp only [subgroupInProof_10, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
-  rcases l with m | c | castGt | maxScaledMinorRatio | u
+  rcases l with m | c | castGt | matrixMvPolynomial | u
   · trivial
   · trivial
   · trivial
-  · exact Fin.le_iff_val_le_val.2 (by have := maxScaledMinorRatio.1.isLt; simp only; omega)
+  · exact Fin.le_iff_val_le_val.2 (by have := matrixMvPolynomial.1.isLt; simp only; omega)
   · trivial
 
 

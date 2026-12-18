@@ -1,5 +1,5 @@
 import P.GaussianGeometryEstimates.LevelPackages.ValuationIdentity
-import P.GaussianGeometryEstimates.LevelPackages.RelativeInequalityAtGtInl
+import P.GaussianGeometryEstimates.LevelPackages.BoundsAndExistsShearRenaming
 
 open scoped NNReal BigOperators
 noncomputable section

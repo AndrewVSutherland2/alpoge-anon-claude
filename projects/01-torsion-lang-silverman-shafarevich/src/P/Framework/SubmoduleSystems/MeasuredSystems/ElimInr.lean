@@ -21,7 +21,7 @@ theorem elimInrEqInjective {n : ℕ} (x : Fin n → elimInr M) (T : M.Sub (Fin n
   refine ⟨g, g.elimBound ∘ e, rfl, g.injectiveElimBound.comp e.injective, range_comp_subset_range _ _, ?_, ?_⟩
   · rw [SubmoduleSystemSubElimInrDepthData.natDegreeIdentity, ← pullIdentity_9, Sum.elim_comp_map]
     rfl
-  · have h := comapSubmoduleEqS (f := Sum.map (id : Fin n → Fin n) e) (injective_id.sumMap e.injective) T
+  · have h := comapEqS (f := Sum.map (id : Fin n → Fin n) e) (injective_id.sumMap e.injective) T
     rw [← congrArg (Sub.map (selImpl R Sum.inl)) h, Sub.hIdentity, selIdentity]
     rfl
 
@@ -37,9 +37,9 @@ theorem submoduleMonoEq (A B : M.Sub ι) : mvPolynomialDistinct_8 c (A ⊓ B) = 
   Submodule.ext fun _ =>
     ⟨fun h => ⟨ValuationConditionConjCondition.mono h fun _ hω => hω.1, ValuationConditionConjCondition.mono h fun _ hω => hω.2⟩, fun h => ValuationConditionConjCondition.degreeOfLeN h.1 h.2⟩
 
-theorem comapSubmoduleEqComap_4 (t : Matrix κ ι R) (B : M.Sub κ) :
+theorem comapEqComap_4 (t : Matrix κ ι R) (B : M.Sub κ) :
     mvPolynomialDistinct_8 c (B.comap t) = (mvPolynomialDistinct_8 c B).comap (arithmeticAction (elimInr M →₀ R) t) :=
-  Submodule.ext fun v => by rw [Submodule.mem_comap, iffIff_9, iffIff_9, arithmeticActionEqComapSubmodule]
+  Submodule.ext fun v => by rw [Submodule.mem_comap, iffIff_9, iffIff_9, arithmeticActionEqComap]
 
 theorem arithmeticActionBound_2 (t : Matrix κ ι R) (A : M.Sub ι) :
     mvPolynomialDistinct_8 c (A.map t) ≤ (mvPolynomialDistinct_8 c A).map (arithmeticAction (elimInr M →₀ R) t) ⊔ mvPolynomialDistinct_8 c (⊥ : M.Sub κ) := by
@@ -47,7 +47,7 @@ theorem arithmeticActionBound_2 (t : Matrix κ ι R) (A : M.Sub ι) :
   obtain ⟨n, x, V, rfl⟩ := isUnitEqFinsupp v
   let T : M.Sub (Fin n ⊕ ι) := A.comap (selImpl R Sum.inr) ⊓ (⊥ : M.Sub κ).comap (Matrix.fromCols V (-t))
   have hT : ∀ a, a ∈ T.1 ↔ a ∘ Sum.inr ∈ A.1 ∧ arithmeticAction M.W V (a ∘ Sum.inl) - arithmeticAction M.W t (a ∘ Sum.inr) = 0 := fun a => by
-    refine and_congr Sub.comapSubmoduleIff_2 ?_
+    refine and_congr Sub.comapIff_2 ?_
     rw [SetLike.mem_coe, Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_6, arithmeticActionIdentity_11, sub_eq_add_neg]
     rfl
   obtain ⟨g, y, -, -, -, hform, hpre⟩ := elimInrEqInjective x T
@@ -67,10 +67,10 @@ theorem arithmeticActionBound_2 (t : Matrix κ ι R) (A : M.Sub ι) :
 def elimInr_67 (c : M.RealZMODCondition) : SubmoduleSystemSubSubmoduleData M (elimInr M →₀ R) where
   ψ := mvPolynomialDistinct_8 c
   subInProof_121 := submoduleMonoEq
-  hComapSubmoduleEqComap := comapSubmoduleEqComap_4
+  hComapSubmoduleEqComap := comapEqComap_4
   matrixSub_12 := arithmeticActionBound_2
 
-theorem iffHformComapSubmodule {A B : M.Sub ι} : mvPolynomialDistinct_8 c A ≤ mvPolynomialDistinct_8 c B ↔ c.le A B := by
+theorem iffHformComap {A B : M.Sub ι} : mvPolynomialDistinct_8 c A ≤ mvPolynomialDistinct_8 c B ↔ c.le A B := by
   refine ⟨fun h => ?_, fun h v hvImpl => ValuationConditionConjCondition.depthInProof_13 hvImpl (pullComap v h)⟩
   obtain ⟨g, y, hn, hy, hyg, hform, hpre⟩ := elimInrEqInjective (M := M) Fin.elim0 (A.comap (selImpl R Sum.inr))
   have hCoeffIdentity_5 : g.natDegreeIdentity = pull y A := by rw [hform, ← pullIdentity_9, Sum.elim_comp_inr]
@@ -85,6 +85,6 @@ theorem surjectiveIff (M : SubmoduleSystem.{u} R) (c : M.RealZMODCondition) : �
     (∀ ι [Fintype ι], Function.Surjective (φ.app ι)) ∧
     ∀ ι [Fintype ι] (A B : M.Sub ι), φ.app ι A ≤ φ.app ι B ↔ c.le A B :=
   ⟨(elimInr_67 c).cardIdentity, (elimInr_67 c).hom, fun _ _ => (elimInr_67 c).surjectiveApp,
-    fun _ _ _ _ => (elimInr_67 c).appIff.trans iffHformComapSubmodule⟩
+    fun _ _ _ _ => (elimInr_67 c).appIff.trans iffHformComap⟩
 
 end ArithmeticProofFramework.ElimCompMapPullTheory

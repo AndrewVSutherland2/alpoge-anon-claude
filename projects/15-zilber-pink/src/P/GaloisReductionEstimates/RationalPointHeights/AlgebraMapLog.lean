@@ -7,7 +7,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.UnionEqNumberField
 public import P.GaloisReductionEstimates.RationalPointHeights.MonoSubsetUnionLeft
 public import P.GaloisReductionEstimates.LiftingModels.EqvPiFinTwoEquiv
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -72,11 +72,11 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
     have h1 : dist y (D.adjoinMembershipZMod X) ≤ 2 * E + 30 * δ := distInProof_13
     linarith [dist_triangle y (D.adjoinMembershipZMod X) ŷ]
   have hAlgebraMapLeT : 0 ≤ w.algebraMapInProof := by linarith [w.algebraMapInProof_5.hundred]
-  have differentiableOnEqExp : 0 ≤ Real.log (100 * R / δ) :=
+  have argumentInProof_397 : 0 ≤ Real.log (100 * R / δ) :=
     Real.log_nonneg (by rw [le_div_iff₀ hδ]; nlinarith)
   have hB' : 0 ≤ 2 * B + 2 * B₁ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) := by
     have : 0 ≤ 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) := by
-      have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 100) hAlgebraMapLeT) (by linarith : (0:ℝ) ≤ R)) differentiableOnEqExp
+      have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 100) hAlgebraMapLeT) (by linarith : (0:ℝ) ≤ R)) argumentInProof_397
       exact this
     linarith
   have hwt : ∀ p : valuationSubringInProof L, 0 ≤ w.logCard p := fun p =>
@@ -141,4 +141,4 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
   linarith [key, h1, h2, h3, h4, h5, h6Impl]
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

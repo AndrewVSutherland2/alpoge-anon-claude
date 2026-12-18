@@ -21,9 +21,9 @@ theorem starIdentity_32 (y : MatrixMvPolynomialCondition D.n ℝ) (a : MatrixMvP
 theorem starIdentity_26 (Z a : MatrixMvPolynomialCondition D.n ℂ) : star (D.e2 Z *ᵥ a) = D.e2 (star Z) *ᵥ star a := by
   simp only [Dt.e2, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec, star_add, star_smul, starIdentity_18, star_inv₀, star_ofNat]
 theorem starInProof_5 (h : CutOutInWeightContainsSpecial D x) : CutOutInWeightContainsSpecial D (star x) := fun y hy => by rw [← starIdentity_38, h y hy, star_zero]
-theorem xEqZero_40 (h : CutOutInWeightContainsSpecial D x) (e : star x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ x = 0) : x = 0 := by_contra fun z => by
+theorem xEqZero_40 (h : CutOutInWeightContainsSpecial D x) (e : star x ⬝ᵥ killingMatrix D.L ℂ *ᵥ x = 0) : x = 0 := by_contra fun z => by
   have := (ofRealPosDef D.mem.2).dotProduct_mulVec_pos z
-  have q : ofRealHom.mapMatrix (D.summableGtExp D.y₀) = -(isKillingDistinct D.L ℂ * (1 + (D.ofRealIdentity_2 D.y₀ ^ 2 + D.ofRealIdentity_2 D.y₀ ^ 2))) := by
+  have q : ofRealHom.mapMatrix (D.summableGtExp D.y₀) = -(killingMatrix D.L ℂ * (1 + (D.ofRealIdentity_2 D.y₀ ^ 2 + D.ofRealIdentity_2 D.y₀ ^ 2))) := by
     rw [Dt.summableGtExp, two_smul, Dt.ofRealIdentity_2, comapIdentityEqOfRealHom, ofRealIdentity_10]
     simp only [map_neg, map_mul, map_add, map_one, map_pow]; rfl
   replace this := this.trans_eq (congrArg (star x ⬝ᵥ · *ᵥ x) q)

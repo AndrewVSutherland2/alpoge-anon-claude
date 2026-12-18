@@ -77,7 +77,7 @@ theorem spaceEqCons (C : Cone N n) {y : Space N} (V : Fin n → Space N)
   have hψ : AnalyticAt ℂ (fun t : Space n => P.symm (t, 0)) 0 :=
     AnalyticAt.comp (g := P.symm) (f := fun t : Space n => (t, (0 : Space C.naturalInProof_8))) (x := 0) hsymm hAnalyticAtEqAnalyticAtId_2
   have hEvalSubringEqZero : AnalyticAt ℂ χ 0 := (analyticAt_const.add (Φ'.analyticAt _)).comp hψ
-  have hValueEqZero_20 : χ 0 = y := by
+  have argumentInProof_422 : χ 0 = y := by
     show Φ (P.symm ((0 : Space n), (0 : Space C.naturalInProof_8))) = y
     rw [Prod.mk_zero_zero, hP0, mvPowerSeriesConstantCoeff_4]
   have hinv : HasStrictFDerivAt P.symm (e.symm : (Space n × Space C.naturalInProof_8) →L[ℂ] (Space n × Space C.naturalInProof_8)) 0 := by
@@ -95,7 +95,7 @@ theorem spaceEqCons (C : Cone N n) {y : Space N} (V : Fin n → Space N)
     (hΦ _).hasFDerivAt.comp (0 : Space n) hHasFDerivAtEqDifferentiableAt_2
   have matrixInProof_954 : spaceInProof χ 0 = Fin.cons y V := by
     unfold spaceInProof
-    rw [hValueEqZero_20, hD.fderiv]
+    rw [argumentInProof_422, hD.fderiv]
     congr 1
     funext j
     simp [Φ', e, hA, tendstoGtAtTop_3, Pi.single_apply, ite_smul]
@@ -104,7 +104,7 @@ theorem spaceEqCons (C : Cone N n) {y : Space N} (V : Fin n → Space N)
   have hFMemDep : ∀ᶠ t in 𝓝 (0 : Space n), F (χ t) = 0 := hT.mono fun t httImpl => by
     have := P.right_inv httImpl
     exact congrArg Prod.snd this
-  have hUMembership_2 : Tendsto χ (𝓝 0) (𝓝 y) := hValueEqZero_20 ▸ hEvalSubringEqZero.continuousAt.tendsto
+  have hUMembership_2 : Tendsto χ (𝓝 0) (𝓝 y) := argumentInProof_422 ▸ hEvalSubringEqZero.continuousAt.tendsto
   have hpts : ∀ᶠ t in 𝓝 (0 : Space n), χ t ∈ C.pts :=
     ((hUMembership_2.eventually hloc).and hFMemDep).mono fun t h => h.1 fun a => congrFun h.2 a
   have hcont : ContinuousAt (fun t => spaceInProof χ t) 0 := by

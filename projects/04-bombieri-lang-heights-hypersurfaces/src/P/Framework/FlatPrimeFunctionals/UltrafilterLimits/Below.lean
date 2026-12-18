@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 
 @[expose] public section
 
@@ -45,8 +45,8 @@ theorem toBlocksIdentity_13 (h : IsRowAllocation (s.directSum s').v sh w) :
     zero_add]
   rfl
 
-variable [DecidableEq ρ] [DecidableEq ρ'] (haddImpl : IsAdmissibleLocalCondition I E J) (hs : s.IsAdmissible (LocalImpl I E))
-  (hs' : s'.IsAdmissible (LocalImpl I E))
+variable [DecidableEq ρ] [DecidableEq ρ'] (haddImpl : IsAdmissibleLocalCondition I E J) (hs : s.IsAdmissible (IsStepFiltration I E))
+  (hs' : s'.IsAdmissible (IsStepFiltration I E))
 include haddImpl hs hs'
 
 theorem inlGt_10 (h : IsShiftSubgradient J (s.directSum s') sh) : IsShiftSubgradient J s fun i => sh (.inl i) := fun β => by
@@ -86,12 +86,12 @@ theorem matrixEqZero_125 [Fintype ρ] [DecidableEq ρ] {sh : ρ → ℝ} {w : Ma
   · simp [off j i hij]
 
 theorem belowWittVector [Fintype ρ] [DecidableEq ρ] (hdiag : LocalWittVectorCondition I E J) {x : ρ → PartitionPath BinaryIndex}
-    (hx : ∀ j, LocalImpl I E (x j)) (β : ρ → ℝ) : BelowInProof J W (FilteredColumnSystem.identitySystem x β) (W * ∑ j, β j) := fun sh w _ hw => by
+    (hx : ∀ j, IsStepFiltration I E (x j)) (β : ρ → ℝ) : BelowInProof J W (FilteredColumnSystem.identitySystem x β) (W * ∑ j, β j) := fun sh w _ hw => by
   have : logWeightPlusEntropy (FilteredColumnSystem.identitySystem x β).v w = 0 := matrixEqZero_125 hw
   rw [this, hdiag x β hx, add_zero]
 
 theorem rLeLog {P : Finset ℕ} {Δ : ℕ → ColumnFunctional BinaryIndex} : IsAdmissibleLocalCondition_2 I E J P Δ ↔
-    ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ), s.IsAdmissible (LocalImpl I E) →
+    ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ), s.IsAdmissible (IsStepFiltration I E) →
       ∀ r, BelowInProof J (∑ ℓ ∈ P, Real.log ℓ) s r → r ≤ ∑ ℓ ∈ P, Real.log ℓ * Δ ℓ s := by
   constructor
   · intro h ρ κ _ _ _ s hs r hr

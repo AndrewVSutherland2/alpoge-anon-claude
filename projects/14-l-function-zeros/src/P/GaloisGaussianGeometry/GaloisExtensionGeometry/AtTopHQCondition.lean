@@ -13,7 +13,7 @@ def sizeCarrier_5 (g : Equiv.Perm (SampleSpace MixedAlphabetIndex)) (ω : Sample
   if (Nat.unpair n.2).1 = 0 then (g (MixedAlphabetIndex.finrankBound 0 ω) (n.1, (Nat.unpair n.2).2) : Fin (n.1 + 2))
   else (ω n : Fin (n.1 + 2))
 
-theorem artinLSeriesEq_10 (ω : SampleSpace MixedAlphabetIndex) {n n' : MixedAlphabetIndex} (h : n = n') : (ω n : ℕ) = (ω n' : ℕ) := by
+theorem coe_apply_congr (ω : SampleSpace MixedAlphabetIndex) {n n' : MixedAlphabetIndex} (h : n = n') : (ω n : ℕ) = (ω n' : ℕ) := by
   subst h; rfl
 
 theorem unpairIdentity_4 (m : MixedAlphabetIndex) : Nat.unpair (MixedAlphabetIndex.supIdentity 0 m).2 = (0, m.2) := Nat.unpair_pair 0 m.2
@@ -32,7 +32,7 @@ theorem finrankBoundIdentity_52 (g : Equiv.Perm (SampleSpace MixedAlphabetIndex)
   have h0 : (Nat.unpair (MixedAlphabetIndex.supIdentity 0 m).2).1 = 0 := by rw [unpairIdentity_4]
   unfold sizeCarrier_5
   rw [if_pos h0]
-  exact artinLSeriesEq_10 _ (by rw [unpairIdentity_4]; rfl)
+  exact coe_apply_congr _ (by rw [unpairIdentity_4]; rfl)
 
 theorem sizeCarrierIdentity_6 (g : Equiv.Perm (SampleSpace MixedAlphabetIndex)) (ω : SampleSpace MixedAlphabetIndex) {n : MixedAlphabetIndex} (h : (Nat.unpair n.2).1 ≠ 0) :
     sizeCarrier_5 g ω n = ω n := by
@@ -44,7 +44,7 @@ theorem sizeCarrierEqFinrankBound (g : Equiv.Perm (SampleSpace MixedAlphabetInde
   have this : ((MixedAlphabetIndex.finrankBound 0 (sizeCarrier_5 g ω)) (n.1, (Nat.unpair n.2).2) : ℕ) =
       (g (MixedAlphabetIndex.finrankBound 0 ω) (n.1, (Nat.unpair n.2).2) : ℕ) := by rw [finrankBoundIdentity_52]
   rw [← this]
-  exact artinLSeriesEq_10 _ (supIdentityEqN h).symm
+  exact coe_apply_congr _ (supIdentityEqN h).symm
 
 theorem sizeCarrierIdentity_5 (g : Equiv.Perm (SampleSpace MixedAlphabetIndex)) (ω : SampleSpace MixedAlphabetIndex) (hg : g (MixedAlphabetIndex.finrankBound 0 ω) = MixedAlphabetIndex.finrankBound 0 ω) :
     sizeCarrier_5 g ω = ω := by
@@ -52,7 +52,7 @@ theorem sizeCarrierIdentity_5 (g : Equiv.Perm (SampleSpace MixedAlphabetIndex)) 
   by_cases h : (Nat.unpair n.2).1 = 0
   · apply Fin.ext
     rw [sizeCarrierEqFinrankBound g ω h, hg]
-    exact artinLSeriesEq_10 _ (supIdentityEqN h)
+    exact coe_apply_congr _ (supIdentityEqN h)
   · exact sizeCarrierIdentity_6 g ω h
 
 theorem sizeCarrierIdentity_7 (g g' : Equiv.Perm (SampleSpace MixedAlphabetIndex)) (ω : SampleSpace MixedAlphabetIndex) :
@@ -120,7 +120,7 @@ theorem renamingEquivPerm_4 {g : Equiv.Perm (SampleSpace MixedAlphabetIndex)} {I
         hn (Finset.mem_image.2 ⟨_, hm, supIdentityEqN h⟩)
       apply Fin.ext
       rw [sizeCarrierEqFinrankBound g ω h, iffElimCondition.1 (hg.1 (MixedAlphabetIndex.finrankBound 0 ω)) _ hm]
-      exact artinLSeriesEq_10 _ (supIdentityEqN h)
+      exact coe_apply_congr _ (supIdentityEqN h)
     · exact sizeCarrierIdentity_6 g ω h
   · show sizeCarrier_5 g ω n = sizeCarrier_5 g ω' n
     obtain ⟨m, hm, rfl⟩ := Finset.mem_image.1 hn
@@ -131,7 +131,7 @@ theorem renamingEquivPerm_4 {g : Equiv.Perm (SampleSpace MixedAlphabetIndex)} {I
     apply Fin.ext
     rw [sizeCarrierEqFinrankBound g ω h0, sizeCarrierEqFinrankBound g ω' h0]
     have hmm : ((MixedAlphabetIndex.supIdentity 0 m).1, (Nat.unpair (MixedAlphabetIndex.supIdentity 0 m).2).2) = m := by rw [unpairIdentity_4]; rfl
-    rw [artinLSeriesEq_10 _ hmm, artinLSeriesEq_10 _ hmm, hgm m hm]
+    rw [coe_apply_congr _ hmm, coe_apply_congr _ hmm, hgm m hm]
 
 theorem renamingConditionEquivPerm (g : renamingGroup MixedAlphabetIndex) : IsRenaming (equivPerm_14 g.1) := by
   obtain ⟨I, hI⟩ := g.2
@@ -178,7 +178,7 @@ theorem mulEqSupIdentity {I : Finset MixedAlphabetIndex} {g : renamingGroup Mixe
       rfl
     have hg' := valuationBoundIff.1 (hg.2 _ _ sinInProof_4) _ hI
     rw [hg', sizeCarrierEqFinrankBound g.1 ω h0]
-    exact artinLSeriesEq_10 _ (MixedAlphabetIndex.supIdentityIff (hn.trans (supIdentityEqN h0).symm)).2
+    exact coe_apply_congr _ (MixedAlphabetIndex.supIdentityIff (hn.trans (supIdentityEqN h0).symm)).2
   ·
     rw [iffElimCondition.1 (hg.1 (s.1⁻¹ ω)) _ hI, hsi, Equiv.apply_symm_apply]
     by_cases h0 : (Nat.unpair n.2).1 = 0
@@ -189,7 +189,7 @@ theorem mulEqSupIdentity {I : Finset MixedAlphabetIndex} {g : renamingGroup Mixe
           (Equiv.symm_apply_eq σ).2 (by rw [hσ _ hm, supIdentityEqN h0])
         rw [this]; exact hm
       rw [sizeCarrierEqFinrankBound g.1 ω h0, iffElimCondition.1 (hg.1 (MixedAlphabetIndex.finrankBound 0 ω)) _ hm]
-      exact artinLSeriesEq_10 _ (supIdentityEqN h0).symm
+      exact coe_apply_congr _ (supIdentityEqN h0).symm
     · rw [sizeCarrierIdentity_6 g.1 ω h0]
 
 def AtTopHQCondition (I : Finset MixedAlphabetIndex) : Prop := ∀ n ∈ I, ∀ m, MixedAlphabetIndex.supIdentity 0 m ≠ n

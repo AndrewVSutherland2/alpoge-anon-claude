@@ -35,14 +35,14 @@ def mvPolynomialInProof_104 {σ : Type} {r : ℕ} (𝓛 : IsAlgClosedCharZeroCon
 
 def MatrixSpanCondition : Prop := MvPolynomialBoundedDegreeCondition → ∀ (σ γ' : Type) [Fintype σ] [DecidableEq σ] [Fintype γ'] (s r r' g D W l' : ℕ)
   (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (ε : Fin s ≃ σ) (c' : γ' → ℚ) (x : σ ⊕ Fin r → ℚ) V A (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ)
-  (span : σ → Fin 𝓛.s ⊕ Fin r'), 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A → r' ≤ card σ →
+  (span : σ → Fin 𝓛.s ⊕ Fin r'), 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A → r' ≤ card σ →
   (∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) →
   let P := aevalMatrixDependent 𝓛 ε W D l' x V A ν span
   P.Finite ∧ P.ncard ≤ arithmeticVariants_5 (card σ + r) 𝓛.s W ∧
     ∀ y ∈ P, QuotOfSize (arithmeticVariants_4 (card σ + r) g W D l') (Sum.elim (Sum.elim 𝓛.c c') x) y
 
-def RelativeInequalityAtBoundedDegree : Prop := ∀ (σ γ' : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c' : γ' → ℚ)
-  (x : σ ⊕ Fin r → ℚ) V A, 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A → (∀ i, Bounded g (mvPolynomialInProof_104 𝓛 γ' i)) ∧
+def EtalePointTangentFramesBoundedDegree : Prop := ∀ (σ γ' : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c' : γ' → ℚ)
+  (x : σ ⊕ Fin r → ℚ) V A, 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A → (∀ i, Bounded g (mvPolynomialInProof_104 𝓛 γ' i)) ∧
     AevalPderivCondition (Finset.univ.map (𝓛.e.trans (Function.Embedding.inl)))
       (fun i => subst (Sum.elim 𝓛.c c') (mvPolynomialInProof_104 𝓛 γ' i)) x
 
@@ -68,11 +68,11 @@ def ArithmeticVariantsCondition_99 : Prop := ∀ a g N s' W D l' : ℕ, N ≤ a 
     arithmeticVariants_3 N s' W + 3 * (N + 1) ^ 2 + 4 ≤ arithmeticVariants_36 a g ∧ 4 * (W + 1) * (D + l' + N + 2) ≤ arithmeticVariants_36 a g ∧
     arithmeticVariants_36 a g ≤ arithmeticInProof a g
 
-def MatrixConditionCondition_3 : Prop := MatrixRelativeInequalityAtCondition → MvPolynomialQuotOfSizeCondition → EtaleCoordinatesEvalIdentity → EtaleCoordinatesCardCondition_2 → EtaleCoordinatesShiftCondition →
+def MatrixConditionCondition_3 : Prop := MatrixEtalePointTangentFramesCondition → MvPolynomialQuotOfSizeCondition → EtaleCoordinatesEvalIdentity → EtaleCoordinatesCardCondition_2 → EtaleCoordinatesShiftCondition →
   MatrixSpanCondition
 def MatrixConditionCondition_4 : Prop := MvPolynomialBoundedDegreeCondition → NumDenCondition → MatrixCondition_10 → MatrixCondition_11 → MatrixCondition_12 → EtaleCoordinatesEvalIdentity →
   ModelIdealCondition_7
-def ArithmeticVariantsCondition_101 : Prop := RelativeInequalityAtBoundedDegree → MatrixSpanCondition → MatrixVecMulCondition → EtaleCoordinatesShiftCondition → ModelIdealCondition_7 → ArithmeticVariantsCondition_99 →
+def ArithmeticVariantsCondition_101 : Prop := EtalePointTangentFramesBoundedDegree → MatrixSpanCondition → MatrixVecMulCondition → EtaleCoordinatesShiftCondition → ModelIdealCondition_7 → ArithmeticVariantsCondition_99 →
   ArithmeticRelativeFormCondition
 
 end Arithmetic.Variants.Toolkit.ChartSizes

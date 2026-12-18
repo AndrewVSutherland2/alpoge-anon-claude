@@ -70,7 +70,7 @@ structure SubfieldSubringMassModulesData (m : ℕ) {M : FiniteMassSubmoduleSyste
   matrixEqTop : ∀ C C' : subringInProof_5 p m, AtTopCondition_4 C → AtTopCondition_4 C' → conePairing (ζ C) (ζ C') = κ * logbToAddSubgroup ⊤ (C ⊔ C')
 
 structure SubfieldSubringFlatModulesData (m : ℕ) {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (κ : ℝ) (ζ : subringInProof_5 p m → M.F) : Prop extends SubfieldSubringMassModulesData m κ ζ where
-  flat : ∀ g, SmulBoxMatrixInfixlData {y | Cone (ζ '' {N | ArithmeticCondition g N}) y}
+  flat : ∀ g, IsPairingAdditiveCone {y | Cone (ζ '' {N | ArithmeticCondition g N}) y}
   normal : ∀ g y, Cone (ζ '' {N | ArithmeticCondition g N}) y → SubMatrixLowRelEqCases y
   base : ∀ g, submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 (ζ (.span _ {ResidueGeometry.column g 0})) (ζ (subringInProof_63 g 1)) (ζ (.span _ {ResidueGeometry.column g 1}))) =
     submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 (ζ (subringInProof_63 g 0)) (ζ (.span _ {ResidueGeometry.column g 0 + ResidueGeometry.column g 1})) (ζ (.span _ {ResidueGeometry.column g 1})))

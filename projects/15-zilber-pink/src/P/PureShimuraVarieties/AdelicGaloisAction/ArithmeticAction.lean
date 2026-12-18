@@ -14,7 +14,7 @@ open InvariantKernel (matrixInProof_8)
 variable {n : ℕ} (L : LieLattice n) (S : Submodule ℂ (MatrixMvPolynomialCondition n ℂ))
 
 abbrev colIdentity (a b : MatrixMvPolynomialCondition n ℂ) : MatrixMvPolynomialCondition n ℂ := ad L ℂ a *ᵥ b
-abbrev lamNeZero_2 (a b : MatrixMvPolynomialCondition n ℂ) : ℂ := a ⬝ᵥ isKillingDistinct L ℂ *ᵥ b
+abbrev lamNeZero_2 (a b : MatrixMvPolynomialCondition n ℂ) : ℂ := a ⬝ᵥ killingMatrix L ℂ *ᵥ b
 structure SubringCoeffCondition : Prop where
   sub : ∀ a ∈ S, ∀ b ∈ S, colIdentity L a b ∈ S
   mapsToIdentity : ∀ x, (∀ a ∈ S, colIdentity L a x = 0) → ∀ a ∈ S, lamNeZero_2 L x a = 0
@@ -29,7 +29,7 @@ structure subalgebraValuationSubring (e : FlipCondition n ℂ) : Prop where
 variable {L S} {e e' ω : FlipCondition n ℂ} {a b x : MatrixMvPolynomialCondition n ℂ}
 theorem colIdentityIdentity_22 (a b x : MatrixMvPolynomialCondition n ℂ) : lamNeZero_2 L (colIdentity L a b) x = lamNeZero_2 L a (colIdentity L b x) := by
   rw [lamNeZero_2, colIdentity, mulVecDotProductEq, neg_dotProduct, vecMulTransposeDotProductMulVecEq, neg_neg]
-theorem mulIff_9 : eᵀ * isKillingDistinct L ℂ = isKillingDistinct L ℂ * e' ↔ ∀ a b, lamNeZero_2 L (e *ᵥ a) b = lamNeZero_2 L a (e' *ᵥ b) := by
+theorem mulIff_9 : eᵀ * killingMatrix L ℂ = killingMatrix L ℂ * e' ↔ ∀ a b, lamNeZero_2 L (e *ᵥ a) b = lamNeZero_2 L a (e' *ᵥ b) := by
   simp only [lamNeZero_2, ← vecMul_transpose e, ← dotProduct_mulVec, mulVec_mulVec]
   exact ⟨fun h _ _ => by rw [h], mvPolynomialIdentity_4⟩
 theorem minimalIff_2 (i : e * e = e) (s : ∀ a b, lamNeZero_2 L (e *ᵥ a) b = lamNeZero_2 L a (e *ᵥ b)) : Minimal (fun V : Submodule ℂ _ =>
@@ -78,19 +78,19 @@ theorem detEqMatrix_2 (T : FlipCondition n ℂ) (t : ∀ b, e *ᵥ b = b → e *
 variable (s : SubringCoeffCondition L S)
 include s
 theorem mulEqZero (u : e *ᵥ a = a) (k : ∀ b, e *ᵥ b = b → lamNeZero_2 L a b = 0) : a = 0 := s.mulEqZero fun b => by rw [← u, h.mulBoundInProof, k _ (h.eeImpl b)]
-theorem arithmeticActionImpl (N : ∀ b ∈ S, colIdentity L a b ∈ S) (u : e *ᵥ b = b) : colIdentity L a b = colIdentity L (e *ᵥ a) b :=
+theorem ad_apply_eq_ad_proj_apply (N : ∀ b ∈ S, colIdentity L a b ∈ S) (u : e *ᵥ b = b) : colIdentity L a b = colIdentity L (e *ᵥ a) b :=
   sub_eq_zero.1 (s.aEqZero_2 (sub_mem (N b (u ▸ h.le b)) (s.sub _ (h.le a) _ (u ▸ h.le b))) fun x v => (sub_dotProduct _ _ _).trans
     (sub_eq_zero.2 ((colIdentityIdentity_22 _ _ _).trans (Eq.symm ((colIdentityIdentity_22 _ _ _).trans (by
       rw [h.mulBoundInProof, colIdentity, mulVecDotProductEq b, mulVec_neg, h.colLeSpan x v b u]))))))
 theorem inlEqMvPolynomial (N : ∀ b ∈ S, colIdentity L a b ∈ S) (u : e *ᵥ b = b) : e *ᵥ colIdentity L a b = colIdentity L a b := by
-  rw [h.arithmeticActionImpl s N u, h.colLeSpan _ (h.le a) b u]
+  rw [h.ad_apply_eq_ad_proj_apply s N u, h.colLeSpan _ (h.le a) b u]
 theorem specIdentity_2 (N : ∀ b ∈ S, colIdentity L a b ∈ S) (x : MatrixMvPolynomialCondition n ℂ) : e *ᵥ colIdentity L a x = colIdentity L a (e *ᵥ x) := s.ext fun b => by
   rw [← h.inlEqMvPolynomial s N (h.eeImpl x), h.mulBoundInProof, h.mulBoundInProof, lamNeZero_2, lamNeZero_2, vecMulTransposeDotProductMulVecEq, vecMulTransposeDotProductMulVecEq]
   exact congrArg Neg.neg ((congrArg (lamNeZero_2 L x) (h.inlEqMvPolynomial s N (h.eeImpl b)).symm).trans (h.mulBoundInProof _ _).symm)
 theorem hom (N : ∀ b ∈ S, colIdentity L a b ∈ S) (x : MatrixMvPolynomialCondition n ℂ) : e *ᵥ colIdentity L a x = colIdentity L (e *ᵥ a) (e *ᵥ x) := by
-  rw [h.specIdentity_2 s N, h.arithmeticActionImpl s N (h.eeImpl x)]
+  rw [h.specIdentity_2 s N, h.ad_apply_eq_ad_proj_apply s N (h.eeImpl x)]
 theorem xEqZero_6 (u : e *ᵥ x = x) (k : ∀ b, e *ᵥ b = b → colIdentity L b x = 0) : x = 0 :=
-  s.aEqZero_2 (u ▸ h.le x) (s.mapsToIdentity x fun a v => (h.arithmeticActionImpl s (s.sub a v) u).trans (k _ (h.eeImpl a)))
+  s.aEqZero_2 (u ▸ h.le x) (s.mapsToIdentity x fun a v => (h.ad_apply_eq_ad_proj_apply s (s.sub a v) u).trans (k _ (h.eeImpl a)))
 theorem cenImpl (c : ω ∈ prodGt L ℂ) (o : ∀ a ∈ S, ω *ᵥ a ∈ S) : ∃ z : ℂ, ω * e = z • e ∧ e * ω = z • e := by
   have k : ∀ a b, ω *ᵥ colIdentity L a b = colIdentity L a (ω *ᵥ b) := fun a b => by rw [colIdentity, colIdentity, mulVec_mulVec, mulVec_mulVec, mvPolynomialIff_2.1 c]
   have l : ∀ b, e *ᵥ b = b → e *ᵥ ω *ᵥ b = ω *ᵥ b := fun b u => sub_eq_zero.1 (s.aEqZero_2 (sub_mem (h.le _) (o b (u ▸ h.le b)))
@@ -109,7 +109,7 @@ theorem supportIdentity (h' : subalgebraValuationSubring L S e') (d : e ≠ e') 
   refine ext_iff_mulVec.2 fun a => (mulVec_mulVec _ _ _).symm.trans ((h.xEqZero_6 s (h.eeImpl _) fun b u => by_contra fun z => d
     (ext_iff_mulVec.2 fun v => s.ext fun w => ?_)).trans (zero_mulVec a).symm)
   have u1 := h.colLeSpan _ (h'.le a) b u
-  rw [colIdentity, mulVecDotProductEq, neg_eq_zero, ← colIdentity, ← h.arithmeticActionImpl s (s.sub _ (h'.le a)) u] at z
+  rw [colIdentity, mulVecDotProductEq, neg_eq_zero, ← colIdentity, ← h.ad_apply_eq_ad_proj_apply s (s.sub _ (h'.le a)) u] at z
   have primrecGtUnpair : e' *ᵥ colIdentity L (e' *ᵥ a) b = colIdentity L (e' *ᵥ a) b := by
     rw [colIdentity, mulVecDotProductEq, mulVec_neg, h'.colLeSpan b (u ▸ h.le b) _ (h'.eeImpl a)]
   rw [← k h h' _ u1 primrecGtUnpair z, h'.mulBoundInProof, h.mulBoundInProof, k h' h _ primrecGtUnpair u1 z, h'.mulBoundInProof]
@@ -155,7 +155,7 @@ theorem colIdentity_2 {m : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (x : MatrixMvPo
   funext fun i => (σ : ℂ →+* ℂ).map_mulVec A x i
 theorem matrixIdentity_94 {m : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) : (matrixInProof_8 A).map σ = matrixInProof_8 A := Matrix.ext fun _ _ => map_ratCast σ _
 theorem mulVecDotProduct {P : MatrixMvPolynomialCondition n ℂ → Prop} (h : ∀ x, P (σ ∘ x)) (x : MatrixMvPolynomialCondition n ℂ) : P x := unfoldIfNeg σ x ▸ h _
-theorem mulVecDotProductEq_12 (a b : MatrixMvPolynomialCondition n ℂ) : lamNeZero_2 L (σ ∘ a) (σ ∘ b) = σ (lamNeZero_2 L a b) := by simp [isKillingDistinct, mulVec, dotProduct]
+theorem mulVecDotProductEq_12 (a b : MatrixMvPolynomialCondition n ℂ) : lamNeZero_2 L (σ ∘ a) (σ ∘ b) = σ (lamNeZero_2 L a b) := by simp [killingMatrix, mulVec, dotProduct]
 theorem integralBoundMembership_2 {W : CoeffConstantZeroCondition n} (h : x ∈ integralBound W) : σ ∘ x ∈ integralBound W :=
   toCMemIntegralBound.2 fun φ => toCMemIntegralBound.1 h (φ.comp σ.toRingHom.toRatAlgHom.toLinearMap)
 theorem subalgebraValuationSubring.map (h : subalgebraValuationSubring L S e) (c : ∀ τ : ℂ ≃+* ℂ, ∀ a ∈ S, τ ∘ a ∈ S) : subalgebraValuationSubring L S (e.map σ) :=
@@ -196,10 +196,10 @@ theorem endIsSemisimpleOfSquarefreeAevalEq (h : D.SubSubmoduleCondition W y) (d 
   have u : ∀ a, starRingAut ∘ (matrixInProof_21 D.L (comapIdentity y) *ᵥ a) = matrixInProof_21 D.L (comapIdentity y) *ᵥ starRingAut ∘ a := fun a => by
     rw [colIdentity_2, t]
     exact congrArg (· *ᵥ _) (Matrix.ext fun _ _ => conj_ofReal _)
-  refine ⟨integralBoundMembership h.2.1, fun x k => (integralBoundLeLinearMap (S := LinearMap.ker (toBilin' (isKillingDistinct D.L ℂ) x))).2 ?_ |>.trans' le_rfl |> fun l a m =>
+  refine ⟨integralBoundMembership h.2.1, fun x k => (integralBoundLeLinearMap (S := LinearMap.ker (toBilin' (killingMatrix D.L ℂ) x))).2 ?_ |>.trans' le_rfl |> fun l a m =>
     (toBilin'_apply' _ _ _).symm.trans (l m), fun a => matrixInProof_21 D.L (comapIdentity y) *ᵥ starRingAut ∘ a, fun a b => ?_,
     fun a m => integralBoundBound (fun b v => ?_) _ (integralBoundMembership_2 _ m), fun a k => by_contra fun z => ?_⟩
-  · refine fun a m => (Submodule.span_le (p := ((LinearMap.ker (toBilin' (isKillingDistinct D.L ℂ) x)).restrictScalars ℚ).comap (linearMapCompLeft D.n))).2 ?_ (d m)
+  · refine fun a m => (Submodule.span_le (p := ((LinearMap.ker (toBilin' (killingMatrix D.L ℂ) x)).restrictScalars ℚ).comap (linearMapCompLeft D.n))).2 ?_ (d m)
     rintro _ ⟨a, u, b, -, rfl⟩
     refine (toBilin'_apply' _ _ _).trans ?_
     rw [algebraMapMapMulVecEq, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, show _ *ᵥ x = 0 from k _ (qParamIff u), zero_dotProduct]

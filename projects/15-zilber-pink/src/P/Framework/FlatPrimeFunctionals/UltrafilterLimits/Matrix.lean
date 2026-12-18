@@ -21,7 +21,7 @@ private theorem leRflIsEmptyElim {ρ κ : Type} [Fintype ρ] [IsEmpty ρ] [Finty
   ⟨⟨fun _ _ => le_rfl, fun _ _ _ => rfl, isEmptyElim, fun _ => by simp⟩, fun β => by simp [hJImpl]⟩
 
 private theorem FlatVleftIntegralUltrafilterData.eNNRealBound_5 (Φ : FlatVleftIntegralUltrafilterData F I E) {ρ κ : Type} [Fintype ρ] [DecidableEq ρ]
-    [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) :
+    [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) :
     ∃ sh w, IsRowAllocation s.v sh w ∧ IsShiftSubgradient Φ.q s sh := by
   rcases isEmpty_or_nonempty ρ with hρ | hρ
   · exact ⟨0, 0, leRflIsEmptyElim fun β =>
@@ -62,7 +62,7 @@ private theorem inlEqCard {ρ κ ρ' κ' : Type} [Fintype ρ] [Fintype κ] [Fint
 
 private theorem FlatVleftIntegralUltrafilterData.cardLeAdd_10 (Φ : FlatVleftIntegralUltrafilterData F I E) {ρ κ ρ' κ' : Type} [Fintype ρ]
     [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ'] [Fintype κ'] {s : FilteredColumnSystem BinaryIndex ρ κ}
-    {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (c : ℝ) (hs : s.IsAdmissible (LocalImpl I E)) (hs' : s'.IsAdmissible (LocalImpl I E)) :
+    {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (c : ℝ) (hs : s.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E)) :
     Φ.q (s.directSum s') + Fintype.card ρ * c ≤ Φ.q ((s.withShifts fun i => s.β i + c).directSum s') := by
   obtain ⟨sh, w, hw, hsh⟩ := Φ.eNNRealBound_5 (isAdmissibleInProof_3 hs hs')
   have h : ∑ i, sh i * (Sum.elim (fun i => s.β i + c) s'.β i - (s.directSum s').β i) =
@@ -130,7 +130,7 @@ theorem flatVleftIdentity (p : ℕ × ℕ) (hp : 0 < p.1) {X : MoveCarrier E →
   exact subIdentity_60 hℓ (C.F.vleftIdentity _).le h (powDvdIdeal C hℓ _ le_rfl h) h0
 
 private theorem polynomialGNonnegLeCard (Z : FlatMassMoveMoveData C.F) {ρ κ : Type} [Fintype ρ] [DecidableEq ρ]
-    [Fintype κ] [Nonempty ρ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) {P : Finset ℕ}
+    [Fintype κ] [Nonempty ρ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) {P : Finset ℕ}
     (hP : ∀ ℓ ∈ P, ℓ.Prime) (ψ : ℕ → ℕ × ℕ → GNonnegMonoGNonnegData (MoveCarrier E))
     (hψ : ∀ ℓ (h : ℓ ∈ P), ψ ℓ = flatVleft C (hP ℓ h) E) :
     ∃ K : ℝ, ∀ᶠ p in filterInProof_2, ∃ x : ℕ × _ × _,
@@ -150,7 +150,7 @@ private theorem polynomialGNonnegLeCard (Z : FlatMassMoveMoveData C.F) {ρ κ : 
   rfl
 
 theorem filterLeK (Z : FlatMassMoveMoveData C.F) {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ]
-    (s : FilteredColumnSystem BinaryIndex ρ κ) (hs : s.IsAdmissible (LocalImpl I E)) :
+    (s : FilteredColumnSystem BinaryIndex ρ κ) (hs : s.IsAdmissible (IsStepFiltration I E)) :
     ∃ K : ℝ, ∀ᶠ p in filterInProof_2, |cardSSup (flatVleft C hℓ E p) s I p.2 p.1| ≤ K := by
   rcases isEmpty_or_nonempty ρ with hρ | hρ
   · exact ⟨0, Eventually.of_forall fun p => by simp [cardSSupEqZero]⟩

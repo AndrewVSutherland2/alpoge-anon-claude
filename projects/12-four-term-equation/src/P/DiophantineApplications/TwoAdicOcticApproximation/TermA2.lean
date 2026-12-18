@@ -1,7 +1,7 @@
 import P.DiophantineApplications.TwoAdicOcticApproximation.ForallSpeed
 
 namespace Arithmetic.TwoAdicEighthPowers
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 namespace submoduleCompletion
 variable {κ : Type} [Field κ] {G : submoduleCompletion κ} {t : κ}
@@ -29,8 +29,8 @@ theorem powIdentity_334 {r1 r2 μ y y' : κ} (hr1 : G.H t 2 r1) (hr2Impl : G.H t
     by linear_combination -(n1 * t ^ 2 + μ) * G.two⟩
 end submoduleCompletion
 
-theorem addLeMax_19 (p q : ℝ) : mvPolynomialInProof_3 p * mvPolynomialInProof_3 q = mvPolynomialInProof_3 (p + q) := by
-  unfold mvPolynomialInProof_3; rw [← Real.rpow_add two_pos]; congr 1; ring
+theorem addLeMax_19 (p q : ℝ) : twoPowNeg p * twoPowNeg q = twoPowNeg (p + q) := by
+  unfold twoPowNeg; rw [← Real.rpow_add two_pos]; congr 1; ring
 
 variable {K : Type} {F : Type} [NormedField K] [Field F] [Algebra K F] {t : F} [ValuationTacticClass K t]
 local notation "A" => subringInProof_32 K t
@@ -50,7 +50,7 @@ theorem subgroupEquivEqPow_3 {k₀ k k' : A} (c0 : addSubgroupLam k₀) (matrixI
   have subgroupEquiv_12 := C.subgroupEquiv_12
   refine ⟨-(C.z * (T * C.x' - C.x * C.t')) - k * T * (C.p - k₀ * C.x * C.z),
     C.x * C.z' + C.p - k' * (C.p - k₀ * C.x * C.z), by gg, by gg, ?_⟩
-  linear_combination C.eighthPowerDifference
+  linear_combination C.z_pow_eight_sub_one_mul_p
 
 theorem subgroupEquivEqPow_4 {k₀ k k' : A} (c0 : addSubgroupLam k₀) (matrixInProof_23 : addSubgroupLam k) (computableInProof_146 : addSubgroupLam k') :
     ∃ y y', subgroupEquiv 3 y ∧ subgroupEquiv 3 y' ∧ k₀ * C.x ^ 9 * C.z - (T ^ 7 * y + y') =
@@ -62,19 +62,19 @@ theorem subgroupEquivEqPow_4 {k₀ k k' : A} (c0 : addSubgroupLam k₀) (matrixI
   have subgroupEquiv_12 := C.subgroupEquiv_12
   refine ⟨-(C.z * (T * C.x' - C.x * C.t')) + T * C.p - (k + 1) * T * (C.p - k₀ * C.x * C.z),
     C.x * C.z' - (k' - 1) * (C.p - k₀ * C.x * C.z), by gg, by gg, ?_⟩
-  linear_combination C.eighthPowerDifference + k₀ * C.x * C.z * C.eq
+  linear_combination C.z_pow_eight_sub_one_mul_p + k₀ * C.x * C.z * C.eq
 
-theorem oneInProof (k₀ k k' : A) (h1 : pairedWronskianRatio (C.z ^ 8 - k * T ^ 8 - k') ≤ mvPolynomialInProof_3 (7 / 4)) (h2 : pairedWronskianRatio (C.p - k₀ * C.x * C.z) ≤ mvPolynomialInProof_3 (3 / 2)) :
-    pairedWronskianRatio (-((C.z ^ 8 - k * T ^ 8 - k') * (C.p - k₀ * C.x * C.z))) ≤ mvPolynomialInProof_3 (13 / 4) := by
+theorem oneInProof (k₀ k k' : A) (h1 : subringNorm (C.z ^ 8 - k * T ^ 8 - k') ≤ twoPowNeg (7 / 4)) (h2 : subringNorm (C.p - k₀ * C.x * C.z) ≤ twoPowNeg (3 / 2)) :
+    subringNorm (-((C.z ^ 8 - k * T ^ 8 - k') * (C.p - k₀ * C.x * C.z))) ≤ twoPowNeg (13 / 4) := by
   rw [nonnegativeIdentity]
   calc _ ≤ _ := primrecSuccNonneg_3 _ _
-    _ ≤ mvPolynomialInProof_3 (7 / 4) * mvPolynomialInProof_3 (3 / 2) := mul_le_mul h1 h2 (isOfFinOrderLeSpan _) (mPos_2 _).le
-    _ = mvPolynomialInProof_3 (13 / 4) := by rw [addLeMax_19]; norm_num
+    _ ≤ twoPowNeg (7 / 4) * twoPowNeg (3 / 2) := mul_le_mul h1 h2 (isOfFinOrderLeSpan _) (mPos_2 _).le
+    _ = twoPowNeg (13 / 4) := by rw [addLeMax_19]; norm_num
 
 theorem mulLeAck_3 {k₀ k k' : A} (c0 : addSubgroupLam k₀) (matrixInProof_23 : addSubgroupLam k) (computableInProof_146 : addSubgroupLam k')
-    (h1 : pairedWronskianRatio (C.z ^ 8 - k * T ^ 8 - k') ≤ mvPolynomialInProof_3 (7 / 4)) (h2 : pairedWronskianRatio (C.p - k₀ * C.x * C.z) ≤ mvPolynomialInProof_3 (3 / 2)) :
-    (∃ y y', subgroupEquiv 3 y ∧ subgroupEquiv 3 y' ∧ pairedWronskianRatio (k₀ * C.x * C.z ^ 9 - (T ^ 7 * y + y')) ≤ mvPolynomialInProof_3 (13 / 4)) ∧
-    ∃ y y', subgroupEquiv 3 y ∧ subgroupEquiv 3 y' ∧ pairedWronskianRatio (k₀ * C.x ^ 9 * C.z - (T ^ 7 * y + y')) ≤ mvPolynomialInProof_3 (13 / 4) := by
+    (h1 : subringNorm (C.z ^ 8 - k * T ^ 8 - k') ≤ twoPowNeg (7 / 4)) (h2 : subringNorm (C.p - k₀ * C.x * C.z) ≤ twoPowNeg (3 / 2)) :
+    (∃ y y', subgroupEquiv 3 y ∧ subgroupEquiv 3 y' ∧ subringNorm (k₀ * C.x * C.z ^ 9 - (T ^ 7 * y + y')) ≤ twoPowNeg (13 / 4)) ∧
+    ∃ y y', subgroupEquiv 3 y ∧ subgroupEquiv 3 y' ∧ subringNorm (k₀ * C.x ^ 9 * C.z - (T ^ 7 * y + y')) ≤ twoPowNeg (13 / 4) := by
   obtain ⟨y, y', g, g', e⟩ := C.subgroupEquivEqPow_3 c0 matrixInProof_23 computableInProof_146
   obtain ⟨u, u', f, f', e'⟩ := C.subgroupEquivEqPow_4 c0 matrixInProof_23 computableInProof_146
   exact ⟨⟨y, y', g, g', by rw [e]; exact C.oneInProof k₀ k k' h1 h2⟩, u, u', f, f', by rw [e']; exact C.oneInProof k₀ k k' h1 h2⟩

@@ -133,12 +133,12 @@ theorem oMembership_61 (D : Derivation ℚ Ω Ω) (hK : ∀ a, algebraMap K Ω a
   obtain ⟨A, B, hAB⟩ := isCoprime_div_gcd_div_gcd (p := r) hs0
   set R1Impl := aeval w (r / g)
   set S1 := aeval w (s / g)
-  have hEvalEqZero : aeval w g ≠ 0 := by
+  have argumentInProof_411 : aeval w g ≠ 0 := by
     intro h; apply hs; rw [← hs', map_mul, h, zero_mul]
   have hS1 : S1 ≠ 0 := by
     intro h; apply hs; rw [← hs', map_mul]; simp [S1] at h; simp [h]
   have hxe : x = R1Impl / S1 := by
-    rw [hrs, ← hr', ← hs', map_mul, map_mul, mul_div_mul_left _ _ hEvalEqZero]
+    rw [hrs, ← hr', ← hs', map_mul, map_mul, mul_div_mul_left _ _ argumentInProof_411]
   have hsum : aeval w A * R1Impl + aeval w B * S1 = 1 := by
     rw [← map_mul, ← map_mul, ← map_add, hAB, map_one]
   have le1Impl : ∀ P : K[X], O.valuation (aeval w P) ≤ 1 := fun P =>

@@ -20,10 +20,10 @@ def AlgebraicIndependentCondition_2 : Prop := ∀ (F M σ : Type) [Field F] [Fie
 def MatrixIndepConditionFilterPrimesData : Prop := ∀ (M : Type) [Field M] (A B : Finset M), ∃ S, A ⊆ S ∧ B ⊆ S ∧ isAlgClosedIsLocalRing id S = isAlgClosedIsLocalRing id A + isAlgClosedIsLocalRing id B
 
 def SubmoduleMvPolynomialCondition : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] (A B : Finset M), AtTopDimCondition F A →
-  ∃ c : ℕ, c • isAlgClosedIsLocalRing id A - isAlgClosedIsLocalRing id B ∈ EffectiveFormImpl F
+  ∃ c : ℕ, c • isAlgClosedIsLocalRing id A - isAlgClosedIsLocalRing id B ∈ effectiveDivisors F
 
 def EffectiveFormCondition_4 : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] (η : Finset M → ℝ), AlgebraMapCondition_22 F η →
-  (∀ A B S, isAlgClosedIsLocalRing id S = isAlgClosedIsLocalRing id A + isAlgClosedIsLocalRing id B → η S = η A + η B) ∧ ∀ A B, isAlgClosedIsLocalRing id B - isAlgClosedIsLocalRing id A ∈ EffectiveFormImpl F → η A ≤ η B
+  (∀ A B S, isAlgClosedIsLocalRing id S = isAlgClosedIsLocalRing id A + isAlgClosedIsLocalRing id B → η S = η A + η B) ∧ ∀ A B, isAlgClosedIsLocalRing id B - isAlgClosedIsLocalRing id A ∈ effectiveDivisors F → η A ≤ η B
 
 def RangeBoundTopCondition_2 : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (ι : Type) (a : ι → M) (s : Finset ι) (w : ι → E),
   AlgebraicIndependent M w → ∀ φ (r : ℕ) (f : Fin r → M) (c : Fin r → MvPolynomial (Option ι) F),
@@ -50,8 +50,8 @@ def ArithmeticCondition_315 : Prop := ∀ m, AlgebraicIndependentCondition_3 m �
 
 def ArithmeticCondition_244 : Prop := AlgebraicIndependentCondition_3 0 ∧ ∀ m, AlgebraicIndependentConsCondition m → AlgebraicIndependentCondition_3 (m + 1)
 
-def Lift : Prop := ∀ (M σ : Type) [Field M], (∃ (E : Type) (_ : Field E) (_ : Algebra M E) (W : σ → E), GeneralPositionImpl M W) ∧
-  ∀ (E : Type) [Field E] [Algebra M E] (W W' : σ → E), GeneralPositionImpl M W → GeneralPositionImpl M W' → ∃ τ : E ≃ₐ[M] E, ∀ p, τ (W p) = W' p
+def Lift : Prop := ∀ (M σ : Type) [Field M], (∃ (E : Type) (_ : Field E) (_ : Algebra M E) (W : σ → E), IsPureTranscendenceBasis M W) ∧
+  ∀ (E : Type) [Field E] [Algebra M E] (W W' : σ → E), IsPureTranscendenceBasis M W → IsPureTranscendenceBasis M W' → ∃ τ : E ≃ₐ[M] E, ∀ p, τ (W p) = W' p
 
 def IntermediateFieldAlgebraicCondition_2 : Prop := ∀ (F M σ τ : Type) [Field F] [Field M] [Algebra F M] [Fintype σ] [Fintype τ] (z : σ → M)
   (y : τ → M), AlgebraicIndependent F z → (∀ i, IsAlgebraic (adjoin F (range y)) (z i)) →
@@ -61,22 +61,22 @@ def AppSubMatrixDistribSMulData : Prop := ∀ (F M : Type) [Field F] [Field M] [
   ((⊤ : IntermediateField F M).FG → ∃ (m : ℕ) (x : Fin m → M), snocLast F x) ∧
     ∀ (m : ℕ) (x y : Fin m → M), snocLast F x → AlgebraicIndependent F y → snocLast F y
 
-def RangeBoundTopCondition_4 : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (σ τ : Type) (x : σ → M) (W : τ → E), snocLast F x → GeneralPositionImpl M W →
+def RangeBoundTopCondition_4 : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (σ τ : Type) (x : σ → M) (W : τ → E), snocLast F x → IsPureTranscendenceBasis M W →
   snocLast (adjoin F (range W)) fun i => algebraMap M E (x i)
 
 def ArithmeticCondition_19 : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (ι : Type) (m : ℕ) (W : Fin m × ι → E) (a : ι → M)
-  (A : Fin m → Finset ι) (j : Fin m), GeneralPositionImpl M W → IsAlgebraic (adjoin F (mvPolynomialEqAeval W a A '' {.inr j}ᶜ)) (mvPolynomialEqAeval W a A (.inr j)) →
+  (A : Fin m → Finset ι) (j : Fin m), IsPureTranscendenceBasis M W → IsAlgebraic (adjoin F (mvPolynomialEqAeval W a A '' {.inr j}ᶜ)) (mvPolynomialEqAeval W a A (.inr j)) →
     ∀ i ∈ A j, IsAlgebraic (adjoin F (mvPolynomialEqAeval W a A '' {.inr j}ᶜ)) (algebraMap M E (a i))
 
 def LeadInlCarrier : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (m : ℕ) (x : Fin m → M) (W : Fin m × M → E)
-  (A : Fin m → Finset M), snocLast F x → GeneralPositionImpl M W → (∀ j, AtTopDimCondition F (A j)) →
+  (A : Fin m → Finset M), snocLast F x → IsPureTranscendenceBasis M W → (∀ j, AtTopDimCondition F (A j)) →
     AlgebraicIndependent (adjoin F (range W)) fun j => mvPolynomialEqAeval W id A (.inr j)
 
 def Indep : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (m : ℕ) (x : Fin m → M) (W : Fin m × M → E)
-  (A : Fin m → Finset M), snocLast F x → GeneralPositionImpl M W → (∀ j, AtTopDimCondition F (A j)) → snocLast F (mvPolynomialEqAeval W id A)
+  (A : Fin m → Finset M), snocLast F x → IsPureTranscendenceBasis M W → (∀ j, AtTopDimCondition F (A j)) → snocLast F (mvPolynomialEqAeval W id A)
 
 def EquivPermCondition_2 : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (ι : Type) (m : ℕ) (W : Fin m × ι → E) (a : ι → M)
-  (A : Fin m → Finset ι) (σ : Equiv.Perm (Fin m)), GeneralPositionImpl M W → asIdealEqP F (mvPolynomialEqAeval W a (A ∘ σ)) = asIdealEqP F (mvPolynomialEqAeval W a A)
+  (A : Fin m → Finset ι) (σ : Equiv.Perm (Fin m)), IsPureTranscendenceBasis M W → asIdealEqP F (mvPolynomialEqAeval W a (A ∘ σ)) = asIdealEqP F (mvPolynomialEqAeval W a A)
 
 def RealRangeCondition : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (N : IntermediateField F E),
   (∀ S : Set E, S ⊆ N → adjoin M S = ⊤ → FiniteDimensional N E → SrcCompatAevalIffTgtData N (range (algebraMap M E)) (finrank N E)) ∧
@@ -84,7 +84,7 @@ def RealRangeCondition : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _
 
 def InjectiveCondition_4 : Prop := ∀ m n : ℕ, ∃ α : Fin ((n + m).choose m) → Fin m →₀ ℕ, Function.Injective α ∧ ∀ i, ∑ j, α i j ≤ n
 
-def SubmoduleCondition : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (m : ℕ) (W : Fin m × M → E) (A : Finset M), GeneralPositionImpl M W →
+def SubmoduleCondition : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => ∀ (m : ℕ) (W : Fin m × M → E) (A : Finset M), IsPureTranscendenceBasis M W →
   AtTopDimCondition F A → snocLast F (mvPolynomialEqAeval W id fun _ => A) → ∃ c : ℕ, ∀ n : ℕ,
     SrcCompatAevalIffTgtData F (ValuationMvPolynomialCondition F ((n + c) • isAlgClosedIsLocalRing id A)) (asIdealEqP F (mvPolynomialEqAeval W id fun _ => A) * (n + m).choose m)
 
@@ -127,7 +127,7 @@ def IdealInrBoundCondition_2 : Prop := ArithmeticCondition_410 fun F E Ω _ _ _ 
       eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData (algebraicClosure F Ω) (algebraMap E Ω t) => Real.log (1 ⊔ b.1 (algebraMap E Ω y) : ℝ≥0)
 
 def NumberFieldMvPolynomialCondition_9 : Prop := ArithmeticCondition_410 fun F M E _ _ _ _ _ _ _ => CharZero F → ∀ (r : ℕ) (x : Fin (r + 1) → M)
-  (W : Fin (r + 1) × M → E) (A : Fin r → Finset M), snocLast F x → GeneralPositionImpl M W → (∀ j, AtTopDimCondition F (A j)) →
+  (W : Fin (r + 1) × M → E) (A : Fin r → Finset M), snocLast F x → IsPureTranscendenceBasis M W → (∀ j, AtTopDimCondition F (A j)) →
     ∃ (η : Finset M → ℝ) (γ : ℝ), AlgebraMapCondition_22 F η ∧ 0 < γ ∧ ∀ B, AtTopDimCondition F B → (asIdealEqP F (mvPolynomialEqAeval W id (Fin.cons B A)) : ℝ) = γ * η B
 
 def DegSubSummableDegData : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] [CharZero F] (r : ℕ) (x : Fin (r + 1) → M),

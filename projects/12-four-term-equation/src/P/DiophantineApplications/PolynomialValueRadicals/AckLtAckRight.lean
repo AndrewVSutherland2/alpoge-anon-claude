@@ -55,12 +55,12 @@ theorem Le.mono (ha : Le m i x a) (h : i ≤ j) : Le m j x a := by
   induction h with
   | refl => exact ha
   | step _ k => exact .polynomialIdentity_2 (k.le.trans (lt_ack_right _ _).le)
-theorem Le.algebraMapIdentity (h : a ≤ x) : Le m j x a := Le.mono (i := 0) ⟨h⟩ j.zero_le
+theorem Le.of_le (h : a ≤ x) : Le m j x a := Le.mono (i := 0) ⟨h⟩ j.zero_le
 theorem Le.max (ha : Le m j x a) (hb : Le m j x b) : Le m j x (max a b) := ⟨max_le ha.le hb.le⟩
 
 macro "lLeSubring" : tactic => `(tactic| repeat' first
   | exact Le.mono (by with_reducible assumption) (by omega)
-  | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow | exact Le.algebraMapIdentity (by omega))
+  | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow | exact Le.of_le (by omega))
 
 theorem finiteDimensionalLeDegree {e H n : ℕ} (hx : 4 ≤ x) (he : Le 0 j x e) (hH : Le 0 j x H) (hn : Le 0 j x n) :
     (Le 0 (j + 30) x (corollariesInProof_95 e) ∧ Le 0 (j + 30) x (corollariesInProof_100 e H + H) ∧ Le 0 (j + 30) x (e * (n + 1))) ∧
@@ -103,7 +103,7 @@ theorem sqrtLeExp {G K : ℕ → ℕ} (hG : ∀ b, G b ≤ ack 12 b) (hK : ∀ n
       corollariesInProof_10 corollariesInProof_24 corollariesInProof_27 K d (oneLeMulOfOneLeOfOneLe_3 n) (2 * boundRangeBound_2 n)) := ⟨Finset.sup_le fun d hd => by
     have hd : Le 5 4 x d := ⟨(Nat.lt_succ_iff.1 (Finset.mem_range.1 hd)).trans h6Impl.le⟩
     have hy : Le 5 7 x ((ack (5 + 7))^[7] x) := ⟨le_rfl⟩
-    obtain ⟨a, b⟩ := sizeBound_10 (Le.algebraMapIdentity (m := 5) (j := 7) (show 4 ≤ x by omega)).le d 0 _ _ _
+    obtain ⟨a, b⟩ := sizeBound_10 (Le.of_le (m := 5) (j := 7) (show 4 ≤ x by omega)).le d 0 _ _ _
       ⟨(hd.mono (by omega)).le⟩ ⟨h4.le⟩ ⟨h5.le⟩
     generalize (ack (5 + 7))^[7] x = y at hy a b
     have a : Le 5 9 x (corollariesInProof_24 d (oneLeMulOfOneLeOfOneLe_3 n) (2 * boundRangeBound_2 n)) := .polynomialIdentityAckLeAck (a.le.trans (ackBound_23 _ _ _)) (by omega) (by lLeSubring)

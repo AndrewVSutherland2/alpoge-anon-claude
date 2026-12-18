@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.LSeriesContinuation.InfinitePlaceNormBound
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField
 
@@ -39,12 +39,12 @@ private lemma toFunIdentity_13 (χ : Gal(L/K) →* ℂˣ) (Q : Ideal (𝓞 L)) [
 
 theorem toFunEqValuationBound (hab : ∀ a b : Gal(L/K), a * b = b * a)
     (χ : Gal(L/K) →* ℂˣ) (p : Ideal (𝓞 K)) (hp : p.IsMaximal)
-    (isDedekindDomainHeightOneSpectrum_8 : ¬ ArtinReciprocity.IdealIsMaximalCondition K L p) :
+    (argumentInProof_385 : ¬ ArtinReciprocity.IdealIsMaximalCondition K L p) :
     (IicPrimeCardCondition.galInProof infinitePlaceNormBound χ).toFun p = (χ (ArtinReciprocity.valuationBound_3 K L p) : ℂ) := by
   obtain ⟨Q, isMaximalInProof_12, hQ⟩ := isMaximalEqP (L := L) p hp
   have := isMaximalInProof_12
-  have hinImpl := ArtinReciprocity.inertiaEqBot isDedekindDomainHeightOneSpectrum_8 Q hQ
-  have hfr := ArtinReciprocity.isArithFrobAtValuationBound hab hp isDedekindDomainHeightOneSpectrum_8 Q hQ
+  have hinImpl := ArtinReciprocity.inertiaEqBot argumentInProof_385 Q hQ
+  have hfr := ArtinReciprocity.isArithFrobAtValuationBound hab hp argumentInProof_385 Q hQ
   have h := toFunIdentity_13 χ Q _ hfr (Or.inr hinImpl)
   rw [hQ] at h
   exact h
@@ -52,9 +52,9 @@ theorem toFunEqValuationBound (hab : ∀ a b : Gal(L/K), a * b = b * a)
 theorem neBotOfIsMaximalOfNotIsFieldRingOf (hab : ∀ a b : Gal(L/K), a * b = b * a)
     (χ : Gal(L/K) →* ℂˣ) (p : Ideal (𝓞 K)) (hp : p.IsMaximal)
     (hle : (IicPrimeCardCondition.galInProof infinitePlaceNormBound χ).modulus ≤ p) : ArtinReciprocity.IdealIsMaximalCondition K L p := by
-  by_contra isDedekindDomainHeightOneSpectrum_8
+  by_contra argumentInProof_385
   have hNeInProof : p ≠ ⊥ := Ring.ne_bot_of_isMaximal_of_not_isField hp (RingOfIntegers.not_isField K)
-  have h1 := toFunEqValuationBound hab χ p hp isDedekindDomainHeightOneSpectrum_8
+  have h1 := toFunEqValuationBound hab χ p hp argumentInProof_385
   have h0 : (IicPrimeCardCondition.galInProof infinitePlaceNormBound χ).toFun p ≠ 0 := by
     rw [h1]
     exact Units.ne_zero _
@@ -92,4 +92,4 @@ theorem toFunEqOne_2 {n : ℕ} (hn : ∀ σ : Gal(L/K), σ ^ n = 1) (χ : Gal(L/
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

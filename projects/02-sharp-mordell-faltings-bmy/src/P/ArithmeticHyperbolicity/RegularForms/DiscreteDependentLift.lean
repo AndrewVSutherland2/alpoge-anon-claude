@@ -132,7 +132,7 @@ theorem valuationLtOne_195 (D0Impl : Derivation L K K) (hO : ∀ w ∈ O, D0Impl
     (hπ : ValuationCondition_12 O π) (h0 : D0Impl π = 0) (w : K) (hvImpl : O.valuation w < 1) :
     O.valuation (D0Impl w) < 1 := by
   have primrecSuccPolynomial : O.valuation π < 1 := (hπ.2 π).2 le_rfl
-  have hValueNeZero : O.valuation π ≠ 0 := by simpa using hπ.1
+  have argumentInProof_428 : O.valuation π ≠ 0 := by simpa using hπ.1
   have hu : w / π ∈ O := by
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
     exact div_le_one_of_le₀ ((hπ.2 w).1 hvImpl) zero_le

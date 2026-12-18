@@ -166,20 +166,20 @@ private lemma wellFoundedGTIndMap (hopen : PairFramesCondition 𝒟) (hε : 0 < 
   swap
   · obtain ⟨f, hf⟩ := not_forall.mp hdom
     by_cases hr : rename Sum.inr f ∈ I
-    · have rEqZero : aeval 𝒰.gen f ≠ 0 := fun h0 => hf (iff_of_true hr h0)
+    · have argumentInProof_438 : aeval 𝒰.gen f ≠ 0 := fun h0 => hf (iff_of_true hr h0)
       refine onePos_8 𝒰 (Finset.univ.image 𝒰.gen ∪ {(aeval 𝒰.gen f)⁻¹}) ?_
       intro F _ _ z c hG hon
       have hvImpl := mvPolynomialIdentity_3 z 𝒰.gen (fun i => hG _ (by simp)) f
-      refine valuationNeZero z hvImpl.1 (hG _ (by simp)) rEqZero ?_
+      refine valuationNeZero z hvImpl.1 (hG _ (by simp)) argumentInProof_438 ?_
       rw [hvImpl.2]
       have h0 := hon.1 _ hr
       rwa [aeval_rename, Sum.elim_comp_inr] at h0
-    · have rEqZero : aeval 𝒰.gen f = 0 := not_not.mp fun h0 => hf (iff_of_false hr h0)
+    · have argumentInProof_438 : aeval 𝒰.gen f = 0 := not_not.mp fun h0 => hf (iff_of_false hr h0)
       refine minLtMin_8 𝒰 (Finset.univ.image 𝒰.gen) ?_ (hIdealIdentity_55 _ hr) (hIdealIdentity_55 _ hr)
       intro F _ _ z c hG hon
       refine Or.inl (idealSpan_36 hon ?_)
       have hvImpl := (mvPolynomialIdentity_3 z 𝒰.gen (fun i => hG _ (by simp)) f).2
-      rw [rEqZero, valueEqZero_2] at hvImpl
+      rw [argumentInProof_438, valueEqZero_2] at hvImpl
       rw [aeval_rename, Sum.elim_comp_inr]
       exact hvImpl.symm
   obtain ⟨h', hh', hexc⟩ := hopen P 𝒰 ε hε s ih γ I h hprime hdom hh hdim

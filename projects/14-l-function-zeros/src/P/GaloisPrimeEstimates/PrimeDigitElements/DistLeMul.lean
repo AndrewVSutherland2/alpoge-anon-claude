@@ -9,11 +9,11 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.SmallBound
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {g : TendstoFinsetSumCondition} {τ₀ τ₁ : L ≃ₐ[ℚ] L} {ϑ : ℝ}
 
-theorem spanEqZero_7 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
+theorem spanEqZero_7 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
     (hu : ∀ i ∈ s, (u i).firstMoment = 0) : (boxSum s u).firstMoment = 0 := by
   unfold boxSum
   have key : ∀ l : List σ, (∀ i ∈ l, (u i).firstMoment = 0) → ((l.map u).foldr (· ⊞₂ ·) 0).firstMoment = 0 := by
@@ -28,12 +28,12 @@ theorem spanEqZero_7 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpp
       rw [L2Filtration.addIdentity, hl a List.mem_cons_self, ih fun i hi => hl i (List.mem_cons_of_mem _ hi), add_zero]
   exact key _ fun i hi => hu i (Finset.mem_toList.1 hi)
 
-theorem cardIdentity_22 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) : Fintype.card (L ≃ₐ[ℚ] L) = Fintype.card w.D := by
+theorem cardIdentity_22 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) : Fintype.card (L ≃ₐ[ℚ] L) = Fintype.card w.D := by
   rw [w.cardEqFinrank]
   rw [← Nat.card_eq_fintype_card]
   exact IsGalois.card_aut_eq_finrank ℚ L
 
-theorem truncGt (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
+theorem truncGt (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
     (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ ϑ) {c : ℕ} {p₀ : valuationSubringInProof L} {G₀ e₀ ε₀ : ℝ}
     (hF : G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀) (hnpos : 0 < G.n)
     (submoduleSubmoduleZMod : ∀ r k (τ' : L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω τ' (G.submoduleInProof_18 k) sc.n (C.S r τ').of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
@@ -96,7 +96,7 @@ theorem truncGt (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperDat
   rw [hptImpl] at key
   exact key
 
-theorem distLeMul_15 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
+theorem distLeMul_15 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
     (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ ϑ) {c : ℕ} {p₀ : valuationSubringInProof L} {G₀ e₀ ε₀ : ℝ}
     (hF : G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀) (hnpos : 0 < G.n)
     (submoduleSubmoduleZMod : ∀ r k (τ' : L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω τ' (G.submoduleInProof_18 k) sc.n (C.S r τ').of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
@@ -135,7 +135,7 @@ theorem distLeMul_15 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpp
       have : 1 / sc.T ≤ 1 := by rw [div_le_one hT]; linarith [sc.tEqLeSelfPowLe]
       linarith [sc.tEqLeSelfPowLe]
     exact sc.hPowBound_2.trans (pow_le_one₀ (div_nonneg sc.valuePos.le hT.le) hEBound)
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc (fun α => ?_) (fun P hP => ?_)
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc (fun α => ?_) (fun P hP => ?_)
   · have h := linkInProof_2 α α.2
     rw [← hγ α α.2, ← htop1] at h
     refine h.trans ?_

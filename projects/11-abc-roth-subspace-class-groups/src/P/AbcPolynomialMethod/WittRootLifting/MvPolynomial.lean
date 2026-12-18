@@ -9,19 +9,19 @@ open Fintype (card)
 section Bounds
 variable {G : ℕ → ℕ}
 
-theorem mulLePow_3 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem mulLePow_3 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ (b + 2) ^ 1 := by rw [pow_one]; omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem powBoundInProof_49 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+theorem powBoundInProof_49 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-theorem powBoundInProof_6 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {i j : ℕ} (b : ℕ) (h : i ≤ j) :
+theorem powBoundInProof_6 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {i j : ℕ} (b : ℕ) (h : i ≤ j) :
     G^[i] b ≤ G^[j] b :=
   Monotone.monotone_iterate_of_le_map hG.1 (mulLePow_3 hG b) h
 
-theorem addLePow_21 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {x y i j m b : ℕ} (hx : x ≤ G^[i] b)
+theorem addLePow_21 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {x y i j m b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) (hi : i < m) (hj : j < m) : x + y ≤ G^[m] b ∧ x * y ≤ G^[m] b := by
   obtain ⟨m, rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
   have hx' := hx.trans (powBoundInProof_6 hG b (Nat.lt_succ_iff.mp hi))

@@ -43,8 +43,8 @@ variable {k K L : Type} [Field k] [Field K] [Algebra k K] [Field L] [Algebra k L
 
 theorem mulGt_24 {Y : Model k K} {y : Fin (Y.M + 1) → L} (hy : BombieriLang.AdditiveToMulCondition Y y)
     {a : L} (ha : a ≠ 0) : BombieriLang.AdditiveToMulCondition Y (a • y) := by
-  refine ⟨smul_ne_zero ha hy.1, fun G e hG hEvalNeZero => ?_⟩
-  rw [Decompose'EqInfiniteUnionTheory.aevalEqAlgebraMap_2 hG, hy.2 G e hG hEvalNeZero, mul_zero]
+  refine ⟨smul_ne_zero ha hy.1, fun G e hG argumentInProof_412 => ?_⟩
+  rw [Decompose'EqInfiniteUnionTheory.aevalEqAlgebraMap_2 hG, hy.2 G e hG argumentInProof_412, mul_zero]
 
 theorem offBoundary {m s d : ℕ} {g : Fin s → MvPolynomial (Fin (m + 1)) k}
     (hg : ∀ l, (g l).IsHomogeneous d) {y : Fin (m + 1) → L} {O : ValuationSubring L}

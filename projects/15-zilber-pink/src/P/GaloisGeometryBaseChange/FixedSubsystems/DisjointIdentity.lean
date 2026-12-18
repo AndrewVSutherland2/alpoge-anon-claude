@@ -51,13 +51,13 @@ theorem submoduleSystemApp {R : Type} [CommRing R] {M N : SubmoduleSystem R} (φ
   | map t _ ha => rw [φ.app_map]; exact .map t ha
   | comap t _ hb => rw [φ.app_comap]; exact .comap t hb
 
-theorem relativeInequalityAtGtInl (I : Finset MixedAlphabetIndex) : ∀ (k : ℕ) (I₀ : Finset MixedAlphabetIndex),
+theorem exists_pairwise_disjoint_renamings (I : Finset MixedAlphabetIndex) : ∀ (k : ℕ) (I₀ : Finset MixedAlphabetIndex),
     ∃ (g : Fin k → renamingGroup MixedAlphabetIndex) (J : Fin k → Finset MixedAlphabetIndex),
       (∀ j, ∃ I', I ⊆ I' ∧ (coordinatePartition I').move (g j).1 = coordinatePartition (J j) ∧ (outsidePartition I').move (g j).1 = outsidePartition (J j)) ∧
       (∀ i j, i ≠ j → Disjoint (J i) (J j)) ∧ ∀ j, Disjoint (J j) I₀
   | 0, _ => ⟨Fin.elim0, Fin.elim0, fun j => j.elim0, fun i => i.elim0, fun j => j.elim0⟩
   | k + 1, I₀ => by
-    obtain ⟨g, J, hm, hd, h0⟩ := relativeInequalityAtGtInl I k I₀
+    obtain ⟨g, J, hm, hd, h0⟩ := exists_pairwise_disjoint_renamings I k I₀
     obtain ⟨I', g', hdisj, -, hf, ho⟩ :=
       ArithmeticProofFramework.KerMkEqBijectiveOfFiniteTheory.disjointEqMove (I ∪ I₀ ∪ Finset.univ.biUnion J)
     have hJImpl : ∀ j, Disjoint (J j) I' := fun j =>
@@ -123,9 +123,9 @@ theorem disjointLeCard {k : ℕ} {A : Fin k → h.W.M.Sub Unit} (hA : h.SubFixed
     have : 0 < Fintype.card h.D := Fintype.card_pos_iff.mpr h.b.index_nonempty
     positivity
   choose powerSeries powerSeriesDense hPowerSeriesEqBy using fun j => h.dense Unit (A j) _ hε
-  choose I hI using fun j => existsSubmoduleSystem (W := h.W) (powerSeriesDense j)
+  choose I hI using fun j => exists_finset_generatedBy (W := h.W) (powerSeriesDense j)
   refine ⟨∑ j, |h.onePoint (powerSeries j)|, fun I₀ => ?_⟩
-  obtain ⟨g, J, hm, hdisj, h0⟩ := DisjointOfSubsetRightOneSubDivTheory.relativeInequalityAtGtInl (Finset.univ.biUnion I) k I₀
+  obtain ⟨g, J, hm, hdisj, h0⟩ := DisjointOfSubsetRightOneSubDivTheory.exists_pairwise_disjoint_renamings (Finset.univ.biUnion I) k I₀
   refine ⟨fun j => (h.W.act.hom (g j)).app Unit (powerSeries j), J, hdisj, h0, fun j => ⟨?_, ?_, ?_⟩⟩
   · obtain ⟨I', disjointInProof_23, hf, ho⟩ := hm j
     refine DisjointOfSubsetRightOneSubDivTheory.submoduleSystemApp _ (fun S hS => actMembership hf ho hS) ?_

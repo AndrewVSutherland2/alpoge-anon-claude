@@ -141,9 +141,9 @@ theorem logBound_342 (S : Finset Nat.Primes) (G s : ℕ) (o : Nat.Primes → ℝ
   have htermImpl : ∀ q ∈ S, (if (q : ℕ) ≤ G then s * (Real.log 2 + o q) + 1 else 0) * Real.log (q : ℕ) ≤
       s * (o q * Real.log (q : ℕ)) + (s + 1) * (if (q : ℕ) ≤ G then (G : ℝ) else 0) := by
     intro q _
-    have differentiableOnEqExp := Real.log_natCast_nonneg (q : ℕ)
+    have argumentInProof_397 := Real.log_natCast_nonneg (q : ℕ)
     have hsn : (0 : ℝ) ≤ s := Nat.cast_nonneg s
-    have hLogEqMulNonneg_5 : 0 ≤ o q * Real.log (q : ℕ) := mul_nonneg (ho q) differentiableOnEqExp
+    have hLogEqMulNonneg_5 : 0 ≤ o q * Real.log (q : ℕ) := mul_nonneg (ho q) argumentInProof_397
     split_ifs with hq
     · have hlq : Real.log (q : ℕ) ≤ G := by
         have := Real.log_le_sub_one_of_pos (by exact_mod_cast q.2.pos : (0 : ℝ) < (q : ℕ))
@@ -270,12 +270,12 @@ theorem finrankPosCard : ArithmeticSubmoduleMatrixCondition_15 := by
         calc _ ≤ ∑ _h : L ≃ₐ[ℚ] L, maxValuation σ x₀ grImpl A (heightOneSpectrumComap (powMemO q) (w₀ q)) q (P q (powMemO q)) :=
               Finset.sum_le_sum fun h _ => hbest q h (Finset.mem_univ _)
           _ = _ := by rw [Finset.sum_const, nsmul_eq_mul, hcard]
-      have differentiableOnEqExp := Real.log_natCast_nonneg (q : ℕ)
+      have argumentInProof_397 := Real.log_natCast_nonneg (q : ℕ)
       calc _ ≤ (Nat.card (L ≃ₐ[ℚ] L) * maxValuation σ x₀ grImpl A (heightOneSpectrumComap (powMemO q) (w₀ q)) q (P q (powMemO q))) *
-            Real.log (q : ℕ) := mul_le_mul_of_nonneg_right h1 differentiableOnEqExp
+            Real.log (q : ℕ) := mul_le_mul_of_nonneg_right h1 argumentInProof_397
         _ ≤ _ := by
           rw [mul_assoc]
-          exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (boundedDegree_138 q (powMemO q)) differentiableOnEqExp) emptyInProof_10.le
+          exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (boundedDegree_138 q (powMemO q)) argumentInProof_397) emptyInProof_10.le
     · calc _ ≤ ∑ _h : L ≃ₐ[ℚ] L, maxLog_6 (fun i => σ i x₀) grImpl A (τ₀.comp (hMap_309 : L →+* L)) :=
             Finset.sum_le_sum fun h _ => hExistsMaxImageUniv h (Finset.mem_univ _)
         _ = Nat.card (L ≃ₐ[ℚ] L) * maxLog_6 (fun i => σ i x₀) grImpl A (τ₀.comp (hMap_309 : L →+* L)) := by
@@ -395,9 +395,9 @@ theorem finrankPosCard : ArithmeticSubmoduleMatrixCondition_15 := by
     have subgroupInProof_2 := mul_le_mul_of_nonneg_left g2 (by linarith : (0 : ℝ) ≤ s + 1)
     have decayLog := mul_le_mul_of_nonneg_left hl2Impl hsn
     nlinarith
-  have hAbcStatementIdentity_2 : (s : ℝ) * (AbcStatement.ht x₀ - AbcStatement.logarithmicRadical x₀ - Real.log |(discr F : ℝ)| / d) =
+  have argumentInProof_222 : (s : ℝ) * (AbcStatement.ht x₀ - AbcStatement.logarithmicRadical x₀ - Real.log |(discr F : ℝ)| / d) =
       s * (AbcStatement.ht x₀ - (AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d)) := by ring
-  rw [hAbcStatementIdentity_2]
+  rw [argumentInProof_222]
   linarith
 
 end Arithmetic.WittVectorMethod.NumberFieldSide

@@ -246,7 +246,7 @@ theorem closedCondition_8 : ClosedCondition_4 := by
   have hspanImpl : (IsLocalRing.maximalIdeal O).map (algebraMap O B) = Ideal.span {π} := by
     rw [hmax, Ideal.map_span, Set.image_singleton]
   have hradImpl : (Ideal.span {π}).IsRadical := hspanImpl ▸ closedCondition_8.isLocalRingMaximalIdeal O B hB.red
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     apply hϖ.ne_zero
     have h2 : algebraMap F K (ϖ : F) = 0 := by rw [← hK0Membership, h]; rfl
@@ -259,7 +259,7 @@ theorem closedCondition_8 : ClosedCondition_4 := by
       (∀ f, f ∈ V ↔ ∃ a s : B, s ∉ q ∧ f = a / s) ∧ (∀ a : B, (a : K) ∈ V.nonunits ↔ a ∈ q) ∧
         IsCoatom V := by
     intro q hq
-    obtain ⟨V, h1, h2, -, h4⟩ := hComp K B.toSubring π q inferInstance hB.mvPolynomialEqEval hValueNeZero hradImpl hq
+    obtain ⟨V, h1, h2, -, h4⟩ := hComp K B.toSubring π q inferInstance hB.mvPolynomialEqEval argumentInProof_428 hradImpl hq
     exact ⟨V, h1, h2, h4⟩
   choose! matrixSubmodule matrixSubmodule_20 matrixSubmodule_21 matrixSubmodule_19 using hC
   refine ⟨hminImpl.toFinset.image matrixSubmodule, ?_⟩

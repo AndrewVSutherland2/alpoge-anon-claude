@@ -91,8 +91,8 @@ theorem finrankNatDegree : NumberFieldPolynomialCondition_7 := by
   set B : ℝ := (3 : ℝ) ^ (d * h) with hBdefImpl
   have hB : 0 < B := by positivity
   have hupImpl : ∀ i, ‖σ (p.coeff i)‖ ≤ B := fun i => normLeFinrank_7 σ _ h (hh i)
-  have hAlgebraMapNeZero : p.coeff l ≠ 0 := mt Polynomial.trailingCoeff_eq_zero.mp hp
-  have hlowImpl : 1 / B ≤ ‖σ (p.coeff l)‖ := finrankLeNorm_6 σ _ h hAlgebraMapNeZero (hh l)
+  have argumentInProof_405 : p.coeff l ≠ 0 := mt Polynomial.trailingCoeff_eq_zero.mp hp
+  have hlowImpl : 1 / B ≤ ‖σ (p.coeff l)‖ := finrankLeNorm_6 σ _ h argumentInProof_405 (hh l)
   have h3 : (3 : ℝ) ^ (2 * d * h) = B * B := by
     rw [hBdefImpl, ← pow_add]
     congr 1

@@ -22,14 +22,14 @@ def matrixInProof_57 (A : Type) [Fintype A] : A ↪ ℕ :=
 def finsuppSingle_7 {A : Type} [Fintype A] (r : A → WittVectorSubfieldCarrier p) : IsUnitRealZMODConditionCarrier p := ∑ k, Finsupp.single (matrixInProof_57 A k) (r k)
 
 open Classical in
-def actInProof_4 {A : Type} [Fintype A] (m : ℕ) (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) : subgroupEquiv :=
-  if h : ∃ g : subgroupEquiv, ∀ k, moveVar g (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec (matrixInProof_57 A k) : VectorModPow p m)) = Z k then h.choose else 1
+def actInProof_4 {A : Type} [Fintype A] (m : ℕ) (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) : mixedRenamingGroup :=
+  if h : ∃ g : mixedRenamingGroup, ∀ k, moveVar g (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec (matrixInProof_57 A k) : VectorModPow p m)) = Z k then h.choose else 1
 
 def actSpan {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) : SubmoduleZModCarrier W (m + 1) :=
   fun {_ _} _ _ Z w a => actInProof_4 m Z • ResidueGeometry.boxSum Finset.univ fun α => ResidueGeometry.boxSum Finset.univ fun j : Fin (m + 1) =>
     a (α, j) • isHomogeneousInProof R.hφ (R.Λ.line (finsuppSingle_7 (w α)) ((j : ℕ) + 1))
 
-def arithmeticAllDegreesForm_54 {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : subgroupEquiv) (a : ℕ) : MatrixZModCondition W.M :=
-  MatrixZModCondition.map (R.hφ.comp (W.rank_act h)) (R.X.nlImpl a)
+def arithmeticAllDegreesForm_54 {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : mixedRenamingGroup) (a : ℕ) : OppositeFiltrationPair W.M :=
+  OppositeFiltrationPair.map (R.hφ.comp (W.rank_act h)) (R.X.nlImpl a)
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData

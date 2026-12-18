@@ -7,7 +7,7 @@ open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subs
 
 variable {k : Type} [Field k] {d N : ℕ} {𝓛 : IsAlgClosedCharZeroCondition_2 (Fin d) 0} {a : Fin d → k} (ξ : Fin N → MvPolynomial (Fin d) ℤ)
 
-def matrixVariants (c : 𝓛.γ → k) : Matrix (VariantsImpl 𝓛 a ξ) (VariantsImpl 𝓛 a ξ) k :=
+def matrixVariants (c : 𝓛.γ → k) : Matrix (AuxVarIndex 𝓛 a ξ) (AuxVarIndex 𝓛 a ξ) k :=
   fun δ δ' => derivationInProof_2 c (valuationIdentity_4 𝓛 a ξ) (pderiv (.inr (.inr ((cardOnePoint_2 𝓛 a ξ).symm δ'))) (matrixCard 𝓛 a ξ δ))
 
 omit [Field k] in
@@ -43,7 +43,7 @@ theorem aevalEqZero_45 (m : Fin d) (ε : Unit ⊕ AevalCarrier a ξ) :
   · rw [coordEqMvPolynomial 𝓛 a ξ ⟨m, h⟩, mvPolynomialInProof_197]
     simp [pderiv_X, Pi.single_apply]
 
-theorem derivationIdentity_68 (c : 𝓛.γ → k) (P : MvPolynomial (𝓛.γ ⊕ Fin d) ℤ) (δ : VariantsImpl 𝓛 a ξ) :
+theorem derivationIdentity_68 (c : 𝓛.γ → k) (P : MvPolynomial (𝓛.γ ⊕ Fin d) ℤ) (δ : AuxVarIndex 𝓛 a ξ) :
     derivationInProof_2 c (valuationIdentity_4 𝓛 a ξ) (pderiv (.inr (.inr ((cardOnePoint_2 𝓛 a ξ).symm δ))) (lift 𝓛 a ξ P)) =
       ∑ m, derivationInProof_2 c a (pderiv (.inr m) P) *
         aeval (valuationIdentity_4 𝓛 a ξ) (pderiv (.inr ((cardOnePoint_2 𝓛 a ξ).symm δ)) (coordImpl 𝓛 a ξ m)) := by

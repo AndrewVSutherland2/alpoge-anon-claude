@@ -12,8 +12,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -209,10 +209,10 @@ theorem neZeroLeRfl_3 : ∀ c₂ cF : ℕ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
   have hY : (1 : ℝ) ≤ sc.Y := by linarith [sc.logLe]
   have hN : elimFind (Ps := Ps) g sc.T sc.n q (Sum.inr (⟨p, hp⟩, α, j)) =
       findInProof_3 (quantitativeInProof p) (quantitativeInProof_5 g sc.T) sc.n (q α) (j.1 + 1) := rfl
-  obtain ⟨hNeInProof, -, differentiableOnEqExp⟩ := (U.hCtxIdentity p hp).2 (Sum.inr (⟨p, hp⟩, α, j))
+  obtain ⟨hNeInProof, -, argumentInProof_397⟩ := (U.hCtxIdentity p hp).2 (Sum.inr (⟨p, hp⟩, α, j))
   obtain ⟨-, hn0Impl, hY0Impl, hT0Impl, -⟩ := (U.ctx p hp).hTEqIdentity
   obtain ⟨⟨-, hn2, -, hOneIdentity_12, hT2Impl⟩, -⟩ := U.inner
-  refine ⟨hNeInProof, ?_, ?_, differentiableOnEqExp⟩
+  refine ⟨hNeInProof, ?_, ?_, argumentInProof_397⟩
   · rw [U.hCtxEqFind p hp, hN]
     unfold findInProof_3 findInProof_2
     exact Dvd.dvd.mul_right (pow_dvd_pow _ (by omega)) _
@@ -364,5 +364,5 @@ theorem neZeroLeRfl_4 : ∀ c₂ cF : ℕ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
   · obtain ⟨h1, h2⟩ := univIdentity_19 g hσ sc.n (iA α) (tA α) (logInProof_30 g (iA α) (quantitativeInProof p)) (S α) hS0 hr
     exact DivLeDivLeftCtxTheory.univLog g sc.T hσ sc.n iA tA S ⟨p, hp⟩ α (by omega) (by omega) σ _ _ h1 h2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 

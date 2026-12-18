@@ -82,7 +82,7 @@ private theorem logPos_50 {T S β : ℝ} {N c₁ c₂ c : ℕ} (hT : 100 ≤ T) 
       field_simp
       ring
     have hSc : S ^ (c₂ + 1) ≤ T ^ (c₂ + 1) := pow_le_pow_left₀ hS0.le hSLeMul _
-    have differentiableOnEqExp : Real.log (2 * (N * (S ^ c₂ + 2)) / ((T ^ 2)⁻¹ / 4)) ≤ 8 * T ^ (c₂ + 4) := by
+    have argumentInProof_397 : Real.log (2 * (N * (S ^ c₂ + 2)) / ((T ^ 2)⁻¹ / 4)) ≤ 8 * T ^ (c₂ + 4) := by
       have h1 := Real.log_le_sub_one_of_pos hA
       rw [hA'] at h1 ⊢
       have h2 : 8 * N * (S ^ c₂ + 2) * T ^ 2 ≤ 8 * T * T ^ (c₂ + 1) * T ^ 2 := by
@@ -105,7 +105,7 @@ private theorem logPos_50 {T S β : ℝ} {N c₁ c₂ c : ℕ} (hT : 100 ≤ T) 
         rw [this]
         nlinarith [pow_pos hT0Impl (c₂ + 4)]
       have h6Impl : 2000 * (N : ℝ) * Real.log (2 * (N * (S ^ c₂ + 2)) / ((T ^ 2)⁻¹ / 4)) ≤
-          2000 * N * (8 * T ^ (c₂ + 4)) := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          2000 * N * (8 * T ^ (c₂ + 4)) := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       linarith
     have filterInProof_54 : 0 ≤ β := le_trans (by positivity) hβ
     have e1 : N * (β * S ^ c₂) ≤ N * β * S ^ (c₂ + 1) := by
@@ -187,7 +187,7 @@ theorem zModGtSqrt (hH : NeZeroMeasurableConditionCondition) : ∀ c₁ : ℕ, �
   have hIn : ∀ i, DependsOn (pairVariables (submoduleZMod_132 i) (submoduleInProof_680 i)) (I i : Set MixedAlphabetIndex) := fun i ω ω' h =>
     Prod.ext (hDepPos_3 i h) rfl
   obtain ⟨y, hyR, -, distInProof_13, -⟩ := matrixEqZero_30 w castAddInProof hBj castAddInProof_8 hy₀ hN1 submoduleZMod_132 submoduleInProof_680 hU I hIn hId
-  have hArtinLSeriesIdentity_3 : w.spanUniv_7 N J X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) :=
+  have argumentInProof_266 : w.spanUniv_7 N J X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) :=
     spanIdentity_146 w hXI (fun k => (J k.1).Y (X k))
       (fun k => ⟨(J k.1).mean _ (hXLeExp k), (J k.1).fix _ (hXLeExp k)⟩)
   have hg : (boxSum Finset.univ fun i => castAddInProof (submoduleZMod_132 i)) = grImpl • boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) := by
@@ -204,7 +204,7 @@ theorem zModGtSqrt (hH : NeZeroMeasurableConditionCondition) : ∀ c₁ : ℕ, �
     (fun i _ => ⟨y i, hyR i, by simp⟩) hValueNonneg hδ1 hR1 rfl rfl
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_zero, zero_add] at hvImpl hValuationPolynomial
   refine ⟨grImpl⁻¹ • v, (IsRat.g w.bGt hvImpl grImpl⁻¹).mono hrange carrierInProof_15, ?_⟩
-  rw [hArtinLSeriesIdentity_3]
+  rw [argumentInProof_266]
   calc dist (grImpl⁻¹ • v) (boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i))
       = dist v (grImpl • boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i)) := by
         rw [← dist_smul grImpl, smul_inv_smul]

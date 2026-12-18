@@ -75,7 +75,7 @@ theorem existsCardMorGt (modelInProof : DetMatrixCondition) : ∃ K : ℕ, ∀ (
         (by norm_num))))).trans (by linarith), norm_zero.trans_le (by linarith), norm_zero.trans_le (by linarith),
     (o _ a b (by simp)).trans (by linarith)]
 
-theorem condDistinct_2 {I : submoduleSubmoduleZMod g r M m} {c₀ T T'} {s : Fin m → ℂ} (h : RelativeInequalityAt I c₀ T T' s) (j) : cond j T' T ∈ detEqUniv g r ∧
+theorem condDistinct_2 {I : submoduleSubmoduleZMod g r M m} {c₀ T T'} {s : Fin m → ℂ} (h : EncodesThetaRatios I c₀ T T' s) (j) : cond j T' T ∈ upperLeftSiegelDomain g r ∧
     OptimalSubvarieties.co M (cond j T' T) (none, c₀) ≠ 0 ∧ F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (cond j T' T) = s ∘ cond j I.u' I.u :=
   j.rec ⟨h.1, h.2.2.1, funext fun c => (h.2.2.2.2.2 c).1.symm⟩
     ⟨h.2.1, h.2.2.2.1, funext fun c => (h.2.2.2.2.2 c).2.symm⟩
@@ -83,7 +83,7 @@ theorem condDistinct_2 {I : submoduleSubmoduleZMod g r M m} {c₀ T T'} {s : Fin
 theorem isIntegralDistinct (l2Impl : TendstoFilterCondition) (subgroupInProof_2 : MumfordTateBounds.subgroupInProof_6) (decayLog : MumfordTateBounds.AddValuationCondition) (f2 : ThetaFunctions.NumberFieldLamCondition) (c1 : ThetaFunctions.MvPolynomialAlgebraicNumbers) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition)
     (hCardBound_3 : LieCondition) (b1Impl : B1Impl) {c 𝒯} (valuationLtOne : ValuationCondition g M c 𝒯) (b : OffMonoBaseVarTData g r M 𝒯) (lc : NumberFieldFinrankCondition_74 (g + g) M) :
     ∃ C e : ℕ, ∀ (I : submoduleSubmoduleZMod g r M m) c₀ T T' (s : Fin m → ℂ) (k : snocLast) [FiniteDimensional ℚ k] (D : ℂ) (η P : ℝ),
-      RelativeInequalityAt I c₀ T T' s → D ≠ 0 → 1 ≤ η → (∀ i, s i ∈ k ∧ D * s i ∈ k ∧ IsIntegral ℤ (D * s i) ∧
+      EncodesThetaRatios I c₀ T T' s → D ≠ 0 → 1 ≤ η → (∀ i, s i ∈ k ∧ D * s i ∈ k ∧ IsIntegral ℤ (D * s i) ∧
         ∀ σ : ℂ ≃+* ℂ, ‖σ (D * s i)‖ ≤ Real.exp η) → C * ((Module.finrank ℚ k + 1) * η + 1) ≤ P →
       (∃ N : ℕ, TotalDegreeCondition (closedBallMembership ⊥ (boundedDegreeMembership T T')) N ∧ (N : ℝ) ≤ P ^ e) ∧
         ∀ j, ∃ α : submoduleAddSubmonoid (g + r), baseVarInProof α ∧ Bd P (grImpl (arithmeticActionImpl α.1 (cond j T' T))) := by
@@ -259,16 +259,16 @@ theorem linearIndependentIdentity (l2Impl : TendstoFilterCondition) (j2Impl : Se
     (maxLeMaxRightMap : MorGtIsSymmCondition) (hCardBound_3 : LieCondition) (b1Impl : B1Impl) {𝒯} (b : OffMonoBaseVarTData g r M 𝒯) {R : Type} [Monoid R] [Fintype R]
     {f : submoduleAddSubmonoid (subgroupEquiv g r) →* R} (hf : ∀ γ, f γ = 1 → CoreCondition 32 γ.1 1) {X a : ℕ} {I : submoduleSubmoduleZMod g r M m} {c₀ h}
     {Q : MvPolynomialTotalDegreeCondition_2 (Option (Fin n)) (Fin m)} {𝒟} (q3Impl : Q.h = h ^ (a + 1)) (q4Impl : ∀ k, (Q.P k).natDegree ≤ X) (B : MvPolynomialMemEvalIsPrimeData Q 𝒟)
-    (hD : ∀ p ∈ 𝒟, MvPolynomial.eval p.1 h ≠ 0 → ∃ T T', RelativeInequalityAt I c₀ T T' p.2) {w s T T'} (h0 : (w, s) ∈ 𝒟)
-    (h1 : MvPolynomial.eval w h ≠ 0) (h2 : RelativeInequalityAt I c₀ T T' s) : ∃ (𝒮 : Set (TM g r n m)) (Γ : Subgroup (submoduleAddSubmonoid (subgroupEquiv g r)))
+    (hD : ∀ p ∈ 𝒟, MvPolynomial.eval p.1 h ≠ 0 → ∃ T T', EncodesThetaRatios I c₀ T T' p.2) {w s T T'} (h0 : (w, s) ∈ 𝒟)
+    (h1 : MvPolynomial.eval w h ≠ 0) (h2 : EncodesThetaRatios I c₀ T T' s) : ∃ (𝒮 : Set (TM g r n m)) (Γ : Subgroup (submoduleAddSubmonoid (subgroupEquiv g r)))
       (ρ : Bool → Γ →* submoduleAddSubmonoid (g + r)),
       SequenceOfBlowupsCondition.MvPolynomialSubgroupMemZeroLocusData h 𝒮 Γ ∧ IsConnected 𝒮 ∧ GaloisOrbitLemmas.CardInrIdentityCondition (X ^ m * Fintype.card R : ℕ) 𝒮 Γ ∧
       (∀ γ : Γ, γ.1.1 = rootMultiplicityEqD (ρ false γ).1 (ρ true γ).1 ∧ CoreCondition 4 γ.1.1 1 ∧ ∀ j, mvPolynomialInProof_2 M (ρ j γ)) ∧
       (∀ p ∈ 𝒮, (p.1, p.2.2) ∈ 𝒟 ∧ sym p.2.1 = boundedDegreeMembership (tj false p.2.1) (tj true p.2.1) ∧
-        RelativeInequalityAt I c₀ (tj false p.2.1) (tj true p.2.1) p.2.2) ∧
+        EncodesThetaRatios I c₀ (tj false p.2.1) (tj true p.2.1) p.2.2) ∧
       ∃ p ∈ 𝒮, p.1 = w ∧ tj false p.2.1 = T ∧ tj true p.2.1 = T' ∧ p.2.2 = s := by
   obtain ⟨φ, f1, f2, f3Impl⟩ := symDistinct l2Impl j2Impl prodEqMul maxLeMaxRightMap hCardBound_3 fun γ h => ((b.mem γ).1 h).1
-  have on : ∀ {T T' s}, RelativeInequalityAt I c₀ T T' s → ∀ j, subringInProof_3 {v | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀)
+  have on : ∀ {T T' s}, EncodesThetaRatios I c₀ T T' s → ∀ j, subringInProof_3 {v | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀)
       (isTranscendenceBasisEqTrdeg (cond j T' T)) (s ∘ cond j I.u' I.u) := fun h j => by
     have := condDistinct_2 h j
     rwa [← symIdentity_2 this.1.1] at this
@@ -308,8 +308,8 @@ theorem inlBoth (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCon
   obtain ⟨C2Impl, mapDomainEqDegree⟩ := both (m := m) b hT
   obtain ⟨fEqFinrank, e, ar⟩ := isIntegralDistinct (m := m) l2Impl subgroupInProof_2 decayLog f2 c1 prodEqMul maxLeMaxRightMap modelInProof hCardBound_3 b1Impl valuationLtOne b lc
   obtain ⟨e', he⟩ := GaloisOrbitLemmas.R.dLePow m 0 fEqFinrank
-  choose 𝓔 E1Impl E2 using existsMvPolynomialAeval_2 dq (Y := detEqUniv g r) (θ := OptimalSubvarieties.co M) (ζ := ThetaGaloisOrbits.mvPolynomialInProof_7 M)
-    (O := fun x => (detEqUniv g r).Nonempty ∧ subalgebraMvPolynomial 𝒯 x) (fun x ⟨⟨T, h⟩, o⟩ => (hp T h).2.1 ▸
+  choose 𝓔 E1Impl E2 using existsMvPolynomialAeval_2 dq (Y := upperLeftSiegelDomain g r) (θ := OptimalSubvarieties.co M) (ζ := ThetaGaloisOrbits.mvPolynomialInProof_7 M)
+    (O := fun x => (upperLeftSiegelDomain g r).Nonempty ∧ subalgebraMvPolynomial 𝒯 x) (fun x ⟨⟨T, h⟩, o⟩ => (hp T h).2.1 ▸
       (cl g r M c' 𝒯 valuationLtOne 𝔭 T (hp T h).1).2.2.2 x o) fun σ u p v => (gc g r M valuationLtOne.maxIdentity.1 valuationLtOne.overSpec σ (by
         rw [InrInlCondition.mvPolynomialEqPow, map_pow]; exact congrArg (· ^ 4) u) p v).imp fun _ w => w.elim fun _ w => w.2
   obtain ⟨matrixInProof_11, R⟩ := re m

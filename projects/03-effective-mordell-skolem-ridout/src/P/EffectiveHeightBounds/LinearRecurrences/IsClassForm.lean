@@ -73,24 +73,24 @@ def SignThresholdWith (N : ℕ → ℕ → ℕ) : Prop :=
 
 def SignThresholdEffective : Prop := ∃ N : ℕ → ℕ → ℕ, Computable₂ N ∧ SignThresholdWith N
 
-def IsRecurrenceSkolemPeriodCondition_4 (N : ℕ → ℕ → ℕ) : Prop :=
+def StableClassNonnegWith (N : ℕ → ℕ → ℕ) : Prop :=
   ∀ (k H : ℕ) (a : Fin k → ℤ) (u : ℕ → ℤ), IsRecurrence k H a u → ∀ r < skolemPeriod k,
     ∀ (s : ℕ) (β : Fin s → ℂ) (Q : Fin s → ℂ[X]), IsClassForm u (skolemPeriod k) r β Q →
       IsStableClass β Q → ∀ m, N k H ≤ m → 0 ≤ u (skolemPeriod k * m + r)
 
-def IsRecurrenceSkolemPeriodCondition_6 (N W : ℕ → ℕ → ℕ) : Prop :=
+def OscillatingClassNegWith (N W : ℕ → ℕ → ℕ) : Prop :=
   ∀ (k H : ℕ) (a : Fin k → ℤ) (u : ℕ → ℤ), IsRecurrence k H a u → ∀ r < skolemPeriod k,
     ∀ (s : ℕ) (β : Fin s → ℂ) (Q : Fin s → ℂ[X]), IsClassForm u (skolemPeriod k) r β Q →
       IsOscillatingClass β Q → ∀ M, N k H ≤ M →
         ∃ m, M ≤ m ∧ m < M + W k H ∧ u (skolemPeriod k * m + r) < 0
 
-def IsRecurrenceSkolemPeriodCondition_5 : Prop :=
+def DominantCountOfNotStable : Prop :=
   ∀ (k H : ℕ) (a : Fin k → ℤ) (u : ℕ → ℤ), IsRecurrence k H a u → ∀ r < skolemPeriod k,
     ∀ (s : ℕ) (β : Fin s → ℂ) (Q : Fin s → ℂ[X]), IsClassForm u (skolemPeriod k) r β Q →
       0 < s → ¬IsStableClass β Q → ¬IsOscillatingClass β Q →
         6 ≤ dominantCount β Q ∧ dominantCount β Q ≠ 7
 
-def IsRecurrenceSkolemPeriodCondition_9 (N N' : ℕ → ℕ → ℕ) : Prop :=
+def SixDominantNonCriticalNegWith (N N' : ℕ → ℕ → ℕ) : Prop :=
   ∀ (k H : ℕ) (a : Fin k → ℤ) (u : ℕ → ℤ), IsRecurrence k H a u → ∀ r < skolemPeriod k,
     ∀ (s : ℕ) (β : Fin s → ℂ) (Q : Fin s → ℂ[X]), IsClassForm u (skolemPeriod k) r β Q →
       dominantCount β Q = 6 → ¬IsCriticalClass 7 β Q → ¬IsStableClass β Q →

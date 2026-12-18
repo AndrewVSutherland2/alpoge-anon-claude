@@ -19,7 +19,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.PointwiseSubmodule
 import P.MilnorWoodMethod.L2RiemannRoch.SliceOfReal
 import P.MilnorWoodMethod.L2RiemannRoch.MeasurableSpaceBorel
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 theorem filterInProof_2 : BirationalData where
   saturationInProof_5 := endRangeInProof
@@ -43,4 +43,4 @@ theorem filterInProof_2 : BirationalData where
   saturationInProof := topIdentityLeRfl
   adjunction := topIdentity_40
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

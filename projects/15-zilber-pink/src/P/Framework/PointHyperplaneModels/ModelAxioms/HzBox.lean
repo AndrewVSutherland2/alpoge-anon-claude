@@ -12,7 +12,7 @@ variable {L : Type*} [CompleteRankLattice L] {n n' m m' x z : L2Filtration L} (h
 include h
 
 theorem addMonoidAlgebraEqSupport : radius n' = radius n := (matrixIdentity_21 h).1
-theorem evalIffAeval (hz : PairingsCancelOnSteps n n' z) : IdealIndRenameBindData n n' z := h.iffStepAddComm.1 hz
+theorem evalIffAeval (hz : PairingsCancelOnSteps n n' z) : ConePairingsCancelAt n n' z := h.iffStepAddComm.1 hz
 theorem comapBoundHA (hz : 0 ≤ conePairing z n + conePairing z n') : PairingsCancelOnSteps n n' z :=
   h.iffStepAddComm.2 ((h.matrixNonpos z).antisymm hz)
 theorem matrixIdentity_61 (hz : PairingsCancelOnSteps n n' z) : conePairing z n' = -conePairing z n :=

@@ -19,7 +19,7 @@ theorem ComputableMatrixCondition_2.valuationComputable (field : ComputableAlgeb
   exact existsComputable_2 field (D := fun n q => 4 ^ B n (q * q))
     (ComputableAlgebraicNumbers.affineHeightIdeal.pow (.const 4) (hB.comp .fst (ComputableAlgebraicNumbers.affineHeightIdeal.mul .snd .snd))) hH hq q₀ covers valuationBoundLink small.powGt_9 valuationBound_2
 
-theorem existsComputable_9 (field : ComputableAlgebraicNumbersCondition) (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.MatrixSiegelCondition_4) (b : ℕ) :
+theorem existsComputable_9 (field : ComputableAlgebraicNumbersCondition) (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.ThetaNullHeightBound) (b : ℕ) :
     ∃ R, Computable R ∧ AlgebraicNumbersNumberFieldCondition R b :=
   have ⟨_, _, h, level⟩ := factorialDivisibility h
   ((bGt_2 h level b).valuationComputable field (.const b)).imp fun _ k => ⟨k.1, k.2 b fun _ _ => le_rfl⟩

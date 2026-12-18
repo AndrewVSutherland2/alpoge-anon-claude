@@ -60,7 +60,7 @@ theorem distBound_16 (u u' : W.M.F) : radius (polynomialIff u) ≤ radius (polyn
   linarith [dist_triangle (polynomialIff u) (polynomialIff u') 0]
 theorem distBound_17 (x x' y : W.M.F) : dist (x ⊞₂ y) (x' ⊞₂ y) ≤ dist x x' := by simpa using distBound x y x' y
 theorem distBound_18 (x y y' : W.M.F) : dist (x ⊞₂ y) (x ⊞₂ y') ≤ dist y y' := by simpa using distBound x y x y'
-theorem spanLeCard (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by simpa [radius] using distBound x y 0 0
+theorem radius_box_le_add (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by simpa [radius] using distBound x y 0 0
 theorem distBound_57 {g : mixedRenamingGroup} {Z : MixedSampleSpace → Γ} (h : IsDeterminedBy (moveVar g Z) Z) (h' : IsDeterminedBy Z (moveVar g Z)) (u : W.M.F) :
     dist (g • projFixedByStabilizer Z u) (projFixedByStabilizer Z u) ≤ dist (g • u) u := by
   rw [locIdentity_3, projMonoEq h h']
@@ -99,7 +99,7 @@ theorem distLeBinEntropy_2 {δ τ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.
     (h : DistSubmoduleCondition δ x fun E => ϱ • entropyFiltration W E) {E E' : MixedSampleSpace → Γ} (hE : IsUniformLocal E) (hEImpl : IsUniformLocal E')
     (hτ : eventProbability (fun ω => E ω ≠ E' ω) ≤ τ) (h2 : τ ≤ 1 / 2) :
     dist (x E) (x E') ≤ 2 * δ + 4 * ϱ * √(Real.binEntropy τ + τ * Real.log (Fintype.card Γ)) := by
-  have loc : Loc fun ω => E ω - E' ω := (hE.1.evalEqZero hEImpl.1).rootSharpMordellConjecture (by traceDivisibilityY)
+  have loc : Loc fun ω => E ω - E' ω := (hE.1.evalEqZero hEImpl.1).of_isDeterminedBy (by traceDivisibilityY)
   have binEntropyBound := binEntropyBound_2 loc 0
   simp only [sub_ne_zero] at binEntropyBound
   have h0 := valueNonneg_6 fun ω => E ω ≠ E' ω

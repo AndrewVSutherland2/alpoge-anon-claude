@@ -9,7 +9,7 @@ noncomputable section
 namespace GrpLeadingCoeffNeZeroTheory.UniqueAlgEquivFinprodInductionTheory
 open Polynomial NumberField Height Module IntermediateField
 open GrpAlgebraicClosureTheory (AlgebraicNumbersImpl affineHeightEqLogHeight)
-open EffectiveElimination (T Le cMFieldProperties cardLeMinpoly boxInProof)
+open EffectiveElimination (T Le le_T_of_tower_bound le_T_of_le boxInProof)
 variable {g : ℕ} {a : AlgebraicNumbersImpl}
 theorem matrixIffNatDegree : matrixInProof_2 g a ↔ ∃ p : ℤ[X], p ≠ 0 ∧ p.natDegree ≤ g ∧ expLeY p ≤ 2 ^ g ∧ aeval a p = 0 :=
   ⟨fun ⟨H, u, b, c⟩ => by
@@ -26,7 +26,7 @@ theorem logLeFinrank (g : ℕ) : ∃ s : Finset AlgebraicNumbersImpl, {a | matri
   refine ⟨(f.toFinset.biUnion fun H => ((MvPolynomial.uniqueAlgEquiv ℤ Unit H).aroots AlgebraicNumbersImpl).toFinset).filter (matrixInProof_2 g),
     Set.ext fun a => ⟨fun h => Finset.mem_coe.2 (Finset.mem_filter.2 ⟨?_, h⟩), fun h => (Finset.mem_filter.1 (Finset.mem_coe.1 h)).2⟩,
     (Finset.card_filter_le _ _).trans ((Finset.card_biUnion_le_card_mul _ _ g fun H m => ?_).trans
-      (cMFieldProperties 1 9 ((Le.subInProof_2 (c.trans t)).mul (Le.subInProof_2 (cardLeMinpoly 9 le_rfl)))))⟩
+      (le_T_of_tower_bound 1 9 ((Le.subInProof_2 (c.trans t)).mul (Le.subInProof_2 (le_T_of_le 9 le_rfl)))))⟩
   · obtain ⟨p, u, b, c, d⟩ := matrixIffNatDegree.1 h
     refine Finset.mem_biUnion.2 ⟨valuationStrictBound p, f.mem_toFinset.2 ⟨totalDegreeIffNatDegree.2 b, supportIdentity_22.trans_le c⟩, ?_⟩
     rw [AlgEquiv.apply_symm_apply, Multiset.mem_toFinset, mem_aroots]
@@ -47,7 +47,7 @@ theorem pNeNatDegree_2 {K : Type} [Field K] [NumberField K] {x : K} (r : finrank
     refine (Real.exp_le_exp.2 h).trans ?_
     rw [← Nat.cast_mul, ← Real.exp_one_pow, Nat.cast_pow]
     exact pow_le_pow_left₀ (Real.exp_pos 1).le (Real.exp_one_lt_d9.le.trans (by norm_num)) _
-  have logInProof_23 : Le 3 (T 12 g) (3 ^ (g * finrank ℚ K)) := Le.pow Le.ackBound ((Le.subInProof_2 (cardLeMinpoly 12 le_rfl)).mul (Le.subInProof_2 r))
+  have logInProof_23 : Le 3 (T 12 g) (3 ^ (g * finrank ℚ K)) := Le.pow Le.of_le_65536 ((Le.subInProof_2 (le_T_of_le 12 le_rfl)).mul (Le.subInProof_2 r))
   have H1 : 1 ≤ 3 ^ (g * finrank ℚ K) := Nat.one_le_pow _ _ three_pos
   generalize 3 ^ (g * finrank ℚ K) = H at b logInProof_23 H1
   obtain ⟨n, n0, l, i⟩ := exists_nat_le_mulHeight₁ x
@@ -66,13 +66,13 @@ theorem pNeNatDegree_2 {K : Type} [Field K] [NumberField K] {x : K} (r : finrank
   have c' := c j
   rw [← Int.natCast_natAbs, Nat.cast_le] at c'
   rw [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast]
-  refine (Nat.mul_le_mul c' (Nat.pow_le_pow_left (Nat.cast_le.1 (l.trans b)) j)).trans ((mul_assoc _ _ _).trans_le (cMFieldProperties 7 12 ?_))
+  refine (Nat.mul_le_mul c' (Nat.pow_le_pow_left (Nat.cast_le.1 (l.trans b)) j)).trans ((mul_assoc _ _ _).trans_le (le_T_of_tower_bound 7 12 ?_))
   exact ((logInProof_23.mul logInProof_23).pow (Le.subInProof_2 r)).mul (((Le.subInProof_2 r).pow (Le.subInProof_2 r)).mul (logInProof_23.pow (Le.subInProof_2 ((u.trans d).trans r))))
 end GrpLeadingCoeffNeZeroTheory.UniqueAlgEquivFinprodInductionTheory
 namespace GrpLeadingCoeffNeZeroTheory
 open UniqueAlgEquivFinprodInductionTheory Polynomial Module IntermediateField
 open GrpAlgebraicClosureTheory (AlgebraicNumbersImpl affineHeightEqLogHeight)
-open EffectiveElimination (T Le cMFieldProperties cardLeMinpoly boxInProof)
+open EffectiveElimination (T Le le_T_of_tower_bound le_T_of_le boxInProof)
 theorem ackBound : PrimrecPrimrecRelCondition_2 := fun g => by
   obtain ⟨s, e, c⟩ := logLeFinrank g
   choose! P p0 p1 p2 p3Impl using fun a (h : matrixInProof_2 g a) => matrixIffNatDegree.1 h
@@ -84,7 +84,7 @@ theorem ackBound : PrimrecPrimrecRelCondition_2 := fun g => by
     exact finiteDimensional_adjoin fun z m => let ⟨q, a, _, b⟩ := q z m; IsAlgebraic.isIntegral ⟨q, a, b⟩
   have r : finrank ℚ (intermediateFieldAlgebraicNumbers_2 g) ≤ T 12 g := by
     rw [intermediateFieldAlgebraicNumbers_2, e]
-    exact (UniqueAlgEquivFinprodInductionTheory.uNeFinrank s q).trans (cMFieldProperties 2 10 ((Le.subInProof_2 (cardLeMinpoly 10 le_rfl)).pow (Le.subInProof_2 c)))
+    exact (UniqueAlgEquivFinprodInductionTheory.uNeFinrank s q).trans (le_T_of_tower_bound 2 10 ((Le.subInProof_2 (le_T_of_le 10 le_rfl)).pow (Le.subInProof_2 c)))
   haveI existsNumberFieldFinrank : NumberField (intermediateFieldAlgebraicNumbers_2 g) := { to_finiteDimensional := fd }
   have hq : ∀ x : intermediateFieldAlgebraicNumbers_2 g, affineHeightEqLogHeight x.1 = Height.logHeight₁ x / finrank ℚ (intermediateFieldAlgebraicNumbers_2 g) := GrpAlgebraicClosureTheory.xMemCard.heightIdentity_8 ⟨intermediateFieldAlgebraicNumbers_2 g, fd⟩
   have d0 : (0 : ℝ) < finrank ℚ (intermediateFieldAlgebraicNumbers_2 g) := Nat.cast_pos.2 finrank_pos
@@ -96,7 +96,7 @@ theorem ackBound : PrimrecPrimrecRelCondition_2 := fun g => by
     fun _ => matrixInProof_455, fun n h => ⟨MvPolynomial.X () - MvPolynomial.C n, fun o => ?_, ?_, by simp⟩, fun a h => ?_,
     existsNumberFieldFinrank, boxInProof r, ?_⟩
   · obtain ⟨p, a0, a1, a2, a3⟩ := pNeNatDegree_2 (K := (intermediateFieldAlgebraicNumbers_2 g)) (x := ⟨a, u⟩) r ((div_le_iff₀ d0).1 ((hq ⟨a, u⟩).symm.trans_le h))
-    exact EffectiveElimination.B.Z.exceptionalInProof_2 (matrixInProof_455 ⟨p, a0, a1, a2, (ev ⟨a, u⟩ p).trans (congrArg Subtype.val a3)⟩) (cMFieldProperties 1 19 ((Le.subInProof_2 le_rfl).add Le.ackBound))
+    exact EffectiveElimination.B.Z.exceptionalInProof_2 (matrixInProof_455 ⟨p, a0, a1, a2, (ev ⟨a, u⟩ p).trans (congrArg Subtype.val a3)⟩) (le_T_of_tower_bound 1 19 ((Le.subInProof_2 le_rfl).add Le.of_le_65536))
   · simpa using congrArg (MvPolynomial.eval fun _ => n + 1) o
   · rcases g with _ | g
     · rw [show n = 0 by omega, map_zero, sub_zero]; exact EffectiveElimination.B.Z.mvPolynomialBound_3 _
@@ -106,8 +106,8 @@ theorem ackBound : PrimrecPrimrecRelCondition_2 := fun g => by
   · have n : ∀ j, matrixInProof_2 g (s.equivFin.symm j).1 := fun j => e.ge (s.equivFin.symm j).2
     refine (metricStrictBound (K := (intermediateFieldAlgebraicNumbers_2 g)) (h := 2 ^ g) (t := T 12 g) (fun j => ((P (s.equivFin.symm j).1).leadingCoeff : (intermediateFieldAlgebraicNumbers_2 g)) * ⟨_, m _ (n j)⟩)
       (fun j => int (z _ (n j))) (fun φ ψ u => adjoin_algHom_ext ℚ fun x v => ?_)
-      (fun φ j => (conj (p0 _ (n j)) (z _ (n j)) φ).trans (Nat.cast_le.2 (p2 _ (n j)))) (le_trans (by norm_num) (EffectiveElimination.containsSpecialLinear 12 g)) (boxInProof c)
-      (cMFieldProperties 2 0 (Le.pow Le.ackBound (Le.subInProof_2 (cardLeMinpoly 0 le_rfl)))) r).trans (cMFieldProperties 4 12 (Le.pow Le.ackBound ((Le.subInProof_2 le_rfl).pow Le.ackBound)))
+      (fun φ j => (conj (p0 _ (n j)) (z _ (n j)) φ).trans (Nat.cast_le.2 (p2 _ (n j)))) (le_trans (by norm_num) (EffectiveElimination.isLarge_T 12 g)) (boxInProof c)
+      (le_T_of_tower_bound 2 0 (Le.pow Le.of_le_65536 (Le.subInProof_2 (le_T_of_le 0 le_rfl)))) r).trans (le_T_of_tower_bound 4 12 (Le.pow Le.of_le_65536 ((Le.subInProof_2 le_rfl).pow Le.of_le_65536)))
     have := u (s.equivFin ⟨x, e.le v⟩)
     simp only [Equiv.symm_apply_apply, map_mul, map_intCast] at this
     exact mul_left_cancel₀ (Int.cast_ne_zero.2 (leadingCoeff_ne_zero.2 (p0 x v))) this

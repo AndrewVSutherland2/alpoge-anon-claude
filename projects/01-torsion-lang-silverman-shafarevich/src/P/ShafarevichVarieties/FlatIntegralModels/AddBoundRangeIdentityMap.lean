@@ -45,7 +45,7 @@ theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogen
     ((V.valuation_le_one_iff _).2 (evalIff_4 l f k h).1).eq_of_not_lt (mt (evalIff_4 l f k h).2.1 a)
   have hVMembership : ∀ l j, z l j ∈ V := fun l j => by simpa only [eval₂_X] using (evalIff_4 l (X j) 1 (isHomogeneous_X _ j)).1
   have hEvalIdentity_26 : ∀ t, ψ t ∈ V := fun t => by simpa only [eval₂_C] using (evalIff_4 (Classical.arbitrary _) (C t) 0 (isHomogeneous_C _ t)).1
-  have isDedekindDomainHeightOneSpectrum : ∀ l (w : R), ∃ (c : K) (f g : AddSubmonoidSubmoduleCarrier N O), V.valuation (eval₂ ψ (z l) f) = 1 ∧ V.valuation (eval₂ ψ (z l) g) = 1 ∧
+  have argumentInProof_181 : ∀ l (w : R), ∃ (c : K) (f g : AddSubmonoidSubmoduleCarrier N O), V.valuation (eval₂ ψ (z l) f) = 1 ∧ V.valuation (eval₂ ψ (z l) g) = 1 ∧
       w = algebraMap K R c * (eval₂ ψ (z l) f / eval₂ ψ (z l) g) := fun l w => by
     obtain ⟨c, f, g, s, b1Impl, b2Impl, b3Impl, b4Impl, e⟩ := gLePow w
     exact ⟨c, f, g, v1 l f s b1Impl b3Impl, v1 l g s b2Impl b4Impl, by
@@ -83,7 +83,7 @@ theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogen
           exact zero_mem _
         · obtain ⟨k, rfl⟩ : j ∈ Set.range S := by_contra fun b => h ((r j).2 ⟨e, b⟩)
           exact Submodule.subset_span ⟨k, rfl⟩
-    obtain ⟨c, f, g, b1Impl, b2Impl, e⟩ := isDedekindDomainHeightOneSpectrum l (u i)
+    obtain ⟨c, f, g, b1Impl, b2Impl, e⟩ := argumentInProof_181 l (u i)
     have isAdicCompleteSpan : c ∈ O := zMemO_2 c (T2Impl.coeffEqSupport (u := eval₂ ψ (z l) f / eval₂ ψ (z l) g) (by rw [map_div₀, b1Impl, b2Impl, div_one]) (by rw [← e]; exact hu i))
     have k' := k (C ⟨c, isAdicCompleteSpan⟩ * f)
     rw [eval₂_mul, eval₂_C] at k'
@@ -93,7 +93,7 @@ theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogen
   have c₀ := valuationBound_20 l₀ S₀ F₀ infinitePlaceInProof (fun j => hvSurjective _ _ (f₀ j).1 _ (f₀ j).2) u₀ r₀
   have nz : ∀ {a b : R}, a ≠ 0 → V.valuation a ≤ V.valuation b → b ≠ 0 := fun a h b => a (by rwa [b, map_zero, le_zero_iff, map_eq_zero] at h)
   obtain ⟨u, hu, u0⟩ := T2Impl.matrixNeZero_21 (V := V) D (fun w => by
-    obtain ⟨c, f, g, b1Impl, b2Impl, e⟩ := isDedekindDomainHeightOneSpectrum l₀ w
+    obtain ⟨c, f, g, b1Impl, b2Impl, e⟩ := argumentInProof_181 l₀ w
     refine ⟨c, _, (V.valuation_le_one_iff _).1 ?_, e⟩
     rw [map_div₀, b1Impl, b2Impl, div_one]) isHomogeneousIdentity.dual
   have ackBound_4 := nz u0 (c₀ u hu)

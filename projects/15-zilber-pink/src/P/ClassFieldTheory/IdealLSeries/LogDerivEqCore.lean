@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.ExplicitFormulaBounds.CardValuationSubringCondition
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqGamma
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -56,4 +56,4 @@ theorem logDerivEqCore {K : Type} [Field K] [NumberField K] (c : NumberFieldToFu
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

@@ -29,8 +29,8 @@ def MvPolynomialIsHomogeneousCondition {κ m : ℕ} (𝓔 : Finset (matrixInProo
 def mulNotMemNonunits {κ m : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (N : ℕ) [NeZero N] (ϖ : ℝ≥0) (R : ℕ) : FamImpl w (CoeffEvalCondition 𝓔 N) :=
   FamilyOperations.univCard (5 * m) (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R)
 
-def icoIndicator_2 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) : ℕ → ℝ → ℝ≥0 := fun j μ =>
-  ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap),
+def icoIndicator_2 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) : ℕ → ℝ → ℝ≥0 := fun j μ =>
+  ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413),
     if (i₀ ≤ i ∧ (α.2 : ℕ) + j < m) ∨ (i < i₀ ∧ j < m) then (g.tendstoGtElimDistinct i).indicator 1 μ else 0
 
 def zMod_15 {κ m : ℕ} {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {N N₁ : ℕ} (x : CoeffEvalCondition 𝓔 N) (D : matrixInProof_2 κ m → ZMod N₁) :

@@ -11,7 +11,7 @@ noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize)
 
 namespace LiftCondition_32
 
@@ -41,9 +41,9 @@ theorem huInProof_2 {K : Type} [Field K] [CharZero K] {n g g' : ℕ} {z : Fin n 
   obtain ⟨hi, hn, s, hs, w, hw, hgen⟩ := hz
   exact ⟨hi, hn.trans h, s, hs.trans h, w, fun l => algOfSize h (hw l), hgen⟩
 
-theorem langConditionGBound {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (h : AlgebraicIndependentAlgOfSize g P T) :
+theorem indexMatrixCondition_succ {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (h : AlgebraicIndependentAlgOfSize g P T) :
     IndexMatrixCondition (g + 1) (P.x ∘ T) :=
-  ⟨h.2.1, (LangCondition_3.gBound_2 h).trans (Nat.le_succ g), P.M + 1, by have := h.1; omega, P.x,
+  ⟨h.2.1, (PlaceLogJacobianBound.gBound_2 h).trans (Nat.le_succ g), P.M + 1, by have := h.1; omega, P.x,
     fun b => algOfSize (Nat.le_succ g) (h.2.2.1 b), P.hIntermediateFieldEqTop⟩
 
 theorem boundedDegree_33 {σ : Type} {g : ℕ} {p : MvPolynomial σ ℤ} (m : σ →₀ ℕ) (hp : p = monomial m 1)
@@ -61,21 +61,21 @@ theorem liftCondition_43 : LiftCondition_32 := by
   obtain ⟨logHeightInProof_8, finrankInProof_22, -, he, ht, hb, hb0Impl, hreg⟩ := hR
   obtain ⟨hHu'v, hJ0Impl⟩ := hu
   have hgood := hG.1
-  have hupImpl : ∀ i, g ≤ G^[i] g := fun i => hgood.bLePow i g
-  have hg1 : ∀ i, 1 ≤ i → g + 1 ≤ G^[i] g := fun i hi => by have := hgood.addLeMax i g; omega
-  have hn : P.n ≤ g := LangCondition_3.gBound_2 logHeightInProof_8
-  let E := LiftLangCondition_3.indepInProof_4 P T logHeightInProof_8.2.1
+  have hupImpl : ∀ i, g ≤ G^[i] g := fun i => hgood.le_iterate i g
+  have hg1 : ∀ i, 1 ≤ i → g + 1 ≤ G^[i] g := fun i hi => by have := hgood.add_le_iterate i g; omega
+  have hn : P.n ≤ g := PlaceLogJacobianBound.gBound_2 logHeightInProof_8
+  let E := PlaceMinorLogJacobianBound.indepInProof_4 P T logHeightInProof_8.2.1
   have hcard : Fintype.card E.τ = P.n := Fintype.card_fin _
   have hMapZeroDistinct_2 : arithmeticEqMvPolynomial P.aevalEqPolynomial u ≠ 0 := fun h => hJ0Impl (by rw [pairIdentity_4, h, zero_div])
   obtain ⟨hind, D, hDd, hchain⟩ := (hcomapEq P.K P.n P.aevalEqPolynomial u).2 hMapZeroDistinct_2
   have hupd := (hcomapEq P.K P.n D u).1 hDd
-  obtain ⟨hHu_4, htrImpl⟩ := hRb (g + 1) P.K P.n (P.x ∘ T) u (langConditionGBound logHeightInProof_8) hind
+  obtain ⟨hHu_4, htrImpl⟩ := hRb (g + 1) P.K P.n (P.x ∘ T) u (indexMatrixCondition_succ logHeightInProof_8) hind
     fun l => algOfSize (Nat.le_succ g) (hHu'v l)
   have hconst : ∀ m : ℤ, m.natAbs ≤ 2 ^ g → AlgOfSize (G g) (P.x ∘ T) (m : P.K) :=
     fun m hm => (hS.1 E g b b hb hb).2.2.2.2.2 m hm
   have hfam : ∀ l, E.FamImpl (G g) fun i => P.aevalEqPolynomial l (E.y i) := by
     intro l
-    refine ⟨by rw [hcard]; exact hn.trans (hgood.valuationStrictBound_2 g).le, by rw [hcard]; exact hn.trans (hgood.valuationStrictBound_2 g).le,
+    refine ⟨by rw [hcard]; exact hn.trans (hgood.lt_apply g).le, by rw [hcard]; exact hn.trans (hgood.lt_apply g).le,
       fun i => ?_⟩
     change AlgOfSize (G g) (P.x ∘ T) (P.aevalEqPolynomial l (P.x (T i)))
     rw [finrankInProof_22 i l]
@@ -85,7 +85,7 @@ theorem liftCondition_43 : LiftCondition_32 := by
   have hJImpl : AlgOfSize (G^[3] g) (P.x ∘ T) (arithmeticEqMvPolynomial P.aevalEqPolynomial u) :=
     (hS.2.1 E (G (G g)) (Fin P.n)).2 (Matrix.of fun i j => P.aevalEqPolynomial j (u i))
       (by rw [Fintype.card_fin]; exact hn.trans (hupImpl 2))
-      fun i l => hS.2.2.2.2.2.2.2.1 E (G g) (P.aevalEqPolynomial l) (u i) (hfam l) (algOfSize (hgood.valuationStrictBound_2 g).le (hHu'v i))
+      fun i l => hS.2.2.2.2.2.2.2.1 E (G g) (P.aevalEqPolynomial l) (u i) (hfam l) (algOfSize (hgood.lt_apply g).le (hHu'v i))
   have hc : AlgOfSize (G^[4] g) (P.x ∘ T) (b * arithmeticEqMvPolynomial P.aevalEqPolynomial u ^ e) := by
     have hw : ∀ l, AlgOfSize (G^[3] g) E.y (![b, arithmeticEqMvPolynomial P.aevalEqPolynomial u] l) := by
       intro l
@@ -102,7 +102,7 @@ theorem liftCondition_43 : LiftCondition_32 := by
       boundedDegree_33 0 (by rw [← C_1, C_apply]) (by simp), by simp, hq⟩
     refine (totalDegree_mul _ _).trans ?_
     rw [totalDegree_X, totalDegree_X_pow]
-    have := hgood.addLeMax 3 g
+    have := hgood.add_le_iterate 3 g
     omega
   have hPowEqPowBound_13 : G (g + 1) ≤ G^[5] g :=
     (hgood.1 (hg1 4 (by norm_num))).trans_eq (Function.iterate_succ_apply' G 4 g).symm
@@ -120,7 +120,7 @@ theorem liftCondition_43 : LiftCondition_32 := by
       exact (htrImpl _ ((hg1 6 (by norm_num)).trans_eq (Function.iterate_succ_apply' G 5 g)) x).2 hxs
     obtain ⟨y, hy1, hyDImpl, hysImpl⟩ : ∃ y, O.valuation y = 1 ∧ D j y = D j x ∧ AlgOfSize (G^[9] g) (P.x ∘ T) y := by
       by_cases hx1 : O.valuation x = 1
-      · exact ⟨x, hx1, rfl, algOfSize (hgood.powLeSize (by norm_num) le_rfl) hxb⟩
+      · exact ⟨x, hx1, rfl, algOfSize (hgood.iterate_mono (by norm_num) le_rfl) hxb⟩
       · have hValuationEqLtOfLeOfNe : O.valuation x < 1 := lt_of_le_of_ne ((O.valuation_le_one_iff x).2 hxO) hx1
         have hA := hS.1 E (G^[7] g) x x hxb hxb
         have h1 : AlgOfSize (G^[8] g) (P.x ∘ T) (1 : P.K) := by
@@ -130,7 +130,7 @@ theorem liftCondition_43 : LiftCondition_32 := by
           exact h1Impl
         refine ⟨1 + x, Valuation.map_one_add_of_lt _ hValuationEqLtOfLeOfNe, by simp, ?_⟩
         rw [Function.iterate_succ_apply']
-        exact (hS.1 E (G^[8] g) 1 x h1 (algOfSize (hgood.powLeSize (by norm_num) le_rfl) hxb)).1
+        exact (hS.1 E (G^[8] g) 1 x h1 (algOfSize (hgood.iterate_mono (by norm_num) le_rfl) hxb)).1
     have hPowerSeriesDistinct : ∀ l, O.valuation (Function.update u j y l) = 1 := by
       intro l
       rcases eq_or_ne l j with rfl | hl

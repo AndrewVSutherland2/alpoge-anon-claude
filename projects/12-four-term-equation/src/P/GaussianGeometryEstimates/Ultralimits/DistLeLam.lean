@@ -84,8 +84,8 @@ theorem tendstoGtLog :
 theorem finIdentity_5 : S.IntegralIdentityFilterCondition u (fun _ _ => L2Point.o) ∧ (S.surjectiveIffValuation (.fin u)).ν 0 = S.mvPolynomialEqAeval u fun _ _ => L2Point.o := by
   simpa only [RadialMetricAction.valueEqZero_10, GeometryPlace.integralIdentityEq] using (S.finInProof_3 hu).inlCondition_2 0 _ repEqZero_2
 
-theorem existsLinkFin (Γ : ℕ → Subgroup subgroupEquiv) (p : (S.surjectiveIffValuation (.fin u)).B)
-    (hp : ∀ h : ProjectiveVarietiesImpl, (∀ i, h i ∈ Γ i) → h • p = p) :
+theorem existsLinkFin (Γ : ℕ → Subgroup mixedRenamingGroup) (p : (S.surjectiveIffValuation (.fin u)).B)
+    (hp : ∀ h : RenamingSeq, (∀ i, h i ∈ Γ i) → h • p = p) :
     ∃ n, S.IntegralIdentityFilterCondition u n ∧ S.mvPolynomialEqAeval u n = p ∧ ∀ i, ∀ ℓ ∈ valueEqZero_7 (u i), ∀ h ∈ Γ i, h • n i ℓ = n i ℓ := by
   have link := S.finInProof_3 hu
   obtain ⟨n, valuationLePow, rfl⟩ := link.surj p

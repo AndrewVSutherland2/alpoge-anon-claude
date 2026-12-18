@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -214,4 +214,4 @@ theorem logSpaceEqENNReal (h : (InfinitePlace K → ℝ) → ENNReal) (hh : Meas
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

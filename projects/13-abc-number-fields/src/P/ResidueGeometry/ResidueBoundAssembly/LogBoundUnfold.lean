@@ -133,14 +133,14 @@ theorem logBoundUnfold : PrimeNeZeroCondition_14 := by
   have t0 : 0 < t := by linarith [logBound.factorialBound]
   have t1 : 1 ≤ t := by linarith [logBound.factorialBound]
   have hl : l ≤ ⌈l⌉₊ := Nat.le_ceil l
-  have existsDenCast : (⌈l⌉₊ : ℝ) < l + 1 := Nat.ceil_lt_add_one (by linarith [logBound.par.two_le_l])
+  have argumentInProof_398 : (⌈l⌉₊ : ℝ) < l + 1 := Nat.ceil_lt_add_one (by linarith [logBound.par.two_le_l])
   have submoduleIffSubalgebra : t ^ 7 + 3 ≤ l := by
     have a : t ≤ t ^ 7 := le_self_pow₀ t1 (by norm_num)
     have b : t ≤ t ^ 13 := le_self_pow₀ t1 (by norm_num)
     have : t ^ 7 * t ≤ t ^ 7 * t ^ 13 := mul_le_mul_of_nonneg_left b (by positivity)
     nlinarith [logBound.pow, pow_add t 7 13, logBound.factorialBound]
   have hh : (sumIdentity_11 t : ℝ) < t ^ 7 + 1 := Nat.ceil_lt_add_one (by positivity)
-  generalize hk : ⌈l⌉₊ = k at evalEqZero_3 hl existsDenCast
+  generalize hk : ⌈l⌉₊ = k at evalEqZero_3 hl argumentInProof_398
   generalize hH : sumIdentity_11 t = h at hh ⊢
   have hp : h + 1 + k < p := by
     have : (h : ℝ) + 1 + k < p := by linarith [logBound.par.lp]

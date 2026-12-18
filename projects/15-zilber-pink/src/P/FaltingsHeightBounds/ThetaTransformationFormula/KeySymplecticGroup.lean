@@ -167,7 +167,7 @@ private lemma zeroPowZeroNeOne_2 (hact : MatrixSymplecticGroupCondition) {M : �
     rw [e]
     field_simp [hValueNonneg_2 (σ.symm d), hk0Impl]
 
-private lemma expExpNatMul (hinv : MatrixSiegelCondition_94) (hsym : MatrixExpCondition_2)
+private lemma expExpNatMul (hinv : ThetaInversionFormula) (hsym : MatrixExpCondition_2)
     {M : ℕ} (hM : 0 < M) : ToEmbeddingMatrixCondition g M (J (Fin g) ℤ) := by
   have e1 : exp (Real.pi / 4 * I) ^ 2 = I := by
     rw [← Complex.exp_nat_mul]
@@ -231,7 +231,7 @@ private lemma expExpNatMul (hinv : MatrixSiegelCondition_94) (hsym : MatrixExpCo
       rw [hneg, castNatCastGt_2 c.1, castNatCastGt_2 c.2, mul_assoc h κ, ← mul_assoc κ,
         mul_inv_cancel₀ hValueNonneg_22, one_mul]
 
-private lemma fromBlocksInProof_10 (htrImpl : MatrixSiegelCondition_81)
+private lemma fromBlocksInProof_10 (htrImpl : ThetaTranslationFormula)
     (hsym : MatrixExpCondition_2) {M : ℕ} (hM2 : 2 ∣ M) (hM : 0 < M)
     (B : Matrix (Fin g) (Fin g) ℤ) (hB : B.IsSymm) :
     ToEmbeddingMatrixCondition g M (fromBlocks 1 B 0 1) := by
@@ -314,7 +314,7 @@ private lemma fromBlocksInProof_10 (htrImpl : MatrixSiegelCondition_81)
     rw [hMultiplicityEqBy]
     field_simp
 
-private lemma fromBlocksInProof_17 (huni : MatrixSiegelCondition_93)
+private lemma fromBlocksInProof_17 (huni : ThetaUnimodularFormula)
     (hsym : MatrixExpCondition_2) {M : ℕ} (hM : 0 < M) (U : Matrix (Fin g) (Fin g) ℤ)
     (hU : IsUnit U.det) : ToEmbeddingMatrixCondition g M (fromBlocks U 0 0 (U⁻¹)ᵀ) := by
   have hM0Impl : (M : ℤ) ≠ 0 := by exact_mod_cast hM.ne'

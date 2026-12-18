@@ -31,12 +31,12 @@ private theorem resIdentity_48 (hu : PrimeCharPCondition_136) (hvImpl : PrimeCha
     𝒮.Coord (𝒜.loc a).subgroupGtArithmeticAction 𝒜.gen.subgroupGtArithmeticAction (𝒜.res a).toOnFunMatrixMatrixOnFunData (𝒜.loc a).funcDualNumber 𝒜.gen.funcDualNumber 1 1
     _ _ ((𝒜.loc a).partDerivative f) hGen_5 (frameDim f) (ϖ f) (fun b => δ ((𝒜.res a).onBase b)) formsInProof_11 l.1 l.2
     𝒜.gen.formForms (𝒜.res a).compatible hAddStrictBound_2 (hϖ f) (hbase ▸ hδ.comp (𝒜.res a).onBase)
-    (valuationAlgebraMap_7.comapSubmodule (𝒜.res a).toOnBaseAlgebraMapRedOnFunData)
+    (valuationAlgebraMap_7.comap (𝒜.res a).toOnBaseAlgebraMapRedOnFunData)
   simp only [(𝒜.res a).hOnBaseEqAlgebraMap, (𝒜.res a).hMatrixEqAlgebraMap, (𝒜.loc a).hBaseEqCoord,
     (𝒜.res a).hMvPolynomialEqCoord, one_pow, one_mul] at this
   rw [eval_map, hPa, this, one_mul]
 
-theorem genGen : AbcRelativeFixedDegreeCondition := by
+theorem genGen : GlobalPDerivationPolynomialsOfSteps := by
   intro he hu hvImpl p _ k _ _ _ 𝒮 𝒜
   obtain ⟨P, hP⟩ := he p k 𝒮 𝒜.Gen 𝒜.gen
   have hloc : ∀ a, ∃ Pa, (𝒜.loc a).FrameDimCondition_5 p Pa := fun a =>

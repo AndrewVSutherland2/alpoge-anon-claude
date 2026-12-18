@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 import P.ResidueConePoints.PrimewiseSpans.DistLeLog
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -40,29 +40,29 @@ theorem hXDist_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Φ : Type} [Fin
     (T : Γ → Φ × Fin (m + 1) → ℤ) {S : ℝ} (hS : Real.log (Fintype.card Γ) ≤ S) :
     FamilyOperations.distLeAdd (famInProof (w := w) m v T) S (2 * m) 0 := by
   intro X X' hX hX' τ h0 h1 hτ
-  show dist (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o)))
-    (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X' o))) ≤ 0 + 2 * m * toFunToLex τ S
-  have hN : ∀ (i : ℕ) (Z : MixedSampleSpace → Γ), (Set.range fun o => artinLSeriesFilter_3 v i (T (Z o))).ncard ≤ Fintype.card Γ := by
+  show dist (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o)))
+    (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X' o))) ≤ 0 + 2 * m * toFunToLex τ S
+  have hN : ∀ (i : ℕ) (Z : MixedSampleSpace → Γ), (Set.range fun o => truncatedShift v i (T (Z o))).ncard ≤ Fintype.card Γ := by
     intro i Z
-    have hsub : (Set.range fun o => artinLSeriesFilter_3 v i (T (Z o))) ⊆ (fun g => artinLSeriesFilter_3 v i (T g)) '' Set.univ := by
+    have hsub : (Set.range fun o => truncatedShift v i (T (Z o))) ⊆ (fun g => truncatedShift v i (T g)) '' Set.univ := by
       rintro _ ⟨o, rfl⟩
       exact ⟨Z o, Set.mem_univ _, rfl⟩
-    calc _ ≤ ((fun g => artinLSeriesFilter_3 v i (T g)) '' Set.univ).ncard := Set.ncard_le_ncard hsub (Set.toFinite _)
+    calc _ ≤ ((fun g => truncatedShift v i (T g)) '' Set.univ).ncard := Set.ncard_le_ncard hsub (Set.toFinite _)
       _ ≤ (Set.univ : Set Γ).ncard := Set.ncard_image_le (Set.toFinite _)
       _ = Fintype.card Γ := by rw [Set.ncard_univ, Nat.card_eq_fintype_card]
-  have hb : ∀ i, dist (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o)))
-      (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X' o))) ≤ 2 * toFunToLex τ S := by
+  have hb : ∀ i, dist (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o)))
+      (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X' o))) ≤ 2 * toFunToLex τ S := by
     intro i
-    have hp : (eventProbability fun o => artinLSeriesFilter_3 v i (T (X o)) ≠ artinLSeriesFilter_3 v i (T (X' o))) ≤ τ := by
+    have hp : (eventProbability fun o => truncatedShift v i (T (X o)) ≠ truncatedShift v i (T (X' o))) ≤ τ := by
       refine le_trans (AbsSubLeExpectEqSumDivCardTheory.measureRealMonoSubmoduleLe fun o ho => ?_) hτ
       intro hc
       exact ho (by rw [hc])
-    have b := distLeLog_2 w.A.toGaussianGeometry (Loc.comp hX.1 fun g => artinLSeriesFilter_3 v i (T g))
-      (Loc.comp hX'.1 fun g => artinLSeriesFilter_3 v i (T g)) (hN i X) (hN i X') h0 h1 hp
+    have b := distLeLog_2 w.A.toGaussianGeometry (Loc.comp hX.1 fun g => truncatedShift v i (T g))
+      (Loc.comp hX'.1 fun g => truncatedShift v i (T g)) (hN i X) (hN i X') h0 h1 hp
     exact b.trans (mul_le_mul_of_nonneg_left (unfoldSqrtLeSqrtLe_6 h0 hS) (by norm_num))
   refine (distBound_44 _ _ _).trans ?_
-  calc ∑ i ∈ Finset.range m, dist (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o)))
-        (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X' o))) ≤ ∑ _i ∈ Finset.range m, 2 * toFunToLex τ S :=
+  calc ∑ i ∈ Finset.range m, dist (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o)))
+        (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X' o))) ≤ ∑ _i ∈ Finset.range m, 2 * toFunToLex τ S :=
         Finset.sum_le_sum fun i _ => hb i
     _ = 0 + 2 * m * toFunToLex τ S := by
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]

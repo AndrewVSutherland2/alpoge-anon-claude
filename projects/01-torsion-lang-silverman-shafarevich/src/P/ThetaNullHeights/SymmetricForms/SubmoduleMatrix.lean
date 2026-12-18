@@ -42,7 +42,7 @@ theorem detNeZero_16 {F n : Type} [Field F] [Infinite F] [Fintype n] [DecidableE
   have hdvd : ∀ i, X ^ d ∣ v i := fun i => Polynomial.X_pow_dvd_iff.mpr fun e he => hminImpl e he i
   choose w hw using hdvd
   have hvw : v = (X : F[X]) ^ d • w := by funext i; simp [hw i]
-  have hMvPolynomialEqZero_2 : P *ᵥ w = 0 := by
+  have argumentInProof_415 : P *ᵥ w = 0 := by
     have h1 : (X : F[X]) ^ d • (P *ᵥ w) = 0 := by rw [← mulVec_smul, ← hvw, hvImpl]
     rcases smul_eq_zero.mp h1 with h2 | h2
     · exact absurd h2 (pow_ne_zero _ X_ne_zero)
@@ -52,10 +52,10 @@ theorem detNeZero_16 {F n : Type} [Field F] [Infinite F] [Fintype n] [DecidableE
     intro h0
     apply Nat.find_spec hex
     funext i
-    have hValueNeZero_38 : (w i).coeff 0 = 0 := congrFun h0 i
+    have argumentInProof_434 : (w i).coeff 0 = 0 := congrFun h0 i
     show (v i).coeff d = 0
-    rw [hw i, coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, hValueNeZero_38]
-  have hc : ∀ i e, ((P *ᵥ w) i).coeff e = 0 := fun i e => by simp [hMvPolynomialEqZero_2]
+    rw [hw i, coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, argumentInProof_434]
+  have hc : ∀ i e, ((P *ᵥ w) i).coeff e = 0 := fun i e => by simp [argumentInProof_415]
   have key0Impl : ∀ (a b c : F) (p : F[X]), ((C a + X ^ 1 * C b + X ^ 2 * C c) * p).coeff 0 = a * p.coeff 0 := by
     intro a b c p
     simp only [add_mul, mul_assoc, coeff_add, coeff_C_mul, coeff_X_pow_mul']

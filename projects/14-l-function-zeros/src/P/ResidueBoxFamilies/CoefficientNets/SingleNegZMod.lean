@@ -58,28 +58,28 @@ theorem univEqCard_6 (π : X → Y) (T : Y → X → X) (hπ : ∀ y x, π (T y 
 
 end PlaceSumIdentityCondition
 
-def zMod_252 {G : Type} {κ m N N₁ : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (q : ArtinLSeriesCarrier_2 G κ m → ℕ) (α : ArtinLSeriesCarrier_2 G κ m)
-    (p : (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) : ZMod N × ZMod N₁ :=
+def zMod_252 {G : Type} {κ m N N₁ : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (q : CoeffIndex G κ m → ℕ) (α : CoeffIndex G κ m)
+    (p : (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁)) : ZMod N × ZMod N₁ :=
   ((p.2.1 α.1.1).2 (α.1.2, α.2), p.2.2 α)
 
-def zMod_254 {G : Type} [DecidableEq G] {κ m N N₁ : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (q : ArtinLSeriesCarrier_2 G κ m → ℕ)
-    (α : ArtinLSeriesCarrier_2 G κ m) (y : ZMod N × ZMod N₁)
-    (p : (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) :
-    (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁) :=
+def zMod_254 {G : Type} [DecidableEq G] {κ m N N₁ : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (q : CoeffIndex G κ m → ℕ)
+    (α : CoeffIndex G κ m) (y : ZMod N × ZMod N₁)
+    (p : (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁)) :
+    (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁) :=
   (p.1, fun h => ((p.2.1 h).1, (p.2.1 h).2 +
       if h = α.1.1 then (Pi.single (α.1.2, α.2) y.1 : matrixInProof_2 κ m → ZMod N) else 0),
-    p.2.2 + (Pi.single α y.2 : ArtinLSeriesCarrier_2 G κ m → ZMod N₁))
+    p.2.2 + (Pi.single α y.2 : CoeffIndex G κ m → ZMod N₁))
 
 theorem zModIdentity_287 {G : Type} [DecidableEq G] {κ m N N₁ : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ))
-    (q : ArtinLSeriesCarrier_2 G κ m → ℕ) (α : ArtinLSeriesCarrier_2 G κ m) (y : ZMod N × ZMod N₁)
-    (p : (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) :
+    (q : CoeffIndex G κ m → ℕ) (α : CoeffIndex G κ m) (y : ZMod N × ZMod N₁)
+    (p : (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁)) :
     zMod_252 𝓔 q α (zMod_254 𝓔 q α y p) = zMod_252 𝓔 q α p + y := by
   rcases y with ⟨t, s⟩
   simp [zMod_252, zMod_254]
 
 theorem zModEqP_3 {G : Type} [DecidableEq G] {κ m N N₁ : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ))
-    (q : ArtinLSeriesCarrier_2 G κ m → ℕ) (α : ArtinLSeriesCarrier_2 G κ m) (y : ZMod N × ZMod N₁)
-    (p : (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) :
+    (q : CoeffIndex G κ m → ℕ) (α : CoeffIndex G κ m) (y : ZMod N × ZMod N₁)
+    (p : (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁)) :
     zMod_254 𝓔 q α (-y) (zMod_254 𝓔 q α y p) = p := by
   rcases y with ⟨t, s⟩
   rcases p with ⟨Z, γ, D⟩
@@ -111,8 +111,8 @@ theorem univLeMul_3 {N N₁ : ℕ} [NeZero N] [NeZero N₁] :
     _ = N₁ * N₁ := by simp [ZMod.card]
 
 theorem zMod_228 {G : Type} {κ m N N₁ : ℕ} [NeZero N] [NeZero N₁] (𝓔 : Finset (matrixInProof_2 κ m → ℤ))
-    {q : ArtinLSeriesCarrier_2 G κ m → ℕ} (Z : ∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) (γ : G → CoeffEvalCondition 𝓔 N) (D : ArtinLSeriesCarrier_2 G κ m → ZMod N₁)
-    (h : ∀ α : ArtinLSeriesCarrier_2 G κ m, ((γ α.1.1).2 (α.1.2, α.2)).val + (D α).val < N) :
+    {q : CoeffIndex G κ m → ℕ} (Z : ∀ α : CoeffIndex G κ m, ZMod (q α)) (γ : G → CoeffEvalCondition 𝓔 N) (D : CoeffIndex G κ m → ZMod N₁)
+    (h : ∀ α : CoeffIndex G κ m, ((γ α.1.1).2 (α.1.2, α.2)).val + (D α).val < N) :
     zMod_51 𝓔 N (zMod_2 (q := fun _ => N₁) Z D) γ = zMod_51 𝓔 N Z (matrixInProof_468 𝓔 N N₁ γ D) := by
   funext α
   have hvImpl : ((γ α.1.1).2 (α.1.2, α.2) + (((D α).val : ℕ) : ZMod N)).val =
@@ -125,21 +125,21 @@ theorem zMod_228 {G : Type} {κ m N N₁ : ℕ} [NeZero N] [NeZero N₁] (𝓔 :
   ring
 
 theorem univLeCard_3 {G : Type} [Fintype G] [DecidableEq G] {κ m N N₁ : ℕ} [NeZero N] [NeZero N₁]
-    (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (q : ArtinLSeriesCarrier_2 G κ m → ℕ) [∀ α, NeZero (q α)] {τ : ℝ}
-    (hτ : ((Fintype.card (ArtinLSeriesCarrier_2 G κ m) * N₁ : ℕ) : ℝ) ≤ τ * N) :
-    ((Finset.univ.filter fun p : (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁) =>
+    (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (q : CoeffIndex G κ m → ℕ) [∀ α, NeZero (q α)] {τ : ℝ}
+    (hτ : ((Fintype.card (CoeffIndex G κ m) * N₁ : ℕ) : ℝ) ≤ τ * N) :
+    ((Finset.univ.filter fun p : (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁) =>
         zMod_51 𝓔 N (zMod_2 (q := fun _ => N₁) p.1 p.2.2) p.2.1 ≠
           zMod_51 𝓔 N p.1 (matrixInProof_468 𝓔 N N₁ p.2.1 p.2.2)).card : ℝ) ≤
-      τ * (Fintype.card (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) * Fintype.card (G → CoeffEvalCondition 𝓔 N) *
-        Fintype.card (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) := by
-  letI : DecidableEq ((∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) :=
+      τ * (Fintype.card (∀ α : CoeffIndex G κ m, ZMod (q α)) * Fintype.card (G → CoeffEvalCondition 𝓔 N) *
+        Fintype.card (CoeffIndex G κ m → ZMod N₁)) := by
+  letI : DecidableEq ((∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁)) :=
     Classical.decEq _
   set S : Finset (ZMod N × ZMod N₁) := Finset.univ.filter fun y => N ≤ y.1.val + y.2.val with hS
-  have hsub : (Finset.univ.filter fun p : (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
-        (ArtinLSeriesCarrier_2 G κ m → ZMod N₁) =>
+  have hsub : (Finset.univ.filter fun p : (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
+        (CoeffIndex G κ m → ZMod N₁) =>
         zMod_51 𝓔 N (zMod_2 (q := fun _ => N₁) p.1 p.2.2) p.2.1 ≠
           zMod_51 𝓔 N p.1 (matrixInProof_468 𝓔 N N₁ p.2.1 p.2.2)) ⊆
-      Finset.univ.biUnion fun α : ArtinLSeriesCarrier_2 G κ m => Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S := by
+      Finset.univ.biUnion fun α : CoeffIndex G κ m => Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S := by
     intro p hp
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp
     simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_filter]
@@ -151,8 +151,8 @@ theorem univLeCard_3 {G : Type} [Fintype G] [DecidableEq G] {κ m N N₁ : ℕ} 
     have h := hNeInProof α
     simpa [hS, zMod_252] using h
   have hY : Fintype.card (ZMod N × ZMod N₁) = N * N₁ := by simp [ZMod.card]
-  have hF : ∀ α : ArtinLSeriesCarrier_2 G κ m, (Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S).card * N ≤
-      N₁ * Fintype.card ((∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) := by
+  have hF : ∀ α : CoeffIndex G κ m, (Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S).card * N ≤
+      N₁ * Fintype.card ((∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁)) := by
     intro α
     have h1 := univEqCard_6 (zMod_252 (N := N) (N₁ := N₁) 𝓔 q α) (zMod_254 𝓔 q α)
       (zModIdentity_287 𝓔 q α) (zModEqP_3 𝓔 q α) S
@@ -165,32 +165,32 @@ theorem univLeCard_3 {G : Type} [Fintype G] [DecidableEq G] {κ m N N₁ : ℕ} 
     calc S.card * F * N ≤ N₁ * N₁ * F * N := by gcongr
       _ = N₁ * (N * N₁ * F) := by ring
   have hU := Finset.card_biUnion_le (s := Finset.univ)
-    (t := fun α : ArtinLSeriesCarrier_2 G κ m => Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S)
-  have hsum : (∑ α : ArtinLSeriesCarrier_2 G κ m, (Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S).card) * N ≤
-      Fintype.card (ArtinLSeriesCarrier_2 G κ m) * (N₁ * Fintype.card ((∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
-        (ArtinLSeriesCarrier_2 G κ m → ZMod N₁))) := by
+    (t := fun α : CoeffIndex G κ m => Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S)
+  have hsum : (∑ α : CoeffIndex G κ m, (Finset.univ.filter fun p => zMod_252 𝓔 q α p ∈ S).card) * N ≤
+      Fintype.card (CoeffIndex G κ m) * (N₁ * Fintype.card ((∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
+        (CoeffIndex G κ m → ZMod N₁))) := by
     rw [Finset.sum_mul]
-    calc _ ≤ ∑ _α : ArtinLSeriesCarrier_2 G κ m, N₁ * Fintype.card ((∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
-          (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) := Finset.sum_le_sum fun α _ => hF α
+    calc _ ≤ ∑ _α : CoeffIndex G κ m, N₁ * Fintype.card ((∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
+          (CoeffIndex G κ m → ZMod N₁)) := Finset.sum_le_sum fun α _ => hF α
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, smul_eq_mul]
   have hb := (Nat.mul_le_mul_right N ((Finset.card_le_card hsub).trans hU)).trans hsum
-  have hX : (Fintype.card ((∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) : ℝ) =
-      Fintype.card (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) * Fintype.card (G → CoeffEvalCondition 𝓔 N) *
-        Fintype.card (ArtinLSeriesCarrier_2 G κ m → ZMod N₁) := by
+  have hX : (Fintype.card ((∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁)) : ℝ) =
+      Fintype.card (∀ α : CoeffIndex G κ m, ZMod (q α)) * Fintype.card (G → CoeffEvalCondition 𝓔 N) *
+        Fintype.card (CoeffIndex G κ m → ZMod N₁) := by
     rw [Fintype.card_prod, Fintype.card_prod]
     push_cast
     ring
   rw [← hX]
-  have hR : ((Finset.univ.filter fun p : (∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
-        (ArtinLSeriesCarrier_2 G κ m → ZMod N₁) =>
+  have hR : ((Finset.univ.filter fun p : (∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
+        (CoeffIndex G κ m → ZMod N₁) =>
         zMod_51 𝓔 N (zMod_2 (q := fun _ => N₁) p.1 p.2.2) p.2.1 ≠
           zMod_51 𝓔 N p.1 (matrixInProof_468 𝓔 N N₁ p.2.1 p.2.2)).card : ℝ) * N ≤
-      (Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) * (N₁ * Fintype.card ((∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) ×
-        (G → CoeffEvalCondition 𝓔 N) × (ArtinLSeriesCarrier_2 G κ m → ZMod N₁))) := by
+      (Fintype.card (CoeffIndex G κ m) : ℝ) * (N₁ * Fintype.card ((∀ α : CoeffIndex G κ m, ZMod (q α)) ×
+        (G → CoeffEvalCondition 𝓔 N) × (CoeffIndex G κ m → ZMod N₁))) := by
     exact_mod_cast hb
   have hN : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  have hcx : (0 : ℝ) ≤ Fintype.card ((∀ α : ArtinLSeriesCarrier_2 G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
-      (ArtinLSeriesCarrier_2 G κ m → ZMod N₁)) := Nat.cast_nonneg _
+  have hcx : (0 : ℝ) ≤ Fintype.card ((∀ α : CoeffIndex G κ m, ZMod (q α)) × (G → CoeffEvalCondition 𝓔 N) ×
+      (CoeffIndex G κ m → ZMod N₁)) := Nat.cast_nonneg _
   push_cast at hτ
   have hInlEqBy := mul_le_mul_of_nonneg_right hτ hcx
   refine le_of_mul_le_mul_right ?_ hN

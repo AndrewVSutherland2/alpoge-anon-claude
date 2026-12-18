@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.UniformVariables.ActAct
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmodule
+public import P.ResidueBoxFamilies.UniformVariables.ShiftedResidueComparison
 public import P.GaloisPrimeEstimates.TruncatedTowers.MulBound2
 
 @[expose] public section
@@ -215,14 +215,14 @@ private theorem univLeCard_24 (hT : TendstoNhdsCondition sc) {Q₀ Q : σ → �
 
 theorem actInProof_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) (y : FamImpl w (∀ α, ZMod (q α))) {Q₀ Q : σ → ℕ} [∀ α, NeZero (Q₀ α)]
     [∀ α, NeZero (Q α)] (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ)) (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (p α))
-    (h₀ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ)))
+    (h₀ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ)))
     (hq : ∀ α, (q α : ℝ) * sc.T ^ 4 ≤ Q α) (hQ : ∀ α, (Q α : ℝ) * sc.T ^ 4 ≤ Q₀ α)
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) :
-    Le zMod_2 (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ((δ + 2 * oneInProof sc 1) * √(Fintype.card σ)) := by
+    Le zMod_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ((δ + 2 * oneInProof sc 1) * √(Fintype.card σ)) := by
   classical
   have hj := ValAddOfLtCoeIcoTheory.zModGt_10 (Q₀ := Q₀) (Q := Q)
   have hMod := famGtCard hT hσ logInProof_167 J₀ (le_refl (∑ α, Real.log (Q₀ α)))
-  have hn := ValAddOfLtCoeIcoTheory.comapSubmodule_6 hT hσ hQ logInProof_167 J₀ J
+  have hn := ValAddOfLtCoeIcoTheory.comap_shift_close_comap_snd hT hσ hQ logInProof_167 J₀ J
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
   have isSymmInProof_32 : (0 : ℝ) ≤ Fintype.card σ * sc.T ^ (-4 : ℝ) := by positivity
   have hτ₁ : (Fintype.card σ : ℝ) * sc.T ^ (-4 : ℝ) ≤ 1 := by
@@ -237,8 +237,8 @@ theorem actInProof_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     univLeCard_24 hT hq
   have key := FamilyOperations.actInProof_5 (submoduleInProof_3 := ∀ α, ZMod (Q₀ α)) (Γ := ∀ α, ZMod (Q₀ α)) (Γ' := ∀ α, ZMod (Q α))
     (Δ := ∀ α, ZMod (q α)) (act := fun b d => zMod_2 b d) (act' := fun b d => zMod_2 b d)
-    (j := fun a => zMod_2 a.1 a.2) (ξ := FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
-    (finiteIndexInProof := FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (y := y)
+    (j := fun a => zMod_2 a.1 a.2) (ξ := FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    (finiteIndexInProof := FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (y := y)
     (fun d => bijectiveGt d) hj 1 hn hMod isSymmInProof_32 hτ₁ (by convert hτ) h₀
   refine actInProof key ?_
   have hM1 : (Fintype.card σ : ℝ) = 0 ∨ 1 ≤ (Fintype.card σ : ℝ) := by
@@ -288,7 +288,7 @@ theorem actInProof_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
         _ ≤ √(2 * v ^ 4 + sc.τ) * 1 := mul_le_mul_of_nonneg_left hs (Real.sqrt_nonneg _)
         _ = √(2 * v ^ 4 + sc.τ) := mul_one _
   have he : 50 * sc.e ≤ v := by
-    have memComplSingletonIff : sc.T ^ (-20 : ℝ) ≤ sc.T ^ (-2 : ℝ) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+    have argumentInProof_436 : sc.T ^ (-20 : ℝ) ≤ sc.T ^ (-2 : ℝ) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
     have h2 : sc.T ^ (-2 : ℝ) = v ^ 2 := by
       rw [Real.rpow_neg hT0Impl.le, hvImpl, inv_pow]; norm_cast
     have : v ^ 2 ≤ v * (1 / 100) := by

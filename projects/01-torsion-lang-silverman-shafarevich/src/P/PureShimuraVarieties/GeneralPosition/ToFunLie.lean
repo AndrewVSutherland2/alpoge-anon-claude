@@ -38,9 +38,9 @@ theorem subIff_45 (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialConditi
   obtain ⟨c, c1, rfl⟩ := k1Impl.surjOn ((co D y h).1.ge x2Impl)
   obtain rfl := injectiveLie ((((co D y h).2.2 c c1).1.symm.trans powBoundInProof_2).trans (map_smul (toFunLie D y) t b).symm)
   exact ⟨_, x1, x2Impl, fun W w w' => ((k2Impl _ c1).2.2 W w w').trans (W.smul_mem_iff t0)⟩
-theorem addNegInProof (h : y ∈ D.X) {w : MatrixMvPolynomialCondition D.n ℝ} (finsuppStrictBound : w ≠ 0) :
-    w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (w + (2 : ℝ) • ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ w) < 0 := by
-  have := (connectedComponentIn_subset _ _ h).2.dotProduct_mulVec_pos finsuppStrictBound
+theorem addNegInProof (h : y ∈ D.X) {w : MatrixMvPolynomialCondition D.n ℝ} (argumentInProof_399 : w ≠ 0) :
+    w ⬝ᵥ killingMatrix D.L ℝ *ᵥ (w + (2 : ℝ) • ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ w) < 0 := by
+  have := (connectedComponentIn_subset _ _ h).2.dotProduct_mulVec_pos argumentInProof_399
   rwa [star_trivial, neg_mulVec, dotProduct_neg, neg_pos, ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, pow_two,
     ← mulVec_mulVec] at this
 theorem minpolyIdentityBound_2 (h : D.SubSubmoduleCondition U y) (a : x ∈ D.X) : D.minpolyIdentity U x ≤ D.minpolyIdentity U y := by

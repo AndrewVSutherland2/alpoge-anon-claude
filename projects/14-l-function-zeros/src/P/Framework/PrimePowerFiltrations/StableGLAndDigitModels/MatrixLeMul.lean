@@ -12,9 +12,9 @@ open RadialMetricAction IsCompleteCAT0
 
 private theorem distIdentity_100 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X]
     {n n' a b : X} (h : n ⊞₂ n' = 0)
-    (ha : RadialMetricAction.IdealIndRenameBindData n n' a) (hb : RadialMetricAction.IdealIndRenameBindData n n' b) :
+    (ha : RadialMetricAction.ConePairingsCancelAt n n' a) (hb : RadialMetricAction.ConePairingsCancelAt n n' b) :
     dist (a ⊞₂ n) b ^ 2 = dist a b ^ 2 + radius n ^ 2 + 2 * (conePairing n a - conePairing n b) := by
-  rw [integrableOnEqIoi, integrableOnEqIoi, powEqMatrix, matrixIdentity (a ⊞₂ n) b, RadialMetricAction.IdealIndRenameBindData.matrixBound h ha hb, matrixIdentity b a,
+  rw [integrableOnEqIoi, integrableOnEqIoi, powEqMatrix, matrixIdentity (a ⊞₂ n) b, RadialMetricAction.ConePairingsCancelAt.matrixBound h ha hb, matrixIdentity b a,
     matrixIdentity b n, matrixIdentity a n]
   ring
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} {η l : ℝ}
@@ -61,8 +61,8 @@ private theorem spanUnivIdentity_6 : spanUniv_4 W _ ![E, E'] = spanUniv_4 W _ ![
   exact boxMidIdentityEq _ _
 private theorem subalgebraMembership_10 {𝒦 : Set W.M.F} (spanInProof_19 : SubmoduleZModFlatFlatData D ![E, E'] 𝒦) :
     ∃ Y', windowDigitFiltration D η l _ E' ⊞₂ Y' = 0 ∧
-    (∀ x, IsFixedByStabilizer E x → RadialMetricAction.IdealIndRenameBindData (windowDigitFiltration D η l _ E') Y' x) ∧ (∀ x ∈ 𝒦, RadialMetricAction.IdealIndRenameBindData (windowDigitFiltration D η l _ E') Y' x) ∧
-    RadialMetricAction.IdealIndRenameBindData (windowDigitFiltration D η l _ E') Y' (offWindowDigitFiltration D η l _ (submoduleZMod_55 E E')) := by
+    (∀ x, IsFixedByStabilizer E x → RadialMetricAction.ConePairingsCancelAt (windowDigitFiltration D η l _ E') Y' x) ∧ (∀ x ∈ 𝒦, RadialMetricAction.ConePairingsCancelAt (windowDigitFiltration D η l _ E') Y' x) ∧
+    RadialMetricAction.ConePairingsCancelAt (windowDigitFiltration D η l _ E') Y' (offWindowDigitFiltration D η l _ (submoduleZMod_55 E E')) := by
   obtain ⟨T, -, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
   obtain ⟨h₁, h₂, h₁₂⟩ := indepIff.1 hE
@@ -142,7 +142,7 @@ private theorem subalgebraLeDist (c ϱ t : ℝ≥0) {x : W.M.F} (hx : IsFixedByS
     rw [matrixIdentity_4, matrixEqZero_3 h.symm (oneLeMulOfOneLeOfOneLe.isCentered _ h₂) (oneLeMulOfOneLeOfOneLe.eqv.aevalEqU h₂) hy, mul_zero]
   have subalgebraMatrixGt := (submoduleMatrixIsClosed _).1.smul c _ (mulIdentityNatAbs_2.eqv.aevalEqU h₃)
   have submoduleZMod_11 := (submoduleMatrixIsClosed _).1.smul c _ (oneLeMulOfOneLeOfOneLe.eqv.aevalEqU h₁)
-  rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof toKInProof pYImpl, boxMidIdentityEq _ (t • _), ← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof hSubgroupIdentity_6 primrecGtEncode,
+  rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof topInProof toKInProof pYImpl, boxMidIdentityEq _ (t • _), ← RadialMetricAction.ConePairingsCancelAt.elimInProof topInProof hSubgroupIdentity_6 primrecGtEncode,
     boxMidIdentityEq (t • _), distIdentity_100 topInProof (primrecGtEncode.box topInProof hSubgroupIdentity_6) (pxImpl.box topInProof hSubgroupIdentity_6),
     primrecGtEncode.matrixIdentity_15 topInProof hSubgroupIdentity_6, pxImpl.matrixIdentity_15 topInProof hSubgroupIdentity_6, toKInProof.matrixIdentity_15 topInProof pYImpl, supportIdentity h₃₂ subalgebraMatrixGt, supportIdentity h₁₂ submoduleZMod_11,
     supportIdentity h₁₂ hx, add_zero, sub_self, mul_zero, add_zero, add_le_add_iff_right]

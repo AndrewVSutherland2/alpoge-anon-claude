@@ -13,7 +13,7 @@ open AbcStatement
 def corollariesInProof_202 (k : ℕ) : ℕ := 16 ^ (3 * 16 ^ 100 + 198 * k) * k ^ 2 + 1
 
 theorem monotoneInProof_39 : Monotone corollariesInProof_202 := by
-  intro k l existsDenCast
+  intro k l argumentInProof_398
   unfold corollariesInProof_202
   gcongr
 

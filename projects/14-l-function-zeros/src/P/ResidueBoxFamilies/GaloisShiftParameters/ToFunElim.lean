@@ -38,14 +38,14 @@ theorem matrixIdentity_573 {N r M' : ℕ} (g : Fin N → ℤ → ℕ) (a : Fin N
       MatrixInProof.matrixInProof_42 fun k => g a.1 k - (a.2.1 : ℕ) := by
   have hk := a.2.1.2
   rw [inlEqSub]
-  unfold matrixInProof_106 artinLSeries_10
+  unfold matrixInProof_106 shiftedProfile
   congr 1
   funext k
   show g a.1 k + (r - (a.2.1 : ℕ)) - r = g a.1 k - (a.2.1 : ℕ)
   omega
 
 theorem inlEqPow_2 {N r M' : ℕ} (e₀ EsImpl : ℕ) (a : Fin N × Fin r × Fin M') :
-    artinLSeries_13 r (artinLSeries_16 e₀ EsImpl) (toFunElim_6 N r M' (Sum.inl a)) = 2 ^ EsImpl := by
+    dyadicModulus r (initThenConst e₀ EsImpl) (toFunElim_6 N r M' (Sum.inl a)) = 2 ^ EsImpl := by
   have hk := a.2.1.2
   have h1 : r - (a.2.1 : ℕ) ≠ 0 := by omega
   rw [inlEqSub]
@@ -56,7 +56,7 @@ theorem matrixLog_11 {η : ℝ} (hη : 0 < η) {m : ℕ} {Λ : Type} {f : Λ →
     (hIcoInclusion : AddMonoidAlgebraCondition η f) (hf : ∀ ℓ k, f ℓ k ≤ m) (α : Λ × Fin (m + 1)) :
     (matrixInProof_106 m f α).SubringLamCondition m 0 (logInProof_3 η) := by
   have hs : (α.2 : ℕ) ≤ m := Nat.lt_succ_iff.mp α.2.isLt
-  unfold MatrixInProof.SubringLamCondition matrixInProof_106 artinLSeries_10 MatrixInProof.matrixInProof_42
+  unfold MatrixInProof.SubringLamCondition matrixInProof_106 shiftedProfile MatrixInProof.matrixInProof_42
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro k j j' hjj
     dsimp only
@@ -77,8 +77,8 @@ theorem matrixLog_11 {η : ℝ} (hη : 0 < η) {m : ℕ} {Λ : Type} {f : Λ →
     have hj : j < f α.1 k + (α.2 : ℕ) - m := by
       by_contra hc
       simp [hc] at hNeInProof
-    have rEqZero : f α.1 k ≠ 0 := by omega
-    obtain ⟨hk0Impl, hexpImpl⟩ := hIcoInclusion α.1 k rEqZero
+    have argumentInProof_438 : f α.1 k ≠ 0 := by omega
+    obtain ⟨hk0Impl, hexpImpl⟩ := hIcoInclusion α.1 k argumentInProof_438
     refine ⟨hk0Impl, ?_⟩
     have hl := Real.log_le_log (Real.exp_pos _) hexpImpl
     rw [Real.log_exp] at hl
@@ -101,8 +101,8 @@ theorem logLeOne_5 {η : ℝ} (hη : 0 < η) (hOneBound_22 : η ≤ 1 / 100) : (
 theorem matrixLeMul_25 {η : ℝ} (hη : 0 < η) (hOneBound_22 : η ≤ 1 / 100) {m : ℕ} {Λ : Type} (f : Λ → ℤ → ℕ)
     (hf : ∀ ℓ k, f ℓ k ≤ m) (α : Λ × Fin (m + 1)) :
     MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) ≤ 3 * m := by
-  have hd : ∀ k, artinLSeries_10 m f α k ≤ m := fun k => by
-    unfold artinLSeries_10
+  have hd : ∀ k, shiftedProfile m f α k ≤ m := fun k => by
+    unfold shiftedProfile
     have := hf α.1 k
     have := α.2.isLt
     omega
@@ -115,7 +115,7 @@ theorem matrixLeMul_25 {η : ℝ} (hη : 0 < η) (hOneBound_22 : η ≤ 1 / 100)
     (Real.exp_le_exp.mpr hLogEqBy_42).trans (Real.exp_one_lt_d9.le.trans (by norm_num))
   unfold matrixInProof_106
   rw [CastEmbeddingCastEmbeddingApplyTheory.matrixEqIco _ η m 0 (logInProof_3 η) hd]
-  calc ∑ k ∈ Finset.Ico 0 (logInProof_3 η), (artinLSeries_10 m f α k : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η))
+  calc ∑ k ∈ Finset.Ico 0 (logInProof_3 η), (shiftedProfile m f α k : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η))
       ≤ ∑ k ∈ Finset.Ico 0 (logInProof_3 η), (m : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) :=
         Finset.sum_le_sum fun k _ =>
           mul_le_mul_of_nonneg_right (by exact_mod_cast hd k) (CastEmbeddingCastEmbeddingApplyTheory.expNonneg hη.le k)

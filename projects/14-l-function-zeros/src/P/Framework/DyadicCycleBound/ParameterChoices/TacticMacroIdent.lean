@@ -53,12 +53,12 @@ theorem lamSubmodule_2 : idealMvPolynomial_2 (P.lamSubmodule k) (P.l + 1) := by
   exact idealMvPolynomial_2.lamInProof_2 (idealMvPolynomial_2.lamInProof_2 cardInProof_63 (Nat.le_mul_of_pos_left _ (by positivity))) (Nat.le_add_left _ _)
 theorem mvPolynomialLamSubmodule_2 : mvPolynomialInProof_6 (logLeNatAbs (P.lamSubmodule k)) (3 * g.ν) := by
   exact mvPolynomialInProof_6.logLeNatAbs (mvPolynomialLamSubmodule h) (small h (by topSetoid h))
-theorem mvPolynomialInProof_454 : mvPolynomialInProof_6 (P.logHeightLeFinrank_2 k false) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.ζ + 12 * g.ν) := by
-  simp only [PowBoundAddBoundLamSqLeData.logHeightLeFinrank_2, PowBoundAddBoundLamSqLeData.linearIndependentInProof, cond]; choiceInProof_2 h
+theorem mvPolynomialInProof_454 : mvPolynomialInProof_6 (P.stageTwoSideCost k false) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.ζ + 12 * g.ν) := by
+  simp only [PowBoundAddBoundLamSqLeData.stageTwoSideCost, PowBoundAddBoundLamSqLeData.linearIndependentInProof, cond]; choiceInProof_2 h
   have := mvPolynomialInProof_585 h; have := mvPolynomialInProof_640 h; have := mvPolynomialCard_4 h; have := mvPolynomialCardSubmodule h
   submoduleMembership_14 h
-theorem mvPolynomialInProof_553 : mvPolynomialInProof_6 (P.logHeightLeFinrank_2 k true) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.A₂ + P.I₂ + g.ζ + 12 * g.ν) := by
-  simp only [PowBoundAddBoundLamSqLeData.logHeightLeFinrank_2, PowBoundAddBoundLamSqLeData.linearIndependentInProof, cond]; choiceInProof_2 h
+theorem mvPolynomialInProof_553 : mvPolynomialInProof_6 (P.stageTwoSideCost k true) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.A₂ + P.I₂ + g.ζ + 12 * g.ν) := by
+  simp only [PowBoundAddBoundLamSqLeData.stageTwoSideCost, PowBoundAddBoundLamSqLeData.linearIndependentInProof, cond]; choiceInProof_2 h
   have := mvPolynomialInProof_585 h; have := mvPolynomialInProof_640 h; have := mvPolynomialCard_4 h; have := mvPolynomialCardSubmodule h
   submoduleMembership_14 h
 theorem mvPolynomialInProof_301 : mvPolynomialInProof_6 P.submoduleMvPolynomial (g.w₀ + 2 * g.A₁ + 2 * (P.l + 1) + P.I₂ + 2 * g.ζ + 1) := by

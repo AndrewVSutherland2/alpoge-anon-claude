@@ -66,23 +66,23 @@ def TopFormModelCoordCondition_3 : Prop :=
       (m.coeff : K) = n.coeff ∧ m'.ring ≤ n'.ring ∧ (∀ j, (m'.coord j : K) = n'.coord j) ∧
       (m'.coeff : K) = n'.coeff ∧ n.ring = n'.ring
 
-def MatrixSiegelCondition_22 : Prop :=
+def ThetaDifferentiableOnLines : Prop :=
   ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ → ∀ (c : CharZeroDerivationRankGermData g M) (z w : Fin g → ℂ),
     Differentiable ℂ fun t : ℂ => expInProof_2 M τ (z + t • w) c
 
-def MatrixSiegelCondition_62 : Prop :=
+def ThetaRelationIdealIsPrime : Prop :=
   ∀ (g M : ℕ) (L : Type) [Field L] (i : L →+* ℂ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
     (idealMvPolynomial_3 L i τ M).IsPrime
 
-def MatrixSiegelCondition_29 : Prop :=
+def ThetaRelationIdealHomogeneous : Prop :=
   ∀ (g M : ℕ), 0 < g → ∀ (L : Type) [Field L] (i : L →+* ℂ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
     ∀ P ∈ idealMvPolynomial_3 L i τ M, ∀ d : ℕ, homogeneousComponent d P ∈ idealMvPolynomial_3 L i τ M
 
-def MatrixSiegelCondition_34 : Prop :=
+def ThetaZeroNotMemRelationIdeal : Prop :=
   ∀ (g M : ℕ) (hM : 0 < M) (L : Type) [Field L] (i : L →+* ℂ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
     X ((fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩) : CharZeroDerivationRankGermData g M) ∉ idealMvPolynomial_3 L i τ M
 
-def MatrixSiegelCondition_191 : Prop :=
+def ExistsThetaFieldTranscendenceBasis : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
@@ -90,7 +90,7 @@ def MatrixSiegelCondition_191 : Prop :=
       ∀ (F : Type) [Field F] [Algebra L F] (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F),
         RingHomKerCondition L i τ M F ρ → ∃ x : Fin g → intermediateFieldInProof_4 hM ρ, IsTranscendenceBasis L x
 
-def MatrixSiegelCondition_144 : Prop :=
+def ExistsRegularThetaModel : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
@@ -98,7 +98,7 @@ def MatrixSiegelCondition_144 : Prop :=
       ∀ (F : Type) [Field F] [Algebra L F] (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F),
         RingHomKerCondition L i τ M F ρ → ∃ m : TopFormModel L (intermediateFieldInProof_4 hM ρ) g, m.Regular
 
-def ArithmeticAbelianHeightsCondition_160 : Prop := MatrixSiegelCondition_22 → MatrixSiegelCondition_62
+def ArithmeticAbelianHeightsCondition_160 : Prop := ThetaDifferentiableOnLines → ThetaRelationIdealIsPrime
 
 def ArithmeticAbelianHeightsCondition_393 : Prop := MvPolynomialVolumeCondition_3 → TopFormModelCoordCondition_2
 
@@ -107,9 +107,9 @@ def ArithmeticAbelianHeightsCondition_427 : Prop := MvPolynomialVolumeCondition_
 def ArithmeticAbelianHeightsCondition_72 : Prop := NumberFieldTopFormModelCondition_19 → NumberFieldTopFormModelCondition_7
 
 def ArithmeticAbelianHeightsCondition_358 : Prop :=
-  MatrixSiegelCondition_29 → MatrixSiegelCondition_62 → MatrixSiegelCondition_191
+  ThetaRelationIdealHomogeneous → ThetaRelationIdealIsPrime → ExistsThetaFieldTranscendenceBasis
 
-def ArithmeticAbelianHeightsCondition_248 : Prop := MatrixSiegelCondition_191 → MatrixSiegelCondition_144
+def ArithmeticAbelianHeightsCondition_248 : Prop := ExistsThetaFieldTranscendenceBasis → ExistsRegularThetaModel
 
 def NumberFieldIsTranscendenceBasis : Prop :=
   ∀ (L' K' : Type) [Field L'] [NumberField L'] [Field K'] [Algebra L' K'] (g : ℕ) (x : Fin g → K'),

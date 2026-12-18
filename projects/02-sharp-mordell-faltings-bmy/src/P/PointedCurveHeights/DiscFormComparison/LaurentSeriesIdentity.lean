@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open HahnSeries (single)
 
 namespace Arithmetic.MilnorWood.DiscFormComparison.SubalgebraAbsoluteValueCondition.DerivationMvPolynomialCondition_2
-open GenusImpl
+open PointedCurveNormalForms
 
 section Ring
 

@@ -35,7 +35,7 @@ theorem SubgroupRingAutMatrixActionData.preimageImpl (X : SubgroupRingAutMatrixA
   obtain ⟨t, ht⟩ := not_forall.1 (mt (fEqZero X.pNeEval hF.1) F₀)
   obtain ⟨m, m₀, hm⟩ : ∃ m : ℕ, m ≠ 0 ∧ m • t ∈ X.lattice := (PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap t).elim fun m hm =>
     ⟨k * m, mul_ne_zero X.ne_zero hm.1, mul_smul k m t ▸ X.exponent _ hm.2⟩
-  obtain ⟨t', move⟩ := X.relativeInequalityAtGtInl σ (mul_ne_zero two_ne_zero m₀) t
+  obtain ⟨t', move⟩ := X.exists_matrixAlgCondition σ (mul_ne_zero two_ne_zero m₀) t
   have hm' : m • t' ∈ X.lattice := by
     have := MatrixAlgCondition.actionInProof (mul_ne_zero two_ne_zero m₀) (one_dvd _) move
     simp only [MatrixAlgCondition, Nat.cast_one, inv_one, one_smul] at this

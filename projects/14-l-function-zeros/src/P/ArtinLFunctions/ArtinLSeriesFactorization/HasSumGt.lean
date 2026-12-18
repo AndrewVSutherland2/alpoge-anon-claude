@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2
 
 open NumberField IsDedekindDomain
 
@@ -40,7 +40,7 @@ theorem logIdentity_204 (a b j n : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) (hab : a ^
     simp only [Nat.cast_pow, Real.log_pow] at h
     push_cast at h
     exact h
-  have differentiableOnEqExp : ((j : ℂ) + 1) * Complex.log (a : ℂ) = ((n : ℂ) + 1) * Complex.log (b : ℂ) := by
+  have argumentInProof_397 : ((j : ℂ) + 1) * Complex.log (a : ℂ) = ((n : ℂ) + 1) * Complex.log (b : ℂ) := by
     rw [← Complex.ofReal_natCast a, ← Complex.ofReal_natCast b,
       ← Complex.ofReal_log (Nat.cast_nonneg a), ← Complex.ofReal_log (Nat.cast_nonneg b)]
     exact_mod_cast congrArg (fun r : ℝ => (r : ℂ)) hR
@@ -50,12 +50,12 @@ theorem logIdentity_204 (a b j n : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) (hab : a ^
   rw [Complex.cpow_def_of_ne_zero ha0, Complex.cpow_def_of_ne_zero hb0Impl]
   have hexpImpl : Complex.log (b : ℂ) * (-(((n : ℂ) + 1) * s)) =
       Complex.log (a : ℂ) * (-(((j : ℂ) + 1) * s)) := by
-    linear_combination s * differentiableOnEqExp
+    linear_combination s * argumentInProof_397
   rw [hexpImpl]
   push_cast
   have hla : Complex.log (a : ℂ) = ((n : ℂ) + 1) * Complex.log (b : ℂ) / ((j : ℂ) + 1) := by
     rw [eq_div_iff hj]
-    linear_combination differentiableOnEqExp
+    linear_combination argumentInProof_397
   rw [hla]
   field_simp
 
@@ -197,4 +197,4 @@ theorem hasSumGt_2 {K : Type} [Field K] [NumberField K] [Algebra K M] [IsGalois 
   rw [← htermImpl]
   ring
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2

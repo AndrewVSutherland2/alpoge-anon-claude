@@ -14,7 +14,7 @@ public import P.GaloisPrimeEstimates.DepthProfiles.LogLeM
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -358,4 +358,4 @@ theorem logBound_160 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hW :
       hExpBound_2 := by rw [hEqInProof_45]; exact hExpIdentity_10,
       hMulLePow := hPowEqBy_85 }, hℓ.le⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

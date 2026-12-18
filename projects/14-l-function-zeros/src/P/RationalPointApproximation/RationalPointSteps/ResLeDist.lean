@@ -16,7 +16,7 @@ public import P.RationalPointApproximation.RationalPointSteps.PowBound2
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -28,7 +28,7 @@ theorem resLeDist (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition)
     (hc : w.algebraMapInProof ≤ S) (hδ : 1 / S ≤ δ) (hδ₁ : δ ≤ 1) {k : ℕ} (hk : 1 ≤ k)
     (existsIsUnitFactorial : Fin k → Matrix (Fin 2) (Fin 2) (𝓞 L)) (hdetImpl : ∀ v, (existsIsUnitFactorial v).det = 1)
     (hap : Pairwise fun v v' => existsIsUnitFactorial v 0 0 * existsIsUnitFactorial v' 0 1 - existsIsUnitFactorial v 0 1 * existsIsUnitFactorial v' 0 0 ≠ 0) {Hn : ℕ} (hHn : 1 ≤ Hn)
-    (hH : ∀ v i j, NumberField.house ((existsIsUnitFactorial v i j : 𝓞 L) : L) ≤ Hn) (differentiableOnEqExp : Real.log Hn ≤ S)
+    (hH : ∀ v i j, NumberField.house ((existsIsUnitFactorial v i j : 𝓞 L) : L) ≤ Hn) (argumentInProof_397 : Real.log Hn ≤ S)
     (hoff : ∀ v, existsIsUnitFactorial v 0 1 ≠ 0) {u : w.W.M.F} (primeInProof : w.RangeStepCondition u) {carrierInProof_21 : ℝ} (hu : StepCondition u carrierInProof_21) {t ρ₀ : ℝ}
     (ht : 1 ≤ t) (hOneBound_25 : 1 ≤ ρ₀) {y : Fin k → w.W.M.F} {R : ℝ} {B : Fin k → ℝ}
     (hy : ∀ v, w.IsRat (y v) R (B v))
@@ -222,7 +222,7 @@ theorem resLeDist (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition)
       apply ProdPrimesDvdProdImageTheory.ltOfLtOfLeGcongrLe hS hδ hΛ
       rw [Finset.card_univ, Fintype.card_fin]
       calc (k : ℝ) * ((Fintype.card w.D : ℝ) * Real.log Hn) ≤ S * (S * S) :=
-            mul_le_mul hkS (mul_le_mul hdSImpl differentiableOnEqExp hLogEqLogNonneg_97 hS0.le) (by positivity) hS0.le
+            mul_le_mul hkS (mul_le_mul hdSImpl argumentInProof_397 hLogEqLogNonneg_97 hS0.le) (by positivity) hS0.le
         _ = S ^ 3 := by ring
         _ ≤ 10 ^ 5 * S ^ 7 := by linarith [pow_pos hS0 7]
     have hD : ∑ v, w.heightImpl (Z (nd v)) ≤ S := by
@@ -328,4 +328,4 @@ theorem resLeDist (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition)
           rw [hClsIdentity_2]
           linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

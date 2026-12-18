@@ -60,14 +60,14 @@ def vanishingIdealIff : Subalgebra ℂ (MatrixMvPolynomialCondition n ℝ → �
     Submodule.one_le.2 (Submodule.subset_span ⟨(), rfl⟩), fun x i => ⟨fun γ => by
       rw [show cardIdentity_2 ((triv g Unit).ρ γ) = 1 from cardIdentityEqOne, one_mulVec], differentiableAt_const _, fun w => by
         rw [show (triv g Unit).K w = 0 from rfl]; simp⟩⟩, Submodule.one_le.1 le_rfl, Submodule.algebraMap_mem t⟩
-theorem algebraMapIdentity (u1 : U1Impl) (primrecGtUnpair : U2Impl) {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} (hy : y ∈ pts L) (a : ∀ γ, MvPolynomialIsHomogeneousCondition L (cardIdentity_2 (R₀.ρ γ)))
+theorem algebraMapIdentity (u1 : U1Impl) (primrecGtUnpair : U2Impl) {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} (hy : y ∈ periodPoints L) (a : ∀ γ, MvPolynomialIsHomogeneousCondition L (cardIdentity_2 (R₀.ρ γ)))
     (b : ∀ w, ∃ z, R₀.K w = ad L ℝ z) : ElimSubmonoidCondition (vanishingIdealIff R₀) comapIdentity := fun i => by
   obtain ⟨R, r1, r2⟩ : ∃ R : MatrixSubmodulePosIsConnectedData g (Fin n × Fin n), (∀ γ, cardIdentity_2 (R.ρ γ) = cardIdentity_2 (R₀.ρ γ) ⊗ₖ (cardIdentity_2 (R₀.ρ γ⁻¹))ᵀ) ∧
       ∀ v, R.K v = R₀.K v ⊗ₖ (1 : FlipCondition n ℝ)ᵀ + (1 : FlipCondition n ℝ) ⊗ₖ (-R₀.K v)ᵀ :=
     ⟨supportLeCard R₀ (evalIdentity_3 u1 primrecGtUnpair R₀), fun γ => cardIdentityIdentity_7 (R₀.ρ γ) (R₀.ρ γ⁻¹)ᵀ, fun v => by rw [transpose_one]; rfl⟩
   have t0 : ∀ z, (ad L ℝ z).trace = 0 := fun z => mulMemOfReal (by
     have u := (detNeZero (R := ℝ) hy).isUnit
-    have := congrArg (fun M => (M * (isKillingDistinct L ℝ)⁻¹).trace) (mulIdentity_13 (L := L) z)
+    have := congrArg (fun M => (M * (killingMatrix L ℝ)⁻¹).trace) (mulIdentity_13 (L := L) z)
     simp only [mul_nonsing_inv_cancel_right _ _ u, trace_transpose, neg_mul, trace_neg] at this
     rwa [trace_mul_cycle, nonsing_inv_mul _ u, one_mul] at this)
   have k : ∀ A : FlipCondition n ℝ, (fun x => ((A * (ad L ℝ x + 1)).trace : ℂ)) ∈ Submodule.span ℂ
@@ -90,7 +90,7 @@ theorem algebraMapIdentity (u1 : U1Impl) (primrecGtUnpair : U2Impl) {L : LieLatt
     rw [smul_mul_assoc, one_mul, trace_smul, trace_add, t0, trace_one, Fintype.card_fin, zero_add, smul_eq_mul,
       inv_mul_cancel₀ (Nat.cast_ne_zero.2 i.pos.ne')]
     rfl
-  · convert k (ad L ℝ (Pi.single i 1 ᵥ* (isKillingDistinct L ℝ)⁻¹)) using 1
+  · convert k (ad L ℝ (Pi.single i 1 ᵥ* (killingMatrix L ℝ)⁻¹)) using 1
     funext x
     rw [mul_add, mul_one, trace_add, t0, add_zero, ← traceIdentity, dotProduct_mulVec, vecMul_vecMul,
       nonsing_inv_mul _ (detNeZero hy).isUnit, vecMul_one, single_one_dotProduct]

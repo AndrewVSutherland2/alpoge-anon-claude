@@ -30,22 +30,22 @@ namespace ArtinLSeries.Filter
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
 theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N), IsUniformLocal (pairVariables B' X) →
       dist ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-        ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
+        ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
         ResidueFamilyEstimates.oneInProof sc 5 := by
   classical
   obtain ⟨subringInProof_20, interInProof⟩ := ArtinLSeries.InvAntiPowLeOfLeOneTheory.ScLeOneTheory.zModEqComb hH 100
   obtain ⟨cF, hHsnIdentity⟩ := ArtinLSeries.MatrixDimDimData.existsPrimeExp hH 100
   refine ⟨10, subringInProof_20 + cF + 100, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_12 J B' X hU
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_12 J B' X hU
   have hε := hS.ε_pos
   obtain ⟨q₀, hExistsPrimeLtAndLeTwoMulExp, hLe_120, realInProof_141⟩ : ∃ q₀ : ℕ, q₀.Prime ∧ 4 / ε ≤ q₀ ∧ (q₀ : ℝ) ≤ 10 / ε := by
     have hn : ⌈4 / ε⌉₊ ≠ 0 := by
@@ -62,10 +62,10 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
         rw [le_div_iff₀ hε]; nlinarith [hS.cardDepLe]
       have h4 : (10 : ℝ) / ε = 2 * (4 / ε) + 2 / ε := by ring
       linarith
-  have hArtinLSeriesIdentity_20 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero subringInProof_20 sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
-    fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.artinLSeries_37 hE hS (by norm_num) (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
-  have hArtinLSeriesIdentity_4 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero cF sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
-    fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.artinLSeries_37 hE hS (by norm_num) (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
+  have argumentInProof_259 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero subringInProof_20 sc g q₀ (i₀ - kl) (kl + argumentInProof_413) m (icoIndicator_2 g i₀ kl argumentInProof_413 α) N :=
+    fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.windowConditions_of_prime hE hS (by norm_num) (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
+  have argumentInProof_267 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero cF sc g q₀ (i₀ - kl) (kl + argumentInProof_413) m (icoIndicator_2 g i₀ kl argumentInProof_413 α) N :=
+    fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.windowConditions_of_prime hE hS (by norm_num) (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
   have hEqInProof_35 : (10 : ℝ) ^ 12 ≤ sc.T :=
     le_trans (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num : 12 ≤ 5000)) hE.subfieldIdentity_2.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) hEqInProof_35
@@ -132,12 +132,12 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     exact Nat.ceil_pos.2 (by positivity)
   let α₀ : matrixInProof_2 κ m := (⟨0, hκ⟩, 0)
   choose hG he hJ' Q₂ hCoefficientNorm_4 hQ₂ hLogIdentity_22 hEqInProof_41 using fun α : matrixInProof_2 κ m =>
-    interInProof w sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N (hArtinLSeriesIdentity_20 α) (Q α.2) (polynomialCondition_12 α.2) (hLogEqMulLeMulOfNonnegLeft α.2) (J α)
+    interInProof w sc g q₀ (i₀ - kl) (kl + argumentInProof_413) m (icoIndicator_2 g i₀ kl argumentInProof_413 α) N (argumentInProof_259 α) (Q α.2) (polynomialCondition_12 α.2) (hLogEqMulLeMulOfNonnegLeft α.2) (J α)
   have : ∀ α, NeZero (Q₂ α) := hCoefficientNorm_4
   let sc' := ArtinLSeries.InvAntiPowLeOfLeOneTheory.ScLeOneTheory.existsTop sc 100 (hG α₀) (he α₀)
-  let J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc' (Q α.2) (icoIndicator_2 g i₀ kl hMap α) := fun α => (hJ' α).choose
+  let J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc' (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α) := fun α => (hJ' α).choose
   have hHJIdentity : ∀ α, (J' α).Y = (J α).Y := fun α => (hJ' α).choose_spec
-  let J₂ : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc' (Q₂ α) (icoIndicator_2 g i₀ kl hMap α) := fun α => (hEqInProof_41 α).some
+  let J₂ : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc' (Q₂ α) (icoIndicator_2 g i₀ kl argumentInProof_413 α) := fun α => (hEqInProof_41 α).some
   obtain ⟨I, hI⟩ : Loc (pairVariables B' X) := hU.1
   obtain ⟨D, JD, hdisj, hValuationEqOne, hHdisjFinsuppIdentity⟩ := finsuppIdentity (∀ α : matrixInProof_2 κ m, ZMod (Q₂ α)) I
   have valuationSubringInProof_116 : Indep (pairVariables B' X) D :=
@@ -160,14 +160,14 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     have h2 := IsUniformLocal.addGt h1 (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => fun α : matrixInProof_2 κ m =>
       ((((p.1 α).val : ℤ) + matrixInProof_47 𝓔 N p.2 α : ℤ) : ZMod (Q₂ α)))
     exact ((indepIff).1 h2).1
-  set a := (FamImpl.productSubmodules F).Y V with mvPowerSeriesSlice
-  set a₂ := (FamImpl.productSubmodules F₂).Y V₂ with famProductSubmodules_8
-  have ha : a.firstMoment = 0 := (FamImpl.productSubmodules F).mean V hOneIdentity_15
-  have hfaImpl : IsFixedByStabilizer (pairVariables B' X) a := IsFixedByStabilizer.mono ((FamImpl.productSubmodules F).fix V hOneIdentity_15) (fun ω ω' h => by
+  set a := (FamImpl.pi F).Y V with mvPowerSeriesSlice
+  set a₂ := (FamImpl.pi F₂).Y V₂ with argumentInProof_208
+  have ha : a.firstMoment = 0 := (FamImpl.pi F).mean V hOneIdentity_15
+  have hfaImpl : IsFixedByStabilizer (pairVariables B' X) a := IsFixedByStabilizer.mono ((FamImpl.pi F).fix V hOneIdentity_15) (fun ω ω' h => by
     simp only [Prod.mk.injEq] at h
     simp only [V, h.1, h.2])
-  have ha₂ : a₂.firstMoment = 0 := (FamImpl.productSubmodules F₂).mean V₂ hByIdentity_313
-  have hSubmoduleMatrixGtAdd : IsFixedByStabilizer (pairVariables (fun ω => D ω + ι (B' ω)) X) a₂ := IsFixedByStabilizer.mono ((FamImpl.productSubmodules F₂).fix V₂ hByIdentity_313) (fun ω ω' h => by
+  have ha₂ : a₂.firstMoment = 0 := (FamImpl.pi F₂).mean V₂ hByIdentity_313
+  have hSubmoduleMatrixGtAdd : IsFixedByStabilizer (pairVariables (fun ω => D ω + ι (B' ω)) X) a₂ := IsFixedByStabilizer.mono ((FamImpl.pi F₂).fix V₂ hByIdentity_313) (fun ω ω' h => by
     simp only [Prod.mk.injEq] at h
     funext α
     have h1 := congrFun h.1 α
@@ -190,7 +190,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     nlinarith
   have hd0Impl := ArtinLSeries.HgoalCoprimeOneLeftTheory.distLeSum_10 w J' J₂ (fun α => hQ₂ α) hcard hNormLeExp (fun x α => matrixInProof_47 𝓔 N x α)
     (fun x α => matrixInProof_955 x α) extInProof_16
-  have hA : (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+  have hA : (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
       (fun ω α => B' ω α + ((matrixInProof_47 𝓔 N (X ω) α : ℤ) : ZMod (Q α.2))) = a := by
     show FamImpl.spanUniv_5 _ _ = FamImpl.spanUniv_5 _ _
     unfold FamImpl.spanUniv_5
@@ -205,8 +205,8 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
   have submoduleZMod_126 : ∀ α (B₀ : MixedSampleSpace → ZMod (Q α.2)) (X₀ : MixedSampleSpace → ZMod N), IsUniformLocal (pairVariables B₀ X₀) →
       conePairing ((F α).Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X₀))) (entropyFiltration w.A.toGaussianGeometry B₀) ≤ (sc.T ^ 100)⁻¹ := by
     intro α B₀ X₀ hu
-    obtain ⟨hR, hCoeffMemSubring, hp, hMulLeMulOfNonnegLeftIdentity_3, hAlgebraMapEqLL, hexpImpl, hmn, hst, hle1, hon, hsupp, hNatDegreeBound, -⟩ := hArtinLSeriesIdentity_4 α
-    exact hHsnIdentity w sc g hR hCoeffMemSubring q₀ hp hMulLeMulOfNonnegLeftIdentity_3 (i₀ - kl) (kl + hMap) hAlgebraMapEqLL hexpImpl (icoIndicator_2 g i₀ kl hMap α) m hmn hst hle1 hon
+    obtain ⟨hR, hCoeffMemSubring, hp, hMulLeMulOfNonnegLeftIdentity_3, hAlgebraMapEqLL, hexpImpl, hmn, hst, hle1, hon, hsupp, hNatDegreeBound, -⟩ := argumentInProof_267 α
+    exact hHsnIdentity w sc g hR hCoeffMemSubring q₀ hp hMulLeMulOfNonnegLeftIdentity_3 (i₀ - kl) (kl + argumentInProof_413) hAlgebraMapEqLL hexpImpl (icoIndicator_2 g i₀ kl argumentInProof_413 α) m hmn hst hle1 hon
       hsupp N hNatDegreeBound (Q α.2) (polynomialCondition_12 α.2) (hLogEqMulLeMulOfNonnegLeft α.2) (J α) B₀ X₀ hu
   have hMatrixIdentity_6 := ArtinLSeries.HgoalCoprimeOneLeftTheory.matrixLeCard_5 w F (N := N) (B := B') (E := fun ω => (X ω).1)
     (Ξ := fun ω => (X ω).2) hU (fun e α => (N : ℤ) * e.1 α) submoduleZMod_126
@@ -219,7 +219,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
   have withZeroInProof : (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X = projFixedByStabilizer X (a ⊞₂ entropyFiltration w.A.toGaussianGeometry B') := by
     unfold arithmeticSearchHeights
     rw [ArtinLSeries.FamImpl.projIdentity_3 _ B' X hU]
-    simp only [FamilyOperations.distDistBound, FamilyOperations.comapSubmodule, FamImpl.comapSubmodule, one_smul]
+    simp only [FamilyOperations.distDistBound, FamilyOperations.comap, FamImpl.comap, one_smul]
     rfl
   rw [withZeroInProof, dist_comm]
   refine hDistGtToNNReal.2.2.trans ?_
@@ -254,10 +254,10 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     show sc.τ ≤ (sc.T ^ 84)⁻¹
     have hE2Nonneg : sc.e ≤ (sc.T ^ 20)⁻¹ := by
       have h0 := hE.subfieldIdentity_2.2.2
-      have memComplSingletonIff : sc.T ^ (20 : ℝ) = sc.T ^ (20 : ℕ) := by
+      have argumentInProof_436 : sc.T ^ (20 : ℝ) = sc.T ^ (20 : ℕ) := by
         rw [← Real.rpow_natCast]
         norm_num
-      rwa [Real.rpow_neg hT0Impl.le, memComplSingletonIff] at h0
+      rwa [Real.rpow_neg hT0Impl.le, argumentInProof_436] at h0
     have hq : sc.e / sc.T ≤ (sc.T ^ 21)⁻¹ := by
       rw [div_le_iff₀ hT0Impl]
       calc sc.e ≤ (sc.T ^ 20)⁻¹ := hE2Nonneg

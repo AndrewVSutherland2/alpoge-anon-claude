@@ -17,10 +17,10 @@ open MvPowerSeries (C constantCoeff)
 open Ideal.Quotient (mk)
 section
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {L N k : ℕ} {a b : MvPolynomialTotalDegreeCondition e L} {κ : FlipCondition D.n (expAevalIdentity p)} {U V T : supportSup e}
-  {φ : a.R →+* a.R} {I : subringMvPowerSeries_4 a U φ k} {n : submoduleSystemCoprime e}
+  {φ : a.R →+* a.R} {I : subringMvPowerSeries_4 a U φ k} {n : WMatrix e}
 end
 def MvPolynomialTopCondition_191 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 10)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ _ p _} e _ => ∀ (r : subringPadicAlgCl e.toLoc) N, MatrixLiftCondition_4 e (4 * N + 1) fun {_ _ U _} I => ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N,
-  ∀ b κ V π y g, submoduleInProof_7 N b κ I n V π y g → ∀ (f : U.S →+* PadicFrobenius.SubmoduleSystemMatrixCondition 1 e.W) (F : V.S →+* r.O), f.comp U.j = C → F.comp π = r.ι.comp f →
+  ∀ b κ V π y g, submoduleInProof_7 N b κ I n V π y g → ∀ (f : U.S →+* PadicFrobenius.FinMvPowerSeries 1 e.W) (F : V.S →+* r.O), f.comp U.j = C → F.comp π = r.ι.comp f →
     baseVarInProof r.ρ (F.comp y) → submoduleInProof_12 π (constantCoeff.comp f) (Set.range y ∪ {u | ∃ i j, u = g i j})
 theorem matrixInProof_763 (w : SubringCountableCondition) (valuationEqMinpoly : CoprimeSubalgebraConditionCondition) (matrixInProof_23 : MvPolynomialTopCondition_12) (psImpl : MvPolynomialTopCondition_15) (cn : MvPolynomialTopCondition_16) (isHomogeneousIdentity : MvPolynomialTopCondition_17) (hc : MvPolynomialTopCondition_59) (ld : MvPolynomialTopCondition_120) : MvPolynomialTopCondition_191 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
   mvPolynomialDepGt matrixInProof_23 <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax PureShimura.FrobeniusLifts.instMaxValuationBound)) <| mvPolynomialDepGt psImpl <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax cn)) <| mvPolynomialDepGt isHomogeneousIdentity <| mvPolynomialDepGt hc <| mvPolynomialDepGt (mvPolynomialToLoc ld) <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax matrixSubringInstMax_4)) <|

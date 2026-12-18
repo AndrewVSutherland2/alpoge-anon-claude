@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ExistsOfMemZariskiClosure
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SubmoduleSubmonoidEnd
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.MvPowerSeriesExpand
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.DualNumberSModEq

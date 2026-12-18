@@ -23,7 +23,7 @@ theorem injectiveTensorProduct_2 :
   exact (Algebra.TensorProduct.rid K K F).injective
 
 theorem eRealNonpos [NumberField K] (m : TopFormModel K F g)
-    (differentiableOnEqExp : ∀ O : ValuationSubring F, InLogLattice O 1 (m.algebraMapCoeff K F))
+    (argumentInProof_397 : ∀ O : ValuationSubring F, InLogLattice O 1 (m.algebraMapCoeff K F))
     (w : HeightOneSpectrum (𝓞 K)) : m.eReal_2 w ≤ 0 := by
   unfold TopFormModel.eReal_2
   refine iInf_le_of_le K ?_
@@ -44,18 +44,18 @@ theorem eRealNonpos [NumberField K] (m : TopFormModel K F g)
   refine iInf_le_of_le (fun c => by simp) ?_
   refine iSup_le fun O => iSup_le fun _ => iSup_le fun _ => ?_
   refine sInf_le_of_le (b := ((0 : ℝ) : EReal)) ⟨0, ⟨1, one_ne_zero, ?_, ?_⟩, rfl⟩ le_rfl
-  · simpa using differentiableOnEqExp O
+  · simpa using argumentInProof_397 O
   · simp [normalizedLogAbs, placeOrder]
 
 end eRealUnfold
 
 theorem eRealUnfold : NumberFieldTopFormModelCondition_22 := by
-  intro K F _ _ _ _ g m V hV hExpBound_8 differentiableOnEqExp
+  intro K F _ _ _ _ g m V hV hExpBound_8 argumentInProof_397
   have hfin : m.eReal_4 ≤ 0 := by
     unfold TopFormModel.eReal_4
     have h0 : ∑' w : HeightOneSpectrum (𝓞 K), (m.eReal_2 w).toENNReal = 0 :=
       ENNReal.tsum_eq_zero.mpr fun w =>
-        EReal.toENNReal_of_nonpos (eRealUnfold.eRealNonpos m differentiableOnEqExp w)
+        EReal.toENNReal_of_nonpos (eRealUnfold.eRealNonpos m argumentInProof_397 w)
     rw [h0]
     simp
     exact EReal.coe_ennreal_nonneg _

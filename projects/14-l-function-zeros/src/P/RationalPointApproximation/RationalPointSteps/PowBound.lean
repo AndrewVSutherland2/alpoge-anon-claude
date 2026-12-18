@@ -17,7 +17,7 @@ public import P.Framework.GaussianModels.StepRankIntegrals.BotLtStep
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -112,7 +112,7 @@ theorem powBoundInProof_330 {D c B subringMvPolynomial K Λ k T R : ℝ} (hK : K
 
 theorem powBoundInProof_254 {k r s c l S B : ℝ} (hCBound_6 : c ≤ S) (hsq : (k * r) ^ 2 ≤ S ^ 2) (hSPos : 0 < S)
     (hOneLeC_2 : 1 ≤ c) (hL : l ≤ S) (hSLeMul_2 : s ≤ k * B) (hBS : k * B ≤ S) (realInProof_105 : k * r ≤ S) (hs0 : 0 ≤ s)
-    (hAlgebraMapNeZero : 0 ≤ c * (k * r) ^ 2 * l) :
+    (argumentInProof_405 : 0 ≤ c * (k * r) ^ 2 * l) :
     2 * k * r * (s + c * (k * r) ^ 2 * l) ≤ 2 * S * (S + S ^ 4) := by
   have ha : c * (k * r) ^ 2 * l ≤ S * S ^ 2 * S := by
     have hb : c * (k * r) ^ 2 ≤ S * S ^ 2 := mul_le_mul hCBound_6 hsq (sq_nonneg _) hSPos.le
@@ -123,7 +123,7 @@ theorem powBoundInProof_254 {k r s c l S B : ℝ} (hCBound_6 : c ≤ S) (hsq : (
   have hinImpl : s + c * (k * r) ^ 2 * l ≤ S + S ^ 4 := by linarith only [ha, e, hSLeMul_2, hBS]
   have hAddLePmin : 2 * k * r ≤ 2 * S := by linarith only [realInProof_105]
   calc _ ≤ 2 * S * (s + c * (k * r) ^ 2 * l) :=
-        mul_le_mul_of_nonneg_right hAddLePmin (by linarith only [hs0, hAlgebraMapNeZero])
+        mul_le_mul_of_nonneg_right hAddLePmin (by linarith only [hs0, argumentInProof_405])
     _ ≤ 2 * S * (S + S ^ 4) := mul_le_mul_of_nonneg_left hinImpl (by linarith only [hSPos])
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

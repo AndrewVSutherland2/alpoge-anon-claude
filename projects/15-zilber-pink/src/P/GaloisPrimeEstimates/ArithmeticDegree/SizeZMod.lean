@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 namespace PUnitHundredTheory
@@ -185,7 +185,7 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
         radius (tt p (pairVariables E E') ⊞₂ r G) ≤ ϱ p ∧ radius (r G) ≤ ϱ p) := by
     intro p
     by_cases hp : p ∈ Ps
-    · obtain ⟨hι, hValueNeZero, hh1Impl, hh2Impl, hRingHomIdentity_2, hIdealBound, hnorm⟩ := hπ p hp
+    · obtain ⟨hι, argumentInProof_428, hh1Impl, hh2Impl, hRingHomIdentity_2, hIdealBound, hnorm⟩ := hπ p hp
       have hA1 : (1 : ℝ) ≤ (Ideal.absNorm (𝔫 p) : ℝ) := by
         have hNeInProof : Ideal.absNorm (𝔫 p) ≠ 0 := by rwa [Ne, Ideal.absNorm_eq_zero_iff]
         exact_mod_cast Nat.one_le_iff_ne_zero.mpr hNeInProof
@@ -196,7 +196,7 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
       have hPowEqLeTrans_59 : ∀ α, sc.T ^ c₀ ≤ Ω α := fun α =>
         le_trans (le_mul_of_one_le_right (pow_nonneg hT0Impl _) hrp) (hIdealIdentity_5 α)
       obtain ⟨Θ, i1Impl, i2Impl, r, hr, hr0, hm⟩ := scaleInProof_5 w sc g hLogBoundEqPow lab σ cardInProof_130 S hSfLeMul hi xInProof_13 q z hq0Impl hqz hzT J Ω
-        hOneBound_33 hPowEqLeTrans_59 hPowIdentity_207 p (valuationSubringInProof_126 p hp) (π p) hι hValueNeZero hh1Impl hh2Impl (𝔫 p) hRingHomIdentity_2 hIdealBound hIdealIdentity_5 (fun α => s α p) (sM p)
+        hOneBound_33 hPowEqLeTrans_59 hPowIdentity_207 p (valuationSubringInProof_126 p hp) (π p) hι argumentInProof_428 hh1Impl hh2Impl (𝔫 p) hRingHomIdentity_2 hIdealBound hIdealIdentity_5 (fun α => s α p) (sM p)
         (fun α => hs α p) (fun α => hByIdentity_102 α p) (hLeMinIdentity_3 p) (hMulEqMinLeRight p) carrierInProof_19 hPowEqBy_12
       exact ⟨Θ, i1Impl, i2Impl, r, hr, hr0, fun _ E E' G hG => hm (fun α ω => E ω α) (fun α ω => E' ω α) G hG⟩
     · exact ⟨PUnit, inferInstance, inferInstance, fun _ => 0, fun g' _ _ => valueEqZero_4 g',
@@ -230,7 +230,7 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
       simp only [Function.comp, Prod.mk.injEq] at e ⊢
       rw [e.1, e.2]
       exact ⟨rfl, rfl, rfl⟩
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) := by
+  have argumentInProof_266 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) := by
     refine PUnitHundredTheory.spanIdentity_69 w hUkImpl.2 _ fun k => ⟨(J k.1).topInProof_2 (X k) (hBoundedDegreeIdentity k), ?_⟩
     exact ((J k.1).fix (X k) (hBoundedDegreeIdentity k)).mono fun ω ω' e => congrArg Prod.fst e
   have hBj : Eqv castAddInProof := by
@@ -284,7 +284,7 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     exact mul_le_mul_of_nonneg_left (PUnitHundredTheory.algebraMapBound_12 hnum) hwt
   have hsum := Finset.sum_le_sum hper
   refine ⟨y, hy1.mono (m1.trans hRangeEqOneLePow) (by linarith), ?_, ?_⟩
-  · rw [hArtinLSeriesIdentity_3]
+  · rw [argumentInProof_266]
     exact hy2.trans modelInProof
   · have e7Impl : (N : ℝ) * (D - ∑ p ∈ Ps, w.logCard p * ∑ α, ((S α).mvPolynomialInProof_4 (hi α) (s α p) (p.1.P : ℕ) -
         g.β / sc.T - 400 * w.algebraMapInProof * ε * valuationSubringInProof_6 p * Real.sqrt z)) = N * D - ∑ p ∈ Ps, w.logCard p *
@@ -297,4 +297,4 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     rw [e7Impl]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

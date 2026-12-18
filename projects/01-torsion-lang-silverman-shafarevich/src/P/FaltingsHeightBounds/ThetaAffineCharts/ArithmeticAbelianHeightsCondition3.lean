@@ -6,7 +6,7 @@ public import P.FaltingsHeightBounds.ThetaAffineCharts.HstabNumberField
 public import P.FaltingsHeightBounds.ThetaAffineCharts.AddSubgroupDvdMulRight
 public import P.FaltingsHeightBounds.HeightBaseChange.HcoordHcoeffIsPrime
 public import P.FaltingsHeightBounds.ThetaAffineCharts.ConeDifferentiableRingHom
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateFieldAlgebraicClosure
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
 
 @[expose] public section
 
@@ -18,12 +18,12 @@ open NumberField Module
 
 def ArithmeticAbelianHeightsCondition_62 (L : ℕ → ℕ) (δ : ℕ → ℕ → ℕ) (b : ℕ → ℕ → ℝ) : Prop :=
   ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, ∀ hM : 0 < M, L g ∣ M →
-    0 < b g M ∧ MatrixSiegelCondition_60 g M (b g M) ∧ MatrixSiegelCondition_56 g M hM (δ g M) ∧
-      MatrixSiegelCondition_33 g M hM
+    0 < b g M ∧ ThetaNullDetImLowerBound g M (b g M) ∧ ThetaFieldProjectionDegreeLe g M hM (δ g M) ∧
+      ThetaRatioMapAeInjective g M hM
 
 theorem addGt_165 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {L : ℕ → ℕ}
-    {C₂ : ℕ → ℕ → ℕ → ℝ} (h₁ : MatrixSiegelCondition_21 M₁ C₁) (h₂ : MatrixSiegelCondition_167 L C₂) :
-    MatrixSiegelCondition_100 (fun g n => M₁ g n * L g) (fun g n M d => C₁ g n M d + ⌈C₂ g M d⌉₊) := by
+    {C₂ : ℕ → ℕ → ℕ → ℝ} (h₁ : ThetaNullHeightBoundWith M₁ C₁) (h₂ : TopFormHeightLeThetaNullHeight L C₂) :
+    ThetaModelHeightBoundWith (fun g n => M₁ g n * L g) (fun g n M d => C₁ g n M d + ⌈C₂ g M d⌉₊) := by
   intro g n
   obtain ⟨hp₁, h₁'⟩ := h₁ g n
   obtain ⟨hp₂, h₂'⟩ := h₂ g
@@ -37,7 +37,7 @@ theorem addGt_165 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → �
 
 theorem mulGt_26 {L₁ L₂ R : ℕ → ℕ} {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ}
     (hP : ArithmeticAbelianHeightsCondition_34 L₁ N) (hT : ArithmeticAbelianHeightsCondition_62 L₂ δ b) (hR : ∀ g, 0 < R g)
-    (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → MatrixSiegelCondition_10 g M hM) :
+    (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → ThetaFieldAeConstantInBase g M hM) :
     ArithmeticAbelianHeightsCondition_43 (fun g => L₁ g * L₂ g * R g) N δ b := by
   intro g
   obtain ⟨hp₁, h₁⟩ := hP g
@@ -53,18 +53,18 @@ theorem mulGt_26 {L₁ L₂ R : ℕ → ℕ} {N δ : ℕ → ℕ → ℕ} {b : �
 
 theorem logFactorialGt_4 {L : ℕ → ℕ} {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ}
     (hIn : ArithmeticAbelianHeightsCondition_43 L N δ b) :
-    MatrixSiegelCondition_167 (fun g => L g * L g) (logFactorial_2 N δ b) :=
+    TopFormHeightLeThetaNullHeight (fun g => L g * L g) (logFactorial_2 N δ b) :=
   mulPosDvdMulRight_3 L L N δ b hIn (fun g => (hIn g).1) fun g M hM hd =>
     coneDifferentiableRingHom g M hM ((hIn g).2 M hM hd).2.2.2.2.1
 
 theorem logFactorialGt {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {L : ℕ → ℕ}
-    {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} (hθ : MatrixSiegelCondition_21 M₁ C₁) (hIn : ArithmeticAbelianHeightsCondition_43 L N δ b) :
-    MatrixSiegelCondition_100 (fun g n => M₁ g n * (L g * L g))
+    {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} (hθ : ThetaNullHeightBoundWith M₁ C₁) (hIn : ArithmeticAbelianHeightsCondition_43 L N δ b) :
+    ThetaModelHeightBoundWith (fun g n => M₁ g n * (L g * L g))
       (fun g n M d => C₁ g n M d + ⌈logFactorial_2 N δ b g M d⌉₊) :=
   addGt_165 hθ (logFactorialGt_4 hIn)
 
 theorem subalgebraRangeGtLogFactorial_3 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {L : ℕ → ℕ}
-    {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} {D : ℕ → ℕ → ℕ → ℕ} (hθ : MatrixSiegelCondition_21 M₁ C₁)
+    {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} {D : ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeightBoundWith M₁ C₁)
     (hIn : ArithmeticAbelianHeightsCondition_43 L N δ b) (hD : IntermediateFieldAlgebraicClosure_23 D) (hb : IntermediateFieldAlgebraicClosure_9)
     (hgen : IntermediateFieldAlgebraicClosure_8) (hDense : AbelianVarietyToOverCondition) :
     IntermediateFieldAlgebraicClosure_16 (subalgebraRange (fun g n => M₁ g n * (L g * L g))
@@ -88,9 +88,9 @@ theorem subalgebraRangeGtLogFactorial_3 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ
       hb h₅)
 
 theorem subalgebraRangeGtLogFactorial {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {L₁ L₂ R : ℕ → ℕ}
-    {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} {D : ℕ → ℕ → ℕ → ℕ} (hθ : MatrixSiegelCondition_21 M₁ C₁)
+    {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} {D : ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeightBoundWith M₁ C₁)
     (hP : ArithmeticAbelianHeightsCondition_34 L₁ N) (hT : ArithmeticAbelianHeightsCondition_62 L₂ δ b) (hR : ∀ g, 0 < R g)
-    (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → MatrixSiegelCondition_10 g M hM)
+    (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → ThetaFieldAeConstantInBase g M hM)
     (hD : IntermediateFieldAlgebraicClosure_23 D) (hb : IntermediateFieldAlgebraicClosure_9) (hgen : IntermediateFieldAlgebraicClosure_8)
     (hDense : AbelianVarietyToOverCondition) :
     IntermediateFieldAlgebraicClosure_16 (subalgebraRange
@@ -99,7 +99,7 @@ theorem subalgebraRangeGtLogFactorial {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ �
   subalgebraRangeGtLogFactorial_3 hθ (mulGt_26 hP hT hR hC) hD hb hgen hDense
 
 theorem logFactorialGt_2 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ}
-    {D : ℕ → ℕ → ℕ → ℕ} (hθ : MatrixSiegelCondition_21 M₁ C₁) (hA : IntermediateFieldAlgebraicClosure_25 D) :
+    {D : ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeightBoundWith M₁ C₁) (hA : IntermediateFieldAlgebraicClosure_25 D) :
     IntermediateFieldAlgebraicClosure_22 (fun g n => 8 * M₁ (8 * g) n) D
       (addSubgroupRange C₁ D fun D _ => logFactorial_5 D) :=
   logFactorialGt_3 addSubgroupDvdMulRight hstabNumberField hθ hA
@@ -109,8 +109,8 @@ def ArithmeticAbelianHeightsCondition_362 (C : ℕ → ℕ → ℕ → ℕ) : Pr
 
 theorem subalgebraRangeGtLogFactorial_2 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ}
     {L₁ L₂ R : ℕ → ℕ} {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} {D : ℕ → ℕ → ℕ → ℕ}
-    (hθ : MatrixSiegelCondition_21 M₁ C₁) (hP : ArithmeticAbelianHeightsCondition_34 L₁ N) (hT : ArithmeticAbelianHeightsCondition_62 L₂ δ b)
-    (hR : ∀ g, 0 < R g) (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → MatrixSiegelCondition_10 g M hM)
+    (hθ : ThetaNullHeightBoundWith M₁ C₁) (hP : ArithmeticAbelianHeightsCondition_34 L₁ N) (hT : ArithmeticAbelianHeightsCondition_62 L₂ δ b)
+    (hR : ∀ g, 0 < R g) (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → ThetaFieldAeConstantInBase g M hM)
     (hD : IntermediateFieldAlgebraicClosure_23 D) (hb : IntermediateFieldAlgebraicClosure_9) (hgen : IntermediateFieldAlgebraicClosure_8)
     (hDense : AbelianVarietyToOverCondition) (hMem : IntermediateFieldAlgebraicClosure_7) (dvdInProof_3 : IntermediateFieldAlgebraicClosure_6) :
     ArithmeticAbelianHeightsCondition_362 (subalgebraRange

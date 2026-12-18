@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 namespace Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof
 open Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems
@@ -39,8 +39,8 @@ private lemma notIsOfFinOrderGen (hnfImpl : MvPolynomialHouseExpHouseData) {p q 
 end
 
 theorem genOrder : CMFieldPropertiesCondition_8 := by
-  intro uniformMordellCountSharpEqRoot d V _ _ ε S v p hp q hq hpq hεp hAlgebraMapBound_10 hclImpl
-  have W := uniformMordellCountSharpEqRoot.arithmeticCondition_4 d V ε v
+  intro argumentInProof_166 d V _ _ ε S v p hp q hq hpq hεp hAlgebraMapBound_10 hclImpl
+  have W := argumentInProof_166.arithmeticCondition_4 d V ε v
   have hgen : ∀ i, ε i = s(v, v) → subalgebraMatrixInl ε v (gen i) = v ∧ endInProof_2 ε v (gen i) = gen i := by
     intro i hi
     rw [(W.2.2.2.1 i).1, (W.2.2.2.1 i).2, hi]
@@ -70,13 +70,13 @@ theorem genOrder : CMFieldPropertiesCondition_8 := by
   have hsub : Set.range (fun k : ℕ => x ^ k) ⊆ f '' Set.Ico 0 N := by
     rintro _ ⟨k, rfl⟩
     have hoff : ¬subalgebraMvPolynomial ε S v (x ^ k) := fun hoff =>
-      ((uniformMordellCountSharpEqRoot.chain d V ε S v).2 (x ^ k) (Subgroup.pow_mem _ hxS k) hoff).1 ⟨N, hN, hN1⟩
+      ((argumentInProof_166.chain d V ε S v).2 (x ^ k) (Subgroup.pow_mem _ hxS k) hoff).1 ⟨N, hN, hN1⟩
     simp only [subalgebraMvPolynomial, not_forall, not_not] at hoff
     obtain ⟨n, hn⟩ := hoff
     obtain ⟨m, hm, hfm⟩ := hper.exists_mem_Ico₀ (by exact_mod_cast hN) n
     exact ⟨m, hm, by rw [← hfm, hf]; simp only; rw [← hn, (hpowImpl k).2]⟩
   have hinj : Function.Injective fun k : ℕ => x ^ k :=
-    injective_pow_iff_not_isOfFinOrder.2 (notIsOfFinOrderGen uniformMordellCountSharpEqRoot.normalForm hpq)
+    injective_pow_iff_not_isOfFinOrder.2 (notIsOfFinOrderGen argumentInProof_166.normalForm hpq)
   exact Set.infinite_range_of_injective hinj (((Set.finite_Ico 0 (N : ℤ)).image f).subset hsub)
 
 end Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof

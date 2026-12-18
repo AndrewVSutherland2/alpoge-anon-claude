@@ -171,12 +171,12 @@ theorem valueNeZero_107 (Λ : Frobenius K) {α β : K} (h : (α, β) ≠ 0) : (�
 
 theorem pullIsSaturated (Λ : Frobenius K) (h : a.IsSaturated) : (a.pull Λ.q).IsSaturated := fun α β e h₀ => by
   have hmul := pullInProof_11 Λ.q_pos (mkEqZeroBotLe h)
-  refine le_antisymm ?_ (comapSubmoduleIff.1 (hmul α β e))
+  refine le_antisymm ?_ (comapIff.1 (hmul α β e))
   refine le_trans ?_ (pullBound_5 Λ.q_pos (FamDegNatDegreeTruncData.natDegreeNeEval h (valueNeZero_107 Λ h₀)) e)
   have hq := Λ.q_pos
   have hl := natDegreeLeOne α β
   rw [← powEqExpand, ← pow_sub_one_mul hq.ne', ← eIdentity_2 _ (e' := e + 1) (by omega), ← comapEqV, matrixIdentity_30]
-  refine monotoneSetoid _ (comapSubmoduleIff.1 (eqZeroOrPosSubsingletonLe hmul fun j hj => ?_))
+  refine monotoneSetoid _ (comapIff.1 (eqZeroOrPosSubsingletonLe hmul fun j hj => ?_))
   have := natDegree_pow_le.trans (Nat.mul_le_mul_left (Λ.q - 1) hl)
   omega
 

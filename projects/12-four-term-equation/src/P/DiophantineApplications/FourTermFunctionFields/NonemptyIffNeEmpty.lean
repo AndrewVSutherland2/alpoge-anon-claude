@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Equiv
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Equiv
 
 theorem nonemptyIffNeEmpty : PermConditionValConditionCondition := by
   intro hP hL hA hT h0 h1 K F _ _ _ _ _ D u hs hu B hB C
@@ -25,7 +25,7 @@ theorem nonemptyIffNeEmpty : PermConditionValConditionCondition := by
         norm_num
       · simp [Nat.lcm_self]
         norm_num
-    by_cases hz : ∃ x, ¬ NonnegativeMaxNonnegativeCondition D (C.S x).finsuppStrictBound u
+    by_cases hz : ∃ x, ¬ NonnegativeMaxNonnegativeCondition D (C.S x).baseValuation u
     · exact absurd hd (h0 K F D u hs hu B hB C hI hz _ hPowEqLeSelfPow_33)
     · push Not at hz
       exact absurd hd (h1 K F D u hs hu B hB C hI hz _ hPowEqLeSelfPow_33)

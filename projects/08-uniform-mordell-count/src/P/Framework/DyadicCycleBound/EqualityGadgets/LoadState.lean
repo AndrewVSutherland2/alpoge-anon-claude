@@ -13,7 +13,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-variable {D D' D'' : Type} [Fintype D] [Fintype D'] [Fintype D''] {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop}
+variable {D D' D'' : Type} [Fintype D] [Fintype D'] [Fintype D''] {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop}
 
 lemma submoduleInProof_10.mono {𝒜 c nR N K oneLeMulOfOneLeOfOneLe s toExtInProof Φ c' valuationSubringInProof_125 N' K' hPowIdentity_181 hDerivInProof Φ'} (h : submoduleInProof_10 𝒜 c D nR N K oneLeMulOfOneLeOfOneLe s toExtInProof Φ) (hc : c ≤ c')
     (hR : nR ≤ valuationSubringInProof_125) (hN : N ≤ N') (hK : K ≤ K') (hY : oneLeMulOfOneLeOfOneLe ≤ hPowIdentity_181) (hX : toExtInProof ≤ hDerivInProof) (hΦ : Φ ≤ Φ') :
@@ -42,7 +42,7 @@ structure LoadNodesIndexLoadData (𝒜 : SubmoduleFinAttributeCandData) (c nR K 
   size : c * B * 𝒜.Γ.logHeightLeFinrank_2 c ≤ 𝒜.nb
   inlInProof_11 : (c * (𝒜.z * 𝒜.σ₁) : ℕ) ≤ toExtInProof
 
-def OrderReductionHypothesesSubmodule (hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop) (D D' : Type) [Fintype D] [Fintype D'] (e : ℕ) (l w : ℝ)
+def OrderReductionHypothesesSubmodule (hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop) (D D' : Type) [Fintype D] [Fintype D'] (e : ℕ) (l w : ℝ)
     (c c' f : ℕ) : Prop :=
   ∀ (𝒜 : SubmoduleFinAttributeCandData) nR N K oneLeMulOfOneLeOfOneLe s (B : ℕ) (toExtInProof Φ : ℝ), 𝒜.SubringLamCondition → 𝒜.OrderReductionHypotheses hyp → 𝒜.k + e ≤ 𝒜.km →
     LoadNodesIndexLoadData 𝒜 c' nR K oneLeMulOfOneLeOfOneLe s B toExtInProof → Φ ≤ B ^ 2 → submoduleInProof_10 𝒜 c D nR N K oneLeMulOfOneLeOfOneLe (s + f) toExtInProof Φ →

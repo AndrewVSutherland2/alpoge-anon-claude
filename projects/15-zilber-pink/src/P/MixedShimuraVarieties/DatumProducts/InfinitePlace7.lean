@@ -8,7 +8,7 @@ namespace MixedShimura.NumberFieldLogHeightCondition_2
 open PureShimura SubmoduleFinAttributeCandData Filter Topology MvPolynomial Matrix Metric
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open SiegelModularVarieties.F (isHomogeneousIdentity mvPolynomialIsHomogeneous_3 ModelInProof detLog totalDegreeEqAeval)
-open OptimalSubvarieties (co detEqUniv OffMonoBaseVarTData)
+open OptimalSubvarieties (co upperLeftSiegelDomain OffMonoBaseVarTData)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {𝒯 : Finset (Finset κ)}
   {finiteSet_3 : Finset (Finset (SiegelModularVarieties.toLexInProof g M))} {l : B.L r} {x z : B.P r}

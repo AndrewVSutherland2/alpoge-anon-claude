@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -117,4 +117,4 @@ theorem logSpaceLeR : ∃ R : ℝ, ∀ y ∈ logSpaceInProof K, ∀ v, |infinite
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

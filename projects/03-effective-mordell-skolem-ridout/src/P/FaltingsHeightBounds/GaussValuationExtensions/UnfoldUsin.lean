@@ -197,7 +197,7 @@ private lemma xMemO_5 {L K : Type} [Field L] [NumberField L] [Field K] [Algebra 
   exact y.2
 
 
-private lemma coeffGtCoord_2 (hFLeM_2 : CharZeroAlgebraMapCondition) (hIntegrableGtMul : MatrixSiegelCondition_95) {g M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
+private lemma coeffGtCoord_2 (hFLeM_2 : CharZeroAlgebraMapCondition) (hIntegrableGtMul : ExistsChartInValuationSubring) {g M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
     (hS : SiegelImpl τ) {L : Type} [Field L] [NumberField L] {i : L →+* ℂ} {F : Type} [Field F] [Algebra L F]
     {ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F} (hcone : RingHomKerCondition L i τ M F ρ) {E : Type} [Field E]
     [Algebra AlgebraicClosureCarrier E] {a : L →+* AlgebraicClosureCarrier} {ψ : intermediateFieldInProof_4 hM ρ →+* E} (hclImpl : IsCompositumAlgebraMapCondition a ψ)
@@ -266,10 +266,10 @@ end ArithmeticAbelianHeightsCondition_27
 open ArithmeticAbelianHeightsCondition_27 in
 public theorem unfoldUsin : ValuationConditionCondition_51 := by
   intro distCone hFLeM_2 hCoeffMemL hAB hSLImpl hAddOrderOfEqN primeCondition_23 injectiveAlgebraMap_25 hSA hCS hIntegrableGtMul
-  unfold MatrixSiegelCondition_72 at primeCondition_23
-  unfold MatrixSiegelCondition_71 at injectiveAlgebraMap_25
-  unfold MatrixSiegelCondition_116 at hSA
-  unfold MatrixSiegelCondition_58 at hCS
+  unfold ExistsRegularThetaModelOfRoots at primeCondition_23
+  unfold ThetaModelFormsProportional at injectiveAlgebraMap_25
+  unfold ThetaModelArchNormEqOfFormEq at hSA
+  unfold TopFormInChartSpanOfWedges at hCS
   choose M₁ hM₁ primeCondition_23 using primeCondition_23
   choose M₂ hM₂ injectiveAlgebraMap_25 using injectiveAlgebraMap_25
   choose M₃ hComputable hSA using hSA
@@ -292,11 +292,11 @@ public theorem unfoldUsin : ValuationConditionCondition_51 := by
   · classical
     obtain ⟨L₁, _, _, a₁, y₁, F₁, _, _, ρ₁, ψ₁, hy₁, hζ₁, hLogHeightIdentity_5, hCoord_4, hIsClosedEqIsClosedOfMemIrreducible, hS₁, -⟩ :=
       hAddOrderOfEqN g M hM τ hE hτ E t ht hg (insert φ (insert φ₀ (Finset.univ.image x ∪ Finset.univ.image x₀)))
-    obtain ⟨φ', x', m, hφ', hx', -, hm, charZeroSubEqZero⟩ :=
+    obtain ⟨φ', x', m, hφ', hx', -, hm, argumentInProof_395⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hreg.1 hreg.2.1 (hS₁ (by simp)) (fun j => hS₁ (by simp))
     obtain ⟨hHm_9, x₀', m', hHm_3, hValueNeZero_42, -, hm', hDistEqBy_6⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hspecInProof_2.1 hspecInProof_2.2.1 (hS₁ (by simp)) (fun j => hS₁ (by simp))
-    have r : m.Regular := regularInProof_4 hSLImpl a₁ m fun σ => by rw [charZeroSubEqZero]; exact hreg.2.2 σ
+    have r : m.Regular := regularInProof_4 hSLImpl a₁ m fun σ => by rw [argumentInProof_395]; exact hreg.2.2 σ
     have r' : m'.Regular := regularInProof_4 hSLImpl a₁ m' fun σ => by rw [hDistEqBy_6]; exact hspecInProof_2.2.2 σ
     obtain ⟨k, -, hk⟩ := injectiveAlgebraMap_25 g M hM d₂ τ hS L₁ _ y₁ hy₁ hζ₁ hLogHeightIdentity_5 F₁ ρ₁ hCoord_4 m m' r r'
     refine ⟨a₁ k, ?_⟩
@@ -316,7 +316,7 @@ public theorem unfoldUsin : ValuationConditionCondition_51 := by
     obtain ⟨L₁, _, _, a₁, y₁, F₁, _, _, ρ₁, ψ₁, hy₁, hζ₁, hLogHeightIdentity_5, hCoord_4, hIsClosedEqIsClosedOfMemIrreducible, hS₁, -⟩ :=
       hAddOrderOfEqN g M hM τ hE hτ E t ht hg
         (insert φ (insert (algebraMap AlgebraicClosureCarrier E c * φ₀) (Finset.univ.image x ∪ Finset.univ.image x₀)))
-    obtain ⟨φ', x', m, hφ', hx', hEvalNeAevalEqEval, hm, charZeroSubEqZero⟩ :=
+    obtain ⟨φ', x', m, hφ', hx', hEvalNeAevalEqEval, hm, argumentInProof_395⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hx hφ (hS₁ (by simp)) (fun j => hS₁ (by simp))
     obtain ⟨u, x₀', m', hu, hValueNeZero_42, -, hm', hDistEqBy_6⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hspecInProof_2.1 hc0 (hS₁ (by simp)) (fun j => hS₁ (by simp))
@@ -333,6 +333,6 @@ public theorem unfoldUsin : ValuationConditionCondition_51 := by
       rw [hφ', hx', hu, hValueNeZero_42]
       exact he
     have hExpBound_8 := hSA g M hM d₃ τ hS L₁ _ y₁ hy₁ hζ₁ hLogHeightIdentity_5 F₁ ρ₁ hCoord_4 m m' r' hValuationIff (σ.comp a₁)
-    rw [← evalEqNatDegree σ, ← charZeroSubEqZero, ← hDistEqBy_6, hExpBound_8]
+    rw [← evalEqNatDegree σ, ← argumentInProof_395, ← hDistEqBy_6, hExpBound_8]
 
 end Arithmetic.AbelianHeights.Dual

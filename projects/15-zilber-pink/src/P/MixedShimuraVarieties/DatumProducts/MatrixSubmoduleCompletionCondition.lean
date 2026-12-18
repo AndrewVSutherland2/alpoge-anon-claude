@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds
 open Matrix PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData MvPolynomial
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero)
 open MixedSiegelBounds (MvPolynomialUnivCondition)
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5 SubfieldWittVectorCondition)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
@@ -51,9 +51,9 @@ def HImageDisjointCondition_3 : Prop := BaseMatrixCondition → MatrixSubmoduleC
 def ValuationSubringCondition_4 (Q : ∀ (n : ℕ) (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (g r : ℕ) (B : SubmoduleFinAttributeCandData g) (𝔲 : OptimalSubvarieties.Sub r) (_ : RankMatrixCondition D μ₀ r B 𝔲) (_M : ℕ) (κ : Type) [Fintype κ],
     (B.P r → κ → ℂ) → Subgroup (memPts n) → Prop) : Prop :=
   MvPolynomialSubringCondition_3 fun n D μ₀ g r B 𝔲 e => ∀ M (κ : Type) [Fintype κ] (θ : _ → κ → ℂ) Γ, matrixInProof_25 B r M θ → e.SubgroupSubMembershipCondition M Γ → Q n D μ₀ g r B 𝔲 e M _ (intermediateFieldIdentity (OptimalSubvarieties.co M) θ) Γ
-def ContainsSpecialLinearCardCondition_52 : Prop := ValuationSubringCondition_4 fun _ D μ₀ _ r B _ e M κ _ Θ Γ => ∀ b (c c' : ℕ → ℕ), ContainsSpecialLinearImpl b → Fintype.card κ ≤ b → Monotone c → Monotone c' →
-  (∀ x, x ≤ c x) → ConstantFamilyImpl e Θ M Γ c → UnivSubmoduleCondition (B.X r) Θ (subMembershipSubalgebra M ⊥) c' → OptimalBound D μ₀ Γ fun δ => c (A 1 (c' (c δ) + b))
-def MonotoneConstantFamilyCondition : Prop := ValuationSubringCondition_4 fun _ _ _ _ _ _ _ e M _ _ Θ Γ => ∃ c, Monotone c ∧ ConstantFamilyImpl e Θ M Γ c
+def ContainsSpecialLinearCardCondition_52 : Prop := ValuationSubringCondition_4 fun _ D μ₀ _ r B _ e M κ _ Θ Γ => ∀ b (c c' : ℕ → ℕ), IsLarge b → Fintype.card κ ≤ b → Monotone c → Monotone c' →
+  (∀ x, x ≤ c x) → TransfersClosedSets e Θ M Γ c → UnivSubmoduleCondition (B.X r) Θ (subMembershipSubalgebra M ⊥) c' → OptimalBound D μ₀ Γ fun δ => c (A 1 (c' (c δ) + b))
+def MonotoneConstantFamilyCondition : Prop := ValuationSubringCondition_4 fun _ _ _ _ _ _ _ e M _ _ Θ Γ => ∃ c, Monotone c ∧ TransfersClosedSets e Θ M Γ c
 def LieSubmoduleCondition_4 : Prop := SubringBaseCondition → MinpolyIdentityFinrankCondition → AddSubgroupMatrixCondition → BaseMatrixCondition → ContainsSpecialLinearCardCondition_52 → OneCardCondition → MonotoneConstantFamilyCondition → ∀ S, MatrixMonotoneCondition S → SubgroupPtsCondition_2
-def MatrixSubmoduleCompletionCondition_2 : Prop := SubringBaseCondition_2 → ContainsSpecialLinearCardCondition_52 → OneCardCondition → OptimalSubvarieties.matrixInProof_45.SubringAevalIdentityCondition → ∀ F, submoduleCompletion F → (∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 10 R) → ContainsSpecialLinearSubCondition_7 F → FactorialCardCarrierCondition F → SubringConstantFamilyCondition_2 F → SubgroupPtsCondition_3
+def MatrixSubmoduleCompletionCondition_2 : Prop := SubringBaseCondition_2 → ContainsSpecialLinearCardCondition_52 → OneCardCondition → OptimalSubvarieties.matrixInProof_45.SubringAevalIdentityCondition → ∀ F, submoduleCompletion F → (∀ R, IsLarge R → F R ≤ ack 10 R) → ContainsSpecialLinearSubCondition_7 F → FactorialCardCarrierCondition F → SubringConstantFamilyCondition_2 F → SubgroupPtsCondition_3
 end MixedShimuraBounds

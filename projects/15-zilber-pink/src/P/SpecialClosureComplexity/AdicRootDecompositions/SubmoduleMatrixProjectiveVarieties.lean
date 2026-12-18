@@ -21,7 +21,7 @@ theorem integralBoundMembership_2 (σ : ℂ ≃+* ℂ) : ∀ x ∈ integralBound
   toCMemIntegralBound.2 fun φ => toCMemIntegralBound.1 h (φ.comp σ.toRingHom.toRatAlgHom.toLinearMap)
 theorem valueEqZero_120 {L : LieLattice n} {ε : FlipCondition n ℂ} (h : ε ∈ cenImpl L ℂ) (a : MatrixMvPolynomialCondition n ℂ) : ad L ℂ (ε *ᵥ a) = ε * ad L ℂ a := ext_iff_mulVec.2 fun b => by
   rw [mulVecDotProductEq, mulVec_mulVec, ← h b, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq a, mulVec_neg]
-theorem matrixIdentity_191 {L : LieLattice n} {ε : FlipCondition n ℂ} (h : ε ∈ cenImpl L ℂ) : εᵀ * isKillingDistinct L ℂ = isKillingDistinct L ℂ * ε := mvPolynomialIdentity_4 fun a b => by
+theorem matrixIdentity_191 {L : LieLattice n} {ε : FlipCondition n ℂ} (h : ε ∈ cenImpl L ℂ) : εᵀ * killingMatrix L ℂ = killingMatrix L ℂ * ε := mvPolynomialIdentity_4 fun a b => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec a εᵀ, vecMul_transpose, traceIdentity, traceIdentity, valueEqZero_120 h, valueEqZero_120 h, ← mul_assoc, h a]
 end
 section
@@ -73,7 +73,7 @@ theorem subsemiringDep_9 : SubgroupEquivComapCondition := fun D D' => ⟨0, fun 
   · exact one (tor _ s.R' τ.hw sl' le' τ.evalEqSuccAbove.w.1 N f)
   obtain ⟨realInProof_38, h'⟩ := ex l rep
   have mapDomainEqDegree := s.hy.2.2.1
-  have d : (isKillingDistinct D.L ℂ).det ≠ 0 := detNeZero D.mem
+  have d : (killingMatrix D.L ℂ).det ≠ 0 := detNeZero D.mem
   have caImpl := fun g => aevalIff_3 h (τ.v l) g (f g).1
   have prodEqZero := fun g => prodEqZero h (τ.v l) g h' (f g).2.2
   have ca' : ∀ g, ∀ a ∈ integralBound i.U', (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 *ᵥ a ∈ integralBound i.U' := fun g =>
@@ -84,7 +84,7 @@ theorem subsemiringDep_9 : SubgroupEquivComapCondition := fun D D' => ⟨0, fun 
       exact matrixMemIntegralBound_3 (fun a m => mapDomainEqDegree.iso.1.le ⟨a, m, rfl⟩) _ (caImpl g _ u')
   obtain ⟨A, A0Impl, A1, A2⟩ := adjoinLeSubmodule d ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp ϱ)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h _ g).1).1)
     fun g => mapMatrixIdentity_5 (kroneckerMapEqTrace h _ g).1 (caImpl g)
-  obtain ⟨B, constantZeroImpl, B1Impl, B2Impl⟩ := adjoinLeSubmodule (detNeZero D'.mem) ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp realInProof_38)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h' _ g).1).1)
+  obtain ⟨B, argumentInProof_141, B1Impl, B2Impl⟩ := adjoinLeSubmodule (detNeZero D'.mem) ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp realInProof_38)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h' _ g).1).1)
     fun g => mapMatrixIdentity_5 (kroneckerMapEqTrace h' _ g).1 (ca' g)
   have toSubmoduleInProof_2 := mulVecMulVecValuationSubring psImpl.1 (valuationSubringInProof_3 mapDomainEqDegree.fac.1)
   have ce : ∀ g ∈ A, i.e * (matrixValuationSubring (τ.v l) (ϱ g)).1 = (matrixValuationSubring (τ.v l) (ϱ g)).1 * i.e := fun g m => A2 g m _ toSubmoduleInProof_2
@@ -115,7 +115,7 @@ theorem subsemiringDep_9 : SubgroupEquivComapCondition := fun D D' => ⟨0, fun 
       rintro _ ⟨σ, rfl⟩
       exact A2 g m.2.1 _ (toSubmoduleInProof_2.map σ integralBoundMembership_2))⟩, lieSubalgebra g (aevalEqU h _ g (f g).2.1)⟩, m.1⟩
   rw [← Subgroup.relIndex_mul_index inf_le_right] at natDegreeBound
-  have ne := mul_ne_zero expSymElim (Subgroup.index_inf_ne_zero A0Impl constantZeroImpl)
+  have ne := mul_ne_zero expSymElim (Subgroup.index_inf_ne_zero A0Impl argumentInProof_141)
   exact ⟨ne_zero_of_dvd_ne_zero ne natDegreeBound, (Nat.le_of_dvd (Nat.pos_of_ne_zero ne) natDegreeBound).trans
     (Nat.mul_le_mul SubDegCondition (Subgroup.index_inf_le.trans (Nat.mul_le_mul A1 B1Impl)))⟩⟩⟩
 end PureShimura.AdicIndexBounds.subsemiringDep

@@ -63,7 +63,7 @@ theorem detLog (hR : ∀ a ∈ R, ‖a‖ ≤ 1) (L : Subfield C) (le : ∀ a �
   refine ⟨z, hz ▸ sum_mem fun i _ => mul_mem (le _ (f1 _)) (pow_mem hy i), ?_, it _ fun V h => (v V h).1, it _ fun V h => (v V h).2⟩
   rw [hz, Finset.sum_range_succ', add_comm, pow_zero, mul_one, add_zero, mvPolynomialEqAdjoin, hj]
   obtain ⟨i, -, hi⟩ := exists_norm_finsetSum_le (Finset.range f.natDegree) fun i => f.coeff (j + (i + 1)) * y ^ (i + 1)
-  exact (hi.trans (mulLeMax le_rfl (derivIdealSheafIterate_pow_le y1Impl _))).trans_lt (((hR _ (f1 _)).lt_of_ne fun e => by
+  exact (hi.trans (mulLeMax le_rfl (norm_pow_le_one y1Impl _))).trans_lt (((hR _ (f1 _)).lt_of_ne fun e => by
     have := valuationBound e (by omega); omega).trans_eq hj.symm)
 end
 theorem mvPowerSeries_25 (hp : p.Prime) (lt : ‖(p : C)‖ < 1) (S : Set C) (hS : ∀ a ∈ S, ‖a‖ ≤ 1 ∧ ∃ y ∈ Subring.closure S, ‖a - y ^ p‖ < 1)

@@ -19,7 +19,7 @@ structure IntermediateFieldInheritCramerData : Prop where
   matrixInProof_75 : MatrixCondition_11
   valuationConditionIff : MatrixCondition_12
   values : MatrixConditionCondition_3
-  etale : RelativeInequalityAtBoundedDegree
+  etale : EtalePointTangentFramesBoundedDegree
   model : MatrixConditionCondition_4
   gate : ArithmeticVariantsCondition_3
   sumNeClosedBall : ArithmeticVariantsCondition_2

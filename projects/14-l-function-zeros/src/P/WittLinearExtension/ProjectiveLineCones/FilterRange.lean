@@ -96,8 +96,8 @@ theorem tendstoIdentity (hW : ZeroFreeHalfPlane.IooCondition) {J : Type} [Fintyp
   have hHmemUIdentity : ∀ k, hSubalgebraEqForallFinTwo k ∈ U k := fun k => hmemU k.1 _ k.2.some_mem
   have hUI : ∀ k, U k ⊆ Set.Ioo 1 (p : ℝ) := fun k μ hμ => hIooIdentity_4 ▸ hμ.1.2
   have hUdImpl : Pairwise (Function.onFun Disjoint U) := by
-    intro k l existsDenCast
-    have : k.1 ≠ l.1 := fun e => existsDenCast (Subtype.ext e)
+    intro k l argumentInProof_398
+    have : k.1 ≠ l.1 := fun e => argumentInProof_398 (Subtype.ext e)
     exact (hWEqPolynomial this).mono (fun μ hμ => hμ.1.1) (fun μ hμ => hμ.1.1)
   have hCBound_2 : ∀ j i m k, filterRange (a j) (hSubalgebraEqForallFinTwo k) i m ≤ B := by
     intro j i m k

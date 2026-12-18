@@ -34,7 +34,7 @@ theorem valueEqZero_174 {K 𝔤 : Type} [Field K] [CharZero K] [LieRing 𝔤] [L
 
 section
 variable {K : Type} [Field K] [CharZero K]
-theorem idealMemAdjoin {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (h : MatrixMvPolynomialCondition n K) : ∃ a : MatrixMvPolynomialCondition n K, (∀ b, ad L K a *ᵥ ad L K a *ᵥ b = 0 → ad L K a *ᵥ b = 0) ∧
+theorem idealMemAdjoin {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (h : MatrixMvPolynomialCondition n K) : ∃ a : MatrixMvPolynomialCondition n K, (∀ b, ad L K a *ᵥ ad L K a *ᵥ b = 0 → ad L K a *ᵥ b = 0) ∧
     ∀ b, ad L K a *ᵥ b = 0 → (∃ k : ℕ, ad L K h ^ k *ᵥ b = 0) ∧ ∀ b', ad L K a *ᵥ b' = 0 → ad L K b *ᵥ b' = 0 := by
   letI := LT.mulMemToSubmodule L K; letI := LT.la L K; haveI := LT.letIInProof_2 L K hJImpl
   obtain ⟨a, s, k⟩ := valueEqZero_174 (K := K) h
@@ -122,7 +122,7 @@ theorem submoduleMembership_51 (valuationLePow : GaloisActionOnPoints.ExistsPowM
   induction m using Submodule.span_induction with
   | mem z m =>
     obtain ⟨z, m, rfl⟩ := m
-    simpa [isAdicCompleteIdeal, isKillingDistinct, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) ((oneMemPow U a).1 measureInProof_2 z m)
+    simpa [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) ((oneMemPow U a).1 measureInProof_2 z m)
   | zero => exact zero_dotProduct _
   | add _ _ _ _ a b => rw [add_dotProduct, a, b, add_zero]
   | smul _ _ _ a => rw [smul_dotProduct, a, smul_zero]

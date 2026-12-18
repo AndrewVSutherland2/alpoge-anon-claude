@@ -10,7 +10,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.ProdGt
 import P.ClassFieldTheory.ExplicitFormulaBounds.ProdEqSum
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesSummable
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace AnalyticOrderNatAtLogDerivTheory
 
@@ -28,7 +28,7 @@ theorem sumEqLSeries {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : 
   have hd : ∀ j ∈ S, Differentiable ℂ (F j) := fun j hj => (hF j hj).1
   have hG : ∀ j ∈ S, ExpCondition_7 (F j) := fun j hj => (hF j hj).2.1
   have hz : ∀ j ∈ S, ∀ w : ℂ, F j w = 0 → w.re = 1 / 2 := fun j hj => (hF j hj).2.2.1
-  have differentiableOnEqExp : ∀ j ∈ S, ∀ w : ℂ, 1 < w.re →
+  have argumentInProof_397 : ∀ j ∈ S, ∀ w : ℂ, 1 < w.re →
       logDeriv (F j) w = logLogDeriv (m j) (a j) (b j) (Q j) w - LSeries (c j) w :=
     fun j hj => (hF j hj).2.2.2.2.2
   have hNatDegreeLeN : Differentiable ℂ P := by
@@ -152,8 +152,8 @@ theorem sumEqLSeries {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : 
     _ = (∑ j ∈ S, logDeriv (F j) z).re := by rw [hLogLeS]
     _ = ∑ j ∈ S, (logDeriv (F j) z).re := Complex.re_sum _ _
     _ = ∑ j ∈ S, (logLogDeriv (m j) (a j) (b j) (Q j) z - LSeries (c j) z).re :=
-        Finset.sum_congr rfl (fun j hj => by rw [differentiableOnEqExp j hj z (by rw [hCardIdentity_37]; exact hσ)])
+        Finset.sum_congr rfl (fun j hj => by rw [argumentInProof_397 j hj z (by rw [hCardIdentity_37]; exact hσ)])
 
 end AnalyticOrderNatAtLogDerivTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

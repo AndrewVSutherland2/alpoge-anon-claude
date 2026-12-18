@@ -163,7 +163,7 @@ theorem valuationEqAlgebraMap_2 (hx : x ∈ subringInProof_23 W.toSubring f) (h 
     ∃ μ : W, W.valuation (μ : K) < 1 ∧ ∃ r ∈ subringInProof_23 W.toSubring f, x = algebraMap K L μ * r := by
   rcases eq_or_ne x 0 with rfl | x0
   · exact ⟨0, by simp, 0, zero_mem _, by simp⟩
-  obtain ⟨μ, valueNeZero_2, ⟨V, hV, e⟩, m⟩ := evalIff (W := W) hf x0 ((valuationBound_12 hf).1 hx).1
+  obtain ⟨μ, argumentInProof_443, ⟨V, hV, e⟩, m⟩ := evalIff (W := W) hf x0 ((valuationBound_12 hf).1 hx).1
   have := (valuationIff_19 V.above).1 (e ▸ (V.aevalAevalEqZero (cardLePow_5 hf hV hx)).1 (h V hV))
   exact ⟨⟨μ, (W.valuation_le_one_iff _).1 this.le⟩, this, _, m, (mul_div_cancel₀ _ (by simpa)).symm⟩
 

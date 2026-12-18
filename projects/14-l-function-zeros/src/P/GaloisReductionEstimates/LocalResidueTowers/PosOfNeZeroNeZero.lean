@@ -1,14 +1,14 @@
 module
 
 public import P.GaloisGaussianGeometry.BaseGeometryExistence.Pair
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 
 @[expose] public section
 
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
@@ -97,4 +97,4 @@ def finrankBound (k : ℕ) : MixedSampleSpace → expIdentity D (S.P ^ k) := fun
 
 end RedData
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory

@@ -57,14 +57,14 @@ namespace AbelianSetting
 open Corollaries.LogCotangent
 
 theorem cutPresentationSubfield : AbelianSetting.NumberFieldMvPolynomialCondition_71 :=
-  cutPresentation_2 listsSoundGood additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
+  cutPresentation_2 listsSoundGood additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond invariantForms_closed equivFinCard)
     Arithmetic.AckermannBounds.LogCotangentImpl.cutPresentationSubfield
 
 namespace GrpOverSpecDomainData
 
 theorem cutPresentationSubfield : GrpOverSpecDomainData.NumberFieldMvPolynomialCondition_71 :=
   cutPresentation_2 (baseExistsEqAddOneOfNeZero listsSoundGood) (corollariesLogCotangent_4 originRedHringSecond)
-    (mvPolynomialCast_2 originRedHringSecond derivationRelativeInequalityAt equivFinCard) iffInProof mvPolynomialInProof_503
+    (mvPolynomialCast_2 originRedHringSecond invariantForms_closed equivFinCard) iffInProof mvPolynomialInProof_503
     Arithmetic.AckermannBounds.LogCotangentImpl.cutPresentationSubfield
 
 theorem conclusionInProof_14 : DimConditionCondition_2 := matrixIdentityLetI cutPresentationSubfield

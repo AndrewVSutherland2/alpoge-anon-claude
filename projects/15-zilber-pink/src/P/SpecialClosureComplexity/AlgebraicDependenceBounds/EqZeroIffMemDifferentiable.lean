@@ -60,10 +60,10 @@ theorem valuationSubringInProof.pow {f : ℝ → ℝ} (hf : valuationSubringInPr
   exact valuationSubringInProof.subringLinearMap (c * n) fun x hx => by rw [abs_pow, pow_mul]; exact pow_le_pow_left₀ (abs_nonneg _) (a x hx) n
 theorem valuationIdentity_2 {P : ℕ → ℕ → Prop} (h : ∀ e, ∀ᶠ c in atTop, P e c) (n : ℕ) : ∃ c, ∀ e ≤ n, P e c := by
   exact ((eventually_all_finite (Set.finite_le_nat n)).2 fun e _ => h e).exists
-theorem natAbsInProof_3 {B : ℝ} {x : ℂ} {n : ℕ} (n0 : 0 < n) (constantZeroImpl : 0 ≤ B) (h : PowLePowRightOneLeTwoCondition B (x ^ n)) : PowLePowRightOneLeTwoCondition B x := by
+theorem natAbsInProof_3 {B : ℝ} {x : ℂ} {n : ℕ} (n0 : 0 < n) (argumentInProof_141 : 0 ≤ B) (h : PowLePowRightOneLeTwoCondition B (x ^ n)) : PowLePowRightOneLeTwoCondition B x := by
   refine ⟨h.1.of_pow n0, fun σ => ?_⟩
   rcases le_total ‖σ x‖ 1 with a | a
-  · exact a.trans (Real.one_le_exp constantZeroImpl)
+  · exact a.trans (Real.one_le_exp argumentInProof_141)
   · exact (le_self_pow₀ a n0.ne').trans (by simpa using h.2 σ)
 theorem addGtMul_4 {A κ : Type} [Fintype κ] {X : Set A} {B B' : ℝ} {k : ℕ} {a : A → ℂ} {b : A → κ → ℂ} (h : SubmoduleMvPolynomialCondition X B k a b) {d : ℂ}
     (hd : PowLePowRightOneLeTwoCondition B' d) : SubmoduleMvPolynomialCondition X (B + B') k (fun y => d * a y) b := by

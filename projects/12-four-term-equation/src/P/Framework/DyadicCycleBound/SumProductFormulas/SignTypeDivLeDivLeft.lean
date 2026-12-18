@@ -168,7 +168,7 @@ private lemma cardFactorialHC {H G : Type} [Fintype H] [Fintype G] [AddCommGroup
     (Function.Embedding.nonempty_of_card_le (by simpa using (args k).trans (Nat.le_succ _))).some
   refine ⟨V, submoduleInProof_138 em cd (a * I + 1) M γ, ok, arity, inlGtEqToX, submoduleEqOne_2 em cd nz, submoduleBound_21 em cd inj (fun k x => ?_) hM,
     fun q h1 h2 h3 h4 => submoduleInProof_271 em cd maskInProof hM hγ h1 (by omega) h3 h4 ?_ hs, ?_⟩
-  · exact ⟨submoduleInProof_14.filterLeB (maskInProof k) ok fun p => x p.1 p.2, submoduleInProof_14.maxWronskianRatio (maskInProof k) ok fun p => x p.1 p.2⟩
+  · exact ⟨submoduleInProof_14.filterLeB (maskInProof k) ok fun p => x p.1 p.2, submoduleInProof_14.epImpl (maskInProof k) ok fun p => x p.1 p.2⟩
   · exact (Nat.pow_le_pow_iff_right one_lt_two).1 ((Nat.le_mul_of_pos_right _ hγ).trans h1)
   intro T' T y n₁ σ₁ ε Pl _ P linearIndependentInProof y1Impl hPl hn₁ hT' hσ polynomialInProof_117 hi flat logBound completionIdentityGt linearIndependentHT_3 gLeFinrank f hf
   refine cardFactorialLinearIndependent em inj nz (measurableSetLeVolume T' T y n₁ σ₁ ε Pl P y1Impl hPl hn₁ hT' hσ polynomialInProof_117 hi flat (le_trans ?_ logBound) completionIdentityGt f hf)

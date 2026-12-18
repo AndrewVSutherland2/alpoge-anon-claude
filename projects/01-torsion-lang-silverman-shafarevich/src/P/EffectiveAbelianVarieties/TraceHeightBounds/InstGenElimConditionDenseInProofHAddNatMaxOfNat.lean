@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.TraceHeightBounds.IterateSumEqLengthNsmul
 
-namespace ExplicitAbelianVarieties.ClosedImpl
+namespace ExplicitAbelianVarieties.IterateBounds
 
 open BotLtDvdMulTheory QExpansionSystems RealInnerProductSpaceRealInnerSmulTheory StarRingStarSubalgebraTheory
 
@@ -11,8 +11,8 @@ instance : GenElimCondition H s (factorialInProof_4 x) (i + 8) := .leRfl_3 x fun
   unfold factorialInProof_4
   exact .lamInProof_2 inferInstance (by decide)
 
-instance : GenElimCondition H s (towerConstImpl x) (i + 7) := .leRfl_3 x fun _ => by
-  unfold towerConstImpl
+instance : GenElimCondition H s (discrBoundConst x) (i + 7) := .leRfl_3 x fun _ => by
+  unfold discrBoundConst
   exact .lamInProof_2 inferInstance (by decide)
 
 instance : GenElimCondition H s (factorialTowerConst x) (i + 16) := .leRfl_3 x fun _ => by
@@ -175,4 +175,4 @@ instance : GenElimCondition H s (rangeFactorial_2 e C x) (i + 78) := .leRfl_3 x 
     have : GenElimCondition H t n _ := inferInstance
     infer_instance))) (by decide)
 
-end ExplicitAbelianVarieties.ClosedImpl
+end ExplicitAbelianVarieties.IterateBounds

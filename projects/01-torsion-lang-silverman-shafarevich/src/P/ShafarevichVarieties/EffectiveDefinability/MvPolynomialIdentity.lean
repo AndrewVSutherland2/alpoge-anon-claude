@@ -14,7 +14,7 @@ theorem mvPolynomialIdentity_624 {K : Type} [Field K] {m : ℕ} (e : ℕ → K) 
   · rw [eval₂Hom_C, depEqCoeff]
   · rw [eval₂Hom_X']
   · rw [map_zero]
-theorem isIntegralToSubring (φ : subringInProof_4) : ∀ n, ∃ s, IsConstructible s ∧ ∀ (K : Type) [Field K] [IsAlgClosed K] (e : ℕ → K), φ.IsSaturatedImpl K n e ↔ mvPolynomialEqAeval (ev e) ∈ s := by
+theorem isIntegralToSubring (φ : subringInProof_4) : ∀ n, ∃ s, IsConstructible s ∧ ∀ (K : Type) [Field K] [IsAlgClosed K] (e : ℕ → K), φ.Realize K n e ↔ mvPolynomialEqAeval (ev e) ∈ s := by
   induction φ with
   | add => exact fun _ => ⟨_, isConstructibleMemAsIdeal (X 0 + X 1 - X 2), fun K _ _ e => show e 0 + e 1 = e 2 ↔ ev e _ = 0 by rw [map_sub, map_add, depEqCoeff, depEqCoeff, depEqCoeff, sub_eq_zero]⟩
   | mul => exact fun _ => ⟨_, isConstructibleMemAsIdeal (X 0 * X 1 - X 2), fun K _ _ e => show e 0 * e 1 = e 2 ↔ ev e _ = 0 by rw [map_sub, map_mul, depEqCoeff, depEqCoeff, depEqCoeff, sub_eq_zero]⟩

@@ -74,7 +74,7 @@ theorem idealIdentityEqMatrix (h : isAlgebraicIff g * α = α * isAlgebraicIff �
 theorem arithmeticActionEqMatrix (h : isAlgebraicIff g * α = α * isAlgebraicIff γ) (y) : arithmeticAction g (matrixInProof_4 α *ᵥ y) = matrixInProof_4 α *ᵥ arithmeticAction γ y := mulVecMulVecCharZeroEq (idealIdentityEqMatrix h) y
 theorem algebraMapIdentity_104 (h : isAlgebraicIff g * α = α * isAlgebraicIff γ) : adjoinEqA D' g * (matrixInProof_4 α).map ofReal = (matrixInProof_4 α).map ofReal * adjoinEqA D γ := by
   rw [idealIdentityIdentity_7, idealIdentityIdentity_7, ← ofRealIdentity_7, ← ofRealIdentity_7, idealIdentityEqMatrix h]
-theorem la (m : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((canonicalHeights D M).1 γ).1 m).1
+theorem la (m : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((canonicalHeights D M).1 γ).1 m).1
 theorem zModEqOne (m : γ ∈ D.subMembership M) (i j) : ∃ k : ℤ, (isAlgebraicIff γ - 1) i j = M * k := by
   obtain ⟨k, e⟩ := (((canonicalHeights D M).1 γ).1 m).2 i j
   exact ⟨k, by rw [show (isAlgebraicIff γ - 1) i j = ((γ.1 - 1) i j : ℤ) by simp [isAlgebraicIff, one_apply], e]; push_cast; rfl⟩
@@ -88,7 +88,7 @@ theorem maxIdentitySubgroup {Γ : Subgroup (memPts D.n)} {Y : ℕ} (l : Γ ≤ D
     exact ⟨mul_pos (Nat.pos_of_ne_zero a.1) t.2.1, Nat.mul_le_mul a.2 t.2.2⟩⟩
 theorem mvPowerSeries_19 {ψ : Matrix (Fin D.n) (Fin D'.n) ℚ} {d d' : ℕ} (i : ψ * α = 1) (a : ∀ x, α * ad D.L ℚ x = ad D'.L ℚ (α *ᵥ x) * α)
     (hd : ∀ i j, (d : ℚ) * ψ i j ∈ (⊥ : Subring ℚ)) (hd' : ∀ i j, (d' : ℚ) * α i j ∈ (⊥ : Subring ℚ))
-    (b : ∀ (g : memPts D'.n) A, ArithmeticActionCondition_2 D'.L D'.y₀ g → isAlgebraicIff g * α = α * A → A * ψ = ψ * isAlgebraicIff g → ∀ x ∈ D.X, matrixInProof_4 A *ᵥ x ∈ D.X)
+    (b : ∀ (g : memPts D'.n) A, IsAut D'.L D'.y₀ g → isAlgebraicIff g * α = α * A → A * ψ = ψ * isAlgebraicIff g → ∀ x ∈ D.X, matrixInProof_4 A *ᵥ x ∈ D.X)
     (m : g ∈ D'.subMembership (N * (d * d'))) (c : isAlgebraicIff g * (α * ψ) = α * ψ * isAlgebraicIff g) :
     ∃ γ ∈ D.subMembership N, isAlgebraicIff g * α = α * isAlgebraicIff γ ∧ isAlgebraicIff γ * ψ = ψ * isAlgebraicIff g := by
   have n : ∀ A B : FlipCondition D.n ℚ, α * A = α * B → A = B := fun A B k => by

@@ -74,7 +74,7 @@ theorem spanEqElim {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentity
     conv_lhs => rw [← Finset.insert_erase (Finset.mem_univ j)]
     exact spanIdentity_4 spanInProof_19 hj (fun i _ => hb0Impl i)
   rw [hsplit]
-  exact (SmulBoxMatrixInfixlData.elimInProof spanInProof_19 ha0 (hb0Impl j) (ZeroFreeHalfPlane.spanMemK spanInProof_19 _ (fun i _ => hb0Impl i))).symm
+  exact (IsPairingAdditiveCone.elimInProof spanInProof_19 ha0 (hb0Impl j) (ZeroFreeHalfPlane.spanMemK spanInProof_19 _ (fun i _ => hb0Impl i))).symm
 
 end ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory
 

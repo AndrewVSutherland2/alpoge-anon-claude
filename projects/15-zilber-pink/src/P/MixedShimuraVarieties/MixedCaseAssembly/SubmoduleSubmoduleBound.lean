@@ -32,12 +32,12 @@ omit x in
 theorem existsIsLocalRingIsUnit (h : D.SubSubmoduleCondition U y) (h' : D.SubSubmoduleCondition V y) (s : D.minpolyIdentity U y ≤ D.minpolyIdentity (U ⊓ V) y) : submoduleInProof_2 U ⊓ D.pp y ≤ submoduleInProof_2 V :=
   (Submodule.eq_of_le_of_finrank_le (inf_le_inf_right _ (submoduleIff_2.2 inf_le_left))
     (by rw [finrankEqMinpolyIdentity h, finrankEqMinpolyIdentity (submoduleIdentityMulVecLinApply h h')]; omega)).ge.trans (inf_le_left.trans (submoduleIff_2.2 inf_le_right))
-theorem mulVecLinArithmeticAction_3 (g : PureShimura.ArithmeticActionCondition_2 D.L D.y₀ γ) (h : D.SubSubmoduleCondition U y) : D.SubSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧
+theorem mulVecLinArithmeticAction_3 (g : PureShimura.IsAut D.L D.y₀ γ) (h : D.SubSubmoduleCondition U y) : D.SubSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧
     arithmeticAction γ '' D.submoduleSubmodule U y = D.submoduleSubmodule (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧ D.minpolyIdentity (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) = D.minpolyIdentity U y ∧
     D.subDep (arithmeticAction γ y) = (D.subDep y).map (algebraMapIffMul γ).mulVecLin ∧ (D.valuationPrimes U y → D.valuationPrimes (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y)) := by
   have := x.mulVecLinArithmeticAction D D _ U y ((x.lv D 1).2 γ g) h
   rwa [show (matrixInProof_4 (algebraMapIffMul γ)).mulVec = arithmeticAction γ from funext (matrixEqArithmeticAction γ)] at this
-theorem arithmeticActionIdentity_38 (g : PureShimura.ArithmeticActionCondition_2 D.L D.y₀ γ) (h : y ∈ D.X) : D.sd (arithmeticAction γ y) = D.sd y := by
+theorem arithmeticActionIdentity_38 (g : PureShimura.IsAut D.L D.y₀ γ) (h : y ∈ D.X) : D.sd (arithmeticAction γ y) = D.sd y := by
   obtain ⟨-, -, a, b, -⟩ := mulVecLinArithmeticAction_3 x g (submoduleSpanInduction (subDep_2 h))
   rw [Dt.sd, b, a]; rfl
 omit x in

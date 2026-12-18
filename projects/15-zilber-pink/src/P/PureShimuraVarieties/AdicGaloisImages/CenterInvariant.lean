@@ -83,7 +83,7 @@ theorem submoduleSpanInProof_27 : PrimeSubmonoidCondition := fun o D y hy 𝔥 h
     exact ⟨a, Submodule.subset_span m, rfl⟩
   have sp : ∀ (W : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ)) w, (∀ x ∈ 𝔥, x *ᵥ w ∈ W) → ∀ a ∈ Submodule.span ℂ {a | ad D.L ℂ a ∈ 𝔥}, endInProof D.L a w ∈ W :=
     fun W w k => Submodule.span_le (p := W.comap ((endInProof D.L).flip w)) |>.2 fun a m => k _ m
-  obtain ⟨Q, q, e⟩ : ∃ Q : FlipCondition D.n ℂ, Q.PosDef ∧ Q = -(isKillingDistinct D.L ℂ * matrixInProof_21 D.L (comapIdentity y)) := ⟨_, ofRealPosDef h.2, by
+  obtain ⟨Q, q, e⟩ : ∃ Q : FlipCondition D.n ℂ, Q.PosDef ∧ Q = -(killingMatrix D.L ℂ * matrixInProof_21 D.L (comapIdentity y)) := ⟨_, ofRealPosDef h.2, by
     rw [matrixInProof_21, ofRealIdentity_10, comapIdentityEqOfRealHom]
     ext a b
     simp [sq, Matrix.mul_apply, Matrix.one_apply, apply_ite]⟩

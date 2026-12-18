@@ -34,7 +34,7 @@ theorem subIdentity_30 {M : SubmoduleSystem.{u} R} [DecidableEq J] (t : Matrix �
 
 theorem subBound_23 {M : SubmoduleSystem.{u} R} [DecidableEq ι] (P : Matrix J' J R) (A : M.Sub ι) :
     (Sub.pi fun _ : J => A).map ((1 : Matrix ι ι R) ⊗ₖ P) ≤ Sub.pi fun _ : J' => A := by
-  refine comapSubmoduleIff.2 fun x hx => submoduleSystemIffArithmeticAction.2 (submoduleSystemIff.2 fun j' => ?_)
+  refine comapIff.2 fun x hx => submoduleSystemIffArithmeticAction.2 (submoduleSystemIff.2 fun j' => ?_)
   convert Submodule.sum_mem _ (t := Finset.univ) fun j _ =>
     Submodule.smul_mem _ (P j' j) (submoduleSystemIff.1 hx j) using 1
   funext k
@@ -63,7 +63,7 @@ theorem selEqSubmatrix_2 (t : Matrix J κ R) (e : κ ≃ ι) : t * selImpl R e =
 theorem subIdentity_72 {M : FiniteMassSubmoduleSystem.{u} R} [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R}
     (h : s * t = 1)
     (A : M.Sub ι) : rank (A.map t : M.Sub κ) = rank A := by
-  rw [rank_eq_rank_map_add_rank_inf_ker t A, SubmoduleSystem.Sub.comapSubmoduleEqBot h, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
+  rw [rank_eq_rank_map_add_rank_inf_ker t A, SubmoduleSystem.Sub.comapEqBot h, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
 
 theorem selIdentity_6 {M : FiniteMassSubmoduleSystem.{u} R} (e : κ ≃ ι) (A : M.Sub ι) :
     rank (A.map (selImpl R e) : M.Sub κ) = rank A := by

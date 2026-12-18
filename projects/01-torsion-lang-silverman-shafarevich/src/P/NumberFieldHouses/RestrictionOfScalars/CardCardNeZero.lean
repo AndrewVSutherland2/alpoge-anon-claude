@@ -13,13 +13,13 @@ private theorem selInProof {ι κ : Type} (n : Type) [DecidableEq n] (f : κ →
   obtain ⟨i, j'⟩ := i
   by_cases hj : j = j' <;> by_cases hi : i = f k <;> simp [matrixInProof_109, selImpl, Prod.ext_iff, hj, hi, eq_comm]
 
-private theorem comapSubmoduleEqDirectSum_2 {M : SubmoduleSystem ℤ} {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n]
+private theorem comapEqDirectSum_2 {M : SubmoduleSystem ℤ} {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n]
     [DecidableEq n] (X : M.Sub (ι × n)) (Y : M.Sub (κ × n)) :
     X.comap (matrixInProof_109 n (selImpl ℤ Sum.inl)) ⊓ Y.comap (matrixInProof_109 n (selImpl ℤ Sum.inr)) =
       (X.directSum Y).map (selImpl ℤ (Equiv.sumProdDistrib ι κ n)) := by
   rw [selInProof, selInProof]
   ext y
-  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.selIff, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.selIff, SubmoduleSystem.Sub.directSumIffInl]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨y ∘ (Equiv.sumProdDistrib ι κ n).symm, ⟨h1, h2⟩, funext fun p => by simp⟩
@@ -36,9 +36,9 @@ private theorem appIdentity_51 (g : renamingGroup MixedAlphabetIndex) {ι : Type
     h.e ι (subInProof_169 h a g S) = a.app g (h.e ι S) :=
   (h.e ι).apply_symm_apply _
 
-private theorem directSumSubmodulesEqEquiv {ι κ : Type} [Fintype ι] [Fintype κ] (S : T'.Sub ι) (B : T'.Sub κ) :
+private theorem directSumEqEquiv {ι κ : Type} [Fintype ι] [Fintype κ] (S : T'.Sub ι) (B : T'.Sub κ) :
     h.e (ι ⊕ κ) (S.directSum B) = ((h.e ι S).directSum (h.e κ B)).map (selImpl ℤ (Equiv.sumProdDistrib ι κ n)) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, OrderIso.map_inf, h.comap, h.comap, comapSubmoduleEqDirectSum_2]
+  rw [SubmoduleSystem.Sub.directSumEqComap, OrderIso.map_inf, h.comap, h.comap, comapEqDirectSum_2]
 
 end Power
 
@@ -81,7 +81,7 @@ theorem cardCardNeZero : ClosedSubgroupEquivCondition := by
     exact a.inf_comap g _ _ (hC hS) _ (hC hB)
   · intro g ι κ _ _ S hS B hB
     apply (h.e (ι ⊕ κ)).injective
-    simp only [appIdentity_51, directSumSubmodulesEqEquiv]
+    simp only [appIdentity_51, directSumEqEquiv]
     rw [a.map g _ _ (T.directSum_mem_C _ (hC hS) _ (hC hB)), a.directSum g _ (hC hS) _ (hC hB)]
   · intro g t ι _ S hS
     apply (h.e ι).injective

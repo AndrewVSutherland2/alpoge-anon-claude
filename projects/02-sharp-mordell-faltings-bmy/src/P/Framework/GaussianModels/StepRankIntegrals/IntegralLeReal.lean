@@ -83,7 +83,7 @@ private theorem eNNRealLeBall {μ : Measure ℝ} [IsFiniteMeasure μ] (int : ∀
     rcases le_total a 0 with h | h
     · rw [Real.norm_of_nonpos (max_le h hk), max_eq_right h]; ring
     · rw [max_eq_left (hk.trans h), max_eq_left h, Real.norm_of_nonneg h]; ring
-  have fueterPolyaConjectureStatement : Integrable (fun a => a) μ := by
+  have argumentInProof_144 : Integrable (fun a => a) μ := by
     refine integrable_of_tendsto (.of_forall point) (fun k => (isIntegralIff _).1) ?_
     have : Tendsto (fun k : ℕ => ∫⁻ a, ‖max a (-(k:ℝ))‖ₑ ∂μ) atTop
         (𝓝 (ENNReal.ofReal (∫ a, 2 * max a 0 ∂μ - c))) := by
@@ -92,7 +92,7 @@ private theorem eNNRealLeBall {μ : Measure ℝ} [IsFiniteMeasure μ] (int : ∀
       simp only [abs]
     rw [this.liminf_eq]
     exact ENNReal.ofReal_ne_top
-  refine ⟨fueterPolyaConjectureStatement, tendsto_nhds_unique (tendsto_integral_of_dominated_convergence _ (fun k => (isIntegralIff _).1) fueterPolyaConjectureStatement.norm
+  refine ⟨argumentInProof_144, tendsto_nhds_unique (tendsto_integral_of_dominated_convergence _ (fun k => (isIntegralIff _).1) argumentInProof_144.norm
     (fun k => .of_forall fun a => ?_) (.of_forall point)) lim'⟩
   have hk : -(k:ℝ) ≤ 0 := neg_nonpos.2 k.cast_nonneg
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_le]

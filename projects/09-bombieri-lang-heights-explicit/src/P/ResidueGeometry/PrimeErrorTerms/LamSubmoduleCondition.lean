@@ -1,7 +1,7 @@
 module
 public import P.ResidueGeometry.PrimeErrorTerms.Exact
 public import P.ResidueGeometry.PrimeErrorTerms.ResAtTop
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.ResidueGeometry.LiftingModels.PrimeLeIcc
 import P.ResidueGeometry.PrimeErrorTerms.ExistsAlgebraicClosureZMod
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.DropMaps
@@ -68,10 +68,10 @@ private theorem lamGamSubmodule [W.IsDense] {D : PrimeDigitModel W} (S : PrimePo
     LamSubmoduleCondition 𝒥 := by
   intro hNeInProof hI lam hl
   have ok := gamSubmodule h hNeInProof hI hl
-  obtain ⟨zilberPinkHeightsIdentity, subringMembership_3, isOpenMemTarget⟩ := measurePrimeIdentity_4 h hl
+  obtain ⟨argumentInProof_168, subringMembership_3, isOpenMemTarget⟩ := measurePrimeIdentity_4 h hl
   have zeta := S.lamInProof_3 (n := n) ok.pf ok.le
   have exact := S.exact isOpenSubmodule (submoduleInclusion hI) ok n
-  rw [submoduleInProof_132, zilberPinkHeightsIdentity] at zeta exact
+  rw [submoduleInProof_132, argumentInProof_168] at zeta exact
   rw [subringMembership_3] at zeta
   refine ⟨_, zeta, exact, fun E a hE => ?_⟩
   have link : ∀ (l : Λ) (j : Fin n) E, IsUniformLocal E → 𝒥.comb (fun _ : Unit => E)

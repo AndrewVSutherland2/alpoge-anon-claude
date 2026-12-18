@@ -12,7 +12,7 @@ variable [Arithmetic.ScaleRegime.subringInProof]
 open RadialMetricAction
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (n C₀ : ℕ)
 def _root_.Arithmetic.ScaleRegime.SubIffFamCondition_3 (j a c : ℕ) : Prop := ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (𝒮 : Arithmetic.ScaleRegime.FamImpl A n C₀ s) (V : MixedSampleSpace → ℤ), MatrixPosCardBitsData s n C₀ V →
-  (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n C₀ (ex n j)) →
+  (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n C₀ (ex n j)) →
   ∃ y, IsRat d y ((Arithmetic.ScaleRegime.sumIffAeval s) + 1) (s.lam ^ c) ∧ Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 ((Arithmetic.ScaleRegime.erImpl s) a) ((Arithmetic.ScaleRegime.erImpl s) a) y (fun p => (𝒮 p).T.G j) V
 variable {n C₀}
 variable (n C₀)

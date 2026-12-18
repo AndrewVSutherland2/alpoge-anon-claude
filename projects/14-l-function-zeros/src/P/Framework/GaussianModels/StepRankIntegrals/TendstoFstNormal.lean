@@ -79,7 +79,7 @@ private theorem GaussianSeedModel.bGt (m : GaussianSeedModel N) : ColumnFunction
     addEqCard_2 m.mass _ m.F⟩
   simp only [diteEqLeftOfFintypeGt, FilteredColumnSystem.identitySystem, matrixEqSum_3 m.mass, zero_add,
     fun j => ((HasGaussianChainLaw.algebraMapMapRingHom m.mass leTopImpMap m.normal).2.1 (x j) (hx j)).1]
-theorem GaussianSeedModel.uniformMordellCountSharpIffRoot (m : GaussianSeedModel N) : GaussianFunctionalAxioms PartitionPath.IsNonnegativeFiltration (integratedColumnRank m.F) m.Δ := by
+theorem GaussianSeedModel.gaussianFunctionalAxioms (m : GaussianSeedModel N) : GaussianFunctionalAxioms PartitionPath.IsNonnegativeFiltration (integratedColumnRank m.F) m.Δ := by
   have facts := HasGaussianChainLaw.algebraMapMapRingHom m.mass leTopImpMap m.normal
   refine ⟨m.bGt, m.primeDefectAxioms, fun s i q hq _ _ => integralCongrAeOfForallEq_2 m.mass m.F s i q hq,
     fun s ξ hξ hs => ?_, fun s hs => (convexOnUniv m.mass hs.2 fun i => m.F (s.x i)).congr

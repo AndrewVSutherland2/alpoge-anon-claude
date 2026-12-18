@@ -39,10 +39,10 @@ private theorem cardBound_280 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableE
   have hc : (Fintype.card Pl : ℝ) ≤ Fintype.card σ := by
     exact_mod_cast Fintype.card_le_of_injective _ (injectiveInProof_8 e)
   have hl2Impl : Real.log 2 ≤ z := by linarith [Real.log_two_lt_d9]
-  have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hm : (Fintype.card Pl : ℝ) * Real.log ((2 : ℕ) : ℝ) ≤ Fintype.card σ * z := by
     push_cast
-    exact mul_le_mul hc hl2Impl hAlgebraMapNeZero (Nat.cast_nonneg _)
+    exact mul_le_mul hc hl2Impl argumentInProof_405 (Nat.cast_nonneg _)
   linarith
 
 theorem rationalPointFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [DecidableEq Pl]
@@ -60,7 +60,7 @@ theorem rationalPointFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl r
   have hL1Impl : 1 ≤ Real.log S₁ := by
     have := Real.log_le_log (Real.exp_pos 1) (show Real.exp 1 ≤ S₁ by linarith [Real.exp_one_lt_d9])
     rwa [Real.log_exp] at this
-  have hc := rationalPointComapSubmodule (e.submoduleCondition_3 v) h
+  have hc := rationalPointComap (e.submoduleCondition_3 v) h
   have hD' : D ≤ S / 10 ^ 9 := by
     have : S / 10 ^ 10 ≤ S / 10 ^ 9 := div_le_div_of_nonneg_left (by linarith) (by norm_num) (by norm_num)
     linarith
@@ -68,12 +68,12 @@ theorem rationalPointFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl r
   rcases isEmpty_or_nonempty σ with hσ | hσ
   ·
     have : IsEmpty Pl := ⟨fun π => hσ.false (e.up π)⟩
-    have key : ∀ X : MixedSampleSpace → Box q, (e.famBox_2 v y).Y X = (comapSubmodule (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y).Y X := by
+    have key : ∀ X : MixedSampleSpace → Box q, (e.famBox_2 v y).Y X = (comap (e.boxShearEquiv v) (e.submoduleCondition_3 v) y).Y X := by
       intro X
       have hconst : (fun o => e.boxInProof_7 v (X o)) = fun _ => (fun π => isEmptyElim π : Pl → Fin 2) := by
         funext o π
         exact isEmptyElim π
-      show (comapSubmodule (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y).Y X ⊞₂
+      show (comap (e.boxShearEquiv v) (e.submoduleCondition_3 v) y).Y X ⊞₂
           (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_7 v (X o)) = _
       rw [hconst, valueEqZero_20, ArithmeticProofFramework.RadialMetricAction.valueEqZero_10, ArithmeticProofFramework.RadialMetricAction.boxEqTop]
     have h0 : RationalPointInProof (e.famBox_2 v y) R D o := by
@@ -171,33 +171,33 @@ theorem coeffConditionGtCard_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc :
     [DecidableEq Pl] (e : InjectiveElimCondition Pl rInProof_4 σ) {q : σ → ℕ} [∀ α, NeZero (q α)] {st : σ → ℕ → ℝ → ℝ≥0}
     (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (st α)) (hζ : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) (v : ℤ) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (hM : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    CoeffCondition_3 (e.famBox_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+    CoeffCondition_3 (e.famBox_2 v (FamImpl.pi fun α => (ζ α).toFamImpl))
       (sc.G * Fintype.card σ + 60 * Real.sqrt (Fintype.card σ) * Real.log sc.T + 1) ((Fintype.card σ + 3) / sc.T) := by
   intro X hX
-  have hX' : IsUniformLocal fun o => e.mvPolynomialDvdAeval v (X o) := comapGt (e.submoduleCondition_3 v) X hX
-  have hc : ∀ α, IsUniformLocal fun o => e.mvPolynomialDvdAeval v (X o) α := fun α =>
-    ((iffCardSubmoduleIndep (E := fun α o => e.mvPolynomialDvdAeval v (X o) α)).1 hX').1 α
+  have hX' : IsUniformLocal fun o => e.boxShearEquiv v (X o) := comapGt (e.submoduleCondition_3 v) X hX
+  have hc : ∀ α, IsUniformLocal fun o => e.boxShearEquiv v (X o) α := fun α =>
+    ((iffCardSubmoduleIndep (E := fun α o => e.boxShearEquiv v (X o) α)).1 hX').1 α
   have hap := fun α => (hζ α).approx _ (hc α)
   choose u hu hd using hap
   obtain ⟨p, hp, hpd⟩ := stepConditionBound (w := w) e v hX.1 hT hM
   have hU : StepCondition (boxSum Finset.univ u) (∑ _α : σ, sc.G) :=
     spanMembership_4 (r := fun x (a : ℝ) => StepCondition x a) (IsRat.aevalIff w.bGt).range (fun _ _ _ _ hx hy => hx.box hy)
       (fun i _ => (hu i).range)
-  have hUdImpl : dist (boxSum Finset.univ u) (boxSum Finset.univ fun α => (ζ α).Y fun o => e.mvPolynomialDvdAeval v (X o) α) ≤
+  have hUdImpl : dist (boxSum Finset.univ u) (boxSum Finset.univ fun α => (ζ α).Y fun o => e.boxShearEquiv v (X o) α) ≤
       ∑ _α : σ, 1 / sc.T :=
     (distBound_7 _ _ _).trans (Finset.sum_le_sum fun α _ => hd α)
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hU hUdImpl
   refine ⟨ArithmeticProofFramework.RadialMetricAction.box (boxSum Finset.univ u) p, ?_, ?_⟩
   · refine (hU.box hp).mono ?_
     nlinarith [Real.sqrt_nonneg (Fintype.card σ)]
-  · show dist _ (ArithmeticProofFramework.RadialMetricAction.box (boxSum Finset.univ fun α => (ζ α).Y fun o => e.mvPolynomialDvdAeval v (X o) α)
+  · show dist _ (ArithmeticProofFramework.RadialMetricAction.box (boxSum Finset.univ fun α => (ζ α).Y fun o => e.boxShearEquiv v (X o) α)
       ((1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 v (X o))) ≤ _
     refine (dist_triangle _ (ArithmeticProofFramework.RadialMetricAction.box (boxSum Finset.univ u)
       ((1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 v (X o))) _).trans ?_
     have h1 := ArithmeticProofFramework.Ultralimits.distBound_182 (boxSum Finset.univ u) p
       ((1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 v (X o))
     have h2 := ArithmeticProofFramework.Ultralimits.distBound_182 ((1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 v (X o))
-      (boxSum Finset.univ u) (boxSum Finset.univ fun α => (ζ α).Y fun o => e.mvPolynomialDvdAeval v (X o) α)
+      (boxSum Finset.univ u) (boxSum Finset.univ fun α => (ζ α).Y fun o => e.boxShearEquiv v (X o) α)
     rw [ArithmeticProofFramework.RadialMetricAction.boxMidIdentityEq _ (boxSum Finset.univ u), ArithmeticProofFramework.RadialMetricAction.boxMidIdentityEq _ (boxSum Finset.univ _)] at h2
     have hLtOfLtOfLeIdentity : 0 < sc.T := lt_of_lt_of_le (by positivity) hT.1
     have : (Fintype.card σ : ℝ) * (1 / sc.T) + 1 / sc.T ≤ (Fintype.card σ + 3) / sc.T := by

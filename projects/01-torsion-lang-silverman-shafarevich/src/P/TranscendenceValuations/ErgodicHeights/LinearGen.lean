@@ -15,7 +15,7 @@ open scoped ComplexOrder Matrix
 abbrev isUnitComap {α β γ : Type} (x : α × β → γ) : α → β → γ := Function.curry x
 def arithmeticEqMvPolynomial {κ : Type} [Fintype κ] [DecidableEq κ] {g : ℕ} (v : (κ → ℂ) → Fin g → ℂ) (z : κ → ℂ) : Matrix κ (Fin g) ℂ := fun a i => fderiv ℂ v z (Pi.single a 1) i
 section
-variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B)
+variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B)
 def castInProof_2 : Set (Fin (M + 1) → ℂ) := {x | ∃ z, ∃ c : ℂ, x = c • differentiableOnIdentity H z}
 def inlGtInr {R : Type} [Zero R] (J : Finset (Fin H.t)) (x : Fin (M + 1) → R) : Fin (M + 1) → R := fun i => if ∀ j ∉ J, H.χ i j = 0 then x i else 0
 def finrankEqSubmodule {R : Type} [Zero R] (m : Fin H.t → ℤ) (x : Fin (M + 1) → R) : Fin (M + 1) → R := fun i => if H.χ i = m then x i else 0
@@ -34,8 +34,8 @@ structure matrixInProof_2 (A : NumberFieldFinrankCondition_4) {Ω : Type} [Field
   small : ∀ ε > 0, ∃ᶠ y in gen (colLeSpan ℂ x), prodMemF A (distBound_5 θ) y < ε
 end
 abbrev intermediateFieldBound (A : NumberFieldFinrankCondition_4) {M D : ℕ} (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D) {ι : Type} (p : Ideal (valuationSubringInProof ι)) (s : Fin (M + 1) → valuationSubringInProof ι) := smImpl A p (fun _ : Unit => distBound_5 θ) fun _ => s
-def ValuationSubringIsTranscendenc (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)}, HomogeneousImpl θ B → Prop) : Prop := HomogeneousIntermediateField fun H => Std H → P H
-def MatrixCondition_15 (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B), NumberFieldFinrankCondition_4 → ∀ {Ω : Type} [Field Ω] [Algebra ℂ Ω],
+def ValuationSubringIsTranscendenc (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)}, GroupUniformization θ B → Prop) : Prop := HomogeneousIntermediateField fun H => Std H → P H
+def MatrixCondition_15 (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B), NumberFieldFinrankCondition_4 → ∀ {Ω : Type} [Field Ω] [Algebra ℂ Ω],
     (Fin (M + 1) → Ω) → (Fin H.t → Fin (M + 1)) → Prop) : Prop :=
   ValuationSubringIsTranscendenc fun H => ∀ A (Ω : Type) [Field Ω] [Algebra ℂ Ω] (x : _ → Ω) o e, matrixInProof_2 H A x o e → P H A x e
 
@@ -63,7 +63,7 @@ def ValuationSubringCondition_2 : Prop := ValuationSubringIsTranscendenc fun {M 
   Closed Set.univ {x : Fin 3 × Fin (M + 1) → ℂ | ∃ (z z' : _) (c : Fin 3 → ℂ), isUnitComap x = ![c 0 • differentiableOnIdentity H z, c 1 • differentiableOnIdentity H z', c 2 • differentiableOnIdentity H (e z - e' z')]}
 def SubgroupHomogeneousCondition_2 : Prop := DifferentiableSingleCondition → SubmoduleSpanCondition_50 → ValuationSubringCondition_2
 def SubgroupHomogeneousCondition : Prop := V.BasisAevalIdentityCondition → NormedAddCommGroupNormedSpace_26 → DifferentiableSingleCondition → DistBoundIsOfFCondition → FderivBornologyCondition → ValuationSubringCondition_2 → StdHomogeneousCondition
-def SubgroupHomogeneousCondition_3 : Prop := ValuationSubringIsTranscendenc fun {M D θ B} H => subgroupInProof H → ∀ τ : IsUnitCondition, ∃ (θ' : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (H' : HomogeneousImpl θ' ((τ ∘ ·) '' B)) (o : _), θ'.F = mapDomainEqDegree τ θ.F ∧ Std H' ∧ castInProof_2 H' = (τ ∘ ·) '' castInProof_2 H ∧
+def SubgroupHomogeneousCondition_3 : Prop := ValuationSubringIsTranscendenc fun {M D θ B} H => subgroupInProof H → ∀ τ : IsUnitCondition, ∃ (θ' : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (H' : GroupUniformization θ' ((τ ∘ ·) '' B)) (o : _), θ'.F = mapDomainEqDegree τ θ.F ∧ Std H' ∧ castInProof_2 H' = (τ ∘ ·) '' castInProof_2 H ∧
   ∀ k, (differentiableOnIdentity H 0 k ≠ 0 → differentiableOnIdentity H' o k ≠ 0) ∧ ∀ p, p.IsPrime → DsImpl H' o (idealValuationSubring_3 τ p) k = (τ ∘ ·) '' DsImpl H 0 p k
 def AnalyticAtCastCondition : Prop := ElimInrValuationSubringCondition → IsHomogeneousAevalCondition → DifferentiableSingleCondition → StdHomogeneousCondition → SubgroupHomogeneousCondition_3
 def IdealValuationSubringCondition : Prop := ValuationSubringIsTranscendenc fun {M _ _ _} H => ∀ k (γ : (Fin k → ℂ) → Fin (M + 1) → ℂ) s, AnalyticAt ℂ γ s → γ s ≠ 0 → (∀ᶠ z in 𝓝 s, γ z ∈ castInProof_2 H) → ∃ v a, ∃ U ∈ 𝓝 s, KInProof H U γ v a
@@ -77,9 +77,9 @@ def MatrixPosDefCondition : Prop := ValuationSubringIsTranscendenc fun {M D θ _
     let ρ := fun z => K.normLeBoundedContinuousFunction fun _ => ∑ i, arithmeticEqMvPolynomial (v i) z * h * (arithmeticEqMvPolynomial (v i) z)ᴴ; ContinuousOn ρ U ∧ (∀ z, 0 ≤ ρ z) ∧
       ∀ T ⊆ U, MeasurableSet T → (Z.tendstoGtAtTop_2 Y fun (_ : Fin k) z => ∑ i, u i z) (γ '' T) = ∫⁻ z in T, .ofReal (ρ z)
 def ContainsSpecialLinearAevalIdentity_3 : Prop := ValuationSubringIsHomogeneous → K.ForAllDataMatrixCondition → K.ForAllDataIsOpenCondition → K.ForAllDataSubMembershipCondition → K.MA → Z.SubmoduleMvPolynomialCondition_5 → Z.LocMeasureCondition_3 → IsOfFinAddOrderSubmoduleCondition → FderivBornologyCondition → MatrixPosDefCondition
-def ContainsSpecialLinearAevalIdentity_4 : Prop := DerivationSubringCondition fun A _ _ _ _ _ p r C s => ContainsSpecialLinearImpl p (evalEqSum C s 0) → ∃ δ μ, CardSubmoduleCondition (aevalIdentity_2 p (evalEqSum C s 0)) r δ ∧ SubmoduleTendstoCondition A p (smImpl A p C s) μ
+def ContainsSpecialLinearAevalIdentity_4 : Prop := DerivationSubringCondition fun A _ _ _ _ _ p r C s => IsBigSystem p (evalEqSum C s 0) → ∃ δ μ, CardSubmoduleCondition (aevalIdentity_2 p (evalEqSum C s 0)) r δ ∧ SubmoduleTendstoCondition A p (smImpl A p C s) μ
 def SubgroupValuationSubringCondition : Prop := ValuationSubringContainsSpecial → SubmoduleCompletionMeasureCondition → K.SubringPullCondition_2 → K.ForAllDataSubMembershipCondition → K.MA → ContainsSpecialLinearAevalIdentity_4
-def SubgroupValuationSubringCondition_2 : Prop := ValuationSubringIsTranscendenc fun {M _ θ _} H => subgroupInProof H → ElimInrCondition_3 fun ι _ p _ => ∀ A (s : Fin (M + 1) → valuationSubringInProof ι) o μ, (∀ x ∈ idealMvPolynomial_9 p, ev s x ∈ castInProof_2 H ∧ ev s x o = 1) → ContainsSpecialLinearImpl p s → (intermediateFieldBound A θ p s).NeBot →
+def SubgroupValuationSubringCondition_2 : Prop := ValuationSubringIsTranscendenc fun {M _ θ _} H => subgroupInProof H → ElimInrCondition_3 fun ι _ p _ => ∀ A (s : Fin (M + 1) → valuationSubringInProof ι) o μ, (∀ x ∈ idealMvPolynomial_9 p, ev s x ∈ castInProof_2 H ∧ ev s x o = 1) → IsBigSystem p s → (intermediateFieldBound A θ p s).NeBot →
   SubmoduleTendstoCondition A p (intermediateFieldBound A θ p s) μ → ∀ᵐ τ ∂A.P, ∀ O, IsOpen O → (O ∩ idealMvPolynomial_9 (idealValuationSubring_3 τ p)).Nonempty → μ τ O ≠ 0
 def SubmoduleBallCondition : Prop := IdealValuationSubringCondition_2 → ElimInrValuationSubringCondition → IdealValuationSubringCondition_3 → NumberFieldFinrankCondition_2 → ValuationSubringContainsSpecial → EvalContainsSpecialLinearCondition → Z.CharZeroMvPolynomialCondition_3 → IsHomogeneousAevalCondition → ValuationSubringOverCondition_4 → ForAllDataMatrixCondition_2 → DifferentiableSingleCondition → SubgroupHomogeneousCondition_3 → IdealValuationSubringCondition → MatrixPosDefCondition → SubgroupValuationSubringCondition_2
 def SubmoduleBallCondition_2 : Prop := ValuationSubringIsTranscendenc fun H => ∀ p r o k, submoduleInProof_25 H p r → differentiableOnIdentity H o k ≠ 0 → ∃ (c : Fin r → ℂ) (e : ℝ) (γ v a : _), 0 < e ∧ Z.HasDerivAtCondition (idealMvPolynomial_9 p) (ball c e) γ ∧ KInProof H (ball c e) γ v a ∧
@@ -91,7 +91,7 @@ def SubmoduleIsConnectedCondition : Prop := ValuationSubringIsTranscendenc fun {
     (∀ z ∈ U, eval (Sum.elim (isUnitComap (Γ z) 0) (isUnitComap (Γ z) 1)) g = 0) → ∀ x ∈ idealMvPolynomial_9 p, ∀ x' ∈ idealMvPolynomial_9 p, eval (Sum.elim x x') g = 0
 def SubmoduleIdealCondition_2 : Prop := V.DifferentiableAnalyticOnNhdCondition → DifferentiableSingleCondition → SubmoduleBallCondition_2 → SubmoduleIsConnectedCondition
 def SubmoduleIdealCondition_3 : Prop := ValuationSubringIsTranscendenc fun {M _ _ _} H => ∀ p r k, submoduleInProof_25 H p r → differentiableOnIdentity H 0 k ≠ 0 → ∃ P : Ideal (valuationSubringInProof (Fin 3 × Fin (M + 1))), elimInr P (r + r) ∧ idealMvPolynomial_9 P = DsImpl H 0 p k ∧
-  ContainsSpecialLinearImpl P (fun i : Fin (M + 1) × Fin (M + 1) => X (0, i.1) * X (1, i.2)) ∧ ∀ T : Set (Fin (M + 1) → ℂ), (∃ᶠ x in gen p, x ∈ T) → ∃ᶠ x in gen P, isUnitComap x 0 ∈ T ∧ isUnitComap x 1 ∈ T
+  IsBigSystem P (fun i : Fin (M + 1) × Fin (M + 1) => X (0, i.1) * X (1, i.2)) ∧ ∀ T : Set (Fin (M + 1) → ℂ), (∃ᶠ x in gen p, x ∈ T) → ∃ᶠ x in gen P, isUnitComap x 0 ∈ T ∧ isUnitComap x 1 ∈ T
 def ElimCastSuccCondition : Prop := IdealValuationSubringCondition_2 → IsAlgClosedDenCondition → ValuationSubringAevalCondition_2 → IsHomogeneousAevalCondition → ValuationSubringAevalCondition → NormedAddCommGroupNormedSpace_25 → CharZeroIsAlgClosedCondition_47 → DifferentiableSingleCondition → ValuationSubringCondition_2 → SubmoduleIsConnectedCondition → SubmoduleIdealCondition_3
 def elimCastSucc (b : ℕ) : Fin 2 ⊕ Fin b → Fin 3 := Sum.elim Fin.castSucc fun _ => 2
 def IdealValuationSubringCondition_13 : Prop := ValuationSubringIsTranscendenc fun {M D θ _} H => ∀ p r o k (P : Ideal (valuationSubringInProof (Fin 3 × Fin (M + 1)))) (δ : ℕ → ℕ) (μ : Measure (Fin 3 × Fin (M + 1) → ℂ)), submoduleInProof_25 H p r → differentiableOnIdentity H o k ≠ 0 → elimInr P (r + r) → idealMvPolynomial_9 P = DsImpl H o p k →

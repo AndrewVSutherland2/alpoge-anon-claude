@@ -6,7 +6,7 @@ noncomputable section
 namespace PureShimuraBounds.NeIffEvalMvPolynomialTheory.hDataConditionGtPolynomialIdentity
 open PureShimura MvPolynomial Filter Topology
 open SiegelModularVarieties (IdealIndRenameBindData)
-theorem bijFderivIdentity (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (natDegreeEqQ : PureShimura.Z.CardAlgOfSizeCondition) (lv : PureShimura.F.CanonicalHeightsImpl) : BaseConditionAnalyticOnNhdCondition := fun D M κ _ θ 𝒯 M0 M3Impl b c => by
+theorem bijFderivIdentity (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (natDegreeEqQ : PureShimura.Z.CardAlgOfSizeCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) : BaseConditionAnalyticOnNhdCondition := fun D M κ _ θ 𝒯 M0 M3Impl b c => by
   have q := c.bij.1
   refine ⟨fun v m => (q v m).2 ▸ CanonicalModels.EvalMvPolynomialBijTheory.analyticAtGtPolynomial finsuppAntidiagIffDegree c b (q v m).1, fun v m q₀ r => ?_, fun v m v' m' r => ?_⟩
   · obtain ⟨S, Ψ, e, k⟩ := CanonicalModels.EvalMvPolynomialBijTheory.fderivIdentity finsuppAntidiagIffDegree natDegreeEqQ c M0 M3Impl b (q v m).1

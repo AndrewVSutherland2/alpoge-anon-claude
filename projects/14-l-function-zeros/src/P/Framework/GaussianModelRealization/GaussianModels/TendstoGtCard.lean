@@ -38,7 +38,7 @@ theorem tendstoGtCard (h : MatrixMoveTagData r) {ρ : PreorderSubMonotoneTagData
       atTop (𝓝 (integratedColumnRank m.F s)) := by
   set f := fun β => FiniteMassSubmoduleSystem.rank (columnSpan s.v fun i => (m.F (s.x i)).step (β - s.β i)) with hf
   have anti : Antitone f := fun b b' hb => FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe <| iSup_mono fun i =>
-    SubmoduleSystem.Sub.scalarColumnImageInclusion _ ((m.F _).anti (by linarith))
+    SubmoduleSystem.Sub.columnImageInclusion _ ((m.F _).anti (by linarith))
   have top : FiniteMassSubmoduleSystem.rank (⊤ : m.W.N.Sub σ) = Fintype.card σ := by rw [FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, h.eNNRealLeMetric m, mul_one]
   have shift (x : m.W.N.F) (t : ℝ) :
       IntegrableOn (fun β => m.W.N.mass - FiniteMassSubmoduleSystem.rank (x.step (β - t))) (Set.Iio 0) := by

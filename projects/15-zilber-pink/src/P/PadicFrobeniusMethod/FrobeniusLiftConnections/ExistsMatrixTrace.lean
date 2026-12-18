@@ -5,7 +5,7 @@ import P.PadicFrobeniusMethod.FrobeniusLiftConnections.DetNeDiagonal
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ToFunMapOne
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SIdentity
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.AlgebraMapIdentity
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ComapSubmodule
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.NormalizedMonomialMatrix
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.LagrangeIsNilpotent
 
 set_option autoImplicit false

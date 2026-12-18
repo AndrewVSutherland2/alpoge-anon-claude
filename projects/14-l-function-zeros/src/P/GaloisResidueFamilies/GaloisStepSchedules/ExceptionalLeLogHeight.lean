@@ -57,7 +57,7 @@ theorem sqrtBound_4 {x a k d : ℝ} (hx1 : 1 ≤ x) (ha : 0 ≤ a) (hk : 0 ≤ k
     mul_nonneg hd0Impl (sub_nonneg.2 hOneBound_53), mul_nonneg hd0Impl hLe_139]
 
 theorem numberFieldNonneg {x a d D f eT s : ℝ} (hx : 200000 ≤ x) (ha : 0 ≤ a) (hd : d ≤ x) (hD0 : 0 ≤ D) (hD : D ≤ x)
-    (rEqZero : 0 ≤ f) (hf : f ≤ 4 * s ^ 2) (hEBound : eT ≤ s ^ 2) (hs2Impl : s ^ 2 ≤ x ^ (-(8 * a + 240))) :
+    (argumentInProof_438 : 0 ≤ f) (hf : f ≤ 4 * s ^ 2) (hEBound : eT ≤ s ^ 2) (hs2Impl : s ^ 2 ≤ x ^ (-(8 * a + 240))) :
     20 * d * x ^ (-(20 * (a + 12))) + (D * (1000 * x ^ (-(20 * (a + 12))) + 1000 * f) + eT) ≤
       x ^ (-(2 * a + 20)) := by
   have hx1 : 1 ≤ x := by linarith
@@ -68,7 +68,7 @@ theorem numberFieldNonneg {x a d D f eT s : ℝ} (hx : 200000 ≤ x) (ha : 0 ≤
   have hD' := mul_le_mul hD hinImpl (by linarith) hx0.le
   have hsx : s ^ 2 ≤ x * x ^ (-(8 * a + 240)) :=
     hs2Impl.trans (le_mul_of_one_le_left (Real.rpow_nonneg hx0.le _) hx1)
-  have memComplSingletonIff : d * x ^ (-(20 * (a + 12))) ≤ x * x ^ (-(20 * (a + 12))) := mul_le_mul_of_nonneg_right hd he₀
+  have argumentInProof_436 : d * x ^ (-(20 * (a + 12))) ≤ x * x ^ (-(20 * (a + 12))) := mul_le_mul_of_nonneg_right hd he₀
   have t1 := powBoundInProof_420 hx1 (K := 2040) (p := -(20 * (a + 12))) (r := -(2 * a + 20)) (by norm_num)
     (by linarith) (by linarith)
   have t2 := powBoundInProof_420 hx1 (K := 8002) (p := -(8 * a + 240)) (r := -(2 * a + 20)) (by norm_num)

@@ -45,7 +45,7 @@ theorem subZeroLattice (hm : totalRank L = 1) {x : L2Filtration L} {r : ℝ} (h 
   exact this.trans (h.filterLeB hr hm.le)
 end Lattice
 
-section OnePointZModCondition
+section SampleClassTuple
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y : M.F} {ρ : ℕ}
 
 theorem lowCeilLe (h : BinaryForms.IsIntegerStepWithin y ρ) (n : ℕ) : BinaryForms.IsIntegerStepWithin (y.truncate n) n := by
@@ -73,7 +73,7 @@ theorem inlBoundOnePos {r : ℝ} (h : y.LowStepFtopData r) {θ : ℝ} (hθ : θ 
 theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsIntegerStepWithin y ρ) (g : renamingGroup MixedAlphabetIndex) : BinaryForms.IsIntegerStepWithin (A.actFiltration g y) ρ :=
   ⟨fun a => congrArg ((A.act.hom g).app Unit) (h.1 a), (congrArg _ h.2.1).trans (SubmoduleSystem.Hom.appEqTop _),
     (congrArg _ h.2.2).trans (SubmoduleSystem.Hom.appEqBot _)⟩
-end OnePointZModCondition
+end SampleClassTuple
 
 section HyperbolicUniformPointsCondition
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F}
@@ -83,10 +83,10 @@ theorem matrixIdentity_7 (A : ArithmeticGaussianGeometry) : totalRank (A.M.Sub U
 theorem natAbsIdentity_5 (y : A.M.F) (c : ℝ) : d.D (y.shift c) = d.D y := by
   simpa using d.natAbsEqMul_2 1 c y
 
-theorem existsAlgebraMapRange (xEqZero : A.IsFiniteStepGenerated y) (t : ℝ≥0) : ∃ y', A.IsFiniteStepGenerated y' ∧ d.D y' ≤ t * d.D y ∧ dist y' (t • y) ≤ 2 ∧
+theorem existsAlgebraMapRange (argumentInProof_444 : A.IsFiniteStepGenerated y) (t : ℝ≥0) : ∃ y', A.IsFiniteStepGenerated y' ∧ d.D y' ≤ t * d.D y ∧ dist y' (t • y) ≤ 2 ∧
     ∀ ρ, BinaryForms.IsIntegerStepWithin y ρ → BinaryForms.IsIntegerStepWithin y' (⌈(t : ℝ) * ρ⌉₊ + 1) := by
-  obtain ⟨θ, hθ, hD⟩ := d.mulIdentity_24 (xEqZero.smul t) one_pos
-  refine ⟨((t • y).discretize 1 θ one_pos).shift (-θ), ((xEqZero.smul t).inlBound θ one_pos).natAbsInProof _, ?_, ?_,
+  obtain ⟨θ, hθ, hD⟩ := d.mulIdentity_24 (argumentInProof_444.smul t) one_pos
+  refine ⟨((t • y).discretize 1 θ one_pos).shift (-θ), ((argumentInProof_444.smul t).inlBound θ one_pos).natAbsInProof _, ?_, ?_,
     fun ρ h => inlBoundOnePos (h.existsComputableEffectiveCase.smul t) hθ⟩
   · rw [natAbsIdentity_5, ← d.natAbsEqMul_2 t 0 y, L2Filtration.natAbsEqX]
     exact hD
@@ -96,7 +96,7 @@ theorem existsAlgebraMapRange (xEqZero : A.IsFiniteStepGenerated y) (t : ℝ≥0
     rw [abs_neg, abs_of_nonneg hθ.1] at shift
     linarith [dist_triangle (((t • y).discretize 1 θ one_pos).shift (-θ)) ((t • y).discretize 1 θ one_pos) (t • y), hθ.2]
 
-theorem distBound_29 {ρ : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y ρ) (a : ℝ≥0) : ∃ y', A.IsFiniteStepGenerated y' ∧ d.D y' ≤ d.D y ∧
+theorem distBound_29 {ρ : ℕ} (argumentInProof_444 : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y ρ) (a : ℝ≥0) : ∃ y', A.IsFiniteStepGenerated y' ∧ d.D y' ≤ d.D y ∧
     dist y' (y.truncate a).shiftByNegFirstMoment ≤ 2 ∧ BinaryForms.IsIntegerStepWithin y' ⌈2 * (a : ℝ)⌉₊ := by
   have hm := matrixIdentity_7 A
   set n := ⌊(a : ℝ)⌋₊
@@ -108,10 +108,10 @@ theorem distBound_29 {ρ : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (hy : Bina
     have := Int.le_ceil (-m)
     exact_mod_cast (show -(n : ℝ) ≤ ⌈-m⌉ by linarith [(abs_le.1 mean).2])
   have q₂ : ⌈-m⌉ ≤ n := Int.ceil_le.2 (by push_cast; linarith [(abs_le.1 mean).1])
-  refine ⟨(y.truncate n).shift (⌈-m⌉ : ℤ), (xEqZero.inlConditionLeDist n).natAbsInProof _, ?_, ?_,
+  refine ⟨(y.truncate n).shift (⌈-m⌉ : ℤ), (argumentInProof_444.inlConditionLeDist n).natAbsInProof _, ?_, ?_,
     ((lowCeilLe hy n).natAbsInProof _).lamInProof_2 ?_⟩
   · rw [natAbsIdentity_5]
-    exact d.negLeNegIntegralMonoLe xEqZero n
+    exact d.negLeNegIntegralMonoLe argumentInProof_444 n
   · have shift : dist ((y.truncate n).shift (⌈-m⌉ : ℤ)) (y.truncate n).shiftByNegFirstMoment ≤ 1 := by
       have e : (y.truncate n).shift (⌈-m⌉ : ℤ) = (y.truncate n).shiftByNegFirstMoment.shift (⌈-m⌉ + m) := by
         rw [L2Filtration.shiftByNegFirstMoment, L2Filtration.natAbsIdentity]; congr 1; ring
@@ -126,10 +126,10 @@ theorem distBound_29 {ρ : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (hy : Bina
       exact_mod_cast (show (n : ℝ) + n ≤ ⌈2 * (a : ℝ)⌉₊ by linarith [Nat.le_ceil (2 * (a : ℝ))])
     omega
 
-theorem logBound_70 {C : ℝ} (hC : 0 ≤ C) (box : d.LogPrimesLogCondition C) {r : ℕ} (hr : 1 ≤ r) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
+theorem logBound_70 {C : ℝ} (hC : 0 ≤ C) (box : d.LogPrimesLogCondition C) {r : ℕ} (hr : 1 ≤ r) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
     (hy : BinaryForms.IsIntegerStepWithin y r) (hz : BinaryForms.IsIntegerStepWithin z r) : d.D (y ⊞₂ z) ≤ d.D y + d.D z + 2 * C * (r : ℝ) ^ 2 := by
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
-  have main := d.logBound_30 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) box one_pos hr' xEqZero subringInProof_8 (supportMonomialIff.2 hy) (supportMonomialIff.2 hz)
+  have main := d.logBound_30 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) box one_pos hr' argumentInProof_444 subringInProof_8 (supportMonomialIff.2 hy) (supportMonomialIff.2 hz)
   simp only [d.trivIdentity, div_one] at main
   have log : Real.log (2 * r) ≤ 2 * r := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have := mul_le_mul_of_nonneg_left log (mul_nonneg hC (by linarith : (0 : ℝ) ≤ r))

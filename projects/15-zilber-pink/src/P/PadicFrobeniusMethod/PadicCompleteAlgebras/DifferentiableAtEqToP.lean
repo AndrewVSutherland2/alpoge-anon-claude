@@ -50,8 +50,8 @@ theorem orderBound {s : PowerSeries K} {a : LaurentSeries K} (h : psImpl K s * a
   rw [HahnSeries.order_mul (left_ne_zero_of_mul h) (right_ne_zero_of_mul h), le_add_iff_nonneg_left]
   exact not_lt.1 fun l => left_ne_zero_of_mul h (HahnSeries.coeff_order_eq_zero.1 ((PowerSeries.coeff_coe s _).trans (if_pos l)))
 
-theorem differentiableAtEqToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (mulIdentity_5 : InjectiveCondition) (hc : FiniteIndexCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (etaleLam : SubmoduleSystemOverCondition) : DetCondition_2 := submoduleAbsLeGt mulIdentity_5 <| submoduleAbsLeGt hc <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt etaleLam <|
-    langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ etaleLam _ isHomogeneousIdentity _ hc _ mulIdentity_5 N k M countableMvPolynomial a m U φ I _ _ n a' κ V π x' g ⟨m', hExistsSingleMembership_2, hm, elimMono, F⟩ O K _ _ _ ρ z pa injectiveIdentity ke matrixInProof => by
+theorem differentiableAtEqToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (mulIdentity_5 : InjectiveCondition) (hc : FiniteIndexCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (etaleLam : OverIsEtaleModP) : DetCondition_2 := submoduleAbsLeGt mulIdentity_5 <| submoduleAbsLeGt hc <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt etaleLam <|
+    largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ etaleLam _ isHomogeneousIdentity _ hc _ mulIdentity_5 N k M countableMvPolynomial a m U φ I _ _ n a' κ V π x' g ⟨m', hExistsSingleMembership_2, hm, elimMono, F⟩ O K _ _ _ ρ z pa injectiveIdentity ke matrixInProof => by
   have valuationBound : (idealValuationSubring p O).IsMaximal := ke ▸ RingHom.ker_isMaximal_of_surjective ρ injectiveIdentity
   have p0 : (p : O) ∈ RingHom.ker ρ := ke.ge (Ideal.mem_span_singleton_self _)
   obtain ⟨Q, _, ι, 𝒪, ijImpl, hValuationBound_9⟩ := injectiveIffRange pa valuationBound ke

@@ -121,18 +121,18 @@ theorem hGGFinrank : LiftCondition_229 := by
   ·
     have isIntegralAdjoin_72 : g * ((s + 1) * (g * s + 1) ^ s) ≤ G' g := by
       have s1 : s ≤ G^[1] g := by rw [Function.iterate_one]; exact hsG
-      have g1 : g ≤ G^[1] g := hG.bLePow 1 g
-      have valuationLtIsAlgebraic : g * s ≤ G^[1 + 1] g := hG.mulLeMax g1 s1
-      have valuationLtPow : 1 ≤ G^[1 + 1] g := le_trans hg1 (hG.bLePow _ g)
-      have valuationEqOne_58 : g * s + 1 ≤ G^[1 + 1 + 1] g := hG.add_memInProof valuationLtIsAlgebraic valuationLtPow
+      have g1 : g ≤ G^[1] g := hG.le_iterate 1 g
+      have valuationLtIsAlgebraic : g * s ≤ G^[1 + 1] g := hG.mul_le_iterate_succ g1 s1
+      have valuationLtPow : 1 ≤ G^[1 + 1] g := le_trans hg1 (hG.le_iterate _ g)
+      have valuationEqOne_58 : g * s + 1 ≤ G^[1 + 1 + 1] g := hG.add_le_iterate_succ valuationLtIsAlgebraic valuationLtPow
       have s2 : s ≤ G^[1 + 1] g := hG.up s1 (by norm_num)
-      have uniformBounds_9 : s + 1 ≤ G^[1 + 1 + 1] g := hG.add_memInProof s2 valuationLtPow
+      have uniformBounds_9 : s + 1 ≤ G^[1 + 1 + 1] g := hG.add_le_iterate_succ s2 valuationLtPow
       have s3Impl : s ≤ G^[1 + 1 + 1] g := hG.up s1 (by norm_num)
-      have finrankEqSubmodule : (g * s + 1) ^ s ≤ G^[1 + 1 + 1 + 1] g := hG.derivIdealSheafIterate_pow_le valuationEqOne_58 s3Impl
+      have finrankEqSubmodule : (g * s + 1) ^ s ≤ G^[1 + 1 + 1 + 1] g := hG.pow_le_iterate_succ valuationEqOne_58 s3Impl
       have uniformBounds_37 : s + 1 ≤ G^[1 + 1 + 1 + 1] g := hG.up uniformBounds_9 (by norm_num)
-      have pr : (s + 1) * (g * s + 1) ^ s ≤ G^[1 + 1 + 1 + 1 + 1] g := hG.mulLeMax uniformBounds_37 finrankEqSubmodule
-      have decayLog : g ≤ G^[1 + 1 + 1 + 1 + 1] g := hG.bLePow _ g
-      exact Lift.le hGG' (hG.mulLeMax decayLog pr) (by norm_num)
+      have pr : (s + 1) * (g * s + 1) ^ s ≤ G^[1 + 1 + 1 + 1 + 1] g := hG.mul_le_iterate_succ uniformBounds_37 finrankEqSubmodule
+      have decayLog : g ≤ G^[1 + 1 + 1 + 1 + 1] g := hG.le_iterate _ g
+      exact Lift.le hGG' (hG.mul_le_iterate_succ decayLog pr) (by norm_num)
     have hbound : (g : ℝ) * B ≤ G' g := by rw [hB]; exact_mod_cast isIntegralAdjoin_72
     have hsmImpl : ∑ v : InfinitePlace F, (v.mult : ℝ) * (Real.log B + Λ) = finrank ℚ F * (Real.log B + Λ) := by
       rw [← Finset.sum_mul]

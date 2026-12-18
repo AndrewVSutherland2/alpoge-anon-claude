@@ -3,7 +3,7 @@ public import P.DiophantineApplications.RationalDistanceHeights.CorollariesCondi
 
 @[expose] public section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open Module Polynomial
 
@@ -39,4 +39,4 @@ theorem ptsFinrank : PtsNatDegreeCondition := by
     exact hNeInProof (Prod.ext (Subtype.ext h.1) (Subtype.ext h.2))
   · rw [← degreeLTEqPts n pts (A, B) i, LinearMap.mem_ker.1 hkerImpl, Pi.zero_apply]
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

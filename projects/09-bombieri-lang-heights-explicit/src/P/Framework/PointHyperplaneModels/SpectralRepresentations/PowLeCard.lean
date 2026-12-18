@@ -12,11 +12,11 @@ namespace ArithmeticProofFramework.ResidueGeometry
 open RadialMetricAction IsCompleteCAT0 BinaryForms
 
 theorem powEqMatrix_7 {X : Type*} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {n n' x : X} (h : n ⊞₂ n' = 0)
-    (hx : IdealIndRenameBindData n n' x) (a b : ℝ≥0) :
+    (hx : ConePairingsCancelAt n n' x) (a b : ℝ≥0) :
     radius (x ⊞₂ a • n ⊞₂ b • n') ^ 2 = radius x ^ 2 + 2 * (a - b) * conePairing x n + (a - b) ^ 2 * radius n ^ 2 := by
-  have hn : IdealIndRenameBindData n n' (a • n) := (matrixIdentitySmul h).smul a
-  have h₁ : conePairing (x ⊞₂ a • n) n + conePairing (x ⊞₂ a • n) n' = 0 := IdealIndRenameBindData.box h hx hn
-  have h₂ := IdealIndRenameBindData.matrixIdentity_15 h hx hn
+  have hn : ConePairingsCancelAt n n' (a • n) := (matrixIdentitySmul h).smul a
+  have h₁ : conePairing (x ⊞₂ a • n) n + conePairing (x ⊞₂ a • n) n' = 0 := ConePairingsCancelAt.box h hx hn
+  have h₂ := ConePairingsCancelAt.matrixIdentity_15 h hx hn
   rw [matrixIdentity_2, matrixEqPow, matrixIdentity, matrixIdentity n x] at h₂
   rw [powEqMatrix, powEqMatrix, valuationIdentity_3, valuationIdentity_3, matrixIdentity_2, matrixIdentity_2, (matrixIdentity_21 h).1,
     show conePairing (x ⊞₂ a • n) n' = -(conePairing x n + a * radius n ^ 2) by linarith]
@@ -26,7 +26,7 @@ variable {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmoduleSystem.{0} K}
 variable {N : Finset (OnePoint K)} {z y : OnePoint K → OneCoordFiltration M} {n n' : OneCoordFiltration M}
 
 omit [Infinite K] in
-theorem iffStepAddComm (h : L2Filtration.IsOpposite n n') {x : OneCoordFiltration M} : L2Filtration.PairingsCancelOnSteps n n' x ↔ IdealIndRenameBindData n n' x := h.sEqStep x
+theorem iffStepAddComm (h : L2Filtration.IsOpposite n n') {x : OneCoordFiltration M} : L2Filtration.PairingsCancelOnSteps n n' x ↔ ConePairingsCancelAt n n' x := h.sEqStep x
 omit [Infinite K] in
 theorem evalIffSmul_4 (h : L2Filtration.IsOpposite n n') : L2Filtration.IsOpposite n' n := (boxMidIdentityEq _ _).trans h
 
@@ -45,7 +45,7 @@ theorem powEqMatrix_6 (h : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, L2Fi
       2 * ((∑ v ∈ N, a v : ℝ≥0) - (∑ v ∈ N, b v : ℝ≥0)) * ∑ v ∈ N, conePairing (z v) n +
       ((∑ v ∈ N, a v : ℝ≥0) - (∑ v ∈ N, b v : ℝ≥0)) ^ 2 * radius n ^ 2 := by
   have hk' : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps n' n (z v ⊞₂ a v • n) := fun v hvImpl => (iffStepAddComm (evalIffSmul_4 h)).2
-    (IdealIndRenameBindData.box h ((iffStepAddComm h).1 (hk v hvImpl)) ((matrixIdentitySmul h).smul _)).symm
+    (ConePairingsCancelAt.box h ((iffStepAddComm h).1 (hk v hvImpl)) ((matrixIdentitySmul h).smul _)).symm
   rw [sumIdentity_6 p N _ s (evalIffSmul_4 h) hk' b, sumIdentity_6 p N z s h hk a,
     powEqMatrix_7 h ((iffStepAddComm h).1 (onePointLab p N z s h hk)), matrixIdentity_468 h hk]
 
@@ -69,13 +69,13 @@ theorem eraseBound_2 (h : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, L2Fil
   have hku : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps n n' (u v) := fun v hvImpl => (iffStepAddComm h).2 <| by
     simp only [hu]
     split_ifs
-    exacts [evalIff_2 _ _, IdealIndRenameBindData.box h ((iffStepAddComm h).1 (hk v hvImpl)) ((matrixIdentitySmul h).smul _)]
+    exacts [evalIff_2 _ _, ConePairingsCancelAt.box h ((iffStepAddComm h).1 (hk v hvImpl)) ((matrixIdentitySmul h).smul _)]
   have e : ∀ v ∈ N, z v = u v ⊞₂ (if v = a then 1 else 0 : ℝ≥0) • n ⊞₂ (if v = a then 0 else c) • n' := by
     intro v hvImpl
     by_cases hva : v = a
     · simp [hu, hva, hza]
     · simpa [hu, hva] using
-        (IdealIndRenameBindData.equivEqZero (valueEqZero_12 h c) (x := z v) (((iffStepAddComm h).1 (hk v hvImpl)).stepCondition c)).symm
+        (ConePairingsCancelAt.equivEqZero (valueEqZero_12 h c) (x := z v) (((iffStepAddComm h).1 (hk v hvImpl)).stepCondition c)).symm
   have h₁ := powEqMatrix_6 (p := p) h hku (fun v => if v = a then 1 else 0) (fun v => if v = a then 0 else c) s
   rw [← rangeConditionOnePointEq p N z _ s e, sumEqOne_6 ha, onePointEqSum ha, hc] at h₁
   have h₂ : radius (frobeniusLimit p N z s) = radius (frobeniusLimit p N u s) :=

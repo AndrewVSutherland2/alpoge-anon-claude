@@ -51,7 +51,7 @@ def ArithmeticGeneratorsCondition : Prop := ∀ (K : Type) [Field K] (X : Counta
 def ValuationIdentityCondition : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (z : ι → K), (∀ i, z i ∈ X.Γ) → ∑ i, z i = 0 →
   ∀ p a, (∃ b ≠ a, valuationIdentity (X.val p) (z b) ≤ valuationIdentity (X.val p) (z a)) ∧ ∃ b ≠ a, valuationIdentity (X.val p) (z a) ≤ valuationIdentity (X.val p) (z b)
 
-def HasLargeHeightImpl : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (z : ι → K), 2 ≤ card ι → (∀ i, z i ∈ X.Γ) →
+def TwoTermsHaveLargeSize : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (z : ι → K), 2 ≤ card ι → (∀ i, z i ∈ X.Γ) →
   ∑ i, z i = 0 → ∃ I : Finset ι, #I = 2 ∧ ∀ i ∈ I, X.computableGt_3 z ≤ (card ι : ℝ) ^ 2 * X.size (z i)
 
 def CardValuationIdentityCondition : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (l : ℕ) (z : ι → K), 2 ≤ l →
@@ -67,13 +67,13 @@ def CardValuationIdentityCondition_2 : Prop := ∀ (K ι : Type) [Field K] [Fint
 def SubmoduleCondition_12 : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (l ρ r : ℕ) (z : ι → K) (i₀ : ι) (V : ℝ)
   (S : Finset X.P), 2 ≤ l → card ι = 2 * l → (∀ i, z i ∈ X.Γ) → ∑ i, z i = 0 →
   4 * ρ * (2 * l) ^ 5 * 2 ^ (2 * l) ≤ r → 0 < V → V ≤ ρ * X.cardBound (z i₀) z →
-    (∃ I : Finset ι, #I = 3 ∧ V ≤ r * X.productSubmodules_3 S I z) ∨
+    (∃ I : Finset ι, #I = 3 ∧ V ≤ r * X.commonSupportWeight S I z) ∨
       ∃ τ : Finset ι, #τ = l ∧ ∃ i ∈ τ, z i = ∑ j ∈ τ, z j ∨ V ≤ r * X.inlGt S (∑ j ∈ τ, z j) (z i)
 
 def CardFilterConditionCondition : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (A : Finset K) (r t : ℕ) (M V : ℝ)
   (S : Finset X.P) (b : ι → K → ℝ) (Z : Finset (ι → K)), NumberFieldFinrankCondition_5 (card ι) A M → FilterCondition_2 A b → WNonnegCondition A Z → 0 < V →
   0 < t → (∀ p ∉ S, disjointUnionImpl b {u ∈ A | X.size u < 2 * V ∧ valuationIdentity (X.val p) u ≠ 0} ≤ 1 / t ^ 2) →
-  (∀ z ∈ Z, X.computableGt_3 z < 2 * V ∧ ∃ I : Finset ι, #I = 3 ∧ V ≤ r * X.productSubmodules_3 S I z) →
+  (∀ z ∈ Z, X.computableGt_3 z < 2 * V ∧ ∃ I : Finset ι, #I = 3 ∧ V ≤ r * X.commonSupportWeight S I z) →
     expBound b Z ≤ 2 * (card ι : ℝ) ^ 3 * r / t * M * disjointUnionImpl b (X.indicatorIdentity A r V)
 
 def CardFilterConditionCondition_2 : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (A : Finset K) (l r q B : ℕ) (M M₀ V : ℝ)
@@ -113,11 +113,11 @@ def PrimeAlgebraicNumbersPadicAlgClMul : Prop := ∀ (K : Type) [Field K] (X : C
 
 def CardConditionHasLargeHeightCondition_3 : Prop := FrameDerivationCondition_2 → CardCondition_69
 def HasLargeHeightSubmoduleCondition_2 : Prop := CorollariesCondition_43 → WNonnegCondition_3
-def HasLargeHeightSubmoduleCondition : Prop := ValuationIdentityCondition → HasLargeHeightImpl
+def HasLargeHeightSubmoduleCondition : Prop := ValuationIdentityCondition → TwoTermsHaveLargeSize
 def SubmoduleConditionCardCondition_2 : Prop := ValuationIdentityCondition → CardValuationIdentityCondition_2
 def LiftBoundConditionCondition : Prop := CardValuationIdentityCondition → CardValuationIdentityCondition_2 → SubmoduleCondition_12
 def CardConditionHasLargeHeightCondition : Prop := SpaceContinuousOnCondition → CardFilterConditionCondition
-def CardConditionHasLargeHeightCondition_2 : Prop := SpaceContinuousOnCondition → CardCondition_69 → HasLargeHeightImpl → CardFilterConditionCondition_2
+def CardConditionHasLargeHeightCondition_2 : Prop := SpaceContinuousOnCondition → CardCondition_69 → TwoTermsHaveLargeSize → CardFilterConditionCondition_2
 def SubmoduleConditionCardCondition : Prop := SubmoduleCondition_12 → CardFilterConditionCondition → CardFilterConditionCondition_2 → CardFilterConditionCondition_3
 def CardConditionLiftConditionCondition : Prop := SpaceContinuousOnCondition → CardCondition_69 → CardFilterConditionCondition_3 → CardFilterCondition
 def LiftConditionCardConditionCondition : Prop := CardFilterCondition → InjectiveAevalCondition

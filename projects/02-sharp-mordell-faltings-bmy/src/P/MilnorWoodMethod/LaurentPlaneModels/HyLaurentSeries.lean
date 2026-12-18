@@ -9,7 +9,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem hyInProof : ArithmeticCondition_529 := by
   refine fun hL => ⟨fun g C hC => coeffHahnSeries hL hC, fun A γ h => ⟨fun j hj => h.monicEqZero_3 hj, ?_, ?_, ?_⟩⟩

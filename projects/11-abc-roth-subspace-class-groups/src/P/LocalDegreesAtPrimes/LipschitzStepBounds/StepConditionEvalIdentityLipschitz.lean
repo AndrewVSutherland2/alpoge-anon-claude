@@ -45,7 +45,7 @@ def PrimesSubgroupEquivCondition_4 : Prop :=
     (∀ T, A.grpOverPrimes q (subInProof_99 A g T) (g • n) = A.grpOverPrimes q T n) ∧
     (∀ T, A.IsStepGenerated T → degLog d q (g • n) (subInProof_99 A g T) = degLog d q n T) ∧
     (∀ y, A.IsFiniteStepGenerated y → logInProof_34 d q (g • n) (A.toGaussianGeometry.actFiltration g y) = logInProof_34 d q n y) ∧
-    ∀ y z, A.scalarColumnImage q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.scalarColumnImage q y z
+    ∀ y z, A.localBoxSumDefect q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.localBoxSumDefect q y z
 
 def PrimesIntegralIdentityCondition_5 : Prop :=
   ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovDegree A) (q : Nat.Primes) (n n' : A.X q), (A.pl q).integralIdentity n = 0 →
@@ -112,7 +112,7 @@ def PrimesMatrixCondition_12 : Prop :=
 def PrimesSupportMonomialCondition_8 : Prop :=
   ∀ (A : ArithmeticGaussianGeometry) (_ : ArakelovDegree A) (q : Nat.Primes) (w Θ : A.M.F) (R N : ℕ)
     (m : ℝ≥0), A.IsFiniteStepGenerated w → A.IsFiniteStepGenerated Θ → BinaryForms.IsIntegerStepWithin w R → BinaryForms.IsIntegerStepWithin Θ R → 0 < N →
-    matrixSupportMonomial q (m • Θ) (m • w) ≤ m * (A.scalarColumnImage q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
+    matrixSupportMonomial q (m • Θ) (m • w) ≤ m * (A.localBoxSumDefect q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
 
 structure StepConditionEvalIdentityLipschitz : Prop where
   stepCondition_20 : StepCondition_10

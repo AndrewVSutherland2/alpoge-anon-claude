@@ -80,30 +80,30 @@ lemma aLeExp_4 {a : ℤᵐ⁰} (h : a < 1) : a ≤ exp (-1) := by
 lemma valuationEqExp_4 {g : L ≃ₐ[ℚ] L} (hg : g ∈ subalgebraInProof u) {π : L} (hπ : u.valuation L π = exp (-1)) :
     u.valuation L (g π) = exp (-1) := by
   have l : u.valuation L π < 1 := by rw [hπ, ← exp_zero, exp_lt_exp]; omega
-  have hAlgebraMapNeZero_2 : π ≠ 0 := by rintro rfl; exact exp_ne_zero (hπ.symm.trans (map_zero _))
+  have argumentInProof_406 : π ≠ 0 := by rintro rfl; exact exp_ne_zero (hπ.symm.trans (map_zero _))
   refine le_antisymm (aLeExp_4 (valuationLtOne_204 u hg l)) ?_
   have h1 : u.valuation L (g⁻¹ π / π) ≤ 1 := by
     rw [map_div₀, hπ]; exact div_le_one_of_le₀ (aLeExp_4 (valuationLtOne_204 u (inv_mem hg) l)) zero_le
   have h2 := valuationLeOne_6 u hg h1
   rw [map_div₀, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply, map_div₀, hπ,
-    div_le_one₀ (by simpa [zero_lt_iff] using hAlgebraMapNeZero_2)] at h2
+    div_le_one₀ (by simpa [zero_lt_iff] using argumentInProof_406)] at h2
   exact h2
 lemma powEqOne_4 {p : ℕ} (hp : p.Prime) (vp : u.valuation L p < 1) {a b : L ≃ₐ[ℚ] L} (ha : a ∈ subalgebraInProof u) (hb : b ∈ subalgebraInProof u) :
     ∃ n : ℕ, ((b * a)⁻¹ * (a * b)) ^ p ^ n = 1 := by
   classical
   obtain ⟨π, hπ⟩ := u.valuation_exists_uniformizer L
-  have hAlgebraMapNeZero_2 : π ≠ 0 := by rintro rfl; exact exp_ne_zero (hπ.symm.trans (map_zero _))
+  have argumentInProof_406 : π ≠ 0 := by rintro rfl; exact exp_ne_zero (hπ.symm.trans (map_zero _))
   have one : ∀ g ∈ subalgebraInProof u, u.valuation L (g π / π) = 1 := fun g hg => by
     rw [map_div₀, valuationEqExp_4 u hg hπ, hπ, div_self exp_ne_zero]
   have mul : ∀ g ∈ subalgebraInProof u, ∀ h ∈ subalgebraInProof u, u.valuation L ((g * h) π / π - g π / π * (h π / π)) < 1 := fun g hg h hh => by
-    have g0Impl : g π ≠ 0 := by simpa using hAlgebraMapNeZero_2
+    have g0Impl : g π ≠ 0 := by simpa using argumentInProof_406
     have : (g * h) π / π - g π / π * (h π / π) = g π / π * (g (h π / π) - h π / π) := by
       rw [map_div₀, AlgEquiv.mul_apply]; field_simp
     rw [this, map_mul, one g hg, one_mul]
     exact valuationLtOne_183 u hg (one h hh).le
   let W : Submonoid (L ≃ₐ[ℚ] L) :=
     { carrier := {g | g ∈ subalgebraInProof u ∧ u.valuation L (g π / π - 1) < 1}
-      one_mem' := ⟨one_mem _, by simp [hAlgebraMapNeZero_2]⟩
+      one_mem' := ⟨one_mem _, by simp [argumentInProof_406]⟩
       mul_mem' := fun {g h} hg hh => ⟨mul_mem hg.1 hh.1, by
         have : (g * h) π / π - 1 = ((g * h) π / π - g π / π * (h π / π)) + (g π / π * (h π / π - 1) + (g π / π - 1)) := by
           ring

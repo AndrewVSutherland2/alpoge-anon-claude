@@ -49,7 +49,7 @@ theorem algebraMapHx_2 : ArithmeticValuationCondition_6 := by
     simp at this
   have hx' : ∀ c, θ X.x ≠ algebraMap k E c := fun c h => hx c (θ.injective (h.trans (θ.commutes c).symm))
   obtain ⟨f, hf⟩ := DFunLike.ne_iff.1 hNeInProof
-  have rEqZero : i f ≠ 0 := by
+  have argumentInProof_438 : i f ≠ 0 := by
     rw [map_ne_zero]
     rintro rfl
     simp at hf
@@ -57,7 +57,7 @@ theorem algebraMapHx_2 : ArithmeticValuationCondition_6 := by
   let Y : Frame k E := ⟨θ X.x, D, hD1⟩
   have := cl.ratFunc_8 k E
   obtain ⟨w, hw⟩ := ((Y.K.support.finite_toSet.union (cl.ratFunc_4 k E _ (by simpa using hx' 0 : θ X.x ≠ 0))).union
-    ((cl.ratFunc_4 k E _ rEqZero).union (cl.ratFunc_4 k E _ (sub_ne_zero.2 hf)))).exists_notMem
+    ((cl.ratFunc_4 k E _ argumentInProof_438).union (cl.ratFunc_4 k E _ (sub_ne_zero.2 hf)))).exists_notMem
   simp only [Set.mem_union, Finset.mem_coe, Finsupp.mem_support_iff, Set.mem_setOf_eq, not_or, not_not] at hw
   obtain ⟨⟨w1Impl, w2Impl⟩, submoduleExpSym, submoduleInProof_20⟩ := hw
   obtain ⟨y, y0Impl, y1Impl⟩ := restrictImpl cl hx i w

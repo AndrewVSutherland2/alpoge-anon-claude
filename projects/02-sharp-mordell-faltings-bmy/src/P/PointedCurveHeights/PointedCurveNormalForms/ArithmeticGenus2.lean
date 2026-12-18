@@ -7,7 +7,7 @@ import Mathlib.RingTheory.Ideal.GoingUp
 
 open IsLocalRing Polynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 section Criterion
 
@@ -176,4 +176,4 @@ theorem arithmeticGenus_6 : IsDomainIsDiscreteValuationRing_5 := by
   intro O _ _ _
   exact ⟨injectiveEqMaximalIdeal O, injectiveLeMaximalIdeal O⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

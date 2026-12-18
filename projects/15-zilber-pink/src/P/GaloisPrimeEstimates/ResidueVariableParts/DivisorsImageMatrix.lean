@@ -11,8 +11,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.ToRealOfRealMeasurableCoeNnrealTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.ToRealOfRealMeasurableCoeNnrealTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {ν : Type} [Fintype ν] [DecidableEq ν]
@@ -145,11 +145,11 @@ theorem rangeLeMatrix_5 {g : TendstoFinsetSumCondition} {A B : DepTauCardDepData
           ENNReal.toReal_ofReal', mul_comm]
         exact mul_le_mul_of_nonneg_left (max_le (by linarith) hhi) isCoprimeAlgebraMap_2
 
-variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
-variable {c : ℕ} {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {hxy : x ≠ y}
+variable {c : ℕ} {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {hxy : x ≠ y}
   {τ : L ≃ₐ[ℚ] L} {matrixInProof_19 : ℝ}
-  {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y)}
+  {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y)}
 
 variable {lo hi : ℝ}
 
@@ -191,4 +191,4 @@ theorem divisorsImageMatrix (numInProof_5 : DivisorsImageMatrixCondition x y hxy
   simp only [hb]
   exact rangeLeMatrix_5 hD hφ hMatrixNonneg_3 hlo.1 hlo.2 sc.n
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.ToRealOfRealMeasurableCoeNnrealTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.ToRealOfRealMeasurableCoeNnrealTheory

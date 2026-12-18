@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.ExplicitFieldCounting.ExplicitBoundsExpCondition
-import P.AbcPolynomialMethod.FinalStage.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.FinalStage.SharpInequalityOfSteps
 
 section
 
@@ -87,7 +87,7 @@ def ExpCardCondition_3 : Prop := ∀ (a k E : ℕ) (J : ℝ) (T : Finset ℚ), 0
 
 def TowerConditionCondition : Prop := PadicNormAbsoluteValueTheory.ContinuousDifferentiableAtCondition.FinitePlacePrimesCondition → NumberFieldInfinitePlaceCondition_34
 def ExpConditionCondition_7 : Prop := MvPolynomialUnivCondition_4 → NumberFieldInfinitePlaceCondition_34 → NumberFieldAbc.FinalStage.NumberFieldMatrixCondition_3 → MvPolynomialBoundedDegreeCondition_17
-    → NumberFieldAbc.FinalStage.NumberFieldRelativeInequalityAt → MvPolynomialCardCondition_57
+    → NumberFieldAbc.FinalStage.ExplicitVanishingPolynomial → MvPolynomialCardCondition_57
 def ExpConditionCondition_10 : Prop := MvPolynomialVarsCondition_4 → MvPolynomialCardCondition_57 → DerivationSubalgebraCondition
 def ExpConditionCondition_8 : Prop := MvPolynomialBoundedDegreeCondition → ExpCondition_21 → DerivationSubalgebraCondition → MvPolynomialCardCondition_47
 

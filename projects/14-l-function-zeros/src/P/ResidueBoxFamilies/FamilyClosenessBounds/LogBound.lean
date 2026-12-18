@@ -191,9 +191,9 @@ theorem logBound_205 {sc : UltrafilterTendstoAtTopRepData} {Q : ℕ} (hT : Tends
       _ ≤ sc.T := logInProof_164
   clear logInProof_164
   refine ⟨hTBound_2, ?_, ?_⟩
-  · have memComplSingletonIff : sc.T ^ (-20 : ℝ) = (sc.T ^ 20)⁻¹ := by
+  · have argumentInProof_436 : sc.T ^ (-20 : ℝ) = (sc.T ^ 20)⁻¹ := by
       rw [Real.rpow_neg hT0Impl.le, show (20 : ℝ) = ((20 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    rw [memComplSingletonIff] at hEBound
+    rw [argumentInProof_436] at hEBound
     have hPowEqLeTrans_83 : (100 : ℝ) ≤ sc.T ^ 18 := le_trans hTBound_2 (le_self_pow₀ coefficientNormInProof (by norm_num))
     have hPBound_4 : (0 : ℝ) < sc.T ^ 20 := by positivity
     have hmul : sc.e * sc.T ^ 20 ≤ 1 := by

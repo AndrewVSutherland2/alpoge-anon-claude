@@ -13,10 +13,10 @@ open W.BaseChangeLmulCharpolyBaseChangeTheory (mvPolynomialLin)
 section
 variable (D₀ : Dt) (y₀ : MatrixMvPolynomialCondition D₀.n ℝ) (t₀ : Fin 2 → FlipCondition D₀.n ℚ) (n w₀ : ℕ)
 def evalGtAddSubgroup := PureShimuraBounds.ValInvImpTheory.evalGt_3 fun h : FixedLocusForms.AddSubgroupLinearIndependent ∧ InvariantKernel.addSubgroupInProof_2 D₀ y₀ t₀ => h.1 D₀ y₀ t₀ h.2 n
-def evalGtCutOutInWeight_2 (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : InvariantKernel.IsAlgClosedAlgCondition ∧ 0 < w₀ ∧ InvariantKernel.CutOutInWeightImpl D₀ y₀ t₀ => h.1 w₀ h.2.1 D₀ y₀ t₀ h.2.2 n) c ()
-def evalGtCutOutInWeight_3 (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : InvariantKernel.EvalExpCondition ∧ InvariantKernel.CutOutInWeightImpl D₀ y₀ t₀ => h.1 D₀ y₀ t₀ h.2 n) c ()
-def evalGtCutOutInWeight (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : FixedLocusForms.IsNoetherianRingSubmoduleCondition ∧ InvariantKernel.CutOutInWeightImpl D₀ y₀ t₀ => h.1 D₀ y₀ t₀ h.2 n) c ()
-def matrixCondition_87 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : W.ProConditionRelativeInequalityAt => h n
+def evalGtCutOutInWeight_2 (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : InvariantKernel.IsAlgClosedAlgCondition ∧ 0 < w₀ ∧ InvariantKernel.FixingInvolutionPair D₀ y₀ t₀ => h.1 w₀ h.2.1 D₀ y₀ t₀ h.2.2 n) c ()
+def evalGtCutOutInWeight_3 (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : InvariantKernel.EvalExpCondition ∧ InvariantKernel.FixingInvolutionPair D₀ y₀ t₀ => h.1 D₀ y₀ t₀ h.2 n) c ()
+def evalGtCutOutInWeight (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : FixedLocusForms.IsNoetherianRingSubmoduleCondition ∧ InvariantKernel.FixingInvolutionPair D₀ y₀ t₀ => h.1 D₀ y₀ t₀ h.2 n) c ()
+def matrixCondition_87 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : W.BoundedJacobianScaling => h n
 def subgroupSubalgebraSubmonoid := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : ValuationSubringOverCondition_4 => h n
 def CardMvPolynomialCondition_10 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : W.LamDetCondition => h n
 def matrixCondition_68 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : InvariantKernel.ForAllDataIdealCondition => h n
@@ -29,7 +29,7 @@ def matrixSubmodule_16 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h
 def submoduleContainsSpecialLinear_2 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : MvPolynomialTotalDegreeCondition_18 t₀ n w₀ => h
 def submoduleContainsSpecialLinear_3 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : SubmoduleValuationConditionCondition t₀ n w₀ => h
 end
-theorem addLePow_217 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {C a : ℕ} (p : C + 6 ≤ submoduleInProof_30) (q : a ≤ submoduleInProof_30) (k : ℕ) : ∃ c ≤ PureShimuraBounds.A (2 * k + 3) submoduleInProof_30, ∀ (X : ℕ) (L : ℝ), 0 ≤ L → (cardEqA C (X + a + ⌈L⌉₊) k : ℝ) ≤ (X + L + 2) ^ c := by
+theorem addLePow_217 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {C a : ℕ} (p : C + 6 ≤ submoduleInProof_30) (q : a ≤ submoduleInProof_30) (k : ℕ) : ∃ c ≤ PureShimuraBounds.A (2 * k + 3) submoduleInProof_30, ∀ (X : ℕ) (L : ℝ), 0 ≤ L → (cardEqA C (X + a + ⌈L⌉₊) k : ℝ) ≤ (X + L + 2) ^ c := by
   induction k with
   | zero => exact ⟨0 + (a + 1) * 1, show _ ≤ PureShimuraBounds.A 3 submoduleInProof_30 from by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun X L l => le_trans (by
       rw [cardEqA]; push_cast; linarith [Nat.ceil_lt_add_one l]) (powBoundInProof_29 (t := X + L + 2) (le_add_of_nonneg_left (by positivity)) a 0 1)⟩
@@ -45,8 +45,8 @@ theorem addLePow_217 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
 end PureShimura.AlgebraicCoordinates.T
 namespace PureShimura.AlgebraicCoordinates.T
 open Matrix PureShimura.IsAlgebraicSubringCondition_2.Q PureShimura.AlgebraicCoordinates.K
-open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition ProConditionRelativeInequalityAt existsFderivContDiff)
-open InvariantKernel (addSubgroupInProof_2 CutOutInWeightImpl)
+open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition BoundedJacobianScaling existsFderivContDiff)
+open InvariantKernel (addSubgroupInProof_2 FixingInvolutionPair)
 open InvariantKernel.J (arithmeticActionIff subMembership_6 maxIdentity)
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} {t₀ : Fin 2 → FlipCondition D₀.n ℚ} {n w₀ : ℕ}
 theorem existsSubmodule_41 {submoduleInProof_30 : ℕ} (h : ∃ c ≤ submoduleInProof_30, evalGtAddSubgroup D₀ y₀ t₀ n c w₀) : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_5 t₀ n w₀ c := by
@@ -55,7 +55,7 @@ theorem existsSubmodule_41 {submoduleInProof_30 : ℕ} (h : ∃ c ≤ submoduleI
   obtain ⟨r, z, k, v, li, sp, l, nz, q⟩ := h D ι X t a1 a2 a3 a4Impl M w B m0 maxLeMaxRightMap d
   exact ⟨r, z, ⟨li, sp⟩, k, l, v, arithmeticActionIff.1 nz.1, nz.2, fun y ⟨f, a, b, c⟩ u u' =>
     cardCondition_3 (q f y a b c u u') (le_of_eq (by norm_cast))⟩
-theorem existsSubmodule_57 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (_ : n ≤ submoduleInProof_30) (h : ∃ c ≤ submoduleInProof_30, evalGtCutOutInWeight_3 D₀ y₀ t₀ n c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, matrixConditionMatrix_6 t₀ n c := by
+theorem existsSubmodule_57 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (_ : n ≤ submoduleInProof_30) (h : ∃ c ≤ submoduleInProof_30, evalGtCutOutInWeight_3 D₀ y₀ t₀ n c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, matrixConditionMatrix_6 t₀ n c := by
   obtain ⟨c, _, -, h⟩ := h
   refine ⟨c + n ^ 2, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun s q D ι t M ⟨a1, a2, a3, a4Impl, m0, _, l, _⟩ P ⟨k, prodEqZero, v, f, nz, p⟩ => ⟨{y | subringInProof_3 D t (s 2) y ∧ v y ≠ 0},
     ⟨fun y o => o.1.choose_spec.2.2.1.1, fun j valuationEqMatrix g fg z => vanishingIdealEqIdeal_2 colIdentity fg.1.1 f.1.1 nz (h D ι _ t a1 a2 a3 a4Impl _ _ _ (s 2) _
@@ -75,7 +75,7 @@ theorem existsSubmoduleMatrixSubmodule_2 {submoduleInProof_30 : ℕ} (h : ∃ c 
     supIdentityBound (e r z b.1 b.2) (q.p 0 1 (by omega))
   obtain ⟨r, z, b, -⟩ := zp.choose_spec D ι _ t M a w 0 d
   exact ⟨w, d, le_self_add.trans (e' r z b).pos.2.2.2.2, e'⟩
-theorem existsSubmoduleMatrixSubmodule {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (zp : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_5 t₀ n w₀ c) (starIdentity_2 : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_6 t₀ n c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, matrixSubmodule_16 t₀ n w₀ c := by
+theorem existsSubmoduleMatrixSubmodule {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (zp : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_5 t₀ n w₀ c) (starIdentity_2 : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_6 t₀ n c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, matrixSubmodule_16 t₀ n w₀ c := by
   obtain ⟨c, _, zp⟩ := zp
   obtain ⟨C, _, starIdentity_2⟩ := starIdentity_2
   refine ⟨c + C, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun s q D ι t M a w P d l nz p => ?_⟩
@@ -92,7 +92,7 @@ theorem existsSubmoduleMatrixSubmodule {submoduleInProof_30 : ℕ} (factorialBou
   obtain ⟨f, f1, f2⟩ := nz y (h1.1 m)
   obtain ⟨x, e⟩ := b.2.2 f f1
   exact f2 ((e y (h1.1 m)).trans (by rw [o, dotProduct_zero]))
-theorem existsSubmodule_55 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (h : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.algAlg n c) (zp : subringMvPolynomial_4 t₀ n w₀) (em : ∃ c ≤ submoduleInProof_30, matrixSubmodule_18 t₀ n w₀ c)
+theorem existsSubmodule_55 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (h : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.algAlg n c) (zp : subringMvPolynomial_4 t₀ n w₀) (em : ∃ c ≤ submoduleInProof_30, matrixSubmodule_18 t₀ n w₀ c)
     (mvPolynomialEqDet : ∃ c ≤ submoduleInProof_30, matrixSubmodule_16 t₀ n w₀ c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, submoduleContainsSpecialLinear_2 t₀ n w₀ c := by
   obtain ⟨c, _, h⟩ := h
   obtain ⟨C, _, em⟩ := em
@@ -110,7 +110,7 @@ theorem existsSubmodule_55 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     (fun _ => supIdentityEqNone evalIdentity) fun y m => ⟨(hp y m).1.1, (hp y m).1.2, (hp y m).2⟩
   have : ((s 1 : ℝ) + s 6 + 2) ^ c ≤ s 7 := by exact_mod_cast q.p 6 7 (a := s 1 + s 6 + 2) (by omega)
   exact ⟨d, ρ, d0, W.ConsInjectiveIffLinearIndependentTheory.mono hz this, leRflMulPow mapDomainEqDegree this⟩
-theorem existsSubmodule_56 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (h : ∃ c ≤ submoduleInProof_30, matrixCondition_87 n c) (mvPolynomialEqDet : ∃ c ≤ submoduleInProof_30, matrixSubmodule_16 t₀ n w₀ c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, submoduleContainsSpecialLinear_3 t₀ n w₀ c := by
+theorem existsSubmodule_56 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (h : ∃ c ≤ submoduleInProof_30, matrixCondition_87 n c) (mvPolynomialEqDet : ∃ c ≤ submoduleInProof_30, matrixSubmodule_16 t₀ n w₀ c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, submoduleContainsSpecialLinear_3 t₀ n w₀ c := by
   obtain ⟨c, _, h⟩ := h
   obtain ⟨C, _, mvPolynomialEqDet⟩ := mvPolynomialEqDet
   refine ⟨c + C, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun s q D ι t M a w r z d e p => ?_⟩
@@ -125,7 +125,7 @@ theorem existsSubmodule_56 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨lam, h⟩ := h D r M w z (s 0) a.2.1 a.2.2.2.2.2.2.1 e r' u β (s 3) S (s 6) (Nat.cast_nonneg _) b (q.p 0 3 (by omega)) starIdentity_2
     bu.1 bu.iff hp
   exact ⟨β, lam, lamInProof_32 h le_rfl (by exact_mod_cast q.p 6 7 (a := s 0 + s 6 + 2) (by omega))⟩
-theorem existsSubmodule_49 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {S : EvenAevalIdentityValuationData} (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (b₀ : InvariantKernel.ContainsSpecialLinearImpl D₀) (zp : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_5 t₀ n w₀ c) {C₁ : ℕ} (_ : C₁ ≤ submoduleInProof_30)
+theorem existsSubmodule_49 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (b₀ : InvariantKernel.HasNonscalarCommutant D₀) (zp : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_5 t₀ n w₀ c) {C₁ : ℕ} (_ : C₁ ≤ submoduleInProof_30)
     (starIdentity_2 : matrixConditionMatrix_6 t₀ n C₁) (em : ∃ c ≤ submoduleInProof_30, matrixSubmodule_18 t₀ n w₀ c) (submoduleInProof_2 : ∃ c ≤ submoduleInProof_30, submoduleContainsSpecialLinear_2 t₀ n w₀ c) (lm : ∃ c ≤ submoduleInProof_30, submoduleContainsSpecialLinear_3 t₀ n w₀ c) :
     ∃ C ≤ PureShimuraBounds.A 5 submoduleInProof_30, C₁ ≤ C ∧ ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C := by
   obtain ⟨c, _, zp⟩ := zp
@@ -139,7 +139,7 @@ theorem existsSubmodule_49 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨w, d, lw, e⟩ := em r q.totalDegreeIffEval D ι t M a
   obtain ⟨m, z, b, p⟩ := zp D ι _ t M a w (r 7) d
   have ez := e m z b
-  have finsuppStrictBound := ez.pos.2.2.2.1
+  have argumentInProof_399 := ez.pos.2.2.2.1
   have := ez.pos.2.2.2.2
   have := q.submatrixIdentity 0 1
   have := q.submatrixIdentity 1 2
@@ -163,10 +163,10 @@ theorem existsSubmodule_49 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     have := hBp.pos.2.2.2.2
     replace p' : TotalDegreeCondition D t M (s 7) (r 2) fun y => CardCondition (s 8) (z' y) := p'.instMaxInProof dvd_rfl le_rfl k2Impl fun y m h =>
       cardCondition_3 (h (supIdentityEqNone hBp m)) (Nat.cast_le.2 (q'.p 7 8 (by omega)))
-    obtain ⟨δ, ρ, δ0, -, mapDomainEqDegree⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ finsuppStrictBound d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
+    obtain ⟨δ, ρ, δ0, -, mapDomainEqDegree⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ argumentInProof_399 d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
       (fun f => ez.int M w f a.2.2.2.2.1) ((p.depGt colIdentity (p'.instMaxInProof dvd_rfl (g 7) le_rfl fun _ _ => id)).instMaxInProof dvd_rfl le_rfl
         (show _ ≤ r 3 by omega) fun y _ h => ⟨cardCondition_3 h.1 (Nat.cast_le.2 (g 8)), h.2⟩)
-    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) mapDomainEqDegree δ0 finsuppStrictBound (by positivity) m h))
+    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) mapDomainEqDegree δ0 argumentInProof_399 (by positivity) m h))
       (by exact_mod_cast (show s 9 + w * s 8 ≤ s 10 by omega))
   obtain ⟨A, h1, h2⟩ := starIdentity_2 _ (q.mvPolynomialPolynomial_2 2).totalDegreeIffEval D ι t M a2 _ (p.instMaxInProof dvd_rfl (show r 4 ≤ _ by omega) le_rfl fun _ _ => id)
   refine ⟨w, m, z, d, logDetEqMax D M w m z _ A _ (InvariantKernel.J.factorialBound b₀ a.2.2.1) ez b.2 (lamImp h1 (show _ ≤ r 2 by omega)) h2, fun s q' l => ?_⟩
@@ -180,11 +180,11 @@ end PureShimura.AlgebraicCoordinates.T
 namespace PureShimura.AlgebraicCoordinates.T
 open Matrix PureShimura.IsAlgebraicSubringCondition_2.Q PureShimura.AlgebraicCoordinates.K
 open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition matrixInProof_7 MvPolynomialAnalyticOnNhdCondition LamDetCondition EtaleCoordinates)
-open InvariantKernel (CutOutInWeightImpl)
+open InvariantKernel (FixingInvolutionPair)
 open InvariantKernel.J (arithmeticActionIff)
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} {t₀ : Fin 2 → FlipCondition D₀.n ℚ} {n w₀ C₀ : ℕ} {S : EvenAevalIdentityValuationData}
-theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (colIdentity : ElimMvPolynomialCondition) (aevalMemSubmodule : MvPolynomialAnalyticOnNhdCondition S) (hk : ∃ c ≤ submoduleInProof_30, CardMvPolynomialCondition_10 n c) (avImpl : ∃ c ≤ submoduleInProof_30, evalGtCutOutInWeight D₀ y₀ t₀ n c)
-    (mulIdentity_9 : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_4 n c) (cut : CutOutInWeightImpl D₀ y₀ t₀) (submoduleInProof_2 : ∃ c ≤ submoduleInProof_30, submoduleContainsSpecialLinear_2 t₀ n w₀ c) (_ : C₀ ≤ submoduleInProof_30) (valuationLtOne : ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C₀) : ∃ C ≤ PureShimuraBounds.A 5 submoduleInProof_30, C₀ ≤ C ∧ ∀ s, subalgebraInProof_3 C s → ∀ D ι t M w r (z : _ → Fin r → ℂ) D' ι' t' M' w' r' (z' : _ → Fin r' → ℂ)
+theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (colIdentity : ElimMvPolynomialCondition) (aevalMemSubmodule : MvPolynomialAnalyticOnNhdCondition S) (hk : ∃ c ≤ submoduleInProof_30, CardMvPolynomialCondition_10 n c) (avImpl : ∃ c ≤ submoduleInProof_30, evalGtCutOutInWeight D₀ y₀ t₀ n c)
+    (mulIdentity_9 : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_4 n c) (cut : FixingInvolutionPair D₀ y₀ t₀) (submoduleInProof_2 : ∃ c ≤ submoduleInProof_30, submoduleContainsSpecialLinear_2 t₀ n w₀ c) (_ : C₀ ≤ submoduleInProof_30) (valuationLtOne : ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C₀) : ∃ C ≤ PureShimuraBounds.A 5 submoduleInProof_30, C₀ ≤ C ∧ ∀ s, subalgebraInProof_3 C s → ∀ D ι t M w r (z : _ → Fin r → ℂ) D' ι' t' M' w' r' (z' : _ → Fin r' → ℂ)
       (E : Dt) p q, AdImpl t₀ n D ι (s 0) t M → TwoFamGenSymData w₀ S C₀ D t M (s 0) w z → AdImpl t₀ n D' ι' (s 0) t' M' →
       TwoFamGenSymData w₀ S C₀ D' t' M' (s 0) w' z' → 0 < D.n / D'.n → IsStarProjectionCondition E → E.n = D.n → PrimeMatrixCondition D' E p 1 (s 1) →
       (∀ finrankEqLinearMap y, matrixInProof_7 E p t' finrankEqLinearMap → subringInProof_3 D' t' (s 11) y → subringInProof_3 E finrankEqLinearMap (s 12) (aevalIff_2 p y)) → 0 < q → q ≤ s 1 → ∃ m, 0 < m ∧ m ≤ s 2 ∧
@@ -236,7 +236,7 @@ theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
   simp only [eeImpl] at isHomogeneousIdentity it
   generalize D.n / D'.n = e at e0 le isHomogeneousIdentity it ⊢
   obtain ⟨-, -, -, hCardPos, hCardPos_2⟩ := cardInProof_2.pos
-  obtain ⟨-, -, -, finsuppStrictBound, hPosInProof_3⟩ := eD.pos
+  obtain ⟨-, -, -, argumentInProof_399, hPosInProof_3⟩ := eD.pos
   obtain ⟨-, -, -, hNormIdentity_3, hPosInProof_2⟩ := hLeRfl_6.pos
   have m1 := Q.m 5 6 (a := M') (b := 3 * q') (by omega) (by omega)
   have prodEqMul := Q.m 2 3 (a := e) (b := heightOneSpectrum_37) (by omega) (by omega)
@@ -277,8 +277,8 @@ theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
   have lb : ((s 2 : ℝ) + s 18 + Real.log ((q * N * matrixInProof_10 : ℕ) * ν) + 2) ^ c₁ ≤ s' 3 := by
     have k1Impl := Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le primeWittVector)
     have k2Impl := Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le vIdentity_4)
-    generalize (isKillingDistinct D.L ℤ).det.natAbs = a at placeMax_2 k1Impl
-    generalize (isKillingDistinct E.L ℤ).det.natAbs = b at placeMax_2 k2Impl
+    generalize (killingMatrix D.L ℤ).det.natAbs = a at placeMax_2 k1Impl
+    generalize (killingMatrix E.L ℤ).det.natAbs = b at placeMax_2 k2Impl
     have b1Impl := Q.m 1 2 (a := a) (b := b) (by omega) (by omega)
     have b2Impl := Q.m 2 3 (a := a * b) (b := M * 3) (by omega) (by omega)
     have b3Impl := Q.p 0 1 (a := D.n) (c := 2) (by omega)
@@ -312,8 +312,8 @@ theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
   rw [show heightOneSpectrum_37 * (e * w) = w * (e * heightOneSpectrum_37) by ring]
   exact ⟨_, (submoduleInProof_44 D').mul_mem ((submoduleInProof_44 D').smul_mem ((submoduleInProof_44 D').pow_mem hj w) ρ') (bijPullIffGt L.lieInProof_3 L.lieInProof_6 c' subalgebraMatrixOfReal
     (L.matrixIdentity_14 ⟨bp'.2.2.1, bp'.2.2.2.1⟩) bp'.2.2.2.1 hj'),
-    leRflMulPow (mulCommLeOfEq (leRflMulPow SpanBoundArithmeticActionCondition lb) (leRflMulPow T2Impl expLeNorm) z2Impl z1Impl hCardPos finsuppStrictBound hNormIdentity_3 (mul_pos e0 hCardPos)) linearIndependentInProof_56⟩
-theorem submoduleInProof_234 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (aevalMemSubmodule : MvPolynomialAnalyticOnNhdCondition S) (cut : CutOutInWeightImpl D₀ y₀ t₀) (ln : n ≤ submoduleInProof_30) (d₀ : D₀.n ≤ n)
+    leRflMulPow (mulCommLeOfEq (leRflMulPow SpanBoundArithmeticActionCondition lb) (leRflMulPow T2Impl expLeNorm) z2Impl z1Impl hCardPos argumentInProof_399 hNormIdentity_3 (mul_pos e0 hCardPos)) linearIndependentInProof_56⟩
+theorem submoduleInProof_234 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (aevalMemSubmodule : MvPolynomialAnalyticOnNhdCondition S) (cut : FixingInvolutionPair D₀ y₀ t₀) (ln : n ≤ submoduleInProof_30) (d₀ : D₀.n ≤ n)
     (zp : ∃ c ≤ submoduleInProof_30, evalGtAddSubgroup D₀ y₀ t₀ n c w₀) (em : ∃ c ≤ submoduleInProof_30, evalGtCutOutInWeight_2 D₀ y₀ t₀ n w₀ c) (starIdentity_2 : ∃ c ≤ submoduleInProof_30, evalGtCutOutInWeight_3 D₀ y₀ t₀ n c)
     (avImpl : ∃ c ≤ submoduleInProof_30, evalGtCutOutInWeight D₀ y₀ t₀ n c) (la : ∃ c ≤ submoduleInProof_30, matrixCondition_87 n c) (ch : ∃ c ≤ submoduleInProof_30, subgroupSubalgebraSubmonoid n c) (hk : ∃ c ≤ submoduleInProof_30, CardMvPolynomialCondition_10 n c)
     (re : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.algAlg n c) (fa : ∃ c ≤ submoduleInProof_30, matrixCondition_68 n c) (mulIdentity_9 : ∃ c ≤ submoduleInProof_30, matrixConditionMatrix_4 n c) : PureShimuraBounds.NumberFieldFullCondition.submoduleInProof_61 S D₀ n (PureShimuraBounds.A 99 submoduleInProof_30) := by

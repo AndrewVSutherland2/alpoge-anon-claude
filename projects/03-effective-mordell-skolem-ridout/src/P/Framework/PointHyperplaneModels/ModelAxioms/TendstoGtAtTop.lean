@@ -11,21 +11,21 @@ namespace ArithmeticProofFramework.ResidueGeometry.PairSmulSmulIffPairAddSmulAdd
 open RadialMetricAction IsCompleteCAT0
 variable {X : Type*} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {n n' : X} {x : ℕ → X}
 
-theorem evalIffSucc (o : n ⊞₂ n' = 0) {k : ℕ} (h : ∀ i < k, IdealIndRenameBindData n n' (x i)) : IdealIndRenameBindData n n' (succAddIdentity x k) := by
+theorem evalIffSucc (o : n ⊞₂ n' = 0) {k : ℕ} (h : ∀ i < k, ConePairingsCancelAt n n' (x i)) : ConePairingsCancelAt n n' (succAddIdentity x k) := by
   induction k with
   | zero => exact evalIff_2 n n'
-  | succ k ih => exact IdealIndRenameBindData.box o (ih fun i hi => h i (by omega)) (h k (by omega))
+  | succ k ih => exact ConePairingsCancelAt.box o (ih fun i hi => h i (by omega)) (h k (by omega))
 
-theorem matrixEqZero_76 (o : n ⊞₂ n' = 0) {k : ℕ} (h : ∀ i < k, IdealIndRenameBindData n n' (x i)) (h0 : ∀ i < k, conePairing n (x i) = 0) :
+theorem matrixEqZero_76 (o : n ⊞₂ n' = 0) {k : ℕ} (h : ∀ i < k, ConePairingsCancelAt n n' (x i)) (h0 : ∀ i < k, conePairing n (x i) = 0) :
     conePairing n (succAddIdentity x k) = 0 := by
   induction k with
   | zero => exact matrixEqZero n
   | succ k ih =>
-    rw [succAddIdentity, IdealIndRenameBindData.matrixIdentity_15 o (evalIffSucc o fun i hi => h i (by omega)) (h k (by omega)),
+    rw [succAddIdentity, ConePairingsCancelAt.matrixIdentity_15 o (evalIffSucc o fun i hi => h i (by omega)) (h k (by omega)),
       ih (fun i hi => h i (by omega)) fun i hi => h0 i (by omega), h0 k (by omega), add_zero]
 
 theorem powIdentity_134 {x' : ℕ → X} {r : ℝ} (o : ∀ i, x i ⊞₂ x' i = 0) (hr : ∀ i, radius (x i) = r)
-    (h : ∀ i k, i < k → IdealIndRenameBindData (x k) (x' k) (x i) ∧ conePairing (x k) (x i) = 0) (k : ℕ) : radius (succAddIdentity x k) ^ 2 = r ^ 2 * k := by
+    (h : ∀ i k, i < k → ConePairingsCancelAt (x k) (x' k) (x i) ∧ conePairing (x k) (x i) = 0) (k : ℕ) : radius (succAddIdentity x k) ^ 2 = r ^ 2 * k := by
   induction k with
   | zero => simp [succAddIdentity]
   | succ k ih =>
@@ -34,13 +34,13 @@ theorem powIdentity_134 {x' : ℕ → X} {r : ℝ} (o : ∀ i, x i ⊞₂ x' i =
     push_cast
     ring
 
-theorem succStepConditionGe (o : n ⊞₂ n' = 0) (h : ∀ i, IdealIndRenameBindData n n' (x i)) (k : ℕ) :
+theorem succStepConditionGe (o : n ⊞₂ n' = 0) (h : ∀ i, ConePairingsCancelAt n n' (x i)) (k : ℕ) :
     succAddIdentity (fun i => x i ⊞₂ n) k = succAddIdentity x k ⊞₂ (k : ℝ≥0) • n := by
   induction k with
   | zero => simp [succAddIdentity]
   | succ k ih =>
     have comapBoundZeroLeOneLe := evalIffSucc o fun i (_ : i < k) => h i
-    rw [succAddIdentity, succAddIdentity, ih, IdealIndRenameBindData.elimBoxEq_2 (valueEqZero_12 o k) o (comapBoundZeroLeOneLe.stepCondition k) ((h k).stepCondition k) comapBoundZeroLeOneLe (h k)
+    rw [succAddIdentity, succAddIdentity, ih, ConePairingsCancelAt.elimBoxEq_2 (valueEqZero_12 o k) o (comapBoundZeroLeOneLe.stepCondition k) ((h k).stepCondition k) comapBoundZeroLeOneLe (h k)
       ((matrixIdentitySmul o).smul k), Nat.cast_succ, ← addIdentity_5, one_smul]
 
 theorem succDivLeOneGt (c : ℝ≥0) (x : ℕ → X) (k : ℕ) : distLimUnder (fun i => c • x i) k = c • distLimUnder x k := by
@@ -49,7 +49,7 @@ theorem succDivLeOneGt (c : ℝ≥0) (x : ℕ → X) (k : ℕ) : distLimUnder (f
   | succ k ih => rw [distLimUnder, distLimUnder, ih, RadialMetricAction.isometrySmulClosureEq _ _ _ ⟨by positivity, by
       rw [div_le_one (by positivity)]; linarith [Nat.cast_nonneg (α := ℝ) k]⟩]
 
-theorem tendstoGtAtTop_52 (o : n ⊞₂ n' = 0) (h : ∀ i, IdealIndRenameBindData n n' (x i)) {C : ℝ}
+theorem tendstoGtAtTop_52 (o : n ⊞₂ n' = 0) (h : ∀ i, ConePairingsCancelAt n n' (x i)) {C : ℝ}
     (hC : ∀ k, radius (succAddIdentity x k) ^ 2 = C * k) (c : ℝ≥0) :
     Tendsto (distLimUnder fun i => c • (x i ⊞₂ n)) atTop (𝓝 (c • n)) := by
   have mean : ∀ k, distLimUnder (fun i => x i ⊞₂ n) k = n ⊞₂ distLimUnder x k := fun k => by

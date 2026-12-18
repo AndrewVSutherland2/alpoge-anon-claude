@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.CellHeightBounds.MaximalCells
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 
 open Polynomial
 
@@ -314,4 +314,4 @@ theorem hcoefComap : ValuationSubringPolynomialCondition_3 := by
       _ < 1 := by rw [mul_one, Valuation.map_sub_swap]; exact ha1Impl
   · exact ha2Impl
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

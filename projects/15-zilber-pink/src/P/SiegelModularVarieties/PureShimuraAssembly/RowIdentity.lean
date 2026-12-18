@@ -7,10 +7,10 @@ open Matrix Complex Filter Topology Metric SymplecticEmbeddingZilberPink.B PureS
 
 variable {n : ℕ} {L : LieLattice n}
 
-lemma powIdentity_1139 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) : (1 + (2 : ℝ) • ad L ℝ y ^ 2) * ad L ℝ y = -ad L ℝ y := by
+lemma powIdentity_1139 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) : (1 + (2 : ℝ) • ad L ℝ y ^ 2) * ad L ℝ y = -ad L ℝ y := by
   rw [add_mul, one_mul, Matrix.smul_mul, ← pow_succ, h.1]
   module
-lemma powEqOne_51 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) : (1 + (2 : ℝ) • ad L ℝ y ^ 2) * (1 + (2 : ℝ) • ad L ℝ y ^ 2) = 1 := by
+lemma powEqOne_51 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) : (1 + (2 : ℝ) • ad L ℝ y ^ 2) * (1 + (2 : ℝ) • ad L ℝ y ^ 2) = 1 := by
   have e : (1 + (2 : ℝ) • ad L ℝ y ^ 2) * ad L ℝ y ^ 2 = -ad L ℝ y ^ 2 :=
     (congrArg _ (pow_two _)).trans (by rw [← mul_assoc, powIdentity_1139 h, neg_mul, pow_two])
   rw [mul_add, mul_one, Matrix.mul_smul, e, smul_neg, add_neg_cancel_right]
@@ -45,22 +45,22 @@ theorem subgroupZMod_3 (u1 : U1Impl) : SubringSubmoduleConditionCondition_2 := b
     have p : fderiv ℝ c.pt v w ∈ Lie.pp D.L (c.pt v) := idealIffPow.2 (by
       have := c.cr v h (I • w)
       rwa [c.cr v h w, mulVec_neg, neg_neg, smul_smul, I_mul_I, neg_one_smul, map_neg, eq_comm] at this)
-    have e1 := ((u1 ℝ _ c.Ω).1 _ _ _ (fun v => ((-2 : ℝ) • isKillingDistinct D.L ℝ) * ad D.L ℝ (c.pt v)) (fun v => ad D.L ℝ (c.pt v))
+    have e1 := ((u1 ℝ _ c.Ω).1 _ _ _ (fun v => ((-2 : ℝ) • killingMatrix D.L ℝ) * ad D.L ℝ (c.pt v)) (fun v => ad D.L ℝ (c.pt v))
       (fun i j v h => (AnalyticAtAnalyticAtFunSumCondition.const _).mul (aE v h) i j) fun i j v h => aE v h i j).2 v h w
     rw [show matrixInProof_35 ℝ (fun v => ad D.L ℝ (c.pt v)) v w = ad D.L ℝ _ from dl (matrixInProof_14 D.L ℝ) v h w,
-      show matrixInProof_35 ℝ (fun v => ((-2 : ℝ) • isKillingDistinct D.L ℝ) * ad D.L ℝ (c.pt v)) v w = ((-2 : ℝ) • isKillingDistinct D.L ℝ) * ad D.L ℝ _ from
+      show matrixInProof_35 ℝ (fun v => ((-2 : ℝ) • killingMatrix D.L ℝ) * ad D.L ℝ (c.pt v)) v w = ((-2 : ℝ) • killingMatrix D.L ℝ) * ad D.L ℝ _ from
         dl (LinearMap.mulLeft ℝ _ ∘ₗ matrixInProof_14 D.L ℝ) v h w] at e1
     have e2 : matrixInProof_35 ℝ (fun v => D.summableGtExp (c.pt v)) v w =
-        matrixInProof_35 ℝ (fun v => ((-2 : ℝ) • isKillingDistinct D.L ℝ) * ad D.L ℝ (c.pt v) * ad D.L ℝ (c.pt v)) v w := by
-      rw [show (fun v => D.summableGtExp (c.pt v)) = fun v => -isKillingDistinct D.L ℝ + ((-2 : ℝ) • isKillingDistinct D.L ℝ) * ad D.L ℝ (c.pt v) *
+        matrixInProof_35 ℝ (fun v => ((-2 : ℝ) • killingMatrix D.L ℝ) * ad D.L ℝ (c.pt v) * ad D.L ℝ (c.pt v)) v w := by
+      rw [show (fun v => D.summableGtExp (c.pt v)) = fun v => -killingMatrix D.L ℝ + ((-2 : ℝ) • killingMatrix D.L ℝ) * ad D.L ℝ (c.pt v) *
         ad D.L ℝ (c.pt v) from funext fun v => by
           rw [Dt.summableGtExp, mul_add, mul_one, Matrix.mul_smul, pow_two, mul_assoc, Matrix.smul_mul, neg_add, neg_smul]]
       exact Matrix.ext fun i j => DFunLike.congr_fun (fderiv_const_add (𝕜 := ℝ) (x := v) (f := fun v =>
-        ((-2 : ℝ) • isKillingDistinct D.L ℝ * ad D.L ℝ (c.pt v) * ad D.L ℝ (c.pt v) : FlipCondition D.n ℝ) i j) ((-isKillingDistinct D.L ℝ) i j)) w
+        ((-2 : ℝ) • killingMatrix D.L ℝ * ad D.L ℝ (c.pt v) * ad D.L ℝ (c.pt v) : FlipCondition D.n ℝ) i j) ((-killingMatrix D.L ℝ) i j)) w
     have e3Impl : matrixInProof_35 ℝ (fun v => (2 : ℝ) • ad D.L ℝ (c.pt v)) v (I • w) = (2 : ℝ) • matrixInProof_14 D.L ℝ _ :=
       dl ((2 : ℝ) • matrixInProof_14 D.L ℝ) v h (I • w)
     refine (e2.trans e1).trans (Eq.trans ?_ (congrArg (D.summableGtExp (c.pt v) * ·) e3Impl).symm)
-    rw [c.cr v h, map_neg, ← matrixIdentity_13, mulIdentity_3, Dt.summableGtExp, Matrix.mul_smul, neg_mul_neg, mul_assoc (isKillingDistinct D.L ℝ), mul_sub,
+    rw [c.cr v h, map_neg, ← matrixIdentity_13, mulIdentity_3, Dt.summableGtExp, Matrix.mul_smul, neg_mul_neg, mul_assoc (killingMatrix D.L ℝ), mul_sub,
       ← mul_assoc _ (ad D.L ℝ (c.pt v)), powIdentity_1139 y, ← mul_assoc _ (ad D.L ℝ (fderiv ℝ c.pt v w)), powIdentity_189 y p, neg_mul (_ * _),
       mul_assoc (ad D.L ℝ (fderiv ℝ c.pt v w)), powIdentity_1139 y]
     simp only [mul_sub, mul_neg, neg_mul, Matrix.smul_mul, mul_assoc]
@@ -69,23 +69,23 @@ theorem subgroupZMod_3 (u1 : U1Impl) : SubringSubmoduleConditionCondition_2 := b
     rw [submoduleIdentity_12 γ h]
     change (cardIdentity_2 (ρ γ))ᵀ * D.summableGtExp (c.pt (a γ v)) * cardIdentity_2 (ρ γ) = D.summableGtExp (c.pt v)
     rw [(aMemIntermediateField.1 γ v).1, (aMemIntermediateField.1 γ v).2, (c.bij.2 _ (arithmeticActionMembership g (c.bij.1 v h).1)).2.1]
-    change (idealIdentity ℝ γ.1)ᵀ * -(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ (idealIdentity ℝ γ.1 *ᵥ c.pt v) ^ 2)) * idealIdentity ℝ γ.1 = _
+    change (idealIdentity ℝ γ.1)ᵀ * -(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ (idealIdentity ℝ γ.1 *ᵥ c.pt v) ^ 2)) * idealIdentity ℝ γ.1 = _
     rw [mul_neg, neg_mul, ← mul_assoc, mul_assoc _ _ (idealIdentity ℝ γ.1), add_mul, Matrix.smul_mul,
       ← (SemiconjBy.pow_right (idealIdentityIdentity_3 g (c.pt v)) 2).eq, one_mul, mul_add, Matrix.mul_smul, ← mul_assoc, idealIdentityIdentity_4 g, Dt.summableGtExp,
       mul_add, mul_one, Matrix.mul_smul]
   · obtain ⟨C, k, h⟩ := subringInProof_42 D (fun u => c.pt (β u)) (fun u hu => (c.bij.1 _ (m hu)).1)
       (AnalyticOnNhd.congr idealMembership_2 (fun u hu => (natDegreeNeEval c.B.mulVecLin _).comp (hβ u hu)) fun u hu => (submatrixEqMatrix c (m hu)).symm)
-    obtain ⟨A, A0Impl, hA⟩ := distBound_4 D.L (-isKillingDistinct D.L ℝ) 1
-    obtain ⟨B, constantZeroImpl, hB⟩ := distBound_4 D.L (-1) (isKillingDistinct D.L ℝ)⁻¹
+    obtain ⟨A, A0Impl, hA⟩ := distBound_4 D.L (-killingMatrix D.L ℝ) 1
+    obtain ⟨B, argumentInProof_141, hB⟩ := distBound_4 D.L (-1) (killingMatrix D.L ℝ)⁻¹
     refine ⟨(A + B) * (1 + C ^ 2), k * 2, fun u hu i j => ?_⟩
     have y := yMemPts_2 (c.bij.1 _ (m hu)).1
-    have b : 1 + ‖c.pt (β u)‖ ^ 2 ≤ (1 + C ^ 2) * zilberPinkHeightsIdentity u ^ (k * 2) := by
+    have b : 1 + ‖c.pt (β u)‖ ^ 2 ≤ (1 + C ^ 2) * halfPlaneWeight u ^ (k * 2) := by
       rw [add_mul, one_mul, pow_mul, ← mul_pow]
       exact add_le_add (one_le_pow₀ (one_le_pow₀ (logBound_2 hu))) (pow_le_pow_left₀ (norm_nonneg _) (h u hu) 2)
     change |D.summableGtExp (c.pt (β u)) i j| ≤ _ ∧ |(D.summableGtExp (c.pt (β u)))⁻¹ i j| ≤ _
-    rw [inv_eq_left_inv (B := -1 * (1 + (2 : ℝ) • ad D.L ℝ (c.pt (β u)) ^ 2) * (isKillingDistinct D.L ℝ)⁻¹) (by
+    rw [inv_eq_left_inv (B := -1 * (1 + (2 : ℝ) • ad D.L ℝ (c.pt (β u)) ^ 2) * (killingMatrix D.L ℝ)⁻¹) (by
       rw [Dt.summableGtExp, neg_one_mul, neg_mul, neg_mul_neg, mul_assoc, nonsing_inv_mul_cancel_left _ _ (detNeZero D.mem).isUnit,
-        powEqOne_51 y]), Dt.summableGtExp, ← neg_mul, ← mul_one (-isKillingDistinct D.L ℝ * _), mul_assoc (A + B)]
+        powEqOne_51 y]), Dt.summableGtExp, ← neg_mul, ← mul_one (-killingMatrix D.L ℝ * _), mul_assoc (A + B)]
     exact ⟨(hA _ i j).trans (mul_le_mul (by linarith) b (by positivity) (by positivity)),
       (hB _ i j).trans (mul_le_mul (by linarith) b (by positivity) (by positivity))⟩
 

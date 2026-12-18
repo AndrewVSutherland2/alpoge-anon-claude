@@ -176,7 +176,7 @@ theorem emptyLeLog [Fintype W] (hΦ : NodePolynomialCondition F.toTensorValuatio
   have gLePow := polynomialIdentity_21 F (D.elimPos_2 y) (isLeftInProof_4 t T T₀ s) (fun _ => inlInr_78) (fun b h => some (sizeZMod t h b))
     (isLeftIdentity hD) hsub flagInProof
   simp only [inrEqXIdentity, xIdentityIdentity] at gLePow
-  have isDedekindDomainHeightOneSpectrum := mul_nonpos_of_nonpos_of_nonneg
+  have argumentInProof_181 := mul_nonpos_of_nonpos_of_nonneg
     (sum_nonpos (s := univ) fun b _ => sub_nonpos.2 (xIdentityBound (r := fun q => mulEqZero D q = b) hD fun _ h => h))
     (Real.log_natCast_nonneg (Fintype.card (Option (Lst Z₀ W₀ t))))
   have v6 : F.val (labelledTensor (mvPolynomialLeCard t Z₀ V) (D.elimPos_2 y)) =

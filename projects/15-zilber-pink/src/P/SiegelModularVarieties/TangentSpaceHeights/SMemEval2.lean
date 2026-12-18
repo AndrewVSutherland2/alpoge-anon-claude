@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties OptimalSubvarieties SiegelModularVarieties.IntegralClosureBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower E Le)
+open SiegelOptimalBounds (IsLarge iteratedTower E Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht logDiscr_2 submoduleInProof_3)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 
@@ -31,13 +31,13 @@ theorem finrankIdentity_109 [CharZero F] {y : Φ → F} (h : mvPolynomialInProof
     exact ⟨⟨_, submoduleBound_103 h.le subset_rfl a⟩, rfl⟩
 end
 
-theorem logBound_15 {X K j K' : ℕ} {h S B : ℝ} (hX : ContainsSpecialLinearImpl X) (a : h ≤ iteratedTower K (iteratedTower j X) * S) (b : S ≤ iteratedTower 3 X * B) (constantZeroImpl : 0 ≤ B)
+theorem logBound_15 {X K j K' : ℕ} {h S B : ℝ} (hX : IsLarge X) (a : h ≤ iteratedTower K (iteratedTower j X) * S) (b : S ≤ iteratedTower 3 X * B) (argumentInProof_141 : 0 ≤ B)
     (l : K + j + 4 ≤ K') : h ≤ iteratedTower K' X * B := by
   have : iteratedTower K (iteratedTower j X) * iteratedTower 3 X ≤ iteratedTower K' X := ((Le.mul (j := K + j + 3) (fun _ => (SiegelOptimalBounds.addIdentity_19 _ _ _).trans_le
     (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by omega) X)) fun _ => SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by omega) X) hX).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe l X)
   refine (a.trans (mul_le_mul_of_nonneg_left b (Nat.cast_nonneg _))).trans ?_
   rw [← mul_assoc, ← Nat.cast_mul]
-  exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 this) constantZeroImpl
+  exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 this) argumentInProof_141
 
 theorem uEqZero_12 {g r M n : ℕ} {k : snocLast} {X α : Type} [Fintype X] {D : EncArrTopEncData g r M k X α} {W : Submodule k (D.expSymElim → k)}
     {d : Fin n → D.expSymElim → k} (hn : n = Module.finrank k W) (hd : ∀ i, d i ∈ W) (b : D.MvPolynomialMemEvalIsPrimeData d) {u} (hu : u ∈ W)
@@ -54,7 +54,7 @@ theorem uEqZero_12 {g r M n : ℕ} {k : snocLast} {X α : Type} [Fintype X] {D :
   exact congrArg Subtype.val ((injective_iff_map_eq_zero f).1 this ⟨u, hu⟩ (funext fun j => by simp [f, EncArrTopEncData.submoduleInProof, h0]))
 
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower in
-theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20)) (t0 : SubringMvPolynomialCondition_4) (i2Impl : SubringCardCondition_3) (t2 : SubringRangeCondition) (en : SubfieldAddSubmonoidCondition) (mulBoundInProof : ArtinLSeriesImpl) (constantCoeffEqAdd : AddSubgroupRowCondition) : SubringPullCondition := by
+theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20)) (t0 : SubringMvPolynomialCondition_4) (i2Impl : SubringCardCondition_3) (t2 : SubringRangeCondition) (en : SubfieldAddSubmonoidCondition) (mulBoundInProof : SmallTangentVectorOrBasis) (constantCoeffEqAdd : AddSubgroupRowCondition) : SubringPullCondition := by
   intro g r M k _ X α _ _ _ _ D N _ ok _ t hW
   obtain ⟨p1, p2, -⟩ := logDiscrNonneg k hW
   have p3Impl : (1 : ℝ) ≤ Module.finrank ℚ k := Nat.one_le_cast.2 Module.finrank_pos
@@ -70,7 +70,7 @@ theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iter
   have submoduleInProof_35 : N ≤ n := hn ▸ SiegelOptimalBounds.xBound 9 N
   have grImpl : ∀ {X : ℕ} {a b B : ℝ}, n ≤ X → a + (logDiscr_2 k + t + Module.finrank ℚ k) ≤ B → 0 ≤ B → b ≤ iteratedTower 9 N * B →
       a + b + (logDiscr_2 k + t + Module.finrank ℚ k) ≤ iteratedTower 3 X * B := fun {X a b B} l h1 h2 h3 => by
-    have : ((1 + n : ℕ) : ℝ) ≤ iteratedTower 3 X := Nat.cast_le.2 ((show Le 3 X (1 + n) by with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .mvPolynomialOfNat (by omega)) ((hN.mono submoduleInProof_35).mono l))
+    have : ((1 + n : ℕ) : ℝ) ≤ iteratedTower 3 X := Nat.cast_le.2 ((show Le 3 X (1 + n) by with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .of_le_65536' (by omega)) ((hN.mono submoduleInProof_35).mono l))
     rw [← hn] at h3
     push_cast at this
     nlinarith
@@ -110,11 +110,11 @@ theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iter
     have ofNatCond : Fintype.card (γ ⊕ D.expSymElim) ≤ n := by rw [Fintype.card_sum]; omega
     refine (existsNumberFieldMvPolynomial matrixInProof_17 hW (κ := κ) (x := D.x) id (K := b + 17) ((hN.mono submoduleInProof_35).mono instProperSpaceMatrix) ofNatCond instProperSpaceMatrix
       (fun v _ e => by simpa using e) fun X Y B x1 s fr hB => ?_).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2
-        (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe ((show Le 99 a _ by rw [hb]; with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .mvPolynomialOfNat (by omega)) ((hN.mono submoduleInProof_35).mono sumLeMul)) P)) (by linarith [ht0Impl κ]))
+        (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe ((show Le 99 a _ by rw [hb]; with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .of_le_65536' (by omega)) ((hN.mono submoduleInProof_35).mono sumLeMul)) P)) (by linarith [ht0Impl κ]))
     have toExtInProof := instProperSpaceMatrix.trans x1
     have l := SiegelOptimalBounds.xBound 4 X
     have B1Impl : ht κ + 1 ≤ B := by linarith
-    have constantZeroImpl : 0 ≤ B := by linarith [ht0Impl κ]
+    have argumentInProof_141 : 0 ≤ B := by linarith [ht0Impl κ]
     replace rk := (Submodule.finrank_mono (submoduleBound_103 (x := D.x) (x1.trans l) (subset_refl (Set.range κ)))).trans_lt rk
     have matrixInProof_26 := t0 _ _ _ k _ _ _ D N κ ok hκ X Y (submoduleInProof_35.trans toExtInProof) s
     by_cases z : submoduleInProof_86 (iteratedTower 4 X) κ D.x = ⊥
@@ -128,8 +128,8 @@ theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iter
       have z0 : (0 : k) ∈ Set.range (Sum.elim κ (D.rangeIdentity_3 δ)) := pderivGt _ _ (hκ ⟨.inr (some (2, D.c₀.1 none)), rfl⟩)
       refine logBound_15 s.factorialBound (fin _ (Sum.elim κ (D.rangeIdentity_3 δ)) _ _ δ Δ 0 (hκ.trans (pderivGt _ _)) (by
         rw [d3, mulLePow]; rintro _ (⟨_, rfl⟩ | ⟨_, rfl⟩) <;> exact z0) (by rw [Fintype.card_sum]; omega) (toExtInProof.trans l) rk
-        (submoduleBound_103 le_rfl (pderivGt _ _)) d1 d2 hΔ fun φ h => funext fun j => ?_) (by rw [elimEqAdd_6]; exact grImpl toExtInProof hB constantZeroImpl valuationIdentity_8) constantZeroImpl (by omega)
-      have := h _ ((subringInProof_67 (.inr (.inr j)) (.inl (.inr j))).mono (le_trans (by norm_num) (s.factorialBound.mapDomainEqDegree 4))) (by simp)
+        (submoduleBound_103 le_rfl (pderivGt _ _)) d1 d2 hΔ fun φ h => funext fun j => ?_) (by rw [elimEqAdd_6]; exact grImpl toExtInProof hB argumentInProof_141 valuationIdentity_8) argumentInProof_141 (by omega)
+      have := h _ ((subringInProof_67 (.inr (.inr j)) (.inl (.inr j))).mono (le_trans (by norm_num) (s.factorialBound.iteratedTower 4))) (by simp)
       rw [subEqEval_2, polynomialEqZero, polynomialEqZero] at this
       exact (sub_zero _).symm.trans this
     choose Δ hΔ using fun i => matrixInProof_26 _ (d2 i)
@@ -144,9 +144,9 @@ theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iter
     have cc : Fintype.card ((γ ⊕ elimAddCases g r M) ⊕ D.expSymElim ⊕ D.Φ) ≤ n := by
       rw [Fintype.card_sum, Fintype.card_sum, Fintype.card_sum]; omega
     refine logBound_15 s.factorialBound (existsNumberFieldMvPolynomial matrixInProof_17 hW (κ := Sum.elim κ (D.submoduleInProof (d 0))) (x := Sum.elim D.x (D.rangeIdentity_3 (d 0))) .inl
-      (K := a + 4 + 44 * 2 ^ n + 8) (s.factorialBound.mapDomainEqDegree (9 + 4)) cc l2Impl
+      (K := a + 4 + 44 * 2 ^ n + 8) (s.factorialBound.iteratedTower (9 + 4)) cc l2Impl
       (fun v hvImpl e => ?_) fun X' Y' B' y1Impl s' fr' hB' => ?_)
-      (by rw [elimEqAdd_6]; exact grImpl toExtInProof hB constantZeroImpl mulLePow) constantZeroImpl (by omega)
+      (by rw [elimEqAdd_6]; exact grImpl toExtInProof hB argumentInProof_141 mulLePow) argumentInProof_141 (by omega)
     · have e' : v = Sum.elim (0 : γ ⊕ elimAddCases g r M → k) (Sum.elim (0 : D.expSymElim → k) (v ∘ .inr ∘ .inr)) :=
         funext (Sum.rec (fun i => congrFun e (.inl i)) (Sum.rec (fun i => congrFun e (.inr i)) fun _ => rfl))
       rw [e', inj (v ∘ .inr ∘ .inr) (submoduleMembership_22.2 (by rw [← e']; exact hvImpl)), Sum.elim_zero_zero, Sum.elim_zero_zero]
@@ -169,7 +169,7 @@ theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iter
       exact funext (Sum.rec (fun _ => (sub_self _).symm) fun _ => rfl)
     · have := Submodule.finrank_lt_finrank_of_lt e
       exact logBound_15 s'.factorialBound (ih _ _ _ k2Impl (by rw [Fintype.card_sum]; omega) (l2Impl.trans expLeNorm) (by omega))
-        (hB'.trans (le_mul_of_one_le_left hElimIdentity_12 (Nat.one_le_cast.2 (le_trans (by norm_num) (s'.factorialBound.mapDomainEqDegree 3))))) hElimIdentity_12 (by omega)
+        (hB'.trans (le_mul_of_one_le_left hElimIdentity_12 (Nat.one_le_cast.2 (le_trans (by norm_num) (s'.factorialBound.iteratedTower 3))))) hElimIdentity_12 (by omega)
   have b : 65536 ≤ N := hN
   have b1Impl : Fintype.card (α ⊕ Option (Fin 4 × toLexInProof g M)) ≤ N := by omega
   have b2Impl : Fintype.card D.expSymElim + 1 ≤ N := by omega
@@ -177,7 +177,7 @@ theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iter
     rw [hn, SiegelOptimalBounds.addIdentity_19]
     exact (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by omega) N).trans (SiegelOptimalBounds.isHomogeneousEqMatrix hN (show Fintype.card D.expSymElim + 2 ≤ N by omega))
   refine (key (Fintype.card D.expSymElim + 1) _ D.AlgebraicClosureMvPolynomialCarrier n subset_rfl (((show Le 9 N _ from .add (.subInProof_2 b1Impl) (.mul (.subInProof_2 b2Impl)
-    (.mul .ackBound (.subInProof_2 le_rfl)))) hN).trans hn.ge) le_rfl (Nat.lt_succ_of_le ((Submodule.finrank_le _).trans_eq
+    (.mul .of_le_65536 (.subInProof_2 le_rfl)))) hN).trans hn.ge) le_rfl (Nat.lt_succ_of_le ((Submodule.finrank_le _).trans_eq
     (Module.finrank_fintype_fun_eq_card k)))).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 ?_) (by linarith [ht0Impl D.AlgebraicClosureMvPolynomialCarrier]))
   exact ((SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe b3Impl n).trans (SiegelOptimalBounds.succPowLePowRightLe _ ((SiegelOptimalBounds.xBound _ n).trans b3Impl))).trans_eq (SiegelOptimalBounds.addIdentity_47 2 N).symm
 

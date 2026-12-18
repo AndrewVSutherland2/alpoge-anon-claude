@@ -19,10 +19,10 @@ def MatrixSymplecticGroupCondition_5 : Prop :=
           ∀ z c, expInProof_2 M (matrixInProof_64 γ τ) (A *ᵥ z) c = h z * ε c * expInProof_2 M τ z c
 
 theorem haffineHT (hB : MatrixIsSymmCondition_2)
-    (hE : MatrixSiegelCondition_67) (liftInProof_39 : MatrixSiegelCondition_48) (hdescInProof_3 : MatrixSiegelCondition_52)
-    (haffine : MatrixSiegelCondition_32) (hInj : MatrixSiegelCondition_17) (hJImpl : MatrixSiegelCondition_36)
-    (hT : MatrixSymplecticGroupCondition_5) (hC : MatrixSiegelCondition_41) :
-    MatrixSiegelCondition_39 := by
+    (hE : ThetaTorsionMatchExtends) (liftInProof_39 : ThetaMatchHolomorphicLift) (hdescInProof_3 : ThetaMatchLiftQuasiPeriodic)
+    (haffine : QuasiPeriodicEntireMapIsAffine) (hInj : ThetaFiberIsLatticeCoset) (hJImpl : AffineThetaMatchSymplectic)
+    (hT : MatrixSymplecticGroupCondition_5) (hC : ExistsCongruentThetaNullNeZero) :
+    ThetaProportionalOfNullsProportional := by
   intro g
   obtain ⟨K, hK, hExpSymNonneg⟩ := matrixIdentity_375 hB hE liftInProof_39 hdescInProof_3 haffine hInj hJImpl g
   obtain ⟨K₂, hK₂, hT'⟩ := hT g 2 le_rfl

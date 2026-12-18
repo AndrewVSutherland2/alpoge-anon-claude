@@ -34,7 +34,7 @@ private theorem derivIdentity_20 {d n : Type} [Fintype d] [DecidableEq d] [Finty
   simp [map_smul]
 
 theorem subringIdentitySingle : MatrixCondition_31 := by
-  intro extInProof hU2Impl d n _ _ _ _ c D _ hc hdetImpl
+  intro extInProof argumentInProof_197 d n _ _ _ _ c D _ hc hdetImpl
   obtain ⟨h1, h2, h3⟩ := extInProof ℂ (d → ℂ) D
   have hom : ∀ i, subringIdentity c i = fun w => matrixInProof_35 ℂ c w (Pi.single i 1) * (c w)⁻¹ := fun _ => rfl
   have hDerivInProof_10 : AnalyticOnNhdMatrixCondition ℂ (fun w => (c w)⁻¹) D := (h3 n c hc).2.2 hdetImpl
@@ -49,7 +49,7 @@ theorem subringIdentitySingle : MatrixCondition_31 := by
           subringIdentity c l w * subringIdentity c k w := by
       intro k l
       rw [hom l, (h1 n n n _ _ (h2 n n c hc (Pi.single l 1)).1 hDerivInProof_10).2 w hw (Pi.single k 1),
-        (hU2Impl ℂ (d → ℂ) n c w (Pi.single k 1) algebraMapInProof_149 (hdetImpl w hw)).1]
+        (argumentInProof_197 ℂ (d → ℂ) n c w (Pi.single k 1) algebraMapInProof_149 (hdetImpl w hw)).1]
       simp only [subringIdentity]
       noncomm_ring
     rw [key i j, key j i, (h2 n n c hc (Pi.single j 1)).2 w hw (Pi.single i 1)]

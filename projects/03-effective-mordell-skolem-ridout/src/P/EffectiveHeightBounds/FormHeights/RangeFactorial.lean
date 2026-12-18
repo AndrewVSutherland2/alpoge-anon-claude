@@ -1,6 +1,6 @@
-import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth4
+import P.EffectiveHeightBounds.FormHeights.ExplicitCorollaryConstants
 import P.EffectiveHeightBounds.FormHeights.AlgebraMap4
-import P.EffectiveHeightBounds.LinearRecurrences.ArithmeticRoth
+import P.EffectiveHeightBounds.LinearRecurrences.SimplePositivityAssembly
 
 namespace Arithmetic.Roth.Subspace
 
@@ -27,6 +27,6 @@ theorem existsComputablePositivityThreshold :
 theorem positivityDecision :
     ∃ f : List ℤ × List ℤ → Bool, Computable f ∧ ∀ a init : List ℤ, IsSimpleList a init →
       (f (a, init) = true ↔ ∀ m, 0 ≤ listRecurrence a init m) :=
-  arithmeticRoth_84 algebraMapUnivFilter _ computableGt_239 primrecNatMul
+  positivityDecision_of_computableConstants algebraMapUnivFilter _ computableGt_239 primrecNatMul
 
 end Arithmetic.Roth.Subspace

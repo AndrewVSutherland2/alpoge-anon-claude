@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.GalIntermediateField
 import P.ClassFieldTheory.ArtinReciprocity.AlgEquivMemUnder
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -65,4 +65,4 @@ end NumberFieldFinrankCondition_12
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

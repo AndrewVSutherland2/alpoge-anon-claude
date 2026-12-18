@@ -54,7 +54,7 @@ theorem powBoundInProof_53 (h : ‖y‖ ≤ a) (l : (a' * (1 + a)) ^ a' ≤ b) :
   le_trans (by unfold natDegreeNeEval_2; push_cast; gcongr) (Nat.cast_le.2 l)
 end
 
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
 theorem asIdealIdentity_2 {S : ℝ → Prop} (h : elimCard R S) (e : ∀ᶠ u in atTop, S u) (l : A 1 R ≤ b) {u : ℝ} (k : b ≤ u := by rfl) : S u :=
   (ForAllDataInProof.mvPolynomialEqLam R B).1 S h e.frequently u ((Nat.cast_le.2 l).trans k)
@@ -67,14 +67,14 @@ theorem ncardBound_2 {K β : Type} [Field K] [LstSubgroupCondition K β] {T : in
     (r : ∀ x : β, SubmoduleMatrixCondition K (A 4 R) () x → MvPolynomialMatrixCondition K (A 5 R) x) {x : β} (m : S x) :
     (∃ x', S x' ∧ MvPolynomialMatrixCondition K (A 5 R) x') ∧ ({x | S x}.Countable → MvPolynomialMatrixCondition K (A 5 R) x ∧ {x | S x}.ncard ≤ A 5 R) := by
   have : mulIdentity (sAImpl B) (contDiffAtEqFderiv K β) 0 := ⟨c⟩
-  obtain ⟨⟨x', p, q⟩, u⟩ := w Unit β _ (ValInvImpTheory.factorialBound B) (subgroupEquivEval (sAImpl B) _ 2) (subgroupEquivEval (sAImpl B) _ 2) (fun _ p => S p.2)
+  obtain ⟨⟨x', p, q⟩, u⟩ := w Unit β _ (ValInvImpTheory.factorialBound B) (le_seq_of_le (sAImpl B) _ 2) (le_seq_of_le (sAImpl B) _ 2) (fun _ p => S p.2)
     ((logDet.subringLinearMap (s := sAImpl B) h).comp (Unit × β) Prod.snd _).up.h v () x m
   exact ⟨⟨x', p, r _ q⟩, fun k => ⟨r _ (u k).1, ValInvImpTheory.up (j := 4) (u k).2⟩⟩
 theorem ncardBound {β : Type} [LstSubgroupCondition ℝ β] (c : contDiffAtEqFderiv ℝ β ≤ R) {S : β → Prop} (h : elimCard R S) {x : β} (m : S x) :
     (∃ x', S x' ∧ MvPolynomialMatrixCondition ℝ (A 5 R) x') ∧ ({x | S x}.Countable → MvPolynomialMatrixCondition ℝ (A 5 R) x ∧ {x | S x}.ncard ≤ A 5 R) :=
-  ncardBound_2 B ForAllDataInProof.intermediateFieldSubalgebraGt_3 () c h (fun x => ForAllDataInProof.algebraicIndependentAlgebraic_2.2.1 Unit β _ (ValInvImpTheory.factorialBound B) (subgroupEquivEval (sAImpl B) _ 4) (ValInvImpTheory.powIdentity_2 c) () x (·.elim)) m
+  ncardBound_2 B ForAllDataInProof.intermediateFieldSubalgebraGt_3 () c h (fun x => ForAllDataInProof.algebraicIndependentAlgebraic_2.2.1 Unit β _ (ValInvImpTheory.factorialBound B) (le_seq_of_le (sAImpl B) _ 4) (ValInvImpTheory.powIdentity_2 c) () x (·.elim)) m
 theorem ncardBound_3 {β : Type} [LstSubgroupCondition ℂ β] (c : contDiffAtEqFderiv ℂ β ≤ R) {S : β → Prop} (h : ElimCardValuationSubringCondition R S) {x : β} (m : S x) :
     (∃ x', S x' ∧ MvPolynomialMatrixCondition ℂ (A 5 R) x') ∧ ({x | S x}.Countable → MvPolynomialMatrixCondition ℂ (A 5 R) x ∧ {x | S x}.ncard ≤ A 5 R) :=
-  ncardBound_2 B ForAllDataInProof.intermediateFieldInProof_10 () c h (fun x => ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit β _ (ValInvImpTheory.factorialBound B) (subgroupEquivEval (sAImpl B) _ 4) (ValInvImpTheory.powIdentity_2 c) () x (·.elim)) m
+  ncardBound_2 B ForAllDataInProof.intermediateFieldInProof_10 () c h (fun x => ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit β _ (ValInvImpTheory.factorialBound B) (le_seq_of_le (sAImpl B) _ 4) (ValInvImpTheory.powIdentity_2 c) () x (·.elim)) m
 
 end PureShimuraBounds.SiegelSetBounds

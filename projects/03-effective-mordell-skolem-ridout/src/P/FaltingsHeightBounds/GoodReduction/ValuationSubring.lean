@@ -70,7 +70,7 @@ theorem valuationIff_71 (h : IsAbovePlace w w') (c : L) :
 theorem placeOrderIdentity_5 (h : IsAbovePlace w w') :
     ∃ e : ℤ, 0 < e ∧ ∀ y : L, y ≠ 0 → placeOrder w' (algebraMap L L' y) = e * placeOrder w y := by
   obtain ⟨π, hπ⟩ := w.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp only [map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
@@ -78,15 +78,15 @@ theorem placeOrderIdentity_5 (h : IsAbovePlace w w') :
     unfold placeOrder
     rw [hπ]
     rfl
-  have hπ' : algebraMap L L' π ≠ 0 := (map_ne_zero _).2 hValueNeZero
+  have hπ' : algebraMap L L' π ≠ 0 := (map_ne_zero _).2 argumentInProof_428
   refine ⟨placeOrder w' (algebraMap L L' π), ?_, fun y hy => ?_⟩
-  · rw [← valuationSubringIff _ hπ', h π, valuationSubringIff _ hValueNeZero, hpo]
+  · rw [← valuationSubringIff _ hπ', h π, valuationSubringIff _ argumentInProof_428, hpo]
     exact one_pos
   set k := placeOrder w y
   set u := y * π ^ (-k) with hu
-  have hu0 : u ≠ 0 := mul_ne_zero hy (zpow_ne_zero _ hValueNeZero)
+  have hu0 : u ≠ 0 := mul_ne_zero hy (zpow_ne_zero _ argumentInProof_428)
   have hpu : placeOrder w u = 0 := by
-    rw [hu, placeOrderIdentity _ hy (zpow_ne_zero _ hValueNeZero), placeOrderIdentity_3, hpo]
+    rw [hu, placeOrderIdentity _ hy (zpow_ne_zero _ argumentInProof_428), placeOrderIdentity_3, hpo]
     ring
   have hu' : algebraMap L L' u ≠ 0 := (map_ne_zero _).2 hu0
   have h1 := (valuationIff_71 h u).2 ((valuationIffNumberField _ hu0).2 hpu.ge)
@@ -95,7 +95,7 @@ theorem placeOrderIdentity_5 (h : IsAbovePlace w w') :
   rw [valuationIffNumberField _ hu'] at h1
   rw [map_inv₀, valuationIffNumberField _ (inv_ne_zero hu'), placeOrderIdentity_2] at h2
   have hyuImpl : y = u * π ^ k := by
-    rw [hu, mul_assoc, ← zpow_add₀ hValueNeZero, neg_add_cancel, zpow_zero, mul_one]
+    rw [hu, mul_assoc, ← zpow_add₀ argumentInProof_428, neg_add_cancel, zpow_zero, mul_one]
   rw [hyuImpl, map_mul, map_zpow₀, placeOrderIdentity _ hu' (zpow_ne_zero _ hπ'), placeOrderIdentity_3,
     mul_comm (placeOrder w' (algebraMap L L' π)) k]
   omega

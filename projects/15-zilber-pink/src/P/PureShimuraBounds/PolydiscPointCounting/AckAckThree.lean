@@ -18,9 +18,9 @@ theorem addIdentity_4 : A j (A k R) = A (j + k) R := (Function.iterate_add_apply
 theorem monotoneIterateOfIdLeLtAckRightLe (h : j ≤ k) : A j R ≤ A k R := Function.monotone_iterate_of_id_le (fun x => (lt_ack_right 6 x).le) h R
 theorem powIdentity_2 (h : a ≤ R) : a ≤ A j R := h.trans (monotoneIterateOfIdLeLtAckRightLe (j := 0) j.zero_le)
 theorem up (h : a ≤ A j R) (e : j ≤ k := by decide) : a ≤ A k R := h.trans (monotoneIterateOfIdLeLtAckRightLe e)
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
-theorem factorialBound : ContainsSpecialLinearImpl (A j R) := powIdentity_2 B
+theorem factorialBound : IsLarge (A j R) := powIdentity_2 B
 theorem coeffEqSupport (h : a ≤ 65536) : a ≤ A j R := powIdentity_2 (h.trans B)
 theorem finrankEqSubmodule (p : a ≤ A j R) (q : b ≤ A j R) : a ^ b ≤ A (j + 1) R :=
   ((Nat.pow_le_pow_left p b).trans (Nat.pow_le_pow_right (coeffEqSupport B (by decide)) q)).trans (addEqAck ▸ mulEqDiagonal _)

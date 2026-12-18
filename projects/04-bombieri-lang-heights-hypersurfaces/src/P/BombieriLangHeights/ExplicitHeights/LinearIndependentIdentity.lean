@@ -18,7 +18,7 @@ theorem linearIndependentIdentity : MaxCandidateOrderCondition := by
       pivotPivotCard _ _ h (tendstoGtCoeff.at h₀ 1).existsLift.1 (ce.at h₀ 1) (wittVector_6.at h₀ 1)
     have existsAnalyticAtMulPos := h₀.liftInProof_3 2 fun _ h =>
       (impArithmeticGt _ _ h (tendstoGtCoeff.at h₀ 2).existsLift.1 (tendstoGtCoeff.at h₀ 2).existsLift.2.2.2.2.2.2.2.1 (coeffEqSign.at h₀ 2)).1
-        (tendstoGtCoeff.at h₀ 2).vojtaConstArithmetic
+        (tendstoGtCoeff.at h₀ 2).logJacobian_placeSum_le
     have hs := h₀.liftInProof_3 0 fun _ h => sections _ _ h (tendstoGtCoeff.at h₀ 0).existsLift.1
       (tendstoGtCoeff.at h₀ 0).existsLift.2.2.2.2.2.2.2.1 (tendstoGtCoeff.at h₀ 0).encardInProof
     have la := h₀.liftInProof_3 3 fun _ h => (lang _ _ h (hs.at h₀ 3)).1 (existsAnalyticAtMulPos.at h₀ 3)
@@ -26,7 +26,7 @@ theorem linearIndependentIdentity : MaxCandidateOrderCondition := by
     have pc := h₀.liftInProof_3 0 fun _ h => count _ _ h
     have lc := h₀.liftInProof_3 5 fun _ h =>
       eNNReal_13 _ _ h (pc.at h₀ 5) (la.at h₀ 5) (fromBlocksIdentity.at h₀ 5)
-    have top : ∀ b, (jump ackInProof)^[99 ^ 0] b ≤ jumpVojtaConst b := fun b => by
+    have top : ∀ b, (jump ackInProof)^[99 ^ 0] b ≤ jumpAckBound13 b := fun b => by
       rw [pow_zero, Function.iterate_one]; exact le_rfl
     exact ⟨transferSections_2 _ hc, (existsAnalyticAtMulPos.next h₀) _ top, (la.next h₀) _ top, (fromBlocksIdentity.next h₀) _ top,
       (lc.next h₀) _ top⟩
@@ -34,7 +34,7 @@ theorem linearIndependentIdentity : MaxCandidateOrderCondition := by
     have coeffEqSign := h₀.liftInProof_3 0 fun _ h =>
       pivotPivotCard _ _ h (tendstoGtCoeff.at h₀ 0).weak.existsLift.1 (tendstoGtCoeff.at h₀ 0).hcardToFinset (tendstoGtCoeff.at h₀ 0).transfer
     have existsAnalyticAtMulPos := h₀.liftInProof_3 1 fun _ h => (impArithmeticGt _ _ h (tendstoGtCoeff.at h₀ 1).weak.existsLift.1
-      (tendstoGtCoeff.at h₀ 1).weak.existsLift.2.2.2.2.2.2.2.1 (coeffEqSign.at h₀ 1)).2 (tendstoGtCoeff.at h₀ 1).vojtaConstArithmetic
+      (tendstoGtCoeff.at h₀ 1).weak.existsLift.2.2.2.2.2.2.2.1 (coeffEqSign.at h₀ 1)).2 (tendstoGtCoeff.at h₀ 1).logJacobian_placeSum_le
     have hs := h₀.liftInProof_3 0 fun _ h => sections _ _ h (tendstoGtCoeff.at h₀ 0).weak.existsLift.1
       (tendstoGtCoeff.at h₀ 0).weak.existsLift.2.2.2.2.2.2.2.1 (tendstoGtCoeff.at h₀ 0).weak.encardInProof
     have la := h₀.liftInProof_3 2 fun _ h => (lang _ _ h (hs.at h₀ 2)).2 (existsAnalyticAtMulPos.at h₀ 2)

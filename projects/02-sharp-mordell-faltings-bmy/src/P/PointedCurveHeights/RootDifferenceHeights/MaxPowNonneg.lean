@@ -39,7 +39,7 @@ lemma maxLeIoi (d : ℕ) (hd : 2 ≤ d) (α : Fin d → ℂ) (x y : ℂ)
       (∏ i : Fin d, ∏ _j ∈ Finset.Ioi i, (2 : ℝ)) * (∏ i, max 1 ‖α i‖) ^ (d - 2) *
         (∏ i, ‖x - α i * y‖) * ‖(α a - α b) / ((x - α a * y) * (x - α b * y))‖ := by
   classical
-  have hAlgebraMapNeZero : ∀ i, 0 < ‖x - α i * y‖ := fun i => norm_pos_iff.2 (hl i)
+  have argumentInProof_405 : ∀ i, 0 < ‖x - α i * y‖ := fun i => norm_pos_iff.2 (hl i)
   have hM1 : ∀ i, 1 ≤ max 1 ‖α i‖ := fun i => le_max_left _ _
   have hM0Impl : ∀ i, 0 < max 1 ‖α i‖ := fun i => lt_of_lt_of_le one_pos (hM1 i)
   obtain ⟨a, -, ha⟩ := Finset.exists_min_image Finset.univ
@@ -127,8 +127,8 @@ lemma maxLeIoi (d : ℕ) (hd : 2 ≤ d) (α : Fin d → ℂ) (x y : ℂ)
       ← Finset.mul_prod_erase _ l hbmImpl]
   rw [norm_div, norm_mul, mulBoundInProof_3, eL, show ‖x - α a * y‖ = l a from rfl,
     show ‖x - α b * y‖ = l b from rfl]
-  have hla : 0 < l a := hAlgebraMapNeZero a
-  have hlb : 0 < l b := hAlgebraMapNeZero b
+  have hla : 0 < l a := argumentInProof_405 a
+  have hlb : 0 < l b := argumentInProof_405 b
   have key : H ^ (d - 2) * (C * (‖α a - α b‖ * (M a / H) ^ (d - 2) * (Q * R))) =
       C * (M a ^ (d - 2) * R) * (l a * (l b * Q)) * (‖α a - α b‖ / (l a * l b)) := by
     have hHn : H ^ (d - 2) ≠ 0 := pow_ne_zero _ hH.ne'

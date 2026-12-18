@@ -1,7 +1,7 @@
 module
 
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSubring
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.TopSubmoduleConditionMono
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.MidCells
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.TopBound2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.CastHomSurjectiveCastHom

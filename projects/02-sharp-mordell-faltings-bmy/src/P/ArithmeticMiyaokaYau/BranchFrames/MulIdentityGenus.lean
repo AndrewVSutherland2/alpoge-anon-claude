@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Tangent2
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -72,4 +72,4 @@ theorem mulIdentityGenus : TangentDualConditionCondition := by
   rw [← hx]
   linarith
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

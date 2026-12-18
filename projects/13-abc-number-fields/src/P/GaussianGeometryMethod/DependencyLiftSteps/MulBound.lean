@@ -83,12 +83,12 @@ omit h in
 theorem sigIdentity_2 : K.sig ^ 2 = K.S.κ := Real.sq_sqrt K.S.hValueNonneg_3
 theorem lamLeSig : 57 / 100 * K.lam ≤ K.sig ∧ K.sig ≤ 64 / 100 * K.lam := by
   have h₀ := h.lamStrictBound
-  obtain ⟨h₁, h₂⟩ := h.zilberPinkHeightsIdentity
+  obtain ⟨h₁, h₂⟩ := h.kappa_bounds
   exact ⟨Real.le_sqrt_of_sq_le (by nlinarith), Real.sqrt_le_iff.2 ⟨by positivity, by nlinarith⟩⟩
 theorem sigPosInProof : 0 < K.sig := lt_of_lt_of_le (by linarith [h.lamStrictBound]) h.lamLeSig.1
 theorem mulLeLam : n * K.S.κ ≤ 2 / 5 * K.Q * K.lam ^ 2 :=
   calc n * K.S.κ ≤ K.Q * (2 / 5 * K.lam ^ 2) :=
-        mul_le_mul h.addBoundPowPosLe h.zilberPinkHeightsIdentity.2 K.S.hValueNonneg_3 h.starPos.le
+        mul_le_mul h.addBoundPowPosLe h.kappa_bounds.2 K.S.hValueNonneg_3 h.starPos.le
     _ = _ := by ring
 theorem mulBoundInProof_13 : K.erImpl 4 ≤ (⌈K.erImpl 4⌉₊ : ℝ) ∧ (⌈K.erImpl 4⌉₊ : ℝ) ≤ 2 * K.erImpl 4 ∧ 0 < ⌈K.erImpl 4⌉₊ ∧
     ⌈K.erImpl 4⌉₊ ≤ K.ρ := by

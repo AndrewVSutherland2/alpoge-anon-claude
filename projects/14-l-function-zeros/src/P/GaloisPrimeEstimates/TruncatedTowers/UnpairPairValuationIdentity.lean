@@ -50,7 +50,7 @@ def unpairPairValuationIdentity_2 (j : ℕ) (hj : j < L.N) : PrimesSubmoduleZMod
   ZcImpl := L.ZcImpl
   valuationIdentity_2 := L.unpairPairGt_2 j hj
 
-theorem SignIdentityWittVectorCondition.unpairPairValuationIdentity_2 {L : PrimesSubmoduleZModTopData} {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : TowerConstantsImpl g Lp} {G₀ e₀ ε₀ : ℝ}
+theorem SignIdentityWittVectorCondition.unpairPairValuationIdentity_2 {L : PrimesSubmoduleZModTopData} {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : AntitoneWindowProfile g Lp} {G₀ e₀ ε₀ : ℝ}
     (h : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) (j : ℕ) (hj : j < L.N) : (L.unpairPairValuationIdentity_2 j hj).SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀ :=
   ⟨h.logBound, h.hSubalgebraBound, h.n_eq, h.addBound_6, h.card_le, h.logPos, h.hCardBound_2, h.hCardBound_4, h.expIdentityBound, h.hPowBound_12, h.size_le, h.hValuePos_8,
     h.share, h.hCardBound_6, h.hOneBound_3, h.hLogBound_6, h.hAlgebraMapBound⟩

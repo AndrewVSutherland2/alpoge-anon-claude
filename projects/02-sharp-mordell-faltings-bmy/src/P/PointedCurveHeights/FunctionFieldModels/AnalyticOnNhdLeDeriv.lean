@@ -6,7 +6,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 @[simp] theorem arithmeticGenusEq_5 {R S : Type} [CommRing R] [CommRing S] (τ : R →+* S) (y : R⸨X⸩) :
     toFunMapOne τ y = y.map τ := rfl

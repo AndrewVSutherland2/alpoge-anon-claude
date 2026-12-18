@@ -9,7 +9,7 @@ open Filter hiding map
 
 namespace ProjectiveVarieties.E
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {s N p : ℕ} {L J V ι : Type} [Field L] [Fintype J] [Fintype ι]
 
 def subalgebraInProof (Z : Set L) (b : ℕ) (q : MvPolynomial V L) : Prop := q.totalDegree ≤ b ∧ ∀ α, q.coeff α ∈ Z
@@ -84,7 +84,7 @@ def EffectiveFormInjectiveCondition_2 (E e : ℕ) (y : ι → L) (τ : Fin p →
     MvPolynomialSubmoduleSubgroupData e y (fun h => Sum.elim (fun u : Option (Fin p) × (Fin m → Fin q) => projectiveVarieties (u.1.elim 1 τ * singleIdentity_2 π (t h ∘ u.2)))
       fun l : Fin q ⊕ Fin q => projectiveVarieties_3 (t h (l.elim id id)) (l.elim z fun l => (z l)⁻¹)) fun _ _ => 0
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 def InfiniteIdealCondition : Prop := ∀ (N r : ℕ) (k : Type) [Field k] [Infinite k] (I : Ideal (AddSubmonoidSubmoduleCarrier N k)),
   (∀ f ∈ I, ∀ m, homogeneousComponent m f ∈ I) →

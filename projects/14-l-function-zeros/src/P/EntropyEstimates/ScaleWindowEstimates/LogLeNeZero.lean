@@ -14,7 +14,7 @@ namespace ArtinLSeries.Filter
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
 private theorem oneLeLog_34 (c' : ℕ) {T Θ qInProof : ℝ} (hΘ : 100 ≤ Θ)
-    (hpowImpl : Θ ^ (4000 * (c' + 1)) ≤ T) (hR : 1 ≤ qInProof) (differentiableOnEqExp : Real.log qInProof ≤ Θ ^ 2) :
+    (hpowImpl : Θ ^ (4000 * (c' + 1)) ≤ T) (hR : 1 ≤ qInProof) (argumentInProof_397 : Real.log qInProof ≤ Θ ^ 2) :
     ∃ Q : ℕ, 1 ≤ Q ∧ qInProof * T ^ c' ≤ Q ∧ T ^ (1 / 2000 : ℝ) ≤ Real.log Q ∧
       Real.log Q ≤ T ^ (1 / 1000 : ℝ) / 2 := by
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
@@ -71,16 +71,16 @@ private theorem oneLeLog_34 (c' : ℕ) {T Θ qInProof : ℝ} (hΘ : 100 ≤ Θ)
 
 theorem logLeNeZero (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition),
     padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     (∀ (α : matrixInProof_2 κ m) (Q : ℕ) [NeZero Q], sc.T ^ (1 / 2000 : ℝ) ≤ Real.log Q →
-      Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q (icoIndicator_2 g i₀ kl hMap α))) →
+      Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q (icoIndicator_2 g i₀ kl argumentInProof_413 α))) →
     ∀ qInProof : ℝ, 1 ≤ qInProof → Real.log qInProof ≤ Θ ^ 2 →
     ∃ (Q : ℕ) (_ : NeZero Q), qInProof * sc.T ^ c' ≤ Q ∧ Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) / 2 ∧
-      Nonempty (∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc Q (icoIndicator_2 g i₀ kl hMap α)) := by
+      Nonempty (∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc Q (icoIndicator_2 g i₀ kl argumentInProof_413 α)) := by
   refine ⟨0, 4000 * (c' + 1), ?_⟩
-  intro w sc g _ ε Θ r κ m N _ ϖ i₀ kl hMap hS sinInProof_4 qInProof hR differentiableOnEqExp
-  obtain ⟨Q, hQ1Impl, hQR, hPosOfNeZeroIdentity, hLogIdentity_16⟩ := oneLeLog_34 c' hS.leTransLe hS.hPowBound_7 hR differentiableOnEqExp
+  intro w sc g _ ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS sinInProof_4 qInProof hR argumentInProof_397
+  obtain ⟨Q, hQ1Impl, hQR, hPosOfNeZeroIdentity, hLogIdentity_16⟩ := oneLeLog_34 c' hS.leTransLe hS.hPowBound_7 hR argumentInProof_397
   have : NeZero Q := ⟨by omega⟩
   have hLtOfLtOfLeIdentity : 0 ≤ sc.T ^ (1 / 1000 : ℝ) := Real.rpow_nonneg (by linarith [sc.tEqLeSelfPowLe]) _
   have hLogIdentity_115 : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith

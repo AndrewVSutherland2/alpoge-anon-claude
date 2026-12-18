@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.ExplicitTowerBounds.ArithmeticCondition
 public import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 public import P.BombieriLangHeights.DivisorialModels.TrailingCoeffUpdateApply
@@ -8,7 +8,7 @@ public import P.BombieriLangHeights.DivisorialModels.TrailingCoeffUpdateApply
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftLangCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace ArithmeticAbelianHeightsCondition_19
 

@@ -174,16 +174,16 @@ theorem integralIdentityEqDeg {μ : Type} [Fintype μ] [DecidableEq ι] [Decidab
   have hD := (N.L ι).inf_mem hA (N.pow_mem ι)
   have e := hRelBoundIdentity_3 A hA _ hD inf_le_left
   have e' := hRelBoundIdentity_3 _ (N.pow_mem ι) _ hD inf_le_right
-  rw [SubmoduleSystem.Sub.powEqObj h₂, SubmoduleSystem.Sub.comapSubmoduleIdentity_16 h₁, integralIdentityEqZero, integralIdentityEqZero, integralIdentityEqZero] at e'
+  rw [SubmoduleSystem.Sub.powEqObj h₂, SubmoduleSystem.Sub.comapIdentity_16 h₁, integralIdentityEqZero, integralIdentityEqZero, integralIdentityEqZero] at e'
   linarith
 omit [Fintype ι] in
 private theorem selEqOne [DecidableEq ι] (e : κ ≃ ι) : selImpl R e.symm * selImpl R e = 1 := by
   rw [selIdentity, e.self_comp_symm, oneIdentity_6]
-private theorem comapSubmoduleMembership_6 (e : κ ≃ ι) {X : N.toSubmoduleSystem.Sub κ} (hX : X ∈ N.L κ) : X.comap (selImpl R e) ∈ N.L ι := by
+private theorem comapMembership_6 (e : κ ≃ ι) {X : N.toSubmoduleSystem.Sub κ} (hX : X ∈ N.L κ) : X.comap (selImpl R e) ∈ N.L ι := by
   classical
   exact (N.map_mem' _ _ (selEqOne e)).2 X hX
 private theorem shiftIdentity_31 (s : ℝ) (e : κ ≃ ι) (X : N.L κ) :
-    (N.shift s ι ⟨_, comapSubmoduleMembership_6 e X.2⟩).1 = (N.shift s κ X).1.comap (selImpl R e) := by
+    (N.shift s ι ⟨_, comapMembership_6 e X.2⟩).1 = (N.shift s κ X).1.comap (selImpl R e) := by
   classical
   exact (N.shift_map_and_comap s _ _ (selEqOne e) X).2
 private def toFunElim_17 (ι J : Type) : (ι × J) ⊕ ι ≃ ι × Option J where
@@ -198,30 +198,30 @@ theorem comapMembership {J : Type} [Fintype J] {A : J → N.toSubmoduleSystem.Su
     (P := fun J _ => ∀ {A : J → N.toSubmoduleSystem.Sub ι}, (∀ j, A j ∈ N.L ι) → SubmoduleSystem.Sub.pi A ∈ N.L (ι × J)) ?_ ?_ ?_ J
   · intro α β _ e ih A h
     let _ : Fintype α := Fintype.ofEquiv β e.symm
-    convert comapSubmoduleMembership_6 ((Equiv.refl ι).prodCongr e) (ih fun a => h (e a)) using 1
+    convert comapMembership_6 ((Equiv.refl ι).prodCongr e) (ih fun a => h (e a)) using 1
     refine SubmoduleSystem.Sub.ext fun x => ?_
-    rw [SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff]
+    rw [SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff]
     exact e.surjective.forall
   · intro A _
     rw [SubmoduleSystem.Sub.sIdentity_2 (SubmoduleSystem.Sub.pi A) (N.o.pow _)]
     exact N.pow_mem _
   · intro α _ ih A h
-    convert comapSubmoduleMembership_6 (toFunElim_17 ι α) (N.directSum_mem _ (ih fun a => h (some a)) _ (h none)) using 1
+    convert comapMembership_6 (toFunElim_17 ι α) (N.directSum_mem _ (ih fun a => h (some a)) _ (h none)) using 1
     refine SubmoduleSystem.Sub.ext fun x => ?_
-    rw [SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff, Option.forall, and_comm]
+    rw [SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff, Option.forall, and_comm]
     rfl
-private theorem comapSubmoduleIdentity_100 (e : κ ≃ ι) (U : N.toSubmoduleSystem.Sub Unit) : (U.pow κ).comap (selImpl R e) = U.pow ι := by
+private theorem comapIdentity_100 (e : κ ≃ ι) (U : N.toSubmoduleSystem.Sub Unit) : (U.pow κ).comap (selImpl R e) = U.pow ι := by
   classical
-  exact SubmoduleSystem.Sub.comapSubmoduleIdentity_16 (selEqOne e) U
+  exact SubmoduleSystem.Sub.comapIdentity_16 (selEqOne e) U
 private theorem shiftIdentity_29 (A : N.L Unit) : ∃ h : A.1.pow ι ∈ N.L ι,
     ∀ s, (N.shift s ι ⟨A.1.pow ι, h⟩).1 = (N.shift s Unit A).1.pow ι := by
   have equiv : ∀ {α β : Type} [Fintype α] [Fintype β] (_ : α ≃ β),
       (∃ h : A.1.pow α ∈ N.L α, ∀ s, (N.shift s α ⟨A.1.pow α, h⟩).1 = (N.shift s Unit A).1.pow α) →
       ∃ h : A.1.pow β ∈ N.L β, ∀ s, (N.shift s β ⟨A.1.pow β, h⟩).1 = (N.shift s Unit A).1.pow β := by
     rintro α β _ _ e ⟨h, hs⟩
-    refine ⟨comapSubmoduleIdentity_100 e A.1 ▸ comapSubmoduleMembership_6 e h, fun s => ?_⟩
+    refine ⟨comapIdentity_100 e A.1 ▸ comapMembership_6 e h, fun s => ?_⟩
     have := shiftIdentity_31 s e ⟨_, h⟩
-    simpa only [hs, comapSubmoduleIdentity_100] using this
+    simpa only [hs, comapIdentity_100] using this
   refine Fintype.induction_empty_option (P := fun ι _ => ∃ h : A.1.pow ι ∈ N.L ι,
     ∀ s, (N.shift s ι ⟨A.1.pow ι, h⟩).1 = (N.shift s Unit A).1.pow ι) ?_ ?_ ?_ ι
   · intro α β _ e ih
@@ -233,7 +233,7 @@ private theorem shiftIdentity_29 (A : N.L Unit) : ∃ h : A.1.pow ι ∈ N.L ι,
   · rintro α _ ⟨h, hs⟩
     refine equiv (Equiv.optionEquivSumPUnit.{0} α).symm ?_
     have e : ∀ U : N.toSubmoduleSystem.Sub Unit, U.pow (α ⊕ Unit) = (U.pow α).directSum U := fun U => by
-      rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity_2, SubmoduleSystem.Sub.nIdentity]
+      rw [SubmoduleSystem.Sub.directSumIdentity_2, SubmoduleSystem.Sub.nIdentity]
     refine ⟨e A.1 ▸ N.directSum_mem _ h _ A.2, fun s => ?_⟩
     have := N.shift_directSum s ⟨_, h⟩ A
     simpa only [hs, e] using this

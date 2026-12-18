@@ -7,7 +7,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.FormsL2Norm
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space)
 
 variable {P R : Type} [CommRing R] {g : ℕ} {ρ : P → R →+* ℂ} {C : MvPolynomialPolynomialConstBallData R g}

@@ -48,7 +48,7 @@ theorem natDegreeLtAdd (D : Data M k) (n : ℕ) : D.vanishingPoly.natDegree + n 
   rw [← Finset.mul_sum, ← Data.sumR] at deg
   omega
 
-theorem addEqComapSubmodule (D : Data M k) {d n m N : ℕ} (hm : m = min d (2 * D.sumR)) (hN : N = n + 2 * D.sumR) :
+theorem addEqComap (D : Data M k) {d n m N : ℕ} (hm : m = min d (2 * D.sumR)) (hN : N = n + 2 * D.sumR) :
     D.saturatedHullFamily (d + 1) (n + 1) = (D.generatedSections (m + 1) (N + 1)).comap (polyMulMatrix D.vanishingPoly (n + 1) (N + 1)) := by
   rw [hm, hN, Data.saturatedHullFamily, Nat.add_min_add_right, add_right_comm n 1]
 
@@ -87,9 +87,9 @@ theorem singleIdentityLeD_2 {d d' n n' : ℕ} (hn : d ≤ n) (hn' : d' ≤ n') :
     ((D.generatedSections (d + 1) (n + 1)).rectProd (D'.generatedSections (d' + 1) (n' + 1))).map (finInf K (n + 1) (n' + 1) (n + n' + 1)) ≤
       D''.generatedSections (d + d' + 1) (n + n' + 1) := by
   have word := (D.submoduleSystem_2 h.word 0 (d + 1)).2
-  have submoduleSystemStep_2 := (D'.submoduleSystem_2 h.submoduleSystemStep_2 0 (d' + 1)).2
-  refine comapSubmoduleIff.2 (h.prod.submoduleSystemLeB (fun _ => word.map _) (fun _ => submoduleSystemStep_2.map _) fun i j => ?_)
-  rw [← comapSubmoduleIff, ← h.prod.singleIdentityIdentity_4 word submoduleSystemStep_2, hIdentity,
+  have argumentInProof_200 := (D'.submoduleSystem_2 h.submoduleSystemStep_2 0 (d' + 1)).2
+  refine comapIff.2 (h.prod.submoduleSystemLeB (fun _ => word.map _) (fun _ => argumentInProof_200.map _) fun i j => ?_)
+  rw [← comapIff, ← h.prod.singleIdentityIdentity_4 word argumentInProof_200, hIdentity,
     finInfIdentity_2 (by rw [natDegree_X_pow]; omega) (by rw [natDegree_X_pow]; omega), ← hIdentity, ← pow_add]
   exact (monoIdentity _ (h.singleIdentityLeD d d')).trans (le_iSup_of_le (α := M.Sub _) ⟨i + j, by omega⟩ le_rfl)
 
@@ -99,10 +99,10 @@ theorem finInfLeD (d d' n n' : ℕ) :
   have dEqAdd := h.dEqAdd
   have le : min d (2 * D.sumR) + min d' (2 * D'.sumR) + 1 ≤ d + d' + 1 := by omega
   refine le_trans ?_ (D''.monotoneInProof_18 le _)
-  rw [addEqComapSubmodule D rfl rfl, addEqComapSubmodule D' rfl rfl,
-    addEqComapSubmodule D'' (m := min d (2 * D.sumR) + min d' (2 * D'.sumR)) (N := n + 2 * D.sumR + (n' + 2 * D'.sumR)) (by omega)
-      (by omega), comapSubmoduleIff, comapEqV, h.dEqMul, ← finInfIdentity_2 (natDegreeLtAdd D n) (natDegreeLtAdd D' n'), ← comapEqV]
-  exact (comapSubmoduleLeSingleIdentity ..).trans (monotoneSetoid _ (comapSubmoduleIff.1 (h.singleIdentityLeD_2 (by omega) (by omega))))
+  rw [addEqComap D rfl rfl, addEqComap D' rfl rfl,
+    addEqComap D'' (m := min d (2 * D.sumR) + min d' (2 * D'.sumR)) (N := n + 2 * D.sumR + (n' + 2 * D'.sumR)) (by omega)
+      (by omega), comapIff, comapEqV, h.dEqMul, ← finInfIdentity_2 (natDegreeLtAdd D n) (natDegreeLtAdd D' n'), ← comapEqV]
+  exact (rectProd_comap_le_comap_kronecker ..).trans (monotoneSetoid _ (comapIff.1 (h.singleIdentityLeD_2 (by omega) (by omega))))
 
 theorem ringHomBound {p : K × K} (hp : p ≠ 0) (d d' : ℕ) :
     (D.saturatedHull (d + 1)).fiber p ⊓ (D'.saturatedHull (d' + 1)).fiber p ≤ (D''.saturatedHull (d + d' + 1)).fiber p := by
@@ -120,7 +120,7 @@ theorem polynomialIdentity_2 {p : K × K} (hp : p ≠ 0) (a b : ℝ) :
   · exact inf_le_left.trans ((bot D).trans_le bot_le)
   rcases hb : D'.sectionCoeffCountAt b with _ | d'
   · exact inf_le_right.trans ((bot D').trans_le bot_le)
-  refine (h.ringHomBound hp d d').trans (SaturatedFamily.iSupMonoSubmoduleSystemLe (D''.monotoneInProof_18 ?_) p)
+  refine (h.ringHomBound hp d d').trans (SaturatedFamily.fiber_mono (D''.monotoneInProof_18 ?_) p)
   have ceil := Int.ceil_add_le a b
   have dEqAdd := h.dEqAdd
   simp only [Data.sectionCoeffCountAt] at ha hb ⊢

@@ -26,7 +26,7 @@ theorem indicatorInProof_7 {I : Set ℝ} (hI : MeasurableSet I) {t : FinSignType
   · show I.indicator (t i m) = 0
     simp [hz m hm']
 
-theorem measurableSetInProof_7 (a : ℝ) : MeasurableSet (artinLSeries_5 a) :=
+theorem measurableSetInProof_7 (a : ℝ) : MeasurableSet (tailSet a) :=
   measurableSet_le measurable_const measurable_id
 
 theorem measurableSetDep {a : ℝ} {B : Set ℝ} (hB : MeasurableSet B) (e : ℕ) :

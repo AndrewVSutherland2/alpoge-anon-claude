@@ -14,12 +14,12 @@ namespace AddSelfDivTwoLeEdivOfMulLeTheory
 
 variable {g κ h s : ℕ}
 
-def toFunInvFun (e : MeasureProdCondition g) : ℤ × ℤ :=
+def toFunInvFun (e : GridEdge g) : ℤ × ℤ :=
   (2 * (e.2.1 : ℕ) + 2 * (e.2.2 : ℕ) + 1,
     if e.1 = 0 then 2 * (e.2.1 : ℕ) - 2 * (e.2.2 : ℕ) - 1
     else 2 * (e.2.2 : ℕ) + 1 - 2 * (e.2.1 : ℕ))
 
-def algebraMapIdentity (e : mvPolynomialMatrix κ) : ℤ × ℤ :=
+def algebraMapIdentity (e : BoundaryEdge κ) : ℤ × ℤ :=
   ((if e.2.1 then κ else 0 : ℕ) + (e.2.2 : ℕ),
     if e.1 = 0 then (if e.2.1 then κ else 0 : ℕ) - (e.2.2 : ℕ) - 1
     else (e.2.2 : ℕ) - (if e.2.1 then κ else 0 : ℕ))
@@ -36,7 +36,7 @@ theorem distLeMul_40 {p q : ℤ × ℤ} (hp : p ∈ framePre κ) (hq : q ∈ fra
   exact (distLeM (m := 4 * κ) (by rw [abs_le]; omega) (by rw [abs_le]; omega)).trans_eq
     (by simp)
 
-theorem framePreMembership (e : mvPolynomialMatrix κ) : algebraMapIdentity e ∈ framePre κ := by
+theorem framePreMembership (e : BoundaryEdge κ) : algebraMapIdentity e ∈ framePre κ := by
   obtain ⟨i, c, j⟩ := e
   have := j.isLt
   rw [framePreIffMul]
@@ -49,7 +49,7 @@ theorem distIdentity_46 (i : Fin 2) (j : Fin κ) :
   refine distEqM ?_ ?_ <;> simp only [algebraMapIdentity, ↓reduceIte, Bool.false_eq_true] <;>
     (try split_ifs) <;> rw [abs_eq (by positivity)] <;> omega
 
-theorem boxMemFramePre (hs : s < h) (e : MeasureProdCondition (κ * h)) : box h s (toFunInvFun e) ∈ framePre κ := by
+theorem boxMemFramePre (hs : s < h) (e : GridEdge (κ * h)) : box h s (toFunInvFun e) ∈ framePre κ := by
   obtain ⟨i, a, b⟩ := e
   have ha : ((a : ℕ) : ℤ) ≤ κ * h := by exact_mod_cast Nat.lt_succ_iff.1 a.isLt
   have hb : ((b : ℕ) : ℤ) + 1 ≤ κ * h := by exact_mod_cast b.isLt
@@ -71,7 +71,7 @@ theorem addOneMulAbsLe (hs : s < h) {t m : ℤ} (h₁ : 2 * (m * h) ≤ t) (h₂
   rw [abs_le]
   constructor <;> linarith
 
-theorem distLeOne_2 (hs : s < h) (e : mvPolynomialMatrix (κ * h)) :
+theorem distLeOne_2 (hs : s < h) (e : BoundaryEdge (κ * h)) :
     dist (surjectiveIffValuation (box h s (toFunInvFun (lastInProof e)))) (surjectiveIffValuation (algebraMapIdentity (existsTop e))) ≤ 1 := by
   obtain ⟨i, c, j⟩ := e
   have hq : ((j.divNat : ℕ) : ℤ) * h ≤ (j : ℕ) := by

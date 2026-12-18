@@ -167,7 +167,7 @@ theorem nNeAddSubgroup (a : ExplicitBoundsCarrier (Fin g)) : ∃ n ≠ 0, n • 
 theorem zIdentity_9 (ha : a ∈ X.lattice) (hb : b ∈ X.lattice) : ∃ z : ℤ, explicitBounds_7 a b = z :=
   ExplicitAbelianVarieties.zIdentity_9 (X.le ha) (X.le hb)
 
-theorem relativeInequalityAtGtInl (σ : Γ) (n₀ : n ≠ 0) (a : ExplicitBoundsCarrier (Fin g)) :
+theorem exists_matrixAlgCondition (σ : Γ) (n₀ : n ≠ 0) (a : ExplicitBoundsCarrier (Fin g)) :
     ∃ a', MatrixAlgCondition (X.action σ) n a a' := by
   obtain ⟨y, hy⟩ := QuotientAddGroup.mk_surjective (X.action σ ((n : ℚ)⁻¹ • a : ExplicitBoundsCarrier (Fin g)))
   exact ⟨n • y, by rw [MatrixAlgCondition, smul_comm, aIdentity_9 n₀, hy]⟩
@@ -181,7 +181,7 @@ private theorem actionInProof_10 (h : MatrixAlgCondition (X.action σ) n a a') :
 
 theorem latticeMembership (σ : Γ) (n₀ : n ≠ 0) (a' : ExplicitBoundsCarrier (Fin g)) :
     ∃ a, MatrixAlgCondition (X.action σ) n a a' ∧ ∀ m : ℕ, m • a' ∈ X.lattice → m • a ∈ X.lattice :=
-  (relativeInequalityAtGtInl σ⁻¹ n₀ a').imp fun _ h => ⟨by
+  (exists_matrixAlgCondition σ⁻¹ n₀ a').imp fun _ h => ⟨by
     simpa only [inv_inv] using actionInProof_10 h, fun _ => h.lMembership n₀⟩
 
 theorem pairingMonoEq {b b' : ExplicitBoundsCarrier (Fin g)} (n₀ : n ≠ 0) (ha : n • a ∈ X.lattice)
@@ -191,8 +191,8 @@ theorem pairingMonoEq {b b' : ExplicitBoundsCarrier (Fin g)} (n₀ : n ≠ 0) (h
   obtain ⟨m, m₀, e⟩ := X.pairing σ a b
   have n₁ : 2 * n ≠ 0 := by positivity
   have N₀ : 2 * n * m ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := relativeInequalityAtGtInl (X := X) σ N₀ a
-  obtain ⟨y, hy⟩ := relativeInequalityAtGtInl (X := X) σ N₀ b
+  obtain ⟨x, hx⟩ := exists_matrixAlgCondition (X := X) σ N₀ a
+  obtain ⟨y, hy⟩ := exists_matrixAlgCondition (X := X) σ N₀ b
   rw [e x y (hx.mono N₀ (dvd_mul_left _ _)) (hy.mono N₀ (dvd_mul_left _ _))]
   obtain ⟨l, hl, rfl⟩ := h.aEqAdd (hx.mono N₀ (dvd_mul_right _ _)) n₁
   obtain ⟨l', hl', rfl⟩ := h'.aEqAdd (hy.mono N₀ (dvd_mul_right _ _)) n₁

@@ -33,7 +33,7 @@ theorem proj (i : Fin ρ.r × Fin 3) : D.natDegreeNeEval_2 D.y₀ *ᵥ ρ.e i = 
   · simp only [h, ite_false, false_and]; module
 theorem evalEqZero {g' : FlipCondition D.n ℂ} (a : MvPolynomialIsHomogeneousCondition D.L g) (u : g * g' = 1) {l : Fin ρ.r × Fin 3 → ℂ} (h : ∀ i, g *ᵥ ρ.e i = l i • ρ.e i) (σ) :
     l (σ, 2) * l (σ, 0) = 1 := by_contra fun n => ρ.e.ne_zero (σ, 0) (eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (by
-  have k : ∀ i, ρ.e i ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ρ.e (σ, 0) = 0 := fun i => by
+  have k : ∀ i, ρ.e i ⬝ᵥ killingMatrix D.L ℂ *ᵥ ρ.e (σ, 0) = 0 := fun i => by
     by_cases e : i = (σ, 2)
     · have := congrArg (ρ.e i ⬝ᵥ · *ᵥ ρ.e (σ, 0)) (a.isKillingDistinct u)
       simp only [← mulVec_mulVec, dotProduct_mulVec _ gᵀ, vecMul_transpose, h, mulVec_smul, smul_dotProduct, dotProduct_smul,

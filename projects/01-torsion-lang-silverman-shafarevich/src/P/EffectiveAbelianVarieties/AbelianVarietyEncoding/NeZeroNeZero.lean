@@ -69,7 +69,7 @@ private theorem swapIdentity_3 (h : Y.LinearMatrixCoverCoverData Y' U) (h' : Y'.
     fun hp => ⟨hp.2 ▸ h'.valuationLeSize hp.1, by simpa using (h.congr hp.2).symm⟩⟩
 
 private theorem neZeroCover (v : c.IsAdmissibleImpl K n) (dvd : q ∣ k) (t : Y.ValueCondition e c) (t' : Y'.ValueCondition e c')
-    {U : V (Fin g) →ₗ[ℝ] V (Fin g)} (h : Y.LinearMatrixCoverCoverData Y' U) (formsImpl : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G) :
+    {U : V (Fin g) →ₗ[ℝ] V (Fin g)} (h : Y.LinearMatrixCoverCoverData Y' U) (formsImpl : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G) :
     c.RealZMODConditionElimCondition c' q d (mvPolynomialLeCard Y Y' k U) := by
   have k₀ := v.ne_zero
   have M₀ := valueNeZero_680 (g := g) k₀
@@ -119,7 +119,7 @@ private theorem injectiveMapMul (t : Y.ValueCondition e c) {s : RingAut Algebrai
 
 theorem SpacePtsConditionCondition.neZeroNeZero (v : c.IsAdmissibleImpl K n) (v' : c'.IsAdmissibleImpl K n') (dvd : q ∣ k) (t : Y.ValueCondition e c)
     (t' : Y'.ValueCondition e c') {U : V (Fin g) ≃ₗ[ℝ] V (Fin g)} (h : Y.LinearMatrixCoverCoverData Y' U) (h' : Y'.LinearMatrixCoverCoverData Y U.symm)
-    (formsImpl : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G) (coverInProof_3 : ∃ G, Y'.ArithmeticAbelianHeightsCondition_4 Y d (Y'.evalDistinctEqComapSubmodule Y U.symm) G) :
+    (formsImpl : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G) (coverInProof_3 : ∃ G, Y'.ArithmeticAbelianHeightsCondition_4 Y d (Y'.graph Y U.symm) G) :
     c.SmoothHypersurfacesSubmoduleChart c' K q d := by
   have k₀ := v.ne_zero
   have M₀ := valueNeZero_680 (g := g) k₀

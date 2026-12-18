@@ -113,7 +113,7 @@ theorem _root_.PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.matrixMemSubmodul
         (e 0).rank = (e 1).rank → (e 0).rank ≤ (e 1 * e 0).rank + ringHomEqSupport a →
         ((u 0 = u 1 ∧ ∀ b ∈ Algebra.adjoin ℚ {a}, (R (b * (e 0 - e 1)) * j).trace = 0) ∨ (e 1 * e 0).rank < (e 0).rank ∧
           ∀ i v, R (e i) *ᵥ v = v → R (e (i + 1)) *ᵥ v = 0 → j *ᵥ v = u (i + 1) *ᵥ v) →
-        PostCarrier ((X + B + 2) ^ c) ψ (e 0) (e 1) (-J (Fin g) ℚ) j (U 0) (U 1) := by
+        BoundedBlockIntertwiner ((X + B + 2) ^ c) ψ (e 0) (e 1) (-J (Fin g) ℚ) j (U 0) (U 1) := by
   have s1 : numberFieldInProof d (2 * d + 3) := addGt_96 d
   have s2 : numberFieldInProof m (2 * m + 3) := addGt_96 m
   obtain ⟨t, ht⟩ : ∃ t : ℕ → ℕ, t = fun Y => (m.factorial + 4 * m) * (Y * Y) := ⟨_, rfl⟩
@@ -125,11 +125,11 @@ theorem _root_.PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.matrixMemSubmodul
   rintro c hc ψ a X u rfl hψ u0 mulBoundInProof ir subRightInProof commuteInProof_60 uniformPointsSucc ta hu ⟨Q₀, q0, q1Impl⟩
   have d0 : 0 < ringHomEqSupport a := ir.natDegree_pos
   have : NeZero (ringHomEqSupport a) := ⟨d0.ne'⟩
-  have zilberPinkConjectureEqToL : ringHomEqSupport a ≤ m := (natDegree_le_of_dvd (minpoly_dvd_charpoly a) a.charpoly_monic.ne_zero).trans_eq (by simp)
+  have argumentInProof_167 : ringHomEqSupport a ≤ m := (natDegree_le_of_dvd (minpoly_dvd_charpoly a) a.charpoly_monic.ne_zero).trans_eq (by simp)
   have pairIdentity := m.factorial_pos
   have tb : ∀ Y, X + 2 ≤ Y → m.factorial + 4 * m ≤ t Y ∧ Y * Y ≤ t Y ∧ m * (1 + X * X) ≤ t Y := fun Y h => ht ▸
     ⟨Nat.le_mul_of_pos_right _ (by nlinarith), Nat.le_mul_of_pos_left _ (by omega), Nat.mul_le_mul (by omega) (by nlinarith)⟩
-  have differentiableOnGtEval := Nat.factorial_le zilberPinkConjectureEqToL
+  have differentiableOnGtEval := Nat.factorial_le argumentInProof_167
   obtain ⟨C, modularFormDiscriminant_2, toSubringInProof⟩ := comp ir uniformPointsSucc
   obtain ⟨Y₀, y0Impl, -⟩ := mulIdentity_41 ir (mul_one 1) (Commute.one_right a) (v := 1) (fun z => one_ne_zero (congrFun z ⟨0, by omega⟩)) (one_mulVec _)
   have kroneckerMapEqTrace : R a * R (matrixInProof_383 a 1) = R (matrixInProof_383 a 1) * R C := by simpa using congrArg R (toSubringInProof 1)
@@ -146,7 +146,7 @@ theorem _root_.PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.matrixMemSubmodul
     rw [q, q, pull, pull, mulVec_mulVec x, ← kroneckerMapEqTrace, ← mulVec_mulVec]
     exact (q0.mvPowerSeriesDvdDiagonal q1Impl).2.mono q0 (by rw [neg_mul, trace_neg, ← mulMemAdd_3, traceIdentity_17]; exact_mod_cast ta) _
   have algebraMapIdentity_3 : ∀ T, m * (1 + X * X) ≤ T → -(R C * R C).trace ≤ T := fun T l => (neg_le_abs _).trans ((hG.singleEqProdIdentity (o.mul o X.cast_nonneg)).trans (by
-    rw [Fintype.card_fin]; exact_mod_cast (Nat.mul_le_mul_right _ zilberPinkConjectureEqToL).trans l))
+    rw [Fintype.card_fin]; exact_mod_cast (Nat.mul_le_mul_right _ argumentInProof_167).trans l))
   choose P hP using fun i => (Algebra.adjoin_singleton_eq_range_aeval ℝ (R a)).le (hu i).1
   have isUnitDet_3 : ∀ i, u i * R (matrixInProof_383 a 1) = R (matrixInProof_383 a 1) * aeval (R C) (P i) := fun i => hP i ▸ heightConjectureIffRoot kroneckerMapEqTrace _
   have hp : ∀ i, Commute (aeval (R C) (P i)) (R C) ∧ aeval (R C) (P i) * aeval (R C) (P i) = -1 := fun i => ⟨heightConjectureIffRoot rfl _, overEqLift (R1Impl y0Impl) (by
@@ -208,11 +208,11 @@ theorem subringInProof.mul (h : subringInProof j S a) (k : subringInProof j S b)
 theorem subringInProof.add (h : subringInProof j S a) (k : subringInProof j S b) : subringInProof (j + 1) S (a + b) :=
   (le_trans (by unfold subringInProof at h k; nlinarith) (AckLeAckLtAckRightTheory.idealLeValuationBound _)).trans_eq (Function.iterate_succ_apply' _ _ _).symm
 theorem subringInProof.cardEqAlgebraMap (h : a ≤ S) : subringInProof (j + 1) S a.factorial := ((isUnitFactorial a).trans (monotoneInProof h)).trans (xLePow_2 j _)
-theorem mulBoundInProof_266 {m : ℕ} (b : ContainsSpecialLinearImpl S) (l : m ≤ S) : kkImpl m m * 5 * 4 ≤ A 1 S := by
+theorem mulBoundInProof_266 {m : ℕ} (b : IsLarge S) (l : m ≤ S) : kkImpl m m * 5 * 4 ≤ A 1 S := by
   refine le_trans (?_ : subringInProof 30 S _) (powBoundUnfold b)
   unfold kkImpl
-  unfold ContainsSpecialLinearImpl at b
+  unfold IsLarge at b
   repeat' first | exact subringInProof.at (by omega) | exact subringInProof.cardEqAlgebraMap l | apply subringInProof.mul | apply subringInProof.add
-theorem uniformPoints_10 (m S : ℕ) (b : ContainsSpecialLinearImpl S) (l : m ≤ S) : ∃ c ≤ A 1 S, valuationLePow (fun h : UniformUniformBoundsCondition => h m) c := ⟨_, mulBoundInProof_266 b l, mulGt_46 m⟩
+theorem uniformPoints_10 (m S : ℕ) (b : IsLarge S) (l : m ≤ S) : ∃ c ≤ A 1 S, valuationLePow (fun h : UniformUniformBoundsCondition => h m) c := ⟨_, mulBoundInProof_266 b l, mulGt_46 m⟩
 end
 end PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory

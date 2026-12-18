@@ -20,7 +20,7 @@ theorem sumUnivOne (hL : NumberFieldExpCondition_8) (hB : NumberFieldFormHeightC
   have hα : α 0 ≠ 0 := by intro h; apply hNeInProof; simp [h]
   have hx0 : x 0 ≠ 0 := by intro h; apply hNeInProof; simp [h]
   have hx : x ≠ 0 := fun h => hx0 (by simp [h])
-  have hs1 : 1 ≤ arithmeticRoth_4 x := hB.2 1 x hx
+  have hs1 : 1 ≤ intSupNorm x := hB.2 1 x hx
   obtain ⟨_, logHeightInProof_15⟩ := hB.1 F 1 α
   have basisInProof_18 := hL F σ (α 0) hα
   rw [hd] at basisInProof_18
@@ -29,7 +29,7 @@ theorem sumUnivOne (hL : NumberFieldExpCondition_8) (hB : NumberFieldFormHeightC
   have hNormEqBy_24 : (1 : ℝ) ≤ ‖((x 0 : ℤ) : ℂ)‖ := by
     rw [Complex.norm_intCast]; exact_mod_cast Int.one_le_abs hx0
   have he0 : (0 : ℝ) ≤ 1 / ((t : ℝ) + 1) := by positivity
-  have hpowImpl : arithmeticRoth_4 x ^ (-(((1 : ℕ) : ℝ) - 1 + 1 / ((t : ℝ) + 1))) ≤ 1 :=
+  have hpowImpl : intSupNorm x ^ (-(((1 : ℕ) : ℝ) - 1 + 1 / ((t : ℝ) + 1))) ≤ 1 :=
     Real.rpow_le_one_of_one_le_of_nonpos hs1 (by push_cast; linarith)
   have hD : 0 ≤ formHeight α := (hB.1 F 1 α).1
   have hdm : (d : ℝ) * formHeight α ≤ (d : ℝ) * formHeightLog α :=
@@ -37,13 +37,13 @@ theorem sumUnivOne (hL : NumberFieldExpCondition_8) (hB : NumberFieldFormHeightC
   have hexpImpl : Real.exp (-((d : ℝ) * formHeightLog α)) ≤ Real.exp (-((d : ℝ) * formHeight α)) :=
     Real.exp_le_exp.mpr (by linarith)
   rw [norm_mul]
-  calc Real.exp (-((d : ℝ) * formHeightLog α)) * arithmeticRoth_4 x ^ (-(((1 : ℕ) : ℝ) - 1 + 1 / ((t : ℝ) + 1)))
+  calc Real.exp (-((d : ℝ) * formHeightLog α)) * intSupNorm x ^ (-(((1 : ℕ) : ℝ) - 1 + 1 / ((t : ℝ) + 1)))
       ≤ Real.exp (-((d : ℝ) * formHeightLog α)) * 1 := by gcongr
     _ ≤ Real.exp (-((d : ℝ) * formHeight α)) := by rw [mul_one]; exact hexpImpl
     _ ≤ ‖σ (α 0)‖ := basisInProof_18
     _ ≤ ‖σ (α 0)‖ * ‖((x 0 : ℤ) : ℂ)‖ := le_mul_of_one_le_right (norm_nonneg _) hNormEqBy_24
 
-theorem maxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8) (hC : NumberFieldFormHeightCondition_8) (hE : NumberFieldFormHeightCondition_9)
+theorem maxHa (hQ : IntSubspaceWith A) (hL : NumberFieldExpCondition_8) (hC : NumberFieldFormHeightCondition_8) (hE : NumberFieldFormHeightCondition_9)
     (hF : NumberFieldLinearIndependent_6) (hB : NumberFieldFormHeightCondition) (m d t : ℕ) (ih : NumberFieldWeierstrassCurveCondition_17 (m + 1) d t (maxInProof_31 A (m + 1) d t)) :
     NumberFieldWeierstrassCurveCondition_17 (m + 2) d t (maxInProof_31 A (m + 2) d t) := by
   intro F _ _ hd σ α x hNeInProof
@@ -54,7 +54,7 @@ theorem maxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8
   set e : ℝ := 1 / ((t : ℝ) + 1) with he
   have he0 : 0 ≤ e := by positivity
   have hx : x ≠ 0 := by rintro rfl; simp at hNeInProof
-  have hs1 : 1 ≤ arithmeticRoth_4 x := hB.2 _ x hx
+  have hs1 : 1 ≤ intSupNorm x := hB.2 _ x hx
   obtain ⟨hα0, logHeightInProof_15⟩ := hB.1 F _ α
   set hh := formHeightLog α with permInProof_12
   have hh1Impl : 1 ≤ hh := by linarith
@@ -64,25 +64,25 @@ theorem maxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8
   set Lx := ‖∑ i, σ (α i) * (x i : ℂ)‖ with hOneLeLog
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have hE0 : 0 ≤ ((m + 2 : ℕ) : ℝ) - 1 + e := by push_cast; linarith
-  have hpowle : arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ 1 :=
+  have hpowle : intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ 1 :=
     Real.rpow_le_one_of_one_le_of_nonpos hs1 (by linarith)
   have hMaxIdentity_54 : (0 : ℝ) ≤ (maxInProof_31 A (m + 2) d t : ℝ) * hh := by positivity
-  by_cases finsuppSingle_53 : arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ Lx
+  by_cases finsuppSingle_53 : intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ Lx
   · have hWithZeroIdentity : Real.exp (-((maxInProof_31 A (m + 2) d t : ℝ) * hh)) ≤ 1 := by
       rw [← Real.exp_zero]; exact Real.exp_le_exp.mpr (by linarith)
-    calc Real.exp (-((maxInProof_31 A (m + 2) d t : ℝ) * hh)) * arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e))
-        ≤ 1 * arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) := by gcongr
+    calc Real.exp (-((maxInProof_31 A (m + 2) d t : ℝ) * hh)) * intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e))
+        ≤ 1 * intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) := by gcongr
       _ ≤ Lx := by rw [one_mul]; exact finsuppSingle_53
   push_neg at finsuppSingle_53
   have hprodle : ∏ i : Fin (m + 2), ‖∑ j : Fin (m + 2), σ (consSingle_2 α (succInProof_6 i₀ i) j) * (x j : ℂ)‖ ≤
-      arithmeticRoth_4 x ^ (-e) := by
-    calc _ ≤ Lx * arithmeticRoth_4 x ^ (m + 2 - 1) := hprodImpl σ x
-      _ ≤ arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) * arithmeticRoth_4 x ^ (m + 2 - 1) :=
+      intSupNorm x ^ (-e) := by
+    calc _ ≤ Lx * intSupNorm x ^ (m + 2 - 1) := hprodImpl σ x
+      _ ≤ intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) * intSupNorm x ^ (m + 2 - 1) :=
           mul_le_mul_of_nonneg_right finsuppSingle_53.le (by positivity)
-      _ = arithmeticRoth_4 x ^ (-e) := by
+      _ = intSupNorm x ^ (-e) := by
           rw [show m + 2 - 1 = m + 1 from rfl, ← Real.rpow_natCast, ← Real.rpow_add (by linarith)]
           congr 1; push_cast; ring
-  by_cases hbig : (Q : ℝ) * listHeightLog_2 (consSingle_2 α) < Real.log (arithmeticRoth_4 x)
+  by_cases hbig : (Q : ℝ) * listHeightLog_2 (consSingle_2 α) < Real.log (intSupNorm x)
   · obtain ⟨y, hy0, hyx, hHhh⟩ :=
       hQ (m + 2) (m + 3) d t (by omega) F hd σ (consSingle_2 α) (succInProof_6 i₀) hind x hx hprodle hbig
     rw [hHprod_3] at hHhh
@@ -91,15 +91,15 @@ theorem maxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8
       rw [← sumIdentity_692, ← sumIdentity_692, hsum']
     have hne' : ∑ i, σ (α' i) * (x' i : ℂ) ≠ 0 := hvalImpl ▸ hNeInProof
     have hx' : x' ≠ 0 := by rintro rfl; simp at hne'
-    have hs1' : 1 ≤ arithmeticRoth_4 x' := hB.2 _ x' hx'
+    have hs1' : 1 ≤ intSupNorm x' := hB.2 _ x' hx'
     have key := ih F hd σ α' x' hne'
     rw [hvalImpl] at key
     refine le_trans ?_ key
     obtain ⟨_, hHhh_2⟩ := hB.1 F _ α'
-    have hy1 : 1 ≤ arithmeticRoth_4 y := hB.2 _ y hy0
+    have hy1 : 1 ≤ intSupNorm y := hB.2 _ y hy0
     have hLogIdentity_3 : Real.log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num); linarith
-    have isUnitInProof_124 : Real.log (2 * arithmeticRoth_4 y) = Real.log 2 + Real.log (arithmeticRoth_4 y) :=
+    have isUnitInProof_124 : Real.log (2 * intSupNorm y) = Real.log 2 + Real.log (intSupNorm y) :=
       Real.log_mul (by norm_num) (by linarith)
     have hhh' : formHeightLog α' ≤ (2 + (Q : ℝ)) * hh := by
       have hdiff : formHeightLog α' = hh + (formHeight α' - formHeight α) := by simp only [permInProof_12, formHeightLog]; ring
@@ -115,10 +115,10 @@ theorem maxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8
       have h2 : (a' : ℝ) * (2 + Q) * hh ≤ (maxInProof_31 A (m + 2) d t : ℝ) * hh :=
         mul_le_mul_of_nonneg_right hmax (by linarith)
       nlinarith
-    have hpowImpl : arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ arithmeticRoth_4 x' ^ (-(((m + 1 : ℕ) : ℝ) - 1 + e)) := by
-      calc arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ arithmeticRoth_4 x ^ (-(((m + 1 : ℕ) : ℝ) - 1 + e)) :=
+    have hpowImpl : intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ intSupNorm x' ^ (-(((m + 1 : ℕ) : ℝ) - 1 + e)) := by
+      calc intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e)) ≤ intSupNorm x ^ (-(((m + 1 : ℕ) : ℝ) - 1 + e)) :=
             Real.rpow_le_rpow_of_exponent_le hs1 (by push_cast; linarith)
-        _ ≤ arithmeticRoth_4 x' ^ (-(((m + 1 : ℕ) : ℝ) - 1 + e)) :=
+        _ ≤ intSupNorm x' ^ (-(((m + 1 : ℕ) : ℝ) - 1 + e)) :=
             Real.rpow_le_rpow_of_nonpos (by linarith) hIteEqLeftIdentity (by push_cast; linarith)
     exact mul_le_mul hexpImpl hpowImpl (by positivity) (by positivity)
   · push_neg at hbig
@@ -128,8 +128,8 @@ theorem maxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8
     have basisInProof_18 := hL F σ _ hβ
     rw [sumIdentity_692, hd] at basisInProof_18
     have hcoverAdm := hC F (m + 2) α x hx
-    have hLogLeAdd_2 : Real.log (((m + 2 : ℕ) : ℝ) * arithmeticRoth_4 x) =
-        Real.log ((m + 2 : ℕ) : ℝ) + Real.log (arithmeticRoth_4 x) := Real.log_mul (by positivity) (by linarith)
+    have hLogLeAdd_2 : Real.log (((m + 2 : ℕ) : ℝ) * intSupNorm x) =
+        Real.log ((m + 2 : ℕ) : ℝ) + Real.log (intSupNorm x) := Real.log_mul (by positivity) (by linarith)
     rw [hLogLeAdd_2] at hcoverAdm
     have logInProof_153 : Real.log ((m + 2 : ℕ) : ℝ) ≤ ((m + 2 : ℕ) : ℝ) :=
       (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
@@ -143,13 +143,13 @@ theorem maxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8
             mul_le_mul_of_nonneg_left h1 (by positivity)
         _ = (d * ((m : ℝ) + 3 + Q)) * hh := by ring
         _ ≤ (maxInProof_31 A (m + 2) d t : ℝ) * hh := mul_le_mul_of_nonneg_right hmax (by linarith)
-    calc Real.exp (-((maxInProof_31 A (m + 2) d t : ℝ) * hh)) * arithmeticRoth_4 x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e))
+    calc Real.exp (-((maxInProof_31 A (m + 2) d t : ℝ) * hh)) * intSupNorm x ^ (-(((m + 2 : ℕ) : ℝ) - 1 + e))
         ≤ Real.exp (-((maxInProof_31 A (m + 2) d t : ℝ) * hh)) * 1 := by gcongr
       _ ≤ Real.exp (-((d : ℝ) * formHeight ![∑ i, α i * (x i : F)])) := by
           rw [mul_one]; exact Real.exp_le_exp.mpr (by linarith)
       _ ≤ Lx := basisInProof_18
 
-theorem succMaxHa (hQ : ArithmeticRothCondition_4 A) (hL : NumberFieldExpCondition_8) (hC : NumberFieldFormHeightCondition_8) (hE : NumberFieldFormHeightCondition_9)
+theorem succMaxHa (hQ : IntSubspaceWith A) (hL : NumberFieldExpCondition_8) (hC : NumberFieldFormHeightCondition_8) (hE : NumberFieldFormHeightCondition_9)
     (hF : NumberFieldLinearIndependent_6) (hB : NumberFieldFormHeightCondition) : ComputableCondition_24 (maxInProof_31 A) := by
   intro n d t
   cases n with

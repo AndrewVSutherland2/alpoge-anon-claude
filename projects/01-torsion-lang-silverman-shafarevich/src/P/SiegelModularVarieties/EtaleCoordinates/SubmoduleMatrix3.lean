@@ -87,7 +87,7 @@ theorem hconnCast : IdealConditionSubgroupCondition := by
         _ = _ := by rw [hh]; simp only [transpose_mul, Matrix.mul_assoc]
     rw [h3 _ _ _ h1, det_mul, det_mul, det_transpose, mul_right_comm, ← sq, h2, one_mul]
   obtain ⟨c, hc⟩ := coreInProof_56 g d e h S Γ hcov hconn.nonempty g' X _ cexpInProof_23 hinv
-  obtain ⟨finsuppStrictBound, σ, hσ, logHeightLeFinrank⟩ := coreInProof_49 g d e h S Γ hcov g' X _ c cexpInProof_23.analyticAtGtPolynomial.continuousOn hinv hc
+  obtain ⟨argumentInProof_399, σ, hσ, logHeightLeFinrank⟩ := coreInProof_49 g d e h S Γ hcov g' X _ c cexpInProof_23.analyticAtGtPolynomial.continuousOn hinv hc
   let L : Submodule ℝ (matrixSymplecticGroup g' ℝ) :=
     { carrier := {a | ∃ C : Matrix (Fin r) (Fin r) ℝ, R.matrixInProof_114 a * B' = B' * C}
       add_mem' := by
@@ -97,7 +97,7 @@ theorem hconnCast : IdealConditionSubgroupCondition := by
       smul_mem' := by
         rintro t a ⟨C, h1⟩
         exact ⟨t • C, by rw [map_smul, Matrix.smul_mul, Matrix.mul_smul, h1]⟩ }
-  have key := coreInProof_47 g d e h S Γ hcov hconn.isPreconnected g' X L ⟨finsuppStrictBound, σ, hσ, by
+  have key := coreInProof_47 g d e h S Γ hcov hconn.isPreconnected g' X L ⟨argumentInProof_399, σ, hσ, by
     filter_upwards [logHeightLeFinrank.eventually_nhds, hσ.eventually_analyticAt] with w hw algebraMapInProof_169
     refine ⟨hw.self_of_nhds.1, fun z => ?_⟩
     have hX := X.analyticAtGtPolynomial _ hw.self_of_nhds.1
@@ -115,7 +115,7 @@ theorem hconnCast : IdealConditionSubgroupCondition := by
         (fun t : ℂ => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (X.pr (σ (w + t • z)).1))) B') u s) =ᶠ[𝓝 0] fun _ => 0 := fun s =>
       (hcst.fderiv (𝕜 := ℝ)).mono fun u hu => by simp [hu]
     obtain ⟨C, hC⟩ := fderivInProof_20 _ 0 hτ (by rw [h0]; exact hX.2) (by
-      unfold relativeInequalityAtDet
+      unfold laplacian
       rw [(hz 1).fderiv_eq, (hz I).fderiv_eq]
       simp)
     refine ⟨C, ?_⟩

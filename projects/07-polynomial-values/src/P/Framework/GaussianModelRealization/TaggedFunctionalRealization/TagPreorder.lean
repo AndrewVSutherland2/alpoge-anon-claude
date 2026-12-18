@@ -31,7 +31,7 @@ instance (C : Type) : Preorder (Tag C) where
   le_trans _ _ _ h h' := ⟨h.1.trans h'.1, h.2.trans h'.2⟩
 
 def Tag.up {C : Type} (c : ℝ) (a : Tag C) : Tag C := ⟨a.c, a.h + c⟩
-def Tag.existsCharZeroIsAlgClosed {C : Type} (a : Tag C) : Tag C := ⟨a.c, -a.h⟩
+def Tag.neg {C : Type} (a : Tag C) : Tag C := ⟨a.c, -a.h⟩
 def Tag.map {C C' : Type} (f : C → C') (a : Tag C) : Tag C' := ⟨f a.c, a.h⟩
 def Tag.mul {C C' : Type} (a : Tag C) (a' : Tag C') : Tag (C × C') := ⟨(a.c, a'.c), a.h + a'.h⟩
 
@@ -70,11 +70,11 @@ private theorem elimBound_10 [Preorder C] [Preorder R] (r : PreorderMatrixColTag
   · rintro (k | k) (k' | k') h <;> simp_all [Matrix.one_apply]
   · rintro (k | k) (k' | k') h <;> simp_all [Matrix.one_apply]
 
-private theorem rootNegLeNegLe {a b : Tag C} (h : a ≤ b) : b.existsCharZeroIsAlgClosed ≤ a.existsCharZeroIsAlgClosed := ⟨h.1.symm, _root_.neg_le_neg h.2⟩
+private theorem rootNegLeNegLe {a b : Tag C} (h : a ≤ b) : b.neg ≤ a.neg := ⟨h.1.symm, _root_.neg_le_neg h.2⟩
 
 theorem tagIdentity_8 (r : CardMonoCondition C R) : ∃ r' : CardMonoCondition R C, ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → Tag C)
-    (a : ι → Tag R) (m : Matrix κ ι ℚ), r'.N b a m = r.N (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose := by
-  refine ⟨{ N b a m := r.N (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose
+    (a : ι → Tag R) (m : Matrix κ ι ℚ), r'.N b a m = r.N (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose := by
+  refine ⟨{ N b a m := r.N (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose
             zero _ _ := r.zero _ _
             col b a a' t q h := ?_
             row b b' a t p h := ?_
@@ -91,7 +91,7 @@ theorem tagIdentity_8 (r : CardMonoCondition C R) : ∃ r' : CardMonoCondition R
 def matrixGeneralLinearGroup (r : CardMonoCondition C R) : CardMonoCondition R C := r.tagIdentity_8.choose
 
 theorem tagIdentity (r : CardMonoCondition C R) {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → Tag C) (a : ι → Tag R)
-    (m : Matrix κ ι ℚ) : r.matrixGeneralLinearGroup.N b a m = r.N (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose :=
+    (m : Matrix κ ι ℚ) : r.matrixGeneralLinearGroup.N b a m = r.N (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose :=
   r.tagIdentity_8.choose_spec b a m
 
 structure LocSubmoduleCondition_2 (r : CardMonoCondition C R) : Prop where

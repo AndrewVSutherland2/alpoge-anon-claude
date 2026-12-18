@@ -32,10 +32,10 @@ theorem redLeResSub {𝔟 : SaturatedFamily A.M} (y : A.M.F) (R m : ℕ) (s : On
   · unfold resSub_3
     rw [ite_eq_right hs]
     refine ((A.red P).monotone inf_le_left).trans ?_
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
+    rw [← SubmoduleSystem.Sub.comapIff]
     exact le_iSup (fun e => (famRes P 𝔟 e).map (matrixInProof_66 (toZeroMatrix s) (2 * R) e)) m
 
-theorem comapSubmoduleMatrix {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y : A.M.F) (R m : ℕ) :
+theorem comapMatrix {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y : A.M.F) (R m : ℕ) :
     FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.b m ⊓ (mulEqPrime y R).comap (matrixInProof_66 (toZeroMatrix (OnePoint.infty : OnePoint ℚ)) (2 * R) m)) ≤
       FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).b m ⊓ ⨅ i : Fin (onePoint_24 P).card,
         (resSub_3 P 𝔟 y R ((onePoint_24 P).equivFin.symm i).1).comap
@@ -45,12 +45,12 @@ theorem comapSubmoduleMatrix {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDeg
     (le_iInf fun i => redLeResSub P y R m _)
 
 theorem onePointCard_2 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y : A.M.F) (R : ℕ) :
-    ∑ i : Fin (onePoint_24 P).card, FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).supportMemIdeal
+    ∑ i : Fin (onePoint_24 P).card, FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).truncComap
         (toZeroMatrix ((onePoint_24 P).equivFin.symm i).1) (2 * R) ⊓ resSub_3 P 𝔟 y R ((onePoint_24 P).equivFin.symm i).1) =
       (resInProof_4 P 𝔟).matrixLimUnder (toZeroMatrix OnePoint.infty) (A.reduceFiltration P y) R + R * 𝔟.rank +
         ∑ v : ZMod P, (2 * R * 𝔟.rank - valuationIdentity P 𝔟 v (2 * R)) := by
   rw [cardEqSum_4 (onePoint_24 P) (fun s => FiniteMassSubmoduleSystem.rank (M := (A.res P).M)
-    ((resInProof_4 P 𝔟).supportMemIdeal (toZeroMatrix s) (2 * R) ⊓ resSub_3 P 𝔟 y R s)), onePointIdentity_24]
+    ((resInProof_4 P 𝔟).truncComap (toZeroMatrix s) (2 * R) ⊓ resSub_3 P 𝔟 y R s)), onePointIdentity_24]
   congr 1
   · unfold resSub_3
     rw [ite_eq_left rfl, SaturatedFamily.matrixLimUnder, (resIdentity_11 P h).2.1]
@@ -58,7 +58,7 @@ theorem onePointCard_2 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (
   · refine Finset.sum_congr rfl fun v _ => ?_
     unfold resSub_3
     rw [ite_eq_right (onePointDistinct P v)]
-    change FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).supportMemIdeal (toZeroMatrix (onePoint_9 P v)) (2 * R) ⊓ resSub_2 P 𝔟 v (2 * R)) = _
+    change FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).truncComap (toZeroMatrix (onePoint_9 P v)) (2 * R) ⊓ resSub_2 P 𝔟 v (2 * R)) = _
     rw [inf_eq_right.2 (resSubLeRes P h v (2 * R)), valuationIdentity]
     push_cast
     ring
@@ -86,9 +86,9 @@ theorem matrixLeRes {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y :
     (fun i => resSub_3 P 𝔟 y R ((onePoint_24 P).equivFin.symm i).1)
   have hS1 : ∑ _v : Fin 1, 2 * R = 2 * R := by simp
   have hQ' : Filter.Tendsto (fun e => hcoordEach (e + 2 * R) - FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.b e)) Filter.atTop
-      (nhds (FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.supportMemIdeal (toZeroMatrix OnePoint.infty) (2 * R) ⊓ mulEqPrime y R))) := by
+      (nhds (FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.truncComap (toZeroMatrix OnePoint.infty) (2 * R) ⊓ mulEqPrime y R))) := by
     have h1 : Filter.Tendsto (fun e => hcoordEach (e + ∑ _v : Fin 1, 2 * R) - FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.b e)) Filter.atTop
-        (nhds (∑ _v : Fin 1, FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.supportMemIdeal (toZeroMatrix OnePoint.infty) (2 * R) ⊓ mulEqPrime y R))) := hQ
+        (nhds (∑ _v : Fin 1, FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.truncComap (toZeroMatrix OnePoint.infty) (2 * R) ⊓ mulEqPrime y R))) := hQ
     rw [hS1, Fin.sum_univ_one] at h1
     exact h1
   set K' := P * (2 * R) with hK'
@@ -98,7 +98,7 @@ theorem matrixLeRes {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y :
         ∑ v : ZMod P, (2 * R * 𝔟.rank - valuationIdentity P 𝔟 v (2 * R)))) := by
     have h2 : Filter.Tendsto (fun e => NumberFieldLamCondition (e + ∑ _i : Fin (onePoint_24 P).card, 2 * R) -
         FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).b e)) Filter.atTop
-        (nhds (∑ i : Fin (onePoint_24 P).card, FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).supportMemIdeal
+        (nhds (∑ i : Fin (onePoint_24 P).card, FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).truncComap
           (toZeroMatrix ((onePoint_24 P).equivFin.symm i).1) (2 * R) ⊓
             resSub_3 P 𝔟 y R ((onePoint_24 P).equivFin.symm i).1))) := hK
     rw [hAevalGt_2, onePointCard_2 P h y R] at h2
@@ -118,12 +118,12 @@ theorem matrixLeRes {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y :
     have hm : e + K' + 2 * R = e + (K' + 2 * R) := by omega
     have h12 : hcoordEach (e + (K' + 2 * R)) ≤ NumberFieldLamCondition (e + (K' + 2 * R)) := by
       simp only [hF1Impl, hMap_2, iInf_const]
-      exact comapSubmoduleMatrix P h y R _
+      exact comapMatrix P h y R _
     rw [hm]
     push_cast
     linarith
   have hlim := le_of_tendsto_of_tendsto' ((hA.sub hB).add_const ((K' : ℝ) * 𝔟.rank)) (hK2.sub hD) hle
-  have hc : FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.supportMemIdeal (toZeroMatrix OnePoint.infty) (2 * R) ⊓ mulEqPrime y R) =
+  have hc : FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.truncComap (toZeroMatrix OnePoint.infty) (2 * R) ⊓ mulEqPrime y R) =
       𝔟.matrixLimUnder (toZeroMatrix OnePoint.infty) y R + R * 𝔟.rank := by
     rw [SaturatedFamily.matrixLimUnder]; ring
   rw [hc] at hlim

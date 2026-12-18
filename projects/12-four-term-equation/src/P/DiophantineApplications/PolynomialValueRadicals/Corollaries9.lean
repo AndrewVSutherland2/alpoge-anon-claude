@@ -159,7 +159,7 @@ theorem polynomialMembership_7 {c : ℚ} {l : Finset ℚ} {e H : ℕ} (hc : c �
       obtain ⟨m, hm, hCastRingHomNeMapZero, -⟩ := hs i hi
       omega
     have he1 : 1 ≤ e := by omega
-    have rEqZero : f ≠ 0 := fun h0 => by rw [h0, natDegree_zero] at hdegImpl; omega
+    have argumentInProof_438 : f ≠ 0 := fun h0 => by rw [h0, natDegree_zero] at hdegImpl; omega
     obtain ⟨a, d, hdisj, hDegreeLeMul, hNeInProof, hFinrankEqBy_6, hexpImpl⟩ := polynomialIdentity_62 hn2 hle hs
     have hExistsSingleEqOneLeIffNeZero : 1 ≤ existsSingle := Nat.one_le_iff_ne_zero.mpr (by positivity)
     have hfac : ∀ k : ℚ → ℕ, (∀ i ∈ l, k i ≤ S) →
@@ -204,7 +204,7 @@ theorem polynomialMembership_7 {c : ℚ} {l : Finset ℚ} {e H : ℕ} (hc : c �
       rw [eNNReal_17, ← this]
       ring
     have hgs : ∀ i ∈ l, PolynomialCondition_2 (g i) e Q := fun i hi =>
-      polynomialCondition_3 rEqZero ((hs i hi).mono he1 le_rfl) hcs (hfg i hi).symm
+      polynomialCondition_3 argumentInProof_438 ((hs i hi).mono he1 le_rfl) hcs (hfg i hi).symm
     choose! hEqInProof_56 primrecInProof_94 primrecInProof_96 hNX using fun i (hi : i ∈ l) => (hs i hi).valuationLeOne_31
     choose! RelativeInequalityAtValuation_2 primrecInProof_95 primrecInProof_97 hUnivGtGood_2 using fun i (hi : i ∈ l) => (hgs i hi).valuationLeOne_31
     set n₀ : ℕ := NE * ∏ i ∈ l, (hEqInProof_56 i * RelativeInequalityAtValuation_2 i) with primrecInProof_92

@@ -10,7 +10,7 @@ open AbcStatement
 theorem V.taylorExpansion_2 : V.SideConditionFramesCondition :=
   V.FinitePlaceCoreTheory.genHunitFamily V.primeCharP_7 (V.WittTaylorExpansion.familyTaylorNatDegree V.arithmeticSubmoduleMatrix)
 
-theorem V.evalDistinctElim : V.MatrixDetNumberFieldCondition Set.univ := V.univInProof_20 V.DegreeOneTransfer.leSelfPowNatAbs V.taylorExpansion_2
+theorem V.matrixDetNumberFieldCondition_univ : V.MatrixDetNumberFieldCondition Set.univ := V.univInProof_20 V.DegreeOneTransfer.leSelfPowNatAbs V.taylorExpansion_2
 
 theorem taylorExpansion_5 : PairCondition_4 := V.taylorExpansion_5 V.DegreeOneTransfer.leSelfPowNatAbs V.taylorExpansion_2
 

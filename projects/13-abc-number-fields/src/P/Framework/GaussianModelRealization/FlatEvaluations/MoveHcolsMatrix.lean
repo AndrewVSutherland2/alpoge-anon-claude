@@ -20,7 +20,7 @@ theorem moveHcolsMatrix (F : Flat) (hF : F.IsPositivelyHomogeneous) : Nonempty (
   obtain ⟨ρ⟩ := r.hcolsMatrix
   obtain ⟨m⟩ := h0.leSupRightAevalIff ρ
   have hw : ∀ I I', Disjoint I I' → Nonempty (MatrixTagMatrixData r I I') := fun _ _ hd => hFExistsFlat hF hr h0 hd
-  refine ⟨⟨m.W.N, h0.eNNRealLeMetric m, m.F, h0.moveEqStep m, h0.subEqSubmoduleSystem m, h0.add' m, infiniteExistsNotMemFinset h0 m hw, ?_⟩⟩
+  refine ⟨⟨m.W.N, h0.eNNRealLeMetric m, m.F, h0.moveEqStep m, h0.hasGaussianChainLaw m, h0.add' m, infiniteExistsNotMemFinset h0 m hw, ?_⟩⟩
   intro σ κ _ _ _ s I E hvImpl
   obtain ⟨w⟩ := hw I ∅ (disjoint_empty_right I)
   have hJImpl := tendstoGtCard h0 m w.A s ⟨fun i => ⟨(hvImpl.1 i).1, (hvImpl.1 i).2.1⟩, hvImpl.2⟩

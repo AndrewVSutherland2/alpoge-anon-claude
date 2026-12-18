@@ -11,21 +11,21 @@ open AutomorphicForms (StarCastGtCondition cardEqT)
 open H (castSubsemiringDep valuationStrictBound SubalgebraEndFilterRelData)
 open MonodromyFramework (MatrixIsOpenConvexIsConnectedData)
 open SiegelModularVarieties (matrixInProof_33 submoduleInProof_3)
-def ContainsSpecialLinearPosDefCondition : Prop := ∀ n R, ContainsSpecialLinearImpl R → n ≤ R → ∀ Q : FlipCondition n ℝ, Q.PosDef → ∃ (P : memPts n) (χ : Fin n → ℝ), submoduleInProof_3 (1 / A 1 R) ((matrixInProof_33 P.1)ᵀ * Q * matrixInProof_33 P.1) χ
-def aevalIdentityEqArithmeticAction : Prop := ∀ (κ : Type) [Fintype κ] [DecidableEq κ] R, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → ∀ (Q B P P' : Matrix κ κ ℝ) (Z : Matrix κ κ ℤ) χ (ν : ℝ),
+def ContainsSpecialLinearPosDefCondition : Prop := ∀ n R, IsLarge R → n ≤ R → ∀ Q : FlipCondition n ℝ, Q.PosDef → ∃ (P : memPts n) (χ : Fin n → ℝ), submoduleInProof_3 (1 / A 1 R) ((matrixInProof_33 P.1)ᵀ * Q * matrixInProof_33 P.1) χ
+def aevalIdentityEqArithmeticAction : Prop := ∀ (κ : Type) [Fintype κ] [DecidableEq κ] R, IsLarge R → Fintype.card κ ≤ R → ∀ (Q B P P' : Matrix κ κ ℝ) (Z : Matrix κ κ ℤ) χ (ν : ℝ),
   P * P' = 1 → matrixInProof_33 Z = P' * B * P → submoduleInProof_3 (1 / R) (Pᵀ * Q * P) χ → Q.det ≠ 0 → Bᵀ * Q = Q * B → 0 < ν → (B * B).trace ≤ ν →
     ∀ i j, |(Z i j : ℝ)| ≤ A 1 R * ν
-def ContainsSpecialLinearCondition_21 : Prop := ∀ R (f : ℂ → ℂ) (s : ℝ), ContainsSpecialLinearImpl R → DifferentiableOn ℂ f (ball 0 (1 + 1 / R)) → (∀ q ∈ ball (0 : ℂ) (1 + 1 / R), ‖f q‖ ≤ R * s) →
+def ContainsSpecialLinearCondition_21 : Prop := ∀ R (f : ℂ → ℂ) (s : ℝ), IsLarge R → DifferentiableOn ℂ f (ball 0 (1 + 1 / R)) → (∀ q ∈ ball (0 : ℂ) (1 + 1 / R), ‖f q‖ ≤ R * s) →
   s ≤ R * ‖f 1‖ → ∃ ν ≤ R ^ 3, s * ν.factorial ≤ R ^ 5 * ‖iteratedDeriv ν f 0‖
 section
 variable (D : Dt) (R b : ℕ)
 def Bl : Set (MatrixMvPolynomialCondition D.n ℝ) := {y ∈ D.X | ‖y‖ ≤ b}
 def natDegreeNeEval_2 {E : Type} [Norm E] (y : E) : ℝ := (b * (1 + ‖y‖)) ^ b
 def TrdegGeneralTypeCondition (α : FlipCondition D.n ℚ) : Prop := D.subsemiringDep D α ∧ subalgebraInProof_3 b α
-def ElimCardPtsCondition : Prop := elimCard b (· ∈ pts D.L) ∧ elimCard b (· ∈ D.X) ∧ elimCard b (StarCastGtCondition D) ∧ (elimCard b fun p : MatrixMvPolynomialCondition D.n ℂ × MatrixMvPolynomialCondition D.n ℝ × MatrixMvPolynomialCondition D.n ℝ => D.subringInProof_7 p.1 p.2.1 p.2.2) ∧
+def ElimCardPtsCondition : Prop := elimCard b (· ∈ periodPoints D.L) ∧ elimCard b (· ∈ D.X) ∧ elimCard b (StarCastGtCondition D) ∧ (elimCard b fun p : MatrixMvPolynomialCondition D.n ℂ × MatrixMvPolynomialCondition D.n ℝ × MatrixMvPolynomialCondition D.n ℝ => D.subringInProof_7 p.1 p.2.1 p.2.2) ∧
   (elimCard b fun p : MatrixMvPolynomialCondition D.n ℝ × MatrixMvPolynomialCondition D.n ℝ × MatrixMvPolynomialCondition D.n ℂ => p.1 ∈ D.X ∧ p.2.1 ∈ D.X ∧ p.2.2 = D.co p.1 p.2.1) ∧
   (elimCard b fun p : FlipCondition D.n ℂ × MatrixMvPolynomialCondition D.n ℝ × ℂ => p.2.1 ∈ D.X ∧ p.2.2 = D.castGt p.1 p.2.1) ∧ elimCard b fun p : MatrixMvPolynomialCondition D.n ℝ × ℝ => p.1 ∈ D.X ∧ p.2 = cardEqT D p.1
-def PtsNcardCondition : Prop := {z ∈ pts D.L | N.polynomialMvPolynomial D z = N.polynomialMvPolynomial D D.y₀}.ncard ≤ b
+def PtsNcardCondition : Prop := {z ∈ periodPoints D.L | N.polynomialMvPolynomial D z = N.polynomialMvPolynomial D D.y₀}.ncard ≤ b
 def MemPtsSubMembershipCondition_3 : Prop := (∀ y ∈ D.X, ∃ P, D.KillingFormToSubmoduleCondition P (1 / b) y) ∧ D.KillingFormToSubmoduleCondition 1 (1 / b) D.y₀ ∧
   (∀ P P' y, D.KillingFormToSubmoduleCondition P (1 / R) y → D.KillingFormToSubmoduleCondition P' (1 / R) y → subringMvPolynomial b (P⁻¹ * P')) ∧ ∀ M, 0 < M → M ≤ R → ∃ f : memPts D.n → Fin b,
     ∀ P P' y y', D.KillingFormToSubmoduleCondition P (1 / R) y → D.KillingFormToSubmoduleCondition P' (1 / R) y' → f P = f P' → P' * P⁻¹ ∈ D.subMembership M
@@ -56,12 +56,12 @@ structure addSubgroupLam (a : D.IsCompactIndLinearIndependentYData) : Prop where
   tr : ∀ x ∈ a.K, ∀ z : Fin a.m → ℂ, (∀ j, -(1 / b : ℝ) ≤ (z j).im) → ∃ y, D.subringInProof_7 (a.subringExt z) x y ∧ ‖y‖ ≤ natDegreeNeEval_2 b z ∧
     ‖D.castGt (D.e2 (a.subringExt z)) x‖ ≤ natDegreeNeEval_2 b z ∧ 1 ≤ natDegreeNeEval_2 b z * ‖D.castGt (D.e2 (a.subringExt z)) x‖
   ht : ∀ x ∈ a.K, ∀ t : Fin a.m → ℝ, (∀ j, 0 ≤ t j) → ∀ y, D.subringInProof_7 (a.subringExt fun j => I * t j) x y → ‖y‖ ≤ b * (1 + ‖t‖) ∧ ‖t‖ ≤ b * (1 + ‖y‖)
-  sys : ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → arithmeticAction γ y ∈ a.set → ‖arithmeticAction γ y‖ ≤ b * (1 + ‖y‖)
+  sys : ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ → arithmeticAction γ y ∈ a.set → ‖arithmeticAction γ y‖ ≤ b * (1 + ‖y‖)
   isMaximalIffAlgebraMap : ∃ α, TrdegGeneralTypeCondition D b α ∧ ∀ y ∈ a.set, ‖valuationStrictBound D α y‖ ≤ b + ‖y‖ / R
   sh : ∀ ν : Fin a.m → ℚ, (∀ j, IsAlgebraicSubringCondition R (ν j)) → ∃ α, TrdegGeneralTypeCondition D b α ∧ ∀ z x y, D.subringInProof_7 (a.subringExt z) x y → D.subringInProof_7 (a.subringExt fun j => z j + ν j) x (valuationStrictBound D α y)
 variable (D)
 def ArithmeticActionSubMembership : Prop := ∀ y, mvPowerSeries D R y → ∃ a : D.IsCompactIndLinearIndependentYData, CsImpl b a ∧ y ∈ a.set
-def ArithmeticActionSubMembership_2 : Prop := ∀ y, mvPowerSeries D R y → ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ‖y‖ ≤ b * (1 + ‖arithmeticAction γ y‖)
+def ArithmeticActionSubMembership_2 : Prop := ∀ y, mvPowerSeries D R y → ∀ γ, IsAut D.L D.y₀ γ → ‖y‖ ≤ b * (1 + ‖arithmeticAction γ y‖)
 def SubMembershipArithmeticAction_12 : Prop := ∀ y ∈ D.X, ∃ γ ∈ D.subMembership 3, ∃ a : D.IsCompactIndLinearIndependentYData, CsImpl b a ∧ arithmeticAction γ y ∈ a.set
 def SubringCondition_24 : Prop := ∀ a : D.IsCompactIndLinearIndependentYData, CsImpl R a → addSubgroupLam R b a
 def SubringCondition_15 : Prop := ∀ k f (s : ℝ), D.subringInProof_4 3 k f → (∀ y ∈ Bl D b, ‖f y‖ ≤ s) → ∀ y ∈ D.X, ‖f y‖ ≤ s * natDegreeNeEval_2 b y ^ (k + 1)

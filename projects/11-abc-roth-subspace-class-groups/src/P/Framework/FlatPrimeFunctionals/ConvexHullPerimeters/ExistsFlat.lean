@@ -242,13 +242,13 @@ theorem vleftBound_4 (base : V → EuclideanPlane) (k : V' → EuclideanPlane) {
   have hcf : Continuous f := (hCBound_2.fun_sub hCNotMemAdjoin).fun_sub hTotalDegreeLePow
   set φ := min (Y / H) (Real.pi / 2) with hφ
   set ψ := min (ϖ / H) (Real.pi / 2) with hψ
-  have hConstantCoeffEqZero : 0 ≤ φ := le_min (div_nonneg hY hH.le) hπ.le
+  have argumentInProof_407 : 0 ≤ φ := le_min (div_nonneg hY hH.le) hπ.le
   have finsuppSingle_54 : 0 ≤ ψ := le_min (div_nonneg hϖ hH.le) hπ.le
   have hφ1 : φ ≤ Y / H := min_le_left _ _
   have hCoeffEqU : ψ ≤ ϖ / H := min_le_left _ _
   have hφ2 : φ ≤ Real.pi / 2 := min_le_right _ _
   have hContDiffAtIdentity_2 : ψ ≤ Real.pi / 2 := min_le_right _ _
-  have hMulIdentity_388 := SinCosTheory.mulLeIntegral (c := -(δ * (Y / H))) hConstantCoeffEqZero hcf fun θ hθ => by
+  have hMulIdentity_388 := SinCosTheory.mulLeIntegral (c := -(δ * (Y / H))) argumentInProof_407 hcf fun θ hθ => by
     linarith [hmono θ, SinCosTheory.rangeLeMul_5 hk hθ.1 (hθ.2.trans hφ1) (hθ.2.trans hφ2)]
   have existsBall_2 := SinCosTheory.mulLeIntegral (a := φ) (b := Real.pi - ψ) (c := 0) (by linarith) hcf fun θ hθ => by
     linarith [SinCosTheory.rangeBound_20 base k !₂[0, H] fun v => SinCosTheory.cosSinBound_4 hH hϖ hY (hb v) hθ.1 hθ.2]
@@ -264,9 +264,9 @@ theorem vleftBound_4 (base : V → EuclideanPlane) (k : V' → EuclideanPlane) {
   have hlowImpl : rangeInProof_18 A ≤ rangeInProof_18 B :=
     div_le_div_of_nonneg_right (SinCosTheory.integralBound_4 (by linarith) hCNotMemAdjoin hCBound_2 fun θ _ => hmono θ) zero_le_two
   have e1 : φ * (δ * (Y / H)) ≤ Y / H * (δ * (Y / H)) :=
-    mul_le_mul_of_nonneg_right hφ1 (mul_nonneg hδ (hConstantCoeffEqZero.trans hφ1))
+    mul_le_mul_of_nonneg_right hφ1 (mul_nonneg hδ (argumentInProof_407.trans hφ1))
   have e2 : ψ * δ ≤ ϖ / H * δ := mul_le_mul_of_nonneg_right hCoeffEqU hδ
-  have e3Impl : 0 ≤ φ * (δ * (Y / H)) := mul_nonneg hConstantCoeffEqZero (mul_nonneg hδ (hConstantCoeffEqZero.trans hφ1))
+  have e3Impl : 0 ≤ φ * (δ * (Y / H)) := mul_nonneg argumentInProof_407 (mul_nonneg hδ (argumentInProof_407.trans hφ1))
   have e4 : 0 ≤ ψ * δ := mul_nonneg finsuppSingle_54 hδ
   rw [← rangeEqVleft, ← rangeEqVleft]
   linarith
@@ -296,7 +296,7 @@ theorem existsFlat_3 (F : Flat) (h : F.IsPositivelyHomogeneous) : ∃ G : Flat, 
   have hsmulImpl : ∀ (t : ℝ) p, σ (t • p) = t • σ p := fun t p => by
     ext i
     fin_cases i <;> simp [σ]
-  refine ⟨⟨F.toTensorValuation.comapSubmodule σ, fun p q => by rw [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, hdist]⟩, fun x t ht => ?_, fun _ => rfl⟩
+  refine ⟨⟨F.toTensorValuation.comap σ, fun p q => by rw [TensorValuation.comapIdentity_4, F.d_eq_dist, hdist]⟩, fun x t ht => ?_, fun _ => rfl⟩
   have hx := h { x with y := fun v => σ (x.y v) } t ht
   simp only [← hsmulImpl] at hx
   exact hx

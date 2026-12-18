@@ -83,12 +83,12 @@ end SubmoduleSubgroupEquivCondition
 
 open SubmoduleSubgroupEquivCondition in
 theorem repLoc : HeightTransferCondition_5 := by
-  intro parInProof_21 fderivInProof_19 typCondition_2 lamInProof_85 A n L h 𝒜 σ _ _ _ _ 𝒜' _ _ Z Z' φ w w' a y g k D e m hk xEqZero hD
+  intro parInProof_21 fderivInProof_19 typCondition_2 lamInProof_85 A n L h 𝒜 σ _ _ _ _ 𝒜' _ _ Z Z' φ w w' a y g k D e m hk argumentInProof_444 hD
     rep evalEqZero_3 loc off shiftGt_2 card sum
   set c : ℝ≥0 := ((L.ρ - 1 : ℕ) : ℝ≥0) with hCEqAdd
   have two := lamOneLePowLe h
   have cpos : 0 < c := by rw [hCEqAdd]; exact_mod_cast (by omega : 0 < L.ρ - 1)
-  have f1 : A.RangeStepCondition (k⁻¹ • y) := xEqZero.smul k⁻¹
+  have f1 : A.RangeStepCondition (k⁻¹ • y) := argumentInProof_444.smul k⁻¹
   obtain ⟨y₃, f₃, hCposInProof, D₃, d₃⟩ :=
     A.supportMonomialLeDist (f1.inlConditionLeDist c) (L2Filtration.lowIteEqLeft (k⁻¹ • y) c) 1
   have lab : BinaryForms.IsIntegerStepWithin y₃ L.ρ := by
@@ -209,9 +209,9 @@ theorem mono {L : LiftData A n} (hL : L.FieldIdentitySubmatrixCondition) {𝒜 �
     (h : L.Lift z w a D c) (hD : D + c * L.h ≤ D' + c' * L.h) (hc : c ≤ c') :
     L.Lift z w a D' c' := by
   intro Z hZImpl
-  obtain ⟨y, ⟨xEqZero, isIntegralZMod, valueEqZero_14⟩, hr⟩ := h Z hZImpl
+  obtain ⟨y, ⟨argumentInProof_444, isIntegralZMod, valueEqZero_14⟩, hr⟩ := h Z hZImpl
   have hc' : (c : ℝ) ≤ c' := by exact_mod_cast hc
-  exact ⟨y, ⟨xEqZero, isIntegralZMod, valueEqZero_14.trans hD⟩, unfoldMulLeMulOfNonnegRight _ hr (mul_le_mul_of_nonneg_right hc' (valueNonneg_78 L))
+  exact ⟨y, ⟨argumentInProof_444, isIntegralZMod, valueEqZero_14.trans hD⟩, unfoldMulLeMulOfNonnegRight _ hr (mul_le_mul_of_nonneg_right hc' (valueNonneg_78 L))
     le_rfl (mul_le_mul_of_nonneg_right hc' (valueNonneg_10 hL))⟩
 
 theorem aevalIff (hp : TypCondition_2) (L : LiftData A n) {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜]
@@ -271,7 +271,7 @@ theorem liftGtSingle (hf : SubmoduleSubgroupEquivCondition) (hb : SubmoduleFamCo
     (hz : L.x ≤ z) (hB : L.Base z) (j : Fin n) :
     L.Lift (fun _ : Unit => z) (fun _ _ : Unit => 1) (Pi.single ((), j) 1) 0 1 := by
   intro Z hZImpl
-  obtain ⟨y, R, ⟨xEqZero, -, hy⟩, hr⟩ := hB j Z hZImpl
+  obtain ⟨y, R, ⟨argumentInProof_444, -, hy⟩, hr⟩ := hB j Z hZImpl
   have hπ : 0 < L.π := hL.arithmeticOrder.1
   have hfam : L.S.FamImpl Z L.π := by
     have h2 : (2 : ℝ) ≤ (L.U : ℝ) ^ 20 * L.N := by
@@ -300,7 +300,7 @@ theorem liftGtSingle (hf : SubmoduleSubgroupEquivCondition) (hb : SubmoduleFamCo
     have h1 : ∑ q, (Pi.single ((), j) (1 : ℝ≥0) : Unit × Fin n → ℝ≥0) q = 1 := by simp
     rw [← NNReal.coe_sum, h1, NNReal.coe_one]
     exact_mod_cast (by have := hL.arithmeticAllDegreesFormLe.1; omega : 1 ≤ L.U)
-  obtain ⟨y', hy', hr'⟩ := hf L hL Z Z id _ _ _ y 1 1 _ _ _ one_pos xEqZero hD hrep hfam
+  obtain ⟨y', hy', hr'⟩ := hf L hL Z Z id _ _ _ y 1 1 _ _ _ one_pos argumentInProof_444 hD hrep hfam
     (fun α => hZImpl.1 α) off ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩
     (by simpa using hL.arithmeticOrder.2.2.2.2.1) hsum
   refine ⟨y', hy', unfoldMulLeMulOfNonnegRight _ hr' ?_ le_rfl ?_⟩

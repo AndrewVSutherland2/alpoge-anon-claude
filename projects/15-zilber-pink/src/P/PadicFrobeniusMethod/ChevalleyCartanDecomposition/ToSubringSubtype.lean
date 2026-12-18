@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.StatementEqProofType
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.EqOfUnipotentMulEqMulUnipotent
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.ChevalleyGroups.Decompositions

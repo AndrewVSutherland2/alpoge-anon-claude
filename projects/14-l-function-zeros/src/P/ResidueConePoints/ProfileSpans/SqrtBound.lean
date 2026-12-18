@@ -3,7 +3,7 @@ public import P.ResidueConePoints.ProfileSpans.SpanRangeIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
 import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.ExpAddCircle
 import P.Framework.PrimePowerFiltrations.EquivariantRules.SubmoduleMatrix
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.HUIoo
@@ -21,7 +21,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {A B : σ → ℕ → ℝ → ℝ≥0} {F : MixedSampleSpace → σ → ZMod (p ^ n)}
 
-private theorem coneEqZero_2 (hF : IsUniformLocal F) : ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+private theorem coneEqZero_2 (hF : IsUniformLocal F) : ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
     (∀ α x, Cone (S.rangeEqTop n (fun ω => F ω α)) x → x ∈ ℒ) ∧ (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer F x) ∧
     ∀ α α' x x', α ≠ α' → Cone (S.rangeEqTop n (fun ω => F ω α)) x → Cone (S.rangeEqTop n (fun ω => F ω α')) x' →
       conePairing x x' = 0 :=
@@ -80,9 +80,9 @@ private theorem measureEqLog : (logMeasure p).real Set.univ = Real.log p := by
   have h1 : (logMeasure p).real Set.univ = ((logMeasure p).map Real.log).real Set.univ := by
     rw [measureReal_def, measureReal_def, Measure.map_apply Real.measurable_log MeasurableSet.univ,
       Set.preimage_univ]
-  have differentiableOnEqExp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
   rw [h1, DisjointLeftFactTheory.measureEqVolume, measureReal_def, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter,
-    Real.volume_Ico, zero_add, sub_zero, ENNReal.toReal_ofReal differentiableOnEqExp]
+    Real.volume_Ico, zero_add, sub_zero, ENNReal.toReal_ofReal argumentInProof_397]
 
 theorem spanIdentityEqv (hA : ∀ α, MeasurableCondition n (A α)) : IsCenteredEquivariant (lNeCard S n A) := by
   refine ⟨fun g E hE => ?_, fun E hE => ?_⟩
@@ -207,7 +207,7 @@ theorem distLeMul_19 (hA : ∀ α, MeasurableCondition n (A α)) {ϱ : ℝ≥0} 
 theorem sqrtBound_2 (hA : ∀ α, MeasurableCondition n (A α)) {ϱ : ℝ≥0} (h : ∀ α, ∀ μ ∈ windowRange p, A α 0 μ ≤ ϱ) (hF : IsUniformLocal F) :
     radius (lNeCard S n A F) ≤ ϱ * √(Fintype.card σ * n * Real.log p) := by
   have hL := measureEqLog (p := p)
-  have differentiableOnEqExp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
   have hb : ∀ α i μ, (ZeroFreeHalfPlane.aevalEqRange p (A α i) μ : ℝ) ≤ ϱ := by
     intro α i μ
     have hanti : Antitone fun m => A α m μ := antitone_nat_of_succ_le fun m => (hA α).2.2.1 m μ

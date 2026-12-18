@@ -40,7 +40,7 @@ theorem finrankEqInfinitePlace (x : 𝓞 F) (hx : x ≠ 0) :
   have hx' : (x : F) ≠ 0 := by exact_mod_cast hx
   have e : ((Algebra.norm ℤ x : ℤ) : ℝ) = ((Algebra.norm ℚ (x : F) : ℚ) : ℝ) := by
     rw [← Algebra.coe_norm_int, Rat.cast_intCast]
-  rw [← BinaryForms.DataImpl.NumberFieldNormFinrankCondition.logEqFinrank x hx, e, logEqInfinitePlace_5 _ hx']
+  rw [← BinaryForms.HouseEstimates.NumberFieldNormFinrankCondition.logEqFinrank x hx, e, logEqInfinitePlace_5 _ hx']
 
 theorem logNonneg_14 (x : 𝓞 F) (hx : x ≠ 0) :
     0 ≤ ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w (x : F)) := by

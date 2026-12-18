@@ -54,22 +54,22 @@ theorem matrixBound_40 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hrp
   refine ⟨submoduleMatrix_35 hZImpl.1 hAddBound_23 _, fun t ht _ u => ?_⟩
   obtain ⟨J, hJImpl⟩ := hZImpl.1
   have dependsOnInProof_16 : IsDeterminedBy Z (submoduleSize J) := fun ω ω' h => hJImpl fun i hi => congrFun h ⟨i, hi⟩
-  have hB : (FamElimInrDepNilData.cardLeMul J).Is (submoduleSize J) := ExportDependsOnTheory.setoidIff.mpr (setoidIdentity J)
+  have hB : (RenamedBlock.ofFinset J).Is (submoduleSize J) := ExportDependsOnTheory.setoidIff.mpr (setoidIdentity J)
   have hvImpl := (hSubmoduleMatrixEqBy_2 t ht u).mono dependsOnInProof_16
   rw [iocIdentity hB (hAddBound_23.mono dependsOnInProof_16)]
   have h1 := (projIdentity (submoduleMatrixIsClosed (X := W.M.F) (submoduleSize J)).1 (submoduleMatrixIsClosed (X := W.M.F) (submoduleSize J)).2
-    (spanUniv_27 S subMembership 𝒥 Z ⊞₂ (subMembership * r : ℝ≥0) • (FamElimInrDepNilData.cardLeMul J).existsCharZeroIsAlgClosed W)).2.2.1 _ hvImpl
+    (spanUniv_27 S subMembership 𝒥 Z ⊞₂ (subMembership * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)).2.2.1 _ hvImpl
   have h2 := ZeroSmulMetricSpaceTheory.matrixBound (boxSum Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u)
-    (spanUniv_27 S subMembership 𝒥 Z) ((subMembership * r : ℝ≥0) • (FamElimInrDepNilData.cardLeMul J).existsCharZeroIsAlgClosed W)
-  have h3 := matrixBound_2 ((FamElimInrDepNilData.cardLeMul J).existsCharZeroIsAlgClosed W) Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u
+    (spanUniv_27 S subMembership 𝒥 Z) ((subMembership * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)
+  have h3 := matrixBound_2 ((RenamedBlock.ofFinset J).smulNegCoordinateFiltration W) Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u
   have h4 : ∀ k ∈ (Finset.univ : Finset (Fin κ)),
-      -coneInProof_9 p n t ≤ conePairing ((FamElimInrDepNilData.cardLeMul J).existsCharZeroIsAlgClosed W) (coneRev S n t (fun ω => Z ω k) u) := fun k _ => by
+      -coneInProof_9 p n t ≤ conePairing ((RenamedBlock.ofFinset J).smulNegCoordinateFiltration W) (coneRev S n t (fun ω => Z ω k) u) := fun k _ => by
     rw [ZeroSmulMetricSpaceTheory.matrixIdentity]; exact coneLeMatrix_4 S ht (hPowEqPowAdd k) u _
   have h5 := Finset.sum_le_sum h4
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h5
   rw [ZeroSmulMetricSpaceTheory.matrixIdentity_2, ZeroSmulMetricSpaceTheory.matrixIdentity _ (spanUniv_27 S subMembership 𝒥 Z),
-    ZeroSmulMetricSpaceTheory.matrixIdentity _ ((FamElimInrDepNilData.cardLeMul J).existsCharZeroIsAlgClosed W),
-    ZeroSmulMetricSpaceTheory.matrixIdentity _ (spanUniv_27 S subMembership 𝒥 Z ⊞₂ (subMembership * r : ℝ≥0) • (FamElimInrDepNilData.cardLeMul J).existsCharZeroIsAlgClosed W)] at h2
+    ZeroSmulMetricSpaceTheory.matrixIdentity _ ((RenamedBlock.ofFinset J).smulNegCoordinateFiltration W),
+    ZeroSmulMetricSpaceTheory.matrixIdentity _ (spanUniv_27 S subMembership 𝒥 Z ⊞₂ (subMembership * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)] at h2
   have hθ : (0 : ℝ) ≤ ((subMembership * r : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
   have h6Impl := mul_le_mul_of_nonneg_left (h5.trans h3) hθ
   push_cast at h6Impl h2 ⊢

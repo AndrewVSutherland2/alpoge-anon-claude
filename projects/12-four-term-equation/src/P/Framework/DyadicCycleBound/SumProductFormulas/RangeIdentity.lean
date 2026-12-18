@@ -80,13 +80,13 @@ variable {frameInProof : Frame} {h i k c : ℕ} {Z Z' T : Type} [Fintype Z] [Fin
 lemma frameGt_5 {Φ Φ' : Z → T → T → submoduleInProof_3} (H : SubmoduleSpanCondition_3 frameInProof h i k c Φ Φ') (r : Z' → Z) :
     SubmoduleSpanCondition_3 frameInProof h i k c (fun z => Φ (r z)) fun z => Φ' (r z) :=
   ((SubmoduleSpanCondition_3.comapAlgebraMap (m := 0) (A := Unit) (T' := Unit) H (fun _ _ _ _ => 1) (fun z _ _ _ => r z)
-    (fun _ _ _ _ => SignTypeExactsCondition.ackMembership.maxWronskianRatio) fun _ _ _ => by simp).frameGt (Equiv.punitProd T).symm).congr
+    (fun _ _ _ _ => SignTypeExactsCondition.ackMembership.epImpl) fun _ _ _ => by simp).frameGt (Equiv.punitProd T).symm).congr
     (fun _ _ _ => by simp) fun _ _ _ => by simp
 
 lemma frameGtMul {f f' : Z → submoduleInProof_3} (H : SubmoduleSpanCondition_3 frameInProof h i k c (fun z (_ _ : Unit) => f z) fun z _ _ => f' z) :
     SubmoduleSpanCondition_3 frameInProof h i k c (fun z (a b : T) => f z * adjoinEqTop (a = b)) fun z a b => f' z * adjoinEqTop (a = b) :=
   ((SubmoduleSpanCondition_3.comapAlgebraMap (m := 0) (A := Unit) (T' := T) H (fun _ a b _ => adjoinEqTop (a = b)) (fun z _ _ _ => z)
-    (fun _ _ _ _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio) fun _ _ _ => by simpa using oneBound_3 _).frameGt
+    (fun _ _ _ _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl) fun _ _ _ => by simpa using oneBound_3 _).frameGt
     (Equiv.prodPUnit T).symm).congr (fun _ _ _ => by simp [mul_comm]) fun _ _ _ => by simp [mul_comm]
 end rw
 

@@ -5,8 +5,8 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R]
 
@@ -328,4 +328,4 @@ theorem rootIsUnit : ArithmeticConditionCondition_21 := by
   rw [key]
   exact (I ^ 2).add_mem ((I ^ 2).add_mem ((I ^ 2).mul_mem_left _ h1) ((I ^ 2).mul_mem_left _ h3)) h4
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

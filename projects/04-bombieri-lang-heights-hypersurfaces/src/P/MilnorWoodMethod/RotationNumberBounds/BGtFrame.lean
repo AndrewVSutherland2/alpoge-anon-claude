@@ -52,8 +52,8 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
   obtain ⟨O, τ, hτ, hO, hSubgroupIdentity⟩ := hfr.2.2.1 (σ ξ) mvPowerSeriesPderiv
   have hloc := (hfr.2.1 O τ hτ).2.2 _ hO
   rw [hSubgroupIdentity] at hloc
-  have hValueNeZero_17 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
-  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← hValueNeZero_17]; exact hLogBound_36.symm
+  have argumentInProof_430 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
+  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← argumentInProof_430]; exact hLogBound_36.symm
   have gam_3 : Differentiable ℂ fun ζ : Space 1 => L.1 + ζ 0 • L.2 := by fun_prop
   have ht : Tendsto σ (𝓝 ξ) (𝓝[π ⁻¹' U.Ω] (σ ξ)) :=
     tendsto_nhdsWithin_iff.2 ⟨cardInProof_127.continuousAt (hO'.mem_nhds hξ),
@@ -69,7 +69,7 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
     ((hf O τ hτ).differentiableAt (hτ.1.mem_nhds (hA ▸ hO))).comp ξ (gam_3 ξ)
   exact (hd.congr_of_eventuallyEq heq).differentiableWithinAt
 
-private theorem quotientMk {X : Type} [TopologicalSpace X] (A : TowerConstantsImpl X) (i : ℕ) (σ : ℂ → A.GenElimCondition i) (m : ℝ)
+private theorem quotientMk {X : Type} [TopologicalSpace X] (A : CoveringTower X) (i : ℕ) (σ : ℂ → A.GenElimCondition i) (m : ℝ)
     (h : A.MonoFamIsClosedIInterData (A.proj i ∘ σ) (A.TowerConstantsCondition_2 m)) :
     ContinuousOnIccCondition (A.N i) (Quotient.mk'' : A.Z → A.GenElimCondition i) σ (MatrixAlgCondition A.c m) := by
   filter_upwards [h] with r hr γ hγ hStarRingEndIdentity_6 g hg

@@ -61,10 +61,10 @@ def supportMemIdeal : List (Fin m) → Matrix n n R
   | [] => 1
   | i :: l => (supportMemIdeal l).map (a.d i) + supportMemIdeal l * a.B i
 theorem prodSingleGt (c b : n) : a.Y F x u c b = F.S u fun I => x (a.supportMemIdeal (matrixNeNatAbs I) c b) := by
-  have : ∀ l : List (Fin m), (l.map a.subgroupEquivEval).prod (Pi.single c 1) = a.supportMemIdeal l c := fun l => by
+  have : ∀ l : List (Fin m), (l.map a.connectionOp).prod (Pi.single c 1) = a.supportMemIdeal l c := fun l => by
     induction l with
     | nil => exact funext fun i => by by_cases e : c = i <;> simp [supportMemIdeal, e, one_apply]
-    | cons i l ih => exact (congrArg (a.subgroupEquivEval i) ih).trans rfl
+    | cons i l ih => exact (congrArg (a.connectionOp i) ih).trans rfl
   exact congrArg (F.S u) (funext fun I => congrArg x (congrFun (this (matrixNeNatAbs I)) b))
 theorem singleIdentity_10 {W : Type} [AddCommGroup W] {D : Fin m → AddMonoid.End W} (h : ∀ i j, Commute (D i) (D j)) (j : Fin m) :
     finrankEqSubmodule D (Pi.single j 1) = D j := by simpa [oneIdentity_29] using singleEqMul h 0 j
@@ -75,7 +75,7 @@ theorem idealSpanEqSum {𝔟 : Ideal A} {k : ℕ} (l : F.J k ≤ 𝔟) (h : ∀ 
     r * (u i * u j) ∈ 𝔟) : (∀ f, ∃ e ∈ 𝔟, a.idealSpan_4 F x u f = x f + F.π * (∑ j, u j * x (a.d j f) + e)) ∧
       ∃ e : Matrix n n A, (∀ i j, e i j ∈ 𝔟) ∧ a.Y F x u = 1 + F.π • (∑ j, u j • (a.B j).map x + e) := by
   refine ⟨fun f => by simpa only [oneIdentity_29, singleIdentity_10 a.mulEqSubring] using! F.first u (fun I => x (finrankEqSubmodule a.existsFderivContDiff I f)) l h, ?_⟩
-  choose e e1 e2 using fun c b => F.first u (fun I => la x b (finrankEqSubmodule a.subgroupEquivEval I (Pi.single c 1))) l h
+  choose e e1 e2 using fun c b => F.first u (fun I => la x b (finrankEqSubmodule a.connectionOp I (Pi.single c 1))) l h
   refine ⟨of e, e1, Matrix.ext fun c b => (e2 c b).trans ?_⟩
   by_cases r : c = b <;> simp [oneIdentity_29, singleIdentity_10 a.commuteInProof, la, addIdentity_414, Matrix.sum_apply, r, one_apply, mul_add]
 theorem mulEqSum_9 (c : n → Matrix n n ℤ) (h : ∀ i k, a.B i * idealEqTop (c k) - idealEqTop (c k) * a.B i = ∑ l, a.B i l k • idealEqTop (c l))

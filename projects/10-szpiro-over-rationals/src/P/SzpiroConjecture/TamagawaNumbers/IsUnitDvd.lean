@@ -54,7 +54,7 @@ theorem isUnitDvd : PrimeWeierstrassCurveCondition_12 := by
   have hNormLtOne_2 : (C • W).b₆ = W.b₆ + 2 * r * W.b₄ + r ^ 2 * W.b₂ + 4 * r ^ 3 := by
     simp [C, variableChange_b₆]
   have hc : (C • W).c₄ = W.c₄ := by simp [C, variableChange_c₄]
-  have hValueNeZero_15 : (C • W).Δ = W.Δ := by simp [C, variableChange_Δ]
+  have argumentInProof_429 : (C • W).Δ = W.Δ := by simp [C, variableChange_Δ]
   obtain ⟨β, hβ⟩ : W.Δ ∣ (C • W).b₄ := (hu.pow 2).dvd_mul_left.1
     ⟨-72, by rw [hNormLtOne, powEqMul_107 W hr.symm]⟩
   obtain ⟨γ, hγ⟩ : W.Δ ∣ (C • W).b₆ := (hu.pow 3).dvd_mul_left.1
@@ -69,7 +69,7 @@ theorem isUnitDvd : PrimeWeierstrassCurveCondition_12 := by
       + 9 * (C • W).b₂ * (C • W).b₄ * (C • W).b₆ := rfl
   rw [hβ, hγ] at hd
   have key : (C • W).b₈ * (C • W).b₂ ^ 2 = W.Δ * -(1 + W.Δ * z) := by
-    linear_combination hd - hValueNeZero_15
+    linear_combination hd - argumentInProof_429
   have hA : Associated (C • W).b₈ W.Δ :=
     (associated_mul_unit_left _ _ hIsUnitEqBy_31).symm.trans
       (by rw [key]; exact associated_mul_unit_left _ _ hunit)

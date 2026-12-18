@@ -27,7 +27,7 @@ theorem addBoundArrGt : DualCondition_3 := by
     nlinarith [mul_le_mul_of_nonneg_left (h η e) g.le]
   obtain ⟨a, ha⟩ := hD F M H Z discriminantDerivDeriv
   refine ⟨a * n, ?_⟩
-  have := EffectiveFormImpl.add (EffectiveFormImpl.valuationLeSize hn a) ha
+  have := effectiveDivisors.add (effectiveDivisors.valuationLeSize hn a) ha
   rwa [ePImpl, matrixInProof_52, add_sub_add_right_eq_sub, smul_sub, sub_add_sub_cancel, smul_smul] at this
 
 end Arithmetic.ModuliHeights.HeightDuality

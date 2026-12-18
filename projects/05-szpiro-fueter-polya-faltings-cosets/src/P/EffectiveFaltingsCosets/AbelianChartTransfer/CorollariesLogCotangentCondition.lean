@@ -42,8 +42,8 @@ def MvPolynomialLawCondition_3 : Prop :=
       ∀ P x, (e P).SrcCompatAevalIffTgtData x ↔ P.SrcCompatAevalIffTgtData x
 
 def CorollariesLogCotangentCondition_17 : Prop := AddSubgroupPointCondition → NumberFieldMvPolynomialCondition_67 → MvPolynomialHomogeneousCondition_8
-def CorollariesLogCotangentCondition_23 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → NumberFieldIntermediateField_25 G'
-def CorollariesLogCotangentCondition_13 : Prop := NumberFieldMvPolynomialCondition_67 → MvPolynomialHomogeneousCondition_8 → ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialLawCondition_2 G →
+def CorollariesLogCotangentCondition_23 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → NumberFieldIntermediateField_25 G'
+def CorollariesLogCotangentCondition_13 : Prop := NumberFieldMvPolynomialCondition_67 → MvPolynomialHomogeneousCondition_8 → ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialLawCondition_2 G →
   NumberFieldIntermediateField_25 G → MvPolynomialLawCondition_3 G'
 
 end Corollaries.LogCotangent

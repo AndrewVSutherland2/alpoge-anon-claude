@@ -15,7 +15,7 @@ structure Dt where
   n : ℕ
   L : LieLattice n
   y₀ : MatrixMvPolynomialCondition n ℝ
-  mem : y₀ ∈ pts L
+  mem : y₀ ∈ periodPoints L
 section
 variable {n n' : ℕ}
 def isAdicCompleteIdeal (x : MatrixMvPolynomialCondition n ℚ) : MatrixMvPolynomialCondition n ℝ := fun i => x i
@@ -44,9 +44,9 @@ def valuationPrimes (U : CoeffConstantZeroCondition D.n) (y : MatrixMvPolynomial
 def subDep (y : MatrixMvPolynomialCondition D.n ℝ) : CoeffConstantZeroCondition D.n := sInf {U | D.Sub U ∧ y ∈ submoduleInProof_2 U}
 def sd (y : MatrixMvPolynomialCondition D.n ℝ) : ℕ := D.minpolyIdentity (D.subDep y) y
 def MatrixSubmoduleCondition (U : CoeffConstantZeroCondition D.n) (N : ℕ) : Prop := 0 < N ∧ ∀ a, ∃ b, zeroLocusGt b ∈ U ∧
-  ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0
-def subMembership (M : ℕ) : Subgroup (memPts D.n) := Subgroup.closure {γ | ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1}
-def summableGtExp (y : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition D.n ℝ := -(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))
+  ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0
+def subMembership (M : ℕ) : Subgroup (memPts D.n) := Subgroup.closure {γ | IsAut D.L D.y₀ γ ∧ expSym M γ.1 1}
+def summableGtExp (y : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition D.n ℝ := -(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))
 def ofRealIdentity_2 (y : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition D.n ℂ := ad D.L ℂ (comapIdentity y)
 def pm (y : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition D.n ℂ := (2 : ℂ)⁻¹ • (I • D.ofRealIdentity_2 y - D.ofRealIdentity_2 y ^ 2)
 def natDegreeNeEval_2 (y : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition D.n ℂ := -((2 : ℂ)⁻¹ • (I • D.ofRealIdentity_2 y + D.ofRealIdentity_2 y ^ 2))

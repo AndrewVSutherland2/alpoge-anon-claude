@@ -176,7 +176,7 @@ theorem HasDerivAtCondition.inlMemInr {ι ι' κ κ' N N' : Type} [Fintype ι] [
       rw [map_sub, map_mul, eval_X, eval_X, eval_X, sub_eq_zero] at this
       exact (congrArg₂ (· * ·) (congrFun c _) (congrFun c' _)).trans this]
   obtain ⟨⟨c1, c2, c3Impl, -⟩, ofNatCond, ofNatCond_2, dvdRflAlg, dvdRflMk, htFinrankBound⟩ := h _ m.1
-  obtain ⟨⟨d1, d2, d3, -⟩, mulLePow, valuationIdentity_8, valueEqZero_18, hPrimrecGtZip, eventuallyMem⟩ := h' _ m.2
+  obtain ⟨⟨d1, d2, d3, -⟩, mulLePow, valuationIdentity_8, argumentInProof_441, hPrimrecGtZip, eventuallyMem⟩ := h' _ m.2
   have r1 : ∀ f, eval (x (v ∘ .inl)) f = eval (matrixLog v) (rename (.inl ∘ .inl) f) := fun f => by rw [eval_rename]; rfl
   have r2 : ∀ f, eval (x' (v ∘ .inr)) f = eval (matrixLog v) (rename (.inl ∘ .inr) f) := fun f => by rw [eval_rename]; rfl
   have dt := (det_fromBlocks_zero₂₁ _ 0 _).trans_ne (mul_ne_zero ofNatCond_2 valuationIdentity_8)
@@ -186,7 +186,7 @@ theorem HasDerivAtCondition.inlMemInr {ι ι' κ κ' N N' : Type} [Fintype ι] [
   · rintro ((o | o) | k)
     exacts [analyticAtGt_4 _ (ofNatCond o), analyticAtGt_4 _ (mulLePow o), (analyticAtGt_4 _ (ofNatCond _)).mul (analyticAtGt_4 _ (mulLePow _))]
   · rintro (i | i) (l | l)
-    exacts [analyticAtGt_4 _ (dvdRflAlg i l), analyticAt_const, analyticAt_const, analyticAtGt_4 _ (valueEqZero_18 i l)]
+    exacts [analyticAtGt_4 _ (dvdRflAlg i l), analyticAt_const, analyticAt_const, analyticAtGt_4 _ (argumentInProof_441 i l)]
   · obtain ⟨t, e1⟩ := dvdRflMk (z ∘ .inl)
     obtain ⟨t', e2⟩ := hPrimrecGtZip (z ∘ .inr)
     refine ⟨Sum.elim t t', funext ?_⟩
@@ -202,6 +202,6 @@ theorem HasDerivAtCondition.inlMemInr {ι ι' κ κ' N N' : Type} [Fintype ι] [
     exact congrArg (· (XXImpl k v)) (fderiv_fun_mul (analyticAtGt_4 Sum.inl (ofNatCond (e c.1))).differentiableAt (analyticAtGt_4 Sum.inr (mulLePow (e' c.2))).differentiableAt)
   · rcases k with k | k <;> simp only [Sum.elim_inl, Sum.elim_inr, fromBlocks_map, Matrix.map_zero _ (map_zero (eval _)), fromBlocksIdentity_2,
       zero_mul, Matrix.map_map, Function.comp_def (eval _), ← r1, ← r2] <;> rintro (i | i) (l | l)
-    exacts [(fderivIdentity_28 _ (dvdRflAlg i l) _).trans ((htFinrankBound k).2.2 i l), by simp, by simp, (fderivIdentity_28 _ (valueEqZero_18 i l) _).trans (map_zero _),
-      (fderivIdentity_28 _ (dvdRflAlg i l) _).trans (map_zero _), by simp, by simp, (fderivIdentity_28 _ (valueEqZero_18 i l) _).trans ((eventuallyMem k).2.2 i l)]
+    exacts [(fderivIdentity_28 _ (dvdRflAlg i l) _).trans ((htFinrankBound k).2.2 i l), by simp, by simp, (fderivIdentity_28 _ (argumentInProof_441 i l) _).trans (map_zero _),
+      (fderivIdentity_28 _ (dvdRflAlg i l) _).trans (map_zero _), by simp, by simp, (fderivIdentity_28 _ (argumentInProof_441 i l) _).trans ((eventuallyMem k).2.2 i l)]
 end MixedShimura.G

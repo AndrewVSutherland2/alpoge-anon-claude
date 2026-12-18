@@ -9,7 +9,7 @@ open Polynomial NumberField Finset Module Height
 open Polynomial.Bivariate (swap)
 open scoped Classical
 
-theorem valuePos_6 : BinaryPolynomialImpl → subIff → finitePlaceLeHeight → aLeCard → BoxSwapCondition → SubmoduleSpanCondition_25 → NumberFieldValuationCondition_3 := by
+theorem valuePos_6 : ExistsAddMulEqMax → subIff → finitePlaceLeHeight → aLeCard → BoxSwapCondition → SubmoduleSpanCondition_25 → NumberFieldValuationCondition_3 := by
   intro p2 p3Impl powBoundInProof_2 powBoundInProof_8 finitePlace_4 hMap_132 K L _ _ _ s s' p₀ D n k j Λ U A A' Z Z' α β α' β' hU ⟨g, hg, coeffIffRange⟩ ⟨g', hg', hMulIdentity_17⟩ hn hj hZImpl
     hkerImpl hp
   have mem : ∀ p q φ, φ ∈ submoduleInProof_219 L p q ↔ ∃ G ∈ box p q, ev G = φ := fun p q => (finitePlace_4 L p q 0 0 0 0).2.2.2.2.2.2.2.2.2.2.2
@@ -30,7 +30,7 @@ theorem valuePos_6 : BinaryPolynomialImpl → subIff → finitePlaceLeHeight →
   have fx : ∀ a b : L, (fun z : L × L => a * z.1 + b) ∈ submoduleInProof_219 L 1 0 := fun a b =>
     (mem _ _ _).2 ⟨C (C a * X + C b), boundedDegreeMvPolynomial_6 _ _ natDegree_linear_le, funext fun z => by
       simp only [ev, evalEval_C, eval_add, eval_mul, eval_C, eval_X]⟩
-  have xEqZero : ∀ a b : L, (fun z : L × L => a * z.2 + b) ∈ submoduleInProof_219 L 0 1 := fun a b =>
+  have argumentInProof_444 : ∀ a b : L, (fun z : L × L => a * z.2 + b) ∈ submoduleInProof_219 L 0 1 := fun a b =>
     (mem _ _ _).2 ⟨swap (C (C a * X + C b)), (finitePlace_4 L 1 0 0 0 _ 0).2.2.2.1.1 (boundedDegreeMvPolynomial_6 _ _ natDegree_linear_le),
       funext fun z => by
         have := (finitePlace_4 L 0 0 0 0 (C (C a * X + C b)) 0).2.2.2.2.2.2.1 z.swap
@@ -65,10 +65,10 @@ theorem valuePos_6 : BinaryPolynomialImpl → subIff → finitePlaceLeHeight →
     let t₀ : L × L → L := (fun t => α w * t.1 + (β w + c₁)) * fun t => α' w * t.2 + (β' w + c₂)
     let s₀ : L × L → L := (fun t => α w * t.1 + β w) - fun t => α' w * t.2 + β' w
     obtain ⟨c₃, h₃⟩ := gen (fun i => s₀ (pt i) ^ D) fun i => Λ.p w * t₀ (pt i) ^ D
-    have m₀' := mul (fx (α w) (β w + c₁)) (xEqZero (α' w) (β' w + c₂))
+    have m₀' := mul (fx (α w) (β w + c₁)) (argumentInProof_444 (α' w) (β' w + c₂))
     have m₀ : t₀ ∈ submoduleInProof_219 L 1 1 := m₀'
     have m₁ : s₀ ∈ submoduleInProof_219 L 1 1 :=
-      sub_mem (mono le_rfl zero_le_one (fx (α w) (β w))) (mono zero_le_one le_rfl (xEqZero (α' w) (β' w)))
+      sub_mem (mono le_rfl zero_le_one (fx (α w) (β w))) (mono zero_le_one le_rfl (argumentInProof_444 (α' w) (β' w)))
     have m₂ := pow j (add_mem (pow D m₁) (Submodule.smul_mem _ (c₃ * Λ.p w) (pow D m₀)))
     have m₃ := pow j (pow D m₀)
     rw [mul_one] at m₂ m₃

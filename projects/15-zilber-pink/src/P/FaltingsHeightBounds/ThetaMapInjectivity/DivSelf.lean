@@ -3,7 +3,7 @@ public import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsMatrixCondition
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.NeZeroOfNatCondition
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeights
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition8
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition9
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaChartLocalRingUFD
 public import P.FaltingsHeightBounds.ThetaAffineCharts.LamLamBound
 public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeights
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HcompMvPolynomial
@@ -25,7 +25,7 @@ public import P.FaltingsHeightBounds.ThetaMapInjectivity.MulIdentity
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.MatrixToBlocksFromBlocks
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.CastToBlocks
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.MatrixCast
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.SiegelEqZeroOrPos
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsSiegelStabilizerPmOne
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.LamLamBound
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HpropInlInr
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HprimeHcone
@@ -54,12 +54,12 @@ theorem hDense_2
     (matrixCondition_93 : MatrixCondition_36) (isWeightedHomogeneous_33 : MatrixIsSymmCondition_8)
     (leOfDvd_3 : ArithmeticAbelianHeightsCondition_104) (hQP : MatrixIsSymmCondition) (hB : MatrixIsSymmCondition_2)
     (dvdTrans_15 : ArithmeticAbelianHeightsCondition_131) (dvdTrans_8 : ArithmeticAbelianHeightsCondition_313) (dvdTrans_12 : ArithmeticAbelianHeightsCondition_173)
-    (haffine : MatrixSiegelCondition_32) (dvdTrans_16 : ArithmeticAbelianHeightsCondition_159)
-    (dvdTrans_7 : ArithmeticAbelianHeightsCondition_196) (dvdTrans_3 : MatrixSiegelCondition_122)
-    (dvdTrans_9 : MatrixSiegelCondition_99) (dvdTrans_14 : ArithmeticAbelianHeightsCondition_180)
+    (haffine : QuasiPeriodicEntireMapIsAffine) (dvdTrans_16 : ArithmeticAbelianHeightsCondition_159)
+    (dvdTrans_7 : ArithmeticAbelianHeightsCondition_196) (dvdTrans_3 : ThetaFunctionDifferentiable)
+    (dvdTrans_9 : NonvanishingQuasiPeriodicIsExpQuadratic) (dvdTrans_14 : ArithmeticAbelianHeightsCondition_180)
     (dvdTrans_17 : ArithmeticAbelianHeightsCondition_94) (leMaxRight : MatrixSiegelCondition_117) (hOne : MatrixMatrixCondition_10)
-    (dvdTrans_13 : NeZeroOfNatCondition) (reflInProof_9 : MatrixSiegelCondition_12) (hInj : MatrixSiegelCondition_17)
-    (reflInProof_13 : MatrixSiegelCondition_114) (hDense : MatrixMvPolynomialCondition_36) (argumentInProof_3 : MatrixSiegelCondition_97)
+    (dvdTrans_13 : NeZeroOfNatCondition) (reflInProof_9 : ThetaVectorNeZero) (hInj : ThetaFiberIsLatticeCoset)
+    (reflInProof_13 : ThetaJetLinearIndependent) (hDense : MatrixMvPolynomialCondition_36) (argumentInProof_3 : ThetaImageCutOutByForms)
     (dvdTrans_2 : MatrixSymplecticGroupCondition_17) (dvdTrans_11 : IdealMvPolynomialCondition_62)
     (dvdTrans_5 : HaveINeZeroCondition_2) : HaveINeZeroCondition := by
   have hE := dvdTrans_15 hDense reflInProof_9 argumentInProof_3
@@ -86,8 +86,8 @@ theorem hDense_2
     obtain ⟨v, -, hvImpl⟩ := (ihxInProof g M).prod_mem_iff.mp hmem
     exact hnot v hvImpl
 
-theorem hDenseMulIdentity (reflInProof_9 : MatrixSiegelCondition_12) (hInj : MatrixSiegelCondition_17)
-    (reflInProof_13 : MatrixSiegelCondition_114) (hDense : MatrixMvPolynomialCondition_36) (argumentInProof_3 : MatrixSiegelCondition_97)
+theorem hDenseMulIdentity (reflInProof_9 : ThetaVectorNeZero) (hInj : ThetaFiberIsLatticeCoset)
+    (reflInProof_13 : ThetaJetLinearIndependent) (hDense : MatrixMvPolynomialCondition_36) (argumentInProof_3 : ThetaImageCutOutByForms)
     (dvdTrans_8 : ArithmeticAbelianHeightsCondition_313) (dvdTrans_2 : MatrixSymplecticGroupCondition_17)
     (dvdTrans_11 : IdealMvPolynomialCondition_62) (dvdTrans_5 : HaveINeZeroCondition_2) : HaveINeZeroCondition :=
   hDense_2 castToBlocks_3 mulIdentity_145
@@ -96,7 +96,7 @@ theorem hDenseMulIdentity (reflInProof_9 : MatrixSiegelCondition_12) (hInj : Mat
     hdenseHprop dvdTrans_8 hpropInlInr_2 differentiableDifferentiableId
     hpropHcong_2 hpropInlInr differentiableGt_2
     fderivFderivIdentity inlInrPosOfNeZero hformHcong
-    siegelEqZeroOrPos matrixToBlocksFromBlocks castLEModEqOfLt reflInProof_9 hInj reflInProof_13 hDense
+    exists_siegel_stabilizer_pm_one matrixToBlocksFromBlocks castLEModEqOfLt reflInProof_9 hInj reflInProof_13 hDense
     argumentInProof_3 dvdTrans_2 dvdTrans_11 dvdTrans_5
 
 theorem arithmeticAbelianHeights_353 : IsPrimeCondition_5 :=
@@ -105,15 +105,15 @@ theorem arithmeticAbelianHeights_353 : IsPrimeCondition_5 :=
 theorem arithmeticAbelianHeights_332 : IsDomainIsIntegrallyClosedCondition_5 :=
   hspanRingHom isTorsionFreeIsTorsionFreeIff
 
-theorem arithmeticAbelianHeights_338 (reflInProof_13 : MatrixSiegelCondition_7) (frameInProof_98 : MatrixSiegelCondition_25)
-    (g M : ℕ) (hM : 0 < M) (h2 : 2 ∣ M) : MatrixSiegelCondition_123 g M hM :=
+theorem arithmeticAbelianHeights_338 (reflInProof_13 : ThetaJetLinearIndependentEven) (frameInProof_98 : ThetaFormsFinrankLe)
+    (g M : ℕ) (hM : 0 < M) (h2 : 2 ∣ M) : LinearRelationDescendsToAlgebraic g M hM :=
   eqZeroOrPosLeOfDvd lamLamBound arithmeticAbelianHeights_11
     analyticOnNhdConst arithmeticAbelianHeights_36 cexpIdentityTsumMulLeft reflInProof_13
     frameInProof_98 hcompMvPolynomial existsOfLtLtOfLeOfNe hconeRingHom
     intermediateFieldImp g M hM h2
 
-theorem hprimeHcone_2 (reflInProof_13 : MatrixSiegelCondition_7) (frameInProof_98 : MatrixSiegelCondition_25)
-    (g M : ℕ) (hM : 0 < M) (h2 : 2 ∣ M) : MatrixSiegelCondition_10 g M hM :=
+theorem hprimeHcone_2 (reflInProof_13 : ThetaJetLinearIndependentEven) (frameInProof_98 : ThetaFormsFinrankLe)
+    (g M : ℕ) (hM : 0 < M) (h2 : 2 ∣ M) : ThetaFieldAeConstantInBase g M hM :=
   arithmeticAbelianHeights_164 lamLamBound arithmeticAbelianHeights_11
     analyticOnNhdConst arithmeticAbelianHeights_36 cexpIdentityTsumMulLeft reflInProof_13
     frameInProof_98 hcompMvPolynomial existsOfLtLtOfLeOfNe hconeRingHom
@@ -122,8 +122,8 @@ theorem hprimeHcone_2 (reflInProof_13 : MatrixSiegelCondition_7) (frameInProof_9
 
 theorem factorialUnfold
     (naturalInProof_50 : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → CoprimeExpCondition g M hM)
-    (dvdTrans_6 : MatrixSiegelCondition_152) (reflInProof_9 : MatrixSiegelCondition_12) (hInj : MatrixSiegelCondition_17)
-    (reflInProof_13 : MatrixSiegelCondition_114) (hDense : MatrixMvPolynomialCondition_36) (argumentInProof_3 : MatrixSiegelCondition_97)
+    (dvdTrans_6 : ThetaRelationIdealInvariant) (reflInProof_9 : ThetaVectorNeZero) (hInj : ThetaFiberIsLatticeCoset)
+    (reflInProof_13 : ThetaJetLinearIndependent) (hDense : MatrixMvPolynomialCondition_36) (argumentInProof_3 : ThetaImageCutOutByForms)
     (dvdTrans_8 : ArithmeticAbelianHeightsCondition_313) (dvdTrans_2 : MatrixSymplecticGroupCondition_17) :
     ArithmeticAbelianHeightsCondition_17 :=
   dvdInProof_2 (twoPosHc (inlInrPosOfNeZero reflInProof_9))
@@ -137,8 +137,8 @@ theorem factorialUnfold
       (hformHcong dvdTrans_2 (inlInrPosOfNeZero reflInProof_9)) g)
     dvdTrans_6 (arithmeticAbelianHeights_215 toAlgebraAlgebraMap_7)
 
-theorem twoPos (reflInProof_13 : MatrixSiegelCondition_7) (frameInProof_98 : MatrixSiegelCondition_25)
-    (coreInProof_100 : ArithmeticAbelianHeightsCondition_17) : MatrixSiegelCondition_31 :=
+theorem twoPos (reflInProof_13 : ThetaJetLinearIndependentEven) (frameInProof_98 : ThetaFormsFinrankLe)
+    (coreInProof_100 : ArithmeticAbelianHeightsCondition_17) : AlgebraicRelationOfComplexRelation :=
   twoPos_4 lamLamBound arithmeticAbelianHeights_11
     analyticOnNhdConst arithmeticAbelianHeights_36 cexpIdentityTsumMulLeft reflInProof_13
     frameInProof_98 hcompMvPolynomial existsOfLtLtOfLeOfNe hconeRingHom
@@ -146,7 +146,7 @@ theorem twoPos (reflInProof_13 : MatrixSiegelCondition_7) (frameInProof_98 : Mat
 
 theorem divSelf_2
     (h : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
-      MatrixSiegelCondition_148 g M hM ∧ MatrixSiegelCondition_159 g M hM) : MatrixSiegelCondition_30 :=
+      ThetaChartLocalRingUFD g M hM ∧ HolomorphicQuotientDenomNeZero g M hM) : RegularAtPointOfLocallyAnalytic :=
   divSelf h
 
 end Arithmetic.AbelianHeights

@@ -77,31 +77,31 @@ theorem subalgebraNonneg {β₀ A a : ℝ} {c : ℕ} {B : ℝ} (subalgebraInProo
   split_ifs <;> positivity
 
 theorem subalgebraBound_4 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ bi : Fin subalgebraInProof.I × Fin R.evalIdentity_12, ∃ g : TendstoFinsetSumCondition, subalgebraInProof.a₀ / (R.q₀ : ℝ) ^ 3 ≤ g.β ∧ g.β ≤ subalgebraInProof.a₀ / R.q₀ ∧
       (g.K : ℝ) ≤ subalgebraInProof.x ^ (a + 12) ∧ Real.exp (g.K * g.η) ≤ 2 ∧
       MeasurableBddAboveCarrier.subringInProof_3 g subalgebraInProof.sc.n (logInProof_24 subalgebraInProof.a₀ (R.S (.inr bi))) := by
   intro β₀ A a K₀ Q cH
   obtain ⟨c₀, hc₀⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
-  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := hc₀ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
+  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := hc₀ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
   refine ⟨max x₁ 8, fun subalgebraInProof R hx bi => ?_⟩
   have hSubalgebraEqPowNonneg : (8 : ℝ) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx
   obtain ⟨-, -, -, initInProof_2, -⟩ := hx₁ subalgebraInProof R (le_trans (le_max_left _ _) hx)
   have hx0 : 0 < subalgebraInProof.x := by linarith
   have hx1 : 1 ≤ subalgebraInProof.x := by linarith
   have hT : (100 : ℝ) ≤ subalgebraInProof.sc.T := subalgebraInProof.sc.tEqLeSelfPowLe
-  have hh : 0 < subalgebraInProof.h := lt_of_lt_of_le (by positivity) subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 0 < subalgebraInProof.h := lt_of_lt_of_le (by positivity) subalgebraInProof.scales.hPowLeH
   have ha₀ : 0 < subalgebraInProof.a₀ := by unfold QuantitativeNeZeroStartScData.a₀; positivity
   have hValueNonneg_21 : 0 < subalgebraInProof.η := lt_of_lt_of_le (Real.rpow_pos_of_pos hx0 _) subalgebraInProof.hPowBound_8
   have hM : (1 : ℝ) ≤ R.M₀ := by exact_mod_cast R.hValuePos_9
-  have rEqZero : 0 < R.valuationBound_2 := by unfold SubalgebraGamPrimitiveElementData.valuationBound_2; positivity
+  have argumentInProof_438 : 0 < R.valuationBound_2 := by unfold SubalgebraGamPrimitiveElementData.valuationBound_2; positivity
   have hValuationBoundEqBy : R.valuationBound_2 ≤ 1 / 50 := by
     unfold SubalgebraGamPrimitiveElementData.valuationBound_2
     exact (div_le_self hValueNonneg_21.le hM).trans subalgebraInProof.hLe_3
   have hValuationBoundIdentity_5 : R.valuationBound_2 ≤ 1 / 10 := by linarith
-  obtain ⟨hPolynomialGtAlgebraMap, hLogEqBy_42⟩ := logPos_22 rEqZero hValuationBoundIdentity_5
+  obtain ⟨hPolynomialGtAlgebraMap, hLogEqBy_42⟩ := logPos_22 argumentInProof_438 hValuationBoundIdentity_5
   have hAlgebraMapIdentity_40 : (0 : ℝ) < logInProof_59 R.valuationBound_2 := by exact_mod_cast hPolynomialGtAlgebraMap
   have hSubalgebraEqBy_2 : subalgebraInProof.x ≤ R.q₀ := by
     have h1 : (1 : ℝ) ≤ (a + 12) * cH + 10 * (a + 8) := by
@@ -123,7 +123,7 @@ theorem subalgebraBound_4 :
   have hLogIdentity_3 := Real.log_two_lt_d9
   have hEvalIdentityEqIsLt : ((bi.2 : ℕ) : ℝ) + 1 ≤ R.evalIdentity_12 := by exact_mod_cast bi.2.isLt
   have hpc : (R.evalIdentity_12 : ℝ) * (R.valuationBound_2 * logInProof_59 R.valuationBound_2) ≤ R.shiftLastCoord + 2 * Real.log 2 := by
-    have hm : 0 < R.valuationBound_2 * logInProof_59 R.valuationBound_2 := mul_pos rEqZero hAlgebraMapIdentity_40
+    have hm : 0 < R.valuationBound_2 * logInProof_59 R.valuationBound_2 := mul_pos argumentInProof_438 hAlgebraMapIdentity_40
     have hc := Nat.ceil_lt_add_one (div_nonneg (by linarith : (0 : ℝ) ≤ R.shiftLastCoord) hm.le)
     have hEvalIdentityEqShiftLastCoord : (R.evalIdentity_12 : ℝ) = ⌈R.shiftLastCoord / (R.valuationBound_2 * logInProof_59 R.valuationBound_2)⌉₊ + 1 := by
       unfold SubalgebraGamPrimitiveElementData.evalIdentity_12 logInProof_54
@@ -136,23 +136,23 @@ theorem subalgebraBound_4 :
     rw [add_mul (R.shiftLastCoord / (R.valuationBound_2 * logInProof_59 R.valuationBound_2)), div_mul_cancel₀ _ hm.ne'] at h1
     linarith
   obtain ⟨M, hMdefImpl⟩ : ∃ M : ℤ, M = ⌈R.shiftLastCoord / R.valuationBound_2⌉ + ((bi.2 : ℕ) + 1) * (logInProof_59 R.valuationBound_2 : ℤ) := ⟨_, rfl⟩
-  have hk1Impl : R.shiftLastCoord ≤ (⌈R.shiftLastCoord / R.valuationBound_2⌉ : ℝ) * R.valuationBound_2 := (div_le_iff₀ rEqZero).mp (Int.le_ceil _)
+  have hk1Impl : R.shiftLastCoord ≤ (⌈R.shiftLastCoord / R.valuationBound_2⌉ : ℝ) * R.valuationBound_2 := (div_le_iff₀ argumentInProof_438).mp (Int.le_ceil _)
   have hk2Impl : (⌈R.shiftLastCoord / R.valuationBound_2⌉ : ℝ) * R.valuationBound_2 < R.shiftLastCoord + R.valuationBound_2 := by
     have := Int.ceil_lt_add_one (R.shiftLastCoord / R.valuationBound_2)
-    have h := mul_lt_mul_of_pos_right this rEqZero
-    rwa [add_mul, div_mul_cancel₀ _ rEqZero.ne', one_mul] at h
+    have h := mul_lt_mul_of_pos_right this argumentInProof_438
+    rwa [add_mul, div_mul_cancel₀ _ argumentInProof_438.ne', one_mul] at h
   have hMc : (M : ℝ) * R.valuationBound_2 =
       (⌈R.shiftLastCoord / R.valuationBound_2⌉ : ℝ) * R.valuationBound_2 + (((bi.2 : ℕ) : ℝ) + 1) * (R.valuationBound_2 * logInProof_59 R.valuationBound_2) := by
     rw [hMdefImpl]
     push_cast
     ring
   have hcol : (((bi.2 : ℕ) : ℝ) + 1) * (R.valuationBound_2 * logInProof_59 R.valuationBound_2) ≤ R.evalIdentity_12 * (R.valuationBound_2 * logInProof_59 R.valuationBound_2) :=
-    mul_le_mul_of_nonneg_right hEvalIdentityEqIsLt (mul_pos rEqZero hAlgebraMapIdentity_40).le
+    mul_le_mul_of_nonneg_right hEvalIdentityEqIsLt (mul_pos argumentInProof_438 hAlgebraMapIdentity_40).le
   have hULtSubalgebra : 0 ≤ (((bi.2 : ℕ) : ℝ) + 1) * (R.valuationBound_2 * logInProof_59 R.valuationBound_2) := by positivity
   have hE1 : R.shiftLastCoord ≤ (M : ℝ) * R.valuationBound_2 := by linarith
   have hE2Impl : (M : ℝ) * R.valuationBound_2 ≤ 3 * R.shiftLastCoord := by linarith
   have hExpPosIdentity : 0 < subalgebraInProof.a₀ * Real.exp (-((M : ℝ) * R.valuationBound_2)) := mul_pos ha₀ (Real.exp_pos _)
-  refine ⟨⟨subalgebraInProof.a₀ * Real.exp (-((M : ℝ) * R.valuationBound_2)), R.valuationBound_2, logInProof_59 R.valuationBound_2, hExpPosIdentity, rEqZero, hValuationBoundEqBy⟩, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨subalgebraInProof.a₀ * Real.exp (-((M : ℝ) * R.valuationBound_2)), R.valuationBound_2, logInProof_59 R.valuationBound_2, hExpPosIdentity, argumentInProof_438, hValuationBoundEqBy⟩, ?_, ?_, ?_, ?_, ?_⟩
   ·
     have hq3 : (R.q₀ : ℝ) ^ 3 = Real.exp (3 * R.shiftLastCoord) := by
       unfold SubalgebraGamPrimitiveElementData.shiftLastCoord
@@ -169,8 +169,8 @@ theorem subalgebraBound_4 :
   ·
     show (logInProof_59 R.valuationBound_2 : ℝ) ≤ subalgebraInProof.x ^ (a + 12)
     have hW1Impl : (logInProof_59 R.valuationBound_2 : ℝ) ≤ Real.log 2 / R.valuationBound_2 :=
-      Nat.floor_le (div_nonneg (Real.log_nonneg one_le_two) rEqZero.le)
-    have hW2Impl : Real.log 2 / R.valuationBound_2 ≤ 1 / R.valuationBound_2 := div_le_div_of_nonneg_right (by linarith) rEqZero.le
+      Nat.floor_le (div_nonneg (Real.log_nonneg one_le_two) argumentInProof_438.le)
+    have hW2Impl : Real.log 2 / R.valuationBound_2 ≤ 1 / R.valuationBound_2 := div_le_div_of_nonneg_right (by linarith) argumentInProof_438.le
     have hxa : (subalgebraInProof.x ^ (a + 7))⁻¹ ≤ R.valuationBound_2 := by
       have h1 : subalgebraInProof.x ^ (-a) * subalgebraInProof.x ^ (-7 : ℝ) ≤ subalgebraInProof.η * subalgebraInProof.x ^ (-7 : ℝ) :=
         mul_le_mul_of_nonneg_right subalgebraInProof.hPowBound_8 (by positivity)
@@ -182,7 +182,7 @@ theorem subalgebraBound_4 :
       linarith
     have hinv : 1 / R.valuationBound_2 ≤ subalgebraInProof.x ^ (a + 7) := by
       rw [one_div]
-      exact (inv_le_comm₀ (by positivity) rEqZero).mp hxa
+      exact (inv_le_comm₀ (by positivity) argumentInProof_438).mp hxa
     have hmono : subalgebraInProof.x ^ (a + 7) ≤ subalgebraInProof.x ^ (a + 12) := Real.rpow_le_rpow_of_exponent_le hx1 (by linarith)
     linarith
   ·
@@ -215,9 +215,9 @@ theorem subalgebraBound_4 :
     ·
       have hMinpolyIdentity_3 : 0 < μ := lt_trans (mul_pos hExpPosIdentity (Real.exp_pos _)) hμ.1
       have hLtTransIdentity_2 : 0 < μ' := lt_trans (mul_pos hExpPosIdentity (Real.exp_pos _)) hμ'.1
-      have hc := (iocIffLog ha₀ rEqZero hMinpolyIdentity_3 M t).mp hμ
-      have hc' := (iocIffLog ha₀ rEqZero hLtTransIdentity_2 M t).mp hμ'
-      have hstepImpl := logInProof_98 (L := R.shiftLastCoord) (n := subalgebraInProof.sc.n) (F := subalgebraInProof.repEqZero bi.1) rEqZero (bi.2 : ℕ) τ
+      have hc := (iocIffLog ha₀ argumentInProof_438 hMinpolyIdentity_3 M t).mp hμ
+      have hc' := (iocIffLog ha₀ argumentInProof_438 hLtTransIdentity_2 M t).mp hμ'
+      have hstepImpl := logInProof_98 (L := R.shiftLastCoord) (n := subalgebraInProof.sc.n) (F := subalgebraInProof.repEqZero bi.1) argumentInProof_438 (bi.2 : ℕ) τ
       have e1 : R.S (.inr bi) τ (Real.log (subalgebraInProof.a₀ / μ)) = R.S (.inr bi) τ (Real.log (subalgebraInProof.a₀ / μ')) := by
         show logInProof_36 R.valuationBound_2 R.shiftLastCoord subalgebraInProof.sc.n (subalgebraInProof.repEqZero bi.1) bi.2 τ (Real.log (subalgebraInProof.a₀ / μ)) =
           logInProof_36 R.valuationBound_2 R.shiftLastCoord subalgebraInProof.sc.n (subalgebraInProof.repEqZero bi.1) bi.2 τ (Real.log (subalgebraInProof.a₀ / μ'))
@@ -242,17 +242,17 @@ theorem subalgebraBound_4 :
           Real.log (subalgebraInProof.a₀ / μ) < ((⌈R.shiftLastCoord / R.valuationBound_2⌉ : ℝ) + (((bi.2 : ℕ) : ℝ) + 1) * logInProof_59 R.valuationBound_2) * R.valuationBound_2 := by
         by_contra hcon
         apply hNeInProof
-        apply logEqZero_8 rEqZero hValuationBoundIdentity_5
+        apply logEqZero_8 argumentInProof_438 hValuationBoundIdentity_5
         rcases not_and_or.mp hcon with h | h
         · exact Or.inl (not_le.mp h)
         · exact Or.inr (not_lt.mp h)
       obtain ⟨N, hN⟩ : ∃ N : ℤ, N = ⌊Real.log (subalgebraInProof.a₀ / μ) / R.valuationBound_2⌋ := ⟨_, rfl⟩
       have hN1 : ⌈R.shiftLastCoord / R.valuationBound_2⌉ + ((bi.2 : ℕ) : ℤ) * (logInProof_59 R.valuationBound_2 : ℤ) ≤ N := by
-        rw [hN, Int.le_floor, le_div_iff₀ rEqZero]
+        rw [hN, Int.le_floor, le_div_iff₀ argumentInProof_438]
         push_cast
         exact hinImpl.1
       have hN2 : N < M := by
-        rw [hN, Int.floor_lt, div_lt_iff₀ rEqZero, hMdefImpl]
+        rw [hN, Int.floor_lt, div_lt_iff₀ argumentInProof_438, hMdefImpl]
         push_cast
         exact hinImpl.2
       obtain ⟨t, ht⟩ : ∃ t : ℕ, (t : ℤ) = M - 1 - N := ⟨(M - 1 - N).toNat, Int.toNat_of_nonneg (by omega)⟩
@@ -261,7 +261,7 @@ theorem subalgebraBound_4 :
         exact_mod_cast this
       have hmem : μ ∈ Set.Ioc (subalgebraInProof.a₀ * Real.exp (-((M : ℝ) * R.valuationBound_2)) * Real.exp (t * R.valuationBound_2))
           (subalgebraInProof.a₀ * Real.exp (-((M : ℝ) * R.valuationBound_2)) * Real.exp ((t + 1) * R.valuationBound_2)) := by
-        rw [iocIffLog ha₀ rEqZero hMinpolyIdentity_3 M t, ← hN]
+        rw [iocIffLog ha₀ argumentInProof_438 hMinpolyIdentity_3 M t, ← hN]
         omega
       exact hoff t htKImpl hmem
     ·

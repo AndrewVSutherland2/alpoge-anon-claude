@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 open Set Filter Topology Metric Equiv Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems Arithmetic.MilnorWood.RootMonodromy
 
@@ -429,7 +429,7 @@ private theorem allNeOne (cardEqPos : ForAllDataGenCondition) (vertex : FrameUni
   have L := cardEqPos (d + n) (Fin k) (Q.ε' u') v'
   rw [← hab v' hv', ← ((L.2.2.2.2 _).1 _).1, mul_inv_cancel, L.2.1]
 
-private theorem nullConditionAll (fieldEqCorollaries : CurvesImpl) (filterTop_3 : TranspositionSystemsProof.EraseEraseData) (vertex : FrameUnivCondition)
+private theorem nullConditionAll (fieldEqCorollaries : RootMonodromyInputs) (filterTop_3 : TranspositionSystemsProof.EraseEraseData) (vertex : FrameUnivCondition)
     (edges : ContinuousAllCondition) (Q : AllAllEqColData k d n) (u : AtTopMeasureCondition k (d + 2) n) :
     ∀ᶠ u' in 𝓝 u, NullCondition (Q.R'.K (Q.all u) (Q.all u')) (Q.ε' u) (Q.ε' u') := by
   have cardEqPos := fieldEqCorollaries.orderFilter.cardEqPos
@@ -458,7 +458,7 @@ private theorem nullCondition_13 (carry : PrimeDepCondition_2) (Q : AllAllEqColD
     (isOpenMemTarget : ∀ u, ∀ᶠ u' in 𝓝 u, NullCondition (Q.R'.K (Q.all u) (Q.all u')) (Q.ε' u) (Q.ε' u'))
     (x : ℝ → AtTopMeasureCondition k (d + 2) n) (φ : MulAut (Order.DualNumberInProof (d + n + 2))) (hx : Continuous x)
     (hφ : OpensDifferentiableAtToMulData Q.R'.K (Q.all ∘ x) φ) : NullCondition φ (Q.ε' (x 0)) (Q.ε' (x (2 * Real.pi))) := by
-  obtain ⟨f, hf, rEqZero, hf2⟩ := hφ
+  obtain ⟨f, hf, argumentInProof_438, hf2⟩ := hφ
   have L := carry (d + n) (Fin k)
   have valuationIff_2 : ∀ θ, ∀ᶠ θ' in 𝓝 θ, f θ' = Q.R'.K (Q.all (x θ)) (Q.all (x θ')) * f θ ∧
       NullCondition (Q.R'.K (Q.all (x θ)) (Q.all (x θ'))) (Q.ε' (x θ)) (Q.ε' (x θ')) := fun θ =>
@@ -478,7 +478,7 @@ private theorem nullCondition_13 (carry : PrimeDepCondition_2) (Q : AllAllEqColD
     rwa [h1, inv_mul_cancel_left] at h4)
   have h0 : (0 : ℝ) ∈ A := by
     show NullCondition _ _ _
-    rw [rEqZero]
+    rw [argumentInProof_438]
     exact (L _).1
   have h2π : 2 * Real.pi ∈ A := (IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, h0⟩).symm ▸ mem_univ _
   rw [← hf2]

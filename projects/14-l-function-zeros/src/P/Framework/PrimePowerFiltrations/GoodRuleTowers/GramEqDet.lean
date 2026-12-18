@@ -12,13 +12,13 @@ open RadialMetricAction
 
 theorem matrixIdentity_183 {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {σ : Type} [Fintype σ]
     {Γ : σ → Type} {Z : ∀ α, MixedSampleSpace → Γ α} (h : MutuallyIndependent Z) {𝒦 : σ → Set W.M.F}
-    (flat : ∀ α, SmulBoxMatrixInfixlData (𝒦 α)) (hN : ∀ α, ∀ x ∈ 𝒦 α, IsPolarToInvariants x ∧ IsFixedByStabilizer (Z α) x) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α, 𝒦 α ⊆ ℒ) ∧
+    (flat : ∀ α, IsPairingAdditiveCone (𝒦 α)) (hN : ∀ α, ∀ x ∈ 𝒦 α, IsPolarToInvariants x ∧ IsFixedByStabilizer (Z α) x) :
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α, 𝒦 α ⊆ ℒ) ∧
       (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => Z α ω) x) ∧
       ∀ x x' : σ → W.M.F, (∀ α, x α ∈ 𝒦 α) → (∀ α, x' α ∈ 𝒦 α) →
         conePairing (boxSum Finset.univ x) (boxSum Finset.univ x') = ∑ α, conePairing (x α) (x' α) := by
   classical
-  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.productSubmodules h.1)
+  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.pi h.1)
   have z₀ : IsFixedByStabilizer Z' (0 : W.M.F) := (submoduleMatrixIsClosed Z').1.zero
   have P := fun {x x' : σ → W.M.F} (hx : ∀ α, x α ∈ 𝒦 α) (hx' : ∀ α, x' α ∈ 𝒦 α) =>
     matrixConditionEqDist h ind.symm (fun α => (flat α).coneGen) hN hx hx' z₀ z₀
@@ -57,7 +57,7 @@ variable [DecidableEq σ] [W.IsDense] (h : ParDisjointSpanSpanData p η Λ) {E :
   (hE : IsUniformLocal fun ω α => E α ω)
 include h hE
 
-theorem spanUnivEqMatrix : ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α a, spanUniv_10 T a (E α) ∈ ℒ) ∧
+theorem spanUnivEqMatrix : ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α a, spanUniv_10 T a (E α) ∈ ℒ) ∧
     (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => E α ω) x) ∧
     ∀ a b, conePairing (gramEqDet T E a) (gramEqDet T E b) = ∑ α, conePairing (spanUniv_10 T (fun q => a (α, q)) (E α))
       (spanUniv_10 T (fun q => b (α, q)) (E α)) := by

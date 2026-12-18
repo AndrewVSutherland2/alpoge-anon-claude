@@ -8,7 +8,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 open HahnSeries (single)
 
 theorem singleEqY {R : Type} [CommRing R] (d : ℕ) (y : R⸨X⸩) :

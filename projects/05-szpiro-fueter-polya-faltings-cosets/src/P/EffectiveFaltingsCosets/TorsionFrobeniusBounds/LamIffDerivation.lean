@@ -50,7 +50,7 @@ private theorem existsPoint_3 (S : UltrafilterTendstoTendstoCharZero) {Ω : Type
   · have h' := congrArg Subtype.val h
     exact one_ne_zero ((ho.2.1.symm.trans h').trans rfl)
 
-theorem lamIffDerivation {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hLogBound_47 : PointCondition_3 G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ)
+theorem lamIffDerivation {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hLogBound_47 : PointCondition_3 G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ)
     {Ω : Type} [Field Ω] [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] {P : S.G.Point Ω} {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → Ω} {T : Finset (Fin (S.r + 1))}
     (Ψ : S.MvPolynomialIsHomogeneousCondition_6 g P o ξ T) {Ω₁ : Type} [Field Ω₁] [CharZero Ω₁] [IsAlgClosed Ω₁] [Algebra S.k Ω₁]
     [Algebra S.E Ω₁] [IsScalarTower S.k S.E Ω₁] {ι : Type} [Fintype ι] (W : ι → Ω₁) (T' : Finset ι)
@@ -69,7 +69,7 @@ theorem lamIffDerivation {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Bal
   classical
   obtain ⟨hXDistinct, homogeneousInProof_2, hHDHchain, hAlgOfSizeEqBy⟩ := Ψ.sized
   have monicInProof_33 : G m ≤ G^[50] m := by
-    have h := hG.powLeSize (i := 1) (j := 50) (b := m) (b' := m) (by norm_num) le_rfl
+    have h := hG.iterate_mono (i := 1) (j := 50) (b := m) (b' := m) (by norm_num) le_rfl
     rwa [Function.iterate_one] at h
   have hRenameSubtypeIdentity : CharZeroIntermediateFieldCondition (G m) W T' Xb := renameSubtype hspec hind fun h hb => hAevalNeZero_3 h (hb.mono monicInProof_33)
   have isOpenInProof_31 : W (finiteIndexInProof_49 o) = 1 := hAevalConditionGt.2.1

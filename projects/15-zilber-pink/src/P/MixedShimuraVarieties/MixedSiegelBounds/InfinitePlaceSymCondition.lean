@@ -42,15 +42,15 @@ theorem infinitePlaceInProof_28 {infinitePlaceInProof : ℕ} :
     simp only [co, up, this]
   obtain ⟨-, -, 𝓗, hH, -, -, hcoImpl, hpure⟩ := valuationBound g r
   let Ok : Finset (elimAddCases g r (M * M)) × (matrixInProof_34 (g + r) → elimAddCases g r M) × toLexInProof g M × (Fin g → toLexInProof g M) × (Fin r → toLexInProof g M) →
-      submoduleInProof_9 (g + r) → Prop := fun i v => (ContainsSpecialLinearImpl finiteSet i.1 ∧ up c₀ ∈ i.1 ∧ up (none, i.2.2.1) ∈ i.1) ∧
-    sym v ∈ elimCard_4 (detEqUniv g r) (co (M * M)) i.1 ∧ (addCasesSym M i.2.2.1 i.2.2.2.1 i.2.2.2.2 v).det ≠ 0 ∧
+      submoduleInProof_9 (g + r) → Prop := fun i v => (IsAdmissibleIndexSet finiteSet i.1 ∧ up c₀ ∈ i.1 ∧ up (none, i.2.2.1) ∈ i.1) ∧
+    sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co (M * M)) i.1 ∧ (addCasesSym M i.2.2.1 i.2.2.2.1 i.2.2.2.2 v).det ≠ 0 ∧
       Function.Injective (fderiv ℂ (fun y p => F.totalDegreeEqAeval (co M) c₀ (sym y) (i.2.1 p)) v)
   have key : ∀ i : {i // ∃ v, Ok i v}, ∃ X : MatrixIsOpenConvexIsConnectedData g r M (M * M) c₀, ∀ v, Ok i.1 v → v ∈ X.U.Ω := by
     rintro ⟨⟨𝒰, f, θ, y, k⟩, v1, ⟨hbig, hc₀, hθ⟩, hv1⟩
     obtain ⟨U, hIdealEqTop_4, hU, hZImpl⟩ := (mulNotMemNonunits g r _ c' finiteSet hG').2 𝒰 hbig _ hc₀
     obtain ⟨𝓜, hmodImpl, hinv, primeFactorsInProof_6, hM'⟩ := goodSubmodule_3 g r _ c' finiteSet hG' 𝒰 hbig _ hc₀ U hIdealEqTop_4 hU
     obtain ⟨hΓ, mvPowerSeriesPderiv, hx⟩ := hIdealEqTop_4
-    have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (detEqUniv g r) (co (M * M)) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
+    have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co (M * M)) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
     have hxr : ∀ v j, U.x v (some (up j)) = F.totalDegreeEqAeval (co M) c₀ (sym v) j := fun v j => by
       rw [hx]
       simp only [elimCard_2, Option.elim, F.totalDegreeEqAeval, hupImpl]
@@ -153,7 +153,7 @@ theorem submoduleMatrixInfinitePlace {infinitePlaceInProof : ℕ} :
   have hz : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have hsym : ∀ t ∈ ball (0 : ℂ) 1, sym (isTranscendenceBasisEqTrdeg (T t)) = T t := fun t ht => symIdentity_2 (hs t ht).1
   set α : ℂ → submoduleInProof_9 (g + r) := fun t => isTranscendenceBasisEqTrdeg (T t) with hα
-  have hMatrixGt_2 : ∀ t ∈ ball (0 : ℂ) 1, sym (α t) ∈ detEqUniv g r := fun t ht => by rw [hsym t ht]; exact hs t ht
+  have hMatrixGt_2 : ∀ t ∈ ball (0 : ℂ) 1, sym (α t) ∈ upperLeftSiegelDomain g r := fun t ht => by rw [hsym t ht]; exact hs t ht
   have han : AnalyticOnNhd ℂ α (ball 0 1) := fun t ht =>
     analyticAt_pi_iff.2 fun p => (differentiableAtGtTop p.1).analyticOnNhd isOpen_ball t ht
   obtain ⟨Y, -, hY⟩ := hcov (α 0) (hMatrixGt_2 0 hz) (by rw [hsym 0 hz]; exact h0 0 hz)
@@ -264,20 +264,20 @@ theorem infinitePlaceInProof_35 {infinitePlaceInProof : ℕ} :
   refine fun M ⟨hM, hd⟩ r W hW => ?_
   obtain ⟨c, 𝒯, hG⟩ := hlev M hM hd
   have hB := submoduleInProof_8 g r M c 𝒯 hG
-  have hWs : ∀ T ∈ W, T ∈ detEqUniv g r := fun T h => by
+  have hWs : ∀ T ∈ W, T ∈ upperLeftSiegelDomain g r := fun T h => by
     obtain ⟨_, -, rfl⟩ := hW.1
     exact h.1
   obtain ⟨T1, coefficientNormInProof⟩ := hW.2.1
   obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff (hB.off T1 (hWs _ coefficientNormInProof))
   obtain ⟨c₀, hc₀⟩ := hbig.2 none
   obtain ⟨U, ⟨hΓ, mvPowerSeriesPderiv, hx⟩, hU, -⟩ := (mulNotMemNonunits g r M c 𝒯 hG).2 𝒰 hbig _ hc₀
-  obtain ⟨hhom, hprime⟩ := pairIdentity_2 _ _ (detEqUniv g r) (co M) 𝒰 _ hc₀
+  obtain ⟨hhom, hprime⟩ := pairIdentity_2 _ _ (upperLeftSiegelDomain g r) (co M) 𝒰 _ hc₀
   obtain ⟨𝔭, -, hWeightedHomogeneousComponent⟩ := (symInProof_5 g r).2.1
   obtain ⟨P, hP, hZImpl, hiff⟩ := hprime (fun x hx0 hrel => by
     have := (cl g r M c 𝒯 hG 𝔭 T1 (hWeightedHomogeneousComponent T1 (hWs _ coefficientNormInProof)).1).2.2.2 x (prodNeZeroIffImp hbig hx0)
     rw [(hWeightedHomogeneousComponent T1 (hWs _ coefficientNormInProof)).2.1] at this
     exact this hrel) W hW ⟨T1, coefficientNormInProof, hWs _ coefficientNormInProof, Finset.prod_ne_zero_iff.2 fun k hk => (h𝒰 k).1 hk⟩
-  have hSymIdentity : ∀ T ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω ∧ U.x (isTranscendenceBasisEqTrdeg T) = elimCard_2 (co M) (none, c₀) 𝒰 T := fun T h => by
+  have hSymIdentity : ∀ T ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω ∧ U.x (isTranscendenceBasisEqTrdeg T) = elimCard_2 (co M) (none, c₀) 𝒰 T := fun T h => by
     rw [mvPowerSeriesPderiv, hx, Set.mem_preimage]
     simp only [symIdentity_2 h.1.1]
     exact ⟨h, trivial⟩
@@ -285,7 +285,7 @@ theorem infinitePlaceInProof_35 {infinitePlaceInProof : ℕ} :
     obtain ⟨T, hT, rfl⟩ := hZImpl hz
     exact ⟨_, (hSymIdentity T hT).1, (hSymIdentity T hT).2⟩
   have hBaseEqHCsubN : ∀ p ∈ S, p.2.1 ∈ U.Ω := fun p hp => (hS p hp).1.2.1
-  have hO : ∀ p ∈ S, sym p.2.1 ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰 := fun p hp => by
+  have hO : ∀ p ∈ S, sym p.2.1 ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 := fun p hp => by
     have := hBaseEqHCsubN p hp
     rwa [mvPowerSeriesPderiv] at this
   have hxp : ∀ v, U.x v = elimCard_2 (co M) (none, c₀) 𝒰 (sym v) := fun v => by rw [hx]
@@ -335,7 +335,7 @@ theorem infinitePlaceInProof_22 {infinitePlaceInProof : ℕ} (r : TruncCarrier) 
   have extInProof_47 : SubmoduleAnalyticOnNhdCondition_2 := r.extInProof_47
   have symCondition : MatrixIsPreconnectedCondition := r.symCondition e.extInProof_30 e.extInProof_31 e.hMap_2
   have conjInProof_22 : ValuationConditionDifferentiableOn := pairIdentityValuationBound_2 e.extInProof_2 e.inlInr extInProof_76 extInProof_40 extInProof_17 extInProof_24 extInProof_50 extInProof_47 symCondition
-  have extInProof_77 : SubmoduleSymCondition_2 := r.extInProof_77 e.extInProof e.hU2Impl
+  have extInProof_77 : SubmoduleSymCondition_2 := r.extInProof_77 e.extInProof e.fderiv_inv_and_det
   have extInProof_74 : LieMvPolynomialCondition_2 := r.extInProof_74 e.idealCondition e.frameInProof_28 e.extInProof_9 extInProof_77
   have extInProof_37 : SubmoduleSpanBoundCondition := r.extInProof_37 e.submoduleMatrix_88 e.hJ2 e.extInProof_86
   have extInProof_41 : AnalyticOnNhdMapsToCondition_2 := r.extInProof_41 e.hJ1 e.hJ2 e.idealCondition e.extInProof_62
@@ -356,7 +356,7 @@ theorem infinitePlaceInProof_22 {infinitePlaceInProof : ℕ} (r : TruncCarrier) 
   have extInProof_56 : MvPolynomialCondition_12 := r.extInProof_56 e.hL2 e.extInProof_10 e.extInProof_8 e.extInProof_86 extInProof_41 extInProof_77 extInProof_88
   have extInProof_58 : PrimrecSubringCondition := r.extInProof_58 hHV hHT
   have extInProof_22 : MvPolynomialSubgroupCondition_6 := r.extInProof_22 e.frameInProof_28
-  have extInProof_4 : SSImpl := r.extInProof_4 e.extInProof e.hU2Impl e.idealCondition e.extInProof_95 e.extInProof_14 extInProof_22
+  have extInProof_4 : SSImpl := r.extInProof_4 e.extInProof e.fderiv_inv_and_det e.idealCondition e.extInProof_95 e.extInProof_14 extInProof_22
   have extInProof_81 : MvPolynomialSubgroupCondition_30 := r.extInProof_81 hHT extInProof_58 extInProof_4
   have extInProof_16 : SubmoduleMatrixCondition_4 := r.extInProof_16
   have extInProof_75 : SubringSubmoduleCondition_5 := r.extInProof_75
@@ -365,7 +365,7 @@ theorem infinitePlaceInProof_22 {infinitePlaceInProof : ℕ} (r : TruncCarrier) 
   have extInProof_25 : MatrixPosDefCondition_4 := r.extInProof_25 e.extInProof
   have extInProof_54 : StabSubringCondition_3 := r.extInProof_54 hHV hHT extInProof_4
   have extInProof_80 : StabSubringCondition_4 := r.extInProof_80 e.extInProof e.hJ1 e.idealCondition e.extInProof_18 extInProof_53 extInProof_25 extInProof_22 extInProof_54
-  have torsionPoints_3 : TorsionPointsImpl := r.torsionPoints_3
+  have torsionPoints_3 : MatrixCoeffAlgebraHopf := r.torsionPoints_3
   have hD0 : D0Impl := r.hD0 torsionPoints_3 extInProof_81 extInProof_75 extInProof_64 extInProof_80
   have extInProof_60 : SubmoduleSpanCondition_21 := r.extInProof_60 extInProof_22 extInProof_89
   have hW1Impl : uniformPointsIffValuationSubring := r.hW1Impl extInProof_81 extInProof_16 extInProof_75 extInProof_64 extInProof_80 hD0 extInProof_60
@@ -380,7 +380,7 @@ theorem infinitePlaceInProof_22 {infinitePlaceInProof : ℕ} (r : TruncCarrier) 
   have extInProof_65 : CharZeroIsAlgClosedCondition := r.extInProof_65 e.hL2 e.frameInProof_13 e.frameInProof_20 e.extInProof_92 e.extInProof_10 e.extInProof_8
   have extInProof_84 : MvPolynomialSubgroupCondition_40 := r.extInProof_84 e.extInProof e.inlInr e.frameInProof_28 extInProof_45
   have extInProof_61 : SubgroupLieCondition := r.extInProof_61 e.hL3 e.frameInProof_10 e.extInProof_10
-  have extInProof_69 : LieSubmoduleCondition_2 := r.extInProof_69 e.extInProof e.hU2Impl e.extInProof_7
+  have extInProof_69 : LieSubmoduleCondition_2 := r.extInProof_69 e.extInProof e.fderiv_inv_and_det e.extInProof_7
   have extInProof_70 : MvPolynomialSubgroupCondition := r.extInProof_70 e.hL1Impl e.frameInProof_10
   have extInProof_78 : LieToCCondition := r.extInProof_78 e.hL3 e.frameInProof_10
   have extInProof_72 : LieSubmoduleCondition_4 := r.extInProof_72 e.extInProof_7 e.extInProof_9 e.extInProof_23 extInProof_70 extInProof_78

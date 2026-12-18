@@ -131,7 +131,7 @@ theorem logLeH_3 : sc.T ^ 5 * Real.log (h * sc.T ^ 2) ≤ h := by
     exact (pow_le_pow_iff_left₀ (pow_nonneg (by linarith) 7) hs0 (by norm_num)).mp this
   have hT2Impl : sc.T ^ 2 ≤ h := (pow_le_pow_right₀ hT (by omega)).trans H.hS.hPowLeH
   have hs1 : 1 ≤ s := (one_le_pow₀ hT).trans hLe_56
-  have differentiableOnEqExp : Real.log (h * sc.T ^ 2) ≤ 8 * s := by
+  have argumentInProof_397 : Real.log (h * sc.T ^ 2) ≤ 8 * s := by
     have h1 : Real.log (h * sc.T ^ 2) ≤ Real.log (s ^ 8) := by
       apply Real.log_le_log (by positivity)
       calc h * sc.T ^ 2 ≤ h * h := mul_le_mul_of_nonneg_left hT2Impl listHeightLog
@@ -149,7 +149,7 @@ theorem logLeH_3 : sc.T ^ 5 * Real.log (h * sc.T ^ 2) ≤ h := by
     calc sc.T ^ 6 ≤ sc.T ^ 21 := pow_le_pow_right₀ hT (by norm_num)
       _ = (sc.T ^ 7) ^ 3 := by ring
       _ ≤ s ^ 3 := pow_le_pow_left₀ (pow_nonneg (by linarith) 7) hLe_56 3
-  calc sc.T ^ 5 * Real.log (h * sc.T ^ 2) ≤ sc.T ^ 5 * (8 * s) := mul_le_mul_of_nonneg_left differentiableOnEqExp hT0Impl
+  calc sc.T ^ 5 * Real.log (h * sc.T ^ 2) ≤ sc.T ^ 5 * (8 * s) := mul_le_mul_of_nonneg_left argumentInProof_397 hT0Impl
     _ = (8 * sc.T ^ 5) * s := by ring
     _ ≤ sc.T ^ 6 * s := mul_le_mul_of_nonneg_right h8Impl hs0
     _ ≤ s ^ 3 * s := mul_le_mul_of_nonneg_right h21 hs0

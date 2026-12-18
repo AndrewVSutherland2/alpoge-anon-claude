@@ -6,8 +6,8 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.subgroupInProof_6
 open Matrix PureShimura.L PureShimura.E.IsRegularIsAdicCompleteCondition Module Filter NumberField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (valuationSubringInProof subringInProof_5)
 open InvariantKernel (matrixInProof_8)
 open A (normIff normBoundInProof_3 adjugateMatrixIffNorm adjoinLeSubmodule normalizerIffMul iffAndCongrLeftMulVecMulVec submatrixIdentity_3 addLeMax_4)
@@ -138,8 +138,8 @@ theorem ackMembership (mapDomainEqDegree : RangeFilterFiniteDimensional) (ap : S
   rw [mulVecLin_apply, ← mapMulVecEq, ← mulVec_mulVec, show g *ᵥ c' = _ from j', mapMulVecEq, primrecGtUnpair, mulVec_mulVec, evalIff_3 w2Impl.1.1.1, (lamGt w2Impl.decreasingByInProof.1).2,
     one_mulVec, matrixInProof_58]
 
-theorem uniformBoundsArtinLSeries (mapDomainEqDegree : EqvSymCondition → RangeFilterFiniteDimensional) (ap : SubmoduleCardCondition_2) (hComputableGt_7 : LieSubCondition_2) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (jd : RangeFilterMatrixCondition) (wf : ArithmeticBoundConditionCondition) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (sl : MvPolynomialSubgroupCondition)
-    (S : EvenAevalIdentityValuationData) : ArtinLSeriesCondition_6 S := by
+theorem exists_frobenius_congruence_class (mapDomainEqDegree : ChebotarevBound → RangeFilterFiniteDimensional) (ap : SubmoduleCardCondition_2) (hComputableGt_7 : LieSubCondition_2) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (jd : RangeFilterMatrixCondition) (wf : ArithmeticBoundConditionCondition) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (sl : MvPolynomialSubgroupCondition)
+    (S : EvenAevalIdentityValuationData) : FrobeniusCongruenceStep S := by
   refine fun ch rk ty D => ⟨0, fun k y R U t B₀ ikImpl G e K G₀ F fd ixImpl => ?_⟩
   by_cases h : ∃ p, ∃ v : MatrixSubmoduleArithmeticAction p, ∃ E x w 𝔱 δ₀, SubAevalIdentityCondition (S.C D) y U t v E x w 𝔱 δ₀
   swap

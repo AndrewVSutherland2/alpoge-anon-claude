@@ -90,8 +90,8 @@ theorem tIdentity_13 (neBotIffMemIff : IdealValuationSubringCondition_2) (dom : 
     simp only [map_one, div_one] at q
     exact (comp_aeval_apply π (aeval y) B).trans q))
   rw [e, b] at m
-  obtain ⟨B, constantZeroImpl, hB⟩ := ((((neBotIffMemIff _ ⊥).1 Ideal.isPrime_bot).2.2 _).1).1 (m.ge (image_mem_map hZImpl))
-  refine ⟨B, constantZeroImpl, fun t q => ?_⟩
+  obtain ⟨B, argumentInProof_141, hB⟩ := ((((neBotIffMemIff _ ⊥).1 Ideal.isPrime_bot).2.2 _).1).1 (m.ge (image_mem_map hZImpl))
+  refine ⟨B, argumentInProof_141, fun t q => ?_⟩
   obtain ⟨x, x1, x2Impl⟩ := hB t (bot_le (a := ValuationHeightToolkit.colLeSpan ℂ t)) q
   exact ⟨x, x1, by simpa using x2Impl⟩
 
@@ -118,15 +118,15 @@ theorem totalDegreeLeAeval (integralIdentity : ValuationSubringContainsSpecial) 
   obtain ⟨M, hM⟩ := ackBound (H := fun e => finrank ℂ ↥(V ^ e)) rk r
   obtain ⟨e, M', l, lt⟩ := logBound_20 (H := fun e => finrank ℂ ↥(V ^ e)) rk ((r + 1) * M)
   refine ⟨(r + 1) * M, (r + 1) * M + e, fun π hπ => ?_, fun A A0Impl dA π hπ => ?_⟩
-  · obtain ⟨B, constantZeroImpl, dBImpl, q⟩ := k (r + 1) M _ ⊥ bot_le le_rfl (hM.trans_le (Nat.le_add_right _ _)) π hπ
-    exact ⟨B, constantZeroImpl, dBImpl, Ideal.Quotient.eq_zero_iff_mem.1 q⟩
+  · obtain ⟨B, argumentInProof_141, dBImpl, q⟩ := k (r + 1) M _ ⊥ bot_le le_rfl (hM.trans_le (Nat.le_add_right _ _)) π hπ
+    exact ⟨B, argumentInProof_141, dBImpl, Ideal.Quotient.eq_zero_iff_mem.1 q⟩
   · have inj : Function.Injective (LinearMap.mulLeft ℂ (Ideal.Quotient.mk p A)) := mul_right_injective₀ (mt Ideal.Quotient.eq_zero_iff_mem.1 A0Impl)
-    obtain ⟨B, constantZeroImpl, dBImpl, u, -, q⟩ := k r M' ((r + 1) * M + e) ((V ^ e).map (LinearMap.mulLeft ℂ (Ideal.Quotient.mk p A))) (by
+    obtain ⟨B, argumentInProof_141, dBImpl, u, -, q⟩ := k r M' ((r + 1) * M + e) ((V ^ e).map (LinearMap.mulLeft ℂ (Ideal.Quotient.mk p A))) (by
       rintro _ ⟨u, q, rfl⟩
       rw [pow_add]
       exact mul_mem_mul (dg A _ dA) q) (l.trans (Nat.le_add_left _ _)) (lt.trans_eq (congrArg _ (equivMapOfInjective _ inj _).finrank_eq)) π hπ
     obtain ⟨Q, rfl⟩ := Ideal.Quotient.mk_surjective u
-    exact ⟨B, constantZeroImpl, dBImpl, Q, Ideal.Quotient.eq.1 q⟩
+    exact ⟨B, argumentInProof_141, dBImpl, Q, Ideal.Quotient.eq.1 q⟩
 
 omit [Fintype ι] in
 theorem valuationBound_4 {κ : Type} (π : κ → valuationSubringInProof ι) (B : valuationSubringInProof κ) (x : ι → ℂ) : eval x (aeval π B) = eval (ev π x) B := comp_aeval_apply π (aeval x) B

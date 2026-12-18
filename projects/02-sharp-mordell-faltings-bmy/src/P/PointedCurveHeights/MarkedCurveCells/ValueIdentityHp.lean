@@ -7,7 +7,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {R : Type} [CommRing R] {g : ℕ}
 

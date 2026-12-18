@@ -6,7 +6,7 @@ open MvPolynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.RegularGeneratorsTheory
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 section Regular
 

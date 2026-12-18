@@ -2,7 +2,7 @@ module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Shift
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 @[expose] public section
 
@@ -26,7 +26,7 @@ theorem addEqOne_15 (e : ℕ) : matrixInProof_76 ℤ (Fin.succ : Fin e → Fin (
 theorem addEqEvalDistinct_2 (h₀ : E.subalgebraMvPolynomial (0, 1)) (e : ℕ) :
     restrictedKernel (ev 0 (e + 1)) (E.sections (e + 1)) = rationalImage (renameLeAdd e) (E.sections e) := by
   have off : E.subalgebraMvPolynomial (0, -1) := ⟨by simp, fun v => by simpa [Data.natDegreeNeEval] using h₀.2 v⟩
-  rw [restrictedKernel, rationalImage, matrixIdentity_116, matrixIdentity_388, submoduleSystemSub_2 (by simp), ← E.comapSubmoduleIdentity_5 off e, comapSubmoduleEqSub, inf_comm]
+  rw [restrictedKernel, rationalImage, matrixIdentity_116, matrixIdentity_388, submoduleSystemSub_2 (by simp), ← E.comapIdentity_5 off e, comapEqSub, inf_comm]
   simp
 
 theorem degBoundInProof_5 {e : ℕ} {S : A.M.Sub (Fin e)} (hS : A.IsStepGenerated S) :

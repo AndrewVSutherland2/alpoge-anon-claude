@@ -14,8 +14,8 @@ theorem neron (hT : NumberFieldHeightOneSpectrum_55) (hG : LinearOrderedCommGrou
   have hR' : ∀ c : L, w.valuation L c ≤ 1 → algebraMap L K c ∈ R := fun c hc => (hR c hc).1
   have hlv : w.valuation L (l : L) < 1 := by
     simpa using (w.valuation_lt_one_iff_mem (l : 𝓞 L)).2 valuationInProof_86
-  have hAlgebraMapNeZero : (l : L) ≠ 0 := Nat.cast_ne_zero.2 hl.ne_zero
-  have hLENeZero : (l : L) ^ (E + 2) ≠ 0 := pow_ne_zero _ hAlgebraMapNeZero
+  have argumentInProof_405 : (l : L) ≠ 0 := Nat.cast_ne_zero.2 hl.ne_zero
+  have hLENeZero : (l : L) ^ (E + 2) ≠ 0 := pow_ne_zero _ argumentInProof_405
   let e : Fin g → (w.valuation L).integer := fun i => ⟨ev (u i), logHeightLeFinrank _⟩
   let U : Fin g → R := fun i => u i - integerInProof_4 R _ hR' (e i)
   let T : Fin g → K := fun i => ((u i : K) - algebraMap L K (ev (u i))) / (l : K) ^ (E + 2)
@@ -65,7 +65,7 @@ theorem neron (hT : NumberFieldHeightOneSpectrum_55) (hG : LinearOrderedCommGrou
     refine ⟨MvPolynomial.eval₂Hom (integerInProof_4 R _ hR') U Q, ?_, ?_⟩
     · rw [hValuePos_40, hQ, map_mul, MvPolynomial.aeval_C]
     · rw [hε, hQ, MvPolynomial.coe_mul, MvPolynomial.coe_C]
-  have mvPolynomialInProof_1021 := valuationMvPowerSeries w R τ valuationInProof_102 mvPowerSeries_53 T hAlgebraMapNeZero hvalImpl evalEqNatDegree
+  have mvPolynomialInProof_1021 := valuationMvPowerSeries w R τ valuationInProof_102 mvPowerSeries_53 T argumentInProof_405 hvalImpl evalEqNatDegree
   have hequiv := Valuation.isEquiv_valuation_valuationSubring valuationInProof_102
   have hAlgebraicIndependentEqBy_3 : AlgebraicIndependent L T := by
     rw [hTeqImpl]
@@ -96,9 +96,9 @@ theorem neron (hT : NumberFieldHeightOneSpectrum_55) (hG : LinearOrderedCommGrou
     intro x hx
     rw [Valuation.mem_valuationSubring_iff] at hx
     obtain ⟨B, A, b, hb, hB, hA, hlt⟩ :=
-      bNeMvPolynomial w R τ valuationInProof_102 mvPowerSeries_53 hlv valuationInProof_91 hinj hvalImpl T mvPolynomialInProof_1021 hAlgebraMapNeZero evalEqNatDegree hx
+      bNeMvPolynomial w R τ valuationInProof_102 mvPowerSeries_53 hlv valuationInProof_91 hinj hvalImpl T mvPolynomialInProof_1021 argumentInProof_405 evalEqNatDegree hx
     have hvb : w.valuation L b ≠ 0 := (Valuation.ne_zero_iff _).2 hb
-    have hValueEqZero_18 : algebraMap L K b ≠ 0 := (map_ne_zero _).2 hb
+    have argumentInProof_421 : algebraMap L K b ≠ 0 := (map_ne_zero _).2 hb
     let β := MvPolynomial.aeval T B / algebraMap L K b
     let α' := MvPolynomial.aeval T A / algebraMap L K b
     have hβ : valuationInProof_102 β = 1 := by

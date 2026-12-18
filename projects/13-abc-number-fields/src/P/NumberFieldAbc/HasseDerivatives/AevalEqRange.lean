@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.DenominatorBounds.CutOutInWeight
+import P.NumberFieldAbc.DenominatorBounds.JacobianExchange
 
 section
 
@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.V.EffectiveForm.PrimeCharPCondition
 open MvPolynomial
 
-namespace CutOutInWeightImpl
+namespace JacobianExchange
 
 private lemma finsuppEqSum_2 {σ : Type} (m : σ →₀ ℕ) (i : σ) :
     ((m + Finsupp.single i 1).sum fun _ e => e) = (m.sum fun _ e => e) + 1 := by
@@ -95,10 +95,10 @@ private lemma aevalIdentity_115 {ι R F : Type} [CommRing R] [CommRing F] [Algeb
     obtain ⟨t, -, rfl⟩ := Finset.mem_image.1 (vars_rename _ _ hvImpl)
     exact h t.2
 
-end CutOutInWeightImpl
+end JacobianExchange
 
-open CutOutInWeightImpl in
-theorem aevalEqRange : CutOutInWeightImpl := by
+open JacobianExchange in
+theorem aevalEqRange : JacobianExchange := by
   intro ι R F _ _ _ _ _ _ T ρ x μ hρ hμ hx
   have hy : eval (fun t : T => x t) (map (algebraMap R F) μ) = 0 := by rwa [eval_map, ← aeval_def]
   obtain ⟨ℓ, j, hl, h1, h2⟩ := evalEqTotalDegree (fun t : T => x t) _

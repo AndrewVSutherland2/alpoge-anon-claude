@@ -24,7 +24,7 @@ def MvPolynomialAevalCondition_27 {k : Type} [Field k] [Algebra k E] (F : Interm
 end Defs
 
 def ArithmeticEffectiveFormCondition_10 : Prop :=
-  ∀ G G' : ℕ → ℕ, Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 4 G G' → Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
+  ∀ G G' : ℕ → ℕ, Arithmetic.V.EffectiveForm.JumpLift 4 G G' → Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
     Arithmetic.V.EffectiveForm.Field.MvPolynomialSpecialisesCondition → Arithmetic.V.EffectiveForm.MvPolynomialCardCondition_4 G (Arithmetic.V.EffectiveForm.atSum G) →
     NumberFieldMvPolynomialCondition_22 G' (Arithmetic.V.EffectiveForm.atSum G')
 

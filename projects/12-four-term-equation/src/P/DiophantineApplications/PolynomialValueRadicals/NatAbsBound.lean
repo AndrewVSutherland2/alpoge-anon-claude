@@ -1,7 +1,7 @@
 import P.DiophantineApplications.PolynomialValueRadicals.Count
 import P.DiophantineApplications.PolynomialValueRadicals.SmoothCondition
 
-namespace Arithmetic.SubIffFamCondition
+namespace Arithmetic.FourTermHeightBounds
 open Classical Arithmetic.LevelSeven Arithmetic.LevelSeven.ExplicitInequalitiesImpl NumberField IsDedekindDomain Height Rat.HeightOneSpectrum
 
 theorem asIdealEqIdeal_6 (v : HeightOneSpectrum (𝓞 ℚ)) : v.asIdeal = Ideal.span {(natGenerator v : 𝓞 ℚ)} := by
@@ -157,4 +157,4 @@ theorem natAbsBound_9 (c x : Fin 4 → ℤ) (k : Fin 4 → ℕ) (hk : ∀ i, 7 �
     _ ≤ (∏ i, c i).natAbs * (3 ^ B * (∏ i, c i).natAbs ^ A) := by gcongr
     _ = _ := by ring
 
-end Arithmetic.SubIffFamCondition
+end Arithmetic.FourTermHeightBounds

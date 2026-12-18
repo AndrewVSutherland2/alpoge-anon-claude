@@ -24,6 +24,6 @@ theorem tendstoGtLog_18 (s k : ℝ) :
   filter_upwards [IndexOfDiscreteTheory.valuePos_18] with i hJImpl
   field_simp
 
-variable {A B : submoduleProjectiveVarieties} {x y : ℕ → ℝ}
+variable {A B : IntVariableSeq} {x y : ℕ → ℝ}
 
 end ArithmeticProofFramework.Ultralimits.AsymptoticsIsLittleOLogIdAtTopTheory

@@ -205,7 +205,7 @@ theorem addNonnegLogNonneg : ArithmeticDeductionCondition_6 := by
     refine hC₁ Y hY _ fun n hn ↦ ?_
     obtain ⟨hn, hN⟩ := mem_filter.mp hn
     exact ⟨hN, (Nat.cast_le.mpr (mem_Icc.mp hn).2).trans (Nat.floor_le hY0Impl.le)⟩
-  have differentiableOnEqExp : ∑ m ∈ T, log m ≤ C₂ * Y * (C₁ * √(log Y)) := by
+  have argumentInProof_397 : ∑ m ∈ T, log m ≤ C₂ * Y * (C₁ * √(log Y)) := by
     calc ∑ m ∈ T, log m
         ≤ ∑ n ∈ (Icc 1 ⌊Y⌋₊).filter (PrimeZModCondition_27 χ), iocIsPrimePow ((⌊Y⌋₊ : ℝ) / n) := by
           refine infinitePlaceLeC T _ ⌊Y⌋₊ (fun m hm ↦ ⟨(hT m hm).1.1, Nat.le_floor (hT m hm).2⟩)
@@ -224,7 +224,7 @@ theorem addNonnegLogNonneg : ArithmeticDeductionCondition_6 := by
             _ = C₂ * Y * (1 / n) := by ring
       _ = C₂ * Y * ∑ n ∈ (Icc 1 ⌊Y⌋₊).filter (PrimeZModCondition_27 χ), (1 / n : ℝ) := by rw [mul_sum]
       _ ≤ C₂ * Y * (C₁ * √(log Y)) := mul_le_mul_of_nonneg_left hU (mul_nonneg hC₂ hY0Impl.le)
-  have hcard := finrankLeNcard T hY (fun m hm ↦ (hT m hm).1.1) differentiableOnEqExp
+  have hcard := finrankLeNcard T hY (fun m hm ↦ (hT m hm).1.1) argumentInProof_397
   have h1 : √Y ≤ Y / √(log Y) := by
     rw [le_div_iff₀ (sqrt_pos.mpr hL), ← sqrt_mul hY0Impl.le]
     calc √(Y * log Y) ≤ √(Y * Y) := by

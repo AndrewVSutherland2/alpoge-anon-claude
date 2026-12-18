@@ -66,9 +66,9 @@ private lemma addSubgroupZmultiplesEq {K : Type} [Field K] (W : WeierstrassCurve
     rw [icoIffAddSubgroup hp hQ, icoIffAddSubgroup hp hP, hzmImpl]
   have hinj : ∀ R : W.toAffine.Point, addOrderOf R = p →
       Set.InjOn (· • R) (Finset.Ico 1 p : Set ℕ) := by
-    intro R hR k hk l hl existsDenCast
+    intro R hR k hk l hl argumentInProof_398
     rw [Finset.coe_Ico, Set.mem_Ico] at hk hl
-    exact nsmul_injOn_Iio_addOrderOf (x := R) (by rw [hR]; exact hk.2) (by rw [hR]; exact hl.2) existsDenCast
+    exact nsmul_injOn_Iio_addOrderOf (x := R) (by rw [hR]; exact hk.2) (by rw [hR]; exact hl.2) argumentInProof_398
   unfold icoTwoCubic
   congr 2
   rw [← Finset.prod_image (f := fun R => twoCubic W (R.xRep 0)) (hinj Q hQ),

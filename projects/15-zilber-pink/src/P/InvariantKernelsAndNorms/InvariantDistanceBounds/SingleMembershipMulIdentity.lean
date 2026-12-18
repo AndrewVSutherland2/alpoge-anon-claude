@@ -83,21 +83,21 @@ theorem bddAboveInProof_2 (ch : N.EqvSymCondition) (cn : BasisAevalIdentityCondi
   exact (mul_le_of_le_one_right (norm_nonneg _) (Real.sqrt_le_one.2 (pow_le_one₀ (norm_nonneg _)
     (c0 _ (arithmeticActionMembership (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg i) m)).2.1))).trans ((hC a _ q).trans (hC' ⟨a, ha, rfl⟩))
 
-theorem mvPolynomialAevalEquiv (W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)) (h : ∀ x ∈ W, x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp D.y₀, ad D.L ℝ v *ᵥ x ∈ W) : W = ⊥ := by
+theorem mvPolynomialAevalEquiv (W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)) (h : ∀ x ∈ W, x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp D.y₀, ad D.L ℝ v *ᵥ x ∈ W) : W = ⊥ := by
   let S : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ) := ⨅ x ∈ W, W.comap (ad D.L ℝ x).mulVecLin
   have ms : ∀ v, v ∈ S ↔ ∀ x ∈ W, ad D.L ℝ v *ᵥ x ∈ W := fun v => by
     simp only [S, Submodule.mem_iInf, Submodule.mem_comap, mulVecLin_apply, mulVecDotProductEq v, neg_mem_iff]
-  have u : IsUnit (isKillingDistinct D.L ℝ).det := (detNeZero D.mem).isUnit
+  have u : IsUnit (killingMatrix D.L ℝ).det := (detNeZero D.mem).isUnit
   have y0Impl := (ms _).1 ((Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff S D.y₀).1 fun φ q => by
-    obtain ⟨z, hz⟩ : ∃ z, ∀ v, φ v = z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v := ⟨(fun i => φ (Pi.single i 1)) ᵥ* (isKillingDistinct D.L ℝ)⁻¹, fun v => by
+    obtain ⟨z, hz⟩ : ∃ z, ∀ v, φ v = z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v := ⟨(fun i => φ (Pi.single i 1)) ᵥ* (killingMatrix D.L ℝ)⁻¹, fun v => by
       rw [dotProduct_mulVec, vecMul_vecMul, nonsing_inv_mul _ u, vecMul_one]
       conv_lhs => rw [pi_eq_sum_univ' v, map_sum]
       exact Finset.sum_congr rfl fun i _ => (map_smul _ _ _).trans (mul_comm _ _)⟩
-    have sk : ∀ a b c, a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ad D.L ℝ b *ᵥ c = -((ad D.L ℝ b *ᵥ a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ c) := fun a b c => by
+    have sk : ∀ a b c, a ⬝ᵥ killingMatrix D.L ℝ *ᵥ ad D.L ℝ b *ᵥ c = -((ad D.L ℝ b *ᵥ a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ c) := fun a b c => by
       rw [mulVec_mulVec, eq_neg_of_add_eq_zero_right (addEqZero b), neg_mulVec, dotProduct_neg, ← mulVec_mulVec, dotProduct_mulVec,
         vecMul_transpose]
-    have subIsSymm : ∀ a b, a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ b = b ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ a := fun a b => by rw [traceIdentity, traceIdentity, trace_mul_comm]
-    have e : isKillingDistinct D.L ℝ * (ad D.L ℝ D.y₀ * ad D.L ℝ z * ad D.L ℝ D.y₀) = 0 := mvPolynomialIdentity_4 fun a b => by
+    have subIsSymm : ∀ a b, a ⬝ᵥ killingMatrix D.L ℝ *ᵥ b = b ⬝ᵥ killingMatrix D.L ℝ *ᵥ a := fun a b => by rw [traceIdentity, traceIdentity, trace_mul_comm]
+    have e : killingMatrix D.L ℝ * (ad D.L ℝ D.y₀ * ad D.L ℝ z * ad D.L ℝ D.y₀) = 0 := mvPolynomialIdentity_4 fun a b => by
       have := (Submodule.mem_dualAnnihilator φ).1 q _ ((ms (ad D.L ℝ (ad D.L ℝ D.y₀ *ᵥ b) *ᵥ ad D.L ℝ D.y₀ *ᵥ a)).2 fun x m => by
         rw [mulIdentity_3, sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec]
         exact sub_mem ((h _ ((h x m).2 _ ⟨a, rfl⟩)).2 _ ⟨b, rfl⟩) ((h _ ((h x m).2 _ ⟨b, rfl⟩)).2 _ ⟨a, rfl⟩))
@@ -241,7 +241,7 @@ theorem powBoundInProof_460 {j S c m e n l k V : ℕ} (a : e ≤ n) (b : j ≤ S
     _ ≤ _ := (Nat.mul_le_mul_left _ ((powBoundInProof_11 _ _).trans (Nat.mul_le_mul_left _ h))).trans_eq (by
       generalize k + 1 = u, 2 * n + 1 = v; ring)
 
-theorem singleMembershipMulIdentity (ch : N.EqvSymCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (co : IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (ackBound_3 : SiegelModularVarieties.CardBallCondition) : ConeConditionSubringCondition := by
+theorem singleMembershipMulIdentity (ch : N.EqvSymCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (co : IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (ackBound_3 : SiegelModularVarieties.CardBallCondition) : ConeConditionSubringCondition := by
   intro tr normLeR _ nu hl singleMembership polynomialMvPolynomial supportEqUpdate nd mulIdentity_5 addBound_2 D₀ s₀ n
   obtain ⟨c₁, H₁⟩ := subIdentity_39 cn tr singleMembership nd s₀ n
   obtain ⟨c₂, -, H₂⟩ := nu n

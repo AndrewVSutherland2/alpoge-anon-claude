@@ -64,7 +64,7 @@ private theorem algebraMapEqAeval_23 (T : ConeConeFrameData g M) (P : MvPolynomi
     rw [aeval_X]
     rfl
 
-theorem mvPolynomialEqCoord {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} (T : ConeConeFrameData g M)
+theorem mvPolynomialEqCoord {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} (T : ConeConeFrameData g M)
     (hs : LevelCardFrameConeData T s) {N : ℕ} (hN : 0 < N) (hNsImpl : N ∣ (G s)!)
     {F : OpenFrameMemberRedData T.cone.subalgebraInProof_17 (SubalgebraOpensCarrier g) g} (hF : T.AddSubmonoidIsOpenIsOpenAnalyticOn N F)
     (hcoord : ∀ a, ∃ c, F.coord a = algebraMapSubalgebraOpens M c) (hcard : card F.carrierInProof_3 ≤ s) (i : F.Open)

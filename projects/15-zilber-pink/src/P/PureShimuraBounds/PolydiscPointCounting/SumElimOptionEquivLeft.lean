@@ -14,12 +14,12 @@ variable {s : ℕ} {ζ : V s} {κ τ ι : Type} {d d' L L' R R' j k : ℕ} {Q Q'
 theorem SubmoduleCompletionMvPolynomialData.idLeG (h : SubmoduleCompletionMvPolynomialData ζ F) (R : ℕ) : R ≤ F R := (ValInvImpTheory.powIdentity_2 le_rfl).trans (h.grImpl.le R)
 theorem SubmoduleCompletionMvPolynomialData.le (h : SubmoduleCompletionMvPolynomialData ζ F) (k R : ℕ) : R ≤ F^[k] R := Function.id_le_iterate_of_id_le h.idLeG k R
 theorem SubmoduleCompletionMvPolynomialData.mono (h : SubmoduleCompletionMvPolynomialData ζ F) (R : ℕ) (l : j ≤ k) : F^[j] R ≤ F^[k] R := Function.monotone_iterate_of_id_le h.idLeG l R
-theorem SubmoduleCompletionMvPolynomialData.factorialBound (h : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl R) (k : ℕ) : ContainsSpecialLinearImpl (F^[k] R) := le_trans b (h.le k R)
+theorem SubmoduleCompletionMvPolynomialData.factorialBound (h : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge R) (k : ℕ) : IsLarge (F^[k] R) := le_trans b (h.le k R)
 theorem SubmoduleCompletionMvPolynomialData.valuationBound_10 (h : SubmoduleCompletionMvPolynomialData ζ F) (l : R ≤ R') (k : ℕ) : F^[k] R ≤ F^[k] R' := h.grImpl.mono.iterate k l
 theorem powBoundInProof_347 (F : ℕ → ℕ) (j k R : ℕ) : F^[j] (F^[k] R) = F^[j + k] R := (Function.iterate_add_apply ..).symm
 theorem SubmoduleCompletionMvPolynomialData.powBoundInProof_5 (h : SubmoduleCompletionMvPolynomialData ζ F) {x : ℕ} (p : x ≤ A j (F^[k] R)) (l : j ≤ 9 := by decide) : x ≤ F^[k + 1] R :=
   (ValInvImpTheory.up p l).trans ((h.grImpl.le _).trans_eq (Function.iterate_succ_apply' F k R).symm)
-theorem SubmoduleCompletionMvPolynomialData.powBoundInProof_11 (h : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl R) {x : ℕ} (p : x ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[j] (F^[k] R)) (l : j ≤ 16384 := by decide) : x ≤ F^[k + 1] R :=
+theorem SubmoduleCompletionMvPolynomialData.powBoundInProof_11 (h : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge R) {x : ℕ} (p : x ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[j] (F^[k] R)) (l : j ≤ 16384 := by decide) : x ≤ F^[k + 1] R :=
   h.powBoundInProof_5 (j := 1) (p.trans (AckLeAckLtAckRightTheory.powBoundUnfold (h.factorialBound b k) l))
 theorem SubmoduleCompletionMvPolynomialData.pairIdentity (h : SubmoduleCompletionMvPolynomialData ζ F) (k R : ℕ) : F 0 ≤ F^[k + 1] R := (h.grImpl.mono R.zero_le).trans (h.mono R (j := 1) (by omega))
 theorem SubmoduleCompletionMvPolynomialData.sLeCard (h : SubmoduleCompletionMvPolynomialData ζ F) (k R : ℕ) : s ≤ F^[k + 1] R := h.up.1.trans (h.pairIdentity k R)
@@ -37,7 +37,7 @@ theorem mEqSumElim (m : τ ⊕ κ →₀ ℕ) : ∃ (u : τ →₀ ℕ) (w : κ 
   ⟨_, _, (Finsupp.sumFinsuppEquivProdFinsupp.symm_apply_apply m).symm⟩
 theorem sumElimIff_2 {u u' : τ →₀ ℕ} {w w' : κ →₀ ℕ} : u.sumElim w = u'.sumElim w' ↔ u = u' ∧ w = w' :=
   ⟨fun h => ⟨Finsupp.ext fun i => DFunLike.congr_fun h (.inl i), Finsupp.ext fun i => DFunLike.congr_fun h (.inr i)⟩, fun h => by rw [h.1, h.2]⟩
-theorem subringEqSupport {P : MvPolynomial κ ℤ} (h : SiegelOptimalBounds.GaussianRealDistCondition.TotalDegreeCondition d L P) (a : d ≤ R) (b : L ≤ R) : TotalDegreeCondition R P := ⟨h.1.trans a, fun m => by
+theorem subringEqSupport {P : MvPolynomial κ ℤ} (h : SiegelOptimalBounds.GaussianRealDistCondition.TotalDegreeCondition d L P) (a : d ≤ R) (b : L ≤ R) : SizeAtMost R P := ⟨h.1.trans a, fun m => by
   rw [← Int.natCast_natAbs, Nat.cast_le]
   by_cases c : m ∈ P.support
   exacts [(single_le_sum (f := fun m => (P.coeff m).natAbs) (fun _ _ => Nat.zero_le _) c).trans (h.2.trans b), by simp [notMem_support_iff.1 c]]⟩
@@ -122,7 +122,7 @@ theorem evalLeRange_2 (h : subringInProof_37 ζ d L Q) {B : ℝ} (b : 1 ≤ B) (
   · rw [prod_pow_eq_pow_sum]; exact pow_le_pow_right₀ b ((le_totalDegree q).trans h.1)
 end subringInProof_37
 
-theorem MvPolynomialAevalCondition_8.aevalEqZero_4 (h : MvPolynomialAevalCondition_8 ζ R Q) (w : κ →₀ ℕ) : (w ∈ Q.support → ringHomEqSupport w ≤ R) ∧ ∃ P : MvPolynomial (Fin s) ℤ, TotalDegreeCondition R P ∧ aeval ζ P = Q.coeff w := by
+theorem MvPolynomialAevalCondition_8.aevalEqZero_4 (h : MvPolynomialAevalCondition_8 ζ R Q) (w : κ →₀ ℕ) : (w ∈ Q.support → ringHomEqSupport w ≤ R) ∧ ∃ P : MvPolynomial (Fin s) ℤ, SizeAtMost R P ∧ aeval ζ P = Q.coeff w := by
   obtain ⟨P, h, rfl⟩ := h
   choose u v e using @mEqSumElim κ (Fin s)
   have q : (ez ζ P).coeff w = ∑ m ∈ P.support with v m = w, aeval ζ (monomial (u m) (P.coeff m)) := by
@@ -147,7 +147,7 @@ theorem subringInProof_37.asIdealEqP (h : subringInProof_37 ζ d L Q) : Q.totalD
   rw [monomialIdentity_70]; exact (totalDegree_monomial_le _ _).trans (le_add_self.trans ((sumElimEqAdd u w).ge.trans ((le_totalDegree c).trans h.1)))
 theorem MvPolynomialAevalCondition_8.lo (h : MvPolynomialAevalCondition_8 ζ R Q) (o : SubmoduleCompletionMvPolynomialData ζ F) {w : κ →₀ ℕ} (z : Q.coeff w ≠ 0) : 1 ≤ F R * ‖Q.coeff w‖ := by
   obtain ⟨P, a, e⟩ := (h.aevalEqZero_4 w).2; rw [← e] at z ⊢; exact o.lo R P a z
-theorem MvPolynomialAevalCondition_8.supportMonomial_35 (a : Q.totalDegree ≤ d) (h : ∀ w ∈ Q.support, ∃ P : MvPolynomial (Fin s) ℤ, TotalDegreeCondition R P ∧ aeval ζ P = Q.coeff w) : MvPolynomialAevalCondition_8 ζ (R + d) Q := by
+theorem MvPolynomialAevalCondition_8.supportMonomial_35 (a : Q.totalDegree ≤ d) (h : ∀ w ∈ Q.support, ∃ P : MvPolynomial (Fin s) ℤ, SizeAtMost R P ∧ aeval ζ P = Q.coeff w) : MvPolynomialAevalCondition_8 ζ (R + d) Q := by
   choose! P h e using h
   refine ⟨∑ w ∈ Q.support, ∑ u ∈ (P w).support, monomial (u.sumElim w) ((P w).coeff u), ⟨totalDegree_finsetSum_le fun w c =>
     totalDegree_finsetSum_le fun u c' => (totalDegree_monomial_le _ _).trans ((sumElimEqAdd u w).trans_le
@@ -167,7 +167,7 @@ theorem MvPolynomialAevalCondition_8.supportMonomial_35 (a : Q.totalDegree ≤ d
 theorem MvPolynomialAevalCondition_8.supportMonomialContainsSpecial (h : MvPolynomialAevalCondition_8 ζ R Q) {Q' : MvPolynomial τ ℂ} (a : Q'.totalDegree ≤ d) (g : ∀ w ∈ Q'.support, ∃ v, Q'.coeff w = Q.coeff v) :
     MvPolynomialAevalCondition_8 ζ (R + d) Q' := .supportMonomial_35 a fun w c => by obtain ⟨v, e⟩ := g w c; exact e ▸ (h.aevalEqZero_4 v).2
 open ValInvImpTheory in
-theorem logLeFinrank {σ : Type} [Fintype σ] (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, TotalDegreeCondition R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
+theorem logLeFinrank {σ : Type} [Fintype σ] (b : IsLarge R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, SizeAtMost R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
   have i : Function.Injective fun (P : S) (u : σ → Fin (R + 1)) => (⟨P.1.coeff (Finsupp.equivFunOnFinite.symm fun i => u i),
       Finset.mem_Icc.2 (abs_le.1 ((h P P.2).2 _))⟩ : Finset.Icc (-R : ℤ) R) := fun P Q e => Subtype.ext (MvPolynomial.ext _ _ fun m => by
     by_cases c : ∀ i, m i < R + 1
@@ -179,11 +179,11 @@ theorem logLeFinrank {σ : Type} [Fintype σ] (b : ContainsSpecialLinearImpl R) 
   simp only [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_coe, Int.card_Icc, Fintype.card_fin]
   have o : R + 1 ≤ A 1 R := ad b (j := 0) le_rfl (coeffEqSupport b (a := 1) (by norm_num))
   exact ValInvImpTheory.finrankEqSubmodule b (.trans (by omega) (ad b o (powIdentity_2 le_rfl))) (ValInvImpTheory.finrankEqSubmodule b o (powIdentity_2 n))
-theorem cardIff_2 [Fintype κ] (b : ContainsSpecialLinearImpl R') (l : R ≤ R') (n : s + Fintype.card κ ≤ R') :
+theorem cardIff_2 [Fintype κ] (b : IsLarge R') (l : R ≤ R') (n : s + Fintype.card κ ≤ R') :
     ∃ S : Finset (MvPolynomial κ ℂ), S.card ≤ A 3 R' ∧ ∀ Q, Q ∈ S ↔ MvPolynomialAevalCondition_8 ζ R Q := by
-  obtain ⟨f, c⟩ := logLeFinrank b (σ := Fin s ⊕ κ) (by simpa using n) (S := {P | TotalDegreeCondition R P}) fun P h => ⟨h.1.trans l, fun m => (h.2 m).trans (Nat.cast_le.2 l)⟩
-  have := Fintype.ofFinite {P : MvPolynomial (Fin s ⊕ κ) ℤ | TotalDegreeCondition R P}
-  refine ⟨univ.image fun P : {P : MvPolynomial (Fin s ⊕ κ) ℤ | TotalDegreeCondition R P} => ez ζ P.1, card_image_le.trans (by rwa [card_univ, ← Nat.card_eq_fintype_card]), fun Q => ?_⟩
+  obtain ⟨f, c⟩ := logLeFinrank b (σ := Fin s ⊕ κ) (by simpa using n) (S := {P | SizeAtMost R P}) fun P h => ⟨h.1.trans l, fun m => (h.2 m).trans (Nat.cast_le.2 l)⟩
+  have := Fintype.ofFinite {P : MvPolynomial (Fin s ⊕ κ) ℤ | SizeAtMost R P}
+  refine ⟨univ.image fun P : {P : MvPolynomial (Fin s ⊕ κ) ℤ | SizeAtMost R P} => ez ζ P.1, card_image_le.trans (by rwa [card_univ, ← Nat.card_eq_fintype_card]), fun Q => ?_⟩
   simp only [mem_image, mem_univ, true_and]
   exact ⟨fun ⟨P, e⟩ => ⟨P.1, P.2, e.symm⟩, fun ⟨P, h, e⟩ => ⟨⟨P, h⟩, e.symm⟩⟩
 

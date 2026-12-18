@@ -23,7 +23,7 @@ theorem hHHp : NumberFieldNatDegreeCondition_5 := by
   by_cases hn : n ≤ e + e'
   · rw [coeff_mul]
     refine (sumLeLog_16 _ _).trans ?_
-    have differentiableOnEqExp : Real.log 2 < 1 := by
+    have argumentInProof_397 : Real.log 2 < 1 := by
       have := Real.log_two_lt_d9
       linarith
     have htermImpl : ∀ x ∈ Finset.HasAntidiagonal.antidiagonal n,

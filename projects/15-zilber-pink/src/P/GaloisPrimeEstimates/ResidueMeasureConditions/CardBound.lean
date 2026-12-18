@@ -18,8 +18,8 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.RpowLeRpowOfExponentGeNotNonemptyTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.RpowLeRpowOfExponentGeNotNonemptyTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -236,4 +236,4 @@ theorem cardBound_6 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (h : N
       Nonempty (w.AtTopMeasureCondition sc β q a) :=
   existsNeZeroMeasurableCondition_2 L h
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

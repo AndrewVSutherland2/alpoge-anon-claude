@@ -105,14 +105,14 @@ theorem rangeIff_3 {a : AlgebraicClosureCarrier} : (∃ q : ℚ, a = q) ↔ ∀ 
   refine ⟨fun ⟨q, e⟩ τ => by rw [e, map_ratCast], fun h => ?_⟩
   obtain ⟨q, e⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := ℚ) a).2 fun t => h t.toRingEquiv
   exact ⟨q, e.symm.trans (eq_ratCast _ q)⟩
-theorem finrankEqSubmodule {x c y : ℕ} (h : c ≤ Q.T 20 y) (h' : y ≤ 3 * x) : x ^ c ≤ T 6 x := cMFieldProperties 6 0 ((Le.subInProof_2 (xBound_2 _ _)).pow (.lamInProof_2 h
-  ((((Le.mul Le.ackBound (Le.subInProof_2 (xBound_2 _ _))).lamInProof_2 h').add Le.ackBound).pow ((Le.mul (a := 1024) (b := 1024) Le.ackBound Le.ackBound).lamInProof_2 (by norm_num)))))
+theorem finrankEqSubmodule {x c y : ℕ} (h : c ≤ Q.T 20 y) (h' : y ≤ 3 * x) : x ^ c ≤ T 6 x := le_T_of_tower_bound 6 0 ((Le.subInProof_2 (xBound_2 _ _)).pow (.lamInProof_2 h
+  ((((Le.mul Le.of_le_65536 (Le.subInProof_2 (xBound_2 _ _))).lamInProof_2 h').add Le.of_le_65536).pow ((Le.mul (a := 1024) (b := 1024) Le.of_le_65536 Le.of_le_65536).lamInProof_2 (by norm_num)))))
 theorem fkImpl {L ι κ : Type} [Field L] [Algebra AlgebraicClosureCarrier L] [Fintype ι] [Fintype κ] {x : ι → L} {S : Set (MvPolynomial ι AlgebraicClosureCarrier)} {R : ℕ}
     (two : 2 ≤ R) (d : ProjectiveDynamics.K.TotalDegreeTopCondition S R) (t : ProjectiveDynamics.K.Top S x) {A : κ → MvPolynomial ι AlgebraicClosureCarrier} (hA : ∀ j, (A j).totalDegree ≤ R) (l : card ι ≤ R) (l' : card κ ≤ R) :
     ∃ I : Finset κ, AlgebraicIndependentCardCondition AlgebraicClosureCarrier (T 6 R) (fun i : I => aeval x (A i)) fun j => aeval x (A j) := by
   obtain ⟨I, -, a, b⟩ := ProjectiveDynamics.K.submoduleEqLinearMap (k := AlgebraicClosureCarrier) (fun j => aeval x (A j)) (J := ∅) algebraicIndependent_empty_type
   have n : card I ≤ R := (Fintype.card_subtype_le _).trans l'
-  refine ⟨I, a, cMFieldProperties 1 0 ((Le.subInProof_2 (cardLeMinpoly 0)).add (Le.subInProof_2 (cardLeMinpoly 0))), fun j => ?_⟩
+  refine ⟨I, a, le_T_of_tower_bound 1 0 ((Le.subInProof_2 (le_T_of_le 0)).add (Le.subInProof_2 (le_T_of_le 0))), fun j => ?_⟩
   obtain ⟨c, c1, g⟩ := ProjectiveDynamics.K.submoduleMatrix_10.mulGtImp_2 ι (Option I)
   have e : (fun o : Option I => aeval x (o.elim (A j) fun i => A i)) = fun o => o.elim (aeval x (A j)) fun i => aeval x (A i) :=
     funext fun o => by cases o <;> rfl

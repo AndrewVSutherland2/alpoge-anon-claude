@@ -26,7 +26,7 @@ theorem logNonneg_24 {B : ℕ} (hB : 2 ≤ B) : 0 ≤ Real.log (1 + 1 / (B : ℝ
     Real.log (1 + 1 / (B : ℝ)) * (8 * memIcc_2 B) * memIcc_3 B ≤ 10 / (B : ℝ) ^ 2 := by
   have hB' : (2 : ℝ) ≤ B := by exact_mod_cast hB
   have hinv : 0 ≤ 1 / (B : ℝ) := by positivity
-  have hAlgebraMapNeZero : 0 ≤ Real.log (1 + 1 / (B : ℝ)) := Real.log_nonneg (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log (1 + 1 / (B : ℝ)) := Real.log_nonneg (by linarith)
   have hl1Impl : Real.log (1 + 1 / (B : ℝ)) ≤ 1 / B := by
     have := Real.log_le_sub_one_of_pos (x := 1 + 1 / (B : ℝ)) (by linarith)
     linarith
@@ -41,12 +41,12 @@ theorem logNonneg_24 {B : ℕ} (hB : 2 ≤ B) : 0 ≤ Real.log (1 + 1 / (B : ℝ
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
       nlinarith [sq_nonneg (B : ℝ)]
 
-theorem powBoundInProof_324 {B : ℕ} {ℓ : ℝ} (hB : 2 ≤ B) (hℓ : 200 ≤ ℓ) (differentiableOnEqExp : Real.log B ≤ ℓ) :
+theorem powBoundInProof_324 {B : ℕ} {ℓ : ℝ} (hB : 2 ≤ B) (hℓ : 200 ≤ ℓ) (argumentInProof_397 : Real.log B ≤ ℓ) :
     (inlStrictBound B : ℝ) ≤ 91 * (B : ℝ) ^ 2 * ℓ := by
   have hB' : (2 : ℝ) ≤ B := by exact_mod_cast hB
   have h4 : (1 : ℝ) ≤ ((B : ℝ) + 4) ^ 4 := one_le_pow₀ (by linarith)
   have hargImpl : (1 : ℝ) ≤ 24 * ((B : ℝ) + 4) ^ 4 := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log (24 * ((B : ℝ) + 4) ^ 4) := Real.log_nonneg hargImpl
+  have argumentInProof_405 : 0 ≤ Real.log (24 * ((B : ℝ) + 4) ^ 4) := Real.log_nonneg hargImpl
   have hx0 : 0 ≤ 2 * ((B : ℝ) + 4) ^ 2 * Real.log (24 * ((B : ℝ) + 4) ^ 4) := by positivity
   have hc := Nat.ceil_lt_add_one hx0
   have hlg : Real.log (24 * ((B : ℝ) + 4) ^ 4) ≤ 31 + 4 * ℓ := by
@@ -109,7 +109,7 @@ theorem iccLeLog_7 (M : ℕ) : ∑ B ∈ Finset.Icc 2 M, (1 : ℝ) / B ≤ 1 + R
     (fun _ _ _ => by positivity)
 
 theorem iccBound_3 {m : ℕ} {wd r ℓ : ℝ} (hm : (10 : ℝ) ^ 6 ≤ m) (hr : r ∈ Set.Icc (1 / 2 : ℝ) 2) (hWLeD : 0 < wd)
-    (hℓ : 200 ≤ ℓ) (differentiableOnEqExp : Real.log m ≤ ℓ) :
+    (hℓ : 200 ≤ ℓ) (argumentInProof_397 : Real.log m ≤ ℓ) :
     (∑ B ∈ Finset.Icc 2 (mGe m), Real.log (1 + 1 / (B : ℝ)) * (8 * memIcc_2 B) * memIcc_3 B *
         (inlStrictBound B : ℝ) * topLe_2 m wd r B ≤ 6000 * ℓ ^ 2 * m * wd) ∧
       (∑ B ∈ Finset.Icc 2 (mGe m), Real.log (1 + 1 / (B : ℝ)) * (8 * memIcc_2 B) * memIcc_3 B *
@@ -121,7 +121,7 @@ theorem iccBound_3 {m : ℕ} {wd r ℓ : ℝ} (hm : (10 : ℝ) ^ 6 ≤ m) (hr : 
     have hB2 : 2 ≤ B := (Finset.mem_Icc.mp hB).1
     have hMatrixBound_2 : (B : ℝ) ≤ m := by exact_mod_cast (Finset.mem_Icc.mp hB).2.trans hcg
     have : (0 : ℝ) < B := by exact_mod_cast (show 0 < B by omega)
-    exact (Real.log_le_log this hMatrixBound_2).trans differentiableOnEqExp
+    exact (Real.log_le_log this hMatrixBound_2).trans argumentInProof_397
   have hwn : ∀ B ∈ Finset.Icc 2 (mGe m), Real.log (1 + 1 / (B : ℝ)) * (8 * memIcc_2 B) * memIcc_3 B *
       (inlStrictBound B : ℝ) ≤ 910 * ℓ := by
     intro B hB
@@ -256,7 +256,7 @@ theorem xLePow_7 {x S : ℝ} (hx : 0 ≤ x) (hS : 0 ≤ S) (h : x ^ 4 ≤ S) :
   exact (pow_le_pow_iff_left₀ (n := 4) hx h0 (by norm_num)).mp (by rw [h4]; exact h)
 
 theorem addBound_104 {h m : ℕ} {ℓ : ℝ} (hm : (1 : ℝ) ≤ m) (hA : (2 : ℝ) ^ h ≤ 2 * (m : ℝ) ^ 6)
-    (differentiableOnEqExp : Real.log m ≤ ℓ) : (h : ℝ) ≤ 2 + 12 * ℓ := by
+    (argumentInProof_397 : Real.log m ≤ ℓ) : (h : ℝ) ≤ 2 + 12 * ℓ := by
   have h1 : (h : ℝ) * Real.log 2 ≤ Real.log 2 + 6 * Real.log m := by
     have := Real.log_le_log (by positivity) hA
     rwa [Real.log_pow, Real.log_mul (by norm_num) (by positivity), Real.log_pow] at this

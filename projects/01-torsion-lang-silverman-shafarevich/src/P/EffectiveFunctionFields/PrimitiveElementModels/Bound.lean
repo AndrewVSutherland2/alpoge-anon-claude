@@ -254,10 +254,10 @@ theorem resultantNeZero (C : LiftCondition_3.Cone s ρ w θ u T n) (P : Polynomi
 
 def bound (g : ℕ) : ℕ := (11 * g + 3) * (21 * g + 6) + 14 * g + 3
 
-theorem sqrtLeExp {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : bound g ≤ G^[2000] g := by
+theorem sqrtLeExp {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : bound g ≤ G^[2000] g := by
   have h2 : g + 2 ≤ G^[2] g := hG.up (i := 1) (by simpa using hG.addBound_4 g) (by norm_num)
-  have h3 : 1000 * (g + 2) ≤ G^[3] g := hG.mulLeMax (hG.powBoundInProof_7 g) h2
-  have h4 : 1000 * (g + 2) * (g + 2) ≤ G^[4] g := hG.mulLeMax h3 (hG.up h2 (by norm_num))
+  have h3 : 1000 * (g + 2) ≤ G^[3] g := hG.mul_le_iterate_succ (hG.powBoundInProof_7 g) h2
+  have h4 : 1000 * (g + 2) * (g + 2) ≤ G^[4] g := hG.mul_le_iterate_succ h3 (hG.up h2 (by norm_num))
   refine le_trans ?_ (hG.up h4 (by norm_num))
   unfold bound
   nlinarith

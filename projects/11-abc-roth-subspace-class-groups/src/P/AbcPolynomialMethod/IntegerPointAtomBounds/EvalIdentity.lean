@@ -178,19 +178,19 @@ end Values
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ}
 
 omit [Fintype ι] [Fintype κ] in
-private theorem arithmeticInProof_273 {AevalIdentitySubmoduleSystem Q' : ℕ} {J : ℝ} {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ}
+private theorem arithmeticInProof_273 {argumentInProof_169 Q' : ℕ} {J : ℝ} {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ}
     {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ} {τ : ι → ℝ} {γ : ℕ → ℝ}
-    (hk : 1 ≤ k) (hnk : n ≤ k) (realInProof_73 : (Q' : ℝ) ≤ J) (hQ : Q' ≤ AevalIdentitySubmoduleSystem)
-    (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ) (i : ExplicitBoundsCarrier_4 κ φ s) :
+    (hk : 1 ≤ k) (hnk : n ≤ k) (realInProof_73 : (Q' : ℝ) ≤ J) (hQ : Q' ≤ argumentInProof_169)
+    (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ) (i : ExplicitBoundsCarrier_4 κ φ s) :
     Arithmetic.CharZeroCondition (explicitBounds_17 k) Q' (explicitBounds_33 k * J) (mvPolynomialInProof_147 n k τ ρ u i) := by
   have hAevalGtElim : (0 : ℝ) ≤ Q' := Nat.cast_nonneg _
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hMulEqBy_106 : 3 * J ≤ (explicitBounds_33 k : ℝ) * J := by
     have : (1 : ℝ) ≤ k := by exact_mod_cast hk
     rw [explicitBounds_33]
     push_cast
     nlinarith
-  have hLogEqMulLeMulOfNonnegLeft : (Q' : ℝ) * Real.log 2 ≤ J := (mul_le_mul_of_nonneg_left differentiableOnEqExp hAevalGtElim).trans (by linarith)
+  have hLogEqMulLeMulOfNonnegLeft : (Q' : ℝ) * Real.log 2 ≤ J := (mul_le_mul_of_nonneg_left argumentInProof_397 hAevalGtElim).trans (by linarith)
   have h8Impl : k ≤ k ^ 8 := Nat.le_self_pow (by norm_num) k
   have h4 : k ^ 4 ≤ k ^ 8 := Nat.pow_le_pow_right hk (by norm_num)
   have hdegImpl : k + (n + 1) * k ^ 2 * k ≤ explicitBounds_17 k := by
@@ -203,7 +203,7 @@ private theorem arithmeticInProof_273 {AevalIdentitySubmoduleSystem Q' : ℕ} {J
     rw [explicitBounds_17]
     have := Nat.one_le_pow 8 k hk
     omega
-  have hhom : ∀ P : MvPolynomial ι ℤ, Arithmetic.CharZeroCondition k AevalIdentitySubmoduleSystem J P →
+  have hhom : ∀ P : MvPolynomial ι ℤ, Arithmetic.CharZeroCondition k argumentInProof_169 J P →
       Arithmetic.CharZeroCondition (explicitBounds_17 k) Q' J (aevalIdentity_19 (φ := φ) (s := s) (explicitBounds_20 n k τ)
         (supportSup_4 (explicitBounds_20 n k τ) P) P) := fun P hP =>
     ⟨(aevalIdentityLeTotalDegree _ _ _ hP.1).trans <| (Nat.add_le_add_left
@@ -241,9 +241,9 @@ private theorem arithmeticInProof_273 {AevalIdentitySubmoduleSystem Q' : ℕ} {J
       nlinarith
 
 omit [Fintype ι] [Fintype κ] in
-private theorem aevalEqZero_172 {AevalIdentitySubmoduleSystem : ℕ} {J : ℝ} {z : ι → ℤ}
+private theorem aevalEqZero_172 {argumentInProof_169 : ℕ} {J : ℝ} {z : ι → ℤ}
     {ρ : κ → MvPolynomial ι ℤ} {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ} {τ : ι → ℝ}
-    {γ : ℕ → ℝ} {q : ℕ} (hq : q ≠ 0) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ)
+    {γ : ℕ → ℝ} {q : ℕ} (hq : q ≠ 0) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ)
     (i : ExplicitBoundsCarrier_4 κ φ s) :
     aeval (fun l => (inlInr_43 n k q J z u l : ℚ) / (q : ℚ) ^ inlLog n k q J τ z u l)
       (mvPolynomialInProof_147 n k τ ρ u i) = 0 := by
@@ -270,10 +270,10 @@ private theorem aevalEqZero_172 {AevalIdentitySubmoduleSystem : ℕ} {J : ℝ} {
       exact powEqZero_57 q _ _ hq0Impl _ ((hC.2.2 j j.isLt).1 f).2.2.1.ne'
 
 theorem arithmeticEqZero (hι : Fintype.card ι ≤ k) (hκ : Fintype.card κ ≤ k)
-    (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) (hs : s ≤ k) {AevalIdentitySubmoduleSystem Q' : ℕ} {J : ℝ}
+    (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) (hs : s ≤ k) {argumentInProof_169 Q' : ℕ} {J : ℝ}
     {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ} {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ}
     {τ : ι → ℝ} {γ : ℕ → ℝ} {q : ℕ} (hJImpl : ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2 : ℕ) ≤ J)
-    (hQ : Q' + 1 ≤ AevalIdentitySubmoduleSystem) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ) (hq : q.Prime)
+    (hQ : Q' + 1 ≤ argumentInProof_169) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ) (hq : q.Prime)
     (realInProof_60 : (q : ℝ) ≤ 2 * (explicitBounds_33 k * J) ^ 10) (i : ExplicitBoundsCarrier_4 κ φ s) :
     Arithmetic.CharZeroCondition (explicitBounds_17 k) Q' (explicitBounds_33 k * J) (mvPolynomialInProof_147 n k τ ρ u i) ∧
       aeval (fun l => (inlInr_43 n k q J z u l : ℚ) / (q : ℚ) ^ inlLog n k q J τ z u l)

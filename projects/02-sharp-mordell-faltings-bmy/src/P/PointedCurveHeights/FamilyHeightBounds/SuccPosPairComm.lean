@@ -4,7 +4,7 @@ import P.PointedCurveHeights.FamilyHeightBounds.ArithmeticSmoothCurveCondition
 noncomputable section
 namespace Arithmetic.SmoothCurve.lamInProof
 open Module IntermediateField Polynomial
-open MilnorWood.GenusImpl (CoeffCondition_2)
+open MilnorWood.PointedCurveNormalForms (CoeffCondition_2)
 open scoped LaurentSeries
 
 namespace succPosPairComm

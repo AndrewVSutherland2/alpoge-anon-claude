@@ -13,7 +13,7 @@ abbrev SubalgebraLocCondition {Q : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData}
 abbrev CharZeroGeneralTypeCondition {Q : ∀ (_ : ℕ) {n l : ℕ}, SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l → (Fin l → ℤ) → ChevalleyGroups.LtImpl l → ℕ → Prop} (_ : CharZeroLieRingCondition Q) {p : ℕ} (e : Loc p) : Prop :=
   ∀ Λ, Q p e.H e.μ Λ 0
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p N N' m : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {P Q : Pt e} {Λ : ChevalleyGroups.LtImpl e.l} {h h' h₃ b : FlipCondition e.s.N e.K}
-  {r : subringPadicAlgCl e.toLoc} {G G' Γ k k' : FlipCondition e.s.N (SubmoduleSystemMatrixCondition m e.W)} {G₀ γ : FlipCondition e.s.N e.W} {ε : SubmoduleSystemMatrixCondition m e.W →+* e.w.V} {φ : SubmoduleSystemMatrixCondition m e.W →+* SubmoduleSystemMatrixCondition m e.W}
+  {r : subringPadicAlgCl e.toLoc} {G G' Γ k k' : FlipCondition e.s.N (FinMvPowerSeries m e.W)} {G₀ γ : FlipCondition e.s.N e.W} {ε : FinMvPowerSeries m e.W →+* e.w.V} {φ : FinMvPowerSeries m e.W →+* FinMvPowerSeries m e.W}
 theorem injectiveInProof_11 : Function.Injective (padicIntDistinct e) := Matrix.map_injective Subtype.val_injective
 theorem isUnitDet_2 (u : h ∈ ChevalleyGroups.G e.H Λ ⊤) : IsUnit h.det := (isUnit_iff_isUnit_det _).1 (intermediateFieldEqTop_3 e.hH.1 u).2.1
 theorem mulNonsingInvCancelRightMulMem (x : e.SubalgebraToSubringCondition h h') : e.SubalgebraToSubringCondition h' h := let ⟨k, a, b⟩ := x
@@ -54,7 +54,7 @@ theorem polynomialInProof_3.mul (a : polynomialInProof_3 N Λ G) (b : polynomial
 theorem polynomialInProof_3.finrankIdentity (w : LiftDerivationConditionCondition p e.toRingHomSubtype φ) (a : polynomialInProof_3 N Λ G) : polynomialInProof_3 N Λ (G.map φ) := fun ε ⟨c, s, t⟩ => a (ε.comp φ)
   ⟨fun i => by rw [RingHom.comp_apply, w.2.2.1, map_pow]; exact Ideal.pow_mem_of_mem _ (c i) _ (mvPolynomialIsHomogeneous (p := p)).pos,
     s.comp e.σ.toRingHom, RingHom.ext fun x => (RingHom.congr_fun t (e.toRingHomSubtype x)).trans (congrArg (fun z => (ε z : ℂ)) (w.2.2.2 x).symm)⟩
-theorem polynomialInProof_35 (u : h ∈ ChevalleyGroups.G e.H Λ ⊤) (q : padicIntDistinct e γ = (p : e.K) ^ N • h) : polynomialInProof_3 N Λ (γ.map (C : _ →+* SubmoduleSystemMatrixCondition m e.W)) := fun ε ⟨_, s, t⟩ =>
+theorem polynomialInProof_35 (u : h ∈ ChevalleyGroups.G e.H Λ ⊤) (q : padicIntDistinct e γ = (p : e.K) ^ N • h) : polynomialInProof_3 N Λ (γ.map (C : _ →+* FinMvPowerSeries m e.W)) := fun ε ⟨_, s, t⟩ =>
   ⟨_, kerRange_2 two_ne_zero.isUnit s (fun _ _ => trivial) le_rfl u, by
     rw [← map_natCast s, ← map_pow, ← matrixMapMulEq, ← q]; exact Matrix.ext fun i j => (RingHom.congr_fun t _).symm⟩
 theorem polynomialInProof_3.constInProof (w : LiftDerivationConditionCondition p e.toRingHomSubtype φ) (a : polynomialInProof_3 1 Λ G) (b : polynomialInProof_3 N Λ Γ) : polynomialInProof_3 (2 * N) Λ (constInProof φ G Γ N) := by
@@ -110,7 +110,7 @@ theorem polynomialInProof_18 (u : b ∈ ChevalleyGroups.G e.H Λ ⊤) (a : submo
   have := polynomialInProof_35 (m := m) (N := 1) (mul_mem (intermediateFieldEqTop_3 e.hH.1 s).1 w.1) (by
     rw [pow_one, ← Matrix.mul_smul, ← w.2.2, nonsing_inv_mul_cancel_left _ _ (isUnitDet_2 s)]; rfl : padicIntDistinct e (G.map constantCoeff) = _)
   obtain ⟨g, a, rfl⟩ := a
-  have a' := aevalIdentity_7 (aevalIdentity_7 a constantCoeff) (C : _ →+* SubmoduleSystemMatrixCondition m e.W)
+  have a' := aevalIdentity_7 (aevalIdentity_7 a constantCoeff) (C : _ →+* FinMvPowerSeries m e.W)
   have := this.mul (addGt_17 E psImpl (addMemIsUnitNonsingInvIff (isAlgebraicValuation a') a) (by
     rw [Matrix.map_mul, evalIff_3 (analyticAtGtDet a')]
     exact (congrArg (padicIntDistinct e) (coeffGt (aevalIdentity_7 a constantCoeff))).symm ▸ (map_one (padicIntDistinct e)).symm ▸ one_mem _))
@@ -123,7 +123,7 @@ theorem constantCoeffMemSubalgebra (subIsSymm : ∀ P Q : Pt e, subringInProof_1
   have a := aevalIdentity_7 (⟨f1, fun _ _ _ => trivial⟩ : DerivationSubmoduleDiagonalCondition e.H ⊤ Δ.k) constantCoeff
   obtain ⟨c, G₁, x, m⟩ := E.toSubmoduleInProof_3 m
   obtain ⟨_, _, v, casesZero⟩ := existsXH E.submoduleSubgroup u (subIsSymm _ _ n).1 m.2.1
-  obtain ⟨x', j, G', rfl, j1Impl, m'⟩ := E.uEqSubalgebra m oneMembership_2 ((congrArg (RelativeInequalityAt · Δ.c _ _) (hk1Impl P)).mpr v)
+  obtain ⟨x', j, G', rfl, j1Impl, m'⟩ := E.uEqSubalgebra m oneMembership_2 ((congrArg (PresentedInChart · Δ.c _ _) (hk1Impl P)).mpr v)
   rw [hk1Impl] at m'
   obtain ⟨Y, y, -⟩ := ((E.K ⊤).ty _ _ _ (subalgebraSubring u.1) _ _ _ _ _ E.pderivEqTotalDegree (E.isIntegralIdeal casesZero)).1
   have z : Δ.h * padicIntDistinct e (Δ.k.map constantCoeff) = h * padicIntDistinct e j * padicIntDistinct e Y :=
@@ -142,7 +142,7 @@ theorem isReducedIdeal : IsReduced (e.W ⧸ Ideal.span {(p : e.W)}) :=
   have : (Ideal.span {(p : e.W)}).IsPrime := E.valuationBound ▸ (maximalIdeal.isMaximal e.W).isPrime
   inferInstance
 theorem famEqConstantCoeff_3 {bothIdealIdentity : DerivationConditionMvPowerSeries} (sumLeIsNonarchimedean : CharZeroGeneralTypeCondition bothIdealIdentity e.toLoc) (Δ : ValuationAlgebraMapNatTraceDualData Λ P) (w1Impl : e.Wf Λ b Δ.h (Δ.a.G.map constantCoeff)) (sl : e.SubalgebraToSubringCondition h₃ Δ.h)
-    {G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
+    {G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
     ∃ ξ κ Y, FamImpl p e.H e.μ Λ Δ.a r.φ₁ G ξ κ ∧ PrimrecPrimrecRelCondition e.H Δ.a (Ideal.span {(p : e.W)}) constantCoeff (constantCoeff.comp ξ) Y ∧ polynomialInProof_3 0 Λ κ ∧
       κ.map constantCoeff * Y ∈ ChevalleyGroups.G e.H ⊤ ⊤ ∧ Δ.h = h₃ * padicIntDistinct e (κ.map constantCoeff * Y) := by
   obtain ⟨_, s2, s3Impl⟩ := sl
@@ -165,8 +165,8 @@ theorem famEqConstantCoeff_3 {bothIdealIdentity : DerivationConditionMvPowerSeri
   rw [← mul_nonsing_inv_cancel_right _ (Matrix.map _ _) (analyticAtGtDet y2), map_mul]
   exact mul_mem j2Impl ((E.subgroupEquiv_2 (.id _) (matrixValuationSubring.aut isUnitMemMaximalIdeal (matrixValuationSubring.isOpenMemTarget isUnitMemMaximalIdeal y2 (E.valuationBound ▸ hRLeY))).2).2.2 _)
 theorem polynomialMemExistsSingle_2 {matrixMulVec : DerivationConditionMCondition} (nb : CharZeroGeneralTypeCondition matrixMulVec e.toLoc) {bothIdealIdentity : DerivationConditionMvPowerSeries} (sumLeIsNonarchimedean : CharZeroGeneralTypeCondition bothIdealIdentity e.toLoc) (subIsSymm : ∀ P Q : Pt e, subringInProof_13 P Q → subringInProof_13 Q P) (Δ : ValuationAlgebraMapNatTraceDualData Λ P)
-    (m : intermediateFieldMatrix P h b) (sl : e.SubalgebraToSubringCondition h h₃) {G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
-    ∃ (ξ : SubmoduleSystemMatrixCondition Δ.m e.W →+* SubmoduleSystemMatrixCondition 1 e.W) (κ : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) (P' : Pt e), DerivationSubmoduleDiagonalCondition e.H Λ κ ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ ∧ polynomialInProof_3 0 Λ κ ∧
+    (m : intermediateFieldMatrix P h b) (sl : e.SubalgebraToSubringCondition h h₃) {G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
+    ∃ (ξ : FinMvPowerSeries Δ.m e.W →+* FinMvPowerSeries 1 e.W) (κ : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) (P' : Pt e), DerivationSubmoduleDiagonalCondition e.H Λ κ ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ ∧ polynomialInProof_3 0 Λ κ ∧
       distLeAdd (Ideal.span {(p : e.W)}) constantCoeff (constantCoeff.comp ξ) ∧ subringInProof_13 P P' ∧ P'.a ∈ existsSingle D p 3 ∧ frameInProof P' h₃ b ∧
       PrimeOverCondition Δ.c r P' h₃ G (ξ.comp Δ.F) (κ * Δ.k.map ξ) := by
   obtain ⟨k1Impl, s1, w1Impl⟩ := constantCoeffMemSubalgebra E psImpl subIsSymm Δ m
@@ -187,7 +187,7 @@ theorem polynomialMemExistsSingle_2 {matrixMulVec : DerivationConditionMConditio
   have e1 : (κ * Δ.k.map ξ).map constantCoeff * Y' = κ.map constantCoeff * Y * Δ.k.map constantCoeff := by
     rw [← hY, Matrix.map_mul, Matrix.mul_assoc, Matrix.mul_assoc _ Y, Matrix.mul_assoc _ Y]
     exact congrArg _ (mul_nonsing_inv_cancel_left (Δ.k.map (constantCoeff.comp ξ)) _ (analyticAtGtDet (aevalIdentity_7 ackBound_6 _)))
-  obtain ⟨P', r', v⟩ := existsRelativeInequalityAt_2 E.submoduleSubgroup u (subIff_9.1 t.valuationStrictBound_2) (matrixInProof_23 e (h₃ * padicIntDistinct e ((κ * Δ.k.map ξ).map constantCoeff)))
+  obtain ⟨P', r', v⟩ := existsPresentedInChart_2 E.submoduleSubgroup u (subIff_9.1 t.valuationStrictBound_2) (matrixInProof_23 e (h₃ * padicIntDistinct e ((κ * Δ.k.map ξ).map constantCoeff)))
   have n' : subringInProof_13 P P' := E.trans n (resInProof_10 r' (by
     rw [show comapIffValuation e (Y'.map e.ι) = matrixInProof_23 e (padicIntDistinct e Y') from rfl, ← map_mul (matrixInProof_23 e), Matrix.mul_assoc, ← map_mul (padicIntDistinct e), e1, map_mul (padicIntDistinct e) (_ * _),
       ← Matrix.mul_assoc, ← s3Impl, map_mul (matrixInProof_23 e)]
@@ -198,7 +198,7 @@ theorem polynomialMemExistsSingle_2 {matrixMulVec : DerivationConditionMConditio
     exact mul_mem (mul_mem j1Impl k1Impl) (E.subgroupEquiv_2 (.id _) y1Impl).2.1
   refine ⟨ξ, κ, _, fa.1, fa.2.1, polynomialInProof_122, y.1, subringInProof_140 n' s, isNonarchimedeanFactorial, ?_, ⟨φ, f, evalEqZero_3⟩, E', on, rfl⟩
   obtain ⟨-, b2Impl, F', b3Impl, b4Impl⟩ := evalEqZero_3
-  exact ⟨_, E.subInProof_6.2 ⟨_, k2Impl, rfl⟩, kerRange (kerRange b2Impl _) _, mul_mem (adjoinEqTop_4 w.1) ((E.subgroupEquiv_2 (.id _) k2Impl).2.2 _), Δ.c, _, relativeInequalityAtIff v s, φ, _, f,
+  exact ⟨_, E.subInProof_6.2 ⟨_, k2Impl, rfl⟩, kerRange (kerRange b2Impl _) _, mul_mem (adjoinEqTop_4 w.1) ((E.subgroupEquiv_2 (.id _) k2Impl).2.2 _), Δ.c, _, presentedInChartIff v s, φ, _, f,
     ringHomCompAssoc_2 b3Impl _ q, differentiableAtEqToP w.2.2 (mvPolynomialInProof_41 b4Impl _ q)⟩
 
 end PureShimura.PadicFrobenius.Y

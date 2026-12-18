@@ -32,9 +32,9 @@ theorem matrixMemSubgroup_2 (addBound : 3 < r) (withLpEqStar : ∀ α (q : ℕ),
   refine withLpEqStar α (r ^ j) (subsemiringDep_8 a) (((Nat.coprime_primes hr.1 Nat.prime_three).2 addBound.ne').pow_left j) ?_
   rw [div_eq_inv_mul, mul_smul, Nat.cast_pow, e, Nat.cast_ofNat, inv_smul_smul₀ three_ne_zero]
   exact A.isIntegral.map (adjoinEqA ℚ).toIntAlgHom
-theorem posLogInProof (a : α ∈ subfieldInProof_2 D r M) {B : ℕ} (constantZeroImpl : B ≠ 0) (h : ‖canonicalHeights_3 (l := r) α‖ ≤ B) : DenMatrixCondition (B * r) α := by
+theorem posLogInProof (a : α ∈ subfieldInProof_2 D r M) {B : ℕ} (argumentInProof_141 : B ≠ 0) (h : ‖canonicalHeights_3 (l := r) α‖ ≤ B) : DenMatrixCondition (B * r) α := by
   obtain ⟨-, _, _, -, a1, -⟩ := (isUnitIff hr.1.pos).1 a
-  refine ⟨r ^ (Nat.log r B + 1), pow_pos hr.1.pos _, Nat.mul_le_mul_right r (Nat.pow_log_le_self r constantZeroImpl), fun p q =>
+  refine ⟨r ^ (Nat.log r B + 1), pow_pos hr.1.pos _, Nat.mul_le_mul_right r (Nat.pow_log_le_self r argumentInProof_141), fun p q =>
     (xEqZ (mul_mem (natCast_mem _ _) (a1 p q)) ?_).elim fun z => denDvdQ (pow_pos hr.1.pos _)⟩
   rw [Rat.cast_mul, norm_mul, Rat.cast_natCast, Nat.cast_pow, norm_pow, Padic.norm_p, inv_pow, inv_mul_le_one₀ (pow_pos (Nat.cast_pos.2 hr.1.pos) _)]
   exact ((normLeHouse (Nat.cast_nonneg B)).1 h p q).trans (by exact_mod_cast (Nat.lt_pow_succ_log_self hr.1.one_lt B).le)
@@ -108,8 +108,8 @@ theorem maximalIdealIdentity (num : PrimrecPrimrecRelCondition_2) (tr : FlipClos
     refine funext fun i => (congrArg Rat.cast (show zeroLocusGt (of u *ᵥ w) i = d * q * (ι *ᵥ t) i from ?_)).trans (by simp [isAdicCompleteIdeal])
     simp only [zeroLocusGt, mulVec, dotProduct, Int.cast_sum, Int.cast_mul, of_apply, ← hu, ← hw, Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _ => by ring
-  have mulLeCast : ∀ x : MatrixMvPolynomialCondition D.n ℤ, isAdicCompleteIdeal (zeroLocusGt x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt x) = (x ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ x : ℤ) := fun x => by
-    simp [isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]
+  have mulLeCast : ∀ x : MatrixMvPolynomialCondition D.n ℤ, isAdicCompleteIdeal (zeroLocusGt x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt x) = (x ⬝ᵥ killingMatrix D.L ℤ *ᵥ x : ℤ) := fun x => by
+    simp [isAdicCompleteIdeal, zeroLocusGt, killingMatrix, mulVec, dotProduct]
   have k1Impl := mulLeCast (ad D.L ℤ (of u *ᵥ w) *ᵥ a)
   rw [show isAdicCompleteIdeal (zeroLocusGt (ad D.L ℤ (of u *ᵥ w) *ᵥ a)) = ad D.L ℝ (isAdicCompleteIdeal (zeroLocusGt (of u *ᵥ w))) *ᵥ isAdicCompleteIdeal (zeroLocusGt a) from funext fun i =>
     (RingHom.map_mulVec ((Rat.castHom ℝ).comp (Int.castRingHom ℚ)) _ a i).trans (by rw [continuousInProof_2]; rfl), eT, matrixMapSmulEq, addIdentity_2, smul_mulVec, add_mulVec,
@@ -121,8 +121,8 @@ theorem maximalIdealIdentity (num : PrimrecPrimrecRelCondition_2) (tr : FlipClos
   generalize isAdicCompleteIdeal (zeroLocusGt a) = b at k1Impl k2Impl inlInr_2 ⊢
   generalize matrixInProof_4 ι *ᵥ (isAdicCompleteIdeal t - y₀) = v at k1Impl ht
   generalize aevalIff_2 ι y₀ = y at *
-  have f : instValuationSubringMax D y b = -(b ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ b) + 2 * ((ad D.L ℝ y *ᵥ b) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ad D.L ℝ y *ᵥ b) := by
-    rw [vecMulTransposeDotProductMulVecEq, instValuationSubringMax, show D.summableGtExp y = -(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)) from rfl]
+  have f : instValuationSubringMax D y b = -(b ⬝ᵥ killingMatrix D.L ℝ *ᵥ b) + 2 * ((ad D.L ℝ y *ᵥ b) ⬝ᵥ killingMatrix D.L ℝ *ᵥ ad D.L ℝ y *ᵥ b) := by
+    rw [vecMulTransposeDotProductMulVecEq, instValuationSubringMax, show D.summableGtExp y = -(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)) from rfl]
     simp only [neg_mulVec, ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, pow_two, mulVec_add, mulVec_smul, dotProduct_neg,
       dotProduct_add, dotProduct_smul, smul_eq_mul]
     ring
@@ -132,7 +132,7 @@ theorem maximalIdealIdentity (num : PrimrecPrimrecRelCondition_2) (tr : FlipClos
   have b2Impl := abs_le.1 ((abs_le_of_sq_le_sq ((n2Impl _ _).2.trans_eq (sq _).symm) (nn _)).trans ((n2Impl v b).1.trans
     (mul_le_mul_of_nonneg_right (show instValuationSubringMax D y v ≤ 1 / 16 by nlinarith [nn v]) inlInr_2.le)))
   have s0 : (0 : ℝ) < (d * q) ^ 2 := by positivity
-  have z : (0 : ℝ) < (2 * ((ad D.L ℤ (of u *ᵥ w) *ᵥ a) ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ ad D.L ℤ (of u *ᵥ w) *ᵥ a) - (d * q) ^ 2 * (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a) : ℤ) := by
+  have z : (0 : ℝ) < (2 * ((ad D.L ℤ (of u *ᵥ w) *ᵥ a) ⬝ᵥ killingMatrix D.L ℤ *ᵥ ad D.L ℤ (of u *ᵥ w) *ᵥ a) - (d * q) ^ 2 * (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a) : ℤ) := by
     push_cast; rw [← k1Impl, ← k2Impl]; nlinarith
   have z1Impl := (Int.cast_one_le_of_pos (R := ℝ) (Int.cast_pos.1 z))
   have l : ((d : ℝ) * q) ^ 2 ≤ (d * X) ^ 2 := by gcongr

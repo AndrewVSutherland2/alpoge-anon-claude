@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 import P.BombieriLangHeights.DivisorialModels.LiftCondition
 
 @[expose] public section
@@ -7,7 +7,7 @@ import P.BombieriLangHeights.DivisorialModels.LiftCondition
 noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.DivisorialModels
-open Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftLangCondition
+open Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace LiftCondition_32
 

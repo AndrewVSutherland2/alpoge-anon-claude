@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -33,7 +33,7 @@ theorem existsNeZero_2 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   obtain ⟨cN, hN⟩ := sIdentity_54 hS c₁
   obtain ⟨mvPolynomialBound, hC⟩ := neZeroIdentity hS (cN + 1) (by omega)
   refine ⟨max cN mvPolynomialBound, fun c hc w sc g hR hG Pl rInProof_4 σ _ _ _ _ e st m l L q₀ N Q _ _ H hsetImpl J u hu Q' _ hRangeIdentity_13 J' => ?_⟩
-  obtain ⟨sc₂, Q₂, hQ₂, J₂, hω, hn, hlo, hY, hT, he, hG₂, hτ, hR₂, hexpImpl, differentiableOnEqExp, hMatrixBound⟩ :=
+  obtain ⟨sc₂, Q₂, hQ₂, J₂, hω, hn, hlo, hY, hT, he, hG₂, hτ, hR₂, hexpImpl, argumentInProof_397, hMatrixBound⟩ :=
     hC c (le_of_max_le_right hc) w sc g hR hG e st m l L q₀ N Q H hsetImpl
   have hR₂' : ParWidthFactorialBoundTestData cN sc₂ g := ZeroFreeHalfPlane.ParWidthFactorialBoundTestData.mono (by omega) hR₂
   have hle : ∀ (P : σ → ℕ) [∀ α, NeZero (P α)], PrimePrimeLogPosTilesData c sc g e st m l L q₀ N P H →
@@ -45,9 +45,9 @@ theorem existsNeZero_2 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     have hT0Impl : (0 : ℝ) ≤ sc.T ^ c := pow_nonneg (by linarith [sc.tEqLeSelfPowLe]) c
     exact (mul_le_mul_of_nonneg_right hPle hT0Impl).trans (hexpImpl α)
   have h1 := hN c (le_of_max_le_left hc) w sc g hR hG e st m l L q₀ N Q H hsetImpl J u hu sc₂ Q₂ J₂
-    hω hn hlo hY hT he hG₂ hτ hR₂' (hle Q hsetImpl) differentiableOnEqExp hMatrixBound
+    hω hn hlo hY hT he hG₂ hτ hR₂' (hle Q hsetImpl) argumentInProof_397 hMatrixBound
   have h2 := hN c (le_of_max_le_left hc) w sc g hR hG e st m l L q₀ N Q' H hRangeIdentity_13 J' u hu sc₂ Q₂ J₂
-    hω hn hlo hY hT he hG₂ hτ hR₂' (hle Q' hRangeIdentity_13) differentiableOnEqExp hMatrixBound
+    hω hn hlo hY hT he hG₂ hτ hR₂' (hle Q' hRangeIdentity_13) argumentInProof_397 hMatrixBound
   intro X hX
   calc dist _ _ ≤ dist ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y X)
           ((subInProof_30 e (fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y X) +

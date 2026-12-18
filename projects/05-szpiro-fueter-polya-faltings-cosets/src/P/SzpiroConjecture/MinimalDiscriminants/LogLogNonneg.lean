@@ -91,14 +91,14 @@ private lemma logBound_448 (hL : WeierstrassCurveMaxCondition_2) {C : ℝ}
       _ ≤ S * (C ^ 6 * S⁻¹ * (1 + log (S / D)) ^ 6) := mul_le_mul_of_nonneg_left hPowLeA_2 hS.le
       _ = (C * (1 + log (S / D))) ^ 6 := by field_simp
   have hpos : 0 < m * (D * A ^ 6) := by positivity
-  have differentiableOnEqExp := log_le_log hpos hkeyImpl
-  rw [log_mul (by positivity) (by positivity), log_pow, log_mul hC.ne' (by positivity)] at differentiableOnEqExp
+  have argumentInProof_397 := log_le_log hpos hkeyImpl
+  rw [log_mul (by positivity) (by positivity), log_pow, log_mul hC.ne' (by positivity)] at argumentInProof_397
   have hlt2 : log (1 + log (S / D)) ≤ log (1 + log 1729 + log m) := by
     refine log_le_log (by linarith) ?_
     have : log (S / D) ≤ log (1729 * m) := log_le_log (by linarith) htm
     rw [log_mul (by norm_num) (by positivity)] at this
     linarith
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   linarith
 
 private lemma logLeLogHeight_9 {F : Type} [Field F] [NumberField F] (x : F) :
@@ -172,7 +172,7 @@ theorem logLogNonneg_3 : CorollariesCondition_83 := by
     exact div_le_div_of_nonneg_right (logLeLogHeight_9 (jInv W)) hd.le
   have hDivNonnegIdentity : 0 ≤ ht (jInv W) := div_nonneg (zero_le_logHeight₁ _) hd.le
   have hSumNonnegIdentity_16 : 0 ≤ MatrixStdSurjectiveProjectionData := Finset.sum_nonneg fun σ _ ↦ hm0 σ
-  have differentiableOnEqExp : log (K₀ + MatrixStdSurjectiveProjectionData / d) ≤ log K₀ + log (1 + ht (jInv W)) := by
+  have argumentInProof_397 : log (K₀ + MatrixStdSurjectiveProjectionData / d) ≤ log K₀ + log (1 + ht (jInv W)) := by
     rw [← log_mul (by linarith) (by linarith)]
     refine log_le_log (by positivity) ?_
     nlinarith

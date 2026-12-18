@@ -28,12 +28,12 @@ theorem affineHeightEqHeight_3 (e : K →ₐ[ℚ] AlgebraicClosureCarrier) (x : 
   rw [funext fun j => h (x j), affineHeightEqLogHeight_2 K' fun j => ε (x j), q, ← Module.finrank_mul_finrank ℚ K K'.F, Nat.cast_mul, mul_comm,
     mul_div_mul_right _ _ (Nat.cast_ne_zero.2 this.ne')]
 theorem overEqLift {N e : ℕ} (e2 : 2 ≤ e) (f : DynamicalSmallPoints.ProjectiveEndomorphism K N e) (x : Fin (N + 1) → K) :
-    ∃ C, ∀ n, Height.logHeight (f.arithmeticActionImpl^[n] x) ≤ f.canon x * e ^ n + C := by
+    ∃ C, ∀ n, Height.logHeight (f.evalVec^[n] x) ≤ f.canon x * e ^ n + C := by
   obtain ⟨C, h⟩ := FunctionFieldHeights.logHeightLeC f.F e f.hom f.no_common_zero
   have C0 := (abs_nonneg _).trans (h 0)
   have e1 : (2 : ℝ) ≤ e := by exact_mod_cast e2
   have p : ∀ n, (0 : ℝ) < e ^ n := fun n => by positivity
-  obtain ⟨H, hH⟩ : ∃ H : ℕ → ℝ, H = fun n => Height.logHeight (f.arithmeticActionImpl^[n] x) := ⟨_, rfl⟩
+  obtain ⟨H, hH⟩ : ∃ H : ℕ → ℝ, H = fun n => Height.logHeight (f.evalVec^[n] x) := ⟨_, rfl⟩
   replace h : ∀ n, -C ≤ H (n + 1) - e * H n ∧ H (n + 1) - e * H n ≤ C := fun n => by
     simp only [hH, Function.iterate_succ_apply']; exact abs_le.1 (h _)
   have m : Monotone fun n => (H n - C) / e ^ n := monotone_nat_of_le_succ fun n => by

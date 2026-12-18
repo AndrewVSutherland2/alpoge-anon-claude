@@ -89,7 +89,7 @@ theorem elimBoundLeMinpolyIdentity (a : E.IntegralIdentityLogCondition G (elimBo
 variable {Γ : Subgroup (memPts D.n)} {Γ' : Subgroup (memPts D'.n)} {Δ : Subgroup (memPts E.n)} (v : padicAlgCl)
 include v
 theorem subMembership_8 : EquivMapOfInjectiveCondition e (D.subMembership 3) (D'.subMembership 3) (E.subMembership 3) := subMembershipIff_2 h v.lv dvd_rfl
-theorem existsThreePosProd (a : DimCondition D.L D.y₀ Γ) (a' : DimCondition D'.L D'.y₀ Γ') : ∃ Δ, EquivMapOfInjectiveCondition e Γ Γ' Δ ∧ DimCondition E.L E.y₀ Δ := by
+theorem existsThreePosProd (a : Arithmetic D.L D.y₀ Γ) (a' : Arithmetic D'.L D'.y₀ Γ') : ∃ Δ, EquivMapOfInjectiveCondition e Γ Γ' Δ ∧ Arithmetic E.L E.y₀ Δ := by
   obtain ⟨a, T, t, b⟩ := a
   obtain ⟨a', T', t', b'⟩ := a'
   obtain ⟨-, R, r, c⟩ := isIntegralDistinct v.lv ((v.ixImpl E).1 3 three_pos)
@@ -117,7 +117,7 @@ theorem closedIdeal (w : SiegelModularVarieties.F.ClosedImpl E.X 𝓖 W) (u : x 
 theorem centerInvariant (s : Special E.L E.y₀ Δ W) (f : SiegelModularVarieties.F.Subvariety D'.X 𝓕' V) (l : V ⊆ idealInProof e x W) (u : y ∈ V) :
     ∃ G, E.IntegralIdentityLogCondition G (elimBound_2 e x y) ∧ W = fixedFieldMemIcc Δ (E.submoduleSubmodule G (elimBound_2 e x y)) ∧ V ⊆ fixedFieldMemIcc Γ' (D'.submoduleSubmodule (kroneckerMapEqTrace e G) y) := by
   obtain ⟨_, ⟨G, ⟨t, m, k⟩, rfl⟩, z⟩ := a'.gen V f _ ((to_countable {G | ∃ t, E.IntegralIdentityLogCondition G (elimBound_2 e x t) ∧
-    W = fixedFieldMemIcc Δ (E.submoduleSubmodule G (elimBound_2 e x t))}).image fun G => fixedFieldMemIcc Γ' (idealInProof e x (existsSurjectiveMapRingHom E.L E.y₀ G))) (by
+    W = fixedFieldMemIcc Δ (E.submoduleSubmodule G (elimBound_2 e x t))}).image fun G => fixedFieldMemIcc Γ' (idealInProof e x (domain E.L E.y₀ G))) (by
       rintro _ ⟨G, ⟨t, m, -⟩, rfl⟩
       simp only [(submoduleSubmoduleIdentity m).2, (idealEqSubmoduleSubmodule h m).2]
       exact (a'.natDegreeEqQ _ _ (idealEqSubmoduleSubmodule h m).1).1.1) fun t w =>
@@ -125,7 +125,7 @@ theorem centerInvariant (s : Special E.L E.y₀ Δ W) (f : SiegelModularVarietie
   obtain ⟨β, i, r, w, rfl⟩ := z u
   have j := (g _).2 ⟨1, one_mem _, β, i, rfl⟩
   obtain ⟨G', c, d⟩ := subIdentity_15 v.lv (b.g1 j) m.2.1
-  have o : ∀ r, elimBound_2 e x r ∈ existsSurjectiveMapRingHom E.L E.y₀ G → elimBound_2 e x (arithmeticAction β r) ∈ existsSurjectiveMapRingHom E.L E.y₀ G' := fun r w =>
+  have o : ∀ r, elimBound_2 e x r ∈ domain E.L E.y₀ G → elimBound_2 e x (arithmeticAction β r) ∈ domain E.L E.y₀ G' := fun r w =>
     d.le ⟨_, w, by rw [arithmeticActionEqElimBound, arithmeticActionEqEval]⟩
   have m' : E.IntegralIdentityLogCondition G' (elimBound_2 e x (arithmeticAction β r)) := ⟨(o r w).1, c, (o r w).2⟩
   refine ⟨G', m', by rw [k, ← (submoduleSubmoduleIdentity m').2, ← d, arithmeticActionIdentity_20 j, (submoduleSubmoduleIdentity m).2], z.trans ?_⟩

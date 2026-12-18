@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DescentWindows.RelativeInequalityAt
+import P.TranscendenceValuations.DescentWindows.MemRationalImage
 set_option autoImplicit false
 
 namespace SmallPointsDescent.M.K

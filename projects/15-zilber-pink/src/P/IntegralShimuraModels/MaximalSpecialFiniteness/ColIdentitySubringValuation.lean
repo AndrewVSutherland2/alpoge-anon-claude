@@ -37,7 +37,7 @@ theorem submoduleZModEqAlg (B : valuationSubringTotalDegree m.Γ 𝓗 N) : ∃ R
 theorem modularFormInProof_18 {y' : T.X} (h : modularFormInProof m V p y y') (a : γ ∈ m.Γ) (b : β ∈ m.Γ) : modularFormInProof m V p (γ • y) (β • y') :=
   ⟨h.1.smul a, h.2.imp fun _ k i => by rw [evalIdentity_44 (m.fMembership_2 i) a, evalIdentity_44 (m.fMembership_2 i) b]; exact k i⟩
 
-theorem mvPolynomialLeValuationSubring (grImpl : FinrankValuationConditionCondition) (normedFieldEqNorm : cardOnePoint) (ge : SubfieldSubringCondition) (ijImpl : ValuationSubringAevalCondition) : UniformBoundsImpl := by
+theorem mvPolynomialLeValuationSubring (grImpl : FinrankValuationConditionCondition) (normedFieldEqNorm : cardOnePoint) (ge : SubfieldSubringCondition) (ijImpl : ValuationSubringAevalCondition) : UniqueFrobeniusCoset := by
   classical
   intro T m V p G 𝓗 δ s Φ x I τ B a b
   obtain ⟨w, W, -⟩ := valuationIffSubring ijImpl G b.isMaximalIffAlgebraMap.1
@@ -68,19 +68,19 @@ theorem mvPolynomialLeValuationSubring (grImpl : FinrankValuationConditionCondit
   obtain ⟨i, u⟩ := F.one
   obtain ⟨j, argInProof⟩ := S.dg
   have P := prod_mem (t := R) fun r _ => f1 r
-  obtain ⟨h, h1, h2, h3, h4⟩ := transitionMapImpl le_rfl (mul_mem (mul_mem (constantZeroImpl S.mem) (matrixInProof_52 i)) P) T.ι (fun _ => wMembership_2 W.1) (by simp [S.one, u, f3Impl])
+  obtain ⟨h, h1, h2, h3, h4⟩ := transitionMapImpl le_rfl (mul_mem (mul_mem (mem_B_bot_of_mem_B S.mem) (matrixInProof_52 i)) P) T.ι (fun _ => wMembership_2 W.1) (by simp [S.one, u, f3Impl])
   obtain ⟨k, h3⟩ := h3 _ (totalDegreeLeC (totalDegreeLeC argInProof (totalDegreeLeC (diagonalIdentity argInProof N) ((matrixInProof_237 b).2 (m.z1Impl i)))) (matrixMembership_11 R fun r _ => f2 r))
-  refine ⟨k, ⟨h, fMemTop G (constantZeroImpl h1) (m.valuationBound_12.1 h1).1⟩, h3, fun t => ((W.1 _).2.2 t).ne h2, fun y o v => ?_⟩
+  refine ⟨k, ⟨h, fMemTop G (mem_B_bot_of_mem_B h1) (m.valuationBound_12.1 h1).1⟩, h3, fun t => ((W.1 _).2.2 t).ne h2, fun y o v => ?_⟩
   obtain ⟨γ, l, v⟩ : ∃ γ ∈ m.Γ, V.valuation (T.ev (γ • y) (e * (e ^ N * Φ (m.z i)) * ∏ r ∈ R, f r)) = 1 := by_contra fun n =>
     (show V.valuation _ < 1 from h4 (addSubmonoidInProof_10 (T.ev y : T.R →+* ℂ) V) fun γ l t r => show V.valuation (T.ev y _) < 1 by
       rw [map_mul, smulInvSmulMulIdentityEq]
-      exact small (valuationLtOne_10 (AlgebraicNumbersMatrixIntermediate.vMembership_2 (o.smul (inv_mem l)).1 (mul_mem (mul_mem (constantZeroImpl S.mem) (matrixInProof_52 i)) P)) fun z => n ⟨_, inv_mem l, z⟩)
+      exact small (valuationLtOne_10 (AlgebraicNumbersMatrixIntermediate.vMembership_2 (o.smul (inv_mem l)).1 (mul_mem (mul_mem (mem_B_bot_of_mem_B S.mem) (matrixInProof_52 i)) P)) fun z => n ⟨_, inv_mem l, z⟩)
         (AlgebraicNumbersMatrixIntermediate.vMembership_2 o.1 r)).ne v
   replace o := o.smul l
   have t := fun f (r : f ∈ m.B V ⊥) => AlgebraicNumbersMatrixIntermediate.vMembership_2 o.1 r
   rw [map_mul (T.ev _), map_mul (T.ev _)] at v
-  obtain ⟨v1, v3⟩ := valuationIdentity_14 (mul_mem (t _ (constantZeroImpl S.mem)) (t _ (matrixInProof_52 i))) (t _ P) v
-  obtain ⟨v1, v2⟩ := valuationIdentity_14 (t _ (constantZeroImpl S.mem)) (t _ (matrixInProof_52 i)) v1
+  obtain ⟨v1, v3⟩ := valuationIdentity_14 (mul_mem (t _ (mem_B_bot_of_mem_B S.mem)) (t _ (matrixInProof_52 i))) (t _ P) v
+  obtain ⟨v1, v2⟩ := valuationIdentity_14 (t _ (mem_B_bot_of_mem_B S.mem)) (t _ (matrixInProof_52 i)) v1
   refine ⟨γ, l, ?_, fun β k y1Impl => ?_⟩
   · obtain ⟨I', τ', c⟩ := (ijImpl T m V p G _).1 o
     replace v2 : V.valuation (T.ev (γ • y) (Φ (m.z i))) = 1 := by simpa [v1] using v2
@@ -106,7 +106,7 @@ theorem valuationIdentity_10 (G : TwoFamGenSymData m V p) (l : m.subringInProof 
   classical
   have := haveISubgroupOf_2 le l.op
   have := Fintype.ofFinite (PosLinMonLinData H A)
-  choose P colIdentityMemValuationSubring BinaryPolynomialImpl using fun q : PosLinMonLinData H A => distLeAdd.T.valuationLtOne_4 ((T.ι.comp (T.ρ q.out : T.R →+* T.R)).comp (m.B V A).subtype) w
+  choose P colIdentityMemValuationSubring argumentInProof_136 using fun q : PosLinMonLinData H A => distLeAdd.T.valuationLtOne_4 ((T.ι.comp (T.ρ q.out : T.R →+* T.R)).comp (m.B V A).subtype) w
     fun b => wMembership_2 u (mvPowerSeries_11 (le q.out.2) b.2)
   obtain ⟨Q, -, valuationSubringInProof_4⟩ := distLeAdd.T.valuationLtOne_4 (T.ι.comp (m.B V A).subtype) w' fun b => wMembership_2 u' b.2
   obtain ⟨q, -, k⟩ := (Ideal.subset_union_prime_finite (Set.finite_univ (α := PosLinMonLinData H A)) (f := P) (1 : H) (1 : H) (fun i _ _ _ => colIdentityMemValuationSubring i)
@@ -118,10 +118,10 @@ theorem valuationIdentity_10 (G : TwoFamGenSymData m V p) (l : m.subringInProof 
     · rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ ((1 : H) : PosLinMonLinData H A)), outEqF a, map_mul]
       exact small ((valuationSubringInProof_4 b).1 r) (wMembership_2 u' (prod_mem fun q _ => t q))
     · rw [map_prod, map_prod]
-      exact Finset.prod_eq_one fun q _ => detNeAlgebraMap (wMembership_2 u (t q)) fun z => n (Set.mem_biUnion trivial ((BinaryPolynomialImpl q b).2 z))
+      exact Finset.prod_eq_one fun q _ => detNeAlgebraMap (wMembership_2 u (t q)) fun z => n (Set.mem_biUnion trivial ((argumentInProof_136 q b).2 z))
   have a := inv_mem (le q.out.2)
   have k1Impl : ∀ f ∈ m.B V A, w.valuation (T.ι f) = 1 → w'.valuation (T.ι (T.ρ (q.out : T.G)⁻¹ f)) = 1 := fun f b t => detNeAlgebraMap (wMembership_2 u' (mvPowerSeries_11 a b))
-    fun z => ((BinaryPolynomialImpl q _).1 (k ((valuationSubringInProof_4 ⟨_, l.adjoinLeSubmodule V a b⟩).2 z))).ne ((congrArg (fun y => w.valuation (T.ι y)) (fIdentity_3 _ f)).trans t)
+    fun z => ((argumentInProof_136 q _).1 (k ((valuationSubringInProof_4 ⟨_, l.adjoinLeSubmodule V a b⟩).2 z))).ne ((congrArg (fun y => w.valuation (T.ι y)) (fIdentity_3 _ f)).trans t)
   refine ⟨q.out, q.out.2, fun f b => ⟨fun t => ?_, fun t => ?_⟩⟩
   · obtain ⟨c, c1, c2, c3Impl⟩ := valuationEqAlgebraMap_3 G u t
     obtain ⟨e, e1, e2, e3Impl⟩ := algebraMapMemJ G l.le u ((subgroupRingAut A).mul_mem ((subgroupRingAut A).algebraMap_mem _) b) c2

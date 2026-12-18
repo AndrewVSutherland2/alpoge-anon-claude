@@ -151,12 +151,12 @@ theorem distLeMul_76 {Γ Δ : Type} [Fintype Γ] [Fintype Δ] (existsIsUnitFacto
     rw [e1, e2] at h3
     simp at h3
   obtain ⟨J, hJImpl⟩ := modInProof.1
-  have hLogLeAbcStatement : DependsOn X (J : Set MixedAlphabetIndex) := by
+  have argumentInProof_292 : DependsOn X (J : Set MixedAlphabetIndex) := by
     intro ω ω' h
     exact congrArg Prod.snd (hJImpl h)
   obtain ⟨g₀, I', hExistsDisjoint, hex⟩ := existsDisjoint J J
   have hDependsOnEqBy_2 : DependsOn (moveVar g₀ X) (I' : Set MixedAlphabetIndex) := by
-    have h := hex.dependsOnInProof_4 (J := ∅) (by simp) (Z := X) (by simpa using hLogLeAbcStatement)
+    have h := hex.dependsOnInProof_4 (J := ∅) (by simp) (Z := X) (by simpa using argumentInProof_292)
     simpa using h
   have dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex) := by
     intro ω ω' h

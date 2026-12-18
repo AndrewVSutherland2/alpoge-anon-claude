@@ -41,13 +41,13 @@ private lemma algOfSize_9 {τ K : Type} [CommRing K] (y : τ → K) {k : ℕ} (m
     simp only [coeff_sub, coeff_X, coeff_C]
     simpa [hs0, hs0.symm, add_comm] using hm
 
-private lemma addBound_4 (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private lemma addBound_4 (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) _).trans (hG.2 b)
 
-private lemma monotoneGtPow (hG : ValuationCondition G) {k k' : ℕ} (h : k ≤ k') (g : ℕ) : G^[k] g ≤ G^[k'] g :=
+private lemma monotoneGtPow (hG : IsGrowthFunction G) {k k' : ℕ} (h : k ≤ k') (g : ℕ) : G^[k] g ≤ G^[k'] g :=
   hG.1.monotone_iterate_of_le_map ((Nat.le_add_right g 2).trans (addBound_4 hG g)) h
 
-private lemma monotoneGtPow_3 {E : FieldCharZeroCharZeroQuotData} (hG : ValuationCondition G) {g k k' : ℕ} {x : E.K} (h : k ≤ k')
+private lemma monotoneGtPow_3 {E : FieldCharZeroCharZeroQuotData} (hG : IsGrowthFunction G) {g k k' : ℕ} {x : E.K} (h : k ≤ k')
     (hx : AlgOfSize (G^[k] g) E.y x) : AlgOfSize (G^[k'] g) E.y x :=
   algOfSize (monotoneGtPow hG h g) hx
 
@@ -66,7 +66,7 @@ private lemma algOfSize_97 (hA : AlgOfSizeNatAbsCondition G) {E : FieldCharZeroC
   rw [Function.iterate_succ_apply']
   exact (hA E _ a a ha ha).2.2.2.1
 
-private lemma algOfSize_53 (hG : ValuationCondition G) (E : FieldCharZeroCharZeroQuotData) {g : ℕ} (m : ℤ) (hm : m.natAbs ≤ 2 ^ g) :
+private lemma algOfSize_53 (hG : IsGrowthFunction G) (E : FieldCharZeroCharZeroQuotData) {g : ℕ} (m : ℤ) (hm : m.natAbs ≤ 2 ^ g) :
     AlgOfSize (G^[1] g) E.y (m : E.K) := by
   have h := addBound_4 hG g
   refine algOfSize_9 E.y m (by simp; omega) ?_
@@ -76,7 +76,7 @@ private lemma algOfSize_53 (hG : ValuationCondition G) (E : FieldCharZeroCharZer
   have := Nat.one_le_two_pow (n := g)
   omega
 
-private lemma algOfSizeMultiset (hA : AlgOfSizeNatAbsCondition G) (hG : ValuationCondition G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ι : Type} (w : ι → E.K)
+private lemma algOfSizeMultiset (hA : AlgOfSizeNatAbsCondition G) (hG : IsGrowthFunction G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ι : Type} (w : ι → E.K)
     (hw : ∀ l, AlgOfSize g E.y (w l)) (S : Multiset ι) :
     AlgOfSize (G^[Multiset.card S + 1] g) E.y (S.map w).prod := by
   induction S using Multiset.induction_on with
@@ -85,7 +85,7 @@ private lemma algOfSizeMultiset (hA : AlgOfSizeNatAbsCondition G) (hG : Valuatio
     rw [Multiset.map_cons, Multiset.prod_cons, Multiset.card_cons]
     exact mulLeMax_6 hA (monotoneGtPow_3 hG (k := 0) (by omega) (hw a)) ih
 
-private lemma algOfSizeMembership_3 (hA : AlgOfSizeNatAbsCondition G) (hG : ValuationCondition G) {E : FieldCharZeroCharZeroQuotData} {g T : ℕ} (hT : 1 ≤ T) {α : Type}
+private lemma algOfSizeMembership_3 (hA : AlgOfSizeNatAbsCondition G) (hG : IsGrowthFunction G) {E : FieldCharZeroCharZeroQuotData} {g T : ℕ} (hT : 1 ≤ T) {α : Type}
     (s : Finset α) (f : α → E.K) (hf : ∀ a ∈ s, AlgOfSize (G^[T] g) E.y (f a)) :
     AlgOfSize (G^[T + s.card] g) E.y (∑ a ∈ s, f a) := by
   classical
@@ -96,7 +96,7 @@ private lemma algOfSizeMembership_3 (hA : AlgOfSizeNatAbsCondition G) (hG : Valu
     exact addLeMax_8 hA (monotoneGtPow_3 hG (by omega) (hf a (by simp)))
       (ih fun b hb => hf b (by simp [hb]))
 
-private lemma algOfSizeAeval_6 (hA : AlgOfSizeNatAbsCondition G) (hG : ValuationCondition G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ι : Type} (w : ι → E.K)
+private lemma algOfSizeAeval_6 (hA : AlgOfSizeNatAbsCondition G) (hG : IsGrowthFunction G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ι : Type} (w : ι → E.K)
     (hw : ∀ l, AlgOfSize g E.y (w l)) (P : MvPolynomial ι ℤ) (hP : Bounded g P) :
     AlgOfSize (G^[g + 2 + 2 ^ g] g) E.y (aeval w P) := by
   classical
@@ -119,7 +119,7 @@ private lemma algOfSizeAeval_6 (hA : AlgOfSizeNatAbsCondition G) (hG : Valuation
   exact mulLeMax_6 hA (k := g + 1) (monotoneGtPow_3 hG (by omega) (algOfSize_53 hG E _ hc))
     (monotoneGtPow_3 hG (by omega) (algOfSizeMultiset hA hG w hw _))
 
-private lemma algOfSizeFactorial (hA : AlgOfSizeNatAbsCondition G) (hG : ValuationCondition G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
+private lemma algOfSizeFactorial (hA : AlgOfSizeNatAbsCondition G) (hG : IsGrowthFunction G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
     (M : Matrix ι ι E.K) (hcard : Fintype.card ι ≤ g) (hM : ∀ i j, AlgOfSize g E.y (M i j)) :
     AlgOfSize (G^[g + 2 + g.factorial] g) E.y M.det := by
   rw [Matrix.det_apply']
@@ -135,7 +135,7 @@ private lemma algOfSizeFactorial (hA : AlgOfSizeNatAbsCondition G) (hG : Valuati
     rw [Finset.card_univ]
     omega
 
-private lemma finsuppLeCard (hG : ValuationCondition G) (g : ℕ) : g + 4 + 2 ^ g ≤ G^[99] g ∧ g + 2 + g.factorial ≤ G^[99] g := by
+private lemma finsuppLeCard (hG : IsGrowthFunction G) (g : ℕ) : g + 4 + 2 ^ g ≤ G^[99] g ∧ g + 2 + g.factorial ≤ G^[99] g := by
   have h2 : G (G g) ≤ G^[99] g := monotoneGtPow hG (k := 2) (by norm_num) g
   have h1 := addBound_4 hG (G g)
   have h0 := hG.2 g
@@ -153,7 +153,7 @@ private lemma finsuppLeCard (hG : ValuationCondition G) (g : ℕ) : g + 4 + 2 ^ 
 
 theorem leSelfPowNatAbs : LiftCountCondition_2 := by
   intro G G' hJImpl hA
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hfin : ∀ {E : FieldCharZeroCharZeroQuotData} {g k : ℕ} {x : E.K}, k ≤ G^[99] g → AlgOfSize (G^[k] g) E.y x →
       AlgOfSize (G' g) E.y x :=
     fun hk hx => algOfSize ((monotoneGtPow hG hk _).trans (hJImpl.2 _)) hx

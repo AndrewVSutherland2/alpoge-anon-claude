@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.CongruenceSpans.WithReducibleMaxLtIff
-import P.IntegralShimuraModels.FrobeniusCongruences.CoefficientNorm
+import P.IntegralShimuraModels.FrobeniusCongruences.AffinePolynomials
 import P.IntegralShimuraModels.FrobeniusCongruences.BaseConditionClosedCondition
 import P.IntegralShimuraModels.FrobeniusCongruences.MatMemZpowers
 
@@ -75,11 +75,11 @@ theorem comapIdentityIdentity_59 (pd : ∀ f : MatrixMvPolynomialCondition D.n �
   simp [ν, mul_comm]
 def matrixInProof_40 {n : ℕ} (L : LieLattice n) {A : Type} [CommRing A] (t i : A) (ξ : MatrixMvPolynomialCondition n A) : FlipCondition n A := t • (i • ad L A ξ - ad L A ξ ^ 2)
 def endInProof_3 {n : ℕ} {A : Type} [CommRing A] (P P' : FlipCondition n A) : A := (P * P' + (1 - P) * (1 - P')).det
-theorem submoduleInProof_431 {ι : Type} {ξ : MatrixMvPolynomialCondition D.n (MvPolynomial ι ℂ)} (h : ∀ i, ξ i ∈ coefficientNormImpl ι ^ 1) : submoduleInProof_31 1 (ad D.L _ ξ) := fun i j => by
+theorem submoduleInProof_431 {ι : Type} {ξ : MatrixMvPolynomialCondition D.n (MvPolynomial ι ℂ)} (h : ∀ i, ξ i ∈ affinePolynomials ι ^ 1) : submoduleInProof_31 1 (ad D.L _ ξ) := fun i j => by
   rw [PureShimura.ad, Matrix.sum_apply]
   exact sum_mem fun k _ => show ξ k * ((D.L.c k i j : ℤ) : MvPolynomial ι ℂ) ∈ _ by
     rw [mul_comm, ← zsmul_eq_mul]; exact zsmul_mem (h k) _
-theorem evalIdentity_473 (P : FlipCondition D.n ℂ) : ∃ Q ∈ coefficientNormImpl (Fin D.n) ^ (2 * D.n), ∀ y, eval (comapIdentity y) Q = endInProof_3 P (D.pm y) := by
+theorem evalIdentity_473 (P : FlipCondition D.n ℂ) : ∃ Q ∈ affinePolynomials (Fin D.n) ^ (2 * D.n), ∀ y, eval (comapIdentity y) Q = endInProof_3 P (D.pm y) := by
   have u : submoduleInProof_31 1 (ad D.L (MvPolynomial (Fin D.n) ℂ) X) := submoduleInProof_431 idealMembership_3
   have v : submoduleInProof_31 2 (matrixInProof_40 D.L (C 2⁻¹) (C Complex.I) X) := (((u.smImpl _).up (by decide)).intermediateFieldGt (by rw [pow_two]; exact u.mul u)).smImpl _
   refine ⟨endInProof_3 (P.map C) (matrixInProof_40 D.L (C 2⁻¹) (C Complex.I) X), by
@@ -109,7 +109,7 @@ theorem oneLeValuation (bs : SubringBaseCondition) (dimInProof_3 : PureShimura.F
   classical
   intro D c 𝔱 R h
   have m : c ∈ D.X := h.2.1.1.1
-  have B : ContainsSpecialLinearImpl (F R) := h.1.1.trans (grImpl.auxTerm R)
+  have B : IsLarge (F R) := h.1.1.trans (grImpl.auxTerm R)
   have n : D.n ≤ F R := h.1.2.1.1.trans (grImpl.auxTerm R)
   obtain ⟨J, _, γ, cd, s, sp⟩ := comapIdentityIdentity_59 (valueEqZero_993 bs dimInProof_3 al fkImpl fpImpl m) ((fractionRingAlgebraMap D R h.1).2.2 3 three_pos (K.P.starIdentity h.1.1)) (K.P.starIdentity B) (2 * D.n)
   have n2Impl : 2 * D.n ≤ A 1 (F R) := ValInvImpTheory.evalGtIdentity (j := 0) B (K.P.starIdentity B) n

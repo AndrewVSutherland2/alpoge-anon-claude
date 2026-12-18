@@ -12,7 +12,7 @@ namespace GrpLeadingCoeffNeZeroTheory.EncardEqCoeToFinsetCardGrpTheory
 
 variable {τ : Type}
 theorem optionEquivLeftInProof_2 {c : ℕ} {H : MvPolynomial (Option τ) ℤ} (b : Bounded c H) : NatDegreeBoundedDegreeCondition c (optionEquivLeft ℤ τ H) :=
-  (EffectiveElimination.fromBlocksIdentity τ τ c c 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 H b
+  (EffectiveElimination.boundedPolynomialClosure τ τ c c 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 H b
 section
 variable {R : Type} [CommRing R]
 theorem ev (x : R) (y : τ → R) (H : MvPolynomial (Option τ) ℤ) :

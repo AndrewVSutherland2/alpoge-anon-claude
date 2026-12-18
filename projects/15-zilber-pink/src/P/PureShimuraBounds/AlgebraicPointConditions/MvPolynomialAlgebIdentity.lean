@@ -31,14 +31,14 @@ theorem mvPolynomialAlgebIdentity : MvPolynomialIsOpenCondition := fun N κ μ _
   have k1Impl : ∀ᶠ u in 𝓝 v, IdealIndRenameBindData (matrixInProof_44 a₀ (θ (Φ u))) (matrixInProof_44 a (θ u)) := by
     filter_upwards [f1.continuousAt.tendsto.eventually b2Impl, op.mem_nhds m] with u h1 h2
     exact hΦ ▸ mvPolynomialEqAeval (h1 (cn.le ⟨u, h2, s, s0, rfl⟩)) (psImpl ⟨s, s0, rfl⟩)
-  obtain ⟨J, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := ift f2 fun w finsuppStrictBound => by
+  obtain ⟨J, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := ift f2 fun w argumentInProof_399 => by
     obtain ⟨l, rfl, d⟩ := aevalNeIdeal v w
     have tendstoGtCoeff := d.continuousAt.tendsto
     have d1 := (analyticAtGtPolynomial _ m).differentiableAt.hasFDerivAt.comp_hasDerivAt 0 d
     generalize fderiv ℂ θ (l 0) w = w' at d1
     have d2 := ((analyticAtInProof_23 a₀ _).comp (analyticAtGtPolynomial _ m₀)).differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0
       (f2.differentiableAt.hasFDerivAt.comp_hasDerivAt 0 d) e1.symm
-    rw [finsuppStrictBound, map_zero] at d2
+    rw [argumentInProof_399, map_zero] at d2
     obtain ⟨c, c0, e2⟩ := k1Impl.self_of_nhds
     obtain ⟨j, hj⟩ := Function.ne_iff.1 (lieLeNorm _ m₀).1
     have e3Impl := fun i => finrankStrictBound (((polynomialNeEval d1 (a i)).fun_mul (hasDerivAt_pi.1 d2 j)).fun_sub ((polynomialNeEval d1 (a j)).fun_mul (hasDerivAt_pi.1 d2 i)))

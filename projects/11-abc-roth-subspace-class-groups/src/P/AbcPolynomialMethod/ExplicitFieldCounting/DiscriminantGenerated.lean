@@ -117,7 +117,7 @@ theorem discriminantGenerated : CoreCondition_12 := by
         have hclosedInProof_2 : |(discr K.1 : ℝ)| ≤ M := by
           rw [← Int.cast_abs, Int.abs_eq_natAbs]
           exact_mod_cast hD
-        have differentiableOnEqExp : Real.log |(discr K.1 : ℝ)| ≤ Real.log M := Real.log_le_log (by linarith) hclosedInProof_2
+        have argumentInProof_397 : Real.log |(discr K.1 : ℝ)| ≤ Real.log M := Real.log_le_log (by linarith) hclosedInProof_2
         exact mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
     choose α hIntermediateFieldEqTop_10 tupleInProof using hgen
     let tuple : Subfields → (Fin (n + 1) → Fin (n + 1)) → ℂ := fun K π =>

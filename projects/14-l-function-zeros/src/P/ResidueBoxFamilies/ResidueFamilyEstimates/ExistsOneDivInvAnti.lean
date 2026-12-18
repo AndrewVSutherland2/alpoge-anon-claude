@@ -34,7 +34,7 @@ theorem existsOneDivInvAnti (hT : TendstoNhdsCondition sc) {q : ℕ} [NeZero q] 
     have h : sc.T ^ (-20 : ℝ) = t ^ 20 := by
       rw [Real.rpow_neg hT0Impl.le, ht, inv_pow, show (20 : ℝ) = ((20 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
     rw [← h]; exact hE2Nonneg
-  have memComplSingletonIff : t ^ 20 ≤ t ^ 2 := pow_le_pow_of_le_one ht0Impl.le (by linarith) (by norm_num)
+  have argumentInProof_436 : t ^ 20 ≤ t ^ 2 := pow_le_pow_of_le_one ht0Impl.le (by linarith) (by norm_num)
   have memComplSingletonIff_6 : t ^ 19 ≤ t ^ 2 := pow_le_pow_of_le_one ht0Impl.le (by linarith) (by norm_num)
   have hEBound : 100 * sc.e * sc.T ≤ 1 / sc.T := by
     have h1 : 100 * sc.e * sc.T ≤ 100 * t ^ 20 * sc.T :=

@@ -25,7 +25,7 @@ theorem iffSub {e : ι ≃ κ} {S : A.M.Sub ι} {x : κ → A.M.W} : x ∈ (rein
   · rintro ⟨z, hz, rfl⟩
     simpa [key, Function.comp_def] using hz
   · simp [key, Function.comp_def]
-theorem submoduleSystemSubEq (d : ArakelovDegree A) (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S)
+theorem rationalMapDegreeDefect_reindex (d : ArakelovDegree A) (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S)
     {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ} (hm : ∀ x, x ∈ S'.1 ↔ x ∘ e ∈ S.1)
     (ht : ∀ k i, t' k (e i) = t k i) :
     d.rationalMapDegreeDefect S' t' = d.rationalMapDegreeDefect S t := by
@@ -42,7 +42,7 @@ variable {S' : A.M.Sub ι'} {t' : Matrix Unit ι' ℚ} {S : A.M.Sub ι} {t : Mat
 
 theorem nullConditionIffSub {g : Matrix ι ι' ℚ} : NullCondition g S' t' S t ↔
     (S'.map g : A.M.Sub ι) ≤ S ∧ S' ≤ SubmoduleSystem.Sub.comap (t' - t * g) ⊥ := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff]
+  rw [SubmoduleSystem.Sub.comapIff]
   simp only [NullCondition, SubmoduleSystem.Sub.xMembership_4, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_8, arithmeticActionIdentity,
     sub_eq_zero]
   exact ⟨fun h => ⟨fun x hx => (h x hx).1, fun x hx => (h x hx).2⟩,
@@ -81,7 +81,7 @@ theorem selGt (f : ∀ J, ι J → ι' J) : MatrixDerivationCondition σ fun J =
   exact iffZeroAddRoot.2 (WordFromColsTheory.selGt_2 f)
 theorem matrixGt_11 : MatrixDerivationCondition σ fun J => (0 : Matrix (ι J) (ι' J) ℚ) := by
   exact iffZeroAddRoot.2 WordFromColsTheory.matrixGt_19
-theorem MatrixDerivationCondition.existsCharZeroIsAlgClosed {g : ∀ J, Matrix (ι J) (ι' J) ℚ} (h : MatrixDerivationCondition σ g) : MatrixDerivationCondition σ fun J => -g J := by
+theorem MatrixDerivationCondition.neg {g : ∀ J, Matrix (ι J) (ι' J) ℚ} (h : MatrixDerivationCondition σ g) : MatrixDerivationCondition σ fun J => -g J := by
   exact fun ε hε => (h ε hε).mono fun J hJImpl k i => by simpa using hJImpl k i
 theorem MatrixDerivationCondition.matrixGt_20 {g : ∀ J, Matrix (ι J) (ι' J) ℚ} {g' : ∀ J, Matrix (κ J) (ι' J) ℚ}
     (h : MatrixDerivationCondition σ g)
@@ -140,7 +140,7 @@ theorem belowIff_2 {φ : ℝ} {w r n} : mvPolynomialPolynomial_2 (-φ) o ≤ (su
 theorem equivFinEquivEq (d : ArakelovDegree A) {w r n} (J : ℕ) :
     d.rationalMapDegreeDefect ((subringLinearMap S t w r n : SubMatrixWordWordData A σ).S J) ((subringLinearMap S t w r n : SubMatrixWordWordData A σ).t J) =
       d.rationalMapDegreeDefect (S J) (t J) := by
-  exact submoduleSystemSubEq d (Fintype.equivFin (ι J)) (w J)
+  exact rationalMapDegreeDefect_reindex d (Fintype.equivFin (ι J)) (w J)
     (fun _ => iffSub) fun _ i => congrArg (t J _) (Equiv.symm_apply_apply _ i)
 end BelowInProof
 
@@ -149,7 +149,7 @@ variable {κ : Type} [Fintype κ]
 
 theorem inlIff_4 (l : κ → SubMatrixWordWordData A σ) (J : ℕ) (x) :
     x ∈ (subInProof_87 Unit l J).1 ↔ ∀ i, (fun a => x (.inl ⟨i, a⟩)) ∈ ((l i).S J).1 := by
-  refine SubmoduleSystem.Sub.directSumSubmodulesIffInl.trans ((and_iff_left (SubmoduleSystem.Sub.xMemSub _)).trans ?_)
+  refine SubmoduleSystem.Sub.directSumIffInl.trans ((and_iff_left (SubmoduleSystem.Sub.xMemSub _)).trans ?_)
   rw [← Finset.inf_univ_eq_iInf]
   refine (SubmoduleSystem.Sub.infIff (M := A.M.toSubmoduleSystem)).trans (forall_congr' fun i => ?_)
   rw [imp_iff_right (Finset.mem_univ i)]
@@ -169,8 +169,8 @@ theorem tendstoGtMatrix_20 (φ : ℝ) (l : κ → SubMatrixWordWordData A σ) {�
   have span : SubmoduleSystem.Sub.isUnitGtElim (fun _ _ => (1 : ℤ) : Matrix Unit κ ℤ) (fun i => R.U (l i)) =
       Finset.univ.sup fun i => R.U (l i) := Finset.sup_congr rfl fun i _ => SubmoduleSystem.Sub.matrixEqS _
   rw [← span, R.value φ (fun _ _ => (1 : ℤ) : Matrix Unit κ ℤ) l]
-  refine (tendstoGtMatrix_9 d φ _ l).congr fun J => congrArg (· / σ.u J) (submoduleSystemSubEq d
-    (Equiv.sumCongr (e J) (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => SubmoduleSystem.Sub.directSumSubmodulesIffInl.trans
+  refine (tendstoGtMatrix_9 d φ _ l).congr fun J => congrArg (· / σ.u J) (rationalMapDegreeDefect_reindex d
+    (Equiv.sumCongr (e J) (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => SubmoduleSystem.Sub.directSumIffInl.trans
       ((and_iff_left (SubmoduleSystem.Sub.xMemSub _)).trans ((hS J _).trans
         (inlIff_4 l J (x ∘ Equiv.sumCongr (e J) (Equiv.refl Unit))).symm))) ?_).symm
   rintro ⟨⟩ (⟨i, a⟩ | ⟨⟩) <;> simp [matrixInProof_418, Matrix.fromCols, ht]
@@ -197,7 +197,7 @@ theorem tendstoGtMatrix_11 (φ : ℝ) (l l' : SubMatrixWordWordData A σ) :
       Sum.elim (fun a => ⟨true, a⟩) fun a => ⟨false, a⟩,
       by rintro ⟨_ | _, a⟩ <;> rfl, by rintro (a | a) <;> rfl⟩)
     (fun J => directSumSubspace (l.S J) (l'.S J)) (fun J => Matrix.fromCols (l.t J) (l'.t J))
-    (fun J x => by rw [Bool.forall_bool]; exact SubmoduleSystem.Sub.directSumSubmodulesIffInl.trans and_comm)
+    (fun J x => by rw [Bool.forall_bool]; exact SubmoduleSystem.Sub.directSumIffInl.trans and_comm)
     fun J b a => by cases b <;> rfl
   simpa only [Fintype.univ_bool, Finset.sup_insert, Finset.sup_singleton, cond_true,
     cond_false] using this

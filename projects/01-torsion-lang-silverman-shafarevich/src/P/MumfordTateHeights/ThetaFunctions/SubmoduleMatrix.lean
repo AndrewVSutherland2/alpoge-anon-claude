@@ -27,10 +27,10 @@ theorem submoduleMatrix_113 : submoduleMatrix_10 → C2Impl → fEqFinrank → l
   intro hA1 submoduleMatrix_8 hC3 submoduleMatrix_21 submoduleMatrix_28 ι _ _
   obtain ⟨c, hc⟩ := hC3 (Fintype.card ι)
   refine ⟨c, ?_⟩
-  intro E J θ k _ η L N' ω W hθ hdom hN' hNlt hPowEqPowLePowRight_3 hω hValueNeZero_18 hMem_20 hW
+  intro E J θ k _ η L N' ω W hθ hdom hN' hNlt hPowEqPowLePowRight_3 hω argumentInProof_431 hMem_20 hW
   have hzvImpl : toSubmoduleInProof ω ≠ 0 := by
     intro h
-    apply hValueNeZero_18
+    apply argumentInProof_431
     funext i
     simpa [toSubmoduleInProof] using congrFun h i
   have hs : 0 < detIdentity E J (toSubmoduleInProof ω) := hθ.mNePolynomial.pos _ hzvImpl
@@ -42,7 +42,7 @@ theorem submoduleMatrix_113 : submoduleMatrix_10 → C2Impl → fEqFinrank → l
     intro y hy
     exact submoduleMatrix_21 ι E J _ (fun i => subringInProof_7 E (y i) θ) L N' ω W hN' hNlt
       (fun i => (hA1 ι E J).2.1 (y i) θ hθ.differentiableAtGtTop) hW
-      (submoduleMatrix_8 ι E J θ k η L N' M ω y hθ hdom hN' hNlt hω hValueNeZero_18 hMem_20 hM hy hineq)
+      (submoduleMatrix_8 ι E J θ k η L N' M ω y hθ hdom hN' hNlt hω argumentInProof_431 hMem_20 hM hy hineq)
   obtain ⟨a, ha⟩ := hdom.ne
   obtain ⟨δ, hValueNonneg, hδr, hδ⟩ :=
     submoduleMatrix_28 ι E θ L W _ hθ.mNePolynomial.equivPerm_3 ⟨finrankIdentity 2 a, dualFinrankIdentity E L hPowEqPowLePowRight_3 a, ha⟩ hDepPos_3

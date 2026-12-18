@@ -48,7 +48,7 @@ theorem divisorsImageLePow_3 {T G σ' dEqAdd divisorsImage Λ t S : ℝ} {c c₂
   have hClosedBallMembership : (0 : ℝ) ≤ X := by linarith
   have finrankEqSubmodule : ∀ a b : ℕ, a ≤ b → X ^ a ≤ X ^ b := fun a b h => pow_le_pow_right₀ hX1 h
   have hLogNonneg : 0 ≤ Real.log (2 * dEqAdd) := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp : Real.log (2 * dEqAdd) ≤ 2 * dEqAdd := Real.log_le_self (by linarith)
+  have argumentInProof_397 : Real.log (2 * dEqAdd) ≤ 2 * dEqAdd := Real.log_le_self (by linarith)
   have e8 : dEqAdd ≤ 2 * X ^ 8 := hCardLeR
   have hT2Impl : T ^ 2 ≤ X ^ 8 := (pow_le_pow_left₀ (by linarith) isometryInProof_8 2).trans (finrankEqSubmodule 2 8 (by norm_num))
   have subgroupInProof_13 : G ^ 4 ≤ X ^ 8 := (pow_le_pow_left₀ (by linarith) hGX 4).trans (finrankEqSubmodule 4 8 (by norm_num))

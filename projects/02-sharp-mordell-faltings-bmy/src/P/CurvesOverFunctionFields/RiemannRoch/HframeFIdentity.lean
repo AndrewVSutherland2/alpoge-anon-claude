@@ -66,7 +66,7 @@ variable {k F E : Type} [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E
   [IsScalarTower k F E] [FiniteDimensional F E] [IrreducibleSubmoduleCondition k F] [IrreducibleSubmoduleCondition k E]
 
 private theorem addIdentity_1131 (hmul : PlaceValuationIdentityCondition_2) (hconst : PlaceValuationIdentityCondition_3) (hmem : PlaceCondition_3)
-    (hconstInProof_5 : PlaceValuationIdentityCondition_5) (isDedekindDomainHeightOneSpectrum_8 : FiniteDimensionalPlaceCondition) (hconstInProof_4 : FramePlaceCondition_2) (hexpImpl : PlaceValuationIdentityCondition_7)
+    (hconstInProof_5 : PlaceValuationIdentityCondition_5) (argumentInProof_385 : FiniteDimensionalPlaceCondition) (hconstInProof_4 : FramePlaceCondition_2) (hexpImpl : PlaceValuationIdentityCondition_7)
     (hderImpl : PlaceDerivationCondition) (frameInProof_104 : Frame k F) (frameInProof_103 : Frame k E)
     (hD : ∀ f : F, frameInProof_103.D (algebraMap F E f) = algebraMap F E (frameInProof_104.D f)) (Q : PlaceImpl k E) :
     frameInProof_103.K Q = (Q.hasDerivAtEqEta F : ℤ) * frameInProof_104.K (Q.finitePlaceEqFinrank F) + Q.hasDerivAtEqEta F - 1 := by
@@ -77,14 +77,14 @@ private theorem addIdentity_1131 (hmul : PlaceValuationIdentityCondition_2) (hco
     rintro rfl
     rw [valuationIdentityEqZero_29] at ht
     exact zero_ne_one ht
-  have hte : Q.valuationIdentity (algebraMap F E t) = Q.hasDerivAtEqEta F := by rw [isDedekindDomainHeightOneSpectrum_8 k F E Q t ht0Impl, ht, mul_one]
+  have hte : Q.valuationIdentity (algebraMap F E t) = Q.hasDerivAtEqEta F := by rw [argumentInProof_385 k F E Q t ht0Impl, ht, mul_one]
   have hpos : 0 < (Q.hasDerivAtEqEta F : ℤ) := by
     have hsum : (Q.finitePlaceEqFinrank F).valuationIdentity t + (Q.finitePlaceEqFinrank F).valuationIdentity t⁻¹ = 0 := by
       rw [← hmul k F _ t t⁻¹ ht0Impl (inv_ne_zero ht0Impl), mul_inv_cancel₀ ht0Impl,
         ← map_one (algebraMap k F)]
       exact hconst k F _ 1 one_ne_zero
     have hinv : Q.valuationIdentity (algebraMap F E t⁻¹) = -(Q.hasDerivAtEqEta F : ℤ) := by
-      rw [isDedekindDomainHeightOneSpectrum_8 k F E Q t⁻¹ (inv_ne_zero ht0Impl)]
+      rw [argumentInProof_385 k F E Q t⁻¹ (inv_ne_zero ht0Impl)]
       have h1 : (Q.finitePlaceEqFinrank F).valuationIdentity t⁻¹ = -1 := by linarith
       rw [h1]
       ring
@@ -151,14 +151,14 @@ private theorem addIdentity_1131 (hmul : PlaceValuationIdentityCondition_2) (hco
   have hSumNonnegIdentity_2 : frameInProof_104.D t ≠ 0 := fun h => hT0Impl (by rw [hD, h, map_zero])
   have hValuationIdentityIdentity_39 : Q.valuationIdentity (frameInProof_103.D (algebraMap F E t)) = Q.hasDerivAtEqEta F * (Q.finitePlaceEqFinrank F).valuationIdentity (frameInProof_104.D t) := by
     rw [hD]
-    exact isDedekindDomainHeightOneSpectrum_8 k F E Q _ hSumNonnegIdentity_2
+    exact argumentInProof_385 k F E Q _ hSumNonnegIdentity_2
   rw [hconstInProof_4 k E frameInProof_103 Q w hw, hconstInProof_4 k F frameInProof_104 _ t ht]
   linear_combination hordT - hValuationIdentityIdentity_39
 
 end Local
 
 theorem hframeFIdentity : FrameConditionPlaceCondition_4 := by
-  intro hsum isDedekindDomainHeightOneSpectrum_8 hAlgebraMapIdentity_33 hconstInProof_4 hframe fIdentity _ hExpEqBy_37 hExpEqBy_39 hmul _ hconst hmem hconstInProof_5 _ k F E
+  intro hsum argumentInProof_385 hAlgebraMapIdentity_33 hconstInProof_4 hframe fIdentity _ hExpEqBy_37 hExpEqBy_39 hmul _ hconst hmem hconstInProof_5 _ k F E
     _ _ _ _ _ _ _ _ _ _
   have : CharZero k := IrreducibleSubmoduleCondition.charZeroInProof (F := F)
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
@@ -177,7 +177,7 @@ theorem hframeFIdentity : FrameConditionPlaceCondition_4 := by
     rw [hA, Derivation.restrictScalars_apply, hDx, map_one]⟩
   have hD : ∀ f : F, frameInProof_103.D (algebraMap F E f) = algebraMap F E (frameInProof_104.D f) := fun f => hA f
   have hloc : ∀ Q : PlaceImpl k E, frameInProof_103.K Q = (Q.hasDerivAtEqEta F : ℤ) * frameInProof_104.K (Q.finitePlaceEqFinrank F) + Q.hasDerivAtEqEta F - 1 :=
-    addIdentity_1131 hmul hconst hmem hconstInProof_5 isDedekindDomainHeightOneSpectrum_8 hconstInProof_4 hExpEqBy_39 hExpEqBy_37 frameInProof_104 frameInProof_103 hD
+    addIdentity_1131 hmul hconst hmem hconstInProof_5 argumentInProof_385 hconstInProof_4 hExpEqBy_39 hExpEqBy_37 frameInProof_104 frameInProof_103 hD
   choose T hT hFactorialIdentity_2 using fun P : PlaceImpl k F => hsum k F E P
   have hU : ∀ Q : PlaceImpl k E, Q ∉ frameInProof_104.K.support.biUnion T → frameInProof_104.K (Q.finitePlaceEqFinrank F) = 0 := by
     intro Q hQ

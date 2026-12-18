@@ -19,10 +19,10 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem famGt_12 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {σ : Type} [Fintype σ] [DecidableEq σ] (r : ℕ) (hr : 1 ≤ r) {q' : ℕ} [NeZero q']
     (F : σ → Fin (r + 1) → FamImpl w (ZMod q')) :
-    CondSuccCondition (FamImpl.smul (10 * r : ℝ≥0)⁻¹ (comapSubmodule (ShiftedCoefficientFamilies.boxInProof_5 fun _ : σ × Fin (r + 1) => q')
+    CondSuccCondition (FamImpl.smul (10 * r : ℝ≥0)⁻¹ (comap (ShiftedCoefficientFamilies.boxInProof_5 fun _ : σ × Fin (r + 1) => q')
         (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : σ × Fin (r + 1) => q'))
-        (FamImpl.productSubmodules fun φ => FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun β : Unit × Fin (r + 1) => F φ β.2))))
-      (FamImpl.productSubmodules fun α : σ × Fin (r + 1) => F α.1 α.2) 0 := by
+        (FamImpl.pi fun φ => FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun β : Unit × Fin (r + 1) => F φ β.2))))
+      (FamImpl.pi fun α : σ × Fin (r + 1) => F α.1 α.2) 0 := by
   classical
   intro X hX
   have hc : (10 * r : ℝ≥0) ≠ 0 :=

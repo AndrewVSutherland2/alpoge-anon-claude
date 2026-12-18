@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.GaloisStablePoints.Points
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.GaloisStablePoints
 
 noncomputable section
 
@@ -73,14 +73,14 @@ open hunitCastNeZero in
 theorem hunitCastNeZero : ArithmeticCondition_237 := by
   intro L F _ _ _ P s r b u η v l hb hu hab hunit a i
   obtain ⟨hvImpl, t, ht, hvl⟩ := hab
-  have hAlgebraMapNeZero : ∀ x : F, 0 ≤ l x := fun x => by
+  have argumentInProof_405 : ∀ x : F, 0 ≤ l x := fun x => by
     exact l.1.nonneg x
   have hp0 : ((P.p l : ℕ) : AlgebraicClosureCarrier) ≠ 0 := Nat.cast_ne_zero.mpr (P.prime l).ne_zero
   have hvp : v ((P.p l : ℕ) : AlgebraicClosureCarrier) < 1 := by
     have h := hvl ((P.p l : ℕ) : F)
     rw [up, map_natCast] at h
     rw [h]
-    exact Real.rpow_lt_one (hAlgebraMapNeZero _) (P.lt l) ht
+    exact Real.rpow_lt_one (argumentInProof_405 _) (P.lt l) ht
   have hS := hu.fin v hvImpl (P.p l) (P.prime l) hvp
   have hinj : Set.InjOn b (Finset.univ : Finset (Fin s)) := hb.inj.injOn
   have hw : ∀ k, v (((P.p l : ℕ) : AlgebraicClosureCarrier) * u a k) < 1 := fun k => hS.unit a k (hunit.1 k)
@@ -111,7 +111,7 @@ theorem hunitCastNeZero : ArithmeticCondition_237 := by
     rw [← hc, hvl] at hlt ⊢
     have hc1 : l c < 1 := lt_of_not_ge fun h1 => (Real.one_le_rpow h1 ht.le).not_gt hlt
     rw [hvl]
-    exact Real.rpow_le_rpow (hAlgebraMapNeZero _) (P.top l c hc1) ht.le
+    exact Real.rpow_le_rpow (argumentInProof_405 _) (P.top l c hc1) ht.le
   have hvalImpl : v (((P.p l : ℕ) : AlgebraicClosureCarrier) * u a i) ≤ v (up (P.π l)) := by
     rw [← Lagrange.eval_interpolate_at_node (fun k => ((P.p l : ℕ) : AlgebraicClosureCarrier) * u a k) hinj
       (Finset.mem_univ i), Polynomial.eval_eq_sum_range]

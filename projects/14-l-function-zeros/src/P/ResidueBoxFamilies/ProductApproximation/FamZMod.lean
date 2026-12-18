@@ -4,10 +4,10 @@ public import P.ResidueBoxFamilies.ProductApproximation.LogLeM
 public import P.ResidueBoxFamilies.ProductApproximation.SwapElim
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.OrderReduction.RationalPointGtSqrt
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.ProductApproximation.FamProductSubmodules
+public import P.ResidueBoxFamilies.ProductApproximation.DistLeAddPi
 public import P.GaloisReductionEstimates.EquivariantFamilies.FamIdentity2
 
 @[expose] public section
@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -31,7 +31,7 @@ def zMod_111 (N : ℕ) {τ : Type} (q : τ → ℕ) :
 
 def famZMod_9 (N : ℕ) {τ : Type} [Fintype τ] [DecidableEq τ] {q : τ → ℕ} [∀ α, NeZero (q α)] (y : FamImpl w (Box q)) :
     FamImpl w (∀ k : τ × Fin N, ZMod (q k.1)) :=
-  FamilyOperations.comapSubmodule (zMod_111 N q) (FamilyOperations.uniqueApplySymmApply (zMod_111 N q)) (famBox_9 N y)
+  FamilyOperations.comap (zMod_111 N q) (FamilyOperations.uniqueApplySymmApply (zMod_111 N q)) (famBox_9 N y)
 
 theorem sqrtIdentity_3 (N M : ℕ) {a : ℝ} (ha : 0 ≤ a) :
     Real.sqrt (∑ _i : Fin N, (a * Real.sqrt M) ^ 2) = a * Real.sqrt ((M * N : ℕ) : ℝ) := by
@@ -97,7 +97,7 @@ theorem exceptionalLeLogHeight {h T Θ : ℝ} (coefficientNormInProof : 1 ≤ T)
 theorem distLeSqrt_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {τ : Type} [Fintype τ] [DecidableEq τ] {P : τ → MatrixInProof}
     {q : τ → ℕ} [∀ α, NeZero (q α)] {D R o ε : ℝ} (N : ℕ) (s : mvPolynomialInProof_2 w sc h η P q D R o ε) (hε0 : 0 ≤ ε)
     (hValueNonneg_21 : 0 ≤ η) (J : ∀ α, w.AtTopMeasureCondition sc (q α) (ofApply h η P α))
-    (sinInProof_4 : CondSuccCondition (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)
+    (sinInProof_4 : CondSuccCondition (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun α => (s.ζ α).toFamImpl)
       (η * Real.sqrt (Fintype.card τ)))
     (X : MixedSampleSpace → ∀ k : τ × Fin N, ZMod (q k.1)) (hX : IsUniformLocal X) :
     dist ((famZMod_9 N s.y).Y X) (w.spanUniv_7 N J fun k ω => X ω k) ≤
@@ -106,23 +106,23 @@ theorem distLeSqrt_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilt
   have hV : IsUniformLocal V :=
     comapGt (boxInProof_12 N (q := q)) _
       (comapGt (FamilyOperations.uniqueApplySymmApply (zMod_111 N q)) X hX)
-  have h1 : dist ((FamImpl.productSubmodules fun _ : Fin N => s.y).Y V)
-      ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V) ≤
+  have h1 : dist ((FamImpl.pi fun _ : Fin N => s.y).Y V)
+      ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V) ≤
         Real.sqrt (∑ _i : Fin N, (ε * Real.sqrt (Fintype.card τ)) ^ 2) :=
-    CondSuccCondition.productSubmodules (fun _ : Fin N => s.isOpenMemTarget) V hV
-  have h2 : dist ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
-      ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V) ≤
+    CondSuccCondition.pi (fun _ : Fin N => s.isOpenMemTarget) V hV
+  have h2 : dist ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
+      ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V) ≤
         Real.sqrt (∑ _i : Fin N, (η * Real.sqrt (Fintype.card τ)) ^ 2) :=
-    CondSuccCondition.productSubmodules (fun _ : Fin N => sinInProof_4) V hV
+    CondSuccCondition.pi (fun _ : Fin N => sinInProof_4) V hV
   have h3 := MeanFixTheory_2.famIdentity_4 N J X hX
   rw [sqrtIdentity_3 N _ hε0] at h1
   rw [sqrtIdentity_3 N _ hValueNonneg_21] at h2
-  change dist ((FamImpl.productSubmodules fun _ : Fin N => s.y).Y V) _ ≤ _
+  change dist ((FamImpl.pi fun _ : Fin N => s.y).Y V) _ ≤ _
   rw [← h3]
-  have ht := dist_triangle ((FamImpl.productSubmodules fun _ : Fin N => s.y).Y V)
-    ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V)
-    ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
-  rw [dist_comm ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V)] at ht
+  have ht := dist_triangle ((FamImpl.pi fun _ : Fin N => s.y).Y V)
+    ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V)
+    ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
+  rw [dist_comm ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V)] at ht
   have e : (ε + η) * Real.sqrt ((Fintype.card τ * N : ℕ) : ℝ) =
       ε * Real.sqrt ((Fintype.card τ * N : ℕ) : ℝ) + η * Real.sqrt ((Fintype.card τ * N : ℕ) : ℝ) := by ring
   rw [e]
@@ -143,8 +143,8 @@ theorem mvPolynomialBound_14 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
       ∀ S Λ em : ℝ, distLeAdd s.y S Λ em → distLeAdd (famZMod_9 N s.y) S (N * Λ) (N * em) := by
   obtain ⟨hScIdentity_24, C₁, addSubgroupLam, -, Hn⟩ := mvPolynomialNonneg_2 hH
   obtain ⟨hPowBound_159, C₂, subringMvPolynomial_2, -, hSqrt_42⟩ := ofApplyGtFam_2 hH
-  obtain ⟨hArtinLSeriesLog, rangeInProof_4⟩ := powBoundInProof_55 10
-  refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), max (max C₁ C₂) 10, fun ce hce => ?_⟩
+  obtain ⟨argumentInProof_273, rangeInProof_4⟩ := powBoundInProof_55 10
+  refine ⟨max hScIdentity_24 (max hPowBound_159 argumentInProof_273), max (max C₁ C₂) 10, fun ce hce => ?_⟩
   obtain ⟨c₁, realInProof_146⟩ := Hn ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, hLeTransLeMaxLeft_5⟩ := hSqrt_42 ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)
   obtain ⟨c₃, hRangeLeTrans⟩ := rangeInProof_4 ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)
@@ -201,8 +201,8 @@ theorem mvPolynomialBound_14 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
     have commuteInProof_56 : R ^ 2 ≤ N := (pow_le_pow_left₀ hR0Impl hRBound_2 2).trans hSqrtEqBy
     have hRT : R ≤ sc.T := by linarith
     have toSInProof := rationalPointGtSqrt hr hRT hLogBound transcendentalZMod s.rat sqrtLog_7 commuteInProof_56 onePoint_30
-    have hPowIdentity_96 := rationalPointComapSubmodule (FamilyOperations.uniqueApplySymmApply (zMod_111 N q))
-      (rationalPointComapSubmodule (boxInProof_12 N (q := q)) toSInProof)
+    have hPowIdentity_96 := rationalPointComap (FamilyOperations.uniqueApplySymmApply (zMod_111 N q))
+      (rationalPointComap (boxInProof_12 N (q := q)) toSInProof)
     refine rationalPoint hPowIdentity_96 ?_ ?_ le_rfl
     · have hkeyImpl := sqrtBound_4 (Nat.cast_nonneg sc.n) (Nat.cast_nonneg (Fintype.card τ)) hLe_50 hNBound_8 hMBound_10 hε0 hSubMemPow
         hONonneg_2 hRpowLeOneOfOneLeOfNonposIdentity_3 (by linarith) hLBound_3
@@ -217,8 +217,8 @@ theorem mvPolynomialBound_14 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
       linarith
   ·
     intro S Λ em hm
-    exact comapSubmodule_4 _ (comapSubmodule_4 _ (ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3.famProductSubmodules (N := N) (F := fun _ => s.y) fun _ => hm))
+    exact distLeAdd_comap _ (distLeAdd_comap _ (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.distLeAdd_pi (N := N) (F := fun _ => s.y) fun _ => hm))
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
 
 end

@@ -96,11 +96,11 @@ private theorem valuationIdentity_237 [CharZero F] {s : K} (hs : Transcendental 
   exact ⟨π, Arithmetic.CurveFunctionFields.CharZeroTranscendentalCondition_11.valuationCondition_17 (ψ ϖ).2 hlt
     (fun h ↦ hValueNonneg_24 (by rw [h, map_zero])) hValuationIdentity, hValuationIdentity⟩
 
-private theorem valuationIdentity_202 {O : ValuationSubring K} {π x : K} (hValueNeZero : π ≠ 0)
+private theorem valuationIdentity_202 {O : ValuationSubring K} {π x : K} (argumentInProof_428 : π ≠ 0)
     (hlt : O.valuation π < 1) (hx : x ∈ O) {a b : ℕ}
     (hab : O.valuation x * O.valuation π ^ b = O.valuation π ^ a) :
     O.valuation x = O.valuation π ^ (a - b) := by
-  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr hValueNeZero
+  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr argumentInProof_428
   have hba : b ≤ a := by
     by_contra h
     have h1 : O.valuation π ^ b < O.valuation π ^ a :=
@@ -148,15 +148,15 @@ private theorem valuationEqAeval_4 [CharZero F] {t : K} (ht : Transcendental F t
   have hDt := (Arithmetic.CurveFunctionFields.CharZeroValuationSubringCondition_15.kaehlerDifferentialDistinct (K := K) ht).1
   have integerInProof_25 : D π = mvPolynomialInProof_99 F K t π := by
     rw [mvPolynomialIdentity_635 ht D hDt π, hD, mul_one]
-  have hValueNeZero : π ≠ 0 := hπ.2.1
-  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr hValueNeZero
+  have argumentInProof_428 : π ≠ 0 := hπ.2.1
+  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr argumentInProof_428
   have hs0 : mvPolynomialInProof_99 F K t π ≠ 0 := by
     intro h0
     apply kaehlerDifferentialNeZero_3 ht hfin hO.1 hπ
     rw [Arithmetic.CurveFunctionFields.CharZeroValuationSubringCondition_15.kaehlerDifferentialEqMvPolynomial ht hDt π, h0, zero_smul]
   obtain ⟨h1, h2⟩ := mvPolynomialAeval_20 finiteDimensionalBas F K t p O π ht hfin hp hO hπ
   have hClosedBallMembership : mvPolynomialInProof_99 F K t π * aeval t p / π ≠ 0 :=
-    div_ne_zero (mul_ne_zero hs0 hq0Impl) hValueNeZero
+    div_ne_zero (mul_ne_zero hs0 hq0Impl) argumentInProof_428
   have hX := Arithmetic.CurveFunctionFields.CharZeroValuationSubringCondition_15.valuationEqOne_10 hClosedBallMembership h1 (by rwa [inv_div])
   rw [← integerInProof_25, hAevalEqPow, map_div₀, map_mul, map_mul, map_pow, hw1, mul_one,
     div_eq_one_iff_eq hv0Impl] at hX
@@ -264,9 +264,9 @@ private theorem eLeFinrank {t : K} (hfin : FiniteDimensional F⟮t⟯ K) {p : F[
     (hw1 : O.valuation w = 1) (hAevalEqPow : aeval t p = π ^ e * w) :
     e ≤ Module.finrank F⟮t⟯ K := by
   classical
-  obtain ⟨hOMembership, hValueNeZero, hiff⟩ := hπ
+  obtain ⟨hOMembership, argumentInProof_428, hiff⟩ := hπ
   have hlt : O.valuation π < 1 := (hiff π hOMembership).mpr ⟨1, O.one_mem, (mul_one π).symm⟩
-  have hValuationLtOne : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr hValueNeZero
+  have hValuationLtOne : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr argumentInProof_428
   have hvp : O.valuation (aeval t p) = O.valuation π ^ e := by
     rw [hAevalEqPow, map_mul, hw1, mul_one, map_pow]
   have hNeInProof : ∀ (c d : F⟮t⟯) (i j : ℕ), c ≠ 0 → d ≠ 0 → i < j → j < e →
@@ -312,7 +312,7 @@ private theorem eLeFinrank {t : K} (hfin : FiniteDimensional F⟮t⟯ K) {p : F[
       · exact hNeInProof _ _ _ _ hgn hgjImpl hl j.2
       · exact (hNeInProof _ _ _ _ hgjImpl hgn hl n.2).symm
     rw [hsum', map_zero, eq_comm, Valuation.zero_iff] at heq
-    exact mul_ne_zero (by exact_mod_cast hgjImpl) (pow_ne_zero _ hValueNeZero) heq
+    exact mul_ne_zero (by exact_mod_cast hgjImpl) (pow_ne_zero _ argumentInProof_428) heq
   simpa using hli.fintype_card_le_finrank
 
 private theorem irreducibleLtOne {t : K} (hfin : FiniteDimensional F⟮t⟯ K)
@@ -338,9 +338,9 @@ private theorem xMemO_3 [CharZero F] {P : F[X][X]} {t y : K} {r : F[X]} (D : Der
   obtain ⟨π, hπ, hValuationIdentity⟩ := valuationIdentity_237 ht hO hOMembership_3 ⟨x₀, hx₀⟩
   obtain ⟨e, w, he, hwO, hw1, hAevalEqPow, hkeyImpl⟩ := valuationEqAeval_4 ht hfin D hD hp valuationInProof_92 hπ
   have hValuation_11 := kaehlerDifferentialNeZero_3 ht hfin hO hπ
-  have hValueNeZero : π ≠ 0 := hπ.2.1
+  have argumentInProof_428 : π ≠ 0 := hπ.2.1
   have hvlt : O.valuation π < 1 := (hπ.2.2 π hπ.1).mpr ⟨1, O.one_mem, (mul_one π).symm⟩
-  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr hValueNeZero
+  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr argumentInProof_428
   suffices he1 : e = 1 by
     subst he1
     rw [pow_one] at hkeyImpl
@@ -425,7 +425,7 @@ private theorem xMemO_3 [CharZero F] {P : F[X][X]} {t y : K} {r : F[X]} (D : Der
     · exact dvd_zero e
     have listHeightLog : h ≠ 0 := by rintro rfl; rw [map_zero] at hDegIdentity_2; exact pow_ne_zero N hv0Impl hDegIdentity_2.symm
     set g := h / π ^ N with hg
-    have hMulEqOne_3 : h = π ^ N * g := by rw [hg, mul_div_cancel₀ _ (pow_ne_zero N hValueNeZero)]
+    have hMulEqOne_3 : h = π ^ N * g := by rw [hg, mul_div_cancel₀ _ (pow_ne_zero N argumentInProof_428)]
     have hg1 : O.valuation g = 1 := by
       rw [hg, map_div₀, hDegIdentity_2, map_pow, div_self (pow_ne_zero _ hv0Impl)]
     have hValuationBound_2 : g ∈ O := (O.valuation_le_one_iff _).mp hg1.le
@@ -448,7 +448,7 @@ private theorem xMemO_3 [CharZero F] {P : F[X][X]} {t y : K} {r : F[X]} (D : Der
     have hLogIdentity_69 : D h ≠ 0 := fun h0 => by
       rw [h0, map_zero, zero_mul] at rationalInProof_3; exact pow_ne_zero N hv0Impl rationalInProof_3.symm
     obtain ⟨a', b', hab'⟩ := hValuationIdentity (D h) hLogIdentity_69
-    have hM := valuationIdentity_202 hValueNeZero hvlt (hBSubsetO _ (hbal h hCardEqBy_2)) hab'
+    have hM := valuationIdentity_202 argumentInProof_428 hvlt (hBSubsetO _ (hbal h hCardEqBy_2)) hab'
     rw [hM, ← pow_add] at rationalInProof_3
     have hMN : a' - b' + e = N :=
       pow_right_injective₀ (zero_lt_iff.mpr hv0Impl) hvlt.ne rationalInProof_3
@@ -494,14 +494,14 @@ private theorem valuationIdentity_19 [CharZero F] {P : F[X][X]} {t y : K} {r : F
   have hSMemO : aeval t s ∈ O := Arithmetic.CurveFunctionFields.CharZeroValuationSubringCondition_15.aevalMemAdjoin hO hOMembership_3 s
   obtain ⟨π, hπ, hValuationIdentity⟩ := valuationIdentity_237 ht hO hOMembership_3 ⟨_, hAevalEqBy_3⟩
   obtain ⟨e, w, he, hwO, hw1, hAevalEqPow, hkeyImpl⟩ := valuationEqAeval_4 ht hfin D hD hp valuationInProof_92 hπ
-  have hValueNeZero : π ≠ 0 := hπ.2.1
+  have argumentInProof_428 : π ≠ 0 := hπ.2.1
   have hvlt : O.valuation π < 1 := (hπ.2.2 π hπ.1).mpr ⟨1, O.one_mem, (mul_one π).symm⟩
-  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr hValueNeZero
+  have hv0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr argumentInProof_428
   set W := w * aeval t s with hW
   have hLeTransIdentity_8 : aeval t (p * s) = π ^ e * W := by rw [map_mul, hAevalEqPow, hW]; ring
   have hW1Impl : O.valuation W = 1 := by rw [hW, map_mul, hw1, hs1, one_mul]
   have hWO : W ∈ O := mul_mem hwO hSMemO
-  refine ⟨e, π, he, ?_, hValueNeZero, hvlt, ?_, ?_, ?_⟩
+  refine ⟨e, π, he, ?_, argumentInProof_428, hvlt, ?_, ?_, ?_⟩
   · rw [hSubringGtMvPolynomial.natDegree_eq]
     exact eLeFinrank hfin hp valuationInProof_92 (fun h => ht ⟨p, hp.ne_zero, h⟩) hπ hw1 hAevalEqPow
   · intro f hf
@@ -511,7 +511,7 @@ private theorem valuationIdentity_19 [CharZero F] {P : F[X][X]} {t y : K} {r : F
     exact hab
   · rw [hLeTransIdentity_8, map_mul, hW1Impl, mul_one, map_pow]
   · intro f m hf hvf
-    have hB0 : π ^ m ≠ 0 := zpow_ne_zero m hValueNeZero
+    have hB0 : π ^ m ≠ 0 := zpow_ne_zero m argumentInProof_428
     set g := f / π ^ m with hg
     have hfg : f = π ^ m * g := by rw [hg, mul_div_cancel₀ _ hB0]
     have hg1 : O.valuation g = 1 := by
@@ -520,7 +520,7 @@ private theorem valuationIdentity_19 [CharZero F] {P : F[X][X]} {t y : K} {r : F
     have hr' : aeval t (derivative (p * s)) = D (aeval t (p * s)) := by
       rw [Derivation.map_aeval, hD, smul_eq_mul, mul_one]
     have hbal : D (π ^ m) = (m : K) * (π ^ m * π⁻¹) * D π := by
-      rw [Derivation.leibniz_zpow, zpow_sub_one₀ hValueNeZero, zsmul_eq_mul, smul_eq_mul]
+      rw [Derivation.leibniz_zpow, zpow_sub_one₀ argumentInProof_428, zsmul_eq_mul, smul_eq_mul]
       ring
     obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
     have he0 : ((e' + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr e'.succ_ne_zero
@@ -548,8 +548,8 @@ private theorem valuationIdentity_19 [CharZero F] {P : F[X][X]} {t y : K} {r : F
         exact lt_of_le_of_lt ((mul_le_of_le_one_left' ((O.valuation_le_one_iff _).mpr hByIdentity_809)).trans
           hWleImpl) hvlt
     rw [hAevalIdentity_178, map_mul, map_zpow₀, ← hvf]
-    have rEqZero : O.valuation f ≠ 0 := (Valuation.ne_zero_iff _).mpr hf
-    exact mul_lt_of_lt_one_right (zero_lt_iff.mpr rEqZero) hlt1
+    have argumentInProof_438 : O.valuation f ≠ 0 := (Valuation.ne_zero_iff _).mpr hf
+    exact mul_lt_of_lt_one_right (zero_lt_iff.mpr argumentInProof_438) hlt1
 
 end DivEqOfEqMulMemToSubalgebraTheory
 

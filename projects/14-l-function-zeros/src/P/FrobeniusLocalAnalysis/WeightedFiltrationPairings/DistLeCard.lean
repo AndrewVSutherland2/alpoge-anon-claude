@@ -59,7 +59,7 @@ theorem matrixLeMul_19 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComp
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem distLeCard_22 (w : QuantitativeImpl.PairMemDomUpperData L) {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Type}
+theorem distLeCard_22 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Type}
     [∀ i, Fintype (Γ i)] [∀ i, DecidableEq (Γ i)] (X : ∀ i, MixedSampleSpace → Γ i) (hX : IsUniformLocal (fun o i => X i o))
     (a b c : ν → w.W.M.F) (K ε : ℝ) (ha : ∀ i, IsPolarToInvariants (a i)) (hb : ∀ i, IsPolarToInvariants (b i)) (hc : ∀ i, IsPolarToInvariants (c i))
     (hfaImpl : ∀ i, IsFixedByStabilizer (X i) (a i)) (hfb : ∀ i, IsFixedByStabilizer (X i) (b i)) (hfc : ∀ i, IsFixedByStabilizer (X i) (c i))

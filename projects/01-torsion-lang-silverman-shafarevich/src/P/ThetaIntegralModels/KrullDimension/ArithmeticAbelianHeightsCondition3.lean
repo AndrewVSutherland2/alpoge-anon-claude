@@ -1,5 +1,5 @@
 module
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 
 @[expose] public section
 

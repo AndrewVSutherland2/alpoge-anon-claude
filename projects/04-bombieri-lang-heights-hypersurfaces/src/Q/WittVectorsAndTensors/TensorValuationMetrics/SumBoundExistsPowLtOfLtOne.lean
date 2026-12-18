@@ -70,7 +70,7 @@ lemma posEqLoc {H : Type} [Fintype H] [AddCommGroup H] {D : ℕ} (hD : 0 < D) (g
       if S j then some ⟨finrankLeMinpoly (fun i => S i ∧ loc i = loc j) j % D, Nat.mod_lt _ hD⟩ else none
     let sMemMul := fun j => loc j + (existsFull j).elim 0 g
     obtain ⟨μ, hμ⟩ : ∃ μ : ℝ, μ = (∑ u, (γ u : ℝ)) / card H := ⟨_, rfl⟩
-    have valueNeZero_2 : 0 ≤ μ := by rw [hμ]; positivity
+    have argumentInProof_443 : 0 ≤ μ := by rw [hμ]; positivity
     obtain ⟨pos, mv, a1, a2, a3, a4Impl, ackBound_2⟩ := ih J sMemMul fun j =>
       S j ∧ ⌈μ⌉₊ + D ≤ finrankLeMinpoly (fun i => S i ∧ sMemMul i = sMemMul j) j
     have b1Impl : ∀ u p, (#{j | loc j = u ∧ existsFull j = some p} : ℝ) ≤ γ u / D + 1 := fun u p => by
@@ -146,7 +146,7 @@ lemma posEqLoc {H : Type} [Fintype H] [AddCommGroup H] {D : ℕ} (hD : 0 < D) (g
         · obtain rfl : sMemMul j = v := (this fun h => e h.2).symm.trans hj.2
           exact .inl ⟨hj.1, rfl, not_le.1 e⟩
       have k2Impl := mul_le_mul_of_nonneg_left (hPowIdentity_294 _ μ (D + 1) _ (Nat.cast_nonneg _) (((Nat.cast_le (α := ℝ)).2 k).trans (by
-        rw [Nat.cast_add, Nat.cast_add]; exact add_le_add_left (by linarith [Nat.ceil_lt_add_one valueNeZero_2]) _))) H0.le
+        rw [Nat.cast_add, Nat.cast_add]; exact add_le_add_left (by linarith [Nat.ceil_lt_add_one argumentInProof_443]) _))) H0.le
       have k3 := (ackBound_2 v).trans (add_le_add_left (mul_le_mul_of_nonneg_left ((le_of_eq (by congr!)).trans b3Impl)
         (by positivity)) _)
       replace k3 := (le_of_eq (by congr!) : card H * (#{j | (S j ∧ ⌈μ⌉₊ + D ≤

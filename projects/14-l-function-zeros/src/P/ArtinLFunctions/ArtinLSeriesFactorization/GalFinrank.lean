@@ -53,7 +53,7 @@ theorem powIdentity_660 (a b j n : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b)
     simp only [Nat.cast_pow, Real.log_pow] at h
     push_cast at h
     exact h
-  have differentiableOnEqExp : ((j : ℂ) + 1) * Complex.log (a : ℂ) = ((n : ℂ) + 1) * Complex.log (b : ℂ) := by
+  have argumentInProof_397 : ((j : ℂ) + 1) * Complex.log (a : ℂ) = ((n : ℂ) + 1) * Complex.log (b : ℂ) := by
     rw [← Complex.ofReal_natCast a, ← Complex.ofReal_natCast b,
       ← Complex.ofReal_log (Nat.cast_nonneg a), ← Complex.ofReal_log (Nat.cast_nonneg b)]
     exact_mod_cast congrArg (fun r : ℝ => (r : ℂ)) hR
@@ -61,11 +61,11 @@ theorem powIdentity_660 (a b j n : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b)
   have hb0Impl : (b : ℂ) ≠ 0 := by exact_mod_cast (by omega : b ≠ 0)
   rw [Complex.cpow_def_of_ne_zero ha0, Complex.cpow_def_of_ne_zero hb0Impl]
   congr 1
-  linear_combination (-s) * differentiableOnEqExp
+  linear_combination (-s) * argumentInProof_397
 
-theorem artinLSeriesAsIdeal (w : HeightOneSpectrum (𝓞 E)) (k : ℕ) :
+theorem idealGalNcard_const_one (w : HeightOneSpectrum (𝓞 E)) (k : ℕ) :
     idealGalNcard (K := E) (L := E) (fun _ => (1 : ℂ)) w k = 1 := by
-  have hfin := ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory.asIdealIsMaximal (K := E) (L := E) w k
+  have hfin := ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory.asIdealIsMaximal (K := E) (L := E) w k
   have hNeInProof : (idealGal (K := E) (L := E) w k).Nonempty := by
     refine ⟨(w.asIdeal, 1), w.isPrime, ?_, fun y => ?_⟩
     · ext x
@@ -88,9 +88,9 @@ theorem artinLSeriesAsIdeal (w : HeightOneSpectrum (𝓞 E)) (k : ℕ) :
 
 open scoped Classical in
 theorem galFinrank_2 [IsGalois F E] {s : ℂ} (hs : 1 < s.re) :
-    artinLSeries_6 (L := E) (fun x : Gal(E/F) => if x = 1 then (Module.finrank F E : ℂ) else 0) s =
-      artinLSeries_6 (K := E) (L := E) (fun _ => (1 : ℂ)) s := by
-  have ht := (ArtinLSeries.GalIsDedekindDomainTheory.summableInProof (K := E) (L := E) (fun _ => (1 : ℂ)) hs).hasSum
+    logArtinLSeries (L := E) (fun x : Gal(E/F) => if x = 1 then (Module.finrank F E : ℂ) else 0) s =
+      logArtinLSeries (K := E) (L := E) (fun _ => (1 : ℂ)) s := by
+  have ht := (ArtinLSeries.LogEulerProduct.summableInProof (K := E) (L := E) (fun _ => (1 : ℂ)) hs).hasSum
   let below : HeightOneSpectrum (𝓞 E) → HeightOneSpectrum (𝓞 F) := fun w =>
     (asIdealIdentity (F := F) w).choose
   have hbelow : ∀ w : HeightOneSpectrum (𝓞 E),
@@ -100,11 +100,11 @@ theorem galFinrank_2 [IsGalois F E] {s : ℂ} (hs : 1 < s.re) :
     (below valuationSubringInProof_3.1,
       Nat.log (Ideal.absNorm (below valuationSubringInProof_3.1).asIdeal) (Ideal.absNorm valuationSubringInProof_3.1.asIdeal ^ (valuationSubringInProof_3.2 + 1)) - 1)
   have key := ht.tsum_fiberwise π
-  have hR : artinLSeries_6 (K := E) (L := E) (fun _ => (1 : ℂ)) s =
+  have hR : logArtinLSeries (K := E) (L := E) (fun _ => (1 : ℂ)) s =
       ∑' c, ∑' b : ↑(π ⁻¹' {c}), idealAbsNorm_4 (K := E) (L := E) (fun _ => (1 : ℂ)) s b :=
     key.tsum_eq.symm
   rw [hR]
-  unfold artinLSeries_6
+  unfold logArtinLSeries
   refine tsum_congr fun c => ?_
   obtain ⟨v, n⟩ := c
   have hv2Impl : 2 ≤ Ideal.absNorm v.asIdeal := idealBound_48 v
@@ -135,7 +135,7 @@ theorem galFinrank_2 [IsGalois F E] {s : ℂ} (hs : 1 < s.re) :
       simp only [π, hc]
       rw [hN, Nat.log_pow hv1, Nat.add_sub_cancel]
   have hfin : F'.Finite := by
-    refine ((ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory.heightOneSpectrumEqAsIdeal_3 E v).prod (Set.finite_Iio (n + 1))).subset ?_
+    refine ((ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory.heightOneSpectrumEqAsIdeal_3 E v).prod (Set.finite_Iio (n + 1))).subset ?_
     rintro ⟨w, k⟩ ⟨hwv, hN⟩
     refine ⟨hwv, ?_⟩
     obtain ⟨f, hf1, hf⟩ := idealIdentity_117 w v hwv
@@ -178,7 +178,7 @@ theorem galFinrank_2 [IsGalois F E] {s : ℂ} (hs : 1 < s.re) :
   refine finsum_mem_congr rfl (fun b hb => ?_)
   have hc := powIdentity_660 (Ideal.absNorm b.1.asIdeal) (Ideal.absNorm v.asIdeal) b.2 n
     (idealBound_48 _) hv2Impl hb.2 s
-  simp only [idealAbsNorm_4, artinLSeriesAsIdeal]
+  simp only [idealAbsNorm_4, idealGalNcard_const_one]
   rw [hc]
   push_cast
   ring

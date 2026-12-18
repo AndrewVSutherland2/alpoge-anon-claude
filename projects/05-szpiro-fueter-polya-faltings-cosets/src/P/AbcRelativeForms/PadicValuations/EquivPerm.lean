@@ -48,7 +48,7 @@ theorem finitePlaceLeLog [IsGalois ℚ L] (hT : NumberFieldIsGaloisCondition_17)
       (∑ a, (maxInProof_10 (pMemIdeal w q) (σ (A a) x₀) - dimInProof (P (A a)) q x₀) - pMemIdeal w q (Matrix.of fun a => g (A a)).det) *
           Real.log q - (if q ≤ Nat.card (L ≃ₐ[ℚ] L) then 2 * (s + 1) * (Nat.card (L ≃ₐ[ℚ] L) : ℝ) else 0) ≤
         (-pMemIdeal w q (matrixDependent ζ (fun i => σ i x₀) g H) - valuationInProof_6 ζ (fun i => σ i x₀) w H) * Real.log q := by
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_natCast_nonneg q
   split_ifs with hq
   · obtain ⟨differentiableOnIdentity, c, hc, hab⟩ := logEqMul_2 hw
     obtain ⟨H, hH, hJImpl, hle⟩ := hC L ζ (fun i => σ i x₀) g A differentiableOnIdentity hG.ne hΔ
@@ -74,8 +74,8 @@ theorem finitePlaceLeLog [IsGalois ℚ L] (hT : NumberFieldIsGaloisCondition_17)
       (Real.log_le_self (Nat.cast_nonneg q)).trans (by exact_mod_cast hq)
     have h3 : (d : ℝ) ≤ Nat.card (L ≃ₐ[ℚ] L) := by exact_mod_cast hd
     rw [Finset.sum_sub_distrib]
-    nlinarith [mul_le_mul_of_nonneg_right key differentiableOnEqExp, mul_nonneg hLogNonneg_2 differentiableOnEqExp,
-      mul_le_mul_of_nonneg_right (valuationLeOne_21 ζ (fun i => σ i x₀) w H) differentiableOnEqExp,
+    nlinarith [mul_le_mul_of_nonneg_right key argumentInProof_397, mul_nonneg hLogNonneg_2 argumentInProof_397,
+      mul_le_mul_of_nonneg_right (valuationLeOne_21 ζ (fun i => σ i x₀) w H) argumentInProof_397,
       mul_le_mul_of_nonneg_left (h1.trans h3) hs, mul_le_mul_of_nonneg_left h2 hs]
   · have hq' := not_le.1 hq
     obtain ⟨γ, hγ⟩ := hT L w q hw hq'
@@ -90,7 +90,7 @@ theorem finitePlaceLeLog [IsGalois ℚ L] (hT : NumberFieldIsGaloisCondition_17)
       (fun i => ⟨by have := hpos i; omega, hI L F (σ i) w (P i) q γ hw hγ (hP i).valuationIffMaximalIdeal x₀⟩) hΔ
     refine ⟨H, ⟨hw, hJImpl, fun a => (hH a).2, fun h => absurd h hq, fun _ => ⟨γ, _, hγ, hA, fun a => (hH a).1⟩⟩, ?_⟩
     rw [sub_zero]
-    refine mul_le_mul_of_nonneg_right ?_ differentiableOnEqExp
+    refine mul_le_mul_of_nonneg_right ?_ argumentInProof_397
     have hLogNonneg_2 : ∀ i, dimInProof (P i) q x₀ =
         if w.valuation L (σ i x₀) = 1 ∧ w.valuation L (1 - σ i x₀) = 1 then
           1 - 1 / (((valuationIdentity (P i) (q : F)).toNat : ℕ) : ℝ) else 1 := fun i => by

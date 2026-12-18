@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.ConeBound
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.PowLeMatrix
 public import P.GaloisPrimeEstimates.ScaleParameters.DistLeAdd2
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.DistBound
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
@@ -141,10 +141,10 @@ theorem PairMemDomUpperData.distLeCard_6 {a : σ → ℕ → ℝ → ℝ≥0} (J
         ring
 
 theorem PairMemDomUpperData.cardLeMatrix_5 {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (q α) (a α)) {s : σ → ℝ≥0} {s₀ : ℝ≥0}
-    (hs : ∀ α, s α ≤ s₀) (X : ∀ α, MixedSampleSpace → ZMod (q α)) (hX : ∀ α, IsUniformLocal (X α)) (B : FamElimInrDepNilData)
+    (hs : ∀ α, s α ≤ s₀) (X : ∀ α, MixedSampleSpace → ZMod (q α)) (hX : ∀ α, IsUniformLocal (X α)) (B : RenamedBlock)
     (hB : radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2) :
     -(∑ α, (s α : ℝ) * rangeIoi_2 sc.n (a α)) - Fintype.card σ * s₀ * (100 * sc.e * sc.T ^ 2) ≤
-      conePairing (w.spanUniv_6 J s X) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+      conePairing (w.spanUniv_6 J s X) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
   unfold PairMemDomUpperData.spanUniv_6
   refine le_trans ?_ (matrixBound_11 _ _ _)
   have hK : 0 ≤ 100 * sc.e * sc.T ^ 2 := by
@@ -156,7 +156,7 @@ theorem PairMemDomUpperData.cardLeMatrix_5 {a : σ → ℕ → ℝ → ℝ≥0} 
         simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_sub_distrib, mul_sub, mul_neg,
           Finset.sum_neg_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
-    _ ≤ ∑ α, conePairing (s α • (J α).Y (X α)) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+    _ ≤ ∑ α, conePairing (s α • (J α).Y (X α)) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
         refine Finset.sum_le_sum fun α _ => ?_
         rw [matrixIdentity_4]
         have h1 := PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 w (J α) (hX α) B hB

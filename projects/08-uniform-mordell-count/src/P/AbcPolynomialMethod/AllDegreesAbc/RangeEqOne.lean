@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition2
 import Q.WittVectorsAndTensors.WittAuxiliaryPolynomial.ArithmeticAction
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 section surjectiveEqCoeff
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
@@ -103,4 +103,4 @@ theorem rangeEqOne {m : A} {n : ℕ} (hm : m ^ n = 0) (k : ℕ) :
 
 end binomial
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

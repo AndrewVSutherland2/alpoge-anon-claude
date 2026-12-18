@@ -7,7 +7,7 @@ namespace Arithmetic.Parshin.LatticeChernInequality
 open Module FunctionFieldCurves IntermediateField MvPolynomial
 open scoped NNReal Classical Pointwise MonomialOrder
 
-def ContainsSpecialLinearImpl : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t _ B => ∀ P, 0 < B P P → 0 < B (ringHomBound K t) P → EffectiveFormImpl L Ω P
+def EffectiveOfPosSelfIntersection : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t _ B => ∀ P, 0 < B P P → 0 < B (ringHomBound K t) P → IsEffective L Ω P
 
 def ConeFintypeDecEqLabelData : Prop := IsFormCondition fun _ _ K _ _ _ _ _ t _ B => ∀ D, B (ringHomBound K t) D = 0 → B D D ≤ 0
 
@@ -62,7 +62,7 @@ def CardCondition_66 : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t x B => Mon
 def SubmoduleFinrankCondition_10 : Prop := ArithmeticCondition_674 fun _ _ K W _ _ _ _ _ _ _ t _ B _ _ c ch => (∀ A : Submodule K W,
   finrank K W * B (ringHomBound K t) (c A) ≤ finrank K A * B (ringHomBound K t) (c ⊤)) → finrank K W * ch ⊤ ≤ B (c ⊤) (c ⊤)
 
-def CountImpl : Prop := ∀ a b c u v C : ℝ, 0 < 3 * a + c → 0 < u → v < u → ∃ m k : ℕ, 0 < m ∧ k ≤ m ∧ ∃ s : ℝ,
+def ExistsLargeQuadraticSum : Prop := ∀ a b c u v C : ℝ, 0 < 3 * a + c → 0 < u → v < u → ∃ m k : ℕ, 0 < m ∧ k ≤ m ∧ ∃ s : ℝ,
   (s = 1 ∨ s = -1) ∧ (∀ j : ℕ, j ≤ k → C ≤ s * m * u + (2 * j - m) * v) ∧ C * (m + 1) * (k + 1) <
     ∑ j ∈ Finset.range (k + 1), (m ^ 2 * a + 2 * s * m * (2 * j - m) * b + (2 * j - m) ^ 2 * c)
 
@@ -74,21 +74,21 @@ def MonomialOrderBasisCondition_4 : Prop := IsFormCondition fun L Ω K _ _ _ _ _
 
 def FinrankSubmoduleCondition_3 : Prop := ArithmeticCondition_674 fun L Ω K W _ _ _ _ _ _ _ t _ B _ _ c ch => ∀ X, finrank K W = 2 → 0 < B (ringHomBound K t) X →
   B (c ⊤) (c ⊤) - 2 * ch ⊤ < 12 * B X X → ∃ m : ℕ, 0 < m ∧ ∃ l : Fin m → Submodule K W, (∀ i, finrank K (l i) = 1) ∧
-    (EffectiveFormImpl L Ω (∑ i, c (l i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ - X)) ∨
-      EffectiveFormImpl L Ω (∑ i, c (l i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ + X)))
+    (IsEffective L Ω (∑ i, c (l i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ - X)) ∨
+      IsEffective L Ω (∑ i, c (l i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ + X)))
 
 def SubmoduleFinrankCondition_9 : Prop := ArithmeticCondition_674 fun L Ω K W _ _ _ _ _ _ _ t x B G D c _ => ValFrameCondition L t x G D → ∀ (l : Submodule K W) P,
-  finrank K l = 1 → EffectiveFormImpl L Ω (c l - P) → 0 < B (ringHomBound K t) P → B P P ≤ 0
+  finrank K l = 1 → IsEffective L Ω (c l - P) → 0 < B (ringHomBound K t) P → B P P ≤ 0
 
 def BasisEffectiveFormCondition : Prop := ArithmeticCondition_674 fun L Ω K W _ _ _ _ _ _ _ _ _ B G D c _ => ∀ (ρ : ℕ) (e : Basis (Fin ρ) K W) M H,
-  HermiteCondition L Ω G e M → (∀ i, 0 ≤ B H (M i - D)) → (∀ E, EffectiveFormImpl L Ω E → 0 ≤ B H E) → ∀ A, B H (c A) ≤ B H (c ⊤)
+  HermiteCondition L Ω G e M → (∀ i, 0 ≤ B H (M i - D)) → (∀ E, IsEffective L Ω E → 0 ≤ B H E) → ∀ A, B H (c A) ≤ B H (c ⊤)
 
 def BasisMonomialOrderCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ _ _ => ∀ (W : Type) [AddCommGroup W] [Module K W] (ρ : ℕ)
   (G : Finset W) (e : Basis (Fin ρ) K W) (o : monomialOrder (Fin ρ)) M, (∀ i j, FinsuppSingleCondition o i j ↔ i < j) →
     (BoundCondition L Ω G e M ↔ MvPolynomialReflMoveIntegerCases L Ω o G e M) ∧ (MvPolynomialReflMoveIntegerCases L Ω o G e M → Submodule.span K (G : Set W) = ⊤)
 
-def ContainsSpecialLinearCondition_6 : Prop := FiniteDimensionalSubalgebraCondition → PrimeSubfieldCondition_3 → ContainsSpecialLinearImpl
-def ContainsSpecialLinearSubCondition_5 : Prop := SubfieldWittVectorCondition → ContainsSpecialLinearImpl → ConeFintypeDecEqLabelData
+def ContainsSpecialLinearCondition_6 : Prop := FiniteDimensionalSubalgebraCondition → PrimeSubfieldCondition_3 → EffectiveOfPosSelfIntersection
+def ContainsSpecialLinearSubCondition_5 : Prop := SubfieldWittVectorCondition → EffectiveOfPosSelfIntersection → ConeFintypeDecEqLabelData
 def SubMatrixCondition_3 : Prop := Sub → SubmoduleSpanCondition_38
 def GeneratorsConditionCondition : Prop := FiniteDimensionalSubalgebraCondition → SubmoduleSpanCondition_38 → ImpCongrRightData → AddSubgroupSubmoduleCondition → TopologicalSpaceLinearIndependent
 def MatrixBaseCondition_3 : Prop := SubmoduleSpanCondition_35 → TopologicalSpaceLinearIndependent → SubmoduleSpanCondition_40
@@ -100,10 +100,10 @@ def FilterConditionCondition_3 : Prop := Base → ProjectiveVarietiesCondition_2
 def CharZeroValuationSubringCondition_6 : Prop := Base → ProjectiveVarietiesCondition_2 → FilterCondition → MatrixDerivationCondition
 def CardConditionMatrixCondition : Prop := SubfieldWittVectorCondition → CardCondition_30 → PrimeSubfieldCondition_3 → CardCondition_66
 def MatrixCardConditionCondition : Prop := SubfieldWittVectorCondition → FiniteDimensionalSubalgebraCondition → SubmoduleSpanCondition_35 → MatrixInProof_2 → MonomialOrderBasisCondition_3 → MatrixDerivationCondition → BasisOverCondition → CardCondition_66 → SubmoduleFinrankCondition_10
-def LiftCountCondition : Prop := CountImpl
-def CountMatrixCondition : Prop := CountImpl → PrimeSubfieldCondition_3 → MonomialOrderBasisCondition_4
+def LiftCountCondition : Prop := ExistsLargeQuadraticSum
+def CountMatrixCondition : Prop := ExistsLargeQuadraticSum → PrimeSubfieldCondition_3 → MonomialOrderBasisCondition_4
 def MatrixContainsSpecialLinearCondition_5 : Prop := FiniteDimensionalSubalgebraCondition → SubmoduleSpanCondition_35 → MatrixInProof_2 → MonomialOrderBasisCondition_3 → MatrixDerivationCondition → MonomialOrderBasisCondition → MonomialOrderBasisCondition_4 → FinrankSubmoduleCondition_3
-def ContainsSpecialLinearCondition_12 : Prop := SubmoduleSpanCondition_35 → ContainsSpecialLinearImpl → SubmoduleFinrankCondition_9
+def ContainsSpecialLinearCondition_12 : Prop := SubmoduleSpanCondition_35 → EffectiveOfPosSelfIntersection → SubmoduleFinrankCondition_9
 def ArithmeticCondition_240 : Prop := SubmoduleSpanCondition_35 → BasisEffectiveFormCondition
 def ArithmeticCondition_291 : Prop := BasisMonomialOrderCondition
 def ArithmeticCondition_206 : Prop := FiniteDimensionalSubalgebraCondition → SubmoduleSpanCondition_35 → BasisMonomialOrderCondition → BasisSubmoduleCondition

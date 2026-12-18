@@ -4,7 +4,7 @@ namespace Arithmetic.HeightTransfer
 
 open MvPolynomial V.EffectiveForm
 
-theorem AbcRelativeFixedDegreeCondition.dimEqZero {F : Type} [Field F] {M : ℕ} (y : Fin (M + 1) → F) (hy : y 0 = 1) :
+theorem SiteSpecialisationOfTuple.dimEqZero {F : Type} [Field F] {M : ℕ} (y : Fin (M + 1) → F) (hy : y 0 = 1) :
     ∃ (d : ℕ) (z : Fin (d + 2) → F) (α : Fin (M + 1) → Fin (d + 2)), d ≤ M ∧ Function.Injective z ∧ z 0 = 0 ∧ z 1 = 1 ∧
       z ∘ α = y ∧ ∀ a ≠ 0, ∃ b, α b = a := by
   classical
@@ -37,9 +37,9 @@ theorem AbcRelativeFixedDegreeCondition.dimEqZero {F : Type} [Field F] {M : ℕ}
   suffices ∃ b, y b = z a.succ from this.imp fun b hb => hz ((hα b).trans hb)
   exact Fin.cases ⟨0, hy⟩ (fun j => ((hS _).1 (hw j)).2.2) a
 
-theorem idxBasis : AbcRelativeFixedDegreeCondition := by
+theorem idxBasis : SiteSpecialisationOfTuple := by
   intro G G' h g M F _ _ y hM hy
-  obtain ⟨d, z, α, hd, hz, h₀, h₁, rfl, gEqInl⟩ := AbcRelativeFixedDegreeCondition.dimEqZero y hy
+  obtain ⟨d, z, α, hd, hz, h₀, h₁, rfl, gEqInl⟩ := SiteSpecialisationOfTuple.dimEqZero y hy
   obtain ⟨s, X, a, b, c, sp, ne⟩ := h g d F z (by omega) hz h₀ h₁
   have idx : ∀ i, X.T i ≠ 0 := fun i e => X.basis.1.ne_zero i (by simp [e, X.zero])
   choose T hT using fun i => gEqInl _ (idx i)

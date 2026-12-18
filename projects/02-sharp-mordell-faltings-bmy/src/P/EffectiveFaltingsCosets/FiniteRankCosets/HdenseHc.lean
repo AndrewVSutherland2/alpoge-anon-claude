@@ -233,7 +233,7 @@ theorem hdenseHc : CorollariesLogCotangentCondition_25 := by
       hsatImpl S.E O hT₄ n x _ y hn (LogForms.Point.repInProof x) hy ⟨o, ho, hyo, hyr⟩⟩
     exact (hH _).1 (H.nsmul_mem ((hH x).2 isIntegralInProof_186) m)
   have hR' : n₀ * R.natAbs.factorial ≠ 0 := mul_ne_zero hn₀ (Nat.factorial_ne_zero _)
-  have hFilterIdentity_4 : S.StepSubmoduleSystemCondition P P := by
+  have hFilterIdentity_4 : S.SatisfiesLogFormRelations P P := by
     refine hValueNonneg_31 _ hR' S K P hgen S₀ hHclosed_2 hHclosed F hF T A₃ hSumIdentity_5 fun x hx => ⟨fun τ hτ' => ?_, fun O hO =>
       hint O hO x (hAdiv x (hAbsOfPos_2 hx.1)) _⟩
     rw [map_nsmul, ← smul_sub, mul_smul]

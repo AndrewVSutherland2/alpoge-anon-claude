@@ -59,10 +59,10 @@ lemma logLtExp {F : Type} [Field F] [NumberField F] (P : FinitePlacePrimePrimeDa
     l ((P.p l : F) ^ (⌊κ / Real.log (P.p l)⌋₊ + 1)) < Real.exp (-κ) ∧
       ((⌊κ / Real.log (P.p l)⌋₊ + 1 : ℕ) : ℝ) * Real.log (P.p l) ≤ κ + dNotMemAdjoin l := by
   have hp1 : (1 : ℝ) < P.p l := by exact_mod_cast (P.prime l).one_lt
-  have differentiableOnEqExp : 0 < Real.log (P.p l) := Real.log_pos hp1
+  have argumentInProof_397 : 0 < Real.log (P.p l) := Real.log_pos hp1
   set k := ⌊κ / Real.log (P.p l)⌋₊ + 1 with hk
   have hlt : κ < k * Real.log (P.p l) := by
-    rw [← div_lt_iff₀ differentiableOnEqExp, hk]
+    rw [← div_lt_iff₀ argumentInProof_397, hk]
     push_cast
     exact Nat.lt_floor_add_one _
   constructor
@@ -76,7 +76,7 @@ lemma logLtExp {F : Type} [Field F] [NumberField F] (P : FinitePlacePrimePrimeDa
       _ = Real.exp (-(k * Real.log (P.p l))) := by rw [← Real.exp_nat_mul]; ring_nf
       _ < Real.exp (-κ) := Real.exp_lt_exp.2 (neg_lt_neg hlt)
   · have hfl : (⌊κ / Real.log (P.p l)⌋₊ : ℝ) ≤ κ / Real.log (P.p l) :=
-      Nat.floor_le (div_nonneg hκ differentiableOnEqExp.le)
+      Nat.floor_le (div_nonneg hκ argumentInProof_397.le)
     rw [hk]
     push_cast
     calc ((⌊κ / Real.log (P.p l)⌋₊ : ℝ) + 1) * Real.log (P.p l)

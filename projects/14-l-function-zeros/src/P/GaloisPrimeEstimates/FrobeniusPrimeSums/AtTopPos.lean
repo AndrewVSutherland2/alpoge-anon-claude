@@ -50,8 +50,8 @@ theorem finrankFinrankPos_21 : AtTopIccCondition (identityFrobeniusPrimes L) := 
   have hη : 1 / A / Real.log x = 1 / (A * Real.log x) := by rw [div_div]
   rw [hLogEqMulDivAssoc] at h2
   rw [hη] at h4
-  set φ₁ := ∑' m, dedekindZetaInProof L ε m
-  set φ₂ := ∑' m, dedekindZetaInProof L (M * ε) m
+  set φ₁ := ∑' m, splitPrimeTerm L ε m
+  set φ₂ := ∑' m, splitPrimeTerm L (M * ε) m
   have hMeasureLeAdd : Real.log (1 / (M * ε)) = Real.log (1 / ε) - Real.log M := by
     rw [show 1 / (M * ε) = (1 / ε) / M by field_simp, Real.log_div (by positivity) hM0Impl.ne']
   have hdiff : 3 ≤ φ₁ - φ₂ := by

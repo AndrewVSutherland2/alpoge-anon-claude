@@ -41,12 +41,12 @@ theorem abc_of_logRadicalBoundAbove : NaturalInequalityAtOfLogRadicalBound := by
       have hidImpl : (1 + 1 / ((n : ℝ) + 1)) * (1 - 1 / ((n : ℝ) + 2)) = 1 := by
         field_simp
         ring
-      have differentiableOnEqExp : Real.log c ≤ (1 + 1 / ((n : ℝ) + 1)) * Real.log R :=
+      have argumentInProof_397 : Real.log c ≤ (1 + 1 / ((n : ℝ) + 1)) * Real.log R :=
         calc Real.log c = (1 + 1 / ((n : ℝ) + 1)) * ((1 - 1 / ((n : ℝ) + 2)) * Real.log c) := by
               rw [← mul_assoc, hidImpl, one_mul]
           _ ≤ _ := mul_le_mul_of_nonneg_left h.le (by linarith)
       rw [← Real.log_le_log_iff hc0 (by positivity), Real.log_rpow (by positivity)]
-      exact differentiableOnEqExp
+      exact argumentInProof_397
   rcases hc with hc | hc
   · calc (c : ℝ) ≤ 1 * (R : ℝ) ^ (1 + 1 / ((n : ℝ) + 1)) := by rw [one_mul]; exact hc
       _ ≤ _ := by gcongr

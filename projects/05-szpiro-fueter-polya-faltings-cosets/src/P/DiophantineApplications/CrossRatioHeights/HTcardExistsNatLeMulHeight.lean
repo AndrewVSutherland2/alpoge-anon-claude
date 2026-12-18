@@ -36,7 +36,7 @@ theorem hTcardExistsNatLeMulHeight : ArithmeticExplicitInequalities_18 := by
   have h1 := hDL F _ hIsIntegralEqBy_2 (intermediateFieldEqTop_16 F _ n hn hSubfieldEqTop)
   have h2 := polynomialInProof_117 F ((n : F) * ∑ t ∈ T, (c t : F) * t)
   have hdisc : 0 < |(discr F : ℝ)| := abs_pos.2 (Int.cast_ne_zero.2 (discr_ne_zero F))
-  have differentiableOnEqExp := (log_le_log hdisc h1).trans h2
+  have argumentInProof_397 := (log_le_log hdisc h1).trans h2
   subst hd
   have hd1Impl : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hJ0Impl : (0 : ℝ) ≤ J := zero_le_one.trans hJImpl

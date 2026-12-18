@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -158,4 +158,4 @@ theorem isRatLePrimes_3 (w : PairMemDomUpperData L) (I : Finset MixedAlphabetInd
       ∀ P ∈ w.submoduleAddSubmonoid, dist (w.polynomialIdentity P y) (negCoordinateFiltration (w.A.res P) I) ≤ δ := by
   exact isRatLePrimes_2 w (submoduleCondition I) hσ hδ hδ₁ hn
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

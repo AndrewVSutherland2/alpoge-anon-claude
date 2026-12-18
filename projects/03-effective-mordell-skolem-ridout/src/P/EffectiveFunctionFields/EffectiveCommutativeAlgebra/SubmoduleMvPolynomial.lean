@@ -234,7 +234,7 @@ theorem hcardDegreeBound : LiftCondition_137 := by
     have hG := hL.1
     have h1 : g + 2 ≤ G^[1] g := by simpa using hG.addBound_4 g
     have h2 : B ≤ G^[1 + 1] g := (hD (card σ) (g + 2) (by omega)).trans (hG.powBoundInProof_4 h1)
-    have h3 : g ≤ G^[1 + 1] g := hG.bLePow _ g
+    have h3 : g ≤ G^[1 + 1] g := hG.le_iterate _ g
     exact hL.le (hG.powBoundInProof_33 (i := 1 + 1) (by omega) (by omega)) (by norm_num)
   refine ⟨fun i => m i, fun i => ?_, ?_⟩
   · simp only [Int.natAbs_natCast]

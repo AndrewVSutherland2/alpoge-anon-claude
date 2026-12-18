@@ -123,7 +123,7 @@ theorem maxLeRange (d' : logDet P') (d : logDet P) {O : PlaceImpl (subfieldInPro
     (h' : LstSubgroupCondition P (finrankBound o.φ O) z) (le : (finrankBound o.φ O).valuationIdentity z ≤ O.valuationIdentity x) : ∃ (m : ℕ) (ψ : EncPrimrecCondition K 1 m), 0 < m ∧ m ≤ finrankLeMinpoly o.φ ∧
       (m = 1 → finrankLeMinpoly o.φ = 1) ∧ aeval ![x, 1] (map (algebraMap K (subfieldInProof K)) (ψ.F 0)) =
         aeval ![x, 1] (map (algebraMap K (subfieldInProof K)) (ψ.F 1)) * o.φ z ∧ ∀ w (c c' : K), Val P' x w c → Val P z (finrankBound o.φ w) c' →
-        ∃ a : K, a ≠ 0 ∧ a • ψ.arithmeticActionImpl ![c, 1] = ![c', 1] := by
+        ∃ a : K, a ≠ 0 ∧ a • ψ.evalVec ![c, 1] = ![c', 1] := by
   obtain ⟨m, α, β, m0, m1, prodEqMul, rel, aevalEqZero, isRelPrimeBind⟩ := (polynomialIdentity_2 o.φ h.1 h'.1).2 le
   have fx : ∀ σ : subfieldInProof K ≃ₐ[K] subfieldInProof K, ∀ i < m, σ (α i) - α i = 0 ∧ σ (β i) - β i = 0 := fun σ => by
     obtain ⟨τ', t'⟩ := d' σ

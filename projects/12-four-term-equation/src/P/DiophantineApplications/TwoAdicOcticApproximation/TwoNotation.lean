@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.ForallSpeed
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {B : Type} [CommRing B]
@@ -55,8 +55,8 @@ theorem RealDepData.cardInProof_30 (C : RealDepData K t) {u d : A} (h : 2 = μ ^
   generalize a * (1 + T) + d * (T + μ * a) = q at hr ⊢
   linear_combination C.eq - 2 * hr - (C.x ^ 4 + 1 - T ^ 4 - C.z ^ 4 + μ ^ 4 * d ^ 4 + 2 * μ ^ 2 * r') * hr' -
     (μ ^ 4 * q ^ 4 + (2 + μ ^ 4 * u) * μ ^ 2 * (r + μ ^ 4 * d ^ 4 * r' + μ ^ 2 * r' ^ 2)) * h
-theorem RealDepData.dNotMemAdjoin [IsAlgClosed K] (C : RealDepData K t) (twoInProof : addSubgroupLam μ) (h : pairedWronskianRatio (2 : A) ≤ pairedWronskianRatio (μ ^ 4)) (hz : pairedWronskianRatio (C.z - 1) ≤ pairedWronskianRatio μ)
-    (hx : pairedWronskianRatio (C.x - T) ≤ pairedWronskianRatio μ) : ∃ φ a δ, matrixInProof_2 C μ φ a δ := by
+theorem RealDepData.dNotMemAdjoin [IsAlgClosed K] (C : RealDepData K t) (twoInProof : addSubgroupLam μ) (h : subringNorm (2 : A) ≤ subringNorm (μ ^ 4)) (hz : subringNorm (C.z - 1) ≤ subringNorm μ)
+    (hx : subringNorm (C.x - T) ≤ subringNorm μ) : ∃ φ a δ, matrixInProof_2 C μ φ a δ := by
   have mvPolynomialInProof_10 := C.mvPolynomialInProof_10
   have existsIsUnitFactorial := C.existsIsUnitFactorial
   obtain ⟨u, hu, isUnitComap, -⟩ := (twoInProof.pow 4).mulIdentity_10 h
@@ -81,29 +81,29 @@ theorem distBound_4 : ∃ r, (δ ^ 2 - (a * (1 + T) + φ * δ * (T + μ * a))) ^
   have := mul_left_cancel₀ (pow_ne_zero 8 N.toOverBaseChange) hr
   exact ⟨r + μ ^ 2 * (-2 * δ ^ 6 * q + 3 * δ ^ 4 * q ^ 2 - 2 * δ ^ 2 * q ^ 3), by
     linear_combination this + (-2 * δ ^ 6 * q + 3 * δ ^ 4 * q ^ 2 - 2 * δ ^ 2 * q ^ 3) * N.two⟩
-theorem up (n : ℕ) {f g : A} (h : pairedWronskianRatio f < pairedWronskianRatio g) : pairedWronskianRatio (μ ^ n * f) < pairedWronskianRatio (μ ^ n * g) := by
+theorem up (n : ℕ) {f g : A} (h : subringNorm f < subringNorm g) : subringNorm (μ ^ n * f) < subringNorm (μ ^ n * g) := by
   rw [(N.twoInProof.pow n).primrecSuccNonneg_3, (N.twoInProof.pow n).primrecSuccNonneg_3]
   exact mul_lt_mul_of_pos_left h (nonnegativePos (pow_ne_zero n N.valueNeZero_2))
 theorem affineHeightGt (L : List (ℕ × A)) {π s y₀ y₁ : A} (hL : L.Forall fun q => subgroupEquiv q.1 q.2) (twoInProof_3 : addSubgroupLam π)
-    (h1 : pairedWronskianRatio (φ ^ 8 * μ ^ 2) < pairedWronskianRatio π) (g₀ : subgroupEquiv 3 y₀) (g₁ : subgroupEquiv 3 y₁)
-    (h : pairedWronskianRatio ((a * (1 + T) + φ * δ * (T + μ * a)) ^ 4 * C.p - π * s - T ^ 7 * y₀ - y₁) < pairedWronskianRatio π) :
+    (h1 : subringNorm (φ ^ 8 * μ ^ 2) < subringNorm π) (g₀ : subgroupEquiv 3 y₀) (g₁ : subgroupEquiv 3 y₁)
+    (h : subringNorm ((a * (1 + T) + φ * δ * (T + μ * a)) ^ 4 * C.p - π * s - T ^ 7 * y₀ - y₁) < subringNorm π) :
     ∃ R : KillingFormToSubmoduleCondition K t, R.SrcCompatAevalIffTgtData L ∧ ∃ y y', R.ValuationCondition 3 y ∧ R.ValuationCondition 3 y' ∧ ∀ v, R.ρ v s = R.T v ^ 7 * y v + y' v := by
   have twoInProof := N.twoInProof
   obtain ⟨r, hr⟩ := powIdentity_850 μ _ a (φ * δ) T N.two
   rw [← N.hz, ← N.hx] at hr
   have e : 2 * μ ^ 2 = μ ^ 4 * (φ ^ 8 * μ ^ 2) := by linear_combination μ ^ 2 * N.two
-  refine C.subInProof L μ (μ ^ 4 * π) s (μ ^ 4 * y₀) (μ ^ 4 * y₁) hL (by cn) ((congrArg pairedWronskianRatio N.two).le.trans (nonnegativeBound _ _))
+  refine C.subInProof L μ (μ ^ 4 * π) s (μ ^ 4 * y₀) (μ ^ 4 * y₁) hL (by cn) ((congrArg subringNorm N.two).le.trans (nonnegativeBound _ _))
     (by rw [N.hz, add_sub_cancel_left]; exact nonnegativeBound _ _) (by rw [N.hx, add_sub_cancel_left]; exact nonnegativeBound _ _)
-    ((congrArg pairedWronskianRatio e).trans_lt (N.up 4 h1)) (by gg) (by gg) ?_
-  exact (congrArg pairedWronskianRatio (by rw [g0Impl, hr, e]; ring)).trans_lt (N.up 4 (nonnegativeLtR h ((nonnegativeBound _ (r * C.p)).trans_lt h1)))
-theorem logMax_2 {π s y y' : A} (twoInProof_3 : addSubgroupLam π) (h1 : pairedWronskianRatio (φ ^ 16 * μ ^ 2) < pairedWronskianRatio π) (hy : subgroupEquiv 3 y) (hy' : subgroupEquiv 3 y')
-    (h : pairedWronskianRatio ((a ^ 8 + φ ^ 8 * a ^ 4) * C.p - π * s - T ^ 7 * y - y') < pairedWronskianRatio π) :
+    ((congrArg subringNorm e).trans_lt (N.up 4 h1)) (by gg) (by gg) ?_
+  exact (congrArg subringNorm (by rw [g0Impl, hr, e]; ring)).trans_lt (N.up 4 (nonnegativeLtR h ((nonnegativeBound _ (r * C.p)).trans_lt h1)))
+theorem logMax_2 {π s y y' : A} (twoInProof_3 : addSubgroupLam π) (h1 : subringNorm (φ ^ 16 * μ ^ 2) < subringNorm π) (hy : subgroupEquiv 3 y) (hy' : subgroupEquiv 3 y')
+    (h : subringNorm ((a ^ 8 + φ ^ 8 * a ^ 4) * C.p - π * s - T ^ 7 * y - y') < subringNorm π) :
     ∃ u u', subgroupEquiv 3 u ∧ subgroupEquiv 3 u' ∧ ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v s = R.T v ^ 7 * R.ρ v u + R.ρ v u' := by
   have twoInProof := N.twoInProof
   obtain ⟨r, hr⟩ := powIdentity_265 μ _ a N.two
   rw [← N.hz] at hr
   refine C.logMax_2 (π := μ ^ 8 * π) (y := μ ^ 8 * y) (y' := μ ^ 8 * y') (by cn) (by gg) (by gg) ?_
-  exact (congrArg pairedWronskianRatio (by rw [hr]; ring)).trans_lt (N.up 8 (nonnegativeLtR h ((nonnegativeBound _ (r * C.p)).trans_lt h1)))
+  exact (congrArg subringNorm (by rw [hr]; ring)).trans_lt (N.up 8 (nonnegativeLtR h ((nonnegativeBound _ (r * C.p)).trans_lt h1)))
 end matrixInProof_2
 
 end Arithmetic.TwoAdicEighthPowers

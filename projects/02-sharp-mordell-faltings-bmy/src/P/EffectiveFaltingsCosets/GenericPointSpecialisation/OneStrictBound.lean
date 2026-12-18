@@ -72,7 +72,7 @@ theorem oneStrictBound_18 [CharZero E] (v : Valuation K ℤᵐ⁰)
     ∃ δ : Derivation E K K, (∀ x, v x ≤ 1 → v (δ x) ≤ 1) ∧ (∀ x, v x ≤ 1 → x ≠ 0 → v (δ x / x) ≤ 1) ∧
       ∀ s, 1 < v s → 1 < v (δ s) := by
   classical
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
@@ -123,7 +123,7 @@ theorem oneStrictBound_18 [CharZero E] (v : Valuation K ℤᵐ⁰)
   have hex : ∃ d, ∃ f : Polynomial E, f ≠ 0 ∧ f.natDegree = d ∧ v (Polynomial.aeval x₀ f) < 1 := by
     obtain ⟨f, hf, hfv⟩ := hres x₀ hx₀
     exact ⟨_, f, hf, rfl, hfv⟩
-  obtain ⟨f, rEqZero, hfd, hfv⟩ := Nat.find_spec hex
+  obtain ⟨f, argumentInProof_438, hfd, hfv⟩ := Nat.find_spec hex
   have hminImpl : ∀ g : Polynomial E, g ≠ 0 → g.natDegree < f.natDegree → 1 ≤ v (Polynomial.aeval x₀ g) := by
     intro g hg hlt
     rw [hfd] at hlt
@@ -131,14 +131,14 @@ theorem oneStrictBound_18 [CharZero E] (v : Valuation K ℤᵐ⁰)
     exact Nat.find_min hex hlt ⟨g, hg, rfl, not_le.mp h⟩
   have hdegImpl : f.natDegree ≠ 0 := by
     intro h
-    rw [Polynomial.eq_C_of_natDegree_eq_zero h] at hfv rEqZero
-    rw [Polynomial.aeval_C, wEqOne v hE (fun h' => rEqZero (by simp [h']))] at hfv
+    rw [Polynomial.eq_C_of_natDegree_eq_zero h] at hfv argumentInProof_438
+    rw [Polynomial.aeval_C, wEqOne v hE (fun h' => argumentInProof_438 (by simp [h']))] at hfv
     exact lt_irrefl _ hfv
   have hf' : Polynomial.derivative f ≠ 0 := fun h => hdegImpl (Polynomial.natDegree_eq_zero_of_derivative_eq_zero h)
   have hPolynomialIdentity_37 : v (Polynomial.aeval x₀ (Polynomial.derivative f)) = 1 :=
     le_antisymm (valuationLeOne_5 v hE hx₀ _) (hminImpl _ hf' (Polynomial.natDegree_derivative_lt hdegImpl))
   set z := Polynomial.aeval x₀ f / π with algebraMapInProof_189
-  have hz : Polynomial.aeval x₀ f = π * z := by rw [algebraMapInProof_189, mul_div_cancel₀ _ hValueNeZero]
+  have hz : Polynomial.aeval x₀ f = π * z := by rw [algebraMapInProof_189, mul_div_cancel₀ _ argumentInProof_428]
   have hzvImpl : v z ≤ 1 := by
     rw [algebraMapInProof_189, map_div₀, hπ, div_le_one₀ WithZero.exp_pos]
     exact xLeWithZero hfv
@@ -167,7 +167,7 @@ theorem oneStrictBound_18 [CharZero E] (v : Valuation K ℤᵐ⁰)
   have hWithZeroIdentity : WithZero.exp (-1 : ℤ) ≤ 1 := WithZero.exp_le_one_iff.mpr (by norm_num)
   have hWithZeroIdentity_6 : WithZero.exp (-1 : ℤ) < 1 := by rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
   have tableInProof_19 : v (δ π / π) = 1 := by
-    rw [hδ, mul_div_cancel_left₀ _ hValueNeZero, hWithZero_3]
+    rw [hδ, mul_div_cancel_left₀ _ argumentInProof_428, hWithZero_3]
   have hPowEqWithZero_3 : ∀ n : ℕ, v (π ^ n) = WithZero.exp (-(n : ℤ)) := by
     intro n
     rw [map_pow, hπ, ← WithZero.exp_nsmul]
@@ -178,11 +178,11 @@ theorem oneStrictBound_18 [CharZero E] (v : Valuation K ℤᵐ⁰)
   refine ⟨δ, fun x hx => (hQ1Impl x hx).trans hWithZeroIdentity, fun x hx hx0 => ?_, fun s hs => ?_⟩
   · obtain ⟨n, hn⟩ := aEqWithZero ((map_ne_zero v).mpr hx0) hx
     set w := x / π ^ n with algebraMapInProof_188
-    have hw0 : w ≠ 0 := div_ne_zero hx0 (pow_ne_zero _ hValueNeZero)
+    have hw0 : w ≠ 0 := div_ne_zero hx0 (pow_ne_zero _ argumentInProof_428)
     have hwv : v w = 1 := by
       rw [algebraMapInProof_188, map_div₀, hn, hPowEqWithZero_3, div_self WithZero.exp_ne_zero]
-    have hxw : x = π ^ n * w := by rw [algebraMapInProof_188, mul_div_cancel₀ _ (pow_ne_zero _ hValueNeZero)]
-    rw [hxw, mulEqAdd_10 δ (pow_ne_zero _ hValueNeZero) hw0, powEqMul_27 δ hValueNeZero]
+    have hxw : x = π ^ n * w := by rw [algebraMapInProof_188, mul_div_cancel₀ _ (pow_ne_zero _ argumentInProof_428)]
+    rw [hxw, mulEqAdd_10 δ (pow_ne_zero _ argumentInProof_428) hw0, powEqMul_27 δ argumentInProof_428]
     refine (v.map_add _ _).trans (max_le ?_ ?_)
     · rw [map_mul, tableInProof_19, mul_one]
       exact hnatImpl n
@@ -191,12 +191,12 @@ theorem oneStrictBound_18 [CharZero E] (v : Valuation K ℤᵐ⁰)
   · obtain ⟨n, hn0Impl, hn⟩ := withZeroIdentity_13 hs
     have hs0 : s ≠ 0 := (map_ne_zero v).mp (lt_trans zero_lt_one hs).ne'
     set w := s * π ^ n with algebraMapInProof_188
-    have hw0 : w ≠ 0 := mul_ne_zero hs0 (pow_ne_zero _ hValueNeZero)
+    have hw0 : w ≠ 0 := mul_ne_zero hs0 (pow_ne_zero _ argumentInProof_428)
     have hwv : v w = 1 := by
       rw [algebraMapInProof_188, map_mul, hn, hPowEqWithZero_3, ← WithZero.exp_add]
       simp
     have hL : δ s / s = δ w / w - n * (δ π / π) := by
-      rw [algebraMapInProof_188, mulEqAdd_10 δ hs0 (pow_ne_zero _ hValueNeZero), powEqMul_27 δ hValueNeZero]
+      rw [algebraMapInProof_188, mulEqAdd_10 δ hs0 (pow_ne_zero _ argumentInProof_428), powEqMul_27 δ argumentInProof_428]
       ring
     have hValuationLeOne : v ((n : K) * (δ π / π)) = 1 := by
       rw [map_mul, tableInProof_19, mul_one, ← map_natCast (algebraMap E K)]

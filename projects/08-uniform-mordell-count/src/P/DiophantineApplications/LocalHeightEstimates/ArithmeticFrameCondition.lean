@@ -84,14 +84,14 @@ def NumberFieldSizedCondition_3 : Prop := ∀ (F K : Type) [Field F] [NumberFiel
         MatrixDerivationCondition (fun _ : Unit => D) z S (fun _ => finiteSet_2.map ⟨ι, ι.injective⟩) E →
           ht (valueImpl O 𝓑.t) + ht (valueImpl O y) ≤ G g * (1 + H₀ + E)
 
-def LiftCondition_119 : Prop := ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → DerivationValuationCondition → DerivationLinearIndependentCondition → CharZeroCardCarrierCondition →
+def LiftCondition_119 : Prop := GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → DerivationValuationCondition → DerivationLinearIndependentCondition → CharZeroCardCarrierCondition →
   ∀ G G', Lift G G' → SubmonoidConditionRepCondition G → NumberFieldCardCarrierCondition_18 G'
 
-def ArithmeticFrameCondition_9 : Prop := CharZeroAbsoluteValueCondition_6 → Arithmetic.SuperellipticCurves.Frame.LocalImpl.NumberFieldSupportCondition_2 → ValuationConditionJumpCondition → CharZeroDerivationCondition_4 → NumberFieldDerivationCondition →
+def ArithmeticFrameCondition_9 : Prop := CharZeroAbsoluteValueCondition_6 → Arithmetic.SuperellipticCurves.Frame.LocalImpl.NumberFieldSupportCondition_2 → GrowthIterationLaws → CharZeroDerivationCondition_4 → NumberFieldDerivationCondition →
   CardCarrierPowerSeriesCondition → CharZeroLinearIndependentCondition → DerivationLinearIndependentCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → ∀ G G', Lift G G' → SubmonoidConditionRepCondition G →
     NumberFieldSizedCondition G → NumberFieldCardCarrierCondition_2 G → NumberFieldCardCarrierCondition G → NumberFieldCardCarrierCondition_3 G → CharZeroMvPolynomialCondition_11 G → NumberFieldCardCarrierCondition_23 G'
 
-def LiftCondition_121 : Prop := ValuationConditionJumpCondition → DerivationValuationCondition → CharZeroLinearIndependentCondition → ∀ G G', Lift G G' → SubmonoidConditionRepCondition G → NumberFieldSizedCondition G →
+def LiftCondition_121 : Prop := GrowthIterationLaws → DerivationValuationCondition → CharZeroLinearIndependentCondition → ∀ G G', Lift G G' → SubmonoidConditionRepCondition G → NumberFieldSizedCondition G →
   NumberFieldSizedCondition_3 G'
 
 def ArithmeticFrameCondition_6 : Prop := Arithmetic.SuperellipticCurves.Frame.LocalImpl.NumberFieldSupportCondition →

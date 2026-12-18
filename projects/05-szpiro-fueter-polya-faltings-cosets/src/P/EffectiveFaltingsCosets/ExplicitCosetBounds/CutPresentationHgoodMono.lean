@@ -28,10 +28,10 @@ namespace AbelianSetting
 open Arithmetic.V.EffectiveForm Arithmetic.VojtaEffective Corollaries.LogCotangent Arithmetic.AckermannBounds.LogCotangentImpl
 
 theorem offCosetsWith_jump_iterate_vojtaConst : OffCosetsWith (Arithmetic.V.EffectiveForm.jump^[5] vojtaConst) (atSum (Arithmetic.V.EffectiveForm.jump^[5] vojtaConst)) :=
-  presentationLaw additivePointAddEquiv (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) _ _ (valuationConditionEffectiveForm 4 5)
+  presentationLaw additivePointAddEquiv (hgoodMono originRedHringSecond invariantForms_closed equivFinCard) _ _ (valuationConditionEffectiveForm 4 5)
     (lawEquivFin _ _ (valuationConditionEffectiveForm 1 4) (hcardCoeffHeight _ _ (vojtaConstArithmetic_2 1))) arithmeticEffectiveForm_24
 
 theorem additionLawsExist : AdditionLawsExist :=
-  cutPresentation_3 additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
+  cutPresentation_3 additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond invariantForms_closed equivFinCard)
 
 end AbelianSetting

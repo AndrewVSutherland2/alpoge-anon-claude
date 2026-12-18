@@ -12,7 +12,7 @@ namespace LiftDualConditionCondition_2
 theorem addBound_401 (hT : NumberFieldLogCondition) {G G' : ℕ → ℕ} (liftInProof_38 : Lift G G') (F : Type) [Field F]
     [NumberField F] (g : ℕ) : 1 + sizeMvPolynomial (G (G (G (G g)))) F ≤ sizeMvPolynomial (G' g) F := by
   obtain ⟨-, hmono, hgeImpl, -, hmul⟩ := hT F
-  have hG : ValuationCondition G := liftInProof_38.1
+  have hG : IsGrowthFunction G := liftInProof_38.1
   have hb : 1 ≤ G (G (G (G g))) := le_trans (by omega) (addBound_28 hG (G (G (G g))))
   have h1 : (1 : ℝ) ≤ sizeMvPolynomial (G (G (G (G g)))) F :=
     le_trans (by exact_mod_cast hb) (hgeImpl _)
@@ -30,7 +30,7 @@ theorem indepCardLeOfInjective : LiftDualConditionCondition_2 := by
   intro cardUnionLe_2 G G' liftInProof_38 hL hR hF g P T B _ u logHeightInProof_8 finrankInProof_22 hB hu hJImpl
   classical
   obtain ⟨hCol_6, hCone_2, -, -, -, -, hCompInProof_10, wittVector_118, -⟩ := hL
-  have hG : ValuationCondition G := liftInProof_38.1
+  have hG : IsGrowthFunction G := liftInProof_38.1
   let E : FieldCharZeroCharZeroQuotData := { K := P.K, τ := Fin P.n, y := P.x ∘ T, indep := logHeightInProof_8.2.1 }
   have hx : ∀ b, AlgOfSize g E.y (P.x b) := logHeightInProof_8.2.2.1
   have hT : Function.Injective T := logHeightInProof_8.2.1.injective.of_comp

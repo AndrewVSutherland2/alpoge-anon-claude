@@ -43,7 +43,7 @@ theorem submonoidEndBound_17 {I : Type} [Fintype I] {e c : BinaryForms.TopIntSmu
   let w : I → ℤ := fun k => signType (p ^ i) (τ (C.m k)) ((p : ℝ) ^ f * C.a k)
   let w' : I → ℤ := fun k => signType (p ^ i') 0 ((p : ℝ) ^ f * C.a k)
   have hx : ∀ k, |x k| ≤ (ϱ * p ^ f : ℕ) := C.powBoundInProof_187 (p := p) f
-  have hY : C.finrankIdentityLowRange C.m (C.subInProof_91 x (ϱ * p ^ f) (X.supportMemIdeal (toZeroMatrix (0 : K)) _)) :=
+  have hY : C.finrankIdentityLowRange C.m (C.subInProof_91 x (ϱ * p ^ f) (X.truncComap (toZeroMatrix (0 : K)) _)) :=
     SubalgebraEndIdemSupportIdentityData_3.hsSumIff fun n => submoduleSystemSub_11 X (by rw [SubalgebraEndIdemSupportIdentityData_3.mulEqInter_2, Set.inter_self])
       (fun q => iffSubEnd.2 (hXe _ (C.comapBound n) q)) _ _
   have r' := C.inlConditionGtSignType h h₁ h₂ f i' g'

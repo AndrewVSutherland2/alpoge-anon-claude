@@ -1,0 +1,3 @@
+qualified_name	release_names	case	note
+ArithmeticProofFramework.SubmoduleSystem.ClosedImpl.pi	w357961.v747052.v556251.v361912 | w357961.v747052.v556251.w332571	different projects	The same private theorem of the file GaussianModels/Closed.lean in the two versions of the framework: the first release name is its name in projects 01 to 13, the second in projects 14 and 15. No project has both.
+Arithmetic.AbelianHeights.continuousOn_theta	w439130.w611278.w404147 | w439130.w611278.w793007	private copies	Private copies of one lemma, with the same statement, in different files of projects 01, 03 and 15 (ContinuousOnTheta.lean; HcongMatrix.lean and HcongMatrix2.lean, where the release already gives the two copies one name). The two rows of the table say the same.

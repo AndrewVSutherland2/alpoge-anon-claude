@@ -82,7 +82,7 @@ private theorem IsAdmissibleTendstoCondition.evalEqZero {x x' : PartitionPath Mi
   rw [(W i).matrixIdentity_351]
   exact P.rep.withLpIdentity aevalIffImpMap P.model ((W i).matrixInProof_402 hx) ((W i).matrixInProof_402 hx') ϑ
 
-theorem IsAdmissibleTendstoCondition.uniformMordellCountSharpIffRoot : GaussianFunctionalAxioms PartitionPath.IsFinitelySupportedFiltration J Δ :=
+theorem IsAdmissibleTendstoCondition.gaussianFunctionalAxioms : GaussianFunctionalAxioms PartitionPath.IsFinitelySupportedFiltration J Δ :=
   have lim : FilterTendstoIsAdmissibleLimData 𝒰 W P.J J := ⟨fun s hs => (hl s hs).1⟩
   { columnFunctionalAxioms := lim.bGt P.model.columnFunctionalAxioms
     primeDefectAxioms := lim.letIInProof P.model.primeDefectAxioms fun ℓ hℓ => ⟨fun s hs => (hl s hs).2 ℓ hℓ⟩
@@ -99,7 +99,7 @@ include r
 private theorem IsAdmissibleTendstoCondition.tendstoGt_8 {ι : Type} [Fintype ι] (w : submoduleInProof_72 ℚ ({x : PartitionPath MixedAlphabetIndex // x.IsFinitelySupportedFiltration} × ℝ) ι) :
     Tendsto (fun i => FiniteMassSubmoduleSystem.rank (M := P.M) (w.eval (subInProof_62 PartitionPath.IsFinitelySupportedFiltration fun x => P.F ((W i).matrixInProof_44 x)))) 𝒰
       (𝓝 (FiniteMassSubmoduleSystem.rank (M := M) (w.eval (subInProof_62 PartitionPath.IsFinitelySupportedFiltration F)))) := by
-  refine r.tendstoGt_8 aevalIffImpMap (hl.uniformMordellCountSharpIffRoot h𝒰 hW) _ PartitionPath.IsFinitelySupportedFiltration (fun _ h => h) aevalIffImpMap.zero
+  refine r.tendstoGt_8 aevalIffImpMap (hl.gaussianFunctionalAxioms h𝒰 hW) _ PartitionPath.IsFinitelySupportedFiltration (fun _ h => h) aevalIffImpMap.zero
     (fun _ => P.M) (fun _ => P.rep.mass) _ (fun i => by rw [(W i).matrixEqZero_19, P.rep.zero]) (fun s hs => ?_) w
   refine (hl s hs).1.congr fun i => ?_
   rw [← P.rep.deg _ ((W i).matrixIsAdmissible hs), diteEqLeftOfFintypeGt, diteEqLeftOfFintypeGt]
@@ -121,7 +121,7 @@ theorem IsAdmissibleTendstoCondition.distIdentity_11 {x x' : PartitionPath Mixed
     dist (F x) (F x') = dist (P.F x) (P.F x') := by
   obtain ⟨p, q, s, hd, law⟩ := hl.distEqPow_6 h𝒰 hW r hx hx'
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, hd, L2Filtration.dist_sq_eq_integral_sq_sub, law, integralEqPow]
-theorem IsAdmissibleTendstoCondition.subEqSubmoduleSystem (x x' : PartitionPath MixedAlphabetIndex) (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a b,
+theorem IsAdmissibleTendstoCondition.exists_rank_inf_bivariateGaussianTail (x x' : PartitionPath MixedAlphabetIndex) (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a b,
     FiniteMassSubmoduleSystem.rank (M := M) ((F x).step a ⊓ (F x').step b) = bivariateGaussianTail p q r a b := by
   obtain ⟨p, q, s, -, law⟩ := hl.distEqPow_6 h𝒰 hW r hx hx'
   exact ⟨p, q, s, fun a b => by rw [← realIdentity_2, ← law, L2Filtration.jointRankMeasure_Ici_prod_Ici]; rfl⟩
@@ -144,7 +144,7 @@ private theorem IsAdmissibleTendstoCondition.wIdentity {y x x' : PartitionPath M
     (h : P.F y = P.F x ⊞₂ P.F x') : F y = F x ⊞₂ F x' := by
   have double : ∀ {z : PartitionPath MixedAlphabetIndex}, z.IsFinitelySupportedFiltration → dist (F y) ((2 : ℝ≥0) • F z) = dist (P.F y) ((2 : ℝ≥0) • P.F z) :=
     fun hz => by
-      rw [← r.evalIffEqScaleRoots aevalIffImpMap (hl.uniformMordellCountSharpIffRoot h𝒰 hW) hz two_ne_zero,
+      rw [← r.evalIffEqScaleRoots aevalIffImpMap (hl.gaussianFunctionalAxioms h𝒰 hW) hz two_ne_zero,
         ← P.rep.evalIffEqScaleRoots aevalIffImpMap P.model hz two_ne_zero]
       exact hl.distIdentity_11 h𝒰 hW r hy (aevalIffImpMap.scale hz (by norm_num))
   refine wIdentity_8 ?_ ?_
@@ -159,7 +159,7 @@ theorem IsAdmissibleTendstoCondition.lift (ϱ : ℝ≥0) (I : Finset MixedAlphab
   rcases eq_or_ne ϱ 0 with rfl | ne
   · rw [NNReal.coe_zero, hx.valuationEqZero, RadialMetricAction.valueEqZero_3, xIdentity]
   have top : (PartitionPath.F (coordinatePartition I)).IsFinitelySupportedFiltration := ⟨I, PartitionPath.zeroLeOneMove le_rfl⟩
-  rw [← r.evalIffEqScaleRoots aevalIffImpMap (hl.uniformMordellCountSharpIffRoot h𝒰 hW) top ne]
+  rw [← r.evalIffEqScaleRoots aevalIffImpMap (hl.gaussianFunctionalAxioms h𝒰 hW) top ne]
   refine hl.wIdentity h𝒰 hW r ⟨I, hx.lift ϱ.2⟩ (aevalIffImpMap.scale top (by positivity)) ⟨I, hx⟩ ?_
   rw [P.rep.evalIffEqScaleRoots aevalIffImpMap P.model top ne, P.lift ϱ I x hx]
 theorem IsAdmissibleTendstoCondition.distIdentity_24 (ϱ : ℝ≥0) (I : Finset MixedAlphabetIndex) (x x' : PartitionPath MixedAlphabetIndex) (hx : x.IsFiltrationOn I) (hx' : x'.IsFiltrationOn I) :

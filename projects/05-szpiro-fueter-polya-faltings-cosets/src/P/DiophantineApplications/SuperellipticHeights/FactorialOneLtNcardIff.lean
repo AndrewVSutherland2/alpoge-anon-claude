@@ -38,10 +38,10 @@ private theorem valuationCondition_21 {S : Finset (HeightOneSpectrum (𝓞 L))} 
   intro v hvImpl
   obtain ⟨t, ht⟩ := h v hvImpl
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact absurd hπ.symm (by simp)
-  refine ⟨π ^ (-t), zpow_ne_zero _ hValueNeZero, ?_⟩
+  refine ⟨π ^ (-t), zpow_ne_zero _ argumentInProof_428, ?_⟩
   rw [map_div₀, map_pow, map_zpow₀, hπ, ht, ← exp_zsmul, ← exp_nsmul, div_eq_one_iff_eq
     (by simp)]
   congr 1
@@ -219,14 +219,14 @@ private theorem mLeC {f : ℤ[X]} {M₀ : ℕ} {B : ℝ}
 
 theorem factorialOneLtNcardIff : CorollariesCondition_424 := by
   intro _ factorialInProof_9 f hf
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
   obtain ⟨z₁, z₂, hz₁, hz₂, hNeInProof⟩ := (Set.one_lt_ncard_iff (rootSet_finite f ℂ)).1 hf
   rw [mem_rootSet] at hz₁ hz₂
   have hint : ∀ z : ℂ, aeval z f = 0 → IsIntegral ℚ z := fun z hz =>
     (show IsAlgebraic ℚ z from ⟨f.map (algebraMap ℤ ℚ),
-      (Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 rEqZero,
+      (Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 argumentInProof_438,
       by rw [aeval_map_algebraMap]; exact hz⟩).isIntegral
   set K := IntermediateField.adjoin ℚ ({z₁, z₂} : Set ℂ)
   have : FiniteDimensional ℚ K :=
@@ -240,7 +240,7 @@ theorem factorialOneLtNcardIff : CorollariesCondition_424 := by
     apply (algebraMap K ℂ).injective
     rw [← aeval_algebraMap_apply, map_zero]
     exact he
-  obtain ⟨M₀, B, hB⟩ := evalEqLog hc rEqZero
+  obtain ⟨M₀, B, hB⟩ := evalEqLog hc argumentInProof_438
     (e₁ := e₁) (e₂ := e₂) (fun h => hNeInProof (congrArg Subtype.val h)) (he e₁ hz₁.2) (he e₂ hz₂.2)
   exact mLeC hB
 

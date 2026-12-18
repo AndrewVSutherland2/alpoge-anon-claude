@@ -27,20 +27,20 @@ theorem dualPole : LiftLiftConditionCondition := by
   set g0Impl := G^[4] g with hg0
   have lv : ∀ i ≤ 4, G^[i] g ≤ g0Impl := fun i hi => powBoundInProof_6 hG g hi
   have hgSImpl : G (G g0Impl) ≤ G' g := (powBoundInProof_6 hG g (by norm_num : 6 ≤ 99)).trans (hL.2 g)
-  have hgA : g0Impl ≤ G g0Impl := (hG.valuationStrictBound_2 _).le
+  have hgA : g0Impl ≤ G g0Impl := (hG.lt_apply _).le
   obtain ⟨hn, hM⟩ := dimBound hP
   have hng : g ≤ g0Impl := lv 0 (by norm_num)
   set E₀ := arithmeticInProof_169 P T hP.2.1
   have cardInProof_138 : Fintype.card E₀.τ ≤ G (G g0Impl) := by
     change Fintype.card (Fin P.n) ≤ _
     rw [Fintype.card_fin]
-    exact hn.trans (hng.trans (hgA.trans (hG.valuationStrictBound_2 _).le))
+    exact hn.trans (hng.trans (hgA.trans (hG.lt_apply _).le))
   obtain ⟨hSfinImpl, -⟩ := hcardToFinset E₀ (G (G g0Impl)) cardInProof_138
   have hcoord : ∀ c, AlgOfSize g0Impl (P.x ∘ T) (P.x (T c)) ∧ AlgOfSize g0Impl (P.x ∘ T) (P.x (T c))⁻¹ :=
     fun c => ⟨CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (algOfSize_23 bGt hP c).1 (lv 1 (by norm_num)),
       CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (algOfSize_23 bGt hP c).2 (lv 2 (by norm_num))⟩
   have hSMembership_3 : ∀ c, P.x (T c) ∈ {a : P.K | AlgOfSize (G (G g0Impl)) (P.x ∘ T) a} := fun c =>
-    CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (hcoord c).1 (hgA.trans (hG.valuationStrictBound_2 _).le)
+    CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (hcoord c).1 (hgA.trans (hG.lt_apply _).le)
   have hMvPolynomialNeZero_2 : P.matrixDet (P.x ∘ T) ≠ 0 := by
     rw [matrixDetEqProd hT]
     exact Finset.prod_ne_zero_iff.2 fun c _ => inv_ne_zero (P.x_ne _)

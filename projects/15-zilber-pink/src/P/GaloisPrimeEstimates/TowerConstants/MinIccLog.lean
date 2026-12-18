@@ -18,7 +18,7 @@ namespace ZeroFreeHalfPlane
 
 open ZeroFreeHalfPlane.DepTauCardDepData ZeroFreeHalfPlane.IndicatorUnionOfDisjointIocTheory
 
-def minIccLog {g : TendstoFinsetSumCondition} {L : ℕ} (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : TowerConstantsImpl g L) (α a : ℕ) :
+def minIccLog {g : TendstoFinsetSumCondition} {L : ℕ} (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : AntitoneWindowProfile g L) (α a : ℕ) :
     ℕ → ℝ → ℝ≥0 := fun d μ =>
   min 1 ((matrixEqCard A a (iccLog m k wd r μ d / logInProof_9 (mGe m))).toNNReal +
     digitsInProof (fun ν => (matrixEqCard A (A - 1 - α) (realInProof_137 ν)).toNNReal) d μ + t.rangeCardBound L d μ)
@@ -65,10 +65,10 @@ theorem logExpEqZero_2 {g : TendstoFinsetSumCondition} {L m : ℕ} {ℓ wd : ℝ
     rw [div_inv_eq_mul, div_inv_eq_mul, Real.log_div hμ0.ne' hb.ne', Real.log_div hM.ne' hb.ne',
       Real.log_div hμ0.ne' hM.ne']
     ring
-  have differentiableOnEqExp : Real.log 2 < Real.log (μ / ((m : ℝ) * wd)) :=
+  have argumentInProof_397 : Real.log 2 < Real.log (μ / ((m : ℝ) * wd)) :=
     Real.log_lt_log (by norm_num) (by rw [lt_div_iff₀ hM]; linarith)
   have hl2Impl := Real.log_two_gt_d9
-  have hprodImpl := mul_lt_mul_of_pos_right (lt_trans hl2Impl differentiableOnEqExp) hP
+  have hprodImpl := mul_lt_mul_of_pos_right (lt_trans hl2Impl argumentInProof_397) hP
   have hρ : (icc_2 (1 / 20) ((m : ℝ) ^ 40)⁻¹ : ℝ) < (m : ℝ) ^ 40 / 20 + 1 := by
     unfold icc_2
     have := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ 1 / 20 / ((m : ℝ) ^ 40)⁻¹ by positivity)
@@ -131,7 +131,7 @@ theorem measurableConditionGtMin_5 {n : ℕ} {a b c : ℕ → ℝ → ℝ≥0} (
 section
 variable {κ : ℕ} {ω : TotalDegreeRegularCondition} {g : TendstoFinsetSumCondition} {L m h k Y : ℕ} {ℓ S G wd : ℝ} {r : ℕ → ℝ} {iA tA : ℕ → ℕ}
 
-theorem oneBound_63 (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : TowerConstantsImpl g L) (α a d : ℕ) (μ : ℝ) :
+theorem oneBound_63 (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : AntitoneWindowProfile g L) (α a d : ℕ) (μ : ℝ) :
     minIccLog m A k wd r realInProof_137 t α a d μ ≤ 1 :=
   min_le_left _ _
 
@@ -147,7 +147,7 @@ theorem measurableConditionLogExp (hT : MGeValuePosKPosMGeData g L m (2 ^ h) k w
   have hn : (towerConstants_2 hT α a α.isLt).n ≤ 2 * m := by
     rw [towerConstantsIdentity hT α.isLt a]
     exact mulBoundInProof_17 hT a a.isLt
-  have h3 := TowerConstantsImpl.measurableCondition_27 (t := towerConstants_2 hT α a α.isLt) L hn
+  have h3 := AntitoneWindowProfile.measurableCondition_27 (t := towerConstants_2 hT α a α.isLt) L hn
   exact measurableConditionGtMin_5 h1 h2 h3
 
 theorem logExpEqZero (hR : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd)
@@ -207,7 +207,7 @@ theorem logExpEqZero (hR : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd)
     simp only [digitsInProof]
     split_ifs <;> simp [hφ, valueEqZero_98]
   have hZImpl : (towerConstants_2 hT α a α.isLt).rangeCardBound L d μ = 0 := by
-    unfold TowerConstantsImpl.rangeCardBound
+    unfold AntitoneWindowProfile.rangeCardBound
     refine Finset.sum_eq_zero fun i hi => ?_
     split_ifs
     · apply Set.indicator_of_notMem

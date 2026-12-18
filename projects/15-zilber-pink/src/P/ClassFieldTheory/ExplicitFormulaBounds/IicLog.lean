@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogBound3
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -69,4 +69,4 @@ theorem iicLog_2 (a b : ℕ → ℝ) (l n : ℝ) (hl : 0 ≤ l) (hn : 1 ≤ n)
   constructor <;> linarith
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

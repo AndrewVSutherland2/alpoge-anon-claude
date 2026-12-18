@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 
 @[expose] public section
 
@@ -8,7 +8,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 theorem measurableCondition_11 {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (t : ℝ≥0) : MeasurableCondition n (t • a) := by
   obtain ⟨hm, ⟨B, hB⟩, hd, hz⟩ := ha
@@ -22,20 +22,20 @@ theorem measurableCondition_11 {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : Mea
     simp [hz m hm']
 
 theorem measurableCondition_15 {n r : ℕ} {b c : ℕ → ℝ → ℝ≥0} (hb : MeasurableCondition n b) (hc : MeasurableCondition n c) (i : Fin (r + 1)) :
-    MeasurableCondition n (artinLSeries_2 r b c i) := by
+    MeasurableCondition n (affineProfile r b c i) := by
   obtain ⟨hbmImpl, ⟨B, hB⟩, hbdImpl, hbz⟩ := hb
   obtain ⟨hcmImpl, ⟨C, hC⟩, hcd, hcz⟩ := hc
   refine ⟨fun m => ?_, ⟨((r - (i : ℕ) : ℕ) : ℝ≥0) * B + C, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
   · show Measurable fun μ => ((r - (i : ℕ) : ℕ) : ℝ≥0) * b m μ + c m μ
     exact (measurable_const.mul (hbmImpl m)).add (hcmImpl m)
-  · simp only [artinLSeries_2]
+  · simp only [affineProfile]
     exact add_le_add (mul_le_mul_of_nonneg_left (hB m μ) (by positivity)) (hC m μ)
-  · simp only [artinLSeries_2]
+  · simp only [affineProfile]
     exact add_le_add (mul_le_mul_of_nonneg_left (hbdImpl m μ) (by positivity)) (hcd m μ)
   · funext μ
-    simp [artinLSeries_2, hbz m hm, hcz m hm]
+    simp [affineProfile, hbz m hm, hcz m hm]
 
-theorem artinLSeriesBound_4 {r : ℕ} {a μ : ℝ} (ha : 0 < a) (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 2 * a) (i : Fin (r + 1)) :
+theorem tiltCoeff_le {r : ℕ} {a μ : ℝ} (ha : 0 < a) (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 2 * a) (i : Fin (r + 1)) :
     ((r : ℝ) / 2 + (1 - 2 * μ / (3 * a)) * ArtinLSeries.ProjectiveLineCones.matrixZMod r i).toNNReal ≤ (r : ℝ≥0) := by
   rw [Real.toNNReal_le_iff_le_coe]
   push_cast
@@ -59,7 +59,7 @@ theorem measurableCondition_36 {n r : ℕ} {a : ℝ} (ha : 0 < a) {b c : ℕ →
     by_cases h0 : b j μ = 0
     · simp [h0]
     obtain ⟨hμ0, hμ1⟩ := hbs j μ h0
-    exact mul_le_mul' (artinLSeriesBound_4 ha hμ0 hμ1 i) (hB j μ)
+    exact mul_le_mul' (tiltCoeff_le ha hμ0 hμ1 i) (hB j μ)
   refine ⟨fun m => ?_, ⟨C + (r : ℝ≥0) * B, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
   · show Measurable fun μ => c m μ + ((r : ℝ) / 2 + (1 - 2 * μ / (3 * a)) * ArtinLSeries.ProjectiveLineCones.matrixZMod r i).toNNReal * b m μ
     exact (hcmImpl m).add ((Measurable.real_toNNReal (by fun_prop)).mul (hbmImpl m))

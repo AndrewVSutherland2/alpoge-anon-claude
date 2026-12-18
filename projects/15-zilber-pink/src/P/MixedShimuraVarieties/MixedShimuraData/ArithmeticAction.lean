@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 
 set_option autoImplicit false
 noncomputable section
@@ -187,18 +187,18 @@ theorem vEqZero {l : Pt G →ₗ[ℂ] MatrixMvPolynomialCondition N ℂ} {l' : M
 end subsemiringMvPolynomial
 
 section
-open OptimalSubvarieties (rankLeMinpoly low distBound_6 analyticAtIdentity)
+open OptimalSubvarieties (rankLeMinpoly low lowerRightBlock analyticAtIdentity)
 variable {g r : ℕ}
 theorem singleEqS {S : Pt r} (h : S.IsSymm) : ∑ i, ∑ j, (S i j / 2) • (single i j 1 + single j i 1 : Pt r) = S := by
   ext a b
   simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.add_apply, single_apply, ite_and, smul_eq_mul, mul_add, mul_ite, mul_one, mul_zero,
     Finset.sum_add_distrib, Finset.sum_ite_irrel, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.sum_const_zero]
   rw [h.apply a b]; ring
-theorem subringEqFromBlocks (S : Pt r) : analyticAtIdentity 0 0 (0 : OptimalSubvarieties.subringInProof_9 g r ℂ) S = fromBlocks 0 (distBound_6 g S) 0 0 := by
+theorem subringEqFromBlocks (S : Pt r) : analyticAtIdentity 0 0 (0 : OptimalSubvarieties.subringInProof_9 g r ℂ) S = fromBlocks 0 (lowerRightBlock g S) 0 0 := by
   ext a b
   obtain ⟨a, rfl⟩ := (OptimalSubvarieties.e3Impl g r).surjective a
   obtain ⟨b, rfl⟩ := (OptimalSubvarieties.e3Impl g r).surjective b
-  rcases a with (a | a) | a | a <;> rcases b with (b | b) | b | b <;> simp [analyticAtIdentity, OptimalSubvarieties.detEqFromCols, OptimalSubvarieties.e3Impl, distBound_6]
+  rcases a with (a | a) | a | a <;> rcases b with (b | b) | b | b <;> simp [analyticAtIdentity, OptimalSubvarieties.detEqFromCols, OptimalSubvarieties.e3Impl, lowerRightBlock]
 theorem dEqToBlocks {p : matrixSymplecticGroup G ℂ} {d : Pt G} (e : p * matrixInProof_37 T = matrixInProof_37 T' * d) : d = p.toBlocks₂₁ * T + p.toBlocks₂₂ := by
   have := congrArg toRows₂ e
   rw [← fromBlocks_toBlocks p, matrixInProof_37, matrixInProof_37, fromBlocks_mul_fromRows, fromRows_mul] at this
@@ -265,16 +265,16 @@ end
 end
 
 open SiegelModularVarieties (submoduleAddSubmonoid derivationInProof)
-open OptimalSubvarieties (detEqUniv ssImpl rankLeMinpoly low analyticAtIdentity distBound_6 SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition LieIntegralBoundCondition)
+open OptimalSubvarieties (upperLeftSiegelDomain ssImpl rankLeMinpoly low analyticAtIdentity lowerRightBlock SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition LieIntegralBoundCondition)
 variable {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {T : Pt (g + r)} {μ : MatrixMvPolynomialCondition n ℂ}
   {K K' : Type} [Field K] [CharZero K] [Field K'] [CharZero K']
 
 theorem mapMatrixIdentity_27 (f : K →+* K') (x : MatrixMvPolynomialCondition n K) : finrankLeMinpoly ρ K' (f ∘ x) = f.mapMatrix (finrankLeMinpoly ρ K x) := by
   ext a b; simp [finrankLeMinpoly, Fintype.linearCombination_apply, Matrix.sum_apply]
-theorem castIdentity_46 (x : MatrixMvPolynomialCondition n ℚ) : finrankLeMinpoly ρ K (ofRealIdentity_3 K x) = (ρ x).map Rat.cast := by
+theorem castIdentity_46 (x : MatrixMvPolynomialCondition n ℚ) : finrankLeMinpoly ρ K (cast K x) = (ρ x).map Rat.cast := by
   conv_rhs => rw [pi_eq_sum_univ' x, map_sum]
   ext a b
-  simp [finrankLeMinpoly, ofRealIdentity_3, Fintype.linearCombination_apply, Matrix.sum_apply]
+  simp [finrankLeMinpoly, cast, Fintype.linearCombination_apply, Matrix.sum_apply]
 theorem AdImpl.map (f : K →+* K') {p : matrixSymplecticGroup (g + r) K} {a : FlipCondition n K} (h : AdImpl ρ K p a) : AdImpl ρ K' (p.map f) (a.map f) := by
   have l : ∀ {ι : Type} [DecidableEq ι] (i : ι), (Pi.single i 1 : ι → K') = f ∘ Pi.single i 1 := fun i => funext fun k => by
     simp [Pi.single_apply, apply_ite f]
@@ -288,13 +288,13 @@ theorem AdImpl.map (f : K →+* K') {p : matrixSymplecticGroup (g + r) K} {a : F
     show finrankLeMinpoly ρ K' (a.map f *ᵥ _) * f.mapMatrix p = f.mapMatrix p * finrankLeMinpoly ρ K' _
     rw [Pi.basisFun_apply, l, show a.map f *ᵥ (f ∘ Pi.single i 1) = f ∘ (a *ᵥ Pi.single i 1) from
       funext fun k => (RingHom.map_mulVec _ _ _ _).symm, mapMatrixIdentity_27, mapMatrixIdentity_27, ← map_mul, ← map_mul, h.2.2]
-theorem RelativeInequalityAt.valuationLtOne (modelInProof : DetMatrixCondition) (h : RelativeInequalityAt ρ T μ) : TwoFamGenSymData (finrankLeMinpoly ρ ℂ) T μ := ⟨h.1.1, smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero) (by
+theorem ComplexStructureMatches.valuationLtOne (modelInProof : DetMatrixCondition) (h : ComplexStructureMatches ρ T μ) : TwoFamGenSymData (finrankLeMinpoly ρ ℂ) T μ := ⟨h.1.1, smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero) (by
   have e : OptimalSubvarieties.grImpl T * matrixInProof_37 T = I • matrixInProof_37 T := (((modelInProof g r T h.1).2.1 _).2 rfl).1
   show (2 * I) • (finrankLeMinpoly ρ ℂ μ * matrixInProof_37 T) = (2 * I) • (2 : ℂ)⁻¹ • matrixInProof_37 T
   rw [← Matrix.smul_mul, ← h.2, e, smul_smul]
   congr 1; ring)⟩
-theorem RelativeInequalityAt.arithmeticActionImpl (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (modelInProof : DetMatrixCondition) {β : submoduleAddSubmonoid (g + r)} {a : FlipCondition n ℤ} (A : AdImpl ρ ℚ (derivationInProof β.1) (a.map Int.cast)) (h : RelativeInequalityAt ρ T μ) :
-    AdImpl ρ ℂ (β.1.map Int.cast) (a.map Int.cast) ∧ RelativeInequalityAt ρ (SiegelModularVarieties.arithmeticActionImpl β.1 T) (a.map (Int.cast : ℤ → ℂ) *ᵥ μ) := by
+theorem ComplexStructureMatches.arithmeticActionImpl (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (modelInProof : DetMatrixCondition) {β : submoduleAddSubmonoid (g + r)} {a : FlipCondition n ℤ} (A : AdImpl ρ ℚ (derivationInProof β.1) (a.map Int.cast)) (h : ComplexStructureMatches ρ T μ) :
+    AdImpl ρ ℂ (β.1.map Int.cast) (a.map Int.cast) ∧ ComplexStructureMatches ρ (SiegelModularVarieties.arithmeticActionImpl β.1 T) (a.map (Int.cast : ℤ → ℂ) *ᵥ μ) := by
   have c : ∀ {ι : Type} (b : Matrix ι ι ℤ), (b.map (Int.cast : ℤ → ℚ)).map (Rat.castHom ℂ) = b.map Int.cast :=
     fun b => Matrix.ext fun _ _ => Rat.cast_intCast _
   have A' := A.map (Rat.castHom ℂ)
@@ -304,7 +304,7 @@ theorem RelativeInequalityAt.arithmeticActionImpl (l2Impl : SiegelModularVarieti
   rw [derivationInProof, c, c] at A'
   refine ⟨A', x, ?_⟩
   rw [y, h.2, mul_smul_comm, ← A'.2.2, smul_mul_assoc, mul_nonsing_inv_cancel_right _ _ (SymplecticGroup.symplectic_det A'.1)]
-theorem PbImpl.existsRelativeInequalityAt_3 (P : PbImpl 𝔲 D ρ) (sizeInProof : LieIntegralBoundCondition) (t : T ∈ detEqUniv g r) : ∃ μ, RelativeInequalityAt ρ T μ := by
+theorem PbImpl.existsComplexStructureMatches_3 (P : PbImpl 𝔲 D ρ) (sizeInProof : LieIntegralBoundCondition) (t : T ∈ upperLeftSiegelDomain g r) : ∃ μ, ComplexStructureMatches ρ T μ := by
   obtain ⟨𝔭, a, b⟩ := (sizeInProof g r).2.1
   obtain ⟨x, e⟩ := (Submodule.span_le (p := LinearMap.range (finrankLeMinpoly ρ ℂ))).2 (by
     rintro _ ⟨A, m, rfl⟩
@@ -333,7 +333,7 @@ theorem PbImpl.expBound_7 {S : OptimalSubvarieties.subalgebraInProof_3 r K} (h :
   exact ⟨s, ((toAffinePoint n g r 𝔲 D ρ P K).2.2.2.2.2 s).2 ⟨S, e⟩, e⟩
 include m1
 theorem PbImpl.arithmeticActionIdentity_3 (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) {S : Pt r} (h : S.IsSymm) {s : MatrixMvPolynomialCondition n ℂ} (e : finrankLeMinpoly ρ ℂ s = analyticAtIdentity 0 0 0 S) :
-    AdImpl ρ ℂ (1 + analyticAtIdentity 0 0 0 S) (1 + ad D.L ℂ s) ∧ ∀ T μ, RelativeInequalityAt ρ T μ → RelativeInequalityAt ρ (T + distBound_6 g S) ((1 + ad D.L ℂ s) *ᵥ μ) := by
+    AdImpl ρ ℂ (1 + analyticAtIdentity 0 0 0 S) (1 + ad D.L ℂ s) ∧ ∀ T μ, ComplexStructureMatches ρ T μ → ComplexStructureMatches ρ (T + lowerRightBlock g S) ((1 + ad D.L ℂ s) *ᵥ μ) := by
   obtain ⟨-, b, c, -⟩ := toAffinePoint n g r 𝔲 D ρ P ℂ
   have z : ∀ S' : Pt r, analyticAtIdentity 0 0 (0 : OptimalSubvarieties.subringInProof_9 g r ℂ) S' * analyticAtIdentity 0 0 0 S = 0 := fun S' => by
     rw [subringEqFromBlocks, subringEqFromBlocks, fromBlocks_multiply]; simp
@@ -371,7 +371,7 @@ theorem PbImpl.residueEqZero : subsemiringMvPolynomial D.L (finrankLeMinpoly ρ 
   · simp [SubringIsHomogeneousOneData, J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_add]
   · ext (a | a) <;> simp [low, one_apply, Pi.single_apply]
 theorem PbImpl.comapDistinct (χ : MatrixMvPolynomialCondition n ℚ) : ∃ m : OptimalSubvarieties.subalgebraInProof_3 r ℚ, ∀ (S : Pt r) s, S.IsSymm → finrankLeMinpoly ρ ℂ s = analyticAtIdentity 0 0 0 S →
-    OptimalSubvarieties.eeImpl (m.map (Rat.cast : ℚ → ℂ) * S).trace * OptimalSubvarieties.eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s) = 1 := by
+    OptimalSubvarieties.eeImpl (m.map (Rat.cast : ℚ → ℂ) * S).trace * OptimalSubvarieties.eeImpl (cast ℂ χ ⬝ᵥ s) = 1 := by
   choose x _ e using fun i j : Fin r => P.expBound_7 toAffinePoint (K := ℚ) (S := single i j 1 + single j i 1) (by
     rw [IsSymm, transpose_add, transpose_single, transpose_single, add_comm])
   refine ⟨of fun j i => -(χ ⬝ᵥ x i j) / 2, fun S s h q => ?_⟩
@@ -383,7 +383,7 @@ theorem PbImpl.comapDistinct (χ : MatrixMvPolynomialCondition n ℚ) : ∃ m : 
     show analyticAtIdentity _ _ _ _ = _
     congr 1
     ext; simp [single_apply, apply_ite (Rat.cast : ℚ → ℂ)])
-  have k : ∀ y : MatrixMvPolynomialCondition n ℚ, ofRealIdentity_3 ℂ χ ⬝ᵥ (Rat.castHom ℂ ∘ y) = (χ ⬝ᵥ y : ℚ) := fun y => ((Rat.castHom ℂ).map_dotProduct _ _).symm
+  have k : ∀ y : MatrixMvPolynomialCondition n ℚ, cast ℂ χ ⬝ᵥ (Rat.castHom ℂ ∘ y) = (χ ⬝ᵥ y : ℚ) := fun y => ((Rat.castHom ℂ).map_dotProduct _ _).symm
   rw [OptimalSubvarieties.eeImpl, OptimalSubvarieties.eeImpl, ← Complex.exp_add, ← mul_add, trace_mul_comm]
   simp only [trace, diag, mul_apply, dotProduct_sum, dotProduct_smul, k, ← Finset.sum_add_distrib, map_apply, of_apply]
   rw [Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => by push_cast; rw [smul_eq_mul]; ring, mul_zero, Complex.exp_zero]

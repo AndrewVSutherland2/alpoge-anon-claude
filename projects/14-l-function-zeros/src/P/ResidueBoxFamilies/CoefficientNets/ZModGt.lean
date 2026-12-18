@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EntryLoc
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 import P.ResidueBoxFamilies.CoefficientNets.UnivFilterCondition
-import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeriesMatrixCondition
+import P.ResidueBoxFamilies.CoefficientNets.AddOverflows
 import P.ResidueBoxFamilies.CoefficientNets.FamDistGt
 import P.ResidueBoxFamilies.CoefficientNets.PowBound
 
@@ -36,7 +36,7 @@ theorem zModGt_46 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamily
     exact ⟨Real.rpow_nonneg (le_trans (by positivity) hscImpl.1) _, CardFilterPiFinsetEqOfMemToNatEqTheory.univLeCard_9 hscImpl v T hT hnm,
       CardFilterPiFinsetEqOfMemToNatEqTheory.logLePow_33 hscImpl v T hq hΓ⟩
   have polynomialPadicAlgCl_2 := YChooseEqZeroOfLtTheory.famZMod_17 (w := w) (q' := q') v ρ₀ Y T (h := fun _ x => x)
-    (g := fun i => artinLSeriesFilter_3 v i) (fun _ _ => rfl) hR
+    (g := fun i => truncatedShift v i) (fun _ _ => rfl) hR
   have valuationAlgebraMap_5 := FamilyOperations.actInProof_2 polynomialPadicAlgCl_2 (ZeroSmulDistSelfTheory.famDistGt (w := w) T r ρ₀)
   have hbij : ∀ γ, Function.Bijective fun Z : (∀ α, ZMod (q' α)) => zMod_23 Z (T γ) := by
     intro γ

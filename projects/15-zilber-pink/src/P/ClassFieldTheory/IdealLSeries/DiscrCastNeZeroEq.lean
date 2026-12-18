@@ -3,11 +3,11 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 theorem discrCastNeZeroEq (hL : NumberFieldDifferentiableCondition_3) (hFE : NumberFieldDifferentiableCondition_2) (K : Type) [Field K] [NumberField K]
     {s : ℂ} (h : mvPolynomialInProof_38 hFE K s = 0) : s.re = 1 / 2 := by
@@ -57,6 +57,6 @@ theorem discrCastNeZeroEq (hL : NumberFieldDifferentiableCondition_3) (hFE : Num
     rw [sub_re, one_re] at h4
     linarith
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
-end DeductionImpl
+end ClassFieldTheory

@@ -13,7 +13,7 @@ open PureShimura PureShimura.Dt K K.P Filter Matrix
 
 theorem normNonneg_4 (D : Dt) : ∃ K : ℝ, 0 ≤ K ∧ ∀ y : MatrixMvPolynomialCondition D.n ℝ, ∀ i j, |D.summableGtExp y i j| ≤ K * (1 + ‖y‖) ^ 2 := by
   obtain ⟨C, C0, hC⟩ := PureShimura.MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.normPos_2 D.L
-  set f := LinearMap.toContinuousLinearMap (isKillingDistinct D.L ℝ).mulVecLin
+  set f := LinearMap.toContinuousLinearMap (killingMatrix D.L ℝ).mulVecLin
   refine ⟨‖f‖ * (1 + 2 * C ^ 2), by positivity, fun y i j => ?_⟩
   set e : MatrixMvPolynomialCondition D.n ℝ := Pi.single j 1
   have he : ‖e‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).2 fun k => by
@@ -21,7 +21,7 @@ theorem normNonneg_4 (D : Dt) : ∃ K : ℝ, 0 ≤ K ∧ ∀ y : MatrixMvPolynom
     · subst hk; simp [e]
     · simp [e, Pi.single_apply, hk]
   have vAddRingChar : D.summableGtExp y *ᵥ e = -(f (e + (2 : ℝ) • (ad D.L ℝ y *ᵥ (ad D.L ℝ y *ᵥ e)))) := by
-    have submoduleInProof_37 : ∀ v, f v = isKillingDistinct D.L ℝ *ᵥ v := fun v => by simp [f]
+    have submoduleInProof_37 : ∀ v, f v = killingMatrix D.L ℝ *ᵥ v := fun v => by simp [f]
     rw [submoduleInProof_37, Dt.summableGtExp, neg_mulVec, ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec]
   set w : MatrixMvPolynomialCondition D.n ℝ := e + (2 : ℝ) • (ad D.L ℝ y *ᵥ (ad D.L ℝ y *ᵥ e))
   have hw : ‖w‖ ≤ 1 + 2 * C ^ 2 * ‖y‖ ^ 2 := by
@@ -57,7 +57,7 @@ theorem forAllDataContainsSpecialLinear_2 {F : ℕ → ℕ} (g : submoduleComple
   intro D R b h l
   have := SubringEqvCondition.sAImpl ForAllDataInProof.intermediateFieldSubalgebraGt h.1
   have : Dd (sAImpl h.1) D 0 := ⟨h⟩
-  have B : ContainsSpecialLinearImpl (A 200 R) := (sAImpl h.1).factorialBoundIdentity 200
+  have B : IsLarge (A 200 R) := (sAImpl h.1).factorialBoundIdentity 200
   have submoduleSubfield_3 : A 1 (A 200 R) ≤ b := (addIdentity_1268 200).trans_le ((powBoundInProof_22 g R (j := 201) (i := 0) (k := 99)).trans (powBoundInProof_31 g l))
   have d : elimCard (A 200 R) fun u : ℝ => (∀ y ∈ D.X, (∀ x, ‖x‖ ^ 2 ≤ u * (1 + ‖y‖) ^ 2 * (x ⬝ᵥ D.summableGtExp y *ᵥ x)) ∧
       (∀ i j, |D.summableGtExp y i j| ≤ u * (1 + ‖y‖) ^ 2) ∧ ∀ a, N.IsUnitCondition D a → ∀ i j, |a i j| ≤ u * ((1 + ‖a *ᵥ y‖) * (1 + ‖y‖))) ∧

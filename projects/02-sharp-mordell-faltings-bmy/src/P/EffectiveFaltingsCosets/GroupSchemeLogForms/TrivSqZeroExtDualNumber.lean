@@ -97,12 +97,12 @@ end Thickening
 
 variable {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k} (T : MvPolynomialGroupMapIdDualNumberData ρ)
 
-theorem relativeInequalityAtGtInl {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.RelativeInequalityAt (0 : T.Pt k) o e) {b : Fin (r + 1)}
+theorem exists_chartCoords_sub_dualNumber {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.HasChartCoords (0 : T.Pt k) o e) {b : Fin (r + 1)}
     (hb : T.CommGroupTopologicalSpaceOpenData b) :
     ∃ c : Fin (r + 1) → Fin (r + 1) → MvPolynomial (Fin (r + 1)) k,
       ∀ (R : Type) [CommRing R] [Algebra k R] (x y : Fin (r + 1) → R) (P Q : T.Pt (DualNumber R)),
-        T.RelativeInequalityAt P b (fun l => inl (x l) + inr (y l)) → T.RelativeInequalityAt Q b (fun l => inl (x l)) →
-        T.RelativeInequalityAt (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (∑ l, aeval x (c a l) * y l) := by
+        T.HasChartCoords P b (fun l => inl (x l) + inr (y l)) → T.HasChartCoords Q b (fun l => inl (x l)) →
+        T.HasChartCoords (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (∑ l, aeval x (c a l) * y l) := by
   classical
   let J : Ideal (MvPolynomial (Fin (r + 1)) k) := Ideal.span (insert (X b - 1) (Set.range ρ))
   let A := MvPolynomial (Fin (r + 1)) k ⧸ J
@@ -124,25 +124,25 @@ theorem relativeInequalityAtGtInl {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 
     | C c => exact Subalgebra.algebraMap_mem _ c
     | add p q hp hq => rw [map_add]; exact add_mem hp hq
     | mul_X p i hp => rw [map_mul]; exact mul_mem hp (Algebra.subset_adjoin ⟨i, rfl⟩)
-  obtain ⟨ComapIdentityIsGaloisCondition, hAsIdealIff⟩ := T.existsRelativeInequalityAt hb hubImpl hAevalIdentity_109
+  obtain ⟨ComapIdentityIsGaloisCondition, hAsIdealIff⟩ := T.exists_hasChartCoords hb hubImpl hAevalIdentity_109
   let Z := T.map trivSqZeroExt_3 ComapIdentityIsGaloisCondition - T.map (inlAlgHom k A Ω[A⁄k]) ComapIdentityIsGaloisCondition
   have hZ0 : T.map (fstHom k A Ω[A⁄k]) Z = 0 := by
     rw [map_sub, mapMapAlgHomEq T _ _ (AlgHom.id k A) (fun t => by simp [inlInr_115]),
       mapMapAlgHomEq T _ _ (AlgHom.id k A) (fun t => rfl), sub_self]
-  obtain ⟨z, hz⟩ := existsRelativeInequalityAt_4 T (fstHom k A Ω[A⁄k]) (fun t => ⟨inl t, rfl⟩)
-    (fun s hs => isNilpotentInProof_5 hs) Z ⟨_, by rw [hZ0]; exact relativeInequalityAtGtAlgebraMap T h0 A⟩
+  obtain ⟨z, hz⟩ := exists_hasChartCoords_of_nilpotent_map T (fstHom k A Ω[A⁄k]) (fun t => ⟨inl t, rfl⟩)
+    (fun s hs => isNilpotentInProof_5 hs) Z ⟨_, by rw [hZ0]; exact hasChartCoords_zero_algebraMap T h0 A⟩
   have hAlgebraMapIdentity_206 : ∀ a, (z a).fst = algebraMap k A (e a) := fun a =>
-    congrFun (xEqY_13 T (T.relativeInequalityAtIff_2 _ hz) (by rw [hZ0]; exact relativeInequalityAtGtAlgebraMap T h0 A)) a
+    congrFun (xEqY_13 T (T.hasChartCoords_map _ hz) (by rw [hZ0]; exact hasChartCoords_zero_algebraMap T h0 A)) a
   choose c' hc' using fun a => (Submodule.mem_span_range_iff_exists_fun A).1 (wMemSubmodule_4 u hadj (z a).snd)
   choose c hc using fun a l => Ideal.Quotient.mk_surjective (c' a l)
   refine ⟨c, fun R _ _ x y P Q hP hQ => ?_⟩
   have hkerImpl : J ≤ RingHom.ker (aeval fun l => inl (x l) + inr (y l) : MvPolynomial (Fin (r + 1)) k →ₐ[k] _) := by
     rw [Ideal.span_le]
     rintro p (rfl | ⟨i, rfl⟩)
-    · have h1 := (T.relativeInequalityAtIff hP).1
+    · have h1 := (T.eq_one_and_aeval_eq_zero hP).1
       simp only [SetLike.mem_coe, RingHom.mem_ker, map_sub, aeval_X, map_one] at h1 ⊢
       rw [h1, sub_self]
-    · exact (T.relativeInequalityAtIff hP).2 i
+    · exact (T.eq_one_and_aeval_eq_zero hP).2 i
   let φ : A →ₐ[k] DualNumber R :=
     Ideal.Quotient.liftₐ J (aeval fun l => inl (x l) + inr (y l)) fun p hp => hkerImpl hp
   have hφ : ∀ p, φ (Ideal.Quotient.mk J p) = aeval (fun l => inl (x l) + inr (y l)) p := fun p => rfl
@@ -152,15 +152,15 @@ theorem relativeInequalityAtGtInl {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 
     rw [hx] at h
     exact h.symm
   have hAevalIdentity_13 : T.map φ ComapIdentityIsGaloisCondition = P :=
-    xEqY_19 T (T.relativeInequalityAtIff_2 φ hAsIdealIff) hP (funext fun l => by show φ (Ideal.Quotient.mk J (X l)) = _; rw [hφ, aeval_X])
+    xEqY_19 T (T.hasChartCoords_map φ hAsIdealIff) hP (funext fun l => by show φ (Ideal.Quotient.mk J (X l)) = _; rw [hφ, aeval_X])
   have hInlAlgHomIdentity : T.map ((inlAlgHom k R R).comp ((fstHom k R R).comp φ)) ComapIdentityIsGaloisCondition = Q :=
-    xEqY_19 T (T.relativeInequalityAtIff_2 _ hAsIdealIff) hQ (funext fun l => by
+    xEqY_19 T (T.hasChartCoords_map _ hAsIdealIff) hQ (funext fun l => by
       show inl (φ (Ideal.Quotient.mk J (X l))).fst = _; rw [hφ, aeval_X]; simp)
   have hPQ : T.map (trivSqZeroExtDualNumber φ) Z = P - Q := by
     rw [map_sub, mapMapAlgHomEq T _ _ φ (inlInrEq_2 φ),
       mapMapAlgHomEq T _ _ ((inlAlgHom k R R).comp ((fstHom k R R).comp φ)) (fun t => inlIdentity_118 φ t),
       hAevalIdentity_13, hInlAlgHomIdentity]
-  refine hPQ ▸ eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ hz) (funext fun a => ?_)
+  refine hPQ ▸ eqUpdateIffEq T (T.hasChartCoords_map _ hz) (funext fun a => ?_)
   have hza : z a = inl (algebraMap k A (e a)) + inr (∑ l, c' a l • KaehlerDifferential.D k A (u l)) := by
     ext
     · simp [hAlgebraMapIdentity_206]

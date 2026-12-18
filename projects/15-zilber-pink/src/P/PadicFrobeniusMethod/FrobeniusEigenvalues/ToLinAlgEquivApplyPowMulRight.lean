@@ -70,9 +70,9 @@ theorem lift {h w : MatrixMvPolynomialCondition n R} {S : FlipCondition n R} {ε
     simp only [add_mulVec, one_mulVec, ← mulVec_mulVec, smul_mulVec, mulVec_smul, neg_mulVec, mulVec_neg]
     module
 end
-variable {K : Type} [Field K] [CharZero K] (u : (isKillingDistinct L K).det ≠ 0) {V : Submodule K (MatrixMvPolynomialCondition n K)}
+variable {K : Type} [Field K] [CharZero K] (u : (killingMatrix L K).det ≠ 0) {V : Submodule K (MatrixMvPolynomialCondition n K)}
 variable (L V) in
-def PpImpl (w : MatrixMvPolynomialCondition n K) : Prop := ∀ x ∈ V, w ⬝ᵥ isKillingDistinct L K *ᵥ x = 0
+def PpImpl (w : MatrixMvPolynomialCondition n K) : Prop := ∀ x ∈ V, w ⬝ᵥ killingMatrix L K *ᵥ x = 0
 include u
 theorem mvPolynomialEqZero_3 (s : ∀ a, ∃ b ∈ V, PpImpl L V (a - b)) {w} (a : w ∈ V) (b : PpImpl L V w) : w = 0 := mulEqZero u fun x => by
   obtain ⟨v, p, q⟩ := s x
@@ -114,10 +114,10 @@ theorem sMemEval (s : ∀ a, ∃ b ∈ V, PpImpl L V (a - b)) (sub : ∀ x ∈ V
     obtain ⟨j, e⟩ := Filter.eventually_atTop.1 (LinearMap.eventually_iInf_range_pow_eq (LinearMap.mulRight K (A * ad L K h)))
     simpa only [LinearMap.pow_mulRight, LinearMap.mulRight_apply, one_mul] using (⟨j, ((e j le_rfl).symm.trans (e _ j.le_succ)).le ⟨1, rfl⟩⟩ :
       ∃ j C, (LinearMap.mulRight K (A * ad L K h) ^ (j + 1)) C = (LinearMap.mulRight K (A * ad L K h) ^ j) 1)
-  have finsuppStrictBound : ad L K h *ᵥ P *ᵥ z = 0 := by rw [mulVec_mulVec, ← primrecGtPair h hV, ← mulVec_mulVec, hz, mulVec_zero]
+  have argumentInProof_399 : ad L K h *ᵥ P *ᵥ z = 0 := by rw [mulVec_mulVec, ← primrecGtPair h hV, ← mulVec_mulVec, hz, mulVec_zero]
   have w1Impl : P *ᵥ P *ᵥ z = P *ᵥ z := by rw [mulVec_mulVec, primrecGt]
   suffices P *ᵥ z = 0 by simpa [this] using p1 z
-  generalize P *ᵥ z = w at finsuppStrictBound w1Impl
+  generalize P *ᵥ z = w at argumentInProof_399 w1Impl
   obtain ⟨R, _, _, φ, ε, e1, e2⟩ : ∃ (R : Type) (_ : CommRing R) (_ : Module ℚ R) (φ : K →+* R) (ε : R), ε ^ (j + 1) = 0 ∧
       ∀ c, ε ^ j * φ c = 0 → c = 0 := ⟨AdjoinRoot (X ^ (j + 1) : K[X]), inferInstance, inferInstance, AdjoinRoot.of _, AdjoinRoot.root _,
     by rw [← AdjoinRoot.mk_X, ← map_pow, AdjoinRoot.mk_self], fun c e => by
@@ -125,8 +125,8 @@ theorem sMemEval (s : ∀ a, ∃ b ∈ V, PpImpl L V (a - b)) (sub : ∀ x ∈ V
       simpa using e j j.lt_succ_self⟩
   obtain ⟨m, hm⟩ := lift (L := L) (h := φ ∘ h) (w := φ ∘ w) (S := φ.mapMatrix S) (by
       rw [← algebraMapIdentity_2, ← algebraMapIdentity_2, ← map_mul, ← map_one φ.mapMatrix, ← map_sub, ← map_mul, show ad L K w * (1 - ad L K h * S) = 0 from ext_iff_mulVec.2 fun y => by
-        rw [← mulVec_mulVec, zero_mulVec]; exact h3 _ _ finsuppStrictBound (by rw [mulVec_mulVec, h2, zero_mulVec]), map_zero])
-    (by rw [← algebraMapIdentity_2, mapMatrixIdentity_10, mulVecDotProductEq, finsuppStrictBound, neg_zero]; exact funext fun _ => map_zero φ) (j + 1) 0 (by rwa [zero_add]) 0 (φ ∘ a)
+        rw [← mulVec_mulVec, zero_mulVec]; exact h3 _ _ argumentInProof_399 (by rw [mulVec_mulVec, h2, zero_mulVec]), map_zero])
+    (by rw [← algebraMapIdentity_2, mapMatrixIdentity_10, mulVecDotProductEq, argumentInProof_399, neg_zero]; exact funext fun _ => map_zero φ) (j + 1) 0 (by rwa [zero_add]) 0 (φ ∘ a)
     (mulVec_zero _)
   have e3Impl := congrArg (φ.mapMatrix (A * P) *ᵥ ·) hm
   simp only [smul_zero, add_zero, zero_add, pow_one, addIdentity_2, matrixMapSmulEq, ← algebraMapIdentity_2, mulVec_mulVec, mul_add, mul_smul_comm, ← map_mul,
@@ -243,7 +243,7 @@ theorem existsFilter_6 {D : Dt} {U : CoeffConstantZeroCondition D.n} {y} (h : D.
   refine Finset.sum_eq_zero fun i _ => ?_
   rw [← smul_sub, smul_dotProduct, show Pi.single i 1 - polynomialInProof_5 K (b i) = polynomialInProof_5 K (Pi.single i 1 - b i) from funext fun s => by
     by_cases e : s = i <;> simp [polynomialInProof_5, e], traceIdentity, polynomialEqCastHom, polynomialEqCastHom,
-    ← map_mul, RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace, ← traceIdentity, show (Pi.single i 1 - b i) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 from b2Impl i x p, map_zero, smul_zero]
+    ← map_mul, RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace, ← traceIdentity, show (Pi.single i 1 - b i) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 from b2Impl i x p, map_zero, smul_zero]
 
 theorem addBoundZMod : CharZeroLieCondition := by
   rintro D U y 𝔱 x ρ ⟨y0Impl, u1, primrecGtUnpair⟩ ⟨a₀, b1Impl, b2Impl⟩ ⟨t1, t2⟩ ⟨r1, r2, addBound⟩ zMod_4 F _ _ a g a1 e k z hz

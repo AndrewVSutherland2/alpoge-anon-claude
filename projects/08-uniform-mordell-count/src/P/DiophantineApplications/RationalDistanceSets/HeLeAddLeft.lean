@@ -58,9 +58,9 @@ theorem heLeAddLeft : CorollariesCondition_485 := by
     hSLeUniv G (corollariesLogCotangent M t) M K e e' T hG hGLeM (by rw [hK]; omega) hT
   refine ⟨x, hxTImpl, hx, ?_⟩
   have hE := finsuppSingle_53 M K e e' x _ hM he heImpl hx hS
-  have differentiableOnEqExp : ∀ y : K, logHeight₁ y = 2 * ht y := fun y ↦ by
+  have argumentInProof_397 : ∀ y : K, logHeight₁ y = 2 * ht y := fun y ↦ by
     rw [ht, hK, Nat.cast_ofNat, mul_div_cancel₀ _ two_ne_zero]
-  simp only [differentiableOnEqExp, ← Finset.mul_sum, hK, Nat.cast_ofNat] at hE
+  simp only [argumentInProof_397, ← Finset.mul_sum, hK, Nat.cast_ofNat] at hE
   have hP := sumLePow_33 e e'
   have hQ := sumLeAdd_9 e x
   set S := ht x + encardInProof e + encardInProof e'

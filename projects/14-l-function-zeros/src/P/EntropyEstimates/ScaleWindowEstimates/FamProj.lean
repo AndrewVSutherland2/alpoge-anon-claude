@@ -22,7 +22,7 @@ theorem famProj {Φ Γ Δ : Type} [Fintype Φ] [Fintype Γ] [Fintype Δ] [Nonemp
     {y : FamImpl w (Φ × Γ)} {z : FamImpl w Δ} {δ : ℝ} (h : Le act y z δ) : Le hMap_290 (FamImpl.proj y) z δ := by
   have h₁ := FamilyOperations.actGt_3 h (Equiv.prodComm Γ Φ)
   have h₂ := FamilyOperations.pushInProof h₀ (fun p d => hsnd (p.2, p.1) d) h₁
-  have hn : FamilyOperations.CondSuccCondition (FamilyOperations.push (FamilyOperations.comapSubmodule (Equiv.prodComm Γ Φ) (FamilyOperations.uniqueApplySymmApply _) y))
+  have hn : FamilyOperations.CondSuccCondition (FamilyOperations.push (FamilyOperations.comap (Equiv.prodComm Γ Φ) (FamilyOperations.uniqueApplySymmApply _) y))
       (FamImpl.proj y) 0 := by
     intro A _
     show dist (FamilyOperations.submoduleInProof_145 _ A) (FamImpl.submoduleInProof_179 y A) ≤ 0

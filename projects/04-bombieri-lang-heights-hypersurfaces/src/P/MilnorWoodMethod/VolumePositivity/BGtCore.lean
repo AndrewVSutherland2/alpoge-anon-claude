@@ -99,8 +99,8 @@ private lemma DiamondCondition.pull (hcover : ContinuousSurjectiveCondition) {X 
   exact ⟨r ∘ π, (hcover n X X' U π e hU hπ).2.2.2.1 r hr, fun z hz => hrx (π z) hz⟩
 
 theorem bGtCore : ModelConditionCondition_14 := by
-  intro bGt towerImpl _ diamondInProof_10 diamondInProof_2 diamondInProof_7 algebraMapIdentity_95 diamondInProof_15 n d m₀ X ι _ _ U y b L hvar hopen elimInProof_171 hind hint η hη
-  obtain ⟨E, hE⟩ := towerImpl d
+  intro bGt argumentInProof_163 _ diamondInProof_10 diamondInProof_2 diamondInProof_7 algebraMapIdentity_95 diamondInProof_15 n d m₀ X ι _ _ U y b L hvar hopen elimInProof_171 hind hint η hη
+  obtain ⟨E, hE⟩ := argumentInProof_163 d
   have hMinpolyIdentity_13 : ∀ᶠ μ : ℕ in atTop, 0 < μ ∧ ∀ i, ((n + 1).factorial : ℝ) *
       (((μ + n).choose (n + 1) : ℝ) / (μ : ℝ) ^ (n + 1)) * U.integralIdentity (L i - (1 / 2 : ℝ) • maxLeRange y) <
         U.integralIdentity (L i - (1 / 2 : ℝ) • maxLeRange y) + η / 3 := by

@@ -83,7 +83,7 @@ theorem mIdentity_3 {m m' : Measure ℝ} [IsFiniteMeasure m] [IsFiniteMeasure m'
       ∫ μ, 2 * ((p + 1) * l / 2 - μ * (p : ℝ) ^ ⌈Real.logb p (l / μ)⌉) ^ 2 ∂m') : m = m' := by
   have hp : 1 < p := Nat.Prime.one_lt Fact.out
   have hb0Impl : (0 : ℝ) < p := by exact_mod_cast zero_lt_one.trans hp
-  have hSubmoduleSystemIdentity_2 : ∀ u, logbMeasure p m u ≤ logbMeasure p m' u := by
+  have argumentInProof_374 : ∀ u, logbMeasure p m u ≤ logbMeasure p m' u := by
     intro u
     have hpos : (0 : ℝ) < (p : ℝ) ^ u := Real.rpow_pos_of_pos hb0Impl u
     have hh := le _ (Real.toNNReal_pos.2 hpos)
@@ -91,9 +91,9 @@ theorem mIdentity_3 {m m' : Measure ℝ} [IsFiniteMeasure m] [IsFiniteMeasure m'
       Real.logb_rpow hb0Impl (by exact_mod_cast hp.ne')] at hh
     exact le_of_mul_le_mul_left hh (pow_pos hpos 2)
   refine ArithmeticProofFramework.ResidueGeometry.constCountableGe h h' fun l hl => ?_
-  simp only [ArithmeticProofFramework.ResidueGeometry.BoundedWeight.measureLogbPrime, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.const, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.logbPrime_2,
+  simp only [ArithmeticProofFramework.ResidueGeometry.BoundedWeight.roundingDeviationSq, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.const, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.roundUpToScaledPow,
     NNReal.coe_eq_zero, hl.ne', ite_false]
   rw [logbEqLogbMeasure hp h (NNReal.coe_pos.2 hl), logbEqLogbMeasure hp h' (NNReal.coe_pos.2 hl),
-    logbMeasureIdentity hp hm hSubmoduleSystemIdentity_2]
+    logbMeasureIdentity hp hm argumentInProof_374]
 
 end ArithmeticProofFramework.ResidueGeometry

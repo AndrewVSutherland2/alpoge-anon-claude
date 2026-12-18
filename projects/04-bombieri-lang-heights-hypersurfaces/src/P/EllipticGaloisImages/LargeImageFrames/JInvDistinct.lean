@@ -27,14 +27,14 @@ theorem jInvNeZero {F : Type} [Field F] [NumberField F] {W : WeierstrassCurve F}
   have hc₄ : W.c₄ = 0 := by
     rw [jInv, div_eq_zero_iff] at hj
     exact pow_eq_zero_iff three_ne_zero |>.mp (hj.resolve_right hΔ)
-  have hValueNeZero_19 : W.c₆ ≠ 0 := by
+  have argumentInProof_432 : W.c₆ ≠ 0 := by
     intro h6Impl
     have hrel := W.c_relation
     rw [hc₄, h6Impl] at hrel
     have h0 : (1728 : F) * W.Δ = 0 := by simpa using hrel
     exact hΔ ((mul_eq_zero.mp h0).resolve_left (by norm_num))
   let σ : F →+* ℂ := Classical.arbitrary _
-  have hσ : σ W.c₆ ≠ 0 := (map_ne_zero σ).mpr hValueNeZero_19
+  have hσ : σ W.c₆ ≠ 0 := (map_ne_zero σ).mpr argumentInProof_432
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   set c : ℂ := (2 * (Real.pi : ℂ)) ^ 6 * ModularForm.E₆ UpperHalfPlane.ρ / σ W.c₆ with hc
   have hc0 : c ≠ 0 :=
@@ -68,7 +68,7 @@ theorem jInvDistinct {F : Type} [Field F] [NumberField F] {W : WeierstrassCurve 
     (hΔ : W.Δ ≠ 0) (h : PeriodPairLatticeCondition_2 W) : jInv W ≠ 1728 := by
   intro hj
   rw [jInv, div_eq_iff hΔ] at hj
-  have hValueNeZero_19 : W.c₆ = 0 := by
+  have argumentInProof_432 : W.c₆ = 0 := by
     have hrel := W.c_relation
     have h2 : W.c₆ ^ 2 = 0 := by linear_combination hj + hrel
     exact pow_eq_zero_iff two_ne_zero |>.mp h2
@@ -93,7 +93,7 @@ theorem jInvDistinct {F : Type} [Field F] [NumberField F] {W : WeierstrassCurve 
     · rw [hL, modularFormIdentity, WeierstrassCurve.map_c₄, hμ, hc]
       have hE := modularFormNeZero_2
       field_simp
-    · rw [hL, modularFormIdentity_2, modularFormEqZero_3, WeierstrassCurve.map_c₆, hValueNeZero_19, map_zero]
+    · rw [hL, modularFormIdentity_2, modularFormEqZero_3, WeierstrassCurve.map_c₆, argumentInProof_432, map_zero]
       simp
   have hmul : ∀ ω ∈ L.lattice, Complex.I * ω ∈ L.lattice := by
     intro ω hω

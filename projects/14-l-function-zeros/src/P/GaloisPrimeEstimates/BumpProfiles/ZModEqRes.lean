@@ -41,7 +41,7 @@ theorem PairMemDomUpperData.zModEqRes (w : PairMemDomUpperData) {P : Nat.Primes}
           w.resInProof_8 P hZeroGe_3 (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂ w.resInProof_8 P γ₂ (fun ω => e₁ ω + 2 * e₂ ω) := by
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   have hIcoInclusion := iooInclusion hValueNonneg_21 hη hl hValueNonneg_30
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by linarith
+  have argumentInProof_405 : (0 : ℝ) < l := by linarith
   set U' : ℝ → ℝ≥0 := aevalEqRange (P : ℕ) U with hU'
   have hMeasurableEqBy_4 : Measurable U' := by
     rw [hU']
@@ -61,9 +61,9 @@ theorem PairMemDomUpperData.zModEqRes (w : PairMemDomUpperData) {P : Nat.Primes}
     rw [hU']
     unfold aevalEqRange
     rw [hIooIdentity, Set.indicator_of_mem (hIcoInclusion hμ)]
-    exact hIccMembership μ (iccInclusion hValueNonneg_21 hη hAlgebraMapNeZero hμ)
+    exact hIccMembership μ (iccInclusion hValueNonneg_21 hη argumentInProof_405 hμ)
   obtain ⟨hZeroGe_3, γ₂, hIcoIdentity_2, hMulLtN, mvPowerSeries_48, h2b, h6Impl, hPolynomialMembership⟩ :=
-    zModEqIndicatorIdentity_2 (w.digits P) hP hValueNonneg_21 hη hAlgebraMapNeZero (fun μ hμ => ⟨(hIcoInclusion hμ).1.le, (hIcoInclusion hμ).2⟩) hDigits_2 hByIdentity_230 hDigits
+    zModEqIndicatorIdentity_2 (w.digits P) hP hValueNonneg_21 hη argumentInProof_405 (fun μ hμ => ⟨(hIcoInclusion hμ).1.le, (hIcoInclusion hμ).2⟩) hDigits_2 hByIdentity_230 hDigits
   refine ⟨hZeroGe_3, γ₂, hIcoIdentity_2, hMulLtN, mvPowerSeries_48, h2b, h6Impl, fun e₁ e₂ he => ?_⟩
   have hlab : ∀ v : Fin 3, l.toNNReal • w.indicatorIdentity P U (fun ω => e₁ ω + ((toNNRealSubmodule v : ℕ) : ZMod (P : ℕ)) * e₂ ω) =
       (w.core P).evalEqZero_2 ((w.digits P).weightedFiltration (l.toNNReal • U')

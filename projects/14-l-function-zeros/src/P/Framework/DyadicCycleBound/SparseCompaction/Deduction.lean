@@ -22,7 +22,7 @@ def rangeRenaming (c : J → Bool ⊕ submoduleSubmonoidEnd → F) : Prop := ∀
   ∃ j, InlInrCondition c i j ∧ c i (.inl false) ≠ c j (.inl false) ∧ ∀ k, InlInrCondition c i k → k = i ∨ k = j
 def PrImpl (x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F) : submoduleInProof_3 := adjoinEqTop (rangeRenaming (fun j k => x (j, .inl k)) ∧
   ∀ i j, InlInrCondition (fun j k => x (j, .inl k)) i j → ∀ k, x (i, .inr k) = x (j, .inr k))
-def DeductionImpl (x : J × (submoduleSubmonoidEnd ⊕ Kv) → F) : submoduleInProof_3 :=
+def functionalDependenceIndicator (x : J × (submoduleSubmonoidEnd ⊕ Kv) → F) : submoduleInProof_3 :=
   adjoinEqTop (∀ i j, (∀ k, x (i, .inl k) = x (j, .inl k)) → ∀ k, x (i, .inr k) = x (j, .inr k))
 end
 def MaskCondition : Prop := ∃ c, ∀ (J Kv : Type) [Fintype J] [Fintype Kv] (i a k : ℕ),

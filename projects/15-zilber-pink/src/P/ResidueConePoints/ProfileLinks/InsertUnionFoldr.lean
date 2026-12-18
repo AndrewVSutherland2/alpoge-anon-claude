@@ -70,7 +70,7 @@ theorem iccIdentity_2 {a : ℕ → ℝ → ℝ≥0} (hanti : ∀ m μ, a (m + 1)
     simp
   · simp only [ZeroFreeHalfPlane.aevalEqRange, Set.indicator_of_notMem hμ, ite_self, Finset.sum_const_zero]
 
-theorem spanEqRange {𝒦 : Set W.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {u : ℕ → W.M.F} {z : W.M.F} (hz : z ∈ 𝒦) :
+theorem spanEqRange {𝒦 : Set W.M.F} (h : IsPairingAdditiveCone 𝒦) {u : ℕ → W.M.F} {z : W.M.F} (hz : z ∈ 𝒦) :
     ∀ k, (∀ i < k, u i ∈ 𝒦) →
       boxSum (Finset.range k) u ∈ 𝒦 ∧ conePairing z (boxSum (Finset.range k) u) = ∑ m ∈ Finset.range k, conePairing z (u m)
   | 0, _ => by simp [IndepIsDenseTheory.spanEqZero, h.zero, conePairing, radius]
@@ -81,22 +81,22 @@ theorem spanEqRange {𝒦 : Set W.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {u : �
 
 variable {W' : ResidueGaussianGeometry p}
 
-theorem coneEq {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {x y z : W'.M.F} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦)
+theorem coneEq {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦) {x y z : W'.M.F} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦)
     (hz : z ∈ 𝒦) : (x ⊞₂ y) ⊞₂ z = x ⊞₂ (y ⊞₂ z) := by
   have e := IndepIsDenseTheory.shiftElimEq h hy hz hx h.zero
   simp only [RadialMetricAction.boxEqTop] at e
   rw [RadialMetricAction.boxMidIdentityEq x (y ⊞₂ z), e, RadialMetricAction.boxMidIdentityEq y x]
 
-theorem coneEqEq {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {x y r : W'.M.F} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦)
+theorem coneEqEq {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦) {x y r : W'.M.F} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦)
     (hr : r ∈ 𝒦) : x ⊞₂ (y ⊞₂ r) = y ⊞₂ (x ⊞₂ r) := by
   rw [← coneEq h hx hy hr, RadialMetricAction.boxMidIdentityEq x y, coneEq h hy hx hr]
 
-theorem foldrMemK {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) :
+theorem foldrMemK {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦) :
     ∀ {l : List W'.M.F}, (∀ x ∈ l, x ∈ 𝒦) → l.foldr (· ⊞₂ ·) 0 ∈ 𝒦
   | [], _ => h.zero
   | x :: l, hl => h.box _ (hl x List.mem_cons_self) _ (foldrMemK h fun y hy => hl y (List.mem_cons_of_mem _ hy))
 
-theorem foldrIdentity {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {l₁ l₂ : List W'.M.F} (hp : l₁.Perm l₂) :
+theorem foldrIdentity {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦) {l₁ l₂ : List W'.M.F} (hp : l₁.Perm l₂) :
     (∀ x ∈ l₁, x ∈ 𝒦) → l₁.foldr (· ⊞₂ ·) 0 = l₂.foldr (· ⊞₂ ·) 0 := by
   induction hp with
   | nil => intro _; rfl
@@ -112,14 +112,14 @@ theorem foldrIdentity {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {l�
     intro hl
     exact (ih₁ hl).trans (ih₂ fun z hz => hl z (p₁.symm.subset hz))
 
-theorem spanMembership {σ : Type} {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {u : σ → W'.M.F}
+theorem spanMembership {σ : Type} {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {u : σ → W'.M.F}
     (hu : ∀ i ∈ s, u i ∈ 𝒦) : boxSum s u ∈ 𝒦 := by
   unfold boxSum
   refine foldrMemK h fun x hx => ?_
   obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
   exact hu i (Finset.mem_toList.1 hi)
 
-theorem spanIdentity_61 {σ : Type} [DecidableEq σ] {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {a : σ}
+theorem spanIdentity_61 {σ : Type} [DecidableEq σ] {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {a : σ}
     (ha : a ∉ s) {u : σ → W'.M.F} (hu : ∀ i ∈ insert a s, u i ∈ 𝒦) : boxSum (insert a s) u = u a ⊞₂ boxSum s u := by
   unfold boxSum
   rw [foldrIdentity h ((Finset.toList_insert ha).map u) fun x hx => ?_]
@@ -127,7 +127,7 @@ theorem spanIdentity_61 {σ : Type} [DecidableEq σ] {𝒦 : Set W'.M.F} (h : Sm
   · obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
     exact hu i (Finset.mem_toList.1 hi)
 
-theorem spanIdentity_91 {σ : Type} [DecidableEq σ] {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {s t : Finset σ}
+theorem spanIdentity_91 {σ : Type} [DecidableEq σ] {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦) {s t : Finset σ}
     (hd : Disjoint s t) {u : σ → W'.M.F} (hu : ∀ i ∈ s ∪ t, u i ∈ 𝒦) : boxSum (s ∪ t) u = boxSum s u ⊞₂ boxSum t u := by
   induction s using Finset.induction_on with
   | empty => simp [IndepIsDenseTheory.spanEqZero]
@@ -141,7 +141,7 @@ theorem spanIdentity_91 {σ : Type} [DecidableEq σ] {𝒦 : Set W'.M.F} (h : Sm
     exact (coneEq h (hu a (by simp)) (spanMembership h fun i hi => hs i (Finset.mem_union_left _ hi))
       (spanMembership h fun i hi => hs i (Finset.mem_union_right _ hi))).symm
 
-theorem spanIdentity_37 {σ τ : Type} [DecidableEq σ] [DecidableEq τ] {𝒦 : Set W'.M.F} (h : SmulBoxMatrixInfixlData 𝒦)
+theorem spanIdentity_37 {σ τ : Type} [DecidableEq σ] [DecidableEq τ] {𝒦 : Set W'.M.F} (h : IsPairingAdditiveCone 𝒦)
     (s : Finset σ) (t : Finset τ) {u : σ × τ → W'.M.F} (hu : ∀ q, u q ∈ 𝒦) :
     boxSum (s ×ˢ t) u = boxSum s fun α => boxSum t fun β => u (α, β) := by
   induction s using Finset.induction_on with

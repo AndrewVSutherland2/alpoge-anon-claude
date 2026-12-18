@@ -77,7 +77,7 @@ theorem compactnessHbase : ArithmeticCondition_374 := by
   choose SubmoduleMapMatrixCondition mulIdentityEqMatrix CardBoxCondition hNB hCB using fun i => localFrameInProof_4 K (Fin U.card)
     (fun β => (ι (P.matrixDet (mvPolynomialEqDet β))) ^ m) (f i) hg (fun O hO => hcov O hO i)
   choose properInProof properInProof_2 using Δ.proper
-  have rEqZero : f 0 ≠ 0 := by
+  have argumentInProof_438 : f 0 ≠ 0 := by
     intro h0
     apply hSLeUniv.2.1.1
     simp [existsSubalgebraAlgebraicIndependent, h0]
@@ -133,7 +133,7 @@ theorem compactnessHbase : ArithmeticCondition_374 := by
   set eisensteinSeriesUpperHalfPlane : Fin (Y.M + 1) → F := fun i => z.val (Y.x i) with memUnionLeft_6
   have hJne : ∀ β, J β ≠ 0 := fun β => valuationNeZero z (prodApply β) (hLeSupRightIdentity_2 β) ((map_ne_zero ι).2 (hIdealGtElim β))
   have hUne : ∀ β i, sizeInProof_5 β i ≠ 0 := fun β i => valuationNeZero z (mu β i) (mu' β i) ((map_ne_zero ι).2 (hMfInProof β i))
-  have hMfDistinct : z.val (f 0) ≠ 0 := valuationNeZero z (memSupportIffCoeffSum 0) mf' rEqZero
+  have hMfDistinct : z.val (f 0) ≠ 0 := valuationNeZero z (memSupportIffCoeffSum 0) mf' argumentInProof_438
   have hyneImpl : ∀ i, eisensteinSeriesUpperHalfPlane i ≠ 0 := fun i => valuationNeZero z (valuationBound i) (hMem_32 i) (Y.x_ne i)
   have hEval : ∀ j l, aeval eisensteinSeriesUpperHalfPlane (Δ.eqn j l) = z.val (aevalEqn Δ j l) := fun j l =>
     ((aevalIdentity_93 z hk Y.x valuationBound (Δ.eqn j l)).2).symm

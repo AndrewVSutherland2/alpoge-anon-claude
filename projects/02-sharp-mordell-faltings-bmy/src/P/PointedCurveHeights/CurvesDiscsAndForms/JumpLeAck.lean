@@ -5,7 +5,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.AckGt
 namespace Arithmetic.MilnorWood.MarkedCurves
 open V V.EffectiveForm EqnLocallyOpensToBaseData TupleHeightInequality
 
-theorem jumpAck_3 (valuationConditionEffectiveForm : ValuationConditionJumpCondition_3) (descendsImpl : SubmoduleSystemBasisSubmoduleRetData) : ChainLiftValidData (jump^[13] (ack 4)^[5]) PairHeightWith := by
+theorem jumpAck_3 (valuationConditionEffectiveForm : ValuationConditionJumpCondition_3) (descendsImpl : DivisorHeightAtOfMarkedHeightAt) : HoldsAbove (jump^[13] (ack 4)^[5]) PairHeightWith := by
   have h := valuationConditionAck_2.valuationConditionEffectiveForm 10
   have height := Cone.jumpInProof_12 TupleHeightInequality.filterInProof_2 Cone.filterInProof_2 valuationConditionAck_2 Cone.towerLeAck_2
     SharpForm.towerCondition.1 _ fun _ => le_rfl

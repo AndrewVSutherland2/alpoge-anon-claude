@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
+public import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
 
 @[expose] public section
 
@@ -65,7 +65,7 @@ private theorem foldrIdentity_3 {R S : Type} [CommRing R] [CommRing S] (φ : R �
   | nil => rfl
   | cons i ℓ ih => simp only [List.foldr_cons, ← ih, pderiv_map]
 
-theorem aevalEqRange : CutOutInWeightImpl := by
+theorem aevalEqRange : JacobianExchange := by
   intro ι R F _ _ _ _ _ _ T ρ x μ ⟨hzeroImpl, hinj⟩ hμ hAevalNeLeftNeZeroOfMul
   have hmapImpl (Q : MvPolynomial T R) : aeval (fun t : T => x t) Q =
       eval (fun t : T => x t) (map (algebraMap R F) Q) := by

@@ -69,12 +69,12 @@ theorem subLeLog_6 {l N : ℕ} [NeZero N] {Z₁ Z₂ : MixedSampleSpace → Fin 
   have hp0 : 0 ≤ ArithmeticProofFramework.ResidueGeometry.eventProbability (fun o => Z₁ o ≠ Z₂ o) := ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.valueNonneg_6 _
   have hcard : Real.log (Fintype.card (Fin l → ZMod N)) = (l : ℝ) * Real.log N := by
     rw [Fintype.card_fun, ZMod.card, Fintype.card_fin, Nat.cast_pow, Real.log_pow]
-  have differentiableOnEqExp : 0 ≤ (l : ℝ) * Real.log N := mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg N)
+  have argumentInProof_397 : 0 ≤ (l : ℝ) * Real.log N := mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg N)
   have submoduleDep_17 : Real.binEntropy (ArithmeticProofFramework.ResidueGeometry.eventProbability (fun o => Z₁ o ≠ Z₂ o)) ≤ 3 * √q :=
     (ZeroFreeHalfPlane.binEntropyLeMul_2 hp0 (hq.trans hq2Impl)).trans
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hq) (by norm_num))
   rw [hp, hcard] at hF
-  exact hF.trans (add_le_add submoduleDep_17 (mul_le_mul_of_nonneg_right hq differentiableOnEqExp))
+  exact hF.trans (add_le_add submoduleDep_17 (mul_le_mul_of_nonneg_right hq argumentInProof_397))
 
 theorem addBound_694 {κ m N : ℕ} {τ₁ τ₂ : ℝ} {R E₁ E₂ : matrixInProof_2 κ m → MixedSampleSpace → ZMod N}
     (h₁ : ∀ α, ArithmeticProofFramework.ResidueGeometry.eventProbability (fun o => E₁ α o ≠ R α o) ≤ τ₁)

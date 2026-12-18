@@ -8,7 +8,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData CoeffCondition_2)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData CoeffCondition_2)
 open PointedCurveAlgebra (shift CoeffConditionCondition)
 
 variable {g n k d : ℕ}

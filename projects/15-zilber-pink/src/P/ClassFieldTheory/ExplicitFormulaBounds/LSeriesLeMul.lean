@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.VonMangoldtArithmeticFunction
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesSummable
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -70,4 +70,4 @@ theorem lSeriesLeMul_2 (c : ℕ → ℂ) (d : ℝ)
   exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum hle hsdImpl)
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

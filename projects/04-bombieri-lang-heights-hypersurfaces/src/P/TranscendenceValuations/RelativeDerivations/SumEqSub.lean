@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.RelativeDerivations.AddSubmonoidTotalDegreeCondition
-import P.TranscendenceValuations.PrimeReductionFilters.ProveClosedDistanceConstraints3
+import P.TranscendenceValuations.PrimeReductionFilters.EventuallyCartierMapsToOfLe
 import P.TranscendenceValuations.RelativeDerivations.AlgebIdentity
 import P.TranscendenceValuations.RelativeDerivations.Subgroup
 
@@ -21,38 +21,38 @@ def sumEqSub {Ω R τ κ : Type} [Field Ω] [Field R] [Algebra AlgebraicClosureC
       (∃ h ≠ 0, ∀ x ∈ insert 1 (range (submoduleInProof_2 (W R p) ∘ z)), h * x ∈ F) ∧ G = UniformBounds.finrankEqGenus W V p F
 theorem mulIdentity_75 (uniformPoints_61 : UniformPoints.V.GeneralTypeInsertCondition) (commuteRefl : UniformPoints.V.ValuationConditionLieCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) (pow : UniformBounds.NumberFieldSubfieldCondition) (subMembership : UniformBounds.SubringSubCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (cert : UniformBounds.GeneralTypeCardCondition_2) (init : UniformBounds.CardAevalIdentityCondition) (uniformBounds_22 : UniformBounds.SubmoduleToLinearMapCondition)
     (lim : UniformBounds.SubringCharZeroCondition_2) : UniformPoints.V.UniformBoundsIsTranscendenceBasis := by
-  intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW z l analyticAtInProof g g0Impl tendstoGtAtTop_2 hg
+  intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D permInProof_13 tb argumentInProof_444 aMemIntermediateField gt W hW z l analyticAtInProof g g0Impl tendstoGtAtTop_2 hg
   have := zeroLocusGt AlgebraicClosureCarrier Ω
-  have submoduleZMod_10 := IntermediateFieldCharZeroCondition.trans permInProof_13 xEqZero.fg
+  have submoduleZMod_10 := IntermediateFieldCharZeroCondition.trans permInProof_13 argumentInProof_444.fg
   have := coeffIffRange permInProof_13
   have := coeffIffRange submoduleZMod_10
   obtain ⟨D₀, f₀, -⟩ := (vEqZero AlgebraicClosureCarrier Ω permInProof_13 τ t tb).1
-  obtain ⟨D₁, f₁, -⟩ := (vEqZero AlgebraicClosureCarrier R submoduleZMod_10 _ _ (isTranscendenceBasisElim tb xEqZero.tb)).1
+  obtain ⟨D₁, f₁, -⟩ := (vEqZero AlgebraicClosureCarrier R submoduleZMod_10 _ _ (isTranscendenceBasisElim tb argumentInProof_444.tb)).1
   obtain ⟨D₃, f₃, -⟩ := (vEqZero AlgebraicClosureCarrier R submoduleZMod_10 _ _ tendstoGtAtTop_2).1
-  have rel := (pderivGt AlgebraicClosureCarrier Ω R (τ ⊕ κ) κ _ D₁ D Function.Embedding.inr f₁ xEqZero (Sum.forall.2 ⟨fun i _ => ⟨t i, rfl⟩, fun i h => absurd ⟨i, rfl⟩ h⟩)).2
+  have rel := (pderivGt AlgebraicClosureCarrier Ω R (τ ⊕ κ) κ _ D₁ D Function.Embedding.inr f₁ argumentInProof_444 (Sum.forall.2 ⟨fun i _ => ⟨t i, rfl⟩, fun i h => absurd ⟨i, rfl⟩ h⟩)).2
   have rtImpl : range (instMulIdentityCard t) = range t := (Fintype.equivFin τ).symm.surjective.range_comp t
   have al : Algebra.IsAlgebraic (IntermediateField.adjoin AlgebraicClosureCarrier (range (instMulIdentityCard t))) Ω := rtImpl ▸ tb.isAlgebraic_field
-  obtain ⟨e, h⟩ := uniformPoints_61 Ω R xEqZero.fg κ y D xEqZero (Option κ) z l analyticAtInProof g g0Impl gt hg
+  obtain ⟨e, h⟩ := uniformPoints_61 Ω R argumentInProof_444.fg κ y D argumentInProof_444 (Option κ) z l analyticAtInProof g g0Impl gt hg
   obtain ⟨M, x, θ, N₀, minpolyIdentity, inlEqPow⟩ := h (e + 1)
   have hJImpl := filterLab (card κ) e l
   generalize (card κ + 2) ^ 2 * (l + 1) = a at hJImpl ⊢
   generalize e + l * (e + 1) = e' at hJImpl minpolyIdentity
   obtain ⟨s, hs, F₀, ⟨equivFinInProof, valuationLtIsAlgebraic⟩, hF⟩ : ∃ s, s = e' * (card κ + 2) + 1 ∧ ∃ F, subgroupInProof_8 W t y D s s F ∧ ∀ p, ∀ g ∈ span Ω {θ ^ (card κ + 2)} * aevalIdentity_2 Ω x, g ∈ W R p → g ∈ F p :=
-    ⟨_, rfl, commuteRefl Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW M x θ e' N₀ minpolyIdentity⟩
+    ⟨_, rfl, commuteRefl Ω R τ κ t y D permInProof_13 tb argumentInProof_444 aMemIntermediateField gt W hW M x θ e' N₀ minpolyIdentity⟩
   rw [← hs] at hJImpl
   have s1 : 1 < s := hs ▸ Nat.succ_lt_succ (Nat.mul_pos minpolyIdentity.pos (Nat.succ_pos _))
   have s0 := zero_lt_one.trans s1
   have a0 : 0 < a := Nat.pos_of_mul_pos_left ((Nat.mul_pos (Nat.succ_pos _) s0).trans_le hJImpl)
-  have fU := (uniformBounds_3 Ω R xEqZero.fg κ y D xEqZero s).1
-  have fVImpl := (uniformBounds_3 Ω R xEqZero.fg κ y D xEqZero (a + 1)).1
+  have fU := (uniformBounds_3 Ω R argumentInProof_444.fg κ y D argumentInProof_444 s).1
+  have fVImpl := (uniformBounds_3 Ω R argumentInProof_444.fg κ y D argumentInProof_444 (a + 1)).1
   obtain ⟨n, hn⟩ : ∃ n, Module.finrank Ω (ratFuncSubmodule D (a + 1)) < n := ⟨_, Nat.lt_add_one _⟩
-  obtain ⟨l', K, ch, hK⟩ := chartAtEqFderiv xEqZero minpolyIdentity (fun a => (D₁ (.inl a)).restrictScalars ℤ) (fun a c => ⟨_, ((f₀.algebraMapIdentity f₁ c).1 a).symm⟩) (fU.pow a) (Nat.mul_pos s0 a0) n (a + 1)
+  obtain ⟨l', K, ch, hK⟩ := chartAtEqFderiv argumentInProof_444 minpolyIdentity (fun a => (D₁ (.inl a)).restrictScalars ℤ) (fun a c => ⟨_, ((f₀.algebraMapIdentity f₁ c).1 a).symm⟩) (fU.pow a) (Nat.mul_pos s0 a0) n (a + 1)
   have wt : ∀ i, e' * (s * a * l') + (i * (s * a) + (a + 1)) = (s * (e' * l' + i) + 1) * a + 1 := fun i => by ring
   have submoduleZMod_8 : ∀ i : Fin (n + 1), (K i).FG := fun i => (fgSpanSingletonAevalIdentity _ x θ _ _).of_le (hK i i.is_le).2.2
-  have cl : ∀ i : Fin (n + 1), submoduleResidueField W t y s (s * (e' * l' + i)) a (ratFuncSubmodule D s) (K i) (ratFuncSubmodule D (a + 1)) := fun i => proveClosedDistanceConstraints lim hW f₀ f₁ rel s0 fU (submoduleZMod_8 i) le_rfl fun g q => by
+  have cl : ∀ i : Fin (n + 1), submoduleResidueField W t y s (s * (e' * l' + i)) a (ratFuncSubmodule D s) (K i) (ratFuncSubmodule D (a + 1)) := fun i => eventually_cartier_mapsTo_of_le lim hW f₀ f₁ rel s0 fU (submoduleZMod_8 i) le_rfl fun g q => by
     rw [← wt]
-    exact matrixInProof_60.2 ((cert Ω R xEqZero.fg κ y D xEqZero M x θ e' N₀ minpolyIdentity).2 _ _ (hK i i.is_le).2.1 g ((hK i i.is_le).2.2 q))
-  choose hXIdentity_3 wittVector_5 hAbsNormMulFinprodFinitePlaceEqOne dotProductInProof submoduleMatrix_6 _ hK' using fun i : Fin (n + 1) => init AlgebraicClosureCarrier Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt M x θ e' N₀ minpolyIdentity _ _ (hK i i.is_le).2.1 _ (hK i i.is_le).2.2
+    exact matrixInProof_60.2 ((cert Ω R argumentInProof_444.fg κ y D argumentInProof_444 M x θ e' N₀ minpolyIdentity).2 _ _ (hK i i.is_le).2.1 g ((hK i i.is_le).2.2 q))
+  choose hXIdentity_3 wittVector_5 hAbsNormMulFinprodFinitePlaceEqOne dotProductInProof submoduleMatrix_6 _ hK' using fun i : Fin (n + 1) => init AlgebraicClosureCarrier Ω R τ κ t y D permInProof_13 tb argumentInProof_444 aMemIntermediateField gt M x θ e' N₀ minpolyIdentity _ _ (hK i i.is_le).2.1 _ (hK i i.is_le).2.2
   have ev := rangeIdentity_2 hW f₀ f₁ f₃ fU fVImpl hn (fun i l => (hK i l).1) ch (pow_ne_zero (card κ + 2) minpolyIdentity.ne) s0 hJImpl cl
   generalize e' * l' = N at wt cl ev
   have key : ∀ p, ∃ G : Set R, (∀ g ∈ G, g ∈ ratFuncSubmodule D (a + 1) ∧ g ∈ W R p) ∧ ((∃ G, sumEqSub W t y z s a N n (ratFuncSubmodule D (a + 1)) K F₀ p G) → sumEqSub W t y z s a N n (ratFuncSubmodule D (a + 1)) K F₀ p G) := fun p => by
@@ -83,10 +83,10 @@ theorem mulIdentity_75 (uniformPoints_61 : UniformPoints.V.GeneralTypeInsertCond
     rw [mul_one] at g2
     subst g2
     exact ⟨g, g1, u0, fun i => natDegreeEqQ _ (hu _ (.inr ⟨i, rfl⟩))⟩
-  obtain ⟨fL, -, -, hSec_5, -⟩ := pow.2 Ω R xEqZero.fg aMemIntermediateField L I ι finrankEqSubmodule
+  obtain ⟨fL, -, -, hSec_5, -⟩ := pow.2 Ω R argumentInProof_444.fg aMemIntermediateField L I ι finrankEqSubmodule
   replace fL := IntermediateFieldCharZeroCondition.trans permInProof_13 fL
   have := coeffIffRange fL
-  obtain ⟨⟨D₂, f₂, un⟩, -⟩ := vEqZero AlgebraicClosureCarrier L fL _ (Z t y ι) (isTranscendenceBasisElim tb (hSec_5 κ y xEqZero.tb))
+  obtain ⟨⟨D₂, f₂, un⟩, -⟩ := vEqZero AlgebraicClosureCarrier L fL _ (Z t y ι) (isTranscendenceBasisElim tb (hSec_5 κ y argumentInProof_444.tb))
   obtain ⟨M₀, ptsImage, hM, isUnitEqMul⟩ := valuationLtIsAlgebraic I L ι finrankEqSubmodule
   have : ∀ i : Fin (n + 1), ∃ (U : Submodule AlgebraicClosureCarrier L) (c : ℕ), U.FG ∧ span Ω (U : Set L) = pm ι (K i) ∧ ∀ g ∈ U, ValuationCondition AlgebraicClosureCarrier t y ι ((s * (N + i) + 1) * a + 1) c (instMulIdentityCard t) g := fun i => by
     obtain ⟨c, q⟩ := hK' i I

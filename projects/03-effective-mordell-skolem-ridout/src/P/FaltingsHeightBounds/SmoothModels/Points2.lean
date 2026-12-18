@@ -55,7 +55,7 @@ private theorem evalEqDerivative (hf : f.IsHomogeneous d₀) {k l : ι} (a : M.r
   have heq : a' = a := congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono (M.chartImpl k)).1 (hg.trans h.symm)))
   exact ⟨_, fun i => by rw [← heq, ← RingHom.comp_apply a', ha', hMvPolynomialIdentity_11]⟩
 
-theorem pointsImpl : PointsImpl := by
+theorem pointsHaveHomogeneousCoords : PointsHaveHomogeneousCoords := by
   intro O ι _ f d₀ M hf F _ Q
   refine ⟨existsSubsingletonSpec M Q, fun e y complexInProof_11 => ?_⟩
   obtain ⟨k, u, a, hQ, hc, hy⟩ := complexInProof_11

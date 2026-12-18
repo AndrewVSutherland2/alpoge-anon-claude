@@ -12,7 +12,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.VonMangoldtArithmeticFunction
 import P.ClassFieldTheory.ExplicitFormulaBounds.IicLog2
 import P.ClassFieldTheory.ExplicitFormulaBounds.IicLog3
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open NumberField IsDedekindDomain
@@ -146,4 +146,4 @@ theorem habCard (hFE : NumberFieldDifferentiableCondition_2) (hopenInProof : Num
   exact hmainImpl
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

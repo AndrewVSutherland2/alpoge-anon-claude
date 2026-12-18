@@ -16,7 +16,7 @@ variable {G : ℕ → ℕ}
 abbrev repInProof_7 {K : Type} [Field K] [CharZero K] {τ : Type} [Fintype τ] (y : τ → K)
     (h : AlgebraicIndependent ℚ y) : FieldCharZeroCharZeroQuotData := ⟨K, τ, y, h⟩
 
-theorem factorialEqAeval (hT : BallEtaleSizedIteratesData G) (hG : ValuationCondition G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k} (hA : S.PointSupportMatrixCondition_2 g θ)
+theorem factorialEqAeval (hT : BallEtaleSizedIteratesData G) (hG : IsGrowthFunction G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k} (hA : S.PointSupportMatrixCondition_2 g θ)
     {p q : S.G.Point S.E} {x y : Fin (S.r + 1) → S.E} {b b' : Fin (S.r + 1)} (hp : p.SrcCompatAevalIffTgtData x) (hq : q.SrcCompatAevalIffTgtData y)
     (hxb : x b ≠ 0) (hyb : y b' ≠ 0) {d₀ : MvPolynomial (Fin (S.r + 1) ⊕ Fin (S.r + 1)) S.k}
     (hd₀ : d₀ ∈ mvPolynomialInProof_584 S) (ha : aeval (Sum.elim x y) d₀ ≠ 0) :

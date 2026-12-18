@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.Subfield
 
 set_option autoImplicit false
@@ -185,7 +185,7 @@ theorem logHeightLeFinrank_59 (L : Type*) [Field L] [NumberField L] (g : L) :
   linarith
 
 theorem affineHeightBound_13 (L : Type) [Field L] [NumberField L] (g : L) :
-    affineHeightImpl (256 * (g ^ 2 - g + 1) ^ 3 / (g ^ 2 * (g - 1) ^ 2)) ≤ 6 * affineHeightImpl g + Real.log 6912 := by
+    absoluteLogHeight (256 * (g ^ 2 - g + 1) ^ 3 / (g ^ 2 * (g - 1) ^ 2)) ≤ 6 * absoluteLogHeight g + Real.log 6912 := by
   have h := logHeightLeFinrank_59 L g
   rw [coreInProof_45 L, coreInProof_45 L] at h
   have hd : (0 : ℝ) < Module.finrank ℚ L := by
@@ -216,7 +216,7 @@ theorem isIntegralFiniteDimensional : subfieldInProof_13 := by
     simp only [map_div₀, map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, hg] at e1 e2
     rw [e1, e2]
     exact key
-  · have h0 : affineHeightImpl t = 0 := by
+  · have h0 : absoluteLogHeight t = 0 := by
       show absLogHeight₁ t = 0
       unfold absLogHeight₁ absMulHeight₁
       rw [dif_neg hi, Real.log_one]

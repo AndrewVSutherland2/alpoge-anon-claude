@@ -1,6 +1,6 @@
-import P.ArithmeticMiyaokaYau.NodalCharts.SzpiroConjectureSharpOverField3
+import P.ArithmeticMiyaokaYau.NodalCharts.SeparatedNodeCountLe2
 import P.ArithmeticMiyaokaYau.ResidueFieldModels.Done
-import P.ArithmeticMiyaokaYau.NodalCharts.SzpiroConjectureSharpOverField2
+import P.ArithmeticMiyaokaYau.NodalCharts.NodeCountLe
 import P.ArithmeticMiyaokaYau.ResidueFieldModels.HpropClosedCondition
 import P.ArithmeticMiyaokaYau.NodalCharts.RootIff
 
@@ -13,7 +13,7 @@ theorem doneScheme_5 : NumberFieldSmoothCurveCondition_13 :=
 
 theorem doneScheme_3 : ArithmeticCondition_274 := DerivationIntermediateFieldCondition.finitePlaceLeInfinitePlace doneScheme_5 finitePlaceLeInfinitePlace
 
-theorem szpiroConjectureSharpOverFieldDone : ArithmeticCondition_178 := DerivationIntermediateFieldCondition.szpiroConjectureSharpOverField doneScheme_5 szpiroConjectureSharpOverField
+theorem node_count_le : ArithmeticCondition_178 := DerivationIntermediateFieldCondition.node_count_le doneScheme_5 separated_node_count_le
 
 theorem doneScheme_2 : LogDiscrCondition_3 := DerivationIntermediateFieldCondition.maximalIdealIdentity doneScheme_5 bothValuationIdentity
 

@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.HeckeFrobenius.MatrixCommute
-import P.IntegralShimuraModels.HeckeFrobenius.ProveClosedDistanceConstraints
+import P.IntegralShimuraModels.HeckeFrobenius.AlgebraicValuationSubring
 
 set_option autoImplicit false
 noncomputable section

@@ -4,7 +4,7 @@ import P.InvariantKernelsAndNorms.RootOfUnityAverages.PosSemidefPosDef
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.CentralizerPairTheory
-open Matrix NormedSpace SubmoduleSystem PureShimura.L PureShimura.GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory Module
+open Matrix NormedSpace TraceFormEmbeddings PureShimura.L PureShimura.GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory Module
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition)
 open InvariantKernel.A
@@ -17,7 +17,7 @@ def MatrixAevalIffCondition (η : ℝ) : Prop := ∀ D ι X t m ρ ψ a z e q, P
     (∀ i, InvariantKernel.submonoidInProof_4 D B (α i) ∧ l i * α i = α i * t i ∧ subringInProof_7 ρ ψ a (matrixInProof_6 (α i)) (e i) (e' i)) →
       InvariantKernel.AevalIffSubgroupCondition D (aevalIff_2 ι y₀) t η T l x → (e' 0).rank ≤ (e' 1 * e' 0).rank + (minpoly ℚ a).natDegree
 theorem posSubmoduleCompletionEq : MatrixAevalIffCondition_2 = ∀ D₀ m₀ ρ₀ matrixInProof_953 a₀ z₀ y₀ t₀ e₀, CardSubMembershipCondition (D := D₀) (m := m₀) ρ₀ matrixInProof_953 a₀ y₀ z₀ t₀ e₀ → ∃ η > 0, MatrixAevalIffCondition ρ₀ matrixInProof_953 a₀ z₀ y₀ t₀ e₀ η := rfl
-theorem valuePos_146 (pos : MatrixPosDefCondition_3) {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submoduleCompletion F) (eta : PureShimuraBounds.submoduleInProof_47.ValuationSubringPolynomialCondition F) {R : ℕ} (b : PureShimuraBounds.ContainsSpecialLinearImpl R) (sl : PureShimuraBounds.submoduleInProof_47.submoduleInProof_25 R D₀) (matrixInProof_60 : m₀ ≤ R)
+theorem valuePos_146 (pos : MatrixPosDefCondition_3) {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submoduleCompletion F) (eta : PureShimuraBounds.submoduleInProof_47.ValuationSubringPolynomialCondition F) {R : ℕ} (b : PureShimuraBounds.IsLarge R) (sl : PureShimuraBounds.submoduleInProof_47.submoduleInProof_25 R D₀) (matrixInProof_60 : m₀ ≤ R)
     (ay : PureShimuraBounds.MvPolynomialMatrixCondition ℝ R y₀) (al : PureShimuraBounds.MvPolynomialMatrixCondition ℝ R (fun i => matrixInProof_6 (ρ₀ i), matrixInProof_6 matrixInProof_953, matrixInProof_6 a₀, fun i => matrixInProof_6 (t₀ i), fun i => matrixInProof_6 (e₀ i)))
     (d : CardSubMembershipCondition ρ₀ matrixInProof_953 a₀ y₀ z₀ t₀ e₀) : 0 < F R ∧ MatrixAevalIffCondition ρ₀ matrixInProof_953 a₀ z₀ y₀ t₀ e₀ (F R : ℝ)⁻¹ := by
   have subfieldInProof_4 : 0 < F R := ((ack_pos 6 _).trans_eq (Function.iterate_succ_apply' (ack 6) 8 R).symm).trans_le (grImpl.le R)

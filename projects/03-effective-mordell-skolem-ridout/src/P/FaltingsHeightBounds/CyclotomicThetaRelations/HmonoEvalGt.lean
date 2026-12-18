@@ -11,7 +11,7 @@ open MvPolynomial
 
 variable {g M : ℕ}
 
-private theorem evalGt_28 (hM : 0 < M) (hexpImpl : MatrixSiegelCondition_107 g M)
+private theorem evalGt_28 (hM : 0 < M) (hexpImpl : MonomialThetaHasSum g M)
     (m : (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) →₀ ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
     (z : Fin g → ℂ) (hτ : SiegelImpl τ) :
     Summable (fun AlgebraicNumbersAddMonoidEndData : Matrix (Fin g) (Fin g) ℚ × (Fin g → ℚ) =>

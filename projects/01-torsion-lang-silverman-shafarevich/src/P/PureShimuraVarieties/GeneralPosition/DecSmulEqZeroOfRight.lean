@@ -8,7 +8,7 @@ open Matrix Finset
 variable {n : ℕ} {L : LieLattice n} {y H b u v w : Fin n → ℝ} {m μ : ℝ}
 
 variable (L) in
-def matrixInProof_17 (y : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ := -(isKillingDistinct L ℝ * matrixInProof_21 L y)
+def matrixInProof_17 (y : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ := -(killingMatrix L ℝ * matrixInProof_21 L y)
 variable (L) in
 def PpImpl (y H : Fin n → ℝ) : Prop := matrixInProof_21 L y *ᵥ H = -H
 theorem addIdentity_325 (a : ad L ℝ H *ᵥ u = m • u) (c : ad L ℝ H *ᵥ v = μ • v) :
@@ -19,18 +19,18 @@ theorem mulMemOfReal {M : Type} [AddCommGroup M] [Module ℝ M] {x : M} (h : x =
 theorem iffMatrixAddMulVec : PpImpl L y H ↔ ad L ℝ y *ᵥ ad L ℝ y *ᵥ H = -H := by
   rw [PpImpl, matrixInProof_21, add_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, one_mulVec]
   exact ⟨fun h => by linear_combination (norm := module) (2 : ℝ)⁻¹ • h, fun h => by rw [h]; module⟩
-variable (h : y ∈ pts L)
+variable (h : y ∈ periodPoints L)
 include h
 theorem matrixPosDef : (matrixInProof_17 L y).PosDef := h.2
-theorem sumIffAeval (v : Fin n → ℝ) : matrixInProof_21 L y *ᵥ matrixInProof_21 L y *ᵥ v = v := by rw [mulVec_mulVec, matrixEqOne_6 h.1, one_mulVec]
-theorem matrixIdentity_114 : (matrixInProof_21 L y)ᵀ * isKillingDistinct L ℝ = isKillingDistinct L ℝ * matrixInProof_21 L y := by
-  linear_combination (norm := noncomm_ring) (matrixInProof_71 h.1).isKillingDistinct (matrixEqOne_6 h.1) * matrixInProof_21 L y - (matrixInProof_21 L y)ᵀ * isKillingDistinct L ℝ * matrixEqOne_6 h.1
+theorem mulVec_mulVec_eq_self (v : Fin n → ℝ) : matrixInProof_21 L y *ᵥ matrixInProof_21 L y *ᵥ v = v := by rw [mulVec_mulVec, matrixEqOne_6 h.1, one_mulVec]
+theorem matrixIdentity_114 : (matrixInProof_21 L y)ᵀ * killingMatrix L ℝ = killingMatrix L ℝ * matrixInProof_21 L y := by
+  linear_combination (norm := noncomm_ring) (matrixInProof_71 h.1).isKillingDistinct (matrixEqOne_6 h.1) * matrixInProof_21 L y - (matrixInProof_21 L y)ᵀ * killingMatrix L ℝ * matrixEqOne_6 h.1
 theorem valueEqZero_359 (e : matrixInProof_21 L y *ᵥ w = w) : ad L ℝ y *ᵥ w = 0 := mulMemOfReal (by rw [← neg_mulVec, ← matrixIdentity_511 h.1, ← mulVec_mulVec, e])
 theorem mulVecMulVecNegMulVec (w : Fin n → ℝ) : PpImpl L y (ad L ℝ y *ᵥ w) := by rw [PpImpl, mulVec_mulVec, matrixIdentity_213 h.1, neg_mulVec]
 theorem PpImpl.normLeSingle (p : PpImpl L y H) : matrixInProof_21 L y * ad L ℝ H = -(ad L ℝ H * matrixInProof_21 L y) := by rw [matrixInProof_71 h.1, p, matrixMapNegEq, neg_mul]
 theorem PpImpl.sym (p : PpImpl L y H) : (ad L ℝ H)ᵀ * matrixInProof_17 L y = matrixInProof_17 L y * ad L ℝ H := by
   rw [matrixInProof_17]
-  linear_combination (norm := noncomm_ring) isKillingDistinct L ℝ * p.normLeSingle h - mulIdentity_13 (L := L) H * matrixInProof_21 L y
+  linear_combination (norm := noncomm_ring) killingMatrix L ℝ * p.normLeSingle h - mulIdentity_13 (L := L) H * matrixInProof_21 L y
 theorem PpImpl.mulEqDiagonal_2 (p : PpImpl L y H) (e : ad L ℝ H *ᵥ v = m • v) : ad L ℝ H *ᵥ matrixInProof_21 L y *ᵥ v = -m • matrixInProof_21 L y *ᵥ v := by
   rw [mulVec_mulVec, ← neg_eq_iff_eq_neg.2 (p.normLeSingle h), neg_mulVec, ← mulVec_mulVec, e, mulVec_smul, neg_smul]
 theorem PpImpl.le (p : PpImpl L y H) (z : 0 ≤ μ) (k : y ∈ Submodule.span ℝ {w | ∃ a, -μ ≤ a ∧ ad L ℝ H *ᵥ w = a • w})
@@ -48,7 +48,7 @@ theorem PpImpl.le (p : PpImpl L y H) (z : 0 ≤ μ) (k : y ∈ Submodule.span �
   nth_rw 1 [matrixInProof_21] at r
   rw [add_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, one_mulVec, mulVec_add, mulVec_smul, show c.E (-m) *ᵥ _ = 0 from q,
     c.valueEqZero_187 e (by linarith : -m < m).ne', smul_zero, add_zero] at r
-  exact o (by rw [← sumIffAeval h v, ← r, mulVec_zero])
+  exact o (by rw [← mulVec_mulVec_eq_self h v, ← r, mulVec_zero])
 
 omit h
 variable (L) in
@@ -60,7 +60,7 @@ structure MatrixDecData (y : Fin n → ℝ) {ι : Type} [Fintype ι] (e : ι →
   sl2 : ∀ i, ad L ℝ (ad L ℝ (e i) *ᵥ matrixInProof_21 L y *ᵥ e i) *ᵥ e i = -(2 : ℝ)⁻¹ • e i
 include h
 theorem mulVecSmulColIdentity (e : Fin n → ℝ) : PpImpl L y (fderivEqZero L y e) := by
-  rw [PpImpl, fderivEqZero, mulVec_smul, (matrixInProof_71 h.1).colIdentity, sumIffAeval h, mulVecDotProductEq, smul_neg]
+  rw [PpImpl, fderivEqZero, mulVec_smul, (matrixInProof_71 h.1).colIdentity, mulVec_mulVec_eq_self h, mulVecDotProductEq, smul_neg]
 
 theorem spec (p : PpImpl L y H) (c : subalgebraValuationSubring (matrixInProof_17 L y) (ad L ℝ H)) : ∃ t : Finset ℝ, (∀ a ∈ t, 0 < a ∧ c.E a *ᵥ y ≠ 0) ∧
     MatrixDecData L y (fun a : t => c.E a *ᵥ y) ∧ H = ∑ a : t, a.1 • fderivEqZero L y (c.E a *ᵥ y) := by

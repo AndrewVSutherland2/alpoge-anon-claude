@@ -9,7 +9,7 @@ public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.ResidueGeometry.GroupActionModules.Low
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VectorModPow
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 
 @[expose] public section
 

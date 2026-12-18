@@ -83,9 +83,9 @@ theorem hordBoundTorsionPoints : CardConditionSchemeSettingCondition := by
   have hinj : Set.InjOn (fun j => (j + 2 * X.K P + 2).toNat) O' := by
     intro a ha b hb hab
     obtain ⟨q, hq, hq0Impl, rfl⟩ := (hHordBound a).1 ha
-    obtain ⟨q', hq', hConstantCoeffEqZero_2, rfl⟩ := (hHordBound b).1 hb
+    obtain ⟨q', hq', argumentInProof_408, rfl⟩ := (hHordBound b).1 hb
     have h1 := hpos q hq hq0Impl
-    have h2 := hpos q' hq' hConstantCoeffEqZero_2
+    have h2 := hpos q' hq' argumentInProof_408
     have e1 := Int.toNat_of_nonneg (show (0 : ℤ) ≤ P.valuationIdentity q + 2 * X.K P + 2 by omega)
     have e2 := Int.toNat_of_nonneg (show (0 : ℤ) ≤ P.valuationIdentity q' + 2 * X.K P + 2 by omega)
     have := congrArg (fun n : ℕ => (n : ℤ)) hab
@@ -133,24 +133,24 @@ theorem hordBoundTorsionPoints : CardConditionSchemeSettingCondition := by
       simp [EqnLocallyOpensToBaseData.asIdealEqP] at hCardLeR
       have := hC.ratFunc_5 L K 0
       exact h0 (Submodule.finrank_eq_zero.1 hCardLeR)
-    obtain ⟨ω, hω, hValueNeZero_18⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK0
+    obtain ⟨ω, hω, argumentInProof_431⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK0
     have hFormsOnIdentity_2 := (hI L K X.K ω).1 hω
-    have hdivImpl := hC.arithmeticCondition_2 L K ω hValueNeZero_18
+    have hdivImpl := hC.arithmeticCondition_2 L K ω argumentInProof_431
     have hle := ExistsOfLtFinrankEqZeroTheory.degreeBoundInProof_3 (evalLePow L ω + X.K) (fun Q => by
-        have := (Q.valuationIdentityIff hValueNeZero_18).1 (hFormsOnIdentity_2 Q)
-        rw [Finsupp.add_apply, valuationIdentityIdentity_4 hC.ratFunc_4 hValueNeZero_18]
+        have := (Q.valuationIdentityIff argumentInProof_431).1 (hFormsOnIdentity_2 Q)
+        rw [Finsupp.add_apply, valuationIdentityIdentity_4 hC.ratFunc_4 argumentInProof_431]
         linarith) P
     rw [EqnLocallyOpensToBaseData.mLeAdd, hdivImpl, zero_add, hC.ratFunc_7 L K X, hg1, Finsupp.add_apply,
-      valuationIdentityIdentity_4 hC.ratFunc_4 hValueNeZero_18] at hle
-    have hFinsupp := (P.valuationIdentityIff hValueNeZero_18).1 (hFormsOnIdentity_2 P)
-    refine ⟨ω ^ 2, ?_, pow_ne_zero _ hValueNeZero_18, ?_⟩
+      valuationIdentityIdentity_4 hC.ratFunc_4 argumentInProof_431] at hle
+    have hFinsupp := (P.valuationIdentityIff argumentInProof_431).1 (hFormsOnIdentity_2 P)
+    refine ⟨ω ^ 2, ?_, pow_ne_zero _ argumentInProof_431, ?_⟩
     · rw [hmem]
       intro Q
-      rw [Q.valuationIdentityIff (pow_ne_zero _ hValueNeZero_18), Q.orderIdentity_3 hM hValueNeZero_18]
-      have := (Q.valuationIdentityIff hValueNeZero_18).1 (hFormsOnIdentity_2 Q)
+      rw [Q.valuationIdentityIff (pow_ne_zero _ argumentInProof_431), Q.orderIdentity_3 hM argumentInProof_431]
+      have := (Q.valuationIdentityIff argumentInProof_431).1 (hFormsOnIdentity_2 Q)
       simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
       rcases hP.red Q with h | h <;> rw [h] <;> push_cast <;> linarith
-    · rw [P.orderIdentity_3 hM hValueNeZero_18]
+    · rw [P.orderIdentity_3 hM argumentInProof_431]
       push_cast at hle ⊢
       linarith
 

@@ -5,7 +5,7 @@ public import P.WittLinearExtension.WittFrames.CombAddIdentityMatrixCombData
 public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.PrimePowerFiltrationSystem
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNhdsUniqueLeAntisymm
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 
 @[expose] public section
 
@@ -29,18 +29,18 @@ private theorem supportEqZero (v : IsUnitRealZMODConditionCarrier p) : v (v.supp
   exact Nat.not_succ_le_self _ (Finset.le_sup (f := id) (Finsupp.mem_support_iff.2 h))
 
 theorem limUniq (digits : PrimeSubfieldCondition_4) (zero : ArithmeticAllDegreesFormCondition_33) (cancel : PrimeSubfieldCondition_17) (cancelInProof_2 : PrimeSubfieldCondition_15)
-    (uniformMordellCountSharpEqRoot : ArithmeticAllDegreesFormCondition_16) (existsIsAlgebraicFieldIntermediate : PrimeSubfieldCondition_12) (base : PrimeSubfieldCondition_7) (move : PrimeSubfieldCondition_11) (submoduleLeSum : PrimeSubfieldCondition_13)
+    (argumentInProof_166 : ArithmeticAllDegreesFormCondition_16) (existsIsAlgebraicFieldIntermediate : PrimeSubfieldCondition_12) (base : PrimeSubfieldCondition_7) (move : PrimeSubfieldCondition_11) (submoduleLeSum : PrimeSubfieldCondition_13)
     (spanBoundGt : PrimeSubfieldCondition_14) (cancelInProof : PrimeSubgroupZModCondition) (rangeIoc : PrimeSubfieldCondition_10) (relationGt : PrimeSubmoduleSubfieldCondition) : ArithmeticAllDegreesFormCondition_17 := by
   intro lim vAddRingChar traceEqZero p _ m Ω κ X _ ⟨O⟩
   have uniq : ∀ v j y y', OverAevalIdentityCondition O v j y → OverAevalIdentityCondition O v j y' → y = y' := fun v j y y' hy hy' =>
     zero _ y y' (cancel p m Ω κ X y y' (m + 1 - j) 0 (Nat.sub_le _ _) hy.1 hy'.1
-      (by rw [hy.2, hy'.2]; exact CondSuccCondition.reflImpl _ le_rfl))
+      (by rw [hy.2, hy'.2]; exact ShiftClose.reflImpl _ le_rfl))
   let line : IsUnitRealZMODConditionCarrier p → ℕ → Ω.F := fun v j => @Classical.epsilon Ω.F ⟨0⟩ (OverAevalIdentityCondition O v j)
   have updateIdentity_5 : ∀ {v j y}, OverAevalIdentityCondition O v j y → line v j = y := fun {v j y} hy =>
     uniq v j _ y (@Classical.epsilon_spec Ω.F (OverAevalIdentityCondition O v j) ⟨y, hy⟩) hy
   have hRealZMODCondition : ∀ v v' j, v 0 = 0 → v' 0 = 0 → v.RealZMODCondition (m + 1) v' →
       O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v) = O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v') := fun v v' j h0 h0Impl hc =>
-    existsIsAlgebraicFieldIntermediate lim (uniformMordellCountSharpEqRoot digits) p m Ω κ X O _ _ (valueEqZero_360 _ h0) (valueEqZero_360 _ h0Impl) (realZMODCondition_3 _ hc)
+    existsIsAlgebraicFieldIntermediate lim (argumentInProof_166 digits) p m Ω κ X O _ _ (valueEqZero_360 _ h0) (valueEqZero_360 _ h0Impl) (realZMODCondition_3 _ hc)
   let C : ℕ → Set (IsUnitRealZMODConditionCarrier p) := fun i => {v | v 0 = 0 → v i = 0 → ∀ j ≤ m + 1, ∃ y, OverAevalIdentityCondition O v j y ∧
     ∀ s : stableGLModPow p m, EquivSwapCondition s i → X.a s • y = y}
   have hGrpOverIdentity_9 : ∀ i (v : IsUnitRealZMODConditionCarrier p), v.IsUnitRealZMODConditionCondition → v 0 = 0 → v i = 0 → v ∈ C i := by

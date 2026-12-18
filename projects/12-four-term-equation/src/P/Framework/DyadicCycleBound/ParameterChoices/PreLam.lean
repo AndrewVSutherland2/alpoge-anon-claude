@@ -60,13 +60,13 @@ def linearIndependentCond_2 := (k.a * P.I₂ + 2) * 2 ^ (k.a * P.I₂ + 1) * P.�
 def q₂ := 10 ^ 5 + 4 * 2 ^ (k.a * P.I₂ + 1) * P.γ₂ + P.hAddIdentity + (P.α k + k.a + 1) * (P.l₂ + (k.a * P.I₂ + 1))
 def linearIndependentInProof (b : Bool) := cond b P.logCondition_5 P.logCondition_6
 def cardSubmodule := 2 ^ (P.T₂ + P.l₂) * card (P.lstLst k)
-def logHeightLeFinrank_2 (b : Bool) := 2 * P.linearIndependentInProof b * 2 ^ (k.a * P.I₂ + 1) * (P.q₂ k + 3 * P.Λ) ^ 1020 + P.linearIndependentCond k +
+def stageTwoSideCost (b : Bool) := 2 * P.linearIndependentInProof b * 2 ^ (k.a * P.I₂ + 1) * (P.q₂ k + 3 * P.Λ) ^ 1020 + P.linearIndependentCond k +
   10 ^ 6 * (P.linearIndependentInProof b * card (P.lst_2 k) + P.cardSubmodule k + 1) * (P.Λ + P.l₂ + 1) ^ 3
 def submoduleMvPolynomial := P.W₀ * P.logCondition_6 + P.submoduleInProof_29 * P.logCondition_5
 def mvPolynomialInProof_9 := card P.TwoNegCondition * card (P.lst k) * 2 ^ (P.l + 1)
 def p₁ : AddBoxData := ⟨0, 0, P.mvPolynomialInProof_9 k, 0, P.mvPolynomialInProof_9 k⟩
-def p₂ : AddBoxData := ⟨k.e * P.I₂, 0, 10 ^ 6 * (P.W₀ * (P.logHeightLeFinrank_2 k false + P.logCondition_6 * card (P.lst_2 k) + P.linearIndependentCond k + (k.e * P.I₂ + 1) * P.T) +
-    P.submoduleInProof_29 * (P.logHeightLeFinrank_2 k true + P.logCondition_5 * card (P.lst_2 k) + P.linearIndependentCond k + P.cardSubmodule k) + (k.e * P.I₂ + 1) * P.T ^ 2) + 2 * P.x₂ * P.T ^ 4,
+def p₂ : AddBoxData := ⟨k.e * P.I₂, 0, 10 ^ 6 * (P.W₀ * (P.stageTwoSideCost k false + P.logCondition_6 * card (P.lst_2 k) + P.linearIndependentCond k + (k.e * P.I₂ + 1) * P.T) +
+    P.submoduleInProof_29 * (P.stageTwoSideCost k true + P.logCondition_5 * card (P.lst_2 k) + P.linearIndependentCond k + P.cardSubmodule k) + (k.e * P.I₂ + 1) * P.T ^ 2) + 2 * P.x₂ * P.T ^ 4,
   P.x₂ * P.T ^ 2, P.W₀ * (P.linearIndependentCond k + P.logCondition_6 * card (P.lst_2 k) + 3 * P.T) +
     P.submoduleInProof_29 * (P.linearIndependentCond k + P.cardSubmodule k + P.logCondition_5 * card (P.lst_2 k) + 3 * P.T)⟩
 def p₃ : AddBoxData := ⟨1, P.submoduleMvPolynomial * P.kkImpl, 10 * (P.submoduleMvPolynomial * P.kkImpl + 1), 0, P.submoduleMvPolynomial * P.kkImpl + 1⟩

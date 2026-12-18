@@ -67,14 +67,14 @@ private lemma boundedDegreeMvPolynomial_5 {σ : Type} {g : ℕ} {P : MvPolynomia
           rw [two_mul, pow_add]
           exact Nat.mul_le_mul_right _ Nat.lt_two_pow_self.le
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private lemma powLeSize {G : ℕ → ℕ} (hG : ValuationCondition G) {i j a b : ℕ} (hij : i ≤ j) (hab : a ≤ b) :
+private lemma powLeSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j a b : ℕ} (hij : i ≤ j) (hab : a ≤ b) :
     G^[i] a ≤ G^[j] b :=
   (Function.monotone_iterate_of_id_le (mulLePow_3 hG) hij a).trans (hG.1.iterate j hab)
 
-private lemma addLePow_177 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x y : ℕ} (hij : i < j)
+private lemma addLePow_177 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x y : ℕ} (hij : i < j)
     (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) : x + y ≤ G^[j] b ∧ x * y ≤ G^[j] b := by
   suffices h : x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b from
     ⟨h.1.trans (powLeSize hG hij le_rfl), h.2.trans (powLeSize hG hij le_rfl)⟩

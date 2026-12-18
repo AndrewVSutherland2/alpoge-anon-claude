@@ -104,7 +104,7 @@ theorem comapIdentityEqOfRealHom_4 (y : MatrixMvPolynomialCondition D.n ℝ) : a
   ext a b
   simp [ad, Matrix.sum_apply, comapIdentity]
 
-theorem powIdentity_910 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ pts D.L) : D.ofRealIdentity_2 y ^ 3 = -D.ofRealIdentity_2 y := by
+theorem powIdentity_910 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ periodPoints D.L) : D.ofRealIdentity_2 y ^ 3 = -D.ofRealIdentity_2 y := by
   have h : ad D.L ℝ y ^ 3 = -ad D.L ℝ y := hy.1
   show ad D.L ℂ (comapIdentity y) ^ 3 = -ad D.L ℂ (comapIdentity y)
   rw [comapIdentityEqOfRealHom_4, ← map_pow, h, map_neg]
@@ -129,11 +129,11 @@ theorem valueEqZero_1313 {n : ℕ} (L : LieLattice n) (x : Fin n → ℂ) : ad L
     rw [L.alt j i k]; push_cast; ring
   linear_combination hS / 2
 
-theorem powIdentityEq_3 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ pts D.L) (v : MatrixMvPolynomialCondition D.n ℂ) :
+theorem powIdentityEq_3 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ periodPoints D.L) (v : MatrixMvPolynomialCondition D.n ℂ) :
     D.pm y *ᵥ (D.pm y *ᵥ v) = D.pm y *ᵥ v :=
   powEqV_5 (D.ofRealIdentity_2 y) _ (powIdentity_880 (D.ofRealIdentity_2 y) (powIdentity_910 D hy) v)
 
-theorem memComapIdentityEq {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ pts D.L) : D.pm D.y₀ *ᵥ D.co D.y₀ x = D.co D.y₀ x := by
+theorem memComapIdentityEq {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ periodPoints D.L) : D.pm D.y₀ *ᵥ D.co D.y₀ x = D.co D.y₀ x := by
   have i0 := powIdentityEq_3 D D.mem
   have ixImpl := powIdentityEq_3 D hx
   set LatticeSubmoduleCondition := D.pm D.y₀ with hAevalGtElim
@@ -167,14 +167,14 @@ theorem memComapIdentityEq {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈
     exact (sub_eq_zero.1 hw0).symm
   · rw [hu, nonsing_inv_apply_not_isUnit _ argumentInProof, zero_mulVec, mulVec_zero]
 
-theorem powIdentityMemEq {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ pts D.L) :
+theorem powIdentityMemEq {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ periodPoints D.L) :
     D.ofRealIdentity_2 D.y₀ *ᵥ D.co D.y₀ x = -I • D.co D.y₀ x := by
   have h := powIdentity_880 (D.ofRealIdentity_2 D.y₀) (powIdentity_910 D D.mem) (D.co D.y₀ x)
   have hc := memComapIdentityEq D hx
   change D.ofRealIdentity_2 D.y₀ *ᵥ (D.pm D.y₀ *ᵥ D.co D.y₀ x) = -I • (D.pm D.y₀ *ᵥ D.co D.y₀ x) at h
   rwa [hc] at h
 
-theorem mulIdentity_1226 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ pts D.L) :
+theorem mulIdentity_1226 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ periodPoints D.L) :
     D.natDegreeNeEval_2 D.y₀ * D.e2 (D.co D.y₀ x) * D.natDegreeNeEval_2 D.y₀ = D.natDegreeNeEval_2 D.y₀ := by
   set A := D.ofRealIdentity_2 D.y₀ with hA
   set Z := D.co D.y₀ x
@@ -215,13 +215,13 @@ theorem oneIdentity_381 : kroneckerMapEqTrace D D.y₀ = 1 := by
   simp only [AutomorphicForms.kroneckerMapEqTrace, hc, star_zero, neg_zero, Dt.e2]
   simp [ad]
 
-theorem castGtEqOne_6 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ pts D.L) : D.castGt (kroneckerMapEqTrace D D.y₀) x = 1 := by
+theorem castGtEqOne_6 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ periodPoints D.L) : D.castGt (kroneckerMapEqTrace D D.y₀) x = 1 := by
   simp only [Dt.castGt, oneIdentity_381, Matrix.mul_one, mulIdentity_1226 D hx, add_sub_cancel, det_one]
 
 theorem oneIdentity_299 : cardEqT D D.y₀ = 1 := by
   simp only [AutomorphicForms.cardEqT, castGtEqOne_6 D D.mem, norm_one]
 
-theorem matrixZModIdentity_26 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ pts D.L) : matrixZMod D x D.y₀ = cardEqT D x := by
+theorem matrixZModIdentity_26 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ periodPoints D.L) : matrixZMod D x D.y₀ = cardEqT D x := by
   simp only [matrixZMod, oneIdentity_299, castGtEqOne_6 D hx, norm_one, one_pow, div_one, mul_one]
 
 end sepInProof_10
@@ -229,7 +229,7 @@ end sepInProof_10
 section sepInProof_6
 variable (D : Dt)
 
-theorem xMemPts_3 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) : x ∈ pts D.L := connectedComponentIn_subset _ _ hx
+theorem xMemPts_3 {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx
 
 theorem memConnectedComponentInMemMem_2 : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
 
@@ -297,7 +297,7 @@ theorem continuousInProof_40 : Continuous (sepInProof D) := by
     ((continuous_id (X := submoduleInProof_4 D.n)).matrix_mulVec continuous_const).sub continuous_const
   exact hvImpl.dotProduct (continuous_const.matrix_mulVec hvImpl)
 
-theorem valueNonneg_212 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ pts D.L) (v : MatrixMvPolynomialCondition D.n ℝ) : 0 ≤ instValuationSubringMax D y v := by
+theorem valueNonneg_212 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ periodPoints D.L) (v : MatrixMvPolynomialCondition D.n ℝ) : 0 ≤ instValuationSubringMax D y v := by
   have h : (D.summableGtExp y).PosDef := hy.2
   have := h.posSemidef.dotProduct_mulVec_nonneg v
   simpa [instValuationSubringMax] using this

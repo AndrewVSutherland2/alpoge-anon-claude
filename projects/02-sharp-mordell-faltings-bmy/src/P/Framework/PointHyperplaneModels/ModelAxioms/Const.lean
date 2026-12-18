@@ -53,7 +53,7 @@ theorem existsSubGtCls (𝒰 : Ultrafilter I) (N : I → FiniteMassSubmoduleSyst
     idealInclusionIdentity_6 := V.idealInclusionIdentity_6
     idealInclusionEqTop _ _ := V.idealInclusionEqTop
     idealInclusionIdentity_3 _ _ := V.idealInclusionIdentity_3
-    lim := V.mvPolynomialIffHyperfilter
+    lim := V.ultralimitFiltration
     stepEqIio _ hx := (V.subInProof_35 Unit).stepEqIio hx }⟩⟩
 namespace LieFinrankCondition
 variable (U : LieFinrankCondition 𝒰 N Ω) (h : ∀ i, (N i).mass = 1)
@@ -72,7 +72,7 @@ private theorem appEqCls_2 : ∃ φ : (SubmoduleSystem.productSubmodules fun i =
   · exact (congrArg _ (funext fun i => (π i).app_comap t A)).trans (U.idealInclusionIdentity_6 t _)
 include h in
 theorem limIdentity_8 : ∃ V : FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct 𝒰 N Ω, (∀ ι [Fintype ι] S, V.idealInclusion S = U.cls ι S) ∧
-    ∀ x, valuationPrimes 𝒰 x → V.mvPolynomialIffHyperfilter x = U.lim x := by
+    ∀ x, valuationPrimes 𝒰 x → V.ultralimitFiltration x = U.lim x := by
   obtain ⟨φ, hφ⟩ := U.appEqCls_2
   let V : FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct 𝒰 N Ω :=
     { hom := φ

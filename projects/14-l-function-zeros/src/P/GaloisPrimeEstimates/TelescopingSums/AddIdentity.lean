@@ -6,12 +6,12 @@ public import P.GaloisPrimeEstimates.ScaleParameters.CardBoundLeRfl
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem addIdentity_54 {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : TowerConstantsImpl g Lp) (σ : L ≃ₐ[ℚ] L) {n iA tA : ℕ}
+theorem addIdentity_54 {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : AntitoneWindowProfile g Lp) (σ : L ≃ₐ[ℚ] L) {n iA tA : ℕ}
     (hK : g.K ≤ 2 * Lp) (isIntegralInProof_182 : Lp ≤ iA) (hitImpl : iA ≤ tA) (htKImpl : tA ≤ g.K)
     (honeImpl : ∀ i, iA ≤ i → i < tA → t.finiteTypeEqSpec i = 1) (hzeroImpl : ∀ i, tA ≤ i → t.finiteTypeEqSpec i = 0)
     (hn : t.n ≤ n) (h1 : 1 ≤ n) :
@@ -95,7 +95,7 @@ theorem addIdentity_54 {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : TowerCons
     funext i
     have a1 := hft i
     have a2 := hft (i + Lp)
-    simp only [leRfl_2, TendstoFinsetSumCondition.leRfl, TowerConstantsImpl.cardBoundLeRfl, TowerConstantsImpl.cardBound_2]
+    simp only [leRfl_2, TendstoFinsetSumCondition.leRfl, AntitoneWindowProfile.cardBoundLeRfl, AntitoneWindowProfile.cardBound_2]
     split_ifs <;> first | omega | simp_all
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

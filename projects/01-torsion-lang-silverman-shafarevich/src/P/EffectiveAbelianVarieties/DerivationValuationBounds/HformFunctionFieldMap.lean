@@ -43,7 +43,7 @@ public theorem hformFunctionFieldMap :
   · obtain ⟨ψ, hclImpl, hcov, hB⟩ := hZImpl K A m hm h0
     refine hL K A.functionField AlgebraicClosureCarrier (algebraMap K AlgebraicClosureCarrier) ψ hclImpl A.dim m 1 H _ one_ne_zero hcov
       (fun c hc s => by simpa using hB c hc s) hH (by simp [h0])
-  obtain ⟨_, L, _, W, ι, _, _, G, δ, n, ⟨𝒞⟩, hcard, differentiableOnEqExp⟩ := hc K A S hS h0
+  obtain ⟨_, L, _, W, ι, _, _, G, δ, n, ⟨𝒞⟩, hcard, argumentInProof_397⟩ := hc K A S hS h0
   obtain ⟨F, _, _, ψ, hclImpl, hcov, htrImpl⟩ := hI K A m hm h0
   have hdesc := fun s =>
     hD K A L W ι G δ n 𝒞 A.dim (m.coeff : A.functionField) _ F ψ s hclImpl hx htrImpl
@@ -54,8 +54,8 @@ public theorem hformFunctionFieldMap :
     (fun c hc s => by simpa [hform, Function.comp_def] using hdesc s c (hform ▸ hc)) hH ?_
   have hn : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 𝒞.ne
   have hd : ((discr L).natAbs : ℝ) ≠ 0 := Nat.cast_ne_zero.2 algebraMapInProof_150
-  have ha := (le_max_left _ _).trans differentiableOnEqExp
-  have hb := (le_max_right _ _).trans differentiableOnEqExp
+  have ha := (le_max_left _ _).trans argumentInProof_397
+  have hb := (le_max_right _ _).trans argumentInProof_397
   have hk : ((Fintype.card ι * δ + 6 : ℕ) : ℝ) ≤ c A.dim (finrank ℚ K) + 6 := by
     exact_mod_cast Nat.add_le_add_right hcard 6
   have h1 := mul_le_mul hk ha (Real.log_natCast_nonneg n) (by positivity)

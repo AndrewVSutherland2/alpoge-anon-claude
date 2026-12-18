@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.Algebra.Algebra.Hom.Rat

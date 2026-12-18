@@ -69,7 +69,7 @@ abbrev idealMvPolynomial_3 (M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → 
 abbrev MvPolynomialFrameCarrier (M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) : Type :=
   MvPolynomial (CharZeroDerivationRankGermData g M ⊕ (Frame g M ⊕ ε)) ℚ ⧸ idealMvPolynomial_3 M E
 
-def MatrixSiegelCondition (g M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ) : Prop :=
+def GoodThetaFrameRelations (g M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ) : Prop :=
   ∃ _ : (idealMvPolynomial_3 M E).IsPrime,
     (∀ P ∈ idealMvPolynomial_3 M E, ∀ m,
       weightedHomogeneousComponent (frameInProof_49 g M heightOneSpectrum_37) m P ∈ idealMvPolynomial_3 M E) ∧
@@ -98,7 +98,7 @@ def FramePolynomialCondition_2 : Prop :=
 
 def EmptyElimCondition : Prop :=
   ∀ g : ℕ, 2 ≤ g → ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
-    MatrixSiegelCondition g M (ε := Empty) Empty.elim Empty.elim
+    GoodThetaFrameRelations g M (ε := Empty) Empty.elim Empty.elim
 
 end WeightedHomogeneousComponentHasSumTheory
 
@@ -113,7 +113,7 @@ def FrameCondition_17 : Prop :=
 def FrameCondition_15 : Prop := MvPolynomialFrameCondition → MvPolynomialAevalCondition_12
 
 def FrameCondition_9 : Prop :=
-  MatrixSiegelCondition_118 → MvPolynomialFrameCondition_2 → IsDomainFiniteTypeCondition_5 → MvPolynomialFrameCondition_3 → MvPolynomialFrameCondition_9 →
+  FrameDetLeThetaConstPow → MvPolynomialFrameCondition_2 → IsDomainFiniteTypeCondition_5 → MvPolynomialFrameCondition_3 → MvPolynomialFrameCondition_9 →
     MatrixSiegelCondition_76 → ExpContinuousOnCondition → MatrixContinuousOnCondition → FramePolynomialCondition_2
 
 def FrameCondition_13 : Prop :=

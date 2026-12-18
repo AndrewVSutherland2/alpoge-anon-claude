@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
 
-open GenusImpl.MetricBallCondition
-open GenusImpl.MetricBallCondition Set Cone GenusImpl
+open PointedCurveNormalForms.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition Set Cone PointedCurveNormalForms
 open scoped LaurentSeries
 
 namespace cellHform_4
@@ -69,7 +69,7 @@ theorem hahnSeriesMapCoeff {ρ : R →+* R'} (hρ : Function.Injective ρ) (D : 
     simp only [MvPolynomialPolynomialConstBallData.map, HahnSeries.map_coeff] at this
     exact (map_eq_zero_iff ρ hρ).1 (by simpa [MvPolynomialPolynomialConstBallData.top] using this)
 
-theorem subsemiringDepC (extInProof_5 : GenusImpl.CoeffConditionAlgEquivCondition) {C D E : MvPolynomialPolynomialConstBallData R g} {μ ν : Rˣ} {Φ Ψ : R⸨X⸩ ≃ₐ[R] R⸨X⸩}
+theorem subsemiringDepC (extInProof_5 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {C D E : MvPolynomialPolynomialConstBallData R g} {μ ν : Rˣ} {Φ Ψ : R⸨X⸩ ≃ₐ[R] R⸨X⸩}
     (h1 : C.subsemiringDep D μ Φ) (h2 : D.subsemiringDep E ν Ψ) : C.subsemiringDep E (μ * ν) (Φ.trans Ψ) := by
   refine ⟨(((extInProof_5 R).2 μ).2 Φ h1.1).2.1 ν Ψ h2.1, ?_⟩
   rw [← h2.2, ← h1.2, Subalgebra.map_map]
@@ -95,12 +95,12 @@ theorem valueIdentity_12 (μ : Rˣ) (p q : ℕ → R) (hq : ∀ l : ℕ, q l = (
     rw [← Units.val_mul, ← zpow_add, neg_add_cancel, zpow_zero, Units.val_one]
   linear_combination (y.coeff (-(l : ℤ)) * p l) * h1
 
-theorem isAdmissibleInProof_2 (hPL : MetricDistPData) (hAlgebraMapIdentity_8 : GenusImpl.IsAdmissibleCoeffCondition) (D : CellData R g n) (hvImpl : D.IsAdmissibleImpl)
+theorem isAdmissibleInProof_2 (hPL : MetricDistPData) (hAlgebraMapIdentity_8 : PointedCurveNormalForms.IsAdmissibleCoeffCondition) (D : CellData R g n) (hvImpl : D.IsAdmissibleImpl)
     (ρ : R →+* R') : (D.map ρ).IsAdmissibleImpl :=
   ⟨((hAlgebraMapIdentity_8 R g D.toMvPolynomialPolynomialConstBallData hvImpl.1).2.2.2.2.2.1 R' ρ).1,
     fun i => (((hPL R g D.toMvPolynomialPolynomialConstBallData hvImpl.1).2 (D.val i) (hvImpl.2 i)).2.2.2.2.1 R' ρ).1⟩
 
-theorem notInPrime_2 (hPL : MetricDistPData) (hAlgebraMapIdentity_8 : GenusImpl.IsAdmissibleCoeffCondition) (D : CellData R g n) (hvImpl : D.IsAdmissibleImpl)
+theorem notInPrime_2 (hPL : MetricDistPData) (hAlgebraMapIdentity_8 : PointedCurveNormalForms.IsAdmissibleCoeffCondition) (D : CellData R g n) (hvImpl : D.IsAdmissibleImpl)
     (ρ : R →+* R') (h : D.notInPrime) : (D.map ρ).notInPrime := by
   obtain ⟨T, hT, hTj⟩ := h
   refine ⟨T.map ρ, ⟨?_, fun m hm => ?_⟩, fun j hj => ⟨?_, fun i => ?_⟩⟩

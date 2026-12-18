@@ -1,5 +1,5 @@
 module
-public import P.Framework.GaussianModels.StepRankIntegrals.NumberFieldFinrankCondition
+public import P.Framework.GaussianModels.StepRankIntegrals.GaussianGeometryReduction
 import P.Framework.GaussianModels.StepRankIntegrals.CardIdentity2
 
 @[expose] public section
@@ -44,8 +44,8 @@ private theorem appOrderHomClass (A : GaussianGeometry K) {N : FiniteMassSubmodu
       (fun i => (A.F (PartitionPath.listSum (List.ofFn (x i)))).step (a i))
       (fun t a' => A.power c t (fun j => x (a' j)) (fun j => a (a' j)) fun j => hx (a' j)) v id
 
-theorem NumberFieldFinrankCondition.appEqRel {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T} (r : NumberFieldFinrankCondition A b K) :
-    Nonempty (NumberFieldFinrankCondition A b K') := by
+theorem GaussianGeometryReduction.appEqRel {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T} (r : GaussianGeometryReduction A b K) :
+    Nonempty (GaussianGeometryReduction A b K') := by
   obtain ⟨N, ⟨B⟩⟩ := FiniteMassSubmoduleSystem.existsBaseChange (K' := K') r.res.M
   obtain ⟨b', hb'⟩ := B.subEqApp ⟨r.res.act, r.res.rank_act⟩
   have h := appOrderHomClass r.res B (b := b') fun g S => hb' g Unit S

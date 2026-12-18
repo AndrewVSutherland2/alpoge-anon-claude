@@ -94,8 +94,8 @@ theorem dualHmonic : ArithmeticCondition_10 := by
       vertical := isLeftInProof_7
       dual := hSpanGtWithLp }
   have hAevalIdentity_14 : Field.SizedImpl (3 * g + 1) X z c w := by
-    refine ⟨hz, rfl, ?_, ?_, fun k => k.elim, fun l => ExplicitHeights.LiftLangCondition.algOfSize (by omega) (hw l),
-      fun i => ExplicitHeights.LiftLangCondition.algOfSize (by omega) (ArithmeticCondition_10.algOfSize_3 z i)⟩
+    refine ⟨hz, rfl, ?_, ?_, fun k => k.elim, fun l => ExplicitHeights.LiftFormValueInequality.algOfSize (by omega) (hw l),
+      fun i => ExplicitHeights.LiftFormValueInequality.algOfSize (by omega) (ArithmeticCondition_10.algOfSize_3 z i)⟩
     · change IntermediateField.adjoin ℚ (Set.range (Sum.elim c w)) = ⊤
       rw [Set.Sum.elim_range, Set.range_eq_empty, Set.empty_union]
       exact hgen
@@ -124,20 +124,20 @@ theorem dualHmonic : ArithmeticCondition_10 := by
     refine IntermediateField.adjoin_le_iff.mpr ?_ (hmem x)
     rintro _ ⟨l, rfl⟩
     obtain ⟨q, p, -, -, hq0Impl, hqe⟩ := hrep (3 * g + 1) le_rfl (w l)
-      (ExplicitHeights.LiftLangCondition.algOfSize (by omega) (hw l))
+      (ExplicitHeights.LiftFormValueInequality.algOfSize (by omega) (hw l))
     have hwl : w l = evalDerivation c z ϑ p / derivationInProof_2 c z q := eq_div_of_mul_eq hq0Impl (by rw [mul_comm]; exact hqe)
     rw [hwl]
     exact div_mem (hRenameInl p) (ArithmeticCondition_10.eval₂_mem L _ hcz q)
   refine ⟨ϑ, W.map (rename (R := ℤ) (Equiv.emptySum Empty (Fin n))).toRingHom,
     ⟨maximalIdealValuation_2.map _, ?_, ?_, htop⟩, ⟨?_, fun k => ?_⟩,
-    ExplicitHeights.LiftLangCondition.algOfSize hbound hValuePos_4⟩
+    ExplicitHeights.LiftFormValueInequality.algOfSize hbound hValuePos_4⟩
   · rw [ArithmeticCondition_10.subalgebraMetricEqEvalDerivation c]
     exact oneLeExpExp
   · rw [Polynomial.derivative_map, ArithmeticCondition_10.subalgebraMetricEqEvalDerivation c]
     exact hderImpl
   · exact (Polynomial.natDegree_map_le).trans (hsizeInProof_2.1.trans hbound)
   · rw [Polynomial.coeff_map]
-    exact ExplicitHeights.LiftLangCondition.boundedDegree hbound
+    exact ExplicitHeights.LiftFormValueInequality.boundedDegree hbound
       ((boundedDegree_2 _ (Fin n) (G (3 * g + 1)) 0 (W.coeff k) 0).2.2.2.2.2.2.2.2.2.1 (hsizeInProof_2.2 k) _)
 
 end Arithmetic.DivisorialModels

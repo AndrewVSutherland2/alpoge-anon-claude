@@ -7,10 +7,10 @@ noncomputable section
 namespace Arithmetic.Roth.Subspace
 
 theorem addIdentity_486 (N q d t u j : ℕ) :
-    arithmeticRoth_6 N q d t u (j + 1) = 4 * (kappa18 N q d t u (j + 1) + kappa16 N q d t) + 2 + kappa17 N q d t u := rfl
+    monomialExponents N q d t u (j + 1) = 4 * (kappa18 N q d t u (j + 1) + kappa16 N q d t) + 2 + kappa17 N q d t u := rfl
 
 theorem addIdentity_371 (N q d t u j : ℕ) :
-    kappa18 N q d t u (j + 2) = kappa18 N q d t u (j + 1) + kappa16 N q d t + (d - 1) * arithmeticRoth_6 N q d t u (j + 1) := rfl
+    kappa18 N q d t u (j + 2) = kappa18 N q d t u (j + 1) + kappa16 N q d t + (d - 1) * monomialExponents N q d t u (j + 1) := rfl
 
 theorem addIdentity_420 (N q d t u : ℕ) (hd : 1 ≤ d) :
     (kappa17 N q d t u : ℝ) = 2 * N * ((u : ℝ) + 1) * ((d : ℝ) * (kappa12 N q d t * ((2 * kappa11 N q d t +
@@ -20,7 +20,7 @@ theorem addIdentity_420 (N q d t u : ℕ) (hd : 1 ≤ d) :
   simp only [kappa17]; push_cast; field_simp; ring
 
 theorem addIdentity_602 (N q d t u j : ℕ) (h' : ℝ) :
-    arithmeticRoth_5 N q d t u h' (j + 1) = (d : ℝ) * (kappa12 N q d t * ((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) *
+    weightedDegreeBounds N q d t u h' (j + 1) = (d : ℝ) * (kappa12 N q d t * ((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) *
       kappa13 N q d t + 2 * kappa11 N q d t) + kappa16 N q d t * N) + (1 + 1 / (4 * d)) * h' * kappa18 N q d t u (j + 2) :=
   rfl
 
@@ -57,7 +57,7 @@ theorem addLeMul_14 {d N u h' X γ E κ G K : ℝ} (hd : 1 ≤ d) (hValueNonneg_
   rw [e1]
   nlinarith [e2, e3Impl, e4, e5, e6, hLe_64]
 
-theorem hNHd : ArithmeticRothCondition_25 := by
+theorem hNHd : WeightedDegreeBoundAtPos := by
   intro N q d t u h' x J hN hd hJImpl hh _ hx j hj1 _
   obtain ⟨j, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
   have hN' : (2 : ℝ) ≤ N := by exact_mod_cast hN
@@ -71,9 +71,9 @@ theorem hNHd : ArithmeticRothCondition_25 := by
     rw [div_le_iff₀ hKpImpl]; nlinarith [mul_le_mul_of_nonneg_left hK listHeightLog.le]
   have hxJ : ((d : ℝ) - 1 / 4) * h' ≤ x / J := by rw [le_div_iff₀ hJImpl]; exact hx
   have hMulEqJ : (kappa18 N q d t u (j + 2) : ℝ) =
-      kappa18 N q d t u (j + 1) + kappa16 N q d t + ((d : ℝ) - 1) * arithmeticRoth_6 N q d t u (j + 1) := by
+      kappa18 N q d t u (j + 1) + kappa16 N q d t + ((d : ℝ) - 1) * monomialExponents N q d t u (j + 1) := by
     rw [addIdentity_371]; push_cast [Nat.cast_sub hd]; ring
-  have hOneLeMul_4 : (arithmeticRoth_6 N q d t u (j + 1) : ℝ) =
+  have hOneLeMul_4 : (monomialExponents N q d t u (j + 1) : ℝ) =
       4 * ((kappa18 N q d t u (j + 1) : ℝ) + kappa16 N q d t) + 2 + kappa17 N q d t u := by
     rw [addIdentity_486]; push_cast; ring
   rw [addIdentity_420 N q d t u hd] at hOneLeMul_4

@@ -104,7 +104,7 @@ theorem linearIndependentEqInl {Ω R κ ν : Type} [Field Ω] [Field R] [Algebra
   rw [Fintype.sum_prod_type, Fintype.sum_option, Finset.sum_comm]
   simp [Φ, Finset.sum_mul, sub_eq_neg_add]
 
-section residueEqZero
+section pairedWronskianProductRatioPow
 variable {L L' : Type} [Field L] [Field L'] {O : ValuationSubring L'} {α : L →+* L'}
 variable (O α) in
 def subsemiringMvPolynomial (γ : (O.comap α).ValueGroup) (γ' : O.ValueGroup) : Prop := ∃ c, (O.comap α).valuation c = γ ∧ O.valuation (α c) = γ'
@@ -149,7 +149,7 @@ theorem oneLtValuation (h : IsDiscreteValuationRing O) (s : Function.Surjective 
   exact hπ.not_isUnit (IsUnit.of_mul_eq_one ⟨_, o x⟩ (Subtype.ext (by
     show (π : L') * α x = 1
     rw [e, mul_inv_cancel₀ (fun z => hπ.ne_zero (Subtype.ext z))])))
-end residueEqZero
+end pairedWronskianProductRatioPow
 
 theorem subMembership_14 {Ω R L L' I I' : Type} [Field Ω] [Field R] [Field L] [Field L'] [Algebra Ω R] [Algebra Ω L] [Algebra Ω L'] {ι : I → R →ₐ[Ω] L}
     {ι' : I' → R →ₐ[Ω] L'} (e : I ≃ I') (α : L →ₐ[Ω] L') (h : ∀ i a, α (ι i a) = ι' (e i) a) (p : ⨆ i, (ι' i).fieldRange = ⊤) :

@@ -11,23 +11,23 @@ import P.FaltingsHeightBounds.ThetaAffineCharts.UnfoldTopFormModel
 
 namespace Arithmetic.AbelianHeights
 
-theorem valuePos_119 : MatrixSiegelCondition_30 :=
+theorem valuePos_119 : RegularAtPointOfLocallyAnalytic :=
   valuePos_117 maxNeZero onePosTrdeg
     mulPosDvdTrans_5 analyticAtMemUniv chartDomainTendsto
     mulPosDvd_3
 
-theorem hquotCIdentity_7 : MatrixSiegelCondition_40 ∧ MatrixSiegelCondition_35 :=
+theorem hquotCIdentity_7 : ThetaModelLocalHeightNeBot ∧ ThetaModelLocalHeightEventuallyNonneg :=
   hcoordHcoeff_5 mulPosDvdMulRight_5 mulPosDvdMulRight_4
     hquotCIdentity_6 valuePosLt_3
 
-theorem hquotCIdentity_11 : MatrixSiegelCondition_40 := hquotCIdentity_7.1
+theorem hquotCIdentity_11 : ThetaModelLocalHeightNeBot := hquotCIdentity_7.1
 
-theorem valuePosHquotCIdentity_4 : MatrixSiegelCondition_57 :=
+theorem valuePosHquotCIdentity_4 : ThetaModelLocalHeightBoundedFiniteSupport :=
   valuePos_105 valuePos_119 hquotCIdentity_7.2
 
 theorem arithmeticAbelianHeights_294 : NumberFieldTopFormModelCondition_7 := unfoldTopFormModel_2 algebraMapSmul
 
-theorem hquotCIdentity_5 : MatrixSiegelCondition_38 :=
+theorem hquotCIdentity_5 : ExistsRegularThetaModelRealHeight :=
   dvdDvd_2 valuePosLt_2.2 valuePosLt_2.1 arithmeticAbelianHeights_125
     twoPosUnfoldNe valuePosHquotCIdentity_4 hquotCIdentity_11
 

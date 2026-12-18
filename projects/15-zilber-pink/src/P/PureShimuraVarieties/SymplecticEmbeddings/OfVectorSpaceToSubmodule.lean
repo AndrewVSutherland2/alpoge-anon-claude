@@ -164,11 +164,11 @@ theorem aevalIdentity_13 {S : Set (Matrix ι ι ℂ)} (c : ∀ x ∈ S, ∀ y �
       rw [dif_pos (m x a), mem_roots p0, IsRoot, ← coe_aeval_eq_eval, aeval_algHom_apply, ← map_zero χ]
       exact congrArg χ (Subtype.ext ((aeval_algHom_apply Z.val _ p).symm.trans (h x a)))) fun x y a b e => n x a y b (by
       refine ⟨_, (aeval_X_pow (R := ℂ) _).symm.trans (aevalEqZero_19 (p := X) fun t v v0 k => ?_)⟩
-      obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := evalGt_6 (Z := (Z : Set (Matrix ι ι ℂ))) zeroLocusGt (A := x - y) (Z.sub_mem (m x a) (m y b)) (a := t) (by
+      obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := evalGt_6 (Z := (Z : Set (Matrix ι ι ℂ))) zeroLocusGt (A := x - y) (Z.sub_mem (m x a) (m y b)) (a := t) (by
         rw [← spectrum_toLin']
         exact (Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 k, v0⟩).mem_spectrum)
       choose g hg using fun z : Z => w2Impl z z.2
-      have i : ∀ {s t : ℂ}, s • w = t • w → s = t := fun e => smul_left_injective ℂ finsuppStrictBound e
+      have i : ∀ {s t : ℂ}, s • w = t • w → s = t := fun e => smul_left_injective ℂ argumentInProof_399 e
       have g1 : ∀ a b : Z, g (a + b) = g a + g b := fun a b => i (by rw [← hg, add_smul, ← hg, ← hg, ← add_mulVec]; rfl)
       have g2 : ∀ (c : ℂ) (a : Z), g (c • a) = c • g a := fun c a => i (by rw [smul_assoc, ← hg, ← hg, ← smul_mulVec]; rfl)
       have continuousLinearMapInProof : g 1 = 1 := i (by rw [one_smul]; exact (hg 1).symm.trans (one_mulVec w))

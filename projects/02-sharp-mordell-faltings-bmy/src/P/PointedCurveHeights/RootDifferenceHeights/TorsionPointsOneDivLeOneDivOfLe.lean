@@ -80,7 +80,7 @@ theorem torsionPointsOneDivLeOneDivOfLe : LiftConditionCondition_10 := by
     rw [show algebraMap ℤ E = (algebraMap ℚ E).comp (algebraMap ℤ ℚ) from
         RingHom.ext_int _ _, ← Polynomial.map_map]
     exact SplittingField.splits _
-  have hb := CoversAndRothBounds.rothCondition_2.bound hrootsInjective univIdentity_4 ε'
+  have hb := CoversAndRothBounds.rootDiffRadBoundOfDiffHeight.bound hrootsInjective univIdentity_4 ε'
     (G (g + 1) : ℝ) hε0 f N q (fun mvPolynomialEval_2 α => hdivImpl ℚ E (by simp) mvPolynomialEval_2 α) hD hN hq (hw E) hs
     z1Impl z2Impl hz1Impl hz2
   refine hb.trans ?_

@@ -93,7 +93,7 @@ theorem mulApplyOfRealAdd (h : DenEqvCondition D D d α) (h' : DenEqvCondition D
       mul_comm d' d ▸ integrableGtMeasure (fun k l => (i' l k).2) (fun k l => (i l k).2) l k⟩⟩
 theorem addIff (h : DenEqvCondition D D d α) : ∃ β, DenEqvCondition D D d β ∧ β * α = 1 :=
   let ⟨a, b, γ, e, f, g, i⟩ := h; ⟨γ, ⟨a, e, α, b, g, f, fun k l => (i l k).symm⟩, f⟩
-theorem subMembershipOnePos (lv : F.CanonicalHeightsImpl) {γ} (h : γ ∈ D.subMembership 3) : DenEqvCondition D D 1 (algebraMapIffMul γ) :=
+theorem subMembershipOnePos (lv : F.MemCongruenceSubgroupIff) {γ} (h : γ ∈ D.subMembership 3) : DenEqvCondition D D 1 (algebraMapIffMul γ) :=
   have k := fun γ (h : γ ∈ D.subMembership 3) => ((lv D 3).2 γ (((lv D 3).1 γ).1 h).1).2.2
   ⟨one_pos, k γ h, algebraMapIffMul γ⁻¹, k _ (inv_mem h), (idealIdentityIdentity γ).2, (idealIdentityIdentity γ).1, fun i j => by simp [algebraMapIffMul]⟩
 theorem mvPolynomialIdentity_219 (h : D.Hom D α) (e : matrixInProof_4 α *ᵥ x = x) (σ : valuationSubringArithmeticAction) : ad D.L ℂ (prodMemF x σ) * mvPolynomialInProof_5 ℂ α = mvPolynomialInProof_5 ℂ α * ad D.L ℂ (prodMemF x σ) := by
@@ -174,7 +174,7 @@ end
 def subringPadicAlgCl (D : Dt) {p : ℕ} (v : MatrixSubmoduleArithmeticAction p) (x : MatrixMvPolynomialCondition D.n ℝ) (δ : FlipCondition D.n ℚ) : Prop := (∃ d, d.Coprime p ∧ DenEqvCondition D D d δ) ∧ matrixInProof_3.algebraicIndependentEqZero δ x = x ∧
   ∃ wt : ℂ → ℤ, (∀ z b, matrixInProof_3.idealEqFinrank δ *ᵥ z = b • z → ad D.L ℂ (I • comapIdentity x) *ᵥ z = (wt b : ℂ) • z) ∧
     ∀ b ∈ rtImpl δ, (∀ ε : ℝ, 0 < ε → ∃ q : ℚ, v.ν (b - q) < ε) ∧ ∀ b' ∈ rtImpl δ, v.ν (b - b') < 1 → wt b = wt b'
-theorem idealMemAdjoin (c : D.FiniteDimensionalStarCondition x) {N p : ℕ} (totalDegreeIffEval : D.MatrixSubmoduleCondition (D.subDep x) N) (v : MatrixSubmoduleArithmeticAction p) (mulVecAddMulVecSmul : ¬ p ∣ 6) (filterIdentity : ¬ (p : ℤ) ∣ N * (isKillingDistinct D.L ℤ).det)
+theorem idealMemAdjoin (c : D.FiniteDimensionalStarCondition x) {N p : ℕ} (totalDegreeIffEval : D.MatrixSubmoduleCondition (D.subDep x) N) (v : MatrixSubmoduleArithmeticAction p) (mulVecAddMulVecSmul : ¬ p ∣ 6) (filterIdentity : ¬ (p : ℤ) ∣ N * (killingMatrix D.L ℤ).det)
     (K : Top.dualNumber) [FiniteDimensional ℚ K] [IsGalois ℚ K] (matrixInProof_172 : I ∈ K) (cardBound_4 : ∀ i, comapIdentity x i ∈ K) (o : SpecialPointFrobenius.One v K) :
     ∃ δ, subringPadicAlgCl D v x δ := by
   classical

@@ -78,9 +78,9 @@ def CoprimeLogCondition_3 (ε C : ℝ) : Prop :=
   ∀ a b c : ℕ, 0 < a → 0 < b → Nat.Coprime a b → a + b = c → C ≤ Real.log c →
     (c : ℝ) < ((∏ p ∈ (a * b * c).primeFactors, p : ℕ) : ℝ) ^ (1 / (3 - Real.sqrt 6) + ε)
 
-def ArithmeticRothCondition_19 : Prop := ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, CoprimeLogCondition_3 ε C
+def QualitativeWeakAbc : Prop := ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, CoprimeLogCondition_3 ε C
 
-def ArithmeticRothCondition_17 (C : ℕ → ℕ) : Prop := ∀ t : ℕ, CoprimeLogCondition_3 (1 / ((t : ℝ) + 1)) (C t)
+def WeakAbcWith (C : ℕ → ℕ) : Prop := ∀ t : ℕ, CoprimeLogCondition_3 (1 / ((t : ℝ) + 1)) (C t)
 
 
 theorem addLeSub_8 : RangeConditionSqrtCondition 2 3 (5 / 2) ∧ 2 * (1 / ((19 : ℕ) + 1 : ℝ)) ≤ (3 : ℕ) - (5 / 2 : ℝ) := by

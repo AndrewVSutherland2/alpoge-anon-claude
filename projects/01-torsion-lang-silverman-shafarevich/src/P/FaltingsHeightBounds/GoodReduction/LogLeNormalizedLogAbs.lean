@@ -35,7 +35,7 @@ theorem placeOrderIdentity_10 {L L' : Type} [Field L] [NumberField L] [Field L']
     placeOrder w' (algebraMap L L' x) = placeOrder w x * placeOrder w' (algebraMap L L' π) := by
   by_cases hx : x = 0
   · simp [hx, placeOrder]
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
@@ -56,7 +56,7 @@ theorem placeOrderIdentity_10 {L L' : Type} [Field L] [NumberField L] [Field L']
     rw [h u, hwu]
     exact lt_irrefl 1
   have hu1 : w'.valuation L' (algebraMap L L' u) = 1 := le_antisymm hle (not_lt.1 hnlt)
-  have hXEqDivMulCancel : x = u * π ^ n := by rw [hu, div_mul_cancel₀ _ (zpow_ne_zero _ hValueNeZero)]
+  have hXEqDivMulCancel : x = u * π ^ n := by rw [hu, div_mul_cancel₀ _ (zpow_ne_zero _ argumentInProof_428)]
   have hvImpl : w'.valuation L' (algebraMap L L' x) = (w'.valuation L' (algebraMap L L' π)) ^ n := by
     rw [hXEqDivMulCancel, map_mul, map_zpow₀, map_mul, hu1, one_mul, map_zpow₀]
   rw [placeOrder, hvImpl, WithZero.log_zpow, placeOrder, smul_eq_mul]

@@ -149,7 +149,7 @@ private lemma logLeFinrank_18 (L L' : Type) [Field L] [NumberField L] [Field L']
   refine Finset.sum_le_sum fun w _ => ?_
   rw [Real.log_pow]
   have hB0 : 0 < B w := lt_of_lt_of_le one_pos (hB1 w)
-  have differentiableOnEqExp : Real.log (w b) ≤ 2 * (finrank L L' : ℝ) ^ 2 * (1 + Real.log (B w)) := by
+  have argumentInProof_397 : Real.log (w b) ≤ 2 * (finrank L L' : ℝ) ^ 2 * (1 + Real.log (B w)) := by
     calc Real.log (w b) ≤ Real.log ((2 * B w) ^ (2 * finrank L L' ^ 2)) :=
           Real.log_le_log (hpos w) (hw w)
       _ = 2 * (finrank L L' : ℝ) ^ 2 * (Real.log 2 + Real.log (B w)) := by
@@ -162,7 +162,7 @@ private lemma logLeFinrank_18 (L L' : Type) [Field L] [NumberField L] [Field L']
           linarith
   calc (w.mult : ℝ) * Real.log (w b)
         ≤ w.mult * (2 * (finrank L L' : ℝ) ^ 2 * (1 + Real.log (B w))) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     _ = 2 * (finrank L L' : ℝ) ^ 2 * ((w.mult : ℝ) * (1 + Real.log (B w))) := by ring
 
 private lemma aevalIdentity_206 {σ R A : Type*} [CommRing R] [CommRing A] [Algebra R A]

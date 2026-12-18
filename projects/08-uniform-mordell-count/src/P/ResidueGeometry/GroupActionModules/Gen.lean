@@ -93,7 +93,7 @@ theorem wittVectorIdentity_138 {g : stableGLModPow p m} {j : Fin d → ℕ} (hj 
     0 < j l₀ ∧ N₁ = wittVector_3 g (Function.update j l₀ (j l₀ - 1)) := by
   have pos : 0 < j l₀ := Nat.pos_of_ne_zero fun e => h₀ (by simp [gen, e, zModEqZero_14])
   set j' := Function.update j l₀ (j l₀ - 1)
-  have statement_eq_proof_type : ∀ l, l ≠ l₀ → gen g j' l = gen g j l := fun l hl => by simp [gen, j', hl]
+  have argumentInProof_159 : ∀ l, l ≠ l₀ → gen g j' l = gen g j l := fun l hl => by simp [gen, j', hl]
   have lower : gen g j' l₀ = (p : ZMod (p ^ (m + 1))) • gen g j l₀ := by
     have := hj l₀
     rw [gen, gen, smul_smul, ← pow_succ', show j' l₀ = j l₀ - 1 by simp [j'],
@@ -101,11 +101,11 @@ theorem wittVectorIdentity_138 {g : stableGLModPow p m} {j : Fin d → ℕ} (hj 
   have le : wittVector_3 g j' ≤ N₁ := mulLeTrace.2 fun l => by
     rcases eq_or_ne l l₀ with rfl | hl
     · exact lower ▸ zModMembership_6 evalEqFderiv (evalNeZero_2 g j l)
-    · exact (statement_eq_proof_type l hl).symm ▸ h l hl
+    · exact (argumentInProof_159 l hl).symm ▸ h l hl
   have span : wittVector_3 g j ≤ wittVector_3 g j' ⊔ .span _ {gen g j l₀} := mulLeTrace.2 fun l => by
     rcases eq_or_ne l l₀ with rfl | hl
     · exact Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)
-    · exact Submodule.mem_sup_left (statement_eq_proof_type l hl ▸ evalNeZero_2 g j' l)
+    · exact Submodule.mem_sup_left (argumentInProof_159 l hl ▸ evalNeZero_2 g j' l)
   refine ⟨pos, le_antisymm (fun x hx => ?_) le⟩
   obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.1 (span (evalEqFderiv.le hx))
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hz
@@ -132,12 +132,12 @@ theorem subgroupEqWittVector {g : stableGLModPow p m} {j : Fin d → ℕ} (hj : 
   choose χ χ₀ smulMemIffOfIsUnit_2 smulMemIffOfIsUnit using choice
   obtain ⟨h, hinImpl, hgen⟩ := subgroupEqGen g hj l₀ χ (χ₀ l₀ rfl) smulMemIffOfIsUnit_2
   have fixed : gen (g * h) j l₀ = gen g j l₀ := by simp [hgen, χ₀ l₀ rfl]
-  have statement_eq_proof_type : wittVector_3 g j = wittVector_3 (g * h) j := le_antisymm
+  have argumentInProof_159 : wittVector_3 g j = wittVector_3 (g * h) j := le_antisymm
     (mulLeTrace.2 fun l => by
       rw [← sub_add_cancel (gen g j l) (χ l • gen g j l₀), ← hgen, ← fixed]
       exact add_mem (evalNeZero_2 _ j l) (Submodule.smul_mem _ _ (evalNeZero_2 _ j l₀)))
     (mulLeTrace.2 fun l => hgen l ▸ sub_mem (evalNeZero_2 g j l) (Submodule.smul_mem _ _ (evalNeZero_2 g j l₀)))
-  obtain ⟨pos, eq⟩ := wittVectorIdentity_138 hj (statement_eq_proof_type ▸ evalEqFderiv) (fixed ▸ h₀) fun l hl => hgen l ▸ smulMemIffOfIsUnit l hl
-  exact ⟨h, l₀, hinImpl, pos, statement_eq_proof_type, eq⟩
+  obtain ⟨pos, eq⟩ := wittVectorIdentity_138 hj (argumentInProof_159 ▸ evalEqFderiv) (fixed ▸ h₀) fun l hl => hgen l ▸ smulMemIffOfIsUnit l hl
+  exact ⟨h, l₀, hinImpl, pos, argumentInProof_159, eq⟩
 
 end ArithmeticProofFramework.PrimePowerModules.ValuationSubringMatrixCondition

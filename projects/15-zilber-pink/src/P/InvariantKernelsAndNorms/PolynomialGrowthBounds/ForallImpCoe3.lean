@@ -21,9 +21,9 @@ def MvPolynomialTopCondition_69 : Prop := CutOutInWeightTopCondition (naturalInP
 theorem MvPolynomialTopCondition_69.toLexIdentity : MvPolynomialTopCondition_69  → SubMembershipMatrixCondition  := by
   repeat' first | exact id | refine forall_imp fun _ => ?_ | refine PureShimuraBounds.SizeBounds.matrixInProof_7.sumMemMulCommMem fun _ => ?_ | refine Exists.imp fun _ => ?_ | refine And.imp ?_ ?_
 instance MvPolynomialTopCondition_69.coe : Coe (MvPolynomialTopCondition_69 ) (SubMembershipMatrixCondition ) := ⟨MvPolynomialTopCondition_69.toLexIdentity⟩
-def MvPolynomialTopCondition_25 : Prop := CutOutInWeightTopCondition (naturalInProof_36 := (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 16)) (Sₜ := PureShimuraBounds.SizeBounds.EncArrTopEncData.top) fun c D X y t => ContainsSpecialLinearImpl D ∧ SecNilIsNilpotentSecData D ((X + 2) ^ c) y ∧ (∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) ∧
+def MvPolynomialTopCondition_25 : Prop := CutOutInWeightTopCondition (naturalInProof_36 := (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 16)) (Sₜ := PureShimuraBounds.SizeBounds.EncArrTopEncData.top) fun c D X y t => HasNonscalarCommutant D ∧ SecNilIsNilpotentSecData D ((X + 2) ^ c) y ∧ (∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) ∧
   ∀ i, D.subsemiringDep D (t i) ∧ t i * t i = 1 ∧ aevalIff_2 (t i) y = y ∧ (∃ P ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D), P ≠ 0 ∧ P * P = P ∧
-    ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v →
+    ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v →
       ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥) ∧ ∀ B l, KInProof D B (t i) l → D.subsemiringDep D l ∧ l * l = 1 ∧ DenMatrixCondition ((X + B + 2) ^ c) l
 theorem MvPolynomialTopCondition_25.toLexIdentity : MvPolynomialTopCondition_25  → ContainsSpecialLinearAevalIff  := by
   repeat' first | exact id | refine forall_imp fun _ => ?_ | refine PureShimuraBounds.SizeBounds.matrixInProof_7.sumMemMulCommMem fun _ => ?_ | refine Exists.imp fun _ => ?_ | refine And.imp ?_ ?_

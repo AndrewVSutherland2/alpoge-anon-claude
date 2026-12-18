@@ -4,7 +4,7 @@ noncomputable section
 
 open Set Filter Topology
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open Hyperbolic (Space)
 
 private lemma aEqZero_53 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a : ℝ} (h : LogCondition_2 σ φ a)
@@ -12,11 +12,11 @@ private lemma aEqZero_53 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a : ℝ} 
   by_contra ha
   obtain ⟨c, hc⟩ := h
   obtain ⟨C, hC⟩ := hb
-  have differentiableOnEqExp : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] 0) atBot := by
+  have argumentInProof_397 : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] 0) atBot := by
     simp_rw [Real.log_pow]
     exact ((Real.tendsto_log_nhdsGT_zero.comp tendsto_norm_nhdsNE_zero).const_mul_atBot (by norm_num))
   have habs : Tendsto (fun s : ℂ => |a| * |Real.log (‖s‖ ^ 2)|) (𝓝[≠] 0) atTop :=
-    (tendsto_abs_atBot_atTop.comp differentiableOnEqExp).const_mul_atTop (abs_pos.2 ha)
+    (tendsto_abs_atBot_atTop.comp argumentInProof_397).const_mul_atTop (abs_pos.2 ha)
   obtain ⟨s, hs1, hs2Impl, hEquivIdentity⟩ := (hc.and (hC.and (habs.eventually_gt_atTop (c + C)))).exists
   have : |a * Real.log (‖s‖ ^ 2)| ≤ c + C := by
     calc |a * Real.log (‖s‖ ^ 2)| = |φ (σ s) - (φ (σ s) - a * Real.log (‖s‖ ^ 2))| := by ring_nf
@@ -27,7 +27,7 @@ private lemma aEqZero_53 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a : ℝ} 
 
 variable {X : Type} [TopologicalSpace X]
 
-private lemma existsHcontMetric (A : TowerConstantsImpl X) {τ : ℂ → X} {P : A.G → Prop}
+private lemma existsHcontMetric (A : CoveringTower X) {τ : ℂ → X} {P : A.G → Prop}
     (hτ : ∀ᶠ s in 𝓝[≠] (0 : ℂ), ContinuousAt τ s) (h : A.MonoFamIsClosedIInterData τ P) : ∃ g, P g := by
   obtain ⟨ε, hε, hcont⟩ := Metric.eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1 hτ)
   have finsuppSingle_53 : ∀ᶠ r in 𝓝[>] (0 : ℝ), r < ε ∧ 0 < r :=
@@ -61,7 +61,7 @@ private lemma existsHcontMetric (A : TowerConstantsImpl X) {τ : ℂ → X} {P :
   obtain ⟨g, hg, -⟩ := A.principal.trans (γ 0) (γ (2 * Real.pi)) trivial shrinkInProof
   exact ⟨g, hr γ hγ.continuousOn hCircleMapIdentity g hg.symm⟩
 
-private lemma mEqZero_11 (A : TowerConstantsImpl X) {m : ℝ} (h : A.TowerConstantsCondition_2 m 1) : m = 0 := by
+private lemma mEqZero_11 (A : CoveringTower X) {m : ℝ} (h : A.TowerConstantsCondition_2 m 1) : m = 0 := by
   obtain ⟨l, hl, b, hb⟩ := h
   have := hb A.t₀
   simp only [one_pow, one_smul, left_eq_add, mul_eq_zero, Nat.cast_eq_zero] at this
@@ -138,7 +138,7 @@ private lemma inrIff_2 {C : SpaceMvPolynomialIsCoveringMapOnData Y 1} {k : ℕ} 
         linarith
 
 private lemma mBound_39 {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData Y n} (hS : FderivMvPolynomialCondition) (hU : U.MvPolynomialEvalCondition) {F : Y → ℝ}
-    (hF : ContinuousOn F U.Ω) {K : Set (Space n)} (hK : IsCompact K) (hMvPolynomialNeZero_3 : ∀ ξ ∈ K, MvPolynomial.eval ξ U.Δ ≠ 0) :
+    (hF : ContinuousOn F U.Ω) {K : Set (Space n)} (hK : IsCompact K) (argumentInProof_416 : ∀ ξ ∈ K, MvPolynomial.eval ξ U.Δ ≠ 0) :
     ∃ M, ∀ x ∈ U.Ω, U.p x ∈ K → |F x| ≤ M := by
   refine hK.induction_on (p := fun S => ∃ M, ∀ x ∈ U.Ω, U.p x ∈ S → |F x| ≤ M) ⟨0, fun _ _ h => h.elim⟩
     (fun s t hst ⟨M, hM⟩ => ⟨M, fun x hx h => hM x hx (hst h)⟩)
@@ -146,7 +146,7 @@ private lemma mBound_39 {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData Y n}
       fun h => (hN x hx h).trans (le_max_right _ _)⟩) fun ξ hξ => ?_
   have hopen : IsOpen {ζ : Space n | MvPolynomial.eval ζ U.Δ ≠ 0} :=
     isOpen_ne_fun (MvPolynomial.continuous_eval _) continuous_const
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hopen ξ (hMvPolynomialNeZero_3 ξ hξ)
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hopen ξ (argumentInProof_416 ξ hξ)
   obtain ⟨-, -, hFderivIdentity_24, -⟩ := hS n Y U hU
   obtain ⟨τ, hτ, hbij⟩ := hFderivIdentity_24 (Metric.ball ξ ε) Metric.isOpen_ball (convex_ball ξ ε) fun ζ hζ => hball hζ
   have hsub : Metric.closedBall ξ (ε / 2) ⊆ Metric.ball ξ ε := Metric.closedBall_subset_ball (by linarith)
@@ -189,14 +189,14 @@ private lemma normLeM {C : SpaceMvPolynomialIsCoveringMapOnData Y 1} (hS : Fderi
       intro j
       rw [Subsingleton.elim j 0]
       exact hξ.1
-  have hMvPolynomialNeZero_3 : ∀ ξ ∈ K, MvPolynomial.eval ξ C.Δ ≠ 0 := by
+  have argumentInProof_416 : ∀ ξ ∈ K, MvPolynomial.eval ξ C.Δ ≠ 0 := by
     intro ξ hξ h
     have hAevalIffEval : ξ = fun _ => ξ 0 := funext fun j => by rw [Subsingleton.elim j 0]
     rw [hAevalIffEval] at h
     have := hξ.2 _ h
     simp only [sub_self, norm_zero] at this
     linarith
-  obtain ⟨M, hM⟩ := mBound_39 hS hC hF hKc hMvPolynomialNeZero_3
+  obtain ⟨M, hM⟩ := mBound_39 hS hC hF hKc argumentInProof_416
   refine ⟨max M (∑ i, |c i|), fun x hx => ?_⟩
   by_cases hxK : C.p x ∈ K
   · exact (hM x hx hxK).trans (le_max_left _ _)
@@ -251,4 +251,4 @@ theorem bGtTopIdentity : ModelConditionCondition_54 := by
   exact ⟨⟨M, fun x hx => by simpa using (abs_le.1 (hM x hx)).2⟩,
     ⟨M, fun x hx => by have := (abs_le.1 (hM x hx)).1; simp only [Pi.zero_apply]; linarith⟩⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

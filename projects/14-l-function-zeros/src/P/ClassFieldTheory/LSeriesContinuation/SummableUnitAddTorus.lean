@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open Complex MeasureTheory
 
@@ -137,4 +137,4 @@ theorem summableUnitAddTorus {ι : Type*} [Fintype ι] (F : (ι → ℝ) → ℂ
   refine ⟨hsum, hπ.lift ⟨Q, hcont⟩ hfac, fun t ↦ ?_⟩
   exact DFunLike.congr_fun (hπ.lift_comp ⟨Q, hcont⟩ hfac) t
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

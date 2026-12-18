@@ -44,7 +44,7 @@ theorem yMemClosure (h : Ext L) (y : h.W.M.F) : y ∈ closure {y : h.W.M.F | Sub
 theorem polynomialIffLeMatrix (h : Ext L) {z : h.W.M.F} {J : Finset MixedAlphabetIndex} (hJImpl : AtTopHQCondition J) (hzJ : RenamingDisjointCondition J z)
     (y : h.W.M.F) : -(radius (polynomialIff y) * radius z) ≤ conePairing ((inlInProof_7 h).φ y) z := by
   have h1 : Continuous (inlInProof_7 h).φ := (FiniteMassSubmoduleSystem.isometryCone (renameEqCoeff (denseInProof_6 h))
-    (fun A => artinLSeries_27 (denseInProof_6 h) Unit A)).continuous
+    (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A)).continuous
   have h2 : Continuous (polynomialIff : h.W.M.F → h.W.M.F) :=
     (IsCompleteCAT0.lipschitzWithProj ((isClosedInProof_2 (X := h.W.M.F)).1.projIdentitySmul (isClosedInProof_2 (X := h.W.M.F)).2)).continuous
   have hcont : Continuous fun y : h.W.M.F => conePairing ((inlInProof_7 h).φ y) z + radius (polynomialIff y) * radius z :=

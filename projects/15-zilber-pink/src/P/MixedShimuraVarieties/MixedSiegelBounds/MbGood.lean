@@ -48,7 +48,7 @@ theorem valGt : SubmoduleValuationConditionCondition := by
   have addLePow_2 := lv.mono (show 6 ≤ 7 by norm_num) le_rfl
   have hg := (good g M addLePow_2).good
   have key : ∀ r, ∃ D : distLeAdd g r M ⊥, (∀ K : Subfield ℂ, F.mvPolynomialIsHomogeneous_3 (co M) K = F.mvPolynomialIsHomogeneous_3 D.θ K) ∧
-      ∀ K, ∀ T ∈ detEqUniv g r, finrankLeMinpoly K (D.θ T) = finrankLeMinpoly K (co M T) := fun r => by
+      ∀ K, ∀ T ∈ upperLeftSiegelDomain g r, finrankLeMinpoly K (D.θ T) = finrankLeMinpoly K (co M T) := fun r => by
     obtain ⟨finiteSet, md'⟩ := (b.conjInProof_5 g r M _ _ hg).1
     have submoduleInProof_8 := b.extInProof_2 g r M _ _ hg
     obtain ⟨D, e, -, d⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
@@ -61,7 +61,7 @@ theorem valGt : SubmoduleValuationConditionCondition := by
     have al : D.AlgImpl := alg g M addLePow_2 r ⊥ D
     have s : D.subMembershipSubalgebra _ := ⟨𝔥, T, a, botBound l 𝔥, rfl⟩
     have e1 : F.isHomogeneousIdentity (co M) = D.isHomogeneousIdentity := e ⊤
-    rw [submoduleInProof_32, zilberPinkConjectureEqToL, e1, e]
+    rw [submoduleInProof_32, algDim, e1, e]
     exact ⟨(al.1.sub _ s).1, by simpa using al.2 𝔥 T a (botBound l 𝔥), distLeAdd.closedAlgebraicNumbers G al.1 s⟩
   · obtain ⟨D, e, erImpl⟩ := key r
     have al : D.AlgImpl := alg g M addLePow_2 r ⊥ D
@@ -70,7 +70,7 @@ theorem valGt : SubmoduleValuationConditionCondition := by
     have e3Impl := distLeAdd.aevalIdentityEqMinpolyIdentity l al hp
     rw [finrank_bot, add_zero, lieInProof_2, sup_eq_left.2 (botBound l _)] at e3Impl
     obtain ⟨d0, q, -⟩ := b.conjInProof_4 g r M _ _ hg ⊥ D
-    simp only [submoduleInProof_32, zilberPinkConjectureEqToL, differentiableOnGtEval, e1, e2, sd, ← e3Impl, ← erImpl K p hp]
+    simp only [submoduleInProof_32, algDim, differentiableOnGtEval, e1, e2, sd, ← e3Impl, ← erImpl K p hp]
     exact ⟨((G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model).2 d0 K hK p hp).1, ((q K).2.2 p hp).2.2.1 hK,
       ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model al.1).2.1 K hK p hp).2⟩
   · have submoduleInProof_8 := b.extInProof_2 g r M _ _ hg
@@ -144,7 +144,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := (b.conjInProof_5 g r M _ _ L.good).1
     obtain ⟨finiteSet, modelInProof_6⟩ := (b.conjInProof_5 g r M' _ _ L'.good).1
     obtain ⟨-, -, -, n1, n2Impl⟩ := G.f.submoduleMatrix_13 _ _ _ (G.f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1
-    have sV : V ⊆ detEqUniv g r := by
+    have sV : V ⊆ upperLeftSiegelDomain g r := by
       obtain ⟨_, -, rfl⟩ := cVImpl
       exact fun _ h => h.1
     have pxImpl := fun i => sV (hp i).1
@@ -152,8 +152,8 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     obtain ⟨hs, mvPolynomialSubring⟩ := hπ (Fin.init p) fun i => pxImpl _
     show _ ≤ sd (boundedDegreeMembership (fromBlocksIdentity j (Fin.init p)) (p (Fin.last j)))
     generalize fromBlocksIdentity j (Fin.init p) = s at hs mvPolynomialSubring i0
-    let y : Fin (j + 1) → Fin (zilberPinkConjectureEqToL M V) → ℂ := fun i a => F.totalDegreeEqAeval (co M) c₀ (p i) (I a)
-    let F₀ := (IntermediateField.adjoin K (Set.range fun x : Fin j × Fin (zilberPinkConjectureEqToL M V) => y x.1.castSucc x.2)).toSubfield
+    let y : Fin (j + 1) → Fin (algDim M V) → ℂ := fun i a => F.totalDegreeEqAeval (co M) c₀ (p i) (I a)
+    let F₀ := (IntermediateField.adjoin K (Set.range fun x : Fin j × Fin (algDim M V) => y x.1.castSucc x.2)).toSubfield
     have ContainsSpecialLinearIsGalois : K ≤ F₀ := fun x h => IntermediateField.algebraMap_mem _ (⟨x, h⟩ : K)
     have cF : Countable F₀ := Cardinal.mk_le_aleph0_iff.1 ((Subfield.cardinalMk_closure_le_max _).trans
       (max_le ((Set.countable_range _).union (Set.countable_range _)).le_aleph0 le_rfl))
@@ -190,14 +190,14 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
       exact div_mem (m1 i a') (m1 i a)
     have t := pxImpl (Fin.last j)
     have tV := (hp (Fin.last j)).1
-    have r1 : zilberPinkConjectureEqToL M V ≤ finrankLeMinpoly K₁ (co M' (p (Fin.last j))) :=
+    have r1 : algDim M V ≤ finrankLeMinpoly K₁ (co M' (p (Fin.last j))) :=
       (((k.hRK _ _ K₁ _ _ (finsuppSupportedIUnionNe submoduleInProof_8 t) (finsuppSupportedIUnionNe submoduleInProof_8 t)).1 c₀ (hp _).2 _).2 ⟨I, i1Impl⟩).trans
         (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe mb' t) (finsuppSupportedIUnionNe submoduleInProof_8 t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [hι, hι]⟩))
     generalize p (Fin.last j) = T at t tV r1
     let Z := fun 𝔥 : Lie (g * j + g + (r * j + r)) => fixedFieldMemIcc (subgroupInProof_5 g r M) {T' | IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T')}
-    have : ∀ 𝔥, ∃ u : Finset ℂ, F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥) →
-        F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 (co M) (Subfield.closure (u : Set ℂ))) (Z 𝔥) := fun 𝔥 => by
-      by_cases h : F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥)
+    have : ∀ 𝔥, ∃ u : Finset ℂ, F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥) →
+        F.ClosedImpl (upperLeftSiegelDomain g r) (F.mvPolynomialIsHomogeneous_3 (co M) (Subfield.closure (u : Set ℂ))) (Z 𝔥) := fun 𝔥 => by
+      by_cases h : F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥)
       · exact ((G.f.subgroupInProof_21 _ _ _ _).1 _ h).1.imp fun _ x _ => x
       · exact ⟨∅, fun x => absurd x h⟩
     choose u hu using this
@@ -207,7 +207,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     obtain ⟨T', t1, t2⟩ := (G.f.binaryPolynomial _ _ _ _ _ modelInProof_6).1 _ K' y1Impl k3
     have t3Impl : T' ∈ V := detLogIdentity (closedInProof k₁ cVImpl) tV ⟨t1.1, fun f h => t1.2 f (renameRenameIsHomogeneousSubset ι hι K₁ h)⟩
     obtain ⟨z1Impl, z2Impl, -⟩ := L.gen r K' k4 T' t1.1
-    have r2 : zilberPinkConjectureEqToL M V ≤ zilberPinkConjectureEqToL M (prodIdentity_3 M K' T') := by
+    have r2 : algDim M V ≤ algDim M (prodIdentity_3 M K' T') := by
       rw [z2Impl]
       refine r1.trans (y2.ge.trans (((G.f.submoduleMatrix_13 _ _ _ (G.f.coeffX_2 _ _ _ _ _ modelInProof_6).1).2.2.2.1 _ _ t2).trans
         ((L'.gen r K' k4 T' t1.1).2.1.le.trans (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe submoduleInProof_8 t1.1) (finsuppSupportedIUnionNe mb' t1.1) fun c c' =>
@@ -219,7 +219,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
       rw [f2]
       exact closedInProof (Subfield.closure_le.2 ((Set.subset_iUnion (fun 𝔥 => (u 𝔥 : Set ℂ)) _).trans k2Impl))
         (hu _ (by have := analyticAtEqDet r 𝔨 T' f1; rwa [f2] at this))) (xMembership _ (yMemSubmoduleSubmodule _ t1.1))))
-    have boundedDegreeRename_2 : ∀ {x : Pt (g + r)}, x ∈ detEqUniv g r → boundedDegreeMembership s x ∈ detEqUniv (g * j + g) (r * j + r) := fun h =>
+    have boundedDegreeRename_2 : ∀ {x : Pt (g + r)}, x ∈ upperLeftSiegelDomain g r → boundedDegreeMembership s x ∈ upperLeftSiegelDomain (g * j + g) (r * j + r) := fun h =>
       ((l.lieCondition _ _ g r).1 _ _).1.2 ⟨hs, h⟩
     have L2 : matrixInProof_25 (g * j + g) M' := naturalInProof_57 (j + 1) le_rfl
     have ad := ((l.extInProof_3 _ _).2.2 _ (boundedDegreeRename_2 t)).1
@@ -228,7 +228,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     obtain ⟨c, hc⟩ := Function.ne_iff.1 (finsuppSupportedIUnionNe (b.extInProof_2 _ _ M' _ _ (naturalInProof_57 j (Nat.le_succ j)).good) hs)
     have submoduleInProof_20 := detLogIdentity submoduleExpSym (xMembership _ (yMemSubmoduleSubmodule _ (boundedDegreeRename_2 t))) (show boundedDegreeMembership s T' ∈ _ from ⟨boundedDegreeRename_2 t1.1, by
       rintro _ ⟨m, P, h1, h2, rfl⟩ z
-      have ev : ∀ x ∈ detEqUniv g r, eval (co M' x) (bind₁ (fun i => C (co M' s (π₁ i) / co M' s c) * X (π₂ i)) P) =
+      have ev : ∀ x ∈ upperLeftSiegelDomain g r, eval (co M' x) (bind₁ (fun i => C (co M' s (π₁ i) / co M' s c) * X (π₂ i)) P) =
           (co M' s c)⁻¹ ^ m * eval (co M' (boundedDegreeMembership s x)) P := fun x h => by
         rw [evalIdentity_8, ← mvPolynomialIdentity_2 h1]
         refine congrArg (eval · P) (funext fun i => ?_)
@@ -240,7 +240,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
       exact (mul_eq_zero.1 ((ev T' t1.1).symm.trans this)).resolve_left (pow_ne_zero _ (inv_ne_zero hc))⟩)
     have hValuationEqMax := (L2.gen _ F.AlgebraicNumbersImpl inferInstance _ (boundedDegreeRename_2 t1.1)).2.2 {boundedDegreeMembership s T'} rfl
       (Set.singleton_subset_iff.2 (aMemDetLog _ _ (boundedDegreeRename_2 t1.1)))
-    have mvPolynomialEval := Nat.sInf_le (s := {m | ∃ S, FinModelModelPData M' S ∧ {boundedDegreeMembership s T'} ⊆ S ∧ zilberPinkConjectureEqToL M' S = m}) (m := sd (boundedDegreeMembership s T))
+    have mvPolynomialEval := Nat.sInf_le (s := {m | ∃ S, FinModelModelPData M' S ∧ {boundedDegreeMembership s T'} ⊆ S ∧ algDim M' S = m}) (m := sd (boundedDegreeMembership s T))
       ⟨_, ⟨_, _, ad, botBound l _, rfl⟩, Set.singleton_subset_iff.2 submoduleInProof_20, w2Impl⟩
     rw [differentiableOnGtEval, F.defect, sub_left_inj, Nat.cast_inj] at hValuationEqMax
     rw [hValuationEqMax, f3Impl] at mvPolynomialEval

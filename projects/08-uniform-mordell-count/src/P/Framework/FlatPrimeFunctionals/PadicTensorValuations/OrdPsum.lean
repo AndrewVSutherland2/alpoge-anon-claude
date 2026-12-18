@@ -142,10 +142,10 @@ theorem ordInProof_2 (hordImpl : Function.Injective ord) (t : V)
         · rw [← e, mul_zero]
           exact e ▸ ordBound_4 T ord (ord v) x
         · rw [div_mul_cancel₀ _ e.ne']
-      · have statement_eq_proof_type (u : V) : ord u < k + 1 ↔ ord u < k := by
+      · have argumentInProof_159 (u : V) : ord u < k + 1 ↔ ord u < k := by
           have := not_exists.1 hvImpl u
           omega
-        simp only [statement_eq_proof_type]
+        simp only [argumentInProof_159]
         exact (ordBound_4 T ord k x).trans ih
   obtain ⟨k, hk⟩ := Finite.exists_le ord
   have := (ordBound_3 T ord _ x).trans (addLeMultiplicative (k + 1) (Nat.succ_le_succ (hk t)))

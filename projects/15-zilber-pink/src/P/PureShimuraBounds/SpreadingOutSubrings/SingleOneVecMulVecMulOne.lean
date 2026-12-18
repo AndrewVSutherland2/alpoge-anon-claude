@@ -55,7 +55,7 @@ theorem bindEqAdd {G Y : FlipCondition N ℂ} {r v : MatrixMvPolynomialCondition
     ((Set.countable_singleton (r i)).mono fun t ⟨r', e', q⟩ => q.symm.trans (congrFun (by
       rw [← vecMul_one r', ← vecMul_one r, ← y, ← vecMul_vecMul, ← vecMul_vecMul, e]
       exact congrArg (· ᵥ* Y) e') i))
-theorem val {L : LieLattice N} [submoduleInProof_25 s L 0] [mulIdentity s R 0] {Q : MvPolynomial (Fin N) ℤ} (q : TotalDegreeCondition R Q) (o : 1 ≤ R) {cc : Fin N → FlipCondition N ℂ} {G g : FlipCondition N ℂ}
+theorem val {L : LieLattice N} [submoduleInProof_25 s L 0] [mulIdentity s R 0] {Q : MvPolynomial (Fin N) ℤ} (q : SizeAtMost R Q) (o : 1 ≤ R) {cc : Fin N → FlipCondition N ℂ} {G g : FlipCondition N ℂ}
     (𝒟 : Finset (FlipCondition N ℚ)) (d : ∀ h, Lie.IsUnitCondition L h → ∃ δ ∈ 𝒟, ∃ k, constantCoeffEqAdd (Int.castRingHom ℂ) k Q = MvPolynomial.map (Int.castRingHom ℂ) Q ∧
       h = k * idealEqFinrank δ) (isUnitDet_2 : IsUnit g) (existsCastSubmatrix : ∀ x, g * continuousInProof_2 cc x = ad L ℂ (g *ᵥ x) * g) (hc : ∀ j i k, SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 60) a (cc j i k))
     (hG : ∀ i j, SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 60) a (G i j)) (e) : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 62) a ((constantCoeffEqAdd (Int.castRingHom ℂ) (g * G) Q).coeff e) := by

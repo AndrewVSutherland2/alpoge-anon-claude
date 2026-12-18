@@ -46,11 +46,11 @@ private theorem powNeZeroNeEq (hM : 0 < M) {L : Type} [Field L] (i : L →+* ℂ
 variable (M) in
 private theorem infinitePlaceRingHom (hM : 0 < M)
     (hNZ : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → expInProof M τ ≠ 0)
-    (hC : CoprimeExpCondition g M hM) (hS : MatrixSiegelCondition_120 g M)
+    (hC : CoprimeExpCondition g M hM) (hS : ThetaNullFiberInOrbit g M)
     (hR : ∀ (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) (τ : Matrix (Fin g) (Fin g) ℂ),
-      SymplecticGroupSiegelCondition M γ → SiegelImpl τ →
+      FixesThetaNullPoints M γ → SiegelImpl τ →
         idealMvPolynomial_3 ℂ (RingHom.id ℂ) (matrixInProof_64 γ τ) M = idealMvPolynomial_3 ℂ (RingHom.id ℂ) τ M)
-    (hD : NumberFieldIdealCondition_23) : MatrixSiegelCondition_46 g M := by
+    (hD : NumberFieldIdealCondition_23) : ThetaRelationIdealDefinedOverBase g M := by
   intro τ hτ L _ _ i y hy hζ
   obtain ⟨infinitePlaceInProof, hInfinitePlaceNonneg⟩ := hy
   have matrixCondition_91 : ∀ φ : ℂ ≃+* ℂ, (∀ a, φ (i a) = i a) →

@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.UnlikelyIntersections.RingKrullDimRingKrullDimEqOfRingEquiv
 import P.EllipticTranscendence.UnlikelyIntersections.SetTrdeg
 
@@ -22,7 +22,7 @@ def NumberFieldMvPolynomialCondition_127 : Prop :=
       ∀ (K : Type) [Field K] [NumberField K] [Algebra k K] (x y : Option σ → K),
         (∀ i, y i ^ 2 = x i * (x i - 1) * (x i - algebraMap k K l)) → aeval x F = 0 →
         y none * aeval x (pderiv none F) ≠ 0 → aeval (fun s => x (some s)) G ≠ 0 → ∀ i,
-          IsogenyEstimates.affineHeightImpl (aevalPderiv_2 F x y i) ≤ ε * ∑ j, IsogenyEstimates.affineHeightImpl (x j) +
+          IsogenyEstimates.absoluteLogHeight (aevalPderiv_2 F x y i) ≤ ε * ∑ j, IsogenyEstimates.absoluteLogHeight (x j) +
             A * (IsogenyEstimates.logNumberField_2 K + (Module.finrank ℚ K : ℝ) ^ B)
 
 structure PeriodPairAlgIsAlgebraicLatticeData where

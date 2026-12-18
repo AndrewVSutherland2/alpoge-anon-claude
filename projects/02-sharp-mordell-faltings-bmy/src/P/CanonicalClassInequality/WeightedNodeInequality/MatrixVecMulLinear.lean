@@ -222,7 +222,7 @@ theorem imageInProof_3 (E : Ext Ω F ρ r) (m : Matrix (Fin ρ) (Fin ρ) Ω) (hm
 
 theorem countImage_2 (t : Ω) (E : Ext Ω F ρ r) (m : Matrix (Fin ρ) (Fin ρ) Ω) (n : ℕ) (b : Valuation Ω ℝ≥0)
     (d : Finset (ExplicitConstantsFormCarrier Ω F ρ)) (μ : PlaceImpl Ω F → ℝ) (𝒱 : Finset (ValuationSubring F)) (z : ℝ)
-    (h : CountImpl t (E.subMemSubmodule m) n b d μ 𝒱 z) : CountImpl t E n b (d.image (ExplicitConstantsFormCarrier.subMemSubmodule m)) μ 𝒱 z := by
+    (h : PlaceWeightBounds t (E.subMemSubmodule m) n b d μ 𝒱 z) : PlaceWeightBounds t E n b (d.image (ExplicitConstantsFormCarrier.subMemSubmodule m)) μ 𝒱 z := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   refine ⟨h1, ?_, ?_, ?_, h5⟩
   · unfold PlaceValuationSubringCondition_2
@@ -238,9 +238,9 @@ end SymMapSymSymMapData
 open SymMapSymSymMapData in
 theorem algebraMapVecMulLinear : ArithmeticCondition_104 := by
   intro _ L Ω F _ _ _ _ _ _ t hB hg ρ r E η ξ hE m hm n b d y hG
-  obtain ⟨⟨hadm, sinInProof_4, differentiableOnEqExp, hLogIdentity_20⟩, z, μ, 𝒱, hP, hC⟩ := hG
+  obtain ⟨⟨hadm, sinInProof_4, argumentInProof_397, hLogIdentity_20⟩, z, μ, 𝒱, hP, hC⟩ := hG
   exact ⟨⟨imageInProof_7 E m hm n d hadm, fun V hV => valuationBoundIffCoord t E m hm b.1 d V (sinInProof_4 V hV),
-    fun V hV => imageInProof_11 E m d V (differentiableOnEqExp V hV), tailGtLeOne t E m hm b.1 d hLogIdentity_20⟩,
+    fun V hV => imageInProof_11 E m d V (argumentInProof_397 V hV), tailGtLeOne t E m hm b.1 d hLogIdentity_20⟩,
     z, μ, 𝒱, imageInProof_3 E m hm b.1 d z y hP, countImage_2 t E m n b.1 d μ 𝒱 z hC⟩
 
 end Arithmetic.Parshin.CanonicalClassInequality

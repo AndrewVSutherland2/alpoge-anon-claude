@@ -48,8 +48,8 @@ def ModelNumberFieldCondition : Prop := ∀ (γ Φ B : Type) [Fintype Φ] [Finty
     (∀ g, v g * v (𝓜.inv g) = 1) →
     ∃ (u : Bool → Fˣ) (a' : InfinitePlace F → FrameTopSideSideData Φ B s) (b' : FinitePlace F → FrameTopSideSideData Φ B s),
       (∀ j, ht (u j : F) ≤ 3 * ∑ f, ht (v f) + 4 * cfInProof_2 F) ∧
-      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).towerImpl 𝓜 v u i) ≤ 1) ∧
-      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).evalPoint 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).evalPoint 𝓜 v u i) ≤ 1) ∧
       l * infinitePlaceMult (fun β => (v (𝓜.primrecGtUnpair_2 β))⁻¹) (fun β i => v (𝓜.fr β i)) a b - (D + c + s) * ∑ f, logHeight₁ (v f) -
         W * (3 * (∑ f, logHeight₁ (v f)) / A + 3 * finrank ℚ F) ≤
         infinitePlaceMult_2 (fun κ : FrameTopSideSideData Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a' b'
@@ -64,7 +64,7 @@ def ModelIdealCondition_15 : Prop :=
       logFinrank B' F ≤ ρ * J → AevalCondition_2 I c → (∀ g, ht (c g) ≤ ρ * J) → ht ϑ ≤ C * J →
       (∀ f, ht (v f) ≤ C * J) → (∀ j, ht (u j : F) ≤ C' * J) → derivationInProof_2 c t 𝓜.dl ≠ 0 → evalDerivation c t ϑ 𝓜.W = 0 →
       (∀ f, derivationInProof_2 c t 𝓜.dl * v f = evalDerivation c t ϑ (𝓜.el f)) →
-      (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).towerImpl 𝓜 v u i) ≤ 1) → (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).towerImpl 𝓜 v u i) ≤ 1) →
+      (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).evalPoint 𝓜 v u i) ≤ 1) → (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).evalPoint 𝓜 v u i) ≤ 1) →
       finrank ℚ F * J ≤ infinitePlaceMult_2 (fun κ : FrameTopSideSideData Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a b → MvPolynomialAevalCondition_2 e (r * J) t
 
 def ModelIdealCondition_9 : Prop :=

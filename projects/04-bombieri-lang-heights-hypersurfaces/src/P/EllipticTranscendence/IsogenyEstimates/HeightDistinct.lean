@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -155,7 +155,7 @@ theorem heightIdentity_9 {K L : Type*} [Field K] [NumberField K] [Field L] [Numb
   fin_cases i <;> simp
 
 theorem affineHeightEqLogHeight_3 {K E : Type*} [Field K] [NumberField K] [Field E] [CharZero E] (ψ : K →+* E)
-    (y : K) : affineHeightImpl (ψ y) = logHeight₁ y / (Module.finrank ℚ K : ℝ) := by
+    (y : K) : absoluteLogHeight (ψ y) = logHeight₁ y / (Module.finrank ℚ K : ℝ) := by
   set z := ψ y with ratFunc_83
   let derivationIdentity_7 : K →ₐ[ℚ] E := ψ.toRatAlgHom
   have hz : IsIntegral ℚ z := (Algebra.IsIntegral.isIntegral (R := ℚ) y).map derivationIdentity_7
@@ -184,7 +184,7 @@ theorem affineHeightEqLogHeight_3 {K E : Type*} [Field K] [NumberField K] [Field
     have := Module.finrank_pos (R := ℚ⟮z⟯) (M := K); positivity
   have hk0Impl : (Module.finrank ℚ ℚ⟮z⟯ : ℝ) ≠ 0 := by
     have := Module.finrank_pos (R := ℚ) (M := ℚ⟮z⟯); positivity
-  unfold affineHeightImpl absLogHeight₁ absMulHeight₁
+  unfold absoluteLogHeight absLogHeight₁ absMulHeight₁
   rw [dif_pos hz]
   show Real.log (mulHeight₁ (AdjoinSimple.gen ℚ z) ^ (Module.finrank ℚ ℚ⟮z⟯ : ℝ)⁻¹) = _
   rw [Real.log_rpow hpos, logHeight₁_eq_log_mulHeight₁, hM, Real.log_pow, ← hdegImpl]
@@ -194,7 +194,7 @@ theorem affineHeightEqLogHeight_3 {K E : Type*} [Field K] [NumberField K] [Field
 end IsUnitAbsMulHeightTheory
 
 theorem heightEqFinrank_2 : ∀ (F : Type) [Field F] [NumberField F] (x : F),
-    Height.logHeight₁ x = (Module.finrank ℚ F : ℝ) * affineHeightImpl x := by
+    Height.logHeight₁ x = (Module.finrank ℚ F : ℝ) * absoluteLogHeight x := by
   intro F _ _ x
   have h := IsUnitAbsMulHeightTheory.affineHeightEqLogHeight_3 (RingHom.id F) x
   have hd : (Module.finrank ℚ F : ℝ) ≠ 0 := by
@@ -204,7 +204,7 @@ theorem heightEqFinrank_2 : ∀ (F : Type) [Field F] [NumberField F] (x : F),
   field_simp
 
 theorem affineHeightIdentity_2 : ∀ (E F : Type) [Field E] [Field F] [CharZero E] [CharZero F]
-    (φ : E →+* F) (x : E), affineHeightImpl (φ x) = affineHeightImpl x := by
+    (φ : E →+* F) (x : E), absoluteLogHeight (φ x) = absoluteLogHeight x := by
   intro E F _ _ _ _ φ x
   by_cases hx : IsIntegral ℚ x
   · let _ : FiniteDimensional ℚ ℚ⟮x⟯ := adjoin.finiteDimensional hx
@@ -216,7 +216,7 @@ theorem affineHeightIdentity_2 : ∀ (E F : Type) [Field E] [Field F] [CharZero 
     rw [h1, h2]
   · have sumSubtypeAddSumSubtype_2 : ¬ IsIntegral ℚ (φ x) := fun h =>
       hx ((isIntegral_algHom_iff φ.toRatAlgHom φ.injective).mp h)
-    unfold affineHeightImpl absLogHeight₁ absMulHeight₁
+    unfold absoluteLogHeight absLogHeight₁ absMulHeight₁
     rw [dif_neg hx, dif_neg sumSubtypeAddSumSubtype_2]
 
 theorem heightDistinct : ∀ (E F : Type) [Field E] [Field F] [NumberField E] [NumberField F]

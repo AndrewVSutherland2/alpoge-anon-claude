@@ -217,12 +217,12 @@ theorem maxBound_33 (m : ℕ) (hm : 2 ≤ m) (D : ℕ)
   set ι := Int.castRingHom ℚ
   have hdm : (φ.map ι).natDegree = φ.natDegree :=
     natDegree_map_eq_of_injective (RingHom.injective_int _) φ
-  have hConstantCoeffEqZero : φ ≠ 0 := by
+  have argumentInProof_407 : φ ≠ 0 := by
     rintro rfl
     exact hsq.1.ne_zero (Polynomial.map_zero ι)
   have hdegImpl : φ.natDegree = m + 1 ∨ φ.natDegree = m := by
     rcases hsq.2 with h | h <;> rw [hdm] at h <;> omega
-  have expInProof_149 : (1 : ℤ) ≤ H := (Int.one_le_abs (leadingCoeff_ne_zero.mpr hConstantCoeffEqZero)).trans (hH _)
+  have expInProof_149 : (1 : ℤ) ≤ H := (Int.one_le_abs (leadingCoeff_ne_zero.mpr argumentInProof_407)).trans (hH _)
   have hφc : ∀ i, m + 1 < i → φ.coeff i = 0 := fun i hi =>
     coeff_eq_zero_of_natDegree_lt (by omega)
   have hfc : ∀ i, |f.coeff i| ≤ ((m : ℤ) + 1) * H := by
@@ -286,13 +286,13 @@ theorem maxBound_33 (m : ℕ) (hm : 2 ≤ m) (D : ℕ)
         rw [eNNReal_17, coeff_derivative]
         have : φ.coeff (m + 1) ≠ 0 := by
           rw [← h]
-          exact leadingCoeff_ne_zero.mpr hConstantCoeffEqZero
+          exact leadingCoeff_ne_zero.mpr argumentInProof_407
         exact mul_ne_zero this (by positivity)
       · right
         rw [finitePlaceLog_9, derivativeEqCoeff_3]
         have : φ.coeff m ≠ 0 := by
           rw [← h]
-          exact leadingCoeff_ne_zero.mpr hConstantCoeffEqZero
+          exact leadingCoeff_ne_zero.mpr argumentInProof_407
         simpa using this
     have := resultantNeZero_13 _ _ m (natDegree_map_le.trans hfd)
       (natDegree_map_le.trans hgd) hcop hcoefImpl

@@ -1,8 +1,8 @@
 import P.AbcPolynomialMethod.AbcStatements.JumpBaseBound
 import P.AbcPolynomialMethod.AbcStatements.SharpInequalityAtTowerCondition
 
-namespace Arithmetic.WittVectorMethod.LamIdentityAbcStatementCondition
-open AbcStatement Arithmetic.E.LamIdentityAbcStatementCondition Arithmetic.E.MonicCondition Arithmetic.V.UniformlyEncardCondition
+namespace Arithmetic.WittVectorMethod.ConstantTowerBounds
+open AbcStatement Arithmetic.E.ConstantTowerBounds Arithmetic.E.MonicCondition Arithmetic.V.UniformlyEncardCondition
 
 theorem monicConditionLePow (S N : ℕ) : inlInProof_14 S N + 1 ≤ (N + 1) ^ 2 ^ S := by
   induction S generalizing N with
@@ -269,7 +269,7 @@ theorem towerBoundInProof_37 (d n : ℕ) : jumpBaseBound d n ≤ tower (100 * (d
   rw [e]
   exact (le_trans h (monotoneTower (0 + (96 * d + 21) + 2) (by omega))).trans (towerBoundInProof_29 _ _ _)
 
-end Arithmetic.WittVectorMethod.LamIdentityAbcStatementCondition
+end Arithmetic.WittVectorMethod.ConstantTowerBounds
 
 theorem Arithmetic.WittVectorMethod.abcStatement : AbcStatement.SharpInequalityAtTowerCondition_2 := fun d n F _ _ hF x h0 h1 =>
-  (abcStatementSharpInequalityAt_5 d n F hF x h0 h1).trans (add_le_add le_rfl (Nat.cast_le.2 (LamIdentityAbcStatementCondition.towerBoundInProof_37 d n)))
+  (abcStatementSharpInequalityAt_5 d n F hF x h0 h1).trans (add_le_add le_rfl (Nat.cast_le.2 (ConstantTowerBounds.towerBoundInProof_37 d n)))

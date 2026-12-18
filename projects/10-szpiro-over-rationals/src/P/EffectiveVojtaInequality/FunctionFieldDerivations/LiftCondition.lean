@@ -12,21 +12,21 @@ open MvPolynomial
 open Arithmetic.WittVectorMethod.NumberFieldSide (supportCoeff supportCoeffBound_2 supportCoeffIdentity supportCoeffEqOne supportCoeffLeNatAbs)
 open Arithmetic.V.MvPolynomialPolynomialRootClsData (derivationIdentity_60 derivationMemIntermediateField intermediateFieldAdjoin_12)
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   have hle : ∀ c, c ≤ G c := fun c =>
     (Nat.le_add_right c 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 c))
   induction n generalizing b with
   | zero => rfl
   | succ n ih => exact (hle b).trans (by rw [Function.iterate_succ_apply]; exact ih _)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j)
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j)
     (hb : b ≤ b') : G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   calc G^[i] b ≤ G^[i] b' := hG.1.iterate i hb
     _ ≤ G^[k] (G^[i] b') := bLePow_3 hG k _
     _ = G^[i + k] b' := by rw [add_comm, Function.iterate_add_apply]
 
-private theorem powBoundInProof_321 {G : ℕ → ℕ} (hG : ValuationCondition G) {n t : ℕ} (hn : n ≤ t) : (n + 1) * t ≤ G t :=
+private theorem powBoundInProof_321 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {n t : ℕ} (hn : n ≤ t) : (n + 1) * t ≤ G t :=
   calc (n + 1) * t ≤ (t + 2) ^ 2 := by nlinarith
     _ ≤ (t + 2) ^ (t + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G t := hG.2 t

@@ -11,7 +11,7 @@ variable {R : Type} [CommRing R] {A : Subring R} {M M' N N' : FlipCondition n R}
 def subringInProof_86 (A : Subring R) : Subring (FlipCondition n R) := (A.subtype.mapMatrix : FlipCondition n A →+* FlipCondition n R).range
 theorem subringIff_6 : M ∈ subringInProof_86 A ↔ ∀ i j, M i j ∈ A :=
   ⟨fun ⟨M', e⟩ i j => e ▸ (M' i j).2, fun h => ⟨of fun i j => ⟨_, h i j⟩, rfl⟩⟩
-theorem leAntisymmSubmoduleSystemEq {a : R} (h : a ∈ A) (k : M ∈ subringInProof_86 A) : a • M ∈ subringInProof_86 A := subringIff_6.2 fun i j => mul_mem h (subringIff_6.1 k i j)
+theorem smul_mem_matrixSubring {a : R} (h : a ∈ A) (k : M ∈ subringInProof_86 A) : a • M ∈ subringInProof_86 A := subringIff_6.2 fun i j => mul_mem h (subringIff_6.1 k i j)
 theorem mMemSubring (γ : TopSubringTopEquivLeftInvEqRightData H A) (h : M ∈ G H Λ A) : M ∈ subringInProof_86 A := subringIff_6.2 (Decompositions.aMembership_3 γ.d.two h)
 variable (A v) in
 def submonoidEnd_2 (M N : FlipCondition n R) : Prop := v⁻¹.1 • (M - N) ∈ subringInProof_86 A
@@ -20,7 +20,7 @@ theorem submonoidEnd_2.mul (h : submonoidEnd_2 A v M N) (h' : submonoidEnd_2 A v
   convert add_mem (mul_mem h a) (mul_mem b h') using 1
   rw [submonoidEnd_2, smul_mul_assoc, mul_smul_comm, ← smul_add, sub_mul, mul_sub, sub_add_sub_cancel]
 theorem submonoidEnd_2.integrableGtNorm (h : submonoidEnd_2 A v M N) (a : v.1 ∈ A) (b : N ∈ subringInProof_86 A) : M ∈ subringInProof_86 A := by
-  simpa [smul_smul] using add_mem (leAntisymmSubmoduleSystemEq a h) b
+  simpa [smul_smul] using add_mem (smul_mem_matrixSubring a h) b
 theorem submonoidEnd_2.cjImpl (h : submonoidEnd_2 A v M N) {k k' : FlipCondition n R} (a : k ∈ subringInProof_86 A) (b : k' ∈ subringInProof_86 A) : submonoidEnd_2 A v (k * M * k') (k * N * k') := by
   convert mul_mem (mul_mem a h) b using 1
   rw [submonoidEnd_2, mul_smul_comm, smul_mul_assoc, mul_sub, sub_mul]

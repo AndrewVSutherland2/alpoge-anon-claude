@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -54,4 +54,4 @@ theorem tangentInProof_2 : TangentSmoothEtaleChartCondition := by
     simp only [LinearIndependentAevalCondition, ← h3, ← h4, ← h6Impl, h5, h7]
     exact and_congr Iff.rfl (and_congr h1 (and_congr h2 Iff.rfl))
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

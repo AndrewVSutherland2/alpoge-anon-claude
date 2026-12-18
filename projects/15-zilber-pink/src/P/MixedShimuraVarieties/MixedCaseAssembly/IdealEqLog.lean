@@ -56,10 +56,10 @@ theorem countableDetIdentity_2 {κ : Type} [Fintype κ] (x : κ → ℂ) : Count
   exact (Set.countable_range fun p : κ × κ => x p.2 / x p.1).mono (by rintro _ ⟨a, b, e⟩; exact ⟨(a, b), e.symm⟩)
 
 theorem monoDepGt (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (y₀ : SubgroupZModSpanIdentityDerivation) (sumMemMap : SubMembershipIsFormCondition) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (aevalEqZero : SubgroupZModSubmoduleCondition) (sg : StarRingEndNcardCondition) (finsuppAntidiagIffDegree : ModelSubmoduleSubmoduleCondition) (addBoundLieClosure : AlgebraicNumbersCondition_3) (rel : InfinitePlaceSubfieldCondition)
-    (finsuppStrictBound : InfinitePlaceSubmoduleCondition) (al : MatrixOptCondition) : InfinitePlaceSubgroupZModCondition_2 := by
+    (argumentInProof_399 : InfinitePlaceSubmoduleCondition) (al : MatrixOptCondition) : InfinitePlaceSubgroupZModCondition_2 := by
   intro S g
-  refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (al g) (finsuppStrictBound g)) (PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree g) (PrimesPminLogPminData.depGt (rel g) (a.b.conjInProof_8 g)))) ?_
-  rintro M M0 ⟨⟨al, finsuppStrictBound⟩, finsuppAntidiagIffDegree, rel, mu⟩ h3 f b l x₁ n₁ u
+  refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (al g) (argumentInProof_399 g)) (PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree g) (PrimesPminLogPminData.depGt (rel g) (a.b.conjInProof_8 g)))) ?_
+  rintro M M0 ⟨⟨al, argumentInProof_399⟩, finsuppAntidiagIffDegree, rel, mu⟩ h3 f b l x₁ n₁ u
   have bs := fun D => ((S.C D).base M M0 h3).1
   have L := (l1 g b.r b.B).2
   obtain ⟨𝔭, p1, p2⟩ := (a.l.extInProof_3 g b.r).2.1
@@ -202,15 +202,15 @@ theorem monoDepGt (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonica
           (Subfield.subset_closure ⟨k, i.2, rfl⟩)))), rfl⟩ ((ev p).trans (mul_eq_zero_of_right _ z))
       exact (mul_eq_zero.1 ((ev w).symm.trans this)).resolve_left (pow_ne_zero _ (inv_ne_zero hk))
     have hCountableRange := al b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)
-    have evalEqFderiv := (finsuppStrictBound b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
-    have statement_eq_proof_type : ∀ x z x', submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' → submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
+    have evalEqFderiv := (argumentInProof_399 b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
+    have argumentInProof_159 : ∀ x z x', submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' → submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
       ⟨⟨d.1.1.1, by simpa using sub_mem c.2.1.2 d.2.1.2⟩, d.1.2.1, by simpa using sub_mem c.2.2.2.1.2 d.2.2.2.1.2⟩
     obtain ⟨_, ⟨x', d, x, w, rfl⟩, hZImpl⟩ := evalEqFderiv _ {Z | ∃ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'}, ∃ x, submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' ∧ Z = fixedFieldMemIcc M (submoduleSubmodule l x)} s0
       ((Set.countable_range fun q : SiegelModularVarieties.submoduleAddSubmonoid (g + b.r) × memPts b.B.E.n =>
         fixedFieldMemIcc M {x | submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x (valuationStrictBound (B := b.B.up h) q.1 q.2 p')}).mono (by
           rintro _ ⟨_, ⟨γ, -, δ, -, p₀, e, rfl⟩, x, w, rfl⟩
           rw [show p₀ = p' from e] at w
-          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨statement_eq_proof_type x z _ w, w.move l1⟩)⟩))
+          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨argumentInProof_159 x z _ w, w.move l1⟩)⟩))
       (by rintro _ ⟨_, -, x, w, rfl⟩; exact (hCountableRange l x w.1 u).1.1) fun w hw => by
         obtain ⟨c1, -, x, c, x', d, q⟩ := hAlgOfSize w hw
         obtain ⟨w₀, e, o, -⟩ := xMembership_5 a (Set.singleton_subset_iff.2 c1) c

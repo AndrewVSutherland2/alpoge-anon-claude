@@ -36,14 +36,14 @@ theorem subfieldIdentity_7 (s : PrimeFieldClosure p) : elimBoundMembership b a c
   · rw [inv_smul_eq_iff.2 e.symm, onePointEqC, onePointEqC]
 
 section DerivationParCondition
-variable {a b c} {N : MatrixZModCondition M} (ha : N.DifferentiableOnIccCondition a) (hb : N.DifferentiableOnIccCondition b) (hc : N.DifferentiableOnIccCondition c) (s : OnePoint (PrimeFieldClosure p))
+variable {a b c} {N : OppositeFiltrationPair M} (ha : N.PairingsCancelOnSteps a) (hb : N.PairingsCancelOnSteps b) (hc : N.PairingsCancelOnSteps c) (s : OnePoint (PrimeFieldClosure p))
 include ha hb hc
-private theorem subfieldIffTopMem : ∀ v ∈ onePointZMod_3 p, N.DifferentiableOnIccCondition (onePointZMod_8 a b c v) :=
+private theorem subfieldIffTopMem : ∀ v ∈ onePointZMod_3 p, N.PairingsCancelOnSteps (onePointZMod_8 a b c v) :=
   subfieldIff_4.2 ⟨by rwa [subfieldEqA], by rwa [subfieldEqB], by rwa [onePointEqC]⟩
-theorem topKeep : N.DifferentiableOnIccCondition (elimBoundMembership a b c s) := onePointLab p _ _ s N.topInProof (subfieldIffTopMem ha hb hc)
+theorem topKeep : N.PairingsCancelOnSteps (elimBoundMembership a b c s) := onePointLab p _ _ s N.isOpposite (subfieldIffTopMem ha hb hc)
 theorem keepSumIdentityEq : elimBoundMembership a b (c ⊞₂ N.up) s = elimBoundMembership a b c s ⊞₂ N.up := by
   classical
-  have keep := sumIdentity_6 p _ _ s N.topInProof (subfieldIffTopMem ha hb hc) fun v => if v = ∞ then 1 else 0
+  have keep := sumIdentity_6 p _ _ s N.isOpposite (subfieldIffTopMem ha hb hc) fun v => if v = ∞ then 1 else 0
   rw [Finset.sum_ite_eq', ite_eq_left (by simp [onePointZMod_3]), one_smul] at keep
   refine (rangeConditionOnePointEq p _ _ _ _ (subfieldIff_4.2 ⟨?_, ?_, ?_⟩)).trans keep
   · rw [subfieldEqA, subfieldEqA, ite_eq_right (OnePoint.coe_ne_infty _), RadialMetricAction.valueEqZero_3, boxEqTop]

@@ -38,7 +38,7 @@ private lemma univEraseNotMem (o : Fin (r + 1)) (b : B) :
 
 end EtaleCoordinates
 
-theorem boundedDegreeEqUnivErase {G : ℕ → ℕ} (hG : ValuationCondition G) {k : Type} [Field k] [NumberField k]
+theorem boundedDegreeEqUnivErase {G : ℕ → ℕ} (hG : IsGrowthFunction G) {k : Type} [Field k] [NumberField k]
     {θ : k} {g : ℕ} (hμ : ∃ μ : MvPolynomial Unit ℤ, μ ≠ 0 ∧ Bounded g μ ∧ aeval (fun _ => θ) μ = 0)
     (qs : MvPolynomial (Option (Fin (r + 1))) ℤ) (hq : Bounded g qs) {e : ℕ} (he : e ≤ g)
     (hr : r + 1 ≤ g) {F : Type} [Field F] [NumberField F] [Algebra k F] (ζ : Fin (r + 1) → F)

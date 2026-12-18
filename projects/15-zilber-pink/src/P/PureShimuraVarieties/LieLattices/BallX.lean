@@ -50,7 +50,7 @@ structure filterPadicAlgCl (W : ℤ → CoeffConstantZeroCondition D.n) : Prop w
   anti : Antitone W
   topIdentity : ∃ b, W b = ⊥ ∧ W (-b) = ⊤
   colIdentity : ∀ b c, ∀ x ∈ W b, ∀ x' ∈ W c, colIdentity D ℚ x x' ∈ W (b + c)
-  dual : ∀ b x, x ∈ W (-b) ↔ ∀ x' ∈ W (b + 1), x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x' = 0
+  dual : ∀ b x, x ∈ W (-b) ↔ ∀ x' ∈ W (b + 1), x ⬝ᵥ killingMatrix D.L ℚ *ᵥ x' = 0
 structure InjInjectivePadicValNatData (W : ℤ → CoeffConstantZeroCondition D.n) (y H : MatrixMvPolynomialCondition D.n ℝ) (f : ℤ →₀ MatrixMvPolynomialCondition D.n ℝ) : Prop where
   mem : y ∈ D.X ∧ H ∈ D.pp y
   grImpl : ∀ b, ∀ x ∈ submoduleInProof_2 (W b), colIdentity D ℝ H x - (b : ℝ) • x ∈ submoduleInProof_2 (W (b + 1))

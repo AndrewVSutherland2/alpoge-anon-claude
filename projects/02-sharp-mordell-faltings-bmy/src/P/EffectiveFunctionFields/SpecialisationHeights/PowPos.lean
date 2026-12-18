@@ -4,54 +4,54 @@ import P.EffectiveFunctionFields.SpecialisationHeights.Height
 namespace Arithmetic.MilnorWood.Cone.SystemIterateTheory
 open Arithmetic.V.EffectiveForm
 
-private theorem bStrictBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+private theorem bStrictBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b; omega
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (i b : ℕ) : b ≤ G^[i] b := by
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (i b : ℕ) : b ≤ G^[i] b := by
   induction i with
   | zero => exact le_rfl
   | succ i ih => rw [Function.iterate_succ_apply']; exact ih.trans (bStrictBound_2 hG _).le
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
   exact hG.1.iterate i (hb.trans (bLePow hG k b'))
 
-private theorem xLePow_4 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) : x ≤ G^[j] b :=
+private theorem xLePow_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) : x ≤ G^[j] b :=
   hx.trans (powBoundInProof_6 hG hij le_rfl)
 
-private theorem powBoundInProof_1117 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b + 2) (hy : y ≤ G^[i] b + 2) :
+private theorem powBoundInProof_1117 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b + 2) (hy : y ≤ G^[i] b + 2) :
     x ^ y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact ((Nat.pow_le_pow_left hx y).trans (Nat.pow_le_pow_right (by omega) hy)).trans (hG.2 _)
 
-private theorem derivIdealSheafIterate_pow_le {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private theorem pow_le_iterate_succ {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x ^ y ≤ G^[i + 1] b := powBoundInProof_1117 hG (by omega) (by omega)
 
-private theorem mulLeMax {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private theorem mulLeMax {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x * y ≤ G^[i + 1] b :=
   le_trans (by nlinarith [Nat.mul_le_mul hx hy]) (powBoundInProof_1117 hG (i := i) (b := b) (y := 2) le_rfl (by omega))
 
-private theorem add_memInProof {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private theorem add_memInProof {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b :=
   le_trans (by nlinarith) (powBoundInProof_1117 hG (i := i) (b := b) (y := 2) le_rfl (by omega))
 
-private theorem factorialLeExp {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x : ℕ} (hx : x ≤ G^[i] b) :
+private theorem factorialLeExp {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x : ℕ} (hx : x ≤ G^[i] b) :
     x.factorial ≤ G^[i + 1] b :=
-  x.factorial_le_pow.trans (derivIdealSheafIterate_pow_le hG hx hx)
+  x.factorial_le_pow.trans (pow_le_iterate_succ hG hx hx)
 
-private theorem powBoundInProof_4 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
+private theorem powBoundInProof_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hG.1 hx
 
-private theorem addBound_731 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : ℕ} (hs : 1 ≤ s) : s + 5 ≤ G s := by
+private theorem addBound_731 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s : ℕ} (hs : 1 ≤ s) : s + 5 ≤ G s := by
   refine le_trans ?_ (hG.2 s)
   have h2 : (s + 2) ^ 2 ≤ (s + 2) ^ (s + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith
 
-theorem powPos_12 {G : ℕ → ℕ} (hG : ValuationCondition G) {Q : System} {s n i : ℕ} (hQ : Q.CardNatAbsCondition s) (hn : n ≤ s)
+theorem powPos_12 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {Q : System} {s n i : ℕ} (hQ : Q.CardNatAbsCondition s) (hn : n ≤ s)
     (hi : i ≤ (n + 3) * Q.W) (hW : 0 < Q.W) :
     0 < (s * ((n + 5) * Q.E + 1) * Q.existsLogCard s + (n + 5) * Q.E + 1) * Q.W ∧
     0 < (s * ((n + 5) * Q.E + 1) * Q.existsLogCard s + i) * Q.W ∧
@@ -71,7 +71,7 @@ theorem powPos_12 {G : ℕ → ℕ} (hG : ValuationCondition G) {Q : System} {s 
   set lv := Q.existsLogCard s with hlv
   have decayLog : s + 5 ≤ G^[1] s := addBound_731 hG hs1
   have l1 : ∀ x, x ≤ s + 5 → x ≤ G^[1] s := fun x hx => hx.trans decayLog
-  have hA1 : (Q.N + 1) ^ (s + 1) ≤ G^[2] s := derivIdealSheafIterate_pow_le hG (l1 _ (by omega)) (l1 _ (by omega))
+  have hA1 : (Q.N + 1) ^ (s + 1) ≤ G^[2] s := pow_le_iterate_succ hG (l1 _ (by omega)) (l1 _ (by omega))
   have hA2 : (Q.N + 1) ^ (s + 1) * (s + 1) ≤ G^[3] s := mulLeMax hG hA1 (xLePow_4 hG (l1 _ (by omega)) (by norm_num))
   have hA3 : ((Q.N + 1) ^ (s + 1) * (s + 1)).factorial ≤ G^[4] s := factorialLeExp hG hA2
   have hL : lv ≤ G^[5] s := mulLeMax hG (xLePow_4 hG (l1 _ (by omega)) (by norm_num)) hA3

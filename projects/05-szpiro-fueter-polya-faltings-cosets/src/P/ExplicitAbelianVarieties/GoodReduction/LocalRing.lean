@@ -21,7 +21,7 @@ theorem AevalIdentityCondition.algebraMapEqA_7 (h : AevalIdentityCondition C P u
     rw [Affine.specIdentity_7, ← C.comp, ← Category.assoc, ← h]
     exact Over.w P)
 
-theorem AevalIdentityCondition.isomorphicImpl (h : AevalIdentityCondition C P u) (h' : AevalIdentityCondition C P v) : u = v :=
+theorem AevalIdentityCondition.unique (h : AevalIdentityCondition C P u) (h' : AevalIdentityCondition C P v) : u = v :=
   Affine.wIdentity_13 C.ι (h.symm.trans h')
 
 theorem AevalIdentityCondition.eq (h : AevalIdentityCondition C P u) (h' : AevalIdentityCondition C Q u) : P = Q :=
@@ -119,8 +119,8 @@ theorem AevalIdentityCondition.mul {J : Ideal R} (hJImpl : ∀ x ∈ J, ∀ y �
   rw [_root_.one_mul] at e₂
   obtain ⟨W, hW⟩ := (ho.congr e₁.symm).lift surjectiveMulVec nil
   refine ⟨_, (hW.map _ s₃).congr e₃, fun x => ?_⟩
-  rw [hu.isomorphicImpl ((hW.map _ s₀).congr e₀), ho.isomorphicImpl ((hW.map _ s₁).congr e₁),
-    hvImpl.isomorphicImpl ((hW.map _ s₂).congr e₂)]
+  rw [hu.unique ((hW.map _ s₀).congr e₀), ho.unique ((hW.map _ s₁).congr e₁),
+    hvImpl.unique ((hW.map _ s₂).congr e₂)]
   exact hσ _
 
 theorem AevalIdentityCondition.pow {J : Ideal R} (hJImpl : ∀ x ∈ J, ∀ y ∈ J,
@@ -167,12 +167,12 @@ theorem pEqOne [IsProper G.hom] [IsLocalRing R] {n : ℕ} (hn : IsUnit (n : R))
     (Submodule.fg_span (Set.finite_range _)) (Ideal.span_le.2 (by
       rintro _ ⟨l, rfl⟩
       have := hw' ((C j).x l)
-      rw [hw.isomorphicImpl h₁, sub_self, ← map_natCast π, eq_comm, (hn.map π).mul_right_eq_zero,
+      rw [hw.unique h₁, sub_self, ← map_natCast π, eq_comm, (hn.map π).mul_right_eq_zero,
         sub_eq_zero] at this
       exact Ideal.Quotient.eq.1 this)) (Ideal.span_le.2 (by
       rintro _ ⟨l, rfl⟩
       rw [IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top]
-      exact Ideal.Quotient.eq.1 (RingHom.congr_fun ((hu.map _ rfl).isomorphicImpl ho') _)))
+      exact Ideal.Quotient.eq.1 (RingHom.congr_fun ((hu.map _ rfl).unique ho') _)))
   exact hu.eq ((RingHom.ext fun x => sub_eq_zero.1 ((bot ▸ mem x :) : _ ∈ (⊥ : Ideal R)) : u = o) ▸
     ho)
 
@@ -200,16 +200,16 @@ def NumberFieldCondition_19 : Prop :=
   ∀ (K : intermediateFieldInProof_5) [NumberField K] (A : OverSpecGrpData K) (w : heightOneSpectrum_2 K),
   SmoothModelIsProperCondition_2 A w → RangePointsCondition A w
 
-noncomputable def abc_and_logarithmicRadicalBound {p : ℕ} [Fact p.Prime] (e : AlgebraicClosureCarrier →+* PadicAlgCl p) :
+noncomputable def padicEmbeddingValuationSubring {p : ℕ} [Fact p.Prime] (e : AlgebraicClosureCarrier →+* PadicAlgCl p) :
     ValuationSubring AlgebraicClosureCarrier :=
   ((NormedField.valuation (K := PadicAlgCl p)).comap e).valuationSubring
 
-theorem abcAndLogarithmicRadicalBoundIffIs {p : ℕ} [Fact p.Prime] {e : AlgebraicClosureCarrier →+* PadicAlgCl p} {z : AlgebraicClosureCarrier} :
-    z ∈ abc_and_logarithmicRadicalBound e ↔ ‖e z‖ ≤ 1 := Iff.rfl
+theorem mem_padicEmbeddingValuationSubring_iff {p : ℕ} [Fact p.Prime] {e : AlgebraicClosureCarrier →+* PadicAlgCl p} {z : AlgebraicClosureCarrier} :
+    z ∈ padicEmbeddingValuationSubring e ↔ ‖e z‖ ≤ 1 := Iff.rfl
 
 private theorem isLocalRingIffNorm {p : ℕ} [Fact p.Prime] {e : AlgebraicClosureCarrier →+* PadicAlgCl p}
-    {z : abc_and_logarithmicRadicalBound e} :
-    z ∈ IsLocalRing.maximalIdeal (abc_and_logarithmicRadicalBound e) ↔ ‖e z‖ < 1 :=
+    {z : padicEmbeddingValuationSubring e} :
+    z ∈ IsLocalRing.maximalIdeal (padicEmbeddingValuationSubring e) ↔ ‖e z‖ < 1 :=
   Valuation.mem_maximalIdeal_iff _ _
 
 omit [NumberField K] in
@@ -263,12 +263,12 @@ theorem powOneAlgebraMap : NumberFieldCondition_19 := by
   have hw : w = PlaceImpl.heightOneSpectrum_5 (E.e.comp (algebraMap K AlgebraicClosureCarrier)) := by
     ext z
     exact E.above z
-  let a : localRingImpl w →+* abc_and_logarithmicRadicalBound E.e :=
+  let a : localRingImpl w →+* padicEmbeddingValuationSubring E.e :=
     ((algebraMap K AlgebraicClosureCarrier).comp (localRingImpl w).subtype).codRestrict _ fun z =>
     (PlaceImpl.valuationIffNorm (E.e.comp (algebraMap K AlgebraicClosureCarrier))).1 (hw ▸ z.2)
-  let ρ : abc_and_logarithmicRadicalBound E.e →+* abc_and_logarithmicRadicalBound E.e :=
-    ((g.1 : AlgebraicClosureCarrier →+* AlgebraicClosureCarrier).comp (abc_and_logarithmicRadicalBound E.e).subtype).codRestrict _ fun z => by
-    simpa using add_mem (abcAndLogarithmicRadicalBoundIffIs.2 (hg z z.2).le) z.2
+  let ρ : padicEmbeddingValuationSubring E.e →+* padicEmbeddingValuationSubring E.e :=
+    ((g.1 : AlgebraicClosureCarrier →+* AlgebraicClosureCarrier).comp (padicEmbeddingValuationSubring E.e).subtype).codRestrict _ fun z => by
+    simpa using add_mem (mem_padicEmbeddingValuationSubring_iff.2 (hg z z.2).le) z.2
   have hρ : ρ.comp a = a := RingHom.ext fun z => Subtype.ext (g.2 _ z.1.2)
   obtain ⟨j, ⟨inj, surjectiveMulVec⟩, nat⟩ := bijectiveEqSubtype φ (a := a) rfl
   obtain ⟨x, hx⟩ := surjectiveMulVec P.overSpec_3

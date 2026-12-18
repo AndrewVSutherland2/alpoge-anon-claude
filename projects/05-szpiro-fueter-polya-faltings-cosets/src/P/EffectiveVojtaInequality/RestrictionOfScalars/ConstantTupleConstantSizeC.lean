@@ -37,8 +37,8 @@ theorem addBound_198 {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ
   haveI : Nonempty (PrimePowerModules.WittCoordinatePolynomials.elimInr dep) := by
     obtain ⟨l⟩ := hNeInProof
     exact ⟨⟨(l, 0), (hDepPos_3 l).1⟩⟩
-  have hb1 : 1 ≤ subgroupEquivEval dep := Fintype.card_pos
-  have hbkImpl : subgroupEquivEval dep ≤ a ^ 2 := by
+  have hb1 : 1 ≤ coordIndexCount dep := Fintype.card_pos
+  have hbkImpl : coordIndexCount dep ≤ a ^ 2 := by
     have h := Fintype.card_le_of_injective
       (fun β : PrimePowerModules.WittCoordinatePolynomials.elimInr dep => (β.1.1, (⟨β.1.2, lt_of_lt_of_le β.2 (hDepPos_3 β.1.1).2⟩ : Fin n)))
       (by
@@ -47,33 +47,33 @@ theorem addBound_198 {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ
         obtain ⟨rfl, rfl⟩ := h
         rfl)
     rw [Fintype.card_prod, Fintype.card_fin] at h
-    calc subgroupEquivEval dep ≤ Fintype.card ι * n := h
+    calc coordIndexCount dep ≤ Fintype.card ι * n := h
       _ ≤ a * a := Nat.mul_le_mul hι hn
       _ = a ^ 2 := (sq a).symm
   have hordImpl : ∀ β : PrimePowerModules.WittCoordinatePolynomials.elimInr dep, PrimePowerModules.WittCellGeometry.fIff dep β + 1 ≤ n :=
     fun β => lt_of_lt_of_le β.2 (hDepPos_3 β.1.1).2
-  obtain ⟨hε0, hSubMemPow, hDep_5, polynomialInProof_120⟩ := maxNonneg.2 (subgroupEquivEval dep) k hk
-  obtain ⟨hC0Impl, -⟩ := maxNonneg.1 (subgroupEquivEval dep) hb1
-  obtain ⟨-, hN, hAF, hFInProof_2, hIntermediateFieldIdentity_2⟩ := hnum (subgroupEquivEval dep) n k hb1 hn1 hk
-  have hA1 : 1 ≤ maxSqrt (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k) := (hnum (subgroupEquivEval dep) n k hb1 hn1 hk).1
+  obtain ⟨hε0, hSubMemPow, hDep_5, polynomialInProof_120⟩ := maxNonneg.2 (coordIndexCount dep) k hk
+  obtain ⟨hC0Impl, -⟩ := maxNonneg.1 (coordIndexCount dep) hb1
+  obtain ⟨-, hN, hAF, hFInProof_2, hIntermediateFieldIdentity_2⟩ := hnum (coordIndexCount dep) n k hb1 hn1 hk
+  have hA1 : 1 ≤ maxSqrt (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k) := (hnum (coordIndexCount dep) n k hb1 hn1 hk).1
   obtain ⟨hA, hvImpl, par⟩ := cardMulNonneg (PrimePowerModules.WittCoordinatePolynomials.elimInr dep) (PrimePowerModules.WittCellGeometry.fIff dep) n
-    (minMax_2 (subgroupEquivEval dep) k) hε0 hDep_5 hn1 hordImpl
-  have core := depCondition_3 G.depDepIdentity dep n k hNeInProof hDepPos_3 hk (maxInProof_15 (subgroupEquivEval dep)) (minMax_2 (subgroupEquivEval dep) k) hε0 hC0Impl (hzeroDep_2 dep) hSubMemPow hDep_5 polynomialInProof_120
-    (maxSqrt (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k)) (maxSqrt_2 (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k))
-    (maxMaxSqrt (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k)) (maxMaxSqrt_2 (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k)) hA hvImpl par
-  have hmono : (comparisonConstant (subgroupEquivEval dep) n k : ℝ) ≤ comparisonConstant (a ^ 2) a k := by
+    (minMax_2 (coordIndexCount dep) k) hε0 hDep_5 hn1 hordImpl
+  have core := depCondition_3 G.depDepIdentity dep n k hNeInProof hDepPos_3 hk (maxInProof_15 (coordIndexCount dep)) (minMax_2 (coordIndexCount dep) k) hε0 hC0Impl (hzeroDep_2 dep) hSubMemPow hDep_5 polynomialInProof_120
+    (maxSqrt (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k)) (maxSqrt_2 (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k))
+    (maxMaxSqrt (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k)) (maxMaxSqrt_2 (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k)) hA hvImpl par
+  have hmono : (comparisonConstant (coordIndexCount dep) n k : ℝ) ≤ comparisonConstant (a ^ 2) a k := by
     exact_mod_cast leAddLeftPosOfNeZero _ _ _ _ _ _ hbkImpl hn le_rfl
-  refine ⟨⟨maxSqrt (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k), minMax_2 (subgroupEquivEval dep) k, hA, hε0⟩, hAF.trans hmono, hSubMemPow, ?_, ?_, ?_⟩
-  · show minMax_2 (subgroupEquivEval dep) k / maxSqrt (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k) ≤ 1
+  refine ⟨⟨maxSqrt (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k), minMax_2 (coordIndexCount dep) k, hA, hε0⟩, hAF.trans hmono, hSubMemPow, ?_, ?_, ?_⟩
+  · show minMax_2 (coordIndexCount dep) k / maxSqrt (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k) ≤ 1
     rw [div_le_one hA]
     linarith
-  · show 1 ≤ (comparisonConstant (a ^ 2) a k : ℝ) * (minMax_2 (subgroupEquivEval dep) k / maxSqrt (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k))
+  · show 1 ≤ (comparisonConstant (a ^ 2) a k : ℝ) * (minMax_2 (coordIndexCount dep) k / maxSqrt (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k))
     exact hN.trans (mul_le_mul_of_nonneg_right hmono (div_pos hε0 hA).le)
   · intro p _ _ W ζ σ E V y ex un hσ hp
     have hσ' := (hIntermediateFieldIdentity_2.trans hmono).trans hσ
     obtain ⟨hl, hZModIdentity_6⟩ := core p W ζ σ E y ex un hσ' hp
     refine ⟨?_, hZModIdentity_6⟩
-    calc (1 : ℝ) ≤ comparisonConstant (subgroupEquivEval dep) n k * (maxMaxSqrt (subgroupEquivEval dep) n (minMax_2 (subgroupEquivEval dep) k) / 2) := hFInProof_2
+    calc (1 : ℝ) ≤ comparisonConstant (coordIndexCount dep) n k * (maxMaxSqrt (coordIndexCount dep) n (minMax_2 (coordIndexCount dep) k) / 2) := hFInProof_2
       _ ≤ comparisonConstant (a ^ 2) a k * _ := mul_le_mul hmono hl (by positivity) (Nat.cast_nonneg _)
 
 theorem maxSubmoduleBound (M : ℕ) {n n' : ℕ} (h : n ≤ n') : maxSubmodule M n ≤ maxSubmodule M n' := by
@@ -90,11 +90,11 @@ theorem maxSubmodule_3 (st : BirationalData) {T : FinDecDepRulesData} {s : Prime
   have hF : ArithmeticPrimeCondition T s m (maxSubmodule_2 a m) J := powBoundMaxSubmodule G.nonempty_binaryGaussianModel varArithmetic st hH
     (Nat.pow_le_pow_right hQ (by omega)) (le_trans (Nat.cast_le.2 mono) hJImpl)
   have hIntegrableOnEqBy := filterInProof.hxSubmodule filterInProof.atomSup
-  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokRelativeInequalityAt relativeInequalityAtDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
-  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
+  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokAtom atomDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
+  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 atomDistCondition hokAtom cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
+  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup atomDistCondition hokAtom cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
     filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.uniformMordellCountSharpEqRoot relAbsSub
+  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.ruleTerms_spec relAbsSub
   have hJ0Impl : 0 ≤ J := le_trans (Nat.cast_nonneg _) hJImpl
   have hT := hH.wf
   intro M hM hMJ
@@ -152,7 +152,7 @@ theorem cardLeRfl (st : BirationalData) {T : FinDecDepRulesData} {a : ℕ} (hT :
   obtain ⟨hkN, hPowBound_4, hkp, hDifferentiableOnEqPullIff⟩ :=
     eqZeroOrPos_2 T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) p s.N σ hk rfl hSqrtEqSqrtLeSqrt hsN hMinpolyIdentity_5 hCardEqLeAddRight
   refine ⟨p, hp, s.N * σ, hHkillMvPolynomial, hkp, hkN, hPowBound_4, fun y' hy' => ?_⟩
-  obtain ⟨hAlgebraMapNeZero, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
+  obtain ⟨argumentInProof_405, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
   have injectiveAlgebraMap_26 := hR y' hy'
   have hdpImpl := tauArithmeticNonneg T _ J q y e hT hIdealEqBy hV
   intro r hr
@@ -166,7 +166,7 @@ theorem cardLeRfl (st : BirationalData) {T : FinDecDepRulesData} {a : ℕ} (hT :
     have : (0 : ℝ) ≤ T.k := Nat.cast_nonneg _
     linarith
   obtain ⟨hC0Impl, hC⟩ := sumCondition r.pl (fun f => Arithmetic.intLogHeight (y r.z f.ϖ) / J * f.g) T.k (3 * T.k) hlen (by positivity) hc
-  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl hAlgebraMapNeZero hC0Impl hC hValueNonneg_24 hKBound_4
+  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl argumentInProof_405 hC0Impl hC hValueNonneg_24 hKBound_4
   have hRelDepIdentity : 0 < G.relDep s ζ E σ := by
     by_contra h
     push_neg at h
@@ -187,7 +187,7 @@ theorem cardLeRfl (st : BirationalData) {T : FinDecDepRulesData} {a : ℕ} (hT :
     (injectiveAlgebraMap_26 r hr)
   exact ht.trans (add_le_add le_rfl hErrBound)
 
-open ConstantTuple ConstantHAbcStatementCondition in
+open ConstantTuple IntegerCriterionBudgetOfCoprimeBudget in
 theorem leTransConstantSizeC_2 (st : BirationalData) : CardComputableCondition constantTupleConstantSizeC := by
   intro ι κ φ _ _ _ n s k hι hκ hφ hn hnk hs J pl w g τ γ M hJImpl hτ hplImpl hM hMJ
   have hk1Impl : 1 ≤ k := le_trans hn hnk

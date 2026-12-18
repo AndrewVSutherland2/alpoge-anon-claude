@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits NumberField
-open Arithmetic.E (PrimesPminLogPminData PowBoundAddBoundLamSqLeData ContainsSpecialLinearImpl maxInProof_2 maxSubmodule)
+open Arithmetic.E (PrimesPminLogPminData PowBoundAddBoundLamSqLeData IsAdmissibleScale maxInProof_2 maxSubmodule)
 
 structure NumberFieldDepthCountPminData (F : Type) [Field F] [NumberField F] (n Q U p j₀ : ℕ) (J t : ℝ) : Prop where
   hLe_4 : 100 ≤ Q ∧ 0 < n ∧ n ≤ Q ∧ Q ^ 100 ≤ U ∧ (U : ℝ) ^ 60 ≤ t
@@ -52,7 +52,7 @@ def insertRangeSubmodule (S : SubReadSurjReadData A n) (Q U j₀ : ℕ) (J t : �
 structure submoduleInProof_22 (S₀ : PrimesPminLogPminData A.d₀ n) (S : SubReadSurjReadData A n) (b C Q U p j₀ r : ℕ) (J t : ℝ) : Prop where
   par : NumberFieldDepthCountPminData A.F n Q U p j₀ J t
   num : PowBoundAddBoundLamSqLeData S₀ b J t
-  factorialBound : ContainsSpecialLinearImpl n b C S₀.c₀ J t
+  factorialBound : IsAdmissibleScale n b C S₀.c₀ J t
   above : Over S₀ S
   sizes : S₀.sizes = insertRange Q p r J t
   count : 30 * (r + 1) ^ n * (p + 1) ^ n ≤ U

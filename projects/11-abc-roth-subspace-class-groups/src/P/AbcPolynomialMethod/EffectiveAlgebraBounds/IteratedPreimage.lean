@@ -247,7 +247,7 @@ theorem cardLePow {a g m D : ℕ} {G G' : ℕ → ℕ} (hS : MatrixTranslateIsSy
 end CharZeroMvPolynomialCondition_4
 
 open CharZeroMvPolynomialCondition_4 in
-theorem hcardBoundedDegree : LangCondition_4 := by
+theorem hcardBoundedDegree : BoundedAlgebraicRelation := by
   classical
   intro a G G' hS hK g κ K π ι _ _ _ _ _ p T ρ h x hcard hρ hh hx
   have hOneBound_25 : ∀ i, Bounded (g + 1) (ρ i) :=

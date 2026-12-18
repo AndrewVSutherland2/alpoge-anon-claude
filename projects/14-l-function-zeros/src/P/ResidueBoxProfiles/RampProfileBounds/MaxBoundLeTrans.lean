@@ -78,7 +78,7 @@ theorem maxBoundLeTrans {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residue
     {ξ y : FamImpl w (∀ α, ZMod (q α))} {famZMod_39 matrixIndicatorIdentity : ℝ} (rationalPoint_11 : FamilyOperations.RationalPointInProof ξ (sc.G ^ 4) (sc.G ^ 30) famZMod_39)
     (hyR : FamilyOperations.RationalPointInProof y (sc.G ^ 4) (sc.G ^ 30) matrixIndicatorIdentity)
     {primesSubmodule_3 yp : ∀ P : Nat.Primes, (MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n)) → (w.core P).W'.M.F} {coreInProof_107 coreInProof_109 δ₀ : ℝ}
-    (hε : coreInProof_107 + coreInProof_109 ≤ 1 / 2) (hξ : FullImpl.ArithmeticSearchHeightsCondition sc τ' ξ primesSubmodule_3 coreInProof_107) (hy : FullImpl.ArithmeticSearchHeightsCondition sc τ' y yp coreInProof_109)
+    (hε : coreInProof_107 + coreInProof_109 ≤ 1 / 2) (hξ : CoreApproximation.ArithmeticSearchHeightsCondition sc τ' ξ primesSubmodule_3 coreInProof_107) (hy : CoreApproximation.ArithmeticSearchHeightsCondition sc τ' y yp coreInProof_109)
     (hD : sc.ω.EvalGtNcardCondition (1 / 8) fun P =>
       ∀ E : MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E → dist (primesSubmodule_3 P E) (yp P E) ≤ δ₀) :
     CondSuccCondition ξ y (δ₀ + coreInProof_107 + coreInProof_109 + 2 * famZMod_39 + 2 * matrixIndicatorIdentity + ResidueFamilyEstimates.oneInProof sc 1) := by

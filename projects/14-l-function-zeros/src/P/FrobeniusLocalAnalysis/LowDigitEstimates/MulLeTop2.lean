@@ -50,10 +50,10 @@ theorem mulLeTop_3 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
     (ArithmeticProofFramework.ResidueGeometry.IsUniformLocal.pEqZero hU).mono (ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleInjectiveSubmodule _)
       (ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleInjective _ _)
   have hfy : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (fun ω (i : ι) => X i ω) (E.spanUniv b q X) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (X i) (initInProof_2 (hb i)) (hb i).2.2.2.2 (singleInProof_50 i)).mono (fun o o' h => congrFun h i)
   have hfx : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (fun ω (i : ι) => X i ω) (E.spanUniv c q X) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (X i) (initInProof_2 (hc i)) (hc i).2.2.2.2 (singleInProof_50 i)).mono (fun o o' h => congrFun h i)
   have hy0 : conePairing (E.spanUniv b q X) (entropyFiltration E.w.W (fun ω (i : ι) => D i ω)) = 0 := (matrixIdentity_19 overIndep_2 hfy).2
   have hx0 : conePairing (E.spanUniv c q X) (entropyFiltration E.w.W (fun ω (i : ι) => D i ω)) = 0 := (matrixIdentity_19 overIndep_2 hfx).2

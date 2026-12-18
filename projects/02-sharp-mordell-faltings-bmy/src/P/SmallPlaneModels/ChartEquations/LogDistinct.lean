@@ -137,8 +137,8 @@ theorem GenusMvPolynomialNeZeroNatDegreeEq.logDistinct (h : GenusMvPolynomialNeZ
   have hAevalEqMapSub : aeval ξ (π - C (a i)) = τ := by rw [map_sub, aeval_C]
   have hNatDegreeStrictBound : (π - C (a i)).natDegree = d := by rw [natDegree_sub_C, h.natDegree_eq]
   have valuationWithZero_4 : ∀ P : valuationSubringInProof k K, P.valuationIdentity ξ = -1 → P.valuationIdentity τ = -d := fun P hP => by
-    have hValueNeZero_17 : ξ ≠ 0 := by rintro rfl; simp [valuationSubringInProof.valuationIdentity] at hP
-    have := aevalEqWithZero P (x := ξ) (by rw [P.subtypeIdentity hValueNeZero_17, hP, neg_neg]) hq
+    have argumentInProof_430 : ξ ≠ 0 := by rintro rfl; simp [valuationSubringInProof.valuationIdentity] at hP
+    have := aevalEqWithZero P (x := ξ) (by rw [P.subtypeIdentity argumentInProof_430, hP, neg_neg]) hq
     rw [hAevalEqMapSub, hNatDegreeStrictBound] at this
     exact valuationIdentityIdentity_10 this
   have hreg : ∀ P : valuationSubringInProof k K, 0 ≤ P.valuationIdentity ξ → 0 ≤ P.valuationIdentity τ := fun P hP => by

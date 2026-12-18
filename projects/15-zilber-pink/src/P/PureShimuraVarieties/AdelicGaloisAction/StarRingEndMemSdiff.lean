@@ -2,8 +2,8 @@ import P.PadicFrobeniusMethod.FrobeniusEigenvalues.CenterInvariant
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
-open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.BinaryPolynomialImpl.A Polynomial
+namespace PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3
+open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.MatrixLieAlgebras.A Polynomial
 open PadicFrobenius (DetTopCondition_2)
 open PadicFrobenius.H (cardEqNatDegree idealSpan_3 degreeOfEqMinpoly)
 open E (snocLast)
@@ -76,7 +76,7 @@ theorem both {l : ℕ} [Fact l.Prime] (logLeNatAbs : EncArrCondition) (P : valua
   refine canonicalHeightsLeDegree.2 fun σ g X s r => ?_
   obtain ⟨g', X', r'⟩ := b σ fun c p => s c ((le_sup_right : E ≤ k ⊔ E) p)
   exact H σ g X g' X' r r' (canonicalHeightsLeDegree.1 le_rfl σ g' X' (fun c p => s c ((le_sup_right : E ≤ k ⊔ E) (a p))) r')
-def diagonalFMembership (π : FlipCondition D.n ℂ) : Prop := π * π = π ∧ ∀ σ : valuationSubringArithmeticAction, (π.map σ)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * (π.map σ).map (starRingEnd ℂ)
+def diagonalFMembership (π : FlipCondition D.n ℂ) : Prop := π * π = π ∧ ∀ σ : valuationSubringArithmeticAction, (π.map σ)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (π.map σ).map (starRingEnd ℂ)
 theorem fieldIdentity (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCondition_2) (mt : DetTopCondition_2 D 𝔱 x) : ∃ (S : Finset ℂ) (f : ℂ → FlipCondition D.n ℂ) (ω : ℂ → MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] ℂ) (r : ℂ → ℕ),
     ∑ b ∈ S, f b = 1 ∧ (∀ b ∈ S, f b ≠ 0 ∧ 0 < r b ∧ (f b).trace = r b ∧ ∀ t ∈ integralBound 𝔱, ad D.L ℂ t * f b = ω b t • f b ∧
       f b * ad D.L ℂ t = ω b t • f b) ∧ ∀ T ⊆ S, diagonalFMembership (∑ b ∈ T, f b) ∧ ∀ Z, (∀ b ∈ T, ∀ c ∈ S, c ∉ T → ∃ t ∈ integralBound 𝔱, ω b t ≠ ω c t ∧
@@ -129,7 +129,7 @@ theorem fieldIdentity (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCo
     obtain ⟨a1, a2⟩ := mp σ
     obtain ⟨b1Impl, b2Impl⟩ := mp ((starRingEnd ℂ).comp σ)
     have o := hm.isKillingDistinct (g' := idealSpan_3 ℂ δ⁻¹) (by rw [← map_mul, mul_nonsing_inv _ sp.1.2.1.isUnit, map_one])
-    have k : ∀ b, ∀ c ∈ cardEqNatDegree δ, b ≠ c → ((σ : ℂ →+* ℂ).mapMatrix (degreeOfEqMinpoly (cardEqNatDegree δ) δ b))ᵀ * isKillingDistinct D.L ℂ *
+    have k : ∀ b, ∀ c ∈ cardEqNatDegree δ, b ≠ c → ((σ : ℂ →+* ℂ).mapMatrix (degreeOfEqMinpoly (cardEqNatDegree δ) δ b))ᵀ * killingMatrix D.L ℂ *
         ((starRingEnd ℂ).comp σ).mapMatrix (degreeOfEqMinpoly (cardEqNatDegree δ) δ c) = 0 := fun b c q n => z0 (σ.injective.ne n) (by
       have u : σ c * starRingEnd ℂ (σ c) = 1 := by rw [Complex.mul_conj', nm _ (onePointSubfield_5 σ (rangeIff_3.1 q))]; simp
       conv_rhs => rw [← o, ← mul_assoc, ← mul_assoc, ← transpose_mul, mul_assoc, a2, b2Impl, transpose_smul, smul_mul_assoc, mul_smul_comm,
@@ -144,4 +144,4 @@ theorem fieldIdentity (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCo
         smul_mul_assoc, smul_mul_assoc])
     exact ⟨k b (s p) c q d, k c q b (s p) d.symm⟩
 
-end PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
+end PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3

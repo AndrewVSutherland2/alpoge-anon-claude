@@ -336,10 +336,10 @@ theorem weierstrassCurveMax : CorollariesCondition_153 := by
     exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) (by norm_num)).mp this
   have hMulIdentity_345 : R ≤ 130 * M :=
     (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp (by nlinarith)
-  have hValueNeZero_18 : Λ.ω₁ ≠ 0 := by simpa using Λ.indep.ne_zero 0
+  have argumentInProof_431 : Λ.ω₁ ≠ 0 := by simpa using Λ.indep.ne_zero 0
   set X := (‖Λ.ω₁‖ ^ 2)⁻¹ with hAlgebraMapEqEval
   have hXR : X ≤ R := by
-    have := hEqInProof_42 _ Λ.ω₁_mem_lattice hValueNeZero_18
+    have := hEqInProof_42 _ Λ.ω₁_mem_lattice argumentInProof_431
     exact inv_anti₀ (by positivity) (pow_le_pow_left₀ hr0.le this 2)
   set τ := Λ.ω₂ / Λ.ω₁ with matrixInProof_982
   have hτ : ‖τ‖ ^ 2 ≤ |τ.im| ^ 2 + 1 / 4 := by
@@ -364,14 +364,14 @@ theorem weierstrassCurveMax : CorollariesCondition_153 := by
     rw [norm_mul, norm_mul] at hn
     have hB := (hD Λ).2 hy1
     have hi' : ((Λ.ω₁ + Λ.ω₂) / Λ.ω₁).im ≠ 0 := by
-      rw [add_div, div_self hValueNeZero_18]; simpa using valueNeZero_200 Λ
+      rw [add_div, div_self argumentInProof_431]; simpa using valueNeZero_200 Λ
     set Λ' := periodPair_15 Λ.ω₁ (Λ.ω₁ + Λ.ω₂) hi'
     have e1 : Λ'.ω₁ = Λ.ω₁ := rfl
     have e2 : Λ'.ω₂ = Λ.ω₁ + Λ.ω₂ := rfl
     have hValueNonneg_27 : Λ'.lattice = Λ.lattice := latticeIdentity_12 1 0 1 1 1 (by norm_num) (by norm_num)
       (by rw [e1]; push_cast; ring) (by rw [e2]; push_cast; ring)
-    have hC := (hD Λ').2 (by rw [e1, e2, add_div, div_self hValueNeZero_18]; simpa using hy1)
-    have e3Impl : ((Λ.ω₁ + Λ.ω₂) / Λ.ω₁).im = τ.im := by rw [add_div, div_self hValueNeZero_18]; simp [matrixInProof_982]
+    have hC := (hD Λ').2 (by rw [e1, e2, add_div, div_self argumentInProof_431]; simpa using hy1)
+    have e3Impl : ((Λ.ω₁ + Λ.ω₂) / Λ.ω₁).im = τ.im := by rw [add_div, div_self argumentInProof_431]; simp [matrixInProof_982]
     rw [e1, e2, weierstrassPIdentity_16 hValueNonneg_27, show Λ'.g₂ = Λ.g₂ by unfold PeriodPair.g₂; rw [unfoldPeriodPairEq hValueNonneg_27],
       e3Impl] at hC
     rw [← matrixInProof_982] at hB

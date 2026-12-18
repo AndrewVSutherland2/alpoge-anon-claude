@@ -23,7 +23,7 @@ theorem rangeEqIdeal (eeImpl : SmoothHypersurfacesCondition) (constantCoeffEqAdd
     (hF : map (algebraMap E L) F₀ = F) (hh : ∀ j, (h₀ j).val.map (algebraMap E L) = (h j).val)
     (fg : (⊤ : IntermediateField k E).FG) (hd : 3 ≤ d) (hp : 0 < p) (algebraicIndependentElim : AlgebraicIndependent k τ)
     (ho : F.IsHomogeneous d) (smImpl : IsSmoothForm F)
-    (distIdentity_6 : ∀ (D : Derivation k L L) Y, coeffIdentity_6 D F = arithmeticActionImpl Y F → ∀ a, D (τ a) = 0)
+    (distIdentity_6 : ∀ (D : Derivation k L L) Y, coeffIdentity_6 D F = lieAction Y F → ∀ a, D (τ a) = 0)
     (gen : ∀ D : Derivation k L L, (∀ a, D (τ a) = 0) → ∀ y : E, D (algebraMap E L y) = 0) :
     ∃ (m : ℕ) (s : L), 0 < m ∧ s ≠ 0 ∧ ∀ O : ValuationSubring L, Over k O → ∀ i,
       (∃ (z : Fin p → L) (M : Matrix (Fin p) (Fin p) L), O.valuation (s * ackMembership τ i) ≤ O.valuation M.det ^ m ∧
@@ -70,7 +70,7 @@ theorem rangeEqIdeal (eeImpl : SmoothHypersurfacesCondition) (constantCoeffEqAdd
         exact (valuationEqOne ⊤ _).2 ⟨hl, ValuationSubring.mem_top _, ValuationSubring.mem_top _⟩⟩
     rw [← hG]
     exact ((constantCoeffEqAdd n _ G).2.2.2.2.2.1 E _).2.2.2.2 hs
-  have hDIdentity : ∀ (D : Derivation k E E) Y, coeffIdentity_6 D F₀ = arithmeticActionImpl Y F₀ → D = 0 := fun D Y hY => by
+  have hDIdentity : ∀ (D : Derivation k E E) Y, coeffIdentity_6 D F₀ = lieAction Y F₀ → D = 0 := fun D Y hY => by
     obtain ⟨D', hD'⟩ := ext D
     have e1 : coeffIdentity_6 D' F = map (algebraMap E L) (coeffIdentity_6 D F₀) := by
       refine MvPolynomial.ext _ _ fun α => ?_

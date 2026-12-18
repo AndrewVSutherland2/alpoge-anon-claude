@@ -12,7 +12,7 @@ variable {R : Type} [CommRing R]
 def subalgebraInProof_108 (R : Type) [CommRing R] : Subalgebra R R⸨X⸩ where
   toSubsemiring := (HahnSeries.ofPowerSeries ℤ R).rangeS
   algebraMap_mem' r := ⟨PowerSeries.C r, by
-    rw [GenusImpl.algebraMapEqHahnSeries, HahnSeries.ofPowerSeries_C]; rfl⟩
+    rw [PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.ofPowerSeries_C]; rfl⟩
 
 theorem subalgebraIffCoeff {y : R⸨X⸩} : y ∈ subalgebraInProof_108 R ↔ ∀ n < 0, y.coeff n = 0 := by
   constructor

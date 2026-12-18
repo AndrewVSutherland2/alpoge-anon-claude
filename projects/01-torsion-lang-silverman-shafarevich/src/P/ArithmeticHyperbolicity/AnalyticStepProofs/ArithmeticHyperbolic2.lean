@@ -196,7 +196,7 @@ private lemma eNNRealBound_22 {X : Type*} [MeasurableSpace X] {μ : Measure X}
   exact ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right (integral_nonneg fun x => by positivity))
 
 private lemma eNNRealIdentity_9 {B : Set (Space n)} {φ f : Space n → ℝ}
-    (hφ : AEMeasurable φ (volume.restrict B)) (hf : AEMeasurable f (volume.restrict B)) (rEqZero : ∀ ξ, 0 ≤ f ξ) :
+    (hφ : AEMeasurable φ (volume.restrict B)) (hf : AEMeasurable f (volume.restrict B)) (argumentInProof_438 : ∀ ξ, 0 ≤ f ξ) :
     eNNRealLeMetric B f φ = ∫⁻ ξ, ENNReal.ofReal (f ξ)
       ∂((volume.restrict B).withDensity fun ξ => ENNReal.ofReal (Real.exp (-φ ξ))) := by
   have hd : AEMeasurable (fun ξ => ENNReal.ofReal (Real.exp (-φ ξ))) (volume.restrict B) :=
@@ -204,7 +204,7 @@ private lemma eNNRealIdentity_9 {B : Set (Space n)} {φ f : Space n → ℝ}
   rw [lintegral_withDensity_eq_lintegral_mul₀ hd hf.ennreal_ofReal, eNNRealLeMetric]
   refine lintegral_congr fun ξ => ?_
   simp only [Pi.mul_apply]
-  rw [ENNReal.ofReal_mul (rEqZero ξ), mul_comm]
+  rw [ENNReal.ofReal_mul (argumentInProof_438 ξ), mul_comm]
 
 private lemma isFiniteMeasureGtENNReal {y : Space n} {r : ℝ} {φ : Space n → ℝ} {b : ℝ}
     (hφ : ∀ ξ ∈ ball y r, b ≤ φ ξ) :
@@ -230,7 +230,7 @@ private lemma sumIdentity_385 {k : ℕ} (a : Fin k → ℂ) (h : ∀ i j, i ≠ 
     simp [hj]
 
 private lemma eNNRealIdentity_2 {B : Set (Space n)} {k : ℕ} (f : Fin k → Space n → ℝ) (a : Fin k → ℝ) {φ : Space n → ℝ}
-    (hφ : AEMeasurable φ (volume.restrict B)) (ha : ∀ i, 0 ≤ a i) (rEqZero : ∀ i ξ, 0 ≤ f i ξ)
+    (hφ : AEMeasurable φ (volume.restrict B)) (ha : ∀ i, 0 ≤ a i) (argumentInProof_438 : ∀ i ξ, 0 ≤ f i ξ)
     (hf : ∀ i, Continuous (f i)) :
     eNNRealLeMetric B (fun ξ => ∑ i, a i * f i ξ) φ = ∑ i, ENNReal.ofReal (a i) * eNNRealLeMetric B (f i) φ := by
   have he : AEMeasurable (fun ξ => Real.exp (-φ ξ)) (volume.restrict B) :=
@@ -240,7 +240,7 @@ private lemma eNNRealIdentity_2 {B : Set (Space n)} {k : ℕ} (f : Fin k → Spa
       ∑ i, ENNReal.ofReal (a i) * ENNReal.ofReal (f i ξ * Real.exp (-φ ξ)) := by
     intro ξ
     rw [Finset.sum_mul, ENNReal.ofReal_sum_of_nonneg fun i _ =>
-      mul_nonneg (mul_nonneg (ha i) (rEqZero i ξ)) (Real.exp_pos _).le]
+      mul_nonneg (mul_nonneg (ha i) (argumentInProof_438 i ξ)) (Real.exp_pos _).le]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [mul_assoc, ENNReal.ofReal_mul (ha i)]
   simp_rw [hptImpl]

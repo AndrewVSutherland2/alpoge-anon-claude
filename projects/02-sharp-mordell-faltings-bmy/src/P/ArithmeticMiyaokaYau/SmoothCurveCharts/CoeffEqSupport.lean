@@ -216,7 +216,7 @@ lemma specIdentity_24 (g : CMFieldPropertiesCentreSmoothCurve_2) [NumberField F]
         (Equiv.tsum_eq (Equiv.ofBijective f hf) _).symm
     _ = _ := rfl
 
-theorem rangeEqIdeal (g : CMFieldPropertiesCentreSmoothCurve_2) : IntegralPointsImpl := by
+theorem rangeEqIdeal (g : CMFieldPropertiesCentreSmoothCurve_2) : PointIntegralEqEmbedding := by
   intro F _ _ C a σ m n s t w _
   unfold integral embeddingInProof_2
   rw [lintegral_smul_measure, ENNReal.smul_def, smul_eq_mul]

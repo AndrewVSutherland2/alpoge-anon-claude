@@ -17,12 +17,12 @@ private lemma coeffGtSqrtSqEq : la 2 = 2 / 5 := by
   have h : coeffGt 2 * A 2 = (2 / 5 : ℝ) ^ 2 := by norm_num [coeffGt, A]
   rw [la, h, Real.sqrt_sq (by norm_num)]
 
-private lemma detNonneg_2 : 0 ≤ det := by norm_num [det, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]
+private lemma detNonneg_2 : 0 ≤ det := by norm_num [det, formConstCoeff, matrixInProof_123, formCrossCoeff]
 
 private def sqrtDet : ℝ := Real.sqrt det / la 2
 
 private lemma sqrtDetIdentity : sqrtDet ^ 2 = 1 / 5 := by
-  rw [sqrtDet, div_pow, Real.sq_sqrt detNonneg_2, coeffGtSqrtSqEq]; norm_num [det, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]
+  rw [sqrtDet, div_pow, Real.sq_sqrt detNonneg_2, coeffGtSqrtSqEq]; norm_num [det, formConstCoeff, matrixInProof_123, formCrossCoeff]
 
 private lemma sqrtDetNonneg : 0 ≤ sqrtDet := by
   rw [sqrtDet, coeffGtSqrtSqEq]; positivity
@@ -31,9 +31,9 @@ private lemma sqrtDetLeOne : sqrtDet ≤ 1 := by
   nlinarith [sqrtDetIdentity, sqrtDetNonneg]
 
 private lemma succPosEqAdd : succPos 2 = C (2 / 5 : ℝ) * (X + C (3 / 2)) := by
-  show C (matrixInProof_123 / la 2) + C (artinLSeriesFilter_4 / la 2) * X = _
+  show C (matrixInProof_123 / la 2) + C (formCrossCoeff / la 2) * X = _
   have h1 : matrixInProof_123 / la 2 = 2 / 5 * (3 / 2) := by rw [coeffGtSqrtSqEq]; norm_num [matrixInProof_123]
-  have h2 : artinLSeriesFilter_4 / la 2 = 2 / 5 := by rw [coeffGtSqrtSqEq]; norm_num [artinLSeriesFilter_4]
+  have h2 : formCrossCoeff / la 2 = 2 / 5 := by rw [coeffGtSqrtSqEq]; norm_num [formCrossCoeff]
   rw [h1, h2, C_mul]; ring
 
 private lemma sqrtIdentity_7 : primrecGtUnpair_3 2 = C sqrtDet := rfl

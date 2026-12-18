@@ -2,7 +2,7 @@ module
 
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
 public import P.BinaryFormInterpolation.NodePolynomials.RelEqENNReal2
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.RelEqPadicValInt
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.InfComapSmulOneBotEqBot
 
 @[expose] public section
 
@@ -15,13 +15,13 @@ open scoped ENNReal
 
 variable {A : ArithmeticGaussianGeometry} {ι κ : Type} [Fintype ι] [Fintype κ]
 
-theorem submoduleSystemSubLe_8 (ℓ : Nat.Primes) {P : Matrix κ ι ℤ} (hP : Function.Injective P.mulVec)
+theorem localImageDefectENNReal_le_of_le (ℓ : Nat.Primes) {P : Matrix κ ι ℤ} (hP : Function.Injective P.mulVec)
     {S S' : A.M.Sub ι} (h : S' ≤ S) : A.localImageDefectENNReal ℓ P S' ≤ A.localImageDefectENNReal ℓ P S := by
   classical
   have hkerImpl : S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥ = ⊥ := by
     have hb : A.realize ℓ (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = ⊥ := by
       rw [ArithmeticGaussianGeometry.submoduleSystemIdentity_4 ℓ P S]
-      exact ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.comapSubmoduleEqBot_6 A ℓ hP (A.isPure_and_localRank_eq_rank ℓ S).1.1
+      exact ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.inf_comap_bot_eq_bot_of_injective A ℓ hP (A.isPure_and_localRank_eq_rank ℓ S).1.1
     have hlg : FiniteMassSubmoduleSystem.rank (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = 0 := by
       rw [← (A.isPure_and_localRank_eq_rank ℓ _).2, hb]
       exact ((A.pl ℓ).T.subEqZero_3 (ι := ι)).2
@@ -32,7 +32,7 @@ theorem submoduleSystemSubLe_8 (ℓ : Nat.Primes) {P : Matrix κ ι ℤ} (hP : F
   have hS : S ⊓ (S' ⊔ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = S' := by
     rw [inf_comm, sup_inf_assoc_of_le _ h, inf_comm, hkerImpl, sup_bot_eq]
   have key : (A.realize ℓ S).map P ⊓ A.realize ℓ (S'.map (intMatrixCast ℚ P)) = (A.realize ℓ S').map P := by
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, ← A.realize_inf_comap ℓ P S (S'.map (intMatrixCast ℚ P)), SubmoduleSystem.Sub.algebraMapEqI, hS]
+    rw [← SubmoduleSystem.Sub.comapIdentity_2, ← A.realize_inf_comap ℓ P S (S'.map (intMatrixCast ℚ P)), SubmoduleSystem.Sub.algebraMapEqI, hS]
   have hm : A.realize ℓ (S'.map (intMatrixCast ℚ P)) ≤ A.realize ℓ (S.map (intMatrixCast ℚ P)) :=
     (A.realize ℓ).monotone (SubmoduleSystem.Sub.monoIdentity _ h)
   have hle := MeasuredSubmoduleSystem.relBound_7 _ (A.realize ℓ (S.map (intMatrixCast ℚ P))) ((A.realize ℓ S).map P)
@@ -164,7 +164,7 @@ theorem relIdentity_8 (T : ClosedSubmoduleSystem) {A' B : T.Sub ι} (hA : A' ∈
     rw [inf_comm, sup_inf_assoc_of_le _ h, inf_comm]
   have h1 : T.rel (A'.map r : T.Sub κ) (B.map r) = T.rel A' (B ⊔ (A' ⊓ SubmoduleSystem.Sub.comap r ⊥)) := by
     have e0 := T.rel_map r A' (B.map r)
-    rw [← SubmoduleSystem.Sub.subDirectSumSubmodules, sup_eq_left.mpr h, SubmoduleSystem.Sub.algebraMapEqI] at e0
+    rw [← SubmoduleSystem.Sub.map_sup, sup_eq_left.mpr h, SubmoduleSystem.Sub.algebraMapEqI] at e0
     rw [e0, ← T.rel_inf A' (B ⊔ SubmoduleSystem.Sub.comap r ⊥), hmodImpl]
   have h2 : T.rel (B ⊔ (A' ⊓ SubmoduleSystem.Sub.comap r ⊥)) B =
       T.rel (A' ⊓ SubmoduleSystem.Sub.comap r ⊥) (B ⊓ SubmoduleSystem.Sub.comap r ⊥) := by

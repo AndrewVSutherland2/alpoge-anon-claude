@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.OneAddMulLePowRepeatTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OneAddMulLePowRepeatTheory
 
 theorem logBound_6 {M a c : ℕ} (hM : 1 ≤ M) (hc : 1000 * (a + 2) * M ≤ c) :
     (M + 1) * (21 * a + 132) ≤ c := by
@@ -137,16 +137,16 @@ theorem logLeMul_2 {T β N R G' ValuationSubringOverCondition BsImpl B₁ B₂ a
   set Z := β * G' with hZImpl
   set w := g ^ (6 * mvPolynomialBound + 31) with hw
   have hw1 : 1 ≤ w := hPowEqOneLePow_73 _
-  have hEvalEqZero : g ≤ w := by simpa using hgp 1 (6 * mvPolynomialBound + 31) (by omega)
+  have argumentInProof_411 : g ≤ w := by simpa using hgp 1 (6 * mvPolynomialBound + 31) (by omega)
   have hByIdentity_647 : G' ≤ Z := by
     have := mul_le_mul_of_nonneg_right hAddBound_15 hMulZeroDistinct; rw [one_mul] at this; rw [hZImpl]; exact this
   have hIsIntegralEqBy : β ≤ Z := by rw [hZImpl]; exact le_mul_of_one_le_right filterInProof_54 hOneBound_40
   set I := 2 * BsImpl + 2 * B₁ + 100 * algebraMapInProof * ValuationSubringOverCondition * Real.log injectiveNeSubmatrix + B₂ + 3 with hI
   have powIdentity_9 : 3 ≤ I := by rw [hI]; linarith
   have hI' : I ≤ 11 * (w * Z) := by
-    have e1 : g * G' ≤ w * Z := mul_le_mul hEvalEqZero hByIdentity_647 hMulZeroDistinct (by linarith)
+    have e1 : g * G' ≤ w * Z := mul_le_mul argumentInProof_411 hByIdentity_647 hMulZeroDistinct (by linarith)
     have e2 : β * g ≤ w * Z := by
-      have := mul_le_mul hIsIntegralEqBy hEvalEqZero hg0 (by linarith : 0 ≤ Z); linarith [mul_comm Z w]
+      have := mul_le_mul hIsIntegralEqBy argumentInProof_411 hg0 (by linarith : 0 ≤ Z); linarith [mul_comm Z w]
     have e3Impl : g ^ (3 * mvPolynomialBound) ≤ w := hgp _ _ (by omega)
     have e4 : g ^ 3 ≤ w := hgp _ _ (by omega)
     have e5 : w ≤ w * Z := le_mul_of_one_le_right (by linarith) hZ1
@@ -223,4 +223,4 @@ theorem logLeMul_2 {T β N R G' ValuationSubringOverCondition BsImpl B₁ B₂ a
   have hMulMemO : β ≤ N * β := le_mul_of_one_le_left filterInProof_54 hN1
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.OneAddMulLePowRepeatTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OneAddMulLePowRepeatTheory

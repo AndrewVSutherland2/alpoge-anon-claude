@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivDistinct
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumEqLSeries
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeLog3
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -38,4 +38,4 @@ theorem sumLeLog_14 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : �
   exact AnalyticOrderNatAtLogDerivTheory.sumLeLog_14 S F c m a b Q hF hsym t
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

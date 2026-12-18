@@ -143,8 +143,8 @@ theorem valuationBound_127 {p : ℕ} (hvImpl : V.valuation (p : ℂ) < 1) (hp : 
   have ex : ∃ n : ℕ, 0 < n ∧ ∃ a ∈ K, a ≠ 0 ∧ V.valuation a < 1 ∧
       V.valuation a ^ (Module.finrank ℚ K).factorial = V.valuation (p : ℂ) ^ (n : ℤ) :=
     ⟨_, hD, p, mulRingNorm, Nat.cast_ne_zero.2 hp.ne_zero, hvImpl, by rw [zpow_natCast]⟩
-  obtain ⟨-, π, hK0Membership, hValueNeZero, primrecSuccPolynomial, hKaehlerDifferentialIdentity_3⟩ := Nat.find_spec ex
-  refine ⟨π, hK0Membership, hValueNeZero, primrecSuccPolynomial, fun a haK ha1Impl => ?_⟩
+  obtain ⟨-, π, hK0Membership, argumentInProof_428, primrecSuccPolynomial, hKaehlerDifferentialIdentity_3⟩ := Nat.find_spec ex
+  refine ⟨π, hK0Membership, argumentInProof_428, primrecSuccPolynomial, fun a haK ha1Impl => ?_⟩
   by_cases ha0 : a = 0
   · rw [ha0, map_zero]; exact zero_le
   obtain ⟨m, hm⟩ := valuationIdentity_176 V hvImpl hp K a haK ha0
@@ -216,13 +216,13 @@ theorem subgroupValuationSubring : ∀ (T : subgroupInProof) (V : ValuationSubri
   have := hK₀
   obtain ⟨K, hK, hMemCarrier_5, hIsIntegralIdentity⟩ := finiteDimensionalBound T K₀ r u y hy
   have := hK
-  obtain ⟨π, hK0Membership, hValueNeZero, primrecSuccPolynomial, hπ⟩ := valuationBound_127 V hvImpl hp K
+  obtain ⟨π, hK0Membership, argumentInProof_428, primrecSuccPolynomial, hπ⟩ := valuationBound_127 V hvImpl hp K
   have hAlgebraicNumbersEqBy_3 : π ∈ AlgebraicNumbersImpl := by
     have hi : IsIntegral ℚ (⟨π, hK0Membership⟩ : K) := Algebra.IsIntegral.isIntegral _
     exact mem_algebraicClosure_iff'.2 (hi.map (IsScalarTower.toAlgHom ℚ K ℂ))
   refine ⟨K, ⟨π, hAlgebraicNumbersEqBy_3⟩, hP K hMemCarrier_5 hK ⟨π, hAlgebraicNumbersEqBy_3⟩ hK0Membership ?_ primrecSuccPolynomial ?_, hIsIntegralIdentity⟩
   · intro h
-    apply hValueNeZero
+    apply argumentInProof_428
     simpa using congrArg Subtype.val h
   · intro a ha ha1Impl
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
@@ -381,7 +381,7 @@ theorem submoduleSpanInProof_36 {T : subgroupInProof} (m : T.AlgebraicNumbersMat
 theorem cNeAlgebraMap_6 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (V : ValuationSubring ℂ) (aevalIdentity_910 : (m.aevalIdentity_2 V ⊤).IsPrime) {S : Set T.R}
     (hS : LinearIndepOn AlgebraicNumbersImpl id S) (hTopIffSubmodule : ∀ f, f ∈ m.A V ⊤ ↔ f ∈ Submodule.span (T.coeffEqSupport V ⊤) S)
     {K : IntermediateField ℚ ℂ} (hSubmoduleIff_3 : ∀ f, f ∈ m.A V K ↔ f ∈ Submodule.span (T.coeffEqSupport V K) S)
-    (f : T.R) (hf : f ∈ m.A V K) (rEqZero : f ≠ 0) :
+    (f : T.R) (hf : f ∈ m.A V K) (argumentInProof_438 : f ≠ 0) :
     ∃ c : AlgebraicNumbersImpl, c ≠ 0 ∧ (c : ℂ) ∈ V ∧ (c : ℂ) ∈ K ∧ ∃ g ∈ m.A V K, ∃ hg : g ∈ m.A V ⊤,
       f = algebraMap AlgebraicNumbersImpl T.R c * g ∧ (⟨g, hg⟩ : m.A V ⊤) ∉ m.aevalIdentity_2 V ⊤ := by
   classical
@@ -395,12 +395,12 @@ theorem cNeAlgebraMap_6 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInter
   have ht : t.Nonempty := by
     rw [Finset.nonempty_iff_ne_empty]
     rintro rfl
-    exact rEqZero (by rw [← hsum']; simp)
+    exact argumentInProof_438 (by rw [← hsum']; simp)
   obtain ⟨a₀, ha₀, hmax⟩ := t.exists_max_image (fun a => V.valuation (B a : ℂ)) ht
   have hmax' : ∀ a ∈ t, V.valuation (B a : ℂ) ≤ V.valuation (B a₀ : ℂ) := hmax
   have hc0 : B a₀ ≠ 0 := by
     intro h0
-    apply rEqZero
+    apply argumentInProof_438
     rw [← hsum']
     refine Finset.sum_eq_zero fun a ha => ?_
     have h1 := hmax' a ha
@@ -464,9 +464,9 @@ theorem existsInjectiveIsFractionRing {T : subgroupInProof} (m : T.AlgebraicNumb
     obtain ⟨c, hc, rfl⟩ := hx
     rcases hc with hc | ⟨i, rfl⟩
     · obtain ⟨b, hb, rfl⟩ := Subring.mem_map.1 (SetLike.mem_coe.1 hc)
-      have hValueEqZero_18 : (b : ℂ) ∈ K := (Subring.mem_inf.1 (Subring.mem_comap.1 hb)).2
+      have argumentInProof_421 : (b : ℂ) ∈ K := (Subring.mem_inf.1 (Subring.mem_comap.1 hb)).2
       by_cases hbV : (b : ℂ) ∈ V
-      · exact ⟨_, algebraMapMembership_56 m V b hbV hValueEqZero_18, 1, one_mem _, one_ne_zero, by rw [map_one, div_one]⟩
+      · exact ⟨_, algebraMapMembership_56 m V b hbV argumentInProof_421, 1, one_mem _, one_ne_zero, by rw [map_one, div_one]⟩
       · have hb0Impl : b ≠ 0 := by
           rintro rfl
           exact hbV (by simp)
@@ -476,7 +476,7 @@ theorem existsInjectiveIsFractionRing {T : subgroupInProof} (m : T.AlgebraicNumb
           exact (inv_lt_one_of_one_lt₀ hbV).le
         have hMvPolynomialX : ((b⁻¹ : AlgebraicNumbersImpl) : ℂ) ∈ K := by
           rw [IntermediateField.coe_inv]
-          exact inv_mem hValueEqZero_18
+          exact inv_mem argumentInProof_421
         have hR1 : algebraMap AlgebraicNumbersImpl T.R b * algebraMap AlgebraicNumbersImpl T.R b⁻¹ = 1 := by
           rw [← map_mul, mul_inv_cancel₀ hb0Impl, map_one]
         refine ⟨1, one_mem _, _, algebraMapMembership_56 m V _ hinv hMvPolynomialX, right_ne_zero_of_mul_eq_one hR1, ?_⟩
@@ -500,9 +500,9 @@ theorem existsInjectiveIsFractionRing {T : subgroupInProof} (m : T.AlgebraicNumb
     exact ⟨-f, neg_mem hf, g, hg, hg0, by rw [map_neg, neg_div]⟩
   | inv x _ hx =>
     obtain ⟨f, hf, g, hg, hg0, rfl⟩ := hx
-    by_cases rEqZero : f = 0
-    · exact ⟨0, zero_mem _, 1, one_mem _, one_ne_zero, by simp [rEqZero]⟩
-    · exact ⟨g, hg, f, hf, rEqZero, by rw [inv_div]⟩
+    by_cases argumentInProof_438 : f = 0
+    · exact ⟨0, zero_mem _, 1, one_mem _, one_ne_zero, by simp [argumentInProof_438]⟩
+    · exact ⟨g, hg, f, hf, argumentInProof_438, by rw [inv_div]⟩
   | mul x y _ _ hx hy =>
     obtain ⟨f1, hf1, g1, hg1, hg10, rfl⟩ := hx
     obtain ⟨f2, hf2, g2, hg2, hPowIdentity_37, rfl⟩ := hy
@@ -522,10 +522,10 @@ theorem cNeHf {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (
     obtain ⟨h1, h2⟩ := hw ⟨g, hg⟩
     exact le_antisymm ((w.valuation_le_one_iff _).2 h1) (not_lt.1 fun h => hspImpl (h2.1 h))
   obtain ⟨f, hf, g, hg, hg0, rfl⟩ := existsInjectiveIsFractionRing m V K y hy
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hy0
-  obtain ⟨cf, hMinPosIdentity, -, hValuationEqBy_33, f', -, hMemCarrier, rfl, hMemCarrier_4⟩ := cNeAlgebraMap_6 m V aevalIdentity_910 hS hTopIffSubmodule hSubmoduleIff_3 f hf rEqZero
+  obtain ⟨cf, hMinPosIdentity, -, hValuationEqBy_33, f', -, hMemCarrier, rfl, hMemCarrier_4⟩ := cNeAlgebraMap_6 m V aevalIdentity_910 hS hTopIffSubmodule hSubmoduleIff_3 f hf argumentInProof_438
   obtain ⟨cg, hCgNeMapZero, -, hMemCarrier_2, g', -, hConnectedComponentIn_8, rfl, hMemCarrier_3⟩ := cNeAlgebraMap_6 m V aevalIdentity_910 hS hTopIffSubmodule hSubmoduleIff_3 g hg hg0
   refine ⟨cf / cg, div_ne_zero hMinPosIdentity hCgNeMapZero, by rw [IntermediateField.coe_div]; exact div_mem hValuationEqBy_33 hMemCarrier_2,
     f', g', hMemCarrier, hConnectedComponentIn_8, hMemCarrier_3, honeImpl f' hMemCarrier hMemCarrier_4, honeImpl g' hConnectedComponentIn_8 hMemCarrier_3, ?_⟩
@@ -543,7 +543,7 @@ theorem cNeHf {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (
 theorem rangeIdentity_306 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (V : ValuationSubring ℂ) (aevalIdentity_910 : (m.aevalIdentity_2 V ⊤).IsPrime) {S : Set T.R}
     (hS : LinearIndepOn AlgebraicNumbersImpl id S) (hTopIffSubmodule : ∀ f, f ∈ m.A V ⊤ ↔ f ∈ Submodule.span (T.coeffEqSupport V ⊤) S)
     (K : IntermediateField ℚ ℂ) (hSubmoduleIff_3 : ∀ f, f ∈ m.A V K ↔ f ∈ Submodule.span (T.coeffEqSupport V K) S)
-    (π : AlgebraicNumbersImpl) (hK0Membership : π.1 ∈ K) (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : V.valuation π.1 < 1)
+    (π : AlgebraicNumbersImpl) (hK0Membership : π.1 ∈ K) (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : V.valuation π.1 < 1)
     (hVMembership_2 : ∀ a ∈ K, V.valuation a < 1 → a / π.1 ∈ V)
     (w : ValuationSubring T.Ω) (hw : m.valuationInProof V w) (hValuedStrictBound : ∀ y : T.Ω, ∃ j : ℕ, distBound_5 T π ^ j * y ∈ w) :
     LieSubtypeCondition (KInProof T K (.range m.z)) w (distBound_5 T π) ∧ ∀ y ∈ KInProof T K (.range m.z), y ∈ w →
@@ -557,7 +557,7 @@ theorem rangeIdentity_306 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInt
   refine ⟨⟨Subfield.subset_closure ⟨algebraMap AlgebraicNumbersImpl T.R π, Or.inl (Subring.mem_map.2 ⟨π, Subring.mem_comap.2
       (Subring.mem_inf.2 ⟨ValuationSubring.mem_top _, hK0Membership⟩), rfl⟩), rfl⟩, ?_, ?_, ?_, hValuedStrictBound⟩, ?_⟩
   · intro h
-    apply hValueNeZero
+    apply argumentInProof_428
     exact (algebraMap AlgebraicNumbersImpl T.R).injective ((hι (h.trans (map_zero _).symm)).trans (map_zero _).symm)
   · exact (valuationBound_85 m V aevalIdentity_910 hw π hMonoIdentity_18).2.2 primrecSuccPolynomial
   · intro a ha ha1Impl
@@ -572,7 +572,7 @@ theorem rangeIdentity_306 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInt
       exact hVMembership_2 _ hcKImpl hVc
     have hle := (valuationBound_85 m V aevalIdentity_910 hw (c / π) hq).1
     have e : T.ι (algebraMap AlgebraicNumbersImpl T.R c) = T.ι (algebraMap AlgebraicNumbersImpl T.R (c / π)) * T.ι (algebraMap AlgebraicNumbersImpl T.R π) := by
-      rw [← map_mul, ← map_mul, div_mul_cancel₀ _ hValueNeZero]
+      rw [← map_mul, ← map_mul, div_mul_cancel₀ _ argumentInProof_428]
     rw [e, map_mul]
     calc w.valuation (T.ι (algebraMap AlgebraicNumbersImpl T.R (c / π))) * w.valuation (T.ι (algebraMap AlgebraicNumbersImpl T.R π))
         ≤ 1 * w.valuation (T.ι (algebraMap AlgebraicNumbersImpl T.R π)) := mul_le_mul_of_nonneg_right hle zero_le
@@ -605,14 +605,14 @@ def SubgroupValuationSubringCondition_3 : Prop := ∀ (T : subgroupInProof) (m :
 theorem SubringCondition_7 (hD : SubgroupValuationSubringCondition_4) (hC : SubgroupValuationSubringCondition_3) : SubringSubCondition := by
   refine ⟨subgroupValuationSubring, ?_⟩
   intro T m V p hG A hA u hu hfin
-  obtain ⟨hp, intermediateFieldInProof_6, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ := hG
-  obtain ⟨K₁, hK₁, hdegImpl⟩ := hD T m V p ⟨hp, intermediateFieldInProof_6, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ A hA u hu hfin
+  obtain ⟨hp, argumentInProof_435, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ := hG
+  obtain ⟨K₁, hK₁, hdegImpl⟩ := hD T m V p ⟨hp, argumentInProof_435, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ A hA u hu hfin
   obtain ⟨S, hS, hTopIffSubmodule⟩ := filterInProof_55.adjoinIffSubmodule
-  have hIntermediateFieldNonneg : FiniteDimensional ℚ intermediateFieldInProof_6 := ihxInProof_2.1
-  refine ⟨K₁ ⊔ intermediateFieldInProof_6, inferInstance, fun K hK hKf π hK0Membership hValueNeZero primrecSuccPolynomial hVMembership_2 =>
+  have hIntermediateFieldNonneg : FiniteDimensional ℚ argumentInProof_435 := ihxInProof_2.1
+  refine ⟨K₁ ⊔ argumentInProof_435, inferInstance, fun K hK hKf π hK0Membership argumentInProof_428 primrecSuccPolynomial hVMembership_2 =>
     ⟨hdegImpl K (le_sup_left.trans hK) hKf, fun w hw => ?_⟩⟩
-  exact rangeIdentity_306 m V filterInProof_55.adjoinMembership_2 hS (hTopIffSubmodule ⊤ le_top) K (hTopIffSubmodule K (le_sup_right.trans hK)) π hK0Membership hValueNeZero primrecSuccPolynomial hVMembership_2 w hw
-    (hC T m V p ⟨hp, intermediateFieldInProof_6, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ w hw π hValueNeZero primrecSuccPolynomial)
+  exact rangeIdentity_306 m V filterInProof_55.adjoinMembership_2 hS (hTopIffSubmodule ⊤ le_top) K (hTopIffSubmodule K (le_sup_right.trans hK)) π hK0Membership argumentInProof_428 primrecSuccPolynomial hVMembership_2 w hw
+    (hC T m V p ⟨hp, argumentInProof_435, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ w hw π argumentInProof_428 primrecSuccPolynomial)
 
 section memCarrierInProof_2
 open Polynomial
@@ -673,24 +673,24 @@ theorem coeffDistinct_13 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInte
         rfl
     have h2 := congrArg (fun P => P.coeff i) permInProof_11
     simpa [Polynomial.coeff_map] using h2
-  · intro rEqZero
+  · intro argumentInProof_438
     rw [Polynomial.coeff_zero_eq_eval_zero, eval_prod]
     refine Finset.prod_ne_zero_iff.2 fun h hh => ?_
     obtain ⟨g', rfl⟩ := (hO h).1 hh
     simp only [eval_sub, eval_X, eval_C, zero_sub, neg_ne_zero]
-    exact fun h0 => rEqZero ((T.ρ g'.1).injective (h0.trans (map_zero _).symm))
+    exact fun h0 => argumentInProof_438 ((T.ρ g'.1).injective (h0.trans (map_zero _).symm))
 
 end memCarrierInProof_2
 
 theorem valuationGe {p : ℕ} (V : ValuationSubring ℂ) (hvImpl : V.valuation (p : ℂ) < 1) (hp : p.Prime) (π r : AlgebraicNumbersImpl)
-    (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1) : ∃ J : ℕ, ∀ j ≥ J, V.valuation ((π : ℂ) ^ j * r) ≤ 1 := by
+    (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1) : ∃ J : ℕ, ∀ j ≥ J, V.valuation ((π : ℂ) ^ j * r) ≤ 1 := by
   by_cases hr : r = 0
   · exact ⟨0, fun j _ => by simp [hr]⟩
   have hpvImpl : V.valuation (p : ℂ) ≠ 0 := (Valuation.ne_zero_iff _).2 (Nat.cast_ne_zero.2 hp.ne_zero)
   have hfin : ∀ x : AlgebraicNumbersImpl, FiniteDimensional ℚ (IntermediateField.adjoin ℚ {(x : ℂ)}) := fun x =>
     IntermediateField.adjoin.finiteDimensional (mem_algebraicClosure_iff'.1 x.2)
   have hr0 : (r : ℂ) ≠ 0 := fun h => hr (Subtype.ext h)
-  have hAlgebraMapNeRoot_4 : (π : ℂ) ≠ 0 := fun h => hValueNeZero (Subtype.ext h)
+  have hAlgebraMapNeRoot_4 : (π : ℂ) ≠ 0 := fun h => argumentInProof_428 (Subtype.ext h)
   obtain ⟨d, hd⟩ := valuationIdentity_176 V hvImpl hp _ (r : ℂ) (IntermediateField.mem_adjoin_simple_self ℚ _) hr0
   obtain ⟨e, he⟩ := valuationIdentity_176 V hvImpl hp _ (π : ℂ) (IntermediateField.mem_adjoin_simple_self ℚ _) hAlgebraMapNeRoot_4
   set a := (Module.finrank ℚ (IntermediateField.adjoin ℚ {(r : ℂ)})).factorial with mvPowerSeriesSlice
@@ -745,7 +745,7 @@ theorem xMemW_5 {Ω : Type} [Field Ω] (w : ValuationSubring Ω) (x : Ω) (n : �
   exact lt_irrefl _ hs
 
 theorem algebraMapGe_11 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) {p : ℕ} (V : ValuationSubring ℂ) (hvImpl : V.valuation (p : ℂ) < 1)
-    (hp : p.Prime) (π : AlgebraicNumbersImpl) (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1) (c : T.R)
+    (hp : p.Prime) (π : AlgebraicNumbersImpl) (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1) (c : T.R)
     (hc : c ∈ Algebra.adjoin AlgebraicNumbersImpl (Set.range m.z)) :
     ∃ J : ℕ, ∀ j ≥ J, algebraMap AlgebraicNumbersImpl T.R π ^ j * c ∈ m.A V ⊤ := by
   have hAMembership_3 : algebraMap AlgebraicNumbersImpl T.R π ∈ m.A V ⊤ :=
@@ -755,7 +755,7 @@ theorem algebraMapGe_11 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInter
     obtain ⟨i, rfl⟩ := hx
     exact ⟨0, fun j _ => mul_mem (pow_mem hAMembership_3 j) (Subring.subset_closure (Or.inr ⟨i, rfl⟩))⟩
   | algebraMap r =>
-    obtain ⟨J, hJImpl⟩ := valuationGe V hvImpl hp π r hValueNeZero primrecSuccPolynomial
+    obtain ⟨J, hJImpl⟩ := valuationGe V hvImpl hp π r argumentInProof_428 primrecSuccPolynomial
     refine ⟨J, fun j hj => ?_⟩
     rw [← map_pow, ← map_mul]
     refine algebraMapMembership_56 m V _ ?_ IntermediateField.mem_top
@@ -782,12 +782,12 @@ theorem algebraMapGe_11 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInter
     exact mul_mem (h1 LamAlgebraicNumbersCondition le_rfl) (h2 k (by omega))
 
 theorem algebraMapMemW_3 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) {p : ℕ} (V : ValuationSubring ℂ) (hvImpl : V.valuation (p : ℂ) < 1)
-    (hp : p.Prime) (π : AlgebraicNumbersImpl) (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1)
+    (hp : p.Prime) (π : AlgebraicNumbersImpl) (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1)
     {w : ValuationSubring T.Ω} (hw : m.valuationInProof V w) (f : T.R) :
     ∃ J : ℕ, T.ι (algebraMap AlgebraicNumbersImpl T.R π ^ J * f) ∈ w := by
   classical
   obtain ⟨P, hSubringGtMvPolynomial, hPf, hPc, -⟩ := coeffDistinct_13 m f
-  choose J hJImpl using fun i => algebraMapGe_11 m V hvImpl hp π hValueNeZero primrecSuccPolynomial (P.coeff i) (hPc i)
+  choose J hJImpl using fun i => algebraMapGe_11 m V hvImpl hp π argumentInProof_428 primrecSuccPolynomial (P.coeff i) (hPc i)
   obtain ⟨t, ht⟩ : ∃ t, t = algebraMap AlgebraicNumbersImpl T.R π ^ ((Finset.range P.natDegree).sup J) := ⟨_, rfl⟩
   refine ⟨(Finset.range P.natDegree).sup J, ?_⟩
   rw [← ht]
@@ -821,7 +821,7 @@ theorem algebraMapMemW_3 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInte
     simpa only [map_mul, map_pow] using h1
 
 theorem valuationBound_136 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) {p : ℕ} (V : ValuationSubring ℂ) (hvImpl : V.valuation (p : ℂ) < 1)
-    (hp : p.Prime) (π : AlgebraicNumbersImpl) (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1)
+    (hp : p.Prime) (π : AlgebraicNumbersImpl) (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : V.valuation (π : ℂ) < 1)
     {w : ValuationSubring T.Ω} (hw : m.valuationInProof V w) (aevalIdentity_910 : (m.aevalIdentity_2 V ⊤).IsPrime) {S : Set T.R}
     (hS : LinearIndepOn AlgebraicNumbersImpl id S) (hTopIffSubmodule : ∀ f, f ∈ m.A V ⊤ ↔ f ∈ Submodule.span (T.coeffEqSupport V ⊤) S)
     (b : T.R) (hb : b ≠ 0) :
@@ -832,16 +832,16 @@ theorem valuationBound_136 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIn
     have h := congrArg (Polynomial.eval b) (Polynomial.X_mul_divX_add P)
     rw [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_C, hPb] at h
     linear_combination h
-  obtain ⟨LamAlgebraicNumbersCondition, hJ1⟩ := algebraMapMemW_3 m V hvImpl hp π hValueNeZero primrecSuccPolynomial hw (P.divX.eval b)
-  obtain ⟨NumberFieldIsCMCondition, hJ2⟩ := algebraMapGe_11 m V hvImpl hp π hValueNeZero primrecSuccPolynomial _ (hPc 0)
+  obtain ⟨LamAlgebraicNumbersCondition, hJ1⟩ := algebraMapMemW_3 m V hvImpl hp π argumentInProof_428 primrecSuccPolynomial hw (P.divX.eval b)
+  obtain ⟨NumberFieldIsCMCondition, hJ2⟩ := algebraMapGe_11 m V hvImpl hp π argumentInProof_428 primrecSuccPolynomial _ (hPc 0)
   have hmem := hJ2 NumberFieldIsCMCondition le_rfl
-  have hMem_36 : algebraMap AlgebraicNumbersImpl T.R π ≠ 0 := (map_ne_zero_iff _ (algebraMap AlgebraicNumbersImpl T.R).injective).2 hValueNeZero
+  have hMem_36 : algebraMap AlgebraicNumbersImpl T.R π ≠ 0 := (map_ne_zero_iff _ (algebraMap AlgebraicNumbersImpl T.R).injective).2 argumentInProof_428
   have hNeInProof : algebraMap AlgebraicNumbersImpl T.R π ^ NumberFieldIsCMCondition * P.coeff 0 ≠ 0 := mul_ne_zero (pow_ne_zero _ hMem_36) hc0
   obtain ⟨d, hd0Impl, hCombEqSubMem, -, g', -, hConnectedComponentIn_8, torsionPoints, hspImpl⟩ := cNeAlgebraMap_6 m V aevalIdentity_910 hS hTopIffSubmodule hTopIffSubmodule _ hmem hNeInProof
   have hDetEqOne : w.valuation (T.ι g') = 1 := by
     obtain ⟨h1, h2⟩ := hw ⟨g', hConnectedComponentIn_8⟩
     exact le_antisymm ((w.valuation_le_one_iff _).2 h1) (not_lt.1 fun h => hspImpl (h2.1 h))
-  obtain ⟨IdealCondition, idealCondition⟩ := valuationGe V hvImpl hp π d⁻¹ hValueNeZero primrecSuccPolynomial
+  obtain ⟨IdealCondition, idealCondition⟩ := valuationGe V hvImpl hp π d⁻¹ argumentInProof_428 primrecSuccPolynomial
   have hq : ((π ^ IdealCondition * d⁻¹ : AlgebraicNumbersImpl) : ℂ) ∈ V := by
     rw [← V.valuation_le_one_iff]
     have h := idealCondition IdealCondition le_rfl
@@ -882,16 +882,16 @@ theorem valuationBound_136 {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIn
     _ = w.valuation (T.ι b) := one_mul _
 
 theorem intermediateFieldValuation : SubgroupValuationSubringCondition_3 := by
-  intro T m V p hG w hw π hValueNeZero primrecSuccPolynomial y
-  obtain ⟨hp, intermediateFieldInProof_6, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ := hG
+  intro T m V p hG w hw π argumentInProof_428 primrecSuccPolynomial y
+  obtain ⟨hp, argumentInProof_435, hIntermediateField_7, s, ihxInProof_2, filterInProof_55⟩ := hG
   obtain ⟨S, hS, hTopIffSubmodule⟩ := filterInProof_55.adjoinIffSubmodule
   have hvImpl : V.valuation (p : ℂ) < 1 := filterInProof_55.existsMvPolynomialTotalDegree.1
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := T.R) y
   have hb0Impl : b ≠ 0 := nonZeroDivisors.ne_zero hb
   have hι : Function.Injective T.ι := IsFractionRing.injective T.R T.Ω
   have complexInProof_10 : T.ι b ≠ 0 := fun h => hb0Impl (hι (h.trans (map_zero _).symm))
-  obtain ⟨LamAlgebraicNumbersCondition, hJ1⟩ := algebraMapMemW_3 m V hvImpl hp π hValueNeZero primrecSuccPolynomial hw a
-  obtain ⟨NumberFieldIsCMCondition, hJ2⟩ := valuationBound_136 m V hvImpl hp π hValueNeZero primrecSuccPolynomial hw filterInProof_55.adjoinMembership_2 hS (hTopIffSubmodule ⊤ le_top) b hb0Impl
+  obtain ⟨LamAlgebraicNumbersCondition, hJ1⟩ := algebraMapMemW_3 m V hvImpl hp π argumentInProof_428 primrecSuccPolynomial hw a
+  obtain ⟨NumberFieldIsCMCondition, hJ2⟩ := valuationBound_136 m V hvImpl hp π argumentInProof_428 primrecSuccPolynomial hw filterInProof_55.adjoinMembership_2 hS (hTopIffSubmodule ⊤ le_top) b hb0Impl
   refine ⟨LamAlgebraicNumbersCondition + NumberFieldIsCMCondition, ?_⟩
   rw [← w.valuation_le_one_iff]
   have e : distBound_5 T π ^ (LamAlgebraicNumbersCondition + NumberFieldIsCMCondition) * (T.ι a / T.ι b) =
@@ -1046,12 +1046,12 @@ theorem coeffNeNatDegree {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixInte
         rfl
     have h2 := congrArg (fun P => P.coeff i) permInProof_11
     simpa [Polynomial.coeff_map] using h2
-  · intro rEqZero
+  · intro argumentInProof_438
     rw [Polynomial.coeff_zero_eq_eval_zero, eval_prod]
     refine Finset.prod_ne_zero_iff.2 fun h hh => ?_
     obtain ⟨g', rfl⟩ := (hO h).1 hh
     simp only [eval_sub, eval_X, eval_C, zero_sub, neg_ne_zero]
-    exact fun h0 => rEqZero ((T.ρ g'.1).injective (h0.trans (map_zero _).symm))
+    exact fun h0 => argumentInProof_438 ((T.ρ g'.1).injective (h0.trans (map_zero _).symm))
   · rw [natDegree_prod_of_monic]
     · simp only [natDegree_X_sub_C, Finset.sum_const, smul_eq_mul, mul_one]
     · intro h _

@@ -26,7 +26,7 @@ lemma valuationStrictBound_10 {A : Type} [Fintype A] {p : A → Prop} {q : Prop}
 lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ : Fintype A) (L : (_ ⊕ A → F) → submoduleInProof_3)
     (r : J × ((Unit ⊕ submoduleSubmonoidEnd) ⊕ Kv ⊕ Bool × Fin (k + 1)) → _ ⊕ A), card A ≤ card J * (card Kv + 2 * k + 2) ∧
     submoduleInProof_14 (card J * (card Kv + 2 * k + 3)) L ∧ (∀ x, SignTypeExactsCondition (L x)) ∧ ∀ x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F,
-      PrImpl x = ∑ a, L (Sum.elim x a) * DeductionImpl fun i => Sum.elim x a (r i) := by
+      PrImpl x = ∑ a, L (Sum.elim x a) * functionalDependenceIndicator fun i => Sum.elim x a (r i) := by
   obtain ⟨e, e0⟩ : ∃ e : J ↪ (Fin (k + 1) → F), ∀ j, e j 0 = 0 := by
     obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le (α := J) (β := Fin k → F) (by simpa using hJImpl)
     exact ⟨⟨fun j => Fin.cons 0 (e j), (Fin.cons_right_injective _).comp e.injective⟩, fun _ => rfl⟩
@@ -37,7 +37,7 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
       submoduleGt_2 (.existsArithmeticAbelianHeights (.inr (j, .inr t))) (.existsArithmeticAbelianHeights (.inl (j, .inl (.inl true)))) (.existsArithmeticAbelianHeights (.inl (j, .inl (.inl false)))) fun u a r =>
       (a = 0 → u = 0) ∧ (a = 1 → decide (r = 1) = t.1 → u = e j t.2)))) (by simp; linarith),
     fun _ => (SignTypeExactsCondition.inlMemInr fun _ => by unfold mvPolynomialPolynomial_3; submoduleInProof_697).mul (SignTypeExactsCondition.adjoinEqTop _), fun x => ?_⟩
-  simp only [Sum.elim_inl, Sum.elim_inr, DeductionImpl, mul_assoc, mulIdentity_11, PrImpl, Sum.forall, Sum.map_inl, Sum.map_inr, id, forall_const, Prod.forall]
+  simp only [Sum.elim_inl, Sum.elim_inr, functionalDependenceIndicator, mul_assoc, mulIdentity_11, PrImpl, Sum.forall, Sum.map_inl, Sum.map_inr, id, forall_const, Prod.forall]
   generalize hc : (fun j k => x (j, .inl k)) = c
   simp only [congrFun₂ hc]
   have toPArithmeticAction : ∀ i j, decide (c i (.inl false) = 1) = decide (c j (.inl false) = 1) ↔ c i (.inl false) = c j (.inl false) :=
@@ -101,14 +101,14 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
 lemma elimIdentity_119 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ : Fintype A) (L : (_ ⊕ A → F) → submoduleInProof_3)
     (r : J × ((Unit ⊕ submoduleSubmonoidEnd) ⊕ Kv ⊕ Bool × Fin (k + 1)) → _ ⊕ A), card A ≤ card J * (card Kv + 2 * k + 2) ∧
     submoduleInProof_14 (card J * (card Kv + 2 * k + 3)) L ∧ ∀ x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F,
-      PrImpl x = ∑ a, L (Sum.elim x a) * DeductionImpl fun i => Sum.elim x a (r i) :=
+      PrImpl x = ∑ a, L (Sum.elim x a) * functionalDependenceIndicator fun i => Sum.elim x a (r i) :=
   let ⟨A, i, L, r, h1, h2, _, h3⟩ := elimIdentity_21 hJImpl
   ⟨A, i, L, r, h1, h2, h3⟩
 
 lemma submoduleCard_8 {σ : ℕ} (h : card J ≤ 2 ^ σ) :
-    submoduleInProof_14 (1000 * card J * (card submoduleSubmonoidEnd + card Kv + 1) * (σ + 1) ^ 2) (DeductionImpl (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv)) :=
+    submoduleInProof_14 (1000 * card J * (card submoduleSubmonoidEnd + card Kv + 1) * (σ + 1) ^ 2) (functionalDependenceIndicator (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv)) :=
   submoduleInProof_40 (consMvPolynomial _ J submoduleSubmonoidEnd Kv σ (fun x j k => x (j, .inl k)) (fun x j k => x (j, .inr k)) h (fun _ _ => .existsArithmeticAbelianHeights _)
-    fun _ _ => .existsArithmeticAbelianHeights _) fun x => by simp only [DeductionImpl, funext_iff]
+    fun _ _ => .existsArithmeticAbelianHeights _) fun x => by simp only [functionalDependenceIndicator, funext_iff]
 variable {N k τ v b : ℕ}
 lemma submoduleInProof_126 (hJImpl : card J ≤ N) (hN : N ≤ 2 ^ k) (hb : card submoduleSubmonoidEnd + card Kv + 2 * k + 4 ≤ b) :
     submoduleInProof_14 (1002 * (N * b * (k + 1) ^ 2)) (PrImpl (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv)) := by

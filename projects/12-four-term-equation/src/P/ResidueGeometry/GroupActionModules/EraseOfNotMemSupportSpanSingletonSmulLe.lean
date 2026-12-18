@@ -47,20 +47,20 @@ theorem submoduleInProof_133 (h : k b = k a) (q : ZMod (p ^ (m + 1))) :
     simp [Finsupp.erase_apply, this]
   · simp [valueEqZero_110.1 hvImpl a ha]
 
-theorem leAntisymmLeISupOfLe {w : ℤ} (h : N ≤ subringInProof_44 p m k w) : ConstantHAbcStatementCondition k N :=
+theorem leAntisymmLeISupOfLe {w : ℤ} (h : N ≤ subringInProof_44 p m k w) : IsHomogeneous k N :=
   le_antisymm (le_iSup_of_le w (le_inf le_rfl h)) (iSup_le fun _ => inf_le_left)
 
-theorem leAntisymmSupLe_2 (h : ConstantHAbcStatementCondition k N) (h' : ConstantHAbcStatementCondition k N') : ConstantHAbcStatementCondition k (N ⊔ N') := by
+theorem leAntisymmSupLe_2 (h : IsHomogeneous k N) (h' : IsHomogeneous k N') : IsHomogeneous k (N ⊔ N') := by
   refine le_antisymm (sup_le ?_ ?_) (iSup_le fun _ => inf_le_left)
   · exact h.le.trans (iSup_mono fun _ => inf_le_inf_right _ le_sup_left)
   · exact h'.le.trans (iSup_mono fun _ => inf_le_inf_right _ le_sup_right)
 
-theorem finsuppSingle_15 (h : N ≤ hyp 1 a) : ConstantHAbcStatementCondition (Finsupp.single a 1) N := by
+theorem finsuppSingle_15 (h : N ≤ hyp 1 a) : IsHomogeneous (Finsupp.single a 1) N := by
   refine leAntisymmLeISupOfLe (w := 0) fun v hvImpl => valueEqZero_110.2 fun l hl => ?_
   obtain rfl : a = l := by_contra fun e => hl (Finsupp.single_eq_of_ne (Ne.symm e))
   exact subgroupZModIff.1 (h hvImpl)
 
-theorem finsuppSingle_20 (k : ℕ →₀ ℤ) (q : ZMod (p ^ (m + 1))) (a : ℕ) : ConstantHAbcStatementCondition k (aevalIdentity_2 (q • basisVec a : VectorModPow p m)) := by
+theorem finsuppSingle_20 (k : ℕ →₀ ℤ) (q : ZMod (p ^ (m + 1))) (a : ℕ) : IsHomogeneous k (aevalIdentity_2 (q • basisVec a : VectorModPow p m)) := by
   refine leAntisymmLeISupOfLe (w := k a) ((Submodule.span_singleton_le_iff_mem _ _).2 (valueEqZero_110.2 fun l hl => ?_))
   have : l ≠ a := fun e => hl (by rw [e])
   simp [this]
@@ -75,7 +75,7 @@ theorem aevalIdentityBound (h : v c = 0) : aevalIdentity_2 v ≤ hyp 1 c := (Sub
 theorem supLeLe_2 (ha : c ≠ a) (hb : c ≠ b) : primrecGtUnpair_2 i a b s ≤ hyp 1 c :=
   sup_le (aevalIdentityBound (by simp [ha, hb])) (aevalIdentityBound (by simp [hb]))
 
-theorem zMod_93 (k : ℕ →₀ ℤ) : ConstantHAbcStatementCondition k (primrecGtUnpair_2 i a b (0 : ZMod (p ^ (m + 1)))) := by
+theorem zMod_93 (k : ℕ →₀ ℤ) : IsHomogeneous k (primrecGtUnpair_2 i a b (0 : ZMod (p ^ (m + 1)))) := by
   rw [inlIdentity_26, zero_smul, add_zero]
   exact leAntisymmSupLe_2 (finsuppSingle_20 _ _ _) (finsuppSingle_20 _ _ _)
 
@@ -85,25 +85,25 @@ theorem submoduleEqAdd (h : a ≠ b) (s q : ZMod (p ^ (m + 1))) :
   rw [inlIdentity_26, inlIdentity_26, submoduleMapSupEq, aevalIdentityIdentity_3, aevalIdentityIdentity_3, map_smul, map_smul, submoduleEqV_6 (v := basisVec b) _ (by simp [h]), submoduleEqErase, e,
     one_smul, Finsupp.erase_of_notMem_support (by simp [h]), add_smul, add_assoc]
 
-def coordinateWronskian (q : ZMod (p ^ (m + 1))) (c d : ℕ) : subringInProof_5 p m := aevalIdentity_2 (q • basisVec c) ⊔ aevalIdentity_2 (q • basisVec d)
+def supScaledBasisSpans (q : ZMod (p ^ (m + 1))) (c d : ℕ) : subringInProof_5 p m := aevalIdentity_2 (q • basisVec c) ⊔ aevalIdentity_2 (q • basisVec d)
 
-theorem aevalIdentitySup_2 : (coordinateWronskian q c d).FG := (aevalIdentity_141 _).sup (aevalIdentity_141 _)
-theorem finsuppSingleSupLe (k : ℕ →₀ ℤ) : ConstantHAbcStatementCondition k (coordinateWronskian q c d) := leAntisymmSupLe_2 (finsuppSingle_20 _ _ _) (finsuppSingle_20 _ _ _)
-theorem supLeSubmoduleSubfieldLe (hc : a ≠ c) (hd : a ≠ d) : coordinateWronskian q c d ≤ hyp 1 a :=
+theorem aevalIdentitySup_2 : (supScaledBasisSpans q c d).FG := (aevalIdentity_141 _).sup (aevalIdentity_141 _)
+theorem finsuppSingleSupLe (k : ℕ →₀ ℤ) : IsHomogeneous k (supScaledBasisSpans q c d) := leAntisymmSupLe_2 (finsuppSingle_20 _ _ _) (finsuppSingle_20 _ _ _)
+theorem supLeSubmoduleSubfieldLe (hc : a ≠ c) (hd : a ≠ d) : supScaledBasisSpans q c d ≤ hyp 1 a :=
   sup_le (aevalIdentityBound (by simp [hc])) (aevalIdentityBound (by simp [hd]))
 theorem aevalIdentityIffZMod {w : VectorModPow p m} : w ∈ aevalIdentity_2 u ⊔ aevalIdentity_2 v ↔ ∃ x y : ZMod (p ^ (m + 1)), x • u + y • v = w := by
   rw [← Submodule.span_insert, Submodule.mem_span_pair]
-theorem oneSmulSupLeSupLe : coordinateWronskian q c d ≤ coordinateWronskian 1 c d := by
-  simp only [coordinateWronskian, one_smul]
+theorem oneSmulSupLeSupLe : supScaledBasisSpans q c d ≤ supScaledBasisSpans 1 c d := by
+  simp only [supScaledBasisSpans, one_smul]
   exact sup_le_sup (Submodule.span_singleton_smul_le _ _ _) (Submodule.span_singleton_smul_le _ _ _)
 
-theorem submoduleSubfieldIff (h : c ≠ d) : v ∈ coordinateWronskian 1 c d ↔ v c • basisVec c + v d • basisVec d = v := by
-  simp only [coordinateWronskian, one_smul, aevalIdentityIffZMod]
+theorem submoduleSubfieldIff (h : c ≠ d) : v ∈ supScaledBasisSpans 1 c d ↔ v c • basisVec c + v d • basisVec d = v := by
+  simp only [supScaledBasisSpans, one_smul, aevalIdentityIffZMod]
   refine ⟨?_, fun e => ⟨_, _, e⟩⟩
   rintro ⟨x, y, rfl⟩
   simp [h, h.symm]
 
-theorem isComplSubring (h : c ≠ d) : IsCompl (coordinateWronskian 1 c d : subringInProof_5 p m) (hyp 1 c ⊓ hyp 1 d) := by
+theorem isComplSubring (h : c ≠ d) : IsCompl (supScaledBasisSpans 1 c d : subringInProof_5 p m) (hyp 1 c ⊓ hyp 1 d) := by
   refine ⟨Submodule.disjoint_def.2 fun v hvImpl hv' => ?_, codisjoint_iff_le_sup.2 fun v _ => ?_⟩
   · rw [← (submoduleSubfieldIff h).1 hvImpl, subgroupZModIff.1 hv'.1, subgroupZModIff.1 hv'.2, zero_smul, zero_smul, add_zero]
   · refine Submodule.mem_sup.2 ⟨v c • basisVec c + v d • basisVec d, ?_, v - (v c • basisVec c + v d • basisVec d), ⟨?_, ?_⟩, by abel⟩
@@ -111,11 +111,11 @@ theorem isComplSubring (h : c ≠ d) : IsCompl (coordinateWronskian 1 c d : subr
     · exact subgroupZModIff.2 (by simp [h])
     · exact subgroupZModIff.2 (by simp [h.symm])
 
-theorem zModEqFinrankIdentity (c d i : ℕ) : (coordinateWronskian ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d : subringInProof_5 p m) =
+theorem zModEqFinrankIdentity (c d i : ℕ) : (supScaledBasisSpans ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d : subringInProof_5 p m) =
     ⨆ l ∈ ({c, d} : Finset ℕ), isHomogeneousMemAlgebraMap (ResidueGeometry.column 1 l) i := by
   rw [Finset.iSup_insert, Finset.iSup_singleton]; rfl
 
-theorem submoduleIdentity_64 (h : c ≠ d) : valuationStrictBound (submoduleInProof_42 c (basisVec d)) (coordinateWronskian q c d) = coordinateWronskian q c d := by
+theorem submoduleIdentity_64 (h : c ≠ d) : valuationStrictBound (submoduleInProof_42 c (basisVec d)) (supScaledBasisSpans q c d) = supScaledBasisSpans q c d := by
   refine submoduleEqN_3 fun v hvImpl => ?_
   obtain ⟨x, y, rfl⟩ := aevalIdentityIffZMod.1 hvImpl
   exact aevalIdentityIffZMod.2 ⟨0, x, by simp [h]⟩
@@ -176,8 +176,8 @@ theorem aevalIdentityIdentity_39 (h : v ∈ N) : aevalIdentity_2 (u + v) ⊔ N =
   · simpa using Submodule.add_mem_sup (Submodule.mem_span_singleton_self (u + v)) (N.neg_mem h)
 
 theorem subgroupZModIdentity_4 (h : SubIffFamCondition a b c d) :
-    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊔ coordinateWronskian 1 c d = primrecGtUnpair_2 i a b s ⊔ coordinateWronskian 1 c d := by
-  rw [subgroupZModEqAevalIdentity h, inlIdentity_26, sup_sup_distrib_right, sup_sup_distrib_right (c := coordinateWronskian 1 c d), aevalIdentityIdentity_39, aevalIdentityIdentity_39]
+    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊔ supScaledBasisSpans 1 c d = primrecGtUnpair_2 i a b s ⊔ supScaledBasisSpans 1 c d := by
+  rw [subgroupZModEqAevalIdentity h, inlIdentity_26, sup_sup_distrib_right, sup_sup_distrib_right (c := supScaledBasisSpans 1 c d), aevalIdentityIdentity_39, aevalIdentityIdentity_39]
   · exact aevalIdentityIffZMod.2 ⟨0, p, by simp⟩
   · exact aevalIdentityIffZMod.2 ⟨1, s, by simp⟩
 
@@ -193,8 +193,8 @@ theorem zModEqZero_18 (hi : i ≤ m + 1) : (p : ZMod (p ^ (m + 1))) ^ (m + 1 - i
   rw [← pow_add, Nat.sub_add_cancel hi, ← Nat.cast_pow, ZMod.natCast_self]
 
 theorem subgroupZModEqZMod (h : SubIffFamCondition a b c d) (hi : i ≤ m) :
-    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊓ coordinateWronskian 1 c d =
-      coordinateWronskian ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d := by
+    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊓ supScaledBasisSpans 1 c d =
+      supScaledBasisSpans ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d := by
   have z := zModEqZero_18 (p := p) (hi.trans m.le_succ)
   have e : (p : ZMod (p ^ (m + 1))) ^ (m + 1 - i) = p ^ (m - i) * p := by rw [← pow_succ, Nat.sub_add_comm hi]
   rw [subgroupZModEqAevalIdentity h]
@@ -219,8 +219,8 @@ theorem subgroupZModEqZMod (h : SubIffFamCondition a b c d) (hi : i ≤ m) :
     rw [e] at z ⊢
     linear_combination (norm := module) z • basisVec b
 
-theorem disjointMonoLeftEq (h : SubIffFamCondition a b c d) : (primrecGtUnpair_2 i a b s ⊔ coordinateWronskian q c d) ⊓ coordinateWronskian 1 c d = coordinateWronskian q c d := by
-  have e : primrecGtUnpair_2 i a b s ⊓ coordinateWronskian 1 c d = ⊥ := ((isComplSubring h.cd).disjoint.symm.mono_left
+theorem disjointMonoLeftEq (h : SubIffFamCondition a b c d) : (primrecGtUnpair_2 i a b s ⊔ supScaledBasisSpans q c d) ⊓ supScaledBasisSpans 1 c d = supScaledBasisSpans q c d := by
+  have e : primrecGtUnpair_2 i a b s ⊓ supScaledBasisSpans 1 c d = ⊥ := ((isComplSubring h.cd).disjoint.symm.mono_left
     (le_inf (supLeLe_2 h.ac.symm h.toAffinePoint.symm) (supLeLe_2 h.ad.symm h.valuationLePow.symm))).eq_bot
   rw [sup_comm, sup_inf_assoc_of_le _ oneSmulSupLeSupLe, e, sup_bot_eq]
 

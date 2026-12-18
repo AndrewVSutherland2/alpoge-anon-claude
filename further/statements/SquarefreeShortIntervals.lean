@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 `a`, `b`, `N`, `L` with `N ≥ N₀(a, b)`, `N ≤ L ^ (a + 1)` and `L ≤ N`, the number of squarefree `m ∈ (N, N + L]`
 differs from `(6 / π ^ 2) L` by at most `L / (b + 1)`; here `N₀ = squarefreeShortIntervalThreshold
 arithmeticInProof_131` is an explicit tower-type bound.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.squarefree_shortIntervals` (project 05). -/
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.squarefree_shortIntervals` (project 05). -/
 
 noncomputable section
 

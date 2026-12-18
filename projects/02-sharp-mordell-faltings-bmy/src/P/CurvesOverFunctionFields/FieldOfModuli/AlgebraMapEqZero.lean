@@ -73,10 +73,10 @@ theorem valueEqZero_454 (hL : CardInjectiveSupportMonomialPrimes) (P : PlaceImpl
   have hmainImpl := eq_neg_of_add_eq_zero_left he
   have hgeImpl := P.unfoldMapNeg hM hrestImpl
   rw [← hmainImpl] at hgeImpl
-  have rEqZero : algebraMap k F (e p0) * x ^ p0.1 * y ^ p0.2 ≠ 0 :=
+  have argumentInProof_438 : algebraMap k F (e p0) * x ^ p0.1 * y ^ p0.2 ≠ 0 :=
     mul_ne_zero (mul_ne_zero ((map_ne_zero _).mpr hne0) (pow_ne_zero _ hx)) (pow_ne_zero _ hy)
   rcases hgeImpl with h | h
-  · exact rEqZero h
+  · exact argumentInProof_438 h
   · rw [hordImpl p0 hp0 hne0] at h
     omega
 

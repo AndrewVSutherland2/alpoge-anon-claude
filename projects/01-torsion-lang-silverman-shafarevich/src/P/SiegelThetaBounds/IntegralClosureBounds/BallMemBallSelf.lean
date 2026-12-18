@@ -8,7 +8,7 @@ noncomputable section
 namespace SiegelModularVarieties.ThetaGaloisAction
 open Matrix Complex
 
-theorem factorialDvdPowSelf (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) {g M₁ M₂ : ℕ} (hB : ∀ M, 0 < M → M₁ ∣ M → 4 ∣ M ∧ ∃ 𝒯, Base g M 1 𝒯)
+theorem factorialDvdPowSelf (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) {g M₁ M₂ : ℕ} (hB : ∀ M, 0 < M → M₁ ∣ M → 4 ∣ M ∧ ∃ 𝒯, Base g M 1 𝒯)
     (hC : ∀ L, 0 < L → M₂ ∣ L → ∀ (σ : ℂ ≃+* ℂ) (k : ℤ),
       σ (ex (1 / (2 * L ^ 2))) = ex (k / (2 * L ^ 2)) → ∀ τ ∈ pNeEval g, ∃ τ' ∈ pNeEval g, ∃ κ : ℂ, κ ≠ 0 ∧
         ∀ y : idealMvPowerSeries_2 g → ℤ, σ (polynomialMvPolynomial τ fun i => (y i : ℚ) / L) = κ * polynomialMvPolynomial τ' fun i => (((ringHomEqSupport g k *ᵥ y) i : ℤ) : ℚ) / L)

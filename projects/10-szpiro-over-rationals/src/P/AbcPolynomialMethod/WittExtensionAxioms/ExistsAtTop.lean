@@ -12,10 +12,10 @@ namespace ArithmeticProofFramework.PrimePowerModules
 open RadialMetricAction ArithmeticProofFramework.ResidueGeometry
 variable {p m : ℕ} [Fact p.Prime] {Ω M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ}
 
-private theorem isHomogeneousUnitsGt {n D : ℕ} {c : ℝ} (L : ZMod (p ^ n) → MatrixZModCondition Ω) (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).totalDegreeIffEval)
+private theorem isHomogeneousUnitsGt {n D : ℕ} {c : ℝ} (L : ZMod (p ^ n) → OppositeFiltrationPair Ω) (hL : ∀ z, (L z).down = (L 0).down)
     {Φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ)
-    (castGtDistinct : ∀ ξ ε, CondSuccCondition (subgroupSub ((ofFnTorUnits L D ε)⁻¹ * (ofFnTorUnits L D ξ)⁻¹ * ofFnTorUnits L D (ξ + ε)) • (L 0).up) (L 0).up (c / (p : ℝ) ^ D))
-    (pt : ∀ z : ℤ, CondSuccCondition (subgroupSub (ofFnTorUnits L D z) • (L 0).up) (L z).up (c / (p : ℝ) ^ D)) :
+    (castGtDistinct : ∀ ξ ε, ShiftClose (subgroupSub ((ofFnTorUnits L D ε)⁻¹ * (ofFnTorUnits L D ξ)⁻¹ * ofFnTorUnits L D (ξ + ε)) • (L 0).up) (L 0).up (c / (p : ℝ) ^ D))
+    (pt : ∀ z : ℤ, ShiftClose (subgroupSub (ofFnTorUnits L D z) • (L 0).up) (L z).up (c / (p : ℝ) ^ D)) :
     Nonempty (PrimeZModWittVectorStabData (fun z => (L z).map h) D c) := by
   obtain ⟨co, optionEquivLeftCoeff, g, g', mvPolynomialNeAeval, adjoinLeSubmodule⟩ := existsCommuteStab (fun z => (L z).map h) D fun z => congrArg (isHomogeneousInProof h) (hL z)
   refine ⟨⟨ofFnTorUnits _ D, oneIdentity_35 _ D, co, optionEquivLeftCoeff, g, g', mvPolynomialNeAeval, adjoinLeSubmodule, fun ξ ε => ?_, fun z => ?_⟩⟩

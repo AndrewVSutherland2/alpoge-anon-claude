@@ -53,19 +53,19 @@ theorem algebraMapGt_2 {F τ : Type} [Fintype τ] [Field F] {x : 𝒞.θ ⊕ �
 theorem logLePow_2 {G G' : ℕ → ℕ} (hG : Lift G G') {s k t : ℕ} (hk : k ≤ s) (ht : t ≤ s * s) :
     G s + s + k * G (s + s * s) + k * t * s ≤ G' s := by
   have hg := hG.1
-  have h1 : s ≤ G^[1] s := hg.bLePow 1 s
+  have h1 : s ≤ G^[1] s := hg.le_iterate 1 s
   have hG1Impl : G s ≤ G^[1] s := by simp
-  have h2 : s * s ≤ G^[2] s := hg.mulLeMax h1 h1
-  have h3 : s + s * s ≤ G^[3] s := hg.add_memInProof (hg.up h1 (by norm_num)) h2
+  have h2 : s * s ≤ G^[2] s := hg.mul_le_iterate_succ h1 h1
+  have h3 : s + s * s ≤ G^[3] s := hg.add_le_iterate_succ (hg.up h1 (by norm_num)) h2
   have h4 : G (s + s * s) ≤ G^[4] s := hg.powBoundInProof_4 h3
   have hPowLeT_2 : k ≤ G^[4] s := hg.up (hk.trans h1) (by norm_num)
-  have h5 : k * G (s + s * s) ≤ G^[5] s := hg.mulLeMax hPowLeT_2 h4
+  have h5 : k * G (s + s * s) ≤ G^[5] s := hg.mul_le_iterate_succ hPowLeT_2 h4
   have idealMembershipAddBound : t ≤ G^[4] s := hg.up (ht.trans h2) (by norm_num)
-  have h5' : k * t ≤ G^[5] s := hg.mulLeMax hPowLeT_2 idealMembershipAddBound
-  have h6Impl : k * t * s ≤ G^[6] s := hg.mulLeMax h5' (hg.up h1 (by norm_num))
-  have h2' : G s + s ≤ G^[2] s := hg.add_memInProof hG1Impl h1
-  have hMulLeOne_2 : G s + s + k * G (s + s * s) ≤ G^[6] s := hg.add_memInProof (hg.up h2' (by norm_num)) (hg.up h5 (by norm_num))
-  exact hG.le (hg.add_memInProof hMulLeOne_2 h6Impl) (by norm_num)
+  have h5' : k * t ≤ G^[5] s := hg.mul_le_iterate_succ hPowLeT_2 idealMembershipAddBound
+  have h6Impl : k * t * s ≤ G^[6] s := hg.mul_le_iterate_succ h5' (hg.up h1 (by norm_num))
+  have h2' : G s + s ≤ G^[2] s := hg.add_le_iterate_succ hG1Impl h1
+  have hMulLeOne_2 : G s + s + k * G (s + s * s) ≤ G^[6] s := hg.add_le_iterate_succ (hg.up h2' (by norm_num)) (hg.up h5 (by norm_num))
+  exact hG.le (hg.add_le_iterate_succ hMulLeOne_2 h6Impl) (by norm_num)
 
 end LiftCondition_11
 

@@ -15,7 +15,7 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 variable {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) (c : TopIntSmulSubData M)
 
-theorem topInProof_48 (y : M.F) : IdealIndRenameBindData c.z c.z' (c.valueNonnegPolynomialLe.mapFiltration y) :=
+theorem topInProof_48 (y : M.F) : ConePairingsCancelAt c.z c.z' (c.valueNonnegPolynomialLe.mapFiltration y) :=
   c.topInProof.iffStepAddComm.1 fun a => by rw [FiniteMassSubmoduleSystem.LaxHom.stepEqApp]; exact c.topIntSub _
 
 theorem topBox_5 (y : M.F) : L2Filtration.PairingsCancelOnSteps c.z c.z' (c.valueNonnegPolynomialLe.mapFiltration y ⊞₂ c.z') :=
@@ -118,11 +118,11 @@ private theorem subLeDist_31 (y y' : M.F) : 𝔟.isIntegralToSubring g y - 𝔟.
   refine le_of_tendsto ((SaturatedFamily.tendstoGtMatrix_2 hg 𝔟 y).sub (SaturatedFamily.tendstoGtMatrix_2 hg 𝔟 y')) ?_
   filter_upwards [eventually_gt_atTop 0] with q hq
   have hq' : (0 : ℝ) < q := Nat.cast_pos.2 hq
-  have ha : radius (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) = √(q * 𝔟.rank) := by
+  have ha : radius (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) = √(q * 𝔟.rank) := by
     rw [← Real.sqrt_sq (valueNonneg _), L2Filtration.powIdentity_5, FiniteMassSubmoduleSystem.subCardEq, SaturatedFamily.mulIdentity_17 𝔟 hg]
   have hb : dist (subInProof_25 y q) (subInProof_25 y' q) = √q * dist y y' := by
     rw [← Real.sqrt_sq dist_nonneg, distIdentity_37, Real.sqrt_mul hq'.le, Real.sqrt_sq dist_nonneg]
-  have h := matrixLeDist (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) (subInProof_25 y q) (subInProof_25 y' q)
+  have h := matrixLeDist (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) (subInProof_25 y q) (subInProof_25 y' q)
   rw [ha, hb, Real.sqrt_mul hq'.le, matrixIdentity, matrixIdentity (L2Filtration.ofLatticeElement _) (subInProof_25 y' q), mul_mul_mul_comm,
     Real.mul_self_sqrt hq'.le] at h
   rw [div_sub_div_same, sub_sub_sub_cancel_right, div_le_iff₀ hq']
@@ -152,7 +152,7 @@ private theorem natAbsInlBound_3 (y : M.F) (A : ℕ) {θ : ℝ} (hθ : θ ∈ Se
 private theorem matrixEqConst (y : M.F) : conePairing (L2Filtration.ofLatticeElement (𝔟.subInProof_12 g c)) (c.valueNonnegPolynomialLe.mapFiltration y ⊞₂ c.z') =
     (SaturatedFamily.const (𝔟.subInProof_12 g c)).isIntegralToSubring g (c.valueNonnegPolynomialLe.mapFiltration y) + conePairing (L2Filtration.ofLatticeElement (𝔟.subInProof_12 g c)) c.z' := by
   rw [SaturatedFamily.constEqMatrix_2 hg]
-  exact IdealIndRenameBindData.matrixBound c.topInProof.symm (topInProof_48 c y).symm (submonoidEndComapBound 𝔟 g c).symm
+  exact ConePairingsCancelAt.matrixBound c.topInProof.symm (topInProof_48 c y).symm (submonoidEndComapBound 𝔟 g c).symm
 
 private theorem subLeMatrix_5 (y : M.F) (A : ℕ) :
     𝔟.isIntegralToSubring g (y.truncate A) - 𝔟.isIntegralToSubring g c.z ≤

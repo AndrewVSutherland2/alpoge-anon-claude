@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.NormLeExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -33,11 +33,11 @@ private lemma addEqMellin (P : WeakFEPair ℂ) (n : ℕ) (hn : 0 < n) (a : ℕ) 
     rw [show (n : ℂ) / 2 - n * s / 2 = n * (1 - s) / 2 by ring]
     field_simp
     ring
-  · obtain ⟨rEqZero, hg0⟩ := h0 ha
-    have hP : IsStrongFEPair P := ⟨rEqZero, hg0⟩
-    simp only [rEqZero, hg0, sub_zero, mul_zero, add_zero]
+  · obtain ⟨argumentInProof_438, hg0⟩ := h0 ha
+    have hP : IsStrongFEPair P := ⟨argumentInProof_438, hg0⟩
+    simp only [argumentInProof_438, hg0, sub_zero, mul_zero, add_zero]
     rw [← hP.Λ_eq]
-    simp [WeakFEPair.Λ, rEqZero, hg0]
+    simp [WeakFEPair.Λ, argumentInProof_438, hg0]
 
 set_option maxHeartbeats 600000 in
 private lemma normLeExp_46 (P : WeakFEPair ℂ) (n a : ℕ) (hn : 0 < n) (C0 : ℝ)
@@ -150,7 +150,7 @@ theorem weakFEPairInProof.differentiableEqExp (P : WeakFEPair ℂ) (n : ℕ) (hn
       (∀ s : ℂ, E s = P.ε * Ê (1 - s)) ∧
       E 0 = 2 / n * P.f₀ ∧ Ê 0 = 2 / n * P.g₀ ∧
       (∃ C : ℝ, ∀ s : ℂ, ‖E s‖ ≤ C * Real.exp (C * ‖s‖ ^ (3 / 2 : ℝ))) := by
-  obtain ⟨C0, hC0Impl⟩ := DeductionImpl.LSeriesContinuation.weakFEPairInProof.normLeExp_29 P hf hg
+  obtain ⟨C0, hC0Impl⟩ := ClassFieldTheory.LSeriesContinuation.weakFEPairInProof.normLeExp_29 P hf hg
   refine ⟨fun s ↦ s * (s - 1) * P.Λ₀ ((n : ℂ) * s / 2 + (a : ℂ) / 2) - 2 / n * (s - 1) * P.f₀
       + 2 / n * s * P.ε * P.g₀,
     fun s ↦ s * (s - 1) * P.symm.Λ₀ ((n : ℂ) * s / 2 + (a : ℂ) / 2) - 2 / n * (s - 1) * P.g₀
@@ -174,4 +174,4 @@ theorem weakFEPairInProof.differentiableEqExp (P : WeakFEPair ℂ) (n : ℕ) (hn
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

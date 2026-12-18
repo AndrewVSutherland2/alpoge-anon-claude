@@ -19,11 +19,11 @@ private theorem mulLeLog_12 (m n : ℕ) (hn : 0 < n) :
   · simp
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  have differentiableOnEqExp : Real.log (2 * ((m * (2 * n) : ℕ) : ℝ)) = Real.log 2 + Real.log (2 * m) + Real.log n := by
+  have argumentInProof_397 : Real.log (2 * ((m * (2 * n) : ℕ) : ℝ)) = Real.log 2 + Real.log (2 * m) + Real.log n := by
     push_cast
     rw [show (2 : ℝ) * (m * (2 * n)) = 2 * (2 * m) * n by ring, Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by positivity) (by positivity)]
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   have h2 : Real.log 2 ≤ 1 := (Real.log_two_lt_d9.trans (by norm_num)).le
   have hmn : (0 : ℝ) ≤ m * n := by positivity
   push_cast
@@ -83,7 +83,7 @@ theorem finrankFinrankPos_15 (d : ArakelovDegree A) (finrankEqSubmodule : BasisF
   have hq : ⌈Real.exp x⌉₊ ≠ 0 := (Nat.ceil_pos.2 (Real.exp_pos x)).ne'
   have hvol := MatrixDegreeCalculus.integralIdentityLeEvalDistinct d hY hq (natAbsLeExp_2 he t ht)
   rw [ArakelovDegree.integralMapDegreeDefect, ← submoduleSystemEqMatrix parInProof_2 e t S, ← subEqEvalDistinct parInProof_2 e t S, finrankIdentity_10] at hvol
-  have differentiableOnEqExp := logBound_106 hx
+  have argumentInProof_397 := logBound_106 hx
   have hl : Real.log 2 ≤ (1 + Real.log (finrank ℚ F)) ^ 2 := by
     have h2 : Real.log 2 ≤ 1 := (Real.log_two_lt_d9.trans (by norm_num)).le
     have h1 : 0 ≤ Real.log (finrank ℚ F) := Real.log_natCast_nonneg _

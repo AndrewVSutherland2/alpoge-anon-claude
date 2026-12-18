@@ -32,8 +32,8 @@ private theorem powMemA_4 {K : Type} [Field K] [CharZero K]
     exact A.mul_mem hk hl
 
 private theorem powMemJ {K : Type} [Field K] [CharZero K] (A : Subalgebra ℚ K) {y : K}
-    (hy : y ∈ A) {x : K} {k l : ℕ} (existsDenCast : k ≤ l) (hk : y ^ k * x ∈ A) : y ^ l * x ∈ A := by
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le existsDenCast
+    (hy : y ∈ A) {x : K} {k l : ℕ} (argumentInProof_398 : k ≤ l) (hk : y ^ k * x ∈ A) : y ^ l * x ∈ A := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le argumentInProof_398
   rw [show y ^ (k + j) * x = y ^ j * (y ^ k * x) by ring]
   exact A.mul_mem (A.pow_mem hy j) hk
 
@@ -51,7 +51,7 @@ theorem isIntegralPos_6 {K : Type} [Field K] [CharZero K]
   have hcoefImpl : ∀ i, f.coeff i ∈ Algebra.adjoin ℚ (insert y⁻¹ (A : Set K)) := fun i => by
     simp only [f, Polynomial.coeff_map]
     exact (p.coeff i).2
-  have rEqZero : f.eval s⁻¹ = 0 := by
+  have argumentInProof_438 : f.eval s⁻¹ = 0 := by
     simp only [f, ← Polynomial.eval₂_eq_eval_map]
     exact hp
   let k₀ := ∑ i ∈ Finset.range f.natDegree, kf (f.coeff i)
@@ -79,7 +79,7 @@ theorem isIntegralPos_6 {K : Type} [Field K] [CharZero K]
   obtain ⟨q, hq, -, hqm⟩ := Polynomial.lifts_and_degree_eq_and_monic hlift hgm
   have hint : IsIntegral A (y ^ k₀ * s⁻¹) := by
     refine ⟨q, hqm, ?_⟩
-    rw [Polynomial.eval₂_eq_eval_map, hq, Polynomial.scaleRoots_eval_mul, rEqZero, mul_zero]
+    rw [Polynomial.eval₂_eq_eval_map, hq, Polynomial.scaleRoots_eval_mul, argumentInProof_438, mul_zero]
   have hIsIntegralIdentity_2 : IsIntegral A y := isIntegral_algebraMap (x := (⟨y, hy⟩ : A))
   refine ⟨k₀ + 1, Nat.succ_pos _, ?_⟩
   rw [show y ^ (k₀ + 1) / s = y * (y ^ k₀ * s⁻¹) by ring]

@@ -266,14 +266,14 @@ theorem finrankBound_90 {E L : Type} [AddCommGroup E] [Module ℚ E] [AddCommGro
   omega
 
 theorem algebraMapLtValuation_2 {P : ℚ[X][X]} {x y : K} {x₀ y₀ : ℚ} {ι : K →ₐ[ℚ] LaurentSeries ℚ} (hP : P.Monic)
-    (hm : IsModel P x y) (hB : AevalCoeffCondition ι x y x₀ y₀) (hValueNeZero : x - algebraMap ℚ K x₀ ≠ 0) :
+    (hm : IsModel P x y) (hB : AevalCoeffCondition ι x y x₀ y₀) (argumentInProof_428 : x - algebraMap ℚ K x₀ ≠ 0) :
     x - algebraMap ℚ K x₀ ∈ valuationSubringInProof_95 ι ∧ (valuationSubringInProof_95 ι).valuation (x - algebraMap ℚ K x₀) < 1 ∧
       (valuationSubringInProof_95 ι).valuation (y - algebraMap ℚ K y₀) < 1 ∧ y ∈ valuationSubringInProof_95 ι := by
   have hValuationLtOne : Valued.v (ι (x - algebraMap ℚ K x₀)) = WithZero.exp (-1 : ℤ) := by
     rw [hB.1]
     exact LaurentSeries.valuation_single_zpow ℚ 1
   have hπ : x - algebraMap ℚ K x₀ ∈ valuationSubringInProof_95 ι := valuationSubringIffValued.2 (hValuationLtOne.le.trans withZeroLtOne.le)
-  refine ⟨hπ, valuationLtOne_30 (valuationSubringNotMem hValueNeZero hValuationLtOne.le), ?_,
+  refine ⟨hπ, valuationLtOne_30 (valuationSubringNotMem argumentInProof_428 hValuationLtOne.le), ?_,
     xMemO_2 (algebraMapMemValuationSubring_2 ι) hπ (isIntegralAdjoin_9 x₀ hP hm)⟩
   by_cases h0 : y - algebraMap ℚ K y₀ = 0
   · rw [h0, map_zero]
@@ -281,7 +281,7 @@ theorem algebraMapLtValuation_2 {P : ℚ[X][X]} {x y : K} {x₀ y₀ : ℚ} {ι 
   · exact valuationLtOne_30 (valuationSubringNotMem h0 (valuedLeWithZero hB.2.1))
 
 theorem pEqZero_36 {O : ValuationSubring K} (hO : ∀ c : ℚ, algebraMap ℚ K c ∈ O) {π h r : K} (hπ : π ∈ O)
-    (primrecSuccPolynomial : O.valuation π < 1) (hValueNeZero : π ≠ 0) (hh : O.valuation h = 1) (hr : r ∈ O) {j e : ℕ} {p : ℚ[X]}
+    (primrecSuccPolynomial : O.valuation π < 1) (argumentInProof_428 : π ≠ 0) (hh : O.valuation h = 1) (hr : r ∈ O) {j e : ℕ} {p : ℚ[X]}
     (hp : p ∈ degreeLT ℚ j) (heq : π ^ (j + e) * r = h ^ (j + e) * π ^ e * aeval π p) : p = 0 := by
   by_contra hp0
   obtain ⟨q, hq, hdvd⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd p hp0 0
@@ -302,7 +302,7 @@ theorem pEqZero_36 {O : ValuationSubring K} (hO : ∀ c : ℚ, algebraMap ℚ K 
   have e2 : π ^ (e + k) * (π ^ (1 + i) * r) = π ^ (e + k) * (h ^ (k + 1 + i + e) * aeval π q) := by
     calc _ = π ^ (k + 1 + i + e) * r := by ring
       _ = _ := by rw [heq]; ring
-  have hvImpl := congrArg O.valuation (mul_left_cancel₀ (pow_ne_zero _ hValueNeZero) e2)
+  have hvImpl := congrArg O.valuation (mul_left_cancel₀ (pow_ne_zero _ argumentInProof_428) e2)
   have hQ : O.valuation (aeval π q) = 1 :=
     valuationEqOne_26 hO hπ (by rwa [map_zero, sub_zero]) hqe
   rw [map_mul, map_mul, map_pow, map_pow, hh, hQ, one_pow, mul_one] at hvImpl
@@ -316,7 +316,7 @@ theorem pEqZero_36 {O : ValuationSubring K} (hO : ∀ c : ℚ, algebraMap ℚ K 
 
 theorem algebraMapAeval_4 {P : ℚ[X][X]} {x y : K} {x₀ y₀ : ℚ} {ι : K →ₐ[ℚ] LaurentSeries ℚ} (hP : P.Monic)
     (hm : IsModel P x y) (oneLeExpExp : P.evalEval x₀ y₀ = 0) (hB : AevalCoeffCondition ι x y x₀ y₀)
-    (hValueNeZero : x - algebraMap ℚ K x₀ ≠ 0) {j e : ℕ} {f r : K} {p : ℚ[X]}
+    (argumentInProof_428 : x - algebraMap ℚ K x₀ ≠ 0) {j e : ℕ} {f r : K} {p : ℚ[X]}
     (hf : f ∈ submoduleInProof_58 (x - algebraMap ℚ K x₀) (j + e)) (hr : r ∈ submoduleInProof_325 (x - algebraMap ℚ K x₀))
     (heq : (x - algebraMap ℚ K x₀) ^ (j + e) * f = aeval y (polynomialMvPolynomial_7 P x₀ y₀) ^ (j + e) *
       (x - algebraMap ℚ K x₀) ^ e * aeval (x - algebraMap ℚ K x₀) p + (x - algebraMap ℚ K x₀) ^ (j + e) * r) :
@@ -324,11 +324,11 @@ theorem algebraMapAeval_4 {P : ℚ[X][X]} {x y : K} {x₀ y₀ : ℚ} {ι : K �
   set π := x - algebraMap ℚ K x₀ with mvPolynomialSubalgebraOpens
   set h := aeval y (polynomialMvPolynomial_7 P x₀ y₀)
   have e1 : π ^ j * f = h ^ (j + e) * aeval π p + π ^ j * r := by
-    apply mul_left_cancel₀ (pow_ne_zero e hValueNeZero)
+    apply mul_left_cancel₀ (pow_ne_zero e argumentInProof_428)
     calc π ^ e * (π ^ j * f) = π ^ (j + e) * f := by ring
       _ = _ := by rw [heq]; ring
   have valueEqZero_23 := algebraMapMemValuationSubring_2 ι
-  obtain ⟨hValueEqZero_34, hWithZeroIdentity_3, hylt, hReduceIteIdentity⟩ := algebraMapLtValuation_2 hP hm hB hValueNeZero
+  obtain ⟨hValueEqZero_34, hWithZeroIdentity_3, hylt, hReduceIteIdentity⟩ := algebraMapLtValuation_2 hP hm hB argumentInProof_428
   have hB' := hB.2.2 (valuationSubringInProof_95 ι) valueEqZero_23 hWithZeroIdentity_3 hylt
   refine ⟨?_, fun O hO => ?_⟩
   · have hmem : π ^ j * f ∈ valuationSubringInProof_95 ι := by
@@ -337,10 +337,10 @@ theorem algebraMapAeval_4 {P : ℚ[X][X]} {x y : K} {x₀ y₀ : ℚ} {ι : K �
         (mul_mem (pow_mem hValueEqZero_34 _) (hr _ valueEqZero_23 hValueEqZero_34))
     have h0 := (hB' _).1 hmem
     rw [map_mul, map_pow, hB.1, HahnSeries.single_pow, one_pow] at h0
-    by_cases rEqZero : ι f = 0
-    · rw [rEqZero, HahnSeries.order_zero]
+    by_cases argumentInProof_438 : ι f = 0
+    · rw [argumentInProof_438, HahnSeries.order_zero]
       omega
-    · rw [HahnSeries.order_mul (HahnSeries.single_ne_zero one_ne_zero) rEqZero,
+    · rw [HahnSeries.order_mul (HahnSeries.single_ne_zero one_ne_zero) argumentInProof_438,
         HahnSeries.order_single one_ne_zero] at h0
       simp only [nsmul_eq_mul, mul_one] at h0
       omega
@@ -365,7 +365,7 @@ theorem algebraMapAeval_4 {P : ℚ[X][X]} {x y : K} {x₀ y₀ : ℚ} {ι : K �
       rw [← mul_assoc, ← hS, mul_comm (y - algebraMap ℚ K y₀) h, mul_assoc, mul_inv_cancel₀ hy0, mul_one]
     have e2 : f = π ^ e * (S.eval₂ (aeval x : ℚ[X] →ₐ[ℚ] K).toRingHom y * (y - algebraMap ℚ K y₀)⁻¹) ^ (j + e) *
         aeval π p + r := by
-      apply mul_left_cancel₀ (pow_ne_zero j hValueNeZero)
+      apply mul_left_cancel₀ (pow_ne_zero j argumentInProof_428)
       rw [e1, hHEqEval]
       ring_nf
     rw [e2]
@@ -382,7 +382,7 @@ theorem algebraMapTranscendental_2 (reduced : Corollaries.Curves.CharZeroTransce
     have e : x = π + algebraMap ℚ K x₀ := by simp [π]
     rw [e]
     exact h.add (isAlgebraic_algebraMap x₀))
-  have hValueNeZero : π ≠ 0 := hValuationBound_3.ne_zero
+  have argumentInProof_428 : π ≠ 0 := hValuationBound_3.ne_zero
   have hπi : Transcendental ℚ π⁻¹ := fun h => hValuationBound_3 (IsAlgebraic.inv_iff.1 h)
   obtain ⟨n₀, hn₀⟩ := degreeLeGenus ℚ K hK π⁻¹ hπi
   obtain ⟨𝓑, hcoverHstep_2, hReduced, -⟩ := reduced ℚ K hK π hValuationBound_3
@@ -395,7 +395,7 @@ theorem algebraMapTranscendental_2 (reduced : Corollaries.Curves.CharZeroTransce
     rw [← hcoverHstep_2, finrank_eq_card_basis 𝓑.ω, Fintype.card_fin]
   rw [hadj, hd] at hSubmoduleIdentity_62
   have valueEqZero_23 := algebraMapMemValuationSubring_2 ι
-  obtain ⟨hValueEqZero_34, hWithZeroIdentity_3, hylt, hReduceIteIdentity⟩ := algebraMapLtValuation_2 hP hm hB hValueNeZero
+  obtain ⟨hValueEqZero_34, hWithZeroIdentity_3, hylt, hReduceIteIdentity⟩ := algebraMapLtValuation_2 hP hm hB argumentInProof_428
   set A := (submoduleInProof_325 π).map (LinearMap.mulLeft ℚ (π ^ n))
   set h := aeval y (polynomialMvPolynomial_7 P x₀ y₀)
   let β : degreeLT ℚ j →ₗ[ℚ] K :=
@@ -416,14 +416,14 @@ theorem algebraMapTranscendental_2 (reduced : Corollaries.Curves.CharZeroTransce
   have hdropHyp : CoeffWeightedHomogeneousComponent ≤ CoeffConstantZeroCondition := by
     rintro _ ⟨p, rfl⟩
     exact hMkQEqBy _ (hβ p)
-  have hAbcAndLogarithmicRadicalBound : ∀ v, φ v ∈ CoeffConstantZeroCondition := fun v => hMkQEqBy _ (powMemSubmodule_20 v.2)
+  have argumentInProof_210 : ∀ v, φ v ∈ CoeffConstantZeroCondition := fun v => hMkQEqBy _ (powMemSubmodule_20 v.2)
   have hhv : (valuationSubringInProof_95 ι).valuation h = 1 :=
     valuationEqOne_26 valueEqZero_23 hReduceIteIdentity hylt (evalNeZero_71 oneLeExpExp hderImpl)
   have hinj : Function.Injective (A.mkQ ∘ₗ β) := by
     refine (injective_iff_map_eq_zero _).2 fun p hp => ?_
     rw [LinearMap.comp_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hp
     obtain ⟨r, hr, hr'⟩ := hp
-    exact Subtype.ext (pEqZero_36 valueEqZero_23 hValueEqZero_34 hWithZeroIdentity_3 hValueNeZero hhv (hr _ valueEqZero_23 hValueEqZero_34) (e := n₀) p.2 hr')
+    exact Subtype.ext (pEqZero_36 valueEqZero_23 hValueEqZero_34 hWithZeroIdentity_3 argumentInProof_428 hhv (hr _ valueEqZero_23 hValueEqZero_34) (e := n₀) p.2 hr')
   have boundedDegree_138 : finrank ℚ CoeffWeightedHomogeneousComponent = j := by
     rw [LinearMap.finrank_range_of_inj hinj, (degreeLTEquiv ℚ j).finrank_eq, Module.finrank_fin_fun]
   have : FiniteDimensional ℚ (mvPowerSeries_5 π 𝓑 n) := FiniteDimensional.span_of_finite ℚ (Set.finite_range _)
@@ -431,7 +431,7 @@ theorem algebraMapTranscendental_2 (reduced : Corollaries.Curves.CharZeroTransce
   refine ⟨(LinearMap.ker (CoeffWeightedHomogeneousComponent.mkQ ∘ₗ φ)).map (submoduleInProof_58 π n).subtype, ?_, ?_⟩
   · rw [Submodule.finrank_map_subtype_eq]
     by_cases hfin : FiniteDimensional ℚ (submoduleInProof_58 π n)
-    · have hc := finrankBound_90 CoeffConstantZeroCondition CoeffWeightedHomogeneousComponent hdropHyp φ hAbcAndLogarithmicRadicalBound
+    · have hc := finrankBound_90 CoeffConstantZeroCondition CoeffWeightedHomogeneousComponent hdropHyp φ argumentInProof_210
       rw [boundedDegree_138] at hc
       omega
     · rw [Module.finrank_of_not_finite hfin] at hSubmoduleIdentity_62
@@ -443,7 +443,7 @@ theorem algebraMapTranscendental_2 (reduced : Corollaries.Curves.CharZeroTransce
     obtain ⟨p, hp⟩ := hvImpl
     have hp' := (Submodule.Quotient.eq A).1 hp
     obtain ⟨r, hr, hr'⟩ := hp'
-    refine algebraMapAeval_4 (p := (p : ℚ[X])) hP hm oneLeExpExp hB hValueNeZero v.2 (neg_mem hr) ?_
+    refine algebraMapAeval_4 (p := (p : ℚ[X])) hP hm oneLeExpExp hB argumentInProof_428 v.2 (neg_mem hr) ?_
     have e : π ^ n * r = h ^ n * π ^ n₀ * aeval π (p : ℚ[X]) - π ^ n * v := hr'
     show π ^ n * (v : K) = h ^ n * π ^ n₀ * aeval π (p : ℚ[X]) + π ^ n * -r
     rw [mul_neg, e]

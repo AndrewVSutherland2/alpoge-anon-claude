@@ -17,8 +17,8 @@ def PrimeCondition_30 (B : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ (s L D H : ℕ) (q : Fin s → ℕ) (C : Fin L → Fin s → ℤ) (C' : Fin L → Fin D → ℤ)
     (b : Fin L → ℤ), (∀ i, (q i).Prime) → (∀ i, q i ≤ H) → (∀ r i, |C r i| ≤ H) →
     (∀ r d, |C' r d| ≤ H) → (∀ r, |b r| ≤ H) → ∀ (n : Fin s → ℕ) (z : Fin D → ℤ),
-      ArithmeticRothCondition_43 q C C' b n z → ∃ (n' : Fin s → ℕ) (z' : Fin D → ℤ),
-        ArithmeticRothCondition_43 q C C' b n' z' ∧ (∀ i, n' i ≤ B s L D H) ∧ ∀ d, |z' d| ≤ B s L D H
+      SolvesPowerLinearSystem q C C' b n z → ∃ (n' : Fin s → ℕ) (z' : Fin D → ℤ),
+        SolvesPowerLinearSystem q C C' b n' z' ∧ (∀ i, n' i ≤ B s L D H) ∧ ∀ d, |z' d| ≤ B s L D H
 
 def PrimeConditionCondition_44 : Prop := ∃ B : ℕ → ℕ → ℕ → ℕ → ℕ, PrimeCondition_30 B
 
@@ -30,9 +30,9 @@ def ComputablePredPrimeCondition_2 : Prop :=
   ∀ s L D : ℕ, ComputablePred fun x : (Fin s → ℕ) × (Fin L → Fin s → ℤ) × (Fin L → Fin D → ℤ) ×
       (Fin L → ℤ) =>
     (∀ i, (x.1 i).Prime) ∧ ∃ (n : Fin s → ℕ) (z : Fin D → ℤ),
-      ArithmeticRothCondition_43 x.1 x.2.1 x.2.2.1 x.2.2.2 n z
+      SolvesPowerLinearSystem x.1 x.2.1 x.2.2.1 x.2.2.2 n z
 
-def ArithmeticRothCondition_38 : Prop := ComputableComputableCondition_9 → ComputablePredPrimeCondition_2
+def ExpLinearDecidableOfRadicalBound : Prop := ComputableComputableCondition_9 → ComputablePredPrimeCondition_2
 
 def NumberFieldMatrixCondition_41 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (N k m : ℕ) (B : Fin (k + 1) → Matrix (Fin N) (Fin N) K)
@@ -64,7 +64,7 @@ def NumberFieldExpCondition_9 : Prop :=
         CardCondition_22 (fun j => a j * (expInProof_13 (β j) n : K)) I ∧
           ρ = expInProof_54 β I j₀ n}.Finite
 
-def ArithmeticRothCondition_46 : Prop := NumberFieldFinitePlaceCondition_35 → NumberFieldFinitePlaceCondition_57 → NumberFieldExpCondition_9
+def SubsumRatiosFiniteOfSUnitEq : Prop := NumberFieldFinitePlaceCondition_35 → NumberFieldFinitePlaceCondition_57 → NumberFieldExpCondition_9
 
 def DisjointCondition : Prop :=
   ∀ (R : Type) [AddCommGroup R] (ι : Type) [Fintype ι] [DecidableEq ι] (y : ι → R),
@@ -124,7 +124,7 @@ def CardPrimeCondition_11 (A : ℕ → ℕ) : Prop :=
 
 def ComputableConditionCondition_3 (A : ℕ → ℕ) : Prop := ComputableCondition_20 A → CardPrimeCondition_11 A
 
-def ArithmeticRothCondition_39 : Prop :=
+def ReducedExponentsExist : Prop :=
   ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (p e : ι → ℕ) (𝓑 : Finset (Finset ι)) (B m₀ P : ℕ),
     0 < P →
     (∀ I ∈ 𝓑, ∀ i ∈ I, ∀ j ∈ I, i ≠ j → p i ≠ 1 →
@@ -137,11 +137,11 @@ def PrimeCondition_44 (A : ℕ → ℕ) : Prop :=
   ∀ (s L D H : ℕ) (q : Fin s → ℕ) (C : Fin L → Fin s → ℤ) (C' : Fin L → Fin D → ℤ)
     (b : Fin L → ℤ), (∀ i, (q i).Prime) → (∀ i, q i ≤ H) → (∀ r i, |C r i| ≤ H) →
     (∀ r d, |C' r d| ≤ H) → (∀ r, |b r| ≤ H) → ∀ (n : Fin s → ℕ) (z : Fin D → ℤ),
-      ArithmeticRothCondition_43 q C C' b n z → ∃ (n' : Fin s → ℕ) (z' : Fin D → ℤ),
-        ArithmeticRothCondition_43 q C C' b n' z' ∧ ∀ i, n' i ≤ succMaxLe A s L H
+      SolvesPowerLinearSystem q C C' b n z → ∃ (n' : Fin s → ℕ) (z' : Fin D → ℤ),
+        SolvesPowerLinearSystem q C C' b n' z' ∧ ∀ i, n' i ≤ succMaxLe A s L H
 
 def FactorialConditionDisjointCondition (A : ℕ → ℕ) : Prop :=
-  FactorialCondition_26 → FactorialCondition_11 → DisjointCondition → CardPrimeCondition_11 A → ArithmeticRothCondition_39 →
+  FactorialCondition_26 → FactorialCondition_11 → DisjointCondition → CardPrimeCondition_11 A → ReducedExponentsExist →
     PrimeCondition_44 A
 
 def PrimeConditionCondition_18 (A : ℕ → ℕ) : Prop :=
@@ -169,7 +169,7 @@ def MatrixMvPolynomialCondition_33 : Prop :=
       ∀ G : MvPolynomial (Fin N × Fin N) K,
         ExpCondition_18 fun n => MvPolynomial.eval (fun x => matrixInProof_348 B A n x.1 x.2) G
 
-def ArithmeticRothCondition_35 : Prop := ExpConditionCondition_6 → MatrixMvPolynomialCondition_33
+def ExpPolyMatrixEntriesOfClosure : Prop := ExpConditionCondition_6 → MatrixMvPolynomialCondition_33
 
 
 def NumberFieldFinrankCondition_287 (A : ℕ → ℕ → ℕ) : Prop :=

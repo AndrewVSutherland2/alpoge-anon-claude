@@ -38,10 +38,10 @@ def corollariesUpdateCondition_20 : ℕ → ℕ → ℕ → ℕ → ℕ
 
 def corollariesUpdateCondition_15 (n e : ℕ) : ℕ := 2 ^ n * (e + 1)
 
-def corollariesUpdateCondition_19 (n E RelativeInequalityAtEquivCondition e a : ℕ) : ℕ :=
-  RelativeInequalityAtEquivCondition + 2 * e * corollariesUpdateCondition_15 n E + corollariesUpdateCondition_15 n E + 2 * e * ((a + 1) * (E + 1) + 1)
+def corollariesUpdateCondition_19 (n E argumentInProof_185 e a : ℕ) : ℕ :=
+  argumentInProof_185 + 2 * e * corollariesUpdateCondition_15 n E + corollariesUpdateCondition_15 n E + 2 * e * ((a + 1) * (E + 1) + 1)
 
-def corollariesUpdateCondition_16 (n E RelativeInequalityAtEquivCondition a z : ℕ) : ℕ := z ^ (a + 1) + (E + 1) ^ n * RelativeInequalityAtEquivCondition * 2 ^ E + 1
+def corollariesUpdateCondition_16 (n E argumentInProof_185 a z : ℕ) : ℕ := z ^ (a + 1) + (E + 1) ^ n * argumentInProof_185 * 2 ^ E + 1
 
 def corollariesUpdateCondition_10 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
   | 0, _, _, H, _ => H

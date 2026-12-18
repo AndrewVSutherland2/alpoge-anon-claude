@@ -11,7 +11,7 @@ private lemma finrankStrictBound_12 (K : Type) [Field K] [NumberField K] :
     (0 : ℝ) < (Module.finrank ℚ K : ℝ) := by
   exact_mod_cast Module.finrank_pos
 
-theorem addDivDivLeDivOfNonnegRight : ArithmeticRothCondition_52 := by
+theorem addDivDivLeDivOfNonnegRight : HeightMulAddBoundOfLogHeight := by
   intro hB K _ _ a b
   have hd := finrankStrictBound_12 K
   rw [hB.1 K (a * b), hB.1 K (a + b), hB.1 K a, hB.1 K b]

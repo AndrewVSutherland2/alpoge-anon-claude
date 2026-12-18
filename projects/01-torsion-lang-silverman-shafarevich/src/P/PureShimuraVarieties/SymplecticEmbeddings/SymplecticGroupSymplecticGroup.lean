@@ -36,7 +36,7 @@ theorem derivationIdentity_92 {N : ℕ} {A B : matrixSymplecticGroup g ℤ} (h :
   exact ⟨idealEqTop K, matrixAddMem K, by rw [← mapApplyMatrixEq_2]; exact addIdentity_411 _ _⟩
 def ArithmeticActionCondition_5 (σ : ℂ ≃+* ℂ) (τ : Pt g) : Prop := ∃ (τ' : Pt g) (u : _) (γ : submoduleAddSubmonoid g), SrcTgtCoreConditionToRData σ τ τ' u ∧ arithmeticActionImpl γ.1 τ' = τ
 
-theorem topEqAlg (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (a1 : FromBlocksUCondition) {σ : ℂ ≃+* ℂ} {τ : Pt g} {u : ℕ → matrixSymplecticGroup g ℤ} (h : SrcTgtCoreConditionToRData σ τ τ u) {α : matrixSymplecticGroup g ℚ}
+theorem topEqAlg (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (a1 : FromBlocksUCondition) {σ : ℂ ≃+* ℂ} {τ : Pt g} {u : ℕ → matrixSymplecticGroup g ℤ} (h : SrcTgtCoreConditionToRData σ τ τ u) {α : matrixSymplecticGroup g ℚ}
     (hα : α ∈ symplecticGroup (Fin g) ℚ) {N₀ : ℕ} (h0 : 0 < N₀) (hs : ∀ N, 0 < N → N₀ ∣ N → EvalElimCondition (α * derivationInProof (u N) * α⁻¹)) :
     ArithmeticActionCondition_5 σ (castToBlocks α τ) := by
   obtain ⟨M, hM, a1⟩ := a1 g

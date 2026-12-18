@@ -6,7 +6,7 @@ open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable.MulFinsumFinsumInductionTheory
 
-open Arithmetic.MilnorWood Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.MarkedCurves
+open Arithmetic.MilnorWood Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.MarkedCurves
 
 private theorem supportGtCoeff_2 {R : Type} [CommRing R] (p : ℕ → R) (y : R⸨X⸩) :
     (Function.support fun l : ℕ => y.coeff (-(l : ℤ)) * p l).Finite := by

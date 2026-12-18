@@ -15,7 +15,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.SumAntidiagonalSuccHbdTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -97,8 +97,8 @@ theorem zModEqSpan_5 (w : PairMemDomUpperData L) {P : Nat.Primes} (hSp : P ∈ w
     (distInProof_12 : w.ScCondition P n τ₀ E₀ V) (hEZ : Indep (fun t i => E₀ i t) Z)
     (hV : ∀ α, eventProbability (fun o => V' α o ≠ ε α * V α o + infinitePlaceInProof α (Z o)) ≤ τ₁) :
     ∃ E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.ScCondition P n (τ₀ + τ₁) E V' ∧
-      (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (A i) (E i)) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z =
-        (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (A i) (E₀ i)) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z := by
+      (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (A i) (E i)) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z =
+        (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (A i) (E₀ i)) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z := by
   letI : DecidableEq ν := fun a b => Classical.propDecidable (a = b)
   letI : DecidableEq (L ≃ₐ[ℚ] L) := fun a b => Classical.propDecidable (a = b)
   obtain ⟨squarefreeInProof_10, hEV⟩ := distInProof_12
@@ -121,7 +121,7 @@ theorem zModEqSpan_5 (w : PairMemDomUpperData L) {P : Nat.Primes} (hSp : P ∈ w
     erw [(w.core P).coneIdentityMatrixEq, (w.core P).coneIdentityMatrixEq, (w.core P).isometryDistEqEq,
       (w.core P).rangeStepEq hZImpl] at keyImpl
     simp only [Cone.lNeCard, ZeroFreeHalfPlane.spanIdentity_10] at keyImpl
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
     exact keyImpl
 
 theorem cardLePow_62 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} (hc : 1 ≤ c) {m q : ℕ} {a : MeasurableBddAboveCarrier L}

@@ -9,7 +9,7 @@ import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.SubmoduleSystems.CAT0Geometry.PriorityNormedAddCommGroup
 import P.Framework.SubmoduleSystems.CAT0Geometry.BoxMatrixIdentityEq
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
-import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 
@@ -18,7 +18,7 @@ import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.ConesTsubLeTsubIffRightTheory
+namespace ArtinLSeries.ProfileConeEstimates.ConesTsubLeTsubIffRightTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
 section Geometry
@@ -30,7 +30,7 @@ private theorem lipschitzWithGt_2 (g : X) : LipschitzWith 1 fun x : X => x ⊞�
   simp only [dist_self, add_zero] at this
   simpa using this
 
-private theorem matrixHfEq {𝒦 : Set X} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) {e f f' g : X} (he : e ∈ 𝒦) (hf' : f' ∈ 𝒦)
+private theorem matrixHfEq {𝒦 : Set X} (spanInProof_19 : IsPairingAdditiveCone 𝒦) {e f f' g : X} (he : e ∈ 𝒦) (hf' : f' ∈ 𝒦)
     (hg : g ∈ 𝒦) (hfg : f ⊞₂ g = f' ⊞₂ g) (hn : radius f = radius f') (hef : conePairing e f = conePairing e f') :
     e ⊞₂ f ⊞₂ g = e ⊞₂ (f' ⊞₂ g) := by
   have a1 : conePairing (e ⊞₂ g) (f' ⊞₂ g) = conePairing e f' + conePairing e g + conePairing f' g + conePairing g g := by
@@ -128,7 +128,7 @@ section Cones
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
   {σ : Type} [Fintype σ] [DecidableEq σ]
 
-private theorem artinLSeriesIsSaturated_2 {Γ₀ Γ₁ : Type} [Fintype Γ₀] [Fintype Γ₁] [AddCommGroup Γ₀] [AddCommGroup Γ₁]
+private theorem isUniformLocal_map_surjective {Γ₀ Γ₁ : Type} [Fintype Γ₀] [Fintype Γ₁] [AddCommGroup Γ₀] [AddCommGroup Γ₁]
     {X : MixedSampleSpace → Γ₀} (hX : IsUniformLocal X) (f : Γ₀ →+ Γ₁) (hf : Function.Surjective f) {Y : MixedSampleSpace → Γ₁}
     (hY : ∀ ω, Y ω = f (X ω)) : IsUniformLocal Y := by
   have matroidIsBaseIff : Y = f ∘ X := funext hY
@@ -145,17 +145,17 @@ private theorem elimGt_42 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (h : 
   h.comp (uniqueApplySymmApply (Equiv.sumArrowEquivProdArrow σ σ (ZMod (p ^ n))).symm)
 
 private theorem submoduleSubmoduleHA {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables X Y)) : IsUniformLocal X :=
-  artinLSeriesIsSaturated_2 h (AddMonoidHom.fst (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))) (fun x => ⟨(x, 0), rfl⟩)
+  isUniformLocal_map_surjective h (AddMonoidHom.fst (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))) (fun x => ⟨(x, 0), rfl⟩)
     fun _ => rfl
 
 private theorem xMembership_7 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables X Y)) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
       (∀ α (a : ℕ → ℝ → ℝ≥0), ZeroFreeHalfPlane.MeasurableCondition n a → ZeroFreeHalfPlane.spanRange S n a (fun ω => X ω α) ∈ ℒ) ∧
       (∀ α (a : ℕ → ℝ → ℝ≥0), ZeroFreeHalfPlane.MeasurableCondition n a → ZeroFreeHalfPlane.spanRange S n a (fun ω => Y ω α) ∈ ℒ) ∧
       entropyFiltration W X ∈ ℒ ∧ entropyFiltration W Y ∈ ℒ := by
   obtain ⟨ℒ, coneInProof_45, hmem, -, -⟩ := S.matrixEqZero_5 (E := fun x ω => Sum.elim (X ω) (Y ω) x) (elimGt_42 h)
   have hX : IsUniformLocal X := submoduleSubmoduleHA h
-  have hY : IsUniformLocal Y := artinLSeriesIsSaturated_2 h (AddMonoidHom.snd (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n)))
+  have hY : IsUniformLocal Y := isUniformLocal_map_surjective h (AddMonoidHom.snd (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n)))
     (fun x => ⟨(0, x), rfl⟩) fun _ => rfl
   refine ⟨ℒ, coneInProof_45, fun α a ha => hmem (Sum.inl α) _ (ZeroFreeHalfPlane.Cone.coneSpanRange S ha),
     fun α a ha => hmem (Sum.inr α) _ (ZeroFreeHalfPlane.Cone.coneSpanRange S ha), ?_, ?_⟩
@@ -165,7 +165,7 @@ private theorem xMembership_7 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (
     exact coneInProof_45.spanMembership fun α _ => hmem (Sum.inr α) _ (Cone.gen (Or.inr (Or.inr rfl)))
 
 omit [W.IsDense] [DecidableEq σ] in
-private theorem coneMembership_2 {ℒ : Set W.M.F} (coneInProof_45 : SmulBoxMatrixInfixlData ℒ) {X : MixedSampleSpace → σ → ZMod (p ^ n)}
+private theorem coneMembership_2 {ℒ : Set W.M.F} (coneInProof_45 : IsPairingAdditiveCone ℒ) {X : MixedSampleSpace → σ → ZMod (p ^ n)}
     (hm : ∀ α (a : ℕ → ℝ → ℝ≥0), ZeroFreeHalfPlane.MeasurableCondition n a → ZeroFreeHalfPlane.spanRange S n a (fun ω => X ω α) ∈ ℒ)
     {a : σ → ℕ → ℝ → ℝ≥0} (ha : ∀ α, ZeroFreeHalfPlane.MeasurableCondition n (a α)) : ZeroFreeHalfPlane.Cone.lNeCard S n a X ∈ ℒ :=
   coneInProof_45.spanMembership fun α _ => hm α _ (ha α)
@@ -258,15 +258,15 @@ theorem coneIdentity_40 (hW : ZeroFreeHalfPlane.IooCondition) {ξ₁ ξ₂ : σ 
   set B : MixedSampleSpace → σ → ZMod (p ^ n) := fun ω => A ω - Δ ω with hB
   let addMonoidHomZMod_5 := AddMonoidHom.fst (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))
   let addMonoidHomZMod_4 := AddMonoidHom.snd (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))
-  have hProdIdentity_4 : IsUniformLocal (pairVariables A B) := artinLSeriesIsSaturated_2 coneInProof_50 (addMonoidHomZMod_5.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
+  have hProdIdentity_4 : IsUniformLocal (pairVariables A B) := isUniformLocal_map_surjective coneInProof_50 (addMonoidHomZMod_5.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
     (by rintro ⟨u, v⟩; exact ⟨(u, u - v), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
-  have hProdIdentity_3 : IsUniformLocal (pairVariables B A) := artinLSeriesIsSaturated_2 coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_5)
+  have hProdIdentity_3 : IsUniformLocal (pairVariables B A) := isUniformLocal_map_surjective coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_5)
     (by rintro ⟨u, v⟩; exact ⟨(v, v - u), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
-  have hProdIdentity_22 : IsUniformLocal (pairVariables Δ A) := artinLSeriesIsSaturated_2 coneInProof_50 (addMonoidHomZMod_4.prod addMonoidHomZMod_5)
+  have hProdIdentity_22 : IsUniformLocal (pairVariables Δ A) := isUniformLocal_map_surjective coneInProof_50 (addMonoidHomZMod_4.prod addMonoidHomZMod_5)
     (by rintro ⟨u, v⟩; exact ⟨(v, u), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4]
-  have hProdIdentity_23 : IsUniformLocal (pairVariables Δ B) := artinLSeriesIsSaturated_2 coneInProof_50 (addMonoidHomZMod_4.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
+  have hProdIdentity_23 : IsUniformLocal (pairVariables Δ B) := isUniformLocal_map_surjective coneInProof_50 (addMonoidHomZMod_4.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
     (by rintro ⟨u, v⟩; exact ⟨(u + v, u), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
-  have hProdIdentity_16 : IsUniformLocal (pairVariables B Δ) := artinLSeriesIsSaturated_2 coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_4)
+  have hProdIdentity_16 : IsUniformLocal (pairVariables B Δ) := isUniformLocal_map_surjective coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_4)
     (by rintro ⟨u, v⟩; exact ⟨(u + v, v), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
   have powMemMem : IsUniformLocal A := submoduleSubmoduleHA coneInProof_50
   have hComapEqHB : IsUniformLocal B := submoduleSubmoduleHA hProdIdentity_3
@@ -352,4 +352,4 @@ theorem coneIdentity_40 (hW : ZeroFreeHalfPlane.IooCondition) {ξ₁ ξ₂ : σ 
     hXMembership_9.elimBoxEq_2 (coneMembership_2 S hXMembership_9 hXMembership_16 hMeasurableConditionIdentity_16) (coneMembership_2 S hXMembership_9 hXMembership_4 hAddMembership_2) (coneMembership_2 S hXMembership_9 hXMembership_16 hMeasurableConditionIdentity_13)
       (coneMembership_2 S hXMembership_9 hXMembership_4 hMeasurableConditionIdentity_15)]
 
-end ArtinLSeries.IsSaturatedImpl.ConesTsubLeTsubIffRightTheory
+end ArtinLSeries.ProfileConeEstimates.ConesTsubLeTsubIffRightTheory

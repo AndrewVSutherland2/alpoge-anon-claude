@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 
 @[expose] public section
 
@@ -64,14 +64,14 @@ theorem logLePow_88 {x b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) (hx1 : 1 ≤ x) 
     (hx3 : 16 * (b + 2) ^ 2 ≤ x) : (x + 2 + c) * (b + 2) * Real.log x ≤ x ^ 2 := by
   have hx0 : 0 < x := by linarith
   have hl := logLeSqrt_11 hx0
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg hx1
+  have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg hx1
   have hs : 4 * (b + 2) ≤ Real.sqrt x := by
     have h1 : (4 * (b + 2)) ^ 2 ≤ x := by nlinarith
     have h2 := Real.sqrt_le_sqrt h1
     rwa [Real.sqrt_sq (by positivity)] at h2
   have hsq : Real.sqrt x * Real.sqrt x = x := Real.mul_self_sqrt hx0.le
   calc (x + 2 + c) * (b + 2) * Real.log x ≤ (2 * x) * (b + 2) * (2 * Real.sqrt x) := by
-        apply mul_le_mul (mul_le_mul_of_nonneg_right (by linarith) (by linarith)) hl hAlgebraMapNeZero (by positivity)
+        apply mul_le_mul (mul_le_mul_of_nonneg_right (by linarith) (by linarith)) hl argumentInProof_405 (by positivity)
     _ = x * (4 * (b + 2)) * Real.sqrt x := by ring
     _ ≤ x * Real.sqrt x * Real.sqrt x := by
         apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
@@ -163,9 +163,9 @@ def ScIndepConditionCondition_3 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ �
       (q : ℝ) * sc.T ^ 10 ≤ 2 ^ EsImpl → (2 : ℝ) ^ EsImpl ≤ 2 * q * sc.T ^ 10 →
       0 ≤ E → E ≤ x ^ 6 → 0 ≤ ρ → ρ ≤ x ^ a₄ → 0 ≤ o → o ≤ sc.T ^ (-(1 / 2 : ℝ)) → 0 ≤ ε →
       ε ≤ x ^ (-(A + 1)) →
-      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E + h ≤ D →
+      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E + h ≤ D →
       x ^ (3 * a₄ + 10) ≤ R →
-      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (artinLSeries_16 e₀ EsImpl) E ρ o ε →
+      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (initThenConst e₀ EsImpl) E ρ o ε →
         (Real.log q ≤ sc'.T ^ (1 / 1000 : ℝ)) ∧
       (∀ α : Fin N × Fin n × Fin M', MeasurableCondition n ((MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1).of_applyInProof h η)) ∧
       (∀ α : Fin N × Fin n × Fin M', ∃ Q : ℕ, ∃ _ : NeZero Q, (q : ℝ) * sc'.T ^ 10 ≤ Q ∧

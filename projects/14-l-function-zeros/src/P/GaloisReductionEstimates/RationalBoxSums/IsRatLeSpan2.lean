@@ -69,7 +69,7 @@ theorem isRatLeSpan (hI : ValuationSubringDistCondition w.A) {Γ castAddSubmodul
   have h0K : ∀ α, (0 : w.A.M.F) ∈ K α := fun α => (hK α).zero
   have htKImpl : ∀ P α, t P (pairVariables (elimInProof_4 α) (submoduleInProof_680 α)) ∈ K α := fun P α =>
     ⟨(ht P).eqv.aevalEqU (hIndepEqAlgebraicIndependent α), ((ht P).isCentered _ (hIndepEqAlgebraicIndependent α)).eNNRealLeBall⟩
-  have hValueEqZero_18 : ∀ α, castAddInProof (elimInProof_4 α) ∈ K α := fun α =>
+  have argumentInProof_421 : ∀ α, castAddInProof (elimInProof_4 α) ∈ K α := fun α =>
     ⟨(hBj.aevalEqU (indepIff.mp (hIndepEqAlgebraicIndependent α)).1).mono (fun ω ω' h => congrArg Prod.fst h), castAddInProof_8 _ (indepIff.mp (hIndepEqAlgebraicIndependent α)).1⟩
   have hBoxEqBy : boxSum (Finset.univ : Finset (Fin N)) (fun _ => (0 : w.A.M.F)) = 0 := LevelLift.spanEqZero_4 fun _ _ => rfl
   have hHsize : ∀ P, IsFixedByStabilizer (G P) (r P (G P)) := fun P => (hr P).aevalEqU (hIdealIdentityNotMem P)
@@ -78,9 +78,9 @@ theorem isRatLeSpan (hI : ValuationSubringDistCondition w.A) {Γ castAddSubmodul
   have i0 : Fin N := ⟨0, hN⟩
   have hValueNonneg_2 : 0 ≤ ζ := le_trans (valueNonneg _) (hζ _ (indepIff.mp (hIndepEqAlgebraicIndependent i0)).1)
   have hb : radius (boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i)) ≤ √N * ζ := by
-    have BinaryPolynomialImpl : Nat.Primes := ⟨2, Nat.prime_two⟩
-    have h := (matrixConditionEqDist hENNRealBound (hIndepGt BinaryPolynomialImpl) hK hKN (x := fun i => castAddInProof (elimInProof_4 i)) (x' := fun _ => 0) hValueEqZero_18 h0K (hSubmoduleMatrixIdentity_6 BinaryPolynomialImpl)
-      (hSubmoduleMatrixIdentity_6 BinaryPolynomialImpl)).2.1
+    have argumentInProof_136 : Nat.Primes := ⟨2, Nat.prime_two⟩
+    have h := (matrixConditionEqDist hENNRealBound (hIndepGt argumentInProof_136) hK hKN (x := fun i => castAddInProof (elimInProof_4 i)) (x' := fun _ => 0) argumentInProof_421 h0K (hSubmoduleMatrixIdentity_6 argumentInProof_136)
+      (hSubmoduleMatrixIdentity_6 argumentInProof_136)).2.1
     simp only [hBoxEqBy, boxEqTop, dist_self] at h
     have hs : ∑ i, dist (castAddInProof (elimInProof_4 i)) 0 ^ 2 ≤ N * ζ ^ 2 := by
       have := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin N))) fun i _ =>

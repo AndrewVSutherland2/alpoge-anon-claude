@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -55,4 +55,4 @@ theorem existsNumberFieldIsGalois_2 {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPri
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

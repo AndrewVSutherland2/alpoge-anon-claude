@@ -196,7 +196,7 @@ theorem eLeAdd : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.SupportMonomialDa
     have hmgImpl : lamBinEntropy (e + 2 * (e + 2 * E.sumR)) ≤ 10 * x * (5 * ℓ) := by
       unfold lamBinEntropy
       push_cast
-      have differentiableOnEqExp : Real.log (2 * ((e : ℝ) + 2 * ((e : ℝ) + 2 * E.sumR))) ≤ 5 * ℓ := by
+      have argumentInProof_397 : Real.log (2 * ((e : ℝ) + 2 * ((e : ℝ) + 2 * E.sumR))) ≤ 5 * ℓ := by
         have hMulEqLog_5 : 5 * ℓ = Real.log ((2 * (E.H : ℝ) * x) ^ 5) := by
           rw [Real.log_pow]; push_cast; ring
         rw [hMulEqLog_5]
@@ -206,7 +206,7 @@ theorem eLeAdd : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.SupportMonomialDa
           rw [pow_succ]; exact mul_le_mul_of_nonneg_right hLogIdentity_13 (by linarith)
         nlinarith
       have hLogNonneg : 0 ≤ Real.log (2 * ((e : ℝ) + 2 * ((e : ℝ) + 2 * E.sumR))) := Real.log_nonneg (by linarith)
-      exact mul_le_mul hn2 differentiableOnEqExp hLogNonneg (by linarith)
+      exact mul_le_mul hn2 argumentInProof_397 hLogNonneg (by linarith)
     have hPowIdentity_301 : 1 ≤ x ^ 2 * ℓ := by nlinarith
     have hP1 : x ≤ x ^ 3 * ℓ := by
       have := mul_le_mul_of_nonneg_left hPowIdentity_301 (by linarith : (0 : ℝ) ≤ x)

@@ -1,6 +1,6 @@
 import Statements.EffectiveFaltingsDefinitions
 import P.EffectiveFaltingsCosets.ExplicitCosetBounds.CutPresentationHgoodMono
-import P.EffectiveFaltingsCosets.ExplicitCosetBounds.BirationalData
+import P.EffectiveFaltingsCosets.ExplicitCosetBounds.TorsionAndRetractionInputs
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

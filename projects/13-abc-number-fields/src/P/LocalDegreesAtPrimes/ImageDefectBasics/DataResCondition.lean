@@ -15,7 +15,7 @@ def PrimesDataCondition : Prop :=
     (E' : (A.idealMvPowerSeries →+* WittVectorSubfieldCarrier P) → BinaryForms.Data (A.A₀.res P).M k) (e : ℕ), (∀ τ ∈ s, E.ResCondition ⟨P, τ⟩ (E' τ)) →
     (∀ τ ∈ s, FiniteMassSubmoduleSystem.rank (E.sections e) ≤ FiniteMassSubmoduleSystem.rank ((E' τ).sections e)) ∧
     ∑ τ ∈ s, (FiniteMassSubmoduleSystem.rank ((E' τ).sections e) - FiniteMassSubmoduleSystem.rank (E.sections e)) ≤
-      A.dim * (A.B.relGrpOver P (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
+      A.dim * (A.B.relGrpOver P (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
         ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))).toReal
 
 def DataResCondition : Prop :=

@@ -39,7 +39,7 @@ private theorem sqrtBound_4 {G m σ : ℝ} (hG : 10 ^ 4 ≤ G) (realInProof_59 :
     have h3 : 6 * G ^ 13 ≤ G * G ^ 13 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     have h4 : G * G ^ 13 = G ^ 14 := by ring
     linarith
-  have differentiableOnEqExp : Real.log (σ / (1 / (2 * G ^ 10))) ≤ 14 * G := by
+  have argumentInProof_397 : Real.log (σ / (1 / (2 * G ^ 10))) ≤ 14 * G := by
     rw [hx]
     calc Real.log (σ * (2 * G ^ 10)) ≤ Real.log (G ^ 14) := Real.log_le_log hx0 hLamIdentity_2
       _ = 14 * Real.log G := by rw [Real.log_pow]; norm_num
@@ -75,7 +75,7 @@ private theorem exceptionalLeLogHeight {G : ℝ} (hG : 10 ^ 4 ≤ G) :
     have : 2 * G ^ 10 ≤ G * G ^ 10 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     have e : G * G ^ 10 = G ^ 11 := by ring
     linarith
-  have differentiableOnEqExp : Real.log ((2 * G ^ 10) ^ 8) ≤ 88 * G := by
+  have argumentInProof_397 : Real.log ((2 * G ^ 10) ^ 8) ≤ 88 * G := by
     rw [Real.log_pow]
     have : Real.log (2 * G ^ 10) ≤ Real.log (G ^ 11) := Real.log_le_log (by positivity) h2
     rw [Real.log_pow] at this

@@ -24,9 +24,9 @@ theorem integrableOnGtIoiRexp
   obtain ⟨L, hL⟩ := existsNNRealLipschitzOnWith
   have hCNotMemAdjoin := hREq hh hR hR' hsum
   have hlim := tendstoAtTop_13 hh hR hR' hsum
-  have hA0Impl : AnalyticAt ℂ (riemannZetaInProof h R) 0 :=
+  have hA0Impl : AnalyticAt ℂ (shiftedNegLogDerivZetaRemainder h R) 0 :=
     analyticAtInProof_25 hh hR hR' (by simp)
-  set A := riemannZetaInProof h R with hA
+  set A := shiftedNegLogDerivZetaRemainder h R with hA
   set c := (A 0).re with hc
   obtain ⟨sublatticeSub_2, hBallMembership⟩ := existsNNRealLipschitzOnWith_2 (a := ![12, -24, 12]) finCasesLt hL
   have hLipschitzOnWithIdentity : LipschitzOnWith sublatticeSub_2 ioiRexp (Ici 0) := hBallMembership
@@ -72,7 +72,7 @@ theorem integrableOnGtIoiRexp
     obtain ⟨hi1, hi2Impl, hDivXIdentity⟩ := hSecondIdentity s hs
     rw [hfunImpl]
     exact (hi1.sub hi2Impl).add hDivXIdentity
-  have hRiemannZeta : ∀ s : ℂ, 0 < s.re → s.re < 1 →
+  have argumentInProof_343 : ∀ s : ℂ, 0 < s.re → s.re < 1 →
       ∫ t in Ioi (0 : ℝ), (f t : ℂ) * Complex.exp (-s * t) = F s := by
     intro s hs hs1
     obtain ⟨hi1, hi2Impl, hDivXIdentity⟩ := hSecondIdentity s hs
@@ -121,7 +121,7 @@ theorem integrableOnGtIoiRexp
     linarith
   have hAnalyticAtEqAnalyticAtConst := integrableOnGtRexp_3 (f := f) (F := F) (σ₁ := 0) (σ₂ := 1)
     zero_lt_one hpos hCircleIntegrableIdentity hAnalyticOnNhdIdentity
-    (fun σ hσ hσ1 => (hRiemannZeta σ (by simpa using hσ) (by simpa using hσ1)).symm)
+    (fun σ hσ hσ1 => (argumentInProof_343 σ (by simpa using hσ) (by simpa using hσ1)).symm)
   exact ⟨c, C', hAnalyticAtEqAnalyticAtConst⟩
 
 theorem integrableOnStrictBound_3 {δ : ℝ} (hδ : 0 < δ) (hLe_2 : δ ≤ 1 / 2)

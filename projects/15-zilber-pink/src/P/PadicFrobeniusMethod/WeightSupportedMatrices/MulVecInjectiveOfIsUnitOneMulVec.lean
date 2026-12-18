@@ -34,7 +34,7 @@ theorem mulEqDiagonal_2 {n : ℕ} {A B : FlipCondition n ℚ} (h : B ∈ Algebra
   exact smul_left_injective ℚ b0Impl (this.symm.trans (k b u)) ▸ h F m E A' c a e
 theorem subIff_2 (F : Type) [Field F] [CharZero F] (t : MatrixMvPolynomialCondition D.n ℤ) : (ad D.L ℚ (zeroLocusGt t)).map Rat.cast = ad D.L F fun i => t i := by
   ext; simp [ad, Matrix.sum_apply, zeroLocusGt]
-theorem polynomialNeEval (G : GeneralPositionImpl D U t y) : ad D.L ℝ y *ᵥ isAdicCompleteIdeal (zeroLocusGt t) = 0 := by
+theorem polynomialNeEval (G : CentralInSubalgebraContainingCentralizer D U t y) : ad D.L ℝ y *ᵥ isAdicCompleteIdeal (zeroLocusGt t) = 0 := by
   rw [mulVecDotProductEq, neg_eq_zero, show isAdicCompleteIdeal (zeroLocusGt t) = fun i => (t i : ℝ) from funext fun i => Rat.cast_intCast _, ← subIff_2]
   refine (Submodule.span_le (p := LinearMap.ker (mulVecLin _))).2 ?_ G.1.2.2
   rintro _ ⟨b, m, rfl⟩

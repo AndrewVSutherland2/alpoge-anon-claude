@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -76,4 +76,4 @@ theorem heightOneSpectrumEqCard (σ : Gal(L/K)) (v : HeightOneSpectrum (𝓞 K))
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

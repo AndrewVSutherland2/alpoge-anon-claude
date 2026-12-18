@@ -7,7 +7,7 @@ open MvPolynomial Matrix
 open Arithmetic.WittVectorMethod.NumberFieldSide (MatrixDerivationCondition)
 open Fintype (card)
 
-namespace LangConditionCondition_2
+namespace ExistsSeparatingTangentBasis
 
 theorem mvPolynomialIdentity_9 {ι K : Type} [Fintype ι] [Field K] [CharZero K] (d : Derivation ℚ K K)
     (g : ι → K) (Q : MvPolynomial ι ℤ) : d (aeval g Q) = ∑ l, aeval g (pderiv l Q) * d (g l) := by
@@ -125,9 +125,9 @@ theorem aevalAevalEqEvalEval {m σ ν F : Type} [Fintype m] [Fintype σ] [Decida
   · ext k j
     simp [Matrix.mul_apply, hV, C, hce, Pi.single_apply, Matrix.one_apply]
 
-end LangConditionCondition_2
-open LangConditionCondition_2 in
-theorem hcoordSizeDim : LangConditionCondition_2 := by
+end ExistsSeparatingTangentBasis
+open ExistsSeparatingTangentBasis in
+theorem hcoordSizeDim : ExistsSeparatingTangentBasis := by
   intro updateInProof_19 hgateInProof integralNormalizationInProof F σ ν _ _ _ _ _ _ 𝒢 a X L ρ ξ V uniformPointsHbasisApply hσ hξ hρ hT
   classical
   obtain ⟨-, hcoord, hsum, -, -, hderImpl, -⟩ := updateInProof_19 F 𝒢 a X L

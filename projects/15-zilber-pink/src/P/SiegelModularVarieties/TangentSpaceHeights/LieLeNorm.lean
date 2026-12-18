@@ -24,7 +24,7 @@ def filterInProof_4 (𝒟 : toLexInProof g M → toLexInProof g M → toLexInPro
       (Sum.elim (fun χ => ∑ o, e χ o * MvPolynomial.rename (fun j => .inl (o, true, j)) (W (c₀ o)) +
         MvPolynomial.X (.inr (.inr (.inr χ)))) fun _ => 0))
 def lieLeNorm : elimAddCases g r M ⊕ X → CanonicalHeightsSubMembership g r M X := Sum.elim (fun p => .inl (p.1, true, some (3, p.2))) fun χ => .inr (.inl χ)
-variable {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ detEqUniv g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm)
+variable {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ upperLeftSiegelDomain g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm)
 include hT hΔ hS
 omit [Fintype X] in
 theorem genIdentityIdentity (s : ℂ) : comapIffValuation c₀ e T Δ S s ∘ lieLeNorm = genIdentity c₀ e (constantCoeffEqAlgebraMap T Δ S s) := by

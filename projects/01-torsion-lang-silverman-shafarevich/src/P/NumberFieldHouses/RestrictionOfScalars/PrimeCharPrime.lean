@@ -3,7 +3,7 @@ import P.NumberFieldHouses.RestrictionOfScalars.Closed
 import P.NumberFieldHouses.RestrictionOfScalars.CardCardNeZero
 import P.NumberFieldHouses.RestrictionOfScalars.ToFunMapSup
 import P.NumberFieldHouses.RestrictionOfScalars.BasisBoundedLatticeHomSubActDataLift
-import P.NumberFieldHouses.RestrictionOfScalars.SubmoduleSystem
+import P.NumberFieldHouses.RestrictionOfScalars.StepGenerationTransfer
 import P.NumberFieldHouses.RestrictionOfScalars.NormNormNeZeroIff
 import P.NumberFieldHouses.RestrictionOfScalars.CharPrime
 import P.MetricUltralimits.UltraproductsAndIdempotents.NormNatAbs

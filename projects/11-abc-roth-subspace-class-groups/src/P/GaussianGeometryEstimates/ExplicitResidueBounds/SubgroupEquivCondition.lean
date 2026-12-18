@@ -9,21 +9,21 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits
 
 def DependsOnSubgroupEquivCondition : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_63) (I : Finset MixedAlphabetIndex)
   (π : ℝ), (∀ α, DependsOn (Z α) (I : Set MixedAlphabetIndex)) → (∀ α, DependsOn (Z' α) (I : Set MixedAlphabetIndex)) →
-  fderivEqAdd (measureInProof_12 Z) (measureInProof_12 Z') ≤ π →
-  ∃ g : subgroupEquiv, Renaming g.1 I ∧ ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' π
+  tvDist (measureInProof_12 Z) (measureInProof_12 Z') ≤ π →
+  ∃ g : mixedRenamingGroup, Renaming g.1 I ∧ ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' π
 
 def LocSubgroupEquivCondition : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_63) (π : ℝ),
-  (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) → fderivEqAdd (measureInProof_12 Z) (measureInProof_12 Z') ≤ π →
-  ∃ g : subgroupEquiv, ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' π
+  (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) → tvDist (measureInProof_12 Z) (measureInProof_12 Z') ≤ π →
+  ∃ g : mixedRenamingGroup, ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' π
 
 def SubgroupEquivLocCondition_4 : Prop := ∀ (X : submoduleInProof_63) (x π : ℝ), PosCardLeCardVectorData X x π → 0 ≤ x →
-  ∃ g : subgroupEquiv, eventProbability (fun ω => moveVar g (ResidueGeometry.submoduleInProof_60 x 0) ω ≠ X ω) ≤ π
+  ∃ g : mixedRenamingGroup, eventProbability (fun ω => moveVar g (ResidueGeometry.submoduleInProof_60 x 0) ω ≠ X ω) ≤ π
 
 def SubgroupEquivCondition_3 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_63)
   (z : σ → ℝ) (π π' : ℝ), LocMeasureCondition_4 Z z π → LocMeasureCondition_4 Z' z π' →
-  ∃ g : subgroupEquiv, ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' (π + π')
+  ∃ g : mixedRenamingGroup, ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' (π + π')
 
-private theorem unfoldLeOfEqOfLe {σ : Type} (g : subgroupEquiv) (Z Z' : σ → submoduleInProof_63) (π : ℝ)
+private theorem unfoldLeOfEqOfLe {σ : Type} (g : mixedRenamingGroup) (Z Z' : σ → submoduleInProof_63) (π : ℝ)
     (h : productUniformMeasure.real {ω | moveVar g (fun ω α => Z α ω) ω ≠ fun α => Z' α ω} ≤ π) :
     ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' π := by
   unfold ExplicitBoundsCondition eventProbability
@@ -51,7 +51,7 @@ theorem hZDependsOn_2 : DependsOnSubgroupEquivCondition := by
 
 theorem hZRealBound : LocSubgroupEquivCondition := by
   intro σ _ Z Z' π hZImpl hZ' hπ
-  obtain ⟨g, hg⟩ := realBound_2 (ResidueGeometry.Loc.productSubmodules hZImpl) (ResidueGeometry.Loc.productSubmodules hZ')
+  obtain ⟨g, hg⟩ := realBound_2 (ResidueGeometry.Loc.pi hZImpl) (ResidueGeometry.Loc.pi hZ')
   exact ⟨g, unfoldLeOfEqOfLe g Z Z' π (hg.trans hπ)⟩
 
 theorem analyticAtLoc : SubgroupEquivLocCondition_4 := by

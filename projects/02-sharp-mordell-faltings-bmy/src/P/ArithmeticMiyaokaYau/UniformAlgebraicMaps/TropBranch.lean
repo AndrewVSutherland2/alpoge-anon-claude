@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory Parshin.SlopeInequality.MatrixAddRightEmbeddingData
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 open Parshin.SpecialisationHeights (avImpl)
 open scoped Classical
 
@@ -21,7 +21,7 @@ theorem affineHeightLeAdd (mapMulMulNeZeroEq : SpecialisationHeights.ModelCondit
     (have := AlgebraicClosure.isAlgebraic ℚ; Algebra.IsAlgebraic.tower_top (K := ℚ) _) hf).exists.choose_spec
   exact ⟨h t₁, h t₂, h t₃⟩
 
-theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (wl : SubCondition_3) (relIndexNeZero : CoeffFrameCondition) (tt : MatrixLamCondition_3) (evalIdentity_4 : PointsImpl) (n₁ n₂ n₃ : ℕ → ℤ)
+theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (wl : SubCondition_3) (relIndexNeZero : CoeffFrameCondition) (tt : MatrixLamCondition_3) (evalIdentity_4 : EvalAtPlaces) (n₁ n₂ n₃ : ℕ → ℤ)
     (t₁ : lamInProof fun g => (n₁ g : ℝ)) (t₂ : lamInProof fun g => (n₂ g : ℝ)) (t₃ : lamInProof fun g => (n₃ g : ℝ))
     (h : ∀ (L : Subfield ℂ) (t : ℂ), ElimInrCondition L t → ∀ (g s M N : ℕ) (C : FieldAlgTopParData) (D : FramePlaceDimDimData ℂ C.K g s M), D.InjOnSubmoduleCondition N →
       SubmoduleColIdentityCondition (fun β : FieldPointAbsoluteValueStrictData L t => D.matrixEqAeval.comapDistinct (avImpl β.1)) → 0 ≤ n₁ g * eNNRealLeBall (fun β : FieldPointAbsoluteValueStrictData L t => D.matrixEqAeval.logInProof_16 (avImpl β.1)) +
@@ -63,7 +63,7 @@ theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : r
 
 theorem matrixAckMembership (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (branchInProof_27 : GenusConditionMatrixCondition) (xiImpl : SlopeInequality.GenusCondition_3) (valuationSubringInProof_3 : SlopeInequality.FrameGenusCondition) (ixImpl : SlopeInequality.CardCarrier) (wl : SubCondition_3)
     (relIndexNeZero : CoeffFrameCondition) (en : ValFrameConditionCondition_2) (li : Lift) (tt : MatrixLamCondition_3) : ∃ B : ℕ → ℕ, lamInProof B ∧ ∀ (g n N s : ℕ) (A₀ ε : ℝ), 0 < ε →
-      ∀ c : FrameDimFixedBranchData g n N s A₀, PostCarrier g (33 * N ^ 2) c.X c.b
+      ∀ c : FrameDimFixedBranchData g n N s A₀, SlopeInequalitiesUpTo g (33 * N ^ 2) c.X c.b
         (ε * ht c.a + B (g + n + N + N + N * N * (33 * N ^ 2 + 1) * N + sz ε⁻¹)) := by
   have ⟨k, no, polynomialMvPolynomial_3, hp, mapMulMulNeZeroEq, sp⟩ := primrecSucc
   have re := hcardHunit k.aevalEqAlgebraMap polynomialMvPolynomial_3.cardIffValuationIdentity

@@ -1,5 +1,5 @@
 import Mathlib
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 
 set_option autoImplicit false
 noncomputable section
@@ -139,14 +139,14 @@ theorem subalgebraEqMul_4 (hR : ChevalleyGroups.MvPolynomialCardCondition) (hA :
   have hC : matrixLog_16.map (Rat.cast : ℚ → ℂ) = δ.map (Int.cast : ℤ → ℂ) := by
     ext i j; simp [hMulEqMulLeMulOfNonnegRight_6]
   set f : ℂ := (c'.factorial : ℂ) with hf
-  have rEqZero : f ≠ 0 := by rw [hf]; exact_mod_cast Nat.factorial_ne_zero c'
+  have argumentInProof_438 : f ≠ 0 := by rw [hf]; exact_mod_cast Nat.factorial_ne_zero c'
   have hB : δ.map (Int.cast : ℤ → ℂ) * (k * g) = f • 1 := by
     rw [← mul_assoc, ← e, smul_mul_assoc, e']
   have hDetIdentity_3 : (δ.map (Int.cast : ℤ → ℂ)).det ≠ 0 := by
     intro h0
     have := congrArg Matrix.det hB
     rw [Matrix.det_mul, h0, zero_mul, Matrix.det_smul, Matrix.det_one, mul_one] at this
-    exact pow_ne_zero _ rEqZero this.symm
+    exact pow_ne_zero _ argumentInProof_438 this.symm
   have hOnePointNeOneNeZero : IsUnit matrixLog_16.det := by
     refine isUnit_iff_ne_zero.mpr fun h0 => hDetIdentity_3 ?_
     have hm := RingHom.map_det (Rat.castHom ℂ) matrixLog_16

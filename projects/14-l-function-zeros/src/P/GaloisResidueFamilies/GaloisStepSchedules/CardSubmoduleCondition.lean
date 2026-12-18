@@ -9,7 +9,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -17,7 +17,7 @@ def NeZeroAlgebraicNumbersCondition (c : ℕ) (w : PairMemDomUpperData L) {cp : 
   ∀ (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), w.RpowNonnegCondition c sc g → ((p.1.P : ℕ) : ℝ) ≤ sc.T →
     ∀ (σ₀ σ₁ : Type) [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁]
       (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-      (N : ℕ) [NeZero N] (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl),
+      (N : ℕ) [NeZero N] (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130),
     ∀ (lo hi : ℝ), g.β ≤ lo → lo ≤ hi → hi ≤ g.β * sc.T ^ 2 → hi / lo ≤ (p.1.P : ℕ) * (1 - 1 / sc.T) →
       divisorsImage.AddMonoidAlgebraCondition lo hi →
     ∀ (u u' : 𝓞 L), p.1.ι (divisorsImage.τ • u) = 0 → p.1.ι (divisorsImage.τ • u') = 0 →
@@ -44,12 +44,12 @@ def CardSubmoduleCondition_5 (c : ℕ) (w : PairMemDomUpperData L) {cp : ExtSpec
       (X : MixedSampleSpace → expIdentity w.D N) (T₀ : MixedSampleSpace → carrierInProof_13) (T₁ : MixedSampleSpace → carrierInProof_14),
       (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp sc.T → (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp sc.T →
       IsUniformLocal (fun o => (X o, T₀ o, T₁ o)) →
-    ∀ (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (U : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)),
+    ∀ (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (U : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)),
       (∀ γ, IsUniformLocal (U γ)) → (∀ a, IsDeterminedBy (U (.inl a)) T₀) → (∀ b, IsDeterminedBy (U (.inr b)) T₁) →
-      (∀ γ, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ AlgebraicNumbersImpl γ ∧ (Fintype.card w.D : ℝ) * Real.log (AlgebraicNumbersImpl γ) ≤ sc.T) →
+      (∀ γ, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ argumentInProof_130 γ ∧ (Fintype.card w.D : ℝ) * Real.log (argumentInProof_130 γ) ≤ sc.T) →
       (∀ P ∈ sc.ω.S, ∃ E : (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
         w.ScCondition P sc.n (sc.τ / 4) E (fun γ => w.submoduleInProof_5 1 (U γ))) →
-      (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ c ≤ N → (Fintype.card w.D : ℝ) * Real.log N ≤ sc.T →
+      (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ c ≤ N → (Fintype.card w.D : ℝ) * Real.log N ≤ sc.T →
     ∀ (u u' : 𝓞 L), p.1.ι (τ • u) = 0 → p.1.ι (τ • u') = 0 →
       Real.log (1 + NumberField.house (u : L)) ≤ sc.T → Real.log (1 + NumberField.house (u' : L)) ≤ sc.T →
     ∀ (V₀ V₀' : MixedSampleSpace → 𝓞 L), Loc V₀ → Loc V₀' →

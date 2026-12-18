@@ -291,7 +291,7 @@ theorem locLeMul_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
   have hValueNonneg_33 : L ≤ u * u := by
     rw [hLeq]
     exact mul_le_mul hnm hnPImpl (by positivity) hu0
-  have hValueNeZero : 0 ≤ π := ExportDependsOnTheory.valueNonneg_6 _
+  have argumentInProof_428 : 0 ≤ π := ExportDependsOnTheory.valueNonneg_6 _
   have hLtOfLtOfLeIdentity : 0 < sc.T := by linarith
   have hVMembership_2 : π ≤ 2 * u * sc.τ / sc.T := by
     have : 2 * (N * (sc.τ / sc.T)) ≤ 2 * (u * (sc.τ / sc.T)) := by gcongr
@@ -316,7 +316,7 @@ theorem locLeMul_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
       have hT2Impl : 2 * sc.T ^ 3 ≤ sc.T ^ 4 := by nlinarith [pow_pos hLtOfLtOfLeIdentity 3]
       nlinarith [mul_le_mul_of_nonneg_left hu3 inlInProof_57.le]
     linarith
-  have hsfImpl := ArtinLSeries.ResidueFamilyEstimates.HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) hValueNeZero (primrecSuccPolynomial.trans hMulBound_29) hSpanEqBy
+  have hsfImpl := ArtinLSeries.ResidueFamilyEstimates.HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) argumentInProof_428 (primrecSuccPolynomial.trans hMulBound_29) hSpanEqBy
   have hH : H D ≤ (2 * sc.e) ^ 2 := hF.trans hsfImpl
   calc √(H D) ≤ √((2 * sc.e) ^ 2) := Real.sqrt_le_sqrt hH
     _ = 2 * sc.e := Real.sqrt_sq (by linarith [sc.valuePos])

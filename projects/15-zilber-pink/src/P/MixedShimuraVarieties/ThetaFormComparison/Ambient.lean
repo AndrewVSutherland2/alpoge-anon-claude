@@ -1,7 +1,7 @@
 import P.MixedShimuraVarieties.ThetaFormComparison.IocLeB
 import P.MixedShimuraVarieties.MixedShimuraBounds.AddLeAddRightNonnegOfMulNonnegLeft
 import P.MixedShimuraVarieties.AlgebraicSpecialization.MaxFactorial
-import P.MixedShimuraVarieties.DatumProducts.ValuationRelativeInequalityAt
+import P.MixedShimuraVarieties.DatumProducts.EventuallyThetaModel
 import P.MixedShimuraVarieties.MixedShimuraBounds.Ambient
 import P.MixedShimuraVarieties.ThetaFormComparison.MvPolynomialPowBound
 import P.MixedShimuraVarieties.ThetaFormComparison.EvalEqFderiv
@@ -26,7 +26,7 @@ theorem aevalIdentityElim : SubringBaseCondition_2 := LieSubmoduleSubmoduleCondi
 theorem vEqZero : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition := SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.vEqZero MidExtTheory.pts MidExtTheory.gEqInl
 theorem idealEqLog : commuteInProof.PtsTailGtCondition := commuteInProof.idealEqLog submoduleFrameSubalgebra lieCanonicalHeights (subgroupEquivUniformBounds ⟨⟩)
 theorem computableGt : commuteInProof.SubringSpanBoundCondition_2 := commuteInProof.computableGt submoduleFrameSubalgebra coefficientNormSubgroupRel PureShimura.InvariantKernel.T.cardPermSubgroup
-theorem inlLeExp : commuteInProof.DynamicalSettingImpl := commuteInProof.inlLeExp submoduleFrameSubalgebra lieCanonicalHeights (subgroupEquivUniformBounds ⟨⟩) (coreCondition_20 ⟨⟩) (coreCondition_22 ⟨⟩) idealEqLog
+theorem inlLeExp : commuteInProof.FormZerosInThetaHypersurface := commuteInProof.inlLeExp submoduleFrameSubalgebra lieCanonicalHeights (subgroupEquivUniformBounds ⟨⟩) (coreCondition_20 ⟨⟩) (coreCondition_22 ⟨⟩) idealEqLog
 theorem commuteReflMulIdentity (sep : commuteInProof.PolynomialNatDegreeCondition) : SubgroupPtsCondition_3 := by
   have li := PureShimuraBounds.B.TopHidingTheory.natDegreeNeEval
   have comapIffValuation := PureShimuraBounds.B.convexOnIcc li

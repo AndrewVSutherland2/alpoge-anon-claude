@@ -61,7 +61,7 @@ private lemma subLeRexp (hW : ForAllDataGenCondition) {ε : Fin (d + 2) → Sym2
   exact mul_left_cancel e1
 
 private lemma rangeEqCard_6 (hW : ForAllDataGenCondition) (hC : MvPolynomialReflMoveIntegerCases) {ε : Fin (d + 2) → Sym2 V} (hr : IsDiagUnivCondition ε)
-    {v : V} (hvImpl : ¬ClosedImpl ε univ v) {col : Fin (d + 2) → ℕ} (hcol : Monotone col) {T : ℕ} (hT : ∀ j, col j < T)
+    {v : V} (hvImpl : ¬HasTrivialCocyclePower ε univ v) {col : Fin (d + 2) → ℕ} (hcol : Monotone col) {T : ℕ} (hT : ∀ j, col j < T)
     (M : V → ℕ → ℤ)
     (hM : ∀ w t, endInProof_2 ε w (cardLeAdd ({j | col j = t} : Finset (Fin (d + 2)))) = endInProof_2 ε w (cardLeAdd univ ^ M w t)) :
     ∑ t ∈ range T, ∑ u, M u t = Fintype.card V := by
@@ -125,10 +125,10 @@ private lemma minimalPeriodEqW (hW : ForAllDataGenCondition) (ε : Fin (d + 2) �
   exact isPeriodicPt_minimalPeriod _ w
 
 private lemma rangeIffClosed (hW : ForAllDataGenCondition) (hC : MvPolynomialReflMoveIntegerCases) {ε : Fin (d + 2) → Sym2 V} (hr : IsDiagUnivCondition ε)
-    {v : V} (hvImpl : ¬ClosedImpl ε univ v) (S : Finset (Fin (d + 2)))
+    {v : V} (hvImpl : ¬HasTrivialCocyclePower ε univ v) (S : Finset (Fin (d + 2)))
     (M : V → ℤ) (hM : ∀ w, endInProof_2 ε w (cardLeAdd S) = endInProof_2 ε w (cardLeAdd univ ^ M w)) (w : V) :
     ∑ j ∈ range (minimalPeriod (permInProof_3 hW ε (cardLeAdd S)) w), M ((permInProof_3 hW ε (cardLeAdd S))^[j] w) = 0 ↔
-      ClosedImpl ε S w := by
+      HasTrivialCocyclePower ε S w := by
   set ℓ := minimalPeriod (permInProof_3 hW ε (cardLeAdd S)) w
   set s := ∑ j ∈ range ℓ, M ((permInProof_3 hW ε (cardLeAdd S))^[j] w)
   have hℓ : 0 < ℓ := minimalPeriodPos _ w
@@ -156,7 +156,7 @@ private lemma rangeIffClosed (hW : ForAllDataGenCondition) (hC : MvPolynomialRef
     · exact absurd h (by exact_mod_cast hn.ne')
 
 private lemma rangeEqCard_8 (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDataGenCondition) (hC : MvPolynomialReflMoveIntegerCases) {ε : Fin (d + 2) → Sym2 V}
-    (hr : IsDiagUnivCondition ε) {v : V} (hvImpl : ¬ClosedImpl ε univ v) (S : Finset (Fin (d + 2)))
+    (hr : IsDiagUnivCondition ε) {v : V} (hvImpl : ¬HasTrivialCocyclePower ε univ v) (S : Finset (Fin (d + 2)))
     (M : V → ℤ) (hM : ∀ w, endInProof_2 ε w (cardLeAdd S) = endInProof_2 ε w (cardLeAdd univ ^ M w)) (w : V) :
     ∑ j ∈ range (minimalPeriod (permInProof_3 hW ε (cardLeAdd S)) w), M ((permInProof_3 hW ε (cardLeAdd S))^[j] w) = 0 ∨
       (Fintype.card V : ℤ) ≤ ∑ j ∈ range (minimalPeriod (permInProof_3 hW ε (cardLeAdd S)) w),
@@ -171,7 +171,7 @@ private lemma rangeEqCard_8 (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDa
     rw [← arithmeticSubmoduleMatrixEq hW ε w (cardLeAdd univ ^ s), ← hγ, arithmeticSubmoduleMatrixEq hW, hretImpl]
   rcases lt_trichotomy s 0 with hs | hs | hs
   · exfalso
-    have hnS : ¬ClosedImpl ε S w := fun h => hs.ne (hiff.2 h)
+    have hnS : ¬HasTrivialCocyclePower ε S w := fun h => hs.ne (hiff.2 h)
     set γ := endInProof_2 ε w (cardLeAdd univ ^ s) with gcdInProof_6
     have hS2 := ((hC d V ε S w).1 hnS).2 (ℓ : ℤ) ((2 * ℓ : ℕ) : ℤ) (by push_cast; omega)
       (Or.inl (by exact_mod_cast hℓ))
@@ -226,12 +226,12 @@ private lemma sumEqQuotient (τ : Perm V) (f : V → ℤ) :
     (by simpa using hb) e]
 
 private lemma rangeEqCard_7 (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDataGenCondition) (hC : MvPolynomialReflMoveIntegerCases) {ε : Fin (d + 2) → Sym2 V}
-    (hr : IsDiagUnivCondition ε) {v : V} (hvImpl : ¬ClosedImpl ε univ v) {col : Fin (d + 2) → ℕ} (hcol : Monotone col) {T : ℕ}
+    (hr : IsDiagUnivCondition ε) {v : V} (hvImpl : ¬HasTrivialCocyclePower ε univ v) {col : Fin (d + 2) → ℕ} (hcol : Monotone col) {T : ℕ}
     (hT : ∀ j, col j < T) (M : V → ℕ → ℤ)
     (hM : ∀ w t, endInProof_2 ε w (cardLeAdd ({j | col j = t} : Finset (Fin (d + 2)))) = endInProof_2 ε w (cardLeAdd univ ^ M w t)) :
     ∃ t₀ < T, ∃ u₀, ∑ j ∈ range (minimalPeriod (permInProof_3 hW ε (cardLeAdd ({j | col j = t₀} : Finset (Fin (d + 2))))) u₀),
         M ((permInProof_3 hW ε (cardLeAdd ({j | col j = t₀} : Finset (Fin (d + 2)))))^[j] u₀) t₀ = Fintype.card V ∧
-      ∀ t < T, ∀ w, ¬ClosedImpl ε ({j | col j = t} : Finset (Fin (d + 2))) w →
+      ∀ t < T, ∀ w, ¬HasTrivialCocyclePower ε ({j | col j = t} : Finset (Fin (d + 2))) w →
         t = t₀ ∧ SameCycle (permInProof_3 hW ε (cardLeAdd ({j | col j = t₀} : Finset (Fin (d + 2))))) u₀ w := by
   classical
   set τ : ℕ → Perm V := fun t => permInProof_3 hW ε (cardLeAdd ({j | col j = t} : Finset (Fin (d + 2)))) with hτ
@@ -242,7 +242,7 @@ private lemma rangeEqCard_7 (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDa
     · exact le_trans (by positivity) h
   have hgeImpl : ∀ t w, sublatticeSub t w ≠ 0 → (Fintype.card V : ℤ) ≤ sublatticeSub t w := fun t w h0 =>
     (rangeEqCard_8 hB hW hC hr hvImpl _ (M · t) (hM · t) w).resolve_left h0
-  have hzeroImpl : ∀ t w, sublatticeSub t w = 0 ↔ ClosedImpl ε ({j | col j = t} : Finset (Fin (d + 2))) w := fun t w =>
+  have hzeroImpl : ∀ t w, sublatticeSub t w = 0 ↔ HasTrivialCocyclePower ε ({j | col j = t} : Finset (Fin (d + 2))) w := fun t w =>
     rangeIffClosed hW hC hr hvImpl _ (M · t) (hM · t) w
   have hsum := rangeEqCard_6 hW hC hr hvImpl hcol hT M hM
   have hcyc : ∀ t, ∑ u, M u t = ∑ q : Quotient (SameCycle.setoid (τ t)), sublatticeSub t q.out := fun t =>
@@ -266,8 +266,8 @@ private lemma rangeEqCard_7 (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDa
   have hr1 : ∑ t ∈ (range T).erase t₀, ∑ q : Quotient (SameCycle.setoid (τ t)), sublatticeSub t q.out = 0 := by linarith
   have hr2Impl : ∑ q ∈ (Finset.univ : Finset (Quotient (SameCycle.setoid (τ t₀)))).erase q₀, sublatticeSub t₀ q.out = 0 := by
     linarith
-  have hout : ∀ t (w : V), ClosedImpl ε ({j | col j = t} : Finset (Fin (d + 2)))
-      (⟦w⟧ : Quotient (SameCycle.setoid (τ t))).out → ClosedImpl ε ({j | col j = t} : Finset (Fin (d + 2))) w := by
+  have hout : ∀ t (w : V), HasTrivialCocyclePower ε ({j | col j = t} : Finset (Fin (d + 2)))
+      (⟦w⟧ : Quotient (SameCycle.setoid (τ t))).out → HasTrivialCocyclePower ε ({j | col j = t} : Finset (Fin (d + 2))) w := by
     intro t w h
     have hs : SameCycle (τ t) (⟦w⟧ : Quotient (SameCycle.setoid (τ t))).out w := Quotient.mk_out (s := SameCycle.setoid (τ t)) w
     obtain ⟨k, hk⟩ := hs.exists_nat_pow_eq
@@ -315,10 +315,10 @@ private lemma rangeIdentity_253 (τ : Perm V) (f : V → ℤ) (w : V) (m : ℕ) 
     simp only [h1, h2, Function.iterate_zero_apply]
 
 private lemma cardEqAdd_17 (hN : MvPolynomialHouseExpHouseData) (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDataGenCondition) (hBC : ForAllDataIccCondition)
-    {ε : Fin (d + 2) → Sym2 V} (hr : IsDiagUnivCondition ε) {v : V} (hvImpl : ¬ClosedImpl ε univ v) (S : Finset (Fin (d + 2))) (u₀ : V)
+    {ε : Fin (d + 2) → Sym2 V} (hr : IsDiagUnivCondition ε) {v : V} (hvImpl : ¬HasTrivialCocyclePower ε univ v) (S : Finset (Fin (d + 2))) (u₀ : V)
     (minimalPeriodInProof : endInProof_2 ε u₀ (cardLeAdd S ^ minimalPeriod (permInProof_3 hW ε (cardLeAdd S)) u₀) =
       endInProof_2 ε u₀ (cardLeAdd univ ^ Fintype.card V))
-    (hnc : ¬ClosedImpl ε S u₀)
+    (hnc : ¬HasTrivialCocyclePower ε S u₀)
     (hclImpl : ∀ w, ¬SameCycle (permInProof_3 hW ε (cardLeAdd S)) u₀ w →
       endInProof_2 ε w (cardLeAdd S ^ minimalPeriod (permInProof_3 hW ε (cardLeAdd S)) w) = 1) :
     S.card + cardQuotInProof_2 ε S = d + 3 := by
@@ -437,9 +437,9 @@ private lemma cardEqAdd_17 (hN : MvPolynomialHouseExpHouseData) (hB : AnalyticOn
   exact_mod_cast this
 
 private lemma powIdentity_1052 (hW : ForAllDataGenCondition) (hC : MvPolynomialReflMoveIntegerCases) (ε : Fin (d + 2) → Sym2 V) (S : Finset (Fin (d + 2)))
-    (u₀ : V) (hclImpl : ∀ w, ¬SameCycle (permInProof_3 hW ε (cardLeAdd S)) u₀ w → ClosedImpl ε S w) (w : V)
+    (u₀ : V) (hclImpl : ∀ w, ¬SameCycle (permInProof_3 hW ε (cardLeAdd S)) u₀ w → HasTrivialCocyclePower ε S w) (w : V)
     (g : Order.DualNumberInProof (d + 2)) (hg : g ∈ intermediateFieldGt S) : ∃ n : ℕ, subalgebraMatrixInl ε w g = subalgebraMatrixInl ε w (cardLeAdd S ^ n) := by
-  have hA : ∀ x, ClosedImpl ε S x → ∀ h ∈ intermediateFieldGt S, SameCycle (permInProof_3 hW ε (cardLeAdd S)) x (subalgebraMatrixInl ε x h) := by
+  have hA : ∀ x, HasTrivialCocyclePower ε S x → ∀ h ∈ intermediateFieldGt S, SameCycle (permInProof_3 hW ε (cardLeAdd S)) x (subalgebraMatrixInl ε x h) := by
     intro x hx h hh
     have hExpIdentity_24 : ¬subalgebraMvPolynomial ε S x h := fun hoff => ((hC d V ε S x).2 h hh hoff).1 hx
     simp only [subalgebraMvPolynomial, not_forall, not_not] at hExpIdentity_24
@@ -447,12 +447,12 @@ private lemma powIdentity_1052 (hW : ForAllDataGenCondition) (hC : MvPolynomialR
     refine ⟨n, ?_⟩
     rw [permEqPow_3, ← arithmeticSubmoduleMatrixEq hW ε x h, hn, arithmeticSubmoduleMatrixEq hW]
   have hscImpl : SameCycle (permInProof_3 hW ε (cardLeAdd S)) w (subalgebraMatrixInl ε w g) := by
-    by_cases hw : ClosedImpl ε S w
+    by_cases hw : HasTrivialCocyclePower ε S w
     · exact hA w hw g hg
     have hw' : SameCycle (permInProof_3 hW ε (cardLeAdd S)) u₀ w := by
       by_contra h
       exact hw (hclImpl w h)
-    by_cases hx : ClosedImpl ε S (subalgebraMatrixInl ε w g)
+    by_cases hx : HasTrivialCocyclePower ε S (subalgebraMatrixInl ε w g)
     · have h := hA _ hx g⁻¹ (inv_mem hg)
       rw [← mulIdentity_471 hW, mul_inv_cancel, wIdentity_17 hW] at h
       exact h.symm
@@ -480,10 +480,10 @@ theorem colUniv : SubmoduleMatrixCondition_22 := by
   have extInProof_2 : ∀ w, endInProof_2 ε w (cardLeAdd B) = endInProof_2 ε w (cardLeAdd univ ^ M w t₀) := fun w => hM w t₀
   have : Nonempty V := ⟨v⟩
   have hcvImpl : Fintype.card V ≠ 0 := Fintype.card_ne_zero
-  have hnc : ¬ClosedImpl ε B u₀ := by
+  have hnc : ¬HasTrivialCocyclePower ε B u₀ := by
     rw [← rangeIffClosed hW hC hr hvImpl B (M · t₀) extInProof_2 u₀, minimalPeriodInProof]
     exact_mod_cast hcvImpl
-  have hclImpl : ∀ w, ¬SameCycle (permInProof_3 hW ε (cardLeAdd B)) u₀ w → ClosedImpl ε B w := by
+  have hclImpl : ∀ w, ¬SameCycle (permInProof_3 hW ε (cardLeAdd B)) u₀ w → HasTrivialCocyclePower ε B w := by
     intro w hw
     by_contra h
     exact hw (huniq t₀ ht₀ w h).2
@@ -493,7 +493,7 @@ theorem colUniv : SubmoduleMatrixCondition_22 := by
     have hB0 : B = ∅ := by
       ext j
       simp [hBdefImpl, h j]
-    have : ClosedImpl ε B u₀ := ⟨1, one_pos, by rw [hB0, addEqOne_3, one_pow, oneIdentity_94 hW]⟩
+    have : HasTrivialCocyclePower ε B u₀ := ⟨1, one_pos, by rw [hB0, addEqOne_3, one_pow, oneIdentity_94 hW]⟩
     exact hnc this
   have hSumEqZero : elimEqMatrix col i = B := by
     ext j

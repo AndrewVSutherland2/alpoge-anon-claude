@@ -235,9 +235,9 @@ private theorem factorialLeAdd_3 (hG : Lift G G') (i k m t : ℕ) :
   have hm : m ≤ G^[0] (i + k + m + t) := by show m ≤ i + k + m + t; omega
   have ht : t ≤ G^[0] (i + k + m + t) := by show t ≤ i + k + m + t; omega
   have h1 : m.factorial * t ^ m ≤ G^[2] (i + k + m + t) :=
-    h.mulLeMax (h.factorialLeExp hm) (h.derivIdealSheafIterate_pow_le ht hm)
-  have h2 : k.factorial ≤ G^[2] (i + k + m + t) := h.up (h.factorialLeExp hk) (by norm_num)
-  exact hG.le (h.mulLeMax h2 h1) (by norm_num)
+    h.mul_le_iterate_succ (h.factorial_le_iterate_succ hm) (h.pow_le_iterate_succ ht hm)
+  have h2 : k.factorial ≤ G^[2] (i + k + m + t) := h.up (h.factorial_le_iterate_succ hk) (by norm_num)
+  exact hG.le (h.mul_le_iterate_succ h2 h1) (by norm_num)
 
 private theorem factorialLeAdd (hG : Lift G G') (i k m t : ℕ) :
     k.factorial ^ 2 * (m.factorial * t ^ m) ≤ G' (i + k + m + t) := by
@@ -246,11 +246,11 @@ private theorem factorialLeAdd (hG : Lift G G') (i k m t : ℕ) :
   have hm : m ≤ G^[0] (i + k + m + t) := by show m ≤ i + k + m + t; omega
   have ht : t ≤ G^[0] (i + k + m + t) := by show t ≤ i + k + m + t; omega
   have h1 : m.factorial * t ^ m ≤ G^[2] (i + k + m + t) :=
-    h.mulLeMax (h.factorialLeExp hm) (h.derivIdealSheafIterate_pow_le ht hm)
+    h.mul_le_iterate_succ (h.factorial_le_iterate_succ hm) (h.pow_le_iterate_succ ht hm)
   have h2 : k.factorial * k.factorial ≤ G^[2] (i + k + m + t) :=
-    h.mulLeMax (h.factorialLeExp hk) (h.factorialLeExp hk)
+    h.mul_le_iterate_succ (h.factorial_le_iterate_succ hk) (h.factorial_le_iterate_succ hk)
   rw [sq]
-  exact hG.le (h.mulLeMax h2 h1) (by norm_num)
+  exact hG.le (h.mul_le_iterate_succ h2 h1) (by norm_num)
 
 private theorem factorialLeAdd_2 (hG : Lift G G') (i i' k k' m : ℕ) :
     k'.factorial * (m.factorial * i ^ m) * G (i + k + m) ^ m * (k + m).factorial ≤
@@ -263,14 +263,14 @@ private theorem factorialLeAdd_2 (hG : Lift G G') (i i' k k' m : ℕ) :
   have hPowEqBy_445 : i + k + m ≤ G^[0] (i + i' + k + k' + m) := by
     show i + k + m ≤ i + i' + k + k' + m; omega
   have a1 : m.factorial * i ^ m ≤ G^[2] (i + i' + k + k' + m) :=
-    h.mulLeMax (h.factorialLeExp hm) (h.derivIdealSheafIterate_pow_le hi hm)
+    h.mul_le_iterate_succ (h.factorial_le_iterate_succ hm) (h.pow_le_iterate_succ hi hm)
   have a2 : k'.factorial * (m.factorial * i ^ m) ≤ G^[3] (i + i' + k + k' + m) :=
-    h.mulLeMax (h.up (h.factorialLeExp hk') (by norm_num)) a1
+    h.mul_le_iterate_succ (h.up (h.factorial_le_iterate_succ hk') (by norm_num)) a1
   have a3 : G (i + k + m) ^ m ≤ G^[2] (i + i' + k + k' + m) :=
-    h.derivIdealSheafIterate_pow_le (h.powBoundInProof_4 hPowEqBy_445) (h.up hm (by norm_num))
+    h.pow_le_iterate_succ (h.powBoundInProof_4 hPowEqBy_445) (h.up hm (by norm_num))
   have a4Impl : k'.factorial * (m.factorial * i ^ m) * G (i + k + m) ^ m ≤ G^[4] (i + i' + k + k' + m) :=
-    h.mulLeMax a2 (h.up a3 (by norm_num))
-  exact hG.le (h.mulLeMax a4Impl (h.up (h.factorialLeExp injRingHom) (by norm_num))) (by norm_num)
+    h.mul_le_iterate_succ a2 (h.up a3 (by norm_num))
+  exact hG.le (h.mul_le_iterate_succ a4Impl (h.up (h.factorial_le_iterate_succ injRingHom) (by norm_num))) (by norm_num)
 
 theorem liftCondition_129 : LiftCondition_104 := by
   intro G G' hG pivot

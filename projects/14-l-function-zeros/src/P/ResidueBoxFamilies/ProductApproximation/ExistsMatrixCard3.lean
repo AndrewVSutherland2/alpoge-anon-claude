@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
 public import P.ResidueBoxFamilies.OrderReduction.ExistsMatrixDiagonal
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesEqLog
+public import P.ResidueBoxFamilies.ProductApproximation.SumIntegralEqMulWt
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
 public import P.ResidueBoxFamilies.ProductApproximation.FamGtSqrt
 public import P.ResidueBoxFamilies.ProductApproximation.MulBound
@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -40,9 +40,9 @@ theorem existsMatrixCard_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η fun p : σ × Fin N => P p.1) v (3 * sc.n * Real.log sc.Y) U δ ∧
       ∀ ζ : ∀ p : σ × Fin N, NeZeroFamZModCellData w sc (2 ^ e₃) (ofApply h η (fun p : σ × Fin N => P p.1) p),
         (∀ p, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ p)) →
-        Le zMod_2 v (FamImpl.productSubmodules fun p => (ζ p).toFamImpl) (δ₁ * Real.sqrt (Fintype.card (σ × Fin N))) := by
+        Le zMod_2 v (FamImpl.pi fun p => (ζ p).toFamImpl) (δ₁ * Real.sqrt (Fintype.card (σ × Fin N))) := by
   obtain ⟨cr, hdr⟩ := existsNeZeroFrame hH
-  obtain ⟨hMatrixIdentity_241, hLeMaxIff_13, hmid⟩ := logArtinLSeries cr
+  obtain ⟨hMatrixIdentity_241, hLeMaxIff_13, hmid⟩ := parameterConditions_of_regime cr
   obtain ⟨hSubringConditionPowBound, hfr⟩ := matrixLog_9 cr
   obtain ⟨hPowBound_160, hLeMaxIff_8, hbig⟩ := zLeLog hH cr
   obtain ⟨hHcomap_2, hLeMaxIff_10, hcop⟩ := EnvRpowLeOneOfOneLeOfNonposTheory.mvPolynomialBound_14 hH
@@ -62,10 +62,10 @@ theorem existsMatrixCard_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   obtain ⟨cS, hS⟩ := hsup ce hLeMaxIff_6
   obtain ⟨gam_2, supportInProof_11⟩ := hfac ce hLeMaxIff_20
   refine ⟨max (max (max countableMvPolynomial cF) (max cBImpl mvPolynomialBound)) (max (max cN cS) gam_2), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ θ K P m e ex e₃ D R o ε Λ e₀ U δ δ₁ N hx hst extInProof hU2Impl hR0Impl hRBound_2 hD0 hDLeMul_2
+  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ θ K P m e ex e₃ D R o ε Λ e₀ U δ δ₁ N hx hst extInProof argumentInProof_197 hR0Impl hRBound_2 hD0 hDLeMul_2
     hONonneg_2 hOLePow hm he hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 hε0 hSubMemPow hK hP hValueNonneg_23 heInProof_2 hValueNonneg_51 hPowBound_116 hex hlo hN1 hN2 topIdentity_2
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.scales.hPowLeH
   have hh : 0 < h := by linarith
   have hη : 0 < η := hst.hValuePos_2
   have existsCongr : η ≤ 1 / 50 := hst.step.arithmeticPos.trans (by norm_num)
@@ -147,7 +147,7 @@ theorem existsMatrixCard_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
       ∑ i, h * W i * ((e : ℝ) * Real.log 2 - Real.log ((2 ^ (5 * sc.n) : ℕ) : ℝ) -
         (2 * cr + 1) * Real.log (h * sc.T)) := by
     refine Finset.sum_congr rfl fun i _ => ?_
-    have h1 : ArtinLSeries.rangeIoi_8 sc.n (ofApply h η matrixInProof_55 (Sum.inr i)) = h * W i := artinLSeriesEqLog hh hη hm (minLeMinRightMinLeLeft θ hK i)
+    have h1 : ArtinLSeries.rangeIoi_8 sc.n (ofApply h η matrixInProof_55 (Sum.inr i)) = h * W i := sum_integral_eq_mul_wt hh hη hm (minLeMinRightMinLeLeft θ hK i)
     rw [h1, hβ]
     simp only [Sum.elim_inr]
     rw [hLogIdentity_3 e]
@@ -204,4 +204,4 @@ theorem existsMatrixCard_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
     rw [hact]
     exact h1
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

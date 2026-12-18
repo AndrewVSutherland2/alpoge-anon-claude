@@ -6,7 +6,7 @@ import P.ClassFieldTheory.LSeriesContinuation.ExistsFractionalIdeal
 import P.ClassFieldTheory.LSeriesContinuation.NormLeFinrank
 import P.ClassFieldTheory.LSeriesContinuation.ExpBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -190,4 +190,4 @@ theorem differentiableEqExp (c : NumberFieldToFunIdealModulusData K) : ∃ ξ : 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -11,16 +11,16 @@ open ArithmeticProofFramework.ResidueGeometry (pairVariables submoduleSize)
 theorem submoduleSize_2 {Γ : Type} {E : MixedSampleSpace → Γ} {I : Finset MixedAlphabetIndex} (h : DependsOn E (I : Set MixedAlphabetIndex)) : ResidueGeometry.IsDeterminedBy E (submoduleSize I) :=
   fun _ _ e => h fun n hn => congrFun e ⟨n, hn⟩
 
-theorem DifferentiableOnIccCondition.zIdentity_2 {Γ : Type} {E : MixedSampleSpace → Γ} {I : Finset MixedAlphabetIndex} {g : subgroupEquiv} (k : DifferentiableOnIccCondition I g) (h : DependsOn E (I : Set MixedAlphabetIndex)) :
+theorem DifferentiableOnIccCondition.zIdentity_2 {Γ : Type} {E : MixedSampleSpace → Γ} {I : Finset MixedAlphabetIndex} {g : mixedRenamingGroup} (k : DifferentiableOnIccCondition I g) (h : DependsOn E (I : Set MixedAlphabetIndex)) :
     moveVar g E = E := funext fun ω => submoduleSize_2 h _ _ (congrFun k ω)
 
-theorem DifferentiableOnIccCondition.mono {I I' : Finset MixedAlphabetIndex} {g : subgroupEquiv} (k : DifferentiableOnIccCondition I g) (h : I' ⊆ I) : DifferentiableOnIccCondition I' g :=
+theorem DifferentiableOnIccCondition.mono {I I' : Finset MixedAlphabetIndex} {g : mixedRenamingGroup} (k : DifferentiableOnIccCondition I g) (h : I' ⊆ I) : DifferentiableOnIccCondition I' g :=
   k.zIdentity_2 ((ResidueGeometry.ExportDependsOnTheory.dependsOnSubmoduleSize I').mono (Finset.coe_subset.2 h))
 
-theorem DifferentiableOnIccCondition.mul {I : Finset MixedAlphabetIndex} {g h : subgroupEquiv} (k : DifferentiableOnIccCondition I g) (k' : DifferentiableOnIccCondition I h) : DifferentiableOnIccCondition I (g * h) :=
+theorem DifferentiableOnIccCondition.mul {I : Finset MixedAlphabetIndex} {g h : mixedRenamingGroup} (k : DifferentiableOnIccCondition I g) (k' : DifferentiableOnIccCondition I h) : DifferentiableOnIccCondition I (g * h) :=
   (congrArg (moveVar g) k').trans k
 
-theorem DifferentiableOnIccCondition.fderivIdentity {I : Finset MixedAlphabetIndex} {g : subgroupEquiv} (k : DifferentiableOnIccCondition I g) : DifferentiableOnIccCondition I g⁻¹ :=
+theorem DifferentiableOnIccCondition.fderivIdentity {I : Finset MixedAlphabetIndex} {g : mixedRenamingGroup} (k : DifferentiableOnIccCondition I g) : DifferentiableOnIccCondition I g⁻¹ :=
   (congrArg (moveVar g⁻¹) k).symm.trans (funext fun ω => congrArg (submoduleSize I) (g.1.symm_apply_apply ω))
 
 theorem depInd : SubmoduleSubgroupEquivCondition_10 := by
@@ -71,12 +71,12 @@ theorem existsDisjointRenaming : NeZeroSubmoduleCondition_13 := by
   · exact disjointInProof_23 hxI (Finset.mem_inter.1 hx).2
   · exact hK hx (Finset.mem_union_right _ (Finset.mem_union_left _ hxI))
 
-private theorem isometryDistEqEq_3 {K : Type} [Field K] (W : GaussianGeometry K) (g : subgroupEquiv) (z : W.M.F) :
+private theorem isometryDistEqEq_3 {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (z : W.M.F) :
     radius (W.actFiltration g z).shiftByNegFirstMoment = radius z.shiftByNegFirstMoment := by
   have e : (W.actFiltration g z).shiftByNegFirstMoment = W.actFiltration g z.shiftByNegFirstMoment := by rw [L2Filtration.shiftByNegFirstMoment, W.subgroupEquivMatrixEq]; rfl
   rw [e, RadialMetricAction.radius, RadialMetricAction.radius, ← (W.isometryInProof_2 g).dist_eq z.shiftByNegFirstMoment 0, W.existsFilter]
 
-private theorem distLeMul_52 {K : Type} [Field K] (W : GaussianGeometry K) (g : subgroupEquiv) (z : W.M.F) :
+private theorem distLeMul_52 {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (z : W.M.F) :
     dist z (W.actFiltration g z) ≤ 2 * radius z.shiftByNegFirstMoment := by
   have e : dist z (W.actFiltration g z) = dist z.shiftByNegFirstMoment (W.actFiltration g z.shiftByNegFirstMoment) := by
     rw [← L2Filtration.distIdentity_17 z (W.actFiltration g z) (-z.firstMoment)]

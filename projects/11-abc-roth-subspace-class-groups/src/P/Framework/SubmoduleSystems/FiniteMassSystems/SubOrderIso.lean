@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
 
 @[expose] public section
@@ -40,38 +40,38 @@ theorem subIdentity_120 (t : Matrix ι' ι R) (Y : J → M.Sub ι') :
 theorem subIffLe {A B : M.Sub κ} (h : B ≤ A) : B.mvPolynomialIffEval ι ≤ A.mvPolynomialIffEval ι :=
   fun _ hx => subIff_7.2 fun i => h (subIff_7.1 hx i)
 
-theorem directSumSubmodulesIdentity_2 (U : M.Sub Unit) : U.pow (ι ⊕ κ) = (U.pow ι).directSum (U.pow κ) :=
-  Sub.ext fun x => by simp only [aevalMemSubmodule_3, directSumSubmodulesIffInl, Sum.forall]
+theorem directSumIdentity_2 (U : M.Sub Unit) : U.pow (ι ⊕ κ) = (U.pow ι).directSum (U.pow κ) :=
+  Sub.ext fun x => by simp only [aevalMemSubmodule_3, directSumIffInl, Sum.forall]
 
 omit [Fintype ι] in
 theorem selEqOne_2 [DecidableEq ι] (e : ι ≃ κ) : selImpl R e * selImpl R e.symm = 1 := by
   rw [selIdentity, e.symm_comp_self, oneIdentity_6]
 
-theorem comapSubmoduleEqSel (e : ι ≃ κ) (A : M.Sub ι) : A.comap (selImpl R e) = A.map (selImpl R e.symm) := by
+theorem comapEqSel (e : ι ≃ κ) (A : M.Sub ι) : A.comap (selImpl R e) = A.map (selImpl R e.symm) := by
   classical
-  exact (comapSubmoduleIdentity (selEqOne_2 e.symm) (selEqOne_2 e) A).symm
+  exact (comapIdentity (selEqOne_2 e.symm) (selEqOne_2 e) A).symm
 
-theorem comapSubmoduleEqA_3 (e : ι ≃ κ) (A : M.Sub ι) : (A.comap (selImpl R e)).comap (selImpl R e.symm) = A := by
+theorem comapEqA_3 (e : ι ≃ κ) (A : M.Sub ι) : (A.comap (selImpl R e)).comap (selImpl R e.symm) = A := by
   classical rw [comapEqV, selEqOne_2, comapIffValuation_4]
 
-theorem comapSubmoduleIff_6 (e : ι ≃ κ) {A B : M.Sub ι} : A.comap (selImpl R e) ≤ B.comap (selImpl R e) ↔ A ≤ B :=
-  ⟨fun h => by simpa only [comapSubmoduleEqA_3] using monotoneSetoid (selImpl R e.symm) h, monotoneSetoid _⟩
+theorem comapIff_6 (e : ι ≃ κ) {A B : M.Sub ι} : A.comap (selImpl R e) ≤ B.comap (selImpl R e) ↔ A ≤ B :=
+  ⟨fun h => by simpa only [comapEqA_3] using monotoneSetoid (selImpl R e.symm) h, monotoneSetoid _⟩
 
 def supportEqAlgebraMap (e : ι ≃ κ) : M.Sub ι ≃o M.Sub κ where
   toFun A := A.comap (selImpl R e)
   invFun B := B.comap (selImpl R e.symm)
-  left_inv := comapSubmoduleEqA_3 e
-  right_inv := comapSubmoduleEqA_3 e.symm
-  map_rel_iff' := comapSubmoduleIff_6 e
+  left_inv := comapEqA_3 e
+  right_inv := comapEqA_3 e.symm
+  map_rel_iff' := comapIff_6 e
 
-theorem iffSub_5 {e : ι ≃ κ} {A : M.Sub ι} {x} : x ∈ (supportEqAlgebraMap e A).1 ↔ (fun i => x (e i)) ∈ A.1 := comapSubmoduleIff_2
+theorem iffSub_5 {e : ι ≃ κ} {A : M.Sub ι} {x} : x ∈ (supportEqAlgebraMap e A).1 ↔ (fun i => x (e i)) ∈ A.1 := comapIff_2
 theorem iffSub_4 {e : ι ≃ κ} {A : M.Sub κ} {x} : x ∈ ((supportEqAlgebraMap e).symm A).1 ↔ (fun i => x (e.symm i)) ∈ A.1 :=
-  comapSubmoduleIff_2
+  comapIff_2
 
 theorem relIdentity_57 (N : MeasuredSubmoduleSystem.{u} R) (e : ι ≃ κ) (A B : N.toSubmoduleSystem.Sub ι) : N.rel (supportEqAlgebraMap e A) (supportEqAlgebraMap e B) = N.rel A B := by
   classical
   change N.rel (A.comap (selImpl R e)) (B.comap (selImpl R e)) = _
-  rw [comapSubmoduleEqSel, comapSubmoduleEqSel, N.relIdentity_10 (selEqOne_2 e)]
+  rw [comapEqSel, comapEqSel, N.relIdentity_10 (selEqOne_2 e)]
 
 def up (ι : Type) [Fintype ι] : M.Sub ι ≃o M.Sub (ι × Unit) := supportEqAlgebraMap (Equiv.prodPUnit ι).symm
 theorem mvPolynomialIffEven {A : M.Sub ι} {x} : x ∈ (up ι A).1 ↔ (fun i => x (i, ())) ∈ A.1 := iffSub_5
@@ -81,7 +81,7 @@ theorem powLeAdd_3 (U : M.Sub Unit) : up ι (U.pow ι) = U.mvPolynomialIffEval �
   Sub.ext fun _ => mvPolynomialIffEven.trans (aevalMemSubmodule_3.trans subIff_7.symm)
 theorem mapMatrixIdentity_4 (t : Matrix ι' ι R) (A : M.Sub ι) : up ι' (A.map t) = (up ι A).map (supportLeCard Unit t) := by
   rw [subIdentity_160, subIdentity_160, subIdentity_59]
-theorem comapSubmoduleIdentity_17 (t : Matrix ι' ι R) (A : M.Sub ι') : up ι (A.comap t) = (up ι' A).comap (supportLeCard Unit t) := by
+theorem comapIdentity_17 (t : Matrix ι' ι R) (A : M.Sub ι') : up ι (A.comap t) = (up ι' A).comap (supportLeCard Unit t) := by
   rw [subIdentity_160, subIdentity_160, subIdentity_120]
 theorem relIdentity_16 (N : MeasuredSubmoduleSystem.{u} R) (A B : N.toSubmoduleSystem.Sub ι) : N.rel (up ι A) (up ι B) = N.rel A B := relIdentity_57 N _ A B
 
@@ -101,12 +101,12 @@ theorem subLe (t : Matrix ι' ι R) (Y : J → M.Sub ι) :
 
 theorem subSupLeSupLe (t : Matrix ι' ι R) (S : M.Sub ι) (a b : M.Sub Unit) :
     (S ⊓ a.pow ι ⊔ b.pow ι).map t ≤ S.map t ⊓ a.pow ι' ⊔ b.pow ι' := by
-  rw [Sub.subDirectSumSubmodules]
+  rw [Sub.map_sup]
   exact sup_le_sup ((leInfInfLeLeftLe t _ _).trans (inf_le_inf_left _ (arithmeticActionSumMemLe t a))) (arithmeticActionSumMemLe t b)
 
-theorem directSumSubmodulesIdentity_8 (S : M.Sub ι) (T : M.Sub κ) (a b : M.Sub Unit) : S.directSum T ⊓ a.pow _ ⊔ b.pow _ =
+theorem directSumIdentity_8 (S : M.Sub ι) (T : M.Sub κ) (a b : M.Sub Unit) : S.directSum T ⊓ a.pow _ ⊔ b.pow _ =
     (S ⊓ a.pow ι ⊔ b.pow ι).directSum (T ⊓ a.pow κ ⊔ b.pow κ) := by
-  rw [directSumSubmodulesIdentity_2, directSumSubmodulesIdentity_2, directSumSubmodulesIdentity_3, directSumSubmodulesIdentity_5]
+  rw [directSumIdentity_2, directSumIdentity_2, directSumIdentity_3, directSumIdentity_5]
 
 theorem relEqSub_3 {N : FiniteMassSubmoduleSystem.{u} R} (S : N.Sub ι) {a b : N.Sub ι} (h : b ≤ a) :
     (N.rel (S ⊓ a ⊔ b) b).toReal = FiniteMassSubmoduleSystem.rank (S ⊓ a) - FiniteMassSubmoduleSystem.rank (S ⊓ b) := by
@@ -120,7 +120,7 @@ theorem subIdentityBotLeLe (S : (SubmoduleSystem.sNeMass A B hBA).Sub ι) : B.mv
   rw [← subIdentity_27 (hBA := hBA)]; exact iffSubmoduleIffSub.2 bot_le
 theorem xIdentity_36 {X : M.Sub (ι × κ)} (h₁ : B.mvPolynomialIffEval ι ≤ X) (h₂ : X ≤ A.mvPolynomialIffEval ι) :
     subInProof_58 (subInProof_67 hBA X) = X := by rw [existsSubInjectiveEq, inf_eq_left.2 h₂, sup_eq_left.2 h₁]
-theorem directSumSubmodulesIffInl_2 {S : (SubmoduleSystem.sNeMass A B hBA).Sub ι} {T : (SubmoduleSystem.sNeMass A B hBA).Sub ι'} {x} :
+theorem directSumIffInl_2 {S : (SubmoduleSystem.sNeMass A B hBA).Sub ι} {T : (SubmoduleSystem.sNeMass A B hBA).Sub ι'} {x} :
     x ∈ (subInProof_58 (S.directSum T)).1 ↔
       (fun p => x (.inl p.1, p.2)) ∈ (subInProof_58 S).1 ∧ (fun p => x (.inr p.1, p.2)) ∈ (subInProof_58 T).1 :=
   ⟨fun ⟨h, l, r⟩ => ⟨⟨fun i => h (.inl i), l⟩, fun i => h (.inr i), r⟩,

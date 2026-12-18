@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.FixedDegreeInequality.AevalIdentity
 import P.NumberFieldAbc.FixedDegreeInequality.WittVectorIndex
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 
 noncomputable section
 namespace Arithmetic.FixedDegree

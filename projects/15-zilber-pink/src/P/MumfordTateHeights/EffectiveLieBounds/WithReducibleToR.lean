@@ -77,19 +77,19 @@ theorem leRflLam : ThetaGaloisOrbits.LinearOrderedCommGroupWithZeroLam := by
     linear_combination (norm := (apply le_of_eq; module)) Q.existsCharZeroIsAlgClosed.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
   · rw [← logLePow (h0 _) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (by simp [h0]), subEqCard_2 c0, subEqCard_2 (h0 _)]
     linear_combination (norm := (apply le_of_eq; module)) Q.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
-  · have constantZeroImpl : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
-    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero constantZeroImpl).2 B1Impl
+  · have argumentInProof_141 : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
+    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero argumentInProof_141).2 B1Impl
     have t : ∀ a, ψ a ≤ B ∧ 1 ≤ B * ψ a → logLeNatAbs (ψ a) ≤ logLeNatAbs B ∧ -logLeNatAbs (ψ a) ≤ logLeNatAbs B := fun a h => by
-      have := (logLePow one_ne_zero (mul_ne_zero constantZeroImpl (h0 a))).2 h.2
-      rw [valueEqZero_15, mulBoundInProof_5 constantZeroImpl (h0 a)] at this
-      exact ⟨(logLePow (h0 a) constantZeroImpl).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
-    have toAffinePoint := mul_ne_zero constantZeroImpl c0
+      have := (logLePow one_ne_zero (mul_ne_zero argumentInProof_141 (h0 a))).2 h.2
+      rw [valueEqZero_15, mulBoundInProof_5 argumentInProof_141 (h0 a)] at this
+      exact ⟨(logLePow (h0 a) argumentInProof_141).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
+    have toAffinePoint := mul_ne_zero argumentInProof_141 c0
     constructor
-    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       linear_combination (norm := (apply le_of_eq; module)) Q.mprInProof p bp (fun i => t _ (h1 i)) (fun i i' c => t _ (h2 i i' c)) n m hm +
         nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))
     · rw [← logLePow one_ne_zero (mul_ne_zero (pow_ne_zero _ toAffinePoint) (h0 _)), valueEqZero_15, mulBoundInProof_5 (pow_ne_zero _ toAffinePoint) (h0 _),
-        subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+        subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       have := Q.existsCharZeroIsAlgClosed.mprInProof p bp (fun i => by simpa using (t _ (h1 i)).symm)
         (fun i i' c => by simpa using (t _ (h2 i i' c)).symm) n m hm
       linear_combination (norm := (apply le_of_eq; module)) this + nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))
@@ -100,7 +100,7 @@ namespace OptimalSubvarieties.ThetaGaloisOrbits.K
 open Matrix Complex SiegelModularVarieties
 open SiegelModularVarieties.GaloisOrbitLemmas (LtImpl aevalIdentity_2 mvPolynomialPolynomial_3 relIndexIdentity matrixInProof_49 CardSubalgebraCondition)
 variable {g r M : ℕ}
-theorem addBound_522 (subIsSymm : MatrixCoreConditionCondition) (tr : LinearOrderedCommGroupWithZeroLam) : ∃ e : ℕ, e ≤ 144 ∧ ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ detEqUniv g r,
+theorem addBound_522 (subIsSymm : MatrixCoreConditionCondition) (tr : LinearOrderedCommGroupWithZeroLam) : ∃ e : ℕ, e ≤ 144 ∧ ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ upperLeftSiegelDomain g r,
     OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ L : ℕ, 0 < L → ∀ (Γ : Type) [LinearOrderedCommGroupWithZero Γ] (ν : ℂ → Γ)
     (A : Subring ℂ) (K B : Γ), 1 ≤ K → 1 ≤ B → (∀ a, mulNotMemNonunits (M * L) c₀ T a ∈ A) →
     (∀ k, matrixInProof_49 (2 * (M * L)) k ∈ A ∧ ν (matrixInProof_49 (2 * (M * L)) k) = 1) → (∀ x ∈ A, ∀ y ∈ A, ν (x * y) = ν x * ν y) →
@@ -144,7 +144,7 @@ theorem addBound_522 (subIsSymm : MatrixCoreConditionCondition) (tr : LinearOrde
     congr 1
     conv_lhs => rw [hltInProof, mul_smul, ← mapSmulElim, ← hltInProof]
     rfl
-  have finsuppStrictBound : (-(4 * l)) • up (g := g) (sigmaInProof (none : Ox r)) = 0 :=
+  have argumentInProof_399 : (-(4 * l)) • up (g := g) (sigmaInProof (none : Ox r)) = 0 :=
     aEqB_19 (by simp [up]) (by simp [up]) (by simp [up]) (by simp [up, sigmaInProof])
   obtain ⟨-, t2, t3Impl, univPiFinset⟩ := tr _ _ Γ (l • toFunMapAdd_5 r).toAddMonoidHom 2 K B φ ψ ⟨⟨hK, hB⟩, fun a => congrArg ν (S.even a),
     fun a b c d y h => by
@@ -154,11 +154,11 @@ theorem addBound_522 (subIsSymm : MatrixCoreConditionCondition) (tr : LinearOrde
             mul _ (powMemMem a) _ (powMemMem b)]⟩
       obtain ⟨i, hi⟩ := triImpl _ (modelInProof a b c d).1 _ (fun i => mul_mem (onePointSubfield _).1 (modelInProof _ _ _ _).1) (S.cardEqSum a b c d y h)
       rw [(modelInProof _ _ _ _).2, mul _ (onePointSubfield _).1 _ (modelInProof _ _ _ _).1, (onePointSubfield _).2, one_mul, (modelInProof _ _ _ _).2, mul_smul] at hi
-      exact ⟨relIndexIdentity i, hi⟩, le, fun a => ⟨_, rfl⟩, finsuppStrictBound ▸ pB none, fun m => by
+      exact ⟨relIndexIdentity i, hi⟩, le, fun a => ⟨_, rfl⟩, argumentInProof_399 ▸ pB none, fun m => by
       obtain ⟨c, hc, h⟩ := U1Impl.2 m
       choose k hk using h
       have := lo _ (U2Impl c hc)
-      rw [← co, finsuppStrictBound, zero_add] at this
+      rw [← co, argumentInProof_399, zero_add] at this
       refine ⟨k, this.trans_eq (congrArg (B * φ ·) ?_)⟩
       change _ = l • inrGtEqMatrix _
       rw [← mapSmulElim, ← mapSmulElim, ← hl']
@@ -262,7 +262,7 @@ theorem submoduleExt_14 : ThetaValueBounds.Ext → ThetaValueBounds.ContainsSpec
   rintro ⟨-, -, -, -, -, ⟨-, b1Impl, -⟩, -⟩ g R₀ hR hg
   obtain ⟨e, e6, gb⟩ := addBound_522 InrInlCondition.castNeZeroNe_4 hPowIdentity_8.leRflLam
   replace e6 : e ≤ R₀ := e6.trans (le_trans (by norm_num) hR)
-  refine ⟨(Fintype.card (idealMvPowerSeries_2 g → Fin 2) + (g + 1)) * e, (SiegelOptimalBounds.polynomialIdentity_2 (k := 0) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))), fun r M h4 hM T hT c₀ n0 N n x m hN hm Γ _ ν t hp => ?_⟩
+  refine ⟨(Fintype.card (idealMvPowerSeries_2 g → Fin 2) + (g + 1)) * e, (SiegelOptimalBounds.polynomialIdentity_2 (k := 0) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))), fun r M h4 hM T hT c₀ n0 N n x m hN hm Γ _ ν t hp => ?_⟩
   rw [← (((b1Impl g r).1 T hT).2.2.2 M (none, c₀)).2] at n0 ⊢
   obtain ⟨p, hR⟩ := @Finite.exists_max _ _ _ ⟨(0, (none, c₀), (none, c₀))⟩ _
     fun p : Fin 2 × elimAddCases g r M × elimAddCases g r M => ν (![1, 1 / 2] p.1 * rtImpl (OptimalSubvarieties.co M T) p.2)
@@ -301,7 +301,7 @@ theorem submoduleExt_13 : ThetaValueBounds.Ext → ThetaValueBounds.ContainsSpec
   rintro ⟨-, -, -, -, -, ⟨-, b1Impl, -⟩, -⟩ g r M hM R₀ hR hg hr naturalInProof_41
   classical
   obtain ⟨c, matrixInProof_11, hc⟩ := (((ConstLtTwoPowSelfCondition.const 2).mul (ConstLtTwoPowSelfCondition.idImpl.pow 2)).mul (((ConstLtTwoPowSelfCondition.const 2).mul (((ConstLtTwoPowSelfCondition.const M).mul ConstLtTwoPowSelfCondition.idImpl).pow 2)).pow
-    (Fintype.card (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r))))).matrixAckMembership (SiegelOptimalBounds.polynomialIdentity_2 (k := 0) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
+    (Fintype.card (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r))))).matrixAckMembership (SiegelOptimalBounds.polynomialIdentity_2 (k := 0) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
   refine ⟨c, matrixInProof_11, fun T k _ N 𝓜 hN mk => ?_⟩
   have hT := (mk (RingEquiv.refl ℂ) fun _ _ => rfl).choose_spec.src
   have analyticAtInProof : 0 < M * N := Nat.mul_pos hM hN
@@ -320,7 +320,7 @@ theorem submoduleExt_13 : ThetaValueBounds.Ext → ThetaValueBounds.ContainsSpec
     obtain ⟨z, z0, hz⟩ := m.val
     obtain ⟨d, hd⟩ := subIdentity_137 (K := 2 * (M * N) ^ 2) (by positivity) (m.row (2 * (M * N) ^ 2))
     have e : ∀ a, σ (s a) = z * s (fderivEqAdd d a) := fun a =>
-      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.statement_eq_proof_type hT.1 analyticAtInProof (hd a).1 (hd a).2))
+      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 analyticAtInProof (hd a).1 (hd a).2))
     obtain ⟨i, hi, condInr⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ (ex (1 / (2 * N ^ 2 : ℕ)))) (by
       rw [← map_pow, pr.pow_eq_one, map_one])
     refine Finset.mem_image.2 ⟨(⟨i, hi⟩, d), Finset.mem_univ _, funext fun o => ?_⟩
@@ -340,7 +340,7 @@ theorem submoduleExt_13 : ThetaValueBounds.Ext → ThetaValueBounds.ContainsSpec
     clear_value x'
     choose y hy using d
     rw [← (((b1Impl g r).1 T hT).2.2.2 M (none, c₀)).2, finrankIdentityEqAdd b1Impl hT hN, InrInlCondition.addIdentity_11 hM, addIdentity_435 hN M, mul_comm N,
-      InrInlCondition.statement_eq_proof_type hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
+      InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
         rw [show x = (fun i => ((x' i : ℕ) : ℤ)) + ((2 * N ^ 2 : ℕ) : ℤ) • y from funext fun i => eq_add_of_sub_eq' (hy i),
           inrGtIdentity, mapSmulElim]
         simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring⟩) (funext fun j => by simp), addIdentity_435 hM N]
@@ -370,22 +370,22 @@ theorem elimCardLeTransLe (h0 : submoduleField) (h1 : PolynomialMonicCondition) 
     one_mul, zero_mul] at a b c ⊢
   rw [one_div, a]
   linarith
-def ElimCardPolynomialCondition_2 (g r M b : ℕ) : Prop := (∀ T ∈ detEqUniv g r, co M T ≠ 0) ∧ ∃ c C : ℕ, c ≤ b ∧ C ≤ b ∧ ∀ (T : Pt (g + r)) k, EffectiveLieBounds.polynomialInProof_3 M T k →
+def ElimCardPolynomialCondition_2 (g r M b : ℕ) : Prop := (∀ T ∈ upperLeftSiegelDomain g r, co M T ≠ 0) ∧ ∃ c C : ℕ, c ≤ b ∧ C ≤ b ∧ ∀ (T : Pt (g + r)) k, EffectiveLieBounds.polynomialInProof_3 M T k →
   ∀ (N n : ℕ) (𝓜 : Finset (Fin r → ℤ)), 0 < N → (∀ m ∈ 𝓜, ∑ j, |m j| ≤ n) →
     ∃ (k' : snocLast) (κ : Type) (_ : Fintype κ) (Z : κ → ℂ) (ϑ : ℂ), ϑ ≠ 0 ∧ FiniteDimensional ℚ k' ∧ k ≤ k' ∧
       Module.finrank ℚ k' ≤ Module.finrank ℚ k * (N + 2) ^ c ∧ ex (1 / (2 * N ^ 2 : ℕ)) ∈ k' ∧ AlgImpl Z ∧
       sInfAlg Z ≤ C + sInfAlg (rtImpl (co M T)) ∧ ∀ x, ∀ m ∈ 𝓜, SubringLamCondition k' Z (c * (n ^ 2 + 1)) (c * (n ^ 2 + 1)) (polynomialMvPolynomial_3 T (finrankIdentity N x) m / ϑ)
-theorem submoduleExtMaxIdentity (E : Ext) (h0 : submoduleField) (h1 : PolynomialMonicCondition) {g r M R₀ : ℕ} (valuationLtOne : EffectiveLieBounds.TwoFamGenSymData g M) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) (hr : r ≤ R₀)
+theorem submoduleExtMaxIdentity (E : Ext) (h0 : submoduleField) (h1 : PolynomialMonicCondition) {g r M R₀ : ℕ} (valuationLtOne : EffectiveLieBounds.TwoFamGenSymData g M) (hR : SiegelOptimalBounds.IsLarge R₀) (hg : g ≤ R₀) (hr : r ≤ R₀)
     (hM : M ≤ R₀) : ElimCardPolynomialCondition_2 g r M (SiegelOptimalBounds.E 2 R₀) := by
   have smImpl := ThetaGaloisOrbits.K.submoduleExt_12 E g M valuationLtOne
   obtain ⟨c₁, 𝒯, G⟩ := valuationLtOne
   have M0 := G.maxIdentity.1
   have off := (E.b.2.2.2.2.1 g r M c₁ 𝒯 G).off
-  have ne : ∀ T ∈ detEqUniv g r, co M T ≠ 0 := fun T hT => ((off T hT).2 none).elim fun c hc => Function.ne_iff.2 ⟨_, hc⟩
+  have ne : ∀ T ∈ upperLeftSiegelDomain g r, co M T ≠ 0 := fun T hT => ((off T hT).2 none).elim fun c hc => Function.ne_iff.2 ⟨_, hc⟩
   obtain ⟨e, b1Impl, he⟩ := ThetaGaloisOrbits.K.submoduleExt_14 E g R₀ hR hg
   obtain ⟨c, b2Impl, hc⟩ := ThetaGaloisOrbits.K.submoduleExt_13 E g r M M0 R₀ hR hg hr hM
   have hC := elimCardLeTransLe h0 h1
-  refine ⟨ne, e + c, 1, (SiegelOptimalBounds.polynomialIdentity_2 (k := 1) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))), (SiegelOptimalBounds.polynomialIdentity_2 (k := 1) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))), fun T k mulIdentity_5 N n 𝓜 inlInr_2 hm => ?_⟩
+  refine ⟨ne, e + c, 1, (SiegelOptimalBounds.polynomialIdentity_2 (k := 1) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))), (SiegelOptimalBounds.polynomialIdentity_2 (k := 1) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))), fun T k mulIdentity_5 N n 𝓜 inlInr_2 hm => ?_⟩
   have := mulIdentity_5.2.1
   have := EffectiveLieBounds.existsNumberFieldFinrank k
   obtain ⟨c₀, n0⟩ := (off T mulIdentity_5.1).2 none
@@ -418,7 +418,7 @@ theorem hqnImpl : Ext → submoduleField → PolynomialMonicCondition → OnePoi
   obtain ⟨ne, c, C, toAffinePoint, boundedDegreeMvPolynomial_6, V⟩ := submoduleExtMaxIdentity E h0 h1 valuationLtOne hR hg hr hM
   obtain ⟨c₁, matrixInProof_11, b₁⟩ := (((((ElimInlCondition_2.const (2 * M)).mul (ElimInlCondition_2.idImpl.pow 2)).add ElimInlCondition_2.starIdentity).pow c).add
     (((ElimInlCondition_2.const (c * (r ^ 2 + 1))).mul (ElimInlCondition_2.const (C + 1 + Fintype.card (elimAddCases g r M)))).add
-      ((ElimInlCondition_2.starIdentity.mul ElimInlCondition_2.idImpl).pow (Fintype.card (idealMvPowerSeries_2 g))))).matrixAckMembership (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
+      ((ElimInlCondition_2.starIdentity.mul ElimInlCondition_2.idImpl).pow (Fintype.card (idealMvPowerSeries_2 g))))).matrixAckMembership (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
   refine ⟨c₁, matrixInProof_11, fun T k α D mulIdentity_5 natDegreeEqEval ⟨D0Impl, A, hA⟩ => ?_⟩
   obtain ⟨γ, hγ, b, s, hs, rfl⟩ := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 α).1 natDegreeEqEval
   have hT := mulIdentity_5.1
@@ -572,7 +572,7 @@ theorem extSubmoduleField (nz : MatrixIntermediateFieldCondition_7) : Ext → su
   obtain ⟨e, be, continuousLinearMapProj⟩ := continuousLinearMapProj g r R₀ hR hg hr
   obtain ⟨c₁, matrixInProof_11, b₁⟩ := ((ElimInlCondition_2.starIdentity.add (((((ElimInlCondition_2.const 4).mul ((ElimInlCondition_2.idImpl.pow e).pow 2)).mul ElimInlCondition_2.idImpl).add ElimInlCondition_2.starIdentity).pow c)).add
     ((((ElimInlCondition_2.const (2 * r * c)).mul ((((ElimInlCondition_2.const r).mul ElimInlCondition_2.idImpl).pow 2).add ElimInlCondition_2.ackMembership)).mul (ElimInlCondition_2.const (C + 2))).add
-      ((ElimInlCondition_2.starIdentity.mul (ElimInlCondition_2.idImpl.pow e)).pow (Fintype.card (idealMvPowerSeries_2 g × Fin r))))).matrixAckMembership (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
+      ((ElimInlCondition_2.starIdentity.mul (ElimInlCondition_2.idImpl.pow e)).pow (Fintype.card (idealMvPowerSeries_2 g × Fin r))))).matrixAckMembership (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
   refine ⟨c₁, matrixInProof_11, fun T k X Y q v₀ U pt q0 qYImpl sp st mem => ?_⟩
   have hT := pt.1
   have hτ : rankLeMinpoly T ∈ pNeEval g := hT.2
@@ -717,14 +717,14 @@ theorem submoduleExt_7 : ThetaValueBounds.Ext → submoduleField → PolynomialM
   obtain ⟨hM, hd⟩ : 0 < M ∧ 2 * 2 ∣ M := valuationLtOne.elim fun _ x => x.elim fun _ y => ⟨y.maxIdentity.1, y.maxIdentity.2.1⟩
   obtain ⟨c₁, hCardFactorialCardBound, ho⟩ := killingFormEqZero r R₀ hR hr
   have maxLeMaxRightMap := X.matrixIdentity_5.2.2.1
-  have hNeInProof : ∀ {g : ℕ}, ∀ T ∈ detEqUniv g r, ∀ o, ∃ c, co M T (o, c) ≠ 0 := fun {g} T hT o => by
+  have hNeInProof : ∀ {g : ℕ}, ∀ T ∈ upperLeftSiegelDomain g r, ∀ o, ∃ c, co M T (o, c) ≠ 0 := fun {g} T hT o => by
     obtain ⟨i, hi⟩ := Function.ne_iff.1 ((X.b.1 g M hM ((dvd_mul_right _ _).trans hd) (rankLeMinpoly T) hT.2).1 (morGt T *ᵥ finsuppAntidiagIffDegree o))
     exact ⟨i, by rw [B.morGtIdentity hT]; exact mul_ne_zero hi (B.valueNeZero _)⟩
-  have hn0Impl : ∀ {g : ℕ}, ∀ T ∈ detEqUniv g r, co M T ≠ 0 := fun T hT =>
+  have hn0Impl : ∀ {g : ℕ}, ∀ T ∈ upperLeftSiegelDomain g r, co M T ≠ 0 := fun T hT =>
     let ⟨c, h⟩ := hNeInProof T hT none; Function.ne_iff.2 ⟨_, h⟩
   obtain ⟨a, singleIdentity⟩ : ∃ a, a = (c₁ + 2) * c₂ := ⟨_, rfl⟩
   obtain ⟨A, eA⟩ : ∃ A, A = 1 + r * r * (Fintype.card (elimAddCases g₁ r M) * Fintype.card (elimAddCases (g₀ + g₁) r M) + 1) := ⟨_, rfl⟩
-  refine ⟨(a + (1 + c₁ + a)) * (r * r) + (A + a), by rw [singleIdentity, eA]; exact (SiegelOptimalBounds.polynomialIdentity_2 (k := 4) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))),
+  refine ⟨(a + (1 + c₁ + a)) * (r * r) + (A + a), by rw [singleIdentity, eA]; exact (SiegelOptimalBounds.polynomialIdentity_2 (k := 4) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))),
     fun T₀ t₀ T₁ t₁ k Y 𝔨 U L ⟨k1Impl, k2Impl, k3, k4⟩ ⟨⟨_, hEvalEqBy, nInProof_4, tb⟩, _, sU, linearMapFstAdd⟩ ad hvImpl => ?_⟩
   choose c hc using hNeInProof T₁ t₁
   obtain ⟨S₁, hLogInProof_6, q₁⟩ := isSymmIdentity_2 (fun o => log (co M T₁ (none, c none) / co M T₁ (o, c o)) / (Real.pi * I))
@@ -735,7 +735,7 @@ theorem submoduleExt_7 : ThetaValueBounds.Ext → submoduleField → PolynomialM
   rw [neg_neg] at ez
   have hz := ((hds g₀ g₁ r).1 _ u₀ _ u₁).2.2.2.2.2.2.1 M
   rw [ez] at hz
-  have hη : ∀ o, co M (T₁ + distBound_6 g₁ S₁) (o, c o) = co M T₁ (none, c none) := fun o => by
+  have hη : ∀ o, co M (T₁ + lowerRightBlock g₁ S₁) (o, c o) = co M T₁ (none, c none) := fun o => by
     have e : ∀ w : ℂ, 2 * Real.pi * I * (w / (Real.pi * I) / 2) = w := fun w => by
       have : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
       field_simp
@@ -745,12 +745,12 @@ theorem submoduleExt_7 : ThetaValueBounds.Ext → submoduleField → PolynomialM
   have hValuePos_3 := hc none
   clear primrecGtUnpair wittVector hNLeT_2 q₁ ez hc
   generalize co M T₁ (none, c none) = η at hη hValuePos_3
-  generalize T₁ + distBound_6 g₁ S₁ = T at u₁ u4 hz hη ad hvImpl
-  have hj : ∀ o x y, ∃ j, co M (T₀ + distBound_6 g₀ (-S₁)) (o, x) * co M T (o, y) = co M (morSubalgebraEndGt T₀ T₁) j := fun o x y => by
+  generalize T₁ + lowerRightBlock g₁ S₁ = T at u₁ u4 hz hη ad hvImpl
+  have hj : ∀ o x y, ∃ j, co M (T₀ + lowerRightBlock g₀ (-S₁)) (o, x) * co M T (o, y) = co M (morSubalgebraEndGt T₀ T₁) j := fun o x y => by
     refine ⟨(o, Sum.elim (Fin.append (x ∘ .inl) (y ∘ .inl)) (Fin.append (x ∘ .inr) (y ∘ .inr))), ?_⟩
     rw [hz]
     congr 3 <;> funext i <;> rcases i with i | i <;> simp
-  have hx : ∀ i, ∃ j, η * co M (T₀ + distBound_6 g₀ (-S₁)) i = co M (morSubalgebraEndGt T₀ T₁) j := fun i => by
+  have hx : ∀ i, ∃ j, η * co M (T₀ + lowerRightBlock g₀ (-S₁)) i = co M (morSubalgebraEndGt T₀ T₁) j := fun i => by
     rw [mul_comm, ← hη i.1]; exact hj _ _ _
   have hy : ∀ i, ∃ j, η⁻¹ * co M T i = rtImpl (co M (morSubalgebraEndGt T₀ T₁)) j := fun i => by
     obtain ⟨x, x0⟩ := hNeInProof _ u₀ i.1
@@ -763,7 +763,7 @@ theorem submoduleExt_7 : ThetaValueBounds.Ext → submoduleField → PolynomialM
   obtain ⟨ar, pr⟩ := OptimalSubvarieties.ThetaValueBounds.I.algLeCard h1 az z0
   obtain ⟨ay, pyImpl⟩ := coordLeWithZero h1 ar (hn0Impl _ u₁) (inv_ne_zero hValuePos_3) hy
   obtain ⟨hAnalyticAtPiIffIdentity, pderivCMul⟩ := OptimalSubvarieties.ThetaValueBounds.I.algLeCard h1 ay (valueNonneg_199 h0 ay)
-  have submatrixInProof : SubmoduleMatrixCondition k (co M (T₀ + distBound_6 g₀ (-S₁))) := fun i i' => by
+  have submatrixInProof : SubmoduleMatrixCondition k (co M (T₀ + lowerRightBlock g₀ (-S₁))) := fun i i' => by
     obtain ⟨j, e⟩ := hx i
     obtain ⟨j', e'⟩ := hx i'
     rw [← mul_div_mul_left _ _ hValuePos_3, e, e']; exact k4 j j'
@@ -840,9 +840,9 @@ theorem submoduleExt_7 : ThetaValueBounds.Ext → submoduleField → PolynomialM
     rcases v p.2 with b | b
     · exact ⟨0, by simp [e, b, B.oneIdentity]⟩
     · exact ⟨1, by simp [e, a, b]⟩
-  obtain ⟨v₀, -, -, -, isDedekindDomainHeightOneSpectrum⟩ := shift (M := M) maxLeMaxRightMap t₀ (hLogInProof_6.neg.add hIsSymmIdentity_2)
-  have vAddRingChar : co M (T₀ + distBound_6 g₀ (-S₁ + S₂)) = fun i => co M (T₀ + distBound_6 g₀ (-S₁)) i * ∏ p, e p i := funext fun i => by
-    rw [isDedekindDomainHeightOneSpectrum, (shift maxLeMaxRightMap t₀ hLogInProof_6.neg).2.2.2.2, B.fderivGtIdentity, add_div, B.addEqMul, mul_assoc]
+  obtain ⟨v₀, -, -, -, argumentInProof_181⟩ := shift (M := M) maxLeMaxRightMap t₀ (hLogInProof_6.neg.add hIsSymmIdentity_2)
+  have vAddRingChar : co M (T₀ + lowerRightBlock g₀ (-S₁ + S₂)) = fun i => co M (T₀ + lowerRightBlock g₀ (-S₁)) i * ∏ p, e p i := funext fun i => by
+    rw [argumentInProof_181, (shift maxLeMaxRightMap t₀ hLogInProof_6.neg).2.2.2.2, B.fderivGtIdentity, add_div, B.addEqMul, mul_assoc]
     congr 2
     simp only [e, ex, ← exp_sum, Fintype.sum_prod_type, fderivGt, dotProduct, mulVec, Finset.mul_sum, Finset.sum_div]
   have hUnivEqMul_2 : (Finset.univ : Finset (Fin r × Fin r)).card = r * r := by simp

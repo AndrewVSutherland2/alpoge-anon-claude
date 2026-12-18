@@ -72,17 +72,17 @@ theorem gcdAIdentity {m : ℤ} {n : ℕ} (hm : m ≠ 0) (hn : 0 < n) (h : IsCopr
       | exact Int.emod_add_mul_ediv _ _
       | exact Int.clsInProof_23 _ _
       | (rw [Int.emod_def]; ring)
-  have hAlgebraMapNeZero : 0 ≤ gcdAInProof m n := Int.emod_nonneg _ hn'.ne'
+  have argumentInProof_405 : 0 ≤ gcdAInProof m n := Int.emod_nonneg _ hn'.ne'
   have hl1Impl : gcdAInProof m n < n := Int.emod_lt_of_pos _ hn'
   have hsum : gcdAInProof m n * m + gcdBGcdA m n * n = 1 := by
     unfold gcdAInProof gcdBGcdA
     linear_combination m * h2 - h1
-  refine ⟨hsum, hAlgebraMapNeZero, hl1Impl, ?_⟩
+  refine ⟨hsum, argumentInProof_405, hl1Impl, ?_⟩
   have hM : 1 ≤ |m| := Int.one_le_abs hm
   have hm1 := le_abs_self m
   have hm2Impl := neg_abs_le m
-  have p1 : 0 ≤ gcdAInProof m n * (|m| + m) := mul_nonneg hAlgebraMapNeZero (by linarith)
-  have p2 : 0 ≤ gcdAInProof m n * (|m| - m) := mul_nonneg hAlgebraMapNeZero (by linarith)
+  have p1 : 0 ≤ gcdAInProof m n * (|m| + m) := mul_nonneg argumentInProof_405 (by linarith)
+  have p2 : 0 ≤ gcdAInProof m n * (|m| - m) := mul_nonneg argumentInProof_405 (by linarith)
   have p3Impl : 0 ≤ ((n : ℤ) - 1 - gcdAInProof m n) * |m| := mul_nonneg (by linarith) (by linarith)
   rw [abs_le]
   constructor
@@ -213,13 +213,13 @@ theorem spec (d : φ → ℤ) (hb : b ≠ 0) (ha : a f ≠ 0) (hdfImpl : d f ≠
           (finrankEqWithTop cls a b f).factorization p := e3Impl.symm
       omega
     · exact hd ⟨p, hp⟩ (by rw [hc]; exact Int.ofNat_dvd_left.mpr hpd)
-  obtain ⟨hbz, hAlgebraMapNeZero, hl1Impl, hmuImpl⟩ := gcdAIdentity (mul_ne_zero hB0 hdfImpl) hu hcop
+  obtain ⟨hbz, argumentInProof_405, hl1Impl, hmuImpl⟩ := gcdAIdentity (mul_ne_zero hB0 hdfImpl) hu hcop
   have hua : |(zMemRange cls a b f : ℤ)| ≤ |a f| := leOfDvdAbsPosLe hClsEqOfNatDvdLeft ha
   rw [abs_of_pos hu'] at hua
   refine ⟨hu', heq, by linear_combination hbz, unfoldLogLeLogLe (by rw [abs_of_pos hu']; exact hua),
     unfoldLogLeLogLe (leOfDvdAbsPosLe ⟨finrankEqWithTop cls a b f * zMemRange cls a b f, by linear_combination -hValuedStrictBound - (zMemRange cls a b f : ℤ) * hA⟩ ha),
     unfoldLogLeLogLe (leOfDvdAbsPosLe ⟨finrankEqWithTop cls a b f, hB.symm⟩ hb),
-    unfoldLogLeLogLe (by rw [abs_of_nonneg hAlgebraMapNeZero]; linarith), ?_⟩
+    unfoldLogLeLogLe (by rw [abs_of_nonneg argumentInProof_405]; linarith), ?_⟩
   calc intLogHeight (gcdBGcdA (valuationEqSubring cls a b f * d f) (zMemRange cls a b f))
       ≤ intLogHeight (valuationEqSubring cls a b f * d f) := unfoldLogLeLogLe hmuImpl
     _ ≤ intLogHeight (valuationEqSubring cls a b f) + intLogHeight (d f) := arithmeticBound _ _
@@ -231,7 +231,7 @@ theorem depBound_2 [Fintype φ] (hb : b ≠ 0) (ha : ∀ f, a f ≠ 0) (q : Nat.
     (padicValRat q ((a (cls q) : ℚ) / b) : ℝ) * Real.log (q : ℕ) ≤
       ∑ f, ((zMemRange cls a b f).factorization q : ℝ) * Real.log (q : ℕ) := by
   haveI := Fact.mk q.prop
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.prop.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.prop.one_lt.le)
   have hvImpl : padicValRat q ((a (cls q) : ℚ) / b) =
       ((a (cls q)).natAbs.factorization q : ℤ) - (b.natAbs.factorization q : ℤ) := by
     rw [padicValRat.div (Int.cast_ne_zero.mpr (ha _)) (Int.cast_ne_zero.mpr hb), padicValRat.of_int,
@@ -241,7 +241,7 @@ theorem depBound_2 [Fintype φ] (hb : b ≠ 0) (ha : ∀ f, a f ≠ 0) (q : Nat.
       = (((a (cls q)).natAbs.factorization q : ℝ) - (b.natAbs.factorization q : ℝ)) *
           Real.log (q : ℕ) := by rw [hvImpl]; push_cast; ring
     _ ≤ ((zMemRange cls a b (cls q)).factorization q : ℝ) * Real.log (q : ℕ) := by
-        apply mul_le_mul_of_nonneg_right _ differentiableOnEqExp
+        apply mul_le_mul_of_nonneg_right _ argumentInProof_397
         rw [clsEqValuationIdentity, valuationIdentityEqCls]
         rcases le_total (b.natAbs.factorization q) ((a (cls q)).natAbs.factorization q) with h | h
         · rw [Nat.cast_sub h]
@@ -249,7 +249,7 @@ theorem depBound_2 [Fintype φ] (hb : b ≠ 0) (ha : ∀ f, a f ≠ 0) (q : Nat.
           exact_mod_cast h
     _ ≤ ∑ f, ((zMemRange cls a b f).factorization q : ℝ) * Real.log (q : ℕ) :=
         Finset.single_le_sum (f := fun f => ((zMemRange cls a b f).factorization q : ℝ) * Real.log (q : ℕ))
-          (fun f _ => mul_nonneg (Nat.cast_nonneg _) differentiableOnEqExp) (Finset.mem_univ _)
+          (fun f _ => mul_nonneg (Nat.cast_nonneg _) argumentInProof_397) (Finset.mem_univ _)
 
 theorem primesLeCls [Fintype φ] (hb : b ≠ 0) (ha : ∀ f, a f ≠ 0) :
     ∑ᶠ q : Nat.Primes, (padicValRat q ((a (cls q) : ℚ) / b) : ℝ) * Real.log (q : ℕ) ≤

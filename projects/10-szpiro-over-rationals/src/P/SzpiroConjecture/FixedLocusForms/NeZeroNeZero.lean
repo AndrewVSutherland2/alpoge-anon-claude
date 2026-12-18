@@ -46,13 +46,13 @@ theorem neZeroNeZero_2 : CorollariesCondition_247 := by
   have hByIdentity_28 : β ∈ Gamma0 N := by
     rw [Gamma0_mem, hAddBound_15]
     simp
-  have hIsDedekindDomainIff : ModularGroup.T ∈ Gamma0 N := by
+  have argumentInProof_289 : ModularGroup.T ∈ Gamma0 N := by
     rw [Gamma0_mem]
     simp [ModularGroup.T]
   have hT : h ∣[(2 : ℤ)] ModularGroup.T = h := by
     calc h ∣[(2 : ℤ)] ModularGroup.T = g ∣[(2 : ℤ)] (β * ModularGroup.T) := by
           rw [← hHIdentity, SlashAction.slash_mul]
-      _ = g := hFactorial _ (Subgroup.mul_mem _ hByIdentity_28 hIsDedekindDomainIff)
+      _ = g := hFactorial _ (Subgroup.mul_mem _ hByIdentity_28 argumentInProof_289)
       _ = h := by rw [← hHIdentity, hFactorial _ hByIdentity_28]
   exact ha1Impl (valueEqZero_650 hp f a hf hT)
 

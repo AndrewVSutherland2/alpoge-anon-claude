@@ -45,10 +45,10 @@ theorem supportMonomialDataEq (D : BinaryForms.Data M k) (N : Fin k → OnePoint
     {s : K × K} (hs : s ≠ 0) : supportMonomialData_3 hM N D.z s = (D.h hM).fiber s := by
   have ex : ∃ D' : BinaryForms.Data M k, (∀ v, D'.g v = BinaryForms.toZeroMatrix (N v)) ∧ D'.z = D.z :=
     ⟨dataInProof (injectiveInProof_23 D hg) D.int, fun _ => rfl, rfl⟩
-  have statement_eq_proof_type := BinaryForms.natAbsIdentity_4 ex.choose D (.refl _) 0 (fun v => (ex.choose_spec.1 v).symm ▸ hg v)
+  have argumentInProof_159 := BinaryForms.natAbsIdentity_4 ex.choose D (.refl _) 0 (fun v => (ex.choose_spec.1 v).symm ▸ hg v)
     (fun v => by simp [ex.choose_spec.2, L2Filtration.natAbsEqX]) (by simp) s 1 one_ne_zero
   rw [supportMonomialData_3, dite_eq_left ex]
-  simpa [L2Filtration.natAbsEqX] using statement_eq_proof_type.symm
+  simpa [L2Filtration.natAbsEqX] using argumentInProof_159.symm
 theorem equivFinIdentity {N : Fin k → OnePoint K} (hN : Function.Injective N) {z : Fin k → M.F} {ρ : Fin k → ℕ}
     (hz : ∀ v, BinaryForms.IsIntegerStepWithin (z v) (ρ v)) : ∃ D : BinaryForms.Data M k, (∀ v, D.g v = BinaryForms.toZeroMatrix (N v)) ∧ D.z = z ∧ D.R = ρ :=
   ⟨dataInProof hN hz, fun _ => rfl, rfl, rfl⟩
@@ -115,7 +115,7 @@ theorem evalIdentityOnePoint (x y z : M.F) : let h := evalIdentity_7 p (onePoint
   rw [evalIdentity_7, univIdentity_27]
   exact main
 omit hM in
-theorem evalIdentityIdentity_7 (W : GaussianGeometry K) (g : subgroupEquiv) {N : Fin k → OnePoint K} (hN : Function.Injective N)
+theorem evalIdentityIdentity_7 (W : GaussianGeometry K) (g : mixedRenamingGroup) {N : Fin k → OnePoint K} (hN : Function.Injective N)
     (z : Fin k → W.M.F) (s : OnePoint K) : g • evalIdentity_7 p N z s = evalIdentity_7 p N (fun v => g • z v) s := by
   classical
   refine (ResidueGeometry.appRangeCondition p _ _ s (W.act.hom g) (W.rank_act g Unit)).symm.trans (ResidueGeometry.rangeConditionOnePointEq p _ _ _ s fun v hvImpl => ?_)
@@ -135,7 +135,7 @@ theorem matrixEqMul_26 (l l' : ℝ≥0) {Z : MixedSampleSpace → Γ} {Z' : Mixe
 theorem distBound_73 (l : ℝ≥0) {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Loc Z) (h' : Loc Z') : dist (lab W l Z) (lab W l Z') ≤
     l * (√(ResidueGeometry.H (ResidueGeometry.pairVariables Z Z') - ResidueGeometry.H Z') + √(ResidueGeometry.H (ResidueGeometry.pairVariables Z Z') - ResidueGeometry.H Z)) :=
   (RadialMetricAction.distIdentity l _ _).trans_le (mul_le_mul_of_nonneg_left (ResidueGeometry.dist_entropyFiltration_le_sqrt_condEntropy_add h h') l.coe_nonneg)
-theorem labEqZIdentity (g : subgroupEquiv) (l : ℝ≥0) {Z : MixedSampleSpace → Γ} (h : Loc Z) : g • lab W l Z = lab W l (moveVar g Z) :=
+theorem labEqZIdentity (g : mixedRenamingGroup) (l : ℝ≥0) {Z : MixedSampleSpace → Γ} (h : Loc Z) : g • lab W l Z = lab W l (moveVar g Z) :=
   (W.subgroupEquivNatAbsEq g l _).trans (congrArg (l • ·) (ResidueGeometry.locIdentity g h))
 private theorem labEqGaussianReal (l : ℝ≥0) {Z : MixedSampleSpace → Γ} (h : Loc Z) :
     (lab W l Z).rankMeasure = (ProbabilityTheory.gaussianReal 0 1).map fun z => l * √(ResidueGeometry.H Z) * z := by

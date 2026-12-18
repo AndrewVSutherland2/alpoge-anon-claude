@@ -232,17 +232,17 @@ private theorem mulIdentity_577 (R : SpecialLinearGroupData u v) (β : F) (g : S
     specialLinearGroup_5 u v (specialLinearGroup β * g) = v β * specialLinearGroup_5 u v g := by
   have mulIdentity_22 : (specialLinearGroup β * g) 0 0 = g 0 0 + β * g 1 0 := by simp [mulEqAdd_44]
   have hPermIdentity : (specialLinearGroup β * g) 0 1 = g 0 1 + β * g 1 1 := by simp [mulEqAdd_44]
-  have subNeZero : (specialLinearGroup β * g) 1 0 = g 1 0 := by simp [mulEqAdd_44]
+  have argumentInProof_440 : (specialLinearGroup β * g) 1 0 = g 1 0 := by simp [mulEqAdd_44]
   have e11 : (specialLinearGroup β * g) 1 1 = g 1 1 := by simp [mulEqAdd_44]
   by_cases hc : g 1 0 = 0
   · have hd : g 1 1 ≠ 0 := by
       intro hd
       simpa [hc, hd] using mulEqOne_86 g
-    rw [mulIdentity_527 hc, mulIdentity_527 (subNeZero.trans hc), hPermIdentity, e11, ← mul_assoc, R.mulEqPow_36 hd, mul_assoc,
+    rw [mulIdentity_527 hc, mulIdentity_527 (argumentInProof_440.trans hc), hPermIdentity, e11, ← mul_assoc, R.mulEqPow_36 hd, mul_assoc,
       ← R.hAddEqMul_2]
     congr 2
     ring
-  · rw [mulIdentity_774 hc, mulIdentity_774 (subNeZero ▸ hc), mulIdentity_22, subNeZero, e11, ← mul_assoc, ← mul_assoc, ← R.hAddEqMul_2]
+  · rw [mulIdentity_774 hc, mulIdentity_774 (argumentInProof_440 ▸ hc), mulIdentity_22, argumentInProof_440, e11, ← mul_assoc, ← mul_assoc, ← R.hAddEqMul_2]
     congr 3
     field_simp
     ring
@@ -253,7 +253,7 @@ private theorem mulIdentity_645 (R : SpecialLinearGroupData u v) (g : SpecialLin
   set W : SpecialLinearGroup (Fin 2) F := addLeMax_2 specialLinearGroup_3 specialLinearGroup 1
   have mulIdentity_22 : (W * g) 0 0 = -g 1 0 := by simp [mulEqAdd_44, hFieldSimpOneNeZero_2, hMapDivIdentity_6]
   have hPermIdentity : (W * g) 0 1 = -g 1 1 := by simp [mulEqAdd_44, hFieldSimpOneNeZero_2, hMapDivIdentity_6]
-  have subNeZero : (W * g) 1 0 = g 0 0 := by simp [mulEqAdd_44, hSymbol_11, hFieldSimpOneNeZero]
+  have argumentInProof_440 : (W * g) 1 0 = g 0 0 := by simp [mulEqAdd_44, hSymbol_11, hFieldSimpOneNeZero]
   have e11 : (W * g) 1 1 = g 0 1 := by simp [mulEqAdd_44, hSymbol_11, hFieldSimpOneNeZero]
   have hdetImpl := mulEqOne_86 g
   by_cases hc : g 1 0 = 0
@@ -261,14 +261,14 @@ private theorem mulIdentity_645 (R : SpecialLinearGroupData u v) (g : SpecialLin
     have sumBound : g 0 0 * g 1 1 = 1 := by linear_combination hdetImpl + g 0 1 * hc
     have hd : g 1 1 ≠ 0 := right_ne_zero_of_mul_eq_one sumBound
     have ha : g 0 0 = (g 1 1)⁻¹ := eq_inv_of_mul_eq_one_left sumBound
-    rw [mulIdentity_527 hc, mulIdentity_774 (subNeZero ▸ left_ne_zero_of_mul_eq_one sumBound), mulIdentity_22, subNeZero, e11, hc, neg_zero,
+    rw [mulIdentity_527 hc, mulIdentity_774 (argumentInProof_440 ▸ left_ne_zero_of_mul_eq_one sumBound), mulIdentity_22, argumentInProof_440, e11, hc, neg_zero,
       zero_div, R.oneIdentity_158, one_mul, ← mul_assoc, R.mulIdentity_738 hd, ha, div_inv_eq_mul]
   by_cases ha : g 0 0 = 0
   ·
     have hb : g 0 1 = -(g 1 0)⁻¹ := by
       field_simp
       linear_combination -hdetImpl + g 1 1 * ha
-    rw [mulIdentity_774 hc, mulIdentity_527 (subNeZero.trans ha), hPermIdentity, e11, ha, zero_div, R.oneIdentity_158, one_mul, ← mul_assoc,
+    rw [mulIdentity_774 hc, mulIdentity_527 (argumentInProof_440.trans ha), hPermIdentity, e11, ha, zero_div, R.oneIdentity_158, one_mul, ← mul_assoc,
       R.mulIdentity_672 hc, hb, neg_mul_neg, div_eq_mul_inv]
   ·
     have hs : -(g 0 0 / g 1 0) ≠ 0 := neg_ne_zero.2 (div_ne_zero ha hc)
@@ -278,7 +278,7 @@ private theorem mulIdentity_645 (R : SpecialLinearGroupData u v) (g : SpecialLin
     have hright : -g 1 0 / g 0 0 * (-(g 1 0)⁻¹) ^ 2 + g 1 1 / g 1 0 = g 0 1 / g 0 0 := by
       field_simp
       linear_combination hdetImpl
-    rw [mulIdentity_774 hc, mulIdentity_774 (subNeZero ▸ ha), mulIdentity_22, subNeZero, e11]
+    rw [mulIdentity_774 hc, mulIdentity_774 (argumentInProof_440 ▸ ha), mulIdentity_22, argumentInProof_440, e11]
     symm
     calc addLeMax_2 u v 1 * (v (g 0 0 / g 1 0) * addLeMax_2 u v (g 1 0) * v (g 1 1 / g 1 0))
         = addLeMax_2 u v 1 * v (g 0 0 / g 1 0) * addLeMax_2 u v (g 1 0) * v (g 1 1 / g 1 0) := by group

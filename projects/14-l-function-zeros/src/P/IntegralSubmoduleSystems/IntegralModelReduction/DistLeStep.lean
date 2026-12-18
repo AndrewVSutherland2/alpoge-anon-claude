@@ -26,8 +26,8 @@ theorem distLeStep {k : ℕ} (D : Data M k) (hk : 2 ≤ k) {R₀ : ℕ} (hR : �
   have hm : M.mass = 1 := B.matrixIdentity_7
   have hm' : totalRank (M.Sub Unit) = 1 := B.surjectiveIffValuation.totalRank_eq_one
   have hkInProof : (0 : ℝ) < k := by exact_mod_cast (show 0 < k by omega)
-  have hValueNeZero_17 : ((k : ℝ≥0)) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
-  have hi0Impl : ((k : ℝ≥0)⁻¹) ≠ 0 := inv_ne_zero hValueNeZero_17
+  have argumentInProof_430 : ((k : ℝ≥0)) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
+  have hi0Impl : ((k : ℝ≥0)⁻¹) ≠ 0 := inv_ne_zero argumentInProof_430
   have ht' : (algebraMap O 𝔽 t, (1 : 𝔽)) ≠ 0 := by simp
   have hs' : (algebraMap O 𝔽 s, (1 : 𝔽)) ≠ 0 := by simp
   have hz : IsIntegerStepWithin (roundedTruncation (R₀ + 1) ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (algebraMap O 𝔽 t, 1))) (R₀ + 1) :=
@@ -41,7 +41,7 @@ theorem distLeStep {k : ℕ} (D : Data M k) (hk : 2 ≤ k) {R₀ : ℕ} (hR : �
     simp [toF, matrixInProof_31]
   have hoff : D.subalgebraMvPolynomial (-(toF (matrixInProof_31 t) : Matrix (Fin 2) (Fin 2) 𝔽) 0 1,
       (toF (matrixInProof_31 t) : Matrix (Fin 2) (Fin 2) 𝔽) 0 0) := by rw [pairInProof_27]; exact ht
-  have hct := BinaryForms.addBound_2 hm D hk (toF (matrixInProof_31 t)) hdetImpl hoff (k : ℝ≥0) (by simp) hValueNeZero_17 _ (R₀ + 1) hz
+  have hct := BinaryForms.addBound_2 hm D hk (toF (matrixInProof_31 t)) hdetImpl hoff (k : ℝ≥0) (by simp) argumentInProof_430 _ (R₀ + 1) hz
   dsimp only at hct
   rw [pairInProof_27, ← D.stepIdentityUnusedVariablesEq ht] at hct
   have hrtImpl := rBoundLe hm D ht'

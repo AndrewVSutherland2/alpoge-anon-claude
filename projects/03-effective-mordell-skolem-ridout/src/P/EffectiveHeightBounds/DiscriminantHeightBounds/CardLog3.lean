@@ -28,7 +28,7 @@ public theorem cardLog_5 : NumberFieldFinrankCondition_206 := by
   have hMaxEqAdd : (g : ℝ) ≤ FrameElimCondition := by
     have : 0 ≤ (k + 1) * a * (β + 2 + D₀) := by positivity
     linarith
-  refine ⟨FrameElimCondition, fun L _ _ hL ω S hValueNeZero_18 hint hprim => ?_⟩
+  refine ⟨FrameElimCondition, fun L _ _ hL ω S argumentInProof_431 hint hprim => ?_⟩
   set n : ℝ := (finrank ℚ L : ℝ) with hn
   have hn0Impl : 0 ≤ n := Nat.cast_nonneg _
   have hδ : 0 ≤ Real.log |(discr L : ℝ)| := by
@@ -45,7 +45,7 @@ public theorem cardLog_5 : NumberFieldFinrankCondition_206 := by
   have hInProof : ∀ f, algebraMap (𝓞 L) L (ω' f) = ω f := fun _ => rfl
   rcases S.eq_empty_or_nonempty with rfl | hS
   ·
-    obtain ⟨f₀, hf₀⟩ := Function.ne_iff.mp hValueNeZero_18
+    obtain ⟨f₀, hf₀⟩ := Function.ne_iff.mp argumentInProof_431
     have hf₀' : ω f₀ ≠ 0 := by simpa using hf₀
     let A : ι → L := Pi.single f₀ (ω f₀ ^ g)⁻¹
     refine ⟨A, ?_, by simp, fun f => ?_⟩

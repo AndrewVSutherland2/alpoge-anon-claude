@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -70,4 +70,4 @@ theorem expBound_191 (C : ℝ) : ∃ C' : ℝ, ∀ s : ℂ,
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

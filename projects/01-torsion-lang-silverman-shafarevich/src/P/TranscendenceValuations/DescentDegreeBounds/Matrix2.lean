@@ -45,11 +45,11 @@ theorem matrixInProof_513 (h : M ≤ m) (h' : g₁ ≤ m) (o) : BoundedDegreeCon
   · exact (((boundedDegreeMvPolynomial_23 _).mul (s _ _)).intermediateFieldGt ((boundedDegreeMvPolynomial_23 _).mul (s _ _))).up
 theorem submoduleInProof_47 {a x : ℕ} (h : a ≤ 9 * x + 999) : T a x ≤ W x := (addBound_131 a x).trans (monotoneNatOfLeSuccAddBoundLe
   ((show a + x + 4 ≤ 10 * (x + 200) by omega).trans (boxInProof (transcendentalAlgebraMap (j := 0) (m := x) tendstoAtTop tendstoAtTop))) 1)
-theorem monotoneInProof_12 {x y : ℕ} (h : x ≤ y) : W x ≤ W y := monotoneNatOfLeSuccAddBoundLe (unfoldContainsSpecialLinearLe le_rfl h) 1
+theorem monotoneInProof_12 {x y : ℕ} (h : x ≤ y) : W x ≤ W y := monotoneNatOfLeSuccAddBoundLe (T_mono le_rfl h) 1
 theorem xBound_7 (x : ℕ) : x ≤ W x := (xBound_2 0 x).trans (submoduleInProof_47 zero_le)
-theorem instConjActToConjAct {h e s k w m U V : ℝ} (e0 : 0 < e) (l : m ≤ e) (finsuppStrictBound : 0 ≤ w * U) (q : e * h ≤ (s + 1) * e * (s * (k * U)) + m * (w * U) +
+theorem instConjActToConjAct {h e s k w m U V : ℝ} (e0 : 0 < e) (l : m ≤ e) (argumentInProof_399 : 0 ≤ w * U) (q : e * h ≤ (s + 1) * e * (s * (k * U)) + m * (w * U) +
     e * ((s + 1) * (k * U) + V)) : h ≤ ((s + 1) * s * k + w + (s + 1) * k) * U + V :=
-  le_of_mul_le_mul_left (by nlinarith [mul_le_mul_of_nonneg_right l finsuppStrictBound]) e0
+  le_of_mul_le_mul_left (by nlinarith [mul_le_mul_of_nonneg_right l argumentInProof_399]) e0
 
 attribute [local irreducible] W EffectiveElimination.T subringInProof_8 affineHeightImpl in
 set_option maxHeartbeats 1600000 in
@@ -90,14 +90,14 @@ theorem genLow : submoduleMatrixBinaryPolynomial := fun subgroupCondition gen ge
   have hb : ∀ i, affineHeightImpl ![1, (R.b i : AlgebraicClosureCarrier)] ≤ k' * U := fun i => by
     rw [show ![1, (R.b i : AlgebraicClosureCarrier)] = Rat.castHom AlgebraicClosureCarrier ∘ ![1, R.b i] from funext (Fin.forall_fin_two.2 ⟨Rat.cast_one.symm, rfl⟩), C.ImpHidingTheory.affineHeightEqLogHeight_2]
     exact R.low i
-  have zilberPinkConjectureEqToL : δ ^ m * 1 ≤ W (W m) := ((mul_one _).trans_le ((cMFieldProperties 2 0 ((Le.subInProof_2 tendstoAtTop).pow (Le.subInProof_2 tendstoAtTop)) le_rfl).trans
+  have argumentInProof_167 : δ ^ m * 1 ≤ W (W m) := ((mul_one _).trans_le ((le_T_of_tower_bound 2 0 ((Le.subInProof_2 tendstoAtTop).pow (Le.subInProof_2 tendstoAtTop)) le_rfl).trans
     (submoduleInProof_47 (x := m) (by omega)))).trans (xBound_7 _)
   have lw : ∀ x ∈ D.P 1, affineHeightImpl x ≤ U := fun x h => one_mulVec x ▸ low x h
   have ww : W (T 9 (T (9 * m + 120) m)) ≤ W (W m) := monotoneInProof_12 ((addBound_16 le_rfl).trans (submoduleInProof_47 (by omega)))
   have H2 := fun z h (e : ¬ Exceptional (W (W m)) (Sum.elim R.b (Function.uncurry z) ∘ ixImpl R m)) => (H z h).2 (k' * U)
     (fun ⟨Q, a, b, d⟩ => e (B.LtRootMultiplicityIffIsRootIterateTheory.supportEqAlgebraMap Γ.S Γ.S.injective (fun _ => rfl) ⟨Q, a, C.SumAlgEquivSumAssocTheory.boundedDegree_14 ww b, d⟩)) (by
       rw [hu]
-      refine Sum.rec hb fun p => le_trans ?_ (((ModelEmbZetaZetaData.affineHeightBound _ ![R.e 0, p.2]).trans (lw _ (D.normLeSingle (le_trans (Nat.mul_pos (pow_pos (by omega) m) one_pos) zilberPinkConjectureEqToL) (h p.1).1))).trans
+      refine Sum.rec hb fun p => le_trans ?_ (((ModelEmbZetaZetaData.affineHeightBound _ ![R.e 0, p.2]).trans (lw _ (D.normLeSingle (le_trans (Nat.mul_pos (pow_pos (by omega) m) one_pos) argumentInProof_167) (h p.1).1))).trans
         (le_mul_of_one_le_left (by linarith) k1Impl))
       exact le_of_eq (congrArg affineHeightImpl (funext (Fin.forall_fin_two.2 ⟨show (1 : AlgebraicClosureCarrier) = z p.1 (R.e 0) by rw [(h p.1).2.1, Rat.cast_one], rfl⟩))))
   have isUnitEqMul : ∀ l < m, ∀ x, valuationLtOne R (W (W m)) l x → ∃ H, D.subalgebraMvPolynomial (W (W (W m))) H ∧ ∀ z ∈ D.P (W (W (W m))), eval z H ≠ 0 → valuationLtOne R (W (W m)) (l + 1) (Fin.snoc x z) :=
@@ -175,7 +175,7 @@ theorem genLow : submoduleMatrixBinaryPolynomial := fun subgroupCondition gen ge
     · rw [affineHeightIdentity_4, Nat.cast_mul, Nat.cast_succ]
       exact mul_le_mul_of_nonneg_left ((affineHeightBound_8 _).trans ((sum_le_card_nsmul _ _ _ fun i _ => hb i).trans_eq
         (by rw [card_fin, nsmul_eq_mul]))) (by positivity)
-    · obtain ⟨t, y, p, e⟩ := powIdentity_126 R ok m 1 (D.normLeSingle zilberPinkConjectureEqToL (h' i).1)
+    · obtain ⟨t, y, p, e⟩ := powIdentity_126 R ok m 1 (D.normLeSingle argumentInProof_167 (h' i).1)
       rw [affineHeightIdentity_4, e]
       exact mul_le_mul_of_nonneg_left ((affineHeightBound_6 t y).trans (lw y p)) (Nat.cast_nonneg _)
   rw [Fintype.card_fin] at q

@@ -44,19 +44,19 @@ variable {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : ℕ}
 structure ModelDerivationCondition (E : GroupMapIdProjData T t) where
   sec : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R],
     {x : Fin (r + 1) → R // x b = 1 ∧ ∀ i, aeval x (ρ i) = 0} → E.Pt R
-  relativeInequalityAtProj : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R] x, T.RelativeInequalityAt (E.proj (sec b R x)) b x.1
+  hasChartCoords_proj_sec : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R] x, T.HasChartCoords (E.proj (sec b R x)) b x.1
   hSecEqC : ∀ (b : Fin (r + 1)) (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]
     (f : R →ₐ[k] S) x y, (∀ l, y.1 l = f (x.1 l)) → E.map f (sec b R x) = sec b S y
   N : ℕ
   H : Fin (r + 1) → Fin (r + 1) → Option (Fin t × Bool) → MvPolynomial (Fin (r + 1)) k
   hMvPolynomialIdentity : ∀ b b', H b b' none = MvPolynomial.X b' ^ N
-  relativeInequalityAt_5 : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R] (Q : T.Pt R) x, T.RelativeInequalityAt Q b x →
+  aeval_H_self_eq_one : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R] (Q : T.Pt R) x, T.HasChartCoords Q b x →
     ∀ ε, aeval x (H b b ε) = 1
   finiteIndexInProof_4 : ∀ (b b' : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R] (Q : T.Pt R) (x x' : Fin (r + 1) → R)
-    (hx : T.RelativeInequalityAt Q b x) (hx' : T.RelativeInequalityAt Q b' x') (s : Fin t → Rˣ),
-    sec b R ⟨x, T.relativeInequalityAtIff hx⟩ - sec b' R ⟨x', T.relativeInequalityAtIff hx'⟩ = E.submoduleLeSum (.ofMul s) →
+    (hx : T.HasChartCoords Q b x) (hx' : T.HasChartCoords Q b' x') (s : Fin t → Rˣ),
+    sec b R ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ - sec b' R ⟨x', T.eq_one_and_aeval_eq_zero hx'⟩ = E.submoduleLeSum (.ofMul s) →
     ∀ b'' ε, aeval x (H b b'' ε) = x b' ^ N * aeval x' (H b' b'' ε) * secInProof s ε
-  relativeInequalityAt_14 : ∀ (b b' : Fin (r + 1)) (L : Type) [Field L] [Algebra k L] (Q : T.Pt L) x, T.RelativeInequalityAt Q b x → x b' = 0 →
+  aeval_H_eq_zero_of_eq_zero : ∀ (b b' : Fin (r + 1)) (L : Type) [Field L] [Algebra k L] (Q : T.Pt L) x, T.HasChartCoords Q b x → x b' = 0 →
     ∀ ε, aeval x (H b b' ε) = 0
 
 variable {E : GroupMapIdProjData T t}

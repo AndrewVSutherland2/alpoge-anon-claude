@@ -104,17 +104,17 @@ theorem normedSpaceLeMul {v : MatrixMvPolynomialCondition D.n ℝ} (p : v ∈ D.
 variable {N : Seminorm ℝ (MatrixMvPolynomialCondition D.n ℝ)} (hN : ∀ v, N v ^ 2 = instValuationSubringMax D y v)
 include hN
 theorem linearIndependentMemSubmodule (P : Submonoid (FlipCondition D.n ℝ)) : (𝓝 (1 : P)).HasBasis (0 < ·) fun r : ℝ => {u | ∀ v, N ((u.1 - 1) *ᵥ v) ≤ r * N v} := by
-  obtain ⟨μ, S, valueNeZero_2, S0, a⟩ := FixedLocusForms.Std.starIdentity hy
+  obtain ⟨μ, S, argumentInProof_443, S0, a⟩ := FixedLocusForms.Std.starIdentity hy
   replace a : ∀ v, √μ * ‖v‖ ≤ N v ∧ N v ≤ √S * ‖v‖ := fun v =>
-    ⟨(abs_le_of_sq_le_sq' (by rw [mul_pow, Real.sq_sqrt valueNeZero_2.le, hN]; exact (a v).1) (apply_nonneg N v)).2,
+    ⟨(abs_le_of_sq_le_sq' (by rw [mul_pow, Real.sq_sqrt argumentInProof_443.le, hN]; exact (a v).1) (apply_nonneg N v)).2,
       (abs_le_of_sq_le_sq' (by rw [mul_pow, Real.sq_sqrt S0.le, hN]; exact (a v).2) (by positivity)).2⟩
-  replace valueNeZero_2 := Real.sqrt_pos.2 valueNeZero_2
+  replace argumentInProof_443 := Real.sqrt_pos.2 argumentInProof_443
   replace S0 := Real.sqrt_pos.2 S0
   generalize √μ = μ, √S = S at *
-  refine (valuationEqOne_4 P).to_hasBasis (fun r (tendstoGtAtTop : 0 < r) => ⟨μ * r / S, by positivity, fun u h i j => le_of_mul_le_mul_left ?_ valueNeZero_2⟩)
+  refine (valuationEqOne_4 P).to_hasBasis (fun r (tendstoGtAtTop : 0 < r) => ⟨μ * r / S, by positivity, fun u h i j => le_of_mul_le_mul_left ?_ argumentInProof_443⟩)
     fun r (tendstoGtAtTop : 0 < r) => ⟨r * μ / (S * (D.n + 1)), by positivity, fun u h v => (a _).2.trans (le_trans ?_
       (mul_le_mul_of_nonneg_left (a v).1 tendstoGtAtTop.le))⟩
-  · have := ((mul_le_mul_of_nonneg_left (norm_le_pi_norm _ i) valueNeZero_2.le).trans (a _).1).trans ((h (Pi.single j 1)).trans
+  · have := ((mul_le_mul_of_nonneg_left (norm_le_pi_norm _ i) argumentInProof_443.le).trans (a _).1).trans ((h (Pi.single j 1)).trans
       (mul_le_mul_of_nonneg_left (a _).2 (by positivity)))
     rwa [Pi.norm_single, norm_one, mul_one, div_mul_cancel₀ _ S0.ne', mulVec_single_one] at this
   · refine (le_div_iff₀' S0).1 ((pi_norm_le_iff_of_nonneg (by positivity)).2 fun p => le_trans (show ‖∑ q, (u.1 - 1) p q * v q‖ ≤ _ from

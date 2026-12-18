@@ -33,7 +33,7 @@ theorem stepIdentity_29 (j : ℕ) (hj : j ≤ 2 * c.R) :
 theorem submonoidEndIsomorphicEq {g' : Matrix (Fin 2) (Fin 2) K} (hg' : g'.det ≠ 0) {a : K} (h : g' 0 = a • g 0) (c' : TopIntSmulSubData M)
     (m : ℤ) (hz : c'.z = c.z.shift m) (hz' : c'.z' = c.z'.shift (-m)) : 𝔟.subInProof_12 g' c' = 𝔟.subInProof_12 g c :=
   (IntSubTheory.hzSwapIdentityEq hz hz' hg' 𝔟).trans (IntSubTheory.hgMatrixEq hg hg' h 𝔟 c)
-theorem submonoidEndAevalIffEq (hz : c.z = 0) : 𝔟.subInProof_12 g c = 𝔟.fiber (onePointMatrix g) := IntSubTheory.submonoidEndAevalIffEq hg 𝔟 hz
+theorem submonoidEndAevalIffEq (hz : c.z = 0) : 𝔟.subInProof_12 g c = 𝔟.fiber (firstRowKernelVector g) := IntSubTheory.submonoidEndAevalIffEq hg 𝔟 hz
 theorem algebraMapIdentity_29 (γ : GL (Fin 2) K) : (𝔟.algebraMapInProof_7 γ).subInProof_12 (g * γ) c = 𝔟.subInProof_12 g c := by
   simp only [subInProof_12, oneLeValuation, algebraMapIdentity_41]
 theorem appHz {N : FiniteMassSubmoduleSystem.{0} K} (φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem)

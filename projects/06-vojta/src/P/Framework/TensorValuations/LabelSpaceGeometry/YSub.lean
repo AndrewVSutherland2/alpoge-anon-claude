@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.ExpBound
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapComapSubmoduleInlToRightData
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapComapInlToRightData
 
 @[expose] public section
 

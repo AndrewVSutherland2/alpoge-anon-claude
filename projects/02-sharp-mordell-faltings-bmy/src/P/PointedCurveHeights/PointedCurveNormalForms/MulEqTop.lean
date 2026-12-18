@@ -7,7 +7,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.CoeffSingleSameCoeffSingleOfNeTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CoeffSingleSameCoeffSingleOfNeTheory
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -170,4 +170,4 @@ theorem mulEqTop (hS : NormedAddCommGroupInnerProduct_4) {D D' : MvPolynomialPol
   push_cast
   ring
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.CoeffSingleSameCoeffSingleOfNeTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CoeffSingleSameCoeffSingleOfNeTheory

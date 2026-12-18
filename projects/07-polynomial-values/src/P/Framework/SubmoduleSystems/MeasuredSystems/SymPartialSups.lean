@@ -46,7 +46,7 @@ theorem submoduleSystemGt_6 : SubmoduleSystemRelSubRelMapData_2 (SubmoduleSystem
   rel_map {ι κ _ _} t A B := by
     obtain ⟨S, rfl⟩ := SubmoduleSystem.bijectiveSub.2 A
     obtain ⟨T, rfl⟩ := SubmoduleSystem.bijectiveSub.2 B
-    rw [← SubmoduleSystem.subTheoreGt, ← SubmoduleSystem.mapSupSubEq, ← SubmoduleSystem.comapSubmoduleIdentity_9]
+    rw [← SubmoduleSystem.subTheoreGt, ← SubmoduleSystem.mapSupSubEq, ← SubmoduleSystem.comapIdentity_9]
     refine tendsto_nhds_unique (tendstoGtRel_9 𝒰 M _ T) ?_
     simpa only [Pi.sup_apply, MeasuredSubmoduleSystem.rel_map] using tendstoGtRel_9 𝒰 M S fun i => (T i).comap t
 

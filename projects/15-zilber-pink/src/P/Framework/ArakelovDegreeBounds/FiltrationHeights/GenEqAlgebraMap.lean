@@ -52,7 +52,7 @@ private theorem matrixEqSum_28 : ∀ (I : Type) [Fintype I] [DecidableEq I] (S :
     rw [Fintype.sum_option, ← ih _ hS' fun j => t (some j), ← d.matrixEqAdd_5 (hS none) (submoduleSystemSub_3 hS'),
       ← d.submatrixIdentity_6 (e ι) (e κ) (submoduleSystemDirectSumSubmodules (hS none) (submoduleSystemSub_3 hS'))]
     congr 1
-    · exact AnalyticOnNhdBallMapsToKroneckerData.sIdentity_6 fun x => by rw [AnalyticOnNhdBallMapsToKroneckerData.iffSub, directSumSubmodulesIffInl, submoduleSystemIff, submoduleSystemIff, Option.forall]; rfl
+    · exact AnalyticOnNhdBallMapsToKroneckerData.sIdentity_6 fun x => by rw [AnalyticOnNhdBallMapsToKroneckerData.iffSub, directSumIffInl, submoduleSystemIff, submoduleSystemIff, Option.forall]; rfl
     · ext ⟨k, _ | j⟩ ⟨i, _ | j'⟩ <;> simp [e, blockDiagonal_apply, fromBlocks]
 
 theorem integralIdentityIdentity_39 {S : J → A.M.Sub ι} (hS : ∀ j, A.IsStepGenerated (S j)) (t : J → Matrix κ ι ℤ) :
@@ -72,7 +72,7 @@ theorem fromColsLeLog (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.Su
     ext k (i | u) <;> simp [smul_smul, mul_div_cancel₀ q hc.ne']
   have key := (abs_le.1 (d.matrixLeCard_2 h₀ ht hU (div_pos hq hc) hn)).2
   rw [Rat.cast_div, Real.log_div (Rat.cast_ne_zero.2 hq.ne') (Rat.cast_ne_zero.2 hc.ne')] at key
-  rw [e1, d.addIdentity_31 (submoduleSystemDirectSumSubmodules h₀ hU) _ hc.ne', directSumSubmodulesIdentity, ht, top_sup_eq, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, A.mass,
+  rw [e1, d.addIdentity_31 (submoduleSystemDirectSumSubmodules h₀ hU) _ hc.ne', directSumIdentity, ht, top_sup_eq, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, A.mass,
     abs_of_pos (Rat.cast_pos.2 hc), Fintype.card_unit, Nat.cast_one, mul_one, one_mul]
   linear_combination key
 theorem fromColsBound_2 {Γ : A.M.Sub ι'} (hΓ : A.IsStepGenerated Γ) (h₀ : A.IsStepGenerated S₀)
@@ -99,10 +99,10 @@ theorem fromColsBound_2 {Γ : A.M.Sub ι'} (hΓ : A.IsStepGenerated Γ) (h₀ : 
     · rw [Matrix.one_apply]; split_ifs <;> simp
   have h₁ : ((directSumSubspace Γ (BinaryForms.piSubspace U)).map G : A.M.Sub _) ≤ SubmoduleSystem.Sub.pi fun j => directSumSubspace S₀ (U j) := by
     rintro _ ⟨x, hx, rfl⟩
-    refine submoduleSystemIff.2 fun j => directSumSubmodulesIffInl.2 ⟨?_, ?_⟩
-    · convert hmapImpl j ⟨_, (directSumSubmodulesIffInl.1 hx).1, rfl⟩ using 1
+    refine submoduleSystemIff.2 fun j => directSumIffInl.2 ⟨?_, ?_⟩
+    · convert hmapImpl j ⟨_, (directSumIffInl.1 hx).1, rfl⟩ using 1
       funext i; rw [arithmeticActionEqSum, arithmeticActionEqSum]; simp [G, Fintype.sum_sum_type]
-    · convert AnalyticOnNhdBallMapsToKroneckerData.iffEquivIdentity.1 (directSumSubmodulesIffInl.1 hx).2 j using 1
+    · convert AnalyticOnNhdBallMapsToKroneckerData.iffEquivIdentity.1 (directSumIffInl.1 hx).2 j using 1
       funext u; rw [arithmeticActionEqSum]; simp [G, Fintype.sum_sum_type, Matrix.one_apply]
   have le := monoIdentity T h₁
   rw [SubmoduleSystem.Sub.hIdentity, ← hT, top] at le

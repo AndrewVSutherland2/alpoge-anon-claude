@@ -20,9 +20,9 @@ theorem ordNonneg {n : ℕ} {κ : ℝ} (hκ : 0 ≤ κ) (a : Fin n → ℝ≥0) 
 
 theorem RealDepData.affineHeightNonneg_5 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n) {σ : Type} [Fintype σ] [DecidableEq σ]
     (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) {B : ℝ} (hz : ∀ α, 0 ≤ z α ∧ z α ≤ B) :
-    0 ≤ K.affineHeightImpl z a ∧ K.affineHeightImpl z a ≤ B * (n * K.S.κ) * ∑ x, (a x : ℝ) := by
+    0 ≤ K.depthWeightedSum z a ∧ K.depthWeightedSum z a ≤ B * (n * K.S.κ) * ∑ x, (a x : ℝ) := by
   have hκ := K.S.hValueNonneg_3
-  unfold RealDepData.affineHeightImpl
+  unfold RealDepData.depthWeightedSum
   refine ⟨Finset.sum_nonneg fun α _ => mul_nonneg (ordNonneg hκ _) (hz α).1, ?_⟩
   calc ∑ α, Ultralimits.eNNRealLeMetric n K.S.κ (fun j => a (α, j)) * z α
       ≤ ∑ α, (n * K.S.κ * ∑ j, (a (α, j) : ℝ)) * B :=
@@ -102,17 +102,17 @@ theorem varArithmeticRep : SubmoduleConditionArithmetic := by
   obtain ⟨hg0, hg⟩ := (insertRangeSubmodule S b J t Q).affineHeightNonneg_5 z a hBBound_8
   set X : ℝ := L ^ 2 * J with hAlgebraMapEqEval
   have hClosedBallMembership : 0 ≤ X := by positivity
-  have hSubmoduleSubfieldIdentity_2 : (insertRangeSubmodule S b J t Q).affineHeightImpl z a ≤ (Q : ℝ) ^ 29 * X := by
+  have hSubmoduleSubfieldIdentity_2 : (insertRangeSubmodule S b J t Q).depthWeightedSum z a ≤ (Q : ℝ) ^ 29 * X := by
     have hnk : n * S.κ ≤ 2 / 5 * Q * L ^ 2 := hN.mulLeLam
-    calc (insertRangeSubmodule S b J t Q).affineHeightImpl z a ≤ 2 * J * (n * S.κ) * s := hg
+    calc (insertRangeSubmodule S b J t Q).depthWeightedSum z a ≤ 2 * J * (n * S.κ) * s := hg
       _ ≤ 2 * J * (2 / 5 * Q * L ^ 2) * (Q : ℝ) ^ 28 :=
           mul_le_mul (mul_le_mul_of_nonneg_left hnk (by positivity)) hSMemQ hs0 (by positivity)
       _ = 4 / 5 * ((Q : ℝ) ^ 29 * X) := by rw [hAlgebraMapEqEval]; ring
       _ ≤ (Q : ℝ) ^ 29 * X := by linarith [mul_nonneg (hPowIdentity_950 29).le hClosedBallMembership]
   have hNNRealEqBy : (Q : ℝ) ^ 100 ≤ √t := Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact ht)
-  have hAffineHeightEqBy : d.D y ≤ (insertRangeSubmodule S b J t Q).affineHeightImpl z a + X / (Q : ℝ) ^ 60 := by
-    have e1 : 3 / √t * (insertRangeSubmodule S b J t Q).affineHeightImpl z a ≤ 3 * (X / (Q : ℝ) ^ 71) := by
-      calc 3 / √t * (insertRangeSubmodule S b J t Q).affineHeightImpl z a ≤ 3 / (Q : ℝ) ^ 100 * ((Q : ℝ) ^ 29 * X) :=
+  have hAffineHeightEqBy : d.D y ≤ (insertRangeSubmodule S b J t Q).depthWeightedSum z a + X / (Q : ℝ) ^ 60 := by
+    have e1 : 3 / √t * (insertRangeSubmodule S b J t Q).depthWeightedSum z a ≤ 3 * (X / (Q : ℝ) ^ 71) := by
+      calc 3 / √t * (insertRangeSubmodule S b J t Q).depthWeightedSum z a ≤ 3 / (Q : ℝ) ^ 100 * ((Q : ℝ) ^ 29 * X) :=
             mul_le_mul (div_le_div_of_nonneg_left (by norm_num) (hPowIdentity_950 100) hNNRealEqBy) hSubmoduleSubfieldIdentity_2 hg0 (by positivity)
         _ = 3 * ((Q : ℝ) ^ 29 * (X / (Q : ℝ) ^ 100)) := by ring
         _ = 3 * (X / (Q : ℝ) ^ 71) := by rw [hPowIdentity_728 X (by norm_num : 100 = 71 + 29)]
@@ -120,7 +120,7 @@ theorem varArithmeticRep : SubmoduleConditionArithmetic := by
       div_le_div_of_nonneg_left hClosedBallMembership (hPowIdentity_950 71) ((elimInProof_170 71 (by norm_num)).trans (le_self_pow₀ ht1Impl (by norm_num)))
     have e3Impl : 100 * (X / (Q : ℝ) ^ 71) ≤ X / (Q : ℝ) ^ 60 := hBall_7 hClosedBallMembership (by norm_num)
     have e4 : 0 ≤ X / (Q : ℝ) ^ 71 := div_nonneg hClosedBallMembership (hPowIdentity_950 71).le
-    have hD' : d.D y ≤ (1 + 3 / √t) * (insertRangeSubmodule S b J t Q).affineHeightImpl z a + L ^ 2 * J / t ^ 13 := hD
+    have hD' : d.D y ≤ (1 + 3 / √t) * (insertRangeSubmodule S b J t Q).depthWeightedSum z a + L ^ 2 * J / t ^ 13 := hD
     nlinarith
   have hD1 : d.D y ≤ J ^ (5 / 4 : ℝ) := by
     have hBlockTriangularEqBy : L * t ^ 29 ≤ J ^ (1 / 10 : ℝ) := hlt
@@ -134,7 +134,7 @@ theorem varArithmeticRep : SubmoduleConditionArithmetic := by
     have finsuppSingle_53 : X / (Q : ℝ) ^ 60 ≤ (Q : ℝ) ^ 29 * X := by
       calc X / (Q : ℝ) ^ 60 ≤ X := div_le_self hClosedBallMembership (honeImpl 60)
         _ ≤ (Q : ℝ) ^ 29 * X := le_mul_of_one_le_left hClosedBallMembership (honeImpl 29)
-    calc d.D y ≤ (insertRangeSubmodule S b J t Q).affineHeightImpl z a + X / (Q : ℝ) ^ 60 := hAffineHeightEqBy
+    calc d.D y ≤ (insertRangeSubmodule S b J t Q).depthWeightedSum z a + X / (Q : ℝ) ^ 60 := hAffineHeightEqBy
       _ ≤ 2 * (Q : ℝ) ^ 29 * X := by linarith
       _ = (2 * (Q : ℝ) ^ 29 * L) * L * J := by rw [hAlgebraMapEqEval]; ring
       _ ≤ (L * t ^ 29) * L * J := by
@@ -166,7 +166,7 @@ theorem varArithmeticRep : SubmoduleConditionArithmetic := by
     · show J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
       rw [Nat.cast_one, one_mul]
       exact pow_le_pow_right₀ hJ1 (by norm_num)
-  · show d.D y ≤ (insertRangeSubmodule S b J t Q).affineHeightImpl z a + L / (Q : ℝ) ^ 60 * L * J
+  · show d.D y ≤ (insertRangeSubmodule S b J t Q).depthWeightedSum z a + L / (Q : ℝ) ^ 60 * L * J
     have : L / (Q : ℝ) ^ 60 * L * J = X / (Q : ℝ) ^ 60 := by rw [hAlgebraMapEqEval]; ring
     rw [this]
     exact hAffineHeightEqBy

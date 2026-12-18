@@ -22,10 +22,10 @@ namespace Arithmetic.AckermannBounds.LogCotangentImpl
 open Arithmetic Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.VojtaEffective Corollaries.LogCotangent
 
 theorem valuationConditionEffectiveForm (i j : ℕ) (h : i < j := by norm_num) :
-    ClosedConditionDimCondition 1 (Arithmetic.V.EffectiveForm.jump^[i] vojtaConst) (Arithmetic.V.EffectiveForm.jump^[j] vojtaConst) :=
+    JumpLift 1 (Arithmetic.V.EffectiveForm.jump^[i] vojtaConst) (Arithmetic.V.EffectiveForm.jump^[j] vojtaConst) :=
   arithmeticEffectiveForm_33 h
 
-theorem vojtaConstArithmetic_2 (j : ℕ) (h : 0 < j := by norm_num) : ClosedConditionDimCondition 1 vojtaConst (Arithmetic.V.EffectiveForm.jump^[j] vojtaConst) := by
+theorem vojtaConstArithmetic_2 (j : ℕ) (h : 0 < j := by norm_num) : JumpLift 1 vojtaConst (Arithmetic.V.EffectiveForm.jump^[j] vojtaConst) := by
   have := valuationConditionEffectiveForm 0 j h
   rwa [Function.iterate_zero_apply] at this
 

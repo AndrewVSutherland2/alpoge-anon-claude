@@ -117,7 +117,7 @@ private theorem presheafEqMul {k : Type} [Field k] [NumberField k] {V : SchemeTo
 
 
 private theorem boundedDegreeEqExceptional (hform : NumberFieldCharZeroCondition) (hoff : NumberFieldIdealSheafDataCondition_4)
-    (differentiableOnEqExp : NumberFieldIdealSheafDataCondition_7) (hconst : CharZeroAlgebraicIndependent_10) (hzeroImpl : CharZeroMvPolynomialCondition_35) (hgen : LogFinrankPairCondition)
+    (argumentInProof_397 : NumberFieldIdealSheafDataCondition_7) (hconst : CharZeroAlgebraicIndependent_10) (hzeroImpl : CharZeroMvPolynomialCondition_35) (hgen : LogFinrankPairCondition)
     (hcomp : NumberFieldIdealSheafDataCondition_6 fun g => g * logFinrank_11 g) (g : ℕ) {k : Type} [Field k]
     [NumberField k] {V : SchemeToBaseSpecToBaseData k} {D : V.X.IdealSheafData} (d : V.ModelMvPolynomialDualIsHomogeneous D)
     (T : Fin V.dim → Fin (V.M + 1)) {a N : ℕ} {ω : Fin (N + 1) → ⋀[V.K]^V.dim Ω[V.K⁄k]}
@@ -209,7 +209,7 @@ private theorem boundedDegreeEqExceptional (hform : NumberFieldCharZeroCondition
       rw [pow_one, fieldRangeInProof_3]
       exact key
   have hLinearIndependentGt : ∀ i, d.abcStatementPair.AevalConditionMatrixDetCondition 1 a (E (ω i)) := fun i =>
-    differentiableOnEqExp k V D hD d E hE a (ω i) (hω i)
+    argumentInProof_397 k V D hD d E hE a (ω i) (hω i)
   obtain ⟨c, hc, continuousInProof_99⟩ := presheafEqMul d.θ P hy hy0
   set ρ : V.X.presheaf.stalk P.pt →+* F := P.iso.toRingHom.comp (V.X.residue P.pt).hom with hρ
   set y' : Fin (2 * V.M + 1 + 1) → F := fun j => ρ (c j) with depInProof_148
@@ -246,19 +246,19 @@ private theorem boundedDegreeEqExceptional (hform : NumberFieldCharZeroCondition
     rfl
   have hcaseImpl : Exceptional (tower 2 (10 ^ 6 * (4 * (g + 1) ^ 2 + 1))) (fun l => y (T l) / y 0) ∨
       Height.logHeight (fun i => aeval y' (p i)) = Height.logHeight z := by
-    by_cases hAlgebraMapNeZero : ρ s = 0
+    by_cases argumentInProof_405 : ρ s = 0
     · left
       have hp1 : aeval x (p i₁) ≠ 0 := by rw [← hq]; exact mul_ne_zero hq0Impl hMapZeroDistinct_8
       have h0 : aeval y' (p i₁) = 0 := by
         have := congrFun hpz i₁
-        rw [Pi.smul_apply, hAlgebraMapNeZero, zero_smul] at this
+        rw [Pi.smul_apply, argumentInProof_405, zero_smul] at this
         exact this
       rw [← hyT]
       exact hzeroImpl (4 * (g + 1) ^ 2) V.K F V.dim (2 * V.M + 1 + 1) x (fun l => arithmeticSchemeSetting_2 (T l)) (p i₁) y'
         (by nlinarith) d.abcStatementPair.hIntermediateFieldEqTop heightLeFinrank.1.2.1 (fun l => algOfSize (by nlinarith) (heightLeFinrank.1.2.2.1 l))
         (hp i₁) hp1 hspec h0
     · right
-      rw [hpz, Height.logHeight_smul_eq_logHeight _ hAlgebraMapNeZero]
+      rw [hpz, Height.logHeight_smul_eq_logHeight _ argumentInProof_405]
   have hMulIdentity_20 : Exceptional g (fun _ : Unit => algebraMap k V.K (d.θ : k)) := by
     refine hconst g V.K (Fin V.dim) (fun l => x (arithmeticSchemeSetting_2 (T l))) (algebraMap k V.K (d.θ : k)) heightLeFinrank.1.2.1
       (Algebra.IsAlgebraic.isAlgebraic (d.θ : k)).algebraMap ?_
@@ -337,7 +337,7 @@ private theorem logBound_111 {κ g r B B' : ℕ} (hκ : 0 < κ) (hGBound_3 : κ 
         pow_le_pow_left₀ (by linarith) (by linarith) B
     _ ≤ (1 + Real.log ((g : ℝ) * r)) ^ B' := pow_le_pow_right₀ (by linarith) hB
 
-private theorem logGt_20 (hform : NumberFieldCharZeroCondition) (hoff : NumberFieldIdealSheafDataCondition_4) (differentiableOnEqExp : NumberFieldIdealSheafDataCondition_7)
+private theorem logGt_20 (hform : NumberFieldCharZeroCondition) (hoff : NumberFieldIdealSheafDataCondition_4) (argumentInProof_397 : NumberFieldIdealSheafDataCondition_7)
     (hdivImpl : ∀ (P : Pair) (k : ℕ) (f : P.K), P.AevalConditionMatrixDetCondition 1 k f → ValuationSubringIsDivisorial P 1 k f) (hconst : CharZeroAlgebraicIndependent_10)
     (hzeroImpl : CharZeroMvPolynomialCondition_35) (hgen : LogFinrankPairCondition) (hcomp : NumberFieldIdealSheafDataCondition_6 fun g => g * logFinrank_11 g)
     {S E : ℕ → ℕ} (hSE : ∀ {g κ r : ℕ}, κ ≤ g → S (4 * (g + 1) ^ 2 + κ * r) ≤ E (g + r))
@@ -354,7 +354,7 @@ private theorem logGt_20 (hform : NumberFieldCharZeroCondition) (hoff : NumberFi
   refine ⟨fun himageInProof => ?_, fun hspecHineq => ?_⟩
   · intro g k _ _ V D d T a N ω hD hω ha heightLeFinrank F _ _ _ P hP y z hy hz hy0
     obtain ⟨f, p, q, y', distCone, hLinearIndependentGt, hp, hq, hspec, hyT, hcaseImpl, htc, hHs, hc1, hc2Impl, hκ, hdisc⟩ :=
-      boundedDegreeEqExceptional hform hoff differentiableOnEqExp hconst hzeroImpl hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
+      boundedDegreeEqExceptional hform hoff argumentInProof_397 hconst hzeroImpl hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
     have hdegImpl : finrank ℚ k * finrank k F = finrank ℚ F := Module.finrank_mul_finrank ℚ k F
     have hr : 1 ≤ finrank k F := Module.finrank_pos
     have hLtOfLtOfLeIdentity_5 : 0 < finrank ℚ k := Module.finrank_pos
@@ -401,7 +401,7 @@ private theorem logGt_20 (hform : NumberFieldCharZeroCondition) (hoff : NumberFi
     linarith
   · intro g k _ _ V D d T a N ω hD hω ha heightLeFinrank F _ _ _ P hP y z hy hz hy0
     obtain ⟨f, p, q, y', distCone, hLinearIndependentGt, hp, hq, hspec, hyT, hcaseImpl, htc, hHs, hc1, hc2Impl, hκ, -⟩ :=
-      boundedDegreeEqExceptional hform hoff differentiableOnEqExp hconst hzeroImpl hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
+      boundedDegreeEqExceptional hform hoff argumentInProof_397 hconst hzeroImpl hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
     have hdegImpl : finrank ℚ k * finrank k F = finrank ℚ F := Module.finrank_mul_finrank ℚ k F
     have hr : 1 ≤ finrank k F := Module.finrank_pos
     have hLtOfLtOfLeIdentity_5 : 0 < finrank ℚ k := Module.finrank_pos
@@ -468,8 +468,8 @@ private theorem logGt_20 (hform : NumberFieldCharZeroCondition) (hoff : NumberFi
       le_mul_of_one_le_right (add_nonneg hc0 (mul_nonneg (by linarith) hc0)) hP2
     nlinarith
 
-theorem hformHconst : PairLogFinrankCondition := fun hform hoff differentiableOnEqExp hdivImpl hconst hzeroImpl hgen hcomp =>
-  logGt_20 hform hoff differentiableOnEqExp hdivImpl hconst hzeroImpl hgen hcomp (fun hκ => towerLeAck_3 hκ) towerBoundInProof_17
+theorem hformHconst : PairLogFinrankCondition := fun hform hoff argumentInProof_397 hdivImpl hconst hzeroImpl hgen hcomp =>
+  logGt_20 hform hoff argumentInProof_397 hdivImpl hconst hzeroImpl hgen hcomp (fun hκ => towerLeAck_3 hκ) towerBoundInProof_17
     (fun ha hκ => logBound_5 ha hκ) (fun ha hκ => towerBoundInProof_14 ha hκ)
     (fun g r => (towerBoundInProof_10 g).trans (towerBoundInProof_8 (Nat.le_add_right g r))) towerBoundInProof_10
 

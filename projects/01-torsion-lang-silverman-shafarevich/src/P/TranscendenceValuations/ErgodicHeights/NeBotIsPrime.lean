@@ -8,9 +8,9 @@ open MvPolynomial MeasureTheory Filter Topology Classical
 open scoped BoundedContinuousFunction ENNReal
 def DerivationSubringCondition (P : ∀ (_ : NumberFieldFinrankCondition_4) {ι I : Type} [Fintype ι] [Fintype I] {d : ℕ}, Ideal (valuationSubringInProof ι) → ℕ → ∀ C : I → addSubgroupLam d, (∀ i, (C i).κ → valuationSubringInProof ι) → Prop) : Prop :=
   ∀ (A : NumberFieldFinrankCondition_4) (ι I : Type) [Fintype ι] [Fintype I] d (p : Ideal (valuationSubringInProof ι)) r (C : I → addSubgroupLam d) s, elimInr p r → subringInProof_3 p C s → (smImpl A p C s).NeBot → P A p r C s
-def MvPolynomialEvalCondition_4 : Prop := DerivationSubringCondition fun A _ I _ _ _ p _ C s => ∀ (I' : Type) [Fintype I'] (f : I' → I), ContainsSpecialLinearImpl p (evalEqSum (C ∘ f) (fun i => s (f i)) 0) →
+def MvPolynomialEvalCondition_4 : Prop := DerivationSubringCondition fun A _ I _ _ _ p _ C s => ∀ (I' : Type) [Fintype I'] (f : I' → I), IsBigSystem p (evalEqSum (C ∘ f) (fun i => s (f i)) 0) →
   smImpl A p (C ∘ f) (fun i => s (f i)) = smImpl A p C s
-def SubmoduleCompletionMeasureCondition : Prop := DerivationSubringCondition fun A _ _ _ _ _ p r C s => ∀ δ (ν : Measure (Fin r → ℂ)) c, ContainsSpecialLinearImpl p (evalEqSum C s 0) → CardSubmoduleCondition (aevalIdentity_2 p (evalEqSum C s 0)) r δ → mvPowerSeries ν c →
+def SubmoduleCompletionMeasureCondition : Prop := DerivationSubringCondition fun A _ _ _ _ _ p r C s => ∀ δ (ν : Measure (Fin r → ℂ)) c, IsBigSystem p (evalEqSum C s 0) → CardSubmoduleCondition (aevalIdentity_2 p (evalEqSum C s 0)) r δ → mvPowerSeries ν c →
   ∃ μ, SubmoduleTendstoCondition A p (smImpl A p C s) μ ∧ ∀ᵐ τ ∂A.P, EvalIsCompactCondition p C s τ ν δ (μ τ)
 def GenNeBotCondition : Prop := ElimInrCondition_3 fun ι _ p _ => ∀ (A : NumberFieldFinrankCondition_4) 𝓕 μ, 𝓕 ≤ gen p → 𝓕.NeBot → SubmoduleTendstoCondition A p 𝓕 μ → ∀ (κ : Type) [Fintype κ] (a : κ → valuationSubringInProof ι),
   (∀ η, (∀ᶠ y in 𝓕, A.h (ev a y) ≤ η) → SubmoduleGenCondition A p a η μ) ∧ ∀ g p' 𝓕' μ', g ∉ p → SubmoduleTendstoCondition A p' 𝓕' μ' → Tendsto (fun x => (eval x g)⁻¹ • ev a x) 𝓕 𝓕' →
@@ -18,7 +18,7 @@ def GenNeBotCondition : Prop := ElimInrCondition_3 fun ι _ p _ => ∀ (A : Numb
 def ValuationSubringIdealCondition_5 : Prop := ∀ (A : NumberFieldFinrankCondition_4) (ι : Type) [Fintype ι] (c : Finset ℂ) (B : ℝ) n (β : Fin n → valuationSubringInProof ι), ∃ G : Finset (Fin n → ℂ), 0 ∉ G ∧ ∀ p : Ideal (valuationSubringInProof ι), p.IsPrime →
   SpanCoeffCondition c p → (∃ᶠ y in gen p, A.h (ev (existsDifferentiableOnMetric ι) y) ≤ B) → (∃ a : Fin n → ℂ, a ≠ 0 ∧ ∑ i, a i • β i ∈ p) → ∃ a ∈ G, ∑ i, a i • β i ∈ p
 def NumberFieldSubmoduleCondition : Prop := DerivationSubringCondition fun A ι _ _ _ _ p _ C s => ∀ μ (c : Finset ℂ) (B : ℝ) (S : Set ℕ) (p' : ℕ → Ideal (valuationSubringInProof ι)) (μ' : ℕ → PriorityBleLeOfBleEqTrueBleClass ι) (D : ℕ → IsUnitCondition → ℝ≥0∞),
-  ContainsSpecialLinearImpl p (evalEqSum C s 0) → SubmoduleTendstoCondition A p (smImpl A p C s) μ → TendstoIioCondition Sᶜ → (∀ g ∉ p, TendstoIioCondition {n | g ∈ p' n}) → (∀ n τ, IsProbabilityMeasure (μ' n τ)) →
+  IsBigSystem p (evalEqSum C s 0) → SubmoduleTendstoCondition A p (smImpl A p C s) μ → TendstoIioCondition Sᶜ → (∀ g ∉ p, TendstoIioCondition {n | g ∈ p' n}) → (∀ n τ, IsProbabilityMeasure (μ' n τ)) →
   (∀ n ∈ S, (p' n).IsPrime ∧ p ≤ p' n ∧ SpanCoeffCondition c (p' n) ∧ (smImpl A (p' n) C s).NeBot ∧ SubmoduleTendstoCondition A (p' n) (smImpl A (p' n) C s) (μ' n)) →
   (∀ n, AEMeasurable (D n) A.P ∧ ∫⁻ τ, D n τ ∂A.P ≤ .ofReal B) → ∀ᵐ τ ∂A.P, ∃ N : ℕ → ℕ, StrictMono N ∧ (∃ b, ∀ j, eNNRealLeBall (N j) (fun n => (D n τ).toReal) ≤ b) ∧
     ∀ φ : (ι → ℂ) →ᵇ ℝ, Tendsto (fun j => eNNRealLeBall (N j) fun n => |∫ z, φ z ∂μ' n τ - ∫ z, φ z ∂μ τ|) atTop (𝓝 0)

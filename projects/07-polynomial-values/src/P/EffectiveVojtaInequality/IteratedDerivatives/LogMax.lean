@@ -415,7 +415,7 @@ theorem valuesLeading : LiftConditionDerivationCondition := by
     have hV' := hv'.1 w
     refine ⟨pow_pos hV₁ _, mul_pos (pow_pos hV' _) (hM i w), ?_⟩
     let T : Finset (Fin n) := Finset.univ.filter fun j => 1 < elimPadicNorm w (𝒮.𝔸.val i (X.ι (t j)))
-    have hIsDedekindDomainIff : ∀ j, j ∈ T ↔ 1 < elimPadicNorm w (𝒮.𝔸.val i (X.ι (t j))) := fun j => by simp [T]
+    have argumentInProof_289 : ∀ j, j ∈ T ↔ 1 < elimPadicNorm w (𝒮.𝔸.val i (X.ι (t j))) := fun j => by simp [T]
     have hAbsNonnegIdentity_7 : ∀ x, 0 ≤ elimPadicNorm w x := fun x => by rw [← hOverBound]; exact (surjectiveIffValuation w).nonneg _
     have hLamIdentity_2 : ∀ b : Fin n → Fin k, elimPadicNorm w (𝒮.𝔸.val i (X.ι (mvPolynomialInProof_403 t k T b))) ≤ 1 := by
       intro b
@@ -423,17 +423,17 @@ theorem valuesLeading : LiftConditionDerivationCondition := by
       refine Finset.prod_le_one₀ (fun j _ => (surjectiveIffValuation w).nonneg _) fun j _ => ?_
       split_ifs with hj
       · rw [map_pow, hinv j, map_inv₀, hOverBound]
-        have h1 := (hIsDedekindDomainIff j).1 hj
+        have h1 := (argumentInProof_289 j).1 hj
         exact pow_le_one₀ (inv_nonneg.2 (hAbsNonnegIdentity_7 _)) (inv_le_one_of_one_le₀ h1.le)
       · rw [map_pow, hOverBound]
-        exact pow_le_one₀ (hAbsNonnegIdentity_7 _) (not_lt.1 fun h1 => hj ((hIsDedekindDomainIff j).2 h1))
+        exact pow_le_one₀ (hAbsNonnegIdentity_7 _) (not_lt.1 fun h1 => hj ((argumentInProof_289 j).2 h1))
     have hG : surjectiveIffValuation w (𝒮.𝔸.val i (X.ι (orderInProof_24 t k T))) =
         ∏ j, max 1 (elimPadicNorm w (𝒮.𝔸.val i (X.ι (t j)))) ^ k := by
       rw [hg T, map_prod]
       refine Finset.prod_congr rfl fun j _ => ?_
       split_ifs with hj
-      · rw [map_pow, hOverBound, max_eq_right ((hIsDedekindDomainIff j).1 hj).le]
-      · rw [pow_zero, map_one, max_eq_left (not_lt.1 fun h1 => hj ((hIsDedekindDomainIff j).2 h1)), one_pow]
+      · rw [map_pow, hOverBound, max_eq_right ((argumentInProof_289 j).1 hj).le]
+      · rw [pow_zero, map_one, max_eq_left (not_lt.1 fun h1 => hj ((argumentInProof_289 j).2 h1)), one_pow]
     have hWleImpl : ∀ (κ : Fin m → Fin r) (b : Fin n → Fin k),
         surjectiveIffValuation w (𝒮.𝔸.val i (X.ι (matrixNeNatAbs (fun j => ∑ a, c f (κ j) a • v a) (mvPolynomialInProof_403 t k T b)))) ≤
           addLeCard (surjectiveIffValuation w) (mvPolynomialIffEval X Φ' (arithmeticInProof_54 X v) i w) ^ 2 ^ m /

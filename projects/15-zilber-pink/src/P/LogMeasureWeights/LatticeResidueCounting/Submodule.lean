@@ -4,7 +4,7 @@ public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 public import P.GaloisPrimeEstimates.AlgebraicIntegerResidues.CardNeZero
 public import P.GaloisReductionEstimates.LiftingModels.Surjective
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
@@ -24,20 +24,20 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUp
 
 def coeffMembershipIdentity (P : Nat.Primes) : 𝓞 L := T.H + (T.m₀ : 𝓞 L) * T.u P
 
-def zilberPinkHeightsIdentity (P : Nat.Primes) (n : ℕ) : ZMod ((P : ℕ) ^ (n + 1)) :=
+def residueDivP (P : Nat.Primes) (n : ℕ) : ZMod ((P : ℕ) ^ (n + 1)) :=
   (((w.fractionRingAlgebraMap P (n + 1) (T.coeffMembershipIdentity P)).val / (P : ℕ) : ℕ) : ZMod ((P : ℕ) ^ (n + 1)))
 
 def prodMemF (P : Nat.Primes) (n : ℕ) : ZMod ((P : ℕ) ^ (n + 1)) := w.fractionRingAlgebraMap P (n + 1) T.H
 
 def idealInProof (P : Nat.Primes) (n : ℕ) (l : Bool × 𝓞 L) : ℤ :=
-  (((T.zilberPinkHeightsIdentity P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l)).val : ℤ)
+  (((T.residueDivP P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l)).val : ℤ)
 
 def submoduleZMod_12 (β : L ≃ₐ[ℚ] L) (N' : ℕ) [NeZero Y] [NeZero N'] (P : Nat.Primes) (n : ℕ) :
     MixedSampleSpace → ZMod ((P : ℕ) ^ (n + 1)) := fun o =>
-  T.zilberPinkHeightsIdentity P n * (T.prodMemF P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.U' β N' o - T.U β N' o)
+  T.residueDivP P n * (T.prodMemF P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.U' β N' o - T.U β N' o)
 
 def submoduleZMod_23 (P : Nat.Primes) (n : ℕ) (E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : MixedSampleSpace → ZMod ((P : ℕ) ^ n) := fun o =>
-  ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n)) (T.zilberPinkHeightsIdentity P n * (T.prodMemF P n)⁻¹) * E o
+  ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n)) (T.residueDivP P n * (T.prodMemF P n)⁻¹) * E o
 
 def submoduleInProof_189 (β : L ≃ₐ[ℚ] L) (N' : ℕ) [NeZero Y] [NeZero N'] (P : Nat.Primes) (n : ℕ) : Fin 2 → MixedSampleSpace → ℤ :=
   ![fun o => ((w.fractionRingAlgebraMap P (n + 1) (T.U β N' o)).val : ℤ), fun o => ((T.submoduleZMod_12 β N' P n o).val : ℤ)]
@@ -63,7 +63,7 @@ theorem dependsOnSubmodule_2 (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZer
   exact ExportDependsOnTheory.dependsOnInProof_3 (ExportDependsOnTheory.dependsOnSubmoduleSize _) hM
 
 theorem idealEqAdd (l : Bool × 𝓞 L) :
-    ((T.idealInProof P n l : ℤ) : ZMod ((P : ℕ) ^ (n + 1))) = (T.zilberPinkHeightsIdentity P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l) := by
+    ((T.idealInProof P n l : ℤ) : ZMod ((P : ℕ) ^ (n + 1))) = (T.residueDivP P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l) := by
   haveI : NeZero ((P : ℕ) ^ (n + 1)) := ⟨pow_ne_zero _ P.2.ne_zero⟩
   simp only [idealInProof, Int.cast_natCast, ZMod.natCast_zmod_val]
 
@@ -88,7 +88,7 @@ theorem mulIdentity_631 (β : L ≃ₐ[ℚ] L) (N' : ℕ) [NeZero Y] [NeZero N']
     linear_combination u * hY
 
 theorem isUnitEqZMod (hIn : w.subalgebraInProof ω) (hP : P ∈ ω.S) (hn : 1 ≤ n) :
-    IsUnit (T.zilberPinkHeightsIdentity P n) ∧ w.fractionRingAlgebraMap P (n + 1) (T.coeffMembershipIdentity P) = ((P : ℕ) : ZMod ((P : ℕ) ^ (n + 1))) * T.zilberPinkHeightsIdentity P n := by
+    IsUnit (T.residueDivP P n) ∧ w.fractionRingAlgebraMap P (n + 1) (T.coeffMembershipIdentity P) = ((P : ℕ) : ZMod ((P : ℕ) ^ (n + 1))) * T.residueDivP P n := by
   have hS : P ∈ w.submoduleAddSubmonoid := hIn hP
   have hp := P.2
   haveI : NeZero ((P : ℕ) ^ (n + 1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
@@ -102,8 +102,8 @@ theorem isUnitEqZMod (hIn : w.subalgebraInProof ω) (hP : P ∈ ω.S) (hn : 1 �
   obtain ⟨k, hk⟩ := e1
   have hMulNonneg : (w.fractionRingAlgebraMap P (n + 1) (T.coeffMembershipIdentity P)).val / (P : ℕ) = k := by
     rw [hk]; exact Nat.mul_div_cancel_left k hp.pos
-  have realInProof_51 : T.zilberPinkHeightsIdentity P n = (k : ZMod ((P : ℕ) ^ (n + 1))) := by
-    unfold zilberPinkHeightsIdentity; rw [hMulNonneg]
+  have realInProof_51 : T.residueDivP P n = (k : ZMod ((P : ℕ) ^ (n + 1))) := by
+    unfold residueDivP; rw [hMulNonneg]
   refine ⟨?_, ?_⟩
   · rw [realInProof_51, ZMod.isUnit_iff_coprime]
     refine Nat.Coprime.pow_right _ (Nat.coprime_comm.1 ((Nat.Prime.coprime_iff_not_dvd hp).2 ?_))
@@ -140,7 +140,7 @@ theorem addEqIdeal (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] (hIn
     (-(w.primesZMod P hS (n + 1) (T.IntermediateFieldFiniteDimensional_2 β N' l o) - w.primesZMod P hS (n + 1) (T.U β N' o)) *
         (w.primesZMod P hS (n + 1) T.H)⁻¹ * w.primesZMod P hS (n + 1) T.H) * e1 +
       (-(w.primesZMod P hS (n + 1) (T.IntermediateFieldFiniteDimensional_2 β N' l o) - w.primesZMod P hS (n + 1) (T.U β N' o))) * e2 +
-      ((T.zilberPinkHeightsIdentity P n)⁻¹ * T.zilberPinkHeightsIdentity P n * (w.primesZMod P hS (n + 1) T.H)⁻¹) * hL
+      ((T.residueDivP P n)⁻¹ * T.residueDivP P n * (w.primesZMod P hS (n + 1) T.H)⁻¹) * hL
 
 theorem addIdentity_443 (u : 𝓞 L) : T.existsIdealMvPolynomial (true, u + T.u P) = T.existsIdealMvPolynomial (false, u) + T.coeffMembershipIdentity P := by
   show T.H + (T.m₀ : 𝓞 L) * (u + T.u P) = (T.m₀ : 𝓞 L) * u + (T.H + (T.m₀ : 𝓞 L) * T.u P)
@@ -162,11 +162,11 @@ theorem zModIdentity_129 (hS : P ∈ w.submoduleAddSubmonoid) (a : 𝓞 L) :
     ← CharP.cast_eq_mod (AlgebraicClosureZMod P) (P : ℕ)]
 
 theorem idealIdentity_12 (hIn : w.subalgebraInProof ω) (hP : P ∈ ω.S) (hn : 1 ≤ n) (l : Bool × 𝓞 L) :
-    w.ι P (hIn hP) (T.existsIdealMvPolynomial l) = (((T.zilberPinkHeightsIdentity P n).val : ℕ) : AlgebraicClosureZMod P) * ((T.idealInProof P n l : ℤ) : AlgebraicClosureZMod P) := by
+    w.ι P (hIn hP) (T.existsIdealMvPolynomial l) = (((T.residueDivP P n).val : ℕ) : AlgebraicClosureZMod P) * ((T.idealInProof P n l : ℤ) : AlgebraicClosureZMod P) := by
   haveI : NeZero ((P : ℕ) ^ (n + 1)) := ⟨pow_ne_zero _ P.2.ne_zero⟩
   have e1 := ZMod.mul_inv_of_unit _ (T.isUnitEqZMod hIn hP hn).1
   have hsplit : w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l) =
-      T.zilberPinkHeightsIdentity P n * ((T.zilberPinkHeightsIdentity P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l)) := by
+      T.residueDivP P n * ((T.residueDivP P n)⁻¹ * w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l)) := by
     linear_combination (-(w.fractionRingAlgebraMap P (n + 1) (T.existsIdealMvPolynomial l))) * e1
   rw [zModIdentity_129 (n := n) (hIn hP), hsplit, map_mul, ZMod.castHom_apply, ZMod.castHom_apply,
     ZMod.cast_eq_val, ZMod.cast_eq_val, idealInProof, Int.cast_natCast]
@@ -180,14 +180,14 @@ theorem submoduleZModSubmodule (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZ
   have hk := (T.isUnitEqZMod hIn hP hn).1
   have hh := T.isUnitInProof_25 (n := n) hIn hP
   have hcu : IsUnit (ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n))
-      (T.zilberPinkHeightsIdentity P n * (T.prodMemF P n)⁻¹)) :=
+      (T.residueDivP P n * (T.prodMemF P n)⁻¹)) :=
     (hk.mul ⟨⟨(T.prodMemF P n)⁻¹, T.prodMemF P n, ZMod.inv_mul_of_unit _ hh, ZMod.mul_inv_of_unit _ hh⟩, rfl⟩).map
       (ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n)))
   have hcomp : ∀ a : 𝓞 L, (((w.fractionRingAlgebraMap P (n + 1) a).val : ℤ) : ZMod ((P : ℕ) ^ n)) = w.fractionRingAlgebraMap P n a := by
     intro a
     rw [Int.cast_natCast, w.spanIdentity_12 hS, w.spanIdentity_12 hS, w.primesInProof_2 P hS n a]
   have hy : ∀ o, (((T.submoduleZMod_12 β N' P n o).val : ℤ) : ZMod ((P : ℕ) ^ n)) =
-      ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n)) (T.zilberPinkHeightsIdentity P n * (T.prodMemF P n)⁻¹) *
+      ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n)) (T.residueDivP P n * (T.prodMemF P n)⁻¹) *
         w.fractionRingAlgebraMap P n (T.U' β N' o - T.U β N' o) := by
     intro o
     rw [Int.cast_natCast, ← ZMod.cast_eq_val, ← ZMod.castHom_apply (h := pow_dvd_pow (P : ℕ) (Nat.le_succ n))]
@@ -209,11 +209,11 @@ theorem submoduleZModSubmodule (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZ
   · refine le_trans (ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory.measureRealMonoSubmoduleLe ?_) (hE.2 1)
     intro o ho h1
     apply ho
-    show ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n)) (T.zilberPinkHeightsIdentity P n * (T.prodMemF P n)⁻¹) *
+    show ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n)) (T.residueDivP P n * (T.prodMemF P n)⁻¹) *
         E 1 o = (((T.submoduleZMod_12 β N' P n o).val : ℤ) : ZMod ((P : ℕ) ^ n))
     rw [hy, h1]
     rfl
 
 end PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

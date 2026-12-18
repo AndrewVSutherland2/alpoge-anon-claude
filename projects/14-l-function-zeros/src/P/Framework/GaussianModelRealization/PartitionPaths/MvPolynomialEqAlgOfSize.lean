@@ -19,15 +19,15 @@ variable {Γ Δ Θ : Type}
 namespace ExportDependsOnTheory
 
 theorem setoidIff {J : Finset MixedAlphabetIndex} {E : MixedSampleSpace → Γ} :
-    (FamElimInrDepNilData.cardLeMul J).Is E ↔ Setoid.ker E = coordinatePartition J := Iff.rfl
+    (RenamedBlock.ofFinset J).Is E ↔ Setoid.ker E = coordinatePartition J := Iff.rfl
 
-theorem dependsOnInProof_2 {J : Finset MixedAlphabetIndex} {E : MixedSampleSpace → Γ} (h : (FamElimInrDepNilData.cardLeMul J).Is E) : DependsOn E
+theorem dependsOnInProof_2 {J : Finset MixedAlphabetIndex} {E : MixedSampleSpace → Γ} (h : (RenamedBlock.ofFinset J).Is E) : DependsOn E
     (J : Set MixedAlphabetIndex) := by
   intro x y hxy
   have hkerImpl : (coordinatePartition J) x y := funext fun n : J => hxy n n.2
   rwa [← setoidIff.mp h] at hkerImpl
 
-theorem injInjective [Fintype Γ] {J : Finset MixedAlphabetIndex} {E : MixedSampleSpace → Γ} (h : (FamElimInrDepNilData.cardLeMul J).Is E)
+theorem injInjective [Fintype Γ] {J : Finset MixedAlphabetIndex} {E : MixedSampleSpace → Γ} (h : (RenamedBlock.ofFinset J).Is E)
     (card : Fintype.card (SizeCarrier_2 J) = Fintype.card Γ) : IsUniformLocal E := by
   let f : SizeCarrier_2 J → Γ := fun x => E (extendByZero J x)
   have hf : Function.Injective f := fun x y hxy => by
@@ -51,10 +51,10 @@ theorem disjointEqQ (I : Finset MixedAlphabetIndex) {q : ℕ} (hq : 0 < q) :
 end ExportDependsOnTheory
 
 theorem finsuppIdentity (Γ : Type) [Fintype Γ] [Nonempty Γ] (I : Finset MixedAlphabetIndex) :
-    ∃ (E : MixedSampleSpace → Γ) (J : Finset MixedAlphabetIndex), Disjoint I J ∧ IsUniformLocal E ∧ (FamElimInrDepNilData.cardLeMul J).Is E := by
+    ∃ (E : MixedSampleSpace → Γ) (J : Finset MixedAlphabetIndex), Disjoint I J ∧ IsUniformLocal E ∧ (RenamedBlock.ofFinset J).Is E := by
   obtain ⟨J, hIJ, hcard⟩ := ExportDependsOnTheory.disjointEqQ I (Fintype.card_pos (α := Γ))
   let e : ExportDependsOnTheory.SizeCarrier_2 J ≃ Γ := Fintype.equivOfCardEq hcard
-  have his : (FamElimInrDepNilData.cardLeMul J).Is fun ω => e (submoduleSize J ω) :=
+  have his : (RenamedBlock.ofFinset J).Is fun ω => e (submoduleSize J ω) :=
     ExportDependsOnTheory.setoidIff.mpr (by ext x y; exact e.injective.eq_iff)
   exact ⟨_, J, hIJ, ExportDependsOnTheory.injInjective his hcard, his⟩
 
@@ -120,7 +120,7 @@ theorem ConditionallyIndependent.algebraicNumbersEqConj {Z : MixedSampleSpace �
     exact (congrArg (φ · ω) he).trans (hPhaseIdentity _ fun n hn => congrFun (congrArg Prod.snd h) ⟨n, hn⟩)
   suffices hPowEqMatrix : SameLaw (pairVariables Z Z') (pairVariables Z Y) by
     obtain ⟨g, hg, hg'⟩ := ExportDependsOnTheory.residualByPowEqDecayLog (Loc.evalEqZero hZImpl hZ')
-      (Loc.evalEqZero hZImpl (Loc.rootSharpMordellConjecture (Loc.evalEqZero hEImpl (ExportDependsOnTheory.locSubmoduleSize J)) hY)) hPowEqMatrix
+      (Loc.evalEqZero hZImpl (Loc.of_isDeterminedBy (Loc.evalEqZero hEImpl (ExportDependsOnTheory.locSubmoduleSize J)) hY)) hPowEqMatrix
     exact ⟨g, J, hIJ, hg, hg' ▸ hY⟩
   rintro ⟨a, z⟩
   obtain ⟨dimInProof_29, rfl⟩ | ha := em (∃ ω, Z ω = a)
@@ -150,22 +150,22 @@ theorem ConditionallyIndependent.algebraicNumbersEqConj {Z : MixedSampleSpace �
 
 namespace ExportDependsOnTheory
 
-theorem moveLoc {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (h : B.Is Z) (g : mixedRenamingGroup) : (B.move g).Is (moveVar g Z) :=
+theorem moveLoc {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (h : B.Is Z) (g : mixedRenamingGroup) : (B.move g).Is (moveVar g Z) :=
   (setoidEqElimInr g Z).trans (congrArg _ h)
 
-theorem moveLoc_2 {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (h : B.SetoidKerCondition Z) (g : mixedRenamingGroup) : (B.move g).SetoidKerCondition (moveVar g Z) :=
+theorem moveLoc_2 {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (h : B.SetoidKerCondition Z) (g : mixedRenamingGroup) : (B.move g).SetoidKerCondition (moveVar g Z) :=
   ((SamplePartition.moveIff g.1).2 h).trans_eq (setoidEqElimInr g Z).symm
 
-theorem moveLoc_3 {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (h : B.LocSetoidCondition Z) (g : mixedRenamingGroup) :
+theorem moveLoc_3 {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (h : B.LocSetoidCondition Z) (g : mixedRenamingGroup) :
     (B.move g).LocSetoidCondition (moveVar g Z) :=
   ⟨Loc.locInProof h.1 g, ((SamplePartition.moveIff g.1).2 h.2).trans_eq (setoidEqElimInr g Z).symm⟩
 
-theorem moveIdentity_10 (B : FamElimInrDepNilData) : B.move B.g⁻¹ = FamElimInrDepNilData.cardLeMul B.I :=
-  congrArg (fun g => (⟨g, B.I⟩ : FamElimInrDepNilData)) (inv_mul_cancel B.g)
+theorem moveIdentity_10 (B : RenamedBlock) : B.move B.g⁻¹ = RenamedBlock.ofFinset B.I :=
+  congrArg (fun g => (⟨g, B.I⟩ : RenamedBlock)) (inv_mul_cancel B.g)
 
 theorem elimConditionDisjointRight {I J : Finset MixedAlphabetIndex} (hd : Disjoint I J) {Z : MixedSampleSpace → Γ}
     (h : DependsOn Z (J : Set MixedAlphabetIndex)) :
-    (FamElimInrDepNilData.cardLeMul I).LocSetoidCondition Z :=
+    (RenamedBlock.ofFinset I).LocSetoidCondition Z :=
   ⟨⟨J, h⟩, fun {_ _} h' => Setoid.ker_def.2 (h fun n hn =>
     iffSetoidKer.1 h' n (Finset.disjoint_right.1 hd hn))⟩
 
@@ -186,12 +186,12 @@ private theorem imageIdentity_2 {g : Equiv.Perm MixedSampleSpace} {K : Finset Mi
   exact Setoid.ext fun ω ω' => ⟨fun h => ((e ω).trans h).trans ((outsidePartition K).symm' (e ω')),
     fun h => ((outsidePartition K).symm' (e ω)).trans (h.trans (e ω'))⟩
 
-private theorem locInProof_61 {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : (FamElimInrDepNilData.cardLeMul B.I).Is
+private theorem locInProof_61 {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : (RenamedBlock.ofFinset B.I).Is
     (moveVar B.g⁻¹ Z) := by
   simpa [moveIdentity_10] using moveLoc h B.g⁻¹
 
 theorem locEqMove [Fintype Γ] {I J : Finset MixedAlphabetIndex} (hd : Disjoint I J) {X Y : MixedSampleSpace → Γ}
-    (hX : (FamElimInrDepNilData.cardLeMul I).Is X) (hY : (FamElimInrDepNilData.cardLeMul J).Is Y) (eqvInProof_51 : IsUniformLocal X) (setoidInProof_20 : IsUniformLocal Y) :
+    (hX : (RenamedBlock.ofFinset I).Is X) (hY : (RenamedBlock.ofFinset J).Is Y) (eqvInProof_51 : IsUniformLocal X) (setoidInProof_20 : IsUniformLocal Y) :
     ∃ g : mixedRenamingGroup, moveVar g Y = X ∧ (outsidePartition J).move g.1 = outsidePartition I := by
   obtain ⟨dX, detLaw⟩ := And.intro (dependsOnInProof_2 hX) (dependsOnInProof_2 hY)
   obtain ⟨g, hg, e⟩ := conj (dependsOnInProof detLaw dX)
@@ -205,9 +205,9 @@ theorem locEqMove [Fintype Γ] {I J : Finset MixedAlphabetIndex} (hd : Disjoint 
     ← setoidIff.1 hX, ← setoidEqElimInr, eXImpl, setoidIff.1 hY, imageIdentity_2 hg, Finset.union_comm J I,
     ← valuationBoundIdentity_29 hd]
 
-theorem locEqMove_2 [Fintype Γ] {B B' : FamElimInrDepNilData} {X Y : MixedSampleSpace → Γ} (hX : B.Is X)
+theorem locEqMove_2 [Fintype Γ] {B B' : RenamedBlock} {X Y : MixedSampleSpace → Γ} (hX : B.Is X)
     (hY : B'.Is Y) (eqvInProof_51 : IsUniformLocal X)
-    (setoidInProof_20 : IsUniformLocal Y) : ∃ g : mixedRenamingGroup, moveVar g Y = X ∧ (B'.move g).evalEqFderiv = B.evalEqFderiv := by
+    (setoidInProof_20 : IsUniformLocal Y) : ∃ g : mixedRenamingGroup, moveVar g Y = X ∧ (B'.move g).movedOutsidePartition = B.movedOutsidePartition := by
   have := ExportDependsOnTheory.ltOfLtOfLeTwoPos_2 X
   obtain ⟨E, K, hK, subInProof_14, hE⟩ := finsuppIdentity Γ (B.I ∪ B'.I)
   obtain ⟨g₁, e₁, c₁⟩ := locEqMove (Finset.disjoint_union_left.1 hK).2.symm
@@ -228,7 +228,7 @@ theorem valuationBoundIdentity_3 (I J : Finset MixedAlphabetIndex) : coordinateP
 end ExportDependsOnTheory
 
 theorem Indep.rangeIdentity {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ}
-    (h : Indep Z Z') : ∃ B : FamElimInrDepNilData, B.SetoidKerCondition Z ∧ B.LocSetoidCondition Z' := by
+    (h : Indep Z Z') : ∃ B : RenamedBlock, B.SetoidKerCondition Z ∧ B.LocSetoidCondition Z' := by
   obtain ⟨hZImpl, hZ', -⟩ := id h
   obtain ⟨g₁, I₁, -, h₁⟩ := ExportDependsOnTheory.existsDisjointDependsOn hZImpl ∅
   obtain ⟨g₂, I₂, hI, h₂⟩ := ExportDependsOnTheory.existsDisjointDependsOn hZ' I₁
@@ -236,13 +236,13 @@ theorem Indep.rangeIdentity {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace
   obtain ⟨g, e₁, e₂⟩ := ExportDependsOnTheory.residualByPowEqDecayLog (Loc.evalEqZero hi.1 hi.2.1) (Loc.evalEqZero hZImpl hZ')
     (ExportDependsOnTheory.extIffHE hi h (ExportDependsOnTheory.locInProof_6 hZImpl g₁)
       (ExportDependsOnTheory.locInProof_6 hZ' g₂))
-  have hdiscInProof_2 : (FamElimInrDepNilData.cardLeMul I₁).SetoidKerCondition (ResidueGeometry.moveVar g₁ Z) := fun _ _ hω => h₁ fun i hi =>
+  have hdiscInProof_2 : (RenamedBlock.ofFinset I₁).SetoidKerCondition (ResidueGeometry.moveVar g₁ Z) := fun _ _ hω => h₁ fun i hi =>
       congrFun hω ⟨i, hi⟩
-  exact ⟨FamElimInrDepNilData.move g (FamElimInrDepNilData.cardLeMul I₁), e₁ ▸ ExportDependsOnTheory.moveLoc_2 hdiscInProof_2 g,
+  exact ⟨RenamedBlock.move g (RenamedBlock.ofFinset I₁), e₁ ▸ ExportDependsOnTheory.moveLoc_2 hdiscInProof_2 g,
     e₂ ▸ ExportDependsOnTheory.moveLoc_3 (ExportDependsOnTheory.elimConditionDisjointRight hI h₂) g⟩
 
 theorem IsUniformLocal.rangeIdentity [Fintype Γ] {E : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (hE : IsUniformLocal E) (h : Indep E Z) :
-    ∃ B : FamElimInrDepNilData, B.Is E ∧ B.LocSetoidCondition Z := by
+    ∃ B : RenamedBlock, B.Is E ∧ B.LocSetoidCondition Z := by
   obtain ⟨hLENeZero, ⟨I, hI⟩, -⟩ := id h
   have := ExportDependsOnTheory.ltOfLtOfLeTwoPos_2 E
   obtain ⟨E₀, J, hIJ, distInProof_12, hJImpl⟩ := finsuppIdentity Γ I
@@ -250,17 +250,17 @@ theorem IsUniformLocal.rangeIdentity [Fintype Γ] {E : MixedSampleSpace → Γ} 
   obtain ⟨g, e₁, e₂⟩ := ExportDependsOnTheory.residualByPowEqDecayLog (Loc.evalEqZero ⟨J, submoduleExpIdentity_5⟩ ⟨I, hI⟩) (Loc.evalEqZero hLENeZero ⟨I, hI⟩)
     (ExportDependsOnTheory.extIffHE (indepInProof submoduleExpIdentity_5 hI hIJ.symm) h
       (ExportDependsOnTheory.bothInProof distInProof_12 hE) fun _ => rfl)
-  exact ⟨FamElimInrDepNilData.move g (FamElimInrDepNilData.cardLeMul J), e₁ ▸ ExportDependsOnTheory.moveLoc hJImpl g,
+  exact ⟨RenamedBlock.move g (RenamedBlock.ofFinset J), e₁ ▸ ExportDependsOnTheory.moveLoc hJImpl g,
     e₂ ▸ ExportDependsOnTheory.moveLoc_3 (ExportDependsOnTheory.elimConditionDisjointRight hIJ.symm hI) g⟩
 
-theorem FamElimInrDepNilData.fEqCoeff [Fintype Γ] [Fintype Δ] {B : FamElimInrDepNilData} {E : MixedSampleSpace → Γ} {E' : MixedSampleSpace → Δ}
+theorem RenamedBlock.fEqCoeff [Fintype Γ] [Fintype Δ] {B : RenamedBlock} {E : MixedSampleSpace → Γ} {E' : MixedSampleSpace → Δ}
     (h : B.Is (pairVariables E E'))
     (hu : IsUniformLocal (pairVariables E E')) : ∃ B₁ B₂, B.ArithmeticCondition B₁ B₂ ∧ B₁.Is E ∧ B₂.Is E' := by
   obtain ⟨_, _⟩ : Nonempty Γ ∧ Nonempty Δ :=
       ⟨ExportDependsOnTheory.ltOfLtOfLeTwoPos_2 E, ExportDependsOnTheory.ltOfLtOfLeTwoPos_2 E'⟩
   obtain ⟨E₁, J₁, -, u₁, h₁⟩ := finsuppIdentity Γ ∅
   obtain ⟨E₂, J₂, hJImpl, lamSubmodule, h₂⟩ := finsuppIdentity Δ J₁
-  have h₁₂ : (FamElimInrDepNilData.cardLeMul (J₁ ∪ J₂)).Is (pairVariables E₁ E₂) := by
+  have h₁₂ : (RenamedBlock.ofFinset (J₁ ∪ J₂)).Is (pairVariables E₁ E₂) := by
     rw [ExportDependsOnTheory.setoidIff, ExportDependsOnTheory.valuationBoundIdentity_3,
       ← ExportDependsOnTheory.setoidIff.1 h₁, ← ExportDependsOnTheory.setoidIff.1 h₂]
     exact Setoid.ext fun _ _ => Prod.ext_iff
@@ -273,21 +273,21 @@ theorem FamElimInrDepNilData.fEqCoeff [Fintype Γ] [Fintype Δ] {B : FamElimInrD
     h ▸ e ▸ ExportDependsOnTheory.moveLoc h₁₂ g, c.symm⟩,
     e₁ ▸ ExportDependsOnTheory.moveLoc h₁ g, e₂ ▸ ExportDependsOnTheory.moveLoc h₂ g⟩
 
-theorem FamElimInrDepNilData.Is.detLog {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : Loc Z := by
+theorem RenamedBlock.Is.detLog {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : Loc Z := by
   rw [← ExportDependsOnTheory.zIdentity_4 B.g Z]
   exact Loc.locInProof ⟨B.I, ExportDependsOnTheory.dependsOnInProof_2 (ExportDependsOnTheory.locInProof_61 h)⟩ B.g
 
 private theorem sizeEqQ {q : ℕ} (hq : 2 ≤ q) (k : ℕ) : CoordinateAlphabet.size (coordIndex q k) = q :=
   show q - 2 + 2 = q by omega
 
-theorem coordInProof {q : ℕ} (hq : 2 ≤ q) (l : ℕ) : (FamElimInrDepNilData.cardLeMul {coordIndex q l}).Is (coordVar q l) := by
+theorem coordInProof {q : ℕ} (hq : 2 ≤ q) (l : ℕ) : (RenamedBlock.ofFinset {coordIndex q l}).Is (coordVar q l) := by
   refine ExportDependsOnTheory.setoidIff.2 (Setoid.ext fun ω ω' => ?_)
   unfold coordinatePartition
   simp [coordVar, Setoid.ker_def, funext_iff, ZMod.natCast_eq_natCast_iff',
     Nat.mod_eq_of_lt ((Fin.isLt _).trans_eq (sizeEqQ hq _)), Fin.val_inj]
 
 private theorem univGtCoord {q : ℕ} (hq : 2 ≤ q) {σ : Type} [Fintype σ] (i : σ ↪ ℕ) :
-    (FamElimInrDepNilData.cardLeMul (Finset.univ.image fun α => coordIndex q (i α))).Is fun ω α => coordVar q (i α) ω := by
+    (RenamedBlock.ofFinset (Finset.univ.image fun α => coordIndex q (i α))).Is fun ω α => coordVar q (i α) ω := by
   refine ExportDependsOnTheory.setoidIff.2 (Setoid.ext fun ω ω' => ?_)
   unfold coordinatePartition
   simp [coordVar, Setoid.ker_def, funext_iff, ZMod.natCast_eq_natCast_iff',
@@ -302,14 +302,14 @@ theorem coordGt {q : ℕ} [NeZero q] (hq : 2 ≤ q)
     Finset.prod_image (g := fun α => coordIndex q (i α)) fun _ _ _ _ h => i.injective (Prod.mk.inj h).2]
   simp [sizeEqQ hq]
 
-theorem FamElimInrDepNilData.mvPolynomialEqAlgOfSize {q : ℕ} [NeZero q] (hq : 2 ≤ q)
-    {σ : Type} [Fintype σ] [DecidableEq σ] {B : FamElimInrDepNilData}
+theorem RenamedBlock.mvPolynomialEqAlgOfSize {q : ℕ} [NeZero q] (hq : 2 ≤ q)
+    {σ : Type} [Fintype σ] [DecidableEq σ] {B : RenamedBlock}
     {E : σ → MixedSampleSpace → ZMod q} (hB : B.Is fun ω α => E α ω) (hE : IsUniformLocal fun ω α => E α ω) (i : σ ↪ ℕ) :
     ∃ g : mixedRenamingGroup, (∀ α, moveVar g (coordVar q (i α)) = E α) ∧
-      (FamElimInrDepNilData.mk g (Finset.univ.image fun α => coordIndex q (i α))).evalEqFderiv = B.evalEqFderiv := by
+      (RenamedBlock.mk g (Finset.univ.image fun α => coordIndex q (i α))).movedOutsidePartition = B.movedOutsidePartition := by
   obtain ⟨g, hg, hcov⟩ := ExportDependsOnTheory.locEqMove_2 hB (univGtCoord hq i) hE
       (coordGt hq i)
   exact ⟨g, fun α => funext fun ω => congrFun (congrFun hg ω) α, by
-      simpa [FamElimInrDepNilData.move, FamElimInrDepNilData.cardLeMul] using hcov⟩
+      simpa [RenamedBlock.move, RenamedBlock.ofFinset] using hcov⟩
 
 end ArithmeticProofFramework.ResidueGeometry

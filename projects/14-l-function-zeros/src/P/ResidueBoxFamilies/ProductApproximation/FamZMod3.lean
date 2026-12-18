@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.ModulusFrames.UnivSup
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 
 @[expose] public section
 
@@ -61,7 +61,7 @@ theorem bijectiveGt_2 (Z : MixedSampleSpace → ∀ k : σ × Fin N, ZMod (isClo
 
 def famZMod_13 {w : PairMemDomUpperData} (y : FamImpl w (∀ k : σ × Fin N, ZMod (q k.1))) (ρ : ℝ≥0) :
     FamImpl w (∀ k : σ × Fin N, ZMod (isClosedLe N ch q q' k)) :=
-  (univSup_9 N ch q q' submoduleInProof_35 y ρ).comapSubmodule (zModCarrier_2 N ch q q') (bijectiveGt_2 N ch q q')
+  (univSup_9 N ch q q' submoduleInProof_35 y ρ).comap (zModCarrier_2 N ch q q') (bijectiveGt_2 N ch q q')
 
 theorem famZModEqZMod {w : PairMemDomUpperData} (y : FamImpl w (∀ k : σ × Fin N, ZMod (q k.1))) (ρ : ℝ≥0)
     (C : MixedSampleSpace → ZModSubmoduleCarrier N ch q submoduleInProof_35) (Z : MixedSampleSpace → ∀ k : σ × Fin N, ZMod (isClosedLe N ch q q' k)) (h : IsUniformLocal (pairVariables C Z)) :
@@ -99,8 +99,8 @@ theorem existsNeZeroFrame_2 (hH : NeZeroMeasurableConditionCondition) : ∃ c : 
       (∀ α ∈ ch, Real.log (q α) - Real.log (q' α) - (2 * c + 1) * Real.log (g.β * sc.T) ≤ Real.log (submoduleInProof_35 α)) ∧
       ∀ Z : MixedSampleSpace → (∀ k : σ × Fin N, ZMod (isClosedLe N ch q q' k)), IsUniformLocal Z →
         dist ((famZMod_13 N ch q q' submoduleInProof_35 y (S ^ 10).toNNReal).Y Z)
-            (((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
-              (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).comapSubmodule
+            (((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
+              (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).comap
               (zModCarrier_2 N ch q q') (bijectiveGt_2 N ch q q')).Y Z) ≤
           (ε + S ^ 10 * sc.T ^ (-(1 / 4 : ℝ))) * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ) ∧
         w.IsHomogeneousSubalgebraCondition ((famZMod_13 N ch q q' submoduleInProof_35 y (S ^ 10).toNNReal).Y Z)

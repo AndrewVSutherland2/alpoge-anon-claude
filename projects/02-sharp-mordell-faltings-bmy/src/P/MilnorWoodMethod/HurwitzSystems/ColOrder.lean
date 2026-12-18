@@ -122,7 +122,7 @@ theorem cardLeN_6 (hW : ForAllDataGenCondition) {ε : Fin (d + 2) → Sym2 V} (h
   exact (card_le_card hsub).trans (card_image_le.trans (card_range n).le)
 
 theorem notClosedUniv (hW : ForAllDataGenCondition) {ε : Fin (d + 2) → Sym2 V} (hr : IsDiagUnivCondition ε) {v : V}
-    (hvImpl : ¬ClosedImpl ε univ v) (w : V) : ¬ClosedImpl ε univ w := by
+    (hvImpl : ¬HasTrivialCocyclePower ε univ v) (w : V) : ¬HasTrivialCocyclePower ε univ w := by
   rintro ⟨m, hm, hdel⟩
   obtain ⟨n, rfl⟩ := hr.2 v w
   set δ : Order.DualNumberInProof (d + 2) := cardLeAdd univ
@@ -142,7 +142,7 @@ theorem notClosedUniv (hW : ForAllDataGenCondition) {ε : Fin (d + 2) → Sym2 V
   exact hvImpl ⟨m, hm, h3⟩
 
 theorem closedInProof_11 (hW : ForAllDataGenCondition) (ε : Fin (d + 2) → Sym2 V) (S : Finset (Fin (d + 2))) (w : V)
-    (h : ClosedImpl ε S w) : ClosedImpl ε S (subalgebraMatrixInl ε w (cardLeAdd S)) := by
+    (h : HasTrivialCocyclePower ε S w) : HasTrivialCocyclePower ε S (subalgebraMatrixInl ε w (cardLeAdd S)) := by
   obtain ⟨n, hn, hdel⟩ := h
   refine ⟨n, hn, ?_⟩
   have hd : subalgebraMatrixInl ε w (cardLeAdd S ^ n) = w := by rw [← arithmeticSubmoduleMatrixEq hW, hdel, wIdentity_17 hW]

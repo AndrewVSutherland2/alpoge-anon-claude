@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 
 noncomputable section
 namespace Arithmetic.RelativeForm
@@ -35,7 +35,7 @@ theorem oneStrictBound_25 {w : FinitePlace k} {π : k} (hπ : order w π = 1) : 
     WithZero.exp_lt_exp]
   norm_num
 
-theorem hcastIsDedekindDomainLe {w : FinitePlace k} {π : k} (hπ : order w π = 1) (n : ℤ)
+theorem intCast_le_uniformizer {w : FinitePlace k} {π : k} (hπ : order w π = 1) (n : ℤ)
     (hn : w (n : k) < 1) : w (n : k) ≤ w π := by
   have h0 : π ≠ 0 := by rintro rfl; simp [hahnSeriesEqZero_2] at hπ
   have hcast : ((n : 𝓞 k) : k) = (n : k) := by simp
@@ -53,12 +53,12 @@ theorem hcastIsDedekindDomainLe {w : FinitePlace k} {π : k} (hπ : order w π =
 theorem maximalIdealPos {P : FinitePlace F} {w : FinitePlace k} {π : k} {e : ℤ}
     (hP : AlgebraMapDefsCondition P w) (hπ : order w π = 1) (he : order P (algebraMap k F π) = e) :
     0 < e ∧ P.maximalIdeal.asIdeal ^ (e.toNat - 1) ∣ differentIdeal ℤ (𝓞 F) := by
-  obtain ⟨m, hm, hMvPolynomialEqZero_2⟩ := hP
+  obtain ⟨m, hm, argumentInProof_415⟩ := hP
   have h0 : π ≠ 0 := by rintro rfl; simp [hahnSeriesEqZero_2] at hπ
   have h0Impl : algebraMap k F π ≠ 0 := (map_ne_zero _).mpr h0
   have mvPolynomialInProof_37 := maximalIdealEqWithZero P h0Impl he
   have hlt : P (algebraMap k F π) < 1 := by
-    rw [hMvPolynomialEqZero_2]; exact pow_lt_one₀ (apply_nonneg w π) (oneStrictBound_25 hπ) hm.ne'
+    rw [argumentInProof_415]; exact pow_lt_one₀ (apply_nonneg w π) (oneStrictBound_25 hπ) hm.ne'
   have hEPos : 0 < e := by
     rw [← map_one P, maximalIdealIff_9, mvPolynomialInProof_37, map_one, ← WithZero.exp_zero,
       WithZero.exp_lt_exp] at hlt
@@ -78,14 +78,14 @@ theorem maximalIdealPos {P : FinitePlace F} {w : FinitePlace k} {π : k} {e : �
       rw [← map_one P, maximalIdealIff_9, map_one]
       simpa using this
     have hInstFintypeNeZero : P (n : F) = w (n : k) ^ m := by
-      rw [← hMvPolynomialEqZero_2, map_intCast (algebraMap k F)]
+      rw [← argumentInProof_415, map_intCast (algebraMap k F)]
     have hwn : w (n : k) < 1 := by
       by_contra hc
       rw [not_lt] at hc
       exact absurd (hInstFintypeNeZero ▸ hAddBound_16) (not_lt.mpr (one_le_pow₀ hc))
     have hle : P (n : F) ≤ P (algebraMap k F π) := by
-      rw [hInstFintypeNeZero, hMvPolynomialEqZero_2]
-      exact pow_le_pow_left₀ (apply_nonneg w _) (hcastIsDedekindDomainLe hπ n hwn) m
+      rw [hInstFintypeNeZero, argumentInProof_415]
+      exact pow_le_pow_left₀ (apply_nonneg w _) (intCast_le_uniformizer hπ n hwn) m
     rw [maximalIdealIff_7, mvPolynomialInProof_37] at hle
     have hcast : ((n : 𝓞 F) : F) = (n : F) := by simp
     rw [← hcast, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap] at hle
@@ -131,8 +131,8 @@ theorem keyMaximalIdeal : NumberFieldFinitePlaceCondition_5 := by
   have key : ∀ P ∈ s,
       0 < e P ∧ P.maximalIdeal.asIdeal ^ ((e P).toNat - 1) ∣ differentIdeal ℤ (𝓞 F) := by
     intro P hP
-    obtain ⟨w, π, hMvPolynomialEqZero_2, hπ, he⟩ := h P hP
-    exact maximalIdealPos hMvPolynomialEqZero_2 hπ he
+    obtain ⟨w, π, argumentInProof_415, hπ, he⟩ := h P hP
+    exact maximalIdealPos argumentInProof_415 hπ he
   have hdvd : (∏ P ∈ s, P.maximalIdeal.asIdeal ^ ((e P).toNat - 1)) ∣ differentIdeal ℤ (𝓞 F) :=
     Finset.prod_dvd_of_coprime (fun P _ Q _ hPQ => isCoprimeMaximalIdeal hPQ _ _) fun P hP => (key P hP).2
   have hsum := logBound_83 s (fun P => (e P).toNat - 1) hdvd
@@ -338,10 +338,10 @@ theorem mvPolynomialFactorial : ArithmeticRelativeFormCondition_8 := by
       convert aevalIdentity_113 (hξ i) γ <;> exact Subsingleton.elim _ _] at h
     exact (smul_eq_zero.1 h).resolve_left
         (pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero d)))
-  · intro f hf rEqZero
+  · intro f hf argumentInProof_438
     obtain ⟨i, rfl⟩ := List.mem_iff_get.1 hf
     have hx : aeval a (ξ i) = c * aeval a (𝒮.get i) := aevalIdentity_285 (hξ i) a
-    refine ⟨⟨i, by rw [hx]; exact mul_ne_zero hc rEqZero⟩, hx, fun b => ?_⟩
+    refine ⟨⟨i, by rw [hx]; exact mul_ne_zero hc argumentInProof_438⟩, hx, fun b => ?_⟩
     have hd' : ∀ l, aeval a (pderiv l (ξ i)) = c * aeval a (pderiv l (𝒮.get i)) := fun l =>
       aevalIdentity_285 (pderivIdentity_6 (hξ i) l) a
     simp only [Matrix.of_apply, hx, hd', valuationIdentity_9, mul_assoc, ← Finset.mul_sum]

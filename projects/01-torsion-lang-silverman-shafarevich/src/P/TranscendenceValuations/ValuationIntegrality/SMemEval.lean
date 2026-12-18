@@ -48,14 +48,14 @@ theorem cardBound_37 (uniformPoints_3 : UniformPoints.SubringSpanBoundCondition)
     have h := hφ O b pd
     obtain ⟨b0Impl, boundedDegreeRename_2, t, o, d, -⟩ := pd
     have comapInProof := (uniformBounds k K fg σ O t o d).1
-    obtain ⟨finsuppStrictBound, a', -⟩ := uniformPoints_11 k K fg σ z D isHomogeneousIdentity O _ comapInProof.2 efImpl
+    obtain ⟨argumentInProof_399, a', -⟩ := uniformPoints_11 k K fg σ z D isHomogeneousIdentity O _ comapInProof.2 efImpl
     have hx : ∀ a, O.valuation (x a) ≤ O.valuation (x b) := fun a => (O.valuation_le_iff _ _).2 ⟨⟨_, boundedDegreeRename_2 a⟩, div_mul_cancel₀ _ b0Impl⟩
     have X : ht x O = O.valuation (x b) := le_antisymm (heightLogHeight (by simpa only [e1, map_one] using hx a₀) hx) (heightBound x O b)
     have hu := (a' _ _ _).1 (existsAnalyticAtMulPos.2.2.1 O comapInProof)
     beta_reduce at hu
     rw [X] at h hu
     rw [hδ] at g2
-    refine finiteDimensionalNeIsIntegral (c := s + 4 * card σ * e) (m := i + 1 + 2 * e) b0Impl finsuppStrictBound (castAddEqEval i) (by rw [← e1]; exact boundedDegreeRename_2 a₀) (boundedDegreeRename_2 a) h (le_trans (by rw [map_mul, map_mul _ (ψ j)]; exact mul_le_mul' le_rfl g2)
+    refine finiteDimensionalNeIsIntegral (c := s + 4 * card σ * e) (m := i + 1 + 2 * e) b0Impl argumentInProof_399 (castAddEqEval i) (by rw [← e1]; exact boundedDegreeRename_2 a₀) (boundedDegreeRename_2 a) h (le_trans (by rw [map_mul, map_mul _ (ψ j)]; exact mul_le_mul' le_rfl g2)
       (aevalEqSpan (p := ψ j) (U := U j) comapInProof.2 (fun a => ?_) ((hU j).ge (submoduleIff_5.2 g1)))) (Finset.sup_le fun a _ => ?_) hu
     · exact (congrArg _ (Fin.append_left (fun a => ψ j * U j a) (0 : Fin s → K) a).symm).trans_le (valuationBound_24 O _ _)
     · refine Fin.addCases (fun a => ?_) (fun a => ?_) a

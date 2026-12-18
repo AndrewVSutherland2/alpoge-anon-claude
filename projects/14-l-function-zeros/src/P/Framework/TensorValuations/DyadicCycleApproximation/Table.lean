@@ -23,16 +23,16 @@ theorem sumIdentity_155 {M : Type} [AddCommMonoid M] {A : Fin 4 → Type} [∀ i
 
 variable {u : ℕ}
 
-def tableInProof_11 (t : DyadicFourCycleTable u) (z : weierstrassCurveSubmodule → Fin (2 ^ u)) : ℤ :=
+def tableInProof_11 (t : DyadicFourCycleTable u) (z : CellLeg → Fin (2 ^ u)) : ℤ :=
   ∑ hAbel, ∑ i₂₃, ∑ signType_10, ∑ signType_9, (t.table 0 (z (loadInProof_2 0)) hAbel signType_10 : ℤ) *
     (t.table 1 (z (loadInProof_2 1)) hAbel signType_9 : ℤ) *
     (t.table 2 (z (loadInProof_2 2)) i₂₃ signType_9 : ℤ) * (t.table 3 (z (loadInProof_2 3)) i₂₃ signType_10 : ℤ)
 
-theorem valueEqTable (t : DyadicFourCycleTable u) (z : weierstrassCurveSubmodule → Fin (2 ^ u)) :
+theorem valueEqTable (t : DyadicFourCycleTable u) (z : CellLeg → Fin (2 ^ u)) :
     t.contract (fun v => z (loadInProof_2 v)) = tableInProof_11 t z / 2 ^ t.h := by
   simp [DyadicFourCycleTable.contract, tableInProof_11]
 
-theorem tableLePow (t : DyadicFourCycleTable u) (z : weierstrassCurveSubmodule → Fin (2 ^ u)) :
+theorem tableLePow (t : DyadicFourCycleTable u) (z : CellLeg → Fin (2 ^ u)) :
     |(tableInProof_11 t z : ℝ)| ≤ 2 ^ (2 * u) := by
   have h := ForAllDataTranscendentalCondition.ProdUnivFourSignTypeTheory.cardSignType t.table fun v => z (loadInProof_2 v)
   rw [Fintype.card_fin, Fintype.card_fin, ← pow_add, Nat.add_sub_cancel' t.hp] at h
@@ -56,20 +56,20 @@ theorem tableGt (t : DyadicFourCycleTable u) : MaxCondition (fun z => (tableInPr
       ((t.table 0 (z (loadInProof_2 0)) a c : ℤ) : ℚ) * ((t.table 1 (z (loadInProof_2 1)) a d : ℤ) : ℚ) *
         ((t.table 2 (z (loadInProof_2 2)) b d : ℤ) : ℚ) * ((t.table 3 (z (loadInProof_2 3)) b c : ℤ) : ℚ)).symm
 
-theorem cutAndInteriorCoordinatesIdentity (z : weierstrassCurveSubmodule → Fin (2 ^ u)) :
-    cutAndInteriorCoordinates _ z = oppositePairIndicator u fun v => z (loadInProof_2 v) := by
-  unfold cutAndInteriorCoordinates oppositePairIndicator
+theorem cellIndicatorIdentity (z : CellLeg → Fin (2 ^ u)) :
+    cellIndicator _ z = oppositePairIndicator u fun v => z (loadInProof_2 v) := by
+  unfold cellIndicator oppositePairIndicator
   push_cast
   exact if_congr (by simp [Fin.forall_fin_two, loadInProof_2, eq_comm]) rfl rfl
 
-theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ} {b : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ b) :
+theorem sumLeCard_13 {T : (CellLeg → Fin (2 ^ u)) → ℚ} {b : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ b) :
     ∑ z, |(T z : ℝ)| ≤ 2 ^ (4 * u) * b := by
   refine (sum_le_sum fun z _ => h z).trans_eq ?_
   simp [pow_mul']
 
 theorem tableIdentity {J C₀ : ℕ} (hu : 2 ≤ u) (hJImpl : (J : ℝ) ≤ 2 ^ u)
     (h : HasDyadicCycleApproximation u J (1 / 2) (1 / 2 ^ ((C₀ + 5) * u))) :
-    ∃ (L : Fin 3 → (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ) (t : Fin J → DyadicFourCycleTable u),
+    ∃ (L : Fin 3 → (CellLeg → Fin (2 ^ u)) → ℚ) (t : Fin J → DyadicFourCycleTable u),
       L 0 = ∑ j, (2 / 2 ^ (t j).h : ℚ) • (fun z => (tableInProof_11 (t j) z : ℚ)) ∧
         ArithmeticCondition L (1 / 2 ^ (C₀ * u)) (2 ^ (8 * u)) := by
   obtain ⟨t, Z, hZImpl⟩ := h
@@ -78,10 +78,10 @@ theorem tableIdentity {J C₀ : ℕ} (hu : 2 ≤ u) (hJImpl : (J : ℝ) ≤ 2 ^ 
     rw [div_le_one (by positivity)]; exact one_le_pow₀ (by norm_num)
   have factorialBound : ∀ c : ℝ, c ≤ 2 ^ u → 2 ^ (4 * u) * (c * 2 ^ (3 * u)) ≤ 2 ^ (8 * u) := fun c hc => by
     rw [show (2 : ℝ) ^ (8 * u) = 2 ^ (4 * u) * (2 ^ u * 2 ^ (3 * u)) by ring]; gcongr
-  set D : (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ := ∑ j, (2 / 2 ^ (t j).h : ℚ) • fun z => (tableInProof_11 (t j) z : ℚ)
-  set Z' := fun z : weierstrassCurveSubmodule → Fin (2 ^ u) => 2 * (Z fun v => z (loadInProof_2 v) : ℚ)
+  set D : (CellLeg → Fin (2 ^ u)) → ℚ := ∑ j, (2 / 2 ^ (t j).h : ℚ) • fun z => (tableInProof_11 (t j) z : ℚ)
+  set Z' := fun z : CellLeg → Fin (2 ^ u) => 2 * (Z fun v => z (loadInProof_2 v) : ℚ)
   have key : ∀ z, |((D z : ℚ) : ℝ)| ≤ 2 * 2 ^ (3 * u) ∧
-      |(((cutAndInteriorCoordinates (Fin (2 ^ u)) - D - Z') z : ℚ) : ℝ)| ≤ 2 * (1 / 2 ^ ((C₀ + 5) * u)) ∧
+      |(((cellIndicator (Fin (2 ^ u)) - D - Z') z : ℚ) : ℝ)| ≤ 2 * (1 / 2 ^ ((C₀ + 5) * u)) ∧
       |((Z' z : ℚ) : ℝ)| ≤ 4 * 2 ^ (3 * u) := fun z => by
     set x := fun v => z (loadInProof_2 v)
     have hs : |∑ j, (t j).contract x| ≤ 2 ^ (3 * u) := by
@@ -100,14 +100,14 @@ theorem tableIdentity {J C₀ : ℕ} (hu : 2 ≤ u) (hJImpl : (J : ℝ) ≤ 2 ^ 
     obtain ⟨a₁, a₂⟩ := abs_le.1 (hZImpl x)
     obtain ⟨b₁, b₂⟩ := abs_le.1 hs
     have := one ((C₀ + 5) * u)
-    simp only [Pi.sub_apply, Z', cutAndInteriorCoordinatesIdentity, abs_le]
+    simp only [Pi.sub_apply, Z', cellIndicatorIdentity, abs_le]
     push_cast [hD]
     refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
-  refine ⟨![D, cutAndInteriorCoordinates _ - D - Z', Z'], t, rfl, ⟨?_, fun z => ⟨Z _, rfl⟩,
+  refine ⟨![D, cellIndicator _ - D - Z', Z'], t, rfl, ⟨?_, fun z => ⟨Z _, rfl⟩,
     (sumLeCard_13 fun z => (key z).2.1).trans ?_, one _, one_le_pow₀ (by norm_num),
     (sumLeCard_13 fun z => (key z).1).trans (factorialBound 2 (by linarith)),
     (sumLeCard_13 fun z => (key z).2.2).trans (factorialBound 4 h4)⟩⟩
-  · show D + (cutAndInteriorCoordinates _ - D - Z') + Z' = cutAndInteriorCoordinates _
+  · show D + (cellIndicator _ - D - Z') + Z' = cellIndicator _
     abel
   · rw [show (2 : ℝ) ^ ((C₀ + 5) * u) = 2 ^ (C₀ * u) * 2 ^ (4 * u) * 2 ^ u by ring]
     have : (0 : ℝ) < 2 ^ (C₀ * u) := by positivity

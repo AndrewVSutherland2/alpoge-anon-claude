@@ -17,17 +17,17 @@ theorem zInProof {Γ' : Type} {A : MixedSampleSpace → Γ} {B : MixedSampleSpac
 
 theorem submoduleMatrixMonoEq {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {A : MixedSampleSpace → Γ} {B : MixedSampleSpace → Δ} {Z : MixedSampleSpace → Θ}
     (hA : Indep A (pairVariables B Z)) (hB : Indep B Z) {a b y d : W.M.F} (sumLeMul : IsPolarToInvariants a) (fa : IsFixedByStabilizer A a) (nb : IsPolarToInvariants b)
-    (fb : IsFixedByStabilizer B b) (xEqZero : IsFixedByStabilizer Z y) (fd : IsFixedByStabilizer Z d) : (a ⊞₂ b) ⊞₂ (y ⊞₂ d) = (a ⊞₂ y) ⊞₂ (b ⊞₂ d) := by
+    (fb : IsFixedByStabilizer B b) (argumentInProof_444 : IsFixedByStabilizer Z y) (fd : IsFixedByStabilizer Z d) : (a ⊞₂ b) ⊞₂ (y ⊞₂ d) = (a ⊞₂ y) ⊞₂ (b ⊞₂ d) := by
   have modelInProof_50 : IsFixedByStabilizer (pairVariables B Z) b := fb.mono submoduleInjective
-  have closeInProof : IsFixedByStabilizer (pairVariables B Z) y := xEqZero.mono submoduleInjective_2
+  have closeInProof : IsFixedByStabilizer (pairVariables B Z) y := argumentInProof_444.mono submoduleInjective_2
   have hFiniteDimensionalIdentity_3 : IsFixedByStabilizer (pairVariables B Z) d := fd.mono submoduleInjective_2
   rw [← (distIdentity_3 hA sumLeMul fa modelInProof_50 (submoduleMatrixGt closeInProof hFiniteDimensionalIdentity_3)).2, ← (distIdentity_3 hA sumLeMul fa closeInProof (submoduleMatrixGt modelInProof_50 hFiniteDimensionalIdentity_3)).2,
-    boxMidIdentityEq y (b ⊞₂ d), ← (distIdentity_3 hB nb fb fd xEqZero).2, boxMidIdentityEq d]
+    boxMidIdentityEq y (b ⊞₂ d), ← (distIdentity_3 hB nb fb fd argumentInProof_444).2, boxMidIdentityEq d]
 
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η}
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η}
   {j : ℕ} {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)}
 
-abbrev polynomialInProof_2 (T : TowerConstantsImpl W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
+abbrev polynomialInProof_2 (T : DigitLevelRules W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
   T.q j (isHomogeneousMemAlgebraMap E₁ E₂ s) ⊞₂ hiN η lam • T.G j E₂
 
 omit [Fact p.Prime] in
@@ -69,11 +69,11 @@ theorem distLeAdd_30 (hj : j < n) (h : submoduleInProof_7 T j δ yo) (hX : IsUni
   have iVImpl : Indep (isHomogeneousMemAlgebraMap E₁ E₂ s) V := iL.mono submoduleInjectiveSubmodule fun _ _ e => fVImpl _ _ (Prod.mk.inj e).2
   have q := T.hLtInProof_2 j hj
   have G := T.eqvReflSubmoduleMatrix j hj.le
-  have xEqZero : IsFixedByStabilizer (pairVariables X Z) (yo V) := (h.eqv.aevalEqU hV).mono fVImpl
+  have argumentInProof_444 : IsFixedByStabilizer (pairVariables X Z) (yo V) := (h.eqv.aevalEqU hV).mono fVImpl
   have fd : IsFixedByStabilizer (pairVariables X Z) (hiN η lam • T.G j E) := submoduleMatrix_7 ((G.eqv.aevalEqU hE).mono hAdjoinIdentity) _
   have flat := (T.hLe_15 j hj.le).smul (hiN η lam) E₂ E (indepIff.2 ⟨h₂, hE, i₂.mono submoduleInjectiveSubmodule hAdjoinIdentity⟩)
-  rw [submoduleMatrixMonoEq iL i₂ (q.isCentered _ hL) (q.eqv.aevalEqU hL) ((G.isCentered _ h₂).smul _) (submoduleMatrix_7 (G.eqv.aevalEqU h₂) _) xEqZero fd,
-    isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, xEqZero g dualNumberModel_2, fd g dualNumberModel_2, q.eqv g _ hL, smul_comm g, G.eqv g _ h₂, g₂, flat]
+  rw [submoduleMatrixMonoEq iL i₂ (q.isCentered _ hL) (q.eqv.aevalEqU hL) ((G.isCentered _ h₂).smul _) (submoduleMatrix_7 (G.eqv.aevalEqU h₂) _) argumentInProof_444 fd,
+    isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, argumentInProof_444 g dualNumberModel_2, fd g dualNumberModel_2, q.eqv g _ hL, smul_comm g, G.eqv g _ h₂, g₂, flat]
   refine (distBound _ _ _ _).trans ?_
   have shift := h.totalDegreeIffEval V hV _ hL iVImpl
   have hL' : IsUniformLocal fun ω => isHomogeneousMemAlgebraMap E₁ E₂ s ω + finrankBound p n (V ω) := (iVImpl.mvPolynomialDvdAeval hL fun c => Equiv.addRight (finrankBound p n c)).1

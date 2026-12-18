@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 
 set_option autoImplicit false
 noncomputable section
@@ -6,7 +6,7 @@ namespace UniformBounds
 open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Submodule Set Filter Module
 open Fintype (card)
 open DynamicalSetting (AlgebraicClosureCarrier)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {F K S β σ κ ι : Type} [Field F] [Field K] [Field S] [Algebra F K] [Fintype β] [DecidableEq β] [Fintype σ] [DecidableEq σ] [Fintype κ] [DecidableEq κ]
 structure HasDerivAtCondition (x : ι → K) (a X : K) {l : ℕ} (e : Fin l → K) (h : κ → K) (δ : Fin l → ℤ) : Prop where
   ne : X ≠ 0 ∧ ∀ j, e j ≠ 0
@@ -20,7 +20,7 @@ structure Ab [Algebra F S] [Algebra AlgebraicClosureCarrier S] (s : β → S) (�
   ext : ∀ (v : β ⊕ σ → S) (P : MvPolynomial (β ⊕ σ) AlgebraicClosureCarrier) g n r w c, evalInProof Δ v ≠ 0 → 0 < n → r % n = 1 % n → ∀ γ ∈ P.support, (g * ∏ i, v i) ^ n ∈ Ψ (n * w) (n * c) →
     (g * ∏ i, v i) ^ r * MvPolynomial.aeval v P / (∏ i, v i ^ (γ i + 1)) * evalInProof Δ v ∈ Ψ (r * w + 1) (r * c) → g * evalInProof Δ v ∈ Ψ (w + 1) c
 def finrankBound {L : Type} [Field L] {O : ValuationSubring L} (φ : O →+* S) (G : Set L) : Set S := φ '' {g | g.1 ∈ G}
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def ValuationSubringIsTranscendenc (p : ∀ (Ω L S β σ : Type) [Field Ω] [Field L] [Field S] [Algebra Ω L] [Algebra AlgebraicClosureCarrier S] [Fintype β] [DecidableEq β] [Fintype σ] [DecidableEq σ] (O : ValuationSubring L),
     (O →+* S) → (σ → Derivation Ω L L) → (β → S) → (β ⊕ σ → Derivation AlgebraicClosureCarrier S S) → Prop) : Prop :=
   ∀ (Ω L S β σ : Type) [Field Ω] [Field L] [Field S] [Algebra AlgebraicClosureCarrier Ω] [Algebra Ω L] [Algebra AlgebraicClosureCarrier L] [IsScalarTower AlgebraicClosureCarrier Ω L] [Algebra AlgebraicClosureCarrier S] [Fintype β] [DecidableEq β] [Fintype σ]
@@ -70,7 +70,7 @@ def EtaleCoordinatesIsOpenCondition : Prop := ∀ n e : ℕ, ∃ m > 0, CharZero
   (∃ P ≠ (0 : MvPolynomial _ k), P.totalDegree ≤ e ∧ MvPolynomial.aeval z P = 0) → GeneralType k K → subringInProof k K m
 def TrdegGeneralTypeCondition_4 : Prop := ∀ n : ℕ, ∃ m > 0, CharZeroCondition_5 fun k K _ _ _ => ∀ [Algebra AlgebraicClosureCarrier k], IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k → NumberFieldHeightOneSpectrum k K → Algebra.trdeg k K = n → GeneralType k K → subringInProof k K m
 def GeneralPositionBoundedDegree_4 : Prop := MatrixIsHomogeneousCondition → GeneralTypeIsAlgebraicCondition → TrdegSubmoduleCondition_4 → IntermediateFieldInrInlCondition → SubringIsAlgebraicCondition → BoxConditionLamCondition → SpanAdjoinCondition → EtaleCoordinatesIsOpenCondition → TrdegGeneralTypeCondition_4
-def GeneralPositionBoundedDegree_3 : Prop := MatrixIsHomogeneousCondition → GeneralTypeIsAlgebraicCondition → SubringContainsSpecialLinear_2 → MatrixLogAddSubgroupCondition → IntermediateFieldInrInlCondition → SubringSpanCondition → SubringIsAlgebraicCondition → BoxConditionLamCondition → SpanAdjoinCondition → TrdegGeneralTypeCondition_4 → GeneralPosition.BoundedDegreeImpl
+def GeneralPositionBoundedDegree_3 : Prop := MatrixIsHomogeneousCondition → GeneralTypeIsAlgebraicCondition → SubringContainsSpecialLinear_2 → MatrixLogAddSubgroupCondition → IntermediateFieldInrInlCondition → SubringSpanCondition → SubringIsAlgebraicCondition → BoxConditionLamCondition → SpanAdjoinCondition → TrdegGeneralTypeCondition_4 → GeneralPosition.PluricanonicalBirational
 def BinaryPolynomialIsAlgClosedCondition : Prop := IsAlgClosedCharZeroCondition_5 fun k _ => ∀ N δ, ∃ B, ∀ X : Set (Fin N → k), GeneralPosition.CutOutInWeight δ X → ∀ (L : Type) [Field L] [Algebra k L] (ξ : Fin N → L),
   (∀ P, MvPolynomial.aeval ξ P = 0 ↔ ∀ x ∈ X, MvPolynomial.eval x P = 0) → ∀ n (y : Fin n → L), (∀ i, y i ∈ aevalIdentity_2 k ξ) → ¬ AlgebraicIndependent k y →
     ∃ P ≠ (0 : MvPolynomial _ k), P.totalDegree ≤ B ∧ MvPolynomial.aeval y P = 0
@@ -78,12 +78,12 @@ def RangeAdjoinCondition_3 : Prop := ∀ N B m : ℕ, ∃ c, FrameElimCondition_
   (∀ θ ∈ aevalIdentity_2 k ξ, ∃ P ≠ (0 : MvPolynomial (Option κ) k), P.totalDegree ≤ B ∧ MvPolynomial.aeval (Option.elim · θ y) P = 0) →
     ∃ d ≠ 0, ∀ g, TwoFamGenSymData D m (fun O => ht ξ O ^ (2 * N * m)) g → d * g ∈ span k (insert 1 (range ξ)) ^ c
 def IsAlgClosedMvPolynomialCondition : Prop := IsAlgClosedCharZeroCondition_5 fun k _ => ∀ N δ, ∃ B, ∀ X : Set (Fin N → k), GeneralPosition.CutOutInWeight δ X → ∀ e, GeneralPosition.Dominates e X → GeneralPosition.Dominates B X
-def GeneralPositionBoundedDegree : Prop := MatrixIsHomogeneousCondition → SubringIsAlgebraicCondition → BinaryPolynomialIsAlgClosedCondition → RangeAdjoinCondition_3 → GeneralPosition.BoundedDegreeImpl → IsAlgClosedMvPolynomialCondition
+def GeneralPositionBoundedDegree : Prop := MatrixIsHomogeneousCondition → SubringIsAlgebraicCondition → BinaryPolynomialIsAlgClosedCondition → RangeAdjoinCondition_3 → GeneralPosition.PluricanonicalBirational → IsAlgClosedMvPolynomialCondition
 def GeneralPositionLangCondition : Prop := IsAlgClosedMvPolynomialCondition → GeneralPosition.UniformlyEncardCondition → GeneralPosition.LangImpl
-theorem aevalInProof_4 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (factorialBound : NumberFieldFinrankCondition_2) (totalDegreeIffEval : SubringContainsSpecialLinear_2) (evalEqSum : MatrixLogAddSubgroupCondition) (aevalIdentity_6 : AlgebrCondition) (ptsLeDetIdentity : SubmoduleTrdegCondition) (uniformBoundsArtinLSeries : ArtinLSeriesImpl) (ord : BasisIntermediateFieldCondition) (completionIdentity : OrderIntermediateFieldCondition) (isAlgebraicIff_2 : MatrixZModCondition_3) (valuationEqOne_22 : MvPowerSeriesOrderCondition) (box : AlgebrConditionArtinLSeriesCondition)
+theorem aevalInProof_4 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (factorialBound : NumberFieldFinrankCondition_2) (totalDegreeIffEval : SubringContainsSpecialLinear_2) (evalEqSum : MatrixLogAddSubgroupCondition) (aevalIdentity_6 : AlgebrCondition) (ptsLeDetIdentity : SubmoduleTrdegCondition) (argumentInProof_164 : InitialExponentsIsLowerSetBox) (ord : BasisIntermediateFieldCondition) (completionIdentity : OrderIntermediateFieldCondition) (isAlgebraicIff_2 : MatrixZModCondition_3) (valuationEqOne_22 : MvPowerSeriesOrderCondition) (box : BoxExistenceOfTaylorSteps)
     (elimEqMonomial : IntermediateFieldInrInlCondition) (uniformBounds_7 : SubringSpanCondition) (uniformBounds_3 : SubringIsAlgebraicCondition) (psi : RangeAlgebraMapCondition) (uniformBounds_38 : SubmoduleLamCondition_5) (uniformBounds_51 : SubmoduleLamCondition_4) (uniformBounds_55 : SubmoduleLamCondition_6) (uniformBounds_42 : BoxConditionBoxCondition) (tow : SpanAdjoinCondition_2) (aevalDistinct_2 : SpanAdjoinCondition) (maxIdentity : EtaleCoordinatesIsOpenCondition) (hm0 : GeneralPositionBoundedDegree_4) (hmkImpl : GeneralPositionBoundedDegree_3) (deg : BinaryPolynomialIsAlgClosedCondition)
-    (uniformBounds_59 : RangeAdjoinCondition_3) (logHeightBound : GeneralPositionBoundedDegree) (uniformPoints_40 : GeneralPositionLangCondition) : GeneralPosition.BoundedDegreeImpl ∧ (GeneralPosition.UniformlyEncardCondition → GeneralPosition.LangImpl) :=
+    (uniformBounds_59 : RangeAdjoinCondition_3) (logHeightBound : GeneralPositionBoundedDegree) (uniformPoints_40 : GeneralPositionLangCondition) : GeneralPosition.PluricanonicalBirational ∧ (GeneralPosition.UniformlyEncardCondition → GeneralPosition.LangImpl) :=
   have t := tow vEqZero uniformBounds sub factorialBound elimEqMonomial uniformBounds_7 uniformBounds_3 psi uniformBounds_38 uniformBounds_51 uniformBounds_55 uniformBounds_42
-  have b := hmkImpl vEqZero sub totalDegreeIffEval evalEqSum elimEqMonomial uniformBounds_7 uniformBounds_3 t aevalDistinct_2 (hm0 vEqZero sub (box vEqZero aevalIdentity_6 ptsLeDetIdentity uniformBoundsArtinLSeries ord completionIdentity isAlgebraicIff_2 valuationEqOne_22) elimEqMonomial uniformBounds_3 t aevalDistinct_2 maxIdentity)
+  have b := hmkImpl vEqZero sub totalDegreeIffEval evalEqSum elimEqMonomial uniformBounds_7 uniformBounds_3 t aevalDistinct_2 (hm0 vEqZero sub (box vEqZero aevalIdentity_6 ptsLeDetIdentity argumentInProof_164 ord completionIdentity isAlgebraicIff_2 valuationEqOne_22) elimEqMonomial uniformBounds_3 t aevalDistinct_2 maxIdentity)
   ⟨b, uniformPoints_40 (logHeightBound vEqZero uniformBounds_3 deg uniformBounds_59 b)⟩
 end UniformBounds

@@ -37,7 +37,7 @@ theorem fixedFieldMemIcc (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     obtain ⟨-, D', f', c, mvPolynomialIff⟩ := ValuationLeOneIffPowLePowLeftTheory.evalEqPow vEqZero aevalEqPolynomial isHomogeneousIdentity (up π u) (by rwa [Function.update_self])
     have e := ValuationLeOneIffPowLePowLeftTheory.valuationEqOne_6 f'.dual i (y i)
     rw [Function.update_idem, Function.update_eq_self] at e
-    have a := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.scalarColumnImage (D := D') w 1 fun a b => (one_mul (D' a (w b))).symm ▸ mvPolynomialIff a _ (hw b))
+    have a := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.prod_mul_det_mem (D := D') w 1 fun a b => (one_mul (D' a (w b))).symm ▸ mvPolynomialIff a _ (hw b))
     have b := ValuationLeOneIffPowLePowLeftTheory.drop comapInProof.2 (mvPolynomialIff i) u (by simpa using f'.dual i i) ((pow_le_pow_right_of_le_one' u.2.1.le s.le_succ).trans ixImpl) d.2.1
     simp only [Pi.one_apply, Finset.prod_const_one, one_mul] at a
     rw [c w, c y, e, map_mul, map_mul, map_mul, map_pow, mul_left_comm]

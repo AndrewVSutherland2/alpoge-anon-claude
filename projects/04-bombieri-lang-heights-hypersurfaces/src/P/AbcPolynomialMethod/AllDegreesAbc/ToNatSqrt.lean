@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.CardMvPolynomialCondition
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 theorem logLeSqrt_5 {x : ℝ} (hx : 0 ≤ x) : Real.log x ≤ 2 * Real.sqrt x := by
@@ -122,15 +122,15 @@ theorem maxExp_5 {q m : ℕ} (hq : 0 < q) {x : ℤ} (h : intLogHeight x ≤ m * 
     _ ≤ Real.exp ((m : ℝ) * Real.log q) := Real.exp_le_exp.2 h
     _ = (q : ℝ) ^ m := h2
 
-theorem expBound_17 {c : ℤ} {AevalIdentitySubmoduleSystem : ℕ} {J : ℝ} (hQc : 0 < AevalIdentitySubmoduleSystem) (h : (AevalIdentitySubmoduleSystem : ℝ) * intLogHeight c ≤ J) :
-    |(c : ℝ)| ≤ Real.exp (J / AevalIdentitySubmoduleSystem) := by
-  have h1 : intLogHeight c ≤ J / AevalIdentitySubmoduleSystem := by
+theorem expBound_17 {c : ℤ} {argumentInProof_169 : ℕ} {J : ℝ} (hQc : 0 < argumentInProof_169) (h : (argumentInProof_169 : ℝ) * intLogHeight c ≤ J) :
+    |(c : ℝ)| ≤ Real.exp (J / argumentInProof_169) := by
+  have h1 : intLogHeight c ≤ J / argumentInProof_169 := by
     rw [le_div_iff₀ (by exact_mod_cast hQc)]; linarith
   have h2 : max 1 |(c : ℝ)| = Real.exp (intLogHeight c) := by
     rw [intLogHeight, Real.exp_log (lt_of_lt_of_le one_pos (le_max_left _ _))]
   calc |(c : ℝ)| ≤ max 1 |(c : ℝ)| := le_max_right _ _
     _ = Real.exp (intLogHeight c) := h2
-    _ ≤ Real.exp (J / AevalIdentitySubmoduleSystem) := Real.exp_le_exp.2 h1
+    _ ≤ Real.exp (J / argumentInProof_169) := Real.exp_le_exp.2 h1
 
 theorem supportLeCard_7 {ι : Type} [Fintype ι] (U : MvPolynomial ι ℤ) {k : ℕ}
     (h : U.totalDegree ≤ k) : U.support.card ≤ (k + 1) ^ Fintype.card ι := by
@@ -155,9 +155,9 @@ theorem supportLeCard_7 {ι : Type} [Fintype ι] (U : MvPolynomial ι ℤ) {k : 
   simpa [Finset.card_univ, Fintype.card_fun, Fintype.card_fin] using h1
 
 theorem evalSupport {ι : Type} (U : MvPolynomial ι ℤ) (z : ι → ℤ) (w : ι → ℕ) {B : ℝ}
-    (hB : 1 ≤ B) (hz : ∀ l, |(z l : ℝ)| ≤ B ^ w l) {AevalIdentitySubmoduleSystem : ℕ} {J : ℝ} (hQc : 0 < AevalIdentitySubmoduleSystem)
-    (hc : ∀ a, (AevalIdentitySubmoduleSystem : ℝ) * intLogHeight (U.coeff a) ≤ J) :
-    |((eval z U : ℤ) : ℝ)| ≤ U.support.card * (Real.exp (J / AevalIdentitySubmoduleSystem) * B ^ supportSup w U) := by
+    (hB : 1 ≤ B) (hz : ∀ l, |(z l : ℝ)| ≤ B ^ w l) {argumentInProof_169 : ℕ} {J : ℝ} (hQc : 0 < argumentInProof_169)
+    (hc : ∀ a, (argumentInProof_169 : ℝ) * intLogHeight (U.coeff a) ≤ J) :
+    |((eval z U : ℤ) : ℝ)| ≤ U.support.card * (Real.exp (J / argumentInProof_169) * B ^ supportSup w U) := by
   rw [MvPolynomial.eval_eq]
   push_cast
   refine (Finset.abs_sum_le_sum_abs _ _).trans
@@ -276,42 +276,42 @@ theorem logBound_558 {n k Q' q : ℕ} {J : ℝ} (hk : 1 ≤ k) (hq : 1 < q) {U :
   have : (1 / (mvPolynomialSupport n k : ℝ) + 2 * mvPolynomialSupport_3 k) * J = J / mvPolynomialSupport n k + 2 * (mvPolynomialSupport_3 k * J) := by ring
   linarith
 
-theorem supportSupBound_5 {ι : Type} [Fintype ι] {n k Q' AevalIdentitySubmoduleSystem q : ℕ} {J : ℝ} (hk : 1 ≤ k) (hq : 1 < q)
+theorem supportSupBound_5 {ι : Type} [Fintype ι] {n k Q' argumentInProof_169 q : ℕ} {J : ℝ} (hk : 1 ≤ k) (hq : 1 < q)
     (hι : Fintype.card ι ≤ k) (hL : 0 < Real.log q) (hJImpl : 0 ≤ J) (hr : (0 : ℝ) < mvPolynomialSupport n k)
     (hIQ : (logMvPolynomial n k q J : ℝ) * Real.log q ≤ subgroupInProof_14 n k * (mvPolynomialSupport_2 k * J))
-    (realInProof_53 : (Q' : ℝ) * k ^ 2 ≤ J) (hAddBound_19 : Q' + 1 ≤ AevalIdentitySubmoduleSystem) {τ : ι → ℝ} {z : ι → ℤ}
-    (hz : ∀ l, intLogHeight (z l) ≤ τ l * J) {U : MvPolynomial ι ℤ} (toNatInProof_17 : CharZeroCondition k AevalIdentitySubmoduleSystem J U) (hU : 0 < eval z U) :
-    ((logMvPolynomial n k q J * supportSup (zilberPinkHeightsIdentity n k τ) U : ℕ) : ℝ) * Real.log q ≤
-        (supportSup (zilberPinkHeightsIdentity n k τ) U : ℝ) * subgroupInProof_14 n k * (mvPolynomialSupport_2 k * J) ∧
+    (realInProof_53 : (Q' : ℝ) * k ^ 2 ≤ J) (hAddBound_19 : Q' + 1 ≤ argumentInProof_169) {τ : ι → ℝ} {z : ι → ℤ}
+    (hz : ∀ l, intLogHeight (z l) ≤ τ l * J) {U : MvPolynomial ι ℤ} (toNatInProof_17 : CharZeroCondition k argumentInProof_169 J U) (hU : 0 < eval z U) :
+    ((logMvPolynomial n k q J * supportSup (varWeight n k τ) U : ℕ) : ℝ) * Real.log q ≤
+        (supportSup (varWeight n k τ) U : ℝ) * subgroupInProof_14 n k * (mvPolynomialSupport_2 k * J) ∧
     (Q' : ℝ) * (intLogHeight ((q : ℤ) ^ Nat.log q (eval z U).toNat) -
-        ((logMvPolynomial n k q J * supportSup (zilberPinkHeightsIdentity n k τ) U : ℕ) : ℝ) * Real.log q) ≤ mvPolynomialSupport_2 k * J := by
+        ((logMvPolynomial n k q J * supportSup (varWeight n k τ) U : ℕ) : ℝ) * Real.log q) ≤ mvPolynomialSupport_2 k * J := by
   refine ⟨mulBoundInProof_184 hIQ, ?_⟩
   have hq0Impl : 0 < q := by omega
   have hMulLeM : (0 : ℝ) < q := by exact_mod_cast hq0Impl
   have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast hk
-  have hQc : 0 < AevalIdentitySubmoduleSystem := by omega
+  have hQc : 0 < argumentInProof_169 := by omega
   have hB : (1 : ℝ) ≤ (q : ℝ) ^ logMvPolynomial n k q J := one_le_pow₀ (by exact_mod_cast hq0Impl)
-  have hBBound_8 : ∀ l, |(z l : ℝ)| ≤ ((q : ℝ) ^ logMvPolynomial n k q J) ^ zilberPinkHeightsIdentity n k τ l := by
+  have hBBound_8 : ∀ l, |(z l : ℝ)| ≤ ((q : ℝ) ^ logMvPolynomial n k q J) ^ varWeight n k τ l := by
     intro l
     rw [← pow_mul]
     exact maxExp_5 hq0Impl (logBound_588 hL hJImpl hr (hz l))
-  have h1 := evalSupport U z (zilberPinkHeightsIdentity n k τ) hB hBBound_8 hQc toNatInProof_17.2
+  have h1 := evalSupport U z (varWeight n k τ) hB hBBound_8 hQc toNatInProof_17.2
   have hcard : (U.support.card : ℝ) ≤ ((k : ℝ) + 1) ^ k := by
     have := (supportLeCard_7 U toNatInProof_17.1).trans
       (Nat.pow_le_pow_right (Nat.succ_pos k) hι)
     exact_mod_cast this
   have hUInclusion : (0 : ℝ) < ((eval z U : ℤ) : ℝ) := by exact_mod_cast hU
-  have hpos : (0 : ℝ) < Real.exp (J / AevalIdentitySubmoduleSystem) * ((q : ℝ) ^ logMvPolynomial n k q J) ^ supportSup (zilberPinkHeightsIdentity n k τ) U :=
+  have hpos : (0 : ℝ) < Real.exp (J / argumentInProof_169) * ((q : ℝ) ^ logMvPolynomial n k q J) ^ supportSup (varWeight n k τ) U :=
     mul_pos (Real.exp_pos _) (pow_pos (pow_pos hMulLeM _) _)
   have h2 : ((eval z U : ℤ) : ℝ) ≤
-      ((k : ℝ) + 1) ^ k * (Real.exp (J / AevalIdentitySubmoduleSystem) * ((q : ℝ) ^ logMvPolynomial n k q J) ^ supportSup (zilberPinkHeightsIdentity n k τ) U) :=
+      ((k : ℝ) + 1) ^ k * (Real.exp (J / argumentInProof_169) * ((q : ℝ) ^ logMvPolynomial n k q J) ^ supportSup (varWeight n k τ) U) :=
     (le_abs_self _).trans (h1.trans (mul_le_mul_of_nonneg_right hcard hpos.le))
   have h3 : Real.log ((eval z U : ℤ) : ℝ) ≤ k * Real.log ((k : ℝ) + 1) +
-      (J / AevalIdentitySubmoduleSystem + ((logMvPolynomial n k q J * supportSup (zilberPinkHeightsIdentity n k τ) U : ℕ) : ℝ) * Real.log q) := by
+      (J / argumentInProof_169 + ((logMvPolynomial n k q J * supportSup (varWeight n k τ) U : ℕ) : ℝ) * Real.log q) := by
     calc Real.log ((eval z U : ℤ) : ℝ) ≤ Real.log (((k : ℝ) + 1) ^ k *
-          (Real.exp (J / AevalIdentitySubmoduleSystem) * ((q : ℝ) ^ logMvPolynomial n k q J) ^ supportSup (zilberPinkHeightsIdentity n k τ) U)) := Real.log_le_log hUInclusion h2
+          (Real.exp (J / argumentInProof_169) * ((q : ℝ) ^ logMvPolynomial n k q J) ^ supportSup (varWeight n k τ) U)) := Real.log_le_log hUInclusion h2
       _ = k * Real.log ((k : ℝ) + 1) +
-          (J / AevalIdentitySubmoduleSystem + ((logMvPolynomial n k q J * supportSup (zilberPinkHeightsIdentity n k τ) U : ℕ) : ℝ) * Real.log q) := by
+          (J / argumentInProof_169 + ((logMvPolynomial n k q J * supportSup (varWeight n k τ) U : ℕ) : ℝ) * Real.log q) := by
         rw [Real.log_mul (by positivity) hpos.ne', Real.log_mul (Real.exp_pos _).ne'
           (pow_pos (pow_pos hMulLeM _) _).ne', Real.log_pow, Real.log_exp, ← pow_mul, Real.log_pow]
   obtain ⟨h4, -⟩ := logBound_293 hq hU
@@ -322,23 +322,23 @@ theorem supportSupBound_5 {ι : Type} [Fintype ι] {n k Q' AevalIdentitySubmodul
   have h7 : Real.log ((k : ℝ) + 1) ≤ k := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < k + 1 by positivity); linarith
   have hMulLeMulOfNonnegLeftIdentity := mul_le_mul_of_nonneg_left h7 (Nat.cast_nonneg k : (0 : ℝ) ≤ k)
-  have h8Impl : (Q' : ℝ) * (J / AevalIdentitySubmoduleSystem) ≤ J := by
-    have hToNat : (0 : ℝ) < AevalIdentitySubmoduleSystem := by exact_mod_cast hQc
-    have : (Q' : ℝ) ≤ AevalIdentitySubmoduleSystem := by exact_mod_cast (show Q' ≤ AevalIdentitySubmoduleSystem by omega)
-    calc (Q' : ℝ) * (J / AevalIdentitySubmoduleSystem) ≤ AevalIdentitySubmoduleSystem * (J / AevalIdentitySubmoduleSystem) := mul_le_mul_of_nonneg_right this (div_nonneg hJImpl hToNat.le)
+  have h8Impl : (Q' : ℝ) * (J / argumentInProof_169) ≤ J := by
+    have hToNat : (0 : ℝ) < argumentInProof_169 := by exact_mod_cast hQc
+    have : (Q' : ℝ) ≤ argumentInProof_169 := by exact_mod_cast (show Q' ≤ argumentInProof_169 by omega)
+    calc (Q' : ℝ) * (J / argumentInProof_169) ≤ argumentInProof_169 * (J / argumentInProof_169) := mul_le_mul_of_nonneg_right this (div_nonneg hJImpl hToNat.le)
       _ = J := by field_simp
   have h9Impl : intLogHeight ((q : ℤ) ^ Nat.log q (eval z U).toNat) -
-      ((logMvPolynomial n k q J * supportSup (zilberPinkHeightsIdentity n k τ) U : ℕ) : ℝ) * Real.log q ≤ k ^ 2 + J / AevalIdentitySubmoduleSystem := by
+      ((logMvPolynomial n k q J * supportSup (varWeight n k τ) U : ℕ) : ℝ) * Real.log q ≤ k ^ 2 + J / argumentInProof_169 := by
     rw [sq]; linarith
   calc (Q' : ℝ) * (intLogHeight ((q : ℤ) ^ Nat.log q (eval z U).toNat) -
-        ((logMvPolynomial n k q J * supportSup (zilberPinkHeightsIdentity n k τ) U : ℕ) : ℝ) * Real.log q) ≤ Q' * (k ^ 2 + J / AevalIdentitySubmoduleSystem) :=
+        ((logMvPolynomial n k q J * supportSup (varWeight n k τ) U : ℕ) : ℝ) * Real.log q) ≤ Q' * (k ^ 2 + J / argumentInProof_169) :=
         mul_le_mul_of_nonneg_left h9Impl (Nat.cast_nonneg _)
-    _ = Q' * k ^ 2 + Q' * (J / AevalIdentitySubmoduleSystem) := by ring
+    _ = Q' * k ^ 2 + Q' * (J / argumentInProof_169) := by ring
     _ ≤ J + J := add_le_add realInProof_53 h8Impl
     _ ≤ mvPolynomialSupport_2 k * J := by unfold mvPolynomialSupport_2; push_cast; nlinarith
 
 theorem hVa : CardMvPolynomialCondition_17 := by
-  intro ι κ φ _ _ _ n s k hι _ _ hn hnk _ AevalIdentitySubmoduleSystem Q' J z ρ u g τ γ q hJImpl hQ hC hq realInProof_60 l
+  intro ι κ φ _ _ _ n s k hι _ _ hn hnk _ argumentInProof_169 Q' J z ρ u g τ γ q hJImpl hQ hC hq realInProof_60 l
   have hk : 1 ≤ k := by omega
   have hq1Impl := hq.one_lt
   obtain ⟨hL, hη, hLogLeJ, realInProof_53, hJ0Impl⟩ := logBound_85 hk hJImpl hq1Impl realInProof_60
@@ -347,7 +347,7 @@ theorem hVa : CardMvPolynomialCondition_17 := by
   have hIQ := logLeAdd_12 (n := n) hk hL hJ0Impl.le hr hη
   obtain ⟨hz, -, hu⟩ := hC
   rcases l with l | (⟨⟩ | ⟨⟨j, f⟩, a⟩)
-  · exact ⟨mulBoundInProof_184 (a := logMvPolynomial n k q J) (b := zilberPinkHeightsIdentity n k τ l) hIQ,
+  · exact ⟨mulBoundInProof_184 (a := logMvPolynomial n k q J) (b := varWeight n k τ l) hIQ,
       mulBoundInProof_301 hk hJ0Impl.le (logBound_588 hL hJ0Impl.le hr (hz l).1)⟩
   · refine ⟨hIQ, mulBoundInProof_301 hk hJ0Impl.le ?_⟩
     show intLogHeight 1 ≤ (logMvPolynomial n k q J : ℝ) * Real.log q
@@ -361,4 +361,4 @@ theorem hVa : CardMvPolynomialCondition_17 := by
     · exact logBound_632 (U := eval z (u j f)) hk hq1Impl hpos hLe_75 hη hJ0Impl.le (logMvPolynomial n k q J)
     · exact logBound_558 (U := eval z (u j f)) hk hq1Impl hpos hJ0Impl.le hL hr hη
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

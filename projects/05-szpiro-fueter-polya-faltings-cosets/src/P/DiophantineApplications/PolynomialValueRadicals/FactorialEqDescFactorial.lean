@@ -21,12 +21,12 @@ theorem factorialEqDescFactorial {n : ℕ} {l : List ℕ} (hn : 2 ≤ n) (hl : �
     (hprodImpl : (l.map Nat.factorial).prod = n.factorial) :
     ∃ m b : ℕ, ∃ l' : List ℕ, 2 ≤ m ∧ 2 * m < n ∧ 2 ≤ b ∧ b + m ≤ n ∧ b ∈ l' ∧
       (∀ a ∈ l', 2 ≤ a ∧ a ≤ b) ∧ (l'.map Nat.factorial).prod = n.descFactorial m := by
-  have hAlgebraMapNeZero : l ≠ [] := by
+  have argumentInProof_405 : l ≠ [] := by
     rintro rfl
     have h1 : 1 < n.factorial := Nat.one_lt_factorial.2 (by omega)
     simp at hprodImpl
     omega
-  obtain ⟨M, hM, hIdealComap⟩ := mBound_41 hAlgebraMapNeZero
+  obtain ⟨M, hM, hIdealComap⟩ := mBound_41 argumentInProof_405
   obtain ⟨hM2, hMaxEqMaxLe⟩ := hl M hM
   obtain ⟨p, hp, hMp, hExistsPrimeLtAndLeTwoMul⟩ := Nat.exists_prime_lt_and_le_two_mul M (by omega)
   have hlt : n < 2 * M := by

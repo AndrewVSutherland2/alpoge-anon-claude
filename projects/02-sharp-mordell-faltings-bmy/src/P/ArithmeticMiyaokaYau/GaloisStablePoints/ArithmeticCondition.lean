@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.GaloisStablePoints.Points
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.GaloisStablePoints
 
 noncomputable section
 
@@ -50,7 +50,7 @@ theorem arithmeticCondition_133 : ArithmeticCondition_313 := by
     exact Real.log_nonneg hle
   have hInfInProof_2 : ∀ l, 0 ≤ dNotMemAdjoin l := fun l =>
     le_trans (Real.log_nonneg (by exact_mod_cast (P.prime l).one_lt.le)) (P.le l)
-  have hConstantCoeffEqZero : ∀ l, 0 ≤ φ l := fun l => by
+  have argumentInProof_407 : ∀ l, 0 ≤ φ l := fun l => by
     rw [hφ]; exact add_nonneg (hByIdentity_237 l) (Set.indicator_nonneg (fun l _ => hInfInProof_2 l) l)
   have hSupportEqBy_11 : (Function.support φ).Finite := by
     apply (hInfInProof_5.union S.finite_toSet).subset
@@ -98,9 +98,9 @@ theorem arithmeticCondition_133 : ArithmeticCondition_313 := by
     have hLogEqLogNonneg_18 : 0 < l (P.p l) := NumberField.FinitePlace.pos_iff.2 hpF
     have hInfInProof : l (P.p l) < 1 := P.lt l
     have hExpIdentity_14 : l (P.π l) = Real.exp (-dNotMemAdjoin l) := P.size l
-    have hValueNeZero : P.π l ≠ 0 :=
+    have argumentInProof_428 : P.π l ≠ 0 :=
       NumberField.FinitePlace.pos_iff.1 (by rw [hExpIdentity_14]; exact Real.exp_pos _)
-    have isDedekindDomainHeightOneSpectrum_8 : P.hasDerivAtEqEta l = Real.log (l (P.π l)) - Real.log (l (P.p l)) := by
+    have argumentInProof_385 : P.hasDerivAtEqEta l = Real.log (l (P.π l)) - Real.log (l (P.p l)) := by
       unfold FinitePlacePrimePrimeData.hasDerivAtEqEta
       rw [map_div₀, Real.log_div (by rw [hExpIdentity_14]; exact (Real.exp_pos _).ne') hLogEqLogNonneg_18.ne']
     have hVpImpl : T.fin w (P.p l : AlgebraicClosureCarrier) = l (P.p l) ^ MatrixFilterCondition.t w := by
@@ -121,7 +121,7 @@ theorem arithmeticCondition_133 : ArithmeticCondition_313 := by
       have hc := hsh.coord a i
       rw [AbsoluteValue.map_mul, hVpImpl] at hc
       have hkeyImpl : Real.exp (MatrixFilterCondition.t w * (P.hasDerivAtEqEta l + dNotMemAdjoin l)) * l (P.p l) ^ MatrixFilterCondition.t w = 1 := by
-        rw [Real.rpow_def_of_pos hLogEqLogNonneg_18, ← Real.exp_add, isDedekindDomainHeightOneSpectrum_8, hExpIdentity_14, Real.log_exp, ← Real.exp_zero]
+        rw [Real.rpow_def_of_pos hLogEqLogNonneg_18, ← Real.exp_add, argumentInProof_385, hExpIdentity_14, Real.log_exp, ← Real.exp_zero]
         congr 1
         ring
       calc T.fin w (u a i)
@@ -138,7 +138,7 @@ theorem arithmeticCondition_133 : ArithmeticCondition_313 := by
       have hU := SubGtCarrier F P s r b u η (T.fin w) l hP hM isAbovePlace_4 (hInfInProof_3 l hS (T.fin w) isAbovePlace_4) a i
       rw [MatrixFilterCondition.evalEqZero_10 w] at hU
       have hpos : 0 < l (P.π l / P.p l) :=
-        NumberField.FinitePlace.pos_iff.2 (div_ne_zero hValueNeZero hpF)
+        NumberField.FinitePlace.pos_iff.2 (div_ne_zero argumentInProof_428 hpF)
       have e2 : l (P.π l / P.p l) ^ MatrixFilterCondition.t w = Real.exp (MatrixFilterCondition.t w * P.hasDerivAtEqEta l) := by
         rw [Real.rpow_def_of_pos hpos, FinitePlacePrimePrimeData.hasDerivAtEqEta, mul_comm]
       calc T.fin w (u a i) ≤ Real.exp (MatrixFilterCondition.t w * P.hasDerivAtEqEta l) := hU.trans_eq e2
@@ -160,7 +160,7 @@ theorem arithmeticCondition_133 : ArithmeticCondition_313 := by
     rw [← finsum_add_distrib evalNeZero_21 hSupportEqBy_3]
     exact finsum_le_finsum hSum_2 (Function.HasFiniteSupport.fun_add evalNeZero_21 hSupportEqBy_3) hfin
   have hg0 : 0 ≤ ∑ᶠ w, MatrixFilterCondition.t w * φ (MatrixFilterCondition.fin w) :=
-    finsum_nonneg fun w => mul_nonneg (by linarith [MatrixFilterCondition.pos w]) (hConstantCoeffEqZero _)
+    finsum_nonneg fun w => mul_nonneg (by linarith [MatrixFilterCondition.pos w]) (argumentInProof_407 _)
   have hDF : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hDE : (0 : ℝ) < finrank ℚ E := by exact_mod_cast Module.finrank_pos
   have hfsImpl := MatrixFilterCondition.sumEqFinrank φ hSupportEqBy_11

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 namespace SiegelModularVarieties.N
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Matrix Complex
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Matrix Complex
 
 section
 open ExplicitAbelianVarieties NumberField Module

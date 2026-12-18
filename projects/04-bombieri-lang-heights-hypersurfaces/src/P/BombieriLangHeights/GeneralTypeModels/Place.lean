@@ -48,7 +48,7 @@ end FinSubfieldOverData
 
 def zMod_104 (e n : ℕ) [NeZero n] : Finset (ZMod n × Finset (ZMod n)) :=
   {p | #p.2 = e + 1 ∧ p.1 ∉ p.2 ∧ p.1 + 1 ∉ p.2}
-def GenusBoxCondition (e n : ℕ) [NeZero n] (S : Finset (ZMod n)) : Prop :=
+def IsAdmissibleSubset (e n : ℕ) [NeZero n] (S : Finset (ZMod n)) : Prop :=
   (0, S) ∈ zMod_104 e n ∧ (Even n → ∃ j ∈ S, j + (n / 2 : ℕ) ∈ S)
 def expBound (e n : ℕ) [NeZero n] : ℕ := #(zMod_104 e n) * (n + 1)
 
@@ -58,7 +58,7 @@ variable {L : Type} [Field L] {e n : ℕ} [NeZero n] (Z : FinSubfieldOverData L 
 def aevalIdentity_4 (S : Finset (ZMod n)) : L :=
   (∏ j, Z.valuationEqAlgebraMap (j, S.image (· + j))) * (1 - Z.finInf⁻¹) ^ (n - (e + 3))
 def existsMatrixTrace (S : Finset (ZMod n)) : L := Z.aevalIdentity_4 S ^ #(zMod_104 e n) * ∏ p ∈ zMod_104 e n, Z.valuationEqAlgebraMap p
-def nonnegativeInProof (a : ZMod n) : ℝ := ⨅ b : {b // b ≠ a}, v (Z.x a - Z.x b)
+def minDist (a : ZMod n) : ℝ := ⨅ b : {b // b ≠ a}, v (Z.x a - Z.x b)
 def OrderDualCondition : Prop := (∀ k, v (Z.f.coeff k) ≤ 1) ∧ v Z.f.leadingCoeff = 1 ∧ (∀ a, v (Z.x a) ≤ 1) ∧
   ∀ a b, a ≠ b → v (Z.x a - Z.x b) = 1
 end FinSubfieldOverData
@@ -84,7 +84,7 @@ def rangeConditionImage (z : L) (s : ℝ) : ℝ := s * Z.powerSeries_16 v z s
 def boundLeadingCoeff (z : L) (s : ℝ) : ℕ := #{j | v (z - Z.c j) ≤ s}
 def bound : ℝ := v Z.f.leadingCoeff ^ 2 * (∏ j, Z.isOpenMemTarget v j) / (v Z.finInf * v Z.zModInr_2)
 def mvPolynomialInProof_4 (p : ZMod n × Finset (ZMod n)) : ℝ :=
-  Z.powerSeries_16 v (Z.x p.1) (v (Z.x p.1 - Z.x (p.1 + 1))) * ∏ t ∈ FinSubfieldOverData.sumMemSubmodule_2 p, Z.powerSeries_16 v (Z.x t) (Z.nonnegativeInProof v t)
+  Z.powerSeries_16 v (Z.x p.1) (v (Z.x p.1 - Z.x (p.1 + 1))) * ∏ t ∈ FinSubfieldOverData.sumMemSubmodule_2 p, Z.powerSeries_16 v (Z.x t) (Z.minDist v t)
 def valuationPrimes (S : Finset (ZMod n)) : Prop := ∀ a s, 0 < s →
   #{b ∈ S | v (Z.x a - Z.x b) ≤ s} = Z.boundLeadingCoeff v (Z.x a) s ∨ #{b ∈ S | v (Z.x a - Z.x b) ≤ s} = Z.boundLeadingCoeff v (Z.x a) s + 1
 def Top (r : ZMod n → L) (M : ℝ) (a : ZMod n) (s : ℝ) : Prop :=
@@ -92,7 +92,7 @@ def Top (r : ZMod n → L) (M : ℝ) (a : ZMod n) (s : ℝ) : Prop :=
 structure CondSuccCondition (r : ZMod n → L) (M : ℝ) : Prop where
   sum : ∑ a, r a = 0
   small : MatrixDerivationCondition v Z.x r M
-  relativeInequalityAt_6 : ∃ κ, 0 ≤ κ ∧ κ < M ∧ MatrixDerivationCondition v Z.B (Z.zMod_187 r) κ
+  small_sub_push : ∃ κ, 0 ≤ κ ∧ κ < M ∧ MatrixDerivationCondition v Z.B (Z.zMod_187 r) κ
 structure MvPolynomialReflMoveIntegerCases (idealMembership : ZMod n → ℝ) : Prop where
   val : ∀ a, ∃ s : L, s ≠ 0 ∧ v s = idealMembership a
   step : ∀ a, Z.rangeConditionImage v (Z.x a) (idealMembership a) = idealMembership (a + 1)
@@ -103,7 +103,7 @@ structure Integral (q : ℝ) : Prop where
   pair : ∀ a b, a ≠ b → ∃ z : ℤ, v (Z.x a - Z.x b) = q ^ z
   aevalEqPolynomial : ∀ a, ∃ z : ℤ, v (Z.aevalEqPolynomial a) = q ^ z
   powerSeries_16 : ∀ a b, a ≠ b → ∃ z : ℤ, Z.powerSeries_16 v (Z.x a) (v (Z.x a - Z.x b)) = q ^ z
-structure PlaceImpl (q W : ℝ) : Prop where
+structure NormalizedAt (q W : ℝ) : Prop where
   powDvdIdeal : lamInProof v
   three : 2 ≤ e
   long : e + 3 ≤ n
@@ -115,7 +115,7 @@ structure PlaceImpl (q W : ℝ) : Prop where
   le : W ≤ Z.bound v
   good : Z.OrderDualCondition v → W ≤ q
 def size (W : ℝ) (p : ZMod n × Finset (ZMod n)) : ℝ :=
-  W * v (Z.homogeneousComponentMemV p.2) * ∏ t ∈ FinSubfieldOverData.sumMemSubmodule_2 p, Z.powerSeries_16 v (Z.x t) (Z.nonnegativeInProof v t)
+  W * v (Z.homogeneousComponentMemV p.2) * ∏ t ∈ FinSubfieldOverData.sumMemSubmodule_2 p, Z.powerSeries_16 v (Z.x t) (Z.minDist v t)
 def FinInfCondition (q : ℝ) (m : ℕ) : Prop := m ∣ n ∧ e + 1 ≤ m ∧ m < n ∧ (∀ a, v (Z.x a) ≤ 1) ∧ (∀ a, v (Z.aevalEqPolynomial a) = 1) ∧
   (∀ a b, v (Z.x a - Z.x b) < 1 ↔ ∃ k : ℕ, b = a + (k * m : ℕ)) ∧ v (Z.finInf - 1) ≤ q ^ (n / m)
 end LocGeneralPositionCondition

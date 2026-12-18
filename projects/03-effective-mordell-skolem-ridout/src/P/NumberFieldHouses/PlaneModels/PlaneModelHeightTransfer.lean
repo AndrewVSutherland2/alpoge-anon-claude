@@ -1,4 +1,4 @@
-import P.NumberFieldHouses.PlaneModels.AbcStatementIdentity
+import P.NumberFieldHouses.PlaneModels.ExistsPlaneModelOfHouseLe
 
 noncomputable section
 namespace Arithmetic.PlaneModel
@@ -52,7 +52,7 @@ theorem exists_planeModel_with_heightTransfer : NormedAddCommGroupInnerProduct_3
   have hL : 0 ≤ 2 * (finrank ℚ K : ℝ) * ((δ : ℝ) + 1) ^ 2 * (H + 1) :=
     mul_nonneg (by positivity) (by linarith)
   obtain ⟨M, Ω, _, _, C, y, g, hgen, hspImpl, hg2, hsmoothInProof, hpts⟩ :=
-    abcStatementIdentity_3 δ K i G H hδ hG hH G₀ (m : K) (by exact_mod_cast hm.ne') hG₀ _ hL logMax_18
+    exists_planeModel_of_house_le δ K i G H hδ hG hH G₀ (m : K) (by exact_mod_cast hm.ne') hG₀ _ hL logMax_18
   exact ⟨M.negLeNegTransLt (cardLePow δ (finrank ℚ K) hδ1 hd H hH0), Ω, inferInstance, inferInstance, C, y, g, hgen, hspImpl, hg2,
     hsmoothInProof, hpts⟩
 

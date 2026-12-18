@@ -22,7 +22,7 @@ const LS = k => 'alp' + k;                                          // localStor
 // example https://raw.githubusercontent.com/<owner>/<repository>/main/).
 const SOURCE_BASE = (document.querySelector('meta[name="source-base"]') || {}).content || '../';
 // The data of an earlier edition has the same paths: the version in the query keeps a browser from using a cached copy.
-const DATA_VERSION = '20261216b';
+const DATA_VERSION = '20261218a';
 async function loadGz(url) {
   const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + DATA_VERSION);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
@@ -1105,7 +1105,8 @@ function renderDecl(i) {
 // names.  The descriptions are editorial summaries, shown here and not in the Lean files.
 const namesP = loadGz('data/names.json.gz').catch(() => ({d: {}, ns: {}, f: {}}));
 function descHtml(N, i) {
-  const n = G.name[i], d = N.d[n], fs = N.f[n]; let h = '';
+  const n = G.name[i], fs = N.f[n]; let d = N.d[n], h = '';
+  if (d && !Array.isArray(d)) d = d[G.orig[i]];       // one name for several declarations of the release: the entry of this one
   if (d) h += `<div class="note desc">${esc(d[2])} <span class="basis" title="How the name was chosen. The description is an editorial summary, not the authors’.">name: ${esc(d[1].toLowerCase())}</span></div>`;
   if (fs) h += `<details class="desc"><summary>Fields · ${fs.length}</summary><ul class="list">` + fs.map(([a, t]) => `<li><code>${esc(a)}</code> ${esc(t)}</li>`).join('') + '</ul></details>';
   const ps = n.split('.');

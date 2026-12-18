@@ -129,8 +129,8 @@ private lemma cardFilterCongrEq {Ω β γ : Type} {s : Finset Ω} (Y : Ω → β
     (h : ∀ ω' ∈ s, Y ω' = Y ω ↔ Z ω' = Z ω) : corollariesSumProduct_4 s Y ω = corollariesSumProduct_4 s Z ω :=
   congrArg Finset.card (Finset.filter_congr h)
 
-theorem countImpl : CountImpl := by
-  unfold CountImpl
+theorem false_of_terminal_partition : NoTerminalPartition := by
+  unfold NoTerminalPartition
   intro hE η κ R₀ K _ _ P A B C N n₀ setoidInProof_21 L hη hOneBound_22 hκ hCardBound_13 hR₀ hA hB hC hA0Impl hC0Impl hAN hBN hCNImpl hR hm hmuImpl hsum hprodImpl
     hres hL hdisj hcover hPowLeJ_5
   have hProductIdentity : (A ×ˢ B ×ˢ C).Nonempty := hA.product (hB.product hC)

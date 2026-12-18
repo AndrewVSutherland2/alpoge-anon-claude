@@ -7,8 +7,8 @@ public import P.GaloisPrimeEstimates.ResidueVariableParts.ValuationCondition
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -50,8 +50,8 @@ def ValuationSubringLogBoundTEqTEqData.CardLogCondition (K : ValuationSubringLog
   N ≠ 0 ∧ K.tEq.Y ^ K.tEq.n * (g.β * K.tEq.T) ^ (cF : ℝ) ≤ N ∧ (Fintype.card w.D : ℝ) * Real.log N ≤ realInProof
 
 theorem ValuationSubringLogBoundTEqTEqData.inlInrOneLeIffNeZero (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {N : ℕ} (h : K.NumberFieldCloseLogHeightSetupData N) : K.CardLogCondition N := by
-  obtain ⟨inlInr, hdvd, hlowImpl, differentiableOnEqExp⟩ := h
-  refine ⟨inlInr, ?_, differentiableOnEqExp⟩
+  obtain ⟨inlInr, hdvd, hlowImpl, argumentInProof_397⟩ := h
+  refine ⟨inlInr, ?_, argumentInProof_397⟩
   have hValueNonneg_44 : K.Γ ≠ 0 := by
     rintro hΓ
     rw [hΓ] at hdvd
@@ -66,19 +66,19 @@ theorem ValuationSubringLogBoundTEqTEqData.inlInrOneLeIffNeZero (K : ValuationSu
 theorem ValuationSubringLogBoundTEqTEqData.inlInrLeSelfPow (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {N : κ → ℕ} (h : ∀ α, K.CardLogCondition (N α)) :
     K.U.IntegralIdentityLogCondition N := by
   intro α
-  obtain ⟨inlInr, hlowImpl, differentiableOnEqExp⟩ := h α
+  obtain ⟨inlInr, hlowImpl, argumentInProof_397⟩ := h α
   refine ⟨inlInr, hlowImpl, ?_⟩
   have h1 : (1 : ℝ) ≤ realInProof := by linarith [K.hRealBound]
   have hPowBound_74 : realInProof ≤ realInProof ^ 30 := le_self_pow₀ h1 (by norm_num)
   rw [K.hTEqIdentity.2.2.2.1, K.T_eq]
   linarith
 
-def ValuationSubringLogBoundTEqTEqData.MeasurableConditionAlgebraic (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {ν : Type} (AlgebraicNumbersImpl : ν → ℕ)
+def ValuationSubringLogBoundTEqTEqData.MeasurableConditionAlgebraic (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {ν : Type} (argumentInProof_130 : ν → ℕ)
     (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) : Prop :=
-  (∀ i, MeasurableCondition sc.n (a i) ∧ g.LamCondition (a i) ∧ ∀ m μ, a i m μ ≤ 1) ∧ ∀ γ, K.CardLogCondition (AlgebraicNumbersImpl γ)
+  (∀ i, MeasurableCondition sc.n (a i) ∧ g.LamCondition (a i) ∧ ∀ m μ, a i m μ ≤ 1) ∧ ∀ γ, K.CardLogCondition (argumentInProof_130 γ)
 
 theorem ValuationSubringLogBoundTEqTEqData.tEq_2 (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {N : κ → ℕ} (h : ∀ α, K.NumberFieldCloseLogHeightSetupData (N α)) :
     K.U.IntegralIdentityLogCondition N :=
   K.inlInrLeSelfPow fun α => K.inlInrOneLeIffNeZero (h α)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

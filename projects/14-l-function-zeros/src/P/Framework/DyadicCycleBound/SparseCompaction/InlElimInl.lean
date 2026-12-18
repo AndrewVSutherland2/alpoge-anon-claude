@@ -3,7 +3,7 @@ public import P.Framework.DyadicCycleBound.SparseCompaction.AddGtCard
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -82,7 +82,7 @@ lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {V
     (argRelGt (f := fun z i => z (r2 i)) h' fun i => ⟨r2 i, id, fun _ => rfl⟩)
   let c : (zMod T → (J ⊕ (Q ⊕ P)) × (C ⊕ Kv) → F) → zMod T × J → C → F := fun x o t => x o.1 (.inl o.2, .inl t)
   have H2 := cardGt_7 (q := fun x => (ValuationCondition (c x) ∧ zMod_275 (rangeEqD (Ψ (c x)) (c x))) ∧ ∀ g p r,
-      x g (.inr p, r) = valuationStrictBound (PlaceImpl.aevalIdentity_5 (Ψ (c x)) (toAffinePoint_50 (rangeEqD (Ψ (c x)) (c x)))) (fun o => x o.1 (.inl o.2, r)) (g, p)) H
+      x g (.inr p, r) = valuationStrictBound (Routing.aevalIdentity_5 (Ψ (c x)) (toAffinePoint_50 (rangeEqD (Ψ (c x)) (c x)))) (fun o => x o.1 (.inl o.2, r)) (g, p)) H
     (fun x g mvPolynomialInProof_22 => valuationStrictBound (mvPolynomialEqT (Ψ (c x))) (fun o => x o.1 (.inl o.2, mvPolynomialInProof_22.2)) (g, mvPolynomialInProof_22.1)) ?_
   · rw [show card J' * (card C + card Kv) = card (J' × (C ⊕ Kv)) by simp]
     exact H2
@@ -105,4 +105,4 @@ lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {V
     · have e := hq g (.inl q) r; rw [aevalIdentityIdentity_41] at e; exact e
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

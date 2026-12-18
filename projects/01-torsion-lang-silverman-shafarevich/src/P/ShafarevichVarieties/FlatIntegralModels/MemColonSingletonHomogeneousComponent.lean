@@ -18,7 +18,7 @@ theorem mvPolynomialEqZero {A : Type} [CommRing A] [Nontrivial A] [Algebra k A] 
 theorem natDegreeNeEval {f : MvPolynomial (Fin N) k} (h : f.IsHomogeneous 1) : ∃ a : Fin N → k, ∑ j, a j • X j = f := by
   rwa [← Submodule.mem_span_range_iff_exists_fun, ← homogeneousSubmodule_one_eq_span_X]
 
-theorem coneImpl {I P : Ideal (MvPolynomial (Fin N) k)} [P.IsPrime] (le : I ≤ P) (sat : ∀ f ∈ P, ∀ l, ∃ e, X l ^ e * f ∈ I) {o : Fin N}
+theorem exists_ne_zero_aeval_mem {I P : Ideal (MvPolynomial (Fin N) k)} [P.IsPrime] (le : I ≤ P) (sat : ∀ f ∈ P, ∀ l, ∃ e, X l ^ e * f ∈ I) {o : Fin N}
     (x0 : X o ∉ P) (smImpl : ∀ (L : Type) [Field L] (φ : k →+* L) (x : Fin N → L), x ≠ 0 → (∀ f ∈ I, eval₂ φ x f = 0) →
       ∃ w : Fin r → Fin N → L, ∀ v : Fin N → L, (∀ f ∈ I, ∑ i, eval₂ φ x (pderiv i f) * v i = 0) → v ∈ Submodule.span L (range w))
     (l : Fin (r + 1) → MvPolynomial (Fin N) k) (hl : (l 0).IsHomogeneous 1) :

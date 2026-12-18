@@ -196,7 +196,7 @@ theorem gCondition_11 : GCondition_14 := by
       exact congrFun hDj a
     exact (hLamIffSubmodule _).2 ((hspanImpl (e₁ j)).1 ⟨arithmeticInProof_15, funext hAlgebraMapIdentity_116⟩) i
   obtain ⟨n, δ, hn, hValueIdentityLam, hNormLeD⟩ := valueIdentity_42 S CountGeneralPositionCondition P hξ homogeneousInProof_2 hK C hDerivationEqZero lam hlam
-  have tInProof_3 : S.StepSubmoduleSystemCondition P δ := by
+  have tInProof_3 : S.SatisfiesLogFormRelations P δ := by
     intro mvPolynomialInProof_1020 expInProof_154 D'
     refine lamEqZero_3 mvPolynomialInProof_1020 _ (fun j => hmapImpl _ _ ?_) ((hkerImpl K _).1 (hValueIdentityLam D'))
     exact expInProof_154 (e j) ((hspanImpl (e j)).2 (Submodule.subset_span ⟨j, rfl⟩))
@@ -207,11 +207,11 @@ theorem gCondition_11 : GCondition_14 := by
       have h := congrFun h0 a
       rw [hNormLeD D ((hMeasurableConditionIdentity D).1 hDIdentity_5) a, Pi.zero_apply] at h
       exact (smul_eq_zero.1 h).resolve_left hn.ne'
-    have hValueNeZero_17 := S.spanning K o ξ hξ (D.restrictScalars S.k) hw0
+    have argumentInProof_430 := S.spanning K o ξ hξ (D.restrictScalars S.k) hw0
     refine Derivation.ext fun f => ?_
     have hf : f ∈ IntermediateField.adjoin S.E (Set.range ξ) := hK ▸ IntermediateField.mem_top
     exact FiniteOfAlgebraicIndependentOreTheory.valueEqZero_34 D (S := Set.range ξ)
-      (by rintro _ ⟨l, rfl⟩; exact hValueNeZero_17 l)
+      (by rintro _ ⟨l, rfl⟩; exact argumentInProof_430 l)
       (isAlgebraic_algebraMap (⟨f, hf⟩ : IntermediateField.adjoin S.E (Set.range ξ)))
   have hinf := supportMatrixInfinite S δ D hNeInProof
   obtain ⟨c₀, hc₀⟩ := hinf.nonempty

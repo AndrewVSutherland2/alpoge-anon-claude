@@ -88,11 +88,11 @@ theorem hselfUnfoldHtrans : IsOpenSubmoduleSubmoduleCondition := by
   refine ⟨O ∩ O₁ ∩ (closure (⋃₀ 𝒳))ᶜ, fun τ h => h.1.1,
     (hO.inter withBoundary_2).inter isClosed_closure.isOpen_compl,
     ⟨τ₂, ⟨⟨hHNInProof, hHNInProof_8⟩, fun hc => hHNInProof_12 (hclosed τ₂ hHNInProof_6.1 hc)⟩, hHNInProof_6⟩, ?_⟩
-  rintro τ ⟨⟨⟨-, hNInProof_15⟩, hCardLeG⟩, hXMembership_2⟩ γ hSiegelIdentity
+  rintro τ ⟨⟨⟨-, hNInProof_15⟩, hCardLeG⟩, hXMembership_2⟩ γ argumentInProof_353
   have tendstoAtTop_25 : τ ∈ pNeEval g := hXMembership_2.1
   have hinv : arithmeticActionImpl (γ⁻¹).1 '' submoduleSubmodule 𝔩 τ₀ = submoduleSubmodule 𝔩 τ₀ := by
     by_contra hNeInProof
-    have hArithmeticActionIdentity : τ ∈ arithmeticActionImpl (γ⁻¹).1 '' submoduleSubmodule 𝔩 τ₀ := ⟨_, hSiegelIdentity, invMemInvMulCancelEq hL2 γ tendstoAtTop_25⟩
+    have hArithmeticActionIdentity : τ ∈ arithmeticActionImpl (γ⁻¹).1 '' submoduleSubmodule 𝔩 τ₀ := ⟨_, argumentInProof_353, invMemInvMulCancelEq hL2 γ tendstoAtTop_25⟩
     exact hCardLeG (subset_closure ⟨_, ⟨⟨⟨γ⁻¹, rfl⟩, τ, hArithmeticActionIdentity, hHNInProof_5 ⟨hNInProof_15, tendstoAtTop_25⟩⟩, hNeInProof⟩, hArithmeticActionIdentity⟩)
   calc arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔩 τ₀ = arithmeticActionImpl γ.1 '' (arithmeticActionImpl (γ⁻¹).1 '' submoduleSubmodule 𝔩 τ₀) := by rw [hinv]
     _ = submoduleSubmodule 𝔩 τ₀ := by

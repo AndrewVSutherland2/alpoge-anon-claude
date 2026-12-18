@@ -17,9 +17,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -107,9 +107,9 @@ theorem realBound_7 {realInProof : ℝ} (isOpenInProof_32 : 100 ≤ realInProof)
 
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
   [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν] [DecidableEq ν]
-  {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof}
-  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
-  {I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
+  {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof}
+  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
+  {I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
 
 theorem sumLePow_18 : ∑ α, rangeIoi_2 sc.n (quantitativeInProof_7 K α) ≤ realInProof ^ 2 := by
   calc ∑ α, rangeIoi_2 sc.n (quantitativeInProof_7 K α) ≤ ∑ _α : κ, realInProof := Finset.sum_le_sum fun α _ => rangeIoiBound K α
@@ -117,7 +117,7 @@ theorem sumLePow_18 : ∑ α, rangeIoi_2 sc.n (quantitativeInProof_7 K α) ≤ r
     _ ≤ realInProof * realInProof := mul_le_mul_of_nonneg_right K.card (by linarith [K.hRealBound])
     _ = realInProof ^ 2 := by ring
 
-theorem extendPosTEq {pos' : κ → ν} (Λ' : w.FamImpl sc ν AlgebraicNumbersImpl (PairMemDomUpperData.extendPos pos' σ (quantitativeInProof_7 K)) (sc.T ^ 5)⁻¹)
+theorem extendPosTEq {pos' : κ → ν} (Λ' : w.FamImpl sc ν argumentInProof_130 (PairMemDomUpperData.extendPos pos' σ (quantitativeInProof_7 K)) (sc.T ^ 5)⁻¹)
     (injectivePos_2 : Function.Injective pos') (hX : IsUniformLocal fun t γ => X γ t) (hc : (Fintype.card ν : ℝ) ≤ realInProof ^ 4) :
     |radius (Λ'.mvPolynomialEqAeval X) ^ 2 - ∑ α, rangeIoi_2 sc.n (quantitativeInProof_7 K α)| ≤ realInProof ^ (-146 : ℤ) := by
   have h := Λ'.rangeIoiCard σ (fun γ τ' h => by simp [PairMemDomUpperData.extendPos, h])
@@ -157,9 +157,9 @@ namespace ValuationSubringAlgebraicNumbersNe_2
 
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
   [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν] [DecidableEq ν]
-  {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof}
-  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
-  {I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
+  {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof}
+  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
+  {I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
 
 theorem resLePow : radius (w.resInProof p (Bd.singleInProof Bd.D.c₀)) ^ 2 ≤ realInProof ^ 6 := by
   rw [(SubmoduleMaskElimMaskData.resIdentity_2 w.toSubmoduleMaskElimMaskData p _).2, Bd.singleIdentity_19]
@@ -235,4 +235,4 @@ theorem powBoundInProof_118 : radius (Bd.D.repEqZero Bd.D.Y) ^ 2 ≤ realInProof
 
 end ValuationSubringAlgebraicNumbersNe_2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

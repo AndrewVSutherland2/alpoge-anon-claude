@@ -25,7 +25,7 @@ private lemma idealIdentity_147 {R : Type*} [CommRing R] [IsDomain R]
     let := hf.toField
     exact hp ((Ideal.eq_bot_or_top p).resolve_right hprime.ne_top)
   have carrierInProof_15 : p.height = 1 := IsPrincipalIdealRing.height_eq_one_of_isMaximal p hnfImpl
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact hp (by rw [hπ]; simp)
   have hVMembership_2 : ¬ IsUnit π := fun hu ↦
@@ -46,7 +46,7 @@ private lemma idealIdentity_147 {R : Type*} [CommRing R] [IsDomain R]
       hradImpl ⟨2, Ideal.mem_span_singleton.2 ⟨c, by ring⟩⟩
     obtain ⟨d, hd⟩ := Ideal.mem_span_singleton.1 hmem
     have hcancelImpl : π * c * (π * d) = π * c * 1 := by linear_combination hd.symm
-    exact hVMembership_2 (isUnit_of_dvd_one ⟨d, (mul_left_cancel₀ (mul_ne_zero hValueNeZero hc) hcancelImpl).symm⟩)
+    exact hVMembership_2 (isUnit_of_dvd_one ⟨d, (mul_left_cancel₀ (mul_ne_zero argumentInProof_428 hc) hcancelImpl).symm⟩)
   · exact ⟨1, fun _ ↦ π, ∅, h, hh, by simp, hspanImpl, by simp [carrierInProof_15]⟩
 
 private lemma mem_basicOpen_iff_notMem_asIdeal_primeIdealOf {X : Scheme} {U : X.Opens} (hU : IsAffineOpen U) {x : X}

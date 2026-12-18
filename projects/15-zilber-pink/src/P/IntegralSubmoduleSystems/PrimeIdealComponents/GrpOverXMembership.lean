@@ -22,7 +22,7 @@ theorem matrixIdentity_1246 {O K : Type} [CommRing O] [CommRing K] (f : O →+* 
 theorem resRed_5 (Z : DepSubalgebraEndDegreeDepData B ι R) {κ : Type} [Fintype κ] [DecidableEq κ] (S S' : M.Sub κ) :
     FiniteMassSubmoduleSystem.rank (M := R) (Z.red S ⊔ Z.red S') = B.T.localRank (B.grpOver S ⊔ B.grpOver S') := by
   have h := Z.matrixSub_9 (toidealMvPowerSeries (Matrix.fromCols (1 : Matrix κ κ ℤ) (1 : Matrix κ κ ℤ))) (S.directSum S')
-  rw [Z.polynomialIdentityIdentity_3, B.subInProof_17, B.isoMapOrderIsoEq, matrixIdentity_1246, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.directSumSubmodulesIdentity,
+  rw [Z.polynomialIdentityIdentity_3, B.subInProof_17, B.isoMapOrderIsoEq, matrixIdentity_1246, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.directSumIdentity,
     SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS] at h
   exact h
 

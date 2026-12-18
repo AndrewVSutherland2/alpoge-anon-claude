@@ -31,9 +31,9 @@ theorem onePos_7 (Y : Model k K) (g : Fin s → MvPolynomial (Fin (Y.M + 1)) k)
 
 theorem aevalIdentityOnePos (hFI : CharZeroModelCondition_3) : LangVojtaGenerated := by
   intro k K _ _ _ _ Y n s d g hn hk hg h ⟨htrImpl, m, ω, hind, hreg⟩
-  obtain ⟨G, e, hG, hEvalNeZero, hfin⟩ := aevalIdentity_256 hFI hk Y (onePos_10 Y g hg h) hn htrImpl ω hind
+  obtain ⟨G, e, hG, argumentInProof_412, hfin⟩ := aevalIdentity_256 hFI hk Y (onePos_10 Y g hg h) hn htrImpl ω hind
     fun i O hO => onePos_7 Y g hg h O (hreg i O hO)
-  refine ⟨G * X 0, e + 1, hG.mul (isHomogeneous_X _ _), by simpa [Y.x_zero] using hEvalNeZero, fun F _ _ T hF => ?_⟩
+  refine ⟨G * X 0, e + 1, hG.mul (isHomogeneous_X _ _), by simpa [Y.x_zero] using argumentInProof_412, fun F _ _ T hF => ?_⟩
   let φ : Projectivization F (Fin (Y.M + 1) → F) → Fin (Y.M + 1) → F := fun x j => (x.rep 0)⁻¹ * x.rep j
   have hNeInProof : ∀ x : Projectivization F (Fin (Y.M + 1) → F), aeval x.rep (G * X 0) ≠ 0 →
       x.rep 0 ≠ 0 ∧ aeval x.rep G ≠ 0 := by

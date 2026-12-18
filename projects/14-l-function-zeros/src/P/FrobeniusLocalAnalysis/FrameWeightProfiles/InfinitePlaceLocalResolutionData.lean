@@ -18,7 +18,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem infinitePlaceLocalResolutionData_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem infinitePlaceLocalResolutionData_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
@@ -27,10 +27,10 @@ theorem infinitePlaceLocalResolutionData_3 (hH : QuantitativeImpl.NeZeroMeasurab
       s ≤ E.A → E.g.β ≤ s →
     ∀ f : κ → MvPolynomialSubringCondition L, (∀ k τ j, f k τ j ≤ m) →
       (∀ k k', k ≠ k' → detEqFromCols k = detEqFromCols k' → ∀ τ j, f k τ j ≠ 0 → f k' τ j = 0) →
-      E.S.b (boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)
+      E.S.b (boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb)
             (E.S.isUnitIffEval (E.spanUniv_23 detEqFromCols Θ s X Xb)) ≤
           ∑ b, (E.A : ℝ) * rangeIoi_6 m (Θ b) + s * E.cardLog κ q + E.g.β * (E.Z ^ k)⁻¹ ∧
-        s * E.cardLog κ q - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) (E.S.isUnitIffEval (E.spanUniv_23 detEqFromCols Θ s X Xb)) := by
+        s * E.cardLog κ q - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b (E.shiftedEntropyFiltration detEqFromCols X Xb) (E.S.isUnitIffEval (E.spanUniv_23 detEqFromCols Θ s X Xb)) := by
   intro infinitePlaceInProof k
   obtain ⟨k₁, c₁, h₁⟩ := ArtinLSeries.HUTCardFunTheory.logHeightLeFinrank_3 hH infinitePlaceInProof k
   obtain ⟨k₂, c₂, h₂⟩ := ArtinLSeries.HUTCardFunTheory.finitePlaceLeInfinitePlace hH infinitePlaceInProof k

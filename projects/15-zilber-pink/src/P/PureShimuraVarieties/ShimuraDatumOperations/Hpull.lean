@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.A
 open Matrix Complex PureShimura Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (matrixInProof_34 sym isTranscendenceBasisEqTrdeg AnalyticOnNhdMatrixCondition matrixInProof_35 HsInProof zilberPinkHeightsIdentity castAddNatAdd submoduleInProof_11)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (matrixInProof_34 sym isTranscendenceBasisEqTrdeg AnalyticOnNhdMatrixCondition matrixInProof_35 HsInProof halfPlaneWeight castAddNatAdd submoduleInProof_11)
 open OptimalSubvarieties.UniformizingMaps (cardIdentity_2 matrixCardIdentity)
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus MatrixSubmodulePosIsConnectedData)
 variable {g : MatrixMvPolynomialMatrixZeroLocus} {p q κ : Type} [Fintype p] [DecidableEq p] [Fintype q] [DecidableEq q] [Fintype κ]
@@ -38,12 +38,12 @@ def scaleRootsIffEval (R : MatrixSubmodulePosIsConnectedData g p) (R' : MatrixSu
     obtain ⟨C', c', h2⟩ := R'.matrixEqFinitePlace β h h'
     refine ⟨|C| + |C'|, c + c', fun u hu => ?_⟩
     have k := MonodromyFramework.intermediateFieldInProof_13.powBoundInProof_265 hu
-    have mvPolynomialInProof : (0 : ℝ) ≤ zilberPinkHeightsIdentity u := zero_le_one.trans k
-    have k1Impl : C * zilberPinkHeightsIdentity u ^ c ≤ (|C| + |C'|) * zilberPinkHeightsIdentity u ^ (c + c') := mul_le_mul ((le_abs_self _).trans (le_add_of_nonneg_right (abs_nonneg _)))
+    have mvPolynomialInProof : (0 : ℝ) ≤ halfPlaneWeight u := zero_le_one.trans k
+    have k1Impl : C * halfPlaneWeight u ^ c ≤ (|C| + |C'|) * halfPlaneWeight u ^ (c + c') := mul_le_mul ((le_abs_self _).trans (le_add_of_nonneg_right (abs_nonneg _)))
       (pow_le_pow_right₀ k (Nat.le_add_right _ _)) (by positivity) (by positivity)
-    have k2Impl : C' * zilberPinkHeightsIdentity u ^ c' ≤ (|C| + |C'|) * zilberPinkHeightsIdentity u ^ (c + c') := mul_le_mul ((le_abs_self _).trans (le_add_of_nonneg_left (abs_nonneg _)))
+    have k2Impl : C' * halfPlaneWeight u ^ c' ≤ (|C| + |C'|) * halfPlaneWeight u ^ (c + c') := mul_le_mul ((le_abs_self _).trans (le_add_of_nonneg_left (abs_nonneg _)))
       (pow_le_pow_right₀ k (Nat.le_add_left _ _)) (by positivity) (by positivity)
-    have k3 : |(0 : ℝ)| ≤ (|C| + |C'|) * zilberPinkHeightsIdentity u ^ (c + c') := abs_zero.trans_le (by positivity)
+    have k3 : |(0 : ℝ)| ≤ (|C| + |C'|) * halfPlaneWeight u ^ (c + c') := abs_zero.trans_le (by positivity)
     rw [inv_eq_left_inv ((fromBlocksIdentity_2 (R.H (β u))⁻¹ _ (R'.H (β u))⁻¹ _).trans (by
       rw [nonsing_inv_mul _ (R.pos _ (h' hu)).1.det_pos.ne'.isUnit, nonsing_inv_mul _ (R'.pos _ (h' hu)).1.det_pos.ne'.isUnit,
         fromBlocks_one]))]
@@ -54,7 +54,7 @@ def hpullImpl (ρ : MonodromyFramework.submoduleAddSubmonoid g →* Matrix p p �
     (m : ∀ v ∈ g.X, v ∘ φ ∈ s) (analyticAtGtPolynomial : AnalyticOnNhdMatrixCondition ℝ K s ∧ AnalyticOnNhdMatrixCondition ℝ H s) (pos : ∀ v ∈ s, (H v).PosDef ∧ ∀ w, matrixInProof_35 ℝ H v w = H v * matrixInProof_35 ℝ K v (I • w))
     (inv : ∀ γ, ∀ v ∈ g.X, (cardIdentity_2 (ρ γ))ᵀ * H (MonodromyFramework.submoduleInProof_13 γ v ∘ φ) * cardIdentity_2 (ρ γ) = H (v ∘ φ))
     (matrixEqFinitePlace : ∀ β, AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof s → ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ∀ i j,
-      |H (β u) i j| ≤ C * zilberPinkHeightsIdentity u ^ c ∧ |(H (β u))⁻¹ i j| ≤ C * zilberPinkHeightsIdentity u ^ c) : MatrixSubmodulePosIsConnectedData g p :=
+      |H (β u) i j| ≤ C * halfPlaneWeight u ^ c ∧ |(H (β u))⁻¹ i j| ≤ C * halfPlaneWeight u ^ c) : MatrixSubmodulePosIsConnectedData g p :=
   have a : ∀ {F : (κ → ℂ) → Matrix p p ℝ}, AnalyticOnNhdMatrixCondition ℝ F s → AnalyticOnNhdMatrixCondition ℝ (fun v => F (v ∘ φ)) g.X ∧
       ∀ v ∈ g.X, ∀ w, matrixInProof_35 ℝ (fun v => F (v ∘ φ)) v w = matrixInProof_35 ℝ F (v ∘ φ) (w ∘ φ) := fun h =>
     ⟨fun i j v hvImpl => AnalyticAt.comp (f := fun y : MonodromyFramework.submoduleInProof_9 g => y ∘ φ) (h i j _ (m v hvImpl)) (((continuousLinearMapProj_2 φ).restrictScalars ℝ).analyticAt v),

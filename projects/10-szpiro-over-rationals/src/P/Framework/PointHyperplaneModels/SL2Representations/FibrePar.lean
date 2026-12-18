@@ -17,7 +17,7 @@ structure OnePointFibreZModFibreData (L : OnePoint K → OneCoordFiltration M) (
     ∀ (ω : OnePoint (ZMod p) → ℝ≥0) (w : OnePoint K → ℝ≥0), (∀ v ∈ C, w (onePointEmbedding p v) = ω v) → ∀ s,
       frobeniusLimit p (C.map (onePointEmbedding p)) (fun v => w v • L v ⊞₂ y v) (onePointEmbedding p s) =
         onePointZMod_7 C ω • L (onePointEmbedding p (onePointZMod_14 C ω s)) ⊞₂ frobeniusLimit p (C.map (onePointEmbedding p)) y (onePointEmbedding p s)
-  par : ∀ y ∈ Y, ∀ s s', s ≠ s' → IdealIndRenameBindData (L (onePointEmbedding p s)) (L (onePointEmbedding p s')) y
+  par : ∀ y ∈ Y, ∀ s s', s ≠ s' → ConePairingsCancelAt (L (onePointEmbedding p s)) (L (onePointEmbedding p s')) y
 
 structure IsHomogeneousSubalgebraCondition (L : OnePoint K → OneCoordFiltration M) (Y : Set (OneCoordFiltration M)) (ε : ℝ) : Prop where
   fibre : ∀ (C : Finset (OnePoint (ZMod p))) (y : OnePoint K → OneCoordFiltration M), (∀ v ∈ C, y (onePointEmbedding p v) ∈ Y) →

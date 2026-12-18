@@ -121,7 +121,7 @@ theorem existsCardFactorial_4 (v : ι → Matrix (Fin n) (Fin n) ℤ) (T : Matri
 
 end zetaInProof_13
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {n : ℕ}
 
 def matrixInProof_766 (γ : GL (Fin n) ℤ) : Matrix (Fin n) (Fin n) ℚ := γ.1.map (Int.cast : ℤ → ℚ)
@@ -265,7 +265,7 @@ theorem prodLePow_14 (b : ℕ) (l : List (GL (Fin n) ℤ)) (hl : ∀ g ∈ l, �
           have : (0 : ℤ) ≤ ((n : ℤ) * b + 1) ^ l.length := by positivity
           nlinarith
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section Core
 variable {n : ℕ}
@@ -444,7 +444,7 @@ theorem genRed (F G : ℕ → ℕ) (g : submoduleCompletion F) (hG : ∀ R, case
   obtain ⟨hn, hc⟩ := argumentInProof_2
   have gen := (red D R ⟨containsSpecialLinearLog, ⟨hn, hc⟩, hy⟩).2.2 M basisInProof_18.1 basisInProof_18.2.2
   have castAddInProof_7 : R ≤ F R := yBound_8 g R
-  have hPowLeS_5 : 10 ≤ F R := by unfold ContainsSpecialLinearImpl at containsSpecialLinearLog; omega
+  have hPowLeS_5 : 10 ≤ F R := by unfold IsLarge at containsSpecialLinearLog; omega
   have hnx : D.n ≤ F R := hn.trans castAddInProof_7
   let EvalEvalCondition : Set (PureShimura.memPts D.n) := {γ | γ ∈ D.subMembership M ∧ subringMvPolynomial (F R) γ}
   have hs : ∀ g ∈ EvalEvalCondition, g⁻¹ ∈ EvalEvalCondition := fun g hg =>

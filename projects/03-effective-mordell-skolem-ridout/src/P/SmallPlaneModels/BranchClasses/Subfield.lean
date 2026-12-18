@@ -33,7 +33,7 @@ theorem depthEqMatrix (p : ℕ) [Fact p.Prime] (A : Type) [CommRing A] :
     refine uEqV (funext fun x => ?_) (funext fun x => ?_)
     · simpa [ev] using congrArg toFunCoeff (h x)
     · simpa [ev] using congrArg coeffInProof_5 (h x)
-  let f : A → TruncatedWittVectorCarrier p (SubfieldCarrier p A) := fun a => bombieriLangHeightsAbcStatement (depthInProof_2 p a) (depthInProof_5 p a)
+  let f : A → TruncatedWittVectorCarrier p (SubfieldCarrier p A) := fun a => ofCoeffs (depthInProof_2 p a) (depthInProof_5 p a)
   have hf : ∀ x a, ev x (f a) = trunc (x a) := fun x a =>
     uEqV (by simp [ev, f]) (by simp [ev, f, depthInProof_5])
   refine ⟨{ toFun := f

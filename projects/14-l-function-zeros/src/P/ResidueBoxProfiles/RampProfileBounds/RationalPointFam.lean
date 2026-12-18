@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxProfiles.ShiftedFamilyCores.MulVec
-public import P.ResidueBoxProfiles.ShiftedFamilyCores.RationalPointArtinLSeries
+public import P.ResidueBoxProfiles.ShiftedFamilyCores.IsRatApproximableWeightedFamily
 
 @[expose] public section
 
@@ -22,7 +22,7 @@ variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} {Q Q' : Φ × Fin (
 theorem rationalPointFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) (v : SpecAlgebraicClosureCarrier) (hvImpl : ∀ u : ℤ, v = some u → |u| ≤ 2)
     (c ρ₀ : ℝ≥0) (hc : (c : ℝ) + r + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) (hQ : ∀ α β, 3 ^ r * (r + 1) * (Q' β : ℝ) * sc.T ^ 10 ≤ Q α)
-    (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α) (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α) (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
     FamilyOperations.RationalPointInProof (FamImpl.smul c (evalIdentity_2 Q' v ρ₀ (famZMod ρ₀ J))) (sc.G ^ 4) (sc.G ^ 20) (1 / sc.T) := by
   have hScIdentity_6 := hscImpl
@@ -60,7 +60,7 @@ theorem rationalPointFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residu
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
   have hTotalDegreeLePow : (c : ℝ) ≤ k := by linarith
   have hrk : (r : ℝ) + ρ₀ ≤ k := by linarith
-  have hY := ArtinLSeries.ExistsInfinitePrimesHinnerTheory.rationalPointArtinLSeries hscImpl ρ₀ hrk J hnm
+  have hY := ArtinLSeries.ExistsInfinitePrimesHinnerTheory.isRat_approximable_weightedFamily hscImpl ρ₀ hrk J hnm
   rw [hTBound_2] at hY
   obtain ⟨ω, hω⟩ := ArtinLSeries.ExistsInfinitePrimesHinnerTheory.lBound_5 ((G ^ 18) ^ 140)
   have hCardLeR : ElimBoundHRData (G ^ 18) (G ^ 2) (1 / G ^ 2) :=
@@ -73,7 +73,7 @@ theorem rationalPointFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residu
       elimBound := ⟨ω, hω⟩ }
   have hH : Real.log (∏ α, (Q α : ℝ)) ≤ k ^ 2 := by
     rw [Real.log_prod (fun α _ => by exact_mod_cast (NeZero.ne (Q α)))]
-    calc ∑ α, Real.log (Q α : ℝ) ≤ ∑ _α : Φ × Fin (r + 1), k := Finset.sum_le_sum fun α _ => differentiableOnEqExp α
+    calc ∑ α, Real.log (Q α : ℝ) ≤ ∑ _α : Φ × Fin (r + 1), k := Finset.sum_le_sum fun α _ => argumentInProof_397 α
       _ = N * k := by simp [Finset.sum_const, Finset.card_univ, hXIdentity_2]
       _ ≤ k * k := mul_le_mul_of_nonneg_right hnm hk0Impl
       _ = k ^ 2 := by ring

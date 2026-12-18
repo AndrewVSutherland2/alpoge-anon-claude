@@ -6,8 +6,8 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.B
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast PushLamCondition canonicalHeights_3 EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast PushLamCondition canonicalHeights_3 ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open InvariantKernel (matrixInProof_8)
 open Filter Topology
@@ -41,7 +41,7 @@ theorem minpolySeparable_5 {W A x x' : FlipCondition n ℂ} {P : Polynomial ℂ}
   refine (PerfectField.separable_iff_squarefree.2 (minpoly.algEquiv_eq toLinAlgEquiv' x' ▸ this.minpoly_squarefree)).of_dvd
     (minpoly.dvd _ _ (u.mul_left_eq_zero.1 ?_))
   rw [← (semiconjByPolynomial h _).eq, minpoly.aeval, mul_zero]
-theorem spectrumBound {J} (hJImpl : J ∈ pts L) {g ε : FlipCondition n ℂ} {a : MatrixMvPolynomialCondition n ℂ} (m : g ∈ Algebra.adjoin ℂ {ad L ℂ a}) (h : MvPolynomialIsHomogeneousCondition L g) (u : IsUnit g)
+theorem spectrumBound {J} (hJImpl : J ∈ periodPoints L) {g ε : FlipCondition n ℂ} {a : MatrixMvPolynomialCondition n ℂ} (m : g ∈ Algebra.adjoin ℂ {ad L ℂ a}) (h : MvPolynomialIsHomogeneousCondition L g) (u : IsUnit g)
     (e : ε * ε = ε) (c : Commute ε (ad L ℂ a)) : mvPolynomialXCharpoly (ε * g + (1 - ε)) ≤ mvPolynomialXCharpoly (ε * ad L ℂ a) := by
   obtain _ | n := n
   · exact (spectrumLeN _).trans (Nat.zero_le _)
@@ -173,7 +173,7 @@ theorem addLeM_2 (valuationBound : NormedFieldCharZeroCondition) (log : EncArrCo
 end
 variable {S : EvenAevalIdentityValuationData}
 theorem factorialBoundFactorial_2 (dimInProof_2 : F.LieValuationPrimesCondition) (valuationBound : NormedFieldCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) (submoduleBound_3 : MatrixPrimeCondition) (powMemIdeal : MatrixIsIntegralCondition) (commuteRefl : ValuationConditionLieCondition) (idealMvPolynomial : ValuationPrimesAevalIdentity_2)
-    (extInProof_123 : Ext S → SubmoduleSubalgebraCondition_5 S) : ExtArtinLSeriesCondition_2 S := fun x rk D U₀ s => by
+    (extInProof_123 : Ext S → SubmoduleSubalgebraCondition_5 S) : FrobeniusIntegralityStep S := fun x rk D U₀ s => by
   obtain ⟨r₀, _, r2, factorialBound⟩ := x.prodEqZero.1 D U₀ s
   obtain ⟨c, c', ζ, c0, az, prodEqZero⟩ := x.prodEqZero.2.1 D (topInProof_11 s) r₀ r2
   obtain ⟨c₁, valuationLtOne⟩ := x.ar.2.2.2.1 D

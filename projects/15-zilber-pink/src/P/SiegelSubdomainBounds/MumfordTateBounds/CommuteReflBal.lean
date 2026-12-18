@@ -15,7 +15,7 @@ open SiegelOptimalBounds (E)
 open FixedLocusForms.ModCastBetaReduceTheory (arithmeticActionIff)
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 theorem monotoneInProof_9 (j : ℕ) : Monotone (A j) := by unfold A; exact (ack_mono_right 6).iterate j
-theorem factorialBoundTransEq {R a j k x : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl R) (h : a ≤ E j x) (u : x ≤ A k R) (l : j ≤ 999 := by decide) : a ≤ A (3 + k) R :=
+theorem factorialBoundTransEq {R a j k x : ℕ} (factorialBoundIdentity : IsLarge R) (h : a ≤ E j x) (u : x ≤ A k R) (l : j ≤ 999 := by decide) : a ≤ A (3 + k) R :=
   (submoduleSubfield_2 (factorialBound factorialBoundIdentity) (h.trans (SiegelOptimalBounds.stepIffWIdentityLe j u)) l).trans_eq addIdentity_4
 theorem subMembershipSubgroupOf {D : Dt} {Λ s} (l : Λ ≤ D.subMembership 3) (h : Index D.L D.y₀ Λ s) : InvariantKernel.MatrixZModCondition D Λ s := by
   obtain ⟨-, T, t1, t2⟩ := h
@@ -70,7 +70,7 @@ theorem commuteReflBal (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondit
   replace ex := And.intro (fun a => ex (a := a) le_rfl) fun B' (h : B ≤ B') => And.intro (finsuppAntidiagIffDegree h) fun a => ex (a := a) h
   clear finsuppAntidiagIffDegree r1 cs n0
   generalize A 10 B = R at *
-  have factorialBoundIdentity : ContainsSpecialLinearImpl R := n1.1
+  have factorialBoundIdentity : IsLarge R := n1.1
   obtain ⟨B', b1Impl, comapIffValuation⟩ := convexOnIcc D g m c R n1 c1 q τ q0 fromBlocksIdentity natDegreeEqQ
   obtain ⟨N, inlInr_2, submoduleMatrix, sp⟩ := sep D g m c _ (n1.mono (powIdentity_2 le_rfl)) (comapDistinctCardCarrier c1 (powIdentity_2 le_rfl)) (fractionRingAlgebraMap 0) τ natDegreeEqQ
   replace submoduleMatrix := factorialBoundTransEq factorialBoundIdentity submoduleMatrix le_rfl
@@ -117,7 +117,7 @@ theorem commuteReflBal (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondit
   · obtain ⟨l₂, ex⟩ := ex.2 B₁ l₁
     replace cm : CanonicalModels.subgroupEquiv_3 D (A 10 B₁) y := ⟨cm.1, subringMonoMatrix cm.2 (powIdentity_2 le_rfl)⟩
     generalize A 10 B₁ = R' at l₂ ex cm
-    replace factorialBoundIdentity : ContainsSpecialLinearImpl R' := factorialBoundIdentity.trans l₂
+    replace factorialBoundIdentity : IsLarge R' := factorialBoundIdentity.trans l₂
     obtain ⟨k, k1Impl, k2Impl, -, t, t0, k3⟩ := padicValNatInProof _ _ (val D g m c _ (n1.mono l₂) (comapDistinctCardCarrier c1 l₂) τ natDegreeEqQ y cm)
     replace e1 := e1.trans (monotoneInProof_9 _ l₂)
     replace b2Impl := b2Impl.trans (monotoneInProof_9 _ l₂)

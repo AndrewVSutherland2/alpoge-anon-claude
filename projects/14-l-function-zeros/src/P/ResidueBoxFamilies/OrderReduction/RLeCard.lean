@@ -2,10 +2,10 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsNeZeroLog2
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyOperations.EquivArrowProdEquivProdArrow
 public import P.ResidueBoxFamilies.OrderReduction.AddBound
 
@@ -174,16 +174,16 @@ theorem rLeCard_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     show ResidueFamilyEstimates.oneInProof sc 4 ≤ ResidueFamilyEstimates.oneInProof sc 5
     exact analyticAtBound coefficientNormInProof (by norm_num)
   have ltTransPolynomialIdentityLt : 3 * ResidueFamilyEstimates.oneInProof sc 4 ≤ o₁ sc := mulBoundInProof_472 hT
-  have valuationAlgebraMap_5 : CondSuccCondition (univCard θ s.y) (FamImpl.productSubmodules fun α => (adjoinRange_26 α).toFamImpl)
+  have valuationAlgebraMap_5 : CondSuccCondition (univCard θ s.y) (FamImpl.pi fun α => (adjoinRange_26 α).toFamImpl)
       ((ε + o₁ sc) * Real.sqrt (Fintype.card σ)) := by
     intro X hX
     have h1 := CondSuccCondition.univCard θ s.isOpenMemTarget X hX
-    have h2 : dist ((univCard θ (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.productSubmodules fun α => (adjoinRange_26 α).toFamImpl).Y X) ≤
+    have h2 : dist ((univCard θ (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.pi fun α => (adjoinRange_26 α).toFamImpl).Y X) ≤
         ResidueFamilyEstimates.oneInProof sc 4 * Real.sqrt (Fintype.card σ) := by
       rw [univCardEqFam θ (fun α => (s.ζ α).toFamImpl) X hX, ← hNNRealEqBy]
-      exact (CondSuccCondition.productSubmodules (e := fun _ => ResidueFamilyEstimates.oneInProof sc 4) fun α => hUnivCardEqBy α) X hX
-    have h3 := dist_triangle ((univCard θ s.y).Y X) ((univCard θ (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X)
-      ((FamImpl.productSubmodules fun α => (adjoinRange_26 α).toFamImpl).Y X)
+      exact (CondSuccCondition.pi (e := fun _ => ResidueFamilyEstimates.oneInProof sc 4) fun α => hUnivCardEqBy α) X hX
+    have h3 := dist_triangle ((univCard θ s.y).Y X) ((univCard θ (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X)
+      ((FamImpl.pi fun α => (adjoinRange_26 α).toFamImpl).Y X)
     have h4 : ResidueFamilyEstimates.oneInProof sc 4 * Real.sqrt (Fintype.card σ) ≤ o₁ sc * Real.sqrt (Fintype.card σ) :=
       mul_le_mul_of_nonneg_right hcoImpl (Real.sqrt_nonneg _)
     have e : (ε + o₁ sc) * Real.sqrt (Fintype.card σ) =
@@ -241,7 +241,7 @@ theorem rLeCard_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     have h1 := hca (w := w) (sc := sc) (σ := σ) (q := q) (p := ofApply h η P) (lo := lo) (U := U) (δ := δ) (θ := θ)
       hT cardInProof_130 hU hθ hLogEqBy_206 hLogIdentity_93 s.y hNeZeroBound_2 hfc hδ
     rw [hOfApplyIdentity_22] at h1
-    exact artinLSeriesAct le_rfl (by linarith) h1
+    exact productApprox_mono le_rfl (by linarith) h1
   exact ⟨{ ζ := adjoinRange_26, good := sqrtInProof_58, y := univCard θ s.y, rat := hRationalPointUnivCard, isOpenMemTarget := valuationAlgebraMap_5 }, rfl, hAlgebraMapIffValuation⟩
 
 end ArtinLSeries.BoxShearEstimates

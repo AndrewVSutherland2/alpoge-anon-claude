@@ -22,7 +22,7 @@ section Universal
 variable {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : ℕ} {E : GroupMapIdProjData T t} (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j)
   (σ : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R], ChartAlgebraMapCondition ρ b R → E.Pt R)
   (hσ : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R] (x : ChartAlgebraMapCondition ρ b R),
-    T.RelativeInequalityAt (E.proj (σ b R x)) b x.1)
+    T.HasChartCoords (E.proj (σ b R x)) b x.1)
   (hmapImpl : ∀ (b : Fin (r + 1)) (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]
     (f : R →ₐ[k] S) (x : ChartAlgebraMapCondition ρ b R) (y : ChartAlgebraMapCondition ρ b S), (∀ l, y.1 l = f (x.1 l)) →
     E.map f (σ b R x) = σ b S y)
@@ -31,8 +31,8 @@ include hT in
 private theorem mulEqAeval_8 {b c : Fin (r + 1)} {R : Type} [CommRing R] [Algebra k R] {x : Fin (r + 1) → R}
     (hx : x b = 1 ∧ ∀ i, aeval x (ρ i) = 0) {u : R} (hu : u * x c = 1) :
     (fun l => u * x l) c = 1 ∧ ∀ i, aeval (fun l => u * x l) (ρ i) = 0 := by
-  obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt (hT b) hx.1 hx.2
-  exact T.relativeInequalityAtIff (T.smul (hT c) hP hu)
+  obtain ⟨P, hP⟩ := T.exists_hasChartCoords (hT b) hx.1 hx.2
+  exact T.eq_one_and_aeval_eq_zero (T.smul (hT c) hP hu)
 
 include hT in
 private theorem existsMvPolynomialAeval_3 (b c : Fin (r + 1)) :
@@ -101,9 +101,9 @@ include hT hσ in
 private theorem subEqOfMul_2 {b c : Fin (r + 1)} {R : Type} [CommRing R] [Algebra k R] (x : ChartAlgebraMapCondition ρ b R)
     (y : ChartAlgebraMapCondition ρ c R) (hxy : ∀ l, x.1 l = x.1 c * y.1 l) :
     ∃ s : Fin t → Rˣ, σ b R x - σ c R y = E.submoduleLeSum (.ofMul s) := by
-  obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt (hT b) x.2.1 x.2.2
+  obtain ⟨P, hP⟩ := T.exists_hasChartCoords (hT b) x.2.1 x.2.2
   have hu : y.1 b * x.1 c = 1 := by rw [mul_comm, ← hxy, x.2.1]
-  have hPc : T.RelativeInequalityAt P c y.1 := by
+  have hPc : T.HasChartCoords P c y.1 := by
     have h := T.smul (hT c) hP hu
     convert h using 1
     funext l
@@ -233,29 +233,29 @@ theorem univSup_10 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hE : E.P
         m q.1 q.2.1 q.2.2.1 q.2.2.2) (Finset.mem_univ (b, b', b'', ε))).trans (Nat.le_succ _)⟩
   refine ⟨{
     sec := σ
-    relativeInequalityAtProj := hσ
+    hasChartCoords_proj_sec := hσ
     hSecEqC := hmapImpl
     N := N₁ + M
     H := fun b c ε => X c ^ M * A' b c ε
     hMvPolynomialIdentity := fun b c => ?_
-    relativeInequalityAt_5 := ?_
+    aeval_H_self_eq_one := ?_
     finiteIndexInProof_4 := ?_
-    relativeInequalityAt_14 := ?_ }⟩
+    aeval_H_eq_zero_of_eq_zero := ?_ }⟩
   · rw [hMatrixNeHA_2, ← pow_add, Nat.add_comm M N₁]
   · intro b R _ _ Q x hx ε
-    have hxx : ∀ l, x l = x b * x l := fun l => by rw [(T.relativeInequalityAtIff hx).1, one_mul]
-    obtain ⟨s, hs⟩ := subEqOfMul_2 hT σ hσ ⟨x, T.relativeInequalityAtIff hx⟩ ⟨x, T.relativeInequalityAtIff hx⟩ hxx
+    have hxx : ∀ l, x l = x b * x l := fun l => by rw [(T.eq_one_and_aeval_eq_zero hx).1, one_mul]
+    obtain ⟨s, hs⟩ := subEqOfMul_2 hT σ hσ ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ hxx
     have hs1 : s = 1 := by
       apply Additive.ofMul.injective
       apply E.hInjectiveIdentity
       rw [← hs, sub_self, ofMul_one, map_zero]
-    have e := hA' b b ε R ⟨x, T.relativeInequalityAtIff hx⟩ ⟨x, T.relativeInequalityAtIff hx⟩ hxx s hs
+    have e := hA' b b ε R ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ hxx s hs
     dsimp only at e
-    rw [map_mul, map_pow, aeval_X, e, hs1, oneIdentity_470, (T.relativeInequalityAtIff hx).1]
+    rw [map_mul, map_pow, aeval_X, e, hs1, oneIdentity_470, (T.eq_one_and_aeval_eq_zero hx).1]
     simp
   · intro b b' R _ _ Q x x' hx hx' s hs b'' ε
     have hxx : ∀ l, x l = x b' * x' l := fun l => congrFun (T.hXIdentity hx hx') l
-    have e := hm b b' b'' ε R ⟨x, T.relativeInequalityAtIff hx⟩ ⟨x', T.relativeInequalityAtIff hx'⟩ hxx s hs
+    have e := hm b b' b'' ε R ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ ⟨x', T.eq_one_and_aeval_eq_zero hx'⟩ hxx s hs
     dsimp only at e
     have e' : x b'' ^ M * (aeval x (A' b b'' ε) - x b' ^ N₁ * aeval x' (A' b' b'' ε) * secInProof s ε) = 0 := by
       rw [← Nat.sub_add_cancel (monicInProof_38 b b' b'' ε), pow_add, mul_assoc, e, mul_zero]

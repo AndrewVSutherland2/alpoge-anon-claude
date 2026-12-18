@@ -1,20 +1,20 @@
 import P.TranscendenceValuations.ValuationHeightBounds.OverAlgebraicClosure
 import P.ShafarevichVarieties.EffectiveVarietyCounts.CharZeroIsTranscendenceBasis
 import P.TranscendenceValuations.EffectiveIdealMembership.UniformCmpCondition
-import P.TranscendenceValuations.CurvePlaces.Points
+import P.TranscendenceValuations.CurvePlaces.PluricanonicalBirational2
 
 set_option autoImplicit false
 noncomputable section
 namespace UniformPoints
 open MvPolynomial IntermediateField Set GT Module
-open UniformBounds (CharZeroCondition_5 IsAlgClosedCharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt TwoFamGenSymData IsTranscendenceBasisValuation IooCarrierCondition DifferentiableOnIccCondition ratFuncSubmodule subringInProof NumberFieldHeightOneSpectrum ht submoduleInProof_153)
+open UniformBounds (CharZeroCondition_5 IsAlgClosedCharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPow TwoFamGenSymData IsTranscendenceBasisValuation IooCarrierCondition DifferentiableOnIccCondition ratFuncSubmodule subringInProof NumberFieldHeightOneSpectrum ht submoduleInProof_153)
 open SmoothHypersurfaces.EffectiveFormImpl (affineHeightIdeal)
 open ValuationHeightToolkit (colLeSpan Over)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 open DynamicalSetting (AlgebraicClosureCarrier)
 open EffectiveDefinability.subalgebraInProof_5
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable (k : Type) {K ι : Type} (σ : Type) [Field k] [Field K] [Algebra k K] [Fintype ι]
 def submoduleInProof_49 (ξ : ι → K) : Prop := ∀ q : ι → k, colLeSpan k ξ ≤ colLeSpan k q → ∃ J : σ → ι, ∀ w : ι → k, (∀ F ∈ colLeSpan k ξ, ∑ i, w i * eval q (pderiv i F) = 0) → w ∘ J = 0 → w = 0
 def subringInProof_5 (x : ι → K) : Prop := ∀ b, x b ≠ 0 ∧ submoduleInProof_49 k σ fun l => x l / x b
@@ -24,8 +24,8 @@ def SubringUnivCondition (O : ValuationSubring K) (y : σ → K) : Prop := (∀ 
 variable {k} (D : σ → Derivation k K K)
 def VoImpl (s l : ℕ) (x : ι → K) (u : K) : Prop := 0 < l ∧ u ≠ 0 ∧ TwoFamGenSymData D l (fun O => (ht x O)⁻¹) u ∧ ∀ b > 0, finrank k (ratFuncSubmodule D (l * b)) ≤ (s * b) ^ card σ
 def ValuationSubringRelativeInequality (c : ℕ) (x : ι → K) : Prop := ∀ m > 0, ∃ g ≠ 0, TwoFamGenSymData D m (fun O => ht x O ^ c) g
-def singleIdentityLeD (l : ℕ) (O : ValuationSubring K) (π : K) : Prop := ∀ j, ∀ t ∈ ratFuncSubmodule D (l * j), RelativeInequalityAt D O (l * j) t (O.valuation π ^ j)
-end uniformMordellCountSharpEqRoot
+def singleIdentityLeD (l : ℕ) (O : ValuationSubring K) (π : K) : Prop := ∀ j, ∀ t ∈ ratFuncSubmodule D (l * j), BoundedByJacobianPow D O (l * j) t (O.valuation π ^ j)
+end Auxiliary
 def IsTranscendenceBasisSubringCondition (s : ℕ) (p : ∀ (k K σ : Type) [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ], (σ → Derivation k K K) → ∀ M, (Fin M → K) → ℕ → Prop) : Prop :=
   FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => IsAlgClosed k → Nonempty σ → ∀ M ≤ s, ∀ (x : Fin M → K) l u, 1 ∈ range x → adjoin k (range x) = ⊤ → subringInProof_5 k σ x → ValuationSubmonoidCondition k s x → VoImpl D s l x u → ValuationSubringRelativeInequality D s x → p k K σ D M x l
 def FinrankConditionDimCondition (p : ∀ (k K σ ι : Type) [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] [Fintype ι], (σ → Derivation k K K) → (ι → K) → Prop) : Prop :=
@@ -38,10 +38,10 @@ def IsTranscendenceBasisValuation_2 : Prop := FinrankConditionDimCondition fun k
   IsTranscendenceBasisValuation k O u i → (∀ j ≠ i, u j ∈ range ξ) → SubringUnivCondition k O (ξ ∘ J)
 def AdjoinRangeCondition_3 : Prop := FinrankConditionDimCondition fun k K σ _ _ _ _ _ _ _ _ ξ => ∀ Δ ∈ Algebra.adjoin k (range ξ), ∀ a, let p := fun O : ValuationSubring K => (∀ l, ξ l ∈ O) ∧ O.valuation Δ = 1 ∧ a ∉ O
   (∃ O, Over k O ∧ p O) → ∃ (O : _) (u : σ → K) (i : σ), IsTranscendenceBasisValuation k O u i ∧ (∀ j ≠ i, u j ∈ range ξ) ∧ p O
-def OverEvalCondition_2 : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ O (y : σ → K), Over k O → SubringUnivCondition k O y → evalInProof D y ≠ 0 ∧ (∀ m g γ, RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D y) ^ m) ∧
+def OverEvalCondition_2 : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ O (y : σ → K), Over k O → SubringUnivCondition k O y → evalInProof D y ≠ 0 ∧ (∀ m g γ, BoundedByJacobianPow D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D y) ^ m) ∧
   ∀ π, IooCarrierCondition O π → ∀ p ≠ (0 : MvPolynomial σ k), O.valuation π ^ p.totalDegree ≤ O.valuation (aeval y p)
 def SubringSpanBoundCondition : Prop := FinrankConditionDimCondition fun k _ σ ι _ _ _ _ _ _ D x => IsAlgClosed k → 1 ∈ range x → subringInProof_5 k σ x → (∀ O b, RangeIsAlgClosedCondition k x σ O b → ∃ J : σ → ι, SubringUnivCondition k O fun a => x (J a) / x b) ∧
-  ∀ m g, (∀ O b, RangeIsAlgClosedCondition k x σ O b → RelativeInequalityAt D O m g 1) → g ∈ ratFuncSubmodule D m
+  ∀ m g, (∀ O b, RangeIsAlgClosedCondition k x σ O b → BoundedByJacobianPow D O m g 1) → g ∈ ratFuncSubmodule D m
 def ValuationSubringOverCondition (b : ℕ) {n : ℕ} (P : MvPolynomial (Fin (n + 1)) ℂ) : Prop := ∃ M ≤ b, ∃ (A : Fin (M + 1) → MvPolynomial (Fin (n + 1)) ℂ) (Q : Option (Fin (n + 1)) → MvPolynomial (Fin (M + 1)) ℂ)
   (F : Fin (M + 1) → Fin b → MvPolynomial (Fin (M + 1)) ℂ), (∀ i, (A i).totalDegree ≤ b) ∧ (∀ o, (Q o).totalDegree ≤ b) ∧ (∀ c l, (F c l).totalDegree ≤ b) ∧
   let im := fun z c q => eval z P = 0 ∧ eval z (A c) ≠ 0 ∧ ∀ i, eval z (A c) * q i = eval z (A i)
@@ -80,9 +80,9 @@ def ComputableTrdegCondition : Prop := ∃ f : ℕ → ℕ → ℕ, Computable�
 def TrdegGeneralTypeCondition_2 : Prop := ComputableGeneralTypeCondition → NumberFieldSubalgebraCondition_3 → ComputableTrdegCondition
 def SubringSubCondition : Prop := affineHeightIdeal fun n m => 0 < m ∧ CharZeroCondition_5 fun k K _ _ _ => NumberFieldHeightOneSpectrum k K → Algebra.trdeg k K ≤ n → GeneralType k K → subringInProof k K m
 def SubringCondition_7 : Prop := ComputableTrdegCondition → SubringSubCondition
-def GeneralPositionCountCondition : Prop := SubringSubCondition → IntermediateFieldEncardCondition → IdealMvPolynomialBaseDenData → GeneralPositionImpl.SubComapBoundInfLeDepData
-def CountGeneralPositionCondition : Prop := SubringSubCondition → UniformlyEncardCondition_3 → UniformlyEncardCondition_2 → CountImpl → GeneralPositionImpl.PointsImpl
-def logBound_19 : Prop := SubringSubCondition → HyperbolicImpl → IsAlgClosedAlgebraMapCondition → NumberFieldLogHeightCondition → GeneralPositionImpl.HyperbolicUniformPointsCondition
+def GeneralPositionCountCondition : Prop := SubringSubCondition → IntermediateFieldEncardCondition → IdealMvPolynomialBaseDenData → PointBoundStatements.SubComapBoundInfLeDepData
+def CountGeneralPositionCondition : Prop := SubringSubCondition → UniformlyEncardCondition_3 → UniformlyEncardCondition_2 → CountImpl → PointBoundStatements.ComputablePointBounds
+def logBound_19 : Prop := SubringSubCondition → HyperbolicImpl → IsAlgClosedAlgebraMapCondition → NumberFieldLogHeightCondition → PointBoundStatements.HyperbolicUniformPointsCondition
 theorem existsLogCard (tb : IsAlgClosedRangeCondition) (gam : CardValuationCondition) (emb : IsAlgClosedAlgCondition) (fix : CharZeroIsAlgClosedCondition) (co : SubmoduleSizeNumberFieldCondition) (rc : MvPolynomialIrreducibleCondition_3) (coeffIffRange : MvPolynomialIrreducibleCondition_2) (submoduleInProof_2 : IdealSpanCondition_12) (finrankIdentity_2 : IdealSpanCondition_10) (lc : CardCondition_49) (normedFieldEqNorm : CardTrdegCondition) (lq : TrdegGeneralTypeCondition_3) (cl : ComputableGeneralTypeCondition) (st : TrdegGeneralTypeCondition_2)
     (le : SubringCondition_7) : SubringSubCondition := le (st cl (lq normedFieldEqNorm (lc (submoduleInProof_2 rc coeffIffRange) finrankIdentity_2 (co tb gam emb fix))))
 end UniformPoints

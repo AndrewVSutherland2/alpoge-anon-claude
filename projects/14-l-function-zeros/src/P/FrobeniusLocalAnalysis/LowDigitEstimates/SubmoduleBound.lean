@@ -26,7 +26,7 @@ theorem submoduleBound_51 (E : LocalResolutionData L) {μ : Type} [Fintype μ] [
     by_contra hn
     simp only [not_exists, not_and, not_le] at hn
     apply h
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
     have ha := hn j (Finset.mem_univ _)

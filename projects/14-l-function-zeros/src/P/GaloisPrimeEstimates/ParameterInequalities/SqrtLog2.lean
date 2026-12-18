@@ -18,7 +18,7 @@ import P.Framework.SubmoduleSystems.L2Filtrations.IsClosedMembership
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -182,7 +182,7 @@ theorem PairMemDomUpperData.sqrtLog_3 (w : PairMemDomUpperData L) {ω : TotalDeg
         have : S⁻¹ ^ 20 ≤ S⁻¹ := pow_le_of_le_one hInvPosIdentity_3.le (by linarith) (by norm_num)
         linarith
       have hd := w.derivationInProof.distLeCard P (htP P hP).1 (ϱ := S) (fun α m μ => (htP P hP).2.1 α m μ) (hE P hP).1 hInfinitePlaceIdentity
-        inlInProof_57 hτ1 (fun α => by have := ZeroFreeHalfPlane.Field.QuantitativeImpl.addBound_168 w (hE P hP) hEImpl α; linarith)
+        inlInProof_57 hτ1 (fun α => by have := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.addBound_168 w (hE P hP) hEImpl α; linarith)
       have hLogNonneg : 0 ≤ (n : ℝ) * Real.log P := mul_nonneg (Nat.cast_nonneg _)
         (Real.log_nonneg (by exact_mod_cast (P.2.one_lt.le)))
       have hk := mulLePow_5 hS inlInProof_57 le_rfl hLogNonneg (htP P hP).2.2.1
@@ -208,4 +208,4 @@ theorem PairMemDomUpperData.sqrtLog_3 (w : PairMemDomUpperData L) {ω : TotalDeg
       simp only [hq, not_false_eq_true, if_true]
       linarith [hg P]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

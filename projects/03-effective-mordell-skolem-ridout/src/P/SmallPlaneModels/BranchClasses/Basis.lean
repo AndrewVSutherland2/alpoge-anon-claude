@@ -117,7 +117,7 @@ private theorem powEqSubring_4 {K : Type} [Field K] {siImpl sj subringInProof_24
 
 theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.subfieldEqMatrix (h : P.LeadingDenominatorCondition b c c' e) (he : 0 < e) (C : CoreCommRingAlgebraCoreData b x)
     {i j : BranchCarrier s.σ.g} {m : ℕ} (hm : i.1.1 * m + j.1.1 = p + 1) :
-    C.subfieldInProof_25 i j m = (P.mapRingHomNum b c e x.matrixInProof_168).valueImpl
+    C.subfieldInProof_25 i j m = (P.mapRingHomNum b c e x.matrixInProof_168).traceResidue
       ((P.basisInProof_2 b c i j m (p + 1)).map (mapRingHom x.existsPresheafStalk)) (p + 1) := by
   classical
   have hG : (b.kerEqIdeal c).Monic := DepTauCardDepData.monicInProof b.core c

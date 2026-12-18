@@ -44,7 +44,7 @@ theorem coreIdentity (a : σ → ℕ → ℝ → ℝ≥0) (E : σ → MixedSampl
   rw [spanIdentity_135]
   congr 1
   funext α
-  simp [PairMemDomUpperData.coneImpl, hP]
+  simp [PairMemDomUpperData.localDigitFiltration, hP]
 
 theorem addIdentity_18 {a b : σ → ℕ → ℝ → ℝ≥0} (ha : ∀ α, MeasurableCondition n (a α)) (hb : ∀ α, MeasurableCondition n (b α))
     {E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun o α => E α o) :

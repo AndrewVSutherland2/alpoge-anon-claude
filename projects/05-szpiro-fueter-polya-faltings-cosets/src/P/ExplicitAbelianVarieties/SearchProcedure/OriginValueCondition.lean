@@ -84,21 +84,21 @@ theorem SpecCommRingCatCondition.condIffInjectiveInjective {Z : Finset (DepSubal
   obtain ⟨S, rfl⟩ := S.toFinite.exists_finset_coe
   exact ⟨S, l.zero, l.double, l.intermediateFieldAlgebraicNumbers, l.forward, l.backward⟩
 
-theorem ExplicitConstantsFormImpl.injectiveExplicitConstantsForm : Function.Injective (ExplicitConstantsFormImpl.encodableEncode (n := n)) := by
+theorem EncodedEquations.injectiveExplicitConstantsForm : Function.Injective (EncodedEquations.encodableEncode (n := n)) := by
   intro x y e
   obtain ⟨a, b⟩ := Prod.ext_iff.1 (Encodable.encode_injective e)
   exact Prod.ext (List.ofFn_injective.list_map a)
     ((List.ofFn_injective.prodMap Function.injective_id).list_map.list_map b)
 
-theorem sMembership_10 {S : Finset (Finset (ExplicitConstantsFormImpl n))} (h : S.Nonempty) : explicitConstantsForm_2 S ∈ S := by
+theorem sMembership_10 {S : Finset (Finset (EncodedEquations n))} (h : S.Nonempty) : explicitConstantsForm_2 S ∈ S := by
   obtain ⟨o, ho, least⟩ := S.exists_min_image (fun o => ∑ x ∈ o, 2 ^ x.encodableEncode) h
-  have sum (a : Finset (ExplicitConstantsFormImpl n)) : ∑ i ∈ a.image ExplicitConstantsFormImpl.encodableEncode, 2 ^ i = ∑ x ∈ a, 2 ^ x.encodableEncode :=
-    Finset.sum_image ExplicitConstantsFormImpl.injectiveExplicitConstantsForm.injOn
+  have sum (a : Finset (EncodedEquations n)) : ∑ i ∈ a.image EncodedEquations.encodableEncode, 2 ^ i = ∑ x ∈ a, 2 ^ x.encodableEncode :=
+    Finset.sum_image EncodedEquations.injectiveExplicitConstantsForm.injOn
   rwa [explicitConstantsForm_2, Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_filter.2 ⟨ho, least⟩, fun a ha =>
     ?_⟩,
     Finset.singleton_biUnion]
   rw [Finset.mem_filter] at ha
-  exact Finset.image_injective ExplicitConstantsFormImpl.injectiveExplicitConstantsForm (Finset.geomSum_injective le_rfl
+  exact Finset.image_injective EncodedEquations.injectiveExplicitConstantsForm (Finset.geomSum_injective le_rfl
     ((sum a).trans (((ha.2 o ho).antisymm (least a ha.1)).trans (sum o).symm)))
 
 end ExplicitAbelianVarieties.AbelianVarietyEnumeration

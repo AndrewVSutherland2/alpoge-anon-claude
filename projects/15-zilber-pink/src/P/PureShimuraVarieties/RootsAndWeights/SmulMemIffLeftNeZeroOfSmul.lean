@@ -37,7 +37,7 @@ variable {s : K.Sc} {x y : ℂ} {v w : MatrixMvPolynomialCondition n ℂ}
 theorem up {i : ℕ} (h : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 i) x) (l : i ≤ j := by omega) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) x := subringMono h (s.up l)
 theorem evalGtIdentity (h : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) x) (h' : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) y) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 1)) (x * y) := subringMono (subringCard_2 h h' (starIdentity (s.factorialBoundIdentity j))) (s.mulEqDiagonal j 4)
 theorem natDegreeNeEval_2 (h : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) x) (h' : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) y) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 1)) (x + y) := subringMono (subringCard_3 h h' (starIdentity (s.factorialBoundIdentity j))) (s.mulEqDiagonal j 4)
-variable (c : MatrixDerivationCondition L (s.mvPolynomialInProof_3 0))
+variable (c : Small L (s.mvPolynomialInProof_3 0))
 include c
 theorem vandermondeGtDet (h : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) (h' : submoduleInProof_32 (s.mvPolynomialInProof_3 j) w) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 2)) (∑ k, v k * w k) :=
   subringMono (sumMembership_3 (((Finset.card_fin n).trans_le c.1).trans s.up) fun k _ => evalGtIdentity (h k) (h' k)) (s.mulEqDiagonal _ 4)
@@ -46,7 +46,7 @@ theorem mulBoundInProof (h : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) 
   exact vandermondeGtDet c h fun k => up (subringInProof_14 (c.2 k p q) (starIdentity (s.factorialBoundIdentity 0)))
 theorem sBImpl (h : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) (h' : submoduleInProof_32 (s.mvPolynomialInProof_3 j) w) : submoduleInProof_32 (s.mvPolynomialInProof_3 (j + 4)) (B L v w) := fun p => vandermondeGtDet c (mulBoundInProof c h p) fun k => up (h' k)
 end
-theorem fin (h : WithTopCondition F G) (b : ContainsSpecialLinearImpl R) (j : ℕ) (l : j ≤ 99 := by omega) : (monoMvPolynomial h.1 b).mvPolynomialInProof_3 j ≤ G R := ((monoMvPolynomial h.1 b).up l).trans (h.2 R)
+theorem fin (h : WithTopCondition F G) (b : IsLarge R) (j : ℕ) (l : j ≤ 99 := by omega) : (monoMvPolynomial h.1 b).mvPolynomialInProof_3 j ≤ G R := ((monoMvPolynomial h.1 b).up l).trans (h.2 R)
 
 theorem zeroMemCard (h : WithTopCondition F G) (lin : CardCondition_2 F) (zModIdentity_9 : GenNeBotCondition F) : SubmoduleCenCondition_2 G := fun D R 𝔱 y l x E ⟨b, c⟩ a z u m w => by
   have x0 : x ≠ 0 := fun e => m (e ▸ zero_mem _)

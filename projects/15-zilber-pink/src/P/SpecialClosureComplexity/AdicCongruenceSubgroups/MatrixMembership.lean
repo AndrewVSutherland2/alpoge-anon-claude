@@ -76,26 +76,26 @@ theorem matrixMembership_30 [PureShimuraBounds.T.Sc] (polynomialIdentityLog : Ma
   replace rangeInProof_5 := valGtBound rangeInProof_5 u1
   replace matrixInProof_969 := valGtBound matrixInProof_969 u1
   replace b0Impl := valGtBound b0Impl u1
-  have constantZeroImpl : 0 < B := one_pos.trans_le b1Impl
+  have argumentInProof_141 : 0 < B := one_pos.trans_le b1Impl
   have fin : ∀ {x y t : ℝ} {X : FlipCondition D.n ℂ} {Y : Matrix (Fin D.n) (Fin κ.D₁.n) ℂ} {Y' : FlipCondition κ.D₁.n ℂ}, matrixInProof_25 (τ.v l).toVal x X →
       matrixInProof_25 (τ.v l).toVal y (Y * Y') → 0 ≤ x → 0 ≤ y → x * y * B ≤ t * B ^ 8 →
       (τ.v l).ν (X * Y * Y' * κ.b.J.map σ).trace * (B ^ 8)⁻¹ ≤ t := fun a b p q w => by
     rw [mul_inv_le_iff₀ (by positivity), Matrix.mul_assoc _ _ (_ : FlipCondition κ.D₁.n ℂ)]
-    exact (traceLeR ((a.mul b p q).mul rangeInProof_5 (by positivity) constantZeroImpl.le) (by positivity)).trans w
-  refine ⟨fin ((((matrixInProof_966.mul matrixInProof_969 constantZeroImpl.le constantZeroImpl.le).mul (valGtBound G₁ wittVector) (by positivity) (by positivity)).mul rangeInProof_5 (by positivity) constantZeroImpl.le).mul b0Impl
-    (by positivity) constantZeroImpl.le) (matrixInProof_969.mul (valGtBound G₂ wittVector) constantZeroImpl.le (by positivity)) (by positivity) (by positivity) (le_of_eq (by ring)),
+    exact (traceLeR ((a.mul b p q).mul rangeInProof_5 (by positivity) argumentInProof_141.le) (by positivity)).trans w
+  refine ⟨fin ((((matrixInProof_966.mul matrixInProof_969 argumentInProof_141.le argumentInProof_141.le).mul (valGtBound G₁ wittVector) (by positivity) (by positivity)).mul rangeInProof_5 (by positivity) argumentInProof_141.le).mul b0Impl
+    (by positivity) argumentInProof_141.le) (matrixInProof_969.mul (valGtBound G₂ wittVector) argumentInProof_141.le (by positivity)) (by positivity) (by positivity) (le_of_eq (by ring)),
     fun nb => ?_⟩
   obtain ⟨o₁, o₂, -⟩ := prodEqZero.off σ nb
   replace W₁ := valGtBound (W₁ o₁) primrecGtUnpair
   replace W₂ := valGtBound (W₂ o₁) primrecGtUnpair
-  have X := matrixInProof_966.mul W₁ constantZeroImpl.le constantZeroImpl.le
+  have X := matrixInProof_966.mul W₁ argumentInProof_141.le argumentInProof_141.le
   rw [← Matrix.mul_assoc] at X
-  refine ⟨fin ((X.mul rangeInProof_5 (by positivity) constantZeroImpl.le).mul b0Impl (by positivity) constantZeroImpl.le) W₂ (by positivity) constantZeroImpl.le
+  refine ⟨fin ((X.mul rangeInProof_5 (by positivity) argumentInProof_141.le).mul b0Impl (by positivity) argumentInProof_141.le) W₂ (by positivity) argumentInProof_141.le
     (le_of_eq_of_le (by ring) ((pow_le_pow_right₀ b1Impl (show 6 ≤ 8 by norm_num)).trans_eq (one_mul _).symm)), fun elimMono => ?_⟩
   have tendstoGtAtTop := (τ.pl l hl).2.2.2.1.le
   replace o₂ := o₂ fun z m => elimMono z (le_sup_left (a := s.L) m)
   rw [aIdentity_26 σ (s.rtImpl.2.1.pr j).2.2.1 fun z m => elimMono z (le_sup_right (a := s.L) m)] at matrixInProof_966 ⊢
-  refine fin (x := B * (B ^ 4 * max (τ.r l) A⁻¹)) (fun p k => ?_) W₂ (by positivity) constantZeroImpl.le
+  refine fin (x := B * (B ^ 4 * max (τ.r l) A⁻¹)) (fun p k => ?_) W₂ (by positivity) argumentInProof_141.le
     (le_of_eq_of_le (by ring) (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ b1Impl (show 7 ≤ 8 by norm_num)) (by positivity)))
   have hw := τ.evalEqSuccAbove.w.1
   have := small b1Impl tendstoGtAtTop (t := A⁻¹) (by positivity) (inv_le_one_of_one_le₀ A1) (o₂ ▸ jp.mulIdentity_162 _) (o₂ ▸ jp.mulIdentity_250 _)

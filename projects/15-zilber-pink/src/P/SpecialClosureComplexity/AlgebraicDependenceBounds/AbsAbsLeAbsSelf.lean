@@ -5,7 +5,7 @@ namespace PureShimuraBounds.ContainsSpecialLinearCardCondition_7
 variable {R j k : ℕ} {f : ℝ → ℝ} {P : ℕ → Prop}
 theorem natDegreeEqQ (h : ∃ c ≤ A j R, P c) (e : j ≤ k := by decide) : ∃ c ≤ A k R, P c := h.imp fun _ p => ⟨ValInvImpTheory.up p.1 e, p.2⟩
 theorem filterInProof_4 (h : ∃ c ≤ A j (A k R), P c) : ∃ c ≤ A (j + k) R, P c := ValInvImpTheory.addIdentity_4 ▸ h
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
 theorem p3Impl : PbImpl (A j R) fun _ => 3 := existsIsUnitFactorial_2 B (a := 3) (ValInvImpTheory.coeffEqSupport B (by decide))
 theorem degreeOfEqMinpoly {a : ℝ} (h : |a| ≤ R) : PbImpl (A j R) fun _ => |a| := fun x p =>

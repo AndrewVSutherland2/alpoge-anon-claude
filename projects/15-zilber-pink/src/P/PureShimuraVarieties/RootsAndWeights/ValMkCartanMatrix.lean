@@ -775,7 +775,7 @@ theorem valueEqZero_1103 (μ : Fin 8 → ℤ) (h : TwoNegCondition_2 E₈ μ) : 
       have t0 := this 0; have t1 := this 1; have t2 := this 2; have t3Impl := this 3
       have univPiFinset := this 4; have ltOfLeOfNeSubAddCancel := this 5; have powBoundInProof_10 := this 6; have submoduleIffSubalgebra := this 7
       have d0 := hdom 0; have d1 := hdom 1; have d2 := hdom 2; have d3 := hdom 3
-      have mulLePow := hdom 4; have valuationIdentity_8 := hdom 5; have valueEqZero_18 := hdom 6; have hPrimrecGtZip := hdom 7
+      have mulLePow := hdom 4; have valuationIdentity_8 := hdom 5; have argumentInProof_441 := hdom 6; have hPrimrecGtZip := hdom 7
       rw [abs_le] at t0 t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 submoduleIffSubalgebra r
       simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero] at r
       simp at r
@@ -815,7 +815,7 @@ open CartanMatrix
 theorem matrixCondition_81 (hD : MatrixCartanMatrixCondition)
     (hB : ∀ N, 0 < N → ∀ 𝓜 : Set (Fin N → ℤ), (∀ μ ∈ 𝓜, TwoNegCondition_2 (B N) μ) → Ab (B N) 𝓜)
     (hC : ∀ N, 0 < N → ∀ 𝓜 : Set (Fin N → ℤ), (∀ μ ∈ 𝓜, TwoNegCondition_2 (C N) μ) → Ab (C N) 𝓜) : MatrixCondition_9 := by
-  intro r M 𝓜 hM constructionInProof ⟨valueNeZero_2, hμ0, hNeInProof⟩
+  intro r M 𝓜 hM constructionInProof ⟨argumentInProof_443, hμ0, hNeInProof⟩
   cases r with
   | zero => exact absurd (funext fun i => i.elim0) hNeInProof
   | succ k =>
@@ -836,7 +836,7 @@ theorem matrixCondition_81 (hD : MatrixCartanMatrixCondition)
         (∀ μ, TwoNegCondition_2 X μ → μ = 0) → False := by
       intro s X e he hX
       apply hNeInProof
-      have h0 := hX _ (push X e (pull X e he) valueNeZero_2 (constructionInProof valueNeZero_2 hμ0))
+      have h0 := hX _ (push X e (pull X e he) argumentInProof_443 (constructionInProof argumentInProof_443 hμ0))
       funext a; simpa using congrFun h0 (e a)
     rcases hD k M hM with ⟨e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩ | ⟨h3, e, he⟩ | h6Impl | h7 | ⟨e, he⟩ | ⟨e, he⟩ | ⟨e, he⟩
     · exact Or.inl (differentiableOnIdentity _ e he (aTransposeDotProduct _ (by omega)))

@@ -4,14 +4,14 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace regCanon_2
 
 theorem multiplicativeIdentity_23 (γ : Γ) (h : γ ≠ 0) :
-    γ = ((Multiplicative.ofAdd (toLex (logLeNatAbs γ, -primrecSucc γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+    γ = ((Multiplicative.ofAdd (toLex (logSize γ, -ord γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe,
+  simp only [logSize, ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe,
     neg_neg]
   rfl
 
@@ -21,29 +21,29 @@ theorem multiplicativeIff (a b : ℤ) :
   rw [WithZero.coe_le_coe, Multiplicative.ofAdd_le, Prod.Lex.toLex_le_toLex]
   simp
 
-theorem primrecSuccIdentity {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : primrecSucc (γ * δ) = primrecSucc γ + primrecSucc δ := by
+theorem primrecSuccIdentity {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : ord (γ * δ) = ord γ + ord δ := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp hγ
   obtain ⟨b, rfl⟩ := WithZero.ne_zero_iff_exists.mp hδ
   rw [← WithZero.coe_mul]
-  simp only [primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
+  simp only [ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
   change -(ofLex (Multiplicative.toAdd a + Multiplicative.toAdd b)).2 = _
   simp only [ofLex_add, Prod.snd_add]
   ring
 
-theorem normRightCongrRight : primrecSucc (1 : Γ) = 0 := by
-  simp only [primrecSucc, one_ne_zero, ↓reduceDIte]
+theorem normRightCongrRight : ord (1 : Γ) = 0 := by
+  simp only [ord, one_ne_zero, ↓reduceDIte]
   rfl
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem multiplicativeIdentity_32 {u : Valuation F Γ} (hu : PlaceImpl K u) {g : F} (hg : g ≠ 0) :
-    u g = ((Multiplicative.ofAdd (toLex ((0 : ℝ), -primrecSucc (u g))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+    u g = ((Multiplicative.ofAdd (toLex ((0 : ℝ), -ord (u g))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   have h := multiplicativeIdentity_23 (u g) ((Valuation.ne_zero_iff u).mpr hg)
   rwa [hu.1 g] at h
 
 theorem powBoundInProof_53 {u : Valuation F Γ} (hu : PlaceImpl K u) {g h : F} (hg : g ≠ 0) (hh : h ≠ 0) :
-    u g ≤ u h ↔ primrecSucc (u h) ≤ primrecSucc (u g) := by
+    u g ≤ u h ↔ ord (u h) ≤ ord (u g) := by
   have e1 := multiplicativeIdentity_32 hu hg
   have e2 := multiplicativeIdentity_32 hu hh
   constructor
@@ -66,14 +66,14 @@ theorem algebraMapLeOne_29 {u : Valuation F Γ} (hu : PlaceImpl K u) (c : K) : u
   · rw [algebraMapEqOne_17 hu hc]
 
 theorem primrecSuccIff_11 {u : Valuation F Γ} (hu : PlaceImpl K u) {g : F} (hg : g ≠ 0) :
-    u g < 1 ↔ 0 < primrecSucc (u g) := by
-  have h2 : u 1 ≤ u g ↔ primrecSucc (u g) ≤ primrecSucc (u 1) := powBoundInProof_53 hu one_ne_zero hg
+    u g < 1 ↔ 0 < ord (u g) := by
+  have h2 : u 1 ≤ u g ↔ ord (u g) ≤ ord (u 1) := powBoundInProof_53 hu one_ne_zero hg
   rw [map_one, normRightCongrRight] at h2
   rw [← not_le, h2]
   omega
 
 theorem primrecSuccIdentity_6 {u : Valuation F Γ} {g h : F} (hg : g ≠ 0) (hh : h ≠ 0) :
-    primrecSucc (u (g * h)) = primrecSucc (u g) + primrecSucc (u h) := by
+    ord (u (g * h)) = ord (u g) + ord (u h) := by
   rw [map_mul, primrecSuccIdentity ((Valuation.ne_zero_iff u).mpr hg) ((Valuation.ne_zero_iff u).mpr hh)]
 
 end
@@ -289,15 +289,15 @@ variable {D : Derivation K F F} {α : K} {x y : F}
 theorem pEqZero_29 (P Q f : K[X]) (c : K) (hQ : Q ≠ 0) (hf : f.natDegree = 3)
     (h : P ^ 2 * f = C c * Q ^ 2) : P = 0 := by
   by_contra hP
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h0
     rw [h0, natDegree_zero] at hf
     omega
   have hL : (P ^ 2 * f).natDegree = 2 * P.natDegree + 3 := by
-    rw [natDegree_mul (pow_ne_zero _ hP) rEqZero, natDegree_pow, hf]
+    rw [natDegree_mul (pow_ne_zero _ hP) argumentInProof_438, natDegree_pow, hf]
   by_cases hc : c = 0
   · rw [hc, C_0, zero_mul] at h
-    exact mul_ne_zero (pow_ne_zero _ hP) rEqZero h
+    exact mul_ne_zero (pow_ne_zero _ hP) argumentInProof_438 h
   · have hR : (C c * Q ^ 2).natDegree = 2 * Q.natDegree := by
       rw [natDegree_C_mul hc, natDegree_pow]
     rw [h, hR] at hL
@@ -427,7 +427,7 @@ variable {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem chartImpl {u : Valuation F Γ} (hu : PlaceImpl K u) (D : Derivation K F F) {p q π : F}
     {p0 q0 : K} (hplImpl : u (p - algebraMap K F p0) < 1) (algebraMapInProof_162 : u (q - algebraMap K F q0) < 1)
-    (hValueNeZero : π ≠ 0) (hπ : u π < 1) {S1 T1 S2Impl T2Impl : F}
+    (argumentInProof_428 : π ≠ 0) (hπ : u π < 1) {S1 T1 S2Impl T2Impl : F}
     (hS1 : S1 ∈ Algebra.adjoin K {p, q}) (coefficientNormInProof : T1 ∈ Algebra.adjoin K {p, q})
     (hS2 : S2Impl ∈ Algebra.adjoin K {p, q}) (hT2Impl : T2Impl ∈ Algebra.adjoin K {p, q})
     (hu1 : u S1 = 1) (hu2 : u S2Impl = 1)
@@ -461,12 +461,12 @@ theorem chartImpl {u : Valuation F Γ} (hu : PlaceImpl K u) (D : Derivation K F 
       S1 * S2Impl, mul_mem hS1 hS2, by rw [map_mul, hu1, hu2, one_mul], ?_⟩
     rw [map_zero, zero_add]
     linear_combination (A * S2Impl) * h1 + (B * S1) * h2
-  have subgroupZMod_3 : ∀ b ∈ Algebra.adjoin K {p, q}, b ≠ 0 → 0 ≤ primrecSucc (u b) := fun b hb hb0Impl => by
+  have subgroupZMod_3 : ∀ b ∈ Algebra.adjoin K {p, q}, b ≠ 0 → 0 ≤ ord (u b) := fun b hb hb0Impl => by
     have h := (powBoundInProof_53 hu hb0Impl one_ne_zero).mp (by rw [map_one]; exact hle b hb)
     rwa [map_one, normRightCongrRight] at h
-  have hPrimrecSuccIdentity_13 : 0 < primrecSucc (u π) := (primrecSuccIff_11 hu hValueNeZero).mp hπ
+  have hPrimrecSuccIdentity_13 : 0 < ord (u π) := (primrecSuccIff_11 hu argumentInProof_428).mp hπ
   have hdesc : ∀ n : ℕ, ∀ a ∈ Algebra.adjoin K {p, q}, ∀ b ∈ Algebra.adjoin K {p, q}, b ≠ 0 →
-      primrecSucc (u b) ≤ n → u (a / b) ≤ 1 →
+      ord (u b) ≤ n → u (a / b) ≤ 1 →
       ∃ a' ∈ Algebra.adjoin K {p, q}, ∃ s ∈ Algebra.adjoin K {p, q}, u s = 1 ∧ a / b = a' / s := by
     intro n
     induction n with
@@ -497,11 +497,11 @@ theorem chartImpl {u : Valuation F Γ} (hu : PlaceImpl K u) (D : Derivation K F 
         intro h; rw [h, map_zero] at hHmonoIdentity_2; exact zero_ne_one hHmonoIdentity_2
       have heq : a / b = (a' * s) / (s' * b') := by
         rw [div_eq_div_iff hb0Impl (mul_ne_zero hFinitePlaceIdentity_2 hMaxEqLeMaxRight)]
-        apply mul_left_cancel₀ hValueNeZero
+        apply mul_left_cancel₀ argumentInProof_428
         linear_combination (π * b') * hasImpl - (π * a') * hbs
-      have hPrimrecSuccIdentity_50 : primrecSucc (u b) = primrecSucc (u π) + primrecSucc (u b') := by
-        have := congrArg (fun z => primrecSucc (u z)) hbs
-        rw [primrecSuccIdentity_6 hb0Impl hs0, primrecSuccIdentity_6 hValueNeZero hMaxEqLeMaxRight, hus, normRightCongrRight, add_zero] at this
+      have hPrimrecSuccIdentity_50 : ord (u b) = ord (u π) + ord (u b') := by
+        have := congrArg (fun z => ord (u z)) hbs
+        rw [primrecSuccIdentity_6 hb0Impl hs0, primrecSuccIdentity_6 argumentInProof_428 hMaxEqLeMaxRight, hus, normRightCongrRight, add_zero] at this
         exact this
       rw [heq]
       refine ih (a' * s) (mul_mem ha' hs) (s' * b') (mul_mem hs' hb') (mul_ne_zero hFinitePlaceIdentity_2 hMaxEqLeMaxRight)
@@ -514,7 +514,7 @@ theorem chartImpl {u : Valuation F Γ} (hu : PlaceImpl K u) (D : Derivation K F 
   · rw [hb0Impl, div_zero, map_zero, map_zero]
     exact zero_le
   obtain ⟨a', ha', s, hs, hus, he⟩ :=
-    hdesc (primrecSucc (u b)).toNat a ha b hb hb0Impl (by have := subgroupZMod_3 b hb hb0Impl; omega) hg
+    hdesc (ord (u b)).toNat a ha b hb hb0Impl (by have := subgroupZMod_3 b hb hb0Impl; omega) hg
   have hs0 : s ≠ 0 := by
     intro h; rw [h, map_zero] at hus; exact zero_ne_one hus
   rw [he, Derivation.leibniz_div, smul_eq_mul, smul_eq_mul, smul_eq_mul, map_mul]
@@ -529,8 +529,8 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem primrecSuccIff_55 {u : Valuation F Γ} (hu : PlaceImpl K u) {g : F} (hg : g ≠ 0) :
-    1 < u g ↔ primrecSucc (u g) < 0 := by
-  have h2 : u g ≤ u 1 ↔ primrecSucc (u 1) ≤ primrecSucc (u g) := powBoundInProof_53 hu hg one_ne_zero
+    1 < u g ↔ ord (u g) < 0 := by
+  have h2 : u g ≤ u 1 ↔ ord (u 1) ≤ ord (u g) := powBoundInProof_53 hu hg one_ne_zero
   rw [map_one, normRightCongrRight] at h2
   rw [← not_le, h2]
   omega
@@ -618,7 +618,7 @@ theorem mulStrictBound_43 {u : Valuation F Γ} (hu : PlaceImpl K u) (hd : Number
   have hx0 : x ≠ 0 := by
     rintro rfl; rw [map_zero] at hx; exact absurd hx (not_lt.mpr zero_le)
   have hs0 : y⁻¹ ≠ 0 := inv_ne_zero hy0
-  have hPrimrecSuccIdentity_12 : 0 < primrecSucc (u y⁻¹) := by
+  have hPrimrecSuccIdentity_12 : 0 < ord (u y⁻¹) := by
     have h1 := primrecSuccIdentity_6 (u := u) hs0 hy0
     rw [inv_mul_cancel₀ hy0, map_one, normRightCongrRight] at h1
     have := (primrecSuccIff_55 hu hy0).mp hy
@@ -628,7 +628,7 @@ theorem mulStrictBound_43 {u : Valuation F Γ} (hu : PlaceImpl K u) (hd : Number
   have ht0Impl : x * y⁻¹ ≠ 0 := mul_ne_zero hx0 hs0
   by_contra ht
   push Not at ht
-  have hPrimrecSuccEqZero_12 : primrecSucc (u (x * y⁻¹)) ≤ 0 := by
+  have hPrimrecSuccEqZero_12 : ord (u (x * y⁻¹)) ≤ 0 := by
     have := (powBoundInProof_53 hu one_ne_zero ht0Impl).mp (by rwa [map_one])
     rwa [map_one, normRightCongrRight] at this
   have e : x * y⁻¹ * (x * y⁻¹) * x = 1 + algebraMap K F α * (x * y⁻¹) + y⁻¹ := by
@@ -904,9 +904,9 @@ theorem monotoneValuationIdentity : Monotone valuationIdentity_5 := by
   rw [Multiplicative.ofAdd_le, Prod.Lex.toLex_le_toLex]
   exact Or.inr ⟨rfl, h⟩
 
-theorem primrecSuccEqMultiplicative_2 (a : Multiplicative ℤ) : primrecSucc ((valuationIdentity_5 a : Multiplicative (ℝ ×ₗ ℤ)) : Γ) =
+theorem primrecSuccEqMultiplicative_2 (a : Multiplicative ℤ) : ord ((valuationIdentity_5 a : Multiplicative (ℝ ×ₗ ℤ)) : Γ) =
     -Multiplicative.toAdd a := by
-  simp only [primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
+  simp only [ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
   rfl
 
 section
@@ -919,15 +919,15 @@ theorem placeWithZero_2 (v : Valuation F (WithZero (Multiplicative ℤ)))
   · intro g
     rw [Valuation.map_apply]
     rcases eq_or_ne (v g) 0 with h | h
-    · rw [h, map_zero]; simp [logLeNatAbs]
+    · rw [h, map_zero]; simp [logSize]
     · obtain ⟨a, ha⟩ := WithZero.ne_zero_iff_exists.mp h
       rw [← ha, WithZero.map'_coe]
-      simp only [logLeNatAbs, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
+      simp only [logSize, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
       rfl
   · intro c
     rw [Valuation.map_apply]
     rcases eq_or_ne c 0 with h | h
-    · rw [h, map_zero, map_zero, map_zero]; simp [primrecSucc]
+    · rw [h, map_zero, map_zero, map_zero]; simp [ord]
     · rw [hvImpl c h, map_one]; exact normRightCongrRight
 
 theorem withZeroLtOne_2 (v : Valuation F (WithZero (Multiplicative ℤ)))

@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubPurePureData
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 import P.Framework.GaussianModels.StepRankIntegrals.StepGt
 
 @[expose] public section
@@ -27,7 +27,7 @@ theorem L2Filtration.stepIdentityEq_4 {L : Type*} [CompleteRankLattice L] (y y' 
 namespace ClosedSubmoduleSystem
 variable {T : ClosedSubmoduleSystem} {ι : Type} [Fintype ι] {S S' : T.Sub ι}
 
-private theorem SubSubConditionCondition.isomorphicImpl {s : Set (T.Sub ι)} (h : T.SubSubConditionCondition s S) (h' : T.SubSubConditionCondition s S') : S = S' :=
+private theorem SubSubConditionCondition.unique {s : Set (T.Sub ι)} (h : T.SubSubConditionCondition s S) (h' : T.SubSubConditionCondition s S') : S = S' :=
   le_antisymm (h.2.2 S' h'.1 h'.2.1) (h'.2.2 S h.1 h.2.1)
 
 private theorem addIdentity_78 (hS : S ∈ T.L ι) (hS' : S' ∈ T.L ι) :
@@ -95,11 +95,11 @@ theorem existsMassSub (y : M.F) : ∃ n ∈ T.L Unit, b.RangeStepCondition_3 y n
 
 theorem RangeStepCondition_3.zModIff (h : b.RangeStepCondition_3 y n) : n ∈ T.L Unit :=
   let ⟨_, mem, h', _⟩ := b.existsMassSub hm y
-  ClosedSubmoduleSystem.SubSubConditionCondition.isomorphicImpl h' h ▸ mem
+  ClosedSubmoduleSystem.SubSubConditionCondition.unique h' h ▸ mem
 
 theorem RangeStepCondition_3.integralIdentity (h : b.RangeStepCondition_3 y n) : T.toLatticeSystem.logIndex n = y.firstMoment :=
   let ⟨_, _, h', integralIdentity⟩ := b.existsMassSub hm y
-  ClosedSubmoduleSystem.SubSubConditionCondition.isomorphicImpl h' h ▸ integralIdentity
+  ClosedSubmoduleSystem.SubSubConditionCondition.unique h' h ▸ integralIdentity
 
 theorem RangeStepCondition_3.stepLeAntisymm (h : b.RangeStepCondition_3 y n) : b.RangeStepCondition_3 (y ⊔ 0) (n ⊔ T.o) := by
   have zero := stepInProof_7 (b := b) hm

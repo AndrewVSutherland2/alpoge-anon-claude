@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.BinaryFormValueBounds.ArithmeticRothCondition
+public import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamNu
 
 @[expose] public section
 

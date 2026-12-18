@@ -21,7 +21,7 @@ theorem trdegIdentity (τ : Pt g) (q p : idealMvPowerSeries_2 g → ℝ) : Theta
     ex (-subringIdentity (J (Fin g) ℤ) (fderivEqZero q) (fderivEqZero p) / 2) * intermediateFieldInProof_2 τ (fderivEqZero p + fderivEqZero q) := by
   rw [ThetaFunctions.subringInProof_7, intermediateFieldIdentity_9, addIdentity_951, ← subringIdentityIdentity_247, ThetaFunctions.eeImpl, ex, ofReal_div, ofReal_ofNat]
 
-theorem inrLeCard (l1 : coefficientNormImpl) : oneBound_21 := by
+theorem inrLeCard (l1 : ComplexStructureFacts) : oneBound_21 := by
   refine fun g τ h => ⟨?_, fun q w => ?_⟩
   · rw [funext (intermediateFieldIdentity_9 τ)]
     exact (intermediateFieldInProof_46 h).1.comp (by unfold fderivEqZero; fun_prop)
@@ -62,7 +62,7 @@ theorem inrLeCard (l1 : coefficientNormImpl) : oneBound_21 := by
 theorem expPiMulIEq (n : ℤ) : ex (n / 2) = 1 ∨ ex (n / 2) = -1 :=
   mul_self_eq_one_iff.1 (by rw [← addEqMul, add_halves, mulEqPow])
 
-theorem jSquaredOneApply (l1 : coefficientNormImpl) (base : SubringBaseCondition) (d1 : oneBound_21) : StdIntermediateFieldCondition := by
+theorem jSquaredOneApply (l1 : ComplexStructureFacts) (base : SubringBaseCondition) (d1 : oneBound_21) : StdIntermediateFieldCondition := by
   refine fun g => ⟨⟨by simp [J_squared], ?_⟩, fun τ h => ?_⟩
   · rintro (i | i) (j | j) <;> simp [J, one_apply] <;> split_ifs <;> simp
   have val : ∀ y : idealMvPowerSeries_2 g → ℚ, intermediateFieldInProof_9 τ (fun i => (y i : ℝ)) = polynomialMvPolynomial τ y := fun y => by simp [intermediateFieldInProof_9, polynomialMvPolynomial]

@@ -1,6 +1,6 @@
 module
-public import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules2
-public import P.Framework.DyadicCycleBound.EqualityGadgets.RelativeInequalityAt
+public import P.Framework.DyadicCycleBound.SumProductFormulas.Pi2
+public import P.Framework.DyadicCycleBound.EqualityGadgets.LeveledTensorClass
 
 @[expose] public section
 
@@ -104,7 +104,7 @@ lemma SubmoduleElimCondition_2.submoduleFrame_4 {Q D K V Z : Type} [Fintype Q] [
     · rintro rfl (j | j) (j' | j') hjj <;>
         simp only [Sum.elim_inl, Sum.elim_inr, (e2 x hx _).2] at hjj ⊢ <;> rw [hjj]
 
-lemma SubmoduleElimCondition_2.evalDistinctElim [Fintype μ] (h : SubmoduleElimCondition_2 TwoFamGenSymData s g) (hG : submoduleInProof_4 s' fun x (_ : Unit) => adjoinEqTop (TwoFamGenSymData x)) :
+lemma SubmoduleElimCondition_2.indicator_mul [Fintype μ] (h : SubmoduleElimCondition_2 TwoFamGenSymData s g) (hG : submoduleInProof_4 s' fun x (_ : Unit) => adjoinEqTop (TwoFamGenSymData x)) :
     submoduleInProof_4 (1 + (s' + (10 * s + 10 * card μ))) fun x k => adjoinEqTop (TwoFamGenSymData x) * g x k := by
   obtain ⟨Φ, hΦ, he⟩ := h
   have H := submoduleInProof_4.use (hG.supportEqAlgebraMap (Sum.inl : ι → ι ⊕ μ))

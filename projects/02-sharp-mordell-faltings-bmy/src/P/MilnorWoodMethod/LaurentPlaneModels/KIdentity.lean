@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {k d : ℕ} {u : ComputableIrreducibleCondition k d} {Δ : MvPolynomial (Fin 1) ℂ}
 

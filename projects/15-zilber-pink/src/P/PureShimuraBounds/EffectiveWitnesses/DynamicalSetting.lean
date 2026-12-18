@@ -1,6 +1,6 @@
 import P.IntegralShimuraModels.AutomorphicGradedModel.SubringSubCondition
 import P.IntegralShimuraModels.IntegralExpansions.UniformBounds
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SubmoduleConditionCondition
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.FixesCentralizer
 import P.PureShimuraVarieties.AdelicGaloisAction.GeneralPosition
 import P.IntegralShimuraModels.IntegralAffineCharts.PadicAlgClCompletion
 import P.IntegralShimuraModels.IntegralAffineCharts.MatrixSubmoduleMatrixCondition
@@ -56,7 +56,7 @@ def SubalgebraCastCondition : Prop := subringMvPowerSeries_9 fun _ c 𝔱 R => �
 def ValuationSubringTranscendental : Prop := ∀ D R, mvPowerSeries_3 D R → (∃ c, D.FiniteDimensionalStarCondition c ∧ MvPolynomialMatrixCondition ℝ (F R) c) ∧ (Top.CastAddCondition D → ∃ 𝔱, KerIsOfFinAddOrderRangeKerData D D.y₀ 𝔱 (F R))
 def IsAlgebraicSubringCondition_2 : Prop := ∀ D R e, mvPowerSeries_3 D R → GaloisActionOnPoints.SubmoduleSpanCondition_4 D e → (∀ i j, IsAlgebraicSubringCondition (F R) (e i j : ℂ)) ∧ ∃ (k : ℕ) (a : Fin k → ℂ) (Y : Fin k → FlipCondition D.n ℤ),
   (∀ i, IsAlgebraicSubringCondition (F R) (a i)) ∧ (∀ i x, Y i * ad D.L ℤ x = ad D.L ℤ x * Y i) ∧ e.map Complex.ofReal = ∑ i, a i • idealEqFinrank (isAlgebraicIff (Y i))
-def SubfieldSubringCondition : Prop := subringMvPowerSeries_9 fun _ c 𝔱 R => ∃ d ≤ F R, 0 < d ∧ hRBoundIdentity.GeneralPositionImpl c 𝔱 d
+def SubfieldSubringCondition : Prop := subringMvPowerSeries_9 fun _ c 𝔱 R => ∃ d ≤ F R, 0 < d ∧ hRBoundIdentity.ContainsScaledLattice c 𝔱 d
 def LieMvPolynomialCondition_4 : Prop := CharZeroCondition_7 fun _ m R => Ab (F R) fun _ V => IntegralAffineCharts.aLeCard.mvPolynomialInProof_6 m V
 def PtsTailGtCondition : Prop := SubgroupConditionCondition S fun D C R => ∀ k : ℕ, (∀ i, D.subringInProof_4 3 k fun y => C.θ 3 y i) → ∀ (σ : ℂ ≃+* ℂ) x x' x'' u u'' α β, (∀ a ∈ existsSingle_2 (F R), σ a = a) →
   D.subsemiringDep D α → D.subsemiringDep D β → C.SrcTgtCoreConditionToRData σ x x' u → C.SrcTgtCoreConditionToRData σ (algebraicIndependentEqZero α x) x'' u'' → SrcSubMembershipConstSrcData u u'' α β → ∀ i j,
@@ -95,7 +95,7 @@ def IsHomogeneousAevalCondition : Prop := SubgroupSubmoduleDepCondition S fun _ 
   (∀ j, DimFinrankCondition v 𝔱 M (ρ.e (ρ.J (j.cast o.can.2), 1)) (o.mat (δ j)) ∧ ∀ N ∈ T.Op, (N.subgroupOf m.Γ).Normal →
     (∀ γ ∈ N, γ ∈ m.Γ → (δ j)⁻¹ * γ * δ j ∈ m.Γ) → p ∣ N.relIndex m.Γ) →
   ∃ Δ' ≤ Δ, ∃ 𝒦 𝒥, NumberFieldValuationCondition_2.subgroupInProof_4 m.Γ Δ' 𝒦 𝒥 δ ∧ ∀ j, HeckeFrobenius.subringInProof m (m.Γ ⊓ 𝒥 j) ∧ ¬ p ∣ (m.Γ ⊓ 𝒥 j).relIndex m.Γ
-def DynamicalSettingImpl : Prop := SubgroupSubmoduleDepCondition S fun D _ _ M _ o m R => BsImpl (F R) fun r _ => MatrixSubmoduleCondition (F r) D.y₀ o m M r
+def HeckeOrbitDenseModP : Prop := SubgroupSubmoduleDepCondition S fun D _ _ M _ o m R => BsImpl (F R) fun r _ => MatrixSubmoduleCondition (F r) D.y₀ o m M r
 
 def SubmoduleCompletionCoprimeCondition : Prop := EvalElimCondition_2 S fun D _ M T o m R => (∀ r N U, ∃ Δ Δ', HeckeFrobenius.submoduleCompletion o (EqvCenCondition D r N) Δ ∧ HeckeFrobenius.submoduleCompletion o (CenMatrixCondition r N U) Δ') ∧ (Bp (F R) fun p v => ∀ N j : ℕ,
     N.Coprime p → ∃ A, SubalgebraCondition_5 v o (M * N) j A ∧ HeckeFrobenius.subringInProof m A ∧ (j = 0 → N ∈ ActValidCondition D.n p → ¬ p ∣ A.relIndex m.Γ) ∧
@@ -148,7 +148,7 @@ def SubmoduleCondition_11 : Prop := subringMvPowerSeries_9 fun D c 𝔱 R => ∃
   DimFinrankCondition v 𝔱 m (Complex.I • comapIdentity c) δ → algebraicIndependentEqZero δ c = c ∧ ∀ (s : DepTauCardDepData) E (k : FlipCondition s.N v.V), Frame s c E → E * idealEqFinrank δ₀ = k.map (↑) * E →
     ∃ g : FlipCondition s.N v.V, (p : ℂ) • (E * idealEqFinrank δ) = (diagonal (fun a => (p : v.V) ^ (2 - s.w a : ℕ)) * g).map (↑) * E
 def MvPolynomialAevalCondition_5 : Prop := submoduleDep_5 S fun D 𝔱 _ o m x R => ∀ ε, ProjectiveVarietiesCondition_3 (S.C D) o m ε → ∀ (s : DepTauCardDepData) l (H : PureShimura.SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) μ N₀ K
-  (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), SubalgebraStdCondition_2 s H μ → MatrixDerivationCondition s.L R → ∀ (p : ℕ) [Fact p.Prime], F R < p →
+  (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), SubalgebraStdCondition_2 s H μ → Small s.L R → ∀ (p : ℕ) [Fact p.Prime], F R < p →
     ∀ (v : valuationSubringInProof p) r m₀ δ, SubgroupValuationSubringCoprimePhi (S.C D) 𝔱 o m x v K r m₀ δ → ∀ 𝒜, matrixInProof_3.FamImpl v (S.C D) s H 𝒜 𝒢 r (3 * m₀) (o.pr x) 𝔱 o m ε.symm →
       ∃ Φ, matrixInProof_3.BoundMaxOfFnData v (S.C D) s H 𝒜 Φ (o.pr x) (o.mat δ)
 

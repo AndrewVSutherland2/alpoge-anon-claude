@@ -77,9 +77,9 @@ private theorem preimageIdentity_5 {M : ℕ} {F G : subalgebraOpens g} (op : sub
     ∃ S : Finset (subalgebraOpens g), (∀ H ∈ S, H ∈ subalgebraSubalgebraOpens g M) ∧
       ∀ Γ : ContDiffOnContDiffOnOpensPermData g M, ∃ H ∈ S, Γ.preimageImpl H = op F G := by
   classical
-  obtain ⟨SmoothHypersurfacesImpl, modMonomialInProof, hF⟩ := hF
-  obtain ⟨ProjectiveVarietiesImpl, hSLeSubmoduleCompletion, hG⟩ := hG
-  refine ⟨(SmoothHypersurfacesImpl ×ˢ ProjectiveVarietiesImpl).image fun p => op p.1 p.2, fun H hH => ?_, fun Γ => ?_⟩
+  obtain ⟨argumentInProof_158, modMonomialInProof, hF⟩ := hF
+  obtain ⟨argumentInProof_153, hSLeSubmoduleCompletion, hG⟩ := hG
+  refine ⟨(argumentInProof_158 ×ˢ argumentInProof_153).image fun p => op p.1 p.2, fun H hH => ?_, fun Γ => ?_⟩
   · obtain ⟨⟨A, B⟩, hp, rfl⟩ := Finset.mem_image.1 hH
     obtain ⟨hA, hB⟩ := Finset.mem_product.1 hp
     exact hopImpl A B (modMonomialInProof A hA) (hSLeSubmoduleCompletion B hB)
@@ -120,8 +120,8 @@ theorem preimageEqF {M : ℕ} {F : subalgebraOpens g} (hF : F ∈ subalgebraSuba
   · intro F G hF hG hpF resInProof_17
     exact preimageIdentity_5 (· * ·) (fun _ _ => mul_mem) (fun Γ => map_mul Γ.preimageImpl) hpF resInProof_17
   · intro F hF hpF f i
-    obtain ⟨SmoothHypersurfacesImpl, modMonomialInProof, flatAlgebraMap⟩ := hpF
-    refine preimageEqF_4 ((Finset.univ ×ˢ SmoothHypersurfacesImpl).image fun p : Frame g M × subalgebraOpens g =>
+    obtain ⟨argumentInProof_158, modMonomialInProof, flatAlgebraMap⟩ := hpF
+    refine preimageEqF_4 ((Finset.univ ×ˢ argumentInProof_158).image fun p : Frame g M × subalgebraOpens g =>
       subalgebraOpens_5 (Function.update (fun s => expInProof_5 M (p.1 s)) i p.2)) ?_ fun Γ => ?_
     · intro H hH
       obtain ⟨⟨f', G⟩, hp, rfl⟩ := Finset.mem_image.1 hH

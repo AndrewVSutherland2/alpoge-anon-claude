@@ -45,7 +45,7 @@ theorem monoLeRfl_12 (g : submoduleCompletion F) (en : SubalgebraAddSubgroupCond
   rw [powIdentity_714, powIdentity_714] at q4Impl
   exact ⟨q1Impl.mono (xLePow_2 g (by omega)) le_rfl, q4Impl.mono (xLePow_2 g h) le_rfl fun _ _ _ _ u => u⟩
 
-theorem szpiro (F : ℕ → ℕ) : MatCondition F := fun g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap H => by
+theorem form_bounds_of_stepwise (F : ℕ → ℕ) : MatCondition F := fun g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap H => by
   rw [powLeAck_3]
   exact monoLeRfl_12 g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap H 99 rfl (by norm_num) (by norm_num)
 

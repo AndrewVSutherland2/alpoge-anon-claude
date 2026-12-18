@@ -5,7 +5,7 @@ section
 
 noncomputable section
 namespace ExplicitBounds.CountingFieldsBounds.TowerConstants
-open Arithmetic Arithmetic.V Polynomial _root_.AbcStatement Arithmetic.V.EffectiveForm ArootsToFinsetCardLeTheory TowerFiveExponentialsConstant
+open Arithmetic Arithmetic.V Polynomial _root_.AbcStatement Arithmetic.V.EffectiveForm ArootsToFinsetCardLeTheory FiveExponentialsConstantDominates
 
 namespace TowerCondition_11
 

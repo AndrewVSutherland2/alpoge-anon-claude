@@ -14,14 +14,14 @@ def ValuationConditionCardCondition (G : ℕ → ℕ) (k : ℕ) (P : (ℕ → �
 
 variable {G : ℕ → ℕ}
 
-theorem liftInProof_14 (hG : ValuationCondition G) {i j : ℕ} (hij : i < j) :
+theorem liftInProof_14 (hG : IsGrowthFunction G) {i j : ℕ} (hij : i < j) :
     Lift (iterate99Pow G i) (iterate99Pow G j) :=
   hG.liftInProof_6 i (hG.factorialBound_2 hij)
 
-theorem eBound_2 (hG : ValuationCondition G) (j b : ℕ) : G b ≤ iterate99Pow G j b :=
+theorem eBound_2 (hG : IsGrowthFunction G) (j b : ℕ) : G b ≤ iterate99Pow G j b :=
   hG.factorialBound_2 (Nat.zero_le j) b
 
-theorem ValuationConditionCardCondition.polynomialIdentity_2 (hG : ValuationCondition G) (k : ℕ) {P : (ℕ → ℕ) → Prop}
+theorem ValuationConditionCardCondition.polynomialIdentity_2 (hG : IsGrowthFunction G) (k : ℕ) {P : (ℕ → ℕ) → Prop}
     (h : ∀ G', Lift (iterate99Pow G k) G' → P G') : ValuationConditionCardCondition G (k + 1) P :=
   fun _ hj => h _ (liftInProof_14 hG hj)
 
@@ -55,7 +55,7 @@ theorem liftPolynomialIdentity (liftInProof_65 : NumberFieldAevalCondition) (lif
     (liftCondition_240 : LiftCondition_160)
     (liftCondition_218 : LiftCondition_103) (liftCondition_233 : LiftCondition_68)
     (liftInProof_44 : ModelConditionCondition_2)
-    (liftCondition_219 : LiftCondition_101) (hG : ValuationCondition G) : ValuationConditionCardCondition G 2 CorollariesCondition_461 := by
+    (liftCondition_219 : LiftCondition_101) (hG : IsGrowthFunction G) : ValuationConditionCardCondition G 2 CorollariesCondition_461 := by
   have l := liftInProof_14 hG (by norm_num : 0 < 1)
   refine ValuationConditionCardCondition.polynomialIdentity_2 hG 1 fun G' h => ?_
   have hc := liftCondition_231 _ _ h (liftCondition_226 _ _ l liftInProof_53)
@@ -66,7 +66,7 @@ theorem liftPolynomialIdentity (liftInProof_65 : NumberFieldAevalCondition) (lif
 
 theorem leRflPolynomialIdentityGt (liftInProof_62 : NumberFieldNatDegreeCondition_2) (liftInProof_65 : NumberFieldAevalCondition)
     (liftInProof_57 : LiftNumberFieldCondition_4)
-    (hG : ValuationCondition G) (hT : ValuationConditionCardCondition G 2 CorollariesCondition_461) {F : Type} [Field F] [NumberField F] {g : ℕ}
+    (hG : IsGrowthFunction G) (hT : ValuationConditionCardCondition G 2 CorollariesCondition_461) {F : Type} [Field F] [NumberField F] {g : ℕ}
     (hF : finrank ℚ F ≤ g) (hL : CastRingHomSeparableCondition_27 F (iterate99Pow G 2) g) :
     ValuationConditionCardCondition G 3 fun G' => OpensConditionSeparableCondition F G' g :=
   have h := hT 2 le_rfl
@@ -81,10 +81,10 @@ theorem jumpInProof_20 (liftInProof_40 : NumberFieldHeightOneSpectrum_12) (liftI
     (liftCondition_250 : LiftCondition_163)
     (liftInProof_47 : MvPolynomialCondition_26) (liftInProof_60 : CorollariesCondition_136) (liftCondition_221 : LiftCondition_140)
     (liftCondition_223 : LiftCondition_173)
-    (hG : ValuationCondition G) (hT : ValuationConditionCardCondition (jump (jump G)) 2 CorollariesCondition_461) :
+    (hG : IsGrowthFunction G) (hT : ValuationConditionCardCondition (jump (jump G)) 2 CorollariesCondition_461) :
     ValuationConditionCardCondition (jump (jump G)) 5 CorollariesCondition_529 := by
   have hJImpl := hG.jumpImpl.jumpImpl
-  have hc : NumberFieldMvPolynomialCondition_49 (jump G) := liftCondition_219 G _ (ClosedConditionDimCondition.lift (i := 0) ⟨hG, fun _ => le_rfl⟩)
+  have hc : NumberFieldMvPolynomialCondition_49 (jump G) := liftCondition_219 G _ (JumpLift.lift (i := 0) ⟨hG, fun _ => le_rfl⟩)
   have hi := liftInProof_60 (jump G) _ ⟨hG.jumpImpl, eBound_2 hJImpl 4⟩ liftInProof_56 hc
   have a₃ := liftCondition_242 _ _ (liftInProof_14 hJImpl (by norm_num : 2 < 3)) liftInProof_56
     (hT 2 le_rfl).1
@@ -124,7 +124,7 @@ theorem liftGt_6 (liftInProof_42 : NumberFieldCondition_16) (liftInProof_65 : Nu
     (liftInProof_64 : CorollariesCondition_46)
     (liftCondition_248 : LiftCondition_42) (liftCondition_237 : LiftCondition_142)
     (liftCondition_232 : LiftCondition_134)
-    (liftCondition_224 : LiftCondition_145) (hG : ValuationCondition G) (hR : CastRingHomSeparableCondition_25 (iterate99Pow G 0)) :
+    (liftCondition_224 : LiftCondition_145) (hG : IsGrowthFunction G) (hR : CastRingHomSeparableCondition_25 (iterate99Pow G 0)) :
     ValuationConditionCardCondition G 4 fun G' => CorollariesCondition_103 G' ∧ MetricSphereCondition_2 G' := by
   have a₁ := liftInProof_64 _ _ (liftInProof_14 hG (by norm_num : 0 < 1)) liftInProof_65
     liftInProof_42 hR
@@ -148,7 +148,7 @@ theorem liftLeRfl (liftInProof_62 : NumberFieldNatDegreeCondition_2)
     (liftCondition_252 : LiftCondition_130) (liftInProof_51 : CorollariesCondition_198)
     (liftInProof_61 : StarRingEndCondition_2)
     (liftCondition_239 : LiftCondition_180) (liftInProof_58 : LiftCollinearConditionCondition_2)
-    (hG : ValuationCondition G)
+    (hG : IsGrowthFunction G)
     (hT : ValuationConditionCardCondition G 2 CorollariesCondition_461)
     (hL : ∀ (g : ℕ) (F : Type) [Field F] [NumberField F], FinrankDiscrCondition_3 g F →
       CastRingHomSeparableCondition_27 F (iterate99Pow G 2) g) : ValuationConditionCardCondition G 8 CollinearCondition := by
@@ -172,7 +172,7 @@ theorem polynomialIdentityLift (liftCondition_237 : LiftCondition_142)
     (liftInProof_43 : LiftCollinearConditionCondition)
     (liftInProof_66 : CollinearConditionCondition) (liftCondition_249 : LiftCondition_193)
     (liftCondition_246 : LiftCondition_136)
-    (liftCondition_229 : LiftCondition_202) (hG : ValuationCondition G)
+    (liftCondition_229 : LiftCondition_202) (hG : IsGrowthFunction G)
     (hF : ValuationConditionCardCondition G 4 fun G' => CorollariesCondition_103 G' ∧ MetricSphereCondition_2 G')
     (hC : ValuationConditionCardCondition G 8 CollinearCondition) :
     AnchoredLineCircleOrHeight (iterate99Pow G 12) ∧ AnchoredLineCircleOrCard (iterate99Pow G 12) ∧

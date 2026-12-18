@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.CardMatrixCondition
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeCharPCondition3
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeInfinitePlaceCondition
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.NcardConditionCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.StepDegreeBound
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 
 noncomputable section
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
@@ -124,6 +124,6 @@ def ExplicitBoundsCondition_31 : Prop :=
         4 * (explicitBounds_30 N q d t u (d + 1) + explicitBounds_31 N q d t u (d + 1) + explicitBounds_25 N q d t + 2) ≤ explicitBounds_46 N q d t u ∧
       2 * explicitBounds_46 N q d t u ≤ primeWittVector N q d t u
 
-def ExplicitBoundsCondition_16 : Prop := PrimeWittVectorCondition_42 → PrimeInfinitePlaceCondition → ExplicitBoundsCondition_31 → PrimeWittVectorCondition_24 → PrimeWittVectorCondition_21
+def ExplicitBoundsCondition_16 : Prop := PrimeWittVectorCondition_42 → BinaryFormEliminationModPrime → ExplicitBoundsCondition_31 → PrimeWittVectorCondition_24 → PrimeWittVectorCondition_21
 
 end ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial

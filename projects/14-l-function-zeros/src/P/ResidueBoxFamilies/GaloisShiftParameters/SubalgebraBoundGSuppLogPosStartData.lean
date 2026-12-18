@@ -1,21 +1,21 @@
 module
 
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries
+public import P.ResidueBoxFamilies.GaloisShiftParameters.SlopeInterceptFibres
 public import P.ResidueBoxFamilies.GaloisShiftParameters.NumNumCarrier
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries4
+public import P.ResidueBoxFamilies.GaloisShiftParameters.StepProfileIntegralBounds
 
 @[expose] public section
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.SubTranscendentalCondition.RhsAddLeftTheory
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.SubTranscendentalCondition.RhsAddLeftTheory
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F] {ι : Type} [Fintype ι] [DecidableEq ι]
 
 noncomputable def belowHsuppCard (D : InjectiveNumData F) (naturalInProof_56 : ℕ) (η : ℝ) (lab : ι → (L ≃ₐ[ℚ] L))
     (num start : ι → ℕ) : (L ≃ₐ[ℚ] L) → ℝ → ℝ :=
-  belowHsupp η (cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ) lab num start
+  belowHsupp η (cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ) lab num start
 
 structure SubalgebraBoundGSuppLogPosStartData (D : InjectiveNumData F) (naturalInProof_56 K0 : ℕ) (η β₀ : ℝ) : Prop where
   hValuePos_2 : 0 < η
@@ -38,23 +38,23 @@ theorem iicRexpEqCard (D : InjectiveNumData F) (e : ι → F) (he : Function.Inj
       iicRexp sh K0 T (univFilter_15 L η (numCarrierNum_2 D e num) (fun n => start n.1) (numCarrierNum L D num lab naturalInProof_56)
         (.inr x)) = 0 := by
     rintro ⟨k, a, r, t⟩
-    rw [numEqPoly, artinLSeriesEqIicRexp]
+    rw [numEqPoly, iicRexp_eq_iicRexp_2_self]
     have hz := fun τ : L ≃ₐ[ℚ] L => mulLeAdd_29 hok.hValuePos_2 hok.logPos
       (hok.hValueNonneg_19 (num k) t (decide (τ = lab k))) (hok.hNBound_3 (num k) t (decide (τ = lab k)))
       (start k)
     exact iicRexpEqZero sh T hok.hLogBound_23 (fun τ u hu => (hz τ).2.2.2 u hu)
       (fun τ u hu => (hz τ).2.2.2 u hu)
   rw [Finset.sum_eq_zero (fun x _ => hball x), add_zero]
-  have key := cardEqArtinLSeries_2 sh K0 T hok.hValuePos_2 hok.hLogBound_23 (fun n => Fin (D.CutOutInWeightContainsSpecial n))
-    (artinLSeries_18 D naturalInProof_56) D.ρ (fun n t j hj => valueEqZero_793 hok.hValuePos_2 hok.logPos (hok.g_supp n t) j hj)
+  have key := iicRexp_affineLineSum_avg_eq_belowHsupp sh K0 T hok.hValuePos_2 hok.hLogBound_23 (fun n => Fin (D.CutOutInWeightContainsSpecial n))
+    (revCoeff D naturalInProof_56) D.ρ (fun n t j hj => valueEqZero_793 hok.hValuePos_2 hok.logPos (hok.g_supp n t) j hj)
     (fun n t j => by
       show |(evalEqZero_8 naturalInProof_56 (D.g n t) j : ℝ)| ≤ n
       rw [abs_of_nonneg (Nat.cast_nonneg _)]
       exact_mod_cast hok.subalgebraBound_2 n t ((naturalInProof_56 : ℤ) - 1 - j)) lab num start e he
   calc ∑ differentiableOnIdentity : F × F, iicRexp sh K0 T
         (univFilter_15 L η (numCarrierNum_2 D e num) (fun n => start n.1) (numCarrierNum L D num lab naturalInProof_56) (.inl differentiableOnIdentity))
-      = ∑ differentiableOnIdentity : F × F, iicRexp sh K0 T (artinLSeries_29 e
-          (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) := by
+      = ∑ differentiableOnIdentity : F × F, iicRexp sh K0 T (affineLineSum e
+          (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) := by
         refine Finset.sum_congr rfl fun differentiableOnIdentity _ => ?_
         obtain ⟨a, b⟩ := differentiableOnIdentity
         rw [numEqLab L D e he lab num start naturalInProof_56 η a b]
@@ -89,8 +89,8 @@ theorem cardIdentity_118 (D : InjectiveNumData F) (e : ι → F) (he : Function.
     congr 1
     calc ∑ differentiableOnIdentity : F × F, rexpInProof T
           (univFilter_15 L η (numCarrierNum_2 D e num) (fun n => start n.1) (numCarrierNum L D num lab naturalInProof_56) (.inl differentiableOnIdentity))
-        = ∑ differentiableOnIdentity : F × F, rexpInProof T (artinLSeries_29 e
-            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) := by
+        = ∑ differentiableOnIdentity : F × F, rexpInProof T (affineLineSum e
+            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) := by
           refine Finset.sum_congr rfl fun differentiableOnIdentity _ => ?_
           obtain ⟨a, b⟩ := differentiableOnIdentity
           rw [numEqLab L D e he lab num start naturalInProof_56 η a b]
@@ -123,25 +123,25 @@ theorem rexpLeCard (D : InjectiveNumData F) (e : ι → F) (he : Function.Inject
         ∑ k, cF * ((D.CutOutInWeightContainsSpecial (num k) * D.Q (num k) : ℕ) *
           ((num k : ℝ) ^ 2 * β₀ ^ 2 * Real.exp (-((start k : ℝ) * η)))) := by
     have hm := cardBound_212 T hT e he
-      (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ lab num start)
+      (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ lab num start)
       (fun i u => (hL i).1 u) (fun i u => (hL i).2.1 u)
     rw [cardEqBelowHsupp] at hm
-    calc _ = ∑ differentiableOnIdentity : F × F, rexpInProof T (artinLSeries_29 e
-            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) *
-          eNNRealLeMetric T (artinLSeries_29 e
-            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) := by
+    calc _ = ∑ differentiableOnIdentity : F × F, rexpInProof T (affineLineSum e
+            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) *
+          eNNRealLeMetric T (affineLineSum e
+            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) := by
           refine Finset.sum_congr rfl fun differentiableOnIdentity _ => ?_
           obtain ⟨a, b⟩ := differentiableOnIdentity
           rw [numEqLab L D e he lab num start naturalInProof_56 η a b]
-      _ = cF ^ 2 * cardInProof_59 (fun differentiableOnIdentity => rexpInProof T (artinLSeries_29 e
-            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) *
-          eNNRealLeMetric T (artinLSeries_29 e
-            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity)) :=
+      _ = cF ^ 2 * cardInProof_59 (fun differentiableOnIdentity => rexpInProof T (affineLineSum e
+            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity) *
+          eNNRealLeMetric T (affineLineSum e
+            (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ lab num start) differentiableOnIdentity)) :=
           sumEqCard_6 _
       _ ≤ cF ^ 2 * (rexpInProof T (belowHsuppCard L D naturalInProof_56 η lab num start) *
             eNNRealLeMetric T (belowHsuppCard L D naturalInProof_56 η lab num start) +
-          ∑ i, cF⁻¹ * ∑ u, rexpInProof T (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ
-              lab num start i u) * eNNRealLeMetric T (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56)
+          ∑ i, cF⁻¹ * ∑ u, rexpInProof T (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ
+              lab num start i u) * eNNRealLeMetric T (addSubgroupMatrixZMod η (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56)
               D.ρ lab num start i u)) := mul_le_mul_of_nonneg_left hm (by positivity)
       _ ≤ _ := by
           rw [mul_add, Finset.mul_sum]

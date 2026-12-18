@@ -89,9 +89,9 @@ theorem hsizeHcard_4 : CorollariesLogCotangentCondition_5 := by
     have hb : (0 : ℝ) ≤ B fs d := Nat.cast_nonneg _
     have e1 : (Fintype.card (ArithmeticHyperbolicCarrier σ) : ℝ) * (d * Real.log 2) ≤ fs * d * L := by
       have hd : (0 : ℝ) ≤ d := Nat.cast_nonneg _
-      have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+      have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
       rw [mul_assoc]
-      exact mul_le_mul h5 (mul_le_mul_of_nonneg_left hl2Impl hd) (mul_nonneg hd hAlgebraMapNeZero) (Nat.cast_nonneg _)
+      exact mul_le_mul h5 (mul_le_mul_of_nonneg_left hl2Impl hd) (mul_nonneg hd argumentInProof_405) (Nat.cast_nonneg _)
     have e2 := mul_le_mul_of_nonneg_left h3 ha
     have e3Impl := mul_le_mul_of_nonneg_left e1 ha
     have e4 := mul_le_mul_of_nonneg_left h4 ha

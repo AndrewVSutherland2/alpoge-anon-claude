@@ -16,7 +16,7 @@ theorem grpOverNeZero_4 (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (r m : ℕ
 
 theorem grpOverSubfield : PrimeSubfieldCondition_37 := by
   intro p _ r m g Pt succPos_3 h
-  have h0 : (grpOver_2 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m LtImpl.coeffGt * grpOver_2 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m LtImpl.equivPerm_2) ^ g ≠ 0 :=
+  have h0 : (grpOver_2 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m LtImpl.aPowerBase * grpOver_2 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m LtImpl.bPowerBase) ^ g ≠ 0 :=
     pow_ne_zero _ (mul_ne_zero (grpOverNeZero_4 p _ r m _) (grpOverNeZero_4 p _ r m _))
   exact mul_left_cancel₀ h0 h
 

@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.RelativeInequalityAt
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.SmallRelationInCharts
 
 noncomputable section
 
@@ -106,7 +106,7 @@ theorem surjectiveIffValuation {y : k} (h0 : aevalIdentity p a ≠ 0) (hy : (aev
 end ApplyNatLeSelfNatDegreeMonomialLeTheory
 
 open ApplyNatLeSelfNatDegreeMonomialLeTheory in
-theorem hliftHquot : LangCondition := by
+theorem hliftHquot : RootHeightLeParamHeight := by
   intro hP injectiveIdentity κ _ p σ a y t hy ht'
   have := Fintype.ofFinite κ
   have hD : p.totalDegree ≤ primrecInProof_2 p := Nat.le_add_right _ _

@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 
 set_option autoImplicit false
 noncomputable section
@@ -39,7 +39,7 @@ def PrimrecPrimrecRelCondition_2 : Prop := MatrixCondition_15 fun c D => ∀ x �
   1 ≤ matrixZMod D x y * (1 + derivLogDeriv D y x) ^ c ∧ (∀ v, instValuationSubringMax D x v ≤ (1 + √(derivLogDeriv D y x)) ^ c * instValuationSubringMax D y v) ∧
   (∀ T : ℝ, (∀ v, instValuationSubringMax D x v ≤ T * instValuationSubringMax D y v) → 0 ≤ T → derivLogDeriv D y x ≤ c * (1 + T)) ∧
   ‖star (D.co y x) ⬝ᵥ (D.summableGtExp y).map ofReal *ᵥ D.co y x‖ ≤ c * min 1 (derivLogDeriv D y x) ∧ instValuationSubringMax D y y ≤ c ∧
-  ∀ v w, instValuationSubringMax D y (ad D.L ℝ v *ᵥ w) ≤ instValuationSubringMax D y v * instValuationSubringMax D y w ∧ (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w
+  ∀ v w, instValuationSubringMax D y (ad D.L ℝ v *ᵥ w) ≤ instValuationSubringMax D y v * instValuationSubringMax D y w ∧ (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w
 structure HasDerivAtCondition (c : ℕ) (D : Dt) (t : FlipCondition D.n ℝ) (y : MatrixMvPolynomialCondition D.n ℝ) {d : ℕ} (β : (Fin d → ℂ) →L[ℂ] MatrixMvPolynomialCondition D.n ℂ)
     (χ : (Fin d → ℂ) → MatrixMvPolynomialCondition D.n ℝ) : Prop where
   mulMemLinearMap : ∀ ξ, ξ ∈ Set.range β ↔ D.pm y *ᵥ ξ = ξ ∧ t.map ofReal *ᵥ ξ = ξ
@@ -71,19 +71,19 @@ def BallDifferentiableOnCondition_2 : Prop := ModelClosedConditionCondition → 
 def SubmoduleCardCondition_2 : Prop := ∀ (e : ℕ), ∀ ε > 0, ∃ δ > 0, ∀ Ψ : (Fin e → ℂ) → ℂ, (∀ x, ‖Ψ x‖ ≤ 1) → (∀ x ∈ ball 0 2, ∀ j, ∃ φ : ℂ → ℂ,
   DifferentiableOn ℂ φ (ball 0 2) ∧ ∀ s ∈ ball (0 : ℂ) 2, ‖Ψ (Function.update x j s) - φ s‖ ≤ δ) →
     ∃ Φ, DifferentiableOn ℂ Φ (ball 0 1) ∧ ∀ x ∈ ball 0 1, ‖Ψ x - Φ x‖ ≤ ε
-def artinLSeriesFilter (D : Dt) (t : Fin 2 → FlipCondition D.n ℝ) : Prop := (∀ i, IsAlgebraicInlIdentityCondition D (t i) D.y₀) ∧ ∀ v ∈ D.pp D.y₀, (∀ i, t i *ᵥ v = -v) → v = 0
-def NhdsSubgroupCondition : Prop := ∀ D t, artinLSeriesFilter D t → ∃ C : ℝ, ∀ᶠ u in nhds (1 : Fin 2 → FlipCondition D.n ℝ), (∀ i, u i ∈ subgroupInProof_4 D) → ∃ x,
+def TransverseInvolutions (D : Dt) (t : Fin 2 → FlipCondition D.n ℝ) : Prop := (∀ i, IsAlgebraicInlIdentityCondition D (t i) D.y₀) ∧ ∀ v ∈ D.pp D.y₀, (∀ i, t i *ᵥ v = -v) → v = 0
+def NhdsSubgroupCondition : Prop := ∀ D t, TransverseInvolutions D t → ∃ C : ℝ, ∀ᶠ u in nhds (1 : Fin 2 → FlipCondition D.n ℝ), (∀ i, u i ∈ subgroupInProof_4 D) → ∃ x,
   (∀ i, x ∈ (u i *ᵥ ·) '' subgroupRingAut D (t i)) ∧ derivLogDeriv D D.y₀ x ≤ C * ∑ i, derivLogDeriv D D.y₀ (u i *ᵥ D.y₀)
 def SubringSubmoduleCondition_2 (D : Dt) (t : Fin 2 → FlipCondition D.n ℝ) (η : ℝ) (k : ℕ)
     (P : ∀ {ι : Type}, (ι → FlipCondition D.n ℝ) → (ι → MatrixMvPolynomialCondition D.n ℝ → ℂ) → MatrixMvPolynomialCondition D.n ℝ → Prop) (r : ℝ) : Prop :=
   ∀ Ω (ι : Type) s l K (f : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ), IntermediateFieldLargePosCoeMkData D t Ω η (1 / k) s l K →
     (∀ a, D.OpensDifferentiableAtToMulData (f a) ∧ ∀ y ∈ subgroupRingAut D (l a), idealEqLog D k (f a) y ≤ 1) → (∀ a b, ∀ y ∈ K a b, f a y = f b y) →
     ∀ y ∈ D.X, (∀ x, submoduleResidueField D r x y → x ∈ Ω) → P l f y
-def NhdsCondition_3 : Prop := ∀ D t η, artinLSeriesFilter D t → 0 < η → ∀ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∀ a b,
+def NhdsCondition_3 : Prop := ∀ D t η, TransverseInvolutions D t → 0 < η → ∀ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∀ a b,
   ∀ x ∈ subgroupRingAut D (l a), ∀ x' ∈ subgroupRingAut D (l b), k ^ 2 * derivLogDeriv D y x ≤ C → k ^ 2 * derivLogDeriv D y x' ≤ C →
     ‖comapIffValuation D k (f a) y x - comapIffValuation D k (f b) y x'‖ ≤ ε) 0
 def NhdsConditionCondition : Prop := FlipClosedCondition → ModelClosedConditionCondition → IsHomogeneousAevalCondition → PrimrecPrimrecRelCondition_2 → ValuationSubringOverCondition_3 → NhdsSubgroupCondition → NhdsCondition_3
-def CharZeroIsAlgClosedCondition_15 : Prop := ∀ D t η, artinLSeriesFilter D t → 0 < η → ∀ R : ℝ, ∃ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∃ φ,
+def CharZeroIsAlgClosedCondition_15 : Prop := ∀ D t η, TransverseInvolutions D t → 0 < η → ∀ R : ℝ, ∃ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∃ φ,
   DifferentiableOnMatrixCondition_2 D y {x ∈ D.X | k * derivLogDeriv D y x < R} φ ∧ ∀ x ∈ D.X, k * derivLogDeriv D y x < R → ‖φ x‖ ≤ C ∧
     ∀ a, x ∈ subgroupRingAut D (l a) → ‖comapIffValuation D k (f a) y x - φ x‖ ≤ ε) 1
 def SubmoduleMeasurableCondition : Prop := FlipClosedCondition → ModelClosedConditionCondition → IsHomogeneousAevalCondition → PrimrecPrimrecRelCondition_2 → ValuationSubringOverCondition_3 → SubmoduleCardCondition_2 → NhdsCondition_3 → CharZeroIsAlgClosedCondition_15
@@ -106,10 +106,10 @@ def IdealInrInlCondition : Prop := ∀ n, ∃ c : ℝ, 1 ≤ c ∧ ∀ Q : FlipC
       ((T • Q' - Q).PosSemidef → (∀ i i' : Fin n, i.1 < j → j ≤ i'.1 → c * T ^ (2 * n) * χ i ≤ χ i') →
         lamBinEntropy Q' j = valuationLtOne Q' ((SiegelModularVarieties.matrixInProof_33 P.1).submatrix id (Fin.castLE h)))
 def MapsToBallCondition : Prop := ∀ (D : Dt) (t P : FlipCondition D.n ℝ), IsAlgebraicInlIdentityCondition D t D.y₀ → (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧
-  x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp D.y₀, t *ᵥ v = v → ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥) → P * P = P →
+  x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp D.y₀, t *ᵥ v = v → ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥) → P * P = P →
   (∀ x, P * ad D.L ℝ x = ad D.L ℝ x * P) → ∀ c d β χ, HasDerivAtCondition c D t D.y₀ (d := d) β χ → ∃ r s η : ℝ, 0 < r ∧ r < 1 ∧ 0 < s ∧
     0 < η ∧ ∀ ζ : ℂ, ‖ζ‖ = r →
-    ∀ j (B : Matrix (Fin D.n) (Fin j) ℝ), B.rank = j → Bᵀ * isKillingDistinct D.L ℝ * B = 0 → (∃ A : FlipCondition j ℝ, P * B = B * A) → P * B ≠ 0 →
+    ∀ j (B : Matrix (Fin D.n) (Fin j) ℝ), B.rank = j → Bᵀ * killingMatrix D.L ℝ * B = 0 → (∃ A : FlipCondition j ℝ, P * B = B * A) → P * B ≠ 0 →
       0 < d ∧ ∑ p : Fin d × Fin 4, valuationLtOne (D.summableGtExp (χ (Pi.single p.1 (I ^ p.2.1 * ζ)))) B ^ (-s : ℝ) ≤
         (1 - η) * (4 * d) * valuationLtOne (D.summableGtExp D.y₀) B ^ (-s : ℝ)
 def IsFieldAdjoinCondition_2 : Prop := IsHomogeneousAevalCondition → BallSubmoduleSubmoduleCondition → MapsToBallCondition

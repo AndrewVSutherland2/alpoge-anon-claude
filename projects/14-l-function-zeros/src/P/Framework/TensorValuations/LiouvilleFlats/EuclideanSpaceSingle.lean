@@ -13,9 +13,9 @@ namespace ArithmeticProofFramework
 
 theorem MaxCondition_2.finsuppEqAdd {O : MemConstMaxMaxData} (h : MaxCondition_2 O) : FlatCondition_2 O := by
   obtain ⟨F, hF, hlt⟩ := h
-  obtain ⟨Q, G, i, rfl, hG⟩ := F.comapSubmoduleIdentity_43 hF
+  obtain ⟨Q, G, i, rfl, hG⟩ := F.comapIdentity_43 hF
   by_cases hn : ComputableIrreducibleCondition.IooHasDerivAtCondition_2 G
-  · simp only [TensorValuation.comapSubmoduleIdentity_4] at hlt
+  · simp only [TensorValuation.comapIdentity_4] at hlt
     exact absurd (hn.distBound_43 (i 0) (i 1) (i 2) (i 3)) (not_le.2 hlt)
   · exact ComputableIrreducibleCondition.notForallNotLe hn hG
 
@@ -66,18 +66,18 @@ private theorem posBound_9 {Λ Q : Type} (pos : Λ → EuclideanPlane) (e : Fin 
   obtain ⟨F', hHFInProof_15, hCone_19, hF'⟩ :=
     G.distNonneg _ _ _ r θ hr hθ hab hq hderImpl _ _ _ !₂[0, 3] rfl rfl rfl (by simp)
   refine ⟨F', hCone_19, hHFInProof_15, fun x N hN hx => ?_⟩
-  choose l hAlgebraMapNeZero hl1Impl hlpImpl using fun v => ComputableIrreducibleCondition.distBound_50 (pos (x.y v)) (hx v)
+  choose l argumentInProof_405 hl1Impl hlpImpl using fun v => ComputableIrreducibleCondition.distBound_50 (pos (x.y v)) (hx v)
   have hNeInProof : ∀ v i c, x.y v ≠ e (i, c) := fun v i c h => by
     have := hx v
     rw [h, he] at this
     linarith [(oneLtNorm (i, c)).1]
   refine (F'.logBoundAddLeAdd (x := { x with y := _ }) (r := 17 * δ) hN (pos ∘ x.y) (by linarith)
     fun v => ?_).trans
-    ((add_le_add (hF' { x with y := ι ∘ x.y } N ε l hN hε (fun v => ⟨hAlgebraMapNeZero v, hl1Impl v⟩) fun v => ?_)
+    ((add_le_add (hF' { x with y := ι ∘ x.y } N ε l hN hε (fun v => ⟨argumentInProof_405 v, hl1Impl v⟩) fun v => ?_)
       le_rfl).trans_eq (by ring))
   · simp only [F'.d_eq_dist, Function.comp_apply, eq_sub_of_add_eq (hlpImpl v).symm, dist_sub_right]
-    exact ComputableIrreducibleCondition.distBound_150 (hAlgebraMapNeZero v) (hl1Impl v) aevalInProof_80
-  · refine (ComputableIrreducibleCondition.distLeMul_8 (hAlgebraMapNeZero v) (hl1Impl v) aevalInProof_80 (R := 1 + 11) (fun i => G.valueNonneg_14 _ _)
+    exact ComputableIrreducibleCondition.distBound_150 (argumentInProof_405 v) (hl1Impl v) aevalInProof_80
+  · refine (ComputableIrreducibleCondition.distLeMul_8 (argumentInProof_405 v) (hl1Impl v) aevalInProof_80 (R := 1 + 11) (fun i => G.valueNonneg_14 _ _)
       (fun i => ?_) (fun i => ?_)).trans (by linarith)
     all_goals rw [hlpImpl v, ← finCasesEq_11 i, dist_add_right]
     · rw [← he]
@@ -97,9 +97,9 @@ theorem posBound (κ : ℝ) (hκ : 0 < κ) : ∃ γ > 0, ∀ (Λ : Type) (pos : 
     ⟨_, by positivity, min_le_left _ (min (κ / 34) ((κ / 2) ^ 2 / 816)),
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
   refine ⟨δ ^ 2 / 32, by positivity, fun Λ pos e he O G hG hd hs => ?_⟩
-  obtain ⟨Q, G', ι, rfl, hG'⟩ := G.comapSubmoduleIdentity_43 hG
+  obtain ⟨Q, G', ι, rfl, hG'⟩ := G.comapIdentity_43 hG
   obtain ⟨F', hCone_19, hHFInProof_15, hF'⟩ := posBound_9 pos e he G' ι hValueNonneg hδ1 (by positivity : 0 ≤ κ / 2)
-    (by linarith) (by simpa only [TensorValuation.comapSubmoduleIdentity_4] using hd) (by simpa only [TensorValuation.comapSubmoduleIdentity_4] using hs)
+    (by linarith) (by simpa only [TensorValuation.comapIdentity_4] using hd) (by simpa only [TensorValuation.comapIdentity_4] using hs)
   refine ⟨F', hCone_19 O hG', hHFInProof_15, fun x N hN hx => (hF' x N hN hx).trans ?_⟩
   obtain ⟨A, -, hA⟩ := hN
   have inlInr : 0 ≤ N := (sum_nonneg fun v _ => Real.log_natCast_nonneg _).trans hA

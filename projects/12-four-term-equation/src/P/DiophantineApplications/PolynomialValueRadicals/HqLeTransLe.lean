@@ -21,7 +21,7 @@ theorem hqLeTransLe {q : ℚ[X]} {e H : ℕ} (hq0Impl : q ≠ 0) (hq : Polynomia
       · exact ⟨1, by exact_mod_cast hH, by simp [hi]⟩
       · exact ⟨0, by simp, by simp [hi, Polynomial.coeff_one]⟩
   have h := aevalMax (p := q) (q := 1) isCoprime_one_right hq' h1 F x
-  have hConstantCoeffEqZero_2 : q.natDegree ≠ 0 := by
+  have argumentInProof_408 : q.natDegree ≠ 0 := by
     intro h0
     rw [eq_C_of_natDegree_eq_zero h0, aeval_C] at hx
     exact hq0Impl (by rw [eq_C_of_natDegree_eq_zero h0, (map_eq_zero_iff _ (algebraMap ℚ F).injective).1 hx,
@@ -30,7 +30,7 @@ theorem hqLeTransLe {q : ℚ[X]} {e H : ℕ} (hq0Impl : q ≠ 0) (hq : Polynomia
   have h0 : ht (0 : F) = 0 := by simp [ht, Height.logHeight₁_zero]
   simp only [hx, map_one, div_one, h0, natDegree_one, Nat.zero_le, max_eq_left, zero_sub, abs_neg] at h
   calc ht x ≤ q.natDegree * ht x :=
-        le_mul_of_one_le_left hFinrankIdentity (by exact_mod_cast Nat.one_le_iff_ne_zero.2 hConstantCoeffEqZero_2)
+        le_mul_of_one_le_left hFinrankIdentity (by exact_mod_cast Nat.one_le_iff_ne_zero.2 argumentInProof_408)
     _ ≤ |q.natDegree * ht x| := le_abs_self _
     _ ≤ corollariesInProof_54 e H := h
 

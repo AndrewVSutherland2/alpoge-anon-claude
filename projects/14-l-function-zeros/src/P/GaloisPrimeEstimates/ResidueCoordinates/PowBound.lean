@@ -14,7 +14,7 @@ public import P.ResidueConePoints.PrimewiseSpans.DistLeLog
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 private theorem labIdentity_19 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -221,7 +221,7 @@ theorem powBoundInProof_128 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
   obtain ⟨cS, hSqrtLeLeft_2⟩ := zModGt_14 L hS
   obtain ⟨cH, hZModIdentity_10⟩ := mulIdentity_158 L hH cS
   refine ⟨cH + 12 * cS + 316, ?_⟩
-  intro w sc g hR lab σ _ _ hcard S hf hi xInProof_13 q _ z hq hqz hzT J Ω hOneBound_33 hScIdentity_9 hAevalIdentity_12 p hP π hValueEqZero_34 hValueNeZero numberFieldHouse_2 numberFieldHouse_5
+  intro w sc g hR lab σ _ _ hcard S hf hi xInProof_13 q _ z hq hqz hzT J Ω hOneBound_33 hScIdentity_9 hAevalIdentity_12 p hP π hValueEqZero_34 argumentInProof_428 numberFieldHouse_2 numberFieldHouse_5
     𝔫 hRingHomIdentity_2 hIdealBound valuationSubringInProof_127 s valuationSubringInProof_6 hs hOneLeSM hSqrtEqSqrtNonneg_2 hSqrtIdentity_9 carrierInProof_19 _ _ _ hValuationEqOne_3
   have hT : 100 ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -250,14 +250,14 @@ theorem powBoundInProof_128 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
             (fun α ω => U α ω - expIdentity_2 (w.linearIndependentMemSubmodule lab) (ST.hLogBound_2 α) (π * lieLeNorm (w.linearIndependentMemSubmodule lab) (Yv α ω))) ⊞₂
           w.spanUniv_6 ST.MatrixSuccCondition (fun α => (s α).toNNReal) Yv)) ≤ Fintype.card σ * g.β / sc.T ^ 3 := by
     intro U Yv hUY
-    have h := hSqrtLeLeft_2 w sc g lab S hi q J p s ST xInProof_13 hf hP hcard hs π hValueEqZero_34 hValueNeZero numberFieldHouse_2 numberFieldHouse_5 U Yv hUY
+    have h := hSqrtLeLeft_2 w sc g lab S hi q J p s ST xInProof_13 hf hP hcard hs π hValueEqZero_34 argumentInProof_428 numberFieldHouse_2 numberFieldHouse_5 U Yv hUY
     have e : (fun α => w.submoduleSubfieldZMod lab (U α) fun o => -(π * w.submoduleInProof_5 lab (Yv α) o)) =
         fun α ω => U α ω - expIdentity_2 (w.linearIndependentMemSubmodule lab) (ST.hLogBound_2 α) (π * lieLeNorm (w.linearIndependentMemSubmodule lab) (Yv α ω)) :=
       funext fun α => labIdentity_19 w lab (U α) (Yv α) π
     rw [e] at h
     exact h
   obtain ⟨Y₀, X'', hUe, hXe, polynomialPadicAlgCl_2⟩ :=
-    zModEqX ST xInProof_13 hf hP hcard hs hs₀ realInProof_68 hqz hzT hW π hValueEqZero_34 hValueNeZero numberFieldHouse_2 numberFieldHouse_5 hη _ _ G hU'
+    zModEqX ST xInProof_13 hf hP hcard hs hs₀ realInProof_68 hqz hzT hW π hValueEqZero_34 argumentInProof_428 numberFieldHouse_2 numberFieldHouse_5 hη _ _ G hU'
   have hIdealIdentity_40 : ∀ α, sc.T ^ 50 * (Ideal.absNorm 𝔫 : ℝ) ^ ((1 : ℝ) / Fintype.card w.D) ≤ Ω α := fun α =>
     le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ coefficientNormInProof (by omega))
       (Real.rpow_nonneg (Nat.cast_nonneg _) _)) (valuationSubringInProof_127 α)
@@ -281,7 +281,7 @@ theorem powBoundInProof_128 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith) hB) hValuePos_34
     nlinarith
-  have hend := spanUnivBound ST hc xInProof_13 hf hP hcard hs hs₀ realInProof_68 hqz hzT π hValueEqZero_34 hValueNeZero numberFieldHouse_2 numberFieldHouse_5 𝔫 hRingHomIdentity_2 hIdealBound Ω hOneBound_33
+  have hend := spanUnivBound ST hc xInProof_13 hf hP hcard hs hs₀ realInProof_68 hqz hzT π hValueEqZero_34 argumentInProof_428 numberFieldHouse_2 numberFieldHouse_5 𝔫 hRingHomIdentity_2 hIdealBound Ω hOneBound_33
     hIdealIdentity_40 hPowLeD hValuationEqOne_3 _ _ G Y₀ X'' hUe hXe
   have hnorm := spanLeCard_4 ST xInProof_13 hf hP hcard hs hs₀ realInProof_68 hqz hzT 𝔫 Ω hOneBound_33 hValuationEqOne_3 _ _ G hU'
   refine ⟨?_, by rw [← hCoeToNNRealIdentity]; exact hnorm.1, by rw [← hCoeToNNRealIdentity]; exact hnorm.2⟩
@@ -331,4 +331,4 @@ theorem powBoundInProof_128 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
     intros; linarith
   exact key _ _ _ _ _ _ _ _ polynomialPadicAlgCl_2 hErrBound
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

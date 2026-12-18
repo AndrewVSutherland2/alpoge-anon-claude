@@ -101,16 +101,16 @@ theorem maxDvdTrans : ArithmeticAbelianHeightsCondition_207 := by
     have := Nat.le_of_dvd hM hdvd
     omega
   obtain ⟨γ, hγ, hsmoothInProof_4⟩ := hred τ hτ
-  have hSiegelIdentity : SiegelImpl (matrixInProof_70 γ τ) := (hS g γ hγ τ hτ).2.1
+  have argumentInProof_353 : SiegelImpl (matrixInProof_70 γ τ) := (hS g γ hγ τ hτ).2.1
   obtain ⟨π, ζ, -, -, htrImpl⟩ := hT g M hM2 γ hγ
   obtain ⟨s, A, N, -, hA, hform⟩ := htrImpl τ hτ
-  obtain ⟨J, hJImpl⟩ := hM₁ M hle _ hSiegelIdentity hsmoothInProof_4 (A *ᵥ z)
+  obtain ⟨J, hJImpl⟩ := hM₁ M hle _ argumentInProof_353 hsmoothInProof_4 (A *ᵥ z)
   refine ⟨fun u => π.symm (J u), fun h0 => hJImpl ?_⟩
   exact matrixEqZero_81 (fun u w => expInProof_2 M τ w (π.symm (J u)))
     (fun u w => expInProof_2 M (matrixInProof_70 γ τ) w (J u))
     (fun w => s * exp (Real.pi * I * (w ⬝ᵥ N *ᵥ w))) (fun u => ζ (π.symm (J u))) A z hA
     (fun u => differentiableAtGt_7 hValuationIdentity_2 hτ _ z)
-    (fun u => differentiableAtGt_7 hValuationIdentity_2 hSiegelIdentity _ _)
+    (fun u => differentiableAtGt_7 hValuationIdentity_2 argumentInProof_353 _ _)
     ((expGt_23 s N) z)
     (fun u w => by
       have hw := hform w (π.symm (J u))

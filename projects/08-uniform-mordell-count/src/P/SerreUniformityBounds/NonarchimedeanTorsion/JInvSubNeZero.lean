@@ -273,7 +273,7 @@ private lemma unitsNeZeroEq_2 {E : WeierstrassCurve F} (h : C • W = E)
 
 private lemma unitsNeZeroEq {E : WeierstrassCurve F} {C' : VariableChange F}
     (h : C • W = E) (h' : C' • W = E) (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0)
-    (hc₄ : W.c₄ ≠ 0) (hValueNeZero_19 : W.c₆ ≠ 0) :
+    (hc₄ : W.c₄ ≠ 0) (argumentInProof_432 : W.c₆ ≠ 0) :
     (∀ P, toAffinePoint_16 h' P = toAffinePoint_16 h P) ∨ ∀ P, toAffinePoint_16 h' P = -toAffinePoint_16 h P := by
   subst h
   have hvImpl : ((C.u⁻¹ : Fˣ) : F) ≠ 0 := Units.ne_zero _
@@ -288,7 +288,7 @@ private lemma unitsNeZeroEq {E : WeierstrassCurve F} {C' : VariableChange F}
   rw [variableChange_a₂, variableChange_a₂] at e2
   rw [variableChange_a₃, variableChange_a₃] at e3Impl
   have f4 := mul_right_cancel₀ hc₄ e4
-  have pairIdentity_2 := mul_right_cancel₀ hValueNeZero_19 e6
+  have pairIdentity_2 := mul_right_cancel₀ argumentInProof_432 e6
   have f2 : ((C.u⁻¹ : Fˣ) : F) ^ 4 *
       (((C'.u⁻¹ : Fˣ) : F) ^ 2 - ((C.u⁻¹ : Fˣ) : F) ^ 2) = 0 := by
     linear_combination pairIdentity_2 - ((C'.u⁻¹ : Fˣ) : F) ^ 2 * f4

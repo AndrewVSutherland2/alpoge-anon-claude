@@ -99,7 +99,7 @@ theorem lEqZero : natDegreeNeEval (matrixZMod_13 p j 0) ![evenForm (column g 0),
   rw [hg.submoduleZModIdentity_4]; funext ω; simp [natDegreeNeEval, matrixZMod_13]
 theorem singleIdentity_11 : natDegreeNeEval (matrixZMod_13 p j 1) ![evenForm (column g 0), evenForm (column g 1)] = submoduleZMod_6 p j 1 := by
   rw [hg.submoduleZModIdentity_5]; funext ω; simp [natDegreeNeEval, matrixZMod_13]
-theorem rootSharpMordellConjecture : IsDeterminedBy (pairVariables (evenForm (column g 0)) (evenForm (column g 1))) (submoduleZMod_9 p j 0 1) := fun a b e =>
+theorem evenForm_columns_isDeterminedBy : IsDeterminedBy (pairVariables (evenForm (column g 0)) (evenForm (column g 1))) (submoduleZMod_9 p j 0 1) := fun a b e =>
   Prod.ext (submoduleZModFinrankIdentity_9 (g := 1) (hg.sp ▸ aevalIdentityIffValuationBound g (by simp)) a b e) (submoduleZModFinrankIdentity_9 (g := 1) (hg.sp ▸ aevalIdentityIffValuationBound g (by simp)) a b e)
 theorem zModEqFinsupp_4 : onePointZMod_9 p (reduceModP (column g 0)) (reduceModP (column g 1)) (6 : ZMod p) = Finsupp.single 0 1 := by
   rw [← zModEqFinsupp (j := j), ← hg.powEqDet, zModIdentity_4, zModIdentity_11, zModEqC]; rfl
@@ -155,7 +155,7 @@ theorem aevalEqAlgebraMap {primeInProof_36 primeInProof_37 : ℝ → ℝ≥0} (h
   have fix : ∀ v : OnePoint (ZMod p), IsFixedByStabilizer (pairVariables (evenForm (column g 0)) (evenForm (column g 1)))
       (lab x (fun E => l.toNNReal • G.up (j + 1) E) (evenForm (column g 0)) (evenForm (column g 1)) v) := fun v =>
     (submoduleMatrix_18 hx.isCenteredEquivariant.eqv ny.eqv (zModInfty hE v).1).mono (zModInfty hE v).2.1
-  refine ⟨((submoduleMatrix_36 _).fib _ _ _ fun v _ => fix v).mono hg.rootSharpMordellConjecture, finsuppSingle_5 h hG hg.sp ?_, ?_, ?_, ?_⟩
+  refine ⟨((submoduleMatrix_36 _).fib _ _ _ fun v _ => fix v).mono hg.evenForm_columns_isDeterminedBy, finsuppSingle_5 h hG hg.sp ?_, ?_, ?_, ?_⟩
   · have := AtTopMatrixCondition.ringHomBound h hG (onePointZMod_5 p) (fun v _ => (hx.finsuppEqZMod h hG g v).1) (6 : ZMod p)
     convert this using 1
     rw [finsuppSingleEqFinsupp zero_ne_one, aevalIdentity_8, Finset.sum_const, smul_add, Finsupp.smul_single, Finsupp.smul_single]
@@ -176,7 +176,7 @@ theorem aevalEqAlgebraMap {primeInProof_36 primeInProof_37 : ℝ → ℝ≥0} (h
     rw [matrixSubmoduleZMod_2, e]
     exact valuationStrictBound_3 n₁ (leAntisymmTransEq_3 n₂)
   · obtain ⟨-, powMemMem, iA⟩ := indepIff.1 (submoduleZMod_19 (p := p) (j := j))
-    have i := iA.mono hg.rootSharpMordellConjecture fun _ _ e => e
+    have i := iA.mono hg.evenForm_columns_isDeterminedBy fun _ _ e => e
     have u₃ := indepIff.2 ⟨hE, powMemMem, i⟩
     obtain ⟨eqvInProof_51, -, iX⟩ := indepIff.1 (u₃.comp (uniqueApplySymmApply (Equiv.prodAssoc _ _ _)) :
       IsUniformLocal (pairVariables (evenForm (column g 0)) (pairVariables (evenForm (column g 1)) (submoduleZMod_6 p j 2))))

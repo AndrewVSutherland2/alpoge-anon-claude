@@ -16,8 +16,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ApproxNamesTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ApproxNamesTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -195,7 +195,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
   have hm₂ := w.spanEqZero_5 s₂ _ fun j hj => ((J₂ j).topInProof_2 _ (hZNotMemLattice j hj)).eNNRealLeBall
   set x₁ := boxSum s₁ fun i => (J₁ i).Y (Z₁ i) with hx₁
   set x₂ := boxSum s₂ fun j => (J₂ j).Y (Z₂ j) with hx₂
-  have memComplSingletonIff : 20 * (N : ℝ) * e₀ ≤ 1 := by linarith
+  have argumentInProof_436 : 20 * (N : ℝ) * e₀ ≤ 1 := by linarith
   have hMulIdentity_191 : 0 < 20 * (N : ℝ) * e₀ := by positivity
   obtain ⟨S2Impl, hPtsBivariate⟩ : ∃ S2Impl : ℝ, S2Impl = 2 * (2 * S + 2) := ⟨_, rfl⟩
   have hMulEqOneLeMulOfOneLeOfOneLe_9 : (1 : ℝ) ≤ N * G₀ := one_le_mul_of_one_le_of_one_le hLogBound hG₀
@@ -253,7 +253,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
   obtain ⟨hLamMembership, hOrderOfEqP⟩ := w.spanGtDist (Finset.univ : Finset (Fin 2)) (N := 2) (by simp) (by norm_num)
     ![x₁, x₂] (fun _ => 1) sc.ω hω (R₀ := 2 * S) (B₀ := matrixInProof_38) (e₀ := 20 * N * e₀) (e₁ := sc.e / 6)
     (fun k _ => by fin_cases k; exacts [hm₁, hm₂]) (fun k _ => by fin_cases k; exacts [hOneLeMulOfOneLeOfOneLe_9, hOneLeMulOfOneLeOfOneLe_7])
-    (fun _ _ => le_rfl) (by linarith) hMatrixIdentity_11 hMulIdentity_191 memComplSingletonIff (by positivity) hPadicAlgCl_4 cardInProof_135
+    (fun _ _ => le_rfl) (by linarith) hMatrixIdentity_11 hMulIdentity_191 argumentInProof_436 (by positivity) hPadicAlgCl_4 cardInProof_135
   simp only [one_smul] at hLamMembership hOrderOfEqP
   have prodMulDistribHprod : (boxSum Finset.univ fun k : Fin 2 => ![x₁, x₂] k) = x₁ ⊞₂ x₂ := by
     rw [LevelLift.spanIdentity_6]; rfl
@@ -264,11 +264,11 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
     rwa [prodMulDistribHprod] at h
   have hOneLeMulOfOneLeOfOneLe_4 := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) s₁ (fun _ => ε₀)
     (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule (e₁ i).2) (Z₁ i o)) →
-      dist (w.polynomialIdentity P ((J₁ i).Y (Z₁ i))) (w.derivationInProof.coneImpl P sc.n (a (e₁ i)) E) ≤ e₀)
+      dist (w.polynomialIdentity P ((J₁ i).Y (Z₁ i))) (w.derivationInProof.localDigitFiltration P sc.n (a (e₁ i)) E) ≤ e₀)
     fun i hi => (J₁ i).names (Z₁ i) (dependsOnInProof_15 i hi)
   have hOneLeMulOfOneLeOfOneLe_3 := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) s₂ (fun _ => ε₀)
     (fun j P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule (e₂ j).2) (Z₂ j o)) →
-      dist (w.polynomialIdentity P ((J₂ j).Y (Z₂ j))) (w.derivationInProof.coneImpl P sc.n (a (e₂ j)) E) ≤ e₀)
+      dist (w.polynomialIdentity P ((J₂ j).Y (Z₂ j))) (w.derivationInProof.localDigitFiltration P sc.n (a (e₂ j)) E) ≤ e₀)
     fun j hj => (J₂ j).names (Z₂ j) (hZNotMemLattice j hj)
   simp only [Finset.sum_const, nsmul_eq_mul] at hOneLeMulOfOneLeOfOneLe_4 hOneLeMulOfOneLeOfOneLe_3
   have hc₁ : (s₁.card : ℝ) * ε₀ + (s₂.card : ℝ) * ε₀ ≤ N * ε₀ := by
@@ -315,35 +315,35 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
       · rw [show a₂ α = a α from if_pos h2]
       · rw [show a₂ α = 0 from if_neg h2]
         exact ha0 α (fun i hi h => h1 ⟨i, hi, h⟩) (fun j hj h => h2 ⟨j, hj, h⟩)
-  have hSpanIdentity_6 : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) =
-      (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a₁ i) (E i)) ⊞₂
-        boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a₂ i) (E i) := by
+  have hSpanIdentity_6 : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) =
+      (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a₁ i) (E i)) ⊞₂
+        boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a₂ i) (E i) := by
     by_cases h7 : 7 ≤ (P : ℕ)
     · have h := ZeroFreeHalfPlane.PairMemDomUpperData.addIdentity_18 w.derivationInProof P h7 ha₁ ha₂ hE.1
       rw [hsplit]; exact h
     · have hz : ∀ b : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0,
-          (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (b i) (E i)) = 0 := fun b =>
-        LevelLift.spanEqZero_4 fun i _ => by simp [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, h7]
+          (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (b i) (E i)) = 0 := fun b =>
+        LevelLift.spanEqZero_4 fun i _ => by simp [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, h7]
       rw [hz, hz, hz, boxEqTop]
-  have hT₁ : (boxSum s₁ fun i => w.derivationInProof.coneImpl P sc.n (a (e₁ i)) (E (e₁ i))) =
-      boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a₁ i) (E i) :=
+  have hT₁ : (boxSum s₁ fun i => w.derivationInProof.localDigitFiltration P sc.n (a (e₁ i)) (E (e₁ i))) =
+      boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a₁ i) (E i) :=
     (LevelLift.spanIdentity fun i hi => by rw [show a₁ (e₁ i) = a (e₁ i) from if_pos ⟨i, hi, rfl⟩]).trans
       (w.spanIdentity_20 P sc.n a₁ ha₁ E hE.1 s₁ e₁ he₁ fun α hα =>
         if_neg (by rintro ⟨i, hi, h⟩; exact hα i hi h))
-  have hT₂ : (boxSum s₂ fun j => w.derivationInProof.coneImpl P sc.n (a (e₂ j)) (E (e₂ j))) =
-      boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a₂ i) (E i) :=
+  have hT₂ : (boxSum s₂ fun j => w.derivationInProof.localDigitFiltration P sc.n (a (e₂ j)) (E (e₂ j))) =
+      boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a₂ i) (E i) :=
     (LevelLift.spanIdentity fun j hj => by rw [show a₂ (e₂ j) = a (e₂ j) from if_pos ⟨j, hj, rfl⟩]).trans
       (w.spanIdentity_20 P sc.n a₂ ha₂ E hE.1 s₂ e₂ he₂ fun α hα =>
         if_neg (by rintro ⟨j, hj, h⟩; exact hα j hj h))
-  set T₁ := boxSum s₁ fun i => w.derivationInProof.coneImpl P sc.n (a (e₁ i)) (E (e₁ i)) with hCast_4
-  set T₂ := boxSum s₂ fun j => w.derivationInProof.coneImpl P sc.n (a (e₂ j)) (E (e₂ j)) with hCast_5
-  have hfin : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) = T₁ ⊞₂ T₂ := by
+  set T₁ := boxSum s₁ fun i => w.derivationInProof.localDigitFiltration P sc.n (a (e₁ i)) (E (e₁ i)) with hCast_4
+  set T₂ := boxSum s₂ fun j => w.derivationInProof.localDigitFiltration P sc.n (a (e₂ j)) (E (e₂ j)) with hCast_5
+  have hfin : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) = T₁ ⊞₂ T₂ := by
     rw [hSpanIdentity_6, ← hT₁, ← hT₂]
   have hd₁ : dist (w.polynomialIdentity P x₁) T₁ ≤ 20 * N * e₀ + sc.e / 6 + s₁.card * e₀ := by
     calc dist (w.polynomialIdentity P x₁) T₁ ≤ dist (w.polynomialIdentity P x₁) (boxSum s₁ fun i => w.polynomialIdentity P ((J₁ i).Y (Z₁ i))) +
           dist (boxSum s₁ fun i => w.polynomialIdentity P ((J₁ i).Y (Z₁ i))) T₁ := dist_triangle _ _ _
       _ ≤ (20 * N * e₀ + sc.e / 6) +
-          ∑ i ∈ s₁, dist (w.polynomialIdentity P ((J₁ i).Y (Z₁ i))) (w.derivationInProof.coneImpl P sc.n (a (e₁ i)) (E (e₁ i))) :=
+          ∑ i ∈ s₁, dist (w.polynomialIdentity P ((J₁ i).Y (Z₁ i))) (w.derivationInProof.localDigitFiltration P sc.n (a (e₁ i)) (E (e₁ i))) :=
         add_le_add hp₁ (distBound_7 _ _ _)
       _ ≤ (20 * N * e₀ + sc.e / 6) + ∑ i ∈ s₁, e₀ := by
         gcongr with i hi
@@ -353,7 +353,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
     calc dist (w.polynomialIdentity P x₂) T₂ ≤ dist (w.polynomialIdentity P x₂) (boxSum s₂ fun j => w.polynomialIdentity P ((J₂ j).Y (Z₂ j))) +
           dist (boxSum s₂ fun j => w.polynomialIdentity P ((J₂ j).Y (Z₂ j))) T₂ := dist_triangle _ _ _
       _ ≤ (20 * N * e₀ + sc.e / 6) +
-          ∑ j ∈ s₂, dist (w.polynomialIdentity P ((J₂ j).Y (Z₂ j))) (w.derivationInProof.coneImpl P sc.n (a (e₂ j)) (E (e₂ j))) :=
+          ∑ j ∈ s₂, dist (w.polynomialIdentity P ((J₂ j).Y (Z₂ j))) (w.derivationInProof.localDigitFiltration P sc.n (a (e₂ j)) (E (e₂ j))) :=
         add_le_add hp₂ (distBound_7 _ _ _)
       _ ≤ (20 * N * e₀ + sc.e / 6) + ∑ j ∈ s₂, e₀ := by
         gcongr with j hj
@@ -373,4 +373,4 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
   calc _ = dist (w.polynomialIdentity P (x₁ ⊞₂ x₂)) (T₁ ⊞₂ T₂) := congrArg (dist (w.polynomialIdentity P (x₁ ⊞₂ x₂))) hfin
     _ ≤ sc.e := h5
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ApproxNamesTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ApproxNamesTheory

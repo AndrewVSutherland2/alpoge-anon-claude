@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.CoefficientNets.FamMatrix
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.FamilyOperations.EquivArrowProdEquivProdArrow
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.GaloisPrimeEstimates.ModulusChanges.CardStrictBound
@@ -98,10 +98,10 @@ private theorem matrixConditionMatrixConditionEq {Γ Δ : Type} {L : MixedSample
 private def famZMod_31 (lam c' : ℝ≥0) (F : matrixInProof_2 κ m → FamImpl w (ZMod Q)) (G : matrixInProof_2 κ k → FamImpl w (ZMod q'))
     (α : matrixInProof_2 κ m) : FamImpl w (ZMod Q × ZMod q') :=
   if h : (α.2 : ℕ) ≤ k then
-    FamilyOperations.add (FamilyOperations.comapSubmodule (zMod_158 Q q') (zMod_172 Q q') (F α))
-      (FamilyOperations.add (FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.filterLocal lam))
-        (FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.smul c' (G (transitionMapImpl α h)))))
-  else FamilyOperations.comapSubmodule Prod.fst FamilyOperations.toFunInvFunMap_2 (F α)
+    FamilyOperations.add (FamilyOperations.comap (zMod_158 Q q') (zMod_172 Q q') (F α))
+      (FamilyOperations.add (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.filterLocal lam))
+        (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.smul c' (G (transitionMapImpl α h)))))
+  else FamilyOperations.comap Prod.fst FamilyOperations.toFunInvFunMap_2 (F α)
 
 private theorem pushFamZMod_2 (injRingHom : k ≤ m) (lam c' : ℝ≥0) {F H : matrixInProof_2 κ m → FamImpl w (ZMod Q)}
     {G : matrixInProof_2 κ k → FamImpl w (ZMod q')} {e : matrixInProof_2 κ m → ℝ}
@@ -152,10 +152,10 @@ private theorem zMod_8 (injRingHom : k ≤ m) (c a b lam c' : ℝ≥0) (ha : a =
     (F : matrixInProof_2 κ m → FamImpl w (ZMod Q)) (G : matrixInProof_2 κ k → FamImpl w (ZMod q'))
     (X : MixedSampleSpace → matrixInProof_2 κ m → ZMod Q) (R : MixedSampleSpace → matrixInProof_2 κ m → ZMod q') (hV : IsUniformLocal fun o α => (X o α, R o α))
     (hU : IsUniformLocal fun o β => R o (up injRingHom β)) :
-    (FamilyOperations.comapSubmodule (matrixZMod_24 (κ := κ) (m := m) (k := k) Q q') (FamilyOperations.uniqueApplySymmApply _)
-      (famMatrix_4 (FamImpl.smul c (FamImpl.productSubmodules F)) (FamilyOperations.add (FamImpl.filterLocal a) (FamImpl.smul b (FamImpl.productSubmodules G))))).Y
+    (FamilyOperations.comap (matrixZMod_24 (κ := κ) (m := m) (k := k) Q q') (FamilyOperations.uniqueApplySymmApply _)
+      (famMatrix_4 (FamImpl.smul c (FamImpl.pi F)) (FamilyOperations.add (FamImpl.filterLocal a) (FamImpl.smul b (FamImpl.pi G))))).Y
         (pairVariables X fun o β => R o (up injRingHom β)) =
-      c • (FamImpl.productSubmodules (famZMod_31 lam c' F G)).Y fun o α => (X o α, R o α) := by
+      c • (FamImpl.pi (famZMod_31 lam c' F G)).Y fun o α => (X o α, R o α) := by
   obtain ⟨hOneIdentity_15, hFilterIdentity⟩ := (iffCardSubmoduleIndep (E := fun α o => (X o α, R o α))).1 hV
   obtain ⟨hUuImpl, hIndepEqAlgebraicIndependent⟩ := (iffCardSubmoduleIndep (E := fun β o => R o (up injRingHom β))).1 hU
   have hC := fun α : matrixInProof_2 κ m => submoduleMatrix_19 w.A (fun o => (X o α, R o α))
@@ -243,9 +243,9 @@ theorem famMatrixFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m k Q q' : 
       dist (projFixedByStabilizer Z (((F (up injRingHom β)).Y (fun o => Z o - ((X' o).val : ZMod Q)) ⊞₂ c' • (G β).Y X') ⊞₂
         lam • entropyFiltration w.A.toGaussianGeometry X')) ((H (up injRingHom β)).Y Z) ≤ e (up injRingHom β))
     (hAddBound_17 : ∀ α : matrixInProof_2 κ m, k < (α.2 : ℕ) → FamilyOperations.CondSuccCondition (F α) (H α) (e α)) :
-    FamilyOperations.CondSuccCondition (famMatrix_3 (FamImpl.smul c (FamImpl.productSubmodules F)) (FamilyOperations.add (FamImpl.filterLocal a) (FamImpl.smul b (FamImpl.productSubmodules G))))
-      (FamImpl.smul c (FamImpl.productSubmodules H)) (c * √(∑ α, e α ^ 2)) := by
-  have hN := FamilyOperations.CondSuccCondition.smul c (FamilyOperations.CondSuccCondition.productSubmodules fun α => pushFamZMod_2 (F := F) (H := H) (G := G) injRingHom lam c' hlowImpl hAddBound_17 α)
+    FamilyOperations.CondSuccCondition (famMatrix_3 (FamImpl.smul c (FamImpl.pi F)) (FamilyOperations.add (FamImpl.filterLocal a) (FamImpl.smul b (FamImpl.pi G))))
+      (FamImpl.smul c (FamImpl.pi H)) (c * √(∑ α, e α ^ 2)) := by
+  have hN := FamilyOperations.CondSuccCondition.smul c (FamilyOperations.CondSuccCondition.pi fun α => pushFamZMod_2 (F := F) (H := H) (G := G) injRingHom lam c' hlowImpl hAddBound_17 α)
   intro X hX
   obtain ⟨R, hR, overIndep_2⟩ := isRatLeSqrt (matrixInProof_2 κ m → ZMod q') hX.1
   have hXR : IsUniformLocal (pairVariables X R) := indepIff.2 ⟨hX, hR, overIndep_2.symm⟩
@@ -253,9 +253,9 @@ theorem famMatrixFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m k Q q' : 
   have hU := posGt injRingHom hR
   have evalInProof_31 : IsUniformLocal (pairVariables X fun o β => R o (up injRingHom β)) :=
     indepIff.2 ⟨hX, hU, Indep.mono overIndep_2.symm (fun _ _ h => h) fun ω ω' h => by simp only [h]⟩
-  have hvalImpl : (famMatrix_3 (FamImpl.smul c (FamImpl.productSubmodules F)) (FamilyOperations.add (FamImpl.filterLocal a) (FamImpl.smul b (FamImpl.productSubmodules G)))).Y X =
-      ((FamImpl.productSubmodules fun α => FamilyOperations.push (famZMod_31 lam c' F G α)).smul c).Y X := by
-    show (FamilyOperations.push _).Y X = c • (FamImpl.productSubmodules fun α => FamilyOperations.push (famZMod_31 lam c' F G α)).Y X
+  have hvalImpl : (famMatrix_3 (FamImpl.smul c (FamImpl.pi F)) (FamilyOperations.add (FamImpl.filterLocal a) (FamImpl.smul b (FamImpl.pi G)))).Y X =
+      ((FamImpl.pi fun α => FamilyOperations.push (famZMod_31 lam c' F G α)).smul c).Y X := by
+    show (FamilyOperations.push _).Y X = c • (FamImpl.pi fun α => FamilyOperations.push (famZMod_31 lam c' F G α)).Y X
     rw [FamilyOperations.pushIdentity _ X _ evalInProof_31, zMod_8 injRingHom c a b lam c' ha hb F G X R hV hU, projIdentitySmulEq,
       ← FamilyOperations.pushEqFam (famZMod_31 lam c' F G) X hX, FamilyOperations.pushIdentity _ X R hXR]
     rfl

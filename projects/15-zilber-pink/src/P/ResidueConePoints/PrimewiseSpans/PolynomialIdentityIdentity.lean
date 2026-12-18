@@ -74,7 +74,7 @@ theorem PairMemDomUpperData.polynomialIdentityIdentity_11 (w : PairMemDomUpperDa
   unfold PairMemDomUpperData.lNeCard
   congr 1
   funext α
-  unfold PairMemDomUpperData.coneImpl
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h
   · exact congrArg _ (Cone.submoduleMatrixEqSpanRange (w.sys P h) (ha α) hjn (quantitativeInProof_10 hE α)).2
   · rfl

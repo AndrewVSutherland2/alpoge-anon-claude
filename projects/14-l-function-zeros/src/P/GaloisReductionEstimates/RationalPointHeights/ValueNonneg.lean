@@ -3,15 +3,15 @@ public import P.GaloisReductionEstimates.RationalPointHeights.BoundedDegreeMembe
 public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDistCondition
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 
 @[expose] public section
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -50,4 +50,4 @@ theorem valueNonneg_141 {Γ Δ : Type} {W₀ : MixedSampleSpace → Γ} {Z : Mix
     rw [L2Filtration.matrixIdentity_23 (h.surjectiveIffValuation p).totalRank_eq_one, ResidueGeometry.IsPolarToInvariants.eNNRealLeBall hS, matrixIdentity, h0]; ring
   exact hc ▸ ((h.surjectiveIffValuation p).matrixEqDist S t).1
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

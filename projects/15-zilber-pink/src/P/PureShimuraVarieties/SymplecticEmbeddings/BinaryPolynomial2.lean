@@ -2,7 +2,7 @@ import Mathlib
 import P.PureShimuraVarieties.SymplecticEmbeddings.IsKillingLieAlgebra
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open LieAlgebra LieSubalgebra
 
 theorem valueEqZero_1134 {V : Type*} [AddCommGroup V] [Module ℂ V] (f : Module.End ℂ V)
@@ -775,4 +775,4 @@ theorem hreflLieEquiv : LieRingLieAlgebraCondition_7 := by
 
 theorem binaryPolynomial_4 : NumberFieldValuationSubringCondition := binaryPolynomial_54 hreflLieEquiv
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

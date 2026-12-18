@@ -29,7 +29,7 @@ theorem posDefInProof_16 {H : Matrix ι ι ℂ} (h : H.PosDef) : (H.map re).PosD
     ofReal_eq_zero.1 (congrFun z i)))).1
   simpa [dotProduct, mulVec] using this
 
-theorem posDefEqMul (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) (β : V →ₗ[ℝ] V →ₗ[ℝ] V) (θ : V →ₗ[ℝ] V) (κ : LinearMap.BilinForm ℝ V) (r : V →ₗ[ℝ] Matrix ι ι ℝ)
+theorem posDefEqMul (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (β : V →ₗ[ℝ] V →ₗ[ℝ] V) (θ : V →ₗ[ℝ] V) (κ : LinearMap.BilinForm ℝ V) (r : V →ₗ[ℝ] Matrix ι ι ℝ)
     (al : ∀ x y, β x y = -β y x) (tt : ∀ x, θ (θ x) = x) (tb : ∀ x y, θ (β x y) = β (θ x) (θ y))
     (flipCondition : ∀ x y, κ x y = κ y x) (toSubringInProof : ∀ x y z, κ (β x y) z = κ (β z x) y) (kt : ∀ x y, κ x (θ y) = κ (θ x) y)
     (mvPolynomialIff : ∀ x, x ≠ 0 → κ x (θ x) < 0) (pf : ∀ z, (∀ x y, κ (β x y) z = 0) → z = 0) (relIndexNeZero : Function.Injective r)

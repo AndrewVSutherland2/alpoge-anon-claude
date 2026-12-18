@@ -35,7 +35,7 @@ theorem filterIsLittleOPowLogIdAtTop {f : ℕ → ℝ} {s : ℝ}
     ((Real.isLittleO_pow_log_id_atTop (n := 2)).comp_tendsto tendstoFilter).tendsto_div_nhds_zero
   exact (tIdentity_2 (filterInProof_36 hm hf h0) h2 hf).1
 
-theorem belowGtExp {Y : submoduleProjectiveVarieties} (hY : R.MatrixDerivationCondition Y) {f : ℕ → ℝ} {s : ℝ}
+theorem belowGtExp {Y : IntVariableSeq} (hY : R.MatrixDerivationCondition Y) {f : ℕ → ℝ} {s : ℝ}
     (hf : Tendsto (fun i => f i / R.J i) (R.U : Filter ℕ) (𝓝 s)) (h0 : 0 < s) :
     R.BelowInProof Y fun i => Real.exp (f i) / R.J i := by
   refine (hY (s / 2) (by positivity)).mono' (Eventually.of_forall fun i => measureReal_nonneg) ?_
@@ -47,9 +47,9 @@ theorem belowGtExp {Y : submoduleProjectiveVarieties} (hY : R.MatrixDerivationCo
     _ ≤ _ := by gcongr; linarith
   exact measureReal_mono fun ω hω => lt_of_le_of_lt hle hω
 
-theorem indMono {Z Y : submoduleProjectiveVarieties} {z} (hZImpl : R.MeasureUniformOnCondition Z z) (hz : 0 < R.logHeightLeFinrank_2 z)
+theorem indMono {Z Y : IntVariableSeq} {z} (hZImpl : R.MeasureUniformOnCondition Z z) (hz : 0 < R.scaledUltralimit z)
     (hY : ∀ i, Loc (Y i))
-    (hi : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
+    (hi : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
     (hb : R.MatrixDerivationCondition Y) : R.MeasureUniformOnCondition (Z + Y) z := by
   have hs : R.FilterLogCondition z := hZImpl.2.1 ()
   have hn : R.ProdRealCondition Z fun _ : Unit => Y := by
@@ -91,7 +91,7 @@ theorem valuationSubringEqS {s : ℝ} (hs : 0 < s) : ∃ u, (valuationSubringInP
   refine ⟨u, ⟨?_, ⟨s + 1, ?_⟩, fun _ _ => (by rw [hd]; exact hs)⟩, hd⟩ <;>
     filter_upwards [hb] with i ⟨hJImpl, h1, _, h3⟩
   · exact_mod_cast h1
-  · simp only [coeffEqSupport, Int.cast_natCast, Nat.abs_cast]
+  · simp only [castNatSeq, Int.cast_natCast, Nat.abs_cast]
     change (u i : ℝ) ≤ _
     rw [← Real.exp_log (by linarith : (0 : ℝ) < u i)]
     exact Real.exp_le_exp.2 (by nlinarith [Real.log_two_lt_d9])
@@ -112,13 +112,13 @@ private theorem tendstoGtLog_2 (hWeightedHomogeneousComponent : 𝔭.SubringLamC
   exact this.congr fun i => by ring
 
 theorem tendstoGtFilter_2 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hz : R.FilterLogCondition z) (α : ℕ) :
-    Tendsto (fun i => zModGtSub R 𝔭 z α i / R.J i) (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 z - α * 𝔭.depth R)) :=
+    Tendsto (fun i => zModGtSub R 𝔭 z α i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit z - α * 𝔭.depth R)) :=
   (hz.tendstoGtAtTop_5.sub ((tendstoGtLog_2 hWeightedHomogeneousComponent 5).const_mul (α : ℝ))).congr fun i => by simp only [zModGtSub]; ring
 
 variable {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c)
 
 theorem univInProof (hn : 0 < R.n) (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 0 < 𝔭.depth R) (hz : R.FilterLogCondition z) {ρ : ℕ}
-    (hρ : (ρ + 1) * 𝔭.depth R < R.logHeightLeFinrank_2 z) : W.toConeActMulActionDepthData.DepLamCondition 𝔭 Set.univ ρ (zModGtSub R 𝔭 z) := by
+    (hρ : (ρ + 1) * 𝔭.depth R < R.scaledUltralimit z) : W.toConeActMulActionDepthData.DepLamCondition 𝔭 Set.univ ρ (zModGtSub R 𝔭 z) := by
   have hle : ∀ α ≤ ρ, (α : ℝ) * 𝔭.depth R ≤ ρ * 𝔭.depth R := fun α hα => by gcongr
   have hsize : ∀ α ≤ ρ, R.FilterLogCondition (zModGtSub R 𝔭 z α) := fun α hα =>
     filterIsLittleOPowLogIdAtTop (tendstoGtFilter_2 hWeightedHomogeneousComponent hz α) (by linarith [hle α hα])

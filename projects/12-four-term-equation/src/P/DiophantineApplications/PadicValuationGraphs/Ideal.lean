@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace valuationIdentityEqAlgebraMap_2
 
@@ -117,35 +117,35 @@ theorem detLogNeAlgebraMap (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Algebr
   rw [hrs, map_div₀]
   field_simp
 
-theorem withZeroNeZeroIffExistsLt_3 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) (hl : logLeNatAbs γ < logLeNatAbs δ) : γ < δ := by
+theorem withZeroNeZeroIffExistsLt_3 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) (hl : logSize γ < logSize δ) : γ < δ := by
   obtain ⟨g, rfl⟩ := WithZero.ne_zero_iff_exists.mp hγ
   obtain ⟨d, rfl⟩ := WithZero.ne_zero_iff_exists.mp hδ
-  simp only [logLeNatAbs, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hl
+  simp only [logSize, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hl
   rw [WithZero.coe_lt_coe]
   show Multiplicative.toAdd g < Multiplicative.toAdd d
   rw [Prod.Lex.lt_iff]
   exact Or.inl hl
 
-theorem withZeroNeZeroIffExistsEq_2 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) (hl : logLeNatAbs γ = logLeNatAbs δ) (ho : primrecSucc γ = primrecSucc δ) :
+theorem withZeroNeZeroIffExistsEq_2 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) (hl : logSize γ = logSize δ) (ho : ord γ = ord δ) :
     γ = δ := by
   obtain ⟨g, rfl⟩ := WithZero.ne_zero_iff_exists.mp hγ
   obtain ⟨d, rfl⟩ := WithZero.ne_zero_iff_exists.mp hδ
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe, neg_inj] at hl ho
+  simp only [logSize, ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe, neg_inj] at hl ho
   congr 1
   apply Multiplicative.toAdd.injective
   apply ofLex.injective
   exact Prod.ext hl ho
 
-theorem primrecSuccIdentity_228 : logLeNatAbs (1 : Γ) = 0 ∧ primrecSucc (1 : Γ) = 0 := by
+theorem primrecSuccIdentity_228 : logSize (1 : Γ) = 0 ∧ ord (1 : Γ) = 0 := by
   have h : (1 : Γ) = ((1 : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := rfl
   rw [h]
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe, toAdd_one]
+  simp only [logSize, ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe, toAdd_one]
   exact ⟨rfl, by simp⟩
 
-theorem oneStrictBound_56 {γ : Γ} (hl : logLeNatAbs γ = 0) (ho : primrecSucc γ = 1) : γ < 1 := by
-  have hγ : γ ≠ 0 := by rintro rfl; simp [primrecSucc] at ho
+theorem oneStrictBound_56 {γ : Γ} (hl : logSize γ = 0) (ho : ord γ = 1) : γ < 1 := by
+  have hγ : γ ≠ 0 := by rintro rfl; simp [ord] at ho
   obtain ⟨g, rfl⟩ := WithZero.ne_zero_iff_exists.mp hγ
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hl ho
+  simp only [logSize, ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hl ho
   rw [← WithZero.coe_one, WithZero.coe_lt_coe]
   show Multiplicative.toAdd g < Multiplicative.toAdd 1
   rw [Prod.Lex.lt_iff]
@@ -417,28 +417,28 @@ theorem oneBound_414 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
     · fin_cases i
       exacts [ha.1, hca, he]
 
-theorem multiplicativeIdentity_30 (γ : Γ) (h0 : γ ≠ 0) (subgroupZMod_3 : primrecSucc γ = 0) :
-    γ = ((Multiplicative.ofAdd (toLex (logLeNatAbs γ, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+theorem multiplicativeIdentity_30 (γ : Γ) (h0 : γ ≠ 0) (subgroupZMod_3 : ord γ = 0) :
+    γ = ((Multiplicative.ofAdd (toLex (logSize γ, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
   have hx : ((x : Γ) ≠ 0) := h0
-  simp only [primrecSucc, logLeNatAbs, dite_eq_right hx, WithZero.unzero_coe, neg_eq_zero] at subgroupZMod_3 ⊢
+  simp only [ord, logSize, dite_eq_right hx, WithZero.unzero_coe, neg_eq_zero] at subgroupZMod_3 ⊢
   rw [← subgroupZMod_3]
   rfl
 
-theorem h0MultiplicativeLe (γ γ' : Γ) (h0 : γ ≠ 0) (h0Impl : γ' ≠ 0) (subgroupZMod_3 : primrecSucc γ = 0) (hPrimrecSuccEqZero_8 : primrecSucc γ' = 0) :
-    (logLeNatAbs γ < logLeNatAbs γ' → γ < γ') ∧ (logLeNatAbs γ ≤ logLeNatAbs γ' → γ ≤ γ') := by
+theorem h0MultiplicativeLe (γ γ' : Γ) (h0 : γ ≠ 0) (h0Impl : γ' ≠ 0) (subgroupZMod_3 : ord γ = 0) (argumentInProof_418 : ord γ' = 0) :
+    (logSize γ < logSize γ' → γ < γ') ∧ (logSize γ ≤ logSize γ' → γ ≤ γ') := by
   have e := multiplicativeIdentity_30 γ h0 subgroupZMod_3
-  have e' := multiplicativeIdentity_30 γ' h0Impl hPrimrecSuccEqZero_8
+  have e' := multiplicativeIdentity_30 γ' h0Impl argumentInProof_418
   constructor
   · intro h
     calc γ = _ := e
-      _ < ((Multiplicative.ofAdd (toLex (logLeNatAbs γ', (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) :=
+      _ < ((Multiplicative.ofAdd (toLex (logSize γ', (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) :=
           WithZero.coe_lt_coe.mpr (Multiplicative.ofAdd_lt.mpr
           (Prod.Lex.toLex_lt_toLex.mpr (Or.inl h)))
       _ = γ' := e'.symm
   · intro h
     calc γ = _ := e
-      _ ≤ ((Multiplicative.ofAdd (toLex (logLeNatAbs γ', (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) :=
+      _ ≤ ((Multiplicative.ofAdd (toLex (logSize γ', (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) :=
           WithZero.coe_le_coe.mpr (Multiplicative.ofAdd_le.mpr
           (Prod.Lex.toLex_le_toLex.mpr (h.lt_or_eq.imp id fun h' => ⟨h', le_rfl⟩)))
       _ = γ' := e'.symm
@@ -590,10 +590,10 @@ theorem detLogMembership_8 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Algebr
   refine ⟨B, A, hB1, hA1, hA0Impl, ?_⟩
   rw [inv_div]
 
-theorem oneIdentity_350 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) (ho : primrecSucc γ = 0) : γ = 1 := by
+theorem oneIdentity_350 {γ : Γ} (h0 : γ ≠ 0) (hl : logSize γ = 0) (ho : ord γ = 0) : γ = 1 := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
-  unfold logLeNatAbs at hl
-  unfold primrecSucc at ho
+  unfold logSize at hl
+  unfold ord at ho
   simp only [WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
   have hx : ofLex (Multiplicative.toAdd x) = (0, 0) := Prod.ext hl (by omega)
   have : x = 1 := by
@@ -602,12 +602,12 @@ theorem oneIdentity_350 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) (ho 
     rw [hx]; rfl
   rw [this]; rfl
 
-theorem oneStrictBound_75 {γ : Γ} (hl : logLeNatAbs γ = 0) (ho : 0 < primrecSucc γ) : γ < 1 := by
+theorem oneStrictBound_75 {γ : Γ} (hl : logSize γ = 0) (ho : 0 < ord γ) : γ < 1 := by
   by_cases h0 : γ = 0
   · rw [h0]; exact zero_lt_one
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
-  unfold logLeNatAbs at hl
-  unfold primrecSucc at ho
+  unfold logSize at hl
+  unfold ord at ho
   simp only [WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
   rw [← WithZero.coe_one, WithZero.coe_lt_coe]
   show Multiplicative.toAdd x < Multiplicative.toAdd (1 : Multiplicative (ℝ ×ₗ ℤ))
@@ -656,7 +656,7 @@ theorem aevalEqOne_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
 theorem subalgebraDistinct_7 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {D : Derivation (PadicAlgCl p) F F} {z η g : F} {c : PadicAlgCl p}
     {Φ : MvPolynomial (Fin 3) (PadicAlgCl p)} (hE : CharZeroMvPolynomialCondition_2 z c η Φ) (H : submoduleInProof_22 D z c) (hF : H.SignIdentityWittVectorCondition η)
-    (hg : g ≠ 0) : {a | subalgebraInProof c a ∧ primrecSucc (H.u a g) ≠ 0}.Finite := by
+    (hg : g ≠ 0) : {a | subalgebraInProof c a ∧ ord (H.u a g) ≠ 0}.Finite := by
   obtain ⟨P, Q, -, hspImpl⟩ := H.split g hg
   refine (P * Q).roots.toFinset.finite_toSet.subset ?_
   rintro a ⟨ha, subgroupZMod_3⟩
@@ -688,7 +688,7 @@ theorem subalgebraDistinct_7 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Alge
     field_simp
   apply subgroupZMod_3
   rw [hg', map_div₀, map_mul, hh, aevalEqOne_4 hplImpl hz hPa, aevalEqOne_4 hplImpl hz hQa]
-  unfold primrecSucc
+  unfold ord
   simp
   rfl
 
@@ -702,17 +702,17 @@ def subringPadicAlgCl_5 (p : ℕ) [Fact p.Prime] : Subring (PadicAlgCl p) where
   zero_mem' := by simp
   neg_mem' {x} hx := by simpa using hx
 
-theorem oneIdentity_483 {γ : Γ} (h : γ ≠ 0) (hl : logLeNatAbs γ = 0) (ho : primrecSucc γ = 0) : γ = 1 := by
+theorem oneIdentity_483 {γ : Γ} (h : γ ≠ 0) (hl : logSize γ = 0) (ho : ord γ = 0) : γ = 1 := by
   obtain ⟨g, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp only [logLeNatAbs, primrecSucc, h, dite_false, WithZero.unzero_coe] at hl ho
+  simp only [logSize, ord, h, dite_false, WithZero.unzero_coe] at hl ho
   rw [← WithZero.coe_one, WithZero.coe_inj]
   have hx : ofLex (Multiplicative.toAdd g) = (0, 0) := Prod.ext hl (by omega)
   have : Multiplicative.toAdd g = toLex (0, 0) := by rw [← toLex_ofLex (Multiplicative.toAdd g), hx]
   exact toAdd_eq_zero.mp this
 
-theorem oneStrictBound_52 {γ : Γ} (h : γ ≠ 0) (hl : logLeNatAbs γ = 0) (ho : 0 < primrecSucc γ) : γ < 1 := by
+theorem oneStrictBound_52 {γ : Γ} (h : γ ≠ 0) (hl : logSize γ = 0) (ho : 0 < ord γ) : γ < 1 := by
   obtain ⟨g, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp only [logLeNatAbs, primrecSucc, h, dite_false, WithZero.unzero_coe] at hl ho
+  simp only [logSize, ord, h, dite_false, WithZero.unzero_coe] at hl ho
   rw [← WithZero.coe_one, WithZero.coe_lt_coe]
   change Multiplicative.toAdd g < toLex ((0 : ℝ), (0 : ℤ))
   rw [← toLex_ofLex (Multiplicative.toAdd g)]
@@ -920,7 +920,7 @@ theorem algebraMapMemDetLog_2 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Alg
     intro h
     have h1 := hplImpl.2
     rw [h, map_zero] at h1
-    simp [primrecSucc] at h1
+    simp [ord] at h1
   have hza : u (z - algebraMap (PadicAlgCl p) F a) < 1 := by
     have h1 := hplImpl.2
     exact oneStrictBound_52 ((Valuation.ne_zero_iff u).mpr hzneImpl) (hplImpl.1.1 _) (by rw [h1]; norm_num)
@@ -1116,16 +1116,16 @@ theorem mEqAlgebraMap_2 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Algebra (
     ∃ (ν : PadicAlgCl p) (m : ℕ), ν ≠ 0 ∧ (c = 0 → m = 0) ∧
       g * h / (algebraMap (PadicAlgCl p) F ν * z ^ m) ∈ detLog z c η ∧
       algebraMap (PadicAlgCl p) F ν * z ^ m / (g * h) ∈ detLog z c η := by
-  obtain ⟨hNeInProof_2, m1, h1, hm1, a1, b1Impl⟩ := hg
+  obtain ⟨argumentInProof_195, m1, h1, hm1, a1, b1Impl⟩ := hg
   obtain ⟨hLeAddLeftIdentity, prodEqMul, h2, hm2Impl, a2, b2Impl⟩ := hh
-  refine ⟨hNeInProof_2 * hLeAddLeftIdentity, m1 + prodEqMul, mul_ne_zero h1 h2, fun hc => by simp [hm1 hc, hm2Impl hc], ?_, ?_⟩
-  · have e : g * h / (algebraMap (PadicAlgCl p) F (hNeInProof_2 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul)) =
-        g / (algebraMap (PadicAlgCl p) F hNeInProof_2 * z ^ m1) *
+  refine ⟨argumentInProof_195 * hLeAddLeftIdentity, m1 + prodEqMul, mul_ne_zero h1 h2, fun hc => by simp [hm1 hc, hm2Impl hc], ?_, ?_⟩
+  · have e : g * h / (algebraMap (PadicAlgCl p) F (argumentInProof_195 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul)) =
+        g / (algebraMap (PadicAlgCl p) F argumentInProof_195 * z ^ m1) *
           (h / (algebraMap (PadicAlgCl p) F hLeAddLeftIdentity * z ^ prodEqMul)) := by
       rw [map_mul, pow_add, div_mul_div_comm]; ring
     rw [e]; exact mulMemDetLog p a1 a2
-  · have e : algebraMap (PadicAlgCl p) F (hNeInProof_2 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul) / (g * h) =
-        algebraMap (PadicAlgCl p) F hNeInProof_2 * z ^ m1 / g *
+  · have e : algebraMap (PadicAlgCl p) F (argumentInProof_195 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul) / (g * h) =
+        algebraMap (PadicAlgCl p) F argumentInProof_195 * z ^ m1 / g *
           (algebraMap (PadicAlgCl p) F hLeAddLeftIdentity * z ^ prodEqMul / h) := by
       rw [map_mul, pow_add, div_mul_div_comm]; ring
     rw [e]; exact mulMemDetLog p b1Impl b2Impl
@@ -1365,11 +1365,11 @@ theorem aLtNorm (p : ℕ) [Fact p.Prime] {a b : ℝ} (ha : 0 ≤ a) (hab : a < b
   · rw [norm_zpow]
     exact hn1
 
-theorem multiplicativeIdentity_12 (γ : Γ) (h0 : γ ≠ 0) (subgroupZMod_3 : primrecSucc γ = 0) :
-    γ = ((Multiplicative.ofAdd (toLex (logLeNatAbs γ, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+theorem multiplicativeIdentity_12 (γ : Γ) (h0 : γ ≠ 0) (subgroupZMod_3 : ord γ = 0) :
+    γ = ((Multiplicative.ofAdd (toLex (logSize γ, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   obtain ⟨m, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
-  have h1 : primrecSucc (m : Γ) = -(ofLex (Multiplicative.toAdd m)).2 := by simp [primrecSucc]
-  have h2 : logLeNatAbs (m : Γ) = (ofLex (Multiplicative.toAdd m)).1 := by simp [logLeNatAbs]
+  have h1 : ord (m : Γ) = -(ofLex (Multiplicative.toAdd m)).2 := by simp [ord]
+  have h2 : logSize (m : Γ) = (ofLex (Multiplicative.toAdd m)).1 := by simp [logSize]
   rw [h1, neg_eq_zero] at subgroupZMod_3
   rw [h2, ← subgroupZMod_3]
   simp
@@ -1422,7 +1422,7 @@ theorem algebraMapIdentity_536 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Al
       Real.log_le_log_iff (norm_pos_iff.mpr hs) (norm_pos_iff.mpr ht)]
   · intro a ρ g hg
     have h0 : H.v a ρ g ≠ 0 := (Valuation.ne_zero_iff _).mpr hg
-    obtain ⟨x, hx0, hx⟩ := NormedField.exists_norm_lt (PadicAlgCl p) (Real.exp_pos (logLeNatAbs (H.v a ρ g)))
+    obtain ⟨x, hx0, hx⟩ := NormedField.exists_norm_lt (PadicAlgCl p) (Real.exp_pos (logSize (H.v a ρ g)))
     have hx' : x ≠ 0 := norm_pos_iff.mp hx0
     refine ⟨x, hx', ?_⟩
     rw [algebraMapEqMultiplicative p H a ρ x hx', multiplicativeIdentity_12 _ h0 (H.real a ρ g)]
@@ -2560,12 +2560,12 @@ theorem algebraMapMemDetLog_10 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Al
   exact algebraMapMemDetLog_6 p hE H
     (fun t μ ht hμ hv' => algebraMapMemDetLog p hE H hF t μ ht hμ hv') hs hν hk hvImpl
 
-theorem primrecSucc_5 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) :
-    (primrecSucc γ = 0 → γ = 1) ∧ (0 < primrecSucc γ → γ < 1) := by
+theorem primrecSucc_5 {γ : Γ} (h0 : γ ≠ 0) (hl : logSize γ = 0) :
+    (ord γ = 0 → γ = 1) ∧ (0 < ord γ → γ < 1) := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
   have hx : x = Multiplicative.ofAdd (toLex ((ofLex (Multiplicative.toAdd x)).1,
       (ofLex (Multiplicative.toAdd x)).2)) := rfl
-  simp only [logLeNatAbs, primrecSucc, h0, ↓reduceDIte, WithZero.unzero_coe] at hl ⊢
+  simp only [logSize, ord, h0, ↓reduceDIte, WithZero.unzero_coe] at hl ⊢
   constructor
   · intro ho
     rw [hx, hl, show (ofLex (Multiplicative.toAdd x)).2 = 0 by omega]
@@ -2587,7 +2587,7 @@ theorem algebraMapIdentity_625 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Al
     exact (_root_.map_ne_zero (algebraMap (PadicAlgCl p) F)).mpr ht
   · intro h
     rw [h] at h1
-    simp [primrecSucc] at h1
+    simp [ord] at h1
 
 theorem aevalIdentity_524 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {D : Derivation (PadicAlgCl p) F F} {z : F} {c : PadicAlgCl p} (H : submoduleInProof_22 D z c)
@@ -2757,23 +2757,23 @@ theorem algebraMapDistinct_23 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Alg
   have hinv := detLogMembership_8 p hE H hF hinImpl hρ (hHahnSeriesIdentity 0 ρ hρ)
   rwa [inv_div] at hinv
 
-theorem primrecSuccIdentity_214 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : primrecSucc (γ * δ) = primrecSucc γ + primrecSucc δ := by
+theorem primrecSuccIdentity_214 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : ord (γ * δ) = ord γ + ord δ := by
   obtain ⟨x, rfl⟩ : ∃ x : Multiplicative (ℝ ×ₗ ℤ), (x : Γ) = γ := ⟨_, WithZero.coe_unzero hγ⟩
   obtain ⟨y, rfl⟩ : ∃ y : Multiplicative (ℝ ×ₗ ℤ), (y : Γ) = δ := ⟨_, WithZero.coe_unzero hδ⟩
   rw [← WithZero.coe_mul]
-  simp only [primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
+  simp only [ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
     Prod.snd_add]
   ring
 
-theorem primrecSuccIdentity_21 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : primrecSucc (γ / δ) = primrecSucc γ - primrecSucc δ := by
+theorem primrecSuccIdentity_21 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : ord (γ / δ) = ord γ - ord δ := by
   have h := primrecSuccIdentity_214 (div_ne_zero hγ hδ) hδ
   rw [div_mul_cancel₀ γ hδ] at h
   omega
 
-theorem primrecSuccIff_52 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) :
-    (γ ≤ 1 ↔ 0 ≤ primrecSucc γ) ∧ (γ = 1 ↔ primrecSucc γ = 0) := by
+theorem primrecSuccIff_52 {γ : Γ} (h0 : γ ≠ 0) (hl : logSize γ = 0) :
+    (γ ≤ 1 ↔ 0 ≤ ord γ) ∧ (γ = 1 ↔ ord γ = 0) := by
   obtain ⟨x, rfl⟩ : ∃ x : Multiplicative (ℝ ×ₗ ℤ), (x : Γ) = γ := ⟨_, WithZero.coe_unzero h0⟩
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ⊢
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ⊢
   rw [← WithZero.coe_one, WithZero.coe_le_coe, WithZero.coe_inj, ← Multiplicative.toAdd_le,
     toAdd_one, ← toAdd_eq_zero]
   generalize Multiplicative.toAdd x = q at hl ⊢
@@ -2804,7 +2804,7 @@ theorem algebraMapEqOne_46 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Algebr
   have h2 : H.u b (z - algebraMap (PadicAlgCl p) F b) < 1 := by
     have subgroupZMod_3 := hP.2
     have hNeInProof : H.u b (z - algebraMap (PadicAlgCl p) F b) ≠ 0 := by
-      intro h; rw [h] at subgroupZMod_3; simp [primrecSucc] at subgroupZMod_3
+      intro h; rw [h] at subgroupZMod_3; simp [ord] at subgroupZMod_3
     have hl := primrecSuccIff_52 hNeInProof (hP.1.1 _)
     refine lt_of_le_of_ne (hl.1.mpr (by omega)) ?_
     intro h; have := hl.2.mp h; omega
@@ -2817,7 +2817,7 @@ theorem primrecSuccEqPadicAlgCl (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [A
     {D : Derivation (PadicAlgCl p) F F} {z η : F} {c : PadicAlgCl p}
     {Φ : MvPolynomial (Fin 3) (PadicAlgCl p)} (hE : CharZeroMvPolynomialCondition_2 z c η Φ) (H : submoduleInProof_22 D z c) (hF : H.SignIdentityWittVectorCondition η)
     (n : ℕ) : ∀ (s : F) (T : Finset (PadicAlgCl p)), s ∈ detLog z c η → s ≠ 0 → (∀ b ∈ T, subalgebraInProof c b) →
-      (∀ b, subalgebraInProof c b → primrecSucc (H.u b s) ≠ 0 → b ∈ T) → ∑ b ∈ T, (primrecSucc (H.u b s)).toNat = n →
+      (∀ b, subalgebraInProof c b → ord (H.u b s) ≠ 0 → b ∈ T) → ∑ b ∈ T, (ord (H.u b s)).toNat = n →
       ∃ (P : (PadicAlgCl p)[X]) (k : ℕ), P ≠ 0 ∧ s * z ^ k / aeval z P ∈ detLog z c η ∧
         aeval z P / (s * z ^ k) ∈ detLog z c η := by
   have hz : ∀ P : (PadicAlgCl p)[X], P ≠ 0 → aeval z P ≠ 0 := fun P hP h0 =>
@@ -2842,10 +2842,10 @@ theorem primrecSuccEqPadicAlgCl (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [A
   | succ n ih =>
     intro s T hs h0 hTi hT hn
     obtain ⟨a, haTImpl, hpos⟩ := Finset.exists_ne_zero_of_sum_ne_zero
-      (by rw [hn]; omega : ∑ b ∈ T, (primrecSucc (H.u b s)).toNat ≠ 0)
+      (by rw [hn]; omega : ∑ b ∈ T, (ord (H.u b s)).toNat ≠ 0)
     have ha := hTi a haTImpl
     have hla := primrecSuccIff_52 ((Valuation.ne_zero_iff _).mpr h0) ((H.place a ha).1.1 s)
-    have subgroupZMod_3 : 0 < primrecSucc (H.u a s) := by
+    have subgroupZMod_3 : 0 < ord (H.u a s) := by
       have := hla.1.mp ((oneBound_414 p hE H hF hs).2 a ha); omega
     have hlt : H.u a s < 1 := lt_of_le_of_ne ((oneBound_414 p hE H hF hs).2 a ha)
       (fun h => by have := hla.2.mp h; omega)
@@ -2870,10 +2870,10 @@ theorem primrecSuccEqPadicAlgCl (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [A
     have hu' : ∀ b, subalgebraInProof c b → H.u b s' =
         H.u b s / H.u b (z - algebraMap (PadicAlgCl p) F a) := by
       intro b hb; rw [hs', map_div₀, map_mul, hw b hb, mul_one]
-    have hotherImpl : ∀ b, subalgebraInProof c b → b ≠ a → primrecSucc (H.u b s') = primrecSucc (H.u b s) := by
+    have hotherImpl : ∀ b, subalgebraInProof c b → b ≠ a → ord (H.u b s') = ord (H.u b s) := by
       intro b hb hba
       rw [hu' b hb, algebraMapEqOne_46 p H hb (Ne.symm hba), div_one]
-    have hat : primrecSucc (H.u a s') = primrecSucc (H.u a s) - 1 := by
+    have hat : ord (H.u a s') = ord (H.u a s) - 1 := by
       rw [hu' a ha, primrecSuccIdentity_21 ((Valuation.ne_zero_iff _).mpr h0)
         ((Valuation.ne_zero_iff _).mpr hza), (H.place a ha).2]
     obtain ⟨P', k', hP', h1, h2⟩ := ih s' T hDetLogIdentity_3 hFinitePlaceIdentity_2 hTi (by
@@ -2881,10 +2881,10 @@ theorem primrecSuccEqPadicAlgCl (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [A
       by_cases hba : b = a
       · rw [hba]; exact haTImpl
       · exact hT b hb (by rwa [hotherImpl b hb hba] at hb0Impl)) (by
-      have hsum := Finset.add_sum_erase T (fun b => (primrecSucc (H.u b s)).toNat) haTImpl
-      have hsum' := Finset.add_sum_erase T (fun b => (primrecSucc (H.u b s')).toNat) haTImpl
-      have hcong : ∑ b ∈ T.erase a, (primrecSucc (H.u b s')).toNat =
-          ∑ b ∈ T.erase a, (primrecSucc (H.u b s)).toNat := by
+      have hsum := Finset.add_sum_erase T (fun b => (ord (H.u b s)).toNat) haTImpl
+      have hsum' := Finset.add_sum_erase T (fun b => (ord (H.u b s')).toNat) haTImpl
+      have hcong : ∑ b ∈ T.erase a, (ord (H.u b s')).toNat =
+          ∑ b ∈ T.erase a, (ord (H.u b s)).toNat := by
         refine Finset.sum_congr rfl fun b hb => ?_
         rw [hotherImpl b (hTi b (Finset.mem_of_mem_erase hb)) (Finset.ne_of_mem_erase hb)]
       rw [hat] at hsum'
@@ -2943,7 +2943,7 @@ theorem unfoldOver : OverSubmoduleCondition := by
   have e1 := congrArg (aeval z) ePImpl
   have e2 := congrArg (aeval z) eQImpl
   simp only [map_mul, hP0, hAevalGtElim, aeval_C, map_pow, aeval_X] at e1 e2
-  have maxWronskianRatio : aeval z (P0 / GCDMonoid.gcd P0 LatticeSubmoduleCondition) = algebraMap (PadicAlgCl p) F κ * aeval z Ps * z ^ kt /
+  have epImpl : aeval z (P0 / GCDMonoid.gcd P0 LatticeSubmoduleCondition) = algebraMap (PadicAlgCl p) F κ * aeval z Ps * z ^ kt /
       aeval z (GCDMonoid.gcd P0 LatticeSubmoduleCondition) := by
     rw [eq_div_iff ha, mul_comm]; exact e1
   have eq : aeval z (LatticeSubmoduleCondition / GCDMonoid.gcd P0 LatticeSubmoduleCondition) = aeval z Pt * z ^ flipCondition / aeval z (GCDMonoid.gcd P0 LatticeSubmoduleCondition) := by
@@ -2951,10 +2951,10 @@ theorem unfoldOver : OverSubmoduleCondition := by
   refine ⟨P0 / GCDMonoid.gcd P0 LatticeSubmoduleCondition, LatticeSubmoduleCondition / GCDMonoid.gcd P0 LatticeSubmoduleCondition, isCoprime_div_gcd_div_gcd hAevalDistinct_13, hP, hQ,
     ?_, ?_⟩
   · convert valuationIdentityEqAlgebraMap_2.mulMemDetLog p h1 h4 using 1
-    rw [maxWronskianRatio, eq]
+    rw [epImpl, eq]
     field_simp
   · convert valuationIdentityEqAlgebraMap_2.mulMemDetLog p h2 h3 using 1
-    rw [maxWronskianRatio, eq]
+    rw [epImpl, eq]
     field_simp
 
 end Arithmetic.PadicValuationGraphs

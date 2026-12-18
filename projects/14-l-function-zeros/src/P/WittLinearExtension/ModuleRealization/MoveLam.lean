@@ -8,10 +8,10 @@ public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.PrimePowerFiltrationSystem
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 public import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
-public import P.CellFunctionalCalculus.CellStabilisers.CellStab
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
+public import P.CellFunctionalCalculus.CellStabilisers.OppositeFiltrationPair
 
 @[expose] public section
 
@@ -40,10 +40,10 @@ theorem spanIdentity_96 (e : subgroupInProof_17 L) {σ : Type} (s : Finset σ) (
   | nil => exact valueEqZero_396 e
   | cons b l ih => simp only [List.map_cons, List.foldr_cons]; rw [subgroupInProof_17.boxIdentity, ih]
 
-theorem eqOrNeNNReal {x y : L2Filtration L} {c : ℝ} (h : CondSuccCondition x y c) (t : ℝ≥0) : CondSuccCondition (t • x) (t • y) (t * c) := by
+theorem eqOrNeNNReal {x y : L2Filtration L} {c : ℝ} (h : ShiftClose x y c) (t : ℝ≥0) : ShiftClose (t • x) (t • y) (t * c) := by
   rcases eq_or_ne t 0 with rfl | ht
   · rw [L2Filtration.arithmeticActionLeftMulMatrix, L2Filtration.arithmeticActionLeftMulMatrix, L2Filtration.evalIffEqConst, L2Filtration.evalIffEqConst, NNReal.coe_zero, zero_mul]
-    exact CondSuccCondition.reflImpl _ le_rfl
+    exact ShiftClose.reflImpl _ le_rfl
   · have key : ∀ a : ℝ, (a - t * c) / t = a / t - c := fun a => by
       have : (t : ℝ) ≠ 0 := NNReal.coe_ne_zero.2 ht
       field_simp
@@ -53,12 +53,12 @@ theorem eqOrNeNNReal {x y : L2Filtration L} {c : ℝ} (h : CondSuccCondition x y
     · rw [L2Filtration.stepBoundInProof ht, L2Filtration.stepBoundInProof ht, key]
       exact h.2 _
 
-theorem spanUniv_16 {σ : Type} (s : Finset σ) {x y : σ → L2Filtration L} {c : ℝ} (h : ∀ α, CondSuccCondition (x α) (y α) c) :
-    CondSuccCondition (ResidueGeometry.boxSum s x) (ResidueGeometry.boxSum s y) (s.card * c) := by
-  have lists : ∀ l : List σ, CondSuccCondition ((l.map x).foldr (· ⊞₂ ·) 0) ((l.map y).foldr (· ⊞₂ ·) 0) (l.length * c) := by
+theorem spanUniv_16 {σ : Type} (s : Finset σ) {x y : σ → L2Filtration L} {c : ℝ} (h : ∀ α, ShiftClose (x α) (y α) c) :
+    ShiftClose (ResidueGeometry.boxSum s x) (ResidueGeometry.boxSum s y) (s.card * c) := by
+  have lists : ∀ l : List σ, ShiftClose ((l.map x).foldr (· ⊞₂ ·) 0) ((l.map y).foldr (· ⊞₂ ·) 0) (l.length * c) := by
     intro l
     induction l with
-    | nil => simpa using CondSuccCondition.reflImpl (0 : L2Filtration L) le_rfl
+    | nil => simpa using ShiftClose.reflImpl (0 : L2Filtration L) le_rfl
     | cons b l ih =>
       simp only [List.map_cons, List.foldr_cons, List.length_cons, Nat.cast_succ]
       exact ((h b).box ih).mono (le_of_eq (by ring))
@@ -168,8 +168,8 @@ theorem moveLam : LamSubmoduleCondition_4 := by
         isHomogeneousInProof (R.hφ.comp (W.rank_act h)) (R.X.a g • (subgroupSub ((R.X.nlImpl (matrixInProof_57 A l)).tor p TrdegOverCondition s) • Y)) := by
     intro TrdegOverCondition s Y
     have maxIdentity : factorialMatrixMatrix R h g (matrixInProof_57 A l) =
-        MatrixZModCondition.map (R.hφ.comp (W.rank_act h)) (R.X.subfieldInProof_8 g (R.X.nlImpl (matrixInProof_57 A l))) := rfl
-    rw [maxIdentity, ← MatrixZModCondition.unitsEqTor _ (R.hφ.comp (W.rank_act h)), ← isHomogeneousEqSubgroupSub, smul_smul, ← R.X.torEqSubfield, mul_smul]
+        OppositeFiltrationPair.map (R.hφ.comp (W.rank_act h)) (R.X.subfieldInProof_8 g (R.X.nlImpl (matrixInProof_57 A l))) := rfl
+    rw [maxIdentity, ← OppositeFiltrationPair.unitsEqTor _ (R.hφ.comp (W.rank_act h)), ← isHomogeneousEqSubgroupSub, smul_smul, ← R.X.torEqSubfield, mul_smul]
   have line : ∀ i : σ × Fin (m + 1), AtTopCondition_2 p
       (fun TrdegOverCondition => subgroupSub ((R.X.nlImpl (matrixInProof_57 A l)).tor p TrdegOverCondition (adjoinRoot TrdegOverCondition t)) •
         R.Λ.line (finsuppSingle_7 (w i.1)) ((i.2 : ℕ) + 1))
@@ -190,9 +190,9 @@ theorem moveLam : LamSubmoduleCondition_4 := by
   have hpD : (0 : ℝ) < (p : ℝ) ^ TrdegOverCondition := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) _
   have hCD : 0 ≤ C / (p : ℝ) ^ TrdegOverCondition := div_nonneg hC0Impl hpD.le
   rw [expand w hw, expand _ (subfieldToFun l t hw), pull]
-  refine (isHomogeneousIff _).2 (CondSuccCondition.smul _ ?_)
+  refine (isHomogeneousIff _).2 (ShiftClose.smul _ ?_)
   simp only [B, spanIdentity_96, lineEqInProof]
-  have inner : ∀ α, CondSuccCondition
+  have inner : ∀ α, ShiftClose
       (ResidueGeometry.boxSum Finset.univ fun j : Fin (m + 1) => a (α, j) •
         (subgroupSub ((R.X.nlImpl (matrixInProof_57 A l)).tor p TrdegOverCondition (adjoinRoot TrdegOverCondition t)) • R.Λ.line (finsuppSingle_7 (w α)) ((j : ℕ) + 1)))
       (ResidueGeometry.boxSum Finset.univ fun j : Fin (m + 1) => a (α, j) •

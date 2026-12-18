@@ -38,11 +38,11 @@ private theorem inductionOnEmptyEq_2 {z z' : σ → ℤ} {T : Finset σ} (h : �
     rw [d.insertIdentity_4 z hβ, d.insertIdentity_4 z' hβ, h β (Finset.mem_insert_self β T),
       ih fun γ hγ => h γ (Finset.mem_insert_of_mem hγ)]
 private theorem mvPolynomialIffMatrix (β β' : σ) (h : β ≠ β') (w w') :
-    (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.prodIdentity_5 β' w').up ∧ (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.prodIdentity_5 β' w').totalDegreeIffEval :=
+    (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.prodIdentity_5 β' w').up ∧ (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.prodIdentity_5 β' w').down :=
   d.prodIdentity_15 h w w'
 variable {d} {D : ℕ} {c : ℝ} (u : ∀ β, PrimeZModWittVectorStabData (d.prodIdentity_5 β) D c)
 
-private def overInProof_8 (ξ : PrimePowerModules.WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) : (mvPolynomialMatrix W.M)ˣ :=
+private def overInProof_8 (ξ : PrimePowerModules.WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) : (systemEndAlgebra W.M)ˣ :=
   valInvMulIdentity d.mvPolynomialIffMatrix (fun β => (u β).U (ξ β)) fun β => (u β).over (ξ β)
 
 private theorem overIdentity_5 (ξ : PrimePowerModules.WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) :
@@ -51,8 +51,8 @@ private theorem overIdentity_4 (ξ : PrimePowerModules.WittCoordinatePolynomials
     (overInProof_8 u ξ)⁻¹.1 = univToList fun β => ((u β).U (ξ β))⁻¹.1 := rfl
 private theorem overEqOne : overInProof_8 u 0 = 1 :=
   Units.ext (by simp [overIdentity_5, PrimeZModWittVectorStabData.U_zero, oneIdentity_48])
-private theorem cellOverGt {f : σ → WittVector p (intermediateFieldAlgebraicClosure p) → mvPolynomialMatrix W.M}
-    {co : ∀ β, (Fin (j β + 1) →₀ ℕ) → mvPolynomialMatrix W.M}
+private theorem cellOverGt {f : σ → WittVector p (intermediateFieldAlgebraicClosure p) → systemEndAlgebra W.M}
+    {co : ∀ β, (Fin (j β + 1) →₀ ℕ) → systemEndAlgebra W.M}
     (hf : ∀ β ξ, Over (d.prodIdentity_5 β) (f β ξ)) (grImpl : ∀ β, IsLocalRingIdealCondition (d.prodIdentity_5 β 0) D (f β) (co β)) :
     d.aMemIntermediateField.SubalgebraEndSupportCondition D fun ξ => univToList fun β => f β (ξ β) := by
   intro k k'
@@ -76,7 +76,7 @@ private theorem commuteOver (ξ : PrimePowerModules.WittCoordinatePolynomials.Pt
     (stabOver u (fun β w => d.prodIdentityCell β w hF.compl) ξ)
 private theorem cellIdentity_14 (ξ : PrimePowerModules.WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) (β : σ) (a : ℝ) :
     (d.C.cell {ω | a ≤ (ω β).2}).subInProof_3 (overInProof_8 u ξ).1 = d.C.cell {ω | a ≤ (ω β).2} := by
-  have k : ∀ β' w, (d.prodIdentity_5 β' w).DifferentiableOnIccCondition (d.uEqToLex β).up := fun β' w =>
+  have k : ∀ β' w, (d.prodIdentity_5 β' w).PairingsCancelOnSteps (d.uEqToLex β).up := fun β' w =>
     d.singleIdentity_38 0 β ▸ d.lamInProof_4 β' w 0 (s := 0) rfl
   rw [d.cellIff_2.hCellEqStep]
   exact congrArg (·.step a) (subgroupSubEqX (u := overInProof_8 u ξ) (x := (d.uEqToLex β).up) fun a' =>

@@ -57,7 +57,7 @@ omit [Fact p.Prime] in
 theorem addIdentity_86 (h : IsAdmissibleWindow p η l) : (hiEndNNReal η l : ℝ) = l * (1 + η / 2) :=
   Real.coe_toNNReal _ (mul_nonneg (by linarith [h.two_le_l]) (by linarith [h.eta_pos]))
 
-theorem vojtaConjectureEqArithmetic (h : IsAdmissibleWindow p η l) : aevalIdentity_8 p l = hiEndNNReal η l + aevalIdentity_4 η l := by
+theorem card_mul_eq_hiEndNNReal_add (h : IsAdmissibleWindow p η l) : aevalIdentity_8 p l = hiEndNNReal η l + aevalIdentity_4 η l := by
   apply NNReal.eq
   rw [NNReal.coe_add, mulIdentity_359 h, addIdentity_86 h, aevalIdentity_8, cardIdentity_4 h]
   push_cast
@@ -98,7 +98,7 @@ theorem PrimeIcoLinearIndependentIndicator.aIdentity (hb : PrimeIcoLinearIndepen
       liftDigitWeight η l j (aevalIdentity_8 p l) (S.indicator primeInProof_37) i μ - aevalIdentity_4 η l =
         liftDigitWeight η l j (hiEndNNReal η l) 0 i μ := by
   obtain ⟨hm, hp⟩ := hb.val μ hμ
-  have h3 : aevalIdentity_8 p l - aevalIdentity_4 η l = hiEndNNReal η l := by rw [vojtaConjectureEqArithmetic h, add_tsub_cancel_right]
+  have h3 : aevalIdentity_8 p l - aevalIdentity_4 η l = hiEndNNReal η l := by rw [card_mul_eq_hiEndNNReal_add h, add_tsub_cancel_right]
   simp only [liftDigitWeight, Pi.add_apply]
   by_cases hw : μ ∈ window η l
   · have hS : μ ∈ S := hA hw
@@ -178,16 +178,16 @@ theorem PrimeIcoLinearIndependentIndicator.indicatorIdentity_2 (hb : PrimeIcoLin
     (hS : MeasurableSet S) (c : ℝ≥0) {X Y : MixedSampleSpace → ZMod (p ^ (j + 1))} (hE : IsUniformLocal (pairVariables X Y)) :
     c • onePointZMod_13 D η l j X Y ⊞₂
         indicatorIdentityZMod D η l j (S.indicator fun _ => l.toNNReal) (onePointZMod_5 p) X Y (6 : ZMod p) =
-      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (natDegreeNeEval_2 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (natDegreeNeEval_2 1 2 X Y) := by
+      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (digitwiseLinearCombination 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (digitwiseLinearCombination 1 2 X Y) := by
   obtain ⟨hX, hY, -⟩ := indepIff.1 hE
-  have matrixInProof_88 : IsUniformLocal (pairVariables (natDegreeNeEval_2 1 2 X Y) Y) := zModInjectiveIffBijective one_ne_zero 2 hE
-  have eA : natDegreeNeEval_2 1 6 X Y = natDegreeNeEval_2 4 1 Y (natDegreeNeEval_2 1 2 X Y) := funext fun ω => by
-    simp only [natDegreeNeEval_2, Equiv.apply_symm_apply]
+  have matrixInProof_88 : IsUniformLocal (pairVariables (digitwiseLinearCombination 1 2 X Y) Y) := zModInjectiveIffBijective one_ne_zero 2 hE
+  have eA : digitwiseLinearCombination 1 6 X Y = digitwiseLinearCombination 4 1 Y (digitwiseLinearCombination 1 2 X Y) := funext fun ω => by
+    simp only [digitwiseLinearCombination, Equiv.apply_symm_apply]
     congr 1
     funext i
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
-  have hAB : IsUniformLocal (pairVariables (natDegreeNeEval_2 1 6 X Y) (natDegreeNeEval_2 1 2 X Y)) := eA ▸ zModInjectiveIffBijective (zModNeZero_6 h) 1 (submoduleHA matrixInProof_88)
+  have hAB : IsUniformLocal (pairVariables (digitwiseLinearCombination 1 6 X Y) (digitwiseLinearCombination 1 2 X Y)) := eA ▸ zModInjectiveIffBijective (zModNeZero_6 h) 1 (submoduleHA matrixInProof_88)
   obtain ⟨hA, hB, -⟩ := indepIff.1 hAB
   have genMapSumEq : IsBoundedWeight p (1 - windowIndicator η l) := (IsBoundedWeight.const 1).intermediateFieldGt (indicatorBase_2 (p := p) η l).1
   set lo := fun i => if i < j then c • windowIndicator η l else 0 with hlo
@@ -195,7 +195,7 @@ theorem PrimeIcoLinearIndependentIndicator.indicatorIdentity_2 (hb : PrimeIcoLin
   have hIndicatorBaseIdentity : ∀ i, IsBoundedWeight p (if i < j then windowIndicator η l else 0) := fun i =>
     exactsConst_2 (indicatorBase_2 η l) _
   have hIndicator : c • onePointZMod_13 D η l j X Y =
-      digitFiltration D (j + 1) lo (natDegreeNeEval_2 1 6 X Y) ⊞₂ digitFiltration D (j + 1) lo (natDegreeNeEval_2 1 2 X Y) := by
+      digitFiltration D (j + 1) lo (digitwiseLinearCombination 1 6 X Y) ⊞₂ digitFiltration D (j + 1) lo (digitwiseLinearCombination 1 2 X Y) := by
     rw [onePointZMod_13, windowDigitFiltration, spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) hX,
       spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) hY, boxIdentity,
       ← (spanRangeIdentity (D := D) hIndicatorBaseIdentity hIndicatorBaseIdentity c hX).2.1, ← (spanRangeIdentity (D := D) hIndicatorBaseIdentity hIndicatorBaseIdentity c hY).2.1]
@@ -213,7 +213,7 @@ theorem PrimeIcoLinearIndependentIndicator.indicatorIdentity_2 (hb : PrimeIcoLin
   have hp := hb.hp.indicatorInProof hS
   have hm := hb.hm.indicatorInProof hS
   have d : ∀ (c' : ZMod p) i, i < j + 1 →
-      (fun ω => 1 * (digitAt p i ∘ X) ω + c' * (digitAt p i ∘ Y) ω) = digitAt p i ∘ natDegreeNeEval_2 1 c' X Y :=
+      (fun ω => 1 * (digitAt p i ∘ X) ω + c' * (digitAt p i ∘ Y) ω) = digitAt p i ∘ digitwiseLinearCombination 1 c' X Y :=
     fun c' i hi => (zModIdentity_14 1 c' X Y hi).symm
   rw [liftDigitFiltration, liftDigitFiltration, e, e, (addEqMatrix D (δ := _ + _) (δ' := _ + _) low low (fun i => (q0 hp i).add (qjImpl hp i))
       (fun i => (q0 hm i).add (qjImpl hm i)) hAB).1, (addEqMatrix D (q0 hp) (q0 hm) (qjImpl hp) (qjImpl hm) hAB).1,

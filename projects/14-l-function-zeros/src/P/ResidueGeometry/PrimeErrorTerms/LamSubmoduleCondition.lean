@@ -1,7 +1,7 @@
 module
 public import P.ResidueGeometry.PrimeErrorTerms.Exact
 public import P.ResidueGeometry.PrimeErrorTerms.ResAtTop
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.ResidueGeometry.LiftingModels.PrimeLeIcc
 import P.ResidueGeometry.PrimeErrorTerms.ExistsAlgebraicClosureZMod
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.DropMaps
@@ -157,7 +157,7 @@ theorem andLamBoundGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C
     linarith
   obtain ⟨y, hy, hlift⟩ := P.1 j 𝒮 z hMulEqBy_2 hz' L hL
   obtain ⟨supportLeLog, hcard, hgood⟩ := hlift
-  have hAlgebraMapNeZero : 0 ≤ (l : ℝ) := by linarith [(hΛ l l.2).1]
+  have argumentInProof_405 : 0 ≤ (l : ℝ) := by linarith [(hΛ l l.2).1]
   refine ⟨y, supportLeLog, hy.fin, hy.mean, ?_, ?_, ?_, hcard, fun p h h' hp E I hE dependsOnInProof_18 coeFinsetProd_2 hpr => ?_⟩
   · exact hy.range.2 _ (by simp only [Sc.t]; linarith)
   · exact (hy.range.mono (show (⟨J, l⟩ : Sc).t + 1 ≤ Real.log J + 2 by
@@ -168,7 +168,7 @@ theorem andLamBoundGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C
       simp only [Sc.valuationIdentity_5, Sc.t, Sc.subringMembership]; push_cast; ring
     rw [e]
     gcongr
-    calc (l : ℝ) ^ c ≤ (Real.log J ^ b) ^ c := pow_le_pow_left₀ hAlgebraMapNeZero (hΛ l l.2).2 c
+    calc (l : ℝ) ^ c ≤ (Real.log J ^ b) ^ c := pow_le_pow_left₀ argumentInProof_405 (hΛ l l.2).2 c
       _ = Real.log J ^ (b * c) := (pow_mul _ _ _).symm
       _ ≤ Real.log J ^ _ := pow_le_pow_right₀ (by linarith) (by exact_mod_cast le_max_left _ _)
   · have dep : DependsOn (fun ω => E ω ≠ (L ω : ZMod ((p : ℕ) ^ n))) (I : Set MixedAlphabetIndex) :=

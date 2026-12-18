@@ -17,7 +17,7 @@ open scoped N.endInProof
 variable {n : ℕ} {D : Dt} {x u : MatrixMvPolynomialCondition D.n ℝ} {P : memPts D.n} {T : ℝ}
 theorem matrixSubring_35 (z : MatrixSubringCondition) (n : ℕ) : PureShimuraBounds.SizeBounds.matrixInProof_7 (PureShimuraBounds.SizeBounds.subringInProof_5 n) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 9) PureShimuraBounds.SizeBounds.subringInProof_5 fun (c : ℕ) => ∀ (D : Dt) x P (T : ℝ) (ι : Type) (A : ι → MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] MatrixMvPolynomialCondition D.n ℝ), D.n ≤ n → MatrixEncardCondition D x P T →
     (∀ a i, A a (elimInProof_5 P i) ∈ laurentSeries D.n ∧ 𝐐[D, x] (A a (elimInProof_5 P i)) (A a (elimInProof_5 P i)) ≤ T) → ∃ v, mvPolynomialInProof_23 D x (T ^ c) A v := by
-  choose c hRelativeInequalityAtIdentity z using fun m => (z m).ex
+  choose c argumentInProof_314 z using fun m => (z m).ex
   obtain ⟨c', hc⟩ := PureShimuraBounds.SizeBounds.isBoundedAtImInftyGtModularForm c n
   refine ⟨n + n + (3 * c' + 3 * c' + 1), fun D x P T ι A l s h => ?_⟩
   have t := s.2.1
@@ -71,11 +71,11 @@ theorem matrixSubringConstantZero (w : MvPolynomialTopCondition_8) (z : MatrixSu
   obtain ⟨c1, z1Impl⟩ := matrixSubring_6 z n 4
   obtain ⟨c2, z2Impl⟩ := matrixSubring_6 z n (2 + (ζ + (n + n + c1)) + (2 + (ζ + (n + n + c1))) + n + 1 + 1)
   obtain ⟨c3Impl, powMemAddSubmonoid⟩ := matrixSubring_6 z n c2
-  refine ⟨c * (n + 4 + c3Impl), fun D X l s d B α x constantZeroImpl h k => ?_⟩
+  refine ⟨c * (n + 4 + c3Impl), fun D X l s d B α x argumentInProof_141 h k => ?_⟩
   obtain ⟨c0, w⟩ := w D X l s d
   obtain ⟨P, S⟩ := w B x k
   have x0 : (0 : ℝ) ≤ X := X.cast_nonneg
-  have b1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 constantZeroImpl
+  have b1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 argumentInProof_141
   have tb : (B : ℝ) ≤ ((X + B + 2) ^ c) ^ 1 := by
     linarith [pow_one ((X + B + 2 : ℝ) ^ c), le_self_pow₀ (show (1 : ℝ) ≤ X + B + 2 by linarith) c0.ne']
   have fin : ((X + B + 2 : ℝ) ^ c) ^ (n + 4 + c3Impl) = ((X + B + 2) ^ (c * (n + 4 + c3Impl)) : ℕ) := by rw [← pow_mul]; norm_cast

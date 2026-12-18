@@ -14,19 +14,19 @@ namespace CorollariesLogCotangentCondition_11
 section Bounds
 variable {G G' : ℕ → ℕ}
 
-private theorem bStrictBound (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+private theorem bStrictBound (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
   induction hij with
   | refl => exact le_rfl
   | step _ ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans (bStrictBound hG _).le
 
-private theorem addLeMax (hG : ValuationCondition G) (b n : ℕ) : b + n ≤ G^[n] b := by
+private theorem addLeMax (hG : IsGrowthFunction G) (b n : ℕ) : b + n ≤ G^[n] b := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -34,18 +34,18 @@ private theorem addLeMax (hG : ValuationCondition G) (b n : ℕ) : b + n ≤ G^[
     have := bStrictBound hG (G^[n] b)
     omega
 
-private theorem powBoundInProof_38 (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) {n : ℕ} (hn : n ≤ 99) : G^[n] g ≤ G' g := by
+private theorem powBoundInProof_38 (hJImpl : JumpLift 1 G G') (g : ℕ) {n : ℕ} (hn : n ≤ 99) : G^[n] g ≤ G' g := by
   have h2 : G^[n] g ≤ G^[G^[99] g] g :=
     powBoundInProof_6 hJImpl.1 g (by have := addLeMax hJImpl.1 g 99; omega)
   have h3 : jump G g ≤ G' g := by simpa using hJImpl.2 g
   exact h2.trans h3
 
-private theorem powBoundInProof_189 (hG : ValuationCondition G) {x e : ℕ} (he : e ≤ x + 2) : x ^ e ≤ G x :=
+private theorem powBoundInProof_189 (hG : IsGrowthFunction G) {x e : ℕ} (he : e ≤ x + 2) : x ^ e ≤ G x :=
   calc x ^ e ≤ (x + 2) ^ e := Nat.pow_le_pow_left (by omega) _
     _ ≤ (x + 2) ^ (x + 2) := Nat.pow_le_pow_right (by omega) he
     _ ≤ G x := hG.2 x
 
-theorem powBoundInProof_140 (hG : ValuationCondition G) {g n k m N : ℕ} (hn : n ≤ g) (hk : k ≤ g) (hm : m ≤ g)
+theorem powBoundInProof_140 (hG : IsGrowthFunction G) {g n k m N : ℕ} (hn : n ≤ g) (hk : k ≤ g) (hm : m ≤ g)
     (hN : N ≤ (n * m + 1) ^ n) :
     N + m ≤ G^[4] g ∧ (k * (N + m + 1) ^ n + 1) ^ 3 ≤ G^[4] g := by
   have e4 : G^[4] g = G (G (G (G g))) := rfl

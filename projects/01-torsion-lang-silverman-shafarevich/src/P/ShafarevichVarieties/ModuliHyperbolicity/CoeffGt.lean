@@ -51,7 +51,7 @@ def SpanBoundArithmeticActionCondition.coeffGt (M : ModelInProof n S) : addSubmo
   map_add' _ _ := by simp only [ModelInProof.A, map_add, mul_add, Finset.sum_add_distrib]
   map_smul' _ _ := by simp only [ModelInProof.A, Derivation.map_smul, _root_.map_smul, mul_smul_comm, Finset.smul_sum, RingHom.id_apply]
 
-theorem uniformFrames : NormedAddCommGroupInnerProduct_3 → AddSubmonoidCondition → AddSubmonoidPderivCondition → AddSubmonoidIsFormCondition_4 → UniformImpl → AddSubmonoidIsHomogeneousCondition_5 → AddSubmonoidIsFormCondition → FramesImpl → AddSubmonoidCoeffCondition →
+theorem uniformFrames : NormedAddCommGroupInnerProduct_3 → AddSubmonoidCondition → AddSubmonoidPderivCondition → AddSubmonoidIsFormCondition_4 → DegreeFormsRelativelyBounded → AddSubmonoidIsHomogeneousCondition_5 → AddSubmonoidIsFormCondition → FramesImpl → AddSubmonoidCoeffCondition →
     AddSubmonoidIsFormCondition_3 → AddSubmonoidIsFormCondition_5 → AddSubmonoidMatrixCondition_3 := by
   intro toSubmoduleInProof_2 isNonarchimedeanFactorial sh mvPolynomialSubring un he polynomialMvPolynomial fr _ arrGt traceEqZero n d d2
   have d1 : 1 ≤ d := one_le_two.trans d2

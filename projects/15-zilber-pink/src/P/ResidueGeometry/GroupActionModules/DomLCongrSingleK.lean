@@ -28,7 +28,7 @@ theorem SubringSubmoduleSubfieldCondition.mul {g' : stableGLModPow p m} {k'' : �
     SubringSubmoduleSubfieldCondition (g * g') k k'' := fun c => by
   rw [← h c, ← h' c]
   exact Submodule.map_comp (g'.1 : VectorModPow p m →ₗ[_] VectorModPow p m) g.1.toLinearMap _
-theorem leAntisymmLeISupOfLe {N : subringInProof_5 p m} {c : ℤ} (h : N ≤ subringInProof_44 p m k c) : ConstantHAbcStatementCondition k N :=
+theorem leAntisymmLeISupOfLe {N : subringInProof_5 p m} {c : ℤ} (h : N ≤ subringInProof_44 p m k c) : IsHomogeneous k N :=
   le_antisymm (le_iSup_of_le c (le_inf le_rfl h)) (iSup_le fun _ => inf_le_left)
 
 theorem submoduleEqErase_2 (a : ℕ) (u : VectorModPow p m) : (submoduleInProof_42 a u).1 (basisVec a) = basisVec a + u.erase a := by

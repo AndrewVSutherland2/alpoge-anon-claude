@@ -68,7 +68,7 @@ theorem logBound_10 (n : ℕ) : ht (n : F) ≤ n := by
     rw [singleIdentity_7] at this
     linarith
 
-theorem abcStatementLeLog (n : ℤ) : ht (n : F) ≤ n.natAbs := by
+theorem ht_intCast_le_natAbs (n : ℤ) : ht (n : F) ≤ n.natAbs := by
   rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
   · simpa using logBound_10 (F := F) m
   · simpa [unfoldLogHeightEq_2] using logBound_10 (F := F) m
@@ -200,7 +200,7 @@ theorem addBound_448 {ι : Type} [Fintype ι] [DecidableEq ι] {κ : DepTauCardD
     (hu : u ≠ 0) (hValueNeZero_21 : κ.ShiftCondition W) (a b : ι) : ht (matrixInProof_138 κ u a b) ≤ ht u + 2 * W := by
   have hu0 := valueNonneg_2 u
   have he : ∀ l, ht (κ.e l : F) ≤ W := fun l =>
-    (abcStatementLeLog _).trans (by exact_mod_cast hValueNeZero_21.1 l)
+    (ht_intCast_le_natAbs _).trans (by exact_mod_cast hValueNeZero_21.1 l)
   have hW : (0 : ℝ) ≤ W := Nat.cast_nonneg _
   have honeImpl : ∀ x : F, x = 0 ∨ x = 1 → ht x ≤ ht u + 2 * W := by
     rintro x (rfl | rfl) <;> simp [valueEqZero_19, singleIdentity_7] <;> positivity

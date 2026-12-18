@@ -213,13 +213,13 @@ theorem logHeightLeCard_4 {G : ℕ → ℕ} (hetale : SizeCalculus.CharZeroMvPol
             hfin (finprod_nonneg fun v ↦ Real.iSup_nonneg_of_nonnegHomClass v.val _)
             (Multiset.prod_map_nonneg fun v _ ↦ by positivity)
       _ = _ := by rw [mul_one, Multiset.map_const', Multiset.prod_replicate, totalWeight]
-  have differentiableOnEqExp := Real.log_le_log (mulHeight_pos x) hmul
-  rw [hB, Real.log_pow, Real.log_pow, Real.log_pow, totalWeight_eq_finrank] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (mulHeight_pos x) hmul
+  rw [hB, Real.log_pow, Real.log_pow, Real.log_pow, totalWeight_eq_finrank] at argumentInProof_397
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
   rw [logHeight_eq_log_mulHeight]
-  refine differentiableOnEqExp.trans ?_
+  refine argumentInProof_397.trans ?_
   calc _ = ((Module.finrank ℚ F : ℝ) * Fintype.card ι * G m) * Real.log 2 := by ring
     _ ≤ ((Module.finrank ℚ F : ℝ) * Fintype.card ι * G m) * 1 :=
         mul_le_mul_of_nonneg_left hLogIdentity_3 (by positivity)

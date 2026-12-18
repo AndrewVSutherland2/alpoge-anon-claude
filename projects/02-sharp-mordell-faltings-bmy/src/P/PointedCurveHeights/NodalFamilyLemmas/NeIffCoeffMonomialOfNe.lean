@@ -90,7 +90,7 @@ theorem algebraMapEqFinrank : supportLogHeight (G.map (algebraMap F E)) = finran
 end
 
 omit [NumberField F] in
-theorem valueImpl (W : maximalIdealEqLog F K) : ∃ ρ : W.1 →+* F, IsLocalHom ρ ∧ (∀ a, ρ ⟨_, W.2.1 a⟩ = a) ∧
+theorem exists_residue_ringHom (W : maximalIdealEqLog F K) : ∃ ρ : W.1 →+* F, IsLocalHom ρ ∧ (∀ a, ρ ⟨_, W.2.1 a⟩ = a) ∧
     ∀ f, W.1.valuation (f.1 - algebraMap F K (ρ f)) < 1 := by
   let c : F →+* W.1 := (algebraMap F K).codRestrict _ W.2.1
   have k (f : W.1) (a) : IsLocalRing.residue _ (c a) = IsLocalRing.residue _ f ↔

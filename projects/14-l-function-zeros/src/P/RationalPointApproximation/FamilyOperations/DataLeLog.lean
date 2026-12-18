@@ -9,7 +9,7 @@ public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.AbsZeroCoeInjectiveTheory
+namespace ArtinLSeries.ProductFamilyEstimates.AbsZeroCoeInjectiveTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -39,4 +39,4 @@ theorem dataLeLog : ∃ C : ℝ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData)
   simp only [Int.cast_zero, abs_zero, add_zero] at key
   exact key
 
-end ArtinLSeries.CutOutInWeightImpl.AbsZeroCoeInjectiveTheory
+end ArtinLSeries.ProductFamilyEstimates.AbsZeroCoeInjectiveTheory

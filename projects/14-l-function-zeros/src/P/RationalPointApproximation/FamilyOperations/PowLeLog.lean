@@ -59,7 +59,7 @@ theorem rationalPointGtFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
       (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G) + 2000 * ((Fintype.card σ + 1 : ℕ) : ℝ) *
         (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)) *
         Real.log (2 * (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)) / (K * e₀))) / 1 ^ 3 ≤ sc.ω.Λ) :
-    FamilyOperations.RationalPointInProof (FamImpl.productSubmodules fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    FamilyOperations.RationalPointInProof (FamImpl.pi fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (2 * (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)))
       (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G) + 2000 * ((Fintype.card σ + 1 : ℕ) : ℝ) *
         (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)) *
@@ -180,7 +180,7 @@ theorem powLeLog {A T G N K : ℝ} (hA : 100 ≤ A) (hMulNonneg_2 : A ^ 40 ≤ T
     rw [h7, le_div_iff₀ (by norm_num)]
     nlinarith
   have hS0 : 0 < N * (K * G + 2) := by positivity
-  have differentiableOnEqExp : Real.log (2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹)) ≤ G ^ 4 := by
+  have argumentInProof_397 : Real.log (2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹)) ≤ G ^ 4 := by
     have hx : 0 < 2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹) := by positivity
     refine (Real.log_le_sub_one_of_pos hx).trans ?_
     have he : 2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹) = 2 * (N * (K * G + 2)) * T ^ 2 / K := by

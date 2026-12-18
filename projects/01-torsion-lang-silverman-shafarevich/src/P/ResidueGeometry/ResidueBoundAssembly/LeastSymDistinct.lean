@@ -18,7 +18,7 @@ private theorem exceptionalLeLogHeight {R x L r : ℝ} (hx : 1 ≤ x) (hL : 0 �
 
 private theorem mulLeLog_7 {J Δ : ℝ} (hJImpl : 1 ≤ J) (hΔ : 1 ≤ 30 * Δ) :
     2 * J ≤ 30 * Δ * (5 / 3) ^ ⌊2 * Real.log J + 3⌋₊ := by
-  have differentiableOnEqExp : 0 ≤ Real.log J := Real.log_nonneg hJImpl
+  have argumentInProof_397 : 0 ≤ Real.log J := Real.log_nonneg hJImpl
   have hN : 2 * Real.log J + 2 ≤ ⌊2 * Real.log J + 3⌋₊ := by
     linarith [Nat.lt_floor_add_one (2 * Real.log J + 3)]
   have mulMemOfReal : Real.exp (1 / 2) ≤ 5 / 3 := by

@@ -35,9 +35,9 @@ private theorem arithmeticMem_2 {G G' : ℕ → ℕ} (hGG' : Lift G G') (bGt : S
     (hf : AlgOfSize g X.y f) (hd : AlgOfSize (G g) X.y (d f)) : d f / f ∈ X.z.A := by
   let B : FieldCharZeroCharZeroQuotData := { K := X.K, τ := Fin X.m ⊕ Fin X.s, y := X.y, indep := pNat_3.1.indep }
   have hG := hGG'.1
-  have hf' : AlgOfSize (G g) X.y f := algOfSize hf (hG.bLePow 1 g)
+  have hf' : AlgOfSize (G g) X.y f := algOfSize hf (hG.le_iterate 1 g)
   have hinv : AlgOfSize (G (G g)) X.y f⁻¹ := (bGt.1 B (G g) f f hf' hf').2.2.2.1
-  have hd' : AlgOfSize (G (G g)) X.y (d f) := algOfSize hd (hG.bLePow 1 (G g))
+  have hd' : AlgOfSize (G (G g)) X.y (d f) := algOfSize hd (hG.le_iterate 1 (G g))
   have hq : AlgOfSize (G (G (G g))) X.y (d f * f⁻¹) := (bGt.1 B (G (G g)) _ _ hd' hinv).2.1
   rw [div_eq_mul_inv]
   exact pNat_3.2.2.2 _ (algOfSize hq (hGG'.le (i := 3) le_rfl (by norm_num)))
@@ -45,11 +45,11 @@ private theorem arithmeticMem_2 {G G' : ℕ → ℕ} (hGG' : Lift G G') (bGt : S
 private theorem powLeExp_37 {G G' : ℕ → ℕ} (hGG' : Lift G G') {r g : ℕ} (hr : r ≤ g) :
     (r : ℝ) * 3 ^ r ≤ Real.exp (G' g) := by
   have hG := hGG'.1
-  have hr2Impl : r ≤ G^[2] g := hr.trans (hG.bLePow 2 g)
+  have hr2Impl : r ≤ G^[2] g := hr.trans (hG.le_iterate 2 g)
   have h3 : 3 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-  have hp : 3 ^ r ≤ G^[3] g := hG.derivIdealSheafIterate_pow_le h3 hr2Impl
+  have hp : 3 ^ r ≤ G^[3] g := hG.pow_le_iterate_succ h3 hr2Impl
   have hr3Impl : r ≤ G^[3] g := hG.up hr2Impl (by norm_num)
-  have hn : r * 3 ^ r ≤ G' g := hGG'.le (hG.mulLeMax hr3Impl hp) (by norm_num)
+  have hn : r * 3 ^ r ≤ G' g := hGG'.le (hG.mul_le_iterate_succ hr3Impl hp) (by norm_num)
   have hn' : (r : ℝ) * 3 ^ r ≤ G' g := by exact_mod_cast hn
   linarith [Real.add_one_le_exp (G' g : ℝ)]
 

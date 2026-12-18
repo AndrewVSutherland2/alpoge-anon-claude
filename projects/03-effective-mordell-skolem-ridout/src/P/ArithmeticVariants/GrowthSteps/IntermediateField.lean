@@ -148,7 +148,7 @@ theorem isIntegralGtAeval_2 (hLog : DerivationCharZeroTheory.CharZeroIntermediat
   have hz : algebraMap k K ∘ (Sum.elim (fun g => D (matrixInProof_23 g)) 0 : γ ⊕ Fin s → k) =
       Sum.elim (algebraMap k K ∘ fun g => D (matrixInProof_23 g)) 0 := by
     funext x; cases x <;> simp
-  have differentiableOnEqExp : ∀ l', 𝒮.valuationIdentity_9 (algebraMap k K ∘ matrixInProof_23) t ϑ (Sum.elim (algebraMap k K ∘ fun g => D (matrixInProof_23 g)) 0) l' *
+  have argumentInProof_397 : ∀ l', 𝒮.valuationIdentity_9 (algebraMap k K ∘ matrixInProof_23) t ϑ (Sum.elim (algebraMap k K ∘ fun g => D (matrixInProof_23 g)) 0) l' *
       aeval (valuationIdentity_4 t ϑ) (mvPolynomialInProof_356 𝒮 matrixInProof_23) = aeval (valuationIdentity_4 t ϑ) (polynomialMvPolynomial_24 𝒮 matrixInProof_23 (Sum.elim (fun g => D (matrixInProof_23 g)) 0) l') := by
     intro l'; rw [← hz]; exact valuationIdentityEqAeval_3 𝒮 matrixInProof_23 t ϑ _ hP l'
   have hV : aeval (valuationIdentity_4 t ϑ) (mvPolynomialInProof_352 𝒮 matrixInProof_23 (fun g => D (matrixInProof_23 g)) I l) /
@@ -163,7 +163,7 @@ theorem isIntegralGtAeval_2 (hLog : DerivationCharZeroTheory.CharZeroIntermediat
           𝒮.adjugateEqPerm (algebraMap k K ∘ matrixInProof_23) t ϑ I -
         ∑ i, 𝒮.valuationIdentity_9 (algebraMap k K ∘ matrixInProof_23) t ϑ (Sum.elim (algebraMap k K ∘ fun g => D (matrixInProof_23 g)) 0) (I i) *
           𝒮.adjugateEqPerm (algebraMap k K ∘ matrixInProof_23) t ϑ (Function.update I i l)) := by
-      simp only [mvPolynomialInProof_352, map_sub, map_mul, map_sum, ← differentiableOnEqExp, ← hminImpl]
+      simp only [mvPolynomialInProof_352, map_sub, map_mul, map_sum, ← argumentInProof_397, ← hminImpl]
       rw [mul_sub, Finset.mul_sum]
       congr 1
       · ring

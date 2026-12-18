@@ -67,7 +67,7 @@ theorem evalDistinct (h : A.SubElimCondition S B) {g : Matrix κ ι ℤ} (hg : F
     fun V c => ?_⟩
   have gate : A.AbsoluteValueCastCondition (ArithmeticGaussianGeometry.directSumSubspace (ArithmeticGaussianGeometry.rationalImage g S) V) (Sum.elim 0 c) (ArithmeticGaussianGeometry.directSumSubspace S (ArithmeticGaussianGeometry.directSumSubspace ⊥ V))
       (Sum.elim (fun _ => r) (Sum.elim 0 c)) (-logRowSupportCost g + 0) :=
-    (AbsoluteValueCastCondition.evalDistinctElim hg fun k i _ => by simpa using hr (k, i)).trans AbsoluteValueCastCondition.elimInProof
+    (AbsoluteValueCastCondition.of_rationalImage hg fun k i _ => by simpa using hr (k, i)).trans AbsoluteValueCastCondition.elimInProof
   have down : A.AbsoluteValueCastCondition (ArithmeticGaussianGeometry.directSumSubspace S (ArithmeticGaussianGeometry.directSumSubspace (⊥ : A.M.Sub κ) V)) (Sum.elim (fun _ => r) (Sum.elim 0 c)) _
       (Sum.elim 0 (Sum.elim (fun _ => -r) fun j => c j - r)) _ :=
     AbsoluteValueCastCondition.shift (-r) (by rintro (i | i | i) <;> simp [sub_eq_add_neg])

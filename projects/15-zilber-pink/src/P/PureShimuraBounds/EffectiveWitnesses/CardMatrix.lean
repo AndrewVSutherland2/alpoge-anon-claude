@@ -7,7 +7,7 @@ namespace PureShimura.PowerSeriesExpansions.MvPowerSeriesSliceCondition
 open Matrix MvPowerSeries PadicFrobenius PadicFrobenius.FrobeniusMatrices PadicFrobenius.MvPowerSeriesSliceCondition
 open W (PowLePowRightOneLeTwoCondition)
 open W.ConsInjectiveIffLinearIndependentTheory (mono aevalIff ackMembership mul mulEqSubmonoid inlMemInr natDegreeNeEval hzkImpl comapEqValuation)
-open PureShimuraBounds (A ContainsSpecialLinearImpl)
+open PureShimuraBounds (A IsLarge)
 open PureShimuraBounds.EffectiveWitnesses (sumEqZero_11 mulLeAdd_39 monotoneInProof_52 ackBound sq2Impl hAuxBnd lIdentity)
 
 section
@@ -94,7 +94,7 @@ theorem isRegularLePow {t : ℕ} (a : Fintype.card ρ ≤ t) (b : Fintype.card �
   simp only [isRegularInProof, Fintype.card_prod]
   nlinarith
 end
-theorem cardBound_125 (s : submoduleInProof_7) {d R : ℕ} (b : ContainsSpecialLinearImpl R) (n : s.s.N ≤ R) (l : d ≤ R) :
+theorem cardBound_125 (s : submoduleInProof_7) {d R : ℕ} (b : IsLarge R) (n : s.s.N ≤ R) (l : d ≤ R) :
     isRegularInProof (SubmoduleSpanCondition_3 s d) (Fin s.s.N) (Fin d × matrixInProof_16 d) ≤ A 1 R ∧ cardMatrix (SubmoduleSpanCondition_3 s d ⊕ SubmoduleSpanCondition_3 s d) (Fin s.s.N) (Fin d × matrixInProof_16 d) ≤ A 1 R := by
   have b' : 65536 ≤ R := b
   obtain ⟨r1, -, addBound⟩ := hAuxBnd b

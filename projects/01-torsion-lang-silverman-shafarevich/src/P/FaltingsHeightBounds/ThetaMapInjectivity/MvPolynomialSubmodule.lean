@@ -158,11 +158,11 @@ theorem mvPolynomialSubmodule_7 : ArithmeticAbelianHeightsCondition_104 := by
     have hUo := isOpenMetricSphere τ₁ (τ₂ - τ₁)
     have hf := (differentiableOnGtEval_4 hθ s₁ (s₂ - s₁) τ₁ (τ₂ - τ₁) hΔ P).mono hUS
     have hh := (differentiableOnGtEval_4 hθ s₁ (s₂ - s₁) τ₁ (τ₂ - τ₁) hΔ Q).mono hUS
-    have rEqZero : eval ((s₁ + (0 : ℂ) * (s₂ - s₁)) • expInProof M (τ₁ + (0 : ℂ) • (τ₂ - τ₁))) P
+    have argumentInProof_438 : eval ((s₁ + (0 : ℂ) * (s₂ - s₁)) • expInProof M (τ₁ + (0 : ℂ) • (τ₂ - τ₁))) P
         ≠ 0 := by simpa using hP₁
     have logHeightLeFinrank : (fun t : ℂ => eval ((s₁ + t * (s₂ - s₁)) •
         expInProof M (τ₁ + t • (τ₂ - τ₁))) Q) =ᶠ[𝓝 0] 0 := by
-      filter_upwards [(hf.continuousOn.continuousAt (hUo.mem_nhds h0)).eventually_ne rEqZero,
+      filter_upwards [(hf.continuousOn.continuousAt (hUo.mem_nhds h0)).eventually_ne argumentInProof_438,
         hUo.mem_nhds h0] with t hft htU
       have hz := (evalEqZero_180 (P * Q)).1 hPQ (s₁ + t * (s₂ - s₁)) _ (hUS htU)
       rw [eval_mul] at hz

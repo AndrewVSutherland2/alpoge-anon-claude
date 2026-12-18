@@ -218,11 +218,11 @@ theorem primeHbasis (typCondition_2 : NumberFieldMatrixInfinitePlaceData) (clsIn
     (2 * 10 ^ 30 * (ht (jInv (W 0)) + ht (jInv (W 1)) + log p ^ 3)) hγ (fun _ _ => True)
     (fun _ _ _ _ => ⟨0, trivial⟩) (fun _ => by convert overInProof_24)
   rw [← logIdentity_47, Nat.cast_one, one_mul] at hcov
-  have differentiableOnEqExp : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ p))
+  have argumentInProof_397 : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ p))
   have hX : 0 ≤ ht (jInv (W 0)) + ht (jInv (W 1)) + log p ^ 3 := by
     have h₁ : 0 ≤ ht (jInv (W 0)) := by unfold ht; positivity
     have h₂ : 0 ≤ ht (jInv (W 1)) := by unfold ht; positivity
-    have h₃ : 0 ≤ log (p : ℝ) ^ 3 := pow_nonneg differentiableOnEqExp 3
+    have h₃ : 0 ≤ log (p : ℝ) ^ 3 := pow_nonneg argumentInProof_397 3
     linarith
   have pointsInProof_13 : (10 : ℝ) ^ 36 = 10 ^ 30 * 10 ^ 6 := by norm_num
   have hK : 0 < (10 : ℝ) ^ 30 := by positivity

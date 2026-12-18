@@ -203,9 +203,9 @@ theorem existsNeZeroPrime_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : �
   have hIndepGtZMod : Indep (fun o => B₂ o + (((mvPolynomialPolynomial_2 B (lieLeNorm X) o).val : ℕ) : ZMod (q₀ ^ k)))
       (pairVariables B fun o => (((X o).val / q₀ ^ m : ℕ) : ZMod s)) := Indep.mono hL.2 (ExportDependsOnTheory.submoduleInjectiveSubmodule _) hZModIdentity_63
   have hlow0 := (matrixIdentity_19 (W := w.A.toGaussianGeometry) hIndepGtZMod (J₂.fix _ hL.1)).2
-  have hLocIdentity_56 : Loc (pairVariables B fun o => (((X o).val / q₀ ^ m : ℕ) : ZMod s)) := Loc.evalEqZero hBuImpl.1 (hXLeExp.1.rootSharpMordellConjecture hUX)
+  have hLocIdentity_56 : Loc (pairVariables B fun o => (((X o).val / q₀ ^ m : ℕ) : ZMod s)) := Loc.evalEqZero hBuImpl.1 (hXLeExp.1.of_isDeterminedBy hUX)
   have hHUImpl : H (pairVariables B fun o => (((X o).val / q₀ ^ m : ℕ) : ZMod s)) ≤ 2 * sc.T := by
-    have h1 := addBound_24 hBuImpl.1 (hXLeExp.1.rootSharpMordellConjecture hUX)
+    have h1 := addBound_24 hBuImpl.1 (hXLeExp.1.of_isDeterminedBy hUX)
     have h2 := logIdentityCardBoundLe hXLeExp.1 hUX
     have h3 : H B = Real.log Q := by rw [hBuImpl.H, ZMod.card]
     have h4 : H X ≤ Real.log Q := by

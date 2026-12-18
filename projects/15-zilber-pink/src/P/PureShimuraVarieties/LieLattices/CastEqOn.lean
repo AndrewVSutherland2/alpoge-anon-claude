@@ -43,14 +43,14 @@ def SubmoduleMatrixAlgebraicCondition : Prop := ∀ D₀ m ρ ψ a z t₀ e, IsS
         (∀ q, matrixInProof_6 q.1.2 * g = g * l q) ∧ IntermediateFieldLargePosCoeMkData p.1 p.2 {y ∈ p.1.X | SecNilIsNilpotentSecData D Z (g *ᵥ y)} 1 (1 / Z) (fun q => q.1.1) l
           fun q q' => {y ∈ subgroupRingAut p.1 (l q) ∩ subgroupRingAut p.1 (l q') | D.sd (g *ᵥ y) = 0 ∧ ∃ N ≤ (X + Z + 2) ^ c ^ 2, D.EncArrTopEncData (g *ᵥ y) N}
 def MatrixLieCondition : Prop := ∀ n, ∃ c : ℕ, ∀ D : Dt, D.n ≤ n → IsStarProjectionCondition D → ∀ (t : FlipCondition D.n ℚ) (B k κ : ℕ) f, D.subsemiringDep D t → t * t = 1 →
-  DenMatrixCondition B t → |(isKillingDistinct D.L ℤ).det| ≤ B → 0 < k → D.OpensDifferentiableAtToMulData f → (∀ y ∈ subgroupRingAut D (matrixInProof_6 t), idealEqLog D k f y ≤ 1 ∧ ∀ γ ∈ D.subMembership B,
+  DenMatrixCondition B t → |(killingMatrix D.L ℤ).det| ≤ B → 0 < k → D.OpensDifferentiableAtToMulData f → (∀ y ∈ subgroupRingAut D (matrixInProof_6 t), idealEqLog D k f y ≤ 1 ∧ ∀ γ ∈ D.subMembership B,
     γ.1.map Int.cast * t = t * γ.1.map Int.cast → f (arithmeticAction γ y) = D.castGt (γ.1.map Int.cast) y ^ k * f y) →
   ∀ y ∈ subgroupRingAut D (matrixInProof_6 t), ¬ SecNilIsNilpotentSecData D ((B + k + κ + 2) ^ c) y → idealEqLog D k f y ≤ Real.exp (-κ)
 def PolynomialEvalCondition : Prop := ∀ (D₁ : Dt) (t₁ : FlipCondition D₁.n ℝ) (P : FlipCondition D₁.n ℝ), StarCastGtCondition D₁ t₁ → t₁ * t₁ = 1 → t₁ *ᵥ D₁.y₀ = D₁.y₀ →
-  (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D₁.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D₁.L ℝ *ᵥ x = 0 ∧
+  (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D₁.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D₁.L ℝ *ᵥ x = 0 ∧
     ∀ v ∈ D₁.pp D₁.y₀, t₁ *ᵥ v = v → ad D₁.L ℝ v *ᵥ x ∈ W) → W = ⊥) → P ≠ 0 → P * P = P →
   (∀ x, P * ad D₁.L ℝ x = ad D₁.L ℝ x * P) → ∃ c : ℕ, ∀ (D : Dt) g (X Z k : ℕ) f, IsStarProjectionCondition D → idealMvPolynomial_8 D₁ D g →
-    (∀ ω : FlipCondition D.n ℝ, ω * g = g * P → ω ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D)) → |(isKillingDistinct D.L ℤ).det| ≤ X → 0 < k → D₁.OpensDifferentiableAtToMulData f →
+    (∀ ω : FlipCondition D.n ℝ, ω * g = g * P → ω ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D)) → |(killingMatrix D.L ℤ).det| ≤ X → 0 < k → D₁.OpensDifferentiableAtToMulData f →
     (∀ y ∈ subgroupRingAut D₁ t₁, idealEqLog D₁ k f y ≤ 1) → ∀ x ∈ subgroupRingAut D₁ t₁, SecNilIsNilpotentSecData D Z (g *ᵥ x) →
       ∃ y ∈ subgroupRingAut D₁ t₁, SecNilIsNilpotentSecData D ((X + 2) ^ c) (g *ᵥ y) ∧ idealEqLog D₁ k f x ≤ (X + Z + 2) ^ (c * k) * idealEqLog D₁ k f y
 def CardCondition {κ : Type} (B : ℝ) (x : κ → ℂ) : Prop := x ≠ 0 ∧ ∃ s : ℂ, s ≠ 0 ∧ ∀ i, PowLePowRightOneLeTwoCondition B (s * x i)
@@ -73,7 +73,7 @@ def AddSubgroupFamCondition : Prop := ∀ D₀ m ρ ψ a z t₀ e, IsStarProject
           D.OpensDifferentiableAtToMulData f ∧ ∃ f' ∈ Submodule.span ℂ (Set.range φ), Set.EqOn f f' (subgroupRingAut D (matrixInProof_6 l))) ∧
         ∀ B', B ≤ B' → ∀ y, aevalIff_2 l y = y → submoduleAddSubmonoid D B' y →
           CardCondition ((X + B' + M + k + 2) ^ c) fun o : Option (Fin r) => o.elim (fr i l y ^ k) (φ · y)
-def CardCondition_4 : Prop := ∀ n w₀, 0 < w₀ → ∃ c : ℕ, ∀ (D : Dt) (X M : ℕ), D.n ≤ n → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ X → 0 < M → 3 ∣ M →
+def CardCondition_4 : Prop := ∀ n w₀, 0 < w₀ → ∃ c : ℕ, ∀ (D : Dt) (X M : ℕ), D.n ≤ n → IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ X → 0 < M → 3 ∣ M →
   M ≤ X → ∃ w r, 0 < w ∧ w₀ ∣ w ∧ w + r ≤ (X + 2) ^ c ∧ ∃ z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ,
     (∀ f, D.subringInProof_4 M w f ↔ ∃ f' ∈ Submodule.span ℂ (Set.range fun i y => z y i), Set.EqOn f f' D.X) ∧
     (∀ y ∈ D.X, ∀ y' ∈ D.X, SiegelModularVarieties.IdealIndRenameBindData (z y) (z y') → ∃ γ ∈ D.subMembership M, y' = arithmeticAction γ y) ∧

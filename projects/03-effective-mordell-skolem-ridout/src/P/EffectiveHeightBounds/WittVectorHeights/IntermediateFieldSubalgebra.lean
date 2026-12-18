@@ -207,7 +207,7 @@ private lemma logHeightLeFinrank_19 {L : Type} [Field L] [NumberField L] {θ : L
       ((minpoly.natDegree_le θ).trans hd))
   have hw : (0 : ℝ) ≤ finrank ℚ L := Nat.cast_nonneg _
   have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg d
-  have differentiableOnEqExp : 0 ≤ Real.log ((d : ℝ) + 1) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log ((d : ℝ) + 1) := Real.log_nonneg (by linarith)
   refine (logHeightLeFinrank_7 p θ).trans ?_
   have hN' : (p.natDegree : ℝ) ≤ d := by exact_mod_cast hN
   have htermImpl : ∀ i ∈ Finset.range (p.natDegree + 1),
@@ -273,7 +273,7 @@ private lemma addBound_242 {ln P T A w w' d N : ℝ} (hln : ln ≤ P * T) (hMulN
   linarith
 
 theorem intermediateFieldSubalgebra : PadicValNatCondition_4 := by
-  intro hCLeH_2 𝒞 g d intermediateFieldInProof_6 C₀ a₀ α
+  intro hCLeH_2 𝒞 g d argumentInProof_435 C₀ a₀ α
   obtain ⟨subalgebraInProof_5, carrierInProof_16⟩ := hCLeH_2 d
   obtain ⟨P, hP, hLeMaxLeftIdentity_7⟩ : ∃ P : ℝ, 0 ≤ P ∧ C₀ ≤ P :=
     ⟨max C₀ 0, le_max_right _ _, le_max_left _ _⟩
@@ -392,7 +392,7 @@ theorem intermediateFieldSubalgebra : PadicValNatCondition_4 := by
   · intro q hq
     simp only [Finset.mem_union, Finset.mem_biUnion, Finset.mem_univ, true_and] at hq
     rcases hq with (h | ⟨i, h⟩) | ⟨i, h⟩ <;> exact Nat.prime_of_mem_primeFactors h
-  · unfold PadicValNatData.PrimeIsDedekindDomainCondition PadicValNatData.IsDedekindDomainHeightOneSpectrum PadicValNatData.IsDedekindDomainHeightOneSpectrum_2
+  · unfold PadicValNatData.UnitsIntegralOutside PadicValNatData.IsPrimitiveAbove PadicValNatData.IsIntegralAbove
     refine ⟨fun q hq hqnImpl => ?_, fun q hq hqS => ?_⟩
     · exact Finset.mem_union_left _ (Finset.mem_union_left _
         (Nat.mem_primeFactors.2 ⟨hq, Int.natCast_dvd.1 hqnImpl, Int.natAbs_ne_zero.2 hn.ne'⟩))

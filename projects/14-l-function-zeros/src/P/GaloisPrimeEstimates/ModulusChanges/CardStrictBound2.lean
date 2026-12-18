@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ModulusChanges.CardStrictBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -30,8 +30,8 @@ theorem PairMemDomUpperData.spanIdentity_20 {σ : Type} [Fintype σ] [DecidableE
     (P : Nat.Primes) (n : ℕ) (a : σ → ℕ → ℝ → ℝ≥0) (ha : ∀ α, MeasurableCondition n (a α))
     (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) (hE : IsUniformLocal fun ω α => E α ω) (s : Finset ι) (e : ι → σ)
     (he : ∀ i ∈ s, ∀ j ∈ s, e i = e j → i = j) (ha0 : ∀ α, (∀ i ∈ s, e i ≠ α) → a α = 0) :
-    boxSum s (fun i => w.derivationInProof.coneImpl P n (a (e i)) (E (e i))) =
-      boxSum Finset.univ fun α => w.derivationInProof.coneImpl P n (a α) (E α) := by
+    boxSum s (fun i => w.derivationInProof.localDigitFiltration P n (a (e i)) (E (e i))) =
+      boxSum Finset.univ fun α => w.derivationInProof.localDigitFiltration P n (a α) (E α) := by
   exact w.derivationInProof.spanIdentity_20 P n a ha E hE s e he ha0
 
 theorem cardStrictBound (sc : UltrafilterTendstoAtTopRepData) (hc : w.algebraMapInProof ≤ sc.T) :
@@ -102,4 +102,4 @@ theorem cardStrictBound (sc : UltrafilterTendstoAtTopRepData) (hc : w.algebraMap
     _ < 4 / 5 * (18 * e ^ 2 / (G + e / 2) * Λ) := by
         rw [div_lt_iff₀ hS]; linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

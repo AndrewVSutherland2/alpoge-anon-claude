@@ -29,7 +29,7 @@ theorem posSep {w r : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r �
     (E.dim M' k n f a b c).trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ l)), E.mvPolynomialIffAeval, E.spanBoundLeK, E.addBoundCanonicalHeights⟩
 theorem factorialMemSubring (h : subalgebraInProof_3 B α) : DenMatrixCondition B.factorial α := ⟨_, B.factorial_pos, le_rfl, fun i j =>
   Nat.dvd_factorial (α i j).den_pos ((ForAllDataInProof.denIsIntegral B _ (OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℂ) (h i j))).2.2.2.2.2.2 _ rfl).1⟩
-theorem linearIndependentGtSubmodule {F : ℕ → ℕ} (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl B) : ∃ s : Sc, (∀ j, s.mvPolynomialInProof_3 j = F^[j] B) ∧ (∀ j, F (s.mvPolynomialInProof_3 j) = s.mvPolynomialInProof_3 (j + 1)) ∧
+theorem linearIndependentGtSubmodule {F : ℕ → ℕ} (g : submoduleCompletion F) (b : IsLarge B) : ∃ s : Sc, (∀ j, s.mvPolynomialInProof_3 j = F^[j] B) ∧ (∀ j, F (s.mvPolynomialInProof_3 j) = s.mvPolynomialInProof_3 (j + 1)) ∧
     ∀ i j k, k ≤ 9 * i → A k (s.mvPolynomialInProof_3 j) ≤ s.mvPolynomialInProof_3 (i + j) := ⟨monoMvPolynomial g b, fun _ => rfl, fun j => ((monoMvPolynomial g b).succImpl j).symm, fun i j _ h =>
   (powBoundInProof_5 g h _).trans_eq (Function.iterate_add_apply F i j B).symm⟩
 
@@ -55,14 +55,14 @@ theorem valuationInProof_5 : SubmoduleCompletionCondition_7 := fun colIdentity g
   obtain ⟨q, j, q0, ql, j0Impl, hs⟩ := hslImpl D α _ N.1.1 (factorialMemSubring a1) (factorialMemSubring a2)
   have mv : ∀ {x}, Pt t (F (s.mvPolynomialInProof_3 17)) x → Pt t (s.mvPolynomialInProof_3 21) x ∧ Pt t (s.mvPolynomialInProof_3 21) (aevalIff_2 α x) := fun h => by
     rw [injectiveIdentity] at h
-    exact ⟨h.mono s.up, h.valuationStrictBound gp N.1.1 N.2.1 (factorialMemSubring a1) (factorialMemSubring a2) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _)⟩
-  have : mulIdentity s q 5 := ⟨ql.trans (subgroupEquivEval s _ _)⟩
+    exact ⟨h.mono s.up, h.valuationStrictBound gp N.1.1 N.2.1 (factorialMemSubring a1) (factorialMemSubring a2) (le_seq_of_le s _ _) (le_seq_of_le s _ _)⟩
+  have : mulIdentity s q 5 := ⟨ql.trans (le_seq_of_le s _ _)⟩
   have n₀ : mulIdentity s₀ D.n 0 := ⟨Q.sd.2.1.1.trans (le_trans hB (b₀ 0))⟩
   have m₀ : mulIdentity s₀ M 0 := ⟨L.2.2.trans (b₀ 0)⟩
   have : mulIdentity s D.n 0 := ⟨n₀.le.trans (ssImpl 0)⟩
-  have : mulIdentity s (existsFderivContDiff D) 0 := ⟨finrankDivLeSelfLe.trans (subgroupEquivEval s _ _)⟩
+  have : mulIdentity s (existsFderivContDiff D) 0 := ⟨finrankDivLeSelfLe.trans (le_seq_of_le s _ _)⟩
   have : mulIdentity s M 0 := ⟨m₀.le.trans (ssImpl 0)⟩
-  have L₁ : subringInProof (M * q) (s.mvPolynomialInProof_3 6) := ⟨mul_pos L.1 q0, L.2.1.mul_right q, subgroupEquivEval s _ _⟩
+  have L₁ : subringInProof (M * q) (s.mvPolynomialInProof_3 6) := ⟨mul_pos L.1 q0, L.2.1.mul_right q, le_seq_of_le s _ _⟩
   obtain ⟨w₁, em₁, hLeTrans⟩ := (Z _ (le_trans hB (b 6))).2 _ L₁
   obtain ⟨r₁, z₁, u₁, v₁, hMvPolynomial_62, hMvPolynomial_52, k₁, n₁, p₁⟩ := hLeTrans (s.mvPolynomialInProof_3 21) s.up
   obtain ⟨r', z', u', v', carrierInProof_22, hEqInProof_40, k', n', p'⟩ := zzImpl (s.mvPolynomialInProof_3 21) (b 21)
@@ -98,31 +98,31 @@ theorem valuationInProof_5 : SubmoduleCompletionCondition_7 := fun colIdentity g
       ⟨_, c, mul_ne_zero (pow_ne_zero _ (j0Impl _ c)) (by
         rw [← aevalIffIdentity, projectiveVarieties N.1.1, show aevalIff_2 1 x = x from (congrArg (· *ᵥ x) PureShimura.L.matrixEqOne).trans (one_mulVec x)]; exact m.2)⟩⟩)
   have supportEqUpdate := colIdentityDetMatrix D (D.subMembership (M * q)) _ _ _ (s.mvPolynomialInProof_3 9) (s.mvPolynomialInProof_3 14) (s.mvPolynomialInProof_3 23) {x | Pt t (F (s.mvPolynomialInProof_3 17)) x ∧ v₁ x * (v' x * (j x ^ u' * v' (aevalIff_2 α x))) ≠ 0}
-    (fun _ h => h.1.zModIff) (s.factorialBoundIdentity _) (subgroupEquivEval s _ _) s.up (subgroupEquivEval s _ _) (fun i => arithmeticActionIff.2 (morSubalgebraEndGt.1 i))
-    (fun k n f c d => (Q.dim (s.mvPolynomialInProof_3 8) (le_trans hB (b 8)) _ k n f (lv L₁.1 L₁.2.1 (subgroupEquivEval s _ _)) c d).trans_eq (by rw [injectiveIdentity])) ind
+    (fun _ h => h.1.zModIff) (s.factorialBoundIdentity _) (le_seq_of_le s _ _) s.up (le_seq_of_le s _ _) (fun i => arithmeticActionIff.2 (morSubalgebraEndGt.1 i))
+    (fun k n f c d => (Q.dim (s.mvPolynomialInProof_3 8) (le_trans hB (b 8)) _ k n f (lv L₁.1 L₁.2.1 (le_seq_of_le s _ _)) c d).trans_eq (by rw [injectiveIdentity])) ind
     (fun x h => have c := right_ne_zero_of_mul h.2
       impSubringMono (mulNeZeroUniv (s.factorialBoundIdentity 22) (nz x h.1.zModIff) (p₁ x (mv h.1).1 (left_ne_zero_of_mul h.2)) (p' x (mv h.1).1 (left_ne_zero_of_mul c))
         (divNeZeroMapNeZero (p' _ (mv h.1).2 (right_ne_zero_of_mul (right_ne_zero_of_mul c))) (primrecGtEncode x h.1.zModIff))) (mulBoundInProof 1 22 1 (by omega)))
     fun i hi f c h => have : mulIdentity s i 14 := ⟨hi⟩
-      mvPolynomialInProof_9 (s.mvPolynomialInProof_3 17) (b 17) L₁.1 L₁.2.1 (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) (arithmeticActionIff.1 c) V h
-  have ay : expAevalIdentity (s.mvPolynomialInProof_3 26) (z' y) := impSubringMono (mulIdentityCardGt_3 (s.factorialBoundIdentity 24) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) iso (P.eqvAddSubmonoid supportEqUpdate (mulBoundInProof 1 23 1 (by omega))) (valueNeZero_12 E₁ hy) (valueNeZero_12 E' hy)
+      mvPolynomialInProof_9 (s.mvPolynomialInProof_3 17) (b 17) L₁.1 L₁.2.1 (le_seq_of_le s _ _) (le_seq_of_le s _ _) (arithmeticActionIff.1 c) V h
+  have ay : expAevalIdentity (s.mvPolynomialInProof_3 26) (z' y) := impSubringMono (mulIdentityCardGt_3 (s.factorialBoundIdentity 24) (le_seq_of_le s _ _) (le_seq_of_le s _ _) iso (P.eqvAddSubmonoid supportEqUpdate (mulBoundInProof 1 23 1 (by omega))) (valueNeZero_12 E₁ hy) (valueNeZero_12 E' hy)
     fun c₁ c q1Impl q => ⟨mulZeroNeIff hy (mulNeZeroSmulApply_2 q1Impl q (mvPolynomialEqAeval (psImpl (primrecGtEncode y hy)) (N.2.2.1.symm ▸ q))), fx c₁ c q1Impl q⟩) (mulBoundInProof 2 24 16 (by omega))
   clear supportEqUpdate fx morSubalgebraEndGt V nz ind
   choose L₀ hL using fun i => hEqInProof_40.2 _ (E.isHomogeneousIdentity i)
   replace hL : ∀ x ∈ D.X, z x = of L₀ *ᵥ z' x := fun x hx => funext fun i => hL i x hx
-  obtain ⟨T, t1, t2, t3Impl⟩ := lNeMul (S := {x | Pt t (F (s₀.mvPolynomialInProof_3 3)) x ∧ v x * v' x ≠ 0}) (s.factorialBoundIdentity 22) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _)
+  obtain ⟨T, t1, t2, t3Impl⟩ := lNeMul (S := {x | Pt t (F (s₀.mvPolynomialInProof_3 3)) x ∧ v x * v' x ≠ 0}) (s.factorialBoundIdentity 22) (le_seq_of_le s _ _) (le_seq_of_le s _ _)
     (fun x h => ⟨p x h.1 (left_ne_zero_of_mul h.2), p' x (h.1.mono (by rw [hFinrankBoundEmpty]; exact (ssImpl _).trans s.up)) (right_ne_zero_of_mul h.2)⟩)
     (fun h => valueNeZero_12 E hy (by rw [hL y hy, h, zero_mulVec])) fun x h => hL x h.1.zModIff
   have finiteTypeEqSpec : ∀ i, D.subringInProof_4 M w fun x => (T *ᵥ z' x) i := fun i => sumIdentity_26 Finset.univ fun l _ => subringGtMul_2 (T i l) (E'.isHomogeneousIdentity l)
   obtain ⟨τ, hτ⟩ := submoduleMemSubring D _ _ w r (fun x => T *ᵥ z' x) z (maxIdentity L.1 L.2.1) (fun i => ⟨arithmeticActionIff.2 (finiteTypeEqSpec i), arithmeticActionIff.2 (E.isHomogeneousIdentity i)⟩)
     ⟨E.pos.2.2.2.1, fun i f h => FixedLocusForms.MatrixPosDefCondition.mulBoundInProof_21 (E.int 3 i f three_pos h)⟩ fun x hx i l => sub_eq_zero.1
-      (mvPolynomialInProof_9 (s₀.mvPolynomialInProof_3 3) (b₀ 3) L.1 L.2.1 (subgroupEquivEval s₀ _ _) (subgroupEquivEval s₀ _ _) (subringGtSub (subringGtMul (finiteTypeEqSpec i) (E.isHomogeneousIdentity l)) (subringGtMul (finiteTypeEqSpec l) (E.isHomogeneousIdentity i))) (n.mul colIdentity n')
+      (mvPolynomialInProof_9 (s₀.mvPolynomialInProof_3 3) (b₀ 3) L.1 L.2.1 (le_seq_of_le s₀ _ _) (le_seq_of_le s₀ _ _) (subringGtSub (subringGtMul (finiteTypeEqSpec i) (E.isHomogeneousIdentity l)) (subringGtMul (finiteTypeEqSpec l) (E.isHomogeneousIdentity i))) (n.mul colIdentity n')
         (fun x h => sub_eq_zero.2 (t3Impl x h i l)) x hx)
   have pa : IdealIndRenameBindData (z y) (T *ᵥ z' y) := ⟨τ, fun h => t1 (Matrix.ext fun i => Fintype.linearIndependent_iff.1 carrierInProof_22 (T i) (funext fun x => by
     have := congrFun (hτ x x.2) i
     rw [h, zero_smul] at this
     exact (Finset.sum_apply _ _ _).trans this)), hτ y hy⟩
-  exact impSubringMono (divNeZeroMapNeZero (mulIdentityCardGt_2 (s.factorialBoundIdentity 26) (subgroupEquivEval s _ _) (fun i => subringMono (t2 i) ((mulBoundInProof 1 22 4 (by omega)).trans s.up)) ay (existsIsUnitFactorial_2 pa (valueNeZero_12 E hy))) (psImpl pa))
+  exact impSubringMono (divNeZeroMapNeZero (mulIdentityCardGt_2 (s.factorialBoundIdentity 26) (le_seq_of_le s _ _) (fun i => subringMono (t2 i) ((mulBoundInProof 1 22 4 (by omega)).trans s.up)) ay (existsIsUnitFactorial_2 pa (valueNeZero_12 E hy))) (psImpl pa))
     (((mulBoundInProof 1 26 1 (by omega)).trans s.up).trans_eq (e 99))
 
 end PureShimuraBounds.CanonicalModels.MvPolynomialContainsSpecialLinear

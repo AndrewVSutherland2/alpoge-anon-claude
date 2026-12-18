@@ -8,12 +8,12 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.SubgroupEqDivIffTheory.VanishingIdealEvalRenameTheory
 open PureShimura PureShimura.Dt MvPolynomial PureShimuraBounds.AlgebraicNumbersMatrixIntermediate NeIffEvalMvPolynomialTheory
-open K (mulIdentity valuationSubringInProof logDet sAImpl aMembership_2 subgroupEquivEval)
+open K (mulIdentity valuationSubringInProof logDet sAImpl aMembership_2 le_seq_of_le)
 theorem addSubmonoidMatrix {κ μ : Type} [Fintype κ] [Fintype μ] {b : ℕ} {a : μ → MvPolynomial κ ℂ} (h : ∀ m, matrixInProof_9 b (a m)) : addSubmonoidInProof ℂ b (matrixInProof_44 a) := fun j =>
   ⟨rename (·, ()) (a j.1), AckLeAckLtAckRightTheory.submoduleRename (Prod.mk_left_injective ()) (h _), fun y => (eval_rename (·, ()) (fun j => y j.1) _).symm⟩
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 200000 in
-theorem supportEqUpdate (coeffEqSign : K.SubringAddSubmonoidCondition) {κ : Type} [Fintype κ] {r l b : ℕ} (B : ContainsSpecialLinearImpl b) (c : Fintype.card κ ≤ b) (r1 : r ≤ b) (l1 : l ≤ b)
+theorem supportEqUpdate (coeffEqSign : K.SubringAddSubmonoidCondition) {κ : Type} [Fintype κ] {r l b : ℕ} (B : IsLarge b) (c : Fintype.card κ ≤ b) (r1 : r ≤ b) (l1 : l ≤ b)
     {a : Fin r × Fin r → MvPolynomial κ ℂ} (h : ∀ m, matrixInProof_9 b (a m)) {Y : (κ → ℂ) → Prop} (d : ElimCardValuationSubringCondition b Y) {𝒢 : Set (MvPolynomial κ ℂ)}
     (g : ∀ P ∈ 𝒢, matrixInProof_9 b P) : ElimCardValuationSubringCondition (A 30 b) fun p : Unit × (Fin r → ℂ) => ∃ u, Y u ∧ (∀ (s : ℂ) (P : 𝒢), matrixInProof_44 (fun _ : Unit => P.1) (s • u) = 0) ∧
       ∃ s : ℂ, ¬s = 0 ∧ matrixInProof_44 a u = s • fun m : Fin r × Fin r => p.2 m.1 * p.2 m.2 ^ l := by
@@ -28,7 +28,7 @@ theorem supportEqUpdate (coeffEqSign : K.SubringAddSubmonoidCondition) {κ : Typ
 
 theorem cardFinTransLe_2 (coeffEqSign : K.SubringAddSubmonoidCondition) (colLeSpan : K.ContainsSpecialLinearCardCondition) (fl : K.ContainsSpecialLinearNcardCondition) (denIsIntegral : K.IsIntegralFactorialCondition) : ContainsSpecialLinearCardCondition_40 := by
   rintro D κ _ r θ θ' Θ k l a b _ h B c r1 l1 pa d ⟨𝒢, g, rfl⟩
-  have I := ((colLeSpan Unit (Fin r) _ _ () ((sAImpl B).factorialBoundIdentity 30) (subgroupEquivEval (sAImpl B) _ 30) ((Fintype.card_fin r).trans_le (r1.trans (AckLeAckLtAckRightTheory.rBound_3 30 b)))
+  have I := ((colLeSpan Unit (Fin r) _ _ () ((sAImpl B).factorialBoundIdentity 30) (le_seq_of_le (sAImpl B) _ 30) ((Fintype.card_fin r).trans_le (r1.trans (AckLeAckLtAckRightTheory.rBound_3 30 b)))
     (supportEqUpdate coeffEqSign B c r1 l1 pa d g)).2 _ (Set.mem_insert _ _)).2 fun j => j.elim
   have e : {x : Fin r → ℂ | ∃ u, u ∈ addSubgroupLam D.X θ ∧ (∀ (s : ℂ) (P : 𝒢), matrixInProof_44 (fun _ : Unit => P.1) (s • u) = 0) ∧
       ∃ s : ℂ, ¬s = 0 ∧ matrixInProof_44 a u = s • fun m : Fin r × Fin r => x m.1 * x m.2 ^ l} =
@@ -55,8 +55,8 @@ theorem cardFinTransLe_2 (coeffEqSign : K.SubringAddSubmonoidCondition) (colLeSp
       ring
   replace I := (congrArg (fun Z => vanishingIdeal ℂ Z = Ideal.span {f ∈ vanishingIdeal ℂ Z | matrixInProof_9 ((sAImpl B).mvPolynomialInProof_3 39) f}) e).mp I
   obtain ⟨-, -, η, a1, -, -, a3, -⟩ := fl _ {z | IsAlgebraicSubringCondition ((sAImpl B).mvPolynomialInProof_3 39) z} ((sAImpl B).factorialBoundIdentity 39) fun _ h => h
-  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 40) (G := G) denIsIntegral a3 (subgroupEquivEval (sAImpl B) _ 60) (subgroupEquivEval (sAImpl B) _ 60)
-  refine ⟨η, algebraMapEqZero_3 (AckLeAckLtAckRightTheory.subringMono a1 ((sAImpl B).up (i := 40) (j := 60))), {H | TotalDegreeCondition (A 60 b) H ∧ ∀ x ∈ addSubgroupLam {y ∈ D.X | ∀ P ∈ 𝒢, ∀ s : ℂ,
+  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 40) (G := G) denIsIntegral a3 (le_seq_of_le (sAImpl B) _ 60) (le_seq_of_le (sAImpl B) _ 60)
+  refine ⟨η, algebraMapEqZero_3 (AckLeAckLtAckRightTheory.subringMono a1 ((sAImpl B).up (i := 40) (j := 60))), {H | SizeAtMost (A 60 b) H ∧ ∀ x ∈ addSubgroupLam {y ∈ D.X | ∀ P ∈ 𝒢, ∀ s : ℂ,
     eval (s • θ y) P = 0} Θ, aeval (fun o => o.elim η x) H = 0}, fun _ h => h.1, Set.ext fun y => and_congr_right fun u =>
       ⟨fun z H m x v => m.2 x ?_, fun z G m s => ?_⟩⟩
   · rw [h.cone y u] at v

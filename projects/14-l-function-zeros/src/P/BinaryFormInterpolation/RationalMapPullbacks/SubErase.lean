@@ -81,7 +81,7 @@ theorem sumLeRange {A : ArithmeticGaussianGeometry} {k : ℕ} (E : ArithmeticGau
     (Polynomial.natDegree_prod_le _ _).trans
       (Finset.sum_le_sum fun v _ => ValInjValAddNatTheory.natDegreeLeN _ 0 _)
   have ht := submoduleSystemSub_5 (M := A.M) hq e (∑ v, s v) hdegImpl
-  have hlg := ComapEqTruncTheory.comapSubmoduleInfCommEq ht hJImpl (subInProof_20 E s (n + 1) (e + ∑ v, s v))
+  have hlg := ComapEqTruncTheory.comapInfCommEq ht hJImpl (subInProof_20 E s (n + 1) (e + ∑ v, s v))
   have hc : SubmoduleSystem.Sub.comap (polyMulMatrix (∏ v, rowPolynomial (E.g v) 0 ^ s v) e (e + ∑ v, s v))
       (subInProof_20 E s (n + 1) (e + ∑ v, s v)) = subInProof_20 E s n e := submoduleSystemIdentity_6 E s n e
   rw [hlg, hc, add_comm]
@@ -159,7 +159,7 @@ theorem sumBound_131 {A : ArithmeticGaussianGeometry} {k : ℕ} (E : ArithmeticG
     have hle : subInProof_20 E s (n - 2) 1 ≤ subInProof_26 E v0 ((n - 2) * s v0) 1 := iInf_le _ v0
     refine (FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe hle).trans ?_
     unfold subInProof_26
-    rw [ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapSubmoduleEqBot_2 (matrixNeZero_2 (E.det v0) 1)), BinaryForms.sumIdentity_7,
+    rw [ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapEqBot_2 (matrixNeZero_2 (E.det v0) 1)), BinaryForms.sumIdentity_7,
       Fin.sum_univ_one]
     apply FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe
     have h2 := hW.ge v0 (n - 2)

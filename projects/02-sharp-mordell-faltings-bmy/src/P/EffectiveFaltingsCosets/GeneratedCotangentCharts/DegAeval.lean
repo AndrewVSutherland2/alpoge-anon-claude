@@ -71,7 +71,7 @@ theorem degAeval : NumberFieldMvPolynomialCondition_121 := by
     exact Submodule.sum_mem _ fun l _ =>
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, hu l, rfl⟩)
   · by_contra hNeInProof
-    obtain ⟨f, rEqZero, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hNeInProof)
+    obtain ⟨f, argumentInProof_438, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hNeInProof)
     set v : Fin Z.n → Z.K := fun i => f fun j => if i = j then 1 else 0
     have hf : ∀ w, f w = ∑ i, v i * w i := by
       intro w
@@ -104,7 +104,7 @@ theorem degAeval : NumberFieldMvPolynomialCondition_121 := by
     have hValueNonneg : ∑ i, v i • Z.D i = 0 :=
       Z.dEqZero _ fun l => by simpa [ht0Impl] using congrFun ht l
     have hv0Impl : ∀ i, v i = 0 := Fintype.linearIndependent_iff.mp Z.D.linearIndependent v hValueNonneg
-    exact rEqZero (LinearMap.ext fun w => by simp [hf, hv0Impl])
+    exact argumentInProof_438 (LinearMap.ext fun w => by simp [hf, hv0Impl])
   · intro hclImpl a δ δ'
     have hc := hclImpl Z.K Z.ξ (fun l => δ (Z.ξ l)) (fun l => δ' (Z.ξ l)) (Z.arithmeticGt_8 hρ δ)
       (Z.arithmeticGt_8 hρ δ') a Z.o Z.one (by simp [Z.one]) (by simp [Z.one])

@@ -57,11 +57,11 @@ theorem isIntegralIsIntegral : NumberFieldMinpolyCondition := by
     rw [← hmapImpl, coeff_map]
   have hL : (0 : ℝ) < finrank ℚ L := by exact_mod_cast Module.finrank_pos
   have hL' : (finrank ℚ L : ℝ) ≠ 0 := hL.ne'
-  have differentiableOnEqExp : ∀ y : L, logHeight₁ y = finrank ℚ L * ht y := fun y => by
+  have argumentInProof_397 : ∀ y : L, logHeight₁ y = finrank ℚ L * ht y := fun y => by
     unfold ht; field_simp
-  have hbound := Arithmetic.SuperellipticCurves.Frame.HyperbolicUniformPointsCondition.coeffHeightImpl L e k
-  rw [← hcoeff, differentiableOnEqExp] at hbound
-  simp only [differentiableOnEqExp, oneLeExpExp, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hbound
+  have hbound := Arithmetic.SuperellipticCurves.Frame.HyperbolicUniformPointsCondition.logHeight_coeff_prod_X_sub_C_le L e k
+  rw [← hcoeff, argumentInProof_397] at hbound
+  simp only [argumentInProof_397, oneLeExpExp, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hbound
   have hFinrankIdentity : ht (p.coeff k) ≤ p.natDegree * (ht x + Real.log 2) := by
     rw [← toAlgebraFinrankEq (algebraMap ℚ L)]
     have hmul : (finrank ℚ L : ℝ) * ht (algebraMap ℚ L (p.coeff k)) ≤

@@ -27,7 +27,7 @@ theorem trdegEqOne {t : K} (ht : Transcendental k t) (hfin : FiniteDimensional k
   have hb := (hi.isTranscendenceBasis_iff_isAlgebraic).2 this
   simpa using hb.lift_cardinalMk_eq_trdeg.symm
 
-theorem transcendentalInProof_43 {O : ValuationSubring K} (hO : AlgebraMapCondition_8 k K O) {π : K} (hValueNeZero : π ≠ 0)
+theorem transcendentalInProof_43 {O : ValuationSubring K} (hO : AlgebraMapCondition_8 k K O) {π : K} (argumentInProof_428 : π ≠ 0)
     (hvImpl : O.valuation π < 1) : Transcendental k π := by
   intro halg
   have hint : IsIntegral k π⁻¹ := (halg.inv).isIntegral
@@ -37,7 +37,7 @@ theorem transcendentalInProof_43 {O : ValuationSubring K} (hO : AlgebraMapCondit
     rw [eval₂_map]
     exact minpoly.aeval k π⁻¹
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.1 hIntegrableOnEqBy_5
-  exact valuationIff_36 hValueNeZero hvImpl (hy ▸ y.2)
+  exact valuationIff_36 argumentInProof_428 hvImpl (hy ▸ y.2)
 
 theorem mvPolynomialNeZero_41 [CharZero k] (htrImpl : Algebra.trdeg k K = 1) {t π : K} (ht : Transcendental k t)
     (hπ : Transcendental k π) : mvPolynomialInProof_99 k K t π ≠ 0 := by
@@ -61,7 +61,7 @@ theorem kaehlerDifferentialIffAeval [CharZero k] (hD : CharZeroTranscendentalCon
   have hd : mvPolynomialInProof_99 k K t π ≠ 0 := mvPolynomialNeZero_41 (trdegEqOne ht hfin) ht
     (transcendentalInProof_43 hO.1 hπ.2.1 hValuationLtOne)
   have hEvalGtElim : aeval t P ≠ 0 := fun h => ht ⟨P, hP.ne_zero, h⟩
-  have hValueNeZero := hπ.2.1
+  have argumentInProof_428 := hπ.2.1
   obtain ⟨hu, hu'⟩ := hRD hD k K t P O π ht hfin hP hO hπ
   rw [indepInProof_39 hD k K t ht hfin O π hO.1 hπ s]
   constructor

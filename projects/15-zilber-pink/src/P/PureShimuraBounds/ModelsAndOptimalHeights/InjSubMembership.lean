@@ -8,10 +8,10 @@ open PureShimura SepSmulRightInjectiveTheory Filter Topology
 open SiegelModularVarieties (IdealIndRenameBindData)
 open AutomorphicForms.P (valuationSubringValuation arithmeticActionMembership)
 
-theorem injSubMembership (cn : AutomorphicForms.BasisAevalIdentityCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (li : NeIffEvalMvPolynomialTheory.BaseConditionAnalyticOnNhdCondition) : SubmonoidEndAnalyticOnNhdCondition := by
+theorem injSubMembership (cn : AutomorphicForms.BasisAevalIdentityCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (li : NeIffEvalMvPolynomialTheory.BaseConditionAnalyticOnNhdCondition) : SubmonoidEndAnalyticOnNhdCondition := by
   rintro D M k r θ 𝒯 M0 M3Impl b wt j N m u Γ o j0Impl ⟨⟨mu, sh⟩, inj, le, -, tr⟩ boundedDegreePolynomial c
   obtain ⟨l, rfl⟩ : ∃ l, j = l + 1 := ⟨j - 1, by omega⟩
-  have la : ∀ {γ}, γ ∈ D.subMembership M → ArithmeticActionCondition_2 D.L D.y₀ γ := fun g => (((lv D M).1 _).1 g).1
+  have la : ∀ {γ}, γ ∈ D.subMembership M → IsAut D.L D.y₀ γ := fun g => (((lv D M).1 _).1 g).1
   have nz : ∀ γ ∈ D.subMembership M, ∀ y ∈ D.X, D.castGt (AutomorphicForms.adjoinEqA D γ) y ^ (k * (l + 1)) ≠ 0 := fun γ g y hy => pow_ne_zero _ (valuationSubringValuation cn (la g) hy).1
   have hA : ∀ p i, ∃ a : Fin m → ℂ, ∀ y ∈ D.X, ∀ q, a ⬝ᵥ u y q = θ y p ^ l * θ y i := fun p i => by
     have f : D.subringInProof_4 M (k * (l + 1)) fun y => θ y p ^ l * θ y i := (wt.2 _ _).2 ⟨MvPolynomial.X p ^ l * MvPolynomial.X i, by

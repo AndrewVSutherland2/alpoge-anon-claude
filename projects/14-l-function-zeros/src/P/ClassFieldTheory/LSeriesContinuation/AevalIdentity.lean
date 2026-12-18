@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -34,4 +34,4 @@ noncomputable def aevalIdentity_4 (S : Set K) (w : K → ℂ) (A : Finset {v : I
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

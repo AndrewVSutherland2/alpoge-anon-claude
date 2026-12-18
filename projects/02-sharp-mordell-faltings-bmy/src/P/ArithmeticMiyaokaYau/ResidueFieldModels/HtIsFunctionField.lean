@@ -9,7 +9,7 @@ open scoped Classical TensorProduct
 
 theorem htIsFunctionField : TowerConstantsCondition_3 := by
   intro evalEqPow E _ _ C m t t' hm ht ht'
-  have hf : IsFunctionFieldImpl E C.field := (evalEqPow.uniformMordellCountSharpEqRoot E C).1
+  have hf : IsFunctionFieldImpl E C.field := (evalEqPow.functionFieldGenusAndPoints E C).1
   have hsep := evalEqPow.mvPolynomialInProof_17 E C.field hf.1
   have hByIdentity_517 : ∀ u : C.field, Transcendental E u → CoeffSubfieldCondition E u := by
     intro u hu

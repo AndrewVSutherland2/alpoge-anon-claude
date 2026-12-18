@@ -9,7 +9,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.AddBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 namespace DivLeDivIffOfPosRightPrimesTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
@@ -21,4 +21,4 @@ theorem monoInProof_4 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondit
   fun X hX => (h X hX).mono hB he
 
 end DivLeDivIffOfPosRightPrimesTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

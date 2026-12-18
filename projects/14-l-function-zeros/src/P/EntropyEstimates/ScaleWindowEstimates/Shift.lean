@@ -4,7 +4,7 @@ public import P.EntropyEstimates.ScaleWindowEstimates.PairFilterLogUpdateCommDat
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.EntropyEstimates.ScaleWindowEstimates.UnivFilter
 
 @[expose] public section
@@ -27,7 +27,7 @@ private theorem actInProof_25 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ
 
 private theorem pushEqFam_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ : Type} [Fintype Γ] [Fintype Δ] (y : FamImpl w (Γ × Δ))
     (X : MixedSampleSpace → Δ) :
-    (FamilyOperations.push (FamilyOperations.comapSubmodule (Equiv.prodComm Δ Γ) (FamilyOperations.uniqueApplySymmApply _) y)).Y X = (FamImpl.proj y).Y X := by
+    (FamilyOperations.push (FamilyOperations.comap (Equiv.prodComm Δ Γ) (FamilyOperations.uniqueApplySymmApply _) y)).Y X = (FamImpl.proj y).Y X := by
   classical
   by_cases h : ∃ U : MixedSampleSpace → Γ, IsUniformLocal (pairVariables X U)
   · obtain ⟨U, hU⟩ := h
@@ -166,22 +166,22 @@ private theorem powLeMul_18 {sc : UltrafilterTendstoAtTopRepData} {Θ x S τ : �
 
 
 theorem shift (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N →
       Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
         (FamilyOperations.distDistBound 1 id (FamilyOperations.aevalIff : FamImpl w (matrixInProof_2 κ m → ZMod N₁))) (ResidueFamilyEstimates.oneInProof sc 3) := by
   refine ⟨0, 3000, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 _ qInProof _ _ Q _ _ hLogLePow_11 J N₁ _ hN₁
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 _ qInProof _ _ Q _ _ hLogLePow_11 J N₁ _ hN₁
   classical
   set hat : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N) :=
-    FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
-      (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
+      (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
   let hMap_290 : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → (matrixInProof_2 κ m → ZMod N₁) → AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N := fun p D =>
     (fun α => p.1 α + ((matrixInProof_47 𝓔 N p.2 α - matrixInProof_47 𝓔 N (zMod_15 p.2 D) α : ℤ) : ZMod (Q α.2)), zMod_15 p.2 D)
   let act : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → (matrixInProof_2 κ m → ZMod N₁) → AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N := fun p D =>
@@ -228,8 +228,8 @@ theorem shift (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w 
       push_cast
       ring
     have e : hat.Y (fun o => hMap_290 (A o) (X o)) = hat.Y A := by
-      show (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (hMap_290 (A o) (X o)).1 (hMap_290 (A o) (X o)).2) =
-        (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (A o).1 (A o).2)
+      show (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (hMap_290 (A o) (X o)).1 (hMap_290 (A o) (X o)).2) =
+        (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (A o).1 (A o).2)
       simp only [hg]
     rw [e, dist_self]
   have hoff : ∀ p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N, ∀ D : matrixInProof_2 κ m → ZMod N₁,
@@ -284,7 +284,7 @@ theorem shift (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w 
       have := Real.rpow_nonneg hLtOfLtOfLeIdentity.le (1 / 1000 : ℝ); linarith)) J (le_refl S)
     have hcard : (Fintype.card (matrixInProof_2 κ m) : ℝ) = x := by simp [matrixInProof_2, Fintype.card_prod, Fintype.card_fin, hx]
     rw [hcard] at h
-    exact FamilyOperations.comapSubmodule_4 zModToFun h
+    exact FamilyOperations.distLeAdd_comap zModToFun h
   have hcountImpl : ((Finset.univ.filter fun p : (AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N) × (matrixInProof_2 κ m → ZMod N₁) =>
       act p.1 p.2 ≠ hMap_290 p.1 p.2).card : ℝ) ≤
         τ * (Fintype.card (AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N) * Fintype.card (matrixInProof_2 κ m → ZMod N₁)) := by

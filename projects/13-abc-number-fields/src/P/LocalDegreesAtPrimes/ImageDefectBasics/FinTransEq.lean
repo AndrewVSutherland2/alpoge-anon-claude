@@ -30,7 +30,7 @@ theorem grpOverIdentity_8 [DecidableEq ι] [DecidableEq κ] {t : Matrix κ ι �
     rw [← mul,
       ← show intMatrixCast A.F (1 : Matrix κ κ ℤ) = 1 from Matrix.map_one _ Int.cast_zero Int.cast_one]
     exact (Matrix.map_sub _ Int.cast_sub _ _).symm
-  rw [comapSubmoduleIdentity_13 h', comapSubmoduleIdentity_13 h, A.B.grpOverIdentity, e, ← top_inf_eq (SubmoduleSystem.Sub.comap _ ⊥), A.B.grpOverIdentity,
+  rw [comapIdentity_13 h', comapIdentity_13 h, A.B.grpOverIdentity, e, ← top_inf_eq (SubmoduleSystem.Sub.comap _ ⊥), A.B.grpOverIdentity,
       subEqBot]
   exact inf_le_inf_right _ inf_le_right
 
@@ -57,7 +57,7 @@ theorem grpOverLePadicValInt {z : A.M.F} (hz : A.RangeStepCondition z) {u : ℤ}
   refine arithmeticActionMembership (i := ()) fun j => mulMembership_7 (a := u ^ (j : ℕ)) (grpOverLeMul_2 A ℓ hz _ R j ?_) _
   rw [PrimesSupportMonomialCondition.grpOverEqUniv] at hx
   have coord : (fun _ : Unit => x j) ∈ (A.B.grpOver ℓ (z.step (R - j))).1 :=
-    comapSubmoduleIff_4.1 (infIff.1 hx j (Finset.mem_univ j))
+    comapIff_4.1 (infIff.1 hx j (Finset.mem_univ j))
   have val : ((j : ℕ) : ℝ) * padicValInt ℓ u = padicValInt ℓ (u ^ (j : ℕ)) := by
     rw [padicValInt, padicValInt, Int.natAbs_pow, padicValNat.pow, Nat.cast_mul]
   rw [val, ← A.B.normLeN ℓ _ (A.B.hGrpOverIdentity ℓ _).1.1 _ (pow_ne_zero _ hu)]

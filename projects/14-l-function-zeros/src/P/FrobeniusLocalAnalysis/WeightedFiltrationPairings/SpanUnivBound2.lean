@@ -98,7 +98,7 @@ theorem SumMapToListFoldrConsTheory_2.linearIndependentGtPow_2 {Z : ℝ} (hZImpl
     nlinarith [mul_le_mul_of_nonneg_left h4 hi.le]
 
 set_option maxHeartbeats 800000 in
-theorem matrixBound_209 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem matrixBound_209 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       ∀ j : Fin F.M, (E.A : ℝ) * F.distBound_89 - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b (F.matrixInProof_23 j) (F.commuteIdentity j) - E.S.b F.subgroupEquiv_3 (F.commuteIdentity j) := by
   intro κ k
   obtain ⟨κ', cN, submoduleCondition_69⟩ := SumMapToListFoldrConsTheory_2.powEqSpanUniv (L := L) κ
@@ -191,8 +191,8 @@ theorem matrixBound_209 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
     have h1 := ArithmeticProofFramework.RadialMetricAction.matrixLeDist (E.S.polynomialIdentity F.p) (E.S.polynomialIdentity F.C ⊞₂ tt • E.S.polynomialIdentity (F.matrixInProof_23 j))
       ((1 + tt) • E.S.polynomialIdentity (F.CastCharZeroIntegerData fun i => if i = j then 1 else (1 + tt)⁻¹))
     rw [matrixIdentity_2] at h1
-    have hPolynomialIdentityEqArtinLSeries : radius (E.S.polynomialIdentity F.p) ≤ D := by rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S]; exact hPowEqPowLePowRight_202
-    have h3 := mul_le_mul hPolynomialIdentityEqArtinLSeries hpb dist_nonneg (by positivity)
+    have argumentInProof_298 : radius (E.S.polynomialIdentity F.p) ≤ D := by rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S]; exact hPowEqPowLePowRight_202
+    have h3 := mul_le_mul argumentInProof_298 hpb dist_nonneg (by positivity)
     have h4 := mul_le_mul_of_nonneg_left hst' (show (0 : ℝ) ≤ ((1 + tt : ℝ≥0) : ℝ) by positivity)
     push_cast at h1 h4 ⊢
     linarith
@@ -236,14 +236,14 @@ theorem matrixBound_209 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
   linarith
 
 set_option maxHeartbeats 800000 in
-theorem spanUnivBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem spanUnivBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       E.S.b F.spanUniv_3 F.x' ≤ (E.A : ℝ) * radius F.spanUniv_3 ^ 2 + E.g.β * (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨κ', cN, submoduleCondition_69⟩ := SumMapToListFoldrConsTheory_2.powEqSpanUniv (L := L) κ
   obtain ⟨hHst_10, hCwImpl⟩ := valuationPrimesEqPow (L := L) κ
   obtain ⟨hHst_12, hSubalgebraIdentity_5⟩ := residueIdentityLeTop (L := L)
   obtain ⟨countablePolynomial, hP⟩ := SumMapToListFoldrConsTheory_2.matrixBound_200 hH κ (3 * (κ' + κ + 1) + 2 * k + 12)
-  obtain ⟨hDistBound_28, hAevalEqZero⟩ := distBound_223 hH (2 * (κ' + κ + 1) + k + 6) (3 * (κ' + κ + 1) + 2 * k + 12)
+  obtain ⟨hDistBound_28, argumentInProof_403⟩ := distBound_223 hH (2 * (κ' + κ + 1) + k + 6) (3 * (κ' + κ + 1) + 2 * k + 12)
   obtain ⟨hHst_4, hSt⟩ := wLeMatrix_3 hH κ (3 * (κ' + κ + 1) + 2 * k + 12)
   obtain ⟨hMatrixBound_29, hPY⟩ := matrixBound_123 hH κ (3 * (κ' + κ + 1) + 2 * k + 12)
   obtain ⟨cUImpl, hU⟩ := matrixBound_114 (L := L) κ' (k + 2)
@@ -270,7 +270,7 @@ theorem spanUnivBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
   obtain ⟨tt, httImpl⟩ : ∃ tt : ℝ≥0, (tt : ℝ) = E.Z ^ a := ⟨⟨E.Z ^ a, by positivity⟩, rfl⟩
   have hNNRealIdentity_17 : 1 ≤ tt := by rw [← NNReal.coe_le_coe, NNReal.coe_one, httImpl]; exact one_le_pow₀ hZ1
   have hMLtA : (F.M : ℝ) ≤ E.Z ^ a := hM.trans (pow_le_pow_right₀ hZ1 (by omega))
-  obtain ⟨hmxImpl, hHst_5, hHst_6⟩ := hAevalEqZero E (epInProof_3 hDistBound_28 (by omega)) F hMLtA tt hNNRealIdentity_17 httImpl.le
+  obtain ⟨hmxImpl, hHst_5, hHst_6⟩ := argumentInProof_403 E (epInProof_3 hDistBound_28 (by omega)) F hMLtA tt hNNRealIdentity_17 httImpl.le
   have hu1 : tt / (1 + tt) ≤ 1 := by rw [div_le_one (by positivity)]; exact le_add_self
   have hSubringIdentity_55 : MeasurableBddAboveCarrier.subringInProof_3 E.g F.m ((tt / (1 + tt)) • F.polynomialMvPolynomial) := singleSumEqSingleEq hHst_7 hu1
   have hUS : ∀ τ j μ, ((tt / (1 + tt)) • F.polynomialMvPolynomial) τ j μ ≤ F.s τ j μ := by

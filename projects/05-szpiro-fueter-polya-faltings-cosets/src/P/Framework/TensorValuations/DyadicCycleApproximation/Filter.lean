@@ -59,8 +59,8 @@ theorem filterInProof_22 {O : MemConstMaxMaxData} (h : ¬ MaxCondition_2 O) [Non
   refine MemExpCondition.expBound_12 integralInProof_13 valueNeZero_144 fun F hF => ?_
   refine (F.finrankBound (filterGt_4 π).finrankBound id).trans (le_trans ?_ (F.finrankBound logIdentityGt.finrankBound id))
   have key := sumLeEn h (fun v b => cond b (π v) v) en (fun _ => β) (fun _ => 4) (fun S _ => ?_) F hF
-  · have differentiableOnEqExp : ∀ m : ℕ, Real.log (Fintype.card (Fin (2 ^ m))) = m * Real.log 2 := fun m => by simp
-    simp only [F.logIdentity, differentiableOnEqExp, ← mul_assoc, ← sum_mul, id]
+  · have argumentInProof_397 : ∀ m : ℕ, Real.log (Fintype.card (Fin (2 ^ m))) = m * Real.log 2 := fun m => by simp
+    simp only [F.logIdentity, argumentInProof_397, ← mul_assoc, ← sum_mul, id]
     refine mul_le_mul_of_nonneg_right ?_ (Real.log_nonneg one_le_two)
     simpa only [mul_comm, Nat.cast_ofNat, ← mul_sum] using key
   · have h1 := Nat.mul_le_mul_left β (minBound_4 π S)

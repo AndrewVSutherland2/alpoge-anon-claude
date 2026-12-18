@@ -32,14 +32,14 @@ theorem subringEqIsRegular {δ₀} (c : d.Coprime p) (h : DenEqvCondition D D d 
     rw [q₂, Matrix.mul_assoc, ← Matrix.mul_smul, q, ← Matrix.mul_assoc, ← map_mul]
   refine ⟨E₂, _, o₂, z, .of_ne_zero fun n => ?_, _, by
     rw [← mul_assoc, (e.K.valuationLtOne _ _ e.pad.2 (Ideal.mem_span_singleton_self _)).mvPolynomialEq f, mul_assoc]⟩
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ := exists_vecMul_eq_zero_iff.2 ((e.v.V.subtype.map_det _).symm.trans ((congrArg _ n).trans (map_zero _)))
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ := exists_vecMul_eq_zero_iff.2 ((e.v.V.subtype.map_det _).symm.trans ((congrArg _ n).trans (map_zero _)))
   have := congrArg (of (fun _ : Fin e.s.N => w) * · * idealEqFinrank e.δ⁻¹) z
   simp only [← Matrix.mul_assoc _ _ e.E₀, show of (fun _ => w) * comapIffValuation e _ = 0 from Matrix.ext fun _ => congrFun w1Impl, Matrix.zero_mul,
     Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc, mulEqOne_7 hd, Matrix.mul_one, smul_eq_zero, Nat.cast_eq_zero, hd.1.ne', false_or] at this
-  exact finsuppStrictBound (funext fun i => congrFun₂ (gIdentity o₂ (this.trans (Matrix.zero_mul _).symm)) i i)
+  exact argumentInProof_399 (funext fun i => congrFun₂ (gIdentity o₂ (this.trans (Matrix.zero_mul _).symm)) i i)
 theorem mulIdentity_556 (fixedFieldMemIcc : NumberFieldSubmoduleCondition) (hd : DenEqvCondition D D p e.δ) (fx : algebraicIndependentEqZero e.δ e.c = e.c) (finiteIndexInProof_14 : e.a₀.subringInProof_3 (e.σ'.comp e.x₀) e.c E')
-    (q₀ : (p : ℂ) • (E' * idealEqFinrank e.δ) = comapIffValuation e e.G₀ * e.E₀) : artinLSeriesFilter D e.δ ∧ ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k →
-      ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ artinLSeriesFilter D β ∧ addSubgroupLam a β x k (algebraicIndependentEqZero α e.c) := by
+    (q₀ : (p : ℂ) • (E' * idealEqFinrank e.δ) = comapIffValuation e e.G₀ * e.E₀) : FixesCentralizer D e.δ ∧ ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k →
+      ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ FixesCentralizer D β ∧ addSubgroupLam a β x k (algebraicIndependentEqZero α e.c) := by
   obtain ⟨u, mk⟩ := (e.oneLtLog.fix _ (.inl e.traceEqSum.1)).2
   refine (fixedFieldMemIcc D C p _ _ _ _ _ _ _ u Fact.out e.K.hp.2 e.oneLtLog hd e.traceEqSum.1 fx mk).imp_right fun t a m x d α k c h w => ?_
   obtain ⟨α', β, u', a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := t d α c h

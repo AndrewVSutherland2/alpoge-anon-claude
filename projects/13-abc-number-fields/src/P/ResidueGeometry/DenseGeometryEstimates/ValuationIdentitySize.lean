@@ -62,7 +62,7 @@ private theorem zModLeDist {Γ : Type} {T : MixedSampleSpace → Γ} {S : Γ →
   · rw [ENNRealIsDenseTheory.valueEqZero_28 fun ω h => h (congrFun hSubmoduleSubfieldIdentity_2 ω)]
     positivity
   · have hloc : Loc fun ω => E₀ ω ≠ submoduleInProof_2 _ (lieLeNorm X) ω :=
-      AbsSubLeExpectEqSumDivCardTheory.locGt distInProof_12.1 (hX.1.rootSharpMordellConjecture fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
+      AbsSubLeExpectEqSumDivCardTheory.locGt distInProof_12.1 (hX.1.of_isDeterminedBy fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
     have existsMatrixFull := locIdentity_2 g hloc
     have wrap := submoduleZModLePow (V := fun ω => S (T ω)) hX
       (ENNRealIsDenseTheory.indepInProof_2 hNormLeT fun ω ω' h => by simp only [h]) hS
@@ -138,7 +138,7 @@ private theorem insertGtMul (resInProof_21 : SubmoduleIndepCondition_2) [W.IsDen
   have distInProof_12 : IsUniformLocal E₀ := hCoeffMemExpBound.locInProof h
   have hSubmoduleEqBy_2 : eventProbability (fun ω => E₀ ω ≠ submoduleInProof_2 _ (lieLeNorm X) ω) ≤ J⁻¹ ^ 5 := by
     have hloc : Loc fun ω => E₁ ω ≠ submoduleInProof_2 _ (lieLeNorm X) ω :=
-      AbsSubLeExpectEqSumDivCardTheory.locGt hCoeffMemExpBound.1 (hX.1.rootSharpMordellConjecture fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
+      AbsSubLeExpectEqSumDivCardTheory.locGt hCoeffMemExpBound.1 (hX.1.of_isDeterminedBy fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
     refine le_trans (le_of_eq ?_) ((locIdentity_2 h hloc).trans_le hWrap_3)
     refine ENNRealIsDenseTheory.propextSubmoduleEq fun ω => ?_
     have hx : X (h.1.symm ω) = X ω := congrFun hAddIdentity_31 ω
@@ -161,7 +161,7 @@ private theorem insertGtMul (resInProof_21 : SubmoduleIndepCondition_2) [W.IsDen
     have h1 : J⁻¹ ≤ 1 / 16 := by rw [one_div]; exact inv_anti₀ (by norm_num) hJImpl
     have h0 : 0 ≤ J⁻¹ := inv_nonneg.2 (by linarith)
     nlinarith [pow_le_pow_left₀ h0 h1 3]
-  have differentiableOnEqExp : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
+  have argumentInProof_397 : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
     rw [ZMod.card, Nat.cast_pow, Real.log_pow]
     have hp : 0 ≤ Real.log p := Real.log_natCast_nonneg p
     obtain ⟨hNormLeX, -, hJt⟩ := hN.existsNeZeroInjective
@@ -396,13 +396,13 @@ theorem hGStep : PrimeNeZeroCondition_34 := by
       rw [onePointIdentity hc, NNReal.coe_one, mul_one]
       linarith
     have normLeBoundedContinuousFunction := (hG'.toNNRealLabGe h hG u (rangeBound p c) le_rfl hk' (existsIdealMvPolynomial p s)).2.1
-    have statement_eq_proof_type : (fun v => (lo η l).toNNReal • lab (fun E => (1 - 1 : ℝ≥0) • (L.G j).up (j + 1) E ⊞₂
+    have argumentInProof_159 : (fun v => (lo η l).toNNReal • lab (fun E => (1 - 1 : ℝ≥0) • (L.G j).up (j + 1) E ⊞₂
         (1 : ℝ≥0) • L.G (j + 1) E) ((L.G j).up (j + 1)) (lowDigits p (j + 1) ∘ E₁)
             (lowDigits p (j + 1) ∘ E₂) v) =
         lab (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) (L.G (j + 1))) (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G j).up (j + 1)))
           (lowDigits p (j + 1) ∘ E₁) (lowDigits p (j + 1) ∘ E₂) := funext fun v => by
       simp only [lab, tsub_self, RadialMetricAction.valueEqZero_3, xIdentity, one_smul, boxIdentity, toNNRealSubmodule_2]
-    rw [univIdentity_3 fun v => label (c v), ← label s, subMembership, ← statement_eq_proof_type]
+    rw [univIdentity_3 fun v => label (c v), ← label s, subMembership, ← argumentInProof_159]
     rw [onePointIdentity hc] at normLeBoundedContinuousFunction
     exact normLeBoundedContinuousFunction
 

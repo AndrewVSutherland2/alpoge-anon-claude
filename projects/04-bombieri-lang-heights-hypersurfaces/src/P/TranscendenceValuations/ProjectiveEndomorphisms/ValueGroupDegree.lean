@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.ToMultisetToSyn
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open ProjectiveDynamics MvPolynomial Module ValuationHeightToolkit
 noncomputable section
 variable {ν : ℕ} {L : Type} [Field L] (O : ValuationSubring L)
@@ -32,4 +32,4 @@ def logSubIff (a : ℕ) (ξ : Fin (ν + 1) → submoduleInProof_10 ν L) (β : L
 end
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

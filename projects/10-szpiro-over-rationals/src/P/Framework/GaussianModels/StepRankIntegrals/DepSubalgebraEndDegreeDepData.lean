@@ -59,15 +59,15 @@ private def massIdealInclusion (l : Lift T K) : T.DepSubalgebraEndDegreeDepData 
     rw [aboveIdentity_4 l ((T.C ι).sup_mem hS hS') (sup_le ho ho'), l.aboveIdentity, aboveIdentity_4 l hS ho, aboveIdentity_4 l hS' ho']
     exact sup_sup_distrib_right _ _ _
   matrixInProof_369 t S hS ho := l.above.injective <| by
-    rw [aboveIdentity_4 l (T.map_mem_C t S hS) (monoIdentityLe t ho), l.map, aboveIdentity_4 l hS ho, subInProof, subInProof, SubmoduleSystem.Sub.subDirectSumSubmodules,
+    rw [aboveIdentity_4 l (T.map_mem_C t S hS) (monoIdentityLe t ho), l.map, aboveIdentity_4 l hS ho, subInProof, subInProof, SubmoduleSystem.Sub.map_sup,
       sup_assoc, sup_eq_right.2 (lowBound_5 t)]
   matrixInProof_553 t S hS ho B hB ho' := l.above.injective <| by
     rw [aboveIdentity_4 l (T.inf_comap_mem_C t _ (hSMem hS) _ (hSMem hB)) (inf_le_of_left_le (matrixGt_10 ho)), l.aboveIdentity_2,
       l.comap, aboveIdentity_4 l hS ho, aboveIdentity_4 l hB ho', ← inf_assoc, inf_eq_left.2 (inf_le_of_left_le (matrixGt_10 ho))]
-    exact sIdentity_30 (le_inf le_sup_right (SubmoduleSystem.Sub.comapSubmoduleIff.1 ((lowBound_5 t).trans le_sup_right)))
+    exact sIdentity_30 (le_inf le_sup_right (SubmoduleSystem.Sub.comapIff.1 ((lowBound_5 t).trans le_sup_right)))
   hBBound_3 S hS ho B hB ho' := l.above.injective <| by
-    rw [aboveIdentity_4 l (T.directSum_mem_C S hS B hB) (directSumSubmodulesBound_2 ho ho'), l.aboveIdentity_3, aboveIdentity_4 l hS ho,
-      aboveIdentity_4 l hB ho', subInProof, subInProof, subInProof, SubmoduleSystem.Sub.directSumSubmodulesIdentity_5, ← lowIdentity_3]
+    rw [aboveIdentity_4 l (T.directSum_mem_C S hS B hB) (directSumBound_2 ho ho'), l.aboveIdentity_3, aboveIdentity_4 l hS ho,
+      aboveIdentity_4 l hB ho', subInProof, subInProof, subInProof, SubmoduleSystem.Sub.directSumIdentity_5, ← lowIdentity_3]
 end hoInProof_2
 
 theorem closedPrime (T : ClosedSubmoduleSystem) (h : T.SubmoduleSystemSubCondition_2) : Nonempty (T.DepSubalgebraEndDegreeDepData ℚ) :=

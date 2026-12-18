@@ -151,14 +151,14 @@ theorem logBound_248 : ∀ c' : ℕ, ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
   have hExp_3 : 1 ≤ E := by exact_mod_cast hPowLeMax
   have hCardIdentity_50 : (1 : ℝ) ≤ M := hB2.trans hM1
   have hExp_6 : 1 ≤ M := by exact_mod_cast hCardIdentity_50
-  obtain ⟨F, hArgIdentity⟩ : ∃ F : σ → ℕ, F = fun α => if e.LimitsPullbackCondition α then E else 1 := ⟨_, rfl⟩
+  obtain ⟨F, hArgIdentity⟩ : ∃ F : σ → ℕ, F = fun α => if e.IsUpperCoordinate α then E else 1 := ⟨_, rfl⟩
   have hF1Impl : ∀ α, 1 ≤ F α := fun α => by rw [hArgIdentity]; dsimp only; split_ifs <;> omega
   have hFE : ∀ α, F α ≤ E := fun α => by rw [hArgIdentity]; dsimp only; split_ifs <;> omega
   have hExp_4 : ∀ π, F (e.up π) = E := fun π => by
-    have hu : e.LimitsPullbackCondition (e.up π) := ⟨π, rfl⟩
+    have hu : e.IsUpperCoordinate (e.up π) := ⟨π, rfl⟩
     rw [hArgIdentity]; simp [hu]
   have hExp_5 : ∀ π, F (e.lo π) = 1 := fun π => by
-    have hn : ¬ e.LimitsPullbackCondition (e.lo π) := by
+    have hn : ¬ e.IsUpperCoordinate (e.lo π) := by
       rintro ⟨π', h'⟩
       simp [InjectiveElimCondition.up, InjectiveElimCondition.lo] at h'
     rw [hArgIdentity]; simp [hn]

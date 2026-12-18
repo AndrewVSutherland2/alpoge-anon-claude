@@ -1,4 +1,4 @@
-import P.DiophantineApplications.CurveAndDistanceBounds.UniformBounds
+import P.DiophantineApplications.CurveAndDistanceBounds.UniformPointAndDistanceBounds
 
 #check @Arithmetic.CurveAndDistanceBounds.nfIntegralPoints_card_le
 #print axioms Arithmetic.CurveAndDistanceBounds.nfIntegralPoints_card_le

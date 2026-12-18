@@ -201,13 +201,13 @@ theorem valuationIdentity_10 {a : MatrixMvPolynomialCondition n ℚ_[l]} (h : �
     ∀ᶠ t in 𝓝 a, ∃ (v : FlipCondition n ℚ_[l]) (a' : MatrixMvPolynomialCondition n ℚ_[l]), MvPolynomialIsHomogeneousCondition L v ∧ ‖v - 1‖ < ε ∧ t = v *ᵥ a' ∧
       ∀ z, ad L ℚ_[l] a' *ᵥ z = 0 → ad L ℚ_[l] a *ᵥ z = 0 := by
   obtain ⟨π, hπ⟩ := (LinearMap.ker (ad L ℚ_[l] a).mulVecLin).subtype.exists_leftInverse_of_injective (Submodule.ker_subtype _)
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ : ∃ P : FlipCondition n ℚ_[l], (∀ z, ad L ℚ_[l] a *ᵥ P *ᵥ z = 0) ∧ ∀ z, ad L ℚ_[l] a *ᵥ z = 0 → P *ᵥ z = z :=
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ : ∃ P : FlipCondition n ℚ_[l], (∀ z, ad L ℚ_[l] a *ᵥ P *ᵥ z = 0) ∧ ∀ z, ad L ℚ_[l] a *ᵥ z = 0 → P *ᵥ z = z :=
     ⟨LinearMap.toMatrix' (Submodule.subtype _ ∘ₗ π), fun z => by rw [LinearMap.toMatrix'_mulVec]; exact (π z).2, fun z hz => by
       rw [LinearMap.toMatrix'_mulVec]; exact congrArg Subtype.val (LinearMap.congr_fun hπ ⟨z, hz⟩)⟩
   have inj : ∀ z, (P - ad L ℚ_[l] a) *ᵥ z = 0 → z = 0 := fun z hz => by
     rw [sub_mulVec, sub_eq_zero] at hz
     have k := h z (hz ▸ colIdentityMemValuationSubring z)
-    rw [← BinaryPolynomialImpl z k, hz, k]
+    rw [← argumentInProof_136 z k, hz, k]
   have dt : (P - ad L ℚ_[l] a).det ≠ 0 := fun d => by
     obtain ⟨z, z0, hz⟩ := exists_mulVec_eq_zero_iff.2 d
     exact z0 (inj z hz)
@@ -228,7 +228,7 @@ theorem valuationIdentity_10 {a : MatrixMvPolynomialCondition n ℚ_[l]} (h : �
   simp only [map_zero, exp_zero, dist_eq_norm, sub_zero] at d1 d2
   refine ⟨_, _, expIdentity_29 (y := v) d2.le, d1, rfl, fun z hz => ?_⟩
   have z1Impl : z - P *ᵥ z = 0 := eq_zero_of_mulVec_eq_zero d3 (by
-    rw [sub_mulVec, mulVec_sub, mulVec_sub, BinaryPolynomialImpl _ (colIdentityMemValuationSubring z), hz, differentiableOnIdentity _ _ (by rw [mulVec_add, valueEqZero_5, colIdentityMemValuationSubring, add_zero]) (colIdentityMemValuationSubring z)]
+    rw [sub_mulVec, mulVec_sub, mulVec_sub, argumentInProof_136 _ (colIdentityMemValuationSubring z), hz, differentiableOnIdentity _ _ (by rw [mulVec_add, valueEqZero_5, colIdentityMemValuationSubring, add_zero]) (colIdentityMemValuationSubring z)]
     simp)
   rw [sub_eq_zero.1 z1Impl]
   exact colIdentityMemValuationSubring z

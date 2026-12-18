@@ -12,8 +12,8 @@ public import P.GaloisReductionEstimates.UniformModularVariables.ResIdentity
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -57,8 +57,8 @@ theorem matrixNonpos_8 (w : PairMemDomUpperData L) (p : valuationSubringInProof 
   have hn := mulBoundInProof_63 (X := (w.A.res p.1.P).M.F) hc' (matrixCondition_6 (W := w.A.res p.1.P) hxp)
     (moveIdentity_13 (W := w.A.res p.1.P) hx) hN
   calc (N : ℝ) * conePairing ((w.A.res p.1.P).F x) (w.resInProof p y)
-      ≤ conePairing (RadialMetricAction.succBoxMem (fun i => σ i • (w.A.res p.1.P).F x) N) (w.resInProof p y) := hsum
-    _ ≤ radius (RadialMetricAction.succBoxMem (fun i => σ i • (w.A.res p.1.P).F x) N) * radius (w.resInProof p y) :=
+      ≤ conePairing (RadialMetricAction.partialBoxSum (fun i => σ i • (w.A.res p.1.P).F x) N) (w.resInProof p y) := hsum
+    _ ≤ radius (RadialMetricAction.partialBoxSum (fun i => σ i • (w.A.res p.1.P).F x) N) * radius (w.resInProof p y) :=
         (le_abs_self _).trans (matrixLeMul _ _)
     _ ≤ radius ((w.A.res p.1.P).F x) * √N * radius (w.resInProof p y) := by
       rw [← resEq_2]
@@ -112,4 +112,4 @@ theorem resIdentity_17 (w : PairMemDomUpperData L) (p : valuationSubringInProof 
     simp only [← GaussianGeometry.arithmeticActionLeftMulMatrix, inv_smul_smul]
   rw [← hback w.W y, resIdentity_40 w p, key, resIdentity_40 w p, hback (w.A.res p.1.P)]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory

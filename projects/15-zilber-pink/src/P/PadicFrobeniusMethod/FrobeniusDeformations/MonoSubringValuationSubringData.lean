@@ -38,7 +38,7 @@ theorem isAdicCompleteIdeal_8 [IsAdicComplete I A] (h : π ∈ I) : IsAdicComple
     | succ k ih => linear_combination ih - hw k - π ^ k * congrFun e k⟩
   exact ⟨⟩
 theorem TwoFamGenSymData.matrixMapInjective (E : TwoFamGenSymData H μ A) (τ : A →+* B) (i : Function.Injective τ) (h : DerivationSubmoduleDiagonalCondition H Λ (g.map τ)) : DerivationSubmoduleDiagonalCondition H Λ g := by
-  have k : gᵀ * isKillingDistinct H.L A * g = isKillingDistinct H.L A := Matrix.map_injective i (by
+  have k : gᵀ * killingMatrix H.L A * g = killingMatrix H.L A := Matrix.map_injective i (by
     simp only [Matrix.map_mul, mapMatrixIdentity_6]; exact L.MvPolynomialIsHomogeneousCondition.isKillingDistinct h.1.2 (mul_nonsing_inv _ (analyticAtGtDet h)))
   refine ⟨⟨isUnit_of_mul_isUnit_right (k.symm ▸ (isUnit_iff_isUnit_det _).2 E.k), fun v => Matrix.map_injective i ?_⟩,
     fun u v c => h.2 u v fun z => c (i (z.trans (map_zero τ).symm))⟩

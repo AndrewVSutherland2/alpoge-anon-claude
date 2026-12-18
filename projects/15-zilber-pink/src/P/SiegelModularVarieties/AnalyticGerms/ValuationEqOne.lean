@@ -45,11 +45,11 @@ theorem singleIdentity_8 (κ : PrimrecConstCondition n) (S : matrixDim q a) (S' 
 theorem mvPolynomialIffMatrix (D : Dt) (S₀ : PrimrecConstCondition q) (S₁ : matrixDim q D.n) : ∃ k : (Fin q × Fin D.n) ⊕ Fin D.n × Fin q → Fin D.n × Fin D.n →
     MvPolynomial (Fin D.n × Fin q) ℂ, (∀ l p, (k l p).totalDegree ≤ 2) ∧ ∀ y ∈ D.X, ∀ G, dualNumber D S₀ S₁ y G → ∀ d,
       (∀ l, ∑ p, d p * eval (fun r => G r.1 r.2) (k l p) = 0) ↔ D.DifferentiableOnIccCondition (algebraMapLeMul d) y := by
-  obtain ⟨⟨k, k1Impl, k2Impl⟩, k', k3, k4⟩ := And.intro (singleIdentity_8 (isKillingDistinct D.L ℂ) S₀ S₁) (singleIdentity_8 (isKillingDistinct D.L ℂ) S₁ S₀)
+  obtain ⟨⟨k, k1Impl, k2Impl⟩, k', k3, k4⟩ := And.intro (singleIdentity_8 (killingMatrix D.L ℂ) S₀ S₁) (singleIdentity_8 (killingMatrix D.L ℂ) S₁ S₀)
   refine ⟨Sum.elim k k', Sum.rec k1Impl k3, fun y h G f d => Sum.forall.trans ?_⟩
   have mm : D.pm y * D.pm y = D.pm y := N.AddEqOfEqSubTransposePowTheory.idealSpanIdentity_2 (N.AddEqOfEqSubTransposePowTheory.expIdentity h)
   have instNoIndexOfNat : D.natDegreeNeEval_2 y * D.natDegreeNeEval_2 y = D.natDegreeNeEval_2 y := N.AddEqOfEqSubTransposePowTheory.mulEqX (N.AddEqOfEqSubTransposePowTheory.mulIdentity_168 (N.AddEqOfEqSubTransposePowTheory.expIdentity h))
-  have t : (D.pm y)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * D.natDegreeNeEval_2 y := N.AddEqOfEqSubTransposePowTheory.idealSpanEqMul_2 _
+  have t : (D.pm y)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * D.natDegreeNeEval_2 y := N.AddEqOfEqSubTransposePowTheory.idealSpanEqMul_2 _
   have t' := congrArg transpose t
   rw [transpose_mul, transpose_mul, transpose_transpose, L.matrixCastEq] at t'
   have tendstoGtAtTop : ∀ {c} (Z : matrixDim c D.n), Z * (1 - D.pm y) = 0 ↔ Z * (G * S₀) = 0 := fun Z =>
@@ -63,14 +63,14 @@ theorem tailIdentity (k x : ℕ) : iteratedTower k x = SiegelOptimalBounds.itera
   induction k with
   | zero => rfl
   | succ k ih => exact congrArg (2 ^ ·) ih
-theorem ackBound {b : ℕ} (δ e : ℕ) (B : ContainsSpecialLinearImpl b) (h : n ≤ b) : ∃ x, n * n + b ≤ x ∧ 2 * (δ * b) ≤ x ∧ 1 + 2 * b + (1 + 2 * b) ≤ x ∧ e ≤ x ∧
+theorem ackBound {b : ℕ} (δ e : ℕ) (B : IsLarge b) (h : n ≤ b) : ∃ x, n * n + b ≤ x ∧ 2 * (δ * b) ≤ x ∧ 1 + 2 * b + (1 + 2 * b) ≤ x ∧ e ≤ x ∧
     MaxSynthPendingDepthDifferentiableTheory.iteratedTower (n * n + 14 + 11) x ≤ iteratedTower (n ^ 2 + 40) (δ + e + b) := by
   obtain ⟨x, hx⟩ : ∃ x, δ + e + b = x := ⟨_, rfl⟩
   have b1Impl : 65536 ≤ b := B
   have h1 := Nat.mul_le_mul (show n ≤ x by omega) (show n ≤ x by omega)
   have h2 := Nat.mul_le_mul (show δ ≤ x by omega) (show b ≤ x by omega)
   have h3 := Nat.mul_le_mul_right x (show 4 ≤ x by omega)
-  have h4 : SiegelOptimalBounds.Le 2 x (2 * (x * x)) := .mul .ackBound (.mul (.subInProof_2 le_rfl) (.subInProof_2 le_rfl))
+  have h4 : SiegelOptimalBounds.Le 2 x (2 * (x * x)) := .mul .of_le_65536 (.mul (.subInProof_2 le_rfl) (.subInProof_2 le_rfl))
   refine ⟨2 * (x * x), by omega, by omega, by omega, by omega, ?_⟩
   rw [hx, tailIdentity, ← SiegelOptimalBounds.tailIdentity, sq]
   exact ((SiegelOptimalBounds.succPowLePowRightLe _ (h4 (show 65536 ≤ x by omega))).trans (SiegelOptimalBounds.addIdentity_19 _ 2 x).le).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by omega) x)

@@ -95,7 +95,7 @@ theorem powBoundInProof_1490 (A X : ℝ) (hA : 1 ≤ A) (hX : 1 ≤ X) :
   have e7Impl : X ≤ A ^ 4 * X ^ 2 := by nlinarith
   have e8 : 2 * A ^ 3 * X ^ 2 * A = 2 * A ^ 4 * X ^ 2 := by ring
   have intermediateFieldIndepConditionMap : A ^ 3 * X ^ 2 ≤ A ^ 4 * X ^ 2 := by nlinarith
-  have subNeZero : A ^ 2 * X ≤ A ^ 4 * X ^ 2 := by nlinarith
+  have argumentInProof_440 : A ^ 2 * X ≤ A ^ 4 * X ^ 2 := by nlinarith
   have e11 : A * X ≤ A ^ 4 * X ^ 2 := by nlinarith
   refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
 

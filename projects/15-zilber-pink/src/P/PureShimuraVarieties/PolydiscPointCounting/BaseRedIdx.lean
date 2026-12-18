@@ -5,13 +5,13 @@ noncomputable section
 namespace PureShimuraBounds.AppendBijTheory
 open Matrix PureShimura PureShimura.Dt PolydiscPointCounting Filter
 
-theorem submonoidCharZero {c t : ℕ} (B : ContainsSpecialLinearImpl t) (l : c ≤ t) (k : ℕ) : (fun t => A 10 (t + c))^[k] t ≤ A (11 * k) t := by
+theorem submonoidCharZero {c t : ℕ} (B : IsLarge t) (l : c ≤ t) (k : ℕ) : (fun t => A 10 (t + c))^[k] t ≤ A (11 * k) t := by
   induction k with
   | zero => exact le_rfl
   | succ k h =>
     rw [Function.iterate_succ_apply']
     exact (monotoneInProof_9 10 (ValInvImpTheory.ad B h (ValInvImpTheory.powIdentity_2 l))).trans_eq (ValInvImpTheory.addIdentity_4.trans (congrArg (A · t) (by ring)))
-theorem addLeAck_3 {c t : ℕ} (B : ContainsSpecialLinearImpl t) (l : c ≤ t) : mvPolynomialPolynomial (casesZero fun t => A 10 (t + c)) t ≤ ack 7 (ack 7 (A 1 t)) := by
+theorem addLeAck_3 {c t : ℕ} (B : IsLarge t) (l : c ≤ t) : mvPolynomialPolynomial (casesZero fun t => A 10 (t + c)) t ≤ ack 7 (ack 7 (A 1 t)) := by
   have h : casesZero _ t ≤ _ := submonoidCharZero B l 99
   unfold mvPolynomialPolynomial
   generalize casesZero (fun t => A 10 (t + c)) t = y at h ⊢
@@ -21,11 +21,11 @@ theorem addLeAck_3 {c t : ℕ} (B : ContainsSpecialLinearImpl t) (l : c ≤ t) :
   exact (ValInvImpTheory.ad B (ValInvImpTheory.powIdentity_2 le_rfl) (ValInvImpTheory.evalGtIdentity B (ValInvImpTheory.coeffEqSupport B (by decide)) h)).trans ((J.ackBound_14 6 _ _).trans
     (J.polynomialEqMatrix 7 (ValInvImpTheory.ad (j := 0) B le_rfl (ValInvImpTheory.coeffEqSupport B (by decide)))))
 
-theorem containsSpecialLinear_7 (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (F S) : MatrixConditionSubalgebraCondition F S := fun evalEqSuccAbove li ac g notBallCountable ge withLpEqStar re D C M R sd c l => by
+theorem containsSpecialLinear_7 (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (F S) : MatrixConditionSubalgebraCondition F S := fun evalEqSuccAbove li ac g notBallCountable ge withLpEqStar re D C M R sd c l => by
   obtain rfl : C = S.C D := c.2.trans (notBallCountable D).2.symm
   obtain ⟨K, ζ, z, b₀, b0Impl, i⟩ := withLpEqStar D M R sd l
   have r := J.idLeG g.tosubmoduleCompletion
-  have B : ContainsSpecialLinearImpl (F R) := sd.1.trans (r R)
+  have B : IsLarge (F R) := sd.1.trans (r R)
   have n1 : D.n ≤ F R := sd.2.1.1.trans (r R)
   have fa : ∀ {j} x, j ≤ 9 → A j x ≤ F x := fun x h => (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe h).trans (g.le x)
   have valueEqZero_24 : ∀ x, ack 7 x ≤ F x := fun x => le_trans (ack_le_ack (by decide) le_rfl) (g.pairIdentity x)
@@ -33,7 +33,7 @@ theorem containsSpecialLinear_7 (lv : PureShimura.F.CanonicalHeightsImpl) (addBo
   have b1Impl : F R ≤ b := hb ▸ ValInvImpTheory.powIdentity_2 le_rfl
   have b2Impl : b ≤ F (F R) := hb ▸ fa _ (by decide)
   have b3Impl : F b ≤ casesZero F R := (g.mono b2Impl).trans (J.ackBound_7 g.tosubmoduleCompletion (a := 3) (by decide) R)
-  have B' : ContainsSpecialLinearImpl b := B.trans b1Impl
+  have B' : IsLarge b := B.trans b1Impl
   have p0 : (0 : ℝ) < F R := Nat.cast_pos.2 (J.aIdentity g.tosubmoduleCompletion R)
   have constantCoeffEqAdd : mvPowerSeries_3 D b := have e := (r R).trans b1Impl
     ⟨B', ⟨n1.trans b1Impl, fun i j k => (sd.2.1.2 i j k).trans (Nat.cast_le.2 e)⟩, fun j =>

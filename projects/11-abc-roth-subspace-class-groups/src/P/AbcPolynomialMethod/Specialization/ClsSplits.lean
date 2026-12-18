@@ -92,7 +92,7 @@ def ValuationConditionConjCondition : Prop :=
     IsUnit (evalMvPolynomial_7 c x Θ (Polynomial.derivative 𝒜.W)) ∧
       ∀ f i, evalMvPolynomial_7 c x (evalMvPolynomial_7 c x Θ (𝒜.polynomialMvPolynomial f i)) (𝒜.idealMvPolynomial f i) = 0
 
-def IsFormImpl (p : ℕ) [Fact p.Prime] (n : ℕ) (f : φ) (Q₀ : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : σ => n)
+def EvalEqPowMulEval (p : ℕ) [Fact p.Prime] (n : ℕ) (f : φ) (Q₀ : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : σ => n)
     (R : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : η ⊕ ζ => n) : Prop :=
   ∀ (S : Type) [CommRing S] [Algebra (ResidueGeometry.PrimeFieldClosure p) S] (x : Pt p (σ ⊕ ν) S) (Θ : WittVector p S)
     (Y : η → S) (Z : Pt p ζ S) (β : S), IsUnit ((mvPolynomialInProof_665 c x 𝒜.D).coeff 0) →
@@ -153,7 +153,7 @@ def InfinitePlaceNatDegreeCondition : Prop :=
           ∃ (Q₀ : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : σ => n)
             (R : φ → idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : η ⊕ ζ => n), Q₀ ≠ 0 ∧
             Q₀ ∈ submoduleDep p _ _ 1 k ∧ ∀ f, R f ∈ submoduleDep p _ _ 1 k ∧
-              R f ∈ submoduleDep p _ _ (Sum.elim 0 1) infinitePlaceInProof ∧ 𝒜.IsFormImpl c p n f Q₀ (R f)) →
+              R f ∈ submoduleDep p _ _ (Sum.elim 0 1) infinitePlaceInProof ∧ 𝒜.EvalEqPowMulEval c p n f Q₀ (R f)) →
         MvPolynomialTotalDegreeCondition_4 κ m J fun l => t (.inl l)
 
 structure MvPolynomialPolynomialRootClsData (γ : Type) (s : ℕ) (Φ B : Type) where

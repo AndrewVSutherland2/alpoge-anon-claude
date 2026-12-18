@@ -17,7 +17,7 @@ def IsPrimeMvPolynomialCondition_2 (U : IooCarrierCondition G m) (P : Ideal (MvP
 def SubmoduleLiftCondition (U : IooCarrierCondition G m) : Prop := ∀ v ∈ U.Ω, ∀ v' ∈ U.Ω, U.x v = U.x v' → ∃ γ ∈ U.Γ, v' = submoduleInProof_13 γ v
 structure SubmoduleCompletionMeasureCondition (U : IooCarrierCondition (g + r) m) : Prop where
   baseVarInProof_4 : ∀ γ ∈ U.Γ, baseVarInProof γ ∧ (CoreCondition 4 (coeffMembership γ.1) 1 ∨ CoreCondition 4 (coeffMembership γ.1) (-1))
-  mem : ∀ v ∈ U.Ω, sym v ∈ detEqUniv g r
+  mem : ∀ v ∈ U.Ω, sym v ∈ upperLeftSiegelDomain g r
   matrixEqFinitePlace : ∃ C : ℝ, ∀ v ∈ U.Ω, ∀ i j, |(ssImpl (sym v) i j).im| ≤ C * Real.log (2 + ‖U.x v‖)
   sep : SubmoduleLiftCondition U
   conn : IsPreconnected U.Ω
@@ -26,7 +26,7 @@ structure FullImpl (U : IooCarrierCondition G m) {v1 : submoduleInProof_9 G} (C 
   sign : ∀ γ ∈ U.Γ, ∃ ε : ℂ, ε ^ 2 = 1 ∧ ∀ v ∈ U.Ω, C.subgroupInProof_15 (submoduleInProof_13 γ v) = ε • (castMatrix ℂ γ * C.subgroupInProof_15 v)
   powDvdIdeal : ∀ i j, lamInProof U fun v => C.subgroupInProof_15 v i j
   isTranscendenceBasisEqTrdeg : ∀ k i j, ∃ n, ∀ v ∈ U.Ω, C.B k v i j = U.x v n
-def submoduleZModIdentity (g r : ℕ) : Set (submoduleInProof_9 (g + r)) := {v | sym v ∈ detEqUniv g r}
+def submoduleZModIdentity (g r : ℕ) : Set (submoduleInProof_9 (g + r)) := {v | sym v ∈ upperLeftSiegelDomain g r}
 def SymExpCondition (v : submoduleInProof_9 (g + r)) (X : ℝ) : Prop := SiegelModularVarieties.SequenceOfBlowupsCondition.TotalDegreeCondition (isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym v))) X ∧ (∀ p, ‖v p‖ ≤ X) ∧
   ∀ i j, Real.exp |(ssImpl (sym v) i j).im| ≤ X
 def AnalyticOnNhdCondition_2 (F : submoduleInProof_9 (g + r) → ℂ) : Prop := AnalyticOnNhd ℂ F (submoduleZModIdentity g r) ∧
@@ -34,10 +34,10 @@ def AnalyticOnNhdCondition_2 (F : submoduleInProof_9 (g + r) → ℂ) : Prop := 
 def elimCard_4 {A κ : Type} (X : Set A) (θ : A → κ → ℂ) (𝒰 : Finset κ) : Set A := {T ∈ X | ∏ k ∈ 𝒰, θ T k ≠ 0}
 def elimCard_2 {A κ : Type} (θ : A → κ → ℂ) (c₀ : κ) (𝒰 : Finset κ) (T : A) (j : Option κ) : ℂ :=
   j.elim (θ T c₀ ^ 𝒰.card / ∏ k ∈ 𝒰, θ T k) (F.totalDegreeEqAeval θ c₀ T)
-def ContainsSpecialLinearImpl {M : ℕ} (𝒯 : Finset (Finset (toLexInProof g M))) (𝒰 : Finset (elimAddCases g r M)) : Prop :=
+def IsAdmissibleIndexSet {M : ℕ} (𝒯 : Finset (Finset (toLexInProof g M))) (𝒰 : Finset (elimAddCases g r M)) : Prop :=
   (∃ T ∈ 𝒯, ∀ c ∈ T, (none, c) ∈ 𝒰) ∧ ∀ o, ∃ c, (o, c) ∈ 𝒰
 def SubgroupSymCondition {M : ℕ} (U : IooCarrierCondition (g + r) (Option (elimAddCases g r M))) (c₀ : elimAddCases g r M) (𝒰 : Finset (elimAddCases g r M)) : Prop :=
-  U.Γ = subgroupInProof_5 g r M ∧ U.Ω = sym ⁻¹' elimCard_4 (detEqUniv g r) (co M) 𝒰 ∧ U.x = fun v => elimCard_2 (co M) c₀ 𝒰 (sym v)
+  U.Γ = subgroupInProof_5 g r M ∧ U.Ω = sym ⁻¹' elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 ∧ U.x = fun v => elimCard_2 (co M) c₀ 𝒰 (sym v)
 structure MatrixIsOpenConvexIsConnectedData (g r M L : ℕ) (c₀ : elimAddCases g r M) where
   n : ℕ
   U : IooCarrierCondition (g + r) (Fin n)
@@ -54,7 +54,7 @@ structure MatrixIsOpenConvexIsConnectedData (g r M L : ℕ) (c₀ : elimAddCases
 end
 
 def PolynomialDifferentiableCondition : Prop := ∀ (G : ℕ) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition G m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e))
-  (S : Set (inrIdentitySubmodule G d e)) β, (∀ p ∈ S, SubMatrixRelEqCases U Q p.1 p.2) → Lift Q.h S β →
+  (S : Set (inrIdentitySubmodule G d e)) β, (∀ p ∈ S, IsSolutionAt U Q p.1 p.2) → Lift Q.h S β →
     AnalyticOnNhdMapsToCondition_4 U (fun u => (β u).2.1) ∧ ∀ j, ExpCondition_11 fun u => (β u).2.2 j
 def IsOpenConvexCondition_2 : Prop := ∀ (κ : Type) [Fintype κ] (D : Set (κ → ℂ)) (f : (κ → ℂ) → ℂ), IsOpen D → Convex ℝ D →
   AnalyticOnNhd ℂ f D → IsPreconnected {v ∈ D | f v ≠ 0}
@@ -72,7 +72,7 @@ def OfAddZModCondition : Prop := ∀ g r : ℕ, IsOpen (submoduleZModIdentity g 
 def IdealConditionValuationCondition : Prop := IdealCondition → OptimalSubvarieties.B1Impl → OfAddZModCondition
 def ValuationConditionSymCondition : Prop := ∀ g r M c 𝒯, ValuationCondition g M c 𝒯 → (∀ c₀, ∀ v ∈ submoduleZModIdentity g r, co M (sym v) c₀ ≠ 0 → ∃ f : matrixInProof_34 (g + r) → elimAddCases g r M,
     Function.Injective (fderiv ℂ (fun y p => F.totalDegreeEqAeval (co M) c₀ (sym y) (f p)) v)) ∧
-  ∀ 𝒰, ContainsSpecialLinearImpl 𝒯 𝒰 → ∀ c₀ ∈ 𝒰, ∃ U : IooCarrierCondition (g + r) (Option (elimAddCases g r M)), SubgroupSymCondition U c₀ 𝒰 ∧ SubmoduleCompletionMeasureCondition U ∧ (U.Ω.Nonempty → ∃ P, IsPrimeMvPolynomialCondition_2 U P)
+  ∀ 𝒰, IsAdmissibleIndexSet 𝒯 𝒰 → ∀ c₀ ∈ 𝒰, ∃ U : IooCarrierCondition (g + r) (Option (elimAddCases g r M)), SubgroupSymCondition U c₀ 𝒰 ∧ SubmoduleCompletionMeasureCondition U ∧ (U.Ω.Nonempty → ∃ P, IsPrimeMvPolynomialCondition_2 U P)
 def SubmoduleSpanBoundCondition_2 : Prop := TendstoFilterCondition → CharZeroSymplecticGroupCondition → MorGtIsSymmCondition → DetMatrixCondition → LieIntegralBoundCondition → SubmoduleSubalgebraSubringCondition → MBImpl → IsDomainHenselianLocalRingCondition → IsOpenConvexCondition_2 → MvPolynomialElimCardCondition → OfAddZModCondition → ValuationConditionSymCondition
 def SubmoduleSpanBoundCondition : Prop := ∀ g M 𝒯, MatrixZModCondition g M 𝒯 → ∃ (C : ℝ) (n : ℕ), ∀ v ∈ submoduleInProof_11 g, ∀ X : ℝ, 1 ≤ X → SiegelModularVarieties.SequenceOfBlowupsCondition.TotalDegreeCondition v X →
   ‖spanBound M (sym v)‖⁻¹ ≤ C * X ^ n
@@ -85,7 +85,7 @@ def MatrixIsPreconnectedCondition_2 : Prop := ∀ (G : ℕ) (m : Type) [Fintype 
   ∀ v1 ∈ U.Ω, Function.Injective (fderiv ℂ (fun y p => U.x y (f p)) v1) → ∀ φ, AnalyticOnNhd ℂ φ U.Ω →
     (∀ γ ∈ U.Γ, ∀ v ∈ U.Ω, φ (submoduleInProof_13 γ v) = φ v) → lamInProof U φ → PolynomialMvPolynomialCondition_2 U.Ω (fun v p => U.x v (f p)) φ
 def ElimConditionHcoordEachCondition_2 : Prop := ElimCondition_3 → PolynomialMvPolynomialCondition_4 → AnalyticAtInjectiveCondition → SiegelModularVarieties.SequenceOfBlowupsCondition.MvPolynomialAlgebraicNumbers → hcoordEach → NumberFieldLamCondition → hscalarImpl → PolynomialDifferentiableCondition → MvPolynomialSubgroupCondition_29 → MatrixIsPreconnectedCondition_2
-def ValuationConditionContainsSpecial : Prop := ∀ g r M c 𝒯, ValuationCondition g M c 𝒯 → ∀ 𝒰, ContainsSpecialLinearImpl 𝒯 𝒰 → ∀ c₀ ∈ 𝒰, ∀ U : IooCarrierCondition (g + r) (Option (elimAddCases g r M)),
+def ValuationConditionContainsSpecial : Prop := ∀ g r M c 𝒯, ValuationCondition g M c 𝒯 → ∀ 𝒰, IsAdmissibleIndexSet 𝒯 𝒰 → ∀ c₀ ∈ 𝒰, ∀ U : IooCarrierCondition (g + r) (Option (elimAddCases g r M)),
   SubgroupSymCondition U c₀ 𝒰 → SubmoduleCompletionMeasureCondition U → ∃ 𝓜 : Subalgebra ℂ (submoduleInProof_9 (g + r) → ℂ), (∀ F, AnalyticOnNhdCondition_2 F → F ∈ 𝓜) ∧
     (∀ k ∈ 𝒰, (fun v => (co M (sym v) k)⁻¹) ∈ 𝓜) ∧ (∀ φ ∈ 𝓜, lamInProof U φ ∧ IsPreconnected {v ∈ U.Ω | φ v ≠ 0}) ∧
     ∀ P (f : matrixInProof_34 (g + r) → elimAddCases g r M), IsPrimeMvPolynomialCondition_2 U P → (∃ v1 ∈ U.Ω, Function.Injective

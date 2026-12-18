@@ -28,7 +28,7 @@ theorem exceptionalInProof_3 (k3 : subringInProof_10 fun e => InjectiveInlCondit
       mul_mem (supLeMaxBoundMem e.K.subtype starIdentity (fun _ _ => trivial) heightLeExp) lamBinEntropy)
   have g1 : k ∈ ChevalleyGroups.G e.H ⊤ ⊤ := by
     rw [← nonsing_inv_mul_cancel_right _ k (analyticAtGtDet (aevalIdentity_7 a0 C))]
-    refine mul_mem (leRflUnit _ C _ (addMemIsUnitNonsingInvIff k1Impl (isAlgebraicValuation (aevalIdentity_7 a0 C))) fun i j u => ?_) (supLeMaxBoundMem (A' := ⊤) (C : e.W →+* SubmoduleSystemMatrixCondition 1 e.W) (J.mapDomainEqDegree (.id _)) (fun _ _ => trivial) g0Impl)
+    refine mul_mem (leRflUnit _ C _ (addMemIsUnitNonsingInvIff k1Impl (isAlgebraicValuation (aevalIdentity_7 a0 C))) fun i j u => ?_) (supLeMaxBoundMem (A' := ⊤) (C : e.W →+* FinMvPowerSeries 1 e.W) (J.mapDomainEqDegree (.id _)) (fun _ _ => trivial) g0Impl)
     have : (k * ((k.map constantCoeff).map C)⁻¹ - 1).map constantCoeff = 0 := by
       rw [Matrix.map_sub _ (map_sub _), Matrix.map_mul, ← evalIff_3 (analyticAtGtDet a0), Matrix.map_one _ (map_zero _) (map_one _), sub_eq_zero]
       exact mul_nonsing_inv _ (analyticAtGtDet a0)

@@ -93,7 +93,7 @@ def ringAutAlgebraicNumbers (g : L ≃+* L) (h : ∀ i, g (T i) = T i) : L ≃�
 variable [IsAlgClosed L]
 
 theorem residualByPow (f : K →+* L) (hK : ∀ x, f x ∈ O) {τ : L} (t0 : τ ≠ 0) (l : O.valuation τ < 1)
-    (al : Algebra.IsAlgebraic (Subfield.closure (Set.range (eval₂RingHom f τ))) L) {ω : K} (finsuppStrictBound : ω ≠ 0) :
+    (al : Algebra.IsAlgebraic (Subfield.closure (Set.range (eval₂RingHom f τ))) L) {ω : K} (argumentInProof_399 : ω ≠ 0) :
     ∃ κ ∈ subringInProof_21 O, κ τ = f ω * τ ∧ ∀ x, κ (f x) = f x := by
   have res : ∀ s, O.valuation s < 1 → ∀ P : K[X], O.valuation (P.eval₂ f s - f (P.coeff 0)) < 1 := fun s l P => by
     rw [← logHeightLeFinrank_8, map_mul]
@@ -112,7 +112,7 @@ theorem residualByPow (f : K →+* L) (hK : ∀ x, f x ∈ O) {τ : L} (t0 : τ 
     letI := (eval₂RingHom f τ).toAlgebra
     haveI : Module.IsTorsionFree K[X] L := Module.isTorsionFree_iff_algebraMap_injective.2 inj
     haveI : IsAlgClosure K[X] L := ⟨inferInstance, ⟨pNeEval_3 hF⟩⟩
-    letI := invertibleOfNonzero finsuppStrictBound
+    letI := invertibleOfNonzero argumentInProof_399
     refine ⟨IsAlgClosure.equivOfEquiv L L (algEquivCMulXAddC ω 0).toRingEquiv, fun P =>
       (IsAlgClosure.equivOfEquiv_algebraMap L L _ P).trans ?_⟩
     change eval₂ f τ (aeval (C ω * X + C 0) P) = _
@@ -156,7 +156,7 @@ theorem algebraicIndependent : ValueGroupValuationSubringCondition := by
   have := hT.isAlgebraic_field
   have hF := subfieldClosureSubfield hT.1
   have d := valuationInProof_10 hT.1 h
-  have := detIdentityLeM (K := submoduleMatrix_5 T) (L := L)
+  have := isGalois_of_isAlgClosed (K := submoduleMatrix_5 T) (L := L)
   have t0 : T i₀ ≠ 0 := hT.1.ne_zero i₀
   have l : O.valuation (T i₀) < 1 := d.lt
   have fin : (⋃ b ∈ (s : Set L), Set.range fun g : L ≃ₐ[submoduleMatrix_5 T] L => g b - b).Finite :=

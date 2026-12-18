@@ -104,9 +104,9 @@ private lemma constantCoeffEqZero_12 (β : ℤ⟦X⟧) :
   simp [powerSeriesCoeff_9]
 
 theorem dsimpCastRingHom : CorollariesCondition_115 := by
-  intro hU W P φ p hp differentiableOnEqExp hdvd
+  intro hU W P φ p hp argumentInProof_397 hdvd
   obtain ⟨t, w⟩ := P
-  obtain ⟨hP, hConstantCoeffEqZero, hφ⟩ := differentiableOnEqExp
+  obtain ⟨hP, argumentInProof_407, hφ⟩ := argumentInProof_397
   dsimp only at hφ hdvd
   obtain ⟨w₀, hw₀, -⟩ := hU ℤ W X (by simp)
   set f := Int.castRingHom ℚ with hf
@@ -137,7 +137,7 @@ theorem dsimpCastRingHom : CorollariesCondition_115 := by
     · rw [derivative_subst hs, derivativeEqCastRingHom, ← hf]
       rw [hunit] at hφ
       linear_combination (-derivative φ) * hPolynomialIdentity_2 + (β.map f).subst (t.map f) * hφ
-    · rw [hConstantCoeffEqZero]
+    · rw [argumentInProof_407]
       exact (constantCoeff_subst_eq_zero cardLeOfAddLeRight _ (constantCoeffEqZero_12 β)).symm
   obtain ⟨s, htsImpl⟩ : ∃ s : ℤ⟦X⟧, t = C (p : ℤ) * s :=
     ⟨PowerSeries.mk fun n => coeff n t / p, by

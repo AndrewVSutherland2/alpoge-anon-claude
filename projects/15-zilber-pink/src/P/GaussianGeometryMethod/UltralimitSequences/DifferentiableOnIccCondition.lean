@@ -14,7 +14,7 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {σ : Type}
 
 theorem finInfNonneg (𝔭 : valuationSubringInProof) (i : ℕ) : 0 ≤ 𝔭.finInf i := by
   cases 𝔭 <;> simp [valuationSubringInProof.finInf]
-theorem belowInProof_2 {Y : submoduleProjectiveVarieties} {N N' : ℕ → ℝ} (h : R.BelowInProof Y N) (u : uniformOnInProof)
+theorem belowInProof_2 {Y : IntVariableSeq} {N N' : ℕ → ℝ} (h : R.BelowInProof Y N) (u : IntSeq)
     (hu : ∀ᶠ i in (R.U : Filter ℕ), |(u i : ℝ)| * N i ≤ N' i) : R.BelowInProof (u • Y) N' := by
   unfold UltrafilterFilterAtTopUniformOnData.BelowInProof at h ⊢
   refine h.mono' (Eventually.of_forall fun _ => measureReal_nonneg) ?_
@@ -22,24 +22,24 @@ theorem belowInProof_2 {Y : submoduleProjectiveVarieties} {N N' : ℕ → ℝ} (
   refine measureReal_mono fun ω hω => ?_
   simp only [Set.mem_setOf_eq, mulIdentity_127, Int.cast_mul, abs_mul] at hω ⊢
   nlinarith [abs_nonneg (u i : ℝ)]
-def mvPolynomialDvdAeval [DecidableEq σ] (α γ : σ) (u : uniformOnInProof) (Z : σ → submoduleProjectiveVarieties) : σ → submoduleProjectiveVarieties :=
+def mvPolynomialDvdAeval [DecidableEq σ] (α γ : σ) (u : IntSeq) (Z : σ → IntVariableSeq) : σ → IntVariableSeq :=
   update Z α (Z α + u • Z γ)
 
 section ValuationFilterCondition
 variable [DecidableEq σ] {α β γ : σ}
 
-theorem zIdentity_43 (hNeInProof : α ≠ γ) (u : uniformOnInProof) (Z : σ → submoduleProjectiveVarieties) :
+theorem zIdentity_43 (hNeInProof : α ≠ γ) (u : IntSeq) (Z : σ → IntVariableSeq) :
     mvPolynomialDvdAeval α γ u (mvPolynomialDvdAeval α γ (-u) Z) = Z := by
   simp [mvPolynomialDvdAeval, hNeInProof.symm]
-theorem mulIdentity_710 (hαβ : α ≠ β) (hNeInProof_8 : β ≠ γ) (hαγ : α ≠ γ) (u v : uniformOnInProof)
-    (Z : σ → submoduleProjectiveVarieties) :
+theorem mulIdentity_710 (hαβ : α ≠ β) (hNeInProof_8 : β ≠ γ) (hαγ : α ≠ γ) (u v : IntSeq)
+    (Z : σ → IntVariableSeq) :
     mvPolynomialDvdAeval α β (-u) (mvPolynomialDvdAeval β γ (-v) (mvPolynomialDvdAeval α β u (mvPolynomialDvdAeval β γ v Z))) = mvPolynomialDvdAeval α γ (u * v) Z := by
   funext δ i ω
   simp only [mvPolynomialDvdAeval, update_apply, hαβ, hNeInProof_8, hαγ, hαβ.symm, hNeInProof_8.symm, hαγ.symm, if_false]
   split_ifs <;> subst_vars <;> simp <;> ring
 variable [Fintype σ]
 
-theorem updateInProof {Z : σ → submoduleProjectiveVarieties} {s} (h : R.LocMeasureCondition_2 Z s) (hNeInProof : α ≠ γ) {u : uniformOnInProof}
+theorem updateInProof {Z : σ → IntVariableSeq} {s} (h : R.LocMeasureCondition_2 Z s) (hNeInProof : α ≠ γ) {u : IntSeq}
     (hu : ∀ᶠ i in (R.U : Filter ℕ), R.J i * |(u i : ℝ)| * Real.exp (s γ i) ≤ Real.exp (s α i)) :
     R.LocMeasureCondition_2 (mvPolynomialDvdAeval α γ u Z) s := by
   refine (updateGt_3 h α (fun i v => u i * v γ) (fun i x y e => by
@@ -49,12 +49,12 @@ theorem updateInProof {Z : σ → submoduleProjectiveVarieties} {s} (h : R.LocMe
   linarith
 variable (W : ConeActMulActionDepthData R) (𝔭 : valuationSubringInProof) (s : σ → ℕ → ℝ) (a : σ × Fin R.n → ℝ≥0)
 
-def DifferentiableOnIccCondition (α γ : σ) (u : uniformOnInProof) : Prop := ∀ Z : σ → submoduleProjectiveVarieties, R.LocMeasureCondition_2 Z s →
+def DifferentiableOnIccCondition (α γ : σ) (u : IntSeq) : Prop := ∀ Z : σ → IntVariableSeq, R.LocMeasureCondition_2 Z s →
   R.LocMeasureCondition_2 (mvPolynomialDvdAeval α γ u Z) s ∧ W.ν 𝔭 (W.K (mvPolynomialDvdAeval α γ u Z) a) = W.ν 𝔭 (W.K Z a)
 
 variable {W 𝔭 s a}
 
-theorem DifferentiableOnIccCondition.dualInProof_20 (hαβ : α ≠ β) (hNeInProof_8 : β ≠ γ) (hαγ : α ≠ γ) {u v : uniformOnInProof}
+theorem DifferentiableOnIccCondition.dualInProof_20 (hαβ : α ≠ β) (hNeInProof_8 : β ≠ γ) (hαγ : α ≠ γ) {u v : IntSeq}
     (hu : DifferentiableOnIccCondition W 𝔭 s a α β u) (hu' : DifferentiableOnIccCondition W 𝔭 s a α β (-u)) (hvImpl : DifferentiableOnIccCondition W 𝔭 s a β γ v)
     (hv' : DifferentiableOnIccCondition W 𝔭 s a β γ (-v)) :
     DifferentiableOnIccCondition W 𝔭 s a α γ (u * v) := by
@@ -69,7 +69,7 @@ theorem finInf_3 {𝔖} (hs : ∀ δ, s δ ∈ 𝔖) (hNeInProof : α ≠ γ) (h
     (hu : ∀ᶠ i in (R.U : Filter ℕ), R.J i * 𝔭.finInf i * Real.exp (s γ i) ≤ Real.exp (s α i))
     (ha : SubMembershipCondition (fun j => a (α, j)) fun j => a (γ, j)) :
     DifferentiableOnIccCondition W 𝔭 s a α γ 𝔭.finInf ∧ DifferentiableOnIccCondition W 𝔭 s a α γ (-𝔭.finInf) := by
-  have hc : ∀ {Z : σ → submoduleProjectiveVarieties}, R.LocMeasureCondition_2 Z s → ∀ u : uniformOnInProof, (u = 𝔭.finInf ∨ u = -𝔭.finInf) →
+  have hc : ∀ {Z : σ → IntVariableSeq}, R.LocMeasureCondition_2 Z s → ∀ u : IntSeq, (u = 𝔭.finInf ∨ u = -𝔭.finInf) →
       R.LocMeasureCondition_2 (mvPolynomialDvdAeval α γ u Z) s := fun hZImpl u hu' => updateInProof hZImpl hNeInProof (by
     filter_upwards [hu] with i hi
     rcases hu' with rfl | rfl <;> simpa [abs_of_nonneg, finInfNonneg] using hi)

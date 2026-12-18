@@ -134,7 +134,7 @@ theorem appBound (hb : radius Φ.fromBlocksIdentity ^ 2 ≤ X.S ^ 2 / 2) {a' : A
     ∃ Q : SubDegLowFlagData a', (∀ v, Q.F v = c.linearMapIff (Φ.H v) ⊞₂ b') ∧ Q.AtTopHQCondition ∧
       (p ^ 2 + 1) * radius (Q.F (e p 0)) ^ 2 ≤ matrixInProof_54 (fun s => Q.F (pointVector s)) ^ 2 ∧
       dist (Q.F (e p 0)) ((((p : ℝ≥0) + 1) / 2) • c.linearMapIff (X.f 1)) ^ 2 = X.S ^ 2 / 2 ∧
-      ∀ G : PointHyperplaneModel a, Φ.AtTopCondition_3 G 0 → ∃ G' : PointHyperplaneModel a', c.NullCondition (G.finrankBound succSuccInjective) G' ∧ Q.AtTopCondition_3 G' := by
+      ∀ G : PointHyperplaneModel a, Φ.AtTopCondition_3 G 0 → ∃ G' : PointHyperplaneModel a', c.NullCondition (G.reindex succSuccInjective) G' ∧ Q.AtTopCondition_3 G' := by
   have hbl : radius Φ.fromBlocksIdentity ^ 2 = X.S ^ 2 / 2 := le_antisymm hb (Φ.powBoundInProof_176 hM)
   have supportIdentity : conePairing (valuationSubringInProof Φ c b' (e p 0)) (valuationSubringInProof Φ c b' (e p 1)) = 0 :=
     le_antisymm (matrixNonpos_4 Φ hc hb') (by linarith [Φ.powLeMatrix_25 hM hc hb'])
@@ -165,7 +165,7 @@ theorem appBound (hb : radius Φ.fromBlocksIdentity ^ 2 ≤ X.S ^ 2 / 2) {a' : A
     have cardFactorial := zModMatrix_5 Φ signIdentity 0
     have traceEqMul : G.IsBalancedAt 1 (Φ.H (e p 1)) := by
       simpa using (zModEqZero_5 Φ signIdentity (v := e p 0) (valueNeZero_3 1) (eventuallyGtAtTopMono 0) (by simp) (by simp)).1
-    have hk : c.DifferentiableOnIccCondition (G.finrankBound succSuccInjective) := by
+    have hk : c.DifferentiableOnIccCondition (G.reindex succSuccInjective) := by
       rw [ZModSubAppLeComapData.DifferentiableOnIccCondition, coeffIdentity_10, finrankBoundIdentity_2]
       exact (topDistIdentity hc (eqOrNeElim G 1) cardFactorial).1
     have aevalIff_3 := nullCondition_6 c hk

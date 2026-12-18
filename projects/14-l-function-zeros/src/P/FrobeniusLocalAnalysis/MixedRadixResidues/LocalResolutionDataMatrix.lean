@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.DistIdentity
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.SubmoduleMatrixGtSpan
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LogPowPowPos
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ZModGt
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 
 @[expose] public section
@@ -113,7 +113,7 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     have hH : ∀ j, H j o = H j o' := fun j => congrFun (congrArg Prod.snd h) j
     show submoduleExpIdentity_7 E G r D H i o = submoduleExpIdentity_7 E G r D H i o'
     unfold submoduleExpIdentity_7 LocalResolutionData.submoduleExpIdentity_6 LocalResolutionData.finrankBound
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, hD, hH]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, hD, hH]
   have hvT : E.valuationPrimes v := by
     have ht := hTS E monicInProof_35 (μ := Empty) m c (fun _ => E.top) (submoduleExpIdentity_7 E G r D H)
       (fun _ => Unit) (fun j => j.elim) (fun _ => 1) (fun _ => 0) hPowEqLeTrans_11 (by simp; positivity) hc aevalInProof_82
@@ -159,10 +159,10 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     have hP : IsUniformLocal (fun ω => (X'' x ω, T' ω)) :=
       ExportDependsOnTheory.submoduleIndep hUn ((Equiv.prodCongr (Equiv.piSplitAt x (fun z => expIdentity E.w.D (q' z)))
         (Equiv.refl _)).trans (Equiv.prodAssoc _ _ _))
-    have hU2Impl : IsUniformLocal (fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), hMulEqZero_2 ω)) :=
+    have argumentInProof_197 : IsUniformLocal (fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), hMulEqZero_2 ω)) :=
       ExportDependsOnTheory.submoduleHASubmodule (E := X'' x) (E' := T') hP
     have hJs : E.LocalResolutionDataCondition (fun z : {z // z ≠ x} => X'' z.1) :=
-      ExportDependsOnTheory.submoduleSubmoduleHA (E := fun ω (z : {z // z ≠ x}) => X'' z.1 ω) (E' := hMulEqZero_2) hU2Impl
+      ExportDependsOnTheory.submoduleSubmoduleHA (E := fun ω (z : {z // z ≠ x}) => X'' z.1 ω) (E' := hMulEqZero_2) argumentInProof_197
     have hXs : ∀ z : {z // z ≠ x}, IsUniformLocal (X'' z.1) :=
       fun z => ((iffCardSubmoduleIndep (E := fun z : {z // z ≠ x} => X'' z.1)).1 hJs).1 z
     have hcard : Fintype.card {z // z ≠ x} + 1 = Fintype.card ν' := by
@@ -171,11 +171,11 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     have hcs : (Fintype.card {z // z ≠ x} : ℝ) ≤ E.Z ^ κ :=
       le_trans (by exact_mod_cast (by omega : Fintype.card {z // z ≠ x} ≤ Fintype.card ν')) hν'
     have hIH := ih (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1) (fun z => X'' z.1) (by omega) hcs
-      (fun z => hF z.1) hU2Impl
+      (fun z => hF z.1) argumentInProof_197
     have hT : ∀ z, lamInProof E.w E.sc E.matrixInProof_11 E.B m (a' z) :=
       fun z => ⟨(hF z).1, (hF z).2.1, E.g, E.logBound, E.hMulLeB, (hF z).2.2.2.1⟩
     set sumMemSubmodule_2 := E.spanUniv (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1) (fun z => X'' z.1) with hrestImpl
-    have hSubgroupAbcAndLogarithmic : IsFixedByStabilizer T' sumMemSubmodule_2 :=
+    have argumentInProof_367 : IsFixedByStabilizer T' sumMemSubmodule_2 :=
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.submoduleMatrixGtSpan hJs _
         (fun z => E.ℛ.topInProof_2 (X'' z.1) (hT z.1) (hF z.1).2.2.2.2 (hXs z))
         (fun z => E.ℛ.fix (X'' z.1) (hT z.1) (hF z.1).2.2.2.2 (hXs z))).mono
@@ -185,7 +185,7 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     have hXIdentity_6 : IsUniformLocal (X'' x) := ((iffCardSubmoduleIndep (E := X'')).1 hJImpl).1 x
     have isIntegralInProof_183 : IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (a' x) (q' x) (X'' x)) := E.ℛ.topInProof_2 (X'' x) (hT x) (hF x).2.2.2.2 hXIdentity_6
     have hstalk : IsFixedByStabilizer (X'' x) (E.ℛ.fractionRingAlgebraMap (a' x) (q' x) (X'' x)) := E.ℛ.fix (X'' x) (hT x) (hF x).2.2.2.2 hXIdentity_6
-    have hassoc := (distIdentity_3 (indepIff.1 hP).2.2 isIntegralInProof_183 hstalk hSubgroupAbcAndLogarithmic hSubmoduleMatrixEqBy_2).2
+    have hassoc := (distIdentity_3 (indepIff.1 hP).2.2 isIntegralInProof_183 hstalk argumentInProof_367 hSubmoduleMatrixEqBy_2).2
     have htzImpl : E.valuationPrimes (sumMemSubmodule_2 ⊞₂ B) := by
       let Q : {z // z ≠ x} ⊕ ι → ℕ := Sum.elim (fun z => q' z.1) naturalInProof_52
       let A : {z // z ≠ x} ⊕ ι → MeasurableBddAboveCarrier L := Sum.elim (fun z => a' z.1) (fun _ => s)
@@ -195,15 +195,15 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
       let elimInProof_4 : ∀ i, MixedSampleSpace → expIdentity E.w.D (Q i) := fun i =>
         Sum.rec (motive := fun i => MixedSampleSpace → expIdentity E.w.D (Q i)) (fun z => X'' z.1) (fun i => D i) i
       have hAD : IsUniformLocal (fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), (fun i => D i ω))) := by
-        have h1 := ExportDependsOnTheory.submoduleIndep hU2Impl (Equiv.prodAssoc _ _ _).symm
+        have h1 := ExportDependsOnTheory.submoduleIndep argumentInProof_197 (Equiv.prodAssoc _ _ _).symm
         exact ExportDependsOnTheory.submoduleSubmoduleHA (E := fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), (fun i => D i ω)))
           (E' := fun ω (i : ι) => H i ω) h1
-      have hLogLeAbcStatement : IsUniformLocal (fun o i => elimInProof_4 i o) := by
+      have argumentInProof_292 : IsUniformLocal (fun o i => elimInProof_4 i o) := by
         have h := ExportDependsOnTheory.submoduleIndep hAD (Equiv.sumPiEquivProdPi (fun i => expIdentity E.w.D (Q i))).symm
         convert h using 1
         funext o i
         cases i <;> rfl
-      have hElimIdentity_24 : ∀ i, IsUniformLocal (elimInProof_4 i) := fun i => ((iffCardSubmoduleIndep (E := elimInProof_4)).1 hLogLeAbcStatement).1 i
+      have hElimIdentity_24 : ∀ i, IsUniformLocal (elimInProof_4 i) := fun i => ((iffCardSubmoduleIndep (E := elimInProof_4)).1 argumentInProof_292).1 i
       have hFs : ∀ i, E.MatrixPosCardBitsData m (A i) (Q i) := by
         rintro (z | i)
         · exact hF z.1
@@ -214,7 +214,7 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
         fun i => E.ℛ.topInProof_2 (elimInProof_4 i) (hTs i) (hFs i).2.2.2.2 (hElimIdentity_24 i)
       have nonnegativeGt : ∀ i, IsFixedByStabilizer (elimInProof_4 i) (E.ℛ.fractionRingAlgebraMap (A i) (Q i) (elimInProof_4 i)) :=
         fun i => E.ℛ.fix (elimInProof_4 i) (hTs i) (hFs i).2.2.2.2 (hElimIdentity_24 i)
-      have hsplit := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.spanIdentity_75 hLogLeAbcStatement (fun i => E.ℛ.fractionRingAlgebraMap (A i) (Q i) (elimInProof_4 i)) minpolyInProof_4 nonnegativeGt
+      have hsplit := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.spanIdentity_75 argumentInProof_292 (fun i => E.ℛ.fractionRingAlgebraMap (A i) (Q i) (elimInProof_4 i)) minpolyInProof_4 nonnegativeGt
       have hc2Impl : (Fintype.card ({z // z ≠ x} ⊕ ι) : ℝ) ≤ E.Z ^ (κ + 1) := by
         rw [Fintype.card_sum, Nat.cast_add, pow_succ]
         have hZ2 : (2 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound
@@ -229,7 +229,7 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
       rw [hrestImpl, hB]
       unfold LocalResolutionData.spanUniv
       exact ht'
-    have hs1 := hST E hCoeffMemExpBound m (q' x) (a' x) (X'' x) T' (sumMemSubmodule_2 ⊞₂ B) v (hF x) hP (ENNRealIsDenseTheory.submoduleMatrixGt hSubgroupAbcAndLogarithmic hSubmoduleMatrixEqBy_2)
+    have hs1 := hST E hCoeffMemExpBound m (q' x) (a' x) (X'' x) T' (sumMemSubmodule_2 ⊞₂ B) v (hF x) hP (ENNRealIsDenseTheory.submoduleMatrixGt argumentInProof_367 hSubmoduleMatrixEqBy_2)
       hSubmoduleMatrixEqMono_3 htzImpl hvT
     rw [hrem, ← hassoc]
     have h1 : ((Fintype.card {z // z ≠ x} : ℝ) + 1) * (E.Z ^ (k + κ))⁻¹ ≤

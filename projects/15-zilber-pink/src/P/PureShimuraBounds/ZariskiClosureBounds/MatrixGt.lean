@@ -42,9 +42,9 @@ theorem matrixGt_12 (denIsIntegral : IsIntegralFactorialCondition) : Vright := b
   have hRangeEqZMod : u * x ∈ V := mul_mem ((V.valuation_le_one_iff u).1 u1.le) xV
   have t0 : ((c.factorial : ℂ) * (u * x)) ^ c ≠ 0 := pow_ne_zero _ (mul_ne_zero (Nat.cast_ne_zero.2 c.factorial_ne_zero)
     (mul_ne_zero (by rintro rfl; simp at u1) x0))
-  have valueEqZero_27 : V ≠ ⊤ := by rintro rfl; exact n trivial
+  have argumentInProof_442 : V ≠ ⊤ := by rintro rfl; exact n trivial
   have s' : S V (u * x, y) := by simpa using un x y u 1 u1 (map_one _) s
-  have := h _ hRangeEqZMod _ (d ⟨V, valueEqZero_27⟩ (u * x, y) ⟨V, valueEqZero_27⟩ (u * x, ((c.factorial * (u * x)) ^ c)⁻¹ * y)
+  have := h _ hRangeEqZMod _ (d ⟨V, argumentInProof_442⟩ (u * x, y) ⟨V, argumentInProof_442⟩ (u * x, ((c.factorial * (u * x)) ^ c)⁻¹ * y)
     (k _ (signIdentity (pow_mem (mul_mem (natCast_mem V _) hRangeEqZMod) c) t0)) s')
   rw [mul_inv_cancel_left₀ t0] at this
   exact y2.not_ge ((V.valuation_le_one_iff y).2 this)

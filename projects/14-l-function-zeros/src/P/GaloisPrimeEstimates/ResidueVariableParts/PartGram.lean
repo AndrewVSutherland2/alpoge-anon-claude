@@ -9,7 +9,7 @@ public import P.GaloisPrimeEstimates.WitnessContexts.SpanUniv
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -21,19 +21,19 @@ def rangeIoi_11 (sc : UltrafilterTendstoAtTopRepData) {ν : Type} (a : ν × (L 
 def rangeIoi_15 (sc : UltrafilterTendstoAtTopRepData) {ν : Type} (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (γ : ν) : ℝ :=
   ∑ τ' : L ≃ₐ[ℚ] L, rangeIoi sc.n (a (γ, τ')) (a (γ, τ'))
 
-structure FamImpl (sc : UltrafilterTendstoAtTopRepData) (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+structure FamImpl (sc : UltrafilterTendstoAtTopRepData) (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
     (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (o : ℝ) where
-  part : ∀ γ, (MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) → w.W.M.F
+  part : ∀ γ, (MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) → w.W.M.F
   eqv : ∀ γ, Eqv (part γ)
-  topInProof_2 : ∀ γ (X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)), IsUniformLocal X → IsPolarToInvariants (part γ X)
-  fix : ∀ γ (X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)), IsUniformLocal X → ResidueGeometry.IsFixedByStabilizer X (part γ X)
-  submoduleZMod_16 : ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ), (∀ γ, IsUniformLocal (X γ)) →
+  topInProof_2 : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → IsPolarToInvariants (part γ X)
+  fix : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → ResidueGeometry.IsFixedByStabilizer X (part γ X)
+  submoduleZMod_16 : ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ), (∀ γ, IsUniformLocal (X γ)) →
     w.SubmoduleZModCondition sc a (fun γ => w.submoduleInProof_5 1 (X γ)) (boxSum Finset.univ fun γ => part γ (X γ))
-  hMatrixLeO : ∀ γ (X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)), IsUniformLocal X → |conePairing (part γ X) (entropyFiltration w.W X) - rangeIoi_11 sc a γ| ≤ o
-  neg_le : ∀ γ (X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)), IsUniformLocal X → ∀ B : FamElimInrDepNilData, radius (B.top w.W) ^ 2 ≤ sc.T ^ 2 →
-    -rangeIoi_11 sc a γ - o ≤ conePairing (part γ X) (B.existsCharZeroIsAlgClosed w.W)
-  gram : ∀ γ (X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)), IsUniformLocal X → |radius (part γ X) ^ 2 - rangeIoi_15 sc a γ| ≤ o
-  powEqFinrank : ∀ γ (X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)), IsUniformLocal X →
+  hMatrixLeO : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → |conePairing (part γ X) (entropyFiltration w.W X) - rangeIoi_11 sc a γ| ≤ o
+  neg_le : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → ∀ B : RenamedBlock, radius (B.top w.W) ^ 2 ≤ sc.T ^ 2 →
+    -rangeIoi_11 sc a γ - o ≤ conePairing (part γ X) (B.smulNegCoordinateFiltration w.W)
+  gram : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → |radius (part γ X) ^ 2 - rangeIoi_15 sc a γ| ≤ o
+  powEqFinrank : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X →
     radius (part γ X) ^ 2 ≤ 2 * (Fintype.card w.D : ℝ) ^ 2 * sc.n * Real.log sc.Y + 1
 
 private theorem rangeIoiEqZero (n : ℕ) (b : ℕ → ℝ → ℝ≥0) : rangeIoi n 0 b = 0 := by
@@ -69,18 +69,18 @@ private theorem rangeIoiIdentity_6 (sc : UltrafilterTendstoAtTopRepData) {ν : T
   rw [Finset.sum_eq_single β (fun b _ hb =>  by rw [hβ γ b hb, rangeIoiEqZero_2])
     (fun h => absurd (Finset.mem_univ _) h)]
 
-variable {w} {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+variable {w} {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
   {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {o : ℝ}
 
-def FamImpl.mvPolynomialEqAeval (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a o) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) : w.W.M.F :=
+def FamImpl.mvPolynomialEqAeval (Λ : w.FamImpl sc ν argumentInProof_130 a o) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) : w.W.M.F :=
   boxSum Finset.univ fun γ => Λ.part γ (X γ)
 
-theorem FamImpl.submoduleGt_14 (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a o) {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : ∀ γ, IsUniformLocal (X γ)) :
+theorem FamImpl.submoduleGt_14 (Λ : w.FamImpl sc ν argumentInProof_130 a o) {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : ∀ γ, IsUniformLocal (X γ)) :
     w.SubmoduleZModCondition sc a (fun γ => w.submoduleInProof_5 1 (X γ)) (Λ.mvPolynomialEqAeval X) :=
   Λ.submoduleZMod_16 X hX
 
-theorem FamImpl.rangeIoiCard (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a o) (β : L ≃ₐ[ℚ] L) (hβ : ∀ γ τ', τ' ≠ β → a (γ, τ') = 0)
-    (h01Impl : ∀ γ m μ, a (γ, β) m μ = 0 ∨ a (γ, β) m μ = 1) {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)}
+theorem FamImpl.rangeIoiCard (Λ : w.FamImpl sc ν argumentInProof_130 a o) (β : L ≃ₐ[ℚ] L) (hβ : ∀ γ τ', τ' ≠ β → a (γ, τ') = 0)
+    (h01Impl : ∀ γ m μ, a (γ, β) m μ = 0 ∨ a (γ, β) m μ = 1) {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)}
     (hX : IsUniformLocal (fun t γ => X γ t)) :
     |radius (Λ.mvPolynomialEqAeval X) ^ 2 - ∑ γ, rangeIoi_11 sc a γ| ≤ Fintype.card ν * o := by
   obtain ⟨hU, hI⟩ := iffCardSubmoduleIndep.mp hX
@@ -115,4 +115,4 @@ def NeZeroCardLogPartData.rationalPointEqOne {tEq : UltrafilterTendstoAtTopRepDa
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

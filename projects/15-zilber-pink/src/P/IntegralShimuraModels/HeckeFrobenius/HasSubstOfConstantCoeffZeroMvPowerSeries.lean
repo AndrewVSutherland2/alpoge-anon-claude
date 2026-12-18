@@ -75,7 +75,7 @@ theorem mulEqDiagonal_2 (u0 : U0Impl) (matrixMembership : FinrankValuationCondit
     rw [← this, neg_mul, neg_add_eq_sub, Finset.sum_mul, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
   · rw [mul_diagonal, Matrix.mul_apply]
-    simp only [zilberPinkConjectureEqToL, of_apply, sub_mul (coeff _ _), Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum,
+    simp only [linearPartMatrix, of_apply, sub_mul (coeff _ _), Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum,
       w _ _ (matrixInProof_237 pb (m.z1Impl _)), h, pb x, fx, x1]
     ring
 

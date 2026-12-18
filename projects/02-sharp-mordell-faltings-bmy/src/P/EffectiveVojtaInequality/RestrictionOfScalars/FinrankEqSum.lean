@@ -72,15 +72,15 @@ lemma logBound_408 (d : ℕ) (A h : ℝ) (hA : 1 ≤ A) (hh : h ≤ Real.sqrt A 
     rw [e]
     refine max_le (by nlinarith) ?_
     nlinarith
-  have differentiableOnEqExp : Real.log (max 1 h) ≤ Real.log (2 ^ (d + 2) * A) :=
+  have argumentInProof_397 : Real.log (max 1 h) ≤ Real.log (2 ^ (d + 2) * A) :=
     Real.log_le_log (lt_of_lt_of_le one_pos (le_max_left _ _)) hM
-  rw [Real.log_mul (by positivity) (by linarith), Real.log_pow] at differentiableOnEqExp
+  rw [Real.log_mul (by positivity) (by linarith), Real.log_pow] at argumentInProof_397
   have hl2Impl : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9; linarith
   have hLogEqLogNonneg : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hL : 0 ≤ Real.log A := Real.log_nonneg hA
   have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg d
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   nlinarith [mul_nonneg hd0Impl hL, mul_le_mul_of_nonneg_left hl2Impl (by linarith : (0 : ℝ) ≤ (d : ℝ) + 2)]
 
 theorem finrankEqSum : NumberFieldFinrankCondition_201 := by

@@ -196,9 +196,9 @@ private theorem computableGt_137 {n e : α → ℕ} (hn : Computable n) (he : Co
     Computable fun x => corollariesUpdateCondition_15 (n x) (e x) :=
   computableGt_5 (computableGt_7 (Computable.const 2) hn) (computableGtSucc he)
 
-private theorem computableGt_150 {n E RelativeInequalityAtEquivCondition e a : α → ℕ} (hn : Computable n)
-    (hE : Computable E) (computableInProof_142 : Computable RelativeInequalityAtEquivCondition) (he : Computable e) (ha : Computable a) :
-    Computable fun x => corollariesUpdateCondition_19 (n x) (E x) (RelativeInequalityAtEquivCondition x) (e x) (a x) :=
+private theorem computableGt_150 {n E argumentInProof_185 e a : α → ℕ} (hn : Computable n)
+    (hE : Computable E) (computableInProof_142 : Computable argumentInProof_185) (he : Computable e) (ha : Computable a) :
+    Computable fun x => corollariesUpdateCondition_19 (n x) (E x) (argumentInProof_185 x) (e x) (a x) :=
   computableGt_6
     (computableGt_6
      (computableGt_6 computableInProof_142
@@ -207,9 +207,9 @@ private theorem computableGt_150 {n E RelativeInequalityAtEquivCondition e a : �
     (computableGt_5 (computableGt_5 (Computable.const 2) he)
      (computableGtSucc (computableGt_5 (computableGtSucc ha) (computableGtSucc hE))))
 
-private theorem computableGt_167 {n E RelativeInequalityAtEquivCondition a z : α → ℕ} (hn : Computable n)
-    (hE : Computable E) (computableInProof_142 : Computable RelativeInequalityAtEquivCondition) (ha : Computable a) (hz : Computable z) :
-    Computable fun x => corollariesUpdateCondition_16 (n x) (E x) (RelativeInequalityAtEquivCondition x) (a x) (z x) :=
+private theorem computableGt_167 {n E argumentInProof_185 a z : α → ℕ} (hn : Computable n)
+    (hE : Computable E) (computableInProof_142 : Computable argumentInProof_185) (ha : Computable a) (hz : Computable z) :
+    Computable fun x => corollariesUpdateCondition_16 (n x) (E x) (argumentInProof_185 x) (a x) (z x) :=
   computableGtSucc
     (computableGt_6 (computableGt_7 hz (computableGtSucc ha))
      (computableGt_5 (computableGt_5 (computableGt_7 (computableGtSucc hE) hn) computableInProof_142)

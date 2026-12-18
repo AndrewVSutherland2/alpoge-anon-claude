@@ -19,8 +19,8 @@ theorem hGGValuationCondition_2 : LiftEtaleCoordinatesCondition_3 := by
   intro G G' hGG' hS E g ι κ μ _ _ _ w v hw hvImpl hκ
   classical
   obtain ⟨⟨-, -, -, -, quotInProof_4, spanInProof_20, -⟩, -⟩ := hS
-  have hG : ValuationCondition G := hGG'.1
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hG : IsGrowthFunction G := hGG'.1
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.lt_apply g).le
   obtain ⟨b, hbv, hspanImpl, hind⟩ := exists_linearIndependent (gen w) (Set.range v)
   have : Finite b := (Set.finite_range v).subset hbv
   let : Fintype b := Fintype.ofFinite b
@@ -80,7 +80,7 @@ theorem hGGValuationCondition_2 : LiftEtaleCoordinatesCondition_3 := by
         split_ifs
         exacts [hP _ _, hQ _ _]).2
     refine (boundedDegree_2 ι κ _ _ _ 0).1 (hGG'.le (i := 3) ?_ (by norm_num)) hb
-    exact hG.mulLeMax (i := 2) (hκ.trans (hG.bLePow 2 g)) le_rfl
+    exact hG.mul_le_iterate_succ (i := 2) (hκ.trans (hG.le_iterate 2 g)) le_rfl
   ·
     intro a ha
     have hsum : ∀ s t, ∑ j, a j * c (j, s) t ∈ gen w := fun s t =>

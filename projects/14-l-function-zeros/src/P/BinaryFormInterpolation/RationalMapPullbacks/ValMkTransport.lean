@@ -144,7 +144,7 @@ theorem submoduleSystemIdentity_16 (z : M.F) (c : ℤ) (e : ℕ) :
 
 end CoeffCondition
 
-section subalgebraMvPolynomial
+section InvSmulStepsMemDisjointStepClosure
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 theorem submoduleSystemIdentity_23 (z : M.F) (c : ℤ) (e : ℕ) (α : K) {β : K} (hβ : β ≠ 0) :
@@ -190,7 +190,7 @@ theorem submoduleSystemIdentity_23 (z : M.F) (c : ℤ) (e : ℕ) (α : K) {β : 
   intro j
   exact key j j.2
 
-end subalgebraMvPolynomial
+end InvSmulStepsMemDisjointStepClosure
 
 section Transport
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
@@ -200,7 +200,7 @@ theorem submoduleSystemIdentity_14 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det �
     SubmoduleSystem.Sub.comap (BinaryForms.linearMulMatrix α β e) (SubmoduleSystem.Sub.map (BinaryForms.symPowMatrix g (e + 1)) D) =
       SubmoduleSystem.Sub.map (BinaryForms.symPowMatrix g e)
         (SubmoduleSystem.Sub.comap (BinaryForms.linearMulMatrix (α * g⁻¹ 0 0 + β * g⁻¹ 1 0) (α * g⁻¹ 0 1 + β * g⁻¹ 1 1) e) D) := by
-  rw [BinaryForms.SubSatTheory.matrixEqComapSubmodule hg, BinaryForms.SubSatTheory.matrixEqComapSubmodule hg, SubmoduleSystem.Sub.comapEqV,
+  rw [BinaryForms.SubSatTheory.matrixEqComap hg, BinaryForms.SubSatTheory.matrixEqComap hg, SubmoduleSystem.Sub.comapEqV,
     SubmoduleSystem.Sub.comapEqV, BinaryForms.ValCastSuccValSuccTheory.addIdentity_104]
 
 end Transport

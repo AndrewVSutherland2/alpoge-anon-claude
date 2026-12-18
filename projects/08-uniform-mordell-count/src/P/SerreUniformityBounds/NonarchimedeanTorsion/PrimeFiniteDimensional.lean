@@ -92,12 +92,12 @@ theorem primeFiniteDimensional : CorollariesCondition_283 := by
   have hp0 : (p : F) ≠ 0 := by exact_mod_cast hp.ne_zero
   have hvp : v (p : AlgebraicClosure F) < 1 := by
     simpa using algebraMapLtOne_43 rationalInProof_3 hp0 hw
-  have hValueNeZero_15 : (W.baseChange (AlgebraicClosure F)).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.baseChange (AlgebraicClosure F)).Δ ≠ 0 := by
     simpa [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ] using hΔ
   have hc4Impl : v (W.baseChange (AlgebraicClosure F)).c₄ ^ 3 ≤
       v (W.baseChange (AlgebraicClosure F)).Δ := by
     have hOneBound_32 := algebraMapLeOne_54 rationalInProof_3 (jInv W) (hj w hw)
-    have hpos : 0 < v (W.baseChange (AlgebraicClosure F)).Δ := v.pos hValueNeZero_15
+    have hpos : 0 < v (W.baseChange (AlgebraicClosure F)).Δ := v.pos argumentInProof_429
     simp only [jInv, map_div₀, map_pow] at hOneBound_32
     simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
       at hpos ⊢
@@ -108,14 +108,14 @@ theorem primeFiniteDimensional : CorollariesCondition_283 := by
   have honeImpl : ∀ T : AlgebraMapCarrier W, addOrderOf T = p →
       1 ≤ v (icoTwoCubic (W.baseChange (AlgebraicClosure F)) p T) := by
     intro T hT
-    rw [isWeightedHomogeneous_33 _ v _ δ p T submoduleZMod_125 hValueNeZero_15 hp hPBound hvp hc4Impl hδ hT]
+    rw [isWeightedHomogeneous_33 _ v _ δ p T submoduleZMod_125 argumentInProof_429 hp hPBound hvp hc4Impl hδ hT]
     exact oneLeProd fun k _ => one_le_pow₀ (le_max_left _ _)
   obtain ⟨e, he, hprodImpl⟩ := hx'UInProof F W p hΔ (by omega)
   obtain ⟨T₀, hT₀, hρ⟩ := hcovInProof_2 F W p K w v D e hΔ hPBound hK hw rationalInProof_3 he hprodImpl hAlgebraMapIdentity_27 honeImpl hlt
   have hint : ∀ k ∈ Finset.Ico 1 p,
       v (xRepInProof (W.baseChange (AlgebraicClosure F)) δ (k • T₀)) ≤ 1 := by
     have algebraMapInProof_148 := le_antisymm hρ (honeImpl T₀ hT₀)
-    rw [isWeightedHomogeneous_33 _ v _ δ p T₀ submoduleZMod_125 hValueNeZero_15 hp hPBound hvp hc4Impl hδ hT₀] at algebraMapInProof_148
+    rw [isWeightedHomogeneous_33 _ v _ δ p T₀ submoduleZMod_125 argumentInProof_429 hp hPBound hvp hc4Impl hδ hT₀] at algebraMapInProof_148
     intro k hk
     have hk1Impl := oneBound_262 (fun i _ => one_le_pow₀ (le_max_left _ _)) algebraMapInProof_148 hk
     have hmax : max 1 (v (xRepInProof (W.baseChange (AlgebraicClosure F)) δ (k • T₀))) ≤ 1 :=
@@ -149,7 +149,7 @@ theorem primeFiniteDimensional : CorollariesCondition_283 := by
       apply hT0Impl
       apply hinj
       rw [← hc, hcTImpl, map_zero]
-    have hsep := iSupConstZero _ v _ δ p T₀ submoduleZMod_125 hValueNeZero_15 hp hPBound hvp hc4Impl hδ hT₀ hint (c ^ 6) 1 hc6Impl hAlgebraMapNeMapNeZero_2
+    have hsep := iSupConstZero _ v _ δ p T₀ submoduleZMod_125 argumentInProof_429 hp hPBound hvp hc4Impl hδ hT₀ hint (c ^ 6) 1 hc6Impl hAlgebraMapNeMapNeZero_2
       (by rwa [one_zsmul])
     rw [one_zsmul] at hsep
     rcases hsep with h | h

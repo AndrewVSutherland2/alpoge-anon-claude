@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.AckCondition
-import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.StatementEqProofType
+import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.EqOfMemOfMem
 set_option autoImplicit false
 
 open Matrix CanonicalHeights.P.subsemiringDep in
@@ -11,7 +11,7 @@ theorem CanonicalHeights.P.topEqAlg (hk : CanonicalHeights.YPairCondition) (minp
     (o.trans (congrArg (c • ·) (funext fun i => congrArg e (s.apply_symm_apply (η i)).symm)))⟩
   obtain ⟨N, n1, n2Impl⟩ := grImpl g ι T e Λ u H ϑ x F L s g' Λ' u' H' sumSubtypeAddSumSubtype Γ eq.expIdentity F' de mulLeCast
   obtain ⟨f, f1, f2⟩ := subIsSymm.1 g ι T e Λ u H ϑ x F g' ι T e Λ' u' H' sumSubtypeAddSumSubtype _ F' rfl N n1
-  have f3Impl : ∀ a ∈ Γ, f a = a := fun a o => (F.base.gEqInl a).elim fun z p => statement_eq_proof_type F'.base (f1 z a p) (n2Impl z a o p)
+  have f3Impl : ∀ a ∈ Γ, f a = a := fun a o => (F.base.gEqInl a).elim fun z p => eq_of_mem_of_mem F'.base (f1 z a p) (n2Impl z a o p)
   have e1 : Nᴴ * H' * N = H := ringHomEqMatrix g ι T e Λ u H ϑ x F W ρ ι _ _ Γ powBoundCastInjective f2 de st
     ((oneLtValuation ι T D k R β x ξ τ m).subset fun a o => ⟨pMemIdeal a o.1, o.2⟩)
     (nsmulMemMem Γ fun a o => ((hk ι ι (x (f a)) (x a)).2.2.1 s.toRingHom).trans (congrArg (fun b => ht (x b)) (f3Impl a o)))

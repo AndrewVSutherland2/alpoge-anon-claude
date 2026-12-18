@@ -44,7 +44,7 @@ theorem valueEqZero_1220 {m : ℕ} {G : A.M.Sub (Fin m × κ)} {j : ℕ} {x : Fi
   by_cases hp : (p.1 : ℕ) < j <;> simp [hp]
 
 theorem clogInProof {m : ℕ} {G : A.M.Sub (Fin m × κ)} (hG : A.IsStepGenerated G) (j : ℕ) : A.IsStepGenerated (subInProof_134 G j) :=
-  ArithmeticGaussianGeometry.submoduleSystemInf hG (ArithmeticGaussianGeometry.comapSubmoduleSub _ ArithmeticGaussianGeometry.subInProof_21)
+  ArithmeticGaussianGeometry.submoduleSystemInf hG (ArithmeticGaussianGeometry.comapSub _ ArithmeticGaussianGeometry.subInProof_21)
 
 theorem gIdentity_49 {m : ℕ} (G : A.M.Sub (Fin m × κ)) : subInProof_134 G 0 = G := by
   refine SubmoduleSystem.Sub.ext fun x => ?_
@@ -65,7 +65,7 @@ theorem submoduleSystemSub_35 {m : ℕ} (G : A.M.Sub (Fin m × κ)) (j : Fin m) 
     subInProof_134 G j ⊓ SubmoduleSystem.Sub.comap (matrixInProof_488 (κ := κ) j) ⊥ = subInProof_134 G ((j : ℕ) + 1) := by
   refine SubmoduleSystem.Sub.ext fun x => ?_
   rw [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, valueEqZero_1220, valueEqZero_1220, matrixInProof_708,
-    SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot]
+    SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot]
   constructor
   · rintro ⟨⟨hx, h0⟩, h1⟩
     refine ⟨hx, fun p hp => ?_⟩
@@ -162,7 +162,7 @@ theorem matrixIdentity_1343 {a b : ℕ} {G : A.M.Sub (Fin (a + b) × κ)} (hG : 
       rfl
     have hk := submoduleSystemSub_35 G (Fin.castAdd b j)
     simp only [Fin.val_castAdd] at hk ⊢
-    have := d.submoduleSystemEqSub_2 (hw j) (matrixInProof_488 (κ := κ) j) (matrixInProof_886 κ a b)
+    have := d.rationalMapDegreeDefect_mul (hw j) (matrixInProof_488 (κ := κ) j) (matrixInProof_886 κ a b)
     rw [← hm, hk, matrixIdentity_1119 G j.isLt.le] at this
     linarith
   have h2 : ∀ i : Fin b, d.rationalMapDegreeDefect (subInProof_134 G (Fin.natAdd a i : ℕ)) (matrixInProof_488 (κ := κ) (Fin.natAdd a i)) =
@@ -174,7 +174,7 @@ theorem matrixIdentity_1343 {a b : ℕ} {G : A.M.Sub (Fin (a + b) × κ)} (hG : 
       rfl
     have hk := submoduleSystemSub_35 G (Fin.natAdd a i)
     simp only [Fin.val_natAdd] at hk ⊢
-    have := d.submoduleSystemEqSub_2 (hw (a + i)) (matrixInProof_488 (κ := κ) i) (matrixInProof_771 κ a b)
+    have := d.rationalMapDegreeDefect_mul (hw (a + i)) (matrixInProof_488 (κ := κ) i) (matrixInProof_771 κ a b)
     rw [← hm, hk, matrixIdentity_1236 G (i : ℕ)] at this
     linarith
   have t1 : ∑ j : Fin a, (d.rationalMapDegreeDefect (subInProof_134 G j) (matrixInProof_886 κ a b) -

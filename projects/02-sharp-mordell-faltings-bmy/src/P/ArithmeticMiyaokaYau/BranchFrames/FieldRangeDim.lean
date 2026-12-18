@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -67,7 +67,7 @@ theorem FrameDimFixedBranchData.cardNonneg_3 (hp : PluricanonicalDegree.NumberFi
   · exact ((singleIdentity_7 hp c.q t).trans c.hq).trans (by nlinarith)
   · exact ((singleIdentity_7 hp (c.c t.1.1 t.1.2 t.2.1) t.2.2).trans (((c.hc t.1.1).2 _ t.1.2.2).2 _)).trans (by nlinarith)
 
-theorem comapSubmoduleIdentity_7 (sp : UnivFilterCondition.ModelCondition) (ta : TangentImpl) (arrGt : PushAckBoundCondition) (withLpEqStar : ValuationBoundUltrafilterCarrier) (hupImpl : mvPolynomialInProof_6) (bu : CharZeroIsAlgClosedCondition_9) {A : ℕ}
+theorem exists_eventually_l_le (sp : UnivFilterCondition.ModelCondition) (ta : TangentImpl) (arrGt : PushAckBoundCondition) (withLpEqStar : ValuationBoundUltrafilterCarrier) (hupImpl : mvPolynomialInProof_6) (bu : CharZeroIsAlgClosedCondition_9) {A : ℕ}
     (hn : GenusDimCondition g n₀ n₁ A) (hm : 2 ≤ m) (hL : (N + 1) ^ 2 ≤ L₁) (U : Ultrafilter ℕ)
     (c : ℕ → FrameDimFixedBranchData g n n₀ n₁ N L₁ m s r n' A₀ p) (ε : ℝ) (hε : 0 < ε) : ∃ C : ℝ, ∀ᶠ i in U,
       (c i).l ≤ m * (m - 1) / 2 * (c i).y + finrank ℚ (c i).E * ((c i).V + (ε * ht (c i).a + C)) := by
@@ -143,7 +143,7 @@ theorem repLoc : HeightTransferCondition_5 := by
     choose c hc using fun i : ℕ => hc i
     set κ : ℝ := Fintype.card (NameSpanChartKindData g n n₀ n₁ s (s - n')) * (A₀ + 1) with hκ
     have hValueNonneg_22 : 0 ≤ κ := by positivity
-    obtain ⟨C, hC⟩ := comapSubmoduleIdentity_7 sp ta arrGt withLpEqStar hupImpl bu hn hm hL (hyperfilter ℕ) c (ε / (κ + 1)) (by positivity)
+    obtain ⟨C, hC⟩ := exists_eventually_l_le sp ta arrGt withLpEqStar hupImpl bu hn hm hL (hyperfilter ℕ) c (ε / (κ + 1)) (by positivity)
     obtain ⟨i, h1, h2⟩ := (hC.and (cLeI C)).exists
     obtain ⟨h3, h4, h5⟩ := (c i).cardNonneg_3 hp fieldRangeInProof_6 hA
     rw [← mul_assoc, ← hκ] at h5
@@ -177,4 +177,4 @@ theorem repLoc : HeightTransferCondition_5 := by
       fun i j => RingHom.mem_fieldRange.mp (h3 i j)
     exact ⟨h1, h4 ⟨⟨hy, hl⟩, hvol, hinf, hfin⟩⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

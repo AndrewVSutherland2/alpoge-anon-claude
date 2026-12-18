@@ -40,7 +40,7 @@ private theorem grpOverIdentity_23 (a : 𝓞 𝔽) (ha : a ≠ 0) (S : E.B.M.Sub
   set Z := O ⊓ Y.comap R
   have hZImpl : Z ∈ T.C _ := T.inf_comap_mem_C R O hordBound_2 Y hY
   have algebraMapInProof_154 : Z.map R = Y := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+    rw [SubmoduleSystem.Sub.comapIdentity_2]
     exact inf_eq_right.2 inf_le_right
   obtain ⟨a', ha'⟩ : a ∣ (((Algebra.norm ℤ a).natAbs : ℕ) : 𝓞 𝔽) := by
     have key := Ideal.absNorm_mem (Ideal.span {a})

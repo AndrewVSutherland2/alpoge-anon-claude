@@ -28,21 +28,21 @@ theorem castIdentity_8 (h : SubgroupEquivSubmoduleCondition P Q g) (k : P * (M *
   rw [trace_mul_comm, e, trace_mul_comm, ← mul_assoc, ← mul_assoc Q, h.a, trace_mul_comm, mul_assoc g,
     nonsing_inv_mul_cancel_left _ _ h.u, k, trace_mul_comm]
 end
-theorem mulIdentity_319 (y : MatrixMvPolynomialCondition D.n ℝ) : (D.natDegreeNeEval_2 y)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * D.pm y := by
+theorem mulIdentity_319 (y : MatrixMvPolynomialCondition D.n ℝ) : (D.natDegreeNeEval_2 y)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * D.pm y := by
   have := congrArg transpose (N.AddEqOfEqSubTransposePowTheory.idealSpanEqMul_2 (comapIdentity y))
   rw [transpose_mul, transpose_mul, transpose_transpose, L.matrixCastEq] at this
   exact this.symm
-theorem ArtinLSeriesCutOutInWeightCondition (hy : y ∈ D.X) (h : D.pm y *ᵥ Z = 0) : D.natDegreeNeEval_2 y * (ad D.L ℂ Z * D.natDegreeNeEval_2 y) = ad D.L ℂ Z * D.natDegreeNeEval_2 y :=
+theorem ad_preserves_eigenspace_I (hy : y ∈ D.X) (h : D.pm y *ᵥ Z = 0) : D.natDegreeNeEval_2 y * (ad D.L ℂ Z * D.natDegreeNeEval_2 y) = ad D.L ℂ Z * D.natDegreeNeEval_2 y :=
   (evalIdentity_3 (L.detNeZero D.mem) (mulIdentity_319 y) (mulIdentity_319 y) ((L.mulIdentity_13 Z).trans (mul_neg _ _).symm)).2 (by
     rw [mul_neg, neg_mul]
     exact congrArg _ (N.AddEqOfEqSubTransposePowTheory.idealSpanIdentity_26 (N.AddEqOfEqSubTransposePowTheory.expIdentity hy) h))
 theorem mulIdentity_31 (σ : ℂ →+* ℂ) (a : IsUnitCondition D G) (m : SubgroupEquivSubmoduleCondition ((D.natDegreeNeEval_2 y).map σ) (D.natDegreeNeEval_2 y') G) :
     (D.pm y).map σ * G⁻¹ * D.pm y' = (D.pm y).map σ * G⁻¹ ∧ D.pm y' * G * (D.pm y).map σ = D.pm y' * G := by
-  have s : (isKillingDistinct D.L ℂ).map σ = isKillingDistinct D.L ℂ := Matrix.ext fun _ _ => map_intCast σ _
-  have p : ((D.natDegreeNeEval_2 y).map σ)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * (D.pm y).map σ := by
+  have s : (killingMatrix D.L ℂ).map σ = killingMatrix D.L ℂ := Matrix.ext fun _ _ => map_intCast σ _
+  have p : ((D.natDegreeNeEval_2 y).map σ)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (D.pm y).map σ := by
     rw [← s, ← Matrix.map_mul, ← mulIdentity_319, Matrix.map_mul]; rfl
   have u := mul_nonsing_inv _ a.1
-  have k : ∀ g g' : FlipCondition D.n ℂ, IsUnitCondition D g → g * g' = 1 → gᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * g' := fun g g' a e =>
+  have k : ∀ g g' : FlipCondition D.n ℂ, IsUnitCondition D g → g * g' = 1 → gᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * g' := fun g g' a e =>
     ((congrArg (· * g') (N.AddEqOfEqSubTransposePowTheory.mulIdentity_149 a)).symm.trans (by rw [mul_assoc, e, mul_one])).symm
   exact ⟨(evalIdentity_3 (L.detNeZero D.mem) p (mulIdentity_319 y') (k _ _ a u)).1 m.a,
     (evalIdentity_3 (L.detNeZero D.mem) (mulIdentity_319 y') p (k _ _ (mulEqLie a u) (nonsing_inv_mul _ a.1))).1 m.b⟩
@@ -58,7 +58,7 @@ theorem sMemEval (σ : ℂ →+* ℂ) (hy : y ∈ D.X) (a : IsUnitCondition D G)
     rw [mulVec_mulVec _ G⁻¹, nonsing_inv_mul _ a.1, one_mulVec, ringHomMapMulVecEq] at this
     exact (congrFun this i).symm.trans (map_zero σ).symm
   · rw [← mul_nonsing_inv_cancel_right G (ad D.L ℂ (G *ᵥ _)) a.1, ← a.2, algebraMapIdentity_2,
-      castIdentity_8 m (by rw [← Matrix.map_mul, ← Matrix.map_mul, ArtinLSeriesCutOutInWeightCondition hy h]), ← Matrix.map_mul]
+      castIdentity_8 m (by rw [← Matrix.map_mul, ← Matrix.map_mul, ad_preserves_eigenspace_I hy h]), ← Matrix.map_mul]
     exact map_sum σ _ _
 theorem isHomogeneousEqEval {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {u j : F → ℂ} {p : F} (hu : DifferentiableAt ℂ u p)
     (hj : DifferentiableAt ℂ j p) (n : j p ≠ 0) (W : F) :
@@ -207,7 +207,7 @@ theorem vectorFieldIdentity (u z : ℂ × MatrixMvPolynomialCondition D.n ℂ) (
         (D.natDegreeNeEval_2 D.y₀ * (A * B)).trace = (A * D.natDegreeNeEval_2 D.y₀ * (B * D.natDegreeNeEval_2 D.y₀)).trace := fun A B h => by
       rw [trace_mul_comm, mul_assoc, mul_assoc, h]
     show (D.natDegreeNeEval_2 D.y₀ * ad D.L ℂ _).trace = 0
-    rw [L.mulIdentity_3, mul_sub, trace_sub, k _ _ (ArtinLSeriesCutOutInWeightCondition mvPolynomialEqSum (z a)), k _ _ (ArtinLSeriesCutOutInWeightCondition mvPolynomialEqSum (z b)), trace_mul_comm, sub_self]
+    rw [L.mulIdentity_3, mul_sub, trace_sub, k _ _ (ad_preserves_eigenspace_I mvPolynomialEqSum (z a)), k _ _ (ad_preserves_eigenspace_I mvPolynomialEqSum (z b)), trace_mul_comm, sub_self]
   simp only [coeffGtIdentity_2]
   rw [e, map_sub, map_add, map_sub, map_add, e1, e2]
   exact Prod.ext (by simp only [Prod.fst_sub, Prod.fst_neg]; ring) (by simp only [Prod.snd_sub, Prod.snd_neg]; abel)
@@ -261,7 +261,7 @@ theorem ofRealIdentity (rangeLeStar : N.NumberFieldSubmoduleCondition) : ToRCond
       continuous_const).add continuous_const).matrix_det
     rw [castGtIdentity_10]
     exact ((c.tendsto _).comp t1).congr fun b => (castGtIdentity_10 _ _).symm
-  obtain ⟨ψ, p1, p2, p3Impl⟩ := arithmeticActionImpl ch auImpl rangeLeStar hy a t
+  obtain ⟨ψ, p1, p2, p3Impl⟩ := exists_analyticAt_chart_map ch auImpl rangeLeStar hy a t
   have e : ψ (D.co D.y₀ y) = D.co D.y₀ y' := by
     obtain ⟨z, -, s, e⟩ := (p2 _ univ_mem).self_of_nhdsWithin hy
     rw [← e, ← sumIdentity_32 auImpl hy a s, sumIdentity_32 auImpl hy a t]

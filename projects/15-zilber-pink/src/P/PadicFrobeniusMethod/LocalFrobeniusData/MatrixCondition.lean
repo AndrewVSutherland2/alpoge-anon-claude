@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.LocalFrobeniusData.SubmoduleSystem
+import P.PadicFrobeniusMethod.LocalFrobeniusData.PIntegralAutomorphism
 import P.PadicFrobeniusMethod.LocalFrobeniusData.LieFinrankCondition
 
 set_option autoImplicit false

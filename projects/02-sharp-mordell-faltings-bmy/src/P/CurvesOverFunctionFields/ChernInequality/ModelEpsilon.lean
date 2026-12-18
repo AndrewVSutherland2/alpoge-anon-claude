@@ -50,7 +50,7 @@ structure GenIndexLocRedData (L F : Type) {Ω : Type} [Field L] [Field Ω] [Fiel
   S : FieldPointAbsoluteValueStrictData L t → FintFieldAlgRedData L
   M : ∀ b, EtaleCoordinates Ω F (S b)
 
-structure UnivRelativeInequalityAtCondition {t : Ω} (𝒜 : GenIndexLocRedData L F t) (X : Frame Ω F) (Φ : Finset F) : Prop where
+structure UniformNodalModels {t : Ω} (𝒜 : GenIndexLocRedData L F t) (X : Frame Ω F) (Φ : Finset F) : Prop where
   model : ∀ b, ValuationEtaleCoordinatesSlopePar b.1 (𝒜.M b)
   completionIdentityGt : ∀ b, SignIdentityWittVectorCondition (𝒜.M b) Φ
   flat : CharZeroIsHomogeneousCondition fun b => Subsingleton (𝒜.S b).ι ∧ ∀ i, ContinuousOnPtsCondition b.1 ((𝒜.M b).v i) X.x

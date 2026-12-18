@@ -41,7 +41,7 @@ structure subgroupInProof where
   kpos : 0 < k
   d : Module.Basis (Fin n) F (Derivation ℤ F F)
   ν : R
-  hNeInProof_2 : ν ≠ 0 ∧ MvPolynomialIsHomogeneousCondition 1 (ev · ν)
+  nu_ne_zero_and_weight_one : ν ≠ 0 ∧ MvPolynomialIsHomogeneousCondition 1 (ev · ν)
   h : Fˣ
 attribute [instance] subgroupInProof.sc subgroupInProof.ring subgroupInProof.dom subgroupInProof.alg subgroupInProof.idealEqLog subgroupInProof.detIdentity_2 subgroupInProof.matInProof_21 subgroupInProof.mvPolynomialEqEval subgroupInProof.submoduleZMod_2 subgroupInProof.grp subgroupInProof.act
 namespace subgroupInProof

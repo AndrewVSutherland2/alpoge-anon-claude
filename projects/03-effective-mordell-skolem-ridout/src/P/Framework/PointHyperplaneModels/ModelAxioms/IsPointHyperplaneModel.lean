@@ -131,13 +131,13 @@ theorem zModGt_40 (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) :
     conePairing_H_H_eq_zero := by rw [h₀, h₁]; exact (matrixIdentity_20 _ _ _ _).trans X.conePairing_H_H_eq_zero
     box_F_add_self_left := by rw [f₀, f₁, f₂, ← continuousContinuousEq, ← continuousContinuousEq, X.box_F_add_self_left]
     box_H_add_self_left := by rw [h₀, h₁, h₂, ← continuousContinuousEq, ← continuousContinuousEq, X.box_H_add_self_left] }
-def finrankBound (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) : PointHyperplaneModel (a.comp (valuationEqOne_7 p ι)) := (zModGt_40 X ι).toModel
-@[simp] theorem coeffIdentity_10 (X : PointHyperplaneModel a) (ι i) : (X.finrankBound ι).f i = X.f (ι i) := congrArg X.F (zModIdentity_10 ι i)
-@[simp] theorem finrankBoundIdentity_2 (X : PointHyperplaneModel a) (ι i) : (X.finrankBound ι).h i = X.h (ι i) := congrArg X.H (finsuppLapplyIdentity ι i)
+def reindex (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) : PointHyperplaneModel (a.comp (valuationEqOne_7 p ι)) := (zModGt_40 X ι).toModel
+@[simp] theorem coeffIdentity_10 (X : PointHyperplaneModel a) (ι i) : (X.reindex ι).f i = X.f (ι i) := congrArg X.F (zModIdentity_10 ι i)
+@[simp] theorem finrankBoundIdentity_2 (X : PointHyperplaneModel a) (ι i) : (X.reindex ι).h i = X.h (ι i) := congrArg X.H (finsuppLapplyIdentity ι i)
 theorem smulEqGt (d : ZModSubAppLeComapData a b) (h : d.DifferentiableOnIccCondition X) :
     IsPointHyperplaneModel b (fun v => d.linearMapIff (X.F v)) fun φ => d.linearMapIff (X.H φ) := by
   have kf := eqOrNeElim_2 X.topConstSmul 0 1
-  have hMap := eqOrNeElim_3 X.topConstSmul 0 1
+  have argumentInProof_413 := eqOrNeElim_3 X.topConstSmul 0 1
   have s₀ := eventuallyGtAtTopMono (p := p) 0
   have s₁ := eventuallyGtAtTopMono (p := p) 1
   have s₂ := addIdentityZMod (p := p)
@@ -149,8 +149,8 @@ theorem smulEqGt (d : ZModSubAppLeComapData a b) (h : d.DifferentiableOnIccCondi
     mean := (matrixAntisymmEq _ _).trans X.mean
     antipodal := h
     conePairing_F_F_eq_zero := (matrixIdentity _ _).trans ((matrixIdentity_36 _ h kf).2.1.trans ((matrixIdentity _ _).trans X.conePairing_F_F_eq_zero))
-    conePairing_F_H_eq_zero := (matrixIdentity _ _).trans ((matrixIdentity_36 _ h hMap).2.1.trans ((matrixIdentity _ _).trans X.conePairing_F_H_eq_zero))
-    conePairing_H_H_eq_zero := (matrixIdentity _ _).trans ((matrixIdentity_36 _ h hMap).2.2.trans ((matrixIdentity _ _).trans X.conePairing_H_H_eq_zero))
+    conePairing_F_H_eq_zero := (matrixIdentity _ _).trans ((matrixIdentity_36 _ h argumentInProof_413).2.1.trans ((matrixIdentity _ _).trans X.conePairing_F_H_eq_zero))
+    conePairing_H_H_eq_zero := (matrixIdentity _ _).trans ((matrixIdentity_36 _ h argumentInProof_413).2.2.trans ((matrixIdentity _ _).trans X.conePairing_H_H_eq_zero))
     box_F_add_self_left := by
       have k : L2Filtration.PairingsCancelOnSteps (X.F (e p 0 + e p 1)) (X.h 0) (X.f 1) :=
         X.topConstSmul.impTopSmulEq s₀ (by simp) (valueNeZero_3 1) (.inl (by simp))
@@ -160,7 +160,7 @@ theorem smulEqGt (d : ZModSubAppLeComapData a b) (h : d.DifferentiableOnIccCondi
       have k : L2Filtration.PairingsCancelOnSteps (X.f 0) (X.H (coordFunctional p 0 + coordFunctional p 1)) (X.h 1) :=
         X.topConstSmul.impTopLeftNeZeroOfSmul s₂ (by simp) s₁ (.inl (by simp))
       rw [boxMidIdentityEq, ← matrixIdentityConeEq_2 d h s₂ (by simp) k, boxMidIdentityEq, X.box_H_add_self_left, boxMidIdentityEq,
-        matrixIdentityConeEq_2 d h s₀ (by simp) hMap, boxMidIdentityEq] }
+        matrixIdentityConeEq_2 d h s₀ (by simp) argumentInProof_413, boxMidIdentityEq] }
 def map (X : PointHyperplaneModel a) (d : ZModSubAppLeComapData a b) (h : d.DifferentiableOnIccCondition X) : PointHyperplaneModel b := (smulEqGt d h).toModel
 theorem topInProof_37 (i : SubAppZModLeComapData a b) (X : PointHyperplaneModel a) : i.valueNonnegPolynomialLe.DifferentiableOnIccCondition X := (coneInProof_5 _ _).2 X.antipodal
 def topNullCondition (X : PointHyperplaneModel a) (i : SubAppZModLeComapData a b) : PointHyperplaneModel b := X.map i.valueNonnegPolynomialLe (topInProof_37 i X)
@@ -178,7 +178,7 @@ theorem evalIdentityIdentity_6 (t : ℝ≥0) (X : PointHyperplaneModel a) : (t �
   xEqY_53 (fun _ => rfl) fun φ => by
     classical
     exact ((apply_ite (t • · : M.F → M.F) (IsNonzeroFinitelySupported p φ) _ _).trans (if_congr Iff.rfl rfl (RadialMetricAction.valueEqZero_10 t))).symm
-theorem finrankBoundIdentity_4 (t : ℝ≥0) (X : PointHyperplaneModel a) (ι) : (t • X).finrankBound ι = t • X.finrankBound ι := rfl
+theorem finrankBoundIdentity_4 (t : ℝ≥0) (X : PointHyperplaneModel a) (ι) : (t • X).reindex ι = t • X.reindex ι := rfl
 
 theorem Compatible.smul (h : Compatible X Y) (s t : ℝ≥0) : Compatible (s • X) (t • Y) :=
   have k : ∀ {z}, Y.IsBalancedAt 0 z → (t • Y).IsBalancedAt 0 (s • z) := fun hz => Y.antipodal.smulStepCondition (Y.antipodal.smulStep hz s) t
@@ -243,7 +243,7 @@ theorem actSmul (X : PointHyperplaneModel a) {s t : ℝ≥0} (h : s ≤ t) : Le 
 theorem Compatible.evalIdentity_3 (h : Compatible X Y) : Compatible X.evalIdentity_3 Y.evalIdentity_3 := by
   simp only [Compatible, IsBalancedAt, evalIdentityIdentity, evalIdentityIdentity_3]
   exact ⟨h.2.1.symm, h.1.symm, h.2.2.2.symm, h.2.2.1.symm⟩
-theorem Compatible.finrankBound (h : Compatible X Y) (ι) : Compatible (X.finrankBound ι) (Y.finrankBound ι) := by
+theorem Compatible.reindex (h : Compatible X Y) (ι) : Compatible (X.reindex ι) (Y.reindex ι) := by
   simp only [Compatible, IsBalancedAt, coeffIdentity_10, finrankBoundIdentity_2]
   exact ⟨eqOrNeElim_2 h _ _, eqOrNeElim_3 h _ _, eqOrNeElim_2 h _ _, eqOrNeElim_3 h _ _⟩
 theorem Le.evalIdentity_3 (h : Le X Y) : Le X.evalIdentity_3 Y.evalIdentity_3 :=
@@ -384,7 +384,7 @@ theorem differentiableGtEval (h : d.NullCondition X X') (h' : d.NullCondition Z 
     by rw [hs'.differentiableGtEval.2, hs.differentiableGtEval.2, h.1, h'.2, matrixIdentityConeEq d h.comapBound (eventuallyGtAtTopMono 0) (valueNeZero_137 0) hc.2.1]⟩
 theorem evalIdentity_3 (h : d.NullCondition X X') : (d.finrankBound (rankLeMinpoly p)).NullCondition X.evalIdentity_3 X'.evalIdentity_3 :=
   ⟨by simpa using h.2, by simpa using h.1⟩
-theorem finrankBound (h : d.NullCondition X X') (ι) : (d.finrankBound (valuationEqOne_7 p ι)).NullCondition (X.finrankBound ι) (X'.finrankBound ι) :=
+theorem finrankBound (h : d.NullCondition X X') (ι) : (d.finrankBound (valuationEqOne_7 p ι)).NullCondition (X.reindex ι) (X'.reindex ι) :=
   ⟨by simpa using h.F (valueNeZero_3 _), by simpa using h.H (eventuallyGtAtTopMono _)⟩
 end ZModSubAppLeComapData.NullCondition
 def SubDegLowFlagData.AtTopCondition_3 (Q : SubDegLowFlagData a) (G : PointHyperplaneModel a) : Prop := G.IsBalancedAt 0 (Q.F (e p 0)) ∧ G.IsBalancedAt 0 (Q.F (e p 1))

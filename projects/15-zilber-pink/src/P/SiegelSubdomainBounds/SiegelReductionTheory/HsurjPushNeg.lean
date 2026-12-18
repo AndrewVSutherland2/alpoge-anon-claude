@@ -40,9 +40,9 @@ theorem hsurjPushNeg : CharZeroSubmoduleCondition := by
   have hν : (0 : ℝ) < 4 * g + 1 := by positivity
   have key : ∀ γ ∈ {γ : submoduleAddSubmonoid g | ∃ τ, MatrixIsSymmHermiteHermiteData c τ ∧ MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ)}, ∀ i j,
       |(γ.1 i j : ℝ)| ≤ C * (4 * g + 1) := by
-    rintro γ ⟨τ, hτ, hSiegelIdentity⟩ i j
+    rintro γ ⟨τ, hτ, argumentInProof_353⟩ i j
     obtain ⟨hW, -⟩ := mvPolynomialInProof_11 τ hτ
-    obtain ⟨hW', -⟩ := mvPolynomialInProof_11 _ hSiegelIdentity
+    obtain ⟨hW', -⟩ := mvPolynomialInProof_11 _ argumentInProof_353
     have hP := ((kroneckerMapInProof _ _ c' (matrixInProof_17 τ) _ hc' hW).2 (matrixInProof_17 (arithmeticActionImpl γ.1 τ)) _ hW').2
     set G := matrixInProof_33 γ.1 with hG
     set H := matrixInProof_33 (γ⁻¹).1 with hH
@@ -86,7 +86,7 @@ theorem hsurjPushNeg : CharZeroSubmoduleCondition := by
       simp [hGH, hHG]
     obtain ⟨hL1Impl, -⟩ := coefficientNormInProof_2 g
     have hdetImpl : IsUnit P.det := by
-      rw [hPdef, det_fromBlocks_zero₂₁, (hL1Impl τ hτ.1).2.2.2.1, (hL1Impl _ hSiegelIdentity.1).2.2.2.1, mul_one]
+      rw [hPdef, det_fromBlocks_zero₂₁, (hL1Impl τ hτ.1).2.2.2.1, (hL1Impl _ argumentInProof_353.1).2.2.2.1, mul_one]
       exact isUnit_one
     have htrImpl : ((matrixInProof_33 A)ᵀ * P * matrixInProof_33 A * P⁻¹).trace ≤ 4 * g + 1 := by
       rw [hcomm, Matrix.mul_assoc P, hCardLeR, Matrix.mul_one, mul_nonsing_inv P hdetImpl, trace_one]

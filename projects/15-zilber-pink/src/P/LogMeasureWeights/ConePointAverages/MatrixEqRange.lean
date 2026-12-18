@@ -212,10 +212,10 @@ private theorem spanRangeEqSpan_3 (ha : MeasurableCondition n a) (hc : Measurabl
   have m₂ : ∀ j' ∈ Finset.range (n + 1), ∀ j, S.G (maxInProof_34 p a c j j') n j' L' ∈ ℒ := fun j' hj' j =>
     h₂ _ (Cone.gen (Or.inl ⟨_, j', hγ j j', by simp at hj'; omega, rfl⟩))
   rw [← spanEqSpanRange_3 S ha hc hU.computableGt, ← spanEqSpanRange_2 S ha hc hU.snd,
-    ← SmulBoxMatrixInfixlData.spanIdentity_5 coneInProof_45 (fun j hj => spanMemK coneInProof_45 fun j' _ => m₁ j hj j')
+    ← IsPairingAdditiveCone.spanIdentity_5 coneInProof_45 (fun j hj => spanMemK coneInProof_45 fun j' _ => m₁ j hj j')
       (fun j _ => spanMemK coneInProof_45 fun j' hj' => m₂ j' hj' j)]
   refine ResidueGeometry.spanIdentity fun j hj => ?_
-  exact (SmulBoxMatrixInfixlData.spanIdentity_5 coneInProof_45 (fun j' _ => m₁ j hj j') (fun j' hj' => m₂ j' hj' j)).symm
+  exact (IsPairingAdditiveCone.spanIdentity_5 coneInProof_45 (fun j' _ => m₁ j hj j') (fun j' hj' => m₂ j' hj' j)).symm
 
 private theorem maxIdentity_41 (ha : MeasurableCondition n a) (hc : MeasurableCondition n c) (j j' : ℕ) :
     ZeroFreeHalfPlane.aevalEqRange p (maxInProof_34 p a c j j') = maxInProof_34 p a c j j' := by

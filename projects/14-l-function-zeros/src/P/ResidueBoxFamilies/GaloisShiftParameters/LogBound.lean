@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.GaloisShiftParameters.QuantitativeLogCondition
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ExpLeIco
 
@@ -19,9 +19,9 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
       r ≤ n → 1 ≤ N → 1 ≤ M' → (∀ t k, g t k ≤ r) →
       (∀ t k, g t k ≠ 0 → 0 ≤ k - k₀ ∧ (k - k₀ + 1) * η ≤ β₀) →
       x ^ 2 ≤ Real.log q → (2 : ℝ) ^ EsImpl ≤ 2 * q * T ^ 10 → E ≤ icoInProof_12 * n ^ 2 * Real.log n + icoInProof_12 →
-      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E + h ≤
+      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E + h ≤
         h * (∑ α : Fin N × Fin n × Fin M',
-            MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0 (artinLSeries_8 β₀ η)) * Real.log q +
+            MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0 (windowSteps β₀ η)) * Real.log q +
           (N * n * M' : ℕ) * h * n ^ 2 * ((2 * max icoInProof_12 0 + 2) * Real.log n + δ * Real.log x) := by
   intro icoInProof_12 δ ϑ β₀ B hδ hValuePos_4 filterInProof_54 hAddBound_15
   have hK0 : 0 ≤ max icoInProof_12 0 := le_max_right _ _
@@ -65,13 +65,13 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
   have hWithZeroIdentity : Real.exp (-(k₀ * η)) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith)
   have hExpEqMulPos : 0 < h * Real.exp (-(k₀ * η)) := mul_pos hh (Real.exp_pos _)
   have hExpEqMulLeOfLeOneRight : h * Real.exp (-(k₀ * η)) ≤ h := mul_le_of_le_one_right hh.le hWithZeroIdentity
-  have hT0Impl : 0 ≤ artinLSeries_8 β₀ η := Int.ceil_nonneg (div_nonneg filterInProof_54.le hη.le)
-  have hTendstoRpowAtTopIdentity : (artinLSeries_8 β₀ η : ℝ) * η ≤ 1 := by
-    have h2 : (artinLSeries_8 β₀ η : ℝ) < β₀ / η + 1 := Int.ceil_lt_add_one (β₀ / η)
-    have h3 : (artinLSeries_8 β₀ η : ℝ) * η < (β₀ / η + 1) * η := mul_lt_mul_of_pos_right h2 hη
+  have hT0Impl : 0 ≤ windowSteps β₀ η := Int.ceil_nonneg (div_nonneg filterInProof_54.le hη.le)
+  have hTendstoRpowAtTopIdentity : (windowSteps β₀ η : ℝ) * η ≤ 1 := by
+    have h2 : (windowSteps β₀ η : ℝ) < β₀ / η + 1 := Int.ceil_lt_add_one (β₀ / η)
+    have h3 : (windowSteps β₀ η : ℝ) * η < (β₀ / η + 1) * η := mul_lt_mul_of_pos_right h2 hη
     rw [add_mul, div_mul_cancel₀ _ hη.ne'] at h3
     linarith
-  have hIcoEqBy_2 : ∑ k ∈ Finset.Ico (0 : ℤ) (artinLSeries_8 β₀ η), (Real.exp ((k + 1) * η) - Real.exp (k * η)) ≤ 3 := by
+  have hIcoEqBy_2 : ∑ k ∈ Finset.Ico (0 : ℤ) (windowSteps β₀ η), (Real.exp ((k + 1) * η) - Real.exp (k * η)) ≤ 3 := by
     obtain ⟨T', hT'⟩ := Int.eq_ofNat_of_zero_le hT0Impl
     have hMulEqHT_2 : (T' : ℝ) * η ≤ 1 := by rw [hT'] at hTendstoRpowAtTopIdentity; exact_mod_cast hTendstoRpowAtTopIdentity
     rw [hT', CastEmbeddingCastEmbeddingApplyTheory.icoEqExp]
@@ -79,30 +79,30 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
     have := Real.exp_one_lt_d9
     linarith
   have hLogLeR : ∀ (t : Fin N) (j : ℕ),
-      MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t (k + k₀) - j) η n 0 (artinLSeries_8 β₀ η) ≤ 3 * n := by
+      MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t (k + k₀) - j) η n 0 (windowSteps β₀ η) ≤ 3 * n := by
     intro t j
     rw [CastEmbeddingCastEmbeddingApplyTheory.matrixEqIco _ _ _ _ _ (fun k => by have := hg t (k + k₀); omega)]
-    calc _ ≤ ∑ k ∈ Finset.Ico (0 : ℤ) (artinLSeries_8 β₀ η), (n : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) := by
+    calc _ ≤ ∑ k ∈ Finset.Ico (0 : ℤ) (windowSteps β₀ η), (n : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) := by
           apply Finset.sum_le_sum
           intro k _
           apply mul_le_mul_of_nonneg_right _ (CastEmbeddingCastEmbeddingApplyTheory.expNonneg hη.le k)
           have := hg t (k + k₀)
           exact_mod_cast (by omega : g t (k + k₀) - j ≤ n)
-      _ = n * ∑ k ∈ Finset.Ico (0 : ℤ) (artinLSeries_8 β₀ η), (Real.exp ((k + 1) * η) - Real.exp (k * η)) := by
+      _ = n * ∑ k ∈ Finset.Ico (0 : ℤ) (windowSteps β₀ η), (Real.exp ((k + 1) * η) - Real.exp (k * η)) := by
           rw [Finset.mul_sum]
       _ ≤ n * 3 := mul_le_mul_of_nonneg_left hIcoEqBy_2 (by linarith)
       _ = 3 * n := by ring
   have hinner : ∀ (t : Fin N) (u : Fin M'),
       ∑ s : Fin (r + 1), h * Real.exp (-(k₀ * η)) *
           (MatrixInProof.wt (matrixInProof_106 r (fun α : Fin N × Fin M' => g α.1) ((t, u), s)) η r 0 (logInProof_3 η) *
-            (artinLSeries_16 e₀ EsImpl s : ℝ) * Real.log 2) ≤
-        ∑ j : Fin n, h * MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t (k + k₀) - j) η n 0 (artinLSeries_8 β₀ η) *
+            (initThenConst e₀ EsImpl s : ℝ) * Real.log 2) ≤
+        ∑ j : Fin n, h * MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t (k + k₀) - j) η n 0 (windowSteps β₀ η) *
             (Real.log q + 11 * Real.log T) := by
     intro t u
     have hL := Fin.sum_univ_eq_sum_range (fun s : ℕ => h * Real.exp (-(k₀ * η)) *
-          (MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t k + s - r) η r 0 (logInProof_3 η) * (artinLSeries_16 e₀ EsImpl s : ℝ) * Real.log 2)) (r + 1)
+          (MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t k + s - r) η r 0 (logInProof_3 η) * (initThenConst e₀ EsImpl s : ℝ) * Real.log 2)) (r + 1)
     have hR := Fin.sum_univ_eq_sum_range (fun j : ℕ => h * MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t (k + k₀) - j) η n 0
-          (artinLSeries_8 β₀ η) * (Real.log q + 11 * Real.log T)) n
+          (windowSteps β₀ η) * (Real.log q + 11 * Real.log T)) n
     refine le_trans (le_of_eq hL) (le_trans ?_ (le_of_eq hR.symm))
     apply CastEmbeddingCastEmbeddingApplyTheory.rangeBound_54 hrn
     · have hz : MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t k + 0 - r) η r 0 (logInProof_3 η) = 0 := by
@@ -112,16 +112,16 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
           rw [show g t k + 0 - r = 0 by omega]
           simp
       show h * Real.exp (-(k₀ * η)) *
-          (MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t k + 0 - r) η r 0 (logInProof_3 η) * (artinLSeries_16 e₀ EsImpl 0 : ℝ) * Real.log 2) ≤ 0
+          (MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t k + 0 - r) η r 0 (logInProof_3 η) * (initThenConst e₀ EsImpl 0 : ℝ) * Real.log 2) ≤ 0
       rw [hz]
       simp
     · intro s hs1 hsr
       show h * Real.exp (-(k₀ * η)) *
-          (MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t k + s - r) η r 0 (logInProof_3 η) * (artinLSeries_16 e₀ EsImpl s : ℝ) * Real.log 2) ≤
-        h * MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t (k + k₀) - (r - s)) η n 0 (artinLSeries_8 β₀ η) *
+          (MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t k + s - r) η r 0 (logInProof_3 η) * (initThenConst e₀ EsImpl s : ℝ) * Real.log 2) ≤
+        h * MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g t (k + k₀) - (r - s)) η n 0 (windowSteps β₀ η) *
           (Real.log q + 11 * Real.log T)
-      have hls : artinLSeries_16 e₀ EsImpl s = EsImpl := by
-        unfold artinLSeries_16
+      have hls : initThenConst e₀ EsImpl s = EsImpl := by
+        unfold initThenConst
         exact if_neg (by omega)
       rw [hls, CastEmbeddingCastEmbeddingApplyTheory.matrixEqIco _ _ _ _ _ (fun k => by have := hg t k; omega),
         CastEmbeddingCastEmbeddingApplyTheory.matrixEqIco _ _ _ _ _ (fun k => by have := hg t (k + k₀); omega)]
@@ -129,9 +129,9 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
         (fun k hk => by
           have hk' : g t k + s - r ≠ 0 := hk
           exact hw t k (by omega))
-      have hCardLeR : ∑ k ∈ Finset.Ico 0 (artinLSeries_8 β₀ η),
+      have hCardLeR : ∑ k ∈ Finset.Ico 0 (windowSteps β₀ η),
             ((g t (k + k₀) + s - r : ℕ) : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) =
-          ∑ k ∈ Finset.Ico 0 (artinLSeries_8 β₀ η),
+          ∑ k ∈ Finset.Ico 0 (windowSteps β₀ η),
             ((g t (k + k₀) - (r - s) : ℕ) : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) :=
         Finset.sum_congr rfl fun k _ => by rw [show g t (k + k₀) + s - r = g t (k + k₀) - (r - s) by omega]
       rw [hCardLeR] at hsh
@@ -140,20 +140,20 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
     · intro j
       exact mul_nonneg (mul_nonneg hh.le (CastEmbeddingCastEmbeddingApplyTheory.valueNonneg_26 _ hη.le _ _ _)) hc0
   have hmainImpl : h * Real.exp (-(k₀ * η)) * ∑ α : (Fin N × Fin M') × Fin (r + 1),
-        MatrixInProof.wt (matrixInProof_106 r (fun α : Fin N × Fin M' => g α.1) α) η r 0 (logInProof_3 η) * (artinLSeries_16 e₀ EsImpl α.2 : ℝ) *
+        MatrixInProof.wt (matrixInProof_106 r (fun α : Fin N × Fin M' => g α.1) α) η r 0 (logInProof_3 η) * (initThenConst e₀ EsImpl α.2 : ℝ) *
           Real.log 2 ≤
       h * (∑ α : Fin N × Fin n × Fin M', MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0
-          (artinLSeries_8 β₀ η)) * (Real.log q + 11 * Real.log T) := by
+          (windowSteps β₀ η)) * (Real.log q + 11 * Real.log T) := by
     rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
     simp only [Fintype.sum_prod_type]
     refine Finset.sum_le_sum fun t _ => ?_
     refine le_trans (Finset.sum_le_sum fun u _ => hinner t u) (le_of_eq ?_)
     exact Finset.sum_comm
   have hPolynomialGtAlgebraMap : 0 ≤ ∑ α : Fin N × Fin n × Fin M', MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0
-      (artinLSeries_8 β₀ η) :=
+      (windowSteps β₀ η) :=
     Finset.sum_nonneg fun α _ => CastEmbeddingCastEmbeddingApplyTheory.valueNonneg_26 _ hη.le _ _ _
   have hWleImpl : ∑ α : Fin N × Fin n × Fin M', MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0
-      (artinLSeries_8 β₀ η) ≤ ((N * n * M' : ℕ) : ℝ) * (3 * n) := by
+      (windowSteps β₀ η) ≤ ((N * n * M' : ℕ) : ℝ) * (3 * n) := by
     calc _ ≤ ∑ α : Fin N × Fin n × Fin M', (3 * n : ℝ) := Finset.sum_le_sum fun α _ => hLogLeR α.1 α.2.1
       _ = _ := by
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul]
@@ -191,14 +191,14 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
     have hc := mul_le_mul_of_nonneg_left hu (by linarith : (0 : ℝ) ≤ 4 * max icoInProof_12 0 + 2)
     linarith
   have hWT : (∑ α : Fin N × Fin n × Fin M', MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0
-      (artinLSeries_8 β₀ η)) * Real.log T ≤ ((N * n * M' : ℕ) : ℝ) * (3 * n) * (max B 0 * Real.log x) := by
+      (windowSteps β₀ η)) * Real.log T ≤ ((N * n * M' : ℕ) : ℝ) * (3 * n) * (max B 0 * Real.log x) := by
     have hB1 : B * Real.log x ≤ max B 0 * Real.log x :=
       mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)
     calc _ ≤ (∑ α : Fin N × Fin n × Fin M', MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0
-          (artinLSeries_8 β₀ η)) * (max B 0 * Real.log x) := mul_le_mul_of_nonneg_left (hTB.trans hB1) hPolynomialGtAlgebraMap
+          (windowSteps β₀ η)) * (max B 0 * Real.log x) := mul_le_mul_of_nonneg_left (hTB.trans hB1) hPolynomialGtAlgebraMap
       _ ≤ _ := mul_le_mul_of_nonneg_right hWleImpl (mul_nonneg hBLtP (by linarith))
   have hQ : 11 * ((∑ α : Fin N × Fin n × Fin M', MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) η n 0
-      (artinLSeries_8 β₀ η)) * Real.log T) + 2 * ((N * n * M' : ℕ) : ℝ) * (max icoInProof_12 0 * ((n : ℝ) ^ 2 * Real.log n + 1)) + 1 ≤
+      (windowSteps β₀ η)) * Real.log T) + 2 * ((N * n * M' : ℕ) : ℝ) * (max icoInProof_12 0 * ((n : ℝ) ^ 2 * Real.log n + 1)) + 1 ≤
       ((N * n * M' : ℕ) : ℝ) * n ^ 2 * ((2 * max icoInProof_12 0 + 2) * Real.log n + δ * Real.log x) := by
     have hP0 : (0 : ℝ) ≤ ((N * n * M' : ℕ) : ℝ) := by linarith
     have ha := mul_le_mul_of_nonneg_left hbrImpl hP0
@@ -211,7 +211,7 @@ theorem eLeLog : ∀ (icoInProof_12 δ ϑ β₀ B : ℝ), 0 < δ → 0 < ϑ → 
 
 theorem addEqIco_2 (β₀ η : ℝ) (n r N : ℕ) (g : Fin N → ℤ → ℕ) (k₀ : ℤ) (hr : r ≤ n)
     (hg : ∀ t k, g t k ≤ r) (hw : ∀ t k, g t k ≠ 0 → 0 ≤ k - k₀ ∧ (k - k₀ + 1) * η ≤ β₀) :
-    (∀ t, ArtinLSeriesCondition_3 β₀ η n fun k => g t (k + k₀)) ∧
+    (∀ t, BoundedWindowProfile β₀ η n fun k => g t (k + k₀)) ∧
       icoInProof_2 β₀ η (fun t k => g t (k + k₀)) =
         η * ∑ k ∈ Finset.Ico k₀ (k₀ + ⌈β₀ / η⌉), (∑ t, (g t k : ℝ)) / N := by
   refine ⟨fun t => ⟨fun k => (hg t _).trans hr, fun k hk => ?_⟩, ?_⟩
@@ -219,7 +219,7 @@ theorem addEqIco_2 (β₀ η : ℝ) (n r N : ℕ) (g : Fin N → ℤ → ℕ) (k
     refine ⟨by simpa using h1, ?_⟩
     have : ((k + k₀ : ℤ) : ℝ) - k₀ = k := by push_cast; ring
     simpa [this] using h2
-  · unfold icoInProof_2 artinLSeries_8
+  · unfold icoInProof_2 windowSteps
     congr 1
     have : Finset.Ico k₀ (k₀ + ⌈β₀ / η⌉) = (Finset.Ico 0 ⌈β₀ / η⌉).map (addRightEmbedding k₀) := by
       ext k
@@ -236,16 +236,16 @@ theorem logBound_239 : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ n : ℕ, 
   have hLogEqLogLeSubOneOfPos : (1 : ℝ) ≤ (54 : ℝ) ^ (20 : ℝ) := Real.one_le_rpow (by norm_num) (by norm_num)
   have hx1 : 1 ≤ x := hLogEqLogLeSubOneOfPos.trans hx
   have hx0 : 0 < x := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg hx1
+  have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg hx1
   have hl : Real.log x ≤ x ^ (1 / 3 : ℝ) / (1 / 3) := Real.log_le_rpow_div hx0.le (by norm_num)
   have hc : (x ^ (1 / 3 : ℝ)) ^ 3 = x := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]
     norm_num
   have realInProof_36 : Real.log x ^ 3 ≤ 27 * x := by
-    calc Real.log x ^ 3 ≤ (x ^ (1 / 3 : ℝ) / (1 / 3)) ^ 3 := pow_le_pow_left₀ hAlgebraMapNeZero hl 3
+    calc Real.log x ^ 3 ≤ (x ^ (1 / 3 : ℝ) / (1 / 3)) ^ 3 := pow_le_pow_left₀ argumentInProof_405 hl 3
       _ = 27 * (x ^ (1 / 3 : ℝ)) ^ 3 := by ring
       _ = 27 * x := by rw [hc]
-  have memComplSingletonIff : (54 : ℝ) ≤ x ^ (0.05 : ℝ) := by
+  have argumentInProof_436 : (54 : ℝ) ≤ x ^ (0.05 : ℝ) := by
     have h5 : ((54 : ℝ) ^ (20 : ℝ)) ^ (0.05 : ℝ) = 54 := by
       rw [← Real.rpow_mul (by norm_num)]
       norm_num
@@ -253,9 +253,9 @@ theorem logBound_239 : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ n : ℕ, 
     exact Real.rpow_le_rpow (Real.rpow_nonneg (by norm_num) _) hx (by norm_num)
   have hp : 0 ≤ x ^ (0.95 : ℝ) := Real.rpow_nonneg hx0.le _
   calc 2 * (n : ℝ) * Real.log x ^ 3 ≤ 2 * x ^ (0.95 : ℝ) * (27 * x) :=
-        mul_le_mul (by linarith) realInProof_36 (pow_nonneg hAlgebraMapNeZero 3) (by linarith)
+        mul_le_mul (by linarith) realInProof_36 (pow_nonneg argumentInProof_405 3) (by linarith)
     _ = 54 * (x ^ (0.95 : ℝ) * x) := by ring
-    _ ≤ x ^ (0.05 : ℝ) * (x ^ (0.95 : ℝ) * x) := mul_le_mul_of_nonneg_right memComplSingletonIff (mul_nonneg hp hx0.le)
+    _ ≤ x ^ (0.05 : ℝ) * (x ^ (0.95 : ℝ) * x) := mul_le_mul_of_nonneg_right argumentInProof_436 (mul_nonneg hp hx0.le)
     _ = x ^ 2 := by
       rw [← mul_assoc, ← Real.rpow_add hx0, show (0.05 : ℝ) + 0.95 = 1 by norm_num, Real.rpow_one]
       ring

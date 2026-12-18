@@ -106,7 +106,7 @@ theorem integralIdentityLeLog (h₀ : p.1 ≠ 0) (h : p.1.natAbs < p.2.natAbs) {
   have inf := d.addBound_92 (rootSub fin R) hS (t := matrixInProof_110 (p.2 / p.1) R) (t' := monomialRow (atTopElim p) (j + 1))
     (mul_ne_zero (pow_ne_zero j hb) (pow_ne_zero R (div_ne_zero ha hb))) (absPowTransLe hs R _)
     ((monoIdentity _ le).trans (stepBoundInProof_45 hz _ _))
-    (by rw [← addEqMatrix_4 ha hb, atTopElim, sub_self, comapSubmoduleEqTop]; exact le_top)
+    (by rw [← addEqMatrix_4 ha hb, atTopElim, sub_self, comapEqTop]; exact le_top)
   have log : Real.log |((p.2 ^ j * (p.1 / p.2) ^ R : ℚ) : ℝ)| =
       j * ht p - R * Real.log |((p.2 / p.1 : ℚ) : ℝ)| := by
     have ha' : (p.1 : ℝ) ≠ 0 := by exact_mod_cast ha

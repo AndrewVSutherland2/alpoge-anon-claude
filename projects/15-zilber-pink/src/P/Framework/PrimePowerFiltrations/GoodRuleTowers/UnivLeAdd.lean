@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ComapSubmodule
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Map
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.FEqSubMembership
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.CellIff
 

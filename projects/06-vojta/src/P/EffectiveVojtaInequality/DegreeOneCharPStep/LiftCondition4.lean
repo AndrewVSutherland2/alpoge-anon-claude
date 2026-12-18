@@ -14,13 +14,13 @@ private theorem finrankBound_8 {G G' : ℕ → ℕ} (hL : Lift G G') {n k g : �
   have hG := hL.1
   have swapApplyDef : n ≤ G^[0] g := hn
   have hLamIdentity_21 : k ≤ G^[0] g := hk
-  have h1 : n * k ≤ G^[1] g := hG.mulLeMax swapApplyDef hLamIdentity_21
+  have h1 : n * k ≤ G^[1] g := hG.mul_le_iterate_succ swapApplyDef hLamIdentity_21
   have h2 : 2 ≤ G^[1] g := by
     have := hG.addBound_4 g
     simp only [Function.iterate_one]
     omega
-  have h3 : g ≤ G^[1] g := hG.bLePow 1 g
-  exact hL.le (hG.add_memInProof (hG.add_memInProof h1 h2) (hG.up h3 (by norm_num))) (by norm_num)
+  have h3 : g ≤ G^[1] g := hG.le_iterate 1 g
+  exact hL.le (hG.add_le_iterate_succ (hG.add_le_iterate_succ h1 h2) (hG.up h3 (by norm_num))) (by norm_num)
 
 open Classical in
 theorem liftCondition_33 : LiftCondition_72 := by

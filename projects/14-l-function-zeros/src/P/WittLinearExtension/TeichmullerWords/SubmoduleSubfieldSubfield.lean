@@ -133,20 +133,20 @@ theorem powIdentity_17 (w : IsUnitRealZMODConditionCarrier p) (hw : w 0 = 0) : �
   revert hw
   refine Finsupp.induction w (fun _ => ⟨[], by simp, by rw [submoduleSubfieldEqZero]; exact realZMODCondition_4 _⟩) ?_
   intro l x f hl hx ih hw
-  have rEqZero : f 0 = 0 ∨ l = 0 := by
+  have argumentInProof_438 : f 0 = 0 ∨ l = 0 := by
     by_cases h : l = 0
     · exact .inr h
     · left
       simpa [Finsupp.single_apply, Ne.symm h] using hw
-  have hAlgebraMapNeZero : l ≠ 0 := by
+  have argumentInProof_405 : l ≠ 0 := by
     rintro rfl
     apply hx
     simpa [Finsupp.notMem_support_iff.1 hl] using hw
-  obtain ⟨u, hu, hc⟩ := ih (rEqZero.resolve_right hAlgebraMapNeZero)
+  obtain ⟨u, hu, hc⟩ := ih (argumentInProof_438.resolve_right argumentInProof_405)
   obtain ⟨L, hL⟩ := existsSubfield_3 (m := m) l x
   refine ⟨submoduleSubfieldSubfield_3 l L ++ u, fun y hy => ?_, ?_⟩
   · rcases List.mem_append.1 hy with h | h
-    · exact memMapMem hAlgebraMapNeZero L y h
+    · exact memMapMem argumentInProof_405 L y h
     · exact hu y h
   · rw [addIdentity_118]
     exact realZMODCondition_6 hL hc

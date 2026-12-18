@@ -6,7 +6,7 @@ public import P.GaloisReductionEstimates.ResidueInvariance.AlgebraMapMemCardIden
 public import P.GaloisReductionEstimates.LiftingModels.HuMove
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 
 @[expose] public section
@@ -19,7 +19,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem localResolutionDataLePow_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLePow_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.EffectiveFormInjectiveCondition (E.S.isUnitIffEval F.univErase_2) ≤ E.S.b F.EffectiveFormInjectiveCondition (E.S.isUnitIffEval (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2)) + E.g.β * (E.Z ^ k)⁻¹ := by
   intro k
@@ -47,16 +47,16 @@ theorem localResolutionDataLePow_2 (hH : QuantitativeImpl.NeZeroMeasurableCondit
     intro j o o' h
     exact congrArg (fun x : expIdentity E.w.D F.S.Ω =>
       expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ (j + 1)) (E.w.submoduleInProof_5 1 (fun _ => x) o)) h
-  have hLocIdentity_40 : ∀ j : ℕ, Loc (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2) := fun j => hPrimrecSuccEqZero_3.1.rootSharpMordellConjecture (hres j)
+  have hLocIdentity_40 : ∀ j : ℕ, Loc (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2) := fun j => hPrimrecSuccEqZero_3.1.of_isDeterminedBy (hres j)
   have hMatrixConditionIdentity_14 : IsPolarToInvariants (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun j _ =>
-      ((ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) (hLocIdentity_40 j)).smul _).topInProof_2
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun j _ =>
+      ((ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) (hLocIdentity_40 j)).smul _).topInProof_2
   have hSubmoduleMatrixIdentity_44 : IsFixedByStabilizer F.X.submoduleExpIdentity_2 (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun j _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun j _ =>
       ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory.submoduleMatrix_7 ((submoduleMatrix_3 (hLocIdentity_40 j)).mono (hres j)) _
   set t : ℝ≥0 := (F.σ 0).toNNReal with ht
-  have hu : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (t • entropyFiltration E.w.W F.X.V) :=
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) hV.1).smul t
+  have hu : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (t • entropyFiltration E.w.W F.X.V) :=
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) hV.1).smul t
   obtain ⟨u', hu', ihInProof_2, -, hkN⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hHu t
   have key := E.S.matrixBound_7 hu hu' ihInProof_2 (hkN _ hMatrixConditionIdentity_14 hSubmoduleMatrixIdentity_44) (hkN _ hMatrixConditionEqTop_10 hbasisInProof_2) hMatrixConditionIdentity_14.eNNRealLeBall hMatrixConditionEqTop_10.eNNRealLeBall
   have hip : conePairing F.EffectiveFormInjectiveCondition (t • entropyFiltration E.w.W F.X.V) = 0 := by

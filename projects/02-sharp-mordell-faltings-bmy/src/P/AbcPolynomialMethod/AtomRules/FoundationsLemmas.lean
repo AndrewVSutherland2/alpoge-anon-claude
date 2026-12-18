@@ -1,1 +1,1 @@
-import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.Atom

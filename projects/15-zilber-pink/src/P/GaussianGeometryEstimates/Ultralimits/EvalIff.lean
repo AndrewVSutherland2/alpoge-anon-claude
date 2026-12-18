@@ -176,11 +176,11 @@ theorem evalIff (S : IndepCondition R) : S.valuationLePow_3.UltrafilterTendstoAt
     refine ⟨h, (Real.le_log_iff_exp_le (by linarith)).2 h3, ?_⟩
     rw [← Real.log_exp (t * R.J i), ← Real.log_mul (Real.exp_pos _).ne' two_ne_zero]
     exact Real.log_le_log (by linarith) (by linarith)
-  have hc : R.FilterExpCondition_2 (coeffEqSupport c) := ⟨t + 1, b.mono fun i hi => by
+  have hc : R.FilterExpCondition_2 (castNatSeq c) := ⟨t + 1, b.mono fun i hi => by
     rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _), ← Real.exp_log (Nat.cast_pos.2 (hac
         i).2)]
     exact Real.exp_le_exp.2 (by nlinarith [Real.log_two_lt_d9, hi.1, hi.2.2])⟩
-  have hs : R.logHeightLeFinrank_2 (fun i => Real.log (c i / ((1 : ℕ) : ℝ))) = t := R.limsupENNRealIdentity <| by
+  have hs : R.scaledUltralimit (fun i => Real.log (c i / ((1 : ℕ) : ℝ))) = t := R.limsupENNRealIdentity <| by
     simp only [Nat.cast_one, div_one]
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
       (by simpa using ((tendsto_const_nhds (x := Real.log 2)).div_atTop

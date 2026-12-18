@@ -1,5 +1,5 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.Sized
-import P.ResidueGeometry.PrimeErrorTerms.ContainsSpecialLinear
+import P.ResidueGeometry.PrimeErrorTerms.IsAdmissibleScale
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Box
 import P.ResidueGeometry.PrimeErrorTerms.PairwiseLeLog
 import P.ResidueGeometry.PrimeErrorTerms.Only
@@ -76,7 +76,7 @@ structure PowBoundAddBoundLamSqLeData (S : PrimesPminLogPminData d n) (b : ℕ) 
   memOfValuationLeOne : S.memOfValuationLeOne = 11 * t
   c₀ : S.c₀ ≤ t ^ 2
   lam : (S.lam : ℝ) = (⌈t ^ b⌉₊ : ℕ)
-  zilberPinkHeightsIdentity : (S.lam : ℝ) ^ 2 / 3 ≤ S.κ ∧ S.κ ≤ S.κ' ∧ S.κ' ≤ (1 + 3 / t ^ 2) * S.κ ∧ S.κ' ≤
+  kappa_bounds : (S.lam : ℝ) ^ 2 / 3 ≤ S.κ ∧ S.κ ≤ S.κ' ∧ S.κ' ≤ (1 + 3 / t ^ 2) * S.κ ∧ S.κ' ≤
           2 / 5 * (S.lam : ℝ) ^ 2
   eXImpl : 0 ≤ S.eXImpl ∧ S.eXImpl ≤ √(2 * n) * S.lam / t ^ 2
   hLamNonneg : ∀ (k : ℕ) (s : ℝ), k ≤ J → 0 ≤ s → s ≤ J → 0 ≤ S.hLamNonneg k s ∧ S.hLamNonneg k s ≤

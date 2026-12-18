@@ -51,7 +51,7 @@ theorem hcardLogNonneg (hIntegrableGtMul : ModelNumberFieldCondition) (hM : ClsP
         Q₀ ≠ 0 ∧ Q₀ ∈ submoduleDep p _ _ 1 (4 * W : ℕ) ∧ ∀ f, R f ∈ submoduleDep p _ _ 1 (D₀ + 4 * W : ℕ) ∧
           R f ∈ submoduleDep p _ _ (Sum.elim 0 1) (4 * W : ℕ) ∧ (𝒜 singleMembership).SubfieldWittVectorCondition cp p (2 ^ l + 1) f Q₀ (R f))
     (isCoprimeIdeal_4 : ∀ singleMembership, HeightLogHeightCondition_5 (𝒜 singleMembership) dg (2 ^ l + 1) C (4 * W) k' κ m J₀ J₀) : HeightLogHeightCondition_3 𝓜 k κ m J₁ J₁ := by
-  intro J cp t E hJImpl hQ logHeightInProof_19 ht hdl hsep hE hGt_9 L _ _ _ ϑ w β τ βi hcard hcardInProof_7 hcardInProof_9 hEvalDerivationEqZero hw hSphereMembership
+  intro J cp t E hJImpl hQ logHeightInProof_19 ht hdl hsep hE hGt_9 L _ _ _ ϑ w β τ βi hcard hcardInProof_7 hcardInProof_9 argumentInProof_410 hw hSphereMembership
   have hlpImpl : ∀ x : ℤ, 0 ≤ intLogHeight x := fun x => Real.log_nonneg (le_max_left _ _)
   have hbig : (D₀ : ℝ) + W + A * dg ^ 2 ≤ J :=
     le_trans (by exact_mod_cast (show D₀ + W + A * dg ^ 2 ≤ J₁ by omega)) hJImpl
@@ -70,9 +70,9 @@ theorem hcardLogNonneg (hIntegrableGtMul : ModelNumberFieldCondition) (hM : ClsP
     rw [castHomMvPolynomialGt]
     exact_mod_cast hdl
   obtain ⟨-, hinv, oneLeExpExp, -, -⟩ := logHeightInProof_19 L (fun i => ((t i : ℚ) : L)) ϑ (𝓜.val cp t ϑ)
-    (isUnit_iff_ne_zero.mpr hCastNeZeroDistinct_7) hEvalDerivationEqZero (fun f => by rw [ModelInProof.val]; field_simp)
+    (isUnit_iff_ne_zero.mpr hCastNeZeroDistinct_7) argumentInProof_410 (fun f => by rw [ModelInProof.val]; field_simp)
   have hLeftNeZeroOfMulEqOneDistinct : ∀ y, 𝓜.val cp t ϑ y ≠ 0 := fun y => left_ne_zero_of_mul_eq_one (hinv y).1
-  obtain ⟨v, hv0Impl, hSubmoduleIdentity_5, hIntervalIntegrableEqBy_2⟩ := realInProof_89 J cp t L ϑ hJ1 hHsome_3 ht hdl hEvalDerivationEqZero
+  obtain ⟨v, hv0Impl, hSubmoduleIdentity_5, hIntervalIntegrableEqBy_2⟩ := realInProof_89 J cp t L ϑ hJ1 hHsome_3 ht hdl argumentInProof_410
   obtain ⟨a, Ps, cls, singleMembership, ha, hPs, hAevalIdentity_7, hfi, hineq⟩ := hIntegrableGtMul Φ B s A l c W D₀ (C * (4 * W + 1)) dg L
     (𝓜.val cp t ϑ) 𝓜.inv 𝓜.fr 𝓜.primrecGtUnpair_2 w β τ βi v E ((C₁ : ℝ) * J) hs hPolynomialGtAlgebraMap hA hv0Impl hE hSubmoduleIdentity_5
     (fun y => ⟨(hinv y).1, (hIntervalIntegrableEqBy_2 y).1, (hIntervalIntegrableEqBy_2 y).2 τ⟩) hw
@@ -113,7 +113,7 @@ theorem hcardLogNonneg (hIntegrableGtMul : ModelNumberFieldCondition) (hM : ClsP
     · rw [(hsome f i).1, renameIdentity_22]
       exact hcardInProof_9 _
   · rw [hWeq, PsSeparableXTheory.renameEqInl]
-    exact hEvalDerivationEqZero
+    exact argumentInProof_410
   · intro f
     rw [(hAevalEqAlgebraMap_3 f).2.1]
     exact div_ne_zero (pow_ne_zero _ (hLeftNeZeroOfMulEqOneDistinct _))
@@ -188,7 +188,7 @@ def logFactorial_4 (logInProof : ℕ → ℕ → ℕ) (b : ℕ) : ℕ :=
 
 theorem logLogFactorial (naturalInProof_51 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p], CharPAuxiliary.CardCondition_3 p K)
     (logInProof : ℕ → ℕ → ℕ) : FinrankBoundLogCondition_2 logInProof (logFactorial_4 logInProof) := by
-  intro zilberPinkHeightsIdentity finrankBound_3 coreInProof_102 γ Φ B _ _ _ s 𝓜 k b m hs hk hb constructionInProof
+  intro argumentInProof_168 finrankBound_3 coreInProof_102 γ Φ B _ _ _ s 𝓜 k b m hs hk hb constructionInProof
   have hLF : ∀ (p : ℕ) [Fact p.Prime], WittVectorCardCondition p (ResidueGeometry.PrimeFieldClosure p) := fun p _ =>
     primeCharP_11 p _ (naturalInProof_51 p _) (primeCharP_5 p _ rangeNatDegree) (primeCharP_6 p _ (primeInProof_4 p) rangeNatDegree)
       (primeCharP_4 p _ (primeInProof_4 p) rangeNatDegree) (genHunit _)

@@ -61,8 +61,8 @@ private theorem evalIdentity_15 (h : Y.InrInlCondition_4 Y' d S) {G H} (hG : Y.A
     ring
 
 private theorem coverIdentity_4 (h : Y.InrInlCondition_4 Y' d S) {G H} {U W : V (Fin g) →ₗ[ℝ] V (Fin g)}
-    (hG : Y.ArithmeticAbelianHeightsCondition_4 Y' d S G) (hH : Y.ArithmeticAbelianHeightsCondition_4 Y' d S H) (coverInProof_2 : Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G)
-    (traceEqMul : Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' W) H) (a) : Y'.cover.map (U a) = Y'.cover.map (W a) := by
+    (hG : Y.ArithmeticAbelianHeightsCondition_4 Y' d S G) (hH : Y.ArithmeticAbelianHeightsCondition_4 Y' d S H) (coverInProof_2 : Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G)
+    (traceEqMul : Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' W) H) (a) : Y'.cover.map (U a) = Y'.cover.map (W a) := by
   obtain ⟨i, hi⟩ := hG.2.1
   obtain ⟨j, hj⟩ := hH.2.1
   refine DFunLike.congr_fun (uEqV_5 (u := Y'.cover.map.comp U.toAddMonoidHom)
@@ -78,7 +78,7 @@ private theorem coverIdentity_4 (h : Y.InrInlCondition_4 Y' d S) {G H} {U W : V 
   linear_combination this
 
 theorem SubgroupRingAutCoverCoverData.InrInlCondition_4.existsLinKer (h : Y.InrInlCondition_4 Y' d S) :
-    ∃ U G, Y.LinearMatrixCoverCoverData Y' U ∧ Y.ArithmeticAbelianHeightsCondition_4 Y' d S G ∧ Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G := by
+    ∃ U G, Y.LinearMatrixCoverCoverData Y' U ∧ Y.ArithmeticAbelianHeightsCondition_4 Y' d S G ∧ Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G := by
   obtain ⟨G, hG⟩ := h.hMap_36
   obtain ⟨U, lin, ker, hU⟩ := h.coverIdentity hG
   refine ⟨U, G, ⟨lin, ker, fun σ n a a' _ _ k => ?_⟩, hG, hU⟩
@@ -121,8 +121,8 @@ private theorem wEqZero_9 {W : V (Fin g) →ₗ[ℝ] V (Fin g)} (h : ∀ a, Y.co
     exact ⟨l.2 i, by simpa [weierstrassPIdentity] using congrArg (fun v => v.2 i) hl⟩
 
 private theorem linearMapIdentity_12 (h : Y.InrInlCondition_4 Y' d S) {G H} {U W : V (Fin g) →ₗ[ℝ] V (Fin g)}
-    (hG : Y.ArithmeticAbelianHeightsCondition_4 Y' d S G) (hH : Y'.ArithmeticAbelianHeightsCondition_4 Y d (Prod.swap ⁻¹' S) H) (coverInProof_2 : Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G)
-    (traceEqMul : Y'.ArithmeticAbelianHeightsCondition_4 Y d (Y'.evalDistinctEqComapSubmodule Y W) H) : W ∘ₗ U = LinearMap.id := by
+    (hG : Y.ArithmeticAbelianHeightsCondition_4 Y' d S G) (hH : Y'.ArithmeticAbelianHeightsCondition_4 Y d (Prod.swap ⁻¹' S) H) (coverInProof_2 : Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G)
+    (traceEqMul : Y'.ArithmeticAbelianHeightsCondition_4 Y d (Y'.graph Y W) H) : W ∘ₗ U = LinearMap.id := by
   have ev : ∀ (x : Fin m → ℂ) i, eval x (aeval G (H i)) = eval (fun j => eval x (G j)) (H i) := fun x i => by
     rw [aeval_eq_bind₁, ← coe_aeval_eq_eval, ← coe_aeval_eq_eval]
     exact aeval_bind₁ ..

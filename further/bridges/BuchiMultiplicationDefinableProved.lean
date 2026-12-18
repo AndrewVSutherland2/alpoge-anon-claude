@@ -85,6 +85,6 @@ theorem BuchiDefinesProduct_agree : @BuchiMultiplicationDefinable.BuchiDefinesPr
 theorem theoremProved : BuchiMultiplicationDefinable.Statement := by
   unfold BuchiMultiplicationDefinable.Statement
   rw [BuchiDefinesProduct_agree, valueRunBound_agree, polyValueAbcConstant_agree]
-  exact Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.mul_buchiDefinable
+  exact Arithmetic.AckermannBounds.ExplicitConsequences.mul_buchiDefinable
 
 end BuchiMultiplicationDefinableProof

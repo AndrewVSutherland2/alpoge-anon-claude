@@ -59,7 +59,7 @@ theorem StdIsUnitSepKaData.cardEqLinearMap [IsLocalRing R] [Nontrivial R'] (γ :
   obtain ⟨v, v1, v2⟩ := invInv γ'.toTwoFamGenSymData b1Impl
   rw [map_mul, map_mul, mul_assoc] at e
   have e1 : v * 1 = φ.mapMatrix m * φ.mapMatrix u' := by rw [← e, ← mul_assoc, mul_eq_one_comm.1 v2, one_mul]
-  have e2 := γ'.statement_eq_proof_type submonoidDepCondition (by rw [one_mul, mul_one, diagonalFMembershipIdentity]) (gMembership (mapMatrixMemTop_3 φ a4Impl)) (reflInProof (mapMatrixMemTop_3 φ a4Impl)) v1 b2Impl e1
+  have e2 := γ'.eq_of_unipotent_mul_eq_mul_unipotent submonoidDepCondition (by rw [one_mul, mul_one, diagonalFMembershipIdentity]) (gMembership (mapMatrixMemTop_3 φ a4Impl)) (reflInProof (mapMatrixMemTop_3 φ a4Impl)) v1 b2Impl e1
   rw [← e2, mul_one, one_mul] at e1
   have e3Impl := gEqOne γ'.toTwoFamGenSymData b2Impl (e1 ▸ v1)
   rw [← e2, e3Impl, mul_one, mul_one] at e

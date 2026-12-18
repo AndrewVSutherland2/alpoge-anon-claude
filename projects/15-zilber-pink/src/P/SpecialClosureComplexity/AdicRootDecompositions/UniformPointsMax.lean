@@ -19,7 +19,7 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
   obtain ⟨C, hC⟩ := hc₀ c (le_of_max_le_left hc)
   obtain ⟨T', hT'⟩ : ∃ T' : ℕ, T' = (2 * c + 1) ^ D.n * ((2 * c + 1) ^ D.n * (D.n * (D.n * ((2 * c + 1) ^ D.n * 2)))) :=
     ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_5 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hT'.le
+  have argumentInProof_327 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hT'.le
   refine ⟨2 * c * C + 8 * c ^ 2 * T', fun i q s => ?_⟩
   classical
   beta_reduce
@@ -31,15 +31,15 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
   have hdegImpl : Module.finrank ℚ ↥(s.L ⊔ s.L') ≤ c := s.rtImpl.2.2
   have hAlgebraMapIdentity_25 : ∀ a b, i.ψ a b ∈ s.L := fun a b => (inf_le_left : s.L ⊓ i.F ≤ s.L) (s.fl.2.2.2.2.1 a b)
   obtain ⟨hPderivIdentity_2, -, hDetBound_2, hSingleEqFinsupp, -⟩ := s.detBound.1.mu
-  let ContainsSpecialLinearImpl : Finset PrImpl := (i.N.primeFactors.subtype Nat.Prime).filter
+  let argumentInProof_142 : Finset PrImpl := (i.N.primeFactors.subtype Nat.Prime).filter
     (fun l => 2 * c * C * q.factorization l < i.N.factorization l)
-  have key : ∀ l : PrImpl, ∃ (v : valuationSubringInProof l) (h x E F hw : MatrixMvPolynomialCondition D.n ℂ) (B : Prop) (r : ℝ) (a : ℕ), l ∈ ContainsSpecialLinearImpl →
-      (isKillingDistinct D.L ℂ).det ≠ 0 ∧ TotalDegreeValuationSubringCondition s.R (integralBound i.divisorsInProof_3) c i.e s.μ h x E F hw B ∧
+  have key : ∀ l : PrImpl, ∃ (v : valuationSubringInProof l) (h x E F hw : MatrixMvPolynomialCondition D.n ℂ) (B : Prop) (r : ℝ) (a : ℕ), l ∈ argumentInProof_142 →
+      (killingMatrix D.L ℂ).det ≠ 0 ∧ TotalDegreeValuationSubringCondition s.R (integralBound i.divisorsInProof_3) c i.e s.μ h x E F hw B ∧
       (¬ l.1 ∣ i.p * i.p' ∧ 0 < a ∧ l.1 ^ a ∣ i.N ∧ 0 < r ∧ r * l.1 ^ (2 * a - 2) < 1 ∧ r ^ c ^ 3 * l.1 ^ a ≤ 1 ∧
-        RelativeInequalityAt D.L v.toVal (integralBound i.𝔱) c i.e i.ψ h hw r) ∧
+        StabilizerIndexBound D.L v.toVal (integralBound i.𝔱) c i.e i.ψ h hw r) ∧
       i.N.factorization l ≤ 2 * c * C * q.factorization l + 8 * c ^ 2 * a := by
     intro l
-    by_cases hl : l ∈ ContainsSpecialLinearImpl
+    by_cases hl : l ∈ argumentInProof_142
     swap
     · exact ⟨(factorizationInProof_5 l).1.some, 0, 0, 0, 0, 0, True, 0, 0, fun h => absurd h hl⟩
     obtain ⟨hl1Impl, hl2Impl⟩ := Finset.mem_filter.1 hl
@@ -52,7 +52,7 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
     rw [map_mul, oneIdentity_180 v hm, one_mul, Nat.sub_add_cancel hA] at hvImpl
     have hpd := s.pd v.toVal (by have := oneIdentity_180 v hcop; simpa using this)
     have hb : (v.toVal.ν (q : ℂ))⁻¹ = (l.1 : ℝ) ^ q.factorization l := factorizationIdentity_3 v hq.ne'
-    have hdetImpl : (isKillingDistinct D.L ℂ).det ≠ 0 := fun h0 => by
+    have hdetImpl : (killingMatrix D.L ℂ).det ≠ 0 := fun h0 => by
       have := hpd.ok.1.2
       rw [h0, mul_zero, map_zero, mul_zero] at this
       linarith
@@ -101,45 +101,45 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
   choose v h x E F hw B r a hs using key
   let ty : PrImpl → MatrixMvPolynomialCondition D.n ℂ × MatrixMvPolynomialCondition D.n ℂ × MatrixMvPolynomialCondition D.n ℂ × MatrixMvPolynomialCondition D.n ℂ × MatrixMvPolynomialCondition D.n ℂ × Prop :=
     fun l => (h l, x l, E l, F l, hw l, B l)
-  have hbdImpl : i.N ≤ q ^ (2 * c * C) * (∏ l ∈ ContainsSpecialLinearImpl, l.1 ^ a l) ^ (8 * c ^ 2) := by
-    refine nLeProd inlInr hq.ne' ContainsSpecialLinearImpl a (fun l hl => ?_) (fun l hl hnot => ?_) (fun l hl => (hs l hl).2.2.2)
+  have hbdImpl : i.N ≤ q ^ (2 * c * C) * (∏ l ∈ argumentInProof_142, l.1 ^ a l) ^ (8 * c ^ 2) := by
+    refine nLeProd inlInr hq.ne' argumentInProof_142 a (fun l hl => ?_) (fun l hl hnot => ?_) (fun l hl => (hs l hl).2.2.2)
     · exact Nat.dvd_of_mem_primeFactors (Finset.mem_subtype.1 (Finset.mem_filter.1 hl).1)
     · have hl1Impl : l ∈ i.N.primeFactors.subtype Nat.Prime := Finset.mem_subtype.2 (Nat.mem_primeFactors.2 ⟨l.2, hl, inlInr⟩)
       by_contra hh
       exact hnot (Finset.mem_filter.2 ⟨hl1Impl, not_le.1 hh⟩)
-  rcases ContainsSpecialLinearImpl.eq_empty_or_nonempty with hB | hB
+  rcases argumentInProof_142.eq_empty_or_nonempty with hB | hB
   · left
     rw [hB, Finset.prod_empty, one_pow, mul_one] at hbdImpl
     exact hbdImpl.trans (Nat.pow_le_pow_right hq (Nat.le_add_right _ _))
   right
-  obtain ⟨t, ht, hKeysEqBy⟩ := prodLeImage ContainsSpecialLinearImpl ty (fun l => l.1 ^ a l) hB
+  obtain ⟨t, ht, hKeysEqBy⟩ := prodLeImage argumentInProof_142 ty (fun l => l.1 ^ a l) hB
   obtain ⟨l₀, hl₀, rfl⟩ := Finset.mem_image.1 ht
   have hdetImpl := (hs l₀ hl₀).1
-  have hsub : ContainsSpecialLinearImpl.image ty ⊆ ContainsSpecialLinearImpl.image h ×ˢ (ContainsSpecialLinearImpl.image x ×ˢ (ContainsSpecialLinearImpl.image E ×ˢ (ContainsSpecialLinearImpl.image F ×ˢ
-      (ContainsSpecialLinearImpl.image hw ×ˢ ContainsSpecialLinearImpl.image B)))) := by
+  have hsub : argumentInProof_142.image ty ⊆ argumentInProof_142.image h ×ˢ (argumentInProof_142.image x ×ˢ (argumentInProof_142.image E ×ˢ (argumentInProof_142.image F ×ˢ
+      (argumentInProof_142.image hw ×ˢ argumentInProof_142.image B)))) := by
     intro y hy
     obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hy
     simp only [Finset.mem_product]
     exact ⟨Finset.mem_image_of_mem _ hl, Finset.mem_image_of_mem _ hl, Finset.mem_image_of_mem _ hl,
       Finset.mem_image_of_mem _ hl, Finset.mem_image_of_mem _ hl, Finset.mem_image_of_mem _ hl⟩
-  have isHomogeneousInProof_97 : (ContainsSpecialLinearImpl.image h).card ≤ (2 * c + 1) ^ D.n := by
-    have := hF D.n D.L ℂ c (↑(ContainsSpecialLinearImpl.image h)) hdetImpl (fun y hy => by
+  have isHomogeneousInProof_97 : (argumentInProof_142.image h).card ≤ (2 * c + 1) ^ D.n := by
+    have := hF D.n D.L ℂ c (↑(argumentInProof_142.image h)) hdetImpl (fun y hy => by
       obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hy)
       refine ⟨(hs l hl).2.1.ty.cardIdentityEqZero.1, fun z hz => ?_⟩
       obtain ⟨l', hl', rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hz)
       exact (s.R.mulEqDiagonal_2 _ (hs l hl).2.1.mem.1).1 _ (hs l' hl').2.1.mem.1)
     rw [Set.encard_coe_eq_coe_finsetCard] at this
     exact_mod_cast this
-  have hstalk : (ContainsSpecialLinearImpl.image x).card ≤ (2 * c + 1) ^ D.n := by
-    have := hF D.n D.L ℂ c (↑(ContainsSpecialLinearImpl.image x)) hdetImpl (fun y hy => by
+  have hstalk : (argumentInProof_142.image x).card ≤ (2 * c + 1) ^ D.n := by
+    have := hF D.n D.L ℂ c (↑(argumentInProof_142.image x)) hdetImpl (fun y hy => by
       obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hy)
       refine ⟨unfoldEqTopIff_5 c2 (hs l hl).2.1.ty.cardIdentityEqZero.2.1, fun z hz => ?_⟩
       obtain ⟨l', hl', rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hz)
       exact (s.R.mulEqDiagonal_2 _ (hs l hl).2.1.mem.2.1).1 _ (hs l' hl').2.1.mem.2.1)
     rw [Set.encard_coe_eq_coe_finsetCard] at this
     exact_mod_cast this
-  have hContinuousIdentity : (ContainsSpecialLinearImpl.image hw).card ≤ (2 * c + 1) ^ D.n := by
-    have := hF D.n D.L ℂ c (↑(ContainsSpecialLinearImpl.image hw)) hdetImpl (fun y hy => by
+  have hContinuousIdentity : (argumentInProof_142.image hw).card ≤ (2 * c + 1) ^ D.n := by
+    have := hF D.n D.L ℂ c (↑(argumentInProof_142.image hw)) hdetImpl (fun y hy => by
       obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hy)
       refine ⟨(hs l hl).2.1.w.2.2.2, fun z hz => ?_⟩
       obtain ⟨l', hl', rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hz)
@@ -148,27 +148,27 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
     exact_mod_cast this
   have isLtInProof_6 : (Finset.univ.image s.R.z).card ≤ D.n :=
     Finset.card_image_le.trans (by simpa using nBound_23 s.R)
-  have hFE : (ContainsSpecialLinearImpl.image E).card ≤ D.n := by
+  have hFE : (argumentInProof_142.image E).card ≤ D.n := by
     refine (Finset.card_le_card fun y hy => ?_).trans isLtInProof_6
     obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hy
     obtain ⟨j, hj⟩ := (hs l hl).2.1.mem.2.2.1
     exact Finset.mem_image.2 ⟨j, Finset.mem_univ _, hj⟩
-  have logHeightInProof_9 : (ContainsSpecialLinearImpl.image F).card ≤ D.n := by
+  have logHeightInProof_9 : (argumentInProof_142.image F).card ≤ D.n := by
     refine (Finset.card_le_card fun y hy => ?_).trans isLtInProof_6
     obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hy
     obtain ⟨j, hj⟩ := (hs l hl).2.1.mem.2.2.2.1
     exact Finset.mem_image.2 ⟨j, Finset.mem_univ _, hj⟩
-  have hcard : (ContainsSpecialLinearImpl.image ty).card ≤ T' := by
+  have hcard : (argumentInProof_142.image ty).card ≤ T' := by
     refine (Finset.card_le_card hsub).trans ?_
     simp only [Finset.card_product]
     rw [hT']
     exact Nat.mul_le_mul isHomogeneousInProof_97 (Nat.mul_le_mul hstalk (Nat.mul_le_mul hFE (Nat.mul_le_mul logHeightInProof_9
       (Nat.mul_le_mul hContinuousIdentity (cardBound_186 _)))))
-  have hmem : ∀ l ∈ ContainsSpecialLinearImpl.filter (fun l => ty l = ty l₀), l ∈ ContainsSpecialLinearImpl ∧ h l = h l₀ ∧ hw l = hw l₀ := fun l hl => by
+  have hmem : ∀ l ∈ argumentInProof_142.filter (fun l => ty l = ty l₀), l ∈ argumentInProof_142 ∧ h l = h l₀ ∧ hw l = hw l₀ := fun l hl => by
     obtain ⟨hl1Impl, hl2Impl⟩ := Finset.mem_filter.1 hl
     simp only [ty, Prod.mk.injEq] at hl2Impl
     exact ⟨hl1Impl, hl2Impl.1, hl2Impl.2.2.2.2.1⟩
-  let τ : periodPair_4 s := ⟨h l₀, x l₀, E l₀, F l₀, hw l₀, B l₀, ContainsSpecialLinearImpl.filter (fun l => ty l = ty l₀), a, v, r,
+  let τ : periodPair_4 s := ⟨h l₀, x l₀, E l₀, F l₀, hw l₀, B l₀, argumentInProof_142.filter (fun l => ty l = ty l₀), a, v, r,
     (hs l₀ hl₀).2.1, fun l hl => by
       obtain ⟨hlB, hh, hHEqEval⟩ := hmem l hl
       obtain ⟨-, -, ⟨p1, p2, p3Impl, primrecGtPair, primrecGt, mulVecAddMulVecSmul, baseInProof⟩, -⟩ := hs l hlB
@@ -176,11 +176,11 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
       rw [← hh, ← hHEqEval]
       exact baseInProof⟩
   refine ⟨τ, ?_⟩
-  have hG : 0 < ∏ l ∈ ContainsSpecialLinearImpl.filter (fun l => ty l = ty l₀), l.1 ^ a l :=
+  have hG : 0 < ∏ l ∈ argumentInProof_142.filter (fun l => ty l = ty l₀), l.1 ^ a l :=
     Finset.prod_pos fun l _ => pow_pos l.2.pos _
-  show i.N ≤ (q * ∏ l ∈ ContainsSpecialLinearImpl.filter (fun l => ty l = ty l₀), l.1 ^ a l) ^ (2 * c * C + 8 * c ^ 2 * T')
-  calc i.N ≤ q ^ (2 * c * C) * (∏ l ∈ ContainsSpecialLinearImpl, l.1 ^ a l) ^ (8 * c ^ 2) := hbdImpl
-    _ ≤ q ^ (2 * c * C) * ((∏ l ∈ ContainsSpecialLinearImpl.filter (fun l => ty l = ty l₀), l.1 ^ a l) ^ T') ^ (8 * c ^ 2) := by
+  show i.N ≤ (q * ∏ l ∈ argumentInProof_142.filter (fun l => ty l = ty l₀), l.1 ^ a l) ^ (2 * c * C + 8 * c ^ 2 * T')
+  calc i.N ≤ q ^ (2 * c * C) * (∏ l ∈ argumentInProof_142, l.1 ^ a l) ^ (8 * c ^ 2) := hbdImpl
+    _ ≤ q ^ (2 * c * C) * ((∏ l ∈ argumentInProof_142.filter (fun l => ty l = ty l₀), l.1 ^ a l) ^ T') ^ (8 * c ^ 2) := by
         gcongr
         exact hKeysEqBy.trans (Nat.pow_le_pow_right hG hcard)
     _ ≤ _ := by

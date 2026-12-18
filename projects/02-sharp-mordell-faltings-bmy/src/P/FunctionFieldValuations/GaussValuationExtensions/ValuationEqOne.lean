@@ -33,7 +33,7 @@ theorem dualExactsMem (hf : Transcendental K f) (β : Basis ι K⟮f⟯ L) (β' 
   push_neg at hc
   obtain ⟨Vleft, hV1, hy1⟩ := hc
   have y0Impl : β' a ≠ 0 := fun e => hy1 (e ▸ Vleft.V.zero_mem)
-  obtain ⟨t, t0, ht, valueEqZero_27, hV0, h1⟩ := evalIff h hW cl.1 cl.2.1 y0Impl
+  obtain ⟨t, t0, ht, argumentInProof_442, hV0, h1⟩ := evalIff h hW cl.1 cl.2.1 y0Impl
   have tendstoGtCoeff : W.valuation t⁻¹ < 1 := by
     refine (valuationIffIsLocalRing W (inv_ne_zero t0)).2 ?_
     rw [inv_inv]; intro mapDomainEqDegree; apply hy1
@@ -41,8 +41,8 @@ theorem dualExactsMem (hf : Transcendental K f) (β : Basis ι K⟮f⟯ L) (β' 
     rwa [div_mul_cancel₀ _ ((_root_.map_ne_zero (algebraMap K L)).2 t0)] at this
   obtain ⟨p, hp1, hCoeffMemComap⟩ := cl.2.2.2.2.2.2.1 (β' a / algebraMap K L t) ht
   set y' := aeval f p * (β' a / algebraMap K L t) with depInProof_148
-  have hValuationIdentity_120 : valueEqZero_27.V.valuation y' = 1 := by rw [depInProof_148, Valuation.map_mul, hp1 valueEqZero_27 hV0, h1, one_mul]
-  refine (valuationLtOne_42 h hW hf y' hCoeffMemComap ?_ valueEqZero_27 hV0).ne hValuationIdentity_120
+  have hValuationIdentity_120 : argumentInProof_442.V.valuation y' = 1 := by rw [depInProof_148, Valuation.map_mul, hp1 argumentInProof_442 hV0, h1, one_mul]
+  refine (valuationLtOne_42 h hW hf y' hCoeffMemComap ?_ argumentInProof_442 hV0).ne hValuationIdentity_120
   intro b hb q n hq
   obtain ⟨q', hq', hPolynomialConditionIdentity⟩ := cl.2.2.2.2.2.1 _ (mul_mem hCoeffMemComap hb)
   have qq : q = q' :=
@@ -56,8 +56,8 @@ theorem dualExactsMem (hf : Transcendental K f) (β : Basis ι K⟮f⟯ L) (β' 
     ring
   rw [e0, LinearMap.map_smul, hSpanGtWithLp, smul_eq_mul, IntermediateField.coe_mul, IntermediateField.coe_mul,
     AdjoinSimple.coe_aeval_gen_apply, IntermediateField.coe_algebraMap_apply, mul_comm (aeval f p), mul_assoc]
-  exact valuationLtOne_17 valueEqZero_27.V ((valuationIff_14 valueEqZero_27 _).2 tendstoGtCoeff) (valueEqZero_27.V.mul_mem _ _
-    ((valueEqZero_27.V.valuation_le_one_iff _).1 (hp1 valueEqZero_27 hV0).le) (hcoImpl b (xMembership_25 h hW hf hb) a valueEqZero_27 hV0))
+  exact valuationLtOne_17 argumentInProof_442.V ((valuationIff_14 argumentInProof_442 _).2 tendstoGtCoeff) (argumentInProof_442.V.mul_mem _ _
+    ((argumentInProof_442.V.valuation_le_one_iff _).1 (hp1 argumentInProof_442 hV0).le) (hcoImpl b (xMembership_25 h hW hf hb) a argumentInProof_442 hV0))
 
 theorem valuationEqOne_91 (hf : Transcendental K f) (β : Basis ι K⟮f⟯ L) (hSubringMembership_2 : ∀ a, β a ∈ subringInProof_23 W.toSubring f)
     (hcoImpl : ∀ x, (∀ V ∈ isReducedCompleteOrthogonal W f, x ∈ V.V) → ∀ a, ∀ V ∈ isReducedCompleteOrthogonal W f, (β.repr x a : L) ∈ V.V) :

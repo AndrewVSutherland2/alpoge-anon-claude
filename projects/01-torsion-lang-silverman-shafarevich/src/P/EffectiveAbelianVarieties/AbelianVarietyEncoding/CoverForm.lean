@@ -130,7 +130,7 @@ variable {K : snocLast} [NumberField K] {A B : OverSpecGrpGaloisData K} {e : Alg
   {Y' : SubgroupRingAutCoverCoverData g q m' (Pt B (e.comp (algebraMap K AlgebraicNumbers))) (submoduleMatrix_2 (e '' K))}
 
 theorem AlgebraicNumbersChartOpensComplex.IsThetaGenEvalIdentityActionData.lawInProof (h : F.IsThetaGenEvalIdentityActionData Y) {N T E χ}
-    (map : ∀ a, Y.cover.map a = F.exp (N *ᵥ mapsToIdentity Y.cover.Ω a)) (form : F.IsFormImpl Y.cover.Ω N T E) (hχ : AlgebraicNumbersCondition_2 χ)
+    (map : ∀ a, Y.cover.map a = F.exp (N *ᵥ mapsToIdentity Y.cover.Ω a)) (form : F.IsSymplecticBasisChange Y.cover.Ω N T E) (hχ : AlgebraicNumbersCondition_2 χ)
     (s : DualCondition K) : ComplexCondition (F.law s) (χ s) E E := by
   obtain ⟨⟨N', hN', map'⟩, mor⟩ := h
   have t : ThetaConstants.repEqZero.subringInProof_7 (ThetaConstants.repEqZero.comapIffValuation A) Y.cover.Ω Y.cover.map := ⟨F.dim_eq, Y.cover.pNeEval,

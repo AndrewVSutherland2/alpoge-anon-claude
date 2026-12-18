@@ -155,9 +155,9 @@ theorem xDistinct {c : L} (hc : c ≠ 0 ∧ vAdd w c = 0) : c⁻¹ ≠ 0 ∧ vAd
 
 end FiniteDimensionalSubalgebraCondition
 
-section Curves
+section CurvesImpl
 
-theorem szpiroConjectureSharpEqRoot {K : Type} [Field K] [CharZero K] (W : WeierstrassCurve K) (x : K) :
+theorem twoCubic_eq_short_form {K : Type} [Field K] [CharZero K] (W : WeierstrassCurve K) (x : K) :
     twoCubic W x = 4 * (x + W.b₂ / 12) ^ 3 - W.c₄ / 12 * (x + W.b₂ / 12) - W.c₆ / 216 := by
   rw [twoCubic, WeierstrassCurve.c₄, WeierstrassCurve.c₆]
   ring
@@ -220,7 +220,7 @@ theorem twoCubicEqAlgebraMap (W : WeierstrassCurve L) (x : L) :
   simp [twoCubic, WeierstrassCurve.baseChange, WeierstrassCurve.map_b₂, WeierstrassCurve.map_b₄,
     WeierstrassCurve.map_b₆, map_ofNat]
 
-end Curves
+end CurvesImpl
 
 section Cubic
 
@@ -263,7 +263,7 @@ theorem vAddVAddCondition (h2 : vAdd w (2 : L) = 0) (h3 : vAdd w (3 : L) = 0) {c
     rw [show 4 * ξ ^ 3 - c₄ / 12 * ξ - c₆ / 216 = -216⁻¹ * c₆ + (4 * ξ ^ 3 - c₄ / 12 * ξ) by ring]
     obtain ⟨hNeInProof, heq⟩ := addNeVAdd w hc.1 (ht.imp_right fun h => by rw [hc.2]; omega)
     exact ⟨hNeInProof, by rw [heq, hc.2], fun _ => hξ⟩
-  · have hValueNeZero_17 : ξ ≠ 0 := fun h => hξ (Or.inl h)
+  · have argumentInProof_430 : ξ ≠ 0 := fun h => hξ (Or.inl h)
     have ht : ¬ b < 3 * vAdd w ξ := fun h => hξ (Or.inr h)
     have ht' : 3 * vAdd w ξ < b := by
       rcases lt_or_eq_of_le (not_lt.1 ht) with h | h
@@ -273,8 +273,8 @@ theorem vAddVAddCondition (h2 : vAdd w (2 : L) = 0) (h3 : vAdd w (3 : L) = 0) {c
     have u4 := cNeVAdd_2 h2 h3 (c := 4) 2 0 (by norm_num)
     have hYEqPair := xDistinct (cNeVAdd_2 h2 h3 (c := 12) 2 1 (by norm_num))
     have hx : 4 * ξ ^ 3 ≠ 0 ∧ vAdd w (4 * ξ ^ 3) = 3 * vAdd w ξ :=
-      ⟨mul_ne_zero u4.1 (pow_ne_zero _ hValueNeZero_17), by
-        rw [vAddIdentity_2 w u4.1 (pow_ne_zero _ hValueNeZero_17), u4.2, vAddIdentity_3 w hValueNeZero_17]
+      ⟨mul_ne_zero u4.1 (pow_ne_zero _ argumentInProof_430), by
+        rw [vAddIdentity_2 w u4.1 (pow_ne_zero _ argumentInProof_430), u4.2, vAddIdentity_3 w argumentInProof_430]
         push_cast
         ring⟩
     have hc' : VAddCondition_4 w (9 * vAdd w ξ) (-216⁻¹ * c₆) := Or.inr (by rw [hc.2]; omega)
@@ -353,7 +353,7 @@ theorem primeCastNeZero_3 : ArithmeticVariantsCondition_91 := by
   have hb : ¬ (3 : ℤ) ∣ b := by omega
   have hPolynomialIdentity_6 : ∀ x : L, twoCubic W x ≠ 0 ∧ vAdd w (twoCubic W x) ≤ b ∧
       (vAdd w (twoCubic W x) = b → VAddCondition_4 w b (x + W.b₂ / 12)) := fun x => by
-    rw [szpiroConjectureSharpEqRoot]
+    rw [twoCubic_eq_short_form]
     exact vAddVAddCondition h2 h3 hb h6Impl hVAddEqB.symm h4
   obtain ⟨e, he, hprodImpl⟩ := hT L W p hΔ (by omega)
   have hte : ∀ v, p • e v = 0 := fun v => by
@@ -373,14 +373,14 @@ theorem primeCastNeZero_3 : ArithmeticVariantsCondition_91 := by
   have infinitePlaceInProof_41 : ∀ T : AlgebraMapCarrier W, p • T = 0 →
       icoTwoCubic (W.baseChange (AlgebraicClosure L)) p T = algebraMap L _ (r T) := by
     intro T hT
-    have hValueNeZero_15 : (W.baseChange (AlgebraicClosure L)).Δ = algebraMap L _ W.Δ := by
+    have argumentInProof_429 : (W.baseChange (AlgebraicClosure L)).Δ = algebraMap L _ W.Δ := by
       rw [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ]
     have hIcoIdentity_6 :
         ∏ k ∈ Finset.Ico 1 p, twoCubic (W.baseChange (AlgebraicClosure L)) ((k • T).xRep 0) =
         algebraMap L _ (∏ k ∈ Finset.Ico 1 p, twoCubic W (periodPairWeierstrassP_2 (k • T))) := by
       rw [map_prod]
       exact Finset.prod_congr rfl fun k _ => by rw [hxL _ (hdescInProof hT k), twoCubicEqAlgebraMap]
-    rw [icoTwoCubic, hIcoIdentity_6, hValueNeZero_15, hr, Nat.card_Ico, map_div₀, map_pow, map_pow]
+    rw [icoTwoCubic, hIcoIdentity_6, argumentInProof_429, hr, Nat.card_Ico, map_div₀, map_pow, map_pow]
   have logHeightLeNum : ∀ T : AlgebraMapCarrier W, r T ≠ 0 ∧
       vAdd w (r T) = ∑ k ∈ Finset.Ico 1 p, 2 * (vAdd w (twoCubic W (periodPairWeierstrassP_2 (k • T))) - b) := by
     intro T
@@ -461,7 +461,7 @@ theorem primeCastNeZero_3 : ArithmeticVariantsCondition_91 := by
       (periodPairWeierstrassP_2 (3 • P) + W.b₂ / 12 + 3 * (periodPairWeierstrassP_2 P + W.b₂ / 12) + 2 * (periodPairWeierstrassP_2 (2 • P) + W.b₂ / 12))) =
       -108⁻¹ * W.c₆ + ((4 * (periodPairWeierstrassP_2 P + W.b₂ / 12) ^ 3 - W.c₄ / 12 * (periodPairWeierstrassP_2 P + W.b₂ / 12)) +
         (4 * (periodPairWeierstrassP_2 (2 • P) + W.b₂ / 12) ^ 3 - W.c₄ / 12 * (periodPairWeierstrassP_2 (2 • P) + W.b₂ / 12))) by
-    rw [szpiroConjectureSharpEqRoot, szpiroConjectureSharpEqRoot] at hPadicNorm_2
+    rw [twoCubic_eq_short_form, twoCubic_eq_short_form] at hPadicNorm_2
     linear_combination hPadicNorm_2] at hleft
   rcases hleft with h | h
   · exact hNeInProof h

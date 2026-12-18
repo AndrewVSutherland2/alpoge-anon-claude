@@ -87,7 +87,7 @@ theorem closedInProof_40 (hK : SchemeBranchSmoothCurveIntegralData) (hG : C.Rest
   have colIdentityMemValuationSubring : ∫ y in O, (v ∘ σ) y k * fderivInProof_2 θ y (tendstoGtAtTop_3 j) =
       -∫ y in O, fderivInProof_2 (fun z => (v ∘ σ) z k) y (tendstoGtAtTop_3 j) * θ y :=
     (hK.second.parts n O _ θ (tendstoGtAtTop_3 j) hO (hTotalDegreeLePow k) hθ).2.2.2.2.2
-  have BinaryPolynomialImpl : ∫ y in O, (v ∘ σ) y j * fderivInProof_2 θ y (tendstoGtAtTop_3 k) =
+  have argumentInProof_136 : ∫ y in O, (v ∘ σ) y j * fderivInProof_2 θ y (tendstoGtAtTop_3 k) =
       -∫ y in O, fderivInProof_2 (fun z => (v ∘ σ) z j) y (tendstoGtAtTop_3 k) * θ y :=
     (hK.second.parts n O _ θ (tendstoGtAtTop_3 k) hO (hTotalDegreeLePow j) hθ).2.2.2.2.2
   have hsym : EqOn (fun y => fderivInProof_2 (fun z => (v ∘ σ) z k) y (tendstoGtAtTop_3 j) * θ y)
@@ -104,7 +104,7 @@ theorem closedInProof_40 (hK : SchemeBranchSmoothCurveIntegralData) (hG : C.Rest
     simp only
     rw [fderivIdentity_49 (e k), fderivIdentity_49 (e j), hK.second.symm n g ξ (tendstoGtAtTop_3 k) (tendstoGtAtTop_3 j) g2]
   simp only [Pi.zero_apply, zero_mul, integral_zero]
-  rw [integral_sub (hint k _) (hint j _), colIdentityMemValuationSubring, BinaryPolynomialImpl, setIntegral_congr_fun hO.measurableSet hsym]
+  rw [integral_sub (hint k _) (hint j _), colIdentityMemValuationSubring, argumentInProof_136, setIntegral_congr_fun hO.measurableSet hsym]
   ring
 
 theorem matrixMembership_45 (hG : C.RestrictIsOpenBaseSecData) {u : Y → ℂ} (hu : C.SmoothImpl u) : C.ValuationSubringMvPolynomial (C.matrixMembership u) := by

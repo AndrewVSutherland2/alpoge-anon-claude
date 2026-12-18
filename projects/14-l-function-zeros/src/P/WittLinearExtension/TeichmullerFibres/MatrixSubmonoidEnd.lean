@@ -37,15 +37,15 @@ theorem matrixSubmonoidEnd (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Sub
     (hξ : LamGamCondition S U lam m ξ)
     (hX : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.ζ N) = S.wittVectorLow (gam U) lam ι N) (hc : AntitoneCondition (m + 1) c)
     {η : MonotoneCharZeroCondition p W.M} (hη : FibSubfieldOnePointTeichmullerData S ι hφ (X := X) (U := U) ξ c η) {w : W.M.F}
-    (hw : (powBoundFinsuppSingle hφ (X := X) r).DifferentiableOnIccCondition w) :
+    (hw : (powBoundFinsuppSingle hφ (X := X) r).PairingsCancelOnSteps w) :
     conePairing (submonoidEnd.coeffEqSupport _ w) η = conePairing w (gamEncodeBound (U := U) (m := m) S ι c) := by
   classical
   haveI : Infinite (OnePoint (PrimeFieldClosure p)) := Infinite.of_injective _ OnePoint.coe_injective
   have hfix : ∀ (D : ℕ) (t : (PrimeFieldClosure p)ˣ), subgroupSub ((powBoundFinsuppSingle hφ (X := X) r).tor p D t)⁻¹ • w = w := by
     intro D t
     refine ArithmeticProofFramework.PrimePowerModules.subgroupSubEqX fun a => ?_
-    rw [← map_inv, MatrixZModCondition.torEqPow]
-    exact MatrixZModCondition.stabInProof (hw a) _
+    rw [← map_inv, OppositeFiltrationPair.torEqPow]
+    exact OppositeFiltrationPair.stabInProof (hw a) _
   have hSubfieldDistinct_3 : ∀ s : (PrimeFieldClosure p)ˣ, (s : PrimeFieldClosure p) ≠ 1 →
       conePairing w (η.ringHomBound ((s : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) = conePairing w (gamEncodeBound (U := U) (m := m) S ι c) := by
     intro s hs

@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.HeckeFrobenius.Lx
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial isAlgebraicIff idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition ContainsSpecialLinearImpl MvPolynomialIsHomogeneousCondition_4)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial isAlgebraicIff idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition IsAdaptedMaximalAbelian MvPolynomialIsHomogeneousCondition_4)
 open AdelicGaloisAction (expSym_3 expSym_4)
 open PadicFrobenius.K (addIff_2 mulEqOne_3 mulEqOne_2 addIff mulApplyOfRealAdd mulOneMatrix subMembershipIff subMembershipLePow)
 variable {D : Dt} {d M N p j r : ℕ} {α β : FlipCondition D.n ℚ} {γ : memPts D.n} {v : valuationSubringInProof p}
@@ -56,7 +56,7 @@ theorem aIdentity_49 (C : D.BaseBaseIsAlgebraicYData) (h : γ ∈ D.subMembershi
   have := congrArg zeroLocusGt this
   rw [AdelicGaloisAction.castInProof, e, mulVec_smul] at this
   exact smul_right_injective _ (Nat.cast_ne_zero.2 d0.ne') this
-theorem pderivGtAlgebraicNumbersGt (pderivGt : matrixInProof_72) {c : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} (b : ContainsSpecialLinearImpl D c 𝔱) : expAevalIdentity fun _ v => ∀ δ, PrimrecPrimrecRelCondition v c 𝔱 δ → SubringMonomialSubMulVecCondition v.V δ ∧ SubringMonomialSubMulVecCondition v.V δ⁻¹ := by
+theorem pderivGtAlgebraicNumbersGt (pderivGt : matrixInProof_72) {c : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} (b : IsAdaptedMaximalAbelian D c 𝔱) : expAevalIdentity fun _ v => ∀ δ, PrimrecPrimrecRelCondition v c 𝔱 δ → SubringMonomialSubMulVecCondition v.V δ ∧ SubringMonomialSubMulVecCondition v.V δ⁻¹ := by
   obtain ⟨-, -, e, al, he⟩ := pderivGt D c 𝔱 b
   let E : FlipCondition D.n AlgebraicNumbersImpl := of fun i j => ⟨e i j, mem_algebraicClosure_iff.2 (al i j)⟩
   have d0 : E.det ≠ 0 := fun z => ((isUnit_iff_isUnit_det _).1 ((linearIndependent_rows_iff_isUnit (A := of e)).1

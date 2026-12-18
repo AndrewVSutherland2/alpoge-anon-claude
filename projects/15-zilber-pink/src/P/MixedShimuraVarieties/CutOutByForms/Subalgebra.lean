@@ -3,9 +3,9 @@ import P.MixedShimuraVarieties.JacobiForms.HULieSubalgebra
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.ArithmeticActionDenCondition
-open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.ProjectiveVarietiesImpl
+open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.SymplecticEmbedding
 open SiegelModularVarieties (Pt matrixSymplecticGroup Lie submoduleAddSubmonoid ofRealIdentity pNeEval CoreCondition IdealIndRenameBindData derivationInProof spanBound)
-open OptimalSubvarieties (detEqUniv co subgroupInProof_5 baseVarInProof boundedDegreeMembership OffMonoBaseVarTData)
+open OptimalSubvarieties (upperLeftSiegelDomain co subgroupInProof_5 baseVarInProof boundedDegreeMembership OffMonoBaseVarTData)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {n g r g' m M : ℕ} {D : Datum n} {μ₀ μ μ' : MatrixMvPolynomialCondition n ℂ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} {Γ : Subgroup (memPts n)}
 
@@ -27,7 +27,7 @@ theorem evenMulSuccSelfLinearCombination (f : SiegelModularVarieties.Coefficient
   exact Subtype.ext (mulVec_injective (funext fun v =>
     (f.conjInProof_56 _ γ.1 v 2 h two_pos (by rw [s3Impl, one_mulVec])).trans (one_mulVec v).symm))
 theorem coeffEqZero (a : SubmoduleFrameSubalgebraEmbGraphData) : OptimalSubvarieties.JacobiForms.LstSubgroupCondition := ⟨a.G.f.coeffX, a.G.f.submoduleMatrix_17, a.l.extInProof_7, a.l.extInProof_10, a.l.extInProof_8, a.l.extInProof_9⟩
-theorem evalBoundInProof_3 (a : SubmoduleFrameSubalgebraEmbGraphData) {β : submoduleAddSubmonoid (g + r)} {T} (p : baseVarInProof β) (h : CoreCondition 4 (OptimalSubvarieties.coeffMembership β.1) 1) (m : T ∈ detEqUniv g r) (k : SiegelModularVarieties.arithmeticActionImpl β.1 T = T) :
+theorem evalBoundInProof_3 (a : SubmoduleFrameSubalgebraEmbGraphData) {β : submoduleAddSubmonoid (g + r)} {T} (p : baseVarInProof β) (h : CoreCondition 4 (OptimalSubvarieties.coeffMembership β.1) 1) (m : T ∈ upperLeftSiegelDomain g r) (k : SiegelModularVarieties.arithmeticActionImpl β.1 T = T) :
     β = 1 := by
   have H := coeffEqZero a
   obtain ⟨γ, b, c, d⟩ := H.mulEqSubring p
@@ -60,12 +60,12 @@ theorem mulIff_45 {κ κ₁ κ₂ : Type} {x x' : κ₁ → ℂ} {y y' : κ₂ �
     · rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff h, mul_comm, k]; ring
   · rintro ⟨⟨t, a, rfl⟩, u, b, rfl⟩
     exact ⟨t * u, mul_ne_zero a b, funext fun k => mul_mul_mul_comm ..⟩
-theorem isPullbackSpec (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯 finiteSet} (b : OffMonoBaseVarTData g r M 𝒯) (l : SiegelModularVarieties.MatrixZModCondition g' M finiteSet) {s s'} {σ σ' : Pt g'} (p : s ∈ detEqUniv g r) (p' : s' ∈ detEqUniv g r)
+theorem isPullbackSpec (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯 finiteSet} (b : OffMonoBaseVarTData g r M 𝒯) (l : SiegelModularVarieties.MatrixZModCondition g' M finiteSet) {s s'} {σ σ' : Pt g'} (p : s ∈ upperLeftSiegelDomain g r) (p' : s' ∈ upperLeftSiegelDomain g r)
     (q : σ ∈ pNeEval g') (q' : σ' ∈ pNeEval g') : IdealIndRenameBindData (co M (boundedDegreeMembership (g := g') (r := 0) s σ)) (co M (boundedDegreeMembership (g := g') (r := 0) s' σ')) ↔
       IdealIndRenameBindData (co M s) (co M s') ∧ IdealIndRenameBindData (spanBound M σ) (spanBound M σ') := by
   obtain ⟨b1Impl, b2Impl⟩ := a.b.hB1 g' 0
   obtain ⟨π₁, π₂, u, v⟩ := b2Impl g r M
-  have k : ∀ s ∈ detEqUniv g r, ∀ σ ∈ pNeEval g', co M (boundedDegreeMembership (g := g') (r := 0) s σ) = fun k => co M s (π₁ k) * spanBound M σ (π₂ k).2 :=
+  have k : ∀ s ∈ upperLeftSiegelDomain g r, ∀ σ ∈ pNeEval g', co M (boundedDegreeMembership (g := g') (r := 0) s σ) = fun k => co M s (π₁ k) * spanBound M σ (π₂ k).2 :=
     fun s p σ q => funext fun k => by
       rw [u s p σ (mulIdentity_453.2 q)]
       generalize π₂ k = z
@@ -90,7 +90,7 @@ def subalgebraInProof_8 (M : ℕ) (Λ : Subgroup (memPts B.D.n)) : Subgroup (mem
   inv_mem' := fun ⟨β, p, δ, q, h⟩ => ⟨_, inv_mem p, _, inv_mem q, h.fderivIdentity (logBoundEqOne β).2 (invEqRightInvMemPtsEq δ).2 (invEqRightInvMemPtsEq _).1⟩
 variable (a : SubmoduleFrameSubalgebraEmbGraphData)
 include a
-theorem comapDistinct (lv : F.CanonicalHeightsImpl) {𝒯 Λ s t} (b : OffMonoBaseVarTData g r M 𝒯) (p : e.SubgroupSubMembershipCondition M Γ) (i : Index D μ₀ Γ s) (j : PureShimuraBounds.Index B.D.L B.D.y₀ Λ t) :
+theorem comapDistinct (lv : F.MemCongruenceSubgroupIff) {𝒯 Λ s t} (b : OffMonoBaseVarTData g r M 𝒯) (p : e.SubgroupSubMembershipCondition M Γ) (i : Index D μ₀ Γ s) (j : PureShimuraBounds.Index B.D.L B.D.y₀ Λ t) :
     Index D μ₀ (subalgebraInProof_8 e M Λ) (s * t) := by
   classical
   have : ∀ t : memPts B.D.n, ∃ u : memPts n, ∀ γ, ∀ β ∈ subgroupInProof_5 g r M, ∀ δ, t⁻¹ * δ ∈ Λ → ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ) → u⁻¹ * γ ∈ subalgebraInProof_8 e M Λ :=
@@ -116,17 +116,17 @@ theorem coreConditionCoeffMembership_2 {𝒯 β} (b : OffMonoBaseVarTData g r M 
     obtain ⟨F, hF, -⟩ := projectiveVarieties e a
     obtain rfl := h.1
     simpa using congrFun (congrFun hF i) i
-theorem aevalEquivEqMinpoly {c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition B.D.L B.D.y₀ g' m} {τ 𝒯} (natDegreeEqQ : PureShimuraBounds.B.KInProof c τ) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (b : OffMonoBaseVarTData (g + g') (r + 0) M 𝒯) (h₀ : μ₀ ∈ pts D)
+theorem aevalEquivEqMinpoly {c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition B.D.L B.D.y₀ g' m} {τ 𝒯} (natDegreeEqQ : PureShimuraBounds.B.KInProof c τ) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (b : OffMonoBaseVarTData (g + g') (r + 0) M 𝒯) (h₀ : μ₀ ∈ periodPoints D)
     (i : ∀ γ ∈ Γ, ∀ μ ∈ hermitianDomain D μ₀, γ.1.map Int.cast *ᵥ μ ∈ hermitianDomain D μ₀) (sep : ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀,
       IdealIndRenameBindData (co M (mvPolynomialPolynomial_3 e τ μ)) (co M (mvPolynomialPolynomial_3 e τ μ')) ↔ ∃ γ ∈ Γ, μ' = γ.1.map Int.cast *ᵥ μ) :
-    submoduleInProof_31 D μ₀ Γ (detEqUniv (g + g') (r + 0)) (co M) (OptimalSubvarieties.matrixInProof_45.FinModelModelPData M) (mvPolynomialPolynomial_3 e τ) := by
-  have toSubmoduleInProof_2 : Set.MapsTo (mvPolynomialPolynomial_3 e τ) (hermitianDomain D μ₀) (detEqUniv _ _) := fun μ h => (addEqComapIdentity e a natDegreeEqQ h).1
-  have s1 : ∀ W ⊆ hermitianDomain D μ₀, inrBound (detEqUniv _ _) (co M) (mvPolynomialPolynomial_3 e τ) W = SiegelModularVarieties.fixedFieldMemIcc (subgroupInProof_5 _ _ M) (mvPolynomialPolynomial_3 e τ '' W) := fun W w => Set.ext fun T =>
+    submoduleInProof_31 D μ₀ Γ (upperLeftSiegelDomain (g + g') (r + 0)) (co M) (OptimalSubvarieties.matrixInProof_45.FinModelModelPData M) (mvPolynomialPolynomial_3 e τ) := by
+  have toSubmoduleInProof_2 : Set.MapsTo (mvPolynomialPolynomial_3 e τ) (hermitianDomain D μ₀) (upperLeftSiegelDomain _ _) := fun μ h => (addEqComapIdentity e a natDegreeEqQ h).1
+  have s1 : ∀ W ⊆ hermitianDomain D μ₀, inrBound (upperLeftSiegelDomain _ _) (co M) (mvPolynomialPolynomial_3 e τ) W = SiegelModularVarieties.fixedFieldMemIcc (subgroupInProof_5 _ _ M) (mvPolynomialPolynomial_3 e τ '' W) := fun W w => Set.ext fun T =>
     ⟨fun ⟨p, μ, q, k⟩ => let ⟨β, o, k⟩ := b.sep _ (toSubmoduleInProof_2 (w q)) _ p k; ⟨β, o, _, ⟨μ, q, rfl⟩, k⟩, by
       rintro ⟨β, o, _, ⟨μ, q, rfl⟩, rfl⟩
       obtain ⟨oneMemPow, powBoundInProof⟩ := (b.mem β).1 o
       exact ⟨(coeffEqZero a).aevalMemO oneMemPow (toSubmoduleInProof_2 (w q)), μ, q, powBoundInProof _ (toSubmoduleInProof_2 (w q))⟩⟩
-  have s2 : ∀ W ⊆ hermitianDomain D μ₀, inrBound (detEqUniv _ _) (co M) (mvPolynomialPolynomial_3 e τ) (OptimalSubvarieties.isGaloisLeFinrank (Eqv D.numberFieldEqOne Γ) W) = SiegelModularVarieties.fixedFieldMemIcc (subgroupInProof_5 _ _ M) (mvPolynomialPolynomial_3 e τ '' W) := fun W w =>
+  have s2 : ∀ W ⊆ hermitianDomain D μ₀, inrBound (upperLeftSiegelDomain _ _) (co M) (mvPolynomialPolynomial_3 e τ) (OptimalSubvarieties.hull (Eqv D.numberFieldEqOne Γ) W) = SiegelModularVarieties.fixedFieldMemIcc (subgroupInProof_5 _ _ M) (mvPolynomialPolynomial_3 e τ '' W) := fun W w =>
     (Set.ext fun T => and_congr_right fun _ => ⟨fun ⟨μ', ⟨μ, q, k⟩, t, t0, t1⟩ => by
       obtain ⟨γ, o, rfl⟩ := eqvIffCast_2.1 k
       obtain ⟨s, s0, s1⟩ := (sep μ (w q) _ (i γ o μ (w q))).2 ⟨γ, o, rfl⟩

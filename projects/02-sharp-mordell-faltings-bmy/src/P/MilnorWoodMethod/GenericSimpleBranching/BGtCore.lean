@@ -5,9 +5,9 @@ noncomputable section
 namespace Arithmetic.MilnorWood.MarkedCurves.CardNatAbsCondition
 
 open Set Filter Topology Metric
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
 
 namespace bGtCore_2
@@ -31,13 +31,13 @@ theorem hcontMetric {g n N : ℕ} {e : ℤ} {M M₁ D : ℂ → CellData ℂ g n
     exact hiso s (hs.trans_le (min_le_left _ _))
 
 theorem effectiveForm_17 {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {β β' : X → ℝ}
-    (h : U.EffectiveFormImpl β) (he : ∀ x ∈ U.Ω, β x = β' x) : U.EffectiveFormImpl β' := by
+    (h : U.IsEffective β) (he : ∀ x ∈ U.Ω, β x = β' x) : U.IsEffective β' := by
   obtain ⟨k, hk, f, ⟨h1, h2, c, h3⟩, h0⟩ := h
   exact ⟨k, hk, f, ⟨h1, h2, c, fun x hx => by
     simpa only [Pi.smul_apply, he x hx] using h3 x hx⟩, h0⟩
 
 theorem effectiveForm_16 {X : Type} [TopologicalSpace X] {U : SpaceMvPolynomialIsCoveringMapOnData X 0} (hU : U.IsConnectedCondition)
-    (β : X → ℝ) : U.EffectiveFormImpl β := by
+    (β : X → ℝ) : U.IsEffective β := by
   obtain ⟨x₀, hx₀⟩ := hU.2.nonempty
   have hf : U.Ω.Finite := (hU.1.2.2.2 0).subset fun x hx => ⟨hx, Subsingleton.elim _ _⟩
   obtain ⟨c, hc⟩ := (hf.image fun x => Real.exp (-β x)).bddAbove
@@ -60,7 +60,7 @@ theorem mIdentity_35 {g n : ℕ} {M M' : CellData ℂ g n} (hg : M.cardLeDistBou
     funext j
     ext m
     have := he (Sum.inl (j, m + j))
-    simpa [CellData.evalIdentity_2, GenusImpl.MvPolynomialPolynomialConstBallData.c] using this
+    simpa [CellData.evalIdentity_2, PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.c] using this
   have hvImpl : v = v' := by
     funext i j
     exact he (Sum.inr (i, j))
@@ -75,7 +75,7 @@ theorem expBoundDvdSmall {g n : ℕ} (p : CardCarrier n) (hp : p ∈ (rangeIccIn
   rw [Finset.mem_filter] at hp
   obtain ⟨hp, hw⟩ := hp
   rcases p with ⟨j, w⟩ | ⟨i, j⟩
-  · rw [rangeIccInProof, Finset.inl_mem_disjSum, GenusImpl.rangeIccInProof, Finset.mem_product, Finset.mem_Icc] at hp
+  · rw [rangeIccInProof, Finset.inl_mem_disjSum, PointedCurveNormalForms.rangeIccInProof, Finset.mem_product, Finset.mem_Icc] at hp
     simp only [CardCarrier.expBound, Sum.elim_inl] at hw ⊢
     have hw2Impl : w ≤ (((4 * g + 2) ^ 2 : ℕ) : ℤ) := by push_cast; exact hp.2.2
     have := Int.toNat_le.2 hw2Impl
@@ -92,7 +92,7 @@ theorem bGtCore_2 : ContainsSpecialLinearCondition_16 := by
   obtain ⟨x₀, hx₀⟩ := hU.2.nonempty
   let M' : X → CellData ℂ g n := fun x => if x ∈ U.Ω then M x else M x₀
   have hM' : ∀ x ∈ U.Ω, M' x = M x := fun x hx => by simp [M', hx]
-  have hallImpl : ∀ x, (M' x).IsFormImpl S₀ ∧ IsIntegrallyClosed (M' x).ring := fun x => by
+  have hallImpl : ∀ x, (M' x).IsNormalForm S₀ ∧ IsIntegrallyClosed (M' x).ring := fun x => by
     by_cases hx : x ∈ U.Ω
     · rw [hM' x hx]; exact hform x hx
     · have e : M' x = M x₀ := by simp [M', hx]
@@ -119,7 +119,7 @@ theorem bGtCore_2 : ContainsSpecialLinearCondition_16 := by
       by_contra! h0
       obtain ⟨h1, h2, -⟩ := coreInProof_3.constantInProof ℂ g (M x).toMvPolynomialPolynomialConstBallData hg hvImpl
       refine h1 (h2 (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)) hn fun p hp => ?_) hi
-      simp only [GenusImpl.icc_3, Finset.mem_product, Finset.mem_Icc] at hp
+      simp only [PointedCurveNormalForms.icc_3, Finset.mem_product, Finset.mem_Icc] at hp
       have := h0 (Sum.inl p) (Finset.mem_filter.2 ⟨Finset.inl_mem_disjSum.2
         (Finset.mem_product.2 ⟨Finset.mem_range.2 (by omega), Finset.mem_Icc.2 ⟨by omega, hp.2.2⟩⟩),
         by simp only [CardCarrier.expBound, Sum.elim_inl]; omega⟩)

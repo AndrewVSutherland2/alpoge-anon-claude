@@ -7,7 +7,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PowIff
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2
 
 open NumberField IsDedekindDomain
 
@@ -76,4 +76,4 @@ theorem galIdentity_3 (φ : Gal(M/ℚ) → ℂ) (v : HeightOneSpectrum (𝓞 ℚ
   rw [hSmoothHypersurfacesEqIdx c]
   ring
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2

@@ -30,9 +30,9 @@ theorem expIdentity_16 {φ : Matrix (Fin n) (Fin m) ℝ} {M : FlipCondition m �
     (continuous_id.matrix_mul continuous_const) using 1
   exacts [funext fun s => by simp [p], rfl]
 
-theorem addEqSub {Φ : Matrix (Fin n) (Fin m) ℝ} (h : J ∈ pts L) (h' : J' ∈ pts L') (inj : Function.Injective Φ.mulVec)
+theorem addEqSub {Φ : Matrix (Fin n) (Fin m) ℝ} (h : J ∈ periodPoints L) (h' : J' ∈ periodPoints L') (inj : Function.Injective Φ.mulVec)
     (hr : ∀ x, Φ * ad L' ℝ x = ad L ℝ (Φ *ᵥ x) * Φ) (z : ad L ℝ (J - Φ *ᵥ J') * Φ = 0) {q : ℝ} (q0 : 0 < q)
-    (k : Φᵀ * isKillingDistinct L ℝ * Φ = q • isKillingDistinct L' ℝ) {V : Submodule ℝ (MatrixMvPolynomialCondition n ℝ)} (powIdentity_6 : ∀ x, x ∈ V ↔ ∃ y, Φ *ᵥ y = x) :
+    (k : Φᵀ * killingMatrix L ℝ * Φ = q • killingMatrix L' ℝ) {V : Submodule ℝ (MatrixMvPolynomialCondition n ℝ)} (powIdentity_6 : ∀ x, x ∈ V ↔ ∃ y, Φ *ᵥ y = x) :
     (fun y => J + Φ *ᵥ (y - J')) '' hermitianDomain L' J' = {x ∈ hermitianDomain L J | x - J ∈ V} := by
   have hb : ∀ x y, Φ *ᵥ ad L' ℝ x *ᵥ y = ad L ℝ (Φ *ᵥ x) *ᵥ Φ *ᵥ y := fun x y => by rw [mulVec_mulVec, hr, mulVec_mulVec]
   have z' : ∀ x, ad L ℝ (Φ *ᵥ x) *ᵥ (J - Φ *ᵥ J') = 0 := fun x => by rw [mulVecDotProductEq, mulVec_mulVec, z, zero_mulVec, neg_zero]
@@ -70,11 +70,11 @@ theorem addEqSub {Φ : Matrix (Fin n) (Fin m) ℝ} (h : J ∈ pts L) (h' : J' �
     simp only [sub_mulVec, add_mulVec, one_mulVec, mulVec_add, mulVec_sub, hb, hw] at s t ⊢
     linear_combination (norm := module) s + (2 : ℝ) • t
 
-theorem mulVecDotProductEq_14 (σ : valuationSubringArithmeticAction) (x y : MatrixMvPolynomialCondition n ℂ) : S σ x ⬝ᵥ isKillingDistinct L ℂ *ᵥ S σ y = σ (x ⬝ᵥ isKillingDistinct L ℂ *ᵥ y) :=
-  show (σ ∘ x) ⬝ᵥ isKillingDistinct L ℂ *ᵥ (σ ∘ y) = _ by simp [isKillingDistinct, mulVec, dotProduct]
-theorem comapIdentityIdentity_13 (x y : MatrixMvPolynomialCondition n ℝ) : ((x ⬝ᵥ isKillingDistinct L ℝ *ᵥ y : ℝ) : ℂ) = comapIdentity x ⬝ᵥ isKillingDistinct L ℂ *ᵥ comapIdentity y := by simp [comapIdentity, isKillingDistinct, mulVec, dotProduct]
+theorem mulVecDotProductEq_14 (σ : valuationSubringArithmeticAction) (x y : MatrixMvPolynomialCondition n ℂ) : S σ x ⬝ᵥ killingMatrix L ℂ *ᵥ S σ y = σ (x ⬝ᵥ killingMatrix L ℂ *ᵥ y) :=
+  show (σ ∘ x) ⬝ᵥ killingMatrix L ℂ *ᵥ (σ ∘ y) = _ by simp [killingMatrix, mulVec, dotProduct]
+theorem comapIdentityIdentity_13 (x y : MatrixMvPolynomialCondition n ℝ) : ((x ⬝ᵥ killingMatrix L ℝ *ᵥ y : ℝ) : ℂ) = comapIdentity x ⬝ᵥ killingMatrix L ℂ *ᵥ comapIdentity y := by simp [comapIdentity, killingMatrix, mulVec, dotProduct]
 theorem matrixIdentity_3 (P : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤) {φ : Matrix (Fin n) (Fin m) ℤ} (inj : Function.Injective (matrixInProof_49 φ).mulVec)
-    (hm : ∀ x y, matrixInProof_49 φ *ᵥ B L' x y = B L (matrixInProof_49 φ *ᵥ x) (matrixInProof_49 φ *ᵥ y)) : ∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * isKillingDistinct L ℝ * matrixInProof_65 φ = q • isKillingDistinct L' ℝ := by
+    (hm : ∀ x y, matrixInProof_49 φ *ᵥ B L' x y = B L (matrixInProof_49 φ *ᵥ x) (matrixInProof_49 φ *ᵥ y)) : ∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * killingMatrix L ℝ * matrixInProof_65 φ = q • killingMatrix L' ℝ := by
   have t := triImpl P
   let o : Fin r := ⟨0, P.aevalIff_3.2⟩
   have hf : B L' (B L' (P.e o) (P.f o)) (P.f o) = -(2 : ℂ) • P.f o := by rw [t.relIndexIdentity, t.two]; simp
@@ -84,8 +84,8 @@ theorem matrixIdentity_3 (P : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤
   obtain ⟨q, q0, hq⟩ : ∃ q : ℚ, 0 < q ∧ (q : ℂ) * (N' + 4 : ℕ) = (N + 4 : ℕ) := ⟨(N + 4 : ℕ) / (N' + 4 : ℕ), by positivity, by
     rw [Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast, div_mul_cancel₀ _ (Nat.cast_ne_zero.2 (Nat.succ_ne_zero _))]⟩
   obtain ⟨β, hβ⟩ : ∃ β : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] ℂ, ∀ x y,
-      β x y = (matrixInProof_49 φ *ᵥ x) ⬝ᵥ isKillingDistinct L ℂ *ᵥ matrixInProof_49 φ *ᵥ y - q * x ⬝ᵥ isKillingDistinct L' ℂ *ᵥ y :=
-    ⟨toBilin' ((matrixInProof_49 φ)ᵀ * isKillingDistinct L ℂ * matrixInProof_49 φ - (q : ℂ) • isKillingDistinct L' ℂ), fun x y => by
+      β x y = (matrixInProof_49 φ *ᵥ x) ⬝ᵥ killingMatrix L ℂ *ᵥ matrixInProof_49 φ *ᵥ y - q * x ⬝ᵥ killingMatrix L' ℂ *ᵥ y :=
+    ⟨toBilin' ((matrixInProof_49 φ)ᵀ * killingMatrix L ℂ * matrixInProof_49 φ - (q : ℂ) • killingMatrix L' ℂ), fun x y => by
       rw [toBilin'_apply', sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, ← mulVec_mulVec, ← mulVec_mulVec,
         dotProduct_mulVec x, vecMul_transpose, smul_eq_mul]⟩
   have := diagonalEqZero (β := β) (fun x u v => by rw [hβ, hβ, hm, hm, fderivIdentityEvalEq, fderivIdentityEvalEq, fderivIdentityEvalEq, fderivIdentityEvalEq, vecMulTransposeDotProductMulVecEq, vecMulTransposeDotProductMulVecEq]; ring) P
@@ -133,10 +133,10 @@ theorem existsMatrixMatrix_4 (s : Lie.Sub L (integralBound U)) : ∃ (m : ℕ) (
       exact (Submodule.smul_mem_iff _ (Int.cast_ne_zero.2 e0)).1 ⟨adjoinEqA z, (mulIdentity_14 φ z).symm.trans y2⟩) u
     exact congrArg _ (k x)
 
-theorem fullEqMatrix (h : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A U) : ∃ (m : ℕ) (L' : LieLattice m) (φ : Matrix (Fin n) (Fin m) ℤ), ∃ J' ∈ pts L',
+theorem fullEqMatrix (h : J ∈ periodPoints L) (P : IntermediateFieldMatrixSubmoduleData L J E A U) : ∃ (m : ℕ) (L' : LieLattice m) (φ : Matrix (Fin n) (Fin m) ℤ), ∃ J' ∈ periodPoints L',
     (RankMatrixCondition L L' φ ∧ ad L ℝ (J - matrixInProof_65 φ *ᵥ J') * matrixInProof_65 φ = 0 ∧ (∀ x, zeroLocusGt x ∈ U ↔ ∃ y, x = φ *ᵥ y) ∧
       (fun y => J + matrixInProof_65 φ *ᵥ (y - J')) '' hermitianDomain L' J' = {x ∈ hermitianDomain L J | x - J ∈ submoduleInProof_2 U} ∧
-      (∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * isKillingDistinct L ℝ * matrixInProof_65 φ = q • isKillingDistinct L' ℝ) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤, P'.μ = P.μ ∧ (P.FullImpl → P'.FullImpl)) ∧
+      (∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * killingMatrix L ℝ * matrixInProof_65 φ = q • killingMatrix L' ℝ) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤, P'.μ = P.μ ∧ (P.ConjugatesCommute → P'.ConjugatesCommute)) ∧
     Function.Injective (matrixInProof_49 φ).mulVec ∧ (∀ x y, matrixInProof_49 φ *ᵥ B L' x y = B L (matrixInProof_49 φ *ᵥ x) (matrixInProof_49 φ *ᵥ y)) ∧
       (∀ y, matrixInProof_49 φ *ᵥ B L' (comapIdentity J') y = B L (comapIdentity J) (matrixInProof_49 φ *ᵥ y)) ∧ ∀ v, v ∈ integralBound U ↔ ∃ x, matrixInProof_49 φ *ᵥ x = v := by
   have t := triImpl P
@@ -146,9 +146,9 @@ theorem fullEqMatrix (h : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData
   have matrixCons : ∀ w ∈ integralBound U, B L (comapIdentity J) w ∈ integralBound U := fun w a => (gen P (aevalEqPolynomial s s (comapIdentity J)) (fun σ i => ⟨toSubmoduleInProof_2 σ i,
     Submodule.mem_comap.2 (by rw [torsionPoints]; exact Submodule.smul_mem _ _ (toSubmoduleInProof_2 σ i))⟩) a).2
   have cenImpl : ∀ w ∈ integralBound U, (∀ x ∈ integralBound U, B L w x = 0) → w = 0 := fun w a b => mulEqZero h (integralBoundMembership_3 cjImpl) matrixCons w a fun x c => by
-    have k : ∀ x ∈ integralBound U, ∀ y, toBilin' (isKillingDistinct L ℂ) w (B L x y) = 0 := fun x c y => by
+    have k : ∀ x ∈ integralBound U, ∀ y, toBilin' (killingMatrix L ℂ) w (B L x y) = 0 := fun x c y => by
       rw [toBilin'_apply', fderivIdentityEvalEq, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← fderivIdentityEvalEq, evalEqCoeff_2, b x c, neg_zero, zero_dotProduct]
-    refine (toBilin'_apply' _ _ _).symm.trans (gen P (W := integralBound U ⊓ LinearMap.ker (toBilin' (isKillingDistinct L ℂ) w))
+    refine (toBilin'_apply' _ _ _).symm.trans (gen P (W := integralBound U ⊓ LinearMap.ker (toBilin' (killingMatrix L ℂ) w))
       (fun u d v e => ⟨s u d.1 v e.1, k u d.1 v⟩) (fun σ i => ⟨toSubmoduleInProof_2 σ i, ?_⟩) c).2
     have := k _ (integralBoundMembership_3 σ _ (submoduleLeIntegralBound P (submoduleMembership_11 (submoduleMembership_5 i) (submoduleMembership_9 i)))) (S σ (P.e i))
     rw [← mulVecDotProductEq_2, t.evalIdentity_22, mapMulMulVecEq, map_smul, map_ofNat] at this
@@ -160,7 +160,7 @@ theorem fullEqMatrix (h : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData
   obtain ⟨J', hJImpl⟩ := isNonarchimedeanIff ((natAddEqAppend cjImpl u).trans (congrArg ψ (sub_eq_zero.1 (cenImpl _ (sub_mem (integralBoundMembership_3 cjImpl u u1) u1) fun x a => by
     rw [map_sub, LinearMap.sub_apply, ← primrecGtUnpair x a, ← xIdentity_31 x, ← mulVecDotProductEq_2, ← primrecGtUnpair _ (integralBoundMembership_3 cjImpl x a), mulVecDotProductEq_2, comapIdentityIdentity_9, sub_self]))))
   have hj : ∀ y, matrixInProof_49 φ *ᵥ B L' (comapIdentity J') y = B L (comapIdentity J) (matrixInProof_49 φ *ᵥ y) := fun y => by rw [hm, hJImpl, natAddIdentity_2 u u1, primrecGtUnpair _ (mU y)]
-  have h' : J' ∈ pts L' := jMemPts {()} (Θ := fun _ => matrixInProof_49 φ) h (fun _ _ _ => star_intCast _) (fun _ => hm) (fun _ => hj)
+  have h' : J' ∈ periodPoints L' := jMemPts {()} (Θ := fun _ => matrixInProof_49 φ) h (fun _ _ _ => star_intCast _) (fun _ => hm) (fun _ => hj)
     (fun x a => inj ((a _ (Finset.mem_singleton_self _)).trans (mulVec_zero _).symm)) fun x a => inj ((cenImpl _ (mU x) fun v b => by
       rw [← natAddIdentity_2 v b, ← hm, a, mulVec_zero]).trans (mulVec_zero _).symm)
   have be : ∀ σ i, matrixInProof_49 φ *ᵥ S σ (ψ (P.e i)) = S σ (P.e i) := fun σ i => by rw [natAddEqAppend, natAddIdentity_2 _ (toSubmoduleInProof_2 σ i)]

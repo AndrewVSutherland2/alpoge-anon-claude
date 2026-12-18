@@ -47,7 +47,7 @@ theorem aevalIdentity_40 {K : Type} [Field K] [CharZero K] {N : ℕ} {e : Fin N 
   rw [this] at hf
   exact (Submodule.mem_bot ℚ).mp hf
 
-theorem rec {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : NumberFieldFinrankCondition_27 G) (s n L : ℕ) (P : SubmoduleLogEtaleCoordinatesRegData n)
+theorem rec {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : NumberFieldFinrankCondition_27 G) (s n L : ℕ) (P : SubmoduleLogEtaleCoordinatesRegData n)
     (hP : P.CardNatAbsCondition s) (hs : L ≤ s) :
     ∀ (N k : ℕ) (e : Fin N → P.B.K), k + N ≤ s → P.B.FamImpl (G^[k] s) e →
       ∀ f ∈ isUnitGtElim e, f ≠ 0 → (∀ i, P.SmoothMatrixMembershipCondition 1 (P.y i * f)) →
@@ -61,7 +61,7 @@ theorem rec {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : NumberFieldFinra
   | succ N ih =>
     intro k e hk he f hf h0 aevalElim_16
     by_cases hA : ∃ l, ¬ P.CharZeroIsHomogeneousCondition L (e l)
-    · have hst : s ≤ G^[k] s := hG.bLePow k s
+    · have hst : s ≤ G^[k] s := hG.le_iterate k s
       obtain ⟨e', heImpl, hsub, hspanImpl⟩ :=
         hS (G^[k] s) n L N P e (sizeBound_2 P hst hP) he (hs.trans hst) hA
       have he'' : P.B.FamImpl (G^[k + 1] s) e' := by
@@ -75,7 +75,7 @@ theorem rec {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : NumberFieldFinra
     · push Not at hA
       obtain ⟨l, hl⟩ := aevalIdentity_40 hf h0
       exact ⟨e l, Submodule.subset_span ⟨l, rfl⟩, hl,
-        algOfSize (hG.powLeSize (by omega) le_rfl) (he.2 l), hA l⟩
+        algOfSize (hG.iterate_mono (by omega) le_rfl) (he.2 l), hA l⟩
 
 end recInProof_13
 
@@ -85,7 +85,7 @@ theorem recInProof_13 : LogConditionLiftCondition_4 := by
     recInProof_13.rec hJImpl.1 hS s n L P hP hL N 0 e (by simpa using he.1)
       (by simpa using he) f hf h0 aevalElim_16
   refine ⟨b, hb, hb0Impl, recInProof_13.algOfSize ?_ hbs, hba⟩
-  have h1 : s ≤ G^[99] s := hJImpl.1.bLePow 99 s
-  exact (hJImpl.1.powLeSize h1 le_rfl).trans (hJImpl.2 s)
+  have h1 : s ≤ G^[99] s := hJImpl.1.le_iterate 99 s
+  exact (hJImpl.1.iterate_mono h1 le_rfl).trans (hJImpl.2 s)
 
 end Arithmetic.MilnorWood.Cone

@@ -367,7 +367,7 @@ private theorem expBound_8 {g n d : ℕ} {Y N L S T FS s c : ℝ} (hY : 0 ≤ Y)
     (hupImpl : FS ≤ (1 / 2 ^ (2 * (g + 1)) : ℝ) * S + (L + s)) (realInProof_179 : (n : ℝ) * (g + 2) ≤ 2 ^ (2 * (g + 1)))
     (hs : 0 ≤ s) (hC : 2 * ((d : ℝ) * (n + 1) + s) ≤ c) :
     Y ≤ (1 + 1 / (g + 1 : ℝ)) * (N + L) + c := by
-  have differentiableOnEqExp : Real.log (n + 1) ≤ n + 1 := (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
+  have argumentInProof_397 : Real.log (n + 1) ≤ n + 1 := (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   set α : ℝ := 1 / 2 ^ (2 * (g + 1)) with hLogIdentity_17
   have hα0 : 0 ≤ α := by positivity
   have hPowBound_88 : α * n ≤ 1 / (g + 2) := by
@@ -385,7 +385,7 @@ private theorem expBound_8 {g n d : ℕ} {Y N L S T FS s c : ℝ} (hY : 0 ≤ Y)
       ring
     rw [hidImpl]
     exact mul_le_mul_of_nonneg_left hAddIdentity_21 (by positivity)
-  have hFinrankLeFactorial : (d : ℝ) * Real.log (n + 1) ≤ d * (n + 1) := mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg d)
+  have hFinrankLeFactorial : (d : ℝ) * Real.log (n + 1) ≤ d * (n + 1) := mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg d)
   have h2 : (1 + 1 / (g + 1 : ℝ)) * K ≤ c := by
     have hCardEqBy_11 : 1 / (g + 1 : ℝ) ≤ 1 := by
       rw [div_le_one (by positivity)]

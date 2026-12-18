@@ -26,13 +26,13 @@ private theorem sumLeOne_9 (y : V → EuclideanPlane) (m : ℕ) (s : LeadInlCarr
   exact (normLeSum_3 y s.1).trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
 
 private theorem logBound_172 {M B φ D n₁ ν C σ a κ : ℝ} (hM : 0 < M) (extInProof_2 : M ≤ B)
-    (hφ : φ * M ≤ D * B) (hConstantCoeffEqZero : 0 ≤ φ) (hn : 0 ≤ n₁) (hν : 1 ≤ ν) (hσ : 0 ≤ σ)
+    (hφ : φ * M ≤ D * B) (argumentInProof_407 : 0 ≤ φ) (hn : 0 ≤ n₁) (hν : 1 ≤ ν) (hσ : 0 ≤ σ)
     (hm : |C| * D * n₁ + σ ≤ ((1 - κ) * σ - a) * M) :
     ν * B * a + C * (φ * (ν * n₁)) + σ ≤ (1 - κ) * (ν * B) * σ := by
   have hB : 0 ≤ B := hM.le.trans extInProof_2
   have realInProof_32 : 0 ≤ ν := by linarith
   refine le_of_mul_le_mul_right ?_ hM
-  nlinarith [mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self C) hφ (mul_nonneg hConstantCoeffEqZero hM.le)
+  nlinarith [mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self C) hφ (mul_nonneg argumentInProof_407 hM.le)
     (abs_nonneg C)) (mul_nonneg realInProof_32 hn), mul_le_mul_of_nonneg_left hm (mul_nonneg realInProof_32 hB),
     mul_le_mul_of_nonneg_left extInProof_2 hσ, mul_le_mul_of_nonneg_left hν (mul_nonneg hσ hB)]
 
@@ -93,7 +93,7 @@ theorem logBound_135 (C : LiouvilleFlatCertificate) [Nonempty V] {T : (∀ v, Ev
   obtain ⟨r, measureInProof_22, hDivPosIdentity_3, hcov⟩ := IntegralFlatTheory.spaceNeZero h0 y hR hc (isCompactLeAdd C L δ)
     (fun G hG => intermediateFieldAdjoin_53 G (by linarith [hiso G hG.1 hG.2])) (s := C.F.val (labelledTensor T y) - 2 * ε)
     (fun G hG => by linarith [hiso G hG.1 hG.2]) m
-  obtain ⟨ν, hCardEqBy_58, hPowEqRpowPosOfPos_5, hZModIdentity_19, differentiableOnEqExp⟩ :=
+  obtain ⟨ν, hCardEqBy_58, hPowEqRpowPosOfPos_5, hZModIdentity_19, argumentInProof_397⟩ :=
     IntegralFlatTheory.logStrictBound (Flat.Vleft (IntegralFlatTheory.flatInProof_3 y m)) hε hDivPosIdentity_3 r
   obtain ⟨a, ha, hIntegral_6⟩ := hcov ν hCardEqBy_58
   obtain ⟨i₀, -⟩ := hIntegral_6 C.F ⟨C.mem, fun l _ => by linarith⟩
@@ -108,14 +108,14 @@ theorem logBound_135 (C : LiouvilleFlatCertificate) [Nonempty V] {T : (∀ v, Ev
       (Fintype.card V : ℝ) ^ 2 * ((m : ℝ) + 1) ^ Fintype.card V := by
     exact_mod_cast cardBound_42 m
   obtain ⟨H, hH⟩ := IntegralFlatTheory.existsPolynomial_2 (C.homogeneous _ C.mem) hT h0 y hh hR hS hU hValueNonneg_21.le
-    (Set.Ioo_subset_Icc_self hκ) (fun i => (ha i).1) ht.le differentiableOnEqExp
+    (Set.Ioo_subset_Icc_self hκ) (fun i => (ha i).1) ht.le argumentInProof_397
     (logBound_172 (C := K₀) (n₁ := IntegralFlatTheory.logCard_10 EvalElimCondition Wo) (a := h + Real.log R) (by positivity)
       (le_self_pow₀ hM Fintype.card_pos.ne') hφ (by positivity) (by linarith) onePoint_30 hσ (by linarith))
   have h1 : Real.log (Fintype.card (Fin r)) ≤ Real.log (ν + 1) := by
     rw [Fintype.card_fin]
     exact Real.log_le_log (by exact_mod_cast i₀.pos) (by exact_mod_cast hZModIdentity_19.trans ν.le_succ)
   refine mulLeMax_7 htdef hM (by positivity) (by linarith) (by positivity) onePoint_30 (one_le_pow₀ hM)
-    hε (by linarith) hf hφ ((mul_le_mul_of_nonneg_left h1 (vleftNonneg _)).trans (differentiableOnEqExp ν le_rfl))
+    hε (by linarith) hf hφ ((mul_le_mul_of_nonneg_left h1 (vleftNonneg _)).trans (argumentInProof_397 ν le_rfl))
     (hK _ _ _ _ H S (by exact Integral.sumMemSubmodule fun i =>
                 let ⟨_, _, hθ, e⟩ := (ha i).1; e ▸ integralInProof_10 hT hθ)
       (by exact (MaxCondition.subInProof_44 a i₀).finrankBound.lamNeZero (ha i₀).2)

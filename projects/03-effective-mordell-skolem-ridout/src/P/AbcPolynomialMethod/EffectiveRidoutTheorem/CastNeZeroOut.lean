@@ -31,24 +31,24 @@ theorem isWeightedHomogeneous_26 {σ R : Type} [CommSemiring R] {w : σ → ℝ}
     {φ : MvPolynomial σ R} (h : φ.IsWeightedHomogeneous w m) (e : m = m') : φ.IsWeightedHomogeneous w m' :=
   e ▸ h
 
-theorem arithmeticIdentity_35 (a b : ℕ) (i : Fin 2) : arithmeticRoth_51 a b i = (Arithmetic.Roth.wt a b i : ℝ) := by
-  fin_cases i <;> simp [arithmeticRoth_51, Arithmetic.Roth.wt]
+theorem arithmeticIdentity_35 (a b : ℕ) (i : Fin 2) : wtReal a b i = (Arithmetic.Roth.wt a b i : ℝ) := by
+  fin_cases i <;> simp [wtReal, Arithmetic.Roth.wt]
 
 theorem mulEqArithmetic (p : ℕ) [Fact p.Prime] (a b : ℕ) (i : Fin 2) :
-    arithmeticRoth_51 a b i * natDegreeBound p (comapIffValuation i 0) = (Arithmetic.Roth.wt a b i : ℝ) / p := by
+    wtReal a b i * natDegreeBound p (comapIffValuation i 0) = (Arithmetic.Roth.wt a b i : ℝ) / p := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have hd : natDegreeBound p (comapIffValuation i 0) = (p : ℝ) ^ (0 + 1) / (p : ℝ) ^ 2 := rfl
   rw [hd, zero_add, pow_one, arithmeticIdentity_35]
   field_simp <;> ring
 
 theorem mulEqArithmetic_2 (p : ℕ) [Fact p.Prime] (a b : ℕ) (i : Fin 2) :
-    arithmeticRoth_51 a b i * natDegreeBound p (comapIffValuation i 1) = (Arithmetic.Roth.wt a b i : ℝ) := by
+    wtReal a b i * natDegreeBound p (comapIffValuation i 1) = (Arithmetic.Roth.wt a b i : ℝ) := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have hd : natDegreeBound p (comapIffValuation i 1) = (p : ℝ) ^ 2 / (p : ℝ) ^ 2 := rfl
   rw [hd, div_self (pow_ne_zero 2 hp), mul_one, arithmeticIdentity_35]
 
 theorem finsuppIdentity_111 (p : ℕ) [Fact p.Prime] (a b : ℕ) (m : Fin 2 →₀ ℕ) :
-    Finsupp.weight (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) (m.mapDomain fun i => comapIffValuation i 0) =
+    Finsupp.weight (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) (m.mapDomain fun i => comapIffValuation i 0) =
       (Finsupp.weight (Arithmetic.Roth.wt a b) m : ℝ) / p := by
   refine Finsupp.induction_linear m ?_ ?_ ?_
   · simp
@@ -56,7 +56,7 @@ theorem finsuppIdentity_111 (p : ℕ) [Fact p.Prime] (a b : ℕ) (m : Fin 2 →�
     rw [Finsupp.mapDomain_add, map_add, map_add, hf, hg, Nat.cast_add, add_div]
   · intro i k
     rw [Finsupp.mapDomain_single, Finsupp.weight_single, Finsupp.weight_single]
-    have h : arithmeticRoth_51 a b (comapIffValuation i 0).1.1 * natDegreeBound p (comapIffValuation i 0) = (Arithmetic.Roth.wt a b i : ℝ) / p :=
+    have h : wtReal a b (comapIffValuation i 0).1.1 * natDegreeBound p (comapIffValuation i 0) = (Arithmetic.Roth.wt a b i : ℝ) / p :=
       mulEqArithmetic p a b i
     simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_mul]
     rw [h]
@@ -64,7 +64,7 @@ theorem finsuppIdentity_111 (p : ℕ) [Fact p.Prime] (a b : ℕ) (m : Fin 2 →�
 
 theorem isWeightedHomogeneousGtMul {p : ℕ} [Fact p.Prime] (a b e : ℕ) {f : intermediateFieldFrame p}
     (hf : f.IsWeightedHomogeneous (Arithmetic.Roth.wt a b) e) :
-    (lo p f).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) ((e : ℝ) / p) := by
+    (lo p f).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) ((e : ℝ) / p) := by
   classical
   rw [f.as_sum, map_sum]
   refine sumMemIsWeightedHomogeneous_2 _ _ fun m hm => ?_
@@ -73,29 +73,29 @@ theorem isWeightedHomogeneousGtMul {p : ℕ} [Fact p.Prime] (a b e : ℕ) {f : i
   rw [finsuppIdentity_111, hf (mem_support_iff.1 hm)]
 
 theorem isWeightedHomogeneousGtAdd_2 (p : ℕ) [Fact p.Prime] (a b : ℕ) :
-    (arithmeticRoth p a b).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) ((a : ℝ) + b) := by
+    (wittCrossTerm p a b).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) ((a : ℝ) + b) := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  have t1 := ((isWeightedHomogeneous_C (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) (b : intermediateFieldAlgebraicClosure p)).mul
-    ((isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) (comapIffValuation 1 0)).pow p)).mul
-    (isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) (comapIffValuation 0 1))
-  have t2 := ((isWeightedHomogeneous_C (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) (a : intermediateFieldAlgebraicClosure p)).mul
-    ((isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) (comapIffValuation 0 0)).pow p)).mul
-    (isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) (comapIffValuation 1 1))
+  have t1 := ((isWeightedHomogeneous_C (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) (b : intermediateFieldAlgebraicClosure p)).mul
+    ((isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) (comapIffValuation 1 0)).pow p)).mul
+    (isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) (comapIffValuation 0 1))
+  have t2 := ((isWeightedHomogeneous_C (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) (a : intermediateFieldAlgebraicClosure p)).mul
+    ((isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) (comapIffValuation 0 0)).pow p)).mul
+    (isWeightedHomogeneous_X (intermediateFieldAlgebraicClosure p) (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) (comapIffValuation 1 1))
   have h0 : (Arithmetic.Roth.wt a b 0 : ℝ) = a := by simp [Arithmetic.Roth.wt]
   have h1 : (Arithmetic.Roth.wt a b 1 : ℝ) = b := by simp [Arithmetic.Roth.wt]
-  have e1 : (0 : ℝ) + p • (arithmeticRoth_51 a b 1 * natDegreeBound p (comapIffValuation 1 0)) + arithmeticRoth_51 a b 0 * natDegreeBound p (comapIffValuation 0 1) = a + b := by
+  have e1 : (0 : ℝ) + p • (wtReal a b 1 * natDegreeBound p (comapIffValuation 1 0)) + wtReal a b 0 * natDegreeBound p (comapIffValuation 0 1) = a + b := by
     rw [mulEqArithmetic, mulEqArithmetic_2, nsmul_eq_mul, h0, h1]
     field_simp <;> ring
-  have e2 : (0 : ℝ) + p • (arithmeticRoth_51 a b 0 * natDegreeBound p (comapIffValuation 0 0)) + arithmeticRoth_51 a b 1 * natDegreeBound p (comapIffValuation 1 1) = a + b := by
+  have e2 : (0 : ℝ) + p • (wtReal a b 0 * natDegreeBound p (comapIffValuation 0 0)) + wtReal a b 1 * natDegreeBound p (comapIffValuation 1 1) = a + b := by
     rw [mulEqArithmetic, mulEqArithmetic_2, nsmul_eq_mul, h0, h1]
     field_simp <;> ring
-  unfold arithmeticRoth
+  unfold wittCrossTerm
   exact isWeightedHomogeneous (isWeightedHomogeneous_26 t1 e1) (isWeightedHomogeneous_26 t2 e2)
 
 theorem castNeZeroOut_2 : PrimeSupIdentityCondition := by
   intro p _ a b E Q hQ
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  have hh : (supIdentity p a b Q).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v) ((E : ℝ) / p) := by
+  have hh : (supIdentity p a b Q).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v) ((E : ℝ) / p) := by
     rw [supIdentity, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_eq_sum_range]
     refine sumMemIsWeightedHomogeneous_2 _ _ fun j _ => ?_
     by_cases hj : p * (a + b) * j ≤ E

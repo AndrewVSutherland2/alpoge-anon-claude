@@ -16,13 +16,13 @@ noncomputable def subringIdentity (W : DistGtValuationSubringFilterDepth R a b c
 def sqrtBound (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) : Set (ℕ → ℝ) :=
   Set.range fun p : d.σ × ℕ => fun i => d.z p.1 i + p.2 * Real.log (2 * R.J i ^ 2 * R.P₀ i)
 
-theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (coeffEqSupport N))
+theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (castNatSeq N))
     (inlInr : ∀ i, 0 < N i) {m : ℕ} (l : Fin m → d.ι) {w : ℝ} (hw : 0 < w) {r : ℕ} (hr : 0 < r)
     (ht : ∀ k, ∑ β with l β = k, r * w < d.t k) :
     ∃ (u : Fin m → ℕ → ℕ) (pt : ∀ β, W.B (.fin (u β))), (∀ β, (valuationSubringInProof.fin (u β)).SubringLamCondition R ∧ (valuationSubringInProof.fin (u β)).depth R = w) ∧
       (∀ i, Pairwise fun β β' => Nat.Coprime (u β i) (u β' i)) ∧ (∀ β i, Squarefree (u β i)) ∧
       (∀ β i, Nat.Coprime (u β i) (N i)) ∧
-      (∃ H : Fin m → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧ ∀ β, ∀ g ∈ H β, g • pt β = pt β) ∧
+      (∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.IsDisjointBlockStabilizerFamily H ∧ ∀ β, ∀ g ∈ H β, g • pt β = pt β) ∧
       ∀ β, dist (pt β) (W.ν _ ((r : ℝ≥0) • subringIdentity W d (l β))) ≤ depthInProof_6 R.n r * r * √W.toConeActMulActionDepthData.z2Impl := by
   obtain ⟨𝒢, hIcoInclusion, hDepGtIdentity, hgood⟩ := W.good (sqrtBound d) (Set.countable_range _)
   obtain ⟨Ps, hPs, hdisj, hoff, hTendstoGtLog⟩ := R.pairwiseGtDisjoint_2 𝒢 hIcoInclusion hDepGtIdentity N hN inlInr m hw
@@ -72,7 +72,7 @@ theorem subringIdentityLeMatrix (W : DistGtValuationSubringFilterDepth R a b c) 
   unfold subringIdentity at this ⊢
   linarith
 
-theorem tNeZMod (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (coeffEqSupport N))
+theorem tNeZMod (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (castNatSeq N))
     (inlInr : ∀ i, 0 < N i) {r : ℕ} (hr : 0 < r) {v : ℝ} (hvImpl : 0 < v) :
     ∃ τ : W.toConeActMulActionDepthData.CharZeroInjectiveCondition, (∀ k i, Nat.Coprime (τ.u k i) (N i)) ∧ τ.m * v ≤ ∑ k, d.t k ∧
       τ.𝔞 = v * (∑ k, idealEqLog (subringIdentity W d k) + depthInProof_6 R.n r * √W.toConeActMulActionDepthData.z2Impl) ∧

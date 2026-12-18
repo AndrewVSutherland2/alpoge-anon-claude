@@ -31,13 +31,13 @@ theorem rangeFilterIdentity_3 (hW : IooCondition) (hA : MeasurableCondition n A)
   simp only [Finset.mul_sum]
   rw [Finset.sum_comm, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
-  obtain ⟨hH, boundedDegree_138⟩ := GeneralPositionImpl.measurableGe hIooIdentity hb j
-  obtain ⟨hP, hPb⟩ := GeneralPositionImpl.measurableGe hIooIdentity hφ j
-  have e := GeneralPositionImpl.measurePrimeIdentity_12 (p := p) (Finset.range n ×ˢ Finset.univ)
+  obtain ⟨hH, boundedDegree_138⟩ := WeightInnerProduct.measurableGe hIooIdentity hb j
+  obtain ⟨hP, hPb⟩ := WeightInnerProduct.measurableGe hIooIdentity hφ j
+  have e := WeightInnerProduct.measurePrimeIdentity_12 (p := p) (Finset.range n ×ˢ Finset.univ)
     (fun q => elimInProof_15 n U A C q.1 q.2) hH boundedDegree_138 hP hPb
     (g := fun q => ZeroFreeHalfPlane.aevalEqRange p (coneInProof_2 q.1 (gam (U q.2)) j))
-    (fun q _ => (GeneralPositionImpl.measurableGe hIooIdentity (measurableConditionGam_2 (n := q.1) hW (hU.1 q.2) (hUI q.2) le_rfl) j).1)
-    (fun q _ => (GeneralPositionImpl.measurableGe hIooIdentity (measurableConditionGam_2 (n := q.1) hW (hU.1 q.2) (hUI q.2) le_rfl) j).2)
+    (fun q _ => (WeightInnerProduct.measurableGe hIooIdentity (measurableConditionGam_2 (n := q.1) hW (hU.1 q.2) (hUI q.2) le_rfl) j).1)
+    (fun q _ => (WeightInnerProduct.measurableGe hIooIdentity (measurableConditionGam_2 (n := q.1) hW (hU.1 q.2) (hUI q.2) le_rfl) j).2)
   trans weightInner p (ZeroFreeHalfPlane.aevalEqRange p (b j)) (ZeroFreeHalfPlane.aevalEqRange p (rangeFilter_4 n U A C j) +
     ∑ q ∈ Finset.range n ×ˢ Finset.univ, elimInProof_15 n U A C q.1 q.2 • ZeroFreeHalfPlane.aevalEqRange p (coneInProof_2 q.1 (gam (U q.2)) j))
   · congr 1

@@ -101,7 +101,7 @@ structure InrInlCondition_4 (d : ℕ) (S : Set (C × C')) : Prop where
   dense : Y.IsDense (denseInProof_5 g q d) (Prod.fst '' S)
   hMap_36 : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d S G
 
-def evalDistinctEqComapSubmodule (U : V (Fin g) →ₗ[ℝ] V (Fin g)) : Set (C × C') := Set.range fun a => (Y.cover.map a, Y'.cover.map (U a))
+def graph (U : V (Fin g) →ₗ[ℝ] V (Fin g)) : Set (C × C') := Set.range fun a => (Y.cover.map a, Y'.cover.map (U a))
 
 end SubgroupRingAutCoverCoverData
 
@@ -111,7 +111,7 @@ def AlgebraicNumbersChartOpensComplex.IsThetaGenEvalIdentityActionData (Y : Subg
   (∃ N : Matrix (Fin g) (Fin g) ℂ, N.det ≠ 0 ∧ ∀ a, Y.cover.map a = F.exp (N *ᵥ mapsToIdentity Y.cover.Ω a)) ∧
     ∀ σ P, (Y.action σ P).xIdentity_2 = CategoryTheory.CategoryStruct.comp (specMapImpl (σ.1 : ℂ →+* ℂ)) P.xIdentity_2
 
-structure AlgebraicNumbersChartOpensComplex.IsFormImpl (Ω N : Matrix (Fin g) (Fin g) ℂ) (T : (ComplexCarrier g → ℝ) ≃ₗ[ℝ] V (Fin g))
+structure AlgebraicNumbersChartOpensComplex.IsSymplecticBasisChange (Ω N : Matrix (Fin g) (Fin g) ℂ) (T : (ComplexCarrier g → ℝ) ≃ₗ[ℝ] V (Fin g))
     (E : Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ) : Prop where
   linear : ∀ x, N *ᵥ mapsToIdentity Ω (T x) = F.period *ᵥ fun i => (x i : ℂ)
   integral : ∀ x : ComplexCarrier g → ℤ, ∃ l, T (fun i => x i) = weierstrassPIdentity l

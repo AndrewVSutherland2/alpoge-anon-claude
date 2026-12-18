@@ -104,7 +104,7 @@ theorem dsimpLogHeight : SubmoduleConditionCondition_33 := by
     rw [hxj] at hH
     exact SubmoduleConditionCondition_33.logHeightLeFinrank_5 H (y j) hH0 (key H hH) s boundedDegree_138
   have hl : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hD0 : 0 ≤ Real.log |(discr F : ℝ)| :=
     Real.log_nonneg (by exact_mod_cast Int.one_le_abs (discr_ne_zero F))
   have e1 : (s : ℝ) * Real.log 2 ≤ s + 1 := by nlinarith [(Nat.cast_nonneg s : (0 : ℝ) ≤ s)]

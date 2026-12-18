@@ -24,7 +24,7 @@ theorem submoduleMatrixGtPolynomial (E : LocalResolutionData L) {ι : Type} [Fin
     (hX : E.LocalResolutionDataCondition X) : IsFixedByStabilizer (fun ω i => X i ω) (E.S.polynomialIdentity (E.spanUniv a q X)) := by
   have hfix : IsFixedByStabilizer (fun ω i => X i ω) (E.spanUniv a q X) := by
     show IsFixedByStabilizer _ (boxSum Finset.univ fun i => E.ℛ.fractionRingAlgebraMap (a i) (q i) (X i))
-    refine ZeroFreeHalfPlane.Field.QuantitativeImpl.IndepHsplitTheory.submoduleMatrixSpan_2 E.w Finset.univ (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) fun i _ => ?_
+    refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IndepHsplitTheory.submoduleMatrixSpan_2 E.w Finset.univ (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) fun i _ => ?_
     have addBoundCls : lamInProof E.w E.sc E.matrixInProof_11 E.B m (a i) :=
       ⟨(hFa i).1, (hFa i).2.1, E.g, E.logBound, E.hMulLeB, (hFa i).2.2.2.1⟩
     have hf := E.ℛ.fix (X i) addBoundCls (hFa i).2.2.2.2 (expIdentityEvalAddMonoidHom_2 E X hX i)

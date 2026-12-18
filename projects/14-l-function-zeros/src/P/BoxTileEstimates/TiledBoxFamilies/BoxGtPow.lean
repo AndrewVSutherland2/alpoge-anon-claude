@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -23,7 +23,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 theorem spanIdentity_139 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_4 σ : Type} [Fintype σ] [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ)
     {Q N : σ → ℕ} [∀ α, NeZero (Q α)] [∀ α, NeZero (N α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ)
     (B' : MixedSampleSpace → Box Q) (Z : MixedSampleSpace → Box N) (h : IsUniformLocal (pairVariables B' Z)) :
-    (subInProof_30 e J u N).Y Z = projFixedByStabilizer Z (boxSum Finset.univ (fun α => (J α).Y fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α) ⊞₂
+    (subInProof_30 e J u N).Y Z = projFixedByStabilizer Z (boxSum Finset.univ (fun α => (J α).Y fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α) ⊞₂
       (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry B') := by
   unfold subInProof_30
   rw [FamImpl.projIdentity_3 _ B' Z h]
@@ -61,10 +61,10 @@ theorem boxGtPow_2 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   have hBZ : IsUniformLocal (pairVariables B' Z) := indepIff.2 ⟨hB', hZImpl, hi⟩
   have hV : IsUniformLocal fun o => zMod_2 (B' o) (Z o) :=
     FamilyOperations.comapGt (boxGtZMod (Q := Q) (N := N)) _ hBZ
-  have hW : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) :=
+  have hW : IsUniformLocal fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) :=
     FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hV
-  have hX : ∀ α, IsUniformLocal fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α := fun α =>
-    volumeIco (X := fun α o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α) hW α
+  have hX : ∀ α, IsUniformLocal fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α := fun α =>
+    volumeIco (X := fun α o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α) hW α
   have hH : ArithmeticProofFramework.ResidueGeometry.H B' ≤ sc.T ^ 2 := by
     rw [logIdentity_4 hB', Fintype.card_pi]
     simp only [ZMod.card]

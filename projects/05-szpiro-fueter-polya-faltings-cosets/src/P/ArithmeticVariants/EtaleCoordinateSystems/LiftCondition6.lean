@@ -21,9 +21,9 @@ theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' : ℕ}
 
 variable {G : ℕ → ℕ} {E : FieldCharZeroCharZeroQuotData} {g : ℕ}
 
-theorem algOfSize_22 (hG : ValuationCondition G) {i j : ℕ} {x : E.K} (hx : AlgOfSize (G^[i] g) E.y x) (hij : i ≤ j) :
+theorem algOfSize_22 (hG : IsGrowthFunction G) {i j : ℕ} {x : E.K} (hx : AlgOfSize (G^[i] g) E.y x) (hij : i ≤ j) :
     AlgOfSize (G^[j] g) E.y x :=
-  algOfSize (hG.powLeSize hij le_rfl) hx
+  algOfSize (hG.iterate_mono hij le_rfl) hx
 
 theorem sizeLeMax (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {i : ℕ} {a b : E.K} (ha : AlgOfSize (G^[i] g) E.y a)
     (hb : AlgOfSize (G^[i] g) E.y b) : AlgOfSize (G^[i + 1] g) E.y (a + b) := by
@@ -45,12 +45,12 @@ theorem algOfSize_80 (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {i : ℕ} {a
   rw [Function.iterate_succ_apply']
   exact (hA E _ a a ha ha).2.2.2.1
 
-theorem sizeIdentity_3 (hG : ValuationCondition G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {i : ℕ} {a b : E.K} (ha : AlgOfSize (G^[i] g) E.y a)
+theorem sizeIdentity_3 (hG : IsGrowthFunction G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {i : ℕ} {a b : E.K} (ha : AlgOfSize (G^[i] g) E.y a)
     (hb : AlgOfSize (G^[i] g) E.y b) : AlgOfSize (G^[i + 2] g) E.y (a - b) := by
   rw [sub_eq_add_neg]
   exact sizeLeMax hA (algOfSize_22 hG ha (Nat.le_succ i)) (sizeIdentity_2 hA hb)
 
-theorem sizeEqValuationIdentity (hG : ValuationCondition G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {i : ℕ} {a b : E.K} (ha : AlgOfSize (G^[i] g) E.y a)
+theorem sizeEqValuationIdentity (hG : IsGrowthFunction G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {i : ℕ} {a b : E.K} (ha : AlgOfSize (G^[i] g) E.y a)
     (hb : AlgOfSize (G^[i] g) E.y b) : AlgOfSize (G^[i + 2] g) E.y (a / b) := by
   rw [div_eq_mul_inv]
   exact sizeIdentity hA (algOfSize_22 hG ha (Nat.le_succ i)) (algOfSize_80 hA hb)
@@ -82,7 +82,7 @@ theorem rMembership_24 {K : Type} {R : Finset K} {e : K → ℕ} {β : K}
   rw [Multiset.eq_of_mem_replicate hβ]
   exact hγ
 
-theorem algOfSizeMemToNat (hG : ValuationCondition G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) {i : ℕ} (hi : 3 ≤ i) (a : E.K) (w : E.K → E.K)
+theorem algOfSizeMemToNat (hG : IsGrowthFunction G) (toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) {i : ℕ} (hi : 3 ≤ i) (a : E.K) (w : E.K → E.K)
     (R : Finset E.K) (n : E.K → ℤ) (ha : AlgOfSize (G^[i] g) E.y a) (h1 : AlgOfSize (G^[i] g) E.y 1)
     (hw : ∀ β ∈ R, AlgOfSize (G^[i] g) E.y (w β) ∧ w β ≠ 0) (hR : R.card ≤ G g)
     (hn : ∀ β ∈ R, (n β).natAbs ≤ G g) :
@@ -95,7 +95,7 @@ theorem algOfSizeMemToNat (hG : ValuationCondition G) (toSInProof : SizeCalculus
     · by_cases hz : z ∈ R
       · simpa [W, hz] using (hw z hz).1
       · simpa [W, hz] using h1
-  have hRLeG : R.card * G g ≤ G^[2] g := hG.mulLeMax (i := 1) hR le_rfl
+  have hRLeG : R.card * G g ≤ G^[2] g := hG.mul_le_iterate_succ (i := 1) hR le_rfl
   have hprodImpl : ∀ e : E.K → ℕ, (∀ β ∈ R, e β ≤ G g) →
       Bounded (G^[2] g) (∏ β ∈ R, X (some β) ^ e β : MvPolynomial (Option E.K) ℤ) := by
     intro e he
@@ -104,8 +104,8 @@ theorem algOfSizeMemToNat (hG : ValuationCondition G) (toSInProof : SizeCalculus
   have hpos : ∀ β ∈ R, (n β).toNat ≤ G g := fun β hβ => by have := hn β hβ; omega
   have hneg : ∀ β ∈ R, (-n β).toNat ≤ G g := fun β hβ => by have := hn β hβ; omega
   have h3 : 1 + G^[2] g ≤ G^[i] g := by
-    have h2 : 1 ≤ G^[2] g := by have := hG.addLeMax 2 g; omega
-    exact (hG.add_memInProof h2 le_rfl).trans (hG.powLeSize hi le_rfl)
+    have h2 : 1 ≤ G^[2] g := by have := hG.add_le_iterate 2 g; omega
+    exact (hG.add_le_iterate_succ h2 le_rfl).trans (hG.iterate_mono hi le_rfl)
   have hnum : Bounded (G^[i] g) (X none * ∏ β ∈ R, X (some β) ^ (n β).toNat : MvPolynomial (Option E.K) ℤ) :=
     boundedDegree h3 (boundedDegree_3 (boundedDegreeMvPolynomial none) (hprodImpl _ hpos))
   have hden : Bounded (G^[i] g) (∏ β ∈ R, X (some β) ^ (-n β).toNat : MvPolynomial (Option E.K) ℤ) :=
@@ -167,7 +167,7 @@ theorem yEqOne_2 {Γ : Type*} [CommGroupWithZero Γ] {y δ : Γ} {n m B : ℕ} (
     have h1 : y * δ ^ (k + 1) = 1 := mul_right_cancel₀ (pow_ne_zero m hδ) h'
     exact absurd (eq_inv_of_mul_eq_one_right h1) (hNeInProof (k + 1) k.succ_pos (by omega)).2
 
-theorem powNeValuation (hG : ValuationCondition G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hRoot : PolynomialCardCondition G) [IsAlgClosed E.K]
+theorem powNeValuation (hG : IsGrowthFunction G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hRoot : PolynomialCardCondition G) [IsAlgClosed E.K]
     (O : ValuationSubring E.K) (K₀ : IntermediateField ℚ E.K) [IsAlgClosed K₀] (hτ : card E.τ ≤ g)
     (h0 : AlgOfSize (G^[1] g) E.y 0) (h1 : AlgOfSize (G^[1] g) E.y 1) {f : E.K} (hfK : f ∈ K₀)
     (hfsImpl : AlgOfSize (G^[4] g) E.y f) {δ : O.ValueGroup}
@@ -179,9 +179,9 @@ theorem powNeValuation (hG : ValuationCondition G) (hA : SizeCalculus.AlgOfSizeN
   have hrs : AlgOfSize (G^[6] g) E.y (r : E.K) := by
     rw [Function.iterate_succ_apply']
     refine hRoot E (G^[5] g) (Polynomial.X ^ k - Polynomial.C f) r ?_ (Polynomial.X_pow_sub_C_ne_zero hk f) ?_ ?_ ?_
-    · exact hτ.trans (hG.bLePow 5 g)
+    · exact hτ.trans (hG.le_iterate 5 g)
     · rw [Polynomial.natDegree_X_pow_sub_C]
-      exact hKLePow.trans (hG.powLeSize (by norm_num) le_rfl)
+      exact hKLePow.trans (hG.iterate_mono (by norm_num) le_rfl)
     · intro j
       rw [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_C]
       split_ifs with hjk hj0 hj0
@@ -208,7 +208,7 @@ theorem liftCondition_56 : LiftCondition_123 := by
   intro dual G G' hL logHeightInProof_12 hcardToFinset hRoot factor E _ O g γ _ c hc htrImpl strict D hD
   classical
   obtain ⟨hA, toSInProof, -⟩ := logHeightInProof_12
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   let K₀ : IntermediateField ℚ E.K := intermediateFieldInProof_56 (gen (c ∘ some))
   have : IsAlgClosed K₀ := isAlgClosedIntermediateField _
   have hτ : card E.τ ≤ g := hc.1
@@ -221,11 +221,11 @@ theorem liftCondition_56 : LiftCondition_123 := by
   obtain ⟨IsHomogeneousCondition, hAddMulLeftLeft, hOneIdentityDual⟩ := oneIdentity_46 dual K₀ fun h => hxK (fMemW K₀ h)
   have hxa : ∀ a ∈ K₀, c none - a ≠ 0 := fun a ha h => hxK (sub_eq_zero.1 h ▸ ha)
   have hfin : {z | z ∈ K₀ ∧ AlgOfSize (G^[1] g) E.y z}.Finite :=
-    (hcardToFinset E (G g) (hτ.trans (hG.bLePow 1 g))).1.subset fun z hz => hz.2
+    (hcardToFinset E (G g) (hτ.trans (hG.le_iterate 1 g))).1.subset fun z hz => hz.2
   obtain ⟨a₀, ⟨hHnone_5, hHnone_4⟩, ha₀⟩ :=
     Set.exists_min_image _ (fun z => O.valuation (c none - z)) hfin ⟨0, zero_mem _, h0⟩
   have hOneLeMul_7 : O.valuation (c none - a₀) ≠ 0 := (Valuation.ne_zero_iff _).2 (hxa a₀ hHnone_5)
-  obtain ⟨b, hValueEqZero_18, hbs, hb0Impl, hnoneInProof_2⟩ : ∃ b ∈ K₀, AlgOfSize (G^[7] g) E.y b ∧ b ≠ 0 ∧
+  obtain ⟨b, argumentInProof_421, hbs, hb0Impl, hnoneInProof_2⟩ : ∃ b ∈ K₀, AlgOfSize (G^[7] g) E.y b ∧ b ≠ 0 ∧
       (O.valuation b = O.valuation (c none - a₀) ∨
         (b = 1 ∧ ∀ z ∈ K₀, AlgOfSize (G^[7] g) E.y z → O.valuation z ≠ O.valuation (c none - a₀))) := by
     by_cases hex : ∃ z ∈ K₀, AlgOfSize (G^[7] g) E.y z ∧ O.valuation z = O.valuation (c none - a₀)
@@ -238,23 +238,23 @@ theorem liftCondition_56 : LiftCondition_123 := by
       D' (c none) = D a₀ + (c none - a₀) * (D b / b) :=
     ⟨D + (D a₀ + (c none - a₀) * (D b / b) - D (c none)) • IsHomogeneousCondition, fun z hz => by simp [hAddMulLeftLeft z hz],
       by simp [hOneIdentityDual]⟩
-  rw [← hOrder_2 a₀ hHnone_5, ← hOrder_2 b hValueEqZero_18] at hPowEqPowBound_5
+  rw [← hOrder_2 a₀ hHnone_5, ← hOrder_2 b argumentInProof_421] at hPowEqPowBound_5
   have hMonoIdentity_24 : ∀ z ∈ K₀, AlgOfSize (G^[9] g) E.y z → ValuationStrictCondition O strict D' z := by
     intro z hz hzs
     unfold ValuationStrictCondition
     rw [hOrder_2 z hz]
     exact hD z (intermediateFieldIffIsAlgebraic_3.1 hz) (algOfSize (hL.le le_rfl (by norm_num)) hzs)
   refine ⟨D', fun z hz => hOrder_2 z (kLeIntermediateField _ hz), fun f hf hfsImpl => ?_⟩
-  by_cases rEqZero : f = 0
-  · subst rEqZero
+  by_cases argumentInProof_438 : f = 0
+  · subst argumentInProof_438
     simp [ValuationStrictCondition]
-  obtain ⟨a, R, n, hfac, hFactor_6, hasImpl, haK, hRK⟩ := factor E g γ c f hc hf rEqZero hfsImpl
+  obtain ⟨a, R, n, hfac, hFactor_6, hasImpl, haK, hRK⟩ := factor E g γ c f hc hf argumentInProof_438 hfsImpl
   have hHnone_2 : a ∈ K₀ := intermediateFieldIffIsAlgebraic_3.2 haK
   have hHnone_3 : ∀ β ∈ R, β ∈ K₀ := fun β hβ => intermediateFieldIffIsAlgebraic_3.2 (hRK β hβ).1
   have hn : ∀ β ∈ R, (n β).natAbs ≤ G g := fun β hβ => (hRK β hβ).2
   have ha0 : a ≠ 0 := by
     rintro rfl
-    exact rEqZero (by rw [hfac, zero_mul])
+    exact argumentInProof_438 (by rw [hfac, zero_mul])
   have hAlgOfSizeEqSizeIdentity : ∀ β ∈ R, AlgOfSize (G^[3] g) E.y (a₀ - β) := fun β hβ => sizeIdentity_3 hG hA hHnone_4 (hFactor_6.2 β hβ)
   let P : Multiset E.K := R.val.bind fun β => Multiset.replicate (n β).toNat β
   let Q : Multiset E.K := R.val.bind fun β => Multiset.replicate (-n β).toNat β
@@ -263,9 +263,9 @@ theorem liftCondition_56 : LiftCondition_123 := by
       a * (∏ β ∈ R, h β ^ (n β).toNat) / ∏ β ∈ R, h β ^ (-n β).toNat := fun h => by
     rw [bindEqProd_2, bindEqProd_2]
   have hCardIdentity_6 : Multiset.card P ≤ G^[2] g :=
-    (multisetLeCard R _ (G g) fun β hβ => by have := hn β hβ; omega).trans (hG.mulLeMax (i := 1) hFactor_6.1 le_rfl)
+    (multisetLeCard R _ (G g) fun β hβ => by have := hn β hβ; omega).trans (hG.mul_le_iterate_succ (i := 1) hFactor_6.1 le_rfl)
   have hCardEqBy_21 : Multiset.card Q ≤ G^[2] g :=
-    (multisetLeCard R _ (G g) fun β hβ => by have := hn β hβ; omega).trans (hG.mulLeMax (i := 1) hFactor_6.1 le_rfl)
+    (multisetLeCard R _ (G g) fun β hβ => by have := hn β hβ; omega).trans (hG.mul_le_iterate_succ (i := 1) hFactor_6.1 le_rfl)
   have hf' : f = a * (P.map (c none - ·)).prod / (Q.map (c none - ·)).prod := by
     rw [hprodImpl, hfac, mul_div_assoc, ← Finset.prod_div_distrib]
     congr 1
@@ -281,7 +281,7 @@ theorem liftCondition_56 : LiftCondition_123 := by
     unfold valuationInProof_42
     split_ifs
     · exact sub_mem hHnone_5 (hHnone_3 β hβ)
-    · exact hValueEqZero_18
+    · exact argumentInProof_421
   have hProdMembership_3 : a * (P.map (valuationInProof_42 O (c none) a₀ b)).prod / (Q.map (valuationInProof_42 O (c none) a₀ b)).prod ∈
       K₀ := by
     rw [hprodImpl]
@@ -298,7 +298,7 @@ theorem liftCondition_56 : LiftCondition_123 := by
     · exact hbs
   rw [hf']
   refine strictProd strict D' hb0Impl ha0 hPowEqPowBound_5 (fun β hβ => hxa β (hHnone_3 β (hPR β hβ))) valuationAlgebraMap_5
-    (fun β hβ => hMonoIdentity_24 _ (div_mem (sub_mem hHnone_5 (hHnone_3 β (hPR β hβ))) hValueEqZero_18)
+    (fun β hβ => hMonoIdentity_24 _ (div_mem (sub_mem hHnone_5 (hHnone_3 β (hPR β hβ))) argumentInProof_421)
       (sizeEqValuationIdentity hG hA (algOfSize_22 hG (hAlgOfSizeEqSizeIdentity β (hPR β hβ)) (by norm_num)) hbs)) ?_ ?_
     (hMonoIdentity_24 _ hProdMembership_3 (algOfSize_22 hG submoduleSpanInProof_56 (by norm_num)))
   · intro β hβ heq

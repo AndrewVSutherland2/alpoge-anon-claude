@@ -31,8 +31,8 @@ lemma isHomogeneousEqMatrix (H : ValFrameCondition_2 x c c₂ C) (E : FrameFlatC
   induction r with
   | zero =>
     intro i U N τ hi hi' _ _ _ _ _ _ _ _ _ B
-    have constantZeroImpl : HFCondition frameInProof T h i p U N τ w := by simpa using B
-    refine HFCondition.mono constantZeroImpl ?_ (frameFlat E.1 hi (by simp only [addIdentity_91]; omega)) (by simp) le_rfl le_rfl
+    have argumentInProof_141 : HFCondition frameInProof T h i p U N τ w := by simpa using B
+    refine HFCondition.mono argumentInProof_141 ?_ (frameFlat E.1 hi (by simp only [addIdentity_91]; omega)) (by simp) le_rfl le_rfl
       (by simp)
     simp only [AddBoxData.Le, addIdentity_91, addIdentity_92, addIdentity_95, addIdentity_114, addIdentity_103]; omega
   | succ r ih =>
@@ -84,13 +84,13 @@ lemma frameInProof_55 (H : ValFrameCondition_2 x c c₂ C) (E : FrameFlatConditi
     (hR' : c ^ r * U * 2 ^ (2 * k) * (ofNatCond_2 C * k) ≤ R) (hT : C * R ≤ 2 ^ T) (hΛ : logLeNatAbs (x ^ r * w) ≤ Λ)
     (B : CardBoxCondition frameInProof T h (i + 3 * r) p (c ^ r * U) (2 ^ (2 * k)) (ofNatCond_2 C * k)) :
     HFCondition frameInProof T h i (p + bkImpl K (3 * r) ((r * C + 2) * Λ * R)) (c₂ ^ r * U) N (4 * k) (x ^ r * w) := by
-  have finsuppStrictBound : 0 < w := by have := E.2.2.2.1; omega
+  have argumentInProof_399 : 0 < w := by have := E.2.2.2.1; omega
   have hValueNonneg_39 : 0 < Λ := (oneBound_45 _).trans hΛ
   have B1Impl := HFCondition.mono (q := p + ⟨0, R, R + R, 0, 0⟩) (CardBoxCondition.isPullbackSpec (k := 2 * k) B le_rfl hw')
     (by simp only [AddBoxData.Le, addIdentity_91, addIdentity_92, addIdentity_95, addIdentity_114, addIdentity_103]; omega)
     (frameFlat E.1 (by omega) (by simp only [addIdentity_91]; omega)) le_rfl hN le_rfl le_rfl
   have hV := (Nat.mul_le_mul_right (c₂ ^ r * U * N) (Nat.pow_le_pow_left ofRealIdentity r)).trans
-    ((Nat.le_mul_of_pos_right _ finsuppStrictBound).trans (Eq.trans_le (by ring) hR))
+    ((Nat.le_mul_of_pos_right _ argumentInProof_399).trans (Eq.trans_le (by ring) hR))
   have I := isHomogeneousEqMatrix H E c1 ofRealIdentity hOneBound_57 (k := 2 * k) hn hn' r i U N (4 * k) hi (by simp only [addIdentity_91]; omega)
     hN (by omega) hw hU ((Nat.mul_le_mul_left C hV).trans hT) hadmImpl hvImpl hR hΛ B1Impl
   have := Nat.le_mul_of_pos_left R (Nat.mul_pos E.2.2.2.2.2.1 hValueNonneg_39)

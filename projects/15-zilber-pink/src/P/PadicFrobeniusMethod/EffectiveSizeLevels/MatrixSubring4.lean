@@ -64,14 +64,14 @@ theorem matrixSubring_2 : PadicFrobenius.ToSubringCondition := fun ext _ finrank
   obtain ⟨c0, -, h0⟩ := σ.matrixSubring_3
   obtain ⟨d, hd⟩ : ∃ d, d = s.s.N.factorial * ε.factorial := ⟨_, rfl⟩
   have d0 : 0 < d := hd ▸ by positivity
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hd.le
+  have := PureShimuraBounds.Y.SizeBoundAt.differentiableOnGtEval hd.le
   obtain ⟨c, b1Impl, b2Impl, b3Impl⟩ : PureShimuraBounds.Y.matrixInProof_7 ((PureShimuraBounds.Y.subringInProof_5 c0).depGt ((PureShimuraBounds.Y.subringInProof_5 c1).depGt ((PureShimuraBounds.Y.subringInProof_5 c2).depGt ((PureShimuraBounds.Y.subringInProof_5 c3Impl).depGt ((PureShimuraBounds.Y.subringInProof_5 d).depGt (PureShimuraBounds.Y.subringInProof_5 ε)))))) 999 PureShimuraBounds.Y.subringInProof_5 fun c : ℕ => d ∣ c ∧ 2 * d ≤ c ∧ c0 + c1 + c2 + c3Impl + 2 * ε < c :=
     ⟨d * (c0 + c1 + c2 + c3Impl + 2 * ε + 2), dvd_mul_right _ _, by nlinarith, by nlinarith⟩
   refine ⟨c, by omega, fun p e mvPolynomialSubring hp Λ b ϱ B submoduleInProof_41 tor it valuationLePow => ?_⟩
   obtain ⟨F, E, hasImpl⟩ := ext p e ε ε0 (by omega)
   obtain ⟨t, t1, realInProof_38, tendstoGtAtTop, r, sz, nn⟩ := finrankEqProd p e mvPolynomialSubring (by omega) F E hasImpl Λ ϱ B tor valuationLePow
   subst mvPolynomialSubring
-  obtain ⟨finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := hasImpl.base
+  obtain ⟨argumentInProof_399, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := hasImpl.base
   have pr := E.isDiscreteValuationRingNeTop.2.2.2.2.1
   have u : ∀ c < p, IsUnit (c.factorial : E.W.toSubring) := fun c f => isRelPrimeBind E (pr.coprime_iff_not_dvd.2 fun z =>
     (pr.dvd_factorial.1 z).not_gt f).symm
@@ -82,7 +82,7 @@ theorem matrixSubring_2 : PadicFrobenius.ToSubringCondition := fun ext _ finrank
   have hEquivFinIdentity_2 := (equivFinInProof E γ).map F.subtype
   have φ := isUnitMemMaximalIdeal E.isDiscreteValuationRingNeTop.2.1
   have auxTerm : ∀ i, |e.H.wt i ⬝ᵥ e.μ| ≤ 1 := fun i => abs_le.2 (by have := e.hH.2.2 i; have := (e.s.w i).2; omega)
-  have cc : ∀ g, e.C g = (g.map E.ι).map F.subtype := fun g => Matrix.ext fun _ _ => (finsuppStrictBound _).symm
+  have cc : ∀ g, e.C g = (g.map E.ι).map F.subtype := fun g => Matrix.ext fun _ _ => (argumentInProof_399 _).symm
   obtain ⟨r1, r2, addBound⟩ := mulIdentity_117 finiteIndexInProof_23 tendstoGtAtTop
   obtain ⟨t', -, t2⟩ := Decompositions.mulEqOne_12 t1
   have totalDegreeIffEval : ∀ j, e.DetTopCondition ϱ j → (realInProof_38⁻¹ * j.map E.ι * realInProof_38).map F.subtype = ϱ⁻¹ * e.C j * ϱ := fun j a => by
@@ -118,7 +118,7 @@ theorem matrixSubring_2 : PadicFrobenius.ToSubringCondition := fun ext _ finrank
         (Finset.mem_Icc.2 ⟨d0, by omega⟩))), _, w1Impl ▸ biSupMonoComapLe le_top s3Impl, by rw [overEqLift h3, submoduleExpSym, hd]⟩,
     powMemTop hEquivFinIdentity_2 e.v.σ tor.1 (tor.2.2 _ fun a => (e.v.fr a).1) ((hd ▸ dvd_mul_right _ _ : _ ∣ d).trans b1Impl), fun N => ?_⟩
   · obtain ⟨q, hq⟩ := Nat.exists_eq_add_of_le (show c1 * B + 1 ≤ c * (B + 1) by nlinarith)
-    have := subringIff_6.1 (leAntisymmSubmoduleSystemEq (pow_mem (natCast_mem E.O.toSubring p) q) (mul_mem (subringIff_6 (M := (p : F) ^ (c1 * B) • realInProof_38).2 sz)
+    have := subringIff_6.1 (smul_mem_matrixSubring (pow_mem (natCast_mem E.O.toSubring p) q) (mul_mem (subringIff_6 (M := (p : F) ^ (c1 * B) • realInProof_38).2 sz)
       (subringIff_6 (M := (p : F) • (realInProof_38⁻¹ * h.map E.ι)).2 s1))) i j
     rw [smul_mul_smul_comm, overEqLift r2, smul_smul, ← pow_succ, ← pow_add, add_comm, ← hq] at this
     rw [← w1Impl, ← E.int, map_mul, map_pow, map_natCast]

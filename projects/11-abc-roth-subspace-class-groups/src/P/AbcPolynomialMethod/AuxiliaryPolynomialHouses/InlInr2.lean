@@ -58,7 +58,7 @@ def inlInr_68 {N q d t : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)) (f
   | .inr (.inr (.inr (.inr (.inr (.inl x))))) => y' x
   | .inr (.inr (.inr (.inr (.inr (.inr (.inl g)))))) => A g
   | .inr (.inr (.inr (.inr (.inr (.inr (.inr k)))))) =>
-    ![θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g,
+    ![θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g,
       a, cc, gg, s₀, t₀] k
 
 omit [NumberField F] in

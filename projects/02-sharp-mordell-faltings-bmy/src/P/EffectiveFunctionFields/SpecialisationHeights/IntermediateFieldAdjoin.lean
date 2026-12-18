@@ -58,7 +58,7 @@ private lemma asIdealEqIdeal (ϖ : E) (hValueNeZero_16 : ϖ ≠ 0) (hϖ : v ϖ <
     · have hi : v a0⁻¹ < 1 := by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ hgt
       obtain ⟨n, hn⟩ := key a0⁻¹ (inv_ne_zero ha0) hi
       exact ⟨n, a0⁻¹, K.inv_mem hMemImageOfMemIdentity, inv_ne_zero ha0, hn⟩
-  obtain ⟨π, hK0Membership, hValueNeZero, hValuationLtOne⟩ := Nat.find_spec hex
+  obtain ⟨π, hK0Membership, argumentInProof_428, hValuationLtOne⟩ := Nat.find_spec hex
   have hNNRealIdentity_2 := hpos ϖ hValueNeZero_16
   have primrecSuccPolynomial : v π < 1 := by rw [hValuationLtOne]; exact pow_lt_one₀ hNNRealIdentity_2.le hϖ (Nat.succ_ne_zero _)
   refine ⟨π, ⟨hK0Membership, primrecSuccPolynomial.le⟩, primrecSuccPolynomial, fun a ha hva => ?_⟩
@@ -69,7 +69,7 @@ private lemma asIdealEqIdeal (ϖ : E) (hValueNeZero_16 : ϖ ≠ 0) (hϖ : v ϖ <
   have hle : v a ≤ v π := by
     rw [hm, hValuationLtOne]; exact pow_le_pow_of_le_one hNNRealIdentity_2.le hϖ.le (by omega)
   refine ⟨a / π, ⟨K.div_mem ha.1 hK0Membership, ?_⟩, ?_⟩
-  · rw [map_div₀, div_le_one (hpos π hValueNeZero)]; exact hle
+  · rw [map_div₀, div_le_one (hpos π argumentInProof_428)]; exact hle
   · field_simp
 
 private lemma sumLtR_3 {ι : Type} (s : Finset ι) (t : ι → E) {r : ℝ} (hr : 0 < r)
@@ -182,9 +182,9 @@ private lemma evalIdentity_458 (π : E) (K : Subfield E) (hπ : π ∈ subringIn
     have hlc : v (r.leadingCoeff : E) < 1 := by
       by_contra hlc
       have hl1Impl : v (r.leadingCoeff : E) = 1 := le_antisymm (hmem _).2 (not_lt.1 hlc)
-      have hAlgebraMapNeZero : (r.leadingCoeff : E) ≠ 0 := fun h => by rw [h, map_zero] at hl1Impl; exact zero_ne_one hl1Impl
+      have argumentInProof_405 : (r.leadingCoeff : E) ≠ 0 := fun h => by rw [h, map_zero] at hl1Impl; exact zero_ne_one hl1Impl
       have hinv : (r.leadingCoeff : E)⁻¹ ∈ (subringInProof_368 v K) := ⟨K.inv_mem (hmem _).1, by rw [map_inv₀, hl1Impl, inv_one]⟩
-      have hu : (⟨_, hinv⟩ : (subringInProof_368 v K)) * r.leadingCoeff = 1 := Subtype.ext (inv_mul_cancel₀ hAlgebraMapNeZero)
+      have hu : (⟨_, hinv⟩ : (subringInProof_368 v K)) * r.leadingCoeff = 1 := Subtype.ext (inv_mul_cancel₀ argumentInProof_405)
       have hu0 : (⟨_, hinv⟩ : (subringInProof_368 v K)) ≠ 0 := fun h => by
         rw [h, zero_mul] at hu; exact zero_ne_one hu
       refine hminImpl (C ⟨_, hinv⟩ * r) (monic_C_mul_of_mul_leadingCoeff_eq_one hu)
@@ -260,12 +260,12 @@ private lemma evalIdentity_458 (π : E) (K : Subfield E) (hπ : π ∈ subringIn
         have hvf := congrArg v hf₂
         rw [map_mul, map_mul, hh, mul_one] at hvf
         have hpos : 0 < v π * v (f₂.eval₂ (subringInProof_368 v K).subtype θ) := hvf ▸ FinitePlace.pos_iff.2 hf
-        have hValueNeZero : 0 < v π := lt_of_le_of_ne (apply_nonneg v _) fun h => by
+        have argumentInProof_428 : 0 < v π := lt_of_le_of_ne (apply_nonneg v _) fun h => by
           rw [← h, zero_mul] at hpos; exact lt_irrefl _ hpos
         have h2 : 0 < v (f₂.eval₂ (subringInProof_368 v K).subtype θ) := lt_of_le_of_ne (apply_nonneg v _) fun h => by
           rw [← h, mul_zero] at hpos; exact lt_irrefl _ hpos
         rw [hvf, pow_succ'] at hk
-        obtain ⟨a, ha, hva⟩ := ih f₂ (FinitePlace.pos_iff.1 h2) (lt_of_mul_lt_mul_left hk hValueNeZero.le)
+        obtain ⟨a, ha, hva⟩ := ih f₂ (FinitePlace.pos_iff.1 h2) (lt_of_mul_lt_mul_left hk argumentInProof_428.le)
         exact ⟨π * a, K.mul_mem (hmem ⟨π, hπ⟩).1 ha, by rw [hvf, hva, map_mul]⟩
       · exact ⟨1, K.one_mem, by rw [heq, map_one]⟩
   obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (FinitePlace.pos_iff.2 hf) primrecSuccPolynomial
@@ -277,16 +277,16 @@ private lemma genEqAlgebraMap (K : Subfield E) (c : ℕ → E) (hc : ∀ i, c i 
   induction s using Finset.induction_on with
   | empty => exact ⟨1, K.one_mem, one_ne_zero, by simp⟩
   | insert j s hj ih =>
-    obtain ⟨b, hValueEqZero_18, hb0Impl, hb⟩ := ih
+    obtain ⟨b, argumentInProof_421, hb0Impl, hb⟩ := ih
     by_cases hj1 : v (b * c j) ≤ 1
-    · refine ⟨b, hValueEqZero_18, hb0Impl, fun i hi => ?_⟩
+    · refine ⟨b, argumentInProof_421, hb0Impl, fun i hi => ?_⟩
       rcases Finset.mem_insert.1 hi with rfl | hi
       · exact hj1
       · exact hb i hi
     · push Not at hj1
       have hpos : 0 < v (b * c j) := one_pos.trans hj1
       have hNeInProof : b * c j ≠ 0 := FinitePlace.pos_iff.1 hpos
-      refine ⟨b * (b * c j)⁻¹, K.mul_mem hValueEqZero_18 (K.inv_mem (K.mul_mem hValueEqZero_18 (hc j))),
+      refine ⟨b * (b * c j)⁻¹, K.mul_mem argumentInProof_421 (K.inv_mem (K.mul_mem argumentInProof_421 (hc j))),
         mul_ne_zero hb0Impl (inv_ne_zero hNeInProof), fun i hi => ?_⟩
       have key : v (b * (b * c j)⁻¹ * c i) = v (b * c i) / v (b * c j) := by
         rw [mul_right_comm, map_mul, map_inv₀, div_eq_mul_inv]
@@ -301,7 +301,7 @@ private lemma evalIdentity_446 (hR : SubringMatrixCondition_2) (K : Subfield E) 
   obtain ⟨ϖ, hValueNeZero_16, hϖ, -, hMatrixBound⟩ := (hR E v).1
   obtain ⟨π, hπ, primrecSuccPolynomial, hdivImpl⟩ := asIdealEqIdeal v ϖ hValueNeZero_16 hϖ hMatrixBound K
   have hθ : v θ ≤ 1 := oneBound_191 v θ P hP (fun i => (hc i).2) h0
-  obtain ⟨b, hValueEqZero_18, hb0Impl, hb⟩ := genEqAlgebraMap v K f.coeff hf f.support
+  obtain ⟨b, argumentInProof_421, hb0Impl, hb⟩ := genEqAlgebraMap v K f.coeff hf f.support
   have hb' : ∀ i, v (b * f.coeff i) ≤ 1 := by
     intro i
     by_cases hi : i ∈ f.support
@@ -311,8 +311,8 @@ private lemma evalIdentity_446 (hR : SubringMatrixCondition_2) (K : Subfield E) 
     rw [lifts_iff_coeff_lifts]
     intro n
     rw [coeff_C_mul]
-    exact ⟨⟨b * f.coeff n, K.mul_mem hValueEqZero_18 (hf n), hb' n⟩, rfl⟩
-  obtain ⟨pairIdentity, rEqZero⟩ := (mem_lifts _).1 canonicalHeights_8
+    exact ⟨⟨b * f.coeff n, K.mul_mem argumentInProof_421 (hf n), hb' n⟩, rfl⟩
+  obtain ⟨pairIdentity, argumentInProof_438⟩ := (mem_lifts _).1 canonicalHeights_8
   have hValueNonneg_30 : P ∈ lifts (subringInProof_368 v K).subtype := by
     rw [lifts_iff_coeff_lifts]
     exact fun n => ⟨⟨P.coeff n, hc n⟩, rfl⟩
@@ -321,11 +321,11 @@ private lemma evalIdentity_446 (hR : SubringMatrixCondition_2) (K : Subfield E) 
       g.eval₂ (subringInProof_368 v K).subtype θ = (g.map (subringInProof_368 v K).subtype).eval θ :=
     fun g => (eval_map _ _).symm
   have hPairIdentityEqEval : pairIdentity.eval₂ (subringInProof_368 v K).subtype θ = b * f.eval θ := by
-    rw [logHeightLeFinrank, rEqZero, eval_mul, eval_C]
+    rw [logHeightLeFinrank, argumentInProof_438, eval_mul, eval_C]
   obtain ⟨a, haK, ha⟩ := evalIdentity_458 v π K hπ primrecSuccPolynomial hdivImpl θ hθ P0 hLiftsAndNatDegreeEqAndMonic
     (by rw [logHeightLeFinrank, hP0, h0]) (by rw [logHeightLeFinrank, ← derivative_map, hP0, h1])
     pairIdentity (by rw [hPairIdentityEqEval]; exact mul_ne_zero hb0Impl hNeInProof)
-  refine ⟨a / b, K.div_mem haK hValueEqZero_18, ?_⟩
+  refine ⟨a / b, K.div_mem haK argumentInProof_421, ?_⟩
   rw [hPairIdentityEqEval, map_mul] at ha
   have hvb : 0 < v b := FinitePlace.pos_iff.2 hb0Impl
   rw [map_div₀, ← ha, mul_div_cancel_left₀ _ hvb.ne']

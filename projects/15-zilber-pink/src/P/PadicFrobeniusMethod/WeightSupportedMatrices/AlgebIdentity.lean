@@ -28,7 +28,7 @@ theorem valuationEqOne_2 {n l p N : ℕ} {H : SubgroupZModCondition.SingleSubmod
     rw [mul_assoc, ← mul_assoc (ex H (-Z)), E'.unfoldExpNegEq z, one_mul, ← Matrix.map_mul, adjugate_mul, sumIdentity_106, Matrix.map_one _ (map_zero ι) (map_one ι)]
   have k : AddSubgroupMonoEqZeroOfNegEqZeroOf H μ (M.adjugate.map ι * ex H (-Z)) := aIdentityAddMem F (by rw [det_mul]; exact (analyticAtGtDet (E'.submoduleIsUnitIffIsUnitDet z)).isRegular.mul (isRegularDet r u))
     fun i j h => by rw [kf, Matrix.smul_apply, one_apply_ne fun q => h.ne (by rw [q]), smul_zero]
-  obtain ⟨a, b⟩ := detEqUpdate ι (h := E.h) (matrixIdentity_640 H μ ι) SubmoduleSystem (E'.coeffMembershipIdentity_5 z') (by rw [E.injDiagonalMapEq ι E']; exact E'.addIdentity_65 z') (matrixEqZ z)
+  obtain ⟨a, b⟩ := detEqUpdate ι (h := E.h) (matrixIdentity_640 H μ ι) weightProjection_mul_self (E'.coeffMembershipIdentity_5 z') (by rw [E.injDiagonalMapEq ι E']; exact E'.addIdentity_65 z') (matrixEqZ z)
     (by rw [E.injDiagonalMapEq ι E']; exact E'.matrixEqZero_42) (E'.matrixIff_14.1 k).1 kf
   obtain ⟨M', e⟩ := u.2.1
   rw [ι.map_det M] at a
@@ -48,7 +48,7 @@ theorem algebIdentity_5 (hP : PairCondition_5) (hO : LiftPairCondition_3) (hH : 
   replace h1 := h1 Λ p e.μ hp (by omega) w
   have a := ((h1 _ _ N G₀ G₀' γ W pr).2.2 1 r.φ₁ G G' Γ r.finrankEqSubmodule.1 ar).1
   have a' : Pair p e.H e.μ Λ r.φ N (G.map r.ι) (G'.map r.ι) (Γ.map r.ι) := ⟨⟨comapIdentity_4 a.wn.1 _, comapIdentity_4 a.wn.2 _⟩, mvPolynomialInProof_73 a.up _, mvPolynomialInProof_41 a.mvPolynomialNeAeval _ r.finrankEqSubmodule.2.1⟩
-  have un : ∀ G : FlipCondition _ (SubmoduleSystemMatrixCondition 1 e.W), ¬ (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ coeffEqSum e.H e.μ G → IsUnit (coeffEqSum e.H e.μ (G.map r.ι)) := fun G u =>
+  have un : ∀ G : FlipCondition _ (FinMvPowerSeries 1 e.W), ¬ (p : FinMvPowerSeries 1 e.W) ∣ coeffEqSum e.H e.μ G → IsUnit (coeffEqSum e.H e.μ (G.map r.ι)) := fun G u =>
     isUnitInProof_30 valuationBound ((Ideal.span_singleton_le_iff_mem _).2 (arithmeticEqMvPolynomial O)) fun t => u (sat _ ((Ideal.mem_span_singleton.1 t).trans (r.ι.map_det _).symm.dvd))
   obtain ⟨Z, z, F⟩ := h2 Λ p e.μ hp (by omega) w r.O r.φ N _ _ _ O natDegreeEqQ
     (fun a h => Ideal.mem_span_singleton.1 (valuationBound.isPrime.mem_of_pow_mem p (Ideal.mem_span_singleton.2 h))) a' (un G u) (un G' u')
@@ -59,7 +59,7 @@ theorem algebIdentity_5 (hP : PairCondition_5) (hO : LiftPairCondition_3) (hH : 
   obtain ⟨a, s, e1, e2, e3Impl⟩ := val r.ι sat O.1 (fun t => valuationBound.ne_top (Ideal.span_singleton_eq_top.2 t)) q1Impl
   obtain ⟨j, hj⟩ := not_forall.1 fun t => e2 ((map_natCast C p).symm.dvd.trans (mvPowerSeriesIff.2 t))
   refine ⟨j, ⟨Z, z, F, fun i => (h3 p e rfl (by omega) r).2 s j (Z i) hj (e3Impl _ (q2Impl i)) j le_rfl⟩, fun d1 d2 => ?_⟩
-  have := detIdentity_25 (matrixInProof_40 e.H e.μ e.W) (matrixIdentity_640 e.H e.μ (C : e.W →+* SubmoduleSystemMatrixCondition 1 e.W)) (matrixAdjugate (matrixInProof_497 (polynomialRingHomExtEq r.finrankEqSubmodule.1.2.2.1 r.finrankEqSubmodule.1.2.2.2) hp.two_le (submonoidCharZero r.φ₁ G) rfl (fun _ => rfl)
+  have := detIdentity_25 (matrixInProof_40 e.H e.μ e.W) (matrixIdentity_640 e.H e.μ (C : e.W →+* FinMvPowerSeries 1 e.W)) (matrixAdjugate (matrixInProof_497 (polynomialRingHomExtEq r.finrankEqSubmodule.1.2.2.1 r.finrankEqSubmodule.1.2.2.2) hp.two_le (submonoidCharZero r.φ₁ G) rfl (fun _ => rfl)
     (fun i j => botIffIntermediateField.2 (d1 i j)) (fun i j => botIffIntermediateField.2 (d2 i j)) N))
   refine (curBound W.1 (Eq.mp (congrArg (matrixInProof_16 _) e1) this) hj).trans ?_
   rw [← mul_assoc, ← mul_assoc, mul_assoc e.s.N]

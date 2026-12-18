@@ -20,7 +20,7 @@ theorem algOfSizeIff {τ τ' K : Type} [CommRing K] (e : τ ≃ τ') {y : τ' �
     funext o
     cases o <;> simp
 
-theorem subalgebraEqZero_4 {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (hG : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero) {g₁ g₂ : ℕ} {θ : S.k} {Ω : Type}
+theorem subalgebraEqZero_4 {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (hG : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero) {g₁ g₂ : ℕ} {θ : S.k} {Ω : Type}
     [Field Ω] [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω]
     {submoduleBinaryPolynomial : S.G.Point Ω} {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → Ω} {T : Finset (Fin (S.r + 1))}
     (Ψ : S.MvPolynomialIsHomogeneousCondition_6 g₁ submoduleBinaryPolynomial o ξ T) {R : ℕ} (hR : R ≠ 0) {o' : Fin (S.r + 1)} {finiteIndexInProof : Fin (S.r + 1) → Ω}

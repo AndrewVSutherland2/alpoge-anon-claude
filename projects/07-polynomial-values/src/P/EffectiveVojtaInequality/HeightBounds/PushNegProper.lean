@@ -44,7 +44,7 @@ theorem pushNegProper : PairNumberFieldCondition_4 := by
   have hu : ∀ t a l i, C.u t a l i ∈ z.A := fun t a l i => mem (.inr (.inr (.inr (.inl (t, a, l, i)))))
   have hui : ∀ t a l i, (C.u t a l i)⁻¹ ∈ z.A := fun t a l i => mem (.inr (.inr (.inr (.inr (t, a, l, i)))))
   have hy : z.val (f i₀) ≠ 0 := (eqOrNeInvZeroEq z (hf i₀) hfi hi₀).2
-  choose tFImpl relIntermediateField constantHImpl hbF huF using fun w : FinitePlace F =>
+  choose tFImpl relIntermediateField argumentInProof_140 hbF huF using fun w : FinitePlace F =>
     existsExistsMaxImageUniv P C z hx hxi hf hJImpl hu hui hy (R := C.den * (C.measurableSetLeVolume * C.algebraMapIff * Lr * IsOpenIsConnectedCondition + 1))
       (Dvd.intro _ rfl) w
   choose addBoundGt aI hgIImpl hbIImpl using fun w : InfinitePlace F =>
@@ -53,7 +53,7 @@ theorem pushNegProper : PairNumberFieldCondition_4 := by
       (le_trans (Nat.le_succ _) (Nat.le_mul_of_pos_left _ C.den_pos))
   refine ⟨fun h => hy (congrFun h i₀), fun a => (eqOrNeInvZeroEq z (hJImpl _ _ _) (hJi _ _ _) (e a).2).2,
     fun a i => (eqOrNeInvZeroEq z (hu _ _ _ _) (hui _ _ _ _) (C.unit _ _ _ i).1).2, ⟨j₀, ?_⟩,
-    fun l w => e.symm ⟨(addBoundGt w, aI w, l), hgIImpl w l⟩, fun l w => e.symm ⟨(tFImpl w, relIntermediateField w, l), constantHImpl w l⟩, ?_, ?_, ?_⟩
+    fun l w => e.symm ⟨(addBoundGt w, aI w, l), hgIImpl w l⟩, fun l w => e.symm ⟨(tFImpl w, relIntermediateField w, l), argumentInProof_140 w l⟩, ?_, ?_, ?_⟩
   · rw [← (mvPolynomialIdentity_3 z P.x hx (P.g j₀)).2]
     exact (eqOrNeInvZeroEq z (mvPolynomialIdentity_3 z P.x hx (P.g j₀)).1 hgi hMulLeAdd).2
   · intro w i

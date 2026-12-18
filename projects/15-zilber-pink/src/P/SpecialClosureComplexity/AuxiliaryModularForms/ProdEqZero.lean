@@ -32,7 +32,7 @@ theorem mulEqOne_8 {α : submoduleInProof_31 D₁ D} (h : ∀ a, α *ᵥ a = 0 �
   rw [← mulVec_mulVec, LinearMap.toMatrix'_mulVec, one_mulVec]
   exact LinearMap.congr_fun e a
 theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (mulMemToSubmodule : PrimeIntermediateFieldCondition) (residueEqZero : PrimeIntermediateFieldCondition_3 S) (matrixIdentityDec : SpecialClosureComplexity.MatrixSubmoduleCondition_3) (hm : SubalgebraFinrankCondition_2 S) (logLeNatAbs : EncArrCondition) (smImpl : IsStarProjectionCondition D)
-    (t : D.valuationPrimes ⊤ y) (mt : D.subDep y = ⊤) (ikImpl : (S.C D).subalgebraInProof k y) (evalEqOne : ¬ SubmoduleSystemMatrixCondition D ⊤ y) (a) : a ∈ lieSub l (S.C D) k y := by
+    (t : D.valuationPrimes ⊤ y) (mt : D.subDep y = ⊤) (ikImpl : (S.C D).subalgebraInProof k y) (evalEqOne : ¬ HasSymplecticEmbedding D ⊤ y) (a) : a ∈ lieSub l (S.C D) k y := by
   obtain ⟨D₂, ι, X, selImpl, cr, toAffinePoint⟩ := matrixIdentityDec D smImpl fun ⟨_, _, ⟨c⟩⟩ => evalEqOne (topCoefficientNorm on c ikImpl.1)
   have hι : D.Hom D₂ ι := ⟨toAffinePoint.2.2.1, toAffinePoint.2.2.2.1⟩
   have varLocalHeight : Top.U.SubalgebraMatrixCondition_2 D.L D₂.L ι := hι.1
@@ -54,8 +54,8 @@ theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameConditio
       rw [(Submodule.mem_bot ℚ).1 (z.le u), map_zero]
       exact zero_mem _
   obtain ⟨ψ, i⟩ := mulEqOne_8 inj ℚ_[l]
-  have e : evalFderiv ι ℚ_[l] *ᵥ ((isKillingDistinct D₂.L ℚ_[l])⁻¹ * ψᵀ * isKillingDistinct D.L ℚ_[l]) *ᵥ a = a := by
-    rw [mulVec_mulVec, evalFderiv, Matrix.mul_assoc _ ψᵀ, Matrix.mul_assoc, ← Matrix.mul_assoc (isKillingDistinct D₂.L _), mul_nonsing_inv _ (detNeZero D₂.mem).isUnit,
+  have e : evalFderiv ι ℚ_[l] *ᵥ ((killingMatrix D₂.L ℚ_[l])⁻¹ * ψᵀ * killingMatrix D.L ℚ_[l]) *ᵥ a = a := by
+    rw [mulVec_mulVec, evalFderiv, Matrix.mul_assoc _ ψᵀ, Matrix.mul_assoc, ← Matrix.mul_assoc (killingMatrix D₂.L _), mul_nonsing_inv _ (detNeZero D₂.mem).isUnit,
       Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc _ ψᵀ, ← transpose_mul, i, transpose_one, Matrix.one_mul,
       nonsing_inv_mul _ (detNeZero D.mem).isUnit, one_mulVec]
   rw [← e, ← mulVecLin_apply, ← Submodule.mem_comap]

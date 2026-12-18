@@ -60,7 +60,7 @@ theorem liftCondition_121 : LiftCondition_183 := by
     have hLe_59 : O.valuation (aeval X.y Δ) ≤ 1 := by
       have := liftCondition_121.aevalBound O X.y Δ 1 le_rfl hyO L hΔ
       rwa [one_pow] at this
-    obtain ⟨u, hu, hle | ⟨π, hValueNeZero, primrecSuccPolynomial, algebraMapInProof_156⟩⟩ := hb.2 O hG
+    obtain ⟨u, hu, hle | ⟨π, argumentInProof_428, primrecSuccPolynomial, algebraMapInProof_156⟩⟩ := hb.2 O hG
     · refine ⟨u, fun _ => hu, ?_⟩
       unfold LocMeasureCondition.Le at hle ⊢
       rw [map_mul, map_mul, map_pow, map_pow]
@@ -75,7 +75,7 @@ theorem liftCondition_121 : LiftCondition_183 := by
         unfold LocMeasureCondition.Le
         simpa using hLe_59
       | succ L' =>
-        obtain ⟨u₀, minimalPeriodInProof, hFiniteIndexSubmoduleFrame⟩ := hSP d X O π hO hValueNeZero primrecSuccPolynomial
+        obtain ⟨u₀, minimalPeriodInProof, hFiniteIndexSubmoduleFrame⟩ := hSP d X O π hO argumentInProof_428 primrecSuccPolynomial
         obtain ⟨u', hu'⟩ := hb.1 1 O hO
         refine ⟨u₀, fun _ => minimalPeriodInProof, ?_⟩
         unfold LocMeasureCondition.Le at hu' hFiniteIndexSubmoduleFrame ⊢

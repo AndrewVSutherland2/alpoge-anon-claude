@@ -10,7 +10,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open NormalForms
 
 private lemma valuationLtOne_197 (cells : TopIntSmulSubData) {L : Type} [Field L] (O : ValuationSubring L) {g : ℕ} (D : MvPolynomialPolynomialConstBallData O g)
@@ -62,4 +62,4 @@ theorem isIntegralNeZeroMap : FilterConditionFreeRingCondition_2 := by
   obtain ⟨Z, hZImpl, hrel⟩ := SupportCompEqIsPWOSupportTheory.rangeIdentity_32 O cells D hD (fun j => Φ.symm (D'.f j)) hY hIccMembership_3 F hF
   exact MulEqRightEqOrLtOfLeTheory.coeffConditionGePow _ (SupportCompEqIsPWOSupportTheory.primesEquivNeZero O hs) Z hZImpl hrel
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

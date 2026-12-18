@@ -2,10 +2,10 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 import P.ArithmeticVariants.GrowthSteps.MvPolynomialCardCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl)
 open Fintype (card)
 
 def PrimeCharPCondition_27 : Prop := ∀ (F γ ι K S : Type) [Field F] [Field K] [Algebra F K] [CommRing S] [Algebra F S]
@@ -35,4 +35,4 @@ def MvPolynomialAlgebraicIndependent_3 : Prop := ∀ (F γ σ K : Type) [Field F
     evalDerivation (algebraMap F K ∘ c) (fun j => x' (.inl (e j))) sumSubtypeAddSumSubtype (𝒮.A l)) →
   (∀ i, aeval x' (ρ i) = 0) → 𝒮.IsAdmissibleImpl ρ c e
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

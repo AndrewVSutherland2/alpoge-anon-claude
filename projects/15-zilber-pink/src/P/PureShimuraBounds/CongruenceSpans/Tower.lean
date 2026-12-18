@@ -5,7 +5,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
 open PureShimura.matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero ActValidCondition valuationSubringInProof MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition)
 variable {T : subgroupInProof} {D D' : Dt} {o : SubgroupMatRangeMatData T D} {α : PrimrecConstCondition D'.n D.n ℚ} {C : D'.BaseBaseIsAlgebraicYData} {m : T.AlgebraicNumbersMatrixIntermediate} {x : T.X} {g g' : T.G} {γ γ' : memPts D'.n}
 
@@ -187,7 +187,7 @@ theorem normNonneg_3 (m : T.AlgebraicNumbersMatrixIntermediate) {f : T.R} (d : T
   rw [map_mul, map_pow, mul_left_comm, ← pow_succ', norm_mul, norm_pow]
   exact mul_le_mul (q' n) (pow_le_pow_right₀ l.le (Finset.mem_range.1 t)) (by positivity) ((norm_nonneg _).trans (q' n))
 theorem hk1Impl (D : Dt) : ∃ d, DenEqvCondition D D d 1 := by simpa only [show isAlgebraicIff (1 : memPts D.n).1 = 1 from idealIdentityEqOne] using existsRatLogSubsemiringDep (one_mem (D.subMembership 3))
-theorem towerImpl (detMatrix : MatrixMatrixCondition_3) {D : Dt} (C : D.BaseBaseIsAlgebraicYData) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C 3 m :=
+theorem exists_level_three_model (detMatrix : MatrixMatrixCondition_3) {D : Dt} (C : D.BaseBaseIsAlgebraicYData) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C 3 m :=
   let ⟨T, o, h⟩ := detMatrix D 1 (fun _ => D) (fun _ => C) (fun _ => 1) (fun _ => 3) one_pos fun _ => ⟨hk1Impl D, three_pos, dvd_rfl⟩
   ⟨T, o, h 0⟩
 theorem sumIdentity_340 {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (𝒯 : Finset (Finset κ)) {y y' : MatrixMvPolynomialCondition D.n ℝ} (h : SiegelModularVarieties.IdealIndRenameBindData (θ y') (θ y)) {j : κ}
@@ -199,7 +199,7 @@ theorem sumIdentity_340 {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialConditi
 
 theorem addBound_82 : SubmoduleCompletionExplicitCondition_3 := by
   intro dep fin detMatrix subtypeEqIdeal logHeightBound colIdentity D C
-  obtain ⟨T, o, m, is⟩ := towerImpl detMatrix C
+  obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix C
   obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl, -⟩ := colIdentity T D D o 1 C m (hk1Impl D) is
   obtain ⟨a, e, v, -⟩ := is.aevalIdentity_18
   replace v : ∀ x, ∃ s : ℂ, ∀ i, T.ev x (m.z i) = s * ∏ j, C.θ 3 (mvPolynomialEqAeval o 1 x) (e i j) := v

@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp7
 public import P.BoxTileEstimates.SaturatedSystems.ILtIcc
@@ -14,8 +14,8 @@ public import P.BoxTileEstimates.SaturatedSystems.LogBound2
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.RpowNegRpowPosOfPosTheory_2
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.RpowNegRpowPosOfPosTheory_2
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 private theorem powBoundInProof_437 {sc : UltrafilterTendstoAtTopRepData} {Θ : ℝ} {c : ℕ} (A : ℕ) (hΘ : 1 ≤ Θ) (hc : 729 * (2 * A + 6) ≤ c)
     (hPowLeT : Θ ^ c ≤ sc.T) : ResidueFamilyEstimates.oneInProof sc 6 ≤ Θ ^ (-((2 * A + 6 : ℕ) : ℝ)) := by
@@ -68,7 +68,7 @@ private theorem sqrtBound_23 {Θ G δ : ℝ} (A : ℕ) (hΘ : 100 ≤ Θ) (hG : 
   calc √(4 * δ * √G) ≤ √(u ^ 2) := Real.sqrt_le_sqrt key
     _ = u := Real.sqrt_sq hu0.le
 
-theorem existsLogExp_5 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
+theorem existsLogExp_5 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
     ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
@@ -79,7 +79,7 @@ theorem existsLogExp_5 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     ∀ f : ℕ → ℕ, (∀ i, f i ≤ sc.n) →
       (∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) →
       sc.ω.EvalGtNcardCondition (Θ ^ (-(A : ℝ))) fun P =>
-        DistSubmoduleCondition (Θ ^ (-(A : ℝ))) (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k (IsSaturatedImpl.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
+        DistSubmoduleCondition (Θ ^ (-(A : ℝ))) (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
           (fun E => coreInProof sc.n ϖ (r - k) k g f P (submoduleZMod_63 k (r - k) E)) := by
   obtain ⟨c₁, h₁⟩ := existsLogExp_10 hTS hdropHyp
   obtain ⟨c₂, h₂⟩ := iLtIcc
@@ -107,7 +107,7 @@ theorem existsLogExp_5 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
   have matrixInProof_60 : ∀ c', c' ≤ max c₁ c₂ → ParWidthFactorialBoundTestData c' sc g := fun c' h =>
     ⟨⟨le_trans hR.1.1 (inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof h)), hR.1.2⟩, SubringOrderExponentTestData.oneLePowOneLeMulOfOneLeOfOneLe hR.2 coefficientNormInProof h⟩
   have hPowBound_3 : Θ ≤ sc.T := le_trans (le_self_pow₀ hOneStrictBound_2 (by omega)) hPowLeT
-  obtain ⟨hNBound_8, hValueNeZero_16, hP⟩ := RestrictLeSelfMeasurableConstTheory.logBound_379 w.fueterPolyaConjectureStatement hc2Impl hW realInProof_61 hPowBound_3 logInProof_151 hK hϖ hf ht
+  obtain ⟨hNBound_8, hValueNeZero_16, hP⟩ := RestrictLeSelfMeasurableConstTheory.logBound_379 w.window_spec hc2Impl hW realInProof_61 hPowBound_3 logInProof_151 hK hϖ hf ht
   generalize hm : r - k = m
   have hmkImpl : m + k = r := by omega
   obtain ⟨δ, kl, hValueNonneg, hMvPolynomialDistinct, parInProof_21⟩ : ∃ δ : ℝ, ∃ kl : ℕ, 0 ≤ δ ∧ δ ≤ Θ ^ (-((2 * A + 6 : ℕ) : ℝ)) ∧
@@ -122,7 +122,7 @@ theorem existsLogExp_5 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     · exact ⟨Θ ^ (-((2 * A + 6 : ℕ) : ℝ)), ⌈C * Real.log Θ / g.η⌉₊, Real.rpow_nonneg (by linarith) _, le_rfl,
         h₃ w sc g (matrixInProof_60 c₁ (le_max_left _ _)) (SubringOrderExponentTestData.oneLePowOneLeMulOfOneLeOfOneLe hW coefficientNormInProof hc₃) (mG c₃ hc₃) hT (hSubsetAdjoinIdentity_3 c₃ hc₃) he Θ r m k hpos
           hmkImpl hrn realInProof_61 hmarkedImpl (mΘ c₃ hc₃) logInProof_151 hβ hη ϖ i₀ hC hK hϖ f hf ht⟩
-  have hPowIdentity_311 : ∀ P ∈ sc.ω.S, coneInProof_3 (P : ℕ) sc.n (IsSaturatedImpl.polynomialInProof_3 r m k (rangeInProof_7 g f)) (IsSaturatedImpl.polynomialInProof_3 r m k (rangeInProof_7 g f)) ≤
+  have hPowIdentity_311 : ∀ P ∈ sc.ω.S, coneInProof_3 (P : ℕ) sc.n (ProfileConeEstimates.polynomialInProof_3 r m k (rangeInProof_7 g f)) (ProfileConeEstimates.polynomialInProof_3 r m k (rangeInProof_7 g f)) ≤
       72 * Θ ^ 4 := by
     intro P errInProof_14
     obtain ⟨-, hB, -⟩ := hP P errInProof_14
@@ -144,4 +144,4 @@ theorem existsLogExp_5 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
   have hA := RestrictLeSelfMeasurableConstTheory.isSaturatedPolynomial_2 (w := w) hmkImpl hrn (sc.ω.naturalInProof P hSubringGtMvPolynomial.1) asIdealInProof_4 sc.nBound hValueNeZero_16 hB hAddBound_17 hValueNonneg hQ
   exact fun E E' hu => (hA E E' hu).trans (sqrtBound_23 A hmarkedImpl (hPowIdentity_311 P hSubringGtMvPolynomial.1) hValueNonneg hMvPolynomialDistinct)
 
-end ArtinLSeries.FullImpl.RpowNegRpowPosOfPosTheory_2
+end ArtinLSeries.CoreApproximation.RpowNegRpowPosOfPosTheory_2

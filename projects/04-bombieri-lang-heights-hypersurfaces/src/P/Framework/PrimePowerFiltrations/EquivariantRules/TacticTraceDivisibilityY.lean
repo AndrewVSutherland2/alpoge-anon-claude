@@ -64,7 +64,7 @@ theorem bothInProof [Fintype Γ] {E E' : MixedSampleSpace → Γ} (h : IsUniform
   fun c => (h.2 c).trans (h'.2 c).symm
 theorem eqOrNeIndep {A : MixedSampleSpace → Γ} {B : MixedSampleSpace → Δ} {E : MixedSampleSpace → Θ} (h : Indep B A) (hE : IsDeterminedBy E A) :
     ConditionallyIndependent A (pairVariables B E) E := by
-  have lE := h.2.1.rootSharpMordellConjecture hE
+  have lE := h.2.1.of_isDeterminedBy hE
   refine ⟨h.2.1, h.1.evalEqZero lE, lE, fun c ⟨b, e'⟩ e => ?_⟩
   rcases eq_or_ne e' e with rfl | hNeInProof
   · have h₁ := (indepInProof_2 h (zInProof (submoduleInjectiveSubmodule A) hE)).2.2 b (c, e')
@@ -83,7 +83,7 @@ theorem existsSubmoduleZMod [Fintype Γ] {A : MixedSampleSpace → Δ} {B : Mixe
       eventProbability (fun ω => E ω ≠ V ω) ≤ eventProbability fun ω => E₀ ω ≠ V ω := by
   obtain ⟨I, hI⟩ := h.1.evalEqZero h.2.1
   have triv : Indep E₀ fun _ => () := ⟨h₀.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => by simp [eventProbability]⟩
-  obtain ⟨E, U, hU, hE, -, hpr, hf⟩ := disjointBound (h.1.rootSharpMordellConjecture hV) h₀ triv I
+  obtain ⟨E, U, hU, hE, -, hpr, hf⟩ := disjointBound (h.1.of_isDeterminedBy hV) h₀ triv I
   have hT : Indep (submoduleSize U) (pairVariables A B) :=
     indepInProof (I := U) (fun ω ω' e => funext fun n => e n n.2) hI hU.symm
   refine ⟨E, hE, indepInProof_3 (hT.elimInProof h).1 (zInProof (zInProof_2 hf ?_) (submoduleInjective_2 _ _)), hpr⟩

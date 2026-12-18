@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.BaseSubalgebraCondition
 open SiegelModularVarieties Matrix MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le addEqPow addIdentity_47 addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le addEqPow addIdentity_47 addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem ackBound_27 (k x : ℕ) : iteratedTower k x ≤ ack 4 (x + k) := by
@@ -50,26 +50,26 @@ theorem ackBound {R c x M D μ ω : ℕ} {H : ℝ} (h0 : 0 ≤ H) (R1Impl : 1 �
     rw [← pow_add]; exact pow_le_pow_right₀ y1Impl (by omega)
   · refine (mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) (prodEqMul.trans b) 2) w (Nat.cast_nonneg _) (by positivity)).trans ?_
     rw [← pow_mul, ← pow_add]; exact pow_le_pow_right₀ y1Impl (by omega)
-theorem nLePow_8 {x g r M δ n : ℕ} (powBoundCastInjective : ContainsSpecialLinearImpl x) (h1 : g ≤ x) (h2 : r ≤ x) (h3 : M ≤ x) (h4 : δ ≤ x)
+theorem nLePow_8 {x g r M δ n : ℕ} (powBoundCastInjective : IsLarge x) (h1 : g ≤ x) (h2 : r ≤ x) (h3 : M ≤ x) (h4 : δ ≤ x)
     (h : n ≤ (r * r + 1) * M ^ (g + g)) : n ≤ E 1 x ∧ (δ + 1) ^ n ≤ E 1 x ∧ (δ + 1) ^ n * (δ + 1) ^ n ≤ E 1 x := by
-  have c1 : Le 3 x (r * r + 1) := Le.add (j := 2) (Le.mul (j := 1) (Le.subInProof_2 h2) (Le.subInProof_2 h2)) Le.ackBound
+  have c1 : Le 3 x (r * r + 1) := Le.add (j := 2) (Le.mul (j := 1) (Le.subInProof_2 h2) (Le.subInProof_2 h2)) Le.of_le_65536
   have c2 : Le 3 x (M ^ (g + g)) := Le.pow (j := 1) (Le.subInProof_2 h3) (Le.add (j := 0) (Le.subInProof_2 h1) (Le.subInProof_2 h1))
   have cn : Le 4 x n := Le.lamInProof_2 h (Le.mul c1 c2)
-  have cp : Le 6 x ((δ + 1) ^ n) := Le.pow (j := 4) (Le.add (j := 3) (Le.subInProof_2 h4) Le.ackBound) cn
+  have cp : Le 6 x ((δ + 1) ^ n) := Le.pow (j := 4) (Le.add (j := 3) (Le.subInProof_2 h4) Le.of_le_65536) cn
   have isAdicCompleteIdeal : Le 7 x ((δ + 1) ^ n * (δ + 1) ^ n) := Le.mul cp cp
   exact ⟨integralBoundEqMin powBoundCastInjective (Le.mono cn), integralBoundEqMin powBoundCastInjective (Le.mono cp), integralBoundEqMin powBoundCastInjective (Le.mono isAdicCompleteIdeal)⟩
-theorem evalIdentity_28 {R c : ℕ} (toAffinePoint : ContainsSpecialLinearImpl c) (h : R ≤ c) : 2 * ((R + 1) * c) + 2 * R ≤ E 1 c := by
+theorem evalIdentity_28 {R c : ℕ} (toAffinePoint : IsLarge c) (h : R ≤ c) : 2 * ((R + 1) * c) + 2 * R ≤ E 1 c := by
   have c1 : Le 3 c (2 * ((R + 1) * c)) :=
-    Le.mul (j := 2) Le.ackBound (Le.mul (j := 1) (Le.add (j := 0) (Le.subInProof_2 h) Le.ackBound) (Le.subInProof_2 le_rfl))
-  have c2 : Le 3 c (2 * R) := Le.mul (j := 2) Le.ackBound (Le.subInProof_2 h)
+    Le.mul (j := 2) Le.of_le_65536 (Le.mul (j := 1) (Le.add (j := 0) (Le.subInProof_2 h) Le.of_le_65536) (Le.subInProof_2 le_rfl))
+  have c2 : Le 3 c (2 * R) := Le.mul (j := 2) Le.of_le_65536 (Le.subInProof_2 h)
   exact integralBoundEqMin toAffinePoint (Le.mono (Le.add c1 c2))
-theorem evalIff {g r M δ n : ℕ} (bM : ContainsSpecialLinearImpl M) (h : n ≤ (r * r + 1) * M ^ (g + g)) : ∃ R, ContainsSpecialLinearImpl R ∧ M + g + r + δ ≤ R ∧
+theorem evalIff {g r M δ n : ℕ} (bM : IsLarge M) (h : n ≤ (r * r + 1) * M ^ (g + g)) : ∃ R, IsLarge R ∧ M + g + r + δ ≤ R ∧
     E 95 M ≤ R ∧ n ≤ R ∧ (δ + 1) ^ n ≤ R ∧ (δ + 1) ^ n * (δ + 1) ^ n ≤ R ∧
     2 * ((R + 1) * E (600 * ((g + r) ^ 2 + 3)) R) + 2 * R ≤ eeInProof g r M δ := by
   have e : M + g + r + δ + 2 * (1 + 600 * ((g + r) ^ 2 + 3) + 95) ≤ M + δ + 1500 * (g + r + 2) ^ 2 := by nlinarith
   obtain ⟨x, hx⟩ : ∃ x, x = M + g + r + δ := ⟨_, rfl⟩
   rw [← hx] at e ⊢
-  have powBoundCastInjective : ContainsSpecialLinearImpl x := bM.mono (by omega)
+  have powBoundCastInjective : IsLarge x := bM.mono (by omega)
   obtain ⟨a, b, c⟩ := nLePow_8 powBoundCastInjective (δ := δ) (by omega) (by omega) (by omega) (by omega) h
   have u : E 1 x ≤ E 95 x := monotoneNatOfLeSuccXBoundLe (by norm_num) x
   refine ⟨E 95 x, powBoundCastInjective.E 95, rBound 95 x, stepIffWIdentityLe 95 (by omega), a.trans u, b.trans u, c.trans u,
@@ -100,16 +100,16 @@ theorem mulNeIsHomogeneous {A ι : Type} {x : A → ι → ℂ} {𝒲 : Set (Set
   · rw [map_prod]; exact Finset.prod_eq_zero (Finset.mem_univ ⟨W, a⟩) (p3Impl _ p b)
 
 def IsDomainFiniteTypeCondition : Prop := ∀ g M, subringInProof 6 g M → ∀ r 𝔲 (D : OptimalSubvarieties.distLeAdd g r M 𝔲),
-  F.Spec (OptimalSubvarieties.detEqUniv g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (ex (1 / (2 * M ^ 2)))
+  F.Spec (OptimalSubvarieties.upperLeftSiegelDomain g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (ex (1 / (2 * M ^ 2)))
 end MixedSiegelBounds.BaseSubalgebraCondition
 namespace OptimalSubvarieties.JacobiForms
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds MixedSiegelBounds.BaseSubalgebraCondition
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem hrestInProof (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {g r M ω : ℕ} (hM : 0 < M) (Γ : Subgroup (submoduleAddSubmonoid (g + r))) {𝔥 : Lie (g + r)}
     {T : Pt (g + r)} (a : IntegralIdentityLogCondition 𝔥 T) (z : TotalDegreeCondition 𝔥 ω) {x : ℝ} (hx : ((M ^ 2 * ω : ℕ) : ℝ) ≤ x) :
-    LieArithmeticActionCondition_2 Γ x (isGaloisLeFinrank (ArithmeticActionSubgroupCondition Γ) (aevalEqPolynomial_2 (M : ℚ) '' submoduleSubmodule 𝔥 T)) := by
+    LieArithmeticActionCondition_2 Γ x (hull (ArithmeticActionSubgroupCondition Γ) (aevalEqPolynomial_2 (M : ℚ) '' submoduleSubmodule 𝔥 T)) := by
   have H : LstSubgroupCondition := ⟨G.f.coeffX, G.f.submoduleMatrix_17, l.extInProof_7, l.extInProof_10, l.extInProof_8, l.extInProof_9⟩
   have n : (M : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'
   obtain ⟨δ, p, z⟩ := z
@@ -144,26 +144,26 @@ theorem matrixLeDim (z : SubringConditionCondition) {g r M : ℕ} (lv : subringI
     (d1 : ∀ i, (D.α i).degree = 1) (d2 : ∀ T i, D.θ T i = co M T (e i)) {δ Dg : ℕ} {matrixInProof_38 : ℝ} (h0 : 0 ≤ matrixInProof_38)
     {K : IntermediateField ℚ ℂ} [NumberField K] {𝒢 : Set (MvPolynomial (elimAddCases g r M) K)} (k1Impl : Module.finrank ℚ K ≤ Dg)
     (k2Impl : ∀ P ∈ 𝒢, (∃ k ≤ δ, P.IsHomogeneous k) ∧ ∀ m, Height.logHeight₁ (P.coeff m) ≤ matrixInProof_38 * Module.finrank ℚ K)
-    {Z : Set (Pt (g + r))} (eZ : Z = {T ∈ detEqUniv g r | ∀ P ∈ 𝒢, aeval (co M T) P = 0}) : ∃ ω : ℕ,
+    {Z : Set (Pt (g + r))} (eZ : Z = {T ∈ upperLeftSiegelDomain g r | ∀ P ∈ 𝒢, aeval (co M T) P = 0}) : ∃ ω : ℕ,
     ((ω : ℝ) ≤ (Dg + matrixInProof_38 + 2) ^ eeInProof g r M δ ∧ ((ω * ω : ℕ) : ℝ) ≤ (Dg + matrixInProof_38 + 2) ^ eeInProof g r M δ ∧
-      ((M ^ 2 * ω : ℕ) : ℝ) ≤ (Dg + matrixInProof_38 + 2) ^ eeInProof g r M δ) ∧ {W | F.Optimal (detEqUniv g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W}.Finite ∧
-    {W | F.Optimal (detEqUniv g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W}.ncard ≤ ω ∧ ∀ W, F.Optimal (detEqUniv g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W →
-      MvPolynomialUnivCondition (co M) (F.dim (detEqUniv g r) D.isHomogeneousIdentity W) ω W ∧ ∃ S, IsLeast {S | D.subMembershipSubalgebra S ∧ W ⊆ S} S ∧ D.EncArrTopEncData S ω := by
+      ((M ^ 2 * ω : ℕ) : ℝ) ≤ (Dg + matrixInProof_38 + 2) ^ eeInProof g r M δ) ∧ {W | F.Optimal (upperLeftSiegelDomain g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W}.Finite ∧
+    {W | F.Optimal (upperLeftSiegelDomain g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W}.ncard ≤ ω ∧ ∀ W, F.Optimal (upperLeftSiegelDomain g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W →
+      MvPolynomialUnivCondition (co M) (F.dim (upperLeftSiegelDomain g r) D.isHomogeneousIdentity W) ω W ∧ ∃ S, IsLeast {S | D.subMembershipSubalgebra S ∧ W ⊆ S} S ∧ D.EncArrTopEncData S ω := by
   classical
   have hM := lv.1
   obtain ⟨R, hAckBound, xR, f1, f2, f3Impl, f4, hx⟩ := evalIff (δ := δ) lv.arithmeticAllDegreesForm_3
     (((Fintype.card_fin _).symm.trans (Fintype.card_congr e)).le.trans (cardLePow_10 g r M))
   have R1Impl : 1 ≤ R := by omega
   obtain ⟨μ, m1, a, 𝒢', prodEqMul, maxLeMaxRightMap, modelInProof⟩ := aevalIff_4 e 𝒢 (fun P h => (k2Impl P h).1) (R := R) (by omega) f3Impl
-  obtain ⟨ω, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym⟩ := z g M lv r ⊥ D R ⟨⟨f1, by omega⟩, f2, fun i => (d1 i).le.trans R1Impl, bot_le⟩ μ (m1.trans f4)
+  obtain ⟨ω, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ := z g M lv r ⊥ D R ⟨⟨f1, by omega⟩, f2, fun i => (d1 i).le.trans R1Impl, bot_le⟩ μ (m1.trans f4)
     𝒢' prodEqMul (fun i => algebraMap K ℂ (a i)) Dg (μ * matrixInProof_38) ⟨K, inferInstance, a, k1Impl, fun _ => rfl, by
       have : (0 : ℝ) < Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
       rw [ThetaGaloisOrbits.ht, div_le_iff₀ this, mul_assoc]
       refine (Finset.sum_le_card_nsmul _ _ (matrixInProof_38 * Module.finrank ℚ K) fun i _ => ?_).trans (by simp)
       obtain ⟨P, p1, m, p2⟩ := maxLeMaxRightMap i
       rw [p2]; exact (k2Impl P p1).2 m⟩
-  have nn := ackBound (M := M) h0 R1Impl (m1.trans f4) (by omega) finsuppStrictBound hx
-  have iooCarrier : ZModTailDistSigData (detEqUniv g r) D.θ 𝒢' (fun i => algebraMap K ℂ (a i)) = Z :=
+  have nn := ackBound (M := M) h0 R1Impl (m1.trans f4) (by omega) argumentInProof_399 hx
+  have iooCarrier : ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢' (fun i => algebraMap K ℂ (a i)) = Z :=
     eZ ▸ Set.ext fun T => and_congr_right fun t => by rw [funext (d2 T), modelInProof]
   rw [iooCarrier] at w1Impl w2Impl submoduleExpSym
   refine ⟨ω, nn, w1Impl, w2Impl, fun W o => ⟨fun c => ?_, (submoduleExpSym W o).2⟩⟩

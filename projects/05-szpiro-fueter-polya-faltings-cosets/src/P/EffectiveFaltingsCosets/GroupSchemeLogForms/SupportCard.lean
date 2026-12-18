@@ -36,7 +36,7 @@ theorem monomialLeD {D : ℕ} (c : Fin (D + 1) → ℤ) : (monomialInProof_6 c).
 
 def supportCard (D B : ℕ) : ℕ := (B * B + 1) ^ D * 2 ^ D
 
-theorem finsuppLeCard {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) (D B : ℕ) :
+theorem finsuppLeCard {Γ : ℕ → ℕ} (hΓ : IsGrowthFunction Γ) (D B : ℕ) :
     B * (2 * supportCard D B + 1) ^ (D + 1) * D ≤ Γ^[9] (D + B) := by
   set b := D + B
   have hB : B ≤ Γ^[0] b := by simp [b]
@@ -44,20 +44,20 @@ theorem finsuppLeCard {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) (D B : �
   have h₁ : (b + 2) ^ 2 ≤ Γ^[1] b := hΓ.powBoundInProof_33 (i := 0) (by simp) (by simp)
   have hBBound_6 : B ≤ b := by omega
   have h₂ : B * B + 1 ≤ Γ^[1] b := le_trans (by nlinarith) h₁
-  have h₃ : (B * B + 1) ^ D ≤ Γ^[2] b := hΓ.derivIdealSheafIterate_pow_le h₂ (hΓ.up hD (by norm_num))
+  have h₃ : (B * B + 1) ^ D ≤ Γ^[2] b := hΓ.pow_le_iterate_succ h₂ (hΓ.up hD (by norm_num))
   have h₄ : 2 ^ D ≤ Γ^[2] b := hΓ.up (hΓ.powLeExp hD) (by norm_num)
-  have h₅ : supportCard D B ≤ Γ^[3] b := hΓ.mulLeMax h₃ h₄
-  have h₆ : (supportCard D B + 2) ^ 2 ≤ Γ^[4] b := hΓ.powBoundInProof_33 (by omega) (by have := hΓ.bLePow 3 b; omega)
+  have h₅ : supportCard D B ≤ Γ^[3] b := hΓ.mul_le_iterate_succ h₃ h₄
+  have h₆ : (supportCard D B + 2) ^ 2 ≤ Γ^[4] b := hΓ.powBoundInProof_33 (by omega) (by have := hΓ.le_iterate 3 b; omega)
   have h₇ : 2 * supportCard D B + 1 ≤ Γ^[4] b := le_trans (by nlinarith) h₆
-  have h₈ : D + 1 ≤ Γ^[4] b := hΓ.up (le_trans (by omega) (hΓ.addLeMax 1 b)) (by norm_num)
-  have h₉ : (2 * supportCard D B + 1) ^ (D + 1) ≤ Γ^[5] b := hΓ.derivIdealSheafIterate_pow_le h₇ h₈
-  have h₁₀ : B * (2 * supportCard D B + 1) ^ (D + 1) ≤ Γ^[6] b := hΓ.mulLeMax (hΓ.up hB (by norm_num)) h₉
-  exact hΓ.up (hΓ.mulLeMax h₁₀ (hΓ.up hD (by norm_num))) (by norm_num)
+  have h₈ : D + 1 ≤ Γ^[4] b := hΓ.up (le_trans (by omega) (hΓ.add_le_iterate 1 b)) (by norm_num)
+  have h₉ : (2 * supportCard D B + 1) ^ (D + 1) ≤ Γ^[5] b := hΓ.pow_le_iterate_succ h₇ h₈
+  have h₁₀ : B * (2 * supportCard D B + 1) ^ (D + 1) ≤ Γ^[6] b := hΓ.mul_le_iterate_succ (hΓ.up hB (by norm_num)) h₉
+  exact hΓ.up (hΓ.mul_le_iterate_succ h₁₀ (hΓ.up hD (by norm_num))) (by norm_num)
 
 end RootsNormCastRatTheory
 
 open RootsNormCastRatTheory in
-theorem algebraMapMemS {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) (E : Type) [Field E] [CharZero E] (D B : ℕ) :
+theorem algebraMapMemS {Γ : ℕ → ℕ} (hΓ : IsGrowthFunction Γ) (E : Type) [Field E] [CharZero E] (D B : ℕ) :
     ∃ S : Finset E, S.card ≤ Γ^[9] (D + B) ∧ ∀ (K : Type) [Field K] [NumberField K] [Algebra K E] (x : K),
       finrank ℚ K ≤ D → Height.mulHeight₁ x ≤ B → algebraMap K E x ∈ S := by
   classical

@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace PureShimura.E7.submoduleZMod_5
 open PureShimura.AdelicGaloisAction PureShimura.SpecialClosureComplexity
 
-theorem gMemH (lv : F.CanonicalHeightsImpl) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) : SubalgebraExpSymCondition := by
+theorem gMemH (lv : F.MemCongruenceSubgroupIff) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) : SubalgebraExpSymCondition := by
   intro D C k y M h p
   obtain ⟨k₂, f, e⟩ := R.idealMembership_2 lv c2 m0 univPiFinset h (M := 3 * M) (by omega) ⟨M, rfl⟩
   haveI := h.2.1

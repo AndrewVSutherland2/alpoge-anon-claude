@@ -11,7 +11,7 @@ public import P.GaloisReductionEstimates.EquivariantFamilies.YIdentity
 open MeasureTheory
 open scoped NNReal ENNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -51,16 +51,16 @@ theorem decIdentity {K : Type} [Field K] (W : GaussianGeometry K) {Γ Γ' Θ : T
 
 theorem PairMemDomUpperData.matrixEqCone_3 (w : PairMemDomUpperData L) (P : Nat.Primes) [Fact (P : ℕ).Prime] (hP : 7 ≤ (P : ℕ)) {n : ℕ}
     {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Δ : Type} {Z : MixedSampleSpace → Δ}
-    (hEZ : Indep E Z) : conePairing (entropyFiltration (w.A.res P) (pairVariables E Z)) (w.derivationInProof.coneImpl P n a E) = ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a :=
+    (hEZ : Indep E Z) : conePairing (entropyFiltration (w.A.res P) (pairVariables E Z)) (w.derivationInProof.localDigitFiltration P n a E) = ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a :=
   w.derivationInProof.matrixEqCone_3 P hP ha hE hEZ
 
 theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q]
     {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc β q a) {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) {P : Nat.Primes}
     (hP : P ∈ sc.ω.S)
     (hQ : ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β X) →
-      dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) ≤ sc.e) :
-    ∃ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) ≤ sc.e ∧
-      |conePairing (entropyFiltration (w.A.res P) X) (w.derivationInProof.coneImpl P sc.n a E) - rangeIoi_2 sc.n a| ≤
+      dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ sc.e) :
+    ∃ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ sc.e ∧
+      |conePairing (entropyFiltration (w.A.res P) X) (w.derivationInProof.localDigitFiltration P sc.n a E) - rangeIoi_2 sc.n a| ≤
         (radius (J.Y X) + sc.e) * (4 * sc.e / sc.T) := by
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   have hSp : P ∈ w.submoduleAddSubmonoid := J.subalgebraInProof_10 hP
@@ -98,7 +98,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 (w : PairMemDomUpp
   have naturalInProof_35 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P hP
   have hIndepEqIndepIff_3 : Indep E polynomialNode := (indepIff.mp hGt_9).2.2
   have hResEqMatrixIdentity := w.matrixEqCone_3 P naturalInProof_35 J.of_applyInProof (submoduleSubmoduleHA hGt_9) hIndepEqIndepIff_3
-  rw [coneEqRangeIoi w.fueterPolyaConjectureStatement P J.of_applyInProof.1 J.supp hPropDecidable, ← decIdentity (w.A.res P) dec hinj E polynomialNode] at hResEqMatrixIdentity
+  rw [coneEqRangeIoi w.window_spec P J.of_applyInProof.1 J.supp hPropDecidable, ← decIdentity (w.A.res P) dec hinj E polynomialNode] at hResEqMatrixIdentity
   have hLocEqDec : Loc (fun o => dec (E o, polynomialNode o)) := hGt_9.1.comp dec
   have hcard : Real.log (Fintype.card (expIdentity w.D q)) ≤ sc.T := by
     rw [w.cardIdentity_3]; push_cast; rw [Real.log_pow]; exact J.hCardBound
@@ -109,7 +109,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 (w : PairMemDomUpp
     linarith
   have hAnalyticOnNhdEqHdiff := distLeMul_3 (w.A.res P) hX.1 hLocEqDec hFinrankBoundIdentity hPowEqBy_71 hcard
   have hfsImpl := mulBoundInProof_23 hT he he1 (by positivity) (le_trans inlInProof_57 hAddEqLeTrans)
-  obtain ⟨c, hc⟩ : ∃ c : (w.A.res P).M.F, c = w.derivationInProof.coneImpl P sc.n a E := ⟨_, rfl⟩
+  obtain ⟨c, hc⟩ : ∃ c : (w.A.res P).M.F, c = w.derivationInProof.localDigitFiltration P sc.n a E := ⟨_, rfl⟩
   rw [← hc]
   rw [← hc] at hResEqMatrixIdentity
   have hnc : radius (c) ≤ radius (J.Y X) + sc.e := by
@@ -138,4 +138,4 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 (w : PairMemDomUpp
     _ ≤ (radius (J.Y X) + sc.e) * (4 * sc.e / sc.T) :=
       mul_le_mul hnc hdist dist_nonneg hMatrixNonneg
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -1,8 +1,8 @@
 import Mathlib
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -52,6 +52,6 @@ theorem hasSumEqLog {q : ℕ} (hq : 2 ≤ q) {s : ℂ} (hs : 0 < s.re) :
       rw [hpowImpl, hz, Complex.cpow_neg, inv_pow]
       field_simp
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

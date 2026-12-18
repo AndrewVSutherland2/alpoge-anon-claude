@@ -133,7 +133,7 @@ theorem algebraMapGt_28 {hLNonneg K K' : Type} [Field hLNonneg] [Field K] [Algeb
     [Algebra hLNonneg K'] [Algebra K K'] [IsScalarTower hLNonneg K K'] (root : SubmonoidMatrixSubmoduleIdealData) (transport : MatrixCondition_5)
     {p m t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K) (g : K) (u : K') (hg : g ≠ 0)
     (hu : u ^ (m + 1) = algebraMap K K' g)
-    (differentiableOnEqExp : ∀ O : ValuationSubring K, (∀ a : hLNonneg, algebraMap hLNonneg K a ∈ O) →
+    (argumentInProof_397 : ∀ O : ValuationSubring K, (∀ a : hLNonneg, algebraMap hLNonneg K a ∈ O) →
       PiTensorProductTprodCondition O (aevalNeIdeal (m + 1) (natDegreeIdentity hLNonneg c y) g))
     (O' : ValuationSubring K') (hO' : ∀ a : hLNonneg, algebraMap hLNonneg K' a ∈ O') :
     AevalConditionMatrixDetCondition O' (natDegreeIdentity hLNonneg (fun a => u * algebraMap K K' (c a))
@@ -141,7 +141,7 @@ theorem algebraMapGt_28 {hLNonneg K K' : Type} [Field hLNonneg] [Field K] [Algeb
   set φ := algebraMap K K'
   have hO : ∀ a : hLNonneg, algebraMap hLNonneg K a ∈ O'.comap φ := fun a => by
     rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]; exact hO' a
-  obtain ⟨t1, c1, y1Impl, hc1, he⟩ := root hLNonneg K p m (O'.comap φ) (natDegreeIdentity hLNonneg c y) g hg (differentiableOnEqExp _ hO)
+  obtain ⟨t1, c1, y1Impl, hc1, he⟩ := root hLNonneg K p m (O'.comap φ) (natDegreeIdentity hLNonneg c y) g hg (argumentInProof_397 _ hO)
   have ht := transport hLNonneg K hLNonneg K' φ p t t1 c y (fun a => c1 a / ∏ i, y1Impl a i) y1Impl
     (fun a => ⟨a, IsScalarTower.algebraMap_apply hLNonneg K K' a⟩) he
   refine ⟨t1, fun a => u * φ (c1 a), fun a i => φ (y1Impl a i), fun a => ?_, ?_⟩
@@ -261,7 +261,7 @@ theorem rangeEqIdeal {hLNonneg K : Type} [Field hLNonneg] [Algebra hLNonneg ℂ]
     (trdeg : ModelHasTrdegCondition_2) (submonoidCondition_2 : SubalgebraIsFractionRingCondition_3) (dual : Dual) (transport : MatrixCondition_5) (extend : SpaceAnalyticAtCondition)
     (root : SubmonoidMatrixSubmoduleIdealData) (integralExistsLift_6 : ModelValuationSubringCondition_5) {p m t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K)
     (f s : K) (hX : Nonempty (Model hLNonneg K)) (hf : f ≠ 0) (hs : s ≠ 0)
-    (differentiableOnEqExp : ∀ O : ValuationSubring K, (∀ a : hLNonneg, algebraMap hLNonneg K a ∈ O) →
+    (argumentInProof_397 : ∀ O : ValuationSubring K, (∀ a : hLNonneg, algebraMap hLNonneg K a ∈ O) →
       PiTensorProductTprodCondition O (aevalNeIdeal (m + 1) (natDegreeIdentity hLNonneg c y) f) ∧
         PiTensorProductTprodCondition O (aevalNeIdeal (m + 1) (natDegreeIdentity hLNonneg c y) (s * f))) :
     natDegreeIdentity hLNonneg c (fun a => (Fin.cons s (y a) : Fin (p + 1) → K)) = 0 := by
@@ -287,10 +287,10 @@ theorem rangeEqIdeal {hLNonneg K : Type} [Field hLNonneg] [Algebra hLNonneg ℂ]
   have hr1 : r ≠ 0 := fun h => hTransport (congrArg Subtype.val h)
   set φ := algebraMap K E
   have h1 := integralExistsLift_6 hLNonneg E t p (fun a => r * φ (c a)) (fun a i => φ (y a i)) hBaseChangeIdentity_3
-    (fun O' hO' => algebraMapGt_28 root transport c y f r hf hr (fun O hO => (differentiableOnEqExp O hO).1) O' hO')
+    (fun O' hO' => algebraMapGt_28 root transport c y f r hf hr (fun O hO => (argumentInProof_397 O hO).1) O' hO')
   have h2 := integralExistsLift_6 hLNonneg E t p (fun a => (σ * r) * φ (c a)) (fun a i => φ (y a i)) hBaseChangeIdentity_3
     (fun O' hO' => algebraMapGt_28 root transport c y (s * f) (σ * r) (mul_ne_zero hs hf)
-      (by rw [mul_pow, hσ, hr, map_mul]) (fun O hO => (differentiableOnEqExp O hO).2) O' hO')
+      (by rw [mul_pow, hσ, hr, map_mul]) (fun O hO => (argumentInProof_397 O hO).2) O' hO')
   have h3 := valueEqZero_1369 σ r hr1 (fun a => φ (c a)) (fun a i => φ (y a i)) h1 h2
   apply sizeBound (K' := E) trdeg submonoidCondition_2 dual extend hX c y s
   exact valueEqZero_342 m σ (φ s) hσ _ _ h3

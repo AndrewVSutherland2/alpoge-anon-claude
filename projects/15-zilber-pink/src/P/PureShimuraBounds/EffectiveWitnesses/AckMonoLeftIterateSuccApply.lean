@@ -29,7 +29,7 @@ theorem dimBound_39 {K α : Type} [Field K] {T : intermediateFieldInProof K} [Ls
   fun w x w' x' e => h w x w' x' fun P Q p q => e P Q ⟨p.1.trans l, fun μ => coeffGtLePow (p.2 μ) l⟩ ⟨q.1.trans l, fun μ => coeffGtLePow (q.2 μ) l⟩
 theorem dimBound_3 {D : Dt} {a b : ℕ} (h : mvPowerSeries_3 D a) (l : a ≤ b) : mvPowerSeries_3 D b :=
   ⟨h.1.trans l, ⟨h.2.1.1.trans l, fun i j k => (h.2.1.2 i j k).trans (by exact_mod_cast l)⟩, fun j => coeffGtLePow (h.2.2 j) l⟩
-theorem explicitInequalities_6 (h : ExplicitInequalitiesImpl F S) (l : ∀ R, ContainsSpecialLinearImpl R → F R ≤ G R) : ExplicitInequalitiesImpl G S :=
+theorem explicitInequalities_6 (h : ExplicitInequalitiesImpl F S) (l : ∀ R, IsLarge R → F R ≤ G R) : ExplicitInequalitiesImpl G S :=
   ⟨fun D M R s v => let n := h.nm D M R s v; let e := l R s.1
     ⟨n.r.trans e, n.bs.imp fun _ k => ⟨k.1.trans e, k.2⟩, n.one, coeffGtLePow n.ζ e, n.sc⟩,
    fun D D' α z M M' R s s' v v' a b c => dimBound_39 (h.grImpl D D' α z M M' R s s' v v' a b c) (l R s.1)⟩
@@ -39,6 +39,6 @@ theorem cardIdentity (h : frameInProof m i GeneralTypeCardCondition) (a : 6 ≤ 
   (h _ (submoduleCompletion_7 a.1) le_rfl).imp fun _ n => explicitInequalities_6 n fun R r => (fin a.1 b R r).trans (ack_mono_left R (by omega))
 theorem localResolutionDataNeZero (n : GaussianRealDistCondition S) : frameInProof 13 0 fun F => ExplicitInequalitiesImpl F S := fun _ _ l => explicitInequalities_6 n.1 fun R _ => (ackBound_30 13 R).trans (l R)
 theorem submoduleCompletionSubring : frameInProof 13 0 SubmoduleCompletionPairIdentityData := fun _ g l => ⟨g, fun R => (ackBound_30 13 R).trans (l R)⟩
-theorem linearIndependentInProof (e : F = B m) (i : ℕ) (a : 6 ≤ m ∧ m ≤ 16 := by decide) (b : i ≤ 999 := by decide) (R : ℕ) (r : ContainsSpecialLinearImpl R) :
+theorem linearIndependentInProof (e : F = B m) (i : ℕ) (a : 6 ≤ m ∧ m ≤ 16 := by decide) (b : i ≤ 999 := by decide) (R : ℕ) (r : IsLarge R) :
     casesZero^[i] F R ≤ ack 18 R := e ▸ (fin a.1 b R r).trans (ack_mono_left R (by omega))
 end PureShimuraBounds.J

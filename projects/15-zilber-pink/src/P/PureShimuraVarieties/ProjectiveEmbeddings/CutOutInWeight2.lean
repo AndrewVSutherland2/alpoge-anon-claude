@@ -27,7 +27,7 @@ def MvPolynomialEvalCondition_25 : Prop := SiegelModularVarieties.F.submoduleMat
 def SubsemiringDepAlgebraMapCondition : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ, ModelInProof X θ 𝒯 →
   SiegelModularVarieties.F.Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ → (∀ δ, ∃ c, ∀ V, CutOutInWeightImpl X θ δ V → FormsNcardCondition θ c {p ∈ V | ¬ SiegelModularVarieties.F.ClosedConditionDimCondition X θ sp V p}) →
     ∀ δ, ∃ c : ℕ, ∀ V, CutOutInWeightImpl X θ δ V → {W | SiegelModularVarieties.F.Optimal X (isHomogeneousIdentity θ) subMembershipSubalgebra V W}.encard ≤ c
-def SubmoduleMatrixSubgroupCondition_3 : Prop := SiegelModularVarieties.F.SubfieldCountableCondition → SiegelModularVarieties.F.SubfieldCountableCondition_2 → SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition → SubsemiringDepAlgebraMapCondition
+def SubmoduleMatrixSubgroupCondition_3 : Prop := SiegelModularVarieties.F.SubfieldCountableCondition → SiegelModularVarieties.F.SubfieldCountableCondition_2 → SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.GenericPointDimEqTrdeg → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition → SubsemiringDepAlgebraMapCondition
 def SubringCharZeroCondition : Prop := ∀ (A G : Type) [Group G] (a : G → A → A) (Λ : Subgroup G) (X : Set A) (𝓕 𝓕' : Set (A → ℂ))
   (subMembershipSubalgebra setInProof_3 : Set A → Prop), SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.UniformlyEncardCondition a Λ X 𝓕 𝓕' → SiegelModularVarieties.F.EmptyClosedUnionDimData X 𝓕 → (∀ S, subMembershipSubalgebra S → ∀ γ, subMembershipSubalgebra (a γ '' S)) →
   (∀ S', setInProof_3 S' ↔ ∃ S, subMembershipSubalgebra S ∧ S' = SiegelModularVarieties.F.inrBound a ⊤ S) → SiegelModularVarieties.F.ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra →
@@ -38,12 +38,12 @@ def SubmoduleMatrixBaseCondition_2 : Prop := SiegelModularVarieties.F.submoduleM
 def PtsTailGtCondition : Prop := BaseCondition fun D M κ _ θ => ∀ Λ w, AddSubgroupEncardCondition D M Λ → ∃ N : ℕ, ∀ (ι : Type) [Fintype ι] (u : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ),
   (∀ i, u i ∈ D.castGtDet ∧ matrixInProof_18 D Λ w (u i)) → ∃ P : MvPolynomial ι (MvPolynomial κ ℂ), (∀ m, (P.coeff m).IsHomogeneous N) ∧
     ∀ a, ∀ y ∈ D.X, eval a (map (eval (θ y)) P) = 0 ↔ ∃ γ ∈ D.subMembership M, ∑ i, a i * u i (arithmeticAction γ y) = 0
-def CompleteSpaceCondition : Prop := F.CanonicalHeightsImpl → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → PtsTailGtCondition
+def CompleteSpaceCondition : Prop := F.MemCongruenceSubgroupIff → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → PtsTailGtCondition
 def SubMembershipIsFormCondition : Prop := ∀ D : Dt, ∃ B : MatrixMvPolynomialCondition D.n ℝ → FrameMatrix D.L D.y₀, (∀ y ∈ D.X, IsFrame D.L D.y₀ y (B y)) ∧
   (∀ y F, IsFrame D.L D.y₀ y F → ∃ s : ℂ, s ≠ 0 ∧ ∀ Γ k f, IsForm D.L D.y₀ Γ k f → f F = s ^ k * f (B y)) ∧
   ∀ Γ ≤ D.subMembership 1, ∀ k, (∀ f, IsForm D.L D.y₀ Γ k f → D.OpensDifferentiableAtToMulData (f ∘ B) ∧ matrixInProof_18 D Γ k (f ∘ B) ∧ Bd D k (f ∘ B)) ∧
     ∀ u, D.OpensDifferentiableAtToMulData u → matrixInProof_18 D Γ k u → Bd D k u → ∃ f, IsForm D.L D.y₀ Γ k f ∧ ∀ y ∈ D.X, f (B y) = u y
-def LamCondition_15 : Prop := F.CanonicalHeightsImpl → SubringAddSubgroupCondition → CastGtContinuousOnCondition → SubMembershipIsFormCondition
+def LamCondition_15 : Prop := F.MemCongruenceSubgroupIff → SubringAddSubgroupCondition → CastGtContinuousOnCondition → SubMembershipIsFormCondition
 structure DerivationIsTranscendenceBasisDual (D : Dt) (Γ : Subgroup (memPts D.n)) (k : ℕ) {ι : Type} (u : MatrixMvPolynomialCondition D.n ℝ → ι → ℂ) : Prop where
   minpolyIdentity : ∀ i, (fun y => u y i) ∈ D.castGtDet ∧ matrixInProof_18 D Γ k fun y => u y i
   ne : ∀ y ∈ D.X, u y ≠ 0

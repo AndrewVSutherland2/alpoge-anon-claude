@@ -83,7 +83,7 @@ theorem matrixNumberField (b n : ℕ) : NumberFieldDimCondition_5 b n fun {g} Λ
     (∀ M c, M ≠ 0 → 8 ∣ M → b ≤ c → M ≤ c →
       ∃ (L : intermediateFieldAlgebraicClosure_2) (_ : NumberField L) (z : MatrixRootIntermediateFieldData (8 * g) M L), z.Ω = Ω ∧
       finrank ℚ L ≤ BotLtDvdMulTheory.factorialInProof_4 c ∧
-        Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.towerConstImpl (BotLtDvdMulTheory.factorialInProof_4 c) *
+        Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.discrBoundConst (BotLtDvdMulTheory.factorialInProof_4 c) *
           (n * n.factorial + n + 1) : ℕ)) ∧
     ∀ P : ∀ {g}, AddSubgroup (Fin g → ℂ) → Prop, NumberFieldDimCondition_5 (factorialInProof_21 b) (towerConstFactorial_2 b n) P →
       ∃ Λ', P Λ' ∧ AddSubgroupCondition_2 Λ' (addSubgroupInProof_3 (matrixInProof_220 Ω)) := by
@@ -176,7 +176,7 @@ theorem finrankIdentity_13 {a n b M : ℕ} (hM : M ≠ 0) (h8Impl : 8 ∣ M) (hn
       IsSymmPosDefCondition W → (∀ z, z ∈ addSubgroupInProof_3 W ↔ T z ∈ Λ) →
         ∃ (L : intermediateFieldAlgebraicClosure_2) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L), z.Ω = W ∧
         finrank ℚ L ≤ BotLtDvdMulTheory.factorialInProof_4 b ∧
-          Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.towerConstImpl (BotLtDvdMulTheory.factorialInProof_4 b) *
+          Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.discrBoundConst (BotLtDvdMulTheory.factorialInProof_4 b) *
             (n * n.factorial + n + 1) : ℕ) := by
   rintro K _ A σ U t u ha hA hK good x W T hW weierstrassPIdentity
   obtain ⟨S, out, size⟩ := unionEqNumberField K n

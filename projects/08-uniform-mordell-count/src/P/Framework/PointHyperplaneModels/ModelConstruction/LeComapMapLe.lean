@@ -54,12 +54,12 @@ theorem MvPolynomialSmallAevalIsLeftData.matrixIdentity_320 (σ : MvPolynomialSm
   refine ⟨⟨N, mapLeMono σ.d c, topInProof⟩, fun x y => ?_, fun z => ?_, fun z x => ?_⟩ <;> simp only [leComapEq]
   · exact matrixBound_10 c _ _
   · exact hc.lowIdentity _
-  · exact IdealIndRenameBindData.matrixBound hc.topInProof ((hc.topInProof.sEqStep _).1 (hc.comapBound (σ.d.mapFiltration x)))
+  · exact ConePairingsCancelAt.matrixBound hc.topInProof ((hc.topInProof.sEqStep _).1 (hc.comapBound (σ.d.mapFiltration x)))
       ((hc.topInProof.sEqStep _).1 (hc.comapBound (σ.d.mapFiltration z)))
 
 theorem stepInProof {L : Type*} [CompleteRankLattice L] {n n' x y : L2Filtration L} (h : L2Filtration.IsOpposite n n') (hx : L2Filtration.PairingsCancelOnSteps n n' x)
     (hy : L2Filtration.PairingsCancelOnSteps n n' y) : L2Filtration.PairingsCancelOnSteps n n' (x ⊞₂ y) :=
-  (h.sEqStep _).2 (IdealIndRenameBindData.box h ((h.sEqStep _).1 hx) ((h.sEqStep _).1 hy))
+  (h.sEqStep _).2 (ConePairingsCancelAt.box h ((h.sEqStep _).1 hx) ((h.sEqStep _).1 hy))
 end State
 
 section Frames
@@ -115,16 +115,16 @@ theorem boxIdentityBoxConditionEq {X Y : PointHyperplaneModel a} (h : Eqv X Y) :
 theorem flatMemEq (t : ℝ≥0) (X : PointHyperplaneModel a) : (t • X).V = t • X.V := (boxIdentity t _ _).symm
 theorem topParEq {X Y Z : PointHyperplaneModel a} (h : IsBoxSum X Y Z) : Z.V = X.V ⊞₂ Y.V := by
   have topInProof : ∀ i, L2Filtration.IsOpposite (Y.f i) (Y.h i) := fun i => Y.valueEqZero_32 (eventuallyGtAtTopMono i) (by simp)
-  have par : ∀ {W : PointHyperplaneModel a}, Compatible W Y → ∀ i j, IdealIndRenameBindData (Y.f i) (Y.h i) (W.f j) := fun hW i j =>
+  have par : ∀ {W : PointHyperplaneModel a}, Compatible W Y → ∀ i j, ConePairingsCancelAt (Y.f i) (Y.h i) (W.f j) := fun hW i j =>
     ((topInProof i).sEqStep _).1 (hW.impTopSmulEq (eventuallyGtAtTopMono i) (by simp) (valueNeZero_3 j) (by
       rcases eq_or_ne i j with rfl | hij
       · exact .inr ⟨1, by simp⟩
       · exact .inl (by simp [hij])))
-  have indepInProof_41 : ∀ i, IdealIndRenameBindData (Y.f i) (Y.h i) (X.f 0 ⊞₂ X.f 1) := fun i => IdealIndRenameBindData.box (topInProof i) (par h.1 i 0) (par h.1 i 1)
+  have indepInProof_41 : ∀ i, ConePairingsCancelAt (Y.f i) (Y.h i) (X.f 0 ⊞₂ X.f 1) := fun i => ConePairingsCancelAt.box (topInProof i) (par h.1 i 0) (par h.1 i 1)
   rw [V, V, V, f, f, h.F (valueNeZero_3 0), h.F (valueNeZero_3 1),
-    ← IdealIndRenameBindData.elimInProof (topInProof 1) (IdealIndRenameBindData.box (topInProof 1) (par h.1 1 0) (par Y.topConstSmul 1 0)) (par h.1 1 1),
-    ← IdealIndRenameBindData.elimInProof (topInProof 1) (indepInProof_41 1) (par Y.topConstSmul 1 0), boxMidIdentityEq (X.f 0 ⊞₂ Y.f 0) (X.f 1),
-    ← IdealIndRenameBindData.elimInProof (topInProof 0) (par h.1 0 1) (par h.1 0 0), boxMidIdentityEq (X.f 1)]
+    ← ConePairingsCancelAt.elimInProof (topInProof 1) (ConePairingsCancelAt.box (topInProof 1) (par h.1 1 0) (par Y.topConstSmul 1 0)) (par h.1 1 1),
+    ← ConePairingsCancelAt.elimInProof (topInProof 1) (indepInProof_41 1) (par Y.topConstSmul 1 0), boxMidIdentityEq (X.f 0 ⊞₂ Y.f 0) (X.f 1),
+    ← ConePairingsCancelAt.elimInProof (topInProof 0) (par h.1 0 1) (par h.1 0 0), boxMidIdentityEq (X.f 1)]
 theorem distLeReal_2 {X Y : PointHyperplaneModel a} (h : Compatible X Y) : dist X.V Y.V ≤ 2 * dist (X.f 0) (Y.f 0) := by
   have h₁ : dist (X.f 1) (Y.f 1) = dist (X.f 0) (Y.f 0) := by
     rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, integrableOnEqIoi, integrableOnEqIoi, X.powIdentity_12 (valueNeZero_3 1), Y.powIdentity_12 (valueNeZero_3 1),

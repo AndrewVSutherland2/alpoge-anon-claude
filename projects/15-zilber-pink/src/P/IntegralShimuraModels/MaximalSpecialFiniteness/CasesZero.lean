@@ -34,7 +34,7 @@ theorem matrixBindEmpty (z : modelInProof_2 m R) (h : elimInProof_4 m R x) (k : 
   exact subringMono e ((powBoundUnfold z.1).trans grImpl.iterateAttributeLe)
 theorem containsSpecialLinearSubringMono (z : modelInProof_2 m R) (h : elimInProof_4 m R x) (k : SubringMonoCondition m R f) : IsAlgebraicSubringCondition (F (F R)) (T.ev x f) := by
   obtain ⟨Q, a, b, c, e⟩ := k
-  have B : ContainsSpecialLinearImpl (F R) := z.1.trans (grImpl.auxTerm R)
+  have B : IsLarge (F R) := z.1.trans (grImpl.auxTerm R)
   refine subringMono (rangeInProof_17 (p := Q.map (T.ev x : T.R →+* ℂ)) (K.P.starIdentity B) (a.map _).ne_zero (Polynomial.natDegree_map_le.trans (b.trans (grImpl.auxTerm R)))
     (fun i => ?_) ?_) ((powBoundUnfold B).trans grImpl.iterateAttributeLe)
   · rw [Polynomial.coeff_map]; exact matrixBindEmpty grImpl z h (c i)
@@ -73,9 +73,9 @@ theorem matInProof_3 (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondit
   exact a c _ ((Nat.Prime.coprime_iff_not_dvd hp).2 fun t => (b j).2 p hp t (Dvd.intro _ rfl)).symm (.inl (b j)) η k η
     (Subgroup.mem_zpowers η)
 
-theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (tm : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) (injSubringIdentity : HeckeFrobenius.SubringIsDomainCondition) (u0 : IntegralExpansions.U0Impl) (sub : IntegralExpansions.GeneralTypeIsAlgebraicCondition) (inj : IntegralExpansions.ValuationSubringAevalCondition)
+theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (tm : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) (injSubringIdentity : HeckeFrobenius.SubringIsDomainCondition) (u0 : IntegralExpansions.U0Impl) (sub : IntegralExpansions.GeneralTypeIsAlgebraicCondition) (inj : IntegralExpansions.ValuationSubringAevalCondition)
     (matrixMemSubgroup : HeckeFrobenius.SubmoduleValuationCondition) (valuationCen : HeckeFrobenius.ValuationRationalPointCondition_2) (secInProof_10 : HeckeFrobenius.MvPolynomialSubgroupCondition) (derivationIdentity_6 : HeckeFrobenius.SubgroupExtCondition) (pderivGt : HeckeFrobenius.matrixInProof_72) (iffNeZero : HeckeFrobenius.SubmoduleCompletionCoprimeCondition) (ext : HeckeFrobenius.PtsMatrixCondition) (detMatrix : SubgroupMvPolynomialCondition F S) (submoduleFiniteDimensional : AlgSubfieldCondition F)
-    (cardEqNatDegree : PolynomialSubringCondition F) (cp : UltrafilterFilterCondition F S) (oneLtLog : MvPolynomialSubgroupCondition F) (inlLeExp : DynamicalSettingImpl F S) (adjoinIffDetMatrix : ElimMvPolynomialCondition F S) (valuationLeFinrank : SubalgebraCastCondition F) (msInProof : SubalgebraTopCondition_2 F S) (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondition_2 F S)
+    (cardEqNatDegree : PolynomialSubringCondition F) (cp : UltrafilterFilterCondition F S) (oneLtLog : MvPolynomialSubgroupCondition F) (inlLeExp : HeckeOrbitDenseModP F S) (adjoinIffDetMatrix : ElimMvPolynomialCondition F S) (valuationLeFinrank : SubalgebraCastCondition F) (msInProof : SubalgebraTopCondition_2 F S) (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondition_2 F S)
     (al : PrimeValuationSubringCondition_2 F S) (aevalIdentity_6 : AlgebrCondition F) (subMembership : SubringSubCondition) : CoprimeCondition (casesZero F) S := by
   intro D c 𝔱 M T o m R factorialBoundIdentity zzImpl
   classical
@@ -89,7 +89,7 @@ theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (r
   obtain ⟨ρ, hSec_6⟩ := cardEqNatDegree _ _ _ l.one.1 b₁
   obtain ⟨T', m', e, L, -, ms, leCiSupBddAboveRangeLe, lb, lp, differentiableAtGtTop⟩ := msInProof _ _ _ _ o m (F (F R)) zzImpl.up _ _ _ _ o₁ m₁ _ z z₁ (powBoundInProof_34 subalgebraInProof_272) (subringMonoMatrix sz) l.natDegreeEqQ.1
   refine withReducibleLeRfl_3 (inlLeExp _ _ ρ _ _ _ o₁ m₁ _ hSec_6 z₁) fun r _ hr colIdentity den x pxImpl submatrixInProof I => ?_
-  have := grImpl.subMemSubmodule (show ContainsSpecialLinearImpl r from show 65536 ≤ r by omega)
+  have := grImpl.subMemSubmodule (show IsLarge r from show 65536 ≤ r by omega)
   have c1 : c = matrixInProof_4 (φ.map Int.cast) *ᵥ D₁.y₀ + z := matrixEqCast_5 (φ := φ) ▸ l.pt.1
   obtain ⟨y, a, t₀, ry, pyImpl, e1, e2⟩ : ∃ (y : T'.X) (a : _) (t : ℂˣ), elimInProof_4 m' (F (F (F (F (F r))))) y ∧ o₁.pr (e.x y) = D₁.y₀ ∧
       t.1 = L.s a y ∧ x = t • L.l y := by
@@ -107,12 +107,12 @@ theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (r
     exact (aevalIdentity_6 T' m' _ ms.1.up y I₁ τ₁ _ k ry (right_ne_zero_of_mul (map_mul (T'.ev y) _ _ ▸ primrecGtUnpair)) c₀.2.2 (leCiSupBddAboveRangeLe.2 a _).up).up
   · obtain ⟨κ, h⟩ := (o.im.2 _ _).1 ((o.sc c factorialBoundIdentity.2.1.1.1).1.trans pxImpl.symm)
     obtain ⟨w1Impl, w2Impl⟩ := derivMemW L u0 G₀ c₀ e1 I (e2.symm.trans h) fun k => Submodule.subset_span (Set.mem_range_self k)
-    rintro _ (rfl | ⟨w, a, finsuppStrictBound, k, rfl⟩)
+    rintro _ (rfl | ⟨w, a, argumentInProof_399, k, rfl⟩)
     · exact w1Impl
-    obtain ⟨w₁, b0Impl, b1Impl, b2Impl⟩ := differentiableAtGt_5 ch auImpl rangeLeStar l a finsuppStrictBound k
+    obtain ⟨w₁, b0Impl, b1Impl, b2Impl⟩ := differentiableAtGt_5 ch auImpl rangeLeStar l a argumentInProof_399 k
     obtain ⟨κ', h'⟩ := (o₁.im.2 _ _).1 ((o₁.sc _ l.one.1.1.1.1).1.trans pyImpl.symm)
     refine w2Impl (fun s => κ' • e.x.symm (o₁.sec (w₁ s))) (fun s => o.sec (w s)) (e.x.injective (by rw [(e.act _).1, e.x.apply_symm_apply, b0Impl, h']))
-      (congrArg _ finsuppStrictBound) (fun j f d => ?_) (fun i => differentiableAtGt_3 (secGt M0 is i) a.2.1 (differentiableOnGtBall a)) ?_
+      (congrArg _ argumentInProof_399) (fun j f d => ?_) (fun i => differentiableAtGt_3 (secGt M0 is i) a.2.1 (differentiableOnGtBall a)) ?_
     · simp only [show ∀ y, T'.ev (κ' • y) f = _ from d κ']
       exact (b2Impl _ (differentiableAtGtTop j f d)).const_mul _
     · filter_upwards [Metric.ball_mem_nhds (0 : ℂ) one_pos] with s u
@@ -182,7 +182,7 @@ theorem casesZero_5 (secInProof_7 : IntegralExpansions.FinrankValuationCondition
   obtain ⟨x₀, hContinuousIdentity_3, hx₀⟩ := (adjoinIffDetMatrix _ _ _ _ o m _ zzImpl).1 c hValueNonneg_31 factorialBoundIdentity.2.2.1
   obtain ⟨s₀, hs₀⟩ : ∃ s : ℂˣ, x₀ = s • o.sec c := (o.im.2 _ _).1 ((o.sc c hValueNonneg_31.1).1.trans hContinuousIdentity_3.symm)
   refine withReducibleLeRfl_3 (detMatrixInj D c 𝔱 M T o m R factorialBoundIdentity zzImpl) fun r _ hr colIdentity hLr => ?_
-  have := grImpl.subMemSubmodule (show ContainsSpecialLinearImpl r from show 65536 ≤ r by omega)
+  have := grImpl.subMemSubmodule (show IsLarge r from show 65536 ≤ r by omega)
   choose W _ hIsIntegralIdentity_19 hWEqPolynomial toLexInProof_11 using fun q : hfInProof_3 c 𝔱 × toLexInProof m => hLr q.1.1 q.1.2 x₀ hContinuousIdentity_3 hx₀.up q.2
   refine impValuationSubring (maxGt (maxGt (maxGtLeISup toLexInProof_11) (matInProof_3 grImpl colIdentityIntegrableGt al zzImpl.up hr)) (maxGt (maxGt (impPrime (adjoinIffDetMatrix _ _ _ _ o m _ zzImpl).2) (impPrimeGt_2 hx₀.mvPolynomialEqAeval))
     (impPrimeFactorialPosLt (F (F r))))) fun p v hp ⟨⟨h1, h3Impl⟩, ⟨⟨differentiableAtInProof_33, _⟩, h5⟩, h6Impl⟩ Δ x hΔ hxc h3InProof => ?_
@@ -212,14 +212,14 @@ theorem casesZero_5 (secInProof_7 : IntegralExpansions.FinrankValuationCondition
       simpa [mul_apply, one_apply, Pi.single_apply, eq_comm] using congrFun (congrFun hE b) j)
   intro i
   obtain ⟨u, hu⟩ := Set.mem_iUnion.1 (hg i)
-  obtain ⟨wittVectorSubfield_16, Δ', -, hValueNeZero_15⟩ := (secInProof_5 D (S.C D) M T o m hM h3 hIs).1 r M u.1
+  obtain ⟨wittVectorSubfield_16, Δ', -, argumentInProof_429⟩ := (secInProof_5 D (S.C D) M T o m hM h3 hIs).1 r M u.1
   have hvan : AevalNormCondition v.V Δ' x₀ (f * f) := by
     intro η hη t ht
-    have existsCongr : η ∈ Δ := (hΔ η).2 ((hValueNeZero_15 η).1 hη).1
+    have existsCongr : η ∈ Δ := (hΔ η).2 ((argumentInProof_429 η).1 hη).1
     have := hfVImpl η existsCongr t ht
     rw [map_mul, Valuation.map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_right' this.le) this
-  obtain ⟨g0Impl, hg0, -, hW⟩ := (h1 (u, I)).2 Δ' j j hValueNeZero_15 f hfB f hfB hfDImpl hfDImpl
+  obtain ⟨g0Impl, hg0, -, hW⟩ := (h1 (u, I)).2 Δ' j j argumentInProof_429 f hfB f hfB hfDImpl hfDImpl
     (fun y I' τ' h => ⟨hfI y I' τ' h, hfI y I' τ' h⟩) hvan
   have hSec_2 : g0Impl = f := by simpa using hg0
   subst hSec_2

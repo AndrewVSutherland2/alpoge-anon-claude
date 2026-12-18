@@ -12,7 +12,7 @@ theorem sqrtBound_62 (C : ℝ) : ∃ N : ℕ, 2 ≤ N ∧ C * N / Real.sqrt (Rea
   have h2 : (2 : ℝ) < N := lt_of_le_of_lt (le_max_left _ _) hN
   have hexpImpl : Real.exp (C ^ 2 + 1) < N := lt_of_le_of_lt (le_max_right _ _) hN
   have hNpos : (0 : ℝ) < N := by linarith
-  have differentiableOnEqExp : C ^ 2 + 1 < Real.log N := by
+  have argumentInProof_397 : C ^ 2 + 1 < Real.log N := by
     rw [Real.lt_log_iff_exp_lt hNpos]; exact hexpImpl
   have hC : |C| < Real.sqrt (Real.log N) := by
     rw [Real.lt_sqrt (abs_nonneg C), sq_abs]; linarith

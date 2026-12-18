@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataStar
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FrameIdentity
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ZMODLtPow
-public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrobeniusResidues.OtherIndices
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataIdealInclusion2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.SubringIdealInclusion
@@ -25,7 +25,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-theorem toExtLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem toExtLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ) (x y : ι)
       (i j Q : ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z))
       (τ τ' : L ≃ₐ[ℚ] L) (j₁ j₂ : ℕ),
@@ -39,7 +39,7 @@ theorem toExtLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
       ¬ RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ)) =
         RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ')) →
     conePairing (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X)) (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F' (t z).2)) q (Function.update X x (E.w.submoduleSubfieldZMod 1 (X x) fun o => (1 : 𝓞 L) * E.w.submoduleInProof_5 1 (X y) o)))) ≤
-      conePairing (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X)) (E.S.polynomialIdentity (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) + (E.Z ^ k)⁻¹ := by
+      conePairing (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X)) (E.S.polynomialIdentity (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) + (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨k', c₁, hC⟩ := APropTheory.sMemEval (L := L) κ k
   obtain ⟨c₂, injectiveAlgebraMap_27⟩ := localResolutionDataIdealInclusion (L := L) hH k'
@@ -84,15 +84,15 @@ theorem toExtLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
   have hAy : IntegralIdentityLogCondition E.w E.sc m (E.P ^ e) := by
     rw [← hqz y hyx]
     exact hadm y
-  have mvPolynomialCastRingHom_6 : ∀ z : ArtinLSeriesLocalResolutionData x y, IntegralIdentityLogCondition E.w E.sc m (E.P ^ e) := fun z => by
+  have mvPolynomialCastRingHom_6 : ∀ z : OtherIndices x y, IntegralIdentityLogCondition E.w E.sc m (E.P ^ e) := fun z => by
     rw [← hqz z.1 z.2.1]
     exact hadm z.1
   have frameInProof_4 : IntegralIdentityLogCondition E.w E.sc m (E.P ^ e * E.Υ ^ 4) := hA E hMonoIdentity_4 m (r₁ + r₂) _ hm1 realInProof_34 hmn hr mvPolynomialInProof_11
   have hIdealInclusionIdentity_13 : ∀ z, E.MatrixPosCardBitsData m (E.idealInclusion (F (t z).1)) (q z) := fun z => hIdealInclusionIdentity_9 _ (hle z).1 _ (hadm z)
   have hIdealInclusionIdentity_10 : ∀ z, E.MatrixPosCardBitsData m (E.idealInclusion (F' (t z).2)) (q z) := fun z => hIdealInclusionIdentity_7 _ (hle z).2 _ (hadm z)
-  have hIdealInclusionEqBy_3 : ∀ z, E.MatrixPosCardBitsData m (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y z) (q z) := by
+  have hIdealInclusionEqBy_3 : ∀ z, E.MatrixPosCardBitsData m (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y z) (q z) := by
     intro z
-    simp only [artinLSeriesLocalResolutionData_5]
+    simp only [swapEntries]
     split_ifs
     · exact hIdealInclusionIdentity_7 _ (hle y).2 _ (hadm z)
     · exact hIdealInclusionIdentity_7 _ (hle x).2 _ (hadm z)
@@ -104,14 +104,14 @@ theorem toExtLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
       rw [Function.update_self]
       exact RightInvLeftInvTheory.submoduleEqCoeffIdentity E (X x) (X y))
     (fun z hz => Function.update_of_ne hz _ _)
-  have hDistGtToNNReal_2 := MapUnivEquivToEmbeddingTheory.submoduleExpIdentityGt E hxy (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) m q X evalDerivative_2 hqz hJImpl
+  have hDistGtToNNReal_2 := MapUnivEquivToEmbeddingTheory.submoduleExpIdentityGt E hxy (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) m q X evalDerivative_2 hqz hJImpl
     hIdealInclusionEqBy_3
-  have hsx : artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y x = E.idealInclusion (F' (t y).2) := by simp [artinLSeriesLocalResolutionData_5]
-  have hsy : artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y y = E.idealInclusion (F' (t x).2) := by simp [artinLSeriesLocalResolutionData_5, hyx]
-  have heightLeFinrank : (fun z : ArtinLSeriesLocalResolutionData x y => artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y z.1) =
+  have hsx : swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y x = E.idealInclusion (F' (t y).2) := by simp [swapEntries]
+  have hsy : swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y y = E.idealInclusion (F' (t x).2) := by simp [swapEntries, hyx]
+  have heightLeFinrank : (fun z : OtherIndices x y => swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y z.1) =
       fun z => E.idealInclusion (F' (t z.1).2) := by
     funext z
-    simp [artinLSeriesLocalResolutionData_5, z.2.1, z.2.2]
+    simp [swapEntries, z.2.1, z.2.2]
   rw [hsx, hsy, heightLeFinrank] at hDistGtToNNReal_2
   rw [key1Impl, key2Impl, hDistGtToNNReal_2]
   beta_reduce

@@ -11,10 +11,10 @@ open Fintype (card)
 section Bounds
 variable {G : ℕ → ℕ}
 
-private theorem mulLePow_3 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' :=
   (hG.1.iterate i hb).trans (Function.monotone_iterate_of_id_le (mulLePow_3 hG) hij b')
 
@@ -22,16 +22,16 @@ private theorem powBoundInProof_95 {G' : ℕ → ℕ} (h : Lift G G') {k : ℕ} 
     G^[k] b ≤ G' b :=
   (powBoundInProof_6 h.1 hk le_rfl).trans (h.2 b)
 
-private theorem addLeMul_2 (hG : ValuationCondition G) {x y m : ℕ} (hx : x ≤ m) (hy : y ≤ m) :
+private theorem addLeMul_2 (hG : IsGrowthFunction G) {x y m : ℕ} (hx : x ≤ m) (hy : y ≤ m) :
     x + y ≤ G m := by
   have : x + y ≤ (m + 2) ^ 2 := by nlinarith
   exact this.trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 m))
 
-private theorem addBound_639 (hG : ValuationCondition G) (g : ℕ) : g * g + g ≤ G g := by
+private theorem addBound_639 (hG : IsGrowthFunction G) (g : ℕ) : g * g + g ≤ G g := by
   have : g * g + g ≤ (g + 2) ^ 2 := by nlinarith
   exact this.trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 g))
 
-private theorem powBoundInProof_1427 (hG : ValuationCondition G) {g a b : ℕ} (ha : a ≤ g) (hb : b ≤ g) :
+private theorem powBoundInProof_1427 (hG : IsGrowthFunction G) {g a b : ℕ} (ha : a ≤ g) (hb : b ≤ g) :
     a + b ^ a ≤ G g := by
   have h1 : b ^ a ≤ (g + 2) ^ g :=
     (Nat.pow_le_pow_left (by omega) a).trans (Nat.pow_le_pow_right (by omega) ha)

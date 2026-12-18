@@ -26,7 +26,7 @@ private theorem logLeFactorial_3 {x L : ℝ} (a N d : ℕ) (hL : 0 ≤ L)
           push_cast
           rw [Real.log_mul (by positivity) (by positivity), Real.log_mul hF0.ne' (by positivity),
             Real.log_pow, Real.log_pow, Real.log_exp]
-  have differentiableOnEqExp : ∀ n : ℕ, Real.log ((n : ℝ) + 1) ≤ n := fun n => by
+  have argumentInProof_397 : ∀ n : ℕ, Real.log ((n : ℝ) + 1) ≤ n := fun n => by
     have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < n + 1 by positivity)
     linarith
   have hfac : Real.log N.factorial ≤ (N : ℝ) * N := by
@@ -35,11 +35,11 @@ private theorem logLeFactorial_3 {x L : ℝ} (a N d : ℕ) (hL : 0 ≤ L)
     calc Real.log N.factorial ≤ Real.log (((N + 1) ^ N : ℕ) : ℝ) :=
           Real.log_le_log hF0 (by exact_mod_cast hle)
       _ = N * Real.log ((N : ℝ) + 1) := by push_cast; rw [Real.log_pow]
-      _ ≤ N * N := mul_le_mul_of_nonneg_left (differentiableOnEqExp N) (Nat.cast_nonneg N)
+      _ ≤ N * N := mul_le_mul_of_nonneg_left (argumentInProof_397 N) (Nat.cast_nonneg N)
   have hleInProof : Real.log Q ≤ 2 * (a : ℝ) * N + 2 * N + 1 := by
-    have h3 := differentiableOnEqExp N
-    have h4 := differentiableOnEqExp (N + 1)
-    have h5 := differentiableOnEqExp (a * N)
+    have h3 := argumentInProof_397 N
+    have h4 := argumentInProof_397 (N + 1)
+    have h5 := argumentInProof_397 (a * N)
     rw [hQEqAdd]
     push_cast at h4 h5 ⊢
     rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),

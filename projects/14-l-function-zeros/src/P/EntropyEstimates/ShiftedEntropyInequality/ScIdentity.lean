@@ -43,11 +43,11 @@ theorem rpowNonnegLe (v : SpecAlgebraicClosureCarrier) : (padicIntDistinct v : �
   | some a => simp [padicIntDistinct]; norm_num
 
 theorem finCasesEq_28 (i : Fin 3) :
-    artinLSeriesFilter_2 i = some (-1) ∨ artinLSeriesFilter_2 i = some (-2) ∨ artinLSeriesFilter_2 i = none := by
-  fin_cases i <;> simp [artinLSeriesFilter_2]
+    threePoints i = some (-1) ∨ threePoints i = some (-2) ∨ threePoints i = none := by
+  fin_cases i <;> simp [threePoints]
 
 theorem logLeCard_5 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (hinj : Function.Injective (matrixInProof_47 𝓔 N))
-    {qInProof Θ : ℝ} (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (differentiableOnEqExp : Real.log qInProof ≤ Θ ^ 2) (hΘ : 4 ≤ Θ)
+    {qInProof Θ : ℝ} (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (argumentInProof_397 : Real.log qInProof ≤ Θ ^ 2) (hΘ : 4 ≤ Θ)
     (hκ : (κ : ℝ) ≤ Θ) (hm : (m : ℝ) ≤ Θ) :
     Real.log (Fintype.card (CoeffEvalCondition 𝓔 N)) ≤ (2 * Θ ^ 2) ^ 2 := by
   set subringPadicAlgCl : ℝ := max qInProof 1 with hRLeG
@@ -57,7 +57,7 @@ theorem logLeCard_5 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ
   have hLogEqBy_191 : Real.log subringPadicAlgCl ≤ Θ ^ 2 := by
     rcases le_total qInProof 1 with h | h
     · rw [hRLeG, max_eq_right h, Real.log_one]; positivity
-    · rw [hRLeG, max_eq_left h]; exact differentiableOnEqExp
+    · rw [hRLeG, max_eq_left h]; exact argumentInProof_397
   have realInProof_36 : Real.log 3 ≤ 2 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num); linarith
   have hLogIdentity_5 : Real.log (2 * subringPadicAlgCl + 1) ≤ 2 + Θ ^ 2 := by
@@ -83,22 +83,22 @@ theorem logLeCard_5 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ
     _ ≤ Θ * (Θ + 1) * (2 + Θ ^ 2) := mul_le_mul realInProof_62 hLogIdentity_5 hpos (by positivity)
     _ ≤ (2 * Θ ^ 2) ^ 2 := hbig
 
-theorem artinLSeriesLog {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ))
+theorem radius_famInProof_le {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ))
     (hinj : Function.Injective (matrixInProof_47 𝓔 N)) {qInProof Θ : ℝ} (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof)
-    (differentiableOnEqExp : Real.log qInProof ≤ Θ ^ 2) (hΘ : 4 ≤ Θ) (hκ : (κ : ℝ) ≤ Θ) (hm : (m : ℝ) ≤ Θ) (v : SpecAlgebraicClosureCarrier)
+    (argumentInProof_397 : Real.log qInProof ≤ Θ ^ 2) (hΘ : 4 ≤ Θ) (hκ : (κ : ℝ) ≤ Θ) (hm : (m : ℝ) ≤ Θ) (v : SpecAlgebraicClosureCarrier)
     (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (hX : IsUniformLocal X) :
     radius ((famInProof (w := w) m v (matrixInProof_47 𝓔 N)).Y X) ≤ 2 * Θ ^ 3 := by
   refine (ArtinLSeries.FloorNonnegCardIccTheory_2.logCard_9 v (matrixInProof_47 𝓔 N) X hX).trans ?_
   have hs : √(Real.log (Fintype.card (CoeffEvalCondition 𝓔 N))) ≤ 2 * Θ ^ 2 := by
     rw [← Real.sqrt_sq (show (0 : ℝ) ≤ 2 * Θ ^ 2 by positivity)]
-    exact Real.sqrt_le_sqrt (logLeCard_5 𝓔 hinj matrixInProof_955 differentiableOnEqExp hΘ hκ hm)
+    exact Real.sqrt_le_sqrt (logLeCard_5 𝓔 hinj matrixInProof_955 argumentInProof_397 hΘ hκ hm)
   calc (m : ℝ) * √(Real.log (Fintype.card (CoeffEvalCondition 𝓔 N))) ≤ Θ * (2 * Θ ^ 2) :=
         mul_le_mul hm hs (Real.sqrt_nonneg _) (by linarith)
     _ = 2 * Θ ^ 3 := by ring
 
 theorem submoduleLeAdd_11 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] {ϖ : ℝ≥0} (hϖ : 1 ≤ (ϖ : ℝ)) (R : ℕ) (θ : ℝ≥0)
     (z : SpecAlgebraicClosureCarrier → FamImpl w Γ) {F : ℝ} (hF : 0 ≤ F) (hz : ∀ v (X : MixedSampleSpace → Γ), IsUniformLocal X → radius ((z v).Y X) ≤ F) :
-    FamilyOperations.submoduleInProof_46 (FamilyOperations.univCard θ (famInProof_3 ϖ R z)) ≤ 12 * F + 72 := by
+    FamilyOperations.uniformRadius (FamilyOperations.univCard θ (famInProof_3 ϖ R z)) ≤ 12 * F + 72 := by
   by_cases hX : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X
   · obtain ⟨X, hXLeExp⟩ := hX
     rw [FamilyOperations.submoduleIdentity_5 _ X hXLeExp]
@@ -108,7 +108,7 @@ theorem submoduleLeAdd_11 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type
     have h3 : 2 / (ϖ : ℝ) ≤ 2 := div_le_self (by norm_num) hϖ
     have h4 : 22 / (ϖ : ℝ) ≤ 22 := div_le_self (by norm_num) hϖ
     exact h1.trans (by linarith)
-  · unfold FamilyOperations.submoduleInProof_46
+  · unfold FamilyOperations.uniformRadius
     rw [dif_neg hX]
     linarith
 
@@ -119,8 +119,8 @@ namespace ArtinLSeries.Filter
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
 theorem scIdentity_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
@@ -129,13 +129,13 @@ theorem scIdentity_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     ∀ (Q' : Fin (m + 1) → ℕ) [∀ i, NeZero (Q' i)], UnivFilterCondition_2 ((g.β * sc.T) ^ c) Q' →
       (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
       (∀ i, qInProof * (g.β * sc.T) ^ c ≤ Q' i) →
-    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))),
+    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))),
       Le (zMod_19 (𝓔 := 𝓔) (N := N) (Q := Q') 1) (famInProof_10 (κ := κ) ϖ R' K) (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C * ResidueFamilyEstimates.oneInProof sc 5) ∧
-        FamilyOperations.submoduleInProof_46 (famInProof_10 (κ := κ) ϖ R' K) ≤ Θ ^ C ∧ FamilyOperations.submoduleInProof_46 (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ≤ Θ ^ C := by
+        FamilyOperations.uniformRadius (famInProof_10 (κ := κ) ϖ R' K) ≤ Θ ^ C ∧ FamilyOperations.uniformRadius (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ≤ Θ ^ C := by
   obtain ⟨c0, h0⟩ := neZeroLeLast
   obtain ⟨ch, hh⟩ := ArtinLSeries.Filter.GtIffLtRevTheory.coeffConditionGe
   refine ⟨8, c0 + ch + 10000, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl R' hPowEqLeCeil hHRIdentity sc' hEImpl hω hT hG hn
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl R' hPowEqLeCeil hHRIdentity sc' hEImpl hω hT hG hn
     Q' _ dirInProof_10 hLogEqMulLeMulOfNonnegLeft scInProof_17 K
   have hΘ : (100 : ℝ) ≤ Θ := hS.leTransLe
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
@@ -181,29 +181,29 @@ theorem scIdentity_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     · nlinarith [pow_nonneg (show (0 : ℝ) ≤ g.β * sc.T by linarith) c0,
         (Nat.cast_nonneg (Q' (Fin.last m)) : (0 : ℝ) ≤ (Q' (Fin.last m) : ℝ))]
   have hLe : ∀ i : Fin 3, Le (zMod_19 (𝓔 := 𝓔) (N := N) (Q := Q') 1)
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) K (artinLSeriesFilter_2 i)))
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) (4 * ResidueFamilyEstimates.oneInProof sc 5) := by
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) K (threePoints i)))
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N))) (4 * ResidueFamilyEstimates.oneInProof sc 5) := by
     intro i
     have h := h0 w sc' g (hEImpl.mono (by omega)) 𝓔 qInProof matrixInProof_955 realInProof_62 Q' hScEqBy_19 hLogNonneg 1 hb sc'.n
-      (iocExp g i₀ kl hMap) K (artinLSeriesFilter_2 i) (RLeScTheory_2.finCasesEq_28 i)
+      (iocExp g i₀ kl argumentInProof_413) K (threePoints i) (RLeScTheory_2.finCasesEq_28 i)
     rw [hErrBound] at h
     exact Le.lamInProof_2 (FamilyOperations.actSmul h _)
       (mul_le_mul_of_nonneg_right (RLeScTheory_2.rpowNonnegLe _) (valueNonneg_13 sc 5))
-  have hξ : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) K (artinLSeriesFilter_2 i))) (R' / ϖ)
+  have hξ : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) K (threePoints i))) (R' / ϖ)
       (ResidueFamilyEstimates.oneInProof sc 2) := by
     intro i
     have h := hh w sc' g (hEImpl.mono (by omega)) Θ hΘ
       (by rw [hT]; exact le_trans (pow_le_pow_right₀ hOneStrictBound_2 (by omega)) hS.hPowBound_7)
-      κ m hS.hOneLeM hm hκ ϖ R' (by rw [hT]; linarith) (by rw [hG]; exact hPowEqLeCeil) Q' _ K (artinLSeriesFilter_2 i)
+      κ m hS.hOneLeM hm hκ ϖ R' (by rw [hT]; linarith) (by rw [hG]; exact hPowEqLeCeil) Q' _ K (threePoints i)
     rwa [hErrBound] at h
-  have hy : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N)))
+  have hy : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N)))
       (R / ϖ) (ResidueFamilyEstimates.oneInProof sc 2) := by
     intro i
-    have h := ArtinLSeries.BelowInProof.coeffConditionFam_3 (w := w) (by omega) hS hinj matrixInProof_955 hLogLePow_15 hR1 hValueNeZero_16 hT (artinLSeriesFilter_2 i)
+    have h := ArtinLSeries.BelowInProof.coeffConditionFam_3 (w := w) (by omega) hS hinj matrixInProof_955 hLogLePow_15 hR1 hValueNeZero_16 hT (threePoints i)
     rwa [hErrBound] at h
   have hPolynomialMembership := FamilyOperations.actInProof_7 injectiveInProof_2 ArtinLSeries.FloorNonnegCardIccTheory_2.finCasesMap (by norm_num) hNNRealIdentity_2
-    (ξ := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) K (artinLSeriesFilter_2 i)))
-    (y := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) hLe hξ hy
+    (ξ := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) K (threePoints i)))
+    (y := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N))) hLe hξ hy
   have hfin := FamilyOperations.actUnivCard (FamilyOperations.actSmul hPolynomialMembership 3) (5 * m)
   have hδ : ((3 : ℝ≥0) : ℝ) * (4 * ResidueFamilyEstimates.oneInProof sc 5 + 20 * ResidueFamilyEstimates.oneInProof sc 2 + 100 / (ϖ : ℝ)) ≤
       Θ ^ 8 * ResidueFamilyEstimates.oneInProof sc 5 := by
@@ -226,14 +226,14 @@ theorem scIdentity_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
   have hPowLeT_4 : Θ ^ 8 = Θ ^ 3 * Θ ^ 5 := by ring
   have hPowEqPowLePowRight_169 : Θ ^ 3 ≤ Θ ^ 5 := pow_le_pow_right₀ hOneStrictBound_2 (by norm_num)
   have hk := mul_le_mul_of_nonneg_right hPowEqLeTrans (by positivity : (0 : ℝ) ≤ Θ ^ 5)
-  have hLtOfLtOfLeIdentity_8 : FamilyOperations.submoduleInProof_46 (famInProof_10 (κ := κ) ϖ R' K) ≤ Θ ^ 8 := by
+  have hLtOfLtOfLeIdentity_8 : FamilyOperations.uniformRadius (famInProof_10 (κ := κ) ϖ R' K) ≤ Θ ^ 8 := by
     refine (RLeScTheory_2.submoduleLeAdd_11 hOneStrictBound_5 R' (5 * m) (fun v => famInProof_7 (κ := κ) K v) (F := Θ ^ 5)
       (by positivity) (fun v X hX => RLeScTheory_2.famBijective hS hEImpl.subfieldIdentity_2 hn K v X hX)).trans ?_
     rw [hPowLeT_4]; norm_num at hk; linarith
-  have hnuImpl : FamilyOperations.submoduleInProof_46 (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ≤ Θ ^ 8 := by
+  have hnuImpl : FamilyOperations.uniformRadius (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ≤ Θ ^ 8 := by
     refine (RLeScTheory_2.submoduleLeAdd_11 hOneStrictBound_5 R (5 * m) (fun v => famInProof (w := w) m v (matrixInProof_47 𝓔 N))
       (F := 2 * Θ ^ 3) (by positivity)
-      (fun v X hX => RLeScTheory_2.artinLSeriesLog 𝓔 hinj matrixInProof_955 hLogLePow_15 (by linarith) hκ hm v X hX)).trans ?_
+      (fun v X hX => RLeScTheory_2.radius_famInProof_le 𝓔 hinj matrixInProof_955 hLogLePow_15 (by linarith) hκ hm v X hX)).trans ?_
     rw [hPowLeT_4]; norm_num at hk; linarith
   exact ⟨hZModEqFam, hLtOfLtOfLeIdentity_8, hnuImpl⟩
 

@@ -20,8 +20,8 @@ theorem oneBound_260 (m : ℤ) : v.ν (m : K) ≤ 1 := by
 
 variable {n : ℕ} (L : LieLattice n)
 
-theorem detLeOne_7 : v.ν (isKillingDistinct L K).det ≤ 1 := by
-  have e : (isKillingDistinct L K).det = (((isKillingDistinct L ℤ).det : ℤ) : K) := (Int.cast_det (isKillingDistinct L ℤ)).symm
+theorem detLeOne_7 : v.ν (killingMatrix L K).det ≤ 1 := by
+  have e : (killingMatrix L K).det = (((killingMatrix L ℤ).det : ℤ) : K) := (Int.cast_det (killingMatrix L ℤ)).symm
   rw [e]; exact oneBound_260 v _
 
 theorem oneLeFactorial_3 {c : ℕ} {b : ℝ} (ok : SubringLamCondition L v c b) : 1 ≤ b ∧ ∀ k : ℕ, k ≤ 2 * c → 1 ≤ b * v.ν (k.factorial : K) := by
@@ -29,7 +29,7 @@ theorem oneLeFactorial_3 {c : ℕ} {b : ℝ} (ok : SubringLamCondition L v c b) 
   rw [map_mul] at h1
   have a := detLeOne_7 v L
   have f := oneBound_73 v (2 * c).factorial
-  have a0 := v.ν.nonneg (isKillingDistinct L K).det
+  have a0 := v.ν.nonneg (killingMatrix L K).det
   have pairIdentity := v.ν.nonneg ((2 * c).factorial : K)
   have bp : 0 < b := by
     by_contra hb; push_neg at hb

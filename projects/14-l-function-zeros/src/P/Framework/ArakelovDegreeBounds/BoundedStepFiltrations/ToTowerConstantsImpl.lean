@@ -112,9 +112,9 @@ theorem integralIdentityLeLog (h₀ : p.1 ≠ 0) (h : p.1.natAbs < p.2.natAbs) {
   have q0 : (p.2 : ℚ) ^ j * ((p.1 : ℚ) / p.2) ^ R ≠ 0 := mul_ne_zero (pow_ne_zero _ b0Impl) (pow_ne_zero _ (div_ne_zero a0 b0Impl))
   have up := d.addBound_92 (t := matrixInProof_110 ((p.2 : ℚ) / p.1) R) (t' := monomialRow (atTopElim p) (j + 1)) (rootSub fin R)
     hS q0 (absPowTransLe small R (j + 1)) ((SubmoduleSystem.Sub.monoIdentity _ le).trans (stepBoundInProof_45 hz _ _))
-    (by rw [show atTopElim p = ((p.1 : ℚ), (p.2 : ℚ)) from rfl, addEqMatrix_4 a0 b0Impl, sub_self, SubmoduleSystem.Sub.comapSubmoduleEqTop]; exact le_top)
+    (by rw [show atTopElim p = ((p.1 : ℚ), (p.2 : ℚ)) from rfl, addEqMatrix_4 a0 b0Impl, sub_self, SubmoduleSystem.Sub.comapEqTop]; exact le_top)
   rw [← castRingHomEq, d.integralIdentityIdentity_4 hS, Fintype.card_fin, Fintype.card_fin] at up
-  have differentiableOnEqExp : Real.log |(((p.2 : ℚ) ^ j * ((p.1 : ℚ) / p.2) ^ R : ℚ) : ℝ)| =
+  have argumentInProof_397 : Real.log |(((p.2 : ℚ) ^ j * ((p.1 : ℚ) / p.2) ^ R : ℚ) : ℝ)| =
       j * ht p - R * Real.log |((p.2 / p.1 : ℚ) : ℝ)| := by
     have a1 : |(p.1 : ℝ)| ≠ 0 := abs_ne_zero.2 (Int.cast_ne_zero.2 h₀)
     have b1Impl : |(p.2 : ℝ)| ≠ 0 := abs_ne_zero.2 (Int.cast_ne_zero.2 h₂)
@@ -123,7 +123,7 @@ theorem integralIdentityLeLog (h₀ : p.1 ≠ 0) (h : p.1.natAbs < p.2.natAbs) {
     rw [abs_mul, abs_pow, abs_pow, abs_div, abs_div, Real.log_mul (pow_ne_zero _ b1Impl) (pow_ne_zero _ (div_ne_zero a1 b1Impl)),
       Real.log_pow, Real.log_pow, Real.log_div a1 b1Impl, Real.log_div b1Impl a1]
     ring
-  rw [differentiableOnEqExp] at up
+  rw [argumentInProof_397] at up
   linarith
 
 theorem stepBoundInProof_13 {k : ℕ} (E : SupportMonomialDataMatrixDegData A k) {v : Fin k} (h : E.existsIsUnitFactorial v = 1) (e : ℕ) :

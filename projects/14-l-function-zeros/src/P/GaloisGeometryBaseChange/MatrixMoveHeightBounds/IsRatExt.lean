@@ -90,9 +90,9 @@ theorem stepConditionRes {δ R : ℝ} :
 theorem resIdentity_8 (x : PartitionPath MixedAlphabetIndex) (hx : x.IsFinitelySupportedFiltration) : h.resInProof p (h.W.F x) = (h.A.res p.1.P).F x :=
   DistLeMulRedTheory.resIdentity_8 h p x hx
 
-theorem artinLSeriesEq (g : renamingGroup MixedAlphabetIndex) (y : h.W.M.F) :
+theorem realizeCentered_equivariant (g : renamingGroup MixedAlphabetIndex) (y : h.W.M.F) :
     (h.surjectiveIffValuation p).isUnitIffEval (h.W.actFiltration g y) = (h.aevalEqValuationSubring p).shiftBoundSubtype g ((h.surjectiveIffValuation p).isUnitIffEval y) :=
-  TendstoOrderLeOfForallPosLeAddTheory.artinLSeriesEq h p g y
+  TendstoOrderLeOfForallPosLeAddTheory.realizeCentered_equivariant h p g y
 
 theorem sumCongrEq (g : renamingGroup MixedAlphabetIndex) (z : h.W.M.F) (n : (h.surjectiveIffValuation p).T.toLatticeSystem.X) :
     (h.surjectiveIffValuation p).b (h.W.actFiltration g z) ((h.aevalEqValuationSubring p).shiftBoundSubtype g n) = (h.surjectiveIffValuation p).b z n :=

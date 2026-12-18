@@ -28,12 +28,12 @@ theorem matrixInProof_2.pow (h : IntegralIdentityLogCondition v w) (a : matrixIn
   | zero => simpa using matrixInProof_2.normEqCastGt (v := v) (n := n) 0
   | succ k ih => rw [pow_succ', pow_succ', mul_assoc]; exact a.mul h ih
 theorem matrixInProof_2.mprInProof (h : IntegralIdentityLogCondition v w) {ι : Type} [Fintype ι] {c : ι → L} {f : ι → Polynomial L} {j : ℕ} (d : Fintype.card ι ≤ j)
-    (constantZeroImpl : 0 ≤ B) (B1Impl : 0 ≤ B') (a : ∀ x, v (c x) ≤ B) (b : ∀ x, matrixInProof_2 v n B' (f x)) : matrixInProof_2 v n (w ^ j * (B * B')) (∑ x, c x • f x) :=
+    (argumentInProof_141 : 0 ≤ B) (B1Impl : 0 ≤ B') (a : ∀ x, v (c x) ≤ B) (b : ∀ x, matrixInProof_2 v n B' (f x)) : matrixInProof_2 v n (w ^ j * (B * B')) (∑ x, c x • f x) :=
   fun i e => by
     rw [Polynomial.finsetSum_coeff]
-    exact h.2 _ _ _ _ _ (mul_nonneg constantZeroImpl B1Impl) (d.trans Nat.lt_two_pow_self.le) fun x _ =>
+    exact h.2 _ _ _ _ _ (mul_nonneg argumentInProof_141 B1Impl) (d.trans Nat.lt_two_pow_self.le) fun x _ =>
       ((congrArg v (Polynomial.coeff_smul _ _ _)).trans (map_mul v _ _)).trans_le
-        (mul_le_mul (a x) (b x i e) (v.nonneg _) constantZeroImpl)
+        (mul_le_mul (a x) (b x i e) (v.nonneg _) argumentInProof_141)
 theorem matrixInProof_2.pNeNatDegree (h : IntegralIdentityLogCondition v w) (a : matrixInProof_2 v n B p) (d : p.natDegree ≤ n) {u : L} (z : p.eval u = 0) (i) :
     v ((p.leadingCoeff • ![u, 1]) i) ≤ w ^ n * B := by
   have l := (a _ d).trans (le_mul_of_one_le_left a.nonnegativeInProof (one_le_pow₀ (n := n) h.1))

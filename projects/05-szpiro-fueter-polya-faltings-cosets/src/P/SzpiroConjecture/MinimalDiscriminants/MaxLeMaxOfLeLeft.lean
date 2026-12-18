@@ -129,13 +129,13 @@ private lemma normBoundInProof_97 (L : PeriodPair) {dimInProof_29 : ℂ} (h₀ :
   have hfin : (Metric.closedBall (0 : ℂ) ‖dimInProof_29‖ ∩ (L.lattice : Set ℂ)).Finite :=
     Metric.finite_isBounded_inter_isClosed DiscreteTopology.isDiscrete
       Metric.isBounded_closedBall L.isClosed_lattice
-  obtain ⟨ω, ⟨⟨hIsIntegralEqBy_9, hMultipliersMembership⟩, hValueNeZero_18⟩, hminImpl⟩ :=
+  obtain ⟨ω, ⟨⟨hIsIntegralEqBy_9, hMultipliersMembership⟩, argumentInProof_431⟩, hminImpl⟩ :=
     Set.exists_min_image ((Metric.closedBall (0 : ℂ) ‖dimInProof_29‖ ∩ (L.lattice : Set ℂ)) \ {0})
       (‖·‖) (hfin.subset Set.sdiff_subset) ⟨dimInProof_29, ⟨by simp, h₀⟩, h₀'⟩
   have hNormIdentity_16 : ‖ω‖ ≤ ‖dimInProof_29‖ := by simpa using hIsIntegralEqBy_9
-  refine ⟨ω, hMultipliersMembership, hValueNeZero_18, hNormIdentity_16, fun l hl hAlgebraMapNeZero => ?_⟩
+  refine ⟨ω, hMultipliersMembership, argumentInProof_431, hNormIdentity_16, fun l hl argumentInProof_405 => ?_⟩
   by_cases hle : ‖l‖ ≤ ‖dimInProof_29‖
-  · exact hminImpl l ⟨⟨by simpa using hle, hl⟩, hAlgebraMapNeZero⟩
+  · exact hminImpl l ⟨⟨by simpa using hle, hl⟩, argumentInProof_405⟩
   · exact hNormIdentity_16.trans (le_of_not_ge hle)
 
 theorem maxLeMaxOfLeLeft : CorollariesCondition_60 := by
@@ -167,9 +167,9 @@ theorem maxLeMaxOfLeLeft : CorollariesCondition_60 := by
       rw [hPowIdentity_55]
       exact le_max_right _ _
     exact le_of_pow_le_pow_left₀ (by norm_num) (by positivity) h
-  obtain ⟨ω, hMultipliersMembership, hValueNeZero_18, hSubringIdentity_9, hNormBound_9⟩ := normBoundInProof_97 L hSubalgebraIdentity_6 weierstrassPExceptInProof
+  obtain ⟨ω, hMultipliersMembership, argumentInProof_431, hSubringIdentity_9, hNormBound_9⟩ := normBoundInProof_97 L hSubalgebraIdentity_6 weierstrassPExceptInProof
   set a := ‖ω‖
-  have ha0 : 0 < a := norm_pos_iff.mpr hValueNeZero_18
+  have ha0 : 0 < a := norm_pos_iff.mpr argumentInProof_431
   have hneg : S ^ (-(1 / 12 : ℝ)) = u⁻¹ := Real.rpow_neg hSPos.le _
   have hua : u * a < 1 := by
     have h1 : a < u⁻¹ := hneg ▸ hSubringIdentity_9.trans_lt hlt

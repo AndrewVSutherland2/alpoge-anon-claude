@@ -32,7 +32,7 @@ theorem grpRat (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopCondition
   obtain ⟨natDegreeEqQ, residueEqZero⟩ := emptyMembershipSubtype E bs
   have pairIdentity := (mulNeZero_2 P 1 natDegreeEqQ).1 _ _ _ _ residueEqZero
   rw [inv_one, Matrix.one_mul] at pairIdentity
-  obtain ⟨fl, zilberPinkConjectureEqToL, -⟩ := addBoundMatrixSubset D e.tosubmoduleInProof_7 U t P.y Λ P.E ⟨ge, pairIdentity, ad⟩
+  obtain ⟨fl, argumentInProof_167, -⟩ := addBoundMatrixSubset D e.tosubmoduleInProof_7 U t P.y Λ P.E ⟨ge, pairIdentity, ad⟩
   obtain ⟨i, G, gi, boundedDegreePolynomial⟩ := h7 p e q (by omega) P 1 natDegreeEqQ
   obtain ⟨J, LamAlgebraicNumbersCondition, rfl⟩ := E.subInProof_6.1 ((r1 η j pp.1).2 pp.2.1).1
   have powIdentity_7 : ∀ n, J ^ n * J⁻¹ ^ n = 1 ∧ DerivationSubmoduleDiagonalCondition e.H ⊤ (J ^ n) ∧ DerivationSubmoduleDiagonalCondition e.H ⊤ (J⁻¹ ^ n) := fun n =>
@@ -87,7 +87,7 @@ theorem grpRat (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopCondition
       obtain ⟨⟨c', x', h', a⟩, b⟩ := E.hk P c _ _ toSubmoduleInProof_3.2.1 _ s.1
       obtain ⟨k, k1Impl, k2Impl, k3⟩ := b _ _ _ a
       obtain ⟨w, j, G', rfl, j1Impl, hHwHu⟩ := E.uEqSubalgebra toSubmoduleInProof_3 s.1 a
-      obtain rfl := (E.relativeInequalityAtIff a hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
+      obtain rfl := (E.presentedInChartIff a hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
       obtain ⟨h, m', rfl⟩ := E.subInProof_6.1 m
       rw [← map_mul] at a k3
       exact ⟨isUnit_one, c', _, (h * j).map e.ι, (aevalIdentity_7 (E.subgroupEquiv_2 (.id _) (mul_mem m' j1Impl)).1 _).1, fun u v o => Subtype.ext (aIdentityAddMem (k := matrixInProof_23 e (padicIntDistinct e (h * j))) k2Impl
@@ -100,7 +100,7 @@ theorem grpRat (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopCondition
       ⟨(pow_three _).trans ((hIdealIdentity_43.map e.w.V.subtype).triImpl (lc h) (lc h) (lc h)), fun i => (rootsIffNatDegree.1 (d i)).trans_eq (valuationLePow_4.trans (pow_one _).symm)⟩
     have subIsSymm := smImpl y fun i => dvd_mul_right _ _
     obtain ⟨T, natDegreeEqEval⟩ := ((mulNeZero_2 _ 1 complexCondition).2 _ (smImpl z fun i => hY i ▸ (dvd_pow_self _ two_ne_zero).mul_right _)).1
-    obtain ⟨y', F', aevalIff_2⟩ := (valueEqZero_191 3 1 _ _ _ lv rp').2.1 T natDegreeEqEval.1.1 (let ⟨_, _, _, _, _, _, a, _⟩ := existsRelativeInequalityAtToLoc natDegreeEqEval.1; a.2.1)
+    obtain ⟨y', F', aevalIff_2⟩ := (valueEqZero_191 3 1 _ _ _ lv rp').2.1 T natDegreeEqEval.1.1 (let ⟨_, _, _, _, _, _, a, _⟩ := existsPresentedInChartToLoc natDegreeEqEval.1; a.2.1)
     obtain ⟨w, lw⟩ := ((memConnectedComponentInMem D _ _ _ ((mulNeZero_2 _ 1 complexCondition).1 _ _ _ _ rp')).2.2.2.2 _ subIsSymm.1).1
     obtain ⟨i₀, -, li⟩ := h6Impl p e q (by omega) 3 1 _ 1 _ _ _ w lv complexCondition rp' subIsSymm lw
     choose S s1 s2 using fun a => li 1 (C.θ 3 · a) ⟨(C.base 3 three_pos dvd_rfl).1.differentiableAtGtTop a, fun y _ => (Q.leCiSupBddAboveRangeLe_2 e.v y a).trans_eq (pow_one _).symm,
@@ -131,7 +131,7 @@ theorem grpRat (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopCondition
         (Matrix.mul_assoc _ _ _)))).mp this.2⟩⟩ ⟨oneMemExistsSingle, aevalIff_2.2.imp fun a u => ⟨u.1, finrankIdentity_5 u.2 _⟩⟩
     rw [map_prod]
     refine Finset.prod_eq_zero (fin.mem_toFinset.2 (residueEqZero.elim fun P' u => Set.mem_biUnion u.1 ⟨den E.submoduleSubgroup idealSpan hk cd ga k fun a m => ?_, _, u.2, n1⟩))
-      ((congrArg (eval · _) (funext fun j => (t2 _).symm)).trans (r _ _ am (toNNRealSubmodule.trans (zilberPinkConjectureEqToL.symm.trans (Nat.card_congr ?_))) _ t1 fun F m s s0 => ?_))
+      ((congrArg (eval · _) (funext fun j => (t2 _).symm)).trans (r _ _ am (toNNRealSubmodule.trans (argumentInProof_167.symm.trans (Nat.card_congr ?_))) _ t1 fun F m s s0 => ?_))
     · induction ε n with
       | zero => rw [pow_zero, one_mulVec]; exact Submodule.subset_span ⟨a, m, rfl⟩
       | succ k ih =>

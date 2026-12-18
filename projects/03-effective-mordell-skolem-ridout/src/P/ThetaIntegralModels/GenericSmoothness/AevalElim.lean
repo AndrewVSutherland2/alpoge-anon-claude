@@ -80,7 +80,7 @@ private theorem aevalBound_12 {σ : Type} [Fintype σ] (B : ℝ) (ζ : ℂ)
       · simpa using hS
       · exact Finset.single_le_sum (f := fun a => ‖v a - w a‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ a)
     obtain ⟨hPv, hNatDegreeLeN⟩ := h v w hvImpl hw
-    have hMvPolynomialEqZero_2 := (h w w hw hw).1
+    have argumentInProof_415 := (h w w hw hw).1
     simp only [map_mul, aeval_X]
     refine ⟨?_, ?_⟩
     · rw [norm_mul]

@@ -105,7 +105,7 @@ private theorem aevalIdentity_123 {V F : Type} [Fintype V] [Field F]
   rw [Finset.sum_eq_single a (fun l _ hl => by rw [pderiv_X_of_ne hl.symm, map_zero, mul_zero])
     fun h => absurd (Finset.mem_univ a) h, pderiv_X_self, map_one, mul_one]
 
-private theorem powBoundInProof_203 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 * (b + 1) ≤ G b := by
+private theorem powBoundInProof_203 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 * (b + 1) ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   have h : b + 1 ≤ (b + 2) ^ b := Nat.lt_pow_self (by omega)
   calc (b + 2) ^ 2 * (b + 1) ≤ (b + 2) ^ 2 * (b + 2) ^ b := Nat.mul_le_mul_left _ h

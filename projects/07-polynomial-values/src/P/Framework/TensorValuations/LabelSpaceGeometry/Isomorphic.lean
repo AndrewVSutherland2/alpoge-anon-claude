@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 
 @[expose] public section
 
@@ -9,24 +9,24 @@ open Finset
 namespace ArithmeticProofFramework
 
 namespace GridTensorNetworks.AlgImpl
-variable {k : ℕ} {Q : Type} (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ)
+variable {k : ℕ} {Q : Type} (L : Fin 3 → (CellLeg → Q) → ℚ)
 
-def matrixNeNatAbs (w : Fin k → Fin 3) (z : weierstrassCurveSubmodule → Fin k → Q) : ℚ := ∏ i, L (w i) fun l => z l i
+def matrixNeNatAbs (w : Fin k → Fin 3) (z : CellLeg → Fin k → Q) : ℚ := ∏ i, L (w i) fun l => z l i
 
 theorem expIntegral_2 (τ : Fin 3 → ℕ) :
-    expIntegral L k τ = ∑ w : Fin k → Fin 3, if ∀ c, #{i | w i = c} = τ c then matrixNeNatAbs L w else 0 := by
+    tensorTermByCounts L k τ = ∑ w : Fin k → Fin 3, if ∀ c, #{i | w i = c} = τ c then matrixNeNatAbs L w else 0 := by
   funext z
   rw [Finset.sum_apply]
   refine sum_congr rfl fun w _ => ?_
   split_ifs <;> rfl
 
-theorem cutAndInteriorCoordinates_3 [DecidableEq Q] (h : L 0 + L 1 + L 2 = cutAndInteriorCoordinates Q) :
-    cutAndInteriorCoordinates (Fin k → Q) = ∑ w : Fin k → Fin 3, matrixNeNatAbs L w := by
+theorem cellIndicator_pi_eq_sum [DecidableEq Q] (h : L 0 + L 1 + L 2 = cellIndicator Q) :
+    cellIndicator (Fin k → Q) = ∑ w : Fin k → Fin 3, matrixNeNatAbs L w := by
   funext z
-  have hsum : ∀ y, ∑ c, L c y = cutAndInteriorCoordinates Q y := fun y => by rw [Fin.sum_univ_three, ← h]; rfl
+  have hsum : ∀ y, ∑ c, L c y = cellIndicator Q y := fun y => by rw [Fin.sum_univ_three, ← h]; rfl
   simp only [Finset.sum_apply, matrixNeNatAbs]
   rw [← Fintype.prod_sum fun (i : Fin k) c => L c fun l => z l i]
-  simp only [hsum, cutAndInteriorCoordinates, Fintype.prod_boole]
+  simp only [hsum, cellIndicator, Fintype.prod_boole]
   congr 1
   exact propext ⟨fun H i d => congrFun (H d) i, fun H d => funext fun i => H i d⟩
 
@@ -53,7 +53,7 @@ theorem existsSuccSdiffNonemptyOfCardLtCard (w : Fin k → Fin 3) {μ : ℕ} (h�
     rw [mem_insert, not_or] at hi
     exact forall_mem_insert .. |>.2 ⟨lt_of_le_of_ne (hminImpl i hw hi.2) (Ne.symm hi.1), hlt i hi.2 hw⟩
 
-theorem UnivFilterCondition_4.isomorphicImpl {w : Fin k → Fin 3} {M M' : Finset (Fin k)} (h : UnivFilterCondition_4 w M) (h' : UnivFilterCondition_4 w M')
+theorem UnivFilterCondition_4.eq_of_card_eq {w : Fin k → Fin 3} {M M' : Finset (Fin k)} (h : UnivFilterCondition_4 w M) (h' : UnivFilterCondition_4 w M')
     (hc : #M = #M') : M = M' := by
   by_contra hNeInProof
   obtain ⟨a, ha, ha'⟩ := not_subset.1 fun hs : M ⊆ M' => hNeInProof (eq_of_subset_of_card_le hs hc.ge)
@@ -61,7 +61,7 @@ theorem UnivFilterCondition_4.isomorphicImpl {w : Fin k → Fin 3} {M M' : Finse
   exact lt_asymm (h'.2 a ha' (h.1 a ha) b hb) (h.2 b hb' (h'.1 b hb) a ha)
 
 theorem powersetCardIdentity (τ : Fin 3 → ℕ) {μ : ℕ} (hμ : μ ≤ τ 0) (z) :
-    expIntegral L k τ z = ∑ M ∈ powersetCard μ univ, (∏ i ∈ M, L 0 fun l => z l i) * sumMemSubmodule_2 L k τ M z := by
+    tensorTermByCounts L k τ z = ∑ M ∈ powersetCard μ univ, (∏ i ∈ M, L 0 fun l => z l i) * sumMemSubmodule_2 L k τ M z := by
   simp only [sumMemSubmodule_2, mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun w _ => ?_
@@ -70,11 +70,11 @@ theorem powersetCardIdentity (τ : Fin 3 → ℕ) {μ : ℕ} (hμ : μ ≤ τ 0)
     rw [sum_eq_single_of_mem M (mem_powersetCard_univ.2 hM), ite_eq_left ⟨hw, hf⟩, ← prod_mul_prod_compl M]
     · exact congrArg (· * _) (prod_congr rfl fun i hi => by rw [hf.1 i hi])
     · intro M' hM' hNeInProof
-      rw [ite_eq_right fun H => hNeInProof (UnivFilterCondition_4.isomorphicImpl H.2 hf ((mem_powersetCard_univ.1 hM').trans hM.symm)),
+      rw [ite_eq_right fun H => hNeInProof (UnivFilterCondition_4.eq_of_card_eq H.2 hf ((mem_powersetCard_univ.1 hM').trans hM.symm)),
         mul_zero]
   · exact (sum_eq_zero fun M _ => by rw [ite_eq_right fun H => hw H.1, mul_zero]).symm
 
-theorem algEq (τ : Fin 3 → ℕ) (M : Finset (Fin k)) {z z' : weierstrassCurveSubmodule → Fin k → Q}
+theorem algEq (τ : Fin 3 → ℕ) (M : Finset (Fin k)) {z z' : CellLeg → Fin k → Q}
     (h : ∀ l, ∀ i ∉ M, z l i = z' l i) : sumMemSubmodule_2 L k τ M z = sumMemSubmodule_2 L k τ M z' := by
   refine sum_congr rfl fun w _ => if_congr Iff.rfl (prod_congr rfl fun i hi => ?_) rfl
   rw [funext fun l => h l i (mem_compl.1 hi)]

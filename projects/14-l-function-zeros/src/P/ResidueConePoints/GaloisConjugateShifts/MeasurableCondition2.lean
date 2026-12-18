@@ -9,7 +9,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -91,11 +91,11 @@ theorem logPos_14 (hW : ZeroFreeHalfPlane.IooCondition) {ω : TotalDegreeRegular
     calc x * η ≤ ((⌈x⌉ : ℤ) : ℝ) * η := mul_le_mul_of_nonneg_right (Int.le_ceil x) hη.le
       _ = ((τ : ℝ) + 1) * η := by rw [hc]
       _ ≤ β₀ := hle
-  have differentiableOnEqExp : x * η = Real.log (μ / h) := by
+  have argumentInProof_397 : x * η = Real.log (μ / h) := by
     rw [hx]
     exact div_mul_cancel₀ _ hη.ne'
   have hq : 0 < μ / h := div_pos hμ hh
-  have hLogEqMulPos : 0 < Real.log (μ / h) := differentiableOnEqExp ▸ mul_pos hxpos hη
+  have hLogEqMulPos : 0 < Real.log (μ / h) := argumentInProof_397 ▸ mul_pos hxpos hη
   have hgt : 1 < μ / h := by
     have e := Real.exp_lt_exp.2 hLogEqMulPos
     rwa [Real.exp_zero, Real.exp_log hq] at e

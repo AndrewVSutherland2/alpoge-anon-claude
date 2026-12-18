@@ -32,7 +32,7 @@ theorem algebraMapGe : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.SubSupportMon
   have hN : ∀ v, BinaryForms.IsIntegerStepWithin (E.z v) ((m + 3) * s v) :=
     fun v => (hm v).mono (Nat.mul_le_mul_right _ (by omega))
   set F := E.ringHomBound (0, 1) with hF
-  have submoduleZMod_2 : h.RangeStepCondition F := IsGaloisSubTheory.imageSubsetFin E h₀
+  have argumentInProof_439 : h.RangeStepCondition F := IsGaloisSubTheory.imageSubsetFin E h₀
   have fractionRingMvPolynomial_13 : BinaryForms.IsIntegerStepWithin F (m * sg) := IsGaloisSubTheory.supportMonomial_14 E h₀ hm
   set g : ℤ → ℝ := fun j => h.onePoint (F.step (j : ℝ)) with hg
   set a : ℤ → ℝ := fun n => h.onePoint (IsGaloisSubTheory.subInProof_20 E s n (3 * sg + 1)) with ha
@@ -53,7 +53,7 @@ theorem algebraMapGe : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.SubSupportMon
   have hrel : ∀ n : ℤ, b n + Z n - matrixInProof_11 * (sg : ℝ) ^ 2 * L2 * (w (n - 3) - w (n + 2)) - matrixInProof_11 * sg * logInProof_182 ≤
       a (n + 1) := fun n => hR hk E h₀ hW n
   have hD : h.heightImpl F = -∑ j ∈ Finset.Ioc (-((m * sg : ℕ) : ℤ)) ((m * sg : ℕ) : ℤ), g j :=
-    IsGaloisSubTheory.heightEqIoc submoduleZMod_2 fractionRingMvPolynomial_13
+    IsGaloisSubTheory.heightEqIoc argumentInProof_439 fractionRingMvPolynomial_13
   have hMatrixGtElim : ∑ t ∈ Finset.range (2 * m + 4), ∑ i ∈ Finset.range sg, g ((-(m : ℤ) + t - 3) * sg + i) =
       ∑ j ∈ Finset.Ioc (-((m * sg : ℕ) : ℤ)) ((m * sg : ℕ) : ℤ), g j := by
     have h1 : ∀ t : ℕ, ∑ i ∈ Finset.range sg, g ((-(m : ℤ) + t - 3) * sg + i) =

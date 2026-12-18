@@ -49,14 +49,14 @@ theorem powLeMax_75 {ι : Type*} (S : Finset ι) (d : ι → ℝ) (m j : ℕ) {c
     pow_nonneg (Finset.prod_nonneg fun l _ => le_max_of_le_left hρ.le) m
   have core : ∀ analyticAtInProof ∈ S, (∀ l ∈ S, d l ≤ ρ → d l ≤ d analyticAtInProof) → (∀ l ∈ S, ¬ d l ≤ ρ → d analyticAtInProof ≤ d l) →
       c * d analyticAtInProof ^ j * (ρ / d analyticAtInProof) ^ (m * n) ≤ A * (∏ l ∈ S, max ρ (d l)) ^ m := by
-    intro analyticAtInProof hAlgebraMapNeZero hP hnPImpl
-    have hd0Impl : 0 < d analyticAtInProof := hr.trans_le (hd analyticAtInProof hAlgebraMapNeZero).1
+    intro analyticAtInProof argumentInProof_405 hP hnPImpl
+    have hd0Impl : 0 < d analyticAtInProof := hr.trans_le (hd analyticAtInProof argumentInProof_405).1
     have key := maxBound_78 S d hd0Impl hρ.le hP hnPImpl
     rw [hn] at key
     have h1 : 0 ≤ (ρ / d analyticAtInProof) ^ (m * n) := by positivity
     calc c * d analyticAtInProof ^ j * (ρ / d analyticAtInProof) ^ (m * n)
         ≤ A * (∏ l ∈ S, max (d analyticAtInProof) (d l)) ^ m * (ρ / d analyticAtInProof) ^ (m * n) :=
-          mul_le_mul_of_nonneg_right (hAnalyticAtLeMax analyticAtInProof hAlgebraMapNeZero) h1
+          mul_le_mul_of_nonneg_right (hAnalyticAtLeMax analyticAtInProof argumentInProof_405) h1
       _ = A * ((∏ l ∈ S, max (d analyticAtInProof) (d l)) * (ρ / d analyticAtInProof) ^ n) ^ m := by
           rw [mul_pow, ← pow_mul, mul_comm n m, mul_assoc]
       _ ≤ A * (∏ l ∈ S, max ρ (d l)) ^ m := by
@@ -110,17 +110,17 @@ theorem powLeMax_75 {ι : Type*} (S : Finset ι) (d : ι → ℝ) (m j : ℕ) {c
       · rw [h0, mul_zero] at hgeImpl; omega
       · exact h0
     obtain ⟨analyticAtInProof, hAnalyticAtNeMapZero, hmax⟩ := Finset.exists_max_image _ d hBall
-    have hAlgebraMapNeZero := Finset.mem_filter.1 hAnalyticAtNeMapZero
-    have hd0Impl : 0 < d analyticAtInProof := hr.trans_le (hd analyticAtInProof hAlgebraMapNeZero.1).1
-    have hc0 := core analyticAtInProof hAlgebraMapNeZero.1 (fun l hl h => hmax l (Finset.mem_filter.2 ⟨hl, h⟩))
-      (fun l _ h => hAlgebraMapNeZero.2.trans (le_of_not_ge h))
-    have ht1Impl : 1 ≤ ρ / d analyticAtInProof := (one_le_div₀ hd0Impl).2 hAlgebraMapNeZero.2
-    have hrd := (hd analyticAtInProof hAlgebraMapNeZero.1).1
+    have argumentInProof_405 := Finset.mem_filter.1 hAnalyticAtNeMapZero
+    have hd0Impl : 0 < d analyticAtInProof := hr.trans_le (hd analyticAtInProof argumentInProof_405.1).1
+    have hc0 := core analyticAtInProof argumentInProof_405.1 (fun l hl h => hmax l (Finset.mem_filter.2 ⟨hl, h⟩))
+      (fun l _ h => argumentInProof_405.2.trans (le_of_not_ge h))
+    have ht1Impl : 1 ≤ ρ / d analyticAtInProof := (one_le_div₀ hd0Impl).2 argumentInProof_405.2
+    have hrd := (hd analyticAtInProof argumentInProof_405.1).1
     rcases eq_or_lt_of_le hgeImpl with heq | hgt
     ·
       obtain ⟨l1, hl1Impl, hTaylor_2⟩ := isAbovePlace_4 heq.ge
       have hM : min 1 (min (ρ / r) (R / ρ)) = 1 :=
-        min_eq_left (le_min ((one_le_div₀ hr).2 (hrd.trans hAlgebraMapNeZero.2))
+        min_eq_left (le_min ((one_le_div₀ hr).2 (hrd.trans argumentInProof_405.2))
           ((one_le_div₀ hρ).2 (hTaylor_2.le.trans (hd l1 hl1Impl).2)))
       calc c * ρ ^ j = c * d analyticAtInProof ^ j * (ρ / d analyticAtInProof) ^ (m * n) := by
             rw [hsplit analyticAtInProof hd0Impl.ne', mul_assoc, heq]
@@ -129,9 +129,9 @@ theorem powLeMax_75 {ι : Type*} (S : Finset ι) (d : ι → ℝ) (m j : ℕ) {c
             rw [hM, mul_one]
     ·
       have hM : d analyticAtInProof / ρ ≤ min 1 (min (ρ / r) (R / ρ)) :=
-        le_min (div_le_one_of_le₀ hAlgebraMapNeZero.2 hρ.le)
-          (le_min ((div_le_div_iff₀ hρ hr).2 (by nlinarith [hAlgebraMapNeZero.2, hrd, hr, hρ]))
-            (div_le_div_of_nonneg_right (hd analyticAtInProof hAlgebraMapNeZero.1).2 hρ.le))
+        le_min (div_le_one_of_le₀ argumentInProof_405.2 hρ.le)
+          (le_min ((div_le_div_iff₀ hρ hr).2 (by nlinarith [argumentInProof_405.2, hrd, hr, hρ]))
+            (div_le_div_of_nonneg_right (hd analyticAtInProof argumentInProof_405.1).2 hρ.le))
       have ht0Impl : 0 < ρ / d analyticAtInProof := by positivity
       have h2 : c * ρ ^ j * (ρ / d analyticAtInProof) ≤ A * (∏ l ∈ S, max ρ (d l)) ^ m := by
         calc c * ρ ^ j * (ρ / d analyticAtInProof) = c * d analyticAtInProof ^ j * (ρ / d analyticAtInProof) ^ (j + 1) := by
@@ -155,8 +155,8 @@ theorem existsNeOfOneLtCardCardFin : ValuationConditionFilterCondition_2 := by
   have hAnalyticAtUniv : ∀ analyticAtInProof ∈ Finset.univ.erase i, ∀ k : ℕ,
       ‖(taylor (b i) p).coeff k‖ * ‖b i - b analyticAtInProof‖ ^ k ≤
         A * (∏ l ∈ Finset.univ.erase i, max ‖b i - b analyticAtInProof‖ ‖b i - b l‖) ^ m := by
-    intro analyticAtInProof hAlgebraMapNeZero k
-    have h := hAnalyticAtLeMax i analyticAtInProof (Finset.ne_of_mem_erase hAlgebraMapNeZero)
+    intro analyticAtInProof argumentInProof_405 k
+    have h := hAnalyticAtLeMax i analyticAtInProof (Finset.ne_of_mem_erase argumentInProof_405)
     simp only [one_mul] at h
     exact (taylorLeNorm p (b i) (norm_nonneg _) k).trans h
   have hA : 0 ≤ A := by
@@ -226,7 +226,7 @@ theorem existsNeOfOneLtCardCardFin : ValuationConditionFilterCondition_2 := by
         rw [h2]
         exact (Nat.le_of_lt_succ h1).trans hPolynomialIntegral
       exact powLeMax_75 (Finset.univ.erase i) (fun l => ‖b i - b l‖) m k hm hr hd hρ hA
-        (norm_nonneg _) hk1Impl hkle (fun analyticAtInProof hAlgebraMapNeZero => hAnalyticAtUniv analyticAtInProof hAlgebraMapNeZero k)
+        (norm_nonneg _) hk1Impl hkle (fun analyticAtInProof argumentInProof_405 => hAnalyticAtUniv analyticAtInProof argumentInProof_405 k)
   have hsum : ‖p.eval T‖ ≤ ((taylor (b i) p).natDegree + 1 : ℝ) *
       (A * (∏ l ∈ Finset.univ.erase i, max ‖T - b i‖ ‖b i - b l‖) ^ m *
         min 1 (min (‖T - b i‖ / r) (R / ‖T - b i‖))) := by

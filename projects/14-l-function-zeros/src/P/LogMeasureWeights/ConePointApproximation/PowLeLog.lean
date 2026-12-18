@@ -1,5 +1,5 @@
 module
-public import P.LogMeasureWeights.ConePointApproximation.ArtinLSeriesCondition
+public import P.LogMeasureWeights.ConePointApproximation.WeightNormSqSum
 
 @[expose] public section
 

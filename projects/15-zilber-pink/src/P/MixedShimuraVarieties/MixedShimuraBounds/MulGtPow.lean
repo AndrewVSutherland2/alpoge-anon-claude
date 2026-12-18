@@ -61,7 +61,7 @@ variable {g : ℕ} {B B' : SubmoduleFinAttributeCandData g} {B₂ : SubmoduleFin
   {e₂ : Fin B.E.n ⊕ Fin B'.E.n ≃ Fin E₂.n} {b : Fin B.DsImpl.n → matrixSymplecticGroup g ℤ} {b' : Fin B'.DsImpl.n → matrixSymplecticGroup g ℤ} {b₂ : Fin B₂.DsImpl.n → matrixSymplecticGroup (g + g) ℤ}
   {Λ : Matrix (Fin B₂.E.n) (Fin E₂.n) ℤ} (h : matrixInProof_25 e e₂ b b' b₂ Λ)
 include h
-theorem matrixInProof_25.logHeightLeFinrank_2 {R : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl R) (hg : g ≤ R) (n1 : B.DsImpl.n ≤ R) (n2Impl : B'.DsImpl.n ≤ R) (toNNRealSubmodule : B₂.DsImpl.n ≤ R) (s1 : ∀ i p q, |b i p q| ≤ R)
+theorem matrixInProof_25.logHeightLeFinrank_2 {R : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge R) (hg : g ≤ R) (n1 : B.DsImpl.n ≤ R) (n2Impl : B'.DsImpl.n ≤ R) (toNNRealSubmodule : B₂.DsImpl.n ≤ R) (s1 : ∀ i p q, |b i p q| ≤ R)
     (s2 : ∀ i p q, |b' i p q| ≤ R) (s3Impl : ∀ i p q, |b₂ i p q| ≤ R) (i k) : |Λ i k| ≤ PureShimuraBounds.A 9 R := by
   obtain ⟨a, d, a', d', w⟩ := gEqInl (e₂ := e₂) (Pi.single k (1 : ℤ))
   have o : ∀ j, |(Pi.single k 1 : MatrixMvPolynomialCondition E₂.n ℤ) j| ≤ (1 : ℕ) := fun j => by rw [Pi.single_apply]; split_ifs <;> simp
@@ -88,7 +88,7 @@ theorem matrixInProof_25.logHeightLeFinrank_2 {R : ℕ} (factorialBoundIdentity 
   · simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin]
     exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity
 open Polynomial (C eval_add eval_mul eval_pow eval_C eval_X eval_ofNat) in
-theorem matrixInProof_25.castBound (l : OptimalSubvarieties.submoduleFrame) (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (x : LieCanonicalHeightsAddBoundGraphData) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) {R₀ R : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl R) (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition B₂.E R) (n₂ : E₂.n ≤ R)
+theorem matrixInProof_25.castBound (l : OptimalSubvarieties.submoduleFrame) (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (x : LieCanonicalHeightsAddBoundGraphData) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) {R₀ R : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge R) (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition B₂.E R) (n₂ : E₂.n ≤ R)
     (hA : ∀ i k, |Λ i k| ≤ R) (re : PureShimuraBounds.SubMembershipArithmeticAction_5 E₂ R₀) (leCiSupBddAboveRangeLe : PureShimuraBounds.FlipConditionCondition E₂ R₀ R) : ∃ c ≤ PureShimuraBounds.A 36 R, ∀ U N y, E₂.SubSubmoduleCondition U y → E₂.MatrixSubmoduleCondition U N →
     ∃ N' ≤ (N + 2) ^ c, B₂.E.MatrixSubmoduleCondition (U.map (Λ.map Int.cast).mulVecLin) N' := by
   obtain ⟨a, _, ha⟩ := smImpl B₂.E R factorialBoundIdentity sz

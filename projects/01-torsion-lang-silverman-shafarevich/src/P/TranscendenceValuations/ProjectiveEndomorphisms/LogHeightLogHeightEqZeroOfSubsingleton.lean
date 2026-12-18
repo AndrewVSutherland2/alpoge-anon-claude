@@ -55,14 +55,14 @@ theorem mono (z : γ → K) (d : ℕ) (m : κ → γ → ℕ) (h : ∀ k s, m k 
   simp only [apply_ite ![1, z s], Matrix.cons_val_one, Matrix.cons_val_zero]
   rw [prod_ite, prod_const_one, prod_const, mul_one, Fin.card_filter_val_lt, min_eq_right (h k s)]
 theorem natDegreeNeEval [Nonempty κ] {ν : Type} [Fintype ν] {w : ν → K} (A : ι → κ → K) (h : ∀ j k, A j k = 0 ∨ ∃ b, A j k = w b ∨ A j k = -w b)
-    (finsuppStrictBound : w ≠ 0) (x : κ → K) : logHeight (fun j => ∑ k, A j k * x k) ≤ finrank ℚ K * Fintype.card κ + logHeight w + logHeight x := by
+    (argumentInProof_399 : w ≠ 0) (x : κ → K) : logHeight (fun j => ∑ k, A j k * x k) ≤ finrank ℚ K * Fintype.card κ + logHeight w + logHeight x := by
   have : ∀ a : ι × κ, ∃ s : Fin 2 × ν ⊕ Unit, A a.1 a.2 = Sum.elim (fun p => ![-1, 1] p.1 * w p.2) (0 : Unit → K) s := fun a => by
     rcases h a.1 a.2 with h | ⟨b, h | h⟩
     exacts [⟨.inr (), h⟩, ⟨.inl (1, b), by simpa using h⟩, ⟨.inl (0, b), by simpa using h⟩]
   choose g hg using this
   have a := logHeight_linearMap_apply_le (fun a : ι × κ => A a.1 a.2) x
   have b := ((congrArg logHeight (funext hg)).trans_le (logHeight_comp_le g _)).trans ((logHeight_sumElim_zero_eq _).trans
-    (logHeight_fun_mul_eq (x := ![(-1 : K), 1]) (fun e => one_ne_zero (congrFun e 1)) finsuppStrictBound)).le
+    (logHeight_fun_mul_eq (x := ![(-1 : K), 1]) (fun e => one_ne_zero (congrFun e 1)) argumentInProof_399)).le
   rw [← logHeight₁_eq_logHeight, logHeight₁_neg, logHeight₁_one] at b
   rw [NumberField.totalWeight_eq_finrank, Nat.card_eq_fintype_card] at a
   linarith [mul_le_mul_of_nonneg_left (Real.log_le_self (Nat.cast_nonneg (Fintype.card κ))) (finrank ℚ K).cast_nonneg]

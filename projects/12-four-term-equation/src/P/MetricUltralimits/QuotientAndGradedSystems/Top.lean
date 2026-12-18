@@ -153,8 +153,8 @@ theorem addBound_149 {μ : Measure (Ω × ℝ)} {g : Ω → ℝ} (hg : Measurabl
   let slice : ℤ → Set Ω := fun k => E ∩ (fun ω => ⌊g ω / δ⌋) ⁻¹' {k}
   have measurableGtENNReal : ∀ k, MeasurableSet (slice k) := fun k =>
     hE.inter ((hg.div_const δ).floor (measurableSet_singleton k))
-  have disjointSpan : Pairwise (Function.onFun Disjoint slice) := fun k l existsDenCast =>
-    disjoint_left.2 fun ω hk hl => existsDenCast (hk.2.symm.trans hl.2)
+  have disjointSpan : Pairwise (Function.onFun Disjoint slice) := fun k l argumentInProof_398 =>
+    disjoint_left.2 fun ω hk hl => argumentInProof_398 (hk.2.symm.trans hl.2)
   have cover : ⋃ k, slice k = E :=
     Subset.antisymm (iUnion_subset fun _ => inter_subset_left) fun ω hω => mem_iUnion.2 ⟨_, hω, rfl⟩
   calc μ {p | p.1 ∈ E ∧ b + δ ≤ p.2 + g p.1} ≤ μ (⋃ k : ℤ, slice k ×ˢ Ici (b - k * δ)) := by

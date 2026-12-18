@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -63,4 +63,4 @@ theorem twoFin : ValRegularCondition := by
   rw [map_mul]
   exact mul_le_of_le_one_left hρ.le ((isNonarchimedeanInProof β).apply_natCast_le_one (by simp) (by simp))
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

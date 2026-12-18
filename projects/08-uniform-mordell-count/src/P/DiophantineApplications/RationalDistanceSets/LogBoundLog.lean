@@ -41,7 +41,7 @@ theorem logBoundLog : GenusConditionPlaceCondition := by
   have ha := valueNonneg_2 a
   have hb := valueNonneg_2 b
   have hc := valueNonneg_2 c
-  have differentiableOnEqExp := Real.log_two_lt_d9
+  have argumentInProof_397 := Real.log_two_lt_d9
   linarith
 
 end Corollaries.RationalDistanceSets

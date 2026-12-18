@@ -26,7 +26,7 @@ theorem mulApplyOfRealAdd (h : DenEqvCondition D D d α) (h' : DenEqvCondition D
   exact ⟨mul_pos a a', m b b', β' * α', m c' c, by rw [mul_assoc, ← mul_assoc α', l, one_mul, l'],
     by rw [mul_assoc, ← mul_assoc β, r', one_mul, r], fun j k => ⟨n (fun j k => (i j k).1) (fun j k => (i' j k).1) j k,
       mul_comm d' d ▸ n (fun j k => (i' k j).2) (fun j k => (i k j).2) k j⟩⟩
-theorem subMembershipAddIff (lv : F.CanonicalHeightsImpl) (h : γ ∈ D.subMembership 3) : DenEqvCondition D D 1 (algebraMapIffMul γ) :=
+theorem subMembershipAddIff (lv : F.MemCongruenceSubgroupIff) (h : γ ∈ D.subMembership 3) : DenEqvCondition D D 1 (algebraMapIffMul γ) :=
   have k : ∀ γ ∈ D.subMembership 3, D.Hom D (algebraMapIffMul γ) := fun γ h => ((lv D 3).2 γ (((lv D 3).1 γ).1 h).1).2.2
   ⟨one_pos, k γ h, algebraMapIffMul γ⁻¹, k _ (inv_mem h), (idealIdentityIdentity γ).2, (idealIdentityIdentity γ).1, fun i j => by simp [algebraMapIffMul]⟩
 theorem topCardGt (c : d.Coprime p) (h : ∀ i j, (d * α i j).den = 1) : ValuationSubringValuationCondition e.v (idealEqFinrank α) := fun i j => by
@@ -158,7 +158,7 @@ theorem subringEqRingHom {ξ : c.R →+* e.W} {G : FlipCondition e.s.N e.W} (o :
   exact ⟨b, submoduleInProof_8, ζ, φ', E', o', f', hFiniteIUnionIdentity, (H.ty 3 b submoduleInProof_8 φ' f' _ _ Y' t').2 ((dualIff e).2 fun i k l => inj _ (this i k l))⟩
 
 omit H matrixInProof_8
-theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditionCondition) (elimBound : PadicFrobenius.SubringCountableCondition) (lv : F.CanonicalHeightsImpl) (c2 : F.C2Impl) (m0 : AdelicGaloisAction.modelInProof_2) (auImpl : DetMatrixCondition_2) (ok : PadicFrobenius.MatrixLiftCondition_2) (ty : PadicFrobenius.PointsUniformCondition)
+theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditionCondition) (elimBound : PadicFrobenius.SubringCountableCondition) (lv : F.MemCongruenceSubgroupIff) (c2 : F.C2Impl) (m0 : AdelicGaloisAction.modelInProof_2) (auImpl : DetMatrixCondition_2) (ok : PadicFrobenius.MatrixLiftCondition_2) (ty : PadicFrobenius.PointsUniformCondition)
     (nat : PadicFrobenius.MatrixConditionMatrixCondition) (fb : PadicFrobenius.MvPolynomialSubringCondition_2) (idealIdentity : PadicFrobenius.ValuationConditionInlCondition) : CanonicalHeightsSubgroupZMod := fun D C g S => (elimDistinct valuationEqMinpoly elimBound c2 ok ty nat fb idealIdentity D C g S).imp
   fun _ h => ⟨h.1, fun p _ e s l x δ R x' u mk => by
   have H := h.2 p e s l
@@ -184,7 +184,7 @@ theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditi
   refine ⟨algebraMapIffMul γ' * α, ⟨j, by simpa only [one_mul, mul_one] using mulApplyOfRealAdd (subMembershipAddIff lv hγ') hδ⟩, (mulIdentity_6 _ _).trans arithmeticActionMulIdentity,
     fun M _ countableMvPolynomial => ?_, fun d β cd hβ hx z k a z0 hz ha => ?_⟩
   · obtain ⟨γ₁, h₁, sp, ⟨n, A, ev⟩, -⟩ := fr _ _ u MatrixPderivGtNotAndCases mk M 0 countableMvPolynomial
-    have lc := (((e.oneLtLog.towerImpl M 0 countableMvPolynomial).1 _ _ ⟨_, sp.choose_spec.2.1, sp.choose_spec.2.1, fun _ _ _ => by
+    have lc := (((e.oneLtLog.prime_to_p_levels M 0 countableMvPolynomial).1 _ _ ⟨_, sp.choose_spec.2.1, sp.choose_spec.2.1, fun _ _ _ => by
       rw [sub_self, map_zero]; exact zero_lt_one⟩).2 (γ₁ * γ'⁻¹) (mul_mem h₁ (inv_mem hγ')) (by
         rwa [← TorCondition.arithmeticActionIdentity, inv_mul_cancel_right])).1
     choose B hB using (((lv D _).1 _).1 (inv_mem lc)).2

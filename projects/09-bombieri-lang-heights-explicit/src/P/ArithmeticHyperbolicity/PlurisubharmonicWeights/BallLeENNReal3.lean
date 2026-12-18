@@ -221,13 +221,13 @@ theorem ballLeENNReal (hW : SpaceContDiffCondition) {Ω : Set (Space n)} (mvPowe
       (∀ y ∉ tsupport (fun z => (η k z : ℂ)), f y = 0) → (∀ y, 0 ≤ f y) →
       (∀ y ∈ Ω, ENNReal.ofReal (f y * Real.exp (-w y)) ≤ G y) → ∫⁻ y in Ω, G y ≠ ⊤ →
       ∫⁻ y, ENNReal.ofReal (f y) < ⊤ := by
-    intro k f w G hw rEqZero hDerivIdentity_2 hfG hG
+    intro k f w G hw argumentInProof_438 hDerivIdentity_2 hfG hG
     have hC : IsCompact (tsupport (fun z => (η k z : ℂ))) := (hη k).2.1
     have hCInclusion := (hη k).2.2
     obtain ⟨M, hM⟩ := hC.exists_bound_of_continuousOn ((Real.continuous_exp.comp_continuousOn hw).mono hCInclusion)
     have hsub : (fun y => ENNReal.ofReal (f y)).support ⊆ Ω := fun y hy => by
       by_contra h
-      exact hy (by simp [rEqZero y fun h' => h (hCInclusion h')])
+      exact hy (by simp [argumentInProof_438 y fun h' => h (hCInclusion h')])
     rw [← setLIntegral_eq_of_support_subset hsub]
     calc ∫⁻ y in Ω, ENNReal.ofReal (f y) ≤ ∫⁻ y in Ω, G y * ENNReal.ofReal (max M 0) := by
           refine setLIntegral_mono' measurableSetInProof_36 fun y hy => ?_
@@ -246,7 +246,7 @@ theorem ballLeENNReal (hW : SpaceContDiffCondition) {Ω : Set (Space n)} (mvPowe
               _ = ENNReal.ofReal (f y * Real.exp (-w y)) * ENNReal.ofReal (max M 0) :=
                   ENNReal.ofReal_mul' (le_max_right _ _)
               _ ≤ _ := mul_le_mul_left (hfG y hy) _
-          · simp [rEqZero y hyCImpl]
+          · simp [argumentInProof_438 y hyCImpl]
       _ = (∫⁻ y in Ω, G y) * ENNReal.ofReal (max M 0) := lintegral_mul_const' _ _ ENNReal.ofReal_ne_top
       _ < ⊤ := ENNReal.mul_lt_top hG.lt_top ENNReal.ofReal_lt_top
   have hENNRealNeTop_6 : ∀ j, ∫⁻ y in Ω, ENNReal.ofReal (‖α y j‖ ^ 2 * Real.exp (-(φ y - ψ y))) ≠ ⊤ := fun j =>

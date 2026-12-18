@@ -24,7 +24,7 @@ structure ClosedSubPurePureData (M : FiniteMassSubmoduleSystem.{0} ℚ) (T : Clo
   map : ∀ {ι κ} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℤ) (S : M.Sub ι),
     (grpOver S).map t ≤ grpOver (S.map (intMatrixCast ℚ t))
 
-private theorem comapSubmoduleIdentity_101 {ι κ : Type} [Fintype ι] [Fintype κ] {M : FiniteMassSubmoduleSystem.{0} ℚ} {c : ℚ} (hc : IsUnit c)
+private theorem comapIdentity_101 {ι κ : Type} [Fintype ι] [Fintype κ] {M : FiniteMassSubmoduleSystem.{0} ℚ} {c : ℚ} (hc : IsUnit c)
     (t : Matrix κ ι ℚ) (A : M.Sub ι) (B : M.Sub κ) : A.map (c • t) = A.map t ∧ B.comap (c • t) = B.comap t :=
   ⟨Subtype.ext (by simp [arithmeticActionIdentity_22, Submodule.map_smul, hc.ne_zero]),
     Subtype.ext (by simp [arithmeticActionIdentity_22, Submodule.comap_smul, hc.ne_zero])⟩
@@ -48,28 +48,28 @@ theorem existsAtomMapF (M : FiniteMassSubmoduleSystem.{0} ℚ) (hm : M.mass = 1)
     (inrBoundBound (T.map_mem_C t _ (f _ S).2.1) (monoIdentityLe t (f _ S).2.2.1)).2.1
   have hMatrixSub : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℤ) (S : M.Sub ι) (S' : M.Sub κ),
       S.map (intMatrixCast ℚ t) ≤ S' → (f ι S).1 ≤ (f κ S').1.comap t := fun t S S' h =>
-    comapSubmoduleIff.1 ((hle t S).trans (mono h))
+    comapIff.1 ((hle t S).trans (mono h))
   refine ⟨⟨⟨fun S => (f _ S).1, fun _ _ h => mono h⟩, fun S => ⟨(f _ S).2, hrk _ S⟩, fun S S' => ?_,
     fun t S S' => ?_, fun t S => ?_⟩, hU⟩
   · have hp := (f _ S).2.directSumSubmodules (f _ S').2
     show (f _ _).1 = ((f _ S).1).directSum (f _ S').1
     refine IsPure.sIdentity_3 (f _ _).2 hp.1 ?_ (by rw [hp.2, hrk, hrk, hrk, FiniteMassSubmoduleSystem.rank_directSum])
-    rw [directSumSubmodulesEqComap (f _ S).1]
-    refine le_inf (hMatrixSub _ _ _ ?_) (hMatrixSub _ _ _ ?_) <;> rw [selIdentity_2, comapSubmoduleIff, directSumSubmodulesEqComap]
+    rw [directSumEqComap (f _ S).1]
+    refine le_inf (hMatrixSub _ _ _ ?_) (hMatrixSub _ _ _ ?_) <;> rw [selIdentity_2, comapIff, directSumEqComap]
     exacts [inf_le_left, inf_le_right]
   · have hX := (f _ S).2
     have hY := (f _ S').2
     show (f _ _).1 = (f _ S).1 ⊓ ((f _ S').1).comap t
     refine IsPure.sIdentity_3 (f _ _).2 (hX.comapSubmodule_2 t hY) (le_inf (mono inf_le_left) (hMatrixSub _ _ _
-        (comapSubmoduleIff.2 inf_le_right))) ?_
+        (comapIff.2 inf_le_right))) ?_
     have e1 := inrBoundIdentity_8 (hX.comapSubmodule_2 t hY) t
-    rw [inf_assoc, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_bot_eq, comapSubmoduleIdentity_2, inrBoundIdentity_4 (T.map_mem_C t _ hX.1)
+    rw [inf_assoc, ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq, comapIdentity_2, inrBoundIdentity_4 (T.map_mem_C t _ hX.1)
         (monoIdentityLe t hX.2.1) hY.1 hY.2.1,
       inrBoundEqS hY, hs, ← hi, hrk] at e1
     have e2 := inrBoundIdentity_8 hX t
     rw [hs, hrk, hrk] at e2
     have m1 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ t) (S ⊓ S'.comap (intMatrixCast ℚ t))
-    rw [comapSubmoduleIdentity_2, inf_assoc, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_bot_eq] at m1
+    rw [comapIdentity_2, inf_assoc, ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq] at m1
     have prodEqMul := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ t) S
     rw [hrk]; linarith
   · exact hle t S
@@ -136,11 +136,11 @@ private theorem appIdentity_54 (hm : M.mass = 1) {𝒰 : Set (M.Sub Unit)}
   | @map ι κ _ _ t A _ ih =>
     obtain ⟨c, t', hc, rfl⟩ := isUnitIdentity_4 t
     have hX := (b.pure A).1
-    rw [(a.hom g).app_map, (comapSubmoduleIdentity_101 hc _ _ ⊥).1, (comapSubmoduleIdentity_101 hc _ _ ⊥).1, b.toLinearMapIdentity, b.toLinearMapIdentity,
+    rw [(a.hom g).app_map, (comapIdentity_101 hc _ _ ⊥).1, (comapIdentity_101 hc _ _ ⊥).1, b.toLinearMapIdentity, b.toLinearMapIdentity,
       a'.inrBound g (T.map_mem_C _ _ hX.1) (monoIdentityLe _ hX.2.1), a'.map g _ _ hX.1, ih]
   | @comap ι κ _ _ t B _ ih =>
     obtain ⟨c, t', hc, rfl⟩ := isUnitIdentity_4 t
-    rw [(a.hom g).app_comap, (comapSubmoduleIdentity_101 hc _ ⊥ _).2, (comapSubmoduleIdentity_101 hc _ ⊥ _).2, hMatrixSub_3, hMatrixSub_3,
+    rw [(a.hom g).app_comap, (comapIdentity_101 hc _ ⊥ _).2, (comapIdentity_101 hc _ ⊥ _).2, hMatrixSub_3, hMatrixSub_3,
       a'.inf_comap g _ _ hSSIdentityMem _ (b.pure B).1.1, a'.o, ih]
 end Action
 

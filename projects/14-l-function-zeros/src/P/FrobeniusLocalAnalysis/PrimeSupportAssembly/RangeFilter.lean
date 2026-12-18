@@ -90,14 +90,14 @@ theorem expLeRange_2 {E : LocalResolutionData L} {κ : Type} [Fintype κ] {a₀ 
         r * n * a₀ * (2 * ((E.N₁ : ℝ) * E.g.η)) := by
   classical
   have ha := h.hValuePos_22
-  have rEqZero : 0 ≤ S k τ u := h.nonneg k τ u
+  have argumentInProof_438 : 0 ≤ S k τ u := h.nonneg k τ u
   have hfnImpl : S k τ u ≤ n :=
     le_trans (Finset.single_le_sum (fun k' _ => h.nonneg k' τ u) (Finset.mem_univ k)) (h.sum_le τ u)
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have hr0 : 0 ≤ r := hn0Impl.trans hnr
-  have hConstantCoeffEqZero : 0 ≤ r * S k τ u - S k τ u ^ 2 / 2 := by
+  have argumentInProof_407 : 0 ≤ r * S k τ u - S k τ u ^ 2 / 2 := by
     have : S k τ u / 2 ≤ r := by linarith
-    linarith [mul_nonneg rEqZero (sub_nonneg.2 this)]
+    linarith [mul_nonneg argumentInProof_438 (sub_nonneg.2 this)]
   have hSSupIdentity : r * S k τ u - S k τ u ^ 2 / 2 ≤ r * n := by
     linarith [mul_le_mul_of_nonneg_left hfnImpl hr0, sq_nonneg (S k τ u)]
   have he0 : 0 < Real.exp (-u) := Real.exp_pos _
@@ -226,7 +226,7 @@ theorem expLeRange_2 {E : LocalResolutionData L} {κ : Type} [Fintype κ] {a₀ 
           E.expInProof_12 j * (r * S k τ u - S k τ u ^ 2 / 2) +
             (a₀ * Real.exp (-u) - E.expInProof_12 j) * (r * S k τ u - S k τ u ^ 2 / 2) := by ring
       have h10Impl : (a₀ * Real.exp (-u) - E.expInProof_12 j) * (r * S k τ u - S k τ u ^ 2 / 2) ≤
-          a₀ * ((E.N₁ : ℝ) * E.g.η) * (r * n) := mul_le_mul hMatrixBound hSSupIdentity hConstantCoeffEqZero (by positivity)
+          a₀ * ((E.N₁ : ℝ) * E.g.η) * (r * n) := mul_le_mul hMatrixBound hSSupIdentity argumentInProof_407 (by positivity)
       have h11Impl : E.expInProof_12 j * (r * S k τ u - S k τ u ^ 2 / 2) ≤
           E.expInProof_12 j * (r * S k τ u - S k τ u * (S k τ u - 1) / 2) :=
         mul_le_mul_of_nonneg_left (by linarith) hle0.le
@@ -273,12 +273,12 @@ theorem expLeRange {E : LocalResolutionData L} {κ : Type} [Fintype κ] {a₀ : 
   have hint : IntervalIntegrable (fun u => a₀ * ((r * S k τ u - S k τ u ^ 2 / 2) * Real.exp (-u)))
       MeasureTheory.volume 0 l := by
     refine intervalIntegrableVolume (M := a₀ * (r * n)) hl (by fun_prop) fun u hu => ?_
-    have rEqZero : 0 ≤ S k τ u := h.nonneg k τ u
+    have argumentInProof_438 : 0 ≤ S k τ u := h.nonneg k τ u
     have hfnImpl : S k τ u ≤ n :=
       le_trans (Finset.single_le_sum (fun k' _ => h.nonneg k' τ u) (Finset.mem_univ k)) (h.sum_le τ u)
-    have hConstantCoeffEqZero : 0 ≤ r * S k τ u - S k τ u ^ 2 / 2 := by
+    have argumentInProof_407 : 0 ≤ r * S k τ u - S k τ u ^ 2 / 2 := by
       have : S k τ u / 2 ≤ r := by linarith
-      linarith [mul_nonneg rEqZero (sub_nonneg.2 this)]
+      linarith [mul_nonneg argumentInProof_438 (sub_nonneg.2 this)]
     have hSSupIdentity : r * S k τ u - S k τ u ^ 2 / 2 ≤ r * n := by
       linarith [mul_le_mul_of_nonneg_left hfnImpl hr0, sq_nonneg (S k τ u)]
     have he1 : Real.exp (-u) ≤ 1 := Real.exp_le_one_iff.2 (by linarith [hu.1])

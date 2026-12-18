@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ExplicitFormula.CardCoef
+public import P.ArtinLFunctions.ExplicitFormula.RampWeightMellin
 public import P.ArtinLFunctions.ExplicitFormula.AddIdentity
 public import P.ArtinLFunctions.ExplicitFormula.FinitePlaceLeLog
 public import P.ArtinLFunctions.ExplicitFormula.IntegralIdentity2
@@ -18,8 +18,8 @@ open Filter Topology
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G] {sh : G → ℕ → ℝ}
 
 noncomputable def coefLogDeriv (D : MatrixInProof_3 sh) (σ : G) (ξ h : ℝ) (s : ℂ) : ℂ :=
-  -(∑ k, D.coef σ k * logDeriv (D.fn k) s) * artinLSeries_17 ξ h s +
-    dslope (fun z => artinLSeries_17 ξ h z - artinLSeries_17 ξ h 1 * (2 / (z + 1))) 1 s / (Fintype.card G : ℂ)
+  -(∑ k, D.coef σ k * logDeriv (D.fn k) s) * rampWeightMellin ξ h s +
+    dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s / (Fintype.card G : ℂ)
 
 theorem logLeAdd_39 (y : ℝ) : Real.log (2 + |y|) ≤ 4 * √(1 + |y|) := by
   have hy0 := abs_nonneg y
@@ -33,7 +33,7 @@ theorem logLeAdd_39 (y : ℝ) : Real.log (2 + |y|) ≤ 4 * √(1 + |y|) := by
 
 theorem normLePow_66 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (h0 : 3 / 5 ≤ s.re)
     (h1 : s.re ≤ 2) :
-    ‖artinLSeries_17 ξ h s‖ ≤ 40 * (1 + ξ + h) ^ (3 : ℝ) / (3 * h) / (1 + |s.im|) ^ 2 := by
+    ‖rampWeightMellin ξ h s‖ ≤ 40 * (1 + ξ + h) ^ (3 : ℝ) / (3 * h) / (1 + |s.im|) ^ 2 := by
   have hy0 := abs_nonneg s.im
   have hAevalDistinct_3 := hh.ne'
   have hsn : 3 / 10 * (1 + |s.im|) ≤ ‖s‖ := by
@@ -60,7 +60,7 @@ theorem normLePow_66 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (h0 : 3 
     rw [e]
     exact hprodImpl
   have hden0Impl : 0 < h * (3 / 20 * (1 + |s.im|) ^ 2) := mul_pos hh (by positivity)
-  calc ‖artinLSeries_17 ξ h s‖ ≤ 2 * (ξ + h) ^ (s.re + 1) / (h * ‖s‖ * ‖s + 1‖) := hb
+  calc ‖rampWeightMellin ξ h s‖ ≤ 2 * (ξ + h) ^ (s.re + 1) / (h * ‖s‖ * ‖s + 1‖) := hb
     _ ≤ 2 * (1 + ξ + h) ^ (3 : ℝ) / (h * ‖s‖ * ‖s + 1‖) :=
         div_le_div_of_nonneg_right (by linarith) (mul_nonneg (mul_nonneg hh.le (norm_nonneg _)) (norm_nonneg _))
     _ ≤ 2 * (1 + ξ + h) ^ (3 : ℝ) / (h * (3 / 20 * (1 + |s.im|) ^ 2)) :=
@@ -69,7 +69,7 @@ theorem normLePow_66 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (h0 : 3 
         field_simp <;> ring
 
 theorem differentiableOnStrictBound_3 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
-    DifferentiableOn ℂ (dslope (fun z => artinLSeries_17 ξ h z - artinLSeries_17 ξ h 1 * (2 / (z + 1))) 1)
+    DifferentiableOn ℂ (dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1)
       {z : ℂ | 0 < z.re} := by
   have hU : IsOpen {z : ℂ | 0 < z.re} := isOpen_lt continuous_const Complex.continuous_re
   refine (Complex.differentiableOn_dslope
@@ -81,15 +81,15 @@ theorem differentiableOnStrictBound_3 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
     have := congrArg Complex.re e
     simp only [Complex.add_re, Complex.one_re, Complex.zero_re] at this
     linarith
-  have h1 : DifferentiableAt ℂ (artinLSeries_17 ξ h) z := differentiableAtInProof_4 hξ hh hz'
-  have h2 : DifferentiableAt ℂ (fun z : ℂ => artinLSeries_17 ξ h 1 * (2 / (z + 1))) z := by
+  have h1 : DifferentiableAt ℂ (rampWeightMellin ξ h) z := differentiableAtInProof_4 hξ hh hz'
+  have h2 : DifferentiableAt ℂ (fun z : ℂ => rampWeightMellin ξ h 1 * (2 / (z + 1))) z := by
     fun_prop (disch := exact hz1Impl)
   exact (h1.sub h2).differentiableWithinAt
 
-theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ intermediateFieldInProof_6 : ℝ, 0 ≤ intermediateFieldInProof_6 ∧
+theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ argumentInProof_435 : ℝ, 0 ≤ argumentInProof_435 ∧
     ∀ s : ℂ, 3 / 5 ≤ s.re → s.re ≤ 2 →
-      ‖dslope (fun z => artinLSeries_17 ξ h z - artinLSeries_17 ξ h 1 * (2 / (z + 1))) 1 s‖ ≤
-        intermediateFieldInProof_6 / (1 + |s.im|) ^ 2 := by
+      ‖dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s‖ ≤
+        argumentInProof_435 / (1 + |s.im|) ^ 2 := by
   have hd := differentiableOnStrictBound_3 hξ hh
   have irrationalInProof : (Set.Icc (3 / 5 : ℝ) 2 ×ℂ Set.Icc (-2 : ℝ) 2) ⊆ {z : ℂ | 0 < z.re} := by
     intro z hz
@@ -102,7 +102,7 @@ theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ intermediateF
   have hValueNonneg_152 : 0 ≤ submoduleSubmonoidEnd := by
     rw [hAevalGt_2]
     exact div_nonneg (mul_nonneg (by norm_num) (Real.rpow_nonneg (by linarith) _)) (by linarith)
-  obtain ⟨t1, ht1Impl⟩ : ∃ t1 : ℝ, t1 = ‖artinLSeries_17 ξ h 1‖ := ⟨_, rfl⟩
+  obtain ⟨t1, ht1Impl⟩ : ∃ t1 : ℝ, t1 = ‖rampWeightMellin ξ h 1‖ := ⟨_, rfl⟩
   have hLeTransIdentity_27 : 0 ≤ t1 := by rw [ht1Impl]; exact norm_nonneg _
   have hCoreNonneg := abs_nonneg coreInProof_2
   refine ⟨9 * |coreInProof_2| + 3 / 2 * (submoduleSubmonoidEnd + 4 * t1), by positivity, fun s h0 h1 => ?_⟩
@@ -127,7 +127,7 @@ theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ intermediateF
       linarith
     rw [dslope_of_ne _ hs1, slope_def_field]
     beta_reduce
-    have hg1 : artinLSeries_17 ξ h 1 - artinLSeries_17 ξ h 1 * (2 / ((1 : ℂ) + 1)) = 0 := by norm_num
+    have hg1 : rampWeightMellin ξ h 1 - rampWeightMellin ξ h 1 * (2 / ((1 : ℂ) + 1)) = 0 := by norm_num
     rw [hg1, sub_zero, norm_div]
     have hn2 : ‖(2 : ℂ) / (s + 1)‖ ≤ 4 / (1 + |s.im|) := by
       have hExp : (1 + |s.im|) / 2 ≤ ‖s + 1‖ := by
@@ -142,13 +142,13 @@ theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ intermediateF
       calc 2 / ‖s + 1‖ ≤ 2 / ((1 + |s.im|) / 2) :=
             div_le_div_of_nonneg_left (by norm_num) (by positivity) hExp
         _ = 4 / (1 + |s.im|) := by field_simp <;> ring
-    have htm : ‖artinLSeries_17 ξ h s‖ ≤ submoduleSubmonoidEnd / (1 + |s.im|) := by
+    have htm : ‖rampWeightMellin ξ h s‖ ≤ submoduleSubmonoidEnd / (1 + |s.im|) := by
       refine (normLePow_66 hξ hh h0 h1).trans ?_
       rw [← hAevalGt_2]
       exact div_le_div_of_nonneg_left hValueNonneg_152 hu0 (le_self_pow₀ (by linarith) (by norm_num))
-    have hgs : ‖artinLSeries_17 ξ h s - artinLSeries_17 ξ h 1 * (2 / (s + 1))‖ ≤ (submoduleSubmonoidEnd + 4 * t1) / (1 + |s.im|) := by
-      calc ‖artinLSeries_17 ξ h s - artinLSeries_17 ξ h 1 * (2 / (s + 1))‖
-          ≤ ‖artinLSeries_17 ξ h s‖ + ‖artinLSeries_17 ξ h 1 * (2 / (s + 1))‖ := norm_sub_le _ _
+    have hgs : ‖rampWeightMellin ξ h s - rampWeightMellin ξ h 1 * (2 / (s + 1))‖ ≤ (submoduleSubmonoidEnd + 4 * t1) / (1 + |s.im|) := by
+      calc ‖rampWeightMellin ξ h s - rampWeightMellin ξ h 1 * (2 / (s + 1))‖
+          ≤ ‖rampWeightMellin ξ h s‖ + ‖rampWeightMellin ξ h 1 * (2 / (s + 1))‖ := norm_sub_le _ _
         _ ≤ submoduleSubmonoidEnd / (1 + |s.im|) + t1 * (4 / (1 + |s.im|)) := by
             rw [norm_mul, ← ht1Impl]
             exact add_le_add htm (mul_le_mul_of_nonneg_left hn2 hLeTransIdentity_27)
@@ -158,7 +158,7 @@ theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ intermediateF
       rw [Complex.sub_im, Complex.one_im, sub_zero] at a2
       linarith
     have hq0Impl : 0 ≤ (submoduleSubmonoidEnd + 4 * t1) / (1 + |s.im|) := div_nonneg (by linarith) hu0.le
-    calc ‖artinLSeries_17 ξ h s - artinLSeries_17 ξ h 1 * (2 / (s + 1))‖ / ‖s - 1‖
+    calc ‖rampWeightMellin ξ h s - rampWeightMellin ξ h 1 * (2 / (s + 1))‖ / ‖s - 1‖
         ≤ ((submoduleSubmonoidEnd + 4 * t1) / (1 + |s.im|)) / (2 / 3 * (1 + |s.im|)) :=
           (div_le_div_of_nonneg_right hgs (norm_nonneg _)).trans
             (div_le_div_of_nonneg_left hq0Impl (by positivity) hsmImpl)
@@ -172,11 +172,11 @@ theorem differentiableAtInProof_20 (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ
     intro k
     have hNeInProof : D.fn k z ≠ 0 := D.hValueNeZero_4 k z hz
     exact (((D.polynomialEqEval_2 k).analyticAt z).deriv.differentiableAt).div ((D.polynomialEqEval_2 k) z) hNeInProof
-  have htzImpl : DifferentiableAt ℂ (artinLSeries_17 ξ h) z := differentiableAtInProof_4 hξ hh hz0Impl
+  have htzImpl : DifferentiableAt ℂ (rampWeightMellin ξ h) z := differentiableAtInProof_4 hξ hh hz0Impl
   have hDistStrictBound := (differentiableOnStrictBound_3 hξ hh).differentiableAt
     ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds (show z ∈ {z : ℂ | 0 < z.re} from hz0Impl))
-  show DifferentiableAt ℂ (fun s => -(∑ k, D.coef σ k * logDeriv (D.fn k) s) * artinLSeries_17 ξ h s +
-    dslope (fun z => artinLSeries_17 ξ h z - artinLSeries_17 ξ h 1 * (2 / (z + 1))) 1 s / (Fintype.card G : ℂ)) z
+  show DifferentiableAt ℂ (fun s => -(∑ k, D.coef σ k * logDeriv (D.fn k) s) * rampWeightMellin ξ h s +
+    dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s / (Fintype.card G : ℂ)) z
   fun_prop
 
 theorem normBoundInProof_233 (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
@@ -184,39 +184,39 @@ theorem normBoundInProof_233 (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ
       ‖coefLogDeriv D σ ξ h s‖ ≤ K * (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by
   classical
   obtain ⟨IsDomainHenselianLocalRingCondition, -, extInProof_5⟩ := D.finitePlaceLeLog
-  obtain ⟨intermediateFieldInProof_6, hIntermediateFieldDslopeBound, hIntermediateFieldNonneg⟩ := dslopeBound hξ hh
+  obtain ⟨argumentInProof_435, hIntermediateFieldDslopeBound, hIntermediateFieldNonneg⟩ := dslopeBound hξ hh
   obtain ⟨submoduleSubmonoidEnd, hAevalGt_2⟩ : ∃ submoduleSubmonoidEnd : ℝ, submoduleSubmonoidEnd = 40 * (1 + ξ + h) ^ (3 : ℝ) / (3 * h) := ⟨_, rfl⟩
   obtain ⟨Cc, hCc⟩ : ∃ Cc : ℝ, Cc = ∑ k, ‖D.coef σ k‖ := ⟨_, rfl⟩
   have hSumNonnegIdentity_4 : 0 ≤ Cc := by rw [hCc]; exact Finset.sum_nonneg fun k _ => norm_nonneg _
-  refine ⟨Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + intermediateFieldInProof_6, fun s h0 h1 => ?_⟩
+  refine ⟨Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + argumentInProof_435, fun s h0 h1 => ?_⟩
   have hy0 := abs_nonneg s.im
   have hu0 : (0 : ℝ) < 1 + |s.im| := by positivity
   have hLogNonneg : 0 ≤ Real.log (2 + |s.im|) := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp := logLeAdd_39 s.im
+  have argumentInProof_397 := logLeAdd_39 s.im
   have hLdNonneg : ∀ k, ‖logDeriv (D.fn k) s‖ ≤ 40 * |IsDomainHenselianLocalRingCondition| * √(1 + |s.im|) := by
     intro k
     have hk := extInProof_5 k (1 / 10) s (by norm_num) (by norm_num) (by linarith) (by linarith)
     have e : IsDomainHenselianLocalRingCondition * Real.log (2 + |s.im|) / (1 / 10) = 10 * (IsDomainHenselianLocalRingCondition * Real.log (2 + |s.im|)) := by ring
     rw [e] at hk
     nlinarith [mul_nonneg (sub_nonneg.2 (le_abs_self IsDomainHenselianLocalRingCondition)) hLogNonneg,
-      mul_nonneg (abs_nonneg IsDomainHenselianLocalRingCondition) (sub_nonneg.2 differentiableOnEqExp)]
+      mul_nonneg (abs_nonneg IsDomainHenselianLocalRingCondition) (sub_nonneg.2 argumentInProof_397)]
   have hsum : ‖∑ k, D.coef σ k * logDeriv (D.fn k) s‖ ≤ Cc * (40 * |IsDomainHenselianLocalRingCondition| * √(1 + |s.im|)) := by
     refine (norm_sum_le _ _).trans ?_
     rw [hCc, Finset.sum_mul]
     refine Finset.sum_le_sum fun k _ => ?_
     rw [norm_mul]
     exact mul_le_mul_of_nonneg_left (hLdNonneg k) (norm_nonneg _)
-  have htm : ‖artinLSeries_17 ξ h s‖ ≤ submoduleSubmonoidEnd / (1 + |s.im|) ^ 2 := by
+  have htm : ‖rampWeightMellin ξ h s‖ ≤ submoduleSubmonoidEnd / (1 + |s.im|) ^ 2 := by
     rw [hAevalGt_2]
     exact normLePow_66 hξ hh h0 h1
-  have hCoefBound : ‖-(∑ k, D.coef σ k * logDeriv (D.fn k) s) * artinLSeries_17 ξ h s‖ ≤
+  have hCoefBound : ‖-(∑ k, D.coef σ k * logDeriv (D.fn k) s) * rampWeightMellin ξ h s‖ ≤
       Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
     rw [norm_mul, norm_neg]
     calc _ ≤ Cc * (40 * |IsDomainHenselianLocalRingCondition| * √(1 + |s.im|)) * (submoduleSubmonoidEnd / (1 + |s.im|) ^ 2) :=
           mul_le_mul hsum htm (norm_nonneg _) (mul_nonneg hSumNonnegIdentity_4 (by positivity))
       _ = _ := by ring
-  have hcard : ‖dslope (fun z => artinLSeries_17 ξ h z - artinLSeries_17 ξ h 1 * (2 / (z + 1))) 1 s /
-      (Fintype.card G : ℂ)‖ ≤ ‖dslope (fun z => artinLSeries_17 ξ h z - artinLSeries_17 ξ h 1 * (2 / (z + 1))) 1 s‖ := by
+  have hcard : ‖dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s /
+      (Fintype.card G : ℂ)‖ ≤ ‖dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s‖ := by
     rw [norm_div]
     refine div_le_self (norm_nonneg _) ?_
     have h1 : (1 : ℝ) ≤ Fintype.card G := by exact_mod_cast Fintype.card_pos
@@ -225,19 +225,19 @@ theorem normBoundInProof_233 (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ
   have hPowIdentity_866 : √(1 + |s.im|) / (1 + |s.im|) ^ 2 = (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_two, ← Real.rpow_sub hu0]
     norm_num
-  have hIntermediateFieldEqBy_12 : intermediateFieldInProof_6 / (1 + |s.im|) ^ 2 ≤ intermediateFieldInProof_6 * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
+  have hIntermediateFieldEqBy_12 : argumentInProof_435 / (1 + |s.im|) ^ 2 ≤ argumentInProof_435 * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
     rw [mul_div_assoc']
     exact div_le_div_of_nonneg_right (le_mul_of_one_le_right hIntermediateFieldDslopeBound hsq1) (by positivity)
   calc ‖coefLogDeriv D σ ξ h s‖
-      ≤ ‖-(∑ k, D.coef σ k * logDeriv (D.fn k) s) * artinLSeries_17 ξ h s‖ +
-          ‖dslope (fun z => artinLSeries_17 ξ h z - artinLSeries_17 ξ h 1 * (2 / (z + 1))) 1 s /
+      ≤ ‖-(∑ k, D.coef σ k * logDeriv (D.fn k) s) * rampWeightMellin ξ h s‖ +
+          ‖dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s /
             (Fintype.card G : ℂ)‖ := norm_add_le _ _
-    _ ≤ Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) + intermediateFieldInProof_6 / (1 + |s.im|) ^ 2 :=
+    _ ≤ Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) + argumentInProof_435 / (1 + |s.im|) ^ 2 :=
         add_le_add hCoefBound (hcard.trans (hIntermediateFieldNonneg s h0 h1))
-    _ ≤ (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + intermediateFieldInProof_6) * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
+    _ ≤ (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + argumentInProof_435) * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
         rw [add_mul]
         linarith
-    _ = (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + intermediateFieldInProof_6) * (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by rw [hPowIdentity_866]
+    _ = (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + argumentInProof_435) * (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by rw [hPowIdentity_866]
 
 theorem integrableEqIntegral (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
     Integrable (fun t : ℝ => coefLogDeriv D σ ξ h (2 + t * I)) ∧

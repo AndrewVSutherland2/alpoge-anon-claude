@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SharpForm Arithmetic.ExplicitHeights Arithmetic.DivisorialModels ArithmeticAllDegreesFormCondition_37
 
-namespace AbcStatementCondition
+namespace TowerBoundsOfExplicitBounds
 variable {S C N E E' : ℕ → ℕ} {T : ℕ → ℕ → ℕ}
 
 theorem addBound_733 {T S C l A E d : ℕ} {L ℓ : ℝ} (hT : 1 ≤ T) (hA : S ≤ A) (hE : S * (C + l + 3) * T ≤ E)
@@ -26,7 +26,7 @@ theorem valuationLtOne_14 (hT : ∀ g d, 1 ≤ T g d) (hS : ∀ g, 4 * g + 2 ≤
       S g * ((L + T g d) / d + Real.log (N g) + 1)) : DivisorialModels.RegularPairCondition E := by
   intro g P T' m f hF hQ hI F _ _ y hy
   have hA : S g ≤ E g := sLeE (hT g 0) (hE g 0)
-  refine (h g P T' m f hF hQ hI F y hy).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof
+  refine (h g P T' m f hF hQ hI F y hy).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof
     (addLeE (hT g _) (by have := hS g; omega) (hE g _))) fun hH => hH.trans (add_le_add ?_ ?_)
   · exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 hA) (PairLiftTheory.valueNonneg_40 P y)
   · exact addBound_733 (hT g _) hA (hE g _) Module.finrank_pos (PairLiftTheory.logNonneg_2 F)
@@ -39,13 +39,13 @@ theorem addGt_47 (mono : Monotone E) (hE : ∀ g, E ((g + 2) ^ 2) ≤ E' g)
   have le : ∀ g d, E ((g + 2) ^ 2 + d) ≤ E' (g + d) := fun g d =>
     (mono (by nlinarith [Nat.zero_le (g * d), Nat.zero_le (d * d)])).trans (hE (g + d))
   intro g k _ _ θ V b hb n m T f w t h1 h2 h3 h4 h5 h6Impl F _ _ _ x hx hxb
-  exact (h g k θ V b hb n m T f h1 h2 h3 h4 h5 h6Impl F x hx hxb).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof (le g _))
+  exact (h g k θ V b hb n m T f h1 h2 h3 h4 h5 h6Impl F x hx hxb).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof (le g _))
     fun hH => hH.trans (add_le_add (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hE g))
       (div_nonneg (PairLiftTheory.logNonneg_2 F) (Nat.cast_nonneg _))) (Nat.cast_le.2 (le g _)))
 
-end AbcStatementCondition
+end TowerBoundsOfExplicitBounds
 
-theorem towerUnfold : TowerFactorials.AbcStatementCondition := by
+theorem towerUnfold : TowerFactorials.TowerBoundsOfExplicitBounds := by
   intro hT
   have hB : ∀ a β, 1 ≤ towerInProof a β := fun a β => by unfold towerInProof; exact oneLeTower _ (by norm_num)
   have mono : Monotone towerInProof_3 := fun a b hab => by
@@ -56,9 +56,9 @@ theorem towerUnfold : TowerFactorials.AbcStatementCondition := by
   exact ⟨elimInProof_3 (S := fun g => size (depth g)) (C := fun g => size (countImpl g + 1)) (N := fun g => logSize g)
       (T := fun g d => towerInProof (g + 1 + d) (sizeDepth_2 g)) (fun _ _ => hB _ _) (fun g => (hT g 0).2.2.1)
       fun g d => (hT g d).2.1,
-    AbcStatementCondition.valuationLtOne_14 (S := fun g => size (depth g)) (C := fun g => size (countImpl g + 1)) (N := fun g => logSize g)
+    TowerBoundsOfExplicitBounds.valuationLtOne_14 (S := fun g => size (depth g)) (C := fun g => size (countImpl g + 1)) (N := fun g => logSize g)
       (T := fun g d => towerInProof (g + 1 + d) (sizeDepth_2 g)) (fun _ _ => hB _ _) (fun g => (hT g 0).2.2.1)
       fun g d => (hT g d).2.1,
-    AbcStatementCondition.addGt_47 mono fun g => (hT g 0).2.2.2⟩
+    TowerBoundsOfExplicitBounds.addGt_47 mono fun g => (hT g 0).2.2.2⟩
 
 end Arithmetic.TowerFactorials

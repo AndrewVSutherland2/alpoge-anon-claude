@@ -333,7 +333,7 @@ theorem hsizeMax : ArithmeticAbelianHeightsCondition_231 := by
     rw [hHc, ← hLInProof_16, max_eq_left (Nat.cast_nonneg _)]
     exact mul_le_mul_of_nonneg_left (by rw [hT]; linarith) (Nat.cast_nonneg _)
   have hAddEqBy_44 : Cb ≤ N * N + (N * (2 * N + 2) + N * N) + N + repEqZero N := by
-    have differentiableOnEqExp : Real.log (BallEvalCondition + 1) ≤ N * (2 * N + 2) + N * N := by
+    have argumentInProof_397 : Real.log (BallEvalCondition + 1) ≤ N * (2 * N + 2) + N * N := by
       rw [hBMemW, hE]; exact logLeAdd_26 𝒞 hsize hgood_5
     rw [sizesInProof_6, hMatrixBound_2, ← hLInProof_15, max_eq_left (Nat.cast_nonneg _)]
     linarith

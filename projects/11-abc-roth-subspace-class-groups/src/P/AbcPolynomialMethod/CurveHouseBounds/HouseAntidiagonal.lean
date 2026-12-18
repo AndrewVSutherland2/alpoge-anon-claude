@@ -169,7 +169,7 @@ theorem logBound_347 :
   have hm : 0 ≤ m := Nat.cast_nonneg _
   have hK : (arithmeticInProof_36 a N : ℝ) = 64 * (n + 1) ^ 6 * (m + 1) ^ 4 := by
     simp [arithmeticInProof_36, n, m]
-  have differentiableOnEqExp : ∀ x : 𝓞 F, house (x : F) ≤ arithmeticInProof_36 a N * E ^ 2 →
+  have argumentInProof_397 : ∀ x : 𝓞 F, house (x : F) ≤ arithmeticInProof_36 a N * E ^ 2 →
       Real.log (max 1 (house (x : F))) ≤ 2 * Λ + Real.log (arithmeticInProof_36 a N) := fun x hx => by
     have hK1 : (1 : ℝ) ≤ arithmeticInProof_36 a N := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (by
       simp [arithmeticInProof_36])
@@ -190,7 +190,7 @@ theorem logBound_347 :
       HouseFilterRangeCondition_2 P ((n + 1) * (m + 1) * (c * E)) →
       HouseFilterRangeCondition_2 P (arithmeticInProof_36 a N * E ^ 2) := fun hc hP =>
     hP.mono (hK ▸ addLePow_176 hn hm hc hE)
-  refine ⟨fun o c => differentiableOnEqExp _ ?_, fun o c => differentiableOnEqExp _ ?_⟩
+  refine ⟨fun o c => argumentInProof_397 _ ?_, fun o c => argumentInProof_397 _ ?_⟩
   · induction c using Fin.addCases with
     | left c =>
       simp only [matrixInProof_494, Fin.addCases_left, derivativeInProof_4, derivationMvPolynomial_2]

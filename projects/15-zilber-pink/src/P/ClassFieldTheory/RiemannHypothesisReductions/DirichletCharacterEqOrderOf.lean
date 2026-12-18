@@ -1,8 +1,8 @@
 import Mathlib
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -24,6 +24,6 @@ theorem dirichletCharacterEqOrderOf {N : ℕ} [NeZero N] {p k : ℕ} (hp : p.Pri
     · have h' : ¬ ((p : ZMod N) ^ k = 1) := fun e => h (hiff.1 e)
       simp [h', coprimeCard, h]
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

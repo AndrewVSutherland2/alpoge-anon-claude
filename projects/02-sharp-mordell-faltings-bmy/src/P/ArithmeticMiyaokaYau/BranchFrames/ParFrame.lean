@@ -10,7 +10,7 @@ set_option linter.unusedVariables false
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open Parshin.SpecialisationHeights (submatrixDet maxTop idealMembership_2)
 open scoped Classical
 
@@ -143,10 +143,10 @@ def LiftConeConditionCondition : Prop := CramerGeneratesSolutionsGlobalData → 
 def LamConditionSubConditionCondition : Prop := PullAlgLamProjData → PullLamAtomProjData → MatrixLamCondition ∧ LamCondition_11
 def LamConditionSubConditionCondition_2 : Prop := PullAlgLamProjData → PullLamAtomProjData → PullLamLogProjData → MatrixLamCondition → LamCondition_11 → LamCondition_23
 def LamConditionSubConditionCondition_3 : Prop := PullAlgLamProjData → PullLamAtomProjData → PullLamLogProjData → MatrixLamCondition → LamCondition_11 → MatrixLamCondition_3
-def SubConditionLiftCondition : Prop := CramerGeneratesSolutionsGlobalData → roleInProof → SubCondition_3 → CoeffFrameCondition → LamMvPolynomialCondition_2 → ValFrameConditionCondition_2 → Lift → MatrixLamCondition → LamCondition_11 → DataImpl.LamGenusCondition
+def SubConditionLiftCondition : Prop := CramerGeneratesSolutionsGlobalData → roleInProof → SubCondition_3 → CoeffFrameCondition → LamMvPolynomialCondition_2 → ValFrameConditionCondition_2 → Lift → MatrixLamCondition → LamCondition_11 → BranchFrames.LamGenusCondition
 def SubConditionLiftCondition_4 : Prop := CramerGeneratesSolutionsGlobalData → roleInProof → GenusConditionCondition_5 → GenusConditionDerivationCondition_2 → SubCondition_3 → CoeffFrameCondition → ValFrameConditionCondition_2 → Lift → LamCondition_23 →
-  DataImpl.SubringOrderExponentTestData.LamMvPolynomialCondition
+  BranchFrames.SubringOrderExponentTestData.LamMvPolynomialCondition
 def GenusConditionCardCarrierCondition : Prop := CramerGeneratesSolutionsGlobalData → roleInProof → GenusConditionMatrixCondition → SlopeInequality.GenusCondition_3 → SlopeInequality.FrameGenusCondition → SlopeInequality.CardCarrier → SubCondition_3 → CoeffFrameCondition → ValFrameConditionCondition_2 → Lift →
-  MatrixLamCondition_3 → DataImpl.LamGenusCondition → SlopeInequality.LamNumberFieldCondition
+  MatrixLamCondition_3 → BranchFrames.LamGenusCondition → SlopeInequality.LamNumberFieldCondition
 
 end Arithmetic.EffectiveFormImpl

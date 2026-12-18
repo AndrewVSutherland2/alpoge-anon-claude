@@ -18,15 +18,15 @@ variable {E E' : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensi
 section
 open Filter Topology
 
-theorem analyticOnNhdUniv_6 (h : SiegelAlgebraMapCondition e Λ f) : AnalyticOnNhd ℂ f Set.univ :=
+theorem analyticOnNhdUniv_6 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) : AnalyticOnNhd ℂ f Set.univ :=
   analyticOnNhdInProof_4 isOpen_univ h.diff.differentiableOn
 
-theorem cNeZero_9 (h : SiegelAlgebraMapCondition e Λ f) {z : E} {c : ℂ} {y : ι →
+theorem cNeZero_9 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {z : E} {c : ℂ} {y : ι →
     ℂ} (k : f z = c • y) : c ≠ 0 := by
   rintro rfl
   exact h.ne z (k.trans (zero_smul _ _))
 
-theorem discreteTopologyInProof (h : SiegelAlgebraMapCondition e Λ f) : DiscreteTopology Λ := by
+theorem discreteTopologyInProof (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) : DiscreteTopology Λ := by
   obtain ⟨i, hi⟩ := Function.ne_iff.1 (h.ne 0)
   have d := (h.diff 0).hasFDerivAt
   have d' := (d.const_smul (f 0 i)).sub ((hasFDerivAt_pi'.1 d i).smul_const (f 0))
@@ -47,7 +47,7 @@ end
 
 open Filter Topology
 
-theorem SiegelAlgebraMapCondition.submoduleEqLinearMap (h : SiegelAlgebraMapCondition e Λ f) :
+theorem IsProjectiveEmbeddingWithAlgTorsion.submoduleEqLinearMap (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) :
     ∃ b : Module.Basis (Fin (2 * Module.finrank ℂ E)) ℝ E,
     Λ = AddSubgroup.closure (Set.range b) := by
   let L := AddSubgroup.toIntSubmodule Λ
@@ -72,7 +72,7 @@ theorem SiegelAlgebraMapCondition.submoduleEqLinearMap (h : SiegelAlgebraMapCond
     Module.Basis.ofZLatticeBasis_span]
   rfl
 
-theorem SiegelAlgebraMapCondition.denseDistinct_2 (h : SiegelAlgebraMapCondition e Λ f) :
+theorem IsProjectiveEmbeddingWithAlgTorsion.denseDistinct_2 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) :
     Dense {z : E | ∃ n : ℕ, n ≠ 0 ∧ n • z ∈ Λ} := by
   obtain ⟨C, c1, c2⟩ := h.existsValuationSubringAlgebraMap
   obtain ⟨R, hR⟩ := c1.isBounded.exists_norm_le
@@ -85,8 +85,8 @@ theorem SiegelAlgebraMapCondition.denseDistinct_2 (h : SiegelAlgebraMapCondition
   · rw [dist_self_sub_right, norm_smul, norm_inv, Real.norm_natCast, inv_mul_lt_iff₀ n0]
     exact (hR w w1Impl).trans_lt ((div_lt_iff₀ hε).1 ((le_max_right _ _).trans_lt hn))
 
-theorem SiegelAlgebraMapCondition.analyticOnNhdUnivGt (h : SiegelAlgebraMapCondition e Λ f)
-    (h' : SiegelAlgebraMapCondition e Λ' f') {J : Type} [Fintype J]
+theorem IsProjectiveEmbeddingWithAlgTorsion.analyticOnNhdUnivGt (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
+    (h' : IsProjectiveEmbeddingWithAlgTorsion e Λ' f') {J : Type} [Fintype J]
     (T : (J → E) →L[ℂ] E') (hT : ∀ z, (∀ j, z j ∈ Λ) → T z ∈ Λ') :
     MvPolynomialIsWeightedHomogeneous_3 e (fun (z : J → E) j => f (z j)) fun z => f' (T z) := by
   have a1 : ∀ j, AnalyticOnNhd ℂ (fun z : J → E => f (z j)) Set.univ := fun j =>
@@ -163,8 +163,8 @@ theorem SiegelAlgebraMapCondition.analyticOnNhdUnivGt (h : SiegelAlgebraMapCondi
   exact ⟨eval₂ e (fun s => f (a s.1) s.2) (π b (p k')) / f' (T a) k', funext fun k => by
     rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, ← key, mul_div_cancel_right₀ _ hk]⟩
 
-theorem SiegelAlgebraMapCondition.algebraicClosureIdentity_7 (h : SiegelAlgebraMapCondition e Λ f)
-    (h' : SiegelAlgebraMapCondition e Λ' f') {J : Type} [Fintype J]
+theorem IsProjectiveEmbeddingWithAlgTorsion.algebraicClosureIdentity_7 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
+    (h' : IsProjectiveEmbeddingWithAlgTorsion e Λ' f') {J : Type} [Fintype J]
     (T : (J → E) →L[ℂ] E') (hT : ∀ z, (∀ j, z j ∈ Λ) → T z ∈ Λ') {z : J → E}
     (hz : ∀ j, ∃ (c : ℂ) (y : ι → algebraicClosureInProof), f (z j) = c • fun i => e (y i)) :
     ∃ (c : ℂ) (y : κ → algebraicClosureInProof), f' (T z) = c • fun i => e (y i) := by
@@ -184,7 +184,7 @@ theorem SiegelAlgebraMapCondition.algebraicClosureIdentity_7 (h : SiegelAlgebraM
   rw [ht _ _ (p1 k), evalIdentity_170 e fun s : Σ _ : J, ι => x s.1 s.2] at this
   rw [Pi.smul_apply, smul_eq_mul, mul_assoc, this, inv_mul_cancel_left₀ c0]
 
-theorem SiegelAlgebraMapCondition.yIdentity_30 (h : SiegelAlgebraMapCondition e Λ f) {y : ι →
+theorem IsProjectiveEmbeddingWithAlgTorsion.yIdentity_30 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {y : ι →
     ℂ} (hy : y ≠ 0) (k : ∀ (p : MvPolynomial ι algebraicClosureInProof) d,
     p.IsHomogeneous d → (∀ z, eval₂ e (f z) p = 0) → eval₂ e y p = 0) :
     ∃ (z : E) (c : ℂ), y = c • f z := by
@@ -242,21 +242,21 @@ variable {E E' : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensi
     ℂ}
   {K F : intermediateFieldAlgebraicClosure_2}
 
-theorem SiegelAlgebraMapCondition.pow (h : SiegelAlgebraMapCondition e Λ f) (n : ℕ) :
-    SiegelAlgebraMapCondition e (AddSubgroup.pi Set.univ fun _ : Fin n => Λ)
+theorem IsProjectiveEmbeddingWithAlgTorsion.pow (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) (n : ℕ) :
+    IsProjectiveEmbeddingWithAlgTorsion e (AddSubgroup.pi Set.univ fun _ : Fin n => Λ)
     fun (z : Fin n → E) (x : Fin n → ι) => ∏ j, f (z j) (x j) :=
   prodGt_30 h
 
 def ExplicitBoundsCondition_8 (f : E → ι → ℂ) (σ : RingAut ℂ) (z w : E) : Prop :=
   ∃ c : ℂ, (fun i => σ (f z i)) = c • f w
 
-theorem cNeZero_3 (h : SiegelAlgebraMapCondition e Λ f) {σ : RingAut ℂ} {z : E} {c : ℂ}
+theorem cNeZero_3 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {σ : RingAut ℂ} {z : E} {c : ℂ}
     {y : ι → ℂ}
     (k : (fun i => σ (f z i)) = c • y) : c ≠ 0 := by
   rintro rfl
   exact h.ne z (funext fun i => (map_eq_zero_iff σ σ.injective).1 (by simpa using congrFun k i))
 
-theorem subIff_30 (h : SiegelAlgebraMapCondition e Λ f) {σ : RingAut ℂ} {z w w' : E}
+theorem subIff_30 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {σ : RingAut ℂ} {z w w' : E}
     (a : ExplicitBoundsCondition_8 f σ z w) :
     ExplicitBoundsCondition_8 f σ z w' ↔ w - w' ∈ Λ := by
   obtain ⟨c, hc⟩ := a
@@ -265,7 +265,7 @@ theorem subIff_30 (h : SiegelAlgebraMapCondition e Λ f) {σ : RingAut ℂ} {z w
   · rw [mul_smul, ← hc', hc, inv_smul_smul₀ (cNeZero_3 h hc)]
   · rw [hc, hc', mul_smul]
 
-theorem existsAddMonoidHomMk_3 (h : SiegelAlgebraMapCondition e Λ f) {σ : RingAut ℂ} {Q : E → E →
+theorem existsAddMonoidHomMk_3 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {σ : RingAut ℂ} {Q : E → E →
     Prop} (h₁ : ∀ z, ∃ w, Q z w)
     (h₂ : ∀ z w z' w', Q z w → Q z' w' → Q (z + z') (w + w')) (h₃ : ∀ z w, Q z w →
       ExplicitBoundsCondition_8 f σ z w) :
@@ -284,7 +284,7 @@ theorem existsAddMonoidHomMk_3 (h : SiegelAlgebraMapCondition e Λ f) {σ : Ring
   rw [mul_smul, ← hc', hc]
   exact funext fun i => map_mul σ _ _
 
-theorem continuousLinearMapProj_6 (h : SiegelAlgebraMapCondition e Λ f) {T : E →L[ℂ] E} (hT : ∀ z ∈ Λ,
+theorem continuousLinearMapProj_6 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {T : E →L[ℂ] E} (hT : ∀ z ∈ Λ,
     T z ∈ Λ) {g : RingAut algebraicClosureInProof}
     {σ : RingAut ℂ} (hσ : ∀ x, σ (e x) = e (g x)) (k : ∀ w (n : ℕ), n ≠ 0 → n • w ∈ Λ →
       ∃ z, ExplicitBoundsCondition_8 f σ z w ∧
@@ -387,7 +387,7 @@ private theorem sectionValueEqSpec {R : Type} [CommRing R] {Y : Scheme} {U : Y.O
     IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, ← Category.assoc, ← Spec.map_comp]
   simp
 
-private theorem neIffDifferentiableAt (h : SiegelAlgebraMapCondition e Λ f)
+private theorem neIffDifferentiableAt (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
     (k : AlgebraicClosureAddSubgroupAlgebra e A c Λ f u) :
     OpensSpecDifferentiableAtIncludeData u := by
   classical
@@ -441,7 +441,7 @@ private theorem surjectiveInProof_39 {G : Type} [AddCommGroup G] {v : E' →+ G}
   rw [map_smul, map_sub, sub_eq_sub_iff_sub_eq_sub.1 (congrArg Subtype.val k), ← sub_smul,
     inv_smul_smul₀ (sub_ne_zero.2 ne)]
 
-private theorem countableInProof_33 (h : SiegelAlgebraMapCondition e Λ f) : Countable Λ := by
+private theorem countableInProof_33 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) : Countable Λ := by
   obtain ⟨b, rfl⟩ := h.submoduleEqLinearMap
   rw [← Submodule.span_int_eq_addSubgroupClosure]
   exact inferInstanceAs (Countable (Submodule.span ℤ (Set.range b)))
@@ -461,7 +461,7 @@ private theorem surjectiveIdentity_4 {σ : K →+* ℂ} {V : A.X.left.Opens}
     (TopologicalSpace.separableSpace_iff_countable.1 inferInstance) fun y =>
     (s (v y)).imp fun z hz => (k z).symm.trans hz, k⟩
 
-private theorem existsSurjectiveIdentitySurj (h : SiegelAlgebraMapCondition e Λ f)
+private theorem existsSurjectiveIdentitySurj (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
     (k : AlgebraicClosureAddSubgroupAlgebra e A c Λ f u) {V : A.X.left.Opens}
     {t : Fin (topologicalKrullDimUnbotD_3 A) → Γ(A.X.left, V)}
     {v : (Fin (topologicalKrullDimUnbotD_3 A) → ℂ) →+ AdditiveOverSpecCarrier_2 A (e.comp (algebraMap K algebraicClosureInProof))}
@@ -511,14 +511,14 @@ theorem AlgebraicClosureAddSubgroupAlgebra.iffSpecIdentityCategory (k : Algebrai
     Category.assoc] at this
   exact this
 
-theorem AlgebraicClosureAddSubgroupAlgebra.finrankIdentity_6 (h : SiegelAlgebraMapCondition e Λ f)
+theorem AlgebraicClosureAddSubgroupAlgebra.finrankIdentity_6 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
     (k : AlgebraicClosureAddSubgroupAlgebra e A c Λ f u) : topologicalKrullDimUnbotD_3 A = Module.finrank ℂ E := by
   obtain ⟨a⟩ := etaleChartSec K A
   obtain ⟨v, hvImpl⟩ := a.exp (e.comp (algebraMap K algebraicClosureInProof))
   obtain ⟨M, -⟩ := existsSurjectiveIdentitySurj h k hvImpl
   simpa using M.toLinearEquiv.finrank_eq.symm
 
-theorem AlgebraicClosureAddSubgroupAlgebra.existsExpAlgebraMap (h : SiegelAlgebraMapCondition e Λ f)
+theorem AlgebraicClosureAddSubgroupAlgebra.existsExpAlgebraMap (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
     (k : AlgebraicClosureAddSubgroupAlgebra e A c Λ f u) {I : Type} [Fintype I]
     {U : A.X.left.Opens} {t : I → Γ(A.X.left, U)}
     {w : (I → ℂ) →+ AdditiveOverSpecCarrier_2 A (e.comp (algebraMap K algebraicClosureInProof))} (hw : AbelianVarietyToOverOpensToOverData t w) :

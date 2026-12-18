@@ -105,11 +105,11 @@ theorem equivFinOfCardEqAlgHom_2 {G G' : ℕ → ℕ} (hH : MaxDerivationConditi
     fun φ => familyInProof hH hX (family φ).2 (by omega)
   by_cases hδ : aeval S₀.imLmEqReLm R.δ = 0
   · exact .inl ⟨R.δ, R.ne.1, (hS _ X (G b₄) (G' b) R.δ R.δ hX).1 R.small.2.1 (by omega), hδ⟩
-  obtain ⟨𝓜, small, theoremProved, presImpl⟩ := hM X (G b₂) (G b₄) (G' b) s d 𝔽.Θ 𝒟 𝔽.castZeroMapZeroEq 𝔽.conj S 𝒯 R hX (by omega)
+  obtain ⟨𝓜, small, argumentInProof_162, presImpl⟩ := hM X (G b₂) (G b₄) (G' b) s d 𝔽.Θ 𝒟 𝔽.castZeroMapZeroEq 𝔽.conj S 𝒯 R hX (by omega)
     (by omega) fun φ => (family φ).1
   have hfac : (G b + d).factorial ≤ (G b + b).factorial := Nat.factorial_le (by omega)
   obtain ⟨L, _, _, _, σ', ϑ, Γ, point, func, mem, hconj, hprim⟩ := hP X (G b) (G b₄) (G' b) s d F x₀ σ S₀.imLmEqReLm 𝔽 S
-    𝒯.finsuppMembership R 𝓜 hd (by omega) presImpl theoremProved hδ (fun _ => rfl) rfl
+    𝒯.finsuppMembership R 𝓜 hd (by omega) presImpl argumentInProof_162 hδ (fun _ => rfl) rfl
   obtain ⟨g, A, gen, minor, frames⟩ := hQ X (G b₂) s d (intermediateFieldInProof_38 𝔽.Θ) 𝒟 𝔽.castZeroMapZeroEq 𝔽.conj S 𝒯 L Γ
     (𝓜.val Empty.elim S₀.imLmEqReLm ϑ) func (fun φ => ⟨(family φ).1, mem φ⟩) (factorialEqOne_10 𝔽) hprim (aevalIdentity_772 𝔽)
   rw [show (fun i => 𝓜.val Empty.elim S₀.imLmEqReLm ϑ (inrInl_18 i)) = fun i => σ' i x₀ from funext hconj] at gen frames

@@ -30,18 +30,18 @@ theorem integrableOnGtIoi_9 {x : PartitionPath BinaryIndex} (hx : x.IsFiltration
   rw [top_le_iff.1 (ht₀.ge.trans (hx.mono this)), logUnivEqZero]
 
 theorem logIdentity_46 (x : PartitionPath BinaryIndex) (I : Finset BinaryIndex) (j : ℕ) :
-    ioiLogUniv x I j = (∫ t in Set.Ioi (0 : ℝ), logUniv_2 (x (t * (derivMemW j)⁻¹)) I j) / 2 := by
+    ioiLogUniv x I j = (∫ t in Set.Ioi (0 : ℝ), logUniv_2 (x (t * (dyadicScale j)⁻¹)) I j) / 2 := by
   rw [integral_comp_mul_right_Ioi (fun t => logUniv_2 (x t) I j) 0 (inv_pos.2 (valuePos_10 j)), ioiLogUniv, zero_mul, inv_inv,
     smul_eq_mul]
   ring
 
 theorem mulLeLog_4 (hx : ∀ c, (s.x c).IsFiltrationOn I) {M : ℝ} (hM0Impl : 0 ≤ M) (hM : ∀ e ∈ E, e ≤ M) (hn : 0 < n)
-    (h : moveCarrier s I E j n τ ≠ 0) : ioiLog (moveCarrier s I E j n τ) (fun e : E => e * derivMemW j) ≤
+    (h : moveCarrier s I E j n τ ≠ 0) : ioiLog (moveCarrier s I E j n τ) (fun e : E => e * dyadicScale j) ≤
       ∑ c, inlInr_17 τ c * ioiLogUniv (s.x c) I j + M * Real.log (Fintype.card κ) * n := by
   have hw := valuePos_10 j
   have hκ : 0 ≤ n * Real.log (Fintype.card κ) := mul_nonneg n.cast_nonneg (Real.log_natCast_nonneg _)
-  set a : ℝ → ℝ := (Set.Ioc 0 (M * derivMemW j)).indicator fun _ => n * Real.log (Fintype.card κ) with ha
-  set b : κ → ℝ → ℝ := fun c t => inlInr_17 τ c * logUniv_2 (s.x c (t * (derivMemW j)⁻¹)) I j with hb
+  set a : ℝ → ℝ := (Set.Ioc 0 (M * dyadicScale j)).indicator fun _ => n * Real.log (Fintype.card κ) with ha
+  set b : κ → ℝ → ℝ := fun c t => inlInr_17 τ c * logUniv_2 (s.x c (t * (dyadicScale j)⁻¹)) I j with hb
   have hai : IntegrableOn a (Set.Ioi 0) :=
     ((integrableOn_const (by simp)).integrable_indicator measurableSet_Ioc).integrableOn
   have hbiImpl (c : κ) : IntegrableOn (b c) (Set.Ioi 0) := by
@@ -50,7 +50,7 @@ theorem mulLeLog_4 (hx : ∀ c, (s.x c).IsFiltrationOn I) {M : ℝ} (hM0Impl : 0
     exact this.const_mul _
   have hb0Impl (t : ℝ) : 0 ≤ ∑ c, b c t := sum_nonneg fun c _ => mul_nonneg (Nat.cast_nonneg _) (valueNonneg_286 ..)
   have ha0 (t : ℝ) : 0 ≤ a t := Set.indicator_nonneg (fun _ _ => hκ) t
-  have hle : (∫ t in Set.Ioi (0 : ℝ), ⨆ e : E, if t ≤ e * derivMemW j then logInProof_26 (moveCarrier s I E j n τ) (.inr e) else 0) ≤
+  have hle : (∫ t in Set.Ioi (0 : ℝ), ⨆ e : E, if t ≤ e * dyadicScale j then logInProof_26 (moveCarrier s I E j n τ) (.inr e) else 0) ≤
       ∫ t in Set.Ioi (0 : ℝ), (a t + ∑ c, b c t) := by
     refine integral_mono_of_nonneg (ae_of_all _ fun t => Real.iSup_nonneg fun e => ?_)
       (hai.add (integrable_finsetSum _ fun c _ => hbiImpl c)) ?_
@@ -59,12 +59,12 @@ theorem mulLeLog_4 (hx : ∀ c, (s.x c).IsFiltrationOn I) {M : ℝ} (hM0Impl : 0
     refine (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t ht => ?_)
     refine Real.iSup_le (fun e => ?_) (add_nonneg (ha0 t) (hb0Impl t))
     split_ifs with hte
-    · have hmem : t ∈ Set.Ioc 0 (M * derivMemW j) := ⟨ht, hte.trans (mul_le_mul_of_nonneg_right (hM e e.2) hw.le)⟩
+    · have hmem : t ∈ Set.Ioc 0 (M * dyadicScale j) := ⟨ht, hte.trans (mul_le_mul_of_nonneg_right (hM e e.2) hw.le)⟩
       refine (logBound_136 hn h e).trans (add_le_add (by rw [ha, Set.indicator_of_mem hmem]) ?_)
       refine sum_le_sum fun c _ => mul_le_mul_of_nonneg_left (factorsThroughCMFieldPropertiesLe ((hx c).mono ?_)) (Nat.cast_nonneg _)
       exact (mul_inv_le_iff₀ hw).2 hte
     · exact add_nonneg (ha0 t) (hb0Impl t)
-  have hA : ∫ t in Set.Ioi (0 : ℝ), a t = M * derivMemW j * (n * Real.log (Fintype.card κ)) := by
+  have hA : ∫ t in Set.Ioi (0 : ℝ), a t = M * dyadicScale j * (n * Real.log (Fintype.card κ)) := by
     rw [ha, setIntegral_indicator measurableSet_Ioc, Set.inter_eq_right.2 Set.Ioc_subset_Ioi_self, setIntegral_const,
       Real.volume_real_Ioc_of_le (mul_nonneg hM0Impl hw.le), sub_zero, smul_eq_mul]
   have hB : ∑ c, ∫ t in Set.Ioi (0 : ℝ), b c t = 2 * ∑ c, inlInr_17 τ c * ioiLogUniv (s.x c) I j := by

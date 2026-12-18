@@ -216,11 +216,11 @@ theorem lamInProof_71 (rangeLeStar : N.NumberFieldSubmoduleCondition) (e : c.σ 
 
 omit K c in
 theorem valuationIdentityLamIdentity (rangeLeStar : N.NumberFieldSubmoduleCondition) : LamBijectiveCondition := fun D K c => by
-  obtain ⟨d, d1, d2, d3, mulLePow, valuationIdentity_8, valueEqZero_18, t1, t2⟩ := lamIdentity_35 K c auImpl ch
+  obtain ⟨d, d1, d2, d3, mulLePow, valuationIdentity_8, argumentInProof_441, t1, t2⟩ := lamIdentity_35 K c auImpl ch
   have sc : Function.Surjective c.τ := fun x => ⟨_, t2 x⟩
   refine ⟨right_ne_zero_of_mul_eq_one valuationIdentity_8, ⟨Function.LeftInverse.injective t1, sc⟩,
     sMemEval (c.σ : ℂ →+* ℂ) c.ok.1 c.ok.2.2.1 (expInProof_50 c auImpl ch), fun k f f' h => ?_, fun _ _ _ _ _ _ => mvPolynomialGt_16 K c, fun t n => ?_,
-    ⟨d, d1, d2, d3, mulLePow, valuationIdentity_8, valueEqZero_18⟩, existsLamF K c auImpl ch, fun e => ?_, fun G a y hy y' t => ?_⟩
+    ⟨d, d1, d2, d3, mulLePow, valuationIdentity_8, argumentInProof_441⟩, existsLamF K c auImpl ch, fun e => ?_, fun G a y hy y' t => ?_⟩
   · obtain ⟨S, m, o⟩ := ring K c
     refine ⟨((powIff_67 K c).1 h).1, ((powIff_67 K c).1 h).2.1, ?_, fun _ => fIff_2 K c sc h, fun l g g' a h' => ⟨?_, ?_⟩⟩
     · have : c.σ (1 ^ k * f (K.pt (K.cd c.y))) = c.s ^ k * f' (K.pt (K.cd c.y')) := h.2.2 []
@@ -246,7 +246,7 @@ theorem valuationIdentityLamIdentity (rangeLeStar : N.NumberFieldSubmoduleCondit
   · obtain ⟨t, h⟩ := lamInProof_71 K c auImpl ch rangeLeStar e
     refine ⟨t, fun k f f' => ⟨fun j => ?_, fun ⟨p, q⟩ => AnalyticAtFilterCondition.congr (h k f' p) (tendstoContinuousAtSndEq K c.ok.1 q.symm _) .rfl⟩⟩
     have p := ((powIff_67 K c).1 j).2.1
-    exact ⟨p, d3 ▸ (fIff_2 K d (fun x => ⟨_, t1 x⟩) ((valueEqZero_18 _ _ _).1 j)).1 ((valueEqZero_18 _ _ _).1 (h k f' p))⟩
+    exact ⟨p, d3 ▸ (fIff_2 K d (fun x => ⟨_, t1 x⟩) ((argumentInProof_441 _ _ _).1 j)).1 ((argumentInProof_441 _ _ _).1 (h k f' p))⟩
   · have n := castGtNeZero_2 ch auImpl hy a t
     exact ⟨⟨.refl ℂ, y, y', G, (D.castGt G y)⁻¹, hy, t.1, a, inv_ne_zero n, (mul_assoc _ _ _).trans (AutomorphicForms.P.valuationStrictBound hy a t).a⟩,
       rfl, rfl, rfl, rfl, (congrArg (_ * ·) ((congrArg det (Matrix.mul_assoc _ _ _).symm).trans (castGtEqStar K G y).symm)).trans

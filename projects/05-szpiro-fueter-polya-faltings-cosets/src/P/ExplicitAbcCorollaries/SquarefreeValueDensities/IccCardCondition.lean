@@ -68,7 +68,7 @@ def IccEvalCondition : Prop :=
   ∀ (f : ℤ[X]) (k Y X : ℕ), 2 ≤ k → 1 ≤ Y →
     {m ∈ Finset.Icc 1 X | f.eval ((m : ℕ) : ℤ) ≠ 0 ∧
         ∃ d : ℕ, Y < d ∧ Squarefree d ∧ (d : ℤ) ^ k ∣ f.eval ((m : ℕ) : ℤ)}.card ≤
-      heightOneSpectrumValuation_4 f X + ∑ e ∈ Finset.Ioc Y (Y * Nat.sqrt X) with Squarefree e, iccEval f (e ^ 2) X
+      largePrimeSquareCount f X + ∑ e ∈ Finset.Ioc Y (Y * Nat.sqrt X) with Squarefree e, iccEval f (e ^ 2) X
 
 def IccArithmeticFunctionCondition : Prop :=
   ∀ (f : ℤ[X]) (k Y X : ℕ), 1 ≤ k →
@@ -78,7 +78,7 @@ def IccArithmeticFunctionCondition : Prop :=
 
 def CastRingHomSeparableCondition_17 : Prop :=
   ∀ (f : ℤ[X]) (k : ℕ) (η : ℝ), (f.map (Int.castRingHom ℚ)).Separable → 1 ≤ f.natDegree → 2 ≤ k → 0 < η → η ≤ 1 / 8 →
-    (∃ C : ℝ, ∀ X : ℕ, (heightOneSpectrumValuation_4 f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
+    (∃ C : ℝ, ∀ X : ℕ, (largePrimeSquareCount f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
       ∃ C : ℝ, ∀ X : ℕ, |(powerFreeCount f k X : ℝ) - powerFreeDensity f k * X| ≤ C * (X : ℝ) ^ (1 - η / 2)
 
 open scoped Classical in

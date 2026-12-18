@@ -83,7 +83,7 @@ variable (p p' : MatrixDetNumberFieldCondition A)
 theorem evalDistinct_17 : A.IsStepGenerated (rationalImage p.g p.S) := subInProof_16 _ p.word
 def valuationSubringInProof_27 : subsemiringDep A := idealInclusion p.S p.word
 def subsemiringDep_23 : subsemiringDep A :=
-  idealInclusion (firstProjection (rationalImage p.g p.S)) (subInProof_16 _ p.evalDistinct_17) + idealInclusion (flat (rationalImage p.g p.S)) (comapSubmoduleSub _ p.evalDistinct_17)
+  idealInclusion (firstProjection (rationalImage p.g p.S)) (subInProof_16 _ p.evalDistinct_17) + idealInclusion (flat (rationalImage p.g p.S)) (comapSub _ p.evalDistinct_17)
 def val : ℝ := A.globalImageDefect p.g p.S + A.globalImageDefect (projLeftMatrix p.κ₁ p.κ₂) (rationalImage p.g p.S) - FiniteMassSubmoduleSystem.rank p.S * Real.log p.R - logRowSupportCost p.g
 
 def evalIff (q : ℕ) (hq : 1 ≤ q) : MatrixDetNumberFieldCondition A where
@@ -99,7 +99,7 @@ def evalIff (q : ℕ) (hq : 1 ≤ q) : MatrixDetNumberFieldCondition A where
       Nat.mul_le_mul_left q (p.bound k i)
 
 private theorem subsemiringDepEqIdealInclusion {X : A.M.Sub (p.κ₁ ⊕ p.κ₂)} (e : rationalImage p.g p.S = X) (h : A.IsStepGenerated X) :
-    p.subsemiringDep_23 = idealInclusion (firstProjection X) (subInProof_16 _ h) + idealInclusion (flat X) (comapSubmoduleSub _ h) := by
+    p.subsemiringDep_23 = idealInclusion (firstProjection X) (subInProof_16 _ h) + idealInclusion (flat X) (comapSub _ h) := by
   subst e; rfl
 
 theorem evalIffEqSubsemiringDep (q : ℕ) (hq : 1 ≤ q) : (p.evalIff q hq).subsemiringDep_23 = p.subsemiringDep_23 :=
@@ -159,11 +159,11 @@ theorem subsemiringDepIdentity (h : p'.R = p.R) : (p.add p' h).subsemiringDep_23
       = idealInclusion (directSumSubspace (firstProjection (rationalImage p.g p.S)) (firstProjection (rationalImage p'.g p'.S)))
           (submoduleSystemDirectSumSubmodules (subInProof_16 _ p.evalDistinct_17) (subInProof_16 _ p'.evalDistinct_17)) +
         idealInclusion (directSumSubspace (flat (rationalImage p.g p.S)) (flat (rationalImage p'.g p'.S)))
-          (submoduleSystemDirectSumSubmodules (comapSubmoduleSub _ p.evalDistinct_17) (comapSubmoduleSub _ p'.evalDistinct_17)) :=
+          (submoduleSystemDirectSumSubmodules (comapSub _ p.evalDistinct_17) (comapSub _ p'.evalDistinct_17)) :=
         congrArg₂ (· + ·) (clsIdentity e₁ _ _) (clsIdentity e₂ _ _)
     _ = p.subsemiringDep_23 + p'.subsemiringDep_23 := by
         rw [idealInclusionIdentity_13 (subInProof_16 _ p.evalDistinct_17) (subInProof_16 _ p'.evalDistinct_17),
-          idealInclusionIdentity_13 (comapSubmoduleSub _ p.evalDistinct_17) (comapSubmoduleSub _ p'.evalDistinct_17)]
+          idealInclusionIdentity_13 (comapSub _ p.evalDistinct_17) (comapSub _ p'.evalDistinct_17)]
         exact add_add_add_comm _ _ _ _
 
 theorem matrixIdentity_541 : projLeftMatrix (p.κ₁ ⊕ p'.κ₁) (p.κ₂ ⊕ p'.κ₂) =
@@ -237,7 +237,7 @@ theorem submoduleInProof_28.evalDistinct {g : Matrix κ ι ℤ} (hg : Function.I
       exact ⟨isEmptyElim, iffSub.2 hy⟩
   refine ⟨p, rfl, ?_, ?_⟩
   · show idealInclusion (firstProjection (ArithmeticGaussianGeometry.rationalImage p.g p.S)) _ + idealInclusion (flat (ArithmeticGaussianGeometry.rationalImage p.g p.S)) _ = _
-    rw [idealInclusionEqZero (comapSubmoduleSub _ p.evalDistinct_17), add_zero, clsIdentity e₁ _ (subInProof_16 _ h)]
+    rw [idealInclusionEqZero (comapSub _ p.evalDistinct_17), add_zero, clsIdentity e₁ _ (subInProof_16 _ h)]
   · have t : A.globalImageDefect p.g p.S = A.globalImageDefect g S := by
       have e := submatrixIdentity_10 (Equiv.refl ι) f.symm g S
       rw [equivEqS] at e
@@ -249,7 +249,7 @@ theorem submoduleInProof_28.evalDistinct {g : Matrix κ ι ℤ} (hg : Function.I
     linarith
 
 theorem submoduleInProof_28.aevalEqRange {S : A.M.Sub (ι ⊕ κ)} (h : A.IsStepGenerated S) :
-    submoduleInProof_28 (idealInclusion S h) (idealInclusion (flat S) (comapSubmoduleSub _ h) + idealInclusion (firstProjection S) (subInProof_16 _ h))
+    submoduleInProof_28 (idealInclusion S h) (idealInclusion (flat S) (comapSub _ h) + idealInclusion (firstProjection S) (subInProof_16 _ h))
       (A.globalImageDefect (projLeftMatrix ι κ) S - Fintype.card (ι ⊕ κ) * Real.log 2) := by
   classical
   let p : MatrixDetNumberFieldCondition A :=

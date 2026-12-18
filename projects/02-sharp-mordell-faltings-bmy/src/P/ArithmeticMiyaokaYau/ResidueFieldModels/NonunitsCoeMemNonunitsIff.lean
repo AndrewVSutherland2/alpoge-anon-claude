@@ -21,7 +21,7 @@ theorem isLocalRingIffValuation_2 (h : Scheme.HermiteCondition Q V) {c d : Q} (k
   exact sub_sub_sub_cancel_left _ _ x ▸ sub_mem l k
 
 theorem SupportedCondition.up {A B : Set E} (h : SupportedCondition A B) {S : Subring K} (hA : ∀ a ∈ A, algebraMap E K a ∈ V)
-    (hB : ∀ a ∈ B, algebraMap E K a ∈ V) (hS : IsSaturatedImpl V S) (k : ∀ a ∈ B, algebraMap E K a ∈ S) :
+    (hB : ∀ a ∈ B, algebraMap E K a ∈ V) (hS : InvMemOfNotMemNonunits V S) (k : ∀ a ∈ B, algebraMap E K a ∈ S) :
     ∀ a ∈ A, algebraMap E K a ∈ S := fun a ha => by
   obtain ⟨s, s1, s2, s3Impl⟩ := h (V.comap (algebraMap E K)) hA hB a ha
   replace s2 : algebraMap E K s ∉ V.nonunits := mt (algebraMapIffNonunits fun _ => Iff.rfl).1 s2
@@ -36,7 +36,7 @@ def flat (V : ValuationSubring K) (D : Derivation E K K) : Subring K where
   zero_mem' := ⟨zero_mem _, by simp⟩
   neg_mem' a := ⟨neg_mem a.1, map_neg D _ ▸ neg_mem a.2⟩
 
-theorem isSaturatedFlat (D : Derivation E K K) : IsSaturatedImpl V (flat V D) := fun s a b =>
+theorem isSaturatedFlat (D : Derivation E K K) : InvMemOfNotMemNonunits V (flat V D) := fun s a b =>
   ⟨(xDistinct_6 b).2, D.leibniz_inv s ▸ mulMemNonunits (neg_mem (pow_mem (xDistinct_6 b).2 2)) a.2⟩
 
 end
@@ -67,7 +67,7 @@ theorem sMemEval : PositivityCountCondition := by
   have cm : ∀ (W : ValuationSubring K) a, φ a ∈ W.nonunits ↔ a ∈ (W.comap φ).nonunits := fun W a =>
     algebraMapIffNonunits fun _ => Iff.rfl
   have t0 : ∀ j, φ (θ j) ≠ 0 := fun j => (map_ne_zero φ).2 (S.patch j).ne
-  have relBound_6 : ∀ i j (W : ValuationSubring K) T, (A i : Set K) ⊆ W → (A j : Set K) ⊆ W → IsSaturatedImpl W T → A j ≤ T → A i ≤ T :=
+  have relBound_6 : ∀ i j (W : ValuationSubring K) T, (A i : Set K) ⊆ W → (A j : Set K) ⊆ W → InvMemOfNotMemNonunits W T → A j ≤ T → A i ≤ T :=
     fun i j W T a b s k => le i T ((S.relBound_6 i j).1.up (fun x l => a (mBImpl i x l)) (fun x l => b (mBImpl j x l)) s
       fun x l => k (mBImpl j x l)) fun x l => k (mQ j x l)
   have ratio : ∀ i j (W : ValuationSubring K), (A i : Set K) ⊆ W → (A j : Set K) ⊆ W → φ (θ i) / φ (θ j) ∈ W :=
@@ -116,7 +116,7 @@ theorem sMemEval : PositivityCountCondition := by
     have ⟨P, π, h⟩ := polynomialMvPolynomial j e k
     ⟨P, π, fun b => (h b).2.1 ▸ (nonunitsIff hL ..).1 (P.algebraMapInProof_8 hL.ratFunc_2 (h b).1), fun b => (h b).2.2⟩
   choose P π hπ hr using fun l => pt (i l) (e l) (he l).1
-  have statement_eq_proof_type : ∀ p p' : Pt K B Q, (∃ j, A j ≤ isOpenMemTarget Q (V p.P) (V p'.P)) → (A p.i : Set K) ⊆ V p'.P ∧
+  have argumentInProof_159 : ∀ p p' : Pt K B Q, (∃ j, A j ≤ isOpenMemTarget Q (V p.P) (V p'.P)) → (A p.i : Set K) ⊆ V p'.P ∧
       ∀ b : B p.i, φ b - c (p.π b) ∈ (V p'.P).nonunits := fun p p' ⟨j, k⟩ =>
     have l := relBound_6 p.i j _ _ (on p) (fun x l => (k l).1) (isSaturated_10 (hV _).aevalEqZero_3 (hV _).aevalEqZero_3) k
     ⟨fun x k => (l k).2.1, fun b => have ⟨_, _, _, _, u, v⟩ := l (mBImpl _ b b.2)
@@ -125,7 +125,7 @@ theorem sMemEval : PositivityCountCondition := by
   obtain ⟨κ, _, p, a, matrixInProof_15, rel, ⟨q₀, unit⟩, node⟩ := comapEqValuation (fun (p : Pt K B Q) j => p.π (g p.i j))
     (fun p p' => ∃ j, A j ≤ isOpenMemTarget Q (V p.P) (V p'.P)) (fun p p' k => ⟨k.imp fun j k x l =>
       have ⟨a, b, c, d, e, f⟩ := k l; ⟨b, a, c, d, f, e⟩, by
-      obtain ⟨k1Impl, k2Impl⟩ := statement_eq_proof_type p p' k
+      obtain ⟨k1Impl, k2Impl⟩ := argumentInProof_159 p p' k
       have u0 := ratio _ _ _ (on p') k1Impl
       obtain ⟨-, -, u, u1, primrecGtUnpair, -⟩ := (hV _).isOpenMemTarget u0
       refine ⟨residue Q (⟨u, u1⟩ * ⟨u, u1⟩), fun j => (isLocalRingIffValuation_2 (hV _).aevalEqZero_3 (k2Impl _) ?_).trans (map_mul _ _ _)⟩
@@ -139,7 +139,7 @@ theorem sMemEval : PositivityCountCondition := by
         Q.coe_mem_nonunits_iff.1 (hι x ▸ (algebraMapIffNonunits hQ).2 (O.coe_mem_nonunits_iff.2 n))
       have : IsLocalHom (algebraMap O Q) := ⟨fun x k => by_contra fun n => lo x n k⟩
       obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible O
-      have hAlgebraMapNeZero_2 : (ϖ : F) ≠ 0 := fun e => hϖ.ne_zero (Subtype.ext e)
+      have argumentInProof_406 : (ϖ : F) ≠ 0 := fun e => hϖ.ne_zero (Subtype.ext e)
       obtain ⟨i, hi⟩ : ∃ i, ∀ u ∈ maximalIdeal Q, ¬u ⊗ₜ[O] (1 : B i) ∣ ∑ l, a l ⊗ₜ[O] g i l := by
         by_contra! h
         choose u u1 primrecGtUnpair using h
@@ -148,13 +148,13 @@ theorem sMemEval : PositivityCountCondition := by
           (hvImpl.ge (Submodule.mem_span_singleton_self v))) a j ha
         have h1 := (hG.2.2 fun l => y l / ϖ).2 (fun i => ?_) j
         · refine hϖ.not_isUnit (isUnit_of_mul_isUnit_right (x := ⟨_, h1⟩) ?_)
-          rwa [show (⟨_, h1⟩ * ϖ : O) = y j from Subtype.ext (div_mul_cancel₀ _ hAlgebraMapNeZero_2)]
+          rwa [show (⟨_, h1⟩ * ϖ : O) = y j from Subtype.ext (div_mul_cancel₀ _ argumentInProof_406)]
         obtain ⟨b, hb⟩ := y2 (B i) (g i) (Ideal.mem_span_singleton.2 ((map_dvd Algebra.TensorProduct.includeLeftRingHom
           (Ideal.mem_span_singleton.1 (hvImpl.le (Submodule.subset_span ⟨i, rfl⟩)))).trans (primrecGtUnpair i)))
         have h2 : ∑ l, (y l : F) • (g i l : K₀) = (ϖ : F) • (b : K₀) := (map_sum (B i).val _ _).symm.trans
           (congrArg (B i).val hb)
         have h3 : (∑ l, ((y l : F) / ϖ) • G l) / θ i ^ 2 = b := by
-          rw [← inv_smul_smul₀ hAlgebraMapNeZero_2 (b : K₀), ← h2, Finset.smul_sum, Finset.sum_div]
+          rw [← inv_smul_smul₀ argumentInProof_406 (b : K₀), ← h2, Finset.smul_sum, Finset.sum_div]
           exact Finset.sum_congr rfl fun l _ => by rw [smul_smul, smul_div_assoc, div_eq_inv_mul, hg]
         exact h3 ▸ b.2
       obtain ⟨W, w1Impl, w2Impl⟩ := Ideal.image_subset_nonunits_valuationSubring (A := (B i).toSubring)
@@ -191,7 +191,7 @@ theorem sMemEval : PositivityCountCondition := by
       refine mul_eq_zero_of_right _ (.trans ?_ z)
       simp only [map_sum, map_mul, hr, c, hMulLeftCancelIdentity, RingHom.comp_apply])
     (fun l => ⟨i l, P l, π l, hπ l⟩) (fun l l' k => hNeInProof l l' fun b => by
-      obtain ⟨k1Impl, k2Impl⟩ := statement_eq_proof_type ⟨_, _, _, hπ l⟩ ⟨_, _, _, hπ l'⟩ k
+      obtain ⟨k1Impl, k2Impl⟩ := argumentInProof_159 ⟨_, _, _, hπ l⟩ ⟨_, _, _, hπ l'⟩ k
       obtain ⟨o, o'⟩ := And.intro (on ⟨_, _, _, hπ l'⟩) (hcovInProof ⟨_, _, _, hπ l'⟩)
       obtain ⟨s, s1, s2, s3Impl⟩ := (S.relBound_6 (i l) (i l')).1 ((V (P l')).comap φ) (fun x k => k1Impl (mBImpl _ x k))
         (fun x k => o (mBImpl _ x k)) b b.2

@@ -52,7 +52,7 @@ private theorem subIdentity_132 (D : Derivation S.E K K) (A B : S.G.Point K) :
 
 private theorem lamIdentityLam {p : ℕ} {P : S.G.Point K} {δ : S.G.Point L} (lam : Fin p → Fin S.ω.g → S.E)
     (hc : ∀ v : Fin S.ω.g → S.E, (∀ i, ∑ b, lam i b * v b = 0) ↔ ∃ D, S.homogeneousRestrictScalars D P = fun b => algebraMap S.E K (v b))
-    (h : ∀ (D : Derivation S.E L L) i, ∑ b, lam i b • S.homogeneousRestrictScalars D δ b = 0) : S.StepSubmoduleSystemCondition P δ := by
+    (h : ∀ (D : Derivation S.E L L) i, ∑ b, lam i b • S.homogeneousRestrictScalars D δ b = 0) : S.SatisfiesLogFormRelations P δ := by
   intro mvPolynomialInProof_1020 expInProof_154 D
   obtain ⟨c, hcb⟩ := lamIdentity_45 lam mvPolynomialInProof_1020 fun v hvImpl => expInProof_154 v ((hc v).1 hvImpl)
   calc ∑ b, mvPolynomialInProof_1020 b • S.homogeneousRestrictScalars D δ b = ∑ b, ∑ i, c i • (lam i b • S.homogeneousRestrictScalars D δ b) := by
@@ -64,8 +64,8 @@ private theorem lamIdentityLam {p : ℕ} {P : S.G.Point K} {δ : S.G.Point L} (l
 
 private theorem homogeneousIff {K₀ : Type} [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀] [IsScalarTower S.k S.E K₀]
     (f : K₀ →ₐ[S.E] K) (P₀ : S.G.Point K₀) (δ : S.G.Point L) :
-    S.StepSubmoduleSystemCondition (S.G.map S.homogeneous (f.restrictScalars S.k) P₀) δ ↔ S.StepSubmoduleSystemCondition P₀ δ := by
-  simp only [UltrafilterTendstoTendstoCharZero.StepSubmoduleSystemCondition, S.derivationIff]
+    S.SatisfiesLogFormRelations (S.G.map S.homogeneous (f.restrictScalars S.k) P₀) δ ↔ S.SatisfiesLogFormRelations P₀ δ := by
+  simp only [UltrafilterTendstoTendstoCharZero.SatisfiesLogFormRelations, S.derivationIff]
 
 private theorem homogeneousIdentity_5 {K₀ : Type} [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀] [IsScalarTower S.k S.E K₀]
     (f : K₀ →ₐ[S.E] K) (P₀ : S.G.Point K₀) :
@@ -147,7 +147,7 @@ theorem CharZeroPointLamGData.supportMatrixIdentity_3 (hsub : PointGeneratesCond
   obtain ⟨K₀, P₀, hgen, hP₀⟩ := S.generatesEqP P
   have hstab : S.addSubgroupPoint P = S.addSubgroupPoint P₀ := by rw [← hP₀]; exact S.homogeneousIdentity_5 _ _
   have hFilterIdentity_4 : ∀ {L : Type} [Field L] [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L]
-      (δ' : S.G.Point L), S.StepSubmoduleSystemCondition P δ' ↔ S.StepSubmoduleSystemCondition P₀ δ' := fun δ' => by
+      (δ' : S.G.Point L), S.SatisfiesLogFormRelations P δ' ↔ S.SatisfiesLogFormRelations P₀ δ' := fun δ' => by
     rw [← hP₀]; exact S.homogeneousIff _ _ _
   have hPQ : P.Specialises C matrixInProof_958 := by
     refine (LogForms.Point.aevalEqZero_5 Γ.hasImpl (S.G.pointGtHIdentityGt S.homogeneous _ hQ) Γ.mvPolynomialInProof_35.2.1
@@ -163,7 +163,7 @@ theorem CharZeroPointLamGData.supportMatrixIdentity_3 (hsub : PointGeneratesCond
     rfl
   set δ' := S.G.map S.homogeneous (i.restrictScalars S.k) P - S.G.map S.homogeneous (i'.restrictScalars S.k) P
     with hLe_2
-  have hByIdentity_414 : S.StepSubmoduleSystemCondition P δ' := by
+  have hByIdentity_414 : S.SatisfiesLogFormRelations P δ' := by
     refine S.lamIdentityLam Γ.lam (fun v => Γ.constant v) fun D j => ?_
     have e1 := S.homogeneousEqSum_2 (i.restrictScalars S.E) P (Γ.lam j) (fun m => algebraMap C Ω (t j m))
       (fun m => algebraMap C Ω (Γ.u m)) (fun D => ht D j) D
@@ -185,7 +185,7 @@ theorem CharZeroPointLamGData.supportMatrixIdentity_3 (hsub : PointGeneratesCond
   have hclImpl : S.MvPolynomialIsHomogeneousCondition_8 (S.addSubgroupPoint P) δ := by
     have := (S.supportMatrixIffSpecialises δ' δ).2 hMinLeRightIdentity_4
     exact fun q e hq h0 => this q e hq fun p hp => h0 p (hLogGt hp)
-  have hHstabIdentity_2 : S.StepSubmoduleSystemCondition P δ := (hFilterIdentity_4 δ).2 (halImpl S K₀ Ω P₀ δ hgen (hstab ▸ hclImpl))
+  have hHstabIdentity_2 : S.SatisfiesLogFormRelations P δ := (hFilterIdentity_4 δ).2 (halImpl S K₀ Ω P₀ δ hgen (hstab ▸ hclImpl))
   have hPointEqBy_3 : (0 : S.G.Point S.E) ∈ S.supportMatrix δ := by
     have hinj : Function.Injective (Algebra.TensorProduct.productMap (AlgHom.id C Ω) (Algebra.ofId C Ω)) := by
       have : Algebra.TensorProduct.productMap (AlgHom.id C Ω) (Algebra.ofId C Ω) =
@@ -203,7 +203,7 @@ theorem CharZeroPointLamGData.supportMatrixIdentity_3 (hsub : PointGeneratesCond
   have hSupportMatrixIdentity : S.supportMatrix δ ⊆ S.addSubgroupPoint P := fun c hc => by
     have := hsub S K₀ Ω P₀ δ hgen ((hFilterIdentity_4 δ).1 hHstabIdentity_2) c hc 0 hPointEqBy_3
     rwa [sub_zero, ← hstab] at this
-  have hByIdentity_512 : S.StepSubmoduleSystemCondition δ δ := by
+  have hByIdentity_512 : S.SatisfiesLogFormRelations δ δ := by
     intro mvPolynomialInProof_1020 expInProof_154 D
     refine hHstabIdentity_2 mvPolynomialInProof_1020 (fun v hvImpl => expInProof_154 v ?_) D
     obtain ⟨D₀, hFactorialIdentity⟩ := hvImpl
@@ -227,7 +227,7 @@ theorem CharZeroPointLamGData.supportMatrixIdentity_3 (hsub : PointGeneratesCond
     rw [hδ, subIdentity_132, hFactorialIdentity, hAevalGtElim, sub_zero]
   obtain ⟨K₁, δ₀, hGenusEqCardLe, hδ₀⟩ := S.generatesEqP δ
   have hSupportMatrix : ∀ c ∈ S.supportMatrix δ, c ∈ S.addSubgroupPoint δ := fun c hc => by
-    have hA : S.StepSubmoduleSystemCondition δ₀ δ := (S.homogeneousIff K₁.val δ₀ δ).1 (by rw [hδ₀]; exact hByIdentity_512)
+    have hA : S.SatisfiesLogFormRelations δ₀ δ := (S.homogeneousIff K₁.val δ₀ δ).1 (by rw [hδ₀]; exact hByIdentity_512)
     have := hsub S K₁ Ω δ₀ δ hGenusEqCardLe hA c hc 0 hPointEqBy_3
     rwa [sub_zero, ← S.homogeneousIdentity_5 K₁.val δ₀, hδ₀] at this
   have hmem : ∀ c, c ∈ S.addSubgroupPoint δ → c ∈ S.supportMatrix δ := fun c hc => by

@@ -121,7 +121,7 @@ theorem bGtAdjoint : ContainsSpecialLinearMatrixCondition_5 := by
   have ev : ∀ᶠ x in 𝓝[{x ∈ U.Ω | h₁ x ≠ 0}] x₂, h₂ x ≠ 0 ∧ x ∈ {x ∈ U.Ω | h₁ x ≠ 0} :=
     (isOpenMemTarget.filter_mono (nhdsWithin_mono _ fun x (hx : x ∈ {x ∈ U.Ω | h₁ x ≠ 0}) => hx.1)).and self_mem_nhdsWithin
   obtain ⟨x₀, hContinuousOn_3, hByIdentity_22, hContinuousOn_2⟩ := ev.exists
-  have hEffectiveFormEqBy_2 : U.EffectiveFormImpl Λ := by
+  have hEffectiveFormEqBy_2 : U.IsEffective Λ := by
     refine ⟨q * k₁ * k₂, by positivity, h₁ ^ (M * q * k₂) * h₂ ^ (M * k₁), ?_, ?_⟩
     · refine fMembership_8 U (fun x hx => ?_) (mulMemAdd_8 U (powMembership_19 U hh₁ _ (by positivity))
         (powMembership_19 U hh₂ _ (by positivity)))

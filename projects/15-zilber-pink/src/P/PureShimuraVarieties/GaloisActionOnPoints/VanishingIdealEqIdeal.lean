@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.GaloisActionOnPoints.RelativeInequalityAt
+import P.PureShimuraVarieties.GaloisActionOnPoints.ConjugatesJetsAt
 import P.PureShimuraVarieties.DerivativeEstimates.BijMulVecMulVec
 
 set_option autoImplicit false

@@ -29,12 +29,12 @@ abbrev ExpIdentityCarrier (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : Type
 def T₀ (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : MixedSampleSpace → ExpIdentityCarrier F k :=
   fun ω => ((fun i => F.X.X' i ω), fun i => F.X.X (k + (i + 2)) ω)
 
-def AlgebraicNumbersImpl (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (γ : Spec k F.S.r ⊕ Unit) : ℕ := F.S.N (aIdentity k F.S.r (some γ))
+def coordModulus (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (γ : Spec k F.S.r ⊕ Unit) : ℕ := F.S.N (aIdentity k F.S.r (some γ))
 
-instance instNeZeroAlgebraicNumbers_3 (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (γ : Spec k F.S.r ⊕ Unit) : NeZero (AlgebraicNumbersImpl F k γ) := by
-  unfold AlgebraicNumbersImpl; infer_instance
+instance instNeZeroAlgebraicNumbers_3 (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (γ : Spec k F.S.r ⊕ Unit) : NeZero (coordModulus F k γ) := by
+  unfold coordModulus; infer_instance
 
-def sizeInProof_5 (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (γ : Spec k F.S.r ⊕ Unit) : MixedSampleSpace → expIdentity E.w.D (AlgebraicNumbersImpl F k γ) :=
+def sizeInProof_5 (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (γ : Spec k F.S.r ⊕ Unit) : MixedSampleSpace → expIdentity E.w.D (coordModulus F k γ) :=
   eisensteinSeriesUpperHalfPlane F k (aIdentity k F.S.r (some γ))
 
 def mulEqDiagonal (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : Option (Spec k F.S.r ⊕ Unit) × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0 :=
@@ -51,7 +51,7 @@ theorem aIdentityLeCard (F : E.LocalLogConditionRLeTopLeData) {k : ℕ} (hk : k 
   · have := i.isLt; simp only [aIdentity]; omega
   · simp only [aIdentity]; omega
 
-theorem artinLSeriesLocalResolutionDataEq (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : eisensteinSeriesUpperHalfPlane F k k = F.X.X k := by
+theorem hybrid_apply_self (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : eisensteinSeriesUpperHalfPlane F k k = F.X.X k := by
   simp [eisensteinSeriesUpperHalfPlane]
 
 theorem addIdentity_412 (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : eisensteinSeriesUpperHalfPlane F (k + 1) k = F.X.X' k := by

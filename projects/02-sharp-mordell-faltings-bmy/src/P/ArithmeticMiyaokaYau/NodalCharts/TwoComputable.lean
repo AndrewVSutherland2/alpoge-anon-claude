@@ -9,7 +9,7 @@ namespace Arithmetic.EffectiveFormImpl
 open Module NumberField IsDedekindDomain SmoothCurve Parshin Parshin.SchemeSetting
 
 def NumberFieldSmoothCurveCondition_49 (A : ℕ → ℕ) : Prop := ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F) S (a : ℝ), 2 ≤ C.genus →
-  C.PrimeIsDedekindDomainCondition S → finrank ℚ F * A (C.genus + finrank ℚ F) ≤ a → ∃ (z : Fin 2 → C.field) (G : MvPolynomial (Fin 2) F),
+  C.IsGoodOutside S → finrank ℚ F * A (C.genus + finrank ℚ F) ≤ a → ∃ (z : Fin 2 → C.field) (G : MvPolynomial (Fin 2) F),
     Irreducible G ∧ CoeffConditionCondition (8 * C.genus - 8) z G ∧ supportLogHeight G ≤ bound S a a a
 
 theorem NumberFieldSmoothCurveCondition_49.mono {A : ℕ → ℕ} (c : Computable A) (h : NumberFieldSmoothCurveCondition_49 A) :
@@ -57,7 +57,7 @@ theorem effectiveFormSubalgebra (s : ArithmeticSchemeSettingCondition_2) (f : Nu
   obtain rfl : N = _ := funext e'
   subst e
   have := h g d n F C two deg gen
-  exact ⟨this.nodal, this.szpiroConjectureSharpOverField, this.maximalIdealIdentity, this.bothValuationIdentity⟩
+  exact ⟨this.nodal, this.node_count_le, this.maximalIdealIdentity, this.bothValuationIdentity⟩
 
 theorem effectiveFormSubalgebra_2 (e : NumberFieldSmoothCurveCondition_18) (f : NumberFieldSmoothCurveCondition_3) (h : ComputableNumberFieldCondition_4) {A : ℕ → ℕ} (c : Computable A)
     (p : NumberFieldSmoothCurveCondition_49 A) : ComputableNumberFieldCondition_16 := by

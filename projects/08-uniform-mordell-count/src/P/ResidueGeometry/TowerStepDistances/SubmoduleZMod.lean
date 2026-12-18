@@ -44,7 +44,7 @@ theorem submoduleZModIdentity_29 [W.IsDense] {Γ : Type} {Z : MixedSampleSpace �
   rw [distBoundUIdentityEq hi (submoduleInjective_2 _ _) hN ha (submoduleMatrix_75 l ρ hy hu), submoduleZModIdentity_10 l ρ hy hu]
 end Defs
 
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η}
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η}
   {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q] {δ m : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hy : Eqv yo)
   (hP : SubmoduleZModIndepLamData T j δ m yo) (hm : 2 * (p : ℝ) ^ (n + 1) ≤ m) (l ρ : ℝ≥0)
 include hj hP hm
@@ -79,24 +79,24 @@ theorem submoduleZModSubmodule_3 : DistSubmoduleCondition (ρ * δ) (submoduleZM
   have p₀ := finTwoArrowEquivLinearIndependent eqvInProof_51 subInProof_14 (indepInProof_2 iX (submoduleInjective _ _))
   have p₁ := finTwoArrowEquivLinearIndependent hIndep_11 eInProof (indepInProof_2 hIndepIdentity_153 (submoduleInjective _ _))
   have hLamEqLamSubmodule := (matrixCondition (W := W) eqvInProof_53.1).smul l
-  have submoduleZMod_2 : IsFixedByStabilizer E₀ (l • entropyFiltration W E₀) := submoduleMatrix_7 (submoduleMatrix_3 eqvInProof_53.1) l
+  have argumentInProof_439 : IsFixedByStabilizer E₀ (l • entropyFiltration W E₀) := submoduleMatrix_7 (submoduleMatrix_3 eqvInProof_53.1) l
   have part : IsDeterminedBy (pairVariables E₀ E') (pairVariables E₀ E) ∧ IsDeterminedBy (pairVariables E₀ E) (pairVariables E₀ E') := by
     refine ⟨by rw [hEImpl]; traceDivisibilityY, fun ω ω' e => ?_⟩
     simp only [pairVariables, Prod.mk.injEq, hEImpl] at e ⊢
     exact ⟨e.1, by simpa [e.1] using e.2⟩
-  rw [boxMidIdentityEq _ (l • entropyFiltration W E₀), boxMidIdentityEq _ (l • entropyFiltration W E₀), submoduleZModIdentity_29 l ρ hy p₁ i₁ hLamEqLamSubmodule submoduleZMod_2, submoduleZModIdentity_29 l ρ hy p₀ i₀ hLamEqLamSubmodule submoduleZMod_2,
+  rw [boxMidIdentityEq _ (l • entropyFiltration W E₀), boxMidIdentityEq _ (l • entropyFiltration W E₀), submoduleZModIdentity_29 l ρ hy p₁ i₁ hLamEqLamSubmodule argumentInProof_439, submoduleZModIdentity_29 l ρ hy p₀ i₀ hLamEqLamSubmodule argumentInProof_439,
     projMonoEq part.1 part.2]
   refine (distBound_12 _ _ _).trans ?_
   have merge : ∀ {Y : MixedSampleSpace → ZMod q} {L : MixedSampleSpace → ZMod (p ^ n)}, IsUniformLocal (pairVariables Y L) → Indep E₀ (pairVariables Y L) →
       l • entropyFiltration W E₀ ⊞₂ mvPolynomialEqDet l ρ yo Y L = ρ • yo (mvPolynomialPolynomial_2 Y fun ω => -lieLeNorm L ω) ⊞₂ l • entropyFiltration W (pairVariables E₀ Y) := fun {Y L} hY hi => by
-    rw [mvPolynomialEqDet, indepIndepGtEq hi hLamEqLamSubmodule submoduleZMod_2 (submoduleMatrix_33 hy (posGt_3 hY) (by traceDivisibilityY) ρ)
+    rw [mvPolynomialEqDet, indepIndepGtEq hi hLamEqLamSubmodule argumentInProof_439 (submoduleMatrix_33 hy (posGt_3 hY) (by traceDivisibilityY) ρ)
       (submoduleMatrix_33 eqvSubmodule (indepIff.1 hY).1 (submoduleInjective _ _) l), (entropyFiltration_pair_and_orthogonal_of_indep (indepInProof_2 hi (submoduleInjective _ _))).1,
       boxIdentity]
-  have statement_eq_proof_type : entropyFiltration W (pairVariables E₀ (mvPolynomialPolynomial_2 X (lieLeNorm E₀))) = entropyFiltration W (pairVariables E₀ X) := by
+  have argumentInProof_159 : entropyFiltration W (pairVariables E₀ (mvPolynomialPolynomial_2 X (lieLeNorm E₀))) = entropyFiltration W (pairVariables E₀ X) := by
     refine leAntisymmSetoidBoundEq (by traceDivisibilityY) fun ω ω' e => ?_
     simp only [pairVariables, Prod.mk.injEq, mvPolynomialPolynomial_2, lieLeNorm] at e ⊢
     exact ⟨e.1, by simpa [e.1] using e.2⟩
-  rw [merge p₁ i₁, merge p₀ i₀, statement_eq_proof_type]
+  rw [merge p₁ i₁, merge p₀ i₀, argumentInProof_159]
   refine (distBound_18 _ _ _).trans ?_
   rw [RadialMetricAction.distIdentity]
   refine mul_le_mul_of_nonneg_left ?_ ρ.coe_nonneg

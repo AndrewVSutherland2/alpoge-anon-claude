@@ -71,7 +71,7 @@ theorem mvPolynomialMemSubmoduleFrame (ht : ∀ χ, ∀ᶠ c in atTop, H c χ) (
     have := u α (d' α v); rwa [Finsupp.card_toMultiset, show α.sum (fun _ => id) = d from d' α v] at this) using 1
   ext B
   simp [eval_eq, Finset.mul_sum, Finset.prod_multiset_map_count, mul_left_comm]
-variable {B₀ : FrameMatrix D μ₀} {k₀ χ₀ E} (K : CenterInvariant B₀ k₀ χ₀ E) (A : DimCondition D μ₀ Γ) {Θ : MatrixMvPolynomialCondition n ℂ → κ → ℂ}
+variable {B₀ : FrameMatrix D μ₀} {k₀ χ₀ E} (K : CenterInvariant B₀ k₀ χ₀ E) (A : Arithmetic D μ₀ Γ) {Θ : MatrixMvPolynomialCondition n ℂ → κ → ℂ}
   (minpolyIdentity : ∀ i, ∃ χ f, FrameAnalyticOnDetBijOnData D μ₀ 0 χ f ∧ ∀ μ B, IsFrame D μ₀ μ B → f B = Θ μ i) (ne : ∀ μ ∈ hermitianDomain D μ₀, Θ μ ≠ 0)
   (pa : ∀ γ ∈ Γ, ∀ μ ∈ hermitianDomain D μ₀, SiegelModularVarieties.IdealIndRenameBindData (Θ μ) (Θ (idealIdentity ℂ γ *ᵥ μ)))
 include K A minpolyIdentity ne pa

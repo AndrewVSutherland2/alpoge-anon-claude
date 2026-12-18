@@ -50,8 +50,8 @@ theorem supportToList_2 : ArithmeticAllDegreesFormCondition_16 := by
     simp only [List.mem_flatMap, Finset.mem_toList, Finsupp.mem_support_iff, submoduleSubfieldSubfield_3, List.mem_map,
       List.mem_range] at hx
     obtain ⟨l, hl, c, -, rfl⟩ := hx
-    have hAlgebraMapNeZero : l ≠ 0 := fun h => hl (h ▸ hw0)
-    simp [hAlgebraMapNeZero]
+    have argumentInProof_405 : l ≠ 0 := fun h => hl (h ▸ hw0)
+    simp [argumentInProof_405]
   · intro l
     rw [flatMapEqSum, Finset.sum_map_toList w.support fun i => wittVectorTeichmuller (submoduleSubfieldSubfield_3 (m := m) i (t i) (m + 1))]
     simp only [finsuppSingle_11 _ _ _ le_rfl, Finsupp.finsetSum_apply, Finsupp.single_apply,

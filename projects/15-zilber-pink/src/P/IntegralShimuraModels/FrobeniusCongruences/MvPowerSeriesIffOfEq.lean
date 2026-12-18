@@ -101,7 +101,7 @@ def ProjectiveVarietiesCondition_5 : Prop := ∀ γ ∈ m.Γ, (∀ j, ∀ f ∈ 
 theorem iffIffValuation : T.ι f ∈ bkImpl Φ w ↔ T.ι (Φ f) ∈ w := iff_of_eq (congrArg (· ∈ w) (isFractionRingRingEquivOfRingEquivEq _ f))
 theorem valuationIff_17 : (bkImpl Φ w).valuation (T.ι f) < 1 ↔ w.valuation (T.ι (Φ f)) < 1 :=
   (distLeAdd.T.comapIffValuation_8 _ _ _).trans (iff_of_eq (congrArg (w.valuation · < 1) (isFractionRingRingEquivOfRingEquivEq _ f)))
-theorem valuationInProof_23 (u : m.valuationInProof V w) (a : γ ∈ m.Γ) : m.valuationInProof V (bkImpl (T.ρ γ) w) := u.comapSubmodule a
+theorem valuationInProof_23 (u : m.valuationInProof V w) (a : γ ∈ m.Γ) : m.valuationInProof V (bkImpl (T.ρ γ) w) := u.comap a
 theorem matrixMembership_20 (b : PbImpl s g Φ) (i l : m.κ) : T.matrixInProof_16 (1 + p) (continuousAtGt p Φ i l) ∧ continuousAtGt p Φ i l ∈ T.aevalEqU (m.Γ ⊓ cjImpl g m.Γ) :=
   have z := fun i => wMemSubmodule (H := m.Γ) (A := m.Γ ⊓ cjImpl g m.Γ) inf_le_left (m.fMembership_2 i)
   ⟨totalDegreeLeA_2 (totalDegreeLeC ((matrixInProof_237 b).2 (m.z1Impl i)) (matrixInProof_301 l p)) (totalDegreeLeC ((matrixInProof_237 b).2 (m.z1Impl l)) (matrixInProof_301 i p)), (subgroupRingAut _).sub_mem

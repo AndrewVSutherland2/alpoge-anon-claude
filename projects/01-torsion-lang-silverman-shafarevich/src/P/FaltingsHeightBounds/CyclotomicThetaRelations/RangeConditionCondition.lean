@@ -31,7 +31,7 @@ def IsWeightedHomogeneousElimCondition {R : Type} [CommSemiring R]
   P.IsWeightedHomogeneous (elimInProof_45 g M) d ∧
     P.IsWeightedHomogeneous (elimInProof_49 g M) e
 
-def MatrixSiegelCondition_77 (M : ℕ) (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (b : CharZeroDerivationRankGermData g M)
+def ThetaJacobianPolyIdentity (M : ℕ) (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (b : CharZeroDerivationRankGermData g M)
     (A B : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ z : Fin g → ℂ,
     eval (elimInProof_14 M τ z) B * matrixElim M τ z I =
@@ -43,38 +43,38 @@ def mvPolynomialInProof_322 {L : Type} [Field L] (y : CharZeroDerivationRankGerm
     MvPolynomial (CharZeroDerivationRankGermData g M) L :=
   aeval (Sum.elim (fun c => MvPolynomial.C (y c)) X) P
 
-def MatrixSiegelCondition_166 : Prop :=
+def ThetaJacobianIsFraction : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (b : CharZeroDerivationRankGermData g M),
       expInProof M τ b ≠ 0 → (∃ z, matrixElim M τ z I ≠ 0) →
       ∃ (A B : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) (d e : ℕ),
-        IsWeightedHomogeneousElimCondition A d e ∧ IsWeightedHomogeneousElimCondition B d e ∧ MatrixSiegelCondition_77 M I b A B ∧
+        IsWeightedHomogeneousElimCondition A d e ∧ IsWeightedHomogeneousElimCondition B d e ∧ ThetaJacobianPolyIdentity M I b A B ∧
           ∃ z, eval (elimInProof_14 M τ z) B ≠ 0 ∧ matrixElim M τ z I ≠ 0
 
-def MatrixSiegelCondition_106 (g M : ℕ) : Prop :=
+def ThetaJacobianIdentityCyclotomic (g M : ℕ) : Prop :=
   0 < M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (b : CharZeroDerivationRankGermData g M)
       (A B : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) (d e : ℕ),
-      IsWeightedHomogeneousElimCondition A d e → IsWeightedHomogeneousElimCondition B d e → MatrixSiegelCondition_77 M I b A B →
+      IsWeightedHomogeneousElimCondition A d e → IsWeightedHomogeneousElimCondition B d e → ThetaJacobianPolyIdentity M I b A B →
       ∀ z, eval (elimInProof_14 M τ z) B ≠ 0 → matrixElim M τ z I ≠ 0 →
       ∃ A' B' : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ,
         (∀ m, A'.coeff m ∈ subfieldInProof_15 M) ∧ (∀ m, B'.coeff m ∈ subfieldInProof_15 M) ∧
-        IsWeightedHomogeneousElimCondition A' d e ∧ IsWeightedHomogeneousElimCondition B' d e ∧ MatrixSiegelCondition_77 M I b A' B' ∧
+        IsWeightedHomogeneousElimCondition A' d e ∧ IsWeightedHomogeneousElimCondition B' d e ∧ ThetaJacobianPolyIdentity M I b A' B' ∧
           eval (elimInProof_14 M τ z) B' ≠ 0
 
-def MatrixSiegelCondition_88 : Prop :=
+def ExistsCyclotomicFrameDetIdentity : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (b : CharZeroDerivationRankGermData g M),
       expInProof M τ b ≠ 0 → (∃ z, matrixElim M τ z I ≠ 0) →
       ∃ (A B : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) (d e : ℕ),
         (∀ m, A.coeff m ∈ subfieldInProof_15 M) ∧ (∀ m, B.coeff m ∈ subfieldInProof_15 M) ∧
-        IsWeightedHomogeneousElimCondition A d e ∧ IsWeightedHomogeneousElimCondition B d e ∧ MatrixSiegelCondition_77 M I b A B ∧
+        IsWeightedHomogeneousElimCondition A d e ∧ IsWeightedHomogeneousElimCondition B d e ∧ ThetaJacobianPolyIdentity M I b A B ∧
           ∃ z, eval (elimInProof_14 M τ z) B ≠ 0 ∧ matrixElim M τ z I ≠ 0
 
 def ArithmeticAbelianHeightsCondition_191 : Prop :=
-  MatrixSiegelCondition_166 → (∀ g M : ℕ, MatrixSiegelCondition_106 g M) → MatrixSiegelCondition_88
+  ThetaJacobianIsFraction → (∀ g M : ℕ, ThetaJacobianIdentityCyclotomic g M) → ExistsCyclotomicFrameDetIdentity
 
 def CoprimeMvPolynomialCondition_2 (g M : ℕ) (hM : 0 < M) : Prop :=
   ∀ (φ : ℂ ≃+* ℂ) (k : ℕ), Nat.Coprime k M → φ (expInProof_17 M 1) = expInProof_17 M k →
@@ -82,7 +82,7 @@ def CoprimeMvPolynomialCondition_2 (g M : ℕ) (hM : 0 < M) : Prop :=
     ∀ (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (b : CharZeroDerivationRankGermData g M)
       (A B : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ),
       (∀ m, A.coeff m ∈ subfieldInProof_15 M) → (∀ m, B.coeff m ∈ subfieldInProof_15 M) →
-      MatrixSiegelCondition_77 M I b A B →
+      ThetaJacobianPolyIdentity M I b A B →
       ∀ τ' : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ' → ∀ z : Fin g → ℂ,
         eval (elimInProof_58 M τ' σ (expInProof_14 M k) z) (B.map (φ : ℂ →+* ℂ)) *
             ((∏ s, expInProof_14 M k (I s)) * matrixElim M τ' z (σ ∘ I)) =
@@ -111,9 +111,9 @@ def MvPolynomialMatrixCondition_16 : Prop :=
       ∀ᵐ z, fderiv ℂ (mvPolynomialInProof_34 s τ' σ ε ρ (ρ P / ρ Q)) z =
         fderiv ℂ (fun w => mvPolynomialEval_3 s τ' σ ε P w / mvPolynomialEval_3 s τ' σ ε Q w) z
 
-def ArithmeticAbelianHeightsCondition_246 : Prop := MatrixSiegelCondition → AnalyticOnNhdUnivCondition → MvPolynomialMatrixCondition_16
+def ArithmeticAbelianHeightsCondition_246 : Prop := ThetaEntireInZ → AnalyticOnNhdUnivCondition → MvPolynomialMatrixCondition_16
 
-def MatrixSiegelCondition_37 : Prop :=
+def ThetaFunctionNeZero : Prop :=
   ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), 0 < M → SiegelImpl τ →
     ∀ c : CharZeroDerivationRankGermData g M, ∃ z, expInProof_2 M τ z c ≠ 0
 
@@ -123,7 +123,7 @@ def IntermediateFieldAdjoinCondition_17 : Prop :=
       IsTranscendenceBasis L x → f ≠ 0 →
         ∃ m : TopFormModel L K g, (∀ j, (m.coord j : K) = x j) ∧ (m.coeff : K) = f
 
-def MatrixSiegelCondition_128 : Prop :=
+def ThetaQuotientsTranscendenceBasis : Prop :=
   ∀ (g M : ℕ) (hM : 0 < M) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (F : Type) [Field F] [Algebra L F]
       (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F), RingHomKerCondition L i τ M F ρ →
@@ -167,17 +167,17 @@ def MvPolynomialTopFormModelCondition_3 : Prop :=
           (ε (I none) * expInProof_2 M τ' z (σ (I none))) ^ (g + 1)) →
     ∀ᵐ z, mvPolynomialCoeff hM m s τ' σ ε z = κ ^ 2 * (2 * Real.pi * Complex.I) ^ g
 
-def ArithmeticAbelianHeightsCondition_263 : Prop := MvPolynomialMatrixCondition_16 → DifferentiableAtMatrixCondition_2 → MatrixSiegelCondition → MvPolynomialTopFormModelCondition_3
+def ArithmeticAbelianHeightsCondition_263 : Prop := MvPolynomialMatrixCondition_16 → DifferentiableAtMatrixCondition_2 → ThetaEntireInZ → MvPolynomialTopFormModelCondition_3
 
 def RangeCondition_15 : Prop :=
   ∀ (M : ℕ) (L : Type) [Field L] (i : L →+* ℂ) (ζ : L), i ζ = expInProof_17 M 1 →
     ∀ x ∈ subfieldInProof_15 M, x ∈ i.range
 
 def RangeConditionCondition_5 : Prop :=
-  MatrixSiegelCondition_88 → (∀ (g M : ℕ) (hM : 0 < M), CoprimeMvPolynomialCondition_2 g M hM) →
-    MvPolynomialIntermediateField → MvPolynomialTopFormModelCondition_3 → MatrixSiegelCondition_128 → ArithmeticAbelianHeightsCondition_17 →
-    MatrixSiegelCondition_37 → RangeCondition_15 → IsPrimitiveRootExpCondition → NumberFieldCondition_17 →
-    MatrixSiegelCondition_59 → MatrixSiegelCondition_2 → ExpModLtCondition →
-    ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → MatrixSiegelCondition_23 g M hM
+  ExistsCyclotomicFrameDetIdentity → (∀ (g M : ℕ) (hM : 0 < M), CoprimeMvPolynomialCondition_2 g M hM) →
+    MvPolynomialIntermediateField → MvPolynomialTopFormModelCondition_3 → ThetaQuotientsTranscendenceBasis → ArithmeticAbelianHeightsCondition_17 →
+    ThetaFunctionNeZero → RangeCondition_15 → IsPrimitiveRootExpCondition → NumberFieldCondition_17 →
+    ExistsThetaJacobianNeZero → ExistsQuarterCharThetaNullProdNeZero → ExpModLtCondition →
+    ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM
 
 end Arithmetic.AbelianHeights

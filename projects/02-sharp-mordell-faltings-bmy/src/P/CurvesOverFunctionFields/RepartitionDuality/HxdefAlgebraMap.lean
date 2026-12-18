@@ -114,7 +114,7 @@ private theorem valuationIdentityDivisibility (hM : PlaceValuationIdentityCondit
       h ≠ 0 ∧ P.valuationIdentity h = 0 ∧ p.coeff n = g / h)
     (hpy : p.eval y = 0) (hd0Impl : (derivative p).eval y ≠ 0)
     (hd : P.valuationIdentity ((derivative p).eval y) = 0) {f : F} (hf : f ∈ Algebra.adjoin k ({x, y} : Set F))
-    (rEqZero : f ≠ 0) : P.valuationIdentity s ∣ P.valuationIdentity f := by
+    (argumentInProof_438 : f ≠ 0) : P.valuationIdentity s ∣ P.valuationIdentity f := by
   set B := Algebra.adjoin k ({x, y} : Set F) with hB
   set L := submoduleRatFunc_2 hM P B with hL
   have hxB : x ∈ B := Algebra.subset_adjoin (Set.mem_insert _ _)
@@ -285,8 +285,8 @@ private theorem valuationIdentityDivisibility (hM : PlaceValuationIdentityCondit
       rw [Int.toNat_of_nonneg hpos] at this
       rw [← hgn, hordImpl]
       exact dvd_add dvd_rfl this
-  have hpos := (integerInProof_17 f hf).resolve_left rEqZero
-  have := hdvd (P.valuationIdentity f).toNat f (hAlgebraMapIdentity_8 f hf) rEqZero (by omega)
+  have hpos := (integerInProof_17 f hf).resolve_left argumentInProof_438
+  have := hdvd (P.valuationIdentity f).toNat f (hAlgebraMapIdentity_8 f hf) argumentInProof_438 (by omega)
   rwa [Int.toNat_of_nonneg hpos] at this
 
 theorem hxdefAlgebraMap : DerivationConditionPlaceCondition_2 := by
@@ -352,8 +352,8 @@ theorem hxdefAlgebraMap : DerivationConditionPlaceCondition_2 := by
     · refine ⟨0, Subalgebra.zero_mem _, 1, Subalgebra.one_mem _, one_ne_zero, P.valuationIdentityIffExp hM, ?_⟩
       rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), zero_div]
   have hdvd : ∀ f ∈ Algebra.adjoin k ({x, y} : Set F), f ≠ 0 →
-      P.valuationIdentity (x - algebraMap k F c) ∣ P.valuationIdentity f := fun f hf rEqZero =>
-    valuationIdentityDivisibility hM hA hC P hxP hyP (by ring) hc hs0 hb p hCoeffIdentity_4 hpy hd0Impl hdP hf rEqZero
+      P.valuationIdentity (x - algebraMap k F c) ∣ P.valuationIdentity f := fun f hf argumentInProof_438 =>
+    valuationIdentityDivisibility hM hA hC P hxP hyP (by ring) hc hs0 hb p hCoeffIdentity_4 hpy hd0Impl hdP hf argumentInProof_438
   have hz := P.evalIdentity_6 hP
   have hz0Impl := P.aevalIffNeZero hP
   obtain ⟨r, hr, t, ht, hrtImpl⟩ := hgen P.aevalIff_4

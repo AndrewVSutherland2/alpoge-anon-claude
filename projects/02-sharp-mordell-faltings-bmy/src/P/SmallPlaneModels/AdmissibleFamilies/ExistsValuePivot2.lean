@@ -16,7 +16,7 @@ namespace Arithmetic.CurveReduction
 variable {G : ℕ → ℕ} {hT : LogConditionLeafData} {s : BasisBranchData} {d b : ℕ} {Ω : Type} {V : LamLogCardBoundAdmissibleData hT s d Ω}
   {pivot : Fin (branchInProof s.σ.g 4)} {A : ℕ} {c δ : ℝ} {Λ : Set (InfiniteGoodLinesPivotData s)}
 
-theorem PivotHeightOneSpectrumInfiniteData.existsValuePivot_2 (hG : ValuationCondition G) (hs : s.LinearIndependentCondition) (hb : s.SizePolyCentreClassesData b)
+theorem PivotHeightOneSpectrumInfiniteData.existsValuePivot_2 (hG : IsGrowthFunction G) (hs : s.LinearIndependentCondition) (hb : s.SizePolyCentreClassesData b)
     (h : ∀ o, PivotHeightOneSpectrumInfiniteData V pivot A c δ o) (hΛ : ∀ o, (h o).onePointInfinite = Λ) :
     ∃ D : BaseClassesClassesData s Λ V.SubringCarrier, ∀ o, (D.toFunAdditive (V.valueImpl o)).LeadingDenominatorCondition (InfiniteGoodLinesPivotData.cNePolynomial Λ A pivot) ∧
       (h o).DenMinpolyCondition (D.toFunAdditive (V.valueImpl o)) ∧

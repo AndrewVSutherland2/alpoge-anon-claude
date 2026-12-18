@@ -138,27 +138,27 @@ private theorem powNeZero_6 {G : ℕ → ℕ} (findInProof_6 : CharZeroDerivatio
   rw [← h]
   exact Finset.sum_congr rfl fun l _ => mul_comm _ _
 
-private theorem addLePow_235 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem addLePow_235 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     G g + (g + 1) * (3 + (g + 1) * g) ≤ G^[7] g := by
   have hc : ∀ c ≤ 1000, ∀ i, 2 ≤ i → c ≤ G^[i] g := fun c hc i hi => hG.up (hc.trans (hG.powBoundInProof_7 g)) hi
-  have h0 : g ≤ G^[2] g := hG.bLePow 2 g
-  have h1 : g + 1 ≤ G^[3] g := hG.add_memInProof h0 (hc 1 (by norm_num) 2 le_rfl)
-  have h2 : (g + 1) * g ≤ G^[4] g := hG.mulLeMax h1 (hG.up h0 (by norm_num))
-  have h3 : 3 + (g + 1) * g ≤ G^[5] g := hG.add_memInProof (hc 3 (by norm_num) 4 (by norm_num)) h2
-  have h4 : (g + 1) * (3 + (g + 1) * g) ≤ G^[6] g := hG.mulLeMax (hG.up h1 (by norm_num)) h3
+  have h0 : g ≤ G^[2] g := hG.le_iterate 2 g
+  have h1 : g + 1 ≤ G^[3] g := hG.add_le_iterate_succ h0 (hc 1 (by norm_num) 2 le_rfl)
+  have h2 : (g + 1) * g ≤ G^[4] g := hG.mul_le_iterate_succ h1 (hG.up h0 (by norm_num))
+  have h3 : 3 + (g + 1) * g ≤ G^[5] g := hG.add_le_iterate_succ (hc 3 (by norm_num) 4 (by norm_num)) h2
+  have h4 : (g + 1) * (3 + (g + 1) * g) ≤ G^[6] g := hG.mul_le_iterate_succ (hG.up h1 (by norm_num)) h3
   have h5 : G g ≤ G^[6] g := hG.up (i := 1) le_rfl (by norm_num)
-  exact hG.add_memInProof h5 h4
+  exact hG.add_le_iterate_succ h5 h4
 
-private theorem factorialBoundPolynomialIdentityLe {G : ℕ → ℕ} (hG : ValuationCondition G) {g g₂ primesInProof_25 N : ℕ} (hg₂ : g₂ ≤ G^[7] g) (hPowIdentity_40 : primesInProof_25 = G^[6] g₂)
+private theorem factorialBoundPolynomialIdentityLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g g₂ primesInProof_25 N : ℕ} (hg₂ : g₂ ≤ G^[7] g) (hPowIdentity_40 : primesInProof_25 = G^[6] g₂)
     (hN : N = 2 ^ G^[2] g₂ * (G primesInProof_25 + 1) + 1) : G^[N + 1] primesInProof_25 ≤ jump G g := by
   have hc : ∀ c ≤ 1000, ∀ i, 2 ≤ i → c ≤ G^[i] g := fun c hc i hi => hG.up (hc.trans (hG.powBoundInProof_7 g)) hi
   have a1 : G^[2] g₂ ≤ G^[9] g := hG.up (hG.powBoundInProof_32 2 hg₂) (by norm_num)
   have a2 : 2 ^ G^[2] g₂ ≤ G^[10] g := hG.powLeExp a1
   have a3 : primesInProof_25 ≤ G^[13] g := hPowIdentity_40 ▸ hG.up (hG.powBoundInProof_32 6 hg₂) (by norm_num)
   have a4Impl : G primesInProof_25 ≤ G^[14] g := hG.powBoundInProof_4 a3
-  have ackBound_2 : G primesInProof_25 + 1 ≤ G^[15] g := hG.add_memInProof a4Impl (hc 1 (by norm_num) 14 (by norm_num))
-  have ackBound_3 : 2 ^ G^[2] g₂ * (G primesInProof_25 + 1) ≤ G^[16] g := hG.mulLeMax (hG.up a2 (by norm_num)) ackBound_2
-  have a7 : 2 ^ G^[2] g₂ * (G primesInProof_25 + 1) + 15 ≤ G^[17] g := hG.add_memInProof ackBound_3 (hc 15 (by norm_num) 16 (by norm_num))
+  have ackBound_2 : G primesInProof_25 + 1 ≤ G^[15] g := hG.add_le_iterate_succ a4Impl (hc 1 (by norm_num) 14 (by norm_num))
+  have ackBound_3 : 2 ^ G^[2] g₂ * (G primesInProof_25 + 1) ≤ G^[16] g := hG.mul_le_iterate_succ (hG.up a2 (by norm_num)) ackBound_2
+  have a7 : 2 ^ G^[2] g₂ * (G primesInProof_25 + 1) + 15 ≤ G^[17] g := hG.add_le_iterate_succ ackBound_3 (hc 15 (by norm_num) 16 (by norm_num))
   have hAddEqPow_7 : N + 1 + 13 = 2 ^ G^[2] g₂ * (G primesInProof_25 + 1) + 15 := by rw [hN]
   have ackBound_5 : N + 1 + 13 ≤ G^[99] g := hG.up (i := 17) (hAddEqPow_7.le.trans a7) (by norm_num)
   exact (hG.powBoundInProof_32 (N + 1) a3).trans (hG.powLeJump_2 ackBound_5)
@@ -166,9 +166,9 @@ private theorem factorialBoundPolynomialIdentityLe {G : ℕ → ℕ} (hG : Valua
 theorem liftCondition_119 : LiftCondition_45 := by
   intro findInProof_6 G G' hGG' bGt hvalImpl hGGBGt_4 findInProof_7 comm indep small hGGBGt_3 order X E Φ r g v J pNat_3 hΦ hvImpl hEqInProof_42
   classical
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   have lamTop : ∀ b, jump G b ≤ G' b := fun b => by simpa using hGG'.2 b
-  have hlift : Lift G G' := ClosedConditionDimCondition.lift (i := 0) hGG'
+  have hlift : Lift G G' := JumpLift.lift (i := 0) hGG'
   have hJ' : (G' g : ℝ) ≤ J := pNat_3.2.2.1.1
   have hHliftIdentity : G g ≤ G' g := hlift.le (x := G g) (i := 1) le_rfl (by norm_num)
   have hDerivativeIdentity_2 : g + 2 ≤ G g := hG.addBound_4 g
@@ -185,10 +185,10 @@ theorem liftCondition_119 : LiftCondition_45 := by
   have logSc : G e ≤ G' g := by
     rw [he, ← Function.iterate_succ_apply' G N primesInProof_25]
     exact (factorialBoundPolynomialIdentityLe hG hPowIdentity_628 hPowIdentity_40 hN).trans (lamTop g)
-  have hPowEqLeRfl_20 : ∀ j ≤ N, G^[j] primesInProof_25 ≤ e := fun j hj => he ▸ hG.powLeSize hj le_rfl
-  have heG : e ≤ G e := (hG.valuationStrictBound_2 e).le
+  have hPowEqLeRfl_20 : ∀ j ≤ N, G^[j] primesInProof_25 ≤ e := fun j hj => he ▸ hG.iterate_mono hj le_rfl
+  have heG : e ≤ G e := (hG.lt_apply e).le
   have hPowIdentity_716 : ∀ j, g₂ ≤ G^[j] primesInProof_25 := fun j =>
-    (hPowIdentity_40 ▸ hG.bLePow 6 g₂ : g₂ ≤ primesInProof_25).trans (hG.bLePow j primesInProof_25)
+    (hPowIdentity_40 ▸ hG.le_iterate 6 g₂ : g₂ ≤ primesInProof_25).trans (hG.le_iterate j primesInProof_25)
   have hPowIdentity_733 : ∀ j, G g ≤ G^[j] primesInProof_25 := fun j => hHmonoIdentity_4.trans (hPowIdentity_716 j)
   have hSubmoduleEqBy_6 : ∀ j, g ≤ G^[j] primesInProof_25 := fun j => (by omega : g ≤ G g).trans (hPowIdentity_733 j)
   have hgeImpl : g ≤ e := he ▸ hSubmoduleEqBy_6 N
@@ -197,7 +197,7 @@ theorem liftCondition_119 : LiftCondition_45 := by
   obtain ⟨v', hHkillIdentity, hspanImpl, hcomm, htrans⟩ := comm X r g e v J hgeImpl (sizeDim pNat_3 le_rfl logSc) hvImpl
   have hLamIdentity_30 : ∀ Φ', X.CharZeroCondition_2 e Φ' → Φ ⊆ Φ' → X.MatrixDetCondition_6 E Φ' v' (-(J / (g + 1))) :=
     fun Φ' h₁ h₂ => htrans E Φ' _ h₁ (hEqInProof_42 Φ' (unfoldInProof_2 h₁ (heG.trans logSc)) h₂)
-  have hHzint : g₂ ≤ G g₂ := (hG.valuationStrictBound_2 g₂).le
+  have hHzint : g₂ ≤ G g₂ := (hG.lt_apply g₂).le
   rcases indep X r (G g₂) k v' (sizeBound_2 pNat_3.1 ((by omega : g ≤ g₂).trans hHzint))
       (arithmeticInProof_55 hHkillIdentity (hHmonoIdentity_4.trans hHzint)) hkle with hint | ⟨i, hind⟩
   · exact hkillRange hspanImpl hint (hlev 2 (by norm_num))
@@ -206,14 +206,14 @@ theorem liftCondition_119 : LiftCondition_45 := by
     (sizeDim pNat_3 (by omega) (hlev 1 (by norm_num))) (arithmeticInProof_55 hHkillIdentity hHmonoIdentity_4) hcomm
   have hk1Impl : k ≤ G^[1] g₂ := hkle
   have hr1 : r + 1 ≤ G^[1] g₂ := (by omega : r + 1 ≤ g₂).trans hHzint
-  have hdegImpl : (r + 1) * k ≤ G^[2] g₂ := hG.mulLeMax hr1 hk1Impl
-  have hpowImpl : k ^ (r + 1) ≤ G^[2] g₂ := hG.derivIdealSheafIterate_pow_le hk1Impl hr1
-  have h2g : g ≤ G^[2] g₂ := (by omega : g ≤ g₂).trans (hG.bLePow 2 g₂)
-  have hPowEqLeRfl_6 : g ≤ G^[5] g₂ := (by omega : g ≤ g₂).trans (hG.bLePow 5 g₂)
+  have hdegImpl : (r + 1) * k ≤ G^[2] g₂ := hG.mul_le_iterate_succ hr1 hk1Impl
+  have hpowImpl : k ^ (r + 1) ≤ G^[2] g₂ := hG.pow_le_iterate_succ hk1Impl hr1
+  have h2g : g ≤ G^[2] g₂ := (by omega : g ≤ g₂).trans (hG.le_iterate 2 g₂)
+  have hPowEqLeRfl_6 : g ≤ G^[5] g₂ := (by omega : g ≤ g₂).trans (hG.le_iterate 5 g₂)
   obtain ⟨m₀, a₀, hm₀, hNeInProof⟩ := powNeZero_6 findInProof_6 bGt hvalImpl findInProof_7 (p := G^[2] g₂) (q := G^[5] g₂)
-    (hG.valuationStrictBound_2 _).le (hG.1 (hG.valuationStrictBound_2 _).le) (sizeBound_2 pNat_3.1 h2g)
-    (arithmeticInProof_55 hHkillIdentity (hHmonoIdentity_4.trans (hG.bLePow 2 g₂))) hdegImpl (hpowImpl.trans (hG.valuationStrictBound_2 _).le) le_rfl
-    (hG.powLeSize (i := 4) (j := 5) (by norm_num) le_rfl) (hG.valuationStrictBound_2 _).le
+    (hG.lt_apply _).le (hG.1 (hG.lt_apply _).le) (sizeBound_2 pNat_3.1 h2g)
+    (arithmeticInProof_55 hHkillIdentity (hHmonoIdentity_4.trans (hG.le_iterate 2 g₂))) hdegImpl (hpowImpl.trans (hG.lt_apply _).le) le_rfl
+    (hG.iterate_mono (i := 4) (j := 5) (by norm_num) le_rfl) (hG.lt_apply _).le
     (sizeDim pNat_3 hPowEqLeRfl_6 (hlev 6 (by norm_num))) hind y hy0
   have hex : ∃ m, ∃ a : Fin m → Fin r, ∑ b, y b * X.z.val (matrixNeNatAbs (v' ∘ a) (existsSubalgebraAlgebraicIndependent (X.T ∘ i) b)) ≠ 0 :=
     ⟨m₀, a₀, hNeInProof⟩
@@ -224,9 +224,9 @@ theorem liftCondition_119 : LiftCondition_45 := by
     exact ha (hvan _ (not_le.mp h) a)
   have hFindIdentity_2 : Nat.find hex ≤ G^[2] g₂ := by omega
   have hFindEqBy : r + 1 + k + Nat.find hex ≤ primesInProof_25 := by
-    have h₁ : r + 1 + k ≤ G^[2] g₂ := hG.add_memInProof hr1 hk1Impl
-    have h₂ : r + 1 + k + Nat.find hex ≤ G^[3] g₂ := hG.add_memInProof h₁ hFindIdentity_2
-    exact h₂.trans (hPowIdentity_40 ▸ hG.powLeSize (by norm_num) le_rfl)
+    have h₁ : r + 1 + k ≤ G^[2] g₂ := hG.add_le_iterate_succ hr1 hk1Impl
+    have h₂ : r + 1 + k + Nat.find hex ≤ G^[3] g₂ := hG.add_le_iterate_succ h₁ hFindIdentity_2
+    exact h₂.trans (hPowIdentity_40 ▸ hG.iterate_mono (by norm_num) le_rfl)
   have hstepImpl : ∀ j ≤ N, ∃ Ψ : Finset X.K, X.CharZeroCondition_2 (G^[j] primesInProof_25) Ψ ∧ Φ ⊆ Ψ ∧
       X.integralIdentity E Φ v' + j * (J / 2 ^ Nat.find hex) ≤ X.integralIdentity E Ψ v' := by
     intro j
@@ -240,7 +240,7 @@ theorem liftCondition_119 : LiftCondition_45 := by
         exact (hPowEqLeRfl_20 (j + 1) hj).trans (heG.trans logSc)
       obtain ⟨toAffinePoint_50, hMulLeLam, hsubImpl, hSphereMembership⟩ := order X E Ψ r (r + 1) k (Nat.find hex) (G^[j] primesInProof_25) v' i y
         (J / (g + 1)) g J (sizeDim pNat_3 (hSubmoduleEqBy_6 j) hPowEqBy_700) hΨ (arithmeticInProof_55 hHkillIdentity (hPowIdentity_733 j))
-        (hFindEqBy.trans (hG.bLePow j primesInProof_25)) (fun l => pNat_3.2.1.2 l)
+        (hFindEqBy.trans (hG.le_iterate j primesInProof_25)) (fun l => pNat_3.2.1.2 l)
         (hLamIdentity_30 Ψ (unfoldInProof_2 hΨ (hPowEqLeRfl_20 j (by omega))) hsub) hFind_11
         (fun l hl a => by
           by_contra h
@@ -266,7 +266,7 @@ theorem liftCondition_119 : LiftCondition_45 := by
         linarith
       have hKLeJ : J ≤ (k : ℝ) * J := le_mul_of_one_le_left hIdealEqBy.le FrameCondition_2
       have hΔ : J ≤ 2 ^ m * (X.integralIdentity E toAffinePoint_50 v' - X.integralIdentity E Ψ v') := by linarith
-      have hValueNeZero_15 : J / 2 ^ m ≤ X.integralIdentity E toAffinePoint_50 v' - X.integralIdentity E Ψ v' := by
+      have argumentInProof_429 : J / 2 ^ m ≤ X.integralIdentity E toAffinePoint_50 v' - X.integralIdentity E Ψ v' := by
         rw [div_le_iff₀ (by positivity)]
         linarith
       push_cast

@@ -7,7 +7,7 @@ public import P.RationalPointApproximation.BoxShearEstimates.SupportMonomialData
 public import P.GaloisReductionEstimates.FiltrationReduction.ResIdentity
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.AppRangeCondition
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
 
@@ -20,7 +20,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -33,7 +33,7 @@ theorem existsIsRatAlgebraMap (w : PairMemDomUpperData L) (ω : TotalDegreeRegul
     (hap : Pairwise fun v v' => existsIsUnitFactorial v 0 0 * existsIsUnitFactorial v' 0 1 - existsIsUnitFactorial v 0 1 * existsIsUnitFactorial v' 0 0 ≠ 0) {Hn : ℕ}
     (hH : ∀ v i j, NumberField.house ((existsIsUnitFactorial v i j : 𝓞 L) : L) ≤ Hn) {p : ℤ × ℤ} (hp : IsCoprime p.1 p.2)
     (hoff : ∀ v, existsIsUnitFactorial v 0 0 * (p.1 : 𝓞 L) + existsIsUnitFactorial v 0 1 * (p.2 : 𝓞 L) ≠ 0)
-    (hHn : 1 ≤ Hn) (differentiableOnEqExp : Real.log Hn ≤ S) (hFinrankIdentity : ht p ≤ Real.log Hn) {y : Fin k → w.W.M.F} {R : ℝ}
+    (hHn : 1 ≤ Hn) (argumentInProof_397 : Real.log Hn ≤ S) (hFinrankIdentity : ht p ≤ Real.log Hn) {y : Fin k → w.W.M.F} {R : ℝ}
     {B : Fin k → ℝ} (hy : ∀ v, w.IsRat (y v) R (B v)) (hρ : (k : ℝ) * (R + 3) ≤ S) (hB : ∑ v, B v ≤ S)
     (hΛ : S ^ 20 ≤ ω.Λ) :
     ∃ x, w.IsRat x (k * (R + 3) + 2 * k)
@@ -166,7 +166,7 @@ theorem existsIsRatAlgebraMap (w : PairMemDomUpperData L) (ω : TotalDegreeRegul
       · left; exact_mod_cast h
       · right; exact_mod_cast h
     have expInProof_149 : (1 : ℝ) ≤ E.H := by rw [hMonoIdentity_2]; exact hDist
-    have hlH : Real.log (E.H : ℝ) ≤ S := by rw [hMonoIdentity_2]; exact differentiableOnEqExp
+    have hlH : Real.log (E.H : ℝ) ≤ S := by rw [hMonoIdentity_2]; exact argumentInProof_397
     exact finsuppBound hS hc hPowerSeriesIdentity_4.le hLeTransIdentity_81 dirInProof_9 hr1 hDist_2 (hbal.trans hB) expInProof_149 hlH
   let f : valuationSubringInProof L → ℝ := fun r => 16 * E.sumR * evalInProof_2 r / δ ^ 2
   let g : Nat.Primes → ℝ := fun P => if hP : P ∈ w.submoduleAddSubmonoid then f (w.pairNode P hP) else 0
@@ -352,4 +352,4 @@ theorem existsIsRatAlgebraMap (w : PairMemDomUpperData L) (ω : TotalDegreeRegul
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory

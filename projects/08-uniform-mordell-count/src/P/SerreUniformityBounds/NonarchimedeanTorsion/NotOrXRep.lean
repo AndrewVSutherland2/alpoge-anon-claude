@@ -192,7 +192,7 @@ theorem notOrXRep : AbsoluteValueWeierstrassCurve_5 := by
   have hB : v B ≤ 1 := by
     have hLogEqLogLeSubOneOfPos : v (54 : L) ≤ 1 := by exact_mod_cast hnatImpl 54
     have h1728 : v (1728 : L) ≤ 1 := by exact_mod_cast hnatImpl 1728
-    have hValueNeZero_19 : v W.c₆ ^ 2 ≤ v W.Δ := by
+    have argumentInProof_432 : v W.c₆ ^ 2 ≤ v W.Δ := by
       have hrel : W.c₆ ^ 2 = W.c₄ ^ 3 + -(1728 * W.Δ) := by linear_combination W.c_relation
       rw [← map_pow, hrel]
       refine (hvImpl _ _).trans (max_le ?_ ?_)
@@ -203,7 +203,7 @@ theorem notOrXRep : AbsoluteValueWeierstrassCurve_5 := by
       rw [hBdefImpl, map_div₀, map_mul, v.map_neg, div_pow, map_pow, ← pow_mul, mul_pow,
         show 6 * 2 = 12 by rfl, hPowEqMapPow_4, div_le_one hValuationEqWithZero]
       calc v 54 ^ 2 * v W.c₆ ^ 2 ≤ 1 * v W.Δ :=
-            mul_le_mul (pow_le_one₀ (v.nonneg _) hLogEqLogLeSubOneOfPos) hValueNeZero_19 (by positivity) zero_le_one
+            mul_le_mul (pow_le_one₀ (v.nonneg _) hLogEqLogLeSubOneOfPos) argumentInProof_432 (by positivity) zero_le_one
         _ = v W.Δ := one_mul _
     exact (pow_le_one_iff_of_nonneg (v.nonneg B) (by norm_num)).1 this
   have hdisc : v (-16 * (4 * A ^ 3 + 27 * B ^ 2)) = 1 := by

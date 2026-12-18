@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.InfLeOfRightLeInfLeOfLeftLe
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RelIdentity
@@ -47,7 +47,7 @@ private theorem matrixEqRel_2 (ℓ : Nat.Primes) (S S' : A.M.Sub Unit) :
       (A.pl ℓ).T.rel (A.realize ℓ (S ⊔ S')) (A.realize ℓ S ⊔ A.realize ℓ S') := by
   have : intMatrixCast ℚ (Matrix.fromCols (1 : Matrix Unit Unit ℤ) (1 : Matrix Unit Unit ℤ)) = Matrix.fromCols 1 1 := by
     ext i (j | j) <;> simp [intMatrixCast]
-  rw [localImageDefectENNReal, this, A.realize_directSum, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.directSumSubmodulesIdentity]
+  rw [localImageDefectENNReal, this, A.realize_directSum, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.directSumIdentity]
   simp only [SubmoduleSystem.Sub.matrixEqS]
 
 variable (A) in

@@ -33,7 +33,7 @@ theorem rangeIdentity_7 [Fintype σ] {P : MvPolynomial σ ℂ} {d : ℕ} (h : P.
   · rw [totalDegree_eq_zero_iff_eq_C.1 (Nat.le_zero.1 h.totalDegree_le)] at e ⊢
     rw [show P.coeff 0 = 0 from (eval_C _).symm.trans e, C_0]
   · simpa [z d.succ_pos, Nat.cast_add_one_ne_zero] using h.sum_X_mul_pderiv.symm
-theorem countImpl {e Δ w : ℕ} (u : Y → Option (Fin (e + 1)) → ℂ) (h : ∀ j m (P : Fin m → MvPolynomial _ ℂ), (∀ i, (P i).IsHomogeneous j) →
+theorem exists_homogeneous_relation {e Δ w : ℕ} (u : Y → Option (Fin (e + 1)) → ℂ) (h : ∀ j m (P : Fin m → MvPolynomial _ ℂ), (∀ i, (P i).IsHomogeneous j) →
     LinearIndependent ℂ (fun i y => eval (u y) (P i)) → m ≤ Δ * (w * j + 1) ^ e) : ∃ P : MvPolynomial _ ℂ, P ≠ 0 ∧
       P.IsHomogeneous ((e + 1) * (Δ * (w * (e + 1) + 1) ^ e + 1)) ∧ ∀ y, eval (u y) P = 0 := by
   obtain ⟨N, hN⟩ : ∃ N, N = Δ * (w * (e + 1) + 1) ^ e + 1 := ⟨_, rfl⟩

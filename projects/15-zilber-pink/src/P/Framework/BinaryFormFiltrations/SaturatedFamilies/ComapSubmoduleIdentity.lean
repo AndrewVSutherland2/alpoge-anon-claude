@@ -22,7 +22,7 @@ theorem arithmeticActionSubmoduleLe (hU : Monotone U) (hT : ∀ i j, i < j → T
   · exact Submodule.smul_mem _ _ (hU hj ((iffEquivIdentity U x).1 hx j))
   · rw [hT i j hj, zero_smul]; exact Submodule.zero_mem _
 
-theorem comapSubmoduleIdentity_27 (hU : Monotone U) (hT : ∀ i j, i < j → T i j = 0) (hd : ∀ i, T i i ≠ 0) :
+theorem comapIdentity_27 (hU : Monotone U) (hT : ∀ i j, i < j → T i j = 0) (hd : ∀ i, T i i ≠ 0) :
     (piSubspace U).comap T = piSubspace U := by
   refine le_antisymm (fun x hx => (iffEquivIdentity U x).2 fun i => ?_)
     fun x hx => arithmeticActionSubmoduleLe hU hT ⟨x, hx, rfl⟩

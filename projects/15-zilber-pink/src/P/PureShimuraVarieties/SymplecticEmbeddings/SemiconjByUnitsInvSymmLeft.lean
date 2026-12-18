@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Rules
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl Polynomial
+open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}

@@ -53,17 +53,17 @@ theorem comap_map_center_eq_center_of_isPullback {W Y : Scheme.{u}} (g : W ⟶ Y
     have h := isPullback_iso_hom_comp
       (IsPullback.of_hasPullback (pullback.snd g g) (t.objSpec n)).flip e
     rwa [hbase] at h
-  have ContainsSpecialLinearImpl := hpbSnd.paste_vert (IsPullback.of_hasPullback g g).flip
+  have argumentInProof_142 := hpbSnd.paste_vert (IsPullback.of_hasPullback g g).flip
   have hcondImpl : pullback.fst (pullback.fst g g) (t.objSpec n) ≫ pullback.fst g g
       = pullback.snd (pullback.fst g g) (t.objSpec n) ≫ t.objSpec n := pullback.condition
-  rw [hcondImpl, ← hsq.w] at ContainsSpecialLinearImpl
+  rw [hcondImpl, ← hsq.w] at argumentInProof_142
   have comm : (e.hom ≫ pullback.snd (pullback.snd g g) (t.objSpec n)) ≫ γ
       = pullback.snd (pullback.fst g g) (t.objSpec n) ≫ γ := by
     rw [Category.assoc]
     exact hgamma
   have key : IsPullback (e.hom ≫ pullback.snd (pullback.snd g g) (t.objSpec n))
       (pullback.snd (pullback.fst g g) (t.objSpec n)) γ γ :=
-    IsPullback.of_bot ContainsSpecialLinearImpl comm hsq
+    IsPullback.of_bot argumentInProof_142 comm hsq
   refine comap_map_eq_self_of_isPullback γ key (t.center n) ?_
   rw [Scheme.IdealSheafData.comap_comp]
   exact hcenterImpl

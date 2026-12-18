@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ComapSubmodule
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.OfMap
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.ChevalleyGroups
@@ -38,7 +38,7 @@ theorem StdIsUnitSepData.mulIdentity_572 {t t' h : FlipCondition n k} (ht : t �
   obtain ⟨z, z1Impl, z2Impl⟩ := Decompositions.mulIdentity_81 r1 v1
   obtain ⟨a, w, b, -⟩ := mul_mem (topLeSubmonoid ht') s1
   obtain ⟨a', w', b', -⟩ := mul_mem s1 (topLeSubmonoid ht)
-  refine ⟨s, s1, (δ.statement_eq_proof_type (γ.submoduleBound_2 a).1 (by simpa only [map_zero] using b.aevalIff_3 0) a' b' (mul_mem primrecGtUnpair y1Impl) (mul_mem z1Impl v2) ?_).symm⟩
+  refine ⟨s, s1, (δ.eq_of_unipotent_mul_eq_mul_unipotent (γ.submoduleBound_2 a).1 (by simpa only [map_zero] using b.aevalIff_3 0) a' b' (mul_mem primrecGtUnpair y1Impl) (mul_mem z1Impl v2) ?_).symm⟩
   rw [mul_assoc u', ← mul_assoc y, ← y2, ← mul_one (t' * u * s), ← v3, ← mul_assoc _ v, mul_assoc t', mul_assoc t', ← e, ← mul_one z, ← addBound,
     ← mul_assoc z, ← z2Impl]
   simp only [mul_assoc, ← mul_assoc u', ← mul_assoc t r, wittVector, r2, one_mul]
@@ -81,14 +81,14 @@ theorem StdIsUnitSepData.existsSubring_22 {g : FlipCondition n k} (hg : g ∈ G 
   obtain ⟨a', -, a7, -⟩ := (γ.map (C : k →+* k⟦X⟧)).mulEqOne a4Impl
   obtain ⟨u, u1, r, r1, b, b1Impl, b2Impl⟩ := subringEqMul_6 δ' (mapMatrixMemTop ι (γ.map (C : k →+* k⟦X⟧)).two a4Impl)
   obtain ⟨f1, f, f2, f3Impl⟩ := (δ'.map O.subtype).mulMemSubmodule_46 r1 u1
-  have q := (SubmoduleMapMatrixCondition.comapSubmodule O.subtype (g := j.mapMatrix (p * c.mapMatrix t₀)) O.subtype_injective (δ'.mulEqOne b1Impl).choose_spec.2.1
+  have q := (SubmoduleMapMatrixCondition.of_map O.subtype (g := j.mapMatrix (p * c.mapMatrix t₀)) O.subtype_injective (δ'.mulEqOne b1Impl).choose_spec.2.1
     ⟨_, b2Impl ▸ Decompositions.mulEqOne_6 f3Impl (by rw [← map_mul, a7, map_one]), by
       rw [b2Impl, ofRealIdentity_4 j, p1, ← ofRealIdentity_4 _ ι, mul_assoc (r * u), mul_assoc (r * u), ← mul_assoc _ _ f, ← map_mul, ← map_mul, ackBound_3, mul_assoc t, a7, mul_one]
       exact (mul_mem f1 (mul_mem (submoduleBound_15 _ (mapMatrixMemTop_3 _ ackBound_2)) f2)).2⟩).map (residue O)
   rw [ofRealIdentity_4 j, map_mul, a3, ofRealIdentity_4 c, ← map_mul, mul_assoc, finCasesExacts, mul_one] at q
   obtain ⟨A, c', χ, e1, e2, -, h, h1, h2⟩ := spec (((residue O).comp j).comp c) γ.two (mapMatrixMemTop (residue O) δ'.two b1Impl) 0
   rw [h2, ← e1, ← ofRealIdentity_4 c'] at q
-  have := (q.comapSubmodule _ A.subtype_injective ((γ.map c').mulEqOne h1).choose_spec.2.1).map χ
+  have := (q.of_map _ A.subtype_injective ((γ.map c').mulEqOne h1).choose_spec.2.1).map χ
   rw [ofRealIdentity_4 c', e2] at this
   exact ⟨_, mapMatrixMemTop χ (γ.map c').two h1, this⟩
 theorem StdIsUnitSepData.mvPolynomialEqMul_2 {g : FlipCondition n k} (hg : g ∈ G H Λ ⊤) :

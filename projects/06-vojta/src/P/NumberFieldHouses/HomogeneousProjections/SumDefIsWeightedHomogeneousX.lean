@@ -35,10 +35,10 @@ theorem isWeightedHomogeneous_16 {R : Type} [CommRing R] {a N : ℕ} {G : R[X][X
       ((MvPolynomial.isWeightedHomogeneous_X R (subMembership_5 a N) 1).pow i)).mul
         ((MvPolynomial.isWeightedHomogeneous_X R (subMembership_5 a N) 2).pow (2 * N * (a * N - a * i - j)))
   convert h using 1
-  have finsuppStrictBound : subMembership_5 a N 0 = 2 * N := rfl
+  have argumentInProof_399 : subMembership_5 a N 0 = 2 * N := rfl
   have w1Impl : subMembership_5 a N 1 = 2 * N * a := rfl
   have w2Impl : subMembership_5 a N 2 = 1 := rfl
-  rw [finsuppStrictBound, w1Impl, w2Impl, smul_eq_mul, smul_eq_mul, smul_eq_mul]
+  rw [argumentInProof_399, w1Impl, w2Impl, smul_eq_mul, smul_eq_mul, smul_eq_mul]
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le hle
   rw [hk, show j + a * i + k - a * i - j = k by omega]
   ring

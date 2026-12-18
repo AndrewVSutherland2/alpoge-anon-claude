@@ -163,10 +163,10 @@ theorem addMembershipAddIdentityEq {u : MatrixMvPolynomialCondition n K} (hu : u
   rw [addIdentity_1081 hEF, a, mulVec_zero, zero_add, iffEndMemEigenspaceIff_3.1 hu, Int.cast_one, one_smul]
 
 include hZImpl hF hEF in
-theorem zEqZero_19 {z : MatrixMvPolynomialCondition n K} (hz : z ∈ wt L x (-2)) (hValueEqZero_22 : ad L K E *ᵥ z = 0) : z = 0 := by
+theorem zEqZero_19 {z : MatrixMvPolynomialCondition n K} (hz : z ∈ wt L x (-2)) (argumentInProof_423 : ad L K E *ᵥ z = 0) : z = 0 := by
   have h0 : ad L K F *ᵥ z = 0 := yEqZero_27 hZImpl (i := -2 + -2) (by norm_num) (addMembership_62 hz hF)
   have h := addIdentity_1081 hEF z
-  rw [h0, mulVec_zero, hValueEqZero_22, mulVec_zero, zero_add, iffEndMemEigenspaceIff_3.1 hz] at h
+  rw [h0, mulVec_zero, argumentInProof_423, mulVec_zero, zero_add, iffEndMemEigenspaceIff_3.1 hz] at h
   have h' := h.symm
   rw [smul_eq_zero] at h'
   exact h'.resolve_left (by norm_num)

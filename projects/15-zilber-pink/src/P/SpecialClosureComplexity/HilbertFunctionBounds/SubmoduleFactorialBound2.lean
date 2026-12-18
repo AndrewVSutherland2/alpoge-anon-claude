@@ -57,8 +57,8 @@ theorem submoduleNatAbs : PureShimuraBounds.NumberFieldFullCondition.topInProof_
     · rw [← aevalIdentity_25, ← q1Impl]
       exact ⟨(I u w n).2.1, aeval_mem_adjoin_singleton ℚ _, (I u w n).2.2.2⟩
   obtain ⟨P, q, m, z₀, u⟩ := E (D.n * (B + 1)) fun μ v e z => (normLeAdd_3 (t := B) (matrixPosDef (yMemPts hx)) (starIdentity_4 hx H) (by
-    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a : ℤ) by
-      simp [isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]]
+    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a : ℤ) by
+      simp [isAdicCompleteIdeal, zeroLocusGt, killingMatrix, mulVec, dotProduct]]
     exact_mod_cast k) (by
       rw [matrixIdentity_12, ← e, ← hA]
       exact congrArg (· *ᵥ v) (Matrix.ext fun _ _ => Complex.ofReal_ratCast _)) z).trans_eq (by push_cast; rfl)
@@ -93,7 +93,7 @@ open AdicIndexBounds (MemLineSpanInclData)
 open AdicIndexBounds.WeilRestrictionEmbeddings (valuationStrictBound subIff_2 subMemSubmodule_2 valueEqZero_36 castHomIff integralBoundLeLinearMap algLeCard aEqB_51)
 open SubgroupZModCondition (isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
 variable {D : Dt} {U : CoeffConstantZeroCondition D.n} {x y : MatrixMvPolynomialCondition D.n ℝ}
-theorem existsSubmodule_53 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (D : Dt) (_ : D.n ≤ submoduleInProof_30) (el : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt (1 + D.n + D.n) c) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h => existsSubgroupZModAeval h D) c := by
+theorem existsSubmodule_53 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (D : Dt) (_ : D.n ≤ submoduleInProof_30) (el : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt (1 + D.n + D.n) c) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h => existsSubgroupZModAeval h D) c := by
   obtain ⟨c, _, E⟩ := el
   obtain ⟨c', fromBlocksIdentity, b⟩ := PureShimuraBounds.ValInvImpTheory.evalLePow_5 ((C (c + 1) * ((C D.n * (X + 1) + 2) ^ c * C ((c + 1) ^ c))) ^ 2)
   simp only [eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_ofNat, eval_one] at b fromBlocksIdentity
@@ -107,8 +107,8 @@ theorem existsSubmodule_53 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
       obtain rfl | ⟨v, z, e | e⟩ := m
       exacts [by simp, k μ v e z, norm_neg μ ▸ k _ v (by rw [neg_smul, ← e, neg_mulVec, neg_neg]) z], (s3Impl μ m).2⟩
   obtain ⟨P, q, m, z₀, u⟩ := E (D.n * (B + 1)) fun μ v e z => (normLeAdd_3 (t := B) (matrixPosDef (yMemPts hx)) (starIdentity_4 hx H) (by
-    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a : ℤ) by
-      simp [isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]]
+    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a : ℤ) by
+      simp [isAdicCompleteIdeal, zeroLocusGt, killingMatrix, mulVec, dotProduct]]
     exact_mod_cast k) (by
       rw [matrixIdentity_12, ← e, ← hA]
       exact congrArg (· *ᵥ v) (Matrix.ext fun _ _ => Complex.ofReal_ratCast _)) z).trans_eq (by push_cast; rfl)
@@ -134,7 +134,7 @@ theorem existsSubmodule_53 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   rw [Int.natCast_natAbs, eval_eq_sum_range' (Nat.lt_succ_of_le wittVector.1), Finset.sum_range]
   exact AdelicGaloisAction.FiniteDimensionalMatrixCondition.valuationLePow (fun i => wittVector.2 i) fun i => by
     exact_mod_cast (Nat.pow_le_pow_left (u4.trans c.le_succ) _).trans (Nat.pow_le_pow_right c.succ_pos i.is_le)
-theorem existsSubmodule_58 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (normedFieldEqNorm : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.PrimeSubMembershipCondition) (D : Dt) {submoduleInProof_30 : ℕ} (totalDegreeEqElim : PureShimuraBounds.NumberFieldFullCondition.SizedSubringUnivDescPochhammerClass D submoduleInProof_30) :
+theorem existsSubmodule_58 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (normedFieldEqNorm : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.PrimeSubMembershipCondition) (D : Dt) {submoduleInProof_30 : ℕ} (totalDegreeEqElim : PureShimuraBounds.NumberFieldFullCondition.SizedSubringUnivDescPochhammerClass D submoduleInProof_30) :
     ∃ c ≤ PureShimuraBounds.A 20 submoduleInProof_30, ∀ y U (B : ℕ), D.SubSubmoduleCondition U y → D.MatrixSubmoduleCondition U B → PrimrecConstCondition D U → TwoFamGenSymData D U y ((B + 2) ^ c) := by
   have factorialBoundIdentity := totalDegreeEqElim.factorialBound
   have := totalDegreeEqElim.sz.1
@@ -170,7 +170,7 @@ theorem existsSubmodule_58 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubm
   replace b : ∀ i, |t i| ≤ ((submoduleInProof_30 * B ^ 2 + (D.n + κ) + 2) ^ c1 : ℕ) := fun i => by exact_mod_cast b i
   exact ⟨t, x, m, p, (AdelicGaloisAction.FiniteDimensionalMatrixCondition.valuationLePow b fun i => AdelicGaloisAction.FiniteDimensionalMatrixCondition.valuationLePow (fun j => (Int.natCast_natAbs _).symm.trans_le (Int.ofNat_le.2 (hs (i, j)))) b).trans
     (Int.ofNat_le.2 (he B)), continuousLinearMapInProof _ p.1 n.1, fun a' m' => (hBddAboveExistsIsGreatestOfNonempty ⟨a', m', rfl⟩).trans (q3Impl _ n.2)⟩
-theorem submoduleFactorialBound_5 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (coeffIffRange : GaloisRepresentations.CharZeroIsAlgClosedCondition_35) : PureShimuraBounds.NumberFieldFullCondition.SubmoduleCondition_27 := by
+theorem submoduleFactorialBound_5 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (coeffIffRange : GaloisRepresentations.CharZeroIsAlgClosedCondition_35) : PureShimuraBounds.NumberFieldFullCondition.SubmoduleCondition_27 := by
   intro normedFieldEqNorm D submoduleInProof_30 totalDegreeEqElim mvPolynomialSubring
   have factorialBoundIdentity := totalDegreeEqElim.factorialBound
   obtain ⟨c, _, h⟩ := existsSubmodule_58 lv addBound_3 mulVecLinArithmeticAction normedFieldEqNorm D totalDegreeEqElim

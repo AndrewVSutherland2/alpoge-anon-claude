@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.EqualityGadgets.EquivEqCard
 import P.Framework.DyadicCycleBound.EqualityGadgets.ExistsCardComm
 import P.Framework.DyadicCycleBound.EqualityGadgets.CardPos
 import P.Framework.DyadicCycleBound.EqualityGadgets.ExistsElimCardLam
-import P.Framework.DyadicCycleBound.EqualityGadgets.DerivIdealSheafIteratePowLe
+import P.Framework.DyadicCycleBound.EqualityGadgets.IteratedLevelReduction
 
 @[expose] public section
 
@@ -19,17 +19,17 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-variable {D D' D'' : Type} [Fintype D] [Fintype D'] [Fintype D''] {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop}
+variable {D D' D'' : Type} [Fintype D] [Fintype D'] [Fintype D''] {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop}
 
 lemma SubgroupEquivSubmoduleCondition.reflImpl : SubgroupEquivSubmoduleCondition hyp D D 0 1 1 := iffForallCongrExistsCongr.2 fun c => ⟨c + 1, 0, OrderReductionHypothesesSubmodule.reflImpl c⟩
 
-lemma SubgroupEquivSubmoduleCondition.trans {e e' l l' w w'} (h : SubgroupEquivSubmoduleCondition hyp D D' e l w) (h' : SubgroupEquivSubmoduleCondition hyp D' D'' e' l' w') (hAlgebraMapNeZero : 0 ≤ l) (hl : 0 ≤ l')
+lemma SubgroupEquivSubmoduleCondition.trans {e e' l l' w w'} (h : SubgroupEquivSubmoduleCondition hyp D D' e l w) (h' : SubgroupEquivSubmoduleCondition hyp D' D'' e' l' w') (argumentInProof_405 : 0 ≤ l) (hl : 0 ≤ l')
     (hw0 : 0 < w) (hw : w ≤ 1) : SubgroupEquivSubmoduleCondition hyp D D'' (e + e') (l' * l) (w' * w) := by
   refine iffForallCongrExistsCongr.2 fun c => ?_
   obtain ⟨a, f, first⟩ := iffForallCongrExistsCongr.1 h c
   obtain ⟨b, g, second⟩ := iffForallCongrExistsCongr.1 h' a
-  obtain ⟨m, t, hc⟩ := existsExistsNatGeCastNonneg hAlgebraMapNeZero hl hw0 a b
-  exact ⟨t, g + f, first.trans second hc hAlgebraMapNeZero hw0.le hw⟩
+  obtain ⟨m, t, hc⟩ := existsExistsNatGeCastNonneg argumentInProof_405 hl hw0 a b
+  exact ⟨t, g + f, first.trans second hc argumentInProof_405 hw0.le hw⟩
 
 theorem impInProof_26 (D : Type) [Fintype D] {r : ℕ} (hr : 0 < r) : SubgroupEquivSubmoduleCondition hyp D (Σ _ : D, Fin r) 0 2 1 :=
   iffForallCongrExistsCongr.2 fun c => (existsCardComm D hr c).imp fun t h => ⟨0, h⟩
@@ -42,7 +42,7 @@ theorem cardPos_2 (hh : ∀ 𝓕 p j, hyp 𝓕 p j → submoduleZModIdentity �
 
 theorem elimCardLam (D : Type) {G₁ G : Type} [Fintype D] [Fintype G₁] [Fintype G] [Nonempty G₁] [Nonempty G]
     {k lam β ld : ℕ} (hk : 2 ^ k ≤ 4 * card D) (port : D × Bool ↪ zMod k) {f₁ : G₁ → Equiv.Perm (zMod k)}
-    {fl : G → Equiv.Perm (zMod k)} (hh : ∀ 𝓕 p j, hyp 𝓕 p j → RelativeInequalityAtEquivCondition 𝓕 p j fl β ld)
+    {fl : G → Equiv.Perm (zMod k)} (hh : ∀ 𝓕 p j, hyp 𝓕 p j → HasShiftGadgets 𝓕 p j fl β ld)
     (hR : submoduleResidueField f₁ (card G) β (ld + 1) lam) : SubgroupEquivSubmoduleCondition hyp D (elimCard G₁ G) 1 (192 * lam + 24) 1 :=
   iffForallCongrExistsCongr.2 (existsElimCardLam D hk port hh hR)
 
@@ -115,7 +115,7 @@ theorem inlStrictBound (hC : LamEquivCondition) : EquivPermCondition_3 := by
     rw [cardIdentity_57, Fintype.card_fin]
     ring
   have hSqrtIdentity_25 : 0 < 4 ^ (k.sqrt + 1) * card G := by positivity
-  obtain ⟨D, _, pos, size, stars⟩ := cardPos_12 (hyp := fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ RelativeInequalityAtEquivCondition 𝓕 p j fl β ld)
+  obtain ⟨D, _, pos, size, stars⟩ := cardPos_12 (hyp := fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ HasShiftGadgets 𝓕 p j fl β ld)
     (fun _ _ _ => And.left) (elimCard (Fin (2 * 4 ^ (k.sqrt + 1))) G) (by omega) j
   obtain ⟨r, hr, fill, ⟨port⟩⟩ := pEqInl pos (mulLePow_35 (by norm_num) hk hEBound_2 (hCardEqSqrt ▸ size))
   have round := (stars.trans (impInProof_26 D hr) (by positivity) two_pos.le (by positivity) (by linarith)).trans

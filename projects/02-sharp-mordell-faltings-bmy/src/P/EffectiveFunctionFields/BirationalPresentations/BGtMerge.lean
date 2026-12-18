@@ -28,7 +28,7 @@ private lemma logBound_106 {x : ℝ} (hx : 1 ≤ x) : Real.log ⌈Real.exp x⌉�
   have hlt := Nat.ceil_lt_add_one (Real.exp_pos x).le
   nlinarith
 
-private lemma addLePow_143 {G : ℕ → ℕ} (hG : ValuationCondition G) {g a b c : ℕ} (h : c + b + a ≤ g) :
+private lemma addLePow_143 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g a b c : ℕ} (h : c + b + a ≤ g) :
     13 * a + 4 * a * b + c + 5 ≤ G (5 * g + 2) + 2 ∧ 2 * g + 2 * a + 6 ≤ G (5 * g + 2) + 2 ∧
       G (G (5 * g + 2) + 2) ≤ G^[99] g ∧
       2 * g * ((g + 1) * G (5 * g + 2) + 4 * g * g) ≤ G^[99] g := by
@@ -181,12 +181,12 @@ theorem bGtMerge_2 : LiftValuationConditionCondition_3 := by
     by_cases h0 : v (t (z (a v) i)) = 0
     · rw [h0]
       exact (Real.exp_pos r).le
-    · have differentiableOnEqExp : Real.log (v (t (z (a v) i))) ≤ r := by
+    · have argumentInProof_397 : Real.log (v (t (z (a v) i))) ≤ r := by
         rw [aevalCoeff_6, le_div_iff₀ hE0]
         linarith [hinf v i]
       calc _ ≤ |v (t (z (a v) i))| := le_abs_self _
         _ = Real.exp (Real.log _) := (Real.exp_log_eq_abs h0).symm
-        _ ≤ Real.exp r := Real.exp_le_exp.2 differentiableOnEqExp
+        _ ≤ Real.exp r := Real.exp_le_exp.2 argumentInProof_397
   obtain ⟨N, hNle, n, w, y, c, U, M, μ, ν, ν', hn, hyc, hν, hν', hLLeU, hM, hMDivisibility_2, hMemFilterDistinct, hΘ, hrel,
     hordImpl⟩ := addNeLogDiscr bGt merge (by omega) hd hr hRLeJ_2 hz hβ hfin hLogEqBy_8
   let x : DegreesCarrier ζ φ → 𝓞 F := Sum.elim (fun q => n q.1 q.2) <|

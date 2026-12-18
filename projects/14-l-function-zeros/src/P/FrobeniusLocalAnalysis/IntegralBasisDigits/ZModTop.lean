@@ -98,7 +98,7 @@ theorem expIdentityIdentity_4 (E : LocalResolutionData L) {ν : Type} [Fintype �
   · funext ω j
     have key : E.finrankBound r (fun ω j => zModTop E r (Ê i ω j) (H ω (i, j))) ω j =
         (((zModTop E r (Ê i ω j) (H ω (i, j))).val : ℤ) : ZMod (E.P ^ r)) := by
-      simp only [LocalResolutionData.finrankBound, expIdentity_2, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
+      simp only [LocalResolutionData.finrankBound, expIdentity_2, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
     rw [key, powIdentity_1011 E hr, Int.cast_natCast, Nat.cast_add, Nat.cast_mul, ZMod.natCast_self, zero_mul,
       add_zero, ZMod.natCast_zmod_val]
 

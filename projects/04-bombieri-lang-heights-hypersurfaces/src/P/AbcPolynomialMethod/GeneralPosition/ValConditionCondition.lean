@@ -26,7 +26,7 @@ def ArithmeticCondition_154 (X : matrixInProof_7) : Prop := (∀ R : Ultrafilter
 
 def DepSubmoduleCondition_2 (X : matrixInProof_7) : Prop :=
   ∀ (R : UltrafilterFilterAtTopUniformOnData) {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (τ : ι → ℝ≥0) (W : MatrixDepTightData dep X R τ) (k : ℕ)
-    {V : Type} (Y : V → ι → uniformOnInProof) (𝒲 : List (submoduleInProof_6 (IhCases ι V) × submoduleInProof_6 (IhCases ι V))) (η : ℝ),
+    {V : Type} (Y : V → ι → IntSeq) (𝒲 : List (submoduleInProof_6 (IhCases ι V) × submoduleInProof_6 (IhCases ι V))) (η : ℝ),
     Nonempty ι → (∀ l, 0 < dep l ∧ dep l ≤ R.n) → (∀ l, 0 < τ l) → (∀ v, NatAbsMinCondition R τ (Y v)) →
     (∀ q ∈ 𝒲, q.1.ForAllDataInProof (IhCases.SubringLamCondition k) ∧ q.2.ForAllDataInProof (IhCases.SubringLamCondition k)) → 0 < η →
     ∃ s : UltrafilterTendstoAtTopRepData, ∀ᶠ p in R.filterPrimes, ∃ ℓ > 0, ∀ q ∈ 𝒲,
@@ -34,11 +34,11 @@ def DepSubmoduleCondition_2 (X : matrixInProof_7) : Prop :=
         ≤ η * ℓ
 def ArithmeticCondition_145 (X : matrixInProof_7) : Prop := DepSubmoduleCondition X → DepSubmoduleCondition_2 X
 
-def toNatInProof_3 {ι V : Type} (Y : V → ι → uniformOnInProof) (z : V) (ϖ : ι) : ℕ → ℕ := fun i => (Y z ϖ i).toNat
+def toNatInProof_3 {ι V : Type} (Y : V → ι → IntSeq) (z : V) (ϖ : ι) : ℕ → ℕ := fun i => (Y z ϖ i).toNat
 
 def DepSmallCondition (X : matrixInProof_7) : Prop :=
   ∀ (R : UltrafilterFilterAtTopUniformOnData) {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (τ : ι → ℝ≥0) (W : MatrixDepTightData dep X R τ) (s : UltrafilterTendstoAtTopRepData)
-    (k : ℕ) {V : Type} (Y : V → ι → uniformOnInProof) (o : V) (small : Set V) (r : SubmoduleAtomRulesData ι V),
+    (k : ℕ) {V : Type} (Y : V → ι → IntSeq) (o : V) (small : Set V) (r : SubmoduleAtomRulesData ι V),
     Nonempty ι → (∀ l, 0 < dep l ∧ dep l ≤ R.n) → (∀ l, 0 < τ l ∧ τ l < 2) →
     (∀ v, NatAbsMinCondition R τ (Y v)) → Y o = 0 → (∀ v ∈ small, LogMaxCondition R (Y v)) →
     r.S.ForAllDataInProof (IhCases.SubringLamCondition k) → (r.K o).ForAllDataInProof (fun a => a.SubringLamCondition k ∧ a.subalgebraInProof small) →

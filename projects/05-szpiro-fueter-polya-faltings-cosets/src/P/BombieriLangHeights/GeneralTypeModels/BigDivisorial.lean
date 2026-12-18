@@ -6,7 +6,7 @@ public import P.BombieriLangHeights.ExplicitHeights.ComputableCondition
 
 namespace Arithmetic.V.SchemeSetting
 def effectiveFormJump_9 (h : RangeFindCondition) : ℕ → ℕ :=
-  EffectiveForm.jump fun g => ExplicitHeights.jumpVojtaConst g + rangeFind h g
+  EffectiveForm.jump fun g => ExplicitHeights.jumpAckBound13 g + rangeFind h g
 end Arithmetic.V.SchemeSetting
 
 noncomputable section

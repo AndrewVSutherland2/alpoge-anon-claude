@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven.ExplicitInequalitiesImpl
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 open Classical MvPolynomial IntermediateField NumberField Height Module
 
 namespace betaReduceEquiv
@@ -242,8 +242,8 @@ theorem algebraicIndependentGtIdeal (N : ℕ) : ∀ m n k : ℤ, m.natAbs = N �
   subst hj
   have heq : e ^ 2 * (k ^ 2 - f ^ 2) = l ^ 2 * (k ^ 2 + 7 * f ^ 2) := by
     linear_combination hGDivisibility - hDir_4
-  have rEqZero : f ≠ 0 := right_ne_zero_of_mul hg0
-  have hAlgebraMapNeZero : l ≠ 0 := right_ne_zero_of_mul listHeightLog
+  have argumentInProof_438 : f ≠ 0 := right_ne_zero_of_mul hg0
+  have argumentInProof_405 : l ≠ 0 := right_ne_zero_of_mul listHeightLog
   obtain ⟨t, ht⟩ := mEqPow_2 he0 (show e ^ 2 * ((k ^ 2 - f ^ 2) * (k ^ 2 + 7 * f ^ 2)) =
     (l * (k ^ 2 + 7 * f ^ 2)) ^ 2 by linear_combination (k ^ 2 + 7 * f ^ 2) * heq)
   have hkf : IsCoprime k f := by
@@ -257,11 +257,11 @@ theorem algebraicIndependentGtIdeal (N : ℕ) : ∀ m n k : ℤ, m.natAbs = N �
     rw [hGDivisibility]; nlinarith [sq_nonneg (k * l), sq_nonneg ((k * l) ^ 2)]
   have injRingHom : k ^ 2 < m ^ 2 := by linarith
   have hlt : k.natAbs < N := by rw [← hN]; exact Int.natAbs_lt_iff_sq_lt.mpr injRingHom
-  have hOfIsCoprimeOfDvdLeft := ih _ hlt k f t rfl hkf rEqZero ht
+  have hOfIsCoprimeOfDvdLeft := ih _ hlt k f t rfl hkf argumentInProof_438 ht
   rw [hOfIsCoprimeOfDvdLeft, sub_self, mul_zero] at heq
-  have hf2 : 0 < f ^ 2 := lt_of_le_of_ne (sq_nonneg f) (Ne.symm (pow_ne_zero 2 rEqZero))
+  have hf2 : 0 < f ^ 2 := lt_of_le_of_ne (sq_nonneg f) (Ne.symm (pow_ne_zero 2 argumentInProof_438))
   have : l ^ 2 * (f ^ 2 + 7 * f ^ 2) ≠ 0 :=
-    mul_ne_zero (pow_ne_zero 2 hAlgebraMapNeZero) (by
+    mul_ne_zero (pow_ne_zero 2 argumentInProof_405) (by
       have h8Impl : 0 < f ^ 2 + 7 * f ^ 2 := by linarith
       exact h8Impl.ne')
   exact this heq.symm

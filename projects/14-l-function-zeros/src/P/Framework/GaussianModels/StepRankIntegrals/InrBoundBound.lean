@@ -2,9 +2,9 @@ module
 public import P.Framework.GaussianModels.StepRankIntegrals.SubmoduleSystemIdentity2
 import P.Framework.GaussianModels.StepRankIntegrals.IntegralEqZero
 import P.Framework.GaussianModels.StepRankIntegrals.CardBound
-import P.Framework.GaussianModels.StepRankIntegrals.ScalarColumnImageLeS
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageLeS
 import P.Framework.GaussianModels.StepRankIntegrals.ExistsIsLUB
-import P.Framework.GaussianModels.StepRankIntegrals.InrBoundLeSum
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound
 
 @[expose] public section
 
@@ -120,13 +120,13 @@ theorem inrBoundBound_4 :
   rw [← R.value s hs, ← integralIdentity]
   refine SubalgebraIsFractionRingCondition.integralIdentityBound hltImpl (R.submoduleSystemMembership_6 hQ hf hp hs) (Finset.sup_le fun i _ => ?_)
   have logInProof_154 : ∀ b, R.mvPolynomialEqLam (s.x i) b ∈ R.T.C Unit := fun b => (R.normIdentity_6 hQ hf hp (hs.1 i) b).1.1
-  have hSubmoduleSystemEqMatrix : ∀ {V}, V ∈ R.T.C Unit → SubmoduleSystem.Sub.columnImage (fun j => s.v j i) V ∈ R.T.C ρ := fun h => R.T.map_mem_C _ _ h
-  rw [← scalarColumnImageIdentity_2 _ _ (R.mem _ (hs.1 i))]
-  refine (up (hSubmoduleSystemEqMatrix (R.mem _ (hs.1 i))) _).2 (scalarColumnImageLeS logInProof_154 (R.rangeGt_4 hQ hf hp (hs.1 i)) _
-    (R.T.scale_mem_C _ n hnCImpl) fun b => (up (R.T.scale_mem_C _ _ (hSubmoduleSystemEqMatrix (logInProof_154 b))) _).1 ?_)
-  rw [← singleEqMul _ _ (hSubmoduleSystemEqMatrix (logInProof_154 b)), show -s.β i + -b = -(b + s.β i) by ring]
-  refine le_trans ((monotoneInProof _ (hSubmoduleSystemEqMatrix (logInProof_154 b)) (hS _).1.1).2 (le_trans ?_ (hS _).2.1)) (hn.2.1 _ ⟨b + s.β i, rfl⟩)
-  have := AntitoneIoiTheory.scalarColumnImageBound_2 s.v (fun k => R.mvPolynomialEqLam (s.x k) (b + s.β i - s.β k)) i
+  have argumentInProof_372 : ∀ {V}, V ∈ R.T.C Unit → SubmoduleSystem.Sub.columnImage (fun j => s.v j i) V ∈ R.T.C ρ := fun h => R.T.map_mem_C _ _ h
+  rw [← columnImageIdentity_2 _ _ (R.mem _ (hs.1 i))]
+  refine (up (argumentInProof_372 (R.mem _ (hs.1 i))) _).2 (columnImageLeS logInProof_154 (R.rangeGt_4 hQ hf hp (hs.1 i)) _
+    (R.T.scale_mem_C _ n hnCImpl) fun b => (up (R.T.scale_mem_C _ _ (argumentInProof_372 (logInProof_154 b))) _).1 ?_)
+  rw [← singleEqMul _ _ (argumentInProof_372 (logInProof_154 b)), show -s.β i + -b = -(b + s.β i) by ring]
+  refine le_trans ((monotoneInProof _ (argumentInProof_372 (logInProof_154 b)) (hS _).1.1).2 (le_trans ?_ (hS _).2.1)) (hn.2.1 _ ⟨b + s.β i, rfl⟩)
+  have := AntitoneIoiTheory.columnImageBound_2 s.v (fun k => R.mvPolynomialEqLam (s.x k) (b + s.β i - s.β k)) i
   simp only [add_sub_cancel_right] at this
   exact this
 end ClosedSubUZeroData

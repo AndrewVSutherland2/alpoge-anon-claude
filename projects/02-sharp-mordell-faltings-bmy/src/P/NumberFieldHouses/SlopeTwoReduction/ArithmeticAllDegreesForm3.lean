@@ -35,23 +35,23 @@ theorem logLeFinrank_11 :
     Nat.pos_of_ne_zero (by
       rw [Ne, Ideal.absNorm_eq_zero_iff]
       exact fun h => (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 F)) (le_bot_iff.1 (h ▸ Ideal.le_radical)))
-  have differentiableOnEqExp : Real.log (Ideal.absNorm (differentIdeal ℤ (𝓞 F))) = finrank ℚ F * cfInProof F := by
+  have argumentInProof_397 : Real.log (Ideal.absNorm (differentIdeal ℤ (𝓞 F))) = finrank ℚ F * cfInProof F := by
     rw [cfInProof, hDn, Nat.cast_natAbs, Int.cast_abs, mul_div_cancel₀ _ hd.ne']
   unfold idealInProof_15
-  rw [map_mul, Nat.cast_mul, Real.log_mul (by exact_mod_cast hNNRealIdentity.ne') (by exact_mod_cast hIdealEqPosOfNeZero.ne'), differentiableOnEqExp]
+  rw [map_mul, Nat.cast_mul, Real.log_mul (by exact_mod_cast hNNRealIdentity.ne') (by exact_mod_cast hIdealEqPosOfNeZero.ne'), argumentInProof_397]
   have : Real.log (Ideal.absNorm (differentIdeal ℤ (𝓞 F)).radical) ≤ finrank ℚ F * cfInProof F := by
-    rw [← differentiableOnEqExp]
+    rw [← argumentInProof_397]
     exact Real.log_le_log (by exact_mod_cast hIdealEqPosOfNeZero) (by exact_mod_cast hR)
   linarith
 
 end MvPolynomialNatDegreeCondition_2
 
 
-open MvPolynomialNatDegreeCondition_2 Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldInfinitePlaceCondition_10 Arithmetic.AllDegreesForm.WeightedHomogenization.SizeCondition.IdealBirationalCondition in
+open MvPolynomialNatDegreeCondition_2 Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldInfinitePlaceCondition_10 Arithmetic.AllDegreesForm.WeightedHomogenization.SizeCondition.IdealBirationalCondition in
 theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
   intro hB F _ _ x hx0 hx1
   have hP : Arithmetic.BinaryForms.NumberFieldFinrankCondition_40 := Arithmetic.BinaryForms.hySumAddDistrib Arithmetic.F.finrankCastPos_2
-  obtain ⟨hByIdentity_16, coeffFinsupp_4, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F
+  obtain ⟨hByIdentity_16, coeffFinsupp_4, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F
   obtain ⟨p, q, hq0Impl, hx⟩ := IsFractionRing.div_surjective (A := 𝓞 F) x
   have hq : q ≠ 0 := nonZeroDivisors.ne_zero hq0Impl
   have hxe : x = (p : F) / q := hx.symm

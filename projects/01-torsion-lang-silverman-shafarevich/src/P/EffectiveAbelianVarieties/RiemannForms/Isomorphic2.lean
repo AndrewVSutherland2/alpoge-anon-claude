@@ -85,7 +85,7 @@ def MatrixIsUnitCondition_4 (k : ℕ) (x : Matrix (ComplexCarrier g) (ComplexCar
     BijectiveCondition (N * (matrixInProof_84 t.1 * C.map ((↑) : ℤ → ℂ))) x.1 ∧ Cᵀ * -J (Fin g) ℤ * C = x.2 ∧ D * C = k • 1 ∧
       zMod_151 k C = t.2
 
-theorem MatrixIsUnitCondition_4.isomorphicImpl (k₀ : k ≠ 0) {x y : Matrix (ComplexCarrier g) (ComplexCarrier g) ℝ × Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ} {t}
+theorem MatrixIsUnitCondition_4.exists_isUnit_intertwining (k₀ : k ≠ 0) {x y : Matrix (ComplexCarrier g) (ComplexCarrier g) ℝ × Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ} {t}
     (hx : MatrixIsUnitCondition_4 k x t) (hy : MatrixIsUnitCondition_4 k y t) : ∃ a, IsUnit a ∧ ComplexCondition_2 x.1 y.1 a ∧ aᵀ * y.2 * a = x.2 := by
   obtain ⟨N, C, D, u, p, f, d, r⟩ := hx
   obtain ⟨N', C', D', -, p', f', d', r'⟩ := hy
@@ -190,7 +190,7 @@ theorem lowLevel {β : ℕ → ℕ} (hβ : Computable β) (l : ComputableFactori
   choose S c m using fun g =>
     mulIdentity_262 (M₀ g) (h8Impl g) (level g) (3 ^ (Q (Y ((n, k), g)) + Y ((n, k), g)))
   choose S' c' m' using fun g => existsCardCode (S g ×ˢ Finset.univ)
-    fun x y t => MatrixIsUnitCondition_4.isomorphicImpl (g := g) (x := x) (y := y) (t := t) k₀
+    fun x y t => MatrixIsUnitCondition_4.exists_isUnit_intertwining (g := g) (x := x) (y := y) (t := t) k₀
   refine ⟨fun g => if g ≤ β n then S' g else ∅, fun g => ?_, fun K _ A σ g F hb hg hK good E hE => ?_⟩
   · beta_reduce
     split_ifs with hg

@@ -90,11 +90,11 @@ theorem mulMembership_85 {c a v S} (h : analyticAtIdentity c a v S ∈ 𝔩) : a
 theorem comapAdjoinLeIffMem (l : ℂ →ₗ[ℚ] ℚ) (c : ℂ) (a : matrixSymplecticGroup g ℂ) (v : subringInProof_9 g r ℂ) (S : subalgebraInProof_3 r ℂ) :
     (analyticAtIdentity c a (v * matrixInProof_12 (matrixInProof_4 D)) ((matrixInProof_12 (matrixInProof_4 D))ᵀ * S * matrixInProof_12 (matrixInProof_4 D))).map l = analyticAtIdentity (l c) (a.map l) (v.map l * D) (Dᵀ * S.map l * D) := by
   rw [mulIdentitySurjectiveEq, matrixCast_2, mulIdentity_676, mulIdentity_676, mulIdentity_853]
-theorem pullEqMorGt (maxLeMaxRightMap : MorGtIsSymmCondition) (hT : T ∈ detEqUniv g r) : pull D T ∈ detEqUniv g r' ∧ rankLeMinpoly (pull D T) = rankLeMinpoly T ∧
+theorem pullEqMorGt (maxLeMaxRightMap : MorGtIsSymmCondition) (hT : T ∈ upperLeftSiegelDomain g r) : pull D T ∈ upperLeftSiegelDomain g r' ∧ rankLeMinpoly (pull D T) = rankLeMinpoly T ∧
     morGt (pull D T) = morGt T * matrixInProof_4 D ∧ ssImpl (pull D T) = (matrixInProof_12 (matrixInProof_4 D))ᵀ * ssImpl T * matrixInProof_12 (matrixInProof_4 D) :=
   have h := (maxLeMaxRightMap g r').2.1 (rankLeMinpoly T) hT.2 (morGt T * matrixInProof_4 D) _ (isSymmInProof (matrixInProof_12 (matrixInProof_4 D)) ((maxLeMaxRightMap g r).1 T hT).2.1)
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
-theorem matrixIdentity_558 (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ detEqUniv g r) : ∃ v S, grImpl T = analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) v S ∧
+theorem matrixIdentity_558 (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ upperLeftSiegelDomain g r) : ∃ v S, grImpl T = analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) v S ∧
     grImpl (pull D T) = analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) (v * matrixInProof_12 (matrixInProof_4 D)) ((matrixInProof_12 (matrixInProof_4 D))ᵀ * S * matrixInProof_12 (matrixInProof_4 D)) := by
   obtain ⟨a0, a1, a2, a3⟩ := pullEqMorGt D maxLeMaxRightMap hT
   refine ⟨_, _, (modelInProof g r T hT).2.2.1, ?_⟩
@@ -120,7 +120,7 @@ theorem normalizerBound_2 (hp : ∀ A ∈ 𝔩, LowLieCondition A) (hp' : ∀ A 
     obtain ⟨c', a', v', S', h2, rfl⟩ := (mulIff_16 D m1 hp).1 hB
     obtain ⟨z, e1, e2⟩ := existsMulIdentityMatrix D m1 (c, a, v, S) (c', a', v', S') (isSymmInProof_4 m1 (hp' _ h1)).1 (isSymmInProof_4 m1 (hp _ h2)).1
     exact Set.mem_of_eq_of_mem e2.symm (mulMembership_85 D (Set.mem_of_eq_of_mem e1 ((𝔩.mem_normalizer_iff _).1 (h h1) _ h2)))
-theorem subDepIdentity_9 (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (hT : T ∈ detEqUniv g r) : subDep (pull D T) = natDegreeNeEval_2 D (subDep T) := by
+theorem subDepIdentity_9 (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (hT : T ∈ upperLeftSiegelDomain g r) : subDep (pull D T) = natDegreeNeEval_2 D (subDep T) := by
   obtain ⟨v, S, e1, e2⟩ := matrixIdentity_558 D maxLeMaxRightMap modelInProof hT
   obtain ⟨a1, a2, -⟩ := (sizeInProof g r).2.2 T hT
   obtain ⟨b1Impl, b2Impl, -⟩ := (sizeInProof g r').2.2 _ (pullEqMorGt D maxLeMaxRightMap hT).1
@@ -158,7 +158,7 @@ theorem pullInProof_16 (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof :
   obtain ⟨a1, -, -, a2, -⟩ := (sizeInProof g r).2.2 T h.1
   rw [((sizeInProof g r').2.2 _ (pullEqMorGt D maxLeMaxRightMap h.1).1).2.2.2.1 _ (mulIffAevalIffMem D m1 h.2.1), subDepIdentity_9 D m1 maxLeMaxRightMap modelInProof sizeInProof h.1]
   exact normalizerBound_2 D m1 h.2.1 a1.2.1 ((a2 _ h.2.1).1 h)
-theorem pullSubsetSubmoduleSubmodule (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ detEqUniv g r) : pull D '' submoduleSubmodule 𝔩 T ⊆ submoduleSubmodule (natDegreeNeEval_2 D 𝔩) (pull D T) := by
+theorem pullSubsetSubmoduleSubmodule (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ upperLeftSiegelDomain g r) : pull D '' submoduleSubmodule 𝔩 T ⊆ submoduleSubmodule (natDegreeNeEval_2 D 𝔩) (pull D T) := by
   rintro _ ⟨T', h, rfl⟩
   obtain ⟨v, S, e1, e2⟩ := matrixIdentity_558 D maxLeMaxRightMap modelInProof hT
   obtain ⟨v', S', e1', e2'⟩ := matrixIdentity_558 D maxLeMaxRightMap modelInProof h.1
@@ -168,7 +168,7 @@ theorem pullSubsetSubmoduleSubmodule (maxLeMaxRightMap : MorGtIsSymmCondition) (
   rw [e2, e2', existsAevalCompAevalApply _ _ _ _ _ _ _ _ m1, ← Matrix.sub_mul, ← Matrix.sub_mul, ← Matrix.mul_sub, comapAdjoinLeIffMem]
   exact mulMembership_85 D this
 
-theorem minpolyIdentityBound_8 (l1 : coefficientNormImpl) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (h : SubSubmoduleCondition 𝔩 T)
+theorem minpolyIdentityBound_8 (l1 : ComplexStructureFacts) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (h : SubSubmoduleCondition 𝔩 T)
     (hw : submatrixIdentity_2 g r ∈ subDep T) : submoduleSubmodule (natDegreeNeEval_2 D 𝔩) (pull D T) ⊆ pull D '' submoduleSubmodule 𝔩 T ∧ ∀ 𝔢 : Sub r, detNeAlgebraMap g 𝔢 ≤ 𝔩 →
       (∀ S ∈ 𝔢, Dᵀ * S * D = 0) → minpolyIdentity (natDegreeNeEval_2 D 𝔩) (pull D T) + Module.finrank ℚ 𝔢 ≤ minpolyIdentity 𝔩 T := by
   have hp := h.2.1
@@ -262,7 +262,7 @@ theorem mulMembershipMembership (prodEqMul : CharZeroSymplecticGroupCondition) (
   simp only [inv_one, Matrix.one_mul, Matrix.mul_one, ← Matrix.mul_assoc a, mulIdentity_1026, Matrix.mul_sub, Matrix.sub_mul,
     Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul]
 theorem pullEqMulMembership (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (b : subringInProof_9 g r ℚ) {s : subalgebraInProof_3 r ℚ} (hs : s.IsSymm)
-    (hT : T ∈ detEqUniv g r) : pull D (castToBlocks (mulMembership 1 b s) T) = castToBlocks (mulMembership 1 (b * D) (Dᵀ * s * D)) (pull D T) := by
+    (hT : T ∈ upperLeftSiegelDomain g r) : pull D (castToBlocks (mulMembership 1 b s) T) = castToBlocks (mulMembership 1 (b * D) (Dᵀ * s * D)) (pull D T) := by
   obtain ⟨c0, c1, c2, c3Impl⟩ := pullEqMorGt D maxLeMaxRightMap hT
   obtain ⟨a1, a2, a3⟩ := injectivePolynomial l2Impl m1 maxLeMaxRightMap hT b hs
   obtain ⟨b1Impl, b2Impl, b3Impl⟩ := injectivePolynomial l2Impl m1 maxLeMaxRightMap c0 (b * D) (isSymmInProof D hs)
@@ -272,7 +272,7 @@ theorem pullEqMulMembership (l2Impl : TendstoFilterCondition) (prodEqMul : CharZ
     Matrix.mul_add, Matrix.add_mul _ _ (matrixInProof_12 _)]
   rfl
 omit m1 in
-theorem cellsHCring (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition)
+theorem cellsHCring (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition)
     (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) : MatrixPullCondition := by
   refine fun g r r' D => ⟨fun T hT => ?_, fun 𝔩 hp A => mulIff_16 D m1 hp⟩
   have e := ((maxLeMaxRightMap g r).1 T hT).1

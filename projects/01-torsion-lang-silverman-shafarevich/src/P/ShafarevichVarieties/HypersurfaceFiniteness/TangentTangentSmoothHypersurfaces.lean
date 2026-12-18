@@ -55,10 +55,10 @@ structure TangentTangentSmoothHypersurfaces : Prop where
   glue : MaxCandidateOrderCondition
   flowInProof_2 : NumberFieldHeightOneSpectrum_3
   trueGt : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldExpCondition → NumberFieldMvPolynomialCondition_11 → ValuationSubringMvPolynomial_5 → AddSubmonoidIsHomogeneousCondition_4 → PrimeCharPCondition → NumberFieldFinrankCondition_60 → MatrixMvPolynomialMatrixZeroLocus → NumberFieldFinrankCondition_6
-  szpiroCountSzpiroConjectureSharp : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldExpCondition → NumberFieldFinrankCondition_6 → ComputableNumberFieldCondition_2
-  szpiroCountSzpiroConjectureSharp_2 : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldMvPolynomialCondition_11 → ValuationSubringMvPolynomial_5 → AddSubmonoidIsHomogeneousCondition_4 → MatrixIsSymmHermiteHermiteData → NumberFieldFinrankCondition_6 → ComputableMvPolynomialCondition
+  exists_gl_logHeight_coeff_le : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldExpCondition → NumberFieldFinrankCondition_6 → ComputableNumberFieldCondition_2
+  exists_gl_int_abs_coeff_le : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldMvPolynomialCondition_11 → ValuationSubringMvPolynomial_5 → AddSubmonoidIsHomogeneousCondition_4 → MatrixIsSymmHermiteHermiteData → NumberFieldFinrankCondition_6 → ComputableMvPolynomialCondition
   finiteness : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldMvPolynomialCondition_11 → ValuationSubringMvPolynomial_5 → NumberFieldHeightOneSpectrum_3 → NumberFieldFinrankCondition_6 → MatrixHcritCondition
-  szpiroConjectureSharpOverField : SmoothHypersurfacesCondition → MvPolynomialIsHomogeneousCondition_3 → ValuationSubringMvPolynomial_4 → CharZeroValuationSubringCondition → NumberFieldExpCondition → MaxCandidateOrderCondition → NumberFieldFinrankCondition_6 → SzpiroImpl
+  szpiro : SmoothHypersurfacesCondition → MvPolynomialIsHomogeneousCondition_3 → ValuationSubringMvPolynomial_4 → CharZeroValuationSubringCondition → NumberFieldExpCondition → MaxCandidateOrderCondition → NumberFieldFinrankCondition_6 → SzpiroImpl
   smoothHypersurfacesQuantitative : SzpiroImpl → NumberFieldHeightOneSpectrum_2
 
 theorem matrixRadicalArrGt (hm : ProjectiveVarietiesCondition_4) (l : TangentTangentSmoothHypersurfaces) (x : SmoothHypersurfacesSubmoduleChart) : MvPolynomialIsHomogeneousCondition_6 :=
@@ -81,8 +81,8 @@ theorem hyperbolicGtAck (hm : ProjectiveVarietiesCondition_4) (l : TangentTangen
   have ta := l.resHuHcard l.globalInProof_3 constantCoeffEqAdd l.smoothHypersurfaces_5
   have measureInProof_2 := l.trueGt constantCoeffEqAdd l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 ta (l.hMap_144 constantCoeffEqAdd) (l.hMap_135 constantCoeffEqAdd)
     (l.algebraicIndependentGtIdeal l.smoothHypersurfaces_5 (l.dualBasis l.reduced) (l.traceDual l.smoothHypersurfaces_5) l.flowInProof_3) l.smoothHypersurfaces_9 ge
-  have sz := l.szpiroConjectureSharpOverField l.globalInProof_3 constantCoeffEqAdd gi l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 l.glue measureInProof_2
-  ⟨l.finiteness constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) l.flowInProof_2 measureInProof_2, l.szpiroCountSzpiroConjectureSharp constantCoeffEqAdd l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 measureInProof_2,
-    l.szpiroCountSzpiroConjectureSharp_2 constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) (l.hMap_135 constantCoeffEqAdd) l.reduced measureInProof_2, sz, l.smoothHypersurfacesQuantitative sz⟩
+  have sz := l.szpiro l.globalInProof_3 constantCoeffEqAdd gi l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 l.glue measureInProof_2
+  ⟨l.finiteness constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) l.flowInProof_2 measureInProof_2, l.exists_gl_logHeight_coeff_le constantCoeffEqAdd l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 measureInProof_2,
+    l.exists_gl_int_abs_coeff_le constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) (l.hMap_135 constantCoeffEqAdd) l.reduced measureInProof_2, sz, l.smoothHypersurfacesQuantitative sz⟩
 
 end SmoothHypersurfaces

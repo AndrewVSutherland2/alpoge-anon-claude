@@ -172,13 +172,13 @@ theorem existsCardFactorial_2 (V : ValuationSubring k) (r : V →+* cardFactoria
           change frameCondition_5 ρ f ≠ 0 at h
           rw [mulIdentity_1521 ρ f b hb hfb] at h
           have ha : ρ ⟨_, hfb⟩ ≠ 0 := fun h' => h (by rw [h', zero_div])
-          have rEqZero : (f : L) ≠ 0 := fun h' => ha (by
+          have argumentInProof_438 : (f : L) ≠ 0 := fun h' => ha (by
             rw [show (⟨_, hfb⟩ : A) = 0 from Subtype.ext (by simp [h']), map_zero])
           have hinv : (f : L)⁻¹ ∈ W := ⟨⟨_, hfb⟩, ha, by
             rw [show (f : L)⁻¹ * (((⟨_, hfb⟩ : A)) : L) = b by
-              simp only; rw [← mul_assoc, inv_mul_cancel₀ rEqZero, one_mul]]
+              simp only; rw [← mul_assoc, inv_mul_cancel₀ argumentInProof_438, one_mul]]
             exact b.2⟩
-          exact hu (isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ rEqZero)⟩)
+          exact hu (isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ argumentInProof_438)⟩)
       surjectiveInteger := by
         intro y
         obtain ⟨x, rfl⟩ := hr y

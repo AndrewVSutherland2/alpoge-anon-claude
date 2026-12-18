@@ -75,7 +75,7 @@ theorem leTransMulNonneg : MvPolynomialCardCondition_23 := by
   have h3 : (1 : ℝ) ≤ Real.exp (J / Q) := Real.one_le_exp (div_nonneg hJImpl (Nat.cast_nonneg Q))
   have hM1 : 1 ≤ ((k : ℝ) + 1) ^ k * ((B : ℝ) + 1) ^ k * Real.exp (J / Q) :=
     one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le h1 h2) h3
-  have differentiableOnEqExp : intLogHeight (eval (fun m => (x m : ℤ)) F) ≤
+  have argumentInProof_397 : intLogHeight (eval (fun m => (x m : ℤ)) F) ≤
       Real.log (((k : ℝ) + 1) ^ k * ((B : ℝ) + 1) ^ k * Real.exp (J / Q)) := by
     unfold intLogHeight
     exact Real.log_le_log (lt_of_lt_of_le one_pos (le_max_left _ _)) (max_le hM1 hvImpl)
@@ -83,7 +83,7 @@ theorem leTransMulNonneg : MvPolynomialCardCondition_23 := by
   have n2Impl : ((B : ℝ) + 1) ^ k ≠ 0 := by positivity
   have hNeInProof_7 : ((k : ℝ) + 1) ^ k * ((B : ℝ) + 1) ^ k ≠ 0 := mul_ne_zero n1 n2Impl
   have toNNRealSubmodule : Real.exp (J / Q) ≠ 0 := (Real.exp_pos _).ne'
-  rw [Real.log_mul hNeInProof_7 toNNRealSubmodule, Real.log_mul n1 n2Impl, Real.log_pow, Real.log_pow, Real.log_exp] at differentiableOnEqExp
+  rw [Real.log_mul hNeInProof_7 toNNRealSubmodule, Real.log_mul n1 n2Impl, Real.log_pow, Real.log_pow, Real.log_exp] at argumentInProof_397
   have powBoundInProof_3 : ((B : ℝ) + 2) ≠ 0 := by positivity
   have addLePow : ((k : ℝ) + 1) ≠ 0 := by positivity
   rw [Real.log_mul powBoundInProof_3 addLePow]

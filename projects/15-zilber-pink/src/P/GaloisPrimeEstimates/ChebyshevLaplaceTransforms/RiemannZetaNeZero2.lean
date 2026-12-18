@@ -31,7 +31,7 @@ theorem riemannZetaNeZero_3 {δ : ℝ} (hδ : 0 < δ) (hLe_2 : δ ≤ 1 / 2)
       norm_num at hw
     have h1 := hAB (w - 1) (by simp only [Complex.sub_re, Complex.one_re]; linarith)
       (by simp only [Complex.sub_re, Complex.one_re]; linarith)
-    simp only [riemannZetaInProof, derivRiemannZeta, sub_add_cancel, hw1, ↓reduceIte] at h1
+    simp only [shiftedNegLogDerivZetaRemainder, regularizedNegLogDerivZeta, sub_add_cancel, hw1, ↓reduceIte] at h1
     rw [div_eq_iff hw0] at h1
     have h2 : -deriv riemannZeta w / riemannZeta w = V w := by
       simp only [hV]
@@ -45,9 +45,9 @@ theorem riemannZetaNeZero_3 {δ : ℝ} (hδ : 0 < δ) (hLe_2 : δ ≤ 1 / 2)
         (hB (w - 1) ⟨by simp only [Complex.sub_re, Complex.one_re]; linarith,
           by simp only [Complex.sub_re, Complex.one_re]; linarith⟩)
         (analyticAt_id.sub analyticAt_const)
-    have hEvalEqZero : AnalyticAt ℂ g w := hg w (by simp only [Set.mem_ofPred_eq]; linarith)
+    have argumentInProof_411 : AnalyticAt ℂ g w := hg w (by simp only [Set.mem_ofPred_eq]; linarith)
     exact (((((analyticAt_id.pow 2).mul hLogBound_49).add analyticAt_id).add analyticAt_const).add
-      (analyticAt_const.div (analyticAt_id.sub analyticAt_const) (sub_ne_zero.mpr hw1))).add hEvalEqZero
+      (analyticAt_const.div (analyticAt_id.sub analyticAt_const) (sub_ne_zero.mpr hw1))).add argumentInProof_411
   have hcaseImpl : ∀ U : Set ℂ, Convex ℝ U → IsOpen U →
       (∀ w ∈ U, 1 - δ < w.re ∧ w.re < 2 ∧ w ≠ 1) →
       ∀ z₀ ∈ U, 1 < z₀.re → ρ ∈ U → False := by

@@ -98,18 +98,18 @@ theorem valuationIdentityIdentity_54 {ψ : F →ₐ[ℚ] L} {w : PrImpl L} {q : 
   have hValuationEqZeroLtIff_4 : P.valuation F π ≠ 0 := by
     rw [hπ]
     exact WithZero.exp_ne_zero
-  have hValueNeZero : π ≠ 0 := (Valuation.ne_zero_iff _).1 hValuationEqZeroLtIff_4
-  have hMapNeZeroIffDistinct_2 : ψ π ≠ 0 := (map_ne_zero_iff ψ ψ.toRingHom.injective).2 hValueNeZero
+  have argumentInProof_428 : π ≠ 0 := (Valuation.ne_zero_iff _).1 hValuationEqZeroLtIff_4
+  have hMapNeZeroIffDistinct_2 : ψ π ≠ 0 := (map_ne_zero_iff ψ ψ.toRingHom.injective).2 argumentInProof_428
   have key : ∀ z : F, z ≠ 0 → valuationIdentity w (ψ z) = valuationIdentity P z * valuationIdentity w (ψ π) := by
     intro z hz
     have hValuationEqOne_3 : P.valuation F z ≠ 0 := (Valuation.ne_zero_iff _).2 hz
-    have hu : z / π ^ valuationIdentity P z ≠ 0 := div_ne_zero hz (zpow_ne_zero _ hValueNeZero)
-    have differentiableOnEqExp : WithZero.log (P.valuation F (z / π ^ valuationIdentity P z)) = 0 := by
+    have hu : z / π ^ valuationIdentity P z ≠ 0 := div_ne_zero hz (zpow_ne_zero _ argumentInProof_428)
+    have argumentInProof_397 : WithZero.log (P.valuation F (z / π ^ valuationIdentity P z)) = 0 := by
       rw [map_div₀, map_zpow₀, WithZero.log_div hValuationEqOne_3 (zpow_ne_zero _ hValuationEqZeroLtIff_4), WithZero.log_zpow, hπ,
         WithZero.log_exp]
       simp [valuationIdentity]
     have hAsIdealIff : P.valuation F (z / π ^ valuationIdentity P z) = 1 := by
-      rw [← WithZero.exp_log ((Valuation.ne_zero_iff (P.valuation F)).2 hu), differentiableOnEqExp, WithZero.exp_zero]
+      rw [← WithZero.exp_log ((Valuation.ne_zero_iff (P.valuation F)).2 hu), argumentInProof_397, WithZero.exp_zero]
     have hwu := (MapRingEquivApplyMapRingHomApplyTheory.valuationIff_13 hP hu).1 hAsIdealIff
     have hwz : w.valuation L (ψ z) ≠ 0 :=
       (Valuation.ne_zero_iff _).2 ((map_ne_zero_iff ψ ψ.toRingHom.injective).2 hz)
@@ -196,9 +196,9 @@ theorem oneLtFinrankPos : ArithmeticVariantsCondition_30 := by
       exact max_eq_right (Real.one_le_rpow hq.le (Nat.cast_nonneg _))
     rw [hmax] at h1
     have hK : 0 < 4 * (d : ℝ) * 4 ^ d := by positivity
-    have differentiableOnEqExp := Real.logb_le_logb_of_le hq pc h1
+    have argumentInProof_397 := Real.logb_le_logb_of_le hq pc h1
     rw [Real.logb_mul (by positivity) (lt_min pa pb).ne', Real.logb_pow, Real.logb_mul hK.ne' (by positivity),
-      Real.logb_rpow hq0Impl hq.ne'] at differentiableOnEqExp
+      Real.logb_rpow hq0Impl hq.ne'] at argumentInProof_397
     nlinarith
   · obtain ⟨hle, -⟩ := h2 q hw.1 hDLtQ logHeightLeNum
     have := Real.logb_le_logb_of_le hq pc hle

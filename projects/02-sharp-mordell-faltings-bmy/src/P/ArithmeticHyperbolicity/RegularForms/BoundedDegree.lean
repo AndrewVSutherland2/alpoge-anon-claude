@@ -30,7 +30,7 @@ variable [Algebra ℂ K]
 theorem consMembership (hquotInProof : UnitIsUnitPosEuclideanDomainData) (hconsInProof : DerivationConsCondition) (hconsInProof_2 : CharZeroValuationSubringCondition_26) (hclosedInProof_4 : DepSubalgebraEndDegreeDepData)
     {p t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K)
     (hclosed : ∀ p', p = p' + 1 → DerivationModelCondition_2 p') (htrImpl : HasTrdeg ℂ K (p + 1))
-    (differentiableOnEqExp : ValuationSubringAlgebraMapCondition_2 (natDegreeIdentity ℂ c y)) (X : Model ℂ K) (O : ValuationSubring K)
+    (argumentInProof_397 : ValuationSubringAlgebraMapCondition_2 (natDegreeIdentity ℂ c y)) (X : Model ℂ K) (O : ValuationSubring K)
     (hO : LocalRingCondition X O) (D : Fin (p + 1) → Derivation ℂ K K) (z : Fin (p + 1) → K)
     (hD : DetIdentityCondition D z) (hzO : ∀ l, z l ∈ O) (hMem_2 : ∀ a, ∀ w ∈ O, D a w ∈ O)
     (hT : (∀ i, O.valuation (z i) = 1) → (∀ a, c a ∈ O) ∧ ∀ a j, y a j ∈ O) :
@@ -54,16 +54,16 @@ theorem consMembership (hquotInProof : UnitIsUnitPosEuclideanDomainData) (hconsI
   have hilt : O.valuation (z i) < 1 :=
     lt_of_le_of_ne ((O.valuation_le_one_iff _).mpr (hzO i)) hi
   have hDi : D i (z i) = 1 := by simpa using hD.1 i i
-  have hValueNeZero : π ≠ 0 := hπ.1.1
+  have argumentInProof_428 : π ≠ 0 := hπ.1.1
   have hOMembership : π ∈ O := (O.valuation_le_one_iff _).mp ((hπ.1.2 π).mpr le_rfl).le
   have hWithZeroIdentity_3 : O.valuation π < 1 := (hπ.1.2 π).mpr le_rfl
   have heq : O.valuation (z i) = O.valuation π := by
     refine le_antisymm ((hπ.1.2 _).mp hilt) (not_lt.mp fun hlt => ?_)
     have hvw : O.valuation (z i / π) < 1 := by
-      rw [map_div₀, div_lt_one₀ (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hValueNeZero))]
+      rw [map_div₀, div_lt_one₀ (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr argumentInProof_428))]
       exact hlt
     have hwO : z i / π ∈ O := (O.valuation_le_one_iff _).mp hvw.le
-    have hzi : z i = π * (z i / π) := by rw [mul_div_cancel₀ _ hValueNeZero]
+    have hzi : z i = π * (z i / π) := by rw [mul_div_cancel₀ _ argumentInProof_428]
     have hlt1 : O.valuation (D i (z i)) < 1 := by
       rw [hzi, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
       exact Valuation.map_add_lt _ (valuationLtOne_17 O hWithZeroIdentity_3 (hMem_2 i _ hwO))
@@ -74,7 +74,7 @@ theorem consMembership (hquotInProof : UnitIsUnitPosEuclideanDomainData) (hconsI
     refine ⟨⟨fun h0 => by simp [h0] at hDi, fun a => ?_⟩, fun a ha => ?_⟩
     · rw [heq]; exact hπ.1.2 a
     · rw [heq]; exact hπ.2 a ha
-  obtain ⟨hfi, hfl⟩ := hconsInProof_2 ℂ K p t O D z c y i hD hMem_2 hdisc (differentiableOnEqExp O hconst)
+  obtain ⟨hfi, hfl⟩ := hconsInProof_2 ℂ K p t O D z c y i hD hMem_2 hdisc (argumentInProof_397 O hconst)
   have hprodImpl : ∀ l, consInProof_2 D c y (z l) * ∏ k ∈ Finset.univ.erase l, z k ∈ O := by
     intro l
     by_cases hl : l = i
@@ -88,12 +88,12 @@ theorem consMembership (hquotInProof : UnitIsUnitPosEuclideanDomainData) (hconsI
   · rw [← hconsInProof ℂ K 0 t D z c y hD]
     refine sum_mem fun l _ => hMem_2 l _ ?_
     rw [Subsingleton.elim (α := Fin 1) l i]; exact hfi
-  · exact hclosedInProof_4 K X p' t O D z c y i (hclosed p' rfl) htrImpl hO hD hzO hMem_2 hdisc.1 differentiableOnEqExp
+  · exact hclosedInProof_4 K X p' t O D z c y i (hclosed p' rfl) htrImpl hO hD hzO hMem_2 hdisc.1 argumentInProof_397
 
 end boundedDegree_27
 
 theorem boundedDegree_27 : BoundedDegreeCondition_4 := by
-  intro hMon hquotInProof tprodInProof finrankInProof_22 hconsInProof hconsInProof_2 hclosedInProof_4 K _ _ p t c y hclosed hmodImpl htrImpl differentiableOnEqExp
+  intro hMon hquotInProof tprodInProof finrankInProof_22 hconsInProof hconsInProof_2 hclosedInProof_4 K _ _ p t c y hclosed hmodImpl htrImpl argumentInProof_397
   classical
   obtain ⟨X, hX, hXm⟩ := hMon ℂ K (p + 1)
     (Finset.univ.image c ∪ Finset.univ.image fun algebraicIndependentElim : Fin t × Fin p => y algebraicIndependentElim.1 algebraicIndependentElim.2) hmodImpl htrImpl
@@ -105,7 +105,7 @@ theorem boundedDegree_27 : BoundedDegreeCondition_4 := by
       srcStrictBound D c y ∈ O ∧ ∀ l, consInProof_2 D c y (z l) * ∏ i ∈ Finset.univ.erase l, z i ∈ O := by
     intro O r hO hr hOeq
     have hsub : X.localRingImpl b q ⊆ O := by rw [hOeq]; exact localRingInclusion hr
-    refine boundedDegree_27.consMembership hquotInProof hconsInProof hconsInProof_2 hclosedInProof_4 c y hclosed htrImpl differentiableOnEqExp X O
+    refine boundedDegree_27.consMembership hquotInProof hconsInProof hconsInProof_2 hclosedInProof_4 c y hclosed htrImpl argumentInProof_397 X O
       ⟨hO, b, r, hOeq⟩ D z hD (fun l => hsub (hz l)) (fun a w hw => ?_) (fun h => ?_)
     · have hw' : w ∈ (O : Set K) := hw
       rw [hOeq] at hw'

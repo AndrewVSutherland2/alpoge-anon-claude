@@ -209,7 +209,7 @@ theorem hprimInProof_3 : CorollariesCondition_75 := by
     have hMvPolynomialIdentity_80 : ((MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y)).leadingCoeff =
         MvPolynomial.eval y (MvPolynomial.finSuccEquiv ℤ n F₁).leadingCoeff :=
       leadingCoeff_map_of_leadingCoeff_ne_zero _ hlc
-    have rEqZero : (MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y) ≠ 0 := by
+    have argumentInProof_438 : (MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y) ≠ 0 := by
       intro h
       rw [h, leadingCoeff_zero] at hMvPolynomialIdentity_80
       exact hlc hMvPolynomialIdentity_80.symm
@@ -257,7 +257,7 @@ theorem hprimInProof_3 : CorollariesCondition_75 := by
     have key := h₀' (X + 1) (by linarith)
       ((MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y))
       (U.map (MvPolynomial.eval y)) (V.map (MvPolynomial.eval y)) (MvPolynomial.eval y D)
-      (a 0 - 1) H rEqZero natDegree_map_le
+      (a 0 - 1) H argumentInProof_438 natDegree_map_le
       (fun i => by
         rw [Polynomial.coeff_map, Real.rpow_natCast]
         exact hcoeff (X + 1) (by linarith) y distInProof_15 i)

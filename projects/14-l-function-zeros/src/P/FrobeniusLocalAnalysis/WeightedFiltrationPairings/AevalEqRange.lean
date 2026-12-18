@@ -60,7 +60,7 @@ theorem univIdentity_55 {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIde
 
 end PowMulCardInsertOfNotMemTheory
 
-theorem distBoundBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem distBoundBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ w w' : Fin F.M → ℝ≥0, w ≤ 1 → w' ≤ 1 →
       (∑ j, (w j : ℝ) * w' j) * F.distBound_5 ^ 2 - (E.Z ^ k)⁻¹ ≤ conePairing (F.CastCharZeroIntegerData w) (F.CastCharZeroIntegerData w') := by
   intro κ k
@@ -116,7 +116,7 @@ theorem distBoundBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditi
       ≤ (∑ j, (w j : ℝ) * w' j) * F.distBound_5 ^ 2 - F.M * (F.M * e) := by linarith
     _ ≤ conePairing (F.CastCharZeroIntegerData w) (F.CastCharZeroIntegerData w') := hs2Impl.trans hcol
 
-theorem powLeDistBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem powLeDistBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ w : Fin F.M → ℝ≥0, w ≤ 1 → radius (F.CastCharZeroIntegerData w) ^ 2 ≤ (∑ j, (w j : ℝ) ^ 2) * F.distBound_5 ^ 2 + (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨c₁, h₁⟩ := matrixIdentity_377 hH κ (k + 1 + κ)
@@ -157,7 +157,7 @@ theorem powLeDistBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
   rw [Finset.card_univ, Fintype.card_fin, ← Finset.sum_mul] at key
   exact key.trans (by linarith)
 
-theorem distGe_5 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem distGe_5 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ w : Fin F.M → ℝ≥0, w ≤ 1 →
       dist (E.S.polynomialIdentity (F.CastCharZeroIntegerData w)) (boxSum Finset.univ fun j => w j • E.S.polynomialIdentity (F.matrixInProof_23 j)) ≤ (E.Z ^ k)⁻¹ := by
   intro κ k

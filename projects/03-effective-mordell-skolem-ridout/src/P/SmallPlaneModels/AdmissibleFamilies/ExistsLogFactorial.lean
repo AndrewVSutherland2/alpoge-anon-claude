@@ -108,7 +108,7 @@ private theorem existsTendstoGtComputableGt_3 {J : ℝ} (he : X.SubmoduleReducti
     rw [hscImpl, one_smul]
     rcases c' with i' | _ | _
     · exact (FrameFrameHeightOneSpectrumTrivData.tailGtIff.1 ((hf i'.1).mem i'.2) l).2 _ (by rw [hat]; rfl)
-    · exact hW.yMemAbcAndLogarithmicRadicalBound
+    · exact hW.yMemIntegralClosureAtPlace
     · exact C.inlMemFieldIdentity he hl (l := l)
   obtain ⟨N, hN1, hNM⟩ := C.mulIdentity_424 hSubsetAdjoinIdentity_2 t (sc := t.evalIff A tendstoGt_10 computableGt_4)
     (fun a => by rw [hscImpl]; exact one_ne_zero) (M := M) (by

@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.PrimcodableAlgebraicNumbersCondition
-import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.TowerConst
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.DiscrBoundConst
 
 namespace ExplicitAbelianVarieties
 

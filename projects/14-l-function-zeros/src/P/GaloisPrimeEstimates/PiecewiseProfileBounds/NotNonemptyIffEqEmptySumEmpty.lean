@@ -3,14 +3,14 @@ public import P.GaloisPrimeEstimates.PiecewiseProfileBounds.SubmoduleZModConditi
 public import P.GaloisPrimeEstimates.ProfileRealization.FamilyConditionDrop
 public import P.GaloisPrimeEstimates.ProfileRealization.Reindex3
 public import P.GaloisPrimeEstimates.PiecewiseProfileBounds.ToFunInl
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ZeroFreeHalfPlane.Field
 namespace LocHeadConsTheory
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -106,4 +106,4 @@ theorem notNonemptyIffEqEmptySumEmpty_2 (w : PairMemDomUpperData L) {ω : TotalD
   exact PairMemDomUpperData.hXConj hPrimesGt hω hX hdrop
 
 end LocHeadConsTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

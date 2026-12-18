@@ -77,7 +77,7 @@ theorem primeCondition_11 : PrimeCondition_35 := by
     refine (Z.mem_lift _ _).2 fun I => ?_
     have coeff := (Z.mem_lift S y).1 hy I
     change (fun _ : Unit => Z.rep ((a.G.π d).1 (y ())) I) ∈ S.1
-    rw [ha.matrixMembership, ProbabilityTheoryRepMemTheory.statementEqProofTypeMemOfPredEqEq]
+    rw [ha.matrixMembership, ProbabilityTheoryRepMemTheory.linearMapProj_apply_eq_repMem]
     exact sBound_13 w.G hS _ ⟨_, coeff, rfl⟩
   · exact (ha.liftBound bound d).trans
       (mono (w.G.sBoundSubLe fun h hh _ β => ⟨(hh β).1.trans (Nat.le_add_right _ _), (hh β).2⟩))

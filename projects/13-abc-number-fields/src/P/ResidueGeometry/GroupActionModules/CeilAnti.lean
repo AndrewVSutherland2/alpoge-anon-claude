@@ -1,6 +1,6 @@
 module
 
-public import P.CellFunctionalCalculus.CellStabilisers.CellStab
+public import P.CellFunctionalCalculus.CellStabilisers.OppositeFiltrationPair
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Cone
 public import P.Framework.PointHyperplaneModels.SL2Representations.SubBound
 import P.CellFunctionalCalculus.FrobeniusLimitApproximation.MvPolynomialIdentity
@@ -13,9 +13,9 @@ open scoped NNReal ENNReal BigOperators
 noncomputable section
 namespace ArithmeticProofFramework.PrimePowerModules
 open RadialMetricAction ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.BinaryForms
-variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition M} {y : M.F}
+variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair M} {y : M.F}
 
-def ceilInProof (N : MatrixZModCondition M) (y : M.F) (s : OnePoint (PrimeFieldClosure p)) : M.F := frobeniusLimit p (onePointZMod_3 p) (onePointZMod_8 N.up y N.totalDegreeIffEval) s
+def ceilInProof (N : OppositeFiltrationPair M) (y : M.F) (s : OnePoint (PrimeFieldClosure p)) : M.F := frobeniusLimit p (onePointZMod_3 p) (onePointZMod_8 N.up y N.down) s
 
 variable (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure {a} = 0) (fix : ceilInProof N y (1 : PrimeFieldClosure p) = y)
 include aevalIdentityEqZero_2 fix
@@ -23,21 +23,21 @@ include aevalIdentityEqZero_2 fix
 theorem stepBoundInProof_2 (j i : ℕ) :
     LocSubmoduleCondition_2 (N.instMulIdentityCard fun a => stabInProof_2 (PrimeFieldClosure p) (-1) (-1) i (coeffFinsuppMeasurableId p j a)) y y (i / (p : ℝ) ^ j) := fun β => by
   obtain ⟨G, -, fn, ge, lt⟩ := N.existsStepStab (Fact.out : p.Prime).ne_zero j
-  have compl := fun a => FiniteMassSubmoduleSystem.isComplStep N.topInProof (aevalIdentityEqZero_2 a)
-  have nonnegativeLtOne : ∀ l : ℤ, G.valuationStrictBound_2 l = N.totalDegreeIffEval.step (-(l / (p : ℝ) ^ j)) := fun l => by
-    refine FiniteMassSubmoduleSystem.aEqB_4 ((lt l).trans_le (iSup₂_le fun b hb => N.totalDegreeIffEval.anti (le_of_lt hb))) ?_
+  have compl := fun a => FiniteMassSubmoduleSystem.isComplStep N.isOpposite (aevalIdentityEqZero_2 a)
+  have nonnegativeLtOne : ∀ l : ℤ, G.valuationStrictBound_2 l = N.down.step (-(l / (p : ℝ) ^ j)) := fun l => by
+    refine FiniteMassSubmoduleSystem.aEqB_4 ((lt l).trans_le (iSup₂_le fun b hb => N.down.anti (le_of_lt hb))) ?_
     linarith [FiniteMassSubmoduleSystem.addIdentity_64 (compl (l / (p : ℝ) ^ j)), FiniteMassSubmoduleSystem.addIdentity_64 (ge l ▸ G.isComplLinearMap l)]
-  let S : SubAddChooseEqTheory.SubringGenEvalCanData M := ⟨N.up, N.totalDegreeIffEval, y, G, 1 / p ^ j, compl, fun l => by rw [ge, mul_one_div],
+  let S : SubAddChooseEqTheory.SubringGenEvalCanData M := ⟨N.up, N.down, y, G, 1 / p ^ j, compl, fun l => by rw [ge, mul_one_div],
     fun l => by rw [nonnegativeLtOne, mul_one_div]⟩
   have fixed : ∀ e, S.DistCondition (1, 1) ((p : ℝ≥0) ^ e) := fun e T => by
-    have h := CeilSubOneCeilIntCastTheory.distBound_141 T.x₀ T.x₁ T.x' ((p : ℝ≥0) ^ e • N.up) ((p : ℝ≥0) ^ e • y) ((p : ℝ≥0) ^ e • N.totalDegreeIffEval)
+    have h := CeilSubOneCeilIntCastTheory.distBound_141 T.x₀ T.x₁ T.x' ((p : ℝ≥0) ^ e • N.up) ((p : ℝ≥0) ^ e • y) ((p : ℝ≥0) ^ e • N.down)
       (1 : PrimeFieldClosure p)
     rwa [CeilSubOneCeilIntCastTheory.subfieldOnePointEq, CeilSubOneCeilIntCastTheory.powEqSubfield, one_pow, show frobeniusLimit p _ _ _ = y from fix] at h
   rw [← fn, ← mul_one_div]
   exact S.stepBoundInProof_2 p rfl aevalIdentityEqZero_2 (v := (1, 1)) (by simp) fixed i β
 
 private theorem subfieldGe (D : ℕ) {t : (PrimeFieldClosure p)ˣ} (ht : t ≠ 1) :
-    CondSuccCondition ((p : ℝ≥0) ^ D • ceilInProof N y ((t : PrimeFieldClosure p) ^ p ^ D : PrimeFieldClosure p)) (subgroupSub (N.tor p D t)⁻¹ • (p : ℝ≥0) ^ D • y) 2 := by
+    ShiftClose ((p : ℝ≥0) ^ D • ceilInProof N y ((t : PrimeFieldClosure p) ^ p ^ D : PrimeFieldClosure p)) (subgroupSub (N.tor p D t)⁻¹ • (p : ℝ≥0) ^ D • y) 2 := by
   have hp := (Fact.out : p.Prime).ne_zero
   obtain ⟨G, -, fn, ge, lt⟩ := N.existsStepStab hp D
   have hΛ : (p : ℝ≥0) ^ D ≠ 0 := by positivity
@@ -81,17 +81,17 @@ private theorem subfieldGe (D : ℕ) {t : (PrimeFieldClosure p)ˣ} (ht : t ≠ 1
     · rw [step, hStepIdentity_10, sub_zero]
       exact anti _ (Int.le_ceil r)
     · rw [step, CeilSubOneCeilIntCastTheory.natAbsEqSub, lt]
-      refine iSup₂_le fun c hc => N.totalDegreeIffEval.anti (le_trans ?_ (le_of_lt hc))
+      refine iSup₂_le fun c hc => N.down.anti (le_trans ?_ (le_of_lt hc))
       rw [← neg_div, div_le_div_iff_of_pos_right pos]
       push_cast
       linarith [Int.le_ceil r]
 
 theorem subfieldTor (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
-    CondSuccCondition (ceilInProof N y ((t : PrimeFieldClosure p) ^ p ^ D : PrimeFieldClosure p)) (subgroupSub (N.tor p D t)⁻¹ • y) (3 / (p : ℝ) ^ D) := by
+    ShiftClose (ceilInProof N y ((t : PrimeFieldClosure p) ^ p ^ D : PrimeFieldClosure p)) (subgroupSub (N.tor p D t)⁻¹ • y) (3 / (p : ℝ) ^ D) := by
   have hp := (Fact.out : p.Prime).pos
   rcases eq_or_ne t 1 with rfl | ht
   · rw [map_one, inv_one, map_one, one_smul, Units.val_one, one_pow, fix]
-    exact CondSuccCondition.reflImpl y (by positivity)
+    exact ShiftClose.reflImpl y (by positivity)
   have hΛ : (p : ℝ≥0) ^ D ≠ 0 := by positivity
   have pos : (0 : ℝ) < p ^ D := by positivity
   have up : ∀ a : ℝ, a * p ^ D / ((p : ℝ≥0) ^ D : ℝ≥0) = a := fun a => by push_cast; field_simp

@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ResidueField
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExpIdentityMemToExt
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.CenteredBoxSumBound
 
 @[expose] public section
 
@@ -14,7 +14,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem expIdentityLeResidueIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem expIdentityLeResidueIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ → ∀ X₀ : MixedSampleSpace → expIdentity E.w.D F.q,
       IsUniformLocal (fun ω => (X₀ ω, fun k => F.elimInProof_4 k ω)) →
       E.S.b (E.ℛ.fractionRingAlgebraMap F.y F.q X₀) (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q X₀)) + E.S.b F.spanUniv_3 (E.mLeN_2 (spanUniv_13 F)) -

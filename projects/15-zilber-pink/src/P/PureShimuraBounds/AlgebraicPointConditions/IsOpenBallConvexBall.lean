@@ -81,7 +81,7 @@ theorem ballContinuousAt : PlaceMaxPrimeCondition := fun N μ _ Ω p o li deriva
         intro R l l'
         rcases le_or_gt R δ with q | q
         · exact B 0 (mem_closedBall_self tendstoGtAtTop.le) R q v hvImpl k
-        obtain ⟨w, hw, finsuppStrictBound⟩ := ih (R - δ) (by linarith) (by push_cast at l'; linarith)
+        obtain ⟨w, hw, argumentInProof_399⟩ := ih (R - δ) (by linarith) (by push_cast at l'; linarith)
         have s1 : ball (0 : ℂ) (R - δ) ⊆ ball 0 1 := ball_subset_ball (by linarith)
         choose z hz z0 using fun s : ball (0 : ℂ) (R - δ) => B s (ball_subset_closedBall (ball_subset_ball (by linarith) s.2)) δ
           le_rfl _ (hw.2 s s.2).1 (hw.2 s s.2).2
@@ -98,7 +98,7 @@ theorem ballContinuousAt : PlaceMaxPrimeCondition := fun N μ _ Ω p o li deriva
             ((E s ⟨m1, m⟩).trans (E s' ⟨prodEqMul, m⟩).symm) ht) fun t ht => by
           obtain ⟨s, a, b⟩ := exists_dist_lt_lt (x := t) (z := 0) d0 (sub_pos.2 q) (by rwa [sub_add_cancel])
           exact ⟨⟨s, b⟩, a⟩
-        exact ⟨x, hx, ((x0 ⟨0, mem_ball_self (sub_pos.2 q)⟩ 0 (mem_ball_self d0)).trans (z0 _)).trans finsuppStrictBound⟩
+        exact ⟨x, hx, ((x0 ⟨0, mem_ball_self (sub_pos.2 q)⟩ 0 (mem_ball_self d0)).trans (z0 _)).trans argumentInProof_399⟩
     obtain ⟨n, hn⟩ := exists_nat_ge (ρ / δ)
     exact I n ρ le_rfl ((div_le_iff₀ d0).1 hn)
   choose y hy y0Impl using A
@@ -131,11 +131,11 @@ theorem distIdentity_6 : IsAlgClosedCharZeroCondition_4 := fun N μ _ Ω f o val
         rw [deriv_const, Nat.cast_zero, zero_mul]; exact map_zero l⟩
     | succ j ih =>
       obtain ⟨y, y0Impl, y1Impl, y2, hRLeY⟩ := ih
-      obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := existsCastSubmatrix (fun t => f (t, y t)) (hf.comp (differentiableOn_id.prodMk y1Impl) fun t ht => ⟨ht, y2 t ht⟩)
+      obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := existsCastSubmatrix (fun t => f (t, y t)) (hf.comp (differentiableOn_id.prodMk y1Impl) fun t ht => ⟨ht, y2 t ht⟩)
         (fun t ht => (hc _ (y2 t ht)).2 t ht) v hvImpl ⟨1, one_ne_zero, by simp only [y0Impl, one_smul]⟩
-      refine ⟨w, finsuppStrictBound, w1Impl, fun t ht => (w2Impl t ht).1, ?_⟩
+      refine ⟨w, argumentInProof_399, w1Impl, fun t ht => (w2Impl t ht).1, ?_⟩
       have a := hasDerivAt_pi.1 (ch (hasDerivAt_id' 0) (y1Impl.hasDerivAt n) rfl y0Impl)
-      have b := hasDerivAt_pi.1 (ch (hasDerivAt_const 0 0) (w1Impl.hasDerivAt n) rfl finsuppStrictBound)
+      have b := hasDerivAt_pi.1 (ch (hasDerivAt_const 0 0) (w1Impl.hasDerivAt n) rfl argumentInProof_399)
       have c := (((a i).fun_mul (b m)).fun_sub ((a m).fun_mul (b i))).unique ((hasDerivAt_const (0 : ℂ) (0 : ℂ)).congr_of_eventuallyEq
         (eventually_of_mem n fun t ht => by
           obtain ⟨s, -, e⟩ := (w2Impl t ht).2
@@ -143,7 +143,7 @@ theorem distIdentity_6 : IsAlgClosedCharZeroCondition_4 := fun N μ _ Ω f o val
           rw [e, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
           ring))
       have e : l (1, deriv y 0) = l (1, 0) + l (0, deriv y 0) := by rw [← map_add, Prod.mk_add_mk, add_zero, zero_add]
-      simp only [y0Impl, finsuppStrictBound] at c
+      simp only [y0Impl, argumentInProof_399] at c
       rw [hl (1, deriv y 0)] at e
       rw [hl (0, deriv w 0), Nat.cast_succ]
       linear_combination hRLeY + e - c

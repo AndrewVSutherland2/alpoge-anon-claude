@@ -55,7 +55,7 @@ def ElimInrFrameCondition_2 : Prop := elimInr fun A B => ∀ g g' (Φ : frameInP
 def ElimInrFrameCondition_7 : Prop := elimInr fun A _ => ∀ g (Φ : frameInProof A g) X,
   Dual (G := A.toGrp) (H := A.toGrp) Φ.t Φ.t (Hom Φ.L Φ.L ⊤) → Sub Φ.L X → IsPrimitiveRootCondition Φ.L X → StableSubgroupImage X A
 def ElimInrFrameCondition_5 : Prop := elimInr fun {K} _ A _ => ∀ e g (Φ : frameInProof A g) (k : snocLast) (r : subgroupRingAut k →* DualCondition K) c X Y, MeasureSubgroupEquivCondition e r → StarRingEndContainsSpecialLinear c →
-  X ^ card (idealMvPowerSeries_2 g) ≤ Y → DimFinrankCondition (Φ.L.comapSubmodule r) c X → TorsionCM Y A
+  X ^ card (idealMvPowerSeries_2 g) ≤ Y → DimFinrankCondition (Φ.L.compHom r) c X → TorsionCM Y A
 def ElimInrFrameCondition_3 : Prop := elimInr fun A _ => ∀ (_ : frameInProof A A.dimension) X, TorsionCM X A → PGroupImageBound X A
 
 end TorsionPoints

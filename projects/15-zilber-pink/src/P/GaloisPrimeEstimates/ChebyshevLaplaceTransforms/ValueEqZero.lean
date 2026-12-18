@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.ChebyshevLaplaceTransforms.RiemannZeta
+public import P.GaloisPrimeEstimates.ChebyshevLaplaceTransforms.RegularizedNegLogDerivZeta
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ theorem ioiIdentity
       -deriv riemannZeta w / riemannZeta w - h w)
     {s : ℂ} (hs : 0 < s.re) :
     ∫ t in Ioi (0 : ℝ), (iocPrimeExp t : ℂ) * Complex.exp (-s * t) =
-      riemannZetaInProof h R s / s := by
+      shiftedNegLogDerivZetaRemainder h R s / s := by
   have hs0 : s ≠ 0 := by
     rintro rfl
     simp at hs
@@ -29,7 +29,7 @@ theorem ioiIdentity
   have hw : 1 < (s + 1).re := by
     simp only [Complex.add_re, Complex.one_re]
     linarith
-  rw [ioiEqPrimes_3 hs, primesEqAdd (R := R) hsum hw, riemannZetaInProof,
+  rw [ioiEqPrimes_3 hs, primesEqAdd (R := R) hsum hw, shiftedNegLogDerivZetaRemainder,
     add_sub_cancel_right]
   field_simp
   ring
@@ -37,11 +37,11 @@ theorem ioiIdentity
 theorem valueEqZero_1021
     (hsum : ∀ w : ℂ, 1 < w.re → ∑' p : Nat.Primes, (Real.log p : ℂ) * (p : ℂ) ^ (-w) =
       -deriv riemannZeta w / riemannZeta w - h w)
-    {σ : ℝ} (hσ : 0 < σ) : (riemannZetaInProof h R σ).im = 0 := by
+    {σ : ℝ} (hσ : 0 < σ) : (shiftedNegLogDerivZetaRemainder h R σ).im = 0 := by
   have hσ' : 0 < (σ : ℂ).re := by simpa using hσ
   have hs0 : (σ : ℂ) ≠ 0 := by exact_mod_cast hσ.ne'
   have heq := ioiIdentity (R := R) hsum hσ'
-  have hA : riemannZetaInProof h R σ =
+  have hA : shiftedNegLogDerivZetaRemainder h R σ =
       σ * ∫ t in Ioi (0 : ℝ), (iocPrimeExp t : ℂ) * Complex.exp (-(σ : ℂ) * t) := by
     rw [heq]
     field_simp
@@ -74,19 +74,19 @@ theorem valueEqZero_718 (hh : AnalyticOnNhd ℂ h {w : ℂ | 1 / 2 < w.re})
     (hR' : ∀ᶠ w in 𝓝[≠] (1 : ℂ), -deriv riemannZeta w / riemannZeta w = 1 / (w - 1) + R w)
     (hsum : ∀ w : ℂ, 1 < w.re → ∑' p : Nat.Primes, (Real.log p : ℂ) * (p : ℂ) ^ (-w) =
       -deriv riemannZeta w / riemannZeta w - h w) :
-    (riemannZetaInProof h R 0).im = 0 := by
+    (shiftedNegLogDerivZetaRemainder h R 0).im = 0 := by
   have hz : riemannZeta (0 + 1) ≠ 0 := by
     rw [zero_add]
     exact riemannZeta_ne_zero_of_one_le_re (by simp)
-  have hA : ContinuousAt (riemannZetaInProof h R) 0 :=
+  have hA : ContinuousAt (shiftedNegLogDerivZetaRemainder h R) 0 :=
     (analyticAtInProof_14 hh hR hR' (by norm_num) hz).continuousAt
   have h1 : Tendsto (fun σ : ℝ => (σ : ℂ)) (𝓝[>] 0) (𝓝 0) := by
     have := (Complex.continuous_ofReal.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
     simpa using this
-  have ht : Tendsto (fun σ : ℝ => (riemannZetaInProof h R σ).im) (𝓝[>] 0)
-      (𝓝 (riemannZetaInProof h R 0).im) :=
+  have ht : Tendsto (fun σ : ℝ => (shiftedNegLogDerivZetaRemainder h R σ).im) (𝓝[>] 0)
+      (𝓝 (shiftedNegLogDerivZetaRemainder h R 0).im) :=
     (Complex.continuous_im.tendsto _).comp (hA.tendsto.comp h1)
-  have h0 : Tendsto (fun σ : ℝ => (riemannZetaInProof h R σ).im) (𝓝[>] 0) (𝓝 0) :=
+  have h0 : Tendsto (fun σ : ℝ => (shiftedNegLogDerivZetaRemainder h R σ).im) (𝓝[>] 0) (𝓝 0) :=
     tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun σ hσ =>
       (valueEqZero_1021 (R := R) hsum hσ).symm)
   exact tendsto_nhds_unique ht h0

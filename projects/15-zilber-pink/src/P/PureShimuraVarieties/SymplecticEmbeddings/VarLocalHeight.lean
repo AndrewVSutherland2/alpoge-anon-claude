@@ -1,11 +1,11 @@
 import P.PureShimuraVarieties.SymplecticEmbeddings.MapLieDerivedSeries
-import P.PureShimuraVarieties.SymplecticEmbeddings.ProveClosedDistanceConstraints
+import P.PureShimuraVarieties.SymplecticEmbeddings.MemOfForallExistsEqModPow
 import P.PureShimuraVarieties.SymplecticEmbeddings.IsPrincipal
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+namespace PureShimura.MatrixLieAlgebras.subgroupInProof_3
 open Matrix Complex PureShimura.L PureShimura.SymplecticEmbeddings W
 open SiegelModularVarieties (matrixSymplecticGroup toR ofRealIdentity)
 open PadicPlaces (valuationSubringArithmeticAction)
@@ -74,13 +74,13 @@ theorem yEqZero_7 (h : y ∈ D.X) (t : ∀ b ∈ submoduleInProof_2 U, ad D.L �
   have m : isAdicCompleteIdeal (φ ∘ x) ∈ submoduleInProof_2 (D.cenImpl U) := submoduleMembership (cenIff.2 fun b o => by
     rw [← castHomIdentity_2, algebraMapIdentity_2, show Rat.castHom ℂ ∘ b = comapIdentity (isAdicCompleteIdeal b) from (comapIdentityEqCastHom b).symm, p _ (toCMemIntegralBound_2 o)]; exact funext fun _ => map_zero φ)
   refine (Rat.cast_eq_zero (α := ℝ).1 (congrFun (by_contra fun n => (matrixNeg h n).ne ?_ : isAdicCompleteIdeal (φ ∘ x) = 0) j)).trans (map_zero φ).symm
-  refine (submoduleIff (W := LinearMap.ker (dotProductBilin ℝ ℝ (isAdicCompleteIdeal (φ ∘ x)) ∘ₗ (isKillingDistinct D.L ℝ).mulVecLin))).2 (fun w o => ?_)
+  refine (submoduleIff (W := LinearMap.ker (dotProductBilin ℝ ℝ (isAdicCompleteIdeal (φ ∘ x)) ∘ₗ (killingMatrix D.L ℝ).mulVecLin))).2 (fun w o => ?_)
     (matrixEqAdd_8 (y := y) _ ▸ add_mem m (Submodule.smul_mem _ _ (k _ (k _ m))))
   have := congrArg (fun c => (φ c : ℝ)) ((traceIdentity _ _).trans (q _ fun b u => (mulVecDotProductEq _ _).trans (neg_eq_zero.2
     (integralBoundEqZero_4 (fun x a z b => cenIff.1 a z b) _ (toCMemIntegralBound_2 o) b u))))
-  change isAdicCompleteIdeal (φ ∘ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal w = 0
-  rw [show isKillingDistinct D.L ℂ *ᵥ comapIdentity (isAdicCompleteIdeal w) = fun i => ((isKillingDistinct D.L ℚ *ᵥ w) i : ℂ) by ext; simp [isKillingDistinct, mulVec, dotProduct, comapIdentity, isAdicCompleteIdeal]] at this
-  rw [show isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal w = fun i => ((isKillingDistinct D.L ℚ *ᵥ w) i : ℝ) by ext; simp [isKillingDistinct, mulVec, dotProduct, isAdicCompleteIdeal]]
+  change isAdicCompleteIdeal (φ ∘ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal w = 0
+  rw [show killingMatrix D.L ℂ *ᵥ comapIdentity (isAdicCompleteIdeal w) = fun i => ((killingMatrix D.L ℚ *ᵥ w) i : ℂ) by ext; simp [killingMatrix, mulVec, dotProduct, comapIdentity, isAdicCompleteIdeal]] at this
+  rw [show killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal w = fun i => ((killingMatrix D.L ℚ *ᵥ w) i : ℝ) by ext; simp [killingMatrix, mulVec, dotProduct, isAdicCompleteIdeal]]
   rw [dotProduct_comm] at this ⊢
   simp only [dotProduct, ← Rat.smul_def, map_sum, map_smul, map_zero] at this
   simpa [dotProduct, isAdicCompleteIdeal] using this
@@ -303,4 +303,4 @@ theorem linearIndependentIdentity (fx : NumberFieldSubringCondition) (pairIdenti
     refine xMembership_37 (.trans ?_ (key t 1 _ r)) (b.symm _ (Set.mem_of_eq_of_mem (sc t 1) (W.smul_mem _ (k t))) _ r)
     rw [one_smul, ← colIdentity, ← colIdentityVecMulTransposeEq, ← comapIdentityIdentity_8, mulVec_neg, mulVecLinApplyMulVecMulVecEq hy p.2, neg_neg]; rfl
 
-end PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+end PureShimura.MatrixLieAlgebras.subgroupInProof_3

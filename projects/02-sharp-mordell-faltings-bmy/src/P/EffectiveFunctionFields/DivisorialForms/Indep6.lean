@@ -51,7 +51,7 @@ end liftCondition_149
 
 theorem liftCondition_149 : LiftCondition_151 := by
   intro independentInProof_3 hPow G G' hGG' logHeightInProof_12 flatAlgebraMap botInProof_3 g d X hX
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   obtain ⟨-, toSInProof, -, -, quotInProof_4, -⟩ := logHeightInProof_12
   have hn : X.n ≤ d + 2 := liftCondition_149.addBound_6 X
   have torsionPoints : d + 2 ≤ g := hX.1
@@ -60,9 +60,9 @@ theorem liftCondition_149 : LiftCondition_151 := by
   have hByIdentity_425 : g ≤ m0 := by
     have : g ≤ g * (X.n + 4) := Nat.le_mul_of_pos_right g (by omega)
     omega
-  obtain ⟨pairIdentity, rEqZero, hPairIdentityInjective⟩ := independentInProof_3 ℚ X.K X.n d X.D X.y X.injective X.zero X.one
+  obtain ⟨pairIdentity, argumentInProof_438, hPairIdentityInjective⟩ := independentInProof_3 ℚ X.K X.n d X.D X.y X.injective X.zero X.one
     (liftCondition_149.instFiniteDimensionalFractionRing X) (j0Impl + 1)
-  have hform : ∀ a, X.IsFormImpl m0 (X.y a ^ (j0Impl + 1) * pairIdentity) := by
+  have hform : ∀ a, X.IsRegularLogPluriform m0 (X.y a ^ (j0Impl + 1) * pairIdentity) := by
     intro a O hO
     obtain ⟨u, hu1, hu2⟩ := hPairIdentityInjective O hO.1
     refine ⟨u, fun hg => hu1 hg.2, ?_⟩
@@ -70,11 +70,11 @@ theorem liftCondition_149 : LiftCondition_151 := by
     have := hu2 a
     rw [e] at this
     exact this
-  have hIsFormEqHform : X.IsFormImpl m0 pairIdentity := by simpa [X.one] using hform 1
+  have hIsFormEqHform : X.IsRegularLogPluriform m0 pairIdentity := by simpa [X.one] using hform 1
   obtain ⟨N, e, hSubIdentity_3, hspanImpl⟩ := flatAlgebraMap m0 d m0 X (liftCondition_149.famInProof_5 X hByIdentity_425 hX) le_rfl
   have hPairIdentityEqHspan : pairIdentity ∈ isUnitGtElim e := hspanImpl _ hIsFormEqHform
   obtain ⟨t, ht⟩ : ∃ t, t = G m0 := ⟨_, rfl⟩
-  have hAlgebraMapIdentity_109 : m0 ≤ t := ht ▸ (hG.valuationStrictBound_2 m0).le
+  have hAlgebraMapIdentity_109 : m0 ≤ t := ht ▸ (hG.lt_apply m0).le
   have hNt : N ≤ t := ht ▸ hSubIdentity_3.1
   have hLiftConditionIdentity_9 : (liftCondition_149.indepInProof_4 X).FamImpl t X.y :=
     ⟨by show Fintype.card (Fin X.n) ≤ t; simp; omega, by simp; omega,
@@ -110,10 +110,10 @@ theorem liftCondition_149 : LiftCondition_151 := by
   obtain ⟨s2, hs2Impl⟩ : ∃ s2, s2 = L + m0 + (j0Impl + 1) + t := ⟨_, rfl⟩
   obtain ⟨bbImpl, hHGG_15, hDivNeZeroDistinct_3, hHGG_17, hHGG_23⟩ :=
     botInProof_3 s2 d L m0 (j0Impl + 1) N X e (liftCondition_149.famInProof_5 X (by omega) hX)
-      (liftCondition_149.famInProof_5 X (by omega) (ht ▸ hSubIdentity_3)) (by omega) (by omega) pairIdentity hPairIdentityEqHspan rEqZero hform
+      (liftCondition_149.famInProof_5 X (by omega) (ht ▸ hSubIdentity_3)) (by omega) (by omega) pairIdentity hPairIdentityEqHspan argumentInProof_438 hform
   have hres := hPow d L m0 j0Impl X bbImpl Δ hHGG_23 hTotalDegreeLePow_2 (hAevalEqBy_11 bbImpl hHGG_15)
   obtain ⟨s3Impl, hEquivIdentity⟩ : ∃ s3Impl, s3Impl = G s2 + 2 * L := ⟨_, rfl⟩
-  have hHGG_6 : s2 < G s2 := hG.valuationStrictBound_2 s2
+  have hHGG_6 : s2 < G s2 := hG.lt_apply s2
   have hsize : AlgOfSize (G s3Impl) X.τ (bbImpl ^ L * aeval X.y Δ) := by
     let w : Option (Fin (d + 2)) → X.K := fun o => o.elim bbImpl X.y
     have hw : ∀ l, AlgOfSize s3Impl (liftCondition_149.indepInProof_4 X).y (w l) := by
@@ -136,40 +136,40 @@ theorem liftCondition_149 : LiftCondition_151 := by
         simpa using this
       · simp [w, aeval_rename, Function.comp_def]
     exact (toSInProof (liftCondition_149.indepInProof_4 X) s3Impl (Option (Fin (d + 2)))).1 w _ hw hquot
-  have h2g : g ≤ G^[2] g := hG.bLePow 2 g
+  have h2g : g ≤ G^[2] g := hG.le_iterate 2 g
   have hn2 : X.n ≤ G^[2] g := by omega
   have hc2Impl : 4 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-  have hn3 : X.n + 4 ≤ G^[3] g := hG.add_memInProof hn2 hc2Impl
-  have hAddEqMulLeMulRight_2 : j0Impl ≤ G^[4] g := hj0 ▸ hG.mulLeMax (hG.up h2g (by norm_num)) hn3
+  have hn3 : X.n + 4 ≤ G^[3] g := hG.add_le_iterate_succ hn2 hc2Impl
+  have hAddEqMulLeMulRight_2 : j0Impl ≤ G^[4] g := hj0 ▸ hG.mul_le_iterate_succ (hG.up h2g (by norm_num)) hn3
   have hDvdIdentity : m0 ≤ G^[5] g := by
-    have : j0Impl + (X.n + 4) ≤ G^[5] g := hG.add_memInProof hAddEqMulLeMulRight_2 (hG.up hn3 (by norm_num))
+    have : j0Impl + (X.n + 4) ≤ G^[5] g := hG.add_le_iterate_succ hAddEqMulLeMulRight_2 (hG.up hn3 (by norm_num))
     rw [hm0]; omega
   have hPowEqLeTrans_17 : t ≤ G^[6] g := ht ▸ hG.powBoundInProof_4 hDvdIdentity
   have hPowEqPowBound_35 : G t ≤ G^[7] g := hG.powBoundInProof_4 hPowEqLeTrans_17
-  have hPowIdentity_52 : P ≤ G^[8] g := hP ▸ hG.mulLeMax (hG.up (hNt.trans hPowEqLeTrans_17) (by norm_num)) hPowEqPowBound_35
+  have hPowIdentity_52 : P ≤ G^[8] g := hP ▸ hG.mul_le_iterate_succ (hG.up (hNt.trans hPowEqLeTrans_17) (by norm_num)) hPowEqPowBound_35
   have hPowEqOne_4 : 2 ≤ G^[8] g := le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 g) (by norm_num))
   have frameInProof_13 : L ≤ G^[9] g := by
-    have : P + 2 ≤ G^[9] g := hG.add_memInProof hPowIdentity_52 hPowEqOne_4
+    have : P + 2 ≤ G^[9] g := hG.add_le_iterate_succ hPowIdentity_52 hPowEqOne_4
     omega
   have hs2' : s2 ≤ G^[12] g := by
-    have h10Impl := hG.add_memInProof frameInProof_13 (hG.up hDvdIdentity (by norm_num))
-    have h11Impl := hG.add_memInProof h10Impl (hG.up (show j0Impl + 1 ≤ G^[10] g by
+    have h10Impl := hG.add_le_iterate_succ frameInProof_13 (hG.up hDvdIdentity (by norm_num))
+    have h11Impl := hG.add_le_iterate_succ h10Impl (hG.up (show j0Impl + 1 ≤ G^[10] g by
       have : j0Impl + 2 ≤ G^[10] g :=
-        hG.add_memInProof (hG.up hAddEqMulLeMulRight_2 (show 4 ≤ 9 by norm_num)) (hG.up hPowEqOne_4 (by norm_num))
+        hG.add_le_iterate_succ (hG.up hAddEqMulLeMulRight_2 (show 4 ≤ 9 by norm_num)) (hG.up hPowEqOne_4 (by norm_num))
       omega)
       (by norm_num))
-    have h12 := hG.add_memInProof h11Impl (hG.up hPowEqLeTrans_17 (by norm_num))
+    have h12 := hG.add_le_iterate_succ h11Impl (hG.up hPowEqLeTrans_17 (by norm_num))
     rw [hs2Impl]; exact h12
   have hPowEqCeilLtAddOne : s3Impl ≤ G^[14] g := by
     have h13 := hG.powBoundInProof_4 hs2'
-    have h10Impl := hG.mulLeMax (hG.up hPowEqOne_4 (by norm_num)) frameInProof_13
-    have := hG.add_memInProof h13 (hG.up h10Impl (by norm_num))
+    have h10Impl := hG.mul_le_iterate_succ (hG.up hPowEqOne_4 (by norm_num)) frameInProof_13
+    have := hG.add_le_iterate_succ h13 (hG.up h10Impl (by norm_num))
     rw [hEquivIdentity]; exact this
   have hHGGIdentity : G s3Impl ≤ G' g := hGG'.le (hG.powBoundInProof_4 hPowEqCeilLtAddOne) (by norm_num)
   have hmjImpl : m0 * L + j0Impl * L ≤ G' g := by
-    have h1 := hG.mulLeMax (hG.up hDvdIdentity (by norm_num)) frameInProof_13
-    have h2 := hG.mulLeMax (hG.up hAddEqMulLeMulRight_2 (by norm_num)) frameInProof_13
-    exact hGG'.le (hG.add_memInProof h1 h2) (by norm_num)
+    have h1 := hG.mul_le_iterate_succ (hG.up hDvdIdentity (by norm_num)) frameInProof_13
+    have h2 := hG.mul_le_iterate_succ (hG.up hAddEqMulLeMulRight_2 (by norm_num)) frameInProof_13
+    exact hGG'.le (hG.add_le_iterate_succ h1 h2) (by norm_num)
   refine ⟨m0 * L, j0Impl * L, bbImpl ^ L * aeval X.y Δ, Nat.mul_pos (by omega) (by omega), hmjImpl, ?_,
     mul_ne_zero (pow_ne_zero _ hDivNeZeroDistinct_3) hAevalDistinct_62, liftCondition_149.algOfSize hHGGIdentity hsize, hres⟩
   apply le_of_eq

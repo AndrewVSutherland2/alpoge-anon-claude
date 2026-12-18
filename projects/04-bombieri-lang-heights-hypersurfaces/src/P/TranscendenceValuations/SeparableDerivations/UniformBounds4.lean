@@ -9,7 +9,7 @@ open DynamicalSetting (AlgebraicClosureCarrier)
 theorem finrankBoundIff_7 {L S : Type} [Field L] [Field S] {O : ValuationSubring L} {φ : O →+* S} {G : Set L} {b : S} : b ∈ finrankBound φ G ↔ ∃ g ∈ G, (g, b) ∈ grImpl φ :=
   ⟨fun ⟨g, m, e⟩ => ⟨g.1, m, iffInjIsLocalHom.2 ⟨g.2, e⟩⟩, fun ⟨g, m, e⟩ => (iffInjIsLocalHom.1 e).elim fun h e => ⟨⟨g, h⟩, m, e⟩⟩
 
-theorem isDedekindDomainNeIsIntegral (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (factorialBound : NumberFieldFinrankCondition_2) (uniformBounds_7 : SubringSpanCondition) (uniformBounds_3 : SubringIsAlgebraicCondition) (psi : RangeAlgebraMapCondition) (uniformBounds_42 : BoxConditionBoxCondition) {k F K σ β κ : Type} [Field k] [CharZero k] [Field F] [Field K] [Algebra k F]
+theorem exists_extension_derivationFiltration (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (factorialBound : NumberFieldFinrankCondition_2) (uniformBounds_7 : SubringSpanCondition) (uniformBounds_3 : SubringIsAlgebraicCondition) (psi : RangeAlgebraMapCondition) (uniformBounds_42 : BoxConditionBoxCondition) {k F K σ β κ : Type} [Field k] [CharZero k] [Field F] [Field K] [Algebra k F]
     [Algebra F K] [Algebra k K] [IsScalarTower k F K] [Algebra AlgebraicClosureCarrier k] [Algebra AlgebraicClosureCarrier F] [IsScalarTower AlgebraicClosureCarrier k F] (fkImpl : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k) (ge : NumberFieldHeightOneSpectrum k K) [Fintype σ] [DecidableEq σ]
     {z : σ → K} {D : σ → Derivation k K K} (f : subringInProof_4 z D) {n N : ℕ} (powBoundCastInjective : Box k F (ratFuncSubmodule D n : Set K) N) [Fintype β] [DecidableEq β] [Fintype κ] [DecidableEq κ] {s : β → F} {y : κ → K}
     (existsSubalgebraIsAlgebraic : IsTranscendenceBasis AlgebraicClosureCarrier s) (ty : IsTranscendenceBasis F y) :
@@ -43,7 +43,7 @@ theorem isDedekindDomainNeIsIntegral (vEqZero : MatrixIsHomogeneousCondition) (u
     rw [← SetLike.mem_coe, hΨ, finrankBoundIff_7]
     rfl
   have m0 : ∀ w b, b ∈ Ψ w 0 ↔ ∃ g ∈ span Ω (j '' ratFuncSubmodule D' w), (g, b) ∈ grImpl φ := fun w b => by
-    simp only [hValuationIff_6, pow_zero, ← R, iffRelativeInequalityAt]
+    simp only [hValuationIff_6, pow_zero, ← R, mem_ratFuncSubmodule_iff]
   have gj : ∀ g, (j g, algebraMap K S g) ∈ grImpl φ := fun g => iffInjIsLocalHom.2 (hj g)
   refine ⟨Ψ, differentiableOnIdentity, ⟨(map_ne_zero _).2 (mul_ne_zero (pow_ne_zero _ c0) a0), fun γ l => ?_⟩, fun _ w h1 h2 => ?_, fun gt => ?_⟩
   · obtain ⟨G, m, e⟩ := finrankBoundIff_7.1 (hγ γ l)
@@ -81,10 +81,10 @@ theorem uniformBounds_58 : UniformBounds.SpanAdjoinCondition_2 := by
   intro vEqZero uniformBounds _ factorialBound _ uniformBounds_7 uniformBounds_3 psi uniformBounds_38 uniformBounds_51 uniformBounds_55 uniformBounds_42 k F K _ _ _ _ _ _ _ _ _ _ _ fkImpl fg ge σ _ _ z D lam W f submoduleInProof_24 powBoundCastInjective
   classical
   have := zeroLocusGt k F
-  have submoduleZMod_2 : IntermediateFieldCharZeroCondition k F := by
+  have argumentInProof_439 : IntermediateFieldCharZeroCondition k F := by
     obtain ⟨_, _, _, _, _, _, _, _, T, -⟩ := powBoundCastInjective
     exact T.fg
-  obtain ⟨β, _, s, existsSubalgebraIsAlgebraic⟩ := StopLinTheory.existsIsTranscendenceBasis (fkImpl.trans submoduleZMod_2)
+  obtain ⟨β, _, s, existsSubalgebraIsAlgebraic⟩ := StopLinTheory.existsIsTranscendenceBasis (fkImpl.trans argumentInProof_439)
   have := Fintype.ofFinite β
   refine ⟨fun injectiveIdentity => ?_, fun gt m m0 d lv aevalLeMul => ?_⟩
   · let y : Empty → K := Empty.elim
@@ -92,8 +92,8 @@ theorem uniformBounds_58 : UniformBounds.SpanAdjoinCondition_2 := by
       obtain ⟨c, rfl⟩ := injectiveIdentity a
       exact isAlgebraic_algebraMap (algebraMap F (Algebra.adjoin F (range y)) c)⟩
     have ty : IsTranscendenceBasis F y := Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite F y (by simp)
-    obtain ⟨algebraMapIdentity_8, xEqZero, -⟩ := (vEqZero F K (IntermediateFieldCharZeroCondition.top F fg) _ _ ty).1
-    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := isDedekindDomainNeIsIntegral vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic ty
+    obtain ⟨algebraMapIdentity_8, argumentInProof_444, -⟩ := (vEqZero F K (IntermediateFieldCharZeroCondition.top F fg) _ _ ty).1
+    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := exists_extension_derivationFiltration vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic ty
     obtain ⟨Ψ, differentiableOnIdentity, subringInProof_18, H, -⟩ := H 2 ![1, a]
     have sc : ∀ (u : K) w b, b ∈ Ψ w 0 → algebraMap K S u * b ∈ Ψ w 0 := fun u w b p => by
       obtain ⟨c, rfl⟩ := injectiveIdentity u
@@ -103,7 +103,7 @@ theorem uniformBounds_58 : UniformBounds.SpanAdjoinCondition_2 := by
       have := sc u⁻¹ _ _ p
       rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ n, map_one, one_mul] at this
     have j1Impl : evalInProof algebraMapIdentity_8 y = 1 := Matrix.det_isEmpty
-    have st := uniformBounds_38 F K S β τ Empty s ξ y algebraMapIdentity_8 Δ existsSubalgebraIsAlgebraic xEqZero hHasFiniteSupportIdentity 2 ![1, a] Ψ a 1 1 (fun _ => a) y (fun _ => 1) lam W 1 0 0 0 differentiableOnIdentity (by
+    have st := uniformBounds_38 F K S β τ Empty s ξ y algebraMapIdentity_8 Δ existsSubalgebraIsAlgebraic argumentInProof_444 hHasFiniteSupportIdentity 2 ![1, a] Ψ a 1 1 (fun _ => a) y (fun _ => 1) lam W 1 0 0 0 differentiableOnIdentity (by
         rintro _ (rfl | ⟨i, -⟩)
         exacts [⟨0, rfl⟩, i.elim]) (top_le_iff.1 fun u _ => (injectiveIdentity u).elim fun c e => e ▸ IntermediateField.algebraMap_mem _ c)
       ⟨⟨one_ne_zero, fun _ => a0⟩, ⟨⟨0, rfl⟩, fun _ => ⟨1, by simp⟩⟩, ⟨by simp, fun i => i.elim⟩⟩ (j1Impl.trans_ne one_ne_zero) submoduleInProof_24 subringInProof_18
@@ -114,20 +114,20 @@ theorem uniformBounds_58 : UniformBounds.SpanAdjoinCondition_2 := by
     refine H inferInstance _ (by simpa using st' 0 fun _ => Nat.zero_le _) fun i => ?_
     have := st' (Pi.single i 1) fun j => by rw [Pi.single_apply]; split_ifs <;> simp
     rwa [Finset.prod_eq_single i (fun j _ n => by simp [n]) (by simp), Pi.single_eq_same, pow_one] at this
-  · obtain ⟨κ, _, _, y, algebraMapIdentity_8, xEqZero, g, g0Impl, hg⟩ := lv
+  · obtain ⟨κ, _, _, y, algebraMapIdentity_8, argumentInProof_444, g, g0Impl, hg⟩ := lv
     obtain rfl : Fintype.card κ = d := by
-      rw [← xEqZero.tb.cardinalMk_eq_trdeg, Cardinal.mk_fintype] at aevalLeMul
+      rw [← argumentInProof_444.tb.cardinalMk_eq_trdeg, Cardinal.mk_fintype] at aevalLeMul
       exact_mod_cast aevalLeMul
-    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := isDedekindDomainNeIsIntegral vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic xEqZero.tb
+    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := exists_extension_derivationFiltration vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic argumentInProof_444.tb
     let e := (Fintype.equivFin (Option κ)).symm
-    obtain ⟨M, x, varAtlas⟩ := uniformBounds_51 F K xEqZero.fg κ y algebraMapIdentity_8 xEqZero m m0 a a0 _ (fun i => g * (e i).elim 1 y) fun i => valuationEqOne_2.1 hg _
+    obtain ⟨M, x, varAtlas⟩ := uniformBounds_51 F K argumentInProof_444.fg κ y algebraMapIdentity_8 argumentInProof_444 m m0 a a0 _ (fun i => g * (e i).elim 1 y) fun i => valuationEqOne_2.1 hg _
     obtain ⟨Ψ, differentiableOnIdentity, subringInProof_18, -, H⟩ := H M x
-    obtain ⟨c, hc⟩ := uniformBounds_55 F K S β τ κ s ξ y algebraMapIdentity_8 Δ existsSubalgebraIsAlgebraic xEqZero hHasFiniteSupportIdentity M x Ψ a m _ _ lam W differentiableOnIdentity varAtlas submoduleInProof_24 subringInProof_18
+    obtain ⟨c, hc⟩ := uniformBounds_55 F K S β τ κ s ξ y algebraMapIdentity_8 Δ existsSubalgebraIsAlgebraic argumentInProof_444 hHasFiniteSupportIdentity M x Ψ a m _ _ lam W differentiableOnIdentity varAtlas submoduleInProof_24 subringInProof_18
     obtain ⟨m', H⟩ := H gt
     refine ⟨c * m', fun J => ?_⟩
     obtain ⟨θ, t0, H⟩ := H ((lam + 1) * m * W * J) c
     obtain ⟨T, hT⟩ := (uniformBounds_3 k K fg σ z D f ((lam + 1) * m * W * J + c * m')).1
-    refine countImpl xEqZero.tb.1 g0Impl (mul_ne_zero t0 (pow_ne_zero (m * J) a0)) ⟨T, by rw [← hT, span_span_of_tower]⟩ (U := aevalIdentity_2 F fun i => g * (e i).elim 1 y)
+    refine countImpl argumentInProof_444.tb.1 g0Impl (mul_ne_zero t0 (pow_ne_zero (m * J) a0)) ⟨T, by rw [← hT, span_span_of_tower]⟩ (U := aevalIdentity_2 F fun i => g * (e i).elim 1 y)
       (fun o => subset_span ⟨e.symm o, by simp⟩) fun u p => ?_
     rw [mul_assoc θ]
     exact H _ (hc J u p)

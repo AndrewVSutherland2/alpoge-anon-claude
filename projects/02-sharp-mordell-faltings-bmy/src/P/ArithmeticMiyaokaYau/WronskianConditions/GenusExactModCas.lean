@@ -72,7 +72,7 @@ theorem genusExactModCas : ArithmeticLocCondition_10 := by
   simp only [d3, Finset.sum_add_distrib, ← Finset.sum_filter, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul, valuationIdentity_8] at d2
   refine ⟨S, M, P, p1, ?_⟩
-  have valueEqZero_18 := mul_le_mul mulLePow q3Impl (analyticAtInProof q' q0 q1Impl) (Nat.cast_nonneg ν)
+  have argumentInProof_441 := mul_le_mul mulLePow q3Impl (analyticAtInProof q' q0 q1Impl) (Nat.cast_nonneg ν)
   rw [show (2 * genusImpl Ω F - 2 : ℝ) = 2 * γ by linarith, ← hγ, e1]
   nlinarith [mul_le_mul_of_nonneg_left d1 (show 0 ≤ γ by linarith), mul_le_mul_of_nonneg_left k4 (show 0 ≤ γ by linarith),
     mul_le_mul_of_nonneg_left primrecGtPair (show 0 ≤ γ by linarith)]

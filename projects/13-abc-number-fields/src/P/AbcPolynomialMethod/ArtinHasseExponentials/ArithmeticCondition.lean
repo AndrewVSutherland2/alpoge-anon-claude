@@ -51,12 +51,12 @@ def ExpAlgebraMapCondition (Z : S.Ω.Sub Unit) (b : Submodule (PrimeFieldClosure
 end PrimeDepDepthDepData
 
 def DepDepConditionCondition_8 : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (C₀ : ℝ),
-  DepCondition_16 dep (maxInProof_22 (subgroupEquivEval dep) C₀) 1 fun S C => ∀ t, S.GeneralPositionImpl t C₀ → ∀ y T Y θ, (aevalEqZero_3 dep T).Nonempty → SubLenAevalIdentityDepData S y T Y →
+  DepCondition_16 dep (maxInProof_22 (coordIndexCount dep) C₀) 1 fun S C => ∀ t, S.GeneralPositionImpl t C₀ → ∀ y T Y θ, (aevalEqZero_3 dep T).Nonempty → SubLenAevalIdentityDepData S y T Y →
     RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t (S.X.M S.P ⊓ Y ((aevalEqZero_3 dep T).card * S.P.A - θ) ⊔ S.X.idealMvPowerSeries S.P))
       (S.subDep t (natDegreeEqPolynomial S.p dep (PrimeFieldClosure S.p) S.P.N (submoduleDep_4 dep (PrimeFieldClosure S.p) y (valuationLtOne_2 T) θ))) ≤ C * S.P.ε * S.X.analyticAtInProof S.P
 
 def DepDepConditionCondition_5 : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ),
-  DepCondition_16 dep (maxInProof_15 (subgroupEquivEval dep)) 1 fun S C => ∀ (α : Type) (Z : α → S.Ω.Sub Unit) b (x y : submoduleInProof_6 α),
+  DepCondition_16 dep (maxInProof_15 (coordIndexCount dep)) 1 fun S C => ∀ (α : Type) (Z : α → S.Ω.Sub Unit) b (x y : submoduleInProof_6 α),
     (x.ForAllDataInProof fun a => ExpAlgebraMapCondition S (Z a) (b a)) → (y.ForAllDataInProof fun a => ExpAlgebraMapCondition S (Z a) (b a)) →
     |RealValuedLattice.rel (x.eval Z) (y.eval Z) - S.X.analyticAtInProof S.P * (finrankInProof (x.eval b) (y.eval b) /
       Module.finrank (PrimeFieldClosure S.p) (DualSubmoduleDepCarrier S.p dep (PrimeFieldClosure S.p) S.P.N))| ≤ C * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * S.P.ε * S.X.analyticAtInProof S.P

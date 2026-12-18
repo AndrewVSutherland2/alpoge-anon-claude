@@ -167,13 +167,13 @@ theorem hprimEval : CharZeroCorollariesCondition_2 := by
       exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_left hDivMulCancelIdentity_2 _)
     · rw [Ideal.span_le, Set.singleton_subset_iff]
       exact hmemP π hPMembership
-  have hValueNeZero : ι π ≠ 0 := by
+  have argumentInProof_428 : ι π ≠ 0 := by
     intro h
     have h' : t - algebraMap F K a = 0 := by rw [← hπ, h]; rfl
     exact hG.transcendental (by rw [sub_eq_zero.1 h']; exact isAlgebraic_algebraMap a)
   have hnfImpl : ¬ IsField L.toSubring := by
     rw [IsLocalRing.isField_iff_maximalIdeal_eq, hprinc, Ideal.span_singleton_eq_bot]
-    exact hValueNeZero
+    exact argumentInProof_428
   have : ValuationRing L.toSubring :=
     ((IsDiscreteValuationRing.TFAE L.toSubring hnfImpl).out 5 2).mp
       (show Submodule.IsPrincipal (IsLocalRing.maximalIdeal L.toSubring) from ⟨⟨ι π, hprinc⟩⟩)

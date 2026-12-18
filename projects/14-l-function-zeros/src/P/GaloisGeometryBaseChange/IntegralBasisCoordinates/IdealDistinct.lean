@@ -83,7 +83,7 @@ theorem idealDistinct_2 :
   have hBd : 0 < B ^ d := pow_pos hB0 d
   have hPowEqLeSelfPow_68 : B ≤ B ^ d := le_self_pow₀ hB1 hd0Impl
   refine ⟨1 / B ^ d, B ^ d, by positivity, hBd, fun 𝔞 hValuationSubringBound => ?_⟩
-  obtain ⟨π, hπ, hValueNeZero, hDvdNegIdentity⟩ := hB 𝔞 hValuationSubringBound
+  obtain ⟨π, hπ, argumentInProof_428, hDvdNegIdentity⟩ := hB 𝔞 hValuationSubringBound
   set N : ℝ := (Ideal.absNorm 𝔞 : ℝ) with hN
   have hNpos : 0 < N := by
     rw [hN]; exact_mod_cast Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.mpr hValuationSubringBound)
@@ -103,7 +103,7 @@ theorem idealDistinct_2 :
       (fun w _ => pow_le_pow_left₀ (hnn _ _) (hDvdNegIdentity w).le _)
   have hIdealIdentity_23 : Ideal.span {π} ≤ 𝔞 := (Ideal.span_singleton_le_iff_mem _).mpr hπ
   have hIdealEqBot : Ideal.absNorm (Ideal.span {π}) ≠ 0 :=
-    Ideal.absNorm_eq_zero_iff.not.mpr (by simpa using hValueNeZero)
+    Ideal.absNorm_eq_zero_iff.not.mpr (by simpa using argumentInProof_428)
   have wittVector_115 : N ≤ ∏ w : InfinitePlace L, w (π : L) ^ mult w := by
     rw [← hP, hN]
     exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero hIdealEqBot) (Ideal.absNorm_dvd_absNorm_of_le hIdealIdentity_23)
@@ -118,8 +118,8 @@ theorem idealDistinct_2 :
   have hIdealNeBot : 𝔪 ≠ ⊥ := by
     rintro rfl
     rw [Ideal.mul_bot, Ideal.span_singleton_eq_bot] at hIdealDivisibility
-    exact hValueNeZero hIdealDivisibility
-  refine ⟨π, hπ, hValueNeZero, fun σ => ⟨?_, ?_⟩, 𝔪, hIdealDivisibility, hm, ?_⟩
+    exact argumentInProof_428 hIdealDivisibility
+  refine ⟨π, hπ, argumentInProof_428, fun σ => ⟨?_, ?_⟩, 𝔪, hIdealDivisibility, hm, ?_⟩
   · rw [← InfinitePlace.apply]
     set w := InfinitePlace.mk σ
     by_contra hle

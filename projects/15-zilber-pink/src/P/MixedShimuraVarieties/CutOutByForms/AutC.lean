@@ -32,14 +32,14 @@ theorem starIdentity (q : intermediateFieldInProof_8 Γ T j C C' S S' K K') (q' 
   · rintro _ ⟨γ, g, rfl⟩
     exact (m _).trans_eq (mulMemMulSmulMem g)
 end
-open PureShimura MixedShimura MixedShimura.AddDenDvdLcmSInterSubsetOfMemTheory MixedShimuraBounds.IsSaturatedImpl
+open PureShimura MixedShimura MixedShimura.AddDenDvdLcmSInterSubsetOfMemTheory MixedShimuraBounds.UnipotentReduction
 open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (wSubsetX dimIdentity_2 monotoneIdentity monotoneInclusion closedConditionIdentity)
 
-theorem sUnionIdentity (aut : MixedShimura.SubfieldCountableCondition) (sp : ClosedConditionFormsCondition) (supportEqUpdate : FormsEmbCondition) {n : ℕ} {D : Datum n} {μ₀} (p : μ₀ ∈ MixedShimura.pts D) {Λ Γ V} (l : Λ ≤ Γ)
-    (a : MixedShimura.DimCondition D μ₀ Λ) (b : MixedShimura.DimCondition D μ₀ Γ) (v : OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) V) :
+theorem sUnionIdentity (aut : MixedShimura.SubfieldCountableCondition) (sp : ClosedConditionFormsCondition) (supportEqUpdate : FormsEmbCondition) {n : ℕ} {D : Datum n} {μ₀} (p : μ₀ ∈ MixedShimura.periodPoints D) {Λ Γ V} (l : Λ ≤ Γ)
+    (a : MixedShimura.Arithmetic D μ₀ Λ) (b : MixedShimura.Arithmetic D μ₀ Γ) (v : OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) V) :
     OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Λ) V ∧ ∀ W, OptimalWithin D μ₀ Γ V W → ∃ 𝒲, (∀ W₀ ∈ 𝒲, OptimalWithin D μ₀ Λ V W₀) ∧ W = Set.sUnion 𝒲 := by
   have c : SeparatingForms.EncArrTopEncData D μ₀ := ⟨(aut _ D μ₀ p).1, fun μ u => ((aut _ D μ₀ p).2.1 μ u).1, fun _ => RankTransposeToCTheory.existsFrame aut p, fun _ _ _ => RankTransposeToCTheory.detNeMul aut p⟩
-  have i : ∀ {Γ}, MixedShimura.DimCondition D μ₀ Γ → ∃ i, Index D μ₀ Γ i := fun ⟨x, T, f, t⟩ =>
+  have i : ∀ {Γ}, MixedShimura.Arithmetic D μ₀ Γ → ∃ i, Index D μ₀ Γ i := fun ⟨x, T, f, t⟩ =>
     ⟨_, x, f.toFinset, le_rfl, fun γ g => (t γ g).imp fun _ z => ⟨f.mem_toFinset.2 z.1, z.2⟩⟩
   obtain ⟨N, n1, n2Impl, toNNRealSubmodule⟩ := (aut _ D μ₀ p).2.2 Γ Λ b a
   obtain ⟨_, i0⟩ := i n2Impl

@@ -11,22 +11,22 @@ open Arithmetic.WittVectorMethod.Core (ModelInProof)
 namespace SystemLeadCondition
 variable {Φ : Type} {s m : ℕ}
 
-def elimInr_7 : Φ ⊕ jacInProof s m → elimInr (fun _ : TowerConstantsImpl Φ s => m + 1)
+def elimInr_7 : Φ ⊕ jacInProof s m → elimInr (fun _ : FrameCoordIndex Φ s => m + 1)
   | .inl g => ⟨(.inl (some g), 0), Nat.succ_pos m⟩
   | .inr (.inl (o, j)) => ⟨(.inr (.inl o), j), j.2⟩
   | .inr (.inr i) => ⟨(.inr (.inr i), 0), Nat.succ_pos m⟩
 
-def elimInrTowerConstants : elimInr (fun _ : TowerConstantsImpl Φ s => m + 1) := ⟨(.inl none, 0), Nat.succ_pos m⟩
+def elimInrTowerConstants : elimInr (fun _ : FrameCoordIndex Φ s => m + 1) := ⟨(.inl none, 0), Nat.succ_pos m⟩
 
-def depInProof_2 (p : ℕ) (v : elimInr (fun _ : TowerConstantsImpl Φ s => m + 1)) : ℕ := p ^ v.1.2
+def depInProof_2 (p : ℕ) (v : elimInr (fun _ : FrameCoordIndex Φ s => m + 1)) : ℕ := p ^ v.1.2
 
 def mvPolynomialInProof_49 {K : Type} [CommRing K] (N : ℕ) (R : MvPolynomial (Φ ⊕ jacInProof s m) K) :
-    idealMvPowerSeries K (fun _ : TowerConstantsImpl Φ s => m + 1) :=
+    idealMvPowerSeries K (fun _ : FrameCoordIndex Φ s => m + 1) :=
   ∑ b ∈ R.support, monomial (Finsupp.mapDomain elimInr_7 b +
     Finsupp.single elimInrTowerConstants (N - Finsupp.weight (Sum.elim 1 0 : Φ ⊕ jacInProof s m → ℕ) b)) (R.coeff b)
 
-theorem sumIdentity_14 (p : ℕ) [Fact p.Prime] (a : ProjectiveVarietiesCondition (fun _ : TowerConstantsImpl Φ s => m + 1)) :
-    asIdealEqP p (1 : TowerConstantsImpl Φ s → ℝ) a = (Finsupp.weight (depInProof_2 p) a : ℝ) / (p : ℝ) ^ m := by
+theorem sumIdentity_14 (p : ℕ) [Fact p.Prime] (a : ProjectiveVarietiesCondition (fun _ : FrameCoordIndex Φ s => m + 1)) :
+    asIdealEqP p (1 : FrameCoordIndex Φ s → ℝ) a = (Finsupp.weight (depInProof_2 p) a : ℝ) / (p : ℝ) ^ m := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   simp only [asIdealEqP, Finsupp.weight_apply, Finsupp.sum, Nat.cast_sum, Finset.sum_div, depInProof_2, natDegreeBound, Pi.one_apply,
     one_mul, smul_eq_mul, nsmul_eq_mul, Nat.cast_mul, Nat.cast_pow]
@@ -59,7 +59,7 @@ theorem finsuppWeight_34 (p : ℕ) (b : Φ ⊕ jacInProof s m →₀ ℕ) (n : �
 theorem mvPolynomialMemSubmoduleDep_10 (p : ℕ) [Fact p.Prime] {K : Type} [CommRing K] (D k : ℕ)
     (R : MvPolynomial (Φ ⊕ jacInProof s m) K) (hD : WittVectorDegrees.PolynomialCondition (Sum.elim 1 0) (D * p ^ m) R)
     (hk : WittVectorDegrees.PolynomialCondition (Sum.elim 0 (smoothTransitionLog p)) (k * p ^ m) R) :
-    mvPolynomialInProof_49 (D * p ^ m) R ∈ submoduleDep p (fun _ : TowerConstantsImpl Φ s => m + 1) K 1 (D + k : ℕ) := by
+    mvPolynomialInProof_49 (D * p ^ m) R ∈ submoduleDep p (fun _ : FrameCoordIndex Φ s => m + 1) K 1 (D + k : ℕ) := by
   refine Submodule.sum_mem _ fun b hb => ?_
   rw [submoduleDep, mem_restrictSupport_iff]
   intro a ha
@@ -77,7 +77,7 @@ theorem mvPolynomialMemSubmoduleDep_10 (p : ℕ) [Fact p.Prime] {K : Type} [Comm
 
 theorem aevalIdentity_78 {K S : Type} [CommRing K] [CommRing S] [Algebra K S] (N : ℕ)
     (R : MvPolynomial (Φ ⊕ jacInProof s m) K) (hN : WittVectorDegrees.PolynomialCondition (Sum.elim 1 0) N R)
-    (Z : elimInr (fun _ : TowerConstantsImpl Φ s => m + 1) → S) (y : Φ ⊕ jacInProof s m → S) (a : S) (ha : a * Z elimInrTowerConstants = 1)
+    (Z : elimInr (fun _ : FrameCoordIndex Φ s => m + 1) → S) (y : Φ ⊕ jacInProof s m → S) (a : S) (ha : a * Z elimInrTowerConstants = 1)
     (hg : ∀ g, y (.inl g) = a * Z (elimInr_7 (.inl g))) (hl : ∀ x, y (.inr x) = Z (elimInr_7 (.inr x))) :
     a ^ N * aeval Z (mvPolynomialInProof_49 N R) = aeval y R := by
   conv_rhs => rw [R.as_sum]
@@ -129,12 +129,12 @@ theorem unfoldMvPolynomial_2 : ModelIdealCondition_5 := by
   let χ : 𝒜 →+* TruncatedWittVector p (m + 1) S := (WittVector.truncate (m + 1)).comp χ₀
   have hχ : ∀ f, χ (M.gen f) = WittVector.truncate (m + 1) (v f) := fun f => by
     simp only [χ, RingHom.comp_apply, hMapIntCastIdentity_2]
-  have hR := hR₀ S χ (u κ.side : WittVector p S) (fun i => κ.towerImpl 𝓜 v u (.inr (.inl (some i))))
-    (fun i => (κ.towerImpl 𝓜 v u (.inr (.inr i))).coeff 0)
+  have hR := hR₀ S χ (u κ.side : WittVector p S) (fun i => κ.evalPoint 𝓜 v u (.inr (.inl (some i))))
+    (fun i => (κ.evalPoint 𝓜 v u (.inr (.inr i))).coeff 0)
     (fun a => by simp only [χ, RingHom.comp_apply, hEvalSubringEqZero, RingHom.id_apply]; rfl)
     ((u κ.side).isUnit.map WittVector.constantCoeff)
     (fun i => by
-      simp only [FrameTopSideSideData.towerImpl, Sum.elim_inr, Sum.elim_inl, Option.elim]
+      simp only [FrameTopSideSideData.evalPoint, Sum.elim_inr, Sum.elim_inl, Option.elim]
       rw [← WittVector.mul_coeff_zero]
       have h : v (𝓜.inv (𝓜.fr κ.frame i)) *
           ((u κ.side ^ (κ.e i + κ.ε) : (WittVector p S)ˣ) : WittVector p S) *
@@ -150,7 +150,7 @@ theorem unfoldMvPolynomial_2 : ModelIdealCondition_5 := by
     (fun i => by
       rw [hfr, hχ, ← map_pow, ← map_mul]
       congr 1
-      simp only [FrameTopSideSideData.towerImpl, Sum.elim_inr, Sum.elim_inl, Option.elim]
+      simp only [FrameTopSideSideData.evalPoint, Sum.elim_inr, Sum.elim_inl, Option.elim]
       have h : (u κ.side : WittVector p S) ^ (κ.e i).toNat *
           ((u κ.side ^ (-κ.e i) : (WittVector p S)ˣ) : WittVector p S) =
           (u κ.side : WittVector p S) ^ (-κ.e i).toNat := by
@@ -171,13 +171,13 @@ theorem unfoldMvPolynomial_2 : ModelIdealCondition_5 := by
   rw [logHeightLeFinrank, hph] at hR
   have htop : (v κ.top).coeff 0 * (v (𝓜.inv κ.top)).coeff 0 = 1 := by
     rw [← WittVector.mul_coeff_zero, hinv, WittVector.one_coeff_zero]
-  have heval := aevalIdentity_78 (D * p ^ m) R₀ hD (fun w => (κ.towerImpl 𝓜 v u w.1.1).coeff w.1.2)
+  have heval := aevalIdentity_78 (D * p ^ m) R₀ hD (fun w => (κ.evalPoint 𝓜 v u w.1.1).coeff w.1.2)
     (Sum.elim (fun a => (χ (M.gen a)).coeff 0) (elimCoeff p (u κ.side : WittVector p S)
-      (fun i => κ.towerImpl 𝓜 v u (.inr (.inl (some i)))) fun i => (κ.towerImpl 𝓜 v u (.inr (.inr i))).coeff 0))
+      (fun i => κ.evalPoint 𝓜 v u (.inr (.inl (some i)))) fun i => (κ.evalPoint 𝓜 v u (.inr (.inr i))).coeff 0))
     ((v κ.top).coeff 0)
-    (by simp only [elimInrTowerConstants, FrameTopSideSideData.towerImpl, Sum.elim_inl, Option.elim, one_mul]; exact htop)
+    (by simp only [elimInrTowerConstants, FrameTopSideSideData.evalPoint, Sum.elim_inl, Option.elim, one_mul]; exact htop)
     (fun f => by
-      simp only [Sum.elim_inl, hχ, elimInr_7, FrameTopSideSideData.towerImpl, Option.elim]
+      simp only [Sum.elim_inl, hχ, elimInr_7, FrameTopSideSideData.evalPoint, Option.elim]
       rw [WittVector.coeff_truncate, Fin.val_zero, WittVector.mul_coeff_zero, mul_left_comm, htop, mul_one])
     (by rintro (⟨_ | i, j⟩ | i) <;> rfl)
   have hAddGt : (u κ.side : WittVector p S).coeff 0 * (((u κ.side)⁻¹ : (WittVector p S)ˣ) : WittVector p S).coeff 0 =
@@ -186,7 +186,7 @@ theorem unfoldMvPolynomial_2 : ModelIdealCondition_5 := by
   have hg0 : (κ.mvPolynomialInProof_4 𝓜 l D v u).coeff 0 = (v (𝓜.primrecGtUnpair_2 κ.frame)).coeff 0 ^ l * (v κ.top).coeff 0 ^ D *
       (((u κ.side)⁻¹ : (WittVector p S)ˣ) : WittVector p S).coeff 0 ^ κ.N := by
     simp only [FrameTopSideSideData.mvPolynomialInProof_4, Units.val_pow_eq_pow_val, ← WittVector.constantCoeff_apply, map_mul, map_pow]
-  change _ = _ * aeval (fun w => (κ.towerImpl 𝓜 v u w.1.1).coeff w.1.2) (mvPolynomialInProof_49 (D * p ^ m) R₀)
+  change _ = _ * aeval (fun w => (κ.evalPoint 𝓜 v u w.1.1).coeff w.1.2) (mvPolynomialInProof_49 (D * p ^ m) R₀)
   rw [Nat.add_sub_cancel, hg0]
   have h1 : ((((u κ.side)⁻¹ : (WittVector p S)ˣ) : WittVector p S).coeff 0 ^ κ.N) ^ p ^ m *
       ((u κ.side : WittVector p S).coeff 0 ^ κ.N) ^ p ^ m = 1 := by

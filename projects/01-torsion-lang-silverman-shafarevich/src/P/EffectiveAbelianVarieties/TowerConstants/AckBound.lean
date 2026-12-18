@@ -7,7 +7,7 @@ namespace ExplicitAbelianVarieties
 
 open Arithmetic.AbelianHeights.ThetaEmbeddingBounds
 
-theorem ackBound_21 : (MatrixSiegelCondition_45 naturalInProof_12 ∧ MatrixMvPolynomialCondition_8 naturalInProof_15 ∧
+theorem ackBound_21 : (ThetaImageCutOutInDegree naturalInProof_12 ∧ MatrixMvPolynomialCondition_8 naturalInProof_15 ∧
       ArithmeticAbelianHeightsCondition_33 factorialInProof_46 factorialInProof_61) ∧
     (Computable naturalInProof_12 ∧ (Computable fun x : ℕ × ℕ × ℕ => naturalInProof_15 x.1 x.2.1 x.2.2) ∧
       Computable factorialInProof_46 ∧ Computable₂ factorialInProof_61) ∧

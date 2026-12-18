@@ -148,7 +148,7 @@ theorem CharZeroDerivationCondition.logBound_13 [CharZero F] (b : PowersChainRes
     exact Set.mem_iUnion.2 ⟨σ, i, p, e, hσ⟩
 
 omit w' v r hF h0 in
-theorem CharZeroDerivationCondition.pointsImpl {x₀ : C.Point} (pole : u ∉ W x₀.valuationLtOne_4) : u ≠ 0 ∧ u - 1 ≠ 0 ∧
+theorem CharZeroDerivationCondition.exists_points_over_zero_one_infty {x₀ : C.Point} (pole : u ∉ W x₀.valuationLtOne_4) : u ≠ 0 ∧ u - 1 ≠ 0 ∧
     (∀ a, ∃ x : C.Point, (W x.valuationLtOne_4).valuation (u - algebraMap F C.field a) < 1) ∧ ∃ y : Fin 3 → C.Point,
       Function.Injective y ∧ ∀ x, x ∈ Set.range (fun j => (y j).valuationLtOne_4) ↔ ∃ k, (W x).valuation (aevalIdentity_8 u k) < 1 := by
   have h0 : u ≠ 0 := fun h => pole (by rw [h]; exact zero_mem _)
@@ -161,8 +161,8 @@ theorem CharZeroDerivationCondition.pointsImpl {x₀ : C.Point} (pole : u ∉ W 
     exacts [by simpa [aevalIdentity_8] using pt 0, by simpa [aevalIdentity_8] using pt 1, ⟨x₀, valuationLtOne_20 pole⟩]
   choose y hy using this
   exact ⟨h0, fun h => pole (by rw [sub_eq_zero.1 h]; exact one_mem _), pt, y,
-    fun j k e => vojtaConjectureEqArithmetic (w.base _) h0 (hy j) (by rw [e]; exact hy k), fun x => exists_congr fun k =>
-      ⟨by rintro rfl; exact hy k, fun e => w.inj (isomorphicImpl (aevalIdentityEqTop hu k) (w.base _) (w.base _) (hy k) e)⟩⟩
+    fun j k e => eq_of_valuation_lt_one (w.base _) h0 (hy j) (by rw [e]; exact hy k), fun x => exists_congr fun k =>
+      ⟨by rintro rfl; exact hy k, fun e => w.inj (valuationSubring_eq_of_valuation_lt_one (aevalIdentityEqTop hu k) (w.base _) (w.base _) (hy k) e)⟩⟩
 
 omit w' v r hF in
 open Classical in
@@ -217,7 +217,7 @@ theorem rootIff_2 [NumberField F] (b : PowersChainRestrictData) (S : NodalFamily
   have g0Impl := ((b.topFilter F).1 P).1.2 ⟨u, _, hP⟩
   obtain ⟨W, w⟩ := valuationSubringFunctionField b P.C
   have pole := mt (w.mem _ _).2 hP.2.1
-  obtain ⟨h0, h1, pt, y, inj, hy⟩ := w.pointsImpl hP.1 pole
+  obtain ⟨h0, h1, pt, y, inj, hy⟩ := w.exists_points_over_zero_one_infty hP.1 pole
   obtain ⟨Z, z, _, _, _, hz⟩ := w.isClosedImmersionEqRange y inj
   obtain ⟨t, c, hc, ne, ch⟩ := S.restrictInProof_36 b (S.restrictInProof_13 b (S.restrictInProof_17 b)) l F P.C
   obtain ⟨η, n, logLeNatAbs⟩ := w.valuationBound_8 hP.1 h0 pole h1 hc

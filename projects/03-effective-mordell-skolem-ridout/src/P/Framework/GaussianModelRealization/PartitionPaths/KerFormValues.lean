@@ -23,15 +23,15 @@ theorem submoduleSizeIdentity_11 [W.IsDense] {Γ : Type} {Z : MixedSampleSpace �
     (hd : Disjoint I J) : entropyFiltration W (pairVariables Z (submoduleSize J)) ⊞₂ negCoordinateFiltration W (I ∪ J) = entropyFiltration W Z ⊞₂ negCoordinateFiltration W I := by
   have hJImpl : DependsOn (submoduleSize J) (J : Set MixedAlphabetIndex) := dependsOnIffElimInr.2 le_rfl
   have topInProof := submoduleSize_3 (W := W) (I ∪ J)
-  have par : ∀ {y : W.M.F}, RenamingDisjointCondition (I ∪ J) y → RadialMetricAction.IdealIndRenameBindData (negCoordinateFiltration W (I ∪ J)) (entropyFiltration W (submoduleSize (I ∪ J))) y := fun hy =>
-    IdealIndRenameBindData.symm ((topInProof.sEqStep _).1 hy.comapBound)
+  have par : ∀ {y : W.M.F}, RenamingDisjointCondition (I ∪ J) y → RadialMetricAction.ConePairingsCancelAt (negCoordinateFiltration W (I ∪ J)) (entropyFiltration W (submoduleSize (I ∪ J))) y := fun hy =>
+    ConePairingsCancelAt.symm ((topInProof.sEqStep _).1 hy.comapBound)
   rw [(entropyFiltration_pair_and_orthogonal_of_indep (indepInProof hZImpl hJImpl hd)).1, unionIdentity hd]
-  exact IdealIndRenameBindData.elimInProof ((boxMidIdentityEq _ _).trans topInProof)
+  exact ConePairingsCancelAt.elimInProof ((boxMidIdentityEq _ _).trans topInProof)
     (par (((submoduleMatrix_3 ⟨I, hZImpl⟩).renamingZIdentity hZImpl).mono Finset.subset_union_left))
     (par (((submoduleMatrix_3 ⟨J, hJImpl⟩).renamingZIdentity hJImpl).mono Finset.subset_union_right))
 
 theorem oneSmulEq {g : mixedRenamingGroup} {I : Finset MixedAlphabetIndex} (hg : Renaming g.1 I) : g • negCoordinateFiltration W I = negCoordinateFiltration W I :=
-  (FamElimInrDepNilData.subIdentityBackEq (B := ⟨g, I⟩) (B' := FamElimInrDepNilData.cardLeMul I) hg.valuationBoundIdentity.2).trans (one_smul _ _)
+  (RenamedBlock.subIdentityBackEq (B := ⟨g, I⟩) (B' := RenamedBlock.ofFinset I) hg.valuationBoundIdentity.2).trans (one_smul _ _)
 
 variable (ι : ℕ ↪ ℕ)
 def cardLeMul (p : ℕ) (ι : ℕ ↪ ℕ) (s : Finset ℕ) : Finset MixedAlphabetIndex := s.image fun l => coordIndex p (ι l)

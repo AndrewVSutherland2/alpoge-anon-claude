@@ -33,13 +33,13 @@ theorem totalDegreeIdentity_18 {a : Ω} (ha : a ∈ adjoin κ (totalDegreeEqAeva
     A.totalDegree = B.totalDegree ∧ IsRelPrime A B ∧ aeval x B ≠ 0 ∧ a = aeval x A / aeval x B := by
   obtain ⟨A, B, m, a1, a2, a3, rfl⟩ := isHomogeneousNeAeval_3 ha
   have A0Impl : A ≠ 0 := fun e => a0 (by simp [e])
-  have constantZeroImpl : B ≠ 0 := fun e => a3 (by simp [e])
+  have argumentInProof_141 : B ≠ 0 := fun e => a3 (by simp [e])
   obtain ⟨A, B, c, h, rfl, rfl⟩ := UniqueFactorizationMonoid.exists_reduced_factors A A0Impl B
-  have e := (a1.totalDegree A0Impl).trans (a2.totalDegree constantZeroImpl).symm
+  have e := (a1.totalDegree A0Impl).trans (a2.totalDegree argumentInProof_141).symm
   rw [totalDegree_mul_of_isDomain (left_ne_zero_of_mul A0Impl) (right_ne_zero_of_mul A0Impl),
-    totalDegree_mul_of_isDomain (left_ne_zero_of_mul constantZeroImpl) (right_ne_zero_of_mul constantZeroImpl)] at e
+    totalDegree_mul_of_isDomain (left_ne_zero_of_mul argumentInProof_141) (right_ne_zero_of_mul argumentInProof_141)] at e
   rw [map_mul] at a3
-  exact ⟨A, B, (SubfieldWittVectorCondition.totalDegreeEqM a1 A0Impl).1.actionInProof (dvd_mul_left _ _), (SubfieldWittVectorCondition.totalDegreeEqM a2 constantZeroImpl).1.actionInProof (dvd_mul_left _ _),
+  exact ⟨A, B, (SubfieldWittVectorCondition.totalDegreeEqM a1 A0Impl).1.actionInProof (dvd_mul_left _ _), (SubfieldWittVectorCondition.totalDegreeEqM a2 argumentInProof_141).1.actionInProof (dvd_mul_left _ _),
     add_left_cancel e, h, right_ne_zero_of_mul a3, by rw [map_mul, map_mul, mul_div_mul_left _ _ (left_ne_zero_of_mul a3)]⟩
 theorem aevalMemAdjoin_6 {A B : addSubmonoidInProof κ 2} {m : ℕ} (hA : A.IsHomogeneous m) (hB : B.IsHomogeneous m) (h : x 0 ≠ 0) :
     aeval x A / aeval x B ∈ adjoin κ (totalDegreeEqAeval x) := by
@@ -128,9 +128,9 @@ theorem lBound_22 (hx : AlgebraicIndependent κ x) {u : Ω} (hu : u ∈ adjoin �
   refine (mem_adjoin_simple_iff κ _).2 ⟨r, s, (congrArg L.val (g.injective h)).trans ?_⟩
   rw [map_div₀, ← Polynomial.aeval_algHom_apply, ← Polynomial.aeval_algHom_apply]; rfl
 theorem linearIndependentInProof_43 {A B : addSubmonoidInProof κ 2} (h : Transcendental κ (aeval x A / aeval x B)) : LinearIndependent κ ![A, B] := by
-  have constantZeroImpl : aeval x B ≠ 0 := fun e => h (by rw [e, div_zero]; exact isAlgebraic_zero)
-  refine LinearIndependent.pair_symm_iff.1 ((LinearIndependent.pair_iff' fun e => constantZeroImpl (by simp [e])).2 fun c e => h ?_)
-  rw [← e, map_smul, Algebra.smul_def, mul_div_cancel_right₀ _ constantZeroImpl]
+  have argumentInProof_141 : aeval x B ≠ 0 := fun e => h (by rw [e, div_zero]; exact isAlgebraic_zero)
+  refine LinearIndependent.pair_symm_iff.1 ((LinearIndependent.pair_iff' fun e => argumentInProof_141 (by simp [e])).2 fun c e => h ?_)
+  rw [← e, map_smul, Algebra.smul_def, mul_div_cancel_right₀ _ argumentInProof_141]
   exact isAlgebraic_algebraMap c
 
 omit [IsAlgClosed κ] in
@@ -208,8 +208,8 @@ theorem analyticAtAlgebraicIndependent : SubmoduleSizeNumberFieldCondition_2 := 
     fun a h => ⟨h.1, mem_algebraicClosure_iff.1 h.2⟩
   have mapDomainEqDegree : Transcendental κ w := fun h => st.matrixInProof_96 (mem_algebraicClosure_iff.1 (adjoin_simple_le_iff.2
     (mem_algebraicClosure_iff.2 h) (hw ⟨hu, (algebraicClosure κ⟮u⟯ Ω).algebraMap_mem ⟨u, mem_adjoin_simple_self κ u⟩⟩)))
-  have finsuppStrictBound : w ≠ 0 := fun e => mapDomainEqDegree (e ▸ isAlgebraic_zero)
-  obtain ⟨A, B, a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := totalDegreeIdentity_18 w1Impl finsuppStrictBound
+  have argumentInProof_399 : w ≠ 0 := fun e => mapDomainEqDegree (e ▸ isAlgebraic_zero)
+  obtain ⟨A, B, a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := totalDegreeIdentity_18 w1Impl argumentInProof_399
   have b2Impl : B.IsHomogeneous A.totalDegree := a3 ▸ a2.2
   have e1 : φ w = aeval x ((f.pow l).pull A) / aeval x ((f.pow l).pull B) := by rw [ackBound_3, map_div₀, hφ, hφ]
   have le : κ⟮u⟯ ≤ ((algebraicClosure κ⟮u⟯ Ω).restrictScalars κ).comap φ :=

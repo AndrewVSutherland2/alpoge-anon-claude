@@ -50,7 +50,7 @@ theorem ncardCardIdentity {S : Finset V} {s₀ : V} (h : s₀ ∈ S) (j : V → 
     · exact H s (mem_erase.2 ⟨e, hs⟩)
   exact fun u hu v hvImpl => (H' u hu).trans (H' v hvImpl).symm
 
-theorem szpiroConjectureEqRoot {M D τ h w : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (hw : h + D = τ + w) :
+theorem sub_sq_add_eq_of_add_eq {M D τ h w : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (hw : h + D = τ + w) :
     (((M - h) ^ 2 + τ * (M + 2 * D + (M - τ)) + 2 * (M - τ) * w : ℕ) : ℤ) =
       (2 * M * D + M ^ 2 : ℕ) + ((h : ℤ) - τ) ^ 2 := by
   have hw' : (w : ℤ) = h + D - τ := by omega
@@ -80,7 +80,7 @@ theorem coeffIdentity_76 {N M D τ h : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (Q :
   rw [coeffEqRange _ _ _ _ Q hQ, finsetSum_coeff]
   by_cases e : τ = h
   · subst e
-    have hE := szpiroConjectureEqRoot hτ hτ (rfl : τ + D = τ + D)
+    have hE := sub_sq_add_eq_of_add_eq hτ hτ (rfl : τ + D = τ + D)
     rw [sub_self, zero_pow two_ne_zero, add_zero, Nat.cast_inj] at hE
     rw [sum_eq_single D, ite_eq_left rfl, ite_eq_left rfl, hE, coeff_C_mul_X_pow]
     · intro w _ hw
@@ -91,7 +91,7 @@ theorem coeffIdentity_76 {N M D τ h : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (Q :
   · rw [ite_eq_right e, ite_self]
     refine sum_eq_zero fun w _ => ?_
     split_ifs with hw
-    · have hE := szpiroConjectureEqRoot hτ hh hw
+    · have hE := sub_sq_add_eq_of_add_eq hτ hh hw
       have hpos : 0 < ((h : ℤ) - τ) ^ 2 := sq_pos_of_ne_zero (by omega)
       rw [coeff_C_mul_X_pow, ite_eq_right (by omega)]
     · exact coeff_zero _

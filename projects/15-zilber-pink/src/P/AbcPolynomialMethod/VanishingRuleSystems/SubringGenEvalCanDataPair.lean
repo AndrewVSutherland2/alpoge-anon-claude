@@ -1,7 +1,7 @@
 module
 
 public import P.AbcPolynomialMethod.VanishingRuleSystems.SubalgebraMvPolynomial
-public import P.AbcPolynomialMethod.RankDimensionComparison.ElimInrGe
+public import P.AbcPolynomialMethod.RankDimensionComparison.ColumnImageBound8
 public import P.CellFunctionalCalculus.CellBoxCounting.AppIdentity
 public import P.AbcPolynomialMethod.VanishingRuleSystems.PrimeSubmodule
 import P.AbcPolynomialMethod.RankDimensionComparison.Submodule

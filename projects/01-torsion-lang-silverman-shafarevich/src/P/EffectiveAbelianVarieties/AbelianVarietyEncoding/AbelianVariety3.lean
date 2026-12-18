@@ -64,11 +64,11 @@ theorem monObjPowComp (f : A.toGrp ≅ B.toGrp) {w} (h : A.MvPolynomialSubtypeCo
     rw [← Over.comp_left, Category.assoc, i, Category.comp_id]
   rw [← j, ← Category.assoc, k]
 
-theorem XIdentityGetCondition.impImpRight {X : Type} {v : X → Algebraic} {x : SearchProcedureImpl X}
+theorem XIdentityGetCondition.impImpRight {X : Type} {v : X → Algebraic} {x : EncodedProjectiveModel X}
     (h : ExplicitAbelianVarieties.XIdentityGetCondition (x.1.map v, x.2.map (·.map (Prod.map v id))) A.grpProper_3) : XIdentityGetCondition v x A :=
   abelianVarietyIff_3.2 (h.2.2.imp fun _ => And.imp_right fun k y => (k y).trans (by simp [Function.comp_def]))
 
-theorem abelianVarietyIff_4 [NumberField K] {X : Type} {v : X → Algebraic} {l : SearchProcedureImpl X → Prop} {δ : 𝓞 K}
+theorem abelianVarietyIff_4 [NumberField K] {X : Type} {v : X → Algebraic} {l : EncodedProjectiveModel X → Prop} {δ : 𝓞 K}
     (sound : ∀ x, l x → ∃ A : OverSpecGrpGaloisData K, ExplicitAbelianVarieties.AlgebraicNumbersFixedClassesPadic b (δ : K) A ∧ XIdentityGetCondition v x (abelianVariety A))
     (complete : ∀ A : OverSpecGrpGaloisData K, ExplicitAbelianVarieties.AlgebraicNumbersFixedClassesPadic b (δ : K) A → ∃ x, l x ∧ XIdentityGetCondition v x (abelianVariety A)) :
     (∀ x, l x → ∃ A : AbelianVariety K, XIdentityGetCondition v x A) ∧
@@ -99,7 +99,7 @@ theorem abelianVarietyFactsAndExamples : AbelianVarietyFactsAndExamples := by
   · obtain ⟨K, _, A, h⟩ := (h₂ g).2.2 n n₀
     exact ⟨K, ‹_›, abelianVariety A.grpProper_3, h⟩
 
-theorem tableOfBasis {Φ : ∀ {n}, _ → _ → ℕ → Part (Finset (ExplicitConstantsFormImpl n))} (h : ∀ (K : snocLast) [NumberField K] n
+theorem tableOfBasis {Φ : ∀ {n}, _ → _ → ℕ → Part (Finset (EncodedEquations n))} (h : ∀ (K : snocLast) [NumberField K] n
     (β : Basis (Fin n) ℚ K) T, AbelianVarietyCondition β T → ∀ δ b, δ ≠ 0 → IsIntegral ℤ (encodableEncode β δ) → ∃ out ∈ Φ T δ b,
       (∀ x ∈ out, ∃ A : OverSpecGrpGaloisData K, ExplicitAbelianVarieties.AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A ∧ ExplicitAbelianVarieties.XIdentityGetCondition (x.subInProof_8 β) A) ∧
         ∀ A : OverSpecGrpGaloisData K, ExplicitAbelianVarieties.AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A → ∃ x ∈ out, ExplicitAbelianVarieties.XIdentityGetCondition (x.subInProof_8 β) A) :

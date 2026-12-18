@@ -3,7 +3,7 @@ import P.SiegelModularVarieties.SiegelSpaceAction.SymFromRows
 
 set_option autoImplicit false
 noncomputable section
-namespace OptimalSubvarieties.BinaryPolynomialImpl.ProjectiveVarietiesImpl
+namespace OptimalSubvarieties.AlgebraicPointDeformations.AnalyticDeformation
 open Filter Topology MvPolynomial
 
 variable {n : ℕ} (K : Subfield ℂ) (a : Fin n → ℂ)
@@ -197,7 +197,7 @@ theorem evalEqZero_82 (hC0Impl : SiegelModularVarieties.SequenceOfBlowupsConditi
     intro G hG
     obtain ⟨H, rfl⟩ := minpoly.dvd (frameInProof n K) α' hG
     rw [map_mul, hGerm_3, zero_mul]
-  choose f hAnalyticOnNhdEqHdiff rEqZero hfsImpl using rep hind
+  choose f hAnalyticOnNhdEqHdiff argumentInProof_438 hfsImpl using rep hind
   let Y : (Fin n → ℂ) → κ → ℂ := fun w k =>
     ∑ i ∈ Finset.range ((R k).natDegree + 1), f ((R k).coeff i) w * y w ^ i
   have hAnalyticAtEqAnalyticAtId : ∀ k, AnalyticAt ℂ (fun w => Y w k) 0 := fun k => by
@@ -208,7 +208,7 @@ theorem evalEqZero_82 (hC0Impl : SiegelModularVarieties.SequenceOfBlowupsConditi
     simp [Y, Finset.sum_apply]
   have hY0Impl : Y 0 = x := by
     funext k
-    simp only [Y, rEqZero, hy0]
+    simp only [Y, argumentInProof_438, hy0]
     rw [← hR k, Polynomial.aeval_def, hAlgebraMapIdentity_281, Polynomial.eval₂_eq_sum_range]
   have hGerm : ∀ k, ((fun w => Y w k : (Fin n → ℂ) → ℂ) : Germ (𝓝 (0 : Fin n → ℂ)) ℂ) = arithmeticActionSubring (R k) := by
     intro k
@@ -269,4 +269,4 @@ theorem evalEqZero_82 (hC0Impl : SiegelModularVarieties.SequenceOfBlowupsConditi
     rw [← hrel, ← Germ.coe_zero, Germ.coe_eq] at h1
     exact h1
 
-end OptimalSubvarieties.BinaryPolynomialImpl.ProjectiveVarietiesImpl
+end OptimalSubvarieties.AlgebraicPointDeformations.AnalyticDeformation

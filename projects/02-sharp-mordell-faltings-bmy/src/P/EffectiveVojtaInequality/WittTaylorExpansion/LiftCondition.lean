@@ -93,7 +93,7 @@ def NatAbsCondition (g : ℕ) {Φ B : Type} {s : ℕ} (κ : FrameTopSideSideData
 
 def ModelCardCondition_2 : Prop := ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : ModelInProof γ s Φ B)
   (φ : Type) [Fintype φ] (κ : φ → FrameTopSideSideData Φ B s) (l D g : ℕ), CardBoundedDegreeCondition g 𝓜 → l + D + card φ ≤ g →
-  (∀ f, NatAbsCondition g (κ f)) → ∃ 𝒜 : UniformlyEncardCondition γ (Fin s ⊕ Bool) (TowerConstantsImpl Φ s) φ, BoundedDegreeCondition_2 (G g) 𝒜 ∧
+  (∀ f, NatAbsCondition g (κ f)) → ∃ 𝒜 : UniformlyEncardCondition γ (Fin s ⊕ Bool) (FrameCoordIndex Φ s) φ, BoundedDegreeCondition_2 (G g) 𝒜 ∧
     (∀ I, AevalConditionIsUnitCondition 𝓜 I → 𝒜.CharZeroMvPolynomialCondition_2 I) ∧
     (∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (c : γ → WittVector p (ResidueGeometry.PrimeFieldClosure p)) (f : φ) Q R,
       (κ f).SubfieldWittVectorCondition 𝓜 l D p n c Q R → 𝒜.SubfieldWittVectorCondition p n c f Q R) ∧
@@ -101,7 +101,7 @@ def ModelCardCondition_2 : Prop := ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ
       derivationInProof_2 c t 𝓜.dl ≠ 0 → evalDerivation c t ϑ 𝓜.W = 0 → (∀ f, derivationInProof_2 c t 𝓜.dl * v f = evalDerivation c t ϑ (𝓜.el f)) →
       let x : Fin s ⊕ Bool → F := Sum.elim t fun j => u j
       derivationInProof_2 c x 𝒜.D ≠ 0 ∧ evalDerivation c x ϑ 𝒜.W = 0 ∧
-        (∀ f i, evalDerivation c x ϑ (𝒜.z f i) / derivationInProof_2 c x 𝒜.D = (κ f).towerImpl 𝓜 v u i) ∧
+        (∀ f i, evalDerivation c x ϑ (𝒜.z f i) / derivationInProof_2 c x 𝒜.D = (κ f).evalPoint 𝓜 v u i) ∧
         ∀ f, evalDerivation c x ϑ (𝒜.β f) / derivationInProof_2 c x 𝒜.D = (κ f).mvPolynomialInProof_4 𝓜 l D v u
 
 def CardNcardCondition : Prop := ∀ (Φ B : Type) [Fintype Φ] [Fintype B] (s g : ℕ), s + card Φ + card B ≤ g →
@@ -123,19 +123,19 @@ def ModelIdealCondition_13 : Prop :=
           1 + Real.log |(discr F : ℝ)| ≤ ρ * J → AevalCondition_2 I c → (∀ g, ht (c g) ≤ ρ * J) → ht ϑ ≤ C * J →
           (∀ f, ht (v f) ≤ C * J) → (∀ j, ht (u j : F) ≤ C' * J) → derivationInProof_2 c t 𝓜.dl ≠ 0 → evalDerivation c t ϑ 𝓜.W = 0 →
           (∀ f, derivationInProof_2 c t 𝓜.dl * v f = evalDerivation c t ϑ (𝓜.el f)) →
-          (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).towerImpl 𝓜 v u i) ≤ 1) → (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).towerImpl 𝓜 v u i) ≤ 1) →
+          (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).evalPoint 𝓜 v u i) ≤ 1) → (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).evalPoint 𝓜 v u i) ≤ 1) →
           d * J ≤ infinitePlaceMult_2 (fun κ : FrameTopSideSideData Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a b → MvPolynomialAevalCondition_2 e (r * J) t
 
-def LiftCondition_78 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → PrimeCharPCondition_120 G'
+def LiftCondition_78 : Prop := ∀ G G', JumpLift 1 G G' → PrimeCharPCondition_120 G'
 def LiftCondition_83 : Prop := ∀ G G', Lift G G' → PrimeCharPCondition_120 G → PrimeCharPCondition_122 G'
-def LiftCondition_57 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → MvPolynomialBoundedDegreeCondition_5 G'
+def LiftCondition_57 : Prop := ∀ G G', JumpLift 1 G G' → MvPolynomialBoundedDegreeCondition_5 G'
 def LiftCondition_55 : Prop := ∀ G G', Lift G G' → MvPolynomialNatDegreeCondition G'
 def LiftCondition_60 : Prop := PrimeWittVectorCondition → ∀ G G', Lift G G' → PrimeCharPCondition_122 G → IdealMvPolynomialCondition_40 G'
 def LiftCondition_8 : Prop := IdealMvPolynomialCondition_9 → ∀ G G', Lift G G' → MvPolynomialBoundedDegreeCondition_5 G → MvPolynomialNatDegreeCondition G →
   IdealMvPolynomialCondition_40 G → IdealMvPolynomialCondition_22 G (· = 1) → IdealMvPolynomialCondition_22 G' fun _ => True
 def LiftCondition_95 : Prop := PrimeMvPolynomialCondition → PolynomialMonicCondition_2 → ∀ G G', Lift G G' → ModelIdealCondition G'
 def LiftCondition_93 : Prop := PrimeCharPCondition_8 → ∀ G G', Lift G G' → ModelIdealCondition G → ModelIdealCondition_18 G'
-def LiftFacCondition : Prop := PrimeCharPCondition_8 → ∀ G G', ClosedConditionDimCondition 1 G G' → PrimeCharPCondition_130 G'
+def LiftFacCondition : Prop := PrimeCharPCondition_8 → ∀ G G', JumpLift 1 G G' → PrimeCharPCondition_130 G'
 def LiftPrimeCondition_4 : Prop := ∀ G G', Lift G G' → ModelIdealCondition_18 G → PrimeCharPCondition_130 G → ModelIdealCondition_12 G'
 def LiftPrimeCondition_2 : Prop := ∀ G G', Lift G G' → ModelIdealCondition_16 G'
 def LiftPrimeCondition_3 : Prop := ∀ G G', Lift G G' → ModelCardCondition_2 G'

@@ -80,8 +80,8 @@ theorem tendstoGtCofinite :
   have e : ∀ s, rankDistance ((𝔞.degreeOfLeN 𝔟).at Λ f s) (𝔞.at Λ f s ⊓ 𝔟.at Λ f s) =
       val (𝔞.at Λ f s ⊓ 𝔟.at Λ f s) - (𝔞.degreeOfLeN 𝔟).rank := fun s => by
     have hle : (𝔞.degreeOfLeN 𝔟).at Λ f s ≤ 𝔞.at Λ f s ⊓ 𝔟.at Λ f s :=
-      le_inf (SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun e => inf_le_left) _)
-        (SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun e => inf_le_right) _)
+      le_inf (SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun e => inf_le_left) _)
+        (SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun e => inf_le_right) _)
     rw [subIdentity_3 hle, cofiniteEq]
   simp only [e]
   simpa using (tendstoGtCofinite_4 ha hb f).sub_const (𝔞.degreeOfLeN 𝔟).rank
@@ -91,7 +91,7 @@ theorem tendstoGtCofinite_3 :
   have e : ∀ s, rankDistance ((𝔞.algebraicIndependentAlgebraic 𝔟).at Λ f s) (𝔞.at Λ f s ⊔ 𝔟.at Λ f s) =
       val (𝔞.at Λ f s ⊓ 𝔟.at Λ f s) - (𝔞.degreeOfLeN 𝔟).rank := fun s => by
     have hle : 𝔞.at Λ f s ⊔ 𝔟.at Λ f s ≤ (𝔞.algebraicIndependentAlgebraic 𝔟).at Λ f s :=
-      sup_le (SaturatedFamily.iSupMonoSubmoduleSystemLe SaturatedFamily.leSupLeftLeSupRightLe _) (SaturatedFamily.iSupMonoSubmoduleSystemLe SaturatedFamily.leSupRightLe_2 _)
+      sup_le (SaturatedFamily.fiber_mono SaturatedFamily.leSupLeftLeSupRightLe _) (SaturatedFamily.fiber_mono SaturatedFamily.leSupRightLe_2 _)
     rw [supCommInfCommEq, subIdentity_3 hle]
     linarith [RealValuedLattice.val_sup_add_val_inf (𝔞.at Λ f s) (𝔟.at Λ f s), cofiniteEq (Λ := Λ) (𝔞.algebraicIndependentAlgebraic 𝔟) f s,
       cofiniteEq (Λ := Λ) 𝔞 f s, cofiniteEq (Λ := Λ) 𝔟 f s, SaturatedFamily.addIdentity_132 ha hb]

@@ -10,13 +10,13 @@ theorem mulMemLinearMap (psImpl : PrimeLiftCondition) (cp : AddSubmonoidProjCond
   obtain ⟨-, pW, -, liftInProof, -⟩ := wt.2 p e
   obtain ⟨⟨φ₁, finrankEqSubmodule, -⟩, natDegreeEqQ, pS, -, uS, mvPolynomialBound_4, -⟩ := psImpl p 1 e.W e.toRingHomSubtype hp pW liftInProof
   obtain ⟨O, _, ι, φ, valuationSubringInProof_12, canInProof, cm, ⟨τ, hτ⟩, d1, d2, un⟩ := cp p _ φ₁ (X 0) hp pS.1 (natDegreeEqQ _ finrankEqSubmodule)
-  let π : SubmoduleSystemMatrixCondition 1 e.W →+* PowerSeries (ResidueField e.W) :=
+  let π : FinMvPowerSeries 1 e.W →+* PowerSeries (ResidueField e.W) :=
     (renameEquiv _ finOneEquiv).toRingEquiv.toRingHom.comp (MvPowerSeries.map (residue e.W))
   have πX : π (X 0) = PowerSeries.X := (congrArg _ (map_X _ _)).trans (rename_X _ _)
   have πs : Function.Surjective π := (renameEquiv _ finOneEquiv).surjective.comp fun F => by
     choose c h using fun m => residue_surjective (coeff m F)
     exact ⟨c, MvPowerSeries.ext h⟩
-  have hMapNatCastIff : ∀ s, π s = 0 ↔ (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ s := fun s => ⟨fun h => map_natCast (C (σ := Fin 1) (R := e.W)) p ▸ mvPowerSeriesIff fun m =>
+  have hMapNatCastIff : ∀ s, π s = 0 ↔ (p : FinMvPowerSeries 1 e.W) ∣ s := fun s => ⟨fun h => map_natCast (C (σ := Fin 1) (R := e.W)) p ▸ mvPowerSeriesIff fun m =>
     (isUnitIff_4 wt _).1 ((residue_eq_zero_iff _).1 (congrArg (coeff m) ((map_eq_zero_iff _ (renameEquiv _ finOneEquiv).injective).1 h))),
     fun ⟨c, h⟩ => by
       rw [h, map_mul, map_natCast, ← map_natCast (PowerSeries.C.comp (residue e.W)), RingHom.comp_apply,
@@ -72,7 +72,7 @@ theorem starIdentity (psImpl : PrimeLiftCondition) : MeasurableSpaceMeasureCondi
   have mvPolynomialInl : ∀ i, φ₂ (X i) = X i ^ p := Fin.forall_fin_two.2 ⟨ε.injective (by rw [h2, map_pow, ε0, hPowerSeries_17]),
     ε.injective (by rw [h2, map_pow, hMulLeftCancelIdentity, hPowerSeries_15, xMembership_2, map_pow])⟩
   have maxInProof_7 : ∀ x, φ₂ (C x) = C (e.toRingHomSubtype x) := fun x => ε.injective (by rw [h2, hFinSuccEquivCIdentity, hFinSuccEquivCIdentity, hPowerSeries_15, subalgebraMatrixGt])
-  have m1 : ∀ i k : Fin 2, (if i = k then 0 else X 0 : SubmoduleSystemMatrixCondition 1 e.W) ∈ Ideal.span (Set.range X) := fun i k => by
+  have m1 : ∀ i k : Fin 2, (if i = k then 0 else X 0 : FinMvPowerSeries 1 e.W) ∈ Ideal.span (Set.range X) := fun i k => by
     split_ifs
     exacts [zero_mem _, Ideal.subset_span ⟨0, rfl⟩]
   choose axImpl ofRealIdentity_2 mvPolynomialInr using fun i => (primrecGtUnpair _ _ c1 C _ (m1 i)).exists
@@ -83,7 +83,7 @@ theorem starIdentity (psImpl : PrimeLiftCondition) : MeasurableSpaceMeasureCondi
     ⟨RingHom.ext fun x => by simp [hFinSuccEquivCIdentity], Fin.forall_fin_two.2 ⟨by simp [ε0], by simp [hMulLeftCancelIdentity]⟩⟩ ⟨ofRealIdentity_2 0, mvPolynomialInr 0⟩
   refine ⟨φ₂, axImpl, pr, (PowerSeries.map r.ι).comp ε.toRingHom, ⟨pW, liftInProof, mvPolynomialInl, maxInProof_7⟩, fun F ⟨G, q⟩ => ?_,
     RingHom.ext fun F => by rw [← a0]; rfl, fun c => by simp [hFinSuccEquivCIdentity], fun φ' x c => RingHom.ext fun F => ?_, fun i => ⟨?_, ?_, boundedDegreeMvPolynomial_6 i, fun j => ?_⟩⟩
-  · have : C (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ (ε F : MvPowerSeries Unit _) := mvPowerSeriesIff fun m => r.ringHomDFunLike.2.2.2 _ ⟨coeff m G, (congrArg (coeff m) q).trans (by
+  · have : C (p : FinMvPowerSeries 1 e.W) ∣ (ε F : MvPowerSeries Unit _) := mvPowerSeriesIff fun m => r.ringHomDFunLike.2.2.2 _ ⟨coeff m G, (congrArg (coeff m) q).trans (by
       rw [← map_natCast (C (σ := Unit) (R := r.O)) p]; exact coeff_C_mul m G _)⟩
     rw [map_natCast] at this
     simpa only [map_natCast, RingEquiv.symm_apply_apply] using map_dvd ε.symm this

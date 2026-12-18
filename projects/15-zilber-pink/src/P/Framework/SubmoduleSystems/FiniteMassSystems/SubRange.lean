@@ -69,7 +69,7 @@ theorem appTag {P : SubmoduleSystem.{u} R} (φ : P.Hom M.toSubmoduleSystem) (ψ 
   rw [subEqMatrix, subEqMatrix, key, key]
 
 theorem subRange (hgen : ∀ (ι : Type) [Fintype ι],
-      RealValuedLattice.isAlgClosedIsLocalRing (L := M.Sub ι) {A | GeneratedBy (Set.range U) ι A} = Set.univ) :
+      RealValuedLattice.rankClosure (L := M.Sub ι) {A | GeneratedBy (Set.range U) ι A} = Set.univ) :
     ∃ χ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem, (∀ j, χ.app Unit (U j) = V j) ∧ SubAppCondition χ := by
   obtain ⟨P, φ, ψ, hP⟩ := SubmoduleSystem.algebraMapEqMatrixDependent M.toSubmoduleSystem N.toSubmoduleSystem
   choose W hW using fun j => hP (U j) (V j)

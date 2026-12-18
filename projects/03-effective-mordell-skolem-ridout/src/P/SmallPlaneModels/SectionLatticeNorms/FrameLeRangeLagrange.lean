@@ -1,6 +1,6 @@
 module
 public import P.SmallPlaneModels.SectionLatticeNorms.FrameCarrier
-public import P.SmallPlaneModels.SectionLatticeNorms.AbcAndLogarithmicRadicalBound
+public import P.SmallPlaneModels.SectionLatticeNorms.UMemIntegralClosureAtPlace2
 public import P.SmallPlaneModels.SectionLatticeNorms.UnivSupLePow
 
 @[expose] public section
@@ -31,7 +31,7 @@ theorem factorialMemTailGt (hE : S.SubmoduleDegreeLeFrameTrivData E k n D) {s : 
   have hu := (hE.isBounded c s hs).1
   have hf : (n.factorial : F) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n)
   rw [map_smul]
-  refine Frame.uMemAbcAndLogarithmicRadicalBound_2 (IsIntegral.smul _ hu) (hE.degree_le c) fun j hj i => ?_
+  refine Frame.uMemIntegralClosureAtPlace_2 (IsIntegral.smul _ hu) (hE.degree_le c) fun j hj i => ?_
   have key : ∀ x : F, (n.factorial : F)⁻¹ * (((n.factorial * N : ℕ) : F) ^ (j + 1) * x) =
       ((n.factorial * N : ℕ) : F) ^ j * (N * x) := fun x => by push_cast; field_simp; ring
   rw [_root_.smul_pow, Frame.aevalAevalCEq (hu.pow _), coeff_smul, coeff_smul, smul_eq_mul, smul_eq_mul, key,
@@ -52,9 +52,9 @@ theorem valuationLeOne_50 {N : ℕ} (hb : ∀ a, (N : F) • b a ∈ S.tailGt E 
   classical
   have hscImpl := (tailGtIffFrame.1 hs).2 c hc
   have hN' : (N : F) ≠ 0 := Nat.cast_ne_zero.2 hN
-  have hy : ∀ a, (N : F) • (S.frame c).triv k (b a) ∈ (S.frame c).abc_and_logarithmicRadicalBound l := fun a => by
+  have hy : ∀ a, (N : F) • (S.frame c).triv k (b a) ∈ (S.frame c).integralClosureAtPlace l := fun a => by
     rw [← map_smul]; exact (tailGtIffFrame.1 (hb a)).2 c hc
-  have hxi : (S.frame c).triv k s * ∏ a, ((N : F) • (S.frame c).triv k (b a)) ^ γ a ∈ (S.frame c).abc_and_logarithmicRadicalBound l :=
+  have hxi : (S.frame c).triv k s * ∏ a, ((N : F) • (S.frame c).triv k (b a)) ^ γ a ∈ (S.frame c).integralClosureAtPlace l :=
     mul_mem hscImpl (prod_mem fun a _ => pow_mem (hy a) _)
   have hxw : (S.frame c).triv k s * ∏ a, (S.frame c).triv k (b a) ^ γ a =
       ((N : F) ^ ∑ a, γ a)⁻¹ • ((S.frame c).triv k s * ∏ a, ((N : F) • (S.frame c).triv k (b a)) ^ γ a) := by

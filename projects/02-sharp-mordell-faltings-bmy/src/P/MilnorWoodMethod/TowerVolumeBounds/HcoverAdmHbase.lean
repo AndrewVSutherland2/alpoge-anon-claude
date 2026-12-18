@@ -196,9 +196,9 @@ private theorem volumeEqZero_9 (hS : FderivMvPolynomialCondition) {T : Type} [To
       (arithmeticCore_4 (connectedComponentIn_subset _ _) (hG _)) ⟨y w hw.1, hy w hw.1, polynomialEval_19 w hw.1⟩).2
   have hsub : V.p '' {x ∈ V.Ω | ∀ i, G i x = 0} ⊆
       ⋃ w : V.detLogIff s₀, V.p '' {x ∈ connectedComponentIn V.Ω w | G (i w w.2.1) x = 0} := by
-    rintro _ ⟨x, ⟨hx, hEvalNeZero⟩, rfl⟩
+    rintro _ ⟨x, ⟨hx, argumentInProof_412⟩, rfl⟩
     obtain ⟨w, hw, hxw⟩ := connectedComponentInIdentity_4 hS V hV hO hs₀ hx
-    refine mem_iUnion.2 ⟨⟨w, hw⟩, x, ⟨?_, hEvalNeZero _⟩, rfl⟩
+    refine mem_iUnion.2 ⟨⟨w, hw⟩, x, ⟨?_, argumentInProof_412 _⟩, rfl⟩
     rw [← hxw]
     exact mem_connectedComponentIn hx
   exact measure_mono_null hsub (measure_iUnion_null mvPolynomialInProof_1019)

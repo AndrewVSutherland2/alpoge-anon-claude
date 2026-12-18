@@ -69,7 +69,7 @@ private theorem siegelMatrix_2 : SiegelImpl (I • (1 : Matrix (Fin g) (Fin g) �
   rw [h]
   exact PosDef.one
 
-private theorem siegelGtAdd_3 (hS : MatrixSiegelCondition_5) (M : ℕ)
+private theorem siegel_line_differentiableAt_thetaConst (hS : MatrixSiegelCondition_5) (M : ℕ)
     {τ₀ D : Matrix (Fin g) (Fin g) ℂ} (hD : D.IsSymm) {z₀ : ℂ} (hz₀ : SiegelImpl (τ₀ + z₀ • D)) :
     (∀ᶠ z in 𝓝 z₀, SiegelImpl (τ₀ + z • D)) ∧
       ∀ c : CharZeroDerivationRankGermData g M,
@@ -121,7 +121,7 @@ theorem mvPolynomialSubmodule_3 : ArithmeticAbelianHeightsCondition_162 := by
     have h1 : (1 : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ) ∈ idealMvPolynomial_17 g M := by
       rw [htop]
       exact Submodule.mem_top
-    have hmem : expInProof_4 M (I • (1 : Matrix (Fin g) (Fin g) ℂ)) ∈ matrixSiegel_2 g M :=
+    have hmem : expInProof_4 M (I • (1 : Matrix (Fin g) (Fin g) ℂ)) ∈ thetaConstantCone g M :=
       ⟨_, siegelMatrix_2, 1, by simp⟩
     have := (mem_vanishingIdeal_iff.mp h1) _ hmem
     simp at this
@@ -138,20 +138,20 @@ theorem mvPolynomialSubmodule_3 : ArithmeticAbelianHeightsCondition_162 := by
     set Ω : Set ℂ := {z : ℂ | SiegelImpl (τ₀ + z • D)} with mvPowerSeriesPderiv
     let F : ℂ → CharZeroDerivationRankGermData g M → ℂ := fun z c =>
       (s₀ + z * (s₁ - s₀)) * expInProof M (τ₀ + z • D) c
-    have hMatrixSiegelIdentity : ∀ z ∈ Ω, F z ∈ matrixSiegel_2 g M := fun z hz =>
+    have argumentInProof_294 : ∀ z ∈ Ω, F z ∈ thetaConstantCone g M := fun z hz =>
       ⟨τ₀ + z • D, hz, s₀ + z * (s₁ - s₀), by funext c; simp [F, expInProof_4]⟩
     have finiteDimensionalInProof_43 : ∀ z ∈ Ω, ∀ c, DifferentiableAt ℂ (fun w => F w c) z := by
       intro z hz c
       exact ((differentiableAt_const s₀).add (differentiableAt_id.mul_const _)).mul
-        ((siegelGtAdd_3 hS M hD hz).2 c)
-    have hopen : IsOpen Ω := isOpen_iff_mem_nhds.mpr fun z hz => (siegelGtAdd_3 hS M hD hz).1
+        ((siegel_line_differentiableAt_thetaConst hS M hD hz).2 c)
+    have hopen : IsOpen Ω := isOpen_iff_mem_nhds.mpr fun z hz => (siegel_line_differentiableAt_thetaConst hS M hD hz).1
     have h0 : (0 : ℂ) ∈ Ω := by simpa [mvPowerSeriesPderiv] using isSymmInProof_32
     have h1 : (1 : ℂ) ∈ Ω := by simpa [mvPowerSeriesPderiv, denInProof_12] using hτ₁
     have hF0 : F 0 = s₀ • expInProof_4 M τ₀ := by funext c; simp [F, expInProof_4]
     have hF1Impl : F 1 = s₁ • expInProof_4 M τ₁ := by funext c; simp [F, expInProof_4, denInProof_12]
     have hzeroImpl : ∀ z ∈ Ω, aeval (F z) P * aeval (F z) Q = 0 := by
       intro z hz
-      have h := hPQ (F z) (hMatrixSiegelIdentity z hz)
+      have h := hPQ (F z) (argumentInProof_294 z hz)
       rwa [map_mul] at h
     have hfne : ∀ᶠ z in 𝓝 (0 : ℂ), aeval (F z) P ≠ 0 :=
       (differentiableAtGtAeval_2 F (finiteDimensionalInProof_43 0 h0) P).continuousAt.eventually_ne (by rwa [hF0])

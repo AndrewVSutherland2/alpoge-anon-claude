@@ -36,12 +36,12 @@ theorem rangeIffPresheaf (F : IntermediateField ℚ ℂ) (ι : AlgebraicClosure 
   have hi : IsIntegral F z := hz.isIntegral
   set f := (minpoly F z).map (algebraMap F (AlgebraicClosure F)) with hf
   have hs : f.Splits := IsAlgClosed.splits f
-  have rEqZero : f ≠ 0 := Polynomial.map_ne_zero (minpoly.ne_zero hi)
+  have argumentInProof_438 : f ≠ 0 := Polynomial.map_ne_zero (minpoly.ne_zero hi)
   have hr : (f.map (ι : AlgebraicClosure F →+* ℂ)).IsRoot z := by
     rw [hf, Polynomial.map_map, AlgHom.comp_algebraMap_of_tower]
     rw [Polynomial.IsRoot, Polynomial.eval_map_algebraMap]
     exact minpoly.aeval F z
-  obtain ⟨z0, hz0Impl⟩ := hs.mem_range_of_isRoot rEqZero hr
+  obtain ⟨z0, hz0Impl⟩ := hs.mem_range_of_isRoot argumentInProof_438 hr
   exact ⟨z0, hz0Impl⟩
 
 theorem affineIdentity {W : WeierstrassCurve.Affine ℂ} {x y x' y' : ℂ} (hx : x = x') (hy : y = y')

@@ -22,15 +22,15 @@ theorem subtypeIdentity_6 (y : V → R) : Subtype.val ∘ elimPos_3 hD hc hR y =
   funext p
   rcases p with v | a | j | j <;> rfl
 
-theorem comapSubmoduleLeElimNode (hG : 0 < G) (ψ : FamNodeData (R ⊕ D.J) B G) {F' : TensorValuation (R ⊕ D.J)}
+theorem comapLeElimNode (hG : 0 < G) (ψ : FamNodeData (R ⊕ D.J) B G) {F' : TensorValuation (R ⊕ D.J)}
     (hF' : ψ.StrictDerivationCondition F' id id)
     (y : V → R) (t : D.J → Set.Icc (0 : ℝ) 1) :
-    ∑ b, ((ψ.comapSubmodule .inl).I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h) ≤
+    ∑ b, ((ψ.comap .inl).I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h) ≤
       (∑ b, ψ.I b fun h : {h // elimNode D h = b} => Sum.map (elimPos_3 hD hc hR y) id (hparImpl D h)) +
         ∑ j, F'.d (.inr j) (.inl (elimPos_5 hD hc hR t (.inr j))) := by
   let f : OptionCarrier D → R ⊕ D.J := fun h => Sum.map (elimPos_3 hD hc hR y) id (hparImpl D h)
   let g : OptionCarrier D → R ⊕ D.J := fun h => .inl (elimPos_5 hD hc hR t h)
-  have key : ∀ b, ((ψ.comapSubmodule .inl).I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h) ≤
+  have key : ∀ b, ((ψ.comap .inl).I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h) ≤
       (ψ.I b fun h : {h // elimNode D h = b} => f h) + ∑ h : {h // elimNode D h = b}, F'.d (f h) (g h) :=
     fun b => le_of_eq_of_le rfl
       (ψ.posBound_2 hG hF' b (fun h : {h // elimNode D h = b} => f h) fun h => g h)
@@ -56,15 +56,15 @@ theorem iccLeSchemeAt (hG : 0 < G) {T : FamImpl B Z W V X} (h0 : T ≠ 0) (y : V
     (ψ : FamNodeData (R ⊕ D.J) B G) (hψ : ψ.StrictDerivationCondition F.toTensorValuation Subtype.val Sum.inl) :
     ∃ t : D.J → Set.Icc (0 : ℝ) 1,
       lam * ∑ b, sinInProof (D.valuationIdentity_11 b) + M * ∑ j, D.lengthInProof j +
-        ((ψ.comapSubmodule .inl).val T y + lam * ∑ b, integralIdentityCoeffIdentity hD hc hR (ψ.comapSubmodule .inl) t b) -
+        ((ψ.comap .inl).val T y + lam * ∑ b, integralIdentityCoeffIdentity hD hc hR (ψ.comap .inl) t b) -
         κ * posNode_2 D (fun j => t j) -
         ρ * ∑ j, (D.lengthInProof j + lam) ≤ ψ.val (schemeAt D FrameCondition TrdegOverCondition Dc T) (Sum.map (elimPos_3 hD hc hR y) id) := by
   obtain ⟨F', hF'⟩ := ψ.logIdentity_14 hG
   have hd : ∀ p q : R, F'.d (.inl p) (.inl q) = dist (p : EuclideanPlane) q := fun p q => by
-    rw [← TensorValuation.comapSubmoduleIdentity_4 F' Sum.inl p q, show F'.comapSubmodule Sum.inl = F.comapSubmodule Subtype.val from
+    rw [← TensorValuation.comapIdentity_4 F' Sum.inl p q, show F'.comap Sum.inl = F.comap Subtype.val from
       TensorValuation.ext (funext fun x => by
         rcases x with ⟨V', X', T', y'⟩
-        exact (hF' T' (Sum.inl ∘ y')).symm.trans (hψ T' y')), TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist]
+        exact (hF' T' (Sum.inl ∘ y')).symm.trans (hψ T' y')), TensorValuation.comapIdentity_4, F.d_eq_dist]
   have hl : 0 ≤ lam := by rw [← hlam]; exact Real.log_natCast_nonneg _
   choose t ht using fun j => algebraMapEqMatrixDependent F' (.inl (elimPos_3 hD hc hR y (.inr (.inr (.inl j))))) (.inr j)
     (.inl (elimPos_3 hD hc hR y (.inr (.inr (.inr j)))))
@@ -77,13 +77,13 @@ theorem iccLeSchemeAt (hG : 0 < G) {T : FamImpl B Z W V X} (h0 : T ≠ 0) (y : V
   refine ⟨t, ?_⟩
   have hsum := sum_le_sum fun j (_ : j ∈ univ) => ht j
   have hobj := inlLeSchemeAt D FrameCondition TrdegOverCondition Dc hG ψ hF' h0 (Sum.map (elimPos_3 hD hc hR y) id)
-  have homogeneousComponentMemMove := comapSubmoduleLeElimNode hD hc hR hG ψ hF' y t
+  have homogeneousComponentMemMove := comapLeElimNode hD hc hR hG ψ hF' y t
   have hdefImpl := mul_le_mul_of_nonneg_left (posNodeLeSum_2 hD t) (sub_nonneg.2 hκ)
   rw [hlam, hM] at hobj
   simp only [integralIdentityCoeffIdentity, posNode_2, elimPos_5, elimPos, Sum.elim_inr, Sum.map_inl, Sum.map_inr, id_eq,
     sum_add_distrib, sum_sub_distrib, ← mul_sum, sum_const, nsmul_eq_mul, mul_left_comm _ (lam - κ)]
     at hsum hobj homogeneousComponentMemMove hdefImpl ⊢
-  have e : (ψ.comapSubmodule .inl).val T y = ψ.val T fun v => .inl (elimPos_3 hD hc hR y (.inl v)) := rfl
+  have e : (ψ.comap .inl).val T y = ψ.val T fun v => .inl (elimPos_3 hD hc hR y (.inl v)) := rfl
   linarith [mul_le_mul_of_nonneg_left homogeneousComponentMemMove hl]
 
 theorem logStrictBound_10 (hD : D.ValuationCondition ε γ₀) {κ lam ρ : ℝ} (hκ : κ ≤ lam) (hρ : 0 < ρ) :
@@ -91,10 +91,10 @@ theorem logStrictBound_10 (hD : D.ValuationCondition ε γ₀) {κ lam ρ : ℝ}
       ∃ d : D.J → ℕ, ∀ j, 0 < d j ∧
       Real.log m + (lam - κ) * D.γ j / D.lengthInProof j - ρ ≤ Real.log (d j) ∧
       Real.log (d j) ≤ Real.log m + (lam - κ) * D.γ j / D.lengthInProof j := by
-  have differentiableOnEqExp : ∀ c : ℝ, ∀ᶠ m : ℕ in atTop, c ≤ Real.log m := fun c =>
+  have argumentInProof_397 : ∀ c : ℝ, ∀ᶠ m : ℕ in atTop, c ≤ Real.log m := fun c =>
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop c
   obtain ⟨m, hm0, hm1, hm2Impl⟩ := ((eventually_gt_atTop 0).and ((eventually_all.2 fun j =>
-    differentiableOnEqExp (ρ + lam * (D.lengthInProof j / (4 * ρ) + 1 / 2))).and (logPos_13 hρ))).exists
+    argumentInProof_397 (ρ + lam * (D.lengthInProof j / (4 * ρ) + 1 / 2))).and (logPos_13 hρ))).exists
   choose d hd using fun j => hm2Impl ((lam - κ) * D.γ j / D.lengthInProof j)
     (div_nonneg (mul_nonneg (sub_nonneg.2 hκ) (hD.hValueNonneg_12 j)) (hD.valuePos_39 j).le)
   exact ⟨m, hm0, hm1, d, hd⟩
@@ -161,13 +161,13 @@ theorem polynomialDistinct_3 {T : FamImpl B Z W V X} {y : V → EuclideanPlane} 
     linarith
   obtain ⟨l₀, hl₀⟩ :=
     addEqSym F hD hc hR hγ hy T (subsetConvexHull y) hκ (by positivity : (0 : ℝ) < ε' / 3) h
-  obtain ⟨l, hAlgebraMapNeZero, hl⟩ := ((eventually_gt_atTop 0).and ((Real.tendsto_log_atTop.comp
+  obtain ⟨l, argumentInProof_405, hl⟩ := ((eventually_gt_atTop 0).and ((Real.tendsto_log_atTop.comp
     tendsto_natCast_atTop_atTop).eventually_ge_atTop (max κ (l₀ : ℝ)))).exists
   obtain ⟨hLamEqMulNonneg_2, hLogMaxLeIff⟩ : κ ≤ Real.log l ∧ (l₀ : ℝ) ≤ Real.log l := max_le_iff.1 hl
   obtain ⟨ρ, hρ, realInProof_79⟩ :=
     exists_pos_mul_lt (by positivity : (0 : ℝ) < ε' / 3) (∑ j, (D.lengthInProof j + Real.log l))
   obtain ⟨m, hm0, hm, d, hd⟩ := logStrictBound_10 hD hLamEqMulNonneg_2 hρ
-  have : Nonempty (Fin l) := ⟨⟨0, hAlgebraMapNeZero⟩⟩
+  have : Nonempty (Fin l) := ⟨⟨0, argumentInProof_405⟩⟩
   have : Nonempty (Fin m) := ⟨⟨0, hm0⟩⟩
   have : ∀ j, Nonempty (Fin (d j)) := fun j => ⟨⟨0, (hd j).1⟩⟩
   by_contra hcon
@@ -188,11 +188,11 @@ theorem polynomialDistinct_3 {T : FamImpl B Z W V X} {y : V → EuclideanPlane} 
       rw [updateInrEqLog]
       simp only [Fintype.card_fin]
       ring)
-  have fIdentity : (ψ.comapSubmodule Sum.inl).StrictDerivationCondition F.toTensorValuation Subtype.val id := fun S z => hψ S z
+  have fIdentity : (ψ.comap Sum.inl).StrictDerivationCondition F.toTensorValuation Subtype.val id := fun S z => hψ S z
   obtain ⟨t, ht⟩ := iccLeSchemeAt F hD hc hR hy h0 (subsetConvexHull y) (FrameCondition := Fin l) (TrdegOverCondition := Fin m)
     (Dc := fun j => Fin (d j)) (by rw [Fintype.card_fin]) (by rw [Fintype.card_fin]) hLamEqMulNonneg_2 hρ
     (fun j => by rw [Fintype.card_fin]; exact (hd j).2.1) hm ψ hψ
-  linarith [hl₀ t (ψ.comapSubmodule Sum.inl) fIdentity, mul_le_mul_of_nonneg_right hLogMaxLeIff
+  linarith [hl₀ t (ψ.comap Sum.inl) fIdentity, mul_le_mul_of_nonneg_right hLogMaxLeIff
     (sum_nonneg fun b (_ : b ∈ univ) => valueNonneg_65 F hD hc hR hγ fIdentity t b)]
 
 theorem equivIdentity_7 (T : FamImpl B Z W V X) (n q : ℕ) (z : B → Fin n → Fin q → Z) (w : B → Fin n → Fin q → W)

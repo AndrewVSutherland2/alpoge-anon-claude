@@ -17,8 +17,8 @@ theorem subLeRexp_3 {S : ℝ → ℝ} {L : NNReal} {ℓ σ : ℝ}
   set I : ℝ := ∫ u in Set.Ioi (0 : ℝ), f u with hI
   set K : ℝ := (L : ℝ) + 1 with hK
   have hCoefficientNormEqMulPos : 0 < K := by positivity
-  have rEqZero : ∀ u, 0 ≤ f u := fun u => mul_nonneg (abs_nonneg _) (exp_pos _).le
-  have hI0 : 0 ≤ I := setIntegral_nonneg measurableSet_Ioi fun u _ => rEqZero u
+  have argumentInProof_438 : ∀ u, 0 ≤ f u := fun u => mul_nonneg (abs_nonneg _) (exp_pos _).le
+  have hI0 : 0 ≤ I := setIntegral_nonneg measurableSet_Ioi fun u _ => argumentInProof_438 u
   refine ⟨Real.sqrt (4 * K * I), fun t ht => ?_⟩
   set m : ℝ := |S t - ℓ| with hm
   have hm0 : 0 ≤ m := abs_nonneg _
@@ -52,7 +52,7 @@ theorem subLeRexp_3 {S : ℝ → ℝ} {L : NNReal} {ℓ σ : ℝ}
     ring
   rw [hvol] at hgeImpl
   have hle : ∫ u in Set.Ioc t (t + h), f u ≤ I :=
-    setIntegral_mono_set hint (Eventually.of_forall fun u => rEqZero u)
+    setIntegral_mono_set hint (Eventually.of_forall fun u => argumentInProof_438 u)
       (Eventually.of_forall hsub)
   set e : ℝ := rexp (σ * t) with he
   have he0 : 0 < e := exp_pos _

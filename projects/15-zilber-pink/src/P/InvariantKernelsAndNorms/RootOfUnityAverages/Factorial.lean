@@ -9,8 +9,8 @@ open AutomorphicForms (Bd adjoinEqA StarCastGtCondition cardEqT kroneckerMapEqTr
 open MeasureTheory Metric
 
 theorem posDefInProof_32 (D : Dt) {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) : (D.summableGtExp x).PosDef := by
-  have h1 : x ∈ pts D.L := connectedComponentIn_subset (pts D.L) D.y₀ hx
-  simp only [pts, Set.mem_ofPred_eq] at h1
+  have h1 : x ∈ periodPoints D.L := connectedComponentIn_subset (periodPoints D.L) D.y₀ hx
+  simp only [periodPoints, Set.mem_ofPred_eq] at h1
   exact h1.2
 
 theorem valueNonneg_339 (D : Dt) {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) (v : MatrixMvPolynomialCondition D.n ℝ) : 0 ≤ instValuationSubringMax D x v := by
@@ -31,18 +31,18 @@ theorem filterLePow_7 (sepInProof_2 : PosDefCardCondition) (D : Dt) {x : MatrixM
     (s : Finset (MatrixMvPolynomialCondition D.n ℝ)) (hs : ∀ y ∈ s, y ∈ D.X ∧ ∀ y' ∈ s, y ≠ y' → δ ≤ derivLogDeriv D y y') :
     ((s.filter (fun y => derivLogDeriv D x y ≤ r)).card : ℝ) ≤ (3 * A) ^ D.n := by
   set l : ℝ := (1 + √r) ^ c₀ / δ with hl
-  have hAlgebraMapNeZero : 0 < l := by rw [hl]; positivity
+  have argumentInProof_405 : 0 < l := by rw [hl]; positivity
   set s' := (s.filter (fun y => derivLogDeriv D x y ≤ r)).image (fun y => y - x) with hs'
   have hcard : s'.card = (s.filter (fun y => derivLogDeriv D x y ≤ r)).card :=
     Finset.card_image_of_injective _ sub_left_injective
   have hP : (s'.card : ℝ) ≤ (2 * √(l * r) + 1) ^ D.n := by
-    apply sepInProof_2 D.n (l • D.summableGtExp x) (√(l * r)) s' ((posDefInProof_32 D hx).smul hAlgebraMapNeZero) (Real.sqrt_nonneg _)
+    apply sepInProof_2 D.n (l • D.summableGtExp x) (√(l * r)) s' ((posDefInProof_32 D hx).smul argumentInProof_405) (Real.sqrt_nonneg _)
     intro v hvImpl
     simp only [hs', Finset.mem_image, Finset.mem_filter] at hvImpl
     obtain ⟨y, ⟨hy, hyr⟩, rfl⟩ := hvImpl
     constructor
-    · rw [mulIdentity_1115, Real.sq_sqrt (mul_nonneg hAlgebraMapNeZero.le hr)]
-      exact mul_le_mul_of_nonneg_left hyr hAlgebraMapNeZero.le
+    · rw [mulIdentity_1115, Real.sq_sqrt (mul_nonneg argumentInProof_405.le hr)]
+      exact mul_le_mul_of_nonneg_left hyr argumentInProof_405.le
     · intro w hw hvw
       simp only [hs', Finset.mem_image, Finset.mem_filter] at hw
       obtain ⟨y', ⟨hy', hCastLEIdentity⟩, rfl⟩ := hw

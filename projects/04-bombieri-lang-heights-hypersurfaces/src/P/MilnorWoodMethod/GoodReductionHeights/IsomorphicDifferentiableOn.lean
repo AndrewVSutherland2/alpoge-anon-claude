@@ -60,7 +60,7 @@ private lemma continuousGt_2 (s : K) : Continuous fun φ : MvPolynomialAevalCond
 
 end Values
 
-section SubalgebraIdealCondition_2
+section Rooting
 variable {y : Fin d → K} (A : GenIndexLocRedData k y n) {R : Subalgebra k K} {U : SpaceMvPolynomialIsCoveringMapOnData (MvPolynomialAevalCondition R) n}
 
 private lemma normLeC_18 {b : Fin A.N} {T : ValuationAlgebraMapNatTraceDualData (MvPolynomialAevalCondition R) n} (hT : A.DifferentiableOnBallCondition b T) {s : K} (hs : s ∈ A.ring b) :
@@ -79,7 +79,7 @@ private lemma normLeDetIdentity_8 (hR : A.SignIdentityWittVectorCondition R) (hB
   exact ⟨B, fun φ => (hB φ).trans_eq (by rw [detIdentityIdentity_6 A φ])⟩
 
 private lemma isomorphicInProof_4 (hR : A.SignIdentityWittVectorCondition R) (hU : DerivationDimKerIsClopenFormallyData U A.submonoidEndRes A.D) {b : Fin A.N} {T : ValuationAlgebraMapNatTraceDualData (MvPolynomialAevalCondition R) n}
-    (hT : A.DifferentiableOnBallCondition b T) : T.IsomorphicImpl_2 U.α (MvPolynomialAevalCondition.val (A.σ b) ∘ T.ι) := by
+    (hT : A.DifferentiableOnBallCondition b T) : T.BoundedDiffLogNormSq U.α (MvPolynomialAevalCondition.val (A.σ b) ∘ T.ι) := by
   have hMatrixZModEqMapSub : A.σ b ∈ R := hR.1 (A.s b)
   have algebraMapInProof_146 : A.σ b ≠ 0 := A.ne b
   choose C hC using fun i : Fin (n + 1) => normLeC_18 A hT (subsetAdjoinMem_4 A b (A.o i))
@@ -123,7 +123,7 @@ private lemma differentiableOnInProof_8 {ξ : Fin n → K} {D : Fin n → Deriva
 private lemma isomorphicGtLog (hR : A.SignIdentityWittVectorCondition R) {b : Fin A.N} {T : ValuationAlgebraMapNatTraceDualData (MvPolynomialAevalCondition R) n} (hT : A.DifferentiableOnBallCondition b T)
     {r : ℕ} (w : Fin r → K) {s : K} (hs0 : s ≠ 0) (hSMemR : s ∈ R) (hRMembership_4 : s⁻¹ ∈ R) (hw : ∀ j, w j / s ∈ A.ring b)
     {j : Fin r} (hj : s / w j ∈ A.ring b) (hj0 : w j ≠ 0) :
-    T.IsomorphicImpl_2 (fun φ => Real.log (detIdentity (φ.inlIdentity w))) (MvPolynomialAevalCondition.val s ∘ T.ι) := by
+    T.BoundedDiffLogNormSq (fun φ => Real.log (detIdentity (φ.inlIdentity w))) (MvPolynomialAevalCondition.val s ∘ T.ι) := by
   choose M hM using fun i => normLeC_18 A hT (hw i)
   obtain ⟨M₀, hOneBound_23⟩ := normLeC_18 A hT hj
   have hValues_2 : ∀ i, w i / s ∈ R := fun i => genLeDetLog A hR b (hw i)
@@ -165,7 +165,7 @@ private lemma isomorphicGtLog (hR : A.SignIdentityWittVectorCondition R) {b : Fi
     rw [Real.log_mul hM2.ne' hn.ne'] at h
     linarith [le_max_right (Real.log (∑ i, M i ^ 2 + 1)) (Real.log (max M₀ 1 ^ 2))]
 
-end SubalgebraIdealCondition_2
+end Rooting
 
 section CharZeroFilterConditionCondition
 variable (A : MvPolynomialLenData k K n) {R : Subalgebra k K} {U : SpaceMvPolynomialIsCoveringMapOnData (MvPolynomialAevalCondition R) n}
@@ -187,7 +187,7 @@ private lemma mulMemPowMem {c : ℕ} (hc : A.ValuationSubringAlgebraMapCondition
 
 private lemma isomorphicInProof_6 {c : ℕ} (hR : A.SignIdentityWittVectorCondition R) (hU : DerivationDimKerIsClopenFormallyData U A.submonoidEndRes A.D) {ω : Fin A.N → K}
     (hω : ArithmeticConeCondition A c ω) (hMem_38 : ∀ b, ω b ∈ R ∧ (ω b)⁻¹ ∈ R) {b : Fin A.N} {T : ValuationAlgebraMapNatTraceDualData (MvPolynomialAevalCondition R) n}
-    (hT : A.DifferentiableOnBallCondition b T) : T.IsomorphicImpl_2 (fieldEquivMatrixCondition A U c ω) (MvPolynomialAevalCondition.val (ω b) ∘ T.ι) := by
+    (hT : A.DifferentiableOnBallCondition b T) : T.BoundedDiffLogNormSq (fieldEquivMatrixCondition A U c ω) (MvPolynomialAevalCondition.val (ω b) ∘ T.ι) := by
   have hσ : ∀ b, A.σ b ∈ R := fun b => hR.1 _
   have hF : ∀ b, A.σ b ^ c * ω b ∈ R := fun b => R.mul_mem (R.pow_mem (hσ b) c) (hMem_38 b).1
   have hg : ∀ b', (A.σ b' / A.σ b) ^ c * (ω b' / ω b) ∈ A.ring b := fun b' => (hω b').2 b

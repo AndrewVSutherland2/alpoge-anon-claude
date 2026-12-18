@@ -1,6 +1,6 @@
 module
 public import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.UnivFilterCondition
 public import P.LocalDegreesAtPrimes.WordMatrices.IocGrpOver
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.MatrixLeStep
@@ -14,7 +14,7 @@ public import P.Framework.SubmoduleSystems.FiniteMassSystems.LowStepFtopData
 noncomputable section
 open scoped NNReal
 open Filter Topology
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ExistsNatOneDivLtTendstoOneDivAddTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ExistsNatOneDivLtTendstoOneDivAddTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem hSSIdentityMem {𝔏 : Type} [CompleteRankLattice 𝔏] (v : GeometryPlace 𝔏) : v.T.o ∈ v.T.C Unit := by
@@ -88,7 +88,7 @@ theorem closedMonotoneLe_2 {𝔏 : Type} [CompleteRankLattice 𝔏] (v : Geometr
   rwa [← ClosedSubmoduleSystem.singleEqMul _ _ (hSSIdentityMem v), show -ε + (φ + ε) = φ by ring] at h
 
 theorem boundedDegree_46 {𝔏 : Type} [CompleteRankLattice 𝔏] (v : GeometryPlace 𝔏) {y : L2Filtration 𝔏} {φ : ℝ} (hφ : 0 ≤ φ)
-    (hy : StepCondition y.shiftByNegFirstMoment φ) : v.T.BoundedDegreeImpl (v.isUnitIffEval y).pt.1 φ :=
+    (hy : StepCondition y.shiftByNegFirstMoment φ) : v.T.NearUnitLattice (v.isUnitIffEval y).pt.1 φ :=
   ⟨closedMonotoneLe_2 v hy, closedBotLeLe v hy⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ExistsNatOneDivLtTendstoOneDivAddTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ExistsNatOneDivLtTendstoOneDivAddTheory

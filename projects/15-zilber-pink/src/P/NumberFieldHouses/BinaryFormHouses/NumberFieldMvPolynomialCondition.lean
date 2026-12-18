@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticAllDegreesFormCondition4
 import P.NumberFieldHouses.BinaryFormHouses.ArithmeticCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.PrimePowerModules.RadicalEqProdPrimeFactorsRadicalTheory (ex)
 
@@ -101,4 +101,4 @@ def NumberFieldMvPolynomialCondition_60 : Prop := ∀ (F : Type) [Field F] [Numb
   NumberFieldMvPolynomialRelInfinite q r K G H h N j z s₀ n₀ M →
   NumberFieldMvPolynomialRelInlData q r K (mvPolynomialInProof_46 j G) h N (normFinrank (evalInl j G z)) (logFinrank_7 q r F H) z s₀ n₀ M
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

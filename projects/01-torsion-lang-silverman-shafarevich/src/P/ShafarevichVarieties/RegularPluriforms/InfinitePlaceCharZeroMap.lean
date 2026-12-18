@@ -25,12 +25,12 @@ theorem infinitePlaceCharZeroMap : RingsProductRootAdaptData → ProjectiveVarie
   obtain ⟨d', q', G', evalEqZero_3, genIdentity⟩ := o.hMap_76 N' (r * n) E L z tr fun c => ⟨(hz c).1, (hz c).2.1, (hz c).2.2.1⟩
   have ex : ∀ (c : H × Fin (N' + 1)) i, ∃ l, x c.1 i l ≠ 0 ∧ ∀ j, x c.1 i j / x c.1 i l ∈ subalgebraInProof_72 E z c.2 := fun c i => by
     simpa only [Equiv.symm_apply_apply] using (hz c.2).2.2.2 (ε (c.1, i))
-  choose l hAlgebraMapNeZero hl using ex
+  choose l argumentInProof_405 hl using ex
   choose e₀ subringInProof_4 hF hχ using fun c => BlockDiagonalApplyLiftOfRightTheory.evalEqPow (gen G') z (fun f k h => (genIdentity.2 f k h).2) c (hz c).1 (subalgebraInProof_72 E z c) rfl
   obtain ⟨x', hx'⟩ : ∃ x' : H × Fin (N' + 1) → Fin r → Fin N → L, ∀ c i, x' c i = (x c.1 i (l c i))⁻¹ • x c.1 i := ⟨_, fun _ _ => rfl⟩
   have rangeMeasure : ∀ c i j, x' c i j = x c.1 i j / x c.1 i (l c i) := fun c i j => by
     rw [hx', Pi.smul_apply, smul_eq_mul, div_eq_inv_mul]
-  have x1 : ∀ c i, x' c i (l c i) = 1 := fun c i => (rangeMeasure _ _ _).trans (div_self (hAlgebraMapNeZero c i))
+  have x1 : ∀ c i, x' c i (l c i) = 1 := fun c i => (rangeMeasure _ _ _).trans (div_self (argumentInProof_405 c i))
   have valuationBound : ∀ c i j, x' c i j ∈ subalgebraInProof_72 E z c.2 := fun c i j => (rangeMeasure c i j).symm ▸ hl c i j
   obtain ⟨ξ, hξ⟩ : ∃ ξ : ∀ c : H × Fin (N' + 1), Fin r → Fin N → subalgebraInProof_72 E z c.2, ∀ c i, (fun j => (ξ c i j : L)) = x' c i :=
     ⟨fun c i j => ⟨_, valuationBound c i j⟩, fun _ _ => rfl⟩
@@ -48,7 +48,7 @@ theorem infinitePlaceCharZeroMap : RingsProductRootAdaptData → ProjectiveVarie
       O.valuation ω ≤ O.valuation (Δ (c β) (S β).1) := fun β O a b => by
     rw [hM, SubmonoidClass.coe_finsetProd, map_prod, Finset.prod_eq_one_iff_of_le_one fun i _ => (O.valuation_le_one_iff _).2 (a _)] at b
     have := (pMemIdeal (c β).1).int O (fun s => a (algebraMap E _ s)) (l (c β)) (S β).1 (S β).2.1 (S β).2.2 fun i =>
-      ⟨(ne β).1 i, hAlgebraMapNeZero _ i, fun j => a ⟨_, hl _ i j⟩, by rw [← hx', ← aeval_def, ← hIsHomogeneousEqEventuallyAll]; exact b i (Finset.mem_univ i)⟩
+      ⟨(ne β).1 i, argumentInProof_405 _ i, fun j => a ⟨_, hl _ i j⟩, by rw [← hx', ← aeval_def, ← hIsHomogeneousEqEventuallyAll]; exact b i (Finset.mem_univ i)⟩
     simpa only [pow_one, hΔ, rangeMeasure] using this
   have hAevalGt : ∀ β, Δ (c β) (S β).1 ≠ 0 := fun β => (Valuation.pos_iff _).1
     (((Valuation.pos_iff _).2 g.ne).trans_le (le β ⊤ (fun _ => ValuationSubring.mem_top _) (SubmoduleEvalCondition.top (M0 β))))

@@ -91,7 +91,7 @@ theorem sizeZMod (E : LocalResolutionData L) {ι κ : Type} [Fintype ι] [Decida
       left_inv := fun z => Prod.ext (add_sub_cancel_right _ _) rfl
       right_inv := fun z => Prod.ext (sub_add_cancel _ _) rfl }
   have extInProof := IsUniformLocal.comp hV.1 (cardEqFintypeCardCardSubtype h hsh)
-  have hU2Impl := submoduleIndep extInProof g2
+  have argumentInProof_197 := submoduleIndep extInProof g2
   have pairInProof_27 : pairVariables (submoduleExpIdentity_22 E detEqFromCols r X Xb k₁) (zModExpIdentity E detEqFromCols r X Xb k₁) =
       fun o => g2 (h ((fun b => Xb b o), fun k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o)) := rfl
   have hBoundedDegreeIdentity : IsUniformLocal (X k₁) := (iffCardSubmoduleIndep.1 (submoduleSubmoduleHA hF.2.2.1)).1 k₁
@@ -112,7 +112,7 @@ theorem sizeZMod (E : LocalResolutionData L) {ι κ : Type} [Fintype ι] [Decida
       _ ≤ E.Z ^ 3 * E.Z := mul_le_mul realInProof_42 hCardEqBy_153 (mul_nonneg (Nat.cast_nonneg _) hValueNonneg_101)
           (pow_nonneg (by linarith [E.hZBound]) 3)
       _ = E.Z ^ 4 := by ring
-  refine ⟨by rw [pairInProof_27]; exact hU2Impl, (hV.2 k₁).2.2 r, ?_, hBoundedDegreeIdentity.1.comp (fun x => ZeroFreeHalfPlane.Field.expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ r) (ZeroFreeHalfPlane.Field.lieLeNorm (E.w.linearIndependentMemSubmodule 1) x)), hMap_7, ?_⟩
+  refine ⟨by rw [pairInProof_27]; exact argumentInProof_197, (hV.2 k₁).2.2 r, ?_, hBoundedDegreeIdentity.1.comp (fun x => ZeroFreeHalfPlane.Field.expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ r) (ZeroFreeHalfPlane.Field.lieLeNorm (E.w.linearIndependentMemSubmodule 1) x)), hMap_7, ?_⟩
   ·
     unfold LocalResolutionData.submoduleInProof_159
     apply leAntisymmSetoidBoundEq

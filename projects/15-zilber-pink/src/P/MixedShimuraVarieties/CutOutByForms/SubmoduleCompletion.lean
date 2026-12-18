@@ -2,7 +2,7 @@ import P.MixedShimuraVarieties.CutOutByForms.ElimRed
 
 set_option autoImplicit false
 namespace MixedShimuraBounds
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero mvPolynomialPolynomial IsAlgebraicSubringCondition)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero mvPolynomialPolynomial IsAlgebraicSubringCondition)
 open SiegelOptimalBounds (E)
 variable {F : ℕ → ℕ} {R R' k m n : ℕ}
 theorem ackBound_15 (k x : ℕ) : SiegelOptimalBounds.iteratedTower k x ≤ ack 4 (x + k) := by
@@ -35,7 +35,7 @@ include g
 theorem rStrictBound (R : ℕ) : R < F R := (lt_ack_right 6 R).trans_le ((monotoneIterateOfIdLeLtAckRightLe_2 (m := 1) (n := 9) (by norm_num) R).trans (g.le R))
 theorem powBoundInProof_28 (h : m ≤ n) (R : ℕ) : F^[m] R ≤ F^[n] R := Function.monotone_iterate_of_id_le (fun x => (rStrictBound g x).le) h R
 theorem powBoundInProof_66 (h : R' ≤ F^[m] R) : F R' ≤ F^[m + 1] R := (g.mono h).trans (Function.iterate_succ_apply' F m R).ge
-theorem ackBoundPowBound (b : ContainsSpecialLinearImpl R') (h : R' ≤ F^[m] R) (l : k ≤ 999 := by norm_num) : E k R' ≤ F^[m + 1] R :=
+theorem ackBoundPowBound (b : IsLarge R') (h : R' ≤ F^[m] R) (l : k ≤ 999 := by norm_num) : E k R' ≤ F^[m + 1] R :=
   have : 65536 ≤ R' := b
   (((ackBound_13 (by omega) (by omega)).trans (monotoneIterateOfIdLeLtAckRightLe_2 (m := 1) (n := 9) (by norm_num) R')).trans (g.le R')).trans (powBoundInProof_66 g h)
 theorem powBoundInProof_22 (n R : ℕ) : A (9 * n) R ≤ F^[n] R := by

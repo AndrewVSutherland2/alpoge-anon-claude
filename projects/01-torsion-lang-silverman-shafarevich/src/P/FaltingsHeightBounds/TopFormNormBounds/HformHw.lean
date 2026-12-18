@@ -75,7 +75,7 @@ private theorem algebraMapLeT (kInProof_3 : NumberFieldHeightOneSpectrum_9) (hcl
     exact (hw'' _).2 valuationInProof_86
   have hlq : (l : L'') ≠ 0 := Nat.cast_ne_zero.2 hl.ne_zero
   obtain ⟨hLInProof_17, hLInProof_19⟩ := hLKInProof_3 (l : L'') hlq hWEqBy
-  have differentiableOnEqExp := hLog L'' K'' g δ l u w'' (l : L'') valuationSubringK hl hWEqBy hu' hfd hrank setInProof_4 hLKInProof_4 hlq hWEqBy
+  have argumentInProof_397 := hLog L'' K'' g δ l u w'' (l : L'') valuationSubringK hl hWEqBy hu' hfd hrank setInProof_4 hLKInProof_4 hlq hWEqBy
     hLInProof_17 hLInProof_19
   obtain ⟨bbImpl, hyb, hsup, hMaxBound_3⟩ := finitePlaceDistinct w y hy
   obtain ⟨B, hB⟩ := kaehlerDifferentialIdentity (k := L'') u hu' halg
@@ -144,7 +144,7 @@ private theorem algebraMapLeT (kInProof_3 : NumberFieldHeightOneSpectrum_9) (hcl
       exact hc
     have hmem := lamMemO valuationSubringK u B hB _ _ (algebraMap L K'' a) β Y (algebraMap L'' K'' c)
       ((l : K'') ^ (if δ < l then 0 else g * (2 * padicValNat l δ.factorial + 2))) (N₁ : K'')
-      mvPowerSeriesPderiv (hKAlgebraMap ▸ hβ) hMulMemO differentiableOnEqExp hC hY hinImpl
+      mvPowerSeriesPderiv (hKAlgebraMap ▸ hβ) hMulMemO argumentInProof_397 hC hY hinImpl
     set E := if δ < l then 0 else g * (2 * padicValNat l δ.factorial + 2) with hE
     have hint : w''.valuation L'' (algebraMap L L'' (((l ^ E : ℕ) : L) * N₁ * a) /
         (c * algebraMap L L'' (y bbImpl ^ 2))) ≤ 1 := by

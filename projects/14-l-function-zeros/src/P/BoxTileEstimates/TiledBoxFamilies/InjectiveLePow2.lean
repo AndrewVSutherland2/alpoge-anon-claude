@@ -47,8 +47,8 @@ private theorem powIdentity_640 (σ : ℝ≥0) (a : ℕ → ℝ → ℝ≥0) :
   · simp [Set.indicator_of_notMem hμ]
 
 private theorem powIdentity_977 (σ : ℝ≥0) (a c : ℕ → ℝ → ℝ≥0) :
-    artinLSeries_11 p n (σ • a) (σ • c) = (σ : ℝ) ^ 2 * artinLSeries_11 p n a c := by
-  simp only [artinLSeries_11, powIdentity_640, mul_add]
+    weightNormSqSum p n (σ • a) (σ • c) = (σ : ℝ) ^ 2 * weightNormSqSum p n a c := by
+  simp only [weightNormSqSum, powIdentity_640, mul_add]
 
 private theorem rangeMeasureIdentity (σ : ℝ≥0) (a c : ℕ → ℝ → ℝ≥0) :
     rangeMeasure_2 p n (σ • a) (σ • c) = (σ : ℝ) * rangeMeasure_2 p n a c := by
@@ -84,7 +84,7 @@ private theorem powLeCard_17 (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0}
     (hMatrixBound : ∀ m μ, a m μ = c m μ ∨ 1 / 2 ≤ (a m μ : ℝ) - c m μ) (hMulLeCard : 4 * hi ≤ N.card * σ)
     (s : OnePoint (ZMod p)) :
     radius (fibZMod p N (fun v => labSpanRange S n (σ • a) (σ • c) E₁ E₂ v) s) ^ 2 ≤
-      (N.card : ℝ) ^ 2 * σ ^ 2 * artinLSeries_11 p n a c - 2 * N.card * σ * rangeMeasure_2 p n a c +
+      (N.card : ℝ) ^ 2 * σ ^ 2 * weightNormSqSum p n a c - 2 * N.card * σ * rangeMeasure_2 p n a c +
         2 * m * hi ^ 2 * Real.log 2 := by
   have hAdjoinRootIdentity := measurableCondition_71 ha σ
   have cardInProof_127 := measurableCondition_71 hc σ
@@ -150,8 +150,8 @@ private theorem integrableOnGtIoi_15 {a : ℕ → ℝ → ℝ≥0} (ham : ∀ m,
 
 private theorem rangeIoiIdentity_11 (hW : IooCondition) {lo : ℝ} (hlo : lo ≤ p) {n : ℕ} {a c : ℕ → ℝ → ℝ≥0}
     (hasImpl : ∀ m μ, a m μ ≠ 0 → 1 < μ ∧ μ < lo) (hcs : ∀ m μ, c m μ ≠ 0 → 1 < μ ∧ μ < lo) :
-    artinLSeries_11 p n a c = rangeIoi n a a + rangeIoi n c c := by
-  unfold artinLSeries_11
+    weightNormSqSum p n a c = rangeIoi n a a + rangeIoi n c c := by
+  unfold weightNormSqSum
   rw [coneIdentity_8 hW hlo hasImpl hasImpl, coneIdentity_8 hW hlo hcs hcs]
 
 private theorem subIdentity_87 (hW : IooCondition) {lo : ℝ} (hlo : lo ≤ p) {n : ℕ} {a c : ℕ → ℝ → ℝ≥0}
@@ -281,7 +281,7 @@ theorem injectiveLePow_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     have hSubringMembershipIdentity : ((lo.toNNReal : ℝ≥0) : ℝ) = lo := Real.coe_toNNReal lo hLoNonneg_2
     have hToNNRealEqCoeToNNReal_3 : ((hi.toNNReal : ℝ≥0) : ℝ) = hi := Real.coe_toNNReal hi hHiNonneg
     have hcard : (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.rangeBound (P : ℕ) ν).card = k := ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.onePointIdentity hinj
-    have hwit := powLeCard_17 (w.sys        P h7) w.fueterPolyaConjectureStatement (a := st (e.up ())) (c := st (e.lo ()))
+    have hwit := powLeCard_17 (w.sys        P h7) w.window_spec (a := st (e.up ())) (c := st (e.lo ()))
       (J _).of_applyInProof (J _).of_applyInProof hC.depth (hC.of_applyInProof _) (hC.of_applyInProof _)
       (fun j μ _ => ⟨(hC.finsuppEqAdd () j  μ).1, (hC.finsuppEqAdd () j μ).2.1⟩) (J _).le_one
       (lo := lo.toNNReal) (hi := hi.toNNReal)
@@ -299,8 +299,8 @@ theorem injectiveLePow_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
         exact hMulLeCard))
       (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.existsIdealMvPolynomial (P : ℕ) s)
     have hPropDecidable : sc.lo ≤ ((P : ℕ) : ℝ) := hPY.1
-    rw [rangeIoiIdentity_11 w.fueterPolyaConjectureStatement hPropDecidable (J _).supp (J _).supp,
-      subIdentity_87 w.fueterPolyaConjectureStatement hPropDecidable (J _).of_applyInProof.1 (J _).of_applyInProof.1 (J _).le_one (J _).le_one (J _).supp (J _).supp,
+    rw [rangeIoiIdentity_11 w.window_spec hPropDecidable (J _).supp (J _).supp,
+      subIdentity_87 w.window_spec hPropDecidable (J _).of_applyInProof.1 (J _).of_applyInProof.1 (J _).le_one (J _).le_one (J _).supp (J _).supp,
       hcard] at hwit
     rw [hToNNRealEqCoeToNNReal_3] at hwit
     have hsq : rangeIoi_4 sc.n st = rangeIoi sc.n (st (e.up ())) (st (e.up ())) +

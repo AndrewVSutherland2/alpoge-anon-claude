@@ -219,7 +219,7 @@ private theorem finrankIdentity_84 (hValuationEqOne : AddSubgroupRangeConditionC
     rw [injective_iff_map_eq_zero]
     intro q hq
     by_contra hq0Impl
-    have hConstantCoeffEqZero_2 : (q : F) ≠ 0 := fun h => hq0Impl (Subtype.ext h)
+    have argumentInProof_408 : (q : F) ≠ 0 := fun h => hq0Impl (Subtype.ext h)
     obtain ⟨P⟩ := placeInProof_28 (k := k) (F := F) hI hLF
     have hz := P.evalIdentity_6 hP
     have hz0Impl : P.aevalIff_4 ≠ 0 := P.aevalIffNeZero hP

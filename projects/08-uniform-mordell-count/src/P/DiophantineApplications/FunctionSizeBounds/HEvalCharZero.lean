@@ -37,16 +37,16 @@ private theorem inlCondition_4 {F K : Type} [Field F] [NumberField F] [Field K] 
   · rw [Polynomial.eval₂_mul, Polynomial.eval₂_C, ← mul_assoc, mul_comm (aeval t B), mul_assoc, heq]
     simp
 
-private theorem addBound_760 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : x + 2 ≤ G x :=
+private theorem addBound_760 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : x + 2 ≤ G x :=
   (Nat.le_self_pow (by omega) _).trans (hG.2 x)
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀ k x, x ≤ G^[k] x
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) : ∀ k x, x ≤ G^[k] x
   | 0, _ => le_rfl
   | k + 1, x => by
     rw [Function.iterate_succ_apply']
     exact (bLePow hG k x).trans ((Nat.le_add_right _ 2).trans (addBound_760 hG _))
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {k l : ℕ} (h : k ≤ l) (x : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {k l : ℕ} (h : k ≤ l) (x : ℕ) :
     G^[k] x ≤ G^[l] x := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [Function.iterate_add_apply]
@@ -124,7 +124,7 @@ public theorem hEvalCharZero : CorollariesCurvesCondition_21 := by
   choose W hW using fun j => (hσ j).2.2
   have hT := fun j => computableInProof_172 hVMemL F K 𝓑 (q j) (AlgebraicClosure F) (ht j) (σ j) (hPlainIdentity j).1
     (by rw [(hσ j).2.1, hu0])
-  choose χ hUMembership_2 hValueEqZero_20 hDerivationEqAlgebraMap hAlgebraMapEqEqRatCast powerSeries_67 powerSeries_70 using hT
+  choose χ hUMembership_2 argumentInProof_422 hDerivationEqAlgebraMap hAlgebraMapEqEqRatCast powerSeries_67 powerSeries_70 using hT
   have hagreeImpl : ∀ j f, PowerSeries.X ^ D₁ ∣ ψ j f - χ j f := fun j =>
     powerSeries_70 j (ψ j) D₁ (finsuppSingle_54 j) (fun f h => by rw [hAddEqSubmodule j (ht j)]; exact hHasFDerivAtEqDifferentiableAt_2 j f h)
       (by rw [hAddEqSubmodule j (ht j)]; exact dvd_sub_comm.mp (hσ j).1)

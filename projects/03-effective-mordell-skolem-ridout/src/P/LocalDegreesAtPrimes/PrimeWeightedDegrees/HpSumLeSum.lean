@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GaussianReal
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition
@@ -46,8 +46,8 @@ theorem _root_.Arithmetic.E.DoubleFactorialPiLeFourTheory.finInlBound {C : ℝ} 
   rw [D, ← integral_neg, (A.toGaussianGeometry.normIdentity hx).2]
   exact le.trans (by nlinarith)
 theorem _root_.Arithmetic.E.DoubleFactorialPiLeFourTheory.degLog_3 {C : ℝ} (hC : 96 ≤ C) : d.LogPrimesLogCondition C := by
-  intro y z δ R hδ hR xEqZero subringInProof_8 hy hz
-  have h := d.stepBoundInProof_10 hδ hR xEqZero subringInProof_8 hy hz d.deg d.degEqZero d.degEqZero_2 (fun ℓ => Real.log ℓ) 1
+  intro y z δ R hδ hR argumentInProof_444 subringInProof_8 hy hz
+  have h := d.stepBoundInProof_10 hδ hR argumentInProof_444 subringInProof_8 hy hz d.deg d.degEqZero d.degEqZero_2 (fun ℓ => Real.log ℓ) 1
     (fun ℓ => by rw [one_mul, abs_of_nonneg (Real.log_natCast_nonneg _)]) 4 (by norm_num)
     fun S S' hS hS' => by simpa using d.degBoundInProof hS hS'
   have pos : 0 ≤ R * Real.log (2 * R / δ) :=
@@ -72,7 +72,7 @@ theorem _root_.Arithmetic.E.DoubleFactorialPiLeFourTheory.logBound_58 {C : ℝ} 
 
 private theorem logBound_49 {C : ℝ} (hC : 90 ≤ C) {k : ℕ} (E : SupportMonomialDataMatrixDegData A k) (hR : 1 ≤ E.sumR) {e : ℕ}
     (he : e ≤ 2 * E.sumR + 1) (s : Finset Nat.Primes) :
-    ∑ P ∈ s, A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E e) (RedDisjointEmptyLeftTheory.numMemSpan E e) * Real.log P ≤
+    ∑ P ∈ s, A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E e) (RedDisjointEmptyLeftTheory.numMemSpan E e) * Real.log P ≤
       ∑ v, d.D (E.z v) + C * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR) := by
   have law := RedDisjointEmptyLeftTheory.logLeDeg E d hR he s
   rw [Finset.sum_neg_distrib] at law
@@ -80,7 +80,7 @@ private theorem logBound_49 {C : ℝ} (hC : 90 ≤ C) {k : ℕ} (E : SupportMono
 
 theorem _root_.Arithmetic.E.DoubleFactorialPiLeFourTheory.eNNRealToRealNonneg {C : ℝ} (hC : 90 ≤ C) : d.LogDegCondition C := by
   intro k E e he hR
-  refine ⟨?_, fun P => A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E e) (RedDisjointEmptyLeftTheory.numMemSpan E e), fun _ => ENNReal.toReal_nonneg,
+  refine ⟨?_, fun P => A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E e) (RedDisjointEmptyLeftTheory.numMemSpan E e), fun _ => ENNReal.toReal_nonneg,
     d.logBound_49 hC E hR he, fun P E' h => RedDisjointEmptyLeftTheory.subBound_10 E d h e⟩
   have law := RedDisjointEmptyLeftTheory.logLeDeg E d hR he ∅
   rw [Finset.sum_empty, add_zero] at law

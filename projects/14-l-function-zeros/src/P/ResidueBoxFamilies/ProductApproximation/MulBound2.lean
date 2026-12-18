@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.Base
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory.Base
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory.Base
 
 variable {T h Y carrierInProof_13 Θ η s c K : ℝ} {n : ℕ} (b : Base T h Y carrierInProof_13 Θ η s c K n)
 include b
@@ -122,4 +122,4 @@ theorem mulBoundInProof_262 {a ρ : ℝ} (ha : a = 7 / 5 * h) (algebraMapInProof
     _ ≤ 2 * (T⁻¹ / 2) := by linarith
     _ = T⁻¹ := by ring
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory.Base
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory.Base

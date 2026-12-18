@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.MatrixSiegelCondition
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ThetaTopFormModelRegularity
 import P.FaltingsHeightBounds.RelativeFaltingsHeight.ENNRealLeSum
 
 @[expose] public section
@@ -29,7 +29,7 @@ private theorem icc_20 {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (r : ℝ) :
   refine ⟨(p, q), ⟨⟨fun j => (hpq j).1.1, fun j => (hpq j).1.2.le⟩,
     ⟨fun j => (hpq j).2.1, fun j => (hpq j).2.2.le⟩⟩, rfl⟩
 
-theorem isCompactIcc : MatrixSiegelCondition_115 := by
+theorem isCompactIcc : PeriodBoxMeasurableFiniteVolume := by
   intro g τ r hτ
   refine ⟨ExistsPartitionApproximatesLinearTheory.measurableSetIcoMatrix hτ r, ?_⟩
   have hK : IsCompact (arithmeticAbelianHeights_260 τ ''

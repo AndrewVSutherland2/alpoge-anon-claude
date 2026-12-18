@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.SubalgebraBoundGSuppLog
 
 namespace ArtinLSeries.GSuppStartTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.SubTranscendentalCondition
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.SubTranscendentalCondition
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F]
@@ -54,7 +54,7 @@ theorem labNonneg {ι : Type} [Fintype ι] [DecidableEq ι] (D : InjectiveNumDat
     apply Finset.sum_nonneg
     intro y _
     generalize D.ρ (num i) y = o
-    cases o <;> simp [artinLSeries_31, artinLSeries_18]
+    cases o <;> simp [optionZeroExtend, revCoeff]
   · exact le_rfl
 
 end ArtinLSeries.GSuppStartTheory

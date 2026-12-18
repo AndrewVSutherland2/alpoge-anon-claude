@@ -80,10 +80,10 @@ private lemma nhdsHasSum {a : ℕ → ℤ} (ha : DivisorsCardCondition a) :
 
 theorem constantCoeffPowerSeries : CorollariesCondition_268 := by
   intro mapInProof_3 hCoeffInProof_10 argumentInProof_64 hTypeInProof_8 hTypeInProof_12 frameInProof_98 W L a mapInProof_4 hL ha
-  have hConstantCoeffEqZero : constantCoeff (PowerSeries.mk fun n ↦ (a n : ℚ) / n) = 0 := by
+  have argumentInProof_407 : constantCoeff (PowerSeries.mk fun n ↦ (a n : ℚ) / n) = 0 := by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_mk]
     simp
-  obtain ⟨P, hP, hLogBound_60⟩ := mapInProof_3 W _ hConstantCoeffEqZero (hCoeffInProof_10 W a ha)
+  obtain ⟨P, hP, hLogBound_60⟩ := mapInProof_3 W _ argumentInProof_407 (hCoeffInProof_10 W a ha)
   have hPc := coeffZeroEqConstantCoeffApplyCoeff (Int.castRingHom ℂ) W hP
   have hCastHomIdentity := mapZeroMapMul (Rat.castHom ℂ) _ hLogBound_60
   rw [WeierstrassCurve.map_map, castHomEqCastRingHom, castHomEqCastRingHom,

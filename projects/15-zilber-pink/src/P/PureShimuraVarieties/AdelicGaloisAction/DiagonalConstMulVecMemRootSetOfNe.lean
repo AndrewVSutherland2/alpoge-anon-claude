@@ -37,23 +37,23 @@ theorem bindEqAdd (h : x ≠ 0) : ∃ z : MatrixMvPolynomialCondition n ℂ, z �
   have := congrFun (algebraMapIdentity_49 φ (of fun i j => ⟨A i j, a i j⟩) x) i
   exact ((algebraMap E ℂ).map_mulVec _ _ i).symm.trans ((congrArg _ (this.symm.trans ((congrArg φ (congrFun q i)).trans
     φ.map_zero))).trans (map_zero _))
-theorem equivPerm_3 (h : y ∈ pts L) {t : MatrixMvPolynomialCondition n ℝ} (c : ad L ℝ y *ᵥ t = 0) : (x ≠ 0 → ad L ℂ (comapIdentity t) *ᵥ x = l • x → star l = -l) ∧
+theorem equivPerm_3 (h : y ∈ periodPoints L) {t : MatrixMvPolynomialCondition n ℝ} (c : ad L ℝ y *ᵥ t = 0) : (x ≠ 0 → ad L ℂ (comapIdentity t) *ᵥ x = l • x → star l = -l) ∧
     (ad L ℂ (comapIdentity t) *ᵥ ad L ℂ (comapIdentity t) *ᵥ x = 0 → ad L ℂ (comapIdentity t) *ᵥ x = 0) := by
   have a := matrixInProof_71 h.1 t
   rw [show matrixInProof_21 L y *ᵥ t = t by rw [matrixInProof_21, add_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, c, mulVec_zero, smul_zero, add_zero,
     one_mulVec]] at a
-  have b := congrArg ofRealHom.mapMatrix (show (ad L ℝ t)ᵀ * -(isKillingDistinct L ℝ * matrixInProof_21 L y) = -(-(isKillingDistinct L ℝ * matrixInProof_21 L y) * ad L ℝ t) by
-    linear_combination (norm := noncomm_ring) -(mulIdentity_13 t * matrixInProof_21 L y) - isKillingDistinct L ℝ * a)
-  have q : (ofRealHom.mapMatrix (-(isKillingDistinct L ℝ * matrixInProof_21 L y))).PosDef := ofRealPosDef h.2
+  have b := congrArg ofRealHom.mapMatrix (show (ad L ℝ t)ᵀ * -(killingMatrix L ℝ * matrixInProof_21 L y) = -(-(killingMatrix L ℝ * matrixInProof_21 L y) * ad L ℝ t) by
+    linear_combination (norm := noncomm_ring) -(mulIdentity_13 t * matrixInProof_21 L y) - killingMatrix L ℝ * a)
+  have q : (ofRealHom.mapMatrix (-(killingMatrix L ℝ * matrixInProof_21 L y))).PosDef := ofRealPosDef h.2
   rw [map_mul, map_neg _ (_ * ad L ℝ t), map_mul _ _ (ad L ℝ t), show ofRealHom.mapMatrix (ad L ℝ t) = _ from (comapIdentityEqOfRealHom t).symm,
     show ofRealHom.mapMatrix (ad L ℝ t)ᵀ = (ad L ℂ (comapIdentity t))ᴴ from comapIdentityEqOfRealHom t ▸ Matrix.ext fun _ _ => (conj_ofReal _).symm] at b
-  generalize ofRealHom.mapMatrix (-(isKillingDistinct L ℝ * matrixInProof_21 L y)) = Q, ad L ℂ (comapIdentity t) = A at b q ⊢
+  generalize ofRealHom.mapMatrix (-(killingMatrix L ℝ * matrixInProof_21 L y)) = Q, ad L ℂ (comapIdentity t) = A at b q ⊢
   have k : ∀ v, star (A *ᵥ x) ⬝ᵥ Q *ᵥ v = -(star x ⬝ᵥ Q *ᵥ A *ᵥ v) := fun v => by
     rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, b, neg_mulVec, dotProduct_neg, mulVec_mulVec]
   refine ⟨fun d e => mul_right_cancel₀ (q.dotProduct_mulVec_pos d).ne' ?_, fun e => by_contra fun d =>
     (q.dotProduct_mulVec_pos d).ne' (by rw [k, e, mulVec_zero, dotProduct_zero, neg_zero])⟩
   simpa only [e, star_smul, smul_dotProduct, mulVec_smul, dotProduct_smul, smul_eq_mul, neg_mul] using k x
-theorem mulEqDiagonal_2 (h : y ∈ pts L) (d : x ≠ 0) (e : ad L ℂ (comapIdentity y) *ᵥ x = l • x) : ∃ m : ℤ, |m| ≤ 1 ∧ l = I * m := by
+theorem mulEqDiagonal_2 (h : y ∈ periodPoints L) (d : x ≠ 0) (e : ad L ℂ (comapIdentity y) *ᵥ x = l • x) : ∃ m : ℤ, |m| ≤ 1 ∧ l = I * m := by
   have := congrArg (· *ᵥ x) (comapIdentityIdentity h)
   simp only [pow_three, ← mulVec_mulVec, e, mulVec_smul, neg_mulVec, smul_smul, ← neg_smul] at this
   have k : l * ((l - I) * (l + I)) = 0 := by linear_combination smul_left_injective ℂ d this - l * I_mul_I
@@ -78,7 +78,7 @@ theorem diagonalIdentity_2 {P : ℚ[X]} (d : P ≠ 0) (i : aeval I P = 0) (h : �
 theorem ev (t : MatrixMvPolynomialCondition n ℚ) : aeval l (ad L ℚ t).charpoly = 0 ↔ ∃ x, x ≠ 0 ∧ ad L ℂ (linearMapCompLeft n t) *ᵥ x = l • x := by
   rw [aeval_def, eval₂_eq_eval_map, ← charpoly_map, eval_charpoly, ← exists_mulVec_eq_zero_iff, algebraMapIdentity_14]
   simp only [sub_mulVec, sub_eq_zero, scalar_apply, diagonal_const_mulVec, eq_comm]
-theorem submoduleIff_80 (lieClosure : F.LieClosureCondition) (h : J ∈ pts L) : ∃ y ∈ hermitianDomain L J, ∃ a : CoeffConstantZeroCondition n, y ∈ submoduleInProof_2 a ∧ ∀ z, z ∈ a ↔ ∀ x ∈ a, ad L ℚ x *ᵥ z = 0 := by
+theorem submoduleIff_80 (lieClosure : F.LieClosureCondition) (h : J ∈ periodPoints L) : ∃ y ∈ hermitianDomain L J, ∃ a : CoeffConstantZeroCondition n, y ∈ submoduleInProof_2 a ∧ ∀ z, z ∈ a ↔ ∀ x ∈ a, ad L ℚ x *ᵥ z = 0 := by
   let D : Dt := ⟨n, L, J, h⟩
   obtain ⟨y, -, hy, cm⟩ := closure_nonempty_iff.1 ⟨J, (lieClosure D).2.2 ⊤ J
     ⟨mem_connectedComponentIn h, fun _ _ _ _ => trivial, yMemSubmodule⟩⟩
@@ -105,7 +105,7 @@ theorem xEqAlgebraMap (aut : SiegelModularVarieties.F.SubfieldCountableCondition
   · obtain ⟨σ, s⟩ := (aut E.toSubfield (finBasis ℚ E).equivFun.injective.countable).1 τ.toRingHom
     exact Set.mem_of_eq_of_mem (funext fun k => (s ⟨_, div_mem (h k) (h j)⟩).symm.trans
       ((map_div₀ σ _ _).trans (div_eq_inv_mul _ _))) (W.smul_mem (σ (x j))⁻¹ (w σ))
-theorem wNeStar (h : y ∈ pts L) {a : CoeffConstantZeroCondition n} (a1 : y ∈ submoduleInProof_2 a) (a2 : ∀ z, z ∈ a ↔ ∀ x ∈ a, ad L ℚ x *ᵥ z = 0) :
+theorem wNeStar (h : y ∈ periodPoints L) {a : CoeffConstantZeroCondition n} (a1 : y ∈ submoduleInProof_2 a) (a2 : ∀ z, z ∈ a ↔ ∀ x ∈ a, ad L ℚ x *ᵥ z = 0) :
     ∃ (H : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)) (E : IntermediateField ℚ ℂ), FiniteDimensionalStarCondition E ∧ comapIdentity y ∈ H ∧ (∀ σ : ℂ ≃+* ℂ, ∀ x ∈ H, σ ∘ x ∈ H) ∧
       (∀ x ∈ H, ∀ z ∈ H, ad L ℂ x *ᵥ z = 0) ∧ (∀ z, (∀ x ∈ H, ad L ℂ x *ᵥ ad L ℂ x *ᵥ z = 0) → z ∈ H) ∧
       ∀ (β : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] ℂ) z, z ≠ 0 → (∀ x ∈ H, ad L ℂ x *ᵥ z = β x • z) → ∃ w : MatrixMvPolynomialCondition n ℂ, w ≠ 0 ∧ (∀ k, w k ∈ E) ∧
@@ -149,7 +149,7 @@ theorem wNeStar (h : y ∈ pts L) {a : CoeffConstantZeroCondition n} (a1 : y ∈
 
 theorem fullEqSingle (lieClosure : F.LieClosureCondition) (aut : SiegelModularVarieties.F.SubfieldCountableCondition) : PtsCondition := fun n L J h hcAnd => by
   obtain ⟨y, hy, a, a1, a2⟩ := submoduleIff_80 lieClosure h
-  have p : y ∈ pts L := connectedComponentIn_subset _ _ hy
+  have p : y ∈ periodPoints L := connectedComponentIn_subset _ _ hy
   obtain ⟨H, E, cm, h1, h2, h3, h4, h5⟩ := wNeStar p a1 a2
   obtain ⟨r, A, e, f, α, S, aevalIff_3, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ : ∃ (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (e f : Fin r → MatrixMvPolynomialCondition n ℂ)
       (α : Fin r → MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] ℂ) (s : Set (MatrixMvPolynomialCondition n ℂ)), (TwoNegPosLieSubalgebraData A ∧ 0 < r) ∧

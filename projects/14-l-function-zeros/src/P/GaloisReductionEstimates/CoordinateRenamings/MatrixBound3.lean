@@ -8,7 +8,7 @@ public import P.GaloisReductionEstimates.CoordinateRenamings.ValueNonpos
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {Γ Δ : Type}
@@ -34,4 +34,4 @@ theorem matrixBound_13 (hI : ValuationSubringDistCondition h) (p : valuationSubr
   rw [hd, mul_zero, Real.sqrt_zero, mul_zero, sub_zero] at h'
   exact h'
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

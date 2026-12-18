@@ -13,7 +13,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PiCongrLeftMGeTheory
@@ -58,4 +58,4 @@ theorem cardGtNonneg {w : PairMemDomUpperData L} {κ : ℕ} {ω : TotalDegreeReg
 
 end PiCongrLeftMGeTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -11,17 +11,17 @@ variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 def listHeightLog {R : ℕ} (L : Fin R → Fin n → K) : ℝ := 1 + listHeight L + Real.log |(discr K : ℝ)|
 
 def infinitePlaceMult_4 {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) (x : Fin n → K) : ℝ :=
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R) (x : Fin n → K) : ℝ :=
   ((∑ w : InfinitePlace K, ∑ i : Fin n, (w.mult : ℝ) * Real.log (infiniteNorm w x / w (L (infinitePlaceInProof_42 w i) ⬝ᵥ x))) +
-    ∑ v ∈ T, ∑ i : Fin n, Real.log (finiteNorm v x / v (L (submoduleZMod_2 v i) ⬝ᵥ x))) / (Module.finrank ℚ K : ℝ)
+    ∑ v ∈ T, ∑ i : Fin n, Real.log (finiteNorm v x / v (L (argumentInProof_439 v i) ⬝ᵥ x))) / (Module.finrank ℚ K : ℝ)
 
 def NumberFieldFinrankCondition_228 (n R d t A : ℕ) : Prop :=
   ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = d →
     ∀ (L : Fin R → Fin n → K) (x : Fin n → K), x ≠ 0 →
       (∀ y : Fin n → K, y ≠ 0 → affineHeight y ≤ A * listHeightLog L → y ⬝ᵥ x ≠ 0) → (A : ℝ) * listHeightLog L < affineHeight x →
-      ∀ (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R),
-        Frames L T infinitePlaceInProof_42 submoduleZMod_2 →
-        infinitePlaceMult_4 L T infinitePlaceInProof_42 submoduleZMod_2 x ≤ ((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x +
+      ∀ (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R),
+        Frames L T infinitePlaceInProof_42 argumentInProof_439 →
+        infinitePlaceMult_4 L T infinitePlaceInProof_42 argumentInProof_439 x ≤ ((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x +
           (n.choose 2 : ℝ) * (Real.log (idealAbsNorm T) / (Module.finrank ℚ K : ℝ))
 
 def ComputableCondition_29 : Prop := ∀ n R d t : ℕ, 2 ≤ n → ∃ A : ℕ, NumberFieldFinrankCondition_228 n R d t A
@@ -33,9 +33,9 @@ def NumberFieldFinrankCondition_263 (n R d t A B : ℕ) : Prop :=
   ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = d →
     ∀ (L : Fin R → Fin n → K) (x : Fin n → K), x ≠ 0 →
       (∀ y : Fin n → K, y ≠ 0 → affineHeight y ≤ B * (1 + listHeight L) → y ⬝ᵥ x ≠ 0) → (A : ℝ) * listHeightLog L < affineHeight x →
-      ∀ (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R),
-        Frames L T infinitePlaceInProof_42 submoduleZMod_2 →
-        infinitePlaceMult_4 L T infinitePlaceInProof_42 submoduleZMod_2 x ≤ ((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x +
+      ∀ (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R),
+        Frames L T infinitePlaceInProof_42 argumentInProof_439 →
+        infinitePlaceMult_4 L T infinitePlaceInProof_42 argumentInProof_439 x ≤ ((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x +
           (n.choose 2 : ℝ) * (Real.log (idealAbsNorm T) / (Module.finrank ℚ K : ℝ))
 
 def ComputableCondition_26 : Prop := ∃ B : ℕ → ℕ, ∀ n R d t : ℕ, 2 ≤ n → ∃ A : ℕ, NumberFieldFinrankCondition_263 n R d t A (B n)
@@ -60,8 +60,8 @@ def NumberFieldFinrankCondition_260 (n d t A : ℕ) : Prop :=
     ∀ x : Fin (n + 1) → K, ∑ i, x i = 0 → NoVanishingSubsum x →
       (A : ℝ) * listHeightLog (succInProof (K := K) n) < affineHeight (fun j : Fin n => x j.succ) →
       ∀ (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin (n + 1))
-        (submoduleZMod_2 : FinitePlace K → Fin n → Fin (n + 1)), Frames (succInProof n) T infinitePlaceInProof_42 submoduleZMod_2 →
-        infinitePlaceMult_4 (succInProof n) T infinitePlaceInProof_42 submoduleZMod_2 (fun j : Fin n => x j.succ) ≤
+        (argumentInProof_439 : FinitePlace K → Fin n → Fin (n + 1)), Frames (succInProof n) T infinitePlaceInProof_42 argumentInProof_439 →
+        infinitePlaceMult_4 (succInProof n) T infinitePlaceInProof_42 argumentInProof_439 (fun j : Fin n => x j.succ) ≤
           ((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight (fun j : Fin n => x j.succ) +
             (n.choose 2 : ℝ) * (Real.log (idealAbsNorm T) / (Module.finrank ℚ K : ℝ))
 

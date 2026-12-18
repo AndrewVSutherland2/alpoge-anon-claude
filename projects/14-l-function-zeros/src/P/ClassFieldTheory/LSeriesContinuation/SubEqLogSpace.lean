@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.PolyIdentity
 import P.ClassFieldTheory.LSeriesContinuation.OneLeCexp
 import P.ClassFieldTheory.LSeriesContinuation.LogSpaceLeR
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -122,4 +122,4 @@ theorem subEqLogSpace (S : FractionalIdeal (𝓞 K)⁰ K) (hS : S ≠ 0) (w : K 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

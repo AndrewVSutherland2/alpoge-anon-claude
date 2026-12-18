@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth5
+public import P.EffectiveHeightBounds.FormHeights.RootApproximationSetup
 
 @[expose] public section
 
@@ -19,7 +19,7 @@ private theorem coeffLeCastRingHom {k : ℕ} {P : ℤ[X]} (hk : P.natDegree ≤ 
 theorem oneLeMahlerMeasureOfNeZeroUnfold : PolynomialNatDegreeCondition_13 := by
   intro k P hP hk
   refine ⟨one_le_mahlerMeasure_of_ne_zero hP, ?_⟩
-  unfold arithmeticRoth_4 supportInProof
+  unfold intSupNorm supportInProof
   exact ciSup_le fun j => coeffLeCastRingHom hk j
 
 end Arithmetic.Roth.Subspace

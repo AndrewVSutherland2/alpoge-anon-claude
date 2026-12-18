@@ -37,13 +37,13 @@ theorem subEqBot_14 (T : M.Sub κ) : (⊥ : M.Sub ι).rectProd T = ⊥ :=
 
 theorem singleIdentityIdentity_9 (S : M.Sub ι) (T : M.Sub κ) : T.rectProd S = (S.rectProd T).comap (selImpl K (Equiv.prodComm ι κ)) := by
   ext x
-  rw [comapSubmoduleIff_2, iffAndCongrSwap, iffAndCongrSwap]
+  rw [comapIff_2, iffAndCongrSwap, iffAndCongrSwap]
   exact And.comm
 
 theorem singleIdentityIff_2 {S : M.Sub ι} {T : M.Sub κ} {B : M.Sub (ι × κ)} :
     T.rectProd S ≤ B.comap (selImpl K (Equiv.prodComm ι κ)) ↔ S.rectProd T ≤ B := by
   refine ⟨fun h x hx => ?_, fun h => (singleIdentityIdentity_9 S T).trans_le (monotoneSetoid _ h)⟩
-  have := comapSubmoduleIff_2.1 (h (show x ∘ Prod.swap ∈ (T.rectProd S).1 from iffAndCongrSwap.2 (iffAndCongrSwap.1 hx).symm))
+  have := comapIff_2.1 (h (show x ∘ Prod.swap ∈ (T.rectProd S).1 from iffAndCongrSwap.2 (iffAndCongrSwap.1 hx).symm))
   exact this
 
 omit [Fintype ι'] [Fintype κ'] in
@@ -69,12 +69,12 @@ theorem matrixBound_47 (S : M.Sub ι) (T : M.Sub κ) (t : Matrix ι' ι K) (t' :
   · rw [arithmeticActionIdentity_113]
     exact specIffTop.2 ⟨_, Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hr i), rfl⟩
 
-theorem comapSubmoduleLeSingleIdentity (S : M.Sub ι') (T : M.Sub κ') (t : Matrix ι' ι K) (t' : Matrix κ' κ K) :
+theorem rectProd_comap_le_comap_kronecker (S : M.Sub ι') (T : M.Sub κ') (t : Matrix ι' ι K) (t' : Matrix κ' κ K) :
     (S.comap t).rectProd (T.comap t') ≤ (S.rectProd T).comap (t ⊗ₖ t') :=
-  comapSubmoduleIff.1 <| (matrixBound_47 _ _ t t').trans <|
+  comapIff.1 <| (matrixBound_47 _ _ t t').trans <|
     singleIdentityBound_3 ((galoisConnectionSub_2 t).l_u_le S) ((galoisConnectionSub_2 t').l_u_le T)
 
-theorem comapSubmoduleIdentity_35 [DecidableEq κ] (S : M.Sub ι) (T : M.Sub κ) (t : Matrix ι' ι K) :
+theorem comapIdentity_35 [DecidableEq κ] (S : M.Sub ι) (T : M.Sub κ) (t : Matrix ι' ι K) :
     S.rectProd T ⊓ comap (t ⊗ₖ (1 : Matrix κ κ K)) ⊥ = (S ⊓ comap t ⊥).rectProd T := by
   ext x
   have hcol : ∀ k, arithmeticAction M.W t (fun i => x (i, k)) = fun i' => arithmeticAction M.W (t ⊗ₖ (1 : Matrix κ κ K)) x (i', k) :=
@@ -101,13 +101,13 @@ variable {𝒰 𝒰' : Set (M.Sub Unit)} (h : SubSubmoduleSystemCondition 𝒰 �
 include h
 
 theorem symm : SubSubmoduleSystemCondition 𝒰' 𝒰 := fun _ _ _ _ S T hS hT => by
-  rw [singleIdentityIdentity_9 T S, comapSubmoduleSel, h T S hT hS, mul_comm]
+  rw [singleIdentityIdentity_9 T S, comapSel, h T S hT hS, mul_comm]
 
 theorem singleIdentityIdentity_7 [DecidableEq κ] {S : M.Sub ι} {T : M.Sub κ} (hS : SubmoduleSystem.GeneratedBy 𝒰 ι S) (hT : SubmoduleSystem.GeneratedBy 𝒰' κ T)
     (t : Matrix ι' ι K) : (S.rectProd T).map (t ⊗ₖ (1 : Matrix κ κ K)) = (S.map t).rectProd T := by
   refine aEqB_4 ((matrixBound_47 S T t 1).trans_eq (by simp)) ?_
   have e₁ := rank_eq_rank_map_add_rank_inf_ker (t ⊗ₖ (1 : Matrix κ κ K)) (S.rectProd T)
-  rw [comapSubmoduleIdentity_35, h S T hS hT, h _ T (hS.inf ((SubmoduleSystem.GeneratedBy.bot ι').comap t)) hT] at e₁
+  rw [comapIdentity_35, h S T hS hT, h _ T (hS.inf ((SubmoduleSystem.GeneratedBy.bot ι').comap t)) hT] at e₁
   rw [h _ T (hS.map t) hT]
   linear_combination e₁ - rank T * rank_eq_rank_map_add_rank_inf_ker t S
 

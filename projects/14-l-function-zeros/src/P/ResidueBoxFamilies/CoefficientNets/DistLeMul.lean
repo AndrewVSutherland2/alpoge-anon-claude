@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 public import P.LogMeasureWeights.LatticeResidueCounting.DistLeMul
 
 @[expose] public section

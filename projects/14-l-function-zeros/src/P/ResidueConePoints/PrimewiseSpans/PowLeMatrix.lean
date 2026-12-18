@@ -9,7 +9,7 @@ public import P.ResidueConePoints.PrimewiseSpans.InlIdentity
 public import P.ResidueConePoints.ProfileLinks.InsertUnionFoldr
 public import P.ResidueConePoints.ProfileSpans.ValuePos
 public import P.ResidueConePoints.GaloisConjugateShifts.AevalIdentityEqUniv
-public import P.ResidueConePoints.PrimewiseSpans.ConeRevEqZero
+public import P.ResidueConePoints.PrimewiseSpans.CenteredCastSucc
 public import P.ResidueConePoints.PrimewiseSpans.ConeIdentity
 public import P.ResidueConePoints.PrimewiseSpans.SubmoduleZMod2
 public import P.ResidueConePoints.PrimewiseSpans.EvalAddMonoidHomZMod
@@ -41,7 +41,7 @@ theorem powLeMatrix_29 (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlan
     radius (coneAevalIdentity S n ((3 * a) • onePoint_31 β) (fun ω => Z ω β) s) ^ 2 ≤ conePairing (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
             (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • K β) (fun ω => Z ω β) (ν v)) (OnePoint.some (s : ZMod p))) (coneAevalIdentity S n ((3 * a) • onePoint_31 β) (fun ω => Z ω β) s) := by
   classical
-  have hzeroZMOD : K = fun β => artinLSeries_2 r (b β) (c β) :=
+  have hzeroZMOD : K = fun β => affineProfile r (b β) (c β) :=
     funext fun β => funext fun i => funext fun j => funext fun μ => hK β i j μ
   have hOnePoint_9 : onePoint_31 = fun β => matrixZModToNNReal r a (b β) (c β) :=
     funext fun β => funext fun i => funext fun j => funext fun μ => depInProof_136 β i j μ
@@ -49,7 +49,7 @@ theorem powLeMatrix_29 (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlan
   obtain ⟨N, hN⟩ : ∃ N : Finset (OnePoint (ZMod p)), N = {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3} :=
     ⟨_, rfl⟩
   rw [← hN]
-  have hOneLeMul_2 : ∀ β', MeasurableConditionCondition n (a • artinLSeries_2 r (b β') (c β')) := fun β' =>
+  have hOneLeMul_2 : ∀ β', MeasurableConditionCondition n (a • affineProfile r (b β') (c β')) := fun β' =>
     ArtinLSeries.GaloisConjugateShifts.UnivProductUnivToNNRealLeToNNRealTheory.measurableInProof_8 a (hb β') (hc β')
   have hσ : MeasurableConditionCondition n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) :=
     ArtinLSeries.GaloisConjugateShifts.UnivProductUnivToNNRealLeToNNRealTheory.matrixZModToNNReal_2 ha (hb β) (hc β) (hb01 β) fun j μ h => (hbs β j μ h).2
@@ -65,10 +65,10 @@ theorem powLeMatrix_29 (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlan
   obtain ⟨ℓ, contDiffAtInProof_19⟩ : ∃ ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier, ℓ = fun v => if v ∈ N then some (ν v) else lift v :=
     ⟨_, rfl⟩
   obtain ⟨y, hydef⟩ : ∃ y : OnePoint (ZMod p) → FinSignTypeAttributeData r,
-      y = fun v => if v ∈ N then a • artinLSeries_2 r (b β) (c β) else 0 := ⟨_, rfl⟩
+      y = fun v => if v ∈ N then a • affineProfile r (b β) (c β) else 0 := ⟨_, rfl⟩
   obtain ⟨u, hudef⟩ : ∃ u : OnePoint (ZMod p) → W.M.F, u = fun v => if v ∈ N then
-      boxSum (Finset.univ.erase β) (fun β' => coneAevalIdentity S n (a • artinLSeries_2 r (b β') (c β')) (fun ω => Z ω β') (ν v))
-      else boxSum Finset.univ (fun β' => coneAevalIdentity S n (a • artinLSeries_2 r (b β') (c β')) (fun ω => Z ω β') (ν v)) :=
+      boxSum (Finset.univ.erase β) (fun β' => coneAevalIdentity S n (a • affineProfile r (b β') (c β')) (fun ω => Z ω β') (ν v))
+      else boxSum Finset.univ (fun β' => coneAevalIdentity S n (a • affineProfile r (b β') (c β')) (fun ω => Z ω β') (ν v)) :=
     ⟨_, rfl⟩
   have hℓ : ∀ v, (ℓ v).idealInclusion p = v := by
     intro v
@@ -116,7 +116,7 @@ theorem powLeMatrix_29 (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlan
     (fun v _ => nonnegativeGt v) u hu (some s)
   have hfunImpl : (fun v => coneRev S n (y v) (fun ω => Z ω β) (ℓ v) ⊞₂
       coneRev S n ((fun _ => (0 : FinSignTypeAttributeData r)) v) (fun ω => Z ω β) (lift v) ⊞₂ u v) =
-      fun v => boxSum Finset.univ fun β' => coneAevalIdentity S n (a • artinLSeries_2 r (b β') (c β')) (fun ω => Z ω β') (ν v) := by
+      fun v => boxSum Finset.univ fun β' => coneAevalIdentity S n (a • affineProfile r (b β') (c β')) (fun ω => Z ω β') (ν v) := by
     funext v
     rw [hydef, contDiffAtInProof_19, hudef]
     dsimp only
@@ -146,10 +146,10 @@ theorem powLeMatrix_29 (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlan
       exact this (OnePoint.coe_injective h)
   have hsum : ∑ v ∈ N, (coneInProof_3 p n (y v) ((3 * a) • matrixZModToNNReal r a (b β) (c β)) +
       coneRev_3 p n (0 : FinSignTypeAttributeData r) ((3 * a) • matrixZModToNNReal r a (b β) (c β))) =
-      3 * coneInProof_3 p n (a • artinLSeries_2 r (b β) (c β)) ((3 * a) • matrixZModToNNReal r a (b β) (c β)) := by
+      3 * coneInProof_3 p n (a • affineProfile r (b β) (c β)) ((3 * a) • matrixZModToNNReal r a (b β) (c β)) := by
     have hcg : ∀ v ∈ N, coneInProof_3 p n (y v) ((3 * a) • matrixZModToNNReal r a (b β) (c β)) +
         coneRev_3 p n (0 : FinSignTypeAttributeData r) ((3 * a) • matrixZModToNNReal r a (b β) (c β)) =
-        coneInProof_3 p n (a • artinLSeries_2 r (b β) (c β)) ((3 * a) • matrixZModToNNReal r a (b β) (c β)) := by
+        coneInProof_3 p n (a • affineProfile r (b β) (c β)) ((3 * a) • matrixZModToNNReal r a (b β) (c β)) := by
       intro v hvImpl
       rw [hydef]
       dsimp only

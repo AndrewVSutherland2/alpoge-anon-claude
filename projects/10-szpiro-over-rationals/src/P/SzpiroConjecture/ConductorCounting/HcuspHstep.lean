@@ -47,9 +47,9 @@ private lemma valuationDistinct_22 (hstepImpl : PrimeWeierstrassCurveCondition_3
     · obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
       exact ⟨W, k, variableChangeOneDef W, hW, ht⟩
     · obtain ⟨W', hW', hHWHstep⟩ := hstepImpl p W n hn hW ht
-      have hValueNeZero_15 := variableChangeEq_2 hW'
+      have argumentInProof_429 := variableChangeEq_2 hW'
       obtain ⟨W'', k, hScInProof_3, hk⟩ :=
-        ih (n + 1) W' (by omega) hHWHstep (by rwa [hValueNeZero_15]) (by rw [hValueNeZero_15]; omega)
+        ih (n + 1) W' (by omega) hHWHstep (by rwa [argumentInProof_429]) (by rw [argumentInProof_429]; omega)
       exact ⟨W'', k, wInProof_2 hW' hScInProof_3, hk⟩
 
 theorem hcuspHstep : CorollariesConductorCountCondition_6 := by

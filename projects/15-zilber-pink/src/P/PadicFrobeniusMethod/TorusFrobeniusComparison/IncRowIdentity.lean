@@ -23,7 +23,7 @@ theorem incRowIdentity (elimBound : SubringCountableCondition) (mvPolynomialSubr
       (autDepGt_2 k E₀ mvPolynomialInProof r)).ge m
   let J : CoprimeSupportSupMatrixToEData e k := ⟨M, countableMvPolynomial, a, ha, U, φ, I, natDegreeEqQ, n⟩
   refine κ.fixedFieldMemIcc r J f fun z s ⟨α, E, al, on⟩ => ?_
-  obtain ⟨ε, u, a1, a2, G, b, d1, d2⟩ := κ.rtImpl r (submoduleSystem_6 al) on
+  obtain ⟨ε, u, a1, a2, G, b, d1, d2⟩ := κ.rtImpl r (pIntegralAutomorphism_of_congruenceStep al) on
   have P := κ.valuationInProof_2.2.1
   have i : SubalgebraSubringCondition e.H ε := inc _ ε (by
     have := P.2
@@ -48,7 +48,7 @@ theorem incRowIdentity (elimBound : SubringCountableCondition) (mvPolynomialSubr
   obtain ⟨x, ⟨x1, x2Impl⟩, -⟩ := t.un _ _ z G _ _ P κ.natDegreeEqQ b (aevalIdentityMembership I.fr.1 z) (kerRange I.fr.2.1 z) (aevalIdentitySumIdentityMap z I.ok.2.2) d2
   obtain ⟨g', m', c⟩ := t.tr _ y x P κ.valuationInProof_2.2.2.1.isPrime (y1Impl.trans x1.symm)
   rw [← t.hm.1.jjImpl, y1Impl, show z.comp J.U.j = _ from s] at c
-  refine κ.centerInvariant (J := J) r m (hs _ (mulMemEvalCondition (evalConditionMembership κ.valuationLtOne m) m')) ⟨s, α, E, ε, submoduleSystem_6 al, on, u, ?_⟩ f v
+  refine κ.centerInvariant (J := J) r m (hs _ (mulMemEvalCondition (evalConditionMembership κ.valuationLtOne m) m')) ⟨s, α, E, ε, pIntegralAutomorphism_of_congruenceStep al, on, u, ?_⟩ f v
   rw [mul_nonsing_inv_cancel_left _ _ (analyticAtGtDet (subalgebraEvalGt_2 κ.valuationLtOne m))]
   exact gInProof_2 (spanIffG x2Impl) (gInProof_2 c (spanIffMapMul_2 g' y2)))
 end PureShimura.PadicEtaleCharts.EpsPadTheory

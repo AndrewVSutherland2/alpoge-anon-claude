@@ -4,7 +4,7 @@ import P.EllipticTranscendence.PeriodLattices.AddGt2
 import P.EllipticTranscendence.PeriodLattices.RangeStepCondition
 import P.EllipticTranscendence.PeriodLattices.AddGt4
 import P.EllipticTranscendence.PeriodLattices.PolynomialAlgebraicNumbers
-import P.EllipticTranscendence.PeriodLattices.ScalarColumnImage
+import P.EllipticTranscendence.PeriodLattices.FirstColumnMod
 import P.EllipticTranscendence.PeriodLattices.ToAffine
 import P.EllipticTranscendence.DifferentialElimination.LamBind
 
@@ -83,7 +83,7 @@ theorem coeffIdentity_258 {Ψ : ℂ[X][X]} {w : ℂ[X]} {N : ℕ} (hm : Ψ.Monic
 
 theorem isAlgebraicLePow : ∃ κ : ℝ, 0 ≤ κ ∧ ∀ (N : ℕ) (Ψ : ℂ[X][X]), Ψ.Monic → Ψ.natDegree ≤ N ^ 4 →
     (∀ i, (Ψ.coeff i).natDegree ≤ N ^ 4) → (∀ x y, evalEval x y Ψ = 0 → DiscriminantCondition N x y) → ∀ i j,
-      IsAlgebraic ℚ ((Ψ.coeff i).coeff j) ∧ affineHeightImpl ((Ψ.coeff i).coeff j) ≤ κ * ((N ^ 4 : ℕ) + 1) ^ 6 := by
+      IsAlgebraic ℚ ((Ψ.coeff i).coeff j) ∧ absoluteLogHeight ((Ψ.coeff i).coeff j) ≤ κ * ((N ^ 4 : ℕ) + 1) ^ 6 := by
   obtain ⟨C2Impl, submoduleMatrix_8, h2⟩ := affineHeightLog
   obtain ⟨C, hC, hl⟩ := injOnRange
   refine ⟨C * (C * (3 * C2Impl + 3) + 1), by positivity, fun N Ψ hm hd hd' hz i j => ?_⟩
@@ -92,16 +92,16 @@ theorem isAlgebraicLePow : ∃ κ : ℝ, 0 ≤ κ ∧ ∀ (N : ℕ) (Ψ : ℂ[X]
   generalize N ^ 4 = m at *
   obtain ⟨u, hu⟩ : ∃ u : ℝ, u = m + 1 := ⟨_, rfl⟩
   have u1 : 1 ≤ u := hu ▸ le_add_of_nonneg_left (Nat.cast_nonneg _)
-  have differentiableOnEqExp : Real.log ((m : ℝ) + 2) ≤ u := by
+  have argumentInProof_397 : Real.log ((m : ℝ) + 2) ≤ u := by
     linarith [Real.log_le_sub_one_of_pos (x := (m : ℝ) + 2) (by positivity)]
-  have hnatImpl : ∀ a : ℕ, a ≤ m → affineHeightImpl (a : ℂ) ≤ u := fun a ha => (affineHeightLeAdd_3 a).trans (by
+  have hnatImpl : ∀ a : ℕ, a ≤ m → absoluteLogHeight (a : ℂ) ≤ u := fun a ha => (affineHeightLeAdd_3 a).trans (by
     rw [hu]; exact add_le_add (Nat.cast_le.2 ha) le_rfl)
   have key : ∀ a : ℕ, a ≤ m → ∀ b : ℕ, b ≤ m →
       IsAlgebraic ℚ ((Ψ.map (evalRingHom (a : ℂ))).eval (b : ℂ)) ∧
-        affineHeightImpl ((Ψ.map (evalRingHom (a : ℂ))).eval (b : ℂ)) ≤ (3 * C2Impl + 2) * u ^ 2 := by
+        absoluteLogHeight ((Ψ.map (evalRingHom (a : ℂ))).eval (b : ℂ)) ≤ (3 * C2Impl + 2) * u ^ 2 := by
     intro a ha b hb
     have hr : ∀ z ∈ (Ψ.map (evalRingHom (a : ℂ))).roots.map ((b : ℂ) - ·),
-        IsAlgebraic ℚ z ∧ affineHeightImpl z ≤ (3 * C2Impl + 2) * u := by
+        IsAlgebraic ℚ z ∧ absoluteLogHeight z ≤ (3 * C2Impl + 2) * u := by
       intro z hz'
       obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hz'
       have hR := hz _ _ ((evalRingHomIffEvalEval Ψ hm _ _).1 hy)

@@ -10,8 +10,8 @@ open Arithmetic.AllDegreesForm.WeightedHomogenization.SizeCondition.IdealBiratio
 
 theorem hcomapEqArithmetic : ArithmeticFlatCondition_8 := by
   intro hcomapEq hBEImpl F _ _ n hn
-  obtain ⟨hL, coeffFinsupp_4, hLogIdentity_5, -, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F
-  unfold Arithmetic.AllDegreesForm.BinaryForms.DataImpl.logInProof_25 Arithmetic.AllDegreesForm.BinaryForms.DataImpl.logFinrank_3 at hLogIdentity_5
+  obtain ⟨hL, coeffFinsupp_4, hLogIdentity_5, -, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F
+  unfold Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.logInProof_25 Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.logFinrank_3 at hLogIdentity_5
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hdisc : (0 : ℝ) < |(discr F : ℝ)| := abs_pos.mpr (Int.cast_ne_zero.mpr (discr_ne_zero F))
   have hD0 : differentIdeal ℤ (𝓞 F) ≠ ⊥ := differentIdeal_ne_bot

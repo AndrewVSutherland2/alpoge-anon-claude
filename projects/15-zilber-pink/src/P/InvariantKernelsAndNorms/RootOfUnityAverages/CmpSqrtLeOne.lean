@@ -2,14 +2,14 @@ import P.InvariantKernelsAndNorms.RootOfUnityAverages.NhdsCondition
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.StarIdentity
 import P.PureShimuraVarieties.GaloisActionOnPoints.BijDenNeZero
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SupportMonomialCondition_2
 open Matrix Complex Metric Filter Topology
 open W (subgroupInProof_4 idealEqLog submoduleResidueField subgroupRingAut subringInProof_13 IntermediateFieldLargePosCoeMkData idealMvPolynomial_8)
-open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition PrimrecPrimrecRelCondition_2 HasDerivAtCondition ValuationSubringOverCondition_3 artinLSeriesFilter NhdsSubgroupCondition)
+open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition PrimrecPrimrecRelCondition_2 HasDerivAtCondition ValuationSubringOverCondition_3 TransverseInvolutions NhdsSubgroupCondition)
 open AutomorphicForms (StarCastGtCondition cardEqT kroneckerMapEqTrace BasisAevalIdentityCondition)
 open AutomorphicForms.P (castGtMembership castGtEqOne)
 variable {D : Dt}
@@ -77,7 +77,7 @@ theorem chartImpl {c d : ℕ} {t : FlipCondition D.n ℝ} {β χ} (h : HasDerivA
   · refine (p.comp β.differentiableOn fun a ha => ⟨_, (h.pt a ha).1.1, (h.pt a ha).2.1⟩).congr fun a ha => ?_
     rw [q _ (ψ a).2, e a ha, (h.pt a ha).2.1]; rfl
 
-theorem aevalIdentity_2 (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (nu : PrimrecPrimrecRelCondition_2) (cl : ValuationSubringOverCondition_3) {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) :
+theorem aevalIdentity_2 (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (nu : PrimrecPrimrecRelCondition_2) (cl : ValuationSubringOverCondition_3) {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) :
     ∃ (e : ℕ) (d : Fin 2 → ℕ) (S : submoduleAddSubmonoid (submonoidInProof_9 gp D) D.X e d) (μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)), S.y = y0Impl D ∧
       (∀ x z, S.q x z = √(derivLogDeriv D x z)) ∧ (∀ r u, u ∈ S.N r ↔ ∀ i j, |(u.1 - 1) i j| ≤ r) ∧ (∀ i x, x ∈ S.Λ i ↔ x.1 ∈ subgroupRingAut D (t i)) ∧
       (∀ x, S.A x = μ (D.co D.y₀ x)) ∧ (∀ f, D.OpensDifferentiableAtToMulData f → S.DifferentiableAtInlIdentityCondition fun x => f x) ∧

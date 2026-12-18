@@ -71,7 +71,7 @@ theorem sqrtLeAdd {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) (V : Fin
   have hK := (Z.resInProof_4 𝔟).tendstoGt_5 (fun i : Fin V.card => toZeroMatrix (V.equivFin.symm i).1)
     (fun _ => hdetImpl _) (pairwiseNeMatrix V) (fun _ => q)
     (fun i => Z.resSub_2 𝔟 (V.equivFin.symm i).1 q)
-  have hL : ∑ i : Fin V.card, FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix (V.equivFin.symm i).1) q ⊓
+  have hL : ∑ i : Fin V.card, FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).truncComap (toZeroMatrix (V.equivFin.symm i).1) q ⊓
       Z.resSub_2 𝔟 (V.equivFin.symm i).1 q) = Q * 𝔟.rank - ∑ x ∈ V, Z.valuationIdentity 𝔟 x q := by
     have hs : ∑ i : Fin V.card, Z.valuationIdentity 𝔟 (V.equivFin.symm i).1 q = ∑ x ∈ V, Z.valuationIdentity 𝔟 x q := by
       rw [← Finset.sum_coe_sort V (fun x => Z.valuationIdentity 𝔟 x q)]
@@ -86,7 +86,7 @@ theorem sqrtLeAdd {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) (V : Fin
         (matrixInProof_66 (toZeroMatrix (V.equivFin.symm i).1) q (e + Q))) := by
     intro e
     refine (Z.finrankBoundPolynomialIdentity _).symm.le.trans (FiniteMassSubmoduleSystem.strictMono_rank.monotone (le_inf (hsub (e + Q)) (le_iInf fun i => ?_)))
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
+    rw [← SubmoduleSystem.Sub.comapIff]
     exact le_iSup (fun m => (Z.famRes 𝔟 m).map (matrixInProof_66 (toZeroMatrix (V.equivFin.symm i).1) q m)) (e + Q)
   have hX := h.tendstoGtAtTop_5.comp (Filter.tendsto_add_atTop_nat Q)
   have hY : Filter.Tendsto (fun e : ℕ => e * 𝔟.rank - FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).b e)) Filter.atTop

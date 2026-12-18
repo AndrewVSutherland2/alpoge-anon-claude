@@ -88,8 +88,8 @@ theorem irreducibleAeval (hvImpl : AlgebraMapCondition_10 (κ := κ) s v π) {p 
   have hg : aeval s g ≠ 0 := by intro h; rw [h, div_zero] at hfg; exact hc' hfg
   have hf : aeval s f ≠ 0 := by intro h; rw [h, zero_div] at hfg; exact hc' hfg
   have hg0 : g ≠ 0 := by rintro rfl; exact hg (map_zero _)
-  have rEqZero : f ≠ 0 := by rintro rfl; exact hf (map_zero _)
-  obtain ⟨existsNumberFieldFinrank, hnfImpl⟩ := irreducibleAeval_2 hvImpl hp e he hpos f rEqZero
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; exact hf (map_zero _)
+  obtain ⟨existsNumberFieldFinrank, hnfImpl⟩ := irreducibleAeval_2 hvImpl hp e he hpos f argumentInProof_438
   obtain ⟨valuationSubringInProof_2, hng⟩ := irreducibleAeval_2 hvImpl hp e he hpos g hg0
   have hmul : (c : K) * aeval s g = aeval s f := by rw [hfg, div_mul_cancel₀ _ hg]
   obtain ⟨t0, ht0Impl⟩ := WithTop.ne_top_iff_exists.mp (fun h => hc' ((v.top_iff).mp h))

@@ -370,7 +370,7 @@ theorem arithmeticActionIdentity_167 (γ δ : memPts D.n) (J : MatrixMvPolynomia
 theorem arithmeticActionEqJ (J : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction (1 : memPts D.n) J = J := by
   simp [arithmeticAction]
 def subgroupMemPts_3 (D : Dt) : Subgroup (memPts D.n) where
-  carrier := {γ | ArithmeticActionCondition_2 D.L D.y₀ γ}
+  carrier := {γ | IsAut D.L D.y₀ γ}
   one_mem' := ⟨fun x => by simp, by ext J; simp [arithmeticActionEqJ]⟩
   mul_mem' := by
     intro γ δ hγ hδ
@@ -398,7 +398,7 @@ theorem castInProof_76 (v : MatrixMvPolynomialCondition D.n ℤ) : (ad D.L ℤ v
     Int.cast_id]
 theorem castIdentity_35 (A B : FlipCondition D.n ℤ) : (A * B).map (Int.cast : ℤ → ℚ) = A.map Int.cast * B.map Int.cast :=
   Matrix.map_mul (L := A) (M := B) (f := Int.castRingHom ℚ)
-theorem matrixInProof_823 {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : D.Hom D (matrixInProof_3.isAlgebraicIff γ.1) := by
+theorem matrixInProof_823 {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) : D.Hom D (matrixInProof_3.isAlgebraicIff γ.1) := by
   refine ⟨fun x => ?_, fun y hy => ?_⟩
   · have hi : ∀ i, matrixInProof_3.isAlgebraicIff γ.1 * (D.L.c i).map (Int.cast : ℤ → ℚ) =
         ad D.L ℚ (matrixInProof_3.isAlgebraicIff γ.1 *ᵥ Pi.single i 1) * matrixInProof_3.isAlgebraicIff γ.1 := fun i => by

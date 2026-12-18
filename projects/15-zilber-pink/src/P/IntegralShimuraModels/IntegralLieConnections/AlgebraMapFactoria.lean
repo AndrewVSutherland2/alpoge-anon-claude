@@ -1,5 +1,5 @@
 import Mathlib
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 
 set_option autoImplicit false
 noncomputable section
@@ -181,14 +181,14 @@ theorem algebraMapFactoria : SubalgebraLieCondition := by
   set frameInProof : k →+* k := iterateFrobenius k p e with frameIterateFrobenius
   have hLinearIndependentGt : ∀ a, frameInProof a = a ^ p ^ e := fun a => by simp [frameInProof, iterateFrobenius_def]
   have hstalk : frameInProof.comp x = x := RingHom.ext fun a => by rw [RingHom.comp_apply, hLinearIndependentGt, hx]
-  have constantHImpl : subsemiringDep P 𝒬 x (g.map frameInProof) := by
+  have argumentInProof_140 : subsemiringDep P 𝒬 x (g.map frameInProof) := by
     have := subsemiringDep_20 hg frameInProof
     rwa [hstalk] at this
-  obtain ⟨hUBound_3, hMem_23, huG⟩ := isUnitEqMatrixMembership hg.1 constantHImpl.1
-  have hHcoordEachIdentity : IsUnit (g.map frameInProof).det := (isUnit_iff_isUnit_det _).mp constantHImpl.1.1
+  obtain ⟨hUBound_3, hMem_23, huG⟩ := isUnitEqMatrixMembership hg.1 argumentInProof_140.1
+  have hHcoordEachIdentity : IsUnit (g.map frameInProof).det := (isUnit_iff_isUnit_det _).mp argumentInProof_140.1.1
   have hCastRingHomEqMvPolynomial : ∀ Q ∈ 𝒬, constantCoeffEqAdd (Int.castRingHom k) (g * (g.map frameInProof)⁻¹) Q = MvPolynomial.map (Int.castRingHom k) Q := by
     intro Q hQ
-    rw [castRingHomEqEval_2, hg.2 Q hQ, ← constantHImpl.2 Q hQ, ← castRingHomEqEval_2, mul_nonsing_inv _ hHcoordEachIdentity, castRingHomEqMvPolynomial_4]
+    rw [castRingHomEqEval_2, hg.2 Q hQ, ← argumentInProof_140.2 Q hQ, ← castRingHomEqEval_2, mul_nonsing_inv _ hHcoordEachIdentity, castRingHomEqMvPolynomial_4]
   have hSupportMonomialIdentity := hI k hSubalgebraEqFactorial (g * (g.map frameInProof)⁻¹)
   have hHrange_3 : g * (g.map frameInProof)⁻¹ ∈ ChevalleyGroups.G H (ChevalleyGroups.evalGt ⊤ μ) ⊤ := by
     rw [hSupportMonomialIdentity.2 μ]

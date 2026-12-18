@@ -1,6 +1,6 @@
 import P.ArithmeticHyperbolicity.LogGeneralType.InfiniteRep
 import P.ArithmeticHyperbolicity.LogGeneralType.BirationalData
-import P.ArithmeticHyperbolicity.LogGeneralType.ComapSubmodule
+import P.ArithmeticHyperbolicity.LogGeneralType.Comap
 import P.ArithmeticHyperbolicity.LogGeneralType.OnePos
 import P.ArithmeticHyperbolicity.HyperbolicCones.ExistsPts
 import P.ArithmeticHyperbolicity.LogGeneralType.ToConeMatrix

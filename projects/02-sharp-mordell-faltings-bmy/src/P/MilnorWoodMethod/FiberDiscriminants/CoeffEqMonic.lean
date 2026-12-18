@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem natDegreeEqCoeff_7 {R ι : Type*} [CommRing R] (s : Finset ι) (p : ι → R[X]) (w : ι → ℕ)
     (h : ∀ i, (p i).natDegree ≤ w i) : (∏ i ∈ s, p i).natDegree ≤ ∑ i ∈ s, w i ∧

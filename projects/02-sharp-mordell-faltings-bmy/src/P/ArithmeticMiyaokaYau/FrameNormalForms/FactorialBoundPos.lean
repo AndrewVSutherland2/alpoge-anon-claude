@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 
-open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition DataImpl
+open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition BranchFrames
 
 variable {k K : Type} [Field k] [Field K] [Algebra k K] {g s M N : ℕ} {D : FramePlaceDimDimData k K g s M}
 
@@ -49,11 +49,11 @@ include h
 
 namespace FramePlaceDimDimData.InjOnSubmoduleCondition
 
-theorem cDistinct_9 (evalIdentity_4 : PointsImpl) {w : ℕ} (h0 : 0 < w) (h1 : w ≤ 32) (j : Fin M) :
+theorem cDistinct_9 (evalIdentity_4 : EvalAtPlaces) {w : ℕ} (h0 : 0 < w) (h1 : w ≤ 32) (j : Fin M) :
     ∃ c, c ≠ 0 ∧ wt v D.matrixEqAeval.b D.matrixEqAeval.ξ w j = v c :=
   ((evalIdentity_4 k K D.X s D.b h.branch N w M D.Q 0 Fin.elim0 h0 (h.valuationBound_2.mono h1) h.normLePow fun i => i.elim0).2.2 v).1 j
 
-theorem valuePos_27 (evalIdentity_4 : PointsImpl) {w : ℕ} (h0 : 0 < w) (h1 : w ≤ 32) (j : Fin M) : 0 < wt v D.matrixEqAeval.b D.matrixEqAeval.ξ w j := by
+theorem valuePos_27 (evalIdentity_4 : EvalAtPlaces) {w : ℕ} (h0 : 0 < w) (h1 : w ≤ 32) (j : Fin M) : 0 < wt v D.matrixEqAeval.b D.matrixEqAeval.ξ w j := by
   obtain ⟨c, h2, h3⟩ := h.cDistinct_9 v evalIdentity_4 h0 h1 j
   exact h3 ▸ v.pos h2
 
@@ -74,19 +74,19 @@ theorem genRow (cl : CardInjectiveSupportMonomialPrimes) (re : RegularImpl) (t :
   exact (((h.valuationBoundGt_3 cl re h.p _ j).1.mul cl (h.valuationBoundGt_3 cl re h.p _ j).2).intermediateFieldGt cl
     ((h.valuationBoundGt_3 cl re h.p _ j).1.mul cl (h.valuationBoundGt_3 cl re h.p _ j).2)).mul cl (h.valuationBoundGt_3 cl re h.q _ j).1
 
-theorem submoduleNonneg (evalIdentity_4 : PointsImpl) (t : ConstVarSaturationData g M) : 0 ≤ D.matrixEqAeval.submoduleInProof_112 v t := by
+theorem submoduleNonneg (evalIdentity_4 : EvalAtPlaces) (t : ConstVarSaturationData g M) : 0 ≤ D.matrixEqAeval.submoduleInProof_112 v t := by
   obtain ⟨_, h1, -⟩ := aMemSubfield v D.matrixEqAeval.B (h.cDistinct_9 v evalIdentity_4 (w := 7) (by omega) (by omega)) t.1
   obtain ⟨_, h2, -⟩ := aMemSubfield v D.matrixEqAeval.B (h.cDistinct_9 v evalIdentity_4 (w := 7) (by omega) (by omega)) t.2.1
   obtain ⟨_, h3, -⟩ := aMemSubfield v D.matrixEqAeval.C (h.cDistinct_9 v evalIdentity_4 (w := 17) (by omega) (by omega)) t.2.2
   rw [MatrixInProof.submoduleInProof_112, h1, h2, h3]
   positivity
 
-theorem factorialBoundNonneg_2 (evalIdentity_4 : PointsImpl) : 0 ≤ D.matrixEqAeval.factorialBound v :=
+theorem factorialBoundNonneg_2 (evalIdentity_4 : EvalAtPlaces) : 0 ≤ D.matrixEqAeval.factorialBound v :=
   Real.iSup_nonneg fun _ => mul_nonneg (Real.iSup_nonneg fun _ => mul_nonneg (v.nonneg _)
     (Finset.prod_nonneg fun _ _ => (h.valuePos_27 v evalIdentity_4 (by omega) le_rfl _).le))
     (Finset.prod_nonneg fun _ _ => h.submoduleNonneg v evalIdentity_4 _)
 
-variable (cl : CardInjectiveSupportMonomialPrimes) (re : RegularImpl) (evalIdentity_4 : PointsImpl) (toPArithmeticAction : TruncCarrier)
+variable (cl : CardInjectiveSupportMonomialPrimes) (re : RegularImpl) (evalIdentity_4 : EvalAtPlaces) (toPArithmeticAction : TruncCarrier)
 include cl re evalIdentity_4
 
 theorem integralIdentityLeEvalDistinct (hvImpl : IsNonarchimedean v) {T : Type} [Fintype T] (ι : T → ConstVarSaturationData g M) (c : Fin (dim g 32) → T → k) {t : ℝ}

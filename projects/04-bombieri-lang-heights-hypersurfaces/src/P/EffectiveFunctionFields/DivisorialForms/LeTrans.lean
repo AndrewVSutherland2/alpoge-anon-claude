@@ -192,13 +192,13 @@ theorem leTransInProof_8 : LiftLogConditionCondition := by
   intro G G' hJImpl hR s n L m r X t b O hspImpl ht hBaseChangeIdentity_2 hms hb hO
   have hG := hJImpl.1
   have hsG : ∀ k ≤ L + 1, G^[k + 1] s ≤ G' s := fun k hk =>
-    (hG.powLeJump_2 (by have := hG.addLeMax 99 s; omega)).trans (by simpa using hJImpl.2 s)
+    (hG.powLeJump_2 (by have := hG.add_le_iterate 99 s; omega)).trans (by simpa using hJImpl.2 s)
   have h4 : 4 ≤ G s := by
     refine le_trans ?_ (hG.2 s)
     calc 4 = 2 ^ 2 := by norm_num
       _ ≤ (s + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
       _ ≤ (s + 2) ^ (s + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-  have hn : n ≤ G s := hspImpl.2.1.trans (hG.bLePow 1 s)
+  have hn : n ≤ G s := hspImpl.2.1.trans (hG.le_iterate 1 s)
   have key : ∀ k ≤ L, X.ValuationENNRealCondition O L m b ∨ X.MvPolynomialTotalDegreeCondition_7 (G' s) b {f | X.IsDivisorialValuationCondition t m f} ∨
       ∃ u : Fin n → X.K, X.FamImpl (G^[k + 1] s) u ∧ (∀ i, O.valuation (u i) = 1) ∧
         ∃ π : X.K, O.valuation π < 1 ∧ π ^ k * eNNReal_2 X.D u ≠ 0 ∧
@@ -210,11 +210,11 @@ theorem leTransInProof_8 : LiftLogConditionCondition := by
       refine Or.inr (Or.inr ⟨u, by simpa using hu, hu1, 0, by rw [map_zero]; exact zero_lt_one,
         by simpa using hu0, by simpa using hP⟩)
     | succ k ih =>
-      rcases ih (by omega) with h | h | ⟨u, hu, hu1, π, primrecSuccPolynomial, hValueNeZero, hP⟩
+      rcases ih (by omega) with h | h | ⟨u, hu, hu1, π, primrecSuccPolynomial, argumentInProof_428, hP⟩
       · exact Or.inl h
       · exact Or.inr (Or.inl h)
-      have hsk : s ≤ G^[k + 1] s := hG.bLePow (k + 1) s
-      have hu0 : eNNReal_2 X.D u ≠ 0 := right_ne_zero_of_mul hValueNeZero
+      have hsk : s ≤ G^[k + 1] s := hG.le_iterate (k + 1) s
+      have hu0 : eNNReal_2 X.D u ≠ 0 := right_ne_zero_of_mul argumentInProof_428
       rcases hR (G^[k + 1] s) n m r X t b O u (huInProof_2 hsk hspImpl) (famInProof_5 X hsk ht)
           (hms.trans hsk) (algOfSize hsk hb) hO hu hu1 hu0 with
         hle | ⟨u', hu', hAlgOfSizeIdentity_2, hlt⟩ | hsep
@@ -223,16 +223,16 @@ theorem leTransInProof_8 : LiftLogConditionCondition := by
           intro h
           rw [h, map_zero] at hlt
           exact not_lt_zero hlt
-        obtain ⟨π', h1, h2, h3⟩ := valuationDistinct_13 primrecSuccPolynomial hValueNeZero hCoeffEqHu hlt
-        refine Or.inr (Or.inr ⟨u', ?_, hAlgOfSizeIdentity_2, π', h1, h2, leTransMapInv X hValueNeZero h3 hP⟩)
+        obtain ⟨π', h1, h2, h3⟩ := valuationDistinct_13 primrecSuccPolynomial argumentInProof_428 hCoeffEqHu hlt
+        refine Or.inr (Or.inr ⟨u', ?_, hAlgOfSizeIdentity_2, π', h1, h2, leTransMapInv X argumentInProof_428 h3 hP⟩)
         rw [Function.iterate_succ_apply']
         exact hu'
       · refine Or.inr (Or.inl (unfoldInProof_18 X ?_ hsep))
         rw [← Function.iterate_succ_apply' G (k + 1) s]
         exact hsG (k + 1) (by omega)
-  rcases key L le_rfl with h | h | ⟨u, -, hu1, π, primrecSuccPolynomial, hValueNeZero, hP⟩
+  rcases key L le_rfl with h | h | ⟨u, -, hu1, π, primrecSuccPolynomial, argumentInProof_428, hP⟩
   · exact Or.inl h
   · exact Or.inr h
-  · exact Or.inl ⟨u, hu1, Or.inr ⟨π, primrecSuccPolynomial, hValueNeZero, hP⟩⟩
+  · exact Or.inl ⟨u, hu1, Or.inr ⟨π, primrecSuccPolynomial, argumentInProof_428, hP⟩⟩
 
 end Arithmetic.MilnorWood.Cone

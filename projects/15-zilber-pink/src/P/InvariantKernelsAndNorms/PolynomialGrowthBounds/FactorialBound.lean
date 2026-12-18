@@ -24,7 +24,7 @@ theorem factorialBound_26 : PureShimura.AevalIdentityDenseConditionCondition.Mat
   have d2 : (δ + 1) * (k + 2) ≤ (Δ + k + 2) ^ (E + 3) :=
     (Nat.mul_le_mul d1 (by omega : k + 2 ≤ Δ + k + 2)).trans (by rw [← pow_succ]; exact Nat.pow_le_pow_right (by omega) (by omega))
   have d3 : n * k + n + 1 ≤ (δ + 1) * (k + 2) := by nlinarith [Nat.mul_le_mul_right k d0]
-  obtain ⟨d, mulLePow, valuationIdentity_8, valueEqZero_18, G, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := small h hB M n H (Fintype.card κ * (2 * (δ + 1))) (by positivity) (fun j => by
+  obtain ⟨d, mulLePow, valuationIdentity_8, argumentInProof_441, G, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := small h hB M n H (Fintype.card κ * (2 * (δ + 1))) (by positivity) (fun j => by
     rw [Real.exp_nat_mul]
     refine le_trans (by exact_mod_cast m1 j) (pow_le_pow_left₀ (a := 2 * ((δ : ℝ) + 1)) (by positivity) ?_ _)
     linarith [Real.add_one_le_exp (2 * ((δ : ℝ) + 1))])
@@ -54,6 +54,6 @@ theorem factorialBound_26 : PureShimura.AevalIdentityDenseConditionCondition.Mat
     exact mul_le_mul_of_nonneg_left (show (4 : ℝ) ≤ W ^ 2 by nlinarith) (by positivity)
   rw [pow_one] at u1
   have hNLeT_2 : W ^ (2 * e + 10) ≤ W ^ (2 * e + 10 + 2) := by linarith
-  exact ⟨d, mulLePow, AevalIdentityDenseConditionCondition.P.mono valuationIdentity_8 (r1.trans hNLeT_2), mvPolynomialEqAdjoin mvPolynomialIff (dimBound_4 valueEqZero_18 (r2.trans hNLeT_2)) h1 h2 g1 mulLePow g2 (fun μ => AevalIdentityDenseConditionCondition.P.mono (continuousLinearMapInProof μ) r1) subgroupInProof_2
+  exact ⟨d, mulLePow, AevalIdentityDenseConditionCondition.P.mono valuationIdentity_8 (r1.trans hNLeT_2), mvPolynomialEqAdjoin mvPolynomialIff (dimBound_4 argumentInProof_441 (r2.trans hNLeT_2)) h1 h2 g1 mulLePow g2 (fun μ => AevalIdentityDenseConditionCondition.P.mono (continuousLinearMapInProof μ) r1) subgroupInProof_2
     (by linarith) (by linarith)⟩
 end PureShimura.W.LtPowSelfAddOneLeExpTheory.H

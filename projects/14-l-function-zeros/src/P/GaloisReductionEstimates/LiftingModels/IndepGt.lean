@@ -7,8 +7,8 @@ public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.BasisOneLeCardLeHouse
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -137,4 +137,4 @@ theorem indepGt_12 {c cF : ℕ} {w : PairMemDomUpperData L} {sc : UltrafilterTen
       simp only [ῑ, ρ, map_add, map_mul, Ideal.Quotient.lift_mk]
     exact Indep.mono hAlgebraicIndependentGt (fun ω ω' h => by rw [hclImpl ω, hclImpl ω', h]) (ExportDependsOnTheory.submoduleInjectiveSubmodule _)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory

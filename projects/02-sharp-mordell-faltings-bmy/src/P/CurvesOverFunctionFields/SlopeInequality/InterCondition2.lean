@@ -46,8 +46,8 @@ theorem interCondition : InterCondition_3 := by
     have hNeInProof : pImpl k E ≠ ⊥ := fun h => by
       rw [h, finrank_bot] at hpos
       exact lt_irrefl 0 hpos
-    obtain ⟨f, hf, rEqZero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
-    exact ⟨f, hf, rEqZero⟩
+    obtain ⟨f, hf, argumentInProof_438⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
+    exact ⟨f, hf, argumentInProof_438⟩
   · intro hg P
     have nb := cl.ratFunc_14 k F E P hg
     have : FiniteDimensional k (pImpl k (E - Finsupp.single P 1)) := cl.ratFunc_5 k F _
@@ -55,8 +55,8 @@ theorem interCondition : InterCondition_3 := by
       have := Submodule.finrank_mono hle
       omega
     obtain ⟨f, hf, hf'⟩ := SetLike.not_le_iff_exists.1 hnot
-    have rEqZero : f ≠ 0 := fun h => hf' (h ▸ Submodule.zero_mem _)
-    refine ⟨f, hf, rEqZero, ?_⟩
+    have argumentInProof_438 : f ≠ 0 := fun h => hf' (h ▸ Submodule.zero_mem _)
+    refine ⟨f, hf, argumentInProof_438, ?_⟩
     rw [cl.placeCondition] at hf hf'
     obtain ⟨Q, hQ⟩ := not_forall.1 hf'
     have hQP : Q = P := by
@@ -64,19 +64,19 @@ theorem interCondition : InterCondition_3 := by
       apply hQ
       simpa [Finsupp.single_apply, Ne.symm hNeInProof] using hf Q
     subst hQP
-    have h1 := (Q.valuationIdentityIff rEqZero).1 (hf Q)
+    have h1 := (Q.valuationIdentityIff argumentInProof_438).1 (hf Q)
     have h2 : ¬ (-((E - Finsupp.single Q 1 : EqnLocallyOpensToBaseData k F) Q) ≤ Q.valuationIdentity f) := fun h => hQ (Or.inr h)
     simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_eq_same] at h2
     omega
-  · intro f hf rEqZero T
-    have hdivImpl := cl.arithmeticCondition_2 k F f rEqZero
+  · intro f hf argumentInProof_438 T
+    have hdivImpl := cl.arithmeticCondition_2 k F f argumentInProof_438
     rw [cl.placeCondition] at hf
     have hnn : ∀ P, 0 ≤ (evalLePow k f + E) P := fun P => by
-      rw [Finsupp.add_apply, valuationIdentityIdentity_4 cl.ratFunc_4 rEqZero]
-      have := (P.valuationIdentityIff rEqZero).1 (hf P)
+      rw [Finsupp.add_apply, valuationIdentityIdentity_4 cl.ratFunc_4 argumentInProof_438]
+      have := (P.valuationIdentityIff argumentInProof_438).1 (hf P)
       omega
     have hsum : ∑ P ∈ T, (P.valuationIdentity f + E P) = ∑ P ∈ T, (evalLePow k f + E) P := Finset.sum_congr rfl fun P _ => by
-      rw [Finsupp.add_apply, valuationIdentityIdentity_4 cl.ratFunc_4 rEqZero]
+      rw [Finsupp.add_apply, valuationIdentityIdentity_4 cl.ratFunc_4 argumentInProof_438]
     have hdegImpl : E.asIdealEqP = (evalLePow k f + E).asIdealEqP := by rw [mLeAdd, hdivImpl, zero_add]
     rw [hsum, hdegImpl]
     calc ∑ P ∈ T, (evalLePow k f + E) P = ∑ P ∈ T.filter (· ∈ (evalLePow k f + E).support), (evalLePow k f + E) P := by

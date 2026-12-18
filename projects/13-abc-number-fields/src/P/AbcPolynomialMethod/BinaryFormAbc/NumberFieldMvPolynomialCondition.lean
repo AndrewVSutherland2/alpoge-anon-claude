@@ -3,7 +3,7 @@ import P.NumberFieldHouses.BinaryFormHouses.ArithmeticCondition
 import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.PrimePowerModules.RadicalEqProdPrimeFactorsRadicalTheory (ex)
 
@@ -126,12 +126,12 @@ def NumberFieldMvPolynomialCondition_60 : Prop := ∀ (F : Type) [Field F] [Numb
   NumberFieldMvPolynomialRelInfinite q r K G H h N j z s₀ n₀ M →
   NumberFieldMvPolynomialRelInlData q r K (mvPolynomialInProof_46 j G) h N (normFinrank (evalInl j G z)) (logFinrank_7 q r F H) z s₀ n₀ M
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open Arithmetic.AllDegreesForm
 
 theorem arithmeticAllDegreesForm_38 (hE : NumberFieldLogCondition_17) (hR : NumberFieldMvPolynomialCondition_75) (hF : NumberFieldMvPolynomialCondition_60) :
@@ -140,12 +140,12 @@ theorem arithmeticAllDegreesForm_38 (hE : NumberFieldLogCondition_17) (hR : Numb
   obtain ⟨j, z, s₀, n₀, M, hz⟩ := hR F q r K G H a b hr hG hH hc hb hvImpl ((hE F q r H hr hH).trans hh)
   exact ⟨j, _, z, s₀, n₀, M, hF F q r K G H _ _ j z s₀ n₀ M hr hH hh hz⟩
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.AllDegreesForm
 
 private lemma expStrictBound_8 : (6 : ℝ) < Real.exp 2 := by
@@ -208,12 +208,12 @@ theorem finrankBoundValueNonneg : NumberFieldLogCondition_3 := by
       _ ≤ (1 + Real.log (finrank ℚ F)) * (2 + Real.log ((q : ℝ) + 1)) := by
         nlinarith [logStrictBound_4, mul_nonneg hLogEqBy hlq]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 namespace NumberFieldNormFinrankCondition
@@ -259,12 +259,12 @@ theorem finrankFinrankPos_5 : NumberFieldNormFinrankCondition := by
         Real.log_pow,
       mul_div_assoc]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.AllDegreesForm
 
 namespace NumberFieldLogCondition_17
@@ -273,7 +273,7 @@ private lemma logLePow_66 (q r : ℕ) (hr : 2 ≤ r) :
     2 + Real.log ((q : ℝ) + 1) ≤ 100 * ((q : ℝ) + r) ^ 5 := by
   have hq : (0 : ℝ) ≤ q := Nat.cast_nonneg q
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
-  have differentiableOnEqExp : Real.log ((q : ℝ) + 1) ≤ q := by
+  have argumentInProof_397 : Real.log ((q : ℝ) + 1) ≤ q := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < q + 1 by linarith)
     linarith
   have h1 : (1 : ℝ) ≤ (q : ℝ) + r := by linarith
@@ -286,7 +286,7 @@ end NumberFieldLogCondition_17
 
 theorem finrankFinrankPos_13 (hC : NumberFieldLogCondition_3) : NumberFieldLogCondition_17 := by
   intro F _ _ q r H hr hH
-  obtain ⟨hD, -, -, hE, differentiableOnEqExp⟩ := hC F
+  obtain ⟨hD, -, -, hE, argumentInProof_397⟩ := hC F
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos (R := ℚ) (M := F)
   have hLdNonneg : 0 ≤ 1 + Real.log (finrank ℚ F) := by linarith [Real.log_nonneg hd]
   have hq : 0 ≤ 2 + Real.log ((q : ℝ) + 1) := by
@@ -306,14 +306,14 @@ theorem finrankFinrankPos_13 (hC : NumberFieldLogCondition_3) : NumberFieldLogCo
     unfold logFinrank_7
     rw [show (1 + Real.log (finrank ℚ F) + cfInProof F) = logFinrank_3 F from rfl]
     nlinarith
-  exact (differentiableOnEqExp q).trans (step1Impl.trans (step2Impl.trans step3))
+  exact (argumentInProof_397 q).trans (step1Impl.trans (step2Impl.trans step3))
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 namespace NumberFieldInfinitePlaceCondition_15
@@ -360,7 +360,7 @@ theorem logBoundLeMaxLeft (hR : NumberFieldInfinitePlaceCondition) (hC : NumberF
   intro F _ _ β ζ s₀ φ hζ hφ hw
   obtain ⟨c, hc⟩ := hR F ζ φ hφ
   have hμ : 2 ≤ finrankExp F := (hC F).2.1
-  have differentiableOnEqExp := logBound_296 hμ
+  have argumentInProof_397 := logBound_296 hμ
   refine ⟨ζ - c * φ, c * β, by rw [← hζ]; ring, ?_, ?_⟩
   · have h := logBound_46 (x := ζ - c * φ) (by linarith)
         (le_max_left 1 (house (φ : F))) fun w =>
@@ -386,7 +386,7 @@ theorem logBoundLeMaxLeft (hR : NumberFieldInfinitePlaceCondition) (hC : NumberF
       have filterInProof_54 : 0 ≤ w (β : F) := by positivity
       have hs0 : 0 ≤ w (s₀ : F) := by positivity
       have kInProof : 0 ≤ w ((c * β : 𝓞 F) : F) := by positivity
-      have hConstantCoeffEqZero : 0 ≤ w (φ : F) := by positivity
+      have argumentInProof_407 : 0 ≤ w (φ : F) := by positivity
       have key : w ((c * β : 𝓞 F) : F) * w (φ : F) ≤
           w (φ : F) * (w (s₀ : F) + finrankExp F * w (β : F)) := by
         nlinarith [mul_le_mul_of_nonneg_right hr filterInProof_54]
@@ -411,6 +411,6 @@ theorem logBoundLeMaxLeft (hR : NumberFieldInfinitePlaceCondition) (hC : NumberF
     have e3Impl : logInProof_25 F = Real.log (3 * finrankExp F) := rfl
     linarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end

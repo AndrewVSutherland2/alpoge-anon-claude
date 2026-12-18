@@ -1,9 +1,9 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainHeightOneSpectrum
+import P.ClassFieldTheory.ArtinReciprocity.RelNormPrimes
 import P.ClassFieldTheory.ArtinReciprocity.RelNormSpanSingletonMulSpanSingleton
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -15,7 +15,7 @@ variable {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M] [Algeb
   [IsGalois K M] {m : Ideal (𝓞 K)}
 
 variable (K M m) in
-theorem topNeBotIdealSubset : isDedekindDomainHeightOneSpectrum_2 K M m ⊆ isDedekindDomainHeightOneSpectrum_4 K M m := by
+theorem topNeBotIdealSubset : relNormPrimes K M m ⊆ trivialClassPrimes K M m := by
   rintro v ⟨hvm, Q, hQ, comapAlgebraMap_11⟩
   refine ⟨hvm, 1, 1, ⊤, Q, oneNeZeroInProof_4 m, oneNeZeroInProof_4 m, top_ne_bot, ?_, ?_, ?_, ?_⟩
   · rintro rfl
@@ -45,4 +45,4 @@ end AlgebraMapCondition_5
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

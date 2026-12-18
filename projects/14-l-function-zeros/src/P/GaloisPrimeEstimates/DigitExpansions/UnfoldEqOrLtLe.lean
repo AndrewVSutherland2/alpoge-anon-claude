@@ -7,7 +7,7 @@ import P.ResidueConePoints.TransvectionCones.AppIncGt
 import P.ResidueConePoints.ProfileSpans.SqrtBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 
@@ -26,7 +26,7 @@ theorem PairMemDomUpperData.coreIdentity_3 (w : PairMemDomUpperData) {P : Nat.Pr
     w.lNeCard P n a E = (w.core P).evalEqZero_2 (Cone.lNeCard (w.sys P h7) n a fun o α => E α o) := by
   unfold PairMemDomUpperData.lNeCard Cone.lNeCard
   rw [spanIdentity_10]
-  simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+  simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
 
 theorem indepGt_11 {m : ℕ} [NeZero m] {E : σ → MixedSampleSpace → ZMod m} {E' : σ' → MixedSampleSpace → ZMod m}
     (h : IsUniformLocal fun o α => Sum.elim E E' α o) :
@@ -56,7 +56,7 @@ theorem distLeCard_4 {A : σ → ℕ → ℝ → ℝ≥0} (hA : ∀ α, Measurab
     (isSymmInProof_32 : 0 ≤ τ') (hτ₁ : τ' ≤ 1 / 4) (hE : SubmoduleCondition_2 τ' E V) :
     dist (Cone.lNeCard IsSymmSubCondition n A fun o α => E α o) (projFixedByStabilizer (fun o α => V α o) (Cone.lNeCard IsSymmSubCondition n A fun o α => E α o)) ≤
       4 * ϱ * Fintype.card σ * toFunToLex (2 * τ') (n * Real.log p) :=
-  distLeCard_3 IsSymmSubCondition hA hLamBound_3 hE.1 (Loc.productSubmodules hV) (f := fun α z => (z α : ZMod (p ^ n))) isSymmInProof_32 hτ₁ fun α => hE.2 α
+  distLeCard_3 IsSymmSubCondition hA hLamBound_3 hE.1 (Loc.pi hV) (f := fun α z => (z α : ZMod (p ^ n))) isSymmInProof_32 hτ₁ fun α => hE.2 α
 
 end Core
 
@@ -93,10 +93,10 @@ theorem sqrtLePow_4 {S : ℝ} (hS : 100 ≤ S) {N : ℕ} (hN : S ^ 20 ≤ N) {k 
     linarith
   linarith
 
-theorem algebraMapLePow {S G : ℝ} (hS : 100 ≤ S) (hG : 1 ≤ G) (differentiableOnEqExp : Real.log G ≤ S) {N : ℕ}
+theorem algebraMapLePow {S G : ℝ} (hS : 100 ≤ S) (hG : 1 ≤ G) (argumentInProof_397 : Real.log G ≤ S) {N : ℕ}
     (hN : (N : ℝ) ≤ 2 * S ^ 20) : 4 * 10 ^ 5 * (N : ℝ) * (S ^ 3 + 1) * Real.log (G ^ 2) ≤ S ^ 30 := by
   have hS0 : 0 < S := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log G := Real.log_nonneg hG
+  have argumentInProof_405 : 0 ≤ Real.log G := Real.log_nonneg hG
   have hl : Real.log (G ^ 2) ≤ 2 * S := by rw [Real.log_pow]; push_cast; linarith
   have hl2Impl : 0 ≤ Real.log (G ^ 2) := by rw [Real.log_pow]; positivity
   have h3 : S ^ 3 + 1 ≤ 2 * S ^ 3 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) (show (1:ℝ) ≤ S by linarith) 3]

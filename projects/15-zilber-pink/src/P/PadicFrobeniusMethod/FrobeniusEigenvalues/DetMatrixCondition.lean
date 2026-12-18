@@ -55,8 +55,8 @@ theorem mulIdentity_6 {D : Dt} (α β : FlipCondition D.n ℚ) (x) : matrixInPro
 theorem transcendentalInProof_9 {D : Dt} {α β : FlipCondition D.n ℚ} (h : α * β = 1) (x) : matrixInProof_3.algebraicIndependentEqZero α (matrixInProof_3.algebraicIndependentEqZero β x) = x :=
   (mulIdentity_6 α β x).symm.trans (h ▸ (congrArg (· *ᵥ x) matrixEqOne).trans (one_mulVec x))
 
-theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (finrankPosTransLe : SiegelModularVarieties.MumfordTateBounds.AddValuationWithTopCondition) (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (zMod_10 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (ch : E.EqvSymCondition) (pl : ToMonoidHomUnderTheory.ValuationSubringComapCondition)
-    (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (auImpl : DetMatrixCondition_4) (S : EvenAevalIdentityValuationData) (fr : FinrankAbsoluteValueCondition S) {D : Dt} (selImpl : Top.CastAddCondition D) : SubalgebraFinrankCondition_5 S D := by
+theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (finrankPosTransLe : SiegelModularVarieties.MumfordTateBounds.AddValuationWithTopCondition) (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (zMod_10 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (ch : E.ChebotarevBound) (pl : ToMonoidHomUnderTheory.ValuationSubringComapCondition)
+    (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (auImpl : DetMatrixCondition_4) (S : EvenAevalIdentityValuationData) (fr : FinrankAbsoluteValueCondition S) {D : Dt} (selImpl : Top.CastAddCondition D) : SubalgebraFinrankCondition_5 S D := by
   classical
   obtain ⟨c₀, ζ, analyticAtInProof_77, fr⟩ := fr D selImpl
   obtain ⟨B, a3⟩ := (S.C D).base 3 three_pos dvd_rfl
@@ -67,9 +67,9 @@ theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (fi
     exact ⟨_, this, by simp only [Polynomial.mem_rootSet_of_ne this, map_mul, b, b', b'', mul_zero, zero_mul, and_self]⟩
   obtain ⟨M₀, u0⟩ := valuationIdentity_50 (f.rootSet_finite ℂ) (fun σ _ => SpecialPointFrobenius.onePointSubfield_5 σ) fun a m => ⟨f, pairIdentity, (Polynomial.mem_rootSet.1 m).2⟩
   obtain ⟨c, two⟩ := starIdentity finrankPosTransLe f1 morSubalgebraEndGt zMod_10 ch pl ((f.rootSet ℂ).ncard + (2 * D.n + 1) ^ D.n * D.n)
-  have C0 : 0 < M₀ * (6 * c₀.factorial) * ((2 * D.n).factorial * (isKillingDistinct D.L ℤ).det.natAbs) := by
+  have C0 : 0 < M₀ * (6 * c₀.factorial) * ((2 * D.n).factorial * (killingMatrix D.L ℤ).det.natAbs) := by
     have := u0.1; have := Int.natAbs_pos.2 (matrixNeZero_6 D); positivity
-  obtain ⟨a, nm⟩ := ackBound (D.n.factorial * (D.n + 1) ^ D.n * (isKillingDistinct D.L ℤ).det.natAbs) _ c D.n C0
+  obtain ⟨a, nm⟩ := ackBound (D.n.factorial * (D.n + 1) ^ D.n * (killingMatrix D.L ℤ).det.natAbs) _ c D.n C0
   obtain ⟨b, g⟩ := finrankPosTransLe.2 a
   refine ⟨b, fun x k hk cm => ?_⟩
   have ex := (addBound_3 D _ x (submoduleSpanInduction (subDep_2 cm.1))).1
@@ -80,8 +80,8 @@ theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (fi
   have mvPolynomialInProof_12 : {a | ∃ σ i, prodMemF x σ i = a} = (fun q : MatrixMvPolynomialCondition D.n ℂ × Fin D.n => q.1 q.2) ''
       (Set.range (prodMemF x) ×ˢ Set.univ) := Set.ext fun a => by simp
   have submoduleZMod_11 := (rangeLePow_2 cm).1.prod (Set.finite_univ (α := Fin D.n))
-  have sumSubDistribSubEqAddNegGt : (2 * D.n).factorial * (N * (isKillingDistinct D.L ℤ).det).natAbs ∣
-      M₀ * (6 * c₀.factorial) * ((2 * D.n).factorial * (isKillingDistinct D.L ℤ).det.natAbs) * N :=
+  have sumSubDistribSubEqAddNegGt : (2 * D.n).factorial * (N * (killingMatrix D.L ℤ).det).natAbs ∣
+      M₀ * (6 * c₀.factorial) * ((2 * D.n).factorial * (killingMatrix D.L ℤ).det.natAbs) * N :=
     ⟨M₀ * (6 * c₀.factorial), by rw [Int.natAbs_mul, Int.natAbs_natCast]; ring⟩
   obtain ⟨_, _, two⟩ := two _ _ ((f.rootSet_finite ℂ).union (mvPolynomialInProof_12.symm ▸ submoduleZMod_11.image _ : {a | ∃ σ i, prodMemF x σ i = a}.Finite))
     ((Set.ncard_union_le _ _).trans (Nat.add_le_add_left ((congrArg Set.ncard mvPolynomialInProof_12).trans_le ((Set.ncard_image_le submoduleZMod_11).trans

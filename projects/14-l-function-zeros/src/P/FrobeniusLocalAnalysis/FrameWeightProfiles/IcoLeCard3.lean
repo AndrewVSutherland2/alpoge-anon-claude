@@ -19,8 +19,8 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 theorem finrankBoundEqZMod_13 (E : LocalResolutionData L) (r : ℕ) {q : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (o : MixedSampleSpace) :
     E.finrankBound r X o = fun c => (((X o c).val : ℤ) : ZMod (E.P ^ r)) := by
   funext c
-  simp only [LocalResolutionData.finrankBound, ZeroFreeHalfPlane.Field.expIdentity_2, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5]
-  rw [QuantitativeImpl.PairMemDomUpperData.reprIdentity_5 E.w]
+  simp only [LocalResolutionData.finrankBound, ZeroFreeHalfPlane.Field.expIdentity_2, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5]
+  rw [GaloisPrimeEstimates.PairMemDomUpperData.reprIdentity_5 E.w]
 
 theorem unfoldMeasureRealMonoLe_3 {A B : MixedSampleSpace → Prop} (h : ∀ o, A o → B o) : eventProbability A ≤ eventProbability B :=
   measureReal_mono fun o ho => h o ho

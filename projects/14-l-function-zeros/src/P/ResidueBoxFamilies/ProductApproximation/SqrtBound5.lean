@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.Base
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory.Base
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory.Base
 
 variable {T h Y carrierInProof_13 Θ η s c K : ℝ} {n : ℕ} (b : Base T h Y carrierInProof_13 Θ η s c K n)
 include b
@@ -64,4 +64,4 @@ theorem sqrtBound_50 {C₂ intermediateFieldIndepConditionMap e7Impl r rr o : �
   have : 0 ≤ Real.sqrt η := Real.sqrt_nonneg _
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory.Base
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory.Base

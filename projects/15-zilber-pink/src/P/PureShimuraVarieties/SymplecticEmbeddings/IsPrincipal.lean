@@ -5,7 +5,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.MatrixMulApplyCondition
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix Complex PureShimura.L PureShimura.BinaryPolynomialImpl Polynomial
+open Matrix Complex PureShimura.L PureShimura.MatrixLieAlgebras Polynomial
 open Lie (colIdentity)
 open scoped ComplexOrder
 def mulIdentity (c c' : ℕ) (t : ℂ) : Prop := ∃ a : ℕ, a ≤ c' ∧ c * t = a
@@ -63,15 +63,15 @@ end
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n}
 structure ValuationSubringValuationMemMvData (U : CoeffConstantZeroCondition D.n) {κ : Type} [Fintype κ] (x x' : κ → MatrixMvPolynomialCondition D.n ℂ) : Prop where
   m : ∀ j, x j ∈ integralBound U ∧ x' j ∈ integralBound U
-  e : ∀ a ∈ integralBound U, ∑ j, (a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ x' j) • x j = a ∧ ∑ j, (a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ x j) • x' j = a
+  e : ∀ a ∈ integralBound U, ∑ j, (a ⬝ᵥ killingMatrix D.L ℂ *ᵥ x' j) • x j = a ∧ ∑ j, (a ⬝ᵥ killingMatrix D.L ℂ *ᵥ x j) • x' j = a
 theorem ValuationSubringValuationMemMvData.equivPerm {κ κ' N : Type} [Fintype κ] [Fintype κ'] [AddCommGroup N] [Module ℂ N] {x x' : κ → MatrixMvPolynomialCondition D.n ℂ} {u u' : κ' → MatrixMvPolynomialCondition D.n ℂ}
     (f : ValuationSubringValuationMemMvData U x x') (g : ValuationSubringValuationMemMvData U u u') (φ : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] N) {A B : MatrixMvPolynomialCondition D.n ℂ → MatrixMvPolynomialCondition D.n ℂ}
-    (h : ∀ a ∈ integralBound U, A a ∈ integralBound U ∧ B a ∈ integralBound U) (k : ∀ a b, A a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ b = B b ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ a) :
+    (h : ∀ a ∈ integralBound U, A a ∈ integralBound U ∧ B a ∈ integralBound U) (k : ∀ a b, A a ⬝ᵥ killingMatrix D.L ℂ *ᵥ b = B b ⬝ᵥ killingMatrix D.L ℂ *ᵥ a) :
     ∑ j, φ (A (x j)) (x' j) = ∑ j, φ (u j) (B (u' j)) := by
-  have h1 : ∀ j, φ (A (x j)) (x' j) = ∑ l, (A (x j) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ u' l) • φ (u l) (x' j) := fun j => by
+  have h1 : ∀ j, φ (A (x j)) (x' j) = ∑ l, (A (x j) ⬝ᵥ killingMatrix D.L ℂ *ᵥ u' l) • φ (u l) (x' j) := fun j => by
     conv_lhs => rw [← (g.e _ (h _ (f.m j).1).1).1]
     simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply]
-  have h2 : ∀ l, φ (u l) (B (u' l)) = ∑ j, (A (x j) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ u' l) • φ (u l) (x' j) := fun l => by
+  have h2 : ∀ l, φ (u l) (B (u' l)) = ∑ j, (A (x j) ⬝ᵥ killingMatrix D.L ℂ *ᵥ u' l) • φ (u l) (x' j) := fun l => by
     conv_lhs => rw [← (f.e _ (h _ (g.m l).2).2).2]
     simp only [map_sum, map_smul, k]
   simp only [h1, h2]; exact Finset.sum_comm
@@ -107,7 +107,7 @@ theorem mulEqMatrix_3 (h : y ∈ D.X) (x : MatrixMvPolynomialCondition D.n ℝ) 
 section
 variable (t : D.SubSubmoduleCondition U y) (d : D.aevalEqPolynomial U = U) {κ : Type} [Fintype κ] {x x' : κ → MatrixMvPolynomialCondition D.n ℂ} (f : ValuationSubringValuationMemMvData U x x')
 include f
-theorem ValuationSubringValuationMemMvData.mulEqZero {a b : MatrixMvPolynomialCondition D.n ℂ} (m : a ∈ integralBound U) (m' : b ∈ integralBound U) (h : ∀ z ∈ integralBound U, a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ z = b ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ z) :
+theorem ValuationSubringValuationMemMvData.mulEqZero {a b : MatrixMvPolynomialCondition D.n ℂ} (m : a ∈ integralBound U) (m' : b ∈ integralBound U) (h : ∀ z ∈ integralBound U, a ⬝ᵥ killingMatrix D.L ℂ *ᵥ z = b ⬝ᵥ killingMatrix D.L ℂ *ᵥ z) :
     a = b := by
   rw [← (f.e a m).1, ← (f.e b m').1]; simp only [(f.e b m').1, h _ (f.m _).2]
 include t d
@@ -128,10 +128,10 @@ theorem aEqZero_36 {I : Set (MatrixMvPolynomialCondition D.n ℂ)} (i1Impl : I �
     simpa [p.1.eq, neg_eq_iff_eq_neg] using (congrArg conjTranspose b2Impl).symm
   refine f.mulEqZero (i1Impl m) (zero_mem _) fun z c => ?_
   rw [zero_dotProduct]
-  refine wMembership_34 d ((dotProductBilin ℂ ℂ a) ∘ₗ (isKillingDistinct D.L ℂ).mulVecLin) (W := ⊥) (fun z c w _ => ?_) z c
+  refine wMembership_34 d ((dotProductBilin ℂ ℂ a) ∘ₗ (killingMatrix D.L ℂ).mulVecLin) (W := ⊥) (fun z c w _ => ?_) z c
   have : ad D.L ℂ a *ᵥ z = 0 := k b2Impl (k b3Impl (by
     rw [mulVecDotProductEq a z, mulVec_neg, mulVec_neg, i3Impl a m _ (i2Impl b b1Impl _ (i2Impl z c a m)), neg_zero]))
-  change a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ad D.L ℂ z *ᵥ w = 0
+  change a ⬝ᵥ killingMatrix D.L ℂ *ᵥ ad D.L ℂ z *ᵥ w = 0
   rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, this]; simp
 end
 variable (U) in
@@ -209,7 +209,7 @@ theorem mulIdentityCard : mulIdentity ((Fintype.card ι).factorial ^ 2 * (isPrin
       rw [← Matrix.toLin'_apply, Matrix.toLin'_toMatrix']; simp, by
       rw [← Matrix.trace_toLin'_eq, Matrix.toLin'_toMatrix']; simp [LinearMap.trace_smulRight]⟩
   have smImpl : ∀ v, s *ᵥ v ∈ integralBound U := fun v => s1 v ▸ sum_mem fun j _ => Submodule.smul_mem _ _ (f.m j).2
-  have sk : ∀ v, ∀ z ∈ integralBound U, (s *ᵥ v) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ z = (R z * R v).trace := fun v z c => by
+  have sk : ∀ v, ∀ z ∈ integralBound U, (s *ᵥ v) ⬝ᵥ killingMatrix D.L ℂ *ᵥ z = (R z * R v).trace := fun v z c => by
     conv_rhs => rw [← (f.e z c).1]
     simp only [s1, sum_dotProduct, smul_dotProduct, map_sum, map_smul, Finset.sum_mul, smul_mul_assoc, trace_sum, trace_smul,
       smul_eq_mul, traceIdentityTraceMulCommEq z, mul_comm (trace _)]

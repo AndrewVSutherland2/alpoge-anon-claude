@@ -51,7 +51,7 @@ end
 
 structure addSubmonoidInProof (n r : ℕ) where
   colIdentityMemValuationSubring : MvPolynomial (Fin r) ℂ
-  BinaryPolynomialImpl : MvPolynomial (Fin r) ℂ
+  detRatioPoly : MvPolynomial (Fin r) ℂ
   subIff : Fin n → Fin r → MvPolynomial (Fin r) ℂ
   ModelSpecCondition : Fin n → Fin n → Fin n → MvPolynomial (Fin r) ℂ
   ModelSpecCondition_2 : Fin n → Fin n → Fin n → MvPolynomial (Fin r) ℂ
@@ -60,7 +60,7 @@ def matrixInProof_233 {R : Type} [CommRing R] (x : Fin n → R) : Matrix (Fin n)
 structure EvenAevalIdentityValuationData (σ : ℂ →+* ℂ) (t : Fin r → ℂ) (g : Matrix (Fin n) (Fin n) ℂ) (dt : Fin n → Fin r → ℂ)
     (dg : Fin n → Fin n → Fin n → ℂ) (ω : Matrix (Fin N) (Fin n) ℂ → ℂ) : Prop where
   e1 : g.det = eval₂ σ t Q.colIdentityMemValuationSubring
-  e2 : ∀ L, (L.map σ * g * B.map σ).det ^ k = eval₂ σ t Q.BinaryPolynomialImpl * ω L ^ k
+  e2 : ∀ L, (L.map σ * g * B.map σ).det ^ k = eval₂ σ t Q.detRatioPoly * ω L ^ k
   e3Impl : ∀ a i, ∑ l, g l a * dt l i = eval₂ σ t (Q.subIff a i)
   e4 : ∀ a i j, (g.adjugate * of fun i j => ∑ l, g l a * dg l i j) i j = eval₂ σ t (Q.ModelSpecCondition a i j)
   e5 : ∀ a i j, (g.adjugate * matrixInProof_233 α (g · a) * g) i j = eval₂ σ t (Q.ModelSpecCondition_2 a i j)
@@ -81,7 +81,7 @@ theorem dDvdT {R Z : Type} [CommRing R] (c : ℂ →+* R) (φ : Z → R →+* �
       (L.map (χ.comp c) * g.map χ * B.map (χ.comp c)).det ^ k := fun L χ => by
     rw [map_pow, χ.map_det, χ.mapMatrix_apply, Matrix.map_mul, Matrix.map_mul]
     rfl
-  have hNeZeroIffDistinct_2 : ∀ L (χ : R →+* ℂ), χ (eval₂ c t Q.BinaryPolynomialImpl * ω L ^ k) = eval₂ (χ.comp c) (χ ∘ t) Q.BinaryPolynomialImpl * χ (ω L) ^ k := fun L χ => by
+  have hNeZeroIffDistinct_2 : ∀ L (χ : R →+* ℂ), χ (eval₂ c t Q.detRatioPoly * ω L ^ k) = eval₂ (χ.comp c) (χ ∘ t) Q.detRatioPoly * χ (ω L) ^ k := fun L χ => by
     rw [map_mul, map_pow, n0]
   have toNNRealSubmodule : ∀ a i (χ : R →+* ℂ), χ (∑ l, g l a * dt l i) = ∑ l, g.map χ l a * χ (dt l i) := by simp
   have powBoundInProof_3 : ∀ a i j (χ : R →+* ℂ), χ ((g.adjugate * of fun i j => ∑ l, g l a * dg l i j) i j) =
@@ -108,7 +108,7 @@ theorem algebraicIndependentEqZero {E : Type} {𝒮 : Subring ((E → ℂ) × (E
 variable {t : Fin r → ℂ} {g g' : Matrix (Fin n) (Fin n) ℂ} {dt hApplyIteIdentity : Fin n → Fin r → ℂ} {dg kLeFinrank : Fin n → Fin n → Fin n → ℂ}
   {ω ω' : Matrix (Fin N) (Fin n) ℂ → ℂ}
 theorem EvenAevalIdentityValuationData.smul {m : ℕ} (h : EvenAevalIdentityValuationData Q α B k (.id ℂ) t g dt dg ω) (h1 : Q.colIdentityMemValuationSubring.IsHomogeneous (m * n))
-    (h2 : Q.BinaryPolynomialImpl.IsHomogeneous (k * m * N + 1)) (h3 : ∀ a i, (Q.subIff a i).IsHomogeneous (m + 1))
+    (h2 : Q.detRatioPoly.IsHomogeneous (k * m * N + 1)) (h3 : ∀ a i, (Q.subIff a i).IsHomogeneous (m + 1))
     (h4 : ∀ a i j, (Q.ModelSpecCondition a i j).IsHomogeneous (m * (n + 1))) (h5 : ∀ a i j, (Q.ModelSpecCondition_2 a i j).IsHomogeneous (m * (n + 1)))
     {s : ℂ} (s0 : s ≠ 0) : EvenAevalIdentityValuationData Q α B k (.id ℂ) (s ^ k • t) (s ^ (k * m) • g) (s ^ k • dt) (s ^ (k * m) • dg) (s⁻¹ • ω) := by
   obtain ⟨e1, e2, e3Impl, e4, e5⟩ := h
@@ -135,7 +135,7 @@ theorem EvenAevalIdentityValuationData.smul {m : ℕ} (h : EvenAevalIdentityValu
 
 theorem valuationIdentity_4 (σ : ℂ ≃+* ℂ) (mvPolynomialInProof : 0 < k) (S : EvenAevalIdentityValuationData Q α B k (.id ℂ) t g dt dg ω) (S' : EvenAevalIdentityValuationData Q α B k σ (σ ∘ t) g' hApplyIteIdentity kLeFinrank ω')
     (d : g'.det ≠ 0) {A : Matrix (Fin N) (Fin n) ℂ} {F F' : Matrix (Fin n) (Fin N) ℂ} {h : Matrix (Fin n) (Fin n) ℂ} {μ : ℂ}
-    (valueNeZero_2 : μ ≠ 0) (u : IsUnit h.det) (a0 : A * B = 1) (a1 : ω A = 1) (a2 : A * F' = 1) (a3 : g * B = F * (A * g * B))
+    (argumentInProof_443 : μ ≠ 0) (u : IsUnit h.det) (a0 : A * B = 1) (a1 : ω A = 1) (a2 : A * F' = 1) (a3 : g * B = F * (A * g * B))
     (a4Impl : ∀ L, ω' L = μ * (L.map σ * h⁻¹ * F').det) : ∃ w : Matrix (Fin n) (Fin n) ℂ, w.det = 1 ∧ w * g.map σ = g' ∧
       (∀ x, w * matrixInProof_233 α x = matrixInProof_233 α (w *ᵥ x) * w) ∧ h * w * F.map σ = F' * (A * (h * w * F.map σ)) ∧
       (A * (h * w) * F.map σ).det ^ k = μ ^ k := by
@@ -175,7 +175,7 @@ theorem valuationIdentity_4 (σ : ℂ ≃+* ℂ) (mvPolynomialInProof : 0 < k) (
     obtain ⟨b, rfl⟩ : ∃ b, x = G *ᵥ b := ⟨G⁻¹ *ᵥ x, by rw [mulVec_mulVec, mul_nonsing_inv _ d1, one_mulVec]⟩
     simp only [mulVec_mulVec, l, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, this]
   generalize h * w * F.map σ = W at *
-  have m1 : (A * W).det ≠ 0 := fun z => pow_ne_zero k valueNeZero_2 (by rw [← k1Impl, z, zero_pow mvPolynomialInProof.ne'])
+  have m1 : (A * W).det ≠ 0 := fun z => pow_ne_zero k argumentInProof_443 (by rw [← k1Impl, z, zero_pow mvPolynomialInProof.ne'])
   rw [← Matrix.mul_assoc, ← sub_eq_zero, ← Matrix.one_mul W, ← Matrix.mul_assoc, Matrix.mul_one, ← Matrix.sub_mul]
   have ackBound_2 : (1 - F' * A) * F' = 0 := by rw [Matrix.sub_mul, Matrix.mul_assoc, a2, Matrix.one_mul, Matrix.mul_one, sub_self]
   generalize 1 - F' * A = Y at ackBound_2

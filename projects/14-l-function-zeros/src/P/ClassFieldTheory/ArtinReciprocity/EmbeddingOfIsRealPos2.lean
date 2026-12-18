@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.IdealLSeries.NotMemEmptyIffFalse
 import P.ClassFieldTheory.ArtinReciprocity.IffInfinitePlaceComap
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -17,8 +17,8 @@ variable {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M] [Algeb
 
 theorem embeddingOfIsRealPos_5 (v : {v : InfinitePlace K // v.IsReal}) (hvImpl : v ∈ infinitePlaceIsReal_2 K M) (z : M)
     (hz : z ≠ 0) : 0 < embedding_of_isReal v.2 (Algebra.norm K z) := by
-  obtain ⟨φ, τ, hφ, hτ⟩ := DeductionImpl.IicPrimeCardCondition.algebraMapEqEmbedding (L := M) v
-  have hτ1 : τ ≠ 1 := (DeductionImpl.ArtinReciprocity.NumberFieldFinrankCondition_12.iffInfinitePlaceComap v φ τ hφ hτ).mp hvImpl
+  obtain ⟨φ, τ, hφ, hτ⟩ := ClassFieldTheory.IicPrimeCardCondition.algebraMapEqEmbedding (L := M) v
+  have hτ1 : τ ≠ 1 := (ClassFieldTheory.ArtinReciprocity.NumberFieldFinrankCondition_12.iffInfinitePlaceComap v φ τ hφ hτ).mp hvImpl
   have hdiagInProof : τ * τ = 1 := AlgEquiv.ext fun x => by
     rw [AlgEquiv.mul_apply, ComplexEmbedding.isConj_apply_apply hτ]; rfl
   have hu : ∀ σ : Gal(M/K), φ (σ z) ≠ 0 := fun σ => by simp [hz]
@@ -56,4 +56,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

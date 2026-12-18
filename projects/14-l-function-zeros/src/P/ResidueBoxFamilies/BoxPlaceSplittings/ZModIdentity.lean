@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.PlaceShiftAndCarryDigits
 
 @[expose] public section
 
@@ -183,8 +183,8 @@ theorem injectiveMvPolynomial_6 {Q' : σ → ℕ} (i : Fin 2) (c : Pl → ℤ) :
 
 theorem mvPolynomialIdentity_651 {Q q : σ → ℕ} {a : ℕ} [∀ α, NeZero (e.matrixInProof_10 a Q α)] [∀ α, NeZero (e.matrixInProof_10 a q α)] (ha : 0 < a)
     (hq : ∀ π, q (e.up π) ≤ Q (e.up π)) (b : Box (e.matrixInProof_10 a Q)) (c : Box (e.matrixInProof_10 a q)) (π : Pl) :
-    artinLSeries_35 e a (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) c π = artinLSeries_34 e a b c π := by
-  unfold artinLSeries_35 artinLSeries_34
+    subCarry e a (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) c π = addCarry e a b c π := by
+  unfold subCarry addCarry
   rw [mvPolynomialEqZMod]
   simp only [Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, if_false]
   unfold zMod_2
@@ -210,9 +210,9 @@ variable {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [D
 
 theorem mvPolynomialEqZMod_3 {Q q : σ → ℕ} {a : ℕ} [∀ α, NeZero (e.matrixInProof_10 a Q α)] [∀ α, NeZero (e.matrixInProof_10 a q α)] (ha : 0 < a)
     (hq : ∀ π, q (e.up π) ≤ Q (e.up π)) (b : Box (e.matrixInProof_10 a Q)) (c : Box (e.matrixInProof_10 a q)) :
-    mvPolynomialInProof_92 e 1 (fun π => -artinLSeries_35 e a (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) c π)
-      (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) = zMod_2 b c := by
-  have h : (fun π => -artinLSeries_35 e a (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) c π) = -artinLSeries_34 e a b c := by
+    mvPolynomialInProof_92 e 1 (fun π => -subCarry e a (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) c π)
+      (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) = zMod_2 b c := by
+  have h : (fun π => -subCarry e a (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) c π) = -addCarry e a b c := by
     funext π
     rw [mvPolynomialIdentity_651 e ha hq]
     rfl
@@ -227,7 +227,7 @@ theorem bijectiveGt {Q q : σ → ℕ} [∀ α, NeZero (Q α)] (c : Box q) :
   simpa [zMod_2] using this
 
 theorem bijectiveGtMvPolynomial {Q q : σ → ℕ} {a : ℕ} [∀ α, NeZero (e.matrixInProof_10 a Q α)] (c : Box (e.matrixInProof_10 a q)) :
-    Function.Bijective fun b : Box (e.matrixInProof_10 a Q) => mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c) := by
+    Function.Bijective fun b : Box (e.matrixInProof_10 a Q) => mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c) := by
   rw [Fintype.bijective_iff_injective_and_card]
   refine ⟨fun b b' h => ?_, rfl⟩
   dsimp only at h
@@ -236,14 +236,14 @@ theorem bijectiveGtMvPolynomial {Q q : σ → ℕ} {a : ℕ} [∀ α, NeZero (e.
     have := congrFun h (e.up π)
     rw [mvPolynomialEqZMod, mvPolynomialEqZMod] at this
     simpa [zMod_2] using this
-  have hκ : artinLSeries_34 e a b c = artinLSeries_34 e a b' c := by
+  have hκ : addCarry e a b c = addCarry e a b' c := by
     funext π
-    simp [artinLSeries_34, hupImpl π]
+    simp [addCarry, hupImpl π]
   rw [hκ] at h
   exact (bijectiveGt c).1 (injectiveMvPolynomial_6 e 1 _ h)
 
 theorem boxEqZMod_2 {Q q : σ → ℕ} {a : ℕ} (b : Box (e.matrixInProof_10 a Q)) (c : Box (e.matrixInProof_10 a q)) :
-    e.boxInProof_4 (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) = zMod_2 (e.boxInProof_4 b) (e.boxInProof_4 c) := by
+    e.boxInProof_4 (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) = zMod_2 (e.boxInProof_4 b) (e.boxInProof_4 c) := by
   funext α
   obtain ⟨s, rfl⟩ := e.surjective α
   rcases s with ⟨π, j⟩ | j
@@ -252,12 +252,12 @@ theorem boxEqZMod_2 {Q q : σ → ℕ} {a : ℕ} (b : Box (e.matrixInProof_10 a 
         rintro ⟨π', h'⟩
         have := e.injective h'
         simp at this
-      show e.boxInProof_4 (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) (e.up π) =
+      show e.boxInProof_4 (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) (e.up π) =
         zMod_2 (e.boxInProof_4 b) (e.boxInProof_4 c) (e.up π)
       simp only [InjectiveElimCondition.boxInProof_4, hn, if_false, mvPolynomialEqZMod, zMod_2]
       simp
     · have hl : e.BoxCondition_3 (e.lo π) := ⟨π, rfl⟩
-      show e.boxInProof_4 (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) (e.lo π) =
+      show e.boxInProof_4 (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) (e.lo π) =
         zMod_2 (e.boxInProof_4 b) (e.boxInProof_4 c) (e.lo π)
       simp [InjectiveElimCondition.boxInProof_4, hl, zMod_2]
   · have hn : ¬ e.BoxCondition_3 (e (Sum.inr j)) := by

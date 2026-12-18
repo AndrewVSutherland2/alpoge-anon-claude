@@ -12,7 +12,7 @@ theorem metricStrictBound {T : Type} (W : Set T) (hW : W.Finite) (φ : T → ℂ
     obtain ⟨c, hc⟩ : Y.Nonempty := nonempty_iff_ne_empty.2 fun e => h (e ▸ emp)
     obtain ⟨w, hw, valuationBound⟩ := exists_max_image Y (fun w => ‖φ w - φ c‖) (hW.subset hY) ⟨c, hc⟩
     exact ⟨c, hc, w, hw, ⟨hY hc, hY hw⟩, fun h' => h (mono _ _ (fun y hy => by exact ⟨hY hy, valuationBound y hy⟩) h')⟩
-  obtain ⟨c0, -, finsuppStrictBound, -, h0⟩ := signIdentity W subset_rfl fun h => evalEqFderiv (fun _ => W) (fun _ => h) (subset_iUnion (fun _ => W) none)
+  obtain ⟨c0, -, argumentInProof_399, -, h0⟩ := signIdentity W subset_rfl fun h => evalEqFderiv (fun _ => W) (fun _ => h) (subset_iUnion (fun _ => W) none)
   obtain ⟨⟨c, w⟩, ⟨⟨hc, -⟩, hp⟩, aevalEqZero⟩ := exists_min_image P (fun p => ‖φ p.2 - φ p.1‖) ((hW.prod hW).subset fun p hp => hp.1) ⟨_, h0⟩
   dsimp only at hc hp aevalEqZero
   generalize ‖φ w - φ c‖ = ρ at hp aevalEqZero
@@ -101,7 +101,7 @@ theorem ackBound (R C Z : ℕ) (hR : 1 ≤ R) (hC : R + 65536 ≤ C) (hZImpl : 2
 
 theorem fin {r r' A s C Z J : ℕ} {ρ D D' H w : ℝ} (ackBound_4 : 0 < ρ) (tendstoGtAtTop : 0 < r') (r1 : r ≤ 2 * r') (r2 : r < 2 ^ J) (hJImpl : J * A ≤ s) (s0 : 0 < s) (hZImpl : 2 ≤ Z)
     (hA : 48 * Z ^ 2 * (C + 2) < A) (hH : H ≤ (s + C * s) * (2 * Z)) (hD : D ≤ Z * (r * H + r * Real.log r)) (hD' : D' ≤ Z * (r * H + r * Real.log r))
-    (finsuppStrictBound : w = 1 ∨ w = (r ^ (2 * r) : ℕ)) (h : Real.log (((2 * ρ) ^ (A * s)) ^ r') - Real.log ((ρ ^ (A * s)) ^ r') ≤ D + D' + 2 * Real.log w) : False := by
+    (argumentInProof_399 : w = 1 ∨ w = (r ^ (2 * r) : ℕ)) (h : Real.log (((2 * ρ) ^ (A * s)) ^ r') - Real.log ((ρ ^ (A * s)) ^ r') ≤ D + D' + 2 * Real.log w) : False := by
   have l2Impl := Real.log_two_gt_d9
   have expLeNorm := Real.log_two_lt_d9
   have analyticAtInProof := Real.log_natCast_nonneg r
@@ -113,7 +113,7 @@ theorem fin {r r' A s C Z J : ℕ} {ρ D D' H w : ℝ} (ackBound_4 : 0 < ρ) (te
     rw [Real.log_pow] at this
     nlinarith [Nat.cast_nonneg (α := ℝ) J]
   have lw : Real.log w ≤ 2 * r * Real.log r := by
-    rcases finsuppStrictBound with rfl | rfl
+    rcases argumentInProof_399 with rfl | rfl
     · rw [Real.log_one]
       positivity
     · rw [Nat.cast_pow, Real.log_pow]

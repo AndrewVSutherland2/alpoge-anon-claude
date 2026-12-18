@@ -31,14 +31,14 @@ theorem ComputableEncodeBoundCondition.computableInProof_5 (h : ComputableEncode
 theorem ComputableEncodeBoundCondition.negDotProduct (h : ComputableEncodeBoundCondition P) : ComputableEncodeBoundCondition fun a p _ v => ¬ P a p v := by
   obtain ⟨φ, hφ, h⟩ := h
   exact ⟨fun a => .not (φ a), affineHeightIdeal.computableGtPair (Computable.const 3) hφ,
-    fun a p _ v => by simp only [h, BaseIntNotPairCases.IsSaturatedImpl]⟩
+    fun a p _ v => by simp only [h, BaseIntNotPairCases.Realize]⟩
 
 theorem ComputableEncodeBoundCondition.depGt (h : ComputableEncodeBoundCondition P) (h' : ComputableEncodeBoundCondition Q) :
     ComputableEncodeBoundCondition fun a p _ v => P a p v ∧ Q a p v := by
   obtain ⟨φ, hφ, h⟩ := h
   obtain ⟨ψ, hψ, h'⟩ := h'
   exact ⟨fun a => .and (φ a) (ψ a), affineHeightIdeal.computableGtPair (Computable.const 4) (affineHeightIdeal.computableGtPair hφ hψ),
-    fun a p _ v => by simp only [h, h', BaseIntNotPairCases.IsSaturatedImpl]⟩
+    fun a p _ v => by simp only [h, h', BaseIntNotPairCases.Realize]⟩
 
 theorem ComputableEncodeBoundCondition.comp {B : Type} [Primcodable B] (h : ComputableEncodeBoundCondition P) {g : B → A}
     (hg : Computable g) {l : B → List ℕ} (hl : Computable l) :
@@ -46,7 +46,7 @@ theorem ComputableEncodeBoundCondition.comp {B : Type} [Primcodable B] (h : Comp
   obtain ⟨φ, hφ, h⟩ := h
   exact ⟨fun b => .supportEqAlgebraMap (l b) (φ (g b)),
     affineHeightIdeal.computableGtPair (Computable.const 6) (affineHeightIdeal.computableGtPair (affineHeightIdeal.computableGtEncodable hl) (hφ.comp hg)),
-    fun a p _ v => by simp only [h, BaseIntNotPairCases.IsSaturatedImpl]⟩
+    fun a p _ v => by simp only [h, BaseIntNotPairCases.Realize]⟩
 
 theorem ComputableEncodeBoundCondition.index {B : Type} [Primcodable B] (h : ComputableEncodeBoundCondition P) {g : B → A}
     (hg : Computable g) : ComputableEncodeBoundCondition fun b p _ v => P (g b) p v := by
@@ -60,7 +60,7 @@ theorem ComputableEncodeBoundCondition.const {q : A → Prop} (hq : ComputablePr
     by_cases h : q a <;> simp [h]
 
 theorem isSaturatedIffPadicAlgCl (p : ℕ) [Fact p.Prime] (n : ℕ) (φ : BaseIntNotPairCases) (v : ℕ → PadicAlgCl p) :
-    (BaseIntNotPairCases.ex^[n] φ).IsSaturatedImpl p v ↔ ∃ w : List (PadicAlgCl p), w.length = n ∧ φ.IsSaturatedImpl p (eNNRealIdentity w v) := by
+    (BaseIntNotPairCases.ex^[n] φ).Realize p v ↔ ∃ w : List (PadicAlgCl p), w.length = n ∧ φ.Realize p (eNNRealIdentity w v) := by
   induction n generalizing φ with
   | zero => simp [bIdentity_5]
   | succ n ih =>
@@ -100,7 +100,7 @@ theorem ComputableEncodeBoundCondition.foldrAndMem {B : Type} [Primcodable B]
     | cons b l ih => rw [List.foldr_cons, ih]; rfl
   · beta_reduce
     induction l a with
-    | nil => simp [BaseIntNotPairCases.IsSaturatedImpl]
+    | nil => simp [BaseIntNotPairCases.Realize]
     | cons b l ih => rw [List.forall_mem_cons, ih, h]; rfl
 
 theorem ComputableEncodeBoundCondition.instLogDetMax_2 (h : ComputableEncodeBoundCondition P) (h' : ComputableEncodeBoundCondition Q) :

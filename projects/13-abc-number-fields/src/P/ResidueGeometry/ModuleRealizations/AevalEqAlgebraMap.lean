@@ -13,9 +13,9 @@ namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.InnerProductAndFibr
 section Omega
 variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ)
 
-private theorem torEqY_4 {n : MatrixZModCondition Ω} {y : Ω.F} (h : n.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
+private theorem torEqY_4 {n : OppositeFiltrationPair Ω} {y : Ω.F} (h : n.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     subgroupSub (n.tor p D t) • y = y :=
-  subgroupSubEqX fun a => MatrixZModCondition.stabInProof (h a) _
+  subgroupSubEqX fun a => OppositeFiltrationPair.stabInProof (h a) _
 
 theorem isHomogeneousIdentity_4 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition φ) (D : ℕ)
     (x : WittVectorSubfieldCarrier p) (y : Ω.F) :
@@ -76,7 +76,7 @@ theorem zModEqAevalIdentity (D : ℕ) (τ : PrimeFieldClosure p) :
 
 theorem subfieldEqTor (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     X.finrankEqSubmodule D [(basisVec 1, (t : PrimeFieldClosure p))] = subgroupSub ((X.nlImpl 0).tor p D t)⁻¹ • X.ζ (aevalIdentity_2 (basisVec 0 + basisVec 1)) := by
-  have hk : (X.nlImpl 0).DifferentiableOnIccCondition (X.nlImpl 0).up := (X.powBoundInProof_86 _ _).1
+  have hk : (X.nlImpl 0).PairingsCancelOnSteps (X.nlImpl 0).up := (X.powBoundInProof_86 _ _).1
   rw [SubfieldActSubgroupZModModulesData.finrankEqSubmodule, SubfieldActSubgroupZModModulesData.subInProof_6]
   simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
   rw [SubfieldActSubgroupZModModulesData.gam, dite_eq_right t.ne_zero]
@@ -155,7 +155,7 @@ private theorem subfieldEqPolynomial {a b : ℕ} (h : a ≠ b) :
 
 theorem subfieldEqAevalIdentity : ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) =
     X.ζ (aevalIdentity_2 (basisVec 0)) ⊞₂ X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1)) := by
-  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).topInProof.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _)
+  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).isOpposite.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _)
     (ValNegFgSpanSingletonTheory.matrixPolynomial_2 X zero_ne_one 0)
         ((ValNegFgSpanSingletonTheory.matrixIdentity_215 X zero_ne_one _).symm.trans (subfieldEqPolynomial X zero_ne_one))
   rw [e, distIdentity_55 X zero_ne_one, zero_smul, add_zero]
@@ -201,11 +201,11 @@ theorem aevalIdentityIdentity_35 : ValNegFgSpanSingletonTheory.wfDvdMonoidComap 
   have keep := ValNegFgSpanSingletonTheory.matrixPolynomial_2 X one_ne_zero 0
   have equivPerm := subfieldEqPolynomial X one_ne_zero
   rw [hvImpl] at keep equivPerm
-  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).topInProof.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _) keep
+  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).isOpposite.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _) keep
     ((ValNegFgSpanSingletonTheory.matrixIdentity_215 X zero_ne_one _).symm.trans ((subfieldIdentity_23 X).trans equivPerm))
   rw [e, distIdentity_55 X one_ne_zero, zero_smul, add_zero]
 
-private theorem torEqY_3 {n : MatrixZModCondition Ω} {y : Ω.F} (h : n.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
+private theorem torEqY_3 {n : OppositeFiltrationPair Ω} {y : Ω.F} (h : n.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     subgroupSub (n.tor p D t)⁻¹ • y = y := by
   rw [map_inv, inv_smul_eq_iff, torEqY_4 h]
 
@@ -214,7 +214,7 @@ theorem wittVectorGt_4 (hp : p ≠ 2) (hX : SubmoduleSubfieldSubfieldCondition_2
         (WittVector.teichmuller p (subfieldInProof_7 (D + m) (t : PrimeFieldClosure p)))) •
         X.ζ (aevalIdentity_2 (basisVec 0)) ⊞₂ X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1)))
             (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 (t : PrimeFieldClosure p)) := by
-  have hKLePow : (X.nlImpl 0).DifferentiableOnIccCondition (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) := by
+  have hKLePow : (X.nlImpl 0).PairingsCancelOnSteps (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) := by
     rw [← X.mvPolynomialIdentity_33]
     exact X.mvPolynomialInProof_196 0 (.inl (Submodule.fg_span_singleton _))
       ((Submodule.span_singleton_le_iff_mem _ _).2 (subgroupZModIff.2 (by simp)))
@@ -238,7 +238,7 @@ theorem wittVectorGt_4 (hp : p ≠ 2) (hX : SubmoduleSubfieldSubfieldCondition_2
     rw [wittVectorIdentity_114, ← zModEqAevalIdentity]
     simp [submoduleSubfieldSubfield, subfieldInProof_7]
   rw [hw] at hD
-  have key := (hD.box (CondSuccCondition.reflImpl (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) le_rfl)).trans
+  have key := (hD.box (ShiftClose.reflImpl (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) le_rfl)).trans
       isOpenMemTarget.symm
   refine key.mono (le_of_eq ?_)
   simp only [add_zero, add_div]
@@ -263,7 +263,7 @@ section Omega
 variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ)
 
 abbrev aevalEqAlgebraMap : ResidueGeometry.MonotoneCharZeroCondition p Ω :=
-  submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).totalDegreeIffEval)
+  submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).down)
 
 theorem starIdentity_7 (s : OnePoint (PrimeFieldClosure p)) : (aevalEqAlgebraMap X).ringHomBound s = ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 s := submoduleIdentity_2 p _ _ s
 
@@ -280,7 +280,7 @@ private theorem sumEqIdealInclusion (f : OnePoint (PrimeFieldClosure p) → ℝ)
 theorem powLeSubfield (t : PrimeFieldClosure p) (ht0Impl : t ≠ 0) (ht1Impl : t ≠ 1) :
     radius (aevalEqAlgebraMap X) ^ 2 ≤ (aevalEqAlgebraMap X).isIntegralToSubring (t : PrimeFieldClosure p) ((aevalEqAlgebraMap X).ringHomBound (t : PrimeFieldClosure p)) := by
   have hs : ((t : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) ∉ onePointZMod_3 p := by simp [onePointZMod_3, ht0Impl, ht1Impl]
-  have := matrixBound_19 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).totalDegreeIffEval)
+  have := matrixBound_19 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).down)
       (by rw [cardIdentity_85]; norm_num)
     hs 1 (by rw [cardIdentity_85]; norm_num) one_ne_zero (aevalEqAlgebraMap X)
   rw [matrixEqPow, NNReal.coe_one, div_one, inv_one, one_smul, ← submoduleIdentity_2] at this
@@ -289,9 +289,9 @@ theorem powLeSubfield (t : PrimeFieldClosure p) (ht0Impl : t ≠ 0) (ht1Impl : t
 private theorem subfieldEqPow :
     (aevalEqAlgebraMap X).isIntegralToSubring ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) (X.nlImpl 0).up + (aevalEqAlgebraMap X).isIntegralToSubring
         ((1 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))
-        (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) + (aevalEqAlgebraMap X).isIntegralToSubring ∞ (X.nlImpl 0).totalDegreeIffEval - (aevalEqAlgebraMap X).ringHomEqSupport =
+        (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) + (aevalEqAlgebraMap X).isIntegralToSubring ∞ (X.nlImpl 0).down - (aevalEqAlgebraMap X).ringHomEqSupport =
             radius (aevalEqAlgebraMap X) ^ 2 := by
-  have H := (submoduleInProof_52 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).totalDegreeIffEval)).eq
+  have H := (submoduleInProof_52 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).down)).eq
   rw [BinaryForms.submonoidEnd.TotalDegreeTopCondition, sumEqIdealInclusion, ValNegFgSpanSingletonTheory.subfieldEqA, ValNegFgSpanSingletonTheory.subfieldEqB,
       ValNegFgSpanSingletonTheory.onePointEqC] at H
   exact H
@@ -306,10 +306,10 @@ private theorem subfieldLePow :
   rwa [matrixEqPow, n] at h
 
 theorem supportMonomialMatrixBoundLe (hsum : conePairing (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) +
-      conePairing (X.nlImpl 0).totalDegreeIffEval (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ) : (aevalEqAlgebraMap X).ringHomEqSupport ≤ κ := by
+      conePairing (X.nlImpl 0).down (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ) : (aevalEqAlgebraMap X).ringHomEqSupport ≤ κ := by
   have e := subfieldEqPow X
   have h0 := BinaryForms.submonoidEnd.matrixBound_3 (aevalEqAlgebraMap X) ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) (X.nlImpl 0).up
-  have hinf := BinaryForms.submonoidEnd.matrixBound_3 (aevalEqAlgebraMap X) ∞ (X.nlImpl 0).totalDegreeIffEval
+  have hinf := BinaryForms.submonoidEnd.matrixBound_3 (aevalEqAlgebraMap X) ∞ (X.nlImpl 0).down
   rw [starIdentity_7] at h0 hinf
   linarith [subfieldLePow X]
 
@@ -319,7 +319,7 @@ theorem finPolynomialLe (hgen : ∃ a b : PrimeFieldClosure p, a ≠ b ∧ a ≠
     κ ≤ (aevalEqAlgebraMap X).ringHomEqSupport := by
   obtain ⟨a, b, hab, ha0, ha1Impl, hb0Impl, hb1, hk⟩ := hgen
   have fin : (aevalEqAlgebraMap X).MatrixSubmonoidEndCondition :=
-    (submoduleInProof_52 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).totalDegreeIffEval)).fin
+    (submoduleInProof_52 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).down)).fin
   rw [← starIdentity_7, ← starIdentity_7] at hk
   have matrixInProof_26 := addLeMatrix p (a := ((a : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) (b := ((b : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)))
     (by simpa using hab) ((aevalEqAlgebraMap X).ringHomBound (a : PrimeFieldClosure p)) ((aevalEqAlgebraMap X).ringHomBound (b : PrimeFieldClosure p)) fin
@@ -340,13 +340,13 @@ theorem finPolynomialLe (hgen : ∃ a b : PrimeFieldClosure p, a ≠ b ∧ a ≠
   linarith
 
 theorem powLeSubfield_2 (hsum : conePairing (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) +
-      conePairing (X.nlImpl 0).totalDegreeIffEval (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ) (torsionPoints : κ ≤ (aevalEqAlgebraMap X).ringHomEqSupport) :
+      conePairing (X.nlImpl 0).down (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ) (torsionPoints : κ ≤ (aevalEqAlgebraMap X).ringHomEqSupport) :
     radius (aevalEqAlgebraMap X) ^ 2 ≤
       (aevalEqAlgebraMap X).isIntegralToSubring ((1 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))
           ((aevalEqAlgebraMap X).ringHomBound ((1 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) := by
   have e := subfieldEqPow X
   have h0 := BinaryForms.submonoidEnd.matrixBound_3 (aevalEqAlgebraMap X) ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) (X.nlImpl 0).up
-  have hinf := BinaryForms.submonoidEnd.matrixBound_3 (aevalEqAlgebraMap X) ∞ (X.nlImpl 0).totalDegreeIffEval
+  have hinf := BinaryForms.submonoidEnd.matrixBound_3 (aevalEqAlgebraMap X) ∞ (X.nlImpl 0).down
   rw [starIdentity_7] at h0 hinf
   rw [starIdentity_7, ValNegFgSpanSingletonTheory.polynomialIdentity_27 X zero_ne_one]
   linarith
@@ -453,14 +453,14 @@ theorem submoduleSubfieldInlEq
 theorem subfieldBound
     (hinf : ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞ = X.ζ (aevalIdentity_2 (basisVec 1)) ⊞₂ X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 0)))
     (hsum : conePairing (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) +
-      conePairing (X.nlImpl 0).totalDegreeIffEval (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ)
+      conePairing (X.nlImpl 0).down (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ)
     (hgen : ∃ a b : PrimeFieldClosure p, a ≠ b ∧ a ≠ 0 ∧ a ≠ 1 ∧ b ≠ 0 ∧ b ≠ 1 ∧
       κ ≤ radius (aevalEqAlgebraMap X) ^ 2 - conePairing (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 (a : PrimeFieldClosure p))
           (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 (b : PrimeFieldClosure p))) :
     (aevalEqAlgebraMap X).MatrixSubmonoidEndCondition ∧ (aevalEqAlgebraMap X).ringHomEqSupport ≤ κ ∧
       ∀ t : PrimeFieldClosure p, radius (aevalEqAlgebraMap X) ^ 2 ≤ (aevalEqAlgebraMap X).isIntegralToSubring (t : PrimeFieldClosure p) ((aevalEqAlgebraMap X).ringHomBound (t : PrimeFieldClosure p)) := by
   have torsionPoints := finPolynomialLe X hgen
-  refine ⟨(submoduleInProof_52 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).totalDegreeIffEval)).fin,
+  refine ⟨(submoduleInProof_52 p (onePointZMod_3 p) (onePointZMod_8 (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1) (X.nlImpl 0).down)).fin,
     supportMonomialMatrixBoundLe X hsum, fun t => ?_⟩
   by_cases h0 : t = 0
   · subst h0

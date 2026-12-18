@@ -34,11 +34,11 @@ theorem onePointEqV {f g : k[X]} (h : IsCoprime f g) {v : OnePoint k}
         have hr := (rootMultiplicity_pos'.mp (Nat.pos_of_ne_zero hvImpl)).2
         simpa [IsRoot] using hr
     have hf : f.eval v ≠ 0 := by
-      intro rEqZero
-      have hg0 : g.eval v = 0 := by rw [rEqZero, mul_zero, sub_zero] at oneLeExpExp; exact oneLeExpExp
+      intro argumentInProof_438
+      have hg0 : g.eval v = 0 := by rw [argumentInProof_438, mul_zero, sub_zero] at oneLeExpExp; exact oneLeExpExp
       obtain ⟨u, w, huw⟩ := h
       have := congrArg (Polynomial.eval v) huw
-      simp [rEqZero, hg0] at this
+      simp [argumentInProof_438, hg0] at this
     have hg : g.eval v = v * f.eval v := sub_eq_zero.mp oneLeExpExp
     have hl : onePoint_4 f g (v : OnePoint k) = matrixIdentity_3 (f.eval v) (g.eval v) := rfl
     rw [hl, matrixIdentity_3, if_neg hf, hg, mul_div_assoc, div_self hf, mul_one]
@@ -105,8 +105,8 @@ theorem filterLeAdd (N : Finset (OnePoint k)) {f g : k[X]} (h : IsCoprime f g) (
     | coe v =>
       have hl : onePoint_4 f g (v : OnePoint k) = matrixIdentity_3 (f.eval v) (g.eval v) := rfl
       have hf : f.eval v ≠ 0 := by
-        intro rEqZero
-        rw [hl, matrixIdentity_3, if_pos rEqZero] at hfix
+        intro argumentInProof_438
+        rw [hl, matrixIdentity_3, if_pos argumentInProof_438] at hfix
         exact OnePoint.coe_ne_infty _ hfix.symm
       rw [hl, matrixIdentity_3, if_neg hf, OnePoint.coe_eq_coe] at hfix
       have hg : g.eval v = v * f.eval v := (div_eq_iff hf).mp hfix

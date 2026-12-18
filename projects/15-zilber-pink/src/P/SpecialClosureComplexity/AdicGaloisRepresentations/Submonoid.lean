@@ -43,7 +43,7 @@ theorem normPos_9 {L : LieLattice n} {g : FlipCondition n ℚ_[l]} (hK : adjugat
   obtain ⟨j, hj, d⟩ := finrankEqSubmodule submonoidInProof_32 mem e
   exact ⟨j, hj, d.le⟩
 
-theorem existsSubmodule_39 {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {g : FlipCondition n ℚ_[l]} (hK : adjugateMatrix L g) : ∃ a, submoduleInProof_23 L g a := by
+theorem existsSubmodule_39 {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {g : FlipCondition n ℚ_[l]} (hK : adjugateMatrix L g) : ∃ a, submoduleInProof_23 L g a := by
   obtain ⟨m, hm, hd⟩ := normPos_9 hK
   obtain ⟨a, X, ha, hX, -⟩ := logLeNatAbs hd
   have hg : MvPolynomialIsHomogeneousCondition L g := hK.1.2
@@ -83,7 +83,7 @@ theorem tendstoGtAtTop_74 {h Y : FlipCondition n ℚ_[l]}
   simp only [smul_add, smul_smul]
   rw [inv_mul_cancel₀ hl, one_smul, mul_left_comm, inv_mul_cancel₀ hl, mul_one]
 
-theorem existsHmHa {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {g : FlipCondition n ℚ_[l]} {a a' : MatrixMvPolynomialCondition n ℚ_[l]}
+theorem existsHmHa {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {g : FlipCondition n ℚ_[l]} {a a' : MatrixMvPolynomialCondition n ℚ_[l]}
     (ha : submoduleInProof_23 L g a) (ha' : submoduleInProof_23 L g a') : ∃ q : ℚ, 0 < q ∧ a' = (q : ℚ_[l]) • a := by
   obtain ⟨m, hm, ta⟩ := ha
   obtain ⟨m', hm', hLamEqHa⟩ := ha'

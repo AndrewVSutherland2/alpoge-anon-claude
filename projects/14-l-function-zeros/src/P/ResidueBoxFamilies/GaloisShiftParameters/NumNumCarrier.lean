@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries
+public import P.ResidueBoxFamilies.GaloisShiftParameters.SlopeInterceptFibres
 public import P.GaloisReductionEstimates.EquivariantFamilies.AlgebraMapGt
 public import P.ResidueBoxFamilies.GaloisShiftParameters.MatrixEqLog
 public import P.GaloisReductionEstimates.EquivariantFamilies.HXSubmoduleIndep
@@ -9,7 +9,7 @@ public import P.GaloisReductionEstimates.EquivariantFamilies.HXSubmoduleIndep
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open scoped NNReal
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
@@ -67,7 +67,7 @@ def numNumCarrier (D : InjectiveNumData F) (num : ι → ℕ) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-theorem artinLSeries_75 {w : PairMemDomUpperData L} {σ : Type} [Fintype σ] [DecidableEq σ] {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ}
+theorem submoduleExpIdentityCondition_of_eq {w : PairMemDomUpperData L} {σ : Type} [Fintype σ] [DecidableEq σ] {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ}
     [∀ α, NeZero (q α)] {a a' : σ → (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (haaImpl : a = a') {R D ε : ℝ}
     (hP : ∀ J' : ∀ α, w.MulSemiringActionCarrier sc (q α) (a' α), SubmoduleExpIdentityCondition_2 w J' R D ε) (J : ∀ α, w.MulSemiringActionCarrier sc (q α) (a α)) :
     SubmoduleExpIdentityCondition_2 w J R D ε := by
@@ -95,7 +95,7 @@ theorem algebraMapCard_2 (D : InjectiveNumData F) (e : ι → F) (num start : ι
   have hb : ∀ b : (Σ k : ι, F × Fin (D.Q (num k))),
       SubmoduleExpIdentityCondition_2 w (fun ν : Fin (D.CutOutInWeightContainsSpecial (num b.1)) ⊕ Fin (D.Bc (num b.1)) => J (numNumCarrier D num ⟨b, ν⟩)) R (mvPowerSeries_7 b.1) ε := by
     rintro ⟨k, x, r⟩
-    refine artinLSeries_75 L (a' := fun ν τ' => MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42
+    refine submoduleExpIdentityCondition_of_eq L (a' := fun ν τ' => MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42
       (inlInr_24 L (D.g (num k)) (D.g' (num k)) (lab k) ν τ')) (expInProof_57 h η K (start k) naturalInProof_56) η) ?_ (hcol k) _
     funext ν τ'
     exact matrixIdentity_1023 L D e num start lab hh hη hg hg' hs k x r ν τ'

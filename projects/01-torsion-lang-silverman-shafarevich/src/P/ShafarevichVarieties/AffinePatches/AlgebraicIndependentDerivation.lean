@@ -69,7 +69,7 @@ theorem rangeEqIdeal (o : CramerGeneratesSolutionsGlobalData) (nd : CharZeroAlge
     exact sum_mem fun _ _ => mul_mem O.one_mem (prod_mem fun t _ => t.elim0)
   have e : ∀ j, aevalInProof (g1⁻¹ * g j).val (aevalInProof g1.val submoduleFrame) = aevalInProof (g j).val submoduleFrame := fun j => by
     rw [(constantCoeffEqAdd _ submoduleFrame).2.1, ← Units.val_mul, mul_inv_cancel_left]
-  obtain ⟨m, π, hAlgebraMapNeZero_2, core⟩ := ci s' N n d a' b' p (Fin q) (fun a => algebraMap K _ (τ a)) (aevalInProof g1.val submoduleFrame)
+  obtain ⟨m, π, argumentInProof_406, core⟩ := ci s' N n d a' b' p (Fin q) (fun a => algebraMap K _ (τ a)) (aevalInProof g1.val submoduleFrame)
     (fun j => g1⁻¹ * g j) a0 b0Impl p0
     (ind.map' (f := IsScalarTower.toAlgHom k K (AlgebraicClosure K)) (algebraMap K (AlgebraicClosure K)).injective) hModInProof
     (fun D Y h => (hD D).2 ((sl s' N k _ ⊤ submoduleFrame g1 SubDegCondition s1 fun _ => ValuationSubring.mem_top _).2.2 D Y h))
@@ -79,7 +79,7 @@ theorem rangeEqIdeal (o : CramerGeneratesSolutionsGlobalData) (nd : CharZeroAlge
         ⟨fun _ _ => ⟨ValuationSubring.mem_top _, ValuationSubring.mem_top _⟩, by rw [e]; exact hI.2⟩
       exact (sl s' N k _ ⊤ _ _ I t fun _ => ValuationSubring.mem_top _).2.1 D ((hD D).1 h)⟩
   simp only [e, ackMembershipEqAlgebraMap] at core
-  obtain ⟨r, f, pairIdentity, hn⟩ := nd k K p m τ π hAlgebraMapNeZero_2
+  obtain ⟨r, f, pairIdentity, hn⟩ := nd k K p m τ π argumentInProof_406
   refine ⟨p, r, τ, f, g1, ind, pairIdentity, alg, fun O pMemIdeal => hn O _ ?_⟩
   rintro O' rfl
   have hOverIdentity : Over k O' := fun a => by

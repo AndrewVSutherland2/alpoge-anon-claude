@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace aevalToRingHom_2
 
@@ -160,7 +160,7 @@ theorem fEqAeval_2 [Algebra k[X] K] [IsScalarTower k[X] k⟮x⟯ K] (hx : Transc
       (isIntegral_algebraMap_iff (A := k⟮x⟯) (B := K)).mp (by simpa using hf)
     obtain ⟨p, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.mp ha
     exact ⟨p, 0, by simp [algebraMapEqAeval_6]⟩
-  have hValueEqZero_18 : (b : K) ≠ 0 := by exact_mod_cast hb
+  have argumentInProof_421 : (b : K) ≠ 0 := by exact_mod_cast hb
   have hToNatIdentity : ((algebraMap k[X] k⟮x⟯ G : k⟮x⟯) : K) = aeval x G := algebraMapEqAeval_6 G
   have isMaximalInProof_12 : (X ^ 2 - C (2 * a) * X + C (a ^ 2 - b ^ 2 * algebraMap k[X] k⟮x⟯ G)).Monic := by
     monicity!
@@ -188,7 +188,7 @@ theorem fEqAeval_2 [Algebra k[X] K] [IsScalarTower k[X] k⟮x⟯ K] (hx : Transc
       have hy' : y = (((c - a) / b : k⟮x⟯) : K) := by
         have hsub : ((c - a : k⟮x⟯) : K) = c - a := map_sub (algebraMap k⟮x⟯ K) c a
         rw [IntermediateField.algebraMap_apply] at hc
-        rw [IntermediateField.coe_div, hsub, eq_div_iff hValueEqZero_18, hc]
+        rw [IntermediateField.coe_div, hsub, eq_div_iff argumentInProof_421, hc]
         ring
       rw [hy']
       exact SetLike.coe_mem _

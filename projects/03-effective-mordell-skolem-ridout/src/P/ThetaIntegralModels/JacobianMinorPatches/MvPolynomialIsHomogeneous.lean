@@ -64,7 +64,7 @@ theorem mvPolynomialIsHomogeneous_32 : LinearOrderIdealCondition_3 := by
     refine ⟨H, hH, e.trans ?_⟩
     have h : ((x c : K) * ((x c)⁻¹ : Kˣ)) ^ m = 1 := by rw [Units.mul_inv, one_pow]
     linear_combination ((x c : K) ^ N * z) * h
-  choose G hCoeffEqBy hEvalNeZero using hG
+  choose G hCoeffEqBy argumentInProof_412 using hG
   let ev : MvPolynomial ι R ⧸ 𝔞 →+* K :=
     Ideal.Quotient.lift 𝔞 (aeval fun a => (x a : K)).toRingHom hx.aeval_eq_zero
   have subringInProof_273 (p : MvPolynomial ι R) : ev (Ideal.Quotient.mk 𝔞 p) = aeval (fun a => (x a : K)) p :=
@@ -85,7 +85,7 @@ theorem mvPolynomialIsHomogeneous_32 : LinearOrderIdealCondition_3 := by
         Ideal.Quotient.mk 𝔞 (mvPolynomialInProof_1041 J) := by
     simp [y, mvPolynomialInProof_1041, UniformCechExactness.filterCard, LinearMap.pow_mulLeft, map_sum]
   have pairInProof_27 (a b : ι) (hab : a < b) : aeval (fun a => (x a : K)) (mvPolynomialInProof_1041 {a, b}) = 0 := by
-    simp [mvPolynomialInProof_1041, mvPolynomialInProof_1042, Finset.sum_pair hab.ne, hEvalNeZero, Finset.filter_insert,
+    simp [mvPolynomialInProof_1041, mvPolynomialInProof_1042, Finset.sum_pair hab.ne, argumentInProof_412, Finset.filter_insert,
       Finset.filter_singleton, hab, hab.not_gt, hab.ne, hab.ne']
     ring
   have hIdealIdentity_4 (J : Finset ι) (hJImpl : J.card = 1 + 1) : ∃ N', (UniformCechExactness.endInProof_7 y J ^ N')
@@ -111,7 +111,7 @@ theorem mvPolynomialIsHomogeneous_32 : LinearOrderIdealCondition_3 := by
   obtain ⟨a⟩ := ‹Nonempty ι›
   have key : (x a : K) ^ N' * ((x a : K) ^ N * z) =
       (x a : K) ^ (N + N') * aeval (fun a => (x a : K)) G₀ := by
-    simpa [linearMapIdentity_20, UniformCechExactness.filterCard, LinearMap.pow_mulLeft, ← e, subringInProof_273, mvPolynomialInProof_1042, hEvalNeZero,
+    simpa [linearMapIdentity_20, UniformCechExactness.filterCard, LinearMap.pow_mulLeft, ← e, subringInProof_273, mvPolynomialInProof_1042, argumentInProof_412,
       Finset.filter_singleton] using congrArg ev (hIdealQuotient {a} (Finset.card_singleton a))
   refine ⟨G₀, by simpa [mem_homogeneousSubmodule] using hG₀, ?_⟩
   exact ((x a).isUnit.pow (N + N')).mul_left_cancel (by rw [← key]; ring)

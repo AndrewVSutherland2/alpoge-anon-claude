@@ -97,14 +97,14 @@ theorem xEqY_100 {M : ℕ} {x y : ℕ × ℕ} (hx : x ∈ divisorsRange M) (hy :
   have hdetImpl : γ.1 0 0 * γ.1 1 1 - γ.1 0 1 * γ.1 1 0 = 1 := by rw [← Matrix.det_fin_two]; exact γ.2
   have mulIdentity_22 := congrFun (congrFun h 0) 0
   have hPermIdentity := congrFun (congrFun h 0) 1
-  have subNeZero := congrFun (congrFun h 1) 0
+  have argumentInProof_440 := congrFun (congrFun h 1) 0
   have e11 := congrFun (congrFun h 1) 1
   simp only [matrixInProof_465, Int.natCast_ediv, Fin.isValue, Matrix.mul_apply, of_apply, cons_val',
     cons_val_fin_one, cons_val_zero, Fin.sum_univ_two, cons_val_one, zero_mul, zero_add,
-    mul_eq_zero] at mulIdentity_22 hPermIdentity subNeZero e11
+    mul_eq_zero] at mulIdentity_22 hPermIdentity argumentInProof_440 e11
   have hex' : (0 : ℤ) < (M : ℤ) / (x.1 : ℤ) := by exact_mod_cast hex
   have hSpecialLinearGroup : (0 : ℤ) < (M : ℤ) / (y.1 : ℤ) := by exact_mod_cast hValueNonneg_46
-  have hr : γ.1 1 0 = 0 := subNeZero.resolve_left hex'.ne'
+  have hr : γ.1 1 0 = 0 := argumentInProof_440.resolve_left hex'.ne'
   rw [hr, mul_zero, sub_zero] at hdetImpl
   rw [hr, mul_zero, add_zero] at mulIdentity_22
   have hs : 0 < γ.1 1 1 := by

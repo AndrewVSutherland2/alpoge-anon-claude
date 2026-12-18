@@ -9,18 +9,18 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 def NeZeroCondition_4 : Prop :=
   ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q q₁ : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero q₁],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
     Real.log FixMemMvPolynomialSymplecticGroup + Real.log h + 40 * Real.log sc.T ≤ US → Real.log q₁ ≤ z →
     ∃ Q₂ realInProof_114 Q₃ : ℕ, ∃ _ : NeZero Q₂, ∃ _ : NeZero realInProof_114, ∃ _ : NeZero Q₃,
-      h * sc.T ^ 2 * Q ≤ Q₂ ∧ 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 ∧ (q₁ : ℝ) * sc.T ^ 10 ≤ realInProof_114 ∧
+      h * sc.T ^ 2 * Q ≤ Q₂ ∧ 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 ∧ (q₁ : ℝ) * sc.T ^ 10 ≤ realInProof_114 ∧
       (realInProof_114 : ℝ) * sc.T ^ 10 ≤ Q₃ ∧ envInProof ≤ Real.log realInProof_114 ∧ Real.log realInProof_114 + 10 * Real.log sc.T ≤ US ∧
       Real.log Q₃ ≤ US ∧ Nonempty (∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc realInProof_114 ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η)) ∧
       Nonempty (∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc Q₃ ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η))
@@ -43,10 +43,10 @@ theorem envSubfieldIdentity_2 : NeZeroCondition_4 := by
   have listHeightLog : 0 < h := lt_of_lt_of_le zero_lt_one hh1Impl
   have hLogLeS_3 : 0 ≤ Real.log h := Real.log_nonneg hh1Impl
   have hExpBound_10 : (1 : ℝ) ≤ sc.T ^ 10 := one_le_pow₀ coefficientNormInProof
-  set f : ℝ := 4 ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 with hfdefImpl
+  set f : ℝ := 4 ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 with hfdefImpl
   have hf1 : 1 ≤ f :=
     one_le_mul_of_one_le_of_one_le
-      (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num)) (by linarith [(Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ _)]))
+      (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num)) (by linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ _)]))
       hExpBound_10
   have hQ1Impl : (1 : ℝ) ≤ Q := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne Q)
   have hOneLeIffNeZeroIdentity_10 : (1 : ℝ) ≤ FixMemMvPolynomialSymplecticGroup := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne FixMemMvPolynomialSymplecticGroup)
@@ -121,4 +121,4 @@ theorem envSubfieldIdentity_2 : NeZeroCondition_4 := by
     le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hLeCeilIdentity_12, hLeCeilIdentity_13, hLogEqLogLeLog_51, hLogIdentity_332, hLogIdentity_348,
     ⟨fun x => (hEqInProof_41 x).some⟩, ⟨fun x => (hPowEqHalfLeSelf x).some⟩⟩
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2

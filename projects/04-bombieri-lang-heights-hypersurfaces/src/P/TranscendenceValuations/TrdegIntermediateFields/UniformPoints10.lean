@@ -7,7 +7,7 @@ namespace UniformPoints.ValueGroupPosIffTheory.C
 open Set UniformBounds.ValuationSurjectivePosIffTheory.MatrixTranslateIsSymmPhaseCases
 open UniformBounds (ht finrankBound)
 open UniformBoundedness.ReductionModP.J (evalInProof)
-theorem uniformPoints_38 (lim : UniformBounds.SubringCharZeroCondition_2) (hres : UniformBounds.MvPolynomialExpCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : UniformPoints.C.ValuationSubringInsertCondition_2 := by
+theorem uniformPoints_38 (lim : UniformBounds.SubringCharZeroCondition_2) (hres : UniformBounds.MvPolynomialExpCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : UniformPoints.C.ValuationSubringInsertCondition_2 := by
   intro L S σ τ _ _ _ _ _ _ _ _ O φ u i E ε w Δ injectiveIdentity lo cs f natDegreeBound un hw f' 𝒱 I Θ y h F ι _ _ _ x valuationSubringInProof_2 uy valueNeZero_6 hF
   obtain ⟨t, etaleLam⟩ : ∃ t : ∀ U : ValuationSubring L, U.ValueGroup, t = ht fun i => (x i : L) := ⟨_, rfl⟩
   have t0 : ∀ U, 0 < t U := fun U => etaleLam ▸ one_pos.trans_le (le_max_left _ _)

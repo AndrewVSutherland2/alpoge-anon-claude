@@ -8,7 +8,7 @@ import P.ClassFieldTheory.LocalNormIndex.ExistsIsAlgebraicExistsIntegral
 import P.ClassFieldTheory.LocalNormIndex.IndexEqFinrank
 import P.ClassFieldTheory.LocalNormIndex.AlgebraMapIdentity2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -47,4 +47,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

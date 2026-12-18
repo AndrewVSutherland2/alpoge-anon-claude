@@ -122,7 +122,7 @@ end
 
 end natDegreeCoeff
 
-theorem natDegreeCoeff : LangConditionAvoidsCentersCondition := by
+theorem natDegreeCoeff : RootHeightLeCoeffHeight := by
   intro _ E _ _ p α hp oneLeExpExp
   classical
   set d := p.natDegree
@@ -146,7 +146,7 @@ theorem natDegreeCoeff : LangConditionAvoidsCentersCondition := by
     (fun v hvImpl ↦ by rw [hprodImpl]; exact natDegreeCoeff.maxLeRange_11 v d c α hvImpl hd h)
   have hpos : ∀ i ∈ Finset.range (d + 2), 0 < Height.mulHeight₁ (y i) :=
     fun i _ ↦ Height.mulHeight₁_pos _
-  have differentiableOnEqExp : Height.logHeight₁ α ≤ Height.totalWeight E * Real.log 2 +
+  have argumentInProof_397 : Height.logHeight₁ α ≤ Height.totalWeight E * Real.log 2 +
       ∑ i ∈ Finset.range (d + 2), Height.logHeight₁ (y i) := by
     rw [Height.logHeight₁_eq_log_mulHeight₁]
     calc Real.log (Height.mulHeight₁ α)
@@ -185,7 +185,7 @@ theorem natDegreeCoeff : LangConditionAvoidsCentersCondition := by
   have hw0 : (0 : ℝ) ≤ Module.finrank ℚ E := by positivity
   have : (Module.finrank ℚ E : ℝ) * Real.log 2 ≤ (Module.finrank ℚ E : ℝ) * d :=
     mul_le_mul_of_nonneg_left hLogIdentity_3 hw0
-  rw [hsum, hw, hsupp] at differentiableOnEqExp
+  rw [hsum, hw, hsupp] at argumentInProof_397
   rw [hsupp] at hlead
   linarith
 

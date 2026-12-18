@@ -17,7 +17,7 @@ variable (H R) in
 structure TwoFamGenSymData : Prop where
   two : IsUnit (2 : R)
   three : IsUnit (3 : R)
-  isKillingDistinct : IsUnit (isKillingDistinct H.L R).det
+  isKillingDistinct : IsUnit (killingMatrix H.L R).det
   expIdentity : ∀ i, H.wt i ≠ 0 → ad H.L R (Pi.single i 1) ^ 3 = 0
 theorem TwoFamGenSymData.inj (γ : TwoFamGenSymData H R) {y : MatrixMvPolynomialCondition n R} (h : ad H.L R y = 0) : y = 0 :=
   mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 γ.isKillingDistinct) (funext fun i => by

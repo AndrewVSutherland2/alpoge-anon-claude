@@ -368,20 +368,20 @@ private theorem polynomialIdentity_2 (L A : Type) [Field L] [CharZero L] [Finite
     · refine Finset.sum_congr rfl fun i _ => ?_
       rw [← rangeInProof_123 i, hback, Nat.cast_pow]
 
-private theorem addLePow_240 (hB : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ}
+private theorem addLePow_240 (hB : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ}
     (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b ∧ x ^ y ≤ G^[i + 1] b := by
   obtain ⟨-, -, -, -, h, -⟩ := hB G hG
   obtain ⟨h1, h2, h3, -⟩ := h i b x y hx hy
   exact ⟨h1, h2, h3⟩
 
-private theorem logBound_43 (hB : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x : ℕ}
+private theorem logBound_43 (hB : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x : ℕ}
     (hx : x ≤ G^[i] b)
     (hij : i ≤ j) : x ≤ G^[j] b := by
   obtain ⟨-, -, -, h, -⟩ := hB G hG
   exact hx.trans (h i j b b hij le_rfl)
 
-private theorem expBound_33 (hB : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) {x N l lam c : ℕ} (hN : N ≤ x)
+private theorem expBound_33 (hB : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x N l lam c : ℕ} (hN : N ≤ x)
     (hl : l ≤ x) (hlam : lam ≤ x) (hc : c ≤ x) :
     N ^ 2 ≤ G^[99] x ∧ N * l ≤ G^[99] x ∧
       (N + N) * (lam + (N * l) ^ l + l + N + (N + 1) ^ c + (N + N)) ≤ G^[99] x := by
@@ -412,9 +412,9 @@ private theorem expBound_33 (hB : ValuationConditionJumpCondition) {G : ℕ → 
   rw [sq]
   exact (addLePow_240 hB hG (z N hN) (z N hN)).2.1
 
-private theorem systemEqDomain (hB : ValuationConditionJumpCondition) (hsum : CardNatAbsCondition_2) (hcoefImpl : MvPolynomialCoeffCondition_2)
+private theorem systemEqDomain (hB : GrowthIterationLaws) (hsum : CardNatAbsCondition_2) (hcoefImpl : MvPolynomialCoeffCondition_2)
     {G : ℕ → ℕ}
-    (hG : ValuationCondition G) {L A : Type} [Field L] [CharZero L] [Fintype A] (n g : ℕ) (hn : 0 < n)
+    (hG : IsGrowthFunction G) {L A : Type} [Field L] [CharZero L] [Fintype A] (n g : ℕ) (hn : 0 < n)
     (ℋ : Finset (MvPolynomial A L)) (v : Module.Basis A L (A → L)) (h₀ : IsThetaGenEvalIdentityActionData ⊥ n ℋ)
     (hng : n ≤ g)
     (hCardLeG_4 : ℋ.card ≤ g) (s : Finset A) :

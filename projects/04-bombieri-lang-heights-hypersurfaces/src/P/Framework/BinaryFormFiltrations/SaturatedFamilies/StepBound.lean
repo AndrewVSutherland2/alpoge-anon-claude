@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.MaximalIdealMembership
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubInfBotEq
 
@@ -52,7 +52,7 @@ theorem isSaturatedHs (𝔟 : SaturatedFamily M) (e : ℕ) : FiniteMassSubmodule
   have hs' : D.subalgebraMvPolynomial (-s.1, -s.2) := ⟨fun h => hs.1 (neg_eq_zero.1 h), fun v h => hs.2 v (by
     simp only [Data.natDegreeNeEval] at h ⊢
     linear_combination -h)⟩
-  rw [ValCastSuccValSuccTheory.comapSubmoduleEq hs.1, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, 𝔟.sat _ _ e (ValCastSuccValSuccTheory.valueNeZero_37 hs.1), D.comapSubmoduleIdentity_5 hs', add_comm,
+  rw [ValCastSuccValSuccTheory.comapEq hs.1, SubmoduleSystem.Sub.comapIdentity_3, 𝔟.sat _ _ e (ValCastSuccValSuccTheory.valueNeZero_37 hs.1), D.comapIdentity_5 hs', add_comm,
     ← SaturatedFamily.tendstoNhdsUniqueEq _ hs.1]
   refine add_le_add le_rfl (FiniteMassSubmoduleSystem.strictMono_rank.monotone
     (le_iSup_of_le (α := M.Sub Unit) (e + 1) (SubmoduleSystem.Sub.monoIdentity _ ?_)))

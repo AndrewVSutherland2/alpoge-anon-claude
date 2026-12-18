@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog2
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 
 @[expose] public section
 
@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -36,7 +36,7 @@ theorem powLeLog_35 {ce c C₀ : ℕ} {B x carrierInProof_13 Θ : ℝ} {sc : Ult
     linarith
   have hT0Impl : 0 < sc.T := by linarith
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
-  have hh : 1 ≤ h := (one_le_pow₀ coefficientNormInProof).trans s.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 1 ≤ h := (one_le_pow₀ coefficientNormInProof).trans s.scales.hPowLeH
   have hLogEqBy_98 : 2 ≤ Real.log sc.T := by
     have he : Real.exp 2 ≤ sc.T := by
       have e2 : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
@@ -150,7 +150,7 @@ theorem mLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof_
     calc h⁻¹ * Real.exp (-(k₀ * η)) ≤ h⁻¹ * sc.T :=
           mul_le_mul_of_nonneg_left hNormLeT (inv_nonneg.mpr listHeightLog.le)
       _ = sc.T * h⁻¹ := mul_comm _ _
-      _ ≤ sc.τ := s.isDedekindDomainNeIsIntegral.hMulBound_3
+      _ ≤ sc.τ := s.scales.hMulBound_3
   have hlen : ((logInProof_13 η - k₀ : ℤ) : ℝ) ≤ sc.T := by
     push_cast
     have hneg : -(k₀ * η) ≤ Θ := by
@@ -196,7 +196,7 @@ theorem mLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof_
     have h3 := mul_le_mul_of_nonneg_left hLogIdentity_363 hn0Impl
     linarith
   exact ⟨leMaxOfLeLeft hzcImpl (hcSImpl c hLeTransIdentity_17 B x w sc h η m k₀ (logInProof_13 η) q₀ (3 * sc.n * Real.log sc.Y) U
-    s.isDedekindDomainNeIsIntegral hByIdentity hPowEqInjective (by linarith) hLogEqBy_27 hq (realInProof_66.trans hExpIdentity_62) infinitePlaceInProof_41 hNormLeT hτ (hExpEqBy_13.trans (by linarith)) hlen
+    s.scales hByIdentity hPowEqInjective (by linarith) hLogEqBy_27 hq (realInProof_66.trans hExpIdentity_62) infinitePlaceInProof_41 hNormLeT hτ (hExpEqBy_13.trans (by linarith)) hlen
     hm hlo naturalInProof_47), hOneBound_31⟩
 
 theorem uLeLog (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 C₀ : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ c : ℕ, ∀ {B x carrierInProof_13 Θ : ℝ}
@@ -272,10 +272,10 @@ theorem uLeLog (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34
     have h2 := mul_le_mul_of_nonneg_left hLogIdentity_363 hn0Impl
     linarith
   exact ⟨leMaxOfLeLeft hzcImpl (hcSImpl c hLeTransIdentity_17 B x w sc h η m 0 (FilterExpCondition.logInProof_3 η)
-    (3 * sc.n * Real.log sc.Y) U s.isDedekindDomainNeIsIntegral hByIdentity hPowEqInjective (by linarith) hLogEqBy_27
+    (3 * sc.n * Real.log sc.Y) U s.scales hByIdentity hPowEqInjective (by linarith) hLogEqBy_27
     (by simp only [Int.cast_zero, sub_zero]; linarith)
     (by simp only [Int.cast_zero, zero_mul, neg_zero, Real.exp_zero]; linarith)
-    (by simp only [Int.cast_zero, zero_mul, Real.exp_zero, mul_one]; exact s.isDedekindDomainNeIsIntegral.hLe_13)
+    (by simp only [Int.cast_zero, zero_mul, Real.exp_zero, mul_one]; exact s.scales.hLe_13)
     (hExpEqBy_13.trans (by linarith))
     (by simp only [sub_zero]; linarith)
     hm (by
@@ -283,4 +283,4 @@ theorem uLeLog (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34
       have h2 := mul_le_mul_of_nonneg_left hLogIdentity_363 hn0Impl
       linarith) hU), hOneBound_31⟩
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

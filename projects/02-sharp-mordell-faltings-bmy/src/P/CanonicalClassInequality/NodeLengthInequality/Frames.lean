@@ -61,17 +61,17 @@ structure DerivationConstFilterParData (t : Ω) (x : K) (A A' : Derivation ℤ K
 structure submoduleInProof_7 {t : Ω} (A A' : Derivation ℤ K K) (κ : Fin r → Ω) (ν : FieldPointAbsoluteValueStrictData L t → (Fin r → Ω) → ℝ≥0)
     (P : Finset (Fin r → Ω)) (G : Finset (submoduleAddSubmonoid K r)) (D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases : IsPrimeTrdegCondition K) : Prop where
   spanRange_3 : SubmoduleSpanCondition_2 ν (⊤ : Submodule Ω (Fin r → Ω))
-  shape : ∀ b V, ValuationConditionConjCondition b.1 V → ∃ u θ x, GeneralPositionImpl D V u ∧ GeneralPositionImpl IsOpenIsConnectedCondition V θ ∧ GeneralPositionImpl (-MatrixPderivGtNotAndCases) V x ∧ x ∈ V ∧
+  shape : ∀ b V, ValuationConditionConjCondition b.1 V → ∃ u θ x, IsLocalEquation D V u ∧ IsLocalEquation IsOpenIsConnectedCondition V θ ∧ IsLocalEquation (-MatrixPderivGtNotAndCases) V x ∧ x ∈ V ∧
     DepTauCardDepData {v | ν b v ≤ 1} P G V u x (u * θ * x)
-  flat : CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ V, ValuationConditionConjCondition b.1 V → GeneralPositionImpl MatrixPderivGtNotAndCases V 1
-  log : ∃ Ψ : Finset K, ∀ V, Over L Ω V → ∀ u, GeneralPositionImpl D V u → ∀ g ∈ G,
+  flat : CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ V, ValuationConditionConjCondition b.1 V → IsLocalEquation MatrixPderivGtNotAndCases V 1
+  log : ∃ Ψ : Finset K, ∀ V, Over L Ω V → ∀ u, IsLocalEquation D V u → ∀ g ∈ G,
     matrixZMod κ g ∈ Submodule.span V ((fun f => u • matrixIdentity_10 A A' f) '' Ψ)
 
 def CastSuccLastCondition (ε : Matrix (Fin r) (Fin r) Ω) (e : Basis (Fin (r + 1)) K (submoduleAddSubmonoid K r)) : Prop :=
   (∀ i, e i.castSucc = up K (ε i)) ∧ e (Fin.last r) = (0, 1)
 
 variable (L Ω) in
-def EffectiveFormCondition (B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) (H : IsPrimeTrdegCondition K) : Prop := ∀ E, EffectiveFormImpl L Ω E → 0 ≤ B H E
+def EffectiveFormCondition (B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) (H : IsPrimeTrdegCondition K) : Prop := ∀ E, IsEffective L Ω E → 0 ≤ B H E
 
 variable (L) in
 structure LamLowDepData (t : Ω) (B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) (D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases : IsPrimeTrdegCondition K) (z : ℝ) : Prop where
@@ -153,7 +153,7 @@ structure DistCondition (t : Ω) (j : CommAlgebraMapNeTopData Ω F F) : Prop whe
 
 end Ext
 
-section IsGoodRule
+section ValuationCondition
 
 variable (t : Ω) (E : Ext Ω F ρ r) (n : ℕ) (b : Valuation Ω ℝ≥0) (d : Finset (ExplicitConstantsFormCarrier Ω F ρ))
 
@@ -197,21 +197,21 @@ def PlaceValuationSubringCondition_2 (μ : PlaceImpl Ω F → ℝ) : Prop := ∀
   (∀ f, f ∈ V ↔ y.oneLeFinrank 0 f ∧ b (y.val f) ≤ 1) → ∃ c : Ω, c ≠ 0 ∧ logLeNatAbs (b c) ≤ μ y ∧
     (V.valuation (algebraMap Ω F c) * injectiveIdentity d V) ^ 3 * E.l.sup V.valuation ≤ mvPolynomialPolynomial_3 d V ^ 3 * mapDomainEqDegree t E V
 
-structure CountImpl (μ : PlaceImpl Ω F → ℝ) (𝒱 : Finset (ValuationSubring F)) (z : ℝ) : Prop where
-  theoremProved : ∀ V ∈ 𝒱, ValuationConditionConjCondition b V
+structure PlaceWeightBounds (μ : PlaceImpl Ω F → ℝ) (𝒱 : Finset (ValuationSubring F)) (z : ℝ) : Prop where
+  algebraMap_integer_mem : ∀ V ∈ 𝒱, ValuationConditionConjCondition b V
   depth : PlaceValuationSubringCondition_2 t E b d μ
   top : ∀ q ∈ E.X.R (n + 1) 0, q ≠ 0 → (∀ V ∈ 𝒱, V.valuation q = mvPolynomialPolynomial_3 d V) → sumInProof_4 E.X μ (n + 1) q ≤ z
   twist : ∀ q ∈ E.X.R n 0, q ≠ 0 → (∀ V ∈ 𝒱, V.valuation q = injectiveIdentity d V) → sumInProof_4 E.X μ n q ≤ 0
   can : ∀ q ∈ E.X.R 3 0, q ≠ 0 → (∀ V ∈ 𝒱, V.valuation q = E.l.sup V.valuation) → sumInProof_4 E.X μ 3 q ≤ 0
 
 variable (L) in
-def ValuationCondition (y : ℝ) : Prop := SubfieldWittVectorCondition L t E n b d ∧ ∃ z μ 𝒱, MatrixTailGtCondition E b d z y ∧ CountImpl t E n b d μ 𝒱 z
+def ValuationCondition (y : ℝ) : Prop := SubfieldWittVectorCondition L t E n b d ∧ ∃ z μ 𝒱, MatrixTailGtCondition E b d z y ∧ PlaceWeightBounds t E n b d μ 𝒱 z
 
 def SubmoduleMvPolynomialCondition (i : ExplicitConstantsFormCarrier Ω F ρ) : Prop :=
   (∀ V, ValuationConditionConjCondition b V → i.g ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V ∧ V.valuation i.s ≤ injectiveIdentity d V) ∧
     i.e ∈ Submodule.span b.integer (mvPolynomialSubring d : Set (Fin ρ → Ω)) ∧ b i.c ≤ d.sup fun i' => b i'.c
 
-end IsGoodRule
+end ValuationCondition
 
 section Model
 
@@ -222,7 +222,7 @@ def dimInProof (ξ : Fin r → F →ₗ[Ω] Ω) : ℝ := (2 * genusImpl Ω F - 2
 
 def matrixLog (β : S.endInProof) : F := if β ∈ P ∨ S.topInProof β ∈ P then M.par β else 1
 
-structure ContainsSpecialLinearImpl (n : ℕ) (G : S.endInProof → F) : Prop where
+structure PluricanonicalFrame (n : ℕ) (G : S.endInProof → F) : Prop where
   rangeEqTop : TopSizeFinModelData M G
   aMemB : hdivImpl M G = n • X.K
   deg : ∀ i, S.d i + S.val i + 2 < arithmeticInProof_19 M G i
@@ -238,10 +238,10 @@ structure SubgroupSubalgebraCondition (η : Fin ρ → F) (w : Fin ρ → Ω) (i
   value : ∀ β ∈ P, ∀ j, ∃ a ∈ M.idealMvPowerSeries β, ∃ a' ∈ M.idealMvPowerSeries β,
     (w j)⁻¹ • η j * M.gen X β ^ 2 - (if j = io β then 1 else 0) = M.par β * a + M.par (S.topInProof β) * a'
 
-structure FramesImpl (io : S.endInProof → Fin ρ) (f : Fin ρ → F) (lam : S.endInProof → Fin ρ → F) : Prop where
+structure LocalExpansionsWithJumps (io : S.endInProof → Fin ρ) (f : Fin ρ → F) (lam : S.endInProof → Fin ρ → F) : Prop where
   reg : ∀ β y, M.Over y β → ∀ j, y.oneLeFinrank 0 ((E.prodMemF y.R j - lam β j) / M.gen E.X β)
   isOpenMemTarget : ∀ β j, M.v β.1 ((lam β j - f j) / M.gen E.X β) ≤ 1
-  jumpImpl : ∀ β j, lam (S.topInProof β) j = lam β j +
+  lam_jump : ∀ β j, lam (S.topInProof β) j = lam β j +
     if (β ∈ P ∨ S.topInProof β ∈ P) ∧ j = io β then M.gen E.X β / (M.par β * M.par (S.topInProof β)) else 0
 
 def inrLeValuation (lam : S.endInProof → Fin ρ → F) (β : S.endInProof) : submoduleAddSubmonoid F ρ := (matrixLog M P β / M.gen X β) • (lam β, 1)

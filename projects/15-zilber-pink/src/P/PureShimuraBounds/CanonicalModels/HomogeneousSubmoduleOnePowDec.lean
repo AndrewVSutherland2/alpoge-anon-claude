@@ -30,7 +30,7 @@ theorem valuationBound {k : ℕ} (detMatrix : ∀ n (f : _ → Fin n → ℂ), (
       cases i using Fin.cases <;> rfl⟩
     exact Nat.findGreatest_is_greatest (Nat.lt_succ_self _) (p.elim fun g u => detMatrix _ g u.1 u.2) p)
   exact ⟨c, fun y m => by simpa using (congrFun e ⟨y, m⟩).symm⟩
-theorem SubmoduleSystemMatrixCondition.wt (S : SubmoduleSystemMatrixCondition D M w z) (boundedDegreePolynomial : SubringBaseCondition) {n : ℕ} {η : _ → Fin n → ℂ} (h0 : 0 < h) (a : ∀ i, D.subringInProof_4 M (w * h) (η · i))
+theorem SeparatingFormTuple.wt (S : SeparatingFormTuple D M w z) (boundedDegreePolynomial : SubringBaseCondition) {n : ℕ} {η : _ → Fin n → ℂ} (h0 : 0 < h) (a : ∀ i, D.subringInProof_4 M (w * h) (η · i))
     (b : ∀ f, D.subringInProof_4 M (w * h) f → ∃ c : Fin n → ℂ, ∀ y ∈ D.X, f y = ∑ i, c i * η y i)
     (dec : ∀ j f, D.subringInProof_4 M (w * j) f → ∃ (m : ℕ) (d : Fin m → ℕ) (c : Fin m → MvPolynomial (Fin r) ℂ) (φ : Fin m → _ → ℂ),
       (∀ t, d t ≤ h ∧ (c t).IsHomogeneous (j - d t) ∧ D.subringInProof_4 M (w * d t) (φ t)) ∧ ∀ y ∈ D.X, f y = ∑ t, eval (z y) (c t) * φ t y) :
@@ -61,7 +61,7 @@ theorem SubmoduleSystemMatrixCondition.wt (S : SubmoduleSystemMatrixCondition D 
   exact ⟨_, IsHomogeneous.sum Finset.univ P _ fun t _ => u t, fun y m => by simp only [e2 y m, v _ y m, map_sum]⟩
 variable (c : subalgebraInProof_5 D β cd)
 include c
-theorem SubmoduleSystemMatrixCondition.existsMvPolynomialAeval_2 (S : SubmoduleSystemMatrixCondition D M w z) {A₀ : Matrix (Fin (existsFderivContDiff D + 1)) (Fin r) ℂ} (ind : AlgebraicIndependentIntermediate D.X fun y => A₀ *ᵥ z y)
+theorem SeparatingFormTuple.existsMvPolynomialAeval_2 (S : SeparatingFormTuple D M w z) {A₀ : Matrix (Fin (existsFderivContDiff D + 1)) (Fin r) ℂ} (ind : AlgebraicIndependentIntermediate D.X fun y => A₀ *ᵥ z y)
     (it : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f fun y => A₀ *ᵥ z y) (hf : D.subringInProof_4 M (w * j) f)
     (dg : TotalDegreeTopCondition D.X (valuationSubringInProof_3 j) (fun y o => o.elim (f y) (z y)) (existsFderivContDiff D) Δ) : ∃ n ≤ Δ * (existsFderivContDiff D + 1) ^ existsFderivContDiff D, ∃ p : ℕ → MvPolynomial (Fin r) ℂ,
       (∀ i, (p i).IsHomogeneous ((n - i) * j)) ∧ ∀ y ∈ D.X, f y ^ n + ∑ i : Fin n, eval (z y) (p i) * f y ^ (i : ℕ) = 0 := by
@@ -85,7 +85,7 @@ theorem SubmoduleSystemMatrixCondition.existsMvPolynomialAeval_2 (S : SubmoduleS
   exact this
 theorem aevalEqRange {g : MatrixMvPolynomialCondition D.n ℝ → ℂ} (a : D.OpensDifferentiableAtToMulData f) (b : D.OpensDifferentiableAtToMulData g) (n : ∃ y ∈ D.X, g y ≠ 0) (e : ∀ y ∈ D.X, g y ≠ 0 → f y = 0) : ∀ y ∈ D.X, f y = 0 := by
   exact (c.vanishingIdealEqIdeal_2 a b fun y m => mul_eq_zero.2 (or_iff_not_imp_right.2 (e y m))).resolve_right fun k => n.elim fun y m => m.2 (k y m.1)
-theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondition D M w z) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (boundedDegreePolynomial : SubringBaseCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) {F : ℕ → ℕ} (g : submoduleCompletion F) {B m : ℕ}
+theorem SeparatingFormTuple.addLeVal (S : SeparatingFormTuple D M w z) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (boundedDegreePolynomial : SubringBaseCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) {F : ℕ → ℕ} (g : submoduleCompletion F) {B m : ℕ}
     (Q : SubgroupSubgroupOfCarrier F D B) (mBImpl : M ≤ B) (m0 : 0 < m) (m1 : m ≤ B) (w1Impl : w ≤ F^[4] B) (r1 : r ≤ F^[4] B) (va : Val F^[9] D B z) :
     ∃ (w r : ℕ) (η : _ → Fin r → ℂ), m ∣ w ∧ w + r ≤ casesZero F B ∧ BaseBaseInjAckData D M w η ∧ Val (casesZero F) D B η := by
   classical
@@ -99,7 +99,7 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
   have : mulIdentity (monoMvPolynomial g factorialBoundIdentity) (F (F^[2] B)) 3 := ⟨le_rfl⟩
   have SubmoduleValuationConditionCondition := FixedLocusForms.ModCastBetaReduceTheory.maxIdentity (D := D) S.m0 S.maxLeMaxRightMap
   have detMatrix := fun k n (f : _ → Fin n → ℂ) (a : ∀ i, D.subringInProof_4 M k (f · i)) =>
-    Q.dim _ (up 2 B le_rfl) _ k n f (memPtsCastLe SubmoduleValuationConditionCondition (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 2)) fun i => arithmeticActionIff.2 (a i)
+    Q.dim _ (up 2 B le_rfl) _ k n f (memPtsCastLe SubmoduleValuationConditionCondition (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 2)) fun i => arithmeticActionIff.2 (a i)
   have dg : ∀ (σ : Type) wt (u : _ → σ → ℂ), (∀ o, D.subringInProof_4 M (w * wt o) (u · o)) → TotalDegreeTopCondition D.X wt u (existsFderivContDiff D) (F (F^[2] B) * w ^ existsFderivContDiff D) :=
     fun σ wt u a j n P p q => (detMatrix _ n (fun y i => eval (u y) (P i)) (fun i => subringGtEval a (p i)) q).trans (by
       rw [mul_assoc, ← mul_pow, mul_add_one]
@@ -109,15 +109,15 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
   obtain ⟨δ, 𝒟, naturalInProof_38, d1, d0, nm⟩ := matrixInProof_2.ackGt_34 _ _ _ _ D.X z (fun j j' P P' a b e => c.vanishingIdealEqIdeal_2 (S.ev a).1.1 (S.ev b).1.1 fun y m =>
     (map_mul _ _ _).symm.trans (e y m)) (dg _ 1 z (by simpa using S.isHomogeneousIdentity)) ⟨A₀, ind⟩
   have eq := fun j f (a : D.subringInProof_4 M (w * j) f) => S.existsMvPolynomialAeval_2 c ind it a (dg _ _ _ (S.subIsSymm a).isHomogeneousIdentity)
-  have coreInProof_4 : mulIdentity (monoMvPolynomial g factorialBoundIdentity) (F (F^[2] B) * w ^ existsFderivContDiff D * (existsFderivContDiff D + 1) ^ existsFderivContDiff D) 7 := ⟨subgroupEquivEval _ _ 7⟩
+  have coreInProof_4 : mulIdentity (monoMvPolynomial g factorialBoundIdentity) (F (F^[2] B) * w ^ existsFderivContDiff D * (existsFderivContDiff D + 1) ^ existsFderivContDiff D) 7 := ⟨le_seq_of_le _ _ 7⟩
   beta_reduce at nm
   generalize F (F^[2] B) * w ^ existsFderivContDiff D * (existsFderivContDiff D + 1) ^ existsFderivContDiff D = n₀ at coreInProof_4 eq nm naturalInProof_38
   have hMulIdentityEqAckMonoRight : mulIdentity (monoMvPolynomial g factorialBoundIdentity) ((ack 5)^[8] (n₀ + existsFderivContDiff D + 16)) 10 := ⟨((ack_mono_right 6).le_iterate_of_le (fun y => ack_mono_left y
-    (by omega : 5 ≤ 6)) 8 _).trans ((monotoneIterateOfIdLeLtAckRightLe_2 (by omega : 8 ≤ 9) _).trans ((g.le _).trans ((g.mono (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 9)).trans ((monoMvPolynomial g factorialBoundIdentity).succImpl 9).ge)))⟩
+    (by omega : 5 ≤ 6)) 8 _).trans ((monotoneIterateOfIdLeLtAckRightLe_2 (by omega : 8 ≤ 9) _).trans ((g.le _).trans ((g.mono (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 9)).trans ((monoMvPolynomial g factorialBoundIdentity).succImpl 9).ge)))⟩
   generalize (ack 5)^[8] (n₀ + existsFderivContDiff D + 16) = N₀ at hMulIdentityEqAckMonoRight nm
   obtain ⟨h, hh⟩ : ∃ h, h = m * (N₀ + 1) := ⟨_, rfl⟩
   have h1 : N₀ < h := hh ▸ Nat.le_mul_of_pos_left _ m0
-  have : mulIdentity (monoMvPolynomial g factorialBoundIdentity) h 12 := ⟨hh ▸ subgroupEquivEval _ _ 12⟩
+  have : mulIdentity (monoMvPolynomial g factorialBoundIdentity) h 12 := ⟨hh ▸ le_seq_of_le _ _ 12⟩
   have dec : ∀ j f, D.subringInProof_4 M (w * j) f → (∃ (m : ℕ) (d : Fin m → ℕ) (c : Fin m → MvPolynomial (Fin r) ℂ) (φ : Fin m → _ → ℂ),
       (∀ t, d t ≤ h ∧ (c t).IsHomogeneous (j - d t) ∧ D.subringInProof_4 M (w * d t) (φ t)) ∧ ∀ y ∈ D.X, f y = ∑ t, eval (z y) (c t) * φ t y) ∧
       ∃ R : MvPolynomial (Fin r) ℂ, R.IsHomogeneous (δ + j) ∧ ∀ y ∈ D.X, eval (z y) R = f y * eval (z y) 𝒟 := fun j f a => by
@@ -135,11 +135,11 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
     have := (e1 t).2.1
     omega
   obtain ⟨r₀, r2, ⟨specCommRingCat_9, a1, a2⟩, sp⟩ := valuationBound (detMatrix (w * h))
-  have : mulIdentity (monoMvPolynomial g factorialBoundIdentity) r₀ 16 := ⟨r2.trans (subgroupEquivEval _ _ 16)⟩
+  have : mulIdentity (monoMvPolynomial g factorialBoundIdentity) r₀ 16 := ⟨r2.trans (le_seq_of_le _ _ 16)⟩
   choose n n1 p p1 p2 using fun t => eq h _ (a1 t)
   choose R R1Impl R2Impl using fun t => (dec h _ (a1 t)).2
   obtain ⟨N, hN⟩ : ∃ N, N = (n₀ + h + 1) * (n₀ + 1) := ⟨_, rfl⟩
-  have : mulIdentity (monoMvPolynomial g factorialBoundIdentity) N 15 := ⟨hN ▸ subgroupEquivEval _ _ 15⟩
+  have : mulIdentity (monoMvPolynomial g factorialBoundIdentity) N 15 := ⟨hN ▸ le_seq_of_le _ _ 15⟩
   have submoduleMatrix : ∀ t, (δ + h) * n t + (δ + h) + n t < N := fun t => by
     nlinarith [Nat.mul_le_mul (Nat.add_le_add_right naturalInProof_38 h) (n1 t), n1 t]
   have N2 : δ + h < N := by nlinarith [Nat.zero_le ((n₀ + h + 1) * n₀)]
@@ -151,7 +151,7 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
   choose s s0 s1 using fun y : {y // subgroupEquiv_3 D (F (F^[16] B)) y} => (va _ ((up 16 B le_rfl).trans (succHG g _)) y y.2).2
   have logDetEqMax : ∀ j ≤ N, ∀ P : MvPolynomial (Fin r) ℂ, P.IsHomogeneous j → ((∀ y : D.X, eval (z y) P = 0) ↔ ∀ y, eval (s y • z y) P = 0) :=
     fun j l P a => ⟨fun e y => by rw [mvPolynomialIdentity_11 a, e ⟨y, y.2.1.1⟩, mul_zero], fun e y => Q.subringEqOne _ (up 16 B le_rfl) _ _
-      ((Nat.mul_le_mul_left w l).trans (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 16)) _ (memPtsCastLe SubmoduleValuationConditionCondition (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 16)) (arithmeticActionIff.2 (S.ev a)) (fun y m =>
+      ((Nat.mul_le_mul_left w l).trans (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 16)) _ (memPtsCastLe SubmoduleValuationConditionCondition (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 16)) (arithmeticActionIff.2 (S.ev a)) (fun y m =>
         (mul_eq_zero.1 ((mvPolynomialIdentity_11 a _ _).symm.trans (e ⟨y, m⟩))).resolve_left (pow_ne_zero _ (s0 _))) y y.2⟩
   have t1 := fun t => (le_of_add_le_left (le_of_add_le_left (submoduleMatrix t).le))
   obtain ⟨⟨v₁, v₂, v₃⟩, v1, v2⟩ := (submonoidInProof_10.algebraicIndependentEqZero (l := l) (x := fun y : D.X => z y) (p := (u₁, lamSubmodule, u₃)) ⟨fun e => d0.elim fun y m => m.2 (u1 ▸ e ⟨y, m.1⟩),
@@ -163,13 +163,13 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
       refine congrArg _ (Finset.sum_congr rfl fun i _ => ?_)
       rw [show mvPolynomialIsHomogeneous_2 ((n t - i) * h) _ = p t i from wittVector t (i.castLE (l t)), ← pow_mul_pow_sub (eval (z y) 𝒟) i.2.le]
       ring⟩ t1 N2.le logDetEqMax).elimBound (R := F^[26] B) ((monoMvPolynomial g factorialBoundIdentity).factorialBoundIdentity 26) ((Fintype.card_fin r).le.trans (r1.trans (matrixEqTrace g (by omega) B)))
-    (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 26) (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 26) fun y i => s1 y i.1
-  obtain ⟨v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ := v1.algebraicIndependentEqZero (x' := fun y : D.X => z y) t1 N2.le fun j l P a => (logDetEqMax j l P a).symm
+    (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 26) (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 26) fun y i => s1 y i.1
+  obtain ⟨v3, gLePow, argumentInProof_181⟩ := v1.algebraicIndependentEqZero (x' := fun y : D.X => z y) t1 N2.le fun j l P a => (logDetEqMax j l P a).symm
   replace v3 : ∃ y ∈ D.X, eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁) ≠ 0 := by simpa using v3
   have v6 : ∀ t, ∀ y ∈ D.X, ∀ τ, eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁) ≠ 0 → eval (z y) (mvPolynomialIsHomogeneous_2 (δ + h) (v₂ t)) = τ * eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁) →
       τ ^ n t + ∑ i : Fin (n t), eval (z y) (mvPolynomialIsHomogeneous_2 ((n t - i) * h) (v₃ t (i.castLE (l t)))) * τ ^ (i : ℕ) = 0 := fun t y m τ a e => by
     refine mul_right_cancel₀ (pow_ne_zero (n t) a) ?_
-    rw [zero_mul, ← isDedekindDomainHeightOneSpectrum t ⟨y, m⟩, add_mul, Finset.sum_mul]
+    rw [zero_mul, ← argumentInProof_181 t ⟨y, m⟩, add_mul, Finset.sum_mul]
     simp only [e, mul_pow]
     refine congrArg _ (Finset.sum_congr rfl fun i _ => ?_)
     rw [← pow_mul_pow_sub (eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁)) i.2.le]
@@ -179,7 +179,7 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
   have b3Impl : StarIdentityConstantCoeffCondition D fun y t => η t y := Fintype.linearIndependent_iff.2 fun a e => congrFun (gLePow a fun y => by
     simpa [b2Impl _ _ y.2, ← mul_assoc, ← Finset.sum_mul] using Or.inl (by simpa using congrFun e y))
   have b4Impl := sp _ b1Impl b3Impl
-  refine ⟨w * h, r₀, fun y t => η t y, (hh ▸ dvd_mul_right m _ : m ∣ h).mul_left w, subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 99,
+  refine ⟨w * h, r₀, fun y t => η t y, (hh ▸ dvd_mul_right m _ : m ∣ h).mul_left w, le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 99,
     ⟨b3Impl, S.wt boundedDegreePolynomial (by omega) b1Impl b4Impl fun j f a => (dec j f a).1⟩, fun B' b y k => ?_⟩
   obtain ⟨z0, σ, hValueNonneg_29, σ1⟩ := va B' b y k
   obtain ⟨i, hi⟩ := Function.ne_iff.1 z0
@@ -187,8 +187,8 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
   have finsuppAntidiagIffDegree : ∀ x j, x ≤ F^[j] B → j ≤ 33 → x ≤ F^[33] B' := fun x j a l => a.trans ((monotoneInProof_20 g j b).trans (matrixEqTrace g l B'))
   refine ⟨fun o => pow_ne_zero h hi (by simp [e y k.1.1, show ∀ t, η t y = 0 from congrFun o]), σ ^ h, pow_ne_zero h hValueNonneg_29, fun t =>
     impOfNatLe (pNeNatDegree (c := fun i : Fin (n t) => v₃ t (i.castLE (l t))) (x := σ • z y) (e := fun i => (n t - i) * h) (le_trans factorialBoundIdentity (up 33 B' b))
-      ((Fintype.card_fin r).le.trans (finsuppAntidiagIffDegree _ 4 r1 (by omega))) (finsuppAntidiagIffDegree _ 15 (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 15) (by omega))
-      ((l t).trans (finsuppAntidiagIffDegree _ 15 (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 15) (by omega))) (fun q => impOfNatLe (v2 (.inr (.inr (t, q.1.castLE (l t), q.2))))
+      ((Fintype.card_fin r).le.trans (finsuppAntidiagIffDegree _ 4 r1 (by omega))) (finsuppAntidiagIffDegree _ 15 (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 15) (by omega))
+      ((l t).trans (finsuppAntidiagIffDegree _ 15 (le_seq_of_le (monoMvPolynomial g factorialBoundIdentity) _ 15) (by omega))) (fun q => impOfNatLe (v2 (.inr (.inr (t, q.1.castLE (l t), q.2))))
         (finsuppAntidiagIffDegree _ 33 ((mulLePow_15 g 7 _).trans (Function.iterate_add_apply F 7 26 B).ge) le_rfl)) (fun q => impOfNatLe (σ1 q.1) (matrixEqTrace g (by omega) B')) ?_)
       ((mulLePow_15 g 3 _).trans ((Function.iterate_add_apply F 3 33 B').ge.trans (matrixEqTrace g (by omega) B')))⟩
   rw [← mul_zero ((σ ^ h) ^ n t), ← aevalEqRange c ((submoduleInProof_44 D).add_mem (subringGtPow (b1Impl t) (n t)).1.1 (sumIdentity_5 _ fun i => (subringGtMul (S.ev (isHomogeneousTotalDegree _ _))
@@ -198,16 +198,16 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
   rw [mvPolynomialIdentity_11 (isHomogeneousTotalDegree _ _), mul_comm _ h, pow_mul, ← pow_sub_mul_pow (σ ^ h) i.2.le]
   ring
 omit c in
-theorem pull (boundedDegreePolynomial : SubringBaseCondition) (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) (zilberPinkConjectureEqToL : IsHomogeneousCondition_3) (addBoundLieClosure : AlgebraicNumbersCondition_3)
+theorem pull (boundedDegreePolynomial : SubringBaseCondition) (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) (argumentInProof_167 : IsHomogeneousCondition_3) (addBoundLieClosure : AlgebraicNumbersCondition_3)
     {F : ℕ → ℕ} (g : submoduleCompletion F) : MatrixPullCondition F := by
   intro D R Q s B b M m v m0 m1
   obtain ⟨β, hβ⟩ := (colIdentity D).1
   obtain ⟨cd, c⟩ := AlgebraicCoordinates.K.ex colIdentity hβ
   obtain ⟨Γ, l, k, r, u, S⟩ := s B b M v
-  obtain ⟨w, r, z, S, w1Impl, r1, va⟩ := numMemSpan cn subringInProof_501 zilberPinkConjectureEqToL addBoundLieClosure g (ofNatLeSubsemiringDep Q.sd b) v (Q.gen B b M v) l S
+  obtain ⟨w, r, z, S, w1Impl, r1, va⟩ := numMemSpan cn subringInProof_501 argumentInProof_167 addBoundLieClosure g (ofNatLeSubsemiringDep Q.sd b) v (Q.gen B b M v) l S
   exact S.addLeVal c cn subringInProof_501 relIndexNeZero boundedDegreePolynomial f1 g (Q.mono (fun _ => le_rfl) b) v.2.2 m0 m1 w1Impl r1 va
 omit c in
-theorem addBoundLieClosure (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) : AlgebraicNumbersCondition_3 := by
+theorem addBoundLieClosure (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) : AlgebraicNumbersCondition_3 := by
   exact fun _ _ _ _ _ => MaxSizeSynthInstanceTheory.subgroupEquivArithmeticAction lv addBound_3 mulVecLinArithmeticAction lieClosure
 
 end PureShimuraBounds.CanonicalModels.BiUnionNeUnivOfTopNotMemFinsetSumTheory

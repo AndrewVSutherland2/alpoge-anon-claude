@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 private theorem measurableMinLam (k : ℕ) (lam : ℝ) : Measurable (ZeroFreeHalfPlane.minLam k lam) :=
@@ -168,9 +168,9 @@ theorem cardLeSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hR : L
       wt B • ZeroFreeHalfPlane.pairIdentity_3 (ZeroFreeHalfPlane.minLam k (lam B)) (1 / (2 * D B)) (N B)) β
       (fun _ => q) (wt B * (N B * lam B * z * Ls ^ c)) (wt B * (10 * N B / S) + 1 / S) := by
     intro B hBs
-    obtain ⟨hD, hDn, hN, existsDenCast, hLLeY, hPowLeG_3, hwS, hwe, hMulBound_25⟩ := hB B hBs
+    obtain ⟨hD, hDn, hN, argumentInProof_398, hLLeY, hPowLeG_3, hwS, hwe, hMulBound_25⟩ := hB B hBs
     have h1 := hc w ω β S G Ls z (lam B) Y n (D B) (N B) k q hreg hAlgebraMapLeT consValFinOne hL hBallMembership monicInProof_37 hLogBound_48 hD hDn hn hN hk
-      existsDenCast hLLeY hPowLeG_3 hq hz hZcLeLog_2 hCoeffMemS
+      argumentInProof_398 hLLeY hPowLeG_3 hq hz hZcLeLog_2 hCoeffMemS
     have ha : MeasurableConditionCardCondition ω S n
         (fun (_ : Nat.Primes) (_ : Unit) => ZeroFreeHalfPlane.pairIdentity_3 (ZeroFreeHalfPlane.minLam k (lam B)) (1 / (2 * D B)) (N B)) :=
       primesGt_3 (hst B hBs) (fun m μ => by linarith [hPairIdentityIdentity_2 B hBs m μ, hMulIdentity_50 B hBs]) hS1 hnl
@@ -180,7 +180,7 @@ theorem cardLeSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hR : L
     have he : 10 * (N B : ℝ) / S ≤ 1 := by
       rw [div_le_one hS0]
       exact hMulIdentity_50 B hBs
-    exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.smul hreg ha hwS hca hq hMulBound_25 he (by linarith) h1
+    exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.smul hreg ha hwS hca hq hMulBound_25 he (by linarith) h1
   have heq : (∑ B ∈ s, fun (_ : Nat.Primes) (_ : Unit) =>
       wt B • ZeroFreeHalfPlane.pairIdentity_3 (ZeroFreeHalfPlane.minLam k (lam B)) (1 / (2 * D B)) (N B)) =
       fun (_ : Nat.Primes) (_ : Unit) =>
@@ -202,7 +202,7 @@ theorem cardLeSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hR : L
     exact (Finset.single_le_sum (f := fun B => (wt B : ℝ) * (N B * lam B * z * Ls ^ c))
       (fun i hi => mul_nonneg (NNReal.coe_nonneg _) (mul_nonneg (mul_nonneg (mul_nonneg
         (Nat.cast_nonneg _) (hlam i hi).le) hz0Impl) hL0Impl)) hBs).trans hExteriorPowerMembership
-  have hsum := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.mprInProof hreg s hs (β := β)
+  have hsum := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.mprInProof hreg s hs (β := β)
     (a := fun B => fun (_ : Nat.Primes) (_ : Unit) =>
       wt B • ZeroFreeHalfPlane.pairIdentity_3 (ZeroFreeHalfPlane.minLam k (lam B)) (1 / (2 * D B)) (N B))
     (B := fun B => (wt B : ℝ) * (N B * lam B * z * Ls ^ c)) (e := fun B => wt B * (10 * N B / S) + 1 / S)
@@ -210,4 +210,4 @@ theorem cardLeSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hR : L
   rw [← heq]
   exact hsum
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

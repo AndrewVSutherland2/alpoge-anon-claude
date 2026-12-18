@@ -185,11 +185,11 @@ theorem nBound_41 {G : Type*} [Group G] [Fintype G] (η' l : ℝ) (n : ℕ) {F :
     | linarith [hF τ (⌊u / η'⌋ * η' - l), le_max_left (F τ (⌊u / η'⌋ * η' - l)) (F τ ((⌊u / η'⌋ + 1) * η' - l))]
 
 theorem powDvdIdeal :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       (∀ k, lamInProof subalgebraInProof.w R.sc' R.matrixInProof_11 R.B' subalgebraInProof.mvPolynomialInProof_5 (logInProof_24 subalgebraInProof.a₀ (R.S k))) := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ⟨3, fun subalgebraInProof R hx k => ?_⟩⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ⟨3, fun subalgebraInProof R hx k => ?_⟩⟩
   have hx0 : 0 < subalgebraInProof.x := by linarith
   have hLogIdentity_8 : 1 ≤ Real.log subalgebraInProof.x := by
     rw [Real.le_log_iff_exp_le hx0]
@@ -242,7 +242,7 @@ theorem powDvdIdeal :
   have hSubalgebraEqBy_14 : subalgebraInProof.mvPolynomialInProof_5 ≤ R.sc'.n := by
     rw [R.n'_eq]; exact Nat.ceil_mono (by linarith)
   have hn : (subalgebraInProof.sc.n : ℝ) ≤ subalgebraInProof.mvPolynomialInProof_5 := by
-    rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]
+    rw [subalgebraInProof.scales.n_eq]
     exact_mod_cast Nat.ceil_mono hLamIdentity_2
   have hψ : ∀ ν τ j, ((subalgebraInProof.ψ ν τ j : ℕ) : ℝ) ≤ subalgebraInProof.mvPolynomialInProof_5 := fun ν τ j => by
     have e1 : ((subalgebraInProof.ψ ν τ j : ℕ) : ℝ) ≤ subalgebraInProof.num ν := by exact_mod_cast subalgebraInProof.hNumBound ν τ j

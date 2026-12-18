@@ -82,7 +82,7 @@ theorem aIdentity {Z : M.F} (hZImpl : X.IsBalancedAt 0 Z) :
     ∑ s, conePairing (X.F (pointVector s)) Z ≤ conePairing (arithmeticAllDegreesForm_2 X j c (e p 0)) Z := by
   rw [matrixZModGt]; exact matrixBound_81 _ j _ (h.comapBound Z hZImpl)
 theorem topSetoidMembershipEq : conePairing (arithmeticAllDegreesForm_2 X j c (e p 0)) X.V = (p + 1) * radius (X.f 0) ^ 2 ∧
-    IdealIndRenameBindData X.V X.V' (arithmeticAllDegreesForm_2 X j c (e p 0)) := by
+    ConePairingsCancelAt X.V X.V' (arithmeticAllDegreesForm_2 X j c (e p 0)) := by
   have hk := matrixIdentity_323 (z := fun s => X.F (pointVector s)) j (0 : K) X.zeroNeOneSub
     (zModOnePoint_3 X) (h.comapBound _ (topBox_2 X)) (h.comapBound _ (topBox X))
   rw [matrixZModGt]
@@ -104,14 +104,14 @@ theorem mulBoundInProof_66 : polynomialMvPolynomial_2 (X.f 0) (X.h 0) (arithmeti
   exact h.distLeMul_8 (by rw [matrixZModGt]; exact submonoidEnd.submonoidEndComapBound (univInvFun_2 fun s => X.F (pointVector s)) j _ c)
 theorem matrixIdentity_201 : conePairing (arithmeticAllDegreesForm_2 X j c (e p 0)) (X.f 1) =
     conePairing (arithmeticAllDegreesForm_2 X j c (e p 0)) (X.h 0) + (p + 1) * radius (X.f 0) ^ 2 := by
-  rw [topTopBoxEq X, IdealIndRenameBindData.matrixBound X.zeroNeOneSub (onePointInfty_8 X) h.topSetoidMembershipEq.2, h.topSetoidMembershipEq.1]
+  rw [topTopBoxEq X, ConePairingsCancelAt.matrixBound X.zeroNeOneSub (onePointInfty_8 X) h.topSetoidMembershipEq.2, h.topSetoidMembershipEq.1]
 theorem parMatrixIdentityEq : polynomialMvPolynomial_2 (X.f 1) (X.h 1) (arithmeticAllDegreesForm_2 X j c (e p 0)) =
     polynomialMvPolynomial_2 (X.f 0) (X.h 0) (arithmeticAllDegreesForm_2 X j c (e p 0)) := by
   have hV := h.topSetoidMembershipEq.2
   change -(_ + _) = -(_ + _)
-  rw [topTopBoxEq X, topTopBoxEq_2 X, IdealIndRenameBindData.matrixBound X.zeroNeOneSub (onePointInfty_8 X) hV,
-    IdealIndRenameBindData.matrixBound ((boxMidIdentityEq _ _).trans X.zeroNeOneSub) (zModOnePoint_4 X).symm hV.symm]
-  unfold IdealIndRenameBindData at hV
+  rw [topTopBoxEq X, topTopBoxEq_2 X, ConePairingsCancelAt.matrixBound X.zeroNeOneSub (onePointInfty_8 X) hV,
+    ConePairingsCancelAt.matrixBound ((boxMidIdentityEq _ _).trans X.zeroNeOneSub) (zModOnePoint_4 X).symm hV.symm]
+  unfold ConePairingsCancelAt at hV
   linarith
 theorem valueNonpos_4 : polynomialMvPolynomial_2 (X.f 2) (X.h 2) (arithmeticAllDegreesForm_2 X j c (e p 0)) ≤ 0 := by
   have hn : L2Filtration.IsOpposite (X.f 2) (X.h 2) := X.valueEqZero_32 (eventuallyGtAtTopMono 2) (by simp)
@@ -153,12 +153,12 @@ theorem distIdentity_121 {Y : PointHyperplaneModel a} (hY : X.IsBalancedAt 0 (Y.
     dist (X.F (pointVector s)) (Y.F (pointVector s)) = radius (Y.f 0 ⊞₂ X.h 0) := by
   obtain ⟨g, γ, hγ, algebraMapInProof_147⟩ := zModIdentity_3 (a := a) s
   rw [← hγ, ← algebraMapInProof_147, ← algebraMapInProof_147, zModIdentity_16, Action.smul, Action.smul, (isometryCone_2 _ _).dist_eq]
-  have e := IdealIndRenameBindData.distBound ((boxMidIdentityEq _ _).trans X.antipodal) (IdealIndRenameBindData.symm ((X.antipodal.sEqStep _).1 hY))
+  have e := ConePairingsCancelAt.distBound ((boxMidIdentityEq _ _).trans X.antipodal) (ConePairingsCancelAt.symm ((X.antipodal.sEqStep _).1 hY))
     (matrixIdentitySmul X.antipodal).symm
   rw [show X.f 0 ⊞₂ X.h 0 = 0 from X.antipodal] at e
   rw [dist_comm, ← e]; rfl
 variable {X j c} in
-theorem AtTopMeasureCondition.existsArithmeticAbelianHeights {η : ℝ} (h : AtTopMeasureCondition X j c η) {Y : PointHyperplaneModel a} (hY : X.IsBalancedAt 0 (Y.f 0)) :
+theorem AtTopMeasureCondition.radius_sq_le_of_isBalancedAt {η : ℝ} (h : AtTopMeasureCondition X j c η) {Y : PointHyperplaneModel a} (hY : X.IsBalancedAt 0 (Y.f 0)) :
     Y.aevalIdentity_4 ≤ X.aevalIdentity_4 + 2 * (p + 1) * conePairing (arithmeticAllDegreesForm_2 X j c (e p 0)) (Y.f 0 ⊞₂ X.h 0) +
       2 * ((p + 1) * radius (Y.f 0 ⊞₂ X.h 0)) ^ 2 + 4 * (p + 1) * η * radius X.onePointInfty_3 := by
   have env := ((matrixSumIdentity fun s => X.F (pointVector s)).powLeDist_2 (matrixSumIdentity fun s => Y.F (pointVector s))).2

@@ -1,12 +1,12 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 import P.PureShimuraVarieties.HermitianSymmetricDomains.OfRealAmToLinearMap
 
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.SiegelModel.subringInProof_7
 open Matrix Complex PureShimura PureShimura.L
-open SiegelModularVarieties (matrixSymplecticGroup Pt SubringIsHomogeneousOneData ofRealIdentity pNeEval coefficientNormImpl)
-open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl matrixInProof_12 low detEqUniv ssImpl rankLeMinpoly morGt mvPolynomialEqAeval SubringSubalgebraCondition CharZeroSymplecticGroupCondition MorGtIsSymmCondition DetMatrixCondition subringInProof_9 subalgebraInProof_3)
+open SiegelModularVarieties (matrixSymplecticGroup Pt SubringIsHomogeneousOneData ofRealIdentity pNeEval ComplexStructureFacts)
+open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl matrixInProof_12 low upperLeftSiegelDomain ssImpl rankLeMinpoly morGt mvPolynomialEqAeval SubringSubalgebraCondition CharZeroSymplecticGroupCondition MorGtIsSymmCondition DetMatrixCondition subringInProof_9 subalgebraInProof_3)
 variable {n g r : ℕ}
 
 section
@@ -62,7 +62,7 @@ theorem ofRealIdentity_38 (a : FlipCondition n ℝ) (μ : MatrixMvPolynomialCond
 theorem spanIdentity_13 : SubringIsHomogeneousOneData (0 : matrixSymplecticGroup g ℝ) := by simp [SubringIsHomogeneousOneData]
 
 variable {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {T : Pt (g + r)} {μ : MatrixMvPolynomialCondition n ℂ} {p : matrixSymplecticGroup (g + r) ℝ} {a : FlipCondition n ℝ}
-theorem iffRelativeInequalityAtSmul (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) : RelativeInequalityAt ρ T μ ↔ T ∈ detEqUniv g r ∧ finrankLeMinpoly ρ ℝ (ofRealMulVec μ) = subringSubalgebra_5 (ofRealIdentity (rankLeMinpoly T)) (morGt T) ((ssImpl T).map im) ∧
+theorem iffComplexStructureMatchesSmul (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) : ComplexStructureMatches ρ T μ ↔ T ∈ upperLeftSiegelDomain g r ∧ finrankLeMinpoly ρ ℝ (ofRealMulVec μ) = subringSubalgebra_5 (ofRealIdentity (rankLeMinpoly T)) (morGt T) ((ssImpl T).map im) ∧
     finrankLeMinpoly ρ ℝ (xiImpl μ) = subringInProof_86 (morGt T) ((ssImpl T).map re) := and_congr_right fun h => by
   have k : ∀ x : MatrixMvPolynomialCondition n ℝ, finrankLeMinpoly ρ ℂ (comapIdentity x) = matrixInProof_12 (finrankLeMinpoly ρ ℝ x) := fun x => by
     ext; simp [finrankLeMinpoly, matrixInProof_12, comapIdentity, Fintype.linearCombination_apply, Matrix.sum_apply]
@@ -77,16 +77,16 @@ theorem iffRelativeInequalityAtSmul (M1Impl : SubringSubalgebraCondition) (Numbe
   rw [f, ← map_smul, e, map_add, map_smul, k, k, eq_comm]
   simp [← Matrix.ext_iff, matrixInProof_12, Complex.ext_iff, forall_and]
 
-theorem valuationStrictBound (l : coefficientNormImpl) (M1Impl : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) {γ : matrixSymplecticGroup g ℝ} (s : γ ∈ symplecticGroup (Fin g) ℝ) {b : subringInProof_9 g r ℝ}
-    {c : subalgebraInProof_3 r ℝ} (cs : c.IsSymm) (A : AdImpl ρ ℝ (mulMembership γ b c) a) (h : RelativeInequalityAt ρ T μ) {τ : Pt g} (t : τ ∈ pNeEval g) (e : ofRealIdentity τ = γ * ofRealIdentity (rankLeMinpoly T) * γ⁻¹) :
-    RelativeInequalityAt ρ (mvPolynomialEqAeval τ (γ * morGt T + b) (ssImpl T + matrixInProof_12 (c + (2 : ℝ)⁻¹ • bkImpl b (γ * morGt T)))) (a.map ofReal *ᵥ μ) := by
-  obtain ⟨m, x, y⟩ := (iffRelativeInequalityAtSmul M1Impl NumberFieldValuationCondition).1 h
+theorem valuationStrictBound (l : ComplexStructureFacts) (M1Impl : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) {γ : matrixSymplecticGroup g ℝ} (s : γ ∈ symplecticGroup (Fin g) ℝ) {b : subringInProof_9 g r ℝ}
+    {c : subalgebraInProof_3 r ℝ} (cs : c.IsSymm) (A : AdImpl ρ ℝ (mulMembership γ b c) a) (h : ComplexStructureMatches ρ T μ) {τ : Pt g} (t : τ ∈ pNeEval g) (e : ofRealIdentity τ = γ * ofRealIdentity (rankLeMinpoly T) * γ⁻¹) :
+    ComplexStructureMatches ρ (mvPolynomialEqAeval τ (γ * morGt T + b) (ssImpl T + matrixInProof_12 (c + (2 : ℝ)⁻¹ • bkImpl b (γ * morGt T)))) (a.map ofReal *ᵥ μ) := by
+  obtain ⟨m, x, y⟩ := (iffComplexStructureMatchesSmul M1Impl NumberFieldValuationCondition).1 h
   obtain ⟨m', p1, p2, p3Impl, -⟩ := (M3Impl g r).2.1 τ t (γ * morGt T + b) _ (((M3Impl g r).1 T m).2.1.add
     ((cs.add (((M1Impl g r).1 ℝ 0 0 0 0 0 b (γ * morGt T) 0 0).2.2.2.1.smul (2 : ℝ)⁻¹)).map ofReal))
   have k := (((M2 g r).1 ℝ).2.2 γ s b c).2.2
   have w : γ * (ofRealIdentity (rankLeMinpoly T) * morGt T) = ofRealIdentity τ * (γ * morGt T) := by
     rw [e, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc γ⁻¹, i2Impl s, Matrix.one_mul]
-  refine (iffRelativeInequalityAtSmul M1Impl NumberFieldValuationCondition).2 ⟨m', overEqLift A.1 ?_, overEqLift A.1 ?_⟩
+  refine (iffComplexStructureMatchesSmul M1Impl NumberFieldValuationCondition).2 ⟨m', overEqLift A.1 ?_, overEqLift A.1 ?_⟩
   · erw [p1, p2, p3Impl]
     rw [ofRealIdentity_39, A.2.2, x, subringSubalgebra_5, k _ _ _ _ ((l g).1 (rankLeMinpoly T) m.2).2.1, subringSubalgebra_5, ← e, ← mulIdentity_177 s (morGt T), Matrix.mul_neg, w, transposeNegMatrixEq]
     congr 2
@@ -104,22 +104,22 @@ theorem valuationStrictBound (l : coefficientNormImpl) (M1Impl : SubringSubalgeb
         ext; simp [-ofReal_add], show bkImpl b (γ * 0 * γ⁻¹ * b) = 0 by simp [bkImpl]]
       module
 
-theorem injColIdentity (l : coefficientNormImpl) (M1Impl : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition)
+theorem injColIdentity (l : ComplexStructureFacts) (M1Impl : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition)
     (ce : ∀ g (X : matrixSymplecticGroup g ℝ), X * X = -1 → (-(J (Fin g) ℝ * X)).PosDef → ∃ τ ∈ pNeEval g, ofRealIdentity τ = X) (toAffinePoint : PrimeMatrixCondition) (pts : FamIsAlgClosedCondition) : ValuationSubringMvPolynomial_6 := by
   intro n g r 𝔲 D ρ T₀ μ₀ P h₀
   obtain ⟨inj, mulMemLinearMap, colIdentity, -, -, g2⟩ := toAffinePoint n g r 𝔲 D ρ P ℝ
-  have zilberPinkConjectureEqToL := (pts n g r 𝔲 D ρ T₀ μ₀ P h₀).2
+  have argumentInProof_167 := (pts n g r 𝔲 D ρ T₀ μ₀ P h₀).2
   have keep : ∀ p a, AdImpl ρ ℝ p a → ∀ μ ∈ hermitianDomain D μ₀, a.map ofReal *ᵥ μ ∈ hermitianDomain D μ₀ := fun p a A μ m => by
     obtain ⟨γ, s, b, c, cs, rfl⟩ := (((M2 g r).1 ℝ).1 p).1 ⟨A.1, A.2.1⟩
-    obtain ⟨T, h⟩ := (zilberPinkConjectureEqToL μ).1 m
+    obtain ⟨T, h⟩ := (argumentInProof_167 μ).1 m
     obtain ⟨q1Impl, -, q2Impl, -⟩ := (l g).1 (rankLeMinpoly T) h.1.2
     obtain ⟨τ, t, e⟩ := ce g (γ * ofRealIdentity (rankLeMinpoly T) * γ⁻¹) (by
       linear_combination (norm := noncomm_ring) γ * ofRealIdentity (rankLeMinpoly T) * i2Impl s * ofRealIdentity (rankLeMinpoly T) * γ⁻¹ + γ * q1Impl * γ⁻¹ - i1Impl s) (by
       have := q2Impl.conjTranspose_mul_mul_same (B := γ⁻¹) (mulVec_injective_iff_isUnit.2 (.of_mul_eq_one _ (i2Impl s)))
       rwa [conjTranspose_eq_transpose_of_trivial, SiegelModularVarieties.matrixInProof_17, mul_neg, neg_mul, ← mul_assoc, ← symInProof s, mul_assoc (J _ _), mul_assoc (J _ _)] at this)
-    exact (zilberPinkConjectureEqToL _).2 ⟨_, valuationStrictBound l M1Impl M2 M3Impl NumberFieldValuationCondition s cs A h t e⟩
-  have subMembership : ∀ T μ, RelativeInequalityAt ρ T μ → finrankLeMinpoly ρ ℝ (ad D.L ℝ (xiImpl μ) *ᵥ ofRealMulVec μ) = analyticAtIdentity 0 0 0 ((4 : ℝ) • (ssImpl T).map im) := fun T μ h => by
-    obtain ⟨m, x, y⟩ := (iffRelativeInequalityAtSmul M1Impl NumberFieldValuationCondition).1 h
+    exact (argumentInProof_167 _).2 ⟨_, valuationStrictBound l M1Impl M2 M3Impl NumberFieldValuationCondition s cs A h t e⟩
+  have subMembership : ∀ T μ, ComplexStructureMatches ρ T μ → finrankLeMinpoly ρ ℝ (ad D.L ℝ (xiImpl μ) *ᵥ ofRealMulVec μ) = analyticAtIdentity 0 0 0 ((4 : ℝ) • (ssImpl T).map im) := fun T μ h => by
+    obtain ⟨m, x, y⟩ := (iffComplexStructureMatchesSmul M1Impl NumberFieldValuationCondition).1 h
     rw [colIdentity, x, y, subringSubalgebra_5, subringInProof_86, ((M1Impl g r).1 ℝ _ _ 0 _ _ _ _ _ _).2.2.2.2 spanIdentity_13 ((l g).1 (rankLeMinpoly T) m.2).2.1, transposeNegMatrixEq]
     congr 1
     · simp

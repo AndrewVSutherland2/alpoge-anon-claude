@@ -2,7 +2,7 @@ module
 public import P.GaloisReductionEstimates.RationalPointHeights.ToNNRealIdeal
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -184,4 +184,4 @@ theorem unionEqNumberField (hc : 20 * c₁ + 1 ≤ c) :
         _ = w.m0 * (D.N₀ * D.u α) := by ring
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

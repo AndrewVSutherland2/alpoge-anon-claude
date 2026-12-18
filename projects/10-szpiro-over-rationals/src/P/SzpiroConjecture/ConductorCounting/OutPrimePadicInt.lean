@@ -116,8 +116,8 @@ private theorem zModLeOfDvd_2 (hp : 5 ≤ p) (V : WeierstrassCurve (ZMod p))
     field_simp
     ring
   have hc' : (C • V).c₄ = 0 := by rw [variableChange_c₄, hc, mul_zero]
-  have hValueNeZero_15 : (C • V).Δ = 0 := by rw [variableChange_Δ, hΔ, mul_zero]
-  obtain ⟨h₄, h₆⟩ := linearCombinationEq_2 h2 h3 hToZMod hFderiv hc' hValueNeZero_15
+  have argumentInProof_429 : (C • V).Δ = 0 := by rw [variableChange_Δ, hΔ, mul_zero]
+  obtain ⟨h₄, h₆⟩ := linearCombinationEq_2 h2 h3 hToZMod hFderiv hc' argumentInProof_429
   exact ⟨C, rfl, hToZMod, h₄, h₆, hFderiv⟩
 
 private theorem outPrime_43 (V : WeierstrassCurve (ZMod p)) (hc : V.c₄ = 0)

@@ -13,7 +13,7 @@ open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 
-theorem arithmeticEq_10 {F' : Type} [Field F'] (B : GaussianGeometry F') (g : subgroupEquiv) {S : B.M.Sub Unit}
+theorem arithmeticEq_10 {F' : Type} [Field F'] (B : GaussianGeometry F') (g : mixedRenamingGroup) {S : B.M.Sub Unit}
     (hS : (B.act.hom g).app Unit S = S) : B.actFiltration g (L2Filtration.ofLatticeElement S) = L2Filtration.ofLatticeElement S := by
   refine L2Filtration.ext (funext fun c => ?_)
   rw [GaussianGeometry.stepEqAct, L2Filtration.stepEqBot_2]

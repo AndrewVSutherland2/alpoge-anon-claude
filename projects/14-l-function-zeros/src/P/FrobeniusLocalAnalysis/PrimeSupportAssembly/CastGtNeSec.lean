@@ -27,7 +27,7 @@ theorem castGtNeSec (E : LocalResolutionData L) {m q : ℕ} [NeZero q] {a Θ : M
     ((E.ℛ.eqv (powDvdIdeal ha) ha.2.2.2.2) g X hX).symm
   have h2 : E.ℛ.fractionRingAlgebraMap Θ q (ArithmeticProofFramework.ResidueGeometry.moveVar g X) = g • E.ℛ.fractionRingAlgebraMap Θ q X :=
     ((E.ℛ.eqv (powDvdIdeal hΘ) hΘ.2.2.2.2) g X hX).symm
-  rw [h1, h2, ← ArithmeticProofFramework.ResidueGeometry.sMulCommClassGe, ArtinLSeries.LamDenseIsDenseLamData.artinLSeriesEq E.S, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq E.S]
+  rw [h1, h2, ← ArithmeticProofFramework.ResidueGeometry.sMulCommClassGe, ArtinLSeries.LamDenseIsDenseLamData.realizeCentered_equivariant E.S, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq E.S]
 
 end ArtinLSeries.MemSuppDivLeSelfTheory
 

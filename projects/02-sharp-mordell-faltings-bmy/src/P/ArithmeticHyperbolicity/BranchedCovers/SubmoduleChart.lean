@@ -11,7 +11,7 @@ import P.ArithmeticHyperbolicity.BranchedCovers.BoundOneLeAbs
 import P.ArithmeticHyperbolicity.BranchedCovers.ElimSubsetAdjoin
 import P.ArithmeticHyperbolicity.BranchedCovers.ContainsSpecialLinear
 import P.ArithmeticHyperbolicity.BranchedCovers.MatrixCondition
-import P.ArithmeticHyperbolicity.BranchedCovers.QualitativeNaturalAbc
+import P.ArithmeticHyperbolicity.BranchedCovers.AdjoinPointsIsEmbeddingRangeEqPts
 import P.ArithmeticHyperbolicity.BranchedCovers.HrangeHdisc
 import P.ArithmeticHyperbolicity.BranchedCovers.MvPolynomialAeval
 import P.ArithmeticHyperbolicity.BranchedCovers.HrangeSubalgebra
@@ -32,7 +32,7 @@ namespace Arithmetic.MilnorWood.CoversAndRothBounds
 theorem submoduleChart_3 (bGt : ModelCondition) (point : TopologicalSpaceCharpolyIdentity) (positive : PositivityImpl) : MvPolynomialHomogeneousIsData :=
   coverPoints isAlgebraicAdjoin
     charZeroCharZeroOfInjectiveAlgebra_6 logCondition_8 powIffMemABound finiteTypeSubalgebra idealSpan_15 opensAlgebraicGeometry
-    hcDerivationIdentity boundOneLeAbs elimSubsetAdjoin containsSpecialLinear_3 matrixCondition_40 qualitativeNaturalAbc hrangeHdisc
+    hcDerivationIdentity boundOneLeAbs elimSubsetAdjoin containsSpecialLinear_3 matrixCondition_40 adjoinPoints_isEmbedding_range_eq_pts hrangeHdisc
     mvPolynomialAeval_17 hrangeSubalgebra pointsHrange bGt_3 preMvPolynomial hSpaceHchart
     keyOpenPartialHomeomorph mvPolynomialAlgebraMap_4 bGtFderivCondition connectedSpaceInProof inlIdentityExpBound mvPolynomialIsHomogeneous_7
     formHeightCharZero_3 memClosureIffNhdsNotNonemptyIffEq (bGtHconn bGt) (bGtMod bGt) (bGtLoc bGt point) bGt

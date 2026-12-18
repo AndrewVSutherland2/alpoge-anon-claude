@@ -39,7 +39,7 @@ private theorem powBoundInProof_1817 {Z : ℝ} (hZImpl : 2 ≤ Z) (κ k : ℕ) :
     exact hZImpl
   nlinarith
 
-theorem zModIdentity_15 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem zModIdentity_15 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ)
       (q q' : ι → ℕ) [∀ z, NeZero (q z)] [∀ z, NeZero (q' z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z)),
       (Fintype.card ι : ℝ) ≤ E.Z ^ κ → UltrafilterTendstoTendstoCharZero E m r₁ r₂ F F' → primeAlgebraicNumbers E m r₁ r₂ t q → primeAlgebraicNumbers E m r₁ r₂ t q' →

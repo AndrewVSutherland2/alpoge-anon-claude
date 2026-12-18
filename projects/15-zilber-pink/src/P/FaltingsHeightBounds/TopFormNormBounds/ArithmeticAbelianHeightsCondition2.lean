@@ -34,7 +34,7 @@ private theorem valuationLtOne_38 (O : ValuationSubring K) {x : K} (hx : x ≠ 0
 
 private theorem oMembership_58 (O : ValuationSubring K) {l k : ℕ} (hl : l.Prime)
     (relfinrankInProof_2 : (l : K)⁻¹ ∉ O) (hk : ¬ l ∣ k) : (k : K)⁻¹ ∈ O := by
-  have hAlgebraMapNeZero : (l : K) ≠ 0 := by
+  have argumentInProof_405 : (l : K) ≠ 0 := by
     rintro h
     rw [h, inv_zero] at relfinrankInProof_2
     exact relfinrankInProof_2 O.zero_mem
@@ -43,7 +43,7 @@ private theorem oMembership_58 (O : ValuationSubring K) {l k : ℕ} (hl : l.Prim
     rintro h
     rw [h, inv_zero] at hValuationIdentity_9
     exact hValuationIdentity_9 O.zero_mem
-  have hvl := valuationLtOne_38 O hAlgebraMapNeZero relfinrankInProof_2
+  have hvl := valuationLtOne_38 O argumentInProof_405 relfinrankInProof_2
   have zMod_270 := valuationLtOne_38 O hk0Impl hValuationIdentity_9
   have hcop : IsCoprime (k : ℤ) (l : ℤ) := by
     rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_natCast_natCast]

@@ -39,7 +39,7 @@ theorem countsFiveExponentials_4 (k : DualDualConditionExpansionData) (count : I
               l g hl K hK).trans
         (CountingFieldsBounds.powBoundInProof_156 (twoPos_3.2 d l g) (abs_nonneg _) _)⟩
 
-theorem countsFiveExponentials (k : DualDualConditionExpansionData) (s : BirationalData) (submoduleLeSum : NumberFieldAbc.FinalStage.NumberFieldRelativeInequalityAt) :
+theorem countsFiveExponentials (k : DualDualConditionExpansionData) (s : BirationalData) (submoduleLeSum : NumberFieldAbc.FinalStage.ExplicitVanishingPolynomial) :
     CountsFiveExponentials :=
   have clusterInProof := s.clusterInProof k.bGt k.short
       (s.frames s.cut (s.step s.matrixCard (s.mvPolynomialInProof_4 k.idealNeZero) k.mono s.height submoduleLeSum))

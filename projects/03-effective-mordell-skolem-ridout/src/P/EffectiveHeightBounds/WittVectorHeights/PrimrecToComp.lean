@@ -426,7 +426,7 @@ private lemma logBound_695 {g e d k C₀ N c : ℕ} (hg : g ≤ N) (he : e ≤ N
   have hValueEqZero_15 : (k : ℝ) ≤ N := by exact_mod_cast hk
   have hLogHeight_7 : (C₀ : ℝ) ≤ N := by exact_mod_cast hC₀
   have hLogNonneg : 0 ≤ Real.log ((d : ℝ) + 1) := Real.log_nonneg (by linarith [d.cast_nonneg (α := ℝ)])
-  have differentiableOnEqExp : Real.log ((d : ℝ) + 1) ≤ N := (logLeD d).trans hdR
+  have argumentInProof_397 : Real.log ((d : ℝ) + 1) ≤ N := (logLeD d).trans hdR
   have hB : logInProof_82 d (max (c : ℝ) 0) ≤
       ((N : ℝ) + 1) * (N * (c + N) + N) + N * N := by
     rw [max_eq_left (Nat.cast_nonneg c)]

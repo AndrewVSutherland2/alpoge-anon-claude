@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.DerivationsAtValuations.RingsPatchesGlobalData
-import P.ShafarevichVarieties.DerivationsAtValuations.RelativeInequalityAt
+import P.ShafarevichVarieties.DerivationsAtValuations.HoldsOnBoundedSpecializations
 
 set_option autoImplicit false
 namespace ProjectiveVarieties

@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialConditionCondition
+public import P.AbcPolynomialMethod.DerivativeIdealElimination.PairDep
 
 @[expose] public section
 
@@ -456,7 +456,7 @@ theorem resultantLeLog {d : ℕ} {F : MvPolynomial (Fin 2) ℤ} {P : (MvPolynomi
     (hc : (resultant P (derivative P) d (d - 1)).coeff m0 ≠ 0) :
     intLogHeight (optionEquivLeftEqAeval_2 F 1 0 * (resultant P (derivative P) d (d - 1)).coeff m0) ≤
       (2 * (d : ℝ)) ^ 3 * (1 + Real.log (IsOpenIsConnectedCondition F)) := by
-  have hMvPolynomialEqZero_2 : ∀ k : ℕ, (P.coeff k).IsWeightedHomogeneous (fun _ : Fin 1 => (1 : ℤ)) ((d : ℤ) - k) := by
+  have argumentInProof_415 : ∀ k : ℕ, (P.coeff k).IsWeightedHomogeneous (fun _ : Fin 1 => (1 : ℤ)) ((d : ℤ) - k) := by
     intro k; rw [← hP]; exact mvPolynomialGtSub hhom k
   generalize hf : P.map (MvPolynomial.eval fun _ : Fin 1 => (1 : ℤ)) = f
   have hcf : (resultant P (derivative P) d (d - 1)).coeff m0 = resultant f (derivative f) d (d - 1) := by
@@ -466,10 +466,10 @@ theorem resultantLeLog {d : ℕ} {F : MvPolynomial (Fin 2) ℤ} {P : (MvPolynomi
   have hd1Impl : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have hfB : ∀ k, |((f.coeff k : ℤ) : ℝ)| ≤ IsOpenIsConnectedCondition F := by
     intro k
-    obtain ⟨m, hm, -⟩ := mIdentity_5 (P.coeff k) _ (hMvPolynomialEqZero_2 k)
+    obtain ⟨m, hm, -⟩ := mIdentity_5 (P.coeff k) _ (argumentInProof_415 k)
     rw [← hf, coeff_map, hm, ← hP, MvPolynomial.finSuccEquiv_coeff_coeff]
     exact coeffBound_2 F _
-  have rEqZero : ∀ k, d < k → f.coeff k = 0 := by
+  have argumentInProof_438 : ∀ k, d < k → f.coeff k = 0 := by
     intro k hk
     rw [← hf, coeff_map, ← hP, mvPolynomialEqZero_12 hhom hk, map_zero]
   have hDerivativeEqBy_3 : ∀ k, |(((derivative f).coeff k : ℤ) : ℝ)| ≤ d * IsOpenIsConnectedCondition F := by
@@ -481,7 +481,7 @@ theorem resultantLeLog {d : ℕ} {F : MvPolynomial (Fin 2) ℤ} {P : (MvPolynomi
         rw [abs_of_nonneg (by positivity)]; exact_mod_cast hk
       calc _ ≤ IsOpenIsConnectedCondition F * d := mul_le_mul (hfB _) hk' (abs_nonneg _) hL0Impl
         _ = d * IsOpenIsConnectedCondition F := mul_comm _ _
-    · rw [rEqZero (k + 1) (by omega), Int.cast_zero, abs_zero, zero_mul]
+    · rw [argumentInProof_438 (k + 1) (by omega), Int.cast_zero, abs_zero, zero_mul]
       exact mul_nonneg (Nat.cast_nonneg _) hL0Impl
   have hres := resultantFactorial f (derivative f) d (d - 1) (mul_nonneg (Nat.cast_nonneg _) hL0Impl)
     (fun k => (hfB k).trans (le_mul_of_one_le_left hL0Impl hd1Impl)) hDerivativeEqBy_3
@@ -513,11 +513,11 @@ theorem mvPolynomialFinSuccEquiv_3 : MvPolynomialLogCondition_3 := by
   intro d F hd hF ha
   obtain ⟨hhom, hsq⟩ := hF
   obtain ⟨P, hP⟩ : ∃ P, MvPolynomial.finSuccEquiv ℤ 1 F = P := ⟨_, rfl⟩
-  have hMvPolynomialEqZero_2 : ∀ k : ℕ, (P.coeff k).IsWeightedHomogeneous (fun _ : Fin 1 => (1 : ℤ)) ((d : ℤ) - k) := by
+  have argumentInProof_415 : ∀ k : ℕ, (P.coeff k).IsWeightedHomogeneous (fun _ : Fin 1 => (1 : ℤ)) ((d : ℤ) - k) := by
     intro k; rw [← hP]; exact mvPolynomialGtSub hhom k
   have hr0 := resultantNeZero hhom hsq ha
   rw [hP] at hr0
-  obtain ⟨m0, logHeightLeFinrank, huniq⟩ := m0Identity hMvPolynomialEqZero_2 d (d - 1)
+  obtain ⟨m0, logHeightLeFinrank, huniq⟩ := m0Identity argumentInProof_415 d (d - 1)
   have hc : (resultant P (derivative P) d (d - 1)).coeff m0 ≠ 0 := by
     obtain ⟨m, hm⟩ := MvPolynomial.ne_zero_iff.mp hr0
     rw [← huniq m hm]

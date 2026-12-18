@@ -13,7 +13,7 @@ variable {V : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Finty
 section posNode_2
 variable {P : Type}
 
-def posNode_2 (F : TensorValuation P) (ℓ : ℕ) (G : ℝ) (T : (∀ v, X v) → ℚ) (y : V → P) : ℝ := F.val (labelledTensor T y) - isAlgClosedIsLocalRing F ℓ G T y
+def posNode_2 (F : TensorValuation P) (ℓ : ℕ) (G : ℝ) (T : (∀ v, X v) → ℚ) (y : V → P) : ℝ := F.val (labelledTensor T y) - asymptoticSInfLog F ℓ G T y
 
 variable {F : TensorValuation P} {ℓ : ℕ} {G : ℝ} {y : V → P} (hℓ : ℓ.Prime) (hG : F.g y ≤ G) (hG0Impl : 0 < G)
   {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ}

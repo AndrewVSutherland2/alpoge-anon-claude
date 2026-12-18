@@ -79,7 +79,7 @@ def c (j : ℕ) : h.W.M.F := F.σ j • y
 
 def K (n : ℕ) : Finset MixedAlphabetIndex := (Finset.range n).biUnion F.J
 
-def P (n : ℕ) : h.W.M.F := ResidueGeometry.succBoxMem F.c n
+def P (n : ℕ) : h.W.M.F := ResidueGeometry.partialBoxSum F.c n
 
 def s (z : h.W.M.F) (n : ℕ) : h.W.M.F := F.P n ⊞₂ (n : ℝ≥0) • z
 
@@ -185,14 +185,14 @@ theorem mulGe {z : h.W.M.F} {r o : ℝ} (natAddInProof_5 : subringPadicAlgCl h r
     subringPadicAlgCl h (2 * r) (2 * o) (((n : ℝ≥0)⁻¹) • F.s z n) := by
   obtain ⟨y₀, hy₀, hdy⟩ := natAddInProof_5
   obtain ⟨z₀, hz₀, hDistStrictBound⟩ := toExtInProof_20
-  set Q : ℕ → h.W.M.F := ResidueGeometry.succBoxMem fun j => F.σ j • y₀ with hQ
+  set Q : ℕ → h.W.M.F := ResidueGeometry.partialBoxSum fun j => F.σ j • y₀ with hQ
   have hQR : ∀ k : ℕ, StepCondition (Q k) (k * r) := by
     intro k
     induction k with
     | zero =>
       have := hy₀.smul 0
       rw [RadialMetricAction.valueEqZero_3] at this
-      simpa [hQ, ResidueGeometry.succBoxMem] using this
+      simpa [hQ, ResidueGeometry.partialBoxSum] using this
     | succ k ih =>
       have hk : StepCondition (F.σ k • y₀) r := by
         rw [GaussianGeometry.arithmeticActionLeftMulMatrix]; exact IntegralNonposBasicTheory.stepCondition_9 h _ hy₀
@@ -202,7 +202,7 @@ theorem mulGe {z : h.W.M.F} {r o : ℝ} (natAddInProof_5 : subringPadicAlgCl h r
   have hNatDegreeLeN_2 : ∀ k : ℕ, dist (F.P k) (Q k) ≤ k * o := by
     intro k
     induction k with
-    | zero => simp [valueEqZero_37, hQ, ResidueGeometry.succBoxMem]
+    | zero => simp [valueEqZero_37, hQ, ResidueGeometry.partialBoxSum]
     | succ k ih =>
       calc dist (F.P (k + 1)) (Q (k + 1)) ≤ dist (F.P k) (Q k) + dist (F.c k) (F.σ k • y₀) :=
             distBound _ _ _ _

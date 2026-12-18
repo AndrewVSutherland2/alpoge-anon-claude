@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedLieSubalgebras.StarIdentity
+import P.MixedShimuraVarieties.MixedLieSubalgebras.LieDomain
 import P.MixedShimuraVarieties.MixedLieSubalgebras.ContainsSpecialLinearPolynomial
 import P.MixedShimuraVarieties.CutOutByForms.PtrHp
 import P.MixedShimuraVarieties.MixedLieSubalgebras.CanonicalHeights
@@ -11,16 +11,16 @@ open SiegelOptimalBounds (E Le)
 open MixedSiegelBounds.S (ad evalGtIdentity evalIdentity_4 finrankEqSubmodule)
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 
-theorem topEqLam {Q n n' n'' M i x r w e c K z N B : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl Q) (hn : n ≤ Q) (h1 : n' ≤ Q) (h2 : n'' ≤ Q) (hM : M ≤ Q) (hi : i ≤ Q)
+theorem topEqLam {Q n n' n'' M i x r w e c K z N B : ℕ} (hR : SiegelOptimalBounds.IsLarge Q) (hn : n ≤ Q) (h1 : n' ≤ Q) (h2 : n'' ≤ Q) (hM : M ≤ Q) (hi : i ≤ Q)
     (hr : r ≤ Q) (hx : x ≤ r * r + 1) (he : e ≤ Q) (hc : c ≤ Q) (hK : K ≤ Q) (hz : z ≤ i.factorial * (4 * M) ^ (x * i) * (M ^ n') ^ n')
     (hw : w ≤ Q * Q) (hB : B ≤ (N + 2) ^ ((2 + e) * ((n + n) * (n + n) * ((n + n) * (n + n))) + (2 * c + 2) * (n'' * n''))) :
     z * B + 1 ≤ (N + 2) ^ E 1 Q ∧ (w + 1) * (K * (i ^ x * (z * B))) + 1 ≤ (N + 2) ^ E 1 Q := by
   have A : ∀ {a}, a ≤ Q → Le 0 Q a := .subInProof_2
-  have n1 : Le 0 Q 1 := .ackBound
-  have n2Impl : Le 0 Q 2 := .ackBound
-  have powBoundInProof_3 : Le 0 Q 4 := .ackBound
+  have n1 : Le 0 Q 1 := .of_le_65536
+  have n2Impl : Le 0 Q 2 := .of_le_65536
+  have powBoundInProof_3 : Le 0 Q 4 := .of_le_65536
   have ofRealIdentity : Le 2 Q x := (ad (evalGtIdentity (A hr) (A hr)) n1).lamInProof_2 hx
-  have cg : Le 9 Q z := ((evalGtIdentity (evalGtIdentity (A hi).primrecGtFactorial (evalIdentity_4 (evalGtIdentity powBoundInProof_3 (A hM)) (evalGtIdentity ofRealIdentity (A hi)))) (evalIdentity_4 (evalIdentity_4 (A hM) (A h1)) (A h1))).lamInProof_2 hz).mono (by norm_num)
+  have cg : Le 9 Q z := ((evalGtIdentity (evalGtIdentity (A hi).factorial (evalIdentity_4 (evalGtIdentity powBoundInProof_3 (A hM)) (evalGtIdentity ofRealIdentity (A hi)))) (evalIdentity_4 (evalIdentity_4 (A hM) (A h1)) (A h1))).lamInProof_2 hz).mono (by norm_num)
   have c2 := ad (A hn) (A hn)
   have ce : Le 98 Q _ := (ad (evalGtIdentity (ad n2Impl (A he)) (evalGtIdentity (evalGtIdentity c2 c2) (evalGtIdentity c2 c2))) (evalGtIdentity (ad (evalGtIdentity n2Impl (A hc)) n2Impl) (evalGtIdentity (A h2) (A h2)))).mono (by norm_num)
   have fin : ∀ a, Le 98 Q a → a * B + 1 ≤ (N + 2) ^ E 1 Q := fun a h =>
@@ -42,7 +42,7 @@ theorem finsuppEqAdd_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCan
   dsimp only at finiteTypeEqSpec f1 f2 s1 s3Impl
   have hg := (idealIdentity g M addLePow_2).good
   obtain ⟨m1, prodEqMul⟩ := (idealIdentity g M addLePow_2).pure.1.1.le
-  have hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R := s1.1
+  have hR : SiegelOptimalBounds.IsLarge R := s1.1
   have intermediateFieldFrame : 65536 ≤ R := hR
   have g1 : g ≤ R := (Nat.le_add_right _ _).trans finiteTypeEqSpec.2
   have r1 : r ≤ R := (Nat.le_add_left _ _).trans finiteTypeEqSpec.2

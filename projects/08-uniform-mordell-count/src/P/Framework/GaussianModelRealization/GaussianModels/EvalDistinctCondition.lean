@@ -115,7 +115,7 @@ theorem matrixEqEvalDistinct_3 {U : ι → W.N.Sub Unit} (hU : ∀ i, EvalDistin
     rcases hU i with h | h | ⟨u, τ, hu, -, h, -⟩
     · refine ⟨_, 0, .inl rfl, ?_⟩
       rw [h]
-      exact (SubmoduleSystem.Sub.subEqBot_2 _).trans (le_bot_iff.1 (comapSubmoduleIff_3.2 (le_top.trans (comapSubmoduleEqTop _).ge))).symm
+      exact (SubmoduleSystem.Sub.subEqBot_2 _).trans (le_bot_iff.1 (comapIff_3.2 (le_top.trans (comapEqTop _).ge))).symm
     · exact ⟨_, _, .inl rfl, by rw [h, evalDistinctEqTop]⟩
     · exact ⟨u, _, hu, by rw [h]⟩
   choose a v ha hvImpl using this
@@ -129,7 +129,7 @@ theorem matrixIdentity_365 {K : κ → W.N.Sub Unit} (hK : ∀ k, EvalDistinctCo
     · exact ⟨_, _, .inl rfl, by rw [h, botIdentity_18]⟩
     · refine ⟨_, 0, .inl rfl, ?_⟩
       rw [h]
-      exact (subEqTop_2 _).trans (comapSubmoduleEqTop _).symm
+      exact (subEqTop_2 _).trans (comapEqTop _).symm
     · exact ⟨τ, _, hτ, by rw [h]⟩
   choose b v hb hvImpl using this
   exact ⟨b, v, hb, Finset.inf_congr rfl fun k _ => hvImpl k⟩

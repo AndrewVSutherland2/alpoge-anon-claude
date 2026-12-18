@@ -8,7 +8,7 @@ open Set Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData)
 open PointedCurveAlgebra (IsCompositumAlgebraMapCondition shift arithmeticInProof_45)
 
 private def subsetAdjoin {g : ℕ} (C : MvPolynomialPolynomialConstBallData ℂ g) (j : ℕ) : C.ring := ⟨C.f j, Algebra.subset_adjoin ⟨j, rfl⟩⟩

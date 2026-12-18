@@ -140,9 +140,9 @@ theorem powBoundInProof_233 {S G L l : ℝ} (c : ℕ) (hS : 40000 ≤ S) (hL2 : 
   have hL0Impl : 0 ≤ L := by linarith
   have hpowImpl : ∀ m ≤ c * c + 4 * c + 40, S ^ m ≤ l := fun m hm => (pow_le_pow_right₀ hS1 hm).trans hl
   have toBlocksInProof_2 : S ≤ l := by simpa using hpowImpl 1 (by omega)
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hL1Impl : 1 ≤ L ^ (c + 1) := one_le_pow₀ (by linarith)
-  have hKLeL : l ≤ l * L ^ (c + 1) := le_mul_of_one_le_right hAlgebraMapNeZero.le hL1Impl
+  have hKLeL : l ≤ l * L ^ (c + 1) := le_mul_of_one_le_right argumentInProof_405.le hL1Impl
   have hPowEqPowLePowRight_7 : L ^ (c + 1) ≤ S ^ (c + 1) := pow_le_pow_left₀ hL0Impl (by linarith) _
   have hS2 : (12800 : ℝ) ≤ S ^ 2 := by nlinarith
   have extraInProof : 12800 * L ^ (c + 1) ≤ l := by
@@ -155,7 +155,7 @@ theorem powBoundInProof_233 {S G L l : ℝ} (c : ℕ) (hS : 40000 ≤ S) (hL2 : 
       _ ≤ l := hpowImpl _ (by nlinarith)
   constructor
   · have h1 : 12800 * (l * L ^ (c + 1)) ≤ l * l := by
-      have := mul_le_mul_of_nonneg_left extraInProof hAlgebraMapNeZero.le
+      have := mul_le_mul_of_nonneg_left extraInProof argumentInProof_405.le
       linarith
     have h2 : l * l + l ≤ l ^ 4 := by
       have e : l ^ 4 = (l * l) * (l * l) := by ring
@@ -174,7 +174,7 @@ theorem powBoundInProof_233 {S G L l : ℝ} (c : ℕ) (hS : 40000 ≤ S) (hL2 : 
         _ ≤ L ^ (c * c + 3 * c + 39) := pow_le_pow_right₀ (by linarith) (by nlinarith)
     have h1 : (l * L ^ (c + 1)) * 16384 ≤ l * L ^ (c * c + 4 * c + 40) := by
       calc (l * L ^ (c + 1)) * 16384 = l * (L ^ (c + 1) * 16384) := by ring
-        _ ≤ l * L ^ (c * c + 4 * c + 40) := mul_le_mul_of_nonneg_left hLe hAlgebraMapNeZero.le
+        _ ≤ l * L ^ (c * c + 4 * c + 40) := mul_le_mul_of_nonneg_left hLe argumentInProof_405.le
     linarith
 
 theorem qNeLog {ω : TotalDegreeRegularCondition} {S L : ℝ} {Y q : ℕ} [NeZero q] (hS : 40000 ≤ S) (hL2 : 2 ≤ L)

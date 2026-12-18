@@ -190,7 +190,7 @@ private lemma isSymmOneSmul : (pNeEval g).Nonempty := by
   rw [this]
   exact PosDef.one
 
-theorem coefficientNormInProof_2 : coefficientNormImpl := fun _ =>
+theorem coefficientNormInProof_2 : ComplexStructureFacts := fun _ =>
   ⟨fun _ h => ⟨mulIdentity_1481 h, matrixTransposeNonsingInv h, matrixPosDef_15 h, matrixEqOne_102 h, iffIsUnitFromBlocks h⟩,
     injOnInProof_5, continuousOnInProof_13, isSymmOneSmul⟩
 

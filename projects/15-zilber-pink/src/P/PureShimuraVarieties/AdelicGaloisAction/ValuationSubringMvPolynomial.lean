@@ -3,8 +3,8 @@ import P.PureShimuraVarieties.AdelicGaloisAction.FractionRingAlgebraMap
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
-open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.BinaryPolynomialImpl.A Complex
+namespace PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3
+open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.MatrixLieAlgebras.A Complex
 open AdelicGaloisAction (subalgebraInProof_9 fromBlocksIdentity degreeOfEqMinpoly)
 section
 variable {n m : ℕ} {R R' : Type} [Field R] [CharZero R] [Field R'] [CharZero R'] {L : LieLattice n} {L' : LieLattice m}
@@ -131,4 +131,4 @@ theorem subringCoefficientNormMap (logLeNatAbs : EncArrCondition) (t1 : CoreCond
   refine (spanIdentity_17 mt).trans_le (Submodule.span_le.2 (Set.forall_mem_range.2 fun σ => ?_))
   exact (key _ (spanIdentity_17 mt ▸ Submodule.subset_span ⟨σ, rfl⟩) _ (tendstoGtAtTop σ)).symm.trans (this (spanIdentity_17 mt' ▸ Submodule.subset_span ⟨σ, rfl⟩))
 
-end PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
+end PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3

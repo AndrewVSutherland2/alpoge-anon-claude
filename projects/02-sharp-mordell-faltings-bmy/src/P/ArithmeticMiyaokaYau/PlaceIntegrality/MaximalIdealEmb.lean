@@ -36,7 +36,7 @@ theorem instConjActToConjAct {c ε L D natStarIdentityGt d a a0 H htbImpl V h ca
     nlinarith [mul_le_mul_of_nonneg_left this hE2Nonneg_2]
   have colIdentityMemValuationSubring : natStarIdentityGt * e2 * htbImpl ≤ natStarIdentityGt * e2 * (a0 * (H + 1)) :=
     mul_le_mul_of_nonneg_left hb (by positivity)
-  have BinaryPolynomialImpl : e2 * a0 * (natStarIdentityGt * H) ≤ e2 * a0 * (a * (L + D + 1)) :=
+  have argumentInProof_136 : e2 * a0 * (natStarIdentityGt * H) ≤ e2 * a0 * (a * (L + D + 1)) :=
     mul_le_mul_of_nonneg_left hQ (by positivity)
   have subIff : e2 * a0 * a * (L + D + 1) ≤ ε / 4 * (L + D + 1) :=
     mul_le_mul_of_nonneg_right hMulEqBy_154 hderivLift

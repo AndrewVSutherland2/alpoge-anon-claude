@@ -122,7 +122,7 @@ private theorem SubgroupRingAutCoverCoverData.InrInlCondition_4.exists_liftImpl 
 
 theorem SubgroupRingAutCoverCoverData.InrInlCondition_4.coverIdentity (h : Y.InrInlCondition_4 Y' d S) (hG : Y.ArithmeticAbelianHeightsCondition_4 Y' d S G) :
     ∃ U : V (Fin g) →ₗ[ℝ] V (Fin g), (∃ T : Matrix (Fin g) (Fin g) ℂ, ∀ a, mapsToIdentity Y'.cover.Ω (U a) = T *ᵥ mapsToIdentity Y.cover.Ω a) ∧
-      (∀ a, Y.cover.map a = 0 → Y'.cover.map (U a) = 0) ∧ Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G := by
+      (∀ a, Y.cover.map a = 0 → Y'.cover.map (U a) = 0) ∧ Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G := by
   obtain ⟨U, hU, k⟩ := h.exists_liftImpl hG
   have ker : ∀ a, Y.cover.map a = 0 → Y'.cover.map (U a) = 0 := fun a ha => by
     obtain ⟨c, hc⟩ := SubgroupRingAutCoverCoverData.coverIffValueIdentity.1 (ha.trans (map_zero _).symm)

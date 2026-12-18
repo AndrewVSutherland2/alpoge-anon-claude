@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-variable {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop} {D IsSymmSubCondition X : Type} [Fintype D] [Fintype IsSymmSubCondition] [Fintype X]
+variable {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop} {D IsSymmSubCondition X : Type} [Fintype D] [Fintype IsSymmSubCondition] [Fintype X]
 
 lemma cardIdentity_111 : card (FrameCondition D IsSymmSubCondition) = 2 * (card D * card D) + card IsSymmSubCondition := by simp
 

@@ -12,7 +12,7 @@ public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition13
 public import P.EffectiveVojtaInequality.UltrafilterFrames.HaveIPrime
 public import P.EffectiveFunctionFields.PlaceDeterminants.FinsetSumDerivationApply
 public import P.EffectiveFunctionFields.PlaceDeterminants.LiftCondition
-public import P.EffectiveVojtaInequality.IteratedDerivatives.ComapSubmoduleIdentity
+public import P.EffectiveVojtaInequality.IteratedDerivatives.UltraproductExistsAndPlaceSumLe
 
 @[expose] public section
 

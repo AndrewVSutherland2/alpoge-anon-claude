@@ -3,12 +3,12 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
 
-theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
+theorem arithmeticInProof_12 : DifferentialBasisDetHeightOfSteps := by
   intro tendstoGtCoeff sp en addBound_2 inrLeValuation K _ _ _ X s g L b hb hL
   refine ⟨fun hg h2 => (submoduleEqLinearMap sp X hg h2).1, fun f hf => ?_⟩
   obtain ⟨M, Q, hQ⟩ := en AlgebraicClosureCarrier K X s b hb L
@@ -22,4 +22,4 @@ theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
   simp only [inrLeValuation AlgebraicClosureCarrier K X s b hb L 1 M Q g f one_pos hL hQ (BijectiveOfRealCondition.zModIff hf)]
   exact h1 E T' hZImpl
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

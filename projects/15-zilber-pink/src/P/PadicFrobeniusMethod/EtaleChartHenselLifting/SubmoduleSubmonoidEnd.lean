@@ -1,7 +1,7 @@
 import P.PadicFrobeniusMethod.FormalEtaleness.MvPowerSeriesIsRegular
 import P.PadicFrobeniusMethod.FrobeniusDeformations.K1MemSetOf
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.LeJacobsonBotPad
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.ScalarColumnImage2
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.MulVecSingleEqSmulSingle
 
 set_option autoImplicit false
 noncomputable section

@@ -376,7 +376,7 @@ private theorem pderivEqAeval_3 {M : Type} [Field M] [CharZero M] (O : Valuation
     have h' := hQx
     rw [← sub_eq_zero.1 h, Function.update_eq_self] at h'
     exact elimInProof_170 h'
-  obtain ⟨l, hAlgebraMapNeZero, hl⟩ := valuationDistinct_5 O hq (aevalNeIdeal t i (rename f H)) (t i) (t i - x)
+  obtain ⟨l, argumentInProof_405, hl⟩ := valuationDistinct_5 O hq (aevalNeIdeal t i (rename f H)) (t i) (t i - x)
     (fun l => aeval t ((fun P => pderiv i P)^[l] (rename f H)))
     (fun l => by rw [polynomialEqPderiv_7, mvPolynomialIdentity_150, Function.update_eq_self]) hξ
     (by rw [sub_sub_cancel, mvPolynomialIdentity_150]; exact hQx) elimInProof_170
@@ -386,7 +386,7 @@ private theorem pderivEqAeval_3 {M : Type} [Field M] [CharZero M] (O : Valuation
   have hiterImpl : (fun P => pderiv i P)^[l] (rename f H) = rename f ((fun P => pderiv none P)^[l] H) :=
     pderivEqRename_4 hf none H l
   refine ⟨(fun P => pderiv i P)^[l] (rename f H), boundedDegreeGtPderiv (boundedDegreeRename f boundedDegree_138) i l,
-    fun j hij => ?_, hAlgebraMapNeZero, hξ, ?_⟩
+    fun j hij => ?_, argumentInProof_405, hξ, ?_⟩
   · rw [hiterImpl]
     exact pderivEqZero_3 f (fun o => (lt_of_le_of_lt (hrange o) hij).ne) _
   · beta_reduce at hl

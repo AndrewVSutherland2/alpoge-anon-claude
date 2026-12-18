@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.NumberFieldDescent.UncurryAck
-import P.TranscendenceValuations.NumberFieldDescent.RelativeInequalityAt
+import P.TranscendenceValuations.NumberFieldDescent.MemRationalImage
 set_option autoImplicit false
 
 namespace SmallPointsDescent.M.K

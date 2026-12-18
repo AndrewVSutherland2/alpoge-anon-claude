@@ -9,7 +9,7 @@ open scoped NNReal
 
 def FilterCondition_2 : Prop := ∀ m : ℕ, ∃ q : Fin m → ℝ≥0, (∀ i, q i ≠ 0) ∧ ∀ β : Fin m → ℤ, ∏ i, q i ^ β i = 1 → β = 0
 
-def FullImpl : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] [IsAlgClosed F] (m : ℕ) (x : Fin m → M)
+def AbhyankarEqualityCase : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] [IsAlgClosed F] (m : ℕ) (x : Fin m → M)
   (v : Valuation M ℝ≥0), Algebra.IsAlgebraic (adjoin F (range x)) M → SourceContDiffAtCondition F v → (∀ i, x i ≠ 0) →
     (∀ β : Fin m → ℤ, ∏ i, v (x i) ^ β i = 1 → β = 0) → (∀ u, v u = 1 → ∃ c, v (u - algebraMap F M c) < 1) ∧
       ∀ u, u ≠ 0 → ∃ (e : ℕ) (β : Fin m → ℤ), 0 < e ∧ v u ^ e = ∏ i, v (x i) ^ β i
@@ -35,7 +35,7 @@ def ConsCondition : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] (
 def CardSubmoduleCondition : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] (r : ℕ) (I : (Fin (r + 1) → Finset M) → ℕ),
   SubmoduleBddAboveCondition F I → ∀ X A B, AtTopDimCondition F X → MvPolynomialIsHomogeneousCondition_26 F (r + 1) X → AtTopDimCondition F A → AtTopDimCondition F B → ∀ θ : ℝ, 0 ≤ θ →
     θ < I (fun _ => A) - (r + 1) * (I (Fin.cons B fun _ => A) : ℝ) → ∀ n₀ : ℕ, ∃ n ≥ n₀,
-      n • (isAlgClosedIsLocalRing id A - isAlgClosedIsLocalRing id B) ∈ EffectiveFormImpl F ∧ ∃ A', AtTopDimCondition F A' ∧ n • (isAlgClosedIsLocalRing id A - isAlgClosedIsLocalRing id B) + isAlgClosedIsLocalRing id X - isAlgClosedIsLocalRing id A' ∈ EffectiveFormImpl F ∧
+      n • (isAlgClosedIsLocalRing id A - isAlgClosedIsLocalRing id B) ∈ effectiveDivisors F ∧ ∃ A', AtTopDimCondition F A' ∧ n • (isAlgClosedIsLocalRing id A - isAlgClosedIsLocalRing id B) + isAlgClosedIsLocalRing id X - isAlgClosedIsLocalRing id A' ∈ effectiveDivisors F ∧
         ∀ A'', AtTopDimCondition F A'' → isAlgClosedIsLocalRing id A'' = isAlgClosedIsLocalRing id A' → θ * n ^ (r + 1) ≤ I fun _ => A''
 
 def InterCondition_13 : Prop := ∀ (G : Type) [AddCommGroup G] (C SubringUnivCondition : Set G) (r : ℕ) (I : (Fin (r + 1) → G) → ℝ),
@@ -61,12 +61,12 @@ def SubalgebraValuationSubringCondition : Prop := ∀ (G : Type) [AddCommGroup G
   ∀ P ∈ C, ∀ N ∈ C, ∀ H ∈ C, ∀ ε : ℝ, 0 < ε → (∀ A ∈ C, ε * l A H ≤ l A P - l A N) → ∃ n : ℕ, n • (P - N) - H ∈ SubringUnivCondition
 
 def CharZeroIsAlgClosedCondition_9 : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] [CharZero F] [IsAlgClosed F] (r : ℕ)
-  (x : Fin (r + 1) → M), snocLast F x → ∃ l X, PairMemDomUpperData (Cone F (M := M)) (EffectiveFormImpl F) r l X ∧ ∀ φ ∈ Cone F (M := M),
+  (x : Fin (r + 1) → M), snocLast F x → ∃ l X, PairMemDomUpperData (Cone F (M := M)) (effectiveDivisors F) r l X ∧ ∀ φ ∈ Cone F (M := M),
     ∃ (η : Finset M → ℝ) (γ : ℝ), AlgebraMapCondition_22 F η ∧ 0 < γ ∧ ∀ B, AtTopDimCondition F B → l φ (isAlgClosedIsLocalRing id B) = γ * η B
 
 def ValuationBoundUltrafilterCarrier : Prop := ∀ (F M : Type) [Field F] [Field M] [Algebra F M] [CharZero F] [IsAlgClosed F],
   (⊤ : IntermediateField F M).FG → ∀ (P N H Z : Finset M) (ε : ℝ), 0 < ε → AtTopDimCondition F H →
-    (∀ η, AlgebraMapCondition_22 F η → ε * η H ≤ η P - η N) → ∃ n : ℕ, n • (isAlgClosedIsLocalRing id P - isAlgClosedIsLocalRing id N) - isAlgClosedIsLocalRing id Z ∈ EffectiveFormImpl F
+    (∀ η, AlgebraMapCondition_22 F η → ε * η H ≤ η P - η N) → ∃ n : ℕ, n • (isAlgClosedIsLocalRing id P - isAlgClosedIsLocalRing id N) - isAlgClosedIsLocalRing id Z ∈ effectiveDivisors F
 
 def LiftConditionCondition_21 : Prop := FormCondition
 def LiftConditionCondition_4 : Prop := PolyIsHomogeneousCondition
@@ -101,9 +101,9 @@ def CardCarrierIndepCondition : Prop := TranscendentalFinrankCondition → CardC
 def CardConditionCondition_7 : Prop := Indep → ValuationAlgebraicIndependent → IdealInrBoundCondition_2 → NumberFieldMvPolynomialCondition_9
 def GroundLiftCondition : Prop := ArithmeticCondition_315 → ArithmeticCondition_244 → Lift → Indep → EquivPermCondition_2 → SubmoduleCondition → NumberFieldMvPolynomialCondition_9 → DegSubSummableDegData
 def FilterConditionFullCondition_2 : Prop := FilterCondition_2
-def FullCondition_4 : Prop := FormCondition → FullImpl
+def FullCondition_4 : Prop := FormCondition → AbhyankarEqualityCase
 def GenusConditionCondition_2 : Prop := FormCondition → IterateClass
-def FilterConditionFullCondition : Prop := FormCondition → AlgebraicIndependentCondition_2 → MatrixIndepConditionFilterPrimesData → FilterCondition_2 → FullImpl → IterateClass → IsClosedIsOpenCondition
+def FilterConditionFullCondition : Prop := FormCondition → AlgebraicIndependentCondition_2 → MatrixIndepConditionFilterPrimesData → FilterCondition_2 → AbhyankarEqualityCase → IterateClass → IsClosedIsOpenCondition
 def FactorialConditionConsCondition : Prop := FactorialCondition_23
 def FactorialConditionConsCondition_2 : Prop := FactorialCondition_18
 def ConsConditionFactorialCondition : Prop := ConsCondition

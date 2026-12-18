@@ -80,7 +80,7 @@ theorem selGrp_3 (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringD
   replace withLpEqStar := fun a h => lieEvalIdentity ((withLpEqStar p e eg (by omega)).2 a h).1 q
   have p3Impl : 3 < p := by omega
   have hBsInProof := bs.2.2.2.1
-  have u : (isKillingDistinct D.L ℚ).det ≠ 0 := L.detNeZero D.mem
+  have u : (killingMatrix D.L ℚ).det ≠ 0 := L.detNeZero D.mem
   obtain ⟨s, z, h, j1Impl, j2Impl, nlImpl, e1, k1Impl, k2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt, -⟩ := xEqZero_19 u (withLpEqStar γ hBsInProof.1)
   obtain ⟨τ, hOneBound_28, bsInProof, hFderivIdentityIdentity⟩ := tau q h j1Impl
   obtain ⟨i1Impl, hPara⟩ := K.mulEqSubgroupZMod p3Impl (sub hOneBound_28)
@@ -172,7 +172,7 @@ theorem continuousAtGtOfReal {n : ℕ} {R : Type} [CommRing R] {g x : FlipCondit
   rw [← Matrix.coe_units_inv]
   exact h.units_inv_left
 
-theorem selPara (para : CommuteToSubringCondition) (depGtSubring : SubmoduleCondition_22) (grp : AddSubgroupMatrixCondition) (red : SubmoduleIsHomogeneousCondition) (natIdealIdentity : SubringFinrankIdentityCondition) (selGrp : RelativeInequalityAtSubringCondition) (rat : MvPolynomialAnalyticOnNhdCondition) (logPos_2 : CardNcardCondition_2) : IntermediateFieldMatrixCondition_2 :=
+theorem selPara (para : CommuteToSubringCondition) (depGtSubring : SubmoduleCondition_22) (grp : AddSubgroupMatrixCondition) (red : SubmoduleIsHomogeneousCondition) (natIdealIdentity : SubringFinrankIdentityCondition) (selGrp : PresentedInChartSubringCondition) (rat : MvPolynomialAnalyticOnNhdCondition) (logPos_2 : CardNcardCondition_2) : IntermediateFieldMatrixCondition_2 :=
     fun D C g selImpl => by
   obtain ⟨c0, -, para⟩ := para g.tosubmoduleInProof_7
   obtain ⟨c1, -, grp⟩ := grp D C g selImpl

@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -50,7 +50,7 @@ private theorem univFilter_67 {σ κ : Type} [Fintype σ] [Fintype κ] {Γ : σ 
       exact hd (fun h => hkk' (by rw [← hα, ← hα', h]))
   refine ⟨hL, fun c => ?_⟩
   have key := h1.2 c
-  have logHeightLeFinrank : Loc fun ω => ∀ k, X k ω = c k := (Loc.productSubmodules hL).comp (fun y : ∀ k, Δ k => ∀ k, y k = c k)
+  have logHeightLeFinrank : Loc fun ω => ∀ k, X k ω = c k := (Loc.pi hL).comp (fun y : ∀ k, Δ k => ∀ k, y k = c k)
   rw [show (fun ω => ∀ k, moveVar g (X k) ω = c k) = moveVar g (fun ω => ∀ k, X k ω = c k) from rfl,
     locIdentity_2 g logHeightLeFinrank] at key
   rw [key]
@@ -70,8 +70,8 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
   classical
   set V : MixedSampleSpace → Box Q := fun o => zMod_2 (B' o) (Z o) with hVdef
   have hV : IsUniformLocal V := FamilyOperations.comapGt (boxGtZMod (Q := Q) (N := N)) _ hBZ
-  have hS : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (V o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hV
-  set elimInProof_4 : ∀ α, MixedSampleSpace → ZMod (Q α) := fun α o => e.mvPolynomialDvdAeval u (V o) α with hXs
+  have hS : IsUniformLocal fun o => e.boxShearEquiv u (V o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hV
+  set elimInProof_4 : ∀ α, MixedSampleSpace → ZMod (Q α) := fun α o => e.boxShearEquiv u (V o) α with hXs
   have hValuationIdentityEqInr_3 := iffCardSubmoduleIndep.1 (show IsUniformLocal fun ω α => elimInProof_4 α ω from hS)
   set x : σ → w.A.M.F := fun α => (J α).Y (elimInProof_4 α) with hxdef
   have hxNImpl : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (elimInProof_4 α) (x α) := fun α =>
@@ -122,7 +122,7 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
     | inr i =>
       show (B' ω (e (Sum.inr i)), Z ω (e (Sum.inr i))) = (B' ω' (e (Sum.inr i)), Z ω' (e (Sum.inr i)))
       rw [h.1, h.2]
-  have hLocIdentity_75 : ∀ k, Loc (submoduleExpIdentity_31 k) := fun k => hLoc.rootSharpMordellConjecture (hByIdentity_777 k)
+  have hLocIdentity_75 : ∀ k, Loc (submoduleExpIdentity_31 k) := fun k => hLoc.of_isDeterminedBy (hByIdentity_777 k)
   have hBoundedDegreeIdentity : MutuallyIndependent submoduleExpIdentity_31 := by
     refine univFilter_67 hY (fun α => (e.symm α).elim (fun t => Sum.inl t.1) Sum.inr) submoduleExpIdentity_31 hLocIdentity_75 ?_
     intro k ω ω' h
@@ -151,7 +151,7 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
       have h' : (B' ω (e (Sum.inr i)), Z ω (e (Sum.inr i))) = (B' ω' (e (Sum.inr i)), Z ω' (e (Sum.inr i))) := h
       exact congrArg Prod.fst h'
   have topInProof_63 : MutuallyIndependent evalFinrankIdentity := LocSubmoduleCondition.locLoc hBoundedDegreeIdentity hByIdentity_773
-  have hLocIdentity_51 : ∀ k, Loc (evalFinrankIdentity k) := fun k => (hLocIdentity_75 k).rootSharpMordellConjecture (hByIdentity_773 k)
+  have hLocIdentity_51 : ∀ k, Loc (evalFinrankIdentity k) := fun k => (hLocIdentity_75 k).of_isDeterminedBy (hByIdentity_773 k)
   have distCone : entropyFiltration w.A.toGaussianGeometry B' = boxSum Finset.univ fun k => entropyFiltration w.A.toGaussianGeometry (evalFinrankIdentity k) := by
     rw [ZeroFreeHalfPlane.spanIdentity_11 w.A topInProof_63 hLocIdentity_51]
     refine leAntisymmSetoidBoundEq (fun ω ω' h => ?_) (fun ω ω' h => ?_)
@@ -165,15 +165,15 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
       cases k with
       | inl π => exact funext fun i => congrFun h _
       | inr i => exact congrFun h _
-  have hLogLeT_4 : ∀ π, ¬ e.LimitsPullbackCondition (e.lo π) := by
+  have hLogLeT_4 : ∀ π, ¬ e.IsUpperCoordinate (e.lo π) := by
     rintro π ⟨π', h⟩
     have := e.injective h
     simp at this
-  have hInrEqBy_6 : ∀ i, ¬ e.LimitsPullbackCondition (e (Sum.inr i)) := by
+  have hInrEqBy_6 : ∀ i, ¬ e.IsUpperCoordinate (e (Sum.inr i)) := by
     rintro i ⟨π', h⟩
     have := e.injective h
     simp at this
-  have hHcpos : ¬ BoxDepthTheory.emptyInProof.LimitsPullbackCondition (1 : Fin 2) := by
+  have hHcpos : ¬ BoxDepthTheory.emptyInProof.IsUpperCoordinate (1 : Fin 2) := by
     rintro ⟨π, h⟩
     cases π
     exact absurd h (by decide)

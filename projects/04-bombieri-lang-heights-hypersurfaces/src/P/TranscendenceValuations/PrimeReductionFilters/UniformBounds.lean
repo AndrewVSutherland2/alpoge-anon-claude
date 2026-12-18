@@ -4,7 +4,7 @@ import P.TranscendenceValuations.ResidueMaps.IndFinBasis
 import P.TranscendenceValuations.PrimeReductionFilters.ValRevRev
 import P.TranscendenceValuations.DerivativeValuationBounds.UniformBounds2
 import P.TranscendenceValuations.DerivativeValuationBounds.LeMulOfOneLeRightVars
-import P.TranscendenceValuations.PrimeReductionFilters.ProveClosedDistanceConstraints
+import P.TranscendenceValuations.PrimeReductionFilters.EventuallyMemClosureImage
 import P.TranscendenceValuations.DerivativeValuationBounds.VsIsIntegralCoeffOfDvd2
 
 set_option autoImplicit false

@@ -24,7 +24,7 @@ def CharZeroRelCondition_2 : Prop := CharZeroRelCondition → ∀ (K : Type) [Fi
         {map (Int.castRingHom ℚ) (rename b Δ)} ∪
         {p | ∃ (B : Finset (Fin N)) (e : B → ℕ), B.card + (n + 2) = N ∧ p = map (Int.castRingHom ℚ) (adjugateEqPerm rel B e)})
 
-def ValuationConditionMvPolynomial : Prop := ∀ G, ValuationCondition G → EffectiveAlgebra.CharZeroIntermediateFieldCondition_2 G → ∀ (g N m : ℕ) (κ : Type) [Fintype κ]
+def ValuationConditionMvPolynomial : Prop := ∀ G, IsGrowthFunction G → EffectiveAlgebra.CharZeroIntermediateFieldCondition_2 G → ∀ (g N m : ℕ) (κ : Type) [Fintype κ]
   (f : κ → MvPolynomial (Fin N) ℤ) (b : Fin m → Fin N), N + m + card κ ≤ g → (∀ j, Bounded g (f j)) →
   (∃ r : MvPolynomial (Fin m) ℚ, r ≠ 0 ∧ rename b r ∈ EffectiveAlgebra.idealMvPolynomial_13 ℚ f) →
     ∃ r : MvPolynomial (Fin m) ℤ, r ≠ 0 ∧ Bounded (G^[9] g) r ∧ rename b r ∈ Ideal.span (Set.range f)

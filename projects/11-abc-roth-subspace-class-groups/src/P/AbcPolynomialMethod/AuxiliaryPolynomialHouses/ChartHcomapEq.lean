@@ -25,7 +25,7 @@ private theorem existsPrimeCharP (naturalInProof_51 : PrimeCharPCondition_106) {
     Nat.sub_add_cancel (Nat.mul_pos (pow_pos (by omega) 2) (by unfold kappa6; omega))
   have hAlgebraMapIdentity_10 : (16 : ℝ) ≤ explicitBounds_73 N t := by exact_mod_cast hX
   have hx : (0 : ℝ) < 1 - 1 / explicitBounds_73 N t := sub_pos.2 ((div_lt_one (by linarith)).2 (by linarith))
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ kappa9 N q t := Nat.cast_nonneg _
+  have argumentInProof_405 : (0 : ℝ) ≤ kappa9 N q t := Nat.cast_nonneg _
   obtain ⟨θ, hθ⟩ : ∃ θ : ℝ, (explicitBounds_10 N q t + 1) * (1 - 1 / explicitBounds_73 N t) * θ =
       (kappa9 N q t + 1) * explicitBounds_8 N q d t :=
     ⟨_, mul_div_cancel₀ _ (by positivity)⟩
@@ -39,7 +39,7 @@ private theorem existsPrimeCharP (naturalInProof_51 : PrimeCharPCondition_106) {
     calc _ ≤ (explicitBounds_10 N q t + 1 : ℝ) * 1 * ((4 * explicitBounds_10 N q t + 4) * (matrixZModEqProd N q t + 1)) :=
           mul_le_mul (mul_le_mul_of_nonneg_left (sub_le_self _ (by positivity)) (by positivity))
             (by nlinarith only [h₁, hm0, hr0]) (by positivity) (by positivity)
-      _ ≤ _ := by rw [hθ]; linarith only [mul_nonneg hAlgebraMapNeZero hT0Impl, hTm]
+      _ ≤ _ := by rw [hθ]; linarith only [mul_nonneg argumentInProof_405 hT0Impl, hTm]
   obtain ⟨P₀, γ, h₀, h₁, h₂, h₃⟩ := naturalInProof_51 p K N q (kappa6 N q) (explicitBounds_73 N t) (explicitBounds_10 N q t) θ subringMvPolynomial_2
       (by omega) hb hX hm hSumEqBy_6
   refine ⟨P₀, γ, h₀, h₁, h₂.trans (le_of_mul_le_mul_left ?_ hx), hθ ▸ h₃⟩
@@ -68,7 +68,7 @@ theorem chartHcomapEq : ExplicitBoundsCondition_30 := by
   intro naturalInProof_51 chartImpl hcomapEq hprimInProof_4 integerInProof_17 modelCondition_11 hDiv
   intro N q d t u hN hd p _ hp R _ σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ hjj hj hM hOneBound_23 hdetImpl c h' hc hh'
   classical
-  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, hOnePointDistinct_2, finrankEqProd, hNormAddLe⟩ := arithmeticRothBound (N := N) (q := q) (d := d) (t := t)
+  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, hOnePointDistinct_2, finrankEqProd, hNormAddLe⟩ := kappa22_bounds (N := N) (q := q) (d := d) (t := t)
       (u := u) hN hd
   have hT0Impl : (0 : ℝ) ≤ explicitBounds_8 N q d t := Nat.cast_nonneg _
   have hAddEqUnfold : (4 * explicitBounds_10 N q t + 4) * (explicitBounds_10 N q t + 1) * (matrixZModEqProd N q t + 1) ≤ explicitBounds_8 N q d t := by

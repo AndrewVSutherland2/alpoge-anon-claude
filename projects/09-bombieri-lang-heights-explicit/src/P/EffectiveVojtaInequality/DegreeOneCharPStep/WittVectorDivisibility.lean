@@ -1,5 +1,5 @@
 import P.EffectiveVojtaInequality.DegreeOneTransfer.EffectiveFormLiftCondition
-import P.EffectiveVojtaInequality.DegreeOneCharPStep.DerivIdealSheafIteratePowLe
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.IterateAndPolynomialSizeBounds
 import P.EffectiveVojtaInequality.DegreeOneTransfer.Arithmetic
 import P.EffectiveVojtaInequality.DegreeOneTransfer.HeightOneSpectrumEqFilter
 
@@ -16,7 +16,7 @@ private theorem arithmeticInProof_161 {σ F : Type} [Field F] [NumberField F] {�
   exact ⟨H, h0, hh, fun a => (hc a).trans hR, he⟩
 
 set_option maxHeartbeats 700000 in
-theorem wittVectorDivisibility_2 (finrankCastPos : NumberFieldIdealCondition) {G : ℕ → ℕ} (hG : ValuationCondition G)
+theorem wittVectorDivisibility_2 (finrankCastPos : NumberFieldIdealCondition) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (wide : CardNumberFieldCondition_10 G) (algebra : PrimeDenCondition G) (short : CardNumberFieldCondition_4 G)
     (bound : MvPolynomialBoundedDegreeCondition_2 G) {γ α β σ : Type} [Finite γ] [Fintype α] [Fintype β]
     [Finite σ] [DecidableEq σ] (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPolynomial (γ ⊕ α) ℤ)

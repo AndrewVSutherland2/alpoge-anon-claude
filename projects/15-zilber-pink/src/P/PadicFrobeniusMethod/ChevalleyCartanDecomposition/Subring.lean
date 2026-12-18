@@ -25,8 +25,8 @@ theorem subringMembership_26 (e : ∀ i ∈ S, ∀ j ∈ S', i + j ∈ S'') (hy 
     show ad H.L K h *ᵥ ad H.L K y *ᵥ v = _ • ad H.L K y *ᵥ v
     rw [Int.cast_add, add_smul, this, sub_add_cancel])) hy hvImpl
 variable [CharZero K]
-theorem valueEqZero_835 (e : ∀ i ∈ S, ∀ j ∈ S', i + j ≠ 0) (hy : y ∈ subringInProof_10 H h S) (hvImpl : v ∈ subringInProof_10 H h S') : y ⬝ᵥ isKillingDistinct H.L K *ᵥ v = 0 :=
-  (toLinearMap₂'_apply' _ y v).symm.trans (evalIdentity_187 (toLinearMap₂' K (isKillingDistinct H.L K)) (W := ⊥) (fun i a j b y v c d => by
+theorem valueEqZero_835 (e : ∀ i ∈ S, ∀ j ∈ S', i + j ≠ 0) (hy : y ∈ subringInProof_10 H h S) (hvImpl : v ∈ subringInProof_10 H h S') : y ⬝ᵥ killingMatrix H.L K *ᵥ v = 0 :=
+  (toLinearMap₂'_apply' _ y v).symm.trans (evalIdentity_187 (toLinearMap₂' K (killingMatrix H.L K)) (W := ⊥) (fun i a j b y v c d => by
     have := vecMulTransposeDotProductMulVecEq (L := H.L) h y v
     rw [c, d, mulVec_smul, smul_dotProduct, dotProduct_smul, eq_neg_iff_add_eq_zero, ← add_smul, ← Int.cast_add] at this
     exact (toLinearMap₂'_apply' _ y v).trans ((smul_eq_zero.1 this).resolve_left (Int.cast_ne_zero.2 (e i a j b)))) hy hvImpl)

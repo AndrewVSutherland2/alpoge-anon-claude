@@ -112,7 +112,7 @@ theorem nodeBound [Nonempty V] {T : FamImpl B Z W V X} (h0 : T ≠ 0) (y : V →
         n * s + ∑ b, r b * Real.log (ArithmeticActionDenCondition b).card := fun n M _ ArithmeticActionDenCondition hM => by
     rw [← pow, ← famEqAdd ψ (valueNeZero_8 h0 n) (labNeZero node hM)]
     exact (valueNonnegLe ψ (labNode ..)).trans (hb _ ⟨n, M, _, ArithmeticActionDenCondition, hM, rfl⟩ (ne n hM))
-  refine ⟨ψ.comapSubmodule Sum.inl, hψ, ?_, fun b => ?_⟩
+  refine ⟨ψ.comap Sum.inl, hψ, ?_, fun b => ?_⟩
   · have := val 1 (ArithmeticActionDenCondition := fun _ => (univ : Finset Unit)) fun _ => univ_nonempty
     have h1 := valueNonneg_3 ψ (lab node fun _ => (univ : Finset Unit)) (Sum.inl ∘ pos)
     simp only [Nat.cast_one, one_mul, card_univ, Fintype.card_unique, Real.log_one, mul_zero, sum_const_zero,

@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
 public import P.FrobeniusLocalAnalysis.MixedRadixResidues.PowEqLog
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixEqZero
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.IsUniformLocalOfPi
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ZModLePow
 public import P.FrobeniusLocalAnalysis.MixedRadixResidues.ExistsLocalResolutionDataTop
 public import P.FrobeniusLocalAnalysis.MixedRadixResidues.ValNatCastModEqOfLt
@@ -140,16 +140,16 @@ theorem localResolutionDataMatrix_8 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : Lo
   obtain ⟨hIndepIffIdentity, hToExtEqBy, -, -⟩ := IsGaloisNeZeroTheory_3.neZeroPowNeZeroGt E G r ratFuncSubmodule_2 D H hRLePow (fun _ => hD3EqAdd) hDetEqMatrix hIndepIffIdentity_14
   have hnW : radius (E.S.polynomialIdentity (E.spanUniv c q' W)) ≤ E.Z ^ (κ + 1) := by
     rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes (S := E.S)]
-    exact hN E primesInProof_23 m c q' W hcard hFc (HfHyTheory.artinLSeriesLocalResolutionData_4 hW)
+    exact hN E primesInProof_23 m c q' W hcard hFc (HfHyTheory.isUniformLocal_of_pi hW)
   have hNLeX : radius (E.S.polynomialIdentity (E.spanUniv (fun _ => s) q X)) ≤ E.Z ^ (κ + 1) := by
     rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes (S := E.S)]
-    exact hN E primesInProof_23 m (fun _ => s) q X hcard hFs (HfHyTheory.artinLSeriesLocalResolutionData_4 hX)
+    exact hN E primesInProof_23 m (fun _ => s) q X hcard hFs (HfHyTheory.isUniformLocal_of_pi hX)
   have hnα : radius (E.S.polynomialIdentity (E.spanUniv a (fun _ => IsGaloisNeZeroTheory_3.topInProof_23 E 2) (fun i => IsGaloisNeZeroTheory_3.computableGtSub (ratFuncSubmodule_2 i) (D i)) ⊞₂
       E.spanUniv (fun _ => s) (fun _ => IsGaloisNeZeroTheory_3.topInProof_23 E 3) D)) ≤ 2 * E.Z ^ (κ + 1) := by
     rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes (S := E.S)]
     refine (ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.addBound_19 (h := E.w.toSubmoduleMaskElimMaskData) _ _).trans ?_
     have h1 := hN E primesInProof_23 m a (fun _ => IsGaloisNeZeroTheory_3.topInProof_23 E 2) (fun i => IsGaloisNeZeroTheory_3.computableGtSub (ratFuncSubmodule_2 i) (D i)) hcard hTopIdentity_37 hIndepIffIdentity
-    have h2 := hN E primesInProof_23 m (fun _ => s) (fun _ => IsGaloisNeZeroTheory_3.topInProof_23 E 3) D hcard hTopEqFrame (HfHyTheory.artinLSeriesLocalResolutionData_4 hD)
+    have h2 := hN E primesInProof_23 m (fun _ => s) (fun _ => IsGaloisNeZeroTheory_3.topInProof_23 E 3) D hcard hTopEqFrame (HfHyTheory.isUniformLocal_of_pi hD)
     linarith
   have hFinrankBoundIdentity_4 : ∀ i, eventProbability (fun ω => E.finrankBound r (X i) ω ≠ E.finrankBound r (ratFuncSubmodule_2 i) ω) ≤ E.sc.τ / (32 * E.Z ^ κ) := fun i => by
     rw [propextNeCommGt]

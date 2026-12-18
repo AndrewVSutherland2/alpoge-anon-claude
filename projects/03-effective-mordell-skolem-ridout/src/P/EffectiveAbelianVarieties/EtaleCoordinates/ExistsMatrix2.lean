@@ -37,10 +37,10 @@ theorem mvPolynomialDistinct_10 (k : OpensSurjSurjectiveData t u) (s : Submodule
       ∀ Q : Pt A σ, ⊤ ≤ Q.xIdentity_2 ⁻¹ᵁ V → ∀ w i j, π w = κ Q → f w j ≠ 0 →
         MvPolynomial.eval (fun o => o.elim (f w i / f w j) fun r => ev Q.xIdentity_2 V (t r)) P = 0 := by
   classical
-  have zilberPinkConjectureEqToL : Differentiable ℂ fun z : I → ℂ => M *ᵥ z :=
+  have argumentInProof_167 : Differentiable ℂ fun z : I → ℂ => M *ᵥ z :=
     (LinearMap.toContinuousLinearMap (Matrix.mulVecLin M)).differentiable
   have differentiableOnGtEval : ∀ i, Differentiable ℂ fun z : I → ℂ => f (M *ᵥ z) i := fun i =>
-    differentiable_pi.1 (e.diff.comp zilberPinkConjectureEqToL) i
+    differentiable_pi.1 (e.diff.comp argumentInProof_167) i
   have analyticAtGtPolynomial : ∀ i a, AnalyticAt ℂ (fun z : I → ℂ => f (M *ᵥ z) i) a := fun i a =>
     ThetaCharacteristics.K.analyticOnNhdInProof isOpen_univ (differentiableOnGtEval i).differentiableOn a trivial
   obtain ⟨C, hC, mapsToIdentity⟩ := isCompactMemAdd s

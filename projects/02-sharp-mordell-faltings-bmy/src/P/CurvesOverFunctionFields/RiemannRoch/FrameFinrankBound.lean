@@ -101,11 +101,11 @@ theorem frameFinrankBound : PlaceConditionCondition_37 := by
     rw [hK k F Φ P _ hz, neg_neg] at hf
     by_cases hg : f / Φ.D P.aevalIff_4 = 0
     · rw [hg]; exact valueEqZero_111 hE P hz _
-    · have rEqZero : f ≠ 0 := fun h => hg (by rw [h, zero_div])
+    · have argumentInProof_438 : f ≠ 0 := fun h => hg (by rw [h, zero_div])
       have hD0 : Φ.D P.aevalIff_4 ≠ 0 := fun h => hg (by rw [h, div_zero])
       have hordImpl : P.valuationIdentity (f / Φ.D P.aevalIff_4) = P.valuationIdentity f - P.valuationIdentity (Φ.D P.aevalIff_4) := by
-        rw [div_eq_mul_inv, hM k F P _ _ rEqZero (inv_ne_zero hD0), orderIdentity hM hC P hD0]; ring
-      have hle : P.valuationIdentity (Φ.D P.aevalIff_4) ≤ P.valuationIdentity f := hf.resolve_left rEqZero
+        rw [div_eq_mul_inv, hM k F P _ _ argumentInProof_438 (inv_ne_zero hD0), orderIdentity hM hC P hD0]; ring
+      have hle : P.valuationIdentity (Φ.D P.aevalIff_4) ≤ P.valuationIdentity f := hf.resolve_left argumentInProof_438
       simp only [PlaceImpl.aevalEqZero_4]
       simp [show (-1 : ℤ) < P.valuationIdentity (f / Φ.D P.aevalIff_4) by omega]
   · intro k F _ _ _ _ Φ P z f hz hf
@@ -118,11 +118,11 @@ theorem frameFinrankBound : PlaceConditionCondition_37 := by
     by_cases hg : g = 0
     · rw [hg, valueEqZero_111 hE P hz, zero_mul]
       exact (aevalEqC hM hA hC P (c := 0) (by left; simp)).symm
-    · have rEqZero : f ≠ 0 := fun h => hg (by rw [hgdef, h, zero_div])
+    · have argumentInProof_438 : f ≠ 0 := fun h => hg (by rw [hgdef, h, zero_div])
       have hD0 : Φ.D z ≠ 0 := fun h => hg (by rw [hgdef, h, div_zero])
       have hordImpl : P.valuationIdentity g = P.valuationIdentity f - P.valuationIdentity (Φ.D z) := by
-        rw [hgdef, div_eq_mul_inv, hM k F P _ _ rEqZero (inv_ne_zero hD0), orderIdentity hM hC P hD0]; ring
-      have hle : P.valuationIdentity (Φ.D z) - 1 ≤ P.valuationIdentity f := hf.resolve_left rEqZero
+        rw [hgdef, div_eq_mul_inv, hM k F P _ _ argumentInProof_438 (inv_ne_zero hD0), orderIdentity hM hC P hD0]; ring
+      have hle : P.valuationIdentity (Φ.D z) - 1 ≤ P.valuationIdentity f := hf.resolve_left argumentInProof_438
       have hgzImpl : P.oneLeFinrank 0 (g * z) := by
         right; rw [hM k F P _ _ hg hzneImpl, hz]; omega
       set c := P.val (g * z) with hCEqAdd

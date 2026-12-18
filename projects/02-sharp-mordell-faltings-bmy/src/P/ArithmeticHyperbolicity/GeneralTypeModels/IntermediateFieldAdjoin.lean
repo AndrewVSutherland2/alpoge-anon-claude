@@ -1,5 +1,5 @@
 import P.ArithmeticHyperbolicity.AnalyticStepProofs.ExistsLift
-import P.ArithmeticHyperbolicity.GeneralTypeModels.ComapSubmodule
+import P.ArithmeticHyperbolicity.GeneralTypeModels.Comap
 import P.ArithmeticHyperbolicity.GeneralTypeModels.CoefficientNormHTdef
 import P.ArithmeticHyperbolicity.GeneralTypeModels.IsAlgebraicIntermediateField
 import P.ArithmeticHyperbolicity.GeneralTypeModels.ExistsMaxImageUniv
@@ -72,7 +72,7 @@ theorem filterInProof_2 : BirationalData where
   arithmeticCondition_88 := unfoldArithmetic_2
   baseFieldInProof_3 := sumBoundParameters
   implicitInProof := unfoldLab
-  langInProof := valuationValuation_2
+  logPluriForm_isRegularOn := valuationValuation_2
   arithmeticCondition_57 := hderivLiftIsTranscendenceBasis
   baseFieldInProof_7 := essFiniteTypeIntermediateField_2
   baseField := xMembership_31

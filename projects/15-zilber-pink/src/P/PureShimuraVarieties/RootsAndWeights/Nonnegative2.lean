@@ -21,8 +21,8 @@ theorem natDegreeNeEval_2 (h : IsAlgebraicSubringCondition (s.mvPolynomialInProo
 theorem smImpl {ι : Type} {t : Finset ι} {f : ι → ℂ} (c : #t ≤ s.mvPolynomialInProof_3 j) (h : ∀ a ∈ t, IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) (f a)) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 1)) (∑ a ∈ t, f a) :=
   subringMono (sumMembership_3 c h) (s.mulEqDiagonal j 4)
 theorem zzImpl {c : ℤ} (h : |c| ≤ s.mvPolynomialInProof_3 j) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) (c : ℂ) := subringInProof_14 h (starIdentity (s.factorialBoundIdentity j))
-theorem nonnegativeInProof {c : ℕ} (h : c ≤ s.mvPolynomialInProof_3 j) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) (c : ℂ) := Int.cast_natCast (R := ℂ) c ▸ zzImpl (by simpa using h)
-theorem oneMemPow : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) (1 : ℂ) := Nat.cast_one (R := ℂ) ▸ nonnegativeInProof (starIdentity (s.factorialBoundIdentity j))
+theorem natCast_of_le {c : ℕ} (h : c ≤ s.mvPolynomialInProof_3 j) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) (c : ℂ) := Int.cast_natCast (R := ℂ) c ▸ zzImpl (by simpa using h)
+theorem oneMemPow : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) (1 : ℂ) := Nat.cast_one (R := ℂ) ▸ natCast_of_le (starIdentity (s.factorialBoundIdentity j))
 theorem starIdentitySubEqAddNeg : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) (0 : ℂ) := subringCard (starIdentity (s.factorialBoundIdentity j))
 theorem constantCoeffEqAdd (h : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) x) (h' : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) y) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 2)) (x - y) := by
   simpa [sub_eq_add_neg] using natDegreeNeEval_2 (up h) (evalGtIdentity (zzImpl (c := -1) (by simpa using starIdentity (s.factorialBoundIdentity j) (k := 1))) h')
@@ -31,11 +31,11 @@ theorem mvPolynomialEqX {n : ℕ} (h : IsAlgebraicSubringCondition (s.mvPolynomi
   simpa using subringMono (prodIffFilter (s := range n) (f := fun _ => x) ((card_range n).trans_le c) fun _ _ => h) (s.mulEqDiagonal j 4)
 end
 variable {F G : Sc} {R : ℕ} {E : dualNumber}
-theorem fin (h : WithTopCondition F G) (b : ContainsSpecialLinearImpl R) (j : ℕ) (l : j ≤ 99 := by omega) : (monoMvPolynomial h.1 b).mvPolynomialInProof_3 j ≤ G R := ((monoMvPolynomial h.1 b).up l).trans (h.2 R)
+theorem fin (h : WithTopCondition F G) (b : IsLarge R) (j : ℕ) (l : j ≤ 99 := by omega) : (monoMvPolynomial h.1 b).mvPolynomialInProof_3 j ≤ G R := ((monoMvPolynomial h.1 b).up l).trans (h.2 R)
 theorem hasDerivAtGtAeval (g : submoduleCompletion F) (R : ℕ) : A 1 R ≤ F R := powBoundInProof_5 g (j := 1) (n := 1) (by omega) R
 theorem SubringMonoCondition.up {R' : ℕ} (h : SubringMonoCondition R E) (l : R ≤ R') : SubringMonoCondition R' E := h.trans (adjoin.mono _ _ _ fun _ a => ⟨a.1, subringMono a.2 l⟩)
 
-theorem gen (b : ContainsSpecialLinearImpl R) (h : SubringMonoCondition R E) : ∃ ζ, IsAlgebraicSubringCondition (A 1 R) ζ ∧ IsIntegral ℤ ζ ∧ adjoin ℚ {ζ} = E ∧ FiniteDimensional ℚ E ∧
+theorem gen (b : IsLarge R) (h : SubringMonoCondition R E) : ∃ ζ, IsAlgebraicSubringCondition (A 1 R) ζ ∧ IsIntegral ℤ ζ ∧ adjoin ℚ {ζ} = E ∧ FiniteDimensional ℚ E ∧
     finrank ℚ E ≤ A 1 R := by
   obtain ⟨-, -, ζ, z1Impl, z2Impl, powMemAddSubmonoid, -, finCasesExacts⟩ := CastNeZeroValInjectiveTheory.factorialBoundSubset OptMemAlgebraicClosureIffTheory.denIsIntegral R {z ∈ E | IsAlgebraicSubringCondition R z} b fun _ => And.right
   rw [show adjoin ℚ {z ∈ E | IsAlgebraicSubringCondition R z} = E from le_antisymm (adjoin_le_iff.2 fun _ => And.left) h] at powMemAddSubmonoid finCasesExacts
@@ -97,7 +97,7 @@ theorem sumStrictBound {X : ℕ} (K : SchemeBranchSmoothCurveIntegralData E) (d 
     rcases eq_or_eq_neg_of_abs_eq (e t) with q | q <;> rw [q] <;> linarith
 
 section
-variable (g : submoduleCompletion F) (lin : CardCondition_2 F) (b : ContainsSpecialLinearImpl R) {j : ℕ} (h : SubringMonoCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 j) E)
+variable (g : submoduleCompletion F) (lin : CardCondition_2 F) (b : IsLarge R) {j : ℕ} (h : SubringMonoCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 j) E)
 include lin h
 theorem evalEqPow : ∃ K : SchemeBranchSmoothCurveIntegralData E, K.d ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 (j + 3) ∧ submoduleInProof_32 ((monoMvPolynomial g b).mvPolynomialInProof_3 (j + 3)) K.a ∧ submoduleInProof_32 ((monoMvPolynomial g b).mvPolynomialInProof_3 (j + 3)) K.b := by
   classical
@@ -177,7 +177,7 @@ theorem monicEqAlgebraMap : ∃ α ∈ E, IsAlgebraicSubringCondition ((monoMvPo
     (s := univ.image fun p : Fin K.d × Fin K.d => (K.s p.1 δ * K.s p.1 θ - K.s p.2 δ * K.s p.2 θ) / (K.s p.2 δ - K.s p.1 δ))
     (card_image_le.trans_lt (by simp [card_image_of_injective _ Nat.cast_injective]))
   obtain ⟨N, n, rfl⟩ := mem_image.1 u
-  refine ⟨δ * (θ + N), mul_mem d1 (add_mem hEMembership_2 (_root_.natCast_mem E N)), evalGtIdentity (up d3) (natDegreeNeEval_2 hStarIdentity (nonnegativeInProof ((Nat.lt_succ_iff.1 (mem_range.1 n)).trans
+  refine ⟨δ * (θ + N), mul_mem d1 (add_mem hEMembership_2 (_root_.natCast_mem E N)), evalGtIdentity (up d3) (natDegreeNeEval_2 hStarIdentity (natCast_of_le ((Nat.lt_succ_iff.1 (mem_range.1 n)).trans
     ((mulLeMax d d).trans (((monoMvPolynomial g b).mulEqDiagonal _ 1).trans (monoMvPolynomial g b).up))))), by simp [d2, valuationSubringInProof_117], fun σ τ e x m => ?_⟩
   simp only [map_mul, map_add, map_natCast] at e
   have e1 : τ δ = σ δ := by_contra fun z => by

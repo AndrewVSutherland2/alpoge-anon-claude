@@ -18,7 +18,7 @@ theorem closedMean : ArithmeticCondition_264 := by
     rw [ringHomBound, idealInclusion, dif_pos ⟨1, by simp, one_ne_zero⟩]
     exact hI.finInProof_2 _
   have top : ∀ N, B N (M (.last _) - D) = B N (IsOpenIsConnectedCondition - MatrixPderivGtNotAndCases) := fun N =>
-    (prodEqZero.statement_eq_proof_type L Ω K t x hb hK B hI N _).1 _ 1 one_ne_zero fun V hV => by
+    (prodEqZero.invariance L Ω K t x hb hK B hI N _).1 _ 1 one_ne_zero fun V hV => by
       obtain ⟨b, hV⟩ := (prodEqZero.under L Ω t hb K V).1.1 hV
       obtain ⟨u, hu⟩ := (existsCastSubmatrix K V).1 (IsOpenIsConnectedCondition - MatrixPderivGtNotAndCases)
       exact ⟨u, ((hg b V hV).1 u).2 hu, by rwa [one_mul]⟩
@@ -43,7 +43,7 @@ theorem closedMean : ArithmeticCondition_264 := by
     rw [hn.SubSubalgebraCondition, hI.symm IsOpenIsConnectedCondition (ringHomBound K t)] at this
     linarith [this.1, this.2]
   have low : ∀ i : Fin r, B (M i.castSucc.castSucc - D) (M i.castSucc.castSucc - D) = 0 := fun i => by
-    rw [(prodEqZero.statement_eq_proof_type L Ω K t x hb hK B hI _ _).2 _ (hm' m hm i.castSucc).2.1 fun b =>
+    rw [(prodEqZero.invariance L Ω K t x hb hK B hI _ _).2 _ (hm' m hm i.castSucc).2.1 fun b =>
       ⟨_, (neg_neg _).symm, fun V hV => (hg b V hV).2.2 a ha (fun e => ha' b e V hV) i⟩, hI.symm, submoduleZMod_11, mul_zero]
   obtain ⟨n1, n2Impl⟩ := hN L Ω K t x hb hK B hI _ r G e M hM
   have t1 : B (M (.last _) - D) (M (.last _) - D) = B IsOpenIsConnectedCondition IsOpenIsConnectedCondition + B MatrixPderivGtNotAndCases MatrixPderivGtNotAndCases := by

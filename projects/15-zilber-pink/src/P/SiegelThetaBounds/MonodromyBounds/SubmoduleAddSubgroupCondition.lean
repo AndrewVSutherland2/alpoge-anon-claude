@@ -11,7 +11,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd SubGenBotBotMemCases)
 open SiegelModularVarieties.GaloisOrbitLemmas.G (xLePow matrixInProof_122)
 open MixedShimura (ValuationPrimesCastCondition)
 
-theorem submonoidClosureMembership (lv : F.CanonicalHeightsImpl) (aevalEqSpan : SubmonoidCondition) (cg : MixedShimura.SubgroupSubalgebraStabCondition) (D : Dt) : ∃ c : ℕ, ∀ (G H : Type) [Group G] [Group H] (ρ : Bool → G →* D.subMembership 3) 𝒯,
+theorem submonoidClosureMembership (lv : F.MemCongruenceSubgroupIff) (aevalEqSpan : SubmonoidCondition) (cg : MixedShimura.SubgroupSubalgebraStabCondition) (D : Dt) : ∃ c : ℕ, ∀ (G H : Type) [Group G] [Group H] (ρ : Bool → G →* D.subMembership 3) 𝒯,
     FamImpl ρ 𝒯 → ∀ s ∈ 𝒯, ∀ (σ σ' : H →* D.subMembership 3) (A : Set H) y (B : ℝ) U N v x, 2 ≤ B → Bd B y → submoduleInProof_7 σ A B → submoduleInProof_7 σ' A B → D.SubSubmoduleCondition U (s false) →
     D.AddSubmonoidFormIsHomogeneousData U N v → Stab (Dd (s false) (s false)) (submonoidClosure σ σ' A y) → IsAlgebraicInlIdentityCondition (ρ false) (ρ false) (submonoidClosure σ σ' A y) → Bc (submonoidClosure σ σ' A y) x →
     ad D.L ℝ (s false) *ᵥ x ≠ 0 → addSubgroupInProof_2 𝒯 v (s false) ∨ ∃ (w : _) (m : ℕ), ValuationPrimesCastCondition D (s false) v w ∧ 0 < m ∧ (m : ℝ) ≤ B ^ c ∧
@@ -34,13 +34,13 @@ def SubmoduleAddSubgroupCondition : Prop := FamSubmonoidCondition_3 fun D c _ _ 
     ∀ l : ℕ, l.Prime → (∀ γ, Commute (fractionRingAlgebraMap l (ρ true γ * (ρ false γ)⁻¹).1.1) (fractionRingAlgebraMap l w)) → l ∣ m) ∧
   ∀ T, Bd B (ρ false T).1.1 → ρ false T ≠ 1 → ∃ (w : _) (m : ℕ), ValuationPrimesCastCondition D (s false) v w ∧ 0 < m ∧ (m : ℝ) ≤ B ^ c ∧
     ∀ l : ℕ, l.Prime → (∀ γ, Commute (fractionRingAlgebraMap l (ρ false (γ * T * γ⁻¹)).1.1) (fractionRingAlgebraMap l w)) → l ∣ m
-theorem genMulMembership (lv : F.CanonicalHeightsImpl) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (aevalEqSpan : SubmonoidCondition) (cg : MixedShimura.SubgroupSubalgebraStabCondition) : SubmoduleAddSubgroupCondition := fun D => by
+theorem genMulMembership (lv : F.MemCongruenceSubgroupIff) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (aevalEqSpan : SubmonoidCondition) (cg : MixedShimura.SubgroupSubalgebraStabCondition) : SubmoduleAddSubgroupCondition := fun D => by
   obtain ⟨c, rr⟩ := submonoidClosureMembership lv aevalEqSpan cg D
   obtain ⟨e, eq⟩ := eq D
   refine ⟨c, fun G _ ρ 𝒯 A B F gen hB s hs U N v hn hp sh notBallCountable => ⟨fun hSubmoduleEqSubmoduleMatrix ⟨b, hb⟩ ne => ?_, fun T hT h1 => ?_⟩⟩
   · have st := mulMembership_9 (ρ := ρ) gen
     have constantCoeffEqAdd : Stab (Dd b b) (submonoidClosureMonoidHom ρ A) := uMembership_2 _ _ (submonoidClosureInductionLeftMem
-      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => proveClosedDistanceConstraints_2 lv F (st j) hb hy ih a)
+      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => conj_mem_of_mem_span lv F (st j) hb hy ih a)
     obtain ⟨w, m, m0, m1, prodEqMul, maxLeMaxRightMap⟩ := (rr G _ ρ 𝒯 F s hs _ _ (aevalIdentity_36 ρ A) 1 B U N v (s true - s false) hB (xLePow matrixInProof_122 (by linarith))
       (by rintro _ ⟨_ | _, a, h, rfl⟩; exacts [sh a h, hSubmoduleEqSubmoduleMatrix a h]) (by rintro _ ⟨j, a, h, rfl⟩; exact sh a h) hn hp
       (fun y hy => subIdentity_12 _ _ b b y ▸ add_mem (F.key false false _ (st false) s hs _ hb y hy) (constantCoeffEqAdd y hy)) (st false)

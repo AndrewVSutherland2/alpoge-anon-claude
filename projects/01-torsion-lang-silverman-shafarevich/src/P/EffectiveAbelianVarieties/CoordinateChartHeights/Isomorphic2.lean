@@ -77,10 +77,10 @@ private theorem toRingHomEqAlgebraMap (c : MatrixLinearIndependentCondition A.X 
   have : IsIntegral A.X.left := GeometricallyIntegral.isIntegral_of_subsingleton A.X.hom
   let d : ChartsAndUniformization.OverSpecOpensData A.X I := ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩
   let d' : ChartsAndUniformization.OverSpecOpensData B.X I := ⟨c'.1, c'.2, c'.3, c'.4, c'.5, c'.6, c'.7, c'.8⟩
-  choose x hx using fun P : MatrixMvPolynomialMatrixZeroLocus A => d.existsRelativeInequalityAt P.xIdentity_2
+  choose x hx using fun P : MatrixMvPolynomialMatrixZeroLocus A => d.existsHasHomogeneousCoords P.xIdentity_2
   choose φ hφ using fun P => h _ P (hx P)
-  have key {P : MatrixMvPolynomialMatrixZeroLocus A} {y} (k : d.RelativeInequalityAt P.xIdentity_2 y) : d'.RelativeInequalityAt (φ P).xIdentity_2 y :=
-    (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul d' (hφ P)).2 ((ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul d (hx P)).1 k)
+  have key {P : MatrixMvPolynomialMatrixZeroLocus A} {y} (k : d.HasHomogeneousCoords P.xIdentity_2 y) : d'.HasHomogeneousCoords (φ P).xIdentity_2 y :=
+    (ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.smul d' (hφ P)).2 ((ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.smul d (hx P)).1 k)
   obtain ⟨f, hf⟩ := ChartsAndUniformization.toRingHomEqAlgebraMap (S := Set.univ) d' (Set.image_univ ▸ ChartsAndUniformization.lNeCard (algebraMap K AlgebraicNumbers) A.X)
     (fun P => (φ P.1).hom) fun P => (hx P.1).elim fun j k => ⟨_, c.ratio j, k.1, fun Q m => key (P := Q.1) (by
       have one : ev Q.1.left _ (c.ratio j j) = (1 : AlgebraicNumbers) := by
@@ -88,7 +88,7 @@ private theorem toRingHomEqAlgebraMap (c : MatrixLinearIndependentCondition A.X 
         exact (ChartsAndUniformization.EncPrimrecCondition.optionEquivLeftEqAeval m _).trans (map_one _)
       exact ⟨j, m, .of_mul_eq_one 1 ((_root_.mul_one _).trans one), fun i =>
         ((congrArg (· * _) one).trans (_root_.one_mul _)).symm⟩)⟩
-  exact ⟨f, fun y P Q k k' => (hf ⟨P.hom, trivial⟩).trans (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.ext d' (key k) k')⟩
+  exact ⟨f, fun y P Q k k' => (hf ⟨P.hom, trivial⟩).trans (ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.ext d' (key k) k')⟩
 
 theorem isomorphicInProof (c : MatrixLinearIndependentCondition A.X I) (c' : MatrixLinearIndependentCondition B.X I)
     (h : ∀ y : I → AlgebraicNumbers, (∃ P : MatrixMvPolynomialMatrixZeroLocus A, c.AevalIdentityCondition P.xIdentity_2 y) ↔ ∃ Q : MatrixMvPolynomialMatrixZeroLocus B, c'.AevalIdentityCondition Q.xIdentity_2 y) {o : I → AlgebraicNumbers}
@@ -99,7 +99,7 @@ theorem isomorphicInProof (c : MatrixLinearIndependentCondition A.X I) (c' : Mat
       (k : ∀ P : spec (algebraMap K AlgebraicNumbers) ⟶ T, P ≫ u = P ≫ v) : u = v :=
     ChartsAndUniformization.hom_ext_of_comp_eq (S := Set.univ) (Set.image_univ ▸ ChartsAndUniformization.lNeCard (algebraMap K AlgebraicNumbers) T) fun P _ => k P
   have point {C : OverSpecGrpGaloisData K} (d : MatrixLinearIndependentCondition C.X I) (P : MatrixMvPolynomialMatrixZeroLocus C) : ∃ y, d.AevalIdentityCondition P.xIdentity_2 y :=
-    ChartsAndUniformization.OverSpecOpensData.existsRelativeInequalityAt ⟨d.1, d.2, d.3, d.4, d.5, d.6, d.7, d.8⟩ P.xIdentity_2
+    ChartsAndUniformization.OverSpecOpensData.existsHasHomogeneousCoords ⟨d.1, d.2, d.3, d.4, d.5, d.6, d.7, d.8⟩ P.xIdentity_2
   have : IsIntegral A.X.left := GeometricallyIntegral.isIntegral_of_subsingleton A.X.hom
   have : IsIntegral B.X.left := GeometricallyIntegral.isIntegral_of_subsingleton B.X.hom
   have one : (1 : A.X ⟶ A.X) ≫ f = 1 := ext fun P => by

@@ -47,8 +47,8 @@ theorem hLMaxPos_2 : CorollariesCondition_309 := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hS.le]
     norm_num [Real.rpow_neg_one]
   have hEqInProof_42 : ∀ ω ∈ L'.lattice, ω ≠ 0 → maxInProof_4 W ^ (-(1 / 12 : ℝ)) / p ≤ ‖ω‖ := by
-    intro ω hω hValueNeZero_18
-    have h := hCompInProof_8 W L hL _ (hProjEqEp ω hω) (mul_ne_zero (by exact_mod_cast hp.ne_zero) hValueNeZero_18)
+    intro ω hω argumentInProof_431
+    have h := hCompInProof_8 W L hL _ (hProjEqEp ω hω) (mul_ne_zero (by exact_mod_cast hp.ne_zero) argumentInProof_431)
     rw [norm_mul, Complex.norm_natCast] at h
     rw [div_le_iff₀ hp0]
     linarith

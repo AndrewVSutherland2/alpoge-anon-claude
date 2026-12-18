@@ -7,14 +7,14 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.MatrixMulApplyCondition
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.submoduleInProof_47.CommuteDiagonalDiagonalMapTheory
-open PureShimura Matrix NormedSpace Filter Topology PureShimura.L PureShimura.FixedLocusForms PureShimura.FixedLocusForms.SubmoduleSystem PureShimura.FixedLocusForms.CentralizerPairTheory PureShimura.InvariantKernel.A PureShimuraBounds.K
+open PureShimura Matrix NormedSpace Filter Topology PureShimura.L PureShimura.FixedLocusForms PureShimura.FixedLocusForms.TraceFormEmbeddings PureShimura.FixedLocusForms.CentralizerPairTheory PureShimura.InvariantKernel.A PureShimuraBounds.K
 open W (matrixInProof_6 subgroupInProof_4)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition)
 variable {D : Dt} {m n : ℕ} {Q g g' u : FlipCondition D.n ℝ} {y : MatrixMvPolynomialCondition D.n ℝ}
 
 def matrixInProof_2 (Q g g' : FlipCondition n ℝ) : Prop := ∀ (μ : ℝ) (w : MatrixMvPolynomialCondition n ℝ), gᵀ * Q = Q * g' ∧ g * g' = g' * g ∧ ((g + g') *ᵥ w = μ • w → ¬ w = 0 → 0 < μ)
 theorem finrankEqProd (h : y ∈ D.X) (a : N.IsUnitCondition D g) (k : matrixInProof_2 (D.summableGtExp y) g g') : g ∈ subgroupInProof_4 D := by
-  obtain ⟨n1, d⟩ := ArithmeticBoundConditionCondition.subEqSubmoduleSystem (ArithmeticBoundConditionCondition.matrixPosDef_2 (yMemPts h)) (c := ArithmeticBoundConditionCondition.ofRealIdentity g) (c' := ArithmeticBoundConditionCondition.ofRealIdentity g') (by
+  obtain ⟨n1, d⟩ := ArithmeticBoundConditionCondition.eigen_star_and_eigenspan_of_posDef (ArithmeticBoundConditionCondition.matrixPosDef_2 (yMemPts h)) (c := ArithmeticBoundConditionCondition.ofRealIdentity g) (c' := ArithmeticBoundConditionCondition.ofRealIdentity g') (by
     rw [ArithmeticBoundConditionCondition.matrixConjOfRealEq, ← map_mul, ← map_mul]; exact congrArg _ (k 0 0).1) (by rw [← map_mul, (k 0 0).2.1, map_mul])
   have re : ∀ a ∈ ArithmeticBoundConditionCondition.subringInProof_10 (ArithmeticBoundConditionCondition.ofRealIdentity g), 0 < a.re := fun a ⟨v, v0, e⟩ => by
     have e' : ArithmeticBoundConditionCondition.ofRealIdentity (g + g') *ᵥ v = ((2 * a.re : ℝ) : ℂ) • v := by rw [map_add, add_mulVec, e, n1 a v e, ← add_smul, ← Complex.add_conj]; rfl
@@ -108,7 +108,7 @@ variable {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z 
 theorem cardIdentityEqZero {t Y} : Zd (fun i => matrixInProof_6 (ρ i)) (matrixInProof_6 a) (matrixInProof_6 t) Y ↔ ZcImpl ρ a Y t := ⟨fun h => ⟨(h 0).1, fun x => (h x).2⟩, fun h x => ⟨h.1, h.2 x⟩⟩
 include d
 theorem aevalMemSubmodule (i) : AutomorphicForms.StarCastGtCondition D (matrixInProof_6 (t i)) :=
-  ⟨⟨isUnit_det_of_right_inverse (sumIffAeval d.pair.1 i), matrixIdentity_14 (d.pair.1.inv i).1.2.2⟩, (d.pair.1.inv i).1.2.2.2⟩
+  ⟨⟨isUnit_det_of_right_inverse (map_t_mul_self_eq_one d.pair.1 i), matrixIdentity_14 (d.pair.1.inv i).1.2.2⟩, (d.pair.1.inv i).1.2.2.2⟩
 theorem ofRealEqOne {i} (h : g ∈ subgroupInProof_4 D) (k : g * matrixInProof_6 (t i) = matrixInProof_6 (t i) * g) (u : Lift ρ ψ a g A) :
     Ci (fun i => matrixInProof_6 (ρ i)) (matrixInProof_6 a) (matrixInProof_6 (t i)) (A * matrixInProof_6 (e i) * A⁻¹) := fun Y => by
   have q := d.pair.1
@@ -132,7 +132,7 @@ theorem signIdentity : ∀ᶠ c in atTop, polynomialMvPolynomial_6 D (D.summable
     ((show Continuous fun x : MatrixMvPolynomialCondition D.n ℝ × MatrixMvPolynomialCondition D.n ℝ => E * exp (-continuousLinearMapProj_2 ρ x.2) * exp (continuousLinearMapProj_2 ρ x.1) * N from ((continuous_const.mul
       (continuousExp.comp (c.comp continuous_snd).neg)).mul (continuousExp.comp (c.comp continuous_fst))).mul continuous_const).tendsto'
         (0, 0) (E * N) (by simp)).eventually (mulIdentity_896 _))
-  choose η hValuePos_3 hη using fun i => isAlgClosedDistinct p (mulIdentity_299 (aevalMemSubmodule d i) (sumIffAeval q i) ((isOpenMemTarget (inter_mem h₀ h₁)).and
+  choose η hValuePos_3 hη using fun i => isAlgClosedDistinct p (mulIdentity_299 (aevalMemSubmodule d i) (map_t_mul_self_eq_one q i) ((isOpenMemTarget (inter_mem h₀ h₁)).and
     (((show Continuous fun u : FlipCondition D.n ℝ => D.summableGtExp y * u + (D.summableGtExp y * u)ᵀ by fun_prop).tendsto' 1 _ (by
       rw [mul_one, show (D.summableGtExp y)ᵀ = _ from p.1])).eventually (SymplecticEmbeddings.posDefInProof_13 (p.add p)))))
   refine (eventually_all.2 fun i => eventually_ge_atTop (η i)⁻¹).mono fun c k l h => ?_
@@ -161,7 +161,7 @@ theorem subringMembership {F : ℕ → ℕ} (grImpl : submoduleCompletion F) : V
   obtain ⟨u, U, V, k, lieLeNorm, r₄⟩ := primrecGtUnpair_2 (fun i => g i * matrixInProof_6 (t i) * (g i)⁻¹) fun i => by
     have m := (h i).1
     have s : g i * matrixInProof_6 (t i) * (g i)⁻¹ * (g i * matrixInProof_6 (t i) * (g i)⁻¹) = 1 := by
-      rw [mul_assoc, mul_assoc (g i) _ _⁻¹, ← mul_assoc _⁻¹, (cardEqA m).2, one_mul, mul_assoc, ← mul_assoc (matrixInProof_6 _), sumIffAeval q, one_mul, (cardEqA m).1]
+      rw [mul_assoc, mul_assoc (g i) _ _⁻¹, ← mul_assoc _⁻¹, (cardEqA m).2, one_mul, mul_assoc, ← mul_assoc (matrixInProof_6 _), map_t_mul_self_eq_one q, one_mul, (cardEqA m).1]
     exact ⟨⟨isUnit_det_of_right_inverse s, MvPolynomialIsHomogeneousCondition.mul (MvPolynomialIsHomogeneousCondition.mul (connectedComponentInSubsetIsClosed m).1.2 (aevalMemSubmodule d i).1.2) (connectedComponentInSubsetIsClosed (subgroupMembership m)).1.2⟩, s, (h i).2.2⟩
   have mu : ∀ i, u i ∈ subgroupInProof_4 D := fun i => let ⟨_, _, _, a, b, c, f, e⟩ := (k i).1
     e ▸ mulMemSubgroup (finrankEqProd d.cut.existsMvPolynomialIdeal.2.2.2 a c) (finrankEqProd d.cut.existsMvPolynomialIdeal.2.2.2 b f)

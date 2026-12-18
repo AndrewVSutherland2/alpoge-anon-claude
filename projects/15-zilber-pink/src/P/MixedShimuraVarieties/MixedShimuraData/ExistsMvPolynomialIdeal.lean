@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 import P.MixedShimuraVarieties.MixedShimuraData.ToMatrixApplySmulEqZero
 import P.MixedShimuraVarieties.MixedShimuraData.SubgroupZModSpanIdentityDerivation
 

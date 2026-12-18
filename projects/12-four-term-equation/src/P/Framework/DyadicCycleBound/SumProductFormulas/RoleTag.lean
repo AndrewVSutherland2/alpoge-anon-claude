@@ -42,8 +42,8 @@ def submoduleInProof_110 (role : Q × N → J ⊕ (submoduleSubmonoidEnd → F))
   (role (p.1, p.2.1)).elim (fun j => Sum.elim (tag j) (val j) p.2.2) fun t => Sum.elim t (tb t) p.2.2
 
 lemma deductionEqTag [Fintype J] [Fintype Q] (h : RoleSubmoduleInlRoleData role) (tb : (submoduleSubmonoidEnd → F) → Kv → F) (tag : J → submoduleSubmonoidEnd → F)
-    (val : J → Kv → F) : ∏ q, DeductionImpl (fun p => submoduleInProof_110 role tb tag val (q, p)) = ∏ j, adjoinEqTop (val j = tb (tag j)) := by
-  simp only [DeductionImpl, prodIdentity]
+    (val : J → Kv → F) : ∏ q, functionalDependenceIndicator (fun p => submoduleInProof_110 role tb tag val (q, p)) = ∏ j, adjoinEqTop (val j = tb (tag j)) := by
+  simp only [functionalDependenceIndicator, prodIdentity]
   refine propextExactsEq ⟨fun H j => ?_, fun H q a b e k => ?_⟩
   · obtain ⟨⟨q, a⟩, ha⟩ := h.subInProof j
     obtain ⟨b, hb⟩ := h.matrixEqAeval q (tag j)
@@ -100,7 +100,7 @@ lemma inlGtLeCard {D : ℕ} (hD : 2 ^ d ≤ D) (y : (J × submoduleInProof_38) �
     _ = _ := by rw [one_mul, prod_const, card_univ, ← pow_mul, mul_comm]
 
 lemma inlGt_8 (y : (J × submoduleInProof_38) ⊕ roleInProof J i d → F) : CoeffSupportCondition 0 (i + 1) (inlGt y) :=
-  (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (CoeffSupportCondition.inlMemInr fun _ _ => (submoduleInProof_257 _).mul (SignTypeExactsCondition.coe _).maxWronskianRatio)
+  (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (CoeffSupportCondition.inlMemInr fun _ _ => (submoduleInProof_257 _).mul (SignTypeExactsCondition.coe _).epImpl)
 
 def subInProof_69 (e : submoduleInProof_38 ⊕ snocLast i d ↪ submoduleSubmonoidEnd) (y : (J × submoduleInProof_38) ⊕ roleInProof J i d → F) (j : J) : submoduleSubmonoidEnd → F :=
   Function.extend e (Sum.elim (fun k => y (.inl (j, k))) fun a => y (.inr (.inr (j, .inl a)))) 0
@@ -138,7 +138,7 @@ def rangeBiUnion (role : Q × N → J ⊕ (submoduleSubmonoidEnd → F)) (e : su
   submoduleInProof_110 role (mvPolynomialEqAeval_3 e β) (subInProof_69 e y) fun j k => y (.inr (.inr (j, .inr k)))
 
 lemma inlGtEqSubmodule (h : RoleSubmoduleInlRoleData role) (e : submoduleInProof_38 ⊕ snocLast i d ↪ submoduleSubmonoidEnd) (β : (submoduleInProof_38 → F) → (snocLast i d → F) → SignType) (x : J × submoduleInProof_38 → F) :
-    ∑ u : roleInProof J i d → F, inlGt (Sum.elim x u) * ∏ q, DeductionImpl (fun p => rangeBiUnion role e β (Sum.elim x u) (q, p)) =
+    ∑ u : roleInProof J i d → F, inlGt (Sum.elim x u) * ∏ q, functionalDependenceIndicator (fun p => rangeBiUnion role e β (Sum.elim x u) (q, p)) =
       ∏ j, ∑ φ, submoduleInProof_37 φ * (β (fun k => x (j, k)) φ : submoduleInProof_3) := by
   simp only [rangeBiUnion, deductionEqTag h, encodeBoundIdentity_2, inlGt, Sum.elim_inl, Sum.elim_inr, mul_assoc, ← prod_mul_distrib,
     ← submoduleIdentity_184]
@@ -190,9 +190,9 @@ theorem pre [V : Val] {frameInProof : Frame} {T i c h D₁ m d k W : ℕ} {J sub
     show _ ≤ 10 * (card J * k + 1)
     omega
   refine SubmoduleSpanCondition_3.aevalEqEval (m := 2 * (card J * k + 1) * 2 ^ T) hF (fun z _ _ => ?_)
-    (fun z _ _ => CoeffSupportCondition.mprInProof fun u _ => (he _).mul (hs _).maxWronskianRatio) (fun z _ _ => ?_) hc
+    (fun z _ _ => CoeffSupportCondition.mprInProof fun u _ => (he _).mul (hs _).epImpl) (fun z _ _ => ?_) hc
   · simp only [submoduleInProof_148, ← prod_mul_distrib]
-    rw [sumIdentity_8 fun g u => inlGt (Sum.elim (z g) u) * ∏ q, DeductionImpl fun p => rangeBiUnion role e β (Sum.elim (z g) u) (q, p)]
+    rw [sumIdentity_8 fun g u => inlGt (Sum.elim (z g) u) * ∏ q, functionalDependenceIndicator fun p => rangeBiUnion role e β (Sum.elim (z g) u) (q, p)]
     simp only [inlGtEqSubmodule hr]
     exact MatrixFinsuppCondition.inlMemInr fun g _ => MatrixFinsuppCondition.inlMemInr fun j _ => hβ _
   · have hu : (card (zMod T → roleInProof J i d → F) : ℝ) ≤ 2 ^ ((card J * k + 1) * 2 ^ T) := by

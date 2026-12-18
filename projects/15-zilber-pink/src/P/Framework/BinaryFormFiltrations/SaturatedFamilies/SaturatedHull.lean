@@ -22,9 +22,9 @@ private theorem monotoneGtStep (v : Fin k) : Monotone fun j : ℕ => (D.z v).ste
 private theorem stepIdentity_68 (e : ℕ) :
     D.sections e = ⨅ v, DetFinTwoValSuccTheory.existsIdealMvPolynomial (D.g v) (fun j : ℕ => (D.z v).step (D.R v - j)) e := rfl
 
-theorem comapSubmoduleIdentity_11 (e : ℕ) : D.sections e = ⨅ v, (mulEqPrime (D.z v) (D.R v)).comap (matrixInProof_66 (D.g v) (2 * D.R v) e) := by
+theorem comapIdentity_11 (e : ℕ) : D.sections e = ⨅ v, (mulEqPrime (D.z v) (D.R v)).comap (matrixInProof_66 (D.g v) (2 * D.R v) e) := by
   rw [stepIdentity_68]
-  refine iInf_congr fun v => DetFinTwoValSuccTheory.comapSubmoduleIdentity_28 (D.det v) (D.monotoneGtStep v) ?_ e
+  refine iInf_congr fun v => DetFinTwoValSuccTheory.comapIdentity_28 (D.det v) (D.monotoneGtStep v) ?_ e
   rw [← (D.int v).2.1]
   congr 1
   push_cast
@@ -33,17 +33,17 @@ theorem comapSubmoduleIdentity_11 (e : ℕ) : D.sections e = ⨅ v, (mulEqPrime 
 theorem famInProof_28 : GradedFamily.FamIsSaturatedCondition D.sections := fun α β e =>
   le_iInf fun v => (SubmoduleSystem.Sub.monoIdentity _ (iInf_le _ v)).trans (DetFinTwoValSuccTheory.hIdentityMatrixIdentity (D.det v) (D.monotoneGtStep v) α β e)
 
-private theorem comapSubmoduleIdentity_99 {α β : K} (h : ∀ v, D.g v 0 0 * β - D.g v 0 1 * α ≠ 0) (e : ℕ) :
+private theorem comapIdentity_99 {α β : K} (h : ∀ v, D.g v 0 0 * β - D.g v 0 1 * α ≠ 0) (e : ℕ) :
     (D.sections (e + 1)).comap (linearMulMatrix α β e) = D.sections e := by
   rw [stepIdentity_68, stepIdentity_68, FiniteMassSubmoduleSystem.comap_iInfImpl]
-  exact iInf_congr fun v => DetFinTwoValSuccTheory.comapSubmoduleIdentity_23 (D.det v) (D.monotoneGtStep v) (h v) e
+  exact iInf_congr fun v => DetFinTwoValSuccTheory.comapIdentity_23 (D.det v) (D.monotoneGtStep v) (h v) e
 
-theorem comapSubmoduleIdentity_5 {α β : K} (h : D.subalgebraMvPolynomial (β, -α)) (e : ℕ) : (D.sections (e + 1)).comap (linearMulMatrix α β e) = D.sections e :=
-  D.comapSubmoduleIdentity_99 (fun v h0 => h.2 v (by simp only [natDegreeNeEval]; linear_combination h0)) e
+theorem comapIdentity_5 {α β : K} (h : D.subalgebraMvPolynomial (β, -α)) (e : ℕ) : (D.sections (e + 1)).comap (linearMulMatrix α β e) = D.sections e :=
+  D.comapIdentity_99 (fun v h0 => h.2 v (by simp only [natDegreeNeEval]; linear_combination h0)) e
 
-private theorem comapSubmoduleIdentity_72 {p : K × K} (hp : D.subalgebraMvPolynomial p) (e : ℕ) :
+private theorem comapIdentity_72 {p : K × K} (hp : D.subalgebraMvPolynomial p) (e : ℕ) :
     (D.sections (e + 1)).comap (linearMulMatrix p.2 (-p.1) e) = D.sections e :=
-  D.comapSubmoduleIdentity_99 (fun v h0 => hp.2 v (by simp only [natDegreeNeEval]; linear_combination -h0)) e
+  D.comapIdentity_99 (fun v h0 => hp.2 v (by simp only [natDegreeNeEval]; linear_combination -h0)) e
 
 private theorem mulEqSum_14 : 2 * D.sumR = ∑ v, 2 * D.R v := by rw [sumR, Finset.mul_sum]
 
@@ -63,23 +63,23 @@ private theorem submoduleSystemSub_23 (e : ℕ) :
 
 private theorem lamIdentity_21 (e : ℕ) : D.sections e = (ComapEqTruncTheory.subInProof_132 (fun v => 2 * D.R v) fun v =>
     mulEqPrime (D.z v) (D.R v)).comap (ComapEqTruncTheory.matrixInProof_389 D.g (fun v => 2 * D.R v) e) := by
-  rw [ComapEqTruncTheory.comapSubmoduleIdentity_36, comapSubmoduleIdentity_11]
+  rw [ComapEqTruncTheory.comapIdentity_36, comapIdentity_11]
 
 theorem submoduleSystemSub_25 (e : ℕ) :
     SubmoduleSystem.Sub.map (M := M.toSubmoduleSystem) (polyMulMatrix D.vanishingPoly e (e + 2 * D.sumR)) ⊤ ≤ D.sections (e + 2 * D.sumR) := by
   rw [← (D.submoduleSystemSub_23 e).2, lamIdentity_21]
   exact SubmoduleSystem.Sub.monotoneSetoid _ bot_le
 
-private theorem comapSubmoduleEqTop_3 (e : ℕ) : (D.sections (e + 2 * D.sumR)).comap (polyMulMatrix D.vanishingPoly e (e + 2 * D.sumR)) = ⊤ :=
-  eq_top_iff.2 (SubmoduleSystem.Sub.comapSubmoduleIff.1 (D.submoduleSystemSub_25 e))
+private theorem comapEqTop_3 (e : ℕ) : (D.sections (e + 2 * D.sumR)).comap (polyMulMatrix D.vanishingPoly e (e + 2 * D.sumR)) = ⊤ :=
+  eq_top_iff.2 (SubmoduleSystem.Sub.comapIff.1 (D.submoduleSystemSub_25 e))
 
 private theorem depEqConstantCoeff (p : K × K) (A : M.Sub (Fin 0)) : A.map (monomialRow p 0) = ⊥ := by
   rw [SubmoduleSystem.Sub.sIdentity_2 A ⊥, SubmoduleSystem.Sub.subEqBot_2]
 
 theorem addEqSum_2 (e : ℕ) :
     FiniteMassSubmoduleSystem.rank (D.sections (e + 2 * D.sumR)) = e * M.mass + ∑ v, ((D.z v).firstMoment + D.R v * M.mass) := by
-  rw [ComapEqTruncTheory.comapSubmoduleInfCommEq (D.submoduleSystemSub_21 e) (D.submoduleSystemSub_23 e).2, comapSubmoduleEqTop_3, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass,
-    lamIdentity_21, SubmoduleSystem.Sub.comapSubmoduleEqSub, (D.submoduleSystemSub_23 e).1, top_inf_eq, ComapEqTruncTheory.sumIdentity_140, Fintype.card_fin, add_comm]
+  rw [ComapEqTruncTheory.comapInfCommEq (D.submoduleSystemSub_21 e) (D.submoduleSystemSub_23 e).2, comapEqTop_3, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass,
+    lamIdentity_21, SubmoduleSystem.Sub.comapEqSub, (D.submoduleSystemSub_23 e).1, top_inf_eq, ComapEqTruncTheory.sumIdentity_140, Fintype.card_fin, add_comm]
   congr 1
   refine Finset.sum_congr rfl fun v _ => ?_
   rw [mulEqPrime, sumIdentity_7, (D.int v).addEqRange]
@@ -96,7 +96,7 @@ theorem matrixZModIdentity_5 {p : K × K} (hp : D.subalgebraMvPolynomial p) (e :
   cases e with
   | zero => simp [depEqConstantCoeff, matrixZMod, FiniteMassSubmoduleSystem.rank_bot]
   | succ e =>
-    rw [matrixZMod, ValCastSuccValSuccTheory.comapSubmoduleEq hp.1 (D.sections (e + 1)), D.comapSubmoduleIdentity_72 hp e, Nat.add_sub_cancel]
+    rw [matrixZMod, ValCastSuccValSuccTheory.comapEq hp.1 (D.sections (e + 1)), D.comapIdentity_72 hp e, Nat.add_sub_cancel]
     ring
 
 theorem monotoneGt_2 {p : K × K} (hp : p ≠ 0) : Monotone fun e => (D.sections e).map (monomialRow p e) :=
@@ -160,7 +160,7 @@ private theorem eqOrNeHeLe {p : K × K} (hp : D.subalgebraMvPolynomial p) (e e' 
   dsimp only [saturatedHullFamily]
   rw [← SubmoduleSystem.Sub.smulMemMapSmulEq (D.mulNeZero_9 hp).isUnit (monomialRow p e'),
     ← DetFinTwoValSuccTheory.mulEqEval_2 p D.natDegreeLeMul_2 (e := e') (e' := e' + 2 * D.sumR) rfl, ← SubmoduleSystem.Sub.hIdentity]
-  refine (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapSubmoduleLeB _ _)).trans ?_
+  refine (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapLeB _ _)).trans ?_
   rw [D.matrixIdentity_837 hp.1 (D.minLeAdd_3 e h.ne')]
   exact D.monotoneGt_2 hp.1 (min_le_left _ _)
 
@@ -211,22 +211,22 @@ theorem addIdentity_271 {α β : K} (h : (α, β) ≠ 0) {e e' : ℕ} (he : e �
   have hs : ComapEqTruncTheory.FamDegNatDegreeTruncData D.sections (rowPolynomial !![α, β; -q.2, q.1] 1) 1 := ⟨ValInjValAddNatTheory.natDegreeLeOne_2 _ _, by
     rintro n _ rfl
     rw [show rowPolynomial !![α, β; -q.2, q.1] 1 = C (-q.2) * X + C q.1 from rfl, ← matrixIdentity_30]
-    exact D.comapSubmoduleIdentity_5 (by simpa using hq) n⟩
+    exact D.comapIdentity_5 (by simpa using hq) n⟩
   refine le_antisymm (DetFinTwoValSuccTheory.addBound_175 hg D.famInProof_28 hs e j)
     (le_inf ?_ (SubmoduleSystem.Sub.monoIdentity _ (D.famLe he)))
   rw [matrixIdentity_30]
   exact DetFinTwoValSuccTheory.eBound_3 he (by have := ComapEqTruncTheory.natDegreeLeOne α β; omega)
 
-private theorem comapSubmoduleIdentity_58 {α β : K} (h : (α, β) ≠ 0) {e e' : ℕ} (he : e ≤ e') :
+private theorem comapIdentity_58 {α β : K} (h : (α, β) ≠ 0) {e e' : ℕ} (he : e ≤ e') :
     (D.generatedSections e (e' + 1)).comap (linearMulMatrix α β e') ⊓ D.sections e' = D.generatedSections e e' := by
-  refine le_antisymm ?_ (le_inf (SubmoduleSystem.Sub.comapSubmoduleIff.1 (le_inf_iff.1 (D.addIdentity_271 h he).ge).1) (D.famLe he))
+  refine le_antisymm ?_ (le_inf (SubmoduleSystem.Sub.comapIff.1 (le_inf_iff.1 (D.addIdentity_271 h he).ge).1) (D.famLe he))
   have h1 := SubmoduleSystem.Sub.monotoneSetoid (linearMulMatrix α β e') (D.addIdentity_271 h he).le
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_3, SubmoduleSystem.Sub.algebraMapEqI, SubmoduleSystem.Sub.algebraMapEqI, ValCastSuccValSuccTheory.comapSubmoduleEqBot_3 h, sup_bot_eq, sup_bot_eq] at h1
+  rw [SubmoduleSystem.Sub.comapIdentity_3, SubmoduleSystem.Sub.algebraMapEqI, SubmoduleSystem.Sub.algebraMapEqI, ValCastSuccValSuccTheory.comapEqBot_3 h, sup_bot_eq, sup_bot_eq] at h1
   exact h1
 
-private theorem comapSubmoduleIdentity_52 {p : K × K} (hp : D.subalgebraMvPolynomial p) {e e' : ℕ} (he : e ≤ e') :
+private theorem comapIdentity_52 {p : K × K} (hp : D.subalgebraMvPolynomial p) {e e' : ℕ} (he : e ≤ e') :
     (D.generatedSections e (e' + 1)).comap (linearMulMatrix p.2 (-p.1) e') = D.generatedSections e e' := by
-  rw [← D.comapSubmoduleIdentity_58 (ValCastSuccValSuccTheory.valueNeZero_37 hp.1) he, left_eq_inf, ← D.comapSubmoduleIdentity_72 hp e']
+  rw [← D.comapIdentity_58 (ValCastSuccValSuccTheory.valueNeZero_37 hp.1) he, left_eq_inf, ← D.comapIdentity_72 hp e']
   exact SubmoduleSystem.Sub.monotoneSetoid _ (D.famLe (Nat.le_succ_of_le he))
 
 theorem addEqMatrixZMod (e j : ℕ) : FiniteMassSubmoduleSystem.rank (D.generatedSections e (e + j)) = FiniteMassSubmoduleSystem.rank (D.sections e) + j * D.matrixZMod e := by
@@ -234,7 +234,7 @@ theorem addEqMatrixZMod (e j : ℕ) : FiniteMassSubmoduleSystem.rank (D.generate
   induction j with
   | zero => simp [aIdentityFamEq]
   | succ j ih =>
-    rw [← add_assoc, ValCastSuccValSuccTheory.comapSubmoduleEq hp.1, D.comapSubmoduleIdentity_52 hp (Nat.le_add_right e j), ih,
+    rw [← add_assoc, ValCastSuccValSuccTheory.comapEq hp.1, D.comapIdentity_52 hp (Nat.le_add_right e j), ih,
       D.matrixIdentity_837 hp.1 (by omega), D.matrixZModIdentity_5 hp]
     push_cast
     ring
@@ -259,16 +259,16 @@ theorem isSaturated_3 (e : ℕ) : (D.saturatedHullFamily e).IsSaturated := by
   · exact SubmoduleSystem.Sub.sIdentity_2 _ _
   dsimp only [saturatedHullFamily]
   rw [show e' + 1 + 2 * D.sumR = e' + 2 * D.sumR + 1 by omega, SubmoduleSystem.Sub.comapEqV, matrixIdentity_906, ← SubmoduleSystem.Sub.comapEqV,
-    ← D.comapSubmoduleIdentity_58 h (D.minLeAdd_3 e heImpl.ne'), SubmoduleSystem.Sub.comapSubmoduleIdentity_3, comapSubmoduleEqTop_3, inf_top_eq]
+    ← D.comapIdentity_58 h (D.minLeAdd_3 e heImpl.ne'), SubmoduleSystem.Sub.comapIdentity_3, comapEqTop_3, inf_top_eq]
 
 theorem topIdentity_5 {e : ℕ} (he : 2 * D.sumR < e) (e' : ℕ) : D.saturatedHullFamily e e' = ⊤ := by
   rcases Nat.eq_zero_or_pos e' with rfl | heImpl
   · exact SubmoduleSystem.Sub.sIdentity_2 _ _
   dsimp only [saturatedHullFamily]
-  rw [min_eq_right he, D.famLeLeOfEqEq (by omega) (by omega), comapSubmoduleEqTop_3]
+  rw [min_eq_right he, D.famLeLeOfEqEq (by omega) (by omega), comapEqTop_3]
 
 theorem ltOrGeLeTopLe {e e' : ℕ} (h : e ≤ e') : D.generatedSections e e' ≤ D.saturatedHullFamily e e' := by
-  refine SubmoduleSystem.Sub.comapSubmoduleIff.1 ?_
+  refine SubmoduleSystem.Sub.comapIff.1 ?_
   rcases le_or_gt e (2 * D.sumR + 1) with h2 | h2
   · rw [min_eq_left h2]
     exact DetFinTwoValSuccTheory.eBound_3 h (by have := D.natDegreeLeMul_2; omega)
@@ -317,28 +317,28 @@ theorem isSaturatedIdentity (e : ℕ) {p : K × K} (hp : p ≠ 0) : (D.saturated
   show FiniteMassSubmoduleSystem.rank ((D.saturatedHull e).fiber p) ≤ FiniteMassSubmoduleSystem.rank ((D.saturatedHullFamily e e).map (monomialRow p e))
   rw [SaturatedFamily.tendstoNhdsUniqueEq _ hp, isSaturatedEqMatrixZMod, hlg p hp, ← hlg q hq.1, hq', D.matrixZModIdentity_5 hq]
 
-private theorem comapSubmoduleIdentity_75 {g : Matrix (Fin 2) (Fin 2) K} (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) {e e' : ℕ} (he : e ≤ e')
+private theorem comapIdentity_75 {g : Matrix (Fin 2) (Fin 2) K} (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) {e e' : ℕ} (he : e ≤ e')
     (q : ℕ) : (D.generatedSections e (e' + q)).comap (polyMulMatrix (rowPolynomial g 0 ^ q) e' (e' + q)) = D.generatedSections e e' := by
   induction q with
   | zero => simp [ComapEqTruncTheory.oneIdentity_11, SubmoduleSystem.Sub.comapIffValuation_4]
   | succ q ih =>
-    have h := D.comapSubmoduleIdentity_52 hoff (he.trans (Nat.le_add_right e' q))
-    simp only [onePointMatrix, neg_neg] at h
+    have h := D.comapIdentity_52 hoff (he.trans (Nat.le_add_right e' q))
+    simp only [firstRowKernelVector, neg_neg] at h
     rw [← add_assoc, pow_succ', ← ComapEqTruncTheory.eIdentity_2 (rowPolynomial g 0) (e := e') (e' := e' + q)
       (by have := ValInjValAddNatTheory.natDegreeLeN g 0 q; omega), ← SubmoduleSystem.Sub.comapEqV,
       show polyMulMatrix (rowPolynomial g 0) (e' + q) (e' + q + 1) = linearMulMatrix (g 0 0) (g 0 1) (e' + q) by rw [matrixIdentity_30]; rfl, h, ih]
 
-theorem addEqIsSaturated {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) (e q j : ℕ) (hj : q ≤ j) :
-    (D.generatedSections e (e + j)).map (matrixInProof_66 g q _) = (D.saturatedHull e).supportMemIdeal g q := by
+theorem addEqIsSaturated {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) (e q j : ℕ) (hj : q ≤ j) :
+    (D.generatedSections e (e + j)).map (matrixInProof_66 g q _) = (D.saturatedHull e).truncComap g q := by
   refine FiniteMassSubmoduleSystem.aEqB_4 ?_ ?_
-  · rw [ComapEqTruncTheory.comapSubmoduleIdentity_19 hg]
+  · rw [ComapEqTruncTheory.comapIdentity_19 hg]
     exact le_iSup_of_le (e + j) (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monotoneSetoid _ (D.ltOrGeLeTopLe (Nat.le_add_right e j))))
   obtain ⟨n, hn, residueEqZero_2⟩ : ∃ n, e + j = n + q ∧ e ≤ n := ⟨e + j - q, by omega, by omega⟩
   rw [SaturatedFamily.mulIdentity_17 _ hg, isSaturatedEqMatrixZMod, hn]
   have h1 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (matrixInProof_66 g q (n + q)) (D.generatedSections e (n + q))
-  rw [DetFinTwoValSuccTheory.comapSubmoduleEqSub_4 hg, inf_comm, ← SubmoduleSystem.Sub.comapSubmoduleEqSub, ComapEqTruncTheory.subInfBotEq (submoduleSystemSub_5
+  rw [DetFinTwoValSuccTheory.comapEqSub_4 hg, inf_comm, ← SubmoduleSystem.Sub.comapEqSub, ComapEqTruncTheory.subInfBotEq (submoduleSystemSub_5
     (pow_ne_zero _ (ValInjValAddNatTheory.matrixMatrixNeZero hg)) n q (ValInjValAddNatTheory.natDegreeLeN g 0 q)),
-    D.comapSubmoduleIdentity_75 hoff residueEqZero_2, D.matrixZModIdentity_52 (by omega : e ≤ n + q), D.matrixZModIdentity_52 residueEqZero_2,
+    D.comapIdentity_75 hoff residueEqZero_2, D.matrixZModIdentity_52 (by omega : e ≤ n + q), D.matrixZModIdentity_52 residueEqZero_2,
     show n + q - e = n - e + q by omega] at h1
   push_cast at h1
   linarith
@@ -347,7 +347,7 @@ theorem isSaturatedBound {e : ℕ} {𝔟 : SaturatedFamily M} (h : D.sections e 
   have key : ∀ E i, E + i = e → D.sections E ≤ 𝔟.b E := by
     rintro E i rfl
     rw [← (ComapEqTruncTheory.FamDegNatDegreeTruncData.polynomialMvPolynomial_16 𝔟.sat i).comap_eq E (E + i) rfl]
-    exact SubmoduleSystem.Sub.comapSubmoduleIff.1 ((ComapEqTruncTheory.powLeAdd_10 D.famInProof_28 E i i le_rfl).trans h)
+    exact SubmoduleSystem.Sub.comapIff.1 ((ComapEqTruncTheory.powLeAdd_10 D.famInProof_28 E i i le_rfl).trans h)
   refine SaturatedFamily.iffIffConst.2 fun e' => ?_
   rcases Nat.eq_zero_or_pos e' with rfl | heImpl
   · exact (SubmoduleSystem.Sub.sIdentity_2 _ _).le

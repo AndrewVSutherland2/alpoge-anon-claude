@@ -3,7 +3,7 @@ import P.NumberFieldHouses.SlopeTwoReduction.Below
 import P.NumberFieldHouses.SlopeTwoReduction.BirationalData2
 
 namespace Arithmetic.Flat.SlopeTwoReduction
-open E.LamIdentityAbcStatementCondition Arithmetic.AllDegreesForm.KeepKeepData
+open E.ConstantTowerBounds Arithmetic.AllDegreesForm.KeepKeepData
 open SubIffFamCondition_2 (belowInProof_4)
 
 def cellArithmeticFlat : ℕ → ℕ := cellInProof_3 fun a => arithmeticFlat (arithmeticFlat_3 2 (5 * a ^ 2))
@@ -15,7 +15,7 @@ theorem powBoundInProof_1171 (t : ℕ) : cellArithmeticFlat t ≤ 2 ^ (4096 * (t
   have hr : cellInProof t + 1 ≤ 2 ^ (y + 6) := by
     rw [cellInProof, pow_add] at *
     omega
-  have ha : numberFieldAbcStatement (cellInProof t) ≤ 2 ^ (24 * y + 264) :=
+  have ha : complexityBound (cellInProof t) ≤ 2 ^ (24 * y + 264) :=
     calc _ ≤ (2 ^ 20 * (cellInProof t + 1) ^ 4) ^ 6 := Nat.pow_le_pow_left (by
             have : 0 < (cellInProof t + 1) ^ 3 := by positivity
             rw [existsSubalgebraAlgebraicIndependent, symbolInProof, pow_succ _ 3]
@@ -23,7 +23,7 @@ theorem powBoundInProof_1171 (t : ℕ) : cellArithmeticFlat t ≤ 2 ^ (4096 * (t
       _ ≤ (2 ^ 20 * (2 ^ (y + 6)) ^ 4) ^ 6 := by gcongr
       _ = _ := by rw [← pow_mul, ← pow_add, ← pow_mul, show (20 + (y + 6) * 4) * 6 = 24 * y + 264 by ring]
   unfold cellArithmeticFlat cellInProof_3 arithmeticFlat
-  generalize numberFieldAbcStatement (cellInProof t) = a at ha
+  generalize complexityBound (cellInProof t) = a at ha
   generalize hx : 24 * y + 264 = x at ha
   have c := @belowBelow 0 (2 * x + 100) (by omega)
   have up : ∀ {v i : ℕ}, v ≤ 2 ^ i → i ≤ 2 * x + 100 → BelowInProof 0 (2 * x + 100) 0 v := fun h hi =>

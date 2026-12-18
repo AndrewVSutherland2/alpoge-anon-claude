@@ -14,7 +14,7 @@ theorem powMemSubmodule_2 (A : AbsoluteValueIsNonarchimedeanNatData E L) (x : E)
   · exact (h ((congrArg Real.log l).trans Real.log_one)).elim
   · exact .inl l
 theorem supportGtLog_2 (lo : LocalImpl) {A : AbsoluteValueIsNonarchimedeanNatData E L} {g : A.P → Matrix ι ι L} (valuationLePow : DetCondition_3 A g) (x : (Fin m → ι) → E) :
-    (support fun p => Real.log (⨆ I, A.v p (arithmeticActionImpl (g p) (A.e p ∘ x) I))).Finite := (valuationLePow.2.union (Set.finite_iUnion fun I => powMemSubmodule_2 A (x I))).subset fun p h => by
+    (support fun p => Real.log (⨆ I, A.v p (tensorPowerMulVec (g p) (A.e p ∘ x) I))).Finite := (valuationLePow.2.union (Set.finite_iUnion fun I => powMemSubmodule_2 A (x I))).subset fun p h => by
   refine or_iff_not_imp_left.2 fun u => ?_
   rw [mem_support, (((lo L ι ι ι _ (A.sumLeMul p)).1 (g p) 1 1).1 (not_not.1 u)).2.2] at h
   rcases isEmpty_or_nonempty (Fin m → ι) with c | c
@@ -60,7 +60,7 @@ theorem localInProof_6 : LocalImpl → MatrixArithmeticActionCondition → Submo
     have c3Impl : lead d n (A.e p ∘ x) = fun I => (A.e p).toRatAlgHom (lead d n x I) := _root_.funext fun I => by simp [lead, apply_ite (A.e p)]
     have ofNatCond := inv L h (lead d n (A.e p ∘ x)) (fun i j c => (ite_eq_right_iff.2 fun _ => bbImpl p i j c)) hn h0
     rw [← (c2 (fun I c => wxImpl I fun z => c ((congrArg (A.e p) z).trans (map_zero _))) d0).1, c3Impl, ← comp_aeval_apply, ← c1] at ofNatCond
-    have ofNatCond_2 := bound (A.sumLeMul p) (A.nat p) hf (z := lead d n (arithmeticActionImpl (b p) (A.e p ∘ x))) (Real.iSup_nonneg fun I => (A.v p).nonneg (arithmeticActionImpl (b p) (A.e p ∘ x) I)) fun I => by
+    have ofNatCond_2 := bound (A.sumLeMul p) (A.nat p) hf (z := lead d n (tensorPowerMulVec (b p) (A.e p ∘ x))) (Real.iSup_nonneg fun I => (A.v p).nonneg (tensorPowerMulVec (b p) (A.e p ∘ x) I)) fun I => by
       refine le_trans ?_ (Finite.le_ciSup _ I)
       rw [lead]
       split_ifs

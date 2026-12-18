@@ -27,14 +27,14 @@ end PairFilterLogUpdateCommData
 
 variable {G : ℕ → ℕ}
 
-private theorem algOfSize_86 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (E : FieldCharZeroCharZeroQuotData) {a : ℕ} (ha : G 1 ≤ a) :
+private theorem algOfSize_86 (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (E : FieldCharZeroCharZeroQuotData) {a : ℕ} (ha : G 1 ≤ a) :
     AlgOfSize a E.y 0 ∧ AlgOfSize a E.y 1 := by
   have h0 := algOfSize_2 E.y
   have h1 := (hL.1 E 1 0 0 h0 h0).2.2.2.2.2 1 (by norm_num)
   rw [Int.cast_one] at h1
-  exact ⟨algOfSize E.y h0 ((hG.valuationStrictBound_2 1).trans_le ha).le, algOfSize E.y h1 ha⟩
+  exact ⟨algOfSize E.y h0 ((hG.lt_apply 1).trans_le ha).le, algOfSize E.y h1 ha⟩
 
-private theorem detIdentity_12 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (E : FieldCharZeroCharZeroQuotData) {n a : ℕ}
+private theorem detIdentity_12 (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (E : FieldCharZeroCharZeroQuotData) {n a : ℕ}
     (M : Matrix (Fin n) (Fin n) E.K) (hn : n ≤ a) (h01Impl : AlgOfSize a E.y 0 ∧ AlgOfSize a E.y 1)
     (hM : ∀ i j, AlgOfSize a E.y (M i j)) (i j : Fin n) :
     AlgOfSize (G (G (G a))) E.y (M⁻¹ i j) := by
@@ -50,7 +50,7 @@ private theorem detIdentity_12 (hL : SizeCalculus.ModelCondition G) (hG : Valuat
     · exact hM k l
   have hdetImpl : AlgOfSize (G a) E.y M.det := (hL.2.1 E a (Fin n)).2 M hn' hM
   have hinv := (hL.1 E (G a) _ _ hdetImpl hdetImpl).2.2.2.1
-  have hIntermediateFieldEqTop_5 := algOfSize E.y hadj (hG.valuationStrictBound_2 (G a)).le
+  have hIntermediateFieldEqTop_5 := algOfSize E.y hadj (hG.lt_apply (G a)).le
   rw [inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv']
   exact (hL.1 E (G (G a)) _ _ hinv hIntermediateFieldEqTop_5).2.1
 
@@ -60,14 +60,14 @@ private theorem cardLeG_7 (X : EtaleCoordinates) {g : ℕ} (hS : X.CardNatAbsCon
   simp only [Fintype.card_sum, Fintype.card_fin] at this ⊢
   omega
 
-private theorem algOfSize_89 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (X : EtaleCoordinates) {g : ℕ}
+private theorem algOfSize_89 (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (X : EtaleCoordinates) {g : ℕ}
     (hS : X.CardNatAbsCondition g) (a : Fin X.s) {x : X.K} (hx : AlgOfSize g X.y x) :
     AlgOfSize (G (G g)) X.y (X.D a x) := by
   let E : FieldCharZeroCharZeroQuotData := ⟨X.K, Fin X.m ⊕ Fin X.s, X.y, hS.indep⟩
   have hcard := cardLeG_7 X hS
-  have hcardImpl : Fintype.card E.τ ≤ G g := hcard.trans (hG.valuationStrictBound_2 g).le
+  have hcardImpl : Fintype.card E.τ ≤ G g := hcard.trans (hG.lt_apply g).le
   refine (hL.2.2.2.2.2.2.2.1 E (G g) (X.D a) x ⟨hcardImpl, hcardImpl, fun l => ?_⟩
-    (algOfSize X.y hx (hG.valuationStrictBound_2 g).le))
+    (algOfSize X.y hx (hG.lt_apply g).le))
   have hg : 1 ≤ g := le_trans (Fintype.card_pos_iff.mpr ⟨l⟩) hcard
   have h01Impl := algOfSize_86 hL hG E (hG.1 hg)
   change AlgOfSize (G g) X.y (X.D a (X.y l))
@@ -136,16 +136,16 @@ theorem dualIndep_2 : LiftHeightTransferCondition_3 := by
         rw [sum_smul_derivation_apply, Finset.sum_div]
         simp_rw [mul_div_assoc]
         exact h2
-    have hValueNeZero_17 : ∀ j, ξ j ≠ 0 := fun j hj => by
+    have argumentInProof_430 : ∀ j, ξ j ≠ 0 := fun j hj => by
       have h1 := hD.2 j j
       rw [hj, div_zero] at h1
       simp at h1
     have aevalInProof_89 : ∀ c j, D c (ξ j) = if c = j then ξ j else 0 := fun c j => by
       have h1 := hD.2 c j
-      rw [div_eq_iff (hValueNeZero_17 j)] at h1
+      rw [div_eq_iff (argumentInProof_430 j)] at h1
       rw [h1]
       split_ifs <;> simp
-    refine ⟨D, hD, hD.1, linearIndependentInProof_35 D ξ ξ hValueNeZero_17 aevalInProof_89, fun c i => ?_⟩
+    refine ⟨D, hD, hD.1, linearIndependentInProof_35 D ξ ξ argumentInProof_430 aevalInProof_89, fun c i => ?_⟩
     have hvalImpl : D c (X.T i) = M⁻¹ c i := by
       change (∑ a, M⁻¹ c a • X.D a) (X.T i) = _
       simp [X.dual]
@@ -153,15 +153,15 @@ theorem dualIndep_2 : LiftHeightTransferCondition_3 := by
     have hg1 : 1 ≤ g := le_trans (Nat.one_le_iff_ne_zero.mpr (Fin.pos c).ne') hsg
     have hNormLeX : ∀ a i, AlgOfSize (G (G (G (G g)))) X.y (M a i) := fun a i => by
       have hDa := algOfSize_89 hL hG X hS a (hξ i)
-      have hAevalIffEval := algOfSize X.y (hξ i) (hG.bLePow 2 g)
+      have hAevalIffEval := algOfSize X.y (hξ i) (hG.le_iterate 2 g)
       have hinv := (hL.1 E (G (G g)) _ _ hAevalIffEval hAevalIffEval).2.2.2.1
-      have hMulMemIdentity_4 := algOfSize X.y hDa (hG.valuationStrictBound_2 _).le
+      have hMulMemIdentity_4 := algOfSize X.y hDa (hG.lt_apply _).le
       have := (hL.1 E (G (G (G g))) _ _ hMulMemIdentity_4 hinv).2.1
       rw [hM, of_apply, div_eq_mul_inv]
       exact this
     have h01Impl := algOfSize_86 hL hG E (a := G (G (G (G g))))
-      ((hG.1 hg1).trans (hG.bLePow 3 (G g)))
-    exact hupImpl 7 (by norm_num) (detIdentity_12 hL hG E M (hsg.trans (hG.bLePow 4 g)) h01Impl hNormLeX c i)
+      ((hG.1 hg1).trans (hG.le_iterate 3 (G g)))
+    exact hupImpl 7 (by norm_num) (detIdentity_12 hL hG E M (hsg.trans (hG.le_iterate 4 g)) h01Impl hNormLeX c i)
   · classical
     obtain ⟨B, hsub, hB⟩ :=
       exists_isTranscendenceBasis_superset (R := X.κ) (s := Set.range t) hind.to_subtype_range
@@ -169,12 +169,12 @@ theorem dualIndep_2 : LiftHeightTransferCondition_3 := by
     let F : Fin b → Derivation ℚ X.K X.K := fun k => D' ⟨t k, hsub ⟨k, rfl⟩⟩
     have hF : ∀ k l, F k (t l) = if k = l then 1 else 0 := fun k l => by
       have h := hD'.2 ⟨t k, hsub ⟨k, rfl⟩⟩ ⟨t l, hsub ⟨l, rfl⟩⟩
-      by_cases existsDenCast : k = l
-      · subst existsDenCast
+      by_cases argumentInProof_398 : k = l
+      · subst argumentInProof_398
         simpa using h
       · have hNeInProof : (⟨t k, hsub ⟨k, rfl⟩⟩ : B) ≠ ⟨t l, hsub ⟨l, rfl⟩⟩ :=
-          fun e => existsDenCast (hind.injective (congrArg Subtype.val e))
-        simpa [existsDenCast, hNeInProof] using h
+          fun e => argumentInProof_398 (hind.injective (congrArg Subtype.val e))
+        simpa [argumentInProof_398, hNeInProof] using h
     have hexpImpl := hzInProof X.K X.κ X.s X.T X.D X.basis ⟨X.vertical, X.dual⟩
     let P : Matrix (Fin X.s) (Fin b) X.K := Matrix.of fun j l => X.D j (t l)
     let N : Matrix (Fin b) (Fin X.s) X.K := Matrix.of fun k j => F k (X.T j)
@@ -215,9 +215,9 @@ theorem dualIndep_2 : LiftHeightTransferCondition_3 := by
         rw [hvalImpl]
         have hNormLeX : ∀ r l, AlgOfSize (G (G g)) X.y (Q r l) := fun r l =>
           algOfSize_89 hL hG X hS (R r) (ht l)
-        have h01Impl := algOfSize_86 hL hG E (a := G (G g)) ((hG.1 hg1).trans (hG.valuationStrictBound_2 _).le)
+        have h01Impl := algOfSize_86 hL hG E (a := G (G g)) ((hG.1 hg1).trans (hG.lt_apply _).le)
         exact hupImpl 5 (by norm_num)
-          (detIdentity_12 hL hG E Q ((hbs.trans hsg).trans (hG.bLePow 2 g)) h01Impl hNormLeX k r₀)
+          (detIdentity_12 hL hG E Q ((hbs.trans hsg).trans (hG.le_iterate 2 g)) h01Impl hNormLeX k r₀)
       · simp only [not_exists] at h
         have hvalImpl : D k (X.T i) = 0 := by
           change (∑ r, Q⁻¹ k r • X.D (R r)) (X.T i) = _

@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.EffectiveSzpiroAndCount.HeightTransfer
-import P.ShafarevichVarieties.EffectiveSzpiroAndCount.ScalarColumnImage
+import P.ShafarevichVarieties.EffectiveSzpiroAndCount.NormPowLeOfEvalPderivEq
 set_option autoImplicit false
 
 noncomputable section
@@ -25,7 +25,7 @@ theorem matrixPrimrecMap : PrimrecFactorialCondition → MvPolynomialIsHomogeneo
   refine ⟨fun g d3 r r' i j => ?_, fun g B b B1Impl hg α => (SmoothHypersurfaces.PrimesIntegralIdentityCondition.intermediateFieldGt hF b (by linarith) hg α).trans ?_⟩
   · have one : ∀ (g : GL (Fin n) ℂ) (G : SmoothHypersurfaces.addSubmonoidInProof n) (μ : ℝ), G.IsHomogeneous d → SmoothHypersurfaces.EqvMvPolynomialCondition d H G → SmoothHypersurfaces.EqvMvPolynomialCondition d H (SmoothHypersurfaces.subst g⁻¹.val G) → (∀ i j, ‖g⁻¹.val i j‖ ≤ μ) →
         ∀ i j, ‖g.val i j‖ ^ (d - 1) ≤ (n * M * d : ℕ) * H ^ 2 * μ := fun g G μ h p q m i j => by
-      have := SmoothHypersurfaces.PrimesIntegralIdentityCondition.scalarColumnImage h p.1 q.2 (y := g.val.mulVec (Pi.single j 1)) m j (fun l => by
+      have := SmoothHypersurfaces.PrimesIntegralIdentityCondition.norm_pow_le_of_eval_pderiv_eq h p.1 q.2 (y := g.val.mulVec (Pi.single j 1)) m j (fun l => by
         rw [(constantCoeffEqAdd n ℂ G).2.2.2.2.2.2.2.1, Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec]) i
       rw [Matrix.mulVec_single_one, ← hM] at this
       exact this

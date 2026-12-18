@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 namespace InvMulEqDivMulNonposOfNonnegOfTheory
 
 theorem algebraMapLePow_5 {S G L l B Q Λ k R d algebraMapInProof : ℝ} (hS : 100 ≤ S) (hSLeSubmoduleCompletion : S ^ 50 ≤ G) (hΛ : G ^ 1000 ≤ Λ)
@@ -25,7 +25,7 @@ theorem algebraMapLePow_5 {S G L l B Q Λ k R d algebraMapInProof : ℝ} (hS : 1
   have hLeSelfPowIdentity_13 : l ≤ G := (le_self_pow₀ hl1Impl (by norm_num)).trans hPowLeG_3
   have hk0Impl : 0 ≤ k := by linarith
   have hR0Impl : 0 ≤ R := by linarith
-  have hAlgebraMapNeZero : 0 ≤ l := by linarith
+  have argumentInProof_405 : 0 ≤ l := by linarith
   have hG2Impl : G ^ 2 = G * G := by ring
   have hKMembership_2 : k ≤ G ^ 2 := hKStrictBound.trans (pow_le_pow_left₀ (by linarith) monicInProof_37 2)
   have hAlgebraMapEqLL : l * L ^ 2 ≤ G ^ 3 := by
@@ -56,7 +56,7 @@ theorem algebraMapLePow_5 {S G L l B Q Λ k R d algebraMapInProof : ℝ} (hS : 1
     have h := mul_le_mul_of_nonneg_right (by linarith : (2 : ℝ) ≤ G) (by positivity : (0 : ℝ) ≤ G ^ 2)
     rw [h3]; linarith
   have hlB : l * B ≤ G ^ 2 := by
-    calc l * B ≤ l * (l * S) := mul_le_mul_of_nonneg_left hB hAlgebraMapNeZero
+    calc l * B ≤ l * (l * S) := mul_le_mul_of_nonneg_left hB argumentInProof_405
       _ = l ^ 2 * S := by ring
       _ ≤ G * G := mul_le_mul hPowLeG_3 hZeroLocusDistinct (by linarith) hG0Impl
       _ = G ^ 2 := by ring
@@ -163,8 +163,8 @@ theorem algebraMapLePow_4 {S L l a lq k R d algebraMapInProof : ℝ} (hS : 100 �
   have hValueNonneg_95 : L ^ 40 ≤ S := le_trans (pow_le_pow_right₀ (by linarith) (by norm_num)) hBallMembership
   have h0 := ZeroFreeHalfPlane.logLePow_19 hS hL hValueNonneg_95 hl hLogLeL_2 ha0 ha hq0Impl hq hk3 hKStrictBound hR1 hR
   have hl1Impl : 1 ≤ l := le_trans (one_le_pow₀ (by linarith)) hl
-  have existsDenCast : 0 < k * l := by positivity
-  rw [div_le_iff₀ existsDenCast] at h0 ⊢
+  have argumentInProof_398 : 0 < k * l := by positivity
+  rw [div_le_iff₀ argumentInProof_398] at h0 ⊢
   have hT : 0 ≤ 20 * k ^ 2 * (l * a + 4) * (l + l * a + 4) := by positivity
   have pointsInProof_13 : 36 ≤ 4 * k ^ 2 * R := by nlinarith
   have logInProof_152 : 1 ≤ Real.log (4 * k ^ 2 * R) := by
@@ -203,4 +203,4 @@ theorem algebraMapLePow_4 {S L l a lq k R d algebraMapInProof : ℝ} (hS : 100 �
     _ = l * L ^ 42 * (k * l) := by ring
 
 end InvMulEqDivMulNonposOfNonnegOfTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

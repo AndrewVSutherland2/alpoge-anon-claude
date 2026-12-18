@@ -24,14 +24,14 @@ private theorem encardLeB_3 {α β : Type} (f : α → β) {A : Set α} {B : ℕ
   norm_cast at this
   omega
 
-private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : (x + 2) ^ 2 ≤ G x :=
+private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : (x + 2) ^ 2 ≤ G x :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 x)
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : x ≤ G x := by
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : x ≤ G x := by
   have := powBoundInProof_49 hG x
   nlinarith
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤
     b') :
     G^[i] b ≤ G^[j] b' := by
   refine ((hG.1.iterate i) hb).trans ?_
@@ -39,19 +39,19 @@ private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) 
   rw [add_comm, Function.iterate_add_apply]
   exact Function.id_le_iterate_of_id_le (fun x => mulLePow_3 hG x) m _
 
-private theorem xLePow_4 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij :
+private theorem xLePow_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij :
     i ≤ j) :
     x ≤ G^[j] b :=
   hx.trans (powBoundInProof_6 hG hij le_rfl)
 
-private theorem addLeMax {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤
+private theorem addLeMax {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤
     G^[i] b) :
     x + y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   have := powBoundInProof_49 hG (G^[i] b)
   nlinarith
 
-private theorem mulLeMax_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤
+private theorem mulLeMax_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤
     G^[i] b) :
     x * y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
@@ -59,12 +59,12 @@ private theorem mulLeMax_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x 
   have := Nat.mul_le_mul hx hy
   nlinarith
 
-private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x : ℕ} (hx : x ≤ G^[i] b) :
+private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x : ℕ} (hx : x ≤ G^[i] b) :
     G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hG.1 hx
 
-private theorem smallLePow {G : ℕ → ℕ} (hG : ValuationCondition G) {x : ℕ} (b : ℕ) (hx : x ≤ 4) : x ≤ G^[1]
+private theorem smallLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x : ℕ} (b : ℕ) (hx : x ≤ 4) : x ≤ G^[1]
     b := by
   have := powBoundInProof_49 hG b
   have h4 : 2 ^ 2 ≤ (b + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
@@ -142,7 +142,7 @@ private theorem addBound_706 {a c e h σ m M : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c
   have e1 : 1 + h + m ≤ (1 + c) * (1 + M) + e := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_left e1 ha]
 
-private theorem addGtCard_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hW : NumberFieldIntermediateField G) (hK : ErrNumberFieldCondition G)
+private theorem addGtCard_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hW : NumberFieldIntermediateField G) (hK : ErrNumberFieldCondition G)
     (hB : CorollariesCondition_5 G) {g : ℕ} (hg : 2 ≤ g) {E K₀ : Type} [Field E] [NumberField E] [Field K₀]
     [Algebra E K₀] (G₁ : E[X][X]) (t₀ y₀ : K₀) (hK₀ : IsCurveFunctionField E K₀) (hg₀ : functionFieldGenus E K₀ = g)
     (hm₀ : IsModel G₁ t₀ y₀) (hdegImpl : DegreeLe G₁ (hspanFinrank g)) {σ : ℝ} (hσ : 0 ≤ σ)
@@ -226,7 +226,7 @@ private theorem addGtCard_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hW : 
   · refine (Set.encard_image_le _ _).trans ((not_lt.mp hN).trans ?_)
     exact_mod_cast Nat.le_add_right _ _
 
-private theorem valueLeFinrank_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hF : NumberFieldFinrankCondition_20) (hW :
+private theorem valueLeFinrank_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hF : NumberFieldFinrankCondition_20) (hW :
     NumberFieldIntermediateField G)
     (hSub : NumberFieldDegreeLeCondition_3 G) (hL : ErrNumberFieldCondition_2 G) (hK : ErrNumberFieldCondition G) (hB : CorollariesCondition_5 G) {g : ℕ}
         (hg : 2 ≤ g)
@@ -304,7 +304,7 @@ private theorem valueLeFinrank_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (
   push_cast
   exact le_rfl
 
-private theorem valueLeRange {G : ℕ → ℕ} (hG : ValuationCondition G) (hF : NumberFieldFinrankCondition_20) (hW : NumberFieldIntermediateField G)
+private theorem valueLeRange {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hF : NumberFieldFinrankCondition_20) (hW : NumberFieldIntermediateField G)
     (hSub : NumberFieldDegreeLeCondition_3 G) (hL : ErrNumberFieldCondition_2 G) (hK : ErrNumberFieldCondition G) (hB : CorollariesCondition_5 G) {g : ℕ}
         (hg : 2 ≤ g)
     (d : ℕ) {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] (G₀ : F[X][X]) (t y : K)
@@ -361,7 +361,7 @@ private theorem valueLeRange {G : ℕ → ℕ} (hG : ValuationCondition G) (hF :
     (hs0 valuationSubringRatFunc_4) hT hcoefImpl fun O hO => ⟨(hmem O hO).1, (hmem O hO).2, hToFinsetExistsMinImage O hO⟩
   rwa [show finrank ℚ (adjoin ℚ (T valuationSubringRatFunc_4)) = k from hSubalgebraEqSubmodule.2] at this
 
-private theorem powBoundInProof_1832 {G : ℕ → ℕ} (hG : ValuationCondition G) {g k b : ℕ} (hgb : g ≤ b) (hkbImpl : k ≤ b) :
+private theorem powBoundInProof_1832 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g k b : ℕ} (hgb : g ≤ b) (hkbImpl : k ≤ b) :
     hspanFinrankFactorial G g k ≤ G^[28] b := by
   have up : ∀ {i j x : ℕ}, x ≤ G^[i] b → i ≤ j → x ≤ G^[j] b := fun hx hij => xLePow_4 hG
       hx hij
@@ -425,7 +425,7 @@ private theorem powBoundInProof_1832 {G : ℕ → ℕ} (hG : ValuationCondition 
   have i2Impl := addLeMax hG (up expInProof_151 (by norm_num)) i1Impl
   exact addLeMax hG (up ha (by norm_num)) i2Impl
 
-private theorem disjointUnionBound {G : ℕ → ℕ} (hG : ValuationCondition G) (g d : ℕ) :
+private theorem disjointUnionBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g d : ℕ) :
     (∑ k ∈ Finset.range (d + 1), hspanFinrankFactorial G g k) * (2 * hspanFinrank g) ≤ G^[99] (g + d) := by
   set b := g + d
   have up : ∀ {i j x : ℕ}, x ≤ G^[i] b → i ≤ j → x ≤ G^[j] b := fun hx hij => xLePow_4 hG

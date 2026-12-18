@@ -304,7 +304,7 @@ theorem spec [Finite σ] [Algebra k F] [Algebra k E] [IsScalarTower k F E] (hk :
   exact ⟨n, _, e⟩
 
 omit l hξ in
-theorem evalDistinctEqComapSubmodule [Finite σ] {μ : Type} {δ : ℕ} {a : ℕ → μ → MvPolynomial σ k} {b : ℕ → MvPolynomial σ k}
+theorem exists_lift_div_of_totalDegree_le [Finite σ] {μ : Type} {δ : ℕ} {a : ℕ → μ → MvPolynomial σ k} {b : ℕ → MvPolynomial σ k}
     (ha : ∀ n i, (a n i).totalDegree ≤ δ) (hb : ∀ n, (b n).totalDegree ≤ δ) (b0Impl : ∀ n, aeval (ξ n) (b n) ≠ 0) {y : σ → E}
     (hy : ∀ i, ρ (y i) = ϖ fun n => ξ n i) : ∃ η : σ ⊕ μ → E, ∀ i, ρ (η i) =
       ϖ fun n => Sum.elim (ξ n) (fun i => aeval (ξ n) (a n i) / aeval (ξ n) (b n)) i := by

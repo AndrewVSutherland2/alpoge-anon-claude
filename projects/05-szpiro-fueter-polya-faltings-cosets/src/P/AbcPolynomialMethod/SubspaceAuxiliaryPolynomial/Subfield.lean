@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.ArithmeticRothCondition
+public import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.AuxPolynomialStepStatements
 
 @[expose] public section
 

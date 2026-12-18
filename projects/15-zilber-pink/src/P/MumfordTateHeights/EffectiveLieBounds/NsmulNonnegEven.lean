@@ -219,19 +219,19 @@ theorem algebraicIndependentEqZero : ThetaGaloisOrbits.FlipClosedCondition := by
     linear_combination (norm := (apply le_of_eq; module)) Q.existsCharZeroIsAlgClosed.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
   · rw [← logLePow (h0 _) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (by simp [h0]), subEqCard_2 c0, subEqCard_2 (h0 _)]
     linear_combination (norm := (apply le_of_eq; module)) Q.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
-  · have constantZeroImpl : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
-    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero constantZeroImpl).2 B1Impl
+  · have argumentInProof_141 : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
+    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero argumentInProof_141).2 B1Impl
     have t : ∀ a, ψ a ≤ B ∧ 1 ≤ B * ψ a → logLeNatAbs (ψ a) ≤ logLeNatAbs B ∧ -logLeNatAbs (ψ a) ≤ logLeNatAbs B := fun a h => by
-      have := (logLePow one_ne_zero (mul_ne_zero constantZeroImpl (h0 a))).2 h.2
-      rw [valueEqZero_15, mulBoundInProof_5 constantZeroImpl (h0 a)] at this
-      exact ⟨(logLePow (h0 a) constantZeroImpl).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
-    have toAffinePoint := mul_ne_zero constantZeroImpl c0
+      have := (logLePow one_ne_zero (mul_ne_zero argumentInProof_141 (h0 a))).2 h.2
+      rw [valueEqZero_15, mulBoundInProof_5 argumentInProof_141 (h0 a)] at this
+      exact ⟨(logLePow (h0 a) argumentInProof_141).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
+    have toAffinePoint := mul_ne_zero argumentInProof_141 c0
     constructor
-    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       linear_combination (norm := (apply le_of_eq; module)) Q.mprInProof p bp (fun i => t _ (h1 i)) (fun i i' c => t _ (h2 i i' c)) n m hm +
         nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))
     · rw [← logLePow one_ne_zero (mul_ne_zero (pow_ne_zero _ toAffinePoint) (h0 _)), valueEqZero_15, mulBoundInProof_5 (pow_ne_zero _ toAffinePoint) (h0 _),
-        subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+        subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       have := Q.existsCharZeroIsAlgClosed.mprInProof p bp (fun i => by simpa using (t _ (h1 i)).symm)
         (fun i i' c => by simpa using (t _ (h2 i i' c)).symm) n m hm
       linear_combination (norm := (apply le_of_eq; module)) this + nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))

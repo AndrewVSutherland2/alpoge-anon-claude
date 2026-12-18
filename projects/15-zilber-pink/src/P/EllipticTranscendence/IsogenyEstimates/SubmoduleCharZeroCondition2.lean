@@ -130,10 +130,10 @@ def valuationNNReal (w : FinitePlace F) : Valuation F NNReal where
 
 lemma valuationNNRealIdentity (w : FinitePlace F) (x : F) : ((valuationNNReal w x : NNReal) : ℝ) = w x := rfl
 
-lemma pointSubmoduleLeMax_2 (hC : SubmoduleCharZeroCondition_27) (w : FinitePlace F) {l : F} (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1)
+lemma pointSubmoduleLeMax_2 (hC : SubmoduleCharZeroCondition_27) (w : FinitePlace F) {l : F} (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1)
     {T : (weierstrassCurveSubmodule l).toAffine.Point} {n : ℕ} (hn : 0 < n) (hLogBound_39 : n • T = 0) (hT : T ≠ 0) :
     w (pointSubmodule T) * w (n : F) ^ 2 ≤ max 1 (w l) := by
-  have h := NNReal.coe_le_coe.mpr (hC F NNReal (valuationNNReal w) l hAlgebraMapNeZero hl1Impl T n hn hLogBound_39 hT)
+  have h := NNReal.coe_le_coe.mpr (hC F NNReal (valuationNNReal w) l argumentInProof_405 hl1Impl T n hn hLogBound_39 hT)
   simp only [NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_max, NNReal.coe_one, valuationNNRealIdentity] at h
   exact h
 
@@ -155,7 +155,7 @@ lemma valueNeZero_604 (l : F) (L : Type) [Field L] [Algebra F L] [DecidableEq L]
   | zero => exact absurd rfl hT
   | some x y h => exact Point.some_ne_zero _
 
-lemma pointSubmoduleLeMax (hC : ToAffinePointCondition_4) (w : InfinitePlace F) {l : F} (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1)
+lemma pointSubmoduleLeMax (hC : ToAffinePointCondition_4) (w : InfinitePlace F) {l : F} (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1)
     {T : (weierstrassCurveSubmodule l).toAffine.Point} {n : ℕ} (hn : 0 < n) (hLogBound_39 : n • T = 0) (hT : T ≠ 0) :
     w (pointSubmodule T) ≤ 15 * (n : ℝ) ^ 2 * max 1 (w l) := by
   let _ : Algebra F ℂ := w.embedding.toAlgebra
@@ -163,7 +163,7 @@ lemma pointSubmoduleLeMax (hC : ToAffinePointCondition_4) (w : InfinitePlace F) 
     simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map, weierstrassCurveSubmodule, arrIdentity,
       RingHom.algebraMap_toAlgebra, map_zero, map_neg, map_add, map_one]
   obtain ⟨T', hx', hn', hT'⟩ := injectiveIdentity_2 hE (toAffinePoint l ℂ T) n
-  have h0 : w.embedding l ≠ 0 := (_root_.map_ne_zero _).mpr hAlgebraMapNeZero
+  have h0 : w.embedding l ≠ 0 := (_root_.map_ne_zero _).mpr argumentInProof_405
   have h1 : w.embedding l ≠ 1 := by
     intro h
     apply hl1Impl
@@ -434,7 +434,7 @@ lemma logHeightBound_77 (l : F) :
   linarith
 
 theorem valuationIdentityCastNeZero (hcoverAdm : SubmoduleCharZeroCondition_27) (hCc : ToAffinePointCondition_4) : NumberFieldAddSubgroupCondition_3 := by
-  intro F _ _ _ l hAlgebraMapNeZero hl1Impl C _
+  intro F _ _ _ l argumentInProof_405 hl1Impl C _
   have hn : 0 < valuationIdentity l C := valuationIdentityPos l C
   have hn0Impl : (valuationIdentity l C : F) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
   have hN1 : (1 : ℝ) ≤ (valuationIdentity l C : ℝ) := Nat.one_le_cast.mpr hn
@@ -478,7 +478,7 @@ theorem valuationIdentityCastNeZero (hcoverAdm : SubmoduleCharZeroCondition_27) 
     have hValuationIdentityEqInvAnti : (v (valuationIdentity l C : F))⁻¹ ≤ ι := by rw [hι]; exact inv_anti₀ hpos hValuationIdentityEqBy_2
     have hx : ∀ T ∈ toAffinePoint_12 l C, v (pointSubmodule T) ≤ m * ι ^ 2 := by
       intro T hT
-      have h := pointSubmoduleLeMax_2 hcoverAdm v hAlgebraMapNeZero hl1Impl hn (valuationIdentityEqZero_16 l C hT.1) hT.2
+      have h := pointSubmoduleLeMax_2 hcoverAdm v argumentInProof_405 hl1Impl hn (valuationIdentityEqZero_16 l C hT.1) hT.2
       have h2 : v (pointSubmodule T) ≤ m * ((v (valuationIdentity l C : F))⁻¹) ^ 2 := by
         rw [inv_pow, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
         exact h
@@ -514,7 +514,7 @@ theorem valuationIdentityCastNeZero (hcoverAdm : SubmoduleCharZeroCondition_27) 
     have hN2 : 1 ≤ N ^ 2 := one_le_pow₀ hN1
     have hX : 1 ≤ X := by rw [hDerivativeIdentity_3]; nlinarith
     have hx : ∀ T ∈ toAffinePoint_12 l C, v (pointSubmodule T) ≤ X := fun T hT =>
-      pointSubmoduleLeMax hCc v hAlgebraMapNeZero hl1Impl hn (valuationIdentityEqZero_16 l C hT.1) hT.2
+      pointSubmoduleLeMax hCc v argumentInProof_405 hl1Impl hn (valuationIdentityEqZero_16 l C hT.1) hT.2
     obtain ⟨hP, hQ, hR⟩ := powBoundInProof_1010 v.val (fun k => InfinitePlace.map_natCast v k) l C X hX
       (hlm.trans (by rw [hDerivativeIdentity_3]; nlinarith)) hx hn0Impl
     have hPowEqLeTrans_9 : ∀ e : ℕ, e ≤ 6 → N ^ e ≤ N ^ 6 := fun e he => pow_le_pow_right₀ hN1 he

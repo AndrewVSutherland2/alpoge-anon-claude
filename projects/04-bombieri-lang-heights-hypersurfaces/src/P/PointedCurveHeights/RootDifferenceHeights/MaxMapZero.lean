@@ -2,7 +2,7 @@ import P.PointedCurveHeights.RootDifferenceHeights.FinitePlaceDiscr
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CurvesImpl
+namespace Arithmetic.MilnorWood.SuperellipticBounds
 
 open NumberField Height Module Polynomial
 open CoversAndRothBounds
@@ -149,4 +149,4 @@ theorem maxMapZero : ArithmeticCurvesCondition_2 := by
   refine hmainImpl.trans (le_of_eq ?_)
   ring
 
-end Arithmetic.MilnorWood.CurvesImpl
+end Arithmetic.MilnorWood.SuperellipticBounds

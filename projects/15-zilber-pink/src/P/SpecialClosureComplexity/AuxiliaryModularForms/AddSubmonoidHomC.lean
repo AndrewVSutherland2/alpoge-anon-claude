@@ -101,7 +101,7 @@ theorem existsPolynomialEval [Fintype σ] (b : r ∈ V k) (i : ValuationSubringV
 theorem mvPolynomialIdentity_196 (K : Subring ℂ) (le : subringInProof_16 ≤ K) : ∃ p, MvPolynomial.map K.subtype p = 𝔇 := mem_range_map_iff_coeffs_subset.2 fun c hc => by
   obtain ⟨α, -, rfl⟩ := mem_coeffs_iff.1 hc
   exact ⟨⟨_, le (h.ddImpl.2.2 α)⟩, rfl⟩
-theorem subringInProof_315 [Finite σ] (i : σ) (a : ValuationSubringValuationCondition x subringInProof_41 r) : ValuationSubringValuationCondition x subringInProof_41 (δ i r) := isDedekindDomainNeIsIntegral h subringInProof_41 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e e₀ => by
+theorem subringInProof_315 [Finite σ] (i : σ) (a : ValuationSubringValuationCondition x subringInProof_41 r) : ValuationSubringValuationCondition x subringInProof_41 (δ i r) := of_algebraTower h subringInProof_41 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e e₀ => by
   rw [ValuationSubringValuationCondition, ← e₀] at a ⊢
   obtain ⟨p, hp⟩ := mvPolynomialIdentity_196 h subringInProof_41 subringBound_9
   obtain ⟨Q, q0, q1Impl, q2Impl, q3Impl⟩ := aevalEquivEqMinpoly (aMemRange_2 subringInProof_41 cMemSubring) a
@@ -159,7 +159,7 @@ theorem subringPos_3 (a : ValuationSubringValuationCondition x subringInProof_41
 
 omit h in
 theorem fin : MvPolynomialEvalCondition_4 := fun e => ⟨0, fun R _ _ V x δ 𝔇 d h ν rk => ⟨fun i _ => subringInProof_315 h i,
-  isDedekindDomainNeIsIntegral h subringInProof_41 fun Ω F F₀ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e₁ e₀ => by
+  of_algebraTower h subringInProof_41 fun Ω F F₀ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e₁ e₀ => by
   haveI : IsNoetherianRing subringInProof_41 := inferInstanceAs (IsNoetherianRing SiegelModularVarieties.F.AlgebraicNumbersImpl)
   haveI : UniqueFactorizationMonoid subringInProof_41 := inferInstanceAs (UniqueFactorizationMonoid SiegelModularVarieties.F.AlgebraicNumbersImpl)
   have := noeth (aMemRange_2 (σ := Fin (e + 1)) subringInProof_41 cMemSubring) R Ω F F₀ fun b => by

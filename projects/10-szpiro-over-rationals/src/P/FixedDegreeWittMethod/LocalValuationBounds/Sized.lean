@@ -18,7 +18,7 @@ def NumberFieldIsGaloisCondition_53 (δ k₁ k₂ cN : ℕ) : Prop :=
     (S : 𝒞.InjInjectivePadicValNatData (algebraMap ℚ L) A E) (a₀ : A) (multiplicityLeMul : Bool) (Ps : Finset ℕ) (w : ℕ → PrImpl L) (rulesImpl : ℕ → ℕ),
     Nat.card (L ≃ₐ[ℚ] L) ≤ δ → Fintype.card A ≤ δ → (∀ i, Fintype.card (E i) ≤ δ) → 𝒞.D ≠ 0 →
     let v : ℚ[X] → L → L := fun a x => aeval x a / (𝒞.D : L)
-    (∀ q ∈ Ps, Over (w q) q ∧ BoundedDegreeImpl S.Θ (w q) q (rulesImpl q) ∧ (∀ i, BoundedDegreeImpl (S.ρ i) (w q) q (rulesImpl q)) ∧
+    (∀ q ∈ Ps, Over (w q) q ∧ BoundedSeparated S.Θ (w q) q (rulesImpl q) ∧ (∀ i, BoundedSeparated (S.ρ i) (w q) q (rulesImpl q)) ∧
       (∀ a, WithTopCondition (w q) q (-rulesImpl q) (v 𝒞.be (S.Θ a)) ∧ ∀ j, WithTopCondition (w q) q (-rulesImpl q) (v (𝒞.y j) (S.Θ a))) ∧
       (∀ i σ, WithTopCondition (w q) q (-rulesImpl q) (v (𝒞.zzImpl i) (S.ρ i σ))) ∧
       (∀ j, WithTopCondition (w q) q 0 (v (𝒞.y j) (S.Θ a₀))) ∧ (∀ i, WithTopCondition (w q) q 0 (v (𝒞.zzImpl i) (S.ρ i (S.s i a₀)))) ∧
@@ -167,7 +167,7 @@ theorem uniformPointsSize {mvPolynomialSubring cN : ℕ} (uniformPoints : Number
   obtain ⟨A, E, _, _, _, S, a₀, _, hΘ, hA, hE, -, -, -, hτ⟩ := uniformPoints J c t L ϑ hptImpl
   obtain ⟨hPsum_3, hOfComplex, hPsum_2⟩ := hτ τ
   have hJImpl : 1 ≤ J := hptImpl.size.1
-  have hD : (ptsIdentity 𝒜 𝒜.inf c t).D ≠ 0 := hptImpl.theoremProved.2.1
+  have hD : (ptsIdentity 𝒜 𝒜.inf c t).D ≠ 0 := hptImpl.relations_ne_separable.2.1
   have hxi : ∀ i, S.ρ i (S.s i a₀) = 𝒜.nodeInProof c t ϑ 𝒜.inf i := by
     intro i
     rw [← S.polynomialMvPolynomial i a₀, hΘ]
@@ -260,7 +260,7 @@ theorem hwPrimes_2 (psumInProof_5 : PrimePadicValNatCondition) (psumInProof_4 : 
     rw [← S.polynomialMvPolynomial i a₀, hΘ]; exact evalIdentity_91 c t (𝒜.polynomialMvPolynomial g i) ϑ
   obtain ⟨θ, e', e, vp, β, hValuationIdentity_2, leMaxRight, hq⟩ := hN L η ζ A E (ptsIdentity 𝒜 g c t) S a₀ (𝒜.multiplicityLeMul g)
     (Ps.image fun p : Nat.Primes => (p : ℕ)) w' (fun q => padicValNat q V) hptImpl.field.1 hA hE
-    hptImpl.theoremProved.2.1 (by
+    hptImpl.relations_ne_separable.2.1 (by
       intro q hq
       obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq
       obtain ⟨aevalSubalgebraCoe_2, hyv, hzvImpl, hcrImpl⟩ := hPs p hp

@@ -14,7 +14,7 @@ import P.SiegelModularVarieties.ProductLieSubalgebras.SubmatrixMulKroneckerMul
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.MbFour
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.HaveIAlgebraMap
 import P.SiegelModularVarieties.AnalyticDiscs.PropGramCard
-import P.SiegelModularVarieties.AnalyticDiscs.RowCoordinates
+import P.SiegelModularVarieties.AnalyticDiscs.UncurryLinearMap
 import P.SiegelModularVarieties.AnalyticDiscs.ISqEval
 import P.SiegelModularVarieties.PureShimuraAssembly.Submodule
 import P.SiegelModularVarieties.PureShimuraAssembly.BallDenseIInterOfIsOpen
@@ -33,10 +33,10 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 
-theorem submoduleSymInjectiveMatrix (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition)
+theorem submoduleSymInjectiveMatrix (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition)
     (colLeSpan : ContainsSpecialLinearCardCondition) (u1 : SequenceOfBlowupsCondition.U1Impl) (j1Impl : SequenceOfBlowupsCondition.LamAlgebraicNumbersCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (coreInProof_10 : SequenceOfBlowupsCondition.MvPolynomialIsConnectedCondition) (powBoundLeTrans : SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition_3)
     (analyticOnNhdInProof_2 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_5) (analyticOnNhdInProof_3 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_4) (k4 : SequenceOfBlowupsCondition.IntermediateFieldSubgroupEquiv) (mon : SequenceOfBlowupsCondition.SubmoduleCondition_7) (coreInProof_8 : SequenceOfBlowupsCondition.SubgroupLieSubalgebraCondition) : IdealMvPolynomialCondition_8 :=
   have h2 := ha2Impl j1Impl j2Impl hValuationSubringGtPowerSeries ha1Impl
@@ -49,6 +49,6 @@ theorem submoduleSymInjectiveMatrix (l1 : coefficientNormImpl) (l2Impl : Tendsto
     (movePush j1Impl j2Impl hValuationSubringGtPowerSeries coreInProof_10 powBoundLeTrans analyticOnNhdInProof_2 analyticOnNhdInProof_3 d2 f boundConditionFlat h2 e1 c keyInj huBall evalIsCoveringMapRestrictPreimage leDivIffMax pushEvalGt
       hcardEvalGt analyticAtMvPolynomial rootMove isPreconnectedOfForallPairEvalGt hrankRank hqMem starRingEndMulConj leDivIffNcard intermediateFieldBoundCondition uniqLift moveTwo
       ha3Impl aevalIdentity mapsToIdentity prodEqOne colIdentity isOpenMemTarget AddValuationCondition.totalDegreeEqAeval_2 OfAssociativeAlgebraOfAssociativeTheory.expLeTrans normIntCast ballInProof_7 equivPerm_5 submoduleCondition_4)
-    boundConditionFlat h2 e1 c mvPolynomialAeval_4 vanishingIdealEqIdeal aIdentity cardEqT mvPolynomialIdentity_8 G.mulIdentityOneIdentity aevalEqSpan idealIdentity_2 G.leRflJSquared G.addBoundCard_2 G.idealIdentityCard G.proveClosedDistanceConstraints_2 G.residueIffSub G.rangeInclusionGen G.haveIAlgebraMap algebraMapIdentity_3 diagonalEqZero AddValuationCondition.iSqEval
+    boundConditionFlat h2 e1 c mvPolynomialAeval_4 vanishingIdealEqIdeal aIdentity cardEqT mvPolynomialIdentity_8 G.mulIdentityOneIdentity aevalEqSpan idealIdentity_2 G.leRflJSquared G.addBoundCard_2 G.idealIdentityCard G.famClosure_of_complexStructureFacts G.residueIffSub G.rangeInclusionGen G.haveIAlgebraMap algebraMapIdentity_3 diagonalEqZero AddValuationCondition.iSqEval
     AddValuationCondition.opsCard addBoundCard AddValuationCondition.gramCard_2 AddValuationCondition.propGramCard matrixEqArithmeticAction_2 G.wittVector_7 G.valuationLtPow aMemIntermediateField
 end SiegelModularVarieties.GaloisOrbitLemmas

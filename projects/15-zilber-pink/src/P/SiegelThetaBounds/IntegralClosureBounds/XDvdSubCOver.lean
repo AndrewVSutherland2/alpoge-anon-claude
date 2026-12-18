@@ -235,7 +235,7 @@ theorem aMemComap {V : ValuationSubring L} (g : L ≃ₐ[submoduleMatrix_5 T] L)
 
 theorem subringMvPolynomial_4.valuationEqOne_2 (h : subringMvPolynomial_4 T O) (hκ : ArithmeticSubmoduleMatrixCondition (submoduleMatrix_5 (matrixInProof_43 T)) j) (hQ : ∀ m : ℕ, m ≠ 0 → IsUnit (m : P))
     (d0 : δ (T 0) = T 0) (d1 : ∀ i, i ≠ 0 → δ (T i) = 0) {w w₀ f c : L} (hw : w ∈ submoduleMatrix_5 T) (hw₀ : w₀ ∈ submoduleMatrix_5 (matrixInProof_43 T))
-    (finsuppStrictBound : w₀ ≠ 0) (hww : O.valuation (w - w₀) < 1)
+    (argumentInProof_399 : w₀ ≠ 0) (hww : O.valuation (w - w₀) < 1)
     (hwI : ∀ V : ValuationSubring L, (∀ x, j x ∈ V) → T 0 ∈ V → w ∈ V)
     (hf : ∀ V : ValuationSubring L, (∀ x, j x ∈ V) → T 0 ∈ V → f ∈ V) (Λ : Finset (ℕ × ℕ)) (k : ℕ)
     (hD : ∀ V : ValuationSubring L, (∀ x, j x ∈ V) → T 0 ∈ V → (T 0 * w)⁻¹ ∈ V → DDImpl δ Λ f ∈ V)
@@ -249,16 +249,16 @@ theorem subringMvPolynomial_4.valuationEqOne_2 (h : subringMvPolynomial_4 T O) (
     have := ((h.over hκ h.lt) _).2.2 (X_dvd_sub_C (p := J))
     rwa [map_sub, evalSubringClassEq, hJImpl] at this) hww
   set c₀ := J.coeff 0
-  have u0 := h.one _ hw₀ finsuppStrictBound
+  have u0 := h.one _ hw₀ argumentInProof_399
   obtain ⟨s, hs⟩ : ∃ s, T 0 = w₀ * s := ⟨T 0 / w₀, by field_simp⟩
   have s0 : s ≠ 0 := by rintro rfl; exact h.ne (by rw [hs, mul_zero])
   have submoduleMatrix_6 : s ∈ submoduleMatrix_5 T := by
     have := div_mem (intermediateFieldSubsetAdjoinMem T 0) (submoduleMatrixBound T hw₀)
-    rwa [hs, mul_div_cancel_left₀ _ finsuppStrictBound] at this
+    rwa [hs, mul_div_cancel_left₀ _ argumentInProof_399] at this
   have sumLeIsNonarchimedean : O.valuation s = O.valuation (T 0) := by rw [hs, map_mul, u0, one_mul]
   have morSubalgebraEndGt : δ s = s := by
     rw [hs, δ.leibniz, valueEqZero_468 δ d1 hw₀, smul_zero, add_zero, smul_eq_mul] at d0
-    exact mul_left_cancel₀ finsuppStrictBound d0
+    exact mul_left_cancel₀ argumentInProof_399 d0
   have leCiSupBddAboveRangeLe := sumLeIsNonarchimedean.trans_lt h.lt
   have hF := h.mvPolynomialEqEval hκ leCiSupBddAboveRangeLe submoduleMatrix_6 (c := c₀) (by rw [e0, hs])
   have hX := h.over hκ leCiSupBddAboveRangeLe
@@ -293,7 +293,7 @@ theorem subringMvPolynomial_4.valuationEqOne_2 (h : subringMvPolynomial_4 T O) (
     have prodEqMul : T 0 ∈ V.comap (g : L →+* L) := aMemComap g (intermediateFieldSubsetAdjoinMem T 0) (z1Impl ▸ (hV _).1)
     by_cases modularFormDiscriminant_2 : π ∣ C c₀
     · obtain ⟨q, hq⟩ := hF.mem π
-      have c0 : c₀ ≠ 0 := fun e => finsuppStrictBound (by rw [← e0, e, map_zero])
+      have c0 : c₀ ≠ 0 := fun e => argumentInProof_399 (by rw [← e0, e, map_zero])
       have hd : π.natDegree = 0 := by simpa using natDegree_le_of_dvd modularFormDiscriminant_2 (C_ne_zero.2 c0)
       have ld := (hV.metricStrictBound hF hπ (fun m hm d => hπ.not_isUnit (isUnit_of_dvd_unit d (hQ' m hm))) hq).valuationLtOne_5 δ
         (hV.valuationBound_8 hF hπ δ (fun x => disjointCen x ▸ (hV _).1) (by rw [disjointCen, derivative_of_natDegree_zero hd]; simp))

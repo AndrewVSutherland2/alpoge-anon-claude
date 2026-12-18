@@ -16,7 +16,7 @@ def inrInl_20 (τ : Pt g) (y : idealMvPowerSeries_2 g → ℚ) (z : Fin g → �
     let u : Fin g → ℂ := fun j => l j + a j
     let b : Fin g → ℂ := fun j => (y (.inl j) : ℂ)
     ex (u ⬝ᵥ τ *ᵥ u / 2 + u ⬝ᵥ (b + z) - a ⬝ᵥ b / 2)
-def pointSubmodule (M : ℕ) (τ : Pt g) (p : idealMvPowerSeries_2 g → ℝ) (c : toLexInProof g M) : ℂ := inrInl_20 τ (fun i => ((c i : ℕ) : ℚ) / M) (mapsToIdentity τ p)
+def pointSubmodule (M : ℕ) (τ : Pt g) (p : idealMvPowerSeries_2 g → ℝ) (c : toLexInProof g M) : ℂ := inrInl_20 τ (fun i => ((c i : ℕ) : ℚ) / M) (fromRealCoords τ p)
 def co (M : ℕ) (x : Y g n) : subalgebraInProof_5 g M n → ℂ
   | .inl c => spanBound M x.1 c.1 / spanBound M x.1 c.2
   | .inr (.inl c) => pointSubmodule M x.1 x.2.1 c.1 / pointSubmodule M x.1 x.2.1 c.2
@@ -28,7 +28,7 @@ def CoeffIsWeightedHomogeneousCondition_3 {M : ℕ} (K : snocLast) (F : MvPolyno
 def idealMvPolynomial_9 {M : ℕ} (𝒢 : Set (MvPolynomial (subringInProof_9 g M n) ℂ)) : Set (Y g n) := {x | x.1 ∈ pNeEval g ∧ ∀ F ∈ 𝒢,
   MvPolynomial.eval (Sum.elim (spanBound M x.1) (Sum.elim (pointSubmodule M x.1 x.2.1) fun j => ex (x.2.2 j))) F = 0}
 def ToRCondition_3 (V : Set (Y g n)) (x : Y g n) : Prop := ∀ (v : Fin g → ℂ) (v' : Fin n → ℂ),
-  (∀ (t : ℂ) p', mapsToIdentity x.1 p' = mapsToIdentity x.1 x.2.1 + t • v → (x.1, p', x.2.2 + t • v') ∈ V) → v = 0 ∧ v' = 0
+  (∀ (t : ℂ) p', fromRealCoords x.1 p' = fromRealCoords x.1 x.2.1 + t • v → (x.1, p', x.2.2 + t • v') ∈ V) → v = 0 ∧ v' = 0
 
 structure TrdegOverCondition (g n : ℕ) where
   𝔥 : Lie g
@@ -102,8 +102,8 @@ def NumberFieldMvPolynomialCondition_51 : Prop := ∀ g, PrimesPminLogPminData f
   mvPolynomialInProof_7 M ∈ k → (∀ c, (y c : ℂ) = spanBound M τ c.1 / spanBound M τ c.2) → ht y ≤ C * (logDiscr_2 k + Module.finrank ℚ k)
 def InrInlCondition_10 (σ : ℂ ≃+* ℂ) (τ τ' : Pt g) (u : ℕ → matrixSymplecticGroup g ℤ) (p p' : idealMvPowerSeries_2 g → ℝ) (c : ℕ → idealMvPowerSeries_2 g → ℤ) : Prop :=
   (∀ (N N' : ℕ) i, 0 < N' → N ∣ N' → (N : ℤ) ∣ c N i - c N' i) ∧ ∀ (N N' : ℕ) (j : ℤ), 0 < N' → 2 * N ^ 2 ∣ N' → ∃ s : ℂ, s ≠ 0 ∧ ∀ a : idealMvPowerSeries_2 g → ℤ,
-    σ (inrInl_20 τ (fun i => (a i : ℚ) / N) (mapsToIdentity τ fun i => j * p i / N)) =
-      s * inrInl_20 τ' (fun i => ((u N' *ᵥ a) i : ℚ) / N) (mapsToIdentity τ' fun i => j * (p' i + c N' i) / N)
+    σ (inrInl_20 τ (fun i => (a i : ℚ) / N) (fromRealCoords τ fun i => j * p i / N)) =
+      s * inrInl_20 τ' (fun i => ((u N' *ᵥ a) i : ℚ) / N) (fromRealCoords τ' fun i => j * (p' i + c N' i) / N)
 def ToRDerivationCondition : Prop := ∀ g σ (τ τ' : Pt g) u, SrcTgtCoreConditionToRData σ τ τ' u → (∀ p, ∃ p' c, InrInlCondition_10 σ τ τ' u p p' c) ∧
   (∀ p p' c q q' e, InrInlCondition_10 σ τ τ' u p p' c → InrInlCondition_10 σ τ τ' u q q' e → InrInlCondition_10 σ τ τ' u (p + q) (p' + q') (c + e)) ∧
   ∀ (φ φ' : matrixSymplecticGroup g ℤ) p p' c, ofRealIdentity τ * toR (derivationInProof φ) = toR (derivationInProof φ) * ofRealIdentity τ → SrcSubMembershipConstSrcData u u (derivationInProof φ) (derivationInProof φ') →

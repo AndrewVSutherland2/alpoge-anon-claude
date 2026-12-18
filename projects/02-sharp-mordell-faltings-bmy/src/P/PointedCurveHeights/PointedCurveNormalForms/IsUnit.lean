@@ -5,9 +5,9 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.ProdUnivIffFinsumZeroTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.ProdUnivIffFinsumZeroTheory
 
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -124,4 +124,4 @@ theorem isUnitInProof_54 {C : MvPolynomialPolynomialConstBallData R g} (hg : 0 <
     rw [Matrix.of_apply, conjIdentityEqSingle hC hE hg i.1.2 (le_of_lt hij)]
     exact (topIdentity_82 hC hE i.1.2).1 _ (by have : (j.1.1 : ℤ) < i.1.1 := (by exact_mod_cast hij); omega)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.ProdUnivIffFinsumZeroTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.ProdUnivIffFinsumZeroTheory

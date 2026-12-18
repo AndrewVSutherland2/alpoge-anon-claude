@@ -19,7 +19,7 @@ theorem kLeAdd_3 (A countablePolynomial n : ℕ) : PureShimuraBounds.Y.matrixInP
   ⟨_, fun Z i j k z a b d =>
     have z2Impl : (2 : ℝ) ≤ Z := by exact_mod_cast (by omega : 2 ≤ Z)
     have t := ((Le.c z2Impl 3).dNotMemAdjoin (j := 1) ⟨z2Impl, Z.cast_nonneg, (pow_one _).ge⟩).valuationIdentity_7 countablePolynomial
-    ((Le.c z2Impl A).dNotMemAdjoin ((t.nonnegativeInProof a).sumLeMul (t.nonnegativeInProof b))).sumLeMul ((Le.c z2Impl n).nonnegativeInProof d)⟩
+    ((Le.c z2Impl A).dNotMemAdjoin ((t.of_natCast_le a).sumLeMul (t.of_natCast_le b))).sumLeMul ((Le.c z2Impl n).of_natCast_le d)⟩
 variable {D : Dt}
 theorem selGrp_4 (grp : MvPolynomialTopCondition_7) (withLpEqStar : MvPolynomialTopCondition_21) (red : MvPolynomialTopCondition_5) (rat : MvPolynomialTopCondition_20) (logPos_2 : MvPolynomialTopCondition_37) (selGrp_3 : MvPolynomialTopCondition_94) (keep : LieCondition_2) (evalEqSum : CoreConditionSpanInsertCondition) (logLeNatAbs : PrimeLieCondition) (finiteDimensionalLeN : CharZeroCondition_8)
     (subalgebraInProof_271 : SpecialPointFrobenius.DetMatrixCondition_2) : MvPolynomialTopCondition_93 := fun D C g selImpl => by
@@ -38,7 +38,7 @@ theorem selGrp_4 (grp : MvPolynomialTopCondition_7) (withLpEqStar : MvPolynomial
   obtain ⟨r1, r2, -⟩ := red p e eg (by omega)
   have p3Impl : 3 < p := by omega
   have hBsInProof := bs.2.2.2.1
-  have u0 : (isKillingDistinct D.L ℚ).det ≠ 0 := detNeZero D.mem
+  have u0 : (killingMatrix D.L ℚ).det ≠ 0 := detNeZero D.mem
   have lq : ∀ M, ∀ k ∈ existsSingle D p M, rulesImpl ‖(q.1.1 : ℚ_[q.1.1])‖ (evalIdentity_26 q k - 1) → ∃ a, ad D.L _ a ∈ Algebra.adjoin ℚ_[q.1.1] {evalIdentity_26 q k} ∧
       ∀ z, ad D.L _ a *ᵥ z = 0 ↔ evalIdentity_26 q k *ᵥ z = z := fun M k m a => logLeNatAbs D _ _ h2 (lieEvalIdentity (arrGtSubring k m.1).1 q) fun i j => ⟨a i j, by
     rw [inv_eq_right_inv (B := evalIdentity_26 q k⁻¹) (by rw [← map_mul, K.mulEqOne_4 p3Impl m.1, map_one])]

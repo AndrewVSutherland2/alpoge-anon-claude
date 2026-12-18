@@ -10,7 +10,7 @@ open UniformBoundedness.RelativeReductionModP.IntermediateFieldSubgroupEquiv (su
 open UniformBoundedness.RelativeReductionModP.inlInr_2 (algebraMapEqSubmodule surjectiveSubmodule grpOverIdentity_7 filterPrime prodMembership submoduleEqW)
 open DynamicalSetting (AlgebraicClosureCarrier)
 theorem ofRealIdentity_3 {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {D : σ → Derivation k K K} {O : ValuationSubring K} {m m' : ℕ} {g : K}
-    {γ γ' : O.ValueGroup} (a : RelativeInequalityAt D O m g γ) (e : m = m') (l : γ ≤ γ') : RelativeInequalityAt D O m' g γ' := e ▸ a.mono l
+    {γ γ' : O.ValueGroup} (a : BoundedByJacobianPow D O m g γ) (e : m = m') (l : γ ≤ γ') : BoundedByJacobianPow D O m' g γ' := e ▸ a.mono l
 theorem ackBound {c c' q m : ℕ} (a : c ≤ c' + 1) (b : (q + 1) * (m + 2) ≤ c') : c * (m + 1) + q * (m + 2) < c' * (m + 2) := by
   nlinarith [Nat.mul_le_mul_right (m + 1) a]
 section
@@ -36,7 +36,7 @@ theorem centerInvariant (hW : KillingFormToSubmoduleCondition W) (t : τ → Ω)
 theorem ackMembership (uniformBounds_22 : SubmoduleToLinearMapCondition) (lim : SubringCharZeroCondition_2) (hW : KillingFormToSubmoduleCondition W) {t : τ → Ω} {y : κ → R} {D₀ D₁ D₂} (f₀ : subringInProof_4 (k := AlgebraicClosureCarrier) t D₀) (f₁ : subringInProof_4 (k := AlgebraicClosureCarrier) (Sum.elim (algebraMap Ω R ∘ t) y) D₁)
     (f₂ : subringInProof_4 (k := AlgebraicClosureCarrier) (Z t y ι) D₂) (un : ∀ D, subringInProof_4 (k := AlgebraicClosureCarrier) (Z t y ι) D → D = D₂) {V K : Submodule Ω R} {M 𝒦 : Submodule AlgebraicClosureCarrier L} (fVImpl : V.FG) (submoduleZMod_8 : K.FG) (ptsImage : M.FG)
     (secInProof_6 : 𝒦.FG) {m N i c c' l : ℕ} {b : Fin l → Ω} (hb : range t ⊆ range b)
-    (proveClosedDistanceConstraints : subringInProof_10 W t y (m + 2) N fun p _ C J => ∀ g ∈ grpOver (W Ω p) (W R p) V ^ (J - i) * grpOver _ _ K, C g ∈ grpOver (W Ω p) (W R p) V) (spanInProof_22 : span Ω (𝒦 : Set L) = pm ι K)
+    (argumentInProof_154 : subringInProof_10 W t y (m + 2) N fun p _ C J => ∀ g ∈ grpOver (W Ω p) (W R p) V ^ (J - i) * grpOver _ _ K, C g ∈ grpOver (W Ω p) (W R p) V) (spanInProof_22 : span Ω (𝒦 : Set L) = pm ι K)
     (valuationCondition_98 : ∀ g ∈ 𝒦, ValuationCondition AlgebraicClosureCarrier t y ι ((m + 2) * (N + i)) c' b g) (hM : ∀ g ∈ M, ValuationCondition AlgebraicClosureCarrier t y ι (m + 2) c b g ∧ g ∈ pm ι V) : ∃ M' : Submodule AlgebraicClosureCarrier L, M'.FG ∧
       (∀ g ∈ M', ValuationCondition AlgebraicClosureCarrier t y ι (m + 2) (max (c - 1) ((Fintype.card τ + 1) * (m + 2))) b g ∧ g ∈ pm ι V) ∧
       subringInProof_10 W t y (m + 2) N fun p _ C J => ∀ F ≤ grpOver (W Ω p) (W R p) V, ∀ F' ≤ grpOver (W Ω p) (W R p) V, ValuationSubringFintyCondition p (submoduleInProof_2 _ ∘ y) C (F ^ (J - i) * grpOver _ _ K) F' →
@@ -47,17 +47,17 @@ theorem ackMembership (uniformBounds_22 : SubmoduleToLinearMapCondition) (lim : 
   have cr := aevalIff_3 uniformBounds_22 hW f₀ f₁ f₂
   obtain ⟨M', hSpanEqBy_2, hLimSuccPos, aevalEqZero, val⟩ := lim W hW L _ (Z t y ι) (m + 2) (1 + (m + 2) * (N + i)) _ _ (Nat.succ_pos _) ((ptsImage.pow (m + 1)).mul (specInProof_3.pow (Fintype.card τ * (m + 2))))
     (((ptsImage.pow (1 + (N + i) * m)).mul secInProof_6).mul (specInProof_3.pow (Fintype.card τ * (m + 2) * (N + i)))) D₂ f₂
-  unfold subringInProof_10 at proveClosedDistanceConstraints ⊢
+  unfold subringInProof_10 at argumentInProof_154 ⊢
   have hUBound := aevalEqZero Ω (pm ι V) (prodMembership Finset.univ fun i => fVImpl.map (ι i).toLinearMap) (by
     unfold UniformBoundedness.RelativeReductionModP.ValuationCondition
-    filter_upwards [filterInProof_19 Ω R L hW, hom ι hW, cr, grpOverEqSpan, proveClosedDistanceConstraints, grpOverIdentity_12 ι hW fVImpl, grpOverIdentity_12 ι hW submoduleZMod_8, spanEqGrpOver Ω hW secInProof_6] with p o hm cr grpOverEqSpan proveClosedDistanceConstraints bV wittVector_5 powBoundCastInjective _ C' hC' j r hr hp g hg
+    filter_upwards [filterInProof_19 Ω R L hW, hom ι hW, cr, grpOverEqSpan, argumentInProof_154, grpOverIdentity_12 ι hW fVImpl, grpOverIdentity_12 ι hW submoduleZMod_8, spanEqGrpOver Ω hW secInProof_6] with p o hm cr grpOverEqSpan argumentInProof_154 bV wittVector_5 powBoundCastInjective _ C' hC' j r hr hp g hg
     obtain ⟨⟨_⟩, ⟨_⟩, -, ⟨_⟩, ⟨_⟩⟩ := o
     obtain rfl := Finset.mem_singleton.1 hr
     obtain ⟨ι', h, -⟩ := hm
     obtain ⟨⟨C, hC⟩, -, sec⟩ := cr
     have := mapDomainEqDegree (W AlgebraicClosureCarrier p) (W Ω p) (W L p)
     have hJImpl : (m + 1) * j + (1 + (N + i) * m) + i + N = (m + 1) * (j + (N + i)) + 1 := by ring
-    have a := (sec ι' h C C' hC hC' _ _ (proveClosedDistanceConstraints C (j + (N + i)) _ hC (hp.trans (by ring)) hJImpl)).1 g (sMemEval ι' (submoduleInProof_2 _ ∘ t) (M := grpOver (W AlgebraicClosureCarrier p) (W L p) M)
+    have a := (sec ι' h C C' hC hC' _ _ (argumentInProof_154 C (j + (N + i)) _ hC (hp.trans (by ring)) hJImpl)).1 g (sMemEval ι' (submoduleInProof_2 _ ∘ t) (M := grpOver (W AlgebraicClosureCarrier p) (W L p) M)
       ((span_le.2 fun a x => by
         obtain ⟨g, a1, a2, a3⟩ := submoduleIff_13.1 x
         exact submoduleIff_13.2 ⟨g, (hM g a1).2, a2, a3⟩).trans (bV ι' h).le) (Eq.trans powBoundCastInjective (by rw [spanInProof_22]; exact wittVector_5 ι' h)) ((grpOverEqSpan j _ hp hJImpl).le hg))
@@ -79,7 +79,7 @@ theorem ackMembership (uniformBounds_22 : SubmoduleToLinearMapCondition) (lim : 
     have aG := mulLeSubmodule_2 (powLeSubmodule elimInProof_8 (m + 1)) (powLeSubmodule botGt (Fintype.card τ * (m + 2)))
     have aH := mulLeSubmodule_2 (mulLeSubmodule_2 (powLeSubmodule elimInProof_8 (1 + (N + i) * m)) hSubmoduleBound) (powLeSubmodule botGt (Fintype.card τ * (m + 2) * (N + i)))
     have nm := ackBound (c := c) (q := Fintype.card τ) (m := m) (c' := max (c - 1) ((Fintype.card τ + 1) * (m + 2))) (Nat.le_add_of_sub_le (le_max_left _ _)) (le_max_right _ _)
-    show RelativeInequalityAt D₂ O (m + 2) g (ht (algebraMap Ω L ∘ b) O ^ max (c - 1) ((Fintype.card τ + 1) * (m + 2)))
+    show BoundedByJacobianPow D₂ O (m + 2) g (ht (algebraMap Ω L ∘ b) O ^ max (c - 1) ((Fintype.card τ + 1) * (m + 2)))
     generalize max (c - 1) ((Fintype.card τ + 1) * (m + 2)) = e at nm ⊢
     generalize ht (algebraMap Ω L ∘ b) O = h at aG aH h1 hβ ⊢
     have hvImpl : O.valuation (β ^ e) = h ^ e := by rw [map_pow, hβ]
@@ -121,7 +121,7 @@ theorem uniformBounds_37 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   obtain ⟨⟨D₀, f₀, -⟩, -⟩ := vEqZero AlgebraicClosureCarrier Ω permInProof_13 τ t tb
   obtain ⟨⟨D₁, f₁, -⟩, -⟩ := vEqZero AlgebraicClosureCarrier R submoduleZMod_10 _ _ (isTranscendenceBasisElim tb isHomogeneousIdentity.tb)
   obtain ⟨⟨D₂, f₂, un⟩, -⟩ := vEqZero AlgebraicClosureCarrier L fL _ (Z t y ι) (isTranscendenceBasisElim tb (hSec_5 κ y isHomogeneousIdentity.tb))
-  refine ⟨fun E lE mulBoundInProof_3 => ?_, fun m hm N ρ c l b K 𝒦 hb proveClosedDistanceConstraints hK hM => ?_⟩
+  refine ⟨fun E lE mulBoundInProof_3 => ?_, fun m hm N ρ c l b K 𝒦 hb argumentInProof_154 hK hM => ?_⟩
   · obtain ⟨s, rfl⟩ := ptsImage
     rw [span_span_of_tower] at mulBoundInProof_3
     filter_upwards [hom ι hW, grpOverIdentity_12 ι hW (fVImpl.of_le lE), (evalEqPow W hW Ω L).2.2.1 s s.finite_toSet] with p hm cardFactorial_2 bs _ _ T hT
@@ -132,11 +132,11 @@ theorem uniformBounds_37 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' (show 2 ≤ m from hm)
     have le := fun i : Fin (ρ + 1) => Nat.lt_succ_iff.1 i.2
     choose c' hc using fun i : Fin (ρ + 1) => (hK i (le i)).2.2.2
-    unfold IsAlgebraicSubfieldCondition subringInProof_10 at proveClosedDistanceConstraints
+    unfold IsAlgebraicSubfieldCondition subringInProof_10 at argumentInProof_154
     choose M' a1 a2 a3 using fun i : Fin (ρ + 1) => ackMembership uniformBounds_22 lim hW f₀ f₁ f₂ un fVImpl (hK i (le i)).1 ptsImage (hK i (le i)).2.1 (m := m) (N := N) (i := i) hb
       (by
         unfold subringInProof_10
-        filter_upwards [proveClosedDistanceConstraints] with p h _ C j J x y z using h C j J x y z i (le i)) (hK i (le i)).2.2.1 (hc i) hM
+        filter_upwards [argumentInProof_154] with p h _ C j J x y z using h C j J x y z i (le i)) (hK i (le i)).2.2.1 (hc i) hM
     refine ⟨⨆ i, M' i, fg_iSup _ a1, fun g hg => ?_, ?_⟩
     · have : ⨆ i, M' i ≤ submoduleInProof_318 AlgebraicClosureCarrier (m + 2) t y ι (max (c - 1) ((Fintype.card τ + 1) * (m + 2))) b ⊓ (pm ι V).restrictScalars AlgebraicClosureCarrier :=
         iSup_le fun i g x => ⟨submoduleIffValuationCondition.2 (a2 i g x).1, (a2 i g x).2⟩

@@ -9,9 +9,9 @@ public import P.EffectiveFunctionFields.DivisorialForms.SizedLevel
 public import P.EffectiveFunctionFields.DivisorialForms.SubfieldSubfield
 public import P.EffectiveFunctionFields.DivisorialForms.HgoodValuationCondition
 public import P.EffectiveFunctionFields.DivisorialForms.HgoodLevel
-public import P.ThetaNullHeights.SizedThetaPresentations.RootSharpMordellConjecture
+public import P.ThetaNullHeights.SizedThetaPresentations.PairOfLift
 public import P.ThetaNullHeights.SizedThetaPresentations.ExplicitInequalities
-public import P.ThetaNullHeights.SizedThetaPresentations.RootSharpMordellConjecture2
+public import P.ThetaNullHeights.SizedThetaPresentations.ConeFrameChartOfLift
 public import P.ThetaNullHeights.GradedReductionModels.HgoodHrank2
 public import P.ThetaIntegralModels.SiegelModularForms.LevelSlope
 public import P.ThetaIntegralModels.SiegelModularForms.Computable
@@ -37,11 +37,11 @@ def dualInProof_17 (g : ℕ) : ℕ := dualInProof_53 g * (4 * dualInProof_12 g *
 
 def eNNReal_5 (g M : ℕ) : ℕ := jumpRange (SpecialLinearGroupData.rangeSlope arithmeticAbelianHeights_13) (g + M)
 
-theorem eNNRealGt (size : ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
+theorem eNNRealGt (size : ∀ G G', JumpLift 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
     ConeCondition_14 dualInProof_17 eNNReal_5 eNNReal_5 (fun g M _ => 2 * eNNReal_5 g M) ∧
       Computable (jumpRange (SpecialLinearGroupData.rangeSlope arithmeticAbelianHeights_13)) :=
-  (rangeSingleLeSum (hGGIndepHspanHsize size hn Arithmetic.MatrixConditionSubmonoidSingleData.computableConst) Arithmetic.MatrixConditionSubmonoidSingleData.computableConst subfieldSubfield hgoodValuationCondition hgoodMono rootSharpMordellConjecture_2
-    hgoodLevel explicitInequalities_7 rootSharpMordellConjecture_5 hgoodHrank restrictImpl_2 hGGHpres dualInProof_53 _ _ unfoldDvdLe
+  (rangeSingleLeSum (hGGIndepHspanHsize size hn Arithmetic.MatrixConditionSubmonoidSingleData.computableConst) Arithmetic.MatrixConditionSubmonoidSingleData.computableConst subfieldSubfield hgoodValuationCondition hgoodMono pair_of_lift
+    hgoodLevel explicitInequalities_7 coneFrameChart_of_lift hgoodHrank restrictImpl_2 hGGHpres dualInProof_53 _ _ unfoldDvdLe
     (SpecialLinearGroupData.levelSlope dualGt)).imp_right
       fun h => h SpecialLinearGroupData.computableInProof_36
 
@@ -50,7 +50,7 @@ theorem computableInProof_41 : Computable dualInProof_17 :=
     (Primrec.nat_mul.to_comp.comp (Computable.const 4) computableDual)
     (Primrec.nat_mul.to_comp.comp (Computable.const 4) (computableDual.comp Computable.succ)))
 
-theorem sizeComputable (size : ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
+theorem sizeComputable (size : ∀ G G', JumpLift 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
     ComputableConeConditionCondition := by
   obtain ⟨h, hc⟩ := eNNRealGt size hn
   have hb : Computable₂ eNNReal_5 := hc.comp Primrec.nat_add.to_comp

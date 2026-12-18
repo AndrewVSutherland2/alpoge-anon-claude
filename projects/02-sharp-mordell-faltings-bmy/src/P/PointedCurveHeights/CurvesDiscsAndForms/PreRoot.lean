@@ -4,7 +4,7 @@ import P.PointedCurveHeights.CellHeightBounds.Filter
 import P.PointedCurveHeights.RootDifferenceHeights.HeightOneSpectrumNatGenerator
 
 namespace Arithmetic.MilnorWood.MarkedCurves
-open GenusImpl GenusImpl.PointedCurveCells GenusImpl.CellHeightBounds
+open PointedCurveNormalForms PointedCurveNormalForms.PointedCurveCells PointedCurveNormalForms.CellHeightBounds
 
 theorem coreInProof_3 (bGt : ModelCondition) (iooNeHasDerivAt : TopologicalSpaceMeromorphicAt) : DegreeMvPolynomialCondition :=
   have c := NormalForms.framePre

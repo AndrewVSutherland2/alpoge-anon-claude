@@ -141,7 +141,7 @@ theorem subalgebraInProof_181 (subalgebraInProof : QuantitativeNeZeroStartScData
   unfold QuantitativeNeZeroStartScData.repEqZero univFilter_10
   exact Finset.sum_congr rfl fun ν _ => polyInProof_16 subalgebraInProof.η _ _ M₀ hη hM u
 
-theorem univEqSubalgebra {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+theorem univEqSubalgebra {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
     (hη : 0 < R.valuationBound_2) (hOneBound_22 : R.valuationBound_2 ≤ 1 / 10) (hL : 0 ≤ R.shiftLastCoord) (b : Fin subalgebraInProof.I) (τ : L ≃ₐ[ℚ] L) (v : ℝ) :
     ∑ k ∈ Finset.univ.filter (fun k => R.subalgebraInProof_18 k = b), R.S k τ v =
       subalgebraInProof.repEqZero b τ v + mvPolynomialIdentity_6 R.valuationBound_2 R.shiftLastCoord subalgebraInProof.sc.n (subalgebraInProof.repEqZero b) τ v := by
@@ -163,7 +163,7 @@ end Block
 section SubringCondition_2
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {β₀ A a : ℝ} {c : ℕ} {B : ℝ}
-  {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B}
+  {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B}
 
 theorem cardDivEqOneIffEq {X : Type*} (S T : X → Prop)
     (h : (Nat.card {x // S x ∧ T x} : ℝ) / Nat.card {x // S x} = 1) (x : X) (hx : S x) : T x := by
@@ -179,7 +179,7 @@ theorem cardDivEqOneIffEq {X : Type*} (S T : X → Prop)
   have : y.1 = x := congrArg Subtype.val hy
   exact this ▸ y.2.2
 
-theorem frameEqOne (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (p : R.supp) (hp : (p.1.1.P : ℕ) = R.q₀) :
+theorem frameEqOne (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (p : R.supp) (hp : (p.1.1.P : ℕ) = R.q₀) :
     (R.L' p).frameInProof = 1 := by
   have : Fact ((p.1.1.P : ℕ)).Prime := ⟨p.1.1.P.2⟩
   have hs := R.hPrimeDiscrEqOne
@@ -194,7 +194,7 @@ theorem frameEqOne (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀
   obtain ⟨σ, -, huniq⟩ := powIdentity_36 (L := L) (p.1.1.P : ℕ) hc.2 p.1.1.ι
   rw [huniq _ (R.L' p).frob, huniq 1 h1]
 
-theorem rangeLeSubalgebra (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+theorem rangeLeSubalgebra (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
     (hx : Real.exp (12 + 4 * ((|a| + 12) * cH + 10 * (|a| + 8))) ≤ subalgebraInProof.x)
     (p : R.supp) (b : Fin subalgebraInProof.I) (τ : L ≃ₐ[ℚ] L) (u : ℝ) :
     ∑ i ∈ Finset.range ((R.L' p).intermediateFieldAlgebraicClosure + 1), ∑ k ∈ Finset.univ.filter (fun k => R.subalgebraInProof_18 k = b),
@@ -245,7 +245,7 @@ theorem rangeLeSubalgebra (R : SubalgebraGamPrimitiveElementData subalgebraInPro
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_rpow hx0] at h3
     have : Real.log 2 < 1 := by linarith [Real.log_two_lt_d9]
     linarith
-  have hn : (subalgebraInProof.sc.n : ℝ) ≤ subalgebraInProof.x + 1 := by rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]; exact (Nat.ceil_lt_add_one hx0.le).le
+  have hn : (subalgebraInProof.sc.n : ℝ) ≤ subalgebraInProof.x + 1 := by rw [subalgebraInProof.scales.n_eq]; exact (Nat.ceil_lt_add_one hx0.le).le
   have hn0Impl : (0 : ℝ) ≤ subalgebraInProof.sc.n := Nat.cast_nonneg _
   have hm : subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2 ≤ (subalgebraInProof.mvPolynomialInProof_5 : ℝ) := Nat.le_ceil _
   have hCNotMemAdjoin := hceil (Real.log subalgebraInProof.x) (by linarith)
@@ -261,7 +261,7 @@ theorem rangeLeSubalgebra (R : SubalgebraGamPrimitiveElementData subalgebraInPro
     _ ≤ subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2 / 2 := by nlinarith [mul_le_mul_of_nonneg_left key hx0.le]
     _ ≤ _ := by linarith
 
-theorem rangeLeSubalgebra_2 (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+theorem rangeLeSubalgebra_2 (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
     (hx : Real.exp (12 + 4 * ((|a| + 12) * cH + 10 * (|a| + 8))) ≤ subalgebraInProof.x)
     (p : R.supp) (hp : (p.1.1.P : ℕ) = R.q₀) (b : Fin subalgebraInProof.I) (τ : L ≃ₐ[ℚ] L) (u : ℝ) :
     ∑ i ∈ Finset.range ((R.L' p).intermediateFieldAlgebraicClosure + 1), ∑ k ∈ Finset.univ.filter (fun k => R.subalgebraInProof_18 k = b),
@@ -286,7 +286,7 @@ theorem rangeLeSubalgebra_2 (R : SubalgebraGamPrimitiveElementData subalgebraInP
     rw [Real.rpow_one] at h2
     exact h2.trans R.hSubalgebraBound_2
   have hLogIdentity_8 : Real.log subalgebraInProof.x ≤ R.shiftLastCoord := Real.log_le_log hx0 hxq
-  have hxn : subalgebraInProof.x ≤ subalgebraInProof.sc.n := by rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]; exact Nat.le_ceil _
+  have hxn : subalgebraInProof.x ≤ subalgebraInProof.sc.n := by rw [subalgebraInProof.scales.n_eq]; exact Nat.le_ceil _
   have hFn : ∀ τ u, subalgebraInProof.repEqZero b τ u ≤ subalgebraInProof.sc.n := fun τ u => (subalgebraBound_28 subalgebraInProof hη hx0.le b τ u).trans hxn
   have hLinearIndependentGt := frameEqOne R p hp
   have hPL : Real.log ((R.L' p).P : ℝ) = R.shiftLastCoord := by

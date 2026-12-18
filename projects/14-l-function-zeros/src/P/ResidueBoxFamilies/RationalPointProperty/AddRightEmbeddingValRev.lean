@@ -29,11 +29,11 @@ variable {Γ : Type} [Fintype Γ]
 section addRightEmbeddingInProof
 
 private theorem revIdentity_2 {Ψ : Type} {n : ℕ} (i : ℕ) (x : Ψ × Fin (n + 1) → ℤ)
-    (p : Ψ × {l : Fin (n + 1) // (l : ℕ) ≤ i}) : artinLSeriesFilter_3 none i x p = x (p.1, Fin.rev p.2.1) := rfl
+    (p : Ψ × {l : Fin (n + 1) // (l : ℕ) ≤ i}) : truncatedShift none i x p = x (p.1, Fin.rev p.2.1) := rfl
 
 private theorem aevalIdentityIdentity_114 {Ψ : Type} {n : ℕ} (a : ℤ) (i : ℕ) (x : Ψ × Fin (n + 1) → ℤ)
     (p : Ψ × {l : Fin (n + 1) // (l : ℕ) ≤ i}) :
-    artinLSeriesFilter_3 (some a) i x p = aevalIdentity_6 a (fun l => x (p.1, l)) p.2.1 := rfl
+    truncatedShift (some a) i x p = aevalIdentity_6 a (fun l => x (p.1, l)) p.2.1 := rfl
 
 private theorem unfoldSetoidEq {Δ Δ' : Type} (X : MixedSampleSpace → Γ) (f : Γ → Δ) (f' : Γ → Δ')
     (h : ∀ γ γ', f γ = f γ' ↔ f' γ = f' γ') :
@@ -92,7 +92,7 @@ private theorem lowIffInl (hm : m ≤ r) (T : Γ → Φ × Fin (r + 1) → ℤ)
 
 private theorem revIdentityValRevGt {i : ℕ} (hi : i + m < r) (T : Γ → Φ × Fin (r + 1) → ℤ)
     (hz : ∀ γ φ (l : Fin (r + 1)), m < (l : ℕ) → T γ (φ, l) = 0) (γ : Γ) :
-    artinLSeriesFilter_3 none i (T γ) = fun _ => 0 := by
+    truncatedShift none i (T γ) = fun _ => 0 := by
   funext p
   rw [revIdentity_2]
   apply hz
@@ -101,7 +101,7 @@ private theorem revIdentityValRevGt {i : ℕ} (hi : i + m < r) (T : Γ → Φ ×
 
 private theorem iffRevValRev_2 (hm : m ≤ r) {j : ℕ} (hj : j < m) (T : Γ → Φ × Fin (r + 1) → ℤ)
     (hz : ∀ γ φ (l : Fin (r + 1)), m < (l : ℕ) → T γ (φ, l) = 0) (γ γ' : Γ) :
-    artinLSeriesFilter_3 none (j + (r - m)) (T γ) = artinLSeriesFilter_3 none (j + (r - m)) (T γ') ↔
+    truncatedShift none (j + (r - m)) (T γ) = truncatedShift none (j + (r - m)) (T γ') ↔
       ∀ φ (l : Fin (r + 1)), m - j ≤ (l : ℕ) → T γ (φ, l) = T γ' (φ, l) := by
   constructor
   · intro h φ l hl
@@ -119,7 +119,7 @@ private theorem iffRevValRev_2 (hm : m ≤ r) {j : ℕ} (hj : j < m) (T : Γ →
 
 private theorem iffRevValRev (hm : m ≤ r) {j : ℕ} (hj : j < m) (T : Γ → Φ × Fin (r + 1) → ℤ)
     (hz : ∀ γ φ (l : Fin (r + 1)), m < (l : ℕ) → T γ (φ, l) = 0) (γ γ' : Γ) :
-    artinLSeriesFilter_3 none j (castLESuccLeSucc_2 hm T γ) = artinLSeriesFilter_3 none j (castLESuccLeSucc_2 hm T γ') ↔
+    truncatedShift none j (castLESuccLeSucc_2 hm T γ) = truncatedShift none j (castLESuccLeSucc_2 hm T γ') ↔
       ∀ φ (l : Fin (r + 1)), m - j ≤ (l : ℕ) → T γ (φ, l) = T γ' (φ, l) := by
   constructor
   · intro h φ l hl
@@ -141,8 +141,8 @@ private theorem iffRevValRev (hm : m ≤ r) {j : ℕ} (hj : j < m) (T : Γ → �
 
 private theorem iffKeyAevalIdentity (hm : m ≤ r) {i : ℕ} (hi : i < m) (a : ℤ) (T : Γ → Φ × Fin (r + 1) → ℤ)
     (hz : ∀ γ φ (l : Fin (r + 1)), m < (l : ℕ) → T γ (φ, l) = 0) (γ γ' : Γ) :
-    artinLSeriesFilter_3 (some a) i (T γ) = artinLSeriesFilter_3 (some a) i (T γ') ↔
-      artinLSeriesFilter_3 (some a) i (castLESuccLeSucc_2 hm T γ) = artinLSeriesFilter_3 (some a) i (castLESuccLeSucc_2 hm T γ') := by
+    truncatedShift (some a) i (T γ) = truncatedShift (some a) i (T γ') ↔
+      truncatedShift (some a) i (castLESuccLeSucc_2 hm T γ) = truncatedShift (some a) i (castLESuccLeSucc_2 hm T γ') := by
   have key : ∀ γ φ (l' : Fin (m + 1)), aevalIdentity_6 a (fun l => castLESuccLeSucc_2 hm T γ (φ, l)) l' =
       aevalIdentity_6 a (fun l => T γ (φ, l)) (Fin.castLE (Nat.succ_le_succ hm) l') :=
     fun γ φ l' => aevalIdentityIdentity_109 hm a (fun l => T γ (φ, l)) (fun l h => hz γ φ l h) l'
@@ -163,7 +163,7 @@ private theorem iffKeyAevalIdentity (hm : m ≤ r) {i : ℕ} (hi : i < m) (a : �
 
 private theorem iffAevalIdentity {i : ℕ} (hi : m ≤ i) (a : ℤ) (T : Γ → Φ × Fin (r + 1) → ℤ)
     (hz : ∀ γ φ (l : Fin (r + 1)), m < (l : ℕ) → T γ (φ, l) = 0) (γ γ' : Γ) :
-    artinLSeriesFilter_3 (some a) i (T γ) = artinLSeriesFilter_3 (some a) i (T γ') ↔ T γ = T γ' := by
+    truncatedShift (some a) i (T γ) = truncatedShift (some a) i (T γ') ↔ T γ = T γ' := by
   constructor
   · intro h
     have ht : ∀ φ, aevalIdentity_6 a (fun l => T γ (φ, l)) = aevalIdentity_6 a (fun l => T γ' (φ, l)) := by
@@ -179,8 +179,8 @@ private theorem iffAevalIdentity {i : ℕ} (hi : m ≤ i) (a : ℤ) (T : Γ → 
   · intro h; rw [h]
 
 private theorem existsInlInr_3 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (r + 1) → ℤ) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) :
-    ∃ 𝒦 : Set w.A.M.F, SmulBoxMatrixInfixlData 𝒦 ∧
-      (∀ i, i < r → entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 v i (T (X o))) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set w.A.M.F, IsPairingAdditiveCone 𝒦 ∧
+      (∀ i, i < r → entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (T (X o))) ∈ 𝒦) ∧
       entropyFiltration w.A.toGaussianGeometry (fun o => T (X o)) ∈ 𝒦 := by
   classical
   obtain ⟨g, hgd⟩ : ∃ g : ℕ → Γ → (Φ × Fin (r + 1) → ℤ) ⊕ (Φ × Fin (r + 1) → ℤ), ∀ i γ, g i γ =
@@ -203,9 +203,9 @@ private theorem existsInlInr_3 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ 
       rw [h]
   obtain ⟨𝒦, spanInProof_19, hmem⟩ := IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX g hg
   refine ⟨𝒦, spanInProof_19, fun i hi => ?_, ?_⟩
-  · have e : entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 v i (T (X o))) =
+  · have e : entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (T (X o))) =
         entropyFiltration w.A.toGaussianGeometry (fun o => g i (X o)) := by
-      refine unfoldSetoidEq (w := w) X (fun γ => artinLSeriesFilter_3 v i (T γ)) (fun γ => g i γ) fun γ γ' => ?_
+      refine unfoldSetoidEq (w := w) X (fun γ => truncatedShift v i (T γ)) (fun γ => g i γ) fun γ γ' => ?_
       rw [hgd, hgd]
       simp only [hi, ↓reduceIte, Sum.inl.injEq]
       constructor
@@ -257,13 +257,13 @@ theorem famInProof_43 {m : ℕ} (hm : m ≤ r) (a : ℤ) (ρ₀ : ℝ≥0) (T : 
   have hd : Disjoint (Finset.range m) (Finset.Ico m r) := by
     rw [Finset.disjoint_left]; intro k hk hk'
     simp only [Finset.mem_range, Finset.mem_Ico] at hk hk'; omega
-  have hlo : boxSum (Finset.range m) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 (some a) i (T (X o))) =
+  have hlo : boxSum (Finset.range m) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift (some a) i (T (X o))) =
       boxSum (Finset.range m)
-        (fun j => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 (some a) j (castLESuccLeSucc_2 hm T (X o))) := by
+        (fun j => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift (some a) j (castLESuccLeSucc_2 hm T (X o))) := by
     refine ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.spanIdentity fun j hj => ?_
     simp only [Finset.mem_range] at hj
     exact unfoldSetoidEq (w := w) X _ _ (iffKeyAevalIdentity hm hj a T hz)
-  have hhi : boxSum (Finset.Ico m r) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 (some a) i (T (X o))) =
+  have hhi : boxSum (Finset.Ico m r) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift (some a) i (T (X o))) =
       ((r - m : ℕ) : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => T (X o)) := by
     rw [ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.spanIdentity
         (v := fun _ => entropyFiltration w.A.toGaussianGeometry (fun o => T (X o))) fun i hi => ?_,
@@ -271,12 +271,12 @@ theorem famInProof_43 {m : ℕ} (hm : m ≤ r) (a : ℤ) (ρ₀ : ℝ≥0) (T : 
     simp only [Finset.mem_Ico] at hi
     exact unfoldSetoidEq (w := w) X _ _ (iffAevalIdentity hi.1 a T hz)
   have hSpanRange : boxSum (Finset.range m)
-      (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 (some a) i (T (X o))) ∈ 𝒦 :=
+      (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift (some a) i (T (X o))) ∈ 𝒦 :=
     ZeroFreeHalfPlane.spanMemK spanInProof_19 _ fun i hi => hmemU i (by simp only [Finset.mem_range] at hi; omega)
   simp only [famInProof_19, famInProof_26, famInProof, spanRange_16]
   rw [hsplit, ZeroFreeHalfPlane.spanIdentity_58 spanInProof_19 hd fun i hi => hmemU i (by
       simp only [Finset.mem_union, Finset.mem_range, Finset.mem_Ico] at hi; omega), hhi,
-    RadialMetricAction.SmulBoxMatrixInfixlData.elimInProof spanInProof_19 hSpanRange (spanInProof_19.smul _ _ hmemP) (spanInProof_19.smul _ _ hmemP), RadialMetricAction.addIdentity_5, hlo, hP]
+    RadialMetricAction.IsPairingAdditiveCone.elimInProof spanInProof_19 hSpanRange (spanInProof_19.smul _ _ hmemP) (spanInProof_19.smul _ _ hmemP), RadialMetricAction.addIdentity_5, hlo, hP]
   exact (dist_self _).le
 
 theorem famInProof_36 {m : ℕ} (hm : m ≤ r) (ρ₀ : ℝ≥0) (T : Γ → Φ × Fin (r + 1) → ℤ)
@@ -303,23 +303,23 @@ theorem famInProof_36 {m : ℕ} (hm : m ≤ r) (ρ₀ : ℝ≥0) (T : Γ → Φ 
     obtain ⟨j, -, rfl⟩ := hk'
     omega
   have hmapImpl : boxSum ((Finset.range m).map (addRightEmbedding (r - m)))
-      (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 none i (T (X o))) =
-      boxSum (Finset.range m) (fun j => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 none (j + (r - m)) (T (X o))) :=
+      (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift none i (T (X o))) =
+      boxSum (Finset.range m) (fun j => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift none (j + (r - m)) (T (X o))) :=
     ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.spanIdentity_7 spanInProof_19 (addRightEmbedding (r - m)) fun i hi => hmemU _ (by
       simp only [Finset.mem_range] at hi; simp only [addRightEmbedding_apply]; omega)
-  have hzeroImpl : boxSum (Finset.range (r - m)) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 none i (T (X o))) = 0 :=
+  have hzeroImpl : boxSum (Finset.range (r - m)) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift none i (T (X o))) = 0 :=
     ArithmeticProofFramework.ResidueGeometry.spanEqZero_3 fun i hi => by
       simp only [Finset.mem_range] at hi
       simp only [revIdentityValRevGt (m := m) (i := i) (by omega) T hz]
       exact valueEqZero_20 _
-  have hA : boxSum (Finset.range r) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 none i (T (X o))) =
-      boxSum (Finset.range m) (fun j => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 none j (castLESuccLeSucc_2 hm T (X o))) := by
+  have hA : boxSum (Finset.range r) (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift none i (T (X o))) =
+      boxSum (Finset.range m) (fun j => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift none j (castLESuccLeSucc_2 hm T (X o))) := by
     rw [hsplit, ZeroFreeHalfPlane.spanIdentity_58 spanInProof_19 hd fun i hi => hmemU i (by
         rw [← hsplit] at hi; simpa only [Finset.mem_range] using hi), hzeroImpl, RadialMetricAction.xIdentity, hmapImpl]
     refine ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.spanIdentity fun j hj => ?_
     simp only [Finset.mem_range] at hj
-    exact unfoldSetoidEq (w := w) X (fun γ => artinLSeriesFilter_3 none (j + (r - m)) (T γ))
-      (fun γ => artinLSeriesFilter_3 none j (castLESuccLeSucc_2 hm T γ))
+    exact unfoldSetoidEq (w := w) X (fun γ => truncatedShift none (j + (r - m)) (T γ))
+      (fun γ => truncatedShift none j (castLESuccLeSucc_2 hm T γ))
       fun γ γ' => (iffRevValRev_2 hm hj T hz γ γ').trans (iffRevValRev hm hj T hz γ γ').symm
   simp only [famInProof_19, famInProof_26, famInProof, spanRange_16]
   rw [hA, hP]

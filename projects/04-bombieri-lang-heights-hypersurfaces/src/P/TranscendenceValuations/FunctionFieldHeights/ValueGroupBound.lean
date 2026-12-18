@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.MordellLangCurves.RelativeInequalityAt
+import P.TranscendenceValuations.MordellLangCurves.IsGoodPlace
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
@@ -77,7 +77,7 @@ theorem valueGroupBound_2 (hV : ArithmeticUnivCondition) (t : ℕ) : ∃ C : ℕ
       ∃ i δ, aeval (Function.update s i (s i - δ)) β = 0 ∧ valueGroupInProof O a * O.valuation δ ^ r ≤ valueGroupInProof O s ^ (e + r))) →
     σ.gam a ≤ (e + C * r) * σ.gam s + C * r * σ.finiteDimensionalNeIsIntegral.mass {q | valueGroupInProof (σ.finiteDimensionalNeIsIntegral.O q) g < valueGroupInProof (σ.finiteDimensionalNeIsIntegral.O q) s ^ e'} := by
   refine ⟨2 * (t + 1), fun β m hβ hc σ s hs ht s0 ι κ _ _ a g e e' r ha h => ?_⟩
-  obtain ⟨Ω, _, _, c, z, hz, rfl⟩ := relativeInequalityAtEqS σ s hs ht s0
+  obtain ⟨Ω, _, _, c, z, hz, rfl⟩ := exists_isGoodPlace_val_comp_eq σ s hs ht s0
   have hO : ∀ i, c.s i ∈ z.O := fun i => (z.O.valuation_le_one_iff _).1 (hz.unit i).le
   have hValuePos_27 := aevalNeZero_19 ht s0 hβ fun e => hc 0 (by rw [e]; rfl)
   have h0 : z.val (c.s 0) ≠ 0 := (z.powIdentity_124 (hO 0) (hO 0) 0).2.2.2.1.2 (hz.unit 0)

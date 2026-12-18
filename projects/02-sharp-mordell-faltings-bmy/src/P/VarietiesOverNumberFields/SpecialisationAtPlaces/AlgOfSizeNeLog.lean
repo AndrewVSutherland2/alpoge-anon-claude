@@ -46,7 +46,7 @@ private theorem boundedDegreeMvPolynomial_62 {σ : Type} {g a b : ℕ} (i j : σ
 theorem algOfSize_47 {G : ℕ → ℕ} (hS : SizeCalculus.ModelCondition G) {n : ℕ} {K : Type} [Field K] [CharZero K]
     {y : Fin n → K} (hy : AlgebraicIndependent ℚ y) {g d m : ℕ} (hdm : d + m ≤ g) {κ φ h j : K}
     (hκ : AlgOfSize g y κ) (hφ : AlgOfSize g y φ) (hh : AlgOfSize g y h) (hj : AlgOfSize g y j)
-    (hConstantCoeffEqZero : φ ≠ 0) (hj0 : j ≠ 0) :
+    (argumentInProof_407 : φ ≠ 0) (hj0 : j ≠ 0) :
     AlgOfSize (G (2 * g)) y ((κ / (φ * j)) ^ d * h ^ m) := by
   let E : FieldCharZeroCharZeroQuotData := ⟨K, Fin n, y, hy⟩
   have h2 : g ≤ 2 * g := by omega
@@ -56,7 +56,7 @@ theorem algOfSize_47 {G : ℕ → ℕ} (hS : SizeCalculus.ModelCondition G) {n :
   · refine ⟨MvPolynomial.X 0 ^ d * MvPolynomial.X 2 ^ m, MvPolynomial.X 1 ^ d * MvPolynomial.X 3 ^ d,
       boundedDegreeMvPolynomial_62 _ _ (by omega),
       boundedDegreeMvPolynomial_62 _ _ (by omega), ?_, ?_⟩
-    · simp [hConstantCoeffEqZero, hj0]
+    · simp [argumentInProof_407, hj0]
     · simp only [map_mul, map_pow, aeval_X]
       simp only [Matrix.cons_val, div_pow, mul_pow]
       field_simp
@@ -81,10 +81,10 @@ private theorem logBound_353 {A j J hi H B : ℝ} {num den : ℕ} (hA : 0 < A) (
     · rw [← h', mul_zero, zero_mul] at hprodImpl
       exact absurd hprodImpl (lt_irrefl 0)
   have hji : 0 < j⁻¹ := inv_pos.2 hj
-  have differentiableOnEqExp := Real.log_le_log one_pos h
+  have argumentInProof_397 := Real.log_le_log one_pos h
   rw [Real.log_one, Real.log_mul hB0.ne' hprodImpl.ne', Real.log_mul (by positivity) (by positivity),
     Real.log_mul (by positivity) hNatDegreeEqNatDegreeComp.ne', Real.log_pow, Real.log_pow, Real.log_pow,
-    Real.log_mul hA.ne' hji.ne', Real.log_inv] at differentiableOnEqExp
+    Real.log_mul hA.ne' hji.ne', Real.log_inv] at argumentInProof_397
   have hnum : (num : ℝ) * Real.log hi ≤ num * Real.log H := by
     rcases Nat.eq_zero_or_pos num with h0 | h0
     · simp [h0]
@@ -110,7 +110,7 @@ private theorem logBound_353 {A j J hi H B : ℝ} {num den : ℕ} (hA : 0 < A) (
 
 variable {k : Type} [Field k] [NumberField k] {V : Variety k} {q s : ℕ}
 
-theorem algOfSizeNeLog_3 (hPL : NumberFieldPlaceCondition) (hPCImpl : NumberFieldAffineOpensCondition_4) {G : ℕ → ℕ} (hG : ValuationCondition G)
+theorem algOfSizeNeLog_3 (hPL : NumberFieldPlaceCondition) (hPCImpl : NumberFieldAffineOpensCondition_4) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (hS : SizeCalculus.ModelCondition G) (absoluteValueInProof_13 : PairAlgOfSizeCondition_2 G) {g : ℕ} (𝒜 : V.Atlas q s) (h𝒜 : 𝒜.CardNatAbsCondition g)
     (aevalEqPolynomial : Basis (Fin V.dim) V.K (Derivation ℚ V.K V.K))
     (hderImpl : ∀ a b, aevalEqPolynomial b (𝒜.τ a) = if a = b then 1 else 0) {K : V.Divisor} {φ κ : V.K} {i : Fin (q + 1)}
@@ -145,10 +145,10 @@ theorem algOfSizeNeLog_3 (hPL : NumberFieldPlaceCondition) (hPCImpl : NumberFiel
     omega
   have hMulIdentity_13 : AlgOfSizeCondition (G g) 𝒜.τ z := liftCondition_20 hFInProof hz
   have hDerivativeIdentity_2 : g ≤ G g := (Nat.le_succ g).trans (mulLePow_3 hG g)
-  have hConstantCoeffEqZero : φ ≠ 0 := fun h0 => hK.1 (by rw [h0, zero_smul])
+  have argumentInProof_407 : φ ≠ 0 := fun h0 => hK.1 (by rw [h0, zero_smul])
   have hValueNonneg_22 : κ ≠ 0 := fNeZero hU hκ.1
   obtain ⟨hIdealIdentity_9, -, -, hAlgebraMapEqZeroLtIff⟩ := valuationNeZero hG hS 𝒜.independent hMulIdentity_13 hκ.2 hValueNonneg_22
-  obtain ⟨-, hIndependent_5, hIndependent_6, incInProof⟩ := valuationNeZero hG hS 𝒜.independent hMulIdentity_13 hφ hConstantCoeffEqZero
+  obtain ⟨-, hIndependent_5, hIndependent_6, incInProof⟩ := valuationNeZero hG hS 𝒜.independent hMulIdentity_13 hφ argumentInProof_407
   obtain ⟨⟨i₀, hi₀⟩, ⟨l₀, hl₀⟩, hO⟩ := hPCImpl k V (𝒜.U i) s g (𝒜.t i) 𝒜.τ aevalEqPolynomial K φ κ Y W c h j hU
     (𝒜.coordinates i) hderImpl hK hκ.1 hYW hY hW
   have : Nonempty (Fin g) := ⟨l₀⟩
@@ -167,9 +167,9 @@ theorem algOfSizeNeLog_3 (hPL : NumberFieldPlaceCondition) (hPCImpl : NumberFiel
       (le_ciSup (f := fun l' => w.norm (z.val (j l'))) (Set.finite_range _).bddAbove l)
   set b : Fin g → V.K := fun i' => (κ / (φ * j l)) ^ c.den * h i' ^ c.num with hBEqMatrix
   have hbs : ∀ i', AlgOfSize (arithmeticLiftCondition_2 G g) 𝒜.τ (b i') := fun i' =>
-    algOfSize h2g (algOfSize_47 hS 𝒜.independent (by omega) hκ.2 hφ (algOfSize_108 i').1 (algOfSize_108 l).2 hConstantCoeffEqZero hjl)
+    algOfSize h2g (algOfSize_47 hS 𝒜.independent (by omega) hκ.2 hφ (algOfSize_108 i').1 (algOfSize_108 l).2 argumentInProof_407 hjl)
   have hb0Impl : b i₀ ≠ 0 :=
-    mul_ne_zero (pow_ne_zero _ (div_ne_zero hValueNonneg_22 (mul_ne_zero hConstantCoeffEqZero hjl))) (pow_ne_zero _ hi₀)
+    mul_ne_zero (pow_ne_zero _ (div_ne_zero hValueNonneg_22 (mul_ne_zero argumentInProof_407 hjl))) (pow_ne_zero _ hi₀)
   obtain ⟨u, i', hu, hJImpl, hle⟩ := absoluteValueInProof_13 (arithmeticLiftCondition_2 G g) (pairInProof_4 𝒜 aevalEqPolynomial) (dimInProof_9 𝒜) s g c.den (𝒜.t i) b
     (pairDim_2 h𝒜 (powLeLog hG (fun _ _ => 0) g 0).1 aevalEqPolynomial) (pairDim 𝒜 aevalEqPolynomial hderImpl)
     (by have := h𝒜.1; omega) hg1 (by omega) (fun l' => algOfSize hg1 (h𝒜.2 i l')) hbs ⟨i₀, hb0Impl⟩

@@ -35,7 +35,7 @@ theorem existsFieldFunctionField (evalEqPow : SchemeBranchSmoothCurveIntegralDat
     (∃ a, D (Base f) 𝒳.functionField a ≠ 0) ∧ (∀ U θ, IsNodalChart f U θ → L θ ≠ 0) ∧
       ∀ U h ϑ, MonicSubalgebraMetricCondition C f i U h ϑ ↔ ∃ θ, IsNodalChart f U θ ∧ ϑ = e (L θ) • D E _ t := by
   obtain ⟨_, e, hg, hc, hr, -⟩ := hI E A C 𝒳 f i hM
-  obtain ⟨t, ht, -⟩ := (evalEqPow.uniformMordellCountSharpEqRoot E C).1.1
+  obtain ⟨t, ht, -⟩ := (evalEqPow.functionFieldGenusAndPoints E C).1.1
   obtain ⟨d, h1, hD, -⟩ := Scheme.mvPolynomialField evalEqPow.toCMFieldPropertiesCentreSmoothCurve E C t ht
   have kill : ∀ r : Base f, d (e (algebraMap (Base f) 𝒳.functionField r)) = 0 := fun r => by
     obtain ⟨x, y, hxy⟩ := integralCondition.algebraMapEqConstants f r

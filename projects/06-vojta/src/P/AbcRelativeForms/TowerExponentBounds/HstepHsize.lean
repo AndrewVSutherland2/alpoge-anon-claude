@@ -7,7 +7,7 @@ open MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveFo
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open AbcStatement (ht)
 
-namespace LangCondition_7
+namespace IsolatedZeroHeightOfRootHeight
 variable {k γ ι : Type} [Field k]
 
 theorem boundedDegree {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ} (hg : g ≤ g') (hP : Bounded g P) : Bounded g' P :=
@@ -65,7 +65,7 @@ theorem bLePow {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (n m : �
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact ih.trans (nLeAdd hG _).1
 
-theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (oneLeExpExp : LangImpl.NumberFieldPolynomialCondition G)
+theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (oneLeExpExp : PairHeightBounds.NumberFieldPolynomialCondition G)
     (hparImpl : CharZeroMvPolynomialCondition_4 b G) {d g : ℕ} {𝓛 : IsAlgClosedCharZeroCondition_2 (Fin d) 0} {c : 𝓛.γ → k} {a : Fin d → k} (hd : d ≤ b)
     (hsize : 𝓛.CardNatAbsCondition g) (hst : LamAevalCondition 𝓛 c a) (hs : 𝓛.s = 0) (l : Fin d) :
     ht (a l) ≤ G (G (G g)) * heightImpl c := by
@@ -105,10 +105,10 @@ theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : Monoto
     (by rw [heval]; rw [hsub] at hPx; simpa [subst] using hPx)
   simpa [heightImpl] using hbound
 
-end LangCondition_7
+end IsolatedZeroHeightOfRootHeight
 
-open LangCondition_7 in
-theorem hstepHsize_2 : LangCondition_7 := by
+open IsolatedZeroHeightOfRootHeight in
+theorem hstepHsize_2 : IsolatedZeroHeightOfRootHeight := by
   intro b G G' hstepImpl oneLeExpExp hparImpl k _ _ d g 𝓛 c a hd hsize hst hs
   have hG := hstepImpl.1
   set N := G (G (G g))

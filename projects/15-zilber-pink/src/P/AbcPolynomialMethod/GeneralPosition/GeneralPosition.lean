@@ -1,7 +1,7 @@
 module
 
 public import P.AbcPolynomialMethod.WittCellGeometry.CellGeometry
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
 import P.AbcPolynomialMethod.WittCoordinatePolynomials.EvalEqZero
 
 @[expose] public section

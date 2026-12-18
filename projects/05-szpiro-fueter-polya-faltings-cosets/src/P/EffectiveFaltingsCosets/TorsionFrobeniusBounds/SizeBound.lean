@@ -137,11 +137,11 @@ theorem evalIdentity_266 {S : UltrafilterTendstoTendstoCharZero} {Ω : Type} [Fi
     rw [hτ'] at hx'
     exact oneLeExpExp _ hx' (hxo _) l
 
-theorem sizeBound_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r : ℕ} (hr : r + 1 ≤ g) :
+theorem sizeBound_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g r : ℕ} (hr : r + 1 ≤ g) :
     (G^[4] g) ^ (r + 1) * (G^[2] g) ^ (r + 1) ≤ G^[20] g := by
   set M := G^[4] g with hMdefImpl
-  have hGLeM : g ≤ M := hG.bLePow 4 g
-  have h2 : G^[2] g ≤ M := hG.powLeSize (by norm_num) le_rfl
+  have hGLeM : g ≤ M := hG.le_iterate 4 g
+  have h2 : G^[2] g ≤ M := hG.iterate_mono (by norm_num) le_rfl
   have hM : M ^ (r + 1) ≤ G M :=
     ((Nat.pow_le_pow_left (by omega : M ≤ M + 2) _).trans (Nat.pow_le_pow_right (by omega) (by omega))).trans (hG.2 M)
   have h5 : G M = G^[5] g := (Function.iterate_succ_apply' G 4 g).symm
@@ -150,7 +150,7 @@ theorem sizeBound_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r : ℕ} (h
     _ ≤ (G M + 2) ^ (G M + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G (G M) := hG.2 _
     _ = G^[6] g := by rw [h5, ← Function.iterate_succ_apply' G 5 g]
-    _ ≤ G^[20] g := hG.powLeSize (by norm_num) le_rfl
+    _ ≤ G^[20] g := hG.iterate_mono (by norm_num) le_rfl
 
 end GCondition
 

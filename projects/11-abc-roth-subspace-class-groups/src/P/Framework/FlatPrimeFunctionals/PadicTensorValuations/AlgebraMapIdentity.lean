@@ -63,7 +63,7 @@ theorem sumSumTypeSumSubDistrib (s : FilteredColumnSystem BinaryIndex ρ κ) (j 
 def logCard_8 (φ : GNonnegMonoGNonnegData (MoveCarrier E)) (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (j : ℕ) (L : ℝ) (n : ℕ)
     (τ : MoveCarrier E → κ ⊕ ρ → ℕ) : ℝ :=
   (φ.val (moveCarrier s I E j n τ) - ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j) / n -
-    L * (Real.log (Fintype.card ρ) + submoduleRatFunc I j)
+    L * (Real.log (Fintype.card ρ) + logSampleCard I j)
 
 theorem cardBound_85 (φ : GNonnegMonoGNonnegData (MoveCarrier E)) (s : FilteredColumnSystem BinaryIndex ρ κ) {j n : ℕ} (L : ℝ) {τ : MoveCarrier E → κ ⊕ ρ → ℕ} (hn : 0 < n)
     (h : moveCarrier s I E j n τ ≠ 0) (β : κ → ℝ) :
@@ -102,18 +102,18 @@ theorem logBound_82 [Nonempty ρ] (φ : GNonnegMonoGNonnegData (MoveCarrier E)) 
     ∃ n τ, PosTopCardEventuallyCurryIffData φ s I j L n τ ∧ C * Real.log (n + 1) ≤ n / L := by
   classical
   set G := φ.G * ∑ _v : MoveCarrier E, (Fintype.card (κ ⊕ ρ) : ℝ)
-  obtain ⟨n, hn, differentiableOnEqExp⟩ := logPos_45 (max C G) (one_div_pos.2 hL)
+  obtain ⟨n, hn, argumentInProof_397⟩ := logPos_45 (max C G) (one_div_pos.2 hL)
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hl : 0 ≤ Real.log ((n : ℝ) + 1) := Real.log_nonneg (by linarith)
   obtain ⟨τ, hτ, htop⟩ := φ.coeffDistinct (Λ := fun _ => κ ⊕ ρ) (fun _ a => a.1) (inlInProof_20 s I E j) (valueNeZero_125 hs hj) n
   refine ⟨n, τ, ⟨hn, hτ, mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)⟩, ?_⟩
   · rw [sumSumTypeSumSubDistrib, ← inlIdentity_17, ← mul_assoc] at htop
-    have h1 := htop.trans (add_le_add_right ((mul_le_mul_of_nonneg_right (le_max_right C G) hl).trans differentiableOnEqExp) _)
+    have h1 := htop.trans (add_le_add_right ((mul_le_mul_of_nonneg_right (le_max_right C G) hl).trans argumentInProof_397) _)
     rw [← le_div_iff₀' hn', add_div, mul_div_cancel_right₀ _ hn'.ne', add_div, sub_div] at h1
     simp only [logCard_8, div_mul_eq_mul_div, ← sum_div, sub_div]
     linarith
   · rw [div_eq_mul_one_div, mul_comm (n : ℝ)]
-    exact (mul_le_mul_of_nonneg_right (le_max_left C G) hl).trans differentiableOnEqExp
+    exact (mul_le_mul_of_nonneg_right (le_max_left C G) hl).trans argumentInProof_397
 
 structure MatrixSuppRowEventuallyCurryIffData (v : Matrix ρ κ ℤ) (τ : MoveCarrier E → κ ⊕ ρ → ℕ) (π : ρ → κ → ℕ) : Prop where
   supp : ∀ r i, v r i = 0 → π r i = 0

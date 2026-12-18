@@ -36,12 +36,12 @@ theorem idealEqL (θ : 𝓞 K) {q : Ideal (𝓞 K)} [q.IsMaximal] {l : ℕ} (hl 
     rw [hcop.gcd_eq_one, Nat.cast_one] at h
     exact h.symm
   let π := Ideal.Quotient.mk q
-  have hAlgebraMapNeZero : (l : 𝓞 K ⧸ q) = 0 := by
+  have argumentInProof_405 : (l : 𝓞 K ⧸ q) = 0 := by
     rw [← map_natCast π l]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr hlq
   have hmb : (m : 𝓞 K ⧸ q) * (Nat.gcdB l m : 𝓞 K ⧸ q) = 1 := by
     have h := congrArg (fun z : ℤ => (z : 𝓞 K ⧸ q)) hrootsInProof_8
-    simpa [hAlgebraMapNeZero] using h
+    simpa [argumentInProof_405] using h
   have hθ : π θ = (n : 𝓞 K ⧸ q) := by
     rw [← map_intCast π n]
     exact (Ideal.Quotient.eq.mpr hn).symm
@@ -59,7 +59,7 @@ theorem idealEqL (θ : 𝓞 K) {q : Ideal (𝓞 K)} [q.IsMaximal] {l : ℕ} (hl 
     have hPx : π (aeval θ P) = (m : 𝓞 K ⧸ q) * π x := by
       rw [show (aeval θ) P = (m : 𝓞 K) * x from hP, map_mul, map_natCast]
     rw [Int.cast_mul, ← hSumMemRange, hPx, ← mul_assoc, mul_comm _ (m : 𝓞 K ⧸ q), hmb, one_mul]
-  have : CharP (𝓞 K ⧸ q) l := (CharP.charP_iff_prime_eq_zero hl).mpr hAlgebraMapNeZero
+  have : CharP (𝓞 K ⧸ q) l := (CharP.charP_iff_prime_eq_zero hl).mpr argumentInProof_405
   let f : ZMod l →+* 𝓞 K ⧸ q := ZMod.castHom (dvd_refl l) (𝓞 K ⧸ q)
   have hbij : Function.Bijective f := by
     refine ⟨f.injective, fun y => ?_⟩

@@ -19,7 +19,7 @@ variable {G : ℕ → ℕ} {hT : LogConditionLeafData} {s : BasisBranchData} {d 
 
 section Degrees
 
-variable {R : Type} [CommRing R] (hG : ValuationCondition G) (hb : s.SizePolyCentreClassesData (G^[0] b)) (t : CoreBranchComputableGtBranchData s R)
+variable {R : Type} [CommRing R] (hG : IsGrowthFunction G) (hb : s.SizePolyCentreClassesData (G^[0] b)) (t : CoreBranchComputableGtBranchData s R)
 include hG hb
 
 private theorem sizeLePow_60 (c : s.σ.Γ) : (sizeSizeZero R).finsuppEqAdd.size (t.kerEqIdeal c) ≤ G^[8] b :=
@@ -30,7 +30,7 @@ private theorem sizeLePow_56 (η : s.ArithmeticCarrierCarrier) : (sizeSizeZero R
 
 private theorem sizeLePow_48 (c : s.σ.Γ) :
     (sizeSizeZero R).finsuppEqAdd.size (derivative (t.kerEqIdeal c) ^ s.σ.irredInProof) ≤ G^[13] b :=
-  (sizeSizeZero R).finsuppEqAdd.derivIdealSheafIterate_pow_le hG ((sizeSizeZero R).starRingEndEqPadicAlgCl.sizeLePow_3 hG (sizeLePow_60 hG hb t c))
+  (sizeSizeZero R).finsuppEqAdd.size_pow_le_iterate_succ hG ((sizeSizeZero R).starRingEndEqPadicAlgCl.sizeLePow_3 hG (sizeLePow_60 hG hb t c))
     (hG.up (hb.model.powBoundInProof_39 hG) (by norm_num))
 
 private theorem sizeLePow_65 (η : s.ArithmeticCarrierCarrier) : (sizeSizeZero R).finsuppEqAdd.size (t.inlDerivative η) ≤ G^[13] b := by
@@ -48,7 +48,7 @@ end Degrees
 
 namespace SizeLeSizeAdmissibleAdmissibleData
 
-private theorem valueLeJump_2 (hG : ValuationCondition G) (hb : s.SizePolyCentreClassesData b) (V : SizeLeSizeAdmissibleAdmissibleData s d Ω)
+private theorem valueLeJump_2 (hG : IsGrowthFunction G) (hb : s.SizePolyCentreClassesData b) (V : SizeLeSizeAdmissibleAdmissibleData s d Ω)
     (t : CoreBranchComputableGtBranchData s V.SubringCarrier) (hCoeffMemSubring : ∀ c o, (t.kerEqIdeal c).map (mapRingHom (V.valueImpl o)) = (V.C o).G c)
     (hπ : ∀ o, (DPosEtaTopIrredData.monomialCoeff t.branch).map (V.valueImpl o) = (V.C o).π)
     (hbrImpl : DPosEtaTopIrredData.AnalyticOnNhdSubfieldCondition t.branch t.core) (η : s.ArithmeticCarrierCarrier) :
@@ -56,7 +56,7 @@ private theorem valueLeJump_2 (hG : ValuationCondition G) (hb : s.SizePolyCentre
       U * (derivative (t.kerEqIdeal (s.opensInProof_2 η)) ^ s.σ.irredInProof * Polynomial.C (derivative (t.mvPolynomialZMod η))) -
         Polynomial.C (D.comp (t.toAffinePoint_8 η)) ∧
       (sizeSizeZero _).finsuppEqAdd.size U ≤ (jump G)^[64] b ∧ D.natDegree ≤ (jump G)^[64] b := by
-  have hH : ValuationCondition (jump G) := hG.valuationConditionEffectiveForm 1
+  have hH : IsGrowthFunction (jump G) := hG.valuationConditionEffectiveForm 1
   have hb0Impl : s.SizePolyCentreClassesData ((jump G)^[0] b) := hb
   have hρ : t.finrankExp_2 η * t.elimBranch η = 1 := by
     rcases η with c | v
@@ -96,13 +96,13 @@ private theorem valueLeJump_2 (hG : ValuationCondition G) (hb : s.SizePolyCentre
 
 end SizeLeSizeAdmissibleAdmissibleData
 
-theorem LamLogCardBoundAdmissibleData.computableGtIdentity_3 (hG : ValuationCondition G) (hs : s.LinearIndependentCondition) (hb : s.SizePolyCentreClassesData b)
+theorem LamLogCardBoundAdmissibleData.computableGtIdentity_3 (hG : IsGrowthFunction G) (hs : s.LinearIndependentCondition) (hb : s.SizePolyCentreClassesData b)
     (V : LamLogCardBoundAdmissibleData hT s d Ω) {U hSizeLeN q computableGt_4 : V.SubringCarrier} (hU : U * hSizeLeN = 1) (hq : q * computableGt_4 = 1) :
     ∃ t : CoreBranchComputableGtBranchData s V.SubringCarrier, t.U = U ∧ t.hSizeLeN = hSizeLeN ∧ t.q = q ∧ t.computableGt_4 = computableGt_4 ∧
       (∀ o, (V.C o).SpecCommRingCatCondition (V.f o) (t.toFunAdditive (V.valueImpl o))) ∧
       ∀ o, (t.toFunAdditive (V.valueImpl o)).SizePolyCentreClassesData (sizeSizeZero _) (jump^[2] G b) := by
   classical
-  have hH : ValuationCondition (jump G) := hG.valuationConditionEffectiveForm 1
+  have hH : IsGrowthFunction (jump G) := hG.valuationConditionEffectiveForm 1
   have hb0Impl : s.SizePolyCentreClassesData ((jump G)^[0] b) := hb
   obtain ⟨x, y, KInProof, w, W, polynomialPadicAlgCl_2, redInProof_16, frInProof_2, hCoeffMemSubring, hπ, hvalImpl, hw0, hsizeInProof_2, hWcImpl, hUNotMemRange⟩ := V.coreEqValue hs
   let t₀ : CoreBranchComputableGtBranchData s V.SubringCarrier := ⟨x, y, KInProof, U, hSizeLeN, q, computableGt_4, 0, 0, 0, 0⟩

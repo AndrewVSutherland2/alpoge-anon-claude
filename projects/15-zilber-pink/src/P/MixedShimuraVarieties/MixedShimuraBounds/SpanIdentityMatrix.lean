@@ -13,7 +13,7 @@ open CanonicalModels (expAevalIdentity subgroupEquiv_3 matrixCommuteEq)
 open FixedLocusForms.ModCastBetaReduceTheory (arithmeticActionIff maxIdentity)
 attribute [local irreducible] PureShimuraBounds.A
 variable {g R : ℕ} {D : Dt}
-theorem algebraMapIdentity_3 (spanIdentity_17 : ContainsSpecialLinearMinpoly) {ρ π} (s : AdelicGaloisAction.InjectiveLinearMapCondition (g := g) D ρ π) (factorialBoundIdentity : ContainsSpecialLinearImpl R) (nR : D.n ≤ R) (matrixGeneralLinearGroup_2 : g ≤ R) (h1 : ∀ i, subalgebraInProof_3 R (ρ (Pi.single i 1)))
+theorem algebraMapIdentity_3 (spanIdentity_17 : ContainsSpecialLinearMinpoly) {ρ π} (s : AdelicGaloisAction.InjectiveLinearMapCondition (g := g) D ρ π) (factorialBoundIdentity : IsLarge R) (nR : D.n ≤ R) (matrixGeneralLinearGroup_2 : g ≤ R) (h1 : ∀ i, subalgebraInProof_3 R (ρ (Pi.single i 1)))
     {τ} (m : τ ∈ pNeEval g) (c : subgroupEquiv_3 D R (π τ)) : inrInl τ (A 30 R) := by
   obtain ⟨⟨hy, cm⟩, al⟩ := c
   choose K k1Impl using fun i => (s.2.2.1 (Pi.single i 1)).1 ⟨Pi.single i 1, funext fun j => by by_cases e : j = i <;> simp [zeroLocusGt, e]⟩
@@ -52,7 +52,7 @@ theorem algebraMapIdentity_3 (spanIdentity_17 : ContainsSpecialLinearMinpoly) {�
 theorem evalMemMul_3 {κ : Type} {Λ k j} {s : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (h : ∀ i, (s · i) ∈ submoduleInProof_342 Λ k) {P : MvPolynomial κ ℂ} (p : P.IsHomogeneous j) :
     (fun y => eval (s y) P) ∈ submoduleInProof_342 Λ (k * j) := ⟨mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity (fun i => (h i).1) P, fun γ u y v =>
   (congrArg (eval · P) (funext fun i => (h i).2 γ u y v)).trans ((OptimalSubvarieties.mvPolynomialIdentity_2 p _ (s y)).trans (by rw [pow_mul]))⟩
-theorem prodGt_69 {σ τ : Type} [Fintype σ] [Fintype τ] {m : ℕ} (B : ContainsSpecialLinearImpl R) (l : Fintype.card σ + Fintype.card τ ≤ R) (l₁ : m ≤ R)
+theorem prodGt_69 {σ τ : Type} [Fintype σ] [Fintype τ] {m : ℕ} (B : IsLarge R) (l : Fintype.card σ + Fintype.card τ ≤ R) (l₁ : m ≤ R)
     (l' : Fintype.card (τ × (Fin m → σ)) ≤ R) {Z : (τ × (Fin m → σ) → ℂ) → Prop} (z : ElimCardValuationSubringCondition R Z) :
     ElimCardValuationSubringCondition (A 1 (A 1 (A 1 R))) fun p : (σ → ℂ) × (τ → ℂ) => Z fun i => p.2 i.1 * ∏ l, p.1 (i.2 l) := by
   have n := cardIdentity_32.le.trans l
@@ -63,19 +63,19 @@ theorem prodGt_69 {σ τ : Type} [Fintype σ] [Fintype τ] {m : ℕ} (B : Contai
     simp only [ev, map_mul, map_prod, eval_X]
     rfl
   exact matrixCommuteEq (P.powGt_16 (powIdentity_2 (powIdentity_2 n)) (powIdentity_2 (powIdentity_2 (cardIdentity_14.le.trans l'))) (P.starIdentity (factorialBound (factorialBound B))) q (matrixCommuteEq z (powIdentity_2 (powIdentity_2 le_rfl)))) (AckLeAckLtAckRightTheory.powBoundUnfold (factorialBound (factorialBound B)))
-theorem ackBound {F : ℕ → ℕ} (equivFinInProof : submoduleCompletion F) (factorialBoundIdentity : ContainsSpecialLinearImpl R) {σ : Type} [Fintype σ] {k i w r m : ℕ} (_ : k ≤ R) (_ : i ≤ R) (_ : w ≤ R)
+theorem ackBound {F : ℕ → ℕ} (equivFinInProof : submoduleCompletion F) (factorialBoundIdentity : IsLarge R) {σ : Type} [Fintype σ] {k i w r m : ℕ} (_ : k ≤ R) (_ : i ≤ R) (_ : w ≤ R)
     (c : Fintype.card σ ≤ R) (_ : r ≤ R) (_ : m ≤ R) : ∃ d, 1 + (k * i + w * (i * 1)) = d ∧ d ≤ F R ∧ (w + k) * d ≤ F R ∧
       Fintype.card σ + Fintype.card (Fin r) ≤ F R ∧ Fintype.card (Fin r × (Fin m → σ)) ≤ F R := by
   rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
   generalize Fintype.card σ = c at *
   refine ⟨_, rfl, le_trans ?_ (equivFinInProof.le R), le_trans ?_ (equivFinInProof.le R), le_trans ?_ (equivFinInProof.le R), le_trans ?_ (equivFinInProof.le R)⟩ <;>
   repeat' first | exact powIdentity_2 ‹_› | exact coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply ValInvImpTheory.ad factorialBoundIdentity | apply evalGtIdentity factorialBoundIdentity | apply finrankEqSubmodule factorialBoundIdentity
-theorem spanIdentityMatrix (go : MixedSiegelBounds.SubringSubCondition_2) (lv : PureShimura.F.CanonicalHeightsImpl) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (cl : CanonicalModels.SubringNumberFieldCondition) : MixedShimuraBounds.H.InfDistCondition_2 := by
+theorem spanIdentityMatrix (go : MixedSiegelBounds.SubringSubCondition_2) (lv : PureShimura.F.MemCongruenceSubgroupIff) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (cl : CanonicalModels.SubringNumberFieldCondition) : MixedShimuraBounds.H.InfDistCondition_2 := by
   intro lamIdentitySubring _ _ spanIdentity_17 _ containsSpecialLinearFactorial matrixInProof_186 F S equivFinInProof nm subringMonomial val g D ρ π s M R argumentInProof_5 eRImpl matrixGeneralLinearGroup_2 sd h1
   obtain ⟨⟨valuationLtOne, -⟩, hT⟩ := (go g M (argumentInProof_5.mono (by decide) le_rfl)).pure
   have valueEqZero_22 : subringInProof M R := ⟨argumentInProof_5.1, argumentInProof_5.aDvdM (by norm_num) (SiegelOptimalBounds.cardLeMinpoly 8 (by omega)), valuationLtOne.le.1.trans eRImpl⟩
   obtain ⟨Λ, k, m, H, t, hZLattice, km, ht, H0, wbImpl⟩ := lamIdentitySubring g D ρ π s M _ R valuationLtOne.maxIdentity valueEqZero_22.2.1 sd.1 matrixGeneralLinearGroup_2 valueEqZero_22.2.2 sd.2.1.1
-  obtain ⟨rr, ⟨w, w1Impl, ⟨𝒯, b, -⟩, finsuppStrictBound, pairIdentity, -, full⟩, -⟩ := nm.nm D M R sd valueEqZero_22
+  obtain ⟨rr, ⟨w, w1Impl, ⟨𝒯, b, -⟩, argumentInProof_399, pairIdentity, -, full⟩, -⟩ := nm.nm D M R sd valueEqZero_22
   obtain ⟨e, e1, polynomialMvPolynomial⟩ := containsSpecialLinearFactorial g M _ valuationLtOne hT
   replace val : CanonicalModels.Val F D R ((S.C D).θ M) := val D M R sd valueEqZero_22
   generalize (S.C D).θ M = θ at *
@@ -90,7 +90,7 @@ theorem spanIdentityMatrix (go : MixedSiegelBounds.SubringSubCondition_2) (lv : 
   obtain ⟨d, hd, mulLePow, valuationIdentity_8, c2, c3Impl⟩ := ackBound equivFinInProof (sd.1.trans (u R)) k1Impl i1Impl w1Impl c1 rr m1
   have primrecGtUnpair : F (F R) ≤ F^[4] R := (u _).trans (u _)
   have u0 : R ≤ F (F R) := (u _).trans (u _)
-  have factorialBoundIdentity : ContainsSpecialLinearImpl (F^[4] R) := sd.1.trans (u0.trans primrecGtUnpair)
+  have factorialBoundIdentity : IsLarge (F^[4] R) := sd.1.trans (u0.trans primrecGtUnpair)
   have n0 : ∀ y ∈ D.X, (fun I : Fin m → toLexInProof g M => H y * ∏ l, spanBound M (t y) (I l)) ≠ 0 := fun y o z => by
     obtain ⟨j, P, j0Impl, p, n, -⟩ := wbImpl.mvPolynomialIffAeval y o
     exact n (by simpa [z, j0Impl.ne'] using OptimalSubvarieties.mvPolynomialIdentity_2 p 0 0)
@@ -116,7 +116,7 @@ theorem spanIdentityMatrix (go : MixedSiegelBounds.SubringSubCondition_2) (lv : 
     rw [← mul_assoc, div_mul_cancel₀ _ (H0 _ x), ht τ o, ← Fin.prod_const, ← Finset.prod_mul_distrib]; rfl
   simp only [v]
   refine ⟨fun h => ?_, fun ⟨γ, i, _, q, e⟩ j l P hP z => ?_⟩
-  · obtain ⟨γ, i, r, tendstoGtAtTop, e⟩ := pNeNatDegree_2 lv ho nu singleMembership finsuppStrictBound one_pos n0 full (fun _ _ => ⟨1, fun _ _ => one_ne_zero, fun P q => by
+  · obtain ⟨γ, i, r, tendstoGtAtTop, e⟩ := pNeNatDegree_2 lv ho nu singleMembership argumentInProof_399 one_pos n0 full (fun _ _ => ⟨1, fun _ _ => one_ne_zero, fun P q => by
       simpa using evalMemMul_3 wbImpl.isHomogeneousIdentity.2.2.2.2 q⟩) p (smul_ne_zero c0 (b.model.ne y p)) (smul_ne_zero a1 (n0 _ x))
         fun P q z => h _ hd.le P q fun y c => z y c.1.1
     obtain ⟨δ, j, _, rfl, e'⟩ := wbImpl.sep _ x _ (mvPolynomialInProof_2.arithmeticActionMembership lv i p) ⟨r⁻¹ * _, mul_ne_zero (inv_ne_zero tendstoGtAtTop) a1, by

@@ -5,7 +5,7 @@ noncomputable section
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
 namespace Arithmetic.MilnorWood.SharpnessExamples
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 section
 variable {k K Λ : Type} [Field k] [Field K] [Algebra k K] [CommRing Λ]
@@ -149,7 +149,7 @@ structure DegreeMvPolynomialCondition : Prop where
   haveIPrime : NumberFieldPlaceCondition
   dimensionInProof_3 : OrderCondition_3
   cardLeDistBound : IsIntegrallyClosedCondition
-  placeDistinct : SchemeSettingImpl
+  placeDistinct : PointedCurveGoodReduction
   degreeLeGenus : LaurentSeriesOrderTheory.CastPosDefCondition
 
 def EvalConditionSubalgebraCondition_4 : Prop := SubMatrixLowRelEqCases → EvalCondition_7
@@ -170,9 +170,9 @@ theorem computableCurves (e : DegreeMvPolynomialCondition) (detIdentity_2 : Arit
     (pullInProof_26 : MeasurableSetAnalyticAtCondition) (matrixLoc : SubalgebraConditionCondition) (fin : SubalgebraIsFractionRingCondition_4) (sum : NumberFieldFinitePlaceCondition_31) (isAlgebraicIff_2 : NumberFieldFinitePlaceCondition_36) (low : EvalConditionSubalgebraCondition_3)
     (measureTor : SpecAlgebraicClosureCarrier) (reflectMap_2 : FinsuppMembershipDerivativeCondition) (spanBoundLeK : IsCompactIndLinearIndependentYData) (log : HeightBelowElimConditionCondition_3) (evalEqZero_3 : FinsuppMembershipCondition) (arithmeticActionDen : AevalFinsuppMembershipCondition)
     (one : HeightBelowElimConditionCondition) (fix : HeightBelowElimConditionCondition_2) (evalEqFderiv : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition) (aevalIdentity_12 : NumberFieldFinrankCondition_69)
-    (finSuccEquivGtScalarColumnImage : ComputableMvPolynomialCondition) (isHomogeneousEqPow_4 : NumberFieldIsSquareCondition) (two : ElimConditionCondition_2) : NumberFieldInjectiveCondition ∧ ArithmeticCondition_229 :=
+    (argumentInProof_177 : ComputableMvPolynomialCondition) (isHomogeneousEqPow_4 : NumberFieldIsSquareCondition) (two : ElimConditionCondition_2) : NumberFieldInjectiveCondition ∧ ArithmeticCondition_229 :=
   have g := gen e inlEqMvPolynomial (exp inlEqMvPolynomial) rev
   have h := low e detIdentity_2 (exp inlEqMvPolynomial) g (red detIdentity_2 inlEqMvPolynomial g) powEqZero_6 (inrGt_2 e powEqZero_6 rev res) (matrixLoc e powEqZero_6 inlEqMvPolynomial pullInProof_26) sum
-  ⟨one isAlgebraicIff_2 h reflectMap_2 (log rev idealMembership res measureTor reflectMap_2 spanBoundLeK) evalEqZero_3 arithmeticActionDen, two (fix rev idealMembership res fin isAlgebraicIff_2 h) evalEqFderiv fixInProof_4 aevalIdentity_12 finSuccEquivGtScalarColumnImage isHomogeneousEqPow_4⟩
+  ⟨one isAlgebraicIff_2 h reflectMap_2 (log rev idealMembership res measureTor reflectMap_2 spanBoundLeK) evalEqZero_3 arithmeticActionDen, two (fix rev idealMembership res fin isAlgebraicIff_2 h) evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4⟩
 
 end Arithmetic.MilnorWood.SharpnessExamples

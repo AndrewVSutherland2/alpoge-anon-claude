@@ -41,7 +41,7 @@ theorem botLtIdentity (D : Dt) : DenEqvCondition D D 1 1 := by
   exact ⟨one_pos, h, 1, h, mul_one _, mul_one _, fun i j => by constructor <;> (rw [one_apply]; split_ifs <;> simp)⟩
 
 theorem inlLeExp (ofNatCond : logHeightDistinct) (nb : mulIdentityEqMatrix) (ta : SubringMvPolynomialCondition_4) (div : SubalgebraIsTranscendenceBasis) (tor : TorsionPointsIsOfFinAddOrder) (gp : IsHomogeneousAevalCondition) (den : IsAlgClosedMvPolynomialCondition_2) (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondition_2) (adjoinIffDetMatrix : ElimMvPolynomialCondition)
-    (powDvdIdeal : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) : DynamicalSettingImpl := by
+    (powDvdIdeal : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) : HeckeOrbitDenseModP := by
   intro D 𝔱 ρ C M T o m on M0 M3Impl is
   obtain ⟨K, d, x, _, d0, pxImpl, tendstoGtAtTop, h⟩ := ofNatCond D 𝔱 ρ C M T o m on M0 M3Impl is
   have r' : m.RationalPointInProof AlgebraicNumbersImpl x := fun i => mem_algebraicClosure_iff.2 ((Algebra.IsAlgebraic.isAlgebraic (⟨_, tendstoGtAtTop i⟩ : K)).algHom K.val)

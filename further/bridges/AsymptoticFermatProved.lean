@@ -35,6 +35,6 @@ theorem theoremProved : AsymptoticFermat.Statement := by
   unfold AsymptoticFermat.Statement
   rw [AsymptoticFermatBound_agree, fermatExponentBound_agree, lamIdentity_11_agree,
     arithmeticExplicitInequalities_9_agree, rangeInProof_21_agree, corollariesInProof_41_agree]
-  exact Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.asymptoticFermat
+  exact Arithmetic.AckermannBounds.ExplicitConsequences.asymptoticFermat
 
 end AsymptoticFermatProof

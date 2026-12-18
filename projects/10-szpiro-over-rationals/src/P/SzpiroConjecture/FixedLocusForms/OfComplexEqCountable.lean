@@ -17,10 +17,10 @@ theorem ofComplexEqCountable {M : ℕ} (f : CuspForm (Gamma0 M) 2) {a : ℕ → 
     intro h
     have hback : g ∣[(2 : ℤ)] σ⁻¹ = (f : ℍ → ℂ) := by
       rw [hgdef, ← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one]
-    have rEqZero : (f : ℍ → ℂ) = 0 := by
+    have argumentInProof_438 : (f : ℍ → ℂ) = 0 := by
       rw [← hback, h, SlashAction.zero_slash]
     have h1 := hf 1
-    rw [rEqZero, qExpansion_zero, map_zero] at h1
+    rw [argumentInProof_438, qExpansion_zero, map_zero] at h1
     exact ha (by exact_mod_cast h1.symm)
   have hS : {τ : ℍ | g τ = 0}.Countable := by
     have : DiscreteTopology {τ : ℍ | g τ = 0} := by

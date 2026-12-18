@@ -20,14 +20,14 @@ theorem mulEqNorm_4 (r : ValuationSubmonoidCondition D.L π π') (mk : lieInProo
       CharZeroDetCondition D.L (idealEqFinrank ℚ_[l] π) (idealEqFinrank ℚ_[l] π') w ∧ ‖w - 1‖ < ε ∧ idealEqFinrank ℚ_[l] τ = v * s ^ j * v' * w := by
   have pderivGt := r.map ℚ_[l]
   obtain ⟨b, b1Impl, dec⟩ := computablePredGtPrime_3 (pderivGt.lieSub a measureInProof_2) fun x m => (h x m).1
-  have polynomialMvPolynomial : ∀ (K : Type) [Field K] (P P' : FlipCondition D.n K), ValuationSubmonoidCondition D.L P P' → (isKillingDistinct D.L K).det ≠ 0 → ∀ x,
+  have polynomialMvPolynomial : ∀ (K : Type) [Field K] (P P' : FlipCondition D.n K), ValuationSubmonoidCondition D.L P P' → (killingMatrix D.L K).det ≠ 0 → ∀ x,
       ad D.L K ((P + P' * (1 - P)) *ᵥ x) * P = P * ad D.L K ((P + P' * (1 - P)) *ᵥ x) := fun K _ P P' r u x => by
     rw [add_mulVec, ← mulVec_mulVec, addIdentity_2, add_mul, mul_add, r.sub, (r.notBallCountable u _).1, (r.notBallCountable u _).2]
   let V : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ) := (nonUnitalSubalgebra (idealEqFinrank ℝ π) 0).toSubmodule.comap (matrixInProof_14 D.L ℝ)
   obtain ⟨Θ, hΘ⟩ : ∃ Θ, Θ = π + π' * (1 - π) := ⟨_, rfl⟩
   have hEqInProof_53 : idealEqFinrank ℝ Θ = idealEqFinrank ℝ π + idealEqFinrank ℝ π' * (1 - idealEqFinrank ℝ π) := by rw [hΘ, map_add, map_mul, map_sub, map_one]
   have ty : idealEqFinrank ℝ Θ *ᵥ y = y := by
-    rw [hEqInProof_53, add_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec, (r.map ℝ).hCIdentity_2 _ ((r.map ℝ).arithmeticActionImpl ny), add_sub_cancel]
+    rw [hEqInProof_53, add_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec, (r.map ℝ).hCIdentity_2 _ ((r.map ℝ).ad_sub_mulVec_mul_eq_zero ny), add_sub_cancel]
   have k1Impl : Continuous fun t : MatrixMvPolynomialCondition D.n ℝ => idealEqFinrank ℝ Θ *ᵥ t := continuous_const.matrix_mulVec continuous_id
   have mvPolynomialInProof := (k1Impl.subtype_mk (p := (· ∈ V)) fun t => ⟨hEqInProof_53 ▸ polynomialMvPolynomial ℝ _ _ (r.map ℝ) (detNeZero D.mem) t, mul_zero _⟩).tendsto' y
     ⟨y, ny, mul_zero _⟩ (Subtype.ext ty)

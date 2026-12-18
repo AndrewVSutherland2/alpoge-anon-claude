@@ -322,7 +322,7 @@ theorem hcardPowBound : CardConditionHeightTransferCondition := by
     exact Nat.le_self_pow (by omega) _
   have hPowIdentity_73 : 35 * n * (c₀ + 1) * (G.r + 1) ^ n = 35 * M := by rw [← hM, ← hP]; ring
   have e12Impl : 12 * n * (c₀ + 1) * (G.r + 1) ^ n = 12 * M := by rw [← hM, ← hP]; ring
-  have subNeZero : 10 * n * (G.r + 1) ^ n = 10 * (n * P) := by rw [← hP]; ring
+  have argumentInProof_440 : 10 * n * (G.r + 1) ^ n = 10 * (n * P) := by rw [← hP]; ring
   have hSubmoduleZModIdentity_2 : 40 * n ^ 2 * (c₀ + 1) * (G.r + 1) ^ n = 40 * (n * M) := by rw [← hM, ← hP]; ring
   have hMulIdentity_535 : 100 * ((n * P : ℕ) : ℝ) ≤ L.U := by exact_mod_cast (by omega : 100 * (n * P) ≤ L.U)
   have hResIdentity_5 : (n : ℝ) ≤ ((n * P : ℕ) : ℝ) := by exact_mod_cast hMulEqLeMulOfPosRight_2
@@ -551,7 +551,7 @@ theorem hcardPowBound : CardConditionHeightTransferCondition := by
         rw [hDBound_2]
         ring)
     clear hdrop hlowImpl hSphereMembership hsum hZInProof hElimSubmoduleIdentity hX hY
-    rw [subNeZero] at hHjIdentity
+    rw [argumentInProof_440] at hHjIdentity
     have hPowBound_74 : (4 * (G.r : ℝ) + 3 + 5 * j) * L.x ≤ (L.U : ℝ) ^ 30 * L.x := by
       have h1 : (L.U : ℝ) ≤ (L.U : ℝ) ^ 30 := le_self_pow₀ (by linarith) (by norm_num)
       have h2 : 4 * (G.r : ℝ) + 3 + 5 * j ≤ L.U := by linarith

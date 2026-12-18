@@ -17,10 +17,10 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem SubalgebraGamPrimitiveElementData.subalgebraBound_7 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       ∑ p ∈ R.natDegreeLtOfLeOfLt, subalgebraInProof.w.logCard p * subalgebraInProof.bMembership p ≤ subalgebraInProof.a₀ * subalgebraInProof.x ^ 2 := by
-  intro β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B
+  intro β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B
   obtain ⟨G, hG⟩ : ∃ G : ℝ, G = (a + 12) * cH + 10 * (a + 8) := ⟨_, rfl⟩
   obtain ⟨k, hk⟩ : ∃ k : ℝ, k = 2 + 2 * (|G| + 1) := ⟨_, rfl⟩
   have hk0Impl : 0 ≤ k := by rw [hk]; positivity
@@ -91,11 +91,11 @@ theorem SubalgebraGamPrimitiveElementData.subalgebraBound_7 :
     _ = subalgebraInProof.a₀ * subalgebraInProof.x ^ 2 := by ring
 
 theorem SubalgebraGamPrimitiveElementData.subalgebraBound_6 :
-    ∀ (C : ℝ) (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (C : ℝ) (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       C * subalgebraInProof.w.algebraMapInProof * R.Z ^ 20 * Real.log (R.Z ^ 20 * (1 + aevalIdentity_4 R.valuationSubringSubalgebra R.supp +
           subalgebraInProof.a₀ * subalgebraInProof.x ^ 5 * Real.sqrt subalgebraInProof.I) / (subalgebraInProof.x * (1 + aevalIdentity_4 R.valuationSubringSubalgebra R.supp))⁻¹) ^ 2 + 10 ≤ subalgebraInProof.h := by
-  intro C β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B
+  intro C β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B
   refine ⟨6000 * |C| + 2, fun subalgebraInProof R hx => ?_⟩
   have hx1 : 1 ≤ subalgebraInProof.x := by have := abs_nonneg C; linarith
   have hx0 : 0 < subalgebraInProof.x := by linarith
@@ -121,7 +121,7 @@ theorem SubalgebraGamPrimitiveElementData.subalgebraBound_6 :
         _ ≤ |subalgebraInProof.w.algebraMapInProof| ^ 10 := pow_le_pow_right₀ h.le (by norm_num)
         _ = subalgebraInProof.w.algebraMapInProof ^ 10 := Even.pow_abs (by decide) _
         _ ≤ R.Z := R.algebraMapLeS
-  have hh : R.Z ^ (10 * primitiveElementConstantImpl + 100) ≤ subalgebraInProof.h :=
+  have hh : R.Z ^ (10 * argumentInProof_152 + 100) ≤ subalgebraInProof.h :=
     le_trans (pow_le_pow_right₀ hZ1 (by omega)) R.hGamLeSubalgebra
   have hI1 : (1 : ℝ) ≤ subalgebraInProof.I := by exact_mod_cast R.I_pos
   have hsIImpl : Real.sqrt subalgebraInProof.I ≤ subalgebraInProof.I := by
@@ -134,7 +134,7 @@ theorem SubalgebraGamPrimitiveElementData.subalgebraBound_6 :
           rw [Real.rpow_add hx0, show (6 : ℝ) = ((6 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
       _ ≤ subalgebraInProof.x ^ (4 * (a + 30)) := Real.rpow_le_rpow_of_exponent_le hx1 (by linarith [R.hANonneg])
       _ ≤ R.Z := realInProof_42
-  exact algebraMapLeH C R.Z subalgebraInProof.h (aevalIdentity_4 R.valuationSubringSubalgebra R.supp) subalgebraInProof.x (Real.sqrt subalgebraInProof.I) subalgebraInProof.w.algebraMapInProof primitiveElementConstantImpl R.hZBound hAddLeZ_2 hx1 hxZImpl
+  exact algebraMapLeH C R.Z subalgebraInProof.h (aevalIdentity_4 R.valuationSubringSubalgebra R.supp) subalgebraInProof.x (Real.sqrt subalgebraInProof.I) subalgebraInProof.w.algebraMapInProof argumentInProof_152 R.hZBound hAddLeZ_2 hx1 hxZImpl
     hValuePos_26 R.logHeightLeBound hAlgebraMapLeT hh (Real.sqrt_nonneg _) hvImpl
 
 end ArtinLSeries

@@ -21,7 +21,7 @@ variable {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [D
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 def famInProof_33 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (F : ∀ α, FamImpl w (ZMod (Q α))) : ∀ β, FamImpl w (FamElimInrDepNilData e Q β)
-  | .inl π => FamImpl.productSubmodules fun α => F (inj e π α)
+  | .inl π => FamImpl.pi fun α => F (inj e π α)
   | .inr i => F (e (Sum.inr i))
 
 
@@ -44,7 +44,7 @@ theorem sumEqElim_3 {M : Type} [AddCommMonoid M] (f : σ → M) :
   congr 1
 
 theorem famIdentity_6 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (F : ∀ α, FamImpl w (ZMod (Q α))) (X : MixedSampleSpace → Box Q)
-    (hX : IsUniformLocal X) : (FamImpl.productSubmodules F).Y X = (FamImpl.productSubmodules (famInProof_33 e F)).Y fun o => mulMembership e Q (X o) := by
+    (hX : IsUniformLocal X) : (FamImpl.pi F).Y X = (FamImpl.pi (famInProof_33 e F)).Y fun o => mulMembership e Q (X o) := by
   have hU := (iffCardSubmoduleIndep (E := fun α o => X o α)).mp hX
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership hU.2 (x := fun α => (F α).Y fun o => X o α)
     fun α => ⟨matrixCondition_2 ((F α).mean _ (hU.1 α)), (F α).fix _ (hU.1 α)⟩
@@ -66,7 +66,7 @@ theorem famIdentity_6 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (F : ∀ α, FamI
     · exact (IndepIsDenseTheory.matrixIdentity_40 hK hz fun α₂ _ => hmem _).symm
     · rfl
 
-def zModMatrix_6 (a : ℕ) (Q : σ → ℕ) (π : Pl) (Y : Box (e₂.matrixInProof_10 a (AlgebraicNumbersImpl e Q π))) : ZMod (e.matrixInProof_10 a Q (e.up π)) :=
+def zModMatrix_6 (a : ℕ) (Q : σ → ℕ) (π : Pl) (Y : Box (e₂.matrixInProof_10 a (blockModuli e Q π))) : ZMod (e.matrixInProof_10 a Q (e.up π)) :=
   ((Y (.inl ((), 0))).val : ZMod (e.matrixInProof_10 a Q (e.up π)))
 
 def zMod_115 {m n : ℕ} [NeZero m] [NeZero n] (h : m = n) : ZMod m ≃ ZMod n where
@@ -95,8 +95,8 @@ theorem zModInl_5 (a : ℕ) (Q : σ → ℕ) [∀ α, NeZero (e.matrixInProof_10
 
 def famInProof_25 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : ℕ} [∀ α, NeZero (e.matrixInProof_10 a Q α)] (ha : e.SignIdentityWittVectorCondition a Q)
     (J' : ∀ α, FamImpl w (ZMod (e.matrixInProof_10 a Q α))) (famZMod_32 : ∀ π, FamImpl w (ZMod (Q (e.lo π)))) : ∀ β, FamImpl w (elimBox_2 e a Q β)
-  | .inl π => add (comapSubmodule (zModMatrix_6 e a Q π) (zModInl_5 e a Q π) (J' (e.up π)))
-      (comapSubmodule (e₂.zMod_139 a) (e₂.zMod_142 (algebraicNumbers_8 e ha π)) (famZMod_32 π))
+  | .inl π => add (comap (zModMatrix_6 e a Q π) (zModInl_5 e a Q π) (J' (e.up π)))
+      (comap (e₂.zMod_139 a) (e₂.zMod_142 (algebraicNumbers_8 e ha π)) (famZMod_32 π))
   | .inr i => J' (e (Sum.inr i))
 
 
@@ -116,31 +116,31 @@ theorem inlIdentity_126 {Q : σ → ℕ} {a : ℕ} [∀ α, NeZero (e.matrixInPr
 
 theorem zModIdentity_360 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : ℕ} [∀ α, NeZero (e.matrixInProof_10 a Q α)] (π : Pl)
     (x : Box (e.matrixInProof_10 a Q)) :
-    e₂.zMod_139 a (elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (AlgebraicNumbersImpl e Q π))) = zMod_48 e a π x := by
-  have h1 : ((elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (AlgebraicNumbersImpl e Q π))) (e₂.up ())).val = (x (e.up π)).val :=
+    e₂.zMod_139 a (elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (blockModuli e Q π))) = zMod_48 e a π x := by
+  have h1 : ((elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (blockModuli e Q π))) (e₂.up ())).val = (x (e.up π)).val :=
     zModEqX_5 (matrixIdentity_52 e Q a π (.inl ((), 0))) (x (e.up π))
-  have h2 : ((elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (AlgebraicNumbersImpl e Q π))) (e₂.lo ())).val = (x (e.lo π)).val :=
+  have h2 : ((elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (blockModuli e Q π))) (e₂.lo ())).val = (x (e.lo π)).val :=
     zModEqX_5 (matrixIdentity_52 e Q a π (.inl ((), 1))) (x (e.lo π))
-  have h3 : e₂.boxInProof_2 a (elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (AlgebraicNumbersImpl e Q π))) () = e.boxInProof_2 a x π := by
+  have h3 : e₂.boxInProof_2 a (elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (blockModuli e Q π))) () = e.boxInProof_2 a x π := by
     simp only [InjectiveElimCondition.boxInProof_2, h1, h2]
-  show ((e₂.boxInProof_2 a (elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (AlgebraicNumbersImpl e Q π))) () : ℕ) : ZMod (Q (e.lo π))) = _
+  show ((e₂.boxInProof_2 a (elimBox e a Q x (.inl π) : Box (e₂.matrixInProof_10 a (blockModuli e Q π))) () : ℕ) : ZMod (Q (e.lo π))) = _
   rw [h3]
   rfl
 
 theorem famBoxEqFam {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : ℕ} [∀ α, NeZero (e.matrixInProof_10 a Q α)] (ha : e.SignIdentityWittVectorCondition a Q)
     (J' : ∀ α, FamImpl w (ZMod (e.matrixInProof_10 a Q α))) (famZMod_32 : ∀ π, FamImpl w (ZMod (Q (e.lo π)))) (X' : MixedSampleSpace → Box (e.matrixInProof_10 a Q))
-    (hX' : IsUniformLocal X') : (famBox_6 e ha J' famZMod_32).Y X' = (FamImpl.productSubmodules (famInProof_25 e ha J' famZMod_32)).Y fun o => elimBox e a Q (X' o) := by
+    (hX' : IsUniformLocal X') : (famBox_6 e ha J' famZMod_32).Y X' = (FamImpl.pi (famInProof_25 e ha J' famZMod_32)).Y fun o => elimBox e a Q (X' o) := by
   have hW : IsUniformLocal fun o => elimBox e a Q (X' o) := comapGt (ResidueGeometry.uniqueApplySymmApply (boxMatrix e a Q)) X' hX'
   have hU := (iffCardSubmoduleIndep (E := fun β o => elimBox e a Q (X' o) β)).mp hW
   set x : Pl ⊕ rInProof_4 → w.A.M.F := fun β => (famInProof_25 e ha J' famZMod_32 β).Y fun o => elimBox e a Q (X' o) β with hx
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership hU.2 (x := x)
     fun β => ⟨matrixCondition_2 ((famInProof_25 e ha J' famZMod_32 β).mean _ (hU.1 β)), (famInProof_25 e ha J' famZMod_32 β).fix _ (hU.1 β)⟩
-  have hplImpl : ∀ π, (add (comapSubmodule (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
-      (comapSubmodule (zMod_48 e a π) (zMod_44 e ha π) (famZMod_32 π))).Y X' = x (.inl π) := by
+  have hplImpl : ∀ π, (add (comap (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
+      (comap (zMod_48 e a π) (zMod_44 e ha π) (famZMod_32 π))).Y X' = x (.inl π) := by
     intro π
     show (J' (e.up π)).Y (fun o => X' o (e.up π)) ⊞₂ (famZMod_32 π).Y (fun o => zMod_48 e a π (X' o)) =
       (J' (e.up π)).Y (fun o => zModMatrix_6 e a Q π (elimBox e a Q (X' o) (.inl π))) ⊞₂
-        (famZMod_32 π).Y (fun o => e₂.zMod_139 a (elimBox e a Q (X' o) (.inl π) : Box (e₂.matrixInProof_10 a (AlgebraicNumbersImpl e Q π))))
+        (famZMod_32 π).Y (fun o => e₂.zMod_139 a (elimBox e a Q (X' o) (.inl π) : Box (e₂.matrixInProof_10 a (blockModuli e Q π))))
     simp only [inlIdentity_126, zModIdentity_360]
   have hA : boxSum Finset.univ (fun π => x (.inl π)) ∈ K := ZeroFreeHalfPlane.spanMemK hK _ fun π _ => hmem _
   have hB : boxSum Finset.univ (fun i => x (.inr i)) ∈ K := ZeroFreeHalfPlane.spanMemK hK _ fun i _ => hmem _

@@ -56,7 +56,7 @@ theorem logLeMul_10 (K a : ℝ) (hK : 0 ≤ K) (ha : 1 ≤ a) {η : ℝ} (hη : 
     rw [← mul_pow] at hn
     exact le_of_pow_le_pow_left₀ (by norm_num) ht0Impl hn
   have ht1Impl : 1 ≤ t := hMC.trans ht
-  have differentiableOnEqExp : Real.log (a * t ^ 3) ≤ (Real.log a + 3) * t := by
+  have argumentInProof_397 : Real.log (a * t ^ 3) ≤ (Real.log a + 3) * t := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]
     have := Real.log_le_sub_one_of_pos (zero_lt_one.trans_le ht1Impl)
     push_cast

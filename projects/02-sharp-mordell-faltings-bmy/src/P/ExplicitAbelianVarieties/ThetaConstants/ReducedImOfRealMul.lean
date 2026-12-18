@@ -313,7 +313,7 @@ private theorem elimEqDet (X : Fin g → ℂ) (A : Matrix (Fin g) (Fin g) ℂ) :
   · ext (i | i) (j | j) <;> simp
   · simp
 
-theorem PhaseSurjectiveRelBoundPhaseData.IsRightCondition.valueImpl (h : s.IsRightCondition c d P Q) (r : IsRightCarrier_2 g M)
+theorem PhaseSurjectiveRelBoundPhaseData.IsRightCondition.inlIsRight_inl_inl (h : s.IsRightCondition c d P Q) (r : IsRightCarrier_2 g M)
     (e : Bool) :
     inlIsRight M P r (.inl (.inl e)) = (if r.isRight then d else c) * s.mvPolynomialIffEval Q r (.inl (.inl e)) := by
   obtain ⟨_, ⟨X, A, Y, Z, rfl, -, -⟩, h⟩ := h

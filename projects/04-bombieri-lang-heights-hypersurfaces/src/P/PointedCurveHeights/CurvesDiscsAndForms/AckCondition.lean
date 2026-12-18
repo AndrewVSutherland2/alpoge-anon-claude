@@ -73,7 +73,7 @@ def AckCondition : Prop := ∀ g d : ℕ, d ≤ g → ArithmeticCondition_179 d 
 
 def AckCondition_12 : Prop := ∀ g d : ℕ, d ≤ g → NumberFieldInjectiveCondition_5 d (1 / (g + 1)) (ack 16 (g + 5))
 
-theorem mvPolynomialNeAeval_3 : (PointsImpl ↔ ∀ d r, ∀ ε > 0, ∃ B, NumberFieldFinrankCondition_157 d r ε B) ∧
+theorem mvPolynomialNeAeval_3 : (DiffHeightBound ↔ ∀ d r, ∀ ε > 0, ∃ B, NumberFieldFinrankCondition_157 d r ε B) ∧
     (NumberFieldFinrankCondition_112 ↔ ∀ d r, ∀ ε > 0, ∃ B, NumberFieldFinrankCondition_190 d r ε B) ∧ (InjectiveUnivCondition ↔ ∀ d, ∀ ε > 0, ∃ B, InjectiveUnivCondition_2 d ε B) ∧
     (NatDegreeDiscrCondition_4 ↔ ∀ d, ∀ ε > 0, ∃ B, NatDegreeDiscrCondition d ε B) ∧ (MonicNatDegreeCondition_6 ↔ ∀ d, ∀ ε > 0, ∃ B, MonicNatDegreeCondition_14 d ε B) ∧
     (RothImpl ↔ ∀ d, ∀ ε > 0, ∃ c > 0, NatDegreeDiscrCondition_6 d ε c) ∧ (NatDegreeDiscrCondition_2 ↔ ∀ d, 3 ≤ d → ∀ ε > 0, ∃ B, NatDegreeDiscrCondition_3 d ε B) ∧

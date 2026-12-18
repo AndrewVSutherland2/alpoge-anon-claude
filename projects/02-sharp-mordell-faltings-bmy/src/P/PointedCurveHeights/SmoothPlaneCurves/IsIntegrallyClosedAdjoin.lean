@@ -66,7 +66,7 @@ theorem isIntegrallyClosedAdjoin {L K : Type} [Field L] [IsAlgClosed L] [Field K
   have hxk : x k = 1 := by
     have := (hmem (MvPolynomial.X k - C 1)).1 (by simp [hEvalIdentity_15])
     simpa [sub_eq_zero] using this
-  have hEvalNeZero : eval x G = 0 := (hmem G).1 (by
+  have argumentInProof_412 : eval x G = 0 := (hmem G).1 (by
     have : aeval ψ' G = 0 := Subtype.ext (by rw [hvalImpl, hG]; rfl)
     rw [this]; exact zero_mem _)
   have hdk : d k = 0 := by simp [d, hEvalIdentity_15, hxk]
@@ -81,14 +81,14 @@ theorem isIntegrallyClosedAdjoin {L K : Type} [Field L] [IsAlgClosed L] [Field K
     have h2 : ∑ i, algebraMap L B (eval x (pderiv i h)) * d i ∈ I :=
       sum_mem fun i _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)
     simpa using add_mem h1 h2
-  obtain ⟨j, hjk, hj⟩ := hsmImpl x hxk hEvalNeZero
+  obtain ⟨j, hjk, hj⟩ := hsmImpl x hxk argumentInProof_412
   have hValuationSubring_2 : ∀ j k : Fin 3, j ≠ k → ∃ l, l ≠ j ∧ l ≠ k ∧ ∀ i, i = j ∨ i = k ∨ i = l := by decide
   obtain ⟨l, hlj, hlk, hallImpl⟩ := hValuationSubring_2 j k hjk
   set c : Fin 3 → B := fun i => algebraMap L B (eval x (pderiv i G))
   have hS : ∑ i, c i * d i ∈ I ^ 2 := by
     have hT := aevalMemIdeal_13 ψ' x G
     have h0 : aeval ψ' G = 0 := Subtype.ext (by rw [hvalImpl, hG]; rfl)
-    rw [h0, hEvalNeZero, map_zero, sub_zero, zero_sub] at hT
+    rw [h0, argumentInProof_412, map_zero, sub_zero, zero_sub] at hT
     simpa using neg_mem hT
   have hotherImpl : ∀ i, i ≠ j → d i ∈ Ideal.span {d l} := fun i hi => by
     rcases hallImpl i with h | h | h

@@ -43,7 +43,7 @@ variable {j : ℕ} {s : OnePoint K} {c c' : TopIntSmulSubData M} {F F' : submono
 include hF
 
 theorem comapBound (x : submonoidEnd_2 Λ M) : L2Filtration.PairingsCancelAt c.z c.z' (F x) := by
-  refine c.topInProof.supClosedInclusion.2.2.2.2 (show F x ∈ RealValuedLattice.isAlgClosedIsLocalRing _ from fun ε hε => ?_)
+  refine c.topInProof.supClosedInclusion.2.2.2.2 (show F x ∈ RealValuedLattice.rankClosure _ from fun ε hε => ?_)
   obtain ⟨_, ⟨i, 𝔟, h, rfl⟩, hy⟩ := xMembership_9 j x ε hε
   refine ⟨_, ?_, (hF.rankBound _ _).trans_lt hy⟩
   have hk := SaturatedFamily.submonoidEndComapBound (g := toZeroMatrix (Λ.down (j + i) s)) (matrixNeZero_3 _) 𝔟 (c.smul (Λ.q ^ i))
@@ -78,7 +78,7 @@ theorem congr (m : ℤ) (hz : c'.z = c.z.shift m) (hz' : c'.z' = c.z'.shift (-m)
     · rw [smulIdentity_3, smulIdentity_3, hz, natAbsIdentity_9 (algebraMapNeZero_3 i)]; congr 1; push_cast; ring
     · rw [smulIdentity_2, smulIdentity_2, hz', natAbsIdentity_9 (algebraMapNeZero_3 i)]; congr 1; push_cast; ring
 
-theorem isomorphicImpl (hF' : OnePointSubmonoidEndSubGenData j s c F') (x : submonoidEnd_2 Λ M) : F x = F' x :=
+theorem unique (hF' : OnePointSubmonoidEndSubGenData j s c F') (x : submonoidEnd_2 Λ M) : F x = F' x :=
   xMembershipSubBoundEq j F.monotone F'.monotone hF.val hF'.val (fun i 𝔟 h => by rw [hF.gen, hF'.gen]) x
 
 theorem algebraMapInProof_7 [DecidableEq K] (γ : GL (Fin 2) K) {t : OnePoint K} (hF' : OnePointSubmonoidEndSubGenData j t c F') (e : s = γ • t) (x : submonoidEnd_2 Λ M) :

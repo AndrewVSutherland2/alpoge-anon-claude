@@ -10,7 +10,7 @@ open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.Field
 
 namespace ElimCompInrIdLeIterateOfIdLeTheory
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   have hidImpl : id ≤ G := fun n =>
     show n ≤ G n from (show n ≤ n + 2 by omega).trans ((Nat.le_self_pow (by omega) (n + 2)).trans (hG.2 n))
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij

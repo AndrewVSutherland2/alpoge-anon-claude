@@ -149,11 +149,11 @@ theorem mvPolynomialNeIsHomogeneous_3 [Fintype σ] (g : ∀ i, (P i).IsHomogeneo
     split_ifs with s
     · rw [Finset.sum_eq_single ⟨α, s⟩ (fun β _ v => if_neg fun x => v (Subtype.ext x)) (by simp), if_pos rfl]
     · exact Finset.sum_eq_zero fun β _ => if_neg fun x : β.1 = α => s (x ▸ β.2)
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := H.small R J0Impl (fun p => ((H.mul (fun x : Σ i, (P i).support => a p x.1) _).trans (add_le_add
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := H.small R J0Impl (fun p => ((H.mul (fun x : Σ i, (P i).support => a p x.1) _).trans (add_le_add
     (H.sub fun x => .inr ⟨x.1, .inl rfl⟩) (H.mono (y p) e _ fun x => subfieldClosure (g _) x.2.2))).trans (b p))
     (fun x => (P x.1).coeff x.2) (fun v => n (by rw [← u, v]; exact funext fun i => by simp [G])) fun p => by rw [d, u, z]
   have := (Nat.cast_le (α := ℝ)).2 ((finrankLeNcard g).trans hc)
-  refine ⟨G w, fun v => finsuppStrictBound (funext fun x => ((f w x.1 x.2).trans (dif_pos x.2.2)).symm.trans (by rw [v]; rfl)),
+  refine ⟨G w, fun v => argumentInProof_399 (funext fun x => ((f w x.1 x.2).trans (dif_pos x.2.2)).symm.trans (by rw [v]; rfl)),
     fun i => IsHomogeneous.sum _ _ _ fun α _ => isHomogeneous_monomial _ (subfieldClosure (g i) α.2), fun p => (d p w).symm.trans (w1Impl p),
     (H.sub fun x => ?_).trans (w2Impl.trans (by gcongr))⟩
   rw [f]

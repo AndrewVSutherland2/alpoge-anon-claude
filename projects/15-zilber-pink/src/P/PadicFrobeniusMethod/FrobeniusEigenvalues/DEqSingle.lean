@@ -11,10 +11,10 @@ open Matrix PureShimura.L PureShimura.PadicFrobenius
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 
 variable {n l : ℕ} {L : LieLattice n} {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} {x : MatrixMvPolynomialCondition D.n ℝ}
-theorem linearIndependentAdjoin (h : (isKillingDistinct L ℚ).det ≠ 0) : StarIdentityConstantCoeffCondition L.c := ⟨fun _ _ => mulVecDotProductEq, fun _ _ => mulIdentity_3, fun K _ _ y e => eq_zero_of_mulVec_eq_zero (M := isKillingDistinct L K) (by
-  rw [show isKillingDistinct L K = (algebraMap ℚ K).mapMatrix (isKillingDistinct L ℚ) by ext; simp [isKillingDistinct], ← RingHom.map_det]
+theorem linearIndependentAdjoin (h : (killingMatrix L ℚ).det ≠ 0) : StarIdentityConstantCoeffCondition L.c := ⟨fun _ _ => mulVecDotProductEq, fun _ _ => mulIdentity_3, fun K _ _ y e => eq_zero_of_mulVec_eq_zero (M := killingMatrix L K) (by
+  rw [show killingMatrix L K = (algebraMap ℚ K).mapMatrix (killingMatrix L ℚ) by ext; simp [killingMatrix], ← RingHom.map_det]
   exact (map_ne_zero _).2 h) (funext fun i => by simpa using (traceIdentity _ y).trans (e (Pi.single i 1)))⟩
-theorem mvPolynomialEqAeval (h : x ∈ D.X) : x ∈ pts D.L := connectedComponentIn_subset _ _ h
+theorem mvPolynomialEqAeval (h : x ∈ D.X) : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 theorem mapMatrixPiEqSumUniv (h : x ∈ D.X) : StarIdentityConstantCoeffCondition D.L.c := linearIndependentAdjoin (detNeZero (mvPolynomialEqAeval h))
 theorem mapMatrixInProof {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S) {g : FlipCondition n R} (h : MvPolynomialIsHomogeneousCondition L g) : MvPolynomialIsHomogeneousCondition L (g.map φ) := fun y => by
   rw [pi_eq_sum_univ' y]
@@ -27,7 +27,7 @@ theorem mapMatrixInProof {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S)
 theorem differentiableOnIdentity (h : DetTopCondition_2 D 𝔱 x) : ∀ a ∈ 𝔱, ∀ b ∈ 𝔱, matrixInProof_158 D.L.c ℚ a *ᵥ b = 0 := fun a p b q => (h.2 b).1 q a p
 theorem inlEqMvPolynomial (h : DetTopCondition_2 D 𝔱 x) (z) (e : ∀ a ∈ 𝔱, matrixInProof_158 D.L.c ℚ a *ᵥ z ∈ 𝔱) : z ∈ 𝔱 := (h.2 z).2 fun a p => by_contra fun q => by
   have m : ad D.L ℚ a *ᵥ z ∈ 𝔱 := e a p
-  have mvPolynomialInProof : (ad D.L ℚ a *ᵥ z) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ ad D.L ℚ a *ᵥ z = 0 := by
+  have mvPolynomialInProof : (ad D.L ℚ a *ᵥ z) ⬝ᵥ killingMatrix D.L ℚ *ᵥ ad D.L ℚ a *ᵥ z = 0 := by
     rw [vecMulTransposeDotProductMulVecEq, (h.2 _).1 m a p, mulVec_zero, dotProduct_zero, neg_zero]
   generalize ad D.L ℚ a *ᵥ z = w at q m mvPolynomialInProof
   have k1Impl : ad D.L ℝ x *ᵥ isAdicCompleteIdeal w = 0 := by
@@ -35,8 +35,8 @@ theorem inlEqMvPolynomial (h : DetTopCondition_2 D 𝔱 x) (z) (e : ∀ a ∈ �
     exact wMembership (W := ⊥) (fun b r => by rw [matrixIdentityMapNegEq_2, (h.2 b).1 r w m]; exact funext fun _ => Rat.cast_zero) x h.1.2.2
   have := (mvPolynomialEqAeval h.1.1).2.dotProduct_mulVec_pos (x := isAdicCompleteIdeal w) fun t => q (funext fun i => Rat.cast_eq_zero.1 (congrFun t i))
   rw [neg_mulVec, ← mulVec_mulVec, add_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, k1Impl, mulVec_zero, smul_zero, add_zero,
-    one_mulVec, star_trivial, dotProduct_neg, show isAdicCompleteIdeal w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal w = (w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w : ℚ) by
-      simp [isAdicCompleteIdeal, isKillingDistinct, mulVec, dotProduct], mvPolynomialInProof] at this
+    one_mulVec, star_trivial, dotProduct_neg, show isAdicCompleteIdeal w ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal w = (w ⬝ᵥ killingMatrix D.L ℚ *ᵥ w : ℚ) by
+      simp [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct], mvPolynomialInProof] at this
   simp at this
 theorem withLpEqStar {F : Type} [Field F] [CharZero F] {g : FlipCondition n F} (h : StarIdentityConstantCoeffCondition L.c) (a : AlgebraMapAlgebraicClosureCondition L g) :
     g.map (algebraMap F (AlgebraicClosure F)) ∈ submonoidMatrix _ L.c :=

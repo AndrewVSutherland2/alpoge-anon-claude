@@ -483,10 +483,10 @@ theorem addGtFinProdFinEquiv {F : Type} [Field F] [NumberField F] {M r s : ℕ} 
       rw [hvalImpl _ _ (by have := (hB (finProdFinEquiv.symm j').1).2.1; omega)] at hj'
       exact right_ne_zero_of_mul hj'
   have h0 := hptImpl 0 (Metric.mem_ball_self one_pos)
-  have rEqZero : DifferentiableOn ℂ (fun z => fun i => f z (comapDistinct M g b (i, 0))) (Metric.ball 0 1) :=
+  have argumentInProof_438 : DifferentiableOn ℂ (fun z => fun i => f z (comapDistinct M g b (i, 0))) (Metric.ball 0 1) :=
     differentiableOn_pi.mpr fun i => differentiableOn_pi.mp hf _
-  have hSomeApply := toNatInProof_17 _ rEqZero fun z hz => (hptImpl z hz).2
-  rw [derivEqSupIdentity M g b (σ θ) f _ rEqZero fun z hz => (hptImpl z hz).1, h0.1, supIdentityIdentity_29]
+  have hSomeApply := toNatInProof_17 _ argumentInProof_438 fun z hz => (hptImpl z hz).2
+  rw [derivEqSupIdentity M g b (σ θ) f _ argumentInProof_438 fun z hz => (hptImpl z hz).1, h0.1, supIdentityIdentity_29]
   exact hSomeApply.trans (by exact_mod_cast (by omega : g ≤ g'))
 
 theorem cardLePow (g M r : ℕ) (h : M + r ≤ g) : dim M g + r * (M + 1) + 0 ≤ (g + 2) ^ (g + 3) := by

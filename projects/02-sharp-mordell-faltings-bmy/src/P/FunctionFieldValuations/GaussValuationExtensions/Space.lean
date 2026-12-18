@@ -28,7 +28,7 @@ end IrredInlCondition
 
 variable {K L : Type} [Field K] [Field L] [Algebra K L] {m : ℕ}
 
-structure SpaceImpl {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ} (A : GenIndexLocRedData Q d k) : Type 1 where
+structure ProperChartModel {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ} (A : GenIndexLocRedData Q d k) : Type 1 where
   X : IrredInlCondition L
   T : IrredInlCondition K
   π : X.X ⟶ T.X
@@ -42,7 +42,7 @@ structure SpaceImpl {Q : Fin m → valuationSubringInProof K L} {d : Derivation 
     X.ι (algebraMap _ _ (π.stalkMap y a)) = algebraMap K L (T.ι (algebraMap _ _ a))
   iteratedPreimage : ∀ y, ∃ j ∈ A.J, ∃ b, ∃ c ∈ (A.Δ j).valuationConditionIff b, ∃ O, y ∈ O ∧ O ≤ U j b ∧ X.CommGroupTopologicalSpaceOpenData O (c.ring (natDegreeLtDerivative A.ρ j))
 
-def SpaceImpl.OriginValueCondition {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ} {A : GenIndexLocRedData Q d k} (S : SpaceImpl A) (l : L)
+def ProperChartModel.OriginValueCondition {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ} {A : GenIndexLocRedData Q d k} (S : ProperChartModel A) (l : L)
     (g : S.X.X → S.X.X.functionField) (w : EtaleCoordinates K L m → L) : Prop := ∀ j ∈ A.J, ∀ b, ∀ c ∈ (A.Δ j).valuationConditionIff b, ∀ y,
   c.ring (natDegreeLtDerivative A.ρ j) ≤ S.X.idealMvPowerSeries y → SubringCondition_4 (S.X.idealMvPowerSeries y) (l * S.X.ι (g y) / w c)
 
@@ -76,7 +76,7 @@ structure LocLocValuationIdentitySourceData (m : ℕ) : Type 1 where
   j : Fin A.n
   mem : j ∈ A.J
 
-attribute [instance] SpaceImpl.proper LocLocValuationIdentitySourceData.small LocLocValuationIdentitySourceData.closed LocLocValuationIdentitySourceData.zero LocLocValuationIdentitySourceData.largeImpl LocLocValuationIdentitySourceData.algebra LocLocValuationIdentitySourceData.fn
+attribute [instance] ProperChartModel.proper LocLocValuationIdentitySourceData.small LocLocValuationIdentitySourceData.closed LocLocValuationIdentitySourceData.zero LocLocValuationIdentitySourceData.largeImpl LocLocValuationIdentitySourceData.algebra LocLocValuationIdentitySourceData.fn
 
 def LocLocValuationIdentitySourceData.SrcCompatAevalIffTgtData (σ : LocLocValuationIdentitySourceData m) (E : Type) {M : Type} [Field E] [Field M] [Algebra E M] (P : Set (ValuationSubring M)) :
     Prop := Nonempty (ModelValuationSubringFieldAdjoinData (σ.A.Δ σ.j) (natDegreeLtDerivative σ.A.ρ σ.j) σ.Q E P)
@@ -91,8 +91,8 @@ structure IdealMvPolynomialCutMoveData (N : ℕ) (P : Fin m → valuationSubring
   point : ∀ j (P' : valuationSubringInProof K L), P' = P j ↔ P'.1 (x - algebraMap K L (a j)) < 1 ∧ P'.1 (y - algebraMap K L (b j)) < 1
 
 def ValuationSubringDerivationCondition_2 (P : ∀ {K L : Type} [Field K] [Field L] [Algebra K L] {m : ℕ} {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L}
-    {k : ℕ} {A : GenIndexLocRedData Q d k}, SpaceImpl A → Prop) : Prop := IsAlgClosedCharZeroCondition_9 fun K L _ _ _ => ∀ (m : ℕ) (Q : Fin m → valuationSubringInProof K L)
-  (d : Derivation K L L) (k : ℕ) (A : GenIndexLocRedData Q d k) (S : SpaceImpl A), d ≠ 0 → 0 < k → P S
+    {k : ℕ} {A : GenIndexLocRedData Q d k}, ProperChartModel A → Prop) : Prop := IsAlgClosedCharZeroCondition_9 fun K L _ _ _ => ∀ (m : ℕ) (Q : Fin m → valuationSubringInProof K L)
+  (d : Derivation K L L) (k : ℕ) (A : GenIndexLocRedData Q d k) (S : ProperChartModel A), d ≠ 0 → 0 < k → P S
 
 def CharZeroOpensCondition : Prop := ∀ (F : Type) [Field F] [CharZero F], (∀ (ι : Type) [Fintype ι] (ρ : ι → F), ρ ≠ 0 →
   ∃ (M : IrredInlCondition F) (U : ι → M.X.Opens), (∀ j, ρ j ≠ 0 → M.CommGroupTopologicalSpaceOpenData (U j) (natDegreeLtDerivative ρ j)) ∧ ∀ y, ∃ W : ValuationSubring F,
@@ -103,7 +103,7 @@ def CharZeroOpensCondition : Prop := ∀ (F : Type) [Field F] [CharZero F], (∀
         M'.ι (algebraMap _ _ (π.stalkMap y a)) = i (M.ι (algebraMap _ _ a))
 
 def ValuationSubringDerivationCondition : Prop := IsAlgClosedCharZeroCondition_9 fun K L _ _ _ => ∀ (m : ℕ) (Q : Fin m → valuationSubringInProof K L) (d : Derivation K L L) (k : ℕ)
-  (A : GenIndexLocRedData Q d k), Nonempty (SpaceImpl A)
+  (A : GenIndexLocRedData Q d k), Nonempty (ProperChartModel A)
 
 def GeometricallyConnectedCondition : Prop := ValuationSubringDerivationCondition_2 fun S => GeometricallyConnected S.π
 

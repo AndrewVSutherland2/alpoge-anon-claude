@@ -62,7 +62,7 @@ theorem logEqFilter_3 (Ps : Finset Nat.Primes) (cls : Nat.Primes → φ) (matrix
 theorem logLeMul_28 {v : ℤ} (hvImpl : v ≠ 0) (cls : Nat.Primes → φ) {matrixInProof_58 : Nat.Primes → ℕ}
     (hk : ∀ q : Nat.Primes, ((q : ℕ) : ℤ) ∣ v → matrixInProof_58 q ≤ 2 * padicValInt q v) (f : φ) :
     Real.log (filterCls (primesInProof_19 v) cls matrixInProof_58 f) ≤ 2 * intLogHeight v := by
-  have differentiableOnEqExp : ∀ q : Nat.Primes, 0 ≤ Real.log (q : ℕ) := fun q =>
+  have argumentInProof_397 : ∀ q : Nat.Primes, 0 ≤ Real.log (q : ℕ) := fun q =>
     Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
   rw [logEqFilter_3, ← primesIdentity_6 hvImpl, Finset.mul_sum]
   calc ∑ q ∈ (primesInProof_19 v).filter (fun q => cls q = f), (matrixInProof_58 q : ℝ) * Real.log (q : ℕ)
@@ -72,10 +72,10 @@ theorem logLeMul_28 {v : ℤ} (hvImpl : v ≠ 0) (cls : Nat.Primes → φ) {matr
         have h := hk q ((primesIff_3 hvImpl q).1 (Finset.mem_filter.1 hq).1)
         have h' : (matrixInProof_58 q : ℝ) ≤ 2 * padicValInt q v := by exact_mod_cast h
         rw [← mul_assoc]
-        exact mul_le_mul_of_nonneg_right h' (differentiableOnEqExp q)
+        exact mul_le_mul_of_nonneg_right h' (argumentInProof_397 q)
     _ ≤ ∑ q ∈ primesInProof_19 v, 2 * ((padicValInt q v : ℝ) * Real.log (q : ℕ)) :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun q _ _ =>
-          mul_nonneg zero_le_two (mul_nonneg (Nat.cast_nonneg _) (differentiableOnEqExp q))
+          mul_nonneg zero_le_two (mul_nonneg (Nat.cast_nonneg _) (argumentInProof_397 q))
 
 theorem padicValNatEqMatrix (Ps : Finset Nat.Primes) (cls : Nat.Primes → φ)
     (matrixInProof_58 : Nat.Primes → ℕ) {q : Nat.Primes} (hq : q ∈ Ps) :

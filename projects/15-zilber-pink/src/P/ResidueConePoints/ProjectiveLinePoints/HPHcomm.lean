@@ -38,8 +38,8 @@ theorem spanEqSum_4 {ι : Type} (s : Finset ι) (u : ι → w.A.M.F) :
 
 theorem coneIdentity_14 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (c : ℝ≥0)
     {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    w.coneImpl P n (fun m μ => c * a m μ) E = c • w.coneImpl P n a E := by
-  unfold PairMemDomUpperData.coneImpl
+    w.localDigitFiltration P n (fun m μ => c * a m μ) E = c • w.localDigitFiltration P n a E := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
   · rw [show (fun m μ => c * a m μ) = c • a from rfl, Cone.matrixMatrixMembershipMem (w.sys P h7) ha c hE, Core.isometryDistEqEq]
   · exact (RadialMetricAction.valueEqZero_10 c).symm
@@ -53,8 +53,8 @@ theorem subringInProof_7.smul {σ : Type} [Fintype σ] [DecidableEq σ] {ω : To
   have hP' := hP E hE hτ
   have hHyx : ∀ α, IsUniformLocal (E α) := (iffCardSubmoduleIndep.1 hE).1
   unfold PairMemDomUpperData.lNeCard at hP' ⊢
-  have prodMulDistribHprod : (boxSum Finset.univ fun α => w.coneImpl P n (fun m μ => c * a α m μ) (E α)) =
-      c • boxSum Finset.univ fun α => w.coneImpl P n (a α) (E α) := by
+  have prodMulDistribHprod : (boxSum Finset.univ fun α => w.localDigitFiltration P n (fun m μ => c * a α m μ) (E α)) =
+      c • boxSum Finset.univ fun α => w.localDigitFiltration P n (a α) (E α) := by
     rw [spanIdentity_65]
     congr 1
     funext α
@@ -84,7 +84,7 @@ theorem spanEqIsRat {σ : Type} [Fintype σ] [DecidableEq σ] {ω : TotalDegreeR
     rw [L2Filtration.mulIdentity_2, (J α).mean (U α) (hU α), mul_zero]
   have hCardEqStep := ω.inductionOnEmptyMem Finset.univ (fun _ => ε)
     (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), ZModCondition_2 τ E (lieLeNorm (U α)) →
-      dist (w.A.reduceFiltration P ((J α).Y (U α))) (w.coneImpl P n (a α) E) ≤ e)
+      dist (w.A.reduceFiltration P ((J α).Y (U α))) (w.localDigitFiltration P n (a α) E) ≤ e)
     (fun α _ => (J α).names (U α) (hU α))
   have hSmoothHypersurfacesEqIdx : ∑ _α : σ, ε + δ ≤ N * ε + δ := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
@@ -98,23 +98,23 @@ theorem spanEqIsRat {σ : Type} [Fintype σ] [DecidableEq σ] {ω : TotalDegreeR
     have hHyx : ∀ α, IsUniformLocal (E α) := (iffCardSubmoduleIndep.1 hE).1
     unfold PairMemDomUpperData.lNeCard
     have htermImpl : ∀ α, dist (c α • w.A.reduceFiltration P ((J α).Y (U α)))
-        (w.coneImpl P n (fun m μ => c α * a α m μ) (E α)) ≤ e := by
+        (w.localDigitFiltration P n (fun m μ => c α * a α m μ) (E α)) ≤ e := by
       intro α
       rw [w.coneIdentity_14 P (ha α) (c α) (hHyx α), RadialMetricAction.distIdentity]
       have h1 := hn α (Finset.mem_univ α) (E α) ⟨hHyx α, hτ α⟩
       have h2 : (c α : ℝ) ≤ 1 := by exact_mod_cast hc α
       exact (mul_le_mul_of_nonneg_right h2 dist_nonneg).trans (by linarith)
     have hsum : ∑ α, dist (c α • w.A.reduceFiltration P ((J α).Y (U α)))
-        (w.coneImpl P n (fun m μ => c α * a α m μ) (E α)) ≤ N * e := by
+        (w.localDigitFiltration P n (fun m μ => c α * a α m μ) (E α)) ≤ N * e := by
       calc _ ≤ ∑ _α : σ, e := Finset.sum_le_sum fun α _ => htermImpl α
         _ = Fintype.card σ * e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         _ ≤ N * e := mul_le_mul_of_nonneg_right hcard he.le
     calc dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => c α • (J α).Y (U α)))
-          (boxSum Finset.univ fun α => w.coneImpl P n (fun m μ => c α * a α m μ) (E α))
+          (boxSum Finset.univ fun α => w.localDigitFiltration P n (fun m μ => c α * a α m μ) (E α))
         ≤ dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => c α • (J α).Y (U α)))
             (boxSum Finset.univ fun α => c α • w.A.reduceFiltration P ((J α).Y (U α))) +
           dist (boxSum Finset.univ fun α => c α • w.A.reduceFiltration P ((J α).Y (U α)))
-            (boxSum Finset.univ fun α => w.coneImpl P n (fun m μ => c α * a α m μ) (E α)) := dist_triangle _ _ _
+            (boxSum Finset.univ fun α => w.localDigitFiltration P n (fun m μ => c α * a α m μ) (E α)) := dist_triangle _ _ _
       _ ≤ (20 * N * e + δ) + N * e := add_le_add hc' ((distBound_7 _ _ _).trans hsum)
       _ = 21 * N * e + δ := by ring
   refine ⟨spanUniv_33, ?_, hEvalGtInl⟩

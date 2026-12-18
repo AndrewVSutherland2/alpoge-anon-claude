@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} {IsSymmSubCondition : PrimePowerFiltrationSystem D} {n : ℕ}
@@ -206,4 +206,4 @@ theorem lamBound_27 (F : SubmoduleZModLamOnePointData IsSymmSubCondition n submo
         10 * lam ^ 2 * (32 * M ^ 3) * ε₁ := by ring
     _ ≤ _ := this
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

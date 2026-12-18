@@ -13,7 +13,7 @@ theorem valuationComputable [Primcodable Algebraic] (add : Computable₂ fun a b
   (fieldExistsComputable_2 ⟨add, mul⟩).imp (fun k h b => (k h b).imp fun _ => And.imp_right abelianVarietyAndCongrRight)
     fun k h => (k h).imp fun _ => And.imp_right fun l b => abelianVarietyAndCongrRight (l b)
 
-variable {K : Ground} {A B : AbelianVariety K} {n : ℕ} {β : Basis (Fin n) ℚ K} {x : ExplicitConstantsFormImpl n}
+variable {K : Ground} {A B : AbelianVariety K} {n : ℕ} {β : Basis (Fin n) ℚ K} {x : EncodedEquations n}
 
 theorem isomorphicInProof_3 (f : A.toGrp ≅ B.toGrp) : IsomorphicImpl A.grpProper_3 B.grpProper_3 :=
   ⟨(Grp.forget _).mapIso f, .mk' (fun P => Additive.ofMul (P.hom ≫ f.hom.hom.hom))

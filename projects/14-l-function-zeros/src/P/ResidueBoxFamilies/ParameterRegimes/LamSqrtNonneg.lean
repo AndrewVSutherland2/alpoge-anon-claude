@@ -14,7 +14,7 @@ theorem algebraMapNonneg_6 (algebraMapInProof : ℕ) (c c₁ Θ T h η M N len �
     (hc₁ : (4 * algebraMapInProof + 20 : ℝ) ≤ c₁) (hc : (1000000 : ℝ) * algebraMapInProof + 1000000 * c₁ + 1000000 ≤ c)
     (hΘ : 10 ^ 9 ≤ Θ) (hT : 10 ^ 5000 ≤ T) (hPowLeT : Θ ^ c ≤ T) (hPowBound_3 : Θ ≤ T) (intermediateFieldInProof_131 : T ≤ h)
     (hTLePow_2 : T ^ 30 ≤ h) (hValueNonneg_21 : 0 < η) (hη : η ≤ Θ ^ (-c)) (hONonneg_2 : 0 ≤ o) (ho : o ≤ Θ ^ (-(c / 243)))
-    (hM : 2 ≤ M) (inlInr : 0 ≤ N) (hN : N ≤ 2 * Θ) (hAlgebraMapNeZero : 0 ≤ len) (hl : len ≤ N)
+    (hM : 2 ≤ M) (inlInr : 0 ≤ N) (hN : N ≤ 2 * Θ) (argumentInProof_405 : 0 ≤ len) (hl : len ≤ N)
     (hk0Impl : 0 ≤ k) (hk : k ≤ 2 * ((Θ ^ 4) ^ algebraMapInProof * Θ ^ 20)) (hValueNeZero_16 : 0 ≤ ϖ) (hϖ : ϖ ≤ Θ ^ (-(c / 10)))
     (ht0Impl : 0 ≤ t) (ht : t ≤ 2 * h / Θ ^ (4 * algebraMapInProof + 10))
     (B : ℝ) (hB : B = 2 * h * Θ ^ 10 * (Θ ^ (-c₁) / 4 + Real.sqrt ϖ + η ^ (1 / 4 : ℝ) + Real.sqrt o) + t +

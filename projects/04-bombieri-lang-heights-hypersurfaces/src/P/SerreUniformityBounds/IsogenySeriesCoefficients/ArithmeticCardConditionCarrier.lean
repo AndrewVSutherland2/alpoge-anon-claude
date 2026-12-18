@@ -54,8 +54,8 @@ lemma jEqMatrix (h2 : (2 : F) ≠ 0) {A J : Matrix (Fin 2) (Fin 2) F}
   have h11Impl : J 1 1 = -J 0 0 := by linear_combination hJImpl
   have mulIdentity_22 := congrFun (congrFun hc 0) 0
   have hPermIdentity := congrFun (congrFun hc 0) 1
-  have subNeZero := congrFun (congrFun hc 1) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, h11Impl] at mulIdentity_22 hPermIdentity subNeZero
+  have argumentInProof_440 := congrFun (congrFun hc 1) 0
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, h11Impl] at mulIdentity_22 hPermIdentity argumentInProof_440
   rw [matrixEqSub_8 h2]
   rcases hA with hb | hc' | hd
   · refine ⟨J 0 1 / A 0 1, ?_⟩
@@ -69,8 +69,8 @@ lemma jEqMatrix (h2 : (2 : F) ≠ 0) {A J : Matrix (Fin 2) (Fin 2) F}
     ext i j
     fin_cases i <;> fin_cases j <;> simp [h11Impl] <;> field_simp <;>
       (first
-        | linear_combination subNeZero
-        | linear_combination -subNeZero
+        | linear_combination argumentInProof_440
+        | linear_combination -argumentInProof_440
         | linear_combination mulIdentity_22
         | linear_combination -mulIdentity_22)
   · have hd' : A 0 0 - A 1 1 ≠ 0 := sub_ne_zero.mpr hd
@@ -78,8 +78,8 @@ lemma jEqMatrix (h2 : (2 : F) ≠ 0) {A J : Matrix (Fin 2) (Fin 2) F}
     ext i j
     fin_cases i <;> fin_cases j <;> simp [h11Impl] <;> field_simp <;>
       (first
-        | linear_combination subNeZero
-        | linear_combination -subNeZero
+        | linear_combination argumentInProof_440
+        | linear_combination -argumentInProof_440
         | linear_combination hPermIdentity
         | linear_combination -hPermIdentity
         | ring)

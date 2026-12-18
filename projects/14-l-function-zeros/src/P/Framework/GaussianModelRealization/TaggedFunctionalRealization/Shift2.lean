@@ -22,13 +22,13 @@ theorem univIdentity_12 (U : M.Sub Unit) :
   refine le_antisymm ?_ (Finset.sup_le fun j _ => by
     simpa only [nIdentity] using arithmeticActionSumMemLe (matrixInProof_76 R fun _ : Unit => j).transpose U)
   have h : U.pow ι ≤ Finset.univ.inf fun j : ι => U.comap (matrixInProof_76 R fun _ : Unit => j) :=
-    fun x hx => infIff.2 fun j _ => comapSubmoduleIff_4.2 (aevalMemSubmodule_3.1 hx j)
+    fun x hx => infIff.2 fun j _ => comapIff_4.2 (aevalMemSubmodule_3.1 hx j)
   exact h.trans (univLeB _ _ (matrixEqOne_16 R ι) fun j =>
     Finset.le_sup (f := fun j : ι => U.map (matrixInProof_76 R fun _ : Unit => j).transpose) (Finset.mem_univ j))
 
-theorem directSumSubmodulesEqMatrix [DecidableEq ι] [DecidableEq κ] (A : M.Sub ι) (B : M.Sub κ) :
+theorem directSumEqMatrix [DecidableEq ι] [DecidableEq κ] (A : M.Sub ι) (B : M.Sub κ) :
     A.directSum B = A.map (Matrix.fromRows 1 0) ⊔ B.map (Matrix.fromRows 0 1) := by
-  rw [← directSumSubmodulesIdentity, Matrix.fromCols_fromRows_eq_fromBlocks, Matrix.fromBlocks_one, Sub.matrixEqS]
+  rw [← directSumIdentity, Matrix.fromCols_fromRows_eq_fromBlocks, Matrix.fromBlocks_one, Sub.matrixEqS]
 
 theorem matrixEqInl (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ ⊕ κ' → M.Sub Unit) :
     isUnitGtElim (Matrix.fromCols v v') U = isUnitGtElim v (fun i => U (.inl i)) ⊔ isUnitGtElim v' fun i => U (.inr i) := by
@@ -39,11 +39,11 @@ theorem matrixEqInl (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ ⊕ κ' 
 theorem unfoldUniv (v : Matrix ι κ R) (U V : κ → M.Sub Unit) :
     (isUnitGtElim v fun i => U i ⊔ V i) = isUnitGtElim v U ⊔ isUnitGtElim v V := by
   delta Sub.isUnitGtElim
-  simp only [columnImage, Sub.subDirectSumSubmodules]
+  simp only [columnImage, Sub.map_sup]
   exact Finset.sup_sup (f := fun i => (U i).map (Matrix.of fun j (_ : Unit) => v j i))
     (g := fun i => (V i).map (Matrix.of fun j (_ : Unit) => v j i))
 
-theorem scalarColumnImageBound (v : ι → R) (U : M.Sub Unit) : U.columnImage v ≤ U.pow ι := by
+theorem columnImageBound (v : ι → R) (U : M.Sub Unit) : U.columnImage v ≤ U.pow ι := by
   have h := arithmeticActionSumMemLe (Matrix.of fun i (_ : Unit) => v i) U
   rwa [nIdentity] at h
 

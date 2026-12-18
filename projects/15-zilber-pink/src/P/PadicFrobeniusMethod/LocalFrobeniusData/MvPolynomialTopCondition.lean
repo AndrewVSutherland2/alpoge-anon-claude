@@ -15,7 +15,7 @@ open Lie (IsUnitCondition)
 open Ideal (mem_span_singleton)
 def MvPolynomialTopCondition_183 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 23)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ _ p _} e _ => ∀ N, MatrixLiftCondition_4 e (4 * N + 1) fun {L a U _} I =>
   (∀ ψ, matrixInProof_3.Lift a ψ → IsUnit (coeffEqSum e.H e.μ ((e.Φ a ψ).map I.x))) ∧ ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N, ∀ a' ∈ e.𝒜 L, ∀ κ (z : U.S →+* e.W) x' g θ,
-    IsUnitCondition e.H.L g → SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z) → U.matrixInProof_7 z θ → ∃ y, ∃ k : FlipCondition e.s.N (PadicFrobenius.SubmoduleSystemMatrixCondition e.s.m e.W), constantCoeff.comp y = x' ∧ k.map constantCoeff = g ∧
+    IsUnitCondition e.H.L g → SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z) → U.matrixInProof_7 z θ → ∃ y, ∃ k : FlipCondition e.s.N (PadicFrobenius.FinMvPowerSeries e.s.m e.W), constantCoeff.comp y = x' ∧ k.map constantCoeff = g ∧
       IsUnitCondition e.H.L k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (k * n.map C * I.e.map θ) ∧ dualNumber a a' (θ.comp I.x) y (k * n.map C * I.e.map θ)
 theorem matrixSubmodule_15 (w : SubringCountableCondition) (psImpl : PrimeLiftCondition) (mvPolynomialSubring : IsHausdorffCondition) (idealMvPolynomial : MvPolynomialTopCondition_147) (h : MvPolynomialTopCondition_116) (matrixInProof_23 : MvPolynomialTopCondition_12) (fb : MvPolynomialTopCondition_2) (cm : MvPolynomialTopCondition_70) (lw : MvPolynomialTopCondition_104) (sumLeIsNonarchimedean : MvPolynomialTopCondition_14) (nb : MvPolynomialTopCondition_26) (ty : MvPolynomialTopCondition_4)
     (nat : MvPolynomialTopCondition_9) (idealIdentity : MvPolynomialTopCondition_6) (rtImpl : MvPolynomialTopCondition_22) : MvPolynomialTopCondition_183 := PureShimura.PadicFrobenius.SubgroupTopCondition.up ( mvPolynomialDepGt (mvPolynomialToLoc idealMvPolynomial) <| mvPolynomialDepGt h <| mvPolynomialDepGt matrixInProof_23 <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax fb)) <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax cm)) <|
@@ -76,16 +76,16 @@ theorem matrixSubmodule_15 (w : SubringCountableCondition) (psImpl : PrimeLiftCo
     DFunLike.congr_fun x1 r ▸ derivationMvPolynomial (valuationSubringInProof_3 w _) mvPolynomialSubring θ pd.2.toIsHausdorff d r)
 theorem submoduleMatrixSubring_4 (w : SubringCountableCondition) (psImpl : PrimeLiftCondition) (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (ga : ValuationSubringMvPolynomial_2) (idealMvPolynomial : MvPolynomialTopCondition_147) (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopCondition_9) (idealIdentity : MvPolynomialTopCondition_6)
     (colIdentity : MvPolynomialTopCondition_156) (q1Impl : MvPolynomialTopCondition_172) (q2Impl : MvPolynomialTopCondition_183) : MvPolynomialTopCondition_95 := PureShimura.PadicFrobenius.SubgroupTopCondition.up ( mvPolynomialDepGt (mvPolynomialToLoc idealMvPolynomial) <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax (submoduleInProof_18.matrixSubring ty nat idealIdentity))) <| mvPolynomialDepGt colIdentity <| mvPolynomialDepGt q1Impl <| mvPolynomialDepGt q2Impl <|
-    mvPolynomialTop fun D C p _ e _ h3 _ q2Impl _ q1Impl _ colIdentity _ K _ idealMvPolynomial N M c a m U φ I l nb zilberPinkConjectureEqToL n hn => by
+    mvPolynomialTop fun D C p _ e _ h3 _ q2Impl _ q1Impl _ colIdentity _ K _ idealMvPolynomial N M c a m U φ I l nb argumentInProof_167 n hn => by
   obtain ⟨-, finrankEqSubmodule, -, hCardIdentity_7, -⟩ := w.2 p e.toLoc
   have valuationSubringInProof_3 := valuationSubringInProof_3 w e.toLoc
   have pd := (psImpl p e.s.m e.W e.toRingHomSubtype mvPolynomialIsHomogeneous finrankEqSubmodule hCardIdentity_7).2.2.1
-  obtain ⟨a', m', κ, hAlgebraMapIdentity_17, totalDegreeIffEval⟩ := q1Impl N M c a m U φ I l nb zilberPinkConjectureEqToL n hn
+  obtain ⟨a', m', κ, hAlgebraMapIdentity_17, totalDegreeIffEval⟩ := q1Impl N M c a m U φ I l nb argumentInProof_167 n hn
   obtain ⟨hs, q2Impl⟩ := q2Impl N M c a m U φ I l nb
   obtain ⟨P, p0, colIdentity⟩ := colIdentity M c a m a' m' N κ
   haveI := (e.matrixInProof_50.phi _ a m).1
-  obtain ⟨h, V, π, y, h0, hπ, ga⟩ := ga p _ _ U valuationSubringInProof_3 zilberPinkConjectureEqToL (P.map I.x) ((Polynomial.map_ne_zero_iff
-    (injectiveInProof_19 (isSaturated_7 valuationSubringInProof_3 zilberPinkConjectureEqToL nb.1 a.etaleLam) ⟨a.aevalMemSubmodule_2, a.tendstoGtCompletion⟩ U.pad.1)).2 p0)
+  obtain ⟨h, V, π, y, h0, hπ, ga⟩ := ga p _ _ U valuationSubringInProof_3 argumentInProof_167 (P.map I.x) ((Polynomial.map_ne_zero_iff
+    (injectiveInProof_19 (isSaturated_7 valuationSubringInProof_3 argumentInProof_167 nb.1 a.etaleLam) ⟨a.aevalMemSubmodule_2, a.tendstoGtCompletion⟩ U.pad.1)).2 p0)
   obtain ⟨T, τ, ρ, hτ, -, subInProof_43⟩ := linearIndependentGtPow_2 valuationSubringInProof_3 toAffinePoint mvPolynomialSubring (ι := Fin e.s.m ⊕ Fin e.s.N × Fin e.s.N) (fun _ => V) (fun _ => π) (fun _ => hπ) .univ
   obtain ⟨B, _, i, x', b1Impl, b2Impl, -, b4Impl⟩ := toAffinePoint p _ a'.R T.S _ mvPolynomialIsHomogeneous ⟨a'.aevalMemSubmodule_2, a'.tendstoGtCompletion⟩ (mvPolynomialEval_4 a'.etaleLam)
     (MvPolynomial.eval₂Hom (Int.castRingHom _) fun j => ρ (.inl j) (Finset.mem_univ _) y) T.pad.1
@@ -99,7 +99,7 @@ theorem submoduleMatrixSubring_4 (w : SubringCountableCondition) (psImpl : Prime
     have inj := injectiveInProof_19 st V.pad pd.1
     obtain ⟨Y, hY⟩ := (valuationIdentity_14 (mvPolynomialInProof_73 (idealMvPolynomial.2.2 N n hn).1 V.j) (mvPolynomialInProof_100 (aevalIdentity_7 (coeffGt I.fr.1.1) π))).2.1
     rw [← x1.1, RingHom.coe_comp, ← Matrix.map_map, mul_assoc, ← Matrix.map_mul] at x2Impl
-    have e : (Γ * Y).map θ = (p : PadicFrobenius.SubmoduleSystemMatrixCondition e.s.m e.W) ^ (2 * (2 * N + 0)) • k := by
+    have e : (Γ * Y).map θ = (p : PadicFrobenius.FinMvPowerSeries e.s.m e.W) ^ (2 * (2 * N + 0)) • k := by
       rw [Matrix.map_mul, x2Impl, mul_assoc, ← Matrix.map_mul, hY, Matrix.map_smul' _ _ _ (map_mul θ),
         Matrix.map_one _ (map_zero θ) (map_one θ), mul_smul_comm, mul_one, map_pow, map_natCast]
     choose g hg using fun i j => powDvdA st pd.1 _ ((Γ * Y) i j) ⟨_, congrFun₂ e i j⟩
@@ -117,7 +117,7 @@ theorem submoduleMatrixSubring_4 (w : SubringCountableCondition) (psImpl : Prime
         simp [pderiv_X, Pi.single_apply, eq_comm]) d
       exact sysMemMatrixCondition inj k (powBoundInProof_2 φ φ' d')
   have hm : ∀ j, MvPolynomialIsHomogeneousCondition U (V' j) ((π' j).comp (i.comp τ)) := fun j => (hτ.comp (T := T.up i b1Impl b2Impl) ⟨rfl, fun _ => rfl⟩).comp (c2 j).1
-  obtain ⟨j, u⟩ := logPos_2 zilberPinkConjectureEqToL (isUnitMembership valuationSubringInProof_3 zilberPinkConjectureEqToL totalDegreeIffEval h0) (fun j => (·.comp ((π' j).comp (i.comp τ))) '' 𝒮 (V' j) ((π' j).comp (i.comp τ))
+  obtain ⟨j, u⟩ := logPos_2 argumentInProof_167 (isUnitMembership valuationSubringInProof_3 argumentInProof_167 totalDegreeIffEval h0) (fun j => (·.comp ((π' j).comp (i.comp τ))) '' 𝒮 (V' j) ((π' j).comp (i.comp τ))
     ((π' j).comp x') (of fun r s => π' j (i (ρ (.inr (r, s)) (Finset.mem_univ _) y)))) fun z z0 ⟨⟨x₀, g, elimMono, o⟩, torsionPoints_4⟩ => by
     obtain ⟨θ, x1, -⟩ := (e2 p _ _ U valuationSubringInProof_3 z z0).1
     obtain ⟨Y, k, rfl, rfl, ackBound_6, fkImpl, fl⟩ := q2Impl n hn a' m' κ z x₀ g θ elimMono o x1

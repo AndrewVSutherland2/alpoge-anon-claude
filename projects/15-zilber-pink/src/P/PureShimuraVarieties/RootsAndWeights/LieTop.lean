@@ -15,7 +15,7 @@ def IsOpenAnalyticOnNhdCondition : Prop := ∀ a ∈ S, ∀ b ∈ S, R (colIdent
 def subgroupInProof (y : MatrixMvPolynomialCondition n ℝ) : Prop := ∀ σ : ℂ ≃+* ℂ, ∃ X, X * X = -1 ∧ ∀ b ∈ S, X * R b - R b * X = (2 * I) • R (colIdentity L (σ ∘ (-I • comapIdentity y)) b)
 variable {L R S}
 attribute [local instance 100] LieRing.ofAssociativeRing in
-theorem coreIffValuation {r J E} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) (h : IsOpenAnalyticOnNhdCondition L R (integralBound ⊤))
+theorem coreIffValuation {r J E} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) (h : IsOpenAnalyticOnNhdCondition L R (integralBound ⊤))
     (d : R ≠ 0) (t : subgroupInProof L R (integralBound ⊤) J) : Ab A (Set.range P.μ) := by
   have lie : ∀ x y, ⁅R x, R y⁆ = R (ad L ℂ x *ᵥ y) := fun x y => (h x (Top.U.integralBoundEqTop x) y (Top.U.integralBoundEqTop y)).symm
   obtain ⟨σ, i₀, n0⟩ : ∃ (σ : ℂ ≃+* ℂ) (i : _), R (σ ∘ P.e i) ≠ 0 := by

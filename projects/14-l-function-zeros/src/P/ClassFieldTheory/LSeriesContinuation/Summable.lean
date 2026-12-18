@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open Complex MeasureTheory
 
@@ -87,11 +87,11 @@ private lemma summableGtPow_7 :
   push_cast
   rw [abs_neg]
 
-private lemma prodGt_28 {ι : Type*} [Fintype ι] (f : ℤ → ℝ) (rEqZero : 0 ≤ f)
+private lemma prodGt_28 {ι : Type*} [Fintype ι] (f : ℤ → ℝ) (argumentInProof_438 : 0 ≤ f)
     (hf : Summable f) : Summable fun k : ι → ℤ ↦ ∏ i, f (k i) := by
   classical
   refine summable_of_sum_le (c := ∏ _i : ι, ∑' m, f m) (fun k ↦ Finset.prod_nonneg
-    (fun i _ ↦ rEqZero _)) fun s ↦ ?_
+    (fun i _ ↦ argumentInProof_438 _)) fun s ↦ ?_
   let T : ι → Finset ℤ := fun i ↦ s.image (fun k ↦ k i)
   have hsub : s ⊆ Fintype.piFinset T := by
     intro k hk
@@ -100,12 +100,12 @@ private lemma prodGt_28 {ι : Type*} [Fintype ι] (f : ℤ → ℝ) (rEqZero : 0
     exact Finset.mem_image_of_mem _ hk
   calc ∑ k ∈ s, ∏ i, f (k i) ≤ ∑ k ∈ Fintype.piFinset T, ∏ i, f (k i) :=
         Finset.sum_le_sum_of_subset_of_nonneg hsub
-          (fun k _ _ ↦ Finset.prod_nonneg (fun i _ ↦ rEqZero _))
+          (fun k _ _ ↦ Finset.prod_nonneg (fun i _ ↦ argumentInProof_438 _))
     _ = ∏ i, ∑ m ∈ T i, f m := (Finset.prod_univ_sum T (fun _ m ↦ f m)).symm
     _ ≤ ∏ _i : ι, ∑' m, f m := by
         apply Finset.prod_le_prod₀
-        · intro i _; exact Finset.sum_nonneg (fun m _ ↦ rEqZero m)
-        · intro i _; exact hf.sum_le_tsum _ (fun m _ ↦ rEqZero m)
+        · intro i _; exact Finset.sum_nonneg (fun m _ ↦ argumentInProof_438 m)
+        · intro i _; exact hf.sum_le_tsum _ (fun m _ ↦ argumentInProof_438 m)
 
 theorem summableInProof_5 {ι E : Type*} [Fintype ι] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (φ : (ι → ℝ) →ₗ[ℝ] E) (hφ : Function.Injective φ)
@@ -118,4 +118,4 @@ theorem summableInProof_5 {ι E : Type*} [Fintype ι] [NormedAddCommGroup E]
     (fun m ↦ by positivity) summableGtPow_7).mul_left C'
   exact Summable.of_nonneg_of_le (fun k ↦ norm_nonneg _) (fun k ↦ hC' _) hs
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

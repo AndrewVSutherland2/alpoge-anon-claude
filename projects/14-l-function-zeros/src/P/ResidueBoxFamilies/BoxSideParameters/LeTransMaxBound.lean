@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier
 
 open ZeroFreeHalfPlane
 
@@ -27,4 +27,4 @@ theorem leTransMaxBound {ce c c' : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTo
   have : (0 : ℝ) ≤ (⌊sc.lo⌋₊ : ℝ) := Nat.cast_nonneg _
   nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier

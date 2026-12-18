@@ -183,7 +183,7 @@ theorem polynomialIdentityExistsNatGe : supportMonomialSubalgebraCondition := fu
     rw [mul_div_cancel₀ _ (by exact_mod_cast n0.ne'), add_sub_cancel]⟩
   have finrankEqProd : ∀ k : ℕ, ‖z + k * w - z‖ = k * ‖w‖ := fun k => by rw [add_sub_cancel_left, norm_mul, norm_natCast]
   rw [finrankEqProd] at l hn ⊢
-  have finsuppStrictBound := norm_nonneg w
+  have argumentInProof_399 := norm_nonneg w
   have l1 : 2 * K * ‖w‖ ≤ R - n * ‖w‖ := le_of_mul_le_mul_left (by rw [div_lt_iff₀ l] at hn; linarith) n0
   suffices ∀ k : ℕ, k ≤ n → Eqv D ((R / (R - k * ‖w‖)) ^ c) (β z) (β (z + k * w)) from this n le_rfl
   intro k hk
@@ -192,7 +192,7 @@ theorem polynomialIdentityExistsNatGe : supportMonomialSubalgebraCondition := fu
     rw [Nat.cast_zero, Nat.cast_zero, zero_mul, zero_mul, sub_zero, add_zero, div_self (pos_of_mem_ball ht).ne', one_pow]
     exact eqvInProof_28
   | succ k ih =>
-    have k1Impl := mul_le_mul_of_nonneg_right (show (k : ℝ) + 1 ≤ n by exact_mod_cast hk) finsuppStrictBound
+    have k1Impl := mul_le_mul_of_nonneg_right (show (k : ℝ) + 1 ≤ n by exact_mod_cast hk) argumentInProof_399
     have k2Impl : 0 ≤ k * ‖w‖ := by positivity
     obtain ⟨r, hr⟩ : ∃ r, r = R - k * ‖w‖ := ⟨_, rfl⟩
     have r1 : 0 < r - ‖w‖ := by linarith

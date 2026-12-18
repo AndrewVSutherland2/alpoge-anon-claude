@@ -15,17 +15,17 @@ open Fintype (card)
 
 namespace LiftCondition_61
 
-theorem aBound_26 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b : ℕ} (h : a ≤ 4 * b + 4) : a ≤ G b := by
+theorem aBound_26 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b : ℕ} (h : a ≤ 4 * b + 4) : a ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have := hG.2 b
   nlinarith
 
-theorem mulBoundInProof_380 {G : ℕ → ℕ} (hG : ValuationCondition G) {a c b : ℕ} (ha : a ≤ b) (hc : c ≤ b) : a * c ≤ G b := by
+theorem mulBoundInProof_380 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a c b : ℕ} (ha : a ≤ b) (hc : c ≤ b) : a * c ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have := hG.2 b
   nlinarith [Nat.mul_le_mul ha hc]
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   clear h
   rw [add_comm, Function.iterate_add_apply]
@@ -35,11 +35,11 @@ theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : �
     rw [Function.iterate_succ_apply']
     exact ih.trans (aBound_26 hG (by omega))
 
-theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : ValuationCondition G) {a k b : ℕ} (h : a ≤ 4 * G^[k] b + 4) : a ≤ G^[k + 1] b := by
+theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a k b : ℕ} (h : a ≤ 4 * G^[k] b + 4) : a ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
   exact aBound_26 hG h
 
-theorem mulLePow_36 {G : ℕ → ℕ} (hG : ValuationCondition G) {a c k b : ℕ} (ha : a ≤ G^[k] b) (hc : c ≤ G^[k] b) :
+theorem mulLePow_36 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a c k b : ℕ} (ha : a ≤ G^[k] b) (hc : c ≤ G^[k] b) :
     a * c ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
   exact mulBoundInProof_380 hG ha hc
@@ -152,7 +152,7 @@ theorem algOfSizeAeval_3 (bGt : SizeCalculus.ModelCondition G) (E : FieldCharZer
     (hw : ∀ l, AlgOfSize k E.y (w l)) {P : MvPolynomial ι ℤ} (hP : Bounded k P) : AlgOfSize (G k) E.y (aeval w P) :=
   (bGt.2.1 E k ι).1 w _ hw ⟨P, 1, hP, boundedDegreeMvPolynomial_2 k, by simp, by simp⟩
 
-theorem algOfSizeGt_3 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (deriv : DerivationSizedCondition G) {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ ι : Type}
+theorem algOfSizeGt_3 (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (deriv : DerivationSizedCondition G) {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ ι : Type}
     [Fintype τ] [Fintype γ] [Fintype ι] {y : τ → X.K} {c : γ → X.K} {w : ι → X.K} (hS : SizedImpl g X y c w)
     (hs : 0 < X.s) (u : Fin X.s → X.K) (hu : ∀ i, AlgOfSize g y (u i)) :
     AlgOfSize (G^[4] g) y (matrixDet_2 X.D u) := by

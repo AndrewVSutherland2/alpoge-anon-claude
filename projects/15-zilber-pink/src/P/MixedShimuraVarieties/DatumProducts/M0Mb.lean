@@ -9,7 +9,7 @@ namespace MixedShimuraBounds.T
 open MvPolynomial Filter Topology Set Function PureShimura PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition MixedShimura MixedShimura.SubmoduleFinAttributeCandData MixedShimura.T MixedShimura.M PureShimuraBounds.U
 open SiegelModularVarieties (IdealIndRenameBindData Pt)
 open SiegelModularVarieties.F (ClosedImpl isHomogeneousIdentity SubInfinitePlaceBasicTagCases totalDegreeEqAeval)
-open OptimalSubvarieties (co detEqUniv baseVarInProof OffMonoBaseVarTData)
+open OptimalSubvarieties (co upperLeftSiegelDomain baseVarInProof OffMonoBaseVarTData)
 open MixedShimura.NumberFieldLogHeightCondition_2 (invNeZeroSmulSmul mulNeZeroSmulSmul invNeZeroDivEqInvMul parNeZero)
 
 variable {g r j M M' : ℕ} {B : SubmoduleFinAttributeCandData g} {B' : SubmoduleFinAttributeCandData (g * j)} {e : Fin j × Fin B.D.n ≃ Fin B'.D.n} {κ κ' : Type} [Fintype κ] [Fintype κ']

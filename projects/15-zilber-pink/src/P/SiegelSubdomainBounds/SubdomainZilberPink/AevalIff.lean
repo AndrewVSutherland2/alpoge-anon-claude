@@ -16,7 +16,7 @@ theorem countableLeIntermediateField {σ : Pt g} (h : σ ∈ pNeEval g) (subIsSy
     (matrixInProof_17 σ)⁻¹ * Wᵀ * matrixInProof_17 σ = ofRealIdentity σ * W * ofRealIdentity σ := ext_iff_trace_mul_right.2 fun Y => by
   rw [← SiegelModularVarieties.MumfordTateBounds.T.countableLeIntermediateField coefficientNormInProof_2 h s, ← trace_transpose (Yᵀ * _)]
   simp only [transpose_mul, transpose_transpose, subIsSymm, mul_assoc]
-theorem logHeightBound (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodule_3) (cardGt : SiegelModularVarieties.ContainsSpecialLinearCardCondition_14) (b : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (fractionRingAlgebraMap : ArithmeticActionSubmoduleCondition g R) (matrixGeneralLinearGroup_2 : g ≤ R) : ∀ σ ∈ pNeEval g, ∃ δ : SiegelModularVarieties.submoduleAddSubmonoid g,
+theorem logHeightBound (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodule_3) (cardGt : SiegelModularVarieties.ContainsSpecialLinearCardCondition_14) (b : SiegelOptimalBounds.IsLarge R) (fractionRingAlgebraMap : ArithmeticActionSubmoduleCondition g R) (matrixGeneralLinearGroup_2 : g ≤ R) : ∀ σ ∈ pNeEval g, ∃ δ : SiegelModularVarieties.submoduleAddSubmonoid g,
     ∀ (ι : Type) (A : ι → matrixSymplecticGroup g ℤ) (ν : ℝ), 0 < ν → (∀ u, SubringIsHomogeneousOneData (matrixInProof_33 (A u)) ∧ dNotMemAdjoin (ofRealIdentity σ) (matrixInProof_33 (A u)) ≤ ν ∧
       ofRealIdentity σ * matrixInProof_33 (A u) * ofRealIdentity σ ∈ Submodule.span ℝ (Set.range fun u => matrixInProof_33 (A u))) →
         ∀ u i j, |((δ.1 * A u * δ⁻¹.1) i j : ℝ)| ≤ E 7 R * ν := fun σ hσ => by

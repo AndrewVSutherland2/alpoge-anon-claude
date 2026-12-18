@@ -23,7 +23,7 @@ theorem ratLog (h : DenEqvCondition D D d α) {A : FlipCondition D.n ℤ} (e : i
   rw [det_mul, det_mul, det_transpose, ← e, show (isAlgebraicIff A).det = (A.det : ℚ) from (Int.cast_det A).symm] at k
   have u : IsUnit A.det := isUnit_iff_exists_inv.2 ⟨A.det, by
     exact_mod_cast mul_right_cancel₀ (detNeZero (R := ℚ) D.mem)
-      (show (A.det : ℚ) * A.det * (isKillingDistinct D.L ℚ).det = 1 * (isKillingDistinct D.L ℚ).det by linear_combination k)⟩
+      (show (A.det : ℚ) * A.det * (killingMatrix D.L ℚ).det = 1 * (killingMatrix D.L ℚ).det by linear_combination k)⟩
   obtain ⟨γ, a, rfl⟩ := invMemNonunitsIff h e (B := A⁻¹) (inv_eq_right_inv (by rw [← e, ← mulIdentity_7, mul_nonsing_inv _ u, matrixEqOne_5])).symm
   exact ⟨γ, subMembershipIff.2 ⟨a, c⟩, rfl⟩
 theorem adjoinRootMaximalIdeal (h' : DenEqvCondition D D d β) {A B W : FlipCondition D.n ℤ} (a : isAlgebraicIff A = (d : ℚ) • α) (b : isAlgebraicIff B = (d : ℚ) • β) (c : expSym (M * d ^ 2) A (W * B)) :
@@ -61,7 +61,7 @@ theorem hkbImpl : SubMembershipExpSymCondition := fun D => by
     obtain ⟨γ, m, rfl⟩ := ratLog (mulApplyOfRealAdd h (addIff h')) g c
     exact ⟨γ, m, by rw [g, mul_assoc, mulEqOne_2 h', mul_one]⟩
   · rw [← sub_mulVec] at z
-    have e : ((α - 1) *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ (α - 1) *ᵥ x = 0 := by
+    have e : ((α - 1) *ᵥ x) ⬝ᵥ killingMatrix D.L ℚ *ᵥ (α - 1) *ᵥ x = 0 := by
       have k := b _ (a x)
       generalize hc : (α - 1) *ᵥ x = c at k
       conv_lhs => enter [1]; rw [← hc]
@@ -72,7 +72,7 @@ theorem hkbImpl : SubMembershipExpSymCondition := fun D => by
     generalize (α - 1) *ᵥ x = c at z e y
     have p := D.mem.2.dotProduct_mulVec_pos (x := isAdicCompleteIdeal c) fun q => z (funext fun i => Rat.cast_eq_zero.1 (congrFun q i))
     rw [neg_mulVec, ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec, show ad D.L ℝ D.y₀ *ᵥ isAdicCompleteIdeal c = 0 from y,
-      mulVec_zero, smul_zero, add_zero, dotProduct_neg, star_trivial, show isAdicCompleteIdeal c ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal c =
-        ((c ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ c : ℚ) : ℝ) by simp [isKillingDistinct, isAdicCompleteIdeal, mulVec, dotProduct], e] at p
+      mulVec_zero, smul_zero, add_zero, dotProduct_neg, star_trivial, show isAdicCompleteIdeal c ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal c =
+        ((c ⬝ᵥ killingMatrix D.L ℚ *ᵥ c : ℚ) : ℝ) by simp [killingMatrix, isAdicCompleteIdeal, mulVec, dotProduct], e] at p
     simp at p
 end PureShimura.IntegralAffineCharts

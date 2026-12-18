@@ -40,7 +40,7 @@ import P.NumberFieldHouses.IdealNormBounds.Split
 import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.Arithmetic
 import P.AbcPolynomialMethod.AbcNullCertificates.PrimeSubfieldCondition
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
-import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.DegreeZeroApprox
 import P.AbcPolynomialMethod.AbcNullCertificates.AlgebraMapIdentity
 import P.AbcPolynomialMethod.AbcNullCertificates.SubmoduleSpan
 import P.AbcPolynomialMethod.AllDegreesAbcConstants.MvPolynomial
@@ -172,7 +172,7 @@ theorem powBoundLeRfl [CardNatAbsCondition] {ι κ φ : Type} [Fintype ι] [Fint
     omega
   clear hE hCardBound_12
   generalize n + (4 * s + 15) * n = G at hg hw
-  have hPolynomialEqZero_2 : G + 1 ≤ (G + 1) * a := Nat.le_mul_of_pos_right _ ha
+  have argumentInProof_417 : G + 1 ≤ (G + 1) * a := Nat.le_mul_of_pos_right _ ha
   have up : ∀ {e : ℕ}, e ≤ E → (2 * k + 2) ^ e ≤ CardNatAbsCondition.sz k := fun h =>
     hR ▸ Nat.pow_le_pow_right (by omega) h
   have one : ∀ e : ℕ, 1 ≤ (2 * k + 2) ^ e := fun e => Nat.one_le_pow _ _ (by omega)
@@ -208,7 +208,7 @@ theorem powBoundLeRfl [CardNatAbsCondition] {ι κ φ : Type} [Fintype ι] [Fint
     exact_mod_cast h3
   · exact lt_of_lt_of_le (by omega) (hg1.trans (up (by omega)))
   · have hValueEqZero_15 : (1 : ℝ) ≤ k := by exact_mod_cast hk
-    have differentiableOnEqExp := logLePow_38           (n := n) hk hs hι
+    have argumentInProof_397 := logLePow_38           (n := n) hk hs hι
     have heq : eCImpl k / k * (CardNatAbsCondition.sz k : ℝ) = (CardNatAbsCondition.sz k : ℝ) / (12 * (k : ℝ) ^ 3) := by
       unfold eCImpl; field_simp
     have h₁ : (k + 1) * (2 * k + 2)   ^ (n * a + 4) ≤ (2 * k + 2) ^ (n * a + 4 + 1) := by

@@ -85,7 +85,7 @@ theorem zModGt_110 (v : SpecAlgebraicClosureCarrier) (X : MixedSampleSpace → (
   comapGt FamilyOperations.toFunInvFunMap _ (comapGt (FamilyOperations.uniqueApplySymmApply (zMod_256 v)) X hX)
 
 def famZMod_22 (v : SpecAlgebraicClosureCarrier) (Y : FamImpl w (∀ α, ZMod (q α))) : FamImpl w ((∀ α, ZMod (q' α)) × (∀ α, ZMod (q α))) :=
-  Y.comapSubmodule (algebraMapIdentity v) (zModGt_110 v)
+  Y.comap (algebraMapIdentity v) (zModGt_110 v)
 
 theorem zModFamZMod_2 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (r + 1) → ℤ) (Y : FamImpl w (∀ α, ZMod (q α))) :
     Le (zMod_175 v T) (famZMod_22 (q' := q') v Y) (aevalIff : FamImpl w Γ) 0 := by

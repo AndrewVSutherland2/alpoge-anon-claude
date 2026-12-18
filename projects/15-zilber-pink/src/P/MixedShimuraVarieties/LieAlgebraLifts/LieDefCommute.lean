@@ -114,7 +114,7 @@ theorem singleCastEq {S : Type} [CommRing S] (f : R →+* S) (P v : FlipConditio
   ext a b
   simp [isNilpotentMemSubmodule, Ring.lie_def, e, Matrix.sum_apply, mul_apply]
 theorem matrixEqMul_24 (g P : FlipCondition n R) (k : Fin n) : (g * P)ᵀ k = g *ᵥ Pᵀ k := rfl
-theorem mulIdentity_1161 {g g' K : FlipCondition D.n R} (h : MvPolynomialIsHomogeneousCondition D.L g) (e : g * g' = 1) (k : K * isKillingDistinct D.L R = 1) (P v : FlipCondition D.n R) :
+theorem mulIdentity_1161 {g g' K : FlipCondition D.n R} (h : MvPolynomialIsHomogeneousCondition D.L g) (e : g * g' = 1) (k : K * killingMatrix D.L R = 1) (P v : FlipCondition D.n R) :
     isNilpotentMemSubmodule D (g * P * g' * K) (g * v * g') = g * isNilpotentMemSubmodule D (P * K) v * g' := by
   have e' := mul_eq_one_comm.1 e
   have a : g' * K = K * gᵀ := by
@@ -127,7 +127,7 @@ theorem mulIdentity_1161 {g g' K : FlipCondition D.n R} (h : MvPolynomialIsHomog
   exact Finset.sum_congr rfl fun i _ => by
     rw [matrixEqMul_24, h.singleIdentity_3 e, ← b, ← b, ← h.singleIdentity_3 e ((1 : FlipCondition D.n R) i), ← transpose_one, ← matrixEqMul_24, mul_one]
 end
-theorem matrixInProof_58 : (isKillingDistinct D.L ℚ)⁻¹ * isKillingDistinct D.L ℚ = 1 := nonsing_inv_mul _ (detNeZero D.mem).isUnit
+theorem matrixInProof_58 : (killingMatrix D.L ℚ)⁻¹ * killingMatrix D.L ℚ = 1 := nonsing_inv_mul _ (detNeZero D.mem).isUnit
 
 theorem hpMvPolynomial (m0 : modelInProof_2) (mvPolynomialInProof : K) (addBound_52 : ValuationPrimesExpSymCondition) : SubgroupSubalgebraStabCondition_2 := by
   rintro D C s v w h ⟨V, N, p, q, t, hp, e⟩ σ u m
@@ -138,7 +138,7 @@ theorem hpMvPolynomial (m0 : modelInProof_2) (mvPolynomialInProof : K) (addBound
       have := sub_mem ((matrixIff_13.1 hp).2 x).2 ((matrixIff_13.1 hp').2 x).2
       rwa [sub_mulVec, sub_mulVec, sub_sub_sub_cancel_left] at this⟩))
   have c := (expSymIffIdealSpan wf.c wf.c).1 c
-  have k := mulIdentity_1161 wf.h wf.i (K := idealSpan_2 (isKillingDistinct D.L ℚ)⁻¹) (by rw [idealSpanIdentity_6, ← idealSpanIdentity, matrixInProof_58, idealSpanEqOne]) (idealSpan_2 (isAlgebraicIff p)) (idealSpan_2 (isAlgebraicIff v))
+  have k := mulIdentity_1161 wf.h wf.i (K := idealSpan_2 (killingMatrix D.L ℚ)⁻¹) (by rw [idealSpanIdentity_6, ← idealSpanIdentity, matrixInProof_58, idealSpanEqOne]) (idealSpan_2 (isAlgebraicIff p)) (idealSpan_2 (isAlgebraicIff v))
   rw [c, this, (expSymIffIdealSpan wf.c wf.c).1 (h σ u m), mul_assoc _ _ (mvPolynomialIsHomogeneous_2 u'), mul_assoc _ _ (mvPolynomialIsHomogeneous_2 u'), wf.i, mul_one, mul_one, ← idealSpanIdentity,
     ← show idealSpan_2 _ = isNilpotentMemSubmodule D (idealSpan_2 _) (idealSpan_2 _) from singleCastEq (algebraMap ℚ AdImpl) _ _] at k
   rw [expSymIffIdealSpan wf.c wf.c, show isAlgebraicIff w = q • isNilpotentMemSubmodule D _ _ from e, map_smul, mul_smul_comm, smul_mul_assoc]
@@ -157,11 +157,11 @@ theorem mulNonsingInvCancelRightNegMulEq {K A A' : FlipCondition n ℝ} (k : IsU
 section
 variable {V : CoeffConstantZeroCondition D.n} {y y' : MatrixMvPolynomialCondition D.n ℝ} {N : ℕ} {p : FlipCondition D.n ℤ} (hp : D.AddSubmonoidFormIsHomogeneousData V N p) {v z : FlipCondition D.n ℝ}
 include hp
-theorem supportIdentity (h : ∀ a ∈ submoduleInProof_2 V, Dd a a z = 0) : fromBlocksIdentity (isKillingDistinct D.L ℝ)⁻¹ (isKillingDistinct D.L ℝ) (isNilpotentMemSubmodule D (spanInsert p * (isKillingDistinct D.L ℝ)⁻¹) v) z = 0 := by
+theorem supportIdentity (h : ∀ a ∈ submoduleInProof_2 V, Dd a a z = 0) : fromBlocksIdentity (killingMatrix D.L ℝ)⁻¹ (killingMatrix D.L ℝ) (isNilpotentMemSubmodule D (spanInsert p * (killingMatrix D.L ℝ)⁻¹) v) z = 0 := by
   rw [← mul_one (spanInsert p * _), ← transpose_one, mulEqSum_23, map_sum, LinearMap.sum_apply]
   exact Finset.sum_eq_zero fun k _ => by
     rw [mulNonsingInvCancelRightNegMulEq isUnitDet_3 (mulIdentity_13 _), matrixEqMul_24, show ⁅_, z⁆ = 0 from h _ (valuationEqOne_3 hp _), map_zero, neg_zero]
-theorem aIdentity (o : D.SubSubmoduleCondition V y) (h : isNilpotentMemSubmodule D (spanInsert p * (isKillingDistinct D.L ℝ)⁻¹) v = 0) : ∀ a ∈ submoduleInProof_2 V, Dd a a v = 0 := by
+theorem aIdentity (o : D.SubSubmoduleCondition V y) (h : isNilpotentMemSubmodule D (spanInsert p * (killingMatrix D.L ℝ)⁻¹) v = 0) : ∀ a ∈ submoduleInProof_2 V, Dd a a v = 0 := by
   have M := TorCondition.posDefInProof o.1
   have k := (TorCondition.xMemPts o.1).1
   have mu := M.det_pos.ne'.isUnit
@@ -177,7 +177,7 @@ theorem aIdentity (o : D.SubSubmoduleCondition V y) (h : isNilpotentMemSubmodule
     smul_neg, ← neg_smul, smulSumMatrixEq, h, smul_zero] at s
   have s := congrArg (fromBlocksIdentity (D.summableGtExp y)⁻¹ (D.summableGtExp y) · v) s
   have j : ∀ b, (ad D.L ℝ b)ᵀ * D.summableGtExp y = -(D.summableGtExp y * ad D.L ℝ (matrixInProof_21 D.L y *ᵥ b)) := fun b => by
-    rw [(matrixInProof_71 k).singleIdentity_3 (matrixEqOne_6 k), show D.summableGtExp y = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) from rfl, mul_neg, ← mul_assoc, mulIdentity_13]
+    rw [(matrixInProof_71 k).singleIdentity_3 (matrixEqOne_6 k), show D.summableGtExp y = -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) from rfl, mul_neg, ← mul_assoc, mulIdentity_13]
     simp only [neg_mul, mul_assoc, ← mul_assoc (matrixInProof_21 D.L y) (matrixInProof_21 D.L y), matrixEqOne_6 k, one_mul]
   simp only [map_zero, LinearMap.zero_apply, map_sum, LinearMap.sum_apply, matrixEqMul_24 (matrixInProof_21 D.L y), mulNonsingInvCancelRightNegMulEq mu (j _), Finset.sum_neg_distrib,
     zero_eq_neg] at s
@@ -275,7 +275,7 @@ theorem commuteZeroRight (m : y ∈ D.X) (st : Stab (Dd y y) (Set.range x)) : D.
       linear_combination (norm := noncomm_ring) -e + ad D.L ℝ y * f - f * ad D.L ℝ y) h)⟩
 
 theorem adjugateSub (addBound_3 : F.LieSubmoduleCondition) : SubgroupSubalgebraStabCondition := fun D => by
-  obtain ⟨c, hc⟩ := weierstrassPIdentity (isKillingDistinct D.L ℤ).adjugate (isKillingDistinct D.L ℤ)
+  obtain ⟨c, hc⟩ := weierstrassPIdentity (killingMatrix D.L ℤ).adjugate (killingMatrix D.L ℤ)
   refine ⟨c, fun U y N v n x B o _ hB hx st => ?_⟩
   have h := commuteZeroRight o.1 st
   obtain ⟨V, h1, h2, h3⟩ : ∃ V, D.Sub V ∧ submoduleInProof_2 (aaImpl x) ⊓ D.pp y ≤ submoduleInProof_2 V ∧ ∀ U', D.Sub U' → submoduleInProof_2 (aaImpl x) ⊓ D.pp y ≤ submoduleInProof_2 U' → V ≤ U' :=
@@ -287,16 +287,16 @@ theorem adjugateSub (addBound_3 : F.LieSubmoduleCondition) : SubgroupSubalgebraS
   refine ⟨V, t, fun a m => ⟨h5 a, fun k => h2 ⟨submoduleIff_58.2 k, m⟩⟩, or_iff_not_imp_left.2 fun nz => ?_⟩
   obtain ⟨N', d⟩ := (addBound_3 D V y t.1).1
   obtain ⟨p, hp⟩ := existsSingleMatrixIff d
-  have δ0 : ((isKillingDistinct D.L ℤ).det : ℝ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℝ) D.mem)
-  have eW : ∀ u z : FlipCondition D.n ℝ, (u * (spanInsert (isKillingDistinct D.L ℤ).adjugate * zᵀ * spanInsert (isKillingDistinct D.L ℤ))).trace =
-      (isKillingDistinct D.L ℤ).det * fromBlocksIdentity (isKillingDistinct D.L ℝ)⁻¹ (isKillingDistinct D.L ℝ) u z := fun u z => by
-    rw [← mul_nonsing_inv_cancel_right _ (spanInsert (isKillingDistinct D.L ℤ).adjugate) isUnitDet_3, show spanInsert _ * isKillingDistinct D.L ℝ = _ from (spanInsertIdentity _ (isKillingDistinct D.L ℤ)).symm,
+  have δ0 : ((killingMatrix D.L ℤ).det : ℝ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℝ) D.mem)
+  have eW : ∀ u z : FlipCondition D.n ℝ, (u * (spanInsert (killingMatrix D.L ℤ).adjugate * zᵀ * spanInsert (killingMatrix D.L ℤ))).trace =
+      (killingMatrix D.L ℤ).det * fromBlocksIdentity (killingMatrix D.L ℝ)⁻¹ (killingMatrix D.L ℝ) u z := fun u z => by
+    rw [← mul_nonsing_inv_cancel_right _ (spanInsert (killingMatrix D.L ℤ).adjugate) isUnitDet_3, show spanInsert _ * killingMatrix D.L ℝ = _ from (spanInsertIdentity _ (killingMatrix D.L ℤ)).symm,
       adjugate_mul, show spanInsert (_ • 1) = _ • spanInsert 1 from map_zsmul (Int.castRingHom ℝ).mapMatrix _ _, spanInsertEqOne, SiegelModularVarieties.GaloisOrbitLemmas.G.traceIdentity_14]
     simp only [smul_mul_assoc, mul_smul_comm, trace_smul, one_mul, mul_assoc]
     exact zsmul_eq_mul _ _
-  have eCImpl : matrixInProof_4 (isNilpotentMemSubmodule D (isAlgebraicIff p * (isKillingDistinct D.L ℚ)⁻¹) (isAlgebraicIff v)) = isNilpotentMemSubmodule D (spanInsert p * (isKillingDistinct D.L ℝ)⁻¹) (spanInsert v) := by
-    rw [inv_eq_left_inv (show matrixInProof_4 (isKillingDistinct D.L ℚ)⁻¹ * isKillingDistinct D.L ℝ = 1 by
-      rw [show isKillingDistinct D.L ℝ = matrixInProof_4 (isKillingDistinct D.L ℚ) from (matrixEqCast_2 (isKillingDistinct D.L ℤ)).symm, ← mulIdentity_4, matrixInProof_58, matrixEqOne]), ← matrixEqCast_2, ← matrixEqCast_2, ← mulIdentity_4]
+  have eCImpl : matrixInProof_4 (isNilpotentMemSubmodule D (isAlgebraicIff p * (killingMatrix D.L ℚ)⁻¹) (isAlgebraicIff v)) = isNilpotentMemSubmodule D (spanInsert p * (killingMatrix D.L ℝ)⁻¹) (spanInsert v) := by
+    rw [inv_eq_left_inv (show matrixInProof_4 (killingMatrix D.L ℚ)⁻¹ * killingMatrix D.L ℝ = 1 by
+      rw [show killingMatrix D.L ℝ = matrixInProof_4 (killingMatrix D.L ℚ) from (matrixEqCast_2 (killingMatrix D.L ℤ)).symm, ← mulIdentity_4, matrixInProof_58, matrixEqOne]), ← matrixEqCast_2, ← matrixEqCast_2, ← mulIdentity_4]
     exact singleCastEq (Rat.castHom ℝ) _ _
   obtain ⟨m, m0, m1, prodEqMul⟩ := hc _ x B hB hx fun u a b => by_contra fun z => by
     have k := matrixEqOne_6 (TorCondition.xMemPts o.1).1
@@ -307,7 +307,7 @@ theorem adjugateSub (addBound_3 : F.LieSubmoduleCondition) : SubgroupSubalgebraS
         ((Module.forall_dual_apply_eq_zero_iff ℚ _).1 fun ψ => Eq.trans ?_ (b _ (commuteInProof_18 q ψ))))
     rw [← transpose_map, ← mvPolynomialEqMul_3, ← mvPolynomialEqMul_4, ← mvPolynomialEqMul_3, matrixEqCast_2, matrixEqCast_2]
     exact map_sum ψ _ _
-  generalize hC : isNilpotentMemSubmodule D (isAlgebraicIff p * (isKillingDistinct D.L ℚ)⁻¹) (isAlgebraicIff v) = C at eCImpl
+  generalize hC : isNilpotentMemSubmodule D (isAlgebraicIff p * (killingMatrix D.L ℚ)⁻¹) (isAlgebraicIff v) = C at eCImpl
   obtain ⟨r, w, e⟩ := arithmeticActionSubring.monicEqAlgebraMap fun k : _ × _ => C k.1 k.2
   generalize hs : ∑ b : _ × _, C b.1 b.2 * r b = s at e
   have s0 : s ≠ 0 := fun z => nz (aIdentity hp t.1 (eCImpl.symm.trans (Matrix.ext fun i j => Rat.cast_eq_zero.2 (by rw [e (i, j), z, zero_mul]))))
@@ -323,7 +323,7 @@ theorem adjugateSub (addBound_3 : F.LieSubmoduleCondition) : SubgroupSubalgebraS
     show matrixInProof_4 (s⁻¹ • C) = ((s⁻¹ : ℚ) : ℝ) • matrixInProof_4 C from Matrix.ext fun i j => Rat.cast_mul _ _, map_smul, LinearMap.smul_apply, eCImpl,
     supportIdentity hp fun a m => h5 a m _ (matrixEqCast_2 z ▸ commuteSpanInsert q), smul_zero, mul_zero, Int.cast_zero]
 
-theorem valuationPrimesMulVecLin_2 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : SubMembershipValuationPrimes := fun D y γ m => by
+theorem valuationPrimesMulVecLin_2 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : SubMembershipValuationPrimes := fun D y γ m => by
   have g := (((lv D 3).1 γ).1 m).1
   have tt : ∀ V, D.valuationPrimes V y → D.valuationPrimes (V.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) := fun V t =>
     TorCondition.matrixEqArithmeticAction γ ▸ (mulVecLinArithmeticAction D D _ V y ((lv D 1).2 γ g) t.1).2.2.2.2 t

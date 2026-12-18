@@ -4,5 +4,5 @@ import P.TranscendenceValuations.CurvePlaces.RangeConditionImage
 set_option autoImplicit false
 namespace UniformPoints.TopAllTheory
 theorem uniformPoints_166 : UniformPoints.Y.ArithmeticProjectiveHeightsCondition := UniformPoints.AckMonoRightAckTheory.Y.rangeIdentity_27 UniformBounds.Top.uniformBounds_5 UniformBounds.Top.uniformBounds_6 UniformBounds.Top.uniformBounds_10
-theorem pointsImpl : UniformPoints.PointBounds.Uniform ∧ UniformPoints.PointBounds.Lang ∧ UniformPoints.PointBounds.Count := quantitativeGeneralPosition (uniformPoints_166 uniformPoints_36 Arithmetic.ProjectiveHeights.level)
+theorem computablePointBounds : UniformPoints.PointBounds.Uniform ∧ UniformPoints.PointBounds.Lang ∧ UniformPoints.PointBounds.Count := quantitativeGeneralPosition (uniformPoints_166 uniformPoints_36 Arithmetic.ProjectiveHeights.level)
 end UniformPoints.TopAllTheory

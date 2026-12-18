@@ -24,11 +24,11 @@ def MinpolySeparableCondition_3 : Prop := CharZeroCondition_5 fun {n} L K _ I =>
     ∀ 𝔫, Lie.Sub L 𝔫 → (∀ v, T *ᵥ v - v ∈ 𝔫) → I ≤ 𝔫
 def CharZeroIsAlgClosedCondition_3 : Prop := ∀ (l : ℕ) [Fact l.Prime] (s : Finset (intermediateFieldInProof_12 l)), (∀ τ : intermediateFieldInProof_12 l ≃+* ℂ, ∀ c ∈ s, star (τ c) = τ c) →
   ∃ (L : snocLast) (_ : NumberField L) (_ : IsTotallyReal L) (_ : IsGalois ℚ L) (j : L →+* intermediateFieldInProof_12 l), ↑s ⊆ Set.range j
-def SubfieldOverCondition : Prop := ∀ n (L : LieLattice n), ∀ x ∈ pts L, ∀ s : FlipCondition n ℂ, sᵀ * isKillingDistinct L ℂ * s = isKillingDistinct L ℂ → Commute s (ad L ℂ (comapIdentity x)) →
+def SubfieldOverCondition : Prop := ∀ n (L : LieLattice n), ∀ x ∈ periodPoints L, ∀ s : FlipCondition n ℂ, sᵀ * killingMatrix L ℂ * s = killingMatrix L ℂ → Commute s (ad L ℂ (comapIdentity x)) →
   Commute s (s.map star) → IsOfFinOrder s → s.map star = s
 def PrimeLogCondition_2 : Prop := ∀ (L : snocLast) (σ : ℂ ≃+* ℂ) (r : ℕ), FiniteDimensional ℚ L → 0 < r →
   ∃ (p : ℕ) (v : MatrixSubmoduleArithmeticAction p), ToMonoidHomUnderTheory.affineHeightIdeal v ∧ ¬ p ∣ r ∧ ∀ a ∈ L, v.σ a = σ a
-def SubalgebraExpSymCondition_2 : Prop := E.EqvSymCondition → ToMonoidHomUnderTheory.ValuationSubringComapCondition → PrimeLogCondition_2
+def SubalgebraExpSymCondition_2 : Prop := E.ChebotarevBound → ToMonoidHomUnderTheory.ValuationSubringComapCondition → PrimeLogCondition_2
 def SubalgebraExpSymCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) k y (M : ℕ), C.subalgebraInProof k y → 0 < M → ∃ k' : snocLast, k ≤ k' ∧ C.subalgebraInProof k' y ∧
   ∀ u, E.DualCondition C k' y u → expSym M (u M) 1
 def ValuationConditionLieCondition : Prop := ∀ (D : Dt) U y, D.SubSubmoduleCondition U y → E.CoreConditionGeneralPosition D U → ∃ V x 𝔱, D.IntegralIdentityLogCondition V y ∧ (∀ a ∈ V, ∀ b ∈ U, ad D.L ℚ a *ᵥ b ∈ U) ∧

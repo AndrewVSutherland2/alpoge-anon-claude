@@ -8,11 +8,11 @@ open Matrix Finset PureShimura.L
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition MatrixRankEvalDistinctSpanData matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition submonoidInProof_5)
 open InvariantKernel.A FixedLocusForms FixedLocusForms.Bc
-open FixedLocusForms.SubmoduleSystem hiding M
+open FixedLocusForms.TraceFormEmbeddings hiding M
 
 theorem algebraMapMemEval {D H : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
     {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {c : MatrixMvPolynomialCondition D.n ℝ} (p : Pair D m ρ ψ a z t e) (u : MatrixMulApplyCondition H D φ c) (inj : Function.Injective (continuousLinearMapProj_2 ρ))
-    {q N : ℕ} (inlInr_2 : 0 < N) (mvPolynomialInProof_5 : 2 * m < q) (dq : ∀ k, q • up ℝ (ρ k) ∈ Λ m) (derivationMvPolynomial : (isKillingDistinct D.L ℤ).det ∣ q) (morSubalgebraEndGt : ∀ x ∈ Λ m, q • ringHomEqSupport ψ x ∈ Λ m)
+    {q N : ℕ} (inlInr_2 : 0 < N) (mvPolynomialInProof_5 : 2 * m < q) (dq : ∀ k, q • up ℝ (ρ k) ∈ Λ m) (derivationMvPolynomial : (killingMatrix D.L ℤ).det ∣ q) (morSubalgebraEndGt : ∀ x ∈ Λ m, q • ringHomEqSupport ψ x ∈ Λ m)
     {L : FlipCondition D.n ℝ} (hL : MvPolynomialIsHomogeneousCondition D.L L) (instNoIndexOfNat : L * L = 1) {E F g w G v : FlipCondition m ℝ} (cr : ∀ v, L *ᵥ v = v ↔ Commute E (continuousLinearMapProj_2 ρ v)) (aE : Commute E (matrixInProof_6 a))
     (e1 : E * E = E) (e2 : ringHomEqSupport ψ E = E) (e3Impl : q • E ∈ Λ m) (primePadicAlgCl_2 : E * F = F) (fa : ∀ v, continuousLinearMapProj_2 ρ (matrixInProof_4 φ *ᵥ v) * F = 0 → v = 0) {x x' : MatrixMvPolynomialCondition H.n ℝ}
     (hx : x ∈ H.X ∧ matrixInProof_4 φ *ᵥ x + c ∈ W.subgroupRingAut D L) (hx' : x' ∈ H.X ∧ matrixInProof_4 φ *ᵥ x' + c ∈ W.subgroupRingAut D L) (psImpl : matrixInProof_9 ψ (Jy ρ z (matrixInProof_4 φ *ᵥ x + c)))
@@ -111,7 +111,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
     rw [sk.mul, mul_assoc A', mul_assoc A', ← mul_assoc _ (ringHomEqSupport ψ A), cardInProof_2, ← mul_assoc,
       ← (isAdicCompleteIdeal_2 _ fun v => (cr _).1 (by rw [mulVec_mulVec, ← mulIdentity_4, mulIdentity_467 σ])).eq, mul_assoc, (mulIdentity_504 p rStrictBound_2).2.1, mul_one]
   generalize A' * A = P at memOfValuationLeOne MulIdentityMvPolynomialCondition
-  obtain ⟨colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := mulIdentity_504 p memOfValuationLeOne
+  obtain ⟨colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := mulIdentity_504 p memOfValuationLeOne
   obtain ⟨κ, toSubringInProof, submatrixEqMul⟩ : ∃ κ : FlipCondition m₀ ℚ →ₗ[ℚ] FlipCondition m ℚ, (∀ x, Commute a (κ x)) ∧ ∀ {x} (r : x ∈ B a₀), κ x = infinitePlaceInProof ⟨x, hS.le r⟩ := by
     obtain ⟨pr, r⟩ := (Algebra.adjoin ℚ (insert a₀ (Set.range ρ₀))).val.toLinearMap.exists_leftInverse_of_injective
       (LinearMap.ker_eq_bot.2 Subtype.val_injective)
@@ -165,7 +165,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   obtain ⟨baseInProof_2, phiInProof_2, hDistB⟩ := totalDegreeEqElim (denIdentity polynomialDerivative_8 (denIdentity hAlgebraicIndependentEqOfComp.2.2 hToBlocks.1))
   have aevalEqZero : m ≤ m₀ * n := (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun z => d₀.cut.existsMvPolynomialIdeal.1.1 (funext fun i =>
     (Fin.cast z i).elim0))).trans (hm.trans_le (Nat.mul_le_mul_left _ hn))
-  have aclInProof : 0 < (isKillingDistinct D.L ℤ).det.natAbs ∧ (isKillingDistinct D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
+  have aclInProof : 0 < (killingMatrix D.L ℤ).det.natAbs ∧ (killingMatrix D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
     rw [matrixInProof_58, ← Int.cast_det, z, Int.cast_zero]), by have := R.cut.2.2.1; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this⟩
   obtain ⟨q, q0, q1Impl, natDegreeBound⟩ := elimPos_8 hn aevalEqZero c.factorial_pos hValuePos_49 b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof phiInProof_2 aclInProof
   have finsuppAntidiagIffDegree : ∀ {x : FlipCondition m ℝ} {r k}, k ≠ 0 → r • x ∈ Λ m → r ^ k • x ∈ Λ m := fun {x r k} mvPolynomialInProof w => by
@@ -186,7 +186,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
     Set.forall_mem_insert.2 ⟨dA, Set.forall_mem_range.2 fun k => by rw [← powIdentityIdentity (ρ := ρ₀), hPowIdentityIdentity_3]; exact cardIdentity_2 dq (connInProof_2 q (natDegreeBound (.inr 4))) k⟩,
     Set.forall_mem_insert.2 ⟨by
       rwa [(Algebra.commute_of_mem_adjoin_singleton_of_commute (R := ℚ) (c := up ℝ (κ a₀)) (by
-        simpa [← AlgHom.map_adjoin_singleton] using ⟨_, submatrixEqMul botGt ▸ ((hκ _).2.2.2.2.2 rfl).1, rfl⟩) depInProof_5.symm).eq, mul_assoc, BinaryPolynomialImpl, mul_one],
+        simpa [← AlgHom.map_adjoin_singleton] using ⟨_, submatrixEqMul botGt ▸ ((hκ _).2.2.2.2.2 rfl).1, rfl⟩) depInProof_5.symm).eq, mul_assoc, argumentInProof_136, mul_one],
       Set.forall_mem_range.2 fun k => by
         rw [hθ, hPowIdentityEqMatrix, ← matrixIdentity_8, hValuePos_3, matrixIdentity_8, matrixIdentity_8, mulVec_mulVec, ← mvPolynomialInProof_176]; exact cardIdentity_2 dq (hDistB q (natDegreeBound (.inr 5))) k⟩⟩
     ((natDegreeBound (.inr 8)).pow two_ne_zero) hθ
@@ -197,7 +197,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   replace morSubalgebraEndGt := fun x w => finsuppAntidiagIffDegree c0.ne' (morSubalgebraEndGt x w)
   replace dq := fun k => finsuppAntidiagIffDegree c0.ne' (finsuppAntidiagIffDegree two_ne_zero (dq k))
   have contDiffAtInProof := finsuppAntidiagIffDegree c0.ne' (finsuppAntidiagIffDegree two_ne_zero (isHomogeneousDvdCastRingHom (powMemAddSubmonoid q (natDegreeBound (.inr 2)))))
-  have derivationMvPolynomial : (isKillingDistinct D.L ℤ).det ∣ ((q ^ 2) ^ c : ℕ) := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 (((natDegreeBound (.inr 6)).pow two_ne_zero).pow c0.ne'))
+  have derivationMvPolynomial : (killingMatrix D.L ℤ).det ∣ ((q ^ 2) ^ c : ℕ) := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 (((natDegreeBound (.inr 6)).pow two_ne_zero).pow c0.ne'))
   generalize (q ^ 2) ^ c = Q at *
   obtain ⟨e1, e2, subalgebraMatrixGt⟩ := f.eeImpl
   obtain ⟨F, hF⟩ : ∃ F, up ℝ F = θ e₁ := (lam hCorePair).2.2.2.elim fun w r => ⟨(Q : ℚ)⁻¹ • w, by
@@ -207,7 +207,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   have nz : continuousLinearMapProj_2 ρ (matrixInProof_4 (φ * φ') *ᵥ isAdicCompleteIdeal (ι'' *ᵥ 1)) * up ℝ F ≠ 0 := fun r => σ₁.hom.1.1 (funext fun k => by
     haveI : Nontrivial (FlipCondition m ℚ) := ⟨⟨_, _, R.pair.2.1⟩⟩
     rw [← matrixIdentity_8, ← hOneBound_26, matrixIdentity_8, ← hPowIdentityEqMatrix, hF, ← hSubmoduleMembership_3 (powIdentityMembership p₀ _) (CardBoxCondition subalgebraMatrixGt), ← hθ, (IsUnit.of_mul_eq_one _ colIdentityMemValuationSubring).mul_left_eq_zero,
-      (IsUnit.of_mul_eq_one _ BinaryPolynomialImpl).mul_right_eq_zero, map_eq_zero_iff _ injectiveInProof_40] at r
+      (IsUnit.of_mul_eq_one _ argumentInProof_136).mul_right_eq_zero, map_eq_zero_iff _ injectiveInProof_40] at r
     exact (one_ne_zero (congrFun (fa _ (xEqZero_23 f.fx k1Impl km (mul_mem (powIdentityMembership p₀ _) (CardBoxCondition subalgebraMatrixGt)) r)) k)).elim)
   have ofRealIdentity_13 := hF ▸ gMemA p U' (hF ▸ actionInProof_14 _ subalgebraMatrixGt) nz
   have inj : Function.Injective (continuousLinearMapProj_2 ρ) := (injective_iff_map_eq_zero _).2 fun v r => gMemA p (matrixInj R.cut.1) (f := 1)
@@ -252,13 +252,13 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   have E2 := hDa_2 (CardBoxCondition eCImpl) d0
   have hcoordEach := (hSubmoduleMembership_3 (CardBoxCondition subalgebraMatrixGt) (CardBoxCondition subalgebraMatrixGt)).symm.trans (congrArg θ e1)
   have NumberFieldLamCondition := hDa_2 (CardBoxCondition subalgebraMatrixGt) e2
-  have GenDirectSumSubmodulesMatrixSubCases := (hSubmoduleMembership_3 (CardBoxCondition subalgebraMatrixGt) (CardBoxCondition eCImpl)).symm.trans (congrArg θ eeImpl)
-  have primePadicAlgCl_2 : θ (e₀ i) * θ e₁ = θ e₁ := by simpa only [sk.mul, E2, NumberFieldLamCondition] using congrArg (ringHomEqSupport ψ) GenDirectSumSubmodulesMatrixSubCases
+  have argumentInProof_178 := (hSubmoduleMembership_3 (CardBoxCondition subalgebraMatrixGt) (CardBoxCondition eCImpl)).symm.trans (congrArg θ eeImpl)
+  have primePadicAlgCl_2 : θ (e₀ i) * θ e₁ = θ e₁ := by simpa only [sk.mul, E2, NumberFieldLamCondition] using congrArg (ringHomEqSupport ψ) argumentInProof_178
   have hCommuteIdentity_2 : ∀ {y}, y ∈ H'.X → Commute (Jy ρ z (matrixInProof_4 (φ * φ') *ᵥ y + c')) (θ (e₀ i)) := fun r =>
     (commuteInProof_7 p (hCommuteEqDep _).symm ((cr _).1 (fx ⟨_, r, rfl⟩).2)).symm
   have lab_2 : ∀ y, Commute (Jy ρ z y) (up ℝ a) := fun y => (commuteInProof_7 p (Commute.refl _) (commuteElimCard p y).symm).symm
   have SubmoduleExpSymCondition_2 := MatrixSuccCondition _ subalgebraMatrixGt (by rw [e1, e1])
-  have equivFinInProof := commuteGtMul sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof GenDirectSumSubmodulesMatrixSubCases primePadicAlgCl_2 (SubmoduleExpSymCondition_2 x') psImpl (SubmoduleExpSymCondition_2 x) inlInr_2 morSubalgebraEndGt eg hCastRingHomIdentity_8 hCorePair (by
+  have equivFinInProof := commuteGtMul sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof argumentInProof_178 primePadicAlgCl_2 (SubmoduleExpSymCondition_2 x') psImpl (SubmoduleExpSymCondition_2 x) inlInr_2 morSubalgebraEndGt eg hCastRingHomIdentity_8 hCorePair (by
     have l := trdegBound_4 sk psImpl hcoordEach NumberFieldLamCondition (.one_right _) (SubmoduleExpSymCondition_2 x) (.one_left _)
     simp only [one_mul, sk.ackMembership, trace_one, Fintype.card_fin] at l
     exact (mul_le_mul_of_nonneg_left l two_pos.le).trans_lt (by exact_mod_cast (by omega : 2 * m < Q)))
@@ -286,7 +286,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
       have primrecGtUnpair : θ b * θ e₁ = θ b := (hSubmoduleMembership_3 (CardBoxCondition r) (CardBoxCondition subalgebraMatrixGt)).symm.trans (congrArg θ (by rw [← k, mul_assoc, e1]))
       rw [mEqZero, ← hConeIdentity, ← equivFinInProof.eq, add_mul, sub_mul, one_mul, mul_assoc _ _ (θ b), u1, sub_self, zero_add, mul_assoc, mul_add, mul_sub,
         ← mul_assoc _ _ g, primrecGtUnpair, mul_one, sub_self, zero_add, ← mul_assoc]
-      exact evalInProof sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof (by rw [← primrecGtUnpair, mul_assoc, GenDirectSumSubmodulesMatrixSubCases]) (by rw [← u1, ← mul_assoc, primePadicAlgCl_2]) (MatrixSuccCondition b r k x')⟩
+      exact evalInProof sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof (by rw [← primrecGtUnpair, mul_assoc, argumentInProof_178]) (by rw [← u1, ← mul_assoc, primePadicAlgCl_2]) (MatrixSuccCondition b r k x')⟩
   have tendstoGtAtTop := mulMemLinearMap p (matrixInj R.cut.1)
   simp only [matrixEqOne, mulVecLin_one, LinearMap.comp_id] at tendstoGtAtTop
   obtain rfl : l = α * t i * α⁻¹ := by rw [← hl, mul_assoc, projectiveVarieties hInjectiveIdentity_3, mul_one]

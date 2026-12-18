@@ -56,7 +56,7 @@ theorem dataTransLt : ArithmeticIntegralPointsCondition_2 := by
   have hW1Impl := hc1 ▸ hzeroImpl (hG.rel 0) 1 (by norm_num)
   have hx : coeffInProof_7 ζ (0, 0) ≠ 0 := hG.x0
   have hw : coeffInProof_7 ζ (2, 0) ≠ 0 := hG.finsuppStrictBound
-  obtain ⟨hSubfieldCoeff, hEvalEqZero, isWeightedHomogeneous_39, isWeightedHomogeneous_36, hptImpl⟩ := hL p (PrimeFieldClosure p) a N MatrixAevalIffCondition b Δ C0 haffine hC0Impl
+  obtain ⟨hSubfieldCoeff, argumentInProof_411, isWeightedHomogeneous_39, isWeightedHomogeneous_36, hptImpl⟩ := hL p (PrimeFieldClosure p) a N MatrixAevalIffCondition b Δ C0 haffine hC0Impl
   obtain ⟨hat, hg⟩ := hptImpl _ hPolynomialGtAlgebraMap hw hdisc
   obtain ⟨q, qs, cardLeIntermediateField, R, R', hunitInProof_4, hValuationIdentity_2, hNeInProof⟩ := h5 (PrimeFieldClosure p) p a N _ b _ _ haffine hPowBound_74 _ _
     (MvPolynomial.eval (coeffInProof_7 ζ) (lead p (2 * N) 0) / coeffInProof_7 ζ (2, 0) ^ (p * (2 * N + 1))) hat hdisc
@@ -72,7 +72,7 @@ theorem dataTransLt : ArithmeticIntegralPointsCondition_2 := by
     simp only [subMembership_5, Nat.add_sub_cancel, Matrix.cons_val_one, Matrix.cons_val_zero]
     ring
   obtain ⟨V, A, subalgebraInProof_4, E1Impl, hV, hWittVector_33, hVeqImpl, hA, hE0, hE1⟩ := hP p (PrimeFieldClosure p) (subMembership_5 a N) _ _ _ _ (submoduleInProof_26 a N) _ _ _ _ _ rfl hg0 hSubfieldCoeff
-    hEvalEqZero (e1 ▸ isWeightedHomogeneous_39) (e1 ▸ isWeightedHomogeneous_36) multinomialInProof_2 hMvPolynomialAlgebraMap hQmem (expBound_4 p ha hN)
+    argumentInProof_411 (e1 ▸ isWeightedHomogeneous_39) (e1 ▸ isWeightedHomogeneous_36) multinomialInProof_2 hMvPolynomialAlgebraMap hQmem (expBound_4 p ha hN)
   have e2 : submoduleInProof_26 a N * (2 * N * arithmeticInProof_3 p a N) + 2 * p * (2 * N * (a * (N - 1))) = p * (2 * N * algebraMapNeZero a N) := by
     unfold algebraMapNeZero arithmeticInProof_3; ring
   rw [e2] at hV hA hE0 hE1

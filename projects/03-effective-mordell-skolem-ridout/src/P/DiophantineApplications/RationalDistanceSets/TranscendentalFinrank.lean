@@ -43,7 +43,7 @@ theorem transcendentalFinrank : CharZeroSquarefreeCondition_4 := by
   have : CharZero k⟮t⟯ := charZero_of_injective_algebraMap (algebraMap k k⟮t⟯).injective
   let finiteTypeEqSpec : k⟮t⟯ := aeval (AdjoinSimple.gen k t) f
   have hft : (finiteTypeEqSpec : K) = aeval t f := AdjoinSimple.coe_aeval_gen_apply ..
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hdegImpl
   have nonnegativeGt : y ∉ (algebraMap k⟮t⟯ K).range := by
@@ -115,13 +115,13 @@ theorem transcendentalFinrank : CharZeroSquarefreeCondition_4 := by
   have hK : (b : K) ^ 2 * aeval t f = algebraMap k K d := by
     simpa [hft] using (congrArg Subtype.val hd).symm
   have hb' : (b : K) ≠ 0 := by simpa using hb
-  have hValueEqZero_30 : aeval t f ≠ 0 := fun h =>
-    rEqZero (transcendental_iff_injective.1 ht (by rw [h, map_zero]))
+  have argumentInProof_427 : aeval t f ≠ 0 := fun h =>
+    argumentInProof_438 (transcendental_iff_injective.1 ht (by rw [h, map_zero]))
   have hd0Impl : d ≠ 0 := by
     rintro rfl
-    simp [hb', hValueEqZero_30] at hK
+    simp [hb', argumentInProof_427] at hK
   have hinv : ((b : K) ^ 2)⁻¹ = (algebraMap k K d)⁻¹ * aeval t f := by
-    rw [← hK, mul_inv, inv_mul_cancel_right₀ hValueEqZero_30]
+    rw [← hK, mul_inv, inv_mul_cancel_right₀ argumentInProof_427]
   have hAevalEqMapInv : IsIntegral (Algebra.adjoin k {t}) b⁻¹ := by
     refine IsIntegral.of_pow two_pos ?_
     have e : b⁻¹ ^ 2 = algebraMap (Algebra.adjoin k {t}) k⟮t⟯

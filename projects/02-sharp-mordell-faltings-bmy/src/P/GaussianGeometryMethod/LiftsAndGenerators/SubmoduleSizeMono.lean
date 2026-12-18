@@ -12,14 +12,14 @@ theorem submoduleSizeMono : HeightTransferCondition_55 := by
   have sub : ResidueGeometry.IsDeterminedBy (submoduleSize I₀) (submoduleSize I) :=
     submoduleSize_2 ((ResidueGeometry.ExportDependsOnTheory.dependsOnSubmoduleSize I₀).mono (Finset.coe_subset.2 hI))
   have hK := hM S
-  have algebraMapInProof_147 : ∀ (P : A.PrImpl) (k : subgroupEquiv), A.resInProof P (k • y) = k • A.resInProof P y := fun P k => A.resIdentity_5 P k y
-  refine ⟨?_, fun hAddLeFoldl h hMap => ?_⟩
+  have algebraMapInProof_147 : ∀ (P : A.PrImpl) (k : mixedRenamingGroup), A.resInProof P (k • y) = k • A.resInProof P y := fun P k => A.resIdentity_5 P k y
+  refine ⟨?_, fun hAddLeFoldl h argumentInProof_413 => ?_⟩
   · obtain ⟨B1Impl, hB1, h1⟩ := withTopInProof_4
     obtain ⟨N₀, hN₀⟩ := Arithmetic.E.UnivFilterCondition.filterInProof.TranscendentalAevalCondition.valuationIdentity_6 S.W (fun P J => P ∉ B1Impl →
         ∃ (Γ : Type) (V : MixedSampleSpace → Γ) (w : (A.finrankBound P).M.F), DependsOn V (J : Set MixedAlphabetIndex) ∧
         Indep V (ResidueGeometry.submoduleSize I) ∧
-        (∀ h : subgroupEquiv, DifferentiableOnIccCondition I₀ h → moveVar h V = V → h • w = w) ∧
-        (∀ g : subgroupEquiv, DifferentiableOnIccCondition I₀ g → Indep (moveVar g V) (pairVariables V (submoduleSize I₀)) → dist w (g • w) ≤ δ) ∧
+        (∀ h : mixedRenamingGroup, DifferentiableOnIccCondition I₀ h → moveVar h V = V → h • w = w) ∧
+        (∀ g : mixedRenamingGroup, DifferentiableOnIccCondition I₀ g → Indep (moveVar g V) (pairVariables V (submoduleSize I₀)) → dist w (g • w) ≤ δ) ∧
         dist (A.resInProof P y) w ≤ e)
       (fun P J J' hJImpl hq hP => by
         obtain ⟨Γ, V, w, hE, hrestImpl⟩ := hq hP
@@ -45,8 +45,8 @@ theorem submoduleSizeMono : HeightTransferCondition_55 := by
     obtain ⟨-, -, hTr⟩ := hT S y (g • y) finrankLog_3 (transLe_2 S finrankLog_3 g)
     have hSubmoduleFinrankBound : S.EvalGtNcardCondition m fun P => ∃ (Γ : Type) (V : MixedSampleSpace → Γ) (w : (A.finrankBound P).M.F),
         DependsOn V (N₀ : Set MixedAlphabetIndex) ∧ Indep V (ResidueGeometry.submoduleSize I) ∧
-        (∀ h : subgroupEquiv, DifferentiableOnIccCondition I₀ h → moveVar h V = V → h • w = w) ∧
-        (∀ g : subgroupEquiv, DifferentiableOnIccCondition I₀ g → Indep (moveVar g V) (pairVariables V (submoduleSize I₀)) → dist w (g • w) ≤ δ) ∧ dist (A.resInProof P y) w ≤ e :=
+        (∀ h : mixedRenamingGroup, DifferentiableOnIccCondition I₀ h → moveVar h V = V → h • w = w) ∧
+        (∀ g : mixedRenamingGroup, DifferentiableOnIccCondition I₀ g → Indep (moveVar g V) (pairVariables V (submoduleSize I₀)) → dist w (g • w) ≤ δ) ∧ dist (A.resInProof P y) w ≤ e :=
       ⟨B1Impl, hB1, fun P hP logHeightInProof_8 => hN₀ P hP logHeightInProof_8⟩
     refine hK.mono (hK.and hSubmoduleFinrankBound hTr) le_rfl fun Q _ hQ => ?_
     obtain ⟨⟨Γ, V, w, primesInProof_23, overIndep_2, hfix, homogeneousComponentMemMove, hdist⟩, -, h2b, -⟩ := hQ
@@ -57,20 +57,20 @@ theorem submoduleSizeMono : HeightTransferCondition_55 := by
     have neBotIffMemIff := matrixInProof_172.mono hI
     have copy : Indep (moveVar g V) (pairVariables V (submoduleSize I)) := free.mono (fun _ _ e => e) fun _ _ e => Prod.ext (submoduleSize_2 hDependsOnIdentity_6 _ _ e)
       (submoduleSize_2 ((ResidueGeometry.ExportDependsOnTheory.dependsOnSubmoduleSize I).mono (Finset.coe_subset.2 Finset.subset_union_left)) _ _ e)
-    refine ⟨Γ × Γ, pairVariables (moveVar g V) V, w ⊞₂ g • w, (copy.elimInProof overIndep_2).1, fun h hMap hh => ?_, fun g' copyInProof =>
+    refine ⟨Γ × Γ, pairVariables (moveVar g V) V, w ⊞₂ g • w, (copy.elimInProof overIndep_2).1, fun h argumentInProof_413 hh => ?_, fun g' copyInProof =>
       (numInProof_5 (A.finrankBound Q) V I₀ w δ (overIndep_2.mono (fun _ _ e => e) sub) hfix homogeneousComponentMemMove).2 g g' neBotIffMemIff copyInProof (copy.mono (fun _ _ e => e)
         fun _ _ e => Prod.ext (congrArg Prod.fst e :) (sub _ _ (congrArg Prod.snd e))), ?_⟩
     · have hA : moveVar h (moveVar g V) = moveVar g V := congrArg (fun F : MixedSampleSpace → Γ × Γ => fun ω => (F ω).1) hh
       have hB : moveVar h V = V := congrArg (fun F : MixedSampleSpace → Γ × Γ => fun ω => (F ω).2) hh
-      have hw : h • w = w := hfix h hMap hB
-      have hEvalEqZero : h • g • w = g • w := by
-        have hc := hfix (g⁻¹ * h * g) ((neBotIffMemIff.fderivIdentity.mul hMap).mul neBotIffMemIff) (by
+      have hw : h • w = w := hfix h argumentInProof_413 hB
+      have argumentInProof_411 : h • g • w = g • w := by
+        have hc := hfix (g⁻¹ * h * g) ((neBotIffMemIff.fderivIdentity.mul argumentInProof_413).mul neBotIffMemIff) (by
           change moveVar g⁻¹ (moveVar h (moveVar g V)) = V
           rw [hA]; exact funext fun ω => congrArg V (g.1.symm_apply_apply ω))
         rw [mul_smul, mul_smul, inv_smul_eq_iff] at hc
         exact hc
       calc h • (w ⊞₂ g • w) = h • w ⊞₂ h • (g • w) := GaussianGeometry.subgroupEquivNatAbsEq_2 (A.finrankBound Q) h w (g • w)
-        _ = w ⊞₂ g • w := by rw [hw, hEvalEqZero]
+        _ = w ⊞₂ g • w := by rw [hw, argumentInProof_411]
     · have prodMulDistribHprod := RadialMetricAction.distBound (A.resInProof Q y) (g • A.resInProof Q y) w (g • w)
       have b1Impl := _root_.dist_smul g (A.resInProof Q y) w
       have triImpl := dist_triangle (A.resInProof Q (y ⊞₂ g • y)) (A.resInProof Q y ⊞₂ g • A.resInProof Q y) (w ⊞₂ g • w)
@@ -80,7 +80,7 @@ theorem submoduleSizeMono : HeightTransferCondition_55 := by
     obtain ⟨P, hPW, ⟨Γ, V, x, overIndep_2, hfix, homogeneousComponentMemMove, hdist⟩, -, -, distInProof_13, -⟩ :=
       hK.cardInProof_4 (hK.and withTopInProof_4 hTr) hAddLeFoldl
     rw [algebraMapInProof_147 P h] at distInProof_13
-    have hx := (numInProof_5 (A.finrankBound P) V I₀ x δ (overIndep_2.mono (fun _ _ e => e) sub) hfix homogeneousComponentMemMove).1 h hMap
+    have hx := (numInProof_5 (A.finrankBound P) V I₀ x δ (overIndep_2.mono (fun _ _ e => e) sub) hfix homogeneousComponentMemMove).1 h argumentInProof_413
     have a1 := dist_triangle4 (A.resInProof P y) x (h • x) (h • A.resInProof P y)
     have b1Impl := _root_.dist_smul h x (A.resInProof P y)
     have b2Impl := dist_comm x (A.resInProof P y)

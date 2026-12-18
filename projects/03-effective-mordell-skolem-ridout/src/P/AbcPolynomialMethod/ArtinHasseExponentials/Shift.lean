@@ -104,8 +104,8 @@ def charPIsLocalRing (D : ℕ) (n : elimInr dep → ℕ → A) : idealMvPowerSer
   ∏ a ∈ mvPolynomialLeCard dep, cardEqAlgebraMap p dep c a.1.1.1 (dep a.1.1.1 - 1 - a.2) (n a.1 (D + (a.1.1.2 - a.2)))
 
 omit [Fact p.Prime] [Fintype ι] [CharP K p] in
-theorem FamElimInrDepNilData.addMemComapSubmodule (h : FamElimInrDepNilData p F D n) (β : elimInr dep) (e : ℕ) :
-    n β (D + e) ∈ (F.comapSubmodule (shift p D)).G (· = Finsupp.single β (p ^ e)) := by
+theorem FamElimInrDepNilData.addMemComap (h : FamElimInrDepNilData p F D n) (β : elimInr dep) (e : ℕ) :
+    n β (D + e) ∈ (F.comap (shift p D)).G (· = Finsupp.single β (p ^ e)) := by
   refine F.mono ?_ (h.mem β _)
   rintro w rfl
   refine ⟨_, rfl, funext fun γ => ?_⟩
@@ -114,9 +114,9 @@ theorem FamElimInrDepNilData.addMemComapSubmodule (h : FamElimInrDepNilData p F 
   · simp [shift, hγ]
 
 omit [Fintype ι] [CharP K p] in
-theorem FamElimInrDepNilData.addMemComapSubmodule_2 (h : FamElimInrDepNilData p F D n) (β : elimInr dep) {k : ℕ} (hk : k ≤ β.1.2) :
-    n β (D + (β.1.2 - k)) ∈ (F.comapSubmodule (shift p D)).G (DepCondition p (Pi.single β.1.1 (p ^ (dep β.1.1 - 1 - k)))) :=
-  (F.comapSubmodule _).mono (fun _ hs => hs ▸ depConditionSingle β hk) (h.addMemComapSubmodule β _)
+theorem FamElimInrDepNilData.addMemComap_2 (h : FamElimInrDepNilData p F D n) (β : elimInr dep) {k : ℕ} (hk : k ≤ β.1.2) :
+    n β (D + (β.1.2 - k)) ∈ (F.comap (shift p D)).G (DepCondition p (Pi.single β.1.1 (p ^ (dep β.1.1 - 1 - k)))) :=
+  (F.comap _).mono (fun _ hs => hs ▸ depConditionSingle β hk) (h.addMemComap β _)
 
 omit [Fintype ι] [CharP K p] in
 theorem FamElimInrDepNilData.nil' (h : FamElimInrDepNilData p F D n) (β : elimInr dep) (i : ℕ) : n β i ^ p ^ dep β.1.1 = 0 :=
@@ -125,11 +125,11 @@ theorem FamElimInrDepNilData.nil' (h : FamElimInrDepNilData p F D n) (β : elimI
 theorem FamElimInrDepNilData.nilInProof (h : FamElimInrDepNilData p F D n) (hc : WittVectorRangeCoeffToZModData p c) : DepConstantCoeffDepData p (charPIsLocalRing p c D n) :=
   prodMembership_3 _ fun a _ => depInProof_39 hc (valueEqZero_53 K) _ _ (h.nil' a.1 _)
 
-theorem FamElimInrDepNilData.comapSubmoduleBound_7 (h : FamElimInrDepNilData p F D n) (u : ι → ℕ) :
-    submoduleInProof_113 p K (charPIsLocalRing p c D n) u ≤ (F.comapSubmodule (shift p D)).G (DepCondition p u) := by
-  have hg : (F.comapSubmodule (shift p D)).IsLocalRingIdealCondition (fun I => DepCondition p (mapDomainEqDegree p I)) (charPIsLocalRing p c D n) :=
+theorem FamElimInrDepNilData.comapBound_7 (h : FamElimInrDepNilData p F D n) (u : ι → ℕ) :
+    submoduleInProof_113 p K (charPIsLocalRing p c D n) u ≤ (F.comap (shift p D)).G (DepCondition p u) := by
+  have hg : (F.comap (shift p D)).IsLocalRingIdealCondition (fun I => DepCondition p (mapDomainEqDegree p I)) (charPIsLocalRing p c D n) :=
     FamImpl.IsLocalRingIdealCondition.inlMemInr (depGt_3 depConditionDep) _
-      fun a ha => depInProof_45 (valueEqZero_53 K) depConditionDep (h.addMemComapSubmodule_2 a.1 (liftIff_2.1 ha))
+      fun a ha => depInProof_45 (valueEqZero_53 K) depConditionDep (h.addMemComap_2 a.1 (liftIff_2.1 ha))
   refine Submodule.span_le.2 ?_
   rintro _ ⟨I, rfl, rfl⟩
   exact hg I
@@ -146,13 +146,13 @@ theorem FamElimInrDepNilData.depEqElimInr (h : FamElimInrDepNilData p F D n) (hc
     omega
   rw [depIdentity_16 (valueEqZero_53 K), outPrimeEq hc.zero β.2 _ (h.nil β _), e]
 
-theorem FamElimInrDepNilData.coeffMemComapSubmodule (h : FamElimInrDepNilData p F D n) (hc : WittVectorRangeCoeffToZModData p c) (β : elimInr dep) (hl : 0 < dep β.1.1) :
+theorem FamElimInrDepNilData.coeffMemComap (h : FamElimInrDepNilData p F D n) (hc : WittVectorRangeCoeffToZModData p c) (β : elimInr dep) (hl : 0 < dep β.1.1) :
     (charPIsLocalRing p c D n).coeff (Finsupp.single (inrGt_3 β.1.1 0 hl) (p ^ (dep β.1.1 - 1 - β.1.2))) - n β D ∈
-      (F.comapSubmodule (shift p D)).G (DepConditionDegreeCondition p (Pi.single β.1.1 (p ^ (dep β.1.1 - 1 - β.1.2)))) := by
+      (F.comap (shift p D)).G (DepConditionDegreeCondition p (Pi.single β.1.1 (p ^ (dep β.1.1 - 1 - β.1.2)))) := by
   classical
   have h1 := depMemSingle hc (valueEqZero_53 K) depConditionDep mapAddAddLeAdd (mvPolynomialLeCard dep) (L := fun a => a.1.1.1)
     (e := fun a => dep a.1.1.1 - 1 - a.2) (ν := fun a => n a.1 (D + (a.1.1.2 - a.2)))
-    (fun a ha => h.addMemComapSubmodule_2 a.1 (liftIff_2.1 ha)) (fun a _ => h.nil' a.1 _) hl (dep β.1.1 - 1 - β.1.2)
+    (fun a ha => h.addMemComap_2 a.1 (liftIff_2.1 ha)) (fun a _ => h.nil' a.1 _) hl (dep β.1.1 - 1 - β.1.2)
   have hm : (⟨β, β.1.2⟩ : Σ _ : elimInr dep, ℕ) ∈ mvPolynomialLeCard dep := liftIff_2.2 le_rfl
   rw [← Finset.add_sum_erase _ _ hm, ite_eq_left ⟨rfl, rfl⟩, Nat.sub_self, add_zero, ← sub_sub] at h1
   refine (Submodule.sub_mem_iff_left _ (Submodule.sum_mem _ ?_)).1 h1
@@ -170,7 +170,7 @@ theorem FamElimInrDepNilData.coeffMemComapSubmodule (h : FamElimInrDepNilData p 
   have hlt : γ.1.2 - k ≠ 0 := fun e0 => hNeInProof (by
     have : γ = β := Subtype.ext (Prod.ext he (by omega))
     rw [this, hSubmoduleIdentity_15])
-  refine (F.comapSubmodule _).mono ?_ (h.addMemComapSubmodule γ _)
+  refine (F.comap _).mono ?_ (h.addMemComap γ _)
   rintro s rfl
   refine ⟨by rw [← heImpl, ← he]; exact depConditionSingle γ hk, ?_⟩
   rw [Finsupp.degree_single]

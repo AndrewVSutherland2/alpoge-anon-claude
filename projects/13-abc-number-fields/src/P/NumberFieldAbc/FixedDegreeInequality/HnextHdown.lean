@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.FixedDegreeInequality.TowerConstants
+import P.NumberFieldAbc.FixedDegreeInequality.DoubleExpBounded
 import P.NumberFieldAbc.FixedDegreeInequality.FactorialConditionCondition
 
 noncomputable section
@@ -244,12 +244,12 @@ theorem factorialInProof_99 : CardConditionLenConditionCondition_3 := by
   obtain ⟨Y, hY⟩ : ∃ n, n = (2 ^ l + 1) * (11 * ((K + 1) * (D + 2)) ^ 3) +
       ((W + 2) ^ (4 * K) + 1) * ((K + 2) ^ 3 + (K + 2) * (5 * (K + 1) ^ 2)) + K * (K + 1) :=
           ⟨_, rfl⟩
-  obtain ⟨equivFinInProof, constantHImpl⟩ : ∃ n, n = (maxInProof_7 + 2) ^ 100 + Y := ⟨_, rfl⟩
-  obtain ⟨hTop, hYLeMax⟩ := towerImpl hk hKStrictBound hs hr hK hyA hl hD hW hSubalgebraIdentity_12 hFinrankEqBy_3 (hT ▸ hSubmoduleSubfieldIdentity_2) hMaxEqAdd hY constantHImpl
+  obtain ⟨equivFinInProof, argumentInProof_140⟩ : ∃ n, n = (maxInProof_7 + 2) ^ 100 + Y := ⟨_, rfl⟩
+  obtain ⟨hTop, hYLeMax⟩ := constants_le_two_pow_two_pow hk hKStrictBound hs hr hK hyA hl hD hW hSubalgebraIdentity_12 hFinrankEqBy_3 (hT ▸ hSubmoduleSubfieldIdentity_2) hMaxEqAdd hY argumentInProof_140
   have hXC : mvPolynomialInl + 2 ≤ maxInProof_7 := by
     have := Nat.le_self_pow (by norm_num : (20 : ℕ) ≠ 0) (mvPolynomialInl + 2); rw [hMaxEqAdd]; omega
   have hCF : maxInProof_7 + 2 ≤ equivFinInProof := by
-    have := Nat.le_self_pow (by norm_num : (100 : ℕ) ≠ 0) (maxInProof_7 + 2); rw [constantHImpl]; omega
+    have := Nat.le_self_pow (by norm_num : (100 : ℕ) ≠ 0) (maxInProof_7 + 2); rw [argumentInProof_140]; omega
   have hEquivFinIdentity_3 : equivFinInProof + 2 ≤ 2 ^ 2 ^ factorialInProof_16 K k L s :=
     (Nat.le_self_pow (pow_ne_zero _ (by norm_num)) _).trans hTop
   have hLen_3 : G2 ≤ mvPolynomialInl := by rw [hSubmoduleSubfieldIdentity_2]; omega

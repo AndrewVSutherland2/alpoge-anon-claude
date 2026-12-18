@@ -10,9 +10,9 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.HeckeFrobenius.MapComapEqMapInjectiveOfInjectiveTheory
 open Matrix Module PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.hMulEqZero_9 PureShimura.Top.MulVecNegTopTheory Submodule
-open matrixInProof_3 (ValuationPrimesFinrankCondition ContainsSpecialLinearImpl)
+open matrixInProof_3 (ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian)
 
-theorem completeSpaceCoeMemConnected (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) : SubringRangeCastCondition := fun D d α Λ h l a b => by
+theorem completeSpaceCoeMemConnected (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) : SubringRangeCastCondition := fun D d α Λ h l a b => by
   obtain ⟨U, c, u1, primrecGtUnpair⟩ := (sp D).1
   have := (ch D).2.2.1.completeSpace_coe
   have : Nonempty D.X := ⟨⟨_, mem_connectedComponentIn D.mem⟩⟩
@@ -49,7 +49,7 @@ theorem aevalEqZero_2 {n : ℕ} {X H : FlipCondition n ℚ} (h : X * H - H * X =
 theorem xIdentity_63 (D : Dt) {x} (h : IsNilpotent (ad D.L ℚ x)) : ∃ y, ad D.L ℚ x *ᵥ y = x := by_contra fun z => by
   obtain ⟨f, f1, f2⟩ := exists_dual_map_eq_bot_of_notMem (p := LinearMap.range (ad D.L ℚ x).mulVecLin) z inferInstance
   have d := detNeZero (R := ℚ) D.mem
-  obtain ⟨w, e⟩ : ∃ w, ∀ y, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ y = f y := ⟨(fun i => f (Pi.single i 1)) ᵥ* (isKillingDistinct D.L ℚ)⁻¹, fun y => by
+  obtain ⟨w, e⟩ : ∃ w, ∀ y, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ y = f y := ⟨(fun i => f (Pi.single i 1)) ᵥ* (killingMatrix D.L ℚ)⁻¹, fun y => by
     rw [← dotProduct_mulVec, mulVec_mulVec, nonsing_inv_mul _ d.isUnit, one_mulVec, f.pi_apply_eq_sum_univ y]
     exact Finset.sum_congr rfl fun i _ => (mul_comm _ _).trans (congrArg (y i * f ·) (funext fun j => by
       simp [Pi.single_apply, eq_comm]))⟩

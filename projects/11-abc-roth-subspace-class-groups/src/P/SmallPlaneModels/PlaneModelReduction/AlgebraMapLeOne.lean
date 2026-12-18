@@ -36,7 +36,7 @@ private theorem algebraMapLeOne_9 (P : valuationSubringInProof k F) {g f : F}
   have hfv : P.1 f = WithZero.exp (-1) := by
     rw [hfu, P.1.map_add_eq_of_lt_left (by rw [hf, hu]; exact WithZero.exp_lt_exp.2 (by norm_num)),
       hu]
-  have rEqZero : f ≠ 0 := fun e => by
+  have argumentInProof_438 : f ≠ 0 := fun e => by
     rw [e, map_zero] at hfv
     exact WithZero.exp_ne_zero hfv.symm
   set s := derivationRatFunc k P.u r with hs_defImpl

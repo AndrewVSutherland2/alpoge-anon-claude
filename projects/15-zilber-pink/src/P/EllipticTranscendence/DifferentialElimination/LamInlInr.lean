@@ -230,7 +230,7 @@ theorem lamInlInr_2 : IsogenyEstimates.X.logLeSubmodule := by
     simp only [B']
     rw [dif_pos (Nat.sub_le _ _)]
     exact congrArg b' (Fin.ext (by simp only; have := i.2; omega))
-  have hValueEqZero_20 : χ ≠ 0 := by
+  have argumentInProof_422 : χ ≠ 0 := by
     obtain ⟨i, hi⟩ := complexInProof_10
     intro h
     have h1 := hCoeffIdentity_75 (matrixZMod_7 δ - i.val)
@@ -257,7 +257,7 @@ theorem lamInlInr_2 : IsogenyEstimates.X.logLeSubmodule := by
     have h := hInrMembership.trans (hsum2.trans hMatrixZModAeval)
     exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ hvImpl)
   obtain ⟨P, hPirr, hHPirr_3, hHPirr_2⟩ := irreducibleEqZero_3
-    ((Polynomial.evalRingHom (mvPolynomialEqDet / morGt)).comp (Polynomial.mapRingHom (mvPolynomialInProof_206 z η).toRingHom)) χ hValueEqZero_20
+    ((Polynomial.evalRingHom (mvPolynomialEqDet / morGt)).comp (Polynomial.mapRingHom (mvPolynomialInProof_206 z η).toRingHom)) χ argumentInProof_422
     (by simpa using hχφ)
   have hAevalIdentity_13 : (P.map (mvPolynomialInProof_206 z η).toRingHom).eval (mvPolynomialEqDet / morGt) = 0 := by simpa using hHPirr_2
   have hInjOnEqBy_3 := injectiveMvPolynomial_8 z η hAI
@@ -281,7 +281,7 @@ theorem lamInlInr_2 : IsogenyEstimates.X.logLeSubmodule := by
   have hdvd : f ∣ finSuccEquivAlgebraicNumbers_2 := map_dvd (finSuccEquiv ℤ 10).symm (Polynomial.map_dvd algebraicNumbers_3 hHPirr_3)
   have hHPirr : finSuccEquivAlgebraicNumbers_2 ≠ 0 := by
     intro h
-    apply hValueEqZero_20
+    apply argumentInProof_422
     apply Polynomial.map_injective algebraicNumbers_3 hInjectiveEqRenameInjective
     rw [Polynomial.map_zero, ← hFinSuccEquivEqAlgebraicNumbers, h, map_zero]
   have hAlgebraicNumbersIdentity_10 : ∀ n, (χ.map algebraicNumbers_3).coeff n =
@@ -324,11 +324,11 @@ theorem lamInlInr_2 : IsogenyEstimates.X.logLeSubmodule := by
           ((δ ^ 14 * (3 * δ ^ 28 + 1) + 1) ^ 10 * OutEqCondition z δ (3 * δ ^ 28 + 1) (δ ^ 31)) := by
           rw [Finset.sum_const, Finset.card_range, smul_eq_mul]
       _ ≤ _ := Nat.mul_le_mul_right _ (by omega)
-  have rEqZero : f ≠ 0 := fun h => hHPirr (by obtain ⟨g, hg⟩ := hdvd; rw [hg, h, zero_mul])
+  have argumentInProof_438 : f ≠ 0 := fun h => hHPirr (by obtain ⟨g, hg⟩ := hdvd; rw [hg, h, zero_mul])
   have hTotalDegreeEqBy_11 : f.totalDegree ≤ δ ^ 43 := by
     obtain ⟨g, hg⟩ := hdvd
     have hg0 : g ≠ 0 := fun h => hHPirr (by rw [hg, h, mul_zero])
-    have := totalDegree_mul_of_isDomain rEqZero hg0
+    have := totalDegree_mul_of_isDomain argumentInProof_438 hg0
     rw [← hg] at this
     omega
   obtain ⟨hRBound_3, hInlInrDistinct⟩ := exists_rename_eq_of_vars_subset_range inlInr_2 (Subtype.val : submoduleInProof_32 z → Fin 10)

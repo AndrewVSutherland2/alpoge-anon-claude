@@ -58,13 +58,13 @@ theorem submoduleEqLinearMap (V : ValuationSubring K) (G : Finset W) :
         exact h1 (hl ▸ sumMemSubmodule_8 hc)
       obtain ⟨j1Impl, hj1, hLinearIndepOn⟩ := hUnivGtGood
       obtain ⟨j0Impl, hj0, hmax⟩ := e.exists_max_image (fun j => V.valuation (l j)) ⟨j1Impl, hj1⟩
-      have hAlgebraMapNeZero : l j0Impl ∉ V := by
+      have argumentInProof_405 : l j0Impl ∉ V := by
         intro h
         apply hLinearIndepOn
         rw [← V.valuation_le_one_iff] at h ⊢
         exact (hmax j1Impl hj1).trans h
-      have hNeInProof : l j0Impl ≠ 0 := fun h => hAlgebraMapNeZero (h ▸ V.zero_mem)
-      have hinv : (l j0Impl)⁻¹ ∈ V := (V.mem_or_inv_mem _).resolve_left hAlgebraMapNeZero
+      have hNeInProof : l j0Impl ≠ 0 := fun h => argumentInProof_405 (h ▸ V.zero_mem)
+      have hinv : (l j0Impl)⁻¹ ∈ V := (V.mem_or_inv_mem _).resolve_left argumentInProof_405
       have hv0Impl : V.valuation (l j0Impl) ≠ 0 := by simpa using hNeInProof
       have hToNatEqToNatOfNonneg : j0Impl ∈ span V ((insert g (e.erase j0Impl) : Finset W) : Set W) := by
         have hsplit : g = l j0Impl • j0Impl + ∑ j ∈ e.erase j0Impl, l j • j := by

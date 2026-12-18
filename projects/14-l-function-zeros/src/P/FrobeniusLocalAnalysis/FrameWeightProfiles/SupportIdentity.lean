@@ -17,7 +17,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem supportIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem supportIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
@@ -25,11 +25,11 @@ theorem supportIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
       E.NumberFieldCloseLogHeightSetupData m r q → E.NumberFieldCloseLogHeightSetupData m r q' → (r : ℝ) ≤ E.Z ^ 3 → s ≤ E.A → E.g.β ≤ s →
     ∀ (a : MeasurableBddAboveCarrier L) (k₁ : κ), E.MatrixPosCardBitsData m a q →
       conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁))) (E.S.polynomialIdentity (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-               (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)) -
+               (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb)) -
                conePairing (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-               (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ (E.Z ^ k)⁻¹ ∧
+               (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ (E.Z ^ k)⁻¹ ∧
       -(E.Z ^ k)⁻¹ ≤ conePairing (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-          (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by
+          (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) := by
   intro infinitePlaceInProof k
   obtain ⟨k', cr, hr⟩ := IsGaloisREqTheory.infinitePlaceLocalResolutionData_2 (L := L) infinitePlaceInProof (k + 1)
   obtain ⟨cl, hl⟩ := IsGaloisREqTheory.matrixBound_101 (L := L) infinitePlaceInProof

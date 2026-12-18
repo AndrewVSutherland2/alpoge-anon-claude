@@ -21,8 +21,8 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LeDivSelfAddPosOfPosOfNonnegTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeDivSelfAddPosOfPosOfNonnegTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 theorem rangeLeAdd {X Y Λ G M : ℝ} (hClosedBallMembership : 0 ≤ X) (hY0Impl : 0 ≤ Y) (hX : X ^ 90 ≤ Λ) (h4 : (4 : ℝ) ^ 10 ≤ Λ)
     (hG : G ^ 20 ≤ Λ) (hM : M ^ 1280 ≤ Λ) (hYbEqLam : 2 * Y ≤ G * M ^ 64) :
@@ -72,11 +72,11 @@ theorem matrixLePow_20 {T β matrixInProof_19 e : ℝ} {c k : ℕ} (hc : 200 ≤
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
   {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
 open Classical in
 theorem divisorsImageNonneg {c' : ℕ} (hc : 2000 * (c' + 100) ≤ c) (hAddLeFoldl : w.RpowNonnegCondition c sc g)
-    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) {cN : Fin k → ℤ}
+    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) {cN : Fin k → ℤ}
     {D : BinaryForms.Data w.W.M k} {R B : ℝ}
     (hI : MatrixLabSubmoduleSomeData w sc.ω sc.n sc.T (g.β * sc.T ^ 2) sc.lo (sc.τ / 4) (sc.T ^ 900)⁻¹ (sc.T ^ 190)⁻¹
       (g.β * (sc.T ^ 190)⁻¹) R B divisorsImage.j divisorsImage.τ divisorsImage.b k divisorsImage.V cN D) :
@@ -152,19 +152,19 @@ theorem divisorsImageNonneg {c' : ℕ} (hc : 2000 * (c' + 100) ≤ c) (hAddLeFol
   rw [hsum]
   exact hENNRealGt
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LeDivSelfAddPosOfPosOfNonnegTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeDivSelfAddPosOfPosOfNonnegTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.CeilLtAddOneHcTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CeilLtAddOneHcTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
   {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
 open Classical in
 theorem divisorsImageBound_3 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100) ≤ c) (hAddLeFoldl : w.RpowNonnegCondition c sc g)
-    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) {cN : Fin k → ℤ}
+    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) {cN : Fin k → ℤ}
     {D : BinaryForms.Data w.W.M k} {R B : ℝ}
     (hI : MatrixLabSubmoduleSomeData w sc.ω sc.n sc.T (g.β * sc.T ^ 2) sc.lo (sc.τ / 4) (sc.T ^ 900)⁻¹ (sc.T ^ 190)⁻¹
       (g.β * (sc.T ^ 190)⁻¹) R B divisorsImage.j divisorsImage.τ divisorsImage.b k divisorsImage.V cN D) :
@@ -257,7 +257,7 @@ theorem divisorsImageBound_3 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100)
 
 open Classical in
 theorem divisorsImageLePow_2 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100) ≤ c) (hAddLeFoldl : w.RpowNonnegCondition c sc g)
-    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) {cN : Fin k → ℤ}
+    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) {cN : Fin k → ℤ}
     {D : BinaryForms.Data w.W.M k} {R B : ℝ}
     (hI : MatrixLabSubmoduleSomeData w sc.ω sc.n sc.T (g.β * sc.T ^ 2) sc.lo (sc.τ / 4) (sc.T ^ 900)⁻¹ (sc.T ^ 190)⁻¹
       (g.β * (sc.T ^ 190)⁻¹) R B divisorsImage.j divisorsImage.τ divisorsImage.b k divisorsImage.V cN D) :
@@ -302,4 +302,4 @@ theorem divisorsImageLePow_2 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100)
     (by linarith only [sc.valuePos_2]) (le_trans (mul_le_mul_of_nonneg_left hI.hLe_10 (by positivity)) hI.hCardBound_5) hΛ
   exact hSLeUniv.trans hnum
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.CeilLtAddOneHcTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CeilLtAddOneHcTheory

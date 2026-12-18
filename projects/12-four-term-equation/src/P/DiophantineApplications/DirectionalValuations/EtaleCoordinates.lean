@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 
 namespace primrecSucc_2
@@ -12,18 +12,18 @@ namespace primrecSucc_2
 
 def mk (r : ℝ) (n : ℤ) : Γ := ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
 
-theorem multiplicativeIdentity {x : Γ} (hx : x ≠ 0) : x = mk (logLeNatAbs x) (-primrecSucc x) := by
+theorem multiplicativeIdentity {x : Γ} (hx : x ≠ 0) : x = mk (logSize x) (-ord x) := by
   obtain ⟨y, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
-  simp only [mk, logLeNatAbs, primrecSucc, hx, dite_false, WithZero.unzero_coe, neg_neg]
+  simp only [mk, logSize, ord, hx, dite_false, WithZero.unzero_coe, neg_neg]
   rfl
 
 theorem submoduleEqY {x : Γ} (hx : x ≠ 0) : ∃ r n, x = mk r n := ⟨_, _, multiplicativeIdentity hx⟩
 
-theorem multiplicativeEqR (r : ℝ) (n : ℤ) : logLeNatAbs (mk r n) = r := by
-  simp [logLeNatAbs, mk]
+theorem multiplicativeEqR (r : ℝ) (n : ℤ) : logSize (mk r n) = r := by
+  simp [logSize, mk]
 
-theorem primrecSuccIdentity_3 (r : ℝ) (n : ℤ) : primrecSucc (mk r n) = -n := by
-  simp [primrecSucc, mk]
+theorem primrecSuccIdentity_3 (r : ℝ) (n : ℤ) : ord (mk r n) = -n := by
+  simp [ord, mk]
 
 theorem valueNeZero_152 (r : ℝ) (n : ℤ) : mk r n ≠ 0 := WithZero.coe_ne_zero
 
@@ -42,7 +42,7 @@ theorem mulEqAdd_5 (r r' : ℝ) (n n' : ℤ) : mk r n * mk r' n' = mk (r + r') (
 theorem valuationEq : (1 : Γ) = mk 0 0 := rfl
 
 theorem mulEqPrimrecSucc_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    logLeNatAbs (x * y) = logLeNatAbs x + logLeNatAbs y ∧ primrecSucc (x * y) = primrecSucc x + primrecSucc y := by
+    logSize (x * y) = logSize x + logSize y ∧ ord (x * y) = ord x + ord y := by
   obtain ⟨r, n, rfl⟩ := submoduleEqY hx
   obtain ⟨r', n', rfl⟩ := submoduleEqY hy
   rw [mulEqAdd_5]
@@ -50,7 +50,7 @@ theorem mulEqPrimrecSucc_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) :
   simp only [primrecSuccIdentity_3]
   ring
 
-theorem xLtY {x y : Γ} (hy : y ≠ 0) (h : x = 0 ∨ logLeNatAbs x < logLeNatAbs y) : x < y := by
+theorem xLtY {x y : Γ} (hy : y ≠ 0) (h : x = 0 ∨ logSize x < logSize y) : x < y := by
   rcases h with h | h
   · rw [h]; exact zero_lt_iff.mpr hy
   · by_cases hx : x = 0
@@ -60,7 +60,7 @@ theorem xLtY {x y : Γ} (hy : y ≠ 0) (h : x = 0 ∨ logLeNatAbs x < logLeNatAb
     simp only [multiplicativeEqR] at h
     exact toLexIff.mpr (Or.inl h)
 
-theorem maximalIdealIff_4 {x : Γ} (hx : x ≠ 0) (h : logLeNatAbs x = 0) : x ≤ 1 ↔ 0 ≤ primrecSucc x := by
+theorem maximalIdealIff_4 {x : Γ} (hx : x ≠ 0) (h : logSize x = 0) : x ≤ 1 ↔ 0 ≤ ord x := by
   obtain ⟨r, n, rfl⟩ := submoduleEqY hx
   simp only [multiplicativeEqR] at h
   subst h
@@ -73,18 +73,18 @@ theorem maximalIdealIff_4 {x : Γ} (hx : x ≠ 0) (h : logLeNatAbs x = 0) : x �
 structure IndepCondition {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w u : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (z : K) : Prop where
   mulEqInr : z ^ 8 = -1
-  bindEqAdd : SubMatrixRelEqCases D a
+  bindEqAdd : EighthPowerSolution D a
   delInProof : PlaceMaxCondition K a
   place : PlaceImpl K u
   reg : ∀ g, u g ≤ 1 → u (D g) ≤ 1
   del : ∀ g, u (δ g) ≤ u g
-  algebraMapPrimrecSucc : ∀ g ∈ algebraMapIff D δ a (algebraMap K F z), primrecSucc (w g) = primrecSucc (u g) ∧ (w g ≤ 1 → u g ≤ 1)
+  algebraMapPrimrecSucc : ∀ g ∈ boundedTestProducts D δ a (algebraMap K F z), ord (w g) = ord (u g) ∧ (w g ≤ 1 → u g ≤ 1)
 
 def EtaleCoordinates {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) (b : Fin 4 → F) : Prop :=
-  ∃ i k, b = equivPermLam k (evalEqZero_3 ζ i a)
+  ∃ i k, b = equivPermLam k (pairingTuple ζ i a)
 
 def PropextCondition_2 {F : Type} [Field F] (w u : Valuation F Γ) (g : F) : Prop :=
-  primrecSucc (w g) = primrecSucc (u g) ∧ (u g ≤ 1 → 0 ≤ primrecSucc (w g))
+  ord (w g) = ord (u g) ∧ (u g ≤ 1 → 0 ≤ ord (w g))
 
 theorem getIdentity_5 {F : Type} [Field F] (L : List F) (e : Fin L.length → ℤ)
     (h : ∏ i, L.get i ^ e i = 0) : ∃ i, L.get i = 0 ∧ e i ≠ 0 := by
@@ -102,10 +102,10 @@ theorem getIdentity_4 {F : Type} [Field F] (L : List F) (i : Fin L.length) :
   simp
 
 theorem gMemUnivImage_4 {F : Type} [Field F] (L : List F) :
-    (∀ x ∈ L, x ∈ univImage 1 L) ∧ (1 : F) ∈ univImage 0 L ∧
-    (∀ (N M : ℕ) (g h : F), g ∈ univImage N L → h ∈ univImage M L → g * h ∈ univImage (N + M) L) ∧
-    (∀ (N : ℕ) (g : F), g ∈ univImage N L → g⁻¹ ∈ univImage N L) ∧
-    (∀ (N M : ℕ) (g : F), N ≤ M → g ∈ univImage N L → g ∈ univImage M L) := by
+    (∀ x ∈ L, x ∈ boundedLaurentMonomials 1 L) ∧ (1 : F) ∈ boundedLaurentMonomials 0 L ∧
+    (∀ (N M : ℕ) (g h : F), g ∈ boundedLaurentMonomials N L → h ∈ boundedLaurentMonomials M L → g * h ∈ boundedLaurentMonomials (N + M) L) ∧
+    (∀ (N : ℕ) (g : F), g ∈ boundedLaurentMonomials N L → g⁻¹ ∈ boundedLaurentMonomials N L) ∧
+    (∀ (N M : ℕ) (g : F), N ≤ M → g ∈ boundedLaurentMonomials N L → g ∈ boundedLaurentMonomials M L) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro x hx
     obtain ⟨i, rfl⟩ := List.get_of_mem hx
@@ -149,12 +149,12 @@ theorem gMemUnivImage_4 {F : Type} [Field F] (L : List F) :
             apply h0
             exact mul_eq_zero.mpr
               (Or.inl (Finset.prod_eq_zero (Finset.mem_univ i) (by rw [hi, zero_zpow _ hNeInProof])))
-          have rEqZero : f i = 0 := by
+          have argumentInProof_438 : f i = 0 := by
             by_contra hNeInProof
             apply h0
             exact mul_eq_zero.mpr
               (Or.inr (Finset.prod_eq_zero (Finset.mem_univ i) (by rw [hi, zero_zpow _ hNeInProof])))
-          rw [he0, rEqZero]
+          rw [he0, argumentInProof_438]
           simp
         · exact (zpow_add₀ hi _ _).symm
   · rintro N g ⟨e, he, rfl⟩
@@ -172,54 +172,54 @@ theorem existsEquivPerm_10 {F : Type} [Field F] (k : Fin 4) :
   · exact ⟨Equiv.swap 0 1 * Equiv.swap 2 3, fun x j => by
       fin_cases j <;> simp [equivPermLam, Equiv.swap_apply_def]⟩
   · exact ⟨Equiv.swap 0 2 * Equiv.swap 1 3, fun x j => by
-      fin_cases j <;> simp [equivPermLam, existsFrameFlat, Equiv.swap_apply_def]⟩
+      fin_cases j <;> simp [equivPermLam, swapCoordinatePairs, Equiv.swap_apply_def]⟩
   · exact ⟨Equiv.swap 0 3 * Equiv.swap 1 2, fun x j => by
       fin_cases j <;> simp [equivPermLam, Equiv.swap_apply_def]⟩
 
 theorem powIdentity_542 {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) (i : Fin 3) :
-    ∃ (σ : Equiv.Perm (Fin 4)) (e : Fin 4 → ℕ), ∀ j, evalEqZero_3 ζ i a j = ζ ^ e j * a (σ j) := by
+    ∃ (σ : Equiv.Perm (Fin 4)) (e : Fin 4 → ℕ), ∀ j, pairingTuple ζ i a j = ζ ^ e j * a (σ j) := by
   fin_cases i
-  · exact ⟨1, fun _ => 0, fun j => by fin_cases j <;> simp [evalEqZero_3]⟩
+  · exact ⟨1, fun _ => 0, fun j => by fin_cases j <;> simp [pairingTuple]⟩
   · exact ⟨Equiv.swap 1 2, fun _ => 0, fun j => by
-      fin_cases j <;> simp [evalEqZero_3, Equiv.swap_apply_def]⟩
+      fin_cases j <;> simp [pairingTuple, Equiv.swap_apply_def]⟩
   · exact ⟨Equiv.swap 1 3, ![0, 1, 0, 1], fun j => by
-      fin_cases j <;> simp [evalEqZero_3, Equiv.swap_apply_def]⟩
+      fin_cases j <;> simp [pairingTuple, Equiv.swap_apply_def]⟩
 
 theorem kIdentity_23 {F : Type} [Field F] (k k' : Fin 4) (x : Fin 4 → F) :
     ∃ k'', equivPermLam k (equivPermLam k' x) = equivPermLam k'' x := by
   fin_cases k <;> fin_cases k' <;>
   first
-  | (refine ⟨0, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, existsFrameFlat] <;> done)
-  | (refine ⟨1, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, existsFrameFlat] <;> done)
-  | (refine ⟨2, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, existsFrameFlat] <;> done)
-  | (refine ⟨3, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, existsFrameFlat] <;> done)
+  | (refine ⟨0, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, swapCoordinatePairs] <;> done)
+  | (refine ⟨1, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, swapCoordinatePairs] <;> done)
+  | (refine ⟨2, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, swapCoordinatePairs] <;> done)
+  | (refine ⟨3, ?_⟩; funext j; fin_cases j <;> simp [equivPermLam, swapCoordinatePairs] <;> done)
 
 theorem powIdentity_856 {F : Type} [Field F] (k : Fin 4) (x : Fin 4 → F)
     (h : x 0 ^ 8 + x 3 ^ 8 = x 1 ^ 8 + x 2 ^ 8) :
     equivPermLam k x 0 ^ 8 + equivPermLam k x 3 ^ 8 = equivPermLam k x 1 ^ 8 + equivPermLam k x 2 ^ 8 := by
-  fin_cases k <;> simp [equivPermLam, existsFrameFlat] <;>
+  fin_cases k <;> simp [equivPermLam, swapCoordinatePairs] <;>
     first | linear_combination h | linear_combination -h
 
 theorem powIdentity_966 {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) (i : Fin 3)
     (hz : ζ ^ 8 = -1) (h : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8) :
-    evalEqZero_3 ζ i a 0 ^ 8 + evalEqZero_3 ζ i a 3 ^ 8 = evalEqZero_3 ζ i a 1 ^ 8 + evalEqZero_3 ζ i a 2 ^ 8 := by
-  fin_cases i <;> simp [evalEqZero_3]
+    pairingTuple ζ i a 0 ^ 8 + pairingTuple ζ i a 3 ^ 8 = pairingTuple ζ i a 1 ^ 8 + pairingTuple ζ i a 2 ^ 8 := by
+  fin_cases i <;> simp [pairingTuple]
   · linear_combination h
   · linear_combination h
   · linear_combination h + (a 1 ^ 8 - a 3 ^ 8) * hz
 
 theorem etaleCoordinatesEqPow {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) :
-    EtaleCoordinates a ζ a ∧ (∀ q, EtaleCoordinates a ζ (subMemSubmodule a ζ q)) ∧ (∀ b k, EtaleCoordinates a ζ b → EtaleCoordinates a ζ (equivPermLam k b)) ∧
+    EtaleCoordinates a ζ a ∧ (∀ q, EtaleCoordinates a ζ (orientedPairingTuple a ζ q)) ∧ (∀ b k, EtaleCoordinates a ζ b → EtaleCoordinates a ζ (equivPermLam k b)) ∧
     (∀ b, EtaleCoordinates a ζ b → ∃ (σ : Equiv.Perm (Fin 4)) (e : Fin 4 → ℕ), ∀ j, b j = ζ ^ e j * a (σ j)) ∧
     (ζ ^ 8 = -1 → a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8 → ∀ b, EtaleCoordinates a ζ b →
       b 0 ^ 8 + b 3 ^ 8 = b 1 ^ 8 + b 2 ^ 8) := by
-  refine ⟨⟨0, 0, by funext j; fin_cases j <;> simp [equivPermLam, evalEqZero_3]⟩, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨0, 0, by funext j; fin_cases j <;> simp [equivPermLam, pairingTuple]⟩, ?_, ?_, ?_, ?_⟩
   · rintro ⟨i, s⟩
     cases s
-    · exact ⟨i, 0, by simp [subMemSubmodule, resultantIffRoots, equivPermLam]⟩
-    · exact ⟨i, 2, by simp [subMemSubmodule, resultantIffRoots, equivPermLam]⟩
+    · exact ⟨i, 0, by simp [orientedPairingTuple, swapPairsIf, equivPermLam]⟩
+    · exact ⟨i, 2, by simp [orientedPairingTuple, swapPairsIf, equivPermLam]⟩
   · rintro b k ⟨i, k', rfl⟩
-    obtain ⟨k'', h⟩ := kIdentity_23 k k' (evalEqZero_3 ζ i a)
+    obtain ⟨k'', h⟩ := kIdentity_23 k k' (pairingTuple ζ i a)
     exact ⟨i, k'', h⟩
   · rintro b ⟨i, k, rfl⟩
     obtain ⟨π, hπ⟩ := existsEquivPerm_10 (F := F) k
@@ -230,17 +230,17 @@ theorem etaleCoordinatesEqPow {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) :
 
 theorem equivPermMembership_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (δ : F → F) (a : Fin 4 → F) (ζ : F) :
-    (2 : F) ∈ rangeEqTop D δ a ζ ∧ (∀ j, a j ∈ rangeEqTop D δ a ζ) ∧ (∀ p q, coordinateWronskian D a p q ∈ rangeEqTop D δ a ζ) ∧
-    ∀ b, EtaleCoordinates a ζ b → eighthPowerDifference b ∈ rangeEqTop D δ a ζ ∧ equivPermLam_2 D δ b ∈ rangeEqTop D δ a ζ ∧
-      equivPerm_6 D δ b ∈ rangeEqTop D δ a ζ ∧ equivPerm_8 D δ b ∈ rangeEqTop D δ a ζ ∧
-      equivPerm_8 D δ ![b 0, b 2, b 1, b 3] ∈ rangeEqTop D δ a ζ ∧ ∀ m, scaledDifferentialMinor D δ b m ∈ rangeEqTop D δ a ζ := by
-  refine ⟨by simp [rangeEqTop], fun j => ?_, fun p q => ?_, fun b hb => ?_⟩
-  · simp only [rangeEqTop, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_ofFn]
+    (2 : F) ∈ testGenerators D δ a ζ ∧ (∀ j, a j ∈ testGenerators D δ a ζ) ∧ (∀ p q, coordinateWronskian D a p q ∈ testGenerators D δ a ζ) ∧
+    ∀ b, EtaleCoordinates a ζ b → eighthPowerDifference b ∈ testGenerators D δ a ζ ∧ scaledEighthPowerSymbol D δ b ∈ testGenerators D δ a ζ ∧
+      minorWronskianQuotientAtZero D δ b ∈ testGenerators D δ a ζ ∧ minorWronskianQuotientAtTwo D δ b ∈ testGenerators D δ a ζ ∧
+      minorWronskianQuotientAtTwo D δ ![b 0, b 2, b 1, b 3] ∈ testGenerators D δ a ζ ∧ ∀ m, scaledDifferentialMinor D δ b m ∈ testGenerators D δ a ζ := by
+  refine ⟨by simp [testGenerators], fun j => ?_, fun p q => ?_, fun b hb => ?_⟩
+  · simp only [testGenerators, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_ofFn]
     exact Or.inl (Or.inl (Or.inr ⟨j, rfl⟩))
-  · simp only [rangeEqTop, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_ofFn]
+  · simp only [testGenerators, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_ofFn]
     exact Or.inl (Or.inr ⟨p, List.mem_finRange p, q, rfl⟩)
   · obtain ⟨i, k, rfl⟩ := hb
-    simp only [rangeEqTop, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_ofFn]
+    simp only [testGenerators, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_ofFn]
     refine ⟨?_, ?_, ?_, ?_, ?_, fun m => ?_⟩ <;>
       exact Or.inr ⟨i, List.mem_finRange i, k, List.mem_finRange k, by simp⟩
 
@@ -334,8 +334,8 @@ theorem equivPerm_58 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
     (u : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) (μ : Γ)
     (reg : ∀ g, u g ≤ 1 → u (D g) ≤ 1) (del : ∀ g, u (δ g) ≤ u g) (h2 : u 2 = 1)
     (hb : ∀ j, u (b j) ≤ μ) (hNeInProof : ∀ j, b j ≠ 0) :
-    (u (b 0) = μ → u (equivPerm_6 D δ b * b 0) ≤ 1) ∧ (u (b 2) = μ → u (equivPerm_8 D δ b * b 2) ≤ 1) ∧
-    ((∀ j, u (b j) = μ) → u (equivPermLam_2 D δ b) ≤ 1) := by
+    (u (b 0) = μ → u (minorWronskianQuotientAtZero D δ b * b 0) ≤ 1) ∧ (u (b 2) = μ → u (minorWronskianQuotientAtTwo D δ b * b 2) ≤ 1) ∧
+    ((∀ j, u (b j) = μ) → u (scaledEighthPowerSymbol D δ b) ≤ 1) := by
   obtain ⟨hplImpl, hminImpl, hbe⟩ := equivPermLePow_2 D u δ b μ reg del hb
   have hmi := powBoundInProof_991 D u δ b μ h2 hminImpl
   have hb1 : ∀ j, u (b j) ≤ μ ^ 1 := fun j => (pow_one μ).symm ▸ hb j
@@ -343,7 +343,7 @@ theorem equivPerm_58 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
   · refine oneBound_377 u (c := b 0 ^ 6) (pow_ne_zero _ (hNeInProof 0)) (n := scaledDifferentialMinor D δ b 0 ^ 2 +
       b 1 * b 2 * coordinateWronskian D b 1 3 * coordinateWronskian D b 2 3) ?_ ?_
     · have := hNeInProof 0
-      unfold equivPerm_6
+      unfold minorWronskianQuotientAtZero
       field_simp
     · rw [Valuation.map_pow, h0]
       refine Valuation.map_add_le u ?_ ?_
@@ -356,7 +356,7 @@ theorem equivPerm_58 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
       scaledDifferentialMinor D δ b 2 ^ 2 + coordinateWronskian D b 1 3 * (b 2 ^ 8 * b 3 * coordinateWronskian D b 0 1 + eighthPowerDifference b * b 0 * coordinateWronskian D b 1 3))
       ?_ ?_
     · have := hNeInProof 2
-      unfold equivPerm_8
+      unfold minorWronskianQuotientAtTwo
       field_simp
     · rw [Valuation.map_pow, h0]
       refine Valuation.map_add_le u ?_ ?_
@@ -371,10 +371,10 @@ theorem equivPerm_58 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
         have := mulBoundInProof_441 u (hplImpl 1 3) (Valuation.map_add_le u hA hB)
         rwa [← pow_add] at this
   · by_cases hz : eighthPowerDifference b = 0
-    · unfold equivPermLam_2
+    · unfold scaledEighthPowerSymbol
       rw [hz, zero_mul, zero_mul, zero_div, Valuation.map_zero]
       exact zero_le
-    have memComplSingletonIff : (2 : F) ≠ 0 := by
+    have argumentInProof_436 : (2 : F) ≠ 0 := by
       intro h
       rw [h, Valuation.map_zero] at h2
       exact zero_ne_one h2
@@ -405,12 +405,12 @@ theorem equivPerm_58 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
         exact mul_le_one' (le_trans (del _) hg) (reg _ hh)
       · rw [Valuation.map_mul]
         exact mul_le_one' (le_trans (del _) hh) (reg _ hg)
-    refine oneBound_377 u (c := 2 * b 1 ^ 5) (mul_ne_zero memComplSingletonIff (pow_ne_zero _ (hNeInProof 1)))
+    refine oneBound_377 u (c := 2 * b 1 ^ 5) (mul_ne_zero argumentInProof_436 (pow_ne_zero _ (hNeInProof 1)))
       (n := lam D b * (δ (eighthPowerDifference b / b 3 ^ 8) * D (b 1 / b 3) -
         δ (b 1 / b 3) * D (eighthPowerDifference b / b 3 ^ 8)) * b 3 ^ 5) ?_ ?_
     · have := hNeInProof 1
       have := hNeInProof 3
-      unfold equivPermLam_2 symbol
+      unfold scaledEighthPowerSymbol symbol
       generalize δ (eighthPowerDifference b / b 3 ^ 8) * D (b 1 / b 3) - δ (b 1 / b 3) * D (eighthPowerDifference b / b 3 ^ 8) = N
       field_simp
     · rw [Valuation.map_mul, Valuation.map_mul, Valuation.map_mul, Valuation.map_pow,
@@ -433,8 +433,8 @@ theorem xEqOne_6 {x : Γ} (h : x ^ 8 = 1) : x = 1 := by
     simp at h
   obtain ⟨r, n, rfl⟩ := submoduleEqY hx
   rw [powEqMul_67, valuationEq] at h
-  have h1 := congrArg logLeNatAbs h
-  have h2 := congrArg primrecSucc h
+  have h1 := congrArg logSize h
+  have h2 := congrArg ord h
   simp only [multiplicativeEqR, primrecSuccIdentity_3] at h1 h2
   push_cast at h1 h2
   have hr : r = 0 := by linarith
@@ -463,9 +463,9 @@ theorem unfoldLeAntisymmEq_5 {F : Type} [Field F] (v : Valuation F Γ) {a b : Fi
     simpa [hvImpl] using this
 
 theorem mulMembership_79 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (δ : F → F) (a : Fin 4 → F) (ζ : F) {x y : F} (hx : x ∈ rangeEqTop D δ a ζ)
-    (hy : y ∈ rangeEqTop D δ a ζ) : x / y ∈ algebraMapIff D δ a ζ ∧ x * y ∈ algebraMapIff D δ a ζ := by
-  obtain ⟨h1, -, hmul, hinv, hmono⟩ := gMemUnivImage_4 (rangeEqTop D δ a ζ)
+    (δ : F → F) (a : Fin 4 → F) (ζ : F) {x y : F} (hx : x ∈ testGenerators D δ a ζ)
+    (hy : y ∈ testGenerators D δ a ζ) : x / y ∈ boundedTestProducts D δ a ζ ∧ x * y ∈ boundedTestProducts D δ a ζ := by
+  obtain ⟨h1, -, hmul, hinv, hmono⟩ := gMemUnivImage_4 (testGenerators D δ a ζ)
   refine ⟨?_, ?_⟩
   · rw [div_eq_mul_inv]
     exact hmono 2 200 _ (by norm_num) (hmul 1 1 _ _ (h1 x hx) (hinv 1 _ (h1 y hy)))
@@ -481,7 +481,7 @@ theorem maxEqPrimrecSucc {K F : Type} [Field K] [CharZero K] [Field F] [Algebra 
     (h : IndepCondition D w u δ a z) (b : Fin 4 → F) (hb : EtaleCoordinates a (algebraMap K F z) b) :
     (∀ j, b j ≠ 0) ∧ b 0 ^ 8 + b 3 ^ 8 = b 1 ^ 8 + b 2 ^ 8 ∧ maxCoordinateValuation w b = maxCoordinateValuation w a ∧
     maxCoordinateValuation u b = maxCoordinateValuation u a ∧ maxCoordinateValuation u a ≠ 0 ∧ (∀ j j', w (b j) ≤ w (b j') → u (b j) ≤ u (b j')) ∧
-    (∀ j j', j ≠ j' → max (u (b j)) (u (b j')) = maxCoordinateValuation u a) ∧ u 2 = 1 ∧ primrecSucc (w 4) = 0 ∧ w 4 ≠ 0 := by
+    (∀ j j', j ≠ j' → max (u (b j)) (u (b j')) = maxCoordinateValuation u a) ∧ u 2 = 1 ∧ ord (w 4) = 0 ∧ w 4 ≠ 0 := by
   set ζ := algebraMap K F z with aevalInProof_102
   have hZBound_5 : ζ ^ 8 = -1 := by rw [aevalInProof_102, ← map_pow, h.mulEqInr, map_neg, map_one]
   obtain ⟨-, -, -, permInProof_11, hPowIdentity_36⟩ := etaleCoordinatesEqPow a ζ
@@ -525,7 +525,7 @@ theorem maxEqPrimrecSucc {K F : Type} [Field K] [CharZero K] [Field F] [Algebra 
     exact h.delInProof u h.place (σ j) (σ j') (σ.injective.ne hjj)
   · have := honeImpl 2 two_ne_zero
     rwa [map_ofNat] at this
-  · have hmem : (4 : F) ∈ algebraMapIff D δ a ζ := by
+  · have hmem : (4 : F) ∈ boundedTestProducts D δ a ζ := by
       rw [show (4 : F) = 2 * 2 by norm_num]
       exact (mulMembership_79 D δ a ζ h2g h2g).2
     rw [(h.algebraMapPrimrecSucc 4 hmem).1]
@@ -549,7 +549,7 @@ theorem algebraMapIdentity_566 {K F : Type} [Field K] [Field F] [Algebra K F] (D
     smul_eq_mul]
 
 theorem powMemUnivImage_5 {F : Type} [Field F] (L : List F) (N : ℕ) (g : F)
-    (hg : g ∈ univImage N L) : ∀ k : ℕ, g ^ k ∈ univImage (k * N) L
+    (hg : g ∈ boundedLaurentMonomials N L) : ∀ k : ℕ, g ^ k ∈ boundedLaurentMonomials (k * N) L
   | 0 => by simpa using (gMemUnivImage_4 L).2.1
   | k + 1 => by
     rw [pow_succ, Nat.succ_mul]
@@ -557,14 +557,14 @@ theorem powMemUnivImage_5 {F : Type} [Field F] (L : List F) (N : ℕ) (g : F)
 
 theorem mapMulMulOne {K F : Type} [Field K] [Field F] [Algebra K F]
     (w u : Valuation F Γ) (T : Set F) (hP : PlaceImpl K u)
-    (hs : ∀ g ∈ T, primrecSucc (w g) = primrecSucc (u g) ∧ (w g ≤ 1 → u g ≤ 1)) {g c : F} (hg : g ∈ T)
+    (hs : ∀ g ∈ T, ord (w g) = ord (u g) ∧ (w g ≤ 1 → u g ≤ 1)) {g c : F} (hg : g ∈ T)
     (hw : w c = 1) (hu : u c = 1) : PropextCondition_2 w u (g * c) := by
   simp only [PropextCondition_2, map_mul, hw, hu, mul_one]
   refine ⟨(hs g hg).1, fun h1 => ?_⟩
   by_cases h0 : u g = 0
   · have : g = 0 := (Valuation.zero_iff u).mp h0
     rw [this, map_zero]
-    simp [primrecSucc]
+    simp [ord]
   · rw [(hs g hg).1]
     exact (maximalIdealIff_4 h0 (hP.1 g)).mp h1
 
@@ -573,23 +573,23 @@ theorem equivPerm_39 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
     (h : IndepCondition D w u δ a z) (b : Fin 4 → F) (hb : EtaleCoordinates a (algebraMap K F z) b) :
     (∀ j j', PropextCondition_2 w u (b j / b j')) ∧ (∀ p q j, PropextCondition_2 w u (coordinateWronskian D b p q / b j ^ 2)) ∧
     (∀ j, PropextCondition_2 w u (eighthPowerDifference b / b j ^ 8)) ∧ (∀ m j, PropextCondition_2 w u (scaledDifferentialMinor D δ b m / b j ^ 3)) ∧
-    (∀ j, PropextCondition_2 w u (equivPerm_6 D δ b * b j)) ∧ (∀ j, PropextCondition_2 w u (equivPerm_8 D δ b * b j)) ∧
-    (∀ j, PropextCondition_2 w u (equivPerm_8 D δ ![b 0, b 2, b 1, b 3] * b j)) ∧ PropextCondition_2 w u (equivPermLam_2 D δ b) := by
+    (∀ j, PropextCondition_2 w u (minorWronskianQuotientAtZero D δ b * b j)) ∧ (∀ j, PropextCondition_2 w u (minorWronskianQuotientAtTwo D δ b * b j)) ∧
+    (∀ j, PropextCondition_2 w u (minorWronskianQuotientAtTwo D δ ![b 0, b 2, b 1, b 3] * b j)) ∧ PropextCondition_2 w u (scaledEighthPowerSymbol D δ b) := by
   set ζ := algebraMap K F z with hζ
   obtain ⟨σ, e, he⟩ := (etaleCoordinatesEqPow a ζ).2.2.2.1 b hb
   have hC := equivPermMembership_2 D δ a ζ
-  have hA := gMemUnivImage_4 (rangeEqTop D δ a ζ)
-  have g1 : ∀ x, x ∈ rangeEqTop D δ a ζ → x ∈ univImage 1 (rangeEqTop D δ a ζ) := hA.1
-  have fin : ∀ N g, N ≤ 200 → g ∈ univImage N (rangeEqTop D δ a ζ) → g ∈ algebraMapIff D δ a ζ :=
+  have hA := gMemUnivImage_4 (testGenerators D δ a ζ)
+  have g1 : ∀ x, x ∈ testGenerators D δ a ζ → x ∈ boundedLaurentMonomials 1 (testGenerators D δ a ζ) := hA.1
+  have fin : ∀ N g, N ≤ 200 → g ∈ boundedLaurentMonomials N (testGenerators D δ a ζ) → g ∈ boundedTestProducts D δ a ζ :=
     fun N g hN hg => hA.2.2.2.2 N 200 g hN hg
-  have S : ∀ g c, g ∈ algebraMapIff D δ a ζ → w c = 1 → u c = 1 → PropextCondition_2 w u (g * c) :=
+  have S : ∀ g c, g ∈ boundedTestProducts D δ a ζ → w c = 1 → u c = 1 → PropextCondition_2 w u (g * c) :=
     fun g c hg hw hu => mapMulMulOne w u _ h.place h.algebraMapPrimrecSucc hg hw hu
   have hr : ∀ v : Valuation F Γ, v ζ = 1 := fun v => algebraMapEqOne_50 v h.mulEqInr
   have hDz : ∀ (n : ℕ) (x : F), D (ζ ^ n * x) = ζ ^ n * D x := fun n x => algebraMapIdentity_566 D z n x
   have mul := hA.2.2.1
   have inv := hA.2.2.2.1
-  have finrankEqSubmodule := powMemUnivImage_5 (rangeEqTop D δ a ζ)
-  have ga : ∀ j, a j ∈ univImage 1 (rangeEqTop D δ a ζ) := fun j => g1 _ (hC.2.1 j)
+  have finrankEqSubmodule := powMemUnivImage_5 (testGenerators D δ a ζ)
+  have ga : ∀ j, a j ∈ boundedLaurentMonomials 1 (testGenerators D δ a ζ) := fun j => g1 _ (hC.2.1 j)
   have hc := hC.2.2.2 b hb
   refine ⟨fun j j' => ?_, fun p q j => ?_, fun j => ?_, fun m j => ?_, fun j => ?_, fun j => ?_,
     fun j => ?_, ?_⟩
@@ -614,20 +614,20 @@ theorem equivPerm_39 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
     rw [this]
     exact S _ _ (fin _ _ (by norm_num) (mul _ _ _ _ (g1 _ (hc.2.2.2.2.2 m))
       (inv _ _ (finrankEqSubmodule 1 _ (ga _) 3)))) (by simp [hr]) (by simp [hr])
-  · have : equivPerm_6 D δ b * b j = (equivPerm_6 D δ b * a (σ j)) * ζ ^ e j := by rw [he j]; ring
+  · have : minorWronskianQuotientAtZero D δ b * b j = (minorWronskianQuotientAtZero D δ b * a (σ j)) * ζ ^ e j := by rw [he j]; ring
     rw [this]
     exact S _ _ (fin _ _ (by norm_num) (mul _ _ _ _ (g1 _ hc.2.2.1)         (ga _)))
       (by simp [hr]) (by simp [hr])
-  · have : equivPerm_8 D δ b * b j = (equivPerm_8 D δ b * a (σ j)) * ζ ^ e j := by rw [he j]; ring
+  · have : minorWronskianQuotientAtTwo D δ b * b j = (minorWronskianQuotientAtTwo D δ b * a (σ j)) * ζ ^ e j := by rw [he j]; ring
     rw [this]
     exact S _ _ (fin _ _ (by norm_num) (mul _ _ _ _ (g1 _ hc.2.2.2.1)       (ga _)))
       (by simp [hr]) (by simp [hr])
-  · have : equivPerm_8 D δ ![b 0, b 2, b 1, b 3] * b j =
-        (equivPerm_8 D δ ![b 0, b 2, b 1, b 3] * a (σ j)) * ζ ^ e j := by rw [he j]; ring
+  · have : minorWronskianQuotientAtTwo D δ ![b 0, b 2, b 1, b 3] * b j =
+        (minorWronskianQuotientAtTwo D δ ![b 0, b 2, b 1, b 3] * a (σ j)) * ζ ^ e j := by rw [he j]; ring
     rw [this]
     exact S _ _ (fin _ _ (by norm_num) (mul _ _ _ _ (g1 _ hc.2.2.2.2.1) (ga _)))
       (by simp [hr]) (by simp [hr])
-  · rw [← mul_one (equivPermLam_2 D δ b)]
+  · rw [← mul_one (scaledEighthPowerSymbol D δ b)]
     exact S _ _ (fin _ _ (by norm_num) (g1 _ hc.2.1)) (by simp) (by simp)
 
 theorem mvPolynomialIdentity_542 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
@@ -648,7 +648,7 @@ theorem mvPolynomialIdentity_542 {K F : Type} [Field K] [CharZero K] [Field F] [
 
 theorem primrecSuccNonneg_24 {F : Type} [Field F] (w u : Valuation F Γ) (b : Fin 4 → F) (μ : Γ)
     (mvPolynomialInProof : Fin 4) (n : ℕ) (g : F) (hw : w (b mvPolynomialInProof) = maxCoordinateValuation w b) (hu : u (b mvPolynomialInProof) = μ) (hμ : μ ≠ 0)
-    (hg : u g ≤ μ ^ n) (hs : PropextCondition_2 w u (g / b mvPolynomialInProof ^ n)) : 0 ≤ primrecSucc (w g / maxCoordinateValuation w b ^ n) := by
+    (hg : u g ≤ μ ^ n) (hs : PropextCondition_2 w u (g / b mvPolynomialInProof ^ n)) : 0 ≤ ord (w g / maxCoordinateValuation w b ^ n) := by
   rw [← hw, ← Valuation.map_pow, ← Valuation.map_div]
   refine hs.2 ?_
   rw [Valuation.map_div, Valuation.map_pow, hu]
@@ -657,13 +657,13 @@ theorem primrecSuccNonneg_24 {F : Type} [Field F] (w u : Valuation F Γ) (b : Fi
 theorem primrecSuccIdentity_163 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w u : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (z : K)
     (h : IndepCondition D w u δ a z) (b : Fin 4 → F) (hb : EtaleCoordinates a (algebraMap K F z) b) :
-    0 ≤ primrecSucc (maxWronskianRatio D w b) ∧ primrecSucc (firstPairValuationRatio w b) = 0 ∧ firstPairValuationRatio w b ≠ 0 ∧ 0 ≤ primrecSucc (pairedWronskianRatio D w b) ∧
-    0 ≤ primrecSucc (eighthPowerGapRatio w b) ∧ 0 ≤ primrecSucc (firstWronskianRatio D w b) := by
+    0 ≤ ord (maxWronskianRatio D w b) ∧ ord (firstPairValuationRatio w b) = 0 ∧ firstPairValuationRatio w b ≠ 0 ∧ 0 ≤ ord (pairedWronskianRatio D w b) ∧
+    0 ≤ ord (eighthPowerGapRatio w b) ∧ 0 ≤ ord (firstWronskianRatio D w b) := by
   obtain ⟨hNeInProof, _, _, _, hμ, hordImpl, hmax, _⟩ := maxEqPrimrecSucc D w u δ a z h b hb
   obtain ⟨logHeightLeNum, hplImpl, hbe, _⟩ := equivPerm_39 D w u δ a z h b hb
   obtain ⟨mvPolynomialInProof, hw, hu, hle⟩ := mvPolynomialIdentity_542 D w u δ a z h b hb
   obtain ⟨hD2Impl, -, hPowEqOneLePow_8⟩ := equivPermLePow_2 D u δ b (maxCoordinateValuation u a) h.reg h.del hle
-  have hP : ∀ p q, 0 ≤ primrecSucc (w (coordinateWronskian D b p q) / maxCoordinateValuation w b ^ 2) := fun p q =>
+  have hP : ∀ p q, 0 ≤ ord (w (coordinateWronskian D b p q) / maxCoordinateValuation w b ^ 2) := fun p q =>
     primrecSuccNonneg_24 w u b _ mvPolynomialInProof 2 _ hw hu hμ (hD2Impl p q) (hplImpl p q mvPolynomialInProof)
   have hem : ∃ j, w (b j) = max (w (b 0)) (w (b 1)) ∧ u (b j) = maxCoordinateValuation u a := by
     rcases le_total (w (b 0)) (w (b 1)) with h01Impl | h10Impl
@@ -680,13 +680,13 @@ theorem primrecSuccIdentity_163 {K F : Type} [Field K] [CharZero K] [Field F] [A
   refine ⟨?_, ?_, ?_, ?_, primrecSuccNonneg_24 w u b _ mvPolynomialInProof 8 _ hw hu hμ hPowEqOneLePow_8 (hbe mvPolynomialInProof), hP 0 1⟩
   · obtain ⟨q, -, hq⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty
       (fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2))
-    show 0 ≤ primrecSucc ((Finset.univ.sup fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2)) / maxCoordinateValuation w b ^ 2)
+    show 0 ≤ ord ((Finset.univ.sup fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2)) / maxCoordinateValuation w b ^ 2)
     rw [hq]
     exact hP q.1 q.2
   · rw [hValuation_4, (logHeightLeNum j mvPolynomialInProof).1, Valuation.map_div, hujImpl, hu, div_self hμ, valuationEq, primrecSuccIdentity_3, neg_zero]
   · rw [hValuation_4]
     exact (Valuation.ne_zero_iff w).mpr (div_ne_zero (hNeInProof j) (hNeInProof mvPolynomialInProof))
-  · show 0 ≤ primrecSucc (max (w (coordinateWronskian D b 0 1)) (w (coordinateWronskian D b 2 3)) / maxCoordinateValuation w b ^ 2)
+  · show 0 ≤ ord (max (w (coordinateWronskian D b 0 1)) (w (coordinateWronskian D b 2 3)) / maxCoordinateValuation w b ^ 2)
     rcases max_choice (w (coordinateWronskian D b 0 1)) (w (coordinateWronskian D b 2 3)) with hm | hm <;> rw [hm]
     · exact hP 0 1
     · exact hP 2 3
@@ -733,7 +733,7 @@ theorem leSupMemUnivEq_10 {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 �
 theorem primrecSuccBound_21 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w u : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (z : K)
     (h : IndepCondition D w u δ a z) (b : Fin 4 → F) (hb : EtaleCoordinates a (algebraMap K F z) b) :
-    (∀ k, 0 ≤ primrecSucc (scaledMinorValuationRatio D w δ b k)) ∧ 0 ≤ primrecSucc (derivativeInProof_2 D w δ b) := by
+    (∀ k, 0 ≤ ord (scaledMinorValuationRatio D w δ b k)) ∧ 0 ≤ ord (derivativeInProof_2 D w δ b) := by
   obtain ⟨hNeInProof, hPowIdentity_36, -, hnuImpl, hDerivativeLeMul, hmono, -, hu2, -, -⟩ := maxEqPrimrecSucc D w u δ a z h b hb
   obtain ⟨-, -, -, hEquivPerm_4, encodeInProof_10, branchInProof_26, hEquivPerm_5, -⟩ := equivPerm_39 D w u δ a z h b hb
   have hbu : ∀ j, u (b j) ≤ maxCoordinateValuation u b := fun j =>
@@ -770,7 +770,7 @@ theorem primrecSuccBound_21 {K F : Type} [Field K] [CharZero K] [Field F] [Algeb
         fin_cases j <;> simp [hNeInProof]
       have hEImpl := equivPerm_58 D u δ ![b 0, b 2, b 1, b 3] (maxCoordinateValuation u b) h.reg h.del hu2 hb' hne'
       have hu1 : u (b 1) = maxCoordinateValuation u b := leAntisymmLeSupEq w u b hmono 1 hw1
-      have hle : u (equivPerm_8 D δ ![b 0, b 2, b 1, b 3] * b 1) ≤ 1 := hEImpl.2.1 hu1
+      have hle : u (minorWronskianQuotientAtTwo D δ ![b 0, b 2, b 1, b 3] * b 1) ≤ 1 := hEImpl.2.1 hu1
       have hk := (hEquivPerm_5 1).2 hle
       rw [map_mul, hw1, mul_comm] at hk
       exact hk
@@ -800,7 +800,7 @@ theorem ltOrGtOfNeMapPowEq_4 {F : Type} [Field F] (v : Valuation F Γ) (x y : F)
 theorem primrecSuccNonneg_38 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w u : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (z : K)
     (h : IndepCondition D w u δ a z) (b : Fin 4 → F) (hb : EtaleCoordinates a (algebraMap K F z) b) :
-    ToMultisetCondition D w δ b → eighthPowerGapRatio w b < firstPairValuationRatio w b ^ 8 → 0 ≤ primrecSucc (w (equivPermLam_2 D δ b)) := by
+    WronskianValuationBounds D w δ b → eighthPowerGapRatio w b < firstPairValuationRatio w b ^ 8 → 0 ≤ ord (w (scaledEighthPowerSymbol D δ b)) := by
   intro hR hnb
   obtain ⟨hNeInProof, hPowIdentity_36, -, -, -, hmono, hmax, hu2, -, -⟩ := maxEqPrimrecSucc D w u δ a z h b hb
   have hw0 : w (b 0) ≠ 0 := (Valuation.ne_zero_iff w).mpr (hNeInProof 0)
@@ -815,7 +815,7 @@ theorem primrecSuccNonneg_38 {K F : Type} [Field K] [CharZero K] [Field F] [Alge
     exact (div_lt_div_iff_of_pos_right inlInr).mp hnb
   have h01Impl : w (b 0) = w (b 1) := ltOrGtOfNeMapPowEq_4 w _ _ hbe
   have hMaxEqMvPolynomial : max (w (b 2)) (w (b 3)) = maxCoordinateValuation w b := by
-    unfold ToMultisetCondition at hR
+    unfold WronskianValuationBounds at hR
     split_ifs at hR with hem
     · unfold firstPairValuationRatio at hem
       rw [div_lt_one₀ (zero_lt_iff.mpr hN), maxIdentity_204] at hem
@@ -825,15 +825,15 @@ theorem primrecSuccNonneg_38 {K F : Type} [Field K] [CharZero K] [Field F] [Alge
         · exact absurd h' (lt_irrefl _)
         · exact h'
       exact (max_eq_right hP.le).symm
-    · have valuationCondition_95 : maxCoordinateValuation w (existsFrameFlat b) = maxCoordinateValuation w b := by
+    · have valuationCondition_95 : maxCoordinateValuation w (swapCoordinatePairs b) = maxCoordinateValuation w b := by
         rw [maxIdentity_204, maxIdentity_204]
-        simp only [existsFrameFlat, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+        simp only [swapCoordinatePairs, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
           Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
         exact max_comm _ _
       have hA := hR.1
       unfold firstPairValuationRatio at hA
       rw [valuationCondition_95, div_eq_one_iff_eq hN] at hA
-      simpa only [existsFrameFlat, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] using hA
+      simpa only [swapCoordinatePairs, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] using hA
   have h23 : w (b 2) = w (b 3) := by
     apply ltOrGtOfNeMapPowEq_4 w
     have hSubEqMvPolynomial : eighthPowerDifference b = b 2 ^ 8 - b 3 ^ 8 := by unfold eighthPowerDifference; linear_combination hPowIdentity_36
@@ -853,21 +853,21 @@ theorem primrecSuccNonneg_38 {K F : Type} [Field K] [CharZero K] [Field F] [Alge
   have hE := (equivPerm_58 D u δ b (maxCoordinateValuation u a) h.reg h.del hu2 (fun j => (hallImpl j).le) hNeInProof).2.2 hallImpl
   exact (equivPerm_39 D w u δ a z h b hb).2.2.2.2.2.2.2.2 hE
 
-theorem primrecSuccEqZero_163 : primrecSucc (0 : Γ) = 0 := by simp [primrecSucc]
+theorem primrecSuccEqZero_163 : ord (0 : Γ) = 0 := by simp [ord]
 
-theorem primrecSuccEqZero_115 : primrecSucc (1 : Γ) = 0 := by rw [valuationEq, primrecSuccIdentity_3, neg_zero]
+theorem primrecSuccEqZero_115 : ord (1 : Γ) = 0 := by rw [valuationEq, primrecSuccIdentity_3, neg_zero]
 
-theorem primrecSuccIdentity_98 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (x * y) = primrecSucc x + primrecSucc y :=
+theorem primrecSuccIdentity_98 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : ord (x * y) = ord x + ord y :=
   (mulEqPrimrecSucc_2 hx hy).2
 
-theorem primrecSuccIdentity_75 (x : Γ) : primrecSucc x⁻¹ = -primrecSucc x := by
+theorem primrecSuccIdentity_75 (x : Γ) : ord x⁻¹ = -ord x := by
   by_cases hx : x = 0
   · rw [hx, inv_zero, primrecSuccEqZero_163, neg_zero]
   have h1 := primrecSuccIdentity_98 hx (inv_ne_zero hx)
   rw [mul_inv_cancel₀ hx, primrecSuccEqZero_115] at h1
   omega
 
-theorem primrecSuccIdentity_205 (x : Γ) (n : ℕ) : primrecSucc (x ^ n) = n * primrecSucc x := by
+theorem primrecSuccIdentity_205 (x : Γ) (n : ℕ) : ord (x ^ n) = n * ord x := by
   by_cases hx : x = 0
   · subst hx
     rcases n with _ | n
@@ -880,7 +880,7 @@ theorem primrecSuccIdentity_205 (x : Γ) (n : ℕ) : primrecSucc (x ^ n) = n * p
     push_cast
     ring
 
-theorem primrecSuccNonneg_57 {x y : Γ} (hx : 0 ≤ primrecSucc x) (hy : 0 ≤ primrecSucc y) : 0 ≤ primrecSucc (x * y) := by
+theorem primrecSuccNonneg_57 {x y : Γ} (hx : 0 ≤ ord x) (hy : 0 ≤ ord y) : 0 ≤ ord (x * y) := by
   by_cases h0 : x = 0
   · rw [h0, zero_mul, primrecSuccEqZero_163]
   by_cases h1 : y = 0
@@ -888,20 +888,20 @@ theorem primrecSuccNonneg_57 {x y : Γ} (hx : 0 ≤ primrecSucc x) (hy : 0 ≤ p
   rw [primrecSuccIdentity_98 h0 h1]
   omega
 
-theorem primrecSuccNonneg_25 {x : Γ} (hx : 0 ≤ primrecSucc x) (n : ℕ) : 0 ≤ primrecSucc (x ^ n) := by
+theorem primrecSuccNonneg_25 {x : Γ} (hx : 0 ≤ ord x) (n : ℕ) : 0 ≤ ord (x ^ n) := by
   rw [primrecSuccIdentity_205]
   exact mul_nonneg (Int.natCast_nonneg n) hx
 
-theorem primrecSuccNonneg_29 {x y : Γ} (hx : 0 ≤ primrecSucc x) (hy : 0 ≤ primrecSucc y) : 0 ≤ primrecSucc (max x y) := by
+theorem primrecSuccNonneg_29 {x y : Γ} (hx : 0 ≤ ord x) (hy : 0 ≤ ord y) : 0 ≤ ord (max x y) := by
   rcases le_total x y with h | h
   · rw [max_eq_right h]; exact hy
   · rw [max_eq_left h]; exact hx
 
-theorem primrecSuccNonneg_72 {ι : Type} (s : Finset ι) (f : ι → Γ) (hf : ∀ i, 0 ≤ primrecSucc (f i)) :
-    0 ≤ primrecSucc (s.sup f) := by
-  apply Finset.sup_induction (p := fun x : Γ => 0 ≤ primrecSucc x)
+theorem primrecSuccNonneg_72 {ι : Type} (s : Finset ι) (f : ι → Γ) (hf : ∀ i, 0 ≤ ord (f i)) :
+    0 ≤ ord (s.sup f) := by
+  apply Finset.sup_induction (p := fun x : Γ => 0 ≤ ord x)
   · have hb : (⊥ : Γ) = 0 := le_antisymm bot_le zero_le
-    show 0 ≤ primrecSucc ⊥
+    show 0 ≤ ord ⊥
     rw [hb, primrecSuccEqZero_163]
   · intro x hx y hy
     rcases le_total x y with h | h
@@ -910,19 +910,19 @@ theorem primrecSuccNonneg_72 {ι : Type} (s : Finset ι) (f : ι → Γ) (hf : �
   · intro i _
     exact hf i
 
-theorem primrecSuccNonneg_55 {e n m f : Γ} (he : 0 ≤ primrecSucc e) (hn : 0 ≤ primrecSucc n) (hm : primrecSucc m = 0)
-    (hm0 : m ≠ 0) (hf : primrecSucc f = 0) (rEqZero : f ≠ 0) :
-    0 ≤ primrecSucc (e ^ 4 * n ^ 2 / (m ^ 4 * max n (f * m ^ 8))) := by
+theorem primrecSuccNonneg_55 {e n m f : Γ} (he : 0 ≤ ord e) (hn : 0 ≤ ord n) (hm : ord m = 0)
+    (hm0 : m ≠ 0) (hf : ord f = 0) (argumentInProof_438 : f ≠ 0) :
+    0 ≤ ord (e ^ 4 * n ^ 2 / (m ^ 4 * max n (f * m ^ 8))) := by
   by_cases he0 : e = 0
   · rw [he0, zero_pow (by norm_num), zero_mul, zero_div, primrecSuccEqZero_163]
   by_cases hn0Impl : n = 0
   · rw [hn0Impl, zero_pow (by norm_num), mul_zero, zero_div, primrecSuccEqZero_163]
-  have hc : primrecSucc (f * m ^ 8) = 0 := by
-    rw [primrecSuccIdentity_98 rEqZero (pow_ne_zero _ hm0), primrecSuccIdentity_205, hf, hm]
+  have hc : ord (f * m ^ 8) = 0 := by
+    rw [primrecSuccIdentity_98 argumentInProof_438 (pow_ne_zero _ hm0), primrecSuccIdentity_205, hf, hm]
     simp
   have hM0Impl : max n (f * m ^ 8) ≠ 0 :=
     ne_of_gt (lt_of_lt_of_le (zero_lt_iff.mpr hn0Impl) (le_max_left _ _))
-  have hM : primrecSucc (max n (f * m ^ 8)) = primrecSucc n ∨ primrecSucc (max n (f * m ^ 8)) = 0 := by
+  have hM : ord (max n (f * m ^ 8)) = ord n ∨ ord (max n (f * m ^ 8)) = 0 := by
     rcases le_total n (f * m ^ 8) with h | h
     · right; rw [max_eq_right h, hc]
     · left; rw [max_eq_left h]
@@ -935,13 +935,13 @@ theorem primrecSuccNonneg_55 {e n m f : Γ} (he : 0 ≤ primrecSucc e) (hn : 0 �
   rcases hM with h | h <;> rw [h] <;> omega
 
 theorem primrecSuccNonneg_65 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (h4 : primrecSucc (w 4) = 0) (h4Impl : w 4 ≠ 0)
-    (hc : ∀ b, EtaleCoordinates a ζ b → 0 ≤ primrecSucc (maxWronskianRatio D w b) ∧ primrecSucc (firstPairValuationRatio w b) = 0 ∧ firstPairValuationRatio w b ≠ 0 ∧
-      0 ≤ primrecSucc (pairedWronskianRatio D w b) ∧ 0 ≤ primrecSucc (eighthPowerGapRatio w b) ∧ 0 ≤ primrecSucc (firstWronskianRatio D w b) ∧ (∀ k, 0 ≤ primrecSucc (scaledMinorValuationRatio D w δ b k)) ∧
-      0 ≤ primrecSucc (derivativeInProof_2 D w δ b) ∧ (ToMultisetCondition D w δ b → eighthPowerGapRatio w b < firstPairValuationRatio w b ^ 8 → 0 ≤ primrecSucc (w (equivPermLam_2 D δ b)))) :
-    0 ≤ primrecSucc (xi2 D w δ a ζ) ∧ 0 ≤ primrecSucc (padicIntIffValuation D w δ a ζ) := by
+    (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (h4 : ord (w 4) = 0) (h4Impl : w 4 ≠ 0)
+    (hc : ∀ b, EtaleCoordinates a ζ b → 0 ≤ ord (maxWronskianRatio D w b) ∧ ord (firstPairValuationRatio w b) = 0 ∧ firstPairValuationRatio w b ≠ 0 ∧
+      0 ≤ ord (pairedWronskianRatio D w b) ∧ 0 ≤ ord (eighthPowerGapRatio w b) ∧ 0 ≤ ord (firstWronskianRatio D w b) ∧ (∀ k, 0 ≤ ord (scaledMinorValuationRatio D w δ b k)) ∧
+      0 ≤ ord (derivativeInProof_2 D w δ b) ∧ (WronskianValuationBounds D w δ b → eighthPowerGapRatio w b < firstPairValuationRatio w b ^ 8 → 0 ≤ ord (w (scaledEighthPowerSymbol D δ b)))) :
+    0 ≤ ord (xi2 D w δ a ζ) ∧ 0 ≤ ord (secondaryRatio D w δ a ζ) := by
   have hB := etaleCoordinatesEqPow a ζ
-  have hz2 : ∀ b, EtaleCoordinates a ζ b → ToMultisetCondition D w δ b → 0 ≤ primrecSucc (maxNonnegative_3 D w δ b) := by
+  have hz2 : ∀ b, EtaleCoordinates a ζ b → WronskianValuationBounds D w δ b → 0 ≤ ord (maxNonnegative_3 D w δ b) := by
     intro b hb hR
     obtain ⟨hep, hem, hEmNeZero, hnn, hnb, -, -, -, symbolInProof_6⟩ := hc b hb
     unfold maxNonnegative_3
@@ -951,7 +951,7 @@ theorem primrecSuccNonneg_65 {K F : Type} [Field K] [Field F] [Algebra K F] (D :
     · split_ifs with hlt
       · exact primrecSuccNonneg_25 (symbolInProof_6 hR hlt) 2
       · rw [primrecSuccEqZero_163]
-  have algebraMapInProof_177 : ∀ b, EtaleCoordinates a ζ b → 0 ≤ primrecSucc (univSup_4 D w δ b) := by
+  have algebraMapInProof_177 : ∀ b, EtaleCoordinates a ζ b → 0 ≤ ord (univSup_4 D w δ b) := by
     intro b hb
     unfold univSup_4
     exact primrecSuccNonneg_72 _ _ fun k => (hc _ (hB.2.2.1 b k hb)).2.2.2.2.2.2.2.1
@@ -964,7 +964,7 @@ theorem primrecSuccNonneg_65 {K F : Type} [Field K] [Field F] [Algebra K F] (D :
       exact primrecSuccNonneg_25 (primrecSuccNonneg_29 (primrecSuccNonneg_57 hpn hPowIdentity_157)
         (primrecSuccNonneg_25 (hmn 2) 2)) 2
     · exact primrecSuccNonneg_25 (primrecSuccNonneg_29 hPowIdentity_157 (primrecSuccNonneg_72 _ _ hDel)) 4
-  · unfold padicIntIffValuation
+  · unfold secondaryRatio
     split_ifs with h1 h2
     · unfold maxNonnegativeNonnegative
       split_ifs

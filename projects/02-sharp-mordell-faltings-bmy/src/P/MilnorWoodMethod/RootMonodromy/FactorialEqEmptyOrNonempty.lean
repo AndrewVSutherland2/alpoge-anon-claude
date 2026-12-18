@@ -18,8 +18,8 @@ theorem aEqB_101 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a b : ℝ} (ha : 
     · exact ((continuous_norm.pow 2).tendsto' (0 : ℂ) 0 (by simp)).mono_left nhdsWithin_le_nhds
     · filter_upwards [self_mem_nhdsWithin] with s hs
       simpa using hs
-  have differentiableOnEqExp := (tendsto_abs_atBot_atTop.comp (Real.tendsto_log_nhdsNE_zero.comp hsq)).const_mul_atTop hpos
-  obtain ⟨s, h₁, h₂, h₃⟩ := (hc.and (hc'.and (differentiableOnEqExp.eventually_gt_atTop (c + c')))).exists
+  have argumentInProof_397 := (tendsto_abs_atBot_atTop.comp (Real.tendsto_log_nhdsNE_zero.comp hsq)).const_mul_atTop hpos
+  obtain ⟨s, h₁, h₂, h₃⟩ := (hc.and (hc'.and (argumentInProof_397.eventually_gt_atTop (c + c')))).exists
   simp only [Function.comp, ← abs_mul] at h₃
   rw [abs_le] at h₁ h₂
   have : |(a - b) * Real.log (‖s‖ ^ 2)| ≤ c + c' := abs_le.2 ⟨by linarith [h₁.2, h₂.1], by linarith [h₁.1, h₂.2]⟩

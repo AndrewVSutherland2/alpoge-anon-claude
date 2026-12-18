@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 variable {L : Type} [Field L]
 
@@ -174,4 +174,4 @@ theorem coeffConditionMatrix : TendstoIioCondition := by
   · intro hj'
     exact absurd (Finset.mem_range.mpr (Nat.lt_succ_of_le hAddLeN)) hj'
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

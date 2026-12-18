@@ -113,7 +113,7 @@ theorem intermediateFieldInProof_27 (h : IntermediateFieldCharZeroCondition k L)
   fg_top_iff.2 (Algebra.EssFiniteType.comp k L M)
 theorem isTranscendenceBasisInProof_6 {τ : Type} {x : σ → L} {x' : τ → L} (h : IsTranscendenceBasis k x) (e : τ ≃ σ) (a : ∀ i, x' i = x (e i)) :
     IsTranscendenceBasis k x' := funext a ▸ (isTranscendenceBasis_equiv e).2 h
-theorem coneImpl {y : M} (t : Transcendental L y) (a : adjoin L {y} = ⊤) {u : σ → L} (h : IsTranscendenceBasis k u) :
+theorem isTranscendenceBasis_option {y : M} (t : Transcendental L y) (a : adjoin L {y} = ⊤) {u : σ → L} (h : IsTranscendenceBasis k u) :
     IntermediateFieldCharZeroCondition L M ∧ IsTranscendenceBasis k (Option.elim · y (algebraMap L M ∘ u)) := by
   have b : IsTranscendenceBasis L fun _ : Unit => y := (algebraicIndependent_unique_type_iff.2 t).isTranscendenceBasis_iff_isAlgebraic.2
     (isAlgebraic_adjoin_iff_top.1 ⟨fun x => isAlgebraic_algebraMap (⟨x, by rw [range_const, a]; trivial⟩ : adjoin L (range fun _ : Unit => y))⟩)
@@ -139,11 +139,11 @@ theorem elimEval_2 {X : M} {u : σ → M} {D : Option σ → Derivation k M M} (
     · rw [Matrix.updateCol_ne (by simp), Matrix.one_apply]
       exact h.dual a (some j)
 theorem idealMemAdjoin [CharZero k] (natDegreeBound : UpdateSubringCondition) {u : σ → L} {E : σ → Derivation k L L} (h : subringInProof_4 (k := k) u E) {O : ValuationSubring L} {i : σ} (d : IsTranscendenceBasisValuation k O u i)
-    (p : IooCarrierCondition O (u i)) {μ a : ℕ} (z : μ = 0) {G : Set L} (hG : ∀ g ∈ G, KillKillData k O → ¬ (∀ a, RelativeInequalityAt E O 1 a 1) → RelativeInequalityAt E O a (g * u i ^ (a - a ⌈/⌉ μ)) 1)
+    (p : IooCarrierCondition O (u i)) {μ a : ℕ} (z : μ = 0) {G : Set L} (hG : ∀ g ∈ G, KillKillData k O → ¬ (∀ a, BoundedByJacobianPow E O 1 a 1) → BoundedByJacobianPow E O a (g * u i ^ (a - a ⌈/⌉ μ)) 1)
     {g : L} (m : g ∈ span k G) : u i ^ a * g ∈ O := by
   obtain ⟨r, -, -, -, s, -⟩ := natDegreeBound k L h.fg σ O u i d
   have o := (Valuation.pos_iff O.valuation).2 p.1
-  have t : ∀ a g, RelativeInequalityAt E O a g 1 → O.valuation g ≤ 1 := fun a g ⟨v, b, c⟩ => by
+  have t : ∀ a g, BoundedByJacobianPow E O a g 1 → O.valuation g ≤ 1 := fun a g ⟨v, b, c⟩ => by
     have := p.2.2 _ ((s E h v).2 b)
     rw [map_mul, mul_le_iff_le_one_left o] at this
     exact c.trans (by rw [one_mul]; exact pow_le_one' this a)
@@ -235,11 +235,11 @@ theorem aMemIntermediateField (vEqZero : MatrixIsHomogeneousCondition) (pderivGt
       let w' := Sum.elim (algebraMap k S' ∘ s) (Sum.elim Empty.elim (algebraMap S' S' ∘ (Option.elim · X' (algebraMap S S' ∘ w))))
       subringInProof_4 (k := k) (Option.elim · (algebraMap L M (u i) * X) (algebraMap L M ∘ u)) D ∧ subringInProof_4 (k := k) (Option.elim · X' (algebraMap S S' ∘ w)) D' ∧
       subringInProof_4 (k := k₀) u' E' ∧ subringInProof_4 (k := k₀) w' Δ' ∧ IsTranscendenceBasisValuation k₀ O' u' (.inr (some i)) ∧ u' (.inr (some i)) = algebraMap L M (u i) ∧ (∀ j, rel φ' (u' j.1) (w' (ε' j))) ∧
-      ∀ U Θ, KillKillData k U → (∀ g, RelativeInequalityAt D U 1 g 1 → U.valuation g ≤ U.valuation Θ) → KillKillData k₀ U ∧ ∀ g, RelativeInequalityAt E' U 1 g 1 → U.valuation g ≤ U.valuation (algebraMap L M (u i) * Θ) := by
+      ∀ U Θ, KillKillData k U → (∀ g, BoundedByJacobianPow D U 1 g 1 → U.valuation g ≤ U.valuation Θ) → KillKillData k₀ U ∧ ∀ g, BoundedByJacobianPow E' U 1 g 1 → U.valuation g ≤ U.valuation (algebraMap L M (u i) * Θ) := by
   have q := aevalEqPolynomial_2 t a ((map_ne_zero _).1 p.1)
-  have c1 := coneImpl t a f.tb
-  have c2 := coneImpl q.1 q.2 f.tb
-  have c3Impl := coneImpl t' a' f'.tb
+  have c1 := isTranscendenceBasis_option t a f.tb
+  have c2 := isTranscendenceBasis_option q.1 q.2 f.tb
+  have c3Impl := isTranscendenceBasis_option t' a' f'.tb
   have g1 := intermediateFieldInProof_27 f.fg c1.1
   have continuousLinearMapInProof := intermediateFieldInProof_27 f'.fg c3Impl.1
   have b1Impl := isTranscendenceBasisInProof_6 (x' := Sum.elim (algebraMap k M ∘ s) (Option.elim · X (algebraMap L M ∘ u))) (hs.sumElim_comp c1.2) (Equiv.sumComm _ _) (by rintro (_ | _) <;> rfl)

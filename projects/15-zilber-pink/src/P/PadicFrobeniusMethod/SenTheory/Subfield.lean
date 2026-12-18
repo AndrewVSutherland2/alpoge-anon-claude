@@ -151,7 +151,7 @@ theorem linearIndependentMemSubmodule (finrankIdentity_2 : IsDomainIsDiscreteVal
     ⟨_, Ideal.subset_span ⟨⟨z c, z0 c w, j2Impl ⟨c, w⟩⟩, rfl⟩, (z2Impl c w).trans_eq (congrArg (fun y => u'.v.ν (s (y - _))) (hOutIdentity_2 c ⟨z c, z0 c w, j2Impl ⟨c, w⟩⟩).symm)⟩
   choose! d d1 d2 using this
   obtain ⟨Y, y1Impl, y2, hRLeY⟩ := evalIdentity_3 α (fun i => ⟨x i, (isUnitEqMul _).1 (Submodule.subset_span ⟨i, rfl⟩)⟩) (Subtype.ext x0) (fun c f q i =>
-    Subtype.ext (congrArg (fun z : e'.range => z.1) (Fintype.linearIndependent_iff.1 li (fun i => ⟨c i, r'.ge (subEqSubmoduleSystem finrankIdentity_2 fr h2 a h j
+    Subtype.ext (congrArg (fun z : e'.range => z.1) (Fintype.linearIndependent_iff.1 li (fun i => ⟨c i, r'.ge (mem_closure_of_mem_fieldClosure finrankIdentity_2 fr h2 a h j
       (isPrimitiveRootMvPolynomial j).pow_eq_one (c i).2.1 (j1Impl _ (c i).2.2 ((xMemSubfield_2 a h ∅ fun g v _ => congrArg Subtype.val
         (f i (⟨g, hH ▸ v⟩ : H))).exists.elim fun l w => le_iSup (subfieldInProof_13 e t) l (by simpa using w))))⟩)
       ((sum_congr rfl fun i _ => mul_comm _ _).trans ((map_sum S.subtype _ _).symm.trans (congrArg Subtype.val q))) i))) (fun y => by

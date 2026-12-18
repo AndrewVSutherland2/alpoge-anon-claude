@@ -49,10 +49,10 @@ theorem homogeneousComponentIsHomogeneousMem_2 (l : 1 ≤ N) (d : ElimCardValuat
         rw [smul_smul]; exact u.2 P a _ (mul_ne_zero t0 s0)) n k)) _ (div_ne_zero t0 s1)
   rwa [smul_smul, div_mul_cancel₀ _ s1] at this
 theorem cardIdentity_17 (σ : Type) [Fintype σ] : contDiffAtEqFderiv ℂ (σ → ℂ) = Fintype.card σ := (Fintype.card_congr (β := σ × Unit) (Equiv.refl _)).trans (by simp)
-theorem rangeEqTop (b : ContainsSpecialLinearImpl N) (c : r ≤ N) (d : ElimCardValuationSubringCondition N (· ∈ addSubgroupLam φ W)) (h : p ∈ insert (vanishingIdealMvPolynomial φ W) (vanishingIdealMvPolynomial φ W).minimalPrimes) :
+theorem rangeEqTop (b : IsLarge N) (c : r ≤ N) (d : ElimCardValuationSubringCondition N (· ∈ addSubgroupLam φ W)) (h : p ∈ insert (vanishingIdealMvPolynomial φ W) (vanishingIdealMvPolynomial φ W).minimalPrimes) :
     p = Ideal.span {f ∈ p | matrixInProof_9 (A 11 N) f} := by
   have : mulIdentity (sAImpl b) (contDiffAtEqFderiv ℂ (Fin r → ℂ)) 0 := ⟨((cardIdentity_17 _).trans (Fintype.card_fin r)).trans_le c⟩
-  have := ((ForAllDataInProof.colLeSpan Unit (Fin r) (A 2 N) (fun a => a.2 ∈ addSubgroupLam φ W) () (ValInvImpTheory.factorialBound b) (subgroupEquivEval (sAImpl b) _ 2) ((Fintype.card_fin r).le.trans (ValInvImpTheory.powIdentity_2 c))
+  have := ((ForAllDataInProof.colLeSpan Unit (Fin r) (A 2 N) (fun a => a.2 ∈ addSubgroupLam φ W) () (ValInvImpTheory.factorialBound b) (le_seq_of_le (sAImpl b) _ 2) ((Fintype.card_fin r).le.trans (ValInvImpTheory.powIdentity_2 c))
     (logDet.up (j := 2) ((logDet.subringLinearMap (s := sAImpl b) d).comp (Unit × (Fin r → ℂ)) Prod.snd _)).h).2 p h).2 (·.elim)
   rwa [ValInvImpTheory.addIdentity_4] at this
 variable {C : Set B → Prop} (cl : ∀ 𝒢, C (ZsImpl X φ 𝒢)) (zeroLocusGt : ∀ V, C V → ∃ 𝒢, V = ZsImpl X φ 𝒢)
@@ -80,7 +80,7 @@ theorem vanishingIdealEqIdeal (x : Z ⊆ X) (m : p ∈ (vanishingIdealMvPolynomi
   · exact (m.1.1.mem_or_mem ((Ideal.span_singleton_le_iff_mem _).1 h)).elim f2 g2
   · obtain ⟨q, q1Impl, q2Impl⟩ := m.1.1.inf_le'.1 h
     exact ((t q).1 q1Impl).1 (q2Impl.antisymm (m.2 ((t q).1 q1Impl).2.1 q2Impl))
-theorem aevalIdentitySepSubsetMem {G : Type} [Group G] [MulAction G B] {Λ : Subgroup G} {T j C' S S' K K'} (q : intermediateFieldInProof_8 Λ T j C C' S S' K K') (b : ContainsSpecialLinearImpl N) (c : r ≤ N)
+theorem aevalIdentitySepSubsetMem {G : Type} [Group G] [MulAction G B] {Λ : Subgroup G} {T j C' S S' K K'} (q : intermediateFieldInProof_8 Λ T j C C' S S' K K') (b : IsLarge N) (c : r ≤ N)
     (d : ElimCardValuationSubringCondition N (· ∈ addSubgroupLam φ X)) (h : ∀ P ∈ 𝒢, matrixInProof_9 N P) (i : rangeLeStar Λ (ZsImpl X φ 𝒢) ⊆ ZsImpl X φ 𝒢) (w : Maximal (fun Y => CoeffConstantZeroCondition C' Y ∧ Y ⊆ ZsImpl X φ 𝒢) W) :
     ElimCardValuationSubringCondition (A 11 N) (· ∈ addSubgroupLam φ W) := by
   obtain ⟨Y, a, rfl⟩ := q.aevalIdentity_5 w.1.1

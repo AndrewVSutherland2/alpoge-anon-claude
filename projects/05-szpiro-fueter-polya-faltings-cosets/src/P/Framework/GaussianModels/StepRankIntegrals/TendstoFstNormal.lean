@@ -77,7 +77,7 @@ private theorem GaussianSeedModel.bGt (m : GaussianSeedModel N) : ColumnFunction
   move s g hs := m.moveIdentity_31 s g hs.1
   context := m.boxCardIdentityGt
   raise := addEqCard_2 m.mass _ _
-theorem GaussianSeedModel.uniformMordellCountSharpIffRoot (m : GaussianSeedModel N) : GaussianFunctionalAxioms PartitionPath.IsNonnegativeFiltration (integratedColumnRank m.F) m.Δ where
+theorem GaussianSeedModel.gaussianFunctionalAxioms (m : GaussianSeedModel N) : GaussianFunctionalAxioms PartitionPath.IsNonnegativeFiltration (integratedColumnRank m.F) m.Δ where
   columnFunctionalAxioms := m.bGt
   primeDefectAxioms := m.primeDefectAxioms
   unit s i q hq _ _ := integralCongrAeOfForallEq_2 m.mass _ s i q hq

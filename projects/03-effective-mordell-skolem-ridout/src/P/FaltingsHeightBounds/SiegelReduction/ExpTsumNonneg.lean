@@ -267,7 +267,7 @@ private lemma normBoundInProof_26 {c : ℝ} (hc : 0 < c) {M : ℕ} (hM : 0 < M)
       _ = (M : ℝ) ^ g / 2 := by simp; ring
   linarith
 
-theorem expTsumNonneg : MatrixSiegelCondition_55 := by
+theorem expTsumNonneg : ThetaConstBoundsOnReduced := by
   intro g c hc
   set S := ∑' n : Fin g → ℤ, Real.exp (-(Real.pi * c ^ 2 / 4 * ∑ i, (n i : ℝ) ^ 2))
   have hS : 0 ≤ S := tsum_nonneg fun _ => (Real.exp_pos _).le

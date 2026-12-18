@@ -26,7 +26,7 @@ theorem gamAntitoneCondition_2 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok :
   obtain ⟨w, hsplit, complexInProof_8, hvalImpl⟩ :=
     RevMeasurableSetTheory.coneRevGtEncodeBound_3 S ι hφ hU hUI ok hX hc hfc hy hfy hgy
   have hcst := RevMeasurableSetTheory.matrixSubmonoidEnd S ι hφ hU hUI ok hξ hX hc hη complexInProof_8
-  have prodMulDistribHprod := submonoidEnd.addBound_8 η OnePoint.infty (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval w
+  have prodMulDistribHprod := submonoidEnd.addBound_8 η OnePoint.infty (powBoundFinsuppSingle hφ (X := X) r).down w
   rw [hη.hSubmonoidEndEqMatrix, ← hsplit, hcst] at prodMulDistribHprod
   linarith
 

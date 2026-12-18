@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.DatumProducts.MatrixSubmoduleCompletionCondition
 import P.MixedShimuraVarieties.CutOutByForms.SmoothHypersurfaces
-import P.MixedShimuraVarieties.DatumProducts.ProveClosedDistanceConstraints
+import P.MixedShimuraVarieties.DatumProducts.InvariantClosedIffProductFormClosed
 import P.MixedShimuraVarieties.CutOutByForms.DimSubfield
 import P.MixedShimuraVarieties.LieAlgebraLifts.Nonnegative
 import P.MixedShimuraVarieties.CutOutByForms.SubmoduleSubmoduleIdentity
@@ -36,7 +36,7 @@ theorem subIsSymm : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition (�
 theorem mvPolynomialLeValuationSubring (𝔩 : SiegelModularVarieties.Lie (g + r)) : OptimalSubvarieties.detNeAlgebraMap g ⊥ ≤ 𝔩 :=
   LieSubalgebra.lieSpan_le.2 (by rintro _ ⟨S, h, rfl⟩; simp [(Submodule.mem_bot ℚ).1 h])
 open AdelicGaloisAction.RangeIsAlgClosedCondition PureShimuraBounds.U in
-theorem arithmeticActionIdentity_134 (lv : F.CanonicalHeightsImpl) (D : Dt) : ∀ j (E : Dt) (e : Fin j × Fin D.n ≃ Fin E.n), MapBindKerTheory.submoduleInProof_12 e → ∀ δ : Fin j → memPts D.n,
+theorem arithmeticActionIdentity_134 (lv : F.MemCongruenceSubgroupIff) (D : Dt) : ∀ j (E : Dt) (e : Fin j × Fin D.n ≃ Fin E.n), MapBindKerTheory.submoduleInProof_12 e → ∀ δ : Fin j → memPts D.n,
     (∀ i, δ i ∈ D.subMembership 3) → ∃ η ∈ E.subMembership 3, ∀ p, arithmeticAction η (MapBindKerTheory.fromBlocksIdentity e p) = MapBindKerTheory.fromBlocksIdentity e fun i => arithmeticAction (δ i) (p i)
   | 0, _, e, _, _, _ => ⟨1, one_mem _, fun _ => funext fun k => (e.symm k).1.elim0⟩
   | j + 1, E', e', h', δ, m => by
@@ -48,7 +48,7 @@ theorem arithmeticActionIdentity_134 (lv : F.CanonicalHeightsImpl) (D : Dt) : �
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition)
 include a
 theorem arithmeticActionEqMatrix_4 : ∀ j (γ : Fin j → SiegelModularVarieties.submoduleAddSubmonoid (g + r)), (∀ i, OptimalSubvarieties.baseVarInProof (γ i)) → ∃ η : SiegelModularVarieties.submoduleAddSubmonoid (g * j + r * j), OptimalSubvarieties.baseVarInProof η ∧
-    ∀ p, (∀ i, p i ∈ OptimalSubvarieties.detEqUniv g r) → SiegelModularVarieties.arithmeticActionImpl η.1 (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j p) = OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j fun i => SiegelModularVarieties.arithmeticActionImpl (γ i).1 (p i)
+    ∀ p, (∀ i, p i ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) → SiegelModularVarieties.arithmeticActionImpl η.1 (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j p) = OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j fun i => SiegelModularVarieties.arithmeticActionImpl (γ i).1 (p i)
   | 0, _, _ => ⟨1, OptimalSubvarieties.baseVarInProof_2 (M := 1) a.l (one_mem _), fun _ _ => Matrix.ext fun i => i.elim0⟩
   | j + 1, γ, m => by
     obtain ⟨η, u, v⟩ := arithmeticActionEqMatrix_4 j (Fin.init γ) fun _ => m _

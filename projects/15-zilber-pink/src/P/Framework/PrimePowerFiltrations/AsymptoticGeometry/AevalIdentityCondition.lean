@@ -63,7 +63,7 @@ private theorem distBound_81 (N : Finset (OnePoint (ZMod p))) (z z' : OnePoint (
 
 private theorem memMapLeftInverseInvFun (N : Finset (OnePoint (ZMod p))) {z : OnePoint (ZMod p) → M.F}
     (s : OnePoint (ZMod p)) {n n' : M.F} (hn : ArithmeticProofFramework.L2Filtration.IsOpposite n n')
-    (hz : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData n n' (z v)) : ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData n n' (fibZMod p N z s) := by
+    (hz : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt n n' (z v)) : ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt n n' (fibZMod p N z s) := by
   refine (hn.iffStepAddComm).mp (onePointLab p _ _ _ hn fun v hvImpl => ?_)
   obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp hvImpl
   rw [Function.leftInverse_invFun (onePointEmbedding p).injective u]
@@ -71,7 +71,7 @@ private theorem memMapLeftInverseInvFun (N : Finset (OnePoint (ZMod p))) {z : On
 
 private theorem boxIdentity_13 (N : Finset (OnePoint (ZMod p))) {z : OnePoint (ZMod p) → M.F}
     (s : OnePoint (ZMod p)) {n n' : M.F} (hn : ArithmeticProofFramework.L2Filtration.IsOpposite n n')
-    (hz : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData n n' (z v)) (c : NNReal) :
+    (hz : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt n n' (z v)) (c : NNReal) :
     fibZMod p N (fun v => ArithmeticProofFramework.RadialMetricAction.box (z v) (c • n)) s =
       ArithmeticProofFramework.RadialMetricAction.box (fibZMod p N z s) (((N.card : NNReal) * c) • n) := by
   have h := sumIdentity_6 p (Finset.map (onePointEmbedding p) N) (fun v => z (Function.invFun (onePointEmbedding p) v))
@@ -114,17 +114,17 @@ private theorem boxIdentity_16 {B : WeightedProjectiveModel p M} {γ : ℝ → N
         (fibZMod p N y s) := by
   have hRev : ArithmeticProofFramework.L2Filtration.IsOpposite (OnePointMeasurableRealToNNRealTheory.V B γ) (OnePointMeasurableRealToNNRealTheory.V' B γ) :=
     zeroNeOneSub B hγ
-  have hValueNeZero_21 : ∀ v, ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData (OnePointMeasurableRealToNNRealTheory.V B γ) (OnePointMeasurableRealToNNRealTheory.V' B γ)
+  have hValueNeZero_21 : ∀ v, ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt (OnePointMeasurableRealToNNRealTheory.V B γ) (OnePointMeasurableRealToNNRealTheory.V' B γ)
       (OnePointMeasurableRealToNNRealTheory.setoidInProof B γ v) := fun v => (setoidInProof_7 B hγ hγ v).1
-  have hparImpl : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData (OnePointMeasurableRealToNNRealTheory.V B γ) (OnePointMeasurableRealToNNRealTheory.V' B γ) (y v) :=
+  have hparImpl : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt (OnePointMeasurableRealToNNRealTheory.V B γ) (OnePointMeasurableRealToNNRealTheory.V' B γ) (y v) :=
     fun v hvImpl => ElimInrCondition_2.setoidInProof_7 hγ (hy v hvImpl)
   have hlinImpl : ∀ (c : NNReal) v, c • OnePointMeasurableRealToNNRealTheory.natDegreeNeEval B γ v =
       ArithmeticProofFramework.RadialMetricAction.box (c • OnePointMeasurableRealToNNRealTheory.setoidInProof B γ v) ((c * (1 / 2)) • OnePointMeasurableRealToNNRealTheory.V B γ) := by
     intro c v
     rw [← (setoidIdentity_2 B hγ v).1, ArithmeticProofFramework.RadialMetricAction.boxIdentity, smul_smul]
-  have hz : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData (OnePointMeasurableRealToNNRealTheory.V B γ) (OnePointMeasurableRealToNNRealTheory.V' B γ)
+  have hz : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt (OnePointMeasurableRealToNNRealTheory.V B γ) (OnePointMeasurableRealToNNRealTheory.V' B γ)
       (ArithmeticProofFramework.RadialMetricAction.box (ω • OnePointMeasurableRealToNNRealTheory.setoidInProof B γ v) (y v)) :=
-    fun v hvImpl => ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData.box hRev ((hValueNeZero_21 v).smul ω) (hparImpl v hvImpl)
+    fun v hvImpl => ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt.box hRev ((hValueNeZero_21 v).smul ω) (hparImpl v hvImpl)
   have hlab : ∀ v ∈ N, ArithmeticProofFramework.RadialMetricAction.box (ω • OnePointMeasurableRealToNNRealTheory.natDegreeNeEval B γ v) (y v) =
       ArithmeticProofFramework.RadialMetricAction.box (ArithmeticProofFramework.RadialMetricAction.box (ω • OnePointMeasurableRealToNNRealTheory.setoidInProof B γ v) (y v))
         ((ω * (1 / 2)) • OnePointMeasurableRealToNNRealTheory.V B γ) := fun v hvImpl => by
@@ -144,7 +144,7 @@ private theorem boxIdentity_16 {B : WeightedProjectiveModel p M} {γ : ℝ → N
   have hA := (hValueNeZero_21 (existsMatrixTrace N ω s)).smul (onePointZMod_10 N ω)
   have hY := memMapLeftInverseInvFun N s hRev hparImpl
   rw [htriImpl, hlinImpl, ArithmeticProofFramework.RadialMetricAction.boxMidIdentityEq (_ • OnePointMeasurableRealToNNRealTheory.V B γ),
-    (ArithmeticProofFramework.RadialMetricAction.IdealIndRenameBindData.addIdentity_25 hRev hA _ _).1,
+    (ArithmeticProofFramework.RadialMetricAction.ConePairingsCancelAt.addIdentity_25 hRev hA _ _).1,
     ← elimHyEq hRev hA hY]
   have hle : onePointZMod_10 N ω ≤ (N.card : NNReal) * ω := by
     simpa [Finset.sum_const, nsmul_eq_mul] using sumBound_6 N fun _ => ω

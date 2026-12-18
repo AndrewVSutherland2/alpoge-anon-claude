@@ -9,8 +9,8 @@ public import P.LogMeasureWeights.LatticeResidueCounting.SqrtLog
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FalseEqTrueOfCompIffTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FalseEqTrueOfCompIffTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {Y : ℕ} {ζ : ℝ}
   (T : w.IdealPrimesAlgebraMapAbsNormEqData ω Y ζ)
@@ -126,4 +126,4 @@ theorem subfieldNeZero_3 (β : L ≃ₐ[ℚ] L) {S : ℝ} (hc1 : 100 ≤ w.algeb
     have e5 : w.algebraMapInProof ^ 4 * (w.cardInProof_8 Y * S⁻¹ ^ 200) = w.algebraMapInProof ^ 4 * S⁻¹ ^ 200 * w.cardInProof_8 Y := by ring
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FalseEqTrueOfCompIffTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FalseEqTrueOfCompIffTheory

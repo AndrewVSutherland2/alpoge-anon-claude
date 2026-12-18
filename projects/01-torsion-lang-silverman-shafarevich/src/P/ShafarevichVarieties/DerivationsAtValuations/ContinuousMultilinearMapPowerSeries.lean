@@ -112,7 +112,7 @@ theorem evalMemMul (n : ℕ) : ∀ e b a, S e b a → n.factorial * ‖M δ φ n
     simp only [add_one_mul, add_assoc, add_comm c, zero_mul, add_zero]
     ring
 
-theorem normLePow_68 (constantZeroImpl : 0 ≤ B) (r : 1 ≤ R) {x : A} (s : S 1 1 x) (n : ℕ) :
+theorem normLePow_68 (argumentInProof_141 : 0 ≤ B) (r : 1 ≤ R) {x : A} (s : S 1 1 x) (n : ℕ) :
     ‖M δ φ (n + 1) x‖ * (4 * (p * B * (c + 1) + 1) * R ^ (c + 1))⁻¹ ^ (n + 1) ≤ 1 / 2 / 2 / 2 ^ n := by
   have intermediateFieldFrame := one_pos.trans_le r
   have a : ∏ j ∈ Finset.range (n + 1), p * (B * (1 + j * c : ℕ)) ≤ (n + 1).factorial * (p * B * (c + 1) + 1) ^ (n + 1) := by

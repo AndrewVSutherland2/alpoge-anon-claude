@@ -37,14 +37,14 @@ private theorem placeOrderIdentity_4 (h : IsAbovePlace w' w'') {π : L'}
       placeOrder w' x * placeOrder w'' (algebraMap L' L'' π) := by
   rcases eq_or_ne x 0 with rfl | hx
   · simp [placeOrder]
-  have hValueNeZero : π ≠ 0 := by rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
+  have argumentInProof_428 : π ≠ 0 := by rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
   set k := placeOrder w' x with hk
   have hvx : w'.valuation L' x = WithZero.exp (-k) := by
     rw [hk, placeOrder, neg_neg, WithZero.exp_log (by simpa using hx)]
   have hu : w'.valuation L' (x * (π ^ k)⁻¹) = 1 := by
     rw [map_mul, map_inv₀, map_zpow₀, hπ, hvx, ← WithZero.exp_zsmul, smul_eq_mul, mul_neg_one,
       mul_inv_cancel₀ WithZero.exp_ne_zero]
-  have hx' : x = x * (π ^ k)⁻¹ * π ^ k := (inv_mul_cancel_right₀ (zpow_ne_zero k hValueNeZero) x).symm
+  have hx' : x = x * (π ^ k)⁻¹ * π ^ k := (inv_mul_cancel_right₀ (zpow_ne_zero k argumentInProof_428) x).symm
   have hvImpl : w''.valuation L'' (algebraMap L' L'' x) =
       w''.valuation L'' (algebraMap L' L'' π) ^ k := by
     conv_lhs => rw [hx']
@@ -54,14 +54,14 @@ private theorem placeOrderIdentity_4 (h : IsAbovePlace w' w'') {π : L'}
 private theorem placeOrderNeZero (h : IsAbovePlace w' w'') {π : L'}
     (hπ : w'.valuation L' π = WithZero.exp (-1)) :
     placeOrder w'' (algebraMap L' L'' π) ≠ 0 := by
-  have hValueNeZero : π ≠ 0 := by rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
-  have hv0Impl : w''.valuation L'' (algebraMap L' L'' π) ≠ 0 := by simpa using hValueNeZero
+  have argumentInProof_428 : π ≠ 0 := by rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
+  have hv0Impl : w''.valuation L'' (algebraMap L' L'' π) ≠ 0 := by simpa using argumentInProof_428
   have hlt : w''.valuation L'' (algebraMap L' L'' π) < 1 :=
     (h π).2 (by rw [hπ, ← WithZero.exp_zero]; exact WithZero.exp_lt_exp.2 (by norm_num))
   intro h0
-  have differentiableOnEqExp : WithZero.log (w''.valuation L'' (algebraMap L' L'' π)) = 0 := by
+  have argumentInProof_397 : WithZero.log (w''.valuation L'' (algebraMap L' L'' π)) = 0 := by
     simpa [placeOrder] using h0
-  rw [← WithZero.exp_log hv0Impl, differentiableOnEqExp, WithZero.exp_zero] at hlt
+  rw [← WithZero.exp_log hv0Impl, argumentInProof_397, WithZero.exp_zero] at hlt
   exact lt_irrefl _ hlt
 
 private theorem normalizedLogAbsEqPlaceOrder {L : Type} [Field L] [NumberField L] [Algebra L L']

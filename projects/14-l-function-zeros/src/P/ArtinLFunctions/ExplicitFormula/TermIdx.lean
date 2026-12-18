@@ -55,7 +55,7 @@ theorem logLePow_99 {x : ℝ} (hx : 1 ≤ x) :
   have hx0 : 0 < x := by linarith
   have hs : √x * √x = x := Real.mul_self_sqrt hx0.le
   have hs0 : 0 < √x := Real.sqrt_pos.mpr hx0
-  have differentiableOnEqExp : Real.log (2 + x) ≤ 4 * √x := by
+  have argumentInProof_397 : Real.log (2 + x) ≤ 4 * √x := by
     have h := Real.log_le_rpow_div (x := 2 + x) (by linarith) (by norm_num : (0 : ℝ) < 1 / 2)
     rw [show (1 / 2 : ℝ) = 1 / (2 : ℝ) by norm_num, ← Real.sqrt_eq_rpow] at h
     have h2 : √(2 + x) ≤ 2 * √x := by
@@ -67,7 +67,7 @@ theorem logLePow_99 {x : ℝ} (hx : 1 ≤ x) :
     rw [Real.rpow_neg hx0.le, show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hx0,
       Real.rpow_one, ← Real.sqrt_eq_rpow]
   calc 2 / (1 + (x - 1) ^ 2) * Real.log (2 + x) ≤ 2 / (1 + (x - 1) ^ 2) * (4 * √x) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
     _ ≤ 40 / (x * √x) := by
         rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
         have he : 2 * (4 * √x) * (x * √x) = 8 * x * (√x * √x) := by ring

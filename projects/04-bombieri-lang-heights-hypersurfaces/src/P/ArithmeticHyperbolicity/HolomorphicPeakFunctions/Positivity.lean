@@ -44,7 +44,7 @@ structure SpaceMvPolynomialIsCoveringMapOnData.IsHomogeneousEvalCondition (U : S
 
 def PositivityImpl : Prop := ∀ (n d : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (y : X → Space (d + 2))
   (κ : X → ℝ) (b : Fin (n + 1) → Fin (d + 2)), U.IsConnectedCondition → IsOpen U.Ω → U.ContinuousInjectiveCondition y →
-    U.Indep (fun i x => y x (b i)) 1 → U.IsHomogeneousEvalCondition y κ → ∀ ε > (0 : ℝ), U.EffectiveFormImpl (κ - maxLeRange y + ε • U.α)
+    U.Indep (fun i x => y x (b i)) 1 → U.IsHomogeneousEvalCondition y κ → ∀ ε > (0 : ℝ), U.IsEffective (κ - maxLeRange y + ε • U.α)
 
 structure DualDualConditionExpansionData : Prop where
   fderivInProof : Hyperbolic.SpaceContDiffAtCondition

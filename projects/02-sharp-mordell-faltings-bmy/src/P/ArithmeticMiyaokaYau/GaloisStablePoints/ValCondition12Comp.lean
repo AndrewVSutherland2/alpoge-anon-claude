@@ -21,14 +21,14 @@ theorem comp {F : Type} [Field F] [Algebra F AlgebraicClosureCarrier] {s r r' : 
 theorem polynomialIdentity_2 (hC : PluricanonicalDegree.ArithmeticRelativeFormCarrier) (d s : ℕ) (ε : ℝ) (x y : ℕ → ℕ) (valuationBound : Monotone x)
     (hD : ∀ (n : ℕ) (A : Finset (MvPolynomial (Fin s) ℤ)), (∀ p ∈ A, primrecInProof_2 p ≤ x n) →
       ∃ Z : ∀ n, Finset (MvPolynomial (Fin n) ℤ), (∀ n, 0 ∉ Z n) ∧ (∀ k, ∀ p ∈ Z k, primrecInProof_2 p ≤ y n) ∧
-        NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b →
+        NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b →
           ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), SubringOrderExponentTestData b u A Z ∧ ZModInfFinAbsoluteValueData F b u (ε * (ht b + 1)))
     (hV : ∀ (k : ℕ) (q : MvPolynomial (Fin k) ℤ), q ≠ 0 → ∃ Y : Finset (MvPolynomial (Fin k) ℤ),
       (∀ n, primrecInProof_2 q ≤ y n → ∀ q' ∈ Y, primrecInProof_2 q' ≤ x (n + 1)) ∧
         ∀ b : Fin k → AlgebraicClosureCarrier, aeval b q = 0 → ∃ q' ∈ Y, aeval b q' = 0 ∧ evalLeUniv b q' ≠ 0) (k : ℕ) : ∀ n, n + k = s →
     ∀ Q : Finset (Fin n → MvPolynomial (Fin s) ℤ), (∀ p ∈ Q, ∀ j, primrecInProof_2 (p j) ≤ x n) →
       ∃ P : Finset (Σ n, Fin n → MvPolynomial (Fin s) ℤ), (∀ p ∈ P, ∀ j, primrecInProof_2 (p.2 j) ≤ x s) ∧
-      NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b → ∀ p ∈ Q, (∀ j, aeval b (p j) = 0) →
+      NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b → ∀ p ∈ Q, (∀ j, aeval b (p j) = 0) →
         LinearIndependent AlgebraicClosureCarrier (fun j => evalLeUniv b (p j)) →
         ∃ p ∈ P, ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), IndexMatrixCondition p.2 b u ∧ ZModInfFinAbsoluteValueData F b u (ε * (ht b + 1)) := by
   have im : ∀ n ≤ s, ∀ Q : Finset (Fin n → MvPolynomial (Fin s) ℤ), (∀ p ∈ Q, ∀ j, primrecInProof_2 (p j) ≤ x n) →

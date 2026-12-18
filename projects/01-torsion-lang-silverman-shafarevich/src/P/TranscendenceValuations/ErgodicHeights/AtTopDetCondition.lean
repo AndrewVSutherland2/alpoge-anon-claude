@@ -12,7 +12,7 @@ def MvPolynomialIsHomogeneousCondition_96 : Prop := ∀ N d (f : MvPolynomialIsH
   (∃ (e : ℕ) (Q : MvPolynomial (Fin (N + 1)) ℂ), Q.IsHomogeneous e ∧ aeval x Q = 0 ∧ Q ≠ 0) → f.DimCondition_9 Y
 def IsSaturatedCondition_2 : Prop := SubringSubmoduleCondition_2 fun f _ W _ => f.FamIsAlgebraicCondition → IsSaturatedIdealCondition (⊥ : W.F) ⊤
 def IsSaturatedCondition_3 : Prop := SubringSubmoduleCondition_2 fun f _ W _ => f.MvPolynomialIsHomogeneousCondition_68 → SubalgebraInsertCondition_2 (⊥ : W.F) ⊤
-def IsSaturatedCondition : Prop := SubringSubmoduleCondition_2 fun _ _ W O => ¬ IsSaturatedImpl O (⊥ : W.F) ⊤
+def IsSaturatedCondition : Prop := SubringSubmoduleCondition_2 fun _ _ W O => ¬ SameCenterCodim O (⊥ : W.F) ⊤
 def AtTopDetCondition : Prop := ∀ (A : ErgodicHeights.A.NumberFieldFinrankCondition_4) N d (f : MvPolynomialIsHomogeneousAlgebraic ℂ N d) Y, 2 ≤ d → IrredInlCondition Y → MvPolynomialEvalCondition_8 f.cardLeFinrank Y → ErgodicHeights.A.DistBoundValuationSubringCondition A f Y
 
 theorem monicEqAlgebraMap (m : IsSaturatedInjectiveIdentity) (ex : A.NumberFieldHeightCondition) (wl : A.DynamicalSettingAevalCondition) (wo : A.DynamicalSettingSubmoduleCondition) (tr : MvPolynomialIsHomogeneousCondition_96) (valuationBound : IsSaturatedCondition_2) (zMod_10 : IsSaturatedCondition_3) (st : IsSaturatedCondition) (smImpl : AtTopDetCondition) : DimDimConditionCondition := by

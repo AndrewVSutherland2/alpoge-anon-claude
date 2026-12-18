@@ -25,7 +25,7 @@ theorem existsSubMembership_4 (lo : mvPolynomialInProof_2.IsCompactSpanBoundCond
   rw [ev, norm_mul, pow_add, pow_one, mul_left_comm] at w
   rw [mul_left_comm, mul_left_comm ε]
   exact w.trans (mul_le_mul_of_nonneg_right (norm_le_pi_norm _ c) (norm_nonneg _))
-theorem arithmeticActionIdentity_3 (lv : F.CanonicalHeightsImpl) (m0 : modelInProof_2) {P : ExpSymYData E} (h : ∀ M σ z z' w, 0 < M → 3 ∣ M → P.SrcTgtCoreConditionToRData σ z z' w →
+theorem arithmeticActionIdentity_3 (lv : F.MemCongruenceSubgroupIff) (m0 : modelInProof_2) {P : ExpSymYData E} (h : ∀ M σ z z' w, 0 < M → 3 ∣ M → P.SrcTgtCoreConditionToRData σ z z' w →
     ∃ R : MatrixMvPolynomialCondition E.n ℝ → MatrixMvPolynomialCondition E.n ℝ → Prop, (∀ x' ∈ E.X, ∃ x, R x x' ∧ P.CoreConditionGeneralPosition σ w M x x') ∧
     ∀ W, submoduleResidueField E M W → ∀ x ∈ E.X, x ∉ W → ∃ f : MatrixMvPolynomialCondition E.n ℝ → ℂ, ∃ f' ∈ E.castGtDet, f x ≠ 0 ∧ (∀ a ∈ W, f a = 0) ∧
       ∀ a a', R a a' → (f a = 0 ↔ f' a' = 0)) : EvalDistinctExpSymCondition P := fun M σ z z' w m1 maxLeMaxRightMap mk W cl => by
@@ -53,7 +53,7 @@ theorem prodMembership_16 (h : ∀ i, (fun y => θ y i) ∈ D.castGtDet) (A : Ma
     (fun y => ∏ l, (A *ᵥ θ y) (I l)) ∈ D.castGtDet :=
   prodDistinct (R := minpolyIdentity D) fun _ _ => sumIdentity_5 fun i _ => mul_mem (minpolyIdentityMembership _) (h i)
 
-theorem psImpl (lv : F.CanonicalHeightsImpl) (lo : mvPolynomialInProof_2.IsCompactSpanBoundCondition) (pd : divisorsImageImage) (lp : SubMembershipMemPtsCondition) (pm : submonoidInProof_3) (m0 : modelInProof_2) (wz : SubgroupSubmoduleCondition_2) (wp : SubgroupZModCondition_3) (equivPerm : SubgroupMemPtsCondition_2) : submoduleInProof_10 :=
+theorem psImpl (lv : F.MemCongruenceSubgroupIff) (lo : mvPolynomialInProof_2.IsCompactSpanBoundCondition) (pd : divisorsImageImage) (lp : SubMembershipMemPtsCondition) (pm : submonoidInProof_3) (m0 : modelInProof_2) (wz : SubgroupSubmoduleCondition_2) (wp : SubgroupZModCondition_3) (equivPerm : SubgroupMemPtsCondition_2) : submoduleInProof_10 :=
     fun g D' ρ π s T t D C => by
   obtain ⟨E, e, p⟩ := pd D D'
   obtain ⟨P, hP⟩ := pm D D' E e p (linExpSym C) T

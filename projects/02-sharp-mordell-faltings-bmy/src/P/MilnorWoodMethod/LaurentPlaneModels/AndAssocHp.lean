@@ -9,7 +9,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem andAssocHp : ModelConditionCondition_11 := by
   intro hL hP hE hF hD hG B γ k d φ f u D β hB hk hφ hf he hN hdis

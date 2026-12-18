@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 set_option autoImplicit false
 
 namespace ProjectiveVarieties.G.TlAdjoinLeSubfieldTheory

@@ -200,7 +200,7 @@ private lemma fderivIdentity_104 {c d : (Fin g → ℂ) → ℂ} {w : Fin g → 
   field_simp
   ring
 
-theorem maxNeZero : MatrixSiegelCondition_90 := by
+theorem maxNeZero : DerivThetaRatioIsPolynomial := by
   intro g
   obtain ⟨N₀, hN₀⟩ := arithmeticAbelianHeights_111 g
   refine ⟨max N₀ 1, by omega, fun M hM hdvd τ hτ b c k => ?_⟩

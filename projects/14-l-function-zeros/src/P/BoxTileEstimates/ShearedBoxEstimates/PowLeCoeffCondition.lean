@@ -33,7 +33,7 @@ private theorem logBound_240 {G e N S : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 
   have hSe : 1 ≤ 2 * S / e := by
     rw [le_div_iff₀ he, hS]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * S / e) := Real.log_nonneg hSe
-  have differentiableOnEqExp : Real.log (2 * S / e) ≤ 8 * G ^ 2 * K := by
+  have argumentInProof_397 : Real.log (2 * S / e) ≤ 8 * G ^ 2 * K := by
     refine (Real.log_le_sub_one_of_pos (by linarith)).trans ?_
     rw [div_eq_mul_inv, ← hK]
     nlinarith
@@ -87,11 +87,11 @@ theorem powLeCoeffCondition (hS : NeZeroMeasurableConditionCondition) (c₁ : �
   have he : 0 < sc.e := sc.valuePos
   have he1 : sc.e ≤ 1 := sc.addLeLog.trans (by rw [div_le_one (by linarith)]; linarith)
   intro X hX
-  have hXs : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (X o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
-  have hHyx_2 : ∀ α, IsUniformLocal fun o => e.mvPolynomialDvdAeval u (X o) α := fun α =>
-    volumeIco (X := fun α o => e.mvPolynomialDvdAeval u (X o) α) hXs α
+  have hXs : IsUniformLocal fun o => e.boxShearEquiv u (X o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
+  have hHyx_2 : ∀ α, IsUniformLocal fun o => e.boxShearEquiv u (X o) α := fun α =>
+    volumeIco (X := fun α o => e.boxShearEquiv u (X o) α) hXs α
   obtain ⟨hLamMembership, -⟩ := w.spanGtDist Finset.univ (N := submoduleInProof_35) (by rw [hNBound_4, Finset.card_univ]; omega)
-    (by rw [hNBound_4]; omega) (fun α => (J α).Y fun o => e.mvPolynomialDvdAeval u (X o) α) (fun _ => 1) sc.ω
+    (by rw [hNBound_4]; omega) (fun α => (J α).Y fun o => e.boxShearEquiv u (X o) α) (fun _ => 1) sc.ω
     (fun α _ => (J α).mean _ (hHyx_2 α)) (fun α _ => (J α).approx _ (hHyx_2 α)) (fun _ _ => le_rfl)
     (by linarith) (by linarith) he he1 one_pos rfl
     ((logBound_240 (by linarith) he he1 hSubmoduleEqOneLeIffNeZero (by linarith) rfl).trans sc.hPowBound)
@@ -112,11 +112,11 @@ theorem powLeCoeffCondition (hS : NeZeroMeasurableConditionCondition) (c₁ : �
     have qIdentity : sc.e ≤ (sc.T ^ (c₁ + 2))⁻¹ := by
       refine hR.1.1.trans (inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof ?_))
       exact le_trans (le_max_right _ _) hc
-    have memComplSingletonIff : 20 * (submoduleInProof_35 : ℝ) ≤ sc.T ^ 2 := by nlinarith
+    have argumentInProof_436 : 20 * (submoduleInProof_35 : ℝ) ≤ sc.T ^ 2 := by nlinarith
     have hsplit : (sc.T ^ (c₁ +    2))⁻¹ * sc.T ^ 2 = (sc.T ^ c₁)⁻¹ := by
       rw [pow_add, mul_inv, mul_assoc, inv_mul_cancel₀ (by positivity), mul_one]
     calc 20 * (submoduleInProof_35 : ℝ) * sc.e ≤ sc.T ^ 2 * (sc.T ^ (c₁ + 2))⁻¹ :=
-          mul_le_mul memComplSingletonIff qIdentity he.le (by positivity)
+          mul_le_mul argumentInProof_436 qIdentity he.le (by positivity)
       _ = (sc.T ^ c₁)⁻¹ := by rw   [mul_comm, hsplit]
 
 end ArtinLSeries.BoxTileEstimates.RevMeasureTheoryTheory

@@ -31,7 +31,7 @@ private theorem xLeSqrt_7 {X r D δ : ℝ} (hX : 0 ≤ X) (hr : 0 ≤ r) (hδ : 
   · nlinarith [pow_le_pow_left₀ (sub_nonneg.2 hc) hD 2, mul_nonneg (mul_nonneg hs0 hr) hδ]
   · nlinarith [mul_nonneg (sub_nonneg.2 hs1) hr, sq_nonneg D]
 
-private theorem powEqDist_2 {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (y : A.M.F) :
+private theorem powEqDist_2 {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (y : A.M.F) :
     radius (y ⊞₂ g • y).shiftByNegFirstMoment ^ 2 = 4 * radius y.shiftByNegFirstMoment ^ 2 - dist y (g • y) ^ 2 := by
   have hENNRealGt : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.mass
   have sqrtLog_7 : radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment := CastRingHomSeparableCondition.isometryDistEqEq_3 g y
@@ -50,19 +50,19 @@ theorem subgroupEquiv_16 (hR : SubalgebraDifferentiableOnCondition.DistCondition
   obtain ⟨-, -, -, hT, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, transferInProof_4, -⟩ := hR
   intro A d n S I y e m finrankLog_3 ⟨B₁, hB₁, valuationAlgebraMap_5⟩ he hAddLeFoldl
-  have hSubmoduleEqBy_5 : ∀ g : subgroupEquiv, S.NumberFieldLogHeightCondition_3 (g • y) := fun g => by
+  have hSubmoduleEqBy_5 : ∀ g : mixedRenamingGroup, S.NumberFieldLogHeightCondition_3 (g • y) := fun g => by
     obtain ⟨onePointData, hInt, hD⟩ := finrankLog_3
     obtain ⟨h₁, h₂, h₃⟩ := transferInProof_4 d y S.dimCondition g onePointData hInt
     exact ⟨h₁, h₂, h₃.le.trans hD⟩
   have htrImpl : 0 ≤ S.dimCondition_2 := Real.sqrt_nonneg _
-  have hred (P : Nat.Primes) (k : subgroupEquiv) : A.reduceFiltration P (k • y) = k • A.reduceFiltration P y := A.resIdentity_5 P k y
+  have hred (P : Nat.Primes) (k : mixedRenamingGroup) : A.reduceFiltration P (k • y) = k • A.reduceFiltration P y := A.resIdentity_5 P k y
   have hcard (B B' : Finset Nat.Primes) (h : (B.card : ℝ) ≤ m) (h' : (B'.card : ℝ) ≤ S.rootAck_2) :
       ((B ∪ B').card : ℝ) ≤ m + S.rootAck_2 := by
     have : ((B ∪ B').card : ℝ) ≤ B.card + B'.card := by exact_mod_cast Finset.card_union_le B B'
     linarith
   obtain ⟨N₀, hN₀⟩ := existsSupMono S.idealNeZero (fun P J => P ∉ B₁ → ∃ (Γ : Type) (E : MixedSampleSpace → Γ)
       (w : (A.res P).M.F), DependsOn E ((I ∪ J : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) ∧
-        Indep E (ResidueGeometry.submoduleSize I) ∧ (∀ h : subgroupEquiv, moveVar h E = E → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e)
+        Indep E (ResidueGeometry.submoduleSize I) ∧ (∀ h : mixedRenamingGroup, moveVar h E = E → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e)
     (fun P J J' hJImpl hq hP => by
       obtain ⟨Γ, E, w, hE, hw⟩ := hq hP
       exact ⟨Γ, E, w, hE.mono (Finset.coe_subset.2 (Finset.union_subset_union_right hJImpl)), hw⟩)
@@ -119,12 +119,12 @@ theorem subgroupEquiv_16 (hR : SubalgebraDifferentiableOnCondition.DistCondition
   refine ⟨Γ × Γ, ResidueGeometry.pairVariables (moveVar g E) E, w ⊞₂ g • w, (hSubmoduleDependsOn primesInProof_23 overIndep_2).2, fun h hh => ?_, ?_⟩
   · have hgEImpl : moveVar h (moveVar g E) = moveVar g E := congrArg (fun F ω => (F ω).1) hh
     have hw : h • w = w := hfix h (congrArg (fun F ω => (F ω).2) hh)
-    have hEvalEqZero : h • g • w = g • w := by
+    have argumentInProof_411 : h • g • w = g • w := by
       have hc := hfix (g⁻¹ * h * g) <| by
         change moveVar g⁻¹ (moveVar h (moveVar g E)) = E
         rw [hgEImpl]; exact funext fun ω => congrArg E (g.1.symm_apply_apply ω)
       rwa [mul_smul, mul_smul, inv_smul_eq_iff] at hc
-    exact (GaussianGeometry.subgroupEquivNatAbsEq_2 (A.res Q) h w (g • w)).trans (congrArg₂ (· ⊞₂ ·) hw hEvalEqZero)
+    exact (GaussianGeometry.subgroupEquivNatAbsEq_2 (A.res Q) h w (g • w)).trans (congrArg₂ (· ⊞₂ ·) hw argumentInProof_411)
   · have := RadialMetricAction.distBound (A.reduceFiltration Q y) (g • A.reduceFiltration Q y) w (g • w)
     have := dist_smul g (A.reduceFiltration Q y) w
     linarith [dist_triangle (A.reduceFiltration Q (y ⊞₂ g • y)) (A.reduceFiltration Q y ⊞₂ g • A.reduceFiltration Q y) (w ⊞₂ g • w)]

@@ -54,7 +54,7 @@ theorem idealMembership {B₁ B₀ R : ℝ} (c₁ c : ℕ) (h1 : 1 ≤ B₁) (hR
       (by positivity)) 2
     nlinarith
 
-theorem ackBound {v C B₂ R s : ℝ} {M : ℝ≥0} {I : ℝ≥0∞} {p c : ℕ} (v0 : 0 ≤ v) (constantZeroImpl : 0 < B₂) (hR : 1 ≤ R)
+theorem ackBound {v C B₂ R s : ℝ} {M : ℝ≥0} {I : ℝ≥0∞} {p c : ℕ} (v0 : 0 ≤ v) (argumentInProof_141 : 0 < B₂) (hR : 1 ≤ R)
     (h1 : ENNReal.ofReal (v * (B₂ * R ^ c)⁻¹ ^ (2 * p)) ≤ ENNReal.ofReal C * I)
     (h2 : I * ENNReal.ofReal ((R / 2) ^ (c * (2 * p) + 2)) ≤ M) (h3 : s ≤ (1 + p) * R ^ 2) :
     v * s ≤ (1 + p) * (|C| * M * B₂ ^ (2 * p) * 2 ^ (c * (2 * p) + 2)) := by

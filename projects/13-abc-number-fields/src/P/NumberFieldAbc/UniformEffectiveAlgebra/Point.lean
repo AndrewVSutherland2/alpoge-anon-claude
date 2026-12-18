@@ -66,9 +66,9 @@ end NumberFieldPolynomialCondition_3
 
 open NumberFieldPolynomialCondition_3 in
 theorem aevalElim_4 : NumberFieldPolynomialCondition_3 := by
-  intro s F K _ _ _ W ϑ t hW ht hEvalDerivationEqZero
+  intro s F K _ _ _ W ϑ t hW ht argumentInProof_410
   set φ := aeval (R := F) (fun o : Option (Fin s) => o.elim ϑ t) with hφ
-  obtain ⟨V₀, hToRingHom, hDvdOfMulRightDvdIdentity, locInl⟩ := irreducibleEqZero_2 φ.toRingHom hW hEvalDerivationEqZero
+  obtain ⟨V₀, hToRingHom, hDvdOfMulRightDvdIdentity, locInl⟩ := irreducibleEqZero_2 φ.toRingHom hW argumentInProof_410
   obtain ⟨α, hα⟩ := MvPolynomial.ne_zero_iff.1 hToRingHom.ne_zero
   set V := C (V₀.coeff α)⁻¹ * V₀ with hVdef
   have hunit : IsUnit (C (V₀.coeff α)⁻¹ : MvPolynomial (Option (Fin s)) F) :=
@@ -295,7 +295,7 @@ theorem hliftHcomp : NumberFieldMvPolynomialCondition_25 := by
   classical
   have hcomp : (PrimeWittVectorCondition.pointInProof_4 F).val ∘ c = c :=
       funext fun k => PrimeWittVectorCondition.pointEqF (c k)
-  obtain ⟨K, kappa3Impl, hHconstHcoord, x', z, hloc, hconst, hcoord, hzeroImpl, hind, -⟩ :=
+  obtain ⟨K, argumentInProof_148, hHconstHcoord, x', z, hloc, hconst, hcoord, hzeroImpl, hind, -⟩ :=
     hlift F F γ ι (PrimeWittVectorCondition.pointInProof_4 F) c (Finset.univ.map e) ρ x (fun _ => Subring.mem_top _)
       (PrimeWittVectorCondition.subfieldEqTop_2 F) (by rwa [hcomp])
   have hconst' : ∀ f : F, algebraMap F K f ∈ z.A ∧ z.val (algebraMap F K f) = f := fun f => by
@@ -306,7 +306,7 @@ theorem hliftHcomp : NumberFieldMvPolynomialCondition_25 := by
   have linearIndependentInProof_55 := hind.comp g fun a b hab => e.injective (congrArg Subtype.val hab)
   have hfunImpl : (fun t : Finset.univ.map e => x' t) ∘ g = x' ∘ e := rfl
   rw [hfunImpl] at linearIndependentInProof_55
-  exact ⟨K, kappa3Impl, hHconstHcoord, x', z, hloc, hconst', hcoord, hetale, linearIndependentInProof_55⟩
+  exact ⟨K, argumentInProof_148, hHconstHcoord, x', z, hloc, hconst', hcoord, hetale, linearIndependentInProof_55⟩
 
 end Arithmetic.Variants.Toolkit.UniformEffectiveAlgebra
 

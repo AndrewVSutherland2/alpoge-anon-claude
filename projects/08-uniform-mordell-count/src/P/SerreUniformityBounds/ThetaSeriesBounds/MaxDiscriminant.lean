@@ -31,7 +31,7 @@ private lemma expLeEtaQ (z : ℍ) (hr : Real.exp (-2 * π * z.im) ≤ 1 / 2) :
   have hNeInProof : ∀ n, (1 - eta_q n (z : ℂ)) ≠ 0 := fun n => one_sub_eta_q_ne_zero n z.2
   have hsum : Summable fun n => ‖eta_q n (z : ℂ)‖ := by
     simpa using summable_eta_q z
-  have differentiableOnEqExp : Summable fun n => Complex.log (1 - eta_q n (z : ℂ)) := by
+  have argumentInProof_397 : Summable fun n => Complex.log (1 - eta_q n (z : ℂ)) := by
     simpa [sub_eq_add_neg] using Complex.summable_log_one_add_of_summable hsum.of_norm.neg
   have hbound : ∀ n, ‖Complex.log (1 - eta_q n (z : ℂ))‖ ≤ 3 / 2 * r ^ (n + 1) := by
     intro n
@@ -57,7 +57,7 @@ private lemma expLeEtaQ (z : ℍ) (hr : Real.exp (-2 * π * z.im) ≤ 1 / 2) :
         have h1 : 0 < 1 - r := by linarith
         rw [← div_eq_mul_inv, div_le_iff₀ h1]
         nlinarith
-  rw [← Complex.cexp_tsum_eq_tprod hNeInProof differentiableOnEqExp, Complex.norm_exp]
+  rw [← Complex.cexp_tsum_eq_tprod hNeInProof argumentInProof_397, Complex.norm_exp]
   have hreImpl := Complex.abs_re_le_norm (∑' n, Complex.log (1 - eta_q n (z : ℂ)))
   constructor
   · exact Real.exp_le_exp.mpr (by rw [abs_le] at hreImpl; linarith [hreImpl.1])
@@ -340,11 +340,11 @@ theorem maxDiscriminant : PrimeZModCondition_47 := by
           rw [div_le_iff₀ (by linarith)]
           exact hlowImpl
       _ ≤ _ := hR
-  have differentiableOnEqExp := Real.log_le_log hpos hB
+  have argumentInProof_397 := Real.log_le_log hpos hB
   rw [Real.log_div (Real.exp_pos _).ne' (by positivity), Real.log_mul (by positivity)
-    (by positivity), Real.log_pow, Real.log_exp] at differentiableOnEqExp
+    (by positivity), Real.log_pow, Real.log_exp] at argumentInProof_397
   have hlpImpl : 0 ≤ Real.log p := Real.log_nonneg hp1
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   linarith
 
 end Corollaries

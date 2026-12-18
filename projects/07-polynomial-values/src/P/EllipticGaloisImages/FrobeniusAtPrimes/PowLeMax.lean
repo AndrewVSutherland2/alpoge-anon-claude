@@ -85,14 +85,14 @@ theorem powLeMax_7 (d D : ℕ) (h : ℝ) (p l : ℕ) (hd : 1 ≤ d) (hD : 1 ≤ 
   have hMulLeMulLeftIdentity : (1 / 4 : ℝ) < X := by have := logStrictBound_15 p hp; rw [hX]; linarith
   have hd' : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have hLBound : (5 : ℝ) ≤ l := by exact_mod_cast hl
-  have differentiableOnEqExp : 1 < log (l : ℝ) := by
+  have argumentInProof_397 : 1 < log (l : ℝ) := by
     rw [Real.lt_log_iff_exp_lt (by linarith)]
     linarith [Real.exp_one_lt_d9]
   have hK0 : (0 : ℝ) ≤ (⌊y⌋₊ : ℝ) := Nat.cast_nonneg _
   have hK : (⌊y⌋₊ : ℝ) ≤ 10 ^ 34 * d * X :=
-    le_trans (le_mul_of_one_le_right hK0 differentiableOnEqExp.le) hSphereMembership
+    le_trans (le_mul_of_one_le_right hK0 argumentInProof_397.le) hSphereMembership
   have hIsIntegralIdentity : y < (⌊y⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one y
-  have hAlgebraMapNeZero : (0 : ℝ) < 3 * l := by linarith
+  have argumentInProof_405 : (0 : ℝ) < 3 * l := by linarith
   have hyeq : (p : ℝ) ^ (1 / 4 : ℝ) = 3 * l * y := by
     rw [hy]
     field_simp
@@ -100,7 +100,7 @@ theorem powLeMax_7 (d D : ℕ) (h : ℝ) (p l : ℕ) (hd : 1 ≤ d) (hD : 1 ≤ 
   have cardInProof_132 : (1 : ℝ) ≤ 4 * (d * X) := by nlinarith
   have h1 : (p : ℝ) ^ (1 / 4 : ℝ) < 3 * l * (10 ^ 34 * d * X + 1) := by
     rw [hyeq]
-    exact mul_lt_mul_of_pos_left (by linarith) hAlgebraMapNeZero
+    exact mul_lt_mul_of_pos_left (by linarith) argumentInProof_405
   have h2 : 3 * (l : ℝ) * (10 ^ 34 * d * X + 1) ≤ 3 * B * (10 ^ 34 * d * X + 1) :=
     mul_le_mul_of_nonneg_right (by linarith) (by nlinarith)
   have h3 : 3 * B * (10 ^ 34 * d * X + 1) ≤ 3 * B * ((10 ^ 34 + 4) * (d * X)) :=

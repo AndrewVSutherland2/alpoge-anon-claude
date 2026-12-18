@@ -79,7 +79,7 @@ theorem univIff_6 {κ Γ : Type} [Fintype κ] {E : κ → MixedSampleSpace → �
     exact H n ⟨k, hk⟩
 
 theorem setoidIffSetoid {Γ : Type} {E : MixedSampleSpace → Γ} {J : Finset MixedAlphabetIndex}
-    (h : ∀ ω ω', E ω = E ω' ↔ ∀ n ∈ J, ω n = ω' n) : (FamElimInrDepNilData.cardLeMul J).Is E := by
+    (h : ∀ ω ω', E ω = E ω' ↔ ∀ n ∈ J, ω n = ω' n) : (RenamedBlock.ofFinset J).Is E := by
   rw [setoidIff]
   refine Setoid.ext fun ω ω' => ?_
   rw [Setoid.ker_def, h]
@@ -98,7 +98,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 theorem disjointGt_2 {r : ℕ} {ν Θ Γ : Type} [Fintype ν] [DecidableEq ν] [Fintype Θ] [Nonempty Θ]
     [Fintype Γ] [Nonempty Γ] (I : Finset MixedAlphabetIndex) :
-    ∃ (X : Fin (r + 1) × ν → MixedSampleSpace → Γ) (T : MixedSampleSpace → Θ) (B : Fin (r + 1) → FamElimInrDepNilData) (J : Finset MixedAlphabetIndex),
+    ∃ (X : Fin (r + 1) × ν → MixedSampleSpace → Γ) (T : MixedSampleSpace → Θ) (B : Fin (r + 1) → RenamedBlock) (J : Finset MixedAlphabetIndex),
       Disjoint I J ∧ DependsOn (pairVariables (fun o x => X x o) T) (J : Set MixedAlphabetIndex) ∧
       IsUniformLocal (pairVariables (fun o x => X x o) T) ∧ (∀ l, (B l).I ⊆ J) ∧
       (∀ l, (B l).Is (pairVariables T fun o (x : {x : Fin (r + 1) × ν // x.1 < l}) => X x o)) ∧
@@ -123,7 +123,7 @@ theorem disjointGt_2 {r : ℕ} {ν Θ Γ : Type} [Fintype ν] [DecidableEq ν] [
     fun x _ y _ h => hxx x y h
   have hdU : Disjoint (Finset.univ.biUnion submoduleSubmoduleZMod) SubmoduleInrInlCondition :=
     (Finset.disjoint_biUnion_left _ _ _).2 fun x _ => (hxTImpl x).symm
-  refine ⟨X, T, fun l => FamElimInrDepNilData.cardLeMul (SubmoduleInrInlCondition ∪ (Finset.univ : Finset {x : Fin (r + 1) × ν // x.1 < l}).biUnion
+  refine ⟨X, T, fun l => RenamedBlock.ofFinset (SubmoduleInrInlCondition ∪ (Finset.univ : Finset {x : Fin (r + 1) × ν // x.1 < l}).biUnion
     fun x => submoduleSubmoduleZMod x.1), Finset.univ.biUnion submoduleSubmoduleZMod ∪ SubmoduleInrInlCondition, ?_, dependsOnInProof_11 hP, ?_, ?_, ?_, ?_⟩
   · exact Finset.disjoint_union_right.2 ⟨(Finset.disjoint_biUnion_right _ _ _).2 fun x _ => hxI x, hIT⟩
   · refine injInjective (setoidIffSetoid hP) ?_

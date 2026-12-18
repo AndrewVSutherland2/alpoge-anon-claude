@@ -39,7 +39,7 @@ theorem ackBound {m c K N : ℕ} (h : m ≤ c) (p : 0 < N) :
   exact (Nat.pow_le_pow_left (Nat.mul_le_mul (h.trans (v c)) (Nat.mul_le_mul (v K) (Nat.pow_le_pow_left u K))) m).trans
     (Nat.pow_le_pow_right (by positivity) h)
 theorem int {m M : ℕ} {h : Matrix (Fin m) (Fin m) ℚ} {H : Matrix (Fin m) (Fin m) ℤ} (z : H.map Int.cast = (M : ℚ) • h)
-    {w : Fin m → ℂ} (finsuppStrictBound : w ≠ 0) {χ : ℂ} (e : h.map (Rat.cast : ℚ → ℂ) *ᵥ w = χ • w) : IsIntegral ℤ (M * χ) := by
+    {w : Fin m → ℂ} (argumentInProof_399 : w ≠ 0) {χ : ℂ} (e : h.map (Rat.cast : ℚ → ℂ) *ᵥ w = χ • w) : IsIntegral ℤ (M * χ) := by
   have : Submodule.span ℤ (Set.range w) ≤ (Submodule.span ℤ (Set.range w)).comap (LinearMap.mulLeft ℤ (M * χ)) := by
     refine Submodule.span_le.2 (Set.range_subset_iff.2 fun i => (Submodule.mem_span_range_iff_exists_fun ℤ).2 ⟨H i, ?_⟩)
     rw [LinearMap.mulLeft_apply, mul_assoc, ← show _ = χ * w i from congrFun e i, mulVec, dotProduct, Finset.mul_sum]
@@ -47,7 +47,7 @@ theorem int {m M : ℕ} {h : Matrix (Fin m) (Fin m) ℚ} {H : Matrix (Fin m) (Fi
     have := congrArg (Rat.cast : ℚ → ℂ) (congrFun (congrFun z i) j)
     simp only [map_apply, Matrix.smul_apply, smul_eq_mul, Rat.cast_intCast, Rat.cast_mul, Rat.cast_natCast] at this
     rw [zsmul_eq_mul, this, mul_assoc, map_apply]
-  exact isIntegral_of_smul_mem_submodule _ (fun b => finsuppStrictBound (funext fun i => Submodule.span_eq_bot.1 b _ (Set.mem_range_self i)))
+  exact isIntegral_of_smul_mem_submodule _ (fun b => argumentInProof_399 (funext fun i => Submodule.span_eq_bot.1 b _ (Set.mem_range_self i)))
     (Submodule.fg_span (Set.finite_range w)) _ this
 open ComplexOrder in
 theorem wIdentity_2 {m : ℕ} {M κ : Matrix (Fin m) (Fin m) ℂ} (p : M.PosDef) {y w : Fin m → ℂ} {μ : ℂ} {r : ℝ} (e : κ *ᵥ w = μ • M *ᵥ w)
@@ -60,17 +60,17 @@ theorem wIdentity_2 {m : ℕ} {M κ : Matrix (Fin m) (Fin m) ℂ} (p : M.PosDef)
     rw [star_dotProduct, star_mulVec, ← dotProduct_mulVec, p.1.eq, o, star_zero]
   rw [star_add, mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add, o, o', add_zero, zero_add] at t
   rw [e, dotProduct_smul, star_add, add_dotProduct, o, zero_add, norm_smul, u, one_mul, smul_eq_zero, or_iff_right u0]
-  refine ⟨Complex.real_le_real.1 ?_, fun z => by_contra fun finsuppStrictBound => (p.dotProduct_mulVec_pos finsuppStrictBound).ne' z⟩
+  refine ⟨Complex.real_le_real.1 ?_, fun z => by_contra fun argumentInProof_399 => (p.dotProduct_mulVec_pos argumentInProof_399).ne' z⟩
   rw [Complex.norm_of_nonneg' (p.posSemidef.dotProduct_mulVec_nonneg w), ← t]
   exact le_add_of_nonneg_left (p.posSemidef.dotProduct_mulVec_nonneg v)
-theorem aevalEqZero_2 {m : ℕ} {K : Type} [Field K] {A : Matrix (Fin m) (Fin m) K} (h : IsNilpotent A) {c : K} {w : Fin m → K} (finsuppStrictBound : w ≠ 0)
+theorem aevalEqZero_2 {m : ℕ} {K : Type} [Field K] {A : Matrix (Fin m) (Fin m) K} (h : IsNilpotent A) {c : K} {w : Fin m → K} (argumentInProof_399 : w ≠ 0)
     (e : A *ᵥ w = c • w) : c = 0 := by
   obtain ⟨k, h⟩ := h
   have : ∀ k, (A ^ k) *ᵥ w = c ^ k • w := fun k => by
     induction k with
     | zero => simp
     | succ k p => rw [pow_succ, ← mulVec_mulVec, e, mulVec_smul, p, smul_smul, pow_succ']
-  exact pow_eq_zero_iff'.1 ((smul_eq_zero.1 ((this k).symm.trans (by rw [h, zero_mulVec]))).resolve_right finsuppStrictBound) |>.1
+  exact pow_eq_zero_iff'.1 ((smul_eq_zero.1 ((this k).symm.trans (by rw [h, zero_mulVec]))).resolve_right argumentInProof_399) |>.1
 section
 variable {n m : ℕ} {L : LieLattice n} {L₁ : LieLattice m} {K : Type} [Field K] {T : Submodule K (MatrixMvPolynomialCondition n K)} (R : MemLineSpanInclData L T) {a y : MatrixMvPolynomialCondition n K}
   {e ε : FlipCondition n K} {J B B' : Matrix (Fin m) (Fin n) K} {J' : Matrix (Fin n) (Fin m) K}
@@ -131,7 +131,7 @@ theorem aevalIdentity_62 (a b : MatrixMvPolynomialCondition n K) : J *ᵥ ad L K
   rw [mvPolynomialInProof_22 p, mulVec_mulVec a, p.a, depIdentity_8 p.e, mulVec_mulVec, mulVec_mulVec, ← Matrix.mul_assoc, p.b]
 theorem symMulVecMulVecEq (a : MatrixMvPolynomialCondition n K) (w : MatrixMvPolynomialCondition m K) : J' *ᵥ ad L₁ K (J *ᵥ a) *ᵥ w = ad L K a *ᵥ J' *ᵥ w := by
   rw [symInProof p, mulVec_mulVec a, p.a, depIdentity_8 p.e, p.e, ← mulVec_mulVec, mulVec_mulVec w ε, p.c]
-theorem matrixIdentityEqToP (a : MatrixMvPolynomialCondition n K) (w : MatrixMvPolynomialCondition m K) : (J *ᵥ a) ⬝ᵥ isKillingDistinct L₁ K *ᵥ w = a ⬝ᵥ isKillingDistinct L K *ᵥ J' *ᵥ w := by
+theorem matrixIdentityEqToP (a : MatrixMvPolynomialCondition n K) (w : MatrixMvPolynomialCondition m K) : (J *ᵥ a) ⬝ᵥ killingMatrix L₁ K *ᵥ w = a ⬝ᵥ killingMatrix L K *ᵥ J' *ᵥ w := by
   rw [mulVec_mulVec, ← p.isKillingDistinct, ← mulVec_mulVec, dotProduct_mulVec a, vecMul_transpose]
 end
 variable [CharZero K]
@@ -182,10 +182,10 @@ theorem mvPolynomialInProof_2.submoduleEqTop {F F' : snocLast} (a : mvPolynomial
 theorem fderivIdentity {F : snocLast} {a b : Type} [Fintype b] {A : Matrix a b ℂ} {w : b → ℂ} (p : IntegralBoundLieCondition F A) (q : ∀ i, w i ∈ F) (i : a) :
     (A *ᵥ w) i ∈ F := sum_mem fun j _ => mul_mem (p i j) (q j)
 theorem mulEqDiagonal_2 {m M : ℕ} {L : LieLattice m} {F : snocLast} (st : mvPolynomialInProof_2 F) {h : FlipCondition m ℚ} {H : FlipCondition m ℤ} (z : SubgroupZModCondition.isAlgebraicIff H = (M : ℚ) • h) (a : MvPolynomialIsHomogeneousCondition L (matrixInProof_8 h))
-    {w : MatrixMvPolynomialCondition m ℂ} (finsuppStrictBound : w ≠ 0) (arithmeticSearchHeights : ∀ i, w i ∈ F) {μ χ : ℂ} (valueNeZero_2 : μ ≠ 0) (hYIdentity : χ ≠ 0)
+    {w : MatrixMvPolynomialCondition m ℂ} (argumentInProof_399 : w ≠ 0) (arithmeticSearchHeights : ∀ i, w i ∈ F) {μ χ : ℂ} (argumentInProof_443 : μ ≠ 0) (hYIdentity : χ ≠ 0)
     (b : ad L ℂ w *ᵥ ad L ℂ w *ᵥ (cjImpl ∘ w) = μ • w) (e : matrixInProof_8 h *ᵥ w = χ • w) :
     χ ∈ F ∧ IsIntegral ℤ (M * χ) ∧ ∀ σ : ℂ ≃+* ℂ, ‖σ χ‖ = 1 := by
-  obtain ⟨k, valuationSubringInProof_3⟩ := Function.ne_iff.1 finsuppStrictBound
+  obtain ⟨k, valuationSubringInProof_3⟩ := Function.ne_iff.1 argumentInProof_399
   have f : χ ∈ F := by
     rw [eq_div_of_mul_eq valuationSubringInProof_3 (show χ * w k = _ from (congrFun e k).symm)]
     exact div_mem (fderivIdentity (fun i j => SubfieldClass.ratCast_mem F _) arithmeticSearchHeights k) (arithmeticSearchHeights k)
@@ -194,8 +194,8 @@ theorem mulEqDiagonal_2 {m M : ℕ} {L : LieLattice m} {F : snocLast} (st : mvPo
   have := a.colIdentity w (ad L ℂ w *ᵥ (cjImpl ∘ w))
   rw [b, a.colIdentity, mulVec_smul, e, ← e'] at this
   simp only [matrixMapSmulEq, smul_mulVec, mulVec_smul, b, smul_smul] at this
-  have h : χ * cjImpl χ = 1 := mul_left_cancel₀ (mul_ne_zero valueNeZero_2 hYIdentity) (by linear_combination -smul_left_injective ℂ finsuppStrictBound this)
-  refine ⟨f, int z finsuppStrictBound e, fun σ => ?_⟩
+  have h : χ * cjImpl χ = 1 := mul_left_cancel₀ (mul_ne_zero argumentInProof_443 hYIdentity) (by linear_combination -smul_left_injective ℂ argumentInProof_399 this)
+  refine ⟨f, int z argumentInProof_399 e, fun σ => ?_⟩
   have := congrArg (‖σ ·‖) h
   simp only [map_mul, starRingAut_apply, st σ χ f, norm_mul, norm_star, map_one, norm_one] at this
   nlinarith [norm_nonneg (σ χ)]

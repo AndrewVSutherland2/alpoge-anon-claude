@@ -93,7 +93,7 @@ theorem matrixDet_25 : NumberFieldHeightOneSpectrum_27 := by
   choose p hp using hp
   have hp' : ∀ l, aeval (AdjoinSimple.gen k 𝓑.t) (p l) = Algebra.trace k⟮𝓑.t⟯ K (s * 𝓑.ω l) :=
     fun l => (algebraMap k⟮𝓑.t⟯ K).injective (by rw [algebraMapEqAeval_5, hp]; rfl)
-  have hPolynomialEqZero_2 : (matrixInProof_742 𝓑).map (aeval (AdjoinSimple.gen k 𝓑.t)) *ᵥ ⇑(𝓑.ω.repr s) =
+  have argumentInProof_417 : (matrixInProof_742 𝓑).map (aeval (AdjoinSimple.gen k 𝓑.t)) *ᵥ ⇑(𝓑.ω.repr s) =
       fun l => aeval (AdjoinSimple.gen k 𝓑.t) (p l) := by
     funext l
     simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, hp', mul_comm s]
@@ -107,7 +107,7 @@ theorem matrixDet_25 : NumberFieldHeightOneSpectrum_27 := by
   have key : aeval (AdjoinSimple.gen k 𝓑.t) (matrixInProof_742 𝓑).det • ⇑(𝓑.ω.repr s) =
       fun l => aeval (AdjoinSimple.gen k 𝓑.t) (((matrixInProof_742 𝓑).adjugate *ᵥ p) l) := by
     rw [hdetImpl, ← Matrix.one_mulVec (⇑(𝓑.ω.repr s)), ← Matrix.smul_mulVec,
-      ← Matrix.adjugate_mul, ← Matrix.mulVec_mulVec, hPolynomialEqZero_2, ← hadj]
+      ← Matrix.adjugate_mul, ← Matrix.mulVec_mulVec, argumentInProof_417, ← hadj]
     funext l
     simp [Matrix.mulVec, dotProduct, map_sum]
   refine ⟨(matrixInProof_742 𝓑).adjugate *ᵥ p, ?_⟩

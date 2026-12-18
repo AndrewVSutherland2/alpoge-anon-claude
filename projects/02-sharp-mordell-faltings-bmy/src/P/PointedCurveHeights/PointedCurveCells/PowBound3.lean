@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.PointedCurveCells.CellsTrunc
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.LeInductionIterateTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.LeInductionIterateTheory
 
 private theorem addBound_352 (s : ℕ) : s + 2 ≤ ex s := by
   unfold ex
@@ -67,4 +67,4 @@ theorem powBoundInProof_616 {g n : ℕ} (hg : 0 < g) (hn : n ≤ 10000 * g ^ 4) 
   unfold powLeAck_2
   exact powBoundInProof_6 (hn.trans ((powBoundInProof_702 hg).trans (powBoundInProof_6 (by omega) g))) g
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.LeInductionIterateTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.LeInductionIterateTheory

@@ -55,7 +55,7 @@ theorem SizeLeSizeAdmissibleAdmissibleData.existsSize_4 (overInProof_24 : IdealM
   obtain ⟨ρ₂, hSizeLePow_2, h₂⟩ := W.sizeLeExp overInProof_24 hs hδ
   set L : ℝ := (W.logInProof : ℝ)
   have hL : 0 ≤ L := Nat.cast_nonneg _
-  have differentiableOnEqExp : 0 ≤ Real.log (L + 1) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (L + 1) := Real.log_nonneg (by linarith)
   set hKind := δ / (L + Real.log (L + 1) + 1)
   have hDivPosIdentity_9 : 0 < hKind := div_pos hδ (by positivity)
   have hLogEqBy_274 : hKind * (L + Real.log (L + 1)) ≤ δ := by
@@ -83,7 +83,7 @@ theorem SizeLeSizeAdmissibleAdmissibleData.existsSize_4 (overInProof_24 : IdealM
     _ ≤ Real.exp (δ * W.J o) := by
         apply Real.exp_le_exp.2
         have h1 : Real.log (L + 1) ≤ Real.log (L + 1) * (hKind * W.J o) :=
-          le_mul_of_one_le_right differentiableOnEqExp (by linarith)
+          le_mul_of_one_le_right argumentInProof_397 (by linarith)
         have h2 : L * Real.log ((discr (W.X o).F).natAbs : ℝ) ≤ L * (hKind * W.J o) :=
           mul_le_mul_of_nonneg_left hLogEqLogNonneg_3 hL
         nlinarith

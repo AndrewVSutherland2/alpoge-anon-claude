@@ -3,7 +3,7 @@ public import P.FaltingsHeightBounds.ThetaAffineCharts.SubalgebraSubalgebraRange
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.MatrixSymplecticGroupCondition
 public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition
 public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition3
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition5
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsCongruentThetaNullNeZeroTwo
 public import P.FaltingsHeightBounds.SiegelReductionConstants.ArithmeticAbelianHeightsCondition
 
 @[expose] public section
@@ -16,17 +16,17 @@ open MvPolynomial Matrix
 
 variable {g M : ℕ}
 
-def ClosureMatrixSiegelCondition_3 (g M : ℕ) : Prop :=
-  ∀ x ∈ closure (matrixSiegel g M),
+def MemUniversalThetaConeOfMemClosure (g M : ℕ) : Prop :=
+  ∀ x ∈ closure (universalThetaCone g M),
     (∃ T : Finset (CharZeroDerivationRankGermData g M), BijOnCondition M T ∧
       eval (fun c => x (Sum.inl c)) (mvPolynomialInProof_24 T) ≠ 0) →
-    (∃ c : CharZeroDerivationRankGermData g M, x (Sum.inr c) ≠ 0) → x ∈ matrixSiegel g M
+    (∃ c : CharZeroDerivationRankGermData g M, x (Sum.inr c) ≠ 0) → x ∈ universalThetaCone g M
 
-def MatrixSiegelCondition_66 (g : ℕ) (c : ℝ) (M : ℕ) : Prop :=
+def ExistsThetaJacobianNeZeroOnReduced (g : ℕ) (c : ℝ) (M : ℕ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → MinCondition c τ →
     ∀ z : Fin g → ℂ, ∃ I : Option (Fin g) → CharZeroDerivationRankGermData g M, matrixElim M τ z I ≠ 0
 
-def MatrixSiegelCondition_133 (g : ℕ) (c : ℝ) (M : ℕ) : Prop :=
+def ReducedThetaConstBounds (g : ℕ) (c : ℝ) (M : ℕ) : Prop :=
   ∃ C δ : ℝ, 0 < δ ∧
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → MinCondition c τ →
       (∃ c' : CharZeroDerivationRankGermData g M, δ ≤ ‖expInProof M τ c'‖) ∧
@@ -34,21 +34,21 @@ def MatrixSiegelCondition_133 (g : ℕ) (c : ℝ) (M : ℕ) : Prop :=
       ∀ T : Finset (CharZeroDerivationRankGermData g M), BijOnCondition M T →
         ‖eval (expInProof_4 M τ) (mvPolynomialInProof_24 T)‖ ≤ C * Real.exp (-(δ * ∑ i, (τ i i).im))
 
-def MatrixSiegelCondition_138 (g M : ℕ) : Prop :=
+def ThetaTorsionMatchExtendsTwo (g M : ℕ) : Prop :=
   ∀ τ τ' : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → SiegelImpl τ' →
     (∀ p q, ExpCondition_8 2 τ τ' (elimCexp τ M p q) (elimCexp τ' M p q)) →
       ∀ z, ∃ z', ExpCondition_8 2 τ τ' z z'
 
-def MatrixSiegelCondition_112 (g M : ℕ) : Prop :=
+def ThetaConstDetermineOrbit (g M : ℕ) : Prop :=
   ∀ τ τ' : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → SiegelImpl τ' → ExpCondition_9 M τ τ' →
     ∃ γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ, γ ∈ symplecticGroup (Fin g) ℤ ∧
       ArithmeticAbelianHeightsCondition_3 (M * 2) γ ∧ τ' = matrixInProof_64 γ τ
 
-def MatrixSiegelCondition_197 (g M : ℕ) : Prop :=
+def ThetaFunctionMatchOfConstMatch (g M : ℕ) : Prop :=
   ∀ τ₁ τ₂ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ₁ → SiegelImpl τ₂ → ExpCondition_9 M τ₁ τ₂ →
     ∀ z, ∃ z', ExpCondition_8 M τ₁ τ₂ z z'
 
-def MatrixSiegelCondition_45 (k : ℕ → ℕ) : Prop :=
+def ThetaImageCutOutInDegree (k : ℕ → ℕ) : Prop :=
   ∀ g : ℕ, 0 < k g ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ y : CharZeroDerivationRankGermData g 2 → ℂ, y ≠ 0 →
       (∀ G : MvPolynomial (CharZeroDerivationRankGermData g 2) ℂ, G.IsHomogeneous (k g) →
@@ -74,7 +74,7 @@ def ArithmeticAbelianHeightsCondition_455 (L : ℕ → ℕ) : Prop :=
   ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M → ZeroLocusEvalCondition_3 g M
 
 def ArithmeticAbelianHeightsCondition_333 (L : ℕ → ℕ) : Prop :=
-  ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M → MatrixSiegelCondition_197 g M
+  ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M → ThetaFunctionMatchOfConstMatch g M
 
 def ArithmeticAbelianHeightsCondition_441 (L : ℕ → ℕ) : Prop :=
   ∀ g : ℕ, 0 < L g ∧ ∀ M : ℕ, ∀ hM : 0 < M, L g ∣ M → CoprimeExpCondition g M hM
@@ -92,49 +92,49 @@ def ArithmeticAbelianHeightsCondition_136 : Prop :=
   MatrixSymplecticGroupCondition_26 fun _ N => 2 * N
 
 def ArithmeticAbelianHeightsCondition_113 : Prop :=
-  MatrixIsSymmCondition_2 → MatrixSiegelCondition_3 → MatrixSiegelCondition_13 →
-    MatrixSiegelCondition_9 → MatrixSiegelCondition_51 → MatrixSiegelCondition_80 →
-    ∀ (k : ℕ → ℕ) (m : ℕ → ℕ → ℕ → ℕ) (K : ℕ → ℕ → ℕ), MatrixSiegelCondition_45 k →
+  MatrixIsSymmCondition_2 → ThetaVectorNeZeroEven → ThetaMatchAffineTwo →
+    ThetaFiberIsLatticeCosetTwo → AffineThetaMatchSymplecticTwo → ExistsCongruentThetaNullNeZeroTwo →
+    ∀ (k : ℕ → ℕ) (m : ℕ → ℕ → ℕ → ℕ) (K : ℕ → ℕ → ℕ), ThetaImageCutOutInDegree k →
       MatrixMvPolynomialCondition_8 m → MatrixSymplecticGroupCondition_26 K →
-      ∀ g M : ℕ, 0 < M → 2 * m g 2 (k g) ∣ M → K g 2 ∣ M → MatrixSiegelCondition_197 g M
+      ∀ g M : ℕ, 0 < M → 2 * m g 2 (k g) ∣ M → K g 2 ∣ M → ThetaFunctionMatchOfConstMatch g M
 
 def MaxCondition_20 : Prop :=
   MatrixSymplecticGroupCondition → SymplecticGroupToEmbeddingCondition → MatrixSiegelCondition_6 →
     ∀ (g : ℕ) (c : ℝ) (B : ℕ), 0 < c → MatrixSiegelCondition_146 g c →
-      (∀ M : ℕ, B ≤ M → MatrixSiegelCondition_66 g c M) →
-      ∀ M : ℕ, 0 < M → 2 * max B 1 ∣ M → MatrixSiegelCondition_98 g M
+      (∀ M : ℕ, B ≤ M → ExistsThetaJacobianNeZeroOnReduced g c M) →
+      ∀ M : ℕ, 0 < M → 2 * max B 1 ∣ M → ThetaEmbeddingBounds.ExistsThetaJacobianNeZero g M
 
 def MaxCondition_28 : Prop :=
   MatrixSymplecticGroupCondition → SymplecticGroupToEmbeddingCondition → MatrixSiegelCondition_6 →
-    MatrixSiegelCondition_28 →
+    ExistsLevelTwoThetaNeZero →
     ∀ (g : ℕ) (c : ℝ) (B : ℕ), 0 < c → MatrixSiegelCondition_146 g c →
-      (∀ M : ℕ, B ≤ M → MatrixSiegelCondition_133 g c M) →
-      ∀ M : ℕ, 0 < M → 4 * max B 1 ∣ M → ClosureMatrixSiegelCondition_3 g M
+      (∀ M : ℕ, B ≤ M → ReducedThetaConstBounds g c M) →
+      ∀ M : ℕ, 0 < M → 4 * max B 1 ∣ M → MemUniversalThetaConeOfMemClosure g M
 
 def ArithmeticAbelianHeightsCondition_195 : Prop :=
   IsPrimeCondition_3 → MvPolynomialAevalCondition_15 → MatrixSiegelCondition_5 → MatrixSiegelCondition_6 →
     IdealMvPolynomialCondition_20 → IdealMvPolynomialCondition_24 → PolynomialMvPolynomialCondition_6 →
     IdealMvPolynomialCondition_15 →
-    ∀ g M : ℕ, 0 < M → MatrixSiegelCondition_92 g M → MatrixSiegelCondition_98 g M →
-      ClosureMatrixSiegelCondition_3 g M → ZeroLocusEvalCondition_3 g M
+    ∀ g M : ℕ, 0 < M → ExistsFrameDetNeZero g M → ThetaEmbeddingBounds.ExistsThetaJacobianNeZero g M →
+      MemUniversalThetaConeOfMemClosure g M → ZeroLocusEvalCondition_3 g M
 
 def ArithmeticAbelianHeightsCondition_177 : Prop :=
-  MatrixSiegelCondition_2 → CoprimeToEmbeddingCondition → MatrixSiegelCondition_3 → ExpModLtCondition →
-    ∀ (g M : ℕ) (hM : 0 < M), 4 ∣ M → ZeroLocusEvalCondition_3 g M → MatrixSiegelCondition_197 g M →
+  ExistsQuarterCharThetaNullProdNeZero → CoprimeToEmbeddingCondition → ThetaVectorNeZeroEven → ExpModLtCondition →
+    ∀ (g M : ℕ) (hM : 0 < M), 4 ∣ M → ZeroLocusEvalCondition_3 g M → ThetaFunctionMatchOfConstMatch g M →
       CoprimeMatrixCondition g M hM → CoprimeMatrixCondition_4 g M hM
 
 def MaxConditionMaxCondition : Prop :=
   MaxCondition_20 → MaxCondition_28 → ArithmeticAbelianHeightsCondition_195 →
   MvPolynomialAevalCondition_15 →
     ∀ (L B B' : ℕ → ℕ) (c : ℕ → ℝ),
-      (∀ g, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M → MatrixSiegelCondition_92 g M) →
+      (∀ g, 0 < L g ∧ ∀ M : ℕ, 0 < M → L g ∣ M → ExistsFrameDetNeZero g M) →
       ArithmeticAbelianHeightsCondition_26 c →
-      (∀ g M : ℕ, B g ≤ M → MatrixSiegelCondition_66 g (c g) M) →
-      (∀ g M : ℕ, B' g ≤ M → MatrixSiegelCondition_133 g (c g) M) →
+      (∀ g M : ℕ, B g ≤ M → ExistsThetaJacobianNeZeroOnReduced g (c g) M) →
+      (∀ g M : ℕ, B' g ≤ M → ReducedThetaConstBounds g (c g) M) →
       ArithmeticAbelianHeightsCondition_455 (maxInProof_50 L B B')
 
 def LcmCondition : Prop :=
-  ArithmeticAbelianHeightsCondition_177 → MatrixSiegelCondition_19 → MatrixSiegelCondition_24 → MatrixSiegelCondition_3 →
+  ArithmeticAbelianHeightsCondition_177 → TwistedThetaRelationIdealPrime → TwistedThetaRelationTrdeg → ThetaVectorNeZeroEven →
     ∀ L L' : ℕ → ℕ, ArithmeticAbelianHeightsCondition_455 L → ArithmeticAbelianHeightsCondition_333 L' →
       ArithmeticAbelianHeightsCondition_441 (lcmInProof L L')
 

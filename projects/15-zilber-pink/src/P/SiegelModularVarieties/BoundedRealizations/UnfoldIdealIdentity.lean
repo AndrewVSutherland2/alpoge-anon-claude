@@ -44,7 +44,7 @@ private lemma castMatrixEqOne_6 {g : MatrixMvPolynomialMatrixZeroLocus} (γ : su
 
 theorem unfoldIdealIdentity : SubmoduleSubmonoidMatrixCondition_6 := by
   unfold SubmoduleSubmonoidMatrixCondition_6 LieCastCondition NotInPrimeSubalgebraCondition
-  intro extInProof frameInProof_28 g m d _ _ U v1 C h S Γ 𝔥 s idealIdentity finsuppStrictBound hcov hpre hΓ mvPowerSeriesPderiv hs hgm h0 logHeightLeFinrank γ hγ V b hV hb
+  intro extInProof frameInProof_28 g m d _ _ U v1 C h S Γ 𝔥 s idealIdentity argumentInProof_399 hcov hpre hΓ mvPowerSeriesPderiv hs hgm h0 logHeightLeFinrank γ hγ V b hV hb
   rw [← Submodule.Quotient.mk_eq_zero, ← Module.forall_dual_apply_eq_zero_iff ℂ]
   intro φ
   let ℓ : matrixSymplecticGroup g ℂ →ₗ[ℂ] ℂ := φ.comp V.mkQ
@@ -86,10 +86,10 @@ theorem unfoldIdealIdentity : SubmoduleSubmonoidMatrixCondition_6 := by
     exact Finset.analyticAt_fun_sum _ fun i _ => Finset.analyticAt_fun_sum _ fun j _ =>
       (hM i j).mul analyticAt_const
   let σ : (d → ℂ) → ZModTailDistSigData g (nonUnitalSubalgebra g × nonUnitalSubalgebra g) := fun w => (s w, fun e => idealIdentity w e.1 e.2)
-  have hσ : ContinuousAt σ finsuppStrictBound :=
-    hs.prodMk (continuousAt_pi.2 fun e => (hgm e.1 e.2 finsuppStrictBound rfl).continuousAt)
+  have hσ : ContinuousAt σ argumentInProof_399 :=
+    hs.prodMk (continuousAt_pi.2 fun e => (hgm e.1 e.2 argumentInProof_399 rfl).continuousAt)
   have hMatrixEqIdealIdentity : ∀ w, matrixInProof_7 (w, σ w) = idealIdentity w := fun w => by ext i j; rfl
-  have hsecImpl : ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ S ∧ F (w, σ w) = 0 := by
+  have hsecImpl : ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ S ∧ F (w, σ w) = 0 := by
     filter_upwards [logHeightLeFinrank] with w ⟨hwS, hWBound, hc⟩
     refine ⟨hwS, ?_⟩
     obtain ⟨hμ, hY⟩ := C.ne (s w) hWBound
@@ -112,18 +112,18 @@ theorem unfoldIdealIdentity : SubmoduleSubmonoidMatrixCondition_6 := by
     rw [hconj] at hmem
     simp only [F, PrimrecConstCondition, hMatrixEqIdealIdentity]
     rw [adjugateEqDet_3 _ _ _ hX hY, map_smul, hℓ _ hmem, smul_zero]
-  have hzeroImpl := frameInProof_28 g d (nonUnitalSubalgebra g × nonUnitalSubalgebra g) h S Γ hcov hpre F hAnalyticOnNhdIdentity ⟨finsuppStrictBound, σ, hσ, hsecImpl⟩
+  have hzeroImpl := frameInProof_28 g d (nonUnitalSubalgebra g × nonUnitalSubalgebra g) h S Γ hcov hpre F hAnalyticOnNhdIdentity ⟨argumentInProof_399, σ, hσ, hsecImpl⟩
   obtain ⟨hp0, hPolynomialGtAlgebraMap, hc0⟩ := logHeightLeFinrank.self_of_nhds
   have hIsLtIdentity : γ⁻¹ ∈ Γ := Γ.inv_mem hγ
-  have hq := hcov.intermediateFieldAlgebraicNumbers γ⁻¹ hIsLtIdentity (finsuppStrictBound, σ finsuppStrictBound) hp0
+  have hq := hcov.intermediateFieldAlgebraicNumbers γ⁻¹ hIsLtIdentity (argumentInProof_399, σ argumentInProof_399) hp0
   have hIdealIdentity_2 := hzeroImpl _ hq
-  obtain ⟨κ, hκ, evalRingHomInProof_6⟩ := C.zMod_5 γ⁻¹ (hΓ hIsLtIdentity) (s finsuppStrictBound) (mvPowerSeriesPderiv _ hp0)
-  obtain ⟨hμ0, hA⟩ := C.ne (s finsuppStrictBound) hPolynomialGtAlgebraMap
-  set A := C.subgroupInProof_15 (s finsuppStrictBound) with hAEqAdd
+  obtain ⟨κ, hκ, evalRingHomInProof_6⟩ := C.zMod_5 γ⁻¹ (hΓ hIsLtIdentity) (s argumentInProof_399) (mvPowerSeriesPderiv _ hp0)
+  obtain ⟨hμ0, hA⟩ := C.ne (s argumentInProof_399) hPolynomialGtAlgebraMap
+  set A := C.subgroupInProof_15 (s argumentInProof_399) with hAEqAdd
   have hYMembership : IsUnit A.det := isUnit_iff_ne_zero.mpr hA
   have hPi : castMatrix ℂ γ⁻¹ * castMatrix ℂ γ = 1 := by
     simpa using castMatrixEqOne_6 γ⁻¹
-  have hX : (idealIdentity finsuppStrictBound).det ≠ 0 := by
+  have hX : (idealIdentity argumentInProof_399).det ≠ 0 := by
     have := hc0.1
     rw [Matrix.det_mul] at this
     exact left_ne_zero_of_mul this
@@ -135,27 +135,27 @@ theorem unfoldIdealIdentity : SubmoduleSubmonoidMatrixCondition_6 := by
   have hY : (κ • (castMatrix ℂ γ⁻¹ * A)).det ≠ 0 := by
     rw [Matrix.det_smul, Matrix.det_mul]
     exact mul_ne_zero (pow_ne_zero _ hκ) (mul_ne_zero hCastMatrixDistinct hA)
-  have hXe : idealIdentity finsuppStrictBound = (C.μ (s finsuppStrictBound))⁻¹ • A := h0
-  have hAlgebraMapIdentity_42 : (idealIdentity finsuppStrictBound)⁻¹ = C.μ (s finsuppStrictBound) • A⁻¹ := Matrix.inv_eq_right_inv (by
+  have hXe : idealIdentity argumentInProof_399 = (C.μ (s argumentInProof_399))⁻¹ • A := h0
+  have hAlgebraMapIdentity_42 : (idealIdentity argumentInProof_399)⁻¹ = C.μ (s argumentInProof_399) • A⁻¹ := Matrix.inv_eq_right_inv (by
     rw [hXe, Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ hμ0, one_smul,
       Matrix.mul_nonsing_inv _ hYMembership])
   have hCastMatrixIdentity : (κ • (castMatrix ℂ γ⁻¹ * A))⁻¹ = κ⁻¹ • (A⁻¹ * castMatrix ℂ γ) := Matrix.inv_eq_right_inv (by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ hκ, one_smul,
       Matrix.mul_assoc, Matrix.mul_nonsing_inv_cancel_left _ _ hYMembership, hPi])
-  have hXY : idealIdentity finsuppStrictBound * (κ • (castMatrix ℂ γ⁻¹ * A))⁻¹ = ((C.μ (s finsuppStrictBound))⁻¹ * κ⁻¹) • castMatrix ℂ γ := by
+  have hXY : idealIdentity argumentInProof_399 * (κ • (castMatrix ℂ γ⁻¹ * A))⁻¹ = ((C.μ (s argumentInProof_399))⁻¹ * κ⁻¹) • castMatrix ℂ γ := by
     rw [hCastMatrixIdentity, hXe, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
       Matrix.mul_nonsing_inv_cancel_left _ _ hYMembership]
-  have hYX : κ • (castMatrix ℂ γ⁻¹ * A) * (idealIdentity finsuppStrictBound)⁻¹ = (κ * C.μ (s finsuppStrictBound)) • castMatrix ℂ γ⁻¹ := by
+  have hYX : κ • (castMatrix ℂ γ⁻¹ * A) * (idealIdentity argumentInProof_399)⁻¹ = (κ * C.μ (s argumentInProof_399)) • castMatrix ℂ γ⁻¹ := by
     rw [hAlgebraMapIdentity_42, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
       Matrix.mul_nonsing_inv_cancel_right _ _ hYMembership]
   simp only [F, PrimrecConstCondition, inrIdentity] at hIdealIdentity_2
-  rw [show matrixInProof_7 (finsuppStrictBound, submoduleInProof_13 γ⁻¹ (σ finsuppStrictBound).1, (σ finsuppStrictBound).2) = idealIdentity finsuppStrictBound from by ext i j; rfl,
-    show (σ finsuppStrictBound).1 = s finsuppStrictBound from rfl, evalRingHomInProof_6, adjugateEqDet_3 _ _ _ hX hY, hXY, hYX, map_smul,
+  rw [show matrixInProof_7 (argumentInProof_399, submoduleInProof_13 γ⁻¹ (σ argumentInProof_399).1, (σ argumentInProof_399).2) = idealIdentity argumentInProof_399 from by ext i j; rfl,
+    show (σ argumentInProof_399).1 = s argumentInProof_399 from rfl, evalRingHomInProof_6, adjugateEqDet_3 _ _ _ hX hY, hXY, hYX, map_smul,
     smul_eq_mul] at hIdealIdentity_2
-  have hconj : ((C.μ (s finsuppStrictBound))⁻¹ * κ⁻¹) • castMatrix ℂ γ * b * ((κ * C.μ (s finsuppStrictBound)) • castMatrix ℂ γ⁻¹) =
+  have hconj : ((C.μ (s argumentInProof_399))⁻¹ * κ⁻¹) • castMatrix ℂ γ * b * ((κ * C.μ (s argumentInProof_399)) • castMatrix ℂ γ⁻¹) =
       castMatrixMatrix ℂ γ b := by
     simp only [castMatrixMatrix, Matrix.mul_smul, Matrix.smul_mul, smul_smul]
-    rw [show κ * C.μ (s finsuppStrictBound) * ((C.μ (s finsuppStrictBound))⁻¹ * κ⁻¹) = 1 by field_simp, one_smul]
+    rw [show κ * C.μ (s argumentInProof_399) * ((C.μ (s argumentInProof_399))⁻¹ * κ⁻¹) = 1 by field_simp, one_smul]
   rw [hconj] at hIdealIdentity_2
   exact (mul_eq_zero.mp hIdealIdentity_2).resolve_left (mul_ne_zero hX hY)
 

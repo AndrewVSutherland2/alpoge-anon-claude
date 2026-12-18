@@ -14,7 +14,7 @@ theorem coeffEqConstantCoeff_8 {σ : Type} (b : σ) (F : MvPowerSeries σ ℂ) (
 theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionCondition) (rangeGam : RationalPointAlgebraicNumbers) (ptr : SubmoduleValuationCondition_2) : CardRangeCondition := by
   intro T m V p G s g Φ x I τ A π s' θ Θ σ colIdentity mp x1 dt o le integrableGt pi pb fx isIntegralInProof algebraMapIdentity_5 mvPolynomialBound_2 hσ b
   obtain ⟨c, aevalMemSubmodule⟩ := colIdentity.isMaximalIffAlgebraMap
-  obtain ⟨lt, hAlgebraMapNeZero_2, isUnitInProof_122⟩ := valuationDistinct_7 G pi
+  obtain ⟨lt, argumentInProof_406, isUnitInProof_122⟩ := valuationDistinct_7 G pi
   have p0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 G.1.ne_zero
   have rNeEval := (rangeGam T m V p G x I τ c).1 aevalMemSubmodule
   have valuationSubringValuation : ∀ i, m.z i ∈ T.aevalEqU m.Γ := fun i => (m.full _).2 (Algebra.subset_adjoin ⟨i, rfl⟩)
@@ -32,7 +32,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
       coeffIdentity_201 c _ 0, if_neg (Fin.succ_ne_zero d)] at m0 m1
     refine Set.mem_of_eq_of_mem ?_ (sub_mem (add_mem m1 (mul_mem (pow_mem (c.1.1 (I b.succ)) n) (integrableGt _ (fMembership_2 (le.trans inf_le_left)
       (onePointSubfield m V (I b.succ)).2) (.single d.succ 1)))) (mul_mem m0 ((colIdentity.fr (I 0)).1 (.single d.succ 1))))
-    simp only [Matrix.smul_apply, smul_eq_mul, zilberPinkConjectureEqToL, of_apply, onePointSubfield]
+    simp only [Matrix.smul_apply, smul_eq_mul, linearPartMatrix, of_apply, onePointSubfield]
     field_simp
     ring
   obtain ⟨y, ⟨a, ha, t, e⟩, ry, evalMemMul⟩ := ptr T m V p G s g Φ x I τ A π S colIdentity mp x1 dt o (le.trans inf_le_left) integrableGt pi hS
@@ -48,14 +48,14 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
   have injectiveIdentity : ∀ i, V.valuation (σ (u (m.z i)) - u (m.z i)) < 1 := fun i => by
     simpa only [pow_one] using algebraMapIdentity_5 _ (hRangeEqZMod _ (z1Impl i) (z2Impl i)) (mem_algebraicClosure_iff.1 (hu _ ▸ div_mem (sub_mem (ry i) (aevalMemSubmodule i)) hAlgebraicNumbersEqMemAlgebraic))
   have sV : ∀ i, σ (u (m.z i)) ∈ V := fun i => sub_add_cancel (σ (u (m.z i))) _ ▸ add_mem (matrixMembership_7 (injectiveIdentity i)) (hRangeEqZMod _ (z1Impl i) (z2Impl i))
-  have hComapSubmoduleIdentity := fun i => hRangeEqZMod _ (powMemAddSubmonoid i) (isIntegralInProof i)
+  have argumentInProof_280 := fun i => hRangeEqZMod _ (powMemAddSubmonoid i) (isIntegralInProof i)
   have k1Impl : ∀ i, σ t.1 * (T.ev x (m.z i) + ω * π * σ (u (m.z i))) * s'.1 = t' * t.1 * (T.ev x (m.z i) + π * u (Θ (m.z i))) := fun i => by
     have a1 : T.ev (t • y) (m.z i) = _ := m.z1Impl i t y
     have a2 : T.ev (t • θ • y) (m.z i) = _ := m.z1Impl i t _
     have a3 : T.ev (s' • θ • y) (m.z i) = _ := m.z1Impl i s' _
     have := ht i
     rw [a1, a2, map_mul, pow_one] at this
-    rw [hω, div_mul_cancel₀ _ hAlgebraMapNeZero_2, ← map_mul, hu, hu, mul_div_cancel₀ _ hAlgebraMapNeZero_2, mul_div_cancel₀ _ hAlgebraMapNeZero_2, map_sub, mvPolynomialBound_2, pb x, fx,
+    rw [hω, div_mul_cancel₀ _ argumentInProof_406, ← map_mul, hu, hu, mul_div_cancel₀ _ argumentInProof_406, mul_div_cancel₀ _ argumentInProof_406, map_sub, mvPolynomialBound_2, pb x, fx,
       add_sub_cancel, add_sub_cancel, this, pb, a3]
     ring
   have k2Impl := k1Impl (I 0)
@@ -68,10 +68,10 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
   refine Eq.trans_lt (congrArg _ ?_) (V.valuation.map_add_lt (V.valuation.map_sub_lt (V.valuation.map_add_lt (V.valuation.map_sub_lt
     (mulMemNonunits (evalMemMul _ (powMemAddSubmonoid (I 0)) (isIntegralInProof _)) zMod_34) (evalMemMul _ (powMemAddSubmonoid (I b.succ)) (isIntegralInProof _))) (mulMemNonunits (V.valuation.map_add_lt (injectiveIdentity (I b.succ)) evalIdentity) hOneLtIdentity))
     (mulMemNonunits (V.valuation.map_add_lt (injectiveIdentity (I 0)) e0) (mul_mem zMod_34 hOneLtIdentity))) (mulMemNonunits isUnitInProof_122 (mul_mem hOneLtIdentity (sub_mem
-      (mul_mem (sV (I b.succ)) (hComapSubmoduleIdentity (I 0))) (mul_mem (sV (I 0)) (hComapSubmoduleIdentity (I b.succ)))))))
-  simp only [dotProduct, zilberPinkConjectureEqToL, of_apply, sub_mul _ _ (S _), Finset.sum_sub_distrib, mul_assoc (T.ev x _), ← Finset.mul_sum, ite_mul,
+      (mul_mem (sV (I b.succ)) (argumentInProof_280 (I 0))) (mul_mem (sV (I 0)) (argumentInProof_280 (I b.succ)))))))
+  simp only [dotProduct, linearPartMatrix, of_apply, sub_mul _ _ (S _), Finset.sum_sub_distrib, mul_assoc (T.ev x _), ← Finset.mul_sum, ite_mul,
     zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-  refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero ((map_ne_zero σ).2 t.ne_zero) s'.ne_zero) hAlgebraMapNeZero_2) ?_
+  refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero ((map_ne_zero σ).2 t.ne_zero) s'.ne_zero) argumentInProof_406) ?_
   rw [x1] at k2Impl
   linear_combination (T.ev x (m.z (I b.succ)) + π * u (Θ (m.z (I b.succ)))) * k2Impl - (1 + π * u (Θ (m.z (I 0)))) * k3
 

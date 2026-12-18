@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SmoothModels.ArithmeticAbelianHeightsCondition
+import P.FaltingsHeightBounds.SmoothModels.IsUnitHasHomogeneousCoordsCondition
 
 noncomputable section
 namespace Arithmetic.AbelianHeights.Dual
@@ -194,7 +194,7 @@ private def valuationConditionIff {K : Type} [Field K] {Y : Over (Spec (.of K))}
 
 variable {K : snocLast} [Algebra O K] {A : OverSpecGrpGaloisData K} {c : OverSpecOpensData A.X (Fin 3)} {W : WeierstrassCurve.Projective O}
 
-private theorem polynomialEqZero_9 (hA : IsUnitRelativeInequalityAtCondition A c (map (algebraMap O K) W.polynomial)) (k : Fin 3) :
+private theorem polynomialEqZero_9 (hA : IsUnitHasHomogeneousCoordsCondition A c (map (algebraMap O K) W.polynomial)) (k : Fin 3) :
     mvPolynomialDomain (valuationConditionIff c) O k W.polynomial = 0 := by
   obtain ⟨hk, e⟩ := ChartsAndUniformization.IsIntegralHomIsFiniteIffLocallyOfTheory.specMapIdentity (c.existsDifferentiableOnMetric k) (RingHom.id _)
   let P : Pt A (domainInProof_2 (valuationConditionIff c) k) := Additive.ofMul (Over.homMk
@@ -202,7 +202,7 @@ private theorem polynomialEqZero_9 (hA : IsUnitRelativeInequalityAtCondition A c
       ((congrArg (GaloisIsCommMonObjOfIsProperOfTheory.specMapImpl (RingHom.id _) ≫ ·) (specMapEqAffine_2 (valuationConditionIff c) k).symm).trans
         ((specMapIdentity_2 (RingHom.id _) (domainInProof_2 (valuationConditionIff c) k)).symm.trans
           (congrArg GaloisIsCommMonObjOfIsProperOfTheory.specMapImpl (RingHom.id_comp _))))))
-  have h1 : c.RelativeInequalityAt P.xIdentity_2 fun i => c.t k i :=
+  have h1 : c.HasHomogeneousCoords P.xIdentity_2 fun i => c.t k i :=
     ⟨k, hk, by simp only [c.one]; exact isUnit_one, fun i => by
       show c.t k i = c.t k k * _
       rw [c.one]
@@ -210,7 +210,7 @@ private theorem polynomialEqZero_9 (hA : IsUnitRelativeInequalityAtCondition A c
   have := (hA _ (domainInProof_2 (valuationConditionIff c) k) (fun i => c.t k i) ⟨k, by simp only [c.one]; exact isUnit_one⟩).1 ⟨P, h1⟩
   exact (MvPolynomial.eval₂_map _ _ _ _).symm.trans this
 
-private theorem algebraMapMemIdeal (hA : IsUnitRelativeInequalityAtCondition A c (map (algebraMap O K) W.polynomial)) (k : Fin 3)
+private theorem algebraMapMemIdeal (hA : IsUnitHasHomogeneousCoordsCondition A c (map (algebraMap O K) W.polynomial)) (k : Fin 3)
     (p : MvPolynomial (Fin 3) O) (hp : mvPolynomialDomain (valuationConditionIff c) O k p = 0) :
     map (algebraMap O K) p ∈ Ideal.span {map (algebraMap O K) W.polynomial, X k - 1} := by
   let J : Ideal (MvPolynomial (Fin 3) K) := Ideal.span {map (algebraMap O K) W.polynomial, X k - 1}
@@ -226,7 +226,7 @@ private theorem algebraMapMemIdeal (hA : IsUnitRelativeInequalityAtCondition A c
   have hf : eval₂ (π.comp C) (fun i => π (X i)) (map (algebraMap O K) W.polynomial) = 0 :=
     (hπ _).trans ((Ideal.Quotient.eq_zero_iff_mem (I := J)).2 (Ideal.subset_span (Set.mem_insert _ _)))
   obtain ⟨P, hP⟩ := (hA (MvPolynomial (Fin 3) K ⧸ J) (π.comp C) (fun i => π (X i)) ⟨k, u⟩).2 hf
-  obtain ⟨hk, hy⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.chartImpl c hP k
+  obtain ⟨hk, hy⟩ := ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.chartImpl c hP k
   have hk' := hk.2 u
   have r := ChartsAndUniformization.IsIntegralHomIsFiniteIffLocallyOfTheory.rep (c.existsDifferentiableOnMetric k) hk'
   have hc : (ChartsAndUniformization.IsIntegralHomIsFiniteIffLocallyOfTheory.linearMapAeval hk').comp (domainInProof_2 (valuationConditionIff c) k) = π.comp C :=

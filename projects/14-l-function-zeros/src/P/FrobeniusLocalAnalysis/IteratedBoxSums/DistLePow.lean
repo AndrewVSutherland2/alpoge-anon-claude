@@ -23,7 +23,7 @@ section RedData
 variable {E : LocalResolutionData L}
 
 theorem localIdentity_2 (F : E.LocalLogConditionRLeTopLeData) (j : Fin F.S.r) (ω : MixedSampleSpace) :
-    F.X.X' j ω = Zd F j ω + LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (F.X.U ω j) := by
+    F.X.X' j ω = Zd F j ω + ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (F.X.U ω j) := by
   unfold Zd
   exact (sub_add_cancel _ _).symm
 
@@ -36,8 +36,8 @@ theorem leRflExpIdentityGt (F : E.LocalLogConditionRLeTopLeData) : IsUniformLoca
       ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) × (Fin F.S.r → expIdentity E.w.D F.S.ForAllDataFrameCondition) ≃
       ((j : Fin F.S.r) → expIdentity E.w.D (F.S.N j) × expIdentity E.w.D F.S.ForAllDataFrameCondition) ×
         ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) :=
-    { toFun := fun p => (fun j => (p.1 j - LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j), p.2.2 j), p.2.1)
-      invFun := fun q => (fun j => (q.1 j).1 + LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1 j).2, q.2,
+    { toFun := fun p => (fun j => (p.1 j - ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j), p.2.2 j), p.2.1)
+      invFun := fun q => (fun j => (q.1 j).1 + ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1 j).2, q.2,
         fun j => (q.1 j).2)
       left_inv := fun p => by
         obtain ⟨a, b, c⟩ := p

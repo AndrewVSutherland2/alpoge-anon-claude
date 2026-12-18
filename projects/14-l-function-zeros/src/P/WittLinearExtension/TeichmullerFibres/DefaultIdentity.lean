@@ -14,7 +14,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D)
 
-theorem measurableConditionArtinLSeries {r n : ℕ} {c : Fin (r + 1) → ℕ → ℝ≥0} (hc : ArtinLSeries.ProjectiveLineCones.AntitoneCondition n c) {U : Set ℝ} (hU : IsOpen U)
+theorem measurableCondition_smul_gam {r n : ℕ} {c : Fin (r + 1) → ℕ → ℝ≥0} (hc : ArtinLSeries.ProjectiveLineCones.AntitoneCondition n c) {U : Set ℝ} (hU : IsOpen U)
     (hUI : U ⊆ windowRange p) (l : Fin (r + 1)) : ZeroFreeHalfPlane.MeasurableCondition n (ArtinLSeries.ProjectiveLineCones.gam_2 c U l) := by
   have hg : ∀ μ, gam U μ ≤ (p : ℝ≥0) := by
     intro μ

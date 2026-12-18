@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubalgebraDerivationCondition
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.RowCoordinates
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.UncountablePadicInt
 
 set_option autoImplicit false
 set_option linter.style.haveILetI false

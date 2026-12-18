@@ -10,26 +10,26 @@ open Arithmetic.V.EffectiveForm
 
 namespace LogCondition_10
 
-private theorem addBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   le_trans (Nat.le_self_pow (by omega) _) (hG.2 b)
 
-private theorem idLeG {G : ℕ → ℕ} (hG : ValuationCondition G) : id ≤ G := fun b => by
+private theorem idLeG {G : ℕ → ℕ} (hG : IsGrowthFunction G) : id ≤ G := fun b => by
   have := addBound_4 hG b
   simp only [id]
   omega
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (idLeG hG) hij b
 
-private theorem addLePow_220 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : G (2 * n + 2) ≤ G^[2] n := by
+private theorem addLePow_220 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : G (2 * n + 2) ≤ G^[2] n := by
   have h : 2 * n + 2 ≤ G n := by
     refine le_trans ?_ (hG.2 n)
     calc 2 * n + 2 ≤ (n + 2) ^ 2 := by nlinarith
       _ ≤ (n + 2) ^ (n + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   simpa [Function.iterate_succ_apply'] using hG.1 h
 
-private theorem powBoundInProof_1720 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) :
+private theorem powBoundInProof_1720 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) :
     (44 * (n + 1)) ^ 7 ≤ G^[4] n := by
   set d := G^[2] n with hd
   have hd1Impl : n + 2 ≤ d := by
@@ -57,10 +57,10 @@ private theorem powBoundInProof_1720 {G : ℕ → ℕ} (hG : ValuationCondition 
 
 private theorem logLePow_2 (n : ℕ) : 28 * (n + 1) / Real.log 2 + 3 ≤ 44 * ((n : ℝ) + 1) := by
   have hl := Real.log_two_gt_d9
-  have hAlgebraMapNeZero : (0 : ℝ) < Real.log 2 := by linarith
+  have argumentInProof_405 : (0 : ℝ) < Real.log 2 := by linarith
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have h1 : 28 * ((n : ℝ) + 1) / Real.log 2 ≤ 41 * ((n : ℝ) + 1) := by
-    rw [div_le_iff₀ hAlgebraMapNeZero]
+    rw [div_le_iff₀ argumentInProof_405]
     nlinarith
   linarith
 

@@ -4,16 +4,16 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace primrecSuccPush
 
 def mk (a : ℝ) (b : ℤ) : Γ := ((Multiplicative.ofAdd (toLex (a, b)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
 
-theorem multiplicativeIdentity {x : Γ} (hx : x ≠ 0) : x = mk (logLeNatAbs x) (-primrecSucc x) := by
+theorem multiplicativeIdentity {x : Γ} (hx : x ≠ 0) : x = mk (logSize x) (-ValuationComplexes.ord x) := by
   obtain ⟨m, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
-  simp [mk, logLeNatAbs, primrecSucc]
+  simp [mk, logSize, ValuationComplexes.ord]
 
 theorem valueNeZero_93 (a : ℝ) (b : ℤ) : mk a b ≠ 0 := WithZero.coe_ne_zero
 
@@ -23,8 +23,8 @@ theorem mulEqAdd_5 (a a' : ℝ) (b b' : ℤ) : mk a b * mk a' b' = mk (a + a') (
 theorem invEqOfMulEqOneRightEq (a : ℝ) (b : ℤ) : (mk a b)⁻¹ = mk (-a) (-b) := by
   simp [mk]; rfl
 
-theorem primrecSuccIdentity_3 (a : ℝ) (b : ℤ) : primrecSucc (mk a b) = -b := by simp [mk, primrecSucc]
-theorem multiplicativeEqR (a : ℝ) (b : ℤ) : logLeNatAbs (mk a b) = a := by simp [mk, logLeNatAbs]
+theorem primrecSuccIdentity_3 (a : ℝ) (b : ℤ) : ValuationComplexes.ord (mk a b) = -b := by simp [mk, ValuationComplexes.ord]
+theorem multiplicativeEqR (a : ℝ) (b : ℤ) : logSize (mk a b) = a := by simp [mk, logSize]
 
 theorem lieEqFinrank (a a' : ℝ) (b b' : ℤ) : mk a b ≤ mk a' b' ↔ a < a' ∨ (a = a' ∧ b ≤ b') := by
   simp only [mk, WithZero.coe_le_coe]
@@ -32,25 +32,25 @@ theorem lieEqFinrank (a a' : ℝ) (b b' : ℤ) : mk a b ≤ mk a' b' ↔ a < a' 
 
 theorem valuationEq : (1 : Γ) = mk 0 0 := by simp [mk]; rfl
 
-theorem normRightCongrRight : primrecSucc 1 = 0 := by rw [valuationEq, primrecSuccIdentity_3]; rfl
-theorem valueEqZero_15 : logLeNatAbs 1 = 0 := by rw [valuationEq, multiplicativeEqR]
+theorem normRightCongrRight : ValuationComplexes.ord 1 = 0 := by rw [valuationEq, primrecSuccIdentity_3]; rfl
+theorem valueEqZero_15 : logSize 1 = 0 := by rw [valuationEq, multiplicativeEqR]
 
-theorem primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (x * y) = primrecSucc x + primrecSucc y := by
+theorem primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : ValuationComplexes.ord (x * y) = ValuationComplexes.ord x + ValuationComplexes.ord y := by
   rw [multiplicativeIdentity hx, multiplicativeIdentity hy, mulEqAdd_5, primrecSuccIdentity_3, primrecSuccIdentity_3, primrecSuccIdentity_3]; ring
 
-theorem primrecSuccIdentity_4 {x : Γ} (hx : x ≠ 0) : primrecSucc x⁻¹ = -primrecSucc x := by
+theorem primrecSuccIdentity_4 {x : Γ} (hx : x ≠ 0) : ValuationComplexes.ord x⁻¹ = -ValuationComplexes.ord x := by
   rw [multiplicativeIdentity hx, invEqOfMulEqOneRightEq, primrecSuccIdentity_3, primrecSuccIdentity_3]
 
-theorem primrecSuccIdentity_5 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (x / y) = primrecSucc x - primrecSucc y := by
+theorem primrecSuccIdentity_5 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : ValuationComplexes.ord (x / y) = ValuationComplexes.ord x - ValuationComplexes.ord y := by
   rw [div_eq_mul_inv, primrecSuccIdentity hx (inv_ne_zero hy), primrecSuccIdentity_4 hy]; ring
 
-theorem primrecSuccIdentity_2 {x : Γ} (hx : x ≠ 0) (n : ℕ) : primrecSucc (x ^ n) = n * primrecSucc x := by
+theorem primrecSuccIdentity_2 {x : Γ} (hx : x ≠ 0) (n : ℕ) : ValuationComplexes.ord (x ^ n) = n * ValuationComplexes.ord x := by
   induction n with
   | zero => simp [normRightCongrRight]
   | succ n ih => rw [pow_succ, primrecSuccIdentity (pow_ne_zero _ hx) hx, ih]; push_cast; ring
 
 theorem primrecSuccIdentity_219 {ι : Type} (s : Finset ι) (f : ι → Γ) (hf : ∀ i, f i ≠ 0) :
-    primrecSucc (∏ i ∈ s, f i) = ∑ i ∈ s, primrecSucc (f i) := by
+    ValuationComplexes.ord (∏ i ∈ s, f i) = ∑ i ∈ s, ValuationComplexes.ord (f i) := by
   induction s using Finset.induction_on with
   | empty => simp [normRightCongrRight]
   | insert a s ha ih =>
@@ -58,18 +58,18 @@ theorem primrecSuccIdentity_219 {ι : Type} (s : Finset ι) (f : ι → Γ) (hf 
       fun i _ => hf i), ih]
 
 theorem valuationIffComap {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    x ≤ y ↔ logLeNatAbs x < logLeNatAbs y ∨ (logLeNatAbs x = logLeNatAbs y ∧ primrecSucc y ≤ primrecSucc x) := by
+    x ≤ y ↔ logSize x < logSize y ∨ (logSize x = logSize y ∧ ValuationComplexes.ord y ≤ ValuationComplexes.ord x) := by
   conv_lhs => rw [multiplicativeIdentity hx, multiplicativeIdentity hy]
   rw [lieEqFinrank]
   constructor <;> rintro (h | ⟨h1, h2⟩) <;>
     first | exact Or.inl h | exact Or.inr ⟨h1, by omega⟩
 
 theorem maximalIdealIff {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    x < y ↔ logLeNatAbs x < logLeNatAbs y ∨ (logLeNatAbs x = logLeNatAbs y ∧ primrecSucc y < primrecSucc x) := by
+    x < y ↔ logSize x < logSize y ∨ (logSize x = logSize y ∧ ValuationComplexes.ord y < ValuationComplexes.ord x) := by
   rw [← not_le, valuationIffComap hy hx]
   constructor
   · intro h
-    rcases lt_trichotomy (logLeNatAbs x) (logLeNatAbs y) with h1 | h1 | h1
+    rcases lt_trichotomy (logSize x) (logSize y) with h1 | h1 | h1
     · exact Or.inl h1
     · exact Or.inr ⟨h1, by by_contra h2; exact h (Or.inr ⟨h1.symm, by omega⟩)⟩
     · exact absurd (Or.inl h1) h
@@ -79,23 +79,23 @@ end primrecSuccPush
 
 namespace primrecSuccPush
 
-variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D)
+variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DirectionalSystem 2 K F D)
 
-theorem convLhsValuationEq_2 {g : F} (hg : g ≠ 0) : S.finsuppStrictBound g = mk (logLeNatAbs (S.finsuppStrictBound g)) 0 := by
+theorem convLhsValuationEq_2 {g : F} (hg : g ≠ 0) : S.baseValuation g = mk (logSize (S.baseValuation g)) 0 := by
   conv_lhs => rw [multiplicativeIdentity ((Valuation.ne_zero_iff _).mpr hg)]
-  rw [S.hPrimrecSuccEqZero]; rfl
+  rw [S.ord_baseValuation_eq_zero]; rfl
 
 theorem iffValuationNeZeroIff_2 {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
-    S.finsuppStrictBound x < S.finsuppStrictBound y ↔ logLeNatAbs (S.finsuppStrictBound x) < logLeNatAbs (S.finsuppStrictBound y) := by
-  rw [maximalIdealIff ((Valuation.ne_zero_iff _).mpr hx) ((Valuation.ne_zero_iff _).mpr hy), S.hPrimrecSuccEqZero, S.hPrimrecSuccEqZero]
+    S.baseValuation x < S.baseValuation y ↔ logSize (S.baseValuation x) < logSize (S.baseValuation y) := by
+  rw [maximalIdealIff ((Valuation.ne_zero_iff _).mpr hx) ((Valuation.ne_zero_iff _).mpr hy), S.ord_baseValuation_eq_zero, S.ord_baseValuation_eq_zero]
   simp
 
-theorem iffValuationEq {x : F} (hx : x ≠ 0) : S.finsuppStrictBound x = 1 ↔ logLeNatAbs (S.finsuppStrictBound x) = 0 := by
+theorem iffValuationEq {x : F} (hx : x ≠ 0) : S.baseValuation x = 1 ↔ logSize (S.baseValuation x) = 0 := by
   constructor
   · intro h; rw [h, valueEqZero_15]
   · intro h; rw [convLhsValuationEq_2 S hx, h, valuationEq]
 
-theorem mapZeroZeroLtIffLt_7 {x y : F} (h : S.finsuppStrictBound x < S.finsuppStrictBound y) (d : S.Dir) : S.w d x < S.w d y := by
+theorem mapZeroZeroLtIffLt_7 {x y : F} (h : S.baseValuation x < S.baseValuation y) (d : S.Dir) : S.w d x < S.w d y := by
   have hy : y ≠ 0 := by rintro rfl; simp at h
   by_cases hx : x = 0
   · subst hx; rw [map_zero]; exact zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hy)
@@ -103,27 +103,27 @@ theorem mapZeroZeroLtIffLt_7 {x y : F} (h : S.finsuppStrictBound x < S.finsuppSt
   rw [maximalIdealIff ((Valuation.ne_zero_iff _).mpr hx) ((Valuation.ne_zero_iff _).mpr hy), S.size, S.size]
   exact Or.inl h
 
-theorem primrecSuccIdentity_193 {x y : F} (h : S.finsuppStrictBound (x - y) < S.finsuppStrictBound y) (d : S.Dir) :
-    primrecSucc (S.w d x) = primrecSucc (S.w d y) := by
+theorem primrecSuccIdentity_193 {x y : F} (h : S.baseValuation (x - y) < S.baseValuation y) (d : S.Dir) :
+    ValuationComplexes.ord (S.w d x) = ValuationComplexes.ord (S.w d y) := by
   have := mapZeroZeroLtIffLt_7 S h d
   rw [Valuation.map_eq_of_sub_lt (S.w d) this]
 
-theorem primrecSuccIff_73 {g : F} (hg : S.finsuppStrictBound g = 1) (d : S.Dir) : S.w d g ≤ 1 ↔ 0 ≤ primrecSucc (S.w d g) := by
+theorem primrecSuccIff_73 {g : F} (hg : S.baseValuation g = 1) (d : S.Dir) : S.w d g ≤ 1 ↔ 0 ≤ ValuationComplexes.ord (S.w d g) := by
   have g0Impl : g ≠ 0 := by rintro rfl; simp at hg
   rw [valuationIffComap ((Valuation.ne_zero_iff _).mpr g0Impl) one_ne_zero, normRightCongrRight, valueEqZero_15, S.size, hg, valueEqZero_15]
   simp
 
-theorem primrecSuccIff_25 {g : F} (hg : S.finsuppStrictBound g = 1) (d : S.Dir) : S.w d g < 1 ↔ 0 < primrecSucc (S.w d g) := by
+theorem primrecSuccIff_25 {g : F} (hg : S.baseValuation g = 1) (d : S.Dir) : S.w d g < 1 ↔ 0 < ValuationComplexes.ord (S.w d g) := by
   have g0Impl : g ≠ 0 := by rintro rfl; simp at hg
   rw [maximalIdealIff ((Valuation.ne_zero_iff _).mpr g0Impl) one_ne_zero, normRightCongrRight, valueEqZero_15, S.size, hg, valueEqZero_15]
   simp
 
-theorem algebraMapLeOne_19 {c : K} (hc : S.finsuppStrictBound (algebraMap K F c) ≤ 1) (d : S.Dir) :
+theorem algebraMapLeOne_19 {c : K} (hc : S.baseValuation (algebraMap K F c) ≤ 1) (d : S.Dir) :
     S.w d (algebraMap K F c) ≤ 1 := by
   by_cases c0 : c = 0
   · simp [c0]
   have h0 : algebraMap K F c ≠ 0 := by simpa using c0
-  have hc' : logLeNatAbs (S.finsuppStrictBound (algebraMap K F c)) ≤ 0 := by
+  have hc' : logSize (S.baseValuation (algebraMap K F c)) ≤ 0 := by
     rw [valuationIffComap ((Valuation.ne_zero_iff _).mpr h0) one_ne_zero, valueEqZero_15] at hc
     rcases hc with h | h
     · exact h.le
@@ -133,13 +133,13 @@ theorem algebraMapLeOne_19 {c : K} (hc : S.finsuppStrictBound (algebraMap K F c)
   · exact Or.inl h
   · exact Or.inr ⟨h, le_rfl⟩
 
-theorem algebraMapEqOne_43 {c : K} (hc : S.finsuppStrictBound (algebraMap K F c) = 1) (d : S.Dir) :
+theorem algebraMapEqOne_43 {c : K} (hc : S.baseValuation (algebraMap K F c) = 1) (d : S.Dir) :
     S.w d (algebraMap K F c) = 1 := by
   have h0 : algebraMap K F c ≠ 0 := by rintro h; rw [h] at hc; simp at hc
   rw [multiplicativeIdentity ((Valuation.ne_zero_iff _).mpr h0), S.size, S.const, hc, valueEqZero_15, valuationEq]; rfl
 
-theorem algebraMapStrictBound_16 {g : F} (hg : S.finsuppStrictBound g = 1) {d : S.Dir} (hd : primrecSucc (S.w d g) < 0) {c : K}
-    (hc : S.finsuppStrictBound (algebraMap K F c) ≤ 1) : S.w d (algebraMap K F c) < S.w d g := by
+theorem algebraMapStrictBound_16 {g : F} (hg : S.baseValuation g = 1) {d : S.Dir} (hd : ValuationComplexes.ord (S.w d g) < 0) {c : K}
+    (hc : S.baseValuation (algebraMap K F c) ≤ 1) : S.w d (algebraMap K F c) < S.w d g := by
   have h1 : 1 < S.w d g := by
     rw [← not_le, primrecSuccIff_73 S hg]; omega
   exact lt_of_le_of_lt (algebraMapLeOne_19 S hc d) h1
@@ -239,68 +239,68 @@ end primrecSuccPush
 
 namespace primrecSuccPush
 
-variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D)
+variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DirectionalSystem 2 K F D)
 
 def PrimrecSuccCondition_2 (X : Set S.Dir) (t : F) : Prop := FieldCharZeroCharZeroQuotData S t ∧ D t ≠ 0 ∧ ∀ g, g ≠ 0 →
-  S.finsuppStrictBound (D g * t) = S.finsuppStrictBound g * S.finsuppStrictBound (D t) →
-    ∀ d, primrecSucc (S.w d g) - 1 ≤ primrecSucc (S.w d (D g)) ∧ (0 ≤ primrecSucc (S.w d g) → 0 ≤ primrecSucc (S.w d (D g))) ∧
-      (d ∈ X → primrecSucc (S.w d g) ≤ primrecSucc (S.w d (D g)))
+  S.baseValuation (D g * t) = S.baseValuation g * S.baseValuation (D t) →
+    ∀ d, ValuationComplexes.ord (S.w d g) - 1 ≤ ValuationComplexes.ord (S.w d (D g)) ∧ (0 ≤ ValuationComplexes.ord (S.w d g) → 0 ≤ ValuationComplexes.ord (S.w d (D g))) ∧
+      (d ∈ X → ValuationComplexes.ord (S.w d g) ≤ ValuationComplexes.ord (S.w d (D g)))
 
-theorem algebraMapEqOne_55 {g : F} (hg : S.finsuppStrictBound g = 1) {d0 : S.Dir} (hd0Impl : primrecSucc (S.w d0 g) < 0) {c : K}
-    (hc : S.finsuppStrictBound (algebraMap K F c) ≤ 1) : S.finsuppStrictBound (g - algebraMap K F c) = 1 := by
+theorem algebraMapEqOne_55 {g : F} (hg : S.baseValuation g = 1) {d0 : S.Dir} (hd0Impl : ValuationComplexes.ord (S.w d0 g) < 0) {c : K}
+    (hc : S.baseValuation (algebraMap K F c) ≤ 1) : S.baseValuation (g - algebraMap K F c) = 1 := by
   have e : S.w d0 (g - algebraMap K F c) = S.w d0 g := by
     apply Valuation.map_eq_of_sub_lt
     rw [show g - algebraMap K F c - g = -algebraMap K F c by ring, Valuation.map_neg]
     exact algebraMapStrictBound_16 S hg hd0Impl hc
   have g0Impl : S.w d0 g ≠ 0 := by
-    intro h0; rw [h0, primrecSucc] at hd0Impl; simp at hd0Impl
+    intro h0; rw [h0, ValuationComplexes.ord] at hd0Impl; simp at hd0Impl
   have h0 : g - algebraMap K F c ≠ 0 := by
     intro h; rw [h, map_zero] at e; exact g0Impl e.symm
   rw [iffValuationEq S h0, ← S.size d0, e, S.size, hg, valueEqZero_15]
 
-theorem sMemEval (X : Set S.Dir) {t : F} (hT : PrimrecSuccCondition_2 S X t) {g : F} (hg : S.finsuppStrictBound g = 1) {d0 : S.Dir}
-    (hd0Impl : primrecSucc (S.w d0 g) < 0) {r : ℕ} (c : Fin r → K) (k : Fin r → ℕ) (l : ℕ)
+theorem sMemEval (X : Set S.Dir) {t : F} (hT : PrimrecSuccCondition_2 S X t) {g : F} (hg : S.baseValuation g = 1) {d0 : S.Dir}
+    (hd0Impl : ValuationComplexes.ord (S.w d0 g) < 0) {r : ℕ} (c : Fin r → K) (k : Fin r → ℕ) (l : ℕ)
     (hk : ∀ i, Odd (k i)) (hl : Odd l)
-    (hc : ∀ i, S.finsuppStrictBound (algebraMap K F (c i)) ≤ 1 ∧ ∀ j, i ≠ j → S.finsuppStrictBound (algebraMap K F (c i - c j)) = 1)
-    (hdivImpl : ∀ d, d ∉ X → (primrecSucc (S.w d g) < 0 → (l : ℤ) ∣ primrecSucc (S.w d g)) ∧ ∀ i,
-      0 < primrecSucc (S.w d (g - algebraMap K F (c i))) → (k i : ℤ) ∣ primrecSucc (S.w d (g - algebraMap K F (c i))))
-    (regularOnAlgebraMap_2 : S.finsuppStrictBound (D g * t) = S.finsuppStrictBound g * S.finsuppStrictBound (D t)) :
+    (hc : ∀ i, S.baseValuation (algebraMap K F (c i)) ≤ 1 ∧ ∀ j, i ≠ j → S.baseValuation (algebraMap K F (c i - c j)) = 1)
+    (hdivImpl : ∀ d, d ∉ X → (ValuationComplexes.ord (S.w d g) < 0 → (l : ℤ) ∣ ValuationComplexes.ord (S.w d g)) ∧ ∀ i,
+      0 < ValuationComplexes.ord (S.w d (g - algebraMap K F (c i))) → (k i : ℤ) ∣ ValuationComplexes.ord (S.w d (g - algebraMap K F (c i))))
+    (regularOnAlgebraMap_2 : S.baseValuation (D g * t) = S.baseValuation g * S.baseValuation (D t)) :
     (r : ℚ) - 1 ≤ ∑ i, (1 : ℚ) / k i + 1 / l := by
   obtain ⟨_, ht, hDir_52⟩ := hT
   have g0Impl : g ≠ 0 := by rintro rfl; simp at hg
   set gi : Fin r → F := fun i => g - algebraMap K F (c i) with hgi
-  have hDir_3 : ∀ i, S.finsuppStrictBound (gi i) = 1 := fun i => algebraMapEqOne_55 S hg hd0Impl (hc i).1
+  have hDir_3 : ∀ i, S.baseValuation (gi i) = 1 := fun i => algebraMapEqOne_55 S hg hd0Impl (hc i).1
   have hDir_30 : ∀ i, gi i ≠ 0 := fun i h => by have := hDir_3 i; rw [h] at this; simp at this
   have hDir_11 : ∀ i, D (gi i) = D g := fun i => by simp [hgi]
-  have Dt0 : S.finsuppStrictBound (D t) ≠ 0 := (Valuation.ne_zero_iff _).mpr ht
+  have Dt0 : S.baseValuation (D t) ≠ 0 := (Valuation.ne_zero_iff _).mpr ht
   have hDir_23 : D g ≠ 0 := by
     intro h0; rw [h0, zero_mul, map_zero, hg, one_mul] at regularOnAlgebraMap_2; exact Dt0 regularOnAlgebraMap_2.symm
   have cg := hDir_52 g g0Impl regularOnAlgebraMap_2
-  have hPrimrecSuccBound : ∀ i d, primrecSucc (S.w d (gi i)) - 1 ≤ primrecSucc (S.w d (D g)) ∧
-      (0 ≤ primrecSucc (S.w d (gi i)) → 0 ≤ primrecSucc (S.w d (D g))) ∧
-      (d ∈ X → primrecSucc (S.w d (gi i)) ≤ primrecSucc (S.w d (D g))) := fun i d => by
+  have hPrimrecSuccBound : ∀ i d, ValuationComplexes.ord (S.w d (gi i)) - 1 ≤ ValuationComplexes.ord (S.w d (D g)) ∧
+      (0 ≤ ValuationComplexes.ord (S.w d (gi i)) → 0 ≤ ValuationComplexes.ord (S.w d (D g))) ∧
+      (d ∈ X → ValuationComplexes.ord (S.w d (gi i)) ≤ ValuationComplexes.ord (S.w d (D g))) := fun i d => by
     have := hDir_52 (gi i) (hDir_30 i) (by rw [hDir_11 i, hDir_3 i, ← hg]; exact regularOnAlgebraMap_2) d
     rwa [hDir_11 i] at this
   set h := D g / ∏ i, gi i with hh
   have polynomialIff : ∏ i, gi i ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hDir_30 i
   have h0 : h ≠ 0 := div_ne_zero hDir_23 polynomialIff
   have nz : ∀ d {x : F}, x ≠ 0 → S.w d x ≠ 0 := fun d x hx => (Valuation.ne_zero_iff _).mpr hx
-  have hOLeH : ∀ d, primrecSucc (S.w d h) = primrecSucc (S.w d (D g)) - ∑ i, primrecSucc (S.w d (gi i)) := by
+  have hOLeH : ∀ d, ValuationComplexes.ord (S.w d h) = ValuationComplexes.ord (S.w d (D g)) - ∑ i, ValuationComplexes.ord (S.w d (gi i)) := by
     intro d
     rw [hh, map_div₀, primrecSuccIdentity_5 (nz d hDir_23) (nz d polynomialIff), map_prod, primrecSuccIdentity_219 _ _ fun i => nz d (hDir_30 i)]
-  have pole : ∀ d, primrecSucc (S.w d g) < 0 → ∀ i, primrecSucc (S.w d (gi i)) = primrecSucc (S.w d g) := by
+  have pole : ∀ d, ValuationComplexes.ord (S.w d g) < 0 → ∀ i, ValuationComplexes.ord (S.w d (gi i)) = ValuationComplexes.ord (S.w d g) := by
     intro d hd i
     congr 1
     apply Valuation.map_eq_of_sub_lt
     rw [show gi i - g = -algebraMap K F (c i) by simp [hgi], Valuation.map_neg]
     exact algebraMapStrictBound_16 S hg hd (hc i).1
-  have hPrimrecSuccEqBy_3 : ∀ d, 0 ≤ primrecSucc (S.w d g) → ∀ i, 0 ≤ primrecSucc (S.w d (gi i)) := by
+  have hPrimrecSuccEqBy_3 : ∀ d, 0 ≤ ValuationComplexes.ord (S.w d g) → ∀ i, 0 ≤ ValuationComplexes.ord (S.w d (gi i)) := by
     intro d hd i
     rw [← primrecSuccIff_73 S (hDir_3 i)]
     have h1 := (primrecSuccIff_73 S hg d).mpr hd
     have h2 := algebraMapLeOne_19 S (hc i).1 d
     exact le_trans (Valuation.map_sub _ _ _) (max_le h1 h2)
-  have uniq : ∀ d i j, 0 < primrecSucc (S.w d (gi i)) → 0 < primrecSucc (S.w d (gi j)) → i = j := by
+  have uniq : ∀ d i j, 0 < ValuationComplexes.ord (S.w d (gi i)) → 0 < ValuationComplexes.ord (S.w d (gi j)) → i = j := by
     intro d i j hi hj
     by_contra hij
     rw [← primrecSuccIff_25 S (hDir_3 i)] at hi
@@ -315,29 +315,29 @@ theorem sMemEval (X : Set S.Dir) {t : F} (hT : PrimrecSuccCondition_2 S X t) {g 
   have hLogEqLogPos_2 : 0 < l := hl.pos
   set s : Finset S.Dir := (S.fin h).toFinset ∪ (S.fin g).toFinset ∪
     Finset.univ.biUnion fun i => (S.fin (gi i)).toFinset with hs
-  have hsum : ∀ x : F, (x = h ∨ x = g ∨ ∃ i, x = gi i) → ∑ d ∈ s, primrecSucc (S.w d x) = 0 := by
+  have hsum : ∀ x : F, (x = h ∨ x = g ∨ ∃ i, x = gi i) → ∑ d ∈ s, ValuationComplexes.ord (S.w d x) = 0 := by
     intro x hx
     rw [← finsum_eq_sum_of_support_subset _ ?_]
     · exact S.sum x
     intro d hd
-    have hd' : d ∈ {d | primrecSucc (S.w d x) ≠ 0} := hd
+    have hd' : d ∈ {d | ValuationComplexes.ord (S.w d x) ≠ 0} := hd
     simp only [hs, Finset.coe_union, Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ,
       Set.iUnion_true, Set.mem_union, Set.mem_iUnion, Set.Finite.coe_toFinset]
     rcases hx with rfl | rfl | ⟨i, rfl⟩
     · exact Or.inl (Or.inl hd')
     · exact Or.inl (Or.inr hd')
     · exact Or.inr ⟨i, hd'⟩
-  have rel : ∀ d i, max 0 (primrecSucc (S.w d (gi i))) = primrecSucc (S.w d (gi i)) + max 0 (-primrecSucc (S.w d g)) := by
+  have rel : ∀ d i, max 0 (ValuationComplexes.ord (S.w d (gi i))) = ValuationComplexes.ord (S.w d (gi i)) + max 0 (-ValuationComplexes.ord (S.w d g)) := by
     intro d i
-    rcases lt_or_ge (primrecSucc (S.w d g)) 0 with ho | ho
+    rcases lt_or_ge (ValuationComplexes.ord (S.w d g)) 0 with ho | ho
     · rw [pole d ho i]; omega
     · have := hPrimrecSuccEqBy_3 d ho i; omega
   have hByIdentity_543 : d0 ∈ s := by
     simp only [hs, Finset.mem_union, Set.Finite.mem_toFinset]
-    exact Or.inl (Or.inr (show primrecSucc (S.w d0 g) ≠ 0 by omega))
-  refine subLeSum_3 s r k l (fun d => ((max 0 (-primrecSucc (S.w d g)) : ℤ) : ℚ)) (fun d => (primrecSucc (S.w d h) : ℚ))
-    (fun i d => ((max 0 (primrecSucc (S.w d (gi i))) : ℤ) : ℚ)) (fun d => by exact_mod_cast le_max_left _ _)
-    d0 hByIdentity_543 (by exact_mod_cast (show 0 < max 0 (-primrecSucc (S.w d0 g)) by omega)) ?_ ?_ ?_
+    exact Or.inl (Or.inr (show ValuationComplexes.ord (S.w d0 g) ≠ 0 by omega))
+  refine subLeSum_3 s r k l (fun d => ((max 0 (-ValuationComplexes.ord (S.w d g)) : ℤ) : ℚ)) (fun d => (ValuationComplexes.ord (S.w d h) : ℚ))
+    (fun i d => ((max 0 (ValuationComplexes.ord (S.w d (gi i))) : ℤ) : ℚ)) (fun d => by exact_mod_cast le_max_left _ _)
+    d0 hByIdentity_543 (by exact_mod_cast (show 0 < max 0 (-ValuationComplexes.ord (S.w d0 g)) by omega)) ?_ ?_ ?_
   · have := hsum h (Or.inl rfl)
     exact_mod_cast this
   · intro i
@@ -345,11 +345,11 @@ theorem sMemEval (X : Set S.Dir) {t : F} (hT : PrimrecSuccCondition_2 S X t) {g 
     simp only [rel]
     push_cast
     rw [Finset.sum_add_distrib]
-    have h' : ∑ d ∈ s, (primrecSucc (S.w d (gi i)) : ℚ) = 0 := by exact_mod_cast this
+    have h' : ∑ d ∈ s, (ValuationComplexes.ord (S.w d (gi i)) : ℚ) = 0 := by exact_mod_cast this
     rw [h', zero_add]
   · intro d
-    have := evalLeRoots r k l kpos hLogEqLogPos_2 (d ∈ X) (primrecSucc (S.w d g)) (primrecSucc (S.w d (D g)))
-      (fun i => primrecSucc (S.w d (gi i))) (pole d) (hPrimrecSuccEqBy_3 d) (uniq d) (cg d).1 (cg d).2.1 (cg d).2.2
+    have := evalLeRoots r k l kpos hLogEqLogPos_2 (d ∈ X) (ValuationComplexes.ord (S.w d g)) (ValuationComplexes.ord (S.w d (D g)))
+      (fun i => ValuationComplexes.ord (S.w d (gi i))) (pole d) (hPrimrecSuccEqBy_3 d) (uniq d) (cg d).1 (cg d).2.1 (cg d).2.2
       (fun i => (hPrimrecSuccBound i d).1) (fun hX i => (hPrimrecSuccBound i d).2.2 hX) (fun hX => hdivImpl d hX)
     rw [← hOLeH d] at this
     exact this
@@ -376,36 +376,36 @@ theorem xEqOne_5 {x : Γ} (h : x ^ 2 = 1) : x = 1 := by
   rw [mul_one, ← sq, h] at this
   exact absurd (lt_of_le_of_lt this h1) (lt_irrefl _)
 
-variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D)
+variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DirectionalSystem 2 K F D)
 
-theorem oneStrictBound_13 : S.finsuppStrictBound (2 : F) < 1 := by
+theorem oneStrictBound_13 : S.baseValuation (2 : F) < 1 := by
   have := S.small; simpa using this
 
-theorem mulLtOne_2 {x : F} (hx : S.finsuppStrictBound x ≤ 1) : S.finsuppStrictBound (2 * x) < 1 := by
+theorem mulLtOne_2 {x : F} (hx : S.baseValuation x ≤ 1) : S.baseValuation (2 * x) < 1 := by
   rw [map_mul]
-  calc S.finsuppStrictBound 2 * S.finsuppStrictBound x ≤ S.finsuppStrictBound 2 * 1 := mul_le_mul_right hx _
-    _ = S.finsuppStrictBound 2 := mul_one _
+  calc S.baseValuation 2 * S.baseValuation x ≤ S.baseValuation 2 * 1 := mul_le_mul_right hx _
+    _ = S.baseValuation 2 := mul_one _
     _ < 1 := oneStrictBound_13 S
 
-theorem disjointEqPolynomialIff {X : Set S.Dir} {t : F} (hT : PrimrecSuccCondition_2 S X t) {g : F} (hg : S.finsuppStrictBound g = 1)
-    (hna : S.finsuppStrictBound (D g * t) ≠ S.finsuppStrictBound g * S.finsuppStrictBound (D t)) : ∃ a, S.finsuppStrictBound (g - a ^ 2) < 1 := by
+theorem disjointEqPolynomialIff {X : Set S.Dir} {t : F} (hT : PrimrecSuccCondition_2 S X t) {g : F} (hg : S.baseValuation g = 1)
+    (hna : S.baseValuation (D g * t) ≠ S.baseValuation g * S.baseValuation (D t)) : ∃ a, S.baseValuation (g - a ^ 2) < 1 := by
   obtain ⟨⟨⟨_, hnorm, happ⟩, hDle⟩, ht, _⟩ := hT
   obtain ⟨a, b, he⟩ := happ g
   rw [hg, mul_one] at he
   have he1 := lt_of_le_of_lt he (oneStrictBound_13 S)
   set e := g - a ^ 2 - t * b ^ 2 with measurableEquivPiFinSuccAbove
-  have hs1 : S.finsuppStrictBound (a ^ 2 + t * b ^ 2) = 1 := by
+  have hs1 : S.baseValuation (a ^ 2 + t * b ^ 2) = 1 := by
     rw [← hg]; apply Valuation.map_eq_of_sub_lt
     rw [show a ^ 2 + t * b ^ 2 - g = -e by rw [measurableEquivPiFinSuccAbove]; ring, Valuation.map_neg, hg]; exact he1
   rw [hnorm] at hs1
-  have ha2Impl : S.finsuppStrictBound a ^ 2 ≤ 1 := hs1 ▸ le_max_left _ _
-  have hb2 : S.finsuppStrictBound t * S.finsuppStrictBound b ^ 2 ≤ 1 := hs1 ▸ le_max_right _ _
+  have ha2Impl : S.baseValuation a ^ 2 ≤ 1 := hs1 ▸ le_max_left _ _
+  have hb2 : S.baseValuation t * S.baseValuation b ^ 2 ≤ 1 := hs1 ▸ le_max_right _ _
   have ha1Impl := xLeOne_5 ha2Impl
-  have valueEqZero_27 : S.finsuppStrictBound (D t) ≠ 0 := (Valuation.ne_zero_iff _).mpr ht
-  have hZeroLtIffIdentity_11 : 0 < S.finsuppStrictBound (D t) := zero_lt_iff.mpr valueEqZero_27
-  have htbImpl : S.finsuppStrictBound (t * b ^ 2) < 1 := by
+  have argumentInProof_442 : S.baseValuation (D t) ≠ 0 := (Valuation.ne_zero_iff _).mpr ht
+  have hZeroLtIffIdentity_11 : 0 < S.baseValuation (D t) := zero_lt_iff.mpr argumentInProof_442
+  have htbImpl : S.baseValuation (t * b ^ 2) < 1 := by
     by_contra hgeImpl
-    have h1 : S.finsuppStrictBound (t * b ^ 2) = 1 := by
+    have h1 : S.baseValuation (t * b ^ 2) = 1 := by
       rw [map_mul, map_pow] at hgeImpl ⊢; exact le_antisymm hb2 (not_lt.mp hgeImpl)
     apply hna
     rw [hg, one_mul]
@@ -418,28 +418,28 @@ theorem disjointEqPolynomialIff {X : Set S.Dir} {t : F} (hT : PrimrecSuccConditi
       ring
     rw [hCastSuccIdentity, Valuation.map_add_eq_of_lt_right, map_mul, h1, one_mul]
     rw [map_mul, h1, one_mul]
-    have hMulEqMulLtOfLtOneLeft : ∀ y : Γ, y ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound (D t) → y < S.finsuppStrictBound (D t) := fun y hy =>
+    have hMulEqMulLtOfLtOneLeft : ∀ y : Γ, y ≤ S.baseValuation 2 * S.baseValuation (D t) → y < S.baseValuation (D t) := fun y hy =>
       lt_of_le_of_lt hy (by
-        calc S.finsuppStrictBound 2 * S.finsuppStrictBound (D t) < 1 * S.finsuppStrictBound (D t) := mul_lt_mul_of_pos_right (oneStrictBound_13 S) hZeroLtIffIdentity_11
-          _ = S.finsuppStrictBound (D t) := one_mul _)
+        calc S.baseValuation 2 * S.baseValuation (D t) < 1 * S.baseValuation (D t) := mul_lt_mul_of_pos_right (oneStrictBound_13 S) hZeroLtIffIdentity_11
+          _ = S.baseValuation (D t) := one_mul _)
     refine Valuation.map_add_lt _ (Valuation.map_add_lt _ ?_ ?_) ?_
-    · calc S.finsuppStrictBound (D e * t) ≤ S.finsuppStrictBound e * S.finsuppStrictBound (D t) := hDle e
-        _ < 1 * S.finsuppStrictBound (D t) := mul_lt_mul_of_pos_right he1 hZeroLtIffIdentity_11
-        _ = S.finsuppStrictBound (D t) := one_mul _
+    · calc S.baseValuation (D e * t) ≤ S.baseValuation e * S.baseValuation (D t) := hDle e
+        _ < 1 * S.baseValuation (D t) := mul_lt_mul_of_pos_right he1 hZeroLtIffIdentity_11
+        _ = S.baseValuation (D t) := one_mul _
     · apply hMulEqMulLtOfLtOneLeft
       rw [map_mul, map_mul]
-      calc S.finsuppStrictBound 2 * S.finsuppStrictBound a * S.finsuppStrictBound (D a * t) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound a * (S.finsuppStrictBound a * S.finsuppStrictBound (D t)) :=
+      calc S.baseValuation 2 * S.baseValuation a * S.baseValuation (D a * t) ≤ S.baseValuation 2 * S.baseValuation a * (S.baseValuation a * S.baseValuation (D t)) :=
             mul_le_mul_right (hDle a) _
-        _ = S.finsuppStrictBound 2 * (S.finsuppStrictBound a ^ 2 * S.finsuppStrictBound (D t)) := by rw [sq]; ac_rfl
-        _ ≤ S.finsuppStrictBound 2 * (1 * S.finsuppStrictBound (D t)) := mul_le_mul_right (mul_le_mul_left ha2Impl _) _
-        _ = S.finsuppStrictBound 2 * S.finsuppStrictBound (D t) := by rw [one_mul]
+        _ = S.baseValuation 2 * (S.baseValuation a ^ 2 * S.baseValuation (D t)) := by rw [sq]; ac_rfl
+        _ ≤ S.baseValuation 2 * (1 * S.baseValuation (D t)) := mul_le_mul_right (mul_le_mul_left ha2Impl _) _
+        _ = S.baseValuation 2 * S.baseValuation (D t) := by rw [one_mul]
     · apply hMulEqMulLtOfLtOneLeft
       rw [map_mul, map_mul, map_mul]
-      calc S.finsuppStrictBound 2 * (S.finsuppStrictBound t * S.finsuppStrictBound b) * S.finsuppStrictBound (D b * t) ≤
-            S.finsuppStrictBound 2 * (S.finsuppStrictBound t * S.finsuppStrictBound b) * (S.finsuppStrictBound b * S.finsuppStrictBound (D t)) := mul_le_mul_right (hDle b) _
-        _ = S.finsuppStrictBound 2 * ((S.finsuppStrictBound t * S.finsuppStrictBound b ^ 2) * S.finsuppStrictBound (D t)) := by rw [sq]; ac_rfl
-        _ ≤ S.finsuppStrictBound 2 * (1 * S.finsuppStrictBound (D t)) := mul_le_mul_right (mul_le_mul_left hb2 _) _
-        _ = S.finsuppStrictBound 2 * S.finsuppStrictBound (D t) := by rw [one_mul]
+      calc S.baseValuation 2 * (S.baseValuation t * S.baseValuation b) * S.baseValuation (D b * t) ≤
+            S.baseValuation 2 * (S.baseValuation t * S.baseValuation b) * (S.baseValuation b * S.baseValuation (D t)) := mul_le_mul_right (hDle b) _
+        _ = S.baseValuation 2 * ((S.baseValuation t * S.baseValuation b ^ 2) * S.baseValuation (D t)) := by rw [sq]; ac_rfl
+        _ ≤ S.baseValuation 2 * (1 * S.baseValuation (D t)) := mul_le_mul_right (mul_le_mul_left hb2 _) _
+        _ = S.baseValuation 2 * S.baseValuation (D t) := by rw [one_mul]
   refine ⟨a, ?_⟩
   rw [show g - a ^ 2 = e + t * b ^ 2 by rw [measurableEquivPiFinSuccAbove]; ring]
   exact Valuation.map_add_lt _ he1 htbImpl
@@ -448,69 +448,69 @@ end primrecSuccPush
 
 namespace primrecSuccPush
 
-variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D)
+variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DirectionalSystem 2 K F D)
 
-theorem primrecSuccIdentity_55 {x y : F} (hx : S.finsuppStrictBound x = 1) (h : S.finsuppStrictBound (x - y ^ 2) < 1) :
-    S.finsuppStrictBound y = 1 ∧ ∀ d, primrecSucc (S.w d x) = 2 * primrecSucc (S.w d y) := by
-  have h2 : S.finsuppStrictBound (y ^ 2) = 1 := by
+theorem primrecSuccIdentity_55 {x y : F} (hx : S.baseValuation x = 1) (h : S.baseValuation (x - y ^ 2) < 1) :
+    S.baseValuation y = 1 ∧ ∀ d, ValuationComplexes.ord (S.w d x) = 2 * ValuationComplexes.ord (S.w d y) := by
+  have h2 : S.baseValuation (y ^ 2) = 1 := by
     rw [← hx]; apply Valuation.map_eq_of_sub_lt
     rw [show y ^ 2 - x = -(x - y ^ 2) by ring, Valuation.map_neg, hx]; exact h
-  have y1Impl : S.finsuppStrictBound y = 1 := xEqOne_5 (by rw [← map_pow]; exact h2)
+  have y1Impl : S.baseValuation y = 1 := xEqOne_5 (by rw [← map_pow]; exact h2)
   have y0Impl : y ≠ 0 := by rintro rfl; simp at y1Impl
   refine ⟨y1Impl, fun d => ?_⟩
   rw [primrecSuccIdentity_193 S (by rw [h2]; exact h) d, map_pow,
     primrecSuccIdentity_2 ((Valuation.ne_zero_iff _).mpr y0Impl) 2]
   push_cast; ring
 
-theorem powLtOne_9 {a A g : F} (hA : S.finsuppStrictBound A ≤ 1) (ha : S.finsuppStrictBound a ≤ 1) (hga : S.finsuppStrictBound (g - a ^ 2) < 1) :
-    S.finsuppStrictBound (g - A ^ 2 - (a - A) ^ 2) < 1 := by
+theorem powLtOne_9 {a A g : F} (hA : S.baseValuation A ≤ 1) (ha : S.baseValuation a ≤ 1) (hga : S.baseValuation (g - a ^ 2) < 1) :
+    S.baseValuation (g - A ^ 2 - (a - A) ^ 2) < 1 := by
   rw [show g - A ^ 2 - (a - A) ^ 2 = (g - a ^ 2) + 2 * (A * (a - A)) by ring]
   refine Valuation.map_add_lt _ hga (mulLtOne_2 S ?_)
   rw [map_mul]
-  calc S.finsuppStrictBound A * S.finsuppStrictBound (a - A) ≤ S.finsuppStrictBound A * 1 :=
+  calc S.baseValuation A * S.baseValuation (a - A) ≤ S.baseValuation A * 1 :=
         mul_le_mul_right (le_trans (Valuation.map_sub _ _ _) (max_le ha hA)) _
-    _ = S.finsuppStrictBound A := mul_one _
+    _ = S.baseValuation A := mul_one _
     _ ≤ 1 := hA
 
-theorem subEqOne_15 {B C : F} (hB : S.finsuppStrictBound B ≤ 1) (hC : S.finsuppStrictBound C ≤ 1) (h : S.finsuppStrictBound (B ^ 2 - C ^ 2) = 1) :
-    S.finsuppStrictBound (B - C) = 1 := by
+theorem subEqOne_15 {B C : F} (hB : S.baseValuation B ≤ 1) (hC : S.baseValuation C ≤ 1) (h : S.baseValuation (B ^ 2 - C ^ 2) = 1) :
+    S.baseValuation (B - C) = 1 := by
   apply xEqOne_5
   rw [← map_pow, ← h]
   apply Valuation.map_eq_of_sub_lt
   rw [show (B - C) ^ 2 - (B ^ 2 - C ^ 2) = 2 * (C * (C - B)) by ring, h]
   refine mulLtOne_2 S ?_
   rw [map_mul]
-  calc S.finsuppStrictBound C * S.finsuppStrictBound (C - B) ≤ S.finsuppStrictBound C * 1 :=
+  calc S.baseValuation C * S.baseValuation (C - B) ≤ S.baseValuation C * 1 :=
         mul_le_mul_right (le_trans (Valuation.map_sub _ _ _) (max_le hC hB)) _
-    _ = S.finsuppStrictBound C := mul_one _
+    _ = S.baseValuation C := mul_one _
     _ ≤ 1 := hC
 
 theorem adjoinEqTop [IsAlgClosed K] (X : Set S.Dir) {t : F} (hT : PrimrecSuccCondition_2 S X t) {r : ℕ} (k : Fin r → ℕ)
     (l : ℕ) (hk : ∀ i, Odd (k i)) (hl : Odd l) (d0 : S.Dir) (n : ℕ) :
-    ∀ (g : F) (c : Fin r → K), S.finsuppStrictBound g = 1 → primrecSucc (S.w d0 g) = -(n : ℤ) → 0 < n →
-    (∀ i, S.finsuppStrictBound (algebraMap K F (c i)) ≤ 1 ∧ ∀ j, i ≠ j → S.finsuppStrictBound (algebraMap K F (c i - c j)) = 1) →
-    (∀ d, d ∉ X → (primrecSucc (S.w d g) < 0 → (l : ℤ) ∣ primrecSucc (S.w d g)) ∧ ∀ i,
-      0 < primrecSucc (S.w d (g - algebraMap K F (c i))) →
-        (k i : ℤ) ∣ primrecSucc (S.w d (g - algebraMap K F (c i)))) →
+    ∀ (g : F) (c : Fin r → K), S.baseValuation g = 1 → ValuationComplexes.ord (S.w d0 g) = -(n : ℤ) → 0 < n →
+    (∀ i, S.baseValuation (algebraMap K F (c i)) ≤ 1 ∧ ∀ j, i ≠ j → S.baseValuation (algebraMap K F (c i - c j)) = 1) →
+    (∀ d, d ∉ X → (ValuationComplexes.ord (S.w d g) < 0 → (l : ℤ) ∣ ValuationComplexes.ord (S.w d g)) ∧ ∀ i,
+      0 < ValuationComplexes.ord (S.w d (g - algebraMap K F (c i))) →
+        (k i : ℤ) ∣ ValuationComplexes.ord (S.w d (g - algebraMap K F (c i)))) →
     (r : ℚ) - 1 ≤ ∑ i, (1 : ℚ) / k i + 1 / l := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro g c hg hn valuePos_20 hc hdivImpl
-  by_cases regularOnAlgebraMap_2 : S.finsuppStrictBound (D g * t) = S.finsuppStrictBound g * S.finsuppStrictBound (D t)
+  by_cases regularOnAlgebraMap_2 : S.baseValuation (D g * t) = S.baseValuation g * S.baseValuation (D t)
   · exact sMemEval S X hT hg (d0 := d0) (by omega) c k l hk hl hc hdivImpl regularOnAlgebraMap_2
   obtain ⟨a, ha⟩ := disjointEqPolynomialIff S hT hg regularOnAlgebraMap_2
   obtain ⟨a1, hga⟩ := primrecSuccIdentity_55 S hg ha
   choose s hs using fun i => IsAlgClosed.exists_pow_nat_eq (c i) (n := 2) two_pos
   have hasCompactSupportInProof_5 : ∀ i, algebraMap K F (c i) = algebraMap K F (s i) ^ 2 := fun i => by
     rw [← hs i, map_pow]
-  have hA1 : ∀ i, S.finsuppStrictBound (algebraMap K F (s i)) ≤ 1 := fun i =>
+  have hA1 : ∀ i, S.baseValuation (algebraMap K F (s i)) ≤ 1 := fun i =>
     xLeOne_5 (by rw [← map_pow, ← hasCompactSupportInProof_5]; exact (hc i).1)
-  have hgcImpl : ∀ i d, primrecSucc (S.w d (g - algebraMap K F (c i))) =
-      2 * primrecSucc (S.w d (a - algebraMap K F (s i))) := fun i d => by
-    have hu := algebraMapEqOne_55 S hg (show primrecSucc (S.w d0 g) < 0 by omega) (hc i).1
+  have hgcImpl : ∀ i d, ValuationComplexes.ord (S.w d (g - algebraMap K F (c i))) =
+      2 * ValuationComplexes.ord (S.w d (a - algebraMap K F (s i))) := fun i d => by
+    have hu := algebraMapEqOne_55 S hg (show ValuationComplexes.ord (S.w d0 g) < 0 by omega) (hc i).1
     rw [hasCompactSupportInProof_5 i] at hu ⊢
     exact (primrecSuccIdentity_55 S hu (powLtOne_9 S (hA1 i) a1.le ha)).2 d
-  have hm : primrecSucc (S.w d0 a) = -((n / 2 : ℕ) : ℤ) := by have := hga d0; omega
+  have hm : ValuationComplexes.ord (S.w d0 a) = -((n / 2 : ℕ) : ℤ) := by have := hga d0; omega
   have h0 := hga d0
   refine ih (n / 2) (by omega) a s a1 hm (by omega) ?_ ?_
   · intro i
@@ -530,12 +530,12 @@ end primrecSuccPush
 theorem primrecSuccPush : SubmonoidEndDualNumberCondition := by
   intro K F _ _ _ _ _ D u _ S X g r c k l hC hg hnc hk hl hc _ hdivImpl
   obtain ⟨t, hT⟩ := hC
-  obtain ⟨d0, hd0Impl⟩ : ∃ d0, primrecSucc (S.w d0 g) < 0 := by
+  obtain ⟨d0, hd0Impl⟩ : ∃ d0, ValuationComplexes.ord (S.w d0 g) < 0 := by
     by_contra h
     push Not at h
     obtain ⟨a, ha⟩ := S.regular g fun d => (primrecSuccPush.primrecSuccIff_73 S hg d).mpr (h d)
     exact hnc a ha
-  exact primrecSuccPush.adjoinEqTop S X hT k l hk hl d0 (-primrecSucc (S.w d0 g)).toNat g c hg (by omega) (by omega) hc
+  exact primrecSuccPush.adjoinEqTop S X hT k l hk hl d0 (-ValuationComplexes.ord (S.w d0 g)).toNat g c hg (by omega) (by omega) hc
     hdivImpl
 
 end Arithmetic.LevelSeven

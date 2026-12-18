@@ -163,7 +163,7 @@ private lemma existsIdealQuotient_3 (P : Ideal (𝓞 F)) [P.IsMaximal] (hP : P �
   have hq : (Fintype.card (𝓞 F ⧸ P) : 𝓞 F) ∈ P := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_natCast]
     exact FiniteField.cast_card_eq_zero _
-  obtain ⟨hAlgebraMapNeZero_2, hValueNeZero, hAlgebraMapNeRoot_4⟩ : ∃ x ∈ P, x ∉ P ^ 2 := by
+  obtain ⟨argumentInProof_406, argumentInProof_428, hAlgebraMapNeRoot_4⟩ : ∃ x ∈ P, x ∉ P ^ 2 := by
     by_contra h
     have hle : P ≤ P ^ 2 := fun x hx => by_contra fun h' => h ⟨x, hx, h'⟩
     have h2 : P * P = P * 1 := by
@@ -174,21 +174,21 @@ private lemma existsIdealQuotient_3 (P : Ideal (𝓞 F)) [P.IsMaximal] (hP : P �
   set q := Fintype.card (𝓞 F ⧸ P) with rangePolynomial_2
   obtain ⟨θ, hRingChar_2, hIsNonarchimedeanBound⟩ : ∃ θ : 𝓞 F, θ - ζ ∈ P ∧ θ ^ q - θ ∉ P ^ 2 := by
     by_cases h : ζ ^ q - ζ ∈ P ^ 2
-    · refine ⟨ζ + hAlgebraMapNeZero_2, by simpa using hValueNeZero, fun h' => hAlgebraMapNeRoot_4 ?_⟩
+    · refine ⟨ζ + argumentInProof_406, by simpa using argumentInProof_428, fun h' => hAlgebraMapNeRoot_4 ?_⟩
       obtain ⟨k, hk⟩ := Polynomial.binomExpansion
-        (Polynomial.X ^ q - Polynomial.X : Polynomial (𝓞 F)) ζ hAlgebraMapNeZero_2
+        (Polynomial.X ^ q - Polynomial.X : Polynomial (𝓞 F)) ζ argumentInProof_406
       simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
         Polynomial.derivative_sub, Polynomial.derivative_X_pow, Polynomial.derivative_X,
         Polynomial.eval_mul, Polynomial.eval_C,
         Polynomial.eval_one] at hk
-      have e : hAlgebraMapNeZero_2 = (ζ ^ q - ζ) + (q : 𝓞 F) * ζ ^ (q - 1) * hAlgebraMapNeZero_2 + k * hAlgebraMapNeZero_2 ^ 2 -
-          ((ζ + hAlgebraMapNeZero_2) ^ q - (ζ + hAlgebraMapNeZero_2)) := by
+      have e : argumentInProof_406 = (ζ ^ q - ζ) + (q : 𝓞 F) * ζ ^ (q - 1) * argumentInProof_406 + k * argumentInProof_406 ^ 2 -
+          ((ζ + argumentInProof_406) ^ q - (ζ + argumentInProof_406)) := by
         rw [hk]; ring
       rw [e]
       refine Ideal.sub_mem _ (Ideal.add_mem _ (Ideal.add_mem _ h ?_) ?_) h'
       · rw [pow_two]
-        exact Ideal.mul_mem_mul (Ideal.mul_mem_right _ P hq) hValueNeZero
-      · exact Ideal.mul_mem_left _ _ (Ideal.pow_mem_pow hValueNeZero 2)
+        exact Ideal.mul_mem_mul (Ideal.mul_mem_right _ P hq) argumentInProof_428
+      · exact Ideal.mul_mem_left _ _ (Ideal.pow_mem_pow argumentInProof_428 2)
     · exact ⟨ζ, by simp, h⟩
   have hres : ∀ z : 𝓞 F, ∃ Q : Polynomial ℤ, z - Polynomial.aeval θ Q ∈ P := by
     intro z

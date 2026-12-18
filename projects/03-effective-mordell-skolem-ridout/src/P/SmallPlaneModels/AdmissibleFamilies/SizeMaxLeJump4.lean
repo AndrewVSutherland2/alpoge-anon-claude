@@ -24,7 +24,7 @@ private theorem subsingletonOrNontrivial_2 (c : s.σ.Γ) : CoeffNatDegreeConditi
   rw [← e]
   exact (C.rangeInProof c).fieldIdentity_2.monic.coeff_natDegree
 
-variable (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
+variable (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
 include hG hs h
 
 omit hs in
@@ -83,7 +83,7 @@ theorem ValuationFilterCondition_3.sizeMaxLeJump (η : s.ArithmeticCarrierCarrie
   have hdegImpl : (C.fieldIdentity η).transcendentalEqFinrank = s.σ.irredInProof * s.elimInProof_23 η := C.finrankEqElim η
   have hD : (C.fieldIdentity η).transcendentalEqFinrank ≤ (jump^[1] G)^[4] b := by
     rw [hdegImpl]
-    exact hH.mulLeMax (hs.model.powBoundInProof_39 hH (i := 0)) (hH.up (hs.powBoundInProof_134 hH (i := 0) η) (by norm_num))
+    exact hH.mul_le_iterate_succ (hs.model.powBoundInProof_39 hH (i := 0)) (hH.up (hs.powBoundInProof_134 hH (i := 0) η) (by norm_num))
   have htrImpl : ∀ j < (C.fieldIdentity η).transcendentalEqFinrank,
       (sizeMax X.F J).starRingEndEqPadicAlgCl.size ((C.fieldIdentity η).aevalIdentityTrace (u ^ (j + 1))) ≤ (jump^[1] G)^[6] b := by
     intro j hj

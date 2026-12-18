@@ -30,7 +30,7 @@ public import P.AbcPolynomialMethod.WeightedBinaryForms.MulMemRightIdeal
 public import P.AbcPolynomialMethod.WeightedBinaryForms.PosLtOfLtOfLe2
 public import P.AbcPolynomialMethod.WeightedBinaryForms.WfIH
 public import P.AbcPolynomialMethod.WeightedBinaryForms.WittVectorConstantCoeff
-public import P.AbcPolynomialMethod.WeightedBinaryForms.ArithmeticRoth
+public import P.AbcPolynomialMethod.WeightedBinaryForms.WittVectorSecondCoeff
 public import P.AbcPolynomialMethod.WeightedBinaryForms.MatrixDetApply
 public import P.AbcPolynomialMethod.WeightedBinaryForms.AddMonoidHomMk
 public import P.AbcPolynomialMethod.WeightedBinaryForms.HaveIDecompositionMonoid
@@ -44,12 +44,12 @@ theorem rangeInProof_65 : PrimeZModCondition_18 :=
   hgoodPos adjoinMembershipIso (mulPosPosOfNeZero strongInductionOnRangeFilter) (hcaseHcount mulDivCancelConvLhs isUnitIntermediateField haveIDecompositionMonoid_2)
     (rangeInProof_63 (haveICharP_10 polynomialInductionOn outPrimeAddIdentity) (haveIDecompositionMonoid (haveIDecompositionMonoid_3 outPrimeAddIdentity) outPrimeAddIdentity) (matrixDetApply_4 outPrimeAddIdentity) inductionOnEmpty_5)
     primeCondition_8 (haveIDecompositionMonoid_3 outPrimeAddIdentity) powDvdPow
-    (charPCharPOfInjectiveAlgebraMap_5 wittVectorCoeff_3 (mapAddMapMul wittVectorConstantCoeff_7 (arithmeticRoth_81 wittVectorConstantCoeff_7)) wittVectorConstantCoeff_7 outPrimeAddIdentity pderivIdentityPowSucc (haveIDecompositionMonoid_3 outPrimeAddIdentity))
+    (charPCharPOfInjectiveAlgebraMap_5 wittVectorCoeff_3 (mapAddMapMul wittVectorConstantCoeff_7 (wittCoeff_one_formula wittVectorConstantCoeff_7)) wittVectorConstantCoeff_7 outPrimeAddIdentity pderivIdentityPowSucc (haveIDecompositionMonoid_3 outPrimeAddIdentity))
     outPrimeAddIdentity (haveIDecompositionMonoid_5 pderivIdentityPowSucc) (haveIDecompositionMonoid_4 pderivIdentityPowSucc) posLtOfLtOfLe_2 wittVectorCoeff_3 wittVectorConstantCoeff_7
 
 theorem zMod_173 : PrimeMvPolynomialCondition_18 :=
-  hgoodCastNeZero adjoinMembershipIso isUnitIntermediateField haveIDecompositionMonoid_2 zMod_8 matrixIsWeightedHomogeneous (posLtOfLtOfLe adjoinMembershipIso) (mapAddMapMul wittVectorConstantCoeff_7 (arithmeticRoth_81 wittVectorConstantCoeff_7))
-    wittVectorConstantCoeff_7 (arithmeticRoth_81 wittVectorConstantCoeff_7) submoduleDepIsWeightedHomogeneous castNeZeroOut_2 (haveIDecompositionMonoid_5 pderivIdentityPowSucc)
+  hgoodCastNeZero adjoinMembershipIso isUnitIntermediateField haveIDecompositionMonoid_2 zMod_8 matrixIsWeightedHomogeneous (posLtOfLtOfLe adjoinMembershipIso) (mapAddMapMul wittVectorConstantCoeff_7 (wittCoeff_one_formula wittVectorConstantCoeff_7))
+    wittVectorConstantCoeff_7 (wittCoeff_one_formula wittVectorConstantCoeff_7) submoduleDepIsWeightedHomogeneous castNeZeroOut_2 (haveIDecompositionMonoid_5 pderivIdentityPowSucc)
 
 theorem rangeZMod : MvPolynomialDataCondition_14 :=
   leSelfPowHgood (squarefreePullNeZero adjoinMembershipIso) (posLtOfLtOfLe adjoinMembershipIso) rangeInProof_65 habHw castNeZeroOut_2 zMod_173

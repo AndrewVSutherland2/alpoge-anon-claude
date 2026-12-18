@@ -17,7 +17,7 @@ open Polynomial IntermediateField WeierstrassCurve.Affine
 
 noncomputable section
 
-section TotalDegreeTopCondition
+section CoordinateDegreeAtMost
 
 theorem mvPolynomialLeTotalDegree_17 (G : MvPolynomial (Fin 2) ℚ) {K : Type} [Field K] [CharZero K] (c : K) :
     (MvPolynomial.aeval ![Polynomial.C c, Polynomial.X] G).natDegree ≤ G.totalDegree := by
@@ -96,7 +96,7 @@ theorem isIntegralLeTotalDegree {l : E} (hl : Transcendental F l) (G : MvPolynom
   rw [IntermediateField.adjoin.finrank hint]
   exact (natDegree_le_of_dvd (minpoly.dvd _ _ hHEqSpan) hH0).trans (mvPolynomialLeTotalDegree_17 G _)
 
-end TotalDegreeTopCondition
+end CoordinateDegreeAtMost
 
 section Int
 
@@ -110,10 +110,10 @@ theorem valuationEqOne_153 (V : ValuationSubring E) (hF : ∀ c : F, algebraMap 
     rw [← map_mul, ← map_mul, mul_inv_cancel₀ hc, map_one, map_one]
   exact le_antisymm h1 (hm ▸ mul_le_of_le_one_right' h2)
 
-theorem valuationLeMax_7 (V : ValuationSubring E) (hF : ∀ c : F, algebraMap F E c ∈ V) {l : E} (hAlgebraMapNeZero : l ≠ 0)
+theorem valuationLeMax_7 (V : ValuationSubring E) (hF : ∀ c : F, algebraMap F E c ∈ V) {l : E} (argumentInProof_405 : l ≠ 0)
     (hl1Impl : l ≠ 1) (T : (weierstrassCurveSubmodule l).toAffine.Point) (n : ℕ) (hn : 0 < n) (hLogBound_39 : n • T = 0) (hT : T ≠ 0) :
     V.valuation (pointSubmodule T) ≤ max 1 (V.valuation l) := by
-  have h := IsogenyEstimates.C.submodulePointSubmodule E V.ValueGroup V.valuation l hAlgebraMapNeZero hl1Impl T n hn hLogBound_39 hT
+  have h := IsogenyEstimates.C.submodulePointSubmodule E V.ValueGroup V.valuation l argumentInProof_405 hl1Impl T n hn hLogBound_39 hT
   have hn1 : V.valuation (n : E) = 1 := by
     have := valuationEqOne_153 V hF (n : F) (by exact_mod_cast hn.ne')
     simpa using this
@@ -146,7 +146,7 @@ theorem ofSurjectiveAddSubgroup {G H : Type} [AddGroup G] [AddGroup H] (C : AddS
     (by rintro ⟨_, x, hx, rfl⟩; exact ⟨⟨x, hx⟩, rfl⟩)
 
 theorem addSubgroupIdentity_9 {Ω : Type} [Field Ω] [CharZero Ω] [DecidableEq Ω] {l1 l2Impl : Ω} (h : l1 = l2Impl)
-    (hAlgebraMapNeZero : l2Impl ≠ 0) (hl1Impl : l2Impl ≠ 1) (C1 addSubgroupToAffine_4 : AddSubgroup (weierstrassCurveSubmodule l1).toAffine.Point) [Finite C1]
+    (argumentInProof_405 : l2Impl ≠ 0) (hl1Impl : l2Impl ≠ 1) (C1 addSubgroupToAffine_4 : AddSubgroup (weierstrassCurveSubmodule l1).toAffine.Point) [Finite C1]
     (h01Impl : addSubgroupToAffine_4 ≤ C1) (T2Impl : (weierstrassCurveSubmodule l2Impl).toAffine.Point) [Finite (AddSubgroup.zmultiples T2Impl)]
     (addSubgroupInProof_79 : AddSubgroup (weierstrassCurveSubmodule l2Impl).toAffine.Point) (hAddSubgroupBound : addSubgroupInProof_79 ≤ AddSubgroup.zmultiples T2Impl)
     (hordImpl : valuationIdentity l1 C1 = valuationIdentity l2Impl (AddSubgroup.zmultiples T2Impl))
@@ -154,14 +154,14 @@ theorem addSubgroupIdentity_9 {Ω : Type} [Field Ω] [CharZero Ω] [DecidableEq 
     (hc : Nat.card addSubgroupToAffine_4 = Nat.card addSubgroupInProof_79) :
     MvPolynomialIsHomogeneousCondition_2 l1 C1 = MvPolynomialIsHomogeneousCondition_2 l2Impl (AddSubgroup.zmultiples T2Impl) ∧ MvPolynomialIsHomogeneousCondition_2 l1 addSubgroupToAffine_4 = MvPolynomialIsHomogeneousCondition_2 l2Impl addSubgroupInProof_79 := by
   subst h
-  have hC := IsogenyEstimates.V.submoduleMonic_2 Ω l1 hAlgebraMapNeZero hl1Impl C1 (AddSubgroup.zmultiples T2Impl) hordImpl hElimGtIdentity
+  have hC := IsogenyEstimates.V.submoduleMonic_2 Ω l1 argumentInProof_405 hl1Impl C1 (AddSubgroup.zmultiples T2Impl) hordImpl hElimGtIdentity
   subst hC
   exact ⟨rfl, by rw [h1EqH2 T2Impl addSubgroupToAffine_4 addSubgroupInProof_79 h01Impl hAddSubgroupBound hc]⟩
 
 variable {F E : Type} [Field F] [CharZero F] [Field E] [CharZero E] [DecidableEq E] [Algebra F E]
 
-theorem valueEqZero_670 {l : E} (hAlgebraMapNeZero : l ≠ 0) : 2 • toAffinePoint_6 l hAlgebraMapNeZero = 0 := by
-  have hneg : -toAffinePoint_6 l hAlgebraMapNeZero = toAffinePoint_6 l hAlgebraMapNeZero := by
+theorem valueEqZero_670 {l : E} (argumentInProof_405 : l ≠ 0) : 2 • toAffinePoint_6 l argumentInProof_405 = 0 := by
+  have hneg : -toAffinePoint_6 l argumentInProof_405 = toAffinePoint_6 l argumentInProof_405 := by
     rw [toAffinePoint_6, Point.neg_some]
     congr 1
     simp [negY, weierstrassCurveSubmodule]
@@ -177,7 +177,7 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
       G.totalDegree ≤ M ∧ MvPolynomial.aeval ![l, elimGt l (AddSubgroup.zmultiples T) i] G = 0) :
     N ≤ 16 * M ^ 9 := by
   classical
-  have hAlgebraMapNeZero := lNeZero hl
+  have argumentInProof_405 := lNeZero hl
   have hl1Impl := lNeOne hl
   set C := AddSubgroup.zmultiples T with hCdef
   have cardInProof_125 : N • T = 0 := hN ▸ addOrderOf_nsmul_eq_zero T
@@ -210,7 +210,7 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
     · exact (le_sup_right : F⟮l⟯⟮elimGt l C 4⟯ ≤ TopIsAlgebraicCondition) (mem_adjoin_simple_self _ _)
   have hxV : ∀ V : ValuationSubring E, (∀ c : F, algebraMap F E c ∈ V) → l ∈ V → pointSubmodule T ∈ V := by
     intro V hF hDepEqAlgebraMap
-    have h := valuationLeMax_7 V hF hAlgebraMapNeZero hl1Impl T N inlInr cardInProof_125 hT0Impl
+    have h := valuationLeMax_7 V hF argumentInProof_405 hl1Impl T N inlInr cardInProof_125 hT0Impl
     rw [max_eq_left ((V.valuation_le_one_iff l).2 hDepEqAlgebraMap)] at h
     exact (V.valuation_le_one_iff _).1 h
   have hxI : IsIntegral F⟮l⟯ (pointSubmodule T) := (isIntegralAdjoin_2 hxV).tower_top
@@ -229,13 +229,13 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
       exact hgen
     rw [h2] at h1
     exact (IntermediateField.topEquiv (F := F⟮l⟯) (E := E)).toLinearEquiv.finiteDimensional
-  obtain ⟨w, hAlgebraMapNeZero_2, hw, hPosIffNeZeroIdentity⟩ := polynomialEqZero_2 hl hfin
-  obtain ⟨z, hz⟩ := evalIdentity_13 (w := w) hAlgebraMapNeZero
+  obtain ⟨w, argumentInProof_406, hw, hPosIffNeZeroIdentity⟩ := polynomialEqZero_2 hl hfin
+  obtain ⟨z, hz⟩ := evalIdentity_13 (w := w) argumentInProof_405
   have hz0Impl : 0 < z := by rw [hz] at hPosIffNeZeroIdentity; exact_mod_cast hPosIffNeZeroIdentity
   set wl := z.toNat
   have hwl : w l = ((wl : ℤ) : WithTop ℤ) := by rw [hz, Int.toNat_of_nonneg hz0Impl.le]
   have hWlPos : 0 < wl := by omega
-  obtain ⟨e, he0, hvalImpl, π, hK0Membership, hValueNeZero, hπ⟩ := idealLeI hw hwl hWlPos TopIsAlgebraicCondition
+  obtain ⟨e, he0, hvalImpl, π, hK0Membership, argumentInProof_428, hπ⟩ := idealLeI hw hwl hWlPos TopIsAlgebraicCondition
   have hdesc : ∀ C0 : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point, C0 ≤ C →
       ∀ i, (MvPolynomialIsHomogeneousCondition_2 l C).coeff i ∈ TopIsAlgebraicCondition ∧ (MvPolynomialIsHomogeneousCondition_2 l C0).coeff i ∈ TopIsAlgebraicCondition := by
     intro C0 hC0Impl i
@@ -270,7 +270,7 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
       obtain ⟨hMem_34, hInjectiveIdentity_4, hPtIdentity⟩ := IsogenyEstimates.C.submoduleToAffine (AlgebraicClosure E) (AlgebraicClosure E)
         (σ : AlgebraicClosure E →+* AlgebraicClosure E) (ι l)
       have hAddBound_26 : (σ : AlgebraicClosure E →+* AlgebraicClosure E) (ι l) = ι l := hfix l hByIdentity_400
-      have hMapNeZeroDistinct_16 : ι l ≠ 0 := (map_ne_zero ι).2 hAlgebraMapNeZero
+      have hMapNeZeroDistinct_16 : ι l ≠ 0 := (map_ne_zero ι).2 argumentInProof_405
       have hInjectiveDistinct_4 : ι l ≠ 1 := fun h => hl1Impl (ι.injective (by rw [h, map_one]))
       haveI : Finite (C.map baseChangeAlgebraicClosure_2) := ofSurjectiveAddSubgroup C baseChangeAlgebraicClosure_2
       haveI : Finite ((C.map baseChangeAlgebraicClosure_2).map hMem_34) := ofSurjectiveAddSubgroup _ hMem_34
@@ -299,21 +299,21 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
     have := hw.1 (2 * (N : F)) (mul_ne_zero two_ne_zero (Nat.cast_ne_zero.2 inlInr.ne'))
     rw [map_mul, map_ofNat, map_natCast] at this
     rw [hordC]; exact this
-  obtain ⟨C0, hC0Impl, hMvPolynomialToSubfield, hNe⟩ := IsogenyEstimates.C.mvPolynomialInProof_291 E w l hAlgebraMapNeZero hl1Impl C TopIsAlgebraicCondition.toSubfield e wl hValuationIdentityIdentity_17 hwl
+  obtain ⟨C0, hC0Impl, hMvPolynomialToSubfield, hNe⟩ := IsogenyEstimates.C.mvPolynomialInProof_291 E w l argumentInProof_405 hl1Impl C TopIsAlgebraicCondition.toSubfield e wl hValuationIdentityIdentity_17 hwl
     hWlPos hByIdentity_400 (fun i => (hdesc ⊥ bot_le i).1) hvalImpl
   have hHTIdentity_2 : C0 ≤ C := fun T' hT' => ((hC0Impl T').1 hT').1
   haveI : Finite C0 := Finite.Set.subset (C : Set _) hHTIdentity_2
   set γ := IsogenyEstimates.V.gam l C0
-  have hToSubfieldIdentity : γ ∈ TopIsAlgebraicCondition := IsogenyEstimates.C.submoduleMulMem E l hAlgebraMapNeZero hl1Impl C0 hMvPolynomialToSubfield TopIsAlgebraicCondition.toSubfield hByIdentity_400
+  have hToSubfieldIdentity : γ ∈ TopIsAlgebraicCondition := IsogenyEstimates.C.submoduleMulMem E l argumentInProof_405 hl1Impl C0 hMvPolynomialToSubfield TopIsAlgebraicCondition.toSubfield hByIdentity_400
     (fun i => (hdesc C0 hHTIdentity_2 i).2)
-  have hMulIdentity_98 : w γ = valuationIdentity l C0 • w l := IsogenyEstimates.C.submoduleAddValuation E w l hAlgebraMapNeZero hl1Impl C0
+  have hMulIdentity_98 : w γ = valuationIdentity l C0 • w l := IsogenyEstimates.C.submoduleAddValuation E w l argumentInProof_405 hl1Impl C0
     (fun T' hT' => ((hC0Impl T').1 hT'.1).2.resolve_left hT'.2)
   have hValuationIdentityIdentity_56 : w γ = (((valuationIdentity l C0 * wl : ℕ) : ℤ) : WithTop ℤ) := by
     rw [hMulIdentity_98, hwl, ← WithTop.coe_nsmul, nsmul_eq_mul]; norm_cast
   have hValueNonneg_24 : γ ≠ 0 := by
     intro h; rw [h, AddValuation.map_zero] at hValuationIdentityIdentity_56; exact WithTop.top_ne_coe hValuationIdentityIdentity_56
-  have aevalInProof_90 : γ = _ := IsogenyEstimates.C.submoduleToFinset E l hAlgebraMapNeZero hl1Impl C0 hMvPolynomialToSubfield
-  have hstar : ∀ T' ∈ toAffinePoint_12 l C0, T' + toAffinePoint_6 l hAlgebraMapNeZero ≠ 0 ∧ (2 * N) • (T' + toAffinePoint_6 l hAlgebraMapNeZero) = 0 := by
+  have aevalInProof_90 : γ = _ := IsogenyEstimates.C.submoduleToFinset E l argumentInProof_405 hl1Impl C0 hMvPolynomialToSubfield
+  have hstar : ∀ T' ∈ toAffinePoint_12 l C0, T' + toAffinePoint_6 l argumentInProof_405 ≠ 0 ∧ (2 * N) • (T' + toAffinePoint_6 l argumentInProof_405) = 0 := by
     intro T' hT'
     have hZmultiples_2 : N • T' = 0 := by
       obtain ⟨k, rfl⟩ := AddSubgroup.mem_zmultiples_iff.1 (hHTIdentity_2 hT'.1)
@@ -324,9 +324,9 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
   have hN2 : 0 < 2 * N := by omega
   have hint : IsIntegral (Algebra.adjoin F {l}) γ := by
     refine isIntegralAdjoin_2 fun V hF hDepEqAlgebraMap => ?_
-    have hxs : ∀ T' ∈ toAffinePoint_12 l C0, pointSubmodule (T' + toAffinePoint_6 l hAlgebraMapNeZero) ∈ V := by
+    have hxs : ∀ T' ∈ toAffinePoint_12 l C0, pointSubmodule (T' + toAffinePoint_6 l argumentInProof_405) ∈ V := by
       intro T' hT'
-      have h := valuationLeMax_7 V hF hAlgebraMapNeZero hl1Impl _ (2 * N) hN2 (hstar T' hT').2 (hstar T' hT').1
+      have h := valuationLeMax_7 V hF argumentInProof_405 hl1Impl _ (2 * N) hN2 (hstar T' hT').2 (hstar T' hT').1
       rw [max_eq_left ((V.valuation_le_one_iff l).2 hDepEqAlgebraMap)] at h
       exact (V.valuation_le_one_iff _).1 h
     rw [aevalInProof_90]
@@ -339,13 +339,13 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
     refine isIntegralAdjoin_2 fun V hF zmultiplesInProof_7 => ?_
     have hLinearIndependentEqMatrix := (V.valuation_le_one_iff _).2 zmultiplesInProof_7
     have hprodImpl : V.valuation l * V.valuation l⁻¹ = 1 := by
-      rw [← map_mul, mul_inv_cancel₀ hAlgebraMapNeZero, map_one]
-    have hxs : ∀ T' ∈ toAffinePoint_12 l C0, pointSubmodule (T' + toAffinePoint_6 l hAlgebraMapNeZero) * l⁻¹ ∈ V := by
+      rw [← map_mul, mul_inv_cancel₀ argumentInProof_405, map_one]
+    have hxs : ∀ T' ∈ toAffinePoint_12 l C0, pointSubmodule (T' + toAffinePoint_6 l argumentInProof_405) * l⁻¹ ∈ V := by
       intro T' hT'
-      have h := valuationLeMax_7 V hF hAlgebraMapNeZero hl1Impl _ (2 * N) hN2 (hstar T' hT').2 (hstar T' hT').1
+      have h := valuationLeMax_7 V hF argumentInProof_405 hl1Impl _ (2 * N) hN2 (hstar T' hT').2 (hstar T' hT').1
       refine (V.valuation_le_one_iff _).1 ?_
       rw [map_mul]
-      calc V.valuation (pointSubmodule (T' + toAffinePoint_6 l hAlgebraMapNeZero)) * V.valuation l⁻¹
+      calc V.valuation (pointSubmodule (T' + toAffinePoint_6 l argumentInProof_405)) * V.valuation l⁻¹
           ≤ max 1 (V.valuation l) * V.valuation l⁻¹ := by gcongr
         _ ≤ 1 := by
           rcases le_total 1 (V.valuation l) with h' | h'
@@ -356,7 +356,7 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
       rw [this]; exact neg_mem (add_mem zmultiplesInProof_7 (one_mem V))
     have hToAffineEqSubset := subsetToFinite_2 l C0
     have e2 : l⁻¹ ^ 2 * γ = (valuationIdentity l C0 : E) * l⁻¹ + ∑ᶠ T' ∈ toAffinePoint_12 l C0,
-        (2 * (arrIdentity l * l⁻¹) * (pointSubmodule (T' + toAffinePoint_6 l hAlgebraMapNeZero) * l⁻¹) + 3 * (pointSubmodule (T' + toAffinePoint_6 l hAlgebraMapNeZero) * l⁻¹) ^ 2) := by
+        (2 * (arrIdentity l * l⁻¹) * (pointSubmodule (T' + toAffinePoint_6 l argumentInProof_405) * l⁻¹) + 3 * (pointSubmodule (T' + toAffinePoint_6 l argumentInProof_405) * l⁻¹) ^ 2) := by
       rw [aevalInProof_90, mul_add, mul_finsum_mem]
       congr 1
       · field_simp
@@ -371,7 +371,7 @@ theorem nLePow_11 {l : E} (hl : Transcendental F l) (T : (weierstrassCurveSubmod
   have hminImpl : (minpoly F⟮l⟯ γ).natDegree ≤ Module.finrank F⟮l⟯ TopIsAlgebraicCondition := by
     have := minpoly.natDegree_le (A := F⟮l⟯) (B := TopIsAlgebraicCondition) ⟨γ, hToSubfieldIdentity⟩
     rwa [IntermediateField.minpoly_eq] at this
-  have hValuationEqBy_2 := withTopIntermediateField hw hwl hWlPos TopIsAlgebraicCondition e he0 hvalImpl π hK0Membership hValueNeZero hπ
+  have hValuationEqBy_2 := withTopIntermediateField hw hwl hWlPos TopIsAlgebraicCondition e he0 hvalImpl π hK0Membership argumentInProof_428 hπ
   set δ := Module.finrank F⟮l⟯ TopIsAlgebraicCondition
   have hα' : valuationIdentity l C0 ≤ 2 * δ := hα.trans (by omega)
   have h1 : N * e ≤ 16 * δ ^ 3 * e := by

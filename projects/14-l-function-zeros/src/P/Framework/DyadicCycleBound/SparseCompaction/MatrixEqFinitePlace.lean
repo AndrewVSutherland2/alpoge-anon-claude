@@ -24,7 +24,7 @@ lemma prodIdentity_64 [Fintype Q] [Fintype B] (powEqHasAntidiagonal : Q → B) (
     (h1 : ∀ q q', powEqHasAntidiagonal q = powEqHasAntidiagonal q' → tg q = tg q' → q = q') (h2 : ∀ q, (pl q).Injective)
     (z : Q × J × snocLast submoduleSubmonoidEnd Kv → F) (z' : B × J' × snocLast (Fin j ⊕ submoduleSubmonoidEnd) Kv → F)
     (hz : ∀ q i c, z' (powEqHasAntidiagonal q, pl q i, c) = (matrixEqFinitePlace (tg q) c).elim id fun c => z (q, i, c))
-    (h0 : ∀ b i', z' (b, i', arithmeticActionImpl) = 1 → ∃ q i, powEqHasAntidiagonal q = b ∧ pl q i = i') :
+    (h0 : ∀ b i', z' (b, i', flagIndex) = 1 → ∃ q i, powEqHasAntidiagonal q = b ∧ pl q i = i') :
     ∏ b, PrImpl (fun p => z' (b, p)) = ∏ q, PrImpl fun p => z (q, p) := by
   have hs : ∀ q i s, z' (powEqHasAntidiagonal q, pl q i, .inl (.inr (.inl s))) = tg q s := fun q i s => by rw [hz]; rfl
   have hk : ∀ q i k, z' (powEqHasAntidiagonal q, pl q i, .inl (.inr (.inr k))) = z (q, i, .inl (.inr k)) := fun q i k => by
@@ -34,7 +34,7 @@ lemma prodIdentity_64 [Fintype Q] [Fintype B] (powEqHasAntidiagonal : Q → B) (
     (fun q p => z (q.1, p)) (fun p => z' (b, p)) (fun q i => pl q.1 i) ?_ ?_)
   · intro i' h
     obtain ⟨q, i, rfl, rfl⟩ := h0 b i' h
-    exact ⟨⟨q, rfl⟩, i, (hz q i arithmeticActionImpl).symm.trans h, rfl⟩
+    exact ⟨⟨q, rfl⟩, i, (hz q i flagIndex).symm.trans h, rfl⟩
   rintro ⟨q, rfl⟩ i -
   refine ⟨fun _ => hz q i _, fun _ => hz q i _, ?_, fun i' _ => ⟨fun h => h2 q h, ?_⟩⟩
   · rintro ⟨q', hq'⟩ i' ⟨-, -, hm⟩

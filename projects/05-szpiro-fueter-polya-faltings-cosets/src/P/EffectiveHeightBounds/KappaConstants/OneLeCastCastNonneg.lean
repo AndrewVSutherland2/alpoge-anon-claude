@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.Roth.Subspace
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField Arithmetic
 
-theorem oneLeCastCastNonneg : ArithmeticRothCondition_11 := by
+theorem oneLeCastCastNonneg : PrimeVanishingRescaling := by
   intro d ι κ _ _ n s k J₀ Q hk h F _ _ hd J z ρ u g τ γ M hJImpl hD hz hρ hu hM hMJ
   have k1Impl : (1 : ℝ) ≤ k := Nat.one_le_cast.2 hk
   have hk0Impl : (k : ℝ) ≠ 0 := by positivity

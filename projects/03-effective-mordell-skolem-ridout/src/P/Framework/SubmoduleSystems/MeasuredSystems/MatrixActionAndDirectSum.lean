@@ -91,7 +91,7 @@ theorem oneIdentity_6 [DecidableEq ι] : selImpl R (id : ι → ι) = 1 := by
   ext i j; simp [selImpl, Matrix.one_apply, eq_comm]
 theorem mulVecLinInProof_2 {S : Type} [CommRing S] (φ : R →+* S) (f : κ → ι) : (selImpl R f).map φ = selImpl S f := by
   ext k i; simp [selImpl, apply_ite φ]
-theorem directSumSubmodulesIffInl_3 {A : Submodule R (ι → W)} {B : Submodule R (κ → W)} {x : ι ⊕ κ → W} :
+theorem directSumIffInl_3 {A : Submodule R (ι → W)} {B : Submodule R (κ → W)} {x : ι ⊕ κ → W} :
     x ∈ directSum A B ↔ (fun i => x (.inl i)) ∈ A ∧ (fun k => x (.inr k)) ∈ B := Iff.rfl
 end Calculus
 

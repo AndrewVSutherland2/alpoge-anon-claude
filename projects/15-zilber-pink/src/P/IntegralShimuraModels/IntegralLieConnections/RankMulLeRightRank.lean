@@ -24,11 +24,11 @@ theorem traceEqRank_2 {F : Type} [Field F] {n : ℕ} {p : FlipCondition n F} (h 
   obtain ⟨A, B, a, b⟩ := cardEqAlgebraMap h
   exact (congrArg trace b).symm.trans (by rw [trace_mul_comm, a]; simp)
 variable {D : Dt}
-theorem equivPerm_3 (x : MatrixMvPolynomialCondition D.n ℂ) : (ad D.L ℂ x)ᵀ * isKillingDistinct D.L ℂ = -(isKillingDistinct D.L ℂ * ad D.L ℂ x) := mvPolynomialIdentity_4 fun u v => by
+theorem equivPerm_3 (x : MatrixMvPolynomialCondition D.n ℂ) : (ad D.L ℂ x)ᵀ * killingMatrix D.L ℂ = -(killingMatrix D.L ℂ * ad D.L ℂ x) := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, vecMulTransposeDotProductMulVecEq, neg_mulVec, dotProduct_neg, mulVec_mulVec]
 theorem dDvdT (x : MatrixMvPolynomialCondition D.n ℂ) : (ad D.L ℂ x).trace = 0 := by
   have u := (detNeZero (R := ℂ) D.mem).isUnit
-  have := congrArg (fun M => trace (M * (isKillingDistinct D.L ℂ)⁻¹)) (equivPerm_3 x)
+  have := congrArg (fun M => trace (M * (killingMatrix D.L ℂ)⁻¹)) (equivPerm_3 x)
   simp only [mul_nonsing_inv_cancel_right _ _ u, trace_transpose, neg_mul, trace_neg] at this
   rw [trace_mul_comm, nonsing_inv_mul_cancel_left _ _ u] at this
   linear_combination this / 2
@@ -63,7 +63,7 @@ theorem cenImpl {e : FlipCondition D.n ℝ} (subIdentity_4 : GaloisActionOnPoint
     rw [e, mulIdentity_3, sub_mul, mul_assoc, m, mul_assoc, ← k, ← mul_assoc, m]; simp
   · have m : ad D.L ℂ w * ad D.L ℂ (comapIdentity D.y₀) = 0 := m
     have m' : ad D.L ℂ (comapIdentity D.y₀) * ad D.L ℂ w = 0 := by
-      have := congrArg (·ᵀ * isKillingDistinct D.L ℂ) m
+      have := congrArg (·ᵀ * killingMatrix D.L ℂ) m
       simp only [transpose_mul, mul_assoc, equivPerm_3, mul_neg, transpose_zero, zero_mul] at this
       rw [← mul_assoc, equivPerm_3, neg_mul, neg_neg, mul_assoc] at this
       exact ((isUnit_iff_isUnit_det _).2 (detNeZero (R := ℂ) D.mem).isUnit).mul_right_eq_zero.1 this
@@ -72,7 +72,7 @@ theorem cenImpl {e : FlipCondition D.n ℝ} (subIdentity_4 : GaloisActionOnPoint
 
 theorem sMemEval (s0 : LieTraceCondition) (sq : SubalgebraStdCondition_3) {N : ℕ} {A : Matrix (Fin N) (Fin D.n) ℂ} {B : Matrix (Fin D.n) (Fin N) ℂ} (differentiableOnIdentity : A * B = 1)
     (l : ∀ x, B * A * ad D.L ℂ x = ad D.L ℂ ((B * A) *ᵥ x) ∧ ad D.L ℂ x * (B * A) = ad D.L ℂ ((B * A) *ᵥ x))
-    (kl : (B * A)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * (B * A)) (toSubringInProof : ∀ x, CutOutInWeightContainsSpecial D x ↔ (B * A) *ᵥ x = 0)
+    (kl : (B * A)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (B * A)) (toSubringInProof : ∀ x, CutOutInWeightContainsSpecial D x ↔ (B * A) *ᵥ x = 0)
     (id : ∀ v, ad D.L ℂ v * D.ofRealIdentity_2 D.y₀ = 0 → (B * A) *ᵥ v = 0) (eyImpl : (B * A) *ᵥ comapIdentity D.y₀ = comapIdentity D.y₀) :
     ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l), ∃ ν 𝒬 E₀, submoduleInProof_7 s H ν 𝒬 ∧ FInProof D s E₀ := by
   let c : Fin N → FlipCondition N ℂ := fun i => A * ad D.L ℂ (B *ᵥ Pi.single i 1) * B
@@ -99,7 +99,7 @@ theorem sMemEval (s0 : LieTraceCondition) (sq : SubalgebraStdCondition_3) {N : �
         k3, k3, Matrix.mul_sub, Matrix.sub_mul]⟩
     (fun d => by
       obtain ⟨x, x0, hx⟩ := exists_mulVec_eq_zero_iff.2 d
-      have e : (of fun i j => (c i * c j).trace) = Bᵀ * isKillingDistinct D.L ℂ * B := by
+      have e : (of fun i j => (c i * c j).trace) = Bᵀ * killingMatrix D.L ℂ * B := by
         ext i j
         rw [of_apply, k3, Matrix.mul_assoc, trace_mul_comm, Matrix.mul_assoc, Matrix.mul_assoc, (l _).2, mulVec_mulVec, evalIdentity, ← traceIdentity,
           mulVec_mulVec, mulVec_single_one, mulVec_single_one, Matrix.mul_assoc]; rfl

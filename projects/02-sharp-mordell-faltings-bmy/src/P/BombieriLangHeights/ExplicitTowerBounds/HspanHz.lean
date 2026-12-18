@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.ExplicitTowerBounds.ArithmeticCondition
 public import P.BombieriLangHeights.DivisorialModels.HspanHz
 
@@ -7,7 +7,7 @@ public import P.BombieriLangHeights.DivisorialModels.HspanHz
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftLangCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace DerivationConditionCondition
 

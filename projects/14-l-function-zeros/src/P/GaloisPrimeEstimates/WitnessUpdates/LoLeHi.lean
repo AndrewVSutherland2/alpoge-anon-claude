@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.WitnessUpdates.LoUpdate
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.OneBound
 public import P.GaloisPrimeEstimates.WitnessUpdates.UnfoldIcoIndicatorEq
 
@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqLoLeTheory.MeasurableZeroHijTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqLoLeTheory.MeasurableZeroHijTheory
 
 open ZeroFreeHalfPlane
 
@@ -59,23 +59,23 @@ theorem measurableCondition_54 (g : TendstoFinsetSumCondition) (n : ℕ) :
   ⟨⟨fun _ => measurable_zero, ⟨0, fun _ _ => le_rfl⟩, fun _ _ => le_rfl, fun _ _ => rfl⟩,
     ⟨fun _ _ _ _ _ _ _ => rfl, fun _ _ _ => rfl⟩, fun _ _ => zero_le_one⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqLoLeTheory.MeasurableZeroHijTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqLoLeTheory.MeasurableZeroHijTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqLoLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqLoLeTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
   [Fintype κ] [DecidableEq κ]
 
-variable {ν : Type} [Fintype ν] [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-  {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)}
+variable {ν : Type} [Fintype ν] [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
+  {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)}
   {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
 
 theorem existsDivisorsImageAlgebraicNumbers_2 (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ) (hc : c ≤ cF) (hc₂ : 2 ≤ c)
-    (I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi') (hlo : lo ≤ lo') :
-    ∃ divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y),
+    (I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi') (hlo : lo ≤ lo') :
+    ∃ divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y),
       DivisorsImageMatrixCondition x y I.hxy X (PairMemDomUpperData.extendPos pos σ (quantitativeInProof_7 K)) σ lo divisorsImage ∧ divisorsImage.AddMonoidAlgebraCondition lo' hi' := by
   classical
   have hx : ∀ m μ, PairMemDomUpperData.extendPos pos σ (quantitativeInProof_7 K) (x, σ) m μ = icoIndicatorLog g (K.iA α₀) (quantitativeInProof_2 p) m μ := by
@@ -105,7 +105,7 @@ theorem existsDivisorsImageAlgebraicNumbers_2 (K : ValuationSubringLogBoundTEqTE
     have h2 : 1 ≤ g.β * realInProof := hAddBound_15.trans h1
     have h3 : g.β * realInProof ≤ (g.β * realInProof) ^ 3 := le_self_pow₀ h2 (by norm_num)
     linarith [K.hRealBound_2]
-  have hQ : (AlgebraicNumbersImpl y : ℝ) * sc.T ^ c ≤ AlgebraicNumbersImpl x :=
+  have hQ : (argumentInProof_130 y : ℝ) * sc.T ^ c ≤ argumentInProof_130 x :=
     (mul_le_mul_of_nonneg_left hΓ (Nat.cast_nonneg _)).trans I.ratio
   have hMatrixLePow_2 : lo ≤ g.β * sc.T ^ 2 := by
     have hTLePow_2 : realInProof ≤ sc.T := by rw [K.T_eq]; exact le_self_pow₀ coefficientNormInProof (by norm_num)
@@ -114,11 +114,11 @@ theorem existsDivisorsImageAlgebraicNumbers_2 (K : ValuationSubringLogBoundTEqTE
       _ ≤ g.β * realInProof ^ 2 := I.lamBound_5
       _ ≤ g.β * sc.T ^ 2 := mul_le_mul_of_nonneg_left h2 (by linarith)
   have hν : (Fintype.card ν : ℝ) ≤ realInProof ^ 4 + 2 := by linarith [I.card]
-  have hN : K.U.IntegralIdentityLogCondition (fun α => AlgebraicNumbersImpl (pos α)) := K.inlInrLeSelfPow fun α => K.inlInrOneLeIffNeZero (I.algebraicNumbersPos_2 α)
+  have hN : K.U.IntegralIdentityLogCondition (fun α => argumentInProof_130 (pos α)) := K.inlInrLeSelfPow fun α => K.inlInrOneLeIffNeZero (I.algebraicNumbersPos_2 α)
   have submoduleZMod_126 : ∀ α, MeasurableCondition sc.n (icoIndicatorLog g (K.iA α) (quantitativeInProof_2 p)) ∧ g.LamCondition (icoIndicatorLog g (K.iA α) (quantitativeInProof_2 p)) ∧
       ∀ m μ, icoIndicatorLog g (K.iA α) (quantitativeInProof_2 p) m μ ≤ 1 := by
     intro α
-    have J := K.U.idealUpdateMembership α (AlgebraicNumbersImpl (pos α)) (hN α).2.1 (hN α).2.2
+    have J := K.U.idealUpdateMembership α (argumentInProof_130 (pos α)) (hN α).2.1 (hN α).2.2
     refine ⟨?_, MeasurableZeroHijTheory.indicatorIndicatorOfMem g (K.hLogBound_12 α), J.le_one⟩
     have hs := J.of_applyInProof
     rw [K.hTEqIdentity.2.1] at hs
@@ -137,7 +137,7 @@ theorem existsDivisorsImageAlgebraicNumbers_2 (K : ValuationSubringLogBoundTEqTE
         rw [if_pos hτ, Function.extend_apply' _ _ _ hγ]
         rfl
     · exact Or.inl (hoff γ τ hτ)
-  have hOSubsetK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl (PairMemDomUpperData.extendPos pos σ (quantitativeInProof_7 K)) := by
+  have hOSubsetK : K.MeasurableConditionAlgebraic argumentInProof_130 (PairMemDomUpperData.extendPos pos σ (quantitativeInProof_7 K)) := by
     refine ⟨fun i => ?_, I.ok.2⟩
     obtain ⟨γ, τ⟩ := i
     rcases hvalImpl γ τ with h | ⟨α, h⟩
@@ -176,7 +176,7 @@ theorem existsDivisorsImageAlgebraicNumbers_2 (K : ValuationSubringLogBoundTEqTE
   rw [e1, e2, hτ, hy, hx, NNReal.coe_zero, sub_zero] at h
   exact I.hLoLeHi m μ h
 
-theorem loLeHi (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ) (I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi') :
+theorem loLeHi (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ) (I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi') :
     lo' ≤ hi' := by
   have hf1 : logIdealRingHom p ≠ 1 := fun h => I.hσ ((logIdealIff p K.frob).1 h)
   have hf2 : 2 ≤ logIdealRingHom p := by
@@ -199,4 +199,4 @@ theorem loLeHi (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof �
     linarith
   exact (I.hLoLeHi 0 μ hμ).1.trans (I.hLoLeHi 0 μ hμ).2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqLoLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqLoLeTheory

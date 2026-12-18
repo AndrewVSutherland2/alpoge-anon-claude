@@ -101,7 +101,7 @@ theorem finiteDimensionalHspan : FactorialConditionMonicCondition := by
   · intro a ha
     obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 ha
     exact he k
-  obtain ⟨hRb, hComapSubmoduleIdentity_3, -, hAintInProof⟩ := hR β
+  obtain ⟨hRb, argumentInProof_282, -, hAintInProof⟩ := hR β
   have hO : ∀ f ∈ arithmeticInProof_51 M G, f / G β ∈ M.idealMvPowerSeries β := fun f hf => hf β
   have subInProof_41 : ∀ a ∈ M.idealMvPowerSeries β, M.ev β a ≠ 0 → (valuationSubringInProof_17 M β).valuation a = 1 := fun a ha h => by
     obtain ⟨h0, hi⟩ := ((hAintInProof a ha).2.2.2).1 h
@@ -117,7 +117,7 @@ theorem finiteDimensionalHspan : FactorialConditionMonicCondition := by
     rw [Algebra.smul_def, mul_div_assoc]
   have hRingHomEqBy := subInProof_41 _ (hO φ hφ) (by rw [logHeightLeFinrank]; exact one_ne_zero)
   rw [hsum] at hRingHomEqBy
-  obtain ⟨k, -, hk⟩ := Span.specMapIdentity_3 (valuationSubringInProof_17 M β) Finset.univ _ _ (fun j _ => hComapSubmoduleIdentity_3 _ (hc j))
+  obtain ⟨k, -, hk⟩ := Span.specMapIdentity_3 (valuationSubringInProof_17 M β) Finset.univ _ _ (fun j _ => argumentInProof_282 _ (hc j))
     (fun j _ => (hAintInProof _ (hO _ (he j))).1) hRingHomEqBy
   obtain ⟨hk0Impl, hCurIdentity⟩ := hADistinct_6 _ (hO _ (he k)) hk
   have mvPolynomialOptionEquivPolynomial : e k ≠ 0 := (div_ne_zero_iff.1 hk0Impl).1
@@ -164,14 +164,14 @@ theorem finiteDimensionalHspan : FactorialConditionMonicCondition := by
       have h3 := (hgeImpl _ hCurIdentity).resolve_left hx0
       have h4 := (hgeImpl _ hu).resolve_left hy0
       omega
-    have hConstantCoeffEqZero : M.red β.1 (φ₂ / G β) ≠ 0 := fun h => by
+    have argumentInProof_407 : M.red β.1 (φ₂ / G β) ≠ 0 := fun h => by
       rw [h, Span.valuationEqWithZero] at hordImpl
       exact absurd hordImpl (by norm_num)
     have hValuationIdentityIdentity_47 : β.2.valuationIdentity (M.red β.1 (φ₂ / e k)) = 1 := by
       have h1 : φ₂ / e k = φ₂ / G β * (G β / e k) := by
         have := hG.ne β
         field_simp
-      rw [h1, hV.polynomialIdentityIdentity _ _ _ (hO _ hφ₂).2.1 hCurIdentity.2.1, hC.unfoldVAdd L (S.K β.1) β.2 _ _ hConstantCoeffEqZero hx0, hordImpl,
+      rw [h1, hV.polynomialIdentityIdentity _ _ _ (hO _ hφ₂).2.1 hCurIdentity.2.1, hC.unfoldVAdd L (S.K β.1) β.2 _ _ argumentInProof_407 hx0, hordImpl,
         hord1, add_zero]
     have hA1 : M.v β.1 (X.D (φ₂ / e k) / X.D (M.z β.1)) ≤ 1 := (hValuationIdentity_4 _).trans hψ.2.1
     have hB1 : M.v β.1 (X.D (M.par β) / X.D (M.z β.1)) ≤ 1 := (hValuationIdentity_4 _).trans hparImpl.1.2.1
@@ -212,7 +212,7 @@ theorem finiteDimensionalHspan : FactorialConditionMonicCondition := by
     rw [smul_div_assoc, Derivation.map_smul, Algebra.smul_def]
     ring
   rw [hMaxCard] at hw
-  obtain ⟨j, -, hj⟩ := Span.specMapIdentity_3 (valuationSubringInProof_17 M β) Finset.univ _ _ (fun j _ => hComapSubmoduleIdentity_3 _ (hc₂ j))
+  obtain ⟨j, -, hj⟩ := Span.specMapIdentity_3 (valuationSubringInProof_17 M β) Finset.univ _ _ (fun j _ => argumentInProof_282 _ (hc₂ j))
     (fun j _ => (hAintInProof _ (edgeInProof_6 _ (hDifferentiableOn _ (he j)))).1) hw
   obtain ⟨hj0, hBBoundIdentity⟩ := hADistinct_6 _ (edgeInProof_6 _ (hDifferentiableOn _ (he j))) hj
   exact ⟨e j, Finset.mem_image_of_mem _ (Finset.mem_univ _), right_ne_zero_of_mul hj0,

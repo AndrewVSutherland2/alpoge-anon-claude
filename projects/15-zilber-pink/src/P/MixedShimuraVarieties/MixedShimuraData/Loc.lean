@@ -5,12 +5,12 @@ noncomputable section
 namespace MixedShimura.ModelSequenceOfBlowupsCondition
 open Matrix Complex PureShimura Filter Topology SubmoduleFinAttributeCandData MixedShimura.L
 open SiegelModularVarieties (Pt IdealIndRenameBindData ofRealIdentity)
-open SiegelModularVarieties.SequenceOfBlowupsCondition (sym isTranscendenceBasisEqTrdeg submoduleInProof_100 symIdentity_2 symEqV HsInProof zilberPinkHeightsIdentity)
-open OptimalSubvarieties (co matrixInProof_12 rankLeMinpoly morGt zzImpl ssImpl detEqUniv)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (sym isTranscendenceBasisEqTrdeg submoduleInProof_100 symIdentity_2 symEqV HsInProof halfPlaneWeight)
+open OptimalSubvarieties (co matrixInProof_12 rankLeMinpoly morGt zzImpl ssImpl upperLeftSiegelDomain)
 open OptimalSubvarieties.UniformizingMaps (elimCard_4 elimCard_2 prodNeElimCard)
 variable {g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {W : Set (B.P r)} {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {Φ : MonodromyFramework.submoduleInProof_9 G → B.P r}
 
-theorem subgroupMemComapMem (a : SubmoduleFrameSubalgebraEmbGraphData) {A : Set ℂ} {T : ℂ → Pt (g + r)} (m : ∀ u ∈ HsInProof, T u ∈ detEqUniv g r) (h : ConstAlgebraMapMemCondition (ex A) T)
+theorem subgroupMemComapMem (a : SubmoduleFrameSubalgebraEmbGraphData) {A : Set ℂ} {T : ℂ → Pt (g + r)} (m : ∀ u ∈ HsInProof, T u ∈ upperLeftSiegelDomain g r) (h : ConstAlgebraMapMemCondition (ex A) T)
     (j : ConstAlgebraMapMemCondition (ex A) fun u => matrixInProof_12 (ofRealIdentity (rankLeMinpoly (T u)))) : ConstAlgebraMapMemCondition (ex A) fun u => OptimalSubvarieties.grImpl (T u) := by
   have mu : ∀ {a b c : Type} [Fintype b] (P : Matrix a b ℝ) (Q : Matrix b c ℝ), matrixInProof_12 (P * Q) = matrixInProof_12 P * matrixInProof_12 Q :=
     fun _ _ => Matrix.map_mul (f := ofRealHom)
@@ -69,11 +69,11 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
   obtain ⟨c1, c2⟩ := Finset.mem_product.1 c0
   refine ⟨c₀, _, c0, ⟨pXImpl, Finset.prod_ne_zero_iff.2 fun k => (u k).1⟩, fun W G Φ π h mvPolynomialInProof_9 => ?_⟩
   have X : ∀ v ∈ G.X, Φ v ∈ B.X r := fun v m => h.im.2 (h.im.1.le ⟨v, m, rfl⟩)
-  have om : ∀ z, z ∈ elimCard_4 (B.X r) (intermediateFieldIdentity (co M) θ) (finiteSet_8 ×ˢ finiteSet_7) ↔ z.1 ∈ elimCard_4 (detEqUniv g r) (co M) finiteSet_8 ∧ z.2 ∈ elimCard_4 B.D.X θ finiteSet_7 := fun z => by
+  have om : ∀ z, z ∈ elimCard_4 (B.X r) (intermediateFieldIdentity (co M) θ) (finiteSet_8 ×ˢ finiteSet_7) ↔ z.1 ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) finiteSet_8 ∧ z.2 ∈ elimCard_4 B.D.X θ finiteSet_7 := fun z => by
     simp only [elimCard_4, Set.mem_ofPred, Finset.prod_ne_zero_iff, Finset.mem_product, intermediateFieldIdentity, mul_ne_zero_iff]
     exact ⟨fun m => ⟨⟨m.1.1, fun k i => (m.2 (k, c₀.2) ⟨i, c2⟩).1⟩, m.1.2, fun k i => (m.2 (c₀.1, k) ⟨c1, i⟩).2⟩,
       fun m => ⟨⟨m.1.1, m.2.1⟩, fun k i => ⟨m.1.2 _ i.1, m.2.2 _ i.2⟩⟩⟩
-  have factorialBound : OptimalSubvarieties.UniformizingMaps.ContainsSpecialLinearImpl hMinpolyIdentityPar finiteSet_8 := ⟨(submoduleInProof_8.off _ pXImpl.1).1.imp fun T i => ⟨i.1, fun k j => (u₁ _).2 (Finset.prod_ne_zero_iff.1 i.2 k j)⟩,
+  have factorialBound : OptimalSubvarieties.UniformizingMaps.IsAdmissibleIndexSet hMinpolyIdentityPar finiteSet_8 := ⟨(submoduleInProof_8.off _ pXImpl.1).1.imp fun T i => ⟨i.1, fun k j => (u₁ _).2 (Finset.prod_ne_zero_iff.1 i.2 k j)⟩,
     fun o => ((submoduleInProof_8.off _ pXImpl.1).2 o).imp fun k => (u₁ _).2⟩
   obtain ⟨U₁, i₁, mu, -⟩ := (subringInProof_19.mulNotMemNonunits g r M c hMinpolyIdentityPar valuationLtOne).2 _ factorialBound _ c1
   obtain ⟨C, hC⟩ := y.subringInProof_26 B.D
@@ -92,7 +92,7 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
   have analyticAtGtPolynomial : ∀ v ∈ G.X, (∀ k, AnalyticAt ℂ (fun v => co M (Φ v).1 k) v) ∧ ∀ i, AnalyticAt ℂ (fun v => θ (Φ v).2 i) v := fun v m => by
     obtain ⟨-, -, 𝓗, H, -, -, H', -⟩ := a.valuationBound g r
     obtain ⟨hHMod, -, -, -, H''⟩ := y.mod B.D C
-    exact ⟨fun k => ((((H _).1 (H' M k)).1 _ ((e1 v m).symm.subst (motive := (· ∈ detEqUniv g r)) (X v m).1)).comp
+    exact ⟨fun k => ((((H _).1 (H' M k)).1 _ ((e1 v m).symm.subst (motive := (· ∈ upperLeftSiegelDomain g r)) (X v m).1)).comp
       (f := fun v => isTranscendenceBasisEqTrdeg (Φ v).1) (a1 v m).1).congr ((G.op.eventually_mem m).mono fun v m => congrArg (co M · k) (e1 v m)), fun i =>
       (((H'' _).1 (b.differentiableAtGtTop i).1 _ (e2 v m).1).comp (f := fun v => C.cd (Φ v).2) (a1 v m).2).congr
         ((G.op.eventually_mem m).mono fun v m => congrArg (θ · i) (e2 v m).2.1)⟩
@@ -189,20 +189,20 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
       ((h.analyticAtGtPolynomial _ (b2Impl m).1).1.comp (b1Impl u m)) (Sum.inl (_, _))) fun u m => (e3Impl u m).symm.subst (motive := (· ∈ SiegelModularVarieties.pNeEval g)) (b2Impl m).2.1.1.2
     obtain ⟨t3Impl, k, cardGt⟩ := y.subringInProof_42 B.D (fun u => (Φ (β u)).2) (fun u m => (b2Impl m).2.1.2) fun u m => analyticAt_pi_iff.2 fun i =>
       analyticAt_pi_iff.1 ((h.analyticAtGtPolynomial _ (b2Impl m).1).1.comp (b1Impl u m)) (Sum.inr i)
-    have isNonarchimedeanFactorial : ∀ (t : ℝ) (k : ℕ), (fun u => ((t * zilberPinkHeightsIdentity u ^ k : ℝ) : ℂ)) ∈ ex mulEqDiagonal := fun t k => by
+    have isNonarchimedeanFactorial : ∀ (t : ℝ) (k : ℕ), (fun u => ((t * halfPlaneWeight u ^ k : ℝ) : ℂ)) ∈ ex mulEqDiagonal := fun t k => by
       simp only [ofReal_mul, ofReal_pow]; exact (ex mulEqDiagonal).smul_mem (pow_mem normRealNormOfNonnegMem k) (t : ℂ)
     obtain ⟨-, univPiFinset, k', synthInstanceCheckSynthOrder⟩ := b.differentiableAtGtTop c₀.2
-    refine ⟨(((subgroupMemComapMem a (fun u m => (b2Impl m).2.1.1) (((ConstAlgebraMapMemCondition.productSubmodules fun p => .subringLinearMap (expConditionIff.2 ⟨t1, fun u i j => (s1 u i j).2.1 p⟩)).natDegreeNeEval submoduleInProof_100).evalInProof_2
+    refine ⟨(((subgroupMemComapMem a (fun u m => (b2Impl m).2.1.1) (((ConstAlgebraMapMemCondition.pi fun p => .subringLinearMap (expConditionIff.2 ⟨t1, fun u i j => (s1 u i j).2.1 p⟩)).natDegreeNeEval submoduleInProof_100).evalInProof_2
       fun u m => (e1 _ (b2Impl m).1).symm) (.algebraMapLeMul fun i j => fMembership_9 (isNonarchimedeanFactorial t2 1) fun u _ m => (norm_real _).trans_le ?_)).natDegreeNeEval (.inl ℂ _ _)).add
-        ((ConstAlgebraMapMemCondition.productSubmodules fun i => .subringLinearMap (fMembership_9 (isNonarchimedeanFactorial t3Impl k) fun u _ m => (norm_real _).trans_le ((norm_le_pi_norm _ i).trans (cardGt u m)))).natDegreeNeEval
+        ((ConstAlgebraMapMemCondition.pi fun i => .subringLinearMap (fMembership_9 (isNonarchimedeanFactorial t3Impl k) fun u _ m => (norm_real _).trans_le ((norm_le_pi_norm _ i).trans (cardGt u m)))).natDegreeNeEval
           (.inr ℂ _ _))).evalInProof_2 fun u _ => Prod.ext (add_zero _).symm (zero_add _).symm, fun i j => algebraMapMembership_6 (C := t1) fun u m m' => ?_,
       sumLeCard (expConditionIff.2 ((s3Impl _ (s2 _ c1)).1 _ xl)) fun u _ m => by simp only [e1 _ (b2Impl m).1, le_refl], oneLePowNormMulMem subringInProof_19.k3 (C := |univPiFinset| * (1 + |t3Impl|) ^ k') (c := k * k')
         (fun u m => (((analyticAtGtPolynomial _ (b2Impl m).1).2 _).comp (b1Impl u m)).differentiableAt.differentiableWithinAt)
         (fun u m => right_ne_zero_of_mul (n _ (b2Impl m))) fun u m => (synthInstanceCheckSynthOrder _ (b2Impl m).2.1.2).trans ?_⟩
     · rw [pow_one, ← e3Impl u m]; exact (s4Impl u m).2 i j
     · rw [norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, ← e1 _ (b2Impl m').1]; exact (s1 u m.1 m.2).2.2 i j
-    · have i : 1 ≤ zilberPinkHeightsIdentity u ^ k := one_le_pow₀ (by
-        rw [zilberPinkHeightsIdentity, le_div_iff₀ m, Complex.sq_norm, normSq_apply]; simp; nlinarith [mul_self_nonneg u.re, show 0 < u.im from m])
+    · have i : 1 ≤ halfPlaneWeight u ^ k := one_le_pow₀ (by
+        rw [halfPlaneWeight, le_div_iff₀ m, Complex.sq_norm, normSq_apply]; simp; nlinarith [mul_self_nonneg u.re, show 0 < u.im from m])
       rw [pow_mul, mul_assoc, ← mul_pow, add_mul, one_mul]
       exact mul_le_mul (le_abs_self _) (pow_le_pow_left₀ (by positivity) (add_le_add i ((cardGt u m).trans
         (mul_le_mul_of_nonneg_right (le_abs_self _) (zero_le_one.trans i)))) _) (by positivity) (abs_nonneg _)

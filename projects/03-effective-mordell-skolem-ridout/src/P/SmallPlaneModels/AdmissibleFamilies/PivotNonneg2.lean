@@ -125,7 +125,7 @@ private theorem LamLogCardBoundAdmissibleData.pivotInProof_3 (V : LamLogCardBoun
     rw [map_mul, inv_pow, map_inv₀, map_pow, v.map_natCast, ← div_eq_mul_inv, div_le_iff₀ (pow_pos hq0Impl _)]
     linarith [hmax a]
 
-theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.pivotNonneg (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
+theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.pivotNonneg (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
     {V : LamLogCardBoundAdmissibleData hT s d Ω} (hV : V.SizePolyCentreClassesData b) {m : ℕ} (hm : 0 < m) (hmb : m ≤ b) :
     ∃ A c : ℕ, A ≤ jump^[5] G b ∧ c ≤ jump^[5] G b ∧ ∀ o pivot,
       (∀ a, V.lam o ⟨ValuationSubringNeZeroUnitGermData.castAddEqV s.σ.g s.σ.two_le, a⟩ ≤ V.lam o ⟨ValuationSubringNeZeroUnitGermData.castAddEqV s.σ.g s.σ.two_le, pivot⟩) →
@@ -133,14 +133,14 @@ theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.pivotNonneg (hG 
       Nonempty (PivotHeightOneSpectrumInfiniteData V pivot A c (m : ℝ)⁻¹ o) := by
   set n := s.σ.irredInProof * s.β.d
   have hs0 : s.SizePolyCentreClassesData (G^[0] b) := hs
-  have hs1 : s.SizePolyCentreClassesData (G^[1] b) := hs.mono (hG.bLePow 1 b)
-  have hn : n ≤ G^[4] b := hG.mulLeMax (hG.up (hs0.model.powBoundInProof_39 hG) (by norm_num)) (hG.lamInProof_2 3 hs.branch.degree)
+  have hs1 : s.SizePolyCentreClassesData (G^[1] b) := hs.mono (hG.le_iterate 1 b)
+  have hn : n ≤ G^[4] b := hG.mul_le_iterate_succ (hG.up (hs0.model.powBoundInProof_39 hG) (by norm_num)) (hG.lamInProof_2 3 hs.branch.degree)
   have hL : 2 * V.logInProof ≤ G^[1] b := by
     rw [two_mul]
-    exact hG.add_memInProof (hG.lamInProof_2 0 hV.logInProof) (hG.lamInProof_2 0 hV.logInProof)
-  have h3bImpl : 3 * b ≤ G^[5] b := hG.mulLeMax (hG.subalgebraBound (i := 2) (by norm_num)) (hG.lamInProof_2 4 le_rfl)
+    exact hG.add_le_iterate_succ (hG.lamInProof_2 0 hV.logInProof) (hG.lamInProof_2 0 hV.logInProof)
+  have h3bImpl : 3 * b ≤ G^[5] b := hG.mul_le_iterate_succ (hG.subalgebraBound (i := 2) (by norm_num)) (hG.lamInProof_2 4 le_rfl)
   have hFactorialIdentity_9 : n.factorial + n * (3 * b) ≤ G^[7] b :=
-    hG.add_memInProof (hG.up (hG.factorialLeExp hn) (by norm_num)) (hG.mulLeMax (hG.up hn (by norm_num)) h3bImpl)
+    hG.add_le_iterate_succ (hG.up (hG.factorial_le_iterate_succ hn) (by norm_num)) (hG.mul_le_iterate_succ (hG.up hn (by norm_num)) h3bImpl)
   have hc₁ : Real.log n.factorial + (n : ℝ) * (2 * V.logInProof + d) ≤ ((n.factorial + n * (3 * b) : ℕ) : ℝ) := by
     have h1 := Real.log_le_sub_one_of_pos (x := (n.factorial : ℝ)) (by exact_mod_cast n.factorial_pos)
     have h2 : (V.logInProof : ℝ) ≤ b := by exact_mod_cast hV.logInProof
@@ -150,12 +150,12 @@ theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.pivotNonneg (hG 
     linarith
   have hA : 2 * ((4 : ℕ) : ℝ) * (b : ℝ) / (m : ℝ)⁻¹ ≤ (G^[5] b : ℕ) := by
     have h8Impl : 8 * b * m ≤ G^[5] b :=
-      hG.mulLeMax (hG.mulLeMax (hG.subalgebraBound (i := 1) (by norm_num)) (hG.lamInProof_2 3 le_rfl)) (hG.lamInProof_2 4 hmb)
+      hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.subalgebraBound (i := 1) (by norm_num)) (hG.lamInProof_2 3 le_rfl)) (hG.lamInProof_2 4 hmb)
     rw [div_inv_eq_mul]
     exact_mod_cast (show (2 * ((4 : ℕ) : ℝ) * b * m : ℝ) = ((8 * b * m : ℕ) : ℝ) by push_cast; ring).le.trans
       (Nat.cast_le.2 h8Impl)
   have hc : b + (n.factorial + n * (3 * b)) + G^[1 + 40] b + 7 ≤ G^[44] b :=
-    hG.add_memInProof (hG.add_memInProof (hG.add_memInProof (hG.lamInProof_2 41 le_rfl) (hG.up hFactorialIdentity_9 (by norm_num))) (hG.up le_rfl (by norm_num)))
+    hG.add_le_iterate_succ (hG.add_le_iterate_succ (hG.add_le_iterate_succ (hG.lamInProof_2 41 le_rfl) (hG.up hFactorialIdentity_9 (by norm_num))) (hG.up le_rfl (by norm_num)))
       (hG.subalgebraBound (i := 41) (by norm_num))
   have lamTop : ∀ {x : ℕ} {i : ℕ}, i ≤ 10 ^ 9 → x ≤ G^[i] b → x ≤ jump^[5] G b := fun hi hx =>
     hG.xLeEffectiveForm_2 (k := 1) (hG.xLeEffectiveForm hi hx) (by norm_num)

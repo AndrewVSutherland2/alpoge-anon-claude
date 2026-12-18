@@ -82,11 +82,11 @@ theorem xEqZero_68 (h : Cone U g) (A : E × ℂ →ₗ[ℂ] ι → ℂ) {m : ℕ
   obtain ⟨w, w1Impl, w2Impl⟩ := ((evalNeZero_12 P0 η).and_eventually
     ((LinearMap.range (L.comp A)).closed_of_finiteDimensional.isOpen_compl.mem_nhds hη)).exists
   have w2Impl : w ∉ LinearMap.range (L.comp A) := w2Impl
-  have finsuppStrictBound : w ≠ 0 := fun k => w2Impl (k ▸ zero_mem _)
+  have argumentInProof_399 : w ≠ 0 := fun k => w2Impl (k ▸ zero_mem _)
   have rk : Module.finrank ℂ ((Fin (m + 1) → ℂ) ⧸ Submodule.span ℂ {w}) =
       Module.finrank ℂ (Fin m → ℂ) := by
     have := (Submodule.span ℂ {w}).finrank_quotient_add_finrank
-    rw [finrank_span_singleton finsuppStrictBound] at this
+    rw [finrank_span_singleton argumentInProof_399] at this
     simp only [Module.finrank_fin_fun] at this ⊢
     omega
   let π := (LinearEquiv.ofFinrankEq _ _ rk).toLinearMap.comp (Submodule.span ℂ {w}).mkQ

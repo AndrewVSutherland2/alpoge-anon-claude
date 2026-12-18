@@ -19,7 +19,7 @@ theorem matrixEqRel_2 (ℓ : Nat.Primes) (S S' : A.M.Sub Unit) :
       (A.natDegreeNeEval_2 ℓ).T.rel (A.B.grpOver ℓ (S ⊔ S')) (A.B.grpOver ℓ S ⊔ A.B.grpOver ℓ S') := by
   have : intMatrixCast A.F (Matrix.fromCols (1 : Matrix Unit Unit ℤ) (1 : Matrix Unit Unit ℤ)) = Matrix.fromCols 1 1 := by
     ext i (j | j) <;> simp [intMatrixCast]
-  rw [NumberFieldPrimesPlaceDegData.relGrpOver, this, A.B.subInProof_17, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.directSumSubmodulesIdentity]
+  rw [NumberFieldPrimesPlaceDegData.relGrpOver, this, A.B.subInProof_17, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.directSumIdentity]
   simp only [SubmoduleSystem.Sub.matrixEqS]
 
 theorem relGt_8 {S S' : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) (h' : A.SubGenBotBotMemCases S') :

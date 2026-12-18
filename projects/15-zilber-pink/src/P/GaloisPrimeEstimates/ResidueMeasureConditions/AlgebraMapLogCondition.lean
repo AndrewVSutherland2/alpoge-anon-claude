@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def AlgebraMapLamCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : Prop :=
@@ -41,7 +41,7 @@ def AlgebraMapLogCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
     let M := m * wd
     let a := (m : ℝ) ^ 2 * wd
     (m : ℝ) ^ c' ≤ vr → 4 * a ≤ g.β * Real.exp (g.K * g.η) → (m : ℝ) ^ c' ≤ sc.T →
-    ∃ (k : ℕ) (r : Fin k → ℝ) (finiteTypeEqSpec : Fin k → TowerConstantsImpl g Lp) (iA tA : Fin k → ℕ) (F : Fin k → ℝ → ℝ) (infinitePlaceInProof : ℝ),
+    ∃ (k : ℕ) (r : Fin k → ℝ) (finiteTypeEqSpec : Fin k → AntitoneWindowProfile g Lp) (iA tA : Fin k → ℕ) (F : Fin k → ℝ → ℝ) (infinitePlaceInProof : ℝ),
       0 < k ∧ (k : ℝ) ≤ (m : ℝ) ^ c' ∧ (m : ℝ) / ℓ ^ c ≤ infinitePlaceInProof ∧ infinitePlaceInProof ≤ m ∧
       (∀ α, 1 / 2 ≤ r α ∧ r α ≤ 2 ∧ (finiteTypeEqSpec α).n ≤ 2 * m ∧ Lp ≤ iA α ∧ iA α ≤ tA α ∧ tA α ≤ g.K) ∧
       (∀ α, r α * a = g.β * Real.exp (tA α * g.η)) ∧
@@ -65,4 +65,4 @@ def AlgebraMapLogCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
           w.GenusTailGtCondition adjoinMembership_3 ((m : ℝ) ^ c') (∑ α, r α * a * Real.log (algebraMapIffMul (finiteTypeEqSpec α).n + 1) + k * a * ℓ ^ c) ((m : ℝ) ^ 2)⁻¹ ∧
           w.GenusTailGtCondition JB ((m : ℝ) ^ c') (k * m * M * ℓ ^ c) ((m : ℝ) ^ 2)⁻¹
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

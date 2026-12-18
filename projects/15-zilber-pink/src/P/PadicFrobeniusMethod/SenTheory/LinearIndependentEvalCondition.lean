@@ -22,7 +22,7 @@ theorem existsSubalgebraIsAlgebraic [IsAlgClosed C] [CharZero C] (odd : 2 < p) (
     (g2 : ∀ z : ℤ_[p]ˣ, ∃ g : subgroupInProof_4 K, ∀ (i : ℕ) (ζ : C), ζ ^ p ^ i = 1 → g.1 ζ = ζ ^ z.1.appr i)
     (continuousLinearMapInProof : ∀ (j : ℕ) (ζ : C), ζ ^ p ^ j = 1 → ∀ x ∈ Subfield.closure (insert ζ K), ‖x‖ ≤ 1 → x ∈ Subring.closure (insert ζ W)) :
     ∃ (ζ : ℕ → C) (A : Subalgebra ℚ_[p] C), (mulPosIffOfPosLeft_2 K hj).subalgebraPowerSeries ζ A ∧ ∀ x : C, x ∈ A → IsAlgebraic K x := by
-  obtain ⟨ζ, hζ⟩ := towerImpl C p
+  obtain ⟨ζ, hζ⟩ := exists_compatible_primitiveRoots C p
   have isNonarchimedeanFactorial : ∀ a ∈ K, a ∈ algebraicClosure K C := fun a h => IntermediateField.algebraMap_mem _ (⟨a, h⟩ : K)
   let A : Subalgebra ℚ_[p] C := ⟨(algebraicClosure K C).toSubsemiring, fun c => isNonarchimedeanFactorial _ (hj c)⟩
   have measureInProof_2 : ∀ x : C, x ∈ A ↔ IsAlgebraic K x := fun _ => mem_algebraicClosure_iff

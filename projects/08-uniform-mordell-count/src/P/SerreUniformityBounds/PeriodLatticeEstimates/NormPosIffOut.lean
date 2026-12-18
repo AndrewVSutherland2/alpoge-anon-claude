@@ -114,9 +114,9 @@ theorem normPosIffOut : CorollariesCondition_169 := by
     intro ω
     split_ifs with h0
     · simp only [norm_zero]; positivity
-    · have hValueNeZero_18 : (ω : ℂ) ≠ 0 := by simpa using h0
-      have hf := hfarImpl ω ω.2 hValueNeZero_18
-      have hb : 0 < ‖(ω : ℂ)‖ := norm_pos_iff.mpr hValueNeZero_18
+    · have argumentInProof_431 : (ω : ℂ) ≠ 0 := by simpa using h0
+      have hf := hfarImpl ω ω.2 argumentInProof_431
+      have hb : 0 < ‖(ω : ℂ)‖ := norm_pos_iff.mpr argumentInProof_431
       have hd : ‖(ω : ℂ)‖ / 2 ≤ ‖z -    ω‖ := by
         have := norm_sub_norm_le (ω     : ℂ) z
         rw [norm_sub_rev] at this

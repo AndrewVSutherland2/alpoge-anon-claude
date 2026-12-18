@@ -1,5 +1,5 @@
 module
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.NumberFieldIsGalois
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Term
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.HIIndep
 public import P.GaloisReductionEstimates.LocalResidueTowers.MatrixZModZModGt
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LogPos
@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.LocalResolutionData.REqIsGaloisTheory_2.ToExtBigOperatorsTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory ExportDependsOnTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory ExportDependsOnTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {E : LocalResolutionData L}
 
@@ -51,8 +51,8 @@ theorem succEqCoefficientNormEq (X : RedData S D) {ω ω' : MixedSampleSpace} (h
 
 end hconeInProof_4
 
-theorem matrixInProof_15 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
-    ∀ j < F.S.r, OrderDualCondition E.w.toExt {artinLSeriesLocalResolutionData_7 F j} {F.B, wt F j} := by
+theorem matrixInProof_15 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+    ∀ j < F.S.r, OrderDualCondition E.w.toExt {term F j} {F.B, wt F j} := by
   refine ⟨0, fun E _ F j hj => ?_⟩
   let j0Impl : Fin F.S.r := ⟨j, hj⟩
   let T : MixedSampleSpace → expIdentity E.w.D F.S.ForAllDataFrameCondition := fun ω => F.X.U ω j0Impl
@@ -77,16 +77,16 @@ theorem matrixInProof_15 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditi
   have primeFactorsInProof_6 : ∀ k, lamInProof E.w E.sc E.matrixInProof_11 E.B F.m' (F.e k) := fun k =>
     ⟨F.hOneLeM.trans F.natAbsLeSubgroup, F.hLe_17, E.g, E.logBound, E.hMulLeB, REqIsGaloisTheory.REqIsGaloisTheory_3.subringInProof_47 F k⟩
   have hcone := (submoduleMatrixIsClosed (X := E.w.W.M.F) T').1
-  have hoff : ∀ k, k ≠ j → IsFixedByStabilizer T' (artinLSeriesLocalResolutionData_7 F k) := by
+  have hoff : ∀ k, k ≠ j → IsFixedByStabilizer T' (term F k) := by
     intro k hkj
     by_cases hk : k < F.S.r
     · have hfunImpl : IsDeterminedBy (fun ω => F.X.U ω ⟨k, hk⟩) T' := by
         intro ω ω' h
         have hNeInProof : (⟨k, hk⟩ : Fin F.S.r) ≠ j0Impl := fun h' => hkj (congrArg Fin.val h')
         exact congrArg (fun p => p.2.2.2 ⟨⟨k, hk⟩, hNeInProof⟩) h
-      rw [artinLSeriesLocalResolutionData_7, dif_pos hk]
+      rw [term, dif_pos hk]
       exact IsFixedByStabilizer.mono (E.ℛ.fix _ (primeFactorsInProof_6 k) F.topLe (hUkImpl k hk)) hfunImpl
-    · rw [artinLSeriesLocalResolutionData_7, dif_neg hk]
+    · rw [term, dif_neg hk]
       exact hcone.zero
   have hX' : ∀ i : ℕ, IsDeterminedBy (F.X.X' i) T' := by
     intro i ω ω' h
@@ -94,7 +94,7 @@ theorem matrixInProof_15 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditi
     exact succEqCoefficientNormEq F.X h.1 h.2.1 h.2.2.1 i
   have hUnfoldIdentity : IsFixedByStabilizer T' F.spanUniv_14 := by
     refine hcone.spanInProof fun i _ => hcone.smul _ _ ?_
-    exact IsFixedByStabilizer.mono (submoduleMatrix_3 (hT'.1.rootSharpMordellConjecture (hX' i))) (hX' i)
+    exact IsFixedByStabilizer.mono (submoduleMatrix_3 (hT'.1.of_isDeterminedBy (hX' i))) (hX' i)
   have htlImpl : IsFixedByStabilizer T' (tendstoGtCoeff F (j + 1)) := hcone.spanInProof fun i _ => hoff _ (by omega)
   have hClosedBallMembership : IsUniformLocal (F.X.X 0) := by
     have h0 := F.X.matrixZModZModGt 0 (Nat.zero_le _)
@@ -107,8 +107,8 @@ theorem matrixInProof_15 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditi
     simp only [T', Prod.mk.injEq] at h
     exact injEqInProof_5 F.X ω ω' (by simp only [pairVariables, Prod.mk.injEq]; exact ⟨h.1, h.2.1⟩)
   have hB : IsFixedByStabilizer T' F.B := IsFixedByStabilizer.mono (E.ℛ.fix (F.X.X 0) hLamIdentity_42 F.topBound_2.2.2.2.2 hClosedBallMembership) hfB
-  have hR : IsFixedByStabilizer T (artinLSeriesLocalResolutionData_7 F j) := by
-    rw [artinLSeriesLocalResolutionData_7, dif_pos hj]
+  have hR : IsFixedByStabilizer T (term F j) := by
+    rw [term, dif_pos hj]
     exact E.ℛ.fix _ (primeFactorsInProof_6 j) F.topLe (hUkImpl j hj)
   refine ArtinLSeries.LamDenseIsDenseLamData.hIIndep hP ?_ ?_
   · intro y hy

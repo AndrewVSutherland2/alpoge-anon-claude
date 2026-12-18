@@ -37,7 +37,7 @@ theorem normLeC_12 (M0 : 0 < M) (h : D.subringInProof_4 M k f) (u : LinearIndepe
     (Real.one_lt_exp_iff.2 (show 0 < Real.pi * η / M by positivity))) o'
   obtain ⟨C, hC⟩ := ((isCompact_closedBall _ 1).prod (a.existsValuationSubringAlgebraMap.1.image_of_continuousOn (((subMemSubmodule D).1 _ mvPolynomialEqSum).1.mono a.existsValuationSubringAlgebraMap.2))
     ).exists_bound_of_continuousOn (b1Impl.continuousOn.mono constantCoeffEqAdd)
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := AutomorphicForms.Y.castGtNonneg a distBound_5
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := AutomorphicForms.Y.castGtNonneg a distBound_5
   obtain ⟨E, hE⟩ := computablePredGt_4 δ0 (b * k)
   refine ⟨|C| * B ^ k * E, fun y ⟨t, t0, x, hx, tr⟩ => ?_⟩
   have q : ∀ j, ‖SiegelModularVarieties.ex (I * t j / (2 * M))‖ = Real.exp (-(Real.pi / M * t j)) := fun j => by rw [AutomorphicForms.Y.normEqExp_8 M0, I_mul_im, ofReal_re]
@@ -48,7 +48,7 @@ theorem normLeC_12 (M0 : 0 < M) (h : D.subringInProof_4 M k f) (u : LinearIndepe
   have n : ‖fun j => I * t j‖ ≤ ∑ j, t j := (pi_norm_le_iff_of_nonneg s0).2 fun j => by
     rw [norm_mul, norm_I, one_mul, norm_real, Real.norm_of_nonneg (t0 j)]
     exact Finset.single_le_sum (fun j _ => t0 j) (Finset.mem_univ j)
-  have n2Impl := (hB _ x (a.existsValuationSubringAlgebraMap.2 hx)).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (add_le_add_right n 1) b) constantZeroImpl)
+  have n2Impl := (hB _ x (a.existsValuationSubringAlgebraMap.2 hx)).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (add_le_add_right n 1) b) argumentInProof_141)
   rw [← a2 x (a.existsValuationSubringAlgebraMap.2 hx) (o' ⟨x, hx, rfl⟩) _ _ (fun j => by rw [I_mul_im, ofReal_re]; linarith [t0 j]) tr, b2Impl _ (constantCoeffEqAdd m), norm_mul,
     norm_mul, norm_pow, norm_prod]
   simp only [q]
@@ -101,7 +101,7 @@ theorem signIdentity (nm : PrimrecPrimrecRelCondition_2) (a : D.IsCompactIndLine
   obtain ⟨c, c0, nm⟩ := nm D.n
   obtain ⟨C, e, b, -⟩ := (distBound_5 D).2.2.2.2
   obtain ⟨R, hR⟩ := a.existsValuationSubringAlgebraMap.1.isBounded.exists_norm_le
-  obtain ⟨μ, valueNeZero_2, hμ⟩ := N.AddMonoidHomLeftExpContinuousTheory.summableGtExp D a.K a.existsValuationSubringAlgebraMap.2 a.existsValuationSubringAlgebraMap.1
+  obtain ⟨μ, argumentInProof_443, hμ⟩ := N.AddMonoidHomLeftExpContinuousTheory.summableGtExp D a.K a.existsValuationSubringAlgebraMap.2 a.existsValuationSubringAlgebraMap.1
   refine ⟨R + √(|C| * (1 + R) ^ e * S * c / μ), fun t t0 x m y tr s => ?_⟩
   have hx := a.existsValuationSubringAlgebraMap.2 m
   have r := hR x m
@@ -124,7 +124,7 @@ theorem signIdentity (nm : PrimrecPrimrecRelCondition_2) (a : D.IsCompactIndLine
   have k4 : derivLogDeriv D x y / c ≤ T * S := by
     linarith [mul_le_mul_of_nonneg_right (mvPolynomialInProof.trans (mul_le_mul_of_nonneg_left k3 powerSeries)) (add_nonneg zero_le_one d0),
       mul_le_mul_of_nonneg_left n2Impl (mul_nonneg powerSeries (p0.le.trans s))]
-  linarith [Real.le_sqrt_of_sq_le ((le_div_iff₀' valueNeZero_2).2 (d.trans ((div_le_iff₀ c1).1 k4))), norm_sub_norm_le y x]
+  linarith [Real.le_sqrt_of_sq_le ((le_div_iff₀' argumentInProof_443).2 (d.trans ((div_le_iff₀ c1).1 k4))), norm_sub_norm_le y x]
 theorem normLeR_14 (nm : PrimrecPrimrecRelCondition_2) {a : D.IsCompactIndLinearIndependentYData} (p : w * k ≠ 0) (l : SubmoduleCondition a k f) {C' : ℝ} (h : ∀ y ∈ D.X, ‖f y ^ w‖ ≤ C' * ‖g y‖ ^ k) (C : ℝ) :
     ∃ R, ∀ y ∈ a.set, idealEqLog D w g y < C → ‖y‖ ≤ R := by
   obtain ⟨ε, ε0, l⟩ := l
@@ -145,14 +145,14 @@ theorem normLeR_14 (nm : PrimrecPrimrecRelCondition_2) {a : D.IsCompactIndLinear
 
 theorem mvPolynomialIffAeval (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (comapIffValuation : AutomorphicForms.IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (nm : PrimrecPrimrecRelCondition_2) : ClosureRangeCondition := fun D M w r z β J M0 d hz hβ => by
   obtain ⟨c, -⟩ := addBound_2 D
-  refine and_assoc.1 ⟨subringInProof_473 minpolyIdentity comapIffValuation c M0 d (AlgebraicCoordinates.AntilipschitzIsBoundedPreimageTheory.mulVecLinRestrictScalarsEq homogeneousComponentEqBind ofRealIdentity_6 c) hβ.2 (fun j => hz (J j)) fun _ => rfl, fun C finsuppStrictBound h => ?_⟩
+  refine and_assoc.1 ⟨subringInProof_473 minpolyIdentity comapIffValuation c M0 d (AlgebraicCoordinates.AntilipschitzIsBoundedPreimageTheory.mulVecLinRestrictScalarsEq homogeneousComponentEqBind ofRealIdentity_6 c) hβ.2 (fun j => hz (J j)) fun _ => rfl, fun C argumentInProof_399 h => ?_⟩
   obtain ⟨𝒞, f1, f2, f3Impl⟩ := comapIffValuation D M M0 d
   have n : ∀ y, ‖(‖z y‖ : ℂ)‖ = ‖z y‖ := fun y => by rw [norm_real, norm_norm]
   have : ∀ a ∈ 𝒞, ∃ R, ∀ y ∈ a.set, idealEqLog D w (fun y => ‖z y‖) y < C → ‖y‖ ≤ R := fun a m => by
     obtain ⟨k, f, mvPolynomialInProof, hf, l⟩ := f3Impl a m
     obtain ⟨C', b⟩ := h k (f ^ w) ⟨(subalgebraInProof_6 D).pow_mem hf.1 w, fun γ i y m => by
       rw [Pi.pow_apply, Pi.pow_apply, hf.2 γ i y m, mul_pow, ← pow_mul, mul_comm k]⟩
-    exact normLeR_14 nm (mul_pos finsuppStrictBound mvPolynomialInProof).ne' l (C' := C') (fun y m => by rw [n]; exact b y m) C
+    exact normLeR_14 nm (mul_pos argumentInProof_399 mvPolynomialInProof).ne' l (C' := C') (fun y m => by rw [n]; exact b y m) C
   choose! R hR using this
   obtain ⟨R', hR'⟩ := (f1.image R).bddAbove
   refine ⟨D.X ∩ closedBall 0 R', Set.inter_subset_left, (isCompact_closedBall _ _).inter_left (homogeneousComponentEqBind _ D.L _ D.mem).2.2.2.1,

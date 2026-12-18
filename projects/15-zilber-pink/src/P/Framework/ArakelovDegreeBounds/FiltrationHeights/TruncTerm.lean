@@ -53,7 +53,7 @@ theorem lamIdentity_7 (hg : ∀ v, D.g v = intMatrixCast K (existsIsUnitFactoria
       ∀ v, x ∈ ((mulEqPrime (D.z v) (D.R v)).comap (matrixInProof_66 (D.g v) (2 * D.R v) e)).1 := fun x => by
     simp only [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, lam, mulEqPrime, BinaryForms.iffEquivIdentity, Sigma.forall, arithmeticAction, LinearMap.coe_mk,
       AddHom.coe_mk, matrixIdentity_817 D hg one, Matrix.of_apply]
-  rw [Data.comapSubmoduleIdentity_11]
+  rw [Data.comapIdentity_11]
   exact le_antisymm (fun x hx => (key x).2 fun v => iInf_le (fun w =>
     (mulEqPrime (D.z w) (D.R w)).comap (matrixInProof_66 (D.g w) (2 * D.R w) e)) v hx)
     (le_iInf fun v x hx => (key x).1 hx v)

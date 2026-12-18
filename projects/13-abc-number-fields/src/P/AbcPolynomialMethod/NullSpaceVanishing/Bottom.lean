@@ -7,7 +7,7 @@ namespace Arithmetic.ConstantTuple
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 open ContainsSpecialLinearNumberField
 
-namespace PlaceImpl
+namespace BottomCoordinate
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {L : Type} {dep : L → ℕ} {ω : L → ℝ}
 
 def bottomImpl (l : L) (h : 0 < dep l) : elimInr dep := ⟨(l, 0), h⟩
@@ -38,7 +38,7 @@ theorem powMemSubmoduleDep [Fintype L] [DecidableEq L] (hω : ∀ l, 0 ≤ ω l)
 
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {m s : ℕ}
 
-end PlaceImpl
-open PlaceImpl GeometryPlace
+end BottomCoordinate
+open BottomCoordinate GeometryPlace
 
 end Arithmetic.ConstantTuple

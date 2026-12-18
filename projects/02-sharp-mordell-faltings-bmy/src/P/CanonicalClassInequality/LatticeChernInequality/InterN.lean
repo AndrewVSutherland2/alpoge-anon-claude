@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.FixedDegree
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 import P.CanonicalClassInequality.IntersectionPairing.RangeLow
 import P.CanonicalClassInequality.IntersectionPairing.InterBoth
 
@@ -75,7 +75,7 @@ theorem top [IsAlgClosed K] {S : Finset F} (hS : rootsInProof S) : ∃ g, g ≠ 
 
 end LocalImpl
 
-theorem letILarge : AbcStatementRelativeInequalityAt := by
+theorem letILarge : ExistsLocOfBase := by
   intro ⟨hC, hA⟩ hclInProof _ hK L Ω K _ _ _ _ _ t x ht hx B hB F _ _ _ _ _ y hy
   have := hx.closed
   have hm := hA.mean L Ω t ht

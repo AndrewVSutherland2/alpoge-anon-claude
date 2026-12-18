@@ -18,11 +18,11 @@ theorem obtai : DerivativeConditionCondition_2 := by
   obtain ⟨S, M, hM, hS, -⟩ := hG
   obtain ⟨lift, θ, hθ, -, -, move⟩ := pa Ω F C.X
   obtain ⟨u0, ⟨w, hNMembership_2, hw⟩, metricStrictBound⟩ := (ad.mean L Ω t ht).valuationIdentity_2 C.N b
-  have finsuppStrictBound : w ≠ 0 := fun h => by simp [← hw, h, logLeNatAbs] at u0
-  have hConj_9 : b.1 w ≠ 0 := by simpa using finsuppStrictBound
+  have argumentInProof_399 : w ≠ 0 := fun h => by simp [← hw, h, logLeNatAbs] at u0
+  have hConj_9 : b.1 w ≠ 0 := by simpa using argumentInProof_399
   have w1Impl : b.1 w < 1 := (iffUnfoldNegPos hConj_9).1 (hw ▸ u0)
   have log : ∀ δ : Derivation ℤ Ω Ω, (∀ c, δ (algebraMap L Ω c) = 0) → b.1 (δ w) ≤ b.1 w → IntegrableLogCondition_2 b.1 δ :=
-    fun δ h h' => (ld L Ω t ht b δ w (fun c => ⟨0, by simp [h]⟩) finsuppStrictBound w1Impl h').1
+    fun δ h h' => (ld L Ω t ht b δ w (fun c => ⟨0, by simp [h]⟩) argumentInProof_399 w1Impl h').1
   have zero : ∀ δ : Derivation ℤ Ω Ω, (∀ c, δ (algebraMap L Ω c) = 0) → δ w = 0 → ∀ c, δ c = 0 := by
     intro δ h h' c
     by_contra hc

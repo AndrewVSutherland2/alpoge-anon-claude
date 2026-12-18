@@ -166,7 +166,7 @@ theorem existsIdealWellFoundedGt {a b : ℕ} [Fintype J] {U : Set (E k)} {G : E 
   exact ht _ (by simp [norm_smul, n0]) fun j => by rw [hsmImpl (evalEqZero_3.form t nInProof_4 j), hx.2 j, mul_zero]
 
 section
-theorem isomorphicImpl_2 {A B : Type} (ρ : A → B → Prop) (h : ∀ x, ∃! z, ρ x z) (h' : ∀ z, ∃! x, ρ x z) :
+theorem exists_equiv_of_existsUnique {A B : Type} (ρ : A → B → Prop) (h : ∀ x, ∃! z, ρ x z) (h' : ∀ z, ∃! x, ρ x z) :
     ∃ e : A ≃ B, ∀ x z, ρ x z → e x = z := by
   choose f f1 f2 using h
   choose g g1 g2 using h'
@@ -308,7 +308,7 @@ theorem keyIsOpenMap_2 : PosDefMatrixCondition → TopologicalSpaceAddSubmonoid 
   obtain ⟨W, hW, hMulEqMono_2, toSubringMembership⟩ := mem_nhds_iff.1 (ev.and (((isCompact_univ (X := (Z s).M)).eventually_forall_of_forall_eventually
     (P := fun t x => ∃ x₀, x ∈ (c₀ x₀).source ∧ (c₀ x₀ x, t) ∈ D x₀)
       fun x _ => (finrankEqProd x x s (h2 x) (h3 x)).mono fun _ m => ⟨x, m⟩).and instIsUltrametricDistMatrix))
-  choose e he using fun t : W => IsCompactRangeMemNhdsProdIffTheory.isomorphicImpl_2 _ (IsCompactRangeMemNhdsProdIffTheory.pull (pj t (hW t.2).2.2).lines.1.injective (hW t.2).1.1)
+  choose e he using fun t : W => IsCompactRangeMemNhdsProdIffTheory.exists_equiv_of_existsUnique _ (IsCompactRangeMemNhdsProdIffTheory.pull (pj t (hW t.2).2.2).lines.1.injective (hW t.2).1.1)
     (IsCompactRangeMemNhdsProdIffTheory.pull (ρ := fun z x => dist (α := Fin N → Fin N → ℂ) x z < δ ∧ ValuationSubmonoidCondition (G s) x z) (pj s hs).lines.1.injective (hW t.2).1.2)
   have addBound_2 : ∀ t, Continuous (e t) := fun t => continuous_iff_continuousAt.2 fun x => by
     obtain ⟨x₀, m, m'⟩ := (hW t.2).2.1 x trivial

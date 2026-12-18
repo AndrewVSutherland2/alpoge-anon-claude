@@ -13,7 +13,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-theorem sizeLeJump {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : ValuationCondition G) {b n r : ℕ}
+theorem sizeLeJump {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b n r : ℕ}
     (hn : n ≤ b) (hr : r ≤ b) {E : F[X][Y]} (hE : (sizeMax F J).finsuppEqAdd.size E ≤ b) :
     (sizeMax F J).starRingEndEqPadicAlgCl.size (matrixCharpoly r (natDegreeLeadingCoeff r (resultantDerivative n E))) ≤ jump^[2] G b ∧
       ∀ a, (sizeMax F J).size (consMatrixCharpoly r (natDegreeLeadingCoeff r (resultantDerivative n E)) a) ≤ jump^[2] G b := by
@@ -21,7 +21,7 @@ theorem sizeLeJump {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → �
     (sizeMax F J).sizeLePow_22 hG (hG.lamInProof_2 0 hn) hE
   have hm : (sizeMax F J).starRingEndEqPadicAlgCl.size (natDegreeLeadingCoeff r (resultantDerivative n E)) ≤ G^[9 + 8] b :=
     sizeMaxLePow_4 hG (hG.lamInProof_2 9 hr) hd
-  have hH : ValuationCondition (jump^[1] G) := hG.valuationConditionEffectiveForm 1
+  have hH : IsGrowthFunction (jump^[1] G) := hG.valuationConditionEffectiveForm 1
   have hm' : (sizeMax F J).starRingEndEqPadicAlgCl.size (natDegreeLeadingCoeff r (resultantDerivative n E)) ≤ (jump^[1] G)^[1] b :=
     hG.xLeEffectiveForm (by norm_num) hm
   have hr' : r ≤ (jump^[1] G)^[1] b := hH.lamInProof_2 1 hr

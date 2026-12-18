@@ -1,6 +1,6 @@
 module
 
-public import P.LogMeasureWeights.ConePointApproximation.ArtinLSeriesCondition
+public import P.LogMeasureWeights.ConePointApproximation.WeightNormSqSum
 public import P.LogMeasureWeights.ConePointApproximation.SubfieldSubmonoidEnd
 
 @[expose] public section
@@ -120,7 +120,7 @@ theorem cardLeMatrix_11 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
         (fun i => spanRange S n (coneInProof_2 n fun _ => hi) (F i))) ⊞₂ e)
     (s : OnePoint (ZMod p)) (hs : s ∉ insert OnePoint.infty N)
     (hhs : 8 * √(n : ℝ) * radius (fibZMod p (insert OnePoint.infty N) z s) ≤ p) :
-    N.card * σ * (∑ π, artinLSeries_11 p n (a π) (c π) + ∑ i, cardEqT p n (d i) (d i)) +
+    N.card * σ * (∑ π, weightNormSqSum p n (a π) (c π) + ∑ i, cardEqT p n (d i) (d i)) +
         hi * (∑ π, eNNRealLeMetric p n (c π) + ∑ i, eNNRealLeMetric p n (d i)) - 2 * Fintype.card Pl ≤
       conePairing (fibZMod p (insert OnePoint.infty N) z s)
         (boxSum Finset.univ (Sum.elim (fun π => labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s)
@@ -161,7 +161,7 @@ theorem cardLeMatrix_11 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
     · exact (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.submoduleMatrixSpanRange_2 S (MeasurableSetConeTheory.LeTsubOfAddLeRightZeroTsubTheory.measurableConditionGt_2 n hi)
         (ExportDependsOnTheory.submoduleHASubmodule (U1Impl π))).mono (zInProof_2 (ExportDependsOnTheory.submoduleInjective_2 _ _) (hOnePoint π))
     · exact (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.submoduleMatrixSpanRange_2 S (MeasurableSetConeTheory.LeTsubOfAddLeRightZeroTsubTheory.measurableConditionGt_2 n hi) (U2Impl i)).mono (hByIdentity_103 i)
-  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * artinLSeries_11 p n (a π) (c π) + hi * eNNRealLeMetric p n (c π) - 2 ≤
+  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * weightNormSqSum p n (a π) (c π) + hi * eNNRealLeMetric p n (c π) - 2 ≤
       conePairing (fibZMod p (insert OnePoint.infty N) z s) (labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s) := by
     intro π
     refine ArtinLSeries.InftyHsuppTheory.subfieldSubmonoidEnd S hW (ha π) (hc π) (hac π) (ha1Impl π) hlo hlh hhi (hsupp π) (U1Impl π) N

@@ -136,7 +136,7 @@ theorem homogeneousEqConst_3 {L : Type} [Field L] [Algebra S.k L] [Algebra S.E L
     AlgHom.ext fun t => f.commutes t
   rw [S.G.hIdentity, e]
 
-theorem valueEqZero_129 (Y : S.G.Point K) (ecInProof_3 : S.StepSubmoduleSystemCondition Y Y) (Z : S.G.Point K₀) (hZImpl : S.GeneratesInProof Z) {c : K₀}
+theorem valueEqZero_129 (Y : S.G.Point K) (ecInProof_3 : S.SatisfiesLogFormRelations Y Y) (Z : S.G.Point K₀) (hZImpl : S.GeneratesInProof Z) {c : K₀}
     (hc : ∀ D : Derivation S.E K₀ K₀, LamAlgebraMapCondition S Y D Z → D c = 0) (i : K₀ →ₐ[S.E] K₂) (i' : K →ₐ[S.E] K₂)
     (D : Derivation S.E K₂ K₂)
     (hD : S.homogeneousRestrictScalars D (S.G.map S.homogeneous (i.restrictScalars S.k) Z) =
@@ -220,7 +220,7 @@ end PrimeCharPCondition_13
 variable (S : UltrafilterTendstoTendstoCharZero) {K K₀ : Type} [Field K] [Algebra S.k K] [Algebra S.E K] [IsScalarTower S.k S.E K]
   [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀] [IsScalarTower S.k S.E K₀]
 
-theorem homogeneousIdentity_2 (Y : S.G.Point K) (hY : S.GeneratesInProof Y) (ecInProof_3 : S.StepSubmoduleSystemCondition Y Y) (S₀ : AddSubgroup (S.G.Point S.E))
+theorem homogeneousIdentity_2 (Y : S.G.Point K) (hY : S.GeneratesInProof Y) (ecInProof_3 : S.SatisfiesLogFormRelations Y Y) (S₀ : AddSubgroup (S.G.Point S.E))
     (hRangeIffAeval : S.supportMatrix Y = S₀) (hCardIdentity_4 : NumberFieldCondition S₀) (Z : S.G.Point K₀) (hZImpl : S.GeneratesInProof Z)
     (hLe_130 : S₀ ≤ S.addSubgroupPoint Z) (Ψ : S.G.Point K₀) {b : Fin (S.r + 1)} {y : Fin (S.r + 1) → K₀} (hy : Ψ.SrcCompatAevalIffTgtData y)
     (hb : y b = 1) (hyDImpl : ∀ D : Derivation S.E K₀ K₀, LamAlgebraMapCondition S Y D Z → ∀ l, D (y l) = 0)

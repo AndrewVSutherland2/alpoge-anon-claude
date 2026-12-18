@@ -41,7 +41,7 @@ structure ParWidthFactorialBoundTestData (z : 𝒜 → ℝ) (o : σ → ℕ) (D 
   ht : 4 * |D| ≤ L.U * L.J
   logLeFinrank : c + 10 ≤ L.U
 def NullCondition {B : Type} [Fintype B] (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (top bot : B → σ) (Y : ℝ)
-    (g : ℤ → subgroupEquiv) : Prop :=
+    (g : ℤ → mixedRenamingGroup) : Prop :=
   ∀ N : ℤ, |(N : ℝ)| ≤ Real.exp Y → ∃ φ, subalgebraMvPolynomial (submoduleInProof_21 (g N) Z) (eNNRealIdentity φ Z) L.π ∧
       TopBotCondition φ w (matrixInProof_31 top bot (fun _ => N) w)
 def MatrixAlgCondition {B : Type} [Fintype B] (z : 𝒜 → ℝ) (w : σ → 𝒜 → A.idealMvPowerSeries) (top bot : B → σ) (Y : ℝ) : Prop :=
@@ -72,7 +72,7 @@ def SubmoduleSubgroupEquivCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData
     ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {𝒜' : Type} [Fintype 𝒜']
   [DecidableEq 𝒜'] (Z : 𝒜 → submoduleInProof_16) (Z' : 𝒜' → submoduleInProof_16) (φ : (𝒜 → ℤ) → 𝒜' → ℤ) (w : σ → 𝒜 → A.idealMvPowerSeries)
       (w' : σ → 𝒜' → A.idealMvPowerSeries)
-  (a : σ × Fin n → ℝ≥0) (y : A.M.F) (g : subgroupEquiv) (k : ℝ≥0) (D e m : ℝ), 0 < k → A.RangeStepCondition y →
+  (a : σ × Fin n → ℝ≥0) (y : A.M.F) (g : mixedRenamingGroup) (k : ℝ≥0) (D e m : ℝ), 0 < k → A.RangeStepCondition y →
       A.D y ≤ k * D →
   L.S.SubmoduleFinrankBoundCondition Z w (k • a) y (k * e) (90 * L.π) m → L.S.FamImpl Z L.π → (∀ α, Loc (Z α)) →
       subalgebraMvPolynomial (submoduleInProof_21 g (eNNRealIdentity φ Z)) Z' L.π →
@@ -191,7 +191,7 @@ def TopBotCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L
 def SubmoduleTopCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L : LiftData A n), L.FieldIdentitySubmatrixCondition →
     ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {B : Type} [Fintype B]
   (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (o : σ → ℕ) (top bot : B → σ) (y : A.M.F)
-  (g : Fin (L.U ^ 13) → subgroupEquiv) (c : ℕ)
+  (g : Fin (L.U ^ 13) → mixedRenamingGroup) (c : ℕ)
   (m : ℝ), (∀ α, o α ≤ n) → ∑ α, o α ≤ L.U → InjectiveElimCondition top bot o → A.FamIsClosedIInterData L.ρ L.top y →
       L.S.EvalGtNcardCondition m (fun P => MatrixCondition_2 P w ∧
     ∀ v : Fin (L.U ^ 13), L.S.MatrixConditionZModCondition P Z (matrixInProof_31 top bot (fun _ => (-((v : ℕ) + 1) : ℤ)) w)
@@ -206,7 +206,7 @@ def SubmoduleTopCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : �
 def SubmoduleTopCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L : LiftData A n), L.FieldIdentitySubmatrixCondition →
     ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {B ι : Type} [Fintype B]
   [Fintype ι] (Z : 𝒜 → submoduleInProof_16) (z : 𝒜 → ℝ) (w : σ → 𝒜 → A.idealMvPowerSeries) (o : σ → ℕ) (top bot : B → σ)
-      (y y' : A.M.F) (g : ℤ → subgroupEquiv)
+      (y y' : A.M.F) (g : ℤ → mixedRenamingGroup)
   (t : ι → ℤ) (s : A.idealMvPowerSeries) (Y : ℝ) (c : ℕ), LocMeasureCondition Z z 0 → L.ParWidthFactorialBoundTestData z o 0 0 → c ≤ L.U → InjectiveElimCondition top bot o →
   A.FamIsClosedIInterData L.ρ L.top y →
   L.S.SubmoduleFinrankBoundCondition Z w (cardIffValuationIdentity o) y (c * L.ε) (100 * L.π) (c * L.μ₁) → L.NullCondition Z w top bot Y g → Y ≤
@@ -222,7 +222,7 @@ def SubmoduleTopCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : �
       dist ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • g (t i * (q : ℕ) ^ m) • y)) ≤
           m * (5 * (L.U * L.ε))
 def PrimesSubgroupEquivCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} (q : Nat.Primes) {ι : Type} [Fintype ι] (y y' h : A.M.F)
-    (u : ι → A.M.F) (g : ι → subgroupEquiv)
+    (u : ι → A.M.F) (g : ι → mixedRenamingGroup)
   (c : ι → ℝ≥0) (m : ℕ) (G r δ a b : ℝ), A.logInProof_2 q ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) h ≤
     ∑ i, A.logInProof_2 q ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) (u i) + G → radius y.shiftByNegFirstMoment = r →
         (∀ i, dist (u i) (c i • g i • y) ≤ a) →

@@ -31,9 +31,9 @@ theorem systemEqDomain [IsAlgClosed K] [submoduleInProof_4 K L] {x : valuationSu
     (fun y hy => ⟨hy, trivial⟩) (fun y hy => ?_) (insert u G) (genBound.2 ⟨fun a _ => algebraMapLeOne x a, fun y hy => ?_⟩)
     (fun y hy => ?_) {z} (fun y hy => by rw [Finset.mem_singleton.1 hy]; exact hz)).imp
       fun n ⟨w, q, a, b, _, c⟩ => ⟨w, q, a (by simp), b, c⟩
-  · have e : x.1 (comapSubmodule_5 x y) < 1 := x.specMapIdentity hy
-    change x.1 (comapSubmodule_5 x y / u) ≤ 1
-    rcases eq_or_ne (comapSubmodule_5 x y) 0 with e0 | e0
+  · have e : x.1 (subEv x y) < 1 := x.specMapIdentity hy
+    change x.1 (subEv x y / u) ≤ 1
+    rcases eq_or_ne (subEv x y) 0 with e0 | e0
     · simp [e0]
     · have := (x.valuationIdentityPos e0).2 e
       rw [map_div₀, matrixInProof_113, x.subtypeIdentity e0, ← exp_sub, ← exp_zero, exp_le_exp]

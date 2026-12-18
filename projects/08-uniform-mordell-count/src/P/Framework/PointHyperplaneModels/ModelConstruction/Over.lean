@@ -21,8 +21,8 @@ theorem iEqJ_10 {G : Type} [Group G] {M N : FiniteMassSubmoduleSystem.{0} K} {a 
   rfl
 
 theorem denseRangeGe (m : Measure ℝ) [IsFiniteMeasure m] :
-    ∃ l : ℕ → ℝ≥0, DenseRange l ∧ ∀ n, LogbPrimePrimeCondition p m (l n) := by
-  have dense : Dense {l : ℝ≥0 | LogbPrimePrimeCondition p m l} := dense_iff_exists_between.2 fun s t h => by
+    ∃ l : ℕ → ℝ≥0, DenseRange l ∧ ∀ n, IsRoundingGeneric p m (l n) := by
+  have dense : Dense {l : ℝ≥0 | IsRoundingGeneric p m l} := dense_iff_exists_between.2 fun s t h => by
     obtain ⟨x, hx, h₁, h₂⟩ := (((countableGe (p := p) m).image NNReal.toReal).dense_compl ℝ).exists_between
       (NNReal.coe_lt_coe.2 h)
     lift x to ℝ≥0 using s.2.trans h₁.le

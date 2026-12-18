@@ -113,7 +113,7 @@ theorem powBoundInProof_42 : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionD
   have hi : ∀ i, radius (E.ℛ.fractionRingAlgebraMap (a i) (q i) (X i)) ≤ E.Z := fun i =>
     (pow_le_pow_iff_left₀ (valueNonneg _) hZ0 two_ne_zero).mp (hc E hE m (q i) (a i) (X i) (hF i) (hX i))
   calc radius (E.spanUniv a q X) ≤ ∑ i, radius (E.ℛ.fractionRingAlgebraMap (a i) (q i) (X i)) :=
-        ZeroFreeHalfPlane.Field.QuantitativeImpl.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _
+        ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _
     _ ≤ ∑ _i : ν, E.Z := Finset.sum_le_sum fun i _ => hi i
     _ = Fintype.card ν * E.Z := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     _ ≤ E.Z ^ κ * E.Z := mul_le_mul_of_nonneg_right hν hZ0

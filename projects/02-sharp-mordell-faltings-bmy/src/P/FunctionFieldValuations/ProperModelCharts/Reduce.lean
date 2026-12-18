@@ -1,5 +1,5 @@
 import P.FunctionFieldValuations.ProperModelCharts.EvalEvalEqZero
-import P.FunctionFieldValuations.ProperModelCharts.BasicRat
+import P.FunctionFieldValuations.ProperModelCharts.EventuallyContains
 import P.FunctionFieldValuations.ProperModelCharts.ValuationSubring
 
 noncomputable section

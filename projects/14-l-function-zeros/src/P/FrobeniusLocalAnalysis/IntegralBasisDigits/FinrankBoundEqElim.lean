@@ -19,7 +19,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem finrankBoundEqZMod_3 (E : LocalResolutionData L) (r : ℕ) {q : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (o : MixedSampleSpace) (j : E.w.D) :
     E.finrankBound r X o j = (((X o j).val : ℤ) : ZMod (E.P ^ r)) := by
-  simp only [LocalResolutionData.finrankBound, expIdentity_2, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
+  simp only [LocalResolutionData.finrankBound, expIdentity_2, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
 
 theorem rLePow_9 (E : LocalResolutionData L) {r : ℕ} (hr : (r : ℝ) ≤ E.Z ^ 3) : r ≤ ⌈E.Z ^ 5⌉₊ := by
   have hZ1 : (1 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound

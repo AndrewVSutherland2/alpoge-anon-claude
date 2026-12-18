@@ -28,7 +28,7 @@ def TangentSmoothEtaleChartCondition : Prop := PowersChainRestrictData → Tange
 def SmoothEtaleChartCondition_4 : Prop := PowersChainRestrictData → DerivationConditionIdealCondition
 def SmoothEtaleChartCondition_6 : Prop := PowersChainRestrictData → PresentationDerivationCondition → SmoothEtaleChart
 def ArithmeticSmoothCurveCondition_46 : Prop := PowersChainRestrictData → DerivationConditionFiniteType
-def ArithmeticSmoothCurveCondition_9 : Prop := PowersChainRestrictData → PresentationDerivationCondition → NumberFieldIsDedekindDomainCondition
+def ArithmeticSmoothCurveCondition_9 : Prop := PowersChainRestrictData → PresentationDerivationCondition → NodeAndCuspDualising
 def ArithmeticSmoothCurveCondition_49 : Prop := PowersChainRestrictData → FiniteTypeQuasiFiniteCondition
 def ArithmeticSmoothCurveCondition_17 : Prop := PowersChainRestrictData → MatrixMvPolynomialCondition_2 → FiniteTypeQuasiFiniteCondition → DerivationConditionCondition_6
 def ArithmeticSmoothCurveCondition_21 : Prop := PowersChainRestrictData → IsDomainIsDiscreteValuationRing_2
@@ -40,14 +40,14 @@ def ArithmeticSmoothCurveCondition_20 : Prop := PowersChainRestrictData → Char
 def ArithmeticSmoothCurveCondition_30 : Prop := PowersChainRestrictData → IntermediateFieldFiniteDimensional_9 → TranscendentalIsAlgebraicCondition → CharZeroIntermediateFieldCondition_33 → TranscendentalFiniteDimensional_3
 def ArithmeticSmoothCurveCondition_77 : Prop := PowersChainRestrictData → MvPolynomialTranscendentalCondition
 def AvoidsCentersCondition_2 : Prop := PowersChainRestrictData → CoprimeCoeffConditionCondition
-def AvoidsCentersLangConditionCondition_3 : Prop := PowersChainRestrictData → MvPolynomialTotalDegreeCondition_32 → TranscendentalIsAlgebraicCondition → TranscendentalFiniteDimensional_3 → MvPolynomialTranscendentalCondition → CoprimeCoeffConditionCondition →
+def UltraproductFieldGenerators : Prop := PowersChainRestrictData → MvPolynomialTotalDegreeCondition_32 → TranscendentalIsAlgebraicCondition → TranscendentalFiniteDimensional_3 → MvPolynomialTranscendentalCondition → CoprimeCoeffConditionCondition →
   MvPolynomialFiniteTypeCondition
-def AvoidsCentersLangConditionCondition : Prop := PowersChainRestrictData → FormKerGtLatticeFormData
-def AvoidsCentersLangConditionCondition_2 : Prop := PowersChainRestrictData → IntermediateFieldModelCondition
+def InfinitelyManyConjugatesOfTranscendental : Prop := PowersChainRestrictData → FormKerGtLatticeFormData
+def EmbeddingExtendsToTranscendental : Prop := PowersChainRestrictData → IntermediateFieldModelCondition
 def FilterConditionFreeRingCondition : Prop := PowersChainRestrictData → MvPolynomialTranscendentalCondition → FormKerGtLatticeFormData → IntermediateFieldModelCondition → CoeffFrameCondition
 def AvoidsCentersCondition : Prop := PowersChainRestrictData → AvoidsCenters
-def LangConditionAvoidsCentersCondition : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9
-def LangCondition : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9 → NumberFieldPolynomialCondition
+def RootHeightLeCoeffHeight : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9
+def RootHeightLeParamHeight : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9 → NumberFieldPolynomialCondition
 def AvoidsCentersCondition_6 : Prop := PowersChainRestrictData → UltrafilterSurjectiveCondition → MvPolynomialTotalDegreeCondition_32 → MvPolynomialFiniteTypeCondition → CoeffFrameCondition → AvoidsCenters → NumberFieldPolynomialCondition →
   FiniteTypeNumberFieldCondition
 def ArithmeticSmoothCurveCondition_40 : Prop := PowersChainRestrictData → ValuationSubringNumberFieldCondition
@@ -127,13 +127,13 @@ structure BirationalData : Prop where
   restrictInProof_95 : ArithmeticSmoothCurveCondition_30
   restrictInProof_27 : ArithmeticSmoothCurveCondition_77
   restrictInProof_50 : AvoidsCentersCondition_2
-  restrictInProof_53 : AvoidsCentersLangConditionCondition_3
-  restrictInProof_41 : AvoidsCentersLangConditionCondition
-  restrictInProof_32 : AvoidsCentersLangConditionCondition_2
+  restrictInProof_53 : UltraproductFieldGenerators
+  restrictInProof_41 : InfinitelyManyConjugatesOfTranscendental
+  restrictInProof_32 : EmbeddingExtendsToTranscendental
   restrictInProof_91 : FilterConditionFreeRingCondition
   clearS : AvoidsCentersCondition
-  restrictInProof_28 : LangConditionAvoidsCentersCondition
-  langCondition_14 : LangCondition
+  restrictInProof_28 : RootHeightLeCoeffHeight
+  rootHeightLeParamHeight : RootHeightLeParamHeight
   restrictInProof_63 : AvoidsCentersCondition_6
   restrictInProof_76 : ArithmeticSmoothCurveCondition_40
   restrictInProof_90 : ArithmeticSmoothCurveCondition_65
@@ -186,7 +186,7 @@ structure EffectiveCaseTorsionCondition : Prop where
   restrictInProof_180 : FunctionFieldCondition_3
   restrictInProof_111 : SchemeIsIntegralCondition_8
   integralInProof_5 : PresentationDerivationCondition_2
-  appIdentityFibreFlat : NumberFieldIsDedekindDomainCondition
+  appIdentityFibreFlat : NodeAndCuspDualising
   restrictInProof_147 : NumberFieldSmoothCurveCondition_42
 
 theorem BirationalData.top (s : BirationalData) (b : PowersChainRestrictData) : EffectiveCaseTorsionCondition :=
@@ -219,8 +219,8 @@ theorem BirationalData.top (s : BirationalData) (b : PowersChainRestrictData) : 
   have hEmbedIdentity_2 := s.restrictInProof_91 b hRestrict_39 hRestrict_8 embed'
   have hClearSIdentity := s.clearS b
   have hRestrict_26 := s.restrictInProof_28 b
-  have hLangConditionIdentity := s.langCondition_14 b hRestrict_26
-  have hRestrict := s.restrictInProof_63 b hRestrict_31 hRestrict_42 hRelationIdentity hEmbedIdentity_2 hClearSIdentity hLangConditionIdentity
+  have argumentInProof_291 := s.rootHeightLeParamHeight b hRestrict_26
+  have hRestrict := s.restrictInProof_63 b hRestrict_31 hRestrict_42 hRelationIdentity hEmbedIdentity_2 hClearSIdentity argumentInProof_291
   have hRestrict_29 := s.restrictInProof_76 b
   have hRestrict_24 := s.restrictInProof_90 b
   have hRestrict_12 := s.restrictInProof_56 b

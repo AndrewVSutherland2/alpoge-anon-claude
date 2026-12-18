@@ -40,16 +40,16 @@ theorem matrixIdentity_145 (g : eventuallyFixingGL p) (x y : M.F) : conePairing 
 theorem matrixIdentity_161 (h : Compatible X Y) {s t} (hst : s ≠ t) : conePairing (X.pointFiltration s) (Y.pointFiltration t) = -pairing X Y / 2 := by
   classical
   simp [h.matrixIdentity_87, hst]
-theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : IdealIndRenameBindData (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) :=
+theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : ConePairingsCancelAt (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) :=
   (Y.setoidInProof_4 hst).iffStepAddComm.1 (h.setoidInProof_9 hst).1
-theorem setoidInProof_10 (h : Compatible X Y) {s t} (hst : s ≠ t) : IdealIndRenameBindData (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration t) :=
+theorem setoidInProof_10 (h : Compatible X Y) {s t} (hst : s ≠ t) : ConePairingsCancelAt (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration t) :=
   (Y.setoidInProof_4 hst).iffStepAddComm.1 (h.setoidInProof_9 hst).2
 theorem setoidIdentity_22 (h : Compatible Z X) {s t} (hst : s ≠ t) :
     Z.pointFiltration s ⊞₂ X.pointFiltration t ⊞₂ X.pointFiltration s = Z.pointFiltration s :=
-  IdealIndRenameBindData.equivEqZero (X.setoidInProof_4 hst.symm) (setoidInProof_10 h hst.symm)
+  ConePairingsCancelAt.equivEqZero (X.setoidInProof_4 hst.symm) (setoidInProof_10 h hst.symm)
 theorem matrixEqSub_6 (h : Compatible Z X) {s t} (hst : s ≠ t) :
     conePairing (Z.pointFiltration s ⊞₂ X.pointFiltration t) (X.pointFiltration s) = (pairing Z X - pairing X X) / 2 := by
-  rw [matrixIdentity, IdealIndRenameBindData.matrixBound (X.setoidInProof_4 hst.symm) (setoidInProof_10 h hst.symm)
+  rw [matrixIdentity, ConePairingsCancelAt.matrixBound (X.setoidInProof_4 hst.symm) (setoidInProof_10 h hst.symm)
     (matrixIdentitySmul (X.setoidInProof_4 hst)).symm, matrixIdentity (X.pointFiltration s) (Z.pointFiltration s), h.matrixIdentity_115,
     matrixIdentity_161 X.topConstSmul hst]
   ring
@@ -58,10 +58,10 @@ def SetoidCondition_3 (Z X : PointHyperplaneModel a) : Prop :=
 theorem setoidIdentity_14 (h : Compatible Z X) {s t u} (hst : s ≠ t) (hsuImpl : s ≠ u)
     (hN : -conePairing (X.pointFiltration u) (Z.pointFiltration s ⊞₂ X.pointFiltration t) ≤ (pairing Z X - pairing X X) / 2) :
     Z.pointFiltration s ⊞₂ X.pointFiltration t = Z.pointFiltration s ⊞₂ X.pointFiltration u := by
-  have hp : IdealIndRenameBindData (X.pointFiltration s) (X.pointFiltration u) (Z.pointFiltration s ⊞₂ X.pointFiltration t) := show _ + _ = 0 by
+  have hp : ConePairingsCancelAt (X.pointFiltration s) (X.pointFiltration u) (Z.pointFiltration s ⊞₂ X.pointFiltration t) := show _ + _ = 0 by
     linarith [matrixNonpos_2 (X.setoidInProof_4 hsuImpl) (Z.pointFiltration s ⊞₂ X.pointFiltration t), matrixEqSub_6 h hst,
       matrixIdentity (X.pointFiltration u) (Z.pointFiltration s ⊞₂ X.pointFiltration t)]
-  rw [← IdealIndRenameBindData.equivEqZero (X.setoidInProof_4 hsuImpl) hp, setoidIdentity_22 h hst]
+  rw [← ConePairingsCancelAt.equivEqZero (X.setoidInProof_4 hsuImpl) hp, setoidIdentity_22 h hst]
 theorem SetoidCondition_3.evalIdentity_3 (h : SetoidCondition_3 Z X) : SetoidCondition_3 Z.evalIdentity_3 X.evalIdentity_3 := fun s t u hst hsuImpl => by
   obtain ⟨γ, hγ⟩ := evalIdentityEqSetoid (K := K) (p := p)
   simpa only [hγ] using h _ _ _ ((MulAction.injective γ).ne hst) ((MulAction.injective γ).ne hsuImpl)

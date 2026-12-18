@@ -60,12 +60,12 @@ theorem leInfMonoIdentityEq (t : Matrix κ ι R) {S : M.Sub ι} (hS : S ∈ 𝒲
   linear_combination h.matrixSub_11 c c' (c.map t S hS) hU + e - h.matrixSub_11 c c' hS hU +
     h.matrixSub_11 c c' hK hU - rank U * rank_eq_rank_map_add_rank_inf_ker t S
 end Indep
-theorem comapSubmoduleEqSub_5 (t : Matrix κ ι R) (B : M.Sub κ) : rank (M := M) (B.comap t) =
+theorem comapEqSub_5 (t : Matrix κ ι R) (B : M.Sub κ) : rank (M := M) (B.comap t) =
     rank (M := M) ((⊤ : M.Sub ι).map t ⊓ B) + (rank (⊤ : M.Sub ι) - rank (M := M) ((⊤ : M.Sub ι).map t))
              := by
   have e1 := rank_eq_rank_map_add_rank_inf_ker t (B.comap t)
   have e2 := rank_eq_rank_map_add_rank_inf_ker t (⊤ : M.Sub ι)
-  rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_eq_right.2 (monotoneSetoid t bot_le)] at e1
+  rw [SubmoduleSystem.Sub.comapEqSub, inf_eq_right.2 (monotoneSetoid t bot_le)] at e1
   rw [top_inf_eq] at e2
   linarith
 
@@ -166,17 +166,17 @@ theorem indepInfAssocEq (t : Matrix κ ι R) {S : M.Sub ι} (hS : S ∈ matrixSu
   rw [framePreIdentity_2, framePreIdentity_2, framePreIdentity_6]
   refine C.framePreIdentity_9 fun j => ?_
   rw [oneLeValuation, oneLeValuation, ← Indep.leInfMonoIdentityEq h.symm c' c t hS (hC _), inf_assoc, inf_idem]
-theorem comapSubmoduleIdentity_84 (t : Matrix κ ι R) {S : M.Sub κ} (hS : S ∈ matrixSub_16 κ) :
+theorem comapIdentity_84 (t : Matrix κ ι R) {S : M.Sub κ} (hS : S ∈ matrixSub_16 κ) :
     C.subInProof_32 ι (S.comap t) = (C.subInProof_32 κ S).comap t := by
-  refine aEqB_4 (C.comapSubmoduleBound_4 t S) ?_
+  refine aEqB_4 (C.comapBound_4 t S) ?_
   have e2 : (⊤ : C.grImpl.Sub ι).map t = C.subInProof_32 κ ((⊤ : M.Sub ι).map t) := by
     rw [indepInfAssocEq h c c' hC t (c'.coneInProof_10 ι), C.topIdentity_26]
   have e1 : (⊤ : C.grImpl.Sub ι).map t ⊓ C.subInProof_32 κ S = C.subInProof_32 κ ((⊤ : M.Sub ι).map t ⊓ S) := by
     rw [e2, monotoneMapInfLeEq_2 h c c' hC (c'.map t ⊤ (c'.coneInProof_10 ι)) hS]
-  have a1 := comapSubmoduleEqSub_5 (M := C.grImpl) t (C.subInProof_32 κ S)
+  have a1 := comapEqSub_5 (M := C.grImpl) t (C.subInProof_32 κ S)
   rw [e1, C.botLe, e2, C.botLe, ← C.topIdentity_26, C.botLe] at a1
   rw [C.botLe]
-  linarith [comapSubmoduleEqSub_5 t S]
+  linarith [comapEqSub_5 t S]
 theorem submoduleSystemClosed : SubmoduleSystem.ClosedImpl (C.subInProof_118 matrixSub_16) where
   bot ι _ := ⟨⊥, c'.bot ι, C.botIdentity_25.symm⟩
   inf := by
@@ -190,7 +190,7 @@ theorem submoduleSystemClosed : SubmoduleSystem.ClosedImpl (C.subInProof_118 mat
     exact ⟨_, c'.map t _ hS, (indepInfAssocEq h c c' hC t hS).symm⟩
   comap := by
     rintro ι κ _ _ t _ ⟨S, hS, rfl⟩
-    exact ⟨_, c'.comap t _ hS, (comapSubmoduleIdentity_84 h c c' hC t hS).symm⟩
+    exact ⟨_, c'.comap t _ hS, (comapIdentity_84 h c c' hC t hS).symm⟩
 theorem lowInfLeInfLeftLe (j : Fin C.n) {U V : M.Sub Unit} (hU : U ∈ 𝒲 Unit) (hV : V ∈ matrixSub_16 Unit) :
     C.oneLeValuation j U ⊓ C.oneLeValuation j V ≤ C.oneLeValuation j (U ⊓ V) := by
   have e := Indep.supLeInfLeInfRightEq h c c' (c.inf _ hU _ (c.comapLinearMap (hC j.castSucc))) (c.comapLinearMap (hC

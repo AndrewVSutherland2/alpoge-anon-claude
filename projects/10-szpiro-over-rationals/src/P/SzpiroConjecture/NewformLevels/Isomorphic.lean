@@ -79,9 +79,9 @@ lemma HasSumCoeffCondition.mul {h : ℝ} (hh : 0 < h) {f g : ℍ → ℂ} {c d :
   convert hs.hasSum using 1
   funext n
   rw [PowerSeries.coeff_mul, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-  rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-  rw [← existsDenCast, pow_add]
+  refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+  rw [← argumentInProof_398, pow_add]
   ring
 
 lemma hasSumIteEqEqOrNeGt (h : ℝ) : HasSumCoeffCondition h (fun _ => 1) 1 := by
@@ -120,7 +120,7 @@ lemma sumGt_40 {h : ℝ} {ι : Type*} (s : Finset ι) (f : ι → ℍ → ℂ)
     simp only [Finset.sum_insert ha]
     exact (hf a (by simp)).add (ih fun i hi => hf i (by simp [hi]))
 
-lemma HasSumCoeffCondition.isomorphicImpl {h : ℝ} (hh : 0 < h) {f : ℍ → ℂ} {c d : PowerSeries ℂ}
+lemma HasSumCoeffCondition.unique {h : ℝ} (hh : 0 < h) {f : ℍ → ℂ} {c d : PowerSeries ℂ}
     (hc : HasSumCoeffCondition h f c) (hd : HasSumCoeffCondition h f d) : c = d :=
   sub_eq_zero.mp <| HasSumCoeffCondition.aEqZero hh <| by simpa using hc.intermediateFieldGt hd
 

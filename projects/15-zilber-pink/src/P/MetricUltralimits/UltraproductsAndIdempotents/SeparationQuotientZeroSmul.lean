@@ -62,7 +62,7 @@ theorem distIdentity_153 (a b : ℝ≥0) (x : separationQuotientUltrafilter 𝒰
   refine tendsto_nhds_unique (tendstoGtDist (distTendstoNhdsUnique a x) (distTendstoNhdsUnique b x))
     (((tendstoGtDist x ⟨fun _ => 0, 0, by simp⟩).const_mul _).congr fun i => ?_)
   show |(a:ℝ) - b| * (|s i| * dist (x.val i) 0) = |s i| * dist (a • x.val i) (b • x.val i)
-  rw [RadialMetricAction.dist_smul_smul_eq_abs_sub]
+  rw [RadialMetricAction.dist_smul_smul_eq_abs_sub_mul]
   ring
 end separationQuotientUltrafilter
 instance {I : Type*} (𝒰 : Ultrafilter I) (X : I → Type*) [∀ i, MetricSpace (X i)] [∀ i, RadialMetricAction (X i)]
@@ -73,7 +73,7 @@ instance {I : Type*} (𝒰 : Ultrafilter I) (X : I → Type*) [∀ i, MetricSpac
   mul_smul := separationQuotientUltrafilter.smulIdentity_14
   zero_smul' := separationQuotientUltrafilter.zero_smul'
   dist_smul_eq_mul := separationQuotientUltrafilter.distIdentity_10
-  dist_smul_smul_eq_abs_sub := separationQuotientUltrafilter.distIdentity_153
+  dist_smul_smul_eq_abs_sub_mul := separationQuotientUltrafilter.distIdentity_153
 namespace separationQuotientUltrafilter
 variable {I : Type*} {𝒰 : Ultrafilter I} {X : I → Type*} [∀ i, MetricSpace (X i)]
   [∀ i, RadialMetricAction (X i)] {s : I → ℝ}

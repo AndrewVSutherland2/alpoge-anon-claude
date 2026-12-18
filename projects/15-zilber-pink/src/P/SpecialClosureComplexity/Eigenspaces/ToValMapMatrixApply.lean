@@ -32,7 +32,7 @@ theorem normEqAdd (t : ComapIdentitySubmoduleCondition_2 L a) : ∃ E Q : FlipCo
   have c : ad L ℚ_[l] a * Q = Q * ad L ℚ_[l] a := q3Impl (Subalgebra.centralizer _ {ad L ℚ_[l] a}) (by rintro _ rfl; rfl) _ rfl
   exact ⟨_, Q, submatrixIdentity_3 (A.tailGt n l).one_mem ((nlImpl ((addGt_3 a).trans t.1) Q).trans q1Impl), q2Impl, by rw [← q2Impl, sub_mul, mul_sub, mul_assoc, ← c]; simp,
     sub_add_cancel _ _, by rw [← c, sub_add_cancel]⟩
-theorem aevalIdentity_3 (hJImpl : J ∈ pts L) (κ : ℚ_[l] →+* ℂ) (t : ComapIdentitySubmoduleCondition_2 L a) (h : MvPolynomialIsHomogeneousCondition L g) (fx : ∀ x ∈ kroneckerMapEqTrace L a, g *ᵥ x = x) (μ : ℂ) :
+theorem aevalIdentity_3 (hJImpl : J ∈ periodPoints L) (κ : ℚ_[l] →+* ℂ) (t : ComapIdentitySubmoduleCondition_2 L a) (h : MvPolynomialIsHomogeneousCondition L g) (fx : ∀ x ∈ kroneckerMapEqTrace L a, g *ᵥ x = x) (μ : ℂ) :
     ∃ c : ℂ, ∀ x, ad L ℂ (κ ∘ a) *ᵥ x = μ • x → g.map κ *ᵥ x = c • x := by
   obtain ⟨E, Q, -, e1, e2, -, e3Impl⟩ := normEqAdd t
   have hA : ad L ℂ (κ ∘ a) = κ.mapMatrix (ad L ℚ_[l] a) := (algebraMapIdentity_2 κ a).symm
@@ -69,8 +69,8 @@ theorem aevalIdentity_3 (hJImpl : J ∈ pts L) (κ : ℚ_[l] →+* ℂ) (t : Com
   obtain ⟨d, rfl⟩ := ln y q
   rw [mulVec_smul, ← hc, smul_comm]
 open Classical in
-theorem proj (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (hJImpl : J ∈ pts L) (t : ComapIdentitySubmoduleCondition_2 L a) (h : adjugateMatrix L g) (fx : ∀ x ∈ kroneckerMapEqTrace L a, g *ᵥ x = x) (tendstoGtAtTop : 0 < r) (r1 : r ≤ 1) :
-    ∃ P : FlipCondition n ℚ_[l], ‖P‖ ≤ 1 ∧ P * P = P ∧ Pᵀ * isKillingDistinct L ℚ_[l] = isKillingDistinct L ℚ_[l] * P ∧
+theorem proj (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (hJImpl : J ∈ periodPoints L) (t : ComapIdentitySubmoduleCondition_2 L a) (h : adjugateMatrix L g) (fx : ∀ x ∈ kroneckerMapEqTrace L a, g *ᵥ x = x) (tendstoGtAtTop : 0 < r) (r1 : r ≤ 1) :
+    ∃ P : FlipCondition n ℚ_[l], ‖P‖ ≤ 1 ∧ P * P = P ∧ Pᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * P ∧
       (∀ x y, P *ᵥ x = x → P *ᵥ y = y → P *ᵥ ad L ℚ_[l] x *ᵥ y = ad L ℚ_[l] x *ᵥ y) ∧ (∀ M, Commute (ad L ℚ_[l] a) M → Commute P M) ∧
       ‖(g - 1) * P‖ ≤ r ∧ ∀ x, ‖x - P *ᵥ x‖ ≤ r⁻¹ * ‖g *ᵥ x - x‖ := by
   obtain ⟨⟨v⟩, it, -⟩ := pxImpl l

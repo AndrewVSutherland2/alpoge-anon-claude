@@ -211,16 +211,16 @@ private theorem finsuppInductionLinearEq (h12 : j₁ ≠ j₂) (α : ProjectiveV
         rw [finsuppIdentity_64 h12 v h1]
         exact finsuppEqPow_9 _ k
       rw [hi]
-      simp [asIdealEqP, heightOneSpectrumValuation_6, arithmeticRoth_39, natDegreeBound, Finsupp.weight_single, h1] <;> ring
+      simp [asIdealEqP, heightOneSpectrumValuation_6, offPairWeight, natDegreeBound, Finsupp.weight_single, h1] <;> ring
     · by_cases h2 : v.1.1 = j₂
       · have hi : asIdealEqP p (1 : Fin 2 → ℝ) (finsuppEquivFunOnFinite_16 m j₁ j₂ (Finsupp.single v k)) =
             k * ((p : ℝ) ^ (v.1.2 + 1) / (p : ℝ) ^ (m + 1)) := by
           rw [finsuppIdentity_59 h12 v h2]
           exact finsuppEqPow_9 _ k
         rw [hi]
-        simp [asIdealEqP, heightOneSpectrumValuation_6, arithmeticRoth_39, natDegreeBound, Finsupp.weight_single, h2] <;> ring
+        simp [asIdealEqP, heightOneSpectrumValuation_6, offPairWeight, natDegreeBound, Finsupp.weight_single, h2] <;> ring
       · rw [finsuppEqZero_3 v (not_or.mpr ⟨h1, h2⟩)]
-        simp [asIdealEqP, heightOneSpectrumValuation_6, arithmeticRoth_39, natDegreeBound, Finsupp.weight_single, h1, h2] <;> ring
+        simp [asIdealEqP, heightOneSpectrumValuation_6, offPairWeight, natDegreeBound, Finsupp.weight_single, h1, h2] <;> ring
 
 private theorem filterIdentity_24 (α : ProjectiveVarietiesCondition fun _ : Fin N => m + 1) :
     heightOneSpectrumValuation_6 m j₁ j₂ p (filterInProof_38 m j₁ j₂ α) = heightOneSpectrumValuation_6 m j₁ j₂ p α := by
@@ -232,7 +232,7 @@ private theorem filterIdentity_24 (α : ProjectiveVarietiesCondition fun _ : Fin
   | single v k =>
     by_cases h : v.1.1 = j₁ ∨ v.1.1 = j₂
     · rw [filterEqZero_5 v h]
-      simp [heightOneSpectrumValuation_6, arithmeticRoth_39, Finsupp.weight_single, h]
+      simp [heightOneSpectrumValuation_6, offPairWeight, Finsupp.weight_single, h]
     · rw [filterEqFinsupp v h]
 end Weights
 

@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -59,4 +59,4 @@ theorem submoduleEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ ≠ 0
     (Λ : Submodule (𝓞 K) K).toAddSubgroup).index : ℚ) * _ = 0
   rw [h0]; simp
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

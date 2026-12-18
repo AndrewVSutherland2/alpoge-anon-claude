@@ -8,7 +8,7 @@ namespace PureShimura.SpecialClosureComplexity.R
 open Matrix Module NumberField PureShimura.L PureShimura.AdelicGaloisAction PureShimura.E SiegelModularVarieties.IntegralClosureBounds
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction subringInProof MatrixTranslateIsSymmPhaseCases)
 open scoped IntermediateField
-theorem _root_.PureShimuraBounds.NumberFieldFullCondition.primrecEqAdd (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : ValuationPrimesExpSymCondition)
+theorem _root_.PureShimuraBounds.NumberFieldFullCondition.primrecEqAdd (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : ValuationPrimesExpSymCondition)
     (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (S : EvenAevalIdentityValuationData) : PureShimuraBounds.NumberFieldFullCondition.InrGtCondition S := by
   rintro D U₀ D' factInProof_3 submoduleInProof_30 n subalgebraMatrixOfReal spanBoundSubmodule factorialBoundIdentity engelBound iso ⟨c, _, core⟩ ⟨countablePolynomial, _, absoluteValueEqNorm⟩
   haveI : NumberField (⊥ : snocLast) := ⟨⟩

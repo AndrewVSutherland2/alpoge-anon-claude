@@ -15,14 +15,14 @@ open PureShimuraBounds.submoduleInProof_11 (aevalEqCoeff auImpl inrGtEqMatrix po
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {c : MatrixIsOpenConvexIsConnectedData D} {k : ℕ} {α : FlipCondition D.n ℚ} {y : MatrixMvPolynomialCondition D.n ℝ} {ζ z : ℂ} {A : Type} [CommRing A] [Algebra ℂ A]
   {R : elimCard A c.N} {τ : subalgebraInProof_6 D →ₐ[ℂ] A} {e e' : A} {B : Matrix (Fin D.n) (Fin c.N) ℂ} {G : Matrix (Fin c.N) (Fin D.n) ℂ} {ν : ℂ}
   (X : matrixInProof_7 c y R τ e B G ν)
-  (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
+  (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
   (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) (pc : AdelicGaloisAction.submoduleInProof_14) (hk : AdelicGaloisAction.YPairCondition) (w : mvPolynomialInProof_2.submoduleInProof_3 D 3 (C.θ 3) k) (g : EvalBallCondition C c k ζ z) (h : D.FiniteDimensionalStarCondition y)
   {i₀ : Fin (C.r 3)} {I : Fin (c.N + 1) → Fin (C.r 3)} (h0 : polynomialMvPolynomial C i₀ y ≠ 0) (hI : pderivDivisibility c (matrixGtEval C 3 ∘ I) y ≠ 0)
   (he : e' = (R.ev e ^ k * polynomialMvPolynomial C i₀ y)⁻¹ • e ^ k)
 include X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he
 variable {t : Fin (C.r 3) → subalgebraInProof_6 D} (ht : ∀ i, (t i).1 = polynomialMvPolynomial C i) (a : D.subsemiringDep D α) (b : valuationStrictBound D α y = y) (ch : PureShimura.N.EqvSymCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition)
-  (zilberPinkConjectureEqToL : F.SubringLinearIndependentCondition) (pd : PureShimuraBounds.submoduleInProof_11.MatrixConditionSubmoduleCondition) {submoduleInProof_30 : ℕ} (J₀ : JzImpl C c k submoduleInProof_30 ζ z y α)
-include ht a b ch subringInProof_501 zilberPinkConjectureEqToL pd J₀
+  (argumentInProof_167 : F.SubringLinearIndependentCondition) (pd : PureShimuraBounds.submoduleInProof_11.MatrixConditionSubmoduleCondition) {submoduleInProof_30 : ℕ} (J₀ : JzImpl C c k submoduleInProof_30 ζ z y α)
+include ht a b ch subringInProof_501 argumentInProof_167 pd J₀
 theorem mvPolynomialIdentity_440 : ∃ ψ, R.Sub ψ (G * idealEqFinrank α * B) ∧ ∃ l, l = (G * idealEqFinrank α * B).det ^ k ∧ (∀ i (f : subalgebraInProof_6 D), f.1 = sNeMass α k (polynomialMvPolynomial C i) →
     e' * τ f = l • ψ (e' * τ (t i))) ∧ PureShimuraBounds.IsAlgebraicSubringCondition (PureShimuraBounds.A 9 submoduleInProof_30) l ∧ l ≠ 0 ∧ ∃ (ι : Type) (_ : Fintype ι) (Γ : ι → A) (u u' : Fin (C.r 3) → ι)
     (P : MvPolynomial ι ℂ) (Q : ι → Fin (c.N + 1) → MvPolynomial ι ℂ), (Fintype.card ι ≤ PureShimuraBounds.A 2 submoduleInProof_30 ∧ PureShimuraBounds.matrixInProof_9 (PureShimuraBounds.A 70 submoduleInProof_30) P ∧
@@ -33,7 +33,7 @@ theorem mvPolynomialIdentity_440 : ∃ ψ, R.Sub ψ (G * idealEqFinrank α * B) 
       J * auxData R ((fun i => e' * τ (t i)) ∘ I) = auxData R ((fun i => e' * τ (t i)) ∘ I) * detEqFromCols 1 0 (G * idealEqFinrank α * B) := by
   obtain ⟨ψ, s1, s2⟩ := X.sub α a b
   obtain ⟨M, -, -, f₁, -⟩ := subringPos c lv wo sl w a
-  obtain ⟨ι, _, Γ, u, P, Q, p1, p2, p3Impl, primrecGtPair, primrecGt⟩ := aevalIdentity_267 X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a b ch subringInProof_501 zilberPinkConjectureEqToL pd J₀
+  obtain ⟨ι, _, Γ, u, P, Q, p1, p2, p3Impl, primrecGtPair, primrecGt⟩ := aevalIdentity_267 X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a b ch subringInProof_501 argumentInProof_167 pd J₀
   generalize G * idealEqFinrank α * B = T at s1 s2 ⊢
   have e1 : ∀ i (f : subalgebraInProof_6 D), f.1 = sNeMass α k (polynomialMvPolynomial C i) → e' * τ f = T.det ^ k • ψ (e' * τ (t i)) := fun i f q => by
     rw [he, smul_mul_assoc, smul_mul_assoc, s2 k (t i) f (by rw [q, ht]), map_smul, smul_comm]
@@ -66,7 +66,7 @@ theorem detNeDiagonal_3 (condInr : PureShimuraBounds.submoduleInProof_11.MatrixD
     P⁻¹ * G * idealEqFinrank α * (B * P) = diagonal Λ ∧ (∀ a, PureShimuraBounds.IsAlgebraicSubringCondition (PureShimuraBounds.A 30 (PureShimuraBounds.A 72 submoduleInProof_30)) (Λ a)) ∧
       ∀ i j, PureShimuraBounds.IsAlgebraicSubringCondition (PureShimuraBounds.A 30 (PureShimuraBounds.A 72 submoduleInProof_30)) (auxData (toAffinePoint R P) ((fun i => e' * τ (t i)) ∘ I) i j) := by
   obtain ⟨ψ, -, l, -, -, -, -, ι, _, Γ, u, u', P, Q, -, p2, -, primrecGtPair, -, J, j1Impl, -, j2Impl⟩ :=
-    mvPolynomialIdentity_440 X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a b ch subringInProof_501 zilberPinkConjectureEqToL pd J₀
+    mvPolynomialIdentity_440 X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a b ch subringInProof_501 argumentInProof_167 pd J₀
   obtain ⟨P, Λ, p, q1Impl, q2Impl, q3Impl⟩ := condInr _ _ J _ _ (factorialBound J₀.sd.1.1) (powIdentity_2 (by have := J₀.sd.2.2.2; have := w.1; omega)) j1Impl
     (fun i => by have := auImpl (k := 72) (p2 (u (I i))); rwa [(primrecGtPair _).1] at this) (detNeZero_12 X wo w h0 hI he ht) j2Impl
     (eq_top_iff.2 fun ξ _ => by
@@ -85,7 +85,7 @@ theorem submoduleGtPow (li : PureShimuraBounds.submoduleInProof_11.MatrixConditi
     (q3Impl : ∀ i j, PureShimuraBounds.IsAlgebraicSubringCondition (PureShimuraBounds.A 102 submoduleInProof_30) (auxData R ((fun i => e' * τ (t i)) ∘ I) i j)) :
     ∃ c ≤ PureShimuraBounds.A 160 submoduleInProof_30, ∀ M, N.TotalDegreeCondition (FractionRingMvPolynomialCarrier (PureShimuraBounds.A 110 submoduleInProof_30)) (R.matrixNeZero (fun i => e' * τ (t i)) M) (2 ^ (M + 2) ^ c) := by
   obtain ⟨ψ, s, l, -, -, l1, analyticAtInProof, ι, _, Γ, u, u', P, Q, p1, p2, p3Impl, primrecGtPair, primrecGt, J, -, j1Impl, j2Impl⟩ :=
-    mvPolynomialIdentity_440 X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a b ch subringInProof_501 zilberPinkConjectureEqToL pd J₀
+    mvPolynomialIdentity_440 X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a b ch subringInProof_501 argumentInProof_167 pd J₀
   have v : ∀ i, O.valuation (Λ i) = γ := fun i => valuationIdentity_117 X a b hγ (ξ := Pi.single i 1) (by simp) (by
     rw [d, diagonal_mulVec_single, ← Pi.single_smul]; rfl)
   rw [d] at s j2Impl
@@ -132,12 +132,12 @@ theorem submoduleInProof_454 (ex : ElimCardSubalgebraCondition) (condInr : PureS
   obtain ⟨t, ht⟩ : ∃ t : _ → subalgebraInProof_6 D, ∀ i, (t i).1 = polynomialMvPolynomial C i := ⟨fun i => ⟨polynomialMvPolynomial C i, b0Impl.differentiableAtGtTop i⟩, fun _ => rfl⟩
   obtain ⟨e', he⟩ : ∃ e', e' = (R₀.ev e ^ k * polynomialMvPolynomial C i₀ y)⁻¹ • e ^ k := ⟨_, rfl⟩
   obtain ⟨a₀, b₀, sp, O, γ, gcdInProof_2, hγ⟩ := J₀.finrankEqProd
-  obtain ⟨P, Λ, p, q1Impl, q2Impl, q3Impl⟩ := detNeDiagonal_3 X₀ a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a₀ b₀ ch subringInProof_501 zilberPinkConjectureEqToL pd J₀ gcdInProof_2 hγ condInr sp
+  obtain ⟨P, Λ, p, q1Impl, q2Impl, q3Impl⟩ := detNeDiagonal_3 X₀ a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a₀ b₀ ch subringInProof_501 argumentInProof_167 pd J₀ gcdInProof_2 hγ condInr sp
   rw [addIdentity_4] at q2Impl q3Impl
   have X := X₀.toAffinePoint p
   replace he : e' = ((toAffinePoint R₀ P).ev e ^ k * polynomialMvPolynomial C i₀ y)⁻¹ • e ^ k := he
   generalize toAffinePoint R₀ P = R, B₀ * P = B, P⁻¹ * G₀ = G, P.det * 1 = ν at X he q1Impl q3Impl
-  obtain ⟨c₁, f₁, H₁⟩ := submoduleGtPow X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a₀ b₀ ch subringInProof_501 zilberPinkConjectureEqToL pd J₀ gcdInProof_2 hγ li kf q1Impl q2Impl q3Impl
+  obtain ⟨c₁, f₁, H₁⟩ := submoduleGtPow X a2 hc ce cn lv addBound_3 lieClosure mkHu wo wz disjointCen sl pc hk w g h h0 hI he ht a₀ b₀ ch subringInProof_501 argumentInProof_167 pd J₀ gcdInProof_2 hγ li kf q1Impl q2Impl q3Impl
   have submoduleInProof_24 := detNeZero_12 X wo w h0 hI he ht
   have e0 := X.ne.1
   have hValuePos_28 := X.ne.2
@@ -161,8 +161,8 @@ theorem submoduleInProof_454 (ex : ElimCardSubalgebraCondition) (condInr : PureS
     convert this using 1
     replace hI : pderivDivisibility c (polynomialMvPolynomial C ∘ I) y ≠ 0 := hI
     change _ = _ * ((_ * (_ * pderivDivisibility c (polynomialMvPolynomial C ∘ I) y)) ^ k)⁻¹
-    have valueNeZero_2 := mul_ne_zero (pow_ne_zero (c.N + 1) n0) hValuePos_28
-    generalize n ^ (c.N + 1) * ν = μ, (c.N + 1) * k + 1 = j at hz valueNeZero_2 ⊢
+    have argumentInProof_443 := mul_ne_zero (pow_ne_zero (c.N + 1) n0) hValuePos_28
+    generalize n ^ (c.N + 1) * ν = μ, (c.N + 1) * k + 1 = j at hz argumentInProof_443 ⊢
     rw [hz, hn, inv_pow]
     simp only [mul_pow, ← pow_mul, mul_comm j k]
     field_simp

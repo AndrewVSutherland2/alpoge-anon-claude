@@ -116,7 +116,7 @@ end Arithmetic.WittVectorMethod.NumberFieldSide
 
 open Polynomial IntermediateField Arithmetic.WittVectorMethod.NumberFieldSide in
 theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28 : Arithmetic.WittVectorMethod.NumberFieldSide.ArithmeticSubmoduleMatrixCondition_21 := by
-  intro PtsBijOnCondition YPairCondition artinLSeries_9 b N s K _ y hy hX hN hH
+  intro PtsBijOnCondition YPairCondition argumentInProof_133 b N s K _ y hy hX hN hH
   obtain ⟨Z, hZp, hZc, hNextCoeff⟩ := minpolyEqProd y
   have hyI : IsIntegral (mvPolynomialFractionRing_2 s) y := integralClosure.isIntegral y
   have hyCImpl : IsIntegral (mvPolynomialFractionRing_2 s) (y : algebraicClosureIntegralClosure s) := y.2
@@ -135,13 +135,13 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
     have h := minpoly.natDegree_le (A := fractionRingAlgebraicClosure s) (⟨y, hy⟩ : K)
     rw [hK, hqm.natDegree_map] at h
     exact h.trans hN
-  have hHZ : ∀ z ∈ Z, DerivationMvPolynomialCondition artinLSeries_9 b z := by
+  have hHZ : ∀ z ∈ Z, DerivationMvPolynomialCondition argumentInProof_133 b z := by
     intro z hz
     obtain ⟨φ, hφ⟩ := hNextCoeff z hz
     have hint : IsIntegral (mvPolynomialFractionRing_2 s) (φ (y : algebraicClosureIntegralClosure s)) := by
       rw [hφ]
       exact z.2
-    have h := (PtsBijOnCondition s artinLSeries_9 b b y y hX).2.2.2.2.2.2 φ hint hH
+    have h := (PtsBijOnCondition s argumentInProof_133 b b y y hX).2.2.2.2.2.2 φ hint hH
     have e : (⟨φ (y : algebraicClosureIntegralClosure s), hint⟩ : integralClosureIntermediateField s) = z := Subtype.ext hφ
     rwa [e] at h
   have hmapImpl : ∀ χ : integralClosureIntermediateField s →+* ℂ,
@@ -152,15 +152,15 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
     apply Multiset.map_congr rfl
     intro z _
     simp
-  have hu : ∀ r : ℝ, 1 ≤ r → (2 : ℝ) ≤ artinLSeries_9 * r := fun r hr => by
-    have : (2 : ℝ) ≤ artinLSeries_9 := by exact_mod_cast hX
+  have hu : ∀ r : ℝ, 1 ≤ r → (2 : ℝ) ≤ argumentInProof_133 * r := fun r hr => by
+    have : (2 : ℝ) ≤ argumentInProof_133 := by exact_mod_cast hX
     nlinarith
   have hbound : ∀ (χ : integralClosureIntermediateField s →+* ℂ) (r : ℝ), 1 ≤ r → (∀ i, ‖χ (derivationInProof_4 (MvPolynomial.X i))‖ ≤ r) →
-      ∀ w ∈ Z.map χ, ‖w‖ ≤ ((artinLSeries_9 : ℝ) * r) ^ b := by
+      ∀ w ∈ Z.map χ, ‖w‖ ≤ ((argumentInProof_133 : ℝ) * r) ^ b := by
     intro χ r hr hχ w hw
     obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 hw
     exact hHZ z hz χ r hr hχ
-  have hcoeff : ∀ k, DerivationMvPolynomialCondition artinLSeries_9 (N * b + N) (derivationInProof_4 ((minpoly (mvPolynomialFractionRing_2 s) y).coeff k)) := by
+  have hcoeff : ∀ k, DerivationMvPolynomialCondition argumentInProof_133 (N * b + N) (derivationInProof_4 ((minpoly (mvPolynomialFractionRing_2 s) y).coeff k)) := by
     intro k χ r hr hχ
     have e : χ (derivationInProof_4 ((minpoly (mvPolynomialFractionRing_2 s) y).coeff k)) = (((Z.map χ).map fun w => X - C w).prod).coeff k := by
       rw [← hmapImpl, coeff_map, coeff_map]
@@ -171,7 +171,7 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
   refine ⟨⟨hdegImpl.trans ?_, fun k => ?_⟩, hdegImpl, ?_, ?_⟩
   · calc N ≤ N * b + N := Nat.le_add_left _ _
       _ ≤ (s + 1) * (N * b + N) := Nat.le_mul_of_pos_left _ (Nat.succ_pos s)
-  · have h := (YPairCondition artinLSeries_9 (N * b + N) s _ hX (hcoeff k)).2.2
+  · have h := (YPairCondition argumentInProof_133 (N * b + N) s _ hX (hcoeff k)).2.2
     have e : (s + 1) * (N * b + N) = N * b + N + s * (N * b + N) := by ring
     rw [e]
     exact h
@@ -179,7 +179,7 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
     refine ⟨(Module.finrank (fractionRingAlgebraicClosure s)⟮(⟨y, hy⟩ : K)⟯ K : mvPolynomialFractionRing_2 s) * -(minpoly (mvPolynomialFractionRing_2 s) y).nextCoeff, ?_, ?_⟩
     · rw [htrImpl, hK, nextCoeff_map (IsFractionRing.injective (mvPolynomialFractionRing_2 s) (fractionRingAlgebraicClosure s)), map_mul, map_neg, map_natCast]
     · intro χ r hr hχ
-      have hu0 : (0 : ℝ) ≤ artinLSeries_9 * r := by linarith [hu r hr]
+      have hu0 : (0 : ℝ) ≤ argumentInProof_133 * r := by linarith [hu r hr]
       have hfd : Module.finrank (fractionRingAlgebraicClosure s) (fractionRingAlgebraicClosure s)⟮(⟨y, hy⟩ : K)⟯ = (minpoly (mvPolynomialFractionRing_2 s) y).natDegree := by
         rw [IntermediateField.adjoin.finrank hIsIntegralIdentity, hK, hqm.natDegree_map]
       have : Module.Free (fractionRingAlgebraicClosure s) (fractionRingAlgebraicClosure s)⟮(⟨y, hy⟩ : K)⟯ := Module.Free.of_divisionRing _ _
@@ -199,16 +199,16 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
         exact_mod_cast hmdImpl
       calc (Module.finrank (fractionRingAlgebraicClosure s)⟮(⟨y, hy⟩ : K)⟯ K : ℝ) * ‖(Z.map χ).sum‖
           ≤ (Module.finrank (fractionRingAlgebraicClosure s)⟮(⟨y, hy⟩ : K)⟯ K : ℝ) *
-            ((minpoly (mvPolynomialFractionRing_2 s) y).natDegree * ((artinLSeries_9 : ℝ) * r) ^ b) :=
+            ((minpoly (mvPolynomialFractionRing_2 s) y).natDegree * ((argumentInProof_133 : ℝ) * r) ^ b) :=
             mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg _)
         _ = ((Module.finrank (fractionRingAlgebraicClosure s)⟮(⟨y, hy⟩ : K)⟯ K : ℝ) * ((minpoly (mvPolynomialFractionRing_2 s) y).natDegree : ℝ)) *
-            ((artinLSeries_9 : ℝ) * r) ^ b := by ring
-        _ ≤ N * ((artinLSeries_9 : ℝ) * r) ^ b := mul_le_mul_of_nonneg_right hFinrankEqBy_4 (pow_nonneg hu0 _)
-        _ ≤ ((artinLSeries_9 : ℝ) * r) ^ N * ((artinLSeries_9 : ℝ) * r) ^ b :=
+            ((argumentInProof_133 : ℝ) * r) ^ b := by ring
+        _ ≤ N * ((argumentInProof_133 : ℝ) * r) ^ b := mul_le_mul_of_nonneg_right hFinrankEqBy_4 (pow_nonneg hu0 _)
+        _ ≤ ((argumentInProof_133 : ℝ) * r) ^ N * ((argumentInProof_133 : ℝ) * r) ^ b :=
             mul_le_mul_of_nonneg_right (powBoundInProof_444 (hu r hr) N) (pow_nonneg hu0 _)
-        _ = ((artinLSeries_9 : ℝ) * r) ^ (b + N) := by rw [← pow_add, add_comm]
+        _ = ((argumentInProof_133 : ℝ) * r) ^ (b + N) := by rw [← pow_add, add_comm]
   · by_cases hy0 : y = 0
-    · have h0 : ∀ c, DerivationMvPolynomialCondition artinLSeries_9 c (0 : integralClosureIntermediateField s) := fun c χ r hr _ => by
+    · have h0 : ∀ c, DerivationMvPolynomialCondition argumentInProof_133 c (0 : integralClosureIntermediateField s) := fun c χ r hr _ => by
         rw [map_zero, norm_zero]
         exact pow_nonneg (by linarith [hu r hr]) _
       refine ⟨0, 0, by simp, by simp [hy0], fun h => absurd hy0 h, ?_, h0 _⟩
@@ -217,7 +217,7 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
     · have hd0Impl : 0 < (minpoly (mvPolynomialFractionRing_2 s) y).natDegree := minpoly.natDegree_pos hyI
       refine ⟨(minpoly (mvPolynomialFractionRing_2 s) y).coeff 0, -aeval y (divX (minpoly (mvPolynomialFractionRing_2 s) y)), ?_, ?_,
         fun _ h => ?_,
-        (PtsBijOnCondition s artinLSeries_9 (N * b + N) (2 * (N * b + N)) (derivationInProof_4 ((minpoly (mvPolynomialFractionRing_2 s) y).coeff 0)) y hX).1 (hcoeff 0) (by omega), ?_⟩
+        (PtsBijOnCondition s argumentInProof_133 (N * b + N) (2 * (N * b + N)) (derivationInProof_4 ((minpoly (mvPolynomialFractionRing_2 s) y).coeff 0)) y hX).1 (hcoeff 0) (by omega), ?_⟩
       · have e : ((-aeval y (divX (minpoly (mvPolynomialFractionRing_2 s) y)) : integralClosureIntermediateField s) : algebraicClosureIntegralClosure s) =
             -aeval (y : algebraicClosureIntegralClosure s) (divX (minpoly (mvPolynomialFractionRing_2 s) y)) := by
           rw [show ((-aeval y (divX (minpoly (mvPolynomialFractionRing_2 s) y)) : integralClosureIntermediateField s) : algebraicClosureIntegralClosure s) =
@@ -240,7 +240,7 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
         rw [hF, coeff_map, h, map_zero] at h1
         exact h1 rfl
       · intro χ r hr hχ
-        have hu0 : (0 : ℝ) ≤ artinLSeries_9 * r := by linarith [hu r hr]
+        have hu0 : (0 : ℝ) ≤ argumentInProof_133 * r := by linarith [hu r hr]
         have hsum : aeval y (divX (minpoly (mvPolynomialFractionRing_2 s) y)) =
             ∑ i ∈ Finset.range (minpoly (mvPolynomialFractionRing_2 s) y).natDegree, derivationInProof_4 ((minpoly (mvPolynomialFractionRing_2 s) y).coeff (i + 1)) * y ^ i := by
           rw [aeval_eq_sum_range' (show (divX (minpoly (mvPolynomialFractionRing_2 s) y)).natDegree < (minpoly (mvPolynomialFractionRing_2 s) y).natDegree by
@@ -253,20 +253,20 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_28
             ≤ ∑ i ∈ Finset.range (minpoly (mvPolynomialFractionRing_2 s) y).natDegree,
               ‖χ (derivationInProof_4 ((minpoly (mvPolynomialFractionRing_2 s) y).coeff (i + 1)) * y ^ i)‖ := norm_sum_le _ _
           _ ≤ ∑ i ∈ Finset.range (minpoly (mvPolynomialFractionRing_2 s) y).natDegree,
-              ((artinLSeries_9 : ℝ) * r) ^ (N * b + N) * ((artinLSeries_9 : ℝ) * r) ^ (N * b) := by
+              ((argumentInProof_133 : ℝ) * r) ^ (N * b + N) * ((argumentInProof_133 : ℝ) * r) ^ (N * b) := by
             refine Finset.sum_le_sum fun i hi => ?_
             rw [map_mul, map_pow, norm_mul, norm_pow]
             refine mul_le_mul (hcoeff (i + 1) χ r hr hχ) ?_ (pow_nonneg (norm_nonneg _) _) (pow_nonneg hu0 _)
-            calc ‖χ y‖ ^ i ≤ (((artinLSeries_9 : ℝ) * r) ^ b) ^ i := pow_le_pow_left₀ (norm_nonneg _) (hH χ r hr hχ) i
-              _ ≤ (((artinLSeries_9 : ℝ) * r) ^ b) ^ N :=
+            calc ‖χ y‖ ^ i ≤ (((argumentInProof_133 : ℝ) * r) ^ b) ^ i := pow_le_pow_left₀ (norm_nonneg _) (hH χ r hr hχ) i
+              _ ≤ (((argumentInProof_133 : ℝ) * r) ^ b) ^ N :=
                 pow_le_pow_right₀ (one_le_pow₀ (by linarith [hu r hr])) (by have := Finset.mem_range.1 hi; omega)
-              _ = ((artinLSeries_9 : ℝ) * r) ^ (N * b) := by rw [← pow_mul, Nat.mul_comm b N]
-          _ = (minpoly (mvPolynomialFractionRing_2 s) y).natDegree * (((artinLSeries_9 : ℝ) * r) ^ (N * b + N) * ((artinLSeries_9 : ℝ) * r) ^ (N * b)) := by
+              _ = ((argumentInProof_133 : ℝ) * r) ^ (N * b) := by rw [← pow_mul, Nat.mul_comm b N]
+          _ = (minpoly (mvPolynomialFractionRing_2 s) y).natDegree * (((argumentInProof_133 : ℝ) * r) ^ (N * b + N) * ((argumentInProof_133 : ℝ) * r) ^ (N * b)) := by
             rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-          _ ≤ ((artinLSeries_9 : ℝ) * r) ^ N * (((artinLSeries_9 : ℝ) * r) ^ (N * b + N) * ((artinLSeries_9 : ℝ) * r) ^ (N * b)) :=
+          _ ≤ ((argumentInProof_133 : ℝ) * r) ^ N * (((argumentInProof_133 : ℝ) * r) ^ (N * b + N) * ((argumentInProof_133 : ℝ) * r) ^ (N * b)) :=
             mul_le_mul_of_nonneg_right ((Nat.cast_le.2 hdegImpl).trans (powBoundInProof_444 (hu r hr) N))
               (mul_nonneg (pow_nonneg hu0 _) (pow_nonneg hu0 _))
-          _ = ((artinLSeries_9 : ℝ) * r) ^ (2 * (N * b + N)) := by
+          _ = ((argumentInProof_133 : ℝ) * r) ^ (2 * (N * b + N)) := by
             rw [← pow_add, ← pow_add]
             congr 1
             ring

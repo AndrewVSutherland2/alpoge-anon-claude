@@ -70,7 +70,7 @@ theorem subBound_7 (t : Matrix κ ι R) (A B : M.Sub ι) : RealValuedLattice.ran
   simp only [RealValuedLattice.relIdentity_2, ← relIdentity_4]
   gcongr
   exacts [relDistinct _ _, M.relBound_5 t A B, relDistinct _ _, M.relBound_5 t B A]
-theorem comapSubmoduleBound (t : Matrix κ ι R) (A B : M.Sub κ) :
+theorem comapBound (t : Matrix κ ι R) (A B : M.Sub κ) :
     RealValuedLattice.rankDistance (A.comap t : M.Sub ι) (B.comap t) ≤ RealValuedLattice.rankDistance A B := by
   simp only [RealValuedLattice.relIdentity_2, ← relIdentity_4]
   gcongr

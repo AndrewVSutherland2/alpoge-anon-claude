@@ -119,7 +119,7 @@ theorem singleIdentityTopIdentity : ModelConditionCondition_32 := by
   have hmo := (singleIdentity.countInProof_2 X C k β e σ r (fun x => κ x - θ x / m) hC hE hφc).1
     (fun i => (analyticAtInProof_76 i : ℝ) - hSubalgebraEqAevalIdentity i / m) (fun i => subGt_45 (σ i) m (hMulLeMulOfNonnegLeftIdentity_19 i) (hLe_117 i))
   have hlt := hmo.mp hENNRealGt
-  have hstepImpl : ∀ i, 2 * hSubalgebraEqAevalIdentity i / m ≤ (analyticAtInProof_76 i : ℝ) + CountImpl.elimInProof_54 (β i) (e i) := fun i =>
+  have hstepImpl : ∀ i, 2 * hSubalgebraEqAevalIdentity i / m ≤ (analyticAtInProof_76 i : ℝ) + L2RiemannRoch.elimInProof_54 (β i) (e i) := fun i =>
     mulLeAdd_73 _ _ hm (hTendstoNormZero i) (hlt i)
   have hSumIdentity_6 : C.transcendentalEqFinrank κ = -∑ i, (analyticAtInProof_76 i : ℝ) := hHV_2 _ _ (lKCondition κ (fun i => (analyticAtInProof_76 i : ℝ)) hCardLeR_2 hMulLeMulOfNonnegLeftIdentity_19)
   have groupInProof_4 : C.transcendentalEqFinrank θ = -∑ i, hSubalgebraEqAevalIdentity i := hHV_2 _ _ (lKCondition θ hSubalgebraEqAevalIdentity hCoeffIdentity_6 hLe_117)
@@ -130,7 +130,7 @@ theorem singleIdentityTopIdentity : ModelConditionCondition_32 := by
   simp only [Nat.cast_one, one_smul, zero_add, d0] at hg
   have hsum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hstepImpl i)
   rw [← Finset.sum_div, ← Finset.mul_sum, Finset.sum_add_distrib] at hsum
-  unfold SpaceMvPolynomialIsCoveringMapOnData.genusImpl
+  unfold SpaceMvPolynomialIsCoveringMapOnData.l2DimSubDegree
   rw [hSumIdentity_6, groupInProof_4]
   push_cast
   have e2 : (2 * -∑ i, hSubalgebraEqAevalIdentity i) / m = -((2 * ∑ i, hSubalgebraEqAevalIdentity i) / m) := by ring

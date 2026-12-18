@@ -53,17 +53,17 @@ theorem DPosEtaTopIrredData.InjectiveInjectiveMvPolynomialEta.valuationSubringEq
   have hf' : f ∈ pImpl (((p + 1 : ℕ) : ℤ) • supportValuationSubring k ξ) := hf
   have hq : ∀ P : valuationSubringInProof k K, P.1 (f / derivationRatFunc k ξ t ^ (p + 1)) ≤ WithZero.exp (((p : ℤ) + 1) * supportValuationSubring k t P) := by
     intro P
-    rcases eq_or_ne f 0 with rfl | rEqZero
+    rcases eq_or_ne f 0 with rfl | argumentInProof_438
     · simp
     have hpowImpl : (derivationRatFunc k ξ t ^ (p + 1))⁻¹ = derivationRatFunc k ξ t ^ (-((p + 1 : ℕ) : ℤ)) := by
       rw [zpow_neg, zpow_natCast]
     have hNeInProof : (derivationRatFunc k ξ t ^ (p + 1))⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ hD)
     have hordImpl : P.valuationIdentity (f / derivationRatFunc k ξ t ^ (p + 1)) = P.valuationIdentity f - ((p : ℤ) + 1) * P.valuationIdentity (derivationRatFunc k ξ t) := by
-      rw [div_eq_mul_inv, P.orderIdentity_2 rEqZero hNeInProof, hpowImpl, P.valuationIdentityIdentity]; push_cast; ring
-    have hfP := (valuationIdentityIff_3 rEqZero).1 hf' P
+      rw [div_eq_mul_inv, P.orderIdentity_2 argumentInProof_438 hNeInProof, hpowImpl, P.valuationIdentityIdentity]; push_cast; ring
+    have hfP := (valuationIdentityIff_3 argumentInProof_438).1 hf' P
     simp only [Finsupp.smul_apply, smul_eq_mul] at hfP
     push_cast at hfP
-    rw [P.subtypeIdentity (div_ne_zero rEqZero (pow_ne_zero _ hD)), WithZero.exp_le_exp, hordImpl, hWt P]
+    rw [P.subtypeIdentity (div_ne_zero argumentInProof_438 (pow_ne_zero _ hD)), WithZero.exp_le_exp, hordImpl, hWt P]
     nlinarith [hfP]
   set g := f / derivationRatFunc k ξ t ^ (p + 1) * aeval t E with finitePlaceLog_9
   have hAlgebraMapStrictBound_4 : ∀ P : valuationSubringInProof k K, (∀ i, ¬P.1 (t - algebraMap k K (a i)) < 1) →

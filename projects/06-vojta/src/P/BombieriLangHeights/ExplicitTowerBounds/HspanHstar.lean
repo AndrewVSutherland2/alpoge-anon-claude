@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.ExplicitTowerBounds.ArithmeticCondition
 public import P.BombieriLangHeights.DivisorialModels.ModMonomialCoeffModMonomialOfLe
 
@@ -7,7 +7,7 @@ public import P.BombieriLangHeights.DivisorialModels.ModMonomialCoeffModMonomial
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace LiftCondition_39
 
@@ -141,7 +141,7 @@ theorem hspanHstar : LiftCondition_39 := by
     have hPowBound_78 : G g ≤ a + G^[4] g := hPowIdentity_935.trans (Nat.le_add_left _ _)
     have hPowLeT_2 : k + 1 ≤ a + G^[4] g := by omega
     have h5 : 4 * (G g * (k + 1) + G g + (k + 1) + 1) ≤ G^[5] g := hG.addLeMax_3 hPowBound_78 hPowLeT_2
-    have h6Impl : (2 * (G g + k + 1)) ^ 4 ≤ G^[6] g := hG.derivIdealSheafIterate_pow_le (by omega)
+    have h6Impl : (2 * (G g + k + 1)) ^ 4 ≤ G^[6] g := hG.pow_four_le_iterate_succ (by omega)
     have hPowBound_74 : 30 * (G g + k + 1) ^ 3 ≤ (2 * (G g + k + 1)) ^ 4 := by
       have ht : 2 ≤ G g + k + 1 := by omega
       generalize G g + k + 1 = t at ht ⊢

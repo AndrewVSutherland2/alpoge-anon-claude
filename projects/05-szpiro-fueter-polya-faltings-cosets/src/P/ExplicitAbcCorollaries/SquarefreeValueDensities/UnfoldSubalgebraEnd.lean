@@ -7,7 +7,7 @@ noncomputable section
 namespace Arithmetic.PolynomialAbcCorollaries
 open Polynomial
 
-namespace SubalgebraEndNatDegreeCondition
+namespace ProductOfShiftsNatDegreeEq
 
 theorem shiftEqNatDegree (f : ℤ[X]) (s : ℤ) : (f.comp (X + C s)).natDegree = f.natDegree := by
   rw [natDegree_comp, natDegree_X_add_C, mul_one]
@@ -18,12 +18,12 @@ theorem addNeZero_38 {f : ℤ[X]} (hf : f ≠ 0) (s : ℤ) : f.comp (X + C s) �
   rw [h, leadingCoeff_zero, leadingCoeff_X_add_C, one_pow, mul_one] at hl
   exact hf (leadingCoeff_eq_zero.mp hl.symm)
 
-end SubalgebraEndNatDegreeCondition
+end ProductOfShiftsNatDegreeEq
 
-open SubalgebraEndNatDegreeCondition in
-theorem unfoldSubalgebraEnd : SubalgebraEndNatDegreeCondition := by
+open ProductOfShiftsNatDegreeEq in
+theorem unfoldSubalgebraEnd : ProductOfShiftsNatDegreeEq := by
   intro f S
-  unfold subalgebraEnd_4
+  unfold productOfShifts
   by_cases hf : f = 0
   · subst hf
     simp only [zero_comp, Finset.prod_const, natDegree_zero, mul_zero]

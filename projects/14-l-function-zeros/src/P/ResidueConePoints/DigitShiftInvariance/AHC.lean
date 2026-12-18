@@ -2,7 +2,7 @@ module
 public import P.BoxTileEstimates.TiledBoxFamilies.TilesLeOne
 public import P.ResidueBoxFamilies.OrderReduction.ZModEqSpanRange
 public import P.GaloisReductionEstimates.RationalBoxSums.MatrixBound
-public import P.ResidueConePoints.TransvectionCones.MatrixBound
+public import P.ResidueConePoints.TransvectionCones.IsUniformLocalOfPi
 public import P.ResidueConePoints.TransvectionCones.AppIncGt
 public import P.GaloisPrimeEstimates.ParameterInequalities.CardGtInjOn
 public import P.ResidueConePoints.DigitShiftInvariance.UpdateIdentity
@@ -57,7 +57,7 @@ theorem spanRangeIdentity_38 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeomet
 
 theorem matrixBound_193 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
     (S : ArithmeticProofFramework.PrimePowerModules.PrimePowerFiltrationSystem D) {n : ℕ} (hW : IooCondition) {σ : Type} [Fintype σ] [DecidableEq σ]
-    (e : InjectiveElimCondition Unit Empty σ) {st : σ → ℕ → ℝ → ℝ≥0} (hst : ∀ α, MeasurableCondition n (st α)) (hplImpl : ArtinLSeriesCondition_5 e st)
+    (e : InjectiveElimCondition Unit Empty σ) {st : σ → ℕ → ℝ → ℝ≥0} (hst : ∀ α, MeasurableCondition n (st α)) (hplImpl : ProfilesInterlace e st)
     {b : ℕ → ℝ → ℝ≥0} (hb : MeasurableCondition n b) (hle : ∀ α m μ, st α m μ ≤ b m μ)
     {lo hi : ℝ} (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi)
     {k : ℕ} (ν : Fin k → ℤ) (hk : 3 ≤ k) (hInjectiveGtZMod : Function.Injective fun v => (ν v : ZMod p))
@@ -224,11 +224,11 @@ theorem spanRangeIdentity_41 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeomet
 open Classical in
 theorem placeDistinct (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) {n : ℕ} {σ : Type} [Fintype σ]
     [DecidableEq σ] (e : InjectiveElimCondition Unit Empty σ) {st : σ → ℕ → ℝ → ℝ≥0} (hst : ∀ α, MeasurableCondition n (st α))
-    (hplImpl : ArtinLSeriesCondition_5 e st) {k : ℕ} (ν : Fin k → ℤ)
+    (hplImpl : ProfilesInterlace e st) {k : ℕ} (ν : Fin k → ℤ)
     (σ' : ℝ≥0) (s : ℤ) {E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
     (∀ v, resInProof_15 w P h7 n e st σ' E (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
-      σ' • (w.coneImpl P n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ n)) * E (e.lo ()) ω) ⊞₂
-        w.coneImpl P n (st (e.lo ())) (E (e.lo ())))) ∧
+      σ' • (w.localDigitFiltration P n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ n)) * E (e.lo ()) ω) ⊞₂
+        w.localDigitFiltration P n (st (e.lo ())) (E (e.lo ())))) ∧
     frobeniusLimit (P : ℕ) (Finset.univ.image fun v => (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) (resInProof_15 w P h7 n e st σ' E)
         (((s : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
       (w.core P).evalEqZero_2 (fibZMod (P : ℕ) (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.rangeBound P ν) (coreInProof_14 w P h7 n e st σ' E) (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.existsIdealMvPolynomial P s)) := by
@@ -251,7 +251,7 @@ theorem placeDistinct (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Prime
     have hu2 : IsUniformLocal (E (e.lo ())) := addMonoidHomZMod_2 hMaxEqBy
     rw [matrixMatrixMembershipMem (w.sys P h7) (hst _) σ' hu1, matrixMatrixMembershipMem (w.sys P h7) (hst _) σ' hu2, ← RadialMetricAction.boxIdentity,
       Core.isometryDistEqEq, Core.coneIdentityMatrixEq]
-    simp only [PairMemDomUpperData.coneImpl, h7, dite_true]
+    simp only [PairMemDomUpperData.localDigitFiltration, h7, dite_true]
   · simp only [ArithmeticProofFramework.ResidueGeometry.fibZMod, Core.evalEqZero_2]
     rw [← appRangeCondition]
     congr 1
@@ -307,7 +307,7 @@ theorem injectiveNeZMod_2 (c : ℕ) (hc : 1 ≤ c) (sc : UltrafilterTendstoAtTop
       _ ≤ (sc.G / sc.e) ^ 20 := by gcongr
       _ ≤ sc.ω.Λ := sc.hPowBound
   have hValueNonneg_23 : 0 < sc.ω.Λ := lt_of_lt_of_le (by positivity) hΛ
-  have differentiableOnEqExp : Real.log (2 * H) ≤ sc.T + 1 := by
+  have argumentInProof_397 : Real.log (2 * H) ≤ sc.T + 1 := by
     rw [Real.log_mul (by norm_num) (by linarith)]
     have h2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
     linarith
@@ -317,7 +317,7 @@ theorem injectiveNeZMod_2 (c : ℕ) (hc : 1 ≤ c) (sc : UltrafilterTendstoAtTop
     have h1 : ((N.card : ℝ) + 1) ^ 2 ≤ (sc.T + 1) ^ 2 :=
       pow_le_pow_left₀ (add_nonneg (Nat.cast_nonneg _) zero_le_one) (by linarith) 2
     have h2 : ((N.card : ℝ) + 1) ^ 2 * Real.log (2 * H) ≤ (sc.T + 1) ^ 2 * (sc.T + 1) :=
-      mul_le_mul h1 differentiableOnEqExp hLogNonneg (by positivity)
+      mul_le_mul h1 argumentInProof_397 hLogNonneg (by positivity)
     have h3 : (sc.T + 1) ^ 2 * (sc.T + 1) ≤ 8 * sc.T ^ 3 := by nlinarith
     have h4 : 64 * sc.T ^ 3 ≤ sc.T ^ 4 := by
       have : 0 ≤ sc.T ^ 3 := by positivity

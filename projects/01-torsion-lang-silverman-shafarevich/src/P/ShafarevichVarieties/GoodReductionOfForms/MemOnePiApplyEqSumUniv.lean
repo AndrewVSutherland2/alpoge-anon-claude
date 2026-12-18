@@ -30,11 +30,11 @@ theorem rangeEqTop [Finite ι] (O : ValuationSubring K) (v : ι → V) : ∃ T :
 theorem evalIdentity_3 {q : ℕ} (φ : Fin q → V →ₗ[K] K) (h : LinearIndependent K φ) : ∃ D : Fin q → V, ∀ l l', φ l' (D l) = if l = l' then 1 else 0 := by
   have s : LinearMap.range (LinearMap.pi φ) = ⊤ := by
     by_contra c
-    obtain ⟨μ, valueNeZero_2, le⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 c)
+    obtain ⟨μ, argumentInProof_443, le⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 c)
     have z := Fintype.linearIndependent_iff.1 h (fun i => μ fun j => if i = j then 1 else 0) (LinearMap.ext fun x => by
       have := (μ.pi_apply_eq_sum_univ (LinearMap.pi φ x)).symm.trans (le ⟨x, rfl⟩)
       simpa [mul_comm] using this)
-    exact valueNeZero_2 (LinearMap.ext fun x => by rw [μ.pi_apply_eq_sum_univ]; simp [z])
+    exact argumentInProof_443 (LinearMap.ext fun x => by rw [μ.pi_apply_eq_sum_univ]; simp [z])
   choose D hD using fun l => LinearMap.range_eq_top.1 s fun l' => if l = l' then 1 else 0
   exact ⟨D, fun l l' => congrFun (hD l) l'⟩
 

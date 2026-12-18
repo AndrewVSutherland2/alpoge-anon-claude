@@ -15,12 +15,12 @@ namespace ArtinLSeries.Filter.MeasureTheoryRpowLeRpowTheory.OneLeDivCoeNatCastTh
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem neZeroGe : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ) (C : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ) (C : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ (N₁ : ℕ) [NeZero N₁], ∃ R₀ : ℕ, ∀ v : SpecAlgebraicClosureCarrier,
       FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (FamImpl.filterLocal (w := w) (Γ := matrixInProof_2 κ m → ZMod N₁) (m : ℝ≥0))) ((R₀ : ℝ) / ϖ) (sc.T)⁻¹ := by
   refine ⟨0, ?_⟩
-  intro c _ w sc g _ ε Θ r κ m N _ ϖ i₀ kl hMap C hLogLeZ N₁ _
+  intro c _ w sc g _ ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 C hLogLeZ N₁ _
   have hLeTransIdentity_9 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have hϖ : 0 < (ϖ : ℝ) := by

@@ -34,9 +34,9 @@ theorem rMemSubmoduleDep_3 {γ Φ B : Type} {s A l c W D₀ g ρ m : ℕ} (𝓜 
     (fun _ => rfl) (fun _ => ⟨zero_le_one, le_rfl⟩), ?_⟩
   intro S _ _ x Θ Y Z β hD hW hY hZImpl hβ
   have hD0 : IsUnit (polynomialAlgebraicNumbers κ (fun v => (x v).coeff 0) 𝒜.D) := by rwa [← coeffIdentity_167]
-  obtain ⟨hu0, rEqZero⟩ := hA.2.2.2.2 κ S (fun v => (x v).coeff 0) (Θ.coeff 0)
+  obtain ⟨hu0, argumentInProof_438⟩ := hA.2.2.2.2 κ S (fun v => (x v).coeff 0) (Θ.coeff 0)
   obtain ⟨hValueNeZero_26, hx0⟩ := hu0.1 hD0
-  obtain ⟨SubDegCondition, countInProof, matrixFromBlocks, hIndepEqIdealCondition, hIndepEqIdealCondition_2, IndepConditionColIdentityCondition⟩ := rEqZero f
+  obtain ⟨SubDegCondition, countInProof, matrixFromBlocks, hIndepEqIdealCondition, hIndepEqIdealCondition_2, IndepConditionColIdentityCondition⟩ := argumentInProof_438 f
   have hPolynomialGtAlgebraMap : subInProof_4 κ (fun i => (x (.inl i)).coeff 0) (Θ.coeff 0) 𝓜.W = 0 := by
     have h := hW 0 (Nat.succ_pos m)
     rw [coeffIdentity_159, hA.2.1, renameEqInl, WittVector.zero_coeff] at h

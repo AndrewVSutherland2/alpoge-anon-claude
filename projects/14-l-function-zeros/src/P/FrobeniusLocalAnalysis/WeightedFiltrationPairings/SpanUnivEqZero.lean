@@ -91,7 +91,7 @@ theorem spanUnivEqZero_3 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
   refine ⟨0, fun E _ F => ?_⟩
   have hon : MeasurableBddAboveCarrier.subringInProof_3 E.g F.m F.y := by
     refine IsGaloisNeZeroTheory_2.subringIdealInclusion E fun τ j => ?_
-    unfold artinLSeriesLocalResolutionData
+    unfold singleAt
     split_ifs
     · exact F.valuationLeOne_2.trans F.r_le
     · exact Nat.zero_le _

@@ -124,11 +124,11 @@ private theorem supportEqFinsupp (M : Submodule (PrimeFieldClosure p) D.Field) {
         (D.mulMemPow_2 (hExpIdentity_5 0) h₂)
 
 
-private theorem addLtCard {n N T c constantZeroImpl : ℕ} (hT : 1 ≤ T) (hB0 : constantZeroImpl ≤ T)
+private theorem addLtCard {n N T c argumentInProof_141 : ℕ} (hT : 1 ≤ T) (hB0 : argumentInProof_141 ≤ T)
     (hc : 4 * (n + 1) * (n * N + 1) * T + n * N + N + 1 ≤ c) :
-    1 ≤ (n * N + 1) * T ∧ 2 * ((n * N + 1) * T) ≤ c ∧ n * constantZeroImpl * N ≤ (n * N + 1) * T ∧
-      n * T - n * constantZeroImpl + (n * constantZeroImpl + n * (2 * ((n * N + 1) * T) - 1)) ≤ c ∧
-      2 * ((n * N + 1) * T) + n * N * (2 * ((n * N + 1) * T)) + (n * T - n * constantZeroImpl) * N ≤ 2 * c ^ 2 ∧
+    1 ≤ (n * N + 1) * T ∧ 2 * ((n * N + 1) * T) ≤ c ∧ n * argumentInProof_141 * N ≤ (n * N + 1) * T ∧
+      n * T - n * argumentInProof_141 + (n * argumentInProof_141 + n * (2 * ((n * N + 1) * T) - 1)) ≤ c ∧
+      2 * ((n * N + 1) * T) + n * N * (2 * ((n * N + 1) * T)) + (n * T - n * argumentInProof_141) * N ≤ 2 * c ^ 2 ∧
       c ^ 2 + n * (2 * ((n * N + 1) * T)) * N ≤ 2 * c ^ 2 := by
   obtain ⟨s, hs⟩ : ∃ s, s = n * N + 1 := ⟨_, rfl⟩
   obtain ⟨X, hX⟩ : ∃ X, X = s * T := ⟨_, rfl⟩
@@ -138,12 +138,12 @@ private theorem addLtCard {n N T c constantZeroImpl : ℕ} (hT : 1 ≤ T) (hB0 :
   have isometryInProof_8 : T ≤ X := by rw [hX]; exact Nat.le_mul_of_pos_left _ hs1
   have hSumMemSupport : s ≤ X := by rw [hX]; exact Nat.le_mul_of_pos_right _ hT
   have h4 : 4 * (n + 1) * X = 4 * (n * X) + 4 * X := by ring
-  have hnB : n * constantZeroImpl ≤ n * T := Nat.mul_le_mul_left _ hB0
+  have hnB : n * argumentInProof_141 ≤ n * T := Nat.mul_le_mul_left _ hB0
   have hLogBound_39 : n * T ≤ n * X := Nat.mul_le_mul_left _ isometryInProof_8
   have hnN : n * N < s := by omega
   have hNX : n * N * X ≤ s * X := Nat.mul_le_mul_right _ hnN.le
-  have h3 : n * constantZeroImpl * N ≤ X := by
-    calc n * constantZeroImpl * N ≤ n * T * N := Nat.mul_le_mul_right _ hnB
+  have h3 : n * argumentInProof_141 * N ≤ X := by
+    calc n * argumentInProof_141 * N ≤ n * T * N := Nat.mul_le_mul_right _ hnB
       _ = n * N * T := by ring
       _ ≤ s * T := Nat.mul_le_mul_right _ hnN.le
       _ = X := hX.symm
@@ -155,8 +155,8 @@ private theorem addLtCard {n N T c constantZeroImpl : ℕ} (hT : 1 ≤ T) (hB0 :
     have := Nat.mul_le_mul (show 4 * X ≤ c by omega) (show 4 * s ≤ c by omega)
     nlinarith
   have hMulEqLeMulOfPosLeft_3 : X ≤ s * X := Nat.le_mul_of_pos_left _ hs1
-  have hadmImpl : (n * T - n * constantZeroImpl) * N ≤ X := by
-    calc (n * T - n * constantZeroImpl) * N ≤ n * T * N := Nat.mul_le_mul_right _ (Nat.sub_le _ _)
+  have hadmImpl : (n * T - n * argumentInProof_141) * N ≤ X := by
+    calc (n * T - n * argumentInProof_141) * N ≤ n * T * N := Nat.mul_le_mul_right _ (Nat.sub_le _ _)
       _ = n * N * T := by ring
       _ ≤ s * T := Nat.mul_le_mul_right _ hnN.le
       _ = X := hX.symm
@@ -172,8 +172,8 @@ private theorem dataAtMembership (𝒞 : ℕ → Submodule (PrimeFieldClosure p)
     D.subfieldInProof_34 (D.T A) ∈ D.dataAt (3 * a + 1) := by
   have hn := D.nStrictBound
   have hpullImpl := D.primeCharP_2 (Sum.inl : α ⊕ β → (α ⊕ β) ⊕ Bool) Sum.inl_injective
-  obtain ⟨constantZeroImpl, hB0⟩ : ∃ constantZeroImpl, constantZeroImpl = (D.H + 2) ^ a * ((D.N + 1) * D.k) + D.polynomialMvPolynomial_7 a := ⟨_, rfl⟩
-  have hConstantZeroIdentity_2 : constantZeroImpl ≤ D.matrixIdentityLen := by rw [hB0]; have := D.powBoundInProof_149 ha.le; omega
+  obtain ⟨argumentInProof_141, hB0⟩ : ∃ argumentInProof_141, argumentInProof_141 = (D.H + 2) ^ a * ((D.N + 1) * D.k) + D.polynomialMvPolynomial_7 a := ⟨_, rfl⟩
+  have hConstantZeroIdentity_2 : argumentInProof_141 ≤ D.matrixIdentityLen := by rw [hB0]; have := D.powBoundInProof_149 ha.le; omega
   have htop : 1 ≤ D.matrixIdentityLen := by
     have : 0 < D.matrixIdentityLen := by unfold matrixIdentityLen matrixIdentity_59; positivity
     omega
@@ -193,27 +193,27 @@ private theorem dataAtMembership (𝒞 : ℕ → Submodule (PrimeFieldClosure p)
   have integerInProof_15 : ((D.N * D.k : ℕ) : ℝ) ≤ ((D.N + 1) * D.k : ℕ) := by exact_mod_cast Nat.mul_le_mul_right _ (Nat.le_succ _)
   have hAddIdentity_49 : 𝒞 a ⊔ D.evalEqZero_4 ≤ D.isUnitGtElim ((D.N + 1) * D.k : ℕ) :=
     sup_le (hByIdentity_172.trans (D.iSupMonoLe hkN)) (D.mulBoundInProof_45.trans (D.iSupMonoLe integerInProof_15))
-  have hyBImpl : D.subfieldInProof_22 A ∈ D.isUnitGtElim constantZeroImpl := by
+  have hyBImpl : D.subfieldInProof_22 A ∈ D.isUnitGtElim argumentInProof_141 := by
     have := (mul_le_mul' (D.powLeMul_34 hAddIdentity_49 _) le_rfl : _ ≤ _) hy
     exact D.iSupMonoLe (le_of_eq (by rw [hB0]; push_cast; ring)) (D.idealBound_5 _ _ this)
   obtain ⟨LatticeSubmoduleCondition, hAevalGtElim, hOneComp⟩ := D.mvPolynomialIdentity_29 hyBImpl
-  have hConstantZeroEqMulLeMulLeft : D.n * constantZeroImpl ≤ D.mvPolynomialInProof_80 := Nat.mul_le_mul_left _ hConstantZeroIdentity_2
-  have htrImpl := D.transfer (b := b) (e := D.n * constantZeroImpl) hb1 (hbc.trans (by nlinarith [hLeTransIdentity_55])) heN
+  have hConstantZeroEqMulLeMulLeft : D.n * argumentInProof_141 ≤ D.mvPolynomialInProof_80 := Nat.mul_le_mul_left _ hConstantZeroIdentity_2
+  have htrImpl := D.transfer (b := b) (e := D.n * argumentInProof_141) hb1 (hbc.trans (by nlinarith [hLeTransIdentity_55])) heN
     (qMemDep hA (by exact_mod_cast hd.trans hEqInProof_35))
     (qMemDep hAevalGtElim (by rw [hb]; exact_mod_cast Nat.mul_le_mul_left _ hConstantZeroIdentity_2)) hOneComp.symm
-  have hQ := lenInProof_12 _ hy (LatticeSubmoduleCondition * D.subfieldInProof_12 ^ (D.mvPolynomialInProof_80 - D.n * constantZeroImpl)) (by
+  have hQ := lenInProof_12 _ hy (LatticeSubmoduleCondition * D.subfieldInProof_12 ^ (D.mvPolynomialInProof_80 - D.n * argumentInProof_141)) (by
     rw [map_mul, hOneComp, map_pow]
     conv_rhs => rw [← Nat.add_sub_cancel' hConstantZeroEqMulLeMulLeft, pow_add]
     ring)
   have hDifferentiableOnStrictBound : D.mvPolynomialElimInr D.subfieldInProof_12 ∈ submoduleDep p _ (PrimeFieldClosure p) 1 D.N :=
     (D.primeCharP_2 _ (Sum.inl_injective.comp Sum.inl_injective)).1 1 D.N _
       (by rw [Pi.one_comp]; exact CardPrimeCondition_3.denMembership hn D.den D.hDenLeN)
-  have hE : D.mvPolynomialElimInr D.subfieldInProof_12 ^ ((D.mvPolynomialInProof_80 - D.n * constantZeroImpl) + (D.n * constantZeroImpl + D.n * (2 * b - 1))) *
+  have hE : D.mvPolynomialElimInr D.subfieldInProof_12 ^ ((D.mvPolynomialInProof_80 - D.n * argumentInProof_141) + (D.n * argumentInProof_141 + D.n * (2 * b - 1))) *
       D.subfieldInProof_34 (D.T A) ∈ (D.dataAt (3 * a) ⊔ D.submoduleSubfield_9) * submoduleDep p _ (PrimeFieldClosure p) 1 ((2 * D.c ^ 2 : ℕ) : ℝ) := by
-    have e2 : D.mvPolynomialElimInr D.subfieldInProof_12 ^ ((D.mvPolynomialInProof_80 - D.n * constantZeroImpl) + (D.n * constantZeroImpl + D.n * (2 * b - 1))) *
-        D.subfieldInProof_34 (D.T A) = (D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.n * constantZeroImpl + D.n * (2 * b - 1)) * D.subfieldInProof_34 (D.T A) -
-          D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.n * (2 * b)) * D.mvPolynomialElimInr LatticeSubmoduleCondition) * D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.mvPolynomialInProof_80 - D.n * constantZeroImpl) +
-        D.mvPolynomialElimInr (LatticeSubmoduleCondition * D.subfieldInProof_12 ^ (D.mvPolynomialInProof_80 - D.n * constantZeroImpl)) * D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.n * (2 * b)) := by
+    have e2 : D.mvPolynomialElimInr D.subfieldInProof_12 ^ ((D.mvPolynomialInProof_80 - D.n * argumentInProof_141) + (D.n * argumentInProof_141 + D.n * (2 * b - 1))) *
+        D.subfieldInProof_34 (D.T A) = (D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.n * argumentInProof_141 + D.n * (2 * b - 1)) * D.subfieldInProof_34 (D.T A) -
+          D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.n * (2 * b)) * D.mvPolynomialElimInr LatticeSubmoduleCondition) * D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.mvPolynomialInProof_80 - D.n * argumentInProof_141) +
+        D.mvPolynomialElimInr (LatticeSubmoduleCondition * D.subfieldInProof_12 ^ (D.mvPolynomialInProof_80 - D.n * argumentInProof_141)) * D.mvPolynomialElimInr D.subfieldInProof_12 ^ (D.n * (2 * b)) := by
       rw [map_mul, map_pow]
       ring
     rw [e2]

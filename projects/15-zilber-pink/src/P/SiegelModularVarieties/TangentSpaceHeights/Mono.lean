@@ -153,7 +153,7 @@ theorem numberFieldGt (hg : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpe
     have := hl (some b)
     simp only [Option.elim, if_neg hb, pd, c, map_zero, mul_zero] at this
     exact this rfl
-  refine ⟨x, ⟨x1, fun b hb => ⟨?_, s0 b hb⟩, hh.symm ▸ hx, fun W finsuppStrictBound w1Impl w2Impl => ?_⟩, fun c => intermediateFieldFrame ?_⟩
+  refine ⟨x, ⟨x1, fun b hb => ⟨?_, s0 b hb⟩, hh.symm ▸ hx, fun W argumentInProof_399 w1Impl w2Impl => ?_⟩, fun c => intermediateFieldFrame ?_⟩
   · have := (hQ b hb).1 (nNeValuation M l)
     rw [e, mvPolynomialIdentity_2 (hom b), hAlgebraMapIdentity_58, eeImpl] at this
     simpa [mvPolynomialInProof, t0] using this
@@ -165,12 +165,12 @@ theorem numberFieldGt (hg : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpe
     obtain ⟨u, hu⟩ := existsMatrixElim f (fun b b' => z.i (existsMvPolynomialAeval_2 (fun m => pderiv b' (mono f d b m)) (fun m => ρ b m / t) x))
       (fun b hb => (map_ne_zero z.i).2 (s0 b hb)) (fun b b' h1 h2 => by
       simp [existsMvPolynomialAeval_2, pderivEqZero_35 f d b b' h1 h2]) (fun o b => z.i (W o b)) (fun o b => ExplicitAbelianVarieties.fieldIdentity N z.Ω (nNeValuation M l) b o)
-      (by simp only [finsuppStrictBound, x1, map_one]) (fun l o => by simp only [w1Impl]; split_ifs <;> simp) (by
+      (by simp only [argumentInProof_399, x1, map_one]) (fun l o => by simp only [w1Impl]; split_ifs <;> simp) (by
       rintro (_ | l') b hb
       · have := ker none b hb
         simp only [show ∀ b', ExplicitAbelianVarieties.fieldIdentity N z.Ω (nNeValuation M l) b' none = κ * z.i (x b') from congrFun e, mul_left_comm _ κ,
           ← Finset.mul_sum] at this
-        simp only [finsuppStrictBound]
+        simp only [argumentInProof_399]
         exact (mul_eq_zero.1 this).resolve_left mvPolynomialInProof
       · simpa only [map_sum, map_mul, map_zero] using congrArg z.i (w2Impl l' b hb)) ker
     have tg : tangentImpl N z.Ω (nNeValuation M l) = u • (z.i ∘ detLeVecCons W) := by
@@ -183,7 +183,7 @@ theorem numberFieldGt (hg : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpe
       show eval₂ z.i (fun l => z.i (x (f (some l)))) P = z.i (eval (fun l => x (f (some l))) P) from (eval₂_comp _ _ _).symm,
       c, map_zero, mul_zero]
 
-open SiegelModularVarieties SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Complex in
+open SiegelModularVarieties SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Complex in
 theorem mvPolynomialInProof_200 (h0 : submoduleField) (hg : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCardCondition_5) (fpImpl : MvPolynomialRangeCondition) : NumberFieldMvPolynomialCondition_51 := fun g => PrimesPminLogPminData.mono (numberFieldGt hg fpImpl g) fun M hM ⟨C, C0, h⟩ => by
   haveI : NeZero M := ⟨hM.ne'⟩
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'

@@ -115,15 +115,15 @@ theorem antitoneGeDist (V x y : X) :
   simpa using distBound (x ⊞₂ s • V) (u • V) (y ⊞₂ s • V) (u • V)
 
 theorem rangeLeMatrix (z : X) (x : ℕ → X) (n : ℕ) :
-    ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (succBoxMem x n) := by
+    ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (partialBoxSum x n) := by
   induction n with
-  | zero => simp [RadialMetricAction.succBoxMem, matrixEqZero]
+  | zero => simp [RadialMetricAction.partialBoxSum, matrixEqZero]
   | succ n ih =>
-    rw [Finset.sum_range_succ, RadialMetricAction.succBoxMem]
-    linarith [matrixBound z (succBoxMem x n) (x n)]
+    rw [Finset.sum_range_succ, RadialMetricAction.partialBoxSum]
+    linarith [matrixBound z (partialBoxSum x n) (x n)]
 
 theorem addIdentity_52 (x : ℕ → X) (n : ℕ) :
-    distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • succBoxMem x (n + 1) := by
+    distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • partialBoxSum x (n + 1) := by
   induction n with
   | zero =>
     rw [Nat.cast_zero, zero_add, inv_one, one_smul]
@@ -147,7 +147,7 @@ theorem addIdentity_52 (x : ℕ → X) (n : ℕ) :
 section Flat
 variable {K : Set X} {x y z : X}
 
-theorem boxMatrixIdentityEq (h : SmulBoxMatrixInfixlData K) (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ K) :
+theorem boxMatrixIdentityEq (h : IsPairingAdditiveCone K) (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ K) :
     x ⊞₂ y ⊞₂ z = x ⊞₂ (y ⊞₂ z) := by
   have key : ∀ c ∈ K, conePairing c (x ⊞₂ y ⊞₂ z) = conePairing c (x ⊞₂ (y ⊞₂ z)) := fun c hc => by
     rw [h.add _ (h.box _ hx _ hy) _ hz c hc, h.add _ hx _ (h.box _ hy _ hz) c hc,

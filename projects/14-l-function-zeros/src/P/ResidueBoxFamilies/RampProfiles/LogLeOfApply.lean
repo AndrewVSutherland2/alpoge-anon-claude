@@ -4,9 +4,9 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsGoodCell
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
 public import P.ResidueBoxFamilies.OrderReduction.MatrixInProofShift
 public import P.GaloisPrimeEstimates.ScaleParameters.LogBound
@@ -31,7 +31,7 @@ theorem logLeOfApply (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInPr
         ∃ ζ : NeZeroFamZModCellData w sc Q (P.of_applyInProof h η), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ) ∧
       (∀ (Q : ℕ) [NeZero Q], (q₃ : ℝ) ≤ Q → Real.log Q ≤ sc.T →
         Nonempty (w.AtTopMeasureCondition sc Q (P.of_applyInProof h η))) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.logLeArtinLSeries hH
+  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.exists_goodCell hH
   refine ⟨mvPolynomialBound, fun ce hce => ?_⟩
   obtain ⟨cF, hF⟩ := ArtinLSeries.BoxShearEstimates.MeasurableCeilLtSelfPowTheory.existsNeZeroMeasurableCondition hH ce
   refine ⟨max (max mvPolynomialBound cF) 2, fun c hc => ?_⟩

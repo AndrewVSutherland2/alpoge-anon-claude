@@ -171,20 +171,20 @@ private lemma expGt_12 {a : ℝ} (ha : 0 < a) (v : Fin g → ℝ) :
   classical
   let f : Fin g → ℤ → ℝ := fun j k => Real.exp (a * |v j|) * Real.exp (-(a * |(k : ℝ)|))
   have hf : ∀ j, Summable (f j) := fun j => (summableGtExp_6 ha).mul_left _
-  have rEqZero : ∀ j k, 0 ≤ f j k := fun j k => by positivity
+  have argumentInProof_438 : ∀ j k, 0 ≤ f j k := fun j k => by positivity
   have hprodImpl : Summable fun n : Fin g → ℤ => ∏ j, f j (n j) := by
     refine summable_of_sum_le (c := ∏ j, ∑' k, f j k)
-      (fun n => Finset.prod_nonneg fun j _ => rEqZero j _) fun s => ?_
+      (fun n => Finset.prod_nonneg fun j _ => argumentInProof_438 j _) fun s => ?_
     let U : Finset ℤ := s.biUnion fun n => Finset.univ.image n
     have hs : s ⊆ Fintype.piFinset fun _ : Fin g => U := fun n hn =>
       Fintype.mem_piFinset.2 fun j =>
         Finset.mem_biUnion.2 ⟨n, hn, Finset.mem_image_of_mem n (Finset.mem_univ j)⟩
     calc ∑ n ∈ s, ∏ j, f j (n j) ≤ ∑ n ∈ Fintype.piFinset fun _ : Fin g => U, ∏ j, f j (n j) :=
           Finset.sum_le_sum_of_subset_of_nonneg hs fun n _ _ =>
-            Finset.prod_nonneg fun j _ => rEqZero j _
+            Finset.prod_nonneg fun j _ => argumentInProof_438 j _
       _ = ∏ j, ∑ k ∈ U, f j k := (Finset.prod_univ_sum _ _).symm
-      _ ≤ ∏ j, ∑' k, f j k := Finset.prod_le_prod₀ (fun j _ => Finset.sum_nonneg fun k _ => rEqZero j k)
-          fun j _ => (hf j).sum_le_tsum U fun k _ => rEqZero j k
+      _ ≤ ∏ j, ∑' k, f j k := Finset.prod_le_prod₀ (fun j _ => Finset.sum_nonneg fun k _ => argumentInProof_438 j k)
+          fun j _ => (hf j).sum_le_tsum U fun k _ => argumentInProof_438 j k
   refine hprodImpl.of_nonneg_of_le (fun n => (Real.exp_pos _).le) fun n => ?_
   have hexpImpl : ∏ j, f j (n j) = Real.exp (∑ j, (a * |v j| + -(a * |(n j : ℝ)|))) := by
     rw [Real.exp_sum]

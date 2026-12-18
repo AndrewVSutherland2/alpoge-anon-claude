@@ -30,7 +30,7 @@ theorem subgroupZModEqSingle (s : mvPowerSeries_3 D R) : ∃ a : Fin (D.n + 1) �
     ∀ i, a i.succ = a 0 + Pi.single i 1 := by
   have := ForAllDataInProof.intermediateFieldSubalgebraGt.sAImpl s.1
   have : Dd (sAImpl s.1) D 0 := ⟨s⟩
-  obtain ⟨p, q⟩ := asIdealIdentity_2 (ValInvImpTheory.factorialBound s.1) (mvPolynomialValuationSubring (sAImpl s.1) 100) (coneImpl D) (ValInvImpTheory.addIdentity_4 (j := 1) (k := 100)).le
+  obtain ⟨p, q⟩ := asIdealIdentity_2 (ValInvImpTheory.factorialBound s.1) (mvPolynomialValuationSubring (sAImpl s.1) 100) (eventually_exists_ad_mulVec_eq_zero D) (ValInvImpTheory.addIdentity_4 (j := 1) (k := 100)).le
   have t := ValInvImpTheory.ad s.1 (ValInvImpTheory.evalGtIdentity s.1 (j := 101) le_rfl le_rfl) (ValInvImpTheory.coeffEqSupport s.1 (a := 1) (by omega))
   generalize A (1 + 100) R = u at p q t
   refine ⟨fun l i => ⌊u * D.y₀ i⌋ + if l = i.succ then 1 else 0, fun l => ?_, fun i => funext fun k => ?_⟩
@@ -67,7 +67,7 @@ theorem isSaturatedComapDistinct (g : submoduleCompletion F) (e : topInProof_5 F
   have : Dd (sAImpl t.1) D 0 := ⟨t⟩
   exact (addNotMemInsert c (u := (sAImpl t.1).mvPolynomialInProof_3 151) (ValInvImpTheory.coeffEqSupport t.1 (a := 1) (j := 151) (by omega))
     (asIdealIdentity_2 (ValInvImpTheory.factorialBound t.1) (elimCardMvPolynomial c t) (atTopMvPolynomial c sp) (ValInvImpTheory.addIdentity_4 (j := 1) (k := 150)).le)
-    ((subgroupEquivEval (sAImpl t.1) _ 170).trans ((powBoundInProof_22 g R (j := 170) (k := 40)).trans (powBoundInProof_31 g l)))).imp fun _ h =>
+    ((le_seq_of_le (sAImpl t.1) _ 170).trans ((powBoundInProof_22 g R (j := 170) (k := 40)).trans (powBoundInProof_31 g l)))).imp fun _ h =>
       ⟨h.1, h.2.1, fun x m => h.2.2 x (impCastMul (J.ackBound_7 g (a := 0) (by omega) R) m)⟩
 
 end PureShimuraBounds.SiegelSetBounds.AddRightCommCompHasStrictFDerivAtTheory

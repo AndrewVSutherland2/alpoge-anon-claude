@@ -18,16 +18,16 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem rangeIoiLeMatrix_2 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0}
-    (J : w.AtTopMeasureCondition sc β q a) (hc : w.algebraMapInProof ≤ sc.T) {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (B : FamElimInrDepNilData)
+    (J : w.AtTopMeasureCondition sc β q a) (hc : w.algebraMapInProof ≤ sc.T) {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (B : RenamedBlock)
     (hB : radius (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
-    -rangeIoi_2 sc.n a - 100 * sc.e * sc.T ^ 2 ≤ conePairing (J.Y X) (B.existsCharZeroIsAlgClosed w.W) := by
+    -rangeIoi_2 sc.n a - 100 * sc.e * sc.T ^ 2 ≤ conePairing (J.Y X) (B.smulNegCoordinateFiltration w.W) := by
   have hT := sc.tEqLeSelfPowLe
   have hIndepGt := sc.maxBound
   have he := sc.valuePos
@@ -37,13 +37,13 @@ theorem rangeIoiLeMatrix_2 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoA
   have hEBound : sc.e * sc.T ≤ 1 := by rwa [le_div_iff₀ hT0Impl] at he1
   have hLeTransIdentity_11 : sc.e ≤ 1 / 100 := le_trans he1 (by rw [div_le_div_iff₀ hT0Impl (by norm_num)]; linarith)
   have hE1Bound : sc.e ≤ 1 := by linarith
-  have hnn : radius (B.existsCharZeroIsAlgClosed w.W) = radius (B.top w.W) :=
-    (matrixIdentity_21 (FamElimInrDepNilData.topInProof (W := w.W) B)).1
-  have hN : radius (B.existsCharZeroIsAlgClosed w.W) ≤ sc.T := by
+  have hnn : radius (B.smulNegCoordinateFiltration w.W) = radius (B.top w.W) :=
+    (matrixIdentity_21 (RenamedBlock.topInProof (W := w.W) B)).1
+  have hN : radius (B.smulNegCoordinateFiltration w.W) ≤ sc.T := by
     rw [hnn]
     have h0 := valueNonneg (B.top w.W)
     nlinarith
-  have inlInr : 0 ≤ radius (B.existsCharZeroIsAlgClosed w.W) := valueNonneg _
+  have inlInr : 0 ≤ radius (B.smulNegCoordinateFiltration w.W) := valueNonneg _
   have hFa := algebraMapInProof_14 w B coefficientNormInProof he hE1Bound hN
   have hInrEqEval := J.approx X hX
   have hM := J.distGt_3 w hX B
@@ -98,9 +98,9 @@ theorem rangeIoiLeMatrix_2 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoA
     have hmarkedImpl : 100 * sc.e * sc.T ≤ 100 := by linarith
     have := (abs_le.mp habs).1
     linarith
-  set s := √((radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_2 sc.n a) with hs_defImpl
+  set s := √((radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_2 sc.n a) with hs_defImpl
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
-  have hs2Impl : s ^ 2 = (radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_2 sc.n a :=
+  have hs2Impl : s ^ 2 = (radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_2 sc.n a :=
     Real.sq_sqrt (add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _)) (by linarith [hM0Impl]))
   have hEquivIdentity : s ≤ 2 * sc.T := by
     have hPowEqPowLePowLeft : (radius (J.Y X) + sc.e) ^ 2 ≤ (2 * √sc.T + 1) ^ 2 :=
@@ -108,8 +108,8 @@ theorem rangeIoiLeMatrix_2 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoA
     have hWithZeroIdentity_2 : (2 * √sc.T + 1) ^ 2 = 4 * sc.T + 4 * √sc.T + 1 := by
       have : (2 * √sc.T + 1) ^ 2 = 4 * √sc.T ^ 2 + 4 * √sc.T + 1 := by ring
       rw [this, hsq]
-    have hN2 : radius (B.existsCharZeroIsAlgClosed w.W) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ inlInr hN 2
-    have h9Impl : (radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_2 sc.n a ≤
+    have hN2 : radius (B.smulNegCoordinateFiltration w.W) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ inlInr hN 2
+    have h9Impl : (radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_2 sc.n a ≤
         (2 * sc.T) ^ 2 := by
       have hTT : 100 * sc.T ≤ sc.T ^ 2 := by nlinarith
       nlinarith [hPowEqPowLePowLeft, hWithZeroIdentity_2, hN2, hMle, hHcone]
@@ -118,7 +118,7 @@ theorem rangeIoiLeMatrix_2 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoA
   have hexpImpl : (sc.e + s + 2 * (sc.e + sc.e + 4 * sc.e) + sc.e) ^ 2 = s ^ 2 + 28 * (s * sc.e) + 196 * (sc.e * sc.e) := by
     ring
   have hs2' : s ^ 2 = radius (J.Y X) ^ 2 + 2 * (radius (J.Y X) * sc.e) + sc.e * sc.e +
-      radius (B.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_2 sc.n a := by rw [hs2Impl]; ring
+      radius (B.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_2 sc.n a := by rw [hs2Impl]; ring
   have h1 : radius (J.Y X) * sc.e ≤ 2 * √sc.T * sc.e := mul_le_mul_of_nonneg_right hA he.le
   have h2 : s * sc.e ≤ 2 * sc.T * sc.e := mul_le_mul_of_nonneg_right hEquivIdentity he.le
   have h3 : sc.e * sc.e ≤ 1 / 100 * sc.e := mul_le_mul_of_nonneg_right hLeTransIdentity_11 he.le
@@ -136,4 +136,4 @@ theorem rangeIoiLeMatrix_2 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoA
   linarith only [key, hexpImpl, hs2', h1, h2, h3, h4, h5, h6Impl, hMulEqMulNonneg_2, e1, e2]
 
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory

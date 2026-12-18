@@ -88,7 +88,7 @@ theorem degreeEqN (D : OptimalSubvarieties.distLeAdd g r M 𝔲) : ∃ N, ∀ i,
   rcases isEmpty_or_nonempty (Fin D.n) with _ | ⟨⟨i⟩⟩
   exacts [⟨0, isEmptyElim⟩, ⟨_, fun j => (D.hom j i).1⟩]
 theorem matrixMapMul_2 (D : OptimalSubvarieties.distLeAdd g r M 𝔲) {κ : Type} {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {p p' : B.P r}
-    (h : ClosedConditionDimCondition_2 (OptimalSubvarieties.detEqUniv g r) (OptimalSubvarieties.co M) σ p.1 p'.1) (h' : ClosedConditionDimCondition_2 B.D.X θ σ p.2 p'.2) : ClosedConditionDimCondition_2 (B.X r) (intermediateFieldIdentity D.θ θ) σ p p' := by
+    (h : ClosedConditionDimCondition_2 (OptimalSubvarieties.upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) σ p.1 p'.1) (h' : ClosedConditionDimCondition_2 B.D.X θ σ p.2 p'.2) : ClosedConditionDimCondition_2 (B.X r) (intermediateFieldIdentity D.θ θ) σ p p' := by
   obtain ⟨N, hN⟩ := degreeEqN D
   refine ⟨⟨h.1, h'.1⟩, ⟨h.2.1, h'.2.1⟩, ?_⟩
   rw [show (fun i => σ (intermediateFieldIdentity D.θ θ p i)) = matrixInProof_26 (OptimalSubvarieties.optionEquivLeftEqZero D.α fun i => σ (OptimalSubvarieties.co M p.1 i)) fun i => σ (θ p.2 i) from

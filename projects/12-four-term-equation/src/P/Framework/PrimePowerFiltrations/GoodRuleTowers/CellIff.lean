@@ -36,7 +36,7 @@ theorem stepEqTop_8 (x : L2Filtration L) : ⨆ n : ℕ, x.step (-n) = ⊤ := by
   obtain ⟨n, hn⟩ := exists_nat_ge (-a)
   exact le_iSup_of_le n (x.anti (neg_le.1 hn))
 
-theorem stepMemSublattice {K : Sublattice L} (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) {x x' : L2Filtration L} (h : L2Filtration.IsOpposite x x')
+theorem stepMemSublattice {K : Sublattice L} (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) {x x' : L2Filtration L} (h : L2Filtration.IsOpposite x x')
     (hx : ∀ a, x.step a ∈ K) (hx' : ∀ a, x'.step a ∈ K) (comapBound : ∀ S ∈ K, L2Filtration.PairingsCancelAt x x' S) (a : ℝ) :
     x.step a ∈ sublatticeInProof K := by
   have dense : Dense {t | 0 < x.rankMeasure {b | id b = t}}ᶜ :=
@@ -134,7 +134,7 @@ theorem cellIff {J : Type} {x x' : J → L2Filtration L} (h : L2Filtration.TopCo
     { carrier := {S | ∀ j, L2Filtration.PairingsCancelAt (x j) (x' j) S}
       supClosed' := fun _ hS _ hT j => (weierstrassPIdentity j).2.2.1 (hS j) (hT j)
       infClosed' := fun _ hS _ hT j => (weierstrassPIdentity j).2.2.2.1 (hS j) (hT j) }
-  have closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K := fun S hS j =>
+  have closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K := fun S hS j =>
     (weierstrassPIdentity j).2.2.2.2 fun ε hε => (hS ε hε).imp fun _ hT => ⟨hT.1 j, hT.2⟩
   have mem : ∀ j a, (x j).step a ∈ K := fun j a i => (h.comapBound i j).1 a
   have mem' : ∀ j a, (x' j).step a ∈ K := fun j a i => (h.comapBound i j).2 a
@@ -143,7 +143,7 @@ theorem cellIff {J : Type} {x x' : J → L2Filtration L} (h : L2Filtration.TopCo
   have stepIdentity_8 := fun j a =>
     cells _ (stepMemSublattice closed (h.topInProof j).symm (mem' j) (mem j) (fun _ hS => (hS j).symm) a)
   choose f measurableGtENNReal cell using fun j => submoduleEqDep C (x j) (step j)
-  exact ⟨C.comapSubmodule (fun ω j => f j ω) (Measurable.of_eval measurableGtENNReal),
+  exact ⟨C.map (fun ω j => f j ω) (Measurable.of_eval measurableGtENNReal),
     fun j a => ⟨cell j a, cellEqStep C (h.topInProof j) (stepIdentity_8 j) (measurableGtENNReal j) (cell j) a⟩,
     fun S hS E hE => cut S hS _ (Measurable.of_eval measurableGtENNReal hE)⟩
 

@@ -1,6 +1,6 @@
 module
 
-public import P.BinaryFormInterpolation.InterpolationDegreeBounds.AbsAddLeGcongr
+public import P.BinaryFormInterpolation.InterpolationDegreeBounds.FloorToMultiple
 public import P.BinaryFormInterpolation.InterpolationDegreeBounds.SubIdentity
 public import P.BinaryFormInterpolation.InterpolationDegreeBounds.NatAbsIdentity
 public import P.BinaryFormInterpolation.InterpolationDegreeBounds.StepLeAevalIdentity

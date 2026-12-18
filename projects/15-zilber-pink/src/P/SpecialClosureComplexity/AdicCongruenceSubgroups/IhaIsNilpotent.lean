@@ -21,13 +21,13 @@ theorem oneBound_272 (a : ℤ) : v.ν (a : K) ≤ 1 := by
   · simp only [Int.cast_natCast]; exact oneBound_470 v m
   · simp only [Int.cast_neg, Int.cast_natCast, AbsoluteValue.map_neg]; exact oneBound_470 v m
 
-theorem detIdentity_81 (L : LieLattice n) : (isKillingDistinct L K).det = (((isKillingDistinct L ℤ).det : ℤ) : K) := (Int.cast_det (isKillingDistinct L ℤ)).symm
+theorem detIdentity_81 (L : LieLattice n) : (killingMatrix L K).det = (((killingMatrix L ℤ).det : ℤ) : K) := (Int.cast_det (killingMatrix L ℤ)).symm
 
 theorem oneLeB_2 {c : ℕ} {b : ℝ} (h : SubringLamCondition L v c b) : 1 ≤ b := by
   have h1 := h.2
-  have h2 : v.ν ((2 * c).factorial * (isKillingDistinct L K).det) ≤ 1 := by
-    rw [detIdentity_81]; exact_mod_cast oneBound_272 v (((2 * c).factorial : ℤ) * (isKillingDistinct L ℤ).det)
-  have h3 := v.ν.nonneg ((2 * c).factorial * (isKillingDistinct L K).det)
+  have h2 : v.ν ((2 * c).factorial * (killingMatrix L K).det) ≤ 1 := by
+    rw [detIdentity_81]; exact_mod_cast oneBound_272 v (((2 * c).factorial : ℤ) * (killingMatrix L ℤ).det)
+  have h3 := v.ν.nonneg ((2 * c).factorial * (killingMatrix L K).det)
   rcases le_or_gt b 0 with hb | hb
   · nlinarith
   · nlinarith
@@ -37,13 +37,13 @@ theorem bBound_41 {c : ℕ} {b : ℝ} (h : SubringLamCondition L v c b) {a : ℕ
   have h1 := h.2
   rw [hq, detIdentity_81, Nat.cast_mul, map_mul, map_mul] at h1
   have e1 := oneBound_470 v (K := K) q
-  have e2 := oneBound_272 v (K := K) (isKillingDistinct L ℤ).det
+  have e2 := oneBound_272 v (K := K) (killingMatrix L ℤ).det
   have p0 := v.ν.nonneg (a : K)
   have p1 := v.ν.nonneg (q : K)
-  have p2 := v.ν.nonneg (((isKillingDistinct L ℤ).det : ℤ) : K)
+  have p2 := v.ν.nonneg (((killingMatrix L ℤ).det : ℤ) : K)
   have hb := oneLeB_2 L v h
   have ha1Impl : 1 ≤ b * v.ν (a : K) := by
-    calc 1 ≤ b * (v.ν (a : K) * v.ν (q : K) * v.ν (((isKillingDistinct L ℤ).det : ℤ) : K)) := h1
+    calc 1 ≤ b * (v.ν (a : K) * v.ν (q : K) * v.ν (((killingMatrix L ℤ).det : ℤ) : K)) := h1
       _ ≤ b * (v.ν (a : K) * 1 * 1) := by gcongr
       _ = b * v.ν (a : K) := by ring
   have hpos : 0 < v.ν (a : K) := by

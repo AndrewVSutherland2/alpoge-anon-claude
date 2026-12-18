@@ -5,7 +5,7 @@ import P.VojtaSharpForm.GermDepthBounds.HPdimTHcard
 import P.VojtaSharpForm.GermDepthBounds.LogNorm
 import P.VojtaSharpForm.GermDepthBounds.DimTower
 import P.VojtaSharpForm.GermDepthBounds.ErrErr
-import P.VojtaSharpForm.GermDepthBounds.FormHeight
+import P.VojtaSharpForm.GermDepthBounds.VojtaInequalityAllDegrees
 
 namespace Arithmetic.ErrSizeTheory
 open Arithmetic.CompleteVarieties.IdealSheafHeights

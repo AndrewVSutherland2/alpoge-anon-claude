@@ -29,12 +29,12 @@ def PrimesCardCondition_3 : Prop :=
       (X : MixedSampleSpace → ZMod N) (T₀ : MixedSampleSpace → carrierInProof_13) (T₁ : MixedSampleSpace → carrierInProof_14),
       (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp sc.T → (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp sc.T →
       IsUniformLocal (fun ω => (X ω, T₀ ω, T₁ ω)) →
-    ∀ (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ β, NeZero (AlgebraicNumbersImpl β)] (U : ∀ β, MixedSampleSpace → ZMod (AlgebraicNumbersImpl β)),
+    ∀ (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ β, NeZero (argumentInProof_130 β)] (U : ∀ β, MixedSampleSpace → ZMod (argumentInProof_130 β)),
       (∀ β, IsUniformLocal (U β)) → (∀ a, IsDeterminedBy (U (.inl a)) T₀) → (∀ b, IsDeterminedBy (U (.inr b)) T₁) →
-      (∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ AlgebraicNumbersImpl β ∧ (AlgebraicNumbersImpl β : ℝ) ≤ Real.exp sc.T) →
+      (∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ argumentInProof_130 β ∧ (argumentInProof_130 β : ℝ) ≤ Real.exp sc.T) →
       (∀ P ∈ sc.ω.S, ∃ E : σ₀ ⊕ σ₁ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω β => E β ω) ∧
         ∀ β, eventProbability (fun ω => E β ω ≠ submoduleInProof_2 _ (lieLeNorm (U β)) ω) ≤ sc.τ / 4) →
-      (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ c ≤ N → (N : ℝ) ≤ Real.exp sc.T →
+      (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ c ≤ N → (N : ℝ) ≤ Real.exp sc.T →
     ∀ (u u' : ℤ), u ≡ u' [ZMOD (q₀ : ℕ)] → Real.log (1 + |u|) ≤ sc.T → Real.log (1 + |u'|) ≤ sc.T →
     ∀ (V₀ V₀' : MixedSampleSpace → ℤ), Loc V₀ → Loc V₀' →
       eventProbability (fun ω => V₀ ω ≠ lieLeNorm X ω + u * lieLeNorm (U (.inr j)) ω) ≤ sc.τ / 4 →

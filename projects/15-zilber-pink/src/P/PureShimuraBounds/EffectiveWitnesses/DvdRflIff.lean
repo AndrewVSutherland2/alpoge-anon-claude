@@ -4,8 +4,8 @@ noncomputable section
 
 namespace PureShimura.AlgebraicCoordinates.T
 open Matrix PureShimura.IsAlgebraicSubringCondition_2.Q PureShimura.AlgebraicCoordinates.K
-open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition ProConditionRelativeInequalityAt existsFderivContDiff)
-open InvariantKernel (addSubgroupInProof_2 CutOutInWeightImpl)
+open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition BoundedJacobianScaling existsFderivContDiff)
+open InvariantKernel (addSubgroupInProof_2 FixingInvolutionPair)
 open InvariantKernel.J (arithmeticActionIff subMembership_6 maxIdentity)
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} (t₀ : Fin 2 → FlipCondition D₀.n ℚ) (n w₀ : ℕ)
 
@@ -40,7 +40,7 @@ theorem valuePos_153 (h : FixedLocusForms.AddSubgroupLinearIndependent) (c : add
   obtain ⟨r, z, k, v, li, sp, l, nz, q⟩ := h D ι X t a1 a2 a3 a4Impl M w B m0 maxLeMaxRightMap d
   exact ⟨r, z, ⟨li, sp⟩, k, l, v, arithmeticActionIff.1 nz.1, nz.2, fun y ⟨f, a, b, c⟩ u u' =>
     cardCondition_3 (q f y a b c u u') (le_of_eq (by norm_cast))⟩
-theorem matrixCondition_49 (colIdentity : ElimMvPolynomialCondition) (h : InvariantKernel.EvalExpCondition) (c : CutOutInWeightImpl D₀ y₀ t₀) : MatrixCondition_25 t₀ n := by
+theorem matrixCondition_49 (colIdentity : ElimMvPolynomialCondition) (h : InvariantKernel.EvalExpCondition) (c : FixingInvolutionPair D₀ y₀ t₀) : MatrixCondition_25 t₀ n := by
   obtain ⟨c, _, -, h⟩ := h D₀ y₀ t₀ c n
   refine ⟨c + n ^ 2, fun s q D ι t M ⟨a1, a2, a3, a4Impl, m0, _, l, _⟩ P ⟨k, prodEqZero, v, f, nz, p⟩ => ⟨{y | subringInProof_3 D t (s 2) y ∧ v y ≠ 0},
     ⟨fun y o => o.1.choose_spec.2.2.1.1, fun j valuationEqMatrix g fg z => vanishingIdealEqIdeal_2 colIdentity fg.1.1 f.1.1 nz (h D ι _ t a1 a2 a3 a4Impl _ _ _ (s 2) _
@@ -51,7 +51,7 @@ theorem matrixCondition_49 (colIdentity : ElimMvPolynomialCondition) (h : Invari
     exact q.p 1 2 (by omega)
   · by_cases e : v y = 0
     exacts [mul_eq_zero_of_right _ e, mul_eq_zero_of_left (z y ⟨⟨l', a, b, c⟩, e⟩) _]
-theorem matrixInj_2 (h : InvariantKernel.IsAlgClosedAlgCondition) (c : CutOutInWeightImpl D₀ y₀ t₀) (p : 0 < w₀) (zp : subringMvPolynomial_4 t₀ n w₀) : SubfieldAlgebraicIndependent t₀ n w₀ := by
+theorem matrixInj_2 (h : InvariantKernel.IsAlgClosedAlgCondition) (c : FixingInvolutionPair D₀ y₀ t₀) (p : 0 < w₀) (zp : subringMvPolynomial_4 t₀ n w₀) : SubfieldAlgebraicIndependent t₀ n w₀ := by
   obtain ⟨c, _, -, h⟩ := h w₀ p D₀ y₀ t₀ c n
   refine ⟨c, fun s q D ι t M a => ?_⟩
   obtain ⟨a1, a2, a3, a4Impl, m0, maxLeMaxRightMap, l, -⟩ := id a
@@ -97,7 +97,7 @@ theorem submoduleEqZero_3 (colIdentity : ElimMvPolynomialCondition) (h : MvPolyn
     (fun _ => supIdentityEqNone evalIdentity) fun y m => ⟨(hp y m).1.1, (hp y m).1.2, (hp y m).2⟩
   have : ((s 1 : ℝ) + s 6 + 2) ^ c ≤ s 7 := by exact_mod_cast q.p 6 7 (a := s 1 + s 6 + 2) (by omega)
   exact ⟨d, ρ, d0, W.ConsInjectiveIffLinearIndependentTheory.mono hz this, leRflMulPow mapDomainEqDegree this⟩
-theorem valuationRelativeInequalityAt (colIdentity : ElimMvPolynomialCondition) (h : ProConditionRelativeInequalityAt) (mvPolynomialEqDet : matrixInProof_45 t₀ n w₀) : SubmoduleValuationConditionCondition t₀ n w₀ := by
+theorem exists_bounded_derivative_values (colIdentity : ElimMvPolynomialCondition) (h : BoundedJacobianScaling) (mvPolynomialEqDet : matrixInProof_45 t₀ n w₀) : SubmoduleValuationConditionCondition t₀ n w₀ := by
   obtain ⟨c, h⟩ := h n
   obtain ⟨C, mvPolynomialEqDet⟩ := mvPolynomialEqDet
   refine ⟨c + C, fun s q D ι t M a w r z d e p => ?_⟩
@@ -112,7 +112,7 @@ theorem valuationRelativeInequalityAt (colIdentity : ElimMvPolynomialCondition) 
   obtain ⟨lam, h⟩ := h D r M w z (s 0) a.2.1 a.2.2.2.2.2.2.1 e r' u β (s 3) S (s 6) (Nat.cast_nonneg _) b (q.p 0 3 (by omega)) starIdentity_2
     bu.1 bu.iff hp
   exact ⟨β, lam, lamInProof_32 h le_rfl (by exact_mod_cast q.p 6 7 (a := s 0 + s 6 + 2) (by omega))⟩
-theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (factorialBoundIdentity : InvariantKernel.ContainsSpecialLinearImpl D₀) (zp : subringMvPolynomial_4 t₀ n w₀) (starIdentity_2 : MatrixCondition_25 t₀ n) (em : SubfieldAlgebraicIndependent t₀ n w₀)
+theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (factorialBoundIdentity : InvariantKernel.HasNonscalarCommutant D₀) (zp : subringMvPolynomial_4 t₀ n w₀) (starIdentity_2 : MatrixCondition_25 t₀ n) (em : SubfieldAlgebraicIndependent t₀ n w₀)
     (submoduleInProof_2 : MvPolynomialTotalDegreeCondition_18 t₀ n w₀) (lm : SubmoduleValuationConditionCondition t₀ n w₀) : ∃ C, ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C := by
   obtain ⟨c, zp⟩ := zp
   obtain ⟨C₁, starIdentity_2⟩ := starIdentity_2
@@ -126,7 +126,7 @@ theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity :
   obtain ⟨w, d, lw, e⟩ := em r q.totalDegreeIffEval D ι t M a
   obtain ⟨m, z, b, p⟩ := zp D ι _ t M a w (r 7) d
   have ez := e m z b
-  have finsuppStrictBound := ez.pos.2.2.2.1
+  have argumentInProof_399 := ez.pos.2.2.2.1
   have := ez.pos.2.2.2.2
   have := q.submatrixIdentity 0 1
   have := q.submatrixIdentity 1 2
@@ -150,10 +150,10 @@ theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity :
     have := hBp.pos.2.2.2.2
     replace p' : TotalDegreeCondition D t M (s 7) (r 2) fun y => CardCondition (s 8) (z' y) := p'.instMaxInProof dvd_rfl le_rfl k2Impl fun y m h =>
       cardCondition_3 (h (supIdentityEqNone hBp m)) (Nat.cast_le.2 (q'.p 7 8 (by omega)))
-    obtain ⟨δ, ρ, δ0, -, mapDomainEqDegree⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ finsuppStrictBound d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
+    obtain ⟨δ, ρ, δ0, -, mapDomainEqDegree⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ argumentInProof_399 d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
       (fun f => ez.int M w f a.2.2.2.2.1) ((p.depGt colIdentity (p'.instMaxInProof dvd_rfl (g 7) le_rfl fun _ _ => id)).instMaxInProof dvd_rfl le_rfl
         (show _ ≤ r 3 by omega) fun y _ h => ⟨cardCondition_3 h.1 (Nat.cast_le.2 (g 8)), h.2⟩)
-    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) mapDomainEqDegree δ0 finsuppStrictBound (by positivity) m h))
+    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) mapDomainEqDegree δ0 argumentInProof_399 (by positivity) m h))
       (by exact_mod_cast (show s 9 + w * s 8 ≤ s 10 by omega))
   obtain ⟨A, h1, h2⟩ := starIdentity_2 _ (q.mvPolynomialPolynomial_2 2).totalDegreeIffEval D ι t M a2 _ (p.instMaxInProof dvd_rfl (show r 4 ≤ _ by omega) le_rfl fun _ _ => id)
   refine ⟨w, m, z, d, logDetEqMax D M w m z _ A _ (InvariantKernel.J.factorialBound factorialBoundIdentity a.2.2.1) ez b.2 (lamImp h1 (show _ ≤ r 2 by omega)) h2, fun s q' l => ?_⟩

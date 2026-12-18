@@ -59,7 +59,7 @@ theorem elimInl_26 {γ σ ν ζ φ : Type} {𝒜 : MvPolynomialPolynomialMonicRo
   have ht't : t' ∘ Sum.map id some = t := by
     funext l
     cases l <;> rfl
-  have hEvalDerivationEqZero : (𝒜.W.map (mvPolynomialInProof_13 c t)).eval ϑ = 0 := by
+  have argumentInProof_410 : (𝒜.W.map (mvPolynomialInProof_13 c t)).eval ϑ = 0 := by
     rwa [eval_map]
   have hW' : (derivative (𝒜.W.map (mvPolynomialInProof_13 c t))).eval ϑ ≠ 0 := by
     rw [derivative_map, eval_map]
@@ -73,7 +73,7 @@ theorem elimInl_26 {γ σ ν ζ φ : Type} {𝒜 : MvPolynomialPolynomialMonicRo
     have h := hℬ.ne_zero F c t'
     dsimp only at h
     rw [ht't] at h
-    refine h hDne hEvalDerivationEqZero hW' (fun f => ?_) (by rw [hτ1]; exact one_ne_zero)
+    refine h hDne argumentInProof_410 hW' (fun f => ?_) (by rw [hτ1]; exact one_ne_zero)
     rw [eval_map]
     exact hβ f
   have hvImpl := hℬ.values F c t' (isUnit_iff_ne_zero.2 hBD)
@@ -81,7 +81,7 @@ theorem elimInl_26 {γ σ ν ζ φ : Type} {𝒜 : MvPolynomialPolynomialMonicRo
   rw [ht't] at hvImpl
   simp only [show t' (.inr none) = ϑ from rfl] at hvImpl
   obtain ⟨u, hu, -, hvImpl⟩ := hvImpl
-  have hη : (𝒜.W.map (mvPolynomialInProof_13 c t)).eval ϑ * u = 0 := by rw [hEvalDerivationEqZero, zero_mul]
+  have hη : (𝒜.W.map (mvPolynomialInProof_13 c t)).eval ϑ * u = 0 := by rw [argumentInProof_410, zero_mul]
   have hAD : mvPolynomialInProof_13 c t 𝒜.D ≠ 0 := hDne
   have hDerivativeIdentity_6 : ∀ f, evalMvPolynomial c t' 0 (ℬ.β f) / mvPolynomialInProof_13 c t' ℬ.D =
       evalMvPolynomial c t ϑ (𝒜.β f) / mvPolynomialInProof_13 c t 𝒜.D := by

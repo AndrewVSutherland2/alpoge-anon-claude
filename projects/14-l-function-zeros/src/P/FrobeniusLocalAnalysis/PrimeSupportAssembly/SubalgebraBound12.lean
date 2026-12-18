@@ -53,8 +53,8 @@ theorem expIdentity_240 {f : ℝ → ℝ} (hf : Measurable f) {n : ℝ} (h0 : �
 end MonoFunMeasurableExpTheory
 
 theorem subalgebraBound_10 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p ∈ R.suppInProof_2, ∀ ν : Fin subalgebraInProof.N,
       (R.r' * subalgebraInProof.a₀ * rexpInProof (Real.log subalgebraInProof.x) (R.S (.inl ν)) -
           subalgebraInProof.a₀ / 2 * ∑ τ, ∫ u in (0 : ℝ)..Real.log subalgebraInProof.x, R.S (.inl ν) τ u ^ 2 * Real.exp (-u)) - subalgebraInProof.I * subalgebraInProof.a₀ * subalgebraInProof.x ^ (-8 : ℝ) / (4 * (Fintype.card R.cardCharZero : ℝ)) ≤
@@ -64,13 +64,13 @@ theorem subalgebraBound_10 :
   obtain ⟨c₁, hF⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₂, hS⟩ := Y'EqIPosTheory.submoduleMemSubring (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₃, hN⟩ := IsLittleOConstIdAtTopIPosTheory_2.subalgebraBound (L := L) β₀ A a K₀ Q cH
-  refine ⟨max c₁ (max c₂ c₃), fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨max c₁ (max c₂ c₃), fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
   have h1 : c₁ ≤ gamPrimitiveElementConstant_8 := le_of_max_le_left hOneBound_41
   have h2 : c₂ ≤ gamPrimitiveElementConstant_8 := le_of_max_le_left (le_of_max_le_right hOneBound_41)
   have h3 : c₃ ≤ gamPrimitiveElementConstant_8 := le_of_max_le_right (le_of_max_le_right hOneBound_41)
-  obtain ⟨x₁, hF'⟩ := hF gamPrimitiveElementConstant_8 h1 gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hS'⟩ := hS gamPrimitiveElementConstant_8 h2 gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₃, hN'⟩ := hN gamPrimitiveElementConstant_8 h3 gam_2 primitiveElementConstantImpl c B
+  obtain ⟨x₁, hF'⟩ := hF gamPrimitiveElementConstant_8 h1 gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hS'⟩ := hS gamPrimitiveElementConstant_8 h2 gam_2 argumentInProof_152 c B
+  obtain ⟨x₃, hN'⟩ := hN gamPrimitiveElementConstant_8 h3 gam_2 argumentInProof_152 c B
   refine ⟨max (max x₁ x₂) (max x₃ 1), fun subalgebraInProof R hx p hp ν => ?_⟩
   have hx₁ : x₁ ≤ subalgebraInProof.x := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hx
   have hx₂ : x₂ ≤ subalgebraInProof.x := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hx

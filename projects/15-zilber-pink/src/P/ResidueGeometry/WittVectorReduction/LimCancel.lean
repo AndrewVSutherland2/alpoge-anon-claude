@@ -17,7 +17,7 @@ private theorem updateIdentity_15 (c s : WittVectorSubfieldCarrier p) (v : IsUni
   · simp [Finsupp.update_apply, h]
 
 private theorem evalDistinctBotLe {a : ℕ} (ha : a ≠ 0) {N : subringInProof_5 p m} (hN : N.FG) (h : N ≤ aevalIdentity_2 (basisVec 0)) :
-    (X.nlImpl a).DifferentiableOnIccCondition (X.ζ N) := by
+    (X.nlImpl a).PairingsCancelOnSteps (X.ζ N) := by
   have evalDistinct_2 := SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (N := N) (N' := ⊥) (a := a)
     (h.trans (SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentityBound 1 (Ne.symm ha))) bot_le 1
   rw [sup_bot_eq] at evalDistinct_2
@@ -26,7 +26,7 @@ private theorem evalDistinctBotLe {a : ℕ} (ha : a ≠ 0) {N : subringInProof_5
 private theorem overTor {a : ℕ} (ha : a ≠ 0) (D : ℕ) (r : (PrimeFieldClosure p)ˣ) {y : Ω.F} (hy : X.Over {N | FinrankIdentityCondition 1 0 N} y) :
     X.Over {N | FinrankIdentityCondition 1 0 N} (subgroupSub ((X.nlImpl a).tor p D r) • y) := by
   refine SubfieldActSubgroupZModModulesData.Over.mvPolynomialIdentity ?_ hy
-  rw [MatrixZModCondition.torEqPow]
+  rw [OppositeFiltrationPair.torEqPow]
   refine SubfieldActSubgroupZModModulesData.SubfieldIsHomogeneousCondition.instMulIdentityCard ?_ ?_ _
   · rw [X.aevalIdentityIdentity_2]
     exact SubfieldActSubgroupZModModulesData.Over.zeta (SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentitySubmoduleSubfield ha).1
@@ -51,15 +51,15 @@ theorem limCancel : PrimeSubfieldCondition_13 := by
   have h0 : ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v) 0 = 0 := by simp [hv0Impl]
   obtain ⟨c, hc⟩ := O.submoduleLeSum a t _ ha h0
   rw [updateIdentity_15] at hc
-  have tendstoGtEval : ∀ᶠ D in atTop, CondSuccCondition ((subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) (m + 1 - j))) ⊞₂
+  have tendstoGtEval : ∀ᶠ D in atTop, ShiftClose ((subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) (m + 1 - j))) ⊞₂
       X.ζ (aevalIdentity_2 (basisVec 0))) (O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v.update a (WittVector.teichmuller p (t : PrimeFieldClosure p) * v a)) ⊞₂
       X.ζ (aevalIdentity_2 (basisVec 0))) (|c| / (p : ℝ) ^ D) := hc.mono fun D hD => by
     rw [existsMatrixFull]
-    refine (hD.box (CondSuccCondition.reflImpl _ le_rfl)).mono ?_
+    refine (hD.box (ShiftClose.reflImpl _ le_rfl)).mono ?_
     rw [add_zero]
     exact div_le_div_of_nonneg_right (le_abs_self c) (pow_nonneg (Nat.cast_nonneg p) D)
   obtain ⟨D₀, hFactorialIdentity⟩ := eventually_atTop.1 tendstoGtEval
-  have rangeBound_2 : ∃ c : ℝ, ∀ᶠ D in atTop, ∀ D' ≥ D, CondSuccCondition (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y)
+  have rangeBound_2 : ∃ c : ℝ, ∀ᶠ D in atTop, ∀ D' ≥ D, ShiftClose (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y)
       (subgroupSub ((X.nlImpl a).tor p D' (adjoinRoot D' t)) • y) (c / (p : ℝ) ^ D) := by
     refine ⟨2 * |c|, eventually_atTop.2 ⟨D₀, fun D hD D' hD' => ?_⟩⟩
     refine cancel p m Ω κ X _ _ (m + 1 - j) _ hk (overTor ha D _ hy) (overTor ha D' _ hy) ?_
@@ -73,6 +73,6 @@ theorem limCancel : PrimeSubfieldCondition_13 := by
   refine ⟨y', ⟨limCancel_2 p m Ω κ X _ _ y' (fun D => overTor ha D _ hy) hy', ?_⟩, hy'⟩
   obtain ⟨c', hc'⟩ := hy'
   refine (lim p Ω _).2.1 _ _ ⟨c', hc'.mono fun D hD => ?_⟩ ⟨|c|, tendstoGtEval⟩
-  simpa using (hD.box (CondSuccCondition.reflImpl (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) (m + 1 - j))) le_rfl)).box (CondSuccCondition.reflImpl (X.ζ (aevalIdentity_2 (basisVec 0))) le_rfl)
+  simpa using (hD.box (ShiftClose.reflImpl (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) (m + 1 - j))) le_rfl)).box (ShiftClose.reflImpl (X.ζ (aevalIdentity_2 (basisVec 0))) le_rfl)
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition

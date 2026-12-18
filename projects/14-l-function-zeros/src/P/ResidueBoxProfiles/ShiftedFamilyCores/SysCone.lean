@@ -49,7 +49,7 @@ include hP
 private theorem coreIdentity {σ : Type} [Fintype σ] [DecidableEq σ] (a : σ → ℕ → ℝ → ℝ≥0)
     (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) :
     w.lNeCard P n a E = (w.core P).evalEqZero_2 (Cone.lNeCard (w.sys P hP) n a fun o α => E α o) := by
-  unfold PairMemDomUpperData.lNeCard Cone.lNeCard PairMemDomUpperData.coneImpl
+  unfold PairMemDomUpperData.lNeCard Cone.lNeCard PairMemDomUpperData.localDigitFiltration
   simp only [dif_pos hP]
   rw [spanIdentity_10]
 

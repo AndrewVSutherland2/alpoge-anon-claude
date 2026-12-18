@@ -12,9 +12,9 @@ open scoped IntermediateField
 open NumberField PureShimura.H.MonicScaleRootsIffCoeffScaleRootsTheory Classical
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {ζ : ℂ} {m m₀ : ℕ}
 
-theorem mulMemOfReal {n d A P : ℕ} {η : ℝ} (hValuePos_3 : 0 ≤ η) (BinaryPolynomialImpl : 2 ≤ P) (h : A = 2 * P * (n * d) + 1) :
+theorem mulMemOfReal {n d A P : ℕ} {η : ℝ} (hValuePos_3 : 0 ≤ η) (argumentInProof_136 : 2 ≤ P) (h : A = 2 * P * (n * d) + 1) :
     n * ((d : ℝ) * (η + 1) / A) ≤ (η / P + 1) / 2 := by
-  have colIdentityMemValuationSubring : (2 : ℝ) ≤ P := by exact_mod_cast BinaryPolynomialImpl
+  have colIdentityMemValuationSubring : (2 : ℝ) ≤ P := by exact_mod_cast argumentInProof_136
   have e : η / P * P = η := div_mul_cancel₀ _ (by linarith)
   have a := div_nonneg hValuePos_3 P.cast_nonneg
   have b := mul_nonneg (n.cast_nonneg (α := ℝ)) d.cast_nonneg
@@ -35,7 +35,7 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
     (∀ o, val pt (G.ξ o) = o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ y)) → (∀ ψ ∈ Ψ, val pt ψ ≠ 0) →
     (∀ p ∈ s, p.Prime ∧ ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ (∀ c, totalDegreeEqAeval (C.θ 3) c₀ y c ∈ O) ∧
       ∀ T ∈ C.𝒯 3, O.valuation (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) < 1) →
-    PostCarrier (submoduleResidueField C ζ m₀ m c (P ^ c) η y v) (P ^ c) (η / P + (P ^ c : ℕ)) s := by
+    CoveredUpToLogMass (submoduleResidueField C ζ m₀ m c (P ^ c) η y v) (P ^ c) (η / P + (P ^ c : ℕ)) s := by
   choose cl hclImpl using addPos (m₀ := m₀) loc hB hH z aevalIff_3 G inlInr_2 e0 hΨ constantCoeffEqAdd x0 n₀ hj E
   obtain ⟨a, a0, ho, -, detIdentity_2⟩ := zeta z.1
   obtain ⟨F, hF⟩ : ∃ F : Finset G.K, ∀ b, b ∈ F ↔ b ∈ insert 0 Ψ ∨ b ∈ Set.range G.ξ :=
@@ -58,8 +58,8 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
   have pr := SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)
   obtain ⟨c, hc⟩ := (((((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const m).mul ((pr.mul (pAImpl.add (.const 1))).mul ((pd.mul pAImpl).mul (.const g)))).add (pd.mul pAImpl)).add
     (pr.mul pAImpl)).add (subringInProof_22 (pAImpl.pow Ψ.card) ((pd.mul pAImpl).mul (.const g)))).add ((pAImpl.pow Ψ.card).add (.const (c₁ + (M * G.M + 1))))
-  refine ⟨c + c₁, fun y k η U N₀ v P s pt hinImpl hs sumBound hpr BinaryPolynomialImpl hk n0 hp h0 hQ => ?_⟩
-  replace hc := (hc P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right c c₁))
+  refine ⟨c + c₁, fun y k η U N₀ v P s pt hinImpl hs sumBound hpr argumentInProof_136 hk n0 hp h0 hQ => ?_⟩
+  replace hc := (hc P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right c c₁))
   beta_reduce at hc
   generalize P ^ (c + c₁) = B at hc ⊢
   have := hinImpl.2.1
@@ -89,19 +89,19 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
       ((u1.mul wittVector).mono u4) (by rw [e, mul_assoc]; exact primrecGtUnpair.mono ((le_add_of_nonneg_right M.cast_nonneg).trans u4))⟩
   obtain ⟨f, hf⟩ : ∃ f : Ψ → k₁, ∀ ψ, (f ψ : ℂ) = val pt ψ := ⟨fun ψ => ⟨_, (hb ψ (.inl (Finset.mem_insert_of_mem ψ.2))).1⟩, fun _ => rfl⟩
   have pairIdentity : ∀ ψ, f ψ ≠ 0 := fun ψ e => h0 ψ ψ.2 ((hf ψ).symm.trans (congrArg Subtype.val e))
-  have b1Impl := mulMemOfReal (n := Ψ.card) (d := d * g) hValuePos_3 BinaryPolynomialImpl (A := gAImpl _ _ P) rfl
+  have b1Impl := mulMemOfReal (n := Ψ.card) (d := d * g) hValuePos_3 argumentInProof_136 (A := gAImpl _ _ P) rfl
   have A0Impl : 0 < gAImpl Ψ.card (d * g) P := Nat.succ_pos _
   generalize gAImpl Ψ.card (d * g) P = A at hc b1Impl A0Impl
-  have b2Impl := mulMemOfReal (n := A ^ Ψ.card) (d := d * A * g) hValuePos_3 BinaryPolynomialImpl (A := gAImpl _ _ P) rfl
+  have b2Impl := mulMemOfReal (n := A ^ Ψ.card) (d := d * A * g) hValuePos_3 argumentInProof_136 (A := gAImpl _ _ P) rfl
   have A1 : 0 < gAImpl (A ^ Ψ.card) (d * A * g) P := Nat.succ_pos _
   generalize gAImpl (A ^ Ψ.card) (d * A * g) P = A' at hc b2Impl A1
   let ex : (Ψ → Fin A) → G.K → ℕ := fun a ψ => if h : ψ ∈ Ψ then a ⟨ψ, h⟩ else 0
-  refine (PostCarrier.instLogDetMax_2 (· ∣ M * G.M) (M * G.M).cast_nonneg (by positivity)
+  refine (CoveredUpToLogMass.instLogDetMax_2 (· ∣ M * G.M) (M * G.M).cast_nonneg (by positivity)
     (fun s h => logLeC (Nat.mul_pos M0 G.pos) s fun p b => ⟨(hQ p (h p b).1).1, (h p b).2⟩) fun s₁ _ h₁ =>
-    PostCarrier.instLogDetMax_2 (fun p => ∃ ψ, SubmoduleEvalCondition k₁ (f ψ) A p) (b := (η / P + 1) / 2) (b' := (η / P + 1) / 2) (n := B) (by positivity) (by positivity)
+    CoveredUpToLogMass.instLogDetMax_2 (fun p => ∃ ψ, SubmoduleEvalCondition k₁ (f ψ) A p) (b := (η / P + 1) / 2) (b' := (η / P + 1) / 2) (n := B) (by positivity) (by positivity)
       (fun s h => (valuationIdentity_6 (fun ψ => SubmoduleEvalCondition k₁ (f ψ) A) (fun _ => (d * g : ℕ) * (η + 1) / A) s (fun p b => (h p b).2) fun ψ => logLePow_3 hB A0Impl
         (((hb ψ (.inl (Finset.mem_insert_of_mem ψ.2))).2 k₁ le_rfl _ (hf ψ)).trans (by rw [Nat.cast_mul, mul_assoc]; gcongr))
-        (pairIdentity ψ)).trans (by simpa using b1Impl)) fun s₂ _ h₂ => (PostCarrier.cardInProof_36 (ι := Ψ → Fin A) (n := 1) (b := (d * A * g : ℕ) * (η + 1) / A' + 0)
+        (pairIdentity ψ)).trans (by simpa using b1Impl)) fun s₂ _ h₂ => (CoveredUpToLogMass.cardInProof_36 (ι := Ψ → Fin A) (n := 1) (b := (d * A * g : ℕ) * (η + 1) / A' + 0)
       (fun a => valuationSubringInProof_4 (C.𝒯 3) (totalDegreeEqAeval (C.θ 3) c₀ y) G.M Ψ (val pt) (ex a)) (by positivity) (fun p b => ?_) fun a s ne h => ?_).mono
       (fun _ => id) (by simpa using (by omega : A ^ Ψ.card ≤ B)) (by simpa using b2Impl)).mono (fun _ => id) le_rfl ?_
   · obtain ⟨b, nb⟩ := h₂ p b

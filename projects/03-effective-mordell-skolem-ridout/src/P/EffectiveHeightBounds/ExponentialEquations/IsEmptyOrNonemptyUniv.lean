@@ -82,7 +82,7 @@ private theorem expInProof_124 [NumberField K] (integerInProof_17 : NumberFieldE
     have hcard := algebraMapInProof_147.1
     simp [hI] at hcard
 
-private theorem arithmeticRothMap : AddSubgroupCondition_7 (∅ : Set (Fin k → ℤ)) :=
+private theorem cosetUnion_empty : AddSubgroupCondition_7 (∅ : Set (Fin k → ℤ)) :=
   ⟨0, Fin.elim0, Fin.elim0, by ext x; simp⟩
 
 private theorem disjointCondition_2 (hCUImpl : CommGroupCondition) (a : Fin r → K)
@@ -115,7 +115,7 @@ private theorem disjointCondition_2 (hCUImpl : CommGroupCondition) (a : Fin r �
     exact hCUImpl.2.2 k _ _ fun I => hCUImpl.2.2 k _ _ fun j =>
       hCUImpl.1 Kˣ k 1 (fun _ i => β j i / β (j₀ I) i)
         (fun _ => expInProof_13 (β j) (n' I) / expInProof_13 (β (j₀ I)) (n' I))
-  · convert (arithmeticRothMap : AddSubgroupCondition_7 (∅ : Set (Fin k → ℤ)))
+  · convert (cosetUnion_empty : AddSubgroupCondition_7 (∅ : Set (Fin k → ℤ)))
     ext n
     simp [hP]
 

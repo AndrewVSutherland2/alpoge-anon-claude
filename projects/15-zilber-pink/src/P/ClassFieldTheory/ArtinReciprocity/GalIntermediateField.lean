@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -46,4 +46,4 @@ end NumberFieldFinrankCondition_12
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

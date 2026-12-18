@@ -8,7 +8,7 @@ noncomputable section
 open scoped LaurentSeries TensorProduct
 
 namespace Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsDomainIsIntegrallyClosedCondition_2.LiftTmulBaseChangeTheory
-open GenusImpl GenusImpl.NormalForms CoeffNsmulSingleZeroMulEqSmulTheory GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.SingleZeroMulEqSmulLiftTmulTheory
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms CoeffNsmulSingleZeroMulEqSmulTheory PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.SingleZeroMulEqSmulLiftTmulTheory
 
 private theorem mvPolynomialIdentity_10 {R : Type} [CommRing R] {g : ℕ} {D : MvPolynomialPolynomialConstBallData R g} (hD : D.IsAdmissibleImpl) {L : Type}
     [Field L] (ψ : D.ring →+* L) :

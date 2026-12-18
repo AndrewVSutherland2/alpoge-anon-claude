@@ -51,7 +51,7 @@ private lemma hasSumLeAdd {b : ℝ} (hb : 0 < b) :
   have hkeyImpl : 0 ≤ 2 / b * (1 - x * (1 + b)) := mul_nonneg (by positivity) (by linarith)
   linarith
 
-private lemma prodGt_14 {f : ℤ → ℝ} (rEqZero : ∀ n, 0 ≤ f n) {s : ℝ} (hf : HasSum f s) (g : ℕ) :
+private lemma prodGt_14 {f : ℤ → ℝ} (argumentInProof_438 : ∀ n, 0 ≤ f n) {s : ℝ} (hf : HasSum f s) (g : ℕ) :
     HasSum (fun m : Fin g → ℤ => ∏ i, f (m i)) (s ^ g) := by
   induction g with
   | zero =>
@@ -61,11 +61,11 @@ private lemma prodGt_14 {f : ℤ → ℝ} (rEqZero : ∀ n, 0 ≤ f n) {s : ℝ}
       simp
   | succ n ih =>
       have hg0 : (0 : (Fin n → ℤ) → ℝ) ≤ fun m => ∏ i, f (m i) := fun m =>
-        Finset.prod_nonneg fun i _ => rEqZero (m i)
+        Finset.prod_nonneg fun i _ => argumentInProof_438 (m i)
       have hprodImpl : HasSum (fun p : ℤ × (Fin n → ℤ) => f p.1 * ∏ i, f (p.2 i)) (s * s ^ n) :=
         HasSum.mul (g := fun m : Fin n → ℤ => ∏ i, f (m i)) hf ih
           (Summable.mul_of_nonneg (g := fun m : Fin n → ℤ => ∏ i, f (m i)) hf.summable
-            ih.summable (Pi.le_def.mpr rEqZero) hg0)
+            ih.summable (Pi.le_def.mpr argumentInProof_438) hg0)
       rw [pow_succ', ← (Fin.consEquiv fun _ => ℤ).hasSum_iff]
       convert hprodImpl using 1
       ext p

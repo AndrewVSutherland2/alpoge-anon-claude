@@ -15,33 +15,33 @@ import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.IInfCongrConeEq
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 section Local
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 
-private theorem measurableConditionIsSaturated_4 {f : ℝ → ℕ} (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) : ZeroFreeHalfPlane.MeasurableCondition n (IsSaturatedImpl.adjoinEqTop f) := by
+private theorem measurableConditionIsSaturated_4 {f : ℝ → ℕ} (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) : ZeroFreeHalfPlane.MeasurableCondition n (ProfileConeEstimates.adjoinEqTop f) := by
   refine ⟨fun j => ?_, ⟨1, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
-  · unfold IsSaturatedImpl.adjoinEqTop
+  · unfold ProfileConeEstimates.adjoinEqTop
     exact Measurable.ite (measurableSet_lt measurable_const hfm) measurable_const measurable_const
-  · unfold IsSaturatedImpl.adjoinEqTop
+  · unfold ProfileConeEstimates.adjoinEqTop
     split_ifs <;> simp
-  · unfold IsSaturatedImpl.adjoinEqTop
+  · unfold ProfileConeEstimates.adjoinEqTop
     split_ifs with h₁ h₂ <;> simp <;> omega
   · funext μ
     have := hfnImpl μ
-    simp only [IsSaturatedImpl.adjoinEqTop, Pi.zero_apply]
+    simp only [ProfileConeEstimates.adjoinEqTop, Pi.zero_apply]
     rw [ite_eq_right_iff]
     intro h
     exact absurd h (by omega)
 
 private theorem isSaturated_12 {f : ℝ → ℕ} (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) {q : ℕ} (c : Fin (q + 1) → ℕ)
-    (t : ℝ≥0) : MeasurableConditionCondition n (t • IsSaturatedImpl.artinLSeriesIsSaturated c f) := fun i => by
-  have : (t • IsSaturatedImpl.artinLSeriesIsSaturated c f) i = (t * (c i : ℝ≥0)) • IsSaturatedImpl.adjoinEqTop f := by
+    (t : ℝ≥0) : MeasurableConditionCondition n (t • ProfileConeEstimates.scaledStepProfile c f) := fun i => by
+  have : (t • ProfileConeEstimates.scaledStepProfile c f) i = (t * (c i : ℝ≥0)) • ProfileConeEstimates.adjoinEqTop f := by
     funext j μ
-    simp [IsSaturatedImpl.artinLSeriesIsSaturated, nsmul_eq_mul, mul_assoc]
+    simp [ProfileConeEstimates.scaledStepProfile, nsmul_eq_mul, mul_assoc]
   rw [this]
   exact measurableCondition_2 (measurableConditionIsSaturated_4 hfm hfnImpl) _
 
@@ -52,14 +52,14 @@ private theorem locIdentity_38 {q : ℕ} {a : FinSignTypeAttributeData q} (ha : 
   | some w => exact (ZeroFreeHalfPlane.Cone.spanIdentityEqv S ha).eqv g _ (PrimeCharPCondition_5.aevalIdentityGt hE _)
 
 private theorem eqvIsSaturated {ϖ : ℝ≥0} {f : ℝ → ℕ} (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) (m k : ℕ) :
-    Eqv (IsSaturatedImpl.existsDetNatAbs S n ϖ m k f) := by
+    Eqv (ProfileConeEstimates.existsDetNatAbs S n ϖ m k f) := by
   intro g E hE
   have hT₁ := isSaturated_12 hfm hfnImpl (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) ϖ
   have hT₃ := isSaturated_12 hfm hfnImpl (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) ϖ
-  unfold IsSaturatedImpl.existsDetNatAbs
+  unfold ProfileConeEstimates.existsDetNatAbs
   rw [smul_comm g ϖ⁻¹, actSubmoduleGt]
-  refine congrArg (fun z => ϖ⁻¹ • fibZMod p (IsSaturatedImpl.onePointZMod_3 p) z (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))) (funext fun v => ?_)
-  unfold IsSaturatedImpl.onePointZMod_8
+  refine congrArg (fun z => ϖ⁻¹ • fibZMod p (ProfileConeEstimates.onePointZMod_3 p) z (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))) (funext fun v => ?_)
+  unfold ProfileConeEstimates.onePointZMod_8
   split_ifs
   · exact locIdentity_38 S hT₃ g hE _
   · exact locIdentity_38 S hT₁ g hE _
@@ -114,16 +114,16 @@ theorem eqvCore {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ) (ϖ : ℝ�
   · simp only [coreInProof, dif_neg h]
     exact valueEqZero_4 γ
 
-theorem zModGtCone {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n m : ℕ) (hmn : m ≤ n) (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) (P : Nat.Primes) :
+theorem zModGtCone {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n m : ℕ) (hmn : m ≤ n) (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) (P : Nat.Primes) :
     Eqv (fun E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n) => if h : 7 ≤ (P : ℕ) then
-      ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) n (fun i => (5 * m : ℝ≥0) • CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap ((0 : Fin 1), i))
+      ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) n (fun i => (5 * m : ℝ≥0) • CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl argumentInProof_413 ((0 : Fin 1), i))
         (fun o i => E o ((), i)) else (0 : (w.core P).W'.M.F)) := by
   intro γ E hE
   by_cases h : 7 ≤ (P : ℕ)
   · simp only [dif_pos h]
-    exact (ZeroFreeHalfPlane.Cone.spanIdentityEqv (w.sys P h) fun i => measurableCondition_2 (unfoldMeasurableSum g hmn i₀ kl hMap _) _).eqv γ _
+    exact (ZeroFreeHalfPlane.Cone.spanIdentityEqv (w.sys P h) fun i => measurableCondition_2 (unfoldMeasurableSum g hmn i₀ kl argumentInProof_413 _) _).eqv γ _
       (addGt_34 hE)
   · simp only [dif_neg h]
     exact valueEqZero_4 γ
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

@@ -42,13 +42,13 @@ theorem finsuppEqAdd : CardCarrierCondition_3 := by
       have := hix (Z.c Q)
       rw [← h1] at this
       linarith only [this, mul_pos hh hD]
-  have hadm : ∀ P, Z.EffectiveFormImpl (Z.c Q - P) →
+  have hadm : ∀ P, Z.IsEffective (Z.c Q - P) →
       Z.B Z.H P ≤ Z.B Z.H (Z.c Q) := fun P hP => by
     have := (hZImpl.finInProof_2 _ hP).2
     simp only [map_sub] at this
     linarith
   obtain ⟨S, hSd⟩ : ∃ S : Set ℝ,
-      S = {r | ∃ P, Z.EffectiveFormImpl (Z.c Q - P) ∧ 0 ≤ Z.B Z.H P ∧ r = Z.B P P} := ⟨_, rfl⟩
+      S = {r | ∃ P, Z.IsEffective (Z.c Q - P) ∧ 0 ≤ Z.B Z.H P ∧ r = Z.B P P} := ⟨_, rfl⟩
   have hbdd : BddAbove S := by
     refine ⟨Z.B Z.H (Z.c Q) ^ 2 / Z.B Z.H Z.H, ?_⟩
     rintro r hr
@@ -58,7 +58,7 @@ theorem finsuppEqAdd : CardCarrierCondition_3 := by
     have h2 := hix P
     rw [le_div_iff₀ hh]
     linarith only [h2, mul_le_mul h1 h1 algebraMapInProof_158 hByIdentity_691.le]
-  have hEffectiveFormIdentity : Z.EffectiveFormImpl (Z.c Q - Z.c Q) := by simpa using hZImpl.zero
+  have hEffectiveFormIdentity : Z.IsEffective (Z.c Q - Z.c Q) := by simpa using hZImpl.zero
   have hDmem : Z.B (Z.c Q) (Z.c Q) ∈ S := by rw [hSd]; exact ⟨Z.c Q, hEffectiveFormIdentity, hTotalDegreeEqBy, rfl⟩
   have hNeInProof : S.Nonempty := ⟨_, hDmem⟩
   have hAbsPosIdentity : 0 < Z.B Z.H Z.H * Z.B (Z.c Q) (Z.c Q) / Z.B Z.H (Z.c Q) :=
@@ -74,7 +74,7 @@ theorem finsuppEqAdd : CardCarrierCondition_3 := by
   have hx3 : (x : ℝ) * C ≤ Z.B Z.H Z.H * Z.B (Z.c Q) (Z.c Q) / Z.B Z.H (Z.c Q) :=
     (le_div_iff₀ hC).mp (hxr.le.trans (min_le_right _ _))
   have hValueNonneg_37 : (0 : ℚ) < x := by exact_mod_cast hx0
-  obtain ⟨P, hP, algebraMapInProof_158, hdInProof, hEffectiveForm⟩ : ∃ P, Z.EffectiveFormImpl (Z.c Q - P) ∧ 0 ≤ Z.B Z.H P ∧
+  obtain ⟨P, hP, algebraMapInProof_158, hdInProof, hEffectiveForm⟩ : ∃ P, Z.IsEffective (Z.c Q - P) ∧ 0 ≤ Z.B Z.H P ∧
       Z.B (Z.c Q) (Z.c Q) ≤ Z.B P P ∧ sSup S - (x : ℝ) ^ 2 < Z.B P P := by
     have hPowEqPowPos_38 : 0 < (x : ℝ) ^ 2 := pow_pos hx0 2
     obtain ⟨r, hr, hlt⟩ :=
@@ -105,7 +105,7 @@ theorem finsuppEqAdd : CardCarrierCondition_3 := by
   have hm0 : (m : ℚ) ≠ 0 := by exact_mod_cast hm.ne'
   obtain ⟨X', hMulEqBy_13, hSSup_3, iBInProof_2, hSSup_2⟩ : ∃ X' : N, Z.B X' X' = Z.B P P / 36 ∧
       |Z.B Z.H X'| ≤ Z.B Z.H (Z.c Q) ∧ Z.B P X' ≤ Z.B P P / 6 ∧
-      Z.EffectiveFormImpl ((m : ℚ)⁻¹ • ∑ i, Z.c (l i) - (1 / 2 : ℚ) • Z.c Q + X') := by
+      Z.IsEffective ((m : ℚ)⁻¹ • ∑ i, Z.c (l i) - (1 / 2 : ℚ) • Z.c Q + X') := by
     rcases hE with hE | hE
     · refine ⟨X, ecInProof_2, ?_, hdimLe_2.le, ?_⟩
       · rw [hHLeAdd, abs_le]; constructor <;> linarith
@@ -156,7 +156,7 @@ theorem finsuppEqAdd : CardCarrierCondition_3 := by
     exact mul_lt_mul_of_pos_left hlt hMLeR_2
   obtain ⟨i, -, hi⟩ := Finset.exists_lt_of_sum_lt hsum
   obtain ⟨T, argumentInProof⟩ : ∃ T : N, T = (1 / 2 : ℚ) • P + Z.c (l i) - (1 / 2 : ℚ) • Z.c Q := ⟨_, rfl⟩
-  have hEffectiveFormEqBy : Z.EffectiveFormImpl (Z.c (l i) - T) := by
+  have hEffectiveFormEqBy : Z.IsEffective (Z.c (l i) - T) := by
     have : Z.c (l i) - T = (1 / 2 : ℚ) • (Z.c Q - P) := by rw [argumentInProof, smul_sub]; abel
     rw [this]; exact hZImpl.smul _ _ (by norm_num) hP
   have h1 := hZImpl.step ⊥ (l i) bot_le (by rw [finrankLeMinpoly, (hl i).2, finrank_bot]; norm_num)

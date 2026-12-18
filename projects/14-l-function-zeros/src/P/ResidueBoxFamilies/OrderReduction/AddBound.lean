@@ -42,7 +42,7 @@ theorem logBound_269 {S₁ s : ℝ} (hS : 10 ^ 9 ≤ S₁) (hs : 0 ≤ s) (hs2Im
     have := Real.sqrt_le_sqrt hs2Impl
     rwa [Real.sqrt_sq hs] at this
   have hu1 : 31622 ≤ u := by nlinarith
-  have differentiableOnEqExp : Real.log S₁ = 2 * Real.log u := by
+  have argumentInProof_397 : Real.log S₁ = 2 * Real.log u := by
     rw [← hIdealGtElim, Real.log_pow]; push_cast; ring
   have hl2Impl := Real.log_two_lt_d9
   have hlu : Real.log u ≤ 10 * Real.log 2 + (u / 1024 - 1) := by
@@ -55,7 +55,7 @@ theorem logBound_269 {S₁ s : ℝ} (hS : 10 ^ 9 ≤ S₁) (hs : 0 ≤ s) (hs2Im
     linarith
   have hValueNonneg_92 : 0 ≤ Real.log u := Real.log_nonneg (by linarith)
   have hPowEqLeTrans_16 : 400 * Real.log u ≤ u := by linarith
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   nlinarith [mul_le_mul_of_nonneg_right hsuImpl hValueNonneg_92, mul_le_mul_of_nonneg_left hPowEqLeTrans_16 hu0]
 
 theorem logBound_435 {S₁ realInProof_39 s θ : ℝ} (hS : 10 ^ 9 ≤ S₁) (hδ : 1 / S₁ ≤ realInProof_39) (hδ1 : realInProof_39 ≤ 1)

@@ -87,7 +87,7 @@ theorem pderivGt (cm : FiniteDimensionalStarCondition E) (σ : ℂ ≃+* ℂ) : 
     (mulVecDotProductEq_6 σ _ _).symm.trans ((congrArg (σ ∘ ·) ((P.rel i j).2 d)).trans (submoduleInProof_50 σ))
 theorem relIndexIdentity (cm : FiniteDimensionalStarCondition E) (σ : ℂ ≃+* ℂ) (i) : ad L ℂ (comapIdentity J) *ᵥ σ ∘ P.f i = -(I * P.μ σ i) • σ ∘ P.f i :=
   smulRightInjectiveMapSmulEq (starRingEndInProof_3 L) subgroupInProof_5 (starIdentity_2 P cm σ) (pderivGt P cm σ).1 (starEqComapIdentity_2 J) (by simp) (P.torsionPoints σ i)
-variable (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E)
+variable (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E)
 include hJImpl cm
 theorem top (x : G L) : ∃ y ∈ aevalIdentity_2 (L := G L) P.e P.f, x - y ∈ zeroLocusGt (L := G L) P.e P.f := by
   have : LieAlgebra.IsKilling ℂ (G L) := letIInProof_2 L ℂ hJImpl
@@ -100,7 +100,7 @@ theorem top (x : G L) : ∃ y ∈ aevalIdentity_2 (L := G L) P.e P.f, x - y ∈ 
   rw [star_star, (P.mem j).2.2, mulVec_smul] at this
   exact (Submodule.smul_mem_iff _ (s j).1).1 this
 theorem mvPolynomialPolynomial_3 (σ : ℂ ≃+* ℂ) (i) : 0 < (-(σ (P.c i)).re)⁻¹ * (-1) ^ P.μ σ i := by
-  have q : (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))).map ofReal = -(isKillingDistinct L ℂ * (1 + (2 : ℂ) • ad L ℂ (comapIdentity J) ^ 2)) := by
+  have q : (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))).map ofReal = -(killingMatrix L ℂ * (1 + (2 : ℂ) • ad L ℂ (comapIdentity J) ^ 2)) := by
     rw [ofRealIdentity_10, comapIdentityEqOfRealHom, two_smul, two_smul]
     change ofRealHom.mapMatrix _ = -(ofRealHom.mapMatrix _ * (1 + (ofRealHom.mapMatrix _ ^ 2 + ofRealHom.mapMatrix _ ^ 2)))
     simp only [map_neg, map_mul, map_add, map_one, map_pow]
@@ -154,10 +154,10 @@ theorem singleSubmodule {κ : Type} [Fintype κ] {e f : Fin r → MatrixMvPolyno
   exact Set.mem_of_eq_of_mem (congrFun₂ ((congrArg ρ q1Impl).symm.trans this) p q) (φ _).2
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-theorem rep (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (differentiableOnIdentity : Ab A (Set.range P.μ)) :
+theorem rep (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (differentiableOnIdentity : Ab A (Set.range P.μ)) :
     ∃ s : Finset (Fin r → ℤ), s.Nonempty ∧ Nonempty (InlCondition L J E s) := by
   have : LieAlgebra.IsKilling ℂ (G L) := letIInProof_2 L ℂ hJImpl
-  obtain ⟨ϖ, ⟨finsuppStrictBound, w⟩, mapDomainEqDegree⟩ := differentiableOnIdentity
+  obtain ⟨ϖ, ⟨argumentInProof_399, w⟩, mapDomainEqDegree⟩ := differentiableOnIdentity
   have d := detNeZero_3 P.aevalIff_3.1
   have t := P.aevalIff_3.1.two
   obtain ⟨s, a, ratFuncEqTop, valuationLePow⟩ := rangeLePow_2 d w
@@ -167,7 +167,7 @@ theorem rep (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J �
   have ne := fun i => (P.mem i).1
   obtain ⟨ρ, lie, val, z⟩ := pderivGt.mulEqZero_4 d t ne r' matrixIdentity_163 top
   have o := (a 0).2 .z
-  have ne' : ∀ i, matrixInProof_97 s i ≠ 0 := fun i => (P.aevalIff_3.1.con {i | matrixInProof_97 s i ≠ 0} ((Function.ne_iff.1 finsuppStrictBound).imp fun i b q => b (by
+  have ne' : ∀ i, matrixInProof_97 s i ≠ 0 := fun i => (P.aevalIff_3.1.con {i | matrixInProof_97 s i ≠ 0} ((Function.ne_iff.1 argumentInProof_399).imp fun i b q => b (by
       simpa [q] using (congrFun₂ (matrixEqDiagonal t ratFuncEqTop valuationLePow i) ⟨0, o⟩ ⟨0, o⟩).symm)) fun i b j c q => b (by
       have := r'.he i j
       rw [q, zero_lie, zero_lie, ← Int.cast_smul_eq_zsmul ℂ] at this

@@ -76,7 +76,7 @@ theorem existsCutSmall (i : ι) {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) : �
   refine (valuationBound_2.distLeMul_8 (y := c.valueNonnegPolynomialLe.mapFiltration Φ.H₀) fun _ => c.topIntSub _).trans ?_
   rw [matrixIdentityLipschitzWithEq]
   linarith
-theorem existsSubalgebraEndSubmoduleSystem (h : ∀ i k, Compatible (𝒢 i) (𝒢 k)) {δ : ℝ} (hδ : 0 < δ) (s : Finset ι) {ε : ℝ}
+theorem exists_laxHom_forall_mem_le (h : ∀ i k, Compatible (𝒢 i) (𝒢 k)) {δ : ℝ} (hδ : 0 < δ) (s : Finset ι) {ε : ℝ}
     (hε : 0 < ε) : ∃ η > 0, ∀ Φ : ZModTailDistSigData X η, ∃ (Φ' : ZModTailDistSigData X ε) (D : FiniteMassSubmoduleSystem.LaxHom M M), SubalgebraEndTopIntIdemData 𝒢 Φ Φ' D ∧
       ∀ i ∈ s, polynomialMvPolynomial_2 ((𝒢 i).f 0) ((𝒢 i).h 0) Φ'.H₀ ≤ δ := by
   classical

@@ -116,7 +116,7 @@ theorem matrixLeSqrt_3 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {sc : Ultrafi
     show low q₀ m k (M ω) = low q₀ m k (M ω'); rw [h]
   have hDivAddMod : IsDeterminedBy V L₀ := fun ω ω' h => by
     show (L₀ ω).val / q₀ ^ m = (L₀ ω').val / q₀ ^ m; rw [h]
-  have hVMemL : Loc V := Loc.rootSharpMordellConjecture hIndepIff_6.1 hDivAddMod
+  have hVMemL : Loc V := Loc.of_isDeterminedBy hIndepIff_6.1 hDivAddMod
   have frInProof_3 : ∀ o, V o = (M o).val / q₀ ^ m := fun o => adjoinEqTop_19 hmkImpl (M o) (X₀ o)
   have hN : Real.log ((q₀ ^ k : ℕ) : ℝ) ≤ sc.T := J.hCardBound
   have housePhase : H M = Real.log ((q₀ ^ k : ℕ) : ℝ) := by rw [boundedDegree_139.H, ZMod.card]

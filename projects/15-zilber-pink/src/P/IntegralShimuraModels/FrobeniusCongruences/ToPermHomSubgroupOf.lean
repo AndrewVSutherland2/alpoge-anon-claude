@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.FrobeniusCongruences.SubgroupEquivEval
+import P.IntegralShimuraModels.FrobeniusCongruences.RhoHCosetCoverAndConjMem
 
 set_option autoImplicit false
 noncomputable section

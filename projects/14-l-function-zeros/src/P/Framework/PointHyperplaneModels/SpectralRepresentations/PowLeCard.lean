@@ -9,12 +9,12 @@ namespace ArithmeticProofFramework.ResidueGeometry
 open RadialMetricAction IsCompleteCAT0 BinaryForms
 
 theorem powEqMatrix_7 {X : Type*} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {n n' x : X}
-    (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (a b : ℝ≥0) : radius (x ⊞₂ a • n ⊞₂ b • n') ^ 2 =
+    (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (a b : ℝ≥0) : radius (x ⊞₂ a • n ⊞₂ b • n') ^ 2 =
       radius x ^ 2 + 2 * (a - b) * conePairing x n + (a - b) ^ 2 * radius n ^ 2 := by
   obtain ⟨h1, h2, -⟩ := matrixIdentity_21 h
-  have hn' : IdealIndRenameBindData n n' n' := (matrixIdentitySmul (by rw [boxMidIdentityEq]; exact h)).symm
-  have e := IdealIndRenameBindData.matrixBound (valueEqZero_12 h a) (hx.stepCondition a) (hn'.stepCondition a)
-  have hxn : conePairing x n' = -conePairing x n := by unfold IdealIndRenameBindData at hx; linarith
+  have hn' : ConePairingsCancelAt n n' n' := (matrixIdentitySmul (by rw [boxMidIdentityEq]; exact h)).symm
+  have e := ConePairingsCancelAt.matrixBound (valueEqZero_12 h a) (hx.stepCondition a) (hn'.stepCondition a)
+  have hxn : conePairing x n' = -conePairing x n := by unfold ConePairingsCancelAt at hx; linarith
   rw [matrixIdentity_2, matrixIdentity n' n, h2, matrixIdentity n' x, hxn] at e
   rw [powEqMatrix, powEqMatrix, valuationIdentity_3, valuationIdentity_3, matrixIdentity_2, matrixIdentity_2, matrixIdentity _ n', e, h1]
   ring
@@ -24,7 +24,7 @@ variable {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmoduleSystem.{0} K}
 variable {N : Finset (OnePoint K)} {z y : OnePoint K → OneCoordFiltration M} {n n' : OneCoordFiltration M}
 
 omit [Infinite K] in
-theorem iffStepAddComm (h : L2Filtration.IsOpposite n n') {x : OneCoordFiltration M} : L2Filtration.PairingsCancelOnSteps n n' x ↔ IdealIndRenameBindData n n' x :=
+theorem iffStepAddComm (h : L2Filtration.IsOpposite n n') {x : OneCoordFiltration M} : L2Filtration.PairingsCancelOnSteps n n' x ↔ ConePairingsCancelAt n n' x :=
   h.iffStepAddComm
 omit [Infinite K] in
 theorem evalIffSmul_4 (h : L2Filtration.IsOpposite n n') : L2Filtration.IsOpposite n' n := h.symm
@@ -34,7 +34,7 @@ theorem matrixIdentity_468 (h : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N,
   have hp := h.iffStepAddComm.1 (onePointLab p N z s h hk)
   have h3 : ∑ v ∈ N, conePairing (z v) n + ∑ v ∈ N, conePairing (z v) n' = 0 := by
     rw [← Finset.sum_add_distrib]; exact Finset.sum_eq_zero fun v hvImpl => h.iffStepAddComm.1 (hk v hvImpl)
-  unfold IdealIndRenameBindData at hp; linarith [matrixBound_6 p N z s n, matrixBound_6 p N z s n']
+  unfold ConePairingsCancelAt at hp; linarith [matrixBound_6 p N z s n, matrixBound_6 p N z s n']
 
 theorem powEqMatrix_6 (h : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps n n' (z v))
     (a b : OnePoint K → ℝ≥0) (s) :
@@ -151,7 +151,7 @@ theorem powLeCard_4 (hM : M.mass = 1) {m : ℝ} (hy : OnePointTopNormConData N y
       rw [c.continuousContinuousEq, hyv v hvImpl hva]; rw [hyv v hvImpl hva, h0 v hvImpl v hvImpl]
       linarith [hparImpl (z v), hz0Impl v hvImpl]) s
   rw [rangeConditionOnePointEq p N _ (fun v => FiniteMassSubmoduleSystem.mapFiltration φ hφ (z v)) s fun v hvImpl => hc _
-      ((hy.topInProof a ha b hb hab).iffStepAddComm.2 (by simp [IdealIndRenameBindData, h0 v hvImpl a ha, h0 v hvImpl b hb])),
+      ((hy.topInProof a ha b hb hab).iffStepAddComm.2 (by simp [ConePairingsCancelAt, h0 v hvImpl a ha, h0 v hvImpl b hb])),
     appRangeCondition, coneIdentity_4, c.matrixIdentityEq_3, hy.norm a ha] at e
   exact (pow_le_pow_left₀ (valueNonneg _) (smulContLe p N _ s c s) 2).trans e.le
 

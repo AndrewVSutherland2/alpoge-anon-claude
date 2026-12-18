@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ClogOfRightLeOneClogMonoRightTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ClogOfRightLeOneClogMonoRightTheory
 
 theorem monotoneLePow (X : ℕ → ℝ) (hX : ∀ n, 1 ≤ X n) (hmono : Monotone X) :
     ∃ e : ℕ → ℕ, Monotone e ∧ ∀ n, X n ≤ 2 ^ e n ∧ (2 : ℝ) ^ e n ≤ 4 * X n := by
@@ -29,4 +29,4 @@ theorem monotoneLePow (X : ℕ → ℝ) (hX : ∀ n, 1 ≤ X n) (hmono : Monoton
       show (2 : ℝ) ^ Nat.clog 2 ⌈X n⌉₊ ≤ 4 * X n
       rw [this]; norm_num; linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ClogOfRightLeOneClogMonoRightTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ClogOfRightLeOneClogMonoRightTheory

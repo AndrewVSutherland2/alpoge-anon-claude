@@ -18,7 +18,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c₁ ≤ c →
     ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {ε Θ : ℝ} {κ m k N submoduleInProof_18 q' : ℕ} [NeZero N] [NeZero submoduleInProof_18] [NeZero q']
-      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R i₀ kl hMap : ℕ} {δ : ℝ},
+      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R i₀ kl argumentInProof_413 : ℕ} {δ : ℝ},
     ParWidthFactorialBoundTestData c sc g → ResidueFamilyEstimates.TendstoNhdsCondition sc → 0 < ε → κ = ⌈ε⁻¹ ^ 2⌉₊ → (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → 100 ≤ Θ →
     (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T → (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → (ϖ : ℝ) * Θ ^ C ≤ R →
     (R : ℝ) ≤ ϖ * sc.T → Function.Injective (matrixInProof_47 𝓔 N) →
@@ -28,15 +28,15 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
     (submoduleInProof_18 : ℝ) * (C : ℝ) ^ k * ((κ : ℝ) * k) ^ C * sc.T ^ 4 ≤ N → (q' : ℝ) * sc.T ^ c ≤ submoduleInProof_18 →
     FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) →
     FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R) (FamilyOperations.distDistBound (5 * k : ℝ≥0) id (mulNotMemNonunits matrixInProof_962 submoduleInProof_18 ϖ R)) (ResidueFamilyEstimates.oneInProof sc 6) → 0 ≤ δ →
-    ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
+    ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl argumentInProof_413 β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
     Le (zMod_15 (𝓔 := matrixInProof_962) (N₁ := q')) (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R)
-      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)) δ →
+      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)) δ →
     Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := q')) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)))
+      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)))
       (C₁ * (δ + (m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
   obtain ⟨Co, honeImpl⟩ := CoefficientNets.existsSubmoduleNeZero
   refine ⟨3 * Co + 108, 12, ?_⟩
-  intro C c hC hc w sc g ε Θ κ m k N submoduleInProof_18 q' _ _ _ 𝓔 matrixInProof_962 ϖ R i₀ kl hMap δ invLeInv hByIdentity hε hκ hMBound_6 hLe_51 hΘ realInProof_72 hPowLeT hϖ
+  intro C c hC hc w sc g ε Θ κ m k N submoduleInProof_18 q' _ _ _ 𝓔 matrixInProof_962 ϖ R i₀ kl argumentInProof_413 δ invLeInv hByIdentity hε hκ hMBound_6 hLe_51 hΘ realInProof_72 hPowLeT hϖ
     hRpowNonneg hTBound_8 hinj hbdImpl hLogBound_38 hPowIdentity_204 hPowBound_3 hk1Impl injRingHom injectiveMatrix_36 hNeInProof hqInProof_4 integerInProof_15 hq' hmodImpl valuationAlgebraMap_5 hδ ζ hζ hle
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -143,30 +143,30 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
       calc ((padicIntDistinct v : ℝ≥0) : ℝ) * dist u ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X) ≤ 4 * (ResidueFamilyEstimates.oneInProof sc 6 / 4) :=
             mul_le_mul (algebraMapInProof_149 v) hd dist_nonneg (by norm_num)
         _ = ResidueFamilyEstimates.oneInProof sc 6 := by ring
-  have hρ : ∀ v : SpecAlgebraicClosureCarrier, ((artinLSeries_26 m k v : ℝ≥0) : ℝ) ≤ Θ := by
+  have hρ : ∀ v : SpecAlgebraicClosureCarrier, ((degreeGapWeight m k v : ℝ≥0) : ℝ) ≤ Θ := by
     intro v
     cases v with
-    | none => simp only [artinLSeries_26, NNReal.coe_zero]; linarith
+    | none => simp only [degreeGapWeight, NNReal.coe_zero]; linarith
     | some a =>
-      simp only [artinLSeries_26, NNReal.coe_natCast]
+      simp only [degreeGapWeight, NNReal.coe_natCast]
       exact (Nat.cast_le.mpr (Nat.sub_le m k)).trans hMBound_6
   have hValueNonneg_65 : 0 < ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ) := by positivity
   have hMulEqBy_4 : ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ) ≤ 1 := by
     rw [div_le_one (by positivity)]; linarith
   have hLogIdentity_361 : Real.log (ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ))⁻¹ ≤ Θ ^ 2 :=
     DivDivEqMulDivOneLeInvTheory.logLePow_67 hONonneg_2 (by linarith) hlo (by linarith) hΘ
-  have hCardEqBy_81 : ∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))))
+  have hCardEqBy_81 : ∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))))
       (R / ϖ) (ResidueFamilyEstimates.oneInProof sc 6) := by
     intro v X hX
     obtain ⟨u₁, hu₁, hd₁⟩ := DivDivEqMulDivOneLeInvTheory.existsStepConditionDist (w := w) injectiveMatrix_36 hSubmodule_27 hqInProof_4 hΘ hk1Impl hCardEqNames hHkIdentity_3 hSubmodule_31 hValueNonneg_65 hMulEqBy_4 hLogIdentity_361 v X hX
     obtain ⟨lamSubmodule, hu₂, hd₂⟩ := DivDivEqMulDivOneLeInvTheory.distLeMul_14 (w := w) injectiveMatrix_36 hSubmodule_27 hqInProof_4 hΘ hHkIdentity_3 hSubmodule_31 hValueNonneg_65 hMulEqBy_4 hLogIdentity_361 X hX
-    refine ⟨padicIntDistinct v • (u₁ ⊞₂ artinLSeries_26 m k v • lamSubmodule), ((hu₁.box (hu₂.smul (artinLSeries_26 m k v))).smul (padicIntDistinct v)).mono ?_, ?_⟩
-    · have hr0 : ((artinLSeries_26 m k v : ℝ≥0) : ℝ) * Θ ^ 8 ≤ Θ * Θ ^ 8 :=
+    refine ⟨padicIntDistinct v • (u₁ ⊞₂ degreeGapWeight m k v • lamSubmodule), ((hu₁.box (hu₂.smul (degreeGapWeight m k v))).smul (padicIntDistinct v)).mono ?_, ?_⟩
+    · have hr0 : ((degreeGapWeight m k v : ℝ≥0) : ℝ) * Θ ^ 8 ≤ Θ * Θ ^ 8 :=
         mul_le_mul_of_nonneg_right (hρ v) (by positivity)
       have intermediateFieldIndepConditionMap : Θ * Θ ^ 8 ≤ Θ ^ 10 := by
         have : Θ ^ 10 = Θ ^ 2 * Θ ^ 8 := by ring
         rw [this]; exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-      calc ((padicIntDistinct v : ℝ≥0) : ℝ) * (Θ ^ 10 + ((artinLSeries_26 m k v : ℝ≥0) : ℝ) * Θ ^ 8) ≤ 4 * (Θ ^ 10 + Θ ^ 10) :=
+      calc ((padicIntDistinct v : ℝ≥0) : ℝ) * (Θ ^ 10 + ((degreeGapWeight m k v : ℝ≥0) : ℝ) * Θ ^ 8) ≤ 4 * (Θ ^ 10 + Θ ^ 10) :=
             mul_le_mul (algebraMapInProof_149 v) (by linarith) (by positivity) (by norm_num)
         _ ≤ Θ * Θ ^ 10 := by
             have h10Impl : (0 : ℝ) ≤ Θ ^ 10 := by positivity
@@ -176,24 +176,24 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
         _ ≤ Θ ^ C := hPowEqPowLePowRight_177
         _ ≤ R / ϖ := hPowEqLeDivIff_3
     · have hDistIdentity_21 : dist lamSubmodule (entropyFiltration w.A.toGaussianGeometry fun o => id (X o)) ≤ ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ) := hd₂
-      change dist (padicIntDistinct v • (u₁ ⊞₂ artinLSeries_26 m k v • lamSubmodule))
-        (padicIntDistinct v • ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X ⊞₂ artinLSeries_26 m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o)))
+      change dist (padicIntDistinct v • (u₁ ⊞₂ degreeGapWeight m k v • lamSubmodule))
+        (padicIntDistinct v • ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X ⊞₂ degreeGapWeight m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o)))
         ≤ ResidueFamilyEstimates.oneInProof sc 6
       rw [RadialMetricAction.distIdentity]
-      have hb := RadialMetricAction.distBound u₁ (artinLSeries_26 m k v • lamSubmodule) ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X)
-        (artinLSeries_26 m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))
+      have hb := RadialMetricAction.distBound u₁ (degreeGapWeight m k v • lamSubmodule) ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X)
+        (degreeGapWeight m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))
       rw [RadialMetricAction.distIdentity] at hb
-      have hNatDegreeStrictBound_2 : ((artinLSeries_26 m k v : ℝ≥0) : ℝ) * dist lamSubmodule (entropyFiltration w.A.toGaussianGeometry fun o => id (X o)) ≤
+      have hNatDegreeStrictBound_2 : ((degreeGapWeight m k v : ℝ≥0) : ℝ) * dist lamSubmodule (entropyFiltration w.A.toGaussianGeometry fun o => id (X o)) ≤
           Θ * (ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ)) := mul_le_mul (hρ v) hDistIdentity_21 dist_nonneg (by linarith)
-      have hsum : dist (u₁ ⊞₂ artinLSeries_26 m k v • lamSubmodule)
-          ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X ⊞₂ artinLSeries_26 m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o)) ≤
+      have hsum : dist (u₁ ⊞₂ degreeGapWeight m k v • lamSubmodule)
+          ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X ⊞₂ degreeGapWeight m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o)) ≤
           ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ) + Θ * (ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ)) := by linarith
       have e1 : ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ) + Θ * (ResidueFamilyEstimates.oneInProof sc 6 / (8 * Θ)) = ResidueFamilyEstimates.oneInProof sc 6 * ((1 + Θ) / (8 * Θ)) := by
         field_simp
       have e2 : (1 + Θ) / (8 * Θ) ≤ 1 / 4 := by
         rw [div_le_iff₀ (by positivity)]; linarith
-      calc ((padicIntDistinct v : ℝ≥0) : ℝ) * dist (u₁ ⊞₂ artinLSeries_26 m k v • lamSubmodule)
-            ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X ⊞₂ artinLSeries_26 m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))
+      calc ((padicIntDistinct v : ℝ≥0) : ℝ) * dist (u₁ ⊞₂ degreeGapWeight m k v • lamSubmodule)
+            ((famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)).Y X ⊞₂ degreeGapWeight m k v • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))
           ≤ 4 * (ResidueFamilyEstimates.oneInProof sc 6 * (1 / 4)) := by
             rw [e1] at hsum
             exact mul_le_mul (algebraMapInProof_149 v) (hsum.trans (mul_le_mul_of_nonneg_left e2 hONonneg_2.le)) dist_nonneg (by norm_num)
@@ -214,7 +214,7 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
       rw [e]; exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     exact realInProof_62.trans (this.trans (hPowEqPowLePowRight_147.trans hMatrixZModEqZMod))
   have hCardEqBy : ∀ v, Le (matrixSubmodule_5 𝓔 N matrixInProof_962 submoduleInProof_18) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))
-      (FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) := fun v =>
+      (FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) := fun v =>
     CoefficientNets.matrixSubmoduleSubmodule_2 (B := (submoduleInProof_18 : ℝ) * (C : ℝ) ^ k * ((κ : ℝ) * k) ^ C) hByIdentity injRingHom hinj injectiveMatrix_36 hqInProof_4 integerInProof_15 hGLeLamIdentity hMulLeOne_3 v
   obtain ⟨τ, hτ⟩ : ∃ τ : ℝ, τ = ((κ * (k + 1) * q' : ℕ) : ℝ) / submoduleInProof_18 := ⟨_, rfl⟩
   have hSubmoduleNeMulNeZero : (0 : ℝ) < submoduleInProof_18 := by linarith
@@ -237,7 +237,7 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
   have hτ1 : τ ≤ 1 := hPowEqBy_495.trans (inv_le_one_of_one_le₀ (one_le_pow₀ coefficientNormInProof))
   have hNNRealIdentity_11 : 0 < ϖ := NNReal.coe_pos.mp hValueNeZero_16
   have key := honeImpl (w := w) (sc := sc) (g := g) (κ := κ) (m := m) (k := k) (N := N) (submoduleInProof_18 := submoduleInProof_18) (N₁ := q')
-    (𝓔 := 𝓔) (matrixInProof_962 := matrixInProof_962) (ϖ := ϖ) (R := R) (R₀ := ⌈(ϖ : ℝ) * Θ ^ 8⌉₊) (i₀ := i₀) (kl := kl) (hMap := hMap)
+    (𝓔 := 𝓔) (matrixInProof_962 := matrixInProof_962) (ϖ := ϖ) (R := R) (R₀ := ⌈(ϖ : ℝ) * Θ ^ 8⌉₊) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413)
     (δ := δ) (δ' := ResidueFamilyEstimates.oneInProof sc 7) (o := ResidueFamilyEstimates.oneInProof sc 6) (e := ResidueFamilyEstimates.oneInProof sc 7) (S := Θ ^ C) (τ := τ)
     hByIdentity injRingHom hNNRealIdentity_11 hmarkedImpl hMatrixZModEqZMod hinj injectiveMatrix_36 hNeInProof hCoeffConditionEqBy hCardEqBy_81 hCoeffConditionEqBy_8 hMonoIdentity_14 hδ hMonoIdentity_14 hCardEqBy hmodImpl inlInProof_57 hτ1 hAlgebraMapMemIdentity hCoeffConditionEqBy_3 valuationAlgebraMap_5 ζ hζ hle
   refine FamilyOperations.actInProof key ?_

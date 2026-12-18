@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.ModelRedGradeData
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.ModelRedGradeData
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -173,4 +173,4 @@ theorem wittVectorIdentity_14 (hC : C.IsAdmissibleImpl) (hΦ : CoeffCondition_4 
   ⟨injectiveEqAlgebraMap C μ Φ, isAdmissibleInProof_12 hC hcoeff, coeffIdentityHcoeff hcoeff, ⟨hΦ, algHomMapAdjoinEq⟩, unfoldMatrixEq_7 hcoeff,
     singleIdentityHcoeff hcoeff, hcoeffMulZero hcoeff⟩
 
-end Arithmetic.MilnorWood.GenusImpl.ModelRedGradeData
+end Arithmetic.MilnorWood.PointedCurveNormalForms.ModelRedGradeData

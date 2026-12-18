@@ -27,7 +27,7 @@ theorem valuationIdentityNonneg_3 {A : ArithmeticGaussianGeometry} (c : Saturate
   have hfi : ∀ (v : Fin k) (ℓ : Nat.Primes),
       MeasureTheory.Integrable fun a => ZeroFreeHalfPlane.valuationIdentity ℓ (c.step a) (node v : ZMod ℓ) b :=
     fun v ℓ => ZeroFreeHalfPlane.integrableGtValuationIdentity ℓ c _ b
-  have rEqZero : ∀ (v : Fin k) (ℓ : Nat.Primes) (a : ℝ), 0 ≤ ZeroFreeHalfPlane.valuationIdentity ℓ (c.step a) (node v : ZMod ℓ) b :=
+  have argumentInProof_438 : ∀ (v : Fin k) (ℓ : Nat.Primes) (a : ℝ), 0 ≤ ZeroFreeHalfPlane.valuationIdentity ℓ (c.step a) (node v : ZMod ℓ) b :=
     fun v ℓ a => ZeroFreeHalfPlane.vAddIffValuation ℓ (c.deg a) _ b
   have hcomp : ∀ (v : Fin k) (ℓ : Nat.Primes) (i : ℕ), MeasureTheory.Integrable
       (fun θ : ℝ => ZeroFreeHalfPlane.valuationIdentity ℓ (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))) (node v : ZMod ℓ) b) := by
@@ -63,7 +63,7 @@ theorem valuationIdentityNonneg_3 {A : ArithmeticGaussianGeometry} (c : Saturate
       exact ⟨t, rfl⟩
     rw [← MeasureTheory.integral_biUnion_finset (iccImage intermediateFieldFrame b) (fun i _ => measurableSet_Ioc) ?_
       (fun i _ => (hfi v ℓ).integrableOn)]
-    · exact MeasureTheory.setIntegral_le_integral (hfi v ℓ) (Filter.Eventually.of_forall (rEqZero v ℓ))
+    · exact MeasureTheory.setIntegral_le_integral (hfi v ℓ) (Filter.Eventually.of_forall (argumentInProof_438 v ℓ))
     · intro i hi j hj hij
       obtain ⟨t1, rfl⟩ := hmem i (Finset.mem_coe.1 hi)
       obtain ⟨t2, rfl⟩ := hmem j (Finset.mem_coe.1 hj)

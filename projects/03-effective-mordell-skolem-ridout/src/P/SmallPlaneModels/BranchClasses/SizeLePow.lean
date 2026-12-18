@@ -11,7 +11,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData}
+variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData}
 include hG
 
 namespace CoreBranchComputableGtBranchData.SizePolyCentreClassesData
@@ -62,7 +62,7 @@ theorem sizeLePow_32 (η : s.ArithmeticCarrierCarrier) : ν.finsuppEqAdd.size (t
   | inl c =>
     simp only [CoreBranchComputableGtBranchData.inlDerivative]
     have hd := ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG (ht.sizeLePow_8 hG hs c)
-    exact hG.up (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG hd (hG.up (hs.model.powBoundInProof_39 hG) (by omega))) (by omega)
+    exact hG.up (ν.finsuppEqAdd.size_pow_le_iterate_succ hG hd (hG.up (hs.model.powBoundInProof_39 hG) (by omega))) (by omega)
   | inr v =>
     simp only [CoreBranchComputableGtBranchData.inlDerivative]
     have hvImpl := ν.sizeLePow_18 hG (hG.cardLePow_4 (hG.up hs.branch.values (show i ≤ i + 2 by omega)))
@@ -84,7 +84,7 @@ theorem fieldIdentity {sc : BranchCarrierCarrier s.σ.g → R} (hscImpl : ∀ c,
     refine hG.up (ν.finsuppEqAdd.mulLeMax hG hC ?_) (show i + 18 ≤ i + 20 by omega)
     rcases c with k | _ | _
     · have hw : k.1.1 ≤ G^[i + 10] b := hG.up (finsuppBound hG hs.model.genusImpl k.1) (by omega)
-      have hp := ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hG.up (ht.polynomialMvPolynomial_7 η) (show i ≤ i + 10 by omega)) hw
+      have hp := ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hG.up (ht.polynomialMvPolynomial_7 η) (show i ≤ i + 10 by omega)) hw
       exact hG.up (ν.finsuppEqAdd.mulLeMax hG (hG.up (ht.sizeLePow_9 hG hs _ _) (by omega)) hp) (by omega)
     · exact hG.up (ν.starRingEndEqPadicAlgCl.sizeLePow_4 hG (i := i)) (by omega)
     · exact hG.up (ht.sizeLePow_32 hG hs η) (by omega)

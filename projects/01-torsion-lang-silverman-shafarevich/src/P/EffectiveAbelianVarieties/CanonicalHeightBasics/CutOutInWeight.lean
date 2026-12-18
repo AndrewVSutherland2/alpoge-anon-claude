@@ -10,7 +10,7 @@ abbrev Q := AlgebraicClosure ℚ
 abbrev intermediateFieldAlgebraicNumbers_2 := IntermediateField ℚ Q
 abbrev AlgebraicNumbersAddMonoidEndData := AbsoluteValue Q ℝ
 def mapDomainEqDegree (k R : ℕ) : ℕ := (2 ^ ·)^[20 * k] (R + 65536)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {ι κ T D : Type}
 def ht [Finite ι] (x : ι → Q) : ℝ :=
   sSup {r | ∃ (F : intermediateFieldAlgebraicNumbers_2) (_ : NumberField F) (y : ι → F), x = (fun i => (y i : Q)) ∧ r = Height.logHeight y / finrank ℚ F}
@@ -86,7 +86,7 @@ omit [Fintype ι] in
 def CoreCondition (v : AlgebraicNumbersAddMonoidEndData) (x y : ι → Q) : Prop := ∀ i j, v (x i * y j - x j * y i) < dNotMemAdjoin v x * dNotMemAdjoin v y
 def subalgebraMvPolynomial (H : ℝ) (P : AlgebraicNumbersAddMonoidEndData → Prop) : Prop := ∃ N : ℕ, 0 < N ∧ Real.log N ≤ H ∧ ∀ v : AlgebraicNumbersAddMonoidEndData, IsNonarchimedean v → v N = 1 → P v
 def cardEqT {r : ℕ} (q : T → ℝ) (P : Fin r → T) : ℝ := (of fun i j => (q (P i + P j) - q (P i) - q (P j)) / 2).det
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def IsTranscendenceBasisSubringCondition (P : ∀ {ι T D : Type} [Fintype ι] [AddCommGroup T] [AddCommGroup D], intermediateFieldAlgebraicNumbers_2 → ℕ → ℕ → (T → ι → Q) → (D → ι → Q) → Prop) :
     Prop := ∀ (ι T D : Type) [Fintype ι] [AddCommGroup T] [AddCommGroup D] k R β (x : T → ι → Q) (ξ : D → ι → Q) τ,
   FiniteDimensionalCardInjAckData k R β x ξ τ → P k R β x ξ

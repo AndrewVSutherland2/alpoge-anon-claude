@@ -122,7 +122,7 @@ theorem cardBound_65 (ta : ToSubringRangeCondition H E) (la : ToSubringIntCondit
       (∀ i a, |H.wt a ⬝ᵥ m i| ≤ 1) ∧ (∃ s ∈ G H Λ E.W.toSubring, ∃ w, ProjectiveVarietiesCondition H w s ∧ ∀ v, w v ⬝ᵥ m 0 = v ⬝ᵥ μ) ∧
       ∃ g ∈ G H Λ (⊤ : Subring K), ∃ ν, (∀ i, |H.wt i ⬝ᵥ ν| ≤ ε) ∧ (∃ k ∈ G H (evalGt Λ (∑ i ∈ Finset.range ε, m i)) E.O.toSubring,
         ϱ = g.map E.ι * (H.finrankEqSubmodule ν E.v * k)) ∧ ∃ y : FlipCondition n K, g⁻¹ * (y * g).map E.σ ∈ G H Λ E.W.toSubring ∧
-        realInProof_38 * y.map E.ι * ϱ ∈ T H E.O.toSubring ∧ realInProof_38 * y.map E.ι * ϱ * logBound_4 H (sumIffAeval E m) = realInProof_38 * b.map E.ι * ϱ := by
+        realInProof_38 * y.map E.ι * ϱ ∈ T H E.O.toSubring ∧ realInProof_38 * y.map E.ι * ϱ * logBound_4 H (rootPowProd E m) = realInProof_38 * b.map E.ι * ϱ := by
   have σ := γ.d.hasFDerivAtIdentity
   have hBsInProof := (dotProductInProof E γ).d.toTwoFamGenSymData
   have finiteIndexInProof_23 := (equivFinInProof E γ).d.toTwoFamGenSymData
@@ -174,13 +174,13 @@ theorem cardBound_65 (ta : ToSubringRangeCondition H E) (la : ToSubringIntCondit
   have modelInProof : ∀ v, w v ⬝ᵥ ∑ i ∈ Finset.range ε, m i = v ⬝ᵥ ∑ i ∈ Finset.range ε, m i := fun v => by
     conv_lhs => rw [← toAdditiveInProof m prodEqMul]
     simp only [dotProduct_sum, m1]
-  obtain ⟨t, s1, s2, k₀, s3Impl, s4Impl, -⟩ := subgroupEquivEval E valuationSubringInProof_117 (w := w) (by
+  obtain ⟨t, s1, s2, k₀, s3Impl, s4Impl, -⟩ := exists_conj_diag_factorization E valuationSubringInProof_117 (w := w) (by
     rwa [r, Matrix.map_mul, MvPolynomialTotalDegreeCondition, mul_assoc, overEqLift (oneIdentity_15 E.ι continuousLinearMapInProof)] at hw) γ hν k1Impl hθ m1 prodEqMul maxLeMaxRightMap (fun i f => x2Impl _ modelInProof i f.2) hp
   obtain ⟨cardGt, synthInstanceCheckSynthOrder, valuationSubringMembership⟩ := mulIdentity_117 hBsInProof s1
   have univPiFinset : submoduleSubmonoidEnd H (evalGt Λ χ) E.W.toSubring E.ϖ (g⁻¹ * b * g * t⁻¹) 0 := add_neg_cancel (m 0) ▸ t1.mul (submoduleSubmonoidEnd.fderivIdentity hBsInProof (by
     have := ((submoduleSubmonoidEnd.G s4Impl).subalgebraGtMul (.finrankEqSubmodule (ϖ := E.ϖ) (m 0))).addZeroSubmoduleMatrix (.G (mulIdentity_117 hBsInProof s3Impl).1)
     rwa [mul_assoc _ (H.finrankEqSubmodule (-m 0) _), mulEqOne_24, mul_one, mul_assoc, (mulIdentity_117 hBsInProof s3Impl).2.1, mul_one] at this) synthInstanceCheckSynthOrder)
-  have f1 : θ⁻¹ * (g⁻¹ * b * g * t⁻¹).map E.ι * θ * logBound_4 H (sumIffAeval E m) = θ⁻¹ * g⁻¹.map E.ι * b.map E.ι * ϱ := by
+  have f1 : θ⁻¹ * (g⁻¹ * b * g * t⁻¹).map E.ι * θ * logBound_4 H (rootPowProd E m) = θ⁻¹ * g⁻¹.map E.ι * b.map E.ι * ϱ := by
     rw [pairIdentity, mul_assoc _ θ, ← mul_one (θ * _), ← hLinInProof, ← mul_assoc (θ * _), ← s2, ← mul_assoc, mul_assoc θ⁻¹, ← Matrix.map_mul,
       mul_assoc _ t⁻¹, valuationSubringMembership, mul_one]
   generalize g⁻¹ * b * g * t⁻¹ = y at univPiFinset f1
@@ -191,10 +191,10 @@ theorem cardBound_65 (ta : ToSubringRangeCondition H E) (la : ToSubringIntCondit
     refine ⟨_, mul_mem u1 (coeffIff.2 ⟨fun s => (∏ i ∈ Finset.range ε, (-E.ζ ^ i) ^ m i s)⁻¹, fun s => inv_mem (prod_mem fun i _ =>
       zpow_mem (show -E.ζ ^ i ∈ E.O.toSubring.toSubmonoid.units from ⟨E.O.toSubring.neg_mem (pow_mem (zModMemSubring E) i).1,
         E.O.toSubring.neg_mem (pow_mem (zModMemSubring E) i).2⟩) _), rfl⟩),
-      (IsUnit.of_mul_eq_one _ (logBoundEqOne (H := H) (sumIffAeval E m))).mul_right_cancel ?_⟩
+      (IsUnit.of_mul_eq_one _ (logBoundEqOne (H := H) (rootPowProd E m))).mul_right_cancel ?_⟩
     rw [f1, primrecGtUnpair, logBoundIdentity_2, logBoundIdentity_2, mul_assoc, mul_assoc, logBoundIdentity, logBoundIdentity]
     refine congrArg (u * logBound_4 H ·) (funext fun s => ?_)
-    simp only [Pi.mul_apply, sumIffAeval, zzImpl, ← neg_mul, mul_zpow, Finset.prod_mul_distrib, Pi.sub_apply, Finset.sum_apply]
+    simp only [Pi.mul_apply, rootPowProd, zzImpl, ← neg_mul, mul_zpow, Finset.prod_mul_distrib, Pi.sub_apply, Finset.sum_apply]
     rw [mul_left_comm (E.v ^ _), inv_mul_cancel_left, show ∏ i ∈ Finset.range ε, E.v ^ m i s = E.v ^ ∑ i ∈ Finset.range ε, m i s by
       induction Finset.range ε using Finset.cons_induction <;> simp [*, _root_.zpow_add], ← _root_.zpow_add, sub_add_cancel]
   obtain rfl : η = ∑ i ∈ Finset.range ε, m i := sub_eq_zero.1 (qEqZero_10 (Λ := evalGt Λ χ) σ (sub_zero (η - _) ▸ subMemAddSubgroup φ hMapMatrix

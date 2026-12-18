@@ -119,7 +119,7 @@ theorem finrankIdentity_7 (t : WittCoordinatePolynomials.elimInr dep → ℕ)
 theorem leRflSubmoduleLe (t : WittCoordinatePolynomials.elimInr dep → ℕ)
     {b b' : Submodule (intermediateFieldAlgebraicClosure S.p) (WittCoordinatePolynomials.DualSubmoduleDepCarrier S.p dep (intermediateFieldAlgebraicClosure S.p) S.P.N)} (h : b ≤ b') :
     S.subDep t b ≤ S.subDep t b' := by
-  exact singleIdentityIffScalarColumnImage.2 fun v hvImpl => singleIdentityIffScalarColumnImage.1 le_rfl v (Submodule.map_mono h hvImpl)
+  exact singleIdentityIffColumnImage.2 fun v hvImpl => singleIdentityIffColumnImage.1 le_rfl v (Submodule.map_mono h hvImpl)
 
 theorem distSubmoduleLe (z : ι → ℤ) (T : Finset ι) {θ θ' : ℝ} (h : θ ≤ θ') :
     S.submoduleDep_11 z T θ ≤ S.submoduleDep_11 z T θ' := by

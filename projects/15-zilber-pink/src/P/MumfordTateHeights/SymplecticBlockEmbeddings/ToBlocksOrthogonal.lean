@@ -173,13 +173,13 @@ theorem mulMemOfReal {χ χ' : (ι → ℤ) → ℂ} {J J' : Matrix ι ι ℝ} {
   have inrGt : ∀ (x y : Matrix ι ρ ℂ) (ν : Matrix ρ ρ ℂ), (xᵀ * (matrixInProof_8 Ω * (y * ν))).trace =
       ((comapIffValuation_3 x)ᵀ * (valuationLePow ρ (matrixInProof_8 Ω) * (matrixInProof_72 ι ν * comapIffValuation_3 y)) : Matrix Unit Unit ℂ) () () := fun x y ν => by
     rw [← mulEqMatrix_5, mulIdentity_131, traceIdentity_9]; rfl
-  have BinaryPolynomialImpl : (idealSpan_2 ℂ π)ᵀ * valuationLePow ρ (matrixInProof_8 Ω) = valuationLePow ρ (matrixInProof_8 Ω) * idealSpan_2 ℂ π := by
+  have argumentInProof_136 : (idealSpan_2 ℂ π)ᵀ * valuationLePow ρ (matrixInProof_8 Ω) = valuationLePow ρ (matrixInProof_8 Ω) * idealSpan_2 ℂ π := by
     have := congrArg (idealSpan_2 ℂ) p2
     rwa [idealSpanIdentity, idealSpanIdentity, show idealSpan_2 ℂ (valuationLePow ρ O) = valuationLePow ρ (idealSpan_2 ℂ O) from coeffIdentityMapZero (Rat.castHom ℂ) O, valuationSubringMembership_2] at this
   obtain ⟨κ, V⟩ := M.am.val
   obtain ⟨v₁, h₁, l₁⟩ := M.valGt D' V
   obtain ⟨π', b₀, matrixInProof_966, bbImpl, r1, r2, addBound, e, zMod_4, hb, ε, H⟩ := existsMatrixMatrix_3 D D' ⟨⟨_, _, D⟩, ⟨_, _, D'⟩, h₁, v₁, F, F'⟩ l₁
-    (fun _ _ => ofReal_im _) (fun _ _ => ofReal_im _) (idealSpanGt_4 π) (by rw [← idealSpanIdentity, p1]) BinaryPolynomialImpl (by
+    (fun _ _ => ofReal_im _) (fun _ _ => ofReal_im _) (idealSpanGt_4 π) (by rw [← idealSpanIdentity, p1]) argumentInProof_136 (by
       have a : idealSpan_2 ℂ π * (valuationLePow ρ (matrixInProof_12 J) * idealSpan_2 ℂ π) = valuationLePow ρ (matrixInProof_12 J) * idealSpan_2 ℂ π := by
         ext x y
         have := submoduleArgProdGt.1 ((submoduleIffMvPolynomial p1).1 (hJImpl _ (coeffMemF p1 y)))
@@ -190,12 +190,12 @@ theorem mulMemOfReal {χ χ' : (ι → ℤ) → ℂ} {J J' : Matrix ι ι ℝ} {
         simpa only [map_add, map_mul, matrixIdentity_500, matrixIdentity_55, matrixIdentity_463, matrixIdentity_449, map_zero, add_eq_zero_iff_eq_neg] using
           congrArg matrixInProof_12 (D.pow (ρ := ρ)).sp
       have c := congrArg (fun X => Xᵀ * valuationLePow ρ (matrixInProof_8 Ω)) a
-      simp only [transpose_mul, mul_assoc, BinaryPolynomialImpl, b] at c
+      simp only [transpose_mul, mul_assoc, argumentInProof_136, b] at c
       rw [← mul_assoc _ (valuationLePow ρ (matrixInProof_8 Ω)), b, neg_mul, mul_neg, mul_neg, neg_inj, mul_assoc, ← mul_assoc, ← mul_assoc _ (valuationLePow _ _),
-        BinaryPolynomialImpl, mul_assoc, mul_assoc, a, ← mul_assoc (idealSpan_2 ℂ π)ᵀ, BinaryPolynomialImpl, mul_assoc _ (idealSpan_2 ℂ π)] at c
+        argumentInProof_136, mul_assoc, mul_assoc, a, ← mul_assoc (idealSpan_2 ℂ π)ᵀ, argumentInProof_136, mul_assoc _ (idealSpan_2 ℂ π)] at c
       exact (can _ _ c).symm) (submoduleArgProdGt.1 ((submoduleIffMvPolynomial p1).1 hvImpl))
   replace H := fun q => H (μ q) (μs q) (can _ _ (by
-      rw [← mul_assoc, ← mul_assoc, ← BinaryPolynomialImpl, mul_assoc, mul_assoc, mul_zero]
+      rw [← mul_assoc, ← mul_assoc, ← argumentInProof_136, mul_assoc, mul_assoc, mul_zero]
       ext x y
       have := (μ2 (constantCoeffEqAdd _ _)).2 (rNeEval _ _ ▸ matrixInProof_17.1 (hB _ (coeffMemF p1 x) _ (coeffMemF p1 y))) q
       rw [traceIdentity_50 overSpec_2 (μ := idealMvPolynomial (μ q)) ((μs q).map _), mul_eq_zero_iff_left (by norm_num), inrGt] at this

@@ -9,7 +9,7 @@ open scoped NNReal Classical Matrix
 
 set_option linter.unusedVariables false
 
-section CMFieldPropertiesImpl
+section Auxiliary
 
 variable {L Ω F ι κ : Type} [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F] [Fintype ι] [Fintype κ]
 
@@ -27,7 +27,7 @@ def ValuationCondition (t : Ω) (Φ : Finset F) (s : ι → F) (σ : F) : Prop :
     ∀ i, M.v i σ = r * Finset.univ.sup fun e => M.v i (s e)
 
 variable (L) in
-def ackBound (t : Ω) (s' : κ → F) (s : ι → F) (σ : F) : ℝ := (evalGt Ω s σ).sum (fun P k => k * affineHeightImpl L s' t P) +
+def ackBound (t : Ω) (s' : κ → F) (s : ι → F) (σ : F) : ℝ := (evalGt Ω s σ).sum (fun P k => k * heightAt L s' t P) +
   arithmeticInProof_9 (fun b : FieldPointAbsoluteValueStrictData L t => sInfValuationSubring s 1 b.1) σ * (aMemB Ω s').asIdealEqP
 
 variable (Ω) in
@@ -66,10 +66,10 @@ def SubUnivCondition (t : Ω) (x : K) (T' T : Finset K) (r : ℝ) : Prop := ∀ 
     finrank Ω⟮C.y⟯ C.F * r = ackBound L t s' s σ
 
 variable (L) in
-def IsFormImpl (t : Ω) (x : K) (B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) : Prop :=
+def IsIntersectionPairing (t : Ω) (x : K) (B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) : Prop :=
   ∀ T' T : EvenAevalIdentityValuationData K, SubUnivCondition L t x T'.1 T.1 (B (Finsupp.single T' 1) (Finsupp.single T 1))
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 def ArithmeticInterCondition_5 (p : ∀ (L Ω F ι : Type) [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F] [Fintype ι],
     Ω → (ι → F) → Prop) : Prop :=
@@ -77,11 +77,11 @@ def ArithmeticInterCondition_5 (p : ∀ (L Ω F ι : Type) [Field L] [Field Ω] 
 
 def FamImpl : Prop := ArithmeticInterCondition_5 fun L Ω F ι _ _ _ _ _ _ t s => (∀ P : PlaceImpl Ω F, aMemB Ω s P = -low s P ∧
     (∀ i, P.oneLeFinrank (low s P) (s i)) ∧ (∃ i, s i ≠ 0 ∧ P.valuationIdentity (s i) = low s P) ∧ (∀ b : FieldPointAbsoluteValueStrictData L t, detLog s P b.1 ≠ 0) ∧
-    SubmoduleColIdentityCondition (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog s P b.1)) ∧ 0 ≤ affineHeightImpl L s t P) ∧ 0 ≤ (aMemB Ω s).asIdealEqP ∧
+    SubmoduleColIdentityCondition (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog s P b.1)) ∧ 0 ≤ heightAt L s t P) ∧ 0 ≤ (aMemB Ω s).asIdealEqP ∧
   (∀ l : ι → L, powMemSpan Ω s l ∈ pImpl Ω (aMemB Ω s)) ∧
   (∀ σ, σ ≠ 0 → (evalGt Ω s σ).asIdealEqP = (aMemB Ω s).asIdealEqP ∧ (σ ∈ pImpl Ω (aMemB Ω s) ↔ 0 ≤ evalGt Ω s σ)) ∧
   ∀ (κ : Type) [Fintype κ] (s' : κ → F), Set.range s' = Set.range s → aMemB Ω s' = aMemB Ω s ∧
-    affineHeightImpl L s' t = affineHeightImpl L s t ∧ (∀ n (b : Valuation Ω ℝ≥0), sInfValuationSubring s' n b = sInfValuationSubring s n b) ∧
+    heightAt L s' t = heightAt L s t ∧ (∀ n (b : Valuation Ω ℝ≥0), sInfValuationSubring s' n b = sInfValuationSubring s n b) ∧
     ∀ Φ, (ElimCondition_2 Φ s → ElimCondition_2 Φ s') ∧ ∀ σ, ValuationCondition L t Φ s σ → ValuationCondition L t Φ s' σ
 
 def ElimConditionEpsilonRangeCondition : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ X b S M => ∀ (ι : Type) [Fintype ι] (s : ι → F) Φ,
@@ -126,8 +126,8 @@ def SumAevalIffCondition : Prop := ElimConditionValuationCondition_2 fun L Ω F 
     (evalGt Ω s σ).sum (fun x k => k * (logLeNatAbs (b.1 (x.val (φ / x.aevalIff_4 ^ x.valuationIdentity φ))) - ∑ j, m j * logLeNatAbs (detLog (s' j) x b.1))) +
       logLeNatAbs (sInfValuationSubring s 1 b.1 σ) * ∑ j, m j * (aMemB Ω (s' j)).asIdealEqP
 
-def QuantitativeImpl : Prop := ElimConditionValuationCondition_2 fun L Ω F ι J _ _ _ _ _ _ _ κ _ t s σ s' m φ E c => SubmoduleColIdentityCondition (fun b => logLeNatAbs (b.1 (c b))) →
-  0 ≤ E ∧ E.sum (fun x k => k * affineHeightImpl L s t x) + eNNRealLeBall (fun b => logLeNatAbs (b.1 (c b))) * (aMemB Ω s).asIdealEqP ≤
+def DivisorHeightBound : Prop := ElimConditionValuationCondition_2 fun L Ω F ι J _ _ _ _ _ _ _ κ _ t s σ s' m φ E c => SubmoduleColIdentityCondition (fun b => logLeNatAbs (b.1 (c b))) →
+  0 ≤ E ∧ E.sum (fun x k => k * heightAt L s t x) + eNNRealLeBall (fun b => logLeNatAbs (b.1 (c b))) * (aMemB Ω s).asIdealEqP ≤
     ∑ j, m j * ackBound L t (s' j) s σ
 
 def IdealBirationalCondition : Prop := ∀ (L ι : Type) [Field L] [Infinite L] [Fintype ι] (Z : Finset (ι → L)), 0 ∉ Z →
@@ -145,7 +145,7 @@ def Indep : Prop := ArithmeticInterCondition_5 fun L Ω F ι _ _ _ _ _ _ t s => 
     (ValuationCondition L t Φ' s' σ' → ackBound L t s' s σ = ackBound L t s s' σ') ∧ (ValuationCondition L t Φ' s σ' → ackBound L t s' s σ = ackBound L t s' s σ')
 
 def PlaceIntegralIdentityCondition : Prop := ArithmeticInterCondition_5 fun L Ω F ι _ _ _ _ _ _ t s => ∀ (n : ℕ) (Y : Finset (PlaceImpl Ω F)),
-  integralIdentity_2 (fun b : FieldPointAbsoluteValueStrictData L t => sInfValuationSubring s n b.1) (pImpl Ω (n • aMemB Ω s)) ≤ n * ∑ y ∈ Y, affineHeightImpl L s t y +
+  integralIdentity_2 (fun b : FieldPointAbsoluteValueStrictData L t => sInfValuationSubring s n b.1) (pImpl Ω (n • aMemB Ω s)) ≤ n * ∑ y ∈ Y, heightAt L s t y +
     integralIdentity_2 (fun b : FieldPointAbsoluteValueStrictData L t => sInfValuationSubring s n b.1) (pImpl Ω (n • aMemB Ω s - ∑ y ∈ Y, Finsupp.single y 1))
 
 def ElimConditionValuationCondition : Prop := ArithmeticInterCondition_5 fun L Ω F ι _ _ _ _ _ _ t s => ∀ Φ σ, ElimCondition_2 Φ s → ValuationCondition L t Φ s σ → 0 < (aMemB Ω s).asIdealEqP →
@@ -157,7 +157,7 @@ def ValuationSubringCondition_13 : Prop := ∀ (F K : Type) [Field F] [Field K] 
 
 def SpaceAnalyticAtCondition : Prop := OffDiagCondition fun L Ω F _ _ _ _ _ t => ∀ (F' : Type) [Field F'] [Algebra Ω F'] [IrreducibleSubmoduleCondition Ω F']
   (j : F →ₐ[Ω] F') (y : F), Transcendental Ω y → ∃ d : ℕ, 0 < d ∧ finrank Ω⟮j y⟯ F' = d * finrank Ω⟮y⟯ F ∧
-    ∀ (ι : Type) [Fintype ι] (s : ι → F), s ≠ 0 → (∀ Q, ∃ P, affineHeightImpl L (j ∘ s) t Q = affineHeightImpl L s t P) ∧
+    ∀ (ι : Type) [Fintype ι] (s : ι → F), s ≠ 0 → (∀ Q, ∃ P, heightAt L (j ∘ s) t Q = heightAt L s t P) ∧
       ∀ (κ : Type) [Fintype κ] (s' : κ → F) σ, s' ≠ 0 → σ ≠ 0 →
         ackBound L t (j ∘ s') (j ∘ s) (j σ) = d * ackBound L t s' s σ
 
@@ -168,13 +168,13 @@ def SubTranscendentalCondition : Prop := ∀ (Ω K : Type) [Field Ω] [Field K] 
 
 def ArithmeticInterCondition_2 : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ T' T : EvenAevalIdentityValuationData K, ∃ r, SubUnivCondition L t x T'.1 T.1 r
 
-def EffectiveFormOverCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ D : IsPrimeTrdegCondition K, EffectiveFormImpl L Ω D → ∃ (n : ℕ) (m : EvenAevalIdentityValuationData K → ℤ) (φ : K),
+def EffectiveFormOverCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ D : IsPrimeTrdegCondition K, IsEffective L Ω D → ∃ (n : ℕ) (m : EvenAevalIdentityValuationData K → ℤ) (φ : K),
   0 < n ∧ (∀ T, (m T : ℚ) = n * D T) ∧ φ ≠ 0 ∧ ∀ V, Over L Ω V → ∀ a : D.support → K,
     (∀ T, a T ∈ T.1.1 ∧ a T ≠ 0 ∧ ∀ e ∈ T.1.1, e / a T ∈ V) → φ / ∏ T, a T ^ m T ∈ V
 
 def IsFormCondition (p : ∀ (L Ω K : Type) [Field L] [Field Ω] [Field K] [Algebra L Ω] [Algebra Ω K] (t : Ω) (x : K),
     (IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) → Prop) : Prop :=
-  ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ B, IsFormImpl L t x B → p L Ω K t x B
+  ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ B, IsIntersectionPairing L t x B → p L Ω K t x B
 
 def ArithmeticInterCondition_4 : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t x B => ∀ D D', B D D' = B D' D
 
@@ -182,7 +182,7 @@ def SubFinrankCondition_2 : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t x B =
   s ≠ 0 → finrank Ω⟮C.y⟯ C.F * B (ringHomBound K t) (idealInclusion (algebraMap C.F K ∘ s)) = (aMemB Ω s).asIdealEqP
 
 def SubAffineHeightCondition : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t x B => ∀ (C : Sub Ω x) (ι : Type) [Fintype ι] (s : ι → C.F),
-  s ≠ 0 → ∀ a : ℝ, (∀ P, a ≤ affineHeightImpl L s t P) → ∀ D, EffectiveFormImpl L Ω D → a * B (ringHomBound K t) D ≤ B (idealInclusion (algebraMap C.F K ∘ s)) D
+  s ≠ 0 → ∀ a : ℝ, (∀ P, a ≤ heightAt L s t P) → ∀ D, IsEffective L Ω D → a * B (ringHomBound K t) D ≤ B (idealInclusion (algebraMap C.F K ∘ s)) D
 
 def PrimeAlgebraicNumbersPadicAlgClMul : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t x B => FinEffectiveFormFinsuppBundleData L t x B
 
@@ -194,11 +194,11 @@ def ValuationConditionCondition_7 : Prop := SchemeBranchSmoothCurveIntegralData 
 def FamQuantitativeCondition_8 : Prop := SchemeBranchSmoothCurveIntegralData → PermEquivPermData
 def FamQuantitativeCondition_6 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → PermEquivPermData → ArithmeticInterCondition
 def FamQuantitativeCondition_7 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → FamImpl → ElimConditionEpsilonRangeCondition → ElimConditionUnivSupCondition → ArithmeticInterCondition → SumAevalIffCondition
-def FamQuantitativeCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → NumberFieldAbelianVarietyCondition → SumAevalIffCondition → QuantitativeImpl
+def FamQuantitativeCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → NumberFieldAbelianVarietyCondition → SumAevalIffCondition → DivisorHeightBound
 def FamQuantitativeCondition : Prop := IdealBirationalCondition
 def CharZeroIdealCondition : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → FamImpl → ElimConditionEpsilonRangeCondition → CharZeroIntermediateFieldCondition
 def FamQuantitativeCondition_9 : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → IdealBirationalCondition → CharZeroIntermediateFieldCondition → MatrixIsSymmHermiteHermiteData
-def FamQuantitativeCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → ArithmeticInterCondition_3 → NumberFieldAbelianVarietyCondition → QuantitativeImpl → IdealBirationalCondition → CharZeroIntermediateFieldCondition → Indep
+def FamQuantitativeCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → ArithmeticInterCondition_3 → NumberFieldAbelianVarietyCondition → DivisorHeightBound → IdealBirationalCondition → CharZeroIntermediateFieldCondition → Indep
 def FamIndepCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → ArithmeticInterCondition_3 → NumberFieldAbelianVarietyCondition → PlaceIntegralIdentityCondition
 def FamIndepCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → ArithmeticInterCondition_3 → NumberFieldAbelianVarietyCondition → CharZeroIntermediateFieldCondition → MatrixIsSymmHermiteHermiteData → Indep → PlaceIntegralIdentityCondition → ElimConditionValuationCondition
 def FamIndepCondition_5 : Prop := ValuationSubringCondition_13
@@ -208,7 +208,7 @@ def FamIndepCondition_6 : Prop := FamImpl → IdealBirationalCondition → CharZ
 def IndepFamCondition_2 : Prop := EffectiveFormOverCondition
 def IndepFamCondition : Prop := IdealBirationalCondition → CharZeroIntermediateFieldCondition → Indep → SubTranscendentalCondition → ArithmeticInterCondition_4
 def FamQuantitativeCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → FamImpl → IdealBirationalCondition → CharZeroIntermediateFieldCondition → SubFinrankCondition_2
-def FamQuantitativeCondition_5 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → FamImpl → QuantitativeImpl → IdealBirationalCondition → CharZeroIntermediateFieldCondition → ValuationSubringCondition_13 → SpaceAnalyticAtCondition → SubTranscendentalCondition → EffectiveFormOverCondition → ArithmeticInterCondition_4 →
+def FamQuantitativeCondition_5 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → FamImpl → DivisorHeightBound → IdealBirationalCondition → CharZeroIntermediateFieldCondition → ValuationSubringCondition_13 → SpaceAnalyticAtCondition → SubTranscendentalCondition → EffectiveFormOverCondition → ArithmeticInterCondition_4 →
   SubFinrankCondition_2 → SubAffineHeightCondition
 def FamCondition : Prop := SchemeBranchSmoothCurveIntegralData → FamImpl → NumberFieldAbelianVarietyCondition → IdealBirationalCondition → CharZeroIntermediateFieldCondition → ElimConditionValuationCondition → SubTranscendentalCondition → ArithmeticInterCondition_4 → SubFinrankCondition_2 → SubAffineHeightCondition → PrimeAlgebraicNumbersPadicAlgClMul
 

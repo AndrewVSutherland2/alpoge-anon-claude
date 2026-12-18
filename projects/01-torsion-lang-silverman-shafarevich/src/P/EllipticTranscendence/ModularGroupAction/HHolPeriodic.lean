@@ -79,7 +79,7 @@ theorem periodicOnePos : JInvariantUnlikelyIntersections.I.MaxSynthPendingDepthP
       exact Periodic.differentiableAt_cuspFunction_zero hh hp h_hol h_bd
     · have himImpl : 0 < (Periodic.invQParam 1 q).im := by
         rw [Periodic.im_invQParam]
-        have differentiableOnEqExp : Real.log ‖q‖ < 0 :=
+        have argumentInProof_397 : Real.log ‖q‖ < 0 :=
           Real.log_neg (norm_pos_iff.mpr hq0Impl) hq1Impl
         have hpi := Real.pi_pos
         have : -(1 : ℝ) / (2 * Real.pi) < 0 := by

@@ -7,7 +7,7 @@ import P.ClassFieldTheory.KummerIndexBounds.TendstoIdentity
 import P.ClassFieldTheory.KummerIndexBounds.SubgroupEqCard
 import P.ClassFieldTheory.KummerIndexBounds.EmbeddingOfIsRealIff
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -67,4 +67,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

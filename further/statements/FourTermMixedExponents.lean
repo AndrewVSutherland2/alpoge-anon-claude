@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 cᵢxᵢ^kᵢ sum to zero with no term and no sum of two terms vanishing (`IsNondegenerateZeroSum`), and with
 gcd(x₀, …, x₃) = 1, every term satisfies |cᵢxᵢ^kᵢ| ≤ (3|c₀c₁c₂c₃|)^(ack 13 29). The exponents may differ and may be 8;
 the terms are bounded, not the exponents. The hypotheses are explicit arguments of the internal theorem.
-Proved in the source as `Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le` (project 12). -/
+Proved in the source as `Arithmetic.FourTermHeightBounds.fourTermMixedExponents_natAbs_le` (project 12). -/
 
 namespace FourTermMixedExponents
 

@@ -190,12 +190,12 @@ theorem addEqSym (Z : MatrixLinearCoverActionData c u k)
     · obtain ⟨x, d, hx⟩ := (hToSubringIff _).1 hvImpl
       obtain ⟨x', hx'⟩ := ga.mem τ x
       obtain ⟨κ, infinitePlaceInProof, hκ⟩ := inlDistinct Z mor hσ hx'.symm
-      have statement_eq_proof_type : Z.cover a' = Z.cover x' := coverIdentity_6 Z (μ := σ d * κ) fun p => by
+      have argumentInProof_159 : Z.cover a' = Z.cover x' := coverIdentity_6 Z (μ := σ d * κ) fun p => by
         have := congrFun hx (.inl p)
         simp only [Sum.elim_inl, map_mul, hκ] at this
         rw [this]
         ring
-      obtain ⟨ν, -, hν⟩ := gen x a' (hx'.symm.trans statement_eq_proof_type.symm)
+      obtain ⟨ν, -, hν⟩ := gen x a' (hx'.symm.trans argumentInProof_159.symm)
       have one : σ d * ν = 1 := by
         obtain ⟨p, hp⟩ := inlNeZero_2 Z a'
         have := congrFun hx (.inl p)

@@ -60,7 +60,7 @@ theorem hkLeSelfPow : ArithmeticConditionCondition_11 := by
           (2 * (2 * κ + 1) - (3 * κ + 2)) →
       (X 1 * (X 0 + X 1)) ^ (2 * κ + 1) = h * q₁ + ℓ ^ (3 * κ + 2) * q₂ →
       ∀ V, V = grpOver p _ (PrimeFieldClosure p) (rename Sum.inl ℓ) ^ (3 * κ + 2) →
-      T ∈ (Submodule.span (PrimeFieldClosure p) {V} ⊔ submoduleInProof_15 p (PrimeFieldClosure p) (m + 1) k (placeCarrier p (PrimeFieldClosure p) r m) ⊔
+      T ∈ (Submodule.span (PrimeFieldClosure p) {V} ⊔ submoduleInProof_15 p (PrimeFieldClosure p) (m + 1) k (factorizationRelationPoint p (PrimeFieldClosure p) r m) ⊔
         submoduleInProof_89 p (PrimeFieldClosure p) r m D N κ k τ 1) * submoduleDep p _ (PrimeFieldClosure p) 1 k := by
     intro ℓ q₁ q₂ hℓ hq₁ hq₂ e V hV
     have hTe : T = mvPolynomialInProof_118 p (PrimeFieldClosure p) r m (grpOver p _ (PrimeFieldClosure p) h) * grpOver p _ (PrimeFieldClosure p) (rename Sum.inl q₁) +

@@ -59,7 +59,7 @@ theorem filterLeDist (hM : M.mass = 1) (hκ : κ ≠ 0) (hθ : |θ| ≤ 1) {ϱ :
   have hM' : totalRank (M.Sub Unit) = 1 := hM
   have e : dist (κ⁻¹ • c.z') n' = dist (κ⁻¹ • c.z) n := by
     refine L2Filtration.IsOpposite.distIdentity_11 (valueEqZero_12 c.topInProof _) h.topInProof ((h.topInProof.sEqStep _).2 ?_) fun a => ?_
-    · exact IdealIndRenameBindData.smul ((h.topInProof.sEqStep _).1 h.comapBoundZeroLeOneLe.2) _
+    · exact ConePairingsCancelAt.smul ((h.topInProof.sEqStep _).1 h.comapBoundZeroLeOneLe.2) _
     · exact (h.comapBound h.topInProof.constSmul a).smul _
   rw [e, and_self]
   have h₁ : dist c.z (((κ • n).shift θ).truncate R) ≤ 1 := by

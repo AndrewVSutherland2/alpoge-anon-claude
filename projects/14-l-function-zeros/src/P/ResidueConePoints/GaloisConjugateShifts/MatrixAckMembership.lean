@@ -14,7 +14,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.SliceRevTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -30,14 +30,14 @@ theorem measurableCondition_2 {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : Meas
   · simp [hz m hm']
 
 theorem qGt_2 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ}
-    {n : ℕ} (hS : 100 ≤ S) {q Q : ℕ} [NeZero q] (hqQ : q ≤ Q) (hbig : ContainsSpecialLinearImpl ω S n q)
-    (differentiableOnEqExp : (Fintype.card w.D : ℝ) * Real.log Q ≤ S) (σ : Type) [Fintype σ] [DecidableEq σ] :
+    {n : ℕ} (hS : 100 ≤ S) {q Q : ℕ} [NeZero q] (hqQ : q ≤ Q) (hbig : PrimePowersLe ω S n q)
+    (argumentInProof_397 : (Fintype.card w.D : ℝ) * Real.log Q ≤ S) (σ : Type) [Fintype σ] [DecidableEq σ] :
     w.MatrixPosCardBitsData ω S n (fun _ : σ => q) ∧ w.MatrixPosCardBitsData ω S n (fun _ : σ => Q) := by
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
   have hLeMulOfOneLeRightIdentity_2 : (q : ℝ) ≤ Q := by exact_mod_cast hqQ
   have hd : (0 : ℝ) ≤ Fintype.card w.D := Nat.cast_nonneg _
   have hS0 : (0 : ℝ) ≤ S := by linarith
-  have memComplSingletonIff : 4 * S ^ 20 ≤ S ^ 80 := by
+  have argumentInProof_436 : 4 * S ^ 20 ≤ S ^ 80 := by
     have h1 : (1 : ℝ) ≤ S ^ 60 := one_le_pow₀ (by linarith)
     have h2 : (4 : ℝ) ≤ S ^ 60 := by
       have : (100 : ℝ) ≤ S ^ 60 := le_trans hS (le_self_pow₀ (by linarith) (by norm_num))
@@ -49,11 +49,11 @@ theorem qGt_2 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMem
     have hb := hbig P hP
     have hSumMemRange : (0 : ℝ) ≤ (P : ℝ) ^ n := by positivity
     calc 4 * (P : ℝ) ^ n * S ^ 20 = (P : ℝ) ^ n * (4 * S ^ 20) := by ring
-      _ ≤ (P : ℝ) ^ n * S ^ 80 := mul_le_mul_of_nonneg_left memComplSingletonIff hSumMemRange
+      _ ≤ (P : ℝ) ^ n * S ^ 80 := mul_le_mul_of_nonneg_left argumentInProof_436 hSumMemRange
       _ ≤ q := by exact_mod_cast hb
   have hlq : (Fintype.card w.D : ℝ) * Real.log q ≤ S :=
-    le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log hq0Impl hLeMulOfOneLeRightIdentity_2) hd) differentiableOnEqExp
-  exact ⟨fun _ => ⟨hlq, hP⟩, fun _ => ⟨differentiableOnEqExp, fun P hP' => (hP P hP').trans hLeMulOfOneLeRightIdentity_2⟩⟩
+    le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log hq0Impl hLeMulOfOneLeRightIdentity_2) hd) argumentInProof_397
+  exact ⟨fun _ => ⟨hlq, hP⟩, fun _ => ⟨argumentInProof_397, fun P hP' => (hP P hP').trans hLeMulOfOneLeRightIdentity_2⟩⟩
 
 end ProdCongrSymmReflSymmTheory
 
@@ -66,17 +66,17 @@ theorem matrixAckMembership {w : PairMemDomUpperData L} {sc : UltrafilterTendsto
     (hcard : ((N * k * M * (r + 1) * 2 ^ g * Fintype.card (L ≃ₐ[ℚ] L) : ℕ) : ℝ) * 2 ^ (g + 1) ≤ S)
     (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ} (hIcoInclusion : AddMonoidAlgebraCondition sc.ω sc.n k f β₀ h η)
     {c₀ : ℝ≥0} (hc₀ : 0 < c₀) (hOneBound_55 : c₀ ≤ 1) (realInProof_145 : (c₀ : ℝ)⁻¹ ≤ S)
-    {q : ℕ} [NeZero q] [NeZero (q * ⌈S ^ 20⌉₊ ^ (2 * g))] (hbig : ContainsSpecialLinearImpl sc.ω S sc.n q)
-    (differentiableOnEqExp : (Fintype.card w.D : ℝ) * Real.log (q * ⌈S ^ 20⌉₊ ^ (2 * g)) ≤ S)
+    {q : ℕ} [NeZero q] [NeZero (q * ⌈S ^ 20⌉₊ ^ (2 * g))] (hbig : PrimePowersLe sc.ω S sc.n q)
+    (argumentInProof_397 : (Fintype.card w.D : ℝ) * Real.log (q * ⌈S ^ 20⌉₊ ^ (2 * g)) ≤ S)
     {B e : ℝ} (he₀ : 0 ≤ e) (he : (2 : ℝ) ^ g * (e + 3 * g / S) ≤ 1) (hB : B + g * S ^ 46 ≤ G)
     (hB' : (2 : ℝ) ^ g / (64 * k) * (B + g * S ^ 46) ≤ G) (τ : L ≃ₐ[ℚ] L)
     (hL : SubmoduleExpIdentityCondition w sc.ω S sc.n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-        c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
+        c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
       (fun _ => q * ⌈S ^ 20⌉₊ ^ (2 * g)) B e)
     {σ : Type} [Fintype σ] [DecidableEq σ] (hEquiv : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × Fin (2 ^ g) ≃ σ)
     {a : σ → (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (J : ∀ ν, w.MulSemiringActionCarrier sc q (a ν)) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hd : ∀ P ∈ sc.ω.S, ∑ i : σ × (L ≃ₐ[ℚ] L), ZeroFreeHalfPlane.Cone.finrankZMod (P : ℕ) sc.n
-        (slice (2 ^ g) (64 * k) (artinLSeries_7 (n := k) f h η r h (hEquiv.symm i.1).1.1
+        (slice (2 ^ g) (64 * k) (tiltedStepProfile (n := k) f h η r h (hEquiv.symm i.1).1.1
           (if i.2 = τ then (hEquiv.symm i.1).1.2 else Fin.rev (hEquiv.symm i.1).1.2)) (hEquiv.symm i.1).2)
         (a i.1 i.2) ≤ ρ ^ 2) :
     ∀ X : ∀ ν, MixedSampleSpace → expIdentity w.D q, IsUniformLocal (fun o ν => X ν o) →
@@ -144,7 +144,7 @@ theorem matrixAckMembership {w : PairMemDomUpperData L} {sc : UltrafilterTendsto
     le_mul_of_one_le_right (Nat.zero_le _) (Nat.one_le_pow _ _ (Nat.ceil_pos.2 (pow_pos hS0 20)))
   have hFinrankIdentity_3 : (Fintype.card w.D : ℝ) * Real.log ((q * ⌈S ^ 20⌉₊ ^ (2 * g) : ℕ) : ℝ) ≤ S := by
     push_cast
-    exact differentiableOnEqExp
+    exact argumentInProof_397
   have elimSym_2 := (ProdCongrSymmReflSymmTheory.qGt_2 (w := w) (ω := sc.ω) (n := sc.n) hSBound_3 hqQ hbig hFinrankIdentity_3
     (((Fin N × Fin k × Fin M) × Fin (r + 1)) × Fin (2 ^ g))).1
   have unitInProof_3 := (ProdCongrSymmReflSymmTheory.qGt_2 (w := w) (ω := sc.ω) (n := sc.n) hSBound_3 hqQ hbig hFinrankIdentity_3
@@ -169,9 +169,9 @@ theorem matrixAckMembership {w : PairMemDomUpperData L} {sc : UltrafilterTendsto
       le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log hq0Impl (by exact_mod_cast hqQ)) (Nat.cast_nonneg _)) hFinrankIdentity_3
     nlinarith
   let A : Nat.Primes → ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0 :=
-    fun _ ν => artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2)
+    fun _ ν => tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2)
   have hAst : ∀ P ∈ sc.ω.S, ∀ i, MeasurableCondition sc.n (A P i) ∧ ∀ m μ, (A P i m μ : ℝ) ≤ 51 * k :=
-    fun P hP i => MeasurableCeilMinLeMinLeftTheory.measurableCondition_49 w.fueterPolyaConjectureStatement hIcoInclusion hk hr hP i.1.1 _
+    fun P hP i => MeasurableCeilMinLeMinLeftTheory.measurableCondition_49 w.window_spec hIcoInclusion hk hr hP i.1.1 _
   have hASImpl : MeasurableConditionCardCondition sc.ω S sc.n A :=
     ⟨fun P hP => ⟨fun i => (hAst P hP i).1, fun i m μ => ((hAst P hP i).2 m μ).trans (by linarith)⟩,
       hCardIdentity_143, naturalInProof_40⟩

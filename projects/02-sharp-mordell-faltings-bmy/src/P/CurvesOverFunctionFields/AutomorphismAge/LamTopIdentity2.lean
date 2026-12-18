@@ -21,7 +21,7 @@ theorem lamTopIdentity_3 : ArithmeticConditionCondition_33 := by
   obtain ⟨i, P⟩ := β
   obtain ⟨hn, hd⟩ := mem_filter.1 hβ
   obtain ⟨φ, hφ⟩ := k4 1 i (by rw [← (k1Impl 1 ⟨i, P⟩).1, pow_one, hπ])
-  have hact : ∀ Q, G.π ⟨i, Q⟩ = ⟨i, arithmeticActionImpl φ Q⟩ := hφ.2.2
+  have hact : ∀ Q, G.π ⟨i, Q⟩ = ⟨i, mapPlace φ Q⟩ := hφ.2.2
   have inj : ∀ {A B : PlaceImpl L (S.K i)}, (⟨i, A⟩ : S.endInProof) = ⟨i, B⟩ → A = B := fun h => by simpa using h
   have hr := (hC L S G e ζ lam D _ hβ).1 1 φ 1 hπ hφ h2
   rw [((hA L _ (S.X _)).1 _).2, mul_one, one_mul] at hr
@@ -60,8 +60,8 @@ theorem lamTopIdentity_3 : ArithmeticConditionCondition_33 := by
     have a := hend Q q1Impl
     have c := cardIdentityNeZero Q (by omega)
     have b : G.π (G.π (G.π ⟨i, Q⟩)) = ⟨i, Q⟩ := by
-      have := Function.isPeriodicPt_minimalPeriod (arithmeticActionImpl φ) Q
-      rw [show Function.minimalPeriod (arithmeticActionImpl φ) Q = 3 from q2Impl] at this
+      have := Function.isPeriodicPt_minimalPeriod (mapPlace φ) Q
+      rw [show Function.minimalPeriod (mapPlace φ) Q = 3 from q2Impl] at this
       rw [hact, hact, hact]
       exact congrArg _ this
     generalize (⟨i, Q⟩ : S.endInProof) = γ at a b c

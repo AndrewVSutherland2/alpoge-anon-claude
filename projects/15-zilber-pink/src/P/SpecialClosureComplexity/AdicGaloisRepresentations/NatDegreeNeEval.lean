@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicRootDecompositions.RelativeInequalityAt
+import P.SpecialClosureComplexity.AdicRootDecompositions.StabilizerIndexBound
 import P.PureShimuraVarieties.AdelicGaloisAction.ExistsIso
 import P.SpecialClosureComplexity.HilbertFunctionBounds.ConstantZeroNumberField
 

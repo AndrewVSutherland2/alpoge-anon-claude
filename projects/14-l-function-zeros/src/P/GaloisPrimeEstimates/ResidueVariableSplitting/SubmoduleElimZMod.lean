@@ -34,10 +34,10 @@ theorem zModGt_43 {σ : Type} [Fintype σ] [DecidableEq σ] {q Ω v : σ → ℕ
   exact hX.comp (equivSubtypeEquivRightGt (f := fun α (x : ZMod (q α)) => (((x.val / Ω α : ℕ)) : ZMod (v α)))
     fun α => zModGt_13 (hq α))
 
-theorem submoduleBound_31 {q P : ℕ} [NeZero q] {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) {arithmeticRoth : MixedSampleSpace → ℤ}
-    (hW : ∀ ω, 0 ≤ arithmeticRoth ω ∧ arithmeticRoth ω < P) :
-    eventProbability (fun ω => submoduleInProof_2 P (lieLeNorm (mvPolynomialPolynomial_2 X arithmeticRoth)) ω ≠ submoduleInProof_2 P (lieLeNorm X) ω + (arithmeticRoth ω : ZMod P)) ≤ (P : ℝ) / q := by
-  have key : ∀ ω, ¬ (q < (X ω).val + P) → submoduleInProof_2 P (lieLeNorm (mvPolynomialPolynomial_2 X arithmeticRoth)) ω = submoduleInProof_2 P (lieLeNorm X) ω + (arithmeticRoth ω : ZMod P) := by
+theorem submoduleBound_31 {q P : ℕ} [NeZero q] {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) {argumentInProof_131 : MixedSampleSpace → ℤ}
+    (hW : ∀ ω, 0 ≤ argumentInProof_131 ω ∧ argumentInProof_131 ω < P) :
+    eventProbability (fun ω => submoduleInProof_2 P (lieLeNorm (mvPolynomialPolynomial_2 X argumentInProof_131)) ω ≠ submoduleInProof_2 P (lieLeNorm X) ω + (argumentInProof_131 ω : ZMod P)) ≤ (P : ℝ) / q := by
+  have key : ∀ ω, ¬ (q < (X ω).val + P) → submoduleInProof_2 P (lieLeNorm (mvPolynomialPolynomial_2 X argumentInProof_131)) ω = submoduleInProof_2 P (lieLeNorm X) ω + (argumentInProof_131 ω : ZMod P) := by
     intro ω hω
     obtain ⟨h0, h1⟩ := hW ω
     obtain ⟨w, hw⟩ := Int.eq_ofNat_of_zero_le h0
@@ -56,7 +56,7 @@ theorem submoduleBound_31 {q P : ℕ} [NeZero q] {X : MixedSampleSpace → ZMod 
         exact ⟨by omega, ZMod.val_lt c⟩) (fun a _ b _ h => ZMod.val_injective q h)
     rw [Nat.card_Ico] at h
     exact h.trans (by omega)
-  calc eventProbability (fun ω => submoduleInProof_2 P (lieLeNorm (mvPolynomialPolynomial_2 X arithmeticRoth)) ω ≠ submoduleInProof_2 P (lieLeNorm X) ω + (arithmeticRoth ω : ZMod P))
+  calc eventProbability (fun ω => submoduleInProof_2 P (lieLeNorm (mvPolynomialPolynomial_2 X argumentInProof_131)) ω ≠ submoduleInProof_2 P (lieLeNorm X) ω + (argumentInProof_131 ω : ZMod P))
       ≤ eventProbability (fun ω => q < (X ω).val + P) := AbsSubLeExpectEqSumDivCardTheory.measureRealMonoSubmoduleLe fun ω hω => by
         by_contra h
         exact hω (key ω h)
@@ -141,13 +141,13 @@ theorem submoduleInl {σ : Type} [Fintype σ] [DecidableEq σ] {q Ω v : σ → 
 theorem LocSubmoduleCondition.locLoc {σ : Type} [Fintype σ] {Γ Δ : σ → Type} {Z : ∀ α, MixedSampleSpace → Γ α} {Y : ∀ α, MixedSampleSpace → Δ α}
     (h : MutuallyIndependent Z) (hY : ∀ α, IsDeterminedBy (Y α) (Z α)) : MutuallyIndependent Y := by
   obtain ⟨g, I, hd, hI⟩ := h.pairwiseGtDisjoint
-  have hloc : ∀ α, Loc (Y α) := fun α => (h.1 α).rootSharpMordellConjecture (hY α)
+  have hloc : ∀ α, Loc (Y α) := fun α => (h.1 α).of_isDeterminedBy (hY α)
   have h1 : MutuallyIndependent fun α => moveVar g (Y α) := by
     refine keyInductionOn (I := I) (fun α => ?_) hd
     exact dependsOnInProof_3 (hI α) (fun ω ω' hω => hY α _ _ hω)
   refine ⟨hloc, fun c => ?_⟩
   have key := h1.2 c
-  have logHeightLeFinrank : Loc fun ω => ∀ α, Y α ω = c α := (Loc.productSubmodules hloc).comp (fun y : ∀ α, Δ α => ∀ α, y α = c α)
+  have logHeightLeFinrank : Loc fun ω => ∀ α, Y α ω = c α := (Loc.pi hloc).comp (fun y : ∀ α, Δ α => ∀ α, y α = c α)
   rw [show (fun ω => ∀ α, moveVar g (Y α) ω = c α) = moveVar g (fun ω => ∀ α, Y α ω = c α) from rfl,
     locIdentity_2 g logHeightLeFinrank] at key
   rw [key]

@@ -25,7 +25,7 @@ theorem existsEncArr {R : ℕ} {z : ℂ} (l : 2 ≤ R) (h : IsAlgebraicSubringCo
   memLiftsLiftsIffCoeffLifts Complex.ofRealHom ((starRingEndIdentity_3 z).symm.subst (motive := IsAlgebraicSubringCondition _) (subringCard_2 (subringCard_3 h (algebraMapIff_2 _ h) l)
     (subringMono (subringFderivIdentity (subringInProof_14 (by simpa using Int.ofNat_le.2 l) (by omega))) (xLePow_2 4 R)) (l.trans (xLePow_2 4 R))))
 theorem algebraicIndependentAlgebraic_2 : SubringContainsSpecialLinear_6 := ⟨rtImpl ℂ, rtImpl ℝ, fun R z g => by
-  have l : 2 ≤ R := by unfold ContainsSpecialLinearImpl at g; omega
+  have l : 2 ≤ R := by unfold IsLarge at g; omega
   have i : IsAlgebraicSubringCondition R Complex.I := mulEqY_2 l
   refine ⟨fun h => Fin.forall_fin_two.2 ⟨?_, ?_⟩, fun h => ?_⟩
   · have := existsEncArr l h

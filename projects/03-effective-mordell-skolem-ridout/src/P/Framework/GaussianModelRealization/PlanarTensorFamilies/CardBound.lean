@@ -1,14 +1,14 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules3
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.PlanarTensorFamily
 
 @[expose] public section
 
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd
-variable {a b : kroneckerMapTraceEnd}
+open WeightedLabelledTensor
+variable {a b : WeightedLabelledTensor}
 
 theorem polynomialGNonnegBound {V : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)]
     [∀ v, Fintype (Y v)] (F : Flat) (o : V) {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (y : V → EuclideanPlane)
@@ -71,7 +71,7 @@ theorem TotalDegreeTopCondition.lamNeZero (h : a.TotalDegreeTopCondition b) (h0 
   refine h0 (funext fun x => ?_)
   simpa [hb] using (hT x e le_rfl).symm
 
-theorem TotalDegreeTopCondition.zModBound (F : Flat) (h : a.TotalDegreeTopCondition b) (h0 : a.T ≠ 0) : a.zMod_7 F ≤ b.zMod_7 F := by
+theorem TotalDegreeTopCondition.zModBound (F : Flat) (h : a.TotalDegreeTopCondition b) (h0 : a.T ≠ 0) : a.flatValue F ≤ b.flatValue F := by
   classical
   have hb := TotalDegreeTopCondition.lamNeZero h h0
   obtain ⟨S, e, hT, hw⟩ := h
@@ -93,16 +93,16 @@ theorem TotalDegreeTopCondition.zModBound (F : Flat) (h : a.TotalDegreeTopCondit
       exact this)
     (pushNeZero h0 _) (pushNeZero hb _)
     (ws := fun o α => ∑ v with some (S.p v) = o, a.wt v (α v))
-    (wt := fun o β => ∑ v with some (S.p' v) = o, b.wt v (β v)) (c := b.finsuppStrictBound - a.finsuppStrictBound) fun ζ η hη hA => by
+    (wt := fun o β => ∑ v with some (S.p' v) = o, b.wt v (β v)) (c := b.weightOffset - a.weightOffset) fun ζ η hη hA => by
       have := hw (fun v => ζ (some (S.p v)) v) _ hη fun z => by
         have hz := hA (some z)
         rw [cardBoundIdentity_4 S hA, cardBoundEqElim_2] at hz
         exact hz
       rw [hSLeUniv, hSLeUniv]
-      unfold supportLeUniv at this
+      unfold totalWeight at this
       linarith
   rw [ha', hb'] at key
-  unfold zMod_7
+  unfold flatValue
   linarith
 
 theorem MatrixTranslateIsSymmPhaseCases.asIdealEqP (h : a.MatrixTranslateIsSymmPhaseCases b) : a.TotalDegreeTopCondition b := by
@@ -119,17 +119,17 @@ theorem ZXCondition.lamNeZero (h : a.ZXCondition b) (h0 : a.T ≠ 0) : b.T ≠ 0
   | refl => exact h0
   | tail _ h ih => exact TotalDegreeTopCondition.lamNeZero (MatrixTranslateIsSymmPhaseCases.asIdealEqP h) ih
 
-theorem ZXCondition.zModBound (F : Flat) (h : a.ZXCondition b) (h0 : a.T ≠ 0) : a.zMod_7 F ≤ b.zMod_7 F := by
+theorem ZXCondition.zModBound (F : Flat) (h : a.ZXCondition b) (h0 : a.T ≠ 0) : a.flatValue F ≤ b.flatValue F := by
   induction h with
   | refl => exact le_rfl
   | tail h₁ h ih => exact ih.trans (TotalDegreeTopCondition.zModBound F (MatrixTranslateIsSymmPhaseCases.asIdealEqP h) (ZXCondition.lamNeZero h₁ h0))
 
-theorem MatrixTranslateIsSymmPhaseCases.zModBound (F : Flat) (h : a.MatrixTranslateIsSymmPhaseCases b) (h0 : a.T ≠ 0) : a.zMod_7 F ≤ b.zMod_7 F := TotalDegreeTopCondition.zModBound F (MatrixTranslateIsSymmPhaseCases.asIdealEqP h) h0
+theorem MatrixTranslateIsSymmPhaseCases.zModBound (F : Flat) (h : a.MatrixTranslateIsSymmPhaseCases b) (h0 : a.T ≠ 0) : a.flatValue F ≤ b.flatValue F := TotalDegreeTopCondition.zModBound F (MatrixTranslateIsSymmPhaseCases.asIdealEqP h) h0
 
 theorem MatrixTranslateIsSymmPhaseCases.lamNeZero (h : a.MatrixTranslateIsSymmPhaseCases b) (h0 : a.T ≠ 0) : b.T ≠ 0 := TotalDegreeTopCondition.lamNeZero (MatrixTranslateIsSymmPhaseCases.asIdealEqP h) h0
 
 theorem MatrixTranslateIsSymmPhaseCases.eqvInProof_13 (S : ZModPlaceHpRecData Prop a.X b.X a.y b.y)
-    (hT : ∀ x x', b.T x' ≠ 0 → (∀ z, S.A z x x') → a.T x = b.T x' ∧ a.supportLeUniv x ≤ b.supportLeUniv x')
+    (hT : ∀ x x', b.T x' ≠ 0 → (∀ z, S.A z x x') → a.T x = b.T x' ∧ a.totalWeight x ≤ b.totalWeight x')
     (huniq : ∀ x x₁ x₂, b.T x₁ ≠ 0 → b.T x₂ ≠ 0 → (∀ z, S.A z x x₁) → (∀ z, S.A z x x₂) → x₁ = x₂)
     (hex : ∀ x, a.T x ≠ 0 → ∃ x', b.T x' ≠ 0 ∧ ∀ z, S.A z x x') : a.MatrixTranslateIsSymmPhaseCases b := by
   classical
@@ -148,9 +148,9 @@ theorem MatrixTranslateIsSymmPhaseCases.eqvInProof_13 (S : ZModPlaceHpRecData Pr
     exact (sum_eq_zero fun x' _ => not_not.1 fun h2 =>
       h ⟨x', (ite_ne_right_iff.1 h2).2, (ite_ne_right_iff.1 h2).1⟩).symm
 
-theorem MatrixTranslateIsSymmPhaseCases.locComapSubmodule (h : b.V → a.V) (hy : ∀ v, b.y v = a.y (h v)) (f : ∀ v, a.X v → ℚ)
+theorem MatrixTranslateIsSymmPhaseCases.of_pullback (h : b.V → a.V) (hy : ∀ v, b.y v = a.y (h v)) (f : ∀ v, a.X v → ℚ)
     (r : ∀ v, a.X (h v) → b.X v) (hT : ∀ z, a.T z = (∏ v, f v (z v)) * b.T fun v => r v (z (h v)))
-    (hw : ∀ z, a.T z ≠ 0 → a.supportLeUniv z ≤ b.supportLeUniv fun v => r v (z (h v))) : a.MatrixTranslateIsSymmPhaseCases b := by
+    (hw : ∀ z, a.T z ≠ 0 → a.totalWeight z ≤ b.totalWeight fun v => r v (z (h v))) : a.MatrixTranslateIsSymmPhaseCases b := by
   classical
   have hA (x : ∀ v, a.X v) (x' : ∀ v, b.X v) :
       ∏ u, (f u (x u) * if ∀ v, h v = u → x' v = r v (x (h v)) then 1 else 0) =
@@ -170,20 +170,20 @@ theorem MatrixTranslateIsSymmPhaseCases.locComapSubmodule (h : b.V → a.V) (hy 
 theorem MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (h : b.V → a.V) (hy : ∀ v, b.y v = a.y (h v)) (p : ∀ v, a.X v → Prop)
     (r : ∀ v, a.X (h v) → b.X v) (hT : ∀ z, (∀ v, p v (z v)) → a.T z = b.T fun v => r v (z (h v)))
     (h0 : ∀ z, a.T z ≠ 0 → ∀ v, p v (z v))
-    (hw : ∀ z, a.T z ≠ 0 → a.supportLeUniv z ≤ b.supportLeUniv fun v => r v (z (h v))) : a.MatrixTranslateIsSymmPhaseCases b := by
+    (hw : ∀ z, a.T z ≠ 0 → a.totalWeight z ≤ b.totalWeight fun v => r v (z (h v))) : a.MatrixTranslateIsSymmPhaseCases b := by
   classical
-  refine MatrixTranslateIsSymmPhaseCases.locComapSubmodule h hy (fun v x => if p v x then 1 else 0) r (fun z => ?_) hw
+  refine MatrixTranslateIsSymmPhaseCases.of_pullback h hy (fun v x => if p v x then 1 else 0) r (fun z => ?_) hw
   rw [Fintype.prod_boole]
   split_ifs with hz
   · rw [one_mul, hT z hz]
   · rw [zero_mul]
     exact not_not.1 fun hx => hz (h0 z hx)
 
-theorem inlIdentity_4 (a b : kroneckerMapTraceEnd) (z : ∀ v, (a.mul b).X v) :
-    (a.mul b).supportLeUniv z = a.supportLeUniv (fun v => z (.inl v)) + b.supportLeUniv fun v => z (.inr v) := by
-  have : (a.mul b).supportLeUniv z = ∑ v : a.V ⊕ b.V, (a.mul b).wt v (z v) + (a.finsuppStrictBound + b.finsuppStrictBound) := rfl
+theorem inlIdentity_4 (a b : WeightedLabelledTensor) (z : ∀ v, (a.mul b).X v) :
+    (a.mul b).totalWeight z = a.totalWeight (fun v => z (.inl v)) + b.totalWeight fun v => z (.inr v) := by
+  have : (a.mul b).totalWeight z = ∑ v : a.V ⊕ b.V, (a.mul b).wt v (z v) + (a.weightOffset + b.weightOffset) := rfl
   rw [this, Fintype.sum_sum_type]
-  simp only [supportLeUniv, mul]
+  simp only [totalWeight, mul]
   ring
 
 end ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory

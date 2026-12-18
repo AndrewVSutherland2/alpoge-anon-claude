@@ -16,7 +16,7 @@ private theorem matrixEqRel (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) (S 
   have cast : intMatrixCast A.F (Matrix.fromCols (1 : Matrix Unit Unit ℤ) (1 : Matrix Unit Unit ℤ)) =
       Matrix.fromCols 1 1 := by
     ext i (j | j) <;> simp
-  simp only [NumberFieldPrimesPlaceDegData.relGrpOver, cast, A.B.subInProof_17, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS]
+  simp only [NumberFieldPrimesPlaceDegData.relGrpOver, cast, A.B.subInProof_17, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS]
 
 private theorem relDistinct_15 (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) {S S' : A.M.Sub Unit} (hS : A.SubGenBotBotMemCases S)
     (hS' : A.SubGenBotBotMemCases S') : (A.B.pl q).T.rel (A.B.grpOver q (S ⊔ S')) (A.B.grpOver q S ⊔ A.B.grpOver q S') ≠ ∞ := by

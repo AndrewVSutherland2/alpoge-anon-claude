@@ -117,8 +117,8 @@ theorem lam (h : K.N = T.n) : ∃ l : μ.M, ∀ (z : Fin (T.n + 1) → T.R) (J :
   obtain ⟨a₀, -⟩ := ((fullCondition_2 T).2.2 m K.N).1 h (o.sec D.y₀)
   have c1 := (((fullCondition_2 T).2.2 m _).2 a₀).1
   obtain ⟨c, hc, -⟩ := prodEqZero.co _ a₀
-  obtain ⟨ν, hν⟩ := KInProof.ex μ (idealMembershipHMMem o (j := 1) T.hNeInProof_2.2)
-  have finsuppStrictBound := (isUnit_det_of_left_inverse (mulEqOne_69 c)).ne_zero
+  obtain ⟨ν, hν⟩ := KInProof.ex μ (idealMembershipHMMem o (j := 1) T.nu_ne_zero_and_weight_one.2)
+  have argumentInProof_399 := (isUnit_det_of_left_inverse (mulEqOne_69 c)).ne_zero
   refine ⟨ν * ψ (T.h * (of fun a j : Fin K.N => T.d (a.cast h) (a₀.t j)).det ^ T.k) /
     (of fun p j => μ.ξ (K.Bᵀ p) (c.t j)).det ^ T.k, fun z J t Z fromBlocksInProof z1Impl z0 submoduleExpIdentity_5 ht hj hZImpl hJImpl => ?_⟩
   have e1 : (of fun a b => T.d a (t b)).det = (of fun a j : Fin K.N => T.d (a.cast h) (a₀.t j)).det *
@@ -133,10 +133,10 @@ theorem lam (h : K.N = T.n) : ∃ l : μ.M, ∀ (z : Fin (T.n + 1) → T.R) (J :
     (by rw [ht, div_mul_cancel₀ _ ((map_ne_zero_iff _ injectiveInProof_4).2 z0)]) (hZImpl b.succ) (hZImpl 0)).symm
   have d := diagonalIdentity (z1Impl 0) (T.k * (T.n + 1))
   rw [mul_one] at d
-  have e3Impl := mvPolynomialEqEval prodEqZero (u := T.h * (of fun a b => T.d a (t b)).det ^ T.k) submoduleExpIdentity_5 (matrixInProof_483 d (j' := 1) T.hNeInProof_2.2)
+  have e3Impl := mvPolynomialEqEval prodEqZero (u := T.h * (of fun a b => T.d a (t b)).det ^ T.k) submoduleExpIdentity_5 (matrixInProof_483 d (j' := 1) T.nu_ne_zero_and_weight_one.2)
     (by rw [hj, subgroupInProof.integralIdentity, map_mul T.ι, map_pow T.ι]; ring) hJImpl ((KInProof.spanEqPow (F := z 0) (hZImpl 0) _).mulEqSubmodule hν)
   have hp : Z 0 ^ (T.k * (T.n + 1)) = (Z 0 ^ (K.N + 1)) ^ T.k := by rw [← h, pow_mul']
-  rw [← e3Impl, submoduleInProof_53, elimEqCard (fun p => μ.ξ (K.Bᵀ p)) Z _ logDetEqMax, e1, e2, hp, div_mul_eq_mul_div, eq_div_iff (pow_ne_zero _ finsuppStrictBound)]
+  rw [← e3Impl, submoduleInProof_53, elimEqCard (fun p => μ.ξ (K.Bᵀ p)) Z _ logDetEqMax, e1, e2, hp, div_mul_eq_mul_div, eq_div_iff (pow_ne_zero _ argumentInProof_399)]
   simp only [map_mul, map_pow, mul_pow]
   ring
 omit prodEqZero
@@ -157,12 +157,12 @@ theorem toSubmoduleLam (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCo
         funext fun _ => (congrArg (T.ev _) z0).trans (map_zero _)
       have j0Impl : m.J I = 0 := injectiveInProof_4 (by
         rw [e, z0, map_zero, zero_pow (Nat.mul_pos T.kpos T.n.succ_pos).ne', zero_mul])
-      have finsuppStrictBound : AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData (fun i => secMapMul o (m.z (I (i.cast (congrArg (· + 1) h))))) y = 0 :=
+      have argumentInProof_399 : AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData (fun i => secMapMul o (m.z (I (i.cast (congrArg (· + 1) h))))) y = 0 :=
         det_eq_zero_of_row_eq_zero 0 fun j => by
           refine Fin.cases (congrFun pairIdentity y) (fun p => ?_) j
           show fderiv ℂ (fun v => secMapMul o (m.z (I ((0 : Fin (K.N + 1)).cast (congrArg (· + 1) h)))) (K.pt v)) _ _ = 0
           rw [pairIdentity]; simp
-      rw [j0Impl, finsuppStrictBound, zero_pow T.kpos.ne', mul_zero, secMapMul, map_zero]
+      rw [j0Impl, argumentInProof_399, zero_pow T.kpos.ne', mul_zero, secMapMul, map_zero]
     have pts : ∀ g, GaloisActionOnPoints.SubsemiringDepSubringCondition D g → secMapMul o (m.J I) (matrixInProof_4 g *ᵥ c) =
         μ.val c l * AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData (fun i => secMapMul o (m.z (I (i.cast (congrArg (· + 1) h))))) (matrixInProof_4 g *ᵥ c) ^ T.k := fun g hg => by
       obtain ⟨g, rfl⟩ := (o.inj.2 g).2 (MBImpl.existsExistsImpMulIdentity hg.1)

@@ -5,7 +5,7 @@ namespace Arithmetic.EffectiveFormImpl
 open Parshin SectionsConesFramesSeparatesData
 
 theorem toLexIdentity : CramerGeneratesSolutionsGlobalData :=
-  ⟨evalEqPow, (FunctionFieldCurves.VariantsImpl.done FunctionFieldCurves.detGtFromBlocks).2.2.1, subgroupInProof_28.bGt evalEqPow, PluricanonicalDegree.haveIPrime, bGtSpanRange, bGtSubgroup⟩
+  ⟨evalEqPow, (FunctionFieldCurves.DifferentialDegreeFormula.done FunctionFieldCurves.detGtFromBlocks).2.2.1, subgroupInProof_28.bGt evalEqPow, PluricanonicalDegree.haveIPrime, bGtSpanRange, bGtSubgroup⟩
 
 theorem BirationalData.rootInProof_2 (h : BirationalData) (t : BallEtaleSizedIteratesData) (k : Scheme.CMFieldPropertiesCentreSmoothCurve) (w : SmoothCurve.PerfectFieldIsAlgebraicCondition)
     (s : ToLinearMapSmulEqZModAddRightData.ProjectiveVarietiesCondition_6) (f : NumberFieldSmoothCurveCondition_3) (v : SubElimCondition.CharZeroIntermediateFieldCondition_10) (p : LamNumberFieldCondition_2) (G : ℕ → ℕ) (c : Computable G) (r : submoduleValuationSubring_2 G) :

@@ -13,7 +13,7 @@ section
 variable {n : ℕ} {Lt : LieLattice n} {F : Type} [Field F] [CharZero F] {h : MatrixMvPolynomialCondition n F}
 theorem addIff_50 (n : ℕ) : PureShimuraBounds.Y.matrixInProof_7 (PureShimuraBounds.Y.subringInProof_5 n) (PureShimuraBounds.Y.mvPolynomialInProof_3 1) PureShimuraBounds.Y.subringInProof_5 fun (c : ℕ) => ∀ w : Fin n → ℤ, ∃ w' : Fin n → ℤ, (∀ a, |w' a| ≤ c) ∧ ∀ a b d, w a + w b = w d ↔ w' a + w' b = w' d :=
   ⟨8 ^ 4 ^ n, PureShimuraBounds.EvalMatrixSingleCondition.aevalIff_12 n⟩
-theorem iffMatrixSubring (n : ℕ) : PureShimuraBounds.Y.matrixInProof_7 (PureShimuraBounds.Y.subringInProof_5 n) (PureShimuraBounds.Y.mvPolynomialInProof_3 2) PureShimuraBounds.Y.subringInProof_5 fun (c : ℕ) => ∀ (Lt : LieLattice n) (F : Type) [Field F] [CharZero F] h, (isKillingDistinct Lt ℚ).det ≠ 0 → AevalCharZeroCondition Lt h → ∃ h', AevalCharZeroCondition Lt h' ∧
+theorem iffMatrixSubring (n : ℕ) : PureShimuraBounds.Y.matrixInProof_7 (PureShimuraBounds.Y.subringInProof_5 n) (PureShimuraBounds.Y.mvPolynomialInProof_3 2) PureShimuraBounds.Y.subringInProof_5 fun (c : ℕ) => ∀ (Lt : LieLattice n) (F : Type) [Field F] [CharZero F] h, (killingMatrix Lt ℚ).det ≠ 0 → AevalCharZeroCondition Lt h → ∃ h', AevalCharZeroCondition Lt h' ∧
     (∀ (i : ℤ) x, x ≠ 0 → ad Lt F h' *ᵥ x = (i : F) • x → |i| ≤ c) ∧ ∀ x, ad Lt F h *ᵥ x = 0 ↔ ad Lt F h' *ᵥ x = 0 := by
   obtain ⟨c, hc⟩ := addIff_50 n
   refine ⟨c, fun Lt F _ _ h u z => ?_⟩

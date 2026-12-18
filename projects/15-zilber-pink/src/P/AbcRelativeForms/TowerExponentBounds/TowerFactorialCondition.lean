@@ -1,5 +1,5 @@
-import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
-import P.AbcRelativeForms.EtaleCharts.AbcStatementTowerCondition
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
+import P.AbcRelativeForms.EtaleCharts.SharpInequalityOfSteps
 import P.AbcRelativeForms.TowerExponentBounds.ArithmeticRelativeFormCondition
 import P.AbcPolynomialMethod.AbcStatements.RelativeAt
 
@@ -41,7 +41,7 @@ def NumberFieldMatrixCondition_6 : Prop := ∀ (k : Type) [Field k] [NumberField
   LamAevalCondition 𝓛 c a → UnivDerivationCondition 𝓛 c a v → (∀ i, Bounded e (ξ i)) → (∀ i, a (𝓛.e i) ≠ 0) →
   ∃ (r : ℕ) (renameInProof_8 : IsAlgClosedCharZeroCondition_2 (Fin 𝓛.s) r) (c' : renameInProof_8.γ → k) (x : Fin 𝓛.s ⊕ Fin r → k) (V : _) (A : _)
     (f : {i // aeval a (ξ i) ≠ 0} → Fin 𝓛.s ⊕ Fin r), 0 < r ∧ 𝓛.s + r ≤ d + N + 1 ∧ renameInProof_8.s = 𝓛.s ∧ renameInProof_8.CardNatAbsCondition (2 * g + 1) ∧
-    heightImpl c' = heightImpl c ∧ RelativeInequalityAt renameInProof_8 c' x V A ∧ x ∘ .inl = a ∘ 𝓛.e ∧
+    heightImpl c' = heightImpl c ∧ EtalePointTangentFrames renameInProof_8 c' x V A ∧ x ∘ .inl = a ∘ 𝓛.e ∧
     (∀ i, x (f i) = aeval a (ξ i) ∧ ∀ j, V j (f i) = ∑ l, aeval a (pderiv l (ξ i)) * v j l) ∧
     ∀ l, ∃ P : MvPolynomial (Fin d) ℤ, Bounded e P ∧ x l = aeval a P
 
@@ -65,12 +65,12 @@ def valuationEqAlgebraMap (d n : ℕ) : ℕ → ℕ → ℕ
 def arithmeticRelativeForm_2 (d n : ℕ) : ℕ := 2 * valuationEqAlgebraMap d n d (d + n + 2)
 def arithmeticRelativeForm_3 (d n : ℕ) : ℕ := 2 ^ 2 ^ (fun L => factorialInProof_18 d n L + d + 3)^[d] (d + n + 2)
 
-def LiftCardConditionCondition : Prop := PrimeCharPCondition.CutOutInWeightImpl → NumberFieldCardCondition_2
-def LangCondition_7 : Prop := ∀ b G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases b G G' → LangImpl.NumberFieldPolynomialCondition G → CharZeroMvPolynomialCondition_4 b G → NumberFieldHeightCondition_2 b G'
+def LiftCardConditionCondition : Prop := PrimeCharPCondition.JacobianExchange → NumberFieldCardCondition_2
+def IsolatedZeroHeightOfRootHeight : Prop := ∀ b G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases b G G' → PairHeightBounds.NumberFieldPolynomialCondition G → CharZeroMvPolynomialCondition_4 b G → NumberFieldHeightCondition_2 b G'
 def ArithmeticRelativeFormCondition_6 : Prop := MvPolynomialAevalCondition_18 → ∀ b G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases b G G' → NumberFieldQuotOfSizeCondition G → CharZeroMvPolynomialCondition_4 b G →
   NumberFieldMatrixCondition_15 b G'
-def AbcRelativeFixedDegreeCondition_2 : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → ArithmeticRelativeFormCondition_2 → (∀ d, NumberFieldMatrixCondition_15 d (existsLogCard d 3)) → NumberFieldMatrixCondition_6 →
-  NumberFieldFinrankCondition_26 → NumberFieldMatrixCondition_3 → MvPolynomialEffectiveFormCondition → NumberFieldRelativeInequalityAt → NumberFieldFinrankCondition_24
+def CharpolyHypersurfaceOfSteps : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → ArithmeticRelativeFormCondition_2 → (∀ d, NumberFieldMatrixCondition_15 d (existsLogCard d 3)) → NumberFieldMatrixCondition_6 →
+  NumberFieldFinrankCondition_26 → NumberFieldMatrixCondition_3 → MvPolynomialEffectiveFormCondition → NumberFieldEtalePointTangentFrames → NumberFieldFinrankCondition_24
 def AbcRelativeFixedDegreeCondition : Prop := NumberFieldLogFinrankCondition → NumberFieldCardCondition_2 → (∀ d, NumberFieldHeightCondition_2 d (existsLogCard d 3)) → NumberFieldFinrankCondition_26 → NumberFieldFinrankCondition_24 →
   ∀ d n : ℕ, RelativeAt d n (arithmeticRelativeForm_2 d n) (arithmeticRelativeForm_3 d n)
 def TowerFactorialCondition : Prop := MonotoneConditionCondition → ∀ d n : ℕ,

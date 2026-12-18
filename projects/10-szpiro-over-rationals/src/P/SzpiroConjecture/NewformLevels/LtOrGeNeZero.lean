@@ -84,7 +84,7 @@ private lemma algebraMapDistinct_7 (logHeightLeNum : ModularFormMvPolynomialCond
     field_simp
   have matInProof_7 : (∑ α ∈ A.support, PowerSeries.C (c α) * ι (mono α Q)) * (ι finiteIndexInProof_54 * ι finiteIndexInProof_54) =
       ∑ β ∈ B.support, PowerSeries.C (d β) * ι (mono β Q) := by
-    refine HasSumCoeffCondition.isomorphicImpl one_pos ((hExpIdentity_60 _ c).mul one_pos (hgexp.mul one_pos hgexp)) ?_
+    refine HasSumCoeffCondition.unique one_pos ((hExpIdentity_60 _ c).mul one_pos (hgexp.mul one_pos hgexp)) ?_
     convert hExpIdentity_60 B.support d using 1
     funext τ
     rw [← heval B τ, ← hrel τ, heval A τ, hg2 τ, sq]

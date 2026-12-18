@@ -144,7 +144,7 @@ theorem heightLeFinrank_5 : SubIffHscalarCondition := by
   have totalDegreeIffEval : d ≤ n := detLeCard.trans (by exact_mod_cast (by linarith : (Module.finrank ℚ k : ℝ) ≤ n))
   set P := n ^ (A0Impl + 2 + (B + continuousGtFderiv)) with hP
   have instProperSpaceMatrix : n ^ 2 ≤ P := Nat.pow_le_pow_right (by omega) (by omega)
-  have BinaryPolynomialImpl : 2 * n ≤ P := by nlinarith
+  have argumentInProof_136 : 2 * n ≤ P := by nlinarith
   have AP : 2 * (A0Impl + 1) * (d ^ B * d ^ continuousGtFderiv) ≤ P := by
     rw [hP, pow_add n (A0Impl + 2), ← pow_add d]
     refine Nat.mul_le_mul ?_ (Nat.pow_le_pow_left totalDegreeIffEval _)
@@ -152,7 +152,7 @@ theorem heightLeFinrank_5 : SubIffHscalarCondition := by
     calc 2 * (A0Impl + 1) ≤ 2 ^ (A0Impl + 2) := by rw [pow_succ]; omega
       _ ≤ _ := Nat.pow_le_pow_left n2Impl _
   have IsPrimeMvPolynomialCondition : N ≤ 2 ^ P := by
-    refine le_trans ?_ (Nat.pow_le_pow_right (by norm_num) BinaryPolynomialImpl)
+    refine le_trans ?_ (Nat.pow_le_pow_right (by norm_num) argumentInProof_136)
     have a : (3 * N : ℝ) ≤ Real.exp n := by
       rw [← Real.log_le_iff_le_exp (by positivity)]; linarith
     have b : Real.exp n ≤ 4 ^ n := by

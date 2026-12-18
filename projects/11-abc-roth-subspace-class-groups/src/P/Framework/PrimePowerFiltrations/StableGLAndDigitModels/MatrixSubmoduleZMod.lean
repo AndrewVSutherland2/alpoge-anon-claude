@@ -21,7 +21,7 @@ def submoduleZModMatrix_2 (W : ResidueGaussianGeometry p) (j m m' : ℕ) : W.M.F
 def submoduleZModMatrix (j : ℕ) (θ : ℝ≥0) (u : W.M.F) (i : ℕ) : W.M.F := u ⊞₂ θ • submoduleZMod_24 W j (2 * i + 2) (2 * i + 3)
 def matrixSubmoduleZMod_2 (W : ResidueGaussianGeometry p) (j : ℕ) : W.M.F := truncEntropySum W (j + 1) (submoduleZMod_6 p j 0) ⊞₂ truncEntropySum W (j + 1) (submoduleZMod_6 p j 1)
 
-theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : GeneralPositionImpl (flatInProof p j a b) (submoduleZMod_60 p j a b) :=
+theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : IsUniformEncoding (flatInProof p j a b) (submoduleZMod_60 p j a b) :=
   (generalPositionSubmoduleZMod h).bijectiveGtSmoothCurve ((zMod_30 p (j + 1)).prodCongr (zMod_30 p (j + 1))).bijective
 theorem singleIdentityEqSubmoduleZMod (D : PrimeDigitModel W) (γ γ' : ℕ → ℝ → ℝ≥0) (a b : ℕ) : singleIdentity_2 (zMod_16 D γ) (zMod_16 D γ') (submoduleZMod_60 p j a b) =
     digitFiltration D (j + 1) γ (submoduleZMod_6 p j a) ⊞₂ digitFiltration D (j + 1) γ' (submoduleZMod_6 p j b) := by
@@ -39,7 +39,7 @@ theorem addGt_2 {Γ : Type} [Fintype Γ] [AddCommGroup Γ] {e e' : MixedSampleSp
 
 variable [W.IsDense] {d : ℕ} {Ξ hyInProof_2 : W.M.F}
 theorem SubmoduleMatrixCondition_3.submoduleZMod_91 (R : SubmoduleMatrixCondition_3 W j d Ξ hyInProof_2) {a b : ℕ} (ha : a < d) (hb : b < d) (hab : a ≠ b) :
-    L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (entropyFiltration W (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
+    L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (entropyFiltration W (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
   have u := (indepIff.1 (zModInjectiveIffBijective one_ne_zero 1 (generalPositionSubmoduleZMod (p := p) (j := j) hab).valuationIdentity_2)).1
   rw [← spanRangeIdentity_2 (D := D) u]
@@ -53,10 +53,10 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_35 (R : SubmoduleMatrixConditio
   R.zMod_3 D γ hγ _ (generalPositionSubmoduleZMod_2 a).valuationIdentity_2 fun _ _ _ _ e => congrFun e ⟨a, ha⟩
 
 theorem SubmoduleMatrixCondition_3.submoduleZModGt_11 (R : SubmoduleMatrixCondition_3 W j d Ξ hyInProof_2) (hp : 3 ≤ p) {a b : ℕ} (ha : a < d) (hb : b < d) (hab : a ≠ b) :
-    IsAsymptotic Ξ (entropyFiltration W fun ω => submoduleZMod_6 p j a ω + submoduleZMod_6 p j b ω) (entropyFiltration W (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
+    IsAsymptotic Ξ (entropyFiltration W fun ω => submoduleZMod_6 p j a ω + submoduleZMod_6 p j b ω) (entropyFiltration W (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
   have g := generalPositionSubmoduleZMod (p := p) (j := j) hab
   have on : ∀ {Z : MixedSampleSpace → ZMod (p ^ (j + 1))}, IsDeterminedBy Z (submoduleZMod_9 p j a b) → RenamingDisjointCondition (flatInProof p j a b) (entropyFiltration W Z) := fun f =>
-    g.renamingZIdentity ((submoduleMatrix_3 (g.valuationIdentity_2.1.rootSharpMordellConjecture f)).mono f)
+    g.renamingZIdentity ((submoduleMatrix_3 (g.valuationIdentity_2.1.of_isDeterminedBy f)).mono f)
   exact (R.two a ha b hb hab _ _ (on (dependsOnGt (submoduleZMod_9 p j a b) fun x => x.1 + x.2))
     (on (dependsOnGt (submoduleZMod_9 p j a b) fun x => (zMod_30 p _).symm (1 • zMod_30 p _ x.1 + 1 • zMod_30 p _ x.2)))).trans
     (matrixGtAdd_2 hp g.valuationIdentity_2)
@@ -79,14 +79,14 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
   replace hIndepIdentity_7 : Indep A' (submoduleZMod_9 p j 0 1) := hIndepIdentity_7.mono (fun _ _ e => e) fun _ _ e =>
     ((zMod_30 p (j + 1)).prodCongr (zMod_30 p (j + 1))).injective e
   have eA := entropyFiltration_pair_and_orthogonal_of_indep (W := W) (indepGt_5 powMemMem).2.2
-  have hComapEqHB : IsUniformLocal (pairVariables (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m)) (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m'))) := by
+  have hComapEqHB : IsUniformLocal (pairVariables (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m)) (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m'))) := by
     convert hNegNeZeroIdentity.comp (uniqueApplySymmApply ((zMod_30 p (j + 1)).symm.prodCongr (zMod_30 p (j + 1)).symm)) using 1
     funext ω
-    simp [natDegreeNeEval_2, submoduleZMod_60]
+    simp [digitwiseLinearCombination, submoduleZMod_60]
   have eB := entropyFiltration_pair_and_orthogonal_of_indep (W := W) (indepIff.1 hComapEqHB).2.2
-  have factorialBoundTransEq : entropyFiltration W A' = entropyFiltration W (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m)) ⊞₂ entropyFiltration W (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m')) := by
+  have factorialBoundTransEq : entropyFiltration W A' = entropyFiltration W (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m)) ⊞₂ entropyFiltration W (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m')) := by
     rw [← eB.1]
-    refine leAntisymmSetoidBoundEq (fun ω ω' e => ?_) fun ω ω' e => ?_ <;> simpa [A', natDegreeNeEval_2, submoduleZMod_60] using e
+    refine leAntisymmSetoidBoundEq (fun ω ω' e => ?_) fun ω ω' e => ?_ <;> simpa [A', digitwiseLinearCombination, submoduleZMod_60] using e
   have k₀ := R.submoduleZMod_91 (a := 0) (by omega) hd.1 (by omega)
   have k₁ := R.submoduleZMod_91 (a := 1) (by omega) hd.2 (by omega)
   have powEqMul : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (θ • entropyFiltration W A') := cone.smul θ _ (factorialBoundTransEq ▸ cone.box _ k₀ _ k₁)
@@ -100,7 +100,7 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
   have n₁ : IsAsymptotic Ξ (u ⊞₂ θ • entropyFiltration W A) (b ⊞₂ θ • entropyFiltration W A') := (matrixInProof_107 R.topInProof cardFactorial powEqMul nu (subfieldGe hTransformedPairCondition θ)).2 (by
     rw [matrixIdentity_2, matrixIdentity_2, matrixIdentity, matrixIdentity u, matrixEqZero_3 iA (matrixCondition powMemMem.1) (submoduleMatrix_3 powMemMem.1) hu,
       matrixEqZero_3 hIndepIdentity_7 (matrixCondition hNegNeZeroIdentity.1) (submoduleMatrix_3 hNegNeZeroIdentity.1) hb])
-  set B := FamElimInrDepNilData.cardLeMul (flatInProof p j 0 1 ∪ flatInProof p j m m')
+  set B := RenamedBlock.ofFinset (flatInProof p j 0 1 ∪ flatInProof p j m m')
   have specInProof : IsDeterminedBy A (pairVariables (submoduleZMod_9 p j 0 1) (submoduleZMod_9 p j m m')) := dependsOnGt (pairVariables _ _) fun x => x.1 + x.2
   have hFixIdentity : IsDeterminedBy A' (pairVariables (submoduleZMod_9 p j 0 1) (submoduleZMod_9 p j m m')) :=
     dependsOnGt (pairVariables _ _) fun x => Prod.map (zMod_30 p _) (zMod_30 p _) x.1 + Prod.map (zMod_30 p _) (zMod_30 p _) x.2
@@ -108,7 +108,7 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
   have rangeLeStar : B.subringInProof_3 b := subringInProof_29 g.is (hb.mono (submoduleInjective _ _))
   have smulVecMul : B.subringInProof_3 (entropyFiltration W A) := subringInProof_29 g.is ((submoduleMatrix_3 powMemMem.1).mono specInProof)
   have hSubringEqMono : B.subringInProof_3 (entropyFiltration W A') := subringInProof_29 g.is ((submoduleMatrix_3 hNegNeZeroIdentity.1).mono hFixIdentity)
-  have topEquivFin : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (B.existsCharZeroIsAlgClosed W) := by
+  have topEquivFin : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (B.smulNegCoordinateFiltration W) := by
     rw [oneSmulDisjointEq]
     exact R.neg _ (Finset.union_subset (rangeImageInclusion (by omega) (by omega)) (rangeImageInclusion hd.1 hd.2))
   have kt : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (B.top W) := by

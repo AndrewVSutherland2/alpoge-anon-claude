@@ -28,7 +28,7 @@ end Defs
 
 variable (G : ℕ → ℕ)
 
-def ValuationConditionNumberField : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → ∀ (F K : Type) [Field F] [NumberField F]
+def ValuationConditionNumberField : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → ∀ (F K : Type) [Field F] [NumberField F]
   [Field K] [Algebra F K] (P₀ : F[X][X]) (t₀ y₀ : K) (g : ℕ) (H : ℝ), IsCurveFunctionField F K →
   IsModel P₀ t₀ y₀ → DegreeLe P₀ g → height P₀ ≤ H →
     ∃ (t y : K) (P : F[X][X]) (e : ℕ), IsModel P t y ∧ P.Monic ∧ DegreeLe P (G^[3] g) ∧
@@ -38,7 +38,7 @@ def ValuationConditionNumberField : Prop := ∀ G : ℕ → ℕ, ValuationCondit
       ∀ f : K, IsIntegral (Algebra.adjoin F {t⁻¹}) f → ∃ (q : F[X]) (c : ℕ → F[X]), q.eval 0 ≠ 0 ∧
         aeval t⁻¹ q * f = ∑ j ∈ Finset.range P.natDegree, aeval t⁻¹ (c j) * (y / t ^ e) ^ j
 
-def ValuationConditionNumberField_5 : Prop := ValuationConditionJumpCondition → CharZeroTranscendentalCondition → NumberFieldIsIntegralCondition → ∀ G : ℕ → ℕ, ValuationCondition G →
+def ValuationConditionNumberField_5 : Prop := GrowthIterationLaws → CharZeroTranscendentalCondition → NumberFieldIsIntegralCondition → ∀ G : ℕ → ℕ, IsGrowthFunction G →
   SubmonoidConditionRepCondition G → ∀ (F K : Type) [Field F] [NumberField F] [Field K] [Algebra F K] (t y : K)
   (P : F[X][X]) (e g : ℕ) (H : ℝ), IsCurveFunctionField F K → IsModel P t y → P.Monic → DegreeLe P (G^[3] g) →
   height P ≤ G^[3] g * (1 + H) → e ≤ G^[3] g → 0 ≤ H →
@@ -88,7 +88,7 @@ def CharZeroDerivationCondition_39 : Prop := ∀ (F K : Type) [Field F] [CharZer
       ∑ j ∈ Finset.range P.natDegree, ∑ i ∈ Finset.range (2 * P.discr.natDegree),
         algebraMap F K (c j i) * aevalDerivative_2 D t r P.natDegree M (t ^ i * y ^ j / aeval t P.discr)
 
-def ValuationConditionNumberField_2 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → SubmonoidConditionRepCondition G → ∀ (F K : Type) [Field F]
+def ValuationConditionNumberField_2 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → SubmonoidConditionRepCondition G → ∀ (F K : Type) [Field F]
   [NumberField F] [Field K] [Algebra F K] (P : F[X][X]) (t y : K) (r : F[X]) (D : Derivation F K K)
   (g M : ℕ) (H : ℝ), IsModel P t y → D t = 1 → DegreeLe P g → height P ≤ H → 0 ≤ H →
   P.discr ≠ 0 → P.discr.natDegree ≤ g → r.natDegree ≤ g → M ≤ g →

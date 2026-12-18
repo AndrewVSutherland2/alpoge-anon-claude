@@ -10,7 +10,7 @@ public import P.LogMeasureWeights.LatticeResidueCounting.CardKey
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -258,4 +258,4 @@ theorem univFilter_22 (β : L ≃ₐ[ℚ] L) {P : Nat.Primes} {n H' : ℕ} (hIn 
 
 end PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

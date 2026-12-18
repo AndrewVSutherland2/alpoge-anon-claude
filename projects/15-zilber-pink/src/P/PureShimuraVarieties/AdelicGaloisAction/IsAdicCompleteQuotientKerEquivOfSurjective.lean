@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.SenTheory.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.SenTheory.MemOfForallFinsetExistsEqOn
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.UVal
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubalgebraDerivationCondition
 
@@ -87,9 +87,9 @@ theorem padDom (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditionCo
   obtain ⟨f, ringHomEqMatrix, finiteTypeEqSpec⟩ := id efImpl
   have := (Ideal.span_singleton_prime (irreducibleAssociated u).1.ne_zero).2 (irreducibleAssociated u).1.prime
   obtain ⟨π, hπ⟩ : ∃ π, π = Ideal.Quotient.mk (Ideal.span {(p : u.W)}) := ⟨_, rfl⟩
-  have hAlgebraMapNeZero_2 : ∀ a, π a = 0 ↔ (p : u.W) ∣ a := fun a => hπ ▸ Ideal.Quotient.eq_zero_iff_mem.trans Ideal.mem_span_singleton
+  have argumentInProof_406 : ∀ a, π a = 0 ↔ (p : u.W) ∣ a := fun a => hπ ▸ Ideal.Quotient.eq_zero_iff_mem.trans Ideal.mem_span_singleton
   have isUnitInProof_122 := map_surjective π (hπ ▸ Ideal.Quotient.mk_surjective)
-  have hVNotMem : ∀ a, PowerSeries.map π a = 0 ↔ C (p : u.W) ∣ a := fun a => PowerSeries.ext_iff.trans ((forall_congr' fun k => hAlgebraMapNeZero_2 _).trans coeffIff_32.symm)
+  have hVNotMem : ∀ a, PowerSeries.map π a = 0 ↔ C (p : u.W) ∣ a := fun a => PowerSeries.ext_iff.trans ((forall_congr' fun k => argumentInProof_406 _).trans coeffIff_32.symm)
   have p0 := (map_natCast ((PowerSeries.map π).comp C) p).symm.trans ((hVNotMem _).2 dvd_rfl)
   have := aleph0_lt_mk_iff.1 (aleph0_lt_continuum.trans_le (factorialBound (u.W ⧸ Ideal.span {(p : u.W)})))
   have := (CharP.charP_iff_prime_eq_zero u.v.hp.1).2 p0

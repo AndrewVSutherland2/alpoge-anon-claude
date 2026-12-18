@@ -53,14 +53,14 @@ theorem basisFinrank_2 : TypConditionCondition := by
   obtain ⟨k, β, factorialInProof_2, hFactorialClogIdentity, formHeightInProof_10, hCStrictBound⟩ := clogIdentity hR reduced n hValueNonneg_26 hMulEqHcomapEq
   set d := finrank ℚ F with hdd
   set l := cfInProof F with hl
-  have hAlgebraMapNeZero : 0 ≤ l := valueNonneg_48
+  have argumentInProof_405 : 0 ≤ l := valueNonneg_48
   set K : ℝ := (d : ℝ) ^ (Nat.clog 2 d + 3) with hLogIdentity_4
   set H : ℝ := max 1 (house (Δ : F)) with hH
   set G : ℝ := 32 * K * Real.exp l * H with hG
   have hd1Impl : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have hK : 1 ≤ K := one_le_pow₀ hd1Impl
   have expInProof_149 : 1 ≤ H := le_max_left _ _
-  have hE : 1 ≤ Real.exp l := Real.one_le_exp hAlgebraMapNeZero
+  have hE : 1 ≤ Real.exp l := Real.one_le_exp argumentInProof_405
   have hExpIdentity_93 : 1 ≤ K * Real.exp l * H :=
     one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hK hE) expInProof_149
   have hG1Impl : 1 ≤ G := by
@@ -146,7 +146,7 @@ theorem basisFinrank_2 : TypConditionCondition := by
       exact hByIdentity_511 o
     · rw [Function.extend_apply' _ _ _ h, Pi.zero_apply, valueEqZero_390]
       exact hx0
-  · have := cardLePow (d := d) hd hn hAlgebraMapNeZero expInProof_149 hLogBound_65
+  · have := cardLePow (d := d) hd hn argumentInProof_405 expInProof_149 hLogBound_65
     simpa [logFinrank_4] using this
   · intro y z hy hyz hxz
     have hpos : 0 ≤ Real.exp (z + logFinrank_5 F - x) := (Real.exp_pos _).le

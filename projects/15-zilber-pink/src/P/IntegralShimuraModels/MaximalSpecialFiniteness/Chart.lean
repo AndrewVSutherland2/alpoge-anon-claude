@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.HeckeFrobenius.hInlGt
 open Matrix MvPowerSeries PureShimura.GradedRingModels PureShimura.IntegralExpansions
 open PureShimura.GradedRingModels.subgroupInProof hiding X ext
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
 open Filter Topology Complex PureShimura.L
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {M p j : ℕ} {c y : MatrixMvPolynomialCondition D.n ℝ} {V : ValuationSubring ℂ} {ξ : MatrixMvPolynomialCondition D.n ℂ}
 
@@ -93,7 +93,7 @@ theorem aevalNeIdeal (rangeLeStar : N.NumberFieldSubmoduleCondition) (h : c ∈ 
   have o := Metric.mem_ball_self (x := (0 : ℂ)) one_pos
   have B := Metric.ball_mem_nhds (0 : ℂ) one_pos
   have r1 : (r : ℂ) ≠ 0 := ofReal_ne_zero.2 tendstoGtAtTop.ne'
-  have finsuppStrictBound : w 0 = c := (((auImpl D).2.2 _ h).2.2.2 _ c (chartDifferentiableAt ch auImpl h h) (k c h).2.1).1 _ (by
+  have argumentInProof_399 : w 0 = c := (((auImpl D).2.2 _ h).2.2.2 _ c (chartDifferentiableAt ch auImpl h h) (k c h).2.1).1 _ (by
     rw [c0.trans ((w2Impl 0 o).trans (by simp)).symm]; exact (k _ (w1Impl 0 o)).2.1)
   have s : ∀ t : ℂ, HasDerivAt (fun t : ℂ => (t * r) • ξ) ((r : ℂ) • ξ) t := fun t => (hasDerivAt_mul_const (r : ℂ)).smul_const ξ
   have q : ∀ t ∈ Metric.ball (0 : ℂ) 1, D.co D.y₀ (w t) = Ψ ((t * r) • ξ) := fun t u => (b t u).1.2 _ (w1Impl t u) (w2Impl t u)
@@ -101,11 +101,11 @@ theorem aevalNeIdeal (rangeLeStar : N.NumberFieldSubmoduleCondition) (h : c ∈ 
     simpa using ((b 0 o).1.1.hasFDerivAt.comp_hasDerivAt 0 (s 0)).congr_of_eventuallyEq (mem_of_superset B q)
   refine ⟨fun t => smul_ne_zero r1 z ?_, r, w, r1, ⟨differentiableOn_pi.1 fun t u =>
     (((b t u).1.1.comp t (s t).differentiableAt).differentiableWithinAt).congr q (q t u), w1Impl, 1 / 2, by norm_num, fun t =>
-    smul_ne_zero (mul_ne_zero (by norm_num) r1) z ((w2Impl (1 / 2) (by norm_num)).symm.trans (by rw [t, finsuppStrictBound, c0]))⟩, finsuppStrictBound, w2Impl, d⟩
-  rw [← finsuppStrictBound] at a'
+    smul_ne_zero (mul_ne_zero (by norm_num) r1) z ((w2Impl (1 / 2) (by norm_num)).symm.trans (by rw [t, argumentInProof_399, c0]))⟩, argumentInProof_399, w2Impl, d⟩
+  rw [← argumentInProof_399] at a'
   refine ((s 0).unique ((a'.self_of_nhds.1.hasFDerivAt.comp_hasDerivAt 0 d).congr_of_eventuallyEq ?_)).trans (by simp [t])
   filter_upwards [d.continuousAt.tendsto.eventually a', B] with t u v
-  exact (w2Impl t v).symm.trans (finsuppStrictBound ▸ u.2 _ (w1Impl t v) rfl)
+  exact (w2Impl t v).symm.trans (argumentInProof_399 ▸ u.2 _ (w1Impl t v) rfl)
 
 theorem canSecGt (rangeLeStar : N.NumberFieldSubmoduleCondition) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (submoduleFiniteDimensional : MBImpl.AlgSubfieldCondition) (u0 : U0Impl) : ContainsSpecialLinearSecCondition := by
   intro D C M T o m M0 M3Impl is c 𝔱 factorialBoundIdentity a k J u
@@ -127,11 +127,11 @@ theorem canSecGt (rangeLeStar : N.NumberFieldSubmoduleCondition) (addBound_3 : F
       ((d ∘ₗ (D.pm c).mulVecLin).restrictScalars ℝ ∘ₗ ofRealAm.toLinearMap.compLeft _)) fun U k x b => show d (D.pm c *ᵥ comapIdentity x) ∈ W by
     by_cases z : D.pm c *ᵥ comapIdentity x = 0
     · rw [z, map_zero]; exact zero_mem _
-    obtain ⟨-, r, w, tendstoGtAtTop, a, finsuppStrictBound, e, e'⟩ := hΛ _ (pp _) z
+    obtain ⟨-, r, w, tendstoGtAtTop, a, argumentInProof_399, e, e'⟩ := hΛ _ (pp _) z
     have s : ∀ x ∈ submoduleInProof_2 U, comapIdentity x ∈ integralBound U := fun x m => toCMemIntegralBound.2 fun φ => toRMemSubmodule.1 m (φ.comp (ofRealAm.toLinearMap.restrictScalars ℚ))
     have n := wMembership k.1.1.2.2
-    refine (W.smul_mem_iff tendstoGtAtTop).1 (uniformPointsIffValuationSubring U k _ (.inr ⟨w, a, finsuppStrictBound, fun t v => ((addBound_3 D U c k.1.1).2.2.2.2.2.1 _ (a.2.1 t v)).2
-      (e t v ▸ Submodule.smul_mem _ _ ⟨?_, _, rfl⟩), funext fun b => (hd w r _ a finsuppStrictBound e' b).deriv.symm⟩))
+    refine (W.smul_mem_iff tendstoGtAtTop).1 (uniformPointsIffValuationSubring U k _ (.inr ⟨w, a, argumentInProof_399, fun t v => ((addBound_3 D U c k.1.1).2.2.2.2.2.1 _ (a.2.1 t v)).2
+      (e t v ▸ Submodule.smul_mem _ _ ⟨?_, _, rfl⟩), funext fun b => (hd w r _ a argumentInProof_399 e' b).deriv.symm⟩))
     simp only [Dt.pm, Dt.ofRealIdentity_2, sq, smul_mulVec, sub_mulVec, ← mulVec_mulVec, comapIdentityEqOfRealHom, ← comapIdentityEqOfReal]
     exact Submodule.smul_mem _ _ (sub_mem (Submodule.smul_mem _ _ (s _ (n _ b))) (s _ (n _ (n _ b))))) ⟨x, rfl⟩
   have oneLtValuation : ∀ y ∈ D.X, D.SubSubmoduleCondition ⊤ y := fun y h => ⟨h, fun _ _ _ _ => trivial, fun _ _ => yMemSubmodule⟩

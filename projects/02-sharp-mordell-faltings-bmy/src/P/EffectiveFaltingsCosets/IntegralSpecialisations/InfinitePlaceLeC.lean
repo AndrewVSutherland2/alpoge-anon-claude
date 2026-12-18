@@ -36,7 +36,7 @@ private theorem oneIdentity_56 {F : Type} [Field F] [NumberField F] {ι : Type} 
   by_contra hNeInProof
   exact hw ((Set.Finite.mem_toFinset _).2 (Set.mem_biUnion hi hNeInProof))
 
-theorem infinitePlaceLeC {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) {F : Type} [Field F] [NumberField F] {κ : Type}
+theorem infinitePlaceLeC {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) {F : Type} [Field F] [NumberField F] {κ : Type}
     [Fintype κ] (t : κ → F) (g m d N A : ℕ) (n : Fin N → ℕ)
     (ht : ∀ q, ∃ μ : MvPolynomial Unit ℤ, μ ≠ 0 ∧ Bounded g μ ∧ aeval (fun _ => t q) μ = 0)
     (hm : 2 ≤ m) (hκ : Fintype.card κ ≤ m) (hg : g ≤ m) (hd : d ≤ m) (hN : N ≤ m) (hn : ∀ j, 0 < n j ∧ n j ≤ m)

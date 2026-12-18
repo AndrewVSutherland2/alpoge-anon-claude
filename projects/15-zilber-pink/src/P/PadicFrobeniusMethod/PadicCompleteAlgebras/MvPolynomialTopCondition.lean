@@ -64,7 +64,7 @@ theorem matrixInProof_621 (w : SubringCountableCondition) (zMod_11 : NontrivialI
     ((k₀ _ l1).2 _ l₀ B φ _ _ pb l f1))) (cm _ _ _ I.ok.1 B _ _ _ _ _ _ _ amInProof (fun i => flatInProof_2 (nonsingInvMulMulNonsingInv u (i3Impl _)) (F.fl _ _ _)) continuousLinearMapInProof
       (gInProof (mulNonsingInvCancelRightMulAssoc u g2) (padicIntIffAlgebraMap (valuationSubringInProof_3 w _) zMod_11 totalDegreeIffEval fun _ _ o => o.1)) φ z _ _ pb l g0Impl ((k₁ _ l2Impl).2 _ l₁ B φ _ _ pb l f2))
   rwa [Matrix.map_mul, mul_nonsing_inv_cancel_right _ _ (isUnitDet u')] at this)
-def MvPolynomialTopCondition_136 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 8)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, SubmoduleSystem D p β → Over a b η g β → EtaleIdealCondition p η
+def MvPolynomialTopCondition_136 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 8)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, PIntegralAutomorphism D p β → Over a b η g β → EtaleIdealCondition p η
 theorem zMod_163 (nb : MvPolynomialTopCondition_19) (sp : MvPolynomialTopCondition_55) : MvPolynomialTopCondition_136 := PureShimura.PadicFrobenius.SubgroupTopCondition.up ( mvPolynomialDepGt nb <| mvPolynomialDepGt sp <| mvPolynomialTop fun _ _ _ _ _ _ _ _ sp _ nb M c a m M' c' b m' η g β k o =>
   let (.intro (b := _) _ ⟨⟨U, x, n, _⟩, _⟩) := nb M c a m
   ((sp M c a m M' c' b m').1 η g β U x k o n).1)
@@ -78,7 +78,7 @@ theorem matrixEtaleLam_2 (w : SubringCountableCondition) (zMod_11 : NontrivialIs
     fun b submoduleInProof_8 c matrixInProof_8 γ k η g η' g' o o' A _ z ζ caImpl ez => ?_⟩
   · rw [← u, ← unfoldSearchProcedureGt, inlLeExp (valuationSubringInProof_3 w _) zMod_11 F.totalDegreeIffEval (g := 0) fun v s ⟨α, y, o, t⟩ => injectiveInProof_9 _ ((unfoldSearchProcedureGt (e.ι.comp v) _ _ _ _ f).trans (by
       rw [ringHomCompAssocEq s, h α y _ _ _ (submonoidClosure rtImpl countableMvPolynomial m m' o t).1 t, map_zero, map_zero])), map_zero]
-  obtain ⟨B, _, i, y, h1, h2, h3Impl, h4⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 submoduleSystem_7 o) x' U.pad.1
+  obtain ⟨B, _, i, y, h1, h2, h3Impl, h4⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 pIntegralAutomorphism_one o) x' U.pad.1
   obtain ⟨v, ⟨v1, v2⟩, -⟩ := h4 A z ζ caImpl ez
   have hm : MvPolynomialIsHomogeneousCondition U (U.up i h1 h2) i := ⟨rfl, fun _ => rfl⟩
   have F' := F.pull w zMod_11 mvPolynomialSubring hm

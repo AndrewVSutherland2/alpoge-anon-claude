@@ -94,7 +94,7 @@ theorem resPrimes (sizes : SubringArithmeticCondition_9) {A : ArithmeticGaussian
   have ht : (3 : ℝ) ≤ t := by linarith
   have hPowLeJ_7 : (7 : ℝ) ≤ J :=
     idealLeOne.trans ((le_self_pow₀ (by linarith) (Nat.mul_ne_zero (by omega) (by omega))).trans hJImpl)
-  have differentiableOnEqExp : Real.log J ≤ t := by
+  have argumentInProof_397 : Real.log J ≤ t := by
     have := depthLeMin (k := 1) (by linarith) hn hDepPos_3
     linarith [tBound_3 (show 1 ≤ t by linarith), Real.log_nonneg (show 1 ≤ J by linarith)]
   have ok : ∀ l : ℝ, t ^ maxInProof_5 n / 2 ≤ l → l ≤ t ^ maxInProof_5 n → subringInProof.SubringLamCondition ⟨J, l⟩ :=
@@ -104,7 +104,7 @@ theorem resPrimes (sizes : SubringArithmeticCondition_9) {A : ArithmeticGaussian
         _ ≤ t ^ (maxInProof_5 n - 1) * t / 2 := by gcongr; linarith
         _ = t ^ maxInProof_5 n / 2 := by rw [← pow_succ, Nat.sub_add_cancel hb.1]
         _ ≤ l := hl
-    refine ⟨hT, hpowImpl, ?_, differentiableOnEqExp⟩
+    refine ⟨hT, hpowImpl, ?_, argumentInProof_397⟩
     calc l ^ 530 ≤ (t ^ maxInProof_5 n) ^ 530 :=
           pow_le_pow_left₀ (le_trans (by positivity) hpowImpl) hl' 530
       _ ≤ J := by rwa [← pow_mul]

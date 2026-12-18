@@ -175,14 +175,14 @@ theorem matrixZModIdentity_58 {s : SL(2, ZMod p)} (hs : s 1 0 = 0) (g : SL(2, ZM
   have hd : s 1 1 = (s 0 0)⁻¹ := eq_inv_of_mul_eq_one_right hds
   have mulIdentity_22 : (s * g) 0 0 = s 0 0 * g 0 0 + s 0 1 * g 1 0 := mul_apply' s g 0 0
   have hPermIdentity : (s * g) 0 1 = s 0 0 * g 0 1 + s 0 1 * g 1 1 := mul_apply' s g 0 1
-  have subNeZero : (s * g) 1 0 = (s 0 0)⁻¹ * g 1 0 := by rw [mul_apply', hs, hd, zero_mul, zero_add]
+  have argumentInProof_440 : (s * g) 1 0 = (s 0 0)⁻¹ * g 1 0 := by rw [mul_apply', hs, hd, zero_mul, zero_add]
   have e11 : (s * g) 1 1 = (s 0 0)⁻¹ * g 1 1 := by rw [mul_apply', hs, hd, zero_mul, zero_add]
   ext x y
   rw [matrixZModEqPow_11 hs]
   by_cases hg : g 1 0 = 0
   · have torsionPoints := intermediateFieldIdentity_4 g
     rw [hg, mul_zero, sub_zero] at torsionPoints
-    have hsg : (s * g) 1 0 = 0 := by rw [subNeZero, hg, mul_zero]
+    have hsg : (s * g) 1 0 = 0 := by rw [argumentInProof_440, hg, mul_zero]
     rw [matrixZModEqPow_12 hsg, matrixZModEqPow_12 hg, mulIdentity_22, hPermIdentity, hg, mul_zero, add_zero]
     by_cases hy : y = s 0 0 * g 0 0 * x
     · have hy' : y = g 0 0 * (s 0 0 * x) := by rw [hy]; ring
@@ -196,8 +196,8 @@ theorem matrixZModIdentity_58 {s : SL(2, ZMod p)} (hs : s 1 0 = 0) (g : SL(2, ZM
       ring
     · have hy' : ¬ y = g 0 0 * (s 0 0 * x) := fun h => hy (by rw [h]; ring)
       rw [ite_eq_right_of_eq_false _ _ (eq_false hy), ite_eq_right_of_eq_false _ _ (eq_false hy'), mul_zero]
-  · have hNeInProof : (s * g) 1 0 ≠ 0 := by rw [subNeZero]; exact mul_ne_zero (inv_ne_zero ha) hg
-    rw [matrixZModEqPow_8 hNeInProof, matrixZModEqPow_8          hg, mulIdentity_22, subNeZero, e11, map_mul, mapMulMulInvCancelEq ha]
+  · have hNeInProof : (s * g) 1 0 ≠ 0 := by rw [argumentInProof_440]; exact mul_ne_zero (inv_ne_zero ha) hg
+    rw [matrixZModEqPow_8 hNeInProof, matrixZModEqPow_8          hg, mulIdentity_22, argumentInProof_440, e11, map_mul, mapMulMulInvCancelEq ha]
     have : zModStdAddChar_4 (((s 0 0 * g 0 0 +     s 0 1 * g 1 0) * x ^ 2 - 2 * x * y + (s 0 0)⁻¹ * g 1 1 * y ^ 2) /
         ((s 0 0)⁻¹ * g 1 0)) = zModStdAddChar_4    (s 0 0 * s 0 1 * x ^ 2) *
           zModStdAddChar_4 ((g 0 0 * (s 0 0 *      x) ^ 2 - 2 * (s 0 0 * x) * y + g 1 1 * y ^ 2) / g 1 0) := by
@@ -224,7 +224,7 @@ theorem matrixZModIdentity_51 (hp : 5 ≤ p) (g : SL(2, ZMod p)) :
     ring
   have mulIdentity_22 : (zMod_243 p * g) 0 0 = - g 1 0 := by rw [mul_apply', hFieldSimpOneNeZero_2, hMapDivIdentity_6]; ring
   have hPermIdentity : (zMod_243 p * g) 0 1 = - g 1 1 := by rw [mul_apply', hFieldSimpOneNeZero_2, hMapDivIdentity_6]; ring
-  have subNeZero : (zMod_243 p * g) 1 0 = g 0 0 := by rw [mul_apply', hSymbol_11, hFieldSimpOneNeZero]; ring
+  have argumentInProof_440 : (zMod_243 p * g) 1 0 = g 0 0 := by rw [mul_apply', hSymbol_11, hFieldSimpOneNeZero]; ring
   have e11 : (zMod_243 p * g) 1 1 = g 0 1 := by rw [mul_apply', hSymbol_11, hFieldSimpOneNeZero]; ring
   have hG := valueNeZero_479 hp
   have torsionPoints := intermediateFieldIdentity_4 g
@@ -234,7 +234,7 @@ theorem matrixZModIdentity_51 (hp : 5 ≤ p) (g : SL(2, ZMod p)) :
   ·
     rw [hc, mul_zero, sub_zero] at torsionPoints
     have ha : g 0 0 ≠ 0 := left_ne_zero_of_mul_eq_one torsionPoints
-    rw [matrixZModEqPow_8 (by rw [subNeZero]; exact ha), mulIdentity_22, subNeZero, e11]
+    rw [matrixZModEqPow_8 (by rw [argumentInProof_440]; exact ha), mulIdentity_22, argumentInProof_440, e11]
     simp only [matrixZModEqPow_12 hc, mul_ite, mul_zero]
     have hz : ∀ z : ZMod p, (y = g 0 0 * z) ↔ (z = (g 0 0)⁻¹ * y) := by
       intro z
@@ -252,7 +252,7 @@ theorem matrixZModIdentity_51 (hp : 5 ≤ p) (g : SL(2, ZMod p)) :
     ring
   · by_cases ha : g 0 0 = 0
     ·
-      rw [matrixZModEqPow_12 (by rw [subNeZero]; exact ha), mulIdentity_22, hPermIdentity]
+      rw [matrixZModEqPow_12 (by rw [argumentInProof_440]; exact ha), mulIdentity_22, hPermIdentity]
       simp only [matrixZModEqPow_8 hc]
       have key : ∀ z : ZMod p, (algebraicIndependentIdentity p)⁻¹ * zModStdAddChar_4 (-2 * x * z) * ((algebraicIndependentIdentity p)⁻¹ * mulCharZMod p (g 1 0) *
           zModStdAddChar_4 ((g 0 0 * z ^ 2 - 2 * z * y + g 1 1 * y ^ 2) / g 1 0)) =
@@ -289,7 +289,7 @@ theorem matrixZModIdentity_51 (hp : 5 ≤ p) (g : SL(2, ZMod p)) :
       · rw [ite_eq_right_of_eq_false _ _ (eq_false hy), ite_eq_right_of_eq_false _ _ (eq_false (fun h => hy (hcondImpl.1 h))),
           mul_zero]
     ·
-      rw [matrixZModEqPow_8 (by rw [subNeZero]; exact ha), mulIdentity_22, subNeZero, e11]
+      rw [matrixZModEqPow_8 (by rw [argumentInProof_440]; exact ha), mulIdentity_22, argumentInProof_440, e11]
       simp only [matrixZModEqPow_8 hc]
       have hb : g 0 1 = (g 0 0 * g 1 1 - 1) / g 1 0 := by
         rw [eq_div_iff hc]

@@ -247,9 +247,9 @@ theorem liftCondition_186 : LiftCondition_195 := by
   have h1 : g + 2 ≤ G^[1] g := hG.addBound_4 g
   have hPowEqLeTrans_2 : 1000 ≤ G^[2] g := hG.powBoundInProof_7 g
   have hb2 : G (g + 2) ≤ G^[2] g := hG.powBoundInProof_4 h1
-  have coeffInProof_53 : 2 * G (g + 2) ≤ G^[3] g := hG.mulLeMax (by omega) hb2
-  have realInProof_35 : N ≤ G^[4] g := hG.add_memInProof coeffInProof_53 (hG.up (by omega : 2 ≤ G^[2] g) (by norm_num))
-  have hBernoulliEqBernoulli'EqZeroOfOdd : 3 ^ N ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le (hG.up (by omega : 3 ≤ G^[2] g) (by norm_num)) realInProof_35
+  have coeffInProof_53 : 2 * G (g + 2) ≤ G^[3] g := hG.mul_le_iterate_succ (by omega) hb2
+  have realInProof_35 : N ≤ G^[4] g := hG.add_le_iterate_succ coeffInProof_53 (hG.up (by omega : 2 ≤ G^[2] g) (by norm_num))
+  have hBernoulliEqBernoulli'EqZeroOfOdd : 3 ^ N ≤ G^[5] g := hG.pow_le_iterate_succ (hG.up (by omega : 3 ≤ G^[2] g) (by norm_num)) realInProof_35
   exact exceptionalInProof hex (hGG'.le (hG.powBoundInProof_4 hBernoulliEqBernoulli'EqZeroOfOdd) (by norm_num))
 
 end Corollaries.EffectiveNumberFieldBounds

@@ -3,7 +3,7 @@ noncomputable section
 namespace Arithmetic.Parshin.SchemeSetting.reduceSpecIdentity
 open CategoryTheory AlgebraicGeometry SmoothCurve
 
-def IsDomainCharZeroCondition_3 : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i =>
+def IsDomainCharZeroCondition_3 : Prop := ForAllModels fun {E A} _ _ _ _ C _ {𝒳} f i =>
   ∀ y, (f y).asIdeal = ⊥ → (f.stalkMap y).hom.FormallySmooth
 
 theorem reduce (evalEqPow : CMFieldPropertiesCentreSmoothCurve_2) (hint : Integral) (hgen : IsDomainCharZeroCondition_3) : StalkMapFormallySmoothCondition := by

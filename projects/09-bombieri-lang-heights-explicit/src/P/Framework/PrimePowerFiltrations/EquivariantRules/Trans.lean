@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.HGToNNReal
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Right
 
@@ -59,9 +59,9 @@ theorem OnePointCondition.trans [W.IsDense] (h : OnePointCondition x y) (hx : Eq
       y D ⊞₂ (x (fun ω => A ω + p * D ω) ⊞₂ z L') = y D ⊞₂ (x A ⊞₂ z L') := fun {A D} t => by
     have t' := t.left fun c => p * c.1
     have n := hy.isCentered D t.indAInProof_2
-    have xEqZero := hy.eqv.aevalEqU t.indAInProof_2
-    rw [(distIdentity_3 t.indepInProof_8 n xEqZero ((hx.aevalEqU t.indAInProof).mono (submoduleInjective A L')) (subringInProof_8 A)).2,
-      (distIdentity_3 t'.indepInProof_8 n xEqZero ((hx.aevalEqU t'.indAInProof).mono (submoduleInjective _ L')) (subringInProof_8 _)).2, boxMidIdentityEq (y D),
+    have argumentInProof_444 := hy.eqv.aevalEqU t.indAInProof_2
+    rw [(distIdentity_3 t.indepInProof_8 n argumentInProof_444 ((hx.aevalEqU t.indAInProof).mono (submoduleInjective A L')) (subringInProof_8 A)).2,
+      (distIdentity_3 t'.indepInProof_8 n argumentInProof_444 ((hx.aevalEqU t'.indAInProof).mono (submoduleInjective _ L')) (subringInProof_8 _)).2, boxMidIdentityEq (y D),
       boxMidIdentityEq (y D), h A D t.valuationIdentity_2]
   have move₂ : ∀ {A D}, LeadInlCarrier A D L' →
       y (fun ω => D ω + L' ω) ⊞₂ (x A ⊞₂ z L') = y D ⊞₂ (x A ⊞₂ z L') := fun {A D} t => by

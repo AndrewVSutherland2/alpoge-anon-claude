@@ -8,7 +8,7 @@ public import P.EntropyEstimates.ScaleWindowEstimates.ZModGt
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ActAevalIff
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 public import P.GaloisPrimeEstimates.ParameterInequalities.ParWidthFactorialBoundTestDataMono
 
@@ -25,8 +25,8 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition),
     padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
@@ -40,14 +40,14 @@ theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCa
         (Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))).indicator fun _ => (1 : ℝ≥0)) →
     ∀ J : ∀ i, w.AtTopMeasureCondition sc' (2 ^ k i) (ZeroFreeHalfPlane.Cone.coneInProof_2 sc'.n ((Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))).indicator fun _ => (1 : ℝ≥0))),
     ∀ δ₀ : ℝ, Le (zMod_19 (𝓔 := 𝓔) (N := N) (Q := fun i => 2 ^ k i) 1)
-        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) δ₀ →
       Le (fun (A : matrixInProof_2 κ m → ZMod (2 ^ sc'.n)) (x : CoeffEvalCondition 𝓔 N) =>
           fun α => A α + ((matrixInProof_47 𝓔 N x α : ℤ) : ZMod (2 ^ sc'.n)))
         (FamImpl.filterLocal (5 * m : ℝ≥0)) (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) (δ₀ + Θ ^ C * sc.T ^ (-(1 / 81 : ℝ))) := by
   obtain ⟨MvPolynomialTotalDegreeCondition, addBound_2, hTop⟩ := zModGt_42 hH hR
   refine ⟨MvPolynomialTotalDegreeCondition + 10, addBound_2 + 3000, ?_⟩
-  intro w sc g hE ε Θ r κ m N reflInProof_9 ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl sc' g' hn' hEImpl hω hT' hG hβ
+  intro w sc g hE ε Θ r κ m N reflInProof_9 ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl sc' g' hn' hEImpl hω hT' hG hβ
     he1 he2Impl k dirInProof_10 scInProof_16 hValueEqZero_15 hknImpl hKeyIdentity topInProof_65 J δ₀ hle
   obtain ⟨⟨-, -⟩, -, -, hPowBound_72, -⟩ := hEImpl.logBound
   obtain ⟨hPowEqBy, -, -⟩ := hEImpl.subfieldIdentity_2
@@ -119,7 +119,7 @@ theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCa
     (by positivity) hν (by positivity)
     (by have := hS.sizeLePow_2; push_cast at this; linarith only [this])
   have h1 := FamilyOperations.actGt_3 hle (ValLtAddMulDivLeftTheory.topInProof_29 (κ := κ) hknImpl)
-  have hM := FamilyOperations.comapSubmodule_4 (FamilyOperations.uniqueApplySymmApply (ValLtAddMulDivLeftTheory.topInProof_29 (κ := κ) hknImpl))
+  have hM := FamilyOperations.distLeAdd_comap (FamilyOperations.uniqueApplySymmApply (ValLtAddMulDivLeftTheory.topInProof_29 (κ := κ) hknImpl))
     (FamilyOperations.smulInProof (5 * m : ℝ≥0) (ResidueFamilyEstimates.famGtCard (sc := sc') hEImpl.subfieldIdentity_2 (by rwa [hT'] at hσ ⊢)
       (Q := fun α : matrixInProof_2 κ m => 2 ^ k α.2) (fun α => by linarith only [hLogLePow_12 α, hScEqRpowNonneg]) (fun α => J α.2) le_rfl))
   have h2 := FamilyOperations.actInProof_9 h1 (ValLtAddMulDivLeftTheory.bijectiveGtTop 𝓔 N) inlInProof_57 hτ1
@@ -134,7 +134,7 @@ theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCa
       fun α => A α + ((matrixInProof_47 𝓔 N x α : ℤ) : ZMod (2 ^ sc'.n)))
     (fun x => (Equiv.addRight fun α => ((matrixInProof_47 𝓔 N x α : ℤ) : ZMod (2 ^ sc'.n))).bijective)
     (fun _ _ => rfl) h3
-  have h5 := FamilyOperations.actInProof_3 h4 (ValLtAddMulDivLeftTheory.pushComapSubmodule hknImpl J (5 * m : ℝ≥0) htop)
+  have h5 := FamilyOperations.actInProof_3 h4 (ValLtAddMulDivLeftTheory.pushComap hknImpl J (5 * m : ℝ≥0) htop)
   have hz : FamilyOperations.CondSuccCondition (FamilyOperations.add (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) FamilyOperations.aevalIff) (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) 0 := by
     intro X hX
     simp [FamilyOperations.add, FamImpl.famInProof_4, FamilyOperations.aevalIff]

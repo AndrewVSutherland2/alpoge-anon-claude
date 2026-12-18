@@ -53,7 +53,7 @@ theorem powBoundInProof_1316 {Z : ℝ} (hZImpl : 2 ≤ Z) (k κ : ℕ) :
         field_simp
 
 open Classical in
-theorem localResolutionDataNeZero_11 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataNeZero_11 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ) (x y : ι)
       (i j Q : ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z))
       (τ τ' : L ≃ₐ[ℚ] L) (j₁ j₂ : ℕ),
@@ -104,9 +104,9 @@ theorem localResolutionDataNeZero_11 (hH : QuantitativeImpl.NeZeroMeasurableCond
       · subst hzx; simp [htx]
       · rw [Function.update_of_ne hzx]
   have h2 : (fun z => E.idealInclusion (F' ((Function.update (Function.update t x (i + 1, j)) y (i, j + 1)) z).2)) =
-      artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y := by
+      swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y := by
     funext z
-    simp only [artinLSeriesLocalResolutionData_5]
+    simp only [swapEntries]
     by_cases hzx : z = x
     · subst hzx; simp [Function.update_apply, hxy, intermediateFieldAdjoin_54]
     · by_cases hzy : z = y
@@ -114,7 +114,7 @@ theorem localResolutionDataNeZero_11 (hH : QuantitativeImpl.NeZeroMeasurableCond
       · simp [Function.update_apply, hzx, hzy]
   have hR : E.matrixPolynomialIdentity F F' (Function.update (Function.update t x (i + 1, j)) y (i, j + 1)) q X =
       conePairing (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X))
-        (E.S.polynomialIdentity (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) := by
+        (E.S.polynomialIdentity (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) := by
     unfold matrixPolynomialIdentity
     rw [h1, h2]
   rw [hR]

@@ -123,12 +123,12 @@ theorem charZeroAlgebraMap_3 : ArithmeticCondition_561 := by
   constructor
   · rintro hno ⟨p, m, ω, f, hp, hind, hreg⟩
     apply hno
-    have differentiableOnEqExp : ∀ i (O : ValuationSubring K), (∀ a : L, algebraMap L K a ∈ O) →
+    have argumentInProof_397 : ∀ i (O : ValuationSubring K), (∀ a : L, algebraMap L K a ∈ O) →
         PiTensorProductTprodCondition O (aevalNeIdeal m ω (f i)) := by
       intro i O hO
       obtain ⟨b, q, -, hsub⟩ := argumentInProof_39 L K X O hO
       exact (hLog L K p m O _).1 (charZeroAlgebraMap_3.isRegularOn_2 hsub (hreg i b q))
-    obtain ⟨a, rfl⟩ := hCompInProof_9 L K p m ω f hNeInProof hind differentiableOnEqExp
+    obtain ⟨a, rfl⟩ := hCompInProof_9 L K p m ω f hNeInProof hind argumentInProof_397
     refine ⟨p, m, fun i => f i.succ / f 0, fun i => f i * a ^ m, hp, ?_, ?_⟩
     · simpa only [charZeroAlgebraMap_3.spanIdentityMulSmulEq] using hind
     · intro i O hO

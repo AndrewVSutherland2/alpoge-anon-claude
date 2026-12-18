@@ -30,12 +30,12 @@ theorem intermediateFieldInProof_30 (h : ∀ i, (fun y => θ y i) ∈ D.castGtDe
       (Finset.single_le_sum (f := fun i => |C i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i))).trans
         (le_add_of_nonneg_left zero_le_one)) (pow_le_pow_right₀ (AutomorphicForms.P.logBound_2 y) (Finset.single_le_sum
           (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))) (by positivity) (by positivity))⟩
-theorem expLeS {s C B y : ℝ} {e : ℕ} (h : Real.exp (-(C * (1 + y))) ≤ B * (1 + y) ^ e * s) (s0 : 0 ≤ s) (constantZeroImpl : 0 ≤ B)
+theorem expLeS {s C B y : ℝ} {e : ℕ} (h : Real.exp (-(C * (1 + y))) ≤ B * (1 + y) ^ e * s) (s0 : 0 ≤ s) (argumentInProof_141 : 0 ≤ B)
     (y0Impl : 0 ≤ y) : Real.exp (-((C + e + B) * (1 + y))) ≤ s := by
-  refine fin (u := C * (1 + y) + e * y) ?_ s0 constantZeroImpl y0Impl (by nlinarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e)])
+  refine fin (u := C * (1 + y) + e * y) ?_ s0 argumentInProof_141 y0Impl (by nlinarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e)])
   rw [neg_add, Real.exp_add, Real.exp_neg (e * y), mul_inv_le_iff₀ (Real.exp_pos _), Real.exp_nat_mul, mul_right_comm]
   exact h.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity)
-    ((add_comm _ _).trans_le (Real.add_one_le_exp y)) e) constantZeroImpl) s0)
+    ((add_comm _ _).trans_le (Real.add_one_le_exp y)) e) argumentInProof_141) s0)
 theorem valuationLtOne_3 {C : ℝ} (C0 : 0 < C) (n : ℕ) : ∃ P : ℝ, ∀ x : ℝ, 0 ≤ x → Real.exp (-(x / C)) * (1 + x) ^ n ≤ P := by
   refine ⟨Real.exp (1 / C) * n.factorial * C ^ n, fun x x0 => ?_⟩
   have := Real.pow_div_factorial_le_exp ((1 + x) / C) (by positivity) n
@@ -43,7 +43,7 @@ theorem valuationLtOne_3 {C : ℝ} (C0 : 0 < C) (n : ℕ) : ∃ P : ℝ, ∀ x :
   rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
   exact this.trans_eq (by ring)
 theorem yMembership_9 {a : D.IsCompactIndLinearIndependentYData} {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ a.set) : y ∈ D.X := let ⟨_, _, _, _, t⟩ := h; t.1
-theorem subgroupEquiv_2 {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
+theorem subgroupEquiv_2 {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
 
 theorem existsMatrixFinrank (a : D.IsCompactIndLinearIndependentYData) {Θ : (Fin a.m → ℂ) × MatrixMvPolynomialCondition D.n ℂ → κ → ℂ} (h : a.Ext 3 θ 𝒯 Θ)
     (ne : ∀ p ∈ closedBall 0 1 ×ˢ (D.co D.y₀ '' a.K), Θ p ≠ 0) :

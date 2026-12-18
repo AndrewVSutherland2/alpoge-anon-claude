@@ -34,7 +34,7 @@ theorem mulIdentity_490 (hk : DenEqvCondition D D d δ) (f : ∀ a ∈ 𝔱, δ 
     exact (comapIdentityIdentity_44 δ a).symm.trans (by rw [f a m]; rfl)) (ρ.tor τ)
   choose x hx using valuationSubringArithmeticAction.existsEqOrNeOneSmul ρ.wt (matrixSingle_2 hk) o
   refine ⟨x, hx, fun τ => ⟨smul_left_injective ℂ (ρ.e.ne_zero _) (((hx _).symm.trans (o τ)).trans (one_smul _ _).symm), ?_⟩⟩
-  obtain ⟨⟨s, c⟩, n⟩ : ∃ b, ρ.e (τ, 0) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ρ.e b ≠ 0 := by_contra fun z => ρ.e.ne_zero (τ, 0)
+  obtain ⟨⟨s, c⟩, n⟩ : ∃ b, ρ.e (τ, 0) ⬝ᵥ killingMatrix D.L ℂ *ᵥ ρ.e b ≠ 0 := by_contra fun z => ρ.e.ne_zero (τ, 0)
     (eq_zero_of_vecMul_eq_zero (detNeZero D.mem) (dotProduct_eq_zero _ fun y => by
       rw [← dotProduct_mulVec, ← ρ.e.sum_repr y]; simp only [mulVec_sum, dotProduct_sum, mulVec_smul, dotProduct_smul,
         fun b => not_not.1 (not_exists.1 z b), smul_zero, Finset.sum_const_zero]))
@@ -134,7 +134,7 @@ theorem aevalEqRange (hp : p.Prime) (c : M.Coprime p) {r : ℕ} (hr : r.Prime) (
   exact ⟨coprimeOneLeftSucc hr (mulApplyOfRealAdd (mulApplyOfRealAdd b h) (addIff b)) a, q⟩
 def SubalgebraMatrixCondition_2 (v : valuationSubringInProof p) (σ : Fin ρ.r) (β : FlipCondition D.n ℚ) : Prop := (∃ d : ℕ, d.Coprime p ∧ DenEqvCondition D D (d * p) β) ∧
   ColDetAbsoluteValueColData v.V.toSubring ((ρ.ω.map Int.cast - ρ.a σ • 1) * idealEqFinrank β) ∧ ¬ ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank β)
-variable (k : (isKillingDistinct D.L ℂ).det⁻¹ ∈ v.V)
+variable (k : (killingMatrix D.L ℂ).det⁻¹ ∈ v.V)
 include k
 theorem detIdentity_3 (h : DenEqvCondition D D d β) (m : ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank β)) : ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank β⁻¹) :=
   toSubringInProof k (mulIdentity_83 h ▸ ColDetAbsoluteValueColData.mul (fun i j => m j i) intCastMemDet)
@@ -143,7 +143,7 @@ theorem toSubringInProof_5 (h : DenEqvCondition D D d β) (m : ∀ i, ColDetAbso
   have e := m j
   rw [show idealEqFinrank (ad D.L ℚ _) = _ from algebraMapIdentity_2 (Rat.castHom ℂ) _, ← (matrixSingle_2 (addIff h)).singleIdentity_3 (mulEqOne_15 h),
     show Rat.castHom ℂ ∘ Pi.single j 1 = Pi.single j 1 from funext fun a => by simp [Pi.single_apply, apply_ite (Rat.cast : ℚ → ℂ)]] at e
-  rw [show (isKillingDistinct D.L ℂ * idealEqFinrank β⁻¹) i j = Pi.single i 1 ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ idealEqFinrank β⁻¹ *ᵥ Pi.single j 1 by simp [mul_apply, mulVec, dotProduct, Pi.single_apply], traceIdentity]
+  rw [show (killingMatrix D.L ℂ * idealEqFinrank β⁻¹) i j = Pi.single i 1 ⬝ᵥ killingMatrix D.L ℂ *ᵥ idealEqFinrank β⁻¹ *ᵥ Pi.single j 1 by simp [mul_apply, mulVec, dotProduct, Pi.single_apply], traceIdentity]
   refine sum_mem fun y _ => (ColDetAbsoluteValueColData.ad fun z => ?_).mul e y y
   rw [Pi.single_apply]; split_ifs; exacts [one_mem _, zero_mem _]
 open IsLocalRing in
@@ -167,7 +167,7 @@ theorem logLeFinrank (topEquivFin : ZModPrimeCondition) (c3Impl : PrimeZModCondi
   have i₀ : E₁ * E₀ = 1 := inj (Matrix.map_mul.trans (i.trans (Matrix.map_one _ rfl rfl).symm))
   have e₀ : ρ.ω.map Int.cast = E₀ * diagonal (fun j => a₀ (t j).1) * E₁ := inj (hCastEqDiagonal.trans (by
     simp only [Matrix.map_mul, diagonal_map (map_zero _)]; rfl))
-  have detBound : ∀ (R : Type) [CommRing R], (isKillingDistinct D.L R).det = (isKillingDistinct D.L ℤ).det := fun R _ => (Int.cast_det _).symm
+  have detBound : ∀ (R : Type) [CommRing R], (killingMatrix D.L R).det = (killingMatrix D.L ℤ).det := fun R _ => (Int.cast_det _).symm
   obtain ⟨W, w1Impl, w2Impl, submoduleExpSym⟩ := xMemW_4 ι (ω := ρ.ω.map Int.cast) (E := E₀.map (residue _)) (E' := E₁.map (residue _))
     (a := fun j => residue _ (a₀ (t j).1)) (residue _ (a₀ σ)) (by rw [← Matrix.map_mul, i₀, Matrix.map_one _ (map_zero _) (map_one _)])
     (by rw [← diagonal_map (map_zero _), ← Matrix.map_mul, ← Matrix.map_mul, ← e₀]; ext; simp)
@@ -181,17 +181,17 @@ theorem logLeFinrank (topEquivFin : ZModPrimeCondition) (c3Impl : PrimeZModCondi
   obtain ⟨ln, S, s1, s2⟩ := c3Impl _ p _ W p2 matrixCastEq w1Impl w2Impl
   have p0 : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hp.ne_zero
   have matrixInProof_58 : ∀ {B B' : FlipCondition D.n ℤ} {β β'} {d d' : ℕ}, isAlgebraicIff B = ((d * p : ℕ) : ℚ) • β → isAlgebraicIff B' = ((d' * p : ℕ) : ℚ) • β' →
-      isAlgebraicIff (Bᵀ * isKillingDistinct D.L ℤ * B') = (p ^ 2 : ℚ) • ((d * d' : ℕ) : ℚ) • (βᵀ * isKillingDistinct D.L ℚ * β') := fun {B B' β β' d d'} e e' => by
+      isAlgebraicIff (Bᵀ * killingMatrix D.L ℤ * B') = (p ^ 2 : ℚ) • ((d * d' : ℕ) : ℚ) • (βᵀ * killingMatrix D.L ℚ * β') := fun {B B' β β' d d'} e e' => by
     rw [mulIdentity_7, mulIdentity_7, show isAlgebraicIff Bᵀ = (isAlgebraicIff B)ᵀ from rfl, e, e', transpose_smul, smul_mul_assoc, smul_mul_smul_comm, smul_smul]
     exact congrArg₂ _ (by push_cast; ring) rfl
-  refine ⟨S, fun β s => ∃ d : ℕ, d.Coprime p ∧ DenEqvCondition D D (d * p) β ∧ ∃ B, isAlgebraicIff B = ((d * p : ℕ) : ℚ) • β ∧ expSym (p ^ 2) (Bᵀ * isKillingDistinct D.L ℤ * B) 0 ∧
+  refine ⟨S, fun β s => ∃ d : ℕ, d.Coprime p ∧ DenEqvCondition D D (d * p) β ∧ ∃ B, isAlgebraicIff B = ((d * p : ℕ) : ℚ) • β ∧ expSym (p ^ 2) (Bᵀ * killingMatrix D.L ℤ * B) 0 ∧
     ∃ u : MatrixMvPolynomialCondition D.n (ZMod p), u ≠ 0 ∧ B.map Int.cast = vecMulVec s u, s1, fun β ⟨⟨d, co, b⟩, e, n⟩ => ?_, ?_⟩
   · obtain ⟨-, b1Impl, b2Impl, -, ⟨B, eB⟩, -⟩ := addIff_2.1 b
-    have o : Bᵀ * isKillingDistinct D.L ℤ * B = (p : ℤ) ^ 2 • (d * d : ℤ) • isKillingDistinct D.L ℤ := injectiveInProof_5 (by
+    have o : Bᵀ * killingMatrix D.L ℤ * B = (p : ℤ) ^ 2 • (d * d : ℤ) • killingMatrix D.L ℤ := injectiveInProof_5 (by
       rw [matrixInProof_58 eB eB, L.MvPolynomialIsHomogeneousCondition.isKillingDistinct b2Impl.1 b1Impl, matrixMapInjectiveEq, matrixMapInjectiveEq]; push_cast; rfl)
     let x := fun j i => (B i j : ZMod p)
-    have x0 : ∀ j j', x j ⬝ᵥ isKillingDistinct D.L (ZMod p) *ᵥ x j' = 0 := fun j j' => by
-      simpa [mul_apply, mulVec, dotProduct, isKillingDistinct, x, -zsmul_eq_mul] using
+    have x0 : ∀ j j', x j ⬝ᵥ killingMatrix D.L (ZMod p) *ᵥ x j' = 0 := fun j j' => by
+      simpa [mul_apply, mulVec, dotProduct, killingMatrix, x, -zsmul_eq_mul] using
         congrArg (Int.cast : ℤ → ZMod p) (congrFun₂ ((mul_assoc Bᵀ _ B).symm.trans o :) j j')
     have eCImpl : B.map Int.cast = (p : ℂ) • (d : ℂ) • idealEqFinrank β := (castIdentity B).symm.trans (eB ▸ Matrix.ext fun _ _ => by simp [mul_assoc, mul_left_comm])
     have cardSubmodule : ∀ j, x j ∈ W := fun j => submoduleExpSym _ (funext fun y => by
@@ -209,16 +209,16 @@ theorem logLeFinrank (topEquivFin : ZModPrimeCondition) (c3Impl : PrimeZModCondi
     obtain ⟨s, m, c, e⟩ := s2 _ (cardSubmodule j) (x0 j j) x1
     choose c' e' using fun j' => ln _ (cardSubmodule j) _ (cardSubmodule j') x1 (x0 j j) (x0 j j') (x0 j' j')
     have z : ∀ j' y, x j' y = s y * (c' j' * c) := fun j' y => by rw [e' j', e]; simp only [Pi.smul_apply, smul_eq_mul]; ring
-    exact ⟨s, m, d, co, b, B, eB, fun y y' => ⟨d * d * isKillingDistinct D.L ℤ y y', by simp [o, -zsmul_eq_mul]⟩, fun j => c' j * c,
+    exact ⟨s, m, d, co, b, B, eB, fun y y' => ⟨d * d * killingMatrix D.L ℤ y y', by simp [o, -zsmul_eq_mul]⟩, fun j => c' j * c,
       fun q => x1 (funext fun y => by rw [z, show c' j * c = 0 from congrFun q j, mul_zero]; rfl), Matrix.ext fun y j' => z j' y⟩
   rintro β β' s ⟨d, co, h, B, e, b⟩ ⟨d', optionEquivLeftCoeff, -, B', e', b'⟩
   choose Z z using topEquivFin _ p _ B B' s hp p2 matrixCastEq (by rintro _ (rfl | rfl); exacts [b, b'])
-  have o : isAlgebraicIff (of Z) = ((d * d' : ℕ) : ℚ) • (βᵀ * isKillingDistinct D.L ℚ * β') := Matrix.ext fun x y => mul_left_cancel₀ (pow_ne_zero 2 p0) (by
+  have o : isAlgebraicIff (of Z) = ((d * d' : ℕ) : ℚ) • (βᵀ * killingMatrix D.L ℚ * β') := Matrix.ext fun x y => mul_left_cancel₀ (pow_ne_zero 2 p0) (by
     simpa using (congrArg (Int.cast : ℤ → ℚ) ((z x y).symm.trans (sub_zero _))).trans (congrFun₂ (matrixInProof_58 e e') x y))
   refine toSubringInProof k ?_
   obtain ⟨d0, d1⟩ := valuationNatCastDvdNatCastMem (v := v) hp (co.mul_left optionEquivLeftCoeff)
   have := (castInProof_12 (S := v.V.toSubring) (of Z)).smul d1
-  rwa [o, matrixCastMulEq_6, Rat.cast_natCast, inv_smul_smul₀ d0, castEqMatrix, castEqMatrix, show idealEqFinrank (isKillingDistinct D.L ℚ) = isKillingDistinct D.L ℂ from Matrix.ext fun _ _ => Rat.cast_intCast _,
+  rwa [o, matrixCastMulEq_6, Rat.cast_natCast, inv_smul_smul₀ d0, castEqMatrix, castEqMatrix, show idealEqFinrank (killingMatrix D.L ℚ) = killingMatrix D.L ℂ from Matrix.ext fun _ _ => Rat.cast_intCast _,
     show idealEqFinrank βᵀ = (idealEqFinrank β)ᵀ from rfl, ← mulIdentity_83 h, mul_assoc, ← castEqMatrix] at this
 
 end PureShimura.NumberFieldValuationCondition_2.X

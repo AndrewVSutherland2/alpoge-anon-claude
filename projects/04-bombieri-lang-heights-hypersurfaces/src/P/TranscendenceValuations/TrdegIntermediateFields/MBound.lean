@@ -22,7 +22,7 @@ theorem powIdentity_603 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds 
   refine or_iff_not_imp_left.2 fun n => ?_
   replace n : ¬ O.valuation (evalInProof E h) ≤ O.valuation (∏ j, h j) := fun q => n (mul_le_mul_right q _)
   obtain ⟨i₀, a0⟩ : ∃ j, a j ≠ 0 := by_contra fun q => n (by
-    have := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.scalarColumnImage (D := E) h 1 fun b c => by simpa using mvPolynomialIff b _ (hh c))
+    have := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.prod_mul_det_mem (D := E) h 1 fun b c => by simpa using mvPolynomialIff b _ (hh c))
     rw [map_prod, Finset.prod_eq_one fun j _ => by rw [evalElim, not_not.1 fun t => q ⟨j, t⟩, pow_zero]]
     simpa using this)
   obtain ⟨y, y0Impl, y1Impl⟩ : ∃ y : σ → K, y i₀ = h i₀ ∧ ∀ j ≠ i₀, y j = h j ^ a i₀ / h i₀ ^ a j :=
@@ -96,12 +96,12 @@ theorem elimBound_4 {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {g p e u H J
   rw [div_le_iff₀ e0, ← mul_le_mul_iff_left₀ (pow_pos (div_pos H0 J0Impl) (r + t)), ← mul_le_mul_iff_left₀ (b := g * _) (c := p ^ r * e) (pow_pos p0 t), mul_assoc e, ← mul_pow, this,
     mul_right_comm g, mul_right_comm (p ^ r), ← pow_add, mul_comm e]
 
-theorem rLePrimrecSucc (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds : UpdateSubringCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) {z h : σ → K} {D D' : σ → Derivation k K K} (f : subringInProof_4 z D) (primrecSucc : K → ℕ)
+theorem rLePrimrecSucc (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds : UpdateSubringCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {z h : σ → K} {D D' : σ → Derivation k K K} (f : subringInProof_4 z D) (primrecSucc : K → ℕ)
     (subgroupZMod_3 : ∀ π a n, IooCarrierCondition O π → O.valuation a = O.valuation π ^ n → primrecSucc a = n) {m r : ℕ} (l : r ≤ m) (g : K) {e : K} (o : KillKillData k O) (f' : subringInProof_4 h D') (hh : ∀ i, h i ∈ O) (e0 : e ≠ 0) :
     ((¬ ∃ (i : σ) (y : σ → K), IsTranscendenceBasisValuation k O y i ∧ y i = h i ∧ ∀ j ≠ i, y j = h j ^ primrecSucc (h i) / h i ^ primrecSucc (h j)) → g * ((∏ i, h i) / evalInProof D h) ^ m / e ∈ O →
-      ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ (m - r)) (O.valuation e)) ∧
+      ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O m (g * π ^ (m - r)) (O.valuation e)) ∧
     ((∃ (i : σ) (y : σ → K), IsTranscendenceBasisValuation k O y i ∧ y i = h i ∧ ∀ j ≠ i, y j = h j ^ primrecSucc (h i) / h i ^ primrecSucc (h j)) → (∀ i c, O.valuation (h i * D' i c) ≤ O.valuation c) ∧
-      ((∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ (m - r)) (O.valuation e)) ↔ g * ((∏ i, h i) / evalInProof D h) ^ m / e ∈ O ∧
+      ((∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O m (g * π ^ (m - r)) (O.valuation e)) ↔ g * ((∏ i, h i) / evalInProof D h) ^ m / e ∈ O ∧
         (g * ((∏ i, h i) / evalInProof D h) ^ m / e ≠ 0 → r ≤ primrecSucc (g * ((∏ i, h i) / evalInProof D h) ^ m / e)))) := by
   have := o.1
   obtain ⟨ϖ, un, fac⟩ := ValuationLeOneIffFacTheory.aevalIdentity O
@@ -113,7 +113,7 @@ theorem rLePrimrecSucc (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : 
   have H0 : ∏ i, h i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => h0 i
   obtain ⟨J0Impl, ch⟩ := (vEqZero k K f.fg σ h f'.tb).2 z D f
   refine ⟨fun n q π u => ?_, fun ⟨i₀, y, d, y0Impl, y1Impl⟩ => ?_⟩
-  · have a : RelativeInequalityAt D O 1 (evalInProof D h / ∏ i, h i) 1 := by
+  · have a : BoundedByJacobianPow D O 1 (evalInProof D h / ∏ i, h i) 1 := by
       obtain a | ⟨v, i, d, p⟩ := valuationIff k K f.fg σ z D f O o
       · exact a _
       refine ⟨v, (uniformBounds k K f.fg σ O v i d).2.1, ?_⟩
@@ -137,7 +137,7 @@ theorem rLePrimrecSucc (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : 
       rw [y1Impl j n] at this ⊢
       rw [powIdentity_261 _ (h0 _) (h0 _)]
       exact mul_mem this (sub_mem (mul_mem (natCast_mem O _) (t _)) (mul_mem (natCast_mem O _) (t _)))).2 _ (h0 i₀) (y0Impl ▸ d.2.1) (t i₀)
-  have key : ∀ π, IooCarrierCondition O π → (RelativeInequalityAt D O m (g * π ^ (m - r)) (O.valuation e) ↔ O.valuation (g * ((∏ i, h i) / evalInProof D h) ^ m / e) ≤ O.valuation π ^ r) := fun π u => by
+  have key : ∀ π, IooCarrierCondition O π → (BoundedByJacobianPow D O m (g * π ^ (m - r)) (O.valuation e) ↔ O.valuation (g * ((∏ i, h i) / evalInProof D h) ^ m / e) ≤ O.valuation π ^ r) := fun π u => by
     obtain ⟨v, d', rfl⟩ : ∃ v : σ → K, IsTranscendenceBasisValuation k O v i₀ ∧ v i₀ = π := ⟨_, valuationEqOne_6 π u, Function.update_self ..⟩
     obtain ⟨-, E, submoduleZMod, e', -⟩ := ValuationLeOneIffPowLePowLeftTheory.evalEqPow vEqZero aevalEqPolynomial f d' u
     obtain ⟨-, elimInr_5, -, -, logLeNatAbs, -⟩ := uniformBounds k K f.fg σ O v i₀ d'
@@ -146,7 +146,7 @@ theorem rLePrimrecSucc (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : 
     simp only [map_mul, map_pow, map_div₀]
     refine elimBound_4 (O.valuation.pos_iff.2 u.1) (O.valuation.pos_iff.2 e0) (O.valuation.pos_iff.2 H0) (O.valuation.pos_iff.2 J0Impl) (le_antisymm ?_ ?_) r t
     · have v0 : ∀ j, 0 < O.valuation (v j) := fun j => O.valuation.pos_iff.2 (d'.1.1.ne_zero j)
-      have a := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.scalarColumnImage (D := fun a => h a • D' a) v (fun b => (v b)⁻¹) fun a b => (O.valuation_le_one_iff _).1 (by
+      have a := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.prod_mul_det_mem (D := fun a => h a • D' a) v (fun b => (v b)⁻¹) fun a b => (O.valuation_le_one_iff _).1 (by
         rw [map_mul, map_inv₀, inv_mul_le_iff₀ (v0 b), mul_one]
         exact c1 a _))
       rw [show evalInProof (fun a => h a • D' a) v = (∏ i, h i) * evalInProof D' v from Matrix.det_mul_column h (Matrix.of fun a b => D' a (v b)), Finset.prod_inv_distrib, map_mul, map_inv₀,

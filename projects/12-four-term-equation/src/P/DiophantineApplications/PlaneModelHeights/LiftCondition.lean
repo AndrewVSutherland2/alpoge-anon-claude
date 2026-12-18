@@ -44,7 +44,7 @@ def CharZeroCardCarrierCondition_15 : Prop := ∀ (k K : Type) [Field k] [CharZe
 
 def LiftLiftConditionCondition_3 : Prop := CharZeroTranscendentalCondition_2 → CharZeroLinearIndependentCondition → EtaleCoordinatesFrameCurParData hspanFinrank
 def LiftLiftConditionCondition_4 : Prop := DerivationValuationCondition → MvPolynomialBoundedDegreeCondition → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → SubmonoidConditionRepCondition G'
-def LiftConditionLiftCondition_2 : Prop := ValuationConditionJumpCondition → CharZeroTranscendentalCondition → NumberFieldIsIntegralCondition → CharZeroLinearIndependentCondition → MvPolynomialBoundedDegreeCondition → ∀ G G', ClosedConditionDimCondition 1 G G' →
+def LiftConditionLiftCondition_2 : Prop := GrowthIterationLaws → CharZeroTranscendentalCondition → NumberFieldIsIntegralCondition → CharZeroLinearIndependentCondition → MvPolynomialBoundedDegreeCondition → ∀ G G', JumpLift 1 G G' →
   NumberFieldQuotOfSizeCondition G → SubmonoidConditionRepCondition G → NumberFieldDegreeLeCondition G'
 def LiftCondition_8 : Prop := DerivationValuationCondition → CharZeroLinearIndependentCondition → MvPolynomialBoundedDegreeCondition → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → SubmonoidConditionRepCondition G →
   NumberFieldSizedCondition G'
@@ -52,14 +52,14 @@ def LiftCondition_91 : Prop := DerivationValuationCondition → NumberFieldDeriv
 def LiftMatrixCondition_2 : Prop := ∀ G G', Lift G G' → CharZeroPowerSeriesCondition G'
 def LiftMatrixCondition : Prop := PowerSeriesMatrixCondition → SpaceAnalyticAtCondition.CharZeroIsAlgClosedCondition_13 → CharZeroLinearIndependentCondition → CardCarrierPowerSeriesCondition → DerivationValuationCondition →
   ∀ G G', Lift G G' → SubmonoidConditionRepCondition G → CharZeroPowerSeriesCondition G → NumberFieldCardCarrierCondition_2 G'
-def LiftMatrixCondition_3 : Prop := ValuationConditionJumpCondition → DerivationValuationCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldQuotOfSizeCondition G → SubmonoidConditionRepCondition G → NumberFieldCardCarrierCondition G'
+def LiftMatrixCondition_3 : Prop := GrowthIterationLaws → DerivationValuationCondition → ∀ G G', JumpLift 1 G G' → NumberFieldQuotOfSizeCondition G → SubmonoidConditionRepCondition G → NumberFieldCardCarrierCondition G'
 def MatrixLiftCondition_5 : Prop := CharZeroDerivationCondition_4 → DerivationRangeCondition → NumberFieldDerivationCondition → CharZeroAdjoinCondition → CharZeroCardCarrierCondition_4 → CharZeroCardCarrierCondition_15 →
   CharZeroCardCarrierCondition_3 → CharZeroCardCarrierCondition_2 → CardCarrierPowerSeriesCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → PowerSeriesConstantCoeffCondition →
     ∀ G G', Lift G G' → SubmonoidConditionRepCondition G → PowerSeriesCardCondition G → NumberFieldCardCarrierCondition_3 G'
-def LiftCondition_85 : Prop := ValuationConditionJumpCondition → DerivationValuationCondition → NumberFieldDerivationCondition → MvPolynomialBoundedDegreeCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → SubmonoidConditionRepCondition G →
+def LiftCondition_85 : Prop := GrowthIterationLaws → DerivationValuationCondition → NumberFieldDerivationCondition → MvPolynomialBoundedDegreeCondition → ∀ G G', JumpLift 1 G G' → SubmonoidConditionRepCondition G →
   ErrNumberFieldCondition_4 G'
-def LiftCondition_40 : Prop := ValuationConditionJumpCondition → DerivationValuationCondition → CharZeroDerivationCondition_4 → NumberFieldDerivationCondition → CardCarrierPowerSeriesCondition → CharZeroLinearIndependentCondition → DerivationLinearIndependentCondition →
-  CharZeroCardCarrierCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → MvPolynomialBoundedDegreeCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → SubmonoidConditionRepCondition G → NumberFieldSizedCondition G →
+def LiftCondition_40 : Prop := GrowthIterationLaws → DerivationValuationCondition → CharZeroDerivationCondition_4 → NumberFieldDerivationCondition → CardCarrierPowerSeriesCondition → CharZeroLinearIndependentCondition → DerivationLinearIndependentCondition →
+  CharZeroCardCarrierCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → MvPolynomialBoundedDegreeCondition → ∀ G G', JumpLift 1 G G' → SubmonoidConditionRepCondition G → NumberFieldSizedCondition G →
     NumberFieldCardCarrierCondition_2 G → NumberFieldCardCarrierCondition G → NumberFieldCardCarrierCondition_3 G → CharZeroMvPolynomialCondition_11 G → NumberFieldCardCarrierCondition_5 G'
 def LiftCondition_73 : Prop := DerivationValuationCondition → CharZeroLinearIndependentCondition → EtaleCoordinatesFrameCurParData hspanFinrank → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G →
   NumberFieldCardCarrierCondition_4 G'

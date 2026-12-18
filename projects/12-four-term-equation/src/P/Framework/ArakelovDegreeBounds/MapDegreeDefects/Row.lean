@@ -22,10 +22,10 @@ theorem fromColsLeLog_2 {S : A.M.Sub ι} {V : A.M.Sub ι'} (hS : A.IsStepGenerat
   have le : V.map (t * g) ≤ S.map t := (SubmoduleSystem.Sub.hIdentity t g V).ge.trans (monoIdentity t h)
   have add := optionEquivLeftEqZero d hS (submoduleSystemDirectSumSubmodules hS hV) (t := t) (t' := fromCols t (t * g)) (g := fromCols 1 g) one_pos
     (by rintro k (i | i); exacts [matrixInProof_246 k i, hg k i])
-    (by rw [directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS]; exact sup_le le_rfl h)
-    (by rw [mul_fromCols, Matrix.mul_one, sub_self, comapSubmoduleEqTop]; exact le_top)
-    (by rw [directSumSubmodulesIdentity, sup_eq_left.2 le])
-  have raise := smallerPairValuationRatio d hS hV le hx
+    (by rw [directSumIdentity, SubmoduleSystem.Sub.matrixEqS]; exact sup_le le_rfl h)
+    (by rw [mul_fromCols, Matrix.mul_one, sub_self, comapEqTop]; exact le_top)
+    (by rw [directSumIdentity, sup_eq_left.2 le])
+  have raise := rationalMapDegreeDefect_fromCols_smul_le d hS hV le hx
   have := monotoneInProof_4 (show Fintype.card ι + Fintype.card ι' ≤ 2 * Fintype.card ι + Fintype.card ι' by omega)
   rw [Real.log_one, mul_zero, add_zero, Fintype.card_sum, ← add_assoc, ← two_mul] at add
   linarith
@@ -43,30 +43,30 @@ def toFunElim_8 (n : ℕ) : Fin n ⊕ Unit ≃ Fin (n + 1) where
   left_inv := by rintro (i | i) <;> simp
   right_inv i := by cases i using Fin.lastCases <;> simp
 
-abbrev towerImpl (U : ℕ → A.M.Sub Unit) (n : ℕ) : A.M.Sub (Fin (n + 1)) := BinaryForms.piSubspace fun i => U i
+abbrev piSubspaceUpTo (U : ℕ → A.M.Sub Unit) (n : ℕ) : A.M.Sub (Fin (n + 1)) := BinaryForms.piSubspace fun i => U i
 def row (r : ℕ → ℚ) (n : ℕ) : Matrix Unit (Fin (n + 1)) ℚ := fun _ i => r i
 
 variable {U : ℕ → A.M.Sub Unit} {r : ℕ → ℚ} {x : ℚ}
 
 theorem towerEqLog (hU : A.IsStepGenerated (U 0)) (hr : r 0 ≠ 0) :
-    d.rationalMapDegreeDefect (towerImpl U 0) (row r 0) = FiniteMassSubmoduleSystem.rank (U 0) * Real.log |(r 0 : ℝ)| := by
-  have e₁ : towerImpl U 0 = reindexSubspace (Equiv.ofUnique Unit (Fin 1)) (U 0) := aEqB fun y => by
+    d.rationalMapDegreeDefect (piSubspaceUpTo U 0) (row r 0) = FiniteMassSubmoduleSystem.rank (U 0) * Real.log |(r 0 : ℝ)| := by
+  have e₁ : piSubspaceUpTo U 0 = reindexSubspace (Equiv.ofUnique Unit (Fin 1)) (U 0) := aEqB fun y => by
     rw [iffEquivIdentity, iffSub, Fin.forall_fin_one]; rfl
   have e₂ : (row r 0).submatrix id (Equiv.ofUnique Unit (Fin 1)) = r 0 • 1 := by
     ext k i; simp [row]
   rw [e₁, submatrixIdentity_18 d _ hU, e₂, d.addIdentity_31 hU _ hr, d.matrixEqZero_11 hU, SubmoduleSystem.Sub.matrixEqS, zero_add]
 
 theorem towerBoundInProof_12 (hU : ∀ i, A.IsStepGenerated (U i)) (anti : Antitone U) (hr : ∀ i, r (i + 1) = x * r i)
-    (hx : 1 ≤ |x|) (n : ℕ) : d.rationalMapDegreeDefect (towerImpl U (n + 1)) (row r (n + 1)) ≤ d.rationalMapDegreeDefect (towerImpl U n) (row r n) +
+    (hx : 1 ≤ |x|) (n : ℕ) : d.rationalMapDegreeDefect (piSubspaceUpTo U (n + 1)) (row r (n + 1)) ≤ d.rationalMapDegreeDefect (piSubspaceUpTo U n) (row r n) +
       FiniteMassSubmoduleSystem.rank (U (n + 1)) * Real.log |(x : ℝ)| + 4 * lamBinEntropy (2 * (n + 1) + 1) := by
   let g : Matrix (Fin (n + 1)) Unit ℚ := Matrix.of fun i _ => if i = Fin.last n then 1 else 0
-  have hT : A.IsStepGenerated (towerImpl U n) := submoduleSystem fun _ => hU _
-  have e₁ : towerImpl U (n + 1) = reindexSubspace (toFunElim_8 (n + 1)) (directSumSubspace (towerImpl U n) (U (n + 1))) := aEqB fun y => by
-    rw [iffEquivIdentity, iffSub, directSumSubmodulesIffInl, iffEquivIdentity, Fin.forall_fin_succ']; rfl
+  have hT : A.IsStepGenerated (piSubspaceUpTo U n) := submoduleSystem fun _ => hU _
+  have e₁ : piSubspaceUpTo U (n + 1) = reindexSubspace (toFunElim_8 (n + 1)) (directSumSubspace (piSubspaceUpTo U n) (U (n + 1))) := aEqB fun y => by
+    rw [iffEquivIdentity, iffSub, directSumIffInl, iffEquivIdentity, Fin.forall_fin_succ']; rfl
   have e₂ : (row r (n + 1)).submatrix id (toFunElim_8 (n + 1)) = fromCols (row r n) (x • (row r n * g)) := by
     ext k (i | i) <;> simp [row, toFunElim_8, g, mul_apply, hr]
   have hg : StepLogCondition_2 g 1 := fun k i => by simp only [g, of_apply]; split_ifs <;> simp
-  have le : (U (n + 1)).map g ≤ towerImpl U n := by
+  have le : (U (n + 1)).map g ≤ piSubspaceUpTo U n := by
     rintro _ ⟨u, hu, rfl⟩
     refine iffEquivIdentity.2 fun j => ?_
     by_cases h : j = Fin.last n
@@ -80,7 +80,7 @@ theorem towerBoundInProof_12 (hU : ∀ i, A.IsStepGenerated (U i)) (anti : Antit
   rwa [Fintype.card_fin, Fintype.card_unit, ← e₂, ← submatrixIdentity_18 d _ (submoduleSystemDirectSumSubmodules hT (hU _)), ← e₁] at this
 
 theorem towerLeLog (hU : ∀ i, A.IsStepGenerated (U i)) (anti : Antitone U) (hr₀ : r 0 ≠ 0) (hr : ∀ i, r (i + 1) = x * r i)
-    (hx : 1 ≤ |x|) (n : ℕ) : d.rationalMapDegreeDefect (towerImpl U n) (row r n) ≤ FiniteMassSubmoduleSystem.rank (U 0) * Real.log |(r 0 : ℝ)| +
+    (hx : 1 ≤ |x|) (n : ℕ) : d.rationalMapDegreeDefect (piSubspaceUpTo U n) (row r n) ≤ FiniteMassSubmoduleSystem.rank (U 0) * Real.log |(r 0 : ℝ)| +
       (∑ i ∈ Finset.range n, FiniteMassSubmoduleSystem.rank (U (i + 1))) * Real.log |(x : ℝ)| + n * (4 * lamBinEntropy (2 * n + 1)) := by
   induction n with
   | zero => simp [towerEqLog d (hU 0) hr₀]

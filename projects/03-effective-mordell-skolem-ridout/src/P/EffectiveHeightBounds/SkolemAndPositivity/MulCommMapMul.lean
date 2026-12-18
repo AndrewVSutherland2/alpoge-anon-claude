@@ -21,30 +21,30 @@ private theorem powEqAdd_34 (n : ℕ) (s : ℕ → F) (k : ℕ) :
     rw [pow_succ, Module.End.mul_apply, ih]
     simp [endInProof_19, LinearMap.funLeft_apply, add_assoc]
 
-private def arithmeticRoth_106 (a : F) (j : ℕ) : ℕ → F := fun k => (k : F) ^ j * a ^ k
+private def powMulPowSeq (a : F) (j : ℕ) : ℕ → F := fun k => (k : F) ^ j * a ^ k
 
 private theorem subEqRange (a : F) (j : ℕ) :
-    aeval (endInProof_19 : Module.End F (ℕ → F)) (X - C a) (arithmeticRoth_106 a j) =
-      ∑ i ∈ Finset.range j, (a * (j.choose i : F)) • arithmeticRoth_106 a i := by
+    aeval (endInProof_19 : Module.End F (ℕ → F)) (X - C a) (powMulPowSeq a j) =
+      ∑ i ∈ Finset.range j, (a * (j.choose i : F)) • powMulPowSeq a i := by
   funext k
-  have h1 := powEqAdd_34 (F := F) 1 (arithmeticRoth_106 a j) k
+  have h1 := powEqAdd_34 (F := F) 1 (powMulPowSeq a j) k
   rw [pow_one] at h1
   simp only [map_sub, aeval_X, aeval_C, LinearMap.sub_apply, Module.algebraMap_end_apply,
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul, h1, Finset.sum_apply]
-  have hsum : ∑ i ∈ Finset.range j, a * (j.choose i : F) * arithmeticRoth_106 a i k =
+  have hsum : ∑ i ∈ Finset.range j, a * (j.choose i : F) * powMulPowSeq a i k =
       a ^ (k + 1) * ∑ i ∈ Finset.range j, (k : F) ^ i * (j.choose i : F) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [arithmeticRoth_106]
+    simp only [powMulPowSeq]
     ring
   rw [hsum]
-  simp only [arithmeticRoth_106, Nat.cast_add, Nat.cast_one]
+  simp only [powMulPowSeq, Nat.cast_add, Nat.cast_one]
   rw [add_pow, Finset.sum_range_succ, Nat.choose_self]
   simp only [one_pow, mul_one, Nat.cast_one]
   ring
 
 private theorem powEqZero_34 (a : F) (m : ℕ) :
-    ∀ j < m, aeval (endInProof_19 : Module.End F (ℕ → F)) ((X - C a) ^ m) (arithmeticRoth_106 a j) = 0 := by
+    ∀ j < m, aeval (endInProof_19 : Module.End F (ℕ → F)) ((X - C a) ^ m) (powMulPowSeq a j) = 0 := by
   induction m with
   | zero => intro j hj; exact absurd hj (Nat.not_lt_zero j)
   | succ m ih =>
@@ -71,7 +71,7 @@ theorem mulCommMapMul : RevCastRingHomCondition := by
   obtain ⟨g, hg⟩ := hdvd
   apply polynomialMapSub
   rw [hg, mul_comm, map_mul, Module.End.mul_apply]
-  rw [show (fun k : ℕ => (k : F) ^ j * a ^ k) = arithmeticRoth_106 a j from rfl,
+  rw [show (fun k : ℕ => (k : F) ^ j * a ^ k) = powMulPowSeq a j from rfl,
     powEqZero_34 a m j hj, map_zero]
 
 end Arithmetic.Roth.Subspace

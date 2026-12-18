@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.ProdMemGradedGradedMonoid
-import P.SiegelModularVarieties.UniformOptimalBounds.GeneralPosition
+import P.SiegelModularVarieties.UniformOptimalBounds.InExtensionOfDegreeLe
 
 set_option autoImplicit false
 noncomputable section
@@ -144,7 +144,7 @@ theorem mvPolynomialEqAeval_15 [Infinite k] [Fintype κ] [IsDomain A] (ξ : κ �
     (hi : ∀ P : MvPolynomial (Fin w) k, aeval (fun i => ξ (j (some i))) P = 0 → P = 0) {b : ℕ} (hb : 0 < b)
     (hr : ∀ a, ∃ e ≤ b, ∃ P : MvPolynomial (Option (Option (Fin w))) k, P ≠ 0 ∧ P.IsHomogeneous e ∧
       aeval (fun o => ξ (o.elim a j)) P = 0) {y : κ → k} (y0Impl : y ≠ 0) {f : MvPolynomial κ k} {d : ℕ}
-    (hf : f.IsHomogeneous d) (pairIdentity : aeval ξ f = 0) (xEqZero : aeval y f ≠ 0) :
+    (hf : f.IsHomogeneous d) (pairIdentity : aeval ξ f = 0) (argumentInProof_444 : aeval y f ≠ 0) :
     ∃ n ≤ (w + 1 + 1) * (b ^ Fintype.card κ * ((w + 1 + 1) * ((w + 1 + 1) * 1) * (Fintype.card κ * b) + 1) ^ (w + 1)),
       ∃ f' : MvPolynomial κ k, f'.IsHomogeneous n ∧ aeval ξ f' = 0 ∧ aeval y f' ≠ 0 := by
   classical
@@ -185,7 +185,7 @@ theorem mvPolynomialEqAeval_15 [Infinite k] [Fintype κ] [IsDomain A] (ξ : κ �
     _ (Fin.append 0 (η ∘ (Fintype.equivFin κ).symm))
   have hz : ∀ c, IsIntegral (aeval (R := k) fun i => aeval finiteIndexInProof (μ i).1).range (finiteIndexInProof c - y c • aeval finiteIndexInProof s) := fun c => by
     simpa [η] using hμ (Fin.natAdd _ (Fintype.equivFin κ c))
-  have hs := isIntegralInProof_112 _ hf xEqZero (by rw [hξ, aevalEqPolynomial_4 hf, pairIdentity, map_zero, mul_zero]) hz
+  have hs := isIntegralInProof_112 _ hf argumentInProof_444 (by rw [hξ, aevalEqPolynomial_4 hf, pairIdentity, map_zero, mul_zero]) hz
   have ind := rangeAlgebraicIndependent_2 (z := fun i => aeval finiteIndexInProof (μ i).1) (by simp) (algebraicIndependent_iff.2 hi') fun i => by
     simpa using (hz (j i)).add (hs.smul (y (j i)))
   let L : Option (Fin (w + 1)) → MvPolynomial κ k := fun o => o.elim s fun i => (μ i).1

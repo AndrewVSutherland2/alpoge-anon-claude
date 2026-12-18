@@ -17,12 +17,12 @@ def subringInProof_5 (k j : ℕ) (U : ℝ) (a : NumberFieldFinrankCarrier) : Pro
 def filterInProof_4 (N d : ℕ) : (matrixInProof_7 N d → AlgebraicClosureCarrier) →ₗ[AlgebraicClosureCarrier] subringInProof_4 N AlgebraicClosureCarrier :=
   ⟨⟨vEqZero, fun a b => by simp [vEqZero, add_smul, Finset.sum_add_distrib]⟩, fun c a => by simp [vEqZero, mul_smul, Finset.smul_sum]⟩
 variable {k j N d M κ δ G : ℕ} {U : ℝ} {a b : NumberFieldFinrankCarrier} {ι : Type} [Fintype ι]
-theorem smImpl {i n : ℕ} (h : n ≤ 65536) : n ≤ T i k := h.trans (containsSpecialLinear i k)
+theorem smImpl {i n : ℕ} (h : n ≤ 65536) : n ≤ T i k := h.trans (isLarge_T i k)
 theorem submoduleMatrix_9 : (1 : ℝ) ≤ (T 37 k : ℕ) := Nat.one_le_cast.2 (smImpl (by norm_num))
 theorem logHeightLeFinrank_2 (h : N ≤ T 20 k) (h' : d ≤ T 20 k) : card (matrixInProof_7 N d) ≤ T 23 k :=
-  (show _ = (d + 1) ^ (N + 1) by simp).trans_le (cMFieldProperties 3 20 (Le.pow (Le.add (.subInProof_2 h') .ackBound) (Le.add (.subInProof_2 h) .ackBound)))
+  (show _ = (d + 1) ^ (N + 1) by simp).trans_le (le_T_of_tower_bound 3 20 (Le.pow (Le.add (.subInProof_2 h') .of_le_65536) (Le.add (.subInProof_2 h) .of_le_65536)))
 theorem aevalIdentity_2 (h : M ≤ k) {i : ℕ} (h' : card ι ≤ T (i + 1) k) : card (Fin (M + 1) × ι) ≤ T (i + 2) k :=
-  (show _ = (M + 1) * card ι by simp).trans_le (cMFieldProperties 1 (i + 1) (Le.mul (.subInProof_2 (cMFieldProperties 1 0 (Le.add (.subInProof_2 (cardLeMinpoly 0)) .ackBound))) (.subInProof_2 h')))
+  (show _ = (M + 1) * card ι by simp).trans_le (le_T_of_tower_bound 1 (i + 1) (Le.mul (.subInProof_2 (le_T_of_tower_bound 1 0 (Le.add (.subInProof_2 (le_T_of_le 0)) .of_le_65536))) (.subInProof_2 h')))
 theorem spanBound_5 (fr : MatrixIsHomogeneousCondition) (w : Fin (N + 1) → NumberFieldFinrankCarrier) (u : matrixInProof_7 N d → NumberFieldFinrankCarrier) :
     eval (fun i => (w i : AlgebraicClosureCarrier)) (vEqZero fun μ => (u μ : AlgebraicClosureCarrier)) = (eval w (vEqZero u) : NumberFieldFinrankCarrier) :=
   (congrArg (eval _) (((fr NumberFieldFinrankCarrier N d).1 u).2 AlgebraicClosureCarrier (algebraMap NumberFieldFinrankCarrier AlgebraicClosureCarrier)).symm).trans (map_eval (algebraMap NumberFieldFinrankCarrier AlgebraicClosureCarrier) w _).symm
@@ -49,20 +49,20 @@ theorem iffSubmoduleSpan_2 {c d : NumberFieldFinrankCarrier} (p : subringInProof
   simpa using aevalEqOptionEquivLeft u1 ev (c := ![a, b, c, d]) (smImpl (by simp)) (boundedDegree_23 (boundedDegree_19 (boundedDegreeMvPolynomial_9 0) (boundedDegreeMvPolynomial_9 1)) (boundedDegree_19 (boundedDegreeMvPolynomial_9 2) (boundedDegreeMvPolynomial_9 3))) (smImpl (by norm_num))
     fun i => by fin_cases i; exacts [p, q, r, s]
 theorem inlIdentity_2 {a b : ι → NumberFieldFinrankCarrier} (l : card ι ≤ T 24 k) (p : ∀ i, subringInProof_5 k j U (a i)) (q : ∀ i, subringInProof_5 k j U (b i)) : subringInProof_5 k (j + 1) U (∑ i, a i * b i) := by
-  simpa using aevalEqOptionEquivLeft u1 ev (c := Sum.elim a b) (Fintype.card_sum.trans_le (cMFieldProperties 1 24 (Le.add (.subInProof_2 l) (.subInProof_2 l))))
+  simpa using aevalEqOptionEquivLeft u1 ev (c := Sum.elim a b) (Fintype.card_sum.trans_le (le_T_of_tower_bound 1 24 (Le.add (.subInProof_2 l) (.subInProof_2 l))))
     (boundedDegreeCard_2 (g := 1 + 1) (f := fun i => X (Sum.inl i) * X (Sum.inr i)) fun i => boundedDegree_19 (boundedDegreeMvPolynomial_9 _) (boundedDegreeMvPolynomial_9 _)).1
-    (cMFieldProperties 1 24 (Le.add .ackBound (.subInProof_2 l))) (Sum.rec p q)
+    (le_T_of_tower_bound 1 24 (Le.add .of_le_65536 (.subInProof_2 l))) (Sum.rec p q)
 theorem optionEquivLeftEqZero {w : ι → NumberFieldFinrankCarrier} {μ : ι → ℕ} (l : card ι ≤ T 24 k) (l' : d ≤ T 24 k) (m : ∀ i, μ i ≤ d) (p : ∀ i, subringInProof_5 k j U (w i)) :
     subringInProof_5 k (j + 1) U (∏ i, w i ^ μ i) := by
   simpa using aevalEqOptionEquivLeft u1 ev (boxInProof l) (boundedDegreeCard_2 fun i => boundedDegree_14 ((mul_one _).trans_le (m i)) (boundedDegree_20 (boundedDegreeMvPolynomial_9 i) (μ i))).2
-    (cMFieldProperties 1 24 (Le.mul (.subInProof_2 l) (.subInProof_2 l'))) p
+    (le_T_of_tower_bound 1 24 (Le.mul (.subInProof_2 l) (.subInProof_2 l'))) p
 theorem subringEval {w : Fin (N + 1) → NumberFieldFinrankCarrier} {u : matrixInProof_7 N d → NumberFieldFinrankCarrier} (h : N ≤ T 20 k) (h' : d ≤ T 20 k) (p : ∀ i, subringInProof_5 k j U (u i)) (q : ∀ i, subringInProof_5 k j U (w i)) :
     subringInProof_5 k (j + 2) U (eval w (vEqZero u)) := by
   simp only [vEqZero, map_sum, smul_eval]
   refine inlIdentity_2 u1 ev (boxInProof (logHeightLeFinrank_2 h h')) (fun i => up u1 (p i) j.le_succ) fun μ => ?_
   unfold ProjectiveDynamics.aevalEqZero
   split_ifs
-  · simpa using optionEquivLeftEqZero u1 ev ((Fintype.card_fin _).trans_le (cMFieldProperties 1 20 (Le.add (.subInProof_2 h) .ackBound))) (boxInProof h') (fun i => Nat.le_of_lt_succ (μ i).2) q
+  · simpa using optionEquivLeftEqZero u1 ev ((Fintype.card_fin _).trans_le (le_T_of_tower_bound 1 20 (Le.add (.subInProof_2 h) .of_le_65536))) (boxInProof h') (fun i => Nat.le_of_lt_succ (μ i).2) q
   · simpa using subringInProof_89 u1 ev False
 variable (li : CardCondition_2) {D : IsSymmSubCondition M κ δ} {Y : Set (SubmoduleSubringCarrier M)} (totalDegreeIffEval : D.MvPolynomialIsHomogeneousCondition_2 G Y) (submoduleZModDerivationGtGt : ∀ x ∈ Y, D.I ≤ colLeSpan AlgebraicClosureCarrier x)
 include li totalDegreeIffEval submoduleZModDerivationGtGt
@@ -125,15 +125,15 @@ theorem subringMembership_50 (fr : MatrixIsHomogeneousCondition) (l : M ≤ k) (
       ∑ l, (vEqZero fun μ => u (some (l, μ))) * vEqZero (fun μ => (f (l, μ) : AlgebraicClosureCarrier)) := ⟨(LinearMap.proj none).smulRight _ - ∑ l,
     LinearMap.mulRight AlgebraicClosureCarrier _ ∘ₗ filterInProof_4 M d ∘ₗ LinearMap.funLeft AlgebraicClosureCarrier AlgebraicClosureCarrier fun μ => some (l, μ), fun u => by
       rw [LinearMap.sub_apply, LinearMap.sum_apply]; rfl⟩
-  refine (valueEqZero_656 u1 ev li totalDegreeIffEval submoduleZModDerivationGtGt (j := 10) (Fintype.card_option.trans_le (cMFieldProperties 1 24 (Le.add (.subInProof_2 (aevalIdentity_2 l (logHeightLeFinrank_2 (cardLeMinpoly 20) l2Impl)))
-    .ackBound))) (fun _ : Unit => Φ) hDLeG (fun _ u => e u ▸ IsHomogeneous.sub ((homogeneousSubmodule _ _ _).smul_mem _ (isHomogeneous_X_pow _ _))
+  refine (valueEqZero_656 u1 ev li totalDegreeIffEval submoduleZModDerivationGtGt (j := 10) (Fintype.card_option.trans_le (le_T_of_tower_bound 1 24 (Le.add (.subInProof_2 (aevalIdentity_2 l (logHeightLeFinrank_2 (le_T_of_le 20) l2Impl)))
+    .of_le_65536))) (fun _ : Unit => Φ) hDLeG (fun _ u => e u ▸ IsHomogeneous.sub ((homogeneousSubmodule _ _ _).smul_mem _ (isHomogeneous_X_pow _ _))
       (.sum _ _ _ fun l _ => (hf _ _ _).mul (hf _ _ _))) (fun x m => ?_) (u := fun o => o.elim c fun q => γ q.1 q.2) (fun _ => ?_) (μ := none) c0).elim
       fun u ⟨p, q, r, _⟩ => ⟨fun q => u (some q), fun _ => p _, by simpa only [e, r, OneMemClass.coe_one, one_smul] using q ()⟩
   · obtain ⟨p, h, rfl⟩ := hvImpl x m
     refine ⟨1, one_ne_zero, fun _ u q => ⟨_, iffSubmoduleSpan_2 u1 ev (up u1 (q none) (Nat.zero_le _)) (optionEquivLeftEqZero u1 ev (w := fun _ : Unit => p i) (smImpl (by simp))
-      (cMFieldProperties 1 20 (Le.add (.subInProof_2 l2Impl) (.subInProof_2 l1))) (fun _ => le_rfl) fun _ => lo u1 (h i)) (inlIdentity_2 u1 ev ((Fintype.card_fin _).trans_le
-        (cMFieldProperties 1 0 (Le.add (.subInProof_2 (cardLeMinpoly 0)) .ackBound))) (fun l => subringEval u1 ev (cardLeMinpoly 20) l2Impl (fun μ => up u1 (q (some (l, μ))) (Nat.zero_le 6))
-          fun i => lo u1 (h i)) fun l => subringEval u1 ev (cardLeMinpoly 20) l1 (fun μ => c1 (l, μ)) fun i => lo u1 (h i)) (subringInProof_89 u1 ev True), ?_⟩⟩
+      (le_T_of_tower_bound 1 20 (Le.add (.subInProof_2 l2Impl) (.subInProof_2 l1))) (fun _ => le_rfl) fun _ => lo u1 (h i)) (inlIdentity_2 u1 ev ((Fintype.card_fin _).trans_le
+        (le_T_of_tower_bound 1 0 (Le.add (.subInProof_2 (le_T_of_le 0)) .of_le_65536))) (fun l => subringEval u1 ev (le_T_of_le 20) l2Impl (fun μ => up u1 (q (some (l, μ))) (Nat.zero_le 6))
+          fun i => lo u1 (h i)) fun l => subringEval u1 ev (le_T_of_le 20) l1 (fun μ => c1 (l, μ)) fun i => lo u1 (h i)) (subringInProof_89 u1 ev True), ?_⟩⟩
     simp [e, spanBound_5 fr]
   · convert sub_mem (D.I.mul_mem_left (C c) h.1) (sum_mem fun l (_ : l ∈ Finset.univ) => D.I.mul_mem_left (g l) (hc l)) using 1
     simp only [e, Option.elim, hγ, smul_eq_C_mul, mul_sub, Finset.sum_sub_distrib, Finset.mul_sum, mul_left_comm (g _)]
@@ -160,12 +160,12 @@ theorem existsMvPolynomialIdeal (par : SubringContainsSpecialLinear_3) (submodul
   have le := ok.le
   have intermediateFieldMatrix : M ≤ k := by omega
   have hCardLeOfEmbeddingIdentity : κ ≤ M := by simpa using Fintype.card_le_of_embedding e
-  have analyticAtInProof : card (Fin (M + 1)) ≤ T 20 k := (Fintype.card_fin _).trans_le (cMFieldProperties 1 0 (Le.add (.subInProof_2 (cardLeMinpoly 0)) .ackBound))
-  have l1 : κ + 1 ≤ T 20 k := cMFieldProperties 1 0 (Le.add (.subInProof_2 (cardLeMinpoly 0)) .ackBound)
-  have valueEqZero_22 : M ≤ T 20 k := cardLeMinpoly 20
-  have hSmulEval : δ ≤ T 20 k := cardLeMinpoly 20
+  have analyticAtInProof : card (Fin (M + 1)) ≤ T 20 k := (Fintype.card_fin _).trans_le (le_T_of_tower_bound 1 0 (Le.add (.subInProof_2 (le_T_of_le 0)) .of_le_65536))
+  have l1 : κ + 1 ≤ T 20 k := le_T_of_tower_bound 1 0 (Le.add (.subInProof_2 (le_T_of_le 0)) .of_le_65536)
+  have valueEqZero_22 : M ≤ T 20 k := le_T_of_le 20
+  have hSmulEval : δ ≤ T 20 k := le_T_of_le 20
   have lt : t ≤ T 20 k := boxInProof idealInProof_2
-  have g : ∀ {a b}, a ≤ T 20 k → b ≤ T 20 k → a + b ≤ G := fun h h' => (cMFieldProperties 1 20 (Le.add (.subInProof_2 h) (.subInProof_2 h'))).trans coverInProof_2
+  have g : ∀ {a b}, a ≤ T 20 k → b ≤ T 20 k → a + b ≤ G := fun h h' => (le_T_of_tower_bound 1 20 (Le.add (.subInProof_2 h) (.subInProof_2 h'))).trans coverInProof_2
   have hf := fun N d u => ((fr AlgebraicClosureCarrier N d).1 u).1
   have nn : ∀ i, subringInProof_5 k 1 U (n i) := fun i => mulEqDiagonal u1 (boxInProof ((nd i).trans derivationMvPolynomial))
     ((ev.2.2 _).trans (le_mul_of_one_le_right (Nat.cast_nonneg _) (ackMembership u1)))
@@ -205,12 +205,12 @@ theorem existsMvPolynomialIdeal (par : SubringContainsSpecialLinear_3) (submodul
     have : _ ≤ T 25 k := boxInProof (aevalIdentity_2 intermediateFieldMatrix (logHeightLeFinrank_2 valueEqZero_22 hSmulEval))
     have : _ ≤ T 25 k := aevalIdentity_2 intermediateFieldMatrix (aevalIdentity_2 intermediateFieldMatrix (logHeightLeFinrank_2 valueEqZero_22 lt))
     have : T 20 k ≤ T 25 k := boxInProof le_rfl
-    have : 9 * T 25 k ≤ T 30 k := cMFieldProperties 1 25 (Le.mul .ackBound (.subInProof_2 le_rfl))
+    have : 9 * T 25 k ≤ T 30 k := le_T_of_tower_bound 1 25 (Le.mul .of_le_65536 (.subInProof_2 le_rfl))
     simp only [Fintype.card_sum]
     omega⟩
   refine ⟨⟨s, d, t, e, fun i => ε (.inl i), fun μ => ε (.inr (.inl μ)), fun i μ => ε (.inr (.inr (.inl (i, μ)))),
     fun i μ => ε (.inr (.inr (.inr (.inl (i, μ))))), fun i l μ => ε (.inr (.inr (.inr (.inr (i, l, μ))))), μ, μ1, μ2⟩, B ∘ ε.symm, hs,
-    fun i => (hB _).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast (cMFieldProperties 2 37 (Le.pow (.subInProof_2 le_rfl) .ackBound) : T 37 k ^ 12 ≤ T 40 k))
+    fun i => (hB _).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast (le_T_of_tower_bound 2 37 (Le.pow (.subInProof_2 le_rfl) .of_le_65536) : T 37 k ^ 12 ≤ T 40 k))
       (zero_le_one.trans u1)), ?_, ?_, c, c0, fun i => ?_⟩
   · simp [B, a3]
   · unfold submoduleInProof_7.A

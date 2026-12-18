@@ -14,7 +14,7 @@ def ArithmeticVariantsCondition_3 : Prop := ∀ a g N s' W D l' : ℕ, N ≤ a �
     arithmeticVariants_3 N s' W + 3 * (N + 1) ^ 2 + 4 ≤ arithmeticVariants_6 a g ∧ 4 * (W + 1) * (D + l' + N + 2) ≤ arithmeticVariants_6 a g ∧
     arithmeticVariants_6 a g ≤ arithmeticInProof a g
 
-def ArithmeticVariantsCondition_2 : Prop := RelativeInequalityAtBoundedDegree → MatrixSpanCondition → MatrixVecMulCondition → EtaleCoordinatesShiftCondition → ModelIdealCondition_7 → ArithmeticVariantsCondition_3 →
+def ArithmeticVariantsCondition_2 : Prop := EtalePointTangentFramesBoundedDegree → MatrixSpanCondition → MatrixVecMulCondition → EtaleCoordinatesShiftCondition → ModelIdealCondition_7 → ArithmeticVariantsCondition_3 →
   ArithmeticRelativeFormCondition
 
 end Arithmetic.Variants.Toolkit.ChartSizes

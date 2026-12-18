@@ -68,7 +68,7 @@ theorem MatrixCondition_6.isUnitEqE (s : MatrixCondition_6 β n S) (k : ℕ) :
   choose R c m using fun g =>
     mulIdentity_262 (M₀ g) (h8Impl g) (level g) (3 ^ (Q (Y g) + Y g))
   choose S' c' m' using fun g => existsCardCode (R g ×ˢ Finset.univ)
-    fun x y t => MatrixIsUnitCondition_4.isomorphicImpl (g := g) (x := x) (y := y) (t := t) k₀
+    fun x y t => MatrixIsUnitCondition_4.exists_isUnit_intertwining (g := g) (x := x) (y := y) (t := t) k₀
   refine ⟨fun g => if g ≤ β then S' g else ∅, fun g => ?_, fun K _ A σ g F hb hg hK good E hE => ?_⟩
   · beta_reduce
     split_ifs with hg

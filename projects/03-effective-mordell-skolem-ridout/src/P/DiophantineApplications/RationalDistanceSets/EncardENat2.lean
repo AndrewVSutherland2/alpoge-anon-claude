@@ -53,7 +53,7 @@ theorem encardENat_2 {G G' : ℕ → ℕ} (hL : Lift G G') (hF : CorollariesCond
     (hD : NumberFieldGenusCondition_2 G) (hP : NumberFieldGenusCondition G) : RationalDistanceLineOrCircle (G' 0) := by
   have key := (keyProjectiveVarieties hL.1.1 hF hD hP).1.encardENat_2 (hspanHconstCorollariesCurves G hP)
   have h₁ := addLePow_88 hL.1
-  have h₂ := (hL.1.up (hL.1.add_memInProof h₁ h₁) (by norm_num)).trans (hL.2 0)
+  have h₂ := (hL.1.up (hL.1.add_le_iterate_succ h₁ h₁) (by norm_num)).trans (hL.2 0)
   have h₃ : G 7 + 2 ≤ corollariesInProof_132 G := by
     rw [corollariesInProof_132, corollariesInProof_175]
     omega

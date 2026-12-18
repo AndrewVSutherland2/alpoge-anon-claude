@@ -16,9 +16,9 @@ structure EncPrimrecCondition (K : Type) [Field K] (N e : ℕ) where
   wEqZero : ∀ x : MvPolynomialCarrier (AlgebraicClosure K) N, (∀ i, aeval x (F i) = 0) → x = 0
 
 variable {K : Type} [Field K] {N e : ℕ}
-def EncPrimrecCondition.arithmeticActionImpl (f : EncPrimrecCondition K N e) (x : MvPolynomialCarrier K N) : MvPolynomialCarrier K N := fun i => eval x (f.F i)
+def EncPrimrecCondition.evalVec (f : EncPrimrecCondition K N e) (x : MvPolynomialCarrier K N) : MvPolynomialCarrier K N := fun i => eval x (f.F i)
 def MvPolynomialIsHomogeneousAlgebraic.xIdentity_2 {δ : ℕ} (f : MvPolynomialIsHomogeneousAlgebraic K δ) : EncPrimrecCondition K 2 δ := ⟨f.F, f.hom, f.wEqZero⟩
-def EncPrimrecCondition.IdealMvPolynomialBaseDenData (f : EncPrimrecCondition K N e) (X Y : Set (MvPolynomialCarrier K N)) : Prop := ∀ x ∈ X, ∃ c : K, c ≠ 0 ∧ c • f.arithmeticActionImpl x ∈ Y
+def EncPrimrecCondition.IdealMvPolynomialBaseDenData (f : EncPrimrecCondition K N e) (X Y : Set (MvPolynomialCarrier K N)) : Prop := ∀ x ∈ X, ∃ c : K, c ≠ 0 ∧ c • f.evalVec x ∈ Y
 def subalgebraMvPolynomial (k : ℕ) (X : Set (MvPolynomialCarrier K N)) (p : MvPolynomialCarrier K N → Prop) : Prop :=
   ∃ (G : ModelEmbZetaZetaData K N) (m : ℕ), G ≠ 0 ∧ G.IsHomogeneous m ∧ m ≤ k ∧ ∀ x ∈ X, eval x G ≠ 0 → p x
 def GeneralPositionImpl (k : ℕ) (X : Set (MvPolynomialCarrier K N)) : Prop := ¬ subalgebraMvPolynomial k X fun _ => False

@@ -350,7 +350,7 @@ private theorem letIInProof_61 (K L : IntermediateField ℚ (AlgebraicClosure �
         ∃ γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, (∀ x : K, γ x = x) ∧
           AbelianVariety.IsInertiaAt w γ ∧ ∀ x : L, γ x = σ x := by
   let : Algebra K L := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  intro P _ hMvPolynomialEqZero_2 σ hσ
+  intro P _ argumentInProof_415 σ hσ
   have : IsScalarTower K L (AlgebraicClosure ℚ) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   obtain ⟨Q, -, hQ, hQP⟩ := Ideal.exists_ideal_over_prime_of_isIntegral P
     (⊥ : Ideal (𝓞 (AlgebraicClosure ℚ)))

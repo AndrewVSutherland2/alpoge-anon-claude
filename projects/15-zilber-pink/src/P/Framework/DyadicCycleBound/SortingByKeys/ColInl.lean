@@ -21,8 +21,8 @@ noncomputable section
 
 private theorem inlStrictBound_2 : MinInfDistCondition.CardColCondition := by
   intro J submoduleSubmonoidEnd Kg _ _ _ σ η hJImpl hη
-  obtain ⟨col, hf, h⟩ := GalIsDedekindDomainTheory.inlStrictBound (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kg := Kg) hJImpl η
-  exact ⟨col, GalIsDedekindDomainTheory.submoduleInProof_198 hf (GalIsDedekindDomainTheory.powBoundInProof_345 hη), h⟩
+  obtain ⟨col, hf, h⟩ := KeyRanks.inlStrictBound (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kg := Kg) hJImpl η
+  exact ⟨col, KeyRanks.submoduleInProof_198 hf (KeyRanks.powBoundInProof_345 hη), h⟩
 
 theorem cardInProof_61 (T η : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv]
     (hJImpl : card J ≤ 2 ^ (2 * η)) :

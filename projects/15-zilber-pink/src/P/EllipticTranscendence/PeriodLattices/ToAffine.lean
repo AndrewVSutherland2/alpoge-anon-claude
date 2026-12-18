@@ -58,7 +58,7 @@ theorem arrIdentityEq {R S : Type} [Field R] [Field S] (φ : R →+* S) (l : R) 
   ext <;> simp [IsogenyEstimates.weierstrassCurveSubmodule, IsogenyEstimates.arrIdentity]
 
 theorem sMemEval (F : IntermediateField ℚ ℂ) [FiniteDimensional ℚ F] (analyticAtInProof : F)
-    (hAlgebraMapNeZero : algebraMap F ℂ analyticAtInProof ≠ 0) (hl1Impl : algebraMap F ℂ analyticAtInProof ≠ 1) (L : PeriodPair)
+    (argumentInProof_405 : algebraMap F ℂ analyticAtInProof ≠ 0) (hl1Impl : algebraMap F ℂ analyticAtInProof ≠ 1) (L : PeriodPair)
     (hc : IsogenyEstimates.TranscendenceMethod.lIdentity L (IsogenyEstimates.arrIdentity (algebraMap F ℂ analyticAtInProof)) = IsogenyEstimates.f (algebraMap F ℂ analyticAtInProof))
     (w : ℂ) (N : ℕ) (hN : 0 < N) (complexInProof_7 : (N : ℂ) * w ∈ L.lattice)
     (hminImpl : ∀ k : ℕ, 0 < k → (k : ℂ) * w ∈ L.lattice → N ≤ k)
@@ -69,8 +69,8 @@ theorem sMemEval (F : IntermediateField ℚ ℂ) [FiniteDimensional ℚ F] (anal
         ∃ h' : (IsogenyEstimates.weierstrassCurveSubmodule (algebraMap F ℂ analyticAtInProof)).toAffine.Nonsingular (algebraMap F ℂ x)
           (algebraMap F ℂ y), m (.some x y h) = .some _ _ h') →
       m powerSeries = JInvariantUnlikelyIntersections.G.toAffinePoint_19 L (algebraMap F ℂ analyticAtInProof) w) :
-    IsogenyEstimates.affineHeightImpl (JInvariantUnlikelyIntersections.P.germInProof L') ≤ IsogenyEstimates.affineHeightImpl (1728 : ℂ) + Real.log 2 +
-      8 * (5 * IsogenyEstimates.affineHeightImpl (algebraMap F ℂ analyticAtInProof) + 25 * Real.log (6 * (N : ℝ))) := by
+    IsogenyEstimates.absoluteLogHeight (JInvariantUnlikelyIntersections.P.germInProof L') ≤ IsogenyEstimates.absoluteLogHeight (1728 : ℂ) + Real.log 2 +
+      8 * (5 * IsogenyEstimates.absoluteLogHeight (algebraMap F ℂ analyticAtInProof) + 25 * Real.log (6 * (N : ℝ))) := by
   classical
   have : NumberField F := {}
   set ι := algebraMap F ℂ with algebraicClosureAlgebraMap_2
@@ -142,7 +142,7 @@ theorem sMemEval (F : IntermediateField ℚ ℂ) [FiniteDimensional ℚ F] (anal
         1728 * ι G2 ^ 3 / (ι G2 ^ 3 - 27 * ι MvPolynomialIdealCondition ^ 2) := by
       simp only [map_mul, map_sub, map_div₀, map_pow, map_ofNat]
     rw [← e', e, map_mul, map_ofNat]
-  have hAnalyticAtNeMapZero : analyticAtInProof ≠ 0 := fun h => hAlgebraMapNeZero (by rw [h, map_zero])
+  have hAnalyticAtNeMapZero : analyticAtInProof ≠ 0 := fun h => argumentInProof_405 (by rw [h, map_zero])
   have hAnalyticAtNeMapOne : analyticAtInProof ≠ 1 := fun h => hl1Impl (by rw [h, map_one])
   have hV := IsogenyEstimates.V.maxSynthPendingDepthInProof_10 F analyticAtInProof hAnalyticAtNeMapZero hAnalyticAtNeMapOne C0
   rw [hordImpl] at hV
@@ -152,8 +152,8 @@ theorem sMemEval (F : IntermediateField ℚ ℂ) [FiniteDimensional ℚ F] (anal
   have hHeightIdentity_10 : Height.logHeight₁ r ≤ Height.logHeight (IsogenyEstimates.V.submoduleInProof_283 analyticAtInProof C0) := hRLePow
   have hz := heightLeFinrank_13 q r
   have hd := UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.finrankStrictBound_3 F
-  have botInProof_2 : IsogenyEstimates.affineHeightImpl (ι (q ^ 3 / (q ^ 3 - r ^ 2))) ≤
-      Real.log 2 + 8 * (5 * IsogenyEstimates.affineHeightImpl (ι analyticAtInProof) + 25 * Real.log (6 * (N : ℝ))) := by
+  have botInProof_2 : IsogenyEstimates.absoluteLogHeight (ι (q ^ 3 / (q ^ 3 - r ^ 2))) ≤
+      Real.log 2 + 8 * (5 * IsogenyEstimates.absoluteLogHeight (ι analyticAtInProof) + 25 * Real.log (6 * (N : ℝ))) := by
     rw [UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightEqHeight_2 F, IsogenyEstimates.G.affineHeightIdentity_2 F ℂ ι analyticAtInProof]
     rw [div_le_iff₀ hd] at hV ⊢
     nlinarith
@@ -165,13 +165,13 @@ theorem sMemEval (F : IntermediateField ℚ ℂ) [FiniteDimensional ℚ F] (anal
   have hm := UnlikelyIntersections.HeightInequalities.isAlgebraicIffIsIntegral _ _ h1728 halg
   linarith
 
-theorem affineHeightBound_15 (l : ℂ) (hl : IsAlgebraic ℚ l) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (L : PeriodPair)
+theorem affineHeightBound_15 (l : ℂ) (hl : IsAlgebraic ℚ l) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) (L : PeriodPair)
     (hc : IsogenyEstimates.TranscendenceMethod.lIdentity L (IsogenyEstimates.arrIdentity l) = IsogenyEstimates.f l)
     (w : ℂ) (N : ℕ) (hN : 0 < N) (complexInProof_7 : (N : ℂ) * w ∈ L.lattice)
     (hminImpl : ∀ k : ℕ, 0 < k → (k : ℂ) * w ∈ L.lattice → N ≤ k)
     (L' : PeriodPair) (hL' : JInvariantUnlikelyIntersections.G.LatticeCondition_3 L L' w) :
-    IsogenyEstimates.affineHeightImpl (JInvariantUnlikelyIntersections.P.germInProof L') ≤ IsogenyEstimates.affineHeightImpl (1728 : ℂ) + Real.log 2 +
-      8 * (5 * IsogenyEstimates.affineHeightImpl l + 25 * Real.log (6 * (N : ℝ))) := by
+    IsogenyEstimates.absoluteLogHeight (JInvariantUnlikelyIntersections.P.germInProof L') ≤ IsogenyEstimates.absoluteLogHeight (1728 : ℂ) + Real.log 2 +
+      8 * (5 * IsogenyEstimates.absoluteLogHeight l + 25 * Real.log (6 * (N : ℝ))) := by
   classical
   have hfin := JInvariantUnlikelyIntersections.G.FiniteZmultiplesMapZmultiplesTheory.isOfFinAddOrderInProof_2 l L hc w N hN complexInProof_7
   obtain ⟨S, hS, toBlocksInProof_2, hElimIdentity_16⟩ : ∃ S : Finset ℂ, (∀ z ∈ S, IsAlgebraic ℚ z) ∧ l ∈ S ∧
@@ -218,16 +218,16 @@ theorem affineHeightBound_15 (l : ℂ) (hl : IsAlgebraic ℚ l) (hAlgebraMapNeZe
       obtain ⟨h', e⟩ := hms x0 y0Impl h0
       rw [e]
   obtain ⟨powerSeries, hT0Impl⟩ := hT0Impl
-  exact sMemEval F analyticAtInProof hAlgebraMapNeZero hl1Impl L hc w N hN complexInProof_7 hminImpl L' hL' powerSeries hT0Impl
+  exact sMemEval F analyticAtInProof argumentInProof_405 hl1Impl L hc w N hN complexInProof_7 hminImpl L' hL' powerSeries hT0Impl
 
 def toAffineInProof_2 : ℤ[X] := 256 * (X ^ 2 - X + 1) ^ 3
 
 def toAffineInProof_3 : ℤ[X] := X ^ 2 * (X - 1) ^ 2
 
 theorem affineHeightBound_19 : ∃ c : ℝ, ∀ x l : ℂ, IsAlgebraic ℚ x →
-    256 * (l ^ 2 - l + 1) ^ 3 = x * (l ^ 2 * (l - 1) ^ 2) → IsogenyEstimates.affineHeightImpl l ≤ 7 * IsogenyEstimates.affineHeightImpl x + c := by
-  refine ⟨(∑ i ∈ Finset.range 7, (Real.log 2 + IsogenyEstimates.affineHeightImpl ((toAffineInProof_2.coeff i : ℤ) : ℂ) +
-    IsogenyEstimates.affineHeightImpl (-((toAffineInProof_3.coeff i : ℤ) : ℂ)))) + Real.log 6, ?_⟩
+    256 * (l ^ 2 - l + 1) ^ 3 = x * (l ^ 2 * (l - 1) ^ 2) → IsogenyEstimates.absoluteLogHeight l ≤ 7 * IsogenyEstimates.absoluteLogHeight x + c := by
+  refine ⟨(∑ i ∈ Finset.range 7, (Real.log 2 + IsogenyEstimates.absoluteLogHeight ((toAffineInProof_2.coeff i : ℤ) : ℂ) +
+    IsogenyEstimates.absoluteLogHeight (-((toAffineInProof_3.coeff i : ℤ) : ℂ)))) + Real.log 6, ?_⟩
   intro x l hx he
   set f : ℂ[X] := toAffineInProof_2.map (Int.castRingHom ℂ) - C x * toAffineInProof_3.map (Int.castRingHom ℂ) with hf
   have hcoeff : ∀ i, f.coeff i = ((toAffineInProof_2.coeff i : ℤ) : ℂ) + x * (-((toAffineInProof_3.coeff i : ℤ) : ℂ)) := by
@@ -242,7 +242,7 @@ theorem affineHeightBound_19 : ∃ c : ℝ, ∀ x l : ℂ, IsAlgebraic ℚ x →
     exact (coeffInProof_62 i).add (hx.mul (hBi i))
   have hMvPolynomialIdentity_10 : f.eval 0 = 256 := by
     simp [hf, toAffineInProof_2, toAffineInProof_3]
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h
     rw [h, eval_zero] at hMvPolynomialIdentity_10
     norm_num at hMvPolynomialIdentity_10
@@ -261,21 +261,21 @@ theorem affineHeightBound_19 : ∃ c : ℝ, ∀ x l : ℂ, IsAlgebraic ℚ x →
     rw [hf]
     exact (natDegree_sub_le _ _).trans (max_le (natDegree_map_le.trans hA)
       ((natDegree_C_mul_le _ _).trans (natDegree_map_le.trans hB)))
-  have oneLeExpExp := UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightLeRange f rEqZero hIsAlgebraicEqBy_24 l hEvalIdentity_49
-  have htermImpl : ∀ i, IsogenyEstimates.affineHeightImpl (f.coeff i) ≤ IsogenyEstimates.affineHeightImpl x + (Real.log 2 +
-      IsogenyEstimates.affineHeightImpl ((toAffineInProof_2.coeff i : ℤ) : ℂ) + IsogenyEstimates.affineHeightImpl (-((toAffineInProof_3.coeff i : ℤ) : ℂ))) := by
+  have oneLeExpExp := UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightLeRange f argumentInProof_438 hIsAlgebraicEqBy_24 l hEvalIdentity_49
+  have htermImpl : ∀ i, IsogenyEstimates.absoluteLogHeight (f.coeff i) ≤ IsogenyEstimates.absoluteLogHeight x + (Real.log 2 +
+      IsogenyEstimates.absoluteLogHeight ((toAffineInProof_2.coeff i : ℤ) : ℂ) + IsogenyEstimates.absoluteLogHeight (-((toAffineInProof_3.coeff i : ℤ) : ℂ))) := by
     intro i
     rw [hcoeff]
     have h1 := UnlikelyIntersections.HeightInequalities.univFinCases _ _ (coeffInProof_62 i) (hx.mul (hBi i))
     have h2 := UnlikelyIntersections.HeightInequalities.isAlgebraicIffIsIntegral _ _ hx (hBi i)
     linarith
-  have hsum : ∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.affineHeightImpl (f.coeff i) ≤
-      ∑ i ∈ Finset.range 7, IsogenyEstimates.affineHeightImpl (f.coeff i) :=
+  have hsum : ∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.absoluteLogHeight (f.coeff i) ≤
+      ∑ i ∈ Finset.range 7, IsogenyEstimates.absoluteLogHeight (f.coeff i) :=
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega))
       (fun i _ _ => UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightNonneg _ (hIsAlgebraicEqBy_24 i))
   have hsum2 := Finset.sum_le_sum (s := Finset.range 7) (fun i _ => htermImpl i)
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum2
-  have differentiableOnEqExp : Real.log (f.natDegree : ℝ) ≤ Real.log 6 := by
+  have argumentInProof_397 : Real.log (f.natDegree : ℝ) ≤ Real.log 6 := by
     rcases Nat.eq_zero_or_pos f.natDegree with h | h
     · rw [h, Nat.cast_zero, Real.log_zero]
       exact Real.log_nonneg (by norm_num)
@@ -291,7 +291,7 @@ namespace UnlikelyIntersections.HeightInequalities
 
 theorem affineHeightLog : UnlikelyIntersections.HeightInequalities.IsAlgebraicAffineHeightCondition := by
   obtain ⟨c1, hc1⟩ := UnlikelyIntersections.HeightInequalities.AddOrderOfEqIffIsAlgebraicIntCastTheory.affineHeightBound_19
-  set c0 := IsogenyEstimates.affineHeightImpl (1728 : ℂ) + Real.log 2 + 40 * c1 + 200 * Real.log 6 with hc0
+  set c0 := IsogenyEstimates.absoluteLogHeight (1728 : ℂ) + Real.log 2 + 40 * c1 + 200 * Real.log 6 with hc0
   refine ⟨280 + |c0|, by positivity, ?_⟩
   rintro N x y ⟨τ, τ', hτ', rfl, rfl⟩ hx
   have hN : 0 < N := by
@@ -303,7 +303,7 @@ theorem affineHeightLog : UnlikelyIntersections.HeightInequalities.IsAlgebraicAf
     · exact h
   have hNBound_5 : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
   obtain ⟨subfieldInProof_4, hF0, hm0⟩ := UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.finiteDimensionalMembership_2 {JInvariantUnlikelyIntersections.discriminantInProof τ} (by simpa using hx)
-  obtain ⟨l, hAlgebraMapNeZero, hl1Impl, hlj, F', -, hHFInProof_6, hF', -⟩ :=
+  obtain ⟨l, argumentInProof_405, hl1Impl, hlj, F', -, hHFInProof_6, hF', -⟩ :=
     JInvariantUnlikelyIntersections.G.algebraMapInProof_24 subfieldInProof_4 hF0 (JInvariantUnlikelyIntersections.discriminantInProof τ) (hm0 _ (by simp))
   have hIsAlgebraicEqBy_10 : IsAlgebraic ℚ l := by
     have h := Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (⟨l, hHFInProof_6⟩ : F')
@@ -311,9 +311,9 @@ theorem affineHeightLog : UnlikelyIntersections.HeightInequalities.IsAlgebraicAf
   have he : 256 * (l ^ 2 - l + 1) ^ 3 = JInvariantUnlikelyIntersections.discriminantInProof τ * (l ^ 2 * (l - 1) ^ 2) := by
     rw [JInvariantUnlikelyIntersections.G.FiniteZmultiplesMapZmultiplesTheory.powIdentity_330] at hlj
     have hd : l ^ 2 * (l - 1) ^ 2 ≠ 0 :=
-      mul_ne_zero (pow_ne_zero _ hAlgebraMapNeZero) (pow_ne_zero _ (sub_ne_zero.mpr hl1Impl))
+      mul_ne_zero (pow_ne_zero _ argumentInProof_405) (pow_ne_zero _ (sub_ne_zero.mpr hl1Impl))
     rw [← hlj, div_mul_cancel₀ _ hd]
-  obtain ⟨L, -, hc⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l hAlgebraMapNeZero hl1Impl
+  obtain ⟨L, -, hc⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l argumentInProof_405 hl1Impl
   have hτ : 0 < ((τ : ℂ) / 1).im := by simpa using τ.im_pos
   have hj0 : JInvariantUnlikelyIntersections.P.germInProof (IsogenyEstimates.TranscendenceMethod.Bernoulli'OneBernoulli'ThreeTheory.periodPair_15 1 τ hτ) = JInvariantUnlikelyIntersections.discriminantInProof τ := by
     rw [JInvariantUnlikelyIntersections.G.FiniteZmultiplesMapZmultiplesTheory.periodPairIdentity_5, div_one, JInvariantUnlikelyIntersections.unfoldUpperHalfPlaneEq]
@@ -378,7 +378,7 @@ theorem affineHeightLog : UnlikelyIntersections.HeightInequalities.IsAlgebraicAf
       linear_combination e + (m : ℂ) * hsN
   have hDiscriminantIdentity_2 : JInvariantUnlikelyIntersections.P.germInProof L' = JInvariantUnlikelyIntersections.discriminantInProof τ' := by
     rw [← JInvariantUnlikelyIntersections.G.FiniteZmultiplesMapZmultiplesTheory.unfoldEqInProof_11 _ _ hLogLeJ, JInvariantUnlikelyIntersections.G.FiniteZmultiplesMapZmultiplesTheory.periodPairIdentity_5, hq, JInvariantUnlikelyIntersections.unfoldUpperHalfPlaneEq]
-  have hb := UnlikelyIntersections.HeightInequalities.AddOrderOfEqIffIsAlgebraicIntCastTheory.affineHeightBound_15 l hIsAlgebraicEqBy_10 hAlgebraMapNeZero hl1Impl L hc (s / N) N hN complexInProof_7 hminImpl L' hL'
+  have hb := UnlikelyIntersections.HeightInequalities.AddOrderOfEqIffIsAlgebraicIntCastTheory.affineHeightBound_15 l hIsAlgebraicEqBy_10 argumentInProof_405 hl1Impl L hc (s / N) N hN complexInProof_7 hminImpl L' hL'
   rw [hDiscriminantIdentity_2] at hb
   have hlh := hc1 _ l hx he
   have hZeroLeLogHeightIdentity := UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightNonneg _ hx
@@ -387,10 +387,10 @@ theorem affineHeightLog : UnlikelyIntersections.HeightInequalities.IsAlgebraicAf
     Real.log_mul (by norm_num) (by exact_mod_cast hN.ne')
   rw [hLogLePow_17] at hb
   have habs := le_abs_self c0
-  have k1Impl : 0 ≤ |c0| * IsogenyEstimates.affineHeightImpl (JInvariantUnlikelyIntersections.discriminantInProof τ) := mul_nonneg (abs_nonneg _) hZeroLeLogHeightIdentity
+  have k1Impl : 0 ≤ |c0| * IsogenyEstimates.absoluteLogHeight (JInvariantUnlikelyIntersections.discriminantInProof τ) := mul_nonneg (abs_nonneg _) hZeroLeLogHeightIdentity
   have k2Impl : 0 ≤ |c0| * Real.log (N : ℝ) := mul_nonneg (abs_nonneg _) hLogBound_38
-  have hexpImpl : (280 + |c0|) * (IsogenyEstimates.affineHeightImpl (JInvariantUnlikelyIntersections.discriminantInProof τ) + Real.log (N : ℝ) + 1) =
-      280 * IsogenyEstimates.affineHeightImpl (JInvariantUnlikelyIntersections.discriminantInProof τ) + 280 * Real.log (N : ℝ) + 280 + |c0| * IsogenyEstimates.affineHeightImpl (JInvariantUnlikelyIntersections.discriminantInProof τ) +
+  have hexpImpl : (280 + |c0|) * (IsogenyEstimates.absoluteLogHeight (JInvariantUnlikelyIntersections.discriminantInProof τ) + Real.log (N : ℝ) + 1) =
+      280 * IsogenyEstimates.absoluteLogHeight (JInvariantUnlikelyIntersections.discriminantInProof τ) + 280 * Real.log (N : ℝ) + 280 + |c0| * IsogenyEstimates.absoluteLogHeight (JInvariantUnlikelyIntersections.discriminantInProof τ) +
         |c0| * Real.log (N : ℝ) + |c0| := by ring
   rw [hexpImpl]
   linarith

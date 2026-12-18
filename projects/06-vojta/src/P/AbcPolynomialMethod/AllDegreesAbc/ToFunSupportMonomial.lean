@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -225,4 +225,4 @@ theorem exa : PrimeSubmoduleCondition := by
   · exact submoduleDepIffSubmodule p K n k hn τ F E
   · exact supportMonomialEqG p K n k hn τ N hG
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

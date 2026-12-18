@@ -1,5 +1,5 @@
 module
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition2
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullHeightStatement
 public import P.ThetaNullHeights.SymmetricForms.Below
 public import P.ThetaNullHeights.PDerivationLifts.ConeCondition
 public import P.ThetaNullHeights.SizedThetaPresentations.ConeLift
@@ -32,27 +32,27 @@ def evalCexpMvPolynomial (τ : Matrix (Fin g) (Fin g) ℂ) {s D : ℕ} (q : (Fin
     (Fin D → Fin s × (Fin g → EvenCarrier g M) × Fin g)) : ℂ :=
   ∏ j, evalCexp τ (q.1 j) (∏ i with (q.2 i).1 = j, mvPolynomialInProof_264 τ (q.2 i).2)
 
-def SiegelNumberFieldCondition (M₀ : ℕ → ℕ → ℕ) (P : ∀ (g _ M : ℕ) (_ : Matrix (Fin g) (Fin g) ℂ) (L : Type) [Field L]
+def ForAllThetaNullPoints (M₀ : ℕ → ℕ → ℕ) (P : ∀ (g _ M : ℕ) (_ : Matrix (Fin g) (Fin g) ℂ) (L : Type) [Field L]
     [NumberField L], (L →+* ℂ) → (CharZeroDerivationRankGermData g M → L) → Prop) : Prop :=
   ∀ g n, 2 ≤ g → 0 < M₀ g n ∧ ∀ M, 0 < M → M₀ g n ∣ M → ∀ τ, SiegelImpl τ → ∀ (L : Type) [Field L] [NumberField L]
     (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L), ArithmeticAbelianHeightsCondition i (expInProof M τ) y → P g n M τ L i y
 
 variable (M₀ : ℕ → ℕ → ℕ) (G : ℕ → ℕ)
 
-def MvPolynomialTotalDegreeCondition_20 : Prop := SiegelNumberFieldCondition M₀ fun g n M τ _ _ _ _ _ => ∀ P : MvPolynomial (Fin g) ℂ, P ≠ 0 →
+def MvPolynomialTotalDegreeCondition_20 : Prop := ForAllThetaNullPoints M₀ fun g n M τ _ _ _ _ _ => ∀ P : MvPolynomial (Fin g) ℂ, P ≠ 0 →
   P.totalDegree ≤ n → ∃ c : CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M, evalCexp τ c P ≠ 0
 
-def NumberFieldAlgebraMapCondition_8 : Prop := SiegelNumberFieldCondition M₀ fun g n M τ L _ _ i y => ∀ s D, s + D ≤ n →
+def NumberFieldAlgebraMapCondition_8 : Prop := ForAllThetaNullPoints M₀ fun g n M τ L _ _ i y => ∀ s D, s + D ≤ n →
   ∃ (L' : Type) (_ : Field L') (_ : NumberField L') (_ : Algebra L L') (i' : L' →+* ℂ) (w : _ → L'),
     i'.comp (algebraMap L L') = i ∧ ArithmeticAbelianHeightsCondition i' (evalCexpMvPolynomial (M := M) (s := s) (D := D) τ) w ∧
       logHeightFinrank_3 L w ≤ (D * (g + 1) + 2 * s + 1) * logHeight y + G (g + n + M) * finrank ℚ L
 
-def EvenCarrierMatrixDetCondition : Prop := SiegelNumberFieldCondition M₀ fun g n M τ L _ _ i y =>
+def EvenCarrierMatrixDetCondition : Prop := ForAllThetaNullPoints M₀ fun g n M τ L _ _ i y =>
   let D := fun E : Fin g → EvenCarrier g M => matrixDet_5 M τ (Subtype.val ∘ E)
   D ≠ 0 ∧ ∀ w : _ → L, ArithmeticAbelianHeightsCondition i D w →
     (g + 2 - 1 / (n + 1 : ℝ)) * logHeight y ≤ logHeight w + G (g + n + M) * finrank ℚ L
 
-def PositivityImpl : Prop := SiegelNumberFieldCondition M₀ fun g n M τ L _ _ i y => ∀ (H : EvenCarrier g M → Fin g → L)
+def FormHeightLowerBound : Prop := ForAllThetaNullPoints M₀ fun g n M τ L _ _ i y => ∀ (H : EvenCarrier g M → Fin g → L)
   (Λ : Matrix (Fin g) (Fin g) ℂ), (∀ e, prodCexp_4 τ e = (i ∘ H e) ᵥ* Λ) → ∀ D ≤ 2 * g ^ 3,
     MvPolynomialIsHomogeneousCondition_10 H D ((D - 1 / (n + 1 : ℝ)) * logHeight y - G (g + n + M) * finrank ℚ L)
 
@@ -107,19 +107,19 @@ def ArithmeticAbelianHeightsCondition_130 (M₁ : ℕ → ℕ) : Prop := ∀ g, 
 
 def arithmeticAbelianHeights_60 (g n : ℕ) : ℕ := 100 * (g + 1) ^ 8 * (n + 1)
 
-def LiftPositivityCondition_3 : Prop := MvPolynomialTotalDegreeCondition_20 M₀ ∧ ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldAlgebraMapCondition_8 M₀ G' ∧ EvenCarrierMatrixDetCondition M₀ G'
+def LiftPositivityCondition_3 : Prop := MvPolynomialTotalDegreeCondition_20 M₀ ∧ ∀ G G', JumpLift 1 G G' → NumberFieldAlgebraMapCondition_8 M₀ G' ∧ EvenCarrierMatrixDetCondition M₀ G'
 def LiftPositivityCondition : Prop := ∀ M₁ G G', Lift G G' → MvPolynomialTotalDegreeCondition_20 M₁ → NumberFieldAlgebraMapCondition_8 M₁ G → EvenCarrierMatrixDetCondition M₁ G →
-  PositivityImpl (fun g n => M₁ g (arithmeticAbelianHeights_60 g n)) G'
+  FormHeightLowerBound (fun g n => M₁ g (arithmeticAbelianHeights_60 g n)) G'
 def LiftSizedConditionCondition_3 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_321 G'
 def LiftSizedConditionCondition_2 : Prop := ∀ G G', Lift G G' → SizedCondition G'
 def LiftPositivityCondition_4 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → LinearOrderFamCondition G → ConeRankCondition G'
 def LiftPositivityCondition_5 : Prop := IsNoetherianRingCharZeroCondition → PrimeCharPCondition_138 → ConeCondition_6 →
   ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → ConeRankCondition G → ArithmeticAbelianHeightsCondition_381 G'
 def LiftPositivityCondition_2 : Prop := DerivationMvPolynomialCondition_3 → ∀ M₁ M₂ M₃ G G', Lift G G' →
-  (ArithmeticAbelianHeightsCondition_32 M₁ fun g n M d => G (g + n + M) * d) → EvenCarrierMatrixDetCondition M₂ G → PositivityImpl M₃ G →
+  (ArithmeticAbelianHeightsCondition_32 M₁ fun g n M d => G (g + n + M) * d) → EvenCarrierMatrixDetCondition M₂ G → FormHeightLowerBound M₃ G →
     SpaceBallCondition (fun g n => M₁ g n * M₂ g n * M₃ g n) G'
-def LiftSizedConditionCondition : Prop := MatrixSiegelCondition_47 → ModelConditionCondition → ∀ M₁ M₂ G G', Lift G G' → (∀ g n, 2 ≤ g → 0 < M₂ g n) →
+def LiftSizedConditionCondition : Prop := ThetaConstDiagonalProduct → ModelConditionCondition → ∀ M₁ M₂ G G', Lift G G' → (∀ g n, 2 ≤ g → 0 < M₂ g n) →
   ArithmeticAbelianHeightsCondition_130 G M₁ → ArithmeticAbelianHeightsCondition_321 G → SizedCondition G → ArithmeticAbelianHeightsCondition_381 G → SpaceBallCondition M₂ G → BelowCondition G →
-    MatrixSiegelCondition_20 (fun g n => M₁ (max g 2) * M₂ (max g 2) (powLeAdd (max g 2) n)) fun g n M d => G' (g + n + M + d)
+    HalfDimBoundWith (fun g n => M₁ (max g 2) * M₂ (max g 2) (powLeAdd (max g 2) n)) fun g n M d => G' (g + n + M + d)
 
 end Arithmetic.AbelianHeights.ThetaNullHeight

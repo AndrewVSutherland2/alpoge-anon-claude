@@ -8,7 +8,7 @@ set_option autoImplicit false
 namespace PureShimuraBounds.Q
 open PureShimura PureShimuraBounds.J PureShimuraBounds.K
 
-theorem towerConditionAckCondition (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition)
+theorem towerConditionAckCondition (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition)
     (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (subringInProof_18 : CharZeroFamCondition_2) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix) (smImpl : PureShimuraBounds.F.IntermediateFieldAdjoinCondition_6) (fa : PureShimuraBounds.F.SequenceOfBlowupsSubmoduleCondition) (F : ℕ → ℕ) (g : SubmoduleCompletionPairIdentityData F)
     (re : SubmoduleIsHomogeneousCondition (casesZero (casesZero (casesZero F)))) (ok : ContainsSpecialLinearAckMinpolyData (casesZero (casesZero (casesZero (casesZero F))))) : AckCondition :=
   have g1 := submoduleCompletion_2 g.tosubmoduleCompletion

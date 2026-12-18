@@ -19,8 +19,8 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.localResolutionDataMatrix {
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {q : σ → ℕ} [∀ α, NeZero (q α)] {B B' e e' : ℝ}
     (h : w.SrcCompatAevalIffTgtData ω S n a q B e) (hB : B ≤ B') (he : e ≤ e') : w.SrcCompatAevalIffTgtData ω S n a q B' e' := by
   intro X hX
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h X hX
-  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, rEqZero, hfe.trans he, hf⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h X hX
+  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, argumentInProof_438, hfe.trans he, hf⟩
 
 theorem powBoundInProof_157 {x y : ℝ} {m n : ℕ} (hx : 1 ≤ x) (hxy : x ≤ y) (hmn : m ≤ n) : x ^ m ≤ y ^ n :=
   (pow_le_pow_left₀ (by linarith) hxy m).trans (pow_le_pow_right₀ (hx.trans hxy) hmn)

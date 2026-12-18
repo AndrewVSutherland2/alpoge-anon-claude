@@ -65,7 +65,7 @@ theorem degreeOfLeN (h : SublatticeMemMemIsComplData K e e') (g : SublatticeMemM
 
 theorem submoduleEqTop (h : SublatticeMemMemIsComplData K e e') (g : SublatticeMemMemIsComplData K f f') : SublatticeMemMemIsComplData K (e ⊔ f) (e' ⊓ f') := (h.symm.degreeOfLeN g.symm).symm
 
-theorem antiAntitone (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) {e e' : ℕ → L} (h : ∀ n, SublatticeMemMemIsComplData K (e n) (e' n))
+theorem antiAntitone (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) {e e' : ℕ → L} (h : ∀ n, SublatticeMemMemIsComplData K (e n) (e' n))
     (mono : Monotone e) : SublatticeMemMemIsComplData K (⨆ n, e n) (⨅ n, e' n) := by
   have anti : Antitone e' := fun m n l => (h m).normLeSingle (h n) (mono l)
   have compl : IsCompl (⨆ n, e n) (⨅ n, e' n) := by
@@ -91,13 +91,13 @@ def sublatticeInProof (K : Sublattice L) : Sublattice L where
   supClosed' := fun _ ⟨_, h⟩ _ ⟨_, g⟩ => ⟨_, h.submoduleEqTop g⟩
   infClosed' := fun _ ⟨_, h⟩ _ ⟨_, g⟩ => ⟨_, h.degreeOfLeN g⟩
 
-theorem sublatticeMembership (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) {e : ℕ → L} (h : ∀ n, e n ∈ sublatticeInProof K)
+theorem sublatticeMembership (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) {e : ℕ → L} (h : ∀ n, e n ∈ sublatticeInProof K)
     (anti : Antitone e) : ⨅ n, e n ∈ sublatticeInProof K := by
   choose e' he using h
   exact ⟨_, (SublatticeMemMemIsComplData.antiAntitone closed (fun n => (he n).symm) fun m n l => (he n).normLeSingle (he m) (anti l)).symm⟩
 
 theorem sublatticeInProof_3.{u} {L : Type u} [CompleteRankLattice L] {K : Sublattice L} (hb : ⊥ ∈ K) (ht : ⊤ ∈ K)
-    (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) : ∃ (Ω : Type u) (_ : MeasurableSpace Ω) (C : MeasurableSpaceMeasureFinCellData Ω L),
+    (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) : ∃ (Ω : Type u) (_ : MeasurableSpace Ω) (C : MeasurableSpaceMeasureFinCellData Ω L),
       (∀ e ∈ sublatticeInProof K, ∃ E, MeasurableSet E ∧ C.cell E = e) ∧ ∀ S ∈ K, C.MeasurableSetCellCondition S := by
   let _ : BoundedOrder (sublatticeInProof K) := Subtype.boundedOrder ⟨_, (SublatticeMemMemIsComplData.top hb ht).symm⟩ ⟨_, SublatticeMemMemIsComplData.top hb ht⟩
   let _ : DistribLattice (sublatticeInProof K) := .ofInfSupLe fun a b c => by

@@ -7,7 +7,7 @@ open SiegelModularVarieties OptimalSubvarieties OptimalSubvarieties.matrixInProo
 open SiegelOptimalBounds (E)
 attribute [local irreducible] SiegelOptimalBounds.E
 
-theorem evalIffAeval (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {κ : Type} [Fintype κ] {j R v e w : ℕ} (hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R)
+theorem evalIffAeval (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {κ : Type} [Fintype κ] {j R v e w : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R)
     {f : κ → (Option (Fin v) → ℂ) → ℂ} (hf : ∀ c, divisorsImageImage e (f c)) (t : κ → ℂ) (I : Fin v → κ)
     (hw : Fintype.card κ * (e + 1) ^ (v + 1) + j * v ≤ w) (c1 : w + 2 + j * Fintype.card κ ≤ R) (c2 : (e + 1) ^ (v + 1) ≤ R)
     (c3Impl : 1 + (v + 1) * e ≤ R) (ofNatCond : 1 + j ≤ R) {y : Fin j → κ → ℂ}
@@ -49,7 +49,7 @@ theorem evalIffAeval (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0
     refine xMemK (isAlgebraicInProof_36 (submoduleSubmodule_2.mprInProof Finset.univ fun m => (submoduleSubmodule_2.const (bL (some (c, m)))).mul
       (submoduleSubmodule_2.inlMemInr Finset.univ fun o => submoduleSubmoduleGtPow (submoduleSubmodule_2.existsArithmeticAbelianHeights o) (m o))) (x := fun l => b' (.inr (i, I l)))
       (fun l => hL ▸ tMembership_7 ⟨.inr (i, l), rfl⟩) (t := t c) ?_ fun z => (hp i c).2 ?_)
-    · have key := h3 _ (SmoothHypersurfacesImpl.mprInProof Finset.univ (fun m : Option (Fin v) → Fin (e + 1) => ((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr (Sum.inl (some (c, m))))).mul
+    · have key := h3 _ (IntPolyFunOfSize.mprInProof Finset.univ (fun m : Option (Fin v) → Fin (e + 1) => ((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr (Sum.inl (some (c, m))))).mul
         (MvPolynomialSubmoduleCondition_2.inlMemInr Finset.univ fun o : Option (Fin v) => (MvPolynomialSubmoduleCondition_2.pow (f := fun x => o.elim (x (Sum.inr (Sum.inr (i, c))))
           fun l => x (Sum.inr (Sum.inr (i, I l)))) (by cases o <;> exact MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights _) (m o)).mono
           (Nat.le_of_lt_succ (m o).2))).mono (by simpa using c3Impl)) (by simpa using c2))
@@ -61,7 +61,7 @@ theorem evalIffAeval (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0
       simp only [Sum.elim_inl, Sum.elim_inr, Option.elim_some, Option.elim_none] at key
       exact key z
   have mem : ∀ l, a' l ∈ L := fun l => by
-    have key := h3 _ (SmoothHypersurfacesImpl.intermediateFieldGt ((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inl (Sum.inr l))).mono (by omega)) (((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr (Sum.inl none))).mul
+    have key := h3 _ (IntPolyFunOfSize.intermediateFieldGt ((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inl (Sum.inr l))).mono (by omega)) (((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr (Sum.inl none))).mul
         (MvPolynomialSubmoduleCondition_2.inlMemInr Finset.univ fun i => MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr (Sum.inr (i, cc l i))))).mono (by simpa using ofNatCond)) (by omega))
     simp only [Sum.elim_inl, Sum.elim_inr, Option.elim_some, Option.elim_none] at key
     rw [sub_eq_zero.1 (key (by rw [← hu]; exact sub_self _))]

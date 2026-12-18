@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.IsSaturated
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.SatisfiesClause
 
 namespace ComputableAlgebraicNumbers.ToReREPredTheory
 
@@ -137,10 +137,10 @@ theorem rEPredGt_8 {axImpl : ℕ × ℕ → ℕ} (h : Computable axImpl) :
       z.1.2 = ([], [(axImpl (z.1.1.1, z.2.1), z.2.2)])) (by pairInProof_28))
       (ComputablePred.to_re (by pairInProof_28)))))
 
-theorem closedIffMvPolynomial {τ : U → Prop} {axImpl : ℕ → ℕ} {c : ℕ} : (∀ k, submoduleResidueField axImpl c k → IsSaturatedImpl τ k) ↔
-    (∀ x y z w, ∀ k ∈ baseVarIntVar x y z w, IsSaturatedImpl τ k) ∧
-    (∀ (s t : VarNatNegPairCases) x e, ∀ k ∈ pairGetD s.encodeBound_2 t.encodeBound_2 x e, IsSaturatedImpl τ k) ∧
-    (∀ (φ ψ : BaseIntNotPairCases) x l e, ∀ k ∈ pairInProof_7 φ.encodeBound_2 ψ.encodeBound_2 x l e, IsSaturatedImpl τ k) ∧
+theorem closedIffMvPolynomial {τ : U → Prop} {axImpl : ℕ → ℕ} {c : ℕ} : (∀ k, submoduleResidueField axImpl c k → SatisfiesClause τ k) ↔
+    (∀ x y z w, ∀ k ∈ baseVarIntVar x y z w, SatisfiesClause τ k) ∧
+    (∀ (s t : VarNatNegPairCases) x e, ∀ k ∈ pairGetD s.encodeBound_2 t.encodeBound_2 x e, SatisfiesClause τ k) ∧
+    (∀ (φ ψ : BaseIntNotPairCases) x l e, ∀ k ∈ pairInProof_7 φ.encodeBound_2 ψ.encodeBound_2 x l e, SatisfiesClause τ k) ∧
     (∀ n e, τ (axImpl n, e)) ∧ ¬ τ (c, [], Z) := by
   constructor
   · intro h
@@ -148,15 +148,15 @@ theorem closedIffMvPolynomial {τ : U → Prop} {axImpl : ℕ → ℕ} {c : ℕ}
       fun s t x e k hk => h k (.inr (.inl ⟨((_, _), x, e), ⟨s, rfl⟩, ⟨t, rfl⟩, hk⟩)),
       fun s t x l e k hk => h k (.inr (.inr (.inl ⟨((_, _), x, l, e), ⟨s, rfl⟩, ⟨t, rfl⟩, hk⟩))),
       fun n e => ?_, ?_⟩
-    · simpa [IsSaturatedImpl] using h _ (.inr (.inr (.inr (.inl ⟨(n, e), rfl⟩))))
-    · simpa [IsSaturatedImpl] using h _ (.inr (.inr (.inr (.inr rfl))))
+    · simpa [SatisfiesClause] using h _ (.inr (.inr (.inr (.inl ⟨(n, e), rfl⟩))))
+    · simpa [SatisfiesClause] using h _ (.inr (.inr (.inr (.inr rfl))))
   · rintro ⟨h1, h2, h3, h4, h5⟩ k (⟨y, h⟩ | ⟨⟨⟨_, _⟩, y⟩, ⟨s, rfl⟩, ⟨t, rfl⟩, h⟩ |
       ⟨⟨⟨_, _⟩, y⟩, ⟨s, rfl⟩, ⟨t, rfl⟩, h⟩ | ⟨y, rfl⟩ | rfl)
     · exact h1 _ _ _ _ k h
     · exact h2 _ _ _ _ k h
     · exact h3 _ _ _ _ _ k h
-    · simpa [IsSaturatedImpl] using h4 _ _
-    · simpa [IsSaturatedImpl] using h5
+    · simpa [SatisfiesClause] using h4 _ _
+    · simpa [SatisfiesClause] using h5
 
 section
 variable (s t : VarNatNegPairCases) (φ ψ : BaseIntNotPairCases) (i : ℕ) (l : List ℕ)
@@ -176,15 +176,15 @@ theorem pairIdentity_2 : Nat.pair 6 (Nat.pair (Encodable.encode l) φ.encodeBoun
 end
 
 theorem iffIsSaturated {τ : U → Prop} {u : U} {n p : List U} :
-    IsSaturatedImpl τ (u :: n, p) ↔ (τ u → IsSaturatedImpl τ (n, p)) := by simp [IsSaturatedImpl]
+    SatisfiesClause τ (u :: n, p) ↔ (τ u → SatisfiesClause τ (n, p)) := by simp [SatisfiesClause]
 
-theorem isSaturatedIffFalse {τ : U → Prop} : IsSaturatedImpl τ ([], []) ↔ False := by simp [IsSaturatedImpl]
+theorem isSaturatedIffFalse {τ : U → Prop} : SatisfiesClause τ ([], []) ↔ False := by simp [SatisfiesClause]
 
-theorem isSaturatedIff_2 {τ : U → Prop} {u : U} : IsSaturatedImpl τ ([], [u]) ↔ τ u := by simp [IsSaturatedImpl]
+theorem isSaturatedIff_2 {τ : U → Prop} {u : U} : SatisfiesClause τ ([], [u]) ↔ τ u := by simp [SatisfiesClause]
 
-theorem iffIsSaturated_2 {τ : U → Prop} {u v : U} : IsSaturatedImpl τ ([], [u, v]) ↔ (¬ τ u → τ v) := by
+theorem iffIsSaturated_2 {τ : U → Prop} {u v : U} : SatisfiesClause τ ([], [u, v]) ↔ (¬ τ u → τ v) := by
   rw [← or_iff_not_imp_left]
-  simp [IsSaturatedImpl]
+  simp [SatisfiesClause]
 
 def powLeDist_2 {Ω : Type} (ι : ℕ → Ω) (e : padicAlgCl) (i : ℕ) : Ω := ι (e.1.getD i e.2)
 

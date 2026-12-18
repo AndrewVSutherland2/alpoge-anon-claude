@@ -279,9 +279,9 @@ theorem endMulVecLin : MinpolySeparableCondition_3 := by
   obtain ⟨w, hwI, hNotLeIffExists_5⟩ := SetLike.not_le_iff_exists.mp hnot
   have hEigenspaceIdentity : w ∉ ⨆ i : ℤ, f.eigenspace (i : K) := hNotLeIffExists_5
   obtain ⟨analyticAtInProof, hAnalyticAtRange, hLogEqLogNonneg_93, hw0⟩ := aevalNeZero_53 hD hEigenspaceIdentity
-  set finsuppStrictBound := aeval f (lagrangeBasis f analyticAtInProof) w with argInProof_23
-  have hEigenspace : finsuppStrictBound ∈ I := aevalMemI I hIf _ w hwI
-  have hEigenspaceEqAnalyticAt : finsuppStrictBound ∈ f.eigenspace analyticAtInProof := aevalMemEigenspace_2 hD analyticAtInProof w
+  set argumentInProof_399 := aeval f (lagrangeBasis f analyticAtInProof) w with argInProof_23
+  have hEigenspace : argumentInProof_399 ∈ I := aevalMemI I hIf _ w hwI
+  have hEigenspaceEqAnalyticAt : argumentInProof_399 ∈ f.eigenspace analyticAtInProof := aevalMemEigenspace_2 hD analyticAtInProof w
   obtain ⟨φ, hφ1, hAnalyticAt_11⟩ := existsProjectiveExistsDualEqOne_3 analyticAtInProof hLogEqLogNonneg_93
   obtain ⟨hNpos, hNe⟩ := denIdentity_23 φ (minpolyRoots f)
   set N := ∏ μ ∈ minpolyRoots f, (φ μ).den with hN
@@ -397,11 +397,11 @@ theorem endMulVecLin : MinpolySeparableCondition_3 := by
       exact Submodule.mem_sInf.mpr fun V hV => hV.1 a (Submodule.mem_sInf.mp ha V hV) b (Submodule.mem_sInf.mp hb V hV)
     have hfix : ∀ b, T *ᵥ b = b → ∀ c' ∈ J, colIdentity L K c' b ∈ J := by
       intro b hb
-      let abcAndLogarithmicRadicalBound_7 : MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K :=
+      let argumentInProof_201 : MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K :=
         { toFun := fun c' => colIdentity L K c' b
           map_add' := fun _ _ => colIdentityIdentity_31 L _ _ _
           map_smul' := fun _ _ => colIdentityIdentity_33 L _ _ _ }
-      let mulIdentity : adjoinFiniteDimensional n K := J ⊓ J.comap abcAndLogarithmicRadicalBound_7
+      let mulIdentity : adjoinFiniteDimensional n K := J ⊓ J.comap argumentInProof_201
       have hMulIdentityEqSqrt : J ≤ mulIdentity := by
         refine sInf_le ⟨?_, fun v => ⟨hJLeIsLocalRing v, ?_⟩⟩
         · rintro a ⟨haJ, hALeB⟩ a' ⟨hMulLeMulOfNonnegRightIdentity_28, eigenspaceInProof_4⟩
@@ -432,11 +432,11 @@ theorem endMulVecLin : MinpolySeparableCondition_3 := by
       exact hz c' hc'.2
     have hNeInProof : J ⊓ I ≠ ⊥ := by
       rw [Submodule.ne_bot_iff]
-      refine ⟨finsuppStrictBound, ⟨?_, hEigenspace⟩, hw0⟩
-      rcases hsplit analyticAtInProof finsuppStrictBound hEigenspaceEqAnalyticAt with h | ⟨u, hu⟩
+      refine ⟨argumentInProof_399, ⟨?_, hEigenspace⟩, hw0⟩
+      rcases hsplit analyticAtInProof argumentInProof_399 hEigenspaceEqAnalyticAt with h | ⟨u, hu⟩
       · exfalso
         rw [hTvImpl _ _ hEigenspaceEqAnalyticAt, hp _ hAnalyticAtRange] at h
-        have : (c analyticAtInProof - 1) • finsuppStrictBound = 0 := by rw [sub_smul, h, one_smul, sub_self]
+        have : (c analyticAtInProof - 1) • argumentInProof_399 = 0 := by rw [sub_smul, h, one_smul, sub_self]
         exact hw0 ((smul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hAnalyticAtIdentity_11))
       · rw [hu]; exact hJLeIsLocalRing u
     exact le_trans (hI.2 ⟨hNeInProof, hTopIdentity_39⟩ inf_le_right) (le_trans inf_le_left hJn)

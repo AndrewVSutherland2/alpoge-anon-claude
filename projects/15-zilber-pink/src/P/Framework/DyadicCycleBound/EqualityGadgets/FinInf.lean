@@ -44,7 +44,7 @@ def sumMemSubmodule_2 (a : X × FrameCondition D IsSymmSubCondition → Λ → W
       a (injectiveInjective_2 π g 0 o) (ofNatCond cl g 0 j) = a (injectiveInjective_2 π g 2 o) (ofNatCond cl g 2 j)) ∧
     ∀ j : Fin z, j < n (expIdentity_5 g) o - toAffinePoint (injectiveInjective n o g) * 4 →
       a (injectiveInjective_2 π g 1 o) (ofNatCond cl g 1 j) = a (injectiveInjective_2 π g 3 o) (ofNatCond cl g 3 j)
-def uniformMordellCountSharpEqRoot (a : X × FrameCondition D IsSymmSubCondition → Λ → W) (g : TwoFamGenSymData D IsSymmSubCondition) (o : X) (j : ℕ) : Fin 4 → Fin 4 → W :=
+def cellBlock (a : X × FrameCondition D IsSymmSubCondition → Λ → W) (g : TwoFamGenSymData D IsSymmSubCondition) (o : X) (j : ℕ) : Fin 4 → Fin 4 → W :=
   submoduleRow (ofNatCond_2 cl g (injectiveInjective n o g)) j fun v => a (injectiveInjective_2 π g v o)
 
 variable {π cl n}
@@ -68,8 +68,8 @@ lemma condIffInjectiveInjective (hn : ∀ k o, n k o ≤ z) (a : X × FrameCondi
     (∀ k o (j : Fin z), j < n k o → a (valuationLtOne_3 π k.1 false o, cond false k.2.2 k.2.1) (cl k false j) =
       a (valuationLtOne_3 π k.1 true o, cond true k.2.2 k.2.1) (cl k true j)) ↔
     sumMemSubmodule_2 π cl n a ∧ ∀ u : (TwoFamGenSymData D IsSymmSubCondition × X) × Fin z, u.2 < toAffinePoint (injectiveInjective n u.1.2 u.1.1) →
-      uniformMordellCountSharpEqRoot π cl n a u.1.1 u.1.2 u.2 0 = uniformMordellCountSharpEqRoot π cl n a u.1.1 u.1.2 u.2 2 ∧
-      uniformMordellCountSharpEqRoot π cl n a u.1.1 u.1.2 u.2 1 = uniformMordellCountSharpEqRoot π cl n a u.1.1 u.1.2 u.2 3 := by
+      cellBlock π cl n a u.1.1 u.1.2 u.2 0 = cellBlock π cl n a u.1.1 u.1.2 u.2 2 ∧
+      cellBlock π cl n a u.1.1 u.1.2 u.2 1 = cellBlock π cl n a u.1.1 u.1.2 u.2 3 := by
   simp only [elimSubtype.surjective.forall, Sum.forall, Sum.elim_inl, Sum.elim_inr, sumMemSubmodule_2, and_assoc,
     Prod.forall (β := Fin z), Prod.forall (β := X)]
   refine and_congr Iff.rfl (forall_and.symm.trans (Iff.trans (forall_congr' fun g =>

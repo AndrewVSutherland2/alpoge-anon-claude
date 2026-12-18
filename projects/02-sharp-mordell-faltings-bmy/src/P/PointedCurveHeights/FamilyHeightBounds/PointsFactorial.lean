@@ -41,7 +41,7 @@ theorem detLogIff (Γ : NodalFamilyLemmas.PowersChainRestrictData) (σ : P.Split
   · obtain ⟨i, k⟩ := (Set.ext_iff.1 σ.divisor w).1 m
     exact ⟨i.succ, k⟩
 
-theorem finrankEqLogHeight (Γ : NodalFamilyLemmas.PowersChainRestrictData) (idealSpan : NodalFamilyLemmas.SmoothCurveSpecCondition) (σ : P.Split E n) {S} (good : P.PrimeIsDedekindDomainCondition S) {c : P.C.X}
+theorem finrankEqLogHeight (Γ : NodalFamilyLemmas.PowersChainRestrictData) (idealSpan : NodalFamilyLemmas.SmoothCurveSpecCondition) (σ : P.Split E n) {S} (good : P.IsGoodOutside S) {c : P.C.X}
     (m : c ∈ insert P.x.valuationLtOne_4 (P.Δ : Set P.C.X)) (ev : P.C.X.presheaf.stalk c →+* E) [IsLocalHom ev]
     (const : ∀ a s, algebraMap _ P.C.field s = algebraMap F _ a → ev s = algebraMap F E a)
     {G : MvPolynomial (Fin 2) F} {s : Fin 2 → P.C.X.presheaf.stalk c}
@@ -105,7 +105,7 @@ theorem pointsFactorial (Γ : NodalFamilyLemmas.PowersChainRestrictData) (St : N
   · rw [algebraMapEqFinrank Γ.restrictInProof_7]
     exact mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
   have mem (f) : f ∈ (w y).1 ↔ f ∈ localRing y.valuationLtOne_4 := SetLike.ext_iff.1 (hw y) f
-  obtain ⟨ρ, _, rc, val⟩ := valueImpl (w y)
+  obtain ⟨ρ, _, rc, val⟩ := exists_residue_ringHom (w y)
   refine ⟨(w y).1, mem, or_iff_not_imp_left.2 fun a => ⟨ρ ⟨_, not_not.1 a⟩, val ⟨_, _⟩, ?_⟩⟩
   by_cases b : i (z 1) ∈ (w y).1
   swap

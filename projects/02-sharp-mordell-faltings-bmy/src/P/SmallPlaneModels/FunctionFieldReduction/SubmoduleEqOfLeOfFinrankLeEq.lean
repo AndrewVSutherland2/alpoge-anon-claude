@@ -35,30 +35,30 @@ private theorem valueEqZero_1156 : R.cardFactorial_5 0 = 0 := by
   rw [← algebraMapIdentity_78, map_zero, map_zero, coeffEqZero_4]
 
 theorem constantZeroMapZero {κ Q : Type} [Fintype κ] [DecidableEq κ] [Fintype Q] {u : Q → L} (hu : R.UnivSupCondition_3 u)
-    {constantZeroImpl : L} (hB0 : R.valuationValueGroup constantZeroImpl = 1) {g : κ → L} {w : κ → Q → F}
-    (hg : ∀ a, constantZeroImpl * g a = ∑ q, algebraMap F L (w a q) * u q)
+    {argumentInProof_141 : L} (hB0 : R.valuationValueGroup argumentInProof_141 = 1) {g : κ → L} {w : κ → Q → F}
+    (hg : ∀ a, argumentInProof_141 * g a = ∑ q, algebraMap F L (w a q) * u q)
     (hvImpl : ∀ a q, R.valuationValueGroup (algebraMap F L (w a q)) ≤ 1) {J : κ → Q}
     (hJImpl : ∀ a b, w a (J b) = if a = b then 1 else 0) : R.UnivSupCondition_3 g := by
-  have hConstantZeroIdentity_6 : constantZeroImpl ∈ R.W := iffValuationLeOneIff.mpr hB0.le
-  have hConstantZeroDistinct : constantZeroImpl ≠ 0 := by
+  have hConstantZeroIdentity_6 : argumentInProof_141 ∈ R.W := iffValuationLeOneIff.mpr hB0.le
+  have hConstantZeroDistinct : argumentInProof_141 ≠ 0 := by
     intro h0
     rw [h0, map_zero] at hB0
     exact zero_ne_one hB0
   have htermImpl : ∀ a q, algebraMap F L (w a q) * u q ∈ R.W := fun a q =>
     (algebraMapIdentity_244 (hvImpl a q) (hu.mem q)).1
-  have hConstantZeroIdentity_4 : ∀ a, constantZeroImpl * g a ∈ R.W := fun a => by
+  have hConstantZeroIdentity_4 : ∀ a, argumentInProof_141 * g a ∈ R.W := fun a => by
     rw [hg a]
     exact R.W.sum_mem fun q _ => htermImpl a q
   have hgW : ∀ a, g a ∈ R.W := fun a => by
     have := (mapInvInvOneMem (hConstantZeroIdentity_4 a) hB0).1
     rwa [mul_div_cancel_left₀ _ hConstantZeroDistinct] at this
   refine ⟨hgW, Fintype.linearIndependent_iff.mpr fun l hl b => ?_⟩
-  have hres : ∀ a, R.existsPresheafStalk (constantZeroImpl * g a) =
+  have hres : ∀ a, R.existsPresheafStalk (argumentInProof_141 * g a) =
       ∑ q, R.cardFactorial_5 (algebraMap F k (w a q)) • R.existsPresheafStalk (u q) := fun a => by
     rw [hg a, sumIdentity_50 fun q _ => htermImpl a q]
     exact Finset.sum_congr rfl fun q _ => (algebraMapIdentity_244 (hvImpl a q) (hu.mem q)).2
   have hsum : ∑ q, (∑ a, l a * R.cardFactorial_5 (algebraMap F k (w a q))) • R.existsPresheafStalk (u q) = 0 := by
-    have h1 : ∑ a, l a • R.existsPresheafStalk (constantZeroImpl * g a) = R.existsPresheafStalk constantZeroImpl * ∑ a, l a • R.existsPresheafStalk (g a) := by
+    have h1 : ∑ a, l a • R.existsPresheafStalk (argumentInProof_141 * g a) = R.existsPresheafStalk argumentInProof_141 * ∑ a, l a • R.existsPresheafStalk (g a) := by
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [huHcardIdentity_2 hConstantZeroIdentity_6 (hgW a), mul_smul_comm]

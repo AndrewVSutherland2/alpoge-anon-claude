@@ -48,7 +48,7 @@ theorem AddBoundPowBoundLevelLamLevelData.existsSubgroupEquivTopBot (h : K.AddBo
     {B : Type} [Fintype B] {top bot : B → σ} (c : B → ℤ) {Z : σ → submoduleInProof_63} {z : σ → ℝ}
     (hs : InjectiveTopCondition top bot) (hB : Fintype.card B ≤ K.Q) (hZImpl : LocMeasureCondition_4 Z z 0)
     (hc : ∀ β, |(c β : ℝ)| * Real.exp (z (bot β) + K.realInProof_15) ≤ Real.exp (z (top β))) :
-    ∃ g : subgroupEquiv, ExplicitBoundsCondition (submoduleInProof_91 g Z) (submoduleInProof_211 (topBot_5 top bot c) Z) (K.π / 4) := by
+    ∃ g : mixedRenamingGroup, ExplicitBoundsCondition (submoduleInProof_91 g Z) (submoduleInProof_211 (topBot_5 top bot c) Z) (K.π / 4) := by
   classical
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, -, -, -, -, -, -, -, -, -, botInProof_3, hZInProof⟩ := submoduleConditionLocMeasure

@@ -42,12 +42,12 @@ theorem supportMonomialLeDist_2 (hA : d.NumberFieldAlgebraMapCondition 2000) {y 
     (hl : 1 ≤ l) :
     ∃ (z : A.M.F) (N : ℕ), A.IsFiniteStepGenerated z ∧ BinaryForms.IsIntegerStepWithin z N ∧ (N : ℝ) ≤ l * R + 3 ∧ |z.firstMoment| ≤ 2 ∧
       d.D z ≤ l * B ∧ dist z (l.toNNReal • y) ≤ 2 := by
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := by linarith
+  have argumentInProof_405 : (0 : ℝ) ≤ l := by linarith
   have hy' := ZeroFreeHalfPlane.IsRat.isRatInProof hy l.toNNReal
-  rw [Real.coe_toNNReal _ hAlgebraMapNeZero] at hy'
+  rw [Real.coe_toNNReal _ argumentInProof_405] at hy'
   obtain ⟨z, hf, hm, hD, hd, spanUniv_33, -⟩ := distBound_45 hA hy' one_pos (le_refl (l * R + 2 * 1))
   refine ⟨z, ⌈l * R + 2 * 1⌉₊, hf, supportMonomial_7 hm, ?_, by linarith, hD, by linarith⟩
-  have hR : 0 ≤ l * R := mul_nonneg hAlgebraMapNeZero (ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.IsRat.rNonneg hy)
+  have hR : 0 ≤ l * R := mul_nonneg argumentInProof_405 (ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.IsRat.rNonneg hy)
   have := Nat.ceil_lt_add_one (by linarith : (0 : ℝ) ≤ l * R + 2 * 1)
   linarith
 

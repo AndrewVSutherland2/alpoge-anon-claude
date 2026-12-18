@@ -172,7 +172,7 @@ theorem isLocalRingEqAeval {σ : Type} (w : σ → O) (P : MvPolynomial σ ℤ) 
     · intro i; simp
   exact RingHom.congr_fun e P
 
-theorem optionEquivLeftNeAeval_2 {σ : Type} (π : O) (hValueNeZero : π ≠ 0) (hπ : π ∈ IsLocalRing.maximalIdeal O)
+theorem optionEquivLeftNeAeval_2 {σ : Type} (π : O) (argumentInProof_428 : π ≠ 0) (hπ : π ∈ IsLocalRing.maximalIdeal O)
     (w : σ → O) (H : MvPolynomial (Option σ) ℤ) (hH : H ≠ 0)
     (h : aeval (fun o => o.elim π w) H = 0) :
     (optionEquivLeft ℤ σ H).trailingCoeff ≠ 0 ∧
@@ -199,7 +199,7 @@ theorem optionEquivLeftNeAeval_2 {σ : Type} (π : O) (hValueNeZero : π ≠ 0) 
         Nat.sub_add_cancel (Polynomial.natTrailingDegree_le_of_mem_supp k hk)]
     rcases mul_eq_zero.1 h2 with h3 | h3
     · exact h3
-    · exact absurd h3 (pow_ne_zero mvPolynomialInProof hValueNeZero)
+    · exact absurd h3 (pow_ne_zero mvPolynomialInProof argumentInProof_428)
   have hres := congrArg (IsLocalRing.residue O) hsum
   rw [map_sum, map_zero, Finset.sum_eq_single mvPolynomialInProof] at hres
   · rw [map_mul, map_pow, Nat.sub_self, pow_zero, mul_one] at hres
@@ -275,7 +275,7 @@ theorem smoothHypersurfacesEffectiveForm : CutOutInWeightFinrankCondition := by
   intro G G' hL logHeightInProof_12 s d N X φ O hy hφ finsuppSingle_53 hl
   obtain ⟨phiInProof_4, -, integralNormalizationInProof, -, quotInProof_4, spanInProof_20, -⟩ := logHeightInProof_12
   have filterInProof_55 := hL.1
-  have hG : ∀ b, b ≤ G b := fun b => (filterInProof_55.valuationStrictBound_2 b).le
+  have hG : ∀ b, b ≤ G b := fun b => (filterInProof_55.lt_apply b).le
   let E : FieldCharZeroCharZeroQuotData := { K := X.K, τ := Fin X.n, y := X.τ, indep := X.basis.1 }
   have hn : X.n ≤ s := by
     have hT : Function.Injective X.T := fun a b h =>
@@ -298,7 +298,7 @@ theorem smoothHypersurfacesEffectiveForm : CutOutInWeightFinrankCondition := by
     rw [← O.mem_nonunits_iff, O.mem_nonunits_iff_or]
     right; rwa [inv_inv]
   have hOMembership : π ∈ O := O.mem_of_valuation_le_one _ hWithZeroIdentity_3.le
-  have hValueNeZero : π ≠ 0 := inv_ne_zero hZeroMemDistinct_2
+  have argumentInProof_428 : π ≠ 0 := inv_ne_zero hZeroMemDistinct_2
   set x : Fin N → X.K := fun i => φ i * π with hxdef
   have hx : ∀ i, x i ∈ O := by
     intro i
@@ -347,7 +347,7 @@ theorem smoothHypersurfacesEffectiveForm : CutOutInWeightFinrankCondition := by
         rw [vAddRingChar]; exact hAevalEqAlgebraMap_4
       exact (map_eq_zero_iff O.subtype Subtype.val_injective).1 e
     have hIsLocalRingIdentity_2 : π' ∈ IsLocalRing.maximalIdeal O := (O.valuation_lt_one_iff π').2 hWithZeroIdentity_3
-    have hSubtypeDistinct_5 : π' ≠ 0 := fun h => hValueNeZero (congrArg Subtype.val h)
+    have hSubtypeDistinct_5 : π' ≠ 0 := fun h => argumentInProof_428 (congrArg Subtype.val h)
     obtain ⟨hP0, hP⟩ := smoothHypersurfacesEffectiveForm.optionEquivLeftNeAeval_2 O π' hSubtypeDistinct_5 hIsLocalRingIdentity_2 w' H hH0 hO'
     refine ⟨_, hP0, smoothHypersurfacesEffectiveForm.boundedDegreeSumAlgEquiv_2 H boundedDegree_138 _, ?_⟩
     have vAddRingChar : (fun j => IsLocalRing.residue O (w' j)) = fun o => o.elim (r i) E'.y := by
@@ -363,9 +363,9 @@ theorem smoothHypersurfacesEffectiveForm : CutOutInWeightFinrankCondition := by
     (hφ.1.trans hg1) hr
   refine ⟨a, ha0, fun i => (habs i).trans (Nat.pow_le_pow_right (by norm_num) ?_), ?_⟩
   · have h5 : G (G (G (G (G s)))) = G^[5] s := rfl
-    have extInProof_19 : N ≤ G^[5] s := hφ.1.trans (filterInProof_55.bLePow 5 s)
+    have extInProof_19 : N ≤ G^[5] s := hφ.1.trans (filterInProof_55.le_iterate 5 s)
     rw [h5]
-    exact hL.le (filterInProof_55.mulLeMax le_rfl extInProof_19) (by norm_num)
+    exact hL.le (filterInProof_55.mul_le_iterate_succ le_rfl extInProof_19) (by norm_num)
   · intro c hc
     apply hrel c
     have e : (∑ i, smoothHypersurfacesEffectiveForm.algebraMapCodRestrict_4 O setInProof_6 (c i) * (⟨x i, hx i⟩ : O)) =

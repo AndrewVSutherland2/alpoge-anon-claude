@@ -179,7 +179,7 @@ def ArithmeticAbelianHeightsCondition_49 : Prop := CardInjectiveSupportMonomialP
   Scheme.SubmoduleSpanCondition_13 → Scheme.SubfieldValuationSubringCondition → Scheme.NumberFieldSmoothCurveCondition_15 → FieldAlgebraMapCondition → ArithmeticAbelianHeightsCondition_23
 def SchemeTowerConstantsCondition : Prop := Scheme.CMFieldPropertiesCentreSmoothCurve → NumberFieldSmoothCurveCondition_31
 def ValuationConditionBaseBoundCondition : Prop := Scheme.CMFieldPropertiesCentreSmoothCurve → Scheme.NumberFieldSmoothCurveCondition_11 → Scheme.GroundNumberFieldCondition → Scheme.SubmoduleSpanCondition_13 → Scheme.MvPolynomialFinrankCondition →
-  Scheme.TowerConstantsImpl → Base
+  Scheme.CommonFrameOverQbar → Base
 def SchemeSmoothCurveCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → Scheme.CMFieldPropertiesCentreSmoothCurve → Scheme.NumberFieldSmoothCurveCondition_11 → Scheme.MatrixLinearIndependentCondition → Scheme.FinitePlaceValuationSubringCondition → FrameFinitePlaceCondition_5
 def SchemeSmoothCurveCondition : Prop := Scheme.CMFieldPropertiesCentreSmoothCurve → NumberFieldPlaceCondition → EtaleCoordinatesCoordConstPrimesData
 def FilterConditionCondition : Prop := SmoothCurve.PerfectFieldIsAlgebraicCondition → NumberFieldPlaceCondition → NumberFieldAddSubmonoidCondition → ArithmeticAbelianHeightsCondition_23 → EtaleCoordinatesCoordConstPrimesData → DepMatrixCondition

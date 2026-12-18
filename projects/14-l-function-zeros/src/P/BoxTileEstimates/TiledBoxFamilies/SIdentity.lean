@@ -72,7 +72,7 @@ theorem sIdentity_54 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       sc₂.ω = sc.ω → sc₂.n = sc.n → sc₂.lo = sc.lo → sc₂.Y = sc.Y → sc.T ≤ sc₂.T → sc.e ≤ sc₂.e →
       sc₂.G = sc.G → sc₂.τ = sc.τ → ParWidthFactorialBoundTestData c₀ sc₂ g →
       (∀ α, (Q α : ℝ) * sc.T ^ c ≤ Q₂ α) → (∀ α, Real.log (Q₂ α) ≤ 2 * sc.T) →
-      ArtinLSeriesCondition_2 e Q₂ (H * (g.β * sc.T) ^ c) 1 →
+      SideRatioBound e Q₂ (H * (g.β * sc.T) ^ c) 1 →
       FamilyOperations.CondSuccCondition (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N)
         (subInProof_30 e (fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N) ((sc.T ^ c₁)⁻¹ / 2) := by
   obtain ⟨isUnitComap, hcu⟩ := BoxOneLeSqrtTheory.sIdentity_40 hS (2 * c₁ + 3)

@@ -106,15 +106,15 @@ theorem cenMulVecMulVec : Nonempty (TotalDegreeValuationSubringCondition ρ) := 
     have := c (ρ.e j) i
     rw [mulVecDotProductEq, mulVec_neg, smul_neg, neg_inj, c, ← sub_eq_zero, ← sub_smul] at this
     exact (smul_eq_zero.1 this).resolve_left fun q => z (ρ.cenImpl.1 (sub_eq_zero.1 q)).symm
-  have finsuppStrictBound : ∀ σ, ad D.L ℂ (ρ.e (σ, 1)) *ᵥ ρ.e (σ, 0) = ρ.e (σ, 0) := fun σ => by simp [ρ.wt]
+  have argumentInProof_399 : ∀ σ, ad D.L ℂ (ρ.e (σ, 1)) *ᵥ ρ.e (σ, 0) = ρ.e (σ, 0) := fun σ => by simp [ρ.wt]
   have w2Impl : ∀ σ, ad D.L ℂ (ρ.e (σ, 1)) *ᵥ ρ.e (σ, 2) = -ρ.e (σ, 2) := fun σ => by simp [ρ.wt]; module
   have al : ∀ i j, ρ.e i j ∈ AlgebraicNumbersImpl := fun i j => mem_algebraicClosure_iff.2 (ρ.alg i j)
-  choose μ μ1 valueNeZero_2 μ2 using fun σ => show ∃ μ ∈ AlgebraicNumbersImpl, μ ≠ 0 ∧ ad D.L ℂ (ρ.e (σ, 0)) *ᵥ ρ.e (σ, 2) = μ • ρ.e (σ, 1) by
+  choose μ μ1 argumentInProof_443 μ2 using fun σ => show ∃ μ ∈ AlgebraicNumbersImpl, μ ≠ 0 ∧ ad D.L ℂ (ρ.e (σ, 0)) *ᵥ ρ.e (σ, 2) = μ • ρ.e (σ, 1) by
     obtain ⟨μ, q⟩ : ∃ μ : ℂ, ad D.L ℂ (ρ.e (σ, 0)) *ᵥ ρ.e (σ, 2) = μ • ρ.e (σ, 1) := ⟨ρ.e.repr _ (σ, 1), ρ.e.ext_elem fun ⟨τ, i⟩ => by
       obtain rfl | z := eq_or_ne τ σ
       · obtain rfl | z := eq_or_ne i 1
         · simp; rfl
-        rw [co ρ.e (ρ.wt τ) (k := 0) (by rw [arithmeticEqMvPolynomial, finsuppStrictBound, w2Impl, mulVec_neg, add_neg_cancel, zero_smul]) (by
+        rw [co ρ.e (ρ.wt τ) (k := 0) (by rw [arithmeticEqMvPolynomial, argumentInProof_399, w2Impl, mulVec_neg, add_neg_cancel, zero_smul]) (by
           fin_cases i <;> simp at z ⊢; norm_num)]
         simp [z]
       · rw [co ρ.e o (c _ _) (ρ.cenImpl.1.ne z)]; simp [z]⟩
@@ -124,7 +124,7 @@ theorem cenMulVecMulVec : Nonempty (TotalDegreeValuationSubringCondition ρ) := 
       (al _ k), fun m => ρ.e.ne_zero (σ, 0) (eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (dotProduct_eq_zero _ fun y => ?_)), q⟩
     rw [dotProduct_comm, traceIdentityTraceMulCommEq, ← ρ.e.sum_repr y, mulVec_sum, dotProduct_sum]
     refine Finset.sum_eq_zero fun ⟨τ, i⟩ _ => ?_
-    rw [mulVec_smul, dotProduct_smul, ← finsuppStrictBound, mulVecDotProductEq, neg_dotProduct, vecMulTransposeDotProductMulVecEq, neg_neg]
+    rw [mulVec_smul, dotProduct_smul, ← argumentInProof_399, mulVecDotProductEq, neg_dotProduct, vecMulTransposeDotProductMulVecEq, neg_neg]
     obtain rfl | z := eq_or_ne σ τ
     · fin_cases i
       · simp [valueEqZero_5]
@@ -133,7 +133,7 @@ theorem cenMulVecMulVec : Nonempty (TotalDegreeValuationSubringCondition ρ) := 
     · simp [c0 (σ, 0) (τ, i) z]
   obtain ⟨e, s, he, s0, s1, s2, s3Impl⟩ : ∃ (e : Module.Basis (Fin ρ.r × Fin 3) ℂ _) (s : _ → ℂ), (∀ i, e i = s i • ρ.e i) ∧ (∀ σ, s (σ, 0) = 1) ∧
       (∀ σ, s (σ, 1) = 1) ∧ (∀ σ, s (σ, 2) * μ σ = 2) ∧ ∀ i, s i ∈ AlgebraicNumbersImpl := ⟨_, fun i => if i.2 = 2 then 2 / μ i.1 else 1,
-    Module.Basis.isUnitSMul_apply fun i => by split_ifs <;> simp [valueNeZero_2], by simp, by simp, by simp [valueNeZero_2], fun i => by
+    Module.Basis.isUnitSMul_apply fun i => by split_ifs <;> simp [argumentInProof_443], by simp, by simp, by simp [argumentInProof_443], fun i => by
       dsimp only; split_ifs; exacts [div_mem (ofNat_mem _ 2) (μ1 _), one_mem _]⟩
   have b := (Pi.basisFun ℂ _).toMatrix_mul_toMatrix_flip e
   have b' := e.toMatrix_mul_toMatrix_flip (Pi.basisFun ℂ _)
@@ -158,7 +158,7 @@ theorem cenMulVecMulVec : Nonempty (TotalDegreeValuationSubringCondition ρ) := 
     split_ifs with q
     · subst q
       simp only [← mulVec_mulVec, v, mulIdentity_763, Fin.sum_univ_three, he, s0, s1, one_smul, addIdentity_2, matrixMapSmulEq, add_mulVec, mulVec_add, smul_mulVec,
-        mulVec_smul, valueEqZero_5, mulVecDotProductEq (ρ.e (σ, 0)) (ρ.e (σ, 1)), mulVecDotProductEq (ρ.e (σ, 2)) (ρ.e (σ, 1)), mulVecDotProductEq (ρ.e (σ, 2)) (ρ.e (σ, 0)), finsuppStrictBound, w2Impl, μ2]
+        mulVec_smul, valueEqZero_5, mulVecDotProductEq (ρ.e (σ, 0)) (ρ.e (σ, 1)), mulVecDotProductEq (ρ.e (σ, 2)) (ρ.e (σ, 1)), mulVecDotProductEq (ρ.e (σ, 2)) (ρ.e (σ, 0)), argumentInProof_399, w2Impl, μ2]
       simp only [cons_val, cons_val_zero, cons_val_one, ← s2 σ]
       module
     · simp [sumIdentity_2, matrixMapSmulEq, he, sum_mulVec, mulVec_sum, smul_mulVec, mulVec_smul, c0 (σ, _) (τ, _) q]

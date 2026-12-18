@@ -21,14 +21,14 @@ theorem _root_.TorsionPoints.P.adjInlInr : MatrixAddSubgroupCondition_2 := by
   obtain ⟨c₂, b2Impl, hc₂, h₁⟩ := cardFactorial_6 ι c hc R factorialBoundIdentity l hR
   have hc₃ : 0 < min c c₂ := lt_min hc hc₂
   have b3Impl : (min c c₂ ^ 2)⁻¹ ≤ E 2 R := xLeAdd (k := 1) factorialBoundIdentity
-    (AbsOfNonnegLeRflCondition.rootInvPow (AbsOfNonnegLeRflCondition.polynomialInProof (minLeR (xBound_4 1 hR) b2Impl) (by positivity)) Le.ackBound)
+    (AbsOfNonnegLeRflCondition.rootInvPow (AbsOfNonnegLeRflCondition.polynomialInProof (minLeR (xBound_4 1 hR) b2Impl) (by positivity)) Le.of_le_65536)
   have sq := sq1Impl factorialBoundIdentity l
   obtain ⟨_, -, -, h₂⟩ := cardFactorial_6 (ι × ι) _ (by positivity) _ (factorialBoundIdentity.E 2) (up sq) b3Impl
   obtain ⟨C, pointSubmoduleLePow, h₅⟩ := hcCardFactorial (ι × ι) _ (by positivity) _ (factorialBoundIdentity.E 2) (up sq) b3Impl
   rw [addIdentity_3] at pointSubmoduleLePow
   obtain ⟨F, hF, phiInProof⟩ : ∃ F : ℕ, C ≤ F ∧ (card (ι × ι) + 1) * (F * (card (ι × ι) + 1)) + 2 ≤ E 12 R :=
-    ⟨_, pointSubmoduleLePow, up (polynomialIdentity_2 (k := 7) factorialBoundIdentity (Le.add (Le.mul (Le.add (Le.subInProof_2 (up sq)) Le.ackBound)
-      (Le.mul (Le.subInProof_2 le_rfl) (Le.add (Le.subInProof_2 (up sq)) Le.ackBound))) Le.ackBound))⟩
+    ⟨_, pointSubmoduleLePow, up (polynomialIdentity_2 (k := 7) factorialBoundIdentity (Le.add (Le.mul (Le.add (Le.subInProof_2 (up sq)) Le.of_le_65536)
+      (Le.mul (Le.subInProof_2 le_rfl) (Le.add (Le.subInProof_2 (up sq)) Le.of_le_65536))) Le.of_le_65536))⟩
   obtain ⟨pd, hW'⟩ := h₁ _ _ hW
   have hK := ((kroneckerMapInProof ι ι _ Q _ hc₃ ((kroneckerMapInProof ι ι c Q _ hc hW).1 _ hc₃ (min_le_left _ _))).2 Q⁻¹ _
     ((kroneckerMapInProof ι ι c₂ Q⁻¹ _ hc₂ hW').1 _ hc₃ (min_le_right _ _))).1

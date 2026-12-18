@@ -10,23 +10,23 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits
 section Frames
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
 
-theorem zIdentity_14 (Z : matrixInProof_2 dep → submoduleProjectiveVarieties) : finrankIdentity dep (0 : ι → uniformOnInProof) Z = Z := by
+theorem zIdentity_14 (Z : matrixInProof_2 dep → IntVariableSeq) : finrankIdentity dep (0 : ι → IntSeq) Z = Z := by
   funext ⟨β, b⟩
   cases b <;> simp [finrankIdentity]
 
-def matrixDep_16 (s : Finset (FamElimInrDepNilData dep)) (y : ι → uniformOnInProof) (Z : matrixInProof_2 dep → submoduleProjectiveVarieties) : matrixInProof_2 dep → submoduleProjectiveVarieties
+def matrixDep_16 (s : Finset (FamElimInrDepNilData dep)) (y : ι → IntSeq) (Z : matrixInProof_2 dep → IntVariableSeq) : matrixInProof_2 dep → IntVariableSeq
   | (β, false) => if β ∈ s then Z (β, false) + y (FamElimInrDepNilData.submatrixIdentity β) • Z (β, true) else Z (β, false)
   | (β, true) => Z (β, true)
 
-theorem emptyEqZ (y : ι → uniformOnInProof) (Z : matrixInProof_2 dep → submoduleProjectiveVarieties) : matrixDep_16 ∅ y Z = Z := by
+theorem emptyEqZ (y : ι → IntSeq) (Z : matrixInProof_2 dep → IntVariableSeq) : matrixDep_16 ∅ y Z = Z := by
   funext ⟨β, b⟩
   cases b <;> simp [matrixDep_16]
 
-theorem univEqFinrankIdentity_2 (y : ι → uniformOnInProof) (Z : matrixInProof_2 dep → submoduleProjectiveVarieties) : matrixDep_16 Finset.univ y Z = finrankIdentity dep y Z := by
+theorem univEqFinrankIdentity_2 (y : ι → IntSeq) (Z : matrixInProof_2 dep → IntVariableSeq) : matrixDep_16 Finset.univ y Z = finrankIdentity dep y Z := by
   funext ⟨β, b⟩
   cases b <;> simp [matrixDep_16, finrankIdentity]
 
-theorem insertIdentity_6 {s : Finset (FamElimInrDepNilData dep)} {β : FamElimInrDepNilData dep} (hβ : β ∉ s) (y : ι → uniformOnInProof) (Z : matrixInProof_2 dep → submoduleProjectiveVarieties) :
+theorem insertIdentity_6 {s : Finset (FamElimInrDepNilData dep)} {β : FamElimInrDepNilData dep} (hβ : β ∉ s) (y : ι → IntSeq) (Z : matrixInProof_2 dep → IntVariableSeq) :
     matrixDep_16 (insert β s) y Z = MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval (β, false) (β, true) (y (FamElimInrDepNilData.submatrixIdentity β)) (matrixDep_16 s y Z) := by
   funext ⟨γ, b⟩
   cases b
@@ -35,7 +35,7 @@ theorem insertIdentity_6 {s : Finset (FamElimInrDepNilData dep)} {β : FamElimIn
     · simp [matrixDep_16, MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval, hγ]
   · simp [matrixDep_16, MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval]
 
-theorem finrankIdentityDep_3 {P : (matrixInProof_2 dep → submoduleProjectiveVarieties) → Prop} {y : ι → uniformOnInProof} {Z : matrixInProof_2 dep → submoduleProjectiveVarieties} (base : P Z)
+theorem finrankIdentityDep_3 {P : (matrixInProof_2 dep → IntVariableSeq) → Prop} {y : ι → IntSeq} {Z : matrixInProof_2 dep → IntVariableSeq} (base : P Z)
     (step : ∀ V β, P V → P (MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval (β, false) (β, true) (y (FamElimInrDepNilData.submatrixIdentity β)) V)) : P (finrankIdentity dep y Z) := by
   rw [← univEqFinrankIdentity_2]
   induction (Finset.univ : Finset (FamElimInrDepNilData dep)) using Finset.induction_on with
@@ -125,8 +125,8 @@ theorem singleEqInr (hd : ∀ l, dep l ≤ n) {ϖ : ι} (h1 : dep ϖ = 1) {s : F
 
 end Weights
 
-theorem valuationLtR {R : UltrafilterFilterAtTopUniformOnData} {X : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X R.logInProof_17) {u : uniformOnInProof} (hu : R.FilterExpCondition_2 u)
-    (h0 : R.logHeightLeFinrank_2 (fun i => Real.log (max 1 |(u i : ℝ)|)) = 0) : R.MatrixDerivationCondition (u • X) := fun ε hε => by
+theorem valuationLtR {R : UltrafilterFilterAtTopUniformOnData} {X : IntVariableSeq} (h : R.MeasureUniformOnCondition X R.logInProof_17) {u : IntSeq} (hu : R.FilterExpCondition_2 u)
+    (h0 : R.scaledUltralimit (fun i => Real.log (max 1 |(u i : ℝ)|)) = 0) : R.MatrixDerivationCondition (u • X) := fun ε hε => by
   refine MeasureRealNonnegMeasureRealMonoTheory.belowInProof_2 h.finitePlaceEqFinrank _ ?_
   filter_upwards [PrimePowerModules.FramesWeightsTheory.expBound_21 (PrimePowerModules.FramesWeightsTheory.tendstoGtLog_4 hu) (h0.trans_lt hε),
     UltrafilterFilterAtTopUniformOnData.tendstoFilter.eventually_ge_atTop 1] with i hi hJImpl

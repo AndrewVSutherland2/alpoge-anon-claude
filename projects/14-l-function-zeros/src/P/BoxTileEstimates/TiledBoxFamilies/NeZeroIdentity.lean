@@ -30,7 +30,7 @@ theorem neZeroIdentity (hS : NeZeroMeasurableConditionCondition) (c' : ℕ) (hc'
       sc₂.ω = sc.ω ∧ sc₂.n = sc.n ∧ sc₂.lo = sc.lo ∧ sc₂.Y = sc.Y ∧ sc.T ≤ sc₂.T ∧ sc.e ≤ sc₂.e ∧
       sc₂.G = sc.G ∧ sc₂.τ = sc.τ ∧ ParWidthFactorialBoundTestData c' sc₂ g ∧
       (∀ α, Real.exp (sc.T / 100) * sc.T ^ c ≤ Q₂ α) ∧ (∀ α, Real.log (Q₂ α) ≤ 2 * sc.T) ∧
-      ArtinLSeriesCondition_2 e Q₂ (H * (g.β * sc.T) ^ c) 1 := by
+      SideRatioBound e Q₂ (H * (g.β * sc.T) ^ c) 1 := by
 
   obtain ⟨ci, hci⟩ := ArtinLSeries.MatrixDimDimData.ScNotNonemptyIffEqEmptyTheory.existsScExp hS c' 2 hc' le_rfl
   refine ⟨ci, ?_⟩

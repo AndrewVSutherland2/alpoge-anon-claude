@@ -23,8 +23,8 @@ theorem iocEqPrimes {u : ℝ} {N : ℕ} (hN : exp u < N + 1) (w : ℕ → ℝ) :
   · rintro ⟨⟨h0, hle⟩, hp⟩
     have hlt : (p : ℝ) < N + 1 := lt_of_le_of_lt ((Nat.le_floor_iff (exp_pos u).le).1 hle) hN
     exact ⟨⟨h0, Nat.lt_succ_iff.mp (by exact_mod_cast hlt)⟩, hp, (key p h0).1 hle⟩
-  · rintro ⟨⟨h0, _⟩, hp, differentiableOnEqExp⟩
-    exact ⟨⟨h0, (key p h0).2 differentiableOnEqExp⟩, hp⟩
+  · rintro ⟨⟨h0, _⟩, hp, argumentInProof_397⟩
+    exact ⟨⟨h0, (key p h0).2 argumentInProof_397⟩, hp⟩
 
 theorem iocPrimeEqPrimes {u : ℝ} {N : ℕ} (hN : exp u < N + 1) :
     iocPrime (exp u) = ∑ p ∈ primesInProof_6 N, log p * max (u - log p) 0 := by

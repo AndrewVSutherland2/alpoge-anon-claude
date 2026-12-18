@@ -25,7 +25,7 @@ theorem curIsAlgebraicAlgebraMap : DistConditionCondition_5 := by
     have := Module.finite_of_finrank_pos (rk ▸ hφ.orderOf_pos)
     exact hx (Algebra.IsAlgebraic.isAlgebraic x)
   let _ : MulAction (K ≃ₐ[L] K) (PlaceImpl L K) :=
-    { smul := arithmeticActionImpl, one_smul := fun P => (a1 P).1, mul_smul := fun g g' => (a2 g g').1 }
+    { smul := mapPlace, one_smul := fun P => (a1 P).1, mul_smul := fun g g' => (a2 g g').1 }
   have hasDerivAtEqEta : ∀ P : PlaceImpl L K, P.hasDerivAtEqEta F * mapsToIdentity φ P = orderOf φ := fun P => by
     have h1 := (MulAction.stabilizer (Subgroup.zpowers φ) P).card_mul_index
     have : Fintype (MulAction.orbit (Subgroup.zpowers φ) P) := (Set.finite_range _).fintype

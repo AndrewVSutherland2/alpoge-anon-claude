@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 open HahnSeries (single)
 
 private theorem arithmeticGenusEq_2 {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ} (C : MvPolynomialPolynomialConstBallData R g)
@@ -192,11 +192,11 @@ private theorem maximalIdealEqIsAdmissible (hS : NormedAddCommGroupInnerProduct_
   obtain ⟨π, hIrreducibleEqBy⟩ := IsDiscreteValuationRing.exists_irreducible O'
   have hIsLocalRingIdentity_2 : maximalIdeal O' = Ideal.span {π} :=
     (IsDiscreteValuationRing.irreducible_iff_uniformizer π).1 hIrreducibleEqBy
-  have hValueNeZero : algebraMap O' K' π ≠ 0 := by
+  have argumentInProof_428 : algebraMap O' K' π ≠ 0 := by
     rw [Ne, IsFractionRing.to_map_eq_zero_iff]
     exact hIrreducibleEqBy.ne_zero
-  set ν : K'ˣ := (Units.mk0 _ hValueNeZero)⁻¹ with hν
-  have hAlgebraMapIdentity_85 : algebraMap O' K' π * ν = 1 := by simp [hν, hValueNeZero]
+  set ν : K'ˣ := (Units.mk0 _ argumentInProof_428)⁻¹ with hν
+  have hAlgebraMapIdentity_85 : algebraMap O' K' π * ν = 1 := by simp [hν, argumentInProof_428]
   have hL := hS.genusInProof_2
   obtain ⟨toAffinePoint_50, hMulLeLam, hCInProof_15⟩ := (((hL O).2 1).2 Ψ hΨ).2.2.1 K' σ
   rw [map_one] at hMulLeLam
@@ -300,4 +300,4 @@ theorem hIspanResidue : ArithmeticCondition_117 := by
       = (algebraMap O' (FractionRing O') π * ν) ^ n * ((hMap_307 μ) ^ n * hMap_307 ((C' a').c p.1 n)) := by ring
     _ = (hMap_307 μ) ^ n * hMap_307 ((C' a').c p.1 n) := by rw [hAlgebraMapIdentity_85, one_pow, one_mul]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

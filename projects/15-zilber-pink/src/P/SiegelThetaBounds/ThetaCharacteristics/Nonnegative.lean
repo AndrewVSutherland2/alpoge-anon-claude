@@ -1,5 +1,5 @@
 import P.SiegelThetaBounds.ThetaCharacteristics.LinearMapMulRight
-import P.SiegelThetaBounds.ThetaCharacteristics.StatementEqProofType
+import P.SiegelThetaBounds.ThetaCharacteristics.ExistsMapEqOfSubsetOfFinrankLe
 
 set_option autoImplicit false
 noncomputable section
@@ -30,15 +30,15 @@ theorem wEqZero (h5 : LieSubmoduleCondition) {𝔩 : Lie g} {x : Pt g} (n : SubS
 def matrixDim_2 (𝔩 : Lie g) : Set ((matrixSymplecticGroup g ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ) × Submodule ℚ (matrixSymplecticGroup g ℚ)) :=
   {p | p = (linearMapMulRight g, ⊥) ∨ ∃ Y : matrixSymplecticGroup g ℤ, SubringIsHomogeneousOneData Y ∧ (derivationInProof Y ∈ 𝔩 ∧ p = (colIdentity (derivationInProof Y), 𝔩.toSubmodule) ∨
     (∀ A ∈ 𝔩, derivationInProof Y * A = A * derivationInProof Y) ∧ p = (colIdentity (derivationInProof Y), ⊥))}
-def nonnegativeInProof (𝔩 : Lie g) : Submodule ℚ (matrixSymplecticGroup g ℚ) := ⨅ p ∈ matrixDim_2 𝔩, p.2.comap p.1
-theorem nonnegativeIffMatrixDim {𝔩 : Lie g} {A : matrixSymplecticGroup g ℚ} : A ∈ nonnegativeInProof 𝔩 ↔ ∀ p ∈ matrixDim_2 𝔩, p.1 A ∈ p.2 := by
-  simp [nonnegativeInProof, Submodule.mem_iInf]
+def normalizerCentralizerSubmodule (𝔩 : Lie g) : Submodule ℚ (matrixSymplecticGroup g ℚ) := ⨅ p ∈ matrixDim_2 𝔩, p.2.comap p.1
+theorem nonnegativeIffMatrixDim {𝔩 : Lie g} {A : matrixSymplecticGroup g ℚ} : A ∈ normalizerCentralizerSubmodule 𝔩 ↔ ∀ p ∈ matrixDim_2 𝔩, p.1 A ∈ p.2 := by
+  simp [normalizerCentralizerSubmodule, Submodule.mem_iInf]
 theorem aMemU_2 {U : Submodule ℚ (matrixSymplecticGroup g ℚ)} {D : ℕ} (hD : 0 < D) {A : matrixSymplecticGroup g ℚ} (h : (D : ℚ) • A ∈ U) : A ∈ U :=
   (U.smul_mem_iff (Nat.cast_ne_zero.2 hD.ne')).1 h
 
-theorem mulMembership_62 (h5 : LieSubmoduleCondition) {𝔩 : Lie g} {x : Pt g} (n : SubSubmoduleCondition 𝔩 x) {A B : matrixSymplecticGroup g ℚ} (hA : A ∈ nonnegativeInProof 𝔩) (hB : B ∈ nonnegativeInProof 𝔩) :
+theorem mulMembership_62 (h5 : LieSubmoduleCondition) {𝔩 : Lie g} {x : Pt g} (n : SubSubmoduleCondition 𝔩 x) {A B : matrixSymplecticGroup g ℚ} (hA : A ∈ normalizerCentralizerSubmodule 𝔩) (hB : B ∈ normalizerCentralizerSubmodule 𝔩) :
     A * B - B * A ∈ 𝔩 := by
-  have norm : ∀ C ∈ nonnegativeInProof 𝔩, ∀ Y ∈ 𝔩, C * Y - Y * C ∈ 𝔩 := fun C hC Y hY => by
+  have norm : ∀ C ∈ normalizerCentralizerSubmodule 𝔩, ∀ Y ∈ 𝔩, C * Y - Y * C ∈ 𝔩 := fun C hC Y hY => by
     obtain ⟨D, hD, Y', e⟩ := integrableGtMeasure Y
     have m : derivationInProof Y' ∈ 𝔩 := e ▸ 𝔩.smul_mem _ hY
     have := nonnegativeIffMatrixDim.1 hC _ (Or.inr ⟨Y', derivationIff_3.1 (n.2.1 _ m), Or.inl ⟨m, rfl⟩⟩)
@@ -47,7 +47,7 @@ theorem mulMembership_62 (h5 : LieSubmoduleCondition) {𝔩 : Lie g} {x : Pt g} 
   obtain ⟨N, hN, den⟩ := (h5 g 𝔩 x n).2.2.1
   obtain ⟨D, hD, B', e⟩ := integrableGtMeasure B
   obtain ⟨C, hC, dDvdT⟩ := den B'
-  have mBImpl : (N : ℚ) • derivationInProof B' ∈ nonnegativeInProof 𝔩 := (nonnegativeInProof 𝔩).smul_mem _ (e ▸ (nonnegativeInProof 𝔩).smul_mem _ hB)
+  have mBImpl : (N : ℚ) • derivationInProof B' ∈ normalizerCentralizerSubmodule 𝔩 := (normalizerCentralizerSubmodule 𝔩).smul_mem _ (e ▸ (normalizerCentralizerSubmodule 𝔩).smul_mem _ hB)
   have ePImpl : derivationInProof ((N : ℤ) • B' - C) = (N : ℚ) • derivationInProof B' - derivationInProof C := by rw [derivationIdentity_5, mapApplyMatrixEq, Int.cast_natCast]
   have placeValuationIdentity : SubringIsHomogeneousOneData ((N : ℤ) • B' - C) := by
     rw [← derivationIff_3, ePImpl]
@@ -113,7 +113,7 @@ theorem ofNatCond_2 (h5 : LieSubmoduleCondition) (h10Impl : LieValuationPrimesCo
     rw [map_mul, map_one] at e2
     have e3Impl : fractionRingAlgebraMap 4 β.1 = fractionRingAlgebraMap 4 (u 4) * fractionRingAlgebraMap 4 δ.1 * fractionRingAlgebraMap 4 (u' 4) := by rw [e1, mul_assoc, e2, mul_one]
     refine (coreCondition_31 l hδ).imp (fun h => ?_) fun h => ?_ <;> rw [matrixIff] at h ⊢ <;> rw [e3Impl, h] <;> simp [e2]
-  have k1Impl : SupportMonomialCondition u lieInProof_138.toSubmodule (nonnegativeInProof 𝔩) := by
+  have k1Impl : SupportMonomialCondition u lieInProof_138.toSubmodule (normalizerCentralizerSubmodule 𝔩) := by
     intro N hN A hA
     have sAImpl : SubringIsHomogeneousOneData A := derivationIff_3.1 (ht'.1.2.1 _ hA)
     obtain ⟨n, c, δ, hδ, ad⟩ := mono _ hA

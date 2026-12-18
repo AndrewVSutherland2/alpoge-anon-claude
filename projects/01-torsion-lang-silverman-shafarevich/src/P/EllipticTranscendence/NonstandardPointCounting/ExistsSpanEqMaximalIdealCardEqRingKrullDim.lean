@@ -44,8 +44,8 @@ theorem addEqMul_24 {σ : Type} [Fintype σ] (x : σ → ℂ) (a b : σ →₀ �
   simp [UnlikelyIntersections.B.mvPowerSeries_8, pow_add, Finset.prod_mul_distrib]
 
 theorem addIdentity_1060 {ArithmeticSubmoduleMatrixCarrier : Type} {ℓ : ℕ} (κ : ArithmeticSubmoduleMatrixCarrier → Fin ℓ → ℚ) (a b : ArithmeticSubmoduleMatrixCarrier →₀ ℕ) :
-    UnlikelyIntersections.F.zilberPinkHeightsIdentity κ (a + b) = UnlikelyIntersections.F.zilberPinkHeightsIdentity κ a + UnlikelyIntersections.F.zilberPinkHeightsIdentity κ b := by
-  unfold UnlikelyIntersections.F.zilberPinkHeightsIdentity
+    UnlikelyIntersections.F.monoWeight κ (a + b) = UnlikelyIntersections.F.monoWeight κ a + UnlikelyIntersections.F.monoWeight κ b := by
+  unfold UnlikelyIntersections.F.monoWeight
   exact Finsupp.sum_add_index' (fun _ => by simp) (fun _ m n => by simp [add_smul])
 
 theorem wellFoundedInProof {ArithmeticSubmoduleMatrixCarrier : Type} [Finite ArithmeticSubmoduleMatrixCarrier] (lt : (ArithmeticSubmoduleMatrixCarrier →₀ ℕ) → (ArithmeticSubmoduleMatrixCarrier →₀ ℕ) → Prop)
@@ -234,17 +234,17 @@ theorem wellFoundedExistsSpanEqMaximal : UnlikelyIntersections.B.IsStrictTotalOr
   have := hlt
   classical
   have hwf := TrichotomousSndSumFinsuppEquivProdTheory.wellFoundedInProof lt haddImpl h0
-  let E : Set (ArithmeticSubmoduleMatrixCarrier →₀ ℕ) := {b | ∃ b', lt b' b ∧ UnlikelyIntersections.F.zilberPinkHeightsIdentity κ b' = UnlikelyIntersections.F.zilberPinkHeightsIdentity κ b}
+  let E : Set (ArithmeticSubmoduleMatrixCarrier →₀ ℕ) := {b | ∃ b', lt b' b ∧ UnlikelyIntersections.F.monoWeight κ b' = UnlikelyIntersections.F.monoWeight κ b}
   obtain ⟨G, hGE, hG⟩ := TrichotomousSndSumFinsuppEquivProdTheory.exists_span_eq_maximalIdeal_card_eq_ringKrullDim E
   let bs : Fin G.card → ArithmeticSubmoduleMatrixCarrier →₀ ℕ := fun i => (G.equivFin.symm i : ArithmeticSubmoduleMatrixCarrier →₀ ℕ)
-  have hBsInProof_4 : ∀ i, ∃ b', lt b' (bs i) ∧ UnlikelyIntersections.F.zilberPinkHeightsIdentity κ b' = UnlikelyIntersections.F.zilberPinkHeightsIdentity κ (bs i) :=
+  have hBsInProof_4 : ∀ i, ∃ b', lt b' (bs i) ∧ UnlikelyIntersections.F.monoWeight κ b' = UnlikelyIntersections.F.monoWeight κ (bs i) :=
     fun i => hGE _ (G.equivFin.symm i).2
   choose bs' hbs' using hBsInProof_4
   have hgen : ∀ b ∈ E, ∃ i, bs i ≤ b := by
     intro b hb
     obtain ⟨g, hg, hgb⟩ := hG b hb
     exact ⟨G.equivFin ⟨g, hg⟩, by simpa [bs] using hgb⟩
-  have hdist : ∀ b1Impl b2Impl, b1Impl ∉ E → b2Impl ∉ E → UnlikelyIntersections.F.zilberPinkHeightsIdentity κ b1Impl = UnlikelyIntersections.F.zilberPinkHeightsIdentity κ b2Impl → b1Impl = b2Impl := by
+  have hdist : ∀ b1Impl b2Impl, b1Impl ∉ E → b2Impl ∉ E → UnlikelyIntersections.F.monoWeight κ b1Impl = UnlikelyIntersections.F.monoWeight κ b2Impl → b1Impl = b2Impl := by
     intro b1Impl b2Impl h1 h2 hk
     refine Std.Trichotomous.trichotomous (r := lt) b1Impl b2Impl ?_ ?_
     · intro h

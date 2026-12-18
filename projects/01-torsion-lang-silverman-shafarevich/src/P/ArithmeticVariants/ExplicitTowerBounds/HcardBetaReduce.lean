@@ -62,7 +62,7 @@ theorem powBoundInProof_578 (logHeightInProof_12 : MonotoneConditionCondition) (
   obtain ⟨hmono, hpowImpl, hprodImpl, -⟩ := hG _ hF
   have hg2 : g < 2 ^ g := Nat.lt_two_pow_self
   have hg0 : 2 ^ g ≤ 2 ^ 2 ^ g := Nat.pow_le_pow_right two_pos hg2.le
-  have memComplSingletonIff : 2 ≤ 2 ^ 2 ^ g := by
+  have argumentInProof_436 : 2 ≤ 2 ^ 2 ^ g := by
     calc 2 = 2 ^ 1 := rfl
       _ ≤ 2 ^ 2 ^ g := Nat.pow_le_pow_right two_pos (Nat.one_le_two_pow)
   rw [← Function.iterate_add_apply, ← Function.iterate_mul]

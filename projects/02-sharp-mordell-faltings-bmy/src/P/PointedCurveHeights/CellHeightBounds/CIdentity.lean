@@ -4,9 +4,9 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory
 
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R]
@@ -325,4 +325,4 @@ theorem cIdentity_11 (hbl : IsAdmissibleCoeffCondition) (hrel : CoprimeCoeffCond
   have hring : C'.ring = C.ring := by rw [hadj, hIntermediateFieldEqTop_5, Set.image_congr all]
   exact (hHEven_5 C hC hOrderDistinct hring.symm)
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory

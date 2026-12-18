@@ -80,13 +80,13 @@ theorem submoduleMvPolynomial_4 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h :
   have hc := fun g o d (o' : d ≤ D) => ((s o').trans le_add_self).trans (q g o)
   have he := fun g o => le_self_add.trans (q g o)
   have hE : D ≤ E := le_self_add.trans p
-  have τ : towerConstImpl D ≤ towerConstImpl E := by
+  have τ : discrBoundConst D ≤ discrBoundConst E := by
     have : D ^ D ≤ E ^ E := E.eq_zero_or_pos.elim (fun o => by rw [o, show D = 0 by omega])
       fun o => (Nat.pow_le_pow_left hE _).trans (Nat.pow_le_pow_right o hE)
-    unfold towerConstImpl
+    unfold discrBoundConst
     generalize D ^ D = u, E ^ E = v at this ⊢
     gcongr
-  generalize y : towerConstImpl E * _ = Y
+  generalize y : discrBoundConst E * _ = Y
   clear p
   intro K _ A σ U t u hb hA hK good x
   have g₁ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A ≤ 32 * β := by omega
@@ -226,7 +226,7 @@ theorem MatrixCondition_6.mulIdentity_79 (s : MatrixCondition_6 β n S) (t : ℕ
   replace metricStrictBound := natAbsLeFactorial hK size metricStrictBound
   replace eq := eq.trans eq'
   have minpolyIdentity := eq' ▸ Y.minpolyIdentity
-  generalize 3 ^ (towerConstImpl D * _) = x₁, 3 ^ (towerConstImpl _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
+  generalize 3 ^ (discrBoundConst D * _) = x₁, 3 ^ (discrBoundConst _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
   have hL : finrank ℚ L ≤ B := deg.trans (by omega)
   have ht := q _ _ 1 M B L z _ (by omega) one_ne_zero M₀ hL z.pNeEval (eq ▸ low.mono (by omega)) (leRfl_8 _)
   obtain ⟨ω, l₁, o₁, f₁⟩ := existsRangeRingAut z.i hL (metricStrictBound.trans (by omega))

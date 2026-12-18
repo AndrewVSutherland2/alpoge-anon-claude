@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -160,4 +160,4 @@ theorem PairMemDomUpperData.isRatGtDist_3 (w : PairMemDomUpperData L) {ω : Tota
             exact (dist_triangle _ _ _).trans (add_le_add h₁ hmid)
         _ = 4 * G⁻¹ ^ 2 := by rw [hAddIdentity_8]; ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

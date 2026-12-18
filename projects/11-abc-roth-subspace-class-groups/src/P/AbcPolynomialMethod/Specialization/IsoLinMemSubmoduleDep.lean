@@ -101,8 +101,8 @@ private theorem aevalIdentity_511 {r : ℕ} {A : Type} [CommRing A] {f f' : Arit
       fun v j => h _ (by simp) (by simp)
   have hq : ∀ i, f (Arithmetic.modularFormCard.LtImpl.q i) = f' (Arithmetic.modularFormCard.LtImpl.q i) :=
       fun i => h _ (by simp) (by simp)
-  have halImpl : f Arithmetic.modularFormCard.LtImpl.coeffGt = f' Arithmetic.modularFormCard.LtImpl.coeffGt := h _ (by simp) (by simp)
-  have hbe : f Arithmetic.modularFormCard.LtImpl.equivPerm_2 = f' Arithmetic.modularFormCard.LtImpl.equivPerm_2 := h _ (by simp) (by simp)
+  have halImpl : f Arithmetic.modularFormCard.LtImpl.aPowerBase = f' Arithmetic.modularFormCard.LtImpl.aPowerBase := h _ (by simp) (by simp)
+  have hbe : f Arithmetic.modularFormCard.LtImpl.bPowerBase = f' Arithmetic.modularFormCard.LtImpl.bPowerBase := h _ (by simp) (by simp)
   constructor <;> simp [mvPolynomialArithmetic_2, mvPolynomialArithmetic_3, Arithmetic.modularFormCard.finrankEqSubmodule, map_prod, hu, hq, halImpl, hbe]
 
 section Points

@@ -83,7 +83,7 @@ theorem aevalIdentity_49 {τ : Type} [Fintype τ] {N : ℕ} (S : τ → Finset (
   set Δ : ℕ := ∏ n, (g n).den ^ d with hΔ
   have hProdPosIdentity : 0 < Γ := Finset.prod_pos fun s _ => Finset.prod_pos fun α _ => (γ s α).pos
   have hValuePos_39 : 0 < Δ := Finset.prod_pos fun n _ => pow_pos (g n).pos d
-  have hPullEqSubmoduleSystem : (Γ : ℝ) ≤ Real.exp ((∑ s, (S s).card : ℕ) * B₁) := by
+  have argumentInProof_301 : (Γ : ℝ) ≤ Real.exp ((∑ s, (S s).card : ℕ) * B₁) := by
     rw [Real.exp_nat_mul, hΓ]
     push_cast
     calc ∏ s, ∏ α ∈ S s, ((γ s α).den : ℝ) ≤ ∏ s, ∏ α ∈ S s, Real.exp B₁ := by
@@ -109,7 +109,7 @@ theorem aevalIdentity_49 {τ : Type} [Fintype τ] {N : ℕ} (S : τ → Finset (
         (Finset.dvd_prod_of_mem _ hα).trans
           (Finset.dvd_prod_of_mem (fun s => ∏ α ∈ S s, (γ s α).den) (Finset.mem_univ s))
       have h1 : Γ' ≤ Γ := Nat.le_of_dvd hProdPosIdentity ⟨(γ s α).den, by rw [hLe_67, mul_comm]⟩
-      have h2 : (Γ' : ℝ) ≤ Real.exp ((∑ s, (S s).card : ℕ) * B₁) := (by exact_mod_cast h1 : (Γ' : ℝ) ≤ Γ).trans hPullEqSubmoduleSystem
+      have h2 : (Γ' : ℝ) ≤ Real.exp ((∑ s, (S s).card : ℕ) * B₁) := (by exact_mod_cast h1 : (Γ' : ℝ) ≤ Γ).trans argumentInProof_301
       have h3 : (Γ : ℚ) * γ s α = (Γ' : ℚ) * (((γ s α).den : ℚ) * γ s α) := by
         rw [hLe_67]; push_cast; ring
       rw [h3, add_mul, one_mul, Real.exp_add]

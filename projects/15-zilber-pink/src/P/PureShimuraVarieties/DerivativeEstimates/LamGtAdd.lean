@@ -48,7 +48,7 @@ theorem fderivIdentity_15 (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedD
 
 theorem lamGtAdd_2 : MvPolynomialContainsSpecialLinear_3 := fun D C c R b k t Q B l r1 k1Impl y1Impl c1 n1 evalInProof lo h => by
   have MatrixDetCondition := (C.base 3 three_pos dvd_rfl).1
-  replace B : ContainsSpecialLinearImpl b := B.trans l
+  replace B : IsLarge b := B.trans l
   obtain ⟨i, i1Impl⟩ : ∃ i, ‖C.θ 3 D.y₀ i‖ = 1 := by
     by_contra! q
     exact ((pi_norm_lt_iff one_pos).2 fun i => ((norm_le_pi_norm _ i).trans n1.le).lt_of_ne (q i)).ne n1

@@ -2,8 +2,8 @@ module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Disjoint
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogLeComapSubmodule
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.WeierstrassPIdentity
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.EvalIff
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.ScaledRealization
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BinomialAntidiagonal
 
 @[expose] public section
 
@@ -49,7 +49,7 @@ theorem aevalIdentityLeRangeBound (e : ℕ) (v : Fin 3) : h.aevalIdentity_8.sect
 theorem aevalIdentityIdentity_86 {e : ℕ} (he : 2 * R₁ ≤ e) :
     E.sections e = h.aevalIdentity_8.sections e ⊓ (BinaryForms.mulEqPrime (E.z 3) R₁).comap (intMatrixCast ℚ (aevalIdentity_10 (a : ℤ) c (2 * R₁) e)) := by
   rw [lastIdentity_3 E h.aevalIdentity_8.toData h.matrixEqCastSucc (fun _ => rfl) (fun v => by rw [h.range]; fin_cases v <;> rfl),
-    aevalIdentityIdentity_45 he, ← comapSubmoduleIdentity_38 (Nat.cast_ne_zero.2 h.algebraMapDistinct_2) (E.det 3) (congrFun h.mvPolynomialIffEval 3) h.rangeInt he, h.range]
+    aevalIdentityIdentity_45 he, ← comapIdentity_38 (Nat.cast_ne_zero.2 h.algebraMapDistinct_2) (E.det 3) (congrFun h.mvPolynomialIffEval 3) h.rangeInt he, h.range]
   rfl
 
 theorem logHeightLeLog : 2 * R₁ ≤ 2 * E.sumR := by rw [h.dEqAdd]; omega
@@ -96,12 +96,12 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
   have hΓ := finInProof h.aevalIdentity_8.toData h.aevalIdentity_8.fin (2 * E.sumR)
   have hS : ∀ j : Fin (2 * R₁), A.IsStepGenerated ((E.z 3).step (R₁ - j)) := fun _ => (h.fin 3).2 _
   have gEqInl := h.gEqInl
-  rw [rationalImage, matrixIdentity_150, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, aevalIdentityIdentity_45 h.logHeightLeLog] at gEqInl
+  rw [rationalImage, matrixIdentity_150, directSumIdentity, SubmoduleSystem.Sub.matrixEqS, aevalIdentityIdentity_45 h.logHeightLeLog] at gEqInl
   have first : h.aevalIdentity_8.sections (2 * E.sumR) ≤ aevalEqZero_4 (E.z 0) R₀ (2 * E.sumR) := by
     simpa [rangeBound, submoduleSystemSubEq_2] using h.aevalIdentityLeRangeBound (2 * E.sumR) 0
   obtain ⟨q, hq, real⟩ := supportMonomialPos d h.a_pos (h.add ▸ Nat.le_add_right a b) h.logHeightLeLog hΓ (h.fin 0) (h.int 0)
     (h.fin 3) first gEqInl sectionsInProof_2
-  have hSubmoduleSystemIdentity_7 := logLeComapSubmodule_2 d _ ν hΓ (submoduleSystem hS) h.gEqInl (idealNeZero a ∪ idealNeZero b ∪ idealNeZero c)
+  have argumentInProof_379 := logLeComap_2 d _ ν hΓ (submoduleSystem hS) h.gEqInl (idealNeZero a ∪ idealNeZero b ∪ idealNeZero c)
     (by
       simp only [Finset.disjoint_union_left]
       exact ⟨⟨h.disjointImpl ⟨b * c * (a + c), by ring⟩ h.valueNeZero_44, h.disjointImpl ⟨a * c * (a + c), by ring⟩ h.aevalNeZero_9⟩,
@@ -110,7 +110,7 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
     rw [d.iocIdentity_2 ν (h.fin 3) h.rangeInt, neg_neg, iocEqRange R₁ fun i => d.degSupp ν ((E.z 3).step i)]
     exact d.supportMonomialEqSum_2 ν hS
   have loc := h.mvPolynomialLeLog_6 d
-  rw [← BinaryForms.mulEqPrime, ← h.aevalIdentityIdentity_86 h.logHeightLeLog, star, aevalIdentityIdentity_45 h.logHeightLeLog, Fintype.card_fin, Fintype.card_fin] at hSubmoduleSystemIdentity_7
+  rw [← BinaryForms.mulEqPrime, ← h.aevalIdentityIdentity_86 h.logHeightLeLog, star, aevalIdentityIdentity_45 h.logHeightLeLog, Fintype.card_fin, Fintype.card_fin] at argumentInProof_379
   have ha : (0 : ℝ) < a := Nat.cast_pos.2 h.a_pos
   have hb : (0 : ℝ) < b := Nat.cast_pos.2 (Nat.pos_of_ne_zero h.aevalNeZero_9)
   have hc : (0 : ℝ) < c := Nat.cast_pos.2 (Nat.pos_of_ne_zero h.algebraMapDistinct_2)

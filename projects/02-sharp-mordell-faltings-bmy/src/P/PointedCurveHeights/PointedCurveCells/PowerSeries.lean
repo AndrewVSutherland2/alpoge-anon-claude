@@ -4,7 +4,7 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.HPQHsuccTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.HPQHsuccTheory
 
 variable {R : Type} [CommRing R]
 
@@ -41,15 +41,15 @@ private theorem CoeffCondition_37.mprInProof {n : ℕ} {ι : Type} (L : Finset �
   exact sum_congr rfl fun i hi => h i hi k hk
 
 private theorem CoeffCondition_37.coeffCondition_51 {n : ℕ} {p p' q q' : PowerSeries R} (hp0 : constantCoeff p = 0)
-    (hConstantCoeffEqZero_3 : constantCoeff p' = 0) (hq0Impl : constantCoeff q = 0) (hConstantCoeffEqZero_2 : constantCoeff q' = 0) (hp : CoeffCondition_37 n p p')
+    (argumentInProof_409 : constantCoeff p' = 0) (hq0Impl : constantCoeff q = 0) (argumentInProof_408 : constantCoeff q' = 0) (hp : CoeffCondition_37 n p p')
     (hq : CoeffCondition_37 n q q') : CoeffCondition_37 (n + 1) (p * q) (p' * q') := fun i hi => by
   rw [coeff_mul, coeff_mul]
   refine sum_congr rfl fun x hx => ?_
   have hx' := mem_antidiagonal.mp hx
   rcases Nat.eq_zero_or_pos x.1 with h1 | h1
-  · rw [h1, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, hp0, hConstantCoeffEqZero_3, zero_mul, zero_mul]
+  · rw [h1, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, hp0, argumentInProof_409, zero_mul, zero_mul]
   rcases Nat.eq_zero_or_pos x.2 with h2 | h2
-  · rw [h2, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, hq0Impl, hConstantCoeffEqZero_2, mul_zero, mul_zero]
+  · rw [h2, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, hq0Impl, argumentInProof_408, mul_zero, mul_zero]
   rw [hp x.1 (by omega), hq x.2 (by omega)]
 
 private theorem CoeffCondition_37.succPowSucc_4 {n e : ℕ} (he : 1 ≤ e) {p p' : PowerSeries R} (hp : CoeffCondition_37 n p p') :
@@ -149,4 +149,4 @@ theorem constantCoeffEqPowerSeries (a b : ℕ) (t : R) {Y : PowerSeries R} (hY :
       CoeffCondition_37.mul (fun _ _ => rfl) (CoeffCondition_37.intermediateFieldGt (CoeffCondition_37.intermediateFieldGt (fun _ _ => rfl) hmainImpl) hsum)
     exact hallImpl
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.HPQHsuccTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.HPQHsuccTheory

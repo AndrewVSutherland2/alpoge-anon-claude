@@ -190,7 +190,7 @@ theorem zModEqOne_5 {M : ℕ} (M0 : 0 < M) : ex (1 / (8 * M ^ 2)) ^ (8 * M ^ 2) 
 
 theorem aMemT (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCardCondition_5) (g M m : ℕ) (lv : subringInProof g M) : ∃ c : ℕ, ∀ (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (t : PrimrecPrimrecRelCondition g M)
     (τ τ' : Pt g) (k : snocLast) [NumberField k] (y : Fin m → k) (𝔥 : Lie g) (N P : ℕ) (v : DerivationConstLinOrdCases g ℤ) (v' : ℕ → DerivationConstLinOrdCases g ℤ)
-    (𝒬 : Finset ℕ) (H : ℝ), 0 ≤ H → RelativeInequalityAt I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v →
+    (𝒬 : Finset ℕ) (H : ℝ), 0 ≤ H → EncodesThetaRatios I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v →
     2 ≤ P → Module.finrank ℚ k ≤ P ^ 2 → N ≤ 2 ^ P →
     (∀ i, Height.logHeight₁ (y i) ≤ (4 ^ g + 4) * (P ^ 2 * H) + 2 * P ^ 2) →
     (∀ p ∈ 𝒬, p.Prime ∧ p ≠ 2 ∧ ∃ w : ValuationSubring k, w.valuation (p : k) < 1 ∧ (∀ i, y i ∈ w) ∧
@@ -200,15 +200,15 @@ theorem aMemT (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCard
   obtain ⟨c, hC⟩ := hC g M m lv
   obtain ⟨c', hc⟩ := ((((((PbImpl.const (m * (4 ^ g + 4))).mul ((PbImpl.idImpl.pow 2).mul PbImpl.idImpl)).add (PbImpl.idImpl.pow 2)).add PbImpl.idImpl).add
     (PbImpl.const (M + 2 * g))).pow c).add ((PbImpl.const (m * 2)).mul (PbImpl.idImpl.pow 2))
-  refine ⟨c', fun I c₀ t τ τ' k _ y 𝔥 N P v v' 𝒬 H H0 hat his hz sumBound hpr BinaryPolynomialImpl hk hN hy hQ => ?_⟩
-  have hc := hc P BinaryPolynomialImpl
+  refine ⟨c', fun I c₀ t τ τ' k _ y 𝔥 N P v v' 𝒬 H H0 hat his hz sumBound hpr argumentInProof_136 hk hN hy hQ => ?_⟩
+  have hc := hc P argumentInProof_136
   beta_reduce at hc
   obtain ⟨Q, hQ'⟩ : ∃ Q, Q = m * (4 ^ g + 4) * (P ^ 2 * P) + P ^ 2 + P + (M + 2 * g) := ⟨_, rfl⟩
   rw [← hQ'] at hc
   have PQ : P ≤ Q := by omega
   have hc' : (Q : ℝ) ^ c + m * 2 * P ^ 2 ≤ P ^ c' := by exact_mod_cast hc
   have n1 : (0 : ℝ) ≤ m * 2 * P ^ 2 := by positivity
-  rcases hC I c₀ t τ τ' k y 𝔥 N Q v v' 𝒬 hat (memNonunitsIffOrGt (RingHom.id k) his PQ) hz sumBound hpr (BinaryPolynomialImpl.trans PQ) (by omega)
+  rcases hC I c₀ t τ τ' k y 𝔥 N Q v v' 𝒬 hat (memNonunitsIffOrGt (RingHom.id k) his PQ) hz sumBound hpr (argumentInProof_136.trans PQ) (by omega)
     (hN.trans (Nat.pow_le_pow_right two_pos PQ)) (fun p hp => by
       obtain ⟨pp, p2, w, wp, wyImpl, wz, hM⟩ := hQ p hp
       exact ⟨pp, p2, w, wp, wyImpl, wz, fun O e l lp hl => hM O e l lp (by omega) (by omega)⟩) with h | h

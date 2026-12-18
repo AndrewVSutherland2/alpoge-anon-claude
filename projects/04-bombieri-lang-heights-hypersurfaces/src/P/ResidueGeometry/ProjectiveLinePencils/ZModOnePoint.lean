@@ -105,7 +105,7 @@ theorem aevalEqAlgebraMap (hγ : IsBoundedWeight p γ) (hg : ComputableIrreducib
     rcases hs with hs | ⟨t, rfl⟩
     exacts [cardMapLeOfEqGt h hG O cardIdentity_21.ge mem hs, memMapOfMemGt h hG O mem t]
   rw [bot, rangeConditionOnePointEq p _ _ _ s fun v _ => (all v).2.2,
-    toNatIdentity T.hValueEqZero_7 fun v _ => RadialMetricAction.IdealIndRenameBindData.box T.hValueEqZero_7 (comapBoundZeroLeOneLe v).1 (T.keep.smul _),
+    toNatIdentity T.hValueEqZero_7 fun v _ => RadialMetricAction.ConePairingsCancelAt.box T.hValueEqZero_7 (comapBoundZeroLeOneLe v).1 (T.keep.smul _),
     toNatIdentity T.hValueEqZero_2 fun v _ => (comapBoundZeroLeOneLe v).2, zModIdentity_52, zModIdentity_52, ha, hb, ← zeroNeOneFinsuppSingleEq h hG hg,
     ← T.shift (precInProof T.hValueEqZero_7 (fun v _ => (comapBoundZeroLeOneLe v).1) s)]
   rfl

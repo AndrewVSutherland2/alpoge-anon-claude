@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.WeightFiltrations.TrdegGeneralTypeCondition
+import P.InvariantKernelsAndNorms.WeightFiltrations.ComplexifiedQuadraticValue
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.CoeNoIndex
 import P.InvariantKernelsAndNorms.InvariantDistanceBounds.ForallImpCoe
 set_option synthInstance.maxSize 9999

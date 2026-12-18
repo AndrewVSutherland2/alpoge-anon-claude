@@ -52,10 +52,10 @@ theorem powBoundInProof_1472 {Z c1 q c0 : ℕ} (DerivationMvPowerSeriesCondition
     _ = Z ^ (c1 + 2) := (pow_add ..).symm
 
 theorem intermediateFieldBoundCondition (kf : PureShimuraBounds.submoduleInProof_11.ContainsSpecialLinearIsGalois) (core : PureShimuraBounds.submoduleInProof_11.SubringPullCondition) (mulIdentityCard : PureShimuraBounds.submoduleInProof_11.SubringComapIdentityCondition) (subInProof_6 : PureShimuraBounds.submoduleInProof_11.MeasurableConditionSubsemiringDep) (cardDistinct : PureShimuraBounds.submoduleInProof_11.PlaceGenusCondition)
-    (lv : PureShimura.F.CanonicalHeightsImpl) (cn : PureShimura.AutomorphicForms.BasisAevalIdentityCondition) (m0 : PureShimura.AdelicGaloisAction.modelInProof_2) (pc : PureShimura.AdelicGaloisAction.submoduleInProof_14) (hk : PureShimura.AdelicGaloisAction.YPairCondition) (cos : PureShimura.HeckeWronskians.KernelIsMarkovKernelCondition) (factorialBoundCut : PureShimura.HeckeWronskians.SubsemiringDepSubmoduleCondition)
+    (lv : PureShimura.F.MemCongruenceSubgroupIff) (cn : PureShimura.AutomorphicForms.BasisAevalIdentityCondition) (m0 : PureShimura.AdelicGaloisAction.modelInProof_2) (pc : PureShimura.AdelicGaloisAction.submoduleInProof_14) (hk : PureShimura.AdelicGaloisAction.YPairCondition) (cos : PureShimura.HeckeWronskians.KernelIsMarkovKernelCondition) (factorialBoundCut : PureShimura.HeckeWronskians.SubsemiringDepSubmoduleCondition)
     (lab : PureShimura.HeckeWronskians.SubmoduleCondition_38) (boundedDegreeRename_2 : PureShimura.HeckeWronskians.MeasurableCondition_2) (sep : PureShimura.HeckeWronskians.PolynomialNatDegreeCondition) : PureShimuraBounds.submoduleInProof_11.MatrixCondition_3 := by
   intro F equivFinInProof D C R ⟨sd, gen, equivFinGen, supportEqUpdate, c, k, z, y, w, sz, mvPolynomialEqEval_3, cm, pyImpl⟩
-  have B : ContainsSpecialLinearImpl R := sd.1
+  have B : IsLarge R := sd.1
   obtain ⟨-, -, -, ζ, hCos, hIBInProof_2, commuteInProof_58⟩ := kf R B
   have mvPolynomialInProof_7 : IsIntegralSubgroupCondition C ζ := ⟨hIBInProof_2, by rw [commuteInProof_58]; exact IntermediateField.subset_adjoin ℚ _ equivFinGen⟩
   have G := subInProof_6 D C c k w R z ζ mvPolynomialEqEval_3 mvPolynomialInProof_7 commuteInProof_58.ge
@@ -70,7 +70,7 @@ theorem intermediateFieldBoundCondition (kf : PureShimuraBounds.submoduleInProof
       ⟨G, mvPolynomialEqEval_3.1, fun I => (mvPolynomialEqEval_3.2 I).imp fun _ h => ⟨h.1, fun ν => impOfNatLe_6 (h.2.1 ν) eRImpl, h.2.2⟩⟩, hSubgroupEquivInlInr,
       pyImpl _ (powIdentity_2 (powIdentity_2 le_rfl)) q₀ hq₀ α hFinCasesIdentity_2 dα hSubgroupEquivInlInr_2⟩
   obtain ⟨c0, hc0, cardDistinct⟩ := cardDistinct D C c k w _ ζ z y α padicAlgCl_2 (ofNatLe eRImpl supportEqUpdate)
-  have bindEqAlgebraMap : ContainsSpecialLinearImpl (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := (ofNatLeSubgroupEquiv sd eRImpl).1
+  have bindEqAlgebraMap : IsLarge (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := (ofNatLeSubgroupEquiv sd eRImpl).1
   have k1Impl : c1 ≤ PureShimuraBounds.A 320 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := powIdentity_2 (hc1.trans e2)
   have topEquivFin : D.n ≤ PureShimuraBounds.A 320 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := powIdentity_2 (sd.2.1.1.trans eRImpl)
   have t1 : 3 * c1 + 2 ≤ PureShimuraBounds.A 322 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := ad bindEqAlgebraMap (evalGtIdentity bindEqAlgebraMap (coeffEqSupport bindEqAlgebraMap (by decide)) k1Impl) (coeffEqSupport bindEqAlgebraMap (by decide))

@@ -1,11 +1,11 @@
 module
 
-public import P.ResidueBoxFamilies.RampProfiles.BigOperatorsElim
+public import P.ResidueBoxFamilies.RampProfiles.MiddleShifts
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.PowLeThin
 public import P.ResidueBoxFamilies.RampProfiles.QLePow
 public import P.ResidueBoxFamilies.UniformVariables.CutOutInWeightGtSqrt
@@ -50,8 +50,8 @@ theorem powBoundInProof_813 (hH : NeZeroMeasurableConditionCondition) : ∃ natu
         C * h * Fintype.card (σ₁ ⊕ σ₀) * N * (n ^ 2 + ε * n * (side * Real.log 2) ^ 2 + 1))
       (Θ ^ C * N) (Real.sqrt N * o + sc.T ^ (-(9 / 10 : ℝ))) (C * ε + ResidueFamilyEstimates.oneInProof sc 9) (3 * sc.n * Real.log sc.Y)
       (U - side * Real.log 2 - c₀ * Real.log sc.T) (C * δ + ResidueFamilyEstimates.oneInProof sc 9)) := by
-  obtain ⟨c₀, hRMembership⟩ := CutOutInWeightImpl.existsNeZeroFrame hH
-  obtain ⟨hSide_6, isLtInProof_6⟩ := NEqSqrtTheory.artinLSeriesGtOfApply c₀
+  obtain ⟨c₀, hRMembership⟩ := ProductFamilyEstimates.existsNeZeroFrame hH
+  obtain ⟨hSide_6, isLtInProof_6⟩ := NEqSqrtTheory.frameConditions_of_regime c₀
   obtain ⟨hBox_25, hJLeIsLocalRing⟩ := NEqSqrtTheory.qLePow hH c₀
   obtain ⟨hHcomap_2, hCm⟩ := ToExtBigOperatorsTheory.uLeMvPolynomial_3 hH
   obtain ⟨hMaxInProof_3, hMatrixBound_9⟩ := ToExtBigOperatorsTheory.powBoundInProof_339 c₀
@@ -150,8 +150,8 @@ theorem powBoundInProof_813 (hH : NeZeroMeasurableConditionCondition) : ∃ natu
     (ResidueFamilyEstimates.existsOneDivInvAnti hByIdentity (logInProof_150 (Sum.inl k.1)) (J (Sum.inl k.1))).choose
   have hSubfieldIdentity : ∀ k, (sideMatrix k).toFamImpl = (J (Sum.inl k.1)).toNeZeroSubmoduleZModDigitsData.toFamImpl ∧ ResidueFamilyEstimates.NeZeroSubmoduleZModData (sideMatrix k) := fun k =>
     (ResidueFamilyEstimates.existsOneDivInvAnti hByIdentity (logInProof_150 (Sum.inl k.1)) (J (Sum.inl k.1))).choose_spec
-  have hpi : (FamImpl.productSubmodules fun k : σ₁ × Fin N => (sideMatrix k).toFamImpl) =
-      FamImpl.productSubmodules fun k : σ₁ × Fin N => (J (Sum.inl k.1)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+  have hpi : (FamImpl.pi fun k : σ₁ × Fin N => (sideMatrix k).toFamImpl) =
+      FamImpl.pi fun k : σ₁ × Fin N => (J (Sum.inl k.1)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
     congr 1
     funext k
     exact (hSubfieldIdentity k).1

@@ -114,9 +114,9 @@ theorem extInProof_79 {F : ℕ → ℕ} (g : submoduleCompletion F) : ContainsSp
     exact_mod_cast (ForAllDataInProof.denIsIntegral _ _ (algebraMapIff_2 σ.toRingHom (memLiftsLiftsIffCoeffLifts (algebraMap _ ℂ) Subtype.val_injective al))).1
   have : mulIdentity (sAImpl b) (A 1 R) 1 := ⟨le_rfl⟩
   have up : (sAImpl b).mvPolynomialInProof_3 9 ≤ F R := g.le R
-  have h1 := (subgroupEquivEval (sAImpl b) (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial 9).trans up
-  have h2 := (subgroupEquivEval (sAImpl b) ((A 1 R + 1) * (A 1 R * (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial)) 9).trans up
-  have h3 := (subgroupEquivEval (sAImpl b) (A 1 R + 1) 9).trans up
+  have h1 := (le_seq_of_le (sAImpl b) (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial 9).trans up
+  have h2 := (le_seq_of_le (sAImpl b) ((A 1 R + 1) * (A 1 R * (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial)) 9).trans up
+  have h3 := (le_seq_of_le (sAImpl b) (A 1 R + 1) 9).trans up
   have h4 := le_max_left (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)
   replace dl := dl.trans (le_max_right (A 1 R) _)
   generalize max (A 1 R) _ = M at h1 h2 h4 dl

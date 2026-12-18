@@ -43,11 +43,11 @@ theorem flatLeCard (hQ : ∀ b α, 2 ≤ Q b α)
 
 theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b α, 2 ≤ Q b α)
     (hc : ∀ α, Pairwise fun b b' => Nat.Coprime (Q b α) (Q b' α)) (idx : κ × σ ↪ ℕ) :
-    ∃ g : subgroupEquiv, ∀ b α, ∀ h : subgroupEquiv,
-      (∀ ω, (g⁻¹ * h * g : subgroupEquiv).1 ω (coordIndex (Q b α) (idx (b, α))) =
+    ∃ g : mixedRenamingGroup, ∀ b α, ∀ h : mixedRenamingGroup,
+      (∀ ω, (g⁻¹ * h * g : mixedRenamingGroup).1 ω (coordIndex (Q b α) (idx (b, α))) =
         ω (coordIndex (Q b α) (idx (b, α)))) →
       productUniformMeasure.real {ω | ¬ Z α ω ≡ moveVar h (Z α) ω [ZMOD Q b α]} ≤
-        2 * fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (∏ b, Q b α : ℕ))
+        2 * tvDist (productUniformMeasure.map fun ω α => Z α ω % (∏ b, Q b α : ℕ))
           (Measure.pi fun α => measureInProof_6 (∏ b, Q b α : ℕ)) := by
   classical
   obtain ⟨F, hF, hPowEqMatrix, hres⟩ := flatLeCard hQ hc idx
@@ -59,7 +59,7 @@ theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc
   obtain ⟨g, hg⟩ := realBound_2 hF hLocEqBy_16
   refine ⟨g, fun b α h hh => ?_⟩
   let A := {ω | moveVar g F ω ≠ AevalMatrixCondition ω}
-  have hA : productUniformMeasure.real A ≤ fderivEqAdd (productUniformMeasure.map AevalMatrixCondition) (Measure.pi fun α => measureInProof_6 (∏ b, Q b α : ℕ)) := by
+  have hA : productUniformMeasure.real A ≤ tvDist (productUniformMeasure.map AevalMatrixCondition) (Measure.pi fun α => measureInProof_6 (∏ b, Q b α : ℕ)) := by
     rw [absSubCommMeasureEq, ← hPowEqMatrix]; exact hg
   have hpre : productUniformMeasure.real (h.1.symm ⁻¹' A) ≤ productUniformMeasure.real A := by
     refine ENNReal.toReal_mono (measure_ne_top _ _) ?_
@@ -81,12 +81,12 @@ theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc
     exact (hres b α _ _ hn').trans (h2 ▸ (Int.mod_modEq _ _).of_dvd hd)
   exact (measureReal_mono hsub).trans ((measureReal_union_le _ _).trans (by linarith))
 
-theorem projectiveVarietiesMemReal {R : UltrafilterFilterAtTopUniformOnData} {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i))
+theorem projectiveVarietiesMemReal {R : UltrafilterFilterAtTopUniformOnData} {Z : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i))
     (Q : κ → σ → ℕ → ℕ)
     (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b α, 2 ≤ Q b α i) ∧
       ∀ α, Pairwise fun b b' => Nat.Coprime (Q b α i) (Q b' α i))
     (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b, Q b α i) :
-    ∃ H : κ → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧
+    ∃ H : κ → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.IsDisjointBlockStabilizerFamily H ∧
       ∀ b, ∀ g ∈ H b, ∀ α, R.RealZMODCondition (Q b α) (Z α) (g • Z α) := by
   classical
   let idx : κ × σ ↪ ℕ := (Fintype.equivFin _).toEmbedding.trans Fin.valEmbedding
@@ -94,7 +94,7 @@ theorem projectiveVarietiesMemReal {R : UltrafilterFilterAtTopUniformOnData} {Z 
   choose! g hg using fun i (hi : _ ∧ _) => this i hi.1 hi.2 idx
   let I : κ → ℕ → Finset MixedAlphabetIndex := fun b i =>
     Finset.univ.image fun α => coordIndex (Q b α i) (idx (b, α))
-  refine ⟨fun b => {h | ∀ i ω, ∀ m ∈ I b i, ((g i)⁻¹ * h i * g i : subgroupEquiv).1 ω m = ω m},
+  refine ⟨fun b => {h | ∀ i ω, ∀ m ∈ I b i, ((g i)⁻¹ * h i * g i : mixedRenamingGroup).1 ω m = ω m},
     ⟨g, I, fun i b b' hb => ?_, fun _ => rfl⟩, fun b h hh α => ?_⟩
   · simp only [I, Finset.disjoint_left, Finset.mem_image, Finset.mem_univ, true_and, not_exists]
     rintro _ ⟨α, rfl⟩ α' he

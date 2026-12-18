@@ -30,7 +30,7 @@ theorem spanEqZero_4 {s : Finset σ} {u : σ → X} (h : ∀ i ∈ s, u i = 0) :
 theorem spanIdentity_9 {s : Finset σ} {a : σ} (ha : a ∈ s) {u : σ → X} (hu : ∀ i ∈ s, i ≠ a → u i = 0) :
     boxSum s u = u a := by
   classical
-  have flat : SmulBoxMatrixInfixlData (Set.range fun c : ℝ≥0 => c • u a) := by
+  have flat : IsPairingAdditiveCone (Set.range fun c : ℝ≥0 => c • u a) := by
     refine ⟨⟨0, RadialMetricAction.valueEqZero_3 _⟩, ?_, ?_, ?_⟩
     · rintro c _ ⟨b, rfl⟩; exact ⟨c * b, mul_smul _ _ _⟩
     · rintro _ ⟨b, rfl⟩ _ ⟨c, rfl⟩; exact ⟨b + c, (addIdentity_5 _ _ _).symm⟩
@@ -43,12 +43,12 @@ theorem spanIdentity_9 {s : Finset σ} {a : σ} (ha : a ∈ s) {u : σ → X} (h
   · exact ⟨1, one_smul _ _⟩
   · rw [hu i (by rwa [Finset.insert_erase ha] at hi) hNeInProof]; exact flat.zero
 
-theorem SmulBoxMatrixInfixlData.elimBoxEq {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦) (hc : c ∈ 𝒦)
+theorem SmulBoxMatrixInfixlData.elimBoxEq {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦) (hc : c ∈ 𝒦)
     (hd : d ∈ 𝒦) : (a ⊞₂ b) ⊞₂ (c ⊞₂ d) = (a ⊞₂ c) ⊞₂ (b ⊞₂ d) := by
   rw [h.elimInProof ha hb (h.box _ hc _ hd), ← h.elimInProof hb hc hd, boxMidIdentityEq b c, h.elimInProof hc hb hd,
     ← h.elimInProof ha hc (h.box _ hb _ hd)]
 
-theorem spanIdentity_5 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
+theorem spanIdentity_5 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
     (hvImpl : ∀ i ∈ s, v i ∈ 𝒦) : boxSum s u ⊞₂ boxSum s v = boxSum s fun i => u i ⊞₂ v i := by
   classical
   have cone : SmulBoxSpanDisjointUnionRightData 𝒦 := ⟨h.zero, h.smul, h.box⟩
@@ -75,7 +75,7 @@ theorem matrixIdentity_654 {n n' x y : X} (h : n ⊞₂ n' = 0) (hx : conePairin
   simp only [matrixIdentity n, matrixIdentity n', hx.1, hx.2, hy.1, hy.2] at h₁ h₂
   constructor <;> linarith
 
-theorem grpOverLeAdd (u : ℕ → X) (N : ℕ) : (N + 1) * radius (grpOver u N) ≤ radius (succBoxMem u (N + 1)) := by
+theorem grpOverLeAdd (u : ℕ → X) (N : ℕ) : (N + 1) * radius (grpOver u N) ≤ radius (partialBoxSum u (N + 1)) := by
   have pos : (0 : ℝ) < N + 1 := by positivity
   have h₁ := (sumEqPow (Finset.range (N + 1)) (fun _ => 1 / (N + 1 : ℝ)) u (fun _ _ => by positivity)
     (by simp; field_simp)).2
@@ -94,20 +94,20 @@ theorem grpOverLeDist {ξ : X} {P N : ℕ → X} (topInProof : ∀ i, N i ⊞₂
     (hN : ∀ i i', i' ≠ i → conePairing (N i') (N i) = 0 ∧ conePairing (N i') (P i) = 0) {C : ℝ} (hC : ∀ i, radius (N i) ^ 2 = C)
     (n : ℕ) : radius (grpOver (fun i => ξ ⊞₂ N i) n) ^ 2 ≤ radius ξ ^ 2 + C / (n + 1) ∧
       dist (grpOver (fun i => ξ ⊞₂ N i) n) ξ ^ 2 ≤ C / (n + 1) := by
-  have par : ∀ {i x}, conePairing x (N i) = 0 ∧ conePairing x (P i) = 0 → RadialMetricAction.IdealIndRenameBindData (N i) (P i) x := fun hx => by
-    rw [RadialMetricAction.IdealIndRenameBindData, hx.1, hx.2, add_zero]
-  have sum : ∀ m, (∀ i ≥ m, conePairing (succBoxMem (fun i => ξ ⊞₂ N i) m) (N i) = 0 ∧
-      conePairing (succBoxMem (fun i => ξ ⊞₂ N i) m) (P i) = 0) ∧ conePairing ξ (succBoxMem (fun i => ξ ⊞₂ N i) m) = m * radius ξ ^ 2 ∧
-      radius (succBoxMem (fun i => ξ ⊞₂ N i) m) ^ 2 = m ^ 2 * radius ξ ^ 2 + m * C := by
+  have par : ∀ {i x}, conePairing x (N i) = 0 ∧ conePairing x (P i) = 0 → RadialMetricAction.ConePairingsCancelAt (N i) (P i) x := fun hx => by
+    rw [RadialMetricAction.ConePairingsCancelAt, hx.1, hx.2, add_zero]
+  have sum : ∀ m, (∀ i ≥ m, conePairing (partialBoxSum (fun i => ξ ⊞₂ N i) m) (N i) = 0 ∧
+      conePairing (partialBoxSum (fun i => ξ ⊞₂ N i) m) (P i) = 0) ∧ conePairing ξ (partialBoxSum (fun i => ξ ⊞₂ N i) m) = m * radius ξ ^ 2 ∧
+      radius (partialBoxSum (fun i => ξ ⊞₂ N i) m) ^ 2 = m ^ 2 * radius ξ ^ 2 + m * C := by
     intro m
     induction m with
-    | zero => simp [succBoxMem]
+    | zero => simp [partialBoxSum]
     | succ m ih =>
       obtain ⟨i₁, i₂, i₃⟩ := ih
       have p₁ := matrixIdentity_654 (topInProof m) (i₁ m le_rfl) (hξ m)
       refine ⟨fun i hi => matrixIdentity_654 (topInProof i) (i₁ i (by omega)) (matrixIdentity_654 (topInProof i) (hξ i) (hN i m (by omega))), ?_⟩
-      rw [succBoxMem, ← RadialMetricAction.IdealIndRenameBindData.elimInProof (topInProof m) (par (i₁ m le_rfl)) (par (hξ m)),
-        RadialMetricAction.IdealIndRenameBindData.matrixBound (topInProof m) (par p₁) (par (hξ m)), matrixIdentity_31, powEqMatrix, powEqMatrix, p₁.1, (hξ m).1,
+      rw [partialBoxSum, ← RadialMetricAction.ConePairingsCancelAt.elimInProof (topInProof m) (par (i₁ m le_rfl)) (par (hξ m)),
+        RadialMetricAction.ConePairingsCancelAt.matrixBound (topInProof m) (par p₁) (par (hξ m)), matrixIdentity_31, powEqMatrix, powEqMatrix, p₁.1, (hξ m).1,
         matrixIdentity _ ξ, i₂, i₃, hC]
       push_cast
       constructor <;> ring
@@ -134,13 +134,13 @@ end Cone
 section Ray
 variable {K : Type} [Field K] {M M' : FiniteMassSubmoduleSystem.{0} K}
 
-theorem evalIffSmul_2 {a a' x : M.F} (h : L2Filtration.IsOpposite a a') (hx : L2Filtration.PairingsCancelOnSteps a a' x) : RadialMetricAction.IdealIndRenameBindData a a' x :=
+theorem evalIffSmul_2 {a a' x : M.F} (h : L2Filtration.IsOpposite a a') (hx : L2Filtration.PairingsCancelOnSteps a a' x) : RadialMetricAction.ConePairingsCancelAt a a' x :=
   (h.sEqStep x).1 hx
 theorem evalIffSmul_4 {a a' : M.F} (h : L2Filtration.IsOpposite a a') : L2Filtration.IsOpposite a' a := (boxMidIdentityEq a' a).trans h
 theorem evalIffSmul {a a' : M.F} (h : L2Filtration.IsOpposite a a') : SmulBoxSpanDisjointUnionRightData {x | L2Filtration.PairingsCancelOnSteps a a' x} where
   zero := (h.sEqStep _).2 (evalIff_2 a a')
   smul c _ hx := (h.sEqStep _).2 ((evalIffSmul_2 h hx).smul c)
-  box _ hx _ hy := (h.sEqStep _).2 (RadialMetricAction.IdealIndRenameBindData.box h (evalIffSmul_2 h hx) (evalIffSmul_2 h hy))
+  box _ hx _ hy := (h.sEqStep _).2 (RadialMetricAction.ConePairingsCancelAt.box h (evalIffSmul_2 h hx) (evalIffSmul_2 h hy))
 
 theorem leAntisymmTransEq (Ξ x : M.F) : IsAsymptotic Ξ x x := leAntisymmTransEq_2 (t := 0) rfl
 theorem leAntisymmTransEq_3 {Ξ x y : M.F} (h : IsAsymptotic Ξ x y) : IsAsymptotic Ξ y x := (distMeasureIdentity_2 Ξ y x).trans h
@@ -156,16 +156,16 @@ end Ray
 section Model
 variable {K : Type} [Field K] {W : GaussianGeometry K} {Γ Δ Θ : Type}
 
-theorem subringIff {I : Finset MixedAlphabetIndex} {y : W.M.F} : (FamElimInrDepNilData.cardLeMul I).subringInProof_3 y ↔ RenamingDisjointCondition I y := by
-  rw [FamElimInrDepNilData.subringInProof_3, FamElimInrDepNilData.cardLeMul, inv_one, one_smul]
-theorem iffInvOneOneSmul {I : Finset MixedAlphabetIndex} {y : W.M.F} : (FamElimInrDepNilData.cardLeMul I).subalgebraMvPolynomial W y ↔ StepIntegrableCondition W I y := by
-  rw [FamElimInrDepNilData.subalgebraMvPolynomial, FamElimInrDepNilData.cardLeMul, inv_one, one_smul]
-theorem oneSmulDisjointEq (I : Finset MixedAlphabetIndex) : (FamElimInrDepNilData.cardLeMul I).existsCharZeroIsAlgClosed W = negCoordinateFiltration W I := one_smul _ _
+theorem subringIff {I : Finset MixedAlphabetIndex} {y : W.M.F} : (RenamedBlock.ofFinset I).subringInProof_3 y ↔ RenamingDisjointCondition I y := by
+  rw [RenamedBlock.subringInProof_3, RenamedBlock.ofFinset, inv_one, one_smul]
+theorem iffInvOneOneSmul {I : Finset MixedAlphabetIndex} {y : W.M.F} : (RenamedBlock.ofFinset I).InvSmulStepsMemDisjointStepClosure W y ↔ StepsMemDisjointStepClosure W I y := by
+  rw [RenamedBlock.InvSmulStepsMemDisjointStepClosure, RenamedBlock.ofFinset, inv_one, one_smul]
+theorem oneSmulDisjointEq (I : Finset MixedAlphabetIndex) : (RenamedBlock.ofFinset I).smulNegCoordinateFiltration W = negCoordinateFiltration W I := one_smul _ _
 theorem arithmeticCondition_8 (g : mixedRenamingGroup) {I J : Finset MixedAlphabetIndex} (h : Disjoint I J) :
-    (FamElimInrDepNilData.mk g (I ∪ J)).ArithmeticCondition ⟨g, I⟩ ⟨g, J⟩ := ⟨g, I, J, h, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    (RenamedBlock.mk g (I ∪ J)).ArithmeticCondition ⟨g, I⟩ ⟨g, J⟩ := ⟨g, I, J, h, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem yIdentity_8 {X : Type} [MulAction mixedRenamingGroup X] {B : FamElimInrDepNilData} {y : X} (hy : B.subringInProof_3 y) {γ : mixedRenamingGroup}
-    (h₁ : ∀ ω, B.existsArithmeticAbelianHeights (γ.1 ω) ω) (h₂ : ∀ a b, B.evalEqFderiv a b → B.evalEqFderiv (γ.1 a) (γ.1 b)) : γ • y = y := by
+theorem yIdentity_8 {X : Type} [MulAction mixedRenamingGroup X] {B : RenamedBlock} {y : X} (hy : B.subringInProof_3 y) {γ : mixedRenamingGroup}
+    (h₁ : ∀ ω, B.movedCoordinatePartition (γ.1 ω) ω) (h₂ : ∀ a b, B.movedOutsidePartition a b → B.movedOutsidePartition (γ.1 a) (γ.1 b)) : γ • y = y := by
   obtain ⟨J, hJImpl⟩ := (B.g⁻¹ * γ * B.g).2
   have supportEqAlgebraMap : Renaming (B.g⁻¹ * γ * B.g).1 (J \ B.I) := by
     refine ⟨fun ω => funext fun n => ?_, fun ω ω' e => funext fun n => ?_⟩
@@ -185,10 +185,10 @@ theorem yIdentity_8 {X : Type} [MulAction mixedRenamingGroup X] {B : FamElimInrD
   exact smul_left_cancel _ this
 
 variable [W.IsDense]
-theorem topInProof_4 {B : FamElimInrDepNilData} {y : W.M.F} (h : B.subringInProof_3 y) : RadialMetricAction.IdealIndRenameBindData (B.top W) (B.existsCharZeroIsAlgClosed W) y :=
-  evalIffSmul_2 B.topInProof (FamElimInrDepNilData.topInProof_3 h)
+theorem topInProof_4 {B : RenamedBlock} {y : W.M.F} (h : B.subringInProof_3 y) : RadialMetricAction.ConePairingsCancelAt (B.top W) (B.smulNegCoordinateFiltration W) y :=
+  evalIffSmul_2 B.topInProof (RenamedBlock.topInProof_3 h)
 omit [W.IsDense] in
-theorem topEqZero (B : FamElimInrDepNilData) : B.existsCharZeroIsAlgClosed W ⊞₂ B.top W = 0 := evalIffSmul_4 B.topInProof
+theorem topEqZero (B : RenamedBlock) : B.smulNegCoordinateFiltration W ⊞₂ B.top W = 0 := evalIffSmul_4 B.topInProof
 
 theorem matrixIdentity_27 {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Indep Z Z') {x y u : W.M.F} (hN : IsPolarToInvariants x) (hx : IsFixedByStabilizer Z x)
     (hy : IsFixedByStabilizer Z' y) (hu : IsFixedByStabilizer Z' u) : conePairing (x ⊞₂ y) u = conePairing y u := by
@@ -198,8 +198,8 @@ theorem matrixIdentity_27 {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace �
 theorem distMeasureIdentity_3 {I J : Finset MixedAlphabetIndex} (hd : Disjoint J I) {Ξ finiteSet_5 x y : W.M.F} (hN : IsPolarToInvariants finiteSet_5) (h₂ : RenamingDisjointCondition J finiteSet_5)
     (powerSeriesCoeff_13 : RenamingDisjointCondition I Ξ) (hx : RenamingDisjointCondition I x) (hy : RenamingDisjointCondition I y) : asymptoticDist (Ξ ⊞₂ finiteSet_5) x y = asymptoticDist Ξ x y := by
   refine iInf_congr fun t => ?_
-  have on : (FamElimInrDepNilData.cardLeMul J).subringInProof_3 (t • finiteSet_5) := subringIff.2 ((isClosedInProof J).1.smul t _ h₂)
-  have off : ∀ {z : W.M.F}, RenamingDisjointCondition I z → (FamElimInrDepNilData.cardLeMul J).subalgebraMvPolynomial W z := fun hz => iffInvOneOneSmul.2 (hz.existsMvPolynomialAeval hd)
+  have on : (RenamedBlock.ofFinset J).subringInProof_3 (t • finiteSet_5) := subringIff.2 ((isClosedInProof J).1.smul t _ h₂)
+  have off : ∀ {z : W.M.F}, RenamingDisjointCondition I z → (RenamedBlock.ofFinset J).InvSmulStepsMemDisjointStepClosure W z := fun hz => iffInvOneOneSmul.2 (hz.existsMvPolynomialAeval hd)
   have submoduleMatrix_218 := (isClosedInProof I).1.smul t _ powerSeriesCoeff_13
   have e : ∀ {z : W.M.F}, RenamingDisjointCondition I z → z ⊞₂ t • (Ξ ⊞₂ finiteSet_5) = t • finiteSet_5 ⊞₂ (z ⊞₂ t • Ξ) := fun {z} hz => by
     rw [boxMidIdentityEq z (t • Ξ), (distIdentity_21 (hN.smul t) on (off submoduleMatrix_218) (off hz)).2, boxIdentity, boxMidIdentityEq (t • Ξ), boxMidIdentityEq z]

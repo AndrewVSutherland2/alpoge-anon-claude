@@ -26,10 +26,10 @@ theorem rulesCondition (o : CramerGeneratesSolutionsGlobalData) (h1 : Arithmetic
   exact ⟨_, _, h11Impl L Ω F t hB hg ρ r E η ξ hE m hm _ N b d d' y
     ⟨⟨(a h5).1, (a h5).2, (a h6Impl).1, (a h6Impl).2⟩, _, μ, 𝒱, a h8Impl y hy, hμ⟩⟩
 
-theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (it : ArithmeticConditionCondition_7) (h3 : UniformImpl) (h4 : NumberFieldFinrankCondition_13) (h9Impl : IntermediateFieldAlgebraicClosure) (h10Impl : SpaceAnalyticAtCondition) (hR : LamCountableCondition)
+theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (it : ArithmeticConditionCondition_7) (h3 : GoodRulesAtAllPlaces) (h4 : NumberFieldFinrankCondition_13) (h9Impl : IntermediateFieldAlgebraicClosure) (h10Impl : SpaceAnalyticAtCondition) (hR : LamCountableCondition)
     (h11Impl : SubTranscendentalCondition) (h12 : MatrixConditionMatrixCondition_5) (h13 : PrimeCharPCondition_11) : GenusConditionDerivationCondition_2 := by
   intro L Ω F _ _ _ _ _ _ t hB hg C r ξ d₀ a hd hL ha hk φ hφ hc
-  obtain ⟨ρ, E, η, hX, hE, hκ⟩ := o.isDedekindDomainNeIsIntegral L Ω F t hB hg C r ξ d₀ a hd hL ha hk
+  obtain ⟨ρ, E, η, hX, hE, hκ⟩ := o.exists_ext L Ω F t hB hg C r ξ d₀ a hd hL ha hk
   obtain ⟨K, _, _, _, _, hK, hn, A, A', hA, hA'⟩ : ∃ (K : Type) (_ : Field K) (_ : Algebra Ω K) (_ : Algebra F K)
       (_ : IsScalarTower Ω F K), ElimInrCondition Ω (algebraMap F K E.X.x) ∧ 0 < finrank Ω⟮E.X.x⟯ F ∧
       ∃ A A', DerivationConstFilterParData L t (algebraMap F K E.X.x) A A' ∧
@@ -48,12 +48,12 @@ theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (
   obtain ⟨b₀⟩ := o.k.algebraMapIff_4 hB
   have hadm := (hG b₀).1.adm
   obtain ⟨ν, hν, hball⟩ := o.parInProof_16 L Ω t hB F ρ d hadm.base.1 hadm.base.2
-  have differentiableOnEqExp := o.parInProof_17 L Ω t hB ρ ν hν E.κ fun b => by
+  have argumentInProof_397 := o.parInProof_17 L Ω t hB ρ ν hν E.κ fun b => by
     obtain ⟨c, hc⟩ := (hG b).1.hTailGtLeOne
     exact ⟨c, fun v hvImpl => hc v ((hball b v).1 hvImpl)⟩
   obtain ⟨-, hls, hl⟩ := o.logInProof L Ω t hB ρ ν hν r E.Ξ
   obtain ⟨n', π, κ', ν', hν', hle, hκ', hFinrankIdentity_3, hst, hdegImpl⟩ :=
-    o.flags L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ differentiableOnEqExp (by positivity)
+    o.flags L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ argumentInProof_397 (by positivity)
   have s1 : SubmoduleColIdentityCondition ((N ^ 2 / 3 : ℝ) • y) := aevalEqZero.map₂ (fun u _ => (N ^ 2 / 3 : ℝ) * u) y y (by simp) hy hy
   have s2 : SubmoduleColIdentityCondition ((-χ * N ^ 2 / 3) • logInProof ν E.Ξ) :=
     aevalEqZero.map₂ (fun u _ => (-χ * N ^ 2 / 3) * u) _ _ (by simp) hls hls

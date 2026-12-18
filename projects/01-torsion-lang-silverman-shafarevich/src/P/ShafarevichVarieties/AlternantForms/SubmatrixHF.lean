@@ -86,7 +86,7 @@ theorem tor [IsAlgClosed k] (F : LieSubmoduleSubmoduleCondition_2 s N k) (y : Fi
   rcases weierstrassPIdentity (Matrix.of fun (α : F.support) i => ∑ l, (α.1 (l, i) : ℤ)) (B := (s + 1) * d) (fun α i => by
     rw [Matrix.of_apply, ← Nat.cast_sum, Nat.abs_cast, Nat.cast_le]
     exact (Finset.sum_le_card_nsmul _ _ d fun l _ => (Finset.single_le_sum (f := fun i => α.1 (l, i)) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)).trans_eq
-      ((Finset.mem_filter.1 (m α.2)).2 l)).trans_eq (by simp)) with ⟨μ, valueNeZero_2, e⟩ | ⟨q, q0, ql, h⟩
+      ((Finset.mem_filter.1 (m α.2)).2 l)).trans_eq (by simp)) with ⟨μ, argumentInProof_443, e⟩ | ⟨q, q0, ql, h⟩
   · obtain ⟨K, _, _, O, t, _, pMemIdeal, t0, t1⟩ := detLog k
     have le : ∀ t : K, t ≠ 0 → ∀ i, O.valuation t ^ μ i ≤ 1 := fun t t0 i => by
       have w := tiImpl K O (GeneralLinearGroup.mkOfDetNeZero (diagonal fun i => t ^ μ i) (by
@@ -98,13 +98,13 @@ theorem tor [IsAlgClosed k] (F : LieSubmoduleSubmoduleCondition_2 s N k) (y : Fi
           simp only [← Finset.mul_sum, mul_comm]) i i
       rw [← map_zpow₀, O.valuation_le_one_iff]
       exact (congrArg (· ∈ O) (diagonal_apply_eq (fun i => t ^ μ i) i)).mp w
-    refine (valueNeZero_2 (funext fun i => ?_)).elim
+    refine (argumentInProof_443 (funext fun i => ?_)).elim
     have p := O.valuation.pos_iff.2 t0
     have a := le t⁻¹ (inv_ne_zero t0) i
     rw [map_inv₀, _root_.inv_zpow, inv_le_one₀ (zpow_pos p _)] at a
     exact (zpow_eq_one_iff_right₀ p.le t1).1 ((le t t0 i).antisymm a)
   · refine h k y (n q q0 ql) (funext fun α => ?_)
-    have a := arithmeticActionImpl F y α
+    have a := coeff_lieAction_diagonal F y α
     rw [z] at a
     simpa [mulVec, dotProduct] using (mul_eq_zero.1 a.symm).resolve_right (mem_support_iff.1 α.2)
 theorem sMemEval (evalEqPow : InrGtFlowData) (fl : ValuationSubringSubgroupCondition) (sf : ValuationSubringPerfectField) (hj : IsAlgClosedMatrixCondition) {n a b : ℕ} (F : LieSubmoduleSubmoduleCondition_2 s N k)

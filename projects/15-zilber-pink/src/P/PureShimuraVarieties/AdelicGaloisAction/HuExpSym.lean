@@ -74,14 +74,14 @@ theorem xEqZero_55 {n : ℕ} (X : FlipCondition n ℤ) (p : ℕ) (hp : p.Prime) 
       refine Finset.sum_congr rfl fun m _ => ?_
       rw [pow_succ', Matrix.mul_assoc]
     refine xEqZero_58 hS fun d => ?_
-    have hAbcAndLogarithmicRadicalBound : φ S = ((p : ℕ) : FlipCondition n (ZMod 3)) := by
+    have argumentInProof_210 : φ S = ((p : ℕ) : FlipCondition n (ZMod 3)) := by
       simp only [S, map_sum, map_mul, map_pow, map_natCast, hX]
       rw [Finset.sum_eq_single 0]
       · simp
       · intro b _ hb; simp [zero_pow hb]
       · intro h0; exact absurd (Finset.mem_range.2 hp.pos) h0
     have d' := congrArg (Int.castRingHom (ZMod 3)) d
-    rw [RingHom.map_det, hAbcAndLogarithmicRadicalBound, map_zero, ← Matrix.diagonal_natCast, Matrix.det_diagonal, Finset.prod_const] at d'
+    rw [RingHom.map_det, argumentInProof_210, map_zero, ← Matrix.diagonal_natCast, Matrix.det_diagonal, Finset.prod_const] at d'
     have : ((p : ℕ) : ZMod 3) ≠ 0 := by
       rw [Ne, ZMod.natCast_eq_zero_iff]
       intro hValuationEqMulLeOne
@@ -171,12 +171,12 @@ theorem arithmeticActionEqY_9 {n : ℕ} (y : MatrixMvPolynomialCondition n ℝ) 
   show ((1 : FlipCondition n ℤ).map (Int.castRingHom ℝ)) *ᵥ y = y
   rw [Matrix.map_one _ (map_zero _) (map_one _), Matrix.one_mulVec]
 
-theorem arithmeticActionMemPts {n : ℕ} {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} : ArithmeticActionCondition_2 L J₀ 1 := by
+theorem arithmeticActionMemPts {n : ℕ} {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} : IsAut L J₀ 1 := by
   refine ⟨fun x => by simp, ?_⟩
   rw [show arithmeticAction (1 : memPts n) = id from funext arithmeticActionEqY_9, Set.image_id]
 
-theorem matrixMulAssoc_9 {n : ℕ} {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} {a b : memPts n} (ha : ArithmeticActionCondition_2 L J₀ a) (hb : ArithmeticActionCondition_2 L J₀ b) :
-    ArithmeticActionCondition_2 L J₀ (a * b) := by
+theorem matrixMulAssoc_9 {n : ℕ} {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} {a b : memPts n} (ha : IsAut L J₀ a) (hb : IsAut L J₀ b) :
+    IsAut L J₀ (a * b) := by
   refine ⟨fun x => ?_, ?_⟩
   · show a.1 * b.1 * ad L ℤ x = ad L ℤ ((a.1 * b.1) *ᵥ x) * (a.1 * b.1)
     calc a.1 * b.1 * ad L ℤ x = a.1 * (b.1 * ad L ℤ x) := Matrix.mul_assoc _ _ _
@@ -186,7 +186,7 @@ theorem matrixMulAssoc_9 {n : ℕ} {L : LieLattice n} {J₀ : MatrixMvPolynomial
       _ = ad L ℤ ((a.1 * b.1) *ᵥ x) * (a.1 * b.1) := by rw [Matrix.mulVec_mulVec, Matrix.mul_assoc]
   · rw [show arithmeticAction (a * b) = arithmeticAction a ∘ arithmeticAction b from funext (arithmeticActionIdentity_136 a b), Set.image_comp, hb.2, ha.2]
 
-theorem memPtsMatrix {n : ℕ} {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} {a : memPts n} (ha : ArithmeticActionCondition_2 L J₀ a) : ArithmeticActionCondition_2 L J₀ a⁻¹ := by
+theorem memPtsMatrix {n : ℕ} {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} {a : memPts n} (ha : IsAut L J₀ a) : IsAut L J₀ a⁻¹ := by
   refine ⟨fun x => ?_, ?_⟩
   · have e := ha.1 ((a⁻¹ : memPts n).1 *ᵥ x)
     rw [Matrix.mulVec_mulVec, Units.mul_inv, Matrix.one_mulVec] at e
@@ -212,8 +212,8 @@ theorem expSym_43 {n N : ℕ} {A B : FlipCondition n ℤ} (ha : expSym N A 1) (h
 theorem expSym_46 {n M M' : ℕ} {A B : FlipCondition n ℤ} (hd : M ∣ M') (h : expSym M' A B) : expSym M A B :=
   fun i j => dvd_trans (Int.natCast_dvd_natCast.2 hd) (h i j)
 
-theorem expSym_49 {D : Dt} {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1 := by
-  have h' : γ ∈ Subgroup.closure {γ : memPts D.n | ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1} := h
+theorem expSym_49 {D : Dt} {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ ∧ expSym M γ.1 1 := by
+  have h' : γ ∈ Subgroup.closure {γ : memPts D.n | IsAut D.L D.y₀ γ ∧ expSym M γ.1 1} := h
   clear h
   induction h' using Subgroup.closure_induction with
   | mem x hx => exact hx
@@ -226,10 +226,10 @@ theorem expSym_49 {D : Dt} {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembersh
           rw [expSymIffCastRingHom_6.1 hx.2, map_one, mul_one]
       _ = (Int.castRingHom (ZMod M)).mapMatrix 1 := by rw [← map_mul, Units.inv_mul]
 
-theorem subMembershipMembership_5 {D : Dt} {M : ℕ} {γ : memPts D.n} (h1 : ArithmeticActionCondition_2 D.L D.y₀ γ) (h2 : expSym M γ.1 1) : γ ∈ D.subMembership M :=
+theorem subMembershipMembership_5 {D : Dt} {M : ℕ} {γ : memPts D.n} (h1 : IsAut D.L D.y₀ γ) (h2 : expSym M γ.1 1) : γ ∈ D.subMembership M :=
   Subgroup.subset_closure ⟨h1, h2⟩
 
-theorem arithmeticActionMembership_19 {D : Dt} {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X := by
+theorem arithmeticActionMembership_19 {D : Dt} {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X := by
   show arithmeticAction γ y ∈ hermitianDomain D.L D.y₀
   rw [← h.2]; exact ⟨y, hy, rfl⟩
 
@@ -274,9 +274,9 @@ theorem traceIdentity_84 {n : ℕ} (L : LieLattice n) (i j : Fin n) :
   rw [← Matrix.map_mul]
   simp [Matrix.trace, Matrix.diag]
 
-theorem traceIdentity_83 {n : ℕ} (L : LieLattice n) (u w : MatrixMvPolynomialCondition n ℝ) : u ⬝ᵥ (isKillingDistinct L ℝ *ᵥ w) = (ad L ℝ u * ad L ℝ w).trace := by
-  calc u ⬝ᵥ (isKillingDistinct L ℝ *ᵥ w) = ∑ i, ∑ j, u i * w j * (((L.c i * L.c j).trace : ℤ) : ℝ) := by
-        simp only [dotProduct, Matrix.mulVec, isKillingDistinct, Matrix.of_apply, Finset.mul_sum]
+theorem traceIdentity_83 {n : ℕ} (L : LieLattice n) (u w : MatrixMvPolynomialCondition n ℝ) : u ⬝ᵥ (killingMatrix L ℝ *ᵥ w) = (ad L ℝ u * ad L ℝ w).trace := by
+  calc u ⬝ᵥ (killingMatrix L ℝ *ᵥ w) = ∑ i, ∑ j, u i * w j * (((L.c i * L.c j).trace : ℤ) : ℝ) := by
+        simp only [dotProduct, Matrix.mulVec, killingMatrix, Matrix.of_apply, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
     _ = (ad L ℝ u * ad L ℝ w).trace := by
         simp only [ad, Finset.sum_mul, Finset.mul_sum, Matrix.trace_sum, Matrix.smul_mul, Matrix.mul_smul,
@@ -286,14 +286,14 @@ theorem traceIdentity_83 {n : ℕ} (L : LieLattice n) (u w : MatrixMvPolynomialC
 
 theorem powIdentity_453 {n : ℕ} (L : LieLattice n) (y : MatrixMvPolynomialCondition n ℝ) (g gi : FlipCondition n ℝ) (h1 : g * gi = 1) (h2 : gi * g = 1)
     (ha : ∀ x, g * ad L ℝ x = ad L ℝ (g *ᵥ x) * g) (hy : g *ᵥ y = y) (z : MatrixMvPolynomialCondition n ℝ) :
-    (g *ᵥ z) ⬝ᵥ (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2)) *ᵥ (g *ᵥ z)) =
-      z ⬝ᵥ (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2)) *ᵥ z) := by
+    (g *ᵥ z) ⬝ᵥ (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2)) *ᵥ (g *ᵥ z)) =
+      z ⬝ᵥ (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2)) *ᵥ z) := by
   set B := (1 + (2 : ℝ) • ad L ℝ y ^ 2) with hBd
   have hc : Commute g (ad L ℝ y) := by have := ha y; rw [hy] at this; exact this
   have hB : Commute g B := (Commute.one_right g).add_right ((hc.pow_right 2).smul_right 2)
   have sumBound : ∀ w, ad L ℝ (g *ᵥ w) = g * ad L ℝ w * gi := fun w => by
     rw [ha w, Matrix.mul_assoc, h1, Matrix.mul_one]
-  have key : ∀ u w : MatrixMvPolynomialCondition n ℝ, (g *ᵥ u) ⬝ᵥ (isKillingDistinct L ℝ *ᵥ (g *ᵥ w)) = u ⬝ᵥ (isKillingDistinct L ℝ *ᵥ w) := fun u w => by
+  have key : ∀ u w : MatrixMvPolynomialCondition n ℝ, (g *ᵥ u) ⬝ᵥ (killingMatrix L ℝ *ᵥ (g *ᵥ w)) = u ⬝ᵥ (killingMatrix L ℝ *ᵥ w) := fun u w => by
     rw [traceIdentity_83, traceIdentity_83, sumBound, sumBound]
     calc (g * ad L ℝ u * gi * (g * ad L ℝ w * gi)).trace = (g * (ad L ℝ u * ad L ℝ w) * gi).trace := by
           congr 1
@@ -305,11 +305,11 @@ theorem powIdentity_453 {n : ℕ} (L : LieLattice n) (y : MatrixMvPolynomialCond
 
 theorem oneIdentity_239 {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) {γ : memPts D.n} (hγ : γ ∈ D.subMembership 3) (hf : arithmeticAction γ y = y) :
     γ = 1 := by
-  have hpts : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
-  have hQ : (-(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))).PosDef := hpts.2
+  have hpts : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
+  have hQ : (-(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))).PosDef := hpts.2
   have hmem : ∀ k : ℕ, (γ ^ k).1 ∈ {A : FlipCondition D.n ℤ | ∀ z : MatrixMvPolynomialCondition D.n ℝ, (A.map (Int.castRingHom ℝ) *ᵥ z) ⬝ᵥ
-      ((-(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))) *ᵥ (A.map (Int.castRingHom ℝ) *ᵥ z)) =
-      z ⬝ᵥ ((-(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))) *ᵥ z)} := by
+      ((-(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))) *ᵥ (A.map (Int.castRingHom ℝ) *ᵥ z)) =
+      z ⬝ᵥ ((-(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))) *ᵥ z)} := by
     intro k
     have hfkImpl : arithmeticAction (γ ^ k) y = y := by
       induction k with

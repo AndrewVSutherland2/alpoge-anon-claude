@@ -13,12 +13,12 @@ namespace ArtinLSeries.Filter.IndicatorConeTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-def icoIndicator_5 (g : TendstoFinsetSumCondition) (m i₀ kl hMap : ℕ) : FinSignTypeAttributeData m := fun i j μ =>
-  ∑ i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap),
+def icoIndicator_5 (g : TendstoFinsetSumCondition) (m i₀ kl argumentInProof_413 : ℕ) : FinSignTypeAttributeData m := fun i j μ =>
+  ∑ i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413),
     if (i₀ ≤ i' ∧ (i : ℕ) + j < m) ∨ (i' < i₀ ∧ j < m) then (g.tendstoGtElimDistinct i').indicator 1 μ else 0
 
-theorem icoIndicatorIdentity_3 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) :
-    icoIndicator_2 g i₀ kl hMap α = icoIndicator_5 g m i₀ kl hMap α.2 := rfl
+theorem icoIndicatorIdentity_3 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) :
+    icoIndicator_2 g i₀ kl argumentInProof_413 α = icoIndicator_5 g m i₀ kl argumentInProof_413 α.2 := rfl
 
 theorem existsIco (g : TendstoFinsetSumCondition) {a b : ℕ} {μ : ℝ}
     (hμ : μ ∈ Set.Ioc (g.β * Real.exp (a * g.η)) (g.β * Real.exp (b * g.η))) :
@@ -88,9 +88,9 @@ theorem iIdentity_20 (g : TendstoFinsetSumCondition) {i i' : ℕ} {μ : ℝ} (h 
   have prodEqMul : i' < i + 1 := by exact_mod_cast l2Impl
   omega
 
-theorem oneLeIcoIndicator_3 (g : TendstoFinsetSumCondition) {m i₀ kl hMap i' : ℕ} {i : Fin (m + 1)} {j : ℕ} {μ : ℝ}
-    (hi' : i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)) (hμ : μ ∈ g.tendstoGtElimDistinct i')
-    (hc : (i₀ ≤ i' ∧ (i : ℕ) + j < m) ∨ (i' < i₀ ∧ j < m)) : 1 ≤ icoIndicator_5 g m i₀ kl hMap i j μ := by
+theorem oneLeIcoIndicator_3 (g : TendstoFinsetSumCondition) {m i₀ kl argumentInProof_413 i' : ℕ} {i : Fin (m + 1)} {j : ℕ} {μ : ℝ}
+    (hi' : i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)) (hμ : μ ∈ g.tendstoGtElimDistinct i')
+    (hc : (i₀ ≤ i' ∧ (i : ℕ) + j < m) ∨ (i' < i₀ ∧ j < m)) : 1 ≤ icoIndicator_5 g m i₀ kl argumentInProof_413 i j μ := by
   unfold icoIndicator_5
   have e : (if (i₀ ≤ i' ∧ (i : ℕ) + j < m) ∨ (i' < i₀ ∧ j < m) then (g.tendstoGtElimDistinct i').indicator 1 μ else 0 : ℝ≥0) = 1 := by
     rw [if_pos hc, Set.indicator_of_mem hμ, Pi.one_apply]
@@ -99,24 +99,24 @@ theorem oneLeIcoIndicator_3 (g : TendstoFinsetSumCondition) {m i₀ kl hMap i' :
     (f := fun i' => if (i₀ ≤ i' ∧ (i : ℕ) + j < m) ∨ (i' < i₀ ∧ j < m) then (g.tendstoGtElimDistinct i').indicator 1 μ else 0)
     (fun _ _ => zero_le) hi'
 
-theorem oneLeIcoIndicator (g : TendstoFinsetSumCondition) {m i₀ kl hMap : ℕ} {i : Fin (m + 1)} {j : ℕ} {μ : ℝ}
-    (hμ : μ ∈ Set.Ioc (g.β * Real.exp ((i₀ : ℕ) * g.η)) (g.β * Real.exp (((i₀ + hMap : ℕ) : ℝ) * g.η)))
-    (hij : (i : ℕ) + j < m) : 1 ≤ icoIndicator_5 g m i₀ kl hMap i j μ := by
+theorem oneLeIcoIndicator (g : TendstoFinsetSumCondition) {m i₀ kl argumentInProof_413 : ℕ} {i : Fin (m + 1)} {j : ℕ} {μ : ℝ}
+    (hμ : μ ∈ Set.Ioc (g.β * Real.exp ((i₀ : ℕ) * g.η)) (g.β * Real.exp (((i₀ + argumentInProof_413 : ℕ) : ℝ) * g.η)))
+    (hij : (i : ℕ) + j < m) : 1 ≤ icoIndicator_5 g m i₀ kl argumentInProof_413 i j μ := by
   obtain ⟨i', hi', hμ'⟩ := existsIco g hμ
   rw [Finset.mem_Ico] at hi'
   exact oneLeIcoIndicator_3 g (by rw [Finset.mem_Ico]; omega) hμ' (Or.inl ⟨hi'.1, hij⟩)
 
-theorem oneLeIcoIndicator_2 (g : TendstoFinsetSumCondition) {m i₀ kl hMap : ℕ} {i : Fin (m + 1)} {j : ℕ} {μ : ℝ}
+theorem oneLeIcoIndicator_2 (g : TendstoFinsetSumCondition) {m i₀ kl argumentInProof_413 : ℕ} {i : Fin (m + 1)} {j : ℕ} {μ : ℝ}
     (hμ : μ ∈ Set.Ioc (g.β * Real.exp (((i₀ - kl : ℕ) : ℝ) * g.η)) (g.β * Real.exp ((i₀ : ℕ) * g.η)))
-    (hj : j < m) : 1 ≤ icoIndicator_5 g m i₀ kl hMap i j μ := by
+    (hj : j < m) : 1 ≤ icoIndicator_5 g m i₀ kl argumentInProof_413 i j μ := by
   obtain ⟨i', hi', hμ'⟩ := existsIco g hμ
   rw [Finset.mem_Ico] at hi'
   exact oneLeIcoIndicator_3 g (by rw [Finset.mem_Ico]; omega) hμ' (Or.inr ⟨hi'.2, hj⟩)
 
-theorem icoIndicatorIdentity_2 (g : TendstoFinsetSumCondition) (m i₀ kl hMap : ℕ) (i : Fin (m + 1)) (j : ℕ) (μ : ℝ) :
-    icoIndicator_5 g m i₀ kl hMap i j μ = 0 ∨ icoIndicator_5 g m i₀ kl hMap i j μ = 1 := by
+theorem icoIndicatorIdentity_2 (g : TendstoFinsetSumCondition) (m i₀ kl argumentInProof_413 : ℕ) (i : Fin (m + 1)) (j : ℕ) (μ : ℝ) :
+    icoIndicator_5 g m i₀ kl argumentInProof_413 i j μ = 0 ∨ icoIndicator_5 g m i₀ kl argumentInProof_413 i j μ = 1 := by
   unfold icoIndicator_5
-  by_cases h : ∃ i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap), μ ∈ g.tendstoGtElimDistinct i'
+  by_cases h : ∃ i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413), μ ∈ g.tendstoGtElimDistinct i'
   · obtain ⟨i', hi', hμ⟩ := h
     rw [Finset.sum_eq_single_of_mem i' hi' (fun b _ hb => by
       have hnot : μ ∉ g.tendstoGtElimDistinct b := fun arithmeticEffectiveForm_60 => hb (iIdentity_20 g arithmeticEffectiveForm_60 hμ)
@@ -132,7 +132,7 @@ theorem icoIndicatorIdentity_2 (g : TendstoFinsetSumCondition) (m i₀ kl hMap :
     rw [Set.indicator_of_notMem (h b hb)]
     split_ifs <;> rfl
 
-theorem icoIndicator_6 (g : TendstoFinsetSumCondition) {m n : ℕ} (hmn : m ≤ n) (i₀ kl hMap : ℕ) : MeasurableConditionCondition n (icoIndicator_5 g m i₀ kl hMap) := by
+theorem icoIndicator_6 (g : TendstoFinsetSumCondition) {m n : ℕ} (hmn : m ≤ n) (i₀ kl argumentInProof_413 : ℕ) : MeasurableConditionCondition n (icoIndicator_5 g m i₀ kl argumentInProof_413) := by
   intro i
   refine ⟨fun j => ?_, ⟨1, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
   · unfold icoIndicator_5
@@ -140,7 +140,7 @@ theorem icoIndicator_6 (g : TendstoFinsetSumCondition) {m n : ℕ} (hmn : m ≤ 
     split_ifs
     · exact measurable_one.indicator measurableSet_Ioc
     · exact measurable_const
-  · rcases icoIndicatorIdentity_2 g m i₀ kl hMap i j μ with h | h <;> simp [h]
+  · rcases icoIndicatorIdentity_2 g m i₀ kl argumentInProof_413 i j μ with h | h <;> simp [h]
   · unfold icoIndicator_5
     refine Finset.sum_le_sum fun i' _ => ?_
     split_ifs with h1 h2

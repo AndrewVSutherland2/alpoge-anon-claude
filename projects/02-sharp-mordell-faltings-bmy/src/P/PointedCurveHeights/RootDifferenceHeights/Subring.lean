@@ -2,7 +2,7 @@ import P.PointedCurveHeights.RootDifferenceHeights.FinitePlaceDiscr
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CurvesImpl
+namespace Arithmetic.MilnorWood.SuperellipticBounds
 
 open NumberField Height Module Polynomial
 open CoversAndRothBounds
@@ -379,4 +379,4 @@ theorem hdiscEqZeroOrPos : ArithmeticCurvesCondition_3 := by
       rw [← C_1, discr_C, map_one]
   · exact hdiscEqZeroOrPos.rangeEqIdeal hD m f hmonImpl hmdImpl w a b c e s g hdetImpl hg hgd hgi hDiscrEqOne hpos
 
-end Arithmetic.MilnorWood.CurvesImpl
+end Arithmetic.MilnorWood.SuperellipticBounds

@@ -54,10 +54,10 @@ def ExpValuationIdentityCondition (C : ℝ) (t : 𝒞.θ → L) (y : 𝒞.η →
     ∀ f, ‖φ (D.omega t y f)‖ ≤ Real.exp C) ∧
   ∀ (φ : L' →+* ℂ) f, ‖φ (D.A f)‖ ≤ Real.exp C
 
-def IsDedekindDomainHeightOneSpectrum_2 (q : ℕ) (α : L') : Prop :=
+def IsIntegralAbove (q : ℕ) (α : L') : Prop :=
   ∀ w : IsDedekindDomain.HeightOneSpectrum (𝓞 L'), (q : 𝓞 L') ∈ w.asIdeal → w.valuation L' α ≤ 1
 
-def IsDedekindDomainHeightOneSpectrum {ι : Type} (q : ℕ) (v : ι → L') : Prop :=
+def IsPrimitiveAbove {ι : Type} (q : ℕ) (v : ι → L') : Prop :=
   ∀ w : IsDedekindDomain.HeightOneSpectrum (𝓞 L'), (q : 𝓞 L') ∈ w.asIdeal →
     (∀ i, w.valuation L' (v i) ≤ 1) ∧ ∃ i, w.valuation L' (v i) = 1
 
@@ -66,19 +66,19 @@ def PadicValNatAdjoinCondition (S : Finset ℕ) (c₀ : ℕ) (t : 𝒞.θ → L)
     (Algebra.adjoin ℤ {θ}).toSubmodule.toAddSubgroup.index ≤ padicValNat q c₀) ∧
   (∃ θ : 𝓞 L', D.padicValNatInProof = θ ∧ ∀ q ∈ S, padicValNat q
     (Algebra.adjoin ℤ {θ}).toSubmodule.toAddSubgroup.index ≤ padicValNat q c₀) ∧
-  ∀ q ∈ S, IsDedekindDomainHeightOneSpectrum q (fun a => D.valuationIdentity_4 t y (Sum.inl a)) ∧
-    (∀ j, IsDedekindDomainHeightOneSpectrum_2 q (D.valuationIdentity_4 t y (Sum.inr j))) ∧ (∀ f, IsDedekindDomainHeightOneSpectrum_2 q (D.A f)) ∧
-    IsDedekindDomainHeightOneSpectrum q (D.omega t y)
+  ∀ q ∈ S, IsPrimitiveAbove q (fun a => D.valuationIdentity_4 t y (Sum.inl a)) ∧
+    (∀ j, IsIntegralAbove q (D.valuationIdentity_4 t y (Sum.inr j))) ∧ (∀ f, IsIntegralAbove q (D.A f)) ∧
+    IsPrimitiveAbove q (D.omega t y)
 
-def PrimeIsDedekindDomainCondition (S : Finset ℕ) (n : ℤ) (t : 𝒞.θ → L) (y : 𝒞.η → L') : Prop :=
+def UnitsIntegralOutside (S : Finset ℕ) (n : ℤ) (t : 𝒞.θ → L) (y : 𝒞.η → L') : Prop :=
   (∀ q : ℕ, q.Prime → (q : ℤ) ∣ n → q ∈ S) ∧
   ∀ q : ℕ, q.Prime → q ∉ S →
     (∀ w : IsDedekindDomain.HeightOneSpectrum (𝓞 L'), (q : 𝓞 L') ∈ w.asIdeal →
       w.valuation L' (algebraMap L L' (Polynomial.aeval D.polynomialMvPolynomial (Polynomial.derivative (minpoly ℚ D.polynomialMvPolynomial)))) = 1 ∧
       w.valuation L' D.G = 1) ∧
-    IsDedekindDomainHeightOneSpectrum q (fun a => D.valuationIdentity_4 t y (Sum.inl a)) ∧
-    (∀ j, IsDedekindDomainHeightOneSpectrum_2 q (D.valuationIdentity_4 t y (Sum.inr j))) ∧
-    IsDedekindDomainHeightOneSpectrum q (fun f => aeval (D.valuationIdentity_4 t y) (𝒞.W f))
+    IsPrimitiveAbove q (fun a => D.valuationIdentity_4 t y (Sum.inl a)) ∧
+    (∀ j, IsIntegralAbove q (D.valuationIdentity_4 t y (Sum.inr j))) ∧
+    IsPrimitiveAbove q (fun f => aeval (D.valuationIdentity_4 t y) (𝒞.W f))
 
 variable (d₀ d' : ℕ)
 
@@ -170,7 +170,7 @@ def ConeNumberFieldCondition_22 : Prop :=
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
       logHeight ![(1 : L'), D.G] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1) →
       0 < n → Real.log n ≤ C₀ * (logHeightFinrank t + 1) →
-      ∃ S : Finset ℕ, (∀ q ∈ S, q.Prime) ∧ D.PrimeIsDedekindDomainCondition S n t y ∧
+      ∃ S : Finset ℕ, (∀ q ∈ S, q.Prime) ∧ D.UnitsIntegralOutside S n t y ∧
         ∑ q ∈ S, Real.log q ≤ C * (logHeightFinrank t + 1)
 
 def ConeNumberFieldCondition_24 : Prop :=
@@ -179,7 +179,7 @@ def ConeNumberFieldCondition_24 : Prop :=
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D : PadicValNatData 𝒞 L L') (n : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y → ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y → ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
       ∃ subringMvPowerSeries : PadicValNatData 𝒞 L L', subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y ∧ subringMvPowerSeries.PadicValNatAdjoinCondition S c₀ t y ∧
         logHeight ![(1 : L'), subringMvPowerSeries.padicValNatInProof] / finrank ℚ L' ≤ C * (logHeightFinrank t + 1) ∧
         logHeight ![(1 : L), subringMvPowerSeries.polynomialMvPolynomial] / finrank ℚ L ≤ C * (logHeightFinrank t + 1) ∧
@@ -228,7 +228,7 @@ def ConeNumberFieldCondition_16 : Prop :=
     ∀ (L L' : Type) [Field L] [NumberField L] [Field L'] [NumberField L'] [Algebra L L']
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D subringMvPowerSeries : PadicValNatData 𝒞 L L') (n boxSubmoduleZMod : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y → 0 < n →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y → 0 < n →
       subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y → subringMvPowerSeries.PadicValNatAdjoinCondition S c₀ t y → 0 < boxSubmoduleZMod →
       (∀ q ∈ S, padicValInt q boxSubmoduleZMod ≤ padicValNat q c₀) →
       (a' : ℝ) * Real.log n + a * finrank ℚ L' * (g * (logHeight

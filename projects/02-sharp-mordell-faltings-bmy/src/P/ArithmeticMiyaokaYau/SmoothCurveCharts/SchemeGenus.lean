@@ -19,7 +19,7 @@ end schemeGenus
 open schemeGenus
 theorem schemeGenus : BoundedDegreeCondition_15 := by
   intro k E _ _ C hg
-  have hK := (k.uniformMordellCountSharpEqRoot E C).1
+  have hK := (k.functionFieldGenusAndPoints E C).1
   obtain ⟨t, ht, hfd⟩ := hK.1
   obtain ⟨d, d1, -, hp, hf, -⟩ := Scheme.mvPolynomialField k.toCMFieldPropertiesCentreSmoothCurve E C t ht
   obtain ⟨hex, hb⟩ := arithmeticSchemeSetting_6.mulEqMaximalIdeal k hK d1

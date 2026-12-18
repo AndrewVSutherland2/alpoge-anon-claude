@@ -3,7 +3,7 @@ import P.PureShimuraBounds.ZariskiClosureBounds.IntermediateFieldCountableCondit
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.SubgroupEquivSubCondition
-open PureShimura PureShimura.BinaryPolynomialImpl PureShimura.BinaryPolynomialImpl.W Matrix Module PureShimura.L Filter
+open PureShimura PureShimura.MatrixLieAlgebras PureShimura.MatrixLieAlgebras.W Matrix Module PureShimura.L Filter
 open PureShimura.Lie (Sub)
 
 variable {n c₀ : ℕ} {L : LieLattice n} {K ι : Type} [Field K] [Fintype ι] [DecidableEq ι]
@@ -13,7 +13,7 @@ variable {q : (ℕ → ℂ) →+* K} {hs : Function.Surjective q} {hq : ∀ a b,
   {O : ℕ → ValuationSubring ℂ} {β : ℕ → ℂ}
 set_option maxHeartbeats 800000 in
 include hs hq in
-theorem filterEqOne (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJImpl : J ∈ pts L) {U : ℕ → subringInProof_5 n ℂ} (d : ∀ k, Loc L ι c₀ (O k) (β k) (U k)) (s : ∀ k, MatrixLocCondition (d k))
+theorem filterEqOne (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJImpl : J ∈ periodPoints L) {U : ℕ → subringInProof_5 n ℂ} (d : ∀ k, Loc L ι c₀ (O k) (β k) (U k)) (s : ∀ k, MatrixLocCondition (d k))
     (hQ : ∀ r : ℚ, ∀* k, β k * r ∈ O k) : ∃ k, submonoidInProof_5 L (O k) (β k ^ (k + 1)) (U k) := by_contra fun h => by
   simp only [submonoidInProof_5, not_exists, not_forall] at h
   choose x x1 x2Impl powBoundInProof_2 using h
@@ -67,7 +67,7 @@ theorem filterEqOne (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJI
     exact (Submodule.mem_span_range_iff_exists_fun K).2 ⟨u q c, (matrixIdentity_829 q c _).trans (((matrixIff_23 hq).2 e).trans (matrixIdentity_757 q a).symm)⟩
   · rintro _ ⟨y, p, rfl⟩ h
     choose a a1 a2 a3 using fun k => powMemO (O := O k) LinearMap.id (fun _ h => h) (d k).𝔢
-      (dotProductBilin ℂ ℂ (y k) ∘ₗ (isKillingDistinct L ℂ).mulVecLin)
+      (dotProductBilin ℂ ℂ (y k) ∘ₗ (killingMatrix L ℂ).mulVecLin)
     obtain ⟨j, r⟩ := submoduleIffSub.1 (traceIdentityMatrixIdentityGt q y a ▸ h _ ⟨a, .of_forall a1, rfl⟩ (singleIdentitySumMem.2 ⟨0, .of_forall (by simpa using a2)⟩))
     exact (congrArg (subalgebraInProof _) (one_smul K _)).mpr <| singleIdentitySumMem.2 ⟨j + 1, p.mp (r.mono fun k v w => s1 k j (y k) ▸ (d k).aevalIdentity.2 _
       (Submodule.smul_mem _ _ w) fun b m l => smul_dotProduct (β k ^ j) (y k) _ ▸ a3 k _ v b m l)⟩
@@ -133,7 +133,7 @@ theorem filterEqOne (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJI
   exact traceIdentityMatrixIdentityGt q x a ▸ submoduleIffSub.2 ((singleIdentitySumMem.1 h).imp fun j r => r.mp (p.mono fun k v w => by
     simpa [mulVec_smul] using x2Impl k _ (Submodule.smul_mem _ (β k ^ j) v) w))
 end
-theorem existsValuationSubringLoc (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) (hJImpl : (pts L).Nonempty) : ∃ c : ℕ, ∀ (O : ValuationSubring ℂ) β U (d : Loc L ι c₀ O β U), MatrixLocCondition d →
+theorem existsValuationSubringLoc (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) (hJImpl : (periodPoints L).Nonempty) : ∃ c : ℕ, ∀ (O : ValuationSubring ℂ) β U (d : Loc L ι c₀ O β U), MatrixLocCondition d →
     submonoidInProof_5 L O ((c.factorial * β) ^ c) U := by_contra fun h => by
   simp only [not_exists, not_forall] at h
   choose O β U d s h using fun k => h (k + 1)

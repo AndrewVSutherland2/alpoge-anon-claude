@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl.LamMvPolynomialCondition_2
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open scoped Classical
 
 theorem powEqZero_54 {L K : Type} [Field L] [Field K] [Algebra L K] [FiniteDimensional L K] (μ : K →ₗ[L] L) (u c : K)
@@ -57,7 +57,7 @@ theorem cardNeOne [IrreducibleSubmoduleCondition k K] (cl : CardInjectiveSupport
     exact add_le_add (hP 0).2 (hP 1).2
   have hN' (y : PlaceImpl k K) (j) : y.oneLeFinrank (-n) (z j) := .inr (by have := (pd.ord (z j) y).trans (hn j); omega)
   let m : K := (∏ c ∈ T, (X.x - algebraMap k K c)) ^ n
-  have zilberPinkConjectureEqToL (j) : toNatInProof k (z j * m) ≤ n + n * (2 * n * n) := (pd.mul _ _).trans (add_le_add (hn j) (powLeMul_57 pd
+  have argumentInProof_167 (j) : toNatInProof k (z j * m) ≤ n + n * (2 * n * n) := (pd.mul _ _).trans (add_le_add (hn j) (powLeMul_57 pd
     ((prodLeCard_21 pd T _ fun c => (algebraMapBound_13 pd _ c).trans hx).trans (Nat.mul_le_mul_right n hT)) le_rfl))
   have ddImpl : toNatInProof k (φ * endInProof_2 X b ^ w) ≤ e + w * (s * n) := (pd.mul _ _).trans (add_le_add he (powLeMul_57 pd
     ((prodLeCard_21 pd Finset.univ _ fun i => (algebraMapBound_13 pd _ (b i)).trans hx).trans (by simp)) le_rfl))
@@ -80,7 +80,7 @@ theorem cardNeOne [IrreducibleSubmoduleCondition k K] (cl : CardInjectiveSupport
     have h1 (y : PlaceImpl k K) (hy : y.oneLeFinrank 0 X.x) :=
       (SrcCompatAevalIffTgtData.mul cl ⟨r1 y hy, rfl⟩ (((reg y hy 0).pow cl a).mul cl ((reg y hy 1).pow cl a'))).1
     have d1 := (pd.mul _ _).trans (add_le_add ddImpl ((pd.mul _ _).trans
-      (add_le_add (powLeMul_57 pd (zilberPinkConjectureEqToL 0) ha) (powLeMul_57 pd (zilberPinkConjectureEqToL 1) ha'))))
+      (add_le_add (powLeMul_57 pd (argumentInProof_167 0) ha) (powLeMul_57 pd (argumentInProof_167 1) ha'))))
     have d2 := (va.rangeNatDegree_6 k K X _ h1).2 (toNatInProof k (φ * endInProof_2 X b ^ w * ((z 0 * m) ^ a * (z 1 * m) ^ a'))) fun y hy => by
       have h2 : y.valuationIdentity X.x ≤ -1 := by
         by_contra h

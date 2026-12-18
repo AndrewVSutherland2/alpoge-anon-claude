@@ -1,6 +1,6 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.FiniteDimensionalFinrankCondition
 
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 
 open NumberField Module Polynomial IsDedekindDomain
 
@@ -31,4 +31,4 @@ theorem finitePlaceMaximalIdeal_2 : NumberFieldFiniteDimensional_4 := by
   have htrImpl := Algebra.isIntegral_trace (L := F) ((hZImpl hω).mul hxO)
   exact (finitePlaceIff w _).2 (hO.isIntegral_iff_v_le_one.1 htrImpl)
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

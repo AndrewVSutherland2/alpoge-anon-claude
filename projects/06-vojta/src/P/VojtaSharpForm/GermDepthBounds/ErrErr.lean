@@ -3,7 +3,7 @@ import P.BombieriLangHeights.DivisorialModels.LogNonneg
 
 noncomputable section
 namespace Arithmetic.ErrSizeTheory
-open NumberField Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.IdealSheafHeights Arithmetic.V.SharpForm Arithmetic.ExplicitHeights.LiftLangCondition
+open NumberField Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.IdealSheafHeights Arithmetic.V.SharpForm Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace TowerSizeCondition_3
 

@@ -37,7 +37,7 @@ private theorem submoduleSystemSub_30 (hU : ∀ j, U j ∈ B ∨ U j = ⊤) (t :
     rw [Matrix.one_apply, Pi.single_apply]
   exact sum ▸ SubSumMatrixCases.ker t (fun i => U i.2) fun i => hU i.2
 
-private theorem comapSubmodule_17 {ι κ : Type} [Fintype ι] [Fintype κ] {T : M.Sub κ}
+private theorem singleIdentityCondition_of_generatedBy {ι κ : Type} [Fintype ι] [Fintype κ] {T : M.Sub κ}
     (h : ∀ {ρ : Type} [Fintype ρ] (S : M.Sub ρ), SubSumMatrixCases B ρ S → KernelsElementsTheory.SingleIdentityCondition T S) {S : M.Sub ι} (hS : SubmoduleSystem.GeneratedBy B ι S) :
     KernelsElementsTheory.SingleIdentityCondition T S := by
   obtain ⟨n, m, U, k, p, hU, rfl⟩ := hS.subEqSubmoduleSystem
@@ -51,8 +51,8 @@ theorem singleIdentitySub {M : FiniteMassSubmoduleSystem.{0} ℚ} (B B' : Set (M
     {ι κ : Type} [Fintype ι] [Fintype κ] (S : M.Sub ι) (T : M.Sub κ) (hS : SubmoduleSystem.GeneratedBy B ι S)
     (hT : SubmoduleSystem.GeneratedBy B' κ T) : FiniteMassSubmoduleSystem.rank (M := M) (S.rectProd T) = FiniteMassSubmoduleSystem.rank S * FiniteMassSubmoduleSystem.rank T := by
   have left : ∀ {ρ : Type} [Fintype ρ] (T : M.Sub ρ), SubSumMatrixCases B' ρ T → KernelsElementsTheory.SingleIdentityCondition S T := fun T hT => by
-    have : KernelsElementsTheory.SingleIdentityCondition T S := comapSubmodule_17 (fun A hA => h A T hA hT) hS
+    have : KernelsElementsTheory.SingleIdentityCondition T S := singleIdentityCondition_of_generatedBy (fun A hA => h A T hA hT) hS
     rw [KernelsElementsTheory.SingleIdentityCondition, KernelsElementsTheory.singleIdentity_32, this, mul_comm]
-  rw [KernelsElementsTheory.singleIdentity_32, comapSubmodule_17 left hT, mul_comm]
+  rw [KernelsElementsTheory.singleIdentity_32, singleIdentityCondition_of_generatedBy left hT, mul_comm]
 
 end ArithmeticProofFramework.FlatRealization

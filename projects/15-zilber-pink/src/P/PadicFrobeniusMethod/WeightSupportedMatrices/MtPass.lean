@@ -123,7 +123,7 @@ theorem yMemSubmodule {n : ℕ} (y : MatrixMvPolynomialCondition n ℝ) : y ∈ 
   rw [pi_eq_sum_univ' y]
   exact sum_mem fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨Pi.single i 1, trivial, funext fun j => by
     simp only [isAdicCompleteIdeal, Pi.single_apply]; split_ifs <;> simp⟩)
-theorem RelativeInequalityAt.surjectiveMvPolynomial {c x h} (a : RelativeInequalityAt P c x h) (u : IsUnit h) : Function.Surjective P.E.mulVec := fun z => by
+theorem PresentedInChart.surjectiveMvPolynomial {c x h} (a : PresentedInChart P c x h) (u : IsUnit h) : Function.Surjective P.E.mulVec := fun z => by
   obtain ⟨-, -, Q, ⟨d, -, α, ⟨-, -, β, -, -, e2, -⟩, -, -, e3Impl⟩, -, E₀, on, e4⟩ := a
   obtain ⟨z', hz⟩ : h⁻¹ *ᵥ z ∈ LinearMap.range E₀.mulVecLin := by
     rw [Submodule.eq_top_of_finrank_eq ((c.fr _ _ _ on).2.1.1.trans (Module.finrank_fin_fun ℂ).symm)]
@@ -132,7 +132,7 @@ theorem RelativeInequalityAt.surjectiveMvPolynomial {c x h} (a : RelativeInequal
   rw [← e3Impl, e4, mulVec_mulVec, Matrix.mul_assoc, show matrixInProof_3.idealEqFinrank α * matrixInProof_3.idealEqFinrank β = matrixInProof_3.idealEqFinrank (α * β) from
     (Matrix.map_mul (f := Rat.castHom ℂ)).symm, e2, matrixInProof_3.idealEqFinrank, Matrix.map_one _ Rat.cast_zero Rat.cast_one, Matrix.mul_one,
     ← mulVec_mulVec, show E₀ *ᵥ z' = _ from hz, mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 u), one_mulVec]
-theorem intermediateFieldEqTop_4 (h : BsImpl P b γ) : GeneralPositionImpl D ⊤ 0 P.y ∧ MvPolynomialTotalDegreeCondition_22 ⊤ 0 ⊤ P := by
+theorem intermediateFieldEqTop_4 (h : BsImpl P b γ) : CentralInSubalgebraContainingCentralizer D ⊤ 0 P.y ∧ MvPolynomialTotalDegreeCondition_22 ⊤ 0 ⊤ P := by
   obtain ⟨-, ⟨h, -, u, -, -, c, x, a, -⟩, -⟩ := h
   obtain ⟨i, hy, -⟩ := a.2.1.1
   refine ⟨⟨⟨hy, fun _ _ _ _ => trivial, yMemSubmodule _⟩, trivial, fun z _ => by simp [ad, zeroLocusGt], fun _ _ h z _ => h z trivial,

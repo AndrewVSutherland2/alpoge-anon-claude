@@ -79,13 +79,13 @@ private lemma maxLeAdd_6 (n : ℕ) :
   have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
   set δ : ℝ := 1 / ((n : ℝ) + 1) with hAddIdentity_8
   have hδ : 0 < δ := by positivity
-  have differentiableOnEqExp : (1 / 2 : ℝ) < Real.log 2 := by
+  have argumentInProof_397 : (1 / 2 : ℝ) < Real.log 2 := by
     have := Real.log_two_gt_d9
     linarith
   have h2 : 1 + δ / 2 ≤ (2 : ℝ) ^ δ := by
     rw [Real.rpow_def_of_pos (by norm_num)]
     have := Real.add_one_le_exp (Real.log 2 * δ)
-    nlinarith [mul_pos (sub_pos.mpr differentiableOnEqExp) hδ]
+    nlinarith [mul_pos (sub_pos.mpr argumentInProof_397) hδ]
   have hpos : 0 < (2 : ℝ) ^ δ - 1 := by linarith
   refine max_le (by linarith) ?_
   rw [div_le_iff₀ hpos]

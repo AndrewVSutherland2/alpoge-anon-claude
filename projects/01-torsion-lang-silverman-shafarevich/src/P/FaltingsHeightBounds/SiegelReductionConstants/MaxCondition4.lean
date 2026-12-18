@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.SiegelReductionConstants.MaxCondition
+public import P.FaltingsHeightBounds.SiegelReductionConstants.ExistsFrameDetNeZeroOfDvd
 public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition2
 
 public section
@@ -53,7 +53,7 @@ theorem maxCondition_11 : ThetaEmbeddingBounds.MaxCondition_26 := by
   have ha0 : 0 < a := lt_of_lt_of_le Nat.one_pos (le_of_max_le_right ha)
   have hb0Impl : 0 < b := lt_of_lt_of_le Nat.one_pos (le_of_max_le_right hb)
   obtain ⟨γ, hγ, hsmoothInProof_4⟩ := hred τ hτ
-  have hSiegelIdentity : SiegelImpl (matrixInProof_70 γ τ) := (toBlocksInProof_3 g γ hγ τ hτ).2.1
+  have argumentInProof_353 : SiegelImpl (matrixInProof_70 γ τ) := (toBlocksInProof_3 g γ hγ τ hτ).2.1
   obtain ⟨A, ε, q, hA, hT⟩ := dvdTrans_2 g γ hγ τ hτ
   set T := toFunExp A ε q
   set F' : (Fin g → ℂ) → ℂ :=
@@ -65,7 +65,7 @@ theorem maxCondition_11 : ThetaEmbeddingBounds.MaxCondition_26 := by
     rw [this, hAddIdentity_178]
     exact hF
   have hmem : F' ∈ submoduleInProof_142 a b (matrixInProof_70 γ τ) :=
-    hN a b (le_of_max_le_left ha) (le_of_max_le_left hb) _ hSiegelIdentity hsmoothInProof_4 F' hF'
+    hN a b (le_of_max_le_left ha) (le_of_max_le_left hb) _ argumentInProof_353 hsmoothInProof_4 F' hF'
   have hle : submoduleInProof_142 a b (matrixInProof_70 γ τ) ≤
       (submoduleInProof_142 a b τ).comap (T (a + b)) := by
     refine Submodule.span_le.2 ?_

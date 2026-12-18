@@ -11,15 +11,15 @@ namespace Corollaries.LogCotangent
 namespace ValuationConditionGCondition
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   le_trans (by omega) (le_trans (Nat.le_self_pow (by omega) (b + 2)) (hG.2 b))
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [add_comm, Function.iterate_add_apply]
   exact Function.id_le_iterate_of_id_le (mulLePow_3 hG) d _
 
-theorem addBound_165 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b + 2 ≤ G b := by
+theorem addBound_165 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b + 2 ≤ G b := by
   have h1 : 2 * b + 2 ≤ (b + 2) ^ 2 := by nlinarith
   exact h1.trans ((Nat.pow_le_pow_right (by omega) (by omega : 2 ≤ b + 2)).trans (hG.2 b))
 
@@ -46,7 +46,7 @@ private theorem algOfSize_5 {τ K : Type} [CommRing K] (y : τ → K) : AlgOfSiz
 private theorem algOfSize_2 {τ K : Type} [CommRing K] (y : τ → K) : AlgOfSize 1 y 0 :=
   ⟨X none, X_ne_zero _, boundedDegreeMvPolynomial _, by simp⟩
 
-theorem algOfSizeGt {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {g m : ℕ} {k : Type} [Field k] [NumberField k]
+theorem algOfSizeGt {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {g m : ℕ} {k : Type} [Field k] [NumberField k]
     {θ : k} {r : ℕ} {ι : Type} [Fintype ι] {ρ : ι → MvPolynomial (Fin (r + 1)) k} {ω : LogForms ρ}
     (hD : IntermediateFieldAdjoinCondition_2 g θ ρ ω) {K : Type} [Field K] [CharZero K] [Algebra k K] {o : Fin (r + 1)}
     {ξ : Fin (r + 1) → K} (Φ : ω.DerivDerivationVolumeMinorData o ξ) {a : Fin Φ.n → Fin ω.g}

@@ -116,7 +116,7 @@ theorem evalIdentity_3 (h : MatrixClassesData 𝓛 𝒩 δ g W D l' x V A ν q n
       · simp [finrankEqLogHeight, evalEqUniv, arithmeticRelativeForm, h.point.dual, hab])
   split_ifs at h1 ⊢ <;> simpa [finrankEqLogHeight, evalEqUniv] using h1
 
-theorem tangentImpl (h : MatrixClassesData 𝓛 𝒩 δ g W D l' x V A ν q nm)
+theorem transfer_tangent_eq (h : MatrixClassesData 𝓛 𝒩 δ g W D l' x V A ν q nm)
     (hI : MvPolynomialBoundedDegreeCondition_3 (arithmeticVariants (card σ + r) g W D l') (Sum.elim 𝓛.c (q ∘ nm)) (Sum.elim c (v ∘ nm)))
     {κ : Type} [Fintype κ] (j : κ → σ ⊕ Fin r) (hκ : card κ ≤ card σ + r) (R : MvPolynomial (𝓛.γ ⊕ κ) ℤ)
     (hR : Bounded g R) (col : κ → ArithmeticHyperbolicCarrier (σ ⊕ Fin r) s 𝓛.s r') (u : κ → ℚ)
@@ -174,13 +174,13 @@ theorem evalIdentityTangent : MatrixCondition_11 := by
   intro _ σ Φ ψ Ξ S _ _ _ s r r' δ g W D l' 𝓛 𝒩 x V A ν q nm c v h hI hvImpl
   refine ⟨fun a b => MatrixCondition_11.evalIdentity_3 h hI a b, fun a i => ?_, fun a i => ?_, fun a i => ?_, fun a i hi => ?_,
     MatrixCondition_11.isUnitGtElim h hI hvImpl⟩
-  · exact MatrixCondition_11.tangentImpl h hI id (by simp) (𝓛.ρ i) (h.size.2.2 i) (fun l => .inr (.inl (l, a))) (V (𝒩.ε a))
+  · exact MatrixCondition_11.transfer_tangent_eq h hI id (by simp) (𝓛.ρ i) (h.size.2.2 i) (fun l => .inr (.inl (l, a))) (V (𝒩.ε a))
       (h.point.tangent _ i) fun _ => rfl
-  · exact MatrixCondition_11.tangentImpl h hI id (by simp) (𝓛.ρ i) (h.size.2.2 i) (fun l => .inr (.inr (.inl (l, a)))) (A a)
+  · exact MatrixCondition_11.transfer_tangent_eq h hI id (by simp) (𝓛.ρ i) (h.size.2.2 i) (fun l => .inr (.inr (.inl (l, a)))) (A a)
       ((h.point.cInProof a).1 i) fun _ => rfl
-  · exact MatrixCondition_11.tangentImpl h hI id (by simp) (𝓛.ρ i) (h.size.2.2 i) (fun l => .inr (.inr (.inr (l, a)))) (ν a)
+  · exact MatrixCondition_11.transfer_tangent_eq h hI id (by simp) (𝓛.ρ i) (h.size.2.2 i) (fun l => .inr (.inr (.inr (l, a)))) (ν a)
       (h.normal a i) fun _ => rfl
-  · exact MatrixCondition_11.tangentImpl h hI Sum.inl (Nat.le_add_right _ r) (𝓛.R i) (h.size.2.1 i)
+  · exact MatrixCondition_11.transfer_tangent_eq h hI Sum.inl (Nat.le_add_right _ r) (𝓛.R i) (h.size.2.1 i)
       (fun l => .inr (.inr (.inl (.inl l, a)))) (fun l => A a (.inl l)) ((h.point.cInProof a).2 i hi) fun _ => rfl
 
 end Arithmetic.Variants.Toolkit.ChartSizes

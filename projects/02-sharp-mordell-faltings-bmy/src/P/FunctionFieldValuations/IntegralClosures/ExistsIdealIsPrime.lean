@@ -89,8 +89,8 @@ theorem existsIdealIsPrime_2 (h : ContractDataContractData) {f : L} (hf : Transc
     have : canonicalHeights_2 (D 2) = canonicalHeights_2 (D 1) := by rw [canonicalHeights_2, canonicalHeights_2, e]
     omega
   obtain ⟨w, hw, hw'⟩ := SetLike.exists_of_lt hlt
-  have finsuppStrictBound : w ≠ 0 := fun e => hw' (e ▸ zero_mem _)
-  rw [valuationIdentityIff_3 finsuppStrictBound] at hw hw'
+  have argumentInProof_399 : w ≠ 0 := fun e => hw' (e ▸ zero_mem _)
+  rw [valuationIdentityIff_3 argumentInProof_399] at hw hw'
   refine ⟨w, ((h.closure K L ⊤ (fun _ => trivial) f hf).2.2.2.1 w).2 fun Q hQ => ?_, ?_⟩
   · have := hw Q
     have := hAevalGtElim Q (hNeInProof Q hQ)

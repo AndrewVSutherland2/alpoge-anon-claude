@@ -171,11 +171,11 @@ theorem detLogCard : SubmoduleFieldNumberFieldCondition := by
     obtain ⟨d1, d2⟩ := h1.2.2 _ _ _ _ (sc' a).1 (sc' b).1
     obtain ⟨d3, mulLePow⟩ := h1.2.2 _ _ _ _ (sc' c1).1 (sc' c2).1
     have valuationIdentity_8 := ((h1.2.1 _ _ d1).2 2).2
-    have valueEqZero_18 := (pr P Q a b).2
+    have argumentInProof_441 := (pr P Q a b).2
     have hPrimrecGtZip := (key (fun Γ _ ν t p => by
       rw [matrixInProof_260, powLeTotalDegree, matrixInProof_260]
       exact (lc P Q 1 one_pos Γ _ ν t p).1.2) d3 (valuationIdentity_7 2 (oneLtValuation P Q))).2
-    rw [valuationIdentity_8, d2, mulLePow, (sc' a).2, (sc' b).2, (sc' c1).2, (sc' c2).2, Nat.cast_ofNat] at valueEqZero_18 hPrimrecGtZip
+    rw [valuationIdentity_8, d2, mulLePow, (sc' a).2, (sc' b).2, (sc' c1).2, (sc' c2).2, Nat.cast_ofNat] at argumentInProof_441 hPrimrecGtZip
     exact abs_le.2 ⟨by linarith, by linarith⟩
 
 end OptimalSubvarieties.ThetaValueBounds.I

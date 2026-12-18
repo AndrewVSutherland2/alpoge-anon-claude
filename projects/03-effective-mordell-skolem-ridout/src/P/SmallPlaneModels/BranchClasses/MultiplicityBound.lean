@@ -10,7 +10,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type}
+variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type}
 include hG
 
 theorem ProjectiveVarietiesCondition_2.sizeLePow_64 {q : R[X]} (hq : ν.starRingEndEqPadicAlgCl.size q ≤ G^[i] b) {z : R} (hz : z ∈ biUnionSupport q) :
@@ -25,7 +25,7 @@ theorem ProjectiveVarietiesCondition_2.sizeLePow_62 {q : R[X][Y]} (hq : ν.finsu
 
 private theorem sizeLePow_67 {x : R} {n : ℕ} (hx : ν.size x ≤ G^[i] b) (hn : n ≤ 1) :
     ν.size (x ^ n) ≤ G^[i + 2] b :=
-  ν.derivIdealSheafIterate_pow_le hG (i := i + 1) (hG.up hx (by omega)) (hn.trans hG.logBound_2)
+  ν.size_pow_le_iterate_succ hG (i := i + 1) (hG.up hx (by omega)) (hn.trans hG.logBound_2)
 
 theorem PadicValNatData.SizePolyCentreClassesData.sizeLePow_33 {t : PadicValNatData s φ R} {u : CoreBranchComputableGtBranchData s R} (ht : t.SizePolyCentreClassesData ν (G^[i] b))
     (hu : u.SizePolyCentreClassesData ν (G^[i] b)) (c : LinesBranchData s φ) (f : φ) : ∀ z ∈ t.cardLeN c u f, ν.size z ≤ G^[i + 3] b := by
@@ -51,7 +51,7 @@ theorem ModelMvPolynomialDualIsHomogeneous.SizePolyCentreClassesData.sizeLePow_3
   · exact hG.up (ProjectiveVarietiesCondition_2.sizeLePow_62 hG hP.hSizeLeN_3 h) (by omega)
   · exact hG.up (ProjectiveVarietiesCondition_2.sizeLePow_64 hG hP.poly h) (by omega)
   · exact hG.up (ProjectiveVarietiesCondition_2.sizeLePow_64 hG hP.inverse h) (by omega)
-  · have hN := ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG (i := i + 2) (ModelMvPolynomialDualIsHomogeneous.SizePolyCentreClassesData.sizeLePow_13 hG hP) (hG.up he (by omega))
+  · have hN := ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG (i := i + 2) (ModelMvPolynomialDualIsHomogeneous.SizePolyCentreClassesData.sizeLePow_13 hG hP) (hG.up he (by omega))
     exact hG.up (ProjectiveVarietiesCondition_2.sizeLePow_64 hG hN h) (by omega)
   · have hM := ν.starRingEndEqPadicAlgCl.sizeLePow_7 hG (CoreBranchComputableGtBranchData.SizePolyCentreClassesData.sizeLePow_9 hG hu hs A (s.basis k)) hE
     exact hG.up (ProjectiveVarietiesCondition_2.sizeLePow_62 hG hM h) (by omega)

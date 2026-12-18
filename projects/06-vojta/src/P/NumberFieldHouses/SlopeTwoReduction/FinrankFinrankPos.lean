@@ -2,7 +2,7 @@ import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
 import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 namespace NumberFieldNormFinrankCondition
@@ -46,4 +46,4 @@ theorem finrankFinrankPos_5 : NumberFieldNormFinrankCondition := by
     rw [arithmeticEqLog_2 x hx, arithmeticEqLog_2 (x ^ k) (pow_ne_zero k hx), map_pow, Int.cast_pow, abs_pow, Real.log_pow,
       mul_div_assoc]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

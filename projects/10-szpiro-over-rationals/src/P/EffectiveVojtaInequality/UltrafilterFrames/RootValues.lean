@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 public import P.EffectiveVojtaInequality.ModelProximityRelations.FinrankFinrankPos
 public import Mathlib.NumberTheory.Height.NumberField
 
@@ -52,7 +52,7 @@ theorem aevalEqCoeff_18 {K : Type} [Field K] [CharZero K] {p : ℚ[X]} {d : ℕ}
 theorem expBound_164 {K : Type} [Field K] [NumberField K] (v : InfinitePlace K) (x : K) :
     v x ≤ Real.exp (logHeight₁ x) := by
   classical
-  have differentiableOnEqExp : Real.log (v x) ≤ logHeight₁ x := by
+  have argumentInProof_397 : Real.log (v x) ≤ logHeight₁ x := by
     rw [NumberField.logHeight₁_eq]
     have h0 : Real.log (v x) ≤ Real.posLog (v x) := by
       rw [Real.posLog_apply]; exact le_max_right _ _
@@ -66,7 +66,7 @@ theorem expBound_164 {K : Type} [Field K] [NumberField K] (v : InfinitePlace K) 
   rcases (apply_nonneg v x).eq_or_lt with h | h
   · rw [← h]; exact (Real.exp_pos _).le
   · calc v x = Real.exp (Real.log (v x)) := (Real.exp_log h).symm
-      _ ≤ _ := Real.exp_le_exp.mpr differentiableOnEqExp
+      _ ≤ _ := Real.exp_le_exp.mpr argumentInProof_397
 
 variable {U : Ultrafilter ℕ} {J : ℕ → ℝ} {F : ℕ → Type} [∀ i, Field (F i)] [∀ i, NumberField (F i)]
 
@@ -137,7 +137,7 @@ theorem monicEqZero_3 (rootInProof : ContinuousDifferentiableAtCondition.NumberF
   obtain ⟨c', hc'⟩ : ∃ c', c' = max c 0 := ⟨_, rfl⟩
   have hValueNonneg_36 : 0 ≤ c' := hc' ▸ le_max_right _ _
   have hJ1 : ∀ᶠ i in U, 1 ≤ J i := hJImpl.eventually_ge_atTop 1
-  have differentiableOnEqExp : ∀ i, logHeight₁ (𝔸.val i x) = d * ht (𝔸.val i x) := fun i => by
+  have argumentInProof_397 : ∀ i, logHeight₁ (𝔸.val i x) = d * ht (𝔸.val i x) := fun i => by
     have : (0 : ℝ) < d := by rw [← hd i]; exact_mod_cast Module.finrank_pos
     unfold ht; rw [hd i]; field_simp
   have hFinrankIdentity : ∀ᶠ i in U, d * ht (𝔸.val i x) ≤ d * c' * J i := by
@@ -153,7 +153,7 @@ theorem monicEqZero_3 (rootInProof : ContinuousDifferentiableAtCondition.NumberF
     have h2 : Real.log (N i) ≤ logHeight₁ (𝔸.val i x) := by
       rw [logHeight₁_eq_log_mulHeight₁]
       exact Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero (inlInr i)) (hNle i)
-    rw [differentiableOnEqExp] at h2
+    rw [argumentInProof_397] at h2
     show ht ((N i : ℕ) : ℚ) ≤ d * c' * J i
     rw [h1]; linarith)
   obtain ⟨z, ratFunc_83⟩ : ∃ z, z = j ν * x := ⟨_, rfl⟩
@@ -182,9 +182,9 @@ theorem monicEqZero_3 (rootInProof : ContinuousDifferentiableAtCondition.NumberF
       intro φ
       have h1 : ‖φ (𝔸.val i x)‖ ≤ Real.exp (d * ht (𝔸.val i x)) := by
         have := expBound_164 (InfinitePlace.mk φ) (𝔸.val i x)
-        rwa [InfinitePlace.apply, differentiableOnEqExp i] at this
+        rwa [InfinitePlace.apply, argumentInProof_397 i] at this
       have h2 : (N i : ℝ) ≤ Real.exp (d * ht (𝔸.val i x)) := by
-        rw [← differentiableOnEqExp i, logHeight₁_eq_log_mulHeight₁, Real.exp_log (mulHeight₁_pos _)]
+        rw [← argumentInProof_397 i, logHeight₁_eq_log_mulHeight₁, Real.exp_log (mulHeight₁_pos _)]
         exact hNle i
       have h3 : Real.exp (d * ht (𝔸.val i x)) ≤ Real.exp (d * c' * J i) := Real.exp_le_exp.mpr hi
       simp only [w, map_mul, map_natCast, norm_mul, Complex.norm_natCast]

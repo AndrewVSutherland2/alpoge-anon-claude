@@ -16,7 +16,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ]
 
 theorem submoduleLeAdd_2 {y : FamImpl w Γ} {R D o : ℝ} (hR : 0 ≤ R) (ho : 0 ≤ o) (h : RationalPointInProof y R D o) :
-    submoduleInProof_46 y ≤ R + o := by
+    uniformRadius y ≤ R + o := by
   classical
   by_cases hX : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X
   · obtain ⟨X, hXLeExp⟩ := hX
@@ -26,8 +26,8 @@ theorem submoduleLeAdd_2 {y : FamImpl w Γ} {R D o : ℝ} (hR : 0 ≤ R) (ho : 0
     rw [submoduleIdentity_5 y X hXLeExp]
     rw [dist_comm] at hd
     linarith
-  · have h0 : submoduleInProof_46 y = 0 := by
-      unfold submoduleInProof_46
+  · have h0 : uniformRadius y = 0 := by
+      unfold uniformRadius
       exact dite_eq_right_iff.mpr fun h' => absurd h' hX
     rw [h0]
     linarith

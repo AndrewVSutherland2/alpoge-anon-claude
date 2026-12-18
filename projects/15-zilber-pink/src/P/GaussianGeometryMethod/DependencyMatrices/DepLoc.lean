@@ -15,7 +15,7 @@ private theorem distBound_95 (m : ℕ) (y y' : A.M.F) :
   rw [L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.distIdentity, NNReal.coe_natCast]
   exact mul_le_mul_of_nonneg_left (L2Filtration.distBound_2 (A.pl q).totalRank_eq_one y y') (Nat.cast_nonneg m)
 
-private theorem distBound_99 (g : subgroupEquiv) (m : ℕ) (y : A.M.F) :
+private theorem distBound_99 (g : mixedRenamingGroup) (m : ℕ) (y : A.M.F) :
     dist (g • (A.pl q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.pl q).isUnitIffEval ((m : ℝ≥0) • y)) ≤ m * dist (g • y) y := by
   have h : g • (A.pl q).isUnitIffEval ((m : ℝ≥0) • y) = (A.pl q).isUnitIffEval ((m : ℝ≥0) • (g • y)) :=
     (ArithmeticGaussianGeometry.placeEq (A := A) q g ((m : ℝ≥0) • y) y ((A.pl q).isUnitIffEval y)).1.symm.trans
@@ -94,7 +94,7 @@ theorem depLoc : DepConditionCondition_9 := by
       have h := dist_nonneg (x := (A.pl q).isUnitIffEval R.y₀) (y := L2Point.o)
       rwa [GeometryPlace.distIdentity_5] at h
     have hgd : 0 ≤ valuationLtOne K.S (aevalEqCoeff K dep τ) 0 := Real.sqrt_nonneg _
-    have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_natCast_nonneg _
+    have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_natCast_nonneg _
     have hlu : m * Real.log (q : ℕ) ≤ K.L := by linarith [hG.hi, hK.logDetEqMax.1]
     have hLamIdentity_6 : K.erImpl 73 * K.J ≤ (K.Q : ℝ) ^ 8 * K.lam / 2 * K.J := by
       refine mul_le_mul_of_nonneg_right ?_ hK.valuePos_3.le

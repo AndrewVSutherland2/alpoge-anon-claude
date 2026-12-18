@@ -20,7 +20,7 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   obtain ⟨H, hH, ⟨hd, hc⟩, h0⟩ := h
   exact ⟨H, hH, ⟨hd.trans hg, hc.trans (Nat.pow_le_pow_right (by norm_num) hg)⟩, h0⟩
 
-theorem algOfSizeIdentity {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (hFInProof : ValuationCondition G) {K : Type} [Field K] [CharZero K]
+theorem algOfSizeIdentity {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (hFInProof : IsGrowthFunction G) {K : Type} [Field K] [CharZero K]
     {τ : Type} [Fintype τ] {y : τ → K} (hy : AlgebraicIndependent ℚ y) {m : ℕ} (L : IntermediateField ℚ K)
     {ι : Type} [Fintype ι] {d q : ℕ} (V : ι → Fin d → K) (hn : Fintype.card ι ≤ m) (hV : ∀ t a, V t a ∈ L ∧ AlgOfSize m y (V t a))
     (e : Fin q → Fin d → K) (σ : Fin q → Fin d) (he : ∀ s, e s ∈ Submodule.span K (Set.range V))

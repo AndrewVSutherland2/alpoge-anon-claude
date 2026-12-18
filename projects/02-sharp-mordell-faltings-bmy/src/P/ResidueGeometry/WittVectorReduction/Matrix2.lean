@@ -6,7 +6,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace SubmoduleZModCondition_22
 
@@ -63,7 +63,7 @@ theorem subLeLog_6 {q : ℕ} {U X X' : MixedSampleSpace → ZMod q} (hX : Residu
   have e : (fun ω => (U ω + d * X ω) - (U ω + d * X' ω)) = fun ω => (d : ZMod q) * (X ω - X' ω) :=
     funext fun ω => by ring
   rw [e]
-  exact ResidueGeometry.logIdentityCardBoundLe ((hX.evalEqZero hX').rootSharpMordellConjecture fun ω ω' h => congrArg (fun x => x.1 - x.2) h)
+  exact ResidueGeometry.logIdentityCardBoundLe ((hX.evalEqZero hX').of_isDeterminedBy fun ω ω' h => congrArg (fun x => x.1 - x.2) h)
     fun ω ω' h => congrArg (fun x => (d : ZMod q) * x) h
 
 theorem singleLeMul_2 {W : ResidueGeometry.ResidueGaussianGeometry p} [NeZero p] {n : ℕ} {ζ : BotStepLinesCases W n} {ξ : SubmoduleZModCarrier W n} {κ κ₁ : ℝ}
@@ -76,8 +76,8 @@ theorem singleLeMul_2 {W : ResidueGeometry.ResidueGaussianGeometry p} [NeZero p]
       4 * l * √(ResidueGeometry.H fun ω => Z k ω - Z' k ω) := by
   rw [inrIdentity_30 rule hY, inrIdentity_30 rule hY']
   refine (hz.mod _ _ _ (inrGt_11 hY b k d) (inrGt_11 hY' b k d)).trans ?_
-  have hZImpl : ResidueGeometry.Loc fun ω => Z k ω := hY.1.rootSharpMordellConjecture fun ω ω' e => congrFun e (Sum.inl k)
-  have hZ' : ResidueGeometry.Loc fun ω => Z' k ω := hY'.1.rootSharpMordellConjecture fun ω ω' e => congrFun e (Sum.inl k)
+  have hZImpl : ResidueGeometry.Loc fun ω => Z k ω := hY.1.of_isDeterminedBy fun ω ω' e => congrFun e (Sum.inl k)
+  have hZ' : ResidueGeometry.Loc fun ω => Z' k ω := hY'.1.of_isDeterminedBy fun ω ω' e => congrFun e (Sum.inl k)
   have hH := subLeLog_6 (U := V b) hZImpl hZ' d
   have hs : ∑ i, (Pi.single ((), j) 1 : Unit × Fin n → ℝ≥0) ((), i) = 1 := by simp [Pi.single_apply]
   simp only [Sum.elim_inr, Sum.elim_inl, hs, NNReal.coe_one, mul_one]
@@ -118,13 +118,13 @@ theorem ruleHY : SubmoduleZModCondition_22 := by
   set T := fun D => ArithmeticProofFramework.PrimePowerModules.subgroupSub (N.tor p D (adjoinRoot D submoduleInProof_36))
   have tendstoGtEval : ∀ {Y : A ⊕ B → MixedSampleSpace → ZMod (p ^ n)}, (IsUniformLocal fun ω α => Y α ω) →
       MatrixSubfieldCondition ζ ξ Y (Sum.inr b) N →
-        ∃ e : ℝ, ∀ᶠ D in atTop, CondSuccCondition (T D • ξ Y (matrixInProof_184 b k c t) a) (ξ Y r a) (e / (p : ℝ) ^ D) :=
+        ∃ e : ℝ, ∀ᶠ D in atTop, ShiftClose (T D • ξ Y (matrixInProof_184 b k c t) a) (ξ Y r a) (e / (p : ℝ) ^ D) :=
     fun hY hN => by
       rw [← scale hY]
       exact hN.2 (matrixInProof_184 b k c t) a submoduleInProof_36 coreInProof_95
   obtain ⟨c₁, h₁⟩ := tendstoGtEval hY hN
   obtain ⟨c₂, h₂⟩ := tendstoGtEval hY' hN'
-  have hDistIdentity_18 : ∀ (y y' : W.M.F) (e : ℝ), 0 ≤ e → CondSuccCondition y y' e → dist y y' ≤ e :=
+  have hDistIdentity_18 : ∀ (y y' : W.M.F) (e : ℝ), 0 ≤ e → ShiftClose y y' e → dist y y' ≤ e :=
     fun y y' e he h => (hNlt p W.M fun _ => y).2.2 y y' e W.mass he h
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨D, hPowBound_73, hPowBound_75, hValueNonnegIdentity, hComputable_16⟩ := (h₁.and (h₂.and ((powBoundInProof_241 (p := p) c₁ (half_pos hε)).and

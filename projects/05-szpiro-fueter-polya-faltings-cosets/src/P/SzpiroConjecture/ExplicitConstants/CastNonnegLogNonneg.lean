@@ -224,15 +224,15 @@ theorem castNonnegLogNonneg : LogConditionCondition_7 := by
   have hprodImpl : (1 : ℝ) ≤ ∏ b, ∏ i : Fin j, ‖x b i‖ ^ 3 := by
     calc (1 : ℝ) = ∏ _b : Fin j → Fin 4, (1 : ℝ) := by simp
       _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ ↦ zero_le_one) fun b _ ↦ hR1 b
-  have differentiableOnEqExp : Real.log |((matrixInProof_161 A B j v).det : ℝ)| ≤
+  have argumentInProof_397 : Real.log |((matrixInProof_161 A B j v).det : ℝ)| ≤
       Real.log (((4 ^ j).factorial : ℝ) * ∏ b, ∏ i : Fin j, ‖x b i‖ ^ 3) := by
     rcases eq_or_ne ((matrixInProof_161 A B j v).det : ℝ) 0 with h0 | h0
     · rw [h0, abs_zero, Real.log_zero]
       exact Real.log_nonneg (one_le_mul_of_one_le_of_one_le hk hprodImpl)
     · exact Real.log_le_log (abs_pos.mpr h0) hdetImpl
   rw [Real.log_mul (by positivity) (by positivity),
-    Real.log_prod (fun b _ ↦ (hIdealEqPosOfNeZero b).ne')] at differentiableOnEqExp
-  refine differentiableOnEqExp.trans (add_le_add le_rfl (Finset.sum_le_sum fun b _ ↦ ?_))
+    Real.log_prod (fun b _ ↦ (hIdealEqPosOfNeZero b).ne')] at argumentInProof_397
+  refine argumentInProof_397.trans (add_le_add le_rfl (Finset.sum_le_sum fun b _ ↦ ?_))
   rw [Real.log_prod (fun (i : Fin j) _ ↦ pow_ne_zero _ (one_pos.trans_le (hx1 b i)).ne')]
   simp only [Real.log_pow, Nat.cast_ofNat]
   have hs : ∑ i : Fin j, 3 * Real.log ‖x b i‖ ≤

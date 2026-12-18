@@ -138,24 +138,24 @@ open GCondition_12 in
 theorem valuationCondition_28 : GCondition_12 := by
   intro G G' hJImpl subfieldInvFun hDW S g θ hab Ω _ _ _ _ _ _ P o ξ T Ψ F finiteDimensionalInProof_43 hFg
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨V, σ, Φ, hV, hAdjoinRoot_13, hIntermediateFieldIdentity_2, hTIdentity, hΦ, hΦs, hrel⟩ := subfieldInvFun S g θ hab Ω P o ξ T Ψ F finiteDimensionalInProof_43 hFg
   have hlev : ∀ {i x : ℕ}, i ≤ 99 → x ≤ G^[i] g → x ≤ G' g := fun hi hx =>
-    hx.trans ((hG.powLeSize hi le_rfl).trans ((hG.powLeJump_2 (n := 99)
-      (by have := hG.addLeMax 99 g; omega)).trans (by simpa using hJImpl.2 g)))
+    hx.trans ((hG.iterate_mono hi le_rfl).trans ((hG.powLeJump_2 (n := 99)
+      (by have := hG.add_le_iterate 99 g; omega)).trans (by simpa using hJImpl.2 g)))
   set c := G g
   have hc1 : c ≤ G^[1] g := le_rfl
   have hc2Impl : c ≤ G^[2] g := hG.up hc1 (by norm_num)
-  have hg1 : g ≤ 2 * c + 1 := by have := hG.valuationStrictBound_2 g; omega
+  have hg1 : g ≤ 2 * c + 1 := by have := hG.lt_apply g; omega
   have hc3 : 2 * c + 1 ≤ G^[3] g := by
-    have h3 : 3 * c ≤ G^[3] g := hG.mulLeMax (x := 3) (le_trans (by norm_num) (hG.powBoundInProof_7 g)) hc2Impl
-    have := hG.valuationStrictBound_2 g
+    have h3 : 3 * c ≤ G^[3] g := hG.mul_le_iterate_succ (x := 3) (le_trans (by norm_num) (hG.powBoundInProof_7 g)) hc2Impl
+    have := hG.lt_apply g
     omega
   set j := (G (2 * c + 1)).factorial
-  have hPowEqPowBound_38 : j ≤ G^[5] g := hG.factorialLeExp (hG.powBoundInProof_4 hc3)
-  have h1 : 1 ≤ G^[1] g := by have := hG.valuationStrictBound_2 g; change 1 ≤ G g; omega
-  have hB : (c + 1) * c ≤ G^[5] g := hG.up (hG.mulLeMax (hG.add_memInProof hc1 h1) hc2Impl) (by norm_num)
-  · have hR := hG.mulLeMax (hG.factorialLeExp hPowEqPowBound_38) (hG.up (hG.derivIdealSheafIterate_pow_le hB hPowEqPowBound_38) (by norm_num))
+  have hPowEqPowBound_38 : j ≤ G^[5] g := hG.factorial_le_iterate_succ (hG.powBoundInProof_4 hc3)
+  have h1 : 1 ≤ G^[1] g := by have := hG.lt_apply g; change 1 ≤ G g; omega
+  have hB : (c + 1) * c ≤ G^[5] g := hG.up (hG.mul_le_iterate_succ (hG.add_le_iterate_succ hc1 h1) hc2Impl) (by norm_num)
+  · have hR := hG.mul_le_iterate_succ (hG.factorial_le_iterate_succ hPowEqPowBound_38) (hG.up (hG.pow_le_iterate_succ hB hPowEqPowBound_38) (by norm_num))
     have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by
       rintro rfl
       obtain ⟨a, b, R, hR, h⟩ := hΦ 1 one_ne_zero

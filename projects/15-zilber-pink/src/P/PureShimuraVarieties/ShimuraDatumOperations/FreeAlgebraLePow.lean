@@ -22,20 +22,20 @@ theorem zeroLocusGtEval {κ : Type} {n : ℕ} {P : Ideal (MvPolynomial κ ℂ)} 
   refine Fin.cases ?_ (fun a => ?_) a <;> simp
 theorem submoduleEqW_2 (coreInProof_13 : PolynomialMvPolynomialCondition_4) (f1 : hcoordEach) (f3Impl : hscalarImpl) {G : MatrixMvPolynomialMatrixZeroLocus} {m d : Type} [Fintype m] [Fintype d] (U : IooCarrierCondition G m)
     {P : Ideal (MvPolynomial m ℂ)} (hZImpl : zeroLocus ℂ P ⊆ U.x '' U.Ω) (i : d → m) (t1 : MvPolynomialEvalCondition_14 (zeroLocus ℂ P) fun z => z ∘ i)
-    (t2 : ∀ j, PolynomialMvPolynomialCondition_2 (zeroLocus ℂ P) (fun z => z ∘ i) fun z => z j) : ∃ (finsuppStrictBound : d → ℂ) (σ : (d → ℂ) → submoduleInProof_9 G),
-    ∀ᶠ w in 𝓝 finsuppStrictBound, AnalyticAt ℂ σ w ∧ σ w ∈ U.Ω ∧ U.x (σ w) ∈ zeroLocus ℂ P ∧ U.x (σ w) ∘ i = w := by
+    (t2 : ∀ j, PolynomialMvPolynomialCondition_2 (zeroLocus ℂ P) (fun z => z ∘ i) fun z => z j) : ∃ (argumentInProof_399 : d → ℂ) (σ : (d → ℂ) → submoduleInProof_9 G),
+    ∀ᶠ w in 𝓝 argumentInProof_399, AnalyticAt ℂ σ w ∧ σ w ∈ U.Ω ∧ U.x (σ w) ∈ zeroLocus ℂ P ∧ U.x (σ w) ∘ i = w := by
   choose R intermediateFieldFrame hR using t2
   obtain ⟨Q, hQ⟩ := coreInProof_13 _ (m ⊕ Empty) (Sum.elim R Empty.elim) (by rintro (j | j); exacts [intermediateFieldFrame j, j.elim])
   have q1Impl : ∀ z ∈ zeroLocus ℂ P, ∀ j, subInProof_4 (Q.P (.inl j)) (z ∘ i) (z j) = 0 := fun z hz j =>
     let ⟨_, _, k⟩ := hQ (.inl j)
     valueEqZero_223 k (hR j z hz)
-  obtain ⟨finsuppStrictBound, σ, b1Impl, b2Impl⟩ := f3Impl G m _ U Q _ i (by
+  obtain ⟨argumentInProof_399, σ, b1Impl, b2Impl⟩ := f3Impl G m _ U Q _ i (by
     simp only [zeroLocus, Set.setOf_forall]
     exact isClosed_iInter fun p => isClosed_iInter fun _ =>
       isClosed_eq (MvPolynomial.continuous_eval p) continuous_const) hZImpl q1Impl fun w hw => by
     obtain ⟨z, z1Impl, z2Impl⟩ := f1 m _ _ i ⟨fun j => Q.P (.inl j), Q.h, Q.ne, fun j => Q.lc _, fun j => Q.sep _⟩ t1 q1Impl w hw
     exact ⟨z, zeroLocus_anti_mono (le_vanishingIdeal_zeroLocus P) z1Impl, z2Impl⟩
-  exact ⟨finsuppStrictBound, Prod.fst ∘ σ, ((analyticAt_fst.comp b1Impl).eventually_analyticAt.and b2Impl).mono fun w h => ⟨h.1, h.2.1.2.1, h.2.2⟩⟩
+  exact ⟨argumentInProof_399, Prod.fst ∘ σ, ((analyticAt_fst.comp b1Impl).eventually_analyticAt.and b2Impl).mono fun w h => ⟨h.1, h.2.1.2.1, h.2.2⟩⟩
 theorem evalEqZero_106 (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (f2 : NumberFieldLamCondition) {A κ : Type} [Fintype κ] {Y W W' : Set A}
     {θ : A → κ → ℂ} {𝒯} (finsuppAntidiagIffDegree : SiegelModularVarieties.F.ModelInProof Y θ 𝒯) (hW : SiegelModularVarieties.F.Subvariety Y (SiegelModularVarieties.F.isHomogeneousIdentity θ) W) (hW' : SiegelModularVarieties.F.ClosedImpl Y (SiegelModularVarieties.F.isHomogeneousIdentity θ) W')
     {y1Impl : A} {c₀ : κ} {𝒰 : Finset κ} (s2 : c₀ ∈ 𝒰) (hy : y1Impl ∈ W ∩ elimCard_4 Y θ 𝒰) (ny : y1Impl ∉ W') :
@@ -87,26 +87,26 @@ theorem evalEqZero_106 (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2
     beta_reduce at this
     rwa [invOf_eq_inv, primrecGtEncode, inv_div, Polynomial.eval₂_eq_eval_map] at this
   · exact (t2 k).imp fun _ h => ⟨h.1, fun x a => h.2 _ (idealMvPolynomial x a)⟩
-theorem evalDistinct_36 {ι d E : Type} [Countable ι] [Nonempty ι] [Fintype d] [TopologicalSpace E] {finsuppStrictBound : d → ℂ} {p : (d → ℂ) → Prop}
-    (h : ∀ᶠ w in 𝓝 finsuppStrictBound, p w) {f : (d → ℂ) → E} {S : ι → Set E} (c : ∀ i, IsClosed (S i))
+theorem evalDistinct_36 {ι d E : Type} [Countable ι] [Nonempty ι] [Fintype d] [TopologicalSpace E] {argumentInProof_399 : d → ℂ} {p : (d → ℂ) → Prop}
+    (h : ∀ᶠ w in 𝓝 argumentInProof_399, p w) {f : (d → ℂ) → E} {S : ι → Set E} (c : ∀ i, IsClosed (S i))
     (a : ∀ w, p w → ContinuousAt f w ∧ ∃ i, f w ∈ S i) {R : MvPolynomial d ℂ} (intermediateFieldFrame : R ≠ 0) :
     ∃ w i, eval w R ≠ 0 ∧ ∀ᶠ v in 𝓝 w, p v ∧ f v ∈ S i := by
   obtain ⟨r, tendstoGtAtTop, b⟩ := nhds_basis_closedBall.eventually_iff.1 h
-  obtain ⟨w, ⟨w1Impl, w2Impl⟩, submoduleExpSym⟩ := (dense_iUnion_interior_of_closed (f := fun i => closedBall finsuppStrictBound r ∩ f ⁻¹' S i ∪ (ball finsuppStrictBound r)ᶜ)
+  obtain ⟨w, ⟨w1Impl, w2Impl⟩, submoduleExpSym⟩ := (dense_iUnion_interior_of_closed (f := fun i => closedBall argumentInProof_399 r ∩ f ⁻¹' S i ∪ (ball argumentInProof_399 r)ᶜ)
     (fun i => (ContinuousOn.preimage_isClosed_of_isClosed (fun w m => (a w (b m)).1.continuousWithinAt) isClosed_closedBall
       (c i)).union isOpen_ball.isClosed_compl) (Set.eq_univ_of_forall fun w => Set.mem_iUnion.2 (by
-        by_cases m : w ∈ ball finsuppStrictBound r
+        by_cases m : w ∈ ball argumentInProof_399 r
         · exact (a w (b (ball_subset_closedBall m))).2.imp fun i k => .inl ⟨ball_subset_closedBall m, k⟩
-        · exact ⟨Classical.arbitrary ι, .inr m⟩))).inter_open_nonempty (ball finsuppStrictBound r ∩ {w | eval w R ≠ 0})
+        · exact ⟨Classical.arbitrary ι, .inr m⟩))).inter_open_nonempty (ball argumentInProof_399 r ∩ {w | eval w R ≠ 0})
     (isOpen_ball.inter (isOpen_ne_fun (MvPolynomial.continuous_eval R) continuous_const)) (by_contra fun e => intermediateFieldFrame
       (MvPolynomial.funext fun w => (congrFun ((AnalyticOnNhd.eval_mvPolynomial R).eq_of_eventuallyEq analyticOnNhd_const
-        (mem_of_superset (ball_mem_nhds finsuppStrictBound tendstoGtAtTop) fun v m => by_contra fun z => e ⟨v, m, z⟩)) w).trans (map_zero _).symm))
+        (mem_of_superset (ball_mem_nhds argumentInProof_399 tendstoGtAtTop) fun v m => by_contra fun z => e ⟨v, m, z⟩)) w).trans (map_zero _).symm))
   obtain ⟨i, k⟩ := Set.mem_iUnion.1 submoduleExpSym
   exact ⟨w, i, w2Impl, mem_of_superset (inter_mem (isOpen_ball.mem_nhds w1Impl) (mem_interior_iff_mem_nhds.1 k)) fun v m =>
     ⟨b (ball_subset_closedBall m.1), (m.2.resolve_right fun z => z m.1).2⟩⟩
 
 theorem freeAlgebraLePow (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (coreInProof_13 : PolynomialMvPolynomialCondition_4) (f1 : hcoordEach) (f2 : NumberFieldLamCondition) (f3Impl : hscalarImpl) (pairIdentity_2 : MvPolynomialElimCardCondition) (subringInProof_26 : BasisDifferentiableCondition)
-    (ub : UniformBoundsImpl) : G.ValuationConditionSubCondition := by
+    (ub : AffineCoordinateCharts) : G.ValuationConditionSubCondition := by
   intro D M κ _ θ 𝒯 hM h3 hB c' W W' c₀ V y hW hW' evalEqOne h0 _ evalEqFderiv
   obtain ⟨c, hc⟩ := subringInProof_26 D
   obtain ⟨a, ρ, TotalDegreeValuationSubringCondition, matrixInProof_24, integrableGt, h₁, h₂⟩ := hc M
@@ -122,16 +122,16 @@ theorem freeAlgebraLePow (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (
   obtain ⟨j, t1, t2, R, intermediateFieldFrame, hR⟩ := evalEqZero_106 k1Impl k2Impl kroneckerMapEqTrace f2 hB.model hW hW' s2 ⟨hy1, s3Impl⟩ ny
   generalize SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W = d at j t1 t2 R intermediateFieldFrame hR ⊢
   have hxp : ∀ v, U.x v = elimCard_2 θ c₀ 𝒰 (c.pt v) := fun v => by rw [hx]
-  obtain ⟨finsuppStrictBound, σ, b⟩ : ∃ (finsuppStrictBound : Fin d → ℂ) (σ : (Fin d → ℂ) → Fin c.N → ℂ), ∀ᶠ w in 𝓝 finsuppStrictBound, AnalyticAt ℂ σ w ∧ σ w ∈ c.Ω ∧
+  obtain ⟨argumentInProof_399, σ, b⟩ : ∃ (argumentInProof_399 : Fin d → ℂ) (σ : (Fin d → ℂ) → Fin c.N → ℂ), ∀ᶠ w in 𝓝 argumentInProof_399, AnalyticAt ℂ σ w ∧ σ w ∈ c.Ω ∧
       c.pt (σ w) ∈ W ∩ elimCard_4 D.X θ 𝒰 ∧ SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ (c.pt (σ w)) ∘ j = w := by
-    obtain ⟨finsuppStrictBound, σ, b⟩ := submoduleEqW_2 coreInProof_13 f1 f3Impl U (P := P) (fun z hz => by
+    obtain ⟨argumentInProof_399, σ, b⟩ := submoduleEqW_2 coreInProof_13 f1 f3Impl U (P := P) (fun z hz => by
       obtain ⟨x, h, rfl⟩ := hZImpl hz
       exact ⟨c.cd x, mvPowerSeriesPderiv ▸ ⟨(c.bij.2 x h.1).1, by rwa [Set.mem_preimage, (c.bij.2 x h.1).2.1]⟩,
         by rw [hxp, (c.bij.2 x h.1).2.1]⟩) (some ∘ j) (fun R h => t1 R fun x a => h (elimCard_2 θ c₀ 𝒰 x) ((hiff x a.2).2 a.1)) fun o =>
       (t2 o).imp fun _ h => ⟨h.1, fun z hz => by
         obtain ⟨x, k, rfl⟩ := hZImpl hz
         exact h.2 x ⟨(hiff x k).1 hz, k⟩⟩
-    refine ⟨finsuppStrictBound, σ, b.mono fun w h => ?_⟩
+    refine ⟨argumentInProof_399, σ, b.mono fun w h => ?_⟩
     have k := mvPowerSeriesPderiv.subset h.2.1
     rw [hxp] at h
     exact ⟨h.1, k.1, ⟨(hiff _ k.2).1 h.2.2.1, k.2⟩, h.2.2.2⟩

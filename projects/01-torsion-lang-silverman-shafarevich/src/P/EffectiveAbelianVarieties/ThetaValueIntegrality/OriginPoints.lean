@@ -131,20 +131,20 @@ theorem algebraMapAlgebraicNumbers_2 [NumberField K] {n : ℕ} (hn : 2 ≤ n) (h
     exact (hn.trans_lt lt).not_ge (Nat.le_of_dvd two_pos ((Fact.out : p.Prime).dvd_of_dvd_pow (n := 4) this))
   exact h s fun P => good _ ⟨p, ι, E.above⟩ lt s ⟨⟨p, ι, E.above⟩, fr⟩ _ P nd
 
-open private MatrixLinearIndependentCondition.comapSubmodule MatrixLinearIndependentCondition.comapSubmoduleIff_5 from P.EffectiveAbelianVarieties.RiemannForms.OriginPoints in
+open private MatrixLinearIndependentCondition.comap MatrixLinearIndependentCondition.comapIff_5 from P.EffectiveAbelianVarieties.RiemannForms.MatrixLinearIndependentConditionComap in
 open CategoryTheory in
 theorem SpacePtsConditionCondition.DenMinpolyCondition.originPoints {m : ℕ} {C : SpacePtsConditionCondition g k m} {A' : GaloisIsCommMonObjOfIsProperOfTheory.OverSpecGrpGaloisData K} (h : C.DenMinpolyCondition A')
     (i : IsomorphicImpl A A') : C.DenMinpolyCondition A := by
   obtain ⟨f, φ, hφ⟩ := i
   obtain ⟨c, origin, points⟩ := h
   have mor : ∀ P : GaloisIsCommMonObjOfIsProperOfTheory.MatrixMvPolynomialMatrixZeroLocus A, (φ P).xIdentity_2 = P.xIdentity_2 ≫ f.hom.left := fun P => congrArg CommaMorphism.left (hφ P)
-  refine ⟨MatrixLinearIndependentCondition.comapSubmodule c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
-  · rw [MatrixLinearIndependentCondition.comapSubmoduleIff_5 c, ← mor, map_zero]
+  refine ⟨MatrixLinearIndependentCondition.comap c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
+  · rw [MatrixLinearIndependentCondition.comapIff_5 c, ← mor, map_zero]
     exact origin
   · rintro ⟨P, hP⟩
-    exact ⟨φ P, mor P ▸ (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).1 hP⟩
+    exact ⟨φ P, mor P ▸ (MatrixLinearIndependentCondition.comapIff_5 c f _ y).1 hP⟩
   · rintro ⟨P, hP⟩
-    refine ⟨Additive.ofMul (P.hom ≫ f.inv), (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).2 ?_⟩
+    refine ⟨Additive.ofMul (P.hom ≫ f.inv), (MatrixLinearIndependentCondition.comapIff_5 c f _ y).2 ?_⟩
     have : P.xIdentity_2 = ((P.hom ≫ f.inv) ≫ f.hom).left := by
       rw [Category.assoc, f.inv_hom_id, Category.comp_id]
       rfl

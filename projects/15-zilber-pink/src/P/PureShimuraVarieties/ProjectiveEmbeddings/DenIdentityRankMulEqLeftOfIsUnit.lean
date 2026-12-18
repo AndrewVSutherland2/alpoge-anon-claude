@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.AdicGaloisImages
 open Matrix PureShimura.mvPolynomialInProof_2 PureShimura.AdelicGaloisAction
 
-theorem denIdentityRankMulEqLeftOfIsUnit (lv : F.CanonicalHeightsImpl) (fn : YUCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) : MatrixCastCondition_6 := fun D D₁ C C₁ f ι Ω σ y u v b m m' N q => by
+theorem denIdentityRankMulEqLeftOfIsUnit (lv : F.MemCongruenceSubgroupIff) (fn : YUCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) : MatrixCastCondition_6 := fun D D₁ C C₁ f ι Ω σ y u v b m m' N q => by
   refine ⟨?_, tendstoGtAtTop_2 _ _ _ _ _ _ m' Ω b.cenImpl N q⟩
   obtain ⟨β, b1Impl, b2Impl, b3Impl⟩ := fn _ _ C C₁ σ _ _ _ _ _ _ b.hom m m'
   obtain ⟨w, -, wittVector, c, -⟩ := C.wf _ _ _ _ m

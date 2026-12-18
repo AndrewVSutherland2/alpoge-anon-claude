@@ -7,9 +7,9 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.FrobeniusCongruences
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions PureShimura.IntegralExpansions.P PureShimura.HeckeFrobenius PureShimura.HeckeFrobenius.Q
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7)
 open PureShimura.AdelicGaloisAction (isAlgebraicIff expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym)
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl algebraicIndependentEqZero)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian algebraicIndependentEqZero)
 open LieSubmoduleSubmoduleCondition_2 (submoduleInProof_44 modularFormInProof)
 variable {D : Dt} {p M : ℕ} {γ : memPts D.n} {δ β : FlipCondition D.n ℚ}
 
@@ -141,7 +141,7 @@ theorem factorialBoundRec (grImpl : FinrankValuationConditionCondition) : Subgro
   obtain ⟨η', h', a⟩ := rangeLeStar δ η x _ ty pxImpl rtImpl q h (((k η h η (Subgroup.mem_zpowers η)).1.2 x).2 addBound_2.1)
   exact ⟨η', k η h, k η' h', a⟩
 theorem submoduleEqM : SubgroupZModModelCondition_2 := by
-  rintro subtypeEqIdeal ijImpl ub fg hb st xEqZero fkImpl valuationLePow factorialBoundIdentity fx pderivGt logLeNatAbs mvPolynomialIff rec totalDegreeIffEval - S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
+  rintro subtypeEqIdeal ijImpl ub fg hb st argumentInProof_444 fkImpl valuationLePow factorialBoundIdentity fx pderivGt logLeNatAbs mvPolynomialIff rec totalDegreeIffEval - S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
   obtain ⟨x, i, rfl, rtImpl, z⟩ : ∃ x i, o.pr x = c ∧ m.RationalPointInProof AlgebraicNumbersImpl x ∧ T.ev x (m.z i) = 1 := by
     obtain ⟨x, a, b⟩ := (factorialBoundIdentity D _ 3 T o m M0 M3Impl is).1 c (pderivGt D c 𝔱 factorialBound).1
     obtain ⟨i, n⟩ := m.valueNeZero_12 x
@@ -169,10 +169,10 @@ theorem submoduleEqM : SubgroupZModModelCondition_2 := by
   rw [← secAdjoinIffEq t y] at un ⊢
   obtain ⟨g, a, b, d⟩ := h3 _ pyImpl ((f2 _ pyImpl).1 un)
   obtain ⟨γ, q, e⟩ := (subMembershipIff_3 is).1 a
-  replace xEqZero := fun y' => xEqZero D _ 3 T o m M0 M3Impl is rfl p v _ y' hp pyImpl
-  refine ⟨γ, q, by simpa only [o.eqv (δ * g), map_mul, e] using (xEqZero _).1 b, fun β l u => ?_⟩
+  replace argumentInProof_444 := fun y' => argumentInProof_444 D _ 3 T o m M0 M3Impl is rfl p v _ y' hp pyImpl
+  refine ⟨γ, q, by simpa only [o.eqv (δ * g), map_mul, e] using (argumentInProof_444 _).1 b, fun β l u => ?_⟩
   obtain ⟨β, rfl⟩ := (o.inj.2 β).2 ⟨p, l.1⟩
-  obtain ⟨γ', q', e'⟩ := (subMembershipIff_3 is).1 (d β l ((xEqZero _).2 (by rwa [o.eqv β])))
+  obtain ⟨γ', q', e'⟩ := (subMembershipIff_3 is).1 (d β l ((argumentInProof_444 _).2 (by rwa [o.eqv β])))
   exact ⟨γ', q', ((congrArg₂ (fun a b => a * (o.mat δ * b)) e'.symm e.symm).trans (by rw [← map_mul, ← map_mul, inv_mul_cancel_right])).symm⟩
 
 end PureShimura.FrobeniusCongruences

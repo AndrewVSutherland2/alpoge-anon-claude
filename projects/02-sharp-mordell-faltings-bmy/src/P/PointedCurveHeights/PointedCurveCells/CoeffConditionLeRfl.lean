@@ -8,8 +8,8 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -148,12 +148,12 @@ theorem coeffConditionLeRfl (atTopInProof_3 : ArithmeticFixedDegreeCarrier_3) {C
   have hfnImpl : ∀ {a : ℕ} (c : Fin a → ℕ), (C.map ρ).instMulIdentityCard (fun h => (c h : R')) = (C.instMulIdentityCard fun h => (c h : R)).map ρ := by
     intro a c
     rw [← BaseChange.arithmeticGenusEq]
-    simp only [MvPolynomialPolynomialConstBallData.instMulIdentityCard, map_add, map_sum, BaseChange.arithmeticGenusEq, BaseChange.submoduleSystemIdentity_3, map_natCast]
+    simp only [MvPolynomialPolynomialConstBallData.instMulIdentityCard, map_add, map_sum, BaseChange.arithmeticGenusEq, BaseChange.laurentSeries_map_smul, map_natCast]
     rfl
   have hf : ∀ j, (C.map ρ).f j = (C.f j).map ρ := fun _ => rfl
   have hyeq : ρ t • aeval ![(C.map ρ).f (2 * g), (C.map ρ).f (2 * g + 1)] (pderiv 1 (map ρ F₁)) =
       (t • aeval ![C.f (2 * g), C.f (2 * g + 1)] (pderiv 1 F₁)).map ρ := by
-    rw [BaseChange.submoduleSystemIdentity_3, CoeffNsmulSingleZeroMulEqSmulTheory.mvPolynomialIdentity_107, pderiv_map]
+    rw [BaseChange.laurentSeries_map_smul, CoeffNsmulSingleZeroMulEqSmulTheory.mvPolynomialIdentity_107, pderiv_map]
     rfl
   have hweqImpl : aeval ![(C.map ρ).instMulIdentityCard fun h => (b h : R'), (C.map ρ).instMulIdentityCard fun h => (b' h : R')] (pderiv 1 (map ρ F₂)) +
       ρ t • aeval ![(C.map ρ).f (2 * g), (C.map ρ).f (2 * g + 1)] (pderiv 1 (map ρ F₁)) *
@@ -173,4 +173,4 @@ theorem coeffConditionLeRfl (atTopInProof_3 : ArithmeticFixedDegreeCarrier_3) {C
   · rw [hweqImpl, hyeq]
     exact (hAtTopPowPos_2 F₃ h₃).1 R' ρ _ _ (coeffCondition_21 ρ hy) (coeffCondition_21 ρ hw) fun _ _ => ⟨rfl, rfl⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory

@@ -15,8 +15,8 @@ import P.ResidueConePoints.ProjectiveLinePoints.MatrixCast2
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -132,19 +132,19 @@ theorem inrBound_3 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 is
     · exact (hA0Impl γ hγ hOutIdentity_2).trans hLe_10
     · exact (hOther τ'' isSymmInProof_33).trans fderivInProof_24
   obtain ⟨hcong, hnorm, -, -⟩ := zMODCard (w.sys P h7) b argInProof_2 (i := ((none : Option (σ₀ ⊕ σ₁)), lab))
-    (j := ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab)) w.fueterPolyaConjectureStatement (by linarith only [hT]) (hI.hn P errInProof_14)
+    (j := ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab)) w.window_spec (by linarith only [hT]) (hI.hn P errInProof_14)
     (by simp) hCIdentity_3 hI.hb hI.hMatrixBound_2 hPosLog hI.hint hOnePointNotMemN (by rw [hNcard]; exact hk)
     (by rw [hNcard]; exact hI.hMatrixBound) (by linarith only [hI.hMatrixBound_4]) E' hHOther_2
   set x := coneSubmoduleZMod (w.sys P h7) n b E' ((none : Option (σ₀ ⊕ σ₁)), lab)
     ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab) with hxdef
   have evalInProof_32 := onePointCard (w.sys P h7) b argInProof_2 (i := ((none : Option (σ₀ ⊕ σ₁)), lab))
-    (j := ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab)) w.fueterPolyaConjectureStatement (by linarith only [hT]) (hI.hn P errInProof_14) (by simp) hCIdentity_3
+    (j := ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab)) w.window_spec (by linarith only [hT]) (hI.hn P errInProof_14) (by simp) hCIdentity_3
     hI.hb hI.hMatrixBound_2 hPosLog hI.hint hOnePointNotMemN (by rw [hNcard]; exact hk) (by rw [hNcard]; exact hI.hMatrixBound)
     (le_trans inlInProof_57 hLe_10) hI.hCardBound_5 E' hHOther_2 (some spanToList) hArgEqBy Z hZImpl hΘ (imageUniv_2 A₀ lab) hIABound hInrIdentity_13
     (fun θ => w.fractionRingAlgebraMap P n (lab • κ θ)) (fun α θ => α.1.elim (w.fractionRingAlgebraMap P n (α.2 • κ θ)) fun γ => w.fractionRingAlgebraMap P n (α.2 • κ' γ θ))
     (hZModLab.trans fderivInProof_24) hSubmoduleDepEqBy t.toNNReal (by rw [Real.coe_toNNReal _ (by linarith only [ht1Impl])]; exact ht)
   have matrixInProof_104 := evalInProof_32 OnePoint.infty
-  rw [hNcard, coneRangeEqLab w.fueterPolyaConjectureStatement b j lab hI.hb hPosLog hI.heq (fun m μ => (hI.hint m μ).1) A₀
+  rw [hNcard, coneRangeEqLab w.window_spec b j lab hI.hb hPosLog hI.heq (fun m μ => (hI.hint m μ).1) A₀
     (by linarith only [ht1Impl] : (0 : ℝ) ≤ t)] at matrixInProof_104
   have hx0 : radius (x 0) ≤ matrixInProof_20 * T := by
     have hF : (fun o α => submoduleZMod_3 E' ((none : Option (σ₀ ⊕ σ₁)), lab)
@@ -361,4 +361,4 @@ theorem inrBound_3 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 is
   unfold matrixCard_2
   linarith only [hOnePointIdentity, hUnivIdentity_6, hValueNonnegIdentity_3, hValueNonnegIdentity_2, matrixInProof_104, h1, h2', h3Impl, hMatrixIdentity_16, hMulLeMulOfNonnegLeftIdentity]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory

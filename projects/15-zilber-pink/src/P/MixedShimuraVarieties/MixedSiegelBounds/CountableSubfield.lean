@@ -22,15 +22,15 @@ theorem factorialBound : ∃ 𝔮, IntegralIdentityLogCondition 𝔮 T ∧ 𝔥 
   let ⟨_, hp, h⟩ := (l.extInProof_3 g r).2.1
   ⟨_, (h T a.1).1.normalizerInProof l a, le_inf (fun A m => (hp A).2 (a.2.1 A m)) 𝔥.le_normalizer, inf_le_right⟩
 include G l a in
-theorem qMemSubgroup : ∀ q ∈ detEqUniv g r, q ∈ closure (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) → q ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T) := by
+theorem qMemSubgroup : ∀ q ∈ upperLeftSiegelDomain g r, q ∈ closure (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) → q ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T) := by
   intro q hq cl
   obtain ⟨𝔮, q1Impl, q2Impl, q3Impl⟩ := factorialBound l a
   obtain ⟨m1, prodEqMul, -, modelInProof⟩ := l.lieCondition g r g r
   obtain ⟨𝔨, hLie_7⟩ := modelInProof 𝔮 𝔥 𝔮 q1Impl.2.1 q2Impl q3Impl le_rfl
-  have boundedDegreeRename_2 : ∀ {s y : Pt (g + r)}, s ∈ detEqUniv g r → y ∈ detEqUniv g r → boundedDegreeMembership s y ∈ detEqUniv (g + g) (r + r) := fun u v => (m1 _ _).1.2 ⟨u, v⟩
+  have boundedDegreeRename_2 : ∀ {s y : Pt (g + r)}, s ∈ upperLeftSiegelDomain g r → y ∈ upperLeftSiegelDomain g r → boundedDegreeMembership s y ∈ upperLeftSiegelDomain (g + g) (r + r) := fun u v => (m1 _ _).1.2 ⟨u, v⟩
   have a₂ := (hLie_7 _).2 ⟨T, T, rfl, q1Impl, q1Impl, yMemSubmoduleSubmodule _ a.1⟩
   let Γ : Subgroup (submoduleAddSubmonoid ((g + g) + (r + r))) :=
-    { carrier := {δ | baseVarInProof δ ∧ ∃ γ ∈ subgroupInProof_5 g r M, ∀ s ∈ detEqUniv g r, ∀ y ∈ detEqUniv g r, arithmeticActionImpl δ.1 (boundedDegreeMembership s y) = boundedDegreeMembership s (arithmeticActionImpl γ.1 y)}
+    { carrier := {δ | baseVarInProof δ ∧ ∃ γ ∈ subgroupInProof_5 g r M, ∀ s ∈ upperLeftSiegelDomain g r, ∀ y ∈ upperLeftSiegelDomain g r, arithmeticActionImpl δ.1 (boundedDegreeMembership s y) = boundedDegreeMembership s (arithmeticActionImpl γ.1 y)}
       mul_mem' := fun ⟨u, γ, v, w⟩ ⟨u', γ', v', w'⟩ => ⟨baseVarInProof_5 l u u', γ * γ', mul_mem v v', fun s hs y hy => by
         rw [arithmeticActionIdentity G l u' u (boundedDegreeRename_2 hs hy), w' s hs y hy, w s hs _ (arithmeticActionMembership G l (baseVarInProof_2 l v') hy),
           arithmeticActionIdentity G l (baseVarInProof_2 l v') (baseVarInProof_2 l v) hy]⟩
@@ -51,7 +51,7 @@ theorem qMemSubgroup : ∀ q ∈ detEqUniv g r, q ∈ closure (fixedFieldMemIcc 
 
 include G l k b1Impl b a
 theorem gen (K : Subfield ℂ) [Countable K] :
-    ∃ x ∈ submoduleSubmodule 𝔥 T, minpolyIdentity 𝔥 T ≤ finrankLeMinpoly K (co M x) ∧ submoduleSubmodule 𝔥 T ⊆ F.detLog (detEqUniv g r) (co M) K x := by
+    ∃ x ∈ submoduleSubmodule 𝔥 T, minpolyIdentity 𝔥 T ≤ finrankLeMinpoly K (co M x) ∧ submoduleSubmodule 𝔥 T ⊆ F.detLog (upperLeftSiegelDomain g r) (co M) K x := by
   obtain ⟨D, Φ, Ξ, h⟩ := l.conjInProof_9 g r 𝔥 T a
   obtain ⟨op, comapIffValuation, z, -, im⟩ := h.op
   have analyticAtGtPolynomial : ∀ P, AnalyticOnNhd ℂ (fun w => eval (co M (Φ w)) P) D := fun P w hw =>
@@ -61,7 +61,7 @@ theorem gen (K : Subfield ℂ) [Countable K] :
   obtain ⟨w₀, hw₀, gen⟩ := k.conjInProof_30 _ D (Set.range fun Q w => eval (co M (Φ w)) (map K.subtype Q)) op
     (comapIffValuation.isConnected ⟨0, z⟩) (Set.countable_range _) (by rintro _ ⟨Q, rfl⟩; exact analyticAtGtPolynomial _)
   have m₀ : Φ w₀ ∈ submoduleSubmodule 𝔥 T := im.le ⟨_, hw₀, rfl⟩
-  have sub : submoduleSubmodule 𝔥 T ⊆ F.detLog (detEqUniv g r) (co M) K (Φ w₀) := fun x hx => ⟨hx.1, by
+  have sub : submoduleSubmodule 𝔥 T ⊆ F.detLog (upperLeftSiegelDomain g r) (co M) K (Φ w₀) := fun x hx => ⟨hx.1, by
     rintro _ ⟨n, P, -, o, rfl⟩ e
     obtain ⟨Q, rfl⟩ := specIff.1 o
     obtain ⟨w, hw, rfl⟩ := im.ge hx
@@ -162,7 +162,7 @@ theorem inlMemCone (K : Subfield ℂ) [Countable K] (r1 : ∀ x ∈ submoduleSub
 theorem uNeFinrank (gc : MvPolynomialCondition) (hg : ValuationCondition g M c 𝒯) {𝔮 lieInProof_139 : Lie (g + r)} {𝔲 subInProof_23 : Sub r} {a' : Pt (g + r)} (sl : LieSubNormalizerClsData 𝔮 𝔥 lieInProof_139 subInProof_23)
     (u : detNeAlgebraMap g 𝔲 ≤ 𝔥) (q : IntegralIdentityLogCondition 𝔮 T) (w : a' ∈ submoduleSubmodule 𝔥 T) (q' : IntegralIdentityLogCondition lieInProof_139 a') {𝒬 : Finset (MvPolynomial (elimAddCases g r M × elimAddCases g r M) ℂ)}
     (h1 : ∀ P ∈ 𝒬, (∀ m, P.coeff m ∈ F.AlgebraicNumbersImpl) ∧ ∃ n, P.IsHomogeneous n)
-    (h2 : ∀ p ∈ detEqUniv g r, ∀ p' ∈ detEqUniv g r, (∀ P ∈ 𝒬, eval (fun i => co M p i.1 * co M p' i.2) P = 0) ↔
+    (h2 : ∀ p ∈ upperLeftSiegelDomain g r, ∀ p' ∈ upperLeftSiegelDomain g r, (∀ P ∈ 𝒬, eval (fun i => co M p i.1 * co M p' i.2) P = 0) ↔
       ∃ γ ∈ subgroupInProof_5 g r M, ∃ γ' ∈ subgroupInProof_5 g r M, IntegralIdentityLogCondition 𝔮 (arithmeticActionImpl γ.1 p) ∧ IntegralIdentityLogCondition lieInProof_139 (arithmeticActionImpl γ'.1 p') ∧ arithmeticActionImpl γ'.1 p' ∈ submoduleSubmodule 𝔥 (arithmeticActionImpl γ.1 p)) :
     ∀ x ∈ submoduleSubmodule 𝔥 T, finrankLeMinpoly (detIdentity_2 F.AlgebraicNumbersImpl (co M a')) (co M x) ≤ minpolyIdentity 𝔥 T := by
   intro x hx

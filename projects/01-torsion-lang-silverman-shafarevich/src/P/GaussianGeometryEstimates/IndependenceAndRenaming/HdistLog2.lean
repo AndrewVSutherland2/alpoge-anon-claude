@@ -27,7 +27,7 @@ private theorem powBoundInProof_301 {a v e s k δ : ℝ} (a0 : 0 ≤ a) (v0 : 0 
     -a ^ 2 + δ * a + v * a + δ * v ≤ k * s + k ^ 2 / 2 + δ * (2 * a + k) := by
   have mulIdentity_8 : k * s ≤ k * (e * a) := mul_le_mul_of_nonneg_left hcs mvPolynomialInProof
   have h1 : v ^ 2 ≤ (a + k * e) ^ 2 := by nlinarith
-  have finsuppStrictBound : 0 ≤ a + k * e := add_nonneg a0 (mul_nonneg mvPolynomialInProof e0)
+  have argumentInProof_399 : 0 ≤ a + k * e := add_nonneg a0 (mul_nonneg mvPolynomialInProof e0)
   have h2 : v ≤ a + k * e := by nlinarith
   have castHomIdentity : k * e ≤ k := mul_le_of_le_one_right mvPolynomialInProof e1
   have he2Impl : k ^ 2 * e ^ 2 ≤ k ^ 2 := mul_le_of_le_one_right (sq_nonneg k) (pow_le_one₀ e0 e1)

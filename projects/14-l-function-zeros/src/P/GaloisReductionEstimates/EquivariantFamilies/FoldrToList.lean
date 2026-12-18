@@ -14,7 +14,7 @@ import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSi
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
@@ -122,9 +122,9 @@ end ArrowProdEquivProdArrowHrowsTheory
 variable {q q' : Φ × Fin (r + 1) → ℕ} [∀ α, NeZero (q α)] [∀ α, NeZero (q' α)]
 
 theorem evalIdentityGt (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0) (Y : ∀ φ : Φ, FamImpl w (∀ β : Unit × Fin (r + 1), ZMod (q (φ, β.2)))) :
-    CondSuccCondition (evalIdentity_2 q' v ρ₀ (comapSubmodule (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.productSubmodules Y)))
-      (comapSubmodule (boxInProof_5 q') (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q'))
-        (FamImpl.productSubmodules fun φ => evalIdentity_2 (fun β : Unit × Fin (r + 1) => q' (φ, β.2)) v ρ₀ (Y φ))) 0 := by
+    CondSuccCondition (evalIdentity_2 q' v ρ₀ (comap (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.pi Y)))
+      (comap (boxInProof_5 q') (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q'))
+        (FamImpl.pi fun φ => evalIdentity_2 (fun β : Unit × Fin (r + 1) => q' (φ, β.2)) v ρ₀ (Y φ))) 0 := by
   intro X hX
   refine (dist_eq_zero.2 ?_).le
   obtain ⟨U, hU, hUX⟩ := isRatLeSqrt (∀ α : Φ × Fin (r + 1), ZMod (q α)) hX.1
@@ -135,11 +135,11 @@ theorem evalIdentityGt (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0) (Y : 
         (fun φ => ∀ β : Unit × Fin (r + 1), ZMod (q (φ, β.2)))).symm)) (pairVariables X U) evalInProof_31
   obtain ⟨hByIdentity_11, ratFunc_84⟩ := (iffCardSubmoduleIndep (E := fun φ o => (boxInProof_5 q' (X o) φ, boxInProof_5 q (U o) φ))).1 hV
   have hmem := fun φ => ArrowProdEquivProdArrowHrowsTheory.zModMemSubmoduleMatrix v ρ₀ (Y φ) _ (hByIdentity_11 φ)
-  have hL : (evalIdentity_2 q' v ρ₀ (comapSubmodule (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.productSubmodules Y))).Y X =
-      projFixedByStabilizer X (zModLift v ρ₀ (comapSubmodule (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.productSubmodules Y)) (pairVariables X U)) :=
+  have hL : (evalIdentity_2 q' v ρ₀ (comap (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.pi Y))).Y X =
+      projFixedByStabilizer X (zModLift v ρ₀ (comap (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.pi Y)) (pairVariables X U)) :=
     pushIdentity _ X U evalInProof_31
-  have hR : (comapSubmodule (boxInProof_5 q') (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q'))
-        (FamImpl.productSubmodules fun φ => evalIdentity_2 (fun β : Unit × Fin (r + 1) => q' (φ, β.2)) v ρ₀ (Y φ))).Y X =
+  have hR : (comap (boxInProof_5 q') (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q'))
+        (FamImpl.pi fun φ => evalIdentity_2 (fun β : Unit × Fin (r + 1) => q' (φ, β.2)) v ρ₀ (Y φ))).Y X =
       boxSum Finset.univ fun φ => projFixedByStabilizer (fun o => boxInProof_5 q' (X o) φ)
         (zModLift v ρ₀ (Y φ) (pairVariables (fun o => boxInProof_5 q' (X o) φ) (fun o => boxInProof_5 q (U o) φ))) := by
     show boxSum _ _ = _
@@ -184,7 +184,7 @@ theorem evalIdentityGt (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0) (Y : 
     have h1 : IsDeterminedBy (fun ω (φ : Φ) => boxInProof_5 q (U ω) φ) U := fun ω ω' h => by simp only [h]
     have h2 : IsDeterminedBy U (fun ω (φ : Φ) => boxInProof_5 q (U ω) φ) := fun ω ω' h => (boxInProof_5 q).injective h
     exact ((spanIdentity_11 w.A hI hIcoMembership_2).trans (leAntisymmSetoidBoundEq h1 h2)).symm
-  calc zModLift v ρ₀ (comapSubmodule (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.productSubmodules Y)) (pairVariables X U)
+  calc zModLift v ρ₀ (comap (boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (boxInProof_5 q)) (FamImpl.pi Y)) (pairVariables X U)
       = boxSum Finset.univ (fun φ => (Y φ).Y fun o =>
             zMod_23 (boxInProof_5 q (U o) φ) (polynomialIdentityGt_2 v (lift (boxInProof_5 q' (X o) φ)))) ⊞₂
           (boxSum (Finset.range r) (fun i => boxSum Finset.univ fun φ =>

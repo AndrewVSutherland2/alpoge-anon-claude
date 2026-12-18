@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.BinaryPolynomial2
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -21,12 +21,12 @@ end
 
 def binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist : Prop := ∀ (K F : Type) [NormedField K] [IsUltrametricDist K] [IsAlgClosed K] [CharZero K]
   [Field F] [Algebra K F] (D : Derivation K F F) (a : Fin 4 → F) (ζ : K) (B : Set F)
-  (C : Complex 2 K F D B fun δ => FourTermEighthPowers.algebraMapIff D δ a (algebraMap K F ζ)) (X L : Γ) (i : Fin 3),
-  ‖(2 : K)‖ = 1 / 2 → ζ ^ 8 = -1 → PairSpaceCondition D → IsCurveFunctionField K F → FourTermEighthPowers.SubMatrixRelEqCases D a → FourTermEighthPowers.PlaceMaxCondition K a →
-  FourTermEighthPowers.algebraMapIdentity D a ⊆ B → Core C → (∀ x, InfDetFinDimData K (C.S x).finsuppStrictBound) → FourTermEighthPowers.ValuationSubmonoidCondition → FourTermEighthPowers.Choice → FourTermEighthPowers.ForAllDataValCondition →
-  (∀ x, FourTermEighthPowers.Flat (C.S x) (FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a) X ∧
-    FourTermEighthPowers.EtaleCoordinatesCondition_4 (C.S x) (FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a) L) → (∀ x, (C.S x).finsuppStrictBound 2 * L ^ 2 ≤ X) →
-  AtTopHQCondition K fun j => FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a j / FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a 3
+  (C : Complex 2 K F D B fun δ => FourTermEighthPowers.boundedTestProducts D δ a (algebraMap K F ζ)) (X L : Γ) (i : Fin 3),
+  ‖(2 : K)‖ = 1 / 2 → ζ ^ 8 = -1 → PairSpaceCondition D → IsCurveFunctionField K F → FourTermEighthPowers.EighthPowerSolution D a → FourTermEighthPowers.PlaceMaxCondition K a →
+  FourTermEighthPowers.baseSet D a ⊆ B → Core C → (∀ x, IsNormCompatible K (C.S x).baseValuation) → FourTermEighthPowers.ValuationSubmonoidCondition → FourTermEighthPowers.Choice → FourTermEighthPowers.ForAllDataValCondition →
+  (∀ x, FourTermEighthPowers.Flat (C.S x) (FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a) X ∧
+    FourTermEighthPowers.EtaleCoordinatesCondition_4 (C.S x) (FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a) L) → (∀ x, (C.S x).baseValuation 2 * L ^ 2 ≤ X) →
+  AtTopHQCondition K fun j => FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a j / FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a 3
 
 def binaryPolynomialBinaryPolynomial_4.SupportMonomialCondition : Prop := ∀ (K F : Type) [Field K] [Field F] [Algebra K F] (D : Derivation K F F) (B : Set F)
   (T : (F → F) → Set F) (C : Complex 2 K F D B T) (Θ : Type) (A : C.V → Θ → Prop)
@@ -36,13 +36,13 @@ def binaryPolynomialBinaryPolynomial_4.SupportMonomialCondition : Prop := ∀ (K
 
 def binaryPolynomialBinaryPolynomial_4.NormedFieldDerivationCondition_2 : Prop := ∀ (K F : Type) [NormedField K] [Field F] [Algebra K F] (D : Derivation K F F)
   (B : Set F) (T : (F → F) → Set F) (C : Complex 2 K F D B T) (b : Fin 4 → F) (mvPolynomialInProof c c' : K)
-  (e e' : Σ x, (C.S x).Dir), (∀ i, b i ≠ 0) → EdgeAlgebraMapCondition C → (∀ x, InfDetFinDimData K (C.S x).finsuppStrictBound) →
+  (e e' : Σ x, (C.S x).Dir), (∀ i, b i ≠ 0) → EdgeAlgebraMapCondition C → (∀ x, IsNormCompatible K (C.S x).baseValuation) →
   (∀ δ i j, algebraMapMvPolynomial_3 D b mvPolynomialInProof i j ∈ T δ) → (∀ δ i j, b i / b j ∈ T δ) → ‖c‖ ≤ 1 → ‖c'‖ ≤ 1 → C.Edge e e' →
   MaxMvPolynomialCondition D b mvPolynomialInProof c ((C.S e.1).w e.2) → MaxMvPolynomialCondition D b mvPolynomialInProof c' ((C.S e'.1).w e'.2) → ‖c - c'‖ < 1
 
 def binaryPolynomialBinaryPolynomial_4.NormedFieldDerivationCondition : Prop := ∀ (K F : Type) [NormedField K] [Field F] [Algebra K F] (D : Derivation K F F)
   (B : Set F) (T : (F → F) → Set F) (C : Complex 2 K F D B T) (a : Fin 4 → F) (mvPolynomialInProof : K) (polynomialMvPolynomial padicValNatInProof : Fin 4 → K)
-  (e e' : Σ x, (C.S x).Dir), (∀ i, a i ≠ 0) → EdgeAlgebraMapCondition C → (∀ x, InfDetFinDimData K (C.S x).finsuppStrictBound) →
+  (e e' : Σ x, (C.S x).Dir), (∀ i, a i ≠ 0) → EdgeAlgebraMapCondition C → (∀ x, IsNormCompatible K (C.S x).baseValuation) →
   (∀ δ i j, la D a i j / algebraMap K F mvPolynomialInProof ∈ T δ) → (∀ δ i j, a i / a j ∈ T δ) →
   (∀ i, ‖polynomialMvPolynomial i‖ ≤ 1) → (∀ i, ‖padicValNatInProof i‖ ≤ 1) → polynomialMvPolynomial 3 = 0 → padicValNatInProof 3 = 0 → polynomialMvPolynomial 0 = polynomialMvPolynomial 1 + polynomialMvPolynomial 2 → padicValNatInProof 0 = padicValNatInProof 1 + padicValNatInProof 2 →
   (∀ q : Fin 4 × Fin 4, q.1 ≠ q.2 → max ((C.S e'.1).w e'.2 (a q.1)) ((C.S e'.1).w e'.2 (a q.2)) =

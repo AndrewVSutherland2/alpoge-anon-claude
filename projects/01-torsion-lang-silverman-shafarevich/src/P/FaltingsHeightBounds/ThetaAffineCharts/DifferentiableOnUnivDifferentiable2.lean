@@ -100,7 +100,7 @@ private theorem valueNeZero_325 {g : ℕ} {L K : Type} [Field L] [NumberField L]
   simp only [TopFormModel.algebraMapCoeff, Algebra.algebraMap_self, RingHom.id_apply]
   exact smul_ne_zero hc hb
 
-theorem differentiableOnUnivDifferentiable_2 : MatrixSiegelCondition_135 := by
+theorem differentiableOnUnivDifferentiable_2 : WedgeCoeffEqThetaJacobianRatio := by
   intro g M hM τ hτ L _ _ i y κ hθ hκ F _ _ ρ hρ m₀ helimInProof b e V hyb hW
   have existsMemOfMeasureNeZeroOfAe := evalNeEq lamLamBound arithmeticAbelianHeights_11
   have hS : UltrafilterTendstoTendstoCharZero i τ ρ := ⟨hρ, fun c =>

@@ -128,7 +128,7 @@ theorem hkOneLeCast_2 : ExplicitBoundsCondition_23 := by
   intro i hij P hP R hR1 hR2Impl
   subst hij
   have hs : 0 < s := i.pos
-  have hNeInProof_2 := mul_le_mul_of_nonneg_right (DepZMODTheory.iocBound_7 hk hs (show (i : ℕ) + 1 ≤ s from i.2))
+  have argumentInProof_195 := mul_le_mul_of_nonneg_right (DepZMODTheory.iocBound_7 hk hs (show (i : ℕ) + 1 ≤ s from i.2))
       inlInr.le
   have hValuePos_28 := mul_le_mul_of_nonneg_right (DepZMODTheory.iocBound_7 hk hs i.2.le) inlInr.le
   have hqm : DepZMODTheory.explicitBounds_28 k * DepZMODTheory.explicitBounds_51 k s (i + 1) N + DepZMODTheory.iocInProof k s (i + 1)

@@ -2,7 +2,7 @@ module
 public import P.ThetaNullHeights.SiegelMatrices.MvPolynomialMatrixCondition
 public import P.EffectiveHeightBounds.DiscriminantHeightBounds.LogBoundCard
 public import P.ThetaNullHeights.SiegelMatrices.ConeEqn
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 public import P.EffectiveHeightBounds.WittVectorHeights.HeightEqFinrank
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
@@ -79,35 +79,35 @@ theorem addLeFactorial {G G' : ℕ → ℕ} (hG : Lift G G') (s n d : ℕ) (hd :
   set b := s + n + d
   have h := hG.1
   have U : ∀ {x i j : ℕ}, x ≤ G^[i] b → i ≤ j → x ≤ G^[j] b := fun hx hij => h.up hx hij
-  have hb : ∀ i, b ≤ G^[i] b := fun i => h.bLePow i b
+  have hb : ∀ i, b ≤ G^[i] b := fun i => h.le_iterate i b
   have h1 : ∀ i, 1 ≤ G^[i] b := fun i => (by omega : 1 ≤ b).trans (hb i)
-  have h2 : ∀ i, 2 ≤ G^[i + 1] b := fun i => (by omega : 2 ≤ b + (i + 1)).trans (h.addLeMax (i + 1) b)
+  have h2 : ∀ i, 2 ≤ G^[i + 1] b := fun i => (by omega : 2 ≤ b + (i + 1)).trans (h.add_le_iterate (i + 1) b)
   have hs : ∀ i, s ≤ G^[i] b := fun i => (by omega : s ≤ b).trans (hb i)
   have hs1 : ∀ i, s + 1 ≤ G^[i] b := fun i => (by omega : s + 1 ≤ b).trans (hb i)
   have hd' : ∀ i, d ≤ G^[i] b := fun i => (by omega : d ≤ b).trans (hb i)
-  have hs2Impl : s + 2 ≤ G^[1] b := (by omega : s + 2 ≤ b + 1).trans (h.addLeMax 1 b)
+  have hs2Impl : s + 2 ≤ G^[1] b := (by omega : s + 2 ≤ b + 1).trans (h.add_le_iterate 1 b)
   refine ⟨?_, ?_, ?_⟩
   · exact hG.le (i := 1) (by simpa using h.1 (by omega : s + n ≤ b)) (by norm_num)
-  · exact hG.le (i := 2) (h.mulLeMax (h.derivIdealSheafIterate_pow_le (hs1 0) (hs 0)) (U (hd' 0) (by norm_num))) (by norm_num)
+  · exact hG.le (i := 2) (h.mul_le_iterate_succ (h.pow_le_iterate_succ (hs1 0) (hs 0)) (U (hd' 0) (by norm_num))) (by norm_num)
   · set X := 2 ^ (s + (s + 2) ^ 2) + (s + 1) ^ s * d
-    have hsq : (s + 2) ^ 2 ≤ G^[2] b := h.derivIdealSheafIterate_pow_le hs2Impl (h2 0)
-    have hX : X ≤ G^[5] b := h.add_memInProof (h.powLeExp (h.add_memInProof (hs 2) hsq))
-      (U (h.mulLeMax (h.derivIdealSheafIterate_pow_le (hs1 0) (hs 0)) (U (hd' 0) (by norm_num))) (by norm_num))
-    have hX1 : X + 1 ≤ G^[6] b := h.add_memInProof hX (h1 5)
-    have hUnderIdentity : (X + 1) ^ X ≤ G^[7] b := h.derivIdealSheafIterate_pow_le hX1 (U hX (by norm_num))
-    have hX2 : X ^ 2 ≤ G^[6] b := h.derivIdealSheafIterate_pow_le hX (U (h2 3) (by norm_num))
+    have hsq : (s + 2) ^ 2 ≤ G^[2] b := h.pow_le_iterate_succ hs2Impl (h2 0)
+    have hX : X ≤ G^[5] b := h.add_le_iterate_succ (h.powLeExp (h.add_le_iterate_succ (hs 2) hsq))
+      (U (h.mul_le_iterate_succ (h.pow_le_iterate_succ (hs1 0) (hs 0)) (U (hd' 0) (by norm_num))) (by norm_num))
+    have hX1 : X + 1 ≤ G^[6] b := h.add_le_iterate_succ hX (h1 5)
+    have hUnderIdentity : (X + 1) ^ X ≤ G^[7] b := h.pow_le_iterate_succ hX1 (U hX (by norm_num))
+    have hX2 : X ^ 2 ≤ G^[6] b := h.pow_le_iterate_succ hX (U (h2 3) (by norm_num))
     have hgen : arithmeticAbelianHeights_62 X ≤ G^[9] b :=
-      h.add_memInProof (h1 8) (h.mulLeMax (U hX2 (by norm_num)) hUnderIdentity |>.trans (h.powLeSize (by norm_num) le_rfl))
-    have varsX : X ^ 3 ≤ G^[6] b := h.derivIdealSheafIterate_pow_le hX (U (h.add_memInProof (h1 2) (h2 1)) (by norm_num))
+      h.add_le_iterate_succ (h1 8) (h.mul_le_iterate_succ (U hX2 (by norm_num)) hUnderIdentity |>.trans (h.iterate_mono (by norm_num) le_rfl))
+    have varsX : X ^ 3 ≤ G^[6] b := h.pow_le_iterate_succ hX (U (h.add_le_iterate_succ (h1 2) (h2 1)) (by norm_num))
     have hprim : arithmeticAbelianHeights_58 X ≤ G^[11] b :=
-      h.add_memInProof (h1 10) (h.mulLeMax (U varsX (by norm_num)) (U hgen (by norm_num)))
-    have hPowEqAddMem_6 : X ^ 2 + 1 ≤ G^[7] b := h.add_memInProof hX2 (h1 6)
-    have ecInProof_2 : X * (X ^ 2 + 1) ≤ G^[8] b := h.mulLeMax (U hX (by norm_num)) hPowEqAddMem_6
+      h.add_le_iterate_succ (h1 10) (h.mul_le_iterate_succ (U varsX (by norm_num)) (U hgen (by norm_num)))
+    have hPowEqAddMem_6 : X ^ 2 + 1 ≤ G^[7] b := h.add_le_iterate_succ hX2 (h1 6)
+    have ecInProof_2 : X * (X ^ 2 + 1) ≤ G^[8] b := h.mul_le_iterate_succ (U hX (by norm_num)) hPowEqAddMem_6
     have hinImpl : 1 + arithmeticAbelianHeights_58 X + X * (X ^ 2 + 1) ≤ G^[13] b :=
-      h.add_memInProof (h.add_memInProof (h1 11) hprim) (U ecInProof_2 (by norm_num))
-    have hZModEqLinearCombination : 2 * X ^ 2 ≤ G^[7] b := h.mulLeMax (U (h2 0) (by norm_num)) hX2
-    have hcd : arithmeticAbelianHeights_26 X ≤ G^[14] b := h.mulLeMax (U hZModEqLinearCombination (by norm_num)) hinImpl
-    exact hG.le (i := 15) (h.mulLeMax hcd (hd' 14)) (by norm_num)
+      h.add_le_iterate_succ (h.add_le_iterate_succ (h1 11) hprim) (U ecInProof_2 (by norm_num))
+    have hZModEqLinearCombination : 2 * X ^ 2 ≤ G^[7] b := h.mul_le_iterate_succ (U (h2 0) (by norm_num)) hX2
+    have hcd : arithmeticAbelianHeights_26 X ≤ G^[14] b := h.mul_le_iterate_succ (U hZModEqLinearCombination (by norm_num)) hinImpl
+    exact hG.le (i := 15) (h.mul_le_iterate_succ hcd (hd' 14)) (by norm_num)
 
 theorem powBoundInProof_379 {g s : ℕ} (h : g ≤ s) : arithmeticAbelianHeights_2 g ≤ (s + 2) ^ 2 := by
   unfold arithmeticAbelianHeights_2

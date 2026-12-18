@@ -4,29 +4,29 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace charZeroCharZeroOfInjectiveAlgebra_29
 
-theorem logLePow {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) : logLeNatAbs a ≤ logLeNatAbs b := by
+theorem logLePow {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) : logSize a ≤ logSize b := by
   obtain ⟨m, rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨n, rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
   rw [WithZero.coe_le_coe, ← Multiplicative.toAdd_le, Prod.Lex.le_iff] at h
-  simp only [logLeNatAbs, ha, hb, dite_false, WithZero.unzero_coe]
+  simp only [logSize, ha, hb, dite_false, WithZero.unzero_coe]
   rcases h with h | h
   · exact h.le
   · exact h.1.le
 
-theorem xLeY_10 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (ha' : primrecSucc a = 0) (hb' : primrecSucc b = 0)
-    (h : logLeNatAbs a ≤ logLeNatAbs b) : a ≤ b := by
+theorem xLeY_10 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (ha' : ValuationComplexes.ord a = 0) (hb' : ValuationComplexes.ord b = 0)
+    (h : logSize a ≤ logSize b) : a ≤ b := by
   obtain ⟨m, rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨n, rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
   rw [WithZero.coe_le_coe, ← Multiplicative.toAdd_le, Prod.Lex.le_iff]
-  simp only [logLeNatAbs, ha, hb, dite_false, WithZero.unzero_coe] at h
-  simp only [primrecSucc, ha, dite_false, WithZero.unzero_coe,
+  simp only [logSize, ha, hb, dite_false, WithZero.unzero_coe] at h
+  simp only [ValuationComplexes.ord, ha, dite_false, WithZero.unzero_coe,
     neg_eq_zero] at ha'
-  simp only [primrecSucc, hb, dite_false, WithZero.unzero_coe,
+  simp only [ValuationComplexes.ord, hb, dite_false, WithZero.unzero_coe,
     neg_eq_zero] at hb'
   rcases h.lt_or_eq with h | h
   · exact Or.inl h
@@ -34,9 +34,9 @@ theorem xLeY_10 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (ha' : primrecSucc a = 
 
 section Dir
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-  (S : DualNumberInProof 2 K F D) (d : S.Dir)
+  (S : DirectionalSystem 2 K F D) (d : S.Dir)
 
-theorem neZeroIffSizeLe {x y : F} (h : S.w d x ≤ S.w d y) : S.finsuppStrictBound x ≤ S.finsuppStrictBound y := by
+theorem neZeroIffSizeLe {x y : F} (h : S.w d x ≤ S.w d y) : S.baseValuation x ≤ S.baseValuation y := by
   by_cases hx : x = 0
   · simp [hx]
   have hy : y ≠ 0 := by
@@ -44,11 +44,11 @@ theorem neZeroIffSizeLe {x y : F} (h : S.w d x ≤ S.w d y) : S.finsuppStrictBou
     exact hx (by simpa using h)
   have h1 := logLePow ((S.w d).ne_zero_iff.mpr hx) ((S.w d).ne_zero_iff.mpr hy) h
   rw [S.size, S.size] at h1
-  exact xLeY_10 ((S.finsuppStrictBound).ne_zero_iff.mpr hx) ((S.finsuppStrictBound).ne_zero_iff.mpr hy) (S.hPrimrecSuccEqZero x) (S.hPrimrecSuccEqZero y) h1
+  exact xLeY_10 ((S.baseValuation).ne_zero_iff.mpr hx) ((S.baseValuation).ne_zero_iff.mpr hy) (S.ord_baseValuation_eq_zero x) (S.ord_baseValuation_eq_zero y) h1
 
 theorem maxBound_111 {x c a b : F} {n : ℕ}
     (h : S.w d x ≤ S.w d c * max (S.w d a) (S.w d b) ^ n) :
-    S.finsuppStrictBound x ≤ S.finsuppStrictBound c * max (S.finsuppStrictBound a) (S.finsuppStrictBound b) ^ n := by
+    S.baseValuation x ≤ S.baseValuation c * max (S.baseValuation a) (S.baseValuation b) ^ n := by
   rcases le_total (S.w d a) (S.w d b) with hab | hab
   · rw [max_eq_right hab] at h
     have e : S.w d c * S.w d b ^ n = S.w d (c * b ^ n) := by rw [map_mul, map_pow]
@@ -63,7 +63,7 @@ theorem maxBound_111 {x c a b : F} {n : ℕ}
     rw [map_mul, map_pow] at h'
     exact h'.trans (mul_le_mul' le_rfl (pow_le_pow_left' (le_max_left _ _) n))
 
-theorem boundMapPow {δ q : F → F} (h : BoundMaxOfFnData (S.w d) δ q) : BoundMaxOfFnData S.finsuppStrictBound δ q where
+theorem boundMapPow {δ q : F → F} (h : BoundMaxOfFnData (S.w d) δ q) : BoundMaxOfFnData S.baseValuation δ q where
   bound g := by
     have h1 := h.bound g
     rw [← map_pow] at h1
@@ -104,7 +104,7 @@ theorem relIdentity_2 (g : F) : naturalInProof_38 g = δ0 g + φ * D g + 2 * r D
 
 variable {D v δ0 naturalInProof_38 q0 q1Impl φ}
 variable (hc : ∀ g, v (naturalInProof_38 g - δ0 g - φ * D g) ≤ v 2 * v g) (pairIdentity : BoundMaxOfFnData v δ0 q0)
-  (f1 : BoundMaxOfFnData v naturalInProof_38 q1Impl) (a0 : IsHomogeneousSubalgebraCondition 2 v δ0)
+  (f1 : BoundMaxOfFnData v naturalInProof_38 q1Impl) (a0 : IsApproximateDerivation 2 v δ0)
 include hc
 
 theorem heightBound_7 (g : F) : v (r D δ0 naturalInProof_38 φ g) ≤ v g := by
@@ -347,7 +347,7 @@ section SubfieldWittVectorCondition
 variable {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F] {D : Derivation K F F}
   {v : Valuation F Γ} {δ0 naturalInProof_38 q0 q1Impl : F → F} {φ : F}
   (hc : ∀ g, v (naturalInProof_38 g - δ0 g - φ * D g) ≤ v 2 * v g) (pairIdentity : BoundMaxOfFnData v δ0 q0)
-  (f1 : BoundMaxOfFnData v naturalInProof_38 q1Impl) (a0 : IsHomogeneousSubalgebraCondition 2 v δ0) {t : F} (ht : MaxCondition_4 v t)
+  (f1 : BoundMaxOfFnData v naturalInProof_38 q1Impl) (a0 : IsApproximateDerivation 2 v δ0) {t : F} (ht : MaxCondition_4 v t)
   (hB : ∀ g, v (D g * t) ≤ v g * v (D t)) (hDt : D t ≠ 0)
 include hc pairIdentity f1 a0 ht hB hDt
 
@@ -431,7 +431,7 @@ end SubfieldWittVectorCondition
 end charZeroCharZeroOfInjectiveAlgebra_29
 
 theorem charZeroCharZeroOfInjectiveAlgebra_29 : ForAllDataSizeCondition := by
-  intro K F _ _ _ _ _ D u hu S q0 q hb rEqZero hf d g h hg hh
+  intro K F _ _ _ _ _ D u hu S q0 q hb argumentInProof_438 hf d g h hg hh
   obtain ⟨t, ht⟩ := hb
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
   obtain ⟨φ, hφ⟩ := S.compat d
@@ -441,11 +441,11 @@ theorem charZeroCharZeroOfInjectiveAlgebra_29 : ForAllDataSizeCondition := by
     obtain ⟨i, j, hij⟩ := hu.atTopAlgebraMap
     have h1 := ht.2 (u i / u j)
     rw [h0, map_zero, mul_zero] at h1
-    have h2 : D (u i / u j) * t = 0 := (S.finsuppStrictBound).zero_iff.mp (le_antisymm h1 zero_le)
+    have h2 : D (u i / u j) * t = 0 := (S.baseValuation).zero_iff.mp (le_antisymm h1 zero_le)
     rcases mul_eq_zero.mp h2 with h3 | h3
     · exact hij h3
     · exact ht.1.1 h3
-  exact Arithmetic.LevelSeven.charZeroCharZeroOfInjectiveAlgebra_29.subLeSize_2 hφ rEqZero (Arithmetic.LevelSeven.charZeroCharZeroOfInjectiveAlgebra_29.boundMapPow S d (hf d)) S.subgroupEquivIdentity
+  exact Arithmetic.LevelSeven.charZeroCharZeroOfInjectiveAlgebra_29.subLeSize_2 hφ argumentInProof_438 (Arithmetic.LevelSeven.charZeroCharZeroOfInjectiveAlgebra_29.boundMapPow S d (hf d)) S.base_isApproximateDerivation
     ht.1 ht.2 hDt hg hh
 
 end Arithmetic.LevelSeven

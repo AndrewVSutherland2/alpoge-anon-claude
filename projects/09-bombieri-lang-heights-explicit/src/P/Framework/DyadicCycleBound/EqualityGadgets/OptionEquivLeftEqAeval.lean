@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.EqualityGadgets.Deduction
+public import P.Framework.DyadicCycleBound.EqualityGadgets.ConsistentAssignment
 public import P.Framework.DyadicCycleBound.EqualityGadgets.DPort
 
 @[expose] public section
@@ -18,9 +18,9 @@ noncomputable section
 variable {l T T' z D₀ finsuppAntidiagIffDegree km σ₁ valInProof_36 : ℕ} [hz : Fact (2 ≤ z)] {𝓜 : IntermediateFieldBaseSubmoduleSum l} {vanishingIdealMvPolynomial : Val} {Pl U C : Type} [Fintype Pl]
   [Fintype U] [Fintype C]
 
-abbrev existsSubalgebraSingle (h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolynomial) (D₀ finsuppAntidiagIffDegree z : ℕ) [Fact (2 ≤ z)] (P : FrameFrameNormData) (p : AddMonoidAlgebraData) (km σ₁ valInProof_36 : ℕ) {submoduleInProof_23 : Type}
+abbrev existsSubalgebraSingle (h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial) (D₀ finsuppAntidiagIffDegree z : ℕ) [Fact (2 ≤ z)] (P : FrameFrameNormData) (p : AddMonoidAlgebraData) (km σ₁ valInProof_36 : ℕ) {submoduleInProof_23 : Type}
     [Fintype submoduleInProof_23] (f : (submoduleInProof_23 → submoduleInProof_6 l) → submoduleInProof_3) : SubmoduleFinAttributeCandData :=
-  ⟨relativeInequalityAtMono h D₀ finsuppAntidiagIffDegree, submoduleInProof_23, z, ⟨1, 0, z, .refl _, le_rfl⟩, P, p, 0, km, σ₁, valInProof_36, f⟩
+  ⟨isShiftedBaseInstanceMono h D₀ finsuppAntidiagIffDegree, submoduleInProof_23, z, ⟨1, 0, z, .refl _, le_rfl⟩, P, p, 0, km, σ₁, valInProof_36, f⟩
 
 def argInProof_2.optionEquivLeftEqAeval_3 {A : Type} (ε : zMod T' × zMod l ≃+ zMod T) (arg : C → A → zMod T × (Pl ⊕ U)) (φ : C → (A → F) → submoduleInProof_3)
     (t₀ : A) : argInProof_2 C A Pl U → Bool → (Option A → submoduleInProof_6 l) → submoduleInProof_3
@@ -40,7 +40,7 @@ lemma argInProof_2.argEqInl {A : Type} [Fintype A] (ε : zMod T' × zMod l ≃+ 
 
 lemma cardEqAdd_13 : card (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) = vanishingIdealMvPolynomial.a + 3 := by simp [add_comm]
 
-lemma submoduleGtArg (h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolynomial) (hm : 2 * 2 ^ l ≤ finsuppAntidiagIffDegree) (ha : vanishingIdealMvPolynomial.a + 3 ≤ z) {P : FrameFrameNormData} {p : AddMonoidAlgebraData}
+lemma submoduleGtArg (h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial) (hm : 2 * 2 ^ l ≤ finsuppAntidiagIffDegree) (ha : vanishingIdealMvPolynomial.a + 3 ≤ z) {P : FrameFrameNormData} {p : AddMonoidAlgebraData}
     (hV : vanishingIdealMvPolynomial.SubringLamCondition D₀ 0 P.i₀) (ε : zMod T' × zMod l ≃+ zMod T) (arg : C → @NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial → zMod T × (Pl ⊕ U))
     (rel : C → @MatrixOverCondition vanishingIdealMvPolynomial) {f : (zMod T → Pl → F) → submoduleInProof_3}
     (hf : ∀ x, f x = ∑ u : zMod T → U → F, ∏ g, ∏ c, @MatrixOverCondition.ev vanishingIdealMvPolynomial (rel c) fun t =>
@@ -51,7 +51,7 @@ lemma submoduleGtArg (h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPol
     {f' : (Pl × zMod T' → submoduleInProof_6 l) → submoduleInProof_3} (hf' : ∀ x, f' x = f fun g q => x (q, (ε.symm g).1) (ε.symm g).2) :
     mvPolynomialInProof_2 (existsSubalgebraSingle h D₀ finsuppAntidiagIffDegree z P p km σ₁ valInProof_36 f') 0 (card (argInProof_2 C (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) Pl U × zMod T') * (vanishingIdealMvPolynomial.a + 6)) TwoFamGenSymData (fun _ => f')
       fun _ (a : argInProof_2 C (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) Pl U × zMod T' → Option (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) → submoduleInProof_6 l) =>
-        adjoinEqTop ((∀ p g, a (p, g) none = a (σ p, g + (argInProof_2.existsMvPolynomialAeval ε arg p - argInProof_2.existsMvPolynomialAeval ε arg (σ p))) none) ∧
+        adjoinEqTop ((∀ p g, a (p, g) none = a (σ p, g + (argInProof_2.shift ε arg p - argInProof_2.shift ε arg (σ p))) none) ∧
           ∀ p g r, a (p, g) (some r) = a (argInProof_2.aevalIdentity_12 ρ p, g) (some r)) := by
   have z2Impl := hz.out
   refine ⟨Bool, inferInstance, fun v i _ => argInProof_2.mulEqDiagonal v i, fun v b _ => argInProof_2.optionEquivLeftEqAeval_3 ε arg (fun c => @MatrixOverCondition.ev vanishingIdealMvPolynomial (rel c))
@@ -59,11 +59,11 @@ lemma submoduleGtArg (h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPol
     fun _ _ => (idealMvPowerSeries.const _).mono (by simp [RealDepData.logHeightLeFinrank_2]) zero_le, fun _ _ => (idealMvPowerSeries.const _).mono (by simp [RealDepData.logHeightLeFinrank_2]) zero_le,
     ?_, fun κ _ => ?_, fun κ o => argInProof_2.existsInrInl_2 o, fun κ x => ?_⟩
   · rintro ⟨c | c, g⟩ (_ | _) _
-    · exact RelativeInequalityAtCondition_3.eq h ..
+    · exact IsShiftedBaseInstanceCondition_3.eq h ..
     · simp only [argInProof_2.optionEquivLeftEqAeval_3]
       split_ifs
-      exacts [RelativeInequalityAtCondition_3.cardEqAlgebraMap h hV hm (rel c.1) some _, RelativeInequalityAtCondition_3.ackMembership]
-    all_goals exact RelativeInequalityAtCondition_3.ackMembership
+      exacts [IsShiftedBaseInstanceCondition_3.cardEqAlgebraMap h hV hm (rel c.1) some _, IsShiftedBaseInstanceCondition_3.ackMembership]
+    all_goals exact IsShiftedBaseInstanceCondition_3.ackMembership
   · refine (sum_le_card_nsmul _ _ (card (Option (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial)) + card Bool) fun v _ =>
       add_le_add (card_le_univ _) (card_le_univ _)).trans ?_
     rw [Fintype.card_option, cardEqAdd_13, Fintype.card_bool]
@@ -83,7 +83,7 @@ lemma cardBound_176 {A : Type} [Fintype A] {y : ℕ} (hA : 3 ≤ card A) (hy : 1
   simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_option]
   nlinarith
 
-theorem elimInr_14 (h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolynomial) (hm : 2 * 2 ^ l ≤ finsuppAntidiagIffDegree) (ha : vanishingIdealMvPolynomial.a + 3 ≤ z) {P : FrameFrameNormData} {p : AddMonoidAlgebraData}
+theorem elimInr_14 (h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial) (hm : 2 * 2 ^ l ≤ finsuppAntidiagIffDegree) (ha : vanishingIdealMvPolynomial.a + 3 ≤ z) {P : FrameFrameNormData} {p : AddMonoidAlgebraData}
     (hV : vanishingIdealMvPolynomial.SubringLamCondition D₀ 0 P.i₀) {D : Type} [Fintype D] (hD : 4 ≤ card D) (ε : zMod T' × zMod l ≃+ zMod T) {y : ℕ}
     (hy : 1 ≤ y) (hP : card Pl ≤ y) {f : (zMod T → Pl → F) → submoduleInProof_3} (hf : @subalgebraInProof_7 vanishingIdealMvPolynomial _ _ y f) {B : ℕ}
     (hB : B = card D * (2 * ((vanishingIdealMvPolynomial.a + 3) ^ 2 * y * 2 ^ T'))) :
@@ -110,11 +110,11 @@ theorem elimInr_14 (h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolyn
   have frameInProof_8 : 4 * (toExtInProof * α) ≤ B := (Nat.mul_le_mul_right _ hD).trans hB'
   have hl : ∀ k, cond (β k) α 1 ≤ α := fun k => by cases β k; exacts [by simp; omega, le_rfl]
   let π : Bool → Equiv.Perm (argInProof_2 C (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) Pl U × zMod T') := fun b => Equiv.prodShear (cond b (argInProof_2.aevalIdentity_12 ρ) σ) fun p =>
-    Equiv.addRight (cond b 0 (argInProof_2.existsMvPolynomialAeval ε arg p - argInProof_2.existsMvPolynomialAeval ε arg (σ p)))
+    Equiv.addRight (cond b 0 (argInProof_2.shift ε arg p - argInProof_2.shift ε arg (σ p)))
   let cell : Bool → Fin z → Option (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) := fun b j =>
     cond b (if e : j.1 < α then some (en ⟨j, e⟩) else none) none
   refine ⟨_, _, ⟨(.inr none, 0)⟩, fun k => π (β k), card D * (toExtInProof * α ^ 2), ?_, ⟨_, _, .refl _, hY, fun k =>
-    addIdentity_146.2 ⟨_, fun p => cond (β k) 0 (argInProof_2.existsMvPolynomialAeval ε arg p - argInProof_2.existsMvPolynomialAeval ε arg (σ p)), fun _ _ => rfl⟩⟩,
+    addIdentity_146.2 ⟨_, fun p => cond (β k) 0 (argInProof_2.shift ε arg p - argInProof_2.shift ε arg (σ p)), fun _ _ => rfl⟩⟩,
     ⟨Empty, Option (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial), inferInstance, inferInstance, fun k _ => cell (β k), fun k _ _ => cond (β k) α 1, nofun,
       _, by simp, DepSubmoduleSubgroupEquivDepData.reflImpl _, (hS.mono le_rfl ?_).congr fun ω a => propextExactsEq ?_, fun _ _ => MonoCondition.const _,
       fun k _ _ => ?_, fun ω _ => ?_⟩, ?_⟩

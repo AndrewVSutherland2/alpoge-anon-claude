@@ -124,7 +124,7 @@ theorem gEqInl (s : SubringCoeffCondition D.L (integralBound (aevalIdentity_2 D 
     refine h.xEqZero_6 s (h.eeImpl _) fun b u => ?_
     obtain ⟨w, r⟩ := h.min (LinearMap.range (e.mulVecLin ∘ₗ (mvPolynomialInProof_5 ℂ φ).mulVecLin ∘ₗ ε.mulVecLin)) (fun a u b ⟨w, r⟩ v => by
       obtain ⟨x, q⟩ := f2 a
-      rw [h.arithmeticActionImpl s (s.sub a u) v, ← q, ← r]
+      rw [h.ad_apply_eq_ad_proj_apply s (s.sub a u) v, ← q, ← r]
       exact ⟨_, ((f3Impl _ _).trans (congrArg (e *ᵥ mvPolynomialInProof_5 ℂ φ *ᵥ ·) (polynomialIdentity_9 c x w).symm)).symm⟩) _ ⟨x, rfl⟩ (h.eeImpl _) z b
     rw [← u, ← r]
     refine (f3Impl _ _).trans ?_

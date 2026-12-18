@@ -25,11 +25,11 @@ theorem differentiableOnDeriv (K : Type*) [Field K] [NumberField K] {P h G : ℂ
   have hIcoIdentity_3 : ∀ w : ℂ, 1 < w.re → HasDerivAt Ψ (deriv h w - G w) w := by
     intro w hw
     have hw1 : w - 1 ∈ slitPlane := mem_slitPlane_iff.2 (Or.inl (by simp; linarith))
-    have differentiableOnEqExp : HasDerivAt (fun t => log (t - 1)) (1 / (w - 1)) w :=
+    have argumentInProof_397 : HasDerivAt (fun t => log (t - 1)) (1 / (w - 1)) w :=
       ((hasDerivAt_id w).sub_const 1).clog hw1
     have hHEqEval : HasDerivAt h (deriv h w) w :=
       (hh.differentiableAt (hExpBound_9.mem_nhds (by simp only [mem_ofPred_eq]; linarith))).hasDerivAt
-    convert (differentiableOnEqExp.add (hP w hw)).add hHEqEval using 1
+    convert (argumentInProof_397.add (hP w hw)).add hHEqEval using 1
     ring
   have honeImpl := isOpenStrictBound_2 1
   have hsub : {w : ℂ | 1 < w.re} ⊆ {w : ℂ | 1 / 2 < w.re} := fun w hw => by

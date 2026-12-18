@@ -1,7 +1,7 @@
-import P.ShafarevichVarieties.SmoothVarietyCounts.ProveClosedDistanceConstraints
+import P.ShafarevichVarieties.SmoothVarietyCounts.IsAlgClosedResidueField
 
 namespace ProjectiveVarieties.F
 
-theorem fixedDegree : BGtProperSummandNaturalData → GenCondition_2 → ArithmeticCondition → FixedDegreeImpl → IsAlgClosedIdealCondition_3 → MvPolynomialIsPreconnectedCondition := hMinInProof.genConditionFixedDegree
+theorem fixedDegree : BGtProperSummandNaturalData → GenCondition_2 → ArithmeticCondition → SpecialFibrePrimeEqSaturation → IsAlgClosedIdealCondition_3 → MvPolynomialIsPreconnectedCondition := hMinInProof.genConditionFixedDegree
 
 end ProjectiveVarieties.F

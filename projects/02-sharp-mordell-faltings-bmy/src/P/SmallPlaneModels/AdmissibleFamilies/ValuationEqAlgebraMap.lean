@@ -23,8 +23,8 @@ theorem PairHeightOneSpectrumRangeLaData.LamHeightOneSpectrumInfinitePlace.valua
     (F : (V.C ()).LamHeightOneSpectrumInfinitePlace c (V.lam ()) ((m : ℝ)⁻¹ * V.J ())) :
     V.J () < ((jump^[7] Γ)^[100] b : ℕ) * (V.X ()).size := by
   set H := jump^[7] Γ with hPInProof_3
-  have hG : ValuationCondition Γ := hΓ.1
-  have hH : ValuationCondition H := hG.valuationConditionEffectiveForm 7
+  have hG : IsGrowthFunction Γ := hΓ.1
+  have hH : IsGrowthFunction H := hG.valuationConditionEffectiveForm 7
   set b' := H^[5] b with reducedInProof_2
   have h1b : 1 ≤ b := by omega
   obtain ⟨t, ht⟩ := hV.valueLeJump hG hs hb hd c hp (δ := (m : ℝ)⁻¹) (by positivity)
@@ -32,20 +32,20 @@ theorem PairHeightOneSpectrumRangeLaData.LamHeightOneSpectrumInfinitePlace.valua
   obtain ⟨hcert, hmat, hbase, pairInProof_27, hHcertHbase⟩ := ht ()
   have hJImpl := V.logBound_2 ()
   have hB : 0 ≤ (m : ℝ)⁻¹ * V.J () := by positivity
-  have hBLeSubmoduleSystem : (m : ℝ)⁻¹ * V.J () ≤ V.J () :=
+  have argumentInProof_276 : (m : ℝ)⁻¹ * V.J () ≤ V.J () :=
     mul_le_of_le_one_left (by linarith) (inv_le_one_of_one_le₀ (by exact_mod_cast hm))
-  obtain ⟨hU, hq⟩ := F.cardLePow hB hBLeSubmoduleSystem
+  obtain ⟨hU, hq⟩ := F.cardLePow hB argumentInProof_276
   obtain ⟨hAevalIdentity_7, hHmult, hmult⟩ := hmat.cardLePow hG hb hd hV hc (hU.trans h1b) (hq.trans h1b)
-  have h6Impl : jump^[6] Γ b ≤ H b := hG.jumpLeRoot 6 1 b
+  have h6Impl : jump^[6] Γ b ≤ H b := hG.jump_iterate_le_add 6 1 b
   have hupImpl : ∀ {x}, x ≤ H b → x ≤ b' := fun hx => hH.up (i := 1) (j := 5) (by rwa [Function.iterate_one]) (by norm_num)
   have hbbImpl : b ≤ b' := hH.lamInProof_2 (b := b) 5 le_rfl
   have hg : s.σ.g ≤ b := hb.model.genusImpl
   have hb' : 32 * (8 * s.σ.g - 8) * m ≤ b' :=
-    hH.mulLeMax (hH.mulLeMax (hH.subalgebraBound (i := 1) (by norm_num))
-      (hH.coordLeWithZero (hH.mulLeMax (hH.subalgebraBound (i := 0) (by norm_num)) (hH.lamInProof_2 2 hg)))) (hH.lamInProof_2 4 hmb)
+    hH.mul_le_iterate_succ (hH.mul_le_iterate_succ (hH.subalgebraBound (i := 1) (by norm_num))
+      (hH.coordLeWithZero (hH.mul_le_iterate_succ (hH.subalgebraBound (i := 0) (by norm_num)) (hH.lamInProof_2 2 hg)))) (hH.lamInProof_2 4 hmb)
   have hj3Impl : jump^[3] Γ b' ≤ H^[6] b := hG.xLeEffectiveForm_4 (l := 7) (by norm_num) le_rfl
   have hA : H b * jump^[3] Γ b' ≤ H^[100] b :=
-    hH.up (hH.mulLeMax (i := 6) (hH.up (i := 1) (by rw [Function.iterate_one]) (by norm_num)) hj3Impl) (by norm_num)
+    hH.up (hH.mul_le_iterate_succ (i := 6) (hH.up (i := 1) (by rw [Function.iterate_one]) (by norm_num)) hj3Impl) (by norm_num)
   have hJumpIdentity_17 : jump^[3] Γ b' ≤ H^[100] b := hH.up hj3Impl (by norm_num)
   have hSB : s.rangeLagrangeLog ≤ (H b : ℕ) :=
     (BasisBranchData.SizePolyCentreClassesData.powBoundInProof_474 hG (i := 0) (b := b) hb).trans
@@ -55,7 +55,7 @@ theorem PairHeightOneSpectrumRangeLaData.LamHeightOneSpectrumInfinitePlace.valua
   by_contra hlt
   have hbig : ((H^[100] b : ℕ) : ℝ) * (V.X ()).size ≤ V.J () := not_lt.mp hlt
   have hsize := (V.X ()).oneLeMax
-  have hpos : (0 : ℝ) < (jump^[3] Γ b' : ℕ) := by exact_mod_cast ((hG.valuationConditionEffectiveForm 3).valuationStrictBound_2 b').trans_le' (Nat.zero_le _)
+  have hpos : (0 : ℝ) < (jump^[3] Γ b' : ℕ) := by exact_mod_cast ((hG.valuationConditionEffectiveForm 3).lt_apply b').trans_le' (Nat.zero_le _)
   have supportCoeff_37 : ((H b : ℕ) : ℝ) * (jump^[3] Γ b' : ℕ) ≤ (H^[100] b : ℕ) := by exact_mod_cast hA
   have hJumpIdentity_8 : ((jump^[3] Γ b' : ℕ) : ℝ) ≤ (H^[100] b : ℕ) := by exact_mod_cast hJumpIdentity_17
   have hD : (V.X ()).size ≤ V.J () / (jump^[3] Γ b' : ℕ) := by

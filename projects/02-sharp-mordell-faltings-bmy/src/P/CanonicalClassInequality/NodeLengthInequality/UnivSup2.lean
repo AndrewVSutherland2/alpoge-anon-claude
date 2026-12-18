@@ -3,7 +3,7 @@ import P.CanonicalClassInequality.NodeLengthInequality.ToFunMatrixZMod
 
 noncomputable section
 
-namespace Arithmetic.Parshin.CanonicalClassInequality.PointsImpl
+namespace Arithmetic.Parshin.CanonicalClassInequality.DualSpannedByPlaceEvals
 
 open Module FunctionFieldCurves
 open scoped NNReal Classical
@@ -129,4 +129,4 @@ theorem castSuccEqLast (b : Valuation Ω ℝ≥0) (hN : ContinuousEtaleCoordinat
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [map_smul, smul_eq_mul, mul_comm]
 
-end Arithmetic.Parshin.CanonicalClassInequality.PointsImpl
+end Arithmetic.Parshin.CanonicalClassInequality.DualSpannedByPlaceEvals

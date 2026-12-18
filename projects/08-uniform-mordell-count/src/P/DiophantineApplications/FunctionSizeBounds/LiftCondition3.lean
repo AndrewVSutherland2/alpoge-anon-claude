@@ -447,8 +447,8 @@ theorem liftCondition_175 : LiftCondition_174 := by
       subst hk0Impl
       rw [Finset.sum_eq_single 0]
       · simp [C']
-      · intro l hl hAlgebraMapNeZero
-        exact absurd (Finset.mem_filter.1 hl).2 (Nat.pos_iff_ne_zero.1 (𝓑.d_pos l hAlgebraMapNeZero))
+      · intro l hl argumentInProof_405
+        exact absurd (Finset.mem_filter.1 hl).2 (Nat.pos_iff_ne_zero.1 (𝓑.d_pos l argumentInProof_405))
       · intro h
         exact (h (by simp [𝓑.d_zero])).elim
     · by_cases hLeNatDegreeOfMemSuppIdentity : e ≤ D
@@ -457,9 +457,9 @@ theorem liftCondition_175 : LiftCondition_174 := by
         rw [← hx k hk]
         refine Finset.sum_congr rfl fun l hl => ?_
         have hl' := (Finset.mem_filter.1 hl).2
-        have hAlgebraMapNeZero : l ≠ 0 := fun h => he0 (by rw [← hl', h, 𝓑.d_zero])
+        have argumentInProof_405 : l ≠ 0 := fun h => he0 (by rw [← hl', h, 𝓑.d_zero])
         have hk0Impl : k ≠ 0 := fun h => he0 (by rw [← hk, h, 𝓑.d_zero])
-        simp only [C', hAlgebraMapNeZero, hk0Impl, ite_false, hl']
+        simp only [C', argumentInProof_405, hk0Impl, ite_false, hl']
       · exact ⟨0, fun k hk => absurd (hk ▸ hD k) hLeNatDegreeOfMemSuppIdentity⟩
   have hkeyImpl := strongInductionOnCoeffMap 𝓑.t 𝓑.ω w 𝓑.d C' (fun l => rfl) hC' htop
   have hnew : ∀ l, OfEquivEquivCondition F 𝓑.t 𝓑.ω 𝓑.d (𝓑.d l) (w l) := fun l => ⟨C' l, rfl, hC' l⟩
@@ -481,10 +481,10 @@ theorem liftCondition_175 : LiftCondition_174 := by
     fun l l' => hkeyImpl _ _ (OfEquivEquivCondition.mul 𝓑 (hnew l) (hnew l'))
   choose matrixEqAeval hMatrixIdentity_46 dZero using finiteIndexInProof_17
   have hw0 : w 0 = 1 := by simp [w, C', Fin.sum_univ_succ, Fin.succ_ne_zero, 𝓑.hOneIdentity_2]
-  have hValueNeZero_18 : ω' 0 = 1 := by rw [hScIdentity_4, hw0]
-  refine ⟨⟨𝓑.t, 𝓑.transcendental, 𝓑.m, ω', 𝓑.d, hValueNeZero_18, 𝓑.d_zero, 𝓑.d_pos, ?_, matrixEqAeval,
+  have argumentInProof_431 : ω' 0 = 1 := by rw [hScIdentity_4, hw0]
+  refine ⟨⟨𝓑.t, 𝓑.transcendental, 𝓑.m, ω', 𝓑.d, argumentInProof_431, 𝓑.d_zero, 𝓑.d_pos, ?_, matrixEqAeval,
       ?_, ?_, (Algebra.traceForm F⟮𝓑.t⟯ K).dualBasis hnd ω', ?_, 𝓑.D, 𝓑.hOneIdentity⟩,
-    rfl, ?_, ?_, hD, hValueNeZero_18, ?_⟩
+    rfl, ?_, ?_, hD, argumentInProof_431, ?_⟩
   · exact fun l hl => by rw [hScIdentity_4]; exact traceEqZero_20 𝓑 (C' l) (by simp [C', hl])
   · exact fun l l' => by rw [hScIdentity_4]; exact hMatrixIdentity_46 l l'
   · intro l l' a hNeInProof

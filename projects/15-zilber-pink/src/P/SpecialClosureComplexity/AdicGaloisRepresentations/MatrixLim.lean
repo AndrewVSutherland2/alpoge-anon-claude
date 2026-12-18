@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.PureShimuraVarieties.AdelicGaloisAction.Cardinal
 import P.PureShimuraVarieties.AdelicGaloisAction.IsAlgebraicFinrankBoundMap
 set_option autoImplicit false
@@ -143,12 +143,12 @@ theorem castRingHomIdentity_15 {n : ℕ} (L : LieLattice n) (R : Type) [CommRing
   simpa [toFunMapAdd_27] using this
 
 theorem traceIdentity_79 {n : ℕ} (L : LieLattice n) (R : Type) [CommRing R] (x z : MatrixMvPolynomialCondition n R) :
-    x ⬝ᵥ (isKillingDistinct L R *ᵥ z) = (ad L R x * ad L R z).trace := by
+    x ⬝ᵥ (killingMatrix L R *ᵥ z) = (ad L R x * ad L R z).trace := by
   have ht : ∀ i j, ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map Int.cast).trace = ((L.c i * L.c j).trace : R) := by
     intro i j
     change ((Int.castRingHom R).mapMatrix (L.c i) * (Int.castRingHom R).mapMatrix (L.c j)).trace = _
     rw [← map_mul]; simp [Matrix.trace, Matrix.diag, map_sum, RingHom.mapMatrix_apply]
-  unfold isKillingDistinct ad
+  unfold killingMatrix ad
   simp only [dotProduct, mulVec, Matrix.of_apply, Finset.sum_mul, Finset.mul_sum, Matrix.smul_mul, Matrix.mul_smul,
     Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, ht]
   conv_rhs => rw [Finset.sum_comm]
@@ -166,7 +166,7 @@ theorem castRingHomIdentity_33 (D : Dt) (δ : memPts D.n) (hA : ∀ x, δ.1 * ad
   have hcomm : g * ad D.L ℝ y = ad D.L ℝ y * g := by rw [supportCoeff_37, hgy]
   have hconj : ∀ v, ad D.L ℝ (g *ᵥ v) = g * ad D.L ℝ v * gi := by
     intro v; rw [supportCoeff_37, Matrix.mul_assoc, h1, Matrix.mul_one]
-  have hB : ∀ u v, (g *ᵥ u) ⬝ᵥ (isKillingDistinct D.L ℝ *ᵥ (g *ᵥ v)) = u ⬝ᵥ (isKillingDistinct D.L ℝ *ᵥ v) := by
+  have hB : ∀ u v, (g *ᵥ u) ⬝ᵥ (killingMatrix D.L ℝ *ᵥ (g *ᵥ v)) = u ⬝ᵥ (killingMatrix D.L ℝ *ᵥ v) := by
     intro u v
     rw [traceIdentity_79, traceIdentity_79, hconj, hconj]
     have : g * ad D.L ℝ u * gi * (g * ad D.L ℝ v * gi) = g * (ad D.L ℝ u * ad D.L ℝ v * gi) := by
@@ -224,7 +224,7 @@ theorem powEqOne_49 {n : ℕ} (γ : memPts n) (B : ℕ) (hB : ∀ k : ℕ, ∀ i
 theorem oneIdentity_436 (D : Dt) (γ : memPts D.n) (hγ : γ ∈ D.subMembership 3) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y ∈ D.X) (h : arithmeticAction γ y = y) :
     γ = 1 := by
   have h3 := (mulEqExpSym_3 D 3 γ hγ).2
-  have hpts : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
+  have hpts : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
   obtain ⟨c, hc, hQ⟩ := normPos_10 (D.summableGtExp y) hpts.2
   have hpowImpl : ∀ k : ℕ, arithmeticAction (γ ^ k) y = y := by
     intro k; induction k with

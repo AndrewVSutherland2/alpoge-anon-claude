@@ -77,11 +77,11 @@ theorem grpOverEqSpan_2 (evalEqPow : ProConditionCharPCondition k) {G H : Submod
 end
 
 theorem val [CharZero k] (evalEqPow : ProConditionCharPCondition k) (indFinBasis : ProConditionFiniteDimensional k) (charPOfInjectiveAlgebraMapAlgebra : DetConditionCharPCondition) (differentiableAtEqToP : DetCondition_2) (isMaximalIffAlgebraMap : MapsToBallCondition) : FiniteDimensionalFinrankCondition_2 k := by
-  intro W R L σ _ _ _ _ _ z _ s G I H _ s0 fg baseSuppIdentity M O u i D w isHomogeneousIdentity valuationLtOne f natDegreeBound finsuppStrictBound hy g idealIdentity
+  intro W R L σ _ _ _ _ _ z _ s G I H _ s0 fg baseSuppIdentity M O u i D w isHomogeneousIdentity valuationLtOne f natDegreeBound argumentInProof_399 hy g idealIdentity
   refine or_iff_not_imp_left.2 fun supportLeLog => ?_
   have : subringPadicAlgCl k k := ⟨⟨∅, eq_top_iff.2 fun x _ => IntermediateField.algebraMap_mem _ x⟩, fun a _ => IntermediateField.algebraMap_mem _ a⟩
   obtain ⟨K, _, _, _, _, _, v, D', fin, rfl, top, f'⟩ := intermediateFieldGt f
-  obtain ⟨A, h, n, m, κ, T, evalEqZero_5, J0Impl, hCardEquiv, hT, lt, n1, n2Impl⟩ := pre f'.ind top O natDegreeBound.1 natDegreeBound.2.1 natDegreeBound.2.2 I fg baseSuppIdentity isHomogeneousIdentity s0 finsuppStrictBound hy idealIdentity (not_lt.1 supportLeLog)
+  obtain ⟨A, h, n, m, κ, T, evalEqZero_5, J0Impl, hCardEquiv, hT, lt, n1, n2Impl⟩ := pre f'.ind top O natDegreeBound.1 natDegreeBound.2.1 natDegreeBound.2.2 I fg baseSuppIdentity isHomogeneousIdentity s0 argumentInProof_399 hy idealIdentity (not_lt.1 supportLeLog)
   refine ⟨_, lt, ?_⟩
   obtain ⟨lamGt_4, rfl⟩ := id isHomogeneousIdentity
   obtain ⟨analyticAtId, rfl⟩ := id fg

@@ -1,6 +1,6 @@
 module
 public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.MultisetNatDegreeLinearLe
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.RelLeENNReal
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.RBound
@@ -62,12 +62,12 @@ theorem eNNRealLeRel_2 {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Arithmeti
       linear_combination -h
   have hBc : (subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1)).comap (linearMulMatrix (p.2 : ℚ) (-(p.1 : ℚ)) d) =
       subInProof_77 E.toData (d + 1) (v ::ₘ m) d :=
-    comapSubmoduleIdentity_25 E.toData (α := (p.2 : ℚ)) (β := -(p.1 : ℚ)) hoff' hcard
+    comapIdentity_25 E.toData (α := (p.2 : ℚ)) (β := -(p.1 : ℚ)) hoff' hcard
   have hkerImpl : ArithmeticGaussianGeometry.restrictedKernel (monomialRow p (d + 1)) (subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1)) =
       ArithmeticGaussianGeometry.rationalImage (linearMulMatrix p.2 (-p.1) d) (subInProof_77 E.toData (d + 1) (v ::ₘ m) d) := by
     simp only [ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage]
     rw [IsCoprimePadicValIntTheory.castRingHomEq, submoduleSystemSub_2 hoff.1 d, IsCoprimePadicValIntTheory.castRingHomEq_4, Int.cast_neg, ← hBc,
-      SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+      SubmoduleSystem.Sub.comapEqSub, inf_comm]
     rfl
   obtain ⟨s, hs⟩ := IsCoprimePadicValIntTheory.mulEqOne_21 hp.symm.neg_right d
   have hbkImpl : A.realize ℓ (subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1)) ⊓ SubmoduleSystem.Sub.comap (monomialRow p (d + 1)) ⊥ =
@@ -83,8 +83,8 @@ theorem eNNRealLeRel_2 {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Arithmeti
     refine (A.map_realize_le ℓ _ _).trans ((A.realize ℓ).monotone ?_)
     have mulIdentity_22 : ((E.existsIsUnitFactorial v 0 0 : ℤ) : ℚ) = E.toData.g v 0 0 := by rw [E.cast v]; rfl
     have hPermIdentity : ((E.existsIsUnitFactorial v 0 1 : ℤ) : ℚ) = E.toData.g v 0 1 := by rw [E.cast v]; rfl
-    rw [IsCoprimePadicValIntTheory.castRingHomEq_4, comapSubmoduleIdentity_46 E.toData (d + 1) v m d, mulIdentity_22, hPermIdentity]
-    exact SubmoduleSystem.Sub.comapSubmoduleLeB _ _
+    rw [IsCoprimePadicValIntTheory.castRingHomEq_4, comapIdentity_46 E.toData (d + 1) v m d, mulIdentity_22, hPermIdentity]
+    exact SubmoduleSystem.Sub.comapLeB _ _
   have h2 : (A.realize ℓ (subInProof_77 E.toData (d + 1) (v ::ₘ m) d)).map (linearMulMatrix (E.existsIsUnitFactorial v 1 0) (E.existsIsUnitFactorial v 1 1) d) ≤
       A.realize ℓ (subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1)) := by
     refine (A.map_realize_le ℓ _ _).trans ((A.realize ℓ).monotone ?_)
@@ -108,7 +108,7 @@ theorem eNNRealLeRel_2 {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Arithmeti
     rw [hbkImpl, hMatrixIdentity_228]
     exact (PadicValIntPureTheory.addBound_21 _ _ _).trans (sup_le_sup ((SubmoduleSystem.Sub.matrixLeS _ _ _).trans h1) h2')
   have hmainImpl := eNNRealLeRel_9 hX.1 hY.1
-    ((A.realize ℓ).monotone (submoduleSystemSubLe_2 E.toData (by omega) v)) (monomialRow p (d + 1)) (Nat.cast_nonneg _) hK
+    ((A.realize ℓ).monotone (comapSections_le_cons E.toData (by omega) v)) (monomialRow p (d + 1)) (Nat.cast_nonneg _) hK
   rwa [hX.2, hY.2] at hmainImpl
 
 end ZeroFreeHalfPlane

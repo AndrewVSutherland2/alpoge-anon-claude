@@ -54,17 +54,17 @@ theorem mvPolynomialPolynomial_7 : MatrixConditionIsDomainCondition := by
       Polynomial.coeff_C_mul_X_pow, Finset.sum_ite_eq, if_pos hi] at hz
     exact hz ▸ flatInProof_2 (fun w hw => hy w (hw.trans (Nat.le_of_lt_succ (Finset.mem_range.1 hi)))) z
   have al : ∀ a, IsAlgebraic (MvPolynomial (Fin (N + 1)) ℂ) (Polynomial.C (φ a) * Polynomial.X) := fun a => by
-    obtain ⟨e, P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := h3 a
+    obtain ⟨e, P, P0, colIdentityMemValuationSubring, argumentInProof_136⟩ := h3 a
     refine ⟨optionEquivLeft ℂ _ P, (map_ne_zero_iff _ (optionEquivLeft ℂ _).injective).2 P0, ?_⟩
     have := hom (fun o : Option _ => φ (o.elim a I)) colIdentityMemValuationSubring
-    rw [BinaryPolynomialImpl, map_zero, zero_mul] at this
+    rw [argumentInProof_136, map_zero, zero_mul] at this
     exact (DFunLike.congr_fun (ringHom_ext (f := (Polynomial.eval₂RingHom j.toRingHom _).comp (optionEquivLeft ℂ _).toRingEquiv.toRingHom)
       (g := (aeval _).toRingHom) (fun c => by simp [j]) fun o => by cases o <;> simp [j]) P).trans this
   refine (H.FactorizationProdApplyDivXEqZeroTheory.mvPolynomialDistinct_4 j.commutes (fun r e => key r 0 (fun w _ => (matrixIdentity_159 R w).map_zero) (Dvd.intro 0 ((mul_zero _).trans e.symm)))
-    al).imp fun c hc e P colIdentityMemValuationSubring BinaryPolynomialImpl => by_contra fun y0Impl => ?_
+    al).imp fun c hc e P colIdentityMemValuationSubring argumentInProof_136 => by_contra fun y0Impl => ?_
   have := hc P
   rw [hom φ colIdentityMemValuationSubring] at this
   obtain ⟨r, tendstoGtAtTop, r1, r2⟩ := this (mul_ne_zero (Polynomial.C_ne_zero.2 y0Impl) (pow_ne_zero _ Polynomial.X_ne_zero))
-  exact tendstoGtAtTop (key r _ (fun w hw => BinaryPolynomialImpl w (hw.trans (r1.trans (Nat.mul_le_mul_left c colIdentityMemValuationSubring.totalDegree_le)))) (dvd_of_mul_right_dvd r2))
+  exact tendstoGtAtTop (key r _ (fun w hw => argumentInProof_136 w (hw.trans (r1.trans (Nat.mul_le_mul_left c colIdentityMemValuationSubring.totalDegree_le)))) (dvd_of_mul_right_dvd r2))
 
 end PureShimura.HeckeWronskians.DvdOfMulRightDvdExistsConsOfLengthTheory

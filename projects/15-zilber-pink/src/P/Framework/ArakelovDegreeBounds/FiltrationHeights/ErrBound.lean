@@ -2,7 +2,7 @@ module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.ExistsLogCard
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.TruncTerm
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.SubmoduleSystems.FiniteMassSystems.LowStepFtopData
 
 @[expose] public section

@@ -9,7 +9,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl GenusImpl.NormalForms CoeffNsmulSingleZeroMulEqSmulTheory StepProofs.IsDomainIsIntegrallyClosedCondition_2
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms CoeffNsmulSingleZeroMulEqSmulTheory StepProofs.IsDomainIsIntegrallyClosedCondition_2
 
 theorem hdiscCoprime : ArithmeticCondition_574 := by
   intro hC R _ _ _ g D hg hs hD hdisc

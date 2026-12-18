@@ -37,7 +37,7 @@ theorem cardGt_17 (X : κ → submoduleAddSubmonoid A σ) : SubmoduleSubmoduleCo
   ⟨fun J => X.ι J ⊕ Y.ι J, fun J => directSumSubspace (X.S J) (Y.S J), fun J => submoduleSystemDirectSumSubmodules (X.word J) (Y.word J), cardGt_14 X Y⟩
 @[reducible] def matrixGt_2 (X : κ → submoduleAddSubmonoid A σ) : submoduleAddSubmonoid A σ :=
   ⟨fun J => Σ i, (X i).ι J, fun J => ⨅ i, ((X i).S J).comap (selImpl ℚ (Sigma.mk i)),
-    fun J => submoduleSystemSub fun i => comapSubmoduleSub _ ((X i).word J), cardGt_17 X⟩
+    fun J => submoduleSystemSub fun i => comapSub _ ((X i).word J), cardGt_17 X⟩
 
 theorem matrixGtIff {X : κ → submoduleAddSubmonoid A σ} {J : ℕ} {x} :
     x ∈ ((matrixGt_2 X).S J).1 ↔ ∀ i, (fun a => x ⟨i, a⟩) ∈ ((X i).S J).1 := by
@@ -45,7 +45,7 @@ theorem matrixGtIff {X : κ → submoduleAddSubmonoid A σ} {J : ℕ} {x} :
   rw [← Finset.inf_univ_eq_iInf]
   refine (infIff (M := A.M.toSubmoduleSystem)).trans (forall_congr' fun i => ?_)
   rw [imp_iff_right (Finset.mem_univ i)]
-  exact comapSubmoduleIff_2
+  exact comapIff_2
 end submoduleAddSubmonoid
 
 def detNeZero_2 {X : κ → submoduleAddSubmonoid A σ} (t : ∀ i, (X i).matrixSymplecticGroup ρ) : (submoduleAddSubmonoid.matrixGt_2 X).matrixSymplecticGroup ρ := fun J => of fun j p => t p.1 J j p.2
@@ -142,7 +142,7 @@ theorem MatrixFilterCondition.xGtFromCols (h' : MatrixFilterCondition a X' t' X 
   obtain ⟨g'', n'', h''⟩ := h''
   refine ⟨_, n'.matrixGt_21 n'', ?_⟩
   filter_upwards [h', h''] with J h' h'' x hx
-  obtain ⟨hx', hx''⟩ := directSumSubmodulesIffInl.1 hx
+  obtain ⟨hx', hx''⟩ := directSumIffInl.1 hx
   rw [arithmeticActionIdentity_6, arithmeticActionIdentity_6, map_add, (h' _ hx').2, (h'' _ hx'').2]
   exact ⟨add_mem (h' _ hx').1 (h'' _ hx'').1, rfl⟩
 

@@ -17,23 +17,23 @@ theorem maxLeMaxRightMap : modelInProof_2 → AlgebraicNumbersIsCMCondition → 
   have D0Impl : (0 : ℝ) < de := by linarith
   refine ⟨max C 1, le_max_right _ _, fun K _ _ f => ?_⟩
   obtain ⟨-, -, -, -, -, -, -, ne, smImpl⟩ := m0 K de f
-  have it : ∀ v, v ≠ 0 → ∀ n, f.arithmeticActionImpl^[n] v ≠ 0 := fun v hvImpl n => by
+  have it : ∀ v, v ≠ 0 → ∀ n, f.evalVec^[n] v ≠ 0 := fun v hvImpl n => by
     induction n with
     | zero => exact hvImpl
     | succ n ih => rw [Function.iterate_succ_apply']; exact ne _ ih
   have s0 : 0 ≤ logHeightLeFinrank_2 f := add_nonneg (Nat.cast_nonneg _) (logHeight_nonneg _)
-  have constantZeroImpl : 0 ≤ max C 1 * logHeightLeFinrank_2 f := by positivity
-  have step : ∀ v, v ≠ 0 → ∀ n : ℕ, dist (logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n)
-      (logHeight (f.arithmeticActionImpl^[n + 1] v) / (de : ℝ) ^ (n + 1)) ≤ max C 1 * logHeightLeFinrank_2 f / 2 / 2 ^ n := fun v hvImpl n => by
+  have argumentInProof_141 : 0 ≤ max C 1 * logHeightLeFinrank_2 f := by positivity
+  have step : ∀ v, v ≠ 0 → ∀ n : ℕ, dist (logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n)
+      (logHeight (f.evalVec^[n + 1] v) / (de : ℝ) ^ (n + 1)) ≤ max C 1 * logHeightLeFinrank_2 f / 2 / 2 ^ n := fun v hvImpl n => by
     have h := (prodEqMul K f _ (it v hvImpl n)).trans (mul_le_mul_of_nonneg_right (le_max_left C 1) s0)
-    rw [dist_comm, Real.dist_eq, Function.iterate_succ_apply', show logHeight (f.arithmeticActionImpl (f.arithmeticActionImpl^[n] v)) / (de : ℝ) ^ (n + 1) -
-      logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n = (logHeight (f.arithmeticActionImpl (f.arithmeticActionImpl^[n] v)) - de * logHeight (f.arithmeticActionImpl^[n] v)) /
+    rw [dist_comm, Real.dist_eq, Function.iterate_succ_apply', show logHeight (f.evalVec (f.evalVec^[n] v)) / (de : ℝ) ^ (n + 1) -
+      logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n = (logHeight (f.evalVec (f.evalVec^[n] v)) - de * logHeight (f.evalVec^[n] v)) /
         (de : ℝ) ^ (n + 1) by field_simp; ring, abs_div, abs_of_pos (pow_pos D0Impl _), div_div, ← pow_succ']
-    exact div_le_div₀ constantZeroImpl h (by positivity) (pow_le_pow_left₀ zero_le_two D2 _)
-  have lim : ∀ v, v ≠ 0 → Tendsto (fun n : ℕ => logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n) atTop (𝓝 (hvImpl f v)) :=
+    exact div_le_div₀ argumentInProof_141 h (by positivity) (pow_le_pow_left₀ zero_le_two D2 _)
+  have lim : ∀ v, v ≠ 0 → Tendsto (fun n : ℕ => logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n) atTop (𝓝 (hvImpl f v)) :=
     fun v hvImpl => (cauchySeq_of_le_geometric_two (step v hvImpl)).tendsto_limUnder
   have scale : ∀ v (c : K), c ≠ 0 → hvImpl f (c • v) = hvImpl f v := fun v c hc => by
-    have : ∀ n, ∃ c' : K, c' ≠ 0 ∧ f.arithmeticActionImpl^[n] (c • v) = c' • f.arithmeticActionImpl^[n] v := fun n => by
+    have : ∀ n, ∃ c' : K, c' ≠ 0 ∧ f.evalVec^[n] (c • v) = c' • f.evalVec^[n] v := fun n => by
       induction n with
       | zero => exact ⟨c, hc, rfl⟩
       | succ n ih =>

@@ -100,12 +100,12 @@ theorem subringInProof_282 (r : m.RationalPointInProof AlgebraicNumbersImpl x) {
   obtain rfl : a = f * b := injectiveInProof_4 (by rw [map_mul, ← e, div_mul_cancel₀ _ ((map_ne_zero_iff _ injectiveInProof_4).2 b0Impl)])
   obtain ⟨Q, LatticeSubmoduleCondition, IsNoetherianRingIsAlgebraicCondition, valuationSubringInProof_4⟩ : ∃ Q, Q ≠ 0 ∧ Q ∈ S ∧ Q * f ∈ S := ⟨p ^ n * (p ^ n' * b), by simp [G.1.ne_zero, b0Impl], mul_mem (pS n) u',
     by convert mul_mem (pS n') u using 1; ring⟩
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := i
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := i
   refine mvPowerSeriesCoeff_3 V _ _ (τ (Q ^ P.natDegree)) (fun z => pow_ne_zero _ LatticeSubmoduleCondition (fEqZero_4 inj G c z)) (fun a => ⟨coeffMemAlgebraicNumbers G c r _ a, coeffMemAlgebraicNumbers G c r _ a⟩)
     fun n => subringIff_11.1 ?_
   rw [← map_pow, ← map_mul]
   change _ * _ ∈ S
-  rw [← Polynomial.aeval_X_pow (R := m.A V ⊤) (x := f), ← Polynomial.aeval_modByMonic_eq_self_of_root (q := P) BinaryPolynomialImpl,
+  rw [← Polynomial.aeval_X_pow (R := m.A V ⊤) (x := f), ← Polynomial.aeval_modByMonic_eq_self_of_root (q := P) argumentInProof_136,
     Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le (Polynomial.natDegree_modByMonic_le _ colIdentityMemValuationSubring)), Finset.mul_sum]
   refine sum_mem fun j t => ?_
   obtain ⟨d, e⟩ := Nat.exists_eq_add_of_le' (Nat.le_of_lt_succ (Finset.mem_range.1 t))

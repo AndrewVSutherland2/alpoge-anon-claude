@@ -156,10 +156,10 @@ theorem powDvdAdd_6 {W : Type*} [CommRing W] {s z0 a z1Impl b1Impl z2Impl b2Impl
   · rw [hs]; exact mul_dvd_mul_left s (dvd_mul_of_dvd_right r2 _)
 
 theorem powDivisibility_91 {W : Type*} [CommRing W]
-    {s z0 a z1Impl z2Impl artinLSeriesFilter_4 valueEqZero_94 valueEqZero_108 valueEqZero_90 Q H1 H2 c dvdMulOfDvdRight_5 dvdMulOfDvdRight_3 dvdMulOfDvdRight_4 dvdMulOfDvdRight_6 : W}
-    (h0 : z0 * a + (z1Impl * z1Impl * artinLSeriesFilter_4 + z1Impl * z2Impl * valueEqZero_94 + (z2Impl * z1Impl * valueEqZero_108 + z2Impl * z2Impl * valueEqZero_90)) = 0)
+    {s z0 a z1Impl z2Impl argumentInProof_173 valueEqZero_94 valueEqZero_108 valueEqZero_90 Q H1 H2 c dvdMulOfDvdRight_5 dvdMulOfDvdRight_3 dvdMulOfDvdRight_4 dvdMulOfDvdRight_6 : W}
+    (h0 : z0 * a + (z1Impl * z1Impl * argumentInProof_173 + z1Impl * z2Impl * valueEqZero_94 + (z2Impl * z1Impl * valueEqZero_108 + z2Impl * z2Impl * valueEqZero_90)) = 0)
     (m0 : s ^ 3 ∣ 2 * z0 - s ^ 2 * Q) (m1 : s ^ 2 ∣ z1Impl + s * H1) (prodEqMul : s ^ 2 ∣ z2Impl + s * H2)
-    (n1 : s ∣ z1Impl) (n2Impl : s ∣ z2Impl) (aevalMemSubmodule : s ∣ a - c) (hSDvdSub_2 : s ∣ artinLSeriesFilter_4 - dvdMulOfDvdRight_5) (genMulMembership : s ∣ valueEqZero_94 - dvdMulOfDvdRight_3)
+    (n1 : s ∣ z1Impl) (n2Impl : s ∣ z2Impl) (aevalMemSubmodule : s ∣ a - c) (hSDvdSub_2 : s ∣ argumentInProof_173 - dvdMulOfDvdRight_5) (genMulMembership : s ∣ valueEqZero_94 - dvdMulOfDvdRight_3)
     (hSDvdSub : s ∣ valueEqZero_108 - dvdMulOfDvdRight_4) (hSDvdSub_3 : s ∣ valueEqZero_90 - dvdMulOfDvdRight_6) :
     s ^ 3 ∣ s ^ 2 * (Q * c + 2 * (H1 * H1 * dvdMulOfDvdRight_5 + H1 * H2 * dvdMulOfDvdRight_3 + H2 * H1 * dvdMulOfDvdRight_4 + H2 * H2 * dvdMulOfDvdRight_6)) := by
   have hPowIdentity_165 : ∀ {x y : W}, s ^ 2 ∣ x → s ∣ y → s ^ 3 ∣ x * y := fun hx hy => by
@@ -175,7 +175,7 @@ theorem powDivisibility_91 {W : Type*} [CommRing W]
     exact hPowIdentity_165 (dvd_refl _) (dvd_mul_of_dvd_right normLeC _)
   have key : s ^ 2 * (Q * c + 2 * (H1 * H1 * dvdMulOfDvdRight_5 + H1 * H2 * dvdMulOfDvdRight_3 + H2 * H1 * dvdMulOfDvdRight_4 + H2 * H2 * dvdMulOfDvdRight_6)) =
       (-((2 * z0 - s ^ 2 * Q) * a) - s ^ 2 * (Q * (a - c))) +
-      2 * ((-((z1Impl + s * H1) * (z1Impl * artinLSeriesFilter_4)) + s * (H1 * ((z1Impl + s * H1) * artinLSeriesFilter_4)) - s ^ 2 * (H1 * H1 * (artinLSeriesFilter_4 - dvdMulOfDvdRight_5))) +
+      2 * ((-((z1Impl + s * H1) * (z1Impl * argumentInProof_173)) + s * (H1 * ((z1Impl + s * H1) * argumentInProof_173)) - s ^ 2 * (H1 * H1 * (argumentInProof_173 - dvdMulOfDvdRight_5))) +
         (-((z1Impl + s * H1) * (z2Impl * valueEqZero_94)) + s * (H1 * ((z2Impl + s * H2) * valueEqZero_94)) - s ^ 2 * (H1 * H2 * (valueEqZero_94 - dvdMulOfDvdRight_3))) +
         (-((z2Impl + s * H2) * (z1Impl * valueEqZero_108)) + s * (H2 * ((z1Impl + s * H1) * valueEqZero_108)) - s ^ 2 * (H2 * H1 * (valueEqZero_108 - dvdMulOfDvdRight_4))) +
         (-((z2Impl + s * H2) * (z2Impl * valueEqZero_90)) + s * (H2 * ((z2Impl + s * H2) * valueEqZero_90)) - s ^ 2 * (H2 * H2 * (valueEqZero_90 - dvdMulOfDvdRight_6)))) := by
@@ -242,15 +242,15 @@ theorem valueEqEval_5 {δ : ℕ} {Δ : MvPolynomial (Fin 3 →₀ ℕ) ℤ} (hδ
   have hdetImpl := evalNeZero_32 i hδ2
   change evalIdentity_27 i δ (i + 1) (i + 1) * evalIdentity_27 i δ (i + 2) (i + 2) -
     evalIdentity_27 i δ (i + 1) (i + 2) * evalIdentity_27 i δ (i + 2) (i + 1) ≠ 0 at hdetImpl
-  have subNeZero := first 1 0
+  have argumentInProof_440 := first 1 0
   have hPermIdentity := first 0 1
-  push_cast at subNeZero hPermIdentity
+  push_cast at argumentInProof_440 hPermIdentity
   have hb1 : matrixInProof_137 i δ (b (i + 1)) = 0 := by
     refine (mul_eq_zero.mp ?_).resolve_left hdetImpl
-    linear_combination evalIdentity_27 i δ (i + 2) (i + 2) * subNeZero - evalIdentity_27 i δ (i + 1) (i + 2) * hPermIdentity
+    linear_combination evalIdentity_27 i δ (i + 2) (i + 2) * argumentInProof_440 - evalIdentity_27 i δ (i + 1) (i + 2) * hPermIdentity
   have hb2 : matrixInProof_137 i δ (b (i + 2)) = 0 := by
     refine (mul_eq_zero.mp ?_).resolve_left hdetImpl
-    linear_combination evalIdentity_27 i δ (i + 1) (i + 1) * hPermIdentity - evalIdentity_27 i δ (i + 2) (i + 1) * subNeZero
+    linear_combination evalIdentity_27 i δ (i + 1) (i + 1) * hPermIdentity - evalIdentity_27 i δ (i + 2) (i + 1) * argumentInProof_440
   have hm1 : b (i + 1) ∈ idealMvPolynomial_22 i δ := by
     have h := matrixMembership_36 i δ (b (i + 1)); rwa [hb1, sub_zero] at h
   have hm2Impl : b (i + 2) ∈ idealMvPolynomial_22 i δ := by

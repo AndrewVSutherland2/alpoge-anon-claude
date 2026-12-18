@@ -30,7 +30,7 @@ theorem addLeX_2 {N q d t : ℕ} {S E restrictDegreeInProof_2 submoduleCompletio
   have h5 : J ≤ (d : ℝ) * J := by nlinarith
   nlinarith [h1, h2, h3, h4, h5]
 
-theorem unfoldInProof_6 : ArithmeticRothCondition_28 := by
+theorem unfoldInProof_6 : WeightedDegreeBoundAtZero := by
   intro N q d t u S E restrictDegreeInProof_2 submoduleCompletionLen x J hN hd hJImpl hvol hψ hu hx
   have hkeyImpl := addLeX_2 hN hd hJImpl hvol hψ hu hx
   have hT : (1 : ℝ) ≤ kappa12 N q d t := by
@@ -44,8 +44,8 @@ theorem unfoldInProof_6 : ArithmeticRothCondition_28 := by
   have hk1Impl : 1 / (kappa22 N q d t u : ℝ) ≤ 1 := by
     rw [div_le_one (by linarith)]; exact hK
   have hm := mul_le_mul_of_nonneg_left hxJ (by linarith : (0 : ℝ) ≤ kappa12 N q d t)
-  refine ⟨by simp only [arithmeticRoth_5]; positivity, ?_⟩
-  simp only [arithmeticRoth_5, arithmeticRoth_6]
+  refine ⟨by simp only [weightedDegreeBounds]; positivity, ?_⟩
+  simp only [weightedDegreeBounds, monomialExponents]
   nlinarith [hm, hk1Impl, hT]
 
 end ExplicitBounds.SubspaceTheorem

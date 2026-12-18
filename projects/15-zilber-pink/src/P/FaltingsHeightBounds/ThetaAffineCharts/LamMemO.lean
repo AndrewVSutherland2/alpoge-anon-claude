@@ -313,7 +313,7 @@ theorem lamMemO {k K : Type} [Field k] [Field K] [Algebra k K] {n : ℕ}
     (hb : ∀ j, b j = D k K (u j)) (Ω Ω₀ : ⋀[K]^n Ω[K⁄k]) (A β Y C lam N : K)
     (mvPowerSeriesPderiv : Ω = A • Ω₀) (hβ : exteriorPower.ιMulti K n (fun j => D k K (u j)) = β • (Y • Ω₀))
     (hMulMemO : N * β ∈ O)
-    (differentiableOnEqExp : ∀ (v : Fin n → Kˣ) (e : K),
+    (argumentInProof_397 : ∀ (v : Fin n → Kˣ) (e : K),
       exteriorPower.ιMulti K n (fun j => ((v j : K)⁻¹) • D k K (v j : K)) =
         e • exteriorPower.ιMulti K n (fun j => D k K (u j)) → lam * e ∈ O)
     (hC : C ≠ 0) (hY : Y ≠ 0) (hinImpl : InLogLattice O C Ω) :
@@ -329,7 +329,7 @@ theorem lamMemO {k K : Type} [Field k] [Field K] [Algebra k K] {n : ℕ}
     intro j
     rw [exteriorPowerEqDet b, hbu]
   set e : Fin m → K := fun j => b.det (fun i => ((v j i : K)⁻¹) • D k K (v j i : K)) with he
-  have hle : ∀ j, lam * e j ∈ O := fun j => differentiableOnEqExp (v j) (e j) (hdetImpl j)
+  have hle : ∀ j, lam * e j ∈ O := fun j => argumentInProof_397 (v j) (e j) (hdetImpl j)
   have hAlgebraMapEqBy_30 : Ω = (C * ∑ j, a j * e j) • W := by
     rw [hKInProof_4]
     simp_rw [hdetImpl, smul_smul, ← Finset.sum_smul, smul_smul]

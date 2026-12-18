@@ -96,10 +96,10 @@ private theorem elimEqElimCoeff {p : ℕ} [Fact p.Prime] {A ι : Type} [CommRing
         SharpInequalityReduction.jacInProof_2 n m) :
     ((Sum.elim (fun o : Option ι => o.elim u u') fun l => WittVector.teichmuller p (t l))
       (elimInr_37 e v).1.1).coeff (elimInr_37 e v).1.2 =
-      SharpInequalityReduction.logValueImpl p u (fun i => u' (e.symm i)) (fun i => t (e.symm i)) v := by
+      SharpInequalityReduction.wittCoeffValues p u (fun i => u' (e.symm i)) (fun i => t (e.symm i)) v := by
   rcases v with ⟨o, j⟩ | i
   · cases o <;> rfl
-  · simp [elimInr_37, SharpInequalityReduction.logValueImpl, WittVector.teichmuller_coeff_zero]
+  · simp [elimInr_37, SharpInequalityReduction.wittCoeffValues, WittVector.teichmuller_coeff_zero]
 
 private theorem coeffIdentity_4 {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] (x : WittVector p A)
     (k : ℕ) :
@@ -191,7 +191,7 @@ private theorem elimEqCoeff_2 {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {ι 
         (Sum.elim (fun o : Option ι => o.elim u u') fun l => WittVector.teichmuller p (t l))
       (elimInrSubalgebraEnd K m (p ^ m) N₀ e c subalgebraEnd_3) = u.coeff 0 ^ (N₀ + p ^ m * ∑ i, (c i).natAbs) *
         eval₂ (aeval x).toRingHom
-          (SharpInequalityReduction.logValueImpl p u (fun i => u' (e.symm i)) fun i => t (e.symm i)) subalgebraEnd_3 := by
+          (SharpInequalityReduction.wittCoeffValues p u (fun i => u' (e.symm i)) fun i => t (e.symm i)) subalgebraEnd_3 := by
   rw [elimInrSubalgebraEnd, map_mul, map_pow, depEqCoeff, map_sum, eval₂_eq, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [map_mul, elimEqCoeff m e c _ (hSubalgebraEndMembership b) u u' t x h, map_prod]

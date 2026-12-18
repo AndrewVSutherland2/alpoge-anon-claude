@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 
@@ -200,8 +200,8 @@ lemma sumGt_63 (hl : ModelCondition) {n : ℕ} (U : SpaceMvPolynomialIsCoveringM
   have hs := hl.fderivIdentity_2 n Y U hU
   intro O σ hσ
   obtain ⟨hO, -, hValuationLeOneIffIdentity⟩ := hσ
-  intro hOneIdentity_16 hValueNeZero_17
-  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hO hOneIdentity_16 hValueNeZero_17
+  intro hOneIdentity_16 argumentInProof_430
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hO hOneIdentity_16 argumentInProof_430
   have hΔ : ∀ ξ ∈ ball hOneIdentity_16 r, MvPolynomial.eval ξ U.Δ ≠ 0 := fun ξ hξ => by
     have h1 := hU.2.1 _ (hValuationLeOneIffIdentity ξ (hball hξ)).1
     rwa [(hValuationLeOneIffIdentity ξ (hball hξ)).2] at h1
@@ -463,8 +463,8 @@ lemma isAdicCompleteIdeal_3 (hl : ModelCondition) (he : DegreeMvPolynomialCondit
   have hdegImpl : 0 < F.asIdealEqP := by
     rw [← hcard _ (hF.2.1 y0Impl hy0)]
     exact (Set.ncard_pos (hF.2.2.2 _)).2 ⟨y0Impl, hy0, rfl⟩
-  obtain ⟨E, c0, hMvPolynomialEqZero_2⟩ := hl.pointwise 1 Y F (Fin 0) Fin.elim0 hF (fun i => Fin.elim0 i)
-  have hb := hMvPolynomialEqZero_2 0 (Submodule.zero_mem _) u hu
+  obtain ⟨E, c0, argumentInProof_415⟩ := hl.pointwise 1 Y F (Fin 0) Fin.elim0 hF (fun i => Fin.elim0 i)
+  have hb := argumentInProof_415 0 (Submodule.zero_mem _) u hu
   rw [zero_add] at hb
   have hVandermonde_2 : F.MvPolynomialEvalCondition_3 u := maxDetIdentity_2 F u E c0 hu.1 hb
   obtain ⟨P, N, hPNeBot, hPN⟩ := mvPolynomialDistinct_8 hl F hF hdegImpl (fun y => x y f) u hmodImpl hVandermonde_2

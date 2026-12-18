@@ -6,15 +6,15 @@ open Matrix Complex Filter Topology Metric SiegelModularVarieties SiegelModularV
 open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof)
 open MvPolynomial (eval)
 open SiegelModularVarieties.InrInlCondition
-open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs LamTwoExpToSubmoduleData ArtinLSeriesCarrier_2)
+open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs LamTwoExpToSubmoduleData ExistsBoundedNormalizerPoint)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem continuousSubmoduleInProof {G : ℕ} : Continuous (isTranscendenceBasisEqTrdeg : Pt G → submoduleInProof_9 G) := continuous_pi fun p => continuous_id.matrix_elem p.1.1 p.1.2
 
 set_option maxHeartbeats 1000000 in
-theorem shortUniqGenIdentity (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (dbImpl : MapsToCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (ht : KroneckerMapMatrixCondition)
+theorem shortUniqGenIdentity (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (dbImpl : MapsToCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (ht : KroneckerMapMatrixCondition)
     (k4 : SequenceOfBlowupsCondition.IntermediateFieldSubgroupEquiv) (mon : SequenceOfBlowupsCondition.SubmoduleCondition_7) (coreInProof_8 : SequenceOfBlowupsCondition.SubgroupLieSubalgebraCondition) (valuationEqOne_5 : AevalIdentityArithmeticAction) (ch : EqvSymCondition) (prodEqOne : AnalyticOnNhdMapsToCondition_3) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition)
-    (hCardBound_3 : LieCondition) (shortUniq : MvPolynomialSubgroupCondition_44) (withReducibleInProof_7 : MvPolynomialSubgroupCondition_26) (genIdentity : ArtinLSeriesCarrier_2) : MvPolynomialSubgroupEquivCondition_2 := by
+    (hCardBound_3 : LieCondition) (shortUniq : MvPolynomialSubgroupCondition_44) (withReducibleInProof_7 : MvPolynomialSubgroupCondition_26) (genIdentity : ExistsBoundedNormalizerPoint) : MvPolynomialSubgroupEquivCondition_2 := by
   intro g r c₀ d _
   obtain ⟨c₁, shortUniq⟩ := shortUniq
   obtain ⟨c₂, g2⟩ := existsLamBaseVar l1 l2Impl prodEqMul maxLeMaxRightMap modelInProof g r
@@ -85,7 +85,7 @@ theorem shortUniqGenIdentity (l1 : coefficientNormImpl) (l2Impl : TendstoFilterC
   choose α hα realInProof_99 using (comapIffValuation.isIntegralDistinct W (by linarith) _ h₀ r₀).2
   replace realInProof_99 : ∀ j, Bd (Real.exp V₀) (grImpl (arithmeticActionImpl (α j).1 (tj j (σ 0).1))) := fun j =>
     xLePow (realInProof_99 j) (Real.exp_le_exp.2 (by linarith))
-  have m₀ : ∀ j, tj j (σ 0).1 ∈ detEqUniv g r := exactsBaseVarMem comapIffValuation hCardBound_3 h₀
+  have m₀ : ∀ j, tj j (σ 0).1 ∈ upperLeftSiegelDomain g r := exactsBaseVarMem comapIffValuation hCardBound_3 h₀
   have s₀ : ∀ j, up (lam + 1) (tj j (σ 0).1) ∈ pNeEval (g + r) := mF _ h₀ n₀
   have f₀ := fun j => g2 _ (m₀ j) lam _ (α j) (hα j) b2Impl fromBlocksIdentity ((hupImpl _ h₀ n₀).2 j) (realInProof_99 j)
   have hEqvLam : ∀ i j (κ : submoduleAddSubmonoid (g + r)), Eqv (K * K * (K * K)) (up (lam + 1) (tj j (σ 0).1))

@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.PolydiscPointCounting.ContainsSpecialLinear
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 
 set_option autoImplicit false
 namespace PureShimuraBounds.N
@@ -25,6 +25,6 @@ theorem Le.subringLinearMap [h : AnalyticOnNhdBallMapsToKroneckerData F j R a] :
 theorem AbsOfNonnegLeRflCondition.subringLinearMap [h : AnalyticOnNhdBallMapsToKroneckerData F j R x] : AbsOfNonnegLeRflCondition F j R x := h.le
 theorem Le.dNotMemAdjoin (h : Le F j R a) : matrixInProof_2 (valuationBound_10 F j) R a := logBound_23 h
 theorem AbsOfNonnegLeRflCondition.dNotMemAdjoin (h : AbsOfNonnegLeRflCondition F j R x) : matrixInProof_2 (valuationBound_10 F j) R x := ⟨h⟩
-theorem containsSpecialLinear_10 (R : ℕ) : ContainsSpecialLinearImpl (R + 65536) := le_add_self
+theorem containsSpecialLinear_10 (R : ℕ) : IsLarge (R + 65536) := le_add_self
 
 end PureShimuraBounds.N

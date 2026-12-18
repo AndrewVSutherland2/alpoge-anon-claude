@@ -77,7 +77,7 @@ theorem existsComputable_6 (field : ComputableAlgebraicNumbersCondition) {β : �
       (hx ▸ (valid.abelianVarietyIff hValidSmall x).2 (hx ▸ good.2)) small
     exact ⟨y, List.mem_flatMap.2 ⟨_, List.mem_range.2 (Nat.lt_succ_iff.2 good.1), hy⟩, coneInProof_13 A hValidSmall⟩
 
-theorem existsComputable_12 (field : ComputableAlgebraicNumbersCondition) (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.MatrixSiegelCondition_4) (b : ℕ) :
+theorem existsComputable_12 (field : ComputableAlgebraicNumbersCondition) (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.ThetaNullHeightBound) (b : ℕ) :
     ∃ R, Computable R ∧ AlgebraicNumbersNumberFieldCondition_3 R b :=
   have ⟨_, _, h, level⟩ := factorialDivisibility h
   (existsComputable_6 field ((bGt_2 h level b).framesLinearLinearUnit (.const b))).imp

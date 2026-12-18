@@ -25,7 +25,7 @@ theorem submoduleMatrix_125 : TendstoFilterCondition → LieSubmoduleSubmoduleCo
 theorem conjAllMap_3 : TendstoFilterCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → SymplecticGroupSubDepCondition → IsCompactRelBoundCondition → addSubgroupToAffine → C2Impl → fEqFinrank → evalNeEvalEval → derivativeEqSubmodule := htFinrankBound
 theorem conjAllMap : SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → CoreConditionToRCondition → addSubgroupToAffine → MatrixCoreConditionCondition_2 → CardMvPolynomialCondition := fun _ _ => mkHu
 theorem conjAllMap_2 : EtaleCoordinatesIsOpenCondition → TorCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → LieSubmoduleSubmoduleCondition_3 → LieClosureCondition → CountableCondition → addSubgroupToAffine → fEqFinrank → xMemCard → derivativeEqSubmodule → CardMvPolynomialCondition → LieValuationPrimesCondition_2 := conj
-theorem all (o : FaceProveClosedDistanceConstraints) : FaceProveClosedDistanceConstraints :=
+theorem all (o : ComplexStructureInputs) : ComplexStructureInputs :=
   { o with submoduleMatrixMap := submoduleMatrixMap, submoduleMatrixMap_4 := submoduleMatrixMap_4, submoduleMatrixMap_2 := submoduleMatrixMap_2, submoduleMatrix_81 := submoduleMatrix_81, submoduleMatrixMap_3 := submoduleMatrixMap_3, submoduleMatrix_134 := submoduleMatrix_134, submoduleMatrixMap_6 := submoduleMatrixMap_6, submoduleMatrix_114 := submoduleMatrix_114,
            submoduleMatrix_125 := submoduleMatrix_125, conjAllMap_3 := conjAllMap_3, conjAllMap := conjAllMap, conjAllMap_2 := conjAllMap_2 }
 

@@ -9,7 +9,7 @@ def abcStatementTower_8 (n : ℕ) : ℕ := AbcStatement.tower 3 (36 * n + 180)
 
 def abcStatementTower_4 (q t : ℕ) : ℕ := AbcStatement.tower 3 (4 * (1 + 50 * (q + 6) ^ 2 * (t + 2)))
 
-theorem arithmeticInProof_348 : NaturalInequalityAtCondition abcStatementTower_8 := fun n => Arithmetic.leRflNaturalAbcWithCoarseTower n
+theorem arithmeticInProof_348 : NaturalInequalityAtCondition abcStatementTower_8 := fun n => Arithmetic.naturalInequalityAt_tower_three n
 
 theorem arithmeticVariants_26 : ArithmeticCondition_44 abcStatementTower_4 := fun _ t hq =>
   Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition.abcStatementTower_7 hq 1 t

@@ -15,7 +15,7 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 variable {g : Matrix (Fin 2) (Fin 2) K} {𝔟 : SaturatedFamily M}
 
 theorem stepIffAdd {z : M.F} {R : ℕ} {j : Fin (2 * R + 1)} {w : M.W} :
-    w ∈ (𝔟.oneLeValuation g z R j).analyticAtIdentity ↔ ∃ x ∈ (𝔟.supportMemIdeal g (2 * R + 1)).1,
+    w ∈ (𝔟.oneLeValuation g z R j).analyticAtIdentity ↔ ∃ x ∈ (𝔟.truncComap g (2 * R + 1)).1,
       (∀ i : Fin (2 * R + 1), x i ∈ (mulEqDiagonal z (R - i + if i < j then 1 else 0)).analyticAtIdentity) ∧
         w - x j ∈ (mulEqDiagonal z (R - j + 1)).analyticAtIdentity := by
   have e : ∀ i : Fin (2 * R + 1), z.step (R - i + if (i : ℕ) < j then 1 else 0) =
@@ -43,7 +43,7 @@ theorem addIdentity_133 (𝔟 : SaturatedFamily M) (g : Matrix (Fin 2) (Fin 2) K
 
 variable {c : TopIntSmulSubData M}
 
-theorem pairIff {w : M.W} : w ∈ (detLogIff 𝔟 g c).analyticAtIdentity ↔ ∃ x ∈ (𝔟.supportMemIdeal g (2 * c.R + 1)).1,
+theorem pairIff {w : M.W} : w ∈ (detLogIff 𝔟 g c).analyticAtIdentity ↔ ∃ x ∈ (𝔟.truncComap g (2 * c.R + 1)).1,
     (∀ i : Fin (2 * c.R + 1), x i ∈ (mulEqDiagonal c.z (c.R - i)).analyticAtIdentity) ∧ supportMonomial_16 c _ c.R x = w :=
   (leadIff (infLeRightLe _ _)).trans
     ⟨fun ⟨x, hx, e⟩ => ⟨x, hx.1, primeLePow.1 hx.2, e⟩, fun ⟨x, hx, hx', e⟩ => ⟨x, ⟨hx, primeLePow.2 hx'⟩, e⟩⟩

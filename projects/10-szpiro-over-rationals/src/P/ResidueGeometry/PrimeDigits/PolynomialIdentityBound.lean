@@ -15,12 +15,12 @@ open RadialMetricAction ResidueGeometry
 section BlockCopies
 variable {Γ Δ : Type}
 
-private theorem indepGt_16 {Z : MixedSampleSpace → Γ} {arithmeticRoth : ℕ → MixedSampleSpace → Δ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z arithmeticRoth g) (N : ℕ) :
-    Indep (fun ω (l : Fin (N + 1)) => arithmeticRoth l ω) Z := by
+private theorem indepGt_16 {Z : MixedSampleSpace → Γ} {argumentInProof_131 : ℕ → MixedSampleSpace → Δ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z argumentInProof_131 g) (N : ℕ) :
+    Indep (fun ω (l : Fin (N + 1)) => argumentInProof_131 l ω) Z := by
   induction N with
   | zero => exact (DependsOnIndATheory.indepInProof_14 (h.ind 0)).mono (fun _ _ e => funext fun l => by rwa [Fin.val_eq_zero l]) fun _ _ e => e
   | succ N ih =>
-    have last : Indep (arithmeticRoth (N + 1)) (pairVariables (fun ω (l : Fin (N + 1)) => arithmeticRoth l ω) Z) :=
+    have last : Indep (argumentInProof_131 (N + 1)) (pairVariables (fun ω (l : Fin (N + 1)) => argumentInProof_131 l ω) Z) :=
       (h.ind (N + 1)).mono (fun _ _ e => e) fun _ _ e => congrArg Prod.swap e
     refine (last.elimInProof ih).1.mono (fun _ _ e => funext fun l => ?_) fun _ _ e => e
     induction l using Fin.lastCases with
@@ -33,17 +33,17 @@ theorem distLeMulNNRealLe {Z : MixedSampleSpace → Γ} {e : MixedSampleSpace �
     (hx : IsFixedByStabilizer (pairVariables Z e) x) (hN : IsPolarToInvariants a) (ha : IsFixedByStabilizer e a) (hb : IsFixedByStabilizer Z b) (isOpenMemTarget : IsAsymptotic Ξ x (a ⊞₂ b))
     (topInProof : ∀ {Θ : Type} (V : MixedSampleSpace → Θ), Indep V Z →
       ∃ hyInProof_2, L2Filtration.IsOpposite Ξ hyInProof_2 ∧ L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 b ∧ ∀ y, IsFixedByStabilizer V y → L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 y) : radius (projFixedByStabilizer Z x) ≤ radius b := by
-  obtain ⟨arithmeticRoth, g, rfl, hArithmeticRothAddGt⟩ := InjInjectivePadicValNatData.addGt_11 he ind
-  have hKeep := (distLeTendsto hArithmeticRothAddGt hx).2
-  have hMonoIdentity_41 := (distLeTendsto hArithmeticRothAddGt (InjInjectivePadicValNatData.submoduleMatrixGt (ha.mono (DependsOnIndATheory.submoduleInjective_2 Z _)) (hb.mono (DependsOnIndATheory.submoduleInjective Z _)))).2
+  obtain ⟨argumentInProof_131, g, rfl, argumentInProof_225⟩ := InjInjectivePadicValNatData.addGt_11 he ind
+  have hKeep := (distLeTendsto argumentInProof_225 hx).2
+  have hMonoIdentity_41 := (distLeTendsto argumentInProof_225 (InjInjectivePadicValNatData.submoduleMatrixGt (ha.mono (DependsOnIndATheory.submoduleInjective_2 Z _)) (hb.mono (DependsOnIndATheory.submoduleInjective Z _)))).2
   rw [projectionToBaseCongrMatrixEq ind (DependsOnIndATheory.submoduleInjectiveSubmodule Z) hN ha hb, InjInjectivePadicValNatData.vIdentity_5 hb] at hMonoIdentity_41
   have d3 := IsDenseEqvTheory_2.powBoundInProof_89 (Ξ := Ξ) hKeep hMonoIdentity_41 fun N => by
-    obtain ⟨hyInProof_2, submoduleMatrix_218, hKeepTop, keep⟩ := topInProof _ (indepGt_16 hArithmeticRothAddGt N)
+    obtain ⟨hyInProof_2, submoduleMatrix_218, hKeepTop, keep⟩ := topInProof _ (indepGt_16 argumentInProof_225 N)
     refine ⟨Ξ, hyInProof_2, submoduleMatrix_218, fun i hi => ⟨?_, ?_⟩, le_rfl⟩
-    · rw [isometrySmulLipschitzWithEq, hb _ (hArithmeticRothAddGt.keep i)]
+    · rw [isometrySmulLipschitzWithEq, hb _ (argumentInProof_225.keep i)]
       refine (LevelLift.evalIffSmul submoduleMatrix_218).box _ (keep _ ?_) _ hKeepTop
-      exact (hArithmeticRothAddGt.move i ▸ ha.smul (g i)).mono fun _ _ e => congrFun e ⟨i, Nat.lt_succ_of_le hi⟩
-    · rw [IsAsymptotic, ← powerSeriesCoeff_13 _ (hArithmeticRothAddGt.keep i), IsDenseEqvTheory_2.smulCommRootEq]
+      exact (argumentInProof_225.move i ▸ ha.smul (g i)).mono fun _ _ e => congrFun e ⟨i, Nat.lt_succ_of_le hi⟩
+    · rw [IsAsymptotic, ← powerSeriesCoeff_13 _ (argumentInProof_225.keep i), IsDenseEqvTheory_2.smulCommRootEq]
       exact isOpenMemTarget
   exact (pow_le_pow_iff_left₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1
     (le_trans (le_add_of_nonneg_right (sq_nonneg _)) d3)
@@ -90,9 +90,9 @@ theorem lamEqFinrankIdentity (hγ : ∀ i, IsBoundedWeight p (γ i)) (hL : IsUni
     (fun _ _ e => polynomialIdentityZMod_2 (moveVar g L) _ _ (by rw [low, top]; exact congrArg Prod.swap e)) fun _ _ e => e
   obtain ⟨B, hB, off⟩ := hL'.rangeIdentity hIndepEqInd
   obtain ⟨topInProof, -, -, comapBound, hSubmoduleMatrixTop⟩ := matrixSpanRange (D := D) hL' hB
-  have statement_eq_proof_type : truncEntropySum W (j + 1) (moveVar g L) = truncEntropySum W (j + 1) L := by
+  have argumentInProof_159 : truncEntropySum W (j + 1) (moveVar g L) = truncEntropySum W (j + 1) L := by
     rw [← eqvMatrix _ g L hL, submoduleMatrixPolynomialIdentity_2 hL g keep]
-  rw [statement_eq_proof_type] at topInProof comapBound hSubmoduleMatrixTop
+  rw [argumentInProof_159] at topInProof comapBound hSubmoduleMatrixTop
   refine ⟨_, topInProof, ?_, fun y hy => hSubmoduleMatrixTop y (hy.existsMvPolynomialAeval off)⟩
   have up : digitFiltration D j γ (lowDigits p j ∘ moveVar g L) = _ := spanRangeIdentity_5 j.le_succ hγ hL'
   rw [← low, up]

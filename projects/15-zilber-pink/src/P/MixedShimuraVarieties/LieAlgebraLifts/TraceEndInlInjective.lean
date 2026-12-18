@@ -13,7 +13,7 @@ theorem analyticAtGtMvPolynomial_2 {κ E : Type} [NormedAddCommGroup E] [NormedS
   | C a => simp only [eval_C]; exact analyticAt_const
   | add p q a b => simp only [map_add]; exact a.add b
   | mul_X p i a => simp only [map_mul, eval_X]; exact a.mul (h i)
-theorem continuousOnGt_3 (b1Impl : B1Impl) (M : ℕ) (k : elimAddCases g r M) : ContinuousOn (fun T => co M T k) (detEqUniv g r) :=
+theorem continuousOnGt_3 (b1Impl : B1Impl) (M : ℕ) (k : elimAddCases g r M) : ContinuousOn (fun T => co M T k) (upperLeftSiegelDomain g r) :=
   fun T h => (((b1Impl g r).1 T h).2.2.1 _).continuousAt.continuousWithinAt
 theorem algebraicNumbers_5 (k3 : F.subgroupInProof_7) {A κ : Type} [Fintype κ] [TopologicalSpace A] {θ : A → κ → ℂ} {W : Set A}
     (hc : ∀ i, ContinuousOn (fun T => θ T i) W) (ne : ∀ T ∈ W, θ T ≠ 0)
@@ -117,7 +117,7 @@ theorem aMemRange_2 (submoduleInProof_8 : MBImpl) (aevalLeMul : DifferentiableOn
   obtain ⟨w₀, hw₀, gen⟩ := k.conjInProof_30 _ D (Set.range fun Q w => eval (co M (Φ w)) (map F.AlgebraicNumbersImpl.subtype Q)) op
     (comapIffValuation.isConnected ⟨0, z⟩) (Set.countable_range _) (by rintro _ ⟨Q, rfl⟩; exact analyticAtGtPolynomial _)
   have m₀ : Φ w₀ ∈ submoduleSubmodule 𝔥 T := im.le ⟨_, hw₀, rfl⟩
-  have sub : submoduleSubmodule 𝔥 T ⊆ F.detLog (detEqUniv g r) (co M) F.AlgebraicNumbersImpl (Φ w₀) := fun x hx => ⟨hx.1, by
+  have sub : submoduleSubmodule 𝔥 T ⊆ F.detLog (upperLeftSiegelDomain g r) (co M) F.AlgebraicNumbersImpl (Φ w₀) := fun x hx => ⟨hx.1, by
     rintro _ ⟨n, P, -, o, rfl⟩ e
     obtain ⟨Q, rfl⟩ := specIff.1 o
     obtain ⟨w, hw, rfl⟩ := im.ge hx
@@ -204,7 +204,7 @@ theorem aMemRange_2 (submoduleInProof_8 : MBImpl) (aevalLeMul : DifferentiableOn
   rw [Pi.smul_apply, smul_eq_mul, div_mul_comm, show co M y i / co M y c₀ = _ from congrFun e i, div_mul_cancel₀ _ hc]
 
 include G l in
-theorem aMembership_18 : ∃ (𝔭 : Lie (g + r)) (T : Pt (g + r)), IntegralIdentityLogCondition 𝔭 T ∧ submoduleSubmodule 𝔭 T = detEqUniv g r ∧ ∀ A, LowLieCondition A → A ∈ 𝔭 := by
+theorem aMembership_18 : ∃ (𝔭 : Lie (g + r)) (T : Pt (g + r)), IntegralIdentityLogCondition 𝔭 T ∧ submoduleSubmodule 𝔭 T = upperLeftSiegelDomain g r ∧ ∀ A, LowLieCondition A → A ∈ 𝔭 := by
   obtain ⟨𝔭, hp, h⟩ := (l.extInProof_3 g r).2.1
   obtain ⟨τ, hτ⟩ := (G.f.coefficientNormInProof_4 g).2.2.2
   have m := ((l.extInProof_8 g r).2.1 τ hτ 0 0 isSymm_zero).1

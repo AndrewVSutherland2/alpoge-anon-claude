@@ -1,6 +1,6 @@
 import P.AbcRelativeForms.GrowthFunctionSizes.MaxFieldWideLeafData
 import P.AbcPolynomialMethod.PrimitiveElementConstants.Height
-import P.NumberFieldAbc.DenominatorBounds.CutOutInWeight
+import P.NumberFieldAbc.DenominatorBounds.JacobianExchange
 import P.RationalPointApproximation.Ultralimits.DepSubmatrixIdentity
 import P.AbcPolynomialMethod.PrimitiveElementConstants.HVIh
 
@@ -10,11 +10,11 @@ open Arithmetic.V.EffectiveForm
 structure BGtHeightRootFramesData : Prop where
   bGt : MonotoneConditionCondition
   height : IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition
-  root : IntermediateFieldSubmoduleMatrixData LangImpl.NumberFieldPolynomialCondition
+  root : IntermediateFieldSubmoduleMatrixData PairHeightBounds.NumberFieldPolynomialCondition
   kernel : IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10
   inverse : IntermediateFieldSubmoduleMatrixData PolynomialMvPolynomialCondition_3
-  parameters : LangCondition_4
-  factor : LangCondition_5
+  parameters : BoundedAlgebraicRelation
+  factor : FactorHeightBound
   generator : ArithmeticCondition_10
   model : ArithmeticCondition_21
 
@@ -35,7 +35,7 @@ theorem generatorBGt : IsHomogeneousGenCondition_2 a (existsLogCard a 3) :=
 
 theorem arithmeticInProof_32 (lift : EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.CharZeroPointCondition)
     (free : MvPolynomialPolynomialRootClsData.CharZeroIntermediateFieldCondition_8)
-    (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition) : ChainLiftValidData (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a) := fun _ h =>
+    (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition) : HoldsAbove (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a) := fun _ h =>
   s.model lift free covers a _ _ (stepEqTop_2 s.bGt h) (bGtSuccPos s a s.height 2)
       (parametersBGt s a 1)
     (generatorBGt s a) (bGtSuccPos s a s.inverse 2)

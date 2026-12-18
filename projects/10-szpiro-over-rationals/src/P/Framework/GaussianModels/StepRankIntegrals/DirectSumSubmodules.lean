@@ -49,18 +49,18 @@ theorem IsPure.comapSubmodule_2 (h : T.IsPure S) (g : Matrix κ ι ℤ) {B : T.S
     T.IsPure (S ⊓ B.comap g) := by
   refine ⟨T.inf_comap_mem_C g S h.1 B hB.1, inf_le_left.trans h.2.1, fun t ht => ?_⟩
   have le : T.scale t (T.o.pow ι) ≤ (T.scale t (T.o.pow κ)).comap g := by
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff, ← mapMatrixEqUnits t g hSSIdentityMem]
+    rw [← SubmoduleSystem.Sub.comapIff, ← mapMatrixEqUnits t g hSSIdentityMem]
     exact (monotoneInProof t (T.map_mem_C g _ hSSIdentityMem) hSSIdentityMem).2 (monoIdentityLe g le_rfl)
-  rw [comapSubmoduleIdentity_8 t g h.1 hB.1, ← h.2.2 t ht, ← hB.2.2 t ht, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, ← inf_assoc, inf_right_comm S,
+  rw [comapIdentity_8 t g h.1 hB.1, ← h.2.2 t ht, ← hB.2.2 t ht, SubmoduleSystem.Sub.comapIdentity_3, ← inf_assoc, inf_right_comm S,
     inf_eq_left.2 (inf_le_left.trans (inf_le_right.trans le))]
 theorem IsPure.directSumSubmodules (h : T.IsPure S) {B : T.Sub κ} (hB : T.IsPure B) :
     T.IsPure (S.directSum B) ∧ T.localRank (S.directSum B) = T.localRank S + T.localRank B := by
   have e : ∀ t, T.scale t (T.o.pow (ι ⊕ κ)) = (T.scale t (T.o.pow ι)).directSum (T.scale t (T.o.pow κ)) := fun t => by
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity_2, directSumSubmodulesIdentity_7 t hSSIdentityMem hSSIdentityMem]
+    rw [SubmoduleSystem.Sub.directSumIdentity_2, directSumIdentity_7 t hSSIdentityMem hSSIdentityMem]
   refine ⟨⟨T.directSum_mem_C S h.1 B hB.1, ?_, fun t ht => ?_⟩, ?_⟩
-  · rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity_2]
-    exact SubmoduleSystem.Sub.directSumSubmodulesBound h.2.1 hB.2.1
-  · rw [e, SubmoduleSystem.Sub.directSumSubmodulesIdentity_3, h.2.2 t ht, hB.2.2 t ht, directSumSubmodulesIdentity_7 t h.1 hB.1]
+  · rw [SubmoduleSystem.Sub.directSumIdentity_2]
+    exact SubmoduleSystem.Sub.directSumBound h.2.1 hB.2.1
+  · rw [e, SubmoduleSystem.Sub.directSumIdentity_3, h.2.2 t ht, hB.2.2 t ht, directSumIdentity_7 t h.1 hB.1]
   · rw [localRank, e, T.relIdentity_13, ENNReal.toReal_add (relDistinct_2 h.2.1 zero_le_one)
       (relDistinct_2 hB.2.1 zero_le_one), localRank, localRank]
 private theorem IsPure.relEqENNReal_47 (h : T.IsPure S) (h' : T.IsPure S') (le : S' ≤ S) {φ : ℝ} (hφ : 0 ≤ φ) :

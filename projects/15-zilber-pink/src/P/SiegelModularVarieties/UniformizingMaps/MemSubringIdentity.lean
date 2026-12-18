@@ -67,7 +67,7 @@ theorem memSubringIdentity : InlInrInrCondition := by
     exact AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero (f := fun y => ν (subringIdentity c j y))
       (fun y hy => analyticAtGt_3 ν fun p q => b1Impl j p q y hy) hc ha (this.mono fun y k => k j) hw
   refine ⟨?_, mem⟩
-  have zilberPinkConjectureEqToL : ∀ j z, matrixInProof_35 ℂ (subringIdentity c j) a z ∈ Submodule.span ℂ (Set.range fun i => subringIdentity c i a) := fun j z =>
+  have argumentInProof_167 : ∀ j z, matrixInProof_35 ℂ (subringIdentity c j) a z ∈ Submodule.span ℂ (Set.range fun i => subringIdentity c i a) := fun j z =>
     matrixMemL _ (fun p q => (b1Impl j p q a ha).differentiableAt) 0
       (mem_of_superset (ho.mem_nhds ha) fun y hy => by simpa using mem y hy j) z
   have k : ∀ x : Matrix n n ℂ, (∀ j, x * subringIdentity c j a - subringIdentity c j a * x ∈ Submodule.span ℂ (Set.range fun i => subringIdentity c i a)) →
@@ -77,7 +77,7 @@ theorem memSubringIdentity : InlInrInrCondition := by
         (LinearMap.mulLeft ℂ x - LinearMap.mulRight ℂ x) (Submodule.span ℂ (Set.range fun i => subringIdentity c i a)) from
       Submodule.span_le.2 (by rintro _ ⟨j, rfl⟩; exact h j)
   refine fun x hx => k x fun j => ?_
-  have := neg_mem (k (subringIdentity c j a) (fun i => b2Impl a ha j i ▸ sub_mem (zilberPinkConjectureEqToL _ _) (zilberPinkConjectureEqToL _ _)) x hx)
+  have := neg_mem (k (subringIdentity c j a) (fun i => b2Impl a ha j i ▸ sub_mem (argumentInProof_167 _ _) (argumentInProof_167 _ _)) x hx)
   rwa [neg_sub] at this
 
 end OptimalSubvarieties.UniformizingMaps.Q

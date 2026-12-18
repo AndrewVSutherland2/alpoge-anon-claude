@@ -112,18 +112,18 @@ theorem logEqMul (ExpSpanBoundCondition : BothOffVData L t) (N : GenElimConditio
     have := (hpos j0Impl hToNatEqToNatOfNonneg).trans_le (hmax j0Impl)
     rw [h0] at this
     simp at this
-  have differentiableOnEqExp : ∀ j, a j ≠ 0 → Real.log (b.1 (a j : Ω) : ℝ) = -((π b).valuationIdentity (a j) : ℝ) * b.mvPolynomialIdentity N :=
+  have argumentInProof_397 : ∀ j, a j ≠ 0 → Real.log (b.1 (a j : Ω) : ℝ) = -((π b).valuationIdentity (a j) : ℝ) * b.mvPolynomialIdentity N :=
     fun j _ => by
       have := hordImpl b (a j)
       unfold logLeNatAbs at this
       linarith
-  rw [← hi, differentiableOnEqExp i hai]
+  rw [← hi, argumentInProof_397 i hai]
   have hD : supValuationIdentity a h (π b) = -(π b).valuationIdentity (a i) := by
     apply le_antisymm
     · apply mBound_15
       intro j hj
       have h1 := Real.log_le_log (hpos j hj) (hmax j)
-      rw [differentiableOnEqExp j hj, differentiableOnEqExp i hai] at h1
+      rw [argumentInProof_397 j hj, argumentInProof_397 i hai] at h1
       have h2 : -((π b).valuationIdentity (a j) : ℝ) ≤ -((π b).valuationIdentity (a i) : ℝ) := le_of_mul_le_mul_right h1 hu
       exact_mod_cast h2
     · exact valuationIdentityBound_9 a h (π b) hai

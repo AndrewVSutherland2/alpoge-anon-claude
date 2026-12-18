@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.UniformizingMaps.ProductSubmodules
+import P.SiegelModularVarieties.UniformizingMaps.Pi
 import P.MixedShimuraVarieties.MixedLieSubalgebras.Chart
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ConnectedComponentInSubsetReplace
 import P.MixedShimuraVarieties.LieAlgebraLifts.VecMulVecToR
@@ -69,7 +69,7 @@ include h
 theorem toCEqRangeInclusion (t : τ ∈ pNeEval g) : toC (ofRealIdentity τ) = (2 : ℂ) • rangeInclusion ℂ b (comapIdentity (π τ)) := by
   rw [h.ofRealIdentity τ t, ← map_smul, ← map_smul, toC]
   exact (rangeInclusionIdentity_2 ofRealHom _).trans (congrArg _ (funext fun i => by simp [comapIdentity]))
-theorem aevalElim (l1 : SiegelModularVarieties.coefficientNormImpl) (t : τ ∈ pNeEval g) (w : submoduleInProof_3 (π τ) c a) {B : Matrix (SiegelModularVarieties.idealMvPowerSeries_2 g) (Fin g) ℂ} (e : toC (ofRealIdentity τ) * B = c • B)
+theorem aevalElim (l1 : SiegelModularVarieties.ComplexStructureFacts) (t : τ ∈ pNeEval g) (w : submoduleInProof_3 (π τ) c a) {B : Matrix (SiegelModularVarieties.idealMvPowerSeries_2 g) (Fin g) ℂ} (e : toC (ofRealIdentity τ) * B = c • B)
     (c2 : c * c = -1) : rangeInclusion ℂ b a * B = 0 := by
   have j : toC (ofRealIdentity τ) * toC (ofRealIdentity τ) = -1 := by
     have := congrArg ofRealHom.mapMatrix ((l1 g).1 τ t).1
@@ -83,7 +83,7 @@ theorem aevalElim (l1 : SiegelModularVarieties.coefficientNormImpl) (t : τ ∈ 
   rw [← Matrix.mul_assoc, j, Matrix.neg_mul, Matrix.one_mul, smul_smul, ← neg_one_smul ℂ, ← sub_eq_zero, ← sub_smul,
     show -1 - 3 * c * (3 * c) = 8 by linear_combination -9 * c2] at this
   exact (smul_eq_zero.1 this).resolve_left (by norm_num)
-theorem subfieldIff (l1 : SiegelModularVarieties.coefficientNormImpl) (addLePow_2 : SiegelModularVarieties.GrpOverDetCondition) (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (t : τ ∈ pNeEval g) : ∃ Λ : Pt g →ₗ[ℂ] MatrixMvPolynomialCondition D.n ℂ,
+theorem subfieldIff (l1 : SiegelModularVarieties.ComplexStructureFacts) (addLePow_2 : SiegelModularVarieties.GrpOverDetCondition) (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (t : τ ∈ pNeEval g) : ∃ Λ : Pt g →ₗ[ℂ] MatrixMvPolynomialCondition D.n ℂ,
     ∀ τ' ∈ pNeEval g, ∀ Y, τ' * (1 + Y) = τ + grpOver τ * Y → D.co (π τ) (π τ') = Λ Y := by
   obtain ⟨e1, e2, -⟩ := SubdomainZilberPink.submoduleInProof_10.toCEqMatrix t
   have c2 : -I * -I = -1 := by rw [neg_mul_neg, I_mul_I]

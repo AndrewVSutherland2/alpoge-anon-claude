@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 
 noncomputable section
-namespace Arithmetic.PointsImpl.UnivGcdCondition
+namespace Arithmetic.ExplicitTowerBounds.UnivGcdCondition
 open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open AbcStatement (tower)
 
@@ -94,7 +94,7 @@ private theorem mulBoundInProof_354 (hS : NumberFieldLogFinrankCondition) (F : T
 private theorem logBound_559 (hS : NumberFieldLogFinrankCondition) {n c C : ℕ} (hc : n + 1 ≤ c) (hC : 4 * c ≤ C) (F : Type)
     [Field F] [NumberField F] : 2 * Real.log (n + 1) + 2 * sizeMvPolynomial c F ≤ sizeMvPolynomial C F := by
   obtain ⟨hself, hmono, hmul⟩ := mulBoundInProof_354 hS F
-  have differentiableOnEqExp : Real.log (n + 1) ≤ n + 1 :=
+  have argumentInProof_397 : Real.log (n + 1) ≤ n + 1 :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   have h1 : ((n : ℝ) + 1) ≤ c := by exact_mod_cast hc
   have h2 := hself c
@@ -109,4 +109,4 @@ theorem logLeTower (hS : NumberFieldLogFinrankCondition) {g n : ℕ} (hn : n ≤
   logBound_559 hS (Nat.add_le_add_right (hn.trans ((gLePow_4 g).trans (yLeTower 3 _))) 1)
     (towerBoundInProof_9 g) F
 
-end Arithmetic.PointsImpl.UnivGcdCondition
+end Arithmetic.ExplicitTowerBounds.UnivGcdCondition

@@ -308,13 +308,13 @@ private lemma pEqPolynomial (N : Polynomial K) (hN : N ≠ 0) :
     · exact ⟨0, N.coeff 0, N.divX, h0, by rw [pow_zero, one_mul, add_comm, Polynomial.X_mul_divX_add]⟩
 
 lemma mulMemSubmodule_15 (hB : IsHomogeneousEvalCondition_3) (hP : IsHomogeneousIsSmoothFormCondition_2 δ G X) {f : K⸨X⸩} (hf : f ∈ funcGtCardIdentity X)
-    (rEqZero : f ≠ 0) {q : K⸨X⸩} (hq : q ∈ subalgebraInProof_146 X) :
+    (argumentInProof_438 : f ≠ 0) {q : K⸨X⸩} (hq : q ∈ subalgebraInProof_146 X) :
     ∃ q' ∈ subalgebraInProof_146 X, f * q' - q ∈ submoduleInProof_437 X E := by
   obtain ⟨⟨n, F, -, hFMemIntermediateField⟩, -⟩ := isHomogeneousEqAeval_6 hB hP hf
   obtain ⟨L, hqL⟩ := hq
   have hClosedBallMembership : X 0 ≠ 0 := by
     rw [hP.2.2.2.1]; exact HahnSeries.single_ne_zero one_ne_zero
-  have hF0 : aeval X F ≠ 0 := by rw [← hFMemIntermediateField]; exact mul_ne_zero rEqZero (pow_ne_zero _ hClosedBallMembership)
+  have hF0 : aeval X F ≠ 0 := by rw [← hFMemIntermediateField]; exact mul_ne_zero argumentInProof_438 (pow_ne_zero _ hClosedBallMembership)
   obtain ⟨f', hAevalDistinctAlgHom, N, hN, linkInProof_3⟩ := NatDegreeDivXEqNatDegreeTsubOneEqTheory.aevalDistinct_7 hP (AlgHom.mem_range_self _ F) hF0
   obtain ⟨m, c, h, hc, rfl⟩ := pEqPolynomial N hN
   set S := (aeval X : SubfieldWittVectorCondition K →ₐ[K] K⸨X⸩).range

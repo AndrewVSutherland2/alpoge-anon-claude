@@ -59,7 +59,7 @@ theorem haveIOfFinite_2 : IntermediateFieldAdjoinCondition_9 := by
   obtain ⟨C₀, hC₀⟩ := cardLePow_11 ξ hξ hd
   refine ⟨C₀ * (d + 1) ^ d, fun D f hD hf hy => ?_⟩
   set y : Fin d → K := fun i => aeval ξ (f (some i)) / aeval ξ (f none) with cardInProof_146
-  have rEqZero : aeval ξ (f none) ≠ 0 ∨ d = 0 := by
+  have argumentInProof_438 : aeval ξ (f none) ≠ 0 ∨ d = 0 := by
     by_contra! h
     obtain ⟨h1, h2⟩ := h
     exact hy.ne_zero ⟨0, Nat.pos_of_ne_zero h2⟩ (by simp [y, h1])
@@ -82,7 +82,7 @@ theorem haveIOfFinite_2 : IntermediateFieldAdjoinCondition_9 := by
   set A := B + 1
   set F := aeval ξ (f none) ^ (d * A)
   have hF : F ≠ 0 := by
-    rcases rEqZero with h | h
+    rcases argumentInProof_438 with h | h
     · exact pow_ne_zero _ h
     · simp [F, h]
   have hli := (prodGt_66 (A := A) hy hb).map' (LinearMap.mulRight κ F)
@@ -108,7 +108,7 @@ theorem haveIOfFinite_2 : IntermediateFieldAdjoinCondition_9 := by
         _ = B + d * A * D := by rw [add_assoc, ← add_mul, Nat.add_sub_cancel' hsum]
     · simp only [LinearMap.mulRight_apply, map_mul, map_prod, map_pow, F, mul_assoc]
       congr 1
-      rcases rEqZero with h | h
+      rcases argumentInProof_438 with h | h
       · have key : ∏ k, aeval ξ (f (some k)) ^ (α k : ℕ) =
             (∏ k, y k ^ (α k : ℕ)) * aeval ξ (f none) ^ (∑ k, (α k : ℕ)) := by
           rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]

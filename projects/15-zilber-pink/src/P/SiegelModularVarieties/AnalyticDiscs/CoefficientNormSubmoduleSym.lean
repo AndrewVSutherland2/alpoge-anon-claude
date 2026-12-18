@@ -5,7 +5,7 @@ import P.SiegelModularVarieties.AnalyticDiscs.PolynomialCondition
 set_option autoImplicit false
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 
-theorem coefficientNormSubmoduleSym (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition)
+theorem coefficientNormSubmoduleSym (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition)
     (colLeSpan : ContainsSpecialLinearLieCondition_2) (u1 : SequenceOfBlowupsCondition.U1Impl) (j1Impl : SequenceOfBlowupsCondition.LamAlgebraicNumbersCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (coreInProof_10 : SequenceOfBlowupsCondition.MvPolynomialIsConnectedCondition) (powBoundLeTrans : SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition_3)
     (analyticOnNhdInProof_2 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_5) (analyticOnNhdInProof_3 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_4) (k4 : SequenceOfBlowupsCondition.IntermediateFieldSubgroupEquiv) (mon : SequenceOfBlowupsCondition.SubmoduleCondition_7) (coreInProof_8 : SequenceOfBlowupsCondition.SubgroupLieSubalgebraCondition) : IdealMvPolynomialCondition_13 :=
   have h2 := ha2Impl j1Impl j2Impl hValuationSubringGtPowerSeries ha1Impl
@@ -25,7 +25,7 @@ theorem coefficientNormSubmoduleSym (l1 : coefficientNormImpl) (l2Impl : Tendsto
   have t2 := G.leRflJSquared l1 G.mulIdentityOneIdentity
   have t3Impl := G.addBoundCard_2 l1 expLeNorm logLeMul addBound_3 G.mulIdentityOneIdentity t2
   have cg := G.idealIdentityCardMap idealIdentity_2 t2 t3Impl
-  have traceEqZero := G.proveClosedDistanceConstraints_2 l1 l2Impl G.mulIdentityOneIdentity
+  have traceEqZero := G.famClosure_of_complexStructureFacts l1 l2Impl G.mulIdentityOneIdentity
   have maxLeTotalMem := posGramMap (aIdentity mvPolynomialAeval_4 vanishingIdealEqIdeal) cardPolynomialIdentity_2
   have e := G.haMem l1 l2Impl expLeNorm logLeMul dimInProof_3 dimInProof_2 dimInProof_5 mulVecLinArithmeticAction colLeSpan
   have n := AddValuationCondition.propGramCardMap j2Impl logLeMul dimInProof_5 en c t3Impl (diagonalEqZero h2 e1 c algebraMapIdentity_3) (AddValuationCondition.coefficientNormPolynomialCondition l1 en G.mulIdentityOneIdentity AddValuationCondition.polynomialCondition_6)

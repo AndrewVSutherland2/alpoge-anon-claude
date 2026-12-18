@@ -59,8 +59,8 @@ theorem finrankIdentityCard : CardConditionDistConditionCondition_2 := by
     have cardGt : s ≤ 5 := by omega
     clear oneMemPow
     interval_cases d <;> interval_cases s <;> first | omega | (interval_cases n <;> omega)
-  · have valueEqZero_18 : d ≤ 6 := by
-      by_contra valueEqZero_18
+  · have argumentInProof_441 : d ≤ 6 := by
+      by_contra argumentInProof_441
       have := Nat.mul_le_mul_left d (by omega : 6 ≤ d - 1)
       omega
     have n1 : n ≤ 15 := by omega

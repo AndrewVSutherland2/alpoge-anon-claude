@@ -5,7 +5,7 @@ public import P.DiophantineApplications.EffectiveNumberFieldBounds.CorollariesCo
 
 noncomputable section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open Polynomial Module
 
@@ -39,4 +39,4 @@ theorem irreducibleIrreducible : NumberFieldFinrankCondition_223 := by
     (RingEquiv.ofRingHom σ σ rangeConsConsEmpty rangeConsConsEmpty).toRatAlgEquiv, AdjoinRoot.root f, oneLeExpExp, hσ⟩
   rw [pb.finrank, AdjoinRoot.powerBasis_dim, natDegree_X_pow_add_C]
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

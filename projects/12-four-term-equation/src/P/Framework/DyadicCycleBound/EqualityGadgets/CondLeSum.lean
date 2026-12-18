@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.EqualityGadgets.RelativeInequalityAt
+public import P.Framework.DyadicCycleBound.EqualityGadgets.LeveledTensorClass
 
 @[expose] public section
 
@@ -12,8 +12,8 @@ noncomputable section
 attribute [local instance] Val.aevalEqZero_2
 variable {J E H : Type} [Fintype J] [Fintype E] [Fintype H]
 
-lemma mulLeAdd_34 (S : J → Prop) (h i : ℕ) : h * eighthPowerGapRatio (fun j => S j ∧ finrankLeMinpoly S j % h = i) ≤ eighthPowerGapRatio S + h := by
-  have count : #{j | S j ∧ finrankLeMinpoly S j % h = i} ≤ #(range (eighthPowerGapRatio S / h + 1)) := by
+lemma mulLeAdd_34 (S : J → Prop) (h i : ℕ) : h * countSatisfying (fun j => S j ∧ finrankLeMinpoly S j % h = i) ≤ countSatisfying S + h := by
+  have count : #{j | S j ∧ finrankLeMinpoly S j % h = i} ≤ #(range (countSatisfying S / h + 1)) := by
     refine card_le_card_of_injOn (finrankLeMinpoly S · / h) (fun j hj => ?_) fun a ha b hb e => ?_
     · have hS : S j := (mem_filter.1 hj).2.1
       exact mem_range.2 (Nat.lt_succ_of_le (Nat.div_le_div_right (cardLtCardEquivFinLt hS).le))
@@ -23,26 +23,26 @@ lemma mulLeAdd_34 (S : J → Prop) (h i : ℕ) : h * eighthPowerGapRatio (fun j 
   rw [card_range, ← depIdentity_3] at count
   exact (Nat.mul_le_mul_left _ count).trans (Nat.add_le_add_right (Nat.mul_div_le ..) _)
 
-lemma sumIdentity_272 (S : J → Prop) (b : J → H) : eighthPowerGapRatio S = ∑ v, eighthPowerGapRatio fun j => S j ∧ b j = v := by
+lemma sumIdentity_272 (S : J → Prop) (b : J → H) : countSatisfying S = ∑ v, countSatisfying fun j => S j ∧ b j = v := by
   simp only [sumIdentity_17]
   rw [sum_comm]
   exact sum_congr rfl fun j _ => by by_cases S j <;> simp [*]
 
-lemma addIdentity_384 (p : J × Bool → Prop) : eighthPowerGapRatio p = eighthPowerGapRatio (fun j => p (j, true)) + eighthPowerGapRatio fun j => p (j, false) := by
+lemma addIdentity_384 (p : J × Bool → Prop) : countSatisfying p = countSatisfying (fun j => p (j, true)) + countSatisfying fun j => p (j, false) := by
   simp only [sumIdentity_17, Fintype.sum_prod_type_right, Fintype.sum_bool]
 
 private lemma cardBound_201 (a b : J → H) (u : H) (i : ℕ) :
-    card H * eighthPowerGapRatio (fun j => a j = u ∧ finrankLeMinpoly (fun i => a i = a j ∧ b i = b j) j % card H = i) ≤
-      eighthPowerGapRatio (a · = u) + card H * card H := by
+    card H * countSatisfying (fun j => a j = u ∧ finrankLeMinpoly (fun i => a i = a j ∧ b i = b j) j % card H = i) ≤
+      countSatisfying (a · = u) + card H * card H := by
   rw [sumIdentity_272 _ b, sumIdentity_272 (a · = u) b, mul_sum]
-  calc _ ≤ ∑ v, (eighthPowerGapRatio (fun j => a j = u ∧ b j = v) + card H) := by
+  calc _ ≤ ∑ v, (countSatisfying (fun j => a j = u ∧ b j = v) + card H) := by
         refine sum_le_sum fun v _ => (Nat.mul_le_mul_left _ (candLe ?_)).trans (mulLeAdd_34 _ _ i)
         rintro j ⟨⟨rfl, h⟩, rfl⟩
         exact ⟨⟨rfl, rfl⟩, h⟩
     _ = _ := by simp [sum_add_distrib]
 
 lemma cardBound_97 [Nonempty H] (p : J × Bool → H) : ∃ c : J → H, ∀ u w,
-    card H * eighthPowerGapRatio (fun e => p e = u ∧ c e.1 = w) ≤ eighthPowerGapRatio (p · = u) + 2 * (card H * card H) := by
+    card H * countSatisfying (fun e => p e = u ∧ c e.1 = w) ≤ countSatisfying (p · = u) + 2 * (card H * card H) := by
   refine ⟨fun j => (Fintype.equivFin H).symm
     ⟨finrankLeMinpoly (fun i => p (i, true) = p (j, true) ∧ p (i, false) = p (j, false)) j % card H,
       Nat.mod_lt _ Fintype.card_pos⟩, fun u w => ?_⟩
@@ -52,7 +52,7 @@ lemma cardBound_97 [Nonempty H] (p : J × Bool → H) : ∃ c : J → H, ∀ u w
   simp only [addIdentity_384, Equiv.symm_apply_eq, Fin.ext_iff, mul_add]
   omega
 
-lemma cardLeN [AddCommGroup H] {r β : ℕ} {p c : E → H} (h : ∀ u w, eighthPowerGapRatio (fun e => p e = u ∧ c e = w) ≤ r * β) :
+lemma cardLeN [AddCommGroup H] {r β : ℕ} {p c : E → H} (h : ∀ u w, countSatisfying (fun e => p e = u ∧ c e = w) ≤ r * β) :
     ∃ s : E → (Fin r × H) × Fin β, (fun e => (p e, s e)).Injective ∧ ∀ e, p e + (s e).1.2 = c e := by
   let σ : E → Fin r × Fin β := fun e => finProdFinEquiv.symm
     ⟨finrankLeMinpoly (fun i => p i = p e ∧ c i = c e) e, (cardLtCardEquivFinLt ⟨rfl, rfl⟩).trans_le (h ..)⟩
@@ -81,8 +81,8 @@ lemma powBoundInProof_360 {h r β d ld C M t : ℕ} (hC : ld * d ≤ C * β) (hr
         exact (Nat.pow_le_pow_left hr 2).trans add_sq_le
     _ = _ := by ring
 
-lemma condLeSum (a b : J → H) : ∑ u, eighthPowerGapRatio (fun e : J × Bool => cond e.2 a b e.1 = u) ^ 2 ≤
-    2 * (∑ u, eighthPowerGapRatio (a · = u) ^ 2 + ∑ u, eighthPowerGapRatio (b · = u) ^ 2) := by
+lemma condLeSum (a b : J → H) : ∑ u, countSatisfying (fun e : J × Bool => cond e.2 a b e.1 = u) ^ 2 ≤
+    2 * (∑ u, countSatisfying (a · = u) ^ 2 + ∑ u, countSatisfying (b · = u) ^ 2) := by
   rw [← sum_add_distrib, mul_sum]
   refine sum_le_sum fun u _ => ?_
   rw [addIdentity_384]

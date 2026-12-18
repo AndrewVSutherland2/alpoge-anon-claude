@@ -44,7 +44,7 @@ private theorem spanUniv_32 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Ty
     calc (N : ℝ) * (G + 2) ≤ (2 * G) * (2 * G) := by gcongr <;> linarith
       _ = 4 * G ^ 2 := by ring
   have hS1 : 1 ≤ S := by rw [hS]; nlinarith
-  have differentiableOnEqExp : Real.log (2 * S / e₀) ≤ 8 * G ^ 3 := by
+  have argumentInProof_397 : Real.log (2 * S / e₀) ≤ 8 * G ^ 3 := by
     have hq : 2 * S / e₀ = 2 * S * T ^ (c₁ + 3) := by rw [he₀, div_inv_eq_mul]
     rw [hq]
     have h1 := Real.log_le_sub_one_of_pos (show 0 < 2 * S * T ^ (c₁ + 3) by positivity)
@@ -98,10 +98,10 @@ private theorem powGt_89 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     w.IsHomogeneousSubalgebraCondition ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y X) (8 * sc.G ^ 2) (10 ^ 6 * sc.G ^ 6)
       (sc.T ^ (c₁ + 1))⁻¹ := by
   classical
-  have hY : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (X o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
-  have hcoImpl : ∀ α, IsUniformLocal fun o => e.mvPolynomialDvdAeval u (X o) α :=
-    ((iffCardSubmoduleIndep (E := fun α o => e.mvPolynomialDvdAeval u (X o) α)).mp hY).1
-  exact spanUniv_32 (fun α => (J α).Y fun o => e.mvPolynomialDvdAeval u (X o) α) c₁ hT hIndepGt hcard he
+  have hY : IsUniformLocal fun o => e.boxShearEquiv u (X o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
+  have hcoImpl : ∀ α, IsUniformLocal fun o => e.boxShearEquiv u (X o) α :=
+    ((iffCardSubmoduleIndep (E := fun α o => e.boxShearEquiv u (X o) α)).mp hY).1
+  exact spanUniv_32 (fun α => (J α).Y fun o => e.boxShearEquiv u (X o) α) c₁ hT hIndepGt hcard he
     (fun α => (J α).mean _ (hcoImpl α)) (fun α => (J α).approx _ (hcoImpl α))
 
 private theorem cardBound_111 {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ]
@@ -206,7 +206,7 @@ theorem neZeroLeRationalPoint (hS : NeZeroMeasurableConditionCondition) (c₁ : 
       calc Real.log (4 * sc.T * sc.G ^ 3) ≤ Real.log (sc.G ^ 5) := Real.log_le_log (by positivity) h5
         _ = 5 * Real.log sc.G := by rw [Real.log_pow]; norm_num
         _ ≤ 5 * sc.G := by linarith
-    have hAlgebraMapNeZero : 0 ≤ 1 + Real.log (sc.T / (1 / (4 * sc.G ^ 3))) := by
+    have argumentInProof_405 : 0 ≤ 1 + Real.log (sc.T / (1 / (4 * sc.G ^ 3))) := by
       have : 0 ≤ Real.log (sc.T / (1 / (4 * sc.G ^ 3))) := by
         rw [hq]; apply Real.log_nonneg; nlinarith [one_le_pow₀ (n := 3) hG1Impl]
       linarith

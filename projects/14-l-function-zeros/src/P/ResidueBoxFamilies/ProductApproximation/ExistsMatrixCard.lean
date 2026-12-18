@@ -3,8 +3,8 @@ module
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
-public import P.ResidueBoxFamilies.ProductApproximation.CardBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.RangeConditionMonoUpper
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogbNonnegRpowLogbTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogbNonnegRpowLogbTheory
 
 theorem powIdentity_372 {T : ℝ} (hT : 1 ≤ T) :
     (T ^ (1 / 10 ^ 5 : ℝ)) ^ (100000 : ℕ) = T ∧ T ^ (1 / 1000 : ℝ) = (T ^ (1 / 10 ^ 5 : ℝ)) ^ (100 : ℕ) ∧
@@ -39,12 +39,12 @@ theorem powLeLogb {T : ℝ} (hT : 1 ≤ T) :
     T ^ 10 ≤ (2 : ℝ) ^ ⌈10 * Real.logb 2 T⌉₊ ∧ (2 : ℝ) ^ ⌈10 * Real.logb 2 T⌉₊ ≤ 2 * T ^ 10 ∧
       (⌈10 * Real.logb 2 T⌉₊ : ℝ) < 10 * Real.logb 2 T + 1 := by
   have hT0Impl : 0 < T := by linarith
-  have hAlgebraMapNeZero : 0 ≤ 10 * Real.logb 2 T := by
+  have argumentInProof_405 : 0 ≤ 10 * Real.logb 2 T := by
     have := Real.logb_nonneg (b := 2) (by norm_num) hT
     linarith
   set j := ⌈10 * Real.logb 2 T⌉₊ with hj
   have hj1 : 10 * Real.logb 2 T ≤ j := Nat.le_ceil _
-  have hj2 : (j : ℝ) < 10 * Real.logb 2 T + 1 := Nat.ceil_lt_add_one hAlgebraMapNeZero
+  have hj2 : (j : ℝ) < 10 * Real.logb 2 T + 1 := Nat.ceil_lt_add_one argumentInProof_405
   have hpowImpl : (2 : ℝ) ^ (10 * Real.logb 2 T) = T ^ 10 := by
     rw [mul_comm, Real.rpow_mul (by norm_num), Real.rpow_logb (by norm_num) (by norm_num) hT0Impl]
     norm_cast
@@ -57,11 +57,11 @@ theorem powLeLogb {T : ℝ} (hT : 1 ≤ T) :
           Real.rpow_le_rpow_of_exponent_le (by norm_num) hj2.le
       _ = 2 * T ^ 10 := by rw [Real.rpow_add (by norm_num), hpowImpl, Real.rpow_one]; ring
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogbNonnegRpowLogbTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogbNonnegRpowLogbTheory
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 set_option maxHeartbeats 800000 in
 theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 C₀ : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ c : ℕ, ∀ {B x carrierInProof_13 Θ : ℝ}
@@ -86,7 +86,7 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   obtain ⟨cF, hF'⟩ := hF ce (le_trans (le_max_left _ _) hce)
   obtain ⟨cW, hW'⟩ := hW ce (le_trans (le_max_right _ _) hce)
   refine ⟨max cF (max cW cS), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η m h₀ e σ _ _ _ P D R o ε U hx hst epInProof_3 hmn extInProof hU2Impl hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow
+  intro B x carrierInProof_13 Θ w sc h η m h₀ e σ _ _ _ P D R o ε U hx hst epInProof_3 hmn extInProof argumentInProof_197 hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow
     hValueEqZero_24 hValueNonneg_56 hAddBound_20 s
   have hMonoIdentity_20 := hst.mono hx (le_max_left cF (max cW cS)) le_rfl le_rfl
   have hMonoIdentity_53 := hst.mono hx ((le_max_left cW cS).trans (le_max_right cF (max cW cS)))
@@ -162,7 +162,7 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
     calc 100 * t ^ 100 ≤ t * t ^ 100 := mul_le_mul_of_nonneg_right hLeTransIdentity_19 (pow_nonneg ht0Impl 100)
       _ = t ^ 101 := by ring
       _ ≤ t ^ 100000 := pow_le_pow_right₀ ht1Impl (by norm_num)
-  rw [hPowEqPowLePowRight_4] at extInProof hU2Impl
+  rw [hPowEqPowLePowRight_4] at extInProof argumentInProof_197
   obtain ⟨hj1, hj2, hj3Impl⟩ := LogbNonnegRpowLogbTheory.powLeLogb coefficientNormInProof
   set j := ⌈10 * Real.logb 2 sc.T⌉₊ with hJInvEqPow
   have hjn : 2 * (j : ℝ) * h₀ ≤ sc.n := by
@@ -185,10 +185,10 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   have hMulEqLeTrans_9 : 5 * ResidueFamilyEstimates.oneInProof sc 9 ≤ η := le_trans (mul_le_mul_of_nonneg_right hMaxIdentity_53 hRpowNonnegIdentity_2) hAInProof_18
   have hByIdentity_784 : o₁ sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
     unfold o₁ ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hcle : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
-    unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+  have hcle : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
+    unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hValueNonneg_107 : 0 ≤ o₁ sc := by unfold o₁ ResidueFamilyEstimates.oneInProof; positivity
-  have hc0 : 0 ≤ ResidueFamilyEstimates.artinLSeries_4 sc := by unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; positivity
+  have hc0 : 0 ≤ ResidueFamilyEstimates.tRpowNegInv27 sc := by unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; positivity
   have hCardEqBy_111 : (2 : ℝ) ^ h₀ * Fintype.card σ * (e * Real.log 2) ≤ Θ ^ 2 := by
     linarith [mul_le_mul (by linarith : (2 : ℝ) ^ h₀ * Fintype.card σ ≤ Θ) hz (by linarith) hFrameIdentity_4.le]
   have hsq : Real.sqrt ((2 : ℝ) ^ h₀ * Fintype.card σ * (e * Real.log 2)) ≤ Θ := by
@@ -306,11 +306,11 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   refine ⟨e - 2 * j * h₀, Nat.sub_le _ _, by omega, s1, fun δ hδ hA => ?_⟩
   rw [hy]
   have hb1 : (1 : ℝ) ≤ 2 ^ (h₀ + 1) := one_le_pow₀ (by norm_num)
-  exact artinLSeriesAct
+  exact productApprox_mono
     (by linarith [mul_le_mul_of_nonneg_right (by linarith : 30 * (h₀ : ℝ) + 5 ≤ 100 * (h₀ + 1))
                 (by linarith : (0 : ℝ) ≤ Real.log sc.T)])
     (by linarith [mul_le_mul_of_nonneg_right hb1 hRpowNonnegIdentity_2,
                 mul_le_mul_of_nonneg_left (by linarith : 4 * o₁ sc + ResidueFamilyEstimates.oneInProof sc 9 ≤ η) (by positivity : (0 : ℝ) ≤ 2 ^ (h₀ + 1))])
     (hs0 δ hA)
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

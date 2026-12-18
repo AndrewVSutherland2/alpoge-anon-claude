@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -19,4 +19,4 @@ noncomputable def algebraicIndependentIdentity (A : Finset {v : InfinitePlace K 
 noncomputable def expConjIdentity (g : mixedSpace K → ℂ) (b : mixedSpace K) : ℂ :=
   ∫ z, g z * exp (-((2 * Real.pi * conjIdentity K z b : ℝ) : ℂ) * I)
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

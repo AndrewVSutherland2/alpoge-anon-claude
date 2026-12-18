@@ -46,16 +46,16 @@ theorem getDLeEncodable (L : List ℕ) (i : ℕ) : L.getD i 0 ≤ Encodable.enco
     | succ i => exact ((ih i).trans (Nat.right_le_pair _ _)).trans (Nat.le_succ _)
 
 theorem isSaturatedIff {p : ℕ} [Fact p.Prime] (φ : BaseIntNotPairCases) {v v' : ℕ → PadicAlgCl p}
-    (h : ∀ i ≤ φ.encodeBound_2, v i = v' i) : φ.IsSaturatedImpl p v ↔ φ.IsSaturatedImpl p v' := by
+    (h : ∀ i ≤ φ.encodeBound_2, v i = v' i) : φ.Realize p v ↔ φ.Realize p v' := by
   have l := @Nat.left_le_pair
   have r := @Nat.right_le_pair
   induction φ generalizing v v' with
   | eq a b =>
-    simp only [BaseIntNotPairCases.IsSaturatedImpl]
+    simp only [BaseIntNotPairCases.Realize]
     rw [evalIdentity_37 a fun i hi => h i (hi.trans ((l _ _).trans (r _ _))),
       evalIdentity_37 b fun i hi => h i (hi.trans ((r _ _).trans (r _ _)))]
-  | base a => simp only [BaseIntNotPairCases.IsSaturatedImpl]; rw [evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
-  | int a => simp only [BaseIntNotPairCases.IsSaturatedImpl]; rw [evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
+  | base a => simp only [BaseIntNotPairCases.Realize]; rw [evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
+  | int a => simp only [BaseIntNotPairCases.Realize]; rw [evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
   | not φ ih => exact not_congr (ih fun i hi => h i (hi.trans (r _ _)))
   | and φ ψ i1Impl i2Impl =>
     exact and_congr (i1Impl fun i hi => h i (hi.trans ((l _ _).trans (r _ _))))
@@ -66,7 +66,7 @@ theorem isSaturatedIff {p : ℕ} [Fact p.Prime] (φ : BaseIntNotPairCases) {v v'
     | zero => rfl
     | succ i => exact h i ((Nat.le_succ i).trans (hi.trans (r _ _)))
   | supportEqAlgebraMap L φ _ =>
-    simp only [BaseIntNotPairCases.IsSaturatedImpl]
+    simp only [BaseIntNotPairCases.Realize]
     rw [show (fun i => v (L.getD i 0)) = fun i => v' (L.getD i 0) from
       funext fun i => h _ ((getDLeEncodable L i).trans ((l _ _).trans (r _ _)))]
 
@@ -76,7 +76,7 @@ theorem isSaturatedIffGt {Q : primePadicAlgCl_3 A} (h : ComputableEncodeBoundCon
     (hr : Computable fun x : A × ℕ => r x.1 x.2) :
     ComputableEncodeBoundCondition fun a p _ v => Q a p fun i => v (r a i) := by
   obtain ⟨φ, hφ, h⟩ := h
-  have h0 : ComputableEncodeBoundCondition fun a p _ v => (φ a).IsSaturatedImpl p v := ⟨φ, hφ, fun _ _ _ _ => Iff.rfl⟩
+  have h0 : ComputableEncodeBoundCondition fun a p _ v => (φ a).Realize p v := ⟨φ, hφ, fun _ _ _ _ => Iff.rfl⟩
   refine (h0.comp Computable.id (l := fun a => (List.range ((φ a).encodeBound_2 + 1)).map (r a))
     (affineHeightIdeal.map (affineHeightIdeal.computableGtRange (affineHeightIdeal.succImpl hφ)) hr)).computableInProof_5 fun a p _ v => ?_
   rw [h]

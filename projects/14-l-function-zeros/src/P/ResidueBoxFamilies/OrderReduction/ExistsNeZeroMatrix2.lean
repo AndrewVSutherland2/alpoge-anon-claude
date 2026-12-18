@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
 public import P.ResidueBoxFamilies.OrderReduction.NeZeroBound
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmoduleGtFamBox
+public import P.ResidueBoxFamilies.UniformVariables.LeUnderBoxShear
 public import P.ResidueBoxFamilies.OrderReduction.ExistsLamOrderReductionHypotheses
 public import P.ResidueBoxFamilies.OrderReduction.LogLePow
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.ZModGtBox
@@ -51,7 +51,7 @@ theorem existsNeZeroMatrix_6 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
   haveI : Fintype rInProof_4 := Fintype.ofInjective (fun i => e (Sum.inr i)) (e.injective.comp Sum.inr_injective)
   intro Q' _ hQ' hIcoInclusion J'
   rcases isEmpty_or_nonempty σ with valuationCondition_93 | hHahnSeriesDistinct
-  · have h0 := IsEmptyElimIsEmptyTheory.actInProof_11 (w := w) (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+  · have h0 := IsEmptyElimIsEmptyTheory.actInProof_11 (w := w) (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (e.famBox_7 hH.inj wi t R' hH.completionIdentityGt y)
     rw [Fintype.card_eq_zero, Nat.cast_zero, Real.sqrt_zero, mul_zero]
     exact h0
@@ -95,7 +95,7 @@ theorem existsNeZeroMatrix_6 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
     have h4 : (ν v : ℝ) * q (e.lo π) ≤ q (e.up π) := by linarith
     exact_mod_cast h4
   have realInProof_32 : ∀ v, 0 ≤ ν v := fun v => le_trans zero_le_one (hH.nodes v).1
-  have hNodes_3 := fun v => BoxBijectiveTheory.comapSubmoduleGtFamBox hT hLogLePow_14 (realInProof_32 v) (hMulEqBy_33 v) hNodes_10 hLogIdentity_216 J₀ y h0 (e := e)
+  have hNodes_3 := fun v => BoxBijectiveTheory.comapGtFamBox hT hLogLePow_14 (realInProof_32 v) (hMulEqBy_33 v) hNodes_10 hLogIdentity_216 J₀ y h0 (e := e)
   have hcp : GcdCondition ν ((a : ℤ) * wi + 1, (a : ℤ)) :=
     ⟨Int.isCoprime_iff_gcd_eq_one.mp ⟨1, -wi, by ring⟩, fun v hvImpl => hptImpl.2.2 v (by
       have h5 : (a : ℤ) * wi + 1 - ν v * a = 0 := hvImpl

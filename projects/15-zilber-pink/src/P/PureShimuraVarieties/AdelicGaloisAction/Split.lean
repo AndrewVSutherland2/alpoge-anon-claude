@@ -10,7 +10,7 @@ variable {D : Dt} {u u' : ℕ → FlipCondition D.n ℤ} {y : MatrixMvPolynomial
 
 theorem valueEqZero_520 {U : CoeffConstantZeroCondition D.n} {r : MatrixMvPolynomialCondition D.n ℚ} (o : ∀ a ∈ U, lamNeZero_2 D r a = 0) {w : MatrixMvPolynomialCondition D.n ℝ} (hw : w ∈ submoduleInProof_2 U) :
     lamNeZero_2 D (isAdicCompleteIdeal r) w = 0 := by
-  have z := TorCondition.submoduleIdentity_3 (Matrix.toLinearMap₂' ℝ (isKillingDistinct D.L ℝ) (isAdicCompleteIdeal r)) ⊥ (fun a ha => by
+  have z := TorCondition.submoduleIdentity_3 (Matrix.toLinearMap₂' ℝ (killingMatrix D.L ℝ) (isAdicCompleteIdeal r)) ⊥ (fun a ha => by
     rw [Matrix.toLinearMap₂'_apply', TorCondition.mulVecDotProductEq_3, show _ ⬝ᵥ _ = _ from o a ha]; simp) hw
   rwa [Matrix.toLinearMap₂'_apply', Submodule.mem_bot] at z
 
@@ -63,9 +63,9 @@ theorem wittVectorCastAddHom : HscalarModelCondition := by
   rwa [key] at this
 
 theorem split {U : CoeffConstantZeroCondition D.n} (h : D.SubSubmoduleCondition U y) (a : MatrixMvPolynomialCondition D.n ℚ) : ∃ b ∈ U, ∀ x ∈ U, lamNeZero_2 D (a - b) x = 0 := by
-  have e : ∀ z, z ∈ (toBilin' (isKillingDistinct D.L ℚ)).orthogonal U → ∀ x ∈ U, lamNeZero_2 D z x = 0 := fun z hz x hx =>
+  have e : ∀ z, z ∈ (toBilin' (killingMatrix D.L ℚ)).orthogonal U → ∀ x ∈ U, lamNeZero_2 D z x = 0 := fun z hz x hx =>
     (traceIdentityTraceMulCommEq z x).trans ((toBilin'_apply' _ x z).symm.trans (hz x hx))
-  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (isKillingDistinct D.L ℚ)) (W := U) fun x z h => by
+  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (killingMatrix D.L ℚ)) (W := U) fun x z h => by
     rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun z a b => TorCondition.wEqZero h a (e z b))
   obtain ⟨b, hb, z, hz, rfl⟩ := Submodule.mem_sup.1 (c.sup_eq_top.ge (Submodule.mem_top (x := a)))
   exact ⟨b, hb, (add_sub_cancel_left b z).symm ▸ e z hz⟩
@@ -102,11 +102,11 @@ theorem hyCen : ModelSubmoduleCondition_4 := by
   have e1 := rc D C σ y y' u _ _ m ((cenIff_2 hy).1 b2Impl) b3Impl
   rw [show lamNeZero_2 D y' (isAdicCompleteIdeal (a' - s)) = 0 from (traceIdentityTraceMulCommEq _ _).trans (valueEqZero_520 s2 (subDep_2 hy').2.2), Complex.ofReal_zero, mul_zero,
     map_eq_zero, mul_eq_zero_iff_left Complex.I_ne_zero, Complex.ofReal_eq_zero] at e1
-  have l : D.subDep y ≤ D.subDep y ⊓ LinearMap.ker (toBilin' (isKillingDistinct D.L ℚ) b) := sInf_le ⟨fun x hx z hz => by
+  have l : D.subDep y ≤ D.subDep y ⊓ LinearMap.ker (toBilin' (killingMatrix D.L ℚ) b) := sInf_le ⟨fun x hx z hz => by
     rw [cenIff.1 (cm hz.1) x hx.1]; exact zero_mem _, submoduleIdentity_4.ge ⟨(subDep_2 hy).2.2, toRMemSubmodule.2 fun φ => by
       have := congrArg φ ((traceIdentityTraceMulCommEq _ _).trans e1)
       rw [LinearMap.mem_ker, toBilin'_apply', ← map_zero φ, ← this]
-      simp only [dotProduct, mulVec, map_sum, isAdicCompleteIdeal, isKillingDistinct, of_apply, ← Rat.smul_def, ← zsmul_eq_mul, map_smul, map_zsmul,
+      simp only [dotProduct, mulVec, map_sum, isAdicCompleteIdeal, killingMatrix, of_apply, ← Rat.smul_def, ← zsmul_eq_mul, map_smul, map_zsmul,
         Function.comp, smul_eq_mul]⟩⟩
   have e2 : lamNeZero_2 D b a = 0 := (toBilin'_apply' _ b a).symm.trans (l ha).2
   rw [(((prodEqZero D u u' w).1 _ _ b3Impl).2.2.1 _ _ a2).2.2.1] at e2

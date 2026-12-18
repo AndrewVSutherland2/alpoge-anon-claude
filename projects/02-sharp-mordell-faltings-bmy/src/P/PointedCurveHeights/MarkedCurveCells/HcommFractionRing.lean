@@ -10,7 +10,7 @@ open scoped LaurentSeries
 open IsLocalRing
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl RCellsTheory MExistIntegerMultiplesOfFinsetTheory CoeffSingleSameSinglePowTheory InvEqOfMulEqOneLeftCoeffSingleSameTheory
+open PointedCurveNormalForms RCellsTheory MExistIntegerMultiplesOfFinsetTheory CoeffSingleSameSinglePowTheory InvEqOfMulEqOneLeftCoeffSingleSameTheory
 
 private theorem evalIdentityIdentity_4 {R R' : Type} [CommRing R] [CommRing R'] {g n : ℕ} (M : CellData R g n) (ρ : R →+* R')
     (p : CardCarrier n) : (M.map ρ).evalIdentity_2 p = ρ (M.evalIdentity_2 p) := by
@@ -18,7 +18,7 @@ private theorem evalIdentityIdentity_4 {R R' : Type} [CommRing R] [CommRing R'] 
 
 private theorem oneLeFinsupp_2 {g n : ℕ} (hg : 0 < g) {p : CardCarrier n} (hp : p ∈ icc_3 g n) : 1 ≤ p.expBound := by
   rcases p with p | p
-  · rw [icc_3, Finset.inl_mem_disjSum, GenusImpl.icc_3, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hp
+  · rw [icc_3, Finset.inl_mem_disjSum, PointedCurveNormalForms.icc_3, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hp
     exact hp.2.1
   · rw [icc_3, Finset.inr_mem_disjSum, Finset.mem_product, Finset.mem_Icc] at hp
     change (1 : ℤ) ≤ (p.2 : ℤ)

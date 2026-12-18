@@ -19,10 +19,10 @@ theorem computableJumpAck (c : ComputableJumpCondition) (e : ValuationConditionA
     (fibre _ _ (jumpLift e.1 0 1 0)).1 (e.2.2 _ fun _ => le_rfl).all.1
   exact ⟨computableGtPow_3 c e.2.1 6, (Curves.integralInProof_6 _ _ (jumpLift e.1 1 5 0)).1 f⟩
 
-theorem curvesJump_2 {G : ℕ → ℕ} (h : ValuationCondition G) (frames : MvPolynomialCardCondition_7 G G) (fibre : CorollariesGeneratorsCondition) :
+theorem curvesJump_2 {G : ℕ → ℕ} (h : IsGrowthFunction G) (frames : MvPolynomialCardCondition_7 G G) (fibre : CorollariesGeneratorsCondition) :
     Curves.NumberFieldGenusCondition_2 (jump^[7] G) ∧ Curves.NumberFieldGenusCondition (jump^[7] G) := by
-  have j₁ : ClosedConditionDimCondition 1 G (jump^[1] G) := jumpLift h 0 1 0
-  have hJumpEqJumpLift_3 : ClosedConditionDimCondition 5 (jump^[1] G) (jump^[7] G) := jumpLift h 1 5 1
+  have j₁ : JumpLift 1 G (jump^[1] G) := jumpLift h 0 1 0
+  have hJumpEqJumpLift_3 : JumpLift 5 (jump^[1] G) (jump^[7] G) := jumpLift h 1 5 1
   exact (Curves.integralInProof_6 _ _ hJumpEqJumpLift_3).2 ((fibre _ _ j₁).2 frames)
 
 theorem computableCurves_4 (c : ComputableJumpCondition) (e : ValuationConditionJumpAckCondition) (fibre : CorollariesGeneratorsCondition) :

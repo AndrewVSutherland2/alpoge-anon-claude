@@ -45,7 +45,7 @@ theorem sumNeZero_19 (y : Fin 3 → ℤ) (hs : ∑ i, y i = 0) (hy : ∀ i, y i 
     | (refine absurd (Finset.eq_univ_of_forall ?_) hU; intro x; fin_cases x <;> simp_all; done)
 
 theorem sumNeZero_15 (y : Fin 4 → ℤ) (hs : ∑ i, y i = 0) (hy : ∀ i, y i ≠ 0)
-    (h01Impl : y 0 + y 1 ≠ 0) (hAddSubgroupBound : y 0 + y 2 ≠ 0) (hAddNeZero_2 : y 0 + y 3 ≠ 0) :
+    (h01Impl : y 0 + y 1 ≠ 0) (hAddSubgroupBound : y 0 + y 2 ≠ 0) (argumentInProof_400 : y 0 + y 3 ≠ 0) :
     ∀ I : Finset (Fin 4), I.Nonempty → I ≠ Finset.univ → ∑ i ∈ I, y i ≠ 0 := by
   intro I hI hU
   rw [Fin.sum_univ_four] at hs

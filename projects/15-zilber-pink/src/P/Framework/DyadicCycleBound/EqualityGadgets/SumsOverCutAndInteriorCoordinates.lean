@@ -96,7 +96,7 @@ lemma ElimRowCondition.inlGt (h : ElimRowCondition D j s row M ψ) :
     (t := fun y : Fin 4 × Fin 4 ⊕ M → submoduleInProof_6 l =>
       Sum.elim (fun p => y (.inl (condSide row sd p.1, p.2))) fun m => y (.inr m))
     fun i => ?_)).mono (by simp)).congr fun a => hψ _
-  rcases i with p | m <;> exact ElimCondition_6.existsArithmeticAbelianHeights _
+  rcases i with p | m <;> exact ElimCondition_6.proj _
 
 lemma ElimRowCondition.rowInProof_3 (h : GateCondition D j s fun a : Fin 4 × Fin 4 → submoduleInProof_6 l => ψ fun v t => a (v, t))
     (hM : card M = 8) :
@@ -110,7 +110,7 @@ lemma ElimRowCondition.rowInProof_3 (h : GateCondition D j s fun a : Fin 4 × Fi
         rowCoordinates row (fun b t => y (.inl (b, t))) (fun b t => y (.inr (q (b, t)))) p.1 p.2)
         fun i => ?_).mono (by omega)
       rcases i with ⟨v, t⟩
-      fin_cases v <;> cases row <;> exact ElimCondition_6.existsArithmeticAbelianHeights _
+      fin_cases v <;> cases row <;> exact ElimCondition_6.proj _
     · exact (GateCondition.eq _ _).mono (by simp [hM])
   · simp [adjoinEqTop, ← funext_iff]
     exact congrArg ψ (by funext v; fin_cases v <;> cases row <;> rfl)
@@ -148,7 +148,7 @@ lemma rowGt_3 (hB : ∀ v, GateCondition D j s (B v)) (fractionRingAlgebraMap : 
         else fun q => (fractionRingAlgebraMap (some (b == sd, q))).elim 0 fun m => y (.inl (.inr m)))
     fun i => ?_)).mono (by simp)).congr fun a => rfl
   rcases i with _ | (t | ⟨_ | _, q⟩) <;> cases row <;>
-    first | exact ElimCondition_6.existsArithmeticAbelianHeights _ | exact ElimCondition_6.opt _ _
+    first | exact ElimCondition_6.proj _ | exact ElimCondition_6.opt _ _
 
 omit [Val] in
 lemma valueEqZero_653 {aevalIff_3 : Fin 5 → Prop}

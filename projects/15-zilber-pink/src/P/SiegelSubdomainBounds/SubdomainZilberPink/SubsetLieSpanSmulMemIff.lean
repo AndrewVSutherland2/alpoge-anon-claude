@@ -6,11 +6,11 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.B.LinearCombinationApplySingleCastTheory
 open Matrix Finset SymplecticEmbeddingZilberPink SymplecticEmbeddingZilberPink.B SymplecticEmbeddingZilberPink.FiniteIndexOfFiniteQuotientZeroTheory
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 DerivationConstLinOrdCases existsSurjectiveMapRingHom pNeEval toR derivationInProof IntegralIdentityLogCondition coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleCondition LieSubmoduleSubmoduleCondition_3 SymplecticGroupSubDepCondition SubSubmoduleCondition CoreCondition MatrixSubmoduleCondition eNNRealIdentity MatrixIsSymmHermiteHermiteData)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 DerivationConstLinOrdCases existsSurjectiveMapRingHom pNeEval toR derivationInProof IntegralIdentityLogCondition ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleCondition LieSubmoduleSubmoduleCondition_3 SymplecticGroupSubDepCondition SubSubmoduleCondition CoreCondition MatrixSubmoduleCondition eNNRealIdentity MatrixIsSymmHermiteHermiteData)
 open SubdomainZilberPink (matrixInProof_2 matrixInProof_65)
 open SubdomainZilberPink.LieCoreConditionCondition (mulMemAdd_4 eqOrNeRoot coreCondition_12 coreCondition_10)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le polynomialIdentity_2 up cardLeMinpoly)
-open PureShimura (LieLattice pts expSym)
+open SiegelOptimalBounds (IsLarge E Le polynomialIdentity_2 up cardLeMinpoly)
+open PureShimura (LieLattice periodPoints expSym)
 open scoped Nat
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m N B M : ℕ}
@@ -24,7 +24,7 @@ theorem valuationEqAeval {ι : Type} {f : ι → ℚ} (h : ∀ i, matrixInProof_
   rw [Int.abs_eq_natAbs, Int.natAbs_mul, Int.natAbs_natCast]
   exact Nat.cast_le.2 (Nat.mul_le_mul (Nat.le_of_dvd B.factorial_pos ⟨_, (hs i).trans (mul_comm _ _)⟩) (h i).1)
 
-theorem den (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (liftExistsNatGe : SiegelModularVarieties.MumfordTateBounds.ContainsSpecialLinearLieCondition_3) : IsAlgClosedMvPolynomialCondition_2 := fun D g m c R ⟨b, _⟩ ⟨matrixGeneralLinearGroup_2, _, h1, h2⟩ => by
+theorem den (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (liftExistsNatGe : SiegelModularVarieties.MumfordTateBounds.ContainsSpecialLinearLieCondition_3) : IsAlgClosedMvPolynomialCondition_2 := fun D g m c R ⟨b, _⟩ ⟨matrixGeneralLinearGroup_2, _, h1, h2⟩ => by
   obtain ⟨κ, k1Impl, k2Impl⟩ := liftExistsNatGe g 1 one_pos R b matrixGeneralLinearGroup_2 (by rw [inv_one]; exact Nat.one_le_cast.2 (le_trans (by norm_num) b))
   obtain ⟨N, n1, n2Impl⟩ := (k2Impl c.prodMemF c.τ₀ ((dimInProof_5 g _).2.1 _ (subIff_2 logLeMul (memMatrixMembership c l1))).1).2 (R ! * R : ℕ) (Nat.cast_nonneg _) fun A a => by
     have s : ∀ Y ∈ c.prodMemF, (∀ i j, matrixInProof_38 R (Y i j)) → Y ∈ Submodule.span ℚ {x | x ∈ (c.prodMemF : Set (matrixSymplecticGroup g ℚ)) ∧ ∃ z : matrixSymplecticGroup g ℤ, x = ThetaFunctions.isAlgebraicIff z ∧
@@ -38,7 +38,7 @@ theorem den (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsConditi
       (sum_mem fun i _ => Submodule.smul_mem _ _ (s (c.z i) (LieSubalgebra.subset_lieSpan (.inr ⟨i, rfl⟩)) (h2 i)))
   have r := SiegelOptimalBounds.rBound 13 R
   refine ⟨N, (show N ≤ (R ! * R + 2) ^ κ by exact_mod_cast n2Impl).trans (up (polynomialIdentity_2 (k := 13) b ?_)), n1⟩
-  repeat' first | exact Le.subInProof_2 r | exact Le.subInProof_2 k1Impl | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial
+  repeat' first | exact Le.subInProof_2 r | exact Le.subInProof_2 k1Impl | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial
 
 def diagonalFMembership (𝔨 : Lie g) (N B : ℕ) : Prop := ∃ v : DerivationConstLinOrdCases g ℤ, (∀ a b, |v a b| ≤ B) ∧ ∀ A, derivationInProof (eNNRealIdentity v A) ∈ 𝔨 ∧ (derivationInProof A ∈ 𝔨 → eNNRealIdentity v A = (N : ℤ) • A)
 theorem logBound_4 (s : ℤ) (A : matrixSymplecticGroup g ℤ) : derivationInProof (s • A) = (s : ℚ) • derivationInProof A := Matrix.ext fun _ _ => Int.cast_mul _ _
@@ -107,7 +107,7 @@ theorem matrixInProof_583 (l2Impl : TendstoFilterCondition) (addBound_3 : LieSub
   refine (Matrix.map_mul (f := Rat.castHom ℝ)).symm.trans (Eq.trans ?_ (Matrix.map_mul (f := Rat.castHom ℝ)))
   rw [mul_assoc, eqOrNeRoot, mul_one]
 
-theorem existsMatrixExpSym_2 (expLeNorm : SubmoduleFinrankCondition) (lin : CardCondition_2) {L : LieLattice n} {J₀ : Fin n → ℝ} {c : UniformlyEncardCondition L J₀ g m} (h₀ : J₀ ∈ pts L) {R : ℕ} (b : ContainsSpecialLinearImpl R)
+theorem existsMatrixExpSym_2 (expLeNorm : SubmoduleFinrankCondition) (lin : CardCondition_2) {L : LieLattice n} {J₀ : Fin n → ℝ} {c : UniformlyEncardCondition L J₀ g m} (h₀ : J₀ ∈ periodPoints L) {R : ℕ} (b : IsLarge R)
     (s1 : (g + g) * (g + g) ≤ R) (s2 : n + m ≤ R) (h1 : ∀ i a b, matrixInProof_38 R (c.ρ i a b)) (h2 : ∀ i a b, matrixInProof_38 R (c.z i a b)) {a : submoduleAddSubmonoid g}
     (z : a ∈ subgroupInProof_19 c.prodMemF) (h : CoreCondition (3 * ((E 1 R)! * R !)) a.1 1) :
     ∃ X : Matrix (Fin n) (Fin n) ℤ, expSym 3 X 1 ∧ subalgebraInProof_9 c a (X.map (Int.cast : ℤ → ℝ)) := by
@@ -166,11 +166,11 @@ theorem existsMatrixExpSym_2 (expLeNorm : SubmoduleFinrankCondition) (lin : Card
 theorem valuationLePow {T w x y : ℕ} (u1 : y ≤ T) (primrecGtUnpair : x ≤ T) (wittVector : w ≤ T) (u4 : g ≤ T) (hNLeT_2 : N ≤ T) :
     Le 99 T (((g + g) * (g + g) * (w * N ^ 2 * (w * N ^ 2)) + N * (w * N ^ 2) + 1) * (3 * (x ! * y !))) :=
   have a : Le 3 T (g + g) := (Le.subInProof_2 u4).add (.subInProof_2 u4)
-  have b : Le 3 T (w * N ^ 2) := (Le.subInProof_2 wittVector).mul (Le.pow (j := 0) (.subInProof_2 hNLeT_2) .ackBound)
+  have b : Le 3 T (w * N ^ 2) := (Le.subInProof_2 wittVector).mul (Le.pow (j := 0) (.subInProof_2 hNLeT_2) .of_le_65536)
   have c : Le 5 T (N * (w * N ^ 2)) := (Le.subInProof_2 hNLeT_2).mul b.mono
-  have d : Le 7 T (3 * (x ! * y !)) := Le.mul .ackBound ((Le.primrecGtFactorial (j := 3) (.subInProof_2 primrecGtUnpair)).mul (Le.primrecGtFactorial (j := 3) (.subInProof_2 u1)))
-  (((((a.mul a).mul (b.mul b)).add c).add .ackBound).mul d).mono
-theorem totalDegreeEqAeval_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) : CardConditionSubmonoidEndCondition_3 := by
+  have d : Le 7 T (3 * (x ! * y !)) := Le.mul .of_le_65536 ((Le.factorial (j := 3) (.subInProof_2 primrecGtUnpair)).mul (Le.factorial (j := 3) (.subInProof_2 u1)))
+  (((((a.mul a).mul (b.mul b)).add c).add .of_le_65536).mul d).mono
+theorem totalDegreeEqAeval_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) : CardConditionSubmonoidEndCondition_3 := by
   rintro lin totalDegreeIffEval leCiSupBddAboveRangeLe D g m c R finrankEqProd sz ⟨t, t0, t1, red⟩ τ natDegreeEqQ
   obtain ⟨N, n1, n2Impl⟩ := totalDegreeIffEval D g m c R finrankEqProd sz
   obtain ⟨b, ⟨nR, -⟩, -⟩ := finrankEqProd

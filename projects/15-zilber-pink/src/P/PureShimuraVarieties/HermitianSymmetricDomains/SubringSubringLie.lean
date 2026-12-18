@@ -5,7 +5,7 @@ import P.SiegelModularVarieties.EtaleCoordinates.AllData
 import P.PureShimuraVarieties.HermitianSymmetricDomains.PullIffSubring
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.MatrixMulContinuousConst
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.SurjectiveOfInjectiveSubMulVec
 import P.PureShimuraVarieties.HermitianSymmetricDomains.OfRealAmToLinearMap
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.SumIteMulVecSum
@@ -37,7 +37,7 @@ import P.PureShimuraVarieties.HermitianSymmetricDomains.InjMatrix
 import P.SiegelSubdomainBounds.SiegelReductionTheory.HcMin2
 import P.PureShimuraVarieties.HermitianSymmetricDomains.MulBoundCardGt
 import P.SiegelModularVarieties.PureShimuraAssembly.Shift
-import P.PureShimuraVarieties.HermitianSymmetricDomains.Count
+import P.PureShimuraVarieties.HermitianSymmetricDomains.SumDivPowLeOfCardLe
 import P.PureShimuraVarieties.HermitianSymmetricDomains.Subring
 import P.SiegelModularVarieties.PureShimuraAssembly.PowEqRange
 import P.InvariantKernelsAndNorms.WeightFiltrations.SubmoduleSubmoduleSubMembership
@@ -63,7 +63,7 @@ theorem submoduleMatrixHselfUnfold_2 : SiegelModularVarieties.F.ModelClosedCondi
   SiegelModularVarieties.F.ofFunInProof
 theorem submoduleMatrixHselfUnfold : SiegelModularVarieties.F.ModelClosedConditionCondition :=
   SiegelModularVarieties.F.submoduleMatrix_49 submoduleMatrix_34 submoduleMatrixHselfUnfold_2
-theorem canonicalHeights_7 : PureShimura.F.CanonicalHeightsImpl :=
+theorem canonicalHeights_7 : PureShimura.F.MemCongruenceSubgroupIff :=
   PureShimura.L.canonicalHeights
 theorem lieInProof_11 : PureShimura.Lie.PtsBijOnCondition :=
   PureShimura.L.lieInProof_3
@@ -84,7 +84,7 @@ theorem lieTheor : PureShimura.N.EqvSymCondition :=
 theorem lieLieTheor_2 : PureShimura.F.LieSubmoduleSubmoduleCondition :=
   PureShimura.L.antisymmPowBound lieInProof_11 lieInProof_10 lieTheor
 theorem schemeSettingSubmoduleMatrix : SiegelModularVarieties.SubmoduleMatrixSpanBoundCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.subgroupSubDep
+  SiegelModularVarieties.ThetaCharacteristicMaps.subgroupSubDep
 theorem submoduleMatrixIdealCondition_4 : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 :=
   SiegelModularVarieties.withTopZeroAdd
 theorem submoduleMatrixIdealCondition : SiegelModularVarieties.IdealMvPolynomialCondition_4 :=
@@ -138,7 +138,7 @@ theorem subringSubmodule : PureShimura.AutomorphicForms.submoduleInProof_10 :=
 theorem subringInProof_133 : PureShimura.AutomorphicForms.CanonicalHeightsSubmoduleCondition :=
   PureShimura.AutomorphicForms.Y.redSubring
 theorem schemeSettingHcHbase : SiegelModularVarieties.SubmoduleIsHomogeneousCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.minLeLeft
+  SiegelModularVarieties.ThetaCharacteristicMaps.minLeLeft
 theorem schemeSettingCoefficientNorm : SiegelModularVarieties.TendstoFilterCondition :=
   SiegelModularVarieties.zmultiplesInProof
 theorem mvPolynomialHcMin : SiegelModularVarieties.NumberFieldIndepConditionCondition :=

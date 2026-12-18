@@ -111,10 +111,10 @@ theorem submoduleSubfieldSubgroupZMod : PrimeSubgroupZModCondition_2 := by
   intro p _ m g v i hv0Impl _ algebraMapInProof_147 hvImpl
   refine ⟨valueEqZero_385 g v 0 fun l hl => ?_, dFunLikeCongrFun g hvImpl,
     valueEqZero_385 g v i, fun c => ?_⟩
-  · have hAlgebraMapNeZero : l ≠ 0 := by
+  · have argumentInProof_405 : l ≠ 0 := by
       rintro rfl
       exact hl hv0Impl
-    have hmem : basisVec l ∈ PrimePowerModules.hyp (1 : stableGLModPow p m) 0 := Submodule.subset_span ⟨l, hAlgebraMapNeZero, rfl⟩
+    have hmem : basisVec l ∈ PrimePowerModules.hyp (1 : stableGLModPow p m) 0 := Submodule.subset_span ⟨l, argumentInProof_405, rfl⟩
     refine valueEqZero_338 ?_
     rw [← algebraMapInProof_147]
     exact Submodule.mem_map_of_mem hmem
@@ -209,11 +209,11 @@ namespace PrimeNeZeroCondition_21
 
 open ArithmeticAllDegreesFormCondition_15
 
-theorem subfieldGe {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} (h : subgroupEquiv) {x y : W.M.F} {c : ℝ}
-    (hn : CondSuccCondition x y c) : CondSuccCondition (h • x) (h • y) c :=
+theorem subfieldGe {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} (h : mixedRenamingGroup) {x y : W.M.F} {c : ℝ}
+    (hn : ShiftClose x y c) : ShiftClose (h • x) (h • y) c :=
   (isHomogeneousIff (W.rank_act h)).2 hn
 
-theorem submoduleSubfield_27 {p : ℕ} [Fact p.Prime] {m : ℕ} {ι : ℕ ↪ ℕ} {h : subgroupEquiv} {g : stableGLModPow p m} {i k c : ℕ}
+theorem submoduleSubfield_27 {p : ℕ} [Fact p.Prime] {m : ℕ} {ι : ℕ ↪ ℕ} {h : mixedRenamingGroup} {g : stableGLModPow p m} {i k c : ℕ}
     {w : IsUnitRealZMODConditionCarrier p}
     (hw0 : w 0 = 0) (hwi : w i = 0) (hk : w k ≠ 0) (hH : valuationStrictBound g (hyp 1 0) = hyp 1 0)
     (hgi : g.1 (basisVec k) i = 0)
@@ -238,10 +238,10 @@ end PrimeNeZeroCondition_21
 
 open PrimeNeZeroCondition_21 ArithmeticAllDegreesFormCondition_15 in
 theorem limLam_2 : PrimeNeZeroCondition_21 := by
-  intro lim uniformMordellCountSharpEqRoot linkInProof_5 hz linkInProof_6 p _ _ W _ D S U lam m hU hI ok ι Ω κ X φ hφ link O h g s i w hs hi0Impl
+  intro lim argumentInProof_166 linkInProof_5 hz linkInProof_6 p _ _ W _ D S U lam m hU hI ok ι Ω κ X φ hφ link O h g s i w hs hi0Impl
       hw0 hwi hg0 hH
     algebraMapInProof_147 hvar hfix
-  obtain ⟨u, hu, huw⟩ := uniformMordellCountSharpEqRoot p m w
+  obtain ⟨u, hu, huw⟩ := argumentInProof_166 p m w
   have encodeBound : ∀ l ∈ u, l.1 0 = 0 ∧ l.1 i = 0 ∧ g.1 l.1 0 = 0 ∧ g.1 l.1 i = 0 ∧
       moveVar h (isHomogeneousIdentity ι l.1) = isHomogeneousIdentity ι (g.1 l.1) := fun l hl => by
     obtain ⟨k, hk, c, hc⟩ := hu l hl
@@ -305,7 +305,7 @@ private theorem prodIdentityStep {I : Finset MixedAlphabetIndex} {x x' : W.M.F} 
   ring
 
 private theorem submoduleSize_5 {I : Finset MixedAlphabetIndex} {x x' : W.M.F} (h : L2Filtration.IsOpposite x x') (hx : RenamingDisjointCondition I x)
-    (hx' : RenamingDisjointCondition I x') {S : W.M.Sub Unit} (hS : StepIntegrableCondition_2 W I S) : L2Filtration.PairingsCancelAt x x' S := by
+    (hx' : RenamingDisjointCondition I x') {S : W.M.Sub Unit} (hS : MemDisjointStepClosure W I S) : L2Filtration.PairingsCancelAt x x' S := by
   have shift : ∀ {U : W.M.Sub Unit},
       L2Filtration.PairingsCancelAt x x' U ↔ L2Filtration.PairingsCancelAt (x.shift (-x.firstMoment)) (x'.shift (-(-x.firstMoment))) U :=
           fun {U} => by
@@ -324,7 +324,7 @@ theorem lamInlInr : PrimeNeZeroCondition_18 := by
   refine hy W.M φ hφ n fun N hN => ?_
   rw [hζ N hN.inlInr_11]
   obtain ⟨d, on⟩ := S.existsElimInrLam ok hN
-  exact fun t => PrimeNeZeroCondition_18.submoduleSize_5 n.topInProof up totalDegreeIffEval (on.existsMvPolynomialAeval disjointElimBind t)
+  exact fun t => PrimeNeZeroCondition_18.submoduleSize_5 n.isOpposite up totalDegreeIffEval (on.existsMvPolynomialAeval disjointElimBind t)
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition
 
@@ -340,8 +340,8 @@ open ArithmeticProofFramework.ResidueGeometry (ResidueGaussianGeometry)
 theorem topInProof_14 : PrimeNeZeroCondition_29 := by
   intro p _ _ W h
   refine ⟨fun x y => GaussianGeometry.subgroupEquivNatAbsEq_2 _ h x y, fun n x hu hd hx => ?_⟩
-  have comapBoundZeroLeOneLe := FiniteMassSubmoduleSystem.coneInProof_4 _ (W.rank_act h Unit) n.topInProof hx
-  change L2Filtration.PairingsCancelOnSteps (h • n.up) (h • n.totalDegreeIffEval) (h • x) at comapBoundZeroLeOneLe
+  have comapBoundZeroLeOneLe := FiniteMassSubmoduleSystem.coneInProof_4 _ (W.rank_act h Unit) n.isOpposite hx
+  change L2Filtration.PairingsCancelOnSteps (h • n.up) (h • n.down) (h • x) at comapBoundZeroLeOneLe
   rwa [hu, hd] at comapBoundZeroLeOneLe
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition
@@ -355,7 +355,7 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 namespace PrimeNeZeroCondition_27
 
-theorem xEqY_2 {L : Type} [CompleteRankLattice L] {x y : L2Filtration L} (h : CondSuccCondition x y 0) : x = y := by
+theorem xEqY_2 {L : Type} [CompleteRankLattice L] {x y : L2Filtration L} (h : ShiftClose x y 0) : x = y := by
   ext a
   have h₁ := h.1 a
   have h₂ := h.2 a
@@ -375,22 +375,22 @@ theorem lamComapBound : PrimeNeZeroCondition_27 := by
       (S.G (gam U) (m + 1) j (isHomogeneousIdentity ι (basisVec i : VectorModPow p m))) := by
     intro j hj
     have := ((S.eqvReflSubmoduleMatrix ok.pf hj).eqv.aevalEqU (submoduleZModSubmoduleSubfield (ι := ι) (l := i))).on elimBindSubmoduleSubfield.ge
-    simpa [ResidueGeometry.FamElimInrDepNilData.subringInProof_3, ResidueGeometry.FamElimInrDepNilData.cardLeMul] using this
+    simpa [ResidueGeometry.RenamedBlock.subringInProof_3, ResidueGeometry.RenamedBlock.ofFinset] using this
   have top : S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec i : VectorModPow p m)) =
       S.G (gam U) (m + 1) (m + 1) (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) :=
     (congrArg _ (addEqSpan _).symm).trans (line _ le_rfl)
   rw [top, line k hk] at h
-  let n₁ : MatrixZModCondition W.M := ⟨_, o₁, hValueEqZero_2⟩
-  let n₂ : MatrixZModCondition W.M := ⟨_, o₂, stepInProof_3⟩
+  let n₁ : OppositeFiltrationPair W.M := ⟨_, o₁, hValueEqZero_2⟩
+  let n₂ : OppositeFiltrationPair W.M := ⟨_, o₂, stepInProof_3⟩
   obtain ⟨x₁, y₁⟩ := comapBound n₁ (hEqvReflIdentity _ le_rfl) hBoxIdentity
   obtain ⟨x₂, y₂⟩ := comapBound n₂ (hEqvReflIdentity _ hk) hLamIdentity_9
-  have base : CondSuccCondition (x ⊞₂ S.G (gam U) (m + 1) k (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) ⊞₂ S.G (gam U) (m + 1) (m + 1)
+  have base : ShiftClose (x ⊞₂ S.G (gam U) (m + 1) k (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) ⊞₂ S.G (gam U) (m + 1) (m + 1)
       (isHomogeneousIdentity ι (basisVec i)))
       (y ⊞₂ S.G (gam U) (m + 1) k (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) ⊞₂ S.G (gam U) (m + 1) (m + 1)
           (isHomogeneousIdentity ι (basisVec i))) 0 := by
     rw [h]
-    exact CondSuccCondition.reflImpl _ le_rfl
-  have liftBound := CondSuccCondition.equivEqZero hValueEqZero_2 (hValueEqZero_2.stepInProof x₁ (hLeRefl k hk))
+    exact ShiftClose.reflImpl _ le_rfl
+  have liftBound := ShiftClose.equivEqZero hValueEqZero_2 (hValueEqZero_2.stepInProof x₁ (hLeRefl k hk))
       (hValueEqZero_2.stepInProof y₁ (hLeRefl k hk)) base
   exact PrimeNeZeroCondition_27.xEqY_2 (liftBound.equivEqZero stepInProof_3 x₂ y₂)
 

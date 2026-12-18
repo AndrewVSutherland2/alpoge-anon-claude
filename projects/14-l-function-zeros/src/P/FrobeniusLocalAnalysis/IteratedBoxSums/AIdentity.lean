@@ -29,8 +29,8 @@ theorem leRflExpIdentityGt_3 {E : LocalResolutionData L} (F : E.LocalLogConditio
       ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) × (Fin F.S.r → expIdentity E.w.D F.S.ForAllDataFrameCondition) ≃
       ((j : Fin F.S.r) → expIdentity E.w.D (F.S.N j) × expIdentity E.w.D F.S.ForAllDataFrameCondition) ×
         ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) :=
-    { toFun := fun p => (fun j => (p.1 j - LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j), p.2.2 j), p.2.1)
-      invFun := fun q => (fun j => (q.1 j).1 + LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1 j).2, q.2,
+    { toFun := fun p => (fun j => (p.1 j - ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j), p.2.2 j), p.2.1)
+      invFun := fun q => (fun j => (q.1 j).1 + ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1 j).2, q.2,
         fun j => (q.1 j).2)
       left_inv := fun p => by
         obtain ⟨a, b, c⟩ := p
@@ -44,7 +44,7 @@ theorem leRflExpIdentityGt_3 {E : LocalResolutionData L} (F : E.LocalLogConditio
     ExportDependsOnTheory.submoduleIndep h e
   exact IsUniformLocal.computableGt h2
 
-theorem aIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem aIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     -(E.Z ^ k)⁻¹ ≤ conePairing (u₀ F) (hasStrictFDerivAtInProof F) := by
   intro k
   obtain ⟨c₀, hc₀⟩ := ArtinLSeries.LocalResolutionData.OfPredFalseMeasureRealEmptyTheory.MeasurableSetNNRealTheory.powBoundInProof_97 (L := L) (k + 2)

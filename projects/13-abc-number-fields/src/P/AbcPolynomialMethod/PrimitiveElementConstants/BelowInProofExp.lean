@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.TowerConstants.Below
 namespace Arithmetic.E
 open modularFormCard AbcStatement
 
-namespace LamIdentityAbcStatementCondition
+namespace ConstantTowerBounds
 
 variable {h y c c' a b : ℕ}
 
@@ -15,7 +15,7 @@ include hy hk
 
 omit hy hk
 
-end LamIdentityAbcStatementCondition
-open LamIdentityAbcStatementCondition
+end ConstantTowerBounds
+open ConstantTowerBounds
 
 end Arithmetic.E

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Parshin Parshin.DataImpl ManyIdTheory
+open Parshin Parshin.BranchFrames ManyIdTheory
 open Parshin.SpecialisationHeights (submatrixDet maxTop idealMembership_2)
 
 namespace ManyAtomTheory

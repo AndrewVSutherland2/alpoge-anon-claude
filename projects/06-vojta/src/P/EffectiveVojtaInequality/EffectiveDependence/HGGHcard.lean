@@ -57,7 +57,7 @@ private theorem boundedDegree {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ}
     Bounded g' P :=
   ⟨h.1.trans hg, h.2.trans (Nat.pow_le_pow_right two_pos hg)⟩
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : G (g + 1) ≤ G^[99] g := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : G (g + 1) ≤ G^[99] g := by
   have hidImpl : ∀ b, b + 1 ≤ G b := fun b =>
     (Nat.le_succ _).trans ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
   have hmono : Monotone fun m => G^[m] g :=

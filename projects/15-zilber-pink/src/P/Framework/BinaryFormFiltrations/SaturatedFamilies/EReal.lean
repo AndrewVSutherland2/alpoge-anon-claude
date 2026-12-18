@@ -48,16 +48,16 @@ theorem eRealSubmonoidEnd_2 : L2Filtration.DegERealBotData (eReal_5 : submonoidE
     exact (continuous_neg.comp continuous_coe_ennreal_ereal).comp_lowerSemicontinuous_antitone rankBound_2
       fun a b h => EReal.neg_le_neg_iff.2 (EReal.coe_ennreal_le_coe_ennreal_iff.2 h)
 
-theorem eRealSubmonoidEnd : L2Filtration.DegMatrixCondition (eReal_5 : submonoidEnd_2 Λ M → EReal) 0 := by
+theorem eRealSubmonoidEnd : L2Filtration.IsSupportingFiltration (eReal_5 : submonoidEnd_2 Λ M → EReal) 0 := by
   refine ⟨fun S => by simp [eReal_5, EReal.coe_ennreal_nonneg], fun a => ?_⟩
   rw [L2Filtration.stepEqBot]
   split_ifs <;> simp [eReal_5, submonoidEndEqZero_2, botIdentity_7]
 
-theorem integrableEqStep_3 (ξ : submonoidEnd Λ M) : L2Filtration.polynomialMvPolynomial_2 eReal_5 0 ξ = ξ.matrixInProof_16 := by
-  simp [L2Filtration.polynomialMvPolynomial_2, submonoidEnd.matrixInProof_16, eReal_5]
+theorem integrableEqStep_3 (ξ : submonoidEnd Λ M) : L2Filtration.integratedDegreeGap eReal_5 0 ξ = ξ.matrixInProof_16 := by
+  simp [L2Filtration.integratedDegreeGap, submonoidEnd.matrixInProof_16, eReal_5]
 
 theorem lowerSemicontinuousMatrix : LowerSemicontinuous (submonoidEnd.matrixInProof_16 : submonoidEnd Λ M → ℝ≥0∞) := by
-  have e : L2Filtration.polynomialMvPolynomial_2 (eReal_5 (Λ := Λ) (M := M)) 0 = submonoidEnd.matrixInProof_16 := funext integrableEqStep_3
+  have e : L2Filtration.integratedDegreeGap (eReal_5 (Λ := Λ) (M := M)) 0 = submonoidEnd.matrixInProof_16 := funext integrableEqStep_3
   exact e ▸ eRealSubmonoidEnd.lowerSemicontinuousDeg eRealSubmonoidEnd_2
 
 theorem stepDistinct_3 {ξ : submonoidEnd Λ M} (fin : (range ξ.step).Finite) (h : ξ.MatrixSubmonoidEndCondition) (a : ℝ) : (ξ.step a).ringHomEqSupport ≠ ∞ := by

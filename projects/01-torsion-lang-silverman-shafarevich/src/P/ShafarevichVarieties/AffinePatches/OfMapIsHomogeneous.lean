@@ -1,6 +1,6 @@
 import P.ShafarevichVarieties.DerivationsAtValuations.RingsPatchesGlobalData
-import P.ShafarevichVarieties.AlternantForms.ScalarColumnImage
-import P.ShafarevichVarieties.JacobianCriterion.SkolemAll
+import P.ShafarevichVarieties.AlternantForms.ExistsDetNeZeroOfLinearIndependent
+import P.ShafarevichVarieties.JacobianCriterion.SpreadingOutToSubrings
 import P.ShafarevichVarieties.AlternantForms.PowerSeriesFieldIdentity
 
 set_option autoImplicit false

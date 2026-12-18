@@ -23,7 +23,7 @@ theorem valuationBoundImage (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submodul
   obtain ⟨E, hE⟩ : ∃ E, E = 3 ^ i * e := ⟨_, rfl⟩
   obtain ⟨t, ht⟩ : ∃ t, t = 2 * E * s + s + 1 := ⟨_, rfl⟩
   have nm := ackBound b le matrixInProof_54 hE ht
-  have B : ∀ j, ContainsSpecialLinearImpl (A j R) := fun j => logLePow_3 b (rBound_3 j R)
+  have B : ∀ j, IsLarge (A j R) := fun j => logLePow_3 b (rBound_3 j R)
   have aaImpl : ∀ i j k, i + j ≤ k → A i (A j R) ≤ A k R := fun i j k h => (addIdentity_20 i j R).trans_le (monotoneIterateOfIdLeLtAckRightLe_2 h R)
   obtain ⟨algebraMapInProof, fr⟩ := leCiSupBddAboveRangeLe ℂ κ s (A 1 R) δ η I (B 1) (n.trans (rBound_3 1 R)) S (pre.mono (rBound_3 1 R)).2 (t * i + 1) (by omega)
   obtain ⟨L, hL⟩ : ∃ L, L = Ls δ (Set.range η ∪ Set.range η⁻¹) (t * i + 1) := ⟨_, rfl⟩

@@ -2,7 +2,7 @@ import P.PointedCurveHeights.RootDifferenceHeights.FinitePlaceDiscr
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CurvesImpl
+namespace Arithmetic.MilnorWood.SuperellipticBounds
 
 open NumberField Height Module Polynomial
 open CoversAndRothBounds
@@ -127,7 +127,7 @@ theorem hcoefHdisc : ArithmeticCurvesCondition_5 := by
     have := Finset.prod_ne_zero_iff.mp (hNeInProof i (Finset.mem_univ _)) j hj
     exact lt_of_le_of_ne (sq_nonneg _) (Ne.symm this)
   have hSubEqMul_4 : ∀ i j, i < j → v (β i - β j) = M i * M j := by
-    intro k l existsDenCast
+    intro k l argumentInProof_398
     by_contra hNeInProof
     have hlt : v (β k - β l) ^ 2 < (M k * M l) ^ 2 :=
       pow_lt_pow_left₀ (lt_of_le_of_ne (hdiff k l) hNeInProof) (apply_nonneg v _) (by norm_num)
@@ -139,7 +139,7 @@ theorem hcoefHdisc : ArithmeticCurvesCondition_5 := by
         ⟨k, Finset.mem_univ _, ?_⟩
       exact Finset.prod_lt_prod₀ (fun j hj => hpos k j hj)
         (fun j _ => pow_le_pow_left₀ (apply_nonneg v _) (hdiff k j) 2)
-        ⟨l, Finset.mem_Ioi.mpr existsDenCast, hlt⟩
+        ⟨l, Finset.mem_Ioi.mpr argumentInProof_398, hlt⟩
     have h1 : 1 < (v a * ∏ i, M i) ^ (2 * d - 2) := by
       rw [mul_pow, ← hT, ← hQ]
       exact mul_lt_mul_of_pos_left hstrict (pow_pos hwa _)
@@ -198,4 +198,4 @@ theorem hcoefHdisc : ArithmeticCurvesCondition_5 := by
   unfold openImmersionRestriction
   rw [hnum, hden, div_one, hinv]
 
-end Arithmetic.MilnorWood.CurvesImpl
+end Arithmetic.MilnorWood.SuperellipticBounds

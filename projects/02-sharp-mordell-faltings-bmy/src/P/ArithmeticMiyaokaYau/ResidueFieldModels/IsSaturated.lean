@@ -61,9 +61,9 @@ def isOpenMemTarget : Subring K where
   neg_mem' := fun ⟨a, a', c, hc, h, h'⟩ => ⟨neg_mem a, neg_mem a', -c, neg_mem hc, by
     rw [map_neg, ← neg_sub']; exact ⟨neg_mem h, neg_mem h'⟩⟩
 
-def IsSaturatedImpl (V : ValuationSubring K) (S : Subring K) : Prop := ∀ s ∈ S, s ∉ V.nonunits → s⁻¹ ∈ S
+def InvMemOfNotMemNonunits (V : ValuationSubring K) (S : Subring K) : Prop := ∀ s ∈ S, s ∉ V.nonunits → s⁻¹ ∈ S
 
-theorem isSaturated_10 (h : Scheme.HermiteCondition Q V) (h' : Scheme.HermiteCondition Q V') : IsSaturatedImpl V (isOpenMemTarget Q V V') := fun _ ⟨_, _, c, _, k, k'⟩ hs =>
+theorem isSaturated_10 (h : Scheme.HermiteCondition Q V) (h' : Scheme.HermiteCondition Q V') : InvMemOfNotMemNonunits V (isOpenMemTarget Q V V') := fun _ ⟨_, _, c, _, k, k'⟩ hs =>
   have hc := mt ((sMODIffPow k).trans (algebraMapIffNonunits h)).2 hs
   have hs' := mt ((sMODIffPow k').trans (algebraMapIffNonunits h')).1 hc
   ⟨(xDistinct_6 hs).2, (xDistinct_6 hs').2, c⁻¹, (xDistinct_6 hc).2, map_inv₀ (algebraMap E K) c ▸ ⟨subMemNonunits hs k, subMemNonunits hs' k'⟩⟩
@@ -212,7 +212,7 @@ theorem algebraMapMemEval [IsAlgClosed E] (hQ : Q ≠ ⊤) {n : ℕ} (A : Fin n 
     (hA : ∀ j, ∃ X : Set K, X.Finite ∧ A j = .closure (X ∪ algebraMap E K '' Q)) (hs : ∀ q, ValuationSubringBaseAlgebraMapData Q (R q) (V q))
     (h₀ : (A i₀ : Set K) ⊆ V q₀) (matrixInProof_15 : ∀ j q q', A j ≤ isOpenMemTarget Q (V q) (V q') → q = q')
     (cover : ∀ W : ValuationSubring K, Scheme.HermiteCondition Q W → ∃ j, (A j : Set K) ⊆ W)
-    (relBound_6 : ∀ i j (W : ValuationSubring K) S, (A i : Set K) ⊆ W → (A j : Set K) ⊆ W → IsSaturatedImpl W S → A j ≤ S → A i ≤ S)
+    (relBound_6 : ∀ i j (W : ValuationSubring K) S, (A i : Set K) ⊆ W → (A j : Set K) ⊆ W → InvMemOfNotMemNonunits W S → A j ≤ S → A i ≤ S)
     (reduceInProof : ∀ i (W : ValuationSubring K), Scheme.HermiteCondition Q W → (A i : Set K) ⊆ W → ∃ (w : ℕ) (s : K) (Z : Set K),
       (∀ j, s / t j ^ w ∈ A j) ∧ s / t i ^ w ∉ W.nonunits ∧ (Z ⊆ isOpenMemTarget Q W W → A i ≤ isOpenMemTarget Q W W) ∧
         ∀ j (U : ValuationSubring K), (A j : Set K) ⊆ U → s / t j ^ w ∉ U.nonunits → Z ⊆ U)

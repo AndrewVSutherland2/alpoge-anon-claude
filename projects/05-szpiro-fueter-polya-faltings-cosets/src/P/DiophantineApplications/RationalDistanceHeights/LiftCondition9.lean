@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 private theorem corollariesIdentity_8 {K L : Type} [Field K] [Field L] (φ : K →+* L)
     (α β γ δ z w : K) :
@@ -22,7 +22,7 @@ private theorem powBoundInProof_84 {G G' : ℕ → ℕ} (h : Lift G G') (g : ℕ
   have h2 : 2 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
   have h1 : 1 ≤ G^[3] g := le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 g) (by norm_num))
   have h3 : 3 ≤ G^[4] g := le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 g) (by norm_num))
-  exact h.le (hG.derivIdealSheafIterate_pow_le h3 (hG.add_memInProof (hG.mulLeMax h2 hb) h1)) (by norm_num)
+  exact h.le (hG.pow_le_iterate_succ h3 (hG.add_le_iterate_succ (hG.mul_le_iterate_succ h2 hb) h1)) (by norm_num)
 
 theorem liftCondition_122 : LiftCondition_180 := by
   intro G G' hL hD hC hQ hF g S p hS hp hp0 hp1 hp2
@@ -48,7 +48,7 @@ theorem liftCondition_122 : LiftCondition_180 := by
     hFinrankIdentity _ (by rw [hq]; exact hd0Impl i) (by rw [hq]; exact hd1Impl i)
   have valuationAlgebraMap_5 : ∀ x ∈ φ ⁻¹' S, ht x ≤ G (G g) → ∀ i, RationalDistHeightLE (G' g) (φ x) (p i) := by
     intro x hx hxh i
-    have hb : (G g : ℝ) ≤ G (G g) := by exact_mod_cast (hL.1.valuationStrictBound_2 _).le
+    have hb : (G g : ℝ) ≤ G (G g) := by exact_mod_cast (hL.1.lt_apply _).le
     obtain ⟨t, hdist⟩ := hS _ hx _ (hpS i)
     rw [← hq i]
     refine (hD F τ φ hHasStrictFDerivAtIdentity _ x (q i) hxh ((coeffInProof_59 i).trans hb) ⟨t, ?_⟩).mono (powBoundInProof_84 hL g)

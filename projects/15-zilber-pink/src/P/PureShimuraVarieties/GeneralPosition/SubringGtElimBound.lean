@@ -74,17 +74,17 @@ theorem elimBoundMembership_2 (ch : N.EqvSymCondition) {f : MatrixMvPolynomialCo
       (matrixEqFinitePlace c b b').trans_eq (by rw [mul_pow]; ring)⟩
   rintro _ ⟨x', b', rfl⟩
   exact ⟨elimBound_2 x x', (elimBoundIff x x').2 ⟨b, b'⟩, elimBoundIdentity_12 ch b b'⟩
-theorem elimBoundEqCastGt (ch : N.EqvSymCondition) (lv : F.CanonicalHeightsImpl) {M k : ℕ} (h3 : 3 ∣ M) {f : MatrixMvPolynomialCondition (D.n + D'.n) ℝ → ℂ} (h : (sumInProof D D').subringInProof_4 M k f)
+theorem elimBoundEqCastGt (ch : N.EqvSymCondition) (lv : F.MemCongruenceSubgroupIff) {M k : ℕ} (h3 : 3 ∣ M) {f : MatrixMvPolynomialCondition (D.n + D'.n) ℝ → ℂ} (h : (sumInProof D D').subringInProof_4 M k f)
     {γ δ} (g : γ ∈ D.subMembership M) (g' : δ ∈ D'.subMembership M) {x : MatrixMvPolynomialCondition D.n ℝ} {x' : MatrixMvPolynomialCondition D'.n ℝ} (b : x ∈ D.X) (b' : x' ∈ D'.X) :
     f (elimBound_2 (arithmeticAction γ x) (arithmeticAction δ x')) = (D.castGt (idealIdentity ℂ γ) x * D'.castGt (idealIdentity ℂ δ) x') ^ k * f (elimBound_2 x x') := by
   rw [← arithmeticActionEqElimBound, ← castGtIdentity_3 ch b b', ← castInProof_6]
   exact h.2 _ ((subMembershipIff_2 lv h3 _).2 ⟨γ, g, δ, g', rfl⟩) _ ((elimBoundIff x x').2 ⟨b, b'⟩)
-theorem subringGtElimBound_2 (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) {M k : ℕ} (h3 : 3 ∣ M) {f : MatrixMvPolynomialCondition (D.n + D'.n) ℝ → ℂ}
+theorem subringGtElimBound_2 (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) {M k : ℕ} (h3 : 3 ∣ M) {f : MatrixMvPolynomialCondition (D.n + D'.n) ℝ → ℂ}
     (h : (sumInProof D D').subringInProof_4 M k f) {x' : MatrixMvPolynomialCondition D'.n ℝ} (b' : x' ∈ D'.X) : D.subringInProof_4 M k fun x => f (elimBound_2 x x') :=
   ⟨elimBoundMembership_3 ch h.1 b', fun γ g x b => by
     have := elimBoundEqCastGt ch lv h3 h g (one_mem _) b b'
     rwa [TorCondition.arithmeticActionEqEval, idealIdentityEqOne, AutomorphicForms.P.castGtEqOne cn b', mul_one] at this⟩
-theorem subringGtElimBound (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) {M k : ℕ} (h3 : 3 ∣ M) {f : MatrixMvPolynomialCondition (D.n + D'.n) ℝ → ℂ}
+theorem subringGtElimBound (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) {M k : ℕ} (h3 : 3 ∣ M) {f : MatrixMvPolynomialCondition (D.n + D'.n) ℝ → ℂ}
     (h : (sumInProof D D').subringInProof_4 M k f) {x : MatrixMvPolynomialCondition D.n ℝ} (b : x ∈ D.X) : D'.subringInProof_4 M k fun x' => f (elimBound_2 x x') :=
   ⟨elimBoundMembership_2 ch h.1 b, fun γ g x' b' => by
     have := elimBoundEqCastGt ch lv h3 h (one_mem _) g b b'

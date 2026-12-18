@@ -29,7 +29,7 @@ theorem logPosMulLeMulOfNonnegRightGt : submoduleResidueField fun 𝔉 c => subm
     ((mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) (Real.rpow_nonneg (zero_le_one.trans y) _)).trans_lt hc)
 
 theorem powIdentity_790 [Fintype κ] (padicIntDistinct : ModularOptimalSubvarieties.SubmoduleCardCondition_6) (coe : MixedSiegelBounds.C.TailGtPolynomialCondition) (expSymExp : MixedSiegelBounds.C.SubmoduleExpSymCondition) (hValuationSubringGtPowerSeries : SiegelModularVarieties.SequenceOfBlowupsCondition.IdealCondition) (schemeSettingSubgroup : ValuationConditionSubmoduleCondition_2) (valuationLtOne : SiegelOptimalBounds.ValuationCondition (g + 1) M b)
-    (h1 : b ≤ Z) (h2 : g + r ≤ Z) (h3 : n ≤ Z) (BoundedDegreeCondition_3 : ContainsSpecialLinearImpl Z) (ce : subalgebraMatrix B.D θ Z 𝔉) : submoduleValuationSubring_2 r M B θ 𝔉 n (A 22 Z) := by
+    (h1 : b ≤ Z) (h2 : g + r ≤ Z) (h3 : n ≤ Z) (BoundedDegreeCondition_3 : IsLarge Z) (ce : subalgebraMatrix B.D θ Z 𝔉) : submoduleValuationSubring_2 r M B θ 𝔉 n (A 22 Z) := by
   classical
   intro e ι MulNeZeroMapMulCondition β _ Y S v f Q he en hContDiffEqContDiffFst hY hf hQ hS hc
   have casesOnInProof_4 := SiegelOptimalBounds.BallEvalCondition_2.idealIffMono
@@ -147,14 +147,14 @@ theorem subringThreePos (H : mvPolynomialInProof_1028.filterInProof_5) (ho : mvP
   have l : subringInProof M R := ⟨lv.1, lv.aDvdM three_pos (le_trans (by omega) (SiegelOptimalBounds.rBound 6 _)), (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1⟩
   obtain ⟨K, ζ, z, b₀, b0Impl, i⟩ := withLpEqStar B.D M R sd l
   have u := J.idLeG G.tosubmoduleCompletion
-  have B1Impl : ContainsSpecialLinearImpl (F R) := sd.1.trans (u R)
+  have B1Impl : IsLarge (F R) := sd.1.trans (u R)
   have fa : ∀ {j} x, j ≤ 9 → A j x ≤ F x := fun x h => (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe h).trans (G.le x)
   have valueEqZero_24 : ∀ x, ack 7 x ≤ F x := fun x => le_trans (ack_le_ack (by decide) le_rfl) (G.pairIdentity x)
   obtain ⟨b, hb⟩ : ∃ b, b = A 3 (F R) := ⟨_, rfl⟩
   have b1Impl : F R ≤ b := hb ▸ ValInvImpTheory.powIdentity_2 le_rfl
   have b2Impl : b ≤ F (F R) := hb ▸ fa _ (by decide)
   have BijectiveFderivCondition : R ≤ F^[5] R := MixedShimuraBounds.powBoundInProof_28 G.tosubmoduleCompletion (m := 0) (by decide) R
-  have SubmonoidCondition_8 : ContainsSpecialLinearImpl (F^[5] R) := sd.1.trans BijectiveFderivCondition
+  have SubmonoidCondition_8 : IsLarge (F^[5] R) := sd.1.trans BijectiveFderivCondition
   have := valuationIdentity_6 H ho subInProof_6 natDegreeEqQ un no rangeLeStar logHeightBound l.1 l.2.1 ((S.C B.D).base M l.1 l.2.1).1
     (li 1 ![ζ] _ B1Impl (le_trans (by decide) B1Impl) fun i => by rwa [Subsingleton.elim i 0]) (ge B.D R b sd b1Impl).1 ce sg
     (ac B.D _ K M 1 _ _ b i (hb ▸ AppendBijTheory.monotoneInProof_9 3 b0Impl)) (logPosMulLeMulOfNonnegRightGt (r := r) (M := M) (n := R)) (Z := F^[5] R)

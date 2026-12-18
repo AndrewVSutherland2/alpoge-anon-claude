@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SmoothModels.ArithmeticAbelianHeightsCondition
+import P.FaltingsHeightBounds.SmoothModels.IsUnitHasHomogeneousCoordsCondition
 import P.FaltingsHeightBounds.SmoothModels.AlgebraMapMemT
 
 noncomputable section
@@ -43,7 +43,7 @@ theorem jEqTop_2 {O : Type*} [CommRing O] (W : WeierstrassCurve.Projective O)
     have := h0 _ hk
     rwa [map_sub, map_one, sub_eq_zero] at this
   set W' := W.map π
-  have hValueNeZero_15 : W'.Δ ≠ 0 := by
+  have argumentInProof_429 : W'.Δ ≠ 0 := by
     have e : W'.Δ = π W.Δ := WeierstrassCurve.map_Δ _ _
     rw [e]
     exact (hΔ.map π).ne_zero
@@ -69,7 +69,7 @@ theorem jEqTop_2 {O : Type*} [CommRing O] (W : WeierstrassCurve.Projective O)
     have := congrFun h k
     rw [hyk] at this
     exact one_ne_zero this
-  have hns := nonsingularInProof_2 W' hValueNeZero_15 hy0 hE
+  have hns := nonsingularInProof_2 W' argumentInProof_429 hy0 hE
   unfold WeierstrassCurve.Projective.Nonsingular at hns
   rcases hns.2 with h | h | h
   · exact h (hparImpl 0)

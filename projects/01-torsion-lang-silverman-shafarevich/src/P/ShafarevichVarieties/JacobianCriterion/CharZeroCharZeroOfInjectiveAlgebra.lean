@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.JacobianCriterion.EtaleCoordinates3
-import P.ShafarevichVarieties.JacobianCriterion.DerivIdealSheafIteratePowLe
+import P.ShafarevichVarieties.JacobianCriterion.HenselLiftAndLocalPrime
 
 set_option autoImplicit false
 namespace ProjectiveVarieties

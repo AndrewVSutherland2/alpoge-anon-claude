@@ -149,11 +149,11 @@ private theorem resultantLeAdd_4 {f g : Polynomial (Polynomial K)} {a b : ℕ}
     _ = m * b + n * a := by simp [Fin.sum_univ_add]
 
 private theorem isCoprimeAlgebraMap {f g : Polynomial (Polynomial K)} (hf : Irreducible f)
-    (rEqZero : f.natDegree ≠ 0) (hg : g ≠ 0) (hfg : ¬ f ∣ g) :
+    (argumentInProof_438 : f.natDegree ≠ 0) (hg : g ≠ 0) (hfg : ¬ f ∣ g) :
     IsCoprime (f.map (algebraMap (Polynomial K) (FractionRing (Polynomial K))))
       (g.map (algebraMap (Polynomial K) (FractionRing (Polynomial K)))) := by
   classical
-  have hp := hf.isPrimitive rEqZero
+  have hp := hf.isPrimitive argumentInProof_438
   have hirr := (hp.irreducible_iff_irreducible_map_fraction_map
     (K := FractionRing (Polynomial K))).mp hf
   refine (hirr.coprime_iff_not_dvd).mpr fun h => hfg ?_
@@ -181,7 +181,7 @@ theorem evalIdentity_82 {A B : MvPolynomial (Fin 2) K} {a b : ℕ}
   have hf : Irreducible f := by
     change Irreducible ((mvPolynomialPolynomial_25 (K := K)).toMulEquiv A)
     exact (MulEquiv.irreducible_iff _).mpr hA
-  have rEqZero : f.natDegree ≠ 0 := by
+  have argumentInProof_438 : f.natDegree ≠ 0 := by
     intro h0
     rw [Polynomial.eq_C_of_natDegree_eq_zero h0] at argInProof_12
     rw [← argInProof_12, polynomialMvPolynomial_96, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C] at hA1
@@ -192,7 +192,7 @@ theorem evalIdentity_82 {A B : MvPolynomial (Fin 2) K} {a b : ℕ}
     rintro h0
     exact hAB (by rw [← hBg, h0, map_zero]; exact dvd_zero A)
   have hfg : ¬ f ∣ g := fun h => hAB (by rw [← argInProof_12, ← hBg]; exact map_dvd polynomialMvPolynomial_96 h)
-  have hcop := isCoprimeAlgebraMap hf rEqZero hg0 hfg
+  have hcop := isCoprimeAlgebraMap hf argumentInProof_438 hg0 hfg
   have hinj : Function.Injective (algebraMap (Polynomial K) (FractionRing (Polynomial K))) :=
     IsFractionRing.injective _ _
   have hR : f.resultant g ≠ 0 := by
@@ -204,7 +204,7 @@ theorem evalIdentity_82 {A B : MvPolynomial (Fin 2) K} {a b : ℕ}
       rw [Polynomial.resultant_map_map, h0, map_zero]
     exact (Polynomial.resultant_eq_zero_iff.mp h1).2 hcop
   obtain ⟨p, q, -, -, hpq⟩ := Polynomial.exists_mul_add_mul_eq_C_resultant f g le_rfl le_rfl
-    (Or.inl rEqZero)
+    (Or.inl argumentInProof_438)
   refine ⟨f.resultant g, hR, ?_, polynomialMvPolynomial_96 p, polynomialMvPolynomial_96 q, ?_⟩
   · have hfd := natDegreeLeDegreeOf_7 A
     have hgd := natDegreeLeDegreeOf_7 B

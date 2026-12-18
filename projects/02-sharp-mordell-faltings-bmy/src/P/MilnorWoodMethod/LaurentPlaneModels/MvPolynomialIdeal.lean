@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem cardinalLeTrdeg_5 {F K E σ : Type} [Field F] [Field K] [Field E] [Algebra F K] [Algebra K E]
     [Algebra F E] [IsScalarTower F K E] [Finite σ] {a : σ → E} (ha : AlgebraicIndependent F a) (t : Set σ)

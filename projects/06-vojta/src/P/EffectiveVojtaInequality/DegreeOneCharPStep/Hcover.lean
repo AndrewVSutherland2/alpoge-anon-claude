@@ -13,10 +13,10 @@ namespace EffectiveFormLiftCondition
 
 def hcoverInProof (G : ℕ → ℕ) (g : ℕ) : ℕ := (g + 1) * (1 + G g * (g + 1) ^ 2 + g * (g + 1)) + G g * (g + 1) ^ 2
 
-theorem addLeMax_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+theorem addLeMax_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x + y ≤ G^[max i j + 1] b ∧ x * y ≤ G^[max i j + 1] b :=
-  ⟨hG.add_memInProof (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _)),
-    hG.mulLeMax (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))⟩
+  ⟨hG.add_le_iterate_succ (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _)),
+    hG.mul_le_iterate_succ (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))⟩
 
 theorem boundedDegree {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ} (h : Bounded g P) (hg : g ≤ g') : Bounded g' P :=
   ⟨h.1.trans hg, h.2.trans (Nat.pow_le_pow_right (by norm_num) hg)⟩
@@ -74,7 +74,7 @@ theorem cardBound_98 {G : ℕ → ℕ} (hQ : NumberFieldQuotOfSizeCondition G) {
     {P : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)} (hP : NatDegreeBoundedDegreeCondition g P) (c : γ → F) (t : ι → F) (ϑ : F) {L : ℝ}
     (hL : 0 ≤ L) (hc : ∀ i, ht (c i) ≤ L) (ht' : ∀ l, ht (t l) ≤ L) (hValuePos_4 : ht ϑ ≤ L) :
     ht (evalDerivation c t ϑ P) ≤ (g + 1) * (1 + G g * (1 + (card γ + card ι) * L) + g * L) := by
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)
     linarith
   have hG0Impl : (0 : ℝ) ≤ G g := Nat.cast_nonneg _
@@ -234,8 +234,8 @@ theorem scaleDenominator : EffectiveFormLiftCondition := by
     have ld : d ≤ G^[0] g := torsionPoints
     have hCardIdentity_72 : card γ ≤ G^[0] g := show card γ ≤ g by omega
     have mulNonsingInvCancelLeftDetSmul : d + 1 ≤ G^[1] g := by omega
-    have sq := hG.derivIdealSheafIterate_pow_le l1 hPowEqAddBound
-    have q4Impl := hG.derivIdealSheafIterate_pow_le l1 hPowEqBy_271
+    have sq := hG.pow_le_iterate_succ l1 hPowEqAddBound
+    have q4Impl := hG.pow_le_iterate_succ l1 hPowEqBy_271
     have a1 := (addLeMax_3 hG hPowLeG sq).2
     have a2 := (addLeMax_3 hG analyticAtInProof l1).2
     have a3 := (addLeMax_3 hG zetaInProof_6 a1).1

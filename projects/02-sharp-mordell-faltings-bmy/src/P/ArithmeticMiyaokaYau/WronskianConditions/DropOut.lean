@@ -8,7 +8,7 @@ open Module FunctionFieldCurves Val
 open scoped NNReal Classical
 
 theorem dropOut : ArithmeticConditionCondition_63 := by
-  intro T hD L Ω F _ _ _ _ _ _ t hB X b S M hM U μ valueNeZero_2 μ1 h
+  intro T hD L Ω F _ _ _ _ _ _ t hB X b S M hM U μ argumentInProof_443 μ1 h
   obtain ⟨S', M', e, h', p1, -, p2, p3Impl⟩ := T.drop L Ω F t hB X b S M hM U h.integerInProof_12
   have out : ∀ i, e.ι i ∉ U := fun i => (p1 _).mpr ⟨i, rfl⟩
   obtain ⟨nd, dg⟩ := hD L Ω F S S' M M' e U h.two p2 out
@@ -43,7 +43,7 @@ theorem dropOut : ArithmeticConditionCondition_63 := by
     rw [← ddImpl]
     exact (hS.2 _ oneMemPow).mpr (by rwa [S'.hTopIdentity])
   refine ⟨S', M', S'.topIdentity.filter fun β => (S.topInProof (e.up β)).1 ∈ U, h', hS, ⟨Finset.filter_subset _ _, fun β hβ => ?_⟩,
-    ⟨valueNeZero_2, μ1⟩, fun β hβ => ?_⟩
+    ⟨argumentInProof_443, μ1⟩, fun β hβ => ?_⟩
   · simp only [Finset.mem_filter (s := S'.topIdentity), hβ, (ha β hβ).1, true_and]
     exact (ha β hβ).2
   · obtain ⟨a1, a2⟩ := Finset.mem_filter.mp hβ

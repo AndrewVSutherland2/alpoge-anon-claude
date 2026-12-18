@@ -44,9 +44,9 @@ theorem distLeAdd_8 {π P τ ϑ R m : ℝ} {N : ℕ} {x pointSubmodule z : ι �
   have hENNRealIdentity_7 := dLeMul hP₀.le hValuePos_4 ENNReal.toReal_nonneg stepSub_4
   have d₀ := dLeMul hP₀.le hValuePos_4 ENNReal.toReal_nonneg (completionIdentityLeToReal h₀ hLeTransIdentity_21 nz).2
   have d := dLeMul hP₀.le hValuePos_4 ENNReal.toReal_nonneg (completionIdentityLeToReal h hLeTransIdentity_21 hA).2
-  have hAddNeZero_3 : 2 * R ≤ 2 * P := by linarith
+  have argumentInProof_401 : 2 * R ≤ 2 * P := by linarith
   have hε' : 2 * (π * (2 * R * ((L.stepSub_2 χ).toReal + (L.stepSub_2 mvPolynomialInProof_1018).toReal))) ≤ τ ^ 2 := by
-    linarith [mul_le_mul_of_nonneg_left (mul_le_mul hAddNeZero_3 (add_le_add hENNRealIdentity_7 d₀) (by positivity)
+    linarith [mul_le_mul_of_nonneg_left (mul_le_mul argumentInProof_401 (add_le_add hENNRealIdentity_7 d₀) (by positivity)
       (by positivity)) hπ,
       mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hP (by norm_num : 2 ≤ 4)) hπ,
       mul_le_mul_of_nonneg_left (le_mul_of_one_le_left (by positivity) (one_le_pow₀ hN₁ (n := 2)) :
@@ -60,16 +60,16 @@ theorem distLeAdd_8 {π P τ ϑ R m : ℝ} {N : ℕ} {x pointSubmodule z : ι �
     linarith [pow_le_pow_left₀ (by linarith) (by linarith : 2 * P + τ ≤ 3 * P) 2]
   obtain ⟨ζ, hLow_2, low⟩ := finitePlaceEqFinrank L hν hπ hLeTransIdentity_21 (by linarith) hE hi (fun i => ⟨(hx i).1, (hx i).2.1,
     (hx i).2.2.2⟩) (fun i => (hz i).1) hA h r hN (by linarith) hκ' isSymmInProof_32 <| by
-      linarith [mul_le_mul_of_nonneg_left (mul_le_mul hAddNeZero_3 d ENNReal.toReal_nonneg (by positivity))
+      linarith [mul_le_mul_of_nonneg_left (mul_le_mul argumentInProof_401 d ENNReal.toReal_nonneg (by positivity))
         (mul_nonneg (mul_nonneg (by norm_num) hπ) (sq_nonneg (N : ℝ)) : 0 ≤ 4 * π * N ^ 2)]
   have hτ₂ := mul_le_mul_of_nonneg_left hτ₁ isSymmInProof_32
   have signIdentity : dist (χ ⊞₂ mvPolynomialInProof_1018) ξ ^ 2 ≤ 8 * m + 20 := by
     linarith [sq_nonneg (dist ζ mvPolynomialInProof_1018), h.2 _ (toRealDistinct hχ r₀ fin h₀.1).1, h₀.2 ζ hLow_2,
       mul_le_mul_of_nonneg_left hτ₁ hm]
   have a := pow_le_pow_left₀ dist_nonneg ((L.distBound_40 c₀ ξ (χ ⊞₂ mvPolynomialInProof_1018)).trans_eq (dist_comm _ _)) 2
-  have supportIdentity : ∀ {y u : W.M.F}, IsPolarToInvariants y → IsFixedByStabilizer E y → IsFixedByStabilizer Z u → conePairing u y = 0 := fun hy xEqZero primeInProof => by
+  have supportIdentity : ∀ {y u : W.M.F}, IsPolarToInvariants y → IsFixedByStabilizer E y → IsFixedByStabilizer Z u → conePairing u y = 0 := fun hy argumentInProof_444 primeInProof => by
     rw [matrixIdentity]
-    simpa using (distIdentity_2 hi hy (fun p _ => (matrixEqZero_2 p).le) (by simpa using hy) xEqZero
+    simpa using (distIdentity_2 hi hy (fun p _ => (matrixEqZero_2 p).le) (by simpa using hy) argumentInProof_444
       (submoduleMatrixIsClosed E).1.zero (submoduleMatrixIsClosed Z).1.zero primeInProof).2.1
   have b := distLePow_14 hν hR hχ fin r₀ h₀.1 (mBound_10 h₀ hLeTransIdentity_21 fun i => (hz i).2.2) isOpenMemTarget distLeMul_2
     (fun i => supportIdentity (hx i).1 (hx i).2.1 (submoduleMatrixEvalIdentity _)) (supportIdentity n₀ f₀ (submoduleMatrixEvalIdentity _)) hε'

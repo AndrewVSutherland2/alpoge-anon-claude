@@ -64,7 +64,7 @@ theorem oneLtLog (dimInProof_2 : F.LieValuationPrimesCondition) : GaloisRepresen
       · rw [k, mulVec_zero]
     exact fa.xEqZero_6 σ p fun b k => valueEqZero_82 (by rw [← k, mulVec_mulVec, this, zero_mulVec])
   refine ⟨⟨R⟩, ⟨fun b => (eT b).trans (and_congr_right fun k => ⟨fun m s p => differentiableOnIdentity s ((eT s).1 p).2 b m, fun h => (traceEqMul_2 b).2
-    ((fa.arithmeticActionImpl σ (N A tMembership) k).trans (h _ ⟨A, tMembership, rfl⟩))⟩), fun s m => totalDegreeEqAeval_2 (dg.subringLinearMap (evalFderiv s ((eT s).1 m).2)) fa.id (c s ((eT s).1 m).2)⟩,
+    ((fa.ad_apply_eq_ad_proj_apply σ (N A tMembership) k).trans (h _ ⟨A, tMembership, rfl⟩))⟩), fun s m => totalDegreeEqAeval_2 (dg.subringLinearMap (evalFderiv s ((eT s).1 m).2)) fa.id (c s ((eT s).1 m).2)⟩,
     fun b m => ((eT b).1 m).2, le_antisymm (fun b m => ⟨b, integralBoundIdentity.ge ⟨((eT b).1 m).2, ((eT b).1 m).1 ▸ fa.le b⟩, ((eT b).1 m).1⟩)
       (Submodule.map_mono (integralBoundIdentity.trans_le inf_le_left)), ?_⟩
   intro F

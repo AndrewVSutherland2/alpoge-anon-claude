@@ -7,7 +7,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Complex Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open Complex Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 private theorem distIdentity_187 (c b z w : ℂ) : dist (c * z + b) (c * w + b) = ‖c‖ * dist z w := by
   rw [dist_eq, dist_eq, ← norm_mul]
@@ -52,8 +52,8 @@ private theorem MetricSphereCondition.addIdentityInl {Γ : Set ℂ} (hΓ : Metri
 private theorem mulBoundInProof_297 {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) :
     g * G (g * g) ≤ G' g := by
   have hG := hL.1
-  have hsq : g * g ≤ G^[1] g := hG.mulLeMax (i := 0) le_rfl le_rfl
-  exact hL.le (hG.mulLeMax (hG.bLePow 2 g) (hG.powBoundInProof_4 hsq)) (by norm_num)
+  have hsq : g * g ≤ G^[1] g := hG.mul_le_iterate_succ (i := 0) le_rfl le_rfl
+  exact hL.le (hG.mul_le_iterate_succ (hG.le_iterate 2 g) (hG.powBoundInProof_4 hsq)) (by norm_num)
 
 theorem subNeZeroInvNeZero : LiftCollinearConditionCondition_2 := by
   intro G G' hL hN g S p hS hB hcol

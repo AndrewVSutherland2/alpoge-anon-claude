@@ -134,11 +134,11 @@ def FrameEtaleCoordinatesCondition_2 : Prop := OffDiagCondition fun L Ω F _ _ _
     ∀ w, ContinuousOnPtsCondition b.1 w X.x ↔ ∃ i, M.v i = w
 
 def NumberFieldEqnConditionCondition : Prop := OffDiagCondition fun L Ω F _ _ _ _ _ t => ∀ (X : Frame Ω F) (Φ : Finset F),
-  ∃ 𝒜 : GenIndexLocRedData L F t, UnivRelativeInequalityAtCondition 𝒜 X Φ
+  ∃ 𝒜 : GenIndexLocRedData L F t, UniformNodalModels 𝒜 X Φ
 
 def ReadCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ B, FinEffectiveFormFinsuppBundleData L t x B → ∀ D N : IsPrimeTrdegCondition K,
-  (∀ (N' : IsPrimeTrdegCondition K) (s : K), s ≠ 0 → (∀ V, Over L Ω V → ∃ u, GeneralPositionImpl N V u ∧ GeneralPositionImpl N' V (s * u)) → B D N = B D N') ∧
-  ∀ ψ : FieldPointAbsoluteValueStrictData L t → ℝ, SubmoduleColIdentityCondition ψ → (∀ b, ∃ c : Ω, logLeNatAbs (b.1 c) = -ψ b ∧ ∀ V, ValuationConditionConjCondition b.1 V → GeneralPositionImpl N V (algebraMap Ω K c)) →
+  (∀ (N' : IsPrimeTrdegCondition K) (s : K), s ≠ 0 → (∀ V, Over L Ω V → ∃ u, IsLocalEquation N V u ∧ IsLocalEquation N' V (s * u)) → B D N = B D N') ∧
+  ∀ ψ : FieldPointAbsoluteValueStrictData L t → ℝ, SubmoduleColIdentityCondition ψ → (∀ b, ∃ c : Ω, logLeNatAbs (b.1 c) = -ψ b ∧ ∀ V, ValuationConditionConjCondition b.1 V → IsLocalEquation N V (algebraMap Ω K c)) →
     B D N = eNNRealLeBall ψ * B D (ringHomBound K t)
 
 def IdealConditionCondition_7 : Prop := SchemeBranchSmoothCurveIntegralData → BGtIsAdmissibleSubData
@@ -196,6 +196,6 @@ structure UnderRingsCentreRedData : Prop where
   redInProof_9 : NodalReduction.EtaleCoordinatesCondition_19
   redInProof_11 : NodalReduction.FrameEtaleCoordinatesCondition_2
   atlas : NodalReduction.NumberFieldEqnConditionCondition
-  statement_eq_proof_type : NodalReduction.ReadCondition
+  invariance : NodalReduction.ReadCondition
 
 end Arithmetic.Parshin

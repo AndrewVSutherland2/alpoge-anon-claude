@@ -145,15 +145,15 @@ theorem pushNotInProof_14 : PowerSeriesAevalAevalCondition := by
     rw [map_sub, hPowerSeriesIdentity_11, hIsLocalizationIdentity_2]
     exact powerSeriesDivisibility η (n + 1)
   have hPowerSeriesEqPowDvdPow : PowerSeries.X ^ n ∣ ψ (X - C G) := (pow_dvd_pow _ n.le_succ).trans hHasFDerivAtEqDifferentiableAt_2
-  have hEvalNeZero : G.eval x = y₀ := by
+  have argumentInProof_412 : G.eval x = y₀ := by
     rw [hG, eval_comp, eval_sub, eval_X, eval_C, sub_self, ← coeff_zero_eq_eval_zero]
     simp [PowerSeries.coeff_trunc, hy₀]
   obtain ⟨c, hc⟩ := hLogBound_36 _ ((hmem (X - C G)).mpr hPowerSeriesEqPowDvdPow)
   obtain ⟨A, hA⟩ := pEqEval_3 F G
   have hAx : A.evalEval x y₀ ≠ 0 := by
     rw [hA] at hInlIdentity_8
-    simpa [derivative_mul, evalEval_C, hEvalNeZero] using hInlIdentity_8
-  have rEqZero : π (C (F.eval G)) = 0 := by
+    simpa [derivative_mul, evalEval_C, argumentInProof_412] using hInlIdentity_8
+  have argumentInProof_438 : π (C (F.eval G)) = 0 := by
     have h : ψ (C (F.eval G)) = ψ F - ψ (X - C G) * ψ A := by
       conv_rhs => rw [hA]
       rw [map_add, map_mul]
@@ -164,7 +164,7 @@ theorem pushNotInProof_14 : PowerSeriesAevalAevalCondition := by
     rw [hs, hPowIdentity_811, zero_mul]
   have hc0 : c = 0 := by
     have h := congrArg π hA
-    rw [hIdealIdentity_10, map_add, rEqZero, zero_add, map_mul, hc, mul_assoc, mul_comm w, hact, ← mul_assoc,
+    rw [hIdealIdentity_10, map_add, argumentInProof_438, zero_add, map_mul, hc, mul_assoc, mul_comm w, hact, ← mul_assoc,
       ← map_mul] at h
     exact (mul_eq_zero.mp (hcancelImpl _ h.symm)).resolve_right hAx
   rw [hc0, map_zero, zero_mul] at hc

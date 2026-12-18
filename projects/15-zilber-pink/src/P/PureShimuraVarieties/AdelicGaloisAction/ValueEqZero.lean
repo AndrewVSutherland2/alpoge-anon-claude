@@ -129,9 +129,9 @@ theorem valueEqZero_126 (addBound_3 : F.LieSubmoduleCondition) (sp : MvPolynomia
       rw [mulVec_mulVec _ (matrixInProof_21 D.L y) (matrixInProof_21 D.L y), matrixEqOne_6 isUnitComap, one_mulVec] at t
       change _ = -(_ * ad L ℝ (matrixInProof_21 L y₁ *ᵥ x))
       rw [conjTranspose_eq_transpose_of_trivial, Matrix.mul_assoc _ Φ, hr, mulVec_mulVec, etaleLam, ← mulVec_mulVec,
-        ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul, hr, transpose_mul, show D.summableGtExp y = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) from rfl,
-        ← Matrix.mul_assoc, Matrix.mul_assoc Φᵀ, Matrix.mul_assoc Φᵀ (-_), neg_mul, mul_assoc (isKillingDistinct D.L ℝ), t, mul_neg,
-        ← mul_assoc, mulIdentity_13, neg_mul, mul_assoc (isKillingDistinct D.L ℝ), Matrix.mul_neg Φᵀ (-_), Matrix.neg_mul]
+        ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul, hr, transpose_mul, show D.summableGtExp y = -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) from rfl,
+        ← Matrix.mul_assoc, Matrix.mul_assoc Φᵀ, Matrix.mul_assoc Φᵀ (-_), neg_mul, mul_assoc (killingMatrix D.L ℝ), t, mul_neg,
+        ← mul_assoc, mulIdentity_13, neg_mul, mul_assoc (killingMatrix D.L ℝ), Matrix.mul_neg Φᵀ (-_), Matrix.neg_mul]
     · obtain ⟨v, rfl⟩ := (powIdentity_6 w).1 hw
       rw [mulVecDotProductEq, mulVec_mulVec, ← hr, e0, Matrix.mul_zero, zero_mulVec, neg_zero]
 

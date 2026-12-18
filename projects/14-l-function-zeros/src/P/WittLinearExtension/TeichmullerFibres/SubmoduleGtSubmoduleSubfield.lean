@@ -35,7 +35,7 @@ theorem submoduleGtSubmoduleSubfield (hU : IsOpen U) (hUI : U ⊆ windowRange p)
     rw [← hk]
     exact coneIdentity_17 S ι hφ hU hUI ok hX (fun _ => r)
   have hneg : FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 (-((r : ℤ) • ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (1 : ℤ)))).up =
-      FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 ((r : ℤ) • ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (1 : ℤ))).totalDegreeIffEval := by
+      FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 ((r : ℤ) • ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (1 : ℤ))).down := by
     rw [X.powBoundIdentity]
     rfl
   rw [hNormLeT_2, hneg]

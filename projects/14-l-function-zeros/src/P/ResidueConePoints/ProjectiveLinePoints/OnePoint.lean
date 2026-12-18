@@ -124,9 +124,9 @@ theorem inrBound_3 (P : Nat.Primes) (errInProof_14 : P ∈ ω.S) (hT : 100 ≤ T
         (b none m μ : ℝ) - b (some (.inr j)) m μ ≤ μ := by
     rw [hNcard]; exact hMatrixBound
   have coefficientNormInProof : (1 : ℝ) ≤ T := by linarith
-  have wbImpl := inrZMOD S j b argInProof_2 w.fueterPolyaConjectureStatement coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
+  have wbImpl := inrZMOD S j b argInProof_2 w.window_spec coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
     E hE.1
-  have wi := inrOnePoint S j b argInProof_2 w.fueterPolyaConjectureStatement coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
+  have wi := inrOnePoint S j b argInProof_2 w.window_spec coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
     (le_trans hτ hLe_10) hCardBound_5 X T₀ T₁ hNormLeT hN cardInProof_129 cardInProof_131 V hEqInProof_39 (fun a => ⟨hV _, locInl a⟩) (fun b' => ⟨hV _, hV₁ b'⟩) E hIndepGt_3
   have hcong : ∀ v, x (((c v : ZMod P)).val : ℤ) = x (c v) := fun v =>
     wbImpl.1 _ _ ((ZMod.intCast_eq_intCast_iff _ _ _).mp (by simp))
@@ -270,9 +270,9 @@ theorem inrBound_3 (P : Nat.Primes) (errInProof_14 : P ∈ ω.S) (hT : 100 ≤ T
   have hInsertOnePoint : radius (fibZMod (P : ℕ) (insert OnePoint.infty argInProof_2) (Function.update (onePoint_5 x) OnePoint.infty F₁)
       OnePoint.infty) = radius (frobeniusLimit (P : ℕ) (Finset.univ.image (onePoint_16 P c)) onePointRes_2 OnePoint.infty) := by
     rw [coreIdentity_6, hInsertEqUniv, hOnePointIdentity_2]
-  have hENNRealGt := (rangeIoiIdentity w.fueterPolyaConjectureStatement (σ := σ₁) (fun b' => b (some (.inr b'))) (fun _ => hb _)
+  have hENNRealGt := (rangeIoiIdentity w.window_spec (σ := σ₁) (fun b' => b (some (.inr b'))) (fun _ => hb _)
     (fun _ => hSupport _)).2
-  have hInrIdentity_31 := rangeEqRangeIoi w.fueterPolyaConjectureStatement (b none) (b (some (.inr j))) (hb _) (hb _) (hSupport _) (hSupport _)
+  have hInrIdentity_31 := rangeEqRangeIoi w.window_spec (b none) (b (some (.inr j))) (hb _) (hb _) (hSupport _) (hSupport _)
   have wi' := wi OnePoint.infty
   rw [hENNRealGt, hInrIdentity_31, hNcard, hMatrixIdentity_7, hInsertOnePoint] at wi'
   rw [hMatrixIdentity_7] at hLeTransIdentity_30

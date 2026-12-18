@@ -57,7 +57,7 @@ theorem labGt_2 (f : ℕ) : submonoidEnd.DegMatrixCondition N (fun v => lab Λ f
     exact Subtype.prop _
 
 omit [Infinite K] in
-theorem negOneSmulNegNeZeroEq (c : SaturatedFiltration M) (s : OnePoint K) : c.fiber (onePointMatrix (toZeroMatrix s)) = c.fiber (homogeneousCoords s) := by
+theorem negOneSmulNegNeZeroEq (c : SaturatedFiltration M) (s : OnePoint K) : c.fiber (firstRowKernelVector (toZeroMatrix s)) = c.fiber (homogeneousCoords s) := by
   rcases onePointAddNegEqZeroEq s with e | e
   · rw [e]
   · refine L2Filtration.ext (funext fun a => ?_)
@@ -66,7 +66,7 @@ theorem negOneSmulNegNeZeroEq (c : SaturatedFiltration M) (s : OnePoint K) : c.f
 
 omit [Infinite K] in
 theorem offMemImage {s : OnePoint K} (hs : s ∉ N) (f : ℕ) :
-    (frobeniusData Λ N z f).subalgebraMvPolynomial (onePointMatrix (toZeroMatrix (Λ.down f s))) := by
+    (frobeniusData Λ N z f).subalgebraMvPolynomial (firstRowKernelVector (toZeroMatrix (Λ.down f s))) := by
   classical
   have off : (frobeniusData Λ N z f).subalgebraMvPolynomial (homogeneousCoords (Λ.down f s)) := ⟨valueNeZero_4 _, fun v h => hs <| by
     obtain ⟨w, hw, e⟩ := Finset.mem_image.1 ((N.image (Λ.down f)).equivFin.symm v).2

@@ -56,7 +56,7 @@ theorem grpOverEqSpan_3 (X : Fin l → R) (j j' : ℕ) : ∀ᶠ p in filterInPro
   rw [mvPowerSeries_3.G, a.1, b, c, Set.image_insert_eq, submoduleEqW, ← Set.range_comp]
   exact congrArg _ (Finset.prod_congr rfl fun i _ => by rw [d i, ← Set.range_comp])
 
-theorem polynomialIdentity (rat : MvPolynomialAnalyticOnNhdCondition) (sec : ValuationConditionSubCondition) (subtypeEqIdeal : FullCondition_2) (h : S.SubringLamCondition ℚ) {a n e s c r : ℕ} (f : S.FullImpl a n e) {X : Fin l → R}
+theorem polynomialIdentity (rat : MvPolynomialAnalyticOnNhdCondition) (sec : ValuationConditionSubCondition) (subtypeEqIdeal : FullCondition_2) (h : S.SubringLamCondition ℚ) {a n e s c r : ℕ} (f : S.StableWithDenominator a n e) {X : Fin l → R}
     (hX : span Ω (Set.range X) * S.V ^ c = S.V ^ (s + c)) (hr : c + ν.κ + 1 ≤ a * r) :
     ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W ℚ p) (W L p)] [subringMvPolynomial_3 (W Ω p) (W L p)] C, GenLinMonPerfectFieldData p (submoduleInProof_2 (W L p) ∘ S.Z ι) C → ∀ j, p = s * j + r →
       span (ValuationSubringOverCondition (W Ω p)) (C '' (grpOver (W ℚ p) (W L p) (S.G ι ℚ X (ν.q * s) a) ^ j *
@@ -155,8 +155,8 @@ theorem ratSec : FullConditionCharZeroCondition := by
     rintro _ ⟨g, hg, rfl⟩
     exact Set.image_mono subset_span (gp C hC j r hr hj g hg)
   · obtain ⟨w, e⟩ := O.valuation_surjective (max 1 (valueGroupInProof O (algebraMap Ω L ∘ b)) ^ ((ν.q + 1) * s) * ∏ j, valueGroupInProof O (ι j ∘ X) ^ a)
-    obtain ⟨finsuppStrictBound, al⟩ := halImpl O u i D fr natDegreeBound w e
-    refine (val W hW L _ _ D₀ s _ I _ packInProof hs subgroupInProof_16 frameIsForm M O u i D w ptsImage intermediateFieldInProof_7 fr natDegreeBound finsuppStrictBound al g hg).elim (·.trans_eq e) fun ⟨M', lt, g'⟩ => ?_
+    obtain ⟨argumentInProof_399, al⟩ := halImpl O u i D fr natDegreeBound w e
+    refine (val W hW L _ _ D₀ s _ I _ packInProof hs subgroupInProof_16 frameIsForm M O u i D w ptsImage intermediateFieldInProof_7 fr natDegreeBound argumentInProof_399 al g hg).elim (·.trans_eq e) fun ⟨M', lt, g'⟩ => ?_
     have := Module.Finite.iff_fg.2 ptsImage
     have a1 := finrank_lt_finrank_of_lt lt
     exact absurd (aevalEqZero ⟨ptsImage.of_le lt.le, Set.Subset.trans lt.le valueEqZero_22, g'⟩ a1.le) a1.not_ge

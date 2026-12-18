@@ -12,7 +12,7 @@ open Arithmetic.WittVectorMethod.Core (ModelInProof)
 
 namespace LiftPrimeCondition_4
 
-theorem depthLeMin {G : ℕ → ℕ} (hG : ValuationCondition G) {g s n : ℕ} (hs : s ≤ g) :
+theorem depthLeMin {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g s n : ℕ} (hs : s ≤ g) :
     g + n + 2 * (s + 1) * n ≤ G^[3] (g + n) := by
   have h₂ : 2 * (s + 1) ≤ G^[1] (g + n) := by
     have hb := hG.2 (g + n)
@@ -20,29 +20,29 @@ theorem depthLeMin {G : ℕ → ℕ} (hG : ValuationCondition G) {g s n : ℕ} (
       calc 2 * (s + 1) ≤ (g + n + 2) ^ 2 := by rw [sq]; nlinarith [Nat.zero_le (g + n), Nat.zero_le s]
         _ ≤ (g + n + 2) ^ (g + n + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     simpa using h2.trans hb
-  have hn : n ≤ G^[1] (g + n) := (by omega : n ≤ g + n).trans (hG.bLePow 1 _)
-  have h₁ : 2 * (s + 1) * n ≤ G^[2] (g + n) := hG.mulLeMax h₂ hn
-  exact hG.add_memInProof (hG.bLePow 2 _) h₁
+  have hn : n ≤ G^[1] (g + n) := (by omega : n ≤ g + n).trans (hG.le_iterate 1 _)
+  have h₁ : 2 * (s + 1) * n ≤ G^[2] (g + n) := hG.mul_le_iterate_succ h₂ hn
+  exact hG.add_le_iterate_succ (hG.le_iterate 2 _) h₁
 
-theorem clogLeExp {G : ℕ → ℕ} (hG : ValuationCondition G) {g n k a D' : ℕ} (hD : D' ≤ G^[4] (g + n)) :
+theorem clogLeExp {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g n k a D' : ℕ} (hD : D' ≤ G^[4] (g + n)) :
     a * k + D' ≤ G^[5] (g + n + k + a) := by
   have hak : a * k ≤ G^[4] (g + n + k + a) :=
-    hG.up (hG.mulLeMax (i := 0) (by simp only [Function.iterate_zero, id_eq]; omega) (by simp only [Function.iterate_zero, id_eq]; omega)) (by norm_num)
-  have hD' : D' ≤ G^[4] (g + n + k + a) := hD.trans (hG.powLeSize le_rfl (by omega))
-  exact hG.add_memInProof hak hD'
+    hG.up (hG.mul_le_iterate_succ (i := 0) (by simp only [Function.iterate_zero, id_eq]; omega) (by simp only [Function.iterate_zero, id_eq]; omega)) (by norm_num)
+  have hD' : D' ≤ G^[4] (g + n + k + a) := hD.trans (hG.iterate_mono le_rfl (by omega))
+  exact hG.add_le_iterate_succ hak hD'
 
-theorem addLePow_255 {G : ℕ → ℕ} (hG : ValuationCondition G) {g s n k a : ℕ} (hs : s ≤ g) :
+theorem addLePow_255 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g s n k a : ℕ} (hs : s ≤ g) :
     s + n + a * k ≤ G^[2] (g + n + k + a) := by
-  have h₀ : s + n ≤ G^[1] (g + n + k + a) := (by omega : s + n ≤ g + n + k + a).trans (hG.bLePow 1 _)
-  have h₁ : a * k ≤ G^[1] (g + n + k + a) := hG.mulLeMax (i := 0) (by simp only [Function.iterate_zero, id_eq]; omega) (by simp only [Function.iterate_zero, id_eq]; omega)
-  exact hG.add_memInProof h₀ h₁
+  have h₀ : s + n ≤ G^[1] (g + n + k + a) := (by omega : s + n ≤ g + n + k + a).trans (hG.le_iterate 1 _)
+  have h₁ : a * k ≤ G^[1] (g + n + k + a) := hG.mul_le_iterate_succ (i := 0) (by simp only [Function.iterate_zero, id_eq]; omega) (by simp only [Function.iterate_zero, id_eq]; omega)
+  exact hG.add_le_iterate_succ h₀ h₁
 
 end LiftPrimeCondition_4
 
 open LiftPrimeCondition_4 in
 theorem taylorElim : LiftPrimeCondition_4 := by
   intro G G' hL taylor elim γ Φ B _ _ _ s 𝓜 I g hM hC hB n hn
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hs : s ≤ g := by have := hB.1; omega
   obtain ⟨D', hStalkIdealBound, hD'⟩ := taylor γ Φ B s 𝓜 I g hM hC hB n (2 * (s + 1) * n) hn
   have hDBound_2 : D' ≤ G^[4] (g + n) := by

@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem OrderEncardCondition.subalgebraToSubmodule {A A' : Subalgebra ℂ ℂ⸨X⸩} {γ δ : ℕ} (h : OrderEncardCondition A γ) (hle : A' ≤ A)
     (hδ : Module.rank ℂ (A ⧸ Subalgebra.toSubmodule (A'.comap A.val)) = δ) : OrderEncardCondition A' (γ + δ) := by

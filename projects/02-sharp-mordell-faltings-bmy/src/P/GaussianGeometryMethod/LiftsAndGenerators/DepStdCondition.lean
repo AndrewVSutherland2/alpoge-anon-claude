@@ -61,7 +61,7 @@ def DepCondition_8 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι :
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (N : ℕ) (s t : FamElimInrDepNilData dep → ℝ≥0) (ℓ : ℝ), (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
   K.L - K.J / (K.Q : ℝ) ^ 60 ≤ ℓ → ∃ a : toLexInProof K dep × Fin n → ℝ≥0,
     (∀ α j, a (algebraMapIdentity K dep τ α, j) = ((N : ℝ≥0) • G.wt dep s t) (α, j)) ∧ (∀ x, x.1 ∉ Set.range (algebraMapIdentity K dep τ) → a x = 0) ∧
-    valuationLtOne K.S a 0 ≤ N * (K.Q * K.lam) ∧ N * (K.affineHeightImpl (logHeightLeFinrank_2 K dep τ ∘ algebraMapIdentity K dep τ) (G.wt dep s t) - 2 * K.erImpl 10 * K.lam * K.J) ≤
+    valuationLtOne K.S a 0 ≤ N * (K.Q * K.lam) ∧ N * (K.depthWeightedSum (logHeightLeFinrank_2 K dep τ ∘ algebraMapIdentity K dep τ) (G.wt dep s t) - 2 * K.erImpl 10 * K.lam * K.J) ≤
       ℓ * singleIdentityLeD K.S (fun x => (a x : ℝ)) fun x => (aevalEqCoeff K dep τ x : ℝ)
 def DepStdCondition_4 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.Std → DepTauCardDepData K dep τ → Nonempty (DepSubmoduleSubgroupEquivDepData K dep τ)
@@ -69,7 +69,7 @@ def NormFinrankDepCondition {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealD
   ∀ (u : A.idealMvPowerSeries) (G : ℕ), u ∣ M → normFinrank (u ^ G) = G * normFinrank u ∧ G * (normFinrank u - K.S.memOfValuationLeOne) ≤ normFinrankPadicValInt q (u ^ G)
 def DepStdCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (finrankBound_7 : List (ι → ℝ≥0)) (M : A.idealMvPowerSeries), finrankBound_7.length ≤ K.Q → M ≠ 0 →
-  normFinrank M ≤ K.Q * K.J → ∃ (q : Nat.Primes) (m : ℕ), ValuationCondition R q m ∧ NormFinrankDepCondition K q M ∧ ∀ ω ∈ finrankBound_7, R.ScalarColumnImageDepCondition q ω
+  normFinrank M ≤ K.Q * K.J → ∃ (q : Nat.Primes) (m : ℕ), ValuationCondition R q m ∧ NormFinrankDepCondition K q M ∧ ∀ ω ∈ finrankBound_7, R.LocalBoxSumDefectDepCondition q ω
 def DepPrimesCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (q : Nat.Primes) (Z : toLexInProof K dep × K.C → submoduleInProof_16) (pt : A.X q) (u : ℤ) (p δ : ℝ),
   (∀ α, Loc (Z α)) → 0 ≤ p → 0 ≤ δ → (∀ (β : FamElimInrDepNilData dep) (i : ℕ), i + 1 ≤ top K τ (G.FamElimInrDepNilData.submatrixIdentity β) →
@@ -77,11 +77,11 @@ def DepPrimesCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {
   SubgroupEquivSubmoduleCondition Z pt (updateTopUpdate (depInProof_8 K dep τ u)) ((K.Q : ℝ) ^ 15 * p) ((K.Q : ℝ) ^ 15 * δ)
 def DepPrimesCondition_4 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → R.DepLamCondition q m ∧
-  (∀ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g (R.Z ∘ Prod.map Sum.inl id)) (R.Z ∘ Prod.map Sum.inl id) K.π →
+  (∀ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g (R.Z ∘ Prod.map Sum.inl id)) (R.Z ∘ Prod.map Sum.inl id) K.π →
     dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) ≤ m * (3 * K.erImpl 60)) ∧
   LogDistCondition K q (R.mvPolynomialEqAeval q m)
 def DepPrimesCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
-  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ) (g : subgroupEquiv),
+  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ) (g : mixedRenamingGroup),
   subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (updateTopUpdate (depInProof_8 K dep τ (((q : ℕ) : ℤ) ^ m))) R.Z) (K.π / 4) →
   K.S.ZModConditionSubmoduleCondition R.I₀ R.I R.F g (10 * K.π) 1
 def ExplicitInequalitiesCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
@@ -99,15 +99,15 @@ def DepPrimesCondition_7 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ}
 def DepPrimesCondition_9 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → SubgroupEquivLogCondition K q (fun l => m * rangeInclusion K τ l) (R.mvPolynomialEqAeval q m) R.F
 def DepPrimesCondition_6 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
-  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ ω : ι → ℝ≥0, (∀ l, ω l = τ l ∨ ω l = 0) → R.ScalarColumnImageDepCondition q ω →
+  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ ω : ι → ℝ≥0, (∀ l, ω l = τ l ∨ ω l = 0) → R.LocalBoxSumDefectDepCondition q ω →
   MatrixDepCondition K q (R.mvPolynomialEqAeval q m) R.F ω (R.subInProof_19 q m ω)
 def DepPrimesCondition_8 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
-  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ (ω : ι → ℝ≥0) (z : ι → K.C → ℤ) (g : subgroupEquiv),
+  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ (ω : ι → ℝ≥0) (z : ι → K.C → ℤ) (g : mixedRenamingGroup),
   (∀ l, ω l ≠ τ l ∨ top K τ l ≠ rangeInclusion K τ l → z l = 0) →
   subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) K.π → Real.log (q : ℕ) * dist (g • R.subInProof_19 q m ω) (R.subInProof_19 q m ω) ≤ K.erImpl 10 * K.J
 def DepPrimesCondition_10 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → (∀ l, τ l * K.J ≤ (m * rangeInclusion K τ l : ℕ) * Real.log (q : ℕ) ∧
-    (m * rangeInclusion K τ l : ℕ) * Real.log (q : ℕ) ≤ 2 * K.J) ∧ ∃ mv : (ι → K.C → ℤ) → subgroupEquiv, mv 0 = 1 ∧
+    (m * rangeInclusion K τ l : ℕ) * Real.log (q : ℕ) ≤ 2 * K.J) ∧ ∃ mv : (ι → K.C → ℤ) → mixedRenamingGroup, mv 0 = 1 ∧
   ∀ z, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) 2 z → (∀ l, top K τ l ≠ rangeInclusion K τ l → z l = 0) ∧
     subalgebraMvPolynomial (submoduleInProof_21 (mv z) R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) K.π ∧ subalgebraMvPolynomial (submoduleInProof_21 (mv z) R.F) (eNNRealIdentity (matrixDep_3 K dep z) R.F) K.π
 def DepStdCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (τ : ι → ℝ≥0),

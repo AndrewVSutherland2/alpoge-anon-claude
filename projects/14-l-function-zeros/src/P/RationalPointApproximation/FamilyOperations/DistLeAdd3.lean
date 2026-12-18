@@ -187,7 +187,7 @@ private theorem sqrtBound_3 {D d hLamEqLamSubmodule e₀ e₁ o t : ℝ} (hD : 0
 theorem distLeAdd_23 (hk : 0 < k) (hν : Function.Injective ν) {pt : ℤ × ℤ} (hptImpl : GcdCondition ν pt)
     {t : ℝ≥0} (ht : 0 < t) {R : ℕ} (ξ : Fin k → FamImpl w imageUniv_3) (hOneIdentity_16 : Fin k → FamImpl w Γ) (j : BtImpl × Γ → imageUniv_3)
     (hj : SubmoduleCondition_3 j) {e₀ e₁ o : ℝ} (he₀ : 0 ≤ e₀) (ho : 0 ≤ o) (hξ : ∀ v, CoeffCondition_3 (ξ v) (R / t) o)
-    (hValueNeZero_17 : ∀ v, CoeffCondition_3 (hOneIdentity_16 v) (R / t) o) {B : MixedSampleSpace → BtImpl} {X : MixedSampleSpace → Γ} (hBX : IsUniformLocal fun o => (B o, X o))
+    (argumentInProof_430 : ∀ v, CoeffCondition_3 (hOneIdentity_16 v) (R / t) o) {B : MixedSampleSpace → BtImpl} {X : MixedSampleSpace → Γ} (hBX : IsUniformLocal fun o => (B o, X o))
     (h₀ : ∀ v, dist ((ξ v).Y (fun o => j (B o, X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B)
       ((hOneIdentity_16 v).Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry B) ≤ e₀)
     (h₁ : conePairing ((aevalEqAlgebraMap hν pt t R ξ).Y fun o => j (B o, X o)) (entropyFiltration w.A.toGaussianGeometry B) ≤ e₁) :
@@ -217,7 +217,7 @@ theorem distLeAdd_23 (hk : 0 < k) (hν : Function.Injective ν) {pt : ℤ × ℤ
     obtain ⟨u, hu, hud⟩ := hξ v Z hZImpl
     exact distBound_97 ht hu hud
   have hL0Impl : ∀ v, dist (hLNonneg v) (t • (hOneIdentity_16 v).Y X) ≤ 2 * (t * o) + 1 := fun v => by
-    obtain ⟨u, hu, hud⟩ := hValueNeZero_17 v X hX
+    obtain ⟨u, hu, hud⟩ := argumentInProof_430 v X hX
     exact distBound_97 ht hu hud
   have hlab : ∀ v, dist (BinaryForms.roundedTruncation R (t • (ξ v).Y Z)) (SubSubalgebraCondition ⊞₂ hLNonneg v) ≤
       t * (radius F + e₀) + 4 * (t * o) + 4 := by

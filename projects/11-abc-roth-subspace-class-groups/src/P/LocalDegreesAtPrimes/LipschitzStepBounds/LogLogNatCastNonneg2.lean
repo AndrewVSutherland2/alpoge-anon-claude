@@ -1,6 +1,6 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.StepConditionEvalIdentityLipschitz
 import P.Framework.GaussianModels.StepRankIntegrals.GrpOverStep
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 open MeasureTheory
 open scoped NNReal ENNReal BigOperators
@@ -37,17 +37,17 @@ private theorem valueEqZero_1066 {A : ArithmeticGaussianGeometry} (q : Nat.Prime
 
 theorem hnPolynomialLog : PrimesIntegralIdentityCondition_5 := by
   intro A d q n n' hn hn'
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_natCast_nonneg _
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_natCast_nonneg _
   refine ⟨fun T => ?_, fun y => ?_, fun S T => ?_, fun y hy => ?_, fun y w => ?_⟩
   · have h := ClosedSubmoduleSystem.ClosedMatrixIdentityGrpOverCmpData.distCardUnit (T := (A.pl q).T) (A.isPure_and_localRank_eq_rank q T).1 n n'
     simp only [degLog, grpOverPrimes]
-    rw [add_sub_add_left_eq_sub, ← mul_sub, abs_mul, abs_of_nonneg differentiableOnEqExp]
-    exact mul_le_mul_of_nonneg_left h differentiableOnEqExp
+    rw [add_sub_add_left_eq_sub, ← mul_sub, abs_mul, abs_of_nonneg argumentInProof_397]
+    exact mul_le_mul_of_nonneg_left h argumentInProof_397
   · have h := ((A.pl q).integralIdentityIdentity y 0).2.2.2.2 n n' hn hn'
     rw [valueEqZero_1066, valueEqZero_1066, sub_zero, sub_zero, L2Filtration.valueEqZero_42] at h
     simp only [logInProof_34]
-    rw [sub_sub_sub_cancel_left, ← mul_sub, abs_mul, abs_of_nonneg differentiableOnEqExp, abs_sub_comm]
-    exact mul_le_mul_of_nonneg_left h differentiableOnEqExp
+    rw [sub_sub_sub_cancel_left, ← mul_sub, abs_mul, abs_of_nonneg argumentInProof_397, abs_sub_comm]
+    exact mul_le_mul_of_nonneg_left h argumentInProof_397
   · have h := ((A.pl q).integralIdentityIdentity (L2Filtration.ofLatticeElement S) (L2Filtration.ofLatticeElement T)).2.2.2.2 n L2Point.o hn (A.pl q).integralIdentityEqZero
     rw [(A.pl q).valueEqZero_16, (A.pl q).valueEqZero_16, sub_zero, sub_zero, stepIocEq_3 q S hn,
       stepIocEq_3 q T hn] at h
@@ -56,17 +56,17 @@ theorem hnPolynomialLog : PrimesIntegralIdentityCondition_5 := by
       rw [← L2Filtration.distIdentity_19, Real.sqrt_sq dist_nonneg]
     exact h.trans (mul_le_mul_of_nonneg_right hc dist_nonneg)
   · have h₁ := d.valueNonneg_4 hy
-    have h₂ := mul_le_mul_of_nonneg_left ((le_abs_self _).trans ((A.pl q).distBound_13 y n)) differentiableOnEqExp
+    have h₂ := mul_le_mul_of_nonneg_left ((le_abs_self _).trans ((A.pl q).distBound_13 y n)) argumentInProof_397
     simp only [logInProof_34]
     nlinarith
-  · have h := mul_le_mul_of_nonneg_left ((A.pl q).matrixEqDist y w).1 differentiableOnEqExp
+  · have h := mul_le_mul_of_nonneg_left ((A.pl q).matrixEqDist y w).1 argumentInProof_397
     simp only [logInProof_34]
     linarith
 
 theorem logLogNatCastNonneg_3 : PrimesIntegralIdentityCondition_9 := by
   intro A d q n hn
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_natCast_nonneg _
-  refine ⟨fun T c => ?_, fun C y z R hC hR xEqZero subringInProof_8 hy hz => ?_⟩
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_natCast_nonneg _
+  refine ⟨fun T c => ?_, fun C y z R hC hR argumentInProof_444 subringInProof_8 hy hz => ?_⟩
   · have hD := d.natAbsEqMul_2 c 0 (L2Filtration.ofLatticeElement T)
     have hb := (A.pl q).natAbsEqMul c 0 (L2Filtration.ofLatticeElement T) n
     rw [L2Filtration.natAbsEqX] at hD hb
@@ -74,11 +74,11 @@ theorem logLogNatCastNonneg_3 : PrimesIntegralIdentityCondition_9 := by
     ring
   · have hy' : StepLogCondition y 1 R := supportMonomialIff.2 hy
     have hz' : StepLogCondition z 1 R := supportMonomialIff.2 hz
-    have box := hC y z 1 R one_pos (by exact_mod_cast hR) xEqZero subringInProof_8 hy' hz'
+    have box := hC y z 1 R one_pos (by exact_mod_cast hR) argumentInProof_444 subringInProof_8 hy' hz'
     rw [div_one] at box
-    have col := mul_le_mul_of_nonneg_left (d.scalarColumnImageBound_3 one_pos xEqZero subringInProof_8 hy' hz' q n hn) differentiableOnEqExp
-    have part := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 hy' hz').sum_le_tsum {q} fun ℓ _ =>
-      mul_nonneg (Real.log_natCast_nonneg _) (scalarColumnImageNonneg ℓ y z)
+    have col := mul_le_mul_of_nonneg_left (d.localBoxSumDefectBound_3 one_pos argumentInProof_444 subringInProof_8 hy' hz' q n hn) argumentInProof_397
+    have part := (d.summableGtLog_2 one_pos argumentInProof_444 subringInProof_8 hy' hz').sum_le_tsum {q} fun ℓ _ =>
+      mul_nonneg (Real.log_natCast_nonneg _) (localBoxSumDefectNonneg ℓ y z)
     rw [Finset.sum_singleton] at part
     simp only [ArakelovDegree.primesLog] at box
     simp only [mul_add, mul_sub] at col

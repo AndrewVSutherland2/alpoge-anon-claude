@@ -10,7 +10,7 @@ open Matrix PureShimura PureShimura.L PureShimura.ChevalleyGroups PureShimura.LT
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 variable {n N l l₀ R b p : ℕ} {H : SingleSubmoduleSpanCoprimeData N l} {H₀ : SingleSubmoduleSpanCoprimeData n l₀}
 
-def ContainsSpecialLinearPrimeCondition (R : ℕ) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} (g : subgroupInProof_12 D C) : Prop := ContainsSpecialLinearImpl R ∧ Sc R g.s.L ∧ Sc R g.H₀.L ∧ ∀ i j, IsAlgebraicSubringCondition R (g.P₀ i j)
+def ContainsSpecialLinearPrimeCondition (R : ℕ) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} (g : subgroupInProof_12 D C) : Prop := IsLarge R ∧ Sc R g.s.L ∧ Sc R g.H₀.L ∧ ∀ i j, IsAlgebraicSubringCondition R (g.P₀ i j)
 def SubgroupTopCondition_3 (F : ℕ → ℕ) (X : Prop) {P : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime], padicAlgCl D C p → ℕ → Prop} (_ : X = SubgroupTopCondition_2 P) : Prop :=
   ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) (g : subgroupInProof_12 D C), Top.CastAddCondition D → ∀ R, ContainsSpecialLinearPrimeCondition R g → ∃ c ≤ F R, 0 < c ∧
     ∀ (p : ℕ) [Fact p.Prime] (e : padicAlgCl D C p), e.tosubgroupInProof_12 = g → c < p → P e c
@@ -20,11 +20,11 @@ theorem submoduleIdentity_83 (k) : finrankEqSubmodule (submoduleInProof_12 R k) 
 theorem submoduleIdentity_85 (j k) : finrankEqSubmodule^[j] (submoduleInProof_12 R k) = submoduleInProof_12 R (j + k) := (Function.iterate_add_apply _ _ _ _).symm
 theorem powBoundInProof_11 (k) : finrankEqSubmodule R ≤ submoduleInProof_12 R (k + 1) := powBoundInProof_27 (k := 1) le_add_self R
 theorem subgroupSubmodule (h : 99 ≤ R) {k} (a : k ≤ 99 := by omega) : subgroupInProof R k ≤ submoduleInProof_12 R 2 :=
-  derivIdealSheafIterate_pow_le (x := finrankEqSubmodule R) ((bLePow_2 R).trans le_self_add) ((derivIdealSheafIterate_pow_le le_self_add (by omega)).trans le_self_add)
+  pow_le_of_le_add_two (x := finrankEqSubmodule R) ((bLePow_2 R).trans le_self_add) ((pow_le_of_le_add_two le_self_add (by omega)).trans le_self_add)
 theorem ofIsomorphicEquiv (h : 99 ≤ R) (k) : 99 * submoduleInProof_12 R k ≤ submoduleInProof_12 R (k + 1) := (mulLeMax (h.trans (xLePow_2 k R)) le_rfl).trans (submoduleIdentity_83 k).le
 theorem sumLeSubmodule {f : Fin n × Fin n → ℕ} (c : n ≤ R) {k} (a : ∀ s, f s ≤ submoduleInProof_12 R (k + 1)) : ∑ s, f s ≤ submoduleInProof_12 R (k + 2) :=
   (Finset.sum_le_card_nsmul _ _ _ fun s _ => a s).trans ((mulLeMax (by simpa using (mulLeMax c c).trans (powBoundInProof_11 k)) le_rfl).trans (submoduleIdentity_83 _).le)
-theorem analyticAtEqSum (h : ContainsSpecialLinearImpl R) : 99 ≤ R ∧ R ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 3 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 5 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 6 ≤ submoduleInProof_12 R 30 ∧ 99 * submoduleInProof_12 R 30 ≤ submoduleInProof_12 R 31 ∧
+theorem analyticAtEqSum (h : IsLarge R) : 99 ≤ R ∧ R ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 3 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 5 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 6 ≤ submoduleInProof_12 R 30 ∧ 99 * submoduleInProof_12 R 30 ≤ submoduleInProof_12 R 31 ∧
     99 * submoduleInProof_12 R 31 ≤ submoduleInProof_12 R 32 ∧ 99 * submoduleInProof_12 R 32 ≤ submoduleInProof_12 R 33 :=
   have a := rBound_8 h
   have b : submoduleInProof_12 R 2 ≤ submoduleInProof_12 R 30 := powBoundInProof_27 (by omega) R
@@ -87,12 +87,12 @@ theorem submoduleEqM_2 (w : SubringCountableCondition) {ι σ τ : Type} (T : ι
   obtain ⟨u, hu⟩ := ((PadicEtaleCharts.GMemOfEqOfMemTheory.isSaturatedComapDistinct w e).int fun q => d0 (Int.eq_zero_of_dvd_of_natAbs_lt_natAbs q (d1.trans_lt l))).exists_left_inv
   refine ⟨of fun i j => u * z i j, Matrix.ext fun i j => ?_⟩
   rw [map_apply, of_apply, map_mul, map_intCast, show (z i j : ℂ) = _ from hz i j, ← mul_assoc, ← map_intCast (submoduleInProof_37 e), ← map_mul, hu, map_one, one_mul]⟩
-theorem castRingHomIdentity_8 (L : LieLattice n) : isKillingDistinct L ℂ = (Int.castRingHom ℂ).mapMatrix (isKillingDistinct L ℤ) := Matrix.ext fun _ _ => by simp [isKillingDistinct]
-theorem solve {L : LieLattice n} {x : MatrixMvPolynomialCondition n ℂ} (h : ∀ i, (isKillingDistinct L ℂ *ᵥ x) i ∈ (Int.castRingHom ℂ).range) (i) :
-    (isKillingDistinct L ℤ).det * x i ∈ (Int.castRingHom ℂ).range := by
-  have := aMembership_26 (M := (isKillingDistinct L ℂ).adjugate) (fun i j => by rw [castRingHomIdentity_8, ← RingHom.map_adjugate]; exact ⟨_, rfl⟩) h i
+theorem castRingHomIdentity_8 (L : LieLattice n) : killingMatrix L ℂ = (Int.castRingHom ℂ).mapMatrix (killingMatrix L ℤ) := Matrix.ext fun _ _ => by simp [killingMatrix]
+theorem solve {L : LieLattice n} {x : MatrixMvPolynomialCondition n ℂ} (h : ∀ i, (killingMatrix L ℂ *ᵥ x) i ∈ (Int.castRingHom ℂ).range) (i) :
+    (killingMatrix L ℤ).det * x i ∈ (Int.castRingHom ℂ).range := by
+  have := aMembership_26 (M := (killingMatrix L ℂ).adjugate) (fun i j => by rw [castRingHomIdentity_8, ← RingHom.map_adjugate]; exact ⟨_, rfl⟩) h i
   rwa [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec, castRingHomIdentity_8, ← RingHom.map_det] at this
-theorem detNeZero_47 (σ : Std H) : (isKillingDistinct H.L ℤ).det ≠ 0 := fun z => detBound σ (by rw [detIdentity_10, z, Int.cast_zero])
+theorem detNeZero_47 (σ : Std H) : (killingMatrix H.L ℤ).det ≠ 0 := fun z => detBound σ (by rw [detIdentity_10, z, Int.cast_zero])
 variable {Q : Matrix (Fin N) (Fin n) ℂ} (s : Sc R H.L) (s₀ : Sc R H₀.L) (h : 99 ≤ R)
 include s h
 theorem subgroupInProof_67 (σ : Std H) {J : Finset (Fin N)} {π} (a : subalgebraInProof_5 H.L π) (e : ∀ i, H.wt i ≠ 0 → π *ᵥ evalIdentity i = if i ∈ J then evalIdentity i else 0) : MvPolynomialIsHomogeneousCondition_2 (subgroupInProof R 3) π := by
@@ -138,13 +138,13 @@ theorem subgroupInProof_64 (q : MatrixStdSurjectiveProjectionData H H₀ Q) (d :
   have := solve (L := H₀.L) (x := (D : ℂ) • S *ᵥ evalIdentity j) (fun t => by
     rw [mulVec_smul, Pi.smul_apply, ← single_one_dotProduct t (_ *ᵥ _), traceIdentity, k, ← Matrix.mul_assoc, trace_mul_comm, ← Matrix.mul_assoc, q.hm,
       Matrix.mul_assoc, ← Matrix.mul_assoc Q, e, Matrix.one_mul, ← traceIdentity, ← smul_dotProduct, castRingHomIdentity_8]
-    exact sum_mem fun a _ => mul_mem (by rw [mulVec_single_one]; exact d2 a t) ⟨isKillingDistinct H.L ℤ a j, by simp⟩) i
+    exact sum_mem fun a _ => mul_mem (by rw [mulVec_single_one]; exact d2 a t) ⟨killingMatrix H.L ℤ a j, by simp⟩) i
   rw [mulVec_single_one] at this
   rw [Int.cast_mul, mul_assoc]
   exact this
 omit s₀
 theorem logHeightLeLog {z : ℤ} (a : BoundedDegreeCondition_3 R (3 + (3 + 1) * R + 1) z) : 2 ^ z.natAbs ≤ submoduleInProof_12 R 3 :=
-  (derivIdealSheafIterate_pow_le le_add_self (((a.mapDomainEqDegree (k := 2) h (by nlinarith)).trans (subgroupSubmodule h)).trans le_self_add)).trans (submoduleIdentity_83 2).le
+  (pow_le_of_le_add_two le_add_self (((a.mapDomainEqDegree (k := 2) h (by nlinarith)).trans (subgroupSubmodule h)).trans le_self_add)).trans (submoduleIdentity_83 2).le
 theorem natAbsNeZero (σ : Std H) : ∃ ν, ∑ t : Fin N × Fin N, 2 ^ (H.wt t.1 ⬝ᵥ ν - H.wt t.2 ⬝ᵥ ν).natAbs ≤ submoduleInProof_12 R 30 ∧
     ∀ t : {t : Fin N × Fin N // H.wt t.1 ≠ H.wt t.2}, (H.wt t.1.1 - H.wt t.1.2) ⬝ᵥ ν ≠ 0 := (vEqAdd h ((lLeN σ).trans s.1) 3).imp fun ν a =>
   have b := fun i j => a (H.wt i - H.wt j) fun k => ((s.wt σ i k).intermediateFieldGt h (s.wt σ j k)).le h

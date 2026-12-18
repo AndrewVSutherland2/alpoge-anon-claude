@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.PushNegIndepTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -33,11 +33,11 @@ theorem zModLePow_3 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.s
   obtain ⟨hX, hYMembership, eqvInProof_52⟩ := indepIff.1 hD
   obtain ⟨E', hEImpl, hind⟩ := MulSemiringActionRightInvTheory.zModGtSubmodule_3 w hP n realInProof_31 hX eqvInProof_52
   have hE'' := hEImpl
-  unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.ScCondition at hE''
+  unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.ScCondition at hE''
   have hclosedInProof := MulSemiringActionRightInvTheory.addGt_61 w hP hdivImpl
     (fun k => w.submoduleSubfieldZMod 1 (submoduleExpIdentity_31 k) (fun o' => -w.submoduleInProof_5 1 X o')) hYMembership E' (by convert hE''.1) hind
   refine ⟨E', hEImpl, hind, by convert hclosedInProof, ?_⟩
-  unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.ScCondition
+  unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.ScCondition
   refine ⟨by convert hclosedInProof, fun k τ' => ?_⟩
   dsimp only
   have h1 := hE''.2 () τ'

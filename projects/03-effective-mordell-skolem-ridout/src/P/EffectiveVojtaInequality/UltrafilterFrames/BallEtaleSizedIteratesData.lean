@@ -21,7 +21,7 @@ structure DualDualConditionExpansionData : Prop where
   arithmeticInProof : GrowthSteps.MonotoneConditionCondition
   parameters : ∀ a, GrowthSteps.CharZeroMvPolynomialCondition_4 a (GrowthSteps.arithmeticInProof a)^[81]
   factor : ∀ a, GrowthSteps.NumberFieldMvPolynomialCondition_21 a (GrowthSteps.arithmeticInProof a)^[81]
-  submoduleLeSum : One.NumberFieldRelativeInequalityAt
+  submoduleLeSum : One.ExplicitVanishingPolynomial
 
 structure ShortPrimesIteratesData : Prop where
   vecMulDiagonalMulOneDiv : PrimesMatrixCondition_2

@@ -34,7 +34,7 @@ theorem valuationIff_99 {p : ValuationSubring F → Prop} {q : FinitePlace F →
 include U
 
 theorem genusNotMemGoodReduction {C : SmoothCurve F} {x : C.Point} {j : C.field →ₐ[F] F⸨X⸩} (hx : OrderLocalRingCondition x j) (pos : 0 < C.genus)
-    {S : Finset (FinitePlace F)} (good : C.PrimeIsDedekindDomainCondition (idealNeZero S)) :
+    {S : Finset (FinitePlace F)} (good : C.IsGoodOutside (idealNeZero S)) :
     IsPointedCurve C.genus (regularOff j) ∧ ∀ w ∉ S, GoodReduction C.genus (regularOff j) w.1 :=
   ⟨(U.topFilter_2 F ⟨C, x, ∅, by simp, by simp⟩ j hx).1,
     (valuationIff_99 T S fun w O hO => (U.ratFunc_32 F C x w O hO).2 j pos hx).1 good⟩
@@ -52,7 +52,7 @@ theorem goodLogBound (pos : 0 < g) (h : NumberFieldFinrankCondition_49 g r a b B
 omit U in
 theorem submatrixIdentity_5 {C : SmoothCurve F} {x : C.Point} {j : C.field →ₐ[F] F⸨X⸩} (hx : OrderLocalRingCondition x j) (c : regularOff j) :
     ∃ f, j f = c.1 := by
-  obtain ⟨V, -, hV⟩ := (T.szpiroCount_3 F C).2.2 x
+  obtain ⟨V, -, hV⟩ := (T.points_laurentExpansions F C).2.2 x
   obtain ⟨f, -, hf⟩ := (hV j hx).le c.2
   exact ⟨f, hf⟩
 
@@ -143,7 +143,7 @@ theorem posIdealMembership (back : LaurentSeriesOrderTheory.NumberFieldSubalgebr
     obtain ⟨C, x, j, rfl, hx, rfl, -⟩ := T.pNeNatDegree_2 back pos aevalEqAlgebraMap
     obtain ⟨Δ, h₁, h₂, hI⟩ := U.topFilter_5 F C x j I hx ne idealMembership
     exact ⟨⟨C, x, Δ, h₁, h₂⟩, rfl, (idealIdentity_3 T U (P := ⟨C, x, Δ, h₁, h₂⟩) hx hI).2.2.symm.trans deg⟩
-  · obtain ⟨j, hx⟩ := (T.szpiroCount_3 F P.C).1 P.x
+  · obtain ⟨j, hx⟩ := (T.points_laurentExpansions F P.C).1 P.x
     obtain ⟨aevalEqAlgebraMap, I, hI, ne, idealMembership, -⟩ := U.topFilter_2 F P j hx
     exact ⟨_, (valuationIff_99 T ((matrixInProof_15 F _ _ pos aevalEqAlgebraMap).2 I ne idealMembership).toFinset fun w O hO =>
       (U.topFilter_4 F P w O hO).1 j I pos hx hI).2 fun w hw => by simpa using hw⟩

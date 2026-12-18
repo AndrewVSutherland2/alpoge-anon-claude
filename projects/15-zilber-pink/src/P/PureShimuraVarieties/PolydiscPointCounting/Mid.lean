@@ -8,7 +8,7 @@ import P.PureShimuraVarieties.PolydiscPointCounting.TupleSort
 import P.PureShimuraVarieties.PolydiscPointCounting.AbsNeZeroEventuallyAll
 import P.PureShimuraVarieties.PolydiscPointCounting.Chart2
 import P.PureShimuraVarieties.PolydiscPointCounting.StarConjTransposeMul
-import P.PureShimuraVarieties.SiegelSets.CutOutInWeight
+import P.PureShimuraVarieties.SiegelSets.ClosedOnLargerSupport
 import P.PureShimuraVarieties.PolydiscPointCounting.NatAddCastAdd
 import P.PureShimuraVarieties.PolydiscPointCounting.BaseRedIdx
 import P.PureShimuraBounds.AlgebraicPointConditions.AckAckMonoLeft

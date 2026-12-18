@@ -7,13 +7,13 @@ open Finset
 open scoped Nat
 
 def finrankEqSubmodule (x : ℕ) : ℕ := (x + 2) ^ (x + 2)
-theorem derivIdealSheafIterate_pow_le {a b x : ℕ} (ha : a ≤ x + 2) (hb : b ≤ x + 2) : a ^ b ≤ finrankEqSubmodule x :=
+theorem pow_le_of_le_add_two {a b x : ℕ} (ha : a ≤ x + 2) (hb : b ≤ x + 2) : a ^ b ≤ finrankEqSubmodule x :=
   (Nat.pow_le_pow_left ha _).trans (Nat.pow_le_pow_right (by omega) hb)
-theorem monotoneInProof : Monotone finrankEqSubmodule := fun _ _ h => derivIdealSheafIterate_pow_le (by omega) (by omega)
-theorem idealLeValuationBound (x : ℕ) : (x + 2) * (x + 2) ≤ finrankEqSubmodule x := (sq _).symm.trans_le (derivIdealSheafIterate_pow_le le_rfl (by omega))
+theorem monotoneInProof : Monotone finrankEqSubmodule := fun _ _ h => pow_le_of_le_add_two (by omega) (by omega)
+theorem idealLeValuationBound (x : ℕ) : (x + 2) * (x + 2) ≤ finrankEqSubmodule x := (sq _).symm.trans_le (pow_le_of_le_add_two le_rfl (by omega))
 theorem mulLeMax {a b x : ℕ} (ha : a ≤ x) (hb : b ≤ x) : a * b ≤ finrankEqSubmodule x := (Nat.mul_le_mul (by omega) (by omega)).trans (idealLeValuationBound x)
 theorem bLePow_2 (x : ℕ) : x ≤ finrankEqSubmodule x := by nlinarith [idealLeValuationBound x]
-theorem isUnitFactorial (x : ℕ) : x ! ≤ finrankEqSubmodule x := (Nat.factorial_le_pow x).trans (derivIdealSheafIterate_pow_le (by omega) (by omega))
+theorem isUnitFactorial (x : ℕ) : x ! ≤ finrankEqSubmodule x := (Nat.factorial_le_pow x).trans (pow_le_of_le_add_two (by omega) (by omega))
 theorem xLePow_2 (k x : ℕ) : x ≤ finrankEqSubmodule^[k] x := Function.id_le_iterate_of_id_le bLePow_2 k x
 theorem powBoundInProof_27 {k l : ℕ} (h : k ≤ l) (x : ℕ) : finrankEqSubmodule^[k] x ≤ finrankEqSubmodule^[l] x := Function.monotone_iterate_of_id_le bLePow_2 h x
 theorem ackBound_39 (x : ℕ) : finrankEqSubmodule x ≤ ack 3 (ack 3 x) := by
@@ -119,7 +119,7 @@ theorem submoduleInProof_28.smImpl {d : ℕ} (o : submoduleInProof_28 v B (d * z
   · by_cases l : i < 2 * Fintype.card ι
     · rw [show i = (⟨i, l⟩ : Fin _).1 from rfl, co, ← Nat.cast_pow, abs_mul, Nat.abs_cast, ← Int.natCast_natAbs, ← Nat.cast_mul, Nat.cast_le]
       refine (Nat.mul_le_mul (b' _) ((Nat.pow_le_pow_left hd _).trans (p _))).trans
-        (le_trans ?_ (derivIdealSheafIterate_pow_le (a := 2 * B) (b := 4 * B + 1) (by nlinarith) (by nlinarith)))
+        (le_trans ?_ (pow_le_of_le_add_two (a := 2 * B) (b := 4 * B + 1) (by nlinarith) (by nlinarith)))
       rw [mul_assoc, ← pow_add, pow_succ', show 2 * B + 2 * B = 4 * B by ring]
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)
     · rw [coeff_eq_zero_of_degree_lt (dg.trans_le (Nat.cast_le.2 (not_lt.1 l)))]; simp
@@ -149,7 +149,7 @@ theorem valuationLtOne_7 [DecidableEq ι] {c : ι → K} {k : ι} (h : subringIn
     (-q * P.coeff i)).mono (B' := finrankEqSubmodule R) ((sum_le_card_nsmul _ _ (R ^ R * R) fun i _ => by
       simpa [Int.natAbs_mul] using Nat.mul_le_mul q1Impl (optionEquivLeftCoeff i)).trans (by
         rw [card_range, smul_eq_mul, ← pow_succ]
-        exact (Nat.mul_le_mul_right _ dg).trans ((pow_succ' _ _).ge.trans (derivIdealSheafIterate_pow_le (by omega) le_rfl))))
+        exact (Nat.mul_le_mul_right _ dg).trans ((pow_succ' _ _).ge.trans (pow_le_of_le_add_two (by omega) le_rfl))))
   convert this using 1
   rw [aeval_eq_sum_range, sum_range_succ, add_eq_zero_iff_neg_eq] at ev
   have e : (R ! : K) = P.coeff P.natDegree * q := by exact_mod_cast congrArg (Int.cast : ℤ → K) hq
@@ -160,7 +160,7 @@ theorem valuationLtOne_7 [DecidableEq ι] {c : ι → K} {k : ι} (h : subringIn
   rw [mul_right_comm _ (q : K), ← ev]; ring
 theorem fIffEqOne [DecidableEq ι] (c : ι → K) : fIff R c 0 = 1 := by simp [fIff]
 theorem addBound_135 [DecidableEq ι] (h : Fintype.card ι ≤ R) : Fintype.card (ι → Fin (R + 1)) ≤ finrankEqSubmodule R := by
-  rw [Fintype.card_fun, Fintype.card_fin]; exact derivIdealSheafIterate_pow_le (by omega) (by omega)
+  rw [Fintype.card_fun, Fintype.card_fin]; exact pow_le_of_le_add_two (by omega) (by omega)
 theorem contDiffAtGtSum {s : Finset α} {f : α → K} (c : s.card ≤ R) (h : ∀ a ∈ s, subringInProof_5 R (f a)) : subringInProof_5 (finrankEqSubmodule^[4] R) (∑ a ∈ s, f a) := by
   classical
   refine submoduleInProof_28.smImpl (B := finrankEqSubmodule (finrankEqSubmodule R)) (v := fIff R fun a : s => f a) (fun e => ?_) (fIffEqOne _) R.factorial_pos ((isUnitFactorial R).trans (bLePow_2 _))
@@ -172,9 +172,9 @@ theorem subringMembership_17 {s : Finset α} {f : α → K} (c : s.card ≤ R) (
   have := bLePow_2 R
   have := isUnitFactorial R
   refine submoduleInProof_28.smImpl (B := finrankEqSubmodule (finrankEqSubmodule R)) (d := R ! ^ s.card) (v := fIff R fun a : s => f a) (fun e => ?_) (fIffEqOne _) (by positivity)
-    (derivIdealSheafIterate_pow_le (by omega) (by omega)) ((addBound_135 (by simpa using c)).trans (bLePow_2 _))
+    (pow_le_of_le_add_two (by omega) (by omega)) ((addBound_135 (by simpa using c)).trans (bLePow_2 _))
   rw [Nat.cast_pow, ← prod_const, ← prod_mul_distrib, ← prod_coe_sort]
-  exact (submoduleInProof_28.inlMemInr (fun a _ => valuationLtOne_7 (h a.1 a.2)) e).mono (derivIdealSheafIterate_pow_le (by omega) (by simp; omega))
+  exact (submoduleInProof_28.inlMemInr (fun a _ => valuationLtOne_7 (h a.1 a.2)) e).mono (pow_le_of_le_add_two (by omega) (by simp; omega))
 theorem subringInProof_5.add (h : subringInProof_5 R x) (h' : subringInProof_5 R y) (l : 2 ≤ R) : subringInProof_5 (finrankEqSubmodule^[4] R) (x + y) := by
   simpa using contDiffAtGtSum (s := univ) (f := ![x, y]) l fun a _ => by fin_cases a <;> assumption
 theorem subringInProof_5.mul (h : subringInProof_5 R x) (h' : subringInProof_5 R y) (l : 2 ≤ R) : subringInProof_5 (finrankEqSubmodule^[4] R) (x * y) := by
@@ -239,7 +239,7 @@ theorem cardBound_8 (h : P.totalDegree ≤ R) : P.support.card ≤ finrankEqSubm
   classical
   refine (card_le_card_of_injOn (t := Fintype.piFinset fun _ => range (R + 1)) (fun m : σ →₀ ℕ => ⇑m)
     (fun m k => by simpa [Nat.lt_succ_iff] using aevalLeDegree h k) DFunLike.coe_injective.injOn).trans ?_
-  simpa using derivIdealSheafIterate_pow_le (a := R + 1) (b := Fintype.card σ) (x := R) (by omega) (by omega)
+  simpa using pow_le_of_le_add_two (a := R + 1) (b := Fintype.card σ) (x := R) (by omega) (by omega)
 theorem prodMembership_9 {s : Finset α} {f : α → MvPolynomial σ K} (c : s.card ≤ R) (h : ∀ a ∈ s, submoduleAddSubmonoid R (f a)) :
     submoduleAddSubmonoid (finrankEqSubmodule^[8] R) (∏ a ∈ s, f a) := by
   classical
@@ -249,7 +249,7 @@ theorem prodMembership_9 {s : Finset α} {f : α → MvPolynomial σ K} (c : s.c
   rw [← prod_coe_sort, prod_congr rfl fun (a : s) _ => (f a).as_sum, prod_univ_sum, coeff_sum]
   refine contDiffAtGtSum (R := finrankEqSubmodule^[4] R) (le_trans ?_ (powBoundInProof_27 (k := 2) (by omega) R)) fun g _ => ?_
   · rw [Fintype.card_piFinset]
-    exact (prod_le_pow_card _ _ (finrankEqSubmodule R) fun a _ => cardBound_8 n (h a.1 a.2).1).trans (derivIdealSheafIterate_pow_le (x := finrankEqSubmodule R) (by omega) (by simp; omega))
+    exact (prod_le_pow_card _ _ (finrankEqSubmodule R) fun a _ => cardBound_8 n (h a.1 a.2).1).trans (pow_le_of_le_add_two (x := finrankEqSubmodule R) (by omega) (by simp; omega))
   · rw [← monomial_sum_prod]
     exact subringMonomial_2 (subringMembership_17 (by simpa using c) fun a _ => (h a.1 a.2).2 _) _ _
 theorem submoduleAddSubmonoid.mul (h : submoduleAddSubmonoid R P) (h' : submoduleAddSubmonoid R Q) (l : 2 ≤ R) : submoduleAddSubmonoid (finrankEqSubmodule^[8] R) (P * Q) := by

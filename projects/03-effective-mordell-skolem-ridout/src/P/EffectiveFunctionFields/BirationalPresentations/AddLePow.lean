@@ -46,7 +46,7 @@ theorem coeffLeLog {σ : Type} {b : ℕ} {P : MvPolynomial σ ℤ} (hP : Bounded
       linarith [Real.log_le_sub_one_of_pos (zero_lt_two (α := ℝ))]
     _ = b := mul_one _
 
-theorem mulLePow_66 {G : ℕ → ℕ} (hG : ValuationCondition G) {g d t a e k valuationLtIsAlgebraic bs B valueEqZero_52 N : ℕ} (hg : 1 ≤ g)
+theorem mulLePow_66 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g d t a e k valuationLtIsAlgebraic bs B valueEqZero_52 N : ℕ} (hg : 1 ≤ g)
     (hd : d ≤ g) (ht : t ≤ G g) (ha : a = g * (d * t * g + 1)) (mvPolynomialOptionEquivPolynomial : e + k ≤ G (g + a))
     (hgs : valuationLtIsAlgebraic = d + a + e + k + g) (hbs : bs = G g + g + a + e + 2) (hB : B = d * (G g * g))
     (hAddIdentity_12 : valueEqZero_52 = G valuationLtIsAlgebraic + g + 2 + bs + 2 * B + a * g + e * B)

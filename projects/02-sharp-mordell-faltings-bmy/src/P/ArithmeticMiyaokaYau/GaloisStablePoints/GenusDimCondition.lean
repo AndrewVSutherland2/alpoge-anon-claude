@@ -85,9 +85,9 @@ theorem dimInProof (T : BallEtaleSizedIteratesData) (matrixIdentity_5 : Valuatio
       (fun i j => by simpa [Pi.single_apply, eq_comm] using congrFun (hρ (Pi.single j 1)) (i.castLE hν'))
       (Fin.castLE_injective _) (fun i j j' k => co (fun j => β.1 q ^ m j) _ (ht.wr j j' k) i)
       (fun i j k hj => co (fun _ => β.1 q) _ (ht.sq j k hj) i) sp
-    obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := mid _ _ (max_lt h (sub_lt_self _ hη))
+    obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := mid _ _ (max_lt h (sub_lt_self _ hη))
     rw [max_lt_iff] at w1Impl
-    have submoduleExpSym := (iffUnfoldNegPos finsuppStrictBound).mp w1Impl.1
+    have submoduleExpSym := (iffUnfoldNegPos argumentInProof_399).mp w1Impl.1
     have n1 : ∀ i : Fin ν, (1 : ℝ) ≤ m i := fun i => Nat.one_le_cast.mpr (hm' i)
     have n2Impl : ∀ i : Fin ν, m i * (τ - y) ≤ M.lengthInProof (σ i) := fun i => by
       have := (iffUnfoldNegLeNegIff (pow_ne_zero _ q0) (mul_ne_zero y0Impl (c0 _ (σ2 i).1))).mpr (hn ▸ (σ2 i).2)
@@ -95,16 +95,16 @@ theorem dimInProof (T : BallEtaleSizedIteratesData) (matrixIdentity_5 : Valuatio
       nlinarith [n1 i]
     have sub : Finset.univ.image σ ⊆ E := Finset.image_subset_iff.mpr fun i _ => (σ2 i).1
     refine ⟨_, w, sub, Finset.forall_mem_image.mpr fun i _ => ⟨submoduleExpSym, fun _ => ?_⟩, fun φ hφ a => ?_, ?_⟩
-    · refine (hl.size _ (σ2 i).1).2 ▸ lt finsuppStrictBound (c0 _ (σ2 i).1) ?_
+    · refine (hl.size _ (σ2 i).1).2 ▸ lt argumentInProof_399 (c0 _ (σ2 i).1) ?_
       nlinarith [n1 i, n2Impl i, c2 _ (σ2 i).1]
     · choose! e e1 e2 using hφ.2.2
       obtain ⟨f1, f2⟩ := hl.split le_rfl (fromBlocksIdentity 2).2.2.1 sub e (fun γ h => (e1 γ h).trans submoduleExpSym.le) ⟨hφ.1, hφ.2.1⟩
       obtain ⟨ψ, hψ⟩ : ∃ ψ, ψ = φ - ∑ γ ∈ Finset.univ.image σ, e γ • g 2 γ := ⟨_, rfl⟩
       rw [← hψ] at f1 f2
-      have detBound := ArithmeticLocCondition_2.derivIdealSheafIterate_pow_le k3 (2 * dim (genusImpl Ω F) 2)
+      have detBound := ArithmeticLocCondition_2.valuation_pow_le_one k3 (2 * dim (genusImpl Ω F) 2)
       have f3Impl := (fromBlocksIdentity 2).2.2.1 (spanIdentityEq detBound (aMembership_8 f1))
       have s2 := (sc 2 (by simp)).1
-      have oneMemPow := hc.op _ (h5 Ω F X β.1 _ ν G q 0 κ (μ ^ 2) _ k3 (ArithmeticLocCondition_2.derivIdealSheafIterate_pow_le hE.small.2.le 2) (by simp) sc
+      have oneMemPow := hc.op _ (h5 Ω F X β.1 _ ν G q 0 κ (μ ^ 2) _ k3 (ArithmeticLocCondition_2.valuation_pow_le_one hE.small.2.le 2) (by simp) sc
         ((fromBlocksIdentity 2).2.2.2 30) f3Impl fun z hz => by
         obtain ⟨f, u1, primrecGtUnpair, wittVector⟩ := hu L Ω F t₀ hB hg X β S M hM hE.primInProof E hE.mulMemOfReal
           (.range fun j : Fin (dim (genusImpl Ω F) 2) => (if ν ≤ j then κ else 0 * κ) • G 2 j) (by
@@ -133,7 +133,7 @@ theorem dimInProof (T : BallEtaleSizedIteratesData) (matrixIdentity_5 : Valuatio
               exact zero_le) z hz
         rw [← add_sub_cancel f (_ * z), smul_add]
         exact addIdentity_7 (affinePointSubset (fun _ h => aMembership_8 (.inl h)) (sp f u1 primrecGtUnpair))
-          (spanIdentityEq (ArithmeticLocCondition_2.derivIdealSheafIterate_pow_le hE.small.2.le 2) (affinePointSubset (fun _ h => aMembership_8 (.inr h)) wittVector))) a
+          (spanIdentityEq (ArithmeticLocCondition_2.valuation_pow_le_one hE.small.2.le 2) (affinePointSubset (fun _ h => aMembership_8 (.inr h)) wittVector))) a
       rw [← hξ a _ (Submodule.smul_mem _ _ f3Impl.1)] at oneMemPow
       rw [eq_sub_iff_add_eq.mp hψ |>.symm, map_add, map_sum]
       refine NNReal.coe_le_coe.mpr (β.1.map_add_le (g := ⟨_, (Real.exp_pos _).le⟩) (NNReal.coe_le_coe.mp ?_)
@@ -144,7 +144,7 @@ theorem dimInProof (T : BallEtaleSizedIteratesData) (matrixIdentity_5 : Valuatio
           (show 4 + 2 * dim (genusImpl Ω F) 2 ≤ n by omega)) _) _).trans_eq (by ring)
       · have d := (hl.dual γ (sub h) 2 le_rfl).1
         rw [map_smul, smul_eq_mul, map_mul, hξ a _ d.1]
-        exact (NNReal.coe_le_coe.mpr (mul_le_mul_left (e1 γ h) _)).trans ((expIff_2 finsuppStrictBound _ _).mp
+        exact (NNReal.coe_le_coe.mpr (mul_le_mul_left (e1 γ h) _)).trans ((expIff_2 argumentInProof_399 _ _).mp
           ((pl _ d a).trans (Real.exp_le_exp.mpr (by linarith [w1Impl.2]))))
     · rw [Finset.sum_image σ1.injOn, Finset.sum_range, Finset.mul_sum, Finset.sum_mul]
       refine Finset.sum_le_sum fun i _ => ?_

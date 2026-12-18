@@ -10,20 +10,20 @@ open Arithmetic.V.EffectiveForm
 
 variable {G : ℕ → ℕ}
 
-theorem bStrictBound_2 (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+theorem bStrictBound_2 (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
   induction hij with
   | refl => exact le_rfl
   | step _ ih => rw [Function.iterate_succ_apply']; exact ih.trans (bStrictBound_2 hG _).le
 
-theorem monotoneGtPow (hG : ValuationCondition G) (i : ℕ) {b b' : ℕ} (h : b ≤ b') : G^[i] b ≤ G^[i] b' :=
+theorem monotoneGtPow (hG : IsGrowthFunction G) (i : ℕ) {b b' : ℕ} (h : b ≤ b') : G^[i] b ≤ G^[i] b' :=
   hG.1.iterate i h
 
-theorem addLeMax (hG : ValuationCondition G) (b i : ℕ) : b + i ≤ G^[i] b := by
+theorem addLeMax (hG : IsGrowthFunction G) (b i : ℕ) : b + i ≤ G^[i] b := by
   induction i with
   | zero => simp
   | succ i ih =>
@@ -31,10 +31,10 @@ theorem addLeMax (hG : ValuationCondition G) (b i : ℕ) : b + i ≤ G^[i] b := 
     have := bStrictBound_2 hG (G^[i] b)
     omega
 
-theorem powBoundInProof_363 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : G^[i] b ≤ G^[j] b' :=
+theorem powBoundInProof_363 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : G^[i] b ≤ G^[j] b' :=
   (powBoundInProof_6 hG b hij).trans (monotoneGtPow hG j hb)
 
-theorem addLeMax_3 (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+theorem addLeMax_3 (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b := by
   have h2 : (G^[i] b + 2) ^ 2 ≤ (G^[i] b + 2) ^ (G^[i] b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have hG' : (G^[i] b + 2) ^ (G^[i] b + 2) ≤ G^[i + 1] b := by
@@ -43,7 +43,7 @@ theorem addLeMax_3 (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i]
   have hsq : (G^[i] b + 2) ^ 2 = G^[i] b * G^[i] b + 4 * G^[i] b + 4 := by ring
   constructor <;> omega
 
-theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {i : ℕ} (hi : i ≤ 99) (b : ℕ) : G^[i] b ≤ G' b := by
+theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {i : ℕ} (hi : i ≤ 99) (b : ℕ) : G^[i] b ≤ G' b := by
   have h := hJImpl.2 b
   simp only [Function.iterate_one, jump] at h
   refine le_trans (powBoundInProof_6 hJImpl.1 b ?_) h

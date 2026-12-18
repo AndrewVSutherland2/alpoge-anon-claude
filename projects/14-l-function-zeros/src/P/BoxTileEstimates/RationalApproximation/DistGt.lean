@@ -6,7 +6,7 @@ public import P.BoxTileEstimates.RationalApproximation.FilterIndicator
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.OneDivMulEqDivPowLePowIffLeftTheory
+namespace ArtinLSeries.CoreApproximation.OneDivMulEqDivPowLePowIffLeftTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem distGt_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {x x' : w.A.M.F} {o : ℝ} (hx : w.IsHomogeneousSubalgebraCondition x sc.G sc.G o)
@@ -78,4 +78,4 @@ theorem distGt_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTe
   rw [dist_comm x y, dist_comm x' z] at a2
   linarith
 
-end ArtinLSeries.FullImpl.OneDivMulEqDivPowLePowIffLeftTheory
+end ArtinLSeries.CoreApproximation.OneDivMulEqDivPowLePowIffLeftTheory

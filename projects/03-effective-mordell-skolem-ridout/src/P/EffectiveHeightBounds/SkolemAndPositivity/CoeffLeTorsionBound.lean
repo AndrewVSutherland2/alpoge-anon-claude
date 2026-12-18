@@ -8,32 +8,32 @@ namespace Arithmetic.Roth.Positivity
 open Arithmetic.Roth.Subspace NumberField
 
 private theorem zpowNegProdInvDistribEq {n : ℕ} (x : Fin n → ℂ) (b : Fin n → ℤ) :
-    arithmeticRoth_11 x (-b) = (arithmeticRoth_11 x b)⁻¹ := by
-  simp [arithmeticRoth_11, zpow_neg, Finset.prod_inv_distrib]
+    laurentMonomial x (-b) = (laurentMonomial x b)⁻¹ := by
+  simp [laurentMonomial, zpow_neg, Finset.prod_inv_distrib]
 
 private theorem powIdentity_146 {n : ℕ} (x : Fin n → ℂ) (b : Fin n → ℤ) (q : ℕ) :
-    arithmeticRoth_11 (fun j => x j ^ q) b = arithmeticRoth_11 x b ^ q := by
-  simp only [arithmeticRoth_11, ← Finset.prod_pow]
+    laurentMonomial (fun j => x j ^ q) b = laurentMonomial x b ^ q := by
+  simp only [laurentMonomial, ← Finset.prod_pow]
   refine Finset.prod_congr rfl fun j _ => ?_
   rw [← zpow_natCast, ← zpow_natCast (x j ^ b j), ← zpow_mul, ← zpow_mul, mul_comm]
 
-private theorem normEqOne_6 {n : ℕ} {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x)
-    (b : Fin n → ℤ) : ‖arithmeticRoth_11 x b‖ = 1 := by
-  rw [arithmeticRoth_11, norm_prod]
+private theorem normEqOne_6 {n : ℕ} {x : Fin n → ℂ} (hx : OnUnitTorus x)
+    (b : Fin n → ℤ) : ‖laurentMonomial x b‖ = 1 := by
+  rw [laurentMonomial, norm_prod]
   exact Finset.prod_eq_one fun j _ => by rw [norm_zpow, hx j, one_zpow]
 
-private theorem starRingEndIdentity_4 {n : ℕ} {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x)
-    (b : Fin n → ℤ) : starRingEnd ℂ (arithmeticRoth_11 x b) = arithmeticRoth_11 x (-b) := by
+private theorem starRingEndIdentity_4 {n : ℕ} {x : Fin n → ℂ} (hx : OnUnitTorus x)
+    (b : Fin n → ℤ) : starRingEnd ℂ (laurentMonomial x b) = laurentMonomial x (-b) := by
   rw [zpowNegProdInvDistribEq, Complex.inv_eq_conj (normEqOne_6 hx b)]
 
-private theorem powGt_25 {n : ℕ} {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x) (q : ℕ) :
-    ArithmeticRothCondition_2 (fun j => x j ^ q) := fun j => by
+private theorem powGt_25 {n : ℕ} {x : Fin n → ℂ} (hx : OnUnitTorus x) (q : ℕ) :
+    OnUnitTorus (fun j => x j ^ q) := fun j => by
   simp only [norm_pow, hx j, one_pow]
 
 private theorem castLEIdentity {n s : ℕ} (hsn : s ≤ n) (x : Fin n → ℂ) (b : Fin s → ℤ) :
-    arithmeticRoth_11 x (fun i : Fin n => if hi : (i : ℕ) < s then b ⟨i, hi⟩ else 0) =
-      arithmeticRoth_11 (fun i : Fin s => x (Fin.castLE hsn i)) b := by
-  unfold arithmeticRoth_11
+    laurentMonomial x (fun i : Fin n => if hi : (i : ℕ) < s then b ⟨i, hi⟩ else 0) =
+      laurentMonomial (fun i : Fin s => x (Fin.castLE hsn i)) b := by
+  unfold laurentMonomial
   have hsub : (Finset.univ : Finset (Fin s)).map ⟨Fin.castLE hsn, Fin.castLE_injective hsn⟩ ⊆
       (Finset.univ : Finset (Fin n)) := Finset.subset_univ _
   rw [← Finset.prod_subset hsub, Finset.prod_map]
@@ -51,9 +51,9 @@ private theorem sumIdentity_202 {M : Type*} [AddCommMonoid M] (n : ℕ) (f : Fin
   rfl
 
 private theorem starRingEndEqSum {n : ℕ} (a : Fin n → ℂ) (E : Fin n → Fin n → ℤ)
-    {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x) :
-    ∑ s, (a s * arithmeticRoth_11 x (E s) + starRingEnd ℂ (a s) * arithmeticRoth_11 x (-E s)) =
-      ((2 * ∑ s, (a s * arithmeticRoth_11 x (E s)).re : ℝ) : ℂ) := by
+    {x : Fin n → ℂ} (hx : OnUnitTorus x) :
+    ∑ s, (a s * laurentMonomial x (E s) + starRingEnd ℂ (a s) * laurentMonomial x (-E s)) =
+      ((2 * ∑ s, (a s * laurentMonomial x (E s)).re : ℝ) : ℂ) := by
   push_cast [Finset.mul_sum]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [← starRingEndIdentity_4 hx, ← map_mul, Complex.add_conj]
@@ -102,7 +102,7 @@ private theorem finrankLeNorm_2 {K : Type} [Field K] [NumberField K] (σ : K →
     rw [← sub_eq_add_neg, valueEqZero_352] at h1
     linarith
   rw [map_sub, map_one] at hL
-  have differentiableOnEqExp : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
+  have argumentInProof_397 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
   have hform : formHeight ![w - 1] = formHeightInProof (w - 1) := rfl
   calc 1 / ((3 : ℝ) ^ (Module.finrank ℚ K * (A + 1)))
       ≤ 1 / Real.exp ((Module.finrank ℚ K * (A + 1) : ℕ) : ℝ) :=
@@ -163,17 +163,17 @@ private theorem normStrictBound_24 {K : Type} [Field K] [NumberField K] (σ : K 
     (τ : K →+* K) (hτ : ∀ x, σ (τ x) = starRingEnd ℂ (σ x)) (n h : ℕ) (β : Fin n → K)
     (filterInProof_54 : ∀ s, β s ≠ 0) (formHeightInProof_10 : ∀ s, formHeightInProof (β s) ≤ h) :
     ∃ (L : ℕ) (E : Fin n → Fin n → ℤ) (y : Fin n → ℂ), 0 < L ∧
-      L ≤ torsionBound (Module.finrank ℚ K) ∧ ArithmeticRothCondition_2 y ∧
-      (∀ s j, |E s j| ≤ (factorialInProof_28 n (arithmeticRoth_19 n (Module.finrank ℚ K)
+      L ≤ torsionBound (Module.finrank ℚ K) ∧ OnUnitTorus y ∧
+      (∀ s j, |E s j| ≤ (factorialInProof_28 n (multRelationBound n (Module.finrank ℚ K)
         (2 * h * torsionBound (Module.finrank ℚ K))) : ℤ)) ∧
-      (∀ s, σ ((β s * (τ (β s))⁻¹) ^ L) = arithmeticRoth_11 y (E s)) ∧
-      ∀ z : Fin n → ℂ, ArithmeticRothCondition_2 z → ∀ k : ℕ, 0 < k → ∃ q : ℕ,
-        ∀ s, ‖σ ((β s * (τ (β s))⁻¹) ^ L) ^ q - arithmeticRoth_11 z (E s)‖ < 1 / (k : ℝ) := by
+      (∀ s, σ ((β s * (τ (β s))⁻¹) ^ L) = laurentMonomial y (E s)) ∧
+      ∀ z : Fin n → ℂ, OnUnitTorus z → ∀ k : ℕ, 0 < k → ∃ q : ℕ,
+        ∀ s, ‖σ ((β s * (τ (β s))⁻¹) ^ L) ^ q - laurentMonomial z (E s)‖ < 1 / (k : ℝ) := by
   have stdAddCharInProof_10 : NumberFieldTorsionBoundCondition := torsionOrderTorsionOrderPos
   have arithmeticAllDegreesForm : NumberFieldFinrankCondition_173 :=
     finrankPiFinset hTcardFinrank finrankFinrankPos_14 valueNonnegLogBound
   have hx'UInProof_4 : SubmoduleSpanCondition_17 := expIdentitySubmodule
-  have hconstInProof_2 : ArithmeticRothCondition_12 := pushNotInProof_8
+  have hconstInProof_2 : TorusPowApproxInWindow := pushNotInProof_8
   have scaleInProof_6 : NumberFieldCardCondition_7 := valueNonnegLogBound
   classical
   obtain ⟨L, hL0Impl, logDiscr_23, hStarRingEnd_9⟩ := stdAddCharInProof_10 K
@@ -206,15 +206,15 @@ private theorem normStrictBound_24 {K : Type} [Field K] [NumberField K] (σ : K 
     nlinarith [mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg L : (0 : ℝ) ≤ L),
       mul_le_mul_of_nonneg_right hlength (by positivity : (0 : ℝ) ≤ 2 * h)]
   obtain ⟨r, b, hStepEqLeISup, hMvPolynomialIdentity_42, hbspanImpl⟩ := arithmeticAllDegreesForm K n ν realInProof_151 realInProof_32 hFormHeightIdentity
-  have hStarRingEnd_3 : ArithmeticRothCondition_2 (fun j => σ (ν j)) := fun j => by
+  have hStarRingEnd_3 : OnUnitTorus (fun j => σ (ν j)) := fun j => by
     change ‖σ (ν j)‖ = 1
     rw [hνs, map_pow, norm_pow, hNormIdentity_12, one_pow]
-  have hmono : ∀ c : Fin n → ℤ, arithmeticRoth_11 (fun j => σ (ν j)) c = σ (∏ j, ν j ^ c j) :=
-    fun c => by simp [arithmeticRoth_11, map_prod, map_zpow₀]
+  have hmono : ∀ c : Fin n → ℤ, laurentMonomial (fun j => σ (ν j)) c = σ (∏ j, ν j ^ c j) :=
+    fun c => by simp [laurentMonomial, map_prod, map_zpow₀]
   have hPowEqPowLePowRight_14 : ∀ c : Fin n → ℤ, ∏ j, ν j ^ c j = (∏ j, μ j ^ c j) ^ L := fun c => by
     rw [← Finset.prod_pow]
     exact Finset.prod_congr rfl fun j _ => by rw [hνs, powIdentity_153]
-  have hiff : ∀ c : Fin n → ℤ, arithmeticRoth_11 (fun j => σ (ν j)) c = 1 ↔
+  have hiff : ∀ c : Fin n → ℤ, laurentMonomial (fun j => σ (ν j)) c = 1 ↔
       ∃ q : ℤ, q ≠ 0 ∧ q • c ∈ Submodule.span ℤ (Set.range b) := by
     intro c
     constructor
@@ -228,55 +228,55 @@ private theorem normStrictBound_24 {K : Type} [Field K] [NumberField K] (σ : K 
         ⟨L * M, Nat.mul_pos hL0Impl hM, by rw [pow_mul, ← hPowEqPowLePowRight_14, oneLeExpExp]⟩
       rw [hmono, hPowEqPowLePowRight_14, hkill, map_one]
   obtain ⟨subIsSymm, B, y, hsn, hy, hStarRingEnd_8, hMemEqualizer, hLogEqInfinitePlace⟩ :=
-    hx'UInProof_4 n (fun j => σ (ν j)) hStarRingEnd_3 r (arithmeticRoth_19 n (Module.finrank ℚ K) realInProof_151) b hStepEqLeISup hiff
+    hx'UInProof_4 n (fun j => σ (ν j)) hStarRingEnd_3 r (multRelationBound n (Module.finrank ℚ K) realInProof_151) b hStepEqLeISup hiff
   obtain ⟨E, hE⟩ : ∃ E : Fin n → Fin n → ℤ,
       E = fun j (i : Fin n) => if hi : (i : ℕ) < subIsSymm then B j ⟨i, hi⟩ else 0 := ⟨_, rfl⟩
-  have monotoneInProof_96 : ∀ (x : Fin n → ℂ) j, arithmeticRoth_11 x (E j) =
-      arithmeticRoth_11 (fun i : Fin subIsSymm => x (Fin.castLE hsn i)) (B j) := fun x j => by
+  have monotoneInProof_96 : ∀ (x : Fin n → ℂ) j, laurentMonomial x (E j) =
+      laurentMonomial (fun i : Fin subIsSymm => x (Fin.castLE hsn i)) (B j) := fun x j => by
     rw [hE]; exact castLEIdentity hsn x (B j)
   obtain ⟨y', hy'⟩ : ∃ y' : Fin n → ℂ,
       y' = fun (i : Fin n) => if hi : (i : ℕ) < subIsSymm then y ⟨i, hi⟩ else 1 := ⟨_, rfl⟩
   have hCastLEIdentity : (fun i : Fin subIsSymm => y' (Fin.castLE hsn i)) = y := funext fun i => by
     simp [hy', i.2]
-  have hStarRingEnd_4 : ArithmeticRothCondition_2 y' := fun i => by
+  have hStarRingEnd_4 : OnUnitTorus y' := fun i => by
     rw [hy']
     by_cases hi : (i : ℕ) < subIsSymm
     · simp only [hi, dite_true]; exact hy _
     · simp [hi]
-  have hPowLeMul_3 : ∀ j, σ (ν j) = arithmeticRoth_11 y' (E j) := fun j => by
+  have hPowLeMul_3 : ∀ j, σ (ν j) = laurentMonomial y' (E j) := fun j => by
     rw [monotoneInProof_96, hCastLEIdentity]; exact hMemEqualizer j
   have hStarRingEnd_2 : ∀ j i, |E j i| ≤
-      (factorialInProof_28 n (arithmeticRoth_19 n (Module.finrank ℚ K) realInProof_151) : ℤ) := fun j i => by
+      (factorialInProof_28 n (multRelationBound n (Module.finrank ℚ K) realInProof_151) : ℤ) := fun j i => by
     rw [hE]; dsimp only
     split_ifs
     · exact hStarRingEnd_8 _ _
     · simp
   refine ⟨L, E, y', hL0Impl, logDiscr_23, hStarRingEnd_4, hStarRingEnd_2, fun s => by rw [← hμs, ← hνs]; exact hPowLeMul_3 s, ?_⟩
   intro z hz k hk0Impl
-  have hStarRingEnd : ∀ c' : Fin n → ℤ, arithmeticRoth_11 (fun j => σ (ν j)) c' = 1 →
-      arithmeticRoth_11 (fun j => arithmeticRoth_11 z (E j)) c' = 1 := by
+  have hStarRingEnd : ∀ c' : Fin n → ℤ, laurentMonomial (fun j => σ (ν j)) c' = 1 →
+      laurentMonomial (fun j => laurentMonomial z (E j)) c' = 1 := by
     intro c' hc'
-    have hres : ArithmeticRothCondition_2 (fun i : Fin subIsSymm => z (Fin.castLE hsn i)) := fun i => hz _
+    have hres : OnUnitTorus (fun i : Fin subIsSymm => z (Fin.castLE hsn i)) := fun i => hz _
     have h1 := hLogEqInfinitePlace _ hres c' hc'
     simpa only [monotoneInProof_96] using h1
   have hStarRingEnd_6 := scaleInProof_6 K
-  set κ := 3 ^ (Module.finrank ℚ K * (n * arithmeticRoth_28 n k * realInProof_151 + 1)) with hLogIdentity_6
-  have sigInProof_8 : ∀ c' : Fin n → ℤ, (∀ j, |c' j| ≤ arithmeticRoth_28 n k) →
-      arithmeticRoth_11 (fun j => σ (ν j)) c' ≠ 1 →
-      1 / (κ : ℝ) ≤ ‖arithmeticRoth_11 (fun j => σ (ν j)) c' - 1‖ := by
+  set κ := 3 ^ (Module.finrank ℚ K * (n * torusApproxExpBound n k * realInProof_151 + 1)) with hLogIdentity_6
+  have sigInProof_8 : ∀ c' : Fin n → ℤ, (∀ j, |c' j| ≤ torusApproxExpBound n k) →
+      laurentMonomial (fun j => σ (ν j)) c' ≠ 1 →
+      1 / (κ : ℝ) ≤ ‖laurentMonomial (fun j => σ (ν j)) c' - 1‖ := by
     intro c' hNormEqBy_2 hNeInProof
     rw [hmono] at hNeInProof ⊢
     have hw1 : ∏ j, ν j ^ c' j ≠ 1 := fun h1 => hNeInProof (by rw [h1, map_one])
     have listHeightLog : ∀ x : K, 0 ≤ formHeightInProof x := hStarRingEnd_6.2.2.1
-    have derivationInProof_133 : formHeightInProof (∏ j, ν j ^ c' j) ≤ ((n * arithmeticRoth_28 n k * realInProof_151 : ℕ) : ℝ) := by
+    have derivationInProof_133 : formHeightInProof (∏ j, ν j ^ c' j) ≤ ((n * torusApproxExpBound n k * realInProof_151 : ℕ) : ℝ) := by
       refine (hStarRingEnd_6.2.1 (Fin n) Finset.univ (fun j => ν j ^ c' j)).trans ?_
       calc ∑ j, formHeightInProof (ν j ^ c' j)
-          ≤ ∑ _j : Fin n, ((arithmeticRoth_28 n k : ℝ) * (realInProof_151 : ℝ)) := by
+          ≤ ∑ _j : Fin n, ((torusApproxExpBound n k : ℝ) * (realInProof_151 : ℝ)) := by
             refine Finset.sum_le_sum fun j _ => ?_
             rw [formHeightIdentity_2]
-            have h1 : |((c' j : ℤ) : ℝ)| ≤ arithmeticRoth_28 n k := by exact_mod_cast hNormEqBy_2 j
+            have h1 : |((c' j : ℤ) : ℝ)| ≤ torusApproxExpBound n k := by exact_mod_cast hNormEqBy_2 j
             exact mul_le_mul h1 (hFormHeightIdentity j) (listHeightLog _) (Nat.cast_nonneg _)
-        _ = ((n * arithmeticRoth_28 n k * realInProof_151 : ℕ) : ℝ) := by
+        _ = ((n * torusApproxExpBound n k * realInProof_151 : ℕ) : ℝ) := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
             push_cast; ring
     have h2 := finrankLeNorm_2 σ _ hw1 _ derivationInProof_133
@@ -284,8 +284,8 @@ private theorem normStrictBound_24 {K : Type} [Field K] [NumberField K] (σ : K 
     push_cast
     exact h2
   have hValueNonneg_22 : 0 < κ := by rw [hLogIdentity_6]; positivity
-  have hzt : ArithmeticRothCondition_2 (fun j => arithmeticRoth_11 z (E j)) := fun j => normEqOne_6 hz _
-  obtain ⟨q, -, -, hqz⟩ := hconstInProof_2 n (fun j => σ (ν j)) (fun j => arithmeticRoth_11 z (E j))
+  have hzt : OnUnitTorus (fun j => laurentMonomial z (E j)) := fun j => normEqOne_6 hz _
+  obtain ⟨q, -, -, hqz⟩ := hconstInProof_2 n (fun j => σ (ν j)) (fun j => laurentMonomial z (E j))
     hStarRingEnd_3 hzt hStarRingEnd k κ hk0Impl hValueNonneg_22 sigInProof_8 0
   exact ⟨q, fun s => by rw [← hμs, ← hνs]; exact hqz s⟩
 
@@ -300,23 +300,23 @@ theorem coeffLeTorsionBound {K : Type} [Field K] [NumberField K] (σ : K →+* �
     (filterInProof_54 : ∀ i, β i ≠ 0) (formHeightInProof_10 : ∀ i, formHeightInProof (β i) ≤ h)
     (houseInProof_7 : ∀ i j, formHeightInProof ((P i).coeff j) ≤ h) :
     ∃ (L : ℕ) (c : ℕ → ℕ → Fin (2 * n) → K[X]) (E : Fin (2 * n) → Fin n → ℤ) (y : Fin n → ℂ),
-      0 < L ∧ L ≤ torsionBound (Module.finrank ℚ K) ∧ ArithmeticRothCondition_2 y ∧
-      (∀ i j, |E i j| ≤ (factorialInProof_28 n (arithmeticRoth_19 n (Module.finrank ℚ K)
+      0 < L ∧ L ≤ torsionBound (Module.finrank ℚ K) ∧ OnUnitTorus y ∧
+      (∀ i j, |E i j| ≤ (factorialInProof_28 n (multRelationBound n (Module.finrank ℚ K)
           (2 * h * torsionBound (Module.finrank ℚ K))) : ℤ)) ∧
       (∀ r ε, r < L → ε < 2 → ∀ i j, formHeightInProof ((c r ε i).coeff j) ≤
           ((2 * h + 2 * h * torsionBound (Module.finrank ℚ K) + 2 : ℕ) : ℝ)) ∧
       (∀ r ε i, (c r ε i).natDegree ≤ Finset.univ.sup fun i => (P i).natDegree) ∧
-      (∀ r ε (x : ℝ) z, ArithmeticRothCondition_2 z →
-          (arithmeticRoth_16 (fun i => (c r ε i).eval₂ σ (x : ℂ)) E z).im = 0) ∧
+      (∀ r ε (x : ℝ) z, OnUnitTorus z →
+          (laurentEval (fun i => (c r ε i).eval₂ σ (x : ℂ)) E z).im = 0) ∧
       (∀ r ε q (x : ℝ), dominantPart (fun i => σ (β i)) (fun i => (P i).map σ) x
           (2 * (L * q + r) + ε) = (dominantModulus (fun i => σ (β i)) ^ 2) ^ (L * q + r) / 2 *
-            (arithmeticRoth_16 (fun i => (c r ε i).eval₂ σ (x : ℂ)) E (fun j => y j ^ q)).re) ∧
-      (∀ r ε q (x : ℝ), (∀ z, ArithmeticRothCondition_2 z →
-          0 ≤ (arithmeticRoth_16 (fun i => (c r ε i).eval₂ σ (x : ℂ)) E z).re) →
+            (laurentEval (fun i => (c r ε i).eval₂ σ (x : ℂ)) E (fun j => y j ^ q)).re) ∧
+      (∀ r ε q (x : ℝ), (∀ z, OnUnitTorus z →
+          0 ≤ (laurentEval (fun i => (c r ε i).eval₂ σ (x : ℂ)) E z).re) →
           0 ≤ dominantPart (fun i => σ (β i)) (fun i => (P i).map σ) x (2 * (L * q + r) + ε)) ∧
       (IsStableClass (fun i => σ (β i)) (fun i => (P i).map σ) → ∀ r ε,
-        ∀ᶠ x : ℝ in Filter.atTop, ∀ z, ArithmeticRothCondition_2 z →
-          0 ≤ (arithmeticRoth_16 (fun i => (c r ε i).eval₂ σ (x : ℂ)) E z).re) := by
+        ∀ᶠ x : ℝ in Filter.atTop, ∀ z, OnUnitTorus z →
+          0 ≤ (laurentEval (fun i => (c r ε i).eval₂ σ (x : ℂ)) E z).re) := by
   classical
   have scaleInProof_6 : NumberFieldCardCondition_7 := valueNonnegLogBound
   obtain ⟨L, E, y, hL0Impl, logDiscr_23, hy, hStarRingEnd_2, hPowLeMul_3, hdenseImpl⟩ :=
@@ -356,11 +356,11 @@ theorem coeffLeTorsionBound {K : Type} [Field K] [NumberField K] (σ : K →+* �
       (p.map τ).eval₂ σ (x : ℂ) = starRingEnd ℂ (p.eval₂ σ (x : ℂ)) := by
     intro p x
     rw [eval₂_map, hcomp, Polynomial.hom_eval₂, Complex.conj_ofReal]
-  have pairInProof_27 : ∀ r ε (x : ℝ) (z : Fin n → ℂ), ArithmeticRothCondition_2 z →
-      arithmeticRoth_16 (fun i => (cc r ε i).eval₂ σ (x : ℂ)) eeImpl z =
-        ((2 * ∑ s, ((c r ε s).eval₂ σ (x : ℂ) * arithmeticRoth_11 z (E s)).re : ℝ) : ℂ) := by
+  have pairInProof_27 : ∀ r ε (x : ℝ) (z : Fin n → ℂ), OnUnitTorus z →
+      laurentEval (fun i => (cc r ε i).eval₂ σ (x : ℂ)) eeImpl z =
+        ((2 * ∑ s, ((c r ε s).eval₂ σ (x : ℂ) * laurentMonomial z (E s)).re : ℝ) : ℂ) := by
     intro r ε x z hz
-    rw [← starRingEndEqSum _ E hz, arithmeticRoth_16, sumIdentity_202]
+    rw [← starRingEndEqSum _ E hz, laurentEval, sumIdentity_202]
     refine Finset.sum_congr rfl fun s _ => ?_
     have h1 : ¬ (n + (s : ℕ) < n) := by omega
     simp [hcc, hee, h1, s.2, hconj]
@@ -390,10 +390,10 @@ theorem coeffLeTorsionBound {K : Type} [Field K] [NumberField K] (σ : K →+* �
     rw [h1, Complex.re_ofReal_mul]
   have hform : ∀ r ε q (x : ℝ), dominantPart (fun i => σ (β i)) (fun i => (P i).map σ) x
       (2 * (L * q + r) + ε) = (dominantModulus (fun i => σ (β i)) ^ 2) ^ (L * q + r) / 2 *
-        (arithmeticRoth_16 (fun i => (cc r ε i).eval₂ σ (x : ℂ)) eeImpl (fun j => y j ^ q)).re := by
+        (laurentEval (fun i => (cc r ε i).eval₂ σ (x : ℂ)) eeImpl (fun j => y j ^ q)).re := by
     intro r ε q x
     rw [hDominantPartGt, pairInProof_27 r ε x _ (powGt_25 hy q), Complex.ofReal_re, Complex.re_sum]
-    have h2 : ∀ s, arithmeticRoth_11 (fun j => y j ^ q) (E s) = σ (μ s ^ L) ^ q := fun s => by
+    have h2 : ∀ s, laurentMonomial (fun j => y j ^ q) (E s) = σ (μ s ^ L) ^ q := fun s => by
       rw [powIdentity_146, hPowLeMul_3]
     simp only [h2]
     ring
@@ -452,7 +452,7 @@ theorem coeffLeTorsionBound {K : Type} [Field K] [NumberField K] (σ : K →+* �
     rw [pairInProof_27 r ε x z hz, Complex.ofReal_re]
     by_contra hneg
     obtain ⟨G, hGdef⟩ : ∃ G : ℝ,
-        G = ∑ s, ((c r ε s).eval₂ σ (x : ℂ) * arithmeticRoth_11 z (E s)).re := ⟨_, rfl⟩
+        G = ∑ s, ((c r ε s).eval₂ σ (x : ℂ) * laurentMonomial z (E s)).re := ⟨_, rfl⟩
     have hG : G < 0 := by rw [hGdef]; have := not_le.1 hneg; linarith
     obtain ⟨M, hM⟩ : ∃ M : ℝ, M = ∑ s, ‖(c r ε s).eval₂ σ (x : ℂ)‖ := ⟨_, rfl⟩
     have hM0Impl : 0 ≤ M := by rw [hM]; exact Finset.sum_nonneg fun s _ => norm_nonneg _
@@ -460,12 +460,12 @@ theorem coeffLeTorsionBound {K : Type} [Field K] [NumberField K] (σ : K →+* �
     have hkInProof : (0 : ℝ) < k := lt_of_le_of_lt (div_nonneg hM0Impl (by linarith)) hk
     obtain ⟨q, hq⟩ := hdenseImpl z hz k (by exact_mod_cast hkInProof)
     have aevalInProof_80 : ‖∑ s, (c r ε s).eval₂ σ (x : ℂ) * σ (μ s ^ L) ^ q -
-        ∑ s, (c r ε s).eval₂ σ (x : ℂ) * arithmeticRoth_11 z (E s)‖ ≤ M * (1 / k) := by
+        ∑ s, (c r ε s).eval₂ σ (x : ℂ) * laurentMonomial z (E s)‖ ≤ M * (1 / k) := by
       rw [← Finset.sum_sub_distrib, hM, Finset.sum_mul]
       refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun s _ => ?_)
       rw [← mul_sub, norm_mul]
       exact mul_le_mul_of_nonneg_left (hq s).le (norm_nonneg _)
-    have hEvalIdentity_44 : (∑ s, (c r ε s).eval₂ σ (x : ℂ) * arithmeticRoth_11 z (E s)).re = G := by
+    have hEvalIdentity_44 : (∑ s, (c r ε s).eval₂ σ (x : ℂ) * laurentMonomial z (E s)).re = G := by
       rw [hGdef, Complex.re_sum]
     have hreImpl := (Complex.re_le_norm _).trans aevalInProof_80
     rw [Complex.sub_re, hEvalIdentity_44] at hreImpl

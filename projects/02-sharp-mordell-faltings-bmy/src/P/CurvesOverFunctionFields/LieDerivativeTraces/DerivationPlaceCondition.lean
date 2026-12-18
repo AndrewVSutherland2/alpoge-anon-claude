@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.LieDerivativeTraces.IsUnitDet
 import P.CurvesOverFunctionFields.LieDerivativeTraces.HliftFMembership
 import P.CurvesOverFunctionFields.LieDerivativeTraces.Split
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module LieDerivativeTraces
 open scoped Classical
@@ -333,4 +333,4 @@ theorem endCondition (fl : EndCondition_3) (fromBlocksIdentity : EndCondition_2)
       exact (hG P 0 _).2 (by simpa [Finsupp.single_eq_of_ne h] using (coeffIff_2 cl).1 (he x hx j).1 P) _
         (by rw [valuationSubringInProof_2]; omega)
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

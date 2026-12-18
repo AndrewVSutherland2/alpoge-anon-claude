@@ -29,13 +29,13 @@ namespace FrameFrameHeightOneSpectrumTrivData
 variable (S : FrameFrameHeightOneSpectrumTrivData F K Φ)
 
 def tailGt (E : Submodule F K) (k : ℕ) (l : HeightOneSpectrum (𝓞 F)) : Submodule (𝓞 F) K where
-  carrier := {s | s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).abc_and_logarithmicRadicalBound l}
+  carrier := {s | s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).integralClosureAtPlace l}
   zero_mem' := ⟨zero_mem _, fun c _ => by rw [map_zero]; exact zero_mem _⟩
   add_mem' h h' := ⟨add_mem h.1 h'.1, fun c hc => by rw [map_add]; exact add_mem (h.2 c hc) (h'.2 c hc)⟩
   smul_mem' a s h := by
     rw [← algebraMap_smul F a s]
     exact ⟨E.smul_mem _ h.1, fun c hc => by
-      rw [map_smul]; exact Frame.abcAndLogarithmicRadicalBound_2 (l.valuation_le_one a) (h.2 c hc)⟩
+      rw [map_smul]; exact Frame.smul_mem_integralClosureAtPlace (l.valuation_le_one a) (h.2 c hc)⟩
 
 def iffLinearIndependentSubmodule (E : Submodule F K) (k : ℕ) : Submodule (𝓞 F) K := ⨅ l, S.tailGt E k l
 
@@ -49,7 +49,7 @@ structure SubmoduleDegreeLeFrameTrivData (E : Submodule F K) (k n D : ℕ) : Pro
 variable {S} {E E' E'' : Submodule F K} {l : HeightOneSpectrum (𝓞 F)} {v : InfinitePlace F} {B k j : ℕ} {s t : K}
 
 theorem tailGtIffFrame : s ∈ S.tailGt E k l ↔
-    s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).abc_and_logarithmicRadicalBound l := Iff.rfl
+    s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).integralClosureAtPlace l := Iff.rfl
 
 theorem tailGtIff : s ∈ S.iffLinearIndependentSubmodule E k ↔ ∀ l, s ∈ S.tailGt E k l := Submodule.mem_iInf _
 
@@ -62,7 +62,7 @@ theorem sMemE (h : s ∈ S.iffLinearIndependentSubmodule E k) : s ∈ E := by
   exact (tailGtIff.1 h l).1
 
 theorem tailGtMembership {c : F} (hc : l.valuation F c ≤ 1) (h : s ∈ S.tailGt E k l) : c • s ∈ S.tailGt E k l :=
-  ⟨E.smul_mem c h.1, fun c' hc' => by rw [map_smul]; exact Frame.abcAndLogarithmicRadicalBound_2 hc (h.2 c' hc')⟩
+  ⟨E.smul_mem c h.1, fun c' hc' => by rw [map_smul]; exact Frame.smul_mem_integralClosureAtPlace hc (h.2 c' hc')⟩
 
 theorem mulMemTailGt (h : s ∈ S.tailGt E k l) (h' : t ∈ S.tailGt E' j l) (hE : s * t ∈ E'') :
     s * t ∈ S.tailGt E'' (k + j) l :=
@@ -84,7 +84,7 @@ theorem tailGtIffFrame_2 {c : Φ} (hc : S.heightOneSpectrum_8 l = {c}) {W : Valu
     s ∈ S.tailGt E k l ↔ s ∈ E ∧ (S.frame c).triv k s ∈ W := by
   rw [tailGtIffFrame, hc]
   simp only [Set.mem_singleton_iff, forall_eq]
-  exact and_congr_right fun hs => ⟨hW.uMemW, hW.abcAndLogarithmicRadicalBoundIffIs (hE.isBounded c s hs).1⟩
+  exact and_congr_right fun hs => ⟨hW.uMemW, hW.mem_integralClosure_of_mem (hE.isBounded c s hs).1⟩
 
 variable [Finite Φ]
 

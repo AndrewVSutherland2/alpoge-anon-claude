@@ -86,7 +86,7 @@ theorem computableGt_82 (B : ℕ → ℕ) (hB : Computable B) (hC : Arithmetic.C
     (hθ : ComputableConeConditionCondition) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {M₂ : ℕ → ℕ}
     (computableInProof_153 : Computable₂ M₁) (hComputableGt_8 : Computable fun x : ℕ × ℕ × ℕ × ℕ => C₁ x.1 x.2.1 x.2.2.1 x.2.2.2)
     (computableInProof_151 : Computable M₂) (h₁ : ArithmeticAbelianHeightsCondition_32 M₁ C₁) (h₂ : ConeCondition_4 M₂)
-    (hd : MatrixSiegelCondition_47) : ComputableCondition_16 := by
+    (hd : ThetaConstDiagonalProduct) : ComputableCondition_16 := by
   obtain ⟨naturalInProof_74, C₈, computableInProof_156, hComputableGt_10, h₈⟩ := computableGt_292 B hB hC hθ
   exact computableComputableGt_2 computableInProof_153 hComputableGt_8 computableInProof_151 computableInProof_156 hComputableGt_10 h₁ h₂ h₈ hd
 

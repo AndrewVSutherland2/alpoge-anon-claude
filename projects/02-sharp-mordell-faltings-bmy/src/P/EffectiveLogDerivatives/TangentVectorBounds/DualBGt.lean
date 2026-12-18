@@ -103,12 +103,12 @@ theorem dualBGt_2 : LiftHeightTransferCondition_11 := by
   have isAlgebraicInProof_2 : ∀ {f : E.K} {e : ℕ}, AlgOfSize e E.y f → e ≤ G' g → f ∈ z.A :=
     fun hf he => hgen _ (algOfSize he hf)
   have hz0Impl := algOfSize_2 E.y
-  have h12 : G 1 ≤ G^[2] g := hG.powBoundInProof_4 (i := 1) (Nat.one_le_of_lt (hG.valuationStrictBound_2 g))
+  have h12 : G 1 ≤ G^[2] g := hG.powBoundInProof_4 (i := 1) (Nat.one_le_of_lt (hG.lt_apply g))
   have hint : ∀ m : ℤ, m.natAbs ≤ 2 ^ 1 → AlgOfSize (G^[2] g) E.y (m : E.K) :=
     fun m hm => algOfSize h12 ((algOfSizeNatAbs E 1 0 0 hz0Impl hz0Impl).2.2.2.2.2 m hm)
   have h1 : AlgOfSize (G^[2] g) E.y (1 : E.K) := by simpa using hint 1 (by norm_num)
   have h0 : AlgOfSize (G^[2] g) E.y (0 : E.K) := by simpa using hint 0 (by norm_num)
-  have hg2 : g ≤ G^[2] g := hG.bLePow 2 g
+  have hg2 : g ≤ G^[2] g := hG.le_iterate 2 g
   have hDy : ∀ a, E.FamImpl (G^[2] g) fun i => D a (E.y i) := fun a =>
     ⟨hτ.trans hg2, hτ.trans hg2, fun i => by simp only [hD]; split_ifs; exacts [h1, h0]⟩
   have hDx : ∀ a l, AlgOfSize (G (G^[2] g)) E.y (D a (x l)) :=
@@ -149,7 +149,7 @@ theorem dualBGt_2 : LiftHeightTransferCondition_11 := by
     · right
       obtain ⟨δ, hδ⟩ := isIntegralDistinct_2 dual hind
       have hLe_2 : ∀ t s, δ t (x (T s)) = if t = s then 1 else 0 := hδ
-      have hg3 : g ≤ G (G^[2] g) := hg2.trans (hG.valuationStrictBound_2 _).le
+      have hg3 : g ≤ G (G^[2] g) := hg2.trans (hG.lt_apply _).le
       have aevalElim_16 : ∀ t, ∃ c : E.τ → E.K, ∀ s,
           ∑ a, z.val (D a (x (T s))) * z.val (c a) = if t = s then 1 else 0 := by
         intro t
@@ -157,7 +157,7 @@ theorem dualBGt_2 : LiftHeightTransferCondition_11 := by
           (fun s => if t = s then 1 else 0) (hτ.trans hg3)
           (fun s => ⟨⟨IntermediateField.mem_top, by
             split_ifs
-            exacts [algOfSize (hG.valuationStrictBound_2 _).le h1, algOfSize (hG.valuationStrictBound_2 _).le h0]⟩,
+            exacts [algOfSize (hG.lt_apply _).le h1, algOfSize (hG.lt_apply _).le h0]⟩,
             fun a => ⟨IntermediateField.mem_top, hDx a (T s)⟩⟩)
           ⟨fun a => δ t (E.y a), fun s => by
             show ∑ a, D a (x (T s)) * δ t (E.y a) = if t = s then 1 else 0

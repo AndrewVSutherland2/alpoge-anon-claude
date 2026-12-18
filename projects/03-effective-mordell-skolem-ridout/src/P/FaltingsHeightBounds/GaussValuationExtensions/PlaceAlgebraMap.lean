@@ -13,9 +13,9 @@ private lemma existsLevelMapZpow {s : FieldPointAbsoluteValueStrictData} {v : Va
     ∃ a : AlgebraicClosureCarrier, s.v a = v x ∧ (a = 0 ↔ x = 0) := by
   by_cases hx : x = 0
   · exact ⟨0, by simp [hx], by simp [hx]⟩
-  obtain ⟨K, π, hS, -, hValueNeZero, -, hK⟩ := hvImpl.level {x}
+  obtain ⟨K, π, hS, -, argumentInProof_428, -, hK⟩ := hvImpl.level {x}
   obtain ⟨n, hn⟩ := hK x (hS (by simp)) hx
-  exact ⟨π ^ n, by rw [map_zpow₀, hn], ⟨fun h => absurd h (zpow_ne_zero n hValueNeZero), fun h => absurd h hx⟩⟩
+  exact ⟨π ^ n, by rw [map_zpow₀, hn], ⟨fun h => absurd h (zpow_ne_zero n argumentInProof_428), fun h => absurd h hx⟩⟩
 
 private lemma valuationLeOne_42 {s : FieldPointAbsoluteValueStrictData} {v : Valuation F ℝ≥0} (hvImpl : ArithmeticCondition_4 s v) {c e : AlgebraicClosureCarrier} (hc : s.v c ≤ 1)
     (he : s.v e ≤ 1) {x : F} (hx : v (x - algebraMap AlgebraicClosureCarrier F e) ≤ s.v c) : v x ≤ 1 := by

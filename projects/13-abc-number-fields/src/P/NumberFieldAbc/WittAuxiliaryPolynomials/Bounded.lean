@@ -5,15 +5,15 @@ section
 namespace Arithmetic.V.EffectiveForm
 open MvPolynomial
 
-def ValuationCondition (G : ℕ → ℕ) : Prop := Monotone G ∧ ∀ b, (b + 2) ^ (b + 2) ≤ G b
+def IsGrowthFunction (G : ℕ → ℕ) : Prop := Monotone G ∧ ∀ b, (b + 2) ^ (b + 2) ≤ G b
 
 def jump (G : ℕ → ℕ) (b : ℕ) : ℕ := G^[G^[99] b] b
 
-def Lift (G G' : ℕ → ℕ) : Prop := ValuationCondition G ∧ ∀ b, G^[99] b ≤ G' b
+def Lift (G G' : ℕ → ℕ) : Prop := IsGrowthFunction G ∧ ∀ b, G^[99] b ≤ G' b
 
-def ClosedConditionDimCondition (i : ℕ) (G G' : ℕ → ℕ) : Prop := ValuationCondition G ∧ ∀ b, jump^[i] G b ≤ G' b
+def JumpLift (i : ℕ) (G G' : ℕ → ℕ) : Prop := IsGrowthFunction G ∧ ∀ b, jump^[i] G b ≤ G' b
 
-def ChainLiftValidData (G : ℕ → ℕ) (P : (ℕ → ℕ) → Prop) : Prop := ∀ G' : ℕ → ℕ, (∀ b, G b ≤ G' b) → P G'
+def HoldsAbove (G : ℕ → ℕ) (P : (ℕ → ℕ) → Prop) : Prop := ∀ G' : ℕ → ℕ, (∀ b, G b ≤ G' b) → P G'
 
 def Bounded (g : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=
   P.totalDegree ≤ g ∧ ∑ a ∈ P.support, (P.coeff a).natAbs ≤ 2 ^ g

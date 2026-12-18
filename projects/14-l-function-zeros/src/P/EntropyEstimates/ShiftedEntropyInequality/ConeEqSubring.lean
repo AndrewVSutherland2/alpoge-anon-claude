@@ -136,16 +136,16 @@ theorem unfoldIfPosLe {U : Set ℝ} {m m' j j' : ℕ} (h : j < m → j' < m') (�
 
 theorem coneEqSubring (hW : ZeroFreeHalfPlane.IooCondition) {p : ℕ} [Fact p.Prime] {r n : ℕ} (hrn : r ≤ n) {U : Set ℝ} (hU : MeasurableSet U)
     (hUInclusion_2 : U ⊆ windowRange p) {γ : ℝ → ℝ≥0} (hγ : Measurable γ) :
-    coneInProof_3 p n (coneInProof_6 r r γ) (artinLSeriesFilter_6 r U) =
+    coneInProof_3 p n (coneInProof_6 r r γ) (stairProfile r U) =
         ((r : ℝ) * ((r : ℝ) * (r + 1) / 2) + subringInProof_13 r) / 2 * ∫ μ in U, (γ μ : ℝ) / μ ∧
-      coneRev_3 p n (coneInProof_6 r r γ) (artinLSeriesFilter_6 r U) =
+      coneRev_3 p n (coneInProof_6 r r γ) (stairProfile r U) =
         ((r : ℝ) * ((r : ℝ) * (r + 1) / 2) - subringInProof_13 r) / 2 * ∫ μ in U, (γ μ : ℝ) / μ ∧
-      matrixZModRange p n (artinLSeriesFilter_6 r U) = (subringInProof_13 r : ℝ) * ∫ μ in U, μ / μ ∧
-      coneInProof_9 p n (artinLSeriesFilter_6 r U) = (r : ℝ) * (r + 1) / 2 * ∫ μ in U, 1 / μ ∧
-      MeasurableConditionCondition n (artinLSeriesFilter_6 r U) ∧ CastSuccSuccCondition p (artinLSeriesFilter_6 r U) := by
+      matrixZModRange p n (stairProfile r U) = (subringInProof_13 r : ℝ) * ∫ μ in U, μ / μ ∧
+      coneInProof_9 p n (stairProfile r U) = (r : ℝ) * (r + 1) / 2 * ∫ μ in U, 1 / μ ∧
+      MeasurableConditionCondition n (stairProfile r U) ∧ CastSuccSuccCondition p (stairProfile r U) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold coneInProof_3
-    have hi : ∀ i : Fin (r + 1), ZeroFreeHalfPlane.Cone.cardEqT p n (coneInProof_6 r r γ i) (artinLSeriesFilter_6 r U i) =
+    have hi : ∀ i : Fin (r + 1), ZeroFreeHalfPlane.Cone.cardEqT p n (coneInProof_6 r r γ i) (stairProfile r U i) =
         ((r - (i : ℕ) : ℕ) : ℝ) * (((r - (i : ℕ) : ℕ) : ℝ) * ∫ μ in U, (γ μ : ℝ) / μ) := fun i =>
       coneEqIntegral_2 hW hU hUInclusion_2 (Nat.sub_le _ _) (le_trans (Nat.sub_le _ _) hrn) γ
     rw [Finset.sum_congr rfl (fun i _ => hi i)]
@@ -157,13 +157,13 @@ theorem coneEqSubring (hW : ZeroFreeHalfPlane.IooCondition) {p : ℕ} [Fact p.Pr
     rw [← Finset.sum_mul, rangeEqAdd_30, subringEqAdd_3]
     ring
   · unfold coneRev_3 coneInProof_3
-    have hi : ∀ i : Fin (r + 1), ZeroFreeHalfPlane.Cone.cardEqT p n (coneInProof_6 r r γ i) ((artinLSeriesFilter_6 r U ∘ Fin.rev) i) =
+    have hi : ∀ i : Fin (r + 1), ZeroFreeHalfPlane.Cone.cardEqT p n (coneInProof_6 r r γ i) ((stairProfile r U ∘ Fin.rev) i) =
         ((i : ℕ) : ℝ) * (((r - (i : ℕ) : ℕ) : ℝ) * ∫ μ in U, (γ μ : ℝ) / μ) := by
       intro i
       have hlt := i.isLt
       have hAevalIdentity_8 : r - ((Fin.rev i : Fin (r + 1)) : ℕ) = i := by rw [Fin.val_rev]; omega
       rw [Function.comp_apply]
-      unfold artinLSeriesFilter_6
+      unfold stairProfile
       rw [hAevalIdentity_8]
       exact coneEqIntegral_2 hW hU hUInclusion_2 (by omega) (by omega) γ
     rw [Finset.sum_congr rfl (fun i _ => hi i)]
@@ -176,7 +176,7 @@ theorem coneEqSubring (hW : ZeroFreeHalfPlane.IooCondition) {p : ℕ} [Fact p.Pr
     ring
   · unfold matrixZModRange
     have hi : ∀ i : Fin (r + 1), matrixZMod r i * ∑ j ∈ Finset.range n,
-        weightInner p (ZeroFreeHalfPlane.aevalEqRange p (artinLSeriesFilter_6 r U i j)) (ZeroFreeHalfPlane.aevalEqRange p fun μ => μ.toNNReal) =
+        weightInner p (ZeroFreeHalfPlane.aevalEqRange p (stairProfile r U i j)) (ZeroFreeHalfPlane.aevalEqRange p fun μ => μ.toNNReal) =
         ((r : ℝ) / 2 - ((i : ℕ) : ℝ)) * (((r - (i : ℕ) : ℕ) : ℝ) * ∫ μ in U, μ / μ) := fun i =>
       congrArg (matrixZMod r i * ·) (rangeEqIntegral hW hU hUInclusion_2 (le_trans (Nat.sub_le _ _) hrn))
     rw [Finset.sum_congr rfl (fun i _ => hi i)]
@@ -188,7 +188,7 @@ theorem coneEqSubring (hW : ZeroFreeHalfPlane.IooCondition) {p : ℕ} [Fact p.Pr
     rw [← Finset.sum_mul, rangeEqAdd_30, subringEqAdd_3]
     ring
   · unfold coneInProof_9
-    have hi : ∀ i : Fin (r + 1), ZeroFreeHalfPlane.Cone.eNNRealLeMetric p n (artinLSeriesFilter_6 r U i) =
+    have hi : ∀ i : Fin (r + 1), ZeroFreeHalfPlane.Cone.eNNRealLeMetric p n (stairProfile r U i) =
         ((r - (i : ℕ) : ℕ) : ℝ) * ∫ μ in U, 1 / μ := fun i =>
       coneEqIntegral hW hU hUInclusion_2 (le_trans (Nat.sub_le _ _) hrn)
     rw [Finset.sum_congr rfl (fun i _ => hi i)]

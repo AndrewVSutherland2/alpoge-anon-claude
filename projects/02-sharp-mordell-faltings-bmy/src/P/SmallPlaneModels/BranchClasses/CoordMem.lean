@@ -145,12 +145,12 @@ theorem coordAeval (y : β.CoeffValueInverseIrredCases → TruncatedWittVectorCa
       Ring.inverse (aevalAeval (h.chartImpl c).x (h.chartImpl c).y (polynomialMvPolynomial_4 x c (σ.s σ.chartSize 1))))
     (by rw [mul_assoc, Ring.inverse_mul_cancel _ hN1, mul_one])
   have hrw := eq_inv_of_mul_eq_one_right (by rw [← map_mul, huw, map_one] : M.red M.coord * M.red _ = 1)
-  have hValueNeZero_17 : M.algebraMapIdentity ≠ 0 := fun e => by simp [e] at hP
+  have argumentInProof_430 : M.algebraMapIdentity ≠ 0 := fun e => by simp [e] at hP
   refine RedCoordAlgebraMapRedData.aevalInProof_17 huw hw ?_ (RedCoordAlgebraMapRedData.redBoundMapDiv hw ?_ ?_) (monicInProof_13 y)
   · rw [hrw, map_inv₀]
     exact inv_lt_one_of_one_lt₀ hP
   · rw [hrw]
-    exact inv_ne_zero hValueNeZero_17
+    exact inv_ne_zero argumentInProof_430
   · rw [hrw, ← zpow_neg_one, P.valuationIdentityIdentity]
     have := hA.formallyUnramifiedLocalization P
     linarith

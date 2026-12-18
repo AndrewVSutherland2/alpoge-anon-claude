@@ -42,7 +42,7 @@ theorem algebraMapBound_15 : ∃ C : ℝ, 0 < C ∧ ∀ R Θ algebraMapInProof :
   refine ⟨ν, hν, ?_⟩
   have ha : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
   have halImpl : Real.log 2 ≤ Real.log X := (Real.log_le_log_iff (by norm_num) hXPos).2 hX2
-  have hAlgebraMapNeZero : 0 ≤ Real.log X := by linarith
+  have argumentInProof_405 : 0 ≤ Real.log X := by linarith
   have hLogBound_41 : Real.log Y ≤ Real.log 2 + Real.log X := by
     rw [← Real.log_mul (by norm_num) hXPos.ne']
     exact (Real.log_le_log_iff hPowEqPowPos (by linarith)).2 hYX
@@ -57,10 +57,10 @@ theorem algebraMapBound_15 : ∃ C : ℝ, 0 < C ∧ ∀ R Θ algebraMapInProof :
     linarith
   have hLogEqBy_103 : (ν : ℝ) * Real.log X ≤ 7.25 * Real.log X ^ 2 := by
     have h1 : (ν : ℝ) * Real.log 2 * Real.log X ≤ (3 * Real.log 2 + 2 * Real.log X) * Real.log X :=
-      mul_le_mul_of_nonneg_right hLogEqBy_60 hAlgebraMapNeZero
+      mul_le_mul_of_nonneg_right hLogEqBy_60 argumentInProof_405
     have h2 : (ν : ℝ) * Real.log X * 0.6931471803 ≤ (ν : ℝ) * Real.log X * Real.log 2 :=
       mul_le_mul_of_nonneg_left ha.le (by positivity)
-    have h3 : Real.log 2 * Real.log X ≤ Real.log X * Real.log X := mul_le_mul_of_nonneg_right halImpl hAlgebraMapNeZero
+    have h3 : Real.log 2 * Real.log X ≤ Real.log X * Real.log X := mul_le_mul_of_nonneg_right halImpl argumentInProof_405
     nlinarith
   have hP : (100 : ℝ) ≤ algebraMapInProof * R := by nlinarith
   have hl2Impl : (0.48 : ℝ) ≤ Real.log X ^ 2 := by nlinarith

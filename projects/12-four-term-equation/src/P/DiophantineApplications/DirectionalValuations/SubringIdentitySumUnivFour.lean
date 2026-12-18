@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 open Classical Arithmetic.PadicValuationGraphs Equiv
 
 namespace subringIdentitySumUnivFour
@@ -18,7 +18,7 @@ theorem subringIdentityIdentity_6 {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) : subr
   field_simp
   try ring
 
-theorem subringIdentityEqZero_4 {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) :
+theorem subringIdentityEqZero_4 {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.FourTermSolution D u) :
     u 0 * subringIdentity D (u 0) + u 1 * subringIdentity D (u 1) + u 2 * subringIdentity D (u 2) + u 3 * subringIdentity D (u 3) = 0 := by
   have e : ∀ i, u i * subringIdentity D (u i) = D (u i) := fun i => by
     unfold subringIdentity
@@ -28,13 +28,13 @@ theorem subringIdentityEqZero_4 {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.Su
   rw [map_sum, Fin.sum_univ_four, map_zero] at h
   exact h
 
-theorem matrixEqSum_18 (w : Valuation F Γ) {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (i : Fin 4) :
+theorem matrixEqSum_18 (w : Valuation F Γ) {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.FourTermSolution D u) (i : Fin 4) :
     pp D w u i i = 0 := by
   unfold pp
   rw [subringIdentityIdentity_6 D (hu.ne i) (hu.ne i), sub_self]
   simp
 
-theorem unfoldSubringIdentityEq (w : Valuation F Γ) {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (i j : Fin 4) :
+theorem unfoldSubringIdentityEq (w : Valuation F Γ) {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.FourTermSolution D u) (i j : Fin 4) :
     pp D w u i j = pp D w u j i := by
   unfold pp
   rw [subringIdentityIdentity_6 D (hu.ne i) (hu.ne j), subringIdentityIdentity_6 D (hu.ne j) (hu.ne i)]
@@ -43,8 +43,8 @@ theorem unfoldSubringIdentityEq (w : Valuation F Γ) {u : Fin 4 → F} (hu : Ari
   simp only [Valuation.map_mul, Valuation.map_pow, Valuation.map_neg]
   rw [mul_comm (w (u i)) (w (u j))]
 
-theorem arithmeticBound_19 (w : Valuation F Γ) {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u)
-    (hAddNeZero_2 : pp D w u 0 3 ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u) (h13 : pp D w u 1 3 ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u)
+theorem arithmeticBound_19 (w : Valuation F Γ) {u : Fin 4 → F} (hu : Arithmetic.LevelSeven.FourTermSolution D u)
+    (argumentInProof_400 : pp D w u 0 3 ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u) (h13 : pp D w u 1 3 ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u)
     (hAddSubgroupBound : pp D w u 0 2 ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u) (h12 : pp D w u 1 2 ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u) :
     Arithmetic.LevelSeven.maxWronskianRatio D w u ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u := by
   have h01Impl : pp D w u 0 1 ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u := le_max_left _ _

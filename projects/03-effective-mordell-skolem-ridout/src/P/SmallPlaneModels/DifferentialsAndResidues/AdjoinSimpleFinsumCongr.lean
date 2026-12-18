@@ -39,7 +39,7 @@ theorem letIInProof_5 (h : F) :
   have hg := intermediateFieldAdjoinSimple hx
   set ξ := AdjoinSimple.gen k x with intermediateFieldMemAdjoinSimple_2
   have hAdjoinSimpleIdentity : (ξ : F) = x := AdjoinSimple.coe_gen k x
-  have hValueNeZero_17 : ξ ≠ 0 := fun e => hx.1 (by
+  have argumentInProof_430 : ξ ≠ 0 := fun e => hx.1 (by
     rw [← hAdjoinSimpleIdentity, e, ZeroMemClass.coe_zero]
     exact isAlgebraic_zero)
   rcases le_or_gt (b.1 ξ) 1 with hle | hlt
@@ -71,8 +71,8 @@ theorem letIInProof_5 (h : F) :
   ·
     have hi : CoeffSubfieldCondition k ξ⁻¹ := (iffMulIdentityOneIdentity hg).2 (by
       rw [Derivation.leibniz_inv, oneIdentity_3 hg, smul_eq_mul, mul_one, neg_ne_zero]
-      exact pow_ne_zero _ (inv_ne_zero hValueNeZero_17))
-    have hx0 : x ≠ 0 := fun e => hValueNeZero_17 (Subtype.ext (hAdjoinSimpleIdentity.trans e))
+      exact pow_ne_zero _ (inv_ne_zero argumentInProof_430))
+    have hx0 : x ≠ 0 := fun e => argumentInProof_430 (Subtype.ext (hAdjoinSimpleIdentity.trans e))
     have hIntegrableIdentity_3 : CoeffSubfieldCondition k (ξ⁻¹ : k⟮x⟯).1 := by
       rw [IntermediateField.coe_inv, hAdjoinSimpleIdentity]
       exact (iffMulIdentityOneIdentity hx).2 (by
@@ -82,7 +82,7 @@ theorem letIInProof_5 (h : F) :
       have e := (derivationRatFunc k ξ⁻¹).leibniz_inv ξ
       rw [oneIdentity_3 hi, smul_eq_mul] at e
       have e' : ξ⁻¹ ^ 2 * derivationRatFunc k ξ⁻¹ ξ = -1 := by linear_combination e
-      rw [← one_mul (derivationRatFunc k ξ⁻¹ ξ), ← one_pow 2, ← mul_inv_cancel₀ hValueNeZero_17, mul_pow, mul_assoc, e',
+      rw [← one_mul (derivationRatFunc k ξ⁻¹ ξ), ← one_pow 2, ← mul_inv_cancel₀ argumentInProof_430, mul_pow, mul_assoc, e',
         mul_neg_one]
     have natStarIdentityGt : derivationRatFunc k (ξ⁻¹ : k⟮x⟯).1 x = -x ^ 2 := by
       have e := (derivationRatFunc k (ξ⁻¹ : k⟮x⟯).1).leibniz_inv x

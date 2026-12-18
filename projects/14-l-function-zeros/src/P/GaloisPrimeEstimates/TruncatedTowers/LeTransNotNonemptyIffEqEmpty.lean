@@ -20,7 +20,7 @@ theorem UltrafilterTendstoAtTopRepData.valueNonneg_42 (sc : UltrafilterTendstoAt
 
 namespace PrimesSubmoduleZModTopData
 
-theorem SignIdentityWittVectorCondition.mono {L : PrimesSubmoduleZModTopData} {c c' : ℕ} (hcc : c ≤ c') {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : TowerConstantsImpl g Lp}
+theorem SignIdentityWittVectorCondition.mono {L : PrimesSubmoduleZModTopData} {c c' : ℕ} (hcc : c ≤ c') {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : AntitoneWindowProfile g Lp}
     {G₀ e₀ ε₀ : ℝ} (h : L.SignIdentityWittVectorCondition c' sc g t G₀ e₀ ε₀) : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀ := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hpowImpl : sc.T ^ c ≤ sc.T ^ c' := pow_le_pow_right₀ coefficientNormInProof hcc

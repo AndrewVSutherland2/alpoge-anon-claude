@@ -33,7 +33,7 @@ theorem comapIdentityIdentity_43 (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 
   have b := mulEqOne_55 (powEqZero_7 (mvPolynomialDistBound hvImpl))
   ⟨a.1.mul b.1, by rw [mul_assoc, ← mul_assoc (e2 D (comapIdentity v)), b.2, one_mul, a.2], by rw [comapIdentityIdentity_20, addIdentity_354 hs, mulVec_mulVec]⟩
 section
-variable (h : SubRelCondition D y)
+variable (h : Pure D y)
 include h
 theorem subMemSubmoduleMem : m₀ D y ∈ G D ℂ 0 := sub_mem (Submodule.smul_mem _ _ (mvPolynomialDistBound (k := 0) h.1)) (Submodule.smul_mem _ _ finsuppStrictBound)
 theorem coeffEqConstantCoeff (q : u ∈ G D ℂ 1) : ad D.L ℂ (m₀ D y) *ᵥ ad D.L ℂ (m₀ D y) *ᵥ u = -(ad D.L ℂ (m₀ D y) *ᵥ u) := by
@@ -61,7 +61,7 @@ theorem smulMulVecSubMulVecEq_2 (q : u ∈ G D ℂ 1) : noncommRing (ad D.L ℂ 
 theorem reLmEqV (q : v ∈ G D ℝ 1) : ((-2 : ℝ) • reLm : ℂ →ₗ[ℝ] ℝ) ∘ (ad D.L ℂ (m₀ D y) *ᵥ comapIdentity v) = v := by
   rw [comapIdentityIdentity_45 (mvPolynomialDistBound q), comapIdentityIdentity_24]; funext i; simp [comapIdentity]
 end
-theorem lIdentity (h : μ ∈ pts D) : ad D.L ℂ μ * ad D.L ℂ μ * ad D.L ℂ μ = ad D.L ℂ μ := by
+theorem lIdentity (h : μ ∈ periodPoints D) : ad D.L ℂ μ * ad D.L ℂ μ * ad D.L ℂ μ = ad D.L ℂ μ := by
   obtain ⟨y, v, s, h, hvImpl, hs, rfl⟩ := h
   obtain ⟨a, b, c⟩ := comapIdentityIdentity_43 (y := y) hvImpl hs
   have b' := mul_eq_one_comm.1 b
@@ -73,7 +73,7 @@ def subringInProof_7 (D : Datum n) (μ₀ ξ μ : MatrixMvPolynomialCondition n 
 theorem subringInProof_7.map {μ₀ : MatrixMvPolynomialCondition n ℂ} {g : FlipCondition n ℂ} (t : subringInProof_7 D μ₀ ξ μ) (a : MvPolynomialIsHomogeneousCondition D.L g) : subringInProof_7 D (g *ᵥ μ₀) (g *ᵥ ξ) (g *ᵥ μ) := by
   rw [subringInProof_7, ← mulVec_add, ← mulVec_sub, ← a.colIdentity, t]
 section
-variable (h₀ : SubRelCondition D y₀) (h : SubRelCondition D y) (x0 : ξ ∈ G D ℂ 0) (e : ad D.L ℂ (m₀ D y₀) *ᵥ ξ = -ξ) (t : subringInProof_7 D (m₀ D y₀) ξ (m₀ D y))
+variable (h₀ : Pure D y₀) (h : Pure D y) (x0 : ξ ∈ G D ℂ 0) (e : ad D.L ℂ (m₀ D y₀) *ᵥ ξ = -ξ) (t : subringInProof_7 D (m₀ D y₀) ξ (m₀ D y))
 include h₀ h x0 e t
 theorem LieCastCondition (q : u ∈ G D ℂ 1) : ad D.L ℂ u *ᵥ (m₀ D y₀ + ξ) ∈ G D ℂ 1 ∧
     ad D.L ℂ (m₀ D y₀) *ᵥ ad D.L ℂ u *ᵥ (m₀ D y₀ + ξ) = -(ad D.L ℂ u *ᵥ (m₀ D y₀ + ξ)) ∧

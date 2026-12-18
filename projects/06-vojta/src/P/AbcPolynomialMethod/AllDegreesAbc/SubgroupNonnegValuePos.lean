@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.NumberFieldMvPolynomialCondition
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (inrInProof mvPolynomialSupport mvPolynomialSupport_3 zilberPinkHeightsIdentity mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup supportSup)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup supportSup)
 
 namespace SupportXCeilLeTheory
 
@@ -11,8 +11,8 @@ theorem powIdentity_111 (n k : ℕ) : (mvPolynomialSupport n k : ℝ) = 4 * ((n 
   simp [mvPolynomialSupport]
 
 theorem powLePowRightLeTransLe {ι : Type} (n k : ℕ) (τ : ι → ℝ) (l : ι) (h : τ l ≤ 1 / 4) :
-    zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2 := by
-  unfold zilberPinkHeightsIdentity
+    varWeight n k τ l ≤ (n + 1) * k ^ 2 := by
+  unfold varWeight
   rw [Nat.ceil_le, powIdentity_111]
   push_cast
   have : (0 : ℝ) ≤ 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by positivity
@@ -69,11 +69,11 @@ theorem subgroupLeMul (n k : ℕ) (hk : 1 ≤ k) (hnk : n ≤ k) :
   simpa [mvPolynomialSupport_2] using this.2
 
 theorem subgroupNonneg {ι : Type} (n k : ℕ) (hk : 1 ≤ k) (hnk : n ≤ k) (τ : ι → ℝ) (l : ι)
-    (h : τ l ≤ 1 / 4) : 0 ≤ (zilberPinkHeightsIdentity n k τ l : ℝ) * subgroupInProof_14 n k ∧ (zilberPinkHeightsIdentity n k τ l : ℝ) * subgroupInProof_14 n k ≤ 1 / 4 := by
+    (h : τ l ≤ 1 / 4) : 0 ≤ (varWeight n k τ l : ℝ) * subgroupInProof_14 n k ∧ (varWeight n k τ l : ℝ) * subgroupInProof_14 n k ≤ 1 / 4 := by
   have ht := subgroupNonneg_2 n k hk
-  have hκ : (zilberPinkHeightsIdentity n k τ l : ℝ) ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by exact_mod_cast powLePowRightLeTransLe n k τ l h
+  have hκ : (varWeight n k τ l : ℝ) ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by exact_mod_cast powLePowRightLeTransLe n k τ l h
   refine ⟨mul_nonneg (Nat.cast_nonneg _) ht.1, ?_⟩
-  calc (zilberPinkHeightsIdentity n k τ l : ℝ) * subgroupInProof_14 n k ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 * subgroupInProof_14 n k :=
+  calc (varWeight n k τ l : ℝ) * subgroupInProof_14 n k ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 * subgroupInProof_14 n k :=
         mul_le_mul_of_nonneg_right hκ ht.1
     _ ≤ 1 / 4 := subgroupLeMul n k hk hnk
 

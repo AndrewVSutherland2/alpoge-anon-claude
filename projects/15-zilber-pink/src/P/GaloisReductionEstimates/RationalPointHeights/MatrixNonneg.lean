@@ -3,8 +3,8 @@ public import P.GaloisReductionEstimates.RationalPointHeights.BoundedDegreeMembe
 public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDistCondition
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.PowBound
 public import P.GaloisReductionEstimates.RationalPointHeights.SuppLogIdentity
 public import P.GaloisReductionEstimates.RationalPointHeights.DisjointLeDist
@@ -27,7 +27,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace HIJDisjointUnionLeftTheory
@@ -111,7 +111,7 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
   have hy' := isRatInProof_8 h hy g
   have hf' := isRatInProof_8 h hf g
   have hSqrtCard := isRatInProof_8 h hS₁ g'
-  obtain ⟨y₁, Jy, hMvPolynomialEqBy, xEqZero, my, hHy_6, pyImpl, valueEqZero_14, -, hHy_9⟩ := disjointLeDist h hL (I₀ := J) hy' toExtInProof_21 hδ hδ1 hR
+  obtain ⟨y₁, Jy, hMvPolynomialEqBy, argumentInProof_444, my, hHy_6, pyImpl, valueEqZero_14, -, hHy_9⟩ := disjointLeDist h hL (I₀ := J) hy' toExtInProof_21 hδ hδ1 hR
   obtain ⟨f₁, matrixMorGt, hJInvIdentity, rangeIdentity_3, memSupportIffCoeffSum, hRangeIdentityHf, pf, differentiableOnGtEval, htf, -⟩ := disjointLeDist h hL (I₀ := J) hf' hIf hδ hδ1 hR
   obtain ⟨S₀, hHIJ_7, hHIJ_2, hMulIdentity_97, hHIJ_4, hHIJ_6⟩ :=
     SqrtOneTopUniqueTheory.heightBound_3 h.toExt (R' := R + 2) hδ hSqrtCard.fin hSqrtCard.range (by linarith) hJSubsetIci
@@ -125,7 +125,7 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
   have hUnionIdentity_5 : RenamingDisjointCondition (I ∪ Jy ∪ matrixMorGt) f₁ :=
     hRangeIdentityHf.mono (by intro a ha; simp only [Finset.mem_union] at ha ⊢; tauto)
   have hxI : RenamingDisjointCondition (I ∪ Jy ∪ matrixMorGt) (y₁ ⊞₂ f₁) := (isClosedInProof _).1.box _ hUnionIdentity_4 _ hUnionIdentity_5
-  have fx : h.RangeStepCondition (y₁ ⊞₂ f₁) := h.toExt.piFiniteIccLe xEqZero rangeIdentity_3
+  have fx : h.RangeStepCondition (y₁ ⊞₂ f₁) := h.toExt.piFiniteIccLe argumentInProof_444 rangeIdentity_3
   have valuationBound : StepLogCondition (y₁ ⊞₂ f₁) δ (2 * algebraMapInProof * R + 4) := by
     have := StepLogCondition.box hδ my memSupportIffCoeffSum
     rwa [show algebraMapInProof * R + 2 + (algebraMapInProof * R + 2) = 2 * algebraMapInProof * R + 4 by ring] at this
@@ -139,13 +139,13 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
     simpa only [xIdentity, boxEqTop] using this
   have hchain := differentialEqAevalAeval h hL ν hdisj hsupp
     (m := algebraMapInProof + algebraMapInProof * (2 * algebraMapInProof * R + 4) * Real.log (2 * (2 * algebraMapInProof * R + 4) / δ) ^ 2)
-    (R₁ := 4 * algebraMapInProof * R + 10) hδ (by linarith) hHIJ_8 xEqZero rangeIdentity_3 (h.toExt.piFiniteIccLe hHIJ_8 xEqZero)
+    (R₁ := 4 * algebraMapInProof * R + 10) hδ (by linarith) hHIJ_8 argumentInProof_444 rangeIdentity_3 (h.toExt.piFiniteIccLe hHIJ_8 argumentInProof_444)
     (HIJDisjointUnionLeftTheory.monotoneInProof_24 hHIJ_5 (by linarith)) (HIJDisjointUnionLeftTheory.monotoneInProof_24 my (by linarith))
     (HIJDisjointUnionLeftTheory.monotoneInProof_24 memSupportIffCoeffSum (by linarith))
     (HIJDisjointUnionLeftTheory.monotoneInProof_24 (StepLogCondition.box hδ hHIJ_5 my) (by linarith)) (by rw [hprodImpl]; linarith)
   have hHIJ : g • ŷ = ŷ := submoduleMatrix_224 g hgW
   have hgSImpl : g' • S = S := hSLeZ g' hValueEqZero_21
-  have constantHImpl : g • (ρ • F') = ρ • F' := by rw [smul_comm, submoduleMatrix_223 g hgW]
+  have argumentInProof_140 : g • (ρ • F') = ρ • F' := by rw [smul_comm, submoduleMatrix_223 g hgW]
   have hPolynomialIffIdentity_3 : radius (polynomialIff y) ≤ E := (HIJDisjointUnionLeftTheory.polynomialIffBound_2 h matrixCondition_97).trans hDistLeE_2
   have hPolynomialIffIdentity_2 : radius (polynomialIff (g • y)) ≤ E := by rw [(polynomialIffIdentity g y).1]; exact hPolynomialIffIdentity_3
   have hWideBound : IsPolarToInvariants (ρ • F') := matrixCondition_98.smul ρ
@@ -163,7 +163,7 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
     linarith [dist_triangle y₁ (g • y) ŷ, mul_le_mul_of_nonneg_left hPolynomialIffIdentity_2 hc0]
   have hDistEqBy_27 : dist f₁ (ρ • F') ≤ (algebraMapInProof + 1) * κ + 3 * δ := by
     have e : dist (g • f) (ρ • F') = dist f (ρ • F') := by
-      calc dist (g • f) (ρ • F') = dist (g • f) (g • (ρ • F')) := by rw [constantHImpl]
+      calc dist (g • f) (ρ • F') = dist (g • f) (g • (ρ • F')) := by rw [argumentInProof_140]
         _ = dist f (ρ • F') := dist_smul _ _ _
     linarith [dist_triangle f₁ (g • f) (ρ • F'), mul_le_mul_of_nonneg_left hPolynomialIffIdentity hc0]
   have hDistEqBy_23 : dist (subringMvPolynomial ⊞₂ y₁) (ŷ ⊞₂ S) ≤ (2 * κ + 2 * δ) + ((algebraMapInProof + 1) * E + 3 * δ) := by
@@ -230,4 +230,4 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
   rw [hT] at hOneLeMul_2 hSuppLogEqBy_2 hSuppLogEqBy ⊢
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

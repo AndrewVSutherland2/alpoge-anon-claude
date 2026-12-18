@@ -24,15 +24,15 @@ theorem filterInProof_2 : BirationalData where
   cellsInProof_20 := cellHform_3
   genusRootArithmetic := cellLen
 
-theorem genusRootArithmetic (orderInProof : TopologicalSpaceMeromorphicAt) (cells : GenusImpl.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) (tableInProof_2 : IsUnitSmallCondition_2)
+theorem genusRootArithmetic (orderInProof : TopologicalSpaceMeromorphicAt) (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) (tableInProof_2 : IsUnitSmallCondition_2)
     (nestedInProof : RootMonodromy.MonicNatDegreeCondition) (filterInProof_8 : RootMonodromy.AnalyticAtSeparableCondition) : CellFiniteTypeCondition := by
-  have cellsInProof := GenusImpl.MetricBallCondition.hCompOver
-  have arithmeticCondition_7 := GenusImpl.MetricBallCondition.rootArithmetic_2
-  have cellsInProof_2 := GenusImpl.MetricBallCondition.lenAnalyticAt arithmeticCondition_7
-  have cellsInProof_14 := GenusImpl.MetricBallCondition.equivOfMinpolyInProof nestedInProof filterInProof_8 arithmeticCondition_7
-  have cellsInProof_5 := GenusImpl.MetricBallCondition.finiteTypeIffQuotientMvPolynomial
-  have cellsInProof_4 := GenusImpl.MetricBallCondition.cellsRootIff cells
-  have cellsInProof_6 := GenusImpl.MetricBallCondition.cellsFilter cells cellsInProof_14
+  have cellsInProof := PointedCurveNormalForms.MetricBallCondition.hCompOver
+  have arithmeticCondition_7 := PointedCurveNormalForms.MetricBallCondition.rootArithmetic_2
+  have cellsInProof_2 := PointedCurveNormalForms.MetricBallCondition.lenAnalyticAt arithmeticCondition_7
+  have cellsInProof_14 := PointedCurveNormalForms.MetricBallCondition.equivOfMinpolyInProof nestedInProof filterInProof_8 arithmeticCondition_7
+  have cellsInProof_5 := PointedCurveNormalForms.MetricBallCondition.finiteTypeIffQuotientMvPolynomial
+  have cellsInProof_4 := PointedCurveNormalForms.MetricBallCondition.cellsRootIff cells
+  have cellsInProof_6 := PointedCurveNormalForms.MetricBallCondition.cellsFilter cells cellsInProof_14
   exact filterInProof_2.top ⟨orderInProof, cells, freeRingFilterCondition, tableInProof_2, cellsInProof, arithmeticCondition_7, cellsInProof_2, cellsInProof_5,
     cellsInProof_4, cellsInProof_6⟩
 

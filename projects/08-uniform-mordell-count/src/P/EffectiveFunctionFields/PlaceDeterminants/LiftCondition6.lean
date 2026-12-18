@@ -274,7 +274,7 @@ theorem liftCondition_185 : LiftCondition_54 := by
   intro expansion ext liftCondition_22 G G' hGG' bGt foldrInProof_3 liftCondition_4 quotient X X' ε E Φ Φ' r r' g g' v v' J hgg' hClosedBallMembership
     hAbsNonnegIdentity_2 hΦ latticeInProof_18 hGood hvImpl hv' hP
   classical
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   have hDetEqBy : ∀ b, G b ≤ G' b := fun b => hGG'.le (i := 1) (by rw [Function.iterate_one]) (by norm_num)
   have hX : X.IntermediateFieldValMaskMaskData g (G g) J := sizeDim hClosedBallMembership (hDetEqBy g)
   have hX' : X'.IntermediateFieldValMaskMaskData g' (G g') J := sizeDim hAbsNonnegIdentity_2 (hDetEqBy g')
@@ -426,7 +426,7 @@ theorem liftCondition_185 : LiftCondition_54 := by
   have hmem : ∀ x ∈ Φ, x ∈ X.z.A ∧ X.z.val x ≠ 0 ∧ ∀ k, Sum.elim v (X.D ∘ ι) k x / x ∈ X.z.A := by
     intro x hx
     have hxs : AlgOfSize g X.y x := hΦ.1.2 x hx
-    have hxA : x ∈ X.z.A := hX.2.2.2 x (algOfSize hxs (hG.valuationStrictBound_2 g).le)
+    have hxA : x ∈ X.z.A := hX.2.2.2 x (algOfSize hxs (hG.lt_apply g).le)
     let B : FieldCharZeroCharZeroQuotData := { K := X.K, τ := Fin X.m ⊕ Fin X.s, y := X.y, indep := hX.1.indep }
     have hinv : AlgOfSize (G g) X.y x⁻¹ := (bGt.1 B g x x hxs hxs).2.2.2.1
     have hMulEqMatrix : x⁻¹ ∈ X.z.A := hX.2.2.2 _ hinv
@@ -511,7 +511,7 @@ theorem liftCondition_185 : LiftCondition_54 := by
     omega
   have hN : (G submoduleInProof_35 : ℝ) ≤ G' g' := by
     have h4 : 4 * g' ≤ G^[3] g' :=
-      hG.mulLeMax (by have := hG.powBoundInProof_7 g'; omega) (hG.bLePow 2 g')
+      hG.mul_le_iterate_succ (by have := hG.powBoundInProof_7 g'; omega) (hG.le_iterate 2 g')
     have h5 : G submoduleInProof_35 ≤ G^[4] g' := (hG.1 hNle).trans (hG.powBoundInProof_4 h4)
     exact_mod_cast hGG'.le h5 (by norm_num)
   show X.integralIdentity E Φ X.D - X.integralIdentity E Φ v ≤ X'.integralIdentity E Φ' X'.D - X'.integralIdentity E Φ' v' + G' g'

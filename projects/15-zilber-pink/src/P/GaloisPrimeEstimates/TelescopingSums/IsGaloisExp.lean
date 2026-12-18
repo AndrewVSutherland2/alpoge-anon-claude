@@ -8,7 +8,7 @@ open ArithmeticProofFramework.ZerosVariant
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -31,4 +31,4 @@ def MvPolynomialReflMoveIntegerCases.mono {g : TendstoFinsetSumCondition} {n R :
     MvPolynomialReflMoveIntegerCases g n R τ₀ τ₁ sumSubtypeAddSumSubtype :=
   { C with logPos := fun r hr => (C.logPos r hr).trans h }
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

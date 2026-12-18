@@ -30,7 +30,7 @@ theorem arithmeticLiftCondition_5 {K ι : Type} [Field K] [CharZero K] {n : ℕ}
   obtain ⟨u, hu, hvImpl⟩ := hb O hO
   exact ⟨u, fun i => algOfSize h (hu i), hvImpl⟩
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 1 ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 1 ≤ G b :=
   ((by omega : b + 1 ≤ b + 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
 private theorem aevalEqC {K F : Type} [Field K] [Field F] (z : PointImpl K F) {c : K} (h : c ∈ z.A) :
@@ -42,7 +42,7 @@ theorem algebraMapInProof_2 {K F : Type} [Field K] [Field F] (z : PointImpl K F)
   rw [aevalEqC z ha, aevalEqC z hb, aevalEqC z (mul_mem ha hb), ← map_mul]
   rfl
 
-theorem valuationNeZero {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) {n : ℕ} {K F : Type} [Field K] [CharZero K]
+theorem valuationNeZero {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) {n : ℕ} {K F : Type} [Field K] [CharZero K]
     [Field F] {y : Fin n → K} (hy : AlgebraicIndependent ℚ y) {z : PointImpl K F} {g : ℕ} (hz : AlgOfSizeCondition (G g) y z)
     {c : K} (hc : AlgOfSize g y c) (h0 : c ≠ 0) :
     c ∈ z.A ∧ c⁻¹ ∈ z.A ∧ z.val c⁻¹ = (z.val c)⁻¹ ∧ z.val c ≠ 0 := by
@@ -56,7 +56,7 @@ theorem valuationNeZero {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : Size
     exact map_one z.φ
   exact ⟨hcmImpl, hInvZpow, (inv_eq_of_mul_eq_one_right h1).symm, left_ne_zero_of_mul_eq_one h1⟩
 
-theorem algOfSize_43 {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) {n : ℕ} {K : Type} [Field K] [CharZero K]
+theorem algOfSize_43 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) {n : ℕ} {K : Type} [Field K] [CharZero K]
     {y : Fin n → K} (hy : AlgebraicIndependent ℚ y) {g : ℕ} {κ φ h : K} (hκ : AlgOfSize g y κ)
     (hφ : AlgOfSize g y φ) (hh : AlgOfSize g y h) :
     AlgOfSize (G (G g)) y (κ / φ) ∧ AlgOfSize (G (G (G g))) y (κ / φ * h) := by

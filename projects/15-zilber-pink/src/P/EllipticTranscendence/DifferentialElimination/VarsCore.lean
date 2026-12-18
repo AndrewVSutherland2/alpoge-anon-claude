@@ -95,12 +95,12 @@ def CharZeroDerivationCondition_14 : Prop :=
         ∀ d' : Derivation ℚ FractionRingMvPolynomialCarrier FractionRingMvPolynomialCarrier, DetIdentityCondition z (fun i => aeval η (mvPolynomialInProof_72 w c i)) d' w → d' l ≠ 0
 
 def CharZeroTranscendentalCondition_23 : Prop :=
-  ∀ (zilberPinkHeightsIdentity K : Type) [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K] (σ : K),
-    Transcendental zilberPinkHeightsIdentity σ → FiniteDimensional (IntermediateField.adjoin zilberPinkHeightsIdentity {σ}) K →
-    ∀ (N : Polynomial zilberPinkHeightsIdentity) (ρ sumSubDistribSubEqAddNegGt : ℕ), N ≠ 0 → N.natDegree ≤ sumSubDistribSubEqAddNegGt →
-      Module.finrank (IntermediateField.adjoin zilberPinkHeightsIdentity {σ}) K ≤ ρ →
+  ∀ (argumentInProof_168 K : Type) [Field argumentInProof_168] [CharZero argumentInProof_168] [Field K] [Algebra argumentInProof_168 K] (σ : K),
+    Transcendental argumentInProof_168 σ → FiniteDimensional (IntermediateField.adjoin argumentInProof_168 {σ}) K →
+    ∀ (N : Polynomial argumentInProof_168) (ρ sumSubDistribSubEqAddNegGt : ℕ), N ≠ 0 → N.natDegree ≤ sumSubDistribSubEqAddNegGt →
+      Module.finrank (IntermediateField.adjoin argumentInProof_168 {σ}) K ≤ ρ →
       ∀ (ι : Type) [Fintype ι] (nu : ι → AddValuation K (WithTop ℤ)) (pi : ι → K),
-        Function.Injective nu → (∀ j, AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) σ (nu j) (pi j)) →
+        Function.Injective nu → (∀ j, AlgebraMapCondition_10 (κ := argumentInProof_168) σ (nu j) (pi j)) →
         (∀ j, 0 < nu j (Polynomial.aeval σ N)) → Fintype.card ι ≤ sumSubDistribSubEqAddNegGt * ρ
 
 def CharZeroAddValuationCondition : Prop :=
@@ -217,7 +217,7 @@ def NumberFieldValuationCondition_3 : Prop :=
       K ≤ δ → δ ≤ K ^ (50000 ^ 10) → LamAevalCondition (appendInProof y q) z δ ξ lam mu m → FilterCondition z δ ξ →
       (∀ i, l1InProof_2 (lam i) ≤ 2 ^ δ ∧ l1InProof_2 (mu i) ≤ 2 ^ δ) →
       (∀ j : Fin 10, z ≤ j.val → l1InProof_2 (m j) ≤ 2 ^ δ) →
-        affineHeightImpl (y 0) ≤ (Core.coreInProof_2 K : ℝ) ∨ Core.IntermediateFieldSubmoduleMatrixData y (Core.coreInProof_2 K) ∨
+        absoluteLogHeight (y 0) ≤ (Core.coreInProof_2 K : ℝ) ∨ Core.IntermediateFieldSubmoduleMatrixData y (Core.coreInProof_2 K) ∨
           ∀ S : Finset (HeightOneSpectrum (𝓞 F)), (∀ w ∈ S, ∀ T ≤ Core.coreInProof_2 K, Core.TaylorExpansionImpl w y q T) →
             ∑ w ∈ S, Real.log (Core.numberFieldHeightOneSpectrum w (q 0 - y 0))⁻¹ / (Module.finrank ℚ F : ℝ) ≤
               Height.logHeight (Core.coreInProof_22 y q) / (Module.finrank ℚ F : ℝ) / (K : ℝ) +

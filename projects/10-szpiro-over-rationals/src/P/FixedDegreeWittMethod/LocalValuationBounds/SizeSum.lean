@@ -21,7 +21,7 @@ public import P.FixedDegreeWittMethod.LocalValuationBounds.Action
 public import P.FixedDegreeWittMethod.LocalValuationBounds.SpecCommRingCat
 public import P.FixedDegreeWittMethod.LocalValuationBounds.NormNormNeZeroIff
 public import P.FixedDegreeWittMethod.LocalValuationBounds.ArithmeticSubmoduleMatrix5
-public import P.FixedDegreeWittMethod.LocalValuationBounds.LogSum
+public import P.FixedDegreeWittMethod.LocalValuationBounds.SumPadicValNatMulLogLeLog
 public import P.FixedDegreeWittMethod.LocalValuationBounds.Ideal
 public import P.FixedDegreeWittMethod.LocalValuationBounds.AddSubgroup
 public import P.FixedDegreeWittMethod.LocalValuationBounds.CardPrime
@@ -36,7 +36,7 @@ def sizeSum_8 : ℕ → ℕ := factorialInProof_75 arithmeticSubmoduleMatrix_30 
 
 theorem sizeSum_10 : FinrankBoundLogCondition sizeSum_4 sizeSum_8 :=
   equivRefl_11 specCommRingCat (arithmeticSubmoduleMatrix_66 monotoneWittVector submoduleMemMap cardIdentity_10 actionInProof_2 wittVectorConstantCoeff) (fun _ _ _ => succLeSuccLeRflLe)
-    (hwPrimes logSumImpl arithmeticSubmoduleMatrix_50 univInProof (unfoldInProof_14 natDegreeNatDegreePos equivLeCard arithmeticSubmoduleMatrix_51 univInProof sizeBound arithmeticSubmoduleMatrix_68)
+    (hwPrimes sum_padicValNat_mul_log_le_log arithmeticSubmoduleMatrix_50 univInProof (unfoldInProof_14 natDegreeNatDegreePos equivLeCard arithmeticSubmoduleMatrix_51 univInProof sizeBound arithmeticSubmoduleMatrix_68)
       (neZeroValuationCondition natDegreeNatDegreePos) (cardPrime valuationValuation_3 hcoeffValuation) (mvPolynomialLeSucc normNormNeZeroIff_3 arithmeticSubmoduleMatrix_59))
     (cardInProof_91 hconjCard (mvPolynomialLeSucc normNormNeZeroIff_3 arithmeticSubmoduleMatrix_59)) submoduleInl_2
 

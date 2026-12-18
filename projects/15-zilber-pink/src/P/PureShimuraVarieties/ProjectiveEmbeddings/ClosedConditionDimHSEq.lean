@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.ProjectiveEmbeddings.MaximalCondition
-import P.PureShimuraVarieties.ProjectiveEmbeddings.StatementEqProofType
+import P.PureShimuraVarieties.ProjectiveEmbeddings.ExistsTranslateEqOfSaturationEq
 
 set_option autoImplicit false
 namespace PureShimura.ProjectiveEmbedding

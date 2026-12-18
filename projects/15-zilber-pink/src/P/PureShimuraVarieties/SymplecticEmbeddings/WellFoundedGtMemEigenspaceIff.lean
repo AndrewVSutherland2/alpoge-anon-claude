@@ -2,19 +2,19 @@ import P.SpecialClosureComplexity.Eigenspaces.KerEqMaximalIdealIsKilling
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open Matrix Module PureShimura.L
 open Lie (Sub)
 variable {n : ℕ} {L : LieLattice n} {K F : Type} [Field K] [Field F] [CharZero K] {O : ValuationSubring K} {J : MatrixMvPolynomialCondition n ℝ}
 
 variable (L) in
-abbrev valuationLtOne_3 (v : MatrixMvPolynomialCondition n K) : subringInProof_5 n K := LinearMap.ker ((dotProductBilin K K).flip (isKillingDistinct L K *ᵥ v))
-theorem vEqZero_19 (hJImpl : J ∈ pts L) {v : MatrixMvPolynomialCondition n K} (h : ⊤ ≤ valuationLtOne_3 L v) : v = 0 :=
+abbrev valuationLtOne_3 (v : MatrixMvPolynomialCondition n K) : subringInProof_5 n K := LinearMap.ker ((dotProductBilin K K).flip (killingMatrix L K *ᵥ v))
+theorem vEqZero_19 (hJImpl : J ∈ periodPoints L) {v : MatrixMvPolynomialCondition n K} (h : ⊤ ≤ valuationLtOne_3 L v) : v = 0 :=
   eq_zero_of_mulVec_eq_zero (detNeZero hJImpl) (funext fun i => (single_one_dotProduct i _).symm.trans (h trivial))
 omit [CharZero K] in
-theorem traceIdentityTraceMulCommEq (x y : MatrixMvPolynomialCondition n K) : x ⬝ᵥ isKillingDistinct L K *ᵥ y = y ⬝ᵥ isKillingDistinct L K *ᵥ x := by rw [traceIdentity, traceIdentity, trace_mul_comm]
+theorem traceIdentityTraceMulCommEq (x y : MatrixMvPolynomialCondition n K) : x ⬝ᵥ killingMatrix L K *ᵥ y = y ⬝ᵥ killingMatrix L K *ᵥ x := by rw [traceIdentity, traceIdentity, trace_mul_comm]
 
-theorem neIffZeroApplyEq (hJImpl : J ∈ pts L) {U : subringInProof_5 n K} (s : Sub L U) (u : ∀ x ∈ U, IsNilpotent (ad L K x)) {A : Set (MatrixMvPolynomialCondition n K)}
+theorem neIffZeroApplyEq (hJImpl : J ∈ periodPoints L) {U : subringInProof_5 n K} (s : Sub L U) (u : ∀ x ∈ U, IsNilpotent (ad L K x)) {A : Set (MatrixMvPolynomialCondition n K)}
     (hA : ∀ z ∈ A, ∀ x ∈ U, ad L K z *ᵥ x ∈ U) (f : ∀ h (N : subringInProof_5 n K), (∀ z ∈ A, ∀ w ∈ (K ∙ h) ⊔ N, ad L K z *ᵥ w ∈ N) →
       ∃ h', h - h' ∈ N ∧ ∀ x ∈ U, ad L K h' *ᵥ x = 0) : U ≤ ⊥ := by
   obtain ⟨N, ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩, valuationBound⟩ := (wellFounded_gt (α := subringInProof_5 n K)).has_min {N | U ≤ N ∧ Sub L N ∧
@@ -110,7 +110,7 @@ theorem avImpl (zeroLocusGt : ∀ a ∈ Z, CommuteIsHomogeneousCondition L a (Z 
   change ad L K _ *ᵥ _ = 0
   rw [e, mulVec_smul, mulVec_mulVec, powMemAddSubmonoid, zero_mulVec, smul_zero]
 
-theorem algebIdentity (hJImpl : J ∈ pts L) (hU : submoduleSubgroup_2 L U) (l : S ≤ U) (zeroLocusGt : ∀ a ∈ Z, CommuteIsHomogeneousCondition L a (Z ⊔ U))
+theorem algebIdentity (hJImpl : J ∈ periodPoints L) (hU : submoduleSubgroup_2 L U) (l : S ≤ U) (zeroLocusGt : ∀ a ∈ Z, CommuteIsHomogeneousCondition L a (Z ⊔ U))
     (fx : ∀ a, CommuteIsHomogeneousCondition L a (Z ⊔ S) → CommuteIsHomogeneousCondition L a U) : submonoidInProof_5 L O 1 U := submonoidInProof_22 (φ := φ) (hs := hs) fun x m a => by
   obtain ⟨o, oneMemPow, -⟩ := submoduleEqV (K := F) hJImpl
   have u := polynomialIdentityMembership (φ := φ) (hs := hs) hU.1
@@ -135,10 +135,10 @@ theorem algebIdentity (hJImpl : J ∈ pts L) (hU : submoduleSubgroup_2 L U) (l :
     rw [p.elim (z b · x m) fun p => c b (le p) x ⟨m, (oneMemPow _ x).2 fun w t => (traceIdentityTraceMulCommEq _ _).trans (a w t)⟩, mulVec_zero,
       dotProduct_zero, neg_zero])) (m := y) trivial
   obtain ⟨x, m, rfl⟩ := m
-  have k : x ⬝ᵥ isKillingDistinct L O *ᵥ d = 0 := Subtype.ext ((mapMatrixIdentity_6 O.subtype x d).trans (hU.perfectFieldResidueField (Q := valuationLtOne_3 L (O.subtype ∘ d))
+  have k : x ⬝ᵥ killingMatrix L O *ᵥ d = 0 := Subtype.ext ((mapMatrixIdentity_6 O.subtype x d).trans (hU.perfectFieldResidueField (Q := valuationLtOne_3 L (O.subtype ∘ d))
     (fun a p b _ => (vecMulTransposeDotProductMulVecEq a b _).trans (by
       rw [mulVecDotProductEq a, show ad L K _ *ᵥ a = 0 from fx _ d2 a p, neg_zero, mulVec_zero, dotProduct_zero, neg_zero])) m :))
   exact (Submodule.sub_mem_iff_left _ (show φ ∘ d ∈ valuationLtOne_3 L (φ ∘ x) from (traceIdentityTraceMulCommEq _ _).trans
     ((mapMatrixIdentity_6 φ x d).symm.trans (k ▸ map_zero φ)))).1 d1
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

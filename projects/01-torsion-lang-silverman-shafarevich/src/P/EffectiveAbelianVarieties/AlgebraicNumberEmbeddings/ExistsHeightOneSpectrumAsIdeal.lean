@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.AnalyticCones.FactorialBound
-import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.Invariant
+import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.IsGaloisAlgebraicNumbers
 import P.EffectiveAbelianVarieties.QuasiPeriodicFunctions.SpecMap2
 
 set_option linter.unusedSectionVars false

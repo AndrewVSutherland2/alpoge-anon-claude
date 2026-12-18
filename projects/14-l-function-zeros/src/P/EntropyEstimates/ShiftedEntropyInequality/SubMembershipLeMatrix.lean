@@ -1,5 +1,5 @@
 module
-public import P.GaloisReductionEstimates.RationalBoxSums.ArtinLSeriesFilter
+public import P.GaloisReductionEstimates.RationalBoxSums.ConeSumProfileMonotonicity
 public import P.ResidueConePoints.ProfileLinks.ConeRevLeRange
 
 public import P.EntropyEstimates.ShiftedEntropyInequality.SumBound
@@ -8,7 +8,7 @@ public import P.EntropyEstimates.ShiftedEntropyInequality.ConeEqSubring
 public import P.EntropyEstimates.ShiftedEntropyInequality.IndicatorIdentity
 public import P.EntropyEstimates.ShiftedEntropyInequality.LamNonneg
 public import P.EntropyEstimates.ShiftedEntropyInequality.Fract
-public import P.GaloisReductionEstimates.RationalBoxSums.ArtinLSeriesFilter
+public import P.GaloisReductionEstimates.RationalBoxSums.ConeSumProfileMonotonicity
 public import P.ResidueConePoints.ProfileLinks.ConeRevLeRange
 
 @[expose] public section
@@ -33,11 +33,11 @@ private theorem subMembershipLeMatrix_5 (hW : ZeroFreeHalfPlane.IooCondition) (h
     {e : Fin 3 → ℤ} (he : ∀ μ ∈ U, ev (μ / subMembership) = e ∧ 0 < matrixInProof_16 (μ / subMembership))
     {f g : (ZMod p)[X]} {e' : Fin 3 → ℕ} {t : SpecAlgebraicClosureCarrier} (intermediateFieldAdjoin_53 : ToNNRealCoeCastSuccTheory.SubringValuationCondition p f g e' t)
     (heImpl : ∀ v, (e' v : ℤ) ≤ e v) (hsum : ∑ v, e v + 2 * ((maxNatDegree f g : ℕ) : ℤ) + 1 ≤ 2 * ∑ v, (e' v : ℤ)) :
-    subMembership * r * κ * coneInProof_9 p n (artinLSeriesFilter_6 r U) + κ * (subringInProof_13 r : ℝ) * subMembership * ∫ μ in U, matrixInProof_16 (μ / subMembership) / μ ≤
+    subMembership * r * κ * coneInProof_9 p n (stairProfile r U) + κ * (subringInProof_13 r : ℝ) * subMembership * ∫ μ in U, matrixInProof_16 (μ / subMembership) / μ ≤
       conePairing (fibZMod p (onePointZMod_16 p) (fun x => boxSum Finset.univ fun k : Fin κ =>
                coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • coneInProof_6 r r (𝒥.indicator fun _ => (1 : ℝ≥0)))
                  (fun ω => Z ω k) (mulEqZero (idealInclusion_2 p x))) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)))
-        (spanUniv_28 S n (artinLSeriesFilter_6 r U) Z t) := by
+        (spanUniv_28 S n (stairProfile r U) Z t) := by
   have hHexists : (0 : ℝ) < subMembership := by
     have : (1 : ℝ) ≤ subMembership := by exact_mod_cast hlev
     linarith
@@ -58,11 +58,11 @@ private theorem subMembershipLeMatrix_5 (hW : ZeroFreeHalfPlane.IooCondition) (h
     (fun v => (hT v).1) (fun v => (hT v).2.1) (fun v => (hT v).2.2.1) (fun v => (hT v).2.2.2.1)
     (fun v => (hT v).2.2.2.2.1) (fun v h => (hT v).2.2.2.2.2.1 h)
   refine le_trans ?_ hB
-  have hg : ∀ v, coneInProof_3 p n (coneInProof_6 r r (ToNNRealCoeCastSuccTheory.indicatorMin_2 (subMembership * (coeffGt v).toNNReal) (e' v) 𝒥)) (artinLSeriesFilter_6 r U) =
+  have hg : ∀ v, coneInProof_3 p n (coneInProof_6 r r (ToNNRealCoeCastSuccTheory.indicatorMin_2 (subMembership * (coeffGt v).toNNReal) (e' v) 𝒥)) (stairProfile r U) =
       ((r : ℝ) * ((r : ℝ) * (r + 1) / 2) + subringInProof_13 r) / 2 *
         ∫ μ in U, (ToNNRealCoeCastSuccTheory.indicatorMin_2 (subMembership * (coeffGt v).toNNReal) (e' v) 𝒥 μ : ℝ) / μ :=
     fun v => (ToNNRealCoeCastSuccTheory.coneEqSubring (n := n) hW hrn hU hUInclusion_2 (hT v).2.2.2.2.2.2.2.1).1
-  have hG : ∀ v, coneRev_3 p n (coneInProof_6 r r (ToNNRealCoeCastSuccTheory.indicatorToNNReal_3 (subMembership * (coeffGt v).toNNReal) (e' v) 𝒥)) (artinLSeriesFilter_6 r U) =
+  have hG : ∀ v, coneRev_3 p n (coneInProof_6 r r (ToNNRealCoeCastSuccTheory.indicatorToNNReal_3 (subMembership * (coeffGt v).toNNReal) (e' v) 𝒥)) (stairProfile r U) =
       ((r : ℝ) * ((r : ℝ) * (r + 1) / 2) - subringInProof_13 r) / 2 *
         ∫ μ in U, (ToNNRealCoeCastSuccTheory.indicatorToNNReal_3 (subMembership * (coeffGt v).toNNReal) (e' v) 𝒥 μ : ℝ) / μ :=
     fun v => (ToNNRealCoeCastSuccTheory.coneEqSubring (n := n) hW hrn hU hUInclusion_2 (hT v).2.2.2.2.2.2.2.2).2.1
@@ -78,11 +78,11 @@ theorem subMembershipLeMatrix_2 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 �
     {𝒥 : Set ℝ} (measurableSetInProof_35 : MeasurableSet 𝒥) (hsub : Set.Ioc (ε * subMembership) (subMembership : ℝ) ⊆ 𝒥) (hIooIdentity : 𝒥 ⊆ windowRange p)
     {U : Set ℝ} (hU : MeasurableSet U)
     (hUsubImpl : U ⊆ Set.Ioc ((subMembership : ℝ) / 2) subMembership) (hD : ∀ μ ∈ U, 0 < matrixInProof_16 (μ / subMembership)) :
-    subMembership * r * κ * coneInProof_9 p n (artinLSeriesFilter_6 r U) + κ * (subringInProof_13 r : ℝ) * subMembership * ∫ μ in U, matrixInProof_16 (μ / subMembership) / μ ≤
+    subMembership * r * κ * coneInProof_9 p n (stairProfile r U) + κ * (subringInProof_13 r : ℝ) * subMembership * ∫ μ in U, matrixInProof_16 (μ / subMembership) / μ ≤
       conePairing (fibZMod p (onePointZMod_16 p) (fun x => boxSum Finset.univ fun k : Fin κ =>
                coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • coneInProof_6 r r (𝒥.indicator fun _ => (1 : ℝ≥0)))
                  (fun ω => Z ω k) (mulEqZero (idealInclusion_2 p x))) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)))
-        (spanUniv_28 S n (artinLSeriesFilter_6 r U) Z (some 0)) := by
+        (spanUniv_28 S n (stairProfile r U) Z (some 0)) := by
   have hHexists : (0 : ℝ) < subMembership := by
     have : (1 : ℝ) ≤ subMembership := by exact_mod_cast hlev
     linarith
@@ -106,11 +106,11 @@ theorem subMembershipLeMatrix (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ 
     {U : Set ℝ} (hU : MeasurableSet U)
     (hUsubImpl : U ⊆ Set.Ioc (ε * subMembership) (2 / 5 * subMembership)) {e : Fin 3 → ℤ} (he : ∀ μ ∈ U, ev (μ / subMembership) = e)
     (hD : ∀ μ ∈ U, 0 < matrixInProof_16 (μ / subMembership)) :
-    ∃ t : SpecAlgebraicClosureCarrier, subMembership * r * κ * coneInProof_9 p n (artinLSeriesFilter_6 r U) + κ * (subringInProof_13 r : ℝ) * subMembership * ∫ μ in U, matrixInProof_16 (μ / subMembership) / μ ≤
+    ∃ t : SpecAlgebraicClosureCarrier, subMembership * r * κ * coneInProof_9 p n (stairProfile r U) + κ * (subringInProof_13 r : ℝ) * subMembership * ∫ μ in U, matrixInProof_16 (μ / subMembership) / μ ≤
       conePairing (fibZMod p (onePointZMod_16 p) (fun x => boxSum Finset.univ fun k : Fin κ =>
                coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • coneInProof_6 r r (𝒥.indicator fun _ => (1 : ℝ≥0)))
                  (fun ω => Z ω k) (mulEqZero (idealInclusion_2 p x))) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)))
-        (spanUniv_28 S n (artinLSeriesFilter_6 r U) Z t) := by
+        (spanUniv_28 S n (stairProfile r U) Z t) := by
   have hHexists : (0 : ℝ) < subMembership := by
     have : (1 : ℝ) ≤ subMembership := by exact_mod_cast hlev
     linarith

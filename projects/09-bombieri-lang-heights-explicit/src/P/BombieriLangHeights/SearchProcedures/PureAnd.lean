@@ -19,7 +19,7 @@ theorem computableGtDsimpGt {R : β → (ℕ → ℂ) → Prop} {f : α → β} 
   dsimp only
   rw [hAlgebraMapMembership]
   refine exists_congr fun y => ?_
-  show IsSaturatedImpl _ _ ↔ IsSaturatedImpl _ _
+  show IsCommonZero _ _ ↔ IsCommonZero _ _
   rw [isSaturatedIff_4, evenOrOddCompApplyGt]
 
 theorem bifAckMembershipGt {P : α → Prop} (hP : ComputablePred P) : ComputableEncodeBoundCondition fun a (_ : ℕ → ℂ) => P a := by
@@ -48,9 +48,9 @@ theorem aevalEqZero_104 {p : α → MvPolynomial ℕ ℤ} (hp : SearchProcedureC
   refine ⟨⟨fun a => [supportEqAlgebraMap (fun j => 2 * j) (c a)], ComputableAlgebraicNumbers.affineHeightIdeal.logGtRec (Computable.const []) hr, fun a x => ?_⟩,
     ⟨fun a => [pre 1 (supportEqAlgebraMap (fun j => 2 * j) (c a)) ++ [(true, [])]],
       ComputableAlgebraicNumbers.affineHeightIdeal.logGtRec (Computable.const []) (ComputableAlgebraicNumbers.affineHeightIdeal.appendImpl_2 (computableGtPre hr) (Computable.const _)), fun a x => ?_⟩⟩
-  · show _ ↔ ∃ y, IsSaturatedImpl _ _
+  · show _ ↔ ∃ y, IsCommonZero _ _
     simp only [isSaturatedIff_6, key, exists_const]
-  · show _ ↔ ∃ y, IsSaturatedImpl _ _
+  · show _ ↔ ∃ y, IsCommonZero _ _
     simp only [isSaturatedIff_6, searchProcedureIdentity_2, preEqMul, key, searchProcedureIdentity_3, yIdentity]
     constructor
     · intro h
@@ -76,12 +76,12 @@ theorem computableGtMulIdentityGt {R : α → (ℕ → ℂ) → (ℕ → ℂ) �
   · rintro ⟨y, hy⟩
     obtain ⟨w, hw⟩ := (hAlgebraMapMembership a (normLeBoundedContinuousFunction x y)).1 (by simpa only [mulIdentity_58, addIdentity_38] using hy)
     refine ⟨normLeBoundedContinuousFunction y w, ?_⟩
-    show IsSaturatedImpl _ _
+    show IsCommonZero _ _
     rw [isSaturatedIff_4, evenOrOddCompApplyEq]
     exact hw
   · rintro ⟨u, hu⟩
     refine ⟨fun i => u (2 * i), ?_⟩
-    have hu' : IsSaturatedImpl (E a) (normLeBoundedContinuousFunction (normLeBoundedContinuousFunction x fun i => u (2 * i)) fun i => u (2 * i + 1)) := by
+    have hu' : IsCommonZero (E a) (normLeBoundedContinuousFunction (normLeBoundedContinuousFunction x fun i => u (2 * i)) fun i => u (2 * i + 1)) := by
       rw [← evenOrOddCompApplyEq, addIdentity_179]
       exact (isSaturatedIff_4 _ _ _).1 hu
     simpa only [mulIdentity_58, addIdentity_38] using (hAlgebraMapMembership a _).2 ⟨_, hu'⟩
@@ -96,7 +96,7 @@ theorem flatMapPairMem {R : α × β → (ℕ → ℂ) → Prop} {l : α → Lis
         (computableGtPair_2 (k := fun p : α × β => encode p.2) (Computable.encode.comp Computable.snd)) hE),
     fun a x => ?_⟩
   simp only [hAlgebraMapMembership]
-  show (∀ b ∈ l a, ∃ y, IsSaturatedImpl (E (a, b)) (normLeBoundedContinuousFunction x y)) ↔ ∃ y, IsSaturatedImpl _ (normLeBoundedContinuousFunction x y)
+  show (∀ b ∈ l a, ∃ y, IsCommonZero (E (a, b)) (normLeBoundedContinuousFunction x y)) ↔ ∃ y, IsCommonZero _ (normLeBoundedContinuousFunction x y)
   simp only [isSaturatedIff_5, isSaturatedIff_4, pairIdentity_9]
   constructor
   · intro h
@@ -144,7 +144,7 @@ theorem searchProcedureEncodeMem {R : α × β → (ℕ → ℂ) → Prop} {l : 
     ComputableAlgebraicNumbers.affineHeightIdeal.logGtRec (ComputableAlgebraicNumbers.affineHeightIdeal.computableGtFlatMap hl (h := fun a b => searchProcedure_5 (E (a, b)) (encode b)) (computableGtSearchProcedure_6 hE))
       (computableGtSearchProcedure_10 hl), fun a x => ?_⟩
   simp only [hAlgebraMapMembership]
-  show (∃ b ∈ l a, ∃ y, IsSaturatedImpl (E (a, b)) (normLeBoundedContinuousFunction x y)) ↔ ∃ y, IsSaturatedImpl _ (normLeBoundedContinuousFunction x y)
+  show (∃ b ∈ l a, ∃ y, IsCommonZero (E (a, b)) (normLeBoundedContinuousFunction x y)) ↔ ∃ y, IsCommonZero _ (normLeBoundedContinuousFunction x y)
   simp only [iffIsSaturated, searchProcedureEqPair, isSaturatedIff_5, isSaturatedIffPair, yIdentity, pairIdentity_11, pairIdentity_7]
   simp only [List.map_map, Function.comp_def]
   constructor

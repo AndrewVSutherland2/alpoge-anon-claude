@@ -42,7 +42,7 @@ theorem existsCharZeroIsAlgClosed_4 (hc : MixedShimuraBounds.NumberFieldLamCondi
 
 attribute [local irreducible] A
 theorem logDiscrBound (wt : kroneckerMapTraceEnd) (f1 : ThetaFunctions.hcoordEach) (r2 : NumberFieldValuationSubringCondition_3) (ga : FiniteDimensionalFinrankCondition) (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (fr : PureShimuraBounds.Z.SubMembershipNotInPrimeCondition) (supportEqUpdate : MixedShimuraBounds.NumberFieldLamCondition_3) {D : Dt} {C : D.BaseBaseIsAlgebraicYData}
-    {b M a : ℕ} {𝒜 : Fin (a + 1) → FlipCondition D.n ℚ} (B : PureShimuraBounds.ContainsSpecialLinearImpl b) (addSubgroupInProof : PureShimuraBounds.Z.ZMembershipSubMembershipAnalyticAt C b M 𝒜) {y} {k : snocLast} [NumberField k] {t : ℝ}
+    {b M a : ℕ} {𝒜 : Fin (a + 1) → FlipCondition D.n ℚ} (B : PureShimuraBounds.IsLarge b) (addSubgroupInProof : PureShimuraBounds.Z.ZMembershipSubMembershipAnalyticAt C b M 𝒜) {y} {k : snocLast} [NumberField k] {t : ℝ}
     (I : C.subalgebraInProof k y) (supportLeLog : submoduleInProof_3 k (notInPrime C y) t) {x} (m : x ∈ D.X) (p : SiegelModularVarieties.IdealIndRenameBindData (C.θ 3 y) (C.θ 3 x)) : ∃ (k' : snocLast) (_ : NumberField k'),
       (∀ c₀ j, subringMembership C M 𝒜 c₀ x j ∈ k') ∧ (∀ z : ℂ, IsAlgebraicSubringCondition b z → z ∈ k') ∧
         logDiscr_2 k' + finrank ℚ k' ≤ A 32 b * (logDiscr_2 k + t + (finrank ℚ k : ℝ) ^ 2) := by

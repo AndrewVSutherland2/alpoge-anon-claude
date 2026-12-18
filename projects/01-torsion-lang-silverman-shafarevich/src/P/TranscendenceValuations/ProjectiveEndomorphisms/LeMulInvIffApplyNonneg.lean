@@ -11,15 +11,15 @@ noncomputable section
 
 variable {σ τ L F : Type} {g g' : ℕ} {P Q : MvPolynomial σ ℤ}
 theorem sumIffAeval {j k n x y : ℕ} (h : y ≤ T k x) (e : j + k + 1 ≤ n := by omega) : T j y ≤ T n x := boxInProof (addBound_16 h) e le_rfl
-theorem sq1Impl (g : ℕ) : (g + 65536) * (g + 65536) ≤ T 1 g := idealLeValuationBound (containsSpecialLinear 0 g)
+theorem sq1Impl (g : ℕ) : (g + 65536) * (g + 65536) ≤ T 1 g := mul_self_le_two_pow_of_isLarge (isLarge_T 0 g)
 attribute [local irreducible] T
-theorem boundedDegree_10 (a : Bounded g P) (h : g ≤ g') : Bounded g' P := (fromBlocksIdentity σ σ g g' P P).1 h a
-theorem mvPolynomialBound_3 (i : σ) : Bounded 1 (X i : MvPolynomial σ ℤ) := (fromBlocksIdentity σ σ 0 0 0 0).2.2.1 i
-theorem b1Impl : Bounded g (1 : MvPolynomial σ ℤ) := (fromBlocksIdentity σ σ g g 0 0).2.2.2.1 1 Nat.one_le_two_pow
-theorem boundedDegree_39 (a : Bounded g P) (b : Bounded g Q) : Bounded (g + 1) (P + Q) := (fromBlocksIdentity σ σ g g P Q).2.2.2.2.2.1 a b
-theorem boundedDegree_11 (a : Bounded g P) (b : Bounded g' Q) : Bounded (g + g') (P * Q) := (fromBlocksIdentity σ σ g g' P Q).2.2.2.2.2.2.1 a b
-theorem continuousAtEqHasStrictFDerivAt (a : Bounded g P) (i : σ) : Bounded (2 * g) (pderiv i P) := (fromBlocksIdentity σ σ g g P P).2.2.2.2.2.2.2.2.1 a i
-theorem boundedDegreeRename_3 (a : Bounded g P) (e : σ → τ) : Bounded g (rename e P) := (fromBlocksIdentity σ τ g g P P).2.2.2.2.2.2.2.2.2.1 a e
+theorem boundedDegree_10 (a : Bounded g P) (h : g ≤ g') : Bounded g' P := (boundedPolynomialClosure σ σ g g' P P).1 h a
+theorem mvPolynomialBound_3 (i : σ) : Bounded 1 (X i : MvPolynomial σ ℤ) := (boundedPolynomialClosure σ σ 0 0 0 0).2.2.1 i
+theorem b1Impl : Bounded g (1 : MvPolynomial σ ℤ) := (boundedPolynomialClosure σ σ g g 0 0).2.2.2.1 1 Nat.one_le_two_pow
+theorem boundedDegree_39 (a : Bounded g P) (b : Bounded g Q) : Bounded (g + 1) (P + Q) := (boundedPolynomialClosure σ σ g g P Q).2.2.2.2.2.1 a b
+theorem boundedDegree_11 (a : Bounded g P) (b : Bounded g' Q) : Bounded (g + g') (P * Q) := (boundedPolynomialClosure σ σ g g' P Q).2.2.2.2.2.2.1 a b
+theorem continuousAtEqHasStrictFDerivAt (a : Bounded g P) (i : σ) : Bounded (2 * g) (pderiv i P) := (boundedPolynomialClosure σ σ g g P P).2.2.2.2.2.2.2.2.1 a i
+theorem boundedDegreeRename_3 (a : Bounded g P) (e : σ → τ) : Bounded g (rename e P) := (boundedPolynomialClosure σ τ g g P P).2.2.2.2.2.2.2.2.2.1 a e
 variable [Field L] [Field F] {w : τ → L} {x y : L} {c d : F} {z : PointImpl L F}
 theorem quotOfSize_10 (a : QuotOfSize g w x) (h : g ≤ g') : QuotOfSize g' w x := let ⟨p, q, a, b, e⟩ := a; ⟨p, q, boundedDegree_10 a h, boundedDegree_10 b h, e⟩
 theorem quotOfSizeAeval_2 (a : Bounded g P) (e : σ → τ) : QuotOfSize g w (aeval (w ∘ e) P) := ⟨_, 1, boundedDegreeRename_3 a e, b1Impl, by simp, by simp [aeval_rename]⟩
@@ -32,7 +32,7 @@ theorem computableGt_4 (h : QuotOfSize g w x) : QuotOfSize g w x⁻¹ := by
   obtain ⟨p, q, a, b, m, e⟩ := h
   exact ⟨q, p, b, a, e ▸ mul_ne_zero m n, by rw [← e, mul_inv_cancel_right₀ n]⟩
 theorem computableGt_50 : QuotOfSize g w x → QuotOfSize g w (-x) := fun ⟨p, q, a, b, n, e⟩ =>
-  ⟨-p, q, (fromBlocksIdentity τ τ g g p p).2.2.2.2.1 a, b, n, by rw [mul_neg, e, map_neg]⟩
+  ⟨-p, q, (boundedPolynomialClosure τ τ g g p p).2.2.2.2.1 a, b, n, by rw [mul_neg, e, map_neg]⟩
 theorem computableGtAdd_2 : QuotOfSize g w x → QuotOfSize g' w y → QuotOfSize (g + g' + 1) w (x + y) := fun ⟨_, _, a, b, n, e⟩ ⟨_, _, a', b', n', e'⟩ =>
   ⟨_, _, boundedDegree_39 (boundedDegree_11 a b') (boundedDegree_11 b a'), boundedDegree_10 (boundedDegree_11 b b') (Nat.le_succ _), by rw [map_mul]; exact mul_ne_zero n n', by
     rw [map_add, map_mul, map_mul, map_mul, ← e, ← e']; ring⟩
@@ -43,7 +43,7 @@ theorem computableGtProd {f : σ → L} (h : ∀ i, QuotOfSize g w (f i)) (s : F
 theorem computableGtPow_6 (h : QuotOfSize g w x) (n : ℕ) : QuotOfSize (n * g) w (x ^ n) := by simpa using computableGtProd (fun _ => h) (Finset.range n)
 theorem computableGtSum_3 {f : σ → L} (h : ∀ i, QuotOfSize g w (f i)) (s : Finset σ) : QuotOfSize (s.card * (g + 1)) w (∑ i ∈ s, f i) := by
   induction s using Finset.cons_induction with
-  | empty => exact ⟨0, 1, (fromBlocksIdentity τ τ _ 0 0 0).2.1, b1Impl, by simp, by simp⟩
+  | empty => exact ⟨0, 1, (boundedPolynomialClosure τ τ _ 0 0 0).2.1, b1Impl, by simp, by simp⟩
   | cons i s n ih => rw [Finset.sum_cons, Finset.card_cons, add_one_mul, add_comm (f i)]; exact computableGtAdd_2 ih (h i)
 theorem quotOfSizeCard_6 [Fintype σ] [DecidableEq σ] {A : Matrix σ σ L} (h : ∀ i j, QuotOfSize g w (A i j)) :
     QuotOfSize ((card σ).factorial * (card σ * g + 1)) w A.det := by
@@ -155,10 +155,10 @@ theorem matrixLoc (al : CharZeroFamCondition) (cd : MvPolynomialBoundedDegreeCon
     have k1Impl : T 8 (s + card κ) ≤ T 10 g := sumIffAeval (le_trans (by have := evalEqZero_3.2.1; omega) s0)
     obtain ⟨O, o, k⟩ : ∃ O : ValuationSubring L, (∀ q : ℚ, (q : L) ∈ O) ∧ ∀ x, QuotOfSize s w x → 1 ≤ O.valuation x → δ ≤ f (z.val x) := by
       by_contra! n
-      obtain ⟨R, r1, r2, addBound⟩ := subringInProof_18 L τ {x | QuotOfSize s w x ∧ f (z.val x) < δ} (T 12 g) y (↑) ⟨evalEqZero_3.1, cMFieldProperties 2 10
-        ((Le.subInProof_2 (cardLeMinpoly 10 (by have := evalEqZero_3.2.1; omega))).add (((Le.subInProof_2 k1Impl).mul (Le.subInProof_2 k1Impl)).lamInProof_2 c)), fun l =>
+      obtain ⟨R, r1, r2, addBound⟩ := subringInProof_18 L τ {x | QuotOfSize s w x ∧ f (z.val x) < δ} (T 12 g) y (↑) ⟨evalEqZero_3.1, le_T_of_tower_bound 2 10
+        ((Le.subInProof_2 (le_T_of_le 10 (by have := evalEqZero_3.2.1; omega))).add (((Le.subInProof_2 k1Impl).mul (Le.subInProof_2 k1Impl)).lamInProof_2 c)), fun l =>
         (al L τ κ s y w l ⟨evalEqZero_3.1, evalEqZero_3.2.1.trans valuationLtIsAlgebraic, fun l => (evalEqZero_3.2.2 l).imp fun _ h => ⟨h.1, boundedDegree_10 h.2.1 valuationLtIsAlgebraic, h.2.2⟩⟩ l.2.1).imp fun _ h =>
-          ⟨h.1, boundedDegree_10 h.2.1 (boxInProof ((unfoldContainsSpecialLinearLe le_rfl (Nat.le_add_right _ _)).trans k1Impl)), h.2.2⟩⟩
+          ⟨h.1, boundedDegree_10 h.2.1 (boxInProof ((T_mono le_rfl (Nat.le_add_right _ _)).trans k1Impl)), h.2.2⟩⟩
         fun O o => let ⟨x, p, q, t⟩ := n O o; ⟨⟨x, p, t⟩, q⟩
       obtain ⟨l, m⟩ := h _ R (fun l => z.val l.1) (boundedDegree_10 r1 (sumIffAeval le_rfl)) (submoduleAddSubmonoid.aevalIff (z := z) (by
         rw [← r2]; exact submoduleAddSubmonoid.ev (fun l => aevalIdentity_2 (mem l.2.1)) R)) addBound
@@ -200,8 +200,8 @@ theorem matrixLoc (al : CharZeroFamCondition) (cd : MvPolynomialBoundedDegreeCon
       rw [show v N = 1 from by_contra fun z => h ((Set.Finite.mem_toFinset _).2 z)] at p q
       exact ⟨β, fun i => le_antisymm ((one_le_inv₀ (one_pos.trans_le (p i).1)).1 (p i).2) (p i).1, (one_mul _).ge.trans q⟩
   rw [show logHeight (fun i => z.val g₀ * z.val (a i)) = _ from logHeight_smul_eq_logHeight (fun i => z.val (a i)) (inv q0 g0Impl).1] at m
-  have l1 : (((2 + r) * N : ℕ) : ℝ) ≤ (T 50 g : ℕ) := Nat.cast_le.2 (hN ▸ cMFieldProperties 5 33
-    (((Le.ackBound (j := 3)).add (Le.subInProof_2 (cardLeMinpoly 33 coeffIffRange))).mul (((Le.ackBound (j := 0)).pow (Le.subInProof_2 le_rfl)).primrecGtFactorial)))
+  have l1 : (((2 + r) * N : ℕ) : ℝ) ≤ (T 50 g : ℕ) := Nat.cast_le.2 (hN ▸ le_T_of_tower_bound 5 33
+    (((Le.of_le_65536 (j := 3)).add (Le.subInProof_2 (le_T_of_le 33 coeffIffRange))).mul (((Le.of_le_65536 (j := 0)).pow (Le.subInProof_2 le_rfl)).factorial)))
   rw [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat] at l1
   have l2Impl := mul_le_mul_of_nonneg_left (toFinsetLeFinrank N2) (Nat.cast_nonneg r)
   have expLeNorm := mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left (Real.log_le_self submoduleMatrix.le) (add_nonneg zero_le_two (Nat.cast_nonneg r))).trans

@@ -12,19 +12,19 @@ structure distLeAdd (K : Type) [Field K] (M δ β r : ℕ) where
 namespace distLeAdd
 variable {K : Type} [Field K] {M δ β r r' : ℕ} (f : distLeAdd K M δ β r)
 def subringInProof_3 {L : Type} [Field L] [Algebra K L] (x : Fin (M + 1) → L) : Prop := ∀ i, aeval x (f.G i) = 0
-def arithmeticActionImpl {L : Type} [Field L] [Algebra K L] (x : Fin (M + 1) → L) : Fin (M + 1) → L := fun j => aeval x (f.F j)
+def evalVec {L : Type} [Field L] [Algebra K L] (x : Fin (M + 1) → L) : Fin (M + 1) → L := fun j => aeval x (f.F j)
 def AevalNormCondition (P : MvPolynomial (Fin (M + 1)) (AlgebraicClosure K)) : Prop := ∀ x, f.subringInProof_3 x → eval x P = 0
 structure addSubmonoidInProof : Prop where
   vanishingIdealEqIdeal : ∀ P Q, f.AevalNormCondition (P * Q) → f.AevalNormCondition P ∨ f.AevalNormCondition Q
   lin : ∀ P, f.AevalNormCondition P → P.IsHomogeneous 1 → P = 0
   inlEqMvPolynomial : ∀ P Q n (c : Fin n → MvPolynomial (Fin (M + 1)) (AlgebraicClosure K)), ¬ f.AevalNormCondition Q → (∀ i, (c i).IsHomogeneous (n - i)) →
     f.AevalNormCondition (P ^ n + ∑ i, c i * P ^ i.1 * Q ^ (n - i)) → ∃ L, L.IsHomogeneous 1 ∧ f.AevalNormCondition (P - L * Q)
-  maps : ∀ x : Fin (M + 1) → AlgebraicClosure K, f.subringInProof_3 x → f.subringInProof_3 (f.arithmeticActionImpl x) ∧ (f.arithmeticActionImpl x = 0 → x = 0)
+  maps : ∀ x : Fin (M + 1) → AlgebraicClosure K, f.subringInProof_3 x → f.subringInProof_3 (f.evalVec x) ∧ (f.evalVec x = 0 → x = 0)
 def ClosedConditionDimCondition_2 (u : GL (Fin (M + 1)) K) (g : distLeAdd K M δ β r') : Prop := ∃ c : AlgebraicClosure K, c ≠ 0 ∧ ∀ x : Fin (M + 1) → AlgebraicClosure K,
   (g.subringInProof_3 ((u.1.map (algebraMap K _)).mulVec x) ↔ f.subringInProof_3 x) ∧
-    (f.subringInProof_3 x → g.arithmeticActionImpl ((u.1.map (algebraMap K _)).mulVec x) = c • (u.1.map (algebraMap K _)).mulVec (f.arithmeticActionImpl x))
+    (f.subringInProof_3 x → g.evalVec ((u.1.map (algebraMap K _)).mulVec x) = c • (u.1.map (algebraMap K _)).mulVec (f.evalVec x))
 variable [NumberField K]
-def canonInProof (x : Fin (M + 1) → K) : ℝ := Filter.atTop.limUnder fun n => Height.logHeight (f.arithmeticActionImpl^[n] x) / (δ : ℝ) ^ n
+def canonInProof (x : Fin (M + 1) → K) : ℝ := Filter.atTop.limUnder fun n => Height.logHeight (f.evalVec^[n] x) / (δ : ℝ) ^ n
 def size : ℝ := Height.logHeight fun o : Option ((Fin r ⊕ Fin (M + 1)) × (Fin (M + 1) → Fin (β + δ + 1))) =>
   o.elim 1 fun p => (Sum.elim f.G f.F p.1).coeff (Finsupp.equivFunOnFinite.symm fun j => p.2 j)
 end distLeAdd

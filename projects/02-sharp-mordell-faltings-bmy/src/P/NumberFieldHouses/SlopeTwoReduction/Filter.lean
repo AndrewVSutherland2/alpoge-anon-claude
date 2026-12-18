@@ -33,7 +33,7 @@ theorem filterInProof_2 : BirationalData where
   finrankCastPos := hfinCompIdeal
   finite := hLdefSubmoduleZMod
   infinite := hrFinrankExp
-  sumsImpl := hjDsimp
+  place_sum_bounds := hjDsimp
   cover := hordBoundHsize
   slope := hbaseHcert
 

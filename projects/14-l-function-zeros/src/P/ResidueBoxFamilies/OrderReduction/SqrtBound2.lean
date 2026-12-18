@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.OrderReduction.OrderReductionHypotheses
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.OrderReduction.SqrtBound
 
 @[expose] public section
@@ -59,7 +59,7 @@ theorem sqrtBound_44 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fi
     exact (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right h1 hValueNonneg_21.le)).trans hr
   have hCompDerIdentity : ∀ k : ℤ, (InjectiveElimCondition.existsMatrixTrace h η lam k : ℝ) = h * Real.exp ((k + 1) * η) / lam := fun k =>
     Real.coe_toNNReal _ (div_nonneg (mul_nonneg hh.le (Real.exp_pos _).le) hlam.le)
-  have hConstantCoeffEqZero : ∀ k : ℤ, (0 : ℝ) ≤ InjectiveElimCondition.existsMatrixTrace h η lam k := fun k => (InjectiveElimCondition.existsMatrixTrace h η lam k).2
+  have argumentInProof_407 : ∀ k : ℤ, (0 : ℝ) ≤ InjectiveElimCondition.existsMatrixTrace h η lam k := fun k => (InjectiveElimCondition.existsMatrixTrace h η lam k).2
   have hLe_133 : ∀ k ∈ S, (InjectiveElimCondition.existsMatrixTrace h η lam k : ℝ) ≤ 1 / 8 := by
     intro k hk
     rw [hCompDerIdentity, div_le_iff₀ hlam]
@@ -198,7 +198,7 @@ theorem sqrtBound_44 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fi
     Finset.sum_nonneg fun k _ => sq_nonneg _
   have hSubgroupEqSumNonneg : 0 ≤ subgroupInProof_8 := Finset.sum_nonneg fun π _ => Finset.sum_nonneg fun k hk => by
     split_ifs
-    · exact logNonneg_7 (hConstantCoeffEqZero k) (by linarith [hLe_133 k hk])
+    · exact logNonneg_7 (argumentInProof_407 k) (by linarith [hLe_133 k hk])
     · exact le_refl 0
   have hCoeffIdentity : ∑ π, ∑ k ∈ S, (if f (e.lo π) k < f (e.up π) k then (A : ℝ) ^ 2 else 0) ≤ Q := by
     refine le_trans (Finset.sum_le_sum fun π _ => ?_)
@@ -221,7 +221,7 @@ theorem sqrtBound_44 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fi
     calc subgroupInProof_8 ≤ ∑ π, ∑ k ∈ S, 7 / 16 * (if f (e.lo π) k < f (e.up π) k then (A : ℝ) ^ 2 else 0) :=
           Finset.sum_le_sum fun π _ => Finset.sum_le_sum fun k hk => by
             split_ifs
-            · exact clogLeExp hA2 (hConstantCoeffEqZero k) (hLe_133 k hk)
+            · exact clogLeExp hA2 (argumentInProof_407 k) (hLe_133 k hk)
             · norm_num
       _ = 7 / 16 * ∑ π, ∑ k ∈ S, (if f (e.lo π) k < f (e.up π) k then (A : ℝ) ^ 2 else 0) := by
           simp only [Finset.mul_sum]
@@ -264,7 +264,7 @@ theorem sqrtBound_44 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fi
         rw [← Real.exp_add]; congr 1; ring
       have hsp2 : Real.exp (k * η) = Real.exp ((k + 1) * η) * Real.exp (-η) := by
         rw [← Real.exp_add]; congr 1; ring
-      exact lamLeAdd_2 hValueNonneg_21 hh (NNReal.coe_nonneg A) hA1 (hConstantCoeffEqZero k) (hlφ k) (hE1 k hk) (Real.exp_pos _) hExpIdentity_21 hsp2
+      exact lamLeAdd_2 hValueNonneg_21 hh (NNReal.coe_nonneg A) hA1 (argumentInProof_407 k) (hlφ k) (hE1 k hk) (Real.exp_pos _) hExpIdentity_21 hsp2
     · have hpos := mul_pos (mul_pos hh hValueNonneg_21) (mul_pos (by norm_num : (0 : ℝ) < 19 / 10) hValueNonneg_21)
       simp only [mul_zero, zero_div, zero_add]
       exact hpos.le

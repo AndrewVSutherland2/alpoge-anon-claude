@@ -76,7 +76,7 @@ private lemma evalEqRange_10 {ι : Type} (P : MvPolynomial ι ℂ) (x : ι → �
   rw [evalIdentity_378]
   ring
 
-theorem expPolynomial : MatrixSiegelCondition_140 := by
+theorem expPolynomial : ThetaRelationScaleInvariant := by
   intro g M τ σ ε hg hM hτ P hP t z
   set x : CharZeroDerivationRankGermData g M → ℂ := fun c => ε c * expInProof_2 M τ z (σ c) with hx
   let E : (Fin g → ℤ) → ℂ := fun w =>

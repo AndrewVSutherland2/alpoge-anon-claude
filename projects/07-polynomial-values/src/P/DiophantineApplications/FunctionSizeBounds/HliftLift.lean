@@ -10,43 +10,43 @@ open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.E
 section Bounds
 variable {G : ℕ → ℕ}
 
-private theorem powBoundInProof_1207 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j)
+private theorem powBoundInProof_1207 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j)
     (hb : b ≤ b') : G^[i] b ≤ G^[j] b' :=
   (hB G hG).2.2.2.1 i j b b' hij hb
 
-private theorem xLePow_52 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {x i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem xLePow_52 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {x i j b : ℕ} (hx : x ≤ G^[i] b)
     (hij : i ≤ j) : x ≤ G^[j] b :=
   hx.trans (powBoundInProof_1207 hB hG hij le_rfl)
 
-private theorem bLePow_8 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) (i b : ℕ) : b ≤ G^[i] b :=
+private theorem bLePow_8 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) (i b : ℕ) : b ≤ G^[i] b :=
   powBoundInProof_1207 hB hG (Nat.zero_le i) le_rfl
 
-private theorem cLePow_2 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {c i : ℕ} (b : ℕ) (hc : c ≤ 10 ^ 9)
+private theorem cLePow_2 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {c i : ℕ} (b : ℕ) (hc : c ≤ 10 ^ 9)
     (hi : 3 ≤ i) : c ≤ G^[i] b :=
   xLePow_52 hB hG (hc.trans ((hB G hG).2.2.2.2.2.1 b)) hi
 
-private theorem addLePow_233 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLePow_233 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x + y ≤ G^[i + 1] b :=
   ((hB G hG).2.2.2.2.1 i b x y hx hy).1
 
-private theorem mulLePow_148 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
+private theorem mulLePow_148 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x * y ≤ G^[i + 1] b :=
   ((hB G hG).2.2.2.2.1 i b x y hx hy).2.1
 
-private theorem powBoundInProof_1390 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
+private theorem powBoundInProof_1390 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x ^ y ≤ G^[i + 1] b :=
   ((hB G hG).2.2.2.2.1 i b x y hx hy).2.2.1
 
-private theorem powBoundInProof_1657 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {x i b : ℕ} (k : ℕ)
+private theorem powBoundInProof_1657 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {x i b : ℕ} (k : ℕ)
     (hx : x ≤ G^[i] b) : G^[k] x ≤ G^[k + i] b := by
   rw [Function.iterate_add_apply]
   exact powBoundInProof_1207 hB hG le_rfl hx
 
-private theorem addLePow_167 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {x i b : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLePow_167 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {x i b : ℕ} (hx : x ≤ G^[i] b)
     (hi : 3 ≤ i) : 1 + x ≤ G^[i + 1] b :=
   addLePow_233 hB hG (cLePow_2 hB hG b (by norm_num) hi) hx
 
-private theorem oneLePow_44 (hB : ValuationConditionJumpCondition) (hG : ValuationCondition G) {i : ℕ} (b : ℕ) (hi : 0 < i) :
+private theorem oneLePow_44 (hB : GrowthIterationLaws) (hG : IsGrowthFunction G) {i : ℕ} (b : ℕ) (hi : 0 < i) :
     1 ≤ G^[i] b := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi.ne'
   rw [Function.iterate_succ_apply']
@@ -184,7 +184,7 @@ theorem hliftLift : LiftConditionCondition_12 := by
       field_simp
     rw [heq]
     exact (hinf.pow j).mul (hinv.pow k)
-  obtain ⟨𝓑, hcoverHstep_2, hint, hHlift_24, hdl, hValueNeZero_18, hHlift_11⟩ :=
+  obtain ⟨𝓑, hcoverHstep_2, hint, hHlift_24, hdl, argumentInProof_431, hHlift_11⟩ :=
     hRed hRE F K P t y (e * P.natDegree) s hK hM hmonImpl hpowImpl
       (fun d _ => ⟨fun b hb => ((hs d).2.1 b hb).1, (hs d).2.2⟩)
   subst hcoverHstep_2
@@ -209,7 +209,7 @@ theorem hliftLift : LiftConditionCondition_12 := by
   have hInlConditionEqBy : ∀ l, InlCondition F 𝓑.t y zMod_276 hHlift_8 (𝓑.ω l) := by
     intro l
     by_cases hl : l = 0
-    · rw [hl, hValueNeZero_18]
+    · rw [hl, argumentInProof_431]
       exact repEqOne hAddNonnegIdentity_5
     · obtain ⟨b, hb, heq⟩ := hHlift_11 l hl
       rw [heq]
@@ -251,7 +251,7 @@ theorem hliftLift : LiftConditionCondition_12 := by
   have hPowEqBy_349 : realInProof_135 ≤ G^[a + 306] g := by
     rw [hPowIdentity_277]
     exact xLePow_52 hB hG (powBoundInProof_1657 hB hG 99 hPowEqBy_774) (by omega)
-  have hValueNeZero_19 : realInProof_135 * (1 + zMod_276 * (1 + g₄ * (1 + g₃ * (1 + G^[99] (G^[3] g) * (1 + G^[3] g))))) ≤
+  have argumentInProof_432 : realInProof_135 * (1 + zMod_276 * (1 + g₄ * (1 + g₃ * (1 + G^[99] (G^[3] g) * (1 + G^[3] g))))) ≤
       G^[a + 307] g :=
     mulLePow_148 hB hG hPowEqBy_349 (xLePow_52 hB hG (addLePow_167 hB hG hAddIdentity_14 (by omega)) (by omega))
   have hHc : hHlift_7 ≤ ((realInProof_135 * (1 + zMod_276 * (1 + g₄ * (1 + g₃ * (1 + G^[99] (G^[3] g) * (1 + G^[3] g))))) :
@@ -262,7 +262,7 @@ theorem hliftLift : LiftConditionCondition_12 := by
     rw [hAlgebraMapSubalgebraEnd]; refine coeffLeCard hH ?_
     rw [hH₂]; exact coeffLeCard hH le_rfl
   have hHJ : hHlift_7 ≤ (jump G g : ℝ) * (1 + H) :=
-    hHc.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hJImpl _ _ hValueNeZero_19 le_rfl) (by linarith))
+    hHc.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hJImpl _ _ argumentInProof_432 le_rfl) (by linarith))
   have hgJ : realInProof_135 ≤ jump G g := hJImpl _ _ hPowEqBy_349 (by norm_num)
   have hcard : Fintype.card 𝓑.CardCarrier ≤ P.natDegree * (e * P.natDegree) := by
     have hm : 𝓑.m + 1 = P.natDegree := by

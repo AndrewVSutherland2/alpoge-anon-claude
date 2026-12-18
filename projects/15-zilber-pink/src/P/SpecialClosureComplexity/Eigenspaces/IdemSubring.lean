@@ -35,9 +35,9 @@ theorem TotalDegreeValuationSubringCondition.gen (t : TotalDegreeValuationSubrin
   have z := congrArg (B' *ᵥ ·) ((this k).symm.trans a)
   simp only [mulVec_mulVec, mul_eq_one_comm.1 e, one_mulVec, mulVec_zero] at z
   have q : ∀ b, w b ≠ 0 → (c b : K) = μ := fun b p => sub_eq_zero.1 (pow_eq_zero_iff'.1 ((mul_eq_zero.1 (congrFun z b)).resolve_right p)).1
-  by_cases finsuppStrictBound : w = 0
-  · exact ⟨0, by simp [finsuppStrictBound]⟩
-  obtain ⟨b, p⟩ := Function.ne_iff.1 finsuppStrictBound
+  by_cases argumentInProof_399 : w = 0
+  · exact ⟨0, by simp [argumentInProof_399]⟩
+  obtain ⟨b, p⟩ := Function.ne_iff.1 argumentInProof_399
   exact ⟨c b, by rw [mulVec_mulVec, ← f, ← mulVec_mulVec, submoduleIff_56.1 (show w ∈ submoduleInProof_32 K c {c b} from fun a r => by_contra fun t =>
     r (Int.cast_injective ((q a t).trans (q b p).symm))), mulVec_smul]⟩
 theorem submoduleInProof_19.mulIdentity_1210 (l : submoduleInProof_19 A) (h : MatrixMvPolynomialCondition n K) : ∃ B B' : FlipCondition n K, B * B' = 1 ∧ ∀ s, subgroupInProof_8 A h s → ∃ c, B * totalDegreeEqElim K c = A s * B := by

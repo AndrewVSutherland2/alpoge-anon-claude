@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ValuationIdentityDistinct
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl.SupportSmulEqSmulDefTheory
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds.SupportSmulEqSmulDefTheory
 
 open Arithmetic.FunctionFieldCurves
 
@@ -67,4 +67,4 @@ theorem algebraMapRingEquiv [Algebra ℂ Ω] (cl : CardInjectiveSupportMonomialP
     rw [hK, hordImpl] at h
     exact h
 
-end Arithmetic.FunctionFieldCurves.PointsImpl.SupportSmulEqSmulDefTheory
+end Arithmetic.FunctionFieldCurves.ModuliBounds.SupportSmulEqSmulDefTheory

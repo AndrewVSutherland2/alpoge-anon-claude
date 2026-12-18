@@ -76,11 +76,11 @@ theorem factorialInProof_13 : MvPolynomialTotalDegreeCondition_23 := by
     · nlinarith
     · exact hE.trans (mul_le_mul_of_nonneg_right hcard (Real.exp_pos _).le)
   have hpos : (0 : ℝ) < ((k : ℝ) + 1) ^ Fintype.card ι := by positivity
-  have differentiableOnEqExp : Real.log ((k : ℝ) + 1) ≤ k := by
+  have argumentInProof_397 : Real.log ((k : ℝ) + 1) ≤ k := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < (k : ℝ) + 1 by positivity)
     linarith
   have hN : (Fintype.card ι : ℝ) * Real.log ((k : ℝ) + 1) ≤ Fintype.card ι * k :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+    mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
   unfold intLogHeight
   calc Real.log (max 1 |(eval z F : ℝ)|)
       ≤ Real.log (((k : ℝ) + 1) ^ Fintype.card ι * Real.exp (A + k * B)) :=

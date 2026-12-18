@@ -41,7 +41,7 @@ private theorem AddSubgroupNegPeriodicPeriodPairData.valueNeZero_463 (h : AddSub
 
 theorem AddSubgroupNegPeriodicPeriodPairData.valuationLeOne_14 (h : AddSubgroupNegPeriodicPeriodPairData N g₂ g₃ X Y) (v : Valuation K ℝ≥0)
     (h2 : v 2 = 1) (hg₂ : v g₂ ≤ 1) (hg₃ : v g₃ ≤ 1) {m : ℕ} (hm : v (m : K) = 1) {a : A}
-    (ha : a ∉ N) (charZeroSubEqZero : m • a ∈ N) : v (X a) ≤ 1 := by
+    (ha : a ∉ N) (argumentInProof_395 : m • a ∈ N) : v (X a) ≤ 1 := by
   by_contra hX'
   have hX : 1 < v (X a) := not_le.mp hX'
   have hY := h.valueNeZero_463 v h2 hg₂ hg₃ ha hX
@@ -55,7 +55,7 @@ theorem AddSubgroupNegPeriodicPeriodPairData.valuationLeOne_14 (h : AddSubgroupN
     simp at hm
   have hmqImpl : m • (a : A ⧸ N) = 0 := by
     rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff]
-    exact charZeroSubEqZero
+    exact argumentInProof_395
   set d := addOrderOf (a : A ⧸ N)
   have hdm : d ∣ m := addOrderOf_dvd_of_nsmul_eq_zero hmqImpl
   have hd0Impl : 0 < d := Nat.pos_of_dvd_of_pos hdm (Nat.pos_of_ne_zero hm0)

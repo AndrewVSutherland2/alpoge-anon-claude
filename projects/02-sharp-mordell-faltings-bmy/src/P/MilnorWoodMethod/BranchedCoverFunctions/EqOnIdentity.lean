@@ -45,9 +45,9 @@ theorem DenseClosureNullContinuousWithinAt.algebraMapDistinct (sh : FderivMvPoly
       exact mem_closure_iff_frequently.2 ((h₁.and_eventually (hσ.1.mem_nhds hξ)).mono fun ζ hζ => ⟨hζ.2, hζ.1⟩)
     have hDifferentiableOnEqPullIff : DifferentiableOn ℂ (F ∘ σ) {ζ ∈ O | σ ζ ∈ Z.Ω} := (h.pullIff F).2 hF _ σ
       ⟨h.isOpenMembership_2 hσ, hσ.2.1.mono (sep_subset _ _), fun ζ hζ => ⟨hζ.2, (hσ.2.2 ζ hζ.1).2⟩⟩
-    obtain ⟨g, hg, constantHImpl⟩ := rem n O (u ∘ σ) (F ∘ σ) hσ.1 (hu O σ hσ) (hS ▸ hd) (hS ▸ hDifferentiableOnEqPullIff) (hS ▸ hL O σ hσ)
-    rw [hS] at constantHImpl
-    refine ⟨g, hg, fun ξ hξ => ?_, fun ξ hξ hZImpl => constantHImpl ⟨hξ, hZImpl⟩⟩
+    obtain ⟨g, hg, argumentInProof_140⟩ := rem n O (u ∘ σ) (F ∘ σ) hσ.1 (hu O σ hσ) (hS ▸ hd) (hS ▸ hDifferentiableOnEqPullIff) (hS ▸ hL O σ hσ)
+    rw [hS] at argumentInProof_140
+    refine ⟨g, hg, fun ξ hξ => ?_, fun ξ hξ hZImpl => argumentInProof_140 ⟨hξ, hZImpl⟩⟩
     obtain ⟨hx, hp⟩ := hσ.2.2 ξ hξ
     rw [indicator_of_mem hx]
     refine extendFrom_eq (h.dense hx) ?_
@@ -57,7 +57,7 @@ theorem DenseClosureNullContinuousWithinAt.algebraMapDistinct (sh : FderivMvPoly
     refine (((hg.continuousOn.continuousAt (hσ.1.mem_nhds hξ)).tendsto.comp ht).mono_left hle).congr' ?_
     filter_upwards [hle ((sh n X Y h.left).2.2.2.1 O σ hσ ξ hξ), hle (ht (hσ.1.mem_nhds hξ)),
       self_mem_nhdsWithin] with y (hy : σ (Y.p y) = y) hO hZImpl
-    rw [Function.comp_apply, constantHImpl ⟨hO, hy.symm ▸ hZImpl⟩, Function.comp_apply, hy]
+    rw [Function.comp_apply, argumentInProof_140 ⟨hO, hy.symm ▸ hZImpl⟩, Function.comp_apply, hy]
   refine ⟨Y.Ω.indicator (extendFrom Z.Ω F), fun O σ hσ => ?_, fun x hx => indicator_of_notMem hx _, fun x hx => ?_⟩
   · obtain ⟨g, hg, e, -⟩ := key O σ hσ
     exact hg.congr e

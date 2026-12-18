@@ -219,7 +219,7 @@ private theorem gIdentity_45 {F : Type} [Field F] {W : WeierstrassCurve F}
     exact ⟨k, Or.inr hk⟩
 
 theorem primeVAdd : CorollariesCondition_339 := by
-  intro hOneIdentity_13 htbImpl F _ _ W p T x y w hΔ hp memComplSingletonIff hd permInProof_11 hxy hj hwp
+  intro hOneIdentity_13 htbImpl F _ _ W p T x y w hΔ hp argumentInProof_436 hd permInProof_11 hxy hj hwp
   have : Fact p.Prime := ⟨hp⟩
   by_cases hordImpl : -((p : ℤ) ^ 2 - 1) * vAdd w (jInv W) ≤ 12 * vAdd w (p : F)
   · exact Or.inl hordImpl
@@ -232,7 +232,7 @@ theorem primeVAdd : CorollariesCondition_339 := by
           Nat.mul_le_mul_left _ h2
       _ < p - 1 := by omega
   obtain ⟨σ, u, t, s, hu, htS, hs, hMapMulIdentity, hσ, hr⟩ :=
-    hOneIdentity_13 F W p w e hΔ memComplSingletonIff hwp he (lt_of_not_ge hordImpl) {1, -1} hS
+    hOneIdentity_13 F W p w e hΔ argumentInProof_436 hwp he (lt_of_not_ge hordImpl) {1, -1} hS
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at htS
   obtain ⟨a, ha0, hEqInProof_37⟩ := supportIdentity_3 hp he (permInProof_11.1 0)
   obtain ⟨b, hb0Impl, hEqInProof_35⟩ := supportIdentity_3 hp he (permInProof_11.1 1)

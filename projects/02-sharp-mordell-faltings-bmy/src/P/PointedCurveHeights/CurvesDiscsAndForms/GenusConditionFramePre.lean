@@ -6,7 +6,7 @@ import P.PointedCurveHeights.SmoothPlaneCurves.HdiscCoprime
 import P.PointedCurveHeights.PointedCurveNormalForms.FramePre
 
 namespace Arithmetic.MilnorWood
-open MarkedCurves.CharZeroIsHomogeneousCondition GenusImpl.NormalForms
+open MarkedCurves.CharZeroIsHomogeneousCondition PointedCurveNormalForms.NormalForms
 
 theorem genusConditionFramePre : NumberFieldSubalgebraCondition_16 :=
   posEventuallyCofinite (genusCondition_3 framePre (PlaneCurves.hdiscCoprime framePre)) finitePlaceCofinite

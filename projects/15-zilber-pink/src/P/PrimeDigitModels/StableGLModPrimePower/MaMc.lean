@@ -96,7 +96,7 @@ theorem powBoundInProof_115 (h : ResidueGeometry.IsAdmissibleWindow p η l) {t :
   set L := lo η l
   have hl : l ^ 2 ≤ 2 * L ^ 2 := by nlinarith
   have hPowEqMulLeMulOfNonnegRight_3 : η * η ≤ t ^ 2 * η := mul_le_mul_of_nonneg_right hη hValuePos_3.le
-  have finsuppStrictBound : 0 ≤ windowMass η := by linarith
+  have argumentInProof_399 : 0 ≤ windowMass η := by linarith
   refine ⟨Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩, ?_⟩
   · calc _ = η * η * l ^ 2 * (2 * windowMass η) := by ring
       _ ≤ t ^ 2 * (3 / 2 * windowMass η) * (2 * L ^ 2) * (2 * windowMass η) := by gcongr; nlinarith
@@ -104,19 +104,19 @@ theorem powBoundInProof_115 (h : ResidueGeometry.IsAdmissibleWindow p η l) {t :
         nlinarith [mul_nonneg (by positivity :      0 ≤ t ^ 2 * L ^ 2 * windowMass η ^ 2)
           (by nlinarith : 0 ≤ 16 * L ^ 2 - 6)]
   · have := mul_le_mul hl (by nlinarith : η * η ≤ t / 4) (by positivity) (by positivity)
-    nlinarith [mul_le_mul_of_nonneg_right this finsuppStrictBound]
+    nlinarith [mul_le_mul_of_nonneg_right this argumentInProof_399]
 end flatInProof_16
 
 variable {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W} [W.IsDense] (S : PrimePowerFiltrationSystem D) {γ γ' : ℝ → ℝ≥0} {n : ℕ}
 
 omit [W.IsDense] in
-private theorem elimBoxEq {ℒ : Set W.M.F} (h : SmulBoxMatrixInfixlData ℒ) {a b c d : W.M.F} (ha : a ∈ ℒ) (hb : b ∈ ℒ)
+private theorem elimBoxEq {ℒ : Set W.M.F} (h : IsPairingAdditiveCone ℒ) {a b c d : W.M.F} (ha : a ∈ ℒ) (hb : b ∈ ℒ)
     (hc : c ∈ ℒ) (hd : d ∈ ℒ) : (a ⊞₂ b) ⊞₂ (c ⊞₂ d) = (a ⊞₂ c) ⊞₂ (b ⊞₂ d) := by
   rw [h.elimInProof ha hb (h.box _ hc _ hd), ← h.elimInProof hb hc hd, boxMidIdentityEq b c, h.elimInProof hc hb hd,
     ← h.elimInProof ha hc (h.box _ hb _ hd)]
 
 theorem iciBound {A B : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables A B)) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
     (∀ {γ j}, IsWindowRangeWeight p γ → j ≤ n → S.G γ n j A ∈ ℒ ∧ S.G γ n j B ∈ ℒ) ∧
     ∀ {γ γ' j j'}, IsWindowRangeWeight p γ → IsWindowRangeWeight p γ' → j ≤ n → j' ≤ n →
       conePairing (S.G γ n j A) (S.G γ' n j' B) = 0 := by

@@ -127,9 +127,9 @@ private theorem spaceNeContDiffAt (hL : SpaceContDiffAtCondition) {N R : ℕ} {c
   have hDs : ContDiffAt ℝ 2 polynomialInProof_4 s := (hstrictPullback s (hSU hs)).of_le (by norm_cast)
   have hp2 : ContDiffAt ℝ 2 p s := (linearMapToContinuousLinearMap_2 l).contDiff.contDiffAt.comp s hDs
   have hps : 0 < p s := distBoundPos (hpos s hs).inv hl
-  have differentiableOnEqExp : ContDiffAt ℝ 2 Real.log (p s) := Real.contDiffAt_log.2 hps.ne'
-  refine ⟨differentiableOnEqExp.comp s hp2, fun W => ?_⟩
-  have hform := hL.2.2.1 (Space N) Real.log p s W hp2 differentiableOnEqExp
+  have argumentInProof_397 : ContDiffAt ℝ 2 Real.log (p s) := Real.contDiffAt_log.2 hps.ne'
+  refine ⟨argumentInProof_397.comp s hp2, fun W => ?_⟩
+  have hform := hL.2.2.1 (Space N) Real.log p s W hp2 argumentInProof_397
   have h2 : deriv (deriv Real.log) (p s) = -((p s) ^ 2)⁻¹ := by
     rw [Real.deriv_log']; exact deriv_inv
   show fderivInProof (Real.log ∘ p) s W ≤ _

@@ -11,7 +11,7 @@ namespace RangeSummableCondition
 theorem powBoundInProof_1497 {t x : ℝ} (ht : 0 < t) (hx : 0 ≤ x) :
     t ^ (-x) - (t + 1) ^ (-x) ≤ x * t ^ (-x - 1) := by
   have ht1Impl : 0 < t + 1 := by linarith
-  have differentiableOnEqExp : Real.log (t + 1) - Real.log t ≤ 1 / t := by
+  have argumentInProof_397 : Real.log (t + 1) - Real.log t ≤ 1 / t := by
     rw [← Real.log_div ht1Impl.ne' ht.ne']
     have := Real.log_le_sub_one_of_pos (div_pos ht1Impl ht)
     have h2 : (t + 1) / t - 1 = 1 / t := by field_simp; ring
@@ -26,7 +26,7 @@ theorem powBoundInProof_1497 {t x : ℝ} (ht : 0 < t) (hx : 0 ≤ x) :
   have h3 : t ^ (-x) * (1 - x / t) ≤ t ^ (-x) * Real.exp (-x * (Real.log (t + 1) - Real.log t)) := by
     apply mul_le_mul_of_nonneg_left _ hpos
     have : -x * (1 / t) ≤ -x * (Real.log (t + 1) - Real.log t) := by
-      apply mul_le_mul_of_nonpos_left differentiableOnEqExp (by linarith)
+      apply mul_le_mul_of_nonpos_left argumentInProof_397 (by linarith)
     have h4 : 1 - x / t = -x * (1 / t) + 1 := by ring
     linarith
   have h5 : t ^ (-x) * (1 - x / t) = t ^ (-x) - x * (t ^ (-x) / t) := by ring
@@ -35,7 +35,7 @@ theorem powBoundInProof_1497 {t x : ℝ} (ht : 0 < t) (hx : 0 ≤ x) :
 theorem powBoundInProof_1842 {t s : ℝ} (ht : 0 < t) (hs : 1 ≤ s) :
     (s - 1) * (t + 1) ^ (-s) ≤ t ^ (1 - s) - (t + 1) ^ (1 - s) := by
   have ht1Impl : 0 < t + 1 := by linarith
-  have differentiableOnEqExp : 1 / (t + 1) ≤ Real.log (t + 1) - Real.log t := by
+  have argumentInProof_397 : 1 / (t + 1) ≤ Real.log (t + 1) - Real.log t := by
     have := Real.log_le_sub_one_of_pos (div_pos ht ht1Impl)
     rw [Real.log_div ht.ne' ht1Impl.ne'] at this
     have h2 : t / (t + 1) - 1 = -(1 / (t + 1)) := by field_simp; ring
@@ -52,7 +52,7 @@ theorem powBoundInProof_1842 {t s : ℝ} (ht : 0 < t) (hs : 1 ≤ s) :
       (t + 1) ^ (1 - s) * Real.exp ((s - 1) * (Real.log (t + 1) - Real.log t)) := by
     apply mul_le_mul_of_nonneg_left _ hpos
     have : (s - 1) * (1 / (t + 1)) ≤ (s - 1) * (Real.log (t + 1) - Real.log t) :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (by linarith)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (by linarith)
     have h4 : 1 + (s - 1) / (t + 1) = (s - 1) * (1 / (t + 1)) + 1 := by ring
     linarith
   have h5 : (t + 1) ^ (1 - s) * (1 + (s - 1) / (t + 1)) =

@@ -34,7 +34,7 @@ theorem countSizeCharZeroMap : FlatIntermediateFieldCondition → NumberFieldSub
   have hMemSubtype := BombieriLang.compactnessCharZero BombieriLang.continuousContinuousApply BombieriLang.idealImageSubsetNonunitsValuation logFinrankFinrank
   obtain ⟨hτ, -, -⟩ := logFinrankFinrank L K X Δ.countSize p m finiteIndexInProof_31 submoduleZMod_8 hCountSizeIdentity
   obtain ⟨D, r', u, G, EvalEvalCondition, S, C₁, hD, hu, hG0Impl, injectiveAlgebraMap_26⟩ := hMemSubtype L K X Δ.countSize p m finiteIndexInProof_31 submoduleZMod_8 hCountSizeIdentity
-  obtain ⟨rEqZero, hg⟩ := insertDistinct_2 Δ.countSize hCountSizeIdentity
+  obtain ⟨argumentInProof_438, hg⟩ := insertDistinct_2 Δ.countSize hCountSizeIdentity
   have hsub : IntermediateField.adjoin L (Set.range finiteIndexInProof_31 ∪ Set.range submoduleZMod_8) ≤ E := by
     rw [IntermediateField.adjoin_le_iff]
     rintro _ (⟨i, rfl⟩ | ⟨i, rfl⟩)
@@ -72,7 +72,7 @@ theorem countSizeCharZeroMap : FlatIntermediateFieldCondition → NumberFieldSub
     simp only [imageInProof_22, T₁, Finset.mem_union] at ha ⊢
     tauto
   obtain ⟨G₀', hSubmoduleZMod_15, hSubmoduleZMod_16, hFH⟩ := genIdentityIndMap kf K p m r r' finiteIndexInProof_31 submoduleZMod_8 t D' u S' imageInProof_22 hk ht
-    (hτ.restrictScalars hinj) rEqZero (hg.restrictScalars hinj)
+    (hτ.restrictScalars hinj) argumentInProof_438 (hg.restrictScalars hinj)
     (fun i => hIsAlgebraicIdentity_19 _ (Finset.mem_union_left _ (Finset.mem_union_left _
       (Finset.mem_image_of_mem _ (Finset.mem_univ i)))))
     (fun a i => hD a i)

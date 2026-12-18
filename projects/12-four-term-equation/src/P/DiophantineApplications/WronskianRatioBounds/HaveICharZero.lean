@@ -5,10 +5,10 @@ import P.DiophantineApplications.WronskianRatioBounds.SubgroupEquiv
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
-theorem mvPolynomialEqPow_12 (q : ℝ) (n m : ℕ) (h : q * n = m) : mvPolynomialInProof_3 q ^ n = (1 / 2) ^ m := by
-  rw [mvPolynomialInProof_3, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), neg_mul, h, Real.rpow_neg (by norm_num),
+theorem mvPolynomialEqPow_12 (q : ℝ) (n m : ℕ) (h : q * n = m) : twoPowNeg q ^ n = (1 / 2) ^ m := by
+  rw [twoPowNeg, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), neg_mul, h, Real.rpow_neg (by norm_num),
     Real.rpow_natCast, one_div, inv_pow]
 
 theorem haveICharZero_11 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist := by
@@ -21,22 +21,22 @@ theorem haveICharZero_11 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltra
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg ζ) (by norm_num)).1 e
   have z0 : ζ ≠ 0 := fun z => by rw [z, norm_zero] at hNormIdentity_59; exact zero_ne_one hNormIdentity_59
   obtain ⟨p, q, ε, p0, q0, ε0, hPowIdentity_276, e0, e1, e3Impl⟩ : ∃ (p q : Fin 4) (ε : K), p ≠ 0 ∧ q ≠ 0 ∧ ε ≠ 0 ∧
-      ‖ε‖ = 1 ∧ FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a 0 = a 0 ∧
-      FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a 1 = algebraMap K F ε * a p ∧
-      FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a 3 = algebraMap K F ε * a q := by
+      ‖ε‖ = 1 ∧ FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a 0 = a 0 ∧
+      FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a 1 = algebraMap K F ε * a p ∧
+      FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a 3 = algebraMap K F ε * a q := by
     fin_cases i
-    · exact ⟨1, 3, 1, by decide, by decide, one_ne_zero, norm_one, rfl, by simp [FourTermEighthPowers.evalEqZero_3], by simp [FourTermEighthPowers.evalEqZero_3]⟩
-    · exact ⟨2, 3, 1, by decide, by decide, one_ne_zero, norm_one, rfl, by simp [FourTermEighthPowers.evalEqZero_3], by simp [FourTermEighthPowers.evalEqZero_3]⟩
-    · exact ⟨3, 1, ζ, by decide, by decide, z0, hNormIdentity_59, rfl, by simp [FourTermEighthPowers.evalEqZero_3], by simp [FourTermEighthPowers.evalEqZero_3]⟩
-  set b := FourTermEighthPowers.evalEqZero_3 (algebraMap K F ζ) i a with hb
-  have constantCoeffEqAdd : FourTermEighthPowers.SubMatrixRelEqCases D b := by
-    have h := (pderivInProof_11 K F D (C.S C.root).finsuppStrictBound (C.S C.root).δ0 a (algebraMap K F ζ) (by simpa using (C.S C.root).small)
-      (C.S C.root).subgroupEquivIdentity hFMembership hS (i, false)).1
-    simpa [FourTermEighthPowers.subMemSubmodule, FourTermEighthPowers.resultantIffRoots] using h
+    · exact ⟨1, 3, 1, by decide, by decide, one_ne_zero, norm_one, rfl, by simp [FourTermEighthPowers.pairingTuple], by simp [FourTermEighthPowers.pairingTuple]⟩
+    · exact ⟨2, 3, 1, by decide, by decide, one_ne_zero, norm_one, rfl, by simp [FourTermEighthPowers.pairingTuple], by simp [FourTermEighthPowers.pairingTuple]⟩
+    · exact ⟨3, 1, ζ, by decide, by decide, z0, hNormIdentity_59, rfl, by simp [FourTermEighthPowers.pairingTuple], by simp [FourTermEighthPowers.pairingTuple]⟩
+  set b := FourTermEighthPowers.pairingTuple (algebraMap K F ζ) i a with hb
+  have constantCoeffEqAdd : FourTermEighthPowers.EighthPowerSolution D b := by
+    have h := (pderivInProof_11 K F D (C.S C.root).baseValuation (C.S C.root).δ0 a (algebraMap K F ζ) (by simpa using (C.S C.root).small)
+      (C.S C.root).base_isApproximateDerivation hFMembership hS (i, false)).1
+    simpa [FourTermEighthPowers.orientedPairingTuple, FourTermEighthPowers.swapPairsIf] using h
   have analyticAtGtPolynomial : ∀ j, a j ≠ 0 := hS.ne
   have hAlgebraMapNeMapNeZero_16 : algebraMap K F ε ≠ 0 := (map_ne_zero _).2 ε0
   have hMulDivMulLeftIdentity : b 1 / b 3 = a p * (a q)⁻¹ := by rw [e1, e3Impl, mul_div_mul_left _ _ hAlgebraMapNeMapNeZero_16, div_eq_mul_inv]
-  obtain ⟨u, hu, hu0⟩ := InvMemClassProdEqMulTheory.placeLtOne_2 hD (constantCoeffEqAdd.ne 3) (constantCoeffEqAdd.atTopAlgebraMap 0 3 (by decide))
+  obtain ⟨u, hu, hu0⟩ := InvMemClassProdEqMulTheory.placeLtOne_2 hD (constantCoeffEqAdd.ne 3) (constantCoeffEqAdd.coordinateWronskian_ne_zero 0 3 (by decide))
   have valueNeZero_50 : ∀ (v : Valuation F Γ) j, v (a j) ≠ 0 := fun v j => (Valuation.ne_zero_iff v).2 (analyticAtGtPolynomial j)
   have isUnitInProof_125 : u (algebraMap K F ε) = 1 := InvMemClassProdEqMulTheory.algebraMapEqOne_4 hu ε0
   have hByIdentity_730 : u (a 0) < u (a q) := by
@@ -66,11 +66,11 @@ theorem haveICharZero_11 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltra
     · exact ⟨a 0, hBotIdentity 0, (InvMemClassProdEqMulTheory.primrecSuccPos hu (analyticAtGtPolynomial 0) z).ne'⟩
     · exact ⟨a q, hBotIdentity q, (InvMemClassProdEqMulTheory.primrecSuccNeg hu (analyticAtGtPolynomial q) (z.trans_lt hByIdentity_730)).ne⟩)
   set w := (C.S x).w d with hw
-  have ha : ∀ j, a j ∈ FourTermEighthPowers.rangeEqTop D ((C.S x).δ d) a (algebraMap K F ζ) := fun j => by
+  have ha : ∀ j, a j ∈ FourTermEighthPowers.testGenerators D ((C.S x).δ d) a (algebraMap K F ζ) := fun j => by
     first
     | exact List.mem_append_left _ (List.mem_append_left _ (List.mem_cons_of_mem _ (List.mem_ofFn.2 ⟨j, rfl⟩)))
-    | simp [FourTermEighthPowers.rangeEqTop]
-  have mem : ∀ j k, a j * (a k)⁻¹ ∈ FourTermEighthPowers.algebraMapIff D ((C.S x).δ d) a (algebraMap K F ζ) := fun j k =>
+    | simp [FourTermEighthPowers.testGenerators]
+  have mem : ∀ j k, a j * (a k)⁻¹ ∈ FourTermEighthPowers.boundedTestProducts D ((C.S x).δ d) a (algebraMap K F ζ) := fun j k =>
     InvMemClassProdEqMulTheory.mulMemUnivImage_2 (by norm_num) (ha j) (ha k)
   have analyticAtEqDet : w (a p * (a q)⁻¹) = w (algebraMap K F c) := (hmkImpl.1 _ (mem p q)).2 c c0 huc
   have submoduleInProof_112 : ∀ j, u (a 0) < u (a j) → w (a 0) < w (a j) := fun j h => by
@@ -83,13 +83,13 @@ theorem haveICharZero_11 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltra
     · simpa using ((hN x) ε 1).2 (by rw [hPowIdentity_276, norm_one])
     · simpa using ((hN x) 1 ε).2 (by rw [hPowIdentity_276, norm_one])
   have h01Impl : w (b 0) < w (b 1) := by rw [e0, e1, map_mul, hAlgebraMapIdentity_167, one_mul]; exact submoduleInProof_112 p hNormOne
-  have hAddNeZero_2 : w (b 0) < w (b 3) := by rw [e0, e3Impl, map_mul, hAlgebraMapIdentity_167, one_mul]; exact submoduleInProof_112 q hByIdentity_730
-  have w2Impl : w 2 = (C.S x).finsuppStrictBound 2 := by
+  have argumentInProof_400 : w (b 0) < w (b 3) := by rw [e0, e3Impl, map_mul, hAlgebraMapIdentity_167, one_mul]; exact submoduleInProof_112 q hByIdentity_730
+  have w2Impl : w 2 = (C.S x).baseValuation 2 := by
     rw [hw]; exact eqOrNeNeZeroIffEq (C.S x) d (by have h := (C.S x).const d 2; rwa [map_ofNat] at h)
   have hOneStrictBound_8 : w 2 < 1 := by rw [w2Impl]; simpa using (C.S x).small
   have hZImpl : FourTermEighthPowers.MaxNonnegativeFullCondition D w ((C.S x).δ d) b X := ((flatAlgebraMap x).1.2.2.2 d).1
-  have hL : w 2 * FourTermEighthPowers.inlIdentityInr D w b ^ 2 ≤ X := by rw [w2Impl, hw, (flatAlgebraMap x).2.2.1 d]; exact hcyc x
-  obtain ⟨f1, f2⟩ := powStrictBound_29 hOneStrictBound_8 constantCoeffEqAdd h01Impl hAddNeZero_2 hZImpl hL
+  have hL : w 2 * FourTermEighthPowers.wronskianToPairRatio D w b ^ 2 ≤ X := by rw [w2Impl, hw, (flatAlgebraMap x).2.2.1 d]; exact hcyc x
+  obtain ⟨f1, f2⟩ := powStrictBound_29 hOneStrictBound_8 constantCoeffEqAdd h01Impl argumentInProof_400 hZImpl hL
   have hValuationDistinct_42 : w (b 3) ≠ 0 := (Valuation.ne_zero_iff w).2 (constantCoeffEqAdd.ne 3)
   have hAlgebraMapIdentity_202 : w (b 1) = w (algebraMap K F c) * w (b 3) := by
     rw [← analyticAtEqDet, e1, e3Impl, map_mul, map_mul, map_mul, hAlgebraMapIdentity_167, one_mul, one_mul, map_inv₀, inv_mul_cancel_right₀ (valueNeZero_50 w q)]
@@ -99,7 +99,7 @@ theorem haveICharZero_11 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltra
     calc w (b 3) ^ 4 * w 2 = w 2 * w (b 3) ^ 4 := mul_comm _ _
       _ ≤ w (b 1) ^ 4 := f2
       _ = w (b 3) ^ 4 * w (algebraMap K F c) ^ 4 := by rw [hAlgebraMapIdentity_202, mul_pow, mul_comm]
-  have wι : w (algebraMap K F c) = (C.S x).finsuppStrictBound (algebraMap K F c) := by
+  have wι : w (algebraMap K F c) = (C.S x).baseValuation (algebraMap K F c) := by
     rw [hw]; exact eqOrNeNeZeroIffEq (C.S x) d ((C.S x).const d c)
   have hNormEqBy_19 : ‖c‖ < 1 := by
     by_contra z
@@ -111,7 +111,7 @@ theorem haveICharZero_11 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltra
   have hNormEqPow_3 : ‖(2 : K)‖ ≤ ‖c ^ 4‖ := ((hN x) 2 (c ^ 4)).1 (by
     rw [map_ofNat, ← w2Impl, map_pow, map_pow, ← wι]; exact mvPolynomialSubmoduleMatrixGt)
   rw [h2, norm_pow] at hNormEqPow_3
-  have submoduleIdentity_108 : mvPolynomialInProof_3 (1 / 4) ^ 4 = 1 / 2 := by rw [mvPolynomialEqPow_12 (1 / 4) 4 1 (by norm_num), pow_one]
+  have submoduleIdentity_108 : twoPowNeg (1 / 4) ^ 4 = 1 / 2 := by rw [mvPolynomialEqPow_12 (1 / 4) 4 1 (by norm_num), pow_one]
   refine ⟨u, c, hu, hu0, by show u (b 1 / b 3 - algebraMap K F c) < 1; rw [hMulDivMulLeftIdentity]; exact huc, le_of_pow_le_pow_left₀ (by norm_num) (norm_nonneg c) (submoduleIdentity_108 ▸ hNormEqPow_3),
     hNormEqBy_19.le⟩
 

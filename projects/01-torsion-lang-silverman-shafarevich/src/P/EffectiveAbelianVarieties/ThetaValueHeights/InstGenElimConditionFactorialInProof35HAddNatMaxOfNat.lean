@@ -3,7 +3,7 @@ import P.EffectiveAbelianVarieties.ThetaValueHeights.TorsionBoundLeJump
 
 namespace ExplicitAbelianVarieties.ThetaHeights.PairFilterLogUpdateCommData
 
-open Finset ExplicitAbelianVarieties.ClosedImpl
+open Finset ExplicitAbelianVarieties.IterateBounds
 
 variable {H : ℕ → ℕ} {E C : ℕ → ℕ → ℕ} {s x y z u v i j k l m : ℕ} [GenElimCondition H s x i] [GenElimCondition H s y j]
   [GenElimCondition H s z k] [GenElimCondition H s u l] [GenElimCondition H s v m] [BoundCondition H E] [IterateClass H C]
@@ -22,7 +22,7 @@ instance : GenElimCondition H s (rangeBound_7 E C x y z) (max i (max j k) + 150)
   intro _ _ _
   unfold rangeBound_7 boundInProof_2
   have : GenElimCondition H t (denseComputable x y z) _ := inferInstance
-  have (q) (k : BelowInProof H t q) := GenElimCondition.valueImpl (H := H) (s := t) (x := k.val) (y := denseInProof_8 x y (denseComputable x y z))
+  have (q) (k : BelowInProof H t q) := GenElimCondition.ofIterateClass (H := H) (s := t) (x := k.val) (y := denseInProof_8 x y (denseComputable x y z))
     (C := fun k => IsLeftHeightTheory.bound (E k))
   exact .lamInProof_2 inferInstance (by decide)
 

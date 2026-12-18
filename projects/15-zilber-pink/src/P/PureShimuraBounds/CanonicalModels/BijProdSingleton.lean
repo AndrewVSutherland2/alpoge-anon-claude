@@ -26,7 +26,7 @@ theorem hderImpl {κ : Type} [Fintype κ] {P : MvPolynomial κ ℂ} {j : ℕ} {f
   rw [map_smul, c, one_pow, smul_eq_mul]; ring
 
 theorem memInProof_2 (ch : PureShimura.N.EqvSymCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (s : SubalgebraCastGtCondition) (psImpl : CastGtAtTopCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (comapIffValuation : SubMembershipArithmeticAction) (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition)
-    (pr : InvariantKernel.ClosureRangeCondition) (comapIdentity_2 : MatrixIsCompactCondition) : SubringBaseCondition_3 := fun D M w r η T₀ M0 M3Impl ⟨_, finsuppStrictBound, primeInProof⟩ hb hc => by
+    (pr : InvariantKernel.ClosureRangeCondition) (comapIdentity_2 : MatrixIsCompactCondition) : SubringBaseCondition_3 := fun D M w r η T₀ M0 M3Impl ⟨_, argumentInProof_399, primeInProof⟩ hb hc => by
   obtain ⟨c, -⟩ := addBound_2 D
   obtain ⟨u, rfl⟩ : ∃ u : Fin r → MatrixMvPolynomialCondition D.n ℝ → ℂ, η = fun y i => u i y := ⟨fun i y => η y i, rfl⟩
   have u1 : ∀ i, D.subringInProof_4 M w (u i) := fun i => (congrArg (D.subringInProof_4 M · (u i)) (mul_one w)).mp ((primeInProof 1 _).2
@@ -50,8 +50,8 @@ theorem memInProof_2 (ch : PureShimura.N.EqvSymCondition) (addBound_2 : Monodrom
         have p := fun j => (neg_lt_zero.2 hValuePos_3).trans_le (p j)
         (oneBound x (a.existsValuationSubringAlgebraMap.2 m) (powBoundInProof ⟨x, m, rfl⟩) z p).imp fun y q => ⟨q, fun i => t2 i x (a.existsValuationSubringAlgebraMap.2 m) (powBoundInProof ⟨x, m, rfl⟩) z y p q⟩⟩
       obtain ⟨i, b, rfl⟩ := Finset.mem_image.1 t
-      exact (Finset.prod_singleton _ _).trans (t3Impl i (valuationLePow D _ _ finsuppStrictBound (hb i b)) p (constantCoeffEqAdd m) z)
-  refine ⟨fun i => (u1 i).1, ⟨_, finsuppStrictBound, primeInProof⟩, ⟨ne, fun y m => (hc y m).elim fun i a => ⟨_, Finset.mem_image_of_mem _ a.1,
+      exact (Finset.prod_singleton _ _).trans (t3Impl i (valuationLePow D _ _ argumentInProof_399 (hb i b)) p (constantCoeffEqAdd m) z)
+  refine ⟨fun i => (u1 i).1, ⟨_, argumentInProof_399, primeInProof⟩, ⟨ne, fun y m => (hc y m).elim fun i a => ⟨_, Finset.mem_image_of_mem _ a.1,
     (Finset.prod_singleton _ _).trans_ne a.2⟩, fun z _ ⟨_, a, b⟩ h => ?_⟩, fun y m y' m' => ⟨fun ⟨t, t0, p⟩ => by_contra fun n => ?_, ?_⟩, fun y ⟨a, b, _⟩ t h i => ?_,
     fun a => (rangeMeasure a).imp fun _ h => h.1, (comapIffValuation D M M0 M3Impl).imp fun 𝒞 h => ⟨h.1, h.2.1, fun a m => (rangeMeasure a).imp fun Θ b =>
       ⟨b.1, ?_⟩⟩⟩
@@ -63,8 +63,8 @@ theorem memInProof_2 (ch : PureShimura.N.EqvSymCondition) (addBound_2 : Monodrom
     have z0 := b.trans_le (norm_le_pi_norm z i)
     have ε0 : 0 < ‖z i‖ / 2 / ‖z‖ := by positivity
     obtain ⟨K, k1Impl, k2Impl, k3⟩ := (pr D M w r _ _ (fun _ => i) M0 M3Impl u1 (colIdentity D).1.choose_spec).2.2
-      ((√C + 1) / (‖z i‖ / 2 / ‖z‖)) finsuppStrictBound dl
-    refine ((comapIdentity_2 D M w _ _ M0 M3Impl finsuppStrictBound ⟨u1, dl⟩).2.2 (Pi.single i 1) z _ K k1Impl k2Impl (fun x m => ?_) h (by
+      ((√C + 1) / (‖z i‖ / 2 / ‖z‖)) argumentInProof_399 dl
+    refine ((comapIdentity_2 D M w _ _ M0 M3Impl argumentInProof_399 ⟨u1, dl⟩).2.2 (Pi.single i 1) z _ K k1Impl k2Impl (fun x m => ?_) h (by
       rw [div_mul_cancel₀ _ z0.ne', single_one_dotProduct]; exact half_lt_self b)).imp fun x a => ⟨k1Impl a.1, a.2⟩
     have l := (div_le_iff₀' ε0).1 (k3 x m)
     have l' := Real.sqrt_le_sqrt (hC x m.1)
@@ -80,7 +80,7 @@ theorem memInProof_2 (ch : PureShimura.N.EqvSymCondition) (addBound_2 : Monodrom
       exact ⟨E, e1.mono fun _ h => h.1, by simpa [b] using (e2.tendsto_at (mem_of_mem_nhdsWithin m a)).norm, e3Impl y' m' n⟩
     obtain ⟨E, e1, e2, e3Impl⟩ := key y m y' m' fun γ a b => n ⟨γ⁻¹, inv_mem a, by rw [← b, ← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval]⟩
     obtain ⟨E', d1, d2, d3⟩ := key y' m' y m fun γ a b => n ⟨γ, a, b.symm⟩
-    obtain ⟨j, ⟨a, b⟩, l⟩ := (finInf ((e1.and d1).and ((e3Impl.mul d3).eventually_lt ((e2.mul d2).pow 2) (by simp))) finsuppStrictBound).exists
+    obtain ⟨j, ⟨a, b⟩, l⟩ := (finInf ((e1.and d1).and ((e3Impl.mul d3).eventually_lt ((e2.mul d2).pow 2) (by simp))) argumentInProof_399).exists
     obtain ⟨P, a1, a2⟩ := (primeInProof j _).1 a
     obtain ⟨Q, b1Impl, b2Impl⟩ := (primeInProof j _).1 b
     rw [a2 y m, a2 y' m', b2Impl y m, b2Impl y' m', show (fun i => u i y') = _ from p, hs _ _ a1, hs _ _ b1Impl, norm_mul,
@@ -99,7 +99,7 @@ theorem memInProof_2 (ch : PureShimura.N.EqvSymCondition) (addBound_2 : Monodrom
         HasDerivAt (fun t => f (y t)) (fderiv ℂ (fun v => f (c.pt v)) (c.cd (y 0)) v) 0 := fun {f} a =>
       (HasFDerivAt.comp_hasDerivAt (f := fun t => c.cd (y t)) 0 a.hasFDerivAt d).congr_of_eventuallyEq
         (n.mono fun t m => congrArg f (c.bij.2 _ m).2.1.symm)
-    obtain ⟨j, E, e1, e2⟩ := (finInf (matrixNeZero finsuppAntidiagIffDegree s psImpl c M0 M3Impl m) finsuppStrictBound).exists
+    obtain ⟨j, E, e1, e2⟩ := (finInf (matrixNeZero finsuppAntidiagIffDegree s psImpl c M0 M3Impl m) argumentInProof_399).exists
     obtain rfl := (e2 (-(j * t)) v fun i => by
       obtain ⟨P, p1, p2⟩ := (primeInProof j _).1 (e1 i).1
       rw [(ddImpl (((finsuppAntidiagIffDegree D c).choose_spec.2.2.2 _).1 (e1 i).1.1.1 _ (c.bij.2 _ m).1).differentiableAt).unique

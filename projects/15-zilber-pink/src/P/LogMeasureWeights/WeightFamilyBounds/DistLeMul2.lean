@@ -66,7 +66,7 @@ theorem lamLePow_2 (F : SubmoduleZModLamOnePointData_2 IsSymmSubCondition n subm
   calc radius (spanRange IsSymmSubCondition n (toNNRealLam t lam e om) submoduleZMod_135 ⊞₂ spanRange IsSymmSubCondition n (toNNRealInProof_7 e om) submoduleZMod_136) ^ 2 ≤ (6 * M ^ 2) ^ 2 := by gcongr
     _ = 36 * M ^ 4 := by ring
 
-theorem edgesEq (g : mixedRenamingGroup) : (⟨g, I₀⟩ : FamElimInrDepNilData).existsCharZeroIsAlgClosed W = g • negCoordinateFiltration W I₀ := rfl
+theorem edgesEq (g : mixedRenamingGroup) : (⟨g, I₀⟩ : RenamedBlock).smulNegCoordinateFiltration W = g • negCoordinateFiltration W I₀ := rfl
 
 theorem toNNRealIdentity_14 (he : 0 ≤ e) : (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal = 1 / 2 + e.toNNReal := by
   apply NNReal.eq
@@ -93,7 +93,7 @@ theorem distLeMul_16 (F : SubmoduleZModLamOnePointData_2 IsSymmSubCondition n su
     ∃ y : W.M.F, SubmoduleMatrixSubmoduleSize y ∧ dist (toNNRealInProof_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 t e Y N' H' I₀ G θ)
       (t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n)
           (fun o => submoduleZMod_135 o + ((CoprimeCardCondition.existsIdealMvPolynomial Y H' θ.1 : ℤ) : ZMod (p ^ n)) * submoduleZMod_136 o) ⊞₂ spanRange IsSymmSubCondition n om submoduleZMod_136) ⊞₂ y) ⊞₂
-        (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (⟨(θ.2 : mixedRenamingGroup), I₀⟩ : FamElimInrDepNilData).existsCharZeroIsAlgClosed W)) ≤ t * η := by
+        (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (⟨(θ.2 : mixedRenamingGroup), I₀⟩ : RenamedBlock).smulNegCoordinateFiltration W)) ≤ t * η := by
   have hom : MeasurableCondition n om := by
     refine Cone.CoeMaxCoeMinTheory.measurableCondition_4 F.hyps.of_applyInProof ?_
     have h1 := F.hyps.hNBound

@@ -13,13 +13,13 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
 theorem PairMemDomUpperData.distLeSqrt_2 (sc sc₁ : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (σ : L ≃ₐ[ℚ] L) {κ : Type} [Fintype κ] [DecidableEq κ]
-    {Lp : ℕ} (finiteTypeEqSpec : κ → TowerConstantsImpl g Lp) (iA tA : κ → ℕ) {m0 v₁ q : ℕ} {M v' adjoinMembership : κ → ℕ} [NeZero m0]
+    {Lp : ℕ} (finiteTypeEqSpec : κ → AntitoneWindowProfile g Lp) (iA tA : κ → ℕ) {m0 v₁ q : ℕ} {M v' adjoinMembership : κ → ℕ} [NeZero m0]
     [∀ k, NeZero (M k)] [NeZero v₁] [∀ k, NeZero (v' k)] [∀ k, NeZero (adjoinMembership k)] [NeZero q]
     (hA : ∀ k, adjoinMembership k = m0 * M k * v₁) (hq : ∀ k, q = adjoinMembership k * v' k)
     (adjoinMembership_3 : ∀ k, w.AtTopMeasureCondition sc₁ 1 (adjoinMembership k) (g.icoIndicator (iA k) (tA k))) (JB : ∀ k, w.AtTopMeasureCondition sc σ q ((finiteTypeEqSpec k).rangeCardBound (iA k)))
@@ -83,4 +83,4 @@ theorem PairMemDomUpperData.distLeSqrt_2 (sc sc₁ : UltrafilterTendstoAtTopRepD
       _ = Real.sqrt (Fintype.card κ) * ρ := by
         rw [Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_sq hρ]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

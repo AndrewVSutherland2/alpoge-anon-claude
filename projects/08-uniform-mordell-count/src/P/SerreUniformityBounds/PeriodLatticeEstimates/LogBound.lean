@@ -3,7 +3,7 @@ import P.SerreUniformityBounds.PeriodLatticeEstimates.NormBound
 import P.EllipticGaloisImages.AuxiliaryFunctionBounds.PrimeIsAlgebraic
 import P.SerreUniformityBounds.PeriodLatticeEstimates.SubgroupCenter
 
-namespace Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+namespace Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7
 
 open AbcStatement Corollaries Corollaries.WeierstrassCurveBaseChangeTheory Corollaries.EllipticTranscendence Arithmetic.Variants.ModularFormHeights NumberField Module Real
 
@@ -27,4 +27,4 @@ theorem logBound_624 (F : Type) [Field F] [NumberField F] (W : WeierstrassCurve 
       c * (2 * (d + 50 * |A| * (1 + log |(discr F : ℝ)|))) ^ γ :=
   arithmeticInProof_76.2.2 c γ d A (hc ▸ hγ ▸ subgroupCenter_2.2) (hA ▸ relativeInequalityAt_29 d) F hd W p hΔ hValueNonneg_31 hp hN
 
-end Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+end Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7

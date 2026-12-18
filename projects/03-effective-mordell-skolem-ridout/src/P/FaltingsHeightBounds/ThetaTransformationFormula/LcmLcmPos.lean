@@ -43,7 +43,7 @@ private theorem coeffIdentity_204 (hSI : MatrixSiegelCondition_76) (emptyInProof
   filter_upwards [hNeInProof, self_mem_nhdsWithin] with τ h1 h2
   exact (mul_eq_zero.1 (hPQ τ h2)).resolve_left h1
 
-private theorem existsFramePolynomial (hJB : MatrixSiegelCondition_118) (frameInProof_102 : MvPolynomialFrameCondition_2)
+private theorem existsFramePolynomial (hJB : FrameDetLeThetaConstPow) (frameInProof_102 : MvPolynomialFrameCondition_2)
     (hBI : IsDomainFiniteTypeCondition_5) (hSI : MatrixSiegelCondition_76) (emptyInProof_10 : ExpContinuousOnCondition)
     (emptyInProof_11 : MatrixContinuousOnCondition) (g : ℕ) :
     ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → ∀ f : Frame g M,

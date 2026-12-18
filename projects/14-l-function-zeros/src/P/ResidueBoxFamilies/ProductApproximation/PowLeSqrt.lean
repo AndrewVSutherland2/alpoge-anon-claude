@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
 
 theorem powLeSqrt_3 {T Θ o N₃ N₄ : ℝ} (hT : 100 ≤ T) (hΘ : 100 ≤ Θ) (hPowBound_3 : Θ ^ 602000 ≤ T) (ho : 0 ≤ o)
     (ho' : o ≤ T ^ (-(3 / 5 : ℝ))) (hN₃ : 1 ≤ N₃) (hPowBound_135 : N₃ ≤ Θ ^ 301) (hOneBound_54 : 1 ≤ N₄) :
@@ -116,4 +116,4 @@ theorem powLeSqrt_3 {T Θ o N₃ N₄ : ℝ} (hT : 100 ≤ T) (hΘ : 100 ≤ Θ)
     rw [e1, e2]
     linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory

@@ -84,9 +84,9 @@ theorem maxHouse_2 : NumberFieldMvPolynomialCondition_17 := by
       (one_le_mul_of_one_le_of_one_le (Real.one_le_exp hB0) (one_le_pow₀ hM))
   have hle : max 1 (house ((rangeCoeff G x y : 𝓞 F) : F)) ≤ (q + 1) * (Real.exp B * M ^ q) :=
     max_le hbig (houseLeExp_7 x y hG hB)
-  have differentiableOnEqExp := Real.log_le_log (lt_of_lt_of_le one_pos (le_max_left _ _)) hle
+  have argumentInProof_397 := Real.log_le_log (lt_of_lt_of_le one_pos (le_max_left _ _)) hle
   rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_exp, Real.log_pow] at differentiableOnEqExp
+    Real.log_exp, Real.log_pow] at argumentInProof_397
   have hMStrictBound : (q : ℝ) * Real.log M ≤ q * max (varLocalHeight x) (varLocalHeight y) :=
     mul_le_mul_of_nonneg_left (logLeMax_3 x y) (Nat.cast_nonneg q)
   have hvImpl : varLocalHeight (rangeCoeff G x y) = Real.log (max 1 (house ((rangeCoeff G x y : 𝓞 F) : F))) := rfl

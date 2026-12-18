@@ -65,15 +65,15 @@ open NumberField IsDedekindDomain
 def UniformPoints (G : ℕ → ℕ) : Prop := ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F), 2 ≤ C.genus →
   ENat.card C.Point ≤ G (C.genus + finrank ℚ F)
 
-def PrimeIsDedekindDomainCondition {F : Type} [Field F] [NumberField F] (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))) :
+def IsGoodOutside {F : Type} [Field F] [NumberField F] (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))) :
     Prop := ∀ l ∉ S, C.GrpOverCondition (l.valuation F).valuationSubring
 
 def NumberFieldHeightOneSpectrum_32 : Prop := ∀ (F : Type) [Field F] [NumberField F] (S : Finset (HeightOneSpectrum (𝓞 F))) (g : ℕ),
-  2 ≤ g → ∃ (n : ℕ) (C : Fin n → SmoothCurve F), ∀ C' : SmoothCurve F, C'.genus = g → C'.PrimeIsDedekindDomainCondition S →
+  2 ≤ g → ∃ (n : ℕ) (C : Fin n → SmoothCurve F), ∀ C' : SmoothCurve F, C'.genus = g → C'.IsGoodOutside S →
     ∃ i, C'.SmoothCurveCondition (C i)
 
 def IntermediateFieldAlgebraicClosure : Prop := ∀ (F : Type) [Field F] [NumberField F] (g : ℕ), 0 < g →
-  ∃ (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))), C.genus = g ∧ Nonempty C.Point ∧ C.PrimeIsDedekindDomainCondition S
+  ∃ (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))), C.genus = g ∧ Nonempty C.Point ∧ C.IsGoodOutside S
 
 end SmoothCurve
 end Arithmetic

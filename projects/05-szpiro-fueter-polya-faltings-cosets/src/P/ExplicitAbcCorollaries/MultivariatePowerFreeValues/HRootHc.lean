@@ -84,7 +84,7 @@ theorem hRootHc : CorollariesCondition_59 := by
   refine ⟨r * j₁, fun J => ?_⟩
   choose C hC using fun s => hRootHcoef_2 s J
   refine ⟨max (max 2 (exp (3 * log 2 + J * log (2 * J) + ∑ s ∈ range (r + 1), |C s| + 1)))
-    ((J + 1 : ℝ) ^ (2 / η)), fun Y hY f u v D m rEqZero hfr hcoefImpl hrootsInProof_8 hm hvalImpl => ?_⟩
+    ((J + 1 : ℝ) ^ (2 / η)), fun Y hY f u v D m argumentInProof_438 hfr hcoefImpl hrootsInProof_8 hm hvalImpl => ?_⟩
   suffices key : ∀ S : Finset ℕ, (∀ i ∈ S, i ∈ range J ∧ ∃ p : ℕ, p.Prime ∧ Y ^ (η / 2) < p ∧
       ¬ (p : ℤ) ∣ D * f.leadingCoeff ∧ (p : ℤ) ^ 2 ∣ f.eval (m + (i : ℤ))) → #S ≤ r * j₁ by
     have aux : ∀ S : Finset ℤ, (∀ i ∈ S, (∃ n < J, (n : ℤ) = i) ∧ ∃ p : ℕ, p.Prime ∧
@@ -125,7 +125,7 @@ theorem hRootHc : CorollariesCondition_59 := by
     linarith
   have hLogLeS : log (Y ^ (η / 2)) = η / 2 * log Y := Real.log_rpow hPowEqPowPos _
   have hPreEqConstantCoeff : f.map (Int.castRingHom ℚ) ≠ 0 :=
-    (Polynomial.map_ne_zero_iff (Int.castRingHom ℚ).injective_int).mpr rEqZero
+    (Polynomial.map_ne_zero_iff (Int.castRingHom ℚ).injective_int).mpr argumentInProof_438
   have hdegImpl : (f.map (Int.castRingHom ℚ)).natDegree ≤ r := by
     rw [natDegree_map_eq_of_injective (Int.castRingHom ℚ).injective_int]; exact hfr
   have hG := (normalizedFactorsLeNatDegree _ hPreEqConstantCoeff).trans hdegImpl
@@ -140,10 +140,10 @@ theorem hRootHc : CorollariesCondition_59 := by
     obtain ⟨hIMemRange, p, hp, hpP, hpD, hp2⟩ := hS i hi
     have hplImpl : ¬ (p : ℤ) ∣ f.leadingCoeff := fun h => hpD (dvd_mul_of_dvd_right h D)
     have hp1 : (p : ℤ) ∣ f.eval (m + i) := dvd_trans (dvd_pow_self _ two_ne_zero) hp2
-    obtain ⟨g, hgm, hgi, hgd, hEvalEqZero⟩ :=
+    obtain ⟨g, hgm, hgi, hgd, argumentInProof_411⟩ :=
       hRootHzero_2 f (m + i) p hp hplImpl hp1 (hvalImpl i (mem_range.mp hIMemRange))
     exact ⟨g, gMemNormalizedFactors hPreEqConstantCoeff hgm hgi hgd, p, hp, hpP, hpD, hp2, hgm,
-      hgi, hgd, hEvalEqZero⟩
+      hgi, hgd, argumentInProof_411⟩
   choose! subInProof_11 hDerivativeIdentity_2 hrestImpl using hchoice
   obtain ⟨g, I, hIS, hCircleIntegrableEqCongrCodiscrete, hgIImpl⟩ : ∃ g : ℚ[X], ∃ I ⊆ S, (∀ i ∈ I, subInProof_11 i = g) ∧ j₁ < #I := by
     classical
@@ -188,9 +188,9 @@ theorem hRootHc : CorollariesCondition_59 := by
     exact hRootInProof_12 (K) α f u v D (m + i) p hp hAlgebraMapSmulIdentity hrootsInProof_8 hpD hp2 w hAevalEqPow hwv
   have helimInProof_3 := hC (finrank ℚ (K)) (K) rfl (α - (m : K)) I
     (Y ^ (η / 2)) hPJ (fun i hi => (hS i (hIS hi)).1) hxi hIEqIdeal
-  have hHcoefIdentity := hc (K) α f Y hOneIdentity_12 rEqZero hfr hcoefImpl hAlgebraMapSmulIdentity
+  have hHcoefIdentity := hc (K) α f Y hOneIdentity_12 argumentInProof_438 hfr hcoefImpl hAlgebraMapSmulIdentity
   have hByIdentity_58 := hc₁ (K) m Y hOneIdentity_12 hm
-  have hdisc := hc' (K) α f Y hOneIdentity_12 rEqZero hfr hcoefImpl hAlgebraMapSmulIdentity htop
+  have hdisc := hc' (K) α f Y hOneIdentity_12 argumentInProof_438 hfr hcoefImpl hAlgebraMapSmulIdentity htop
   have hMaxIdentity_10 := subLeLog α (m : K)
   have hCs : C (finrank ℚ (K)) ≤ ∑ s ∈ range (r + 1), |C s| :=
     (le_abs_self _).trans (single_le_sum (fun s _ => abs_nonneg (C s))

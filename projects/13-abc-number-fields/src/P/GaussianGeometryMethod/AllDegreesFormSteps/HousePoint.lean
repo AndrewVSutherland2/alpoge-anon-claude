@@ -85,13 +85,13 @@ theorem housePoint_2 : TypConditionCondition_5 := by
   have cUImpl : (c : ℝ) + 10 ≤ L.U := by exact_mod_cast logBound.logLeFinrank
   have sqrtInProof : ∑ α, o α ≤ L.U := le_of_add_le_left logBound.sum
   have card : Fintype.card 𝒜 ≤ L.N := le_of_add_le_left logBound.card
-  have hAlgebraMapNeZero_2 := hN.arithmeticOrder.1
+  have argumentInProof_406 := hN.arithmeticOrder.1
   have hMulLeftCancelIdentity := un.placeForm.1
-  have valueNeZero_2 : 0 ≤ L.μ₁ := by linarith
+  have argumentInProof_443 : 0 ≤ L.μ₁ := by linarith
   have hAddEqAddMul : c * L.ε + 10 * L.ε ≤ L.U * L.ε :=
       (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl (by linarith))
   have twoInProof : c * L.μ₁ + 10 * L.μ₁ ≤ L.U * L.μ₁ :=
-      (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl valueNeZero_2)
+      (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl argumentInProof_443)
   have evalEqZero_3 : ∀ p, L.π ≤ p → L.S.FamImpl Z p :=
       fun p hp P hP => ((boxFrame Z _ L.x hElimGt).1 L.S logBound.factorialBound P hP).imp fun E h =>
     ⟨h.1, h.2.trans (((mul_le_mul_of_nonneg_right
@@ -130,8 +130,8 @@ theorem housePoint_2 : TypConditionCondition_5 := by
       k * ((L.U : ℝ) ^ 32 * L.top) → L.S.SubmoduleCondition x :=
     fun h hR hX => ⟨h.1, h.2.1.mono ((Nat.mul_le_mul_right _ hR).trans coeffIffRange),
         h.2.2.trans (hX.trans TrdegOverCondition)⟩
-  have statement_eq_proof_type : subalgebraMvPolynomial (submoduleInProof_21 1 (eNNRealIdentity id Z)) Z L.π :=
-    le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) hAlgebraMapNeZero_2.le
+  have argumentInProof_159 : subalgebraMvPolynomial (submoduleInProof_21 1 (eNNRealIdentity id Z)) Z L.π :=
+    le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) argumentInProof_406.le
   have shiftGt_2 : TopBotCondition id (matrixInProof_31 top bot (fun _ => s) w) (matrixInProof_31 top bot (fun _ => s) w) :=
     ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩
   obtain ⟨g, nullCondition⟩ := atTopAlgebraMap Z hElimGt
@@ -157,7 +157,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
     (c * L.ε + L.ε / 2) _ (Nat.cast_pos.2 (lt_of_lt_of_le (by omega) un.weight.2.2.1)) hInlDepOff.1
     (hInlDepOff.2.2.trans_eq (by push_cast; ring)) (M.mono inlDep le_rfl fun P hP h =>
       ⟨h.1, fun E hE => (h.2 E ⟨hE.1, hE.2.trans (by linarith)⟩).trans_eq (by push_cast; ring)⟩)
-          (evalEqZero_3 _ le_rfl) hElimGt.1 statement_eq_proof_type
+          (evalEqZero_3 _ le_rfl) hElimGt.1 argumentInProof_159
     shiftGt_2 card (weights.trans hSumEqCastLe)
   have hLowIdentity_4 : L.S.SubmoduleCondition y := low (R := 1) (by rwa [one_mul]) (by omega) (by linarith)
   have hLowIdentity_5 : L.S.SubmoduleCondition y' := low (R := 1) (by rwa [one_mul]) (by omega) traceEqMul_2
@@ -206,7 +206,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
     rw [Int.cast_mul, abs_mul, Int.cast_natCast, Nat.abs_cast, Nat.cast_pow, aevalInProof_81]
     exact mulEqCard v
   choose p iteratedPreimage close using isIrreducibleGt fin lab un.weight.2.2.2 (K := K)
-  obtain ⟨G, hG⟩ : ∃ G : Fin (K + 2) → subgroupEquiv, G = fun v => g (N v * ((q : ℕ) ^ m : ℕ)) := ⟨_, rfl⟩
+  obtain ⟨G, hG⟩ : ∃ G : Fin (K + 2) → mixedRenamingGroup, G = fun v => g (N v * ((q : ℕ) ^ m : ℕ)) := ⟨_, rfl⟩
   obtain ⟨C⟩ := L.S.bGt.aevalEqAlgebraMap.cardInProof_4 (K + 2) L.ρ (K + 2) N (fun v => G v • p v)
     (fun v v' h => Fin.ext (by rw [aevalInProof_81] at h; simp only at h; omega))
         (fun v => by rw [aevalInProof_81]; exact_mod_cast node v.2) (by omega)
@@ -264,7 +264,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
   have bGt := finsuppEqAdd L.S P w E top bot o hP h.1 hE.1 ackGt_2 logBound.order
   have hr := fun t => ((point L.S P _ E hP (frames P hP h.1 t) hE.1).metric (cardIffValuationIdentity o) (cardIffValuationIdentity o)).2
   have hm : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.eNNRealLeMetric
-  have existsMatrixFull : ∀ (a : subgroupEquiv) (x : A.M.F), radius (a • x) = radius x := fun a x =>
+  have existsMatrixFull : ∀ (a : mixedRenamingGroup) (x : A.M.F), radius (a • x) = radius x := fun a x =>
     (pow_left_inj₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1
         (by rw [← matrixEqPow, ← matrixEqPow]; exact A.toMassActSubmoduleSystemChainData.matrixIdentity_34 a x x)
   have lower := powLeMul_20 (fun v => (l₁ v).trans (show _ ≤ L.U * L.ε by linarith)) l₂ hx
@@ -325,7 +325,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
       rw [add_assoc, add_assoc]
       exact add_le_add le_rfl (add_le_add (mul_le_mul_of_nonneg_left mvPolynomialInProof_4 hLogEqMulNonneg_9) errs))
   have k1Impl : (1 : ℝ) ≤ k := by linarith
-  have hMap := mul_le_mul_of_nonneg_right k1Impl h0
+  have argumentInProof_413 := mul_le_mul_of_nonneg_right k1Impl h0
   have hSubmoduleConditionEqBy : L.S.SubmoduleCondition (arithmeticAllDegreesForm_2 C s ((q : ℕ) ^ m)) := by
     have flat := law (((0 : ℕ) : ℝ≥0) • y) _ (fin.smul _) (lab.smul 0)
     simp only [SubmoduleMaskElimMaskData.logInProof_2, Nat.cast_zero, RadialMetricAction.valueEqZero_3, GeometryPlace.integralIdentityEq, GeometryPlace.valueEqZero_16, mul_zero,
@@ -377,7 +377,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
         mul_nonneg (Nat.cast_nonneg (α := ℝ) k) hBelowErrs]
   obtain ⟨x, hFinishOnePos, hFinishOnePos_2⟩ := finish L hN Z Z id _ _ (cardIffValuationIdentity o) _ 1 k _ _ _
       (by exact_mod_cast one_pos.trans_le k1Impl) hElimFin height
-    hTopGtPow (evalEqZero_3 _ le_rfl) hElimGt.1 statement_eq_proof_type shiftGt_2 card (weights.trans hSumEqCastLe)
+    hTopGtPow (evalEqZero_3 _ le_rfl) hElimGt.1 argumentInProof_159 shiftGt_2 card (weights.trans hSumEqCastLe)
   refine ⟨x, hFinishOnePos, ?_⟩
   rwa [show c * L.ε + L.ε / 2 + L.ε / 2 = ((c + 1 : ℕ) : ℝ) * L.ε by push_cast; ring,
     show c * L.μ₁ + L.μ₁ = ((c + 1 : ℕ) : ℝ) * L.μ₁ by push_cast; ring] at hFinishOnePos_2

@@ -76,7 +76,7 @@ theorem sqrtBound {G G' : ℕ → ℕ} (h : Lift G G') (g : ℕ) : G (g + 2) ≤
     (g + 2) ≤ G' g := by
   have h1 : g + 2 ≤ G^[1] g := by simpa using h.1.addBound_4 g
   have h2 : G (g + 2) ≤ G^[2] g := h.1.powBoundInProof_4 h1
-  exact ⟨h.le h2 (by norm_num), h.le (h.1.mulLeMax h2 h2) (by norm_num)⟩
+  exact ⟨h.le h2 (by norm_num), h.le (h.1.mul_le_iterate_succ h2 h2) (by norm_num)⟩
 
 theorem factorialDivisibility_4 (B : ℕ) : ∀ k : ℕ, B.factorial ^ k ∣ (k * B).factorial
   | 0 => by simp

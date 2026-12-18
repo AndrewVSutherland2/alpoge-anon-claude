@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace dualInr
@@ -109,8 +109,8 @@ theorem mulLeA (σ : ℂ → X) (C : X → MvPolynomialPolynomialConstBallData �
       simp only [Arithmetic.MilnorWood.sNeMass, detIdentity]
       exact Finset.sum_pos' (fun i _ => by positivity)
         ⟨⟨p, hp⟩, Finset.mem_univ _, pow_pos (norm_pos_iff.mpr (pow_ne_zero _ hNeInProof)) 2⟩
-    have differentiableOnEqExp := Real.log_le_log hpos hupImpl
-    rw [Real.log_mul hK0.ne' (Real.rpow_pos_of_pos hs0Impl _).ne', Real.log_rpow hs0Impl] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log hpos hupImpl
+    rw [Real.log_mul hK0.ne' (Real.rpow_pos_of_pos hs0Impl _).ne', Real.log_rpow hs0Impl] at argumentInProof_397
     have hc := (abs_le.mp hscImpl).1
     simp only [expInProof_48] at hc
     rw [Real.log_pow] at hc

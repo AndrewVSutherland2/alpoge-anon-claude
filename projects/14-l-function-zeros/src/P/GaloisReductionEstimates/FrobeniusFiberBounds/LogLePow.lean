@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InvMulEqDivZpowMulTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InvMulEqDivZpowMulTheory
 
 
 theorem powLeSubmoduleZMod {submoduleZMod_30 T β Q : ℝ} (hT : 100 ≤ submoduleZMod_30) (hTT : T = submoduleZMod_30 ^ 30) (hβ : 0 < β) (hAevalGtElim : 0 ≤ Q) (hQ : Q ≤ T) :
@@ -86,4 +86,4 @@ theorem logLePow_7 {T h : ℝ} (hT : 100 ≤ T) (h0 : 0 ≤ h) (hh : h ≤ T ^ 6
     _ ≤ 64 * (T - 1) := by gcongr; exact Real.log_le_sub_one_of_pos hT0Impl
     _ ≤ T ^ 2 := by nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InvMulEqDivZpowMulTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InvMulEqDivZpowMulTheory

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PointHyperplaneModels.ModelConstruction.CombBoxCondition
+public import P.Framework.PointHyperplaneModels.ModelConstruction.CombBoxConstraint
 
 @[expose] public section
 
@@ -29,14 +29,14 @@ theorem valuedLeMultiplicative (S : ∀ n, mvPolynomialInProof_2 K p n) (d : ∀
     fun n i h ↦ ⟨(up i n h).2.1.symm, (up i n h).2.2.symm⟩⟩
 
 variable [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K] [IsAlgClosed K]
-theorem combBoxCondition.nullCondition {n : ℕ} {S : mvPolynomialInProof_2 K p (n + 1)} {t : SubmoduleSystemSubElimInrDepthData} (h : combBoxCondition S.G n t)
+theorem combBoxCondition.nullCondition {n : ℕ} {S : mvPolynomialInProof_2 K p (n + 1)} {t : CombBoxConstraint} (h : combBoxCondition S.G n t)
     {Ω : FamIsClosedIInterData K (eventuallyFixingGL p)} {l : ZModSubAppLeComapData S.O.a Ω.a} {Y : ℕ → PointHyperplaneModel Ω.a}
     (hl : ∀ i ≤ n + 1, l.NullCondition (S.G i) (Y i)) : combBoxCondition Y n t := by
   cases t
   exacts [fun a b ↦ boxCondition_6 (h a b) ((hl _ a.step).smul _) ((hl _ b.step).smul _)
     (hl _ le_rfl), fun a ↦ (h a).nullCondition S.O.one (hl _ a.step) (hl _ le_rfl)]
 
-theorem existsSubgroupZModNullCondition (O : FamIsClosedIInterData K (eventuallyFixingGL p)) (X : PointHyperplaneModel O.a) (τ : ℕ → SubmoduleSystemSubElimInrDepthData) :
+theorem existsSubgroupZModNullCondition (O : FamIsClosedIInterData K (eventuallyFixingGL p)) (X : PointHyperplaneModel O.a) (τ : ℕ → CombBoxConstraint) :
     ∃ (Ω : FamIsClosedIInterData K (eventuallyFixingGL p)) (d : ZModSubAppLeComapData O.a Ω.a) (Y : ℕ → PointHyperplaneModel Ω.a), d.NullCondition X (Y 0) ∧
       (∀ i j, Compatible (Y i) (Y j)) ∧ ∀ n, combBoxCondition Y n (τ n) := by
   choose T e aevalIff_3 done using fun n (S : mvPolynomialInProof_2 K p n) ↦ S.polynomialIdentity_2

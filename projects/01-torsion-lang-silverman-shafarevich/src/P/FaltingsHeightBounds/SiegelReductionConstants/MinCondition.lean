@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.SiegelReductionConstants.MaxCondition
+public import P.FaltingsHeightBounds.SiegelReductionConstants.ExistsFrameDetNeZeroOfDvd
 
 @[expose] public section
 
@@ -227,8 +227,8 @@ theorem minCondition : MinCondition_3 := by
   obtain ⟨hcM, hM⟩ := matrixCondition_93 g
   refine ⟨lt_min hcM (by norm_num), fun τ hτ => ?_⟩
   obtain ⟨γ₀, linkInProof_2, hmax⟩ := hMax g τ hτ
-  have hSiegelIdentity_3 : SiegelImpl (matrixInProof_70 γ₀ τ) := (toBlocksInProof_3 g γ₀ linkInProof_2 τ hτ).2.1
-  obtain ⟨U, hU, hMatrix_32⟩ := hM ((matrixInProof_70 γ₀ τ).map Complex.im) hSiegelIdentity_3.2
+  have argumentInProof_356 : SiegelImpl (matrixInProof_70 γ₀ τ) := (toBlocksInProof_3 g γ₀ linkInProof_2 τ hτ).2.1
+  obtain ⟨U, hU, hMatrix_32⟩ := hM ((matrixInProof_70 γ₀ τ).map Complex.im) argumentInProof_356.2
   simp only at hMatrix_32
   obtain ⟨hMvPolynomialEqK, hoff, logbInProof_3⟩ := hMatrix_32
   have hVU : U⁻¹ * U = 1 := Matrix.nonsing_inv_mul U hU
@@ -237,7 +237,7 @@ theorem minCondition : MinCondition_3 := by
   have hToBlocks_4 : τ'ᵀ = τ' := by
     have e1 : (matrixInProof_690 U)ᵀ = matrixInProof_690 Uᵀ := by ext; simp
     have e2 : (matrixInProof_690 Uᵀ)ᵀ = matrixInProof_690 U := by ext; simp
-    rw [hτ', transpose_mul, transpose_mul, hSiegelIdentity_3.1.eq, e1, e2, Matrix.mul_assoc]
+    rw [hτ', transpose_mul, transpose_mul, argumentInProof_356.1.eq, e1, e2, Matrix.mul_assoc]
   set S : Matrix (Fin g) (Fin g) ℤ := fun i j => -round ((τ' i j).re) with hSdef
   have hS : Sᵀ = S := by
     ext i j
@@ -251,7 +251,7 @@ theorem minCondition : MinCondition_3 := by
   have hcomp : matrixInProof_70 (matrixInProof_645 U U⁻¹ S * γ₀) τ = τ' + matrixInProof_690 S := by
     rw [(toBlocksInProof_3 g γ₀ linkInProof_2 τ hτ).2.2 _ hSymplecticGroupMembership, matrixIdentity_666 hVU]
   set τ₂ := matrixInProof_70 (matrixInProof_645 U U⁻¹ S * γ₀) τ with hτ₂
-  have hSiegelIdentity_4 : SiegelImpl τ₂ := (toBlocksInProof_3 g _ hγ τ hτ).2.1
+  have argumentInProof_357 : SiegelImpl τ₂ := (toBlocksInProof_3 g _ hγ τ hτ).2.1
   have hY : τ₂.map Complex.im =
       (U.map (Int.cast : ℤ → ℝ))ᵀ * τ₁.map Complex.im * U.map (Int.cast : ℤ → ℝ) := by
     rw [hcomp, ← matrixCast_10 U τ₁]
@@ -280,9 +280,9 @@ theorem minCondition : MinCondition_3 := by
   have hOneBound_24 : ∀ i : Fin g, 1 / 2 ≤ (τ₂ i i).im := by
     intro i
     have hk : (⟨0, i.pos⟩ : Fin g).val = 0 := rfl
-    have := hunitMatrixIdentityLe toBlocksInProof_3 hSiegelIdentity_4 hSymplecticGroup ⟨0, i.pos⟩ hk (hreImpl _ _)
+    have := hunitMatrixIdentityLe toBlocksInProof_3 argumentInProof_357 hSymplecticGroup ⟨0, i.pos⟩ hk (hreImpl _ _)
     exact this.trans (hMvPolynomialEqK _ _ (by rw [Fin.le_def]; exact Nat.zero_le _))
-  have hsym : ∀ i j, (τ₂ j i).im = (τ₂ i j).im := fun i j => by rw [hSiegelIdentity_4.1.apply]
+  have hsym : ∀ i j, (τ₂ j i).im = (τ₂ i j).im := fun i j => by rw [argumentInProof_357.1.apply]
   have hc1 : min (c g) (1 / 2) ≤ 1 := (min_le_right _ _).trans (by norm_num)
   refine ⟨fun i => (min_le_right _ _).trans (hOneBound_24 i), fun i j => ?_, fun m => ?_, hreImpl⟩
   · have key : |(τ₂ i j).im| ≤ min (τ₂ i i).im (τ₂ j j).im := by

@@ -2,7 +2,7 @@ import P.EffectiveHeightBounds.SkolemAndPositivity.MaxRangeSup
 import P.EffectiveHeightBounds.SkolemAndPositivity.CoeffLeTorsionBound
 import P.EffectiveHeightBounds.SkolemAndPositivity.ComputableCondition3
 import P.EffectiveHeightBounds.SkolemAndPositivity.SignThresholdEffective
-import P.EffectiveHeightBounds.SkolemAndPositivity.FactorialSkolemPeriod
+import P.EffectiveHeightBounds.SkolemAndPositivity.ClassFormIntegralBound
 import P.EffectiveHeightBounds.SkolemAndPositivity.AlgebraMapLam
 import P.EffectiveHeightBounds.SkolemAndPositivity.HformFactorialPos
 import P.EffectiveHeightBounds.SkolemAndPositivity.NatDegreeLeRfl
@@ -13,9 +13,9 @@ namespace Arithmetic.Roth.Positivity
 
 open Arithmetic.Roth.Subspace Polynomial
 
-theorem hformHstab (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_11 : IsRecurrenceSkolemPeriodCondition)
+theorem hformHstab (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_11 : ClassFormNondegenerate)
     {B N : ℕ → ℕ → ℕ} (hF : IsRecurrenceNumberFieldCondition B) (hS : SignThresholdWith N) :
-    IsRecurrenceSkolemPeriodCondition_4 (maxRangeSup B N) := by
+    StableClassNonnegWith (maxRangeSup B N) := by
   intro k H a u hu r hr s β Q hform hstab m hm
   classical
   rcases Nat.eq_zero_or_pos s with hs0 | hs0
@@ -90,11 +90,11 @@ theorem hformHstab (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_1
     coeffLeTorsionBound σ τ hτ s (2 * B k H) hHlead_2 ConeCondition hα0 logHeightInProof_15 houseInProof_7
   rw [hAlgebraMapIdentity_30, hCardIdentity_12] at hpos logHeightLeFinrank
   set d := Module.finrank ℚ K with hd
-  set D₀ := factorialInProof_28 s (arithmeticRoth_19 s d (2 * (2 * B k H) * torsionBound d)) with hFactorialIdentity
+  set D₀ := factorialInProof_28 s (multRelationBound s d (2 * (2 * B k H) * torsionBound d)) with hFactorialIdentity
   set hc := 2 * (2 * B k H) + 2 * (2 * B k H) * torsionBound d + 2 with hContDiffOnIdentity
   set X₀ := factorialInProof_115 d s (2 * s) D₀ k hc with hValuationIdentity_3
-  have hg : ∀ r' ε, r' < L → ε < 2 → ∀ x : ℝ, (X₀ : ℝ) < x → ∀ z, ArithmeticRothCondition_2 z →
-      0 ≤ (arithmeticRoth_16 (fun i => (c r' ε i).eval₂ σ (x : ℂ)) E z).re := by
+  have hg : ∀ r' ε, r' < L → ε < 2 → ∀ x : ℝ, (X₀ : ℝ) < x → ∀ z, OnUnitTorus z →
+      0 ≤ (laurentEval (fun i => (c r' ε i).eval₂ σ (x : ℂ)) E z).re := by
     intro r' ε hr' hε x hx z hz
     refine evalNonnegInProof_3 D₀ (c r' ε) E hStarRingEnd_2 σ (hRealEqTrue r' ε)
       (fun x' hx' => evalNeZero_36 σ D₀ k hc (c r' ε) E hStarRingEnd_2
@@ -102,12 +102,12 @@ theorem hformHstab (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_1
   have hByIdentity_519 : (X₀ : ℝ) < m := by
     have h1 : X₀ ≤ rangeSup_11 k (B k H) :=
       le_trans (Finset.le_sup (f := fun d => factorialInProof_115 d s (2 * s)
-          (factorialInProof_28 s (arithmeticRoth_19 s d (2 * (2 * B k H) * torsionBound d))) k
+          (factorialInProof_28 s (multRelationBound s d (2 * (2 * B k H) * torsionBound d))) k
           (2 * (2 * B k H) + 2 * (2 * B k H) * torsionBound d + 2))
           (Finset.mem_range.2 (Nat.lt_succ_of_le hdegImpl)))
         (Finset.le_sup (f := fun n => (Finset.range (k.factorial + 1)).sup fun d =>
           factorialInProof_115 d n (2 * n)
-            (factorialInProof_28 n (arithmeticRoth_19 n d (2 * (2 * B k H) * torsionBound d))) k
+            (factorialInProof_28 n (multRelationBound n d (2 * (2 * B k H) * torsionBound d))) k
             (2 * (2 * B k H) + 2 * (2 * B k H) * torsionBound d + 2))
           (Finset.mem_range.2 (Nat.lt_succ_of_le hs)))
     have h2 : rangeSup_11 k (B k H) + 1 ≤ m := (le_max_right _ _).trans hm
@@ -127,7 +127,7 @@ theorem hformHstab (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_1
   linarith
 
 theorem computableCondition_30 : ComputableCondition_30 := by
-  have trivSqZeroExt_11 : IsRecurrenceSkolemPeriodCondition := hformHconj natDegreeLeRfl hformFactorialPos
+  have trivSqZeroExt_11 : ClassFormNondegenerate := hformHconj natDegreeLeRfl hformFactorialPos
   obtain ⟨B, hBc, hB⟩ := computableCondition_15
   obtain ⟨N, hNBound_5, hN⟩ := signThresholdEffective trivSqZeroExt_11 computableCondition_15
   exact ⟨maxRangeSup B N, computableInProof_43 hBc hNBound_5,

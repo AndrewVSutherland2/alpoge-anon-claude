@@ -7,7 +7,7 @@ noncomputable section
 namespace MixedShimuraBounds.B
 open Matrix PureShimura PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.arithmeticActionSubring MixedShimura MixedShimura.L MixedShimura.SubmoduleFinAttributeCandData
 open SiegelModularVarieties (matrixSymplecticGroup Pt)
-open OptimalSubvarieties (detEqUniv)
+open OptimalSubvarieties (upperLeftSiegelDomain)
 variable {g r j : ℕ} {B : SubmoduleFinAttributeCandData g} {B' : SubmoduleFinAttributeCandData (g * j)} {e : Fin j × Fin B.D.n ≃ Fin B'.D.n}
   {b : Fin B.DsImpl.n → matrixSymplecticGroup g ℤ} {b' : Fin B'.DsImpl.n → matrixSymplecticGroup (g * j) ℤ}
 
@@ -61,7 +61,7 @@ theorem existsSubalgebra : ∃ t : (Fin j → MatrixMvPolynomialCondition B.E.n 
     exact congrArg _ (funext fun i => (map_smul (rangeInclusion R b) c (x i ∘ _)).symm)
 end
 theorem lamEqS (a : SubmoduleFrameSubalgebraEmbGraphData) (p : PureShimuraBounds.U.submoduleInProof_12 e) : ∃ q t, submoduleRatFunc (E := B.E) (F := B'.E) q t ∧
-    ∀ x : Fin j → B.P r, (∀ i, (x i).1 ∈ detEqUniv g r) → B'.filterInProof_4 (MixedShimuraBounds.fromBlocksIdentity e x) = t fun i => B.filterInProof_4 (x i) := by
+    ∀ x : Fin j → B.P r, (∀ i, (x i).1 ∈ upperLeftSiegelDomain g r) → B'.filterInProof_4 (MixedShimuraBounds.fromBlocksIdentity e x) = t fun i => B.filterInProof_4 (x i) := by
   obtain ⟨b, -, m⟩ := rangeInclusionIdentity B.singleIdentity_6
   obtain ⟨b', -, m'⟩ := rangeInclusionIdentity B'.singleIdentity_6
   obtain ⟨q, hq⟩ := existsSubalgebra e ℚ m m'
@@ -115,7 +115,7 @@ theorem detEqFromCols (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonic
     have v := fun i => ((filterEqY a d o).2.1 _ (w i)).2
     have e2 := L.up (fun i => (filterEqY a d (n i)).1) (fun i k => by
       simpa only [sub_sub_sub_cancel_right] using sub_mem (v i) (v k)) (f x (fun i => (m i).1) ▸ filterMembership ((X x).2 m))
-    have e3Impl : ∑ i, OptimalSubvarieties.minpolyIdentity (l.1 ⊓ OptimalSubvarieties.subDep (x i).1 ⊓ nonnegativeInProof g r) (x i).1 + ∑ i, B.E.minpolyIdentity (natDegreeEqQ l ⊓ B.E.subDep (B.filterInProof_4 (x i))) (B.filterInProof_4 (x i)) ≤
+    have e3Impl : ∑ i, OptimalSubvarieties.minpolyIdentity (l.1 ⊓ OptimalSubvarieties.subDep (x i).1 ⊓ blockKernel g r) (x i).1 + ∑ i, B.E.minpolyIdentity (natDegreeEqQ l ⊓ B.E.subDep (B.filterInProof_4 (x i))) (B.filterInProof_4 (x i)) ≤
         ∑ i, minpolyIdentity (l ⊓ lieInProof_2 ⊥ (x i)) (x i) := by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_le_sum fun i _ => ?_

@@ -6,7 +6,7 @@ public import P.EffectiveVojtaInequality.UltrafilterFrames.FinrankIdentityFinite
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.ExplicitHeights.LiftLangCondition
+namespace Arithmetic.ExplicitHeights.LiftFormValueInequality
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.Field Arithmetic.V.PairForm
 
 private theorem logHeightBound_70 {G' : ℕ → ℕ} {g : ℕ} {P : Pair} {m k N : ℕ} {f : Fin N → P.K}
@@ -110,4 +110,4 @@ theorem exceptionalLeLogHeight_2 {G G' : ℕ → ℕ}
   exact addBound_418 (by exact_mod_cast Module.finrank_pos) (logHeight_nonneg y) hR
     (by positivity) hpf hS hSumGtMatrixDet (realInProof_35 m hmgImpl) (by exact_mod_cast coeffInProof_53 m R hmgImpl (by omega))
 
-end Arithmetic.ExplicitHeights.LiftLangCondition
+end Arithmetic.ExplicitHeights.LiftFormValueInequality

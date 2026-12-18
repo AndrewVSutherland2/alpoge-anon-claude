@@ -103,11 +103,11 @@ theorem dimBound_18 (hl : ModelCondition) (hT : TaylorExpansionImpl) {n r : ℕ}
   have hTB : LinearMap.range T ≤ B := by
     rintro _ ⟨f, rfl⟩
     apply Submodule.subset_span
-    have rEqZero : ∀ p, l p f.1 = 0 := fun p => by
+    have argumentInProof_438 : ∀ p, l p f.1 = 0 := fun p => by
       have := congrFun (LinearMap.mem_ker.mp f.2) p
       simpa [Φ] using this
     have hvan : ∀ i z, π z = x i → (U.pull π).IsLocalRingMaximalIdealCondition (f.1 : X' → ℂ) z μ := fun i z hz =>
-      hlv ⟨i, z, hz⟩ f.1 (rEqZero _)
+      hlv ⟨i, z, hz⟩ f.1 (argumentInProof_438 _)
     obtain ⟨C, hC⟩ := hB _ (hAevalEqBy f.1) hvan
     refine ⟨hPullIdentity_14 _ (hAevalEqBy f.1).1, hAevalIdentity_74 _, C, fun w hw => ?_⟩
     simp only [T, StarCastGtCondition, LinearMap.comp_apply, Submodule.subtype_apply, hR]

@@ -25,11 +25,11 @@ theorem computableGtSub {A : Type} {X W : Set A} {𝓕 : Set (A → ℂ)} (h : F
   exact fun _ a => a.1
 
 theorem dimBound (f : subgroupRingAut) (lv : subringInProof g M) {W : Set (Pt g)} (hW : Sub M W) {K : Set ℂ} {w : ℕ} {ω : ℝ}
-    (h : MvPolynomialEvalCondition_10 K M w ω W) : zilberPinkConjectureEqToL M W ≤ w := by
+    (h : MvPolynomialEvalCondition_10 K M w ω W) : algDim M W ≤ w := by
   have minpolyIdentity := f.coeffX_7 g M _ lv.1
   obtain ⟨τ, hτ⟩ := hW.2.1
   obtain ⟨c₀, h0⟩ := Function.ne_iff.1 (minpolyIdentity.ne τ (computableGtSub hW.1 hτ))
-  have e : zilberPinkConjectureEqToL M W = _ := (f.coeffX_2 _ _ _ _ _ minpolyIdentity).2 W c₀ hW ⟨τ, hτ, h0⟩
+  have e : algDim M W = _ := (f.coeffX_2 _ _ _ _ _ minpolyIdentity).2 W c₀ hW ⟨τ, hτ, h0⟩
   by_contra k
   obtain ⟨i, hi⟩ := ((f.submoduleMatrix_25 _ _ (((f.coeffX_3 _ _ _ _ _ minpolyIdentity).2 c₀).1 W hW ⟨τ, hτ, h0⟩).1).1 (w + 1)).1 (by omega)
   obtain ⟨-, P, -, P0, ⟨⟨n, -, hn⟩, -⟩, z⟩ := h (Fin.cons c₀ i)
@@ -164,20 +164,20 @@ theorem isHomogeneousEqZero (detEqFromCols : IdealInjectiveCondition) {V : Set (
   choose W w1Impl w2Impl using fun i => e i (Finset.mem_univ i)
   exact a2 (z W w1Impl a w2Impl)
 
-theorem existsSSupMemDim (f : subgroupRingAut) (lv : subringInProof g M) {Z P : Set (Pt g)} {b : ℕ} (hb : ∀ W, Sub M W → W ⊆ Z → zilberPinkConjectureEqToL M W ≤ b)
+theorem existsSSupMemDim (f : subgroupRingAut) (lv : subringInProof g M) {Z P : Set (Pt g)} {b : ℕ} (hb : ∀ W, Sub M W → W ⊆ Z → algDim M W ≤ b)
     (hP : Sub M P) (s : P ⊆ Z) : ∃ W, NcardUnivCondition M Z W ∧ P ⊆ W ∧ differentiableOnGtEval M W ≤ differentiableOnGtEval M P := by
   have n1 := (f.submoduleMatrix_13 _ _ _ (f.coeffX_2 _ _ _ _ _ (f.coeffX_7 g M _ lv.1)).1).2.2.2.2
-  have valuationLePow : BddAbove {n | ∃ W, (Sub M W ∧ W ⊆ Z ∧ P ⊆ W ∧ differentiableOnGtEval M W ≤ differentiableOnGtEval M P) ∧ zilberPinkConjectureEqToL M W = n} :=
+  have valuationLePow : BddAbove {n | ∃ W, (Sub M W ∧ W ⊆ Z ∧ P ⊆ W ∧ differentiableOnGtEval M W ≤ differentiableOnGtEval M P) ∧ algDim M W = n} :=
     ⟨b, by rintro _ ⟨W, w, rfl⟩; exact hb W w.1 w.2.1⟩
   obtain ⟨W, w, e⟩ := Nat.sSup_mem (by exact ⟨_, P, ⟨hP, s, subset_rfl, le_rfl⟩, rfl⟩) valuationLePow
   refine ⟨W, ⟨w.1, w.2.1, fun W' a b c => lt_of_not_ge fun d => ?_⟩, w.2.2⟩
-  have h1 : zilberPinkConjectureEqToL M W < zilberPinkConjectureEqToL M W' := (n1 W w.1).2 W' a b
+  have h1 : algDim M W < algDim M W' := (n1 W w.1).2 W' a b
   have h2 := le_csSup valuationLePow ⟨W', ⟨a, c, w.2.2.1.trans b.1, d.trans w.2.2.2⟩, rfl⟩
   omega
 
 theorem subIdentity_264 (f : subgroupRingAut) (lv : subringInProof g M) {K : Subfield ℂ} (hK : IsAlgClosed K) {p : Pt g} (hp : p ∈ pNeEval g) :
     Sub M (F.detLog (pNeEval g) (spanBound M) K p) ∧ F.detLog (pNeEval g) (spanBound M) K p ⊆ lieMvPolynomial M p ∧
-      ∀ W, p ∈ W → W ⊆ F.detLog (pNeEval g) (spanBound M) K p → differentiableOnGtEval M W = sd p - zilberPinkConjectureEqToL M W := by
+      ∀ W, p ∈ W → W ⊆ F.detLog (pNeEval g) (spanBound M) K p → differentiableOnGtEval M W = sd p - algDim M W := by
   have minpolyIdentity := f.coeffX_7 g M _ lv.1
   have sp := f.coeffX_12 g M _ lv.1 lv.2
   obtain ⟨a, b⟩ := (f.subIff_5 _ _ _ _ _ _ _ _ _ minpolyIdentity sp).2.1 K hK p hp
@@ -186,18 +186,18 @@ theorem subIdentity_264 (f : subgroupRingAut) (lv : subringInProof g M) {K : Sub
   exact b W x y
 
 theorem subBound_76 (f : subgroupRingAut) (lv : subringInProof g M) {W : Set (Pt g)} (hW : Sub M W) {p : Pt g} (hp : p ∈ W) :
-    (sd p : ℤ) - zilberPinkConjectureEqToL M W ≤ differentiableOnGtEval M W := by
+    (sd p : ℤ) - algDim M W ≤ differentiableOnGtEval M W := by
   have minpolyIdentity := f.coeffX_7 g M _ lv.1
   obtain ⟨a, b, -⟩ := (f.coeffX_9 g M _ lv.1).2.2 p (computableGtSub hW.1 hp)
   obtain ⟨S, s1, s2, s3Impl⟩ := Nat.sInf_mem (s := {n | ∃ S, ArithmeticActionCondition (adjoinLeSubmodule g M) S ∧ W ⊆ S ∧ dim (univSubgroup M) S = n})
     ⟨_, _, (f.coeffX_12 g M _ lv.1 lv.2).top, computableGtSub hW.1, rfl⟩
-  have : zilberPinkConjectureEqToL M (lieMvPolynomial M p) ≤ zilberPinkConjectureEqToL M S := (f.submoduleMatrix_13 _ _ _ (f.coeffX_2 _ _ _ _ _ minpolyIdentity).1).2.2.2.1 _ _ (a.2 ⟨s1, s2 hp⟩)
+  have : algDim M (lieMvPolynomial M p) ≤ algDim M S := (f.submoduleMatrix_13 _ _ _ (f.coeffX_2 _ _ _ _ _ minpolyIdentity).1).2.2.2.1 _ _ (a.2 ⟨s1, s2 hp⟩)
   rw [differentiableOnGtEval, polynomialMvPolynomial_2, ← s3Impl, ← b]
   exact sub_le_sub_right (Nat.cast_le.2 this) _
 
 theorem evalEqUniv (f : subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) (lv : subringInProof g M) {V : Set (Pt g)} {𝔩 : Lie g} {τ₀ q : Pt g} (n : SubSubmoduleCondition 𝔩 τ₀)
     (hV : V ⊆ fixedFieldMemIcc (adjoinLeSubmodule g M) (submoduleSubmodule 𝔩 τ₀)) (hq : q ∈ submoduleSubmodule 𝔩 τ₀) :
-    differentiableOnGtEval M V + zilberPinkConjectureEqToL M V + Module.finrank ℂ ↥(slice 𝔩 q ⊓ slice (subDep q) q) ≤ sd q + minpolyIdentity 𝔩 τ₀ := by
+    differentiableOnGtEval M V + algDim M V + Module.finrank ℂ ↥(slice 𝔩 q ⊓ slice (subDep q) q) ≤ sd q + minpolyIdentity 𝔩 τ₀ := by
   obtain ⟨a1, a2, a3⟩ := (f.coeffX_10 g 𝔩 τ₀ n).2.1 q hq
   obtain ⟨𝔥, b1Impl, b2Impl, -, b3Impl⟩ := (f.coeffX_8 g q).2.2.1 𝔩 a1
   obtain ⟨c1, c2, -⟩ := (f.coeffX_8 g q).2.1 𝔥 b1Impl
@@ -219,7 +219,7 @@ theorem lowGen (f : subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) : 
   obtain ⟨Z, hZImpl⟩ : ∃ Z, Z = {T ∈ pNeEval (j * g) | ∀ P ∈ {P : MvPolynomial (toLexInProof (j * g) M) ℂ | SubfieldWittVectorCondition rangeCast δ P ∧
     ∀ T ∈ fromBlocksIdentity '' {τ : Fin j → Pt g | ∀ i, τ i ∈ V}, eval (spanBound M T) P = 0}, eval (spanBound M T) P = 0} := ⟨_, rfl⟩
   obtain ⟨oneMemPow, powBoundInProof, oneBound⟩ := mvPolynomialLeFinrank Z ⟨_, fun P h => h.1, hZImpl⟩
-  have derivationInProof_3 : ∀ W, Sub M W → W ⊆ Z → zilberPinkConjectureEqToL M W ≤ μ + j * zilberPinkConjectureEqToL M V := fun W a b => dimBound f natAbsInProof_2 a (K := rangeCast) (ω := δ) fun c => by
+  have derivationInProof_3 : ∀ W, Sub M W → W ⊆ Z → algDim M W ≤ μ + j * algDim M V := fun W a b => dimBound f natAbsInProof_2 a (K := rangeCast) (ω := δ) fun c => by
     obtain ⟨e, P, e1, P0, ⟨⟨n, n1, n2Impl⟩, cf⟩, z⟩ := deg c
     refine ⟨e, P, e1, P0, ⟨⟨n, n1, n2Impl⟩, cf⟩, fun T hT => ?_⟩
     rw [← eval_rename]
@@ -259,8 +259,8 @@ theorem lowGen (f : subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) : 
     rw [funext q2Impl, ← hγ q fun i => (q1Impl i).1]
     exact arithmeticActionIdentity_38 f.coeffX f.coeffX_6 γ' ((detEqFromCols g j).1 q fun i => (q1Impl i).1).1
   have u := up g j 𝔩 τ₀ q n q1Impl
-  have s1 : ∑ i, (Module.finrank ℂ ↥(slice 𝔩 (q i) ⊓ slice (subDep (q i)) (q i)) + (zilberPinkConjectureEqToL M V + 1)) ≤
-      ∑ i, (zilberPinkConjectureEqToL M (W i) + minpolyIdentity 𝔩 τ₀) := Finset.sum_le_sum fun i _ => by
+  have s1 : ∑ i, (Module.finrank ℂ ↥(slice 𝔩 (q i) ⊓ slice (subDep (q i)) (q i)) + (algDim M V + 1)) ≤
+      ∑ i, (algDim M (W i) + minpolyIdentity 𝔩 τ₀) := Finset.sum_le_sum fun i _ => by
     have a := evalEqUniv f alg lv n hl (q1Impl i)
     have b := (subIdentity_264 f lv K2 (sV (pV i))).2.2 _ (h1 i).1 (h1 i).2
     have c := (hW i).2.2

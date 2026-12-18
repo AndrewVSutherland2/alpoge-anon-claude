@@ -127,23 +127,23 @@ private theorem castRingHomEqCoeff {g : ℕ} {f : ℚ[X]} (hdegImpl : f.natDegre
       _ = (g : ℚ) ^ 15 := by ring
   exact_mod_cast hq
 
-private theorem powBoundInProof_84 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : 3 ^ (14 * g + 1) ≤ G^[5] g := by
+private theorem powBoundInProof_84 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : 3 ^ (14 * g + 1) ≤ G^[5] g := by
   have hPowEqLeTrans_2 := hG.powBoundInProof_7 g
-  have depCondition_6 : 14 * g ≤ G^[3] g := hG.mulLeMax (by omega : 14 ≤ G^[2] g) (hG.bLePow 2 g)
+  have depCondition_6 : 14 * g ≤ G^[3] g := hG.mul_le_iterate_succ (by omega : 14 ≤ G^[2] g) (hG.le_iterate 2 g)
   have h1 : 1 ≤ G^[3] g := hG.up (by omega : 1 ≤ G^[2] g) (by norm_num)
-  exact hG.derivIdealSheafIterate_pow_le (hG.up (by omega : 3 ≤ G^[2] g) (by norm_num : 2 ≤ 4)) (hG.add_memInProof depCondition_6 h1)
+  exact hG.pow_le_iterate_succ (hG.up (by omega : 3 ≤ G^[2] g) (by norm_num : 2 ≤ 4)) (hG.add_le_iterate_succ depCondition_6 h1)
 
-private theorem powBoundInProof_1280 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_1280 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     7 * (g ^ 15 + 6) * G (g ^ 15 + 6) ^ 2 ≤ G^[7] g := by
   have hPowEqLeTrans_2 := hG.powBoundInProof_7 g
-  have hpowImpl : g ^ 15 ≤ G^[3] g := hG.derivIdealSheafIterate_pow_le (hG.bLePow 2 g) (by omega : 15 ≤ G^[2] g)
+  have hpowImpl : g ^ 15 ≤ G^[3] g := hG.pow_le_iterate_succ (hG.le_iterate 2 g) (by omega : 15 ≤ G^[2] g)
   have hg₁ : g ^ 15 + 6 ≤ G^[4] g :=
-    hG.add_memInProof hpowImpl (hG.up (by omega : 6 ≤ G^[2] g) (by norm_num))
+    hG.add_le_iterate_succ hpowImpl (hG.up (by omega : 6 ≤ G^[2] g) (by norm_num))
   have hK : G (g ^ 15 + 6) ^ 2 ≤ G^[6] g :=
-    hG.derivIdealSheafIterate_pow_le (hG.powBoundInProof_4 hg₁) (hG.up (by omega : 2 ≤ G^[2] g) (by norm_num))
+    hG.pow_le_iterate_succ (hG.powBoundInProof_4 hg₁) (hG.up (by omega : 2 ≤ G^[2] g) (by norm_num))
   have h7 : 7 * (g ^ 15 + 6) ≤ G^[6] g :=
-    hG.mulLeMax (hG.up (by omega : 7 ≤ G^[2] g) (by norm_num)) (hG.up hg₁ (by norm_num))
-  exact hG.mulLeMax h7 hK
+    hG.mul_le_iterate_succ (hG.up (by omega : 7 ≤ G^[2] g) (by norm_num)) (hG.up hg₁ (by norm_num))
+  exact hG.mul_le_iterate_succ h7 hK
 
 theorem natDegreeIrreducible : CorollariesCondition_46 := by
   intro G G' hL hRoot toSInProof hunitInProof_6 g f hsep hdegImpl hf x y hxy
@@ -151,8 +151,8 @@ theorem natDegreeIrreducible : CorollariesCondition_46 := by
   by_cases hx : f.eval x = 0
   · have hcoeff : ∀ k, ht (f.coeff k) ≤ (g : ℝ) := fun k => by
       simpa using (toSInProof ℚ (f.coeff k) g).1 (hf k)
-    have rEqZero : f ≠ 0 := fun h => by simp [h] at hdegImpl
-    have hxh := hRoot ℚ ℚ f 6 g x rEqZero hdegImpl.le hcoeff (by simpa using hx)
+    have argumentInProof_438 : f ≠ 0 := fun h => by simp [h] at hdegImpl
+    have hxh := hRoot ℚ ℚ f 6 g x argumentInProof_438 hdegImpl.le hcoeff (by simpa using hx)
     have hbdImpl := (toSInProof ℚ x (14 * g + 1)).2 (by rw [Rat.cast_id]; push_cast at hxh ⊢; linarith)
     have h3 := hL.le (powBoundInProof_84 hG g) (by norm_num)
     exact ⟨hbdImpl.1.trans h3, hbdImpl.2.trans h3⟩
@@ -178,7 +178,7 @@ theorem natDegreeIrreducible : CorollariesCondition_46 := by
   have hcop : IsCoprime x.num (x.den : ℤ) := Int.isCoprime_iff_gcd_eq_one.2 x.reduced
   have hradImpl := hunitInProof_6 _ p hpb hSeparableEqIsSeparable _ _ hcop (mul_ne_zero hb.ne' hF0)
   rw [hpdeg] at hradImpl
-  have hK : (0 : ℝ) < G (g ^ 15 + 6) := by exact_mod_cast (Nat.zero_le _).trans_lt (hG.valuationStrictBound_2 _)
+  have hK : (0 : ℝ) < G (g ^ 15 + 6) := by exact_mod_cast (Nat.zero_le _).trans_lt (hG.lt_apply _)
   have hH : 1 ≤ max |(x.num : ℝ)| |((x.den : ℤ) : ℝ)| := by
     refine le_max_of_le_right ?_
     rw [Int.cast_natCast, Nat.abs_cast]

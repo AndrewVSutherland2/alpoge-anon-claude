@@ -87,16 +87,16 @@ theorem outPrime_10 : ArithmeticConditionCondition_16 := by
       (fun _ => zero_le_one) I
   rw [hMvPolynomial_5 P, aevalIdentity_10 _ _ P (subset_refl _)]
   refine Submodule.sum_mem _ fun I _ => ?_
-  rw [← subfieldIdentity ψ, singleEqCoord (![0, 1, 0] v) v (placeCarrier p K r m)]
+  rw [← subfieldIdentity ψ, singleEqCoord (![0, 1, 0] v) v (factorizationRelationPoint p K r m)]
   have polynomialInProof_117 : D p K I P ∈ submoduleDep p _ K 1 N :=
     depIffSupport.2 fun a ha => (depIffSupport.1 (depMembership I hP) a ha).trans (by linarith [hI0 I])
   have hAevalEqMulLeMulRight := hMinpolyIdentity_2 v ((e : ℕ) + 1) N (D p K I P) hN polynomialInProof_117
   have hBeq := homOfLEInProof (K := K) p (![0, 1, 0] v) v I
   by_cases h1 : 1 ≤ asIdealEqP p 1 I
   · by_cases hIN : asIdealEqP p 1 I ≤ N
-    · have mvPolynomialInProof_1019 : ev K _ (placeCarrier p K r m) (homOfLEImpl m (![0, 1, 0] v) v (monomial I 1)) ∈
-          submoduleInProof_15 p K (m + 1) k (placeCarrier p K r m) := by
-        refine Submodule.mem_map_of_mem (f := (ev K _ (placeCarrier p K r m)).toLinearMap) ⟨?_, ?_⟩
+    · have mvPolynomialInProof_1019 : ev K _ (factorizationRelationPoint p K r m) (homOfLEImpl m (![0, 1, 0] v) v (monomial I 1)) ∈
+          submoduleInProof_15 p K (m + 1) k (factorizationRelationPoint p K r m) := by
+        refine Submodule.mem_map_of_mem (f := (ev K _ (factorizationRelationPoint p K r m)).toLinearMap) ⟨?_, ?_⟩
         · exact depIffSupport_3.2 fun a ha => (depIffSupport_2.1 hBeq a ha).symm ▸ h1
         · refine depIffSupport.2 fun a ha => ?_
           rw [depIffSupport_2.1 hBeq a ha]
@@ -136,7 +136,7 @@ theorem outPrime_10 : ArithmeticConditionCondition_16 := by
       rw [mLeAdd] at h5
       linarith [degreeNonneg (p := p) (dep := depInProof 3 (m + 1)) (ω := 1) (fun _ => zero_le_one)
         (Finsupp.single (succPos m) (p ^ m * G))]
-    have hBle : ev K _ (placeCarrier p K r m) (homOfLEImpl m (![0, 1, 0] v) v (monomial I 1)) ∈
+    have hBle : ev K _ (factorizationRelationPoint p K r m) (homOfLEImpl m (![0, 1, 0] v) v (monomial I 1)) ∈
         submoduleDep p _ K 1 (((r : ℝ) ^ 2 + 1) * 1) :=
       hNatDegreeEqComputeDegree 1 _ zero_le_one (depIffSupport.2 fun a ha => (depIffSupport_2.1 hBeq a ha).le.trans h1.le)
     have hU : grpOver p (fun _ : EncodingVar r => m + 1) K (X (.inr (.inr (v, e)))) ^ G =

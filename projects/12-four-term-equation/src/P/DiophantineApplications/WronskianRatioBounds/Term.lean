@@ -3,7 +3,7 @@ import P.DiophantineApplications.WronskianRatioBounds.MvPolynomialHaveI3
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem hfHg : binaryPolynomialBinaryPolynomial_4.SupportMonomialCondition := by
   intro K F _ _ _ D B T C Θ A P R hR h1 h2 h3
@@ -17,9 +17,9 @@ theorem hfHg : binaryPolynomialBinaryPolynomial_4.SupportMonomialCondition := by
 
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F] {D : Derivation K F F}
 local notation "ι" => algebraMap K F
-theorem oneBound_323 (S : DualNumberInProof 2 K F D) (hN : InfDetFinDimData K S.finsuppStrictBound) (d : S.Dir) {c : K} (h : ‖c‖ ≤ 1) : S.w d (ι c) ≤ 1 := by
+theorem oneBound_323 (S : DirectionalSystem 2 K F D) (hN : IsNormCompatible K S.baseValuation) (d : S.Dir) {c : K} (h : ‖c‖ ≤ 1) : S.w d (ι c) ≤ 1 := by
   rw [eqOrNeNeZeroIffEq S d (S.const d c)]; simpa using (hN c 1).2 (by simpa using h)
-theorem normLtOne_7 (S : DualNumberInProof 2 K F D) (hN : InfDetFinDimData K S.finsuppStrictBound) (d : S.Dir) {c : K} (h : S.w d (ι c) < 1) : ‖c‖ < 1 := by
+theorem normLtOne_7 (S : DirectionalSystem 2 K F D) (hN : IsNormCompatible K S.baseValuation) (d : S.Dir) {c : K} (h : S.w d (ι c) < 1) : ‖c‖ < 1 := by
   rw [eqOrNeNeZeroIffEq S d (S.const d c)] at h
   exact lt_of_not_ge fun z => h.not_ge (by simpa using (hN 1 c).2 (by simpa using z))
 variable {B : Set F} {T : (F → F) → Set F} (C : Complex 2 K F D B T) {e e' : Σ x, (C.S x).Dir}

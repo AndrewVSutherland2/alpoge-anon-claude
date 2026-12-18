@@ -32,7 +32,7 @@ def IsHomogeneousCondition_5 (S : Set ℕ) : Prop := ∃ T : Finset (ℕ × ℕ)
 def ComputableIrreducibleCondition : Prop := ∀ (d : ℕ) (f : MvPolynomialIsHomogeneousAlgebraic 2 d), 2 ≤ d → ∀ x : Fin 3 → AlgebraicClosureCarrier, x ≠ 0 →
   ∀ W : Set (MvPolynomial (Fin 3) AlgebraicClosureCarrier), IsHomogeneousCondition_6 W → IsHomogeneousCondition_5 (f.evalInProof_9 x W)
 
-def CurvesImpl : Prop := ∀ (N d : ℕ) (f : MvPolynomialIsHomogeneousAlgebraic N d), 2 ≤ d → ∀ x : Fin (N + 1) → AlgebraicClosureCarrier, x ≠ 0 →
+def CurveReturnSetsEventuallyPeriodic : Prop := ∀ (N d : ℕ) (f : MvPolynomialIsHomogeneousAlgebraic N d), 2 ≤ d → ∀ x : Fin (N + 1) → AlgebraicClosureCarrier, x ≠ 0 →
   (f.evalInProof_9 x {f.arithmeticEqMvPolynomial}).Finite → ∀ W : Set (MvPolynomial (Fin (N + 1)) AlgebraicClosureCarrier), IsHomogeneousCondition_6 W → AevalTrdegCondition_2 W →
     IsHomogeneousCondition_5 (f.evalInProof_9 x W)
 

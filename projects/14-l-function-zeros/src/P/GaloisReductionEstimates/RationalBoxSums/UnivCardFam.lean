@@ -7,7 +7,7 @@ import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCong
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
 import P.Framework.SubmoduleSystems.CAT0Geometry.ProdMkLeftHn
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
@@ -20,7 +20,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -50,4 +50,4 @@ theorem univCardFam (c θ : ℝ≥0) (y : FamImpl w Γ) :
   show dist (aevalEqRange w.A.toGaussianGeometry (c * θ) (c • y.Y X)) (c • aevalEqRange w.A.toGaussianGeometry θ (y.Y X)) ≤ 0
   rw [mulIdentity_1411 hX (y.fix X hX) θ c, dist_self]
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory

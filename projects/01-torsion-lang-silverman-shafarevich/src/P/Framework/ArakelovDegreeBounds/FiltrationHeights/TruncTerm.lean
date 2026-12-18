@@ -50,7 +50,7 @@ theorem matrixIdentity_817 (hg : ∀ v, D.g v = intMatrixCast K (existsIsUnitFac
 theorem lamIdentity_7 (hg : ∀ v, D.g v = intMatrixCast K (existsIsUnitFactorial v)) (one : ∀ v, (existsIsUnitFactorial v).det = 1) (e : ℕ) :
     D.sections e = (lam D.z D.R).comap (intMatrixCast K (co existsIsUnitFactorial D.R e)) := by
   refine aEqB fun x => ?_
-  simp only [D.comapSubmoduleIdentity_11, matrixIdentity_817 D hg one, FiniteMassSubmoduleSystem.iffIInfLeOfFinite, submoduleSystemIffArithmeticAction, mulEqPrime, lam, iffEquivIdentity, Sigma.forall]
+  simp only [D.comapIdentity_11, matrixIdentity_817 D hg one, FiniteMassSubmoduleSystem.iffIInfLeOfFinite, submoduleSystemIffArithmeticAction, mulEqPrime, lam, iffEquivIdentity, Sigma.forall]
   rfl
 
 theorem subEqTop_12 (hg : ∀ v, D.g v = intMatrixCast K (existsIsUnitFactorial v)) (one : ∀ v, (existsIsUnitFactorial v).det = 1) {e : ℕ} (he : 2 * D.sumR ≤ e) :

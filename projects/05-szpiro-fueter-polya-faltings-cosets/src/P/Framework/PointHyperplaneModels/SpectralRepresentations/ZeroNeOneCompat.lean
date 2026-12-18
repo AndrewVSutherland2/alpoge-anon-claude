@@ -37,20 +37,20 @@ theorem submonoidIdentity (A B Y : PointHyperplaneModel a) : submonoidInProof_7 
   rw [submonoidEqMatrix B A Y zModNeOnePoint.symm onePointNeZMod zero_ne_one', boxMidIdentityEq, submonoidInProof_7]
 theorem submonoidIdentity_3 {A' B' C : PointHyperplaneModel a} (hA : IsBoxSum A C A') (hB : IsBoxSum B C B') (hAB : Compatible A B) (Y) :
     submonoidInProof_7 A' B' Y = submonoidInProof_7 A B Y := by
-  rw [submonoidInProof_7, hA.setoidInProof, hB.setoidInProof, IdealIndRenameBindData.hnEq (C.setoidInProof_4 zModNeOnePoint) (setoidInProof_6 hA.1 zModNeOnePoint)
+  rw [submonoidInProof_7, hA.setoidInProof, hB.setoidInProof, ConePairingsCancelAt.hnEq (C.setoidInProof_4 zModNeOnePoint) (setoidInProof_6 hA.1 zModNeOnePoint)
     (setoidInProof_10 hB.1 zModNeOnePoint), submonoidInProof_7]
 theorem submonoidIdentity_6 (s t : ℝ≥0) (A B Y : PointHyperplaneModel a) : submonoidInProof_7 (s • A) (s • B) (t • Y) = s * t * submonoidInProof_7 A B Y := by
   rw [submonoidInProof_7, submonoidInProof_7, smulEqSetoid, smulEqSetoid, smulEqSetoid, ← boxIdentity, matrixIdentity_9]
   ring
 theorem submonoidIdentity_2 (h : IsBoxSum B Z A) (hZImpl : Compatible Z Y) : submonoidInProof_7 A B Y = pairing Z Y / 2 := by
-  rw [submonoidInProof_7, h.symm.setoidInProof, IdealIndRenameBindData.equivEqZero (B.setoidInProof_4 zModNeOnePoint) (setoidInProof_6 h.1.symm zModNeOnePoint), matrixIdentity,
+  rw [submonoidInProof_7, h.symm.setoidInProof, ConePairingsCancelAt.equivEqZero (B.setoidInProof_4 zModNeOnePoint) (setoidInProof_6 h.1.symm zModNeOnePoint), matrixIdentity,
     matrixIdentity_161 hZImpl zero_ne_one']
   ring
 theorem submonoidBound {A₁ A₂ B₁ B₂} (hA : IsBoxSum A₁ A₂ A) (hB : IsBoxSum B₁ B₂ B) (h₁₁ : Compatible A₁ B₁)
     (h₁₂ : Compatible A₁ B₂) (h₂₁ : Compatible A₂ B₁) (h₂₂ : Compatible A₂ B₂) (Y) :
     submonoidInProof_7 A B Y ≤ submonoidInProof_7 A₁ B₁ Y + submonoidInProof_7 A₂ B₂ Y := by
   have ne := zModNeOnePoint (p := p)
-  rw [submonoidInProof_7, submonoidInProof_7, submonoidInProof_7, hA.setoidInProof, hB.setoidInProof, IdealIndRenameBindData.elimBoxEq_2 (A₂.setoidInProof_4 ne) (B₂.setoidInProof_4 ne.symm) (setoidInProof_6 hA.1 ne)
+  rw [submonoidInProof_7, submonoidInProof_7, submonoidInProof_7, hA.setoidInProof, hB.setoidInProof, ConePairingsCancelAt.elimBoxEq_2 (A₂.setoidInProof_4 ne) (B₂.setoidInProof_4 ne.symm) (setoidInProof_6 hA.1 ne)
     (setoidInProof_10 h₂₁.symm ne) (setoidInProof_10 h₁₂ ne.symm) (setoidInProof_6 hB.1 ne.symm) (setoidInProof_10 h₂₂ ne.symm)]
   linarith [matrixBound (Y.pointFiltration (1 : ZMod p)) (A₁.pointFiltration (0 : ZMod p) ⊞₂ B₁.pointFiltration OnePoint.infty)
     (A₂.pointFiltration (0 : ZMod p) ⊞₂ B₂.pointFiltration OnePoint.infty)]

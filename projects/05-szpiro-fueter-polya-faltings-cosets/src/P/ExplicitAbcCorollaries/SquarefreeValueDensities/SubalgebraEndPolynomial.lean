@@ -7,8 +7,8 @@ noncomputable section
 namespace Arithmetic.PolynomialAbcCorollaries
 open Polynomial
 
-theorem subalgebraEndPolynomial : SubalgebraEndEvalCondition := by
+theorem subalgebraEndPolynomial : ProductOfShiftsEvalEq := by
   intro f S m
-  simp [subalgebraEnd_4, Polynomial.eval_prod, Polynomial.eval_comp]
+  simp [productOfShifts, Polynomial.eval_prod, Polynomial.eval_comp]
 
 end Arithmetic.PolynomialAbcCorollaries

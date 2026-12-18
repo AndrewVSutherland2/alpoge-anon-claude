@@ -113,7 +113,7 @@ theorem logBound_130 {G e N Λ : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e ≤
     nlinarith
   have hq : 1 ≤ 2 * S' / e := by rw [le_div_iff₀ he]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * S' / e) := Real.log_nonneg hq
-  have differentiableOnEqExp : Real.log (2 * S' / e) ≤ 2 * S' / e :=
+  have argumentInProof_397 : Real.log (2 * S' / e) ≤ 2 * S' / e :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   obtain ⟨I, hI⟩ : ∃ I, I = N * G + 2000 * N * S' * Real.log (2 * S' / e) := ⟨_, rfl⟩
   rw [← hI]
@@ -128,7 +128,7 @@ theorem logBound_130 {G e N Λ : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e ≤
       linarith
     have h2 : e * (2000 * N * S' * Real.log (2 * S' / e)) ≤ 4000 * N * S' ^ 2 := by
       have : e * (2000 * N * S' * Real.log (2 * S' / e)) ≤ e * (2000 * N * S' * (2 * S' / e)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)) he.le
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)) he.le
       calc _ ≤ e * (2000 * N * S' * (2 * S' / e)) := this
         _ = 4000 * N * S' ^ 2 := by field_simp; ring
     have h3 : 4000 * N * S' ^ 2 ≤ 16000 * G ^ 5 := by

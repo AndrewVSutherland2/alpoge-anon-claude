@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.SqrtOneLeMinTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SqrtOneLeMinTheory
 
 theorem algebraMapBound_7 {ι : Type} (S : Finset ι) (wt smImpl : ι → ℝ) {T β N z ε algebraMapInProof mapDomainEqDegree E₀ hOnePointDistinct_2 : ℝ} {k : ℕ}
     (hT : 2 ≤ T) (hAlgebraMapLeT : 1 ≤ algebraMapInProof) (hcLT : algebraMapInProof ^ 10 ≤ T) (hβ : 0 ≤ β) (hk : 4 ≤ k)
@@ -37,11 +37,11 @@ theorem algebraMapBound_7 {ι : Type} (S : Finset ι) (wt smImpl : ι → ℝ) {
   rw [one_div]
   have ncardInProof_5 : T ^ 4 ≤ T ^ k := pow_le_pow_right₀ coefficientNormInProof hk
   have hPowEqOneLePow_39 : 1 ≤ T ^ k := one_le_pow₀ coefficientNormInProof
-  have memComplSingletonIff : T ^ 20 ≤ (T ^ k) ^ 5 := by
+  have argumentInProof_436 : T ^ 20 ≤ (T ^ k) ^ 5 := by
     calc T ^ 20 = (T ^ 4) ^ 5 := by ring
       _ ≤ (T ^ k) ^ 5 := pow_le_pow_left₀ (by positivity) ncardInProof_5 5
   have hPowEqPowLePowRight_186 : (T ^ k) ^ 5 ≤ (T ^ k) ^ 20 := pow_le_pow_right₀ hPowEqOneLePow_39 (by norm_num)
-  have hFu : ((T ^ k) ^ 5)⁻¹ ≤ (T ^ 20)⁻¹ := inv_anti₀ (by positivity) memComplSingletonIff
+  have hFu : ((T ^ k) ^ 5)⁻¹ ≤ (T ^ 20)⁻¹ := inv_anti₀ (by positivity) argumentInProof_436
   have hMvPolynomialIdentity_17 : ((T ^ k) ^ 20)⁻¹ ≤ ((T ^ k) ^ 5)⁻¹ := inv_anti₀ (by positivity) hPowEqPowLePowRight_186
   have hu1 : T ^ 20 * (T ^ 20)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
   have hu0 : 0 < (T ^ 20)⁻¹ := by positivity
@@ -103,7 +103,7 @@ theorem algebraMapBound_7 {ι : Type} (S : Finset ι) (wt smImpl : ι → ℝ) {
         _ ≤ (80 * algebraMapInProof ^ 2 * ε * (hOnePointDistinct_2 * N) * s) * smImpl p := mul_le_mul_of_nonneg_left hm1 hc0
         _ = N * hOnePointDistinct_2 * (80 * algebraMapInProof ^ 2 * ε * smImpl p * s) := by ring
     have logInProof_149 : 0 ≤ β * T := mul_nonneg hβ hT0Impl.le
-    have BinaryPolynomialImpl : (30 * δ + 80 * algebraMapInProof ^ 2 * u * a + 310 * algebraMapInProof * δ + 10 * algebraMapInProof * E₀) * (m * (a * s)) ≤
+    have argumentInProof_136 : (30 * δ + 80 * algebraMapInProof ^ 2 * u * a + 310 * algebraMapInProof * δ + 10 * algebraMapInProof * E₀) * (m * (a * s)) ≤
         N * hOnePointDistinct_2 * (β / T ^ 3) := by
       calc (30 * δ + 80 * algebraMapInProof ^ 2 * u * a + 310 * algebraMapInProof * δ + 10 * algebraMapInProof * E₀) * (m * (a * s))
           ≤ ((340 * algebraMapInProof * δ + 80 * algebraMapInProof ^ 2 * u + 10 * algebraMapInProof * F) * a) * (m * (a * s)) :=
@@ -119,7 +119,7 @@ theorem algebraMapBound_7 {ι : Type} (S : Finset ι) (wt smImpl : ι → ℝ) {
     calc (30 * δ + 10 * algebraMapInProof * (2 * (4 * algebraMapInProof * (ε + u) * a) + 30 * δ + E₀ + δ)) * (m * (a * s))
         = 80 * algebraMapInProof ^ 2 * ε * a * (m * (a * s)) +
           (30 * δ + 80 * algebraMapInProof ^ 2 * u * a + 310 * algebraMapInProof * δ + 10 * algebraMapInProof * E₀) * (m * (a * s)) := by ring
-      _ ≤ N * hOnePointDistinct_2 * (80 * algebraMapInProof ^ 2 * ε * smImpl p * s) + N * hOnePointDistinct_2 * (β / T ^ 3) := add_le_add colIdentityMemValuationSubring BinaryPolynomialImpl
+      _ ≤ N * hOnePointDistinct_2 * (80 * algebraMapInProof ^ 2 * ε * smImpl p * s) + N * hOnePointDistinct_2 * (β / T ^ 3) := add_le_add colIdentityMemValuationSubring argumentInProof_136
       _ = N * (hOnePointDistinct_2 * (80 * algebraMapInProof ^ 2 * ε * smImpl p * s + β / T ^ 3)) := by ring
   have hC0Impl : 0 ≤ 30 * δ + 10 * algebraMapInProof * (2 * (4 * algebraMapInProof * (ε + u) * a) + 30 * δ + E₀ + δ) := by
     have h1 := mul_nonneg (mul_nonneg hAlgebraMapNonneg (add_nonneg hε hu0.le)) ha0
@@ -142,4 +142,4 @@ theorem algebraMapBound_7 {ι : Type} (S : Finset ι) (wt smImpl : ι → ℝ) {
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl (fun p _ => by ring)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.SqrtOneLeMinTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SqrtOneLeMinTheory

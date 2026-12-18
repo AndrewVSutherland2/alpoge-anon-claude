@@ -11,7 +11,7 @@ open SiegelModularVarieties.MumfordTateBounds.T (mulIdentity_21 mulEqOne_13 matr
 
 theorem colLeSpan (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodule_3) (cardGt : SiegelModularVarieties.ContainsSpecialLinearCardCondition_14) : ContainsSpecialLinearCardCondition := fun D g r τ B q N R Λ ⟨b, smImpl, y, hy, yR⟩ h fractionRingAlgebraMap matrixGeneralLinearGroup_2 submoduleInProof_70 matrixInProof_82 inlInr_2 subringInProof_45 cardGtSubmodule hΛ => by
   have fx : ∀ v, matrixInProof_6 (1 : FlipCondition D.n ℚ) *ᵥ v = v := fun v => by rw [show matrixInProof_6 1 = 1 from matrixEqOne, one_mulVec]
-  have auImpl : ∀ a : D.subMembership 1, ArithmeticActionCondition_2 D.L D.y₀ a.1 := fun a => (((canonicalHeights D 1).1 _).1 a.2).1
+  have auImpl : ∀ a : D.subMembership 1, IsAut D.L D.y₀ a.1 := fun a => (((canonicalHeights D 1).1 _).1 a.2).1
   have axImpl : ∀ (a : D.subMembership 1) x, x ∈ D.X → arithmeticAction a.1 x ∈ subgroupRingAut D (matrixInProof_6 1) := fun a x m => ⟨(auImpl a).2.le ⟨x, m, rfl⟩, fx _⟩
   obtain ⟨m, V, S, z, hm⟩ := cardIdentityEqZero h
   choose δ hδ using fun a : D.subMembership 1 => logHeightBound s4Impl cardGt b fractionRingAlgebraMap matrixGeneralLinearGroup_2 _ (mvPolynomialPolynomial_3 h (axImpl a y hy))
@@ -59,7 +59,7 @@ theorem colLeSpan (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodul
       rw [map_add, map_add, map_smul, map_smul, e2, castInProof_3, castInProof_3, this]), ← addMemIsUnitNonsingInvIff _ _ (mvPolynomialPolynomial_3 h f), inv_mul_cancel, isUnitOneDiagonal, intermediateFieldEqTop_5]
   have SubmoduleEvalCondition : 3 ≤ R := le_trans (by omega) (show 65536 ≤ R from b)
   obtain ⟨ν, hν⟩ : ∃ ν : ℕ, ν = (B + q) * (m ^ 2 * (R ^ 5 * (1 + 2 * R ^ 7))) + R := ⟨_, rfl⟩
-  have hNeInProof_2 := (Nat.le_add_right _ R).trans hν.ge
+  have argumentInProof_195 := (Nat.le_add_right _ R).trans hν.ge
   have hLeAddLeftIdentity := (Nat.le_add_left R _).trans hν.ge
   have sp : ∀ (a : D.subMembership 1) x, (m : ℝ) • continuousLinearMapProj_2 r x ∈ Submodule.span ℝ (Set.range fun u => matrixInProof_33 (A a u)) := fun a x => by
     obtain ⟨c, e⟩ := vEqCardIdentity P (arithmeticAction a.1⁻¹ x)
@@ -77,7 +77,7 @@ theorem colLeSpan (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodul
         rw [show instValuationSubringMax D (arithmeticAction a y) (InvariantKernel.cardIdentity_2 (a.1.1 *ᵥ P.1ᵀ i)) = instValuationSubringMax D y (InvariantKernel.cardIdentity_2 (P.1ᵀ i)) by
           rw [cardIdentityCast]; exact PureShimura.InvariantKernel.A.Is.instValuationSubringMax (m := D.mem) (m' := D.mem) ⟨(idealIdentityIdentity a.1).1, idealIdentityIdentity_3 (auImpl a)⟩ y _, Rat.cast_natCast] at b2Impl
         refine ⟨b1Impl, b2Impl.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hP i) (sq_nonneg _)) (by positivity)).trans
-          (by exact_mod_cast hNeInProof_2)), ?_⟩
+          (by exact_mod_cast argumentInProof_195)), ?_⟩
         show _ * matrixInProof_33 (algebraMapEqSingle S _) * _ ∈ _
         rw [z.hR, mul_smul_comm, smul_mul_assoc, aevalIff_3 h fx f]
         exact sp a _
@@ -100,7 +100,7 @@ theorem colLeSpan (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodul
     fun a b e => key a b (funext fun o => Matrix.ext fun i j => congrFun e (.inl (o, i, j))) fun i j => congrFun e (.inr (i, j))
   refine ⟨cardGtSubmodule, T, t1.trans (SiegelOptimalBounds.up (j := 8) ?_), fun γ a => t2 γ (((canonicalHeights D 1).1 γ).2 ⟨a, fun i j => by simp⟩)⟩
   have n1 := smImpl.1
-  have m1 : m ≤ E 7 R := SiegelOptimalBounds.up (hm.trans (SiegelOptimalBounds.integralBoundEqMin b (Le.pow (.subInProof_2 submoduleInProof_70) (Le.add (.subInProof_2 n1) .ackBound))))
+  have m1 : m ≤ E 7 R := SiegelOptimalBounds.up (hm.trans (SiegelOptimalBounds.integralBoundEqMin b (Le.pow (.subInProof_2 submoduleInProof_70) (Le.add (.subInProof_2 n1) .of_le_65536))))
   have s1 : s ≤ E 7 R := SiegelOptimalBounds.up (hs.trans (SiegelOptimalBounds.integralBoundEqMin b (Le.mul (Le.add (.subInProof_2 matrixGeneralLinearGroup_2) (.subInProof_2 matrixGeneralLinearGroup_2)) (Le.add (.subInProof_2 matrixGeneralLinearGroup_2) (.subInProof_2 matrixGeneralLinearGroup_2)))))
   have a1 := SiegelOptimalBounds.cardLeMinpoly 7 n1
   have a2 := SiegelOptimalBounds.cardLeMinpoly 7 matrixGeneralLinearGroup_2
@@ -111,6 +111,6 @@ theorem colLeSpan (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodul
   refine SiegelOptimalBounds.polynomialIdentity_2 b ?_
   generalize E 7 R = X at m1 s1 a1 a2 a3 a4Impl ackBound_2 ⊢
   have ackBound_3 := le_refl X
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow
 
 end PureShimuraBounds.B.TransLeTransEqTheory

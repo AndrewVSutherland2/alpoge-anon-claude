@@ -10,7 +10,7 @@ variable {g : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas
 
 theorem valuationBoundEvalIff (uniformPoints_3 : SubringSpanBoundCondition) (aevalIff_3 : LieSubmonoidCondition) (aut : F.SubfieldCountableCondition) (sys : MatrixSubmoduleCondition_2) : SubringLieCondition_3 := by
-  rintro g M lv c₀ τ k 𝔥 N₀ v l a₁ O z π ⟨hτ, fd, valuationBoundEvalIff_3, rk⟩ n0 a p lp lt v1 hMapNatCastIff hAlgebraMapNeZero_2 hValuationLtOne_5 valuationBound evalIff_4 la
+  rintro g M lv c₀ τ k 𝔥 N₀ v l a₁ O z π ⟨hτ, fd, valuationBoundEvalIff_3, rk⟩ n0 a p lp lt v1 hMapNatCastIff argumentInProof_406 hValuationLtOne_5 valuationBound evalIff_4 la
   obtain ⟨𝒯, ⟨M0, d, -⟩, -⟩ := lv.2.1
   have : NumberField k := ⟨⟩
   have analyticAtInProof := lp.pos
@@ -21,16 +21,16 @@ theorem valuationBoundEvalIff (uniformPoints_3 : SubringSpanBoundCondition) (aev
   have polynomialMvPolynomial_3 := valuationEqOne_68 O (Dvd.intro_left M rfl) v1
   have v2 : O.valuation 2 = 1 := valuationEqOne_68 O (a := 2) ((Dvd.dvd.trans (by norm_num) d).mul_right l) v1
   obtain ⟨t, rfl⟩ := IsAlgClosed.exists_pow_nat_eq π analyticAtInProof
-  have t0 : t ≠ 0 := by rintro rfl; exact hAlgebraMapNeZero_2 (zero_pow analyticAtInProof.ne')
+  have t0 : t ≠ 0 := by rintro rfl; exact argumentInProof_406 (zero_pow analyticAtInProof.ne')
   have ta := (hPowIdentity_8.isAlgebraicInProof k hMapNatCastIff).of_pow analyticAtInProof
-  obtain ⟨q, q0, subIffIdeal⟩ := hPowIdentity_8.pNeValuation O (hPowIdentity_8.isAlgebraicInProof k hMapNatCastIff) hAlgebraMapNeZero_2 hValuationLtOne_5
+  obtain ⟨q, q0, subIffIdeal⟩ := hPowIdentity_8.pNeValuation O (hPowIdentity_8.isAlgebraicInProof k hMapNatCastIff) argumentInProof_406 hValuationLtOne_5
   rw [map_pow] at hValuationLtOne_5 valuationBound evalIff_4
   have wittVector_6 : O.valuation t < 1 := (pow_lt_one_iff_of_nonneg zero_le' analyticAtInProof.ne').1 hValuationLtOne_5
   obtain ⟨σ, fx, valuationLtOne_6, ne⟩ := hPowIdentity_8.existsMvPolynomialTotalDegree k (hPowIdentity_8.invMemNonunitsIff aut) O q0 subIffIdeal ta fun b hb e =>
     (pow_lt_self_of_lt_one₀ (zero_lt_iff.2 ((map_ne_zero _).2 t0)) wittVector_6 lp.one_lt).not_ge (e ▸ valuationBound b hb (e ▸ wittVector_6))
   have pr := isPrimitiveRoot analyticAtInProof
   obtain ⟨i, -, hi⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ t / t) (by
-    rw [div_pow, ← map_pow, fx _ hMapNatCastIff, div_self hAlgebraMapNeZero_2])
+    rw [div_pow, ← map_pow, fx _ hMapNatCastIff, div_self argumentInProof_406])
   have hi1 : ex (1 / l) ^ i ≠ 1 := fun e => ne ((div_eq_one_iff_eq t0).1 (hi ▸ e))
   obtain ⟨u, mk, isUnitComap, κ, hκ⟩ := uniformPoints_3 g M lv σ c₀ τ hτ τ hτ n0 (fx _ valuationBoundEvalIff_3) fun c => fx _ (rk c₀ c)
   have lieInProof_7 : 0 < 32 * l ^ 2 := by positivity

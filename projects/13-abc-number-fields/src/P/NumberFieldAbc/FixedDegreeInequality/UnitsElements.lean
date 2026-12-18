@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.FixedDegreeInequality.Chart
 import P.NumberFieldAbc.FixedDegreeInequality.Matrix2
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 
 noncomputable section
 namespace Arithmetic.FixedDegree

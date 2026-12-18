@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -147,7 +147,7 @@ theorem logHeightBound_74 {F : Type} [Field F] [NumberField F] (c : Fin 4 → F)
   have := logHeightLeFinrank_45 F
   linarith
 
-theorem sMemEval (hD : NormedAddCommGroupInnerProduct) {F : Type} [Field F] [NumberField F] {N : ℕ} (hN : 7 ≤ N)
+theorem sMemEval (hD : NondegeneratePowerSumHeightBound) {F : Type} [Field F] [NumberField F] {N : ℕ} (hN : 7 ≤ N)
     (hNDistinct : N ≠ 8) {c x : Fin 4 → F} (hc : ∀ i, c i ≠ 0) (a b e : Fin 4)
     (hcov : ∀ j, x j ≠ 0 → j = a ∨ j = b ∨ j = e) (ha : c a * x a ^ N ≠ 0)
     (hb : c b * x b ^ N ≠ 0) (he : c e * x e ^ N ≠ 0)
@@ -192,7 +192,7 @@ theorem sMemEval (hD : NormedAddCommGroupInnerProduct) {F : Type} [Field F] [Num
       rw [← Int.cast_abs]
       exact_mod_cast Int.one_le_abs (discr_ne_zero F)
     linarith [Real.log_nonneg this]
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hl2Impl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hd0Impl : (0 : ℝ) ≤ finrank ℚ F := Nat.cast_nonneg _
   have hK : (0 : ℝ) ≤ (ack 13 28 : ℕ) := Nat.cast_nonneg _
@@ -210,7 +210,7 @@ theorem sMemEval (hD : NormedAddCommGroupInnerProduct) {F : Type} [Field F] [Num
     nlinarith
   nlinarith
 
-theorem comapEqValuation (hD : NormedAddCommGroupInnerProduct) {F : Type} [Field F] [NumberField F] {N : ℕ} (hN : 7 ≤ N)
+theorem comapEqValuation (hD : NondegeneratePowerSumHeightBound) {F : Type} [Field F] [NumberField F] {N : ℕ} (hN : 7 ≤ N)
     (hNDistinct : N ≠ 8) {c x : Fin 4 → F} (hc : ∀ i, c i ≠ 0) (p q r : Fin 4)
     (hcov : ∀ j, x j ≠ 0 → j = p ∨ j = q ∨ j = r) (hp : c p * x p ^ N ≠ 0)
     (hq : c q * x q ^ N ≠ 0) (hr : c r * x r ^ N ≠ 0)

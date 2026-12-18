@@ -263,7 +263,7 @@ private lemma matrixIdentity_143 (τ : Matrix (Fin g) (Fin g) ℂ) :
   simp only [matrixInProof_70, matrixInProof_98, matrixInProof_79, e11, e12Impl, e21, e22]
   simp
 
-private lemma siegelIdentity (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
+private lemma exists_siegel_preimage_of_symplectic (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) :
     ∃ τ₀, SiegelImpl τ₀ ∧ matrixInProof_70 γ τ₀ = τ := by
@@ -310,7 +310,7 @@ private lemma strictMonoEqB {M : ℕ} (hM : 0 < M)
   exact Prod.ext_iff.mp h
 
 private lemma xMembership_36 (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
-    (hValuationIdentity_2 : MatrixSiegelCondition_6) (argumentInProof_16 : MatrixSiegelCondition_28) {c₀ : ℝ} (hc₀ : 0 < c₀)
+    (hValuationIdentity_2 : MatrixSiegelCondition_6) (argumentInProof_16 : ExistsLevelTwoThetaNeZero) {c₀ : ℝ} (hc₀ : 0 < c₀)
     {M : ℕ} (hM : 0 < M) (h2 : 2 ∣ M) {C δ : ℝ} (hδ : 0 < δ)
     (hB : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → MinCondition c₀ τ →
       (∃ c' : CharZeroDerivationRankGermData g M, δ ≤ ‖expInProof M τ c'‖) ∧
@@ -334,7 +334,7 @@ private lemma xMembership_36 (toBlocksInProof_3 : MatrixSymplecticGroupCondition
       (r k • fun c => expInProof_2 M (τ k) (z k) c)) atTop (𝓝 x))
     {T : Finset (CharZeroDerivationRankGermData g M)} (hT : BijOnCondition M T)
     (hEvalGtInl : eval (fun c => x (Sum.inl c)) (mvPolynomialInProof_24 T) ≠ 0) :
-    x ∈ matrixSiegel g M := by
+    x ∈ universalThetaCone g M := by
   set U := fun k => Sum.elim (s k • expInProof_4 M (τ k))
     (r k • fun c => expInProof_2 M (τ k) (z k) c) with hU
   choose σ A N hσ hA hN using fun k => hform k (τ k) (hτ k)
@@ -494,9 +494,9 @@ private lemma xMembership_36 (toBlocksInProof_3 : MatrixSymplecticGroupCondition
     simp only [Pi.smul_apply, smul_eq_mul, ← hOneBound_31]
     exact (tendsto_pi_nhds.mp hTendstoEqTendstoAtTop_2) (Sum.inr c)
   obtain ⟨b, hb⟩ := xIdentity_111 hTendstoGtAtTop_2 hx2 hPowEqPowPos_17
-  obtain ⟨τ₀, isSymmInProof_32, hSiegelIdentity_10⟩ := siegelIdentity toBlocksInProof_3 (hγ 0) tendstoAtTop_25
+  obtain ⟨τ₀, isSymmInProof_32, argumentInProof_354⟩ := exists_siegel_preimage_of_symplectic toBlocksInProof_3 (hγ 0) tendstoAtTop_25
   obtain ⟨σ₀, A₀, N₀, hValuationGt, hA₀, hN₀⟩ := hform 0 τ₀ isSymmInProof_32
-  rw [hSiegelIdentity_10] at hN₀
+  rw [argumentInProof_354] at hN₀
   have hMulEqMatrix_2 : A₀ *ᵥ (A₀⁻¹ *ᵥ ws) = ws := by
     rw [mulVec_mulVec, Matrix.mul_nonsing_inv _ hA₀, one_mulVec]
   refine ⟨τ₀, isSymmInProof_32, A₀⁻¹ *ᵥ ws, a * σ₀,

@@ -166,7 +166,7 @@ theorem partitionDual : ArithmeticCondition_359 := by
         hbf j l w hwUImpl, sc _ _ (hbf i l _ hTU), fun a => hA a l⟩) (hh j w hwUImpl)
       (sc _ _ (hh i _ hTU)) hdetImpl
 
-  have hA : UnivRelativeInequalityAtCondition (fun j => matrixInProof_45 (s j)) V T (fun k j w => χ k (matrixInProof_1009 (s j) w)) h coeffEqSign := by
+  have hA : ExactTopFormOnCompactAtlas (fun j => matrixInProof_45 (s j)) V T (fun k j w => χ k (matrixInProof_1009 (s j) w)) h coeffEqSign := by
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro i j
       refine ⟨(hch (s j)).isOpen.1, ?_, ?_⟩

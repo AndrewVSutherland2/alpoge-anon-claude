@@ -37,7 +37,7 @@ theorem ddImpl (h : D.IntegralIdentityLogCondition U y) : D.aevalEqPolynomial (D
   exact neg_mem (hasDerivAtGtAdd_3 w1Impl v1)))
 theorem evalDistinct (h : D.IntegralIdentityLogCondition U y) (hq : ∀ x, α * ad H.L ℚ x = ad D.L ℚ (α *ᵥ x) * α) (hr : ∀ x, matrixInProof_4 α * ad H.L ℝ x = ad D.L ℝ (matrixInProof_4 α *ᵥ x) * matrixInProof_4 α)
     (e : D.aevalEqPolynomial U = Submodule.map α.mulVecLin ⊤) (z : ad D.L ℝ (y - matrixInProof_4 α *ᵥ H.y₀) * matrixInProof_4 α = 0) :
-    submoduleInProof_31 H D α (y - matrixInProof_4 α *ᵥ H.y₀) ∧ existsSurjectiveMapRingHom D.L D.y₀ U = (matrixInProof_4 α *ᵥ · + (y - matrixInProof_4 α *ᵥ H.y₀)) '' H.X := by
+    submoduleInProof_31 H D α (y - matrixInProof_4 α *ᵥ H.y₀) ∧ domain D.L D.y₀ U = (matrixInProof_4 α *ᵥ · + (y - matrixInProof_4 α *ᵥ H.y₀)) '' H.X := by
   have x0 : H.y₀ ∈ H.X := mem_connectedComponentIn H.mem
   have powIdentity_6 : ∀ x, x ∈ submoduleInProof_2 (D.aevalEqPolynomial U) ↔ ∃ z, matrixInProof_4 α *ᵥ z = x := fun x => by
     rw [e, submoduleIdentity_3]; exact exists_congr fun z => and_iff_right yMemSubmodule
@@ -73,7 +73,7 @@ theorem natDegreeEqQ (addBound_3 : PureShimura.F.LieSubmoduleCondition) (sp : Mv
   have : mulIdentity (monoMvPolynomial g sd.1) m 0 := ⟨p1.ge.trans (φ.rank_le_height.trans sd.2.1.1)⟩
   have : CsImpl ℝ (monoMvPolynomial g sd.1) (φ.map (Int.cast : ℤ → ℝ)) 1 := ⟨fun j => algebraMapIff_2 (Int.castRingHom ℝ) (p2 j.1 j.2.1)⟩
   obtain ⟨y, ⟨y1Impl, y2⟩, hRLeY⟩ := (SiegelSetBounds.ncardBound (S := fun x => x ∈ D.X ∧ ∃ z, φ.map (Int.cast : ℤ → ℝ) *ᵥ z = x) (containsSpecialLinear_2 g sd.1 60)
-    (subgroupEquivEval (monoMvPolynomial g sd.1) _ 60) (mvPolynomialValuationSubring (monoMvPolynomial g sd.1) 60) ⟨y1Impl.1, (powIdentity_6 y).1 y1Impl.2⟩).1
+    (le_seq_of_le (monoMvPolynomial g sd.1) _ 60) (mvPolynomialValuationSubring (monoMvPolynomial g sd.1) 60) ⟨y1Impl.1, (powIdentity_6 y).1 y1Impl.2⟩).1
   have h : D.IntegralIdentityLogCondition U y := ⟨y1Impl, s, (powIdentity_6 y).2 y2⟩
   replace hRLeY : submoduleInProof_32 (F^[61] R) y := (submoduleIff_15.1 hRLeY).mono ((monotoneSubmoduleCompletion g _).trans (Function.iterate_succ_apply' F 60 R).ge)
   obtain ⟨H, φ, inj, hom, la, z⟩ := valueEqZero_126 addBound_3 sp (submoduleMembership_145 h) (ddImpl h)
@@ -98,7 +98,7 @@ theorem natDegreeEqQ (addBound_3 : PureShimura.F.LieSubmoduleCondition) (sp : Mv
   · rw [phiInProof_2, mulIdentity_4, ← mulVec_mulVec, ← Matrix.mul_assoc, show matrixInProof_4 β *ᵥ _ = _ from b4Impl]
     exact (congrArg (· * matrixInProof_4 β) z).trans (Matrix.zero_mul _)
 
-theorem submoduleEqArithmeticAction_2 {t : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ t) (h : submoduleInProof_31 H D α z) :
+theorem submoduleEqArithmeticAction_2 {t : memPts D.n} (a : IsAut D.L D.y₀ t) (h : submoduleInProof_31 H D α z) :
     submoduleInProof_31 H D (idealIdentity ℚ t * α) (arithmeticAction t z) ∧ ∀ x, matrixInProof_4 (idealIdentity ℚ t * α) *ᵥ x + arithmeticAction t z = arithmeticAction t (matrixInProof_4 α *ᵥ x + z) := by
   have e : matrixInProof_4 (idealIdentity ℚ t) = idealIdentity ℝ t := Matrix.ext fun _ _ => Rat.cast_intCast _
   have k : ∀ x, matrixInProof_4 (idealIdentity ℚ t * α) *ᵥ x + arithmeticAction t z = arithmeticAction t (matrixInProof_4 α *ᵥ x + z) := fun x => by
@@ -108,9 +108,9 @@ theorem submoduleEqArithmeticAction_2 {t : memPts D.n} (a : ArithmeticActionCond
   · rw [mulIdentity_4, e, ← Matrix.mul_assoc, show ad D.L ℝ (arithmeticAction t z) * idealIdentity ℝ t = _ from (idealIdentityIdentity_3 a z).symm, Matrix.mul_assoc, h.cenImpl.1, Matrix.mul_zero]
   · rw [show arithmeticAction t z = matrixInProof_4 (idealIdentity ℚ t) *ᵥ z from e ▸ rfl, matrixIdentity_24, matrixIdentity_24, mulVec_mulVec, ← idealIdentityIdentity_3 a, ← mulVec_mulVec, Top.U.subDepIff_2.1 h.cenImpl.2,
       mulVec_zero]
-variable (lv : PureShimura.F.CanonicalHeightsImpl) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition)
 include lv
-theorem isIntegralDistinct {M Γ} (M0 : 0 < M) (u : D.subMembership M ≤ Γ) (v : Γ ≤ D.subMembership 1) : DimCondition D.L D.y₀ Γ := let ⟨_, T, _, h⟩ := PureShimuraBounds.F.index (D := D) lv M0
+theorem isIntegralDistinct {M Γ} (M0 : 0 < M) (u : D.subMembership M ≤ Γ) (v : Γ ≤ D.subMembership 1) : Arithmetic D.L D.y₀ Γ := let ⟨_, T, _, h⟩ := PureShimuraBounds.F.index (D := D) lv M0
   ⟨fun _ g => mvPolynomialInProof_2.subgroupEquiv_2 lv (v g), T, T.finite_toSet, fun γ g => (h γ g).imp fun _ a => ⟨a.1, u a.2⟩⟩
 include isHomogeneousIdentity evalEqOne
 theorem aevalIdentity_5 (n1 : SiegelModularVarieties.F.submoduleMatrix) : IntermediateFieldGeneralType := fun D M Γ M0 u v S V W o l => by
@@ -134,11 +134,11 @@ theorem aevalNeEval (subringInProof_18 : CharZeroFamCondition_2) (psImpl : mvPol
   have injectiveIdentity : SubringCoeffCondition R (Submodule.span ℚ (zeroLocusGt '' B)) := Submodule.span_mono (Set.forall_mem_image.2 fun a h => ⟨Submodule.subset_span ⟨a, h, rfl⟩,
     fun i => AckLeAckLtAckRightTheory.subringInProof_14 (by exact_mod_cast b1Impl a h i) (ComplexityBounds.b2Impl sd.1)⟩)
   change D.Sub (Submodule.span ℚ (zeroLocusGt '' B)) at b2Impl
-  change S = fixedFieldMemIcc Γ (existsSurjectiveMapRingHom D.L D.y₀ (Submodule.span ℚ (zeroLocusGt '' B))) at e
+  change S = fixedFieldMemIcc Γ (domain D.L D.y₀ (Submodule.span ℚ (zeroLocusGt '' B))) at e
   generalize Submodule.span ℚ (zeroLocusGt '' B) = U at *
   subst e
   have b := containsSpecialLinear_2 g' sd.1
-  rcases (existsSurjectiveMapRingHom D.L D.y₀ U).eq_empty_or_nonempty with o | o
+  rcases (domain D.L D.y₀ U).eq_empty_or_nonempty with o | o
   · refine ⟨{1}, fun P p => p ▸ ⟨totalDegree_one.le.trans (Nat.zero_le _), fun m => ?_⟩, by simp [o, fixedFieldMemIcc]⟩
     classical
     rw [coeff_one]
@@ -152,7 +152,7 @@ theorem aevalNeEval (subringInProof_18 : CharZeroFamCondition_2) (psImpl : mvPol
   have spanIdentity_80 := submoduleMono (up g' R 0 2) sd
   have mulMemSubmodule_3 := submoduleMono (up g' R 1 2) h1
   have r1 := (nm.nm D M _ spanIdentity_80 l2Impl).r.trans (g.pairIdentity _)
-  have d : ElimCardValuationSubringCondition (A 30 (F^[3] R)) (MatrixCardCondition (fixedFieldMemIcc Γ (existsSurjectiveMapRingHom D.L D.y₀ U)) ((Y.C D).θ M) ((Y.C D).θ M)) := by
+  have d : ElimCardValuationSubringCondition (A 30 (F^[3] R)) (MatrixCardCondition (fixedFieldMemIcc Γ (domain D.L D.y₀ U)) ((Y.C D).θ M) ((Y.C D).θ M)) := by
     rintro _ _ _ q w ⟨_, ⟨γ, a, x, m, rfl⟩, s, s', s0, s1, rfl⟩
     obtain ⟨t, t1, t2, t3Impl⟩ := ((re D R sd).2.2 M l.1 l.2.2).2 γ (v a)
     obtain ⟨x, x1, rfl⟩ := h5.le m
@@ -176,7 +176,7 @@ theorem aevalNeEval (subringInProof_18 : CharZeroFamCondition_2) (psImpl : mvPol
     exact ⟨_, ⟨t, by simpa using mul_mem a (inv_mem (u t3Impl)), _, h5.ge ⟨x', x2Impl, rfl⟩, rfl⟩, j, c * j, j0Impl, mul_ne_zero c0 j0Impl,
       Prod.ext i (i'.trans (by rw [mul_smul]; exact congrArg _ i))⟩
   obtain ⟨T, t, e⟩ := c
-  refine ⟨{G | matrixInProof_9 (A 11 (A 30 (F^[3] R))) G ∧ ∀ y ∈ fixedFieldMemIcc Γ (existsSurjectiveMapRingHom D.L D.y₀ U), ∀ s : ℂ, s ≠ 0 → eval (s • (Y.C D).θ M y) G = 0},
+  refine ⟨{G | matrixInProof_9 (A 11 (A 30 (F^[3] R))) G ∧ ∀ y ∈ fixedFieldMemIcc Γ (domain D.L D.y₀ U), ∀ s : ℂ, s ≠ 0 → eval (s • (Y.C D).θ M y) G = 0},
     fun P p => AlgebraicNumbersMatrixIntermediate.matrixInProof_151 p.1 ?_, Set.Subset.antisymm (fun y a => ⟨(e.le a).1, fun P p => AlgebraicNumbersMatrixIntermediate.evalEqZero_33 (p.2 y a)⟩) fun y a => e.ge ⟨a.1, fun f o => ?_⟩⟩
   · rw [ValInvImpTheory.addIdentity_4]
     exact (powBoundInProof_5 g' (n := 5) (by omega) _).trans ((Function.iterate_add_apply F 5 3 R).ge.trans (up g' R 8 99))

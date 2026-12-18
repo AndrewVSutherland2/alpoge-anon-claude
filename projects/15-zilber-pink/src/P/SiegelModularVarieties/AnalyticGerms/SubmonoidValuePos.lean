@@ -18,7 +18,7 @@ theorem submonoidValuePos (casesOnInProof_4 : SubmoduleSubmoduleExtCondition) (p
   have al := MaxSynthPendingDepthDifferentiableTheory.A.subsetAppendLeftSubsetAppendRight
   obtain ⟨F, f1, f2⟩ := mvPolynomialEqZero_16 𝒢
   obtain ⟨c, k1Impl, k2Impl⟩ := mvPolynomialIffMatrix (g := g)
-  obtain ⟨X, x1, x2Impl, powBoundInProof_2, powBoundInProof_8, valuePos_6⟩ := ackBound al δ e (tailIdentity _ _ ▸ hb)
+  obtain ⟨X, x1, x2Impl, powBoundInProof_2, powBoundInProof_8, valuePos_6⟩ := exists_iteratedTower_witness al δ e (tailIdentity _ _ ▸ hb)
   have subIsSymm : ∀ t, sym (isTranscendenceBasisEqTrdeg (τ t)) = τ t := fun t => symIdentity_2 (ofNatCond_2 t).1.1
   have hs : ∀ t, isTranscendenceBasisEqTrdeg (τ t) ∈ submoduleInProof_11 g := fun t => show sym _ ∈ pNeEval g from (subIsSymm t).symm ▸ (ofNatCond_2 t).1
   have cd : Fintype.card (countInProof_3 g) = 16 * g ^ 4 := by simp; ring

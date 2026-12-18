@@ -50,7 +50,7 @@ theorem completionIdentityGoodReduction : SubmoduleConditionCondition_3 := by
     rw [Nat.cast_natAbs] at c
     rw [← hM, ← Int.cast_abs]
     exact c
-  have differentiableOnEqExp : 0 ≤ Real.log ((H : ℝ) + 1) :=
+  have argumentInProof_397 : 0 ≤ Real.log ((H : ℝ) + 1) :=
       Real.log_nonneg (by linarith [(Nat.cast_nonneg H : (0 : ℝ) ≤ H)])
   have e1 := habs s.1 (le_max_left _ _)
   have e2 := habs s.2 (le_max_right _ _)

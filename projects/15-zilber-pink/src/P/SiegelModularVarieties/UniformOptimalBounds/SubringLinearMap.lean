@@ -93,7 +93,7 @@ private theorem inrBoundIff (hL2 : TendstoFilterCondition) {M : ℕ} {𝒯 : Fin
 open SiegelOptimalBounds SiegelOptimalBounds.U in
 theorem subIdentity_179 (x : SiegelOptimalBounds.subgroupRingAut) (valuationSubringMembership : SubmoduleCondition_9) (polynomialMvPolynomial : MatrixPosSemidefCondition) (leSupLeftLeRflMem : ClosedSubgroupCondition) (nm : SubgroupFiniteIndexCondition) (int : MvPolynomialTopCondition) {M M' : ℕ} (l : subringInProof g M)
     (l' : subringInProof g M') (d : M ∣ M') {W V' : Set (Pt g)} (hW : Sub M W) (hV : ClosedImpl (univSubgroup M') V' ∨ V' = W)
-    (h : W ⊆ fixedFieldMemIcc (adjoinLeSubmodule g M) V') : ∃ W', Sub M' W' ∧ W' ⊆ V' ∧ fixedFieldMemIcc (adjoinLeSubmodule g M) W' = W ∧ zilberPinkConjectureEqToL M' W' = zilberPinkConjectureEqToL M W ∧
+    (h : W ⊆ fixedFieldMemIcc (adjoinLeSubmodule g M) V') : ∃ W', Sub M' W' ∧ W' ⊆ V' ∧ fixedFieldMemIcc (adjoinLeSubmodule g M) W' = W ∧ algDim M' W' = algDim M W ∧
       differentiableOnGtEval M' W' = differentiableOnGtEval M W := by
   obtain ⟨a1, -, -, -, -, a2, -⟩ := x.submoduleMatrix_17 g M _ l.1
   obtain ⟨b1Impl, -, b2Impl, -, b3Impl, b4Impl, -⟩ := x.submoduleMatrix_17 g M' _ l'.1

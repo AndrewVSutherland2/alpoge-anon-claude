@@ -245,7 +245,7 @@ theorem IsStrictPullbackBlowupSeq.sizeBound {g : W ⟶ Y} [AlgebraicGeometry.Fla
     (he : t₁.IsomorphicImpl_2 t₂) : s₁.IsomorphicImpl_2 s₂ := by
   obtain ⟨hEraseIdxEqSub_2, σ₁, hIsoZero_2, hIsoZero_4, hIsoZero_3⟩ := h₁
   obtain ⟨hEraseIdxEqSub, σ₂, hIsoZero, hIsoZero_5, hIsoZero_6⟩ := h₂
-  obtain ⟨hlent, φ, hConstantCoeffEqZero, hHlent, hφc⟩ := he
+  obtain ⟨hlent, φ, argumentInProof_407, hHlent, hφc⟩ := he
   have hfsImpl := flat_and_surjective_of_isPullback_blowupMorphism g t₁ s₁ t₁.length σ₁ hIsoZero_2 hIsoZero_4
   have hd : BlowupDescentData g t₁ t₂ s₁ s₂ t₁.length σ₁
       (fun i hi => σ₂ i (le_of_le_of_eq hi hlent)) φ := by
@@ -254,7 +254,7 @@ theorem IsStrictPullbackBlowupSeq.sizeBound {g : W ⟶ Y} [AlgebraicGeometry.Fla
       hIsoZero_3, fun i hi => hIsoZero_6 i (by omega),
       fun i hi => (hfsImpl i hi).1, hIsoZero_4, fun i hi => hIsoZero_5 i (by omega),
       hIsoZero_2, hIsoZero, fun i hi => (hfsImpl i hi).2,
-      fun i hi => t₁.isBlowupAlongIdealSheaf_blowupMorphism i hi, hφc, hConstantCoeffEqZero, hHlent⟩
+      fun i hi => t₁.isBlowupAlongIdealSheaf_blowupMorphism i hi, hφc, argumentInProof_407, hHlent⟩
   obtain ⟨e, h0, hsqe, hc⟩ := exists_compatible_isos_of_le hd t₁.length (Nat.le_refl _)
   refine ⟨by omega, fun i hi => e i (by omega), h0, ?_, ?_⟩
   · intro i hi

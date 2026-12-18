@@ -75,7 +75,7 @@ private lemma isClosedRange_4 : IsClosed (Set.range modularFormDiscriminant) := 
   have hπ : 1 ≤ 2 * π := by linarith [pi_gt_three]
   have him_le : ∀ n, (σ n).im ≤ C := fun n => by
     have h := (abs_le.1 (piPosPiLeFour (σ n) (hg n))).1
-    have differentiableOnEqExp : log⁺ ‖modularFormDiscriminant (σ n)‖ ≤ log⁺ B := by
+    have argumentInProof_397 : log⁺ ‖modularFormDiscriminant (σ n)‖ ≤ log⁺ B := by
       rw [hOneLeAlgebraMap]
       exact posLog_le_posLog (by linarith [norm_nonneg (x n)]) (hxB n)
     have hpos := (σ n).im_pos

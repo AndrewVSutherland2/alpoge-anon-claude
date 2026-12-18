@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.GaloisActionOnPoints.RelativeInequalityAt
+import P.PureShimuraVarieties.GaloisActionOnPoints.ConjugatesJetsAt
 
 set_option autoImplicit false
 noncomputable section

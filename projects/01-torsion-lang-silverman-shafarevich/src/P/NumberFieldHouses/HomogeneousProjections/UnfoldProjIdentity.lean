@@ -46,59 +46,59 @@ theorem addIdentity_880 (g u v : B) (j : ℕ) : inlGtInr matrixMulVec g (u + v) 
       ring
   exact (key j).1
 
-theorem projIdentity_17 (p : ℕ) (g finsuppStrictBound : B) {c : B} (hc : matrixMulVec c = 0) (u : B) :
-    proj p matrixMulVec g finsuppStrictBound (c * u) = c * proj p matrixMulVec g finsuppStrictBound u := by
+theorem projIdentity_17 (p : ℕ) (g argumentInProof_399 : B) {c : B} (hc : matrixMulVec c = 0) (u : B) :
+    proj p matrixMulVec g argumentInProof_399 (c * u) = c * proj p matrixMulVec g argumentInProof_399 u := by
   simp only [proj, mulIdentity_920 matrixMulVec hc, mul_add, Finset.mul_sum]
   congr 1
   · ring
   · exact Finset.sum_congr rfl fun j _ => by ring
 
-theorem projIdentity_19 (p : ℕ) (g finsuppStrictBound u v : B) :
-    proj p matrixMulVec g finsuppStrictBound (u + v) = proj p matrixMulVec g finsuppStrictBound u + proj p matrixMulVec g finsuppStrictBound v := by
+theorem projIdentity_19 (p : ℕ) (g argumentInProof_399 u v : B) :
+    proj p matrixMulVec g argumentInProof_399 (u + v) = proj p matrixMulVec g argumentInProof_399 u + proj p matrixMulVec g argumentInProof_399 v := by
   simp only [proj, addIdentity_880, mul_add, Finset.sum_add_distrib]
   ring
 
-theorem projMemIdeal_3 (p : ℕ) (g finsuppStrictBound u : B) :
-    proj p matrixMulVec g finsuppStrictBound u - g ^ (2 * p) * u ∈ Ideal.span {finsuppStrictBound} := by
+theorem projMemIdeal_3 (p : ℕ) (g argumentInProof_399 u : B) :
+    proj p matrixMulVec g argumentInProof_399 u - g ^ (2 * p) * u ∈ Ideal.span {argumentInProof_399} := by
   rw [proj, add_sub_cancel_left]
   refine Ideal.sum_mem _ fun j hj => Ideal.mem_span_singleton.mpr ?_
   have hj1 : j ≠ 0 := by have := (Finset.mem_Ico.mp hj).1; omega
   exact (((dvd_pow (dvd_neg.mpr dvd_rfl) hj1).mul_right _).mul_right _).mul_right _
 
-theorem idealMembership_12 {finsuppStrictBound x : B} (n : ℕ) (hx : x ∈ Ideal.span {finsuppStrictBound ^ n}) :
-    matrixMulVec x ∈ Ideal.span {finsuppStrictBound ^ (n - 1)} := by
+theorem idealMembership_12 {argumentInProof_399 x : B} (n : ℕ) (hx : x ∈ Ideal.span {argumentInProof_399 ^ n}) :
+    matrixMulVec x ∈ Ideal.span {argumentInProof_399 ^ (n - 1)} := by
   obtain ⟨z, rfl⟩ := Ideal.mem_span_singleton'.mp hx
   rw [mulEqAdd_58, Derivation.leibniz_pow]
   refine Ideal.add_mem _ (Ideal.mul_mem_left _ _ ?_) (Ideal.mul_mem_right _ _ ?_)
   · rw [smul_eq_mul, nsmul_eq_mul]
-    exact Ideal.mem_span_singleton.mpr ⟨(n : B) * matrixMulVec finsuppStrictBound, by ring⟩
-  · exact Ideal.mem_span_singleton.mpr (pow_dvd_pow finsuppStrictBound (Nat.sub_le n 1))
+    exact Ideal.mem_span_singleton.mpr ⟨(n : B) * matrixMulVec argumentInProof_399, by ring⟩
+  · exact Ideal.mem_span_singleton.mpr (pow_dvd_pow argumentInProof_399 (Nat.sub_le n 1))
 
-theorem mulEqAdd_129 (g finsuppStrictBound E : B) (hw0 : matrixMulVec finsuppStrictBound = g) :
-    inlGtInr matrixMulVec g (finsuppStrictBound * E) 1 = finsuppStrictBound * inlGtInr matrixMulVec g E 1 + g * E := by
+theorem mulEqAdd_129 (g argumentInProof_399 E : B) (hw0 : matrixMulVec argumentInProof_399 = g) :
+    inlGtInr matrixMulVec g (argumentInProof_399 * E) 1 = argumentInProof_399 * inlGtInr matrixMulVec g E 1 + g * E := by
   rw [projEqInProof_3, projEqInProof_3, mulEqAdd_58, hw0]
   ring
 
-theorem addIdentity_664 (g finsuppStrictBound E : B) (hw0 : matrixMulVec finsuppStrictBound = g) (i : ℕ) :
-    inlGtInr matrixMulVec g (finsuppStrictBound * E) (i + 2) =
-      finsuppStrictBound * inlGtInr matrixMulVec g E (i + 2) + ((i + 2 : ℕ) : B) * (g * g) * inlGtInr matrixMulVec g E (i + 1) := by
+theorem addIdentity_664 (g argumentInProof_399 E : B) (hw0 : matrixMulVec argumentInProof_399 = g) (i : ℕ) :
+    inlGtInr matrixMulVec g (argumentInProof_399 * E) (i + 2) =
+      argumentInProof_399 * inlGtInr matrixMulVec g E (i + 2) + ((i + 2 : ℕ) : B) * (g * g) * inlGtInr matrixMulVec g E (i + 1) := by
   induction i with
   | zero =>
-    rw [addIdentity_959 matrixMulVec g (finsuppStrictBound * E) 0, addIdentity_959 matrixMulVec g E 0]
-    simp only [zero_add, mulEqAdd_129 matrixMulVec g finsuppStrictBound E hw0, projEqInProof_3, map_add, mulEqAdd_58, hw0]
+    rw [addIdentity_959 matrixMulVec g (argumentInProof_399 * E) 0, addIdentity_959 matrixMulVec g E 0]
+    simp only [zero_add, mulEqAdd_129 matrixMulVec g argumentInProof_399 E hw0, projEqInProof_3, map_add, mulEqAdd_58, hw0]
     push_cast
     ring
   | succ i ih =>
     have hY := addIdentity_959 matrixMulVec g E i
-    rw [addIdentity_959 matrixMulVec g (finsuppStrictBound * E) (i + 1), addIdentity_959 matrixMulVec g E (i + 1), show i + 1 + 1 = i + 2 from rfl, ih]
+    rw [addIdentity_959 matrixMulVec g (argumentInProof_399 * E) (i + 1), addIdentity_959 matrixMulVec g E (i + 1), show i + 1 + 1 = i + 2 from rfl, ih]
     simp only [map_add, mulEqAdd_58, hw0, Derivation.map_natCast]
     push_cast at hY ⊢
     linear_combination (-((i : B) + 2) * (g * g)) * hY
 
-theorem mulMemIdeal_10 (p : ℕ) (g finsuppStrictBound w1Impl E : B) (hw1 : matrixMulVec w1Impl = -(finsuppStrictBound ^ (p - 1) * g)) (j : ℕ) :
-    inlGtInr matrixMulVec g (w1Impl * E) j - w1Impl * inlGtInr matrixMulVec g E j ∈ Ideal.span {finsuppStrictBound ^ (p - j)} := by
-  have key : ∀ j, (inlGtInr matrixMulVec g (w1Impl * E) j - w1Impl * inlGtInr matrixMulVec g E j ∈ Ideal.span {finsuppStrictBound ^ (p - j)}) ∧
-      (inlGtInr matrixMulVec g (w1Impl * E) (j + 1) - w1Impl * inlGtInr matrixMulVec g E (j + 1) ∈ Ideal.span {finsuppStrictBound ^ (p - (j + 1))}) := by
+theorem mulMemIdeal_10 (p : ℕ) (g argumentInProof_399 w1Impl E : B) (hw1 : matrixMulVec w1Impl = -(argumentInProof_399 ^ (p - 1) * g)) (j : ℕ) :
+    inlGtInr matrixMulVec g (w1Impl * E) j - w1Impl * inlGtInr matrixMulVec g E j ∈ Ideal.span {argumentInProof_399 ^ (p - j)} := by
+  have key : ∀ j, (inlGtInr matrixMulVec g (w1Impl * E) j - w1Impl * inlGtInr matrixMulVec g E j ∈ Ideal.span {argumentInProof_399 ^ (p - j)}) ∧
+      (inlGtInr matrixMulVec g (w1Impl * E) (j + 1) - w1Impl * inlGtInr matrixMulVec g E (j + 1) ∈ Ideal.span {argumentInProof_399 ^ (p - (j + 1))}) := by
     intro j
     induction j with
     | zero =>
@@ -122,31 +122,31 @@ theorem mulMemIdeal_10 (p : ℕ) (g finsuppStrictBound w1Impl E : B) (hw1 : matr
       refine Ideal.sub_mem _ (Ideal.add_mem _ (Ideal.mul_mem_left _ _ hD)
         (Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _ ?_)))
         (Ideal.mul_mem_left _ _
-          (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow finsuppStrictBound (by omega)) ih.2))
+          (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow argumentInProof_399 (by omega)) ih.2))
       rw [hw1]
-      exact neg_mem (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton.mpr (pow_dvd_pow finsuppStrictBound (by omega))))
+      exact neg_mem (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton.mpr (pow_dvd_pow argumentInProof_399 (by omega))))
   exact (key j).1
 
-theorem icoEqAlgebraMap_2 (p : ℕ) [CharP K p] (g finsuppStrictBound v E : B) (hw0 : matrixMulVec finsuppStrictBound = g)
-    (hvImpl : v = -finsuppStrictBound) (n : ℕ) (hn : n + 2 ≤ p) :
-    g ^ (2 * p) * (finsuppStrictBound * E) + ∑ j ∈ Finset.Ico 1 (n + 2),
-        v ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * inlGtInr matrixMulVec g (finsuppStrictBound * E) j =
-      v ^ (n + 1) * finsuppStrictBound * algebraMap K B (((n + 1).factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * (n + 1)) *
+theorem icoEqAlgebraMap_2 (p : ℕ) [CharP K p] (g argumentInProof_399 v E : B) (hw0 : matrixMulVec argumentInProof_399 = g)
+    (hvImpl : v = -argumentInProof_399) (n : ℕ) (hn : n + 2 ≤ p) :
+    g ^ (2 * p) * (argumentInProof_399 * E) + ∑ j ∈ Finset.Ico 1 (n + 2),
+        v ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * inlGtInr matrixMulVec g (argumentInProof_399 * E) j =
+      v ^ (n + 1) * argumentInProof_399 * algebraMap K B (((n + 1).factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * (n + 1)) *
         inlGtInr matrixMulVec g E (n + 1) := by
   induction n with
   | zero =>
     simp only [zero_add]
-    rw [show Finset.Ico 1 2 = {1} by decide, Finset.sum_singleton, mulEqAdd_129 matrixMulVec g finsuppStrictBound E hw0]
+    rw [show Finset.Ico 1 2 = {1} by decide, Finset.sum_singleton, mulEqAdd_129 matrixMulVec g argumentInProof_399 E hw0]
     have hA : algebraMap K B (((Nat.factorial 1 : ℕ) : K)⁻¹) = 1 := by simp
     have hg : g ^ (2 * p) = g ^ (2 * p + 1 - 2 * 1) * g := by
       rw [← pow_succ]
       congr 1
       omega
-    linear_combination (finsuppStrictBound * E) * hg + (v * g ^ (2 * p + 1 - 2 * 1) * g * E) * hA +
+    linear_combination (argumentInProof_399 * E) * hg + (v * g ^ (2 * p + 1 - 2 * 1) * g * E) * hA +
       (g ^ (2 * p + 1 - 2 * 1) * g * E) * hvImpl
   | succ n ih =>
     rw [show n + 1 + 2 = n + 2 + 1 by omega, Finset.sum_Ico_succ_top (by omega : 1 ≤ n + 2), ← add_assoc,
-      ih (by omega), show n + 1 + 1 = n + 2 from rfl, addIdentity_664 matrixMulVec g finsuppStrictBound E hw0 n]
+      ih (by omega), show n + 1 + 1 = n + 2 from rfl, addIdentity_664 matrixMulVec g argumentInProof_399 E hw0 n]
     have hn2 : ((n + 2 : ℕ) : K) ≠ 0 := by
       rw [Ne, CharP.cast_eq_zero_iff K p]
       intro hd
@@ -167,40 +167,40 @@ theorem icoEqAlgebraMap_2 (p : ℕ) [CharP K p] (g finsuppStrictBound v E : B) (
       (v ^ (n + 1) * algebraMap K B (((n + 1).factorial : K)⁻¹) * inlGtInr matrixMulVec g E (n + 1) *
         g ^ (2 * p + 1 - 2 * (n + 1))) * hvImpl
 
-theorem projMemIdeal (p : ℕ) [hp : Fact p.Prime] [CharP K p] (g finsuppStrictBound E : B) (hw0 : matrixMulVec finsuppStrictBound = g) :
-    proj p matrixMulVec g finsuppStrictBound (finsuppStrictBound * E) ∈ Ideal.span {finsuppStrictBound ^ p} := by
+theorem projMemIdeal (p : ℕ) [hp : Fact p.Prime] [CharP K p] (g argumentInProof_399 E : B) (hw0 : matrixMulVec argumentInProof_399 = g) :
+    proj p matrixMulVec g argumentInProof_399 (argumentInProof_399 * E) ∈ Ideal.span {argumentInProof_399 ^ p} := by
   have h2 := hp.out.two_le
-  have key := icoEqAlgebraMap_2 matrixMulVec p g finsuppStrictBound (-finsuppStrictBound) E hw0 rfl (p - 2) (by omega)
+  have key := icoEqAlgebraMap_2 matrixMulVec p g argumentInProof_399 (-argumentInProof_399) E hw0 rfl (p - 2) (by omega)
   rw [show p - 2 + 2 = p by omega] at key
   rw [proj, key, neg_pow]
   refine Ideal.mem_span_singleton.mpr ⟨(-1) ^ (p - 2 + 1) * algebraMap K B (((p - 2 + 1).factorial : K)⁻¹) *
     g ^ (2 * p + 1 - 2 * (p - 2 + 1)) * inlGtInr matrixMulVec g E (p - 2 + 1), ?_⟩
-  have hw : finsuppStrictBound ^ p = finsuppStrictBound ^ (p - 2 + 1) * finsuppStrictBound := by
+  have hw : argumentInProof_399 ^ p = argumentInProof_399 ^ (p - 2 + 1) * argumentInProof_399 := by
     rw [← pow_succ]
     congr 1
     omega
   rw [hw]
   ring
 
-theorem projMemIdeal_2 (p : ℕ) (g finsuppStrictBound w1Impl E : B) (hw1 : matrixMulVec w1Impl = -(finsuppStrictBound ^ (p - 1) * g)) :
-    proj p matrixMulVec g finsuppStrictBound (w1Impl * E) ∈ Ideal.span {finsuppStrictBound ^ p, w1Impl} := by
-  have h1 : w1Impl ∈ Ideal.span ({finsuppStrictBound ^ p, w1Impl} : Set B) := Ideal.subset_span (by simp)
-  have h0 : finsuppStrictBound ^ p ∈ Ideal.span ({finsuppStrictBound ^ p, w1Impl} : Set B) := Ideal.subset_span (by simp)
+theorem projMemIdeal_2 (p : ℕ) (g argumentInProof_399 w1Impl E : B) (hw1 : matrixMulVec w1Impl = -(argumentInProof_399 ^ (p - 1) * g)) :
+    proj p matrixMulVec g argumentInProof_399 (w1Impl * E) ∈ Ideal.span {argumentInProof_399 ^ p, w1Impl} := by
+  have h1 : w1Impl ∈ Ideal.span ({argumentInProof_399 ^ p, w1Impl} : Set B) := Ideal.subset_span (by simp)
+  have h0 : argumentInProof_399 ^ p ∈ Ideal.span ({argumentInProof_399 ^ p, w1Impl} : Set B) := Ideal.subset_span (by simp)
   rw [proj]
   refine Ideal.add_mem _ ?_ (Ideal.sum_mem _ fun j hj => ?_)
   · rw [mul_comm w1Impl E, ← mul_assoc]
     exact Ideal.mul_mem_left _ _ h1
   · have hjpImpl : j ≤ p := (Finset.mem_Ico.mp hj).2.le
-    obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.mp (mulMemIdeal_10 matrixMulVec p g finsuppStrictBound w1Impl E hw1 j)
-    have hX : inlGtInr matrixMulVec g (w1Impl * E) j = inlGtInr matrixMulVec g E j * w1Impl + z * finsuppStrictBound ^ (p - j) := by
+    obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.mp (mulMemIdeal_10 matrixMulVec p g argumentInProof_399 w1Impl E hw1 j)
+    have hX : inlGtInr matrixMulVec g (w1Impl * E) j = inlGtInr matrixMulVec g E j * w1Impl + z * argumentInProof_399 ^ (p - j) := by
       rw [hz]
       ring
-    have hpowImpl : finsuppStrictBound ^ p = finsuppStrictBound ^ j * finsuppStrictBound ^ (p - j) := by rw [← pow_add, Nat.add_sub_cancel' hjpImpl]
+    have hpowImpl : argumentInProof_399 ^ p = argumentInProof_399 ^ j * argumentInProof_399 ^ (p - j) := by rw [← pow_add, Nat.add_sub_cancel' hjpImpl]
     rw [hX, neg_pow]
-    have hsplit : (-1) ^ j * finsuppStrictBound ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) *
-        (inlGtInr matrixMulVec g E j * w1Impl + z * finsuppStrictBound ^ (p - j)) =
-        ((-1) ^ j * finsuppStrictBound ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * inlGtInr matrixMulVec g E j) * w1Impl +
-        ((-1) ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * z) * finsuppStrictBound ^ p := by
+    have hsplit : (-1) ^ j * argumentInProof_399 ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) *
+        (inlGtInr matrixMulVec g E j * w1Impl + z * argumentInProof_399 ^ (p - j)) =
+        ((-1) ^ j * argumentInProof_399 ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * inlGtInr matrixMulVec g E j) * w1Impl +
+        ((-1) ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * z) * argumentInProof_399 ^ p := by
       rw [hpowImpl]
       ring
     rw [hsplit]
@@ -210,10 +210,10 @@ end PrimeCharPCondition_133
 
 theorem unfoldProjIdentity : PrimeCharPCondition_133 := by
   unfold PrimeCharPCondition_133
-  intro p _ K _ _ B _ _ _ matrixMulVec g finsuppStrictBound w1Impl _ hw0 hw1
-  refine ⟨fun c u hc => PrimeCharPCondition_133.projIdentity_17 matrixMulVec p g finsuppStrictBound hc u, fun u v => PrimeCharPCondition_133.projIdentity_19 matrixMulVec p g finsuppStrictBound u v,
-    fun u => PrimeCharPCondition_133.projMemIdeal_3 matrixMulVec p g finsuppStrictBound u, fun E => ⟨?_, PrimeCharPCondition_133.projMemIdeal_2 matrixMulVec p g finsuppStrictBound w1Impl E hw1⟩⟩
+  intro p _ K _ _ B _ _ _ matrixMulVec g argumentInProof_399 w1Impl _ hw0 hw1
+  refine ⟨fun c u hc => PrimeCharPCondition_133.projIdentity_17 matrixMulVec p g argumentInProof_399 hc u, fun u v => PrimeCharPCondition_133.projIdentity_19 matrixMulVec p g argumentInProof_399 u v,
+    fun u => PrimeCharPCondition_133.projMemIdeal_3 matrixMulVec p g argumentInProof_399 u, fun E => ⟨?_, PrimeCharPCondition_133.projMemIdeal_2 matrixMulVec p g argumentInProof_399 w1Impl E hw1⟩⟩
   exact Ideal.span_mono (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))
-    (PrimeCharPCondition_133.projMemIdeal matrixMulVec p g finsuppStrictBound E hw0)
+    (PrimeCharPCondition_133.projMemIdeal matrixMulVec p g argumentInProof_399 E hw0)
 
 end Arithmetic.D

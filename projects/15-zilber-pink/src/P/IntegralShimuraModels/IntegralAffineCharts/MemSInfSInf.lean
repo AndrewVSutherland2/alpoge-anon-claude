@@ -200,7 +200,7 @@ theorem chartImpl (tendstoGtCompletion : AddSubmonoidProjCondition) (sat : IsAlg
     IsDomain a.R ∧ CharZero a.R ∧ (∀ (b : 𝓞 K) (u : W.S δ.j), u.1 = W.κ b → v.V.valuation (b : K) = 1 → IsUnit (ι (δ.φ u))) ∧
     ∃ q : ℕ, q.Coprime p ∧ ∀ n (ζ : v.V), n ≠ 0 → q ∣ n → IsPrimitiveRoot ζ n → ∀ x : a.R →+* v.V, (∀ o : submoduleInProof a n ζ, x o.1.1 = ζ ^ o.1.2) →
       ∀ (b : δ.S) (c : AlgebraicNumbersImpl), b.1 = algebraMap _ _ c → (x (ι (δ.lam b)) : ℂ) = c := by
-  obtain ⟨-, zilberPinkConjectureEqToL, bjImpl, ⟨f, etaleLam, -⟩, -⟩ := (tendstoGtCompletion p _ R _ P.pr.1 δ.grImpl).2 a.R ι h.cp
+  obtain ⟨-, argumentInProof_167, bjImpl, ⟨f, etaleLam, -⟩, -⟩ := (tendstoGtCompletion p _ R _ P.pr.1 δ.grImpl).2 a.R ι h.cp
   have := δ.grImpl.2.2
   have := (RingEquiv.ofBijective _ bjImpl).symm.toMulEquiv.isDomain _
   have mulBoundInProof := (sat D C s K W _ H N A p v P L R δ a ι h).1
@@ -208,7 +208,7 @@ theorem chartImpl (tendstoGtCompletion : AddSubmonoidProjCondition) (sat : IsAlg
   have zeroLocusGt := (comapIffValuation_3 v x₀).charZero
   have ev : ∀ {x y E}, a.subringInProof_3 x y E → ∀ b : δ.S, W.subringInProof_10 y b (x (ι (δ.lam b))) := fun o => ((h.on _ _ _).1 o).1
   obtain ⟨q, isAdicCompleteIdeal, t⟩ := fullEqSingle (A := v.V) h.cp.2.1 (.of_finitePresentation (RingHom.Etale.iff_flat_and_formallyUnramified.1 etaleLam).2.2)
-  refine ⟨zilberPinkConjectureEqToL, zeroLocusGt, fun b u e w => ?_, q, isAdicCompleteIdeal, fun n ζ n0 ⟨m, e⟩ pr x k b c u => ?_⟩
+  refine ⟨argumentInProof_167, zeroLocusGt, fun b u e w => ?_, q, isAdicCompleteIdeal, fun n ζ n0 ⟨m, e⟩ pr x k b c u => ?_⟩
   · obtain ⟨n, g⟩ := P.pr.2.2.2 _ (b : K).2 ((v.V.valuation_le_one_iff _).1 w.le)
     refine isUnitInProof_61 (n := n) h.cp.2.1 (fun ⟨m, e⟩ => (valuationLtOne_164 ?_).ne w) (by_contra fun c => ?_)
     · convert add_mem g (intCast_mem _ m) using 1

@@ -96,19 +96,19 @@ private theorem arithmeticOne {σ : Type} {e e' : ℕ} {r r' : ℝ} {t : σ → 
   obtain ⟨H, h0, hd, hc, hz⟩ := h
   exact ⟨H, h0, hd.trans he, fun α => (hc α).trans hr, hz⟩
 
-private theorem prodIdentityEqIsHomogeneous {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) :
+private theorem prodIdentityEqIsHomogeneous {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) :
     x ≤ G^[j] b :=
   hx.trans ((iterateSuccPos G hG).2.2.2.1 i j b b hij le_rfl)
 
-private theorem addLeMax_8 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private theorem addLeMax_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b :=
   ((iterateSuccPos G hG).2.2.2.2.1 i b x y hx hy).1
 
-private theorem mulLeMax_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private theorem mulLeMax_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x * y ≤ G^[i + 1] b :=
   ((iterateSuccPos G hG).2.2.2.2.1 i b x y hx hy).2.1
 
-private theorem powLeMax_14 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private theorem powLeMax_14 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x ^ y ≤ G^[i + 1] b :=
   ((iterateSuccPos G hG).2.2.2.2.1 i b x y hx hy).2.2.1
 
@@ -159,7 +159,7 @@ private theorem addBound_705 {a S M J p g₂ γ : ℝ} (ha : 0 ≤ a) (hp1 : 1 �
 theorem valuationConditionHsize : LiftHeightTransferCondition_4 := by
   intro hclosedInProof_2 hDE hRMembership logHeightInProof_11 G G' hL hS hV hC hRP hAevalNeZero_5 X b g t D J τ algebraMapInProof_156 hind cidxInProof_2 hD hτ
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hAlgebraMapIdentity_8 := iterateSuccPos G hG
   obtain ⟨hsize, hLogIdentity_43, g', hg', toNatInProof_17, hswapInProof⟩ := id algebraMapInProof_156
   have hJ0Impl : (0 : ℝ) ≤ J := le_trans (Nat.cast_nonneg _) toNatInProof_17.1
@@ -256,7 +256,7 @@ theorem valuationConditionHsize : LiftHeightTransferCondition_4 := by
   obtain ⟨D', isLeftInProof_7, hSpanGtWithLp⟩ := hDE A κ' b t' hbasis
   have hres : ∀ a (x : A), ((D' a x : A) : X.K) = D a (x : X.K) :=
     hRMembership A X.K (A.val : A →+* X.K) κ' X.κ b t' D' D hbasis (fun _ hx => hx) ⟨isLeftInProof_7, hSpanGtWithLp⟩ hD
-  have differentiableOnEqExp : ∀ u : Fin b → A, ((matrixDet_2 D' u : A) : X.K) = matrixDet_2 D fun k => (u k : X.K) := by
+  have argumentInProof_397 : ∀ u : Fin b → A, ((matrixDet_2 D' u : A) : X.K) = matrixDet_2 D fun k => (u k : X.K) := by
     intro u
     unfold matrixDet_2
     rw [show ((Matrix.det (Matrix.of fun a i => D' a (u i) / u i) : A) : X.K) =
@@ -366,7 +366,7 @@ theorem valuationConditionHsize : LiftHeightTransferCondition_4 := by
     show AlgOfSize (G^[2] g) adjoinRootRoot (β.1 i)
     rw [← hw]
     exact hNormLeX _ ((hτ w).2 i).1 ((hτ w).2 i).2
-  have hMatrixDetIdentity_12 : ∀ β, ((matrixDet_2 Y.D (ξ β) : A) : X.K) = matrixDet_2 D β.1 := fun β => differentiableOnEqExp (ξ β)
+  have hMatrixDetIdentity_12 : ∀ β, ((matrixDet_2 Y.D (ξ β) : A) : X.K) = matrixDet_2 D β.1 := fun β => argumentInProof_397 (ξ β)
   have hMatrixDetDistinct_2 : ∀ β, matrixDet_2 Y.D (ξ β) ≠ 0 := by
     intro β h
     obtain ⟨w, hw⟩ := β.2

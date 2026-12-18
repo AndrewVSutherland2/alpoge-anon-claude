@@ -24,14 +24,14 @@ def DivisorAckermannBounds : Prop := ∀ s n : ℕ,
   (2 ≤ n → n ≤ s → DivisorFormsAt 0 n s (1 / (s + 1)) (ack 16 (s + 5) + 4 * s)) ∧
     ∀ g, 0 < g → g + n ≤ s → DivisorFormsAt g n s (1 / (s + 1)) (ack 19 (s + 5) + 4 * s)
 
-theorem ackCondition_13 (line : AckCondition) (point : GenusImpl.AckCondition_4) (pair : AckCondition_5) :
+theorem ackCondition_13 (line : AckCondition) (point : PointedCurveNormalForms.AckCondition_4) (pair : AckCondition_5) :
     HeightAckermannBounds := fun s =>
-  ⟨fun n le => goodLogBound_4 szpiroCount topFilter_3 CoversAndRothBounds.univIdentity_4 (by positivity) (line s n le).2.1,
-    fun g pos => ⟨fun le => ⟨goodLogBound_3 szpiroCount topFilter_3 pos (point s g pos le),
-        goodLogBound szpiroCount topFilter_3 pos ((SharpnessExamples.addIff_11 _ _ _ _).1
-          (DiscFormComparison.filterInProof_2.top GenusImpl.NormalForms.framePre g s _ _ pos (point s g pos le)))⟩,
-      fun n le => ⟨goodLogBound_2 szpiroCount topFilter_3 pos (pair s g n pos le).2,
-        injGood szpiroCount topFilter_3 pos (MarkedCurves.ValuationSubringSubfieldDerivation.factorialConditionMonicCondition.1 g n s _ _ pos (pair s g n pos le).1)⟩⟩⟩
+  ⟨fun n le => goodLogBound_4 curve_function_field_facts topFilter_3 CoversAndRothBounds.univIdentity_4 (by positivity) (line s n le).2.1,
+    fun g pos => ⟨fun le => ⟨goodLogBound_3 curve_function_field_facts topFilter_3 pos (point s g pos le),
+        goodLogBound curve_function_field_facts topFilter_3 pos ((SharpnessExamples.addIff_11 _ _ _ _).1
+          (DiscFormComparison.filterInProof_2.top PointedCurveNormalForms.NormalForms.framePre g s _ _ pos (point s g pos le)))⟩,
+      fun n le => ⟨goodLogBound_2 curve_function_field_facts topFilter_3 pos (pair s g n pos le).2,
+        injGood curve_function_field_facts topFilter_3 pos (MarkedCurves.ValuationSubringSubfieldDerivation.factorialConditionMonicCondition.1 g n s _ _ pos (pair s g n pos le).1)⟩⟩⟩
 
 theorem heightAckermannBounds : HeightAckermannBounds := ackCondition_13 MilnorWood.maxLeIoi genusInProof_7 jumpAckDescends
 

@@ -87,7 +87,7 @@ theorem mvPolynomialGtBit {l f₀ : φ.C.field} (hl : LamHmarkedLePowBoundRaiseD
   obtain ⟨e', heImpl⟩ := ex m
   obtain rfl : g = e * Φ.c (comapAlgebraMap φ.q) := smul_left_injective Φ.K Φ.ne (hg.symm.trans he)
   have n := ((evalIff_8 h₀).1 n₀).1
-  have key := isomorphicImpl (mul hα hb) (mul (pow (mul heImpl h₀) Φ.k) (mul ha hβ)) (by
+  have key := value_unique (mul hα hb) (mul (pow (mul heImpl h₀) Φ.k) (mul ha hβ)) (by
     simp only [PointedFamily.valuationBound_8, mul_pow, div_pow]
     field_simp)
   rw [hl.2.1 f e f' e' he hf heImpl, mul_assoc, key]
@@ -104,12 +104,12 @@ theorem size (hO : O.toSubring = localRing z) {l f₀ κ a γ : φ.C.field} (h�
   obtain ⟨u, hs, hr⟩ := Φ.presentation (φ.i z)
   obtain ⟨α, hα, mα⟩ := fieldEqOne φ hO hs
   obtain ⟨β, hβ, depInProof_7⟩ := fieldEqOne φ hO hr
-  have e₁ : ∀ i, α i * α₀ i₀ = α i₀ * α₀ i := fun i => isomorphicImpl (mul (hα i) (hα₀ i₀)) (mul (hα i₀) (hα₀ i)) (by ring)
+  have e₁ : ∀ i, α i * α₀ i₀ = α i₀ * α₀ i := fun i => value_unique (mul (hα i) (hα₀ i₀)) (mul (hα i₀) (hα₀ i)) (by ring)
   have n₁ := ((evalIff_8 h₀).1 n₀).1
   have n₂ := ((evalIff_8 ha).1 a0).1
   have n₃ := (locInProof_2.restrictInProof_4 Φ.toNodalFamily (comapAlgebraMap φ.q)).1
   have e₂ : ∀ j, β j * α₀ i₀ * a ^ Φ.k = α i₀ * β₀ j * (κ * f₀) ^ Φ.k := fun j =>
-    isomorphicImpl (mul (mul (hβ j) (hα₀ i₀)) (pow ha _)) (mul (mul (hα i₀) (hβ₀ j)) (pow (mul hκ h₀) _)) (by
+    value_unique (mul (mul (hβ j) (hα₀ i₀)) (pow ha _)) (mul (mul (hα i₀) (hβ₀ j)) (pow (mul hκ h₀) _)) (by
       simp only [PointedFamily.valuationBound_8, mul_pow, div_pow]
       field_simp)
   have n₄ : α i₀ ≠ 0 := fun e => by
@@ -161,19 +161,19 @@ theorem locGen (_h : ValuationData_6) : CharZeroPointCondition_10 := by
   obtain ⟨g, hg, hg'⟩ := kerEqIdeal Φ (φ.i z)
   obtain ⟨w, hw, toSubmoduleInProof_3, torZMod⟩ := restrictImpl φ hO hg.2.1
   have w1Impl := torZMod.2 hg
-  have finsuppStrictBound : w ≠ 0 := fun e => by simp [e] at w1Impl
+  have argumentInProof_399 : w ≠ 0 := fun e => by simp [e] at w1Impl
   have eg : g / Φ.f (φ.i z) * Φ.f (φ.i z) = g := div_mul_cancel₀ _ ((evalIff_8 ha).1 a0).1
   have matrixVandermondeEq : Value φ.q g (w * a) := eg ▸ mul hw ha
   have expInProof_15 : O.valuation (w * a) = O.valuation a := by rw [map_mul, w1Impl, one_mul]
   refine ⟨κ * l, w * a, mul_mem toSubmoduleInProof_3 measureInProof_2, size φ hO h₀ n₀ hκ mvPolynomialInProof ha a0 hα₀ hi₀ hβ₀
-    (div_ne_zero (mul_ne_zero mvPolynomialInProof hl.1) (mul_ne_zero finsuppStrictBound a0)) (by rw [map_div₀, map_div₀, expInProof_15]), fun f hf => ?_,
+    (div_ne_zero (mul_ne_zero mvPolynomialInProof hl.1) (mul_ne_zero argumentInProof_399 a0)) (by rw [map_div₀, map_div₀, expInProof_15]), fun f hf => ?_,
     ⟨f, (spanInProof_21 f).1 hf, by rw [h₂, map_mul, (valuationIffCoeff hO).1 he, one_mul]⟩, fun lt => ?_, ?_⟩
   · obtain ⟨e, m, h⟩ := h₁ f ((spanInProof_21 f).2 hf)
     rw [h, map_mul]
     exact mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 ((spanInProof_21 e).1 m))
   · rcases hg' with u | ⟨e₁, e₂, s, u₁, lamSubmodule⟩
     · obtain ⟨g', v, -, inlInrSubmodule⟩ := restrictImpl φ hO u.2.1
-      exact absurd (isomorphicImpl matrixVandermondeEq v rfl ▸ inlInrSubmodule.2 u) lt.ne
+      exact absurd (value_unique matrixVandermondeEq v rfl ▸ inlInrSubmodule.2 u) lt.ne
     · obtain ⟨ε₁, v₁, -, x₁⟩ := restrictImpl φ hO u₁.2.1
       obtain ⟨ε₂, v₂, -, x₂⟩ := restrictImpl φ hO lamSubmodule.2.1
       rw [hl.2.1 g _ _ _ ?_ matrixVandermondeEq (mul (mul v₁ v₂) hκ), mul_assoc, map_mul, map_mul, x₁.2 u₁, x₂.2 lamSubmodule, one_mul, one_mul]

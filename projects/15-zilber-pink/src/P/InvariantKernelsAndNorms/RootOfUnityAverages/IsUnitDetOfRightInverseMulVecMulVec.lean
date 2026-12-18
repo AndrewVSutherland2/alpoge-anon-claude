@@ -5,7 +5,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.TraceSumGet
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.CentralizerPairTheory
-open Matrix NormedSpace Filter Topology SubmoduleSystem PureShimura.L PureShimura.GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory
+open Matrix NormedSpace Filter Topology TraceFormEmbeddings PureShimura.L PureShimura.GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition)
 open InvariantKernel.A
@@ -40,7 +40,7 @@ theorem mulEqOne_8 (h : g ∈ subgroupInProof_4 D) (u : Lift ρ ψ a g A) : Lift
     continuousAtGtOfReal i.1 u.2.1, fun x => continuousAtGtOfReal i.1 (by rw [u.2.2, mulVec_mulVec, (cardEqA h).1, one_mulVec])⟩
 theorem singleIdentity (i) : Commute (matrixInProof_6 (e i)) (matrixInProof_6 a) := Commute.map (p.inv i).2.2.2.2.2.1.symm matrixInProof_82
 theorem eeImpl (i) : matrixInProof_6 (e i) * matrixInProof_6 (e i) = matrixInProof_6 (e i) := (map_mul matrixInProof_82 _ _).symm.trans (congrArg matrixInProof_82 (p.inv i).2.2.2.1)
-theorem sumIffAeval (i) : matrixInProof_6 (t i) * matrixInProof_6 (t i) = 1 := (map_mul matrixInProof_82 _ _).symm.trans ((congrArg matrixInProof_82 (p.inv i).2.1).trans (map_one matrixInProof_82))
+theorem map_t_mul_self_eq_one (i) : matrixInProof_6 (t i) * matrixInProof_6 (t i) = 1 := (map_mul matrixInProof_82 _ _).symm.trans ((congrArg matrixInProof_82 (p.inv i).2.1).trans (map_one matrixInProof_82))
 theorem matrixIdentity_372 (u : Lift ρ ψ a g A) (i) : A * matrixInProof_6 (e i) * A⁻¹ * (A * matrixInProof_6 (e i) * A⁻¹) = A * matrixInProof_6 (e i) * A⁻¹ := by
   rw [mul_assoc, mul_assoc A _ A⁻¹, ← mul_assoc A⁻¹, (mulEqDet p u).1, one_mul, mul_assoc, ← mul_assoc (matrixInProof_6 _), eeImpl p]
 end
@@ -68,13 +68,13 @@ theorem algebraMapIdentity (d : CardSubMembershipCondition ρ ψ a y z t e) : �
       (continuousExp.comp (c.comp continuous_snd).neg)).mul (continuousExp.comp (c.comp continuous_fst))).mul continuous_const).mul continuous_const).tendsto'
         (0, 0) (E₁ * (E₀ * p)) (by simp [mul_assoc])).eventually (rankBound_2 _))
   have aevalMemSubmodule : ∀ i, AutomorphicForms.StarCastGtCondition D (matrixInProof_6 (t i)) := fun i =>
-    ⟨⟨isUnit_det_of_right_inverse (sumIffAeval q i), matrixIdentity_14 (q.inv i).1.2.2⟩, (q.inv i).1.2.2.2⟩
-  choose η hValuePos_3 hη using fun i => isAlgClosedDistinct (TorCondition.posDefInProof d.cut.existsMvPolynomialIdeal.2.2.2) (mulIdentity_299 (aevalMemSubmodule i) (sumIffAeval q i) (isOpenMemTarget (inter_mem h₀ h₁)))
+    ⟨⟨isUnit_det_of_right_inverse (map_t_mul_self_eq_one q i), matrixIdentity_14 (q.inv i).1.2.2⟩, (q.inv i).1.2.2.2⟩
+  choose η hValuePos_3 hη using fun i => isAlgClosedDistinct (TorCondition.posDefInProof d.cut.existsMvPolynomialIdeal.2.2.2) (mulIdentity_299 (aevalMemSubmodule i) (map_t_mul_self_eq_one q i) (isOpenMemTarget (inter_mem h₀ h₁)))
   refine ⟨p, mp, p0, pp, min (η 0) (η 1), lt_min (hValuePos_3 0) (hValuePos_3 1), fun g A h => ?_⟩
   have : ∀ i, ∃ x ∈ valuationSubringRatFunc_4 ∩ O₁, ∃ c C, c ∈ subgroupInProof_4 D ∧ c * matrixInProof_6 (t i) = matrixInProof_6 (t i) * c ∧ Lift ρ ψ a c C ∧ A i = exp (elimCard_3 ρ x) * C := fun i => by
     obtain ⟨m, l, k⟩ := h i
     have s : g i * matrixInProof_6 (t i) * (g i)⁻¹ * (g i * matrixInProof_6 (t i) * (g i)⁻¹) = 1 := by
-      rw [mul_assoc, mul_assoc (g i) _ _⁻¹, ← mul_assoc _⁻¹, (cardEqA m).2, one_mul, mul_assoc, ← mul_assoc (matrixInProof_6 _), sumIffAeval q, one_mul, (cardEqA m).1]
+      rw [mul_assoc, mul_assoc (g i) _ _⁻¹, ← mul_assoc _⁻¹, (cardEqA m).2, one_mul, mul_assoc, ← mul_assoc (matrixInProof_6 _), map_t_mul_self_eq_one q, one_mul, (cardEqA m).1]
     obtain ⟨u, ⟨mu, o⟩, e⟩ := hη i _ (fun u => (k u).trans (mul_le_mul_of_nonneg_right (by fin_cases i <;> simp) (Bc.valueNonneg_24 d.cut.existsMvPolynomialIdeal.2.2.2 u)))
       ⟨isUnit_det_of_right_inverse s, MvPolynomialIsHomogeneousCondition.mul (MvPolynomialIsHomogeneousCondition.mul (connectedComponentInSubsetIsClosed m).1.2 (aevalMemSubmodule i).1.2) (connectedComponentInSubsetIsClosed (subgroupMembership m)).1.2⟩ s
     obtain ⟨x, o', rfl⟩ := o (connectedComponentInSubsetIsClosed mu).1

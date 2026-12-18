@@ -8,26 +8,26 @@ def constantZeroJump_2 : ℕ → ℕ → ℕ → ℕ :=
   subgroupMaxBound E.constantZero EffectiveAlgebra.jumpInProof_3 (jump (jump EffectiveAlgebra.jumpInProof_3)) EffectiveAlgebra.jumpInProof_3
 
 structure HermiteCondition (B : ℕ → ℕ) : Prop where
-  good : ValuationCondition B
-  algebraicIndependentIdentity : ChainLiftValidData B ArithmeticCondition_69
+  good : IsGrowthFunction B
+  algebraicIndependentIdentity : HoldsAbove B ArithmeticCondition_69
   hJumpBound : ∀ b, EffectiveAlgebra.jumpInProof_3 b ≤ B b
   sections : ∀ i j k, constantZeroJump_2 i j k ≤ B (i + j + k)
   frames : ∀ g n M, infinitePlaceInProof_8 g M (n + 1) ≤ B (g + n + M)
   relations : ∀ i j k, SpecialLinearGroupData.rangeSlope arithmeticAbelianHeights_13 i ≤ B (i + j + k)
 
-theorem liftJump_2 {G : ℕ → ℕ} (h : ValuationCondition G) : Lift G (jump G) :=
+theorem liftJump_2 {G : ℕ → ℕ} (h : IsGrowthFunction G) : Lift G (jump G) :=
   ⟨h, fun b => by simpa using h.powLeJump (i := 1) (by norm_num) b⟩
 
-theorem existsLift {B : ℕ → ℕ} (hB : HermiteCondition B) {M₃ : ℕ → ℕ → ℕ} (hA : LiftPositivityCondition_3 M₃) : ChainLiftValidData (jump^[3] B)
+theorem existsLift {B : ℕ → ℕ} (hB : HermiteCondition B) {M₃ : ℕ → ℕ → ℕ} (hA : LiftPositivityCondition_3 M₃) : HoldsAbove (jump^[3] B)
     (SectionsConesFramesSeparatesData dualInProof_17 (fun g n => 4 * factorialMatrixMatrix g (n + 1)) M₃) := by
   intro G hG
   have h₀ := hB.good
   have up : ∀ i ≤ 3, ∀ b, jump^[i] B b ≤ G b := fun i hi b => by
     obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le hi
-    exact (h₀.jumpLeRoot i j b).trans (hj ▸ hG b)
-  have tendstoGtCoeff : ChainLiftValidData B ArithmeticAbelianHeightsCondition_8 := fun G' h =>
+    exact (h₀.jump_iterate_le_add i j b).trans (hj ▸ hG b)
+  have tendstoGtCoeff : HoldsAbove B ArithmeticAbelianHeightsCondition_8 := fun G' h =>
     relationsInProof_4.hGGIndepHspanHsize.2.2.2.2 G' fun b => (hB.hJumpBound b).trans (h b)
-  have J : ClosedConditionDimCondition 1 B G := ⟨h₀, up 1 (by norm_num)⟩
+  have J : JumpLift 1 B G := ⟨h₀, up 1 (by norm_num)⟩
   have L : Lift B G := ((iterateSuccPos _ h₀).2.2.2.2.2.2.2.2.2.2 0 _ J).1
   have t₀ := tendstoGtCoeff _ fun _ => le_rfl
   have analyticAtId := tendstoGtCoeff G (up 0 (by norm_num))
@@ -56,16 +56,16 @@ theorem existsLift {B : ℕ → ℕ} (hB : HermiteCondition B) {M₃ : ℕ → �
     have t₁ := tendstoGtCoeff _ h₀.xLeJump
     have le : ∀ b, B b ≤ jump (jump B) b := fun b => (h₀.xLeJump b).trans (h₁.xLeJump b)
     generalize jump (jump B) = H at h₂ L₁ le hG
-    have lt := h₂.valuationStrictBound_2 (g + M + s₀)
-    have hrel : MatrixSiegelCondition_26 g M (H (g + M + s₀)) := powLePowRightTwoPos_4 ((hB.relations (g + M) s₀ 0).trans (le _))
+    have lt := h₂.lt_apply (g + M + s₀)
+    have hrel : BoundedThetaRelations g M (H (g + M + s₀)) := powLePowRightTwoPos_4 ((hB.relations (g + M) s₀ 0).trans (le _))
       (hR.2 M hM ((Dvd.intro_left _ rfl).trans hd))
-    have lt₁ := h₂.valuationStrictBound_2 (H (g + M + s₀))
-    have lt₂ := h₂.valuationStrictBound_2 (H (H (g + M + s₀)))
-    have hAddIdentity_300 := h₂.valuationStrictBound_2 (H (H (H (g + M + s₀))))
+    have lt₁ := h₂.lt_apply (H (g + M + s₀))
+    have lt₂ := h₂.lt_apply (H (H (g + M + s₀)))
+    have hAddIdentity_300 := h₂.lt_apply (H (H (H (g + M + s₀))))
     obtain ⟨P, hP⟩ := hgoodMono subfieldSubfield _ _ L₁ t₁ g M _ hlev (by omega)
       (hgoodValuationCondition _ _ L₁ g M _ hlev (by omega) hrel)
-    refine ⟨_, by omega, ?_, hgoodLevel _ _ L₁ t₁ (rootSharpMordellConjecture_2 _ _ L₀ t₀) g M _ P hlev hP⟩
-    refine le_trans (h₂.powLeSize (i := 4) (j := 99 ^ 1) (by norm_num) le_rfl)
+    refine ⟨_, by omega, ?_, hgoodLevel _ _ L₁ t₁ (pair_of_lift _ _ L₀ t₀) g M _ P hlev hP⟩
+    refine le_trans (h₂.iterate_mono (i := 4) (j := 99 ^ 1) (by norm_num) le_rfl)
       ((h₂.powLeJump (by norm_num) _).trans (hG _))
   · intro g hg n
     refine ⟨(addGt_48 g hg n).1, fun M hM hd τ hτ K K' _ _ _ _ _ i y w hy hw => ?_⟩
@@ -77,7 +77,7 @@ theorem existsLift {B : ℕ → ℕ} (hB : HermiteCondition B) {M₃ : ℕ → �
 def arithmeticDual_2 (M₃ : ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ := arithmeticInProof_12 dualInProof_17 (fun g n => 4 * factorialMatrixMatrix g (n + 1)) M₃
 
 theorem jumpGt_2 {B : ℕ → ℕ} (hB : HermiteCondition B) (S : BirationalData) {M₃ : ℕ → ℕ → ℕ} (hA : LiftPositivityCondition_3 M₃) :
-    MatrixSiegelCondition_20 (arithmeticDual_2 M₃) fun g n M d => jump^[6] (jump^[3] B) (g + n + M + d) :=
+    HalfDimBoundWith (arithmeticDual_2 M₃) fun g n M d => jump^[6] (jump^[3] B) (g + n + M + d) :=
   jumpGt_3 S (hB.good.valuationConditionEffectiveForm 3) (existsLift hB hA)
 
 end Arithmetic.AckermannBounds.AckWithReducibleTheory_2

@@ -2,7 +2,7 @@ module
 
 public import P.ResidueConePoints.TransvectionCones.FinRangeReverse
 public import P.ResidueConePoints.PrimewiseSpans.DistLeLog
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -19,7 +19,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 theorem submoduleMatrixLePow (IsSymmSubCondition : PrimePowerFiltrationSystem Dg) {n : ℕ} {σ Δ : Type} [Fintype σ] [DecidableEq σ]
     {A : σ → ℕ → ℝ → ℝ≥0} (hA : ∀ α, ZeroFreeHalfPlane.MeasurableCondition n (A α)) {ϱ : ℝ≥0} (hLamBound_3 : ∀ α, ∀ μ ∈ windowRange p, A α 0 μ ≤ ϱ)
     {S : ℝ} (hS : 100 ≤ S) (realInProof_91 : (ϱ : ℝ) ≤ S) {F f : MixedSampleSpace → σ → ZMod (p ^ n)} (hF : IsUniformLocal F) {V : MixedSampleSpace → Δ}
-    (hV : Loc V) (hf : IsDeterminedBy f V) (differentiableOnEqExp : Real.log (Fintype.card (σ → ZMod (p ^ n))) ≤ S ^ 2)
+    (hV : Loc V) (hf : IsDeterminedBy f V) (argumentInProof_397 : Real.log (Fintype.card (σ → ZMod (p ^ n))) ≤ S ^ 2)
     (hpr : eventProbability (fun ω => F ω ≠ f ω) ≤ S ^ (-77 : ℝ)) :
     ∃ y₀ : W.M.F, IsFixedByStabilizer V y₀ ∧ dist (ZeroFreeHalfPlane.Cone.lNeCard IsSymmSubCondition n A F) y₀ ≤ S ^ (-13 : ℝ) := by
   haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
@@ -35,7 +35,7 @@ theorem submoduleMatrixLePow (IsSymmSubCondition : PrimePowerFiltrationSystem Dg
     linarith
   have hl : Real.log (Fintype.card (σ → ZMod (p ^ n))) ≤ (⟨J, 0⟩ : Sc).J := by
     show _ ≤ S ^ 25
-    exact differentiableOnEqExp.trans (pow_le_pow_right₀ hS1 (by norm_num))
+    exact argumentInProof_397.trans (pow_le_pow_right₀ hS1 (by norm_num))
   have hLe : DistSubmoduleCondition 0 (ZeroFreeHalfPlane.Cone.lNeCard IsSymmSubCondition n A) fun E => ϱ • entropyFiltration W E :=
     ArithmeticProofFramework.ResidueGeometry.valuationIffComap.1 (ZeroFreeHalfPlane.Cone.hEAddMonoidHomGt IsSymmSubCondition hA hLamBound_3)
   have hMIdentity_4 : S ^ (-77 : ℝ) = (S ^ 77)⁻¹ := by
@@ -63,8 +63,8 @@ theorem submoduleMatrixLePow (IsSymmSubCondition : PrimePowerFiltrationSystem Dg
     norm_num
   have hJJ : J⁻¹ ^ 3 * J = J⁻¹ ^ 2 := by
     field_simp
-  have realInProof_51 : ENNRealIsDenseTheory.zilberPinkHeightsIdentity ⟨J, 0⟩ ≤ 2 * J⁻¹ := by
-    unfold ENNRealIsDenseTheory.zilberPinkHeightsIdentity
+  have realInProof_51 : ENNRealIsDenseTheory.entropyDistBound ⟨J, 0⟩ ≤ 2 * J⁻¹ := by
+    unfold ENNRealIsDenseTheory.entropyDistBound
     show √(Real.binEntropy (J⁻¹ ^ 3) + J⁻¹ ^ 3 * J) ≤ 2 * J⁻¹
     rw [Real.sqrt_le_left (by positivity)]
     nlinarith
@@ -73,7 +73,7 @@ theorem submoduleMatrixLePow (IsSymmSubCondition : PrimePowerFiltrationSystem Dg
     norm_num
   rw [h13]
   have hValueNonneg_43 : (0 : ℝ) ≤ ϱ := ϱ.2
-  have hstepImpl : 2 * 0 + 4 * (ϱ : ℝ) * ENNRealIsDenseTheory.zilberPinkHeightsIdentity ⟨J, 0⟩ ≤ 8 * S * J⁻¹ := by
+  have hstepImpl : 2 * 0 + 4 * (ϱ : ℝ) * ENNRealIsDenseTheory.entropyDistBound ⟨J, 0⟩ ≤ 8 * S * J⁻¹ := by
     have := mul_le_mul realInProof_91 realInProof_51 (ENNRealIsDenseTheory.valueNonneg_23 _) hS0.le
     nlinarith
   refine hstepImpl.trans ?_

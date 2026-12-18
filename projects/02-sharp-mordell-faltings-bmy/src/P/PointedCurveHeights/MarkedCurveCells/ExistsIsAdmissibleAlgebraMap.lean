@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open IsLocalRing
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable.MExistIntegerMultiplesOfFinsetTheory
-open GenusImpl
+open PointedCurveNormalForms
 open HahnSeries (single)
 
 private theorem existsAlgebraMapRange_2 (hS : NormalForms.NormedAddCommGroupInnerProduct_4) {O K : Type} [CommRing O] [IsDomain O] [Field K] [Algebra O K]
@@ -154,7 +154,7 @@ theorem existsIsAdmissibleAlgebraMap_2 (coreInProof_3 : DegreeMvPolynomialCondit
       rw [this]
       exact Subring.one_mem _
     · have hmem : (Sum.inl (j, (w : ℤ)) : CardCarrier n) ∈ icc_3 g n := by
-        rw [icc_3, Finset.inl_mem_disjSum, GenusImpl.icc_3, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc]
+        rw [icc_3, Finset.inl_mem_disjSum, PointedCurveNormalForms.icc_3, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc]
         exact ⟨Set.mem_Icc.1 hj, by dsimp only; omega, by dsimp only; exact_mod_cast hw⟩
       have h1 : E.c j (w : ℤ) = _ := submoduleSpanInProof_53.2 (Sum.inl (j, (w : ℤ)))
       have h2 := ha₀ _ hmem

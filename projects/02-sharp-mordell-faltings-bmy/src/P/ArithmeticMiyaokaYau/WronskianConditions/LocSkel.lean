@@ -8,7 +8,7 @@ open Module FunctionFieldCurves Val
 open scoped NNReal Classical
 
 theorem locSkel : ArithmeticConditionCondition_40 := by
-  intro T L Ω F _ _ _ _ _ _ t hB X b S M hM hS μ valueNeZero_2 μ1 hμ
+  intro T L Ω F _ _ _ _ _ _ t hB X b S M hM hS μ argumentInProof_443 μ1 hμ
   have sk := T.loc.skel L S
   have en : ∀ {β}, β ∈ S.topIdentity ↔ β ∈ S.rangeBound ∧ 0 < S.d β.1 := Finset.mem_filter
   have fa : ∀ β ∈ S.topIdentity, S.val (S.topInProof β).1 = 2 ∧ S.signIdentity β ∈ S.topIdentity := fun β h => (sk.2.2.2.2.1 hS β (en.1 h).1).2 h
@@ -22,7 +22,7 @@ theorem locSkel : ArithmeticConditionCondition_40 := by
   obtain ⟨E, E1Impl, E2, -, -⟩ := cardIdentity_7 S.signIdentity S.topIdentity (fun β h => (fa β h).2) (fun β h => (fb β h).2.2.1)
     (fun β h => (fb β h).2.1) (fun _ => True) fun _ _ => .inl trivial
   have hE : S.RangeBoundTopCondition_5 E := fun β h => ⟨(en.1 (E1Impl h)).1, fun h' => ne β (E1Impl h) (E1Impl h')⟩
-  have μb : b.1 μ ≠ 0 := (map_ne_zero _).mpr valueNeZero_2
+  have μb : b.1 μ ≠ 0 := (map_ne_zero _).mpr argumentInProof_443
   have mid : ∀ β ∈ E, M.SubmoduleSubmoduleConditionCondition b.1 β μ := fun β h => ⟨μ1, fun hn => by
     have x1 := (T.loc.coord L Ω F t hB X b S M hM β).2.2.1
     have x0 : M.v (S.topInProof β).1 (M.par β) ≠ 0 := (map_ne_zero _).mpr fun h => by simp [h] at x1
@@ -126,7 +126,7 @@ theorem locSkel : ArithmeticConditionCondition_40 := by
     rcases cs γ n1 hU with ⟨β, hβ, rfl⟩ | ⟨β, hβ, hi, -⟩
     · by_cases h' : β ∈ E
       · rw [if_neg (by rw [(R.cut β h').1]; exact U2Impl β h'), EtaleCoordinates.lengthInProof, (R.cut β h').1, R.par]
-        have := (hm β h').1.algebraMapEqMax valueNeZero_2 0
+        have := (hm β h').1.algebraMapEqMax argumentInProof_443 0
         rw [map_zero, sub_zero, map_zero] at this
         rw [this, max_eq_left zero_le]
       · rw [if_pos (by rw [k1Impl β hβ h']; exact (U1Impl _).2 (d0 β hβ)), EtaleCoordinates.lengthInProof, k1Impl β hβ h', e.fst, e.v, R.par]

@@ -6,7 +6,7 @@ def valuationLePow {X : Prop} {α : Type} {P : α → Prop} (_ : X → ∃ a, P 
 def PbImpl (c : ℕ) (f : ℝ → ℝ) : Prop := ∀ x ≥ 0, |f x| ≤ (x + 2) ^ c
 variable {R j a c c' : ℕ} {f g : ℝ → ℝ}
 theorem PbImpl.mono (h : PbImpl c f) (l : c ≤ c') : PbImpl c' f := fun x p => (h x p).trans (pow_le_pow_right₀ (by linarith) l)
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
 theorem toAddSubgroupAddMonoidHom : PbImpl (A j R) fun x => x := PbImpl.mono (c := 1) (fun x p => by rw [abs_of_nonneg p]; linarith) (ValInvImpTheory.coeffEqSupport B (by decide))
 theorem existsIsUnitFactorial_2 (h : a ≤ A j R) : PbImpl (A j R) fun _ => a := PbImpl.mono (fun x p => (Nat.abs_cast a).trans_le

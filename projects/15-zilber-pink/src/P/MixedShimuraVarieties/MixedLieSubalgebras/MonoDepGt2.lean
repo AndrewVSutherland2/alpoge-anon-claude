@@ -88,6 +88,6 @@ theorem monoDepGt_11 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (
   have coreInProof_4 : D.subMembershipSubalgebra _ := ⟨_, _, n1, n2Impl, rfl⟩
   refine ⟨W, w1Impl, w2Impl, submoduleExpSym V hV fun t h => (h1 t h).2.2.1, by omega, fun τ hτ => (D.submoduleMatrixNoethLe G (((ha r 𝔲 D).1.least τ
     (wSubsetX_2 w1Impl.1 hτ)).2 ⟨coreInProof_4, submoduleExpSym _ ((ha r 𝔲 D).1.sub _ coreInProof_4).1.1 (fun t h => xMembership _ (submoduleSubmoduleInclusion toNNRealSubmodule _ (a2 t h))) hτ⟩)).trans ?_⟩
-  simp only [distLeAdd.zilberPinkConjectureEqToL, distLeAdd.isHomogeneousIdentity] at addLePow mulLePow_4 ⊢
+  simp only [distLeAdd.algDim, distLeAdd.isHomogeneousIdentity] at addLePow mulLePow_4 ⊢
   omega
 end OptimalSubvarieties

@@ -12,7 +12,7 @@ noncomputable section
 namespace Corollaries.LogCotangent.PointConditionCondition
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem addBound_272 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 3 * b + 1 ≤ G b := by
+private theorem addBound_272 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 3 * b + 1 ≤ G b := by
   have h1 := hG.2 b
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith
@@ -129,7 +129,7 @@ private theorem aevalGtMvPolynomial {σ κ R : Type} [CommRing R] {n : ℕ}
     exact isHomogeneous_C σ _
   simpa using hC.mul hprodImpl
 
-theorem mvPolynomialLeExceptional {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (torsionPoints_3 : CharZeroIsAlgClosedCondition_39 G) (S : UltrafilterTendstoTendstoCharZero)
+theorem mvPolynomialLeExceptional {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (torsionPoints_3 : CharZeroIsAlgClosedCondition_39 G) (S : UltrafilterTendstoTendstoCharZero)
     {g m : ℕ} (hgm : g ≤ m) (hr : S.r + 1 ≤ g) {K₀ : Type} [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀]
     {Z : S.G.Point K₀} {finiteIndexInProof_14 : Fin (S.r + 1)} {ζ : Fin (S.r + 1) → K₀}
     {T₀ : Finset (Fin (S.r + 1))} (hZImpl : S.AlgebraicIndependentAlgOfSize_2 g Z finiteIndexInProof_14 ζ T₀) (Ω : Type) [Field Ω] [CharZero Ω]

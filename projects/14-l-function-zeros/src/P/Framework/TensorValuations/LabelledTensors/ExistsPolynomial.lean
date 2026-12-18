@@ -29,14 +29,14 @@ private theorem polynomialBound_41 (A : ∀ v, X v → Y v → Polynomial ℤ) (
     (hN : ∀ (x : ∀ v, X v) (z : ∀ v, Y v), (∏ v, A v (x v) (z v)).natDegree ≤ N)
     (t : (∀ v, Y v) → ℚ) :
     F.val (labelledTensor (logInProof_108 A k t) y) ≤ F.val (labelledTensor t y) + F.g y * Real.log (N + 1) := by
-  have differentiableOnEqExp : 0 ≤ F.g y * Real.log (N + 1) :=
+  have argumentInProof_397 : 0 ≤ F.g y * Real.log (N + 1) :=
     mul_nonneg (F.valueNonneg_17 y) (Real.log_nonneg (le_add_of_nonneg_left (Nat.cast_nonneg N)))
   rcases isEmpty_or_nonempty V with hV | hV
   · rw [F.const _ y isEmptyElim, F.const t y isEmptyElim, zero_add]
-    exact differentiableOnEqExp
+    exact argumentInProof_397
   by_cases h0 : logInProof_108 A k t = 0
   · rw [h0, F.zero]
-    exact add_nonneg (F.valueNonneg_3 _) differentiableOnEqExp
+    exact add_nonneg (F.valueNonneg_3 _) argumentInProof_397
   have he : logInProof_108 A k t =
       ∑ ρ : Fin (N + 1), (ProdIteEqNatDegreeProdLeTheory.zeroLocusNeEval ρ).coeff k • fun x => (polynomialInProof_19 A t x).eval (ProdIteEqNatDegreeProdLeTheory.existsIdealMvPolynomial ρ) := by
     funext x
@@ -68,7 +68,7 @@ private theorem ExpPolynomialCondition.logInProof_108 (A : ∀ v, X v → Y v �
       (Real.log_nonneg (le_add_of_nonneg_left (Nat.cast_nonneg N)))) _)) h
 
 theorem ExpPolynomialCondition.rBound_12 {A : ∀ v, X v → Y v → Polynomial ℤ} {e : ℕ} (hA : CastRingHomCondition A e S T)
-    (h0 : S ≠ 0) (h : ExpPolynomialCondition F ℓ G y T r) : isAlgClosedIsLocalRing F ℓ G S y ≤ r := by
+    (h0 : S ≠ 0) (h : ExpPolynomialCondition F ℓ G y T r) : asymptoticSInfLog F ℓ G S y ≤ r := by
   set D := ∑ v, Finset.univ.sup fun p : X v × Y v => (A v p.1 p.2).natDegree
   refine aLeB_8 (C := G) (n := D) fun m _ => ExpPolynomialCondition.mulLeR hG0Impl ?_ h0
   set B := fun v (a : Fin m → X v) (b : Fin m → Y v) => ∏ i, A v (a i) (b i)

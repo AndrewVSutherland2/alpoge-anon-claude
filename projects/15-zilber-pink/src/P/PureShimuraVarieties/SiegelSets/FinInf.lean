@@ -18,10 +18,10 @@ theorem finInf (cn : AutomorphicForms.BasisAevalIdentityCondition) {F : ℕ → 
   have k := OfNatLeMemConnectedComponentInTheory.sumLeCard_21 (f := fun (γ : D.subMembership 3) (q : Fin D.n × Fin D.n) => γ.1.1 q.1 q.2) fun γ δ e =>
     Subtype.ext (Units.ext (Matrix.ext fun i j => congrFun e (i, j)))
   have n : ∀ γ : D.subMembership 3, 0 ≤ ∏ q : Fin D.n × Fin D.n, ((1 + |(γ.1.1 q.1 q.2 : ℝ)|) ^ 2)⁻¹ := fun _ => by positivity
-  refine ⟨2 * Fintype.card (Fin D.n × Fin D.n), (subgroupEquivEval (sAImpl s1.1) _ 9).trans l, _, (summable_of_sum_le n k).mul_left
+  refine ⟨2 * Fintype.card (Fin D.n × Fin D.n), (le_seq_of_le (sAImpl s1.1) _ 9).trans l, _, (summable_of_sum_le n k).mul_left
     ((1 + r * (1 + r) : ℝ) ^ (2 * Fintype.card (Fin D.n × Fin D.n))), ?_, fun y m γ => ?_⟩
   · rw [tsum_mul_left]
-    exact (mul_le_mul_of_nonneg_left (Real.tsum_le_of_sum_le n k) (by positivity)).trans (by exact_mod_cast (subgroupEquivEval (sAImpl s1.1)
+    exact (mul_le_mul_of_nonneg_left (Real.tsum_le_of_sum_le n k) (by positivity)).trans (by exact_mod_cast (le_seq_of_le (sAImpl s1.1)
       ((1 + r * (1 + r)) ^ (2 * Fintype.card (Fin D.n × Fin D.n)) * 4 ^ Fintype.card (Fin D.n × Fin D.n)) 9).trans l)
   obtain ⟨p0, p1, -⟩ := p _ (arithmeticActionMembership γ m)
   rw [← mul_assoc, ← mul_pow]

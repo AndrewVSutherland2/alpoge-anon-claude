@@ -20,7 +20,7 @@ theorem insertSupport : FamQuantitativeCondition_5 := by
   choose s' a1 _ a3 a4Impl using fun T : D.support => C.lift T.1 fun a h =>
     hT a (Finset.mem_insert_of_mem (Finset.mem_biUnion.2 ⟨T.1, T.2, h⟩))
   obtain ⟨d, -, -, d2⟩ := hE L Ω _ t ht _ j C₀.y (j2Impl C₀).1
-  have ha' : ∀ Q, a ≤ affineHeightImpl L (j ∘ s₀) t Q := fun Q => by
+  have ha' : ∀ Q, a ≤ heightAt L (j ∘ s₀) t Q := fun Q => by
     obtain ⟨P, hP⟩ := (d2 ι s₀ hs₀).1 Q
     exact hP ▸ ha P
   have hs : j ∘ s₀ ≠ 0 := valueNeZero_120 (j : C₀.F →+* C.F) hs₀
@@ -52,7 +52,7 @@ theorem insertSupport : FamQuantitativeCondition_5 := by
       rw [Finset.sum_insert hj, Finset.sum_insert hj, EqnLocallyOpensToBaseData.mLeAdd, EqnLocallyOpensToBaseData.minpolyLeNatDegree, Int.cast_add, ih,
         Int.cast_add]
   generalize evalLePow Ω φ + ∑ T : D.support, m T • aMemB Ω (s' T) = E at e1 e2 e3Impl
-  have e4 : a * E.asIdealEqP ≤ E.sum fun y i => i * affineHeightImpl L s t y := by
+  have e4 : a * E.asIdealEqP ≤ E.sum fun y i => i * heightAt L s t y := by
     rw [EqnLocallyOpensToBaseData.asIdealEqP, Finsupp.sum, Int.cast_sum, Finset.mul_sum]
     exact Finset.sum_le_sum fun y _ => (mul_comm _ _).trans_le
       (mul_le_mul_of_nonneg_left (ha' y) (Int.cast_nonneg (e1 y)))

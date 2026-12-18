@@ -24,16 +24,16 @@ theorem toSubmoduleInProof_7 {G X Y : ℕ} {𝔫 𝔨 : Lie G} (h : SubmoduleSpa
     (h'.trans (Submodule.span_mono fun _ k => ?_)))
   · exact ⟨(le_sup_left : 𝔫 ≤ 𝔫 ⊔ 𝔨) k.1, IBImpl.mono k.2 (Nat.le_add_right _ _)⟩
   · exact ⟨(le_sup_right : 𝔨 ≤ 𝔫 ⊔ 𝔨) k.1, IBImpl.mono k.2 (Nat.le_add_left _ _)⟩
-theorem aMembershipReplace (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (addBound_3 : SiegelModularVarieties.LieSubmoduleCondition) (z1Impl : SiegelModularVarieties.matrixInProof_59) (powMemAddSubmonoid : SiegelModularVarieties.NumberFieldIndepConditionCondition) {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submoduleCompletion F) : ContainsSpecialLinearLieCondition_5 F := by
+theorem aMembershipReplace (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (addBound_3 : SiegelModularVarieties.LieSubmoduleCondition) (z1Impl : SiegelModularVarieties.matrixInProof_59) (powMemAddSubmonoid : SiegelModularVarieties.NumberFieldIndepConditionCondition) {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submoduleCompletion F) : ContainsSpecialLinearLieCondition_5 F := by
   rintro g r N hB hg 𝔮 𝔫 lieInProof_139 𝔲 subInProof_23 T T' subIsSymm hLogInProof_6 s u aMembership n w pInProof_2 valuationLtOne sz ⟨𝔨, k1Impl, k2Impl, k3, k4⟩
-  replace hB : SiegelOptimalBounds.ContainsSpecialLinearImpl N := hB
+  replace hB : SiegelOptimalBounds.IsLarge N := hB
   have n0 : 65536 ≤ N := hB
   obtain ⟨c₀, c1, c0, red⟩ := EffectiveLieBounds.existsValuationSubringMatrix g N hB (by omega)
-  obtain ⟨d1, -, -, -, valuationIdentity_8, valueEqZero_18⟩ : subalgebraInProof_5 g r (E 10 N) := subalgebraInProof_51 hB (by omega) (by omega) (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _)
+  obtain ⟨d1, -, -, -, valuationIdentity_8, argumentInProof_441⟩ : subalgebraInProof_5 g r (E 10 N) := subalgebraInProof_51 hB (by omega) (by omega) (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _)
   obtain ⟨f, pf, hN⟩ := existsValuationSubringLie_2 l2Impl a.l.extInProof_7 a.l.extInProof_10 a.l.extInProof_9 a.l.extInProof_20 a.l.extInProof_23 g r _ d1 (existsSubalgebraValuationIdentity l1 l2Impl addBound_3 z1Impl powMemAddSubmonoid a.l.extInProof_7 a.l.extInProof_10 a.l.extInProof_8 a.l.extInProof_9
     a.l.extInProof_3 a.l.extInProof_20 a.l.extInProof_23 g r c0 _ (hB.E 1) (SiegelOptimalBounds.cardLeMinpoly 1 (by omega)) (SiegelOptimalBounds.cardLeMinpoly 1 (by omega)) c1 (E 10 N) (SiegelOptimalBounds.addIdentity_3 9 1 N).le)
-  obtain ⟨fn, existsIsUnitFactorial_2, hn⟩ := existsValuationSubringLieSubalgebra (idealMvPowerSeries_2 (g + r)) _ valuationIdentity_8 valueEqZero_18
-  have K := valuationSubringCardFactorial _ _ valueEqZero_18
+  obtain ⟨fn, existsIsUnitFactorial_2, hn⟩ := existsValuationSubringLieSubalgebra (idealMvPowerSeries_2 (g + r)) _ valuationIdentity_8 argumentInProof_441
+  have K := valuationSubringCardFactorial _ _ argumentInProof_441
   have b := (SiegelOptimalBounds.polynomialIdentity_2 hB ((valuationSubringInProof.mono (j := 90) (pf.add (K.comp ((K.comp pf).add (existsIsUnitFactorial_2.comp pf))))).val (.subInProof_2 (SiegelOptimalBounds.rBound 10 N))).mono).trans
     ((ackBound_13 (by omega) (by omega)).trans ((monotoneIterateOfIdLeLtAckRightLe_2 (m := 1) (by omega) N).trans (grImpl.le N)))
   have LieSubmoduleSubmoduleCondition := a.l.extInProof_12 g r

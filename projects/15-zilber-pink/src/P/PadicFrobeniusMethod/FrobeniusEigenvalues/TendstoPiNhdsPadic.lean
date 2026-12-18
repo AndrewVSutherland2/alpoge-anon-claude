@@ -7,7 +7,7 @@ import P.PureShimuraVarieties.AdelicGaloisAction.DenMapMulVec
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.A
+namespace PureShimura.MatrixLieAlgebras.A
 open Matrix Finset Filter Topology PureShimura.SpecialPointFrobenius PureShimura.L
 open E (snocLast)
 open SubgroupZModCondition (Eqv)
@@ -200,4 +200,4 @@ theorem lieSub_12 : Lie.Sub D.L (canonicalHeights_2 C k y P) := fun a ha b hb =>
   | add _ _ _ _ p q => rw [Matrix.map_add _ (map_add _), add_mulVec]; exact add_mem (p b hb) (q b hb)
   | mul _ _ _ _ p q => rw [Matrix.map_mul, ← mulVec_mulVec]; exact p _ (q b hb)
 
-end PureShimura.BinaryPolynomialImpl.A
+end PureShimura.MatrixLieAlgebras.A

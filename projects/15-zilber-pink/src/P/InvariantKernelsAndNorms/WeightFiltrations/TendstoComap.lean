@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.WeightFiltrations.TrdegGeneralTypeCondition
+import P.InvariantKernelsAndNorms.WeightFiltrations.ComplexifiedQuadraticValue
 import P.InvariantKernelsAndNorms.WeightFiltrations.SpanIdentityMatrix
 
 set_option autoImplicit false
@@ -46,7 +46,7 @@ theorem mulEqSubring (u : CardMatrixConditionCondition) (algebraMapInProof_10 : 
       cardEqT D (β z) * ‖D.castGt (G a' (Pi.single j 1) z) y‖ ^ 2 = p z.im * cardEqT D y := fun z h => by rw [singleEqSubringExt]; exact primrecGtPair z h
   clear algebraMapInProof_10 ry u
   obtain ⟨γ, g1, continuousLinearMapInProof⟩ := powLeLam_2 a' j
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym⟩ := Subgroup.exists_pow_mem_of_relIndex_ne_zero v.2.1.ne' g1
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ := Subgroup.exists_pow_mem_of_relIndex_ne_zero v.2.1.ne' g1
   have cm : ∀ z, Commute ((matrixInProof_6 t).map ofReal) (G a' (Pi.single j 1) z) := fun z => by
     have k : Commute ((matrixInProof_6 t).map ofReal) (D.ofRealIdentity_2 (cardIdentity_2 (a'.N j))) := by
       rw [Commute, SemiconjBy, N.AddEqOfEqSubTransposePowTheory.comapIdentityEqOfRealHom_2, ← ofRealIdentity_4, ← ofRealIdentity_4, r.1.2, show matrixInProof_6 t *ᵥ _ = _ from n1]

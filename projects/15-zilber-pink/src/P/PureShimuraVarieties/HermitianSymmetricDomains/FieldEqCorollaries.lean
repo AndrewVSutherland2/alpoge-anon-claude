@@ -8,7 +8,7 @@ open Matrix MvPolynomial PureShimura.L PureShimura.AdelicGaloisAction
 variable {D : Dt} {V : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ}
 
 theorem submoduleSpanInProof_4 (o : D.SubSubmoduleCondition V y) {N B : ℕ} (inlInr_2 : 0 < N) {v : FlipCondition D.n ℤ} (b : ∀ i j, |v i j| ≤ B)
-    (h : ∀ a, zeroLocusGt (v *ᵥ a) ∈ V ∧ ∀ x ∈ V, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) : SubmoduleSpanCondition V B := fun a ha => by
+    (h : ∀ a, zeroLocusGt (v *ᵥ a) ∈ V ∧ ∀ x ∈ V, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) : SubmoduleSpanCondition V B := fun a ha => by
   have e1 : (N : ℚ) • a = ∑ j, a j • (N : ℚ) • zeroLocusGt (Pi.single j 1) :=
     ((congrArg ((N : ℚ) • ·) (pi_eq_sum_univ' a)).trans Finset.smul_sum).trans
       (Finset.sum_congr rfl fun j _ => by rw [singleIdentity_25, smul_comm])

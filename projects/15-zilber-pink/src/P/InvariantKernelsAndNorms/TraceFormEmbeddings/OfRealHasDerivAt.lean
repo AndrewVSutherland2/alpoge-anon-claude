@@ -35,7 +35,7 @@ theorem mulVecMulVecCharZeroEq (h : A * φ = φ * B) (v : MatrixMvPolynomialCond
 theorem perfectFieldResidueField [CharZero R] {D : Dt} (l : MatrixMvPolynomialCondition D.n R →ₗ[R] R) (h : ∀ u v, l (ad D.L R u *ᵥ v) = 0) (x : MatrixMvPolynomialCondition D.n R) : l x = 0 := by
   obtain ⟨w, hw⟩ := (vecMul_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 (detNeZero (R := R) D.mem).isUnit))
     fun i => l (Pi.single i 1)
-  have e : ∀ v, l v = w ⬝ᵥ isKillingDistinct D.L R *ᵥ v := fun v => by
+  have e : ∀ v, l v = w ⬝ᵥ killingMatrix D.L R *ᵥ v := fun v => by
     rw [dotProduct_mulVec, show w ᵥ* _ = _ from hw, pi_eq_sum_univ' v, map_sum, ← pi_eq_sum_univ' v]
     exact Finset.sum_congr rfl fun i _ => by rw [map_smul, smul_eq_mul, mul_comm]
   rw [e, xEqZero_2 D.mem (x := w) (mulVec_injective (funext fun u => ?_)), zero_dotProduct]
@@ -83,7 +83,7 @@ theorem expGt_26 {n : ℕ} (A : FlipCondition n ℝ) : Dv (fun t => (exp (t • 
 
 variable {H D : Dt} {φ : Matrix (Fin D.n) (Fin H.n) ℝ} {z : MatrixMvPolynomialCondition D.n ℝ} {q : ℝ} {x y : MatrixMvPolynomialCondition H.n ℝ}
 theorem hasDerivAtGtCastGt {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) {G : ℝ → FlipCondition D.n ℂ} {Z : MatrixMvPolynomialCondition D.n ℂ} (d : Dv G (ad D.L ℂ Z)) :
-    HasDerivAt (fun t => D.castGt (G t) y) (-(I / 2) * (comapIdentity D.y₀ ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ (E D y)⁻¹ *ᵥ Z)) 0 := by
+    HasDerivAt (fun t => D.castGt (G t) y) (-(I / 2) * (comapIdentity D.y₀ ⬝ᵥ killingMatrix D.L ℂ *ᵥ (E D y)⁻¹ *ᵥ Z)) 0 := by
   obtain ⟨a, -, e⟩ := AutomorphicForms.P.chartImpl continuousContinuous comapIdentityConnectedComponentIn hy
   simp only [AutomorphicForms.P.castGtEqDet]
   convert hasDerivAtGtDet d (by rw [e, AutomorphicForms.P.interIdentity mvPolynomialEqSum]) using 1
@@ -92,8 +92,8 @@ theorem hasDerivAtGtCastGt {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈
   rw [← k, trace_mul_comm, ← mul_assoc, ← mul_assoc, AutomorphicForms.P.interIdentity mvPolynomialEqSum, e, traceIdentity]
   generalize (E D y)⁻¹ *ᵥ Z = W
   have t : (D.ofRealIdentity_2 D.y₀ ^ 2 * ad D.L ℂ W).trace = 0 := by
-    have := congrArg (fun M => ((isKillingDistinct D.L ℂ)⁻¹ * M).trace) (show (D.ofRealIdentity_2 D.y₀ ^ 2 * ad D.L ℂ W)ᵀ * isKillingDistinct D.L ℂ =
-      -(isKillingDistinct D.L ℂ * (ad D.L ℂ W * D.ofRealIdentity_2 D.y₀ ^ 2)) by
+    have := congrArg (fun M => ((killingMatrix D.L ℂ)⁻¹ * M).trace) (show (D.ofRealIdentity_2 D.y₀ ^ 2 * ad D.L ℂ W)ᵀ * killingMatrix D.L ℂ =
+      -(killingMatrix D.L ℂ * (ad D.L ℂ W * D.ofRealIdentity_2 D.y₀ ^ 2)) by
         simp only [Dt.ofRealIdentity_2, sq, transpose_mul, mul_assoc, mulIdentity_13, AutomorphicForms.P.mulIdentity_62 (mulIdentity_13 _), mul_neg, neg_mul, neg_neg])
     simp only [mul_neg, trace_neg, nonsing_inv_mul_cancel_left _ _ AutomorphicForms.P.isUnitDet_3] at this
     rw [trace_mul_comm, mul_nonsing_inv_cancel_right _ _ AutomorphicForms.P.isUnitDet_3, trace_transpose, trace_mul_comm (ad _ _ _)] at this
@@ -106,7 +106,7 @@ structure matrixInProof_97 (H D : Dt) (φ : Matrix (Fin D.n) (Fin H.n) ℝ) (z :
   zeroLocusGt : ad D.L ℝ z * φ = 0
   mem : ∀ y ∈ H.X, φ *ᵥ y + z ∈ D.X
   inj : Function.Injective φ.mulVec
-  isKillingDistinct : φᵀ * isKillingDistinct D.L ℝ * φ = q • isKillingDistinct H.L ℝ
+  isKillingDistinct : φᵀ * killingMatrix D.L ℝ * φ = q • killingMatrix H.L ℝ
 theorem ofRealIdentity_7 {a b c : ℕ} (A : Matrix (Fin a) (Fin b) ℝ) (B : Matrix (Fin b) (Fin c) ℝ) :
     (A * B).map ofReal = A.map ofReal * B.map ofReal := Matrix.map_mul (f := ofRealHom)
 namespace matrixInProof_97
@@ -147,9 +147,9 @@ theorem algebraicIndependentEqZero {g : FlipCondition D.n ℂ} {g' : FlipConditi
     ComapIdentitySubmoduleCondition D g (φ *ᵥ x + z) (φ *ᵥ y + z) ↔ ComapIdentitySubmoduleCondition H g' x y := by
   rw [ComapIdentitySubmoduleCondition, ComapIdentitySubmoduleCondition, comapIdentityEqOfReal_2, comapIdentityEqOfReal_2, mulVec_add, f, add_sub_add_right_eq_sub, mulVecMulVecCharZeroEq e, ← mulVec_sub, mulVecMulVecCharZeroEq (h.natDegreeNeEval_2 y), h.injectiveOfReal.eq_iff,
     and_iff_right hy, and_iff_right (h.mem y hy)]
-theorem comapIdentityIdentity_57 (y : MatrixMvPolynomialCondition H.n ℝ) (Z : MatrixMvPolynomialCondition H.n ℂ) : comapIdentity (φ *ᵥ y + z) ⬝ᵥ PureShimura.isKillingDistinct D.L ℂ *ᵥ φ.map ofReal *ᵥ Z = q * (comapIdentity y ⬝ᵥ PureShimura.isKillingDistinct H.L ℂ *ᵥ Z) := by
-  have k : comapIdentity z ⬝ᵥ PureShimura.isKillingDistinct D.L ℂ *ᵥ φ.map ofReal *ᵥ Z = 0 :=
-    perfectFieldResidueField ((dotProductBilin ℂ ℂ (comapIdentity z)).comp ((PureShimura.isKillingDistinct D.L ℂ).mulVecLin.comp (φ.map ofReal).mulVecLin)) (fun u v => by
+theorem comapIdentityIdentity_57 (y : MatrixMvPolynomialCondition H.n ℝ) (Z : MatrixMvPolynomialCondition H.n ℂ) : comapIdentity (φ *ᵥ y + z) ⬝ᵥ PureShimura.killingMatrix D.L ℂ *ᵥ φ.map ofReal *ᵥ Z = q * (comapIdentity y ⬝ᵥ PureShimura.killingMatrix H.L ℂ *ᵥ Z) := by
+  have k : comapIdentity z ⬝ᵥ PureShimura.killingMatrix D.L ℂ *ᵥ φ.map ofReal *ᵥ Z = 0 :=
+    perfectFieldResidueField ((dotProductBilin ℂ ℂ (comapIdentity z)).comp ((PureShimura.killingMatrix D.L ℂ).mulVecLin.comp (φ.map ofReal).mulVecLin)) (fun u v => by
       change comapIdentity z ⬝ᵥ _ *ᵥ _ *ᵥ _ = 0
       rw [← mulVecMulVecCharZeroEq (h.ofRealIdentity_20 u).1, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, (h.ofRealIdentity_20 u).2, zero_dotProduct]) Z
   rw [comapIdentityEqOfReal_2, add_dotProduct, k, add_zero, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, ofRealIdentity_10, ofRealIdentity_10,

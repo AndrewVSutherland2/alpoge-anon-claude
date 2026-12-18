@@ -31,10 +31,10 @@ variable {𝔽 O : Type} [Field 𝔽] [CharZero 𝔽] [CommRing O] [IsDomain O] 
 
 theorem toFLeSubmonoidEnd {k : ℕ} (D : BinaryForms.Data M k) (hk : 2 ≤ k) {R₀ : ℕ} (hR : ∀ v, D.R v ≤ R₀) (a₀ : ℝ≥0)
     {g : Matrix (Fin 2) (Fin 2) O} (hg : g.det = 1) {x : OnePoint (AlgebraicClosureZMod P)} (hgx : g.map ι = toZeroMatrix x)
-    (hoff : D.subalgebraMvPolynomial (onePointMatrix (toF g))) {q : ℕ} (hq : 2 * (R₀ + 3) ≤ q) {Or : ℝ} (hOr : Z.ValuationLamCondition D.saturatedFiltration x q ≤ Or)
-    {Φ : R.F} {e₁ : ℝ} (he : dist (Z.resInProof ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (onePointMatrix (toF g)))) (a₀ • Φ) ≤ e₁)
+    (hoff : D.subalgebraMvPolynomial (firstRowKernelVector (toF g))) {q : ℕ} (hq : 2 * (R₀ + 3) ≤ q) {Or : ℝ} (hOr : Z.ValuationLamCondition D.saturatedFiltration x q ≤ Or)
+    {Φ : R.F} {e₁ : ℝ} (he : dist (Z.resInProof ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector (toF g)))) (a₀ • Φ) ≤ e₁)
     {t : ℝ≥0} (ht : t ≤ a₀) :
-    t * (radius (D.saturatedFiltration.fiber (onePointMatrix (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / ((k : ℝ) * a₀ ^ 2) ≤
+    t * (radius (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / ((k : ℝ) * a₀ ^ 2) ≤
       submonoidEnd.isIntegralToSubring x (t • Φ) (Z.zModGtSub D.saturatedFiltration k a₀) := by
   have hk1Impl : 1 ≤ k := by omega
   have hk0Impl : (k : ℝ≥0) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
@@ -53,29 +53,29 @@ theorem toFLeSubmonoidEnd {k : ℕ} (D : BinaryForms.Data M k) (hk : 2 ≤ k) {R
         _ = k * R₀ := by simp
     exact_mod_cast this
   have hinv : ((k : ℝ≥0)⁻¹ : ℝ≥0) ≠ 0 := inv_ne_zero hk0Impl
-  have hlo : ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (onePointMatrix (toF g))).step (-((R₀ + 1 : ℕ) : ℝ)) = ⊤ := by
+  have hlo : ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector (toF g))).step (-((R₀ + 1 : ℕ) : ℝ)) = ⊤ := by
     rw [L2Filtration.stepBoundInProof hinv]
     apply top_unique
     rw [← hI.2.1]
-    apply (D.saturatedFiltration.fiber (onePointMatrix (toF g))).anti
+    apply (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))).anti
     rw [NNReal.coe_inv, NNReal.coe_natCast, div_inv_eq_mul]
     push_cast
     nlinarith
-  have hhi : ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (onePointMatrix (toF g))).step ((R₀ + 1 : ℕ) : ℝ) = ⊥ := by
+  have hhi : ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector (toF g))).step ((R₀ + 1 : ℕ) : ℝ) = ⊥ := by
     rw [L2Filtration.stepBoundInProof hinv]
     apply bot_unique
     rw [← hI.2.2]
-    apply (D.saturatedFiltration.fiber (onePointMatrix (toF g))).anti
+    apply (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))).anti
     rw [NNReal.coe_inv, NNReal.coe_natCast, div_inv_eq_mul]
     push_cast
     have : (1 : ℝ) ≤ k := by exact_mod_cast hk1Impl
     nlinarith
   have hred := Z.toFLeSubmonoidEnd_5 D.saturatedFiltration hg hgx hlo hhi (q := q) (by omega)
   have hlip := submonoidEnd.subLeDist (ξ := Z.submonoidEndHaveIPrime D.saturatedFiltration) (s := x)
-    (z := Z.resInProof ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (onePointMatrix (toF g)))) (z' := a₀ • Φ)
+    (z := Z.resInProof ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector (toF g)))) (z' := a₀ • Φ)
   have hn := RadialMetricAction.valueNonneg (Z.submonoidEndHaveIPrime D.saturatedFiltration)
   have h5 := mul_le_mul_of_nonneg_right he hn
-  have hA : radius (D.saturatedFiltration.fiber (onePointMatrix (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration) ≤
+  have hA : radius (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration) ≤
       submonoidEnd.isIntegralToSubring x (a₀ • Φ) (Z.submonoidEndHaveIPrime D.saturatedFiltration) := by linarith
   rcases eq_or_lt_of_le (show (0 : ℝ≥0) ≤ a₀ by simp) with ha | ha
   · have ht0Impl : t = 0 := le_antisymm (by rw [ha]; exact ht) (by simp)
@@ -94,8 +94,8 @@ theorem toFLeSubmonoidEnd {k : ℕ} (D : BinaryForms.Data M k) (hk : 2 ≤ k) {R
     have hSMemR : (s : ℝ) = t / a₀ := by rw [hs, NNReal.coe_div]
     rw [hSMemR] at hDenIdentity_3
     have hka : (0 : ℝ) < k * a₀ := mul_pos hValueEqZero_15 ha'
-    calc (t : ℝ) * (radius (D.saturatedFiltration.fiber (onePointMatrix (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / (k * a₀ ^ 2)
-        = (t / a₀) * ((radius (D.saturatedFiltration.fiber (onePointMatrix (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) /
+    calc (t : ℝ) * (radius (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / (k * a₀ ^ 2)
+        = (t / a₀) * ((radius (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) /
             (k * a₀)) := by field_simp
       _ ≤ (t / a₀) * (submonoidEnd.isIntegralToSubring x (a₀ • Φ) (Z.submonoidEndHaveIPrime D.saturatedFiltration) / (k * a₀)) :=
           mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hA hka.le) (by positivity)
@@ -103,18 +103,18 @@ theorem toFLeSubmonoidEnd {k : ℕ} (D : BinaryForms.Data M k) (hk : 2 ≤ k) {R
 
 theorem distLeToF {k : ℕ} (D : BinaryForms.Data M k) (hk : 2 ≤ k) {R₀ : ℕ} (hR : ∀ v, D.R v ≤ R₀)
     {a₀ : ℝ≥0} (ha : 0 < a₀) {g : Matrix (Fin 2) (Fin 2) O} (hg : g.det = 1) {x : OnePoint (AlgebraicClosureZMod P)}
-    (hgx : g.map ι = toZeroMatrix x) (hoff : D.subalgebraMvPolynomial (onePointMatrix (toF g))) {q : ℕ} (hq : 2 * (R₀ + 3) ≤ q) {Or : ℝ}
+    (hgx : g.map ι = toZeroMatrix x) (hoff : D.subalgebraMvPolynomial (firstRowKernelVector (toF g))) {q : ℕ} (hq : 2 * (R₀ + 3) ≤ q) {Or : ℝ}
     (hOr : Z.ValuationLamCondition D.saturatedFiltration x q ≤ Or) {Φ : R.F} {e₁ : ℝ}
-    (he : dist (Z.resInProof ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (onePointMatrix (toF g)))) (a₀ • Φ) ≤ e₁) :
+    (he : dist (Z.resInProof ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector (toF g)))) (a₀ • Φ) ≤ e₁) :
     dist ((Z.zModGtSub D.saturatedFiltration k a₀).ringHomBound x) Φ ^ 2 ≤ radius Φ ^ 2 + radius (Z.zModGtSub D.saturatedFiltration k a₀) ^ 2 -
-      2 * ((radius (D.saturatedFiltration.fiber (onePointMatrix (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / ((k : ℝ) * a₀ ^ 2)) := by
+      2 * ((radius (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / ((k : ℝ) * a₀ ^ 2)) := by
   have h := Z.toFLeSubmonoidEnd D hk hR a₀ hg hgx hoff hq hOr he (le_refl a₀)
   have h2 := submonoidEnd.distLeSubmonoidEnd_2 (Z.zModGtSub D.saturatedFiltration k a₀) x Φ ha
   have ha' : (0 : ℝ) < a₀ := ha
-  have h3 : (radius (D.saturatedFiltration.fiber (onePointMatrix (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / ((k : ℝ) * a₀ ^ 2) ≤
+  have h3 : (radius (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) / ((k : ℝ) * a₀ ^ 2) ≤
       submonoidEnd.isIntegralToSubring x (a₀ • Φ) (Z.zModGtSub D.saturatedFiltration k a₀) / a₀ := by
     rw [le_div_iff₀ ha']
-    calc _ = (a₀ : ℝ) * (radius (D.saturatedFiltration.fiber (onePointMatrix (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) /
+    calc _ = (a₀ : ℝ) * (radius (D.saturatedFiltration.fiber (firstRowKernelVector (toF g))) ^ 2 / k - Or - e₁ * radius (Z.submonoidEndHaveIPrime D.saturatedFiltration)) /
           ((k : ℝ) * a₀ ^ 2) := by ring
       _ ≤ _ := h
   rw [mul_div_assoc] at h2

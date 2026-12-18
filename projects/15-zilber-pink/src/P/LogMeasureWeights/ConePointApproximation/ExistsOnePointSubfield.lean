@@ -45,7 +45,7 @@ theorem existsOnePointSubfield (hW : IooCondition) {N' : Finset (OnePoint (ZMod 
             δ * (√(cardEqT p n a a) + √(cardEqT p n c c)) ≤
           conePairing (submonoidEnd.coeffEqSupport _ (spanRange S n a L ⊞₂ spanRange S n c L')) η) ∧
       (∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η) ∧
-      (∀ B : FamElimInrDepNilData, -eNNRealLeMetric p n A - eNNRealLeMetric p n C - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) η) ∧
+      (∀ B : RenamedBlock, -eNNRealLeMetric p n A - eNNRealLeMetric p n C - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) η) ∧
       η.ringHomEqSupport ≤ ∑ m ∈ Finset.range n, ∫ μ in windowRange p, ((A m μ : ℝ) - C m μ) * μ ∂logMeasure p ∧
       ∀ (N : Finset (OnePoint (ZMod p))), Disjoint N N' → ∀ (fIff : OnePoint (ZMod p) → J)
         (L L' : OnePoint (ZMod p) → MixedSampleSpace → ZMod (p ^ n)), (∀ v ∈ N, MatrixCondition_2 E₁ E₂ v (L v) (L' v)) →

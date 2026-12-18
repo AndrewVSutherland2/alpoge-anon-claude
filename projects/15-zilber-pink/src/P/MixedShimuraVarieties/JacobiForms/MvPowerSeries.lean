@@ -13,7 +13,7 @@ theorem addApplyMulAdd {Γ : Subgroup (submoduleAddSubmonoid g)} {f f' : Pt g �
   refine ⟨h.holo.add h'.holo, fun γ a τ b z => ?_, fun τ b z x y => ?_, fun γ c c0 => ?_⟩
   · simp only [Pi.add_apply, h.inv γ a τ b, h'.inv γ a τ b, mul_add]
   · show f τ _ + f' τ _ = _ * (f τ z + f' τ z)
-    rw [h.normLeN τ b, h'.normLeN τ b, mul_add]
+    rw [h.elliptic τ b, h'.elliptic τ b, mul_add]
   · obtain ⟨C, hC⟩ := h.bdd γ c c0
     obtain ⟨C', hC'⟩ := h'.bdd γ c c0
     refine ⟨C + C', fun τ a b z => (norm_add_le _ _).trans ?_⟩
@@ -33,11 +33,11 @@ theorem valueEqZero_15 : logLeNatAbs (1 : Fin n → ℂ) = 0 := by
   ext i j
   refine Fin.cases ?_ (fun i => ?_) i <;> simp [logLeNatAbs, diagonal_apply]
 
-theorem distBoundIdentity_29 (p : aevalIdentityFromCols g n) : mvPolynomialPolynomial_3 p = mvPolynomialPolynomial_3 (p.1, p.2.1, 1) + distBound_6 g (logLeNatAbs p.2.2) := by
+theorem distBoundIdentity_29 (p : JacobiAmbient g n) : mvPolynomialPolynomial_3 p = mvPolynomialPolynomial_3 (p.1, p.2.1, 1) + lowerRightBlock g (logLeNatAbs p.2.2) := by
   ext i j
   obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
   obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
-  simp only [mvPolynomialPolynomial_3, distBound_6, valueEqZero_15, Matrix.add_apply, reindex_apply, submatrix_apply, Equiv.symm_apply_apply]
+  simp only [mvPolynomialPolynomial_3, lowerRightBlock, valueEqZero_15, Matrix.add_apply, reindex_apply, submatrix_apply, Equiv.symm_apply_apply]
   rcases i with i | i <;> rcases j with j | j <;> simp
 
 theorem singleEqProd (μ : subalgebraInProof_3 (n + 1) ℚ) (α : Fin n → ℕ) (h : ∀ j, μ j.succ j.succ = α j / 2) {y : Fin n → ℂ}
@@ -176,7 +176,7 @@ theorem submoduleEqPow_6 (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : Valua
 theorem aevalIdentityIffSubgroup (H : LstSubgroupCondition) (st : SubgroupOverCondition) (polynomialMvPolynomial : MatrixPosSemidefCondition) (b1Impl : B1Impl) (generalPositionGt : SurjectiveDenSubgroupCondition) (G : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯)
     (D : distLeAdd g (n + 1) M (subInProof_14 n)) {Γ : Subgroup (submoduleAddSubmonoid g)} {subgroupInProof_15 : Subgroup (submoduleAddSubmonoid (g + (n + 1)))} (hP : ∀ γ ∈ subgroupInProof_15, baseVarInProof γ)
     (ex : ∀ γ₀ ∈ Γ, ∀ x : idealMvPowerSeries_2 g → ℤ, ∃ γ ∈ subgroupInProof_15, ProjectiveVarietiesCondition_5 γ γ₀ (comapIffValuation n x) 0) {h : Pt (g + (n + 1)) → ℂ} (hh : h ∈ F.isHomogeneousIdentity D.θ) :
-    ∃ f ∈ fromRowsInProof Γ n, ∀ p ∈ aevalIdentity_23 g n, f p = 0 ↔ ∃ γ ∈ subgroupInProof_15, h (arithmeticActionImpl γ.1 (mvPolynomialPolynomial_3 p)) = 0 := by
+    ∃ f ∈ fromRowsInProof Γ n, ∀ p ∈ jacobiDomain g n, f p = 0 ↔ ∃ γ ∈ subgroupInProof_15, h (arithmeticActionImpl γ.1 (mvPolynomialPolynomial_3 p)) = 0 := by
   classical
   obtain ⟨k, P, hom, -, rfl⟩ := hh
   obtain ⟨d₀, m₀, t1, t2⟩ := submoduleEqPow_6 H b1Impl G submoduleInProof_8 D

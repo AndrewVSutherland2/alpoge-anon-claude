@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.BoxEnumeration.ExplicitConstantsForm
+import P.EffectiveAbelianVarieties.BoxEnumeration.EncodedEquations
 import P.EffectiveAbelianVarieties.BoxEnumeration.BlockSizeLamIdentity
 
 namespace ExplicitAbelianVarieties.AbelianVarietyEnumeration
@@ -7,13 +7,13 @@ open GaloisIsCommMonObjOfIsProperOfTheory AckCondition
 
 variable {n : ℕ} (T : Fin n → Matrix (Fin n) (Fin n) ℤ)
 
-def explicitConstantsForm_9 (E : ℕ) (δ : Fin n → ℚ) (b : ℕ) : Finset (ExplicitConstantsFormImpl n) :=
+def explicitConstantsForm_9 (E : ℕ) (δ : Fin n → ℚ) (b : ℕ) : Finset (EncodedEquations n) :=
   let S := towerConstFactorial (b + n) (factorialNatAbs T δ b) E
   let k := (factorialInProof_12 (b + n) S).factorial
   let H := factorialInProof_22 (b + n) (factorialNatAbs T δ b) S + 2 * denseInProof_2 b k ^ 2
   explicitConstantsForm T δ b k H (blockSizeLamIdentity T H)
 
-def explicitConstantsForm_4 (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) (δ : Fin n → ℚ) (b : ℕ) : Finset (ExplicitConstantsFormImpl n) :=
+def explicitConstantsForm_4 (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) (δ : Fin n → ℚ) (b : ℕ) : Finset (EncodedEquations n) :=
   explicitConstantsForm_9 T (factorialRange e C (b + n)) δ b
 
 def NumberFieldBasisCondition_11 : Prop := ∀ e C, IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C → ∀ (K : snocLast) [NumberField K] (n : ℕ)

@@ -38,19 +38,19 @@ theorem cardEqSum (T : intermediateFieldInProof E J θ) (Q : SubringCondition_5 
   choose z z1Impl z2Impl using this
   refine ⟨fun h => s h * z h ^ 3, fun h => by
     rw [mul_pow, pow_right_comm, z1Impl]; obtain e | e := s1 h <;> norm_num [e], ?_⟩
-  rintro ⟨fa, pa, measureInProof_2⟩ ⟨fb, pb, submoduleInProof_8⟩ ⟨traceEqZero, pc, matrixInProof_8⟩ d ⟨xEqZero, pyImpl, my⟩ e
-  obtain rfl : d = (-(fa + fb + traceEqZero + xEqZero + xEqZero), -(pa + pb + pc + pyImpl + pyImpl), -(measureInProof_2 + submoduleInProof_8 + matrixInProof_8 + my + my)) := by
+  rintro ⟨fa, pa, measureInProof_2⟩ ⟨fb, pb, submoduleInProof_8⟩ ⟨traceEqZero, pc, matrixInProof_8⟩ d ⟨argumentInProof_444, pyImpl, my⟩ e
+  obtain rfl : d = (-(fa + fb + traceEqZero + argumentInProof_444 + argumentInProof_444), -(pa + pb + pc + pyImpl + pyImpl), -(measureInProof_2 + submoduleInProof_8 + matrixInProof_8 + my + my)) := by
     rw [two_zsmul, add_right_comm, ← add_assoc] at e
     exact eq_neg_of_add_eq_zero_right e
   clear e
-  obtain ⟨fd, h1⟩ : ∃ x, x = -(fa + fb + traceEqZero + xEqZero + xEqZero) := ⟨_, rfl⟩
+  obtain ⟨fd, h1⟩ : ∃ x, x = -(fa + fb + traceEqZero + argumentInProof_444 + argumentInProof_444) := ⟨_, rfl⟩
   obtain ⟨pd, h2⟩ : ∃ x, x = -(pa + pb + pc + pyImpl + pyImpl) := ⟨_, rfl⟩
   have := q (pa + fa) (-(pb + fb)) (-(pc + traceEqZero)) (-(pd + fd))
   rw [T.even, T.even, T.even,
-    show (1 / 2 : ℝ) • (pa + fa + -(pb + fb) + -(pc + traceEqZero) + -(pd + fd)) = pa + pyImpl + (fa + xEqZero) by rw [h1, h2]; module,
-    show (1 / 2 : ℝ) • (pa + fa + -(pb + fb) - -(pc + traceEqZero) - -(pd + fd)) = -(pb + pyImpl + (fb + xEqZero)) by rw [h1, h2]; module,
-    show (1 / 2 : ℝ) • (pa + fa - -(pb + fb) + -(pc + traceEqZero) - -(pd + fd)) = -(pc + pyImpl + (traceEqZero + xEqZero)) by rw [h1, h2]; module,
-    show (1 / 2 : ℝ) • (pa + fa - -(pb + fb) - -(pc + traceEqZero) + -(pd + fd)) = -(pd + pyImpl + (fd + xEqZero)) by
+    show (1 / 2 : ℝ) • (pa + fa + -(pb + fb) + -(pc + traceEqZero) + -(pd + fd)) = pa + pyImpl + (fa + argumentInProof_444) by rw [h1, h2]; module,
+    show (1 / 2 : ℝ) • (pa + fa + -(pb + fb) - -(pc + traceEqZero) - -(pd + fd)) = -(pb + pyImpl + (fb + argumentInProof_444)) by rw [h1, h2]; module,
+    show (1 / 2 : ℝ) • (pa + fa - -(pb + fb) + -(pc + traceEqZero) - -(pd + fd)) = -(pc + pyImpl + (traceEqZero + argumentInProof_444)) by rw [h1, h2]; module,
+    show (1 / 2 : ℝ) • (pa + fa - -(pb + fb) - -(pc + traceEqZero) + -(pd + fd)) = -(pd + pyImpl + (fd + argumentInProof_444)) by
       rw [h1, h2]; module] at this
   simp only [z2Impl] at this
   simp only [mvPolynomialEqDet, Prod.mk_add_mk, add_zero, ← h1, ← h2, subringInProof_7, ThetaFunctions.eeImpl, add_assoc (_ + pyImpl),

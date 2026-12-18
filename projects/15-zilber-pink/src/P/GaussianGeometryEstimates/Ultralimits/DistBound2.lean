@@ -17,7 +17,7 @@ private theorem depthNonneg_3 {𝔭 : valuationSubringInProof} (hWeightedHomogen
 theorem valueNonneg_101 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (z x : W.X) : 0 ≤ W.contDiffAtEqFderiv 𝔭 z x := by
   unfold contDiffAtEqFderiv
   linarith [W.matrixBound_9 𝔭 z x hWeightedHomogeneousComponent, MetricSpaceZeroMulActionCombClass.matrixIdentity z x]
-theorem subgroupEquivMatrixIdentityEq {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (g : ProjectiveVarietiesImpl) (z x : W.X) :
+theorem subgroupEquivMatrixIdentityEq {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (g : RenamingSeq) (z x : W.X) :
     W.contDiffAtEqFderiv 𝔭 (g • z) (g • x) = W.contDiffAtEqFderiv 𝔭 z x := by
   simp only [contDiffAtEqFderiv, W.subgroupEquiv_5 𝔭 g x hWeightedHomogeneousComponent, W.subgroupEquiv_6 𝔭 g z _ hWeightedHomogeneousComponent, W.matrixIdentity_11]
 private theorem valueEqZero_242 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (p) : W.limUnderAtTop 𝔭 0 p = 0 := by
@@ -93,16 +93,16 @@ theorem depthLeD {ι : Type} [Fintype ι] (𝔭 : ι → valuationSubringInProof
     mul_left_comm _ (ς : ℝ), mul_left_comm _ ((ς : ℝ) ^ 2), ← Finset.mul_sum] at hsum
   refine le_of_mul_le_mul_left ?_ injectivePos_2
   nlinarith
-theorem distIdentity_95 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {S : Set W.X} (h : W.ScalarColumnImageDepCondition 𝔭 S) {x y : W.X}
+theorem distIdentity_95 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {S : Set W.X} (h : W.IsClean 𝔭 S) {x y : W.X}
     (hx : x ∈ S) (hy : y ∈ S) : dist (W.ν 𝔭 x) (W.ν 𝔭 y) = dist x y := by
-  simp only [ScalarColumnImageDepCondition, contDiffAtEqFderiv, sub_eq_zero] at h
+  simp only [IsClean, contDiffAtEqFderiv, sub_eq_zero] at h
   have sq : dist x y ^ 2 ≤ dist x y * dist (W.ν 𝔭 x) (W.ν 𝔭 y) := by
     linarith [W.subLeDist_3 𝔭 x y (W.ν 𝔭 x) (W.ν 𝔭 y) hWeightedHomogeneousComponent, MetricSpaceZeroMulActionCombClass.distEqSubmodule x y, MetricSpaceZeroMulActionCombClass.matrixIdentity x y,
       h x hx x hx, h x hx y hy, h y hy x hx, h y hy y hy]
   refine le_antisymm (W.hDistBound 𝔭 x y hWeightedHomogeneousComponent) ?_
   nlinarith [dist_nonneg (x := x) (y := y), dist_nonneg (x := W.ν 𝔭 x) (y := W.ν 𝔭 y),
     W.hDistBound 𝔭 x y hWeightedHomogeneousComponent]
-theorem midIdentity_14 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {S : Set W.X} (h : W.ScalarColumnImageDepCondition 𝔭 S) {x y : W.X}
+theorem midIdentity_14 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {S : Set W.X} (h : W.IsClean 𝔭 S) {x y : W.X}
     (hx : x ∈ S) (hy : y ∈ S) (hm : (1 / 2 : ℝ≥0) • (x ⊞ y) ∈ S) :
     W.ν 𝔭 ((1 / 2 : ℝ≥0) • (x ⊞ y)) = IsCompleteCAT0.mid (W.ν 𝔭 x) (W.ν 𝔭 y) := by
   have g := IsCompleteCAT0.dist_sq_geodesicPoint_le (W.ν 𝔭 x) (W.ν 𝔭 y) (W.ν 𝔭 ((1 / 2 : ℝ≥0) • (x ⊞ y)))
@@ -119,7 +119,7 @@ theorem midIdentity_14 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousCom
     (y := IsCompleteCAT0.geodesicPoint (W.ν 𝔭 x) (W.ν 𝔭 y) (1 / 2))]
 theorem boundSubsingleton {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 0 < 𝔭.depth R) {S : Set W.X}
     (h : ∀ x ∈ S, ∀ z ∈ S, ∀ t : ℝ≥0, W.D (x ⊞ t • z) = W.D x + W.D (t • z)) :
-    W.ScalarColumnImageDepCondition 𝔭 S := by
+    W.IsClean 𝔭 S := by
   intro x hx z hz
   have hs := depthLeD W (fun _ : Unit => 𝔭) (fun _ => hWeightedHomogeneousComponent)
     (fun a b hab => (hab (Subsingleton.elim a b)).elim) x z 0
@@ -127,7 +127,7 @@ theorem boundSubsingleton {𝔭 : valuationSubringInProof} (hWeightedHomogeneous
   simp only [Finset.univ_unique, Finset.sum_singleton, one_smul] at hs
   refine le_antisymm ?_ (valueNonneg_101 W hWeightedHomogeneousComponent z x)
   nlinarith
-private theorem combEqMid {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {S : Set W.X} (h : W.ScalarColumnImageDepCondition 𝔭 S) {ι : Type}
+private theorem combEqMid {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {S : Set W.X} (h : W.IsClean 𝔭 S) {ι : Type}
     [Fintype ι] {Γ : ι → ι → ℝ} (c : CombAddIdentityMatrixCombData W.X ι Γ) (hc : Set.range c.comb ⊆ S)
     (a b : ι → ℝ≥0) :
     W.ν 𝔭 (c.comb ((1 / 2 : ℝ≥0) • (a + b))) =
@@ -137,7 +137,7 @@ private theorem combEqMid {𝔭 : valuationSubringInProof} (hWeightedHomogeneous
   rw [hm]
   exact midIdentity_14 W hWeightedHomogeneousComponent h (hc ⟨a, rfl⟩) (hc ⟨b, rfl⟩) (hm ▸ hc ⟨_, rfl⟩)
 theorem distLeE_3 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (x x' : W.X) (e N : ℝ)
-    (h : ∀ m : ℕ, ∃ (y : Fin m → W.X) (S S' : Set W.X), W.ScalarColumnImageDepCondition 𝔭 S ∧ W.ScalarColumnImageDepCondition 𝔭 S' ∧
+    (h : ∀ m : ℕ, ∃ (y : Fin m → W.X) (S S' : Set W.X), W.IsClean 𝔭 S ∧ W.IsClean 𝔭 S' ∧
       (∀ l, idealEqLog (y l) ≤ N) ∧ Pairwise (fun l l' => matrixInProof (y l) (y l') = 0) ∧
       (∃ (Γ Γ' : Option (Fin m) → Option (Fin m) → ℝ) (c : CombAddIdentityMatrixCombData W.X _ Γ)
         (c' : CombAddIdentityMatrixCombData W.X _ Γ'),
@@ -160,7 +160,7 @@ theorem distLeE_3 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponen
         (e₀ : ∀ l, c₀.comb (Pi.single (some l) 1) = y l) :=
       SumRangeAddCombTheory.distLePow_18 c₀ j (Pi.single none 1) (fun l => Pi.single (some l) 1) (N := N)
         (fun l => by rw [e₀ l]; exact hN l)
-        fun k l existsDenCast => by beta_reduce; rw [e₀, e₀]; exact hYIdentity_2 existsDenCast
+        fun k l argumentInProof_398 => by beta_reduce; rw [e₀, e₀]; exact hYIdentity_2 argumentInProof_398
     have d1 := box c fun l => (hy l).1
     have d2 := box c' fun l => (hy l).2
     beta_reduce at spanUniv_33 d1 d2

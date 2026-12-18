@@ -13,13 +13,13 @@ def NormedAddCommGroupNormedSpace_3 : Prop := ∀ (p : Type) [Fintype p] [Decida
       ∃ C : Matrix (Fin r) (Fin r) ℤ, M * B = B * C ∧ C.det ^ 2 = 1
 structure SubmoduleAnalyticOnNhdAnalyticAtIs {g : ℕ} (φ : submoduleInProof_9 g → ℝ) : Prop where
   analyticAtGtPolynomial : AnalyticOnNhd ℝ φ (submoduleInProof_11 g)
-  sub : ∀ (τ : ℂ → submoduleInProof_9 g) (u : ℂ), AnalyticAt ℂ τ u → τ u ∈ submoduleInProof_11 g → 0 ≤ relativeInequalityAtDet (fun z => φ (τ z)) u
+  sub : ∀ (τ : ℂ → submoduleInProof_9 g) (u : ℂ), AnalyticAt ℂ τ u → τ u ∈ submoduleInProof_11 g → 0 ≤ laplacian (fun z => φ (τ z)) u
   matrixEqFinitePlace : ∃ C : ℝ, 0 ≤ C ∧ ∀ v ∈ submoduleInProof_11 g, ∀ X : ℝ, 2 ≤ X → (∀ i j, |castAddNatAdd v i j| ≤ X) → φ v ≤ C * Real.log X
 def NormedAddCommGroupNormedSpace_10 : Prop := ∀ (g : ℕ) (p r : Type) [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r]
   (R : MatrixMatrixMvPolynomialSymData g p) (B : Matrix p r ℝ), Function.Injective B.mulVec →
     SubmoduleAnalyticOnNhdAnalyticAtIs (fun v => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd v)) B) ∧
     ∀ (τ : ℂ → submoduleInProof_9 g) (u : ℂ), AnalyticAt ℂ τ u → τ u ∈ submoduleInProof_11 g →
-      relativeInequalityAtDet (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u = 0 →
+      laplacian (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u = 0 →
       ∃ C : Matrix r r ℝ, R.matrixInProof_114 (matrixInProof_35 ℝ (fun z => castAddNatAdd (τ z)) u 1) * B = B * C
 def existsBoundOfContinuousOnMap : Prop := U1Impl → IdealCondition → submoduleMatrix_9 → NormedAddCommGroupNormedSpace_10
 def MvPolynomialSubgroupCondition_35 : Prop := ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
@@ -39,11 +39,11 @@ def MvPolynomialSubgroupCondition_27 : Prop := ∀ (g : ℕ) (d e : Type) [Finty
     ∀ (g' : ℕ) (X : PderivGtCondition S Γ g'), ∀ (φ : submoduleInProof_9 g' → ℝ) (c : ℝ), ContinuousOn φ (submoduleInProof_11 g') →
     (∀ γ : Γ, ∀ v ∈ submoduleInProof_11 g', φ (submoduleInProof_13 (X.π γ) v) = φ v) →
     (∀ w, MvPolynomial.eval w h ≠ 0 → ∃ q, (w, q) ∈ S ∧ φ (X.pr q.1) = c) →
-    ∃ finsuppStrictBound σ, AnalyticAt ℂ σ finsuppStrictBound ∧ ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ S ∧ φ (X.pr (σ w).1) = c
+    ∃ argumentInProof_399 σ, AnalyticAt ℂ σ argumentInProof_399 ∧ ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ S ∧ φ (X.pr (σ w).1) = c
 def MvPolynomialSubgroupCondition_38 : Prop := ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
   (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S →
     ∀ (g' : ℕ) (X : PderivGtCondition S Γ g'), ∀ L : Submodule ℝ (matrixSymplecticGroup g' ℝ),
-    (∃ finsuppStrictBound σ, AnalyticAt ℂ σ finsuppStrictBound ∧ ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ S ∧
+    (∃ argumentInProof_399 σ, AnalyticAt ℂ σ argumentInProof_399 ∧ ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ S ∧
       ∀ z : d → ℂ, matrixInProof_35 ℝ (fun y => castAddNatAdd (X.pr (σ y).1)) w z ∈ L) →
     ∀ p ∈ S, ∀ p' ∈ S, castAddNatAdd (X.pr p.2.1) - castAddNatAdd (X.pr p'.2.1) ∈ L
 def IdealConditionMvPolynomialCondition : Prop := IdealCondition → AddSubgroupCardCondition → MvPolynomialSubgroupCondition_38

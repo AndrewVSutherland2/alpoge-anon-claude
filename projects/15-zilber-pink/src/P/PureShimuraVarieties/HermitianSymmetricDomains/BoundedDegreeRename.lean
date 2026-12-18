@@ -83,8 +83,8 @@ theorem arithmeticEqMvPolynomial (a : StarCastGtCondition D g) (hy : y ∈ D.X) 
   rw [c.op.2.2.2.2] at g1 g2
   have d : (1 + c.B * ((A - 1) * G)).det = A.det := by
     rw [det_one_add_mul_comm, Matrix.mul_assoc, g2, mul_one, add_sub_cancel]
-  have k : (D.natDegreeNeEval_2 D.y₀ * g' * D.e2 (c.B *ᵥ v) * D.natDegreeNeEval_2 D.y₀ + (1 - D.natDegreeNeEval_2 D.y₀))ᵀ * isKillingDistinct D.L ℂ *
-      (1 + c.B * ((A - 1) * G)) = isKillingDistinct D.L ℂ := mvPolynomialIdentity_4 fun u x => by
+  have k : (D.natDegreeNeEval_2 D.y₀ * g' * D.e2 (c.B *ᵥ v) * D.natDegreeNeEval_2 D.y₀ + (1 - D.natDegreeNeEval_2 D.y₀))ᵀ * killingMatrix D.L ℂ *
+      (1 + c.B * ((A - 1) * G)) = killingMatrix D.L ℂ := mvPolynomialIdentity_4 fun u x => by
     have b : ∀ s w, lamNeZero_2 D (D.natDegreeNeEval_2 D.y₀ *ᵥ s) (c.B *ᵥ w) = lamNeZero_2 D s (c.B *ᵥ w) := fun s w => by
       rw [← mapSmulMapSubEq, MonodromyFramework.AlgImpl.xIdentity_16 (mulVecMulVecMemEq c w)]
     have a := e3Impl _ (G *ᵥ x) (MonodromyFramework.AlgImpl.addIdentityMulVecNegEq D.mem u)
@@ -152,7 +152,7 @@ theorem pderivDivisibilityIdentity_2 (h : D.subsemiringDep D α) (hy : y ∈ D.X
   rfl
 
 omit hc ce cn in
-theorem subringPos (lv : PureShimura.F.CanonicalHeightsImpl) (wo : MonodromyFramework.SubringMatrixCondition) (sl : SL) {C : D.BaseBaseIsAlgebraicYData} (w : mvPolynomialInProof_2.submoduleInProof_3 D 3 (C.θ 3) k) (h : D.subsemiringDep D α) : ∃ M, 0 < M ∧ 3 ∣ M ∧
+theorem subringPos (lv : PureShimura.F.MemCongruenceSubgroupIff) (wo : MonodromyFramework.SubringMatrixCondition) (sl : SL) {C : D.BaseBaseIsAlgebraicYData} (w : mvPolynomialInProof_2.submoduleInProof_3 D 3 (C.θ 3) k) (h : D.subsemiringDep D α) : ∃ M, 0 < M ∧ 3 ∣ M ∧
     (∀ i, D.subringInProof_4 M k (sNeMass α k (polynomialMvPolynomial C i))) ∧ ∀ a, D.subringInProof_4 M (k * ((c.N + 1) * k + 1)) (bbImpl C c k α a) := by
   obtain ⟨M, p, s⟩ := (sl D α h).1 3 three_pos
   have a1 : ∀ i, D.subringInProof_4 (3 * M) k (polynomialMvPolynomial C i) := fun i => subringInProof_77 lv (dvd_mul_right _ _) (subringGt w i)
@@ -165,7 +165,7 @@ theorem subringPos (lv : PureShimura.F.CanonicalHeightsImpl) (wo : MonodromyFram
   exact this
 
 omit c in
-theorem boundedDegreeRename_2 (lv : PureShimura.F.CanonicalHeightsImpl) (wo : MonodromyFramework.SubringMatrixCondition) (sl : SL) : MeasurableCondition_2 := fun D C c k w α h a => by
+theorem boundedDegreeRename_2 (lv : PureShimura.F.MemCongruenceSubgroupIff) (wo : MonodromyFramework.SubringMatrixCondition) (sl : SL) : MeasurableCondition_2 := fun D C c k w α h a => by
   obtain ⟨M, -, -, a1, a2⟩ := subringPos c lv wo sl w h
   refine ⟨(a2 a).1, fun γ i x hx => ⟨?_, ?_⟩⟩
   · refine congrArg (· * _) (pderivDivisibilityIdentity c (fun j y hy => ?_) hx)

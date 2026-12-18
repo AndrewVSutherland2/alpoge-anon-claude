@@ -48,8 +48,8 @@ theorem flatIdentity_9 (U : M.Sub Unit) : flat ((subInProof_106 n U).pow ι) = U
 
 theorem flatIdentity_4 (A : (M.existsSubalgebraAlgebraicIndependent n).Sub ι) (B : (M.existsSubalgebraAlgebraicIndependent n).Sub κ) :
     flat (A.directSum B) = ((flat A).directSum (flat B)).comap (selImpl R (Equiv.sumProdDistrib ι κ n).symm) := by
-  refine Sub.ext fun x => flatIffElim.trans <| (Sub.directSumSubmodulesIffInl (M := M.existsSubalgebraAlgebraicIndependent n) (x := fun i k => x (i, k))).trans ?_
-  exact Iff.symm (Sub.comapSubmoduleIff_2.trans Sub.directSumSubmodulesIffInl)
+  refine Sub.ext fun x => flatIffElim.trans <| (Sub.directSumIffInl (M := M.existsSubalgebraAlgebraicIndependent n) (x := fun i k => x (i, k))).trans ?_
+  exact Iff.symm (Sub.comapIff_2.trans Sub.directSumIffInl)
 
 omit [Fintype ι] in
 theorem selEqOne [DecidableEq ι] (e : κ ≃ ι) : selImpl R e.symm * selImpl R e = 1 := by

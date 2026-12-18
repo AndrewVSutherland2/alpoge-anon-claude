@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -21,7 +21,7 @@ def AevalIdentityArithmeticAction : Prop := ∀ g, ∃ C : ℝ, 1 ≤ C ∧ ∀ 
       (∀ κ' τ'', 0 ≤ κ' → Eqv κ' τ' τ'' → Eqv (κ * κ') τ τ'') ∧ (∀ γ : submoduleAddSubmonoid g, Eqv κ (arithmeticActionImpl γ.1 τ) (arithmeticActionImpl γ.1 τ')) ∧
       (∀ B, Bd B (ofRealIdentity τ) → Bd (κ * B) (ofRealIdentity τ')) ∧
       ∀ (B : ℝ) (γ : submoduleAddSubmonoid g), τ' = arithmeticActionImpl γ.1 τ → Bd B (ofRealIdentity τ) → Bd (C * B * κ) γ.1 ∧ Bd (C * B * κ) (γ⁻¹).1
-def CoefficientNormAnalyticOnNhd : Prop := coefficientNormImpl → TendstoFilterCondition → AevalIdentityArithmeticAction
+def CoefficientNormAnalyticOnNhd : Prop := ComplexStructureFacts → TendstoFilterCondition → AevalIdentityArithmeticAction
 def AnalyticOnNhdMapsToCondition_7 : Prop := ∀ (g : ℕ) (β : ℂ → submoduleInProof_9 g), AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof (submoduleInProof_11 g) → ∀ u₀ ∈ HsInProof, ∀ u ∈ HsInProof,
   Eqv (‖u - (starRingEnd ℂ) u₀‖ ^ 2 / (u.im * u₀.im)) (sym (β u₀)) (sym (β u))
 def EqvSymCondition_2 : Prop := BallEqvCondition → AevalIdentityArithmeticAction → AnalyticOnNhdMapsToCondition_7
@@ -85,7 +85,7 @@ def MapsToCondition : Prop := ∀ g, (∀ j, ∃ π : submoduleInProof_9 (g + g)
     (∀ (γ : submoduleAddSubmonoid (g + g)) (δ : Bool → submoduleAddSubmonoid g), γ.1 = fromBlocksSubmatrix (fun j => (δ j).1) →
       submoduleInProof_13 γ (fromBlocksSym v) = fromBlocksSym fun j => submoduleInProof_13 (δ j) (v j)) ∧
     ∀ κ (v' : Bool → submoduleInProof_9 g), (∀ j, v' j ∈ submoduleInProof_11 g) → Eqv κ (sym (fromBlocksSym v)) (sym (fromBlocksSym v')) → ∀ j, Eqv κ (sym (v j)) (sym (v' j)))
-def CoefficientNormMvPolynomialCondition : Prop := coefficientNormImpl → SequenceOfBlowupsCondition.NumberFieldIsCMCondition → SequenceOfBlowupsCondition.IdealCondition → SupIdentityCondition → MapsToCondition
+def CoefficientNormMvPolynomialCondition : Prop := ComplexStructureFacts → SequenceOfBlowupsCondition.NumberFieldIsCMCondition → SequenceOfBlowupsCondition.IdealCondition → SupIdentityCondition → MapsToCondition
 def MvPolynomialSubgroupCondition_8 : Prop := ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Bool → Set (inrIdentitySubmodule g d e))
   (Γ : Bool → Subgroup (submoduleAddSubmonoid g)), (∀ j, MvPolynomialSubgroupMemZeroLocusData h (S j) (Γ j) ∧ SubgroupCardCondition (S j)) →
   (∀ x : (d → ℂ) × (e → ℂ), eval x.1 h ≠ 0 → ∃ W ∈ 𝓝 x, Set.InjOn Prod.fst (W ∩ {y | ∃ j v, (y.1, (v, y.2)) ∈ S j})) →

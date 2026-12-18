@@ -148,14 +148,14 @@ theorem sumNonneg_2 : MatrixConditionCondition_20 := by
     have l2Impl : Real.log (R₂ (y ω.2) ω.2) = -j ω.2 := by
       rw [hR₂, Real.log_div b1Impl.ne' (b1Impl.trans_le b2Impl).ne', hj]; ring
     have hsum := add_pos hr1 hr2Impl
-    have differentiableOnEqExp : Real.log (κ * ((R₁ (x ω.1) ω.1 + R₂ (y ω.2) ω.2) / 2)) =
+    have argumentInProof_397 : Real.log (κ * ((R₁ (x ω.1) ω.1 + R₂ (y ω.2) ω.2) / 2)) =
         Real.log κ + Real.log (R₁ (x ω.1) ω.1 + R₂ (y ω.2) ω.2) - Real.log 2 := by
       rw [Real.log_mul hκ.ne' (div_pos hsum two_pos).ne', Real.log_div hsum.ne' two_ne_zero]; ring
     have k1Impl := Real.log_le_log hr1 (le_add_of_nonneg_right hr2Impl.le)
     have k2Impl := Real.log_le_log hr2Impl (le_add_of_nonneg_left hr1.le)
     have : -Real.log (R₁ (x ω.1) ω.1 + R₂ (y ω.2) ω.2) ≤ min (i ω.1) (j ω.2) :=
       le_min (by linarith) (by linarith)
-    rw [differentiableOnEqExp]; linarith
+    rw [argumentInProof_397]; linarith
   set p := (μ₁.inlMemInr μ₂).arithmeticOrder fun ω => x ω.1 ≠ m (W ω) with hSpanIdentity
   have hsplit : ∑ ω ∈ (μ₁.inlMemInr μ₂).supp, (μ₁.inlMemInr μ₂).w ω *
       (if x ω.1 ≠ m (W ω) then (Real.log 2 - Real.log κ) + min (i ω.1) (j ω.2) else -Real.log (1 - κ)) =

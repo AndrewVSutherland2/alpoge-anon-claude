@@ -74,7 +74,7 @@ theorem RegularImpl.inlMemInr (h : RegularImpl X m' f') {ι : Type} {a : ι → 
     exact (ha i).mul ih
 
 theorem containsSpecialLinear_8 (h : ∀ i, ∃ τ : X.K, τ ≠ 0 ∧ RegularImpl X m τ ∧ RegularImpl X m (X.x i * τ)) :
-    ContainsSpecialLinearImpl X ((M + 1) * m) := by
+    CanonicalGeHyperplane X ((M + 1) * m) := by
   choose τ h₀ h₁ h₂ using h
   refine ⟨∏ i, τ i, Finset.prod_ne_zero_iff.2 fun i _ => h₀ i, fun i => ?_⟩
   have := (h₁ 0).inlMemInr (a := fun b => (if i = b then X.x b else 1) * τ b) (m := m) (fun b => by

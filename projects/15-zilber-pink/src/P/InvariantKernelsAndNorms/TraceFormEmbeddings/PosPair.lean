@@ -13,7 +13,7 @@ variable [PureShimuraBounds.SizeBounds.Sc]
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.sourceInProof
-open Matrix Finset SubmoduleSystem PureShimura.L PureShimura.Top.U Polynomial NumberField Filter
+open Matrix Finset TraceFormEmbeddings PureShimura.L PureShimura.Top.U Polynomial NumberField Filter
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition PrimeMatrixCondition Pair DenMatrixCondition)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition IsFieldAdjoinCondition MvPolynomialTopCondition_54)
 open E.TraceCompCommExtIffMulVecTheory (prodGt mvPolynomialIff_2 LtImpl elimSubmodule)
@@ -34,12 +34,12 @@ theorem posPair (existsMemPtsSubMembership : MvPolynomialTopCondition_54) (mapMa
   obtain ⟨zeroLocusGt, elimInProof_5, existsMemPtsSubMembership⟩ := (existsMemPtsSubMembership n).ex
   obtain ⟨_, _, -, mapMapEvalEq⟩ := mapMapEvalEq D₀ y₀ t₀ existsMvPolynomialIdeal.cut n
   obtain ⟨caImpl, boundedDegreePolynomial, isIntegralDistinct_6⟩ := (isIntegralDistinct_6 (n * n)).ex
-  choose addBound_2 hRelativeInequalityAtIdentity hct using fun i => (Bc.matrixEqPow_8 s₀ (existsMvPolynomialIdeal.cut.inv i).2.2.1).ex
+  choose addBound_2 argumentInProof_314 hct using fun i => (Bc.matrixEqPow_8 s₀ (existsMvPolynomialIdeal.cut.inv i).2.2.1).ex
   generalize hK : N + 1 + (zeroLocusGt + 1) * caImpl = K
-  have bbImpl := PureShimuraBounds.W.ContainsSpecialLinearCondition_4.fin (k := PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 24) bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial hRelativeInequalityAtIdentity (by decide)
+  have bbImpl := PureShimuraBounds.W.ContainsSpecialLinearCondition_4.fin (k := PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 24) bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial argumentInProof_314 (by decide)
   rw [hN, hK] at bbImpl
   refine .intro _ (b := bbImpl) (.intro q (b := ⟨fun R s => (mulSumProdUnivTwo.mono (by decide)).le R s.1⟩) fun D ι X t s₁ totalDegreeIffEval b ex => ?_)
-  clear bbImpl mulSumProdUnivTwo bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial hRelativeInequalityAtIdentity hN
+  clear bbImpl mulSumProdUnivTwo bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial argumentInProof_314 hN
   generalize hc : K * 20 + (addBound_2 0 + addBound_2 1 + C₁ + n * n * N ^ 2 * C₂ * m₀) = c
   have finrankEqSubmodule : ∀ {i j}, i ≤ j → (X + 2) ^ i ≤ (X + 2) ^ j := Nat.pow_le_pow_right (by omega)
   obtain ⟨factorialBound, -, fderivEqAdd, lieLeNorm⟩ := mapMapEvalEq D ι X t s₁ totalDegreeIffEval b ex
@@ -51,9 +51,9 @@ theorem posPair (existsMemPtsSubMembership : MvPolynomialTopCondition_54) (mapMa
     fun φ x => (ComplexEmbedding.IsReal.coe_embedding_apply _ x).symm⟩
   have hτ : ∀ x, (AddSubmonoidTotalDegreeCondition_2 F x : ℝ) = ∑ φ, τ φ x := fun x => Complex.ofReal_injective (by
     simp only [Complex.ofReal_sum, ← hTraceIdentity_2, Complex.ofReal_ratCast]; exact trace_eq_sum_embeddings ℂ (K := ℚ) (L := F) (x := x))
-  obtain ⟨dimInProof_29, finsuppStrictBound, w1Impl, w2Impl⟩ := hat (R := F) p
+  obtain ⟨dimInProof_29, argumentInProof_399, w1Impl, w2Impl⟩ := hat (R := F) p
   obtain ⟨η, a2, hη⟩ := w2Impl ε g.c
-  obtain ⟨j, -, hj⟩ := g.matrixDep b s₀ finsuppStrictBound
+  obtain ⟨j, -, hj⟩ := g.matrixDep b s₀ argumentInProof_399
   have j2Impl : mvPolynomialInProof_5 F a₀ * mvPolynomialInProof_5 F a₀ * η = j • η := (mulIdentity_34 rfl a2).trans (completeSpaceCoeMemConnected hB fun u =>
     (forallFinTwoSignIdentityMap hη w1Impl u).symm.trans ((congrArg (matrixZModEqEval_2 F ρ₀ <| · *ᵥ u) hj).trans (rangeMemSubring hη j u)))
   have hPowEqMulLeMulOfNonnegRight_3 : η * η = η := completeSpaceCoeMemConnected hB fun u => (forallFinTwoSignIdentityMap hη hη u).symm.trans ((congrArg (matrixZModEqEval_2 F ρ₀ <| · *ᵥ u) g.g.idImpl).trans (hη u))
@@ -126,8 +126,8 @@ theorem posPair (existsMemPtsSubMembership : MvPolynomialTopCondition_54) (mapMa
     rw [← hQ]; push_cast; ring
   have cl : ∀ {b c} {ψ : FlipCondition b ℚ} (A : Matrix (Fin b) (Fin c) F), ψ.det ≠ 0 → mvPolynomialInProof_5 F ψ⁻¹ * (mvPolynomialInProof_5 F ψ * A) = A := fun A h => by
     rw [← Matrix.mul_assoc, ← mvPolynomialIdentity_15, nonsing_inv_mul _ h.isUnit, mvPolynomialEqOne, Matrix.one_mul]
-  have hProdMemIdentity := (iN coreInProof_4).mul (frameFrame (A := mvPolynomialInProof_5 F (isKillingDistinct D₀.L ℚ) * G) fun w Z _ e u v => by
-    have k : mvPolynomialInProof_5 F (isKillingDistinct D₀.L ℚ) = isKillingDistinct D₀.L F := Matrix.ext fun _ _ => Rat.cast_intCast _
+  have hProdMemIdentity := (iN coreInProof_4).mul (frameFrame (A := mvPolynomialInProof_5 F (killingMatrix D₀.L ℚ) * G) fun w Z _ e u v => by
+    have k : mvPolynomialInProof_5 F (killingMatrix D₀.L ℚ) = killingMatrix D₀.L F := Matrix.ext fun _ _ => Rat.cast_intCast _
     rw [g.g.evalIdentity_3 (k ▸ GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory.subalgebraMatrix.isKillingDistinct fun x => (mvPolynomialIff_2.1 g.c x).symm) (C := ω w * ι) (by
       rw [mvPolynomialIdentity_15, ← Matrix.mul_assoc, g.o, Matrix.smul_mul, g.i]), ← g.isKillingDistinct, ← e]
     simp only [mul_apply, transpose_apply, mul_sum, sum_mul, ← mul_assoc, mul_right_comm (r : ℚ)]

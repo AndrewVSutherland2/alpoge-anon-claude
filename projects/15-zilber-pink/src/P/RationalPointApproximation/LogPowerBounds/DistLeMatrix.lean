@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -82,9 +82,9 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
   set c := w.derivationInProof.core P
   set D := w.derivationInProof.digits P
   set F : ℝ → ℝ≥0 := aevalEqRange P f with hArgIdentity
-  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.fueterPolyaConjectureStatement.1 P
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by linarith
-  have hToNNRealEqCoeToNNReal_5 : ((l.toNNReal : ℝ≥0) : ℝ) = l := Real.coe_toNNReal _ hAlgebraMapNeZero.le
+  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.window_spec.1 P
+  have argumentInProof_405 : (0 : ℝ) < l := by linarith
+  have hToNNRealEqCoeToNNReal_5 : ((l.toNNReal : ℝ≥0) : ℝ) = l := Real.coe_toNNReal _ argumentInProof_405.le
   have hIntermediateFieldIdentity_3 : ∀ μ, F μ ≤ f μ := fun μ => Set.indicator_le_self _ _ μ
   have monicInProof_34 : Measurable F := measurableGt hIooIdentity hfm
   have depInProof_134 : ∀ μ, (F μ : ℝ) ≤ l := fun μ => le_trans (by exact_mod_cast hIntermediateFieldIdentity_3 μ) (hfl μ)
@@ -154,7 +154,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
           · rw [hPolynomialIdentityIdentity_7, hAddBound_23]
             refine (le_of_eq (RadialMetricAction.distIdentity ..)).trans ?_
             rw [hToNNRealEqCoeToNNReal_5]
-            exact mul_le_mul_of_nonneg_left (hy _ hZModConditionEqBy_2) hAlgebraMapNeZero.le
+            exact mul_le_mul_of_nonneg_left (hy _ hZModConditionEqBy_2) argumentInProof_405.le
       _ = l * f₀ + 2 := by ring
   have hδ : 0 ≤ l * f₀ + 2 := by positivity
   have hf2 := measureLePow hIooIdentity hfm hl hfl hfμ hsupp
@@ -177,7 +177,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
     simp only [h]
     rw [show (E.h w.W.mass) = E.saturatedFiltration from rfl, BinaryForms.Data.stepIdentityUnusedVariablesEq _ hoff]
   have extInProof : IsUniformLocal E₁ := submoduleSubmoduleHA hE
-  have hU2Impl : IsUniformLocal E₂ := submoduleHASubmodule hE
+  have argumentInProof_197 : IsUniformLocal E₂ := submoduleHASubmodule hE
   refine ⟨?_, ?_⟩
   · have hQmem : (Q : ℤ) ∈ insert (Q : ℤ) ((Finset.univ : Finset (Fin k)).image fun v : Fin k => -((v : ℕ) : ℤ)) :=
       Finset.mem_insert_self _ _
@@ -199,7 +199,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
     have hT : w.derivationInProof.indicatorIdentity P (fun μ => measurableNNReal k f μ / l.toNNReal) (digitAt (P : ℕ) 0 ∘ E₁) ⊞₂
         w.derivationInProof.indicatorIdentity P (fun μ => (f μ - measurableNNReal k f μ) / l.toNNReal) (digitAt (P : ℕ) 0 ∘ E₂) = l.toNNReal⁻¹ • T' := by
       unfold ZeroFreeHalfPlane.PairMemDomUpperData.indicatorIdentity
-      rw [indicatorOfMemDivEqInvMulGt, indicatorOfMemDivEqInvMulGt, hc1, hc2Impl, D.smul hEqnEqBy (zMod_17 extInProof), D.smul asIdealInProof_4 (zMod_17 hU2Impl), c.isometryDistEqEq,
+      rw [indicatorOfMemDivEqInvMulGt, indicatorOfMemDivEqInvMulGt, hc1, hc2Impl, D.smul hEqnEqBy (zMod_17 extInProof), D.smul asIdealInProof_4 (zMod_17 argumentInProof_197), c.isometryDistEqEq,
         c.isometryDistEqEq, updateInProof_23, c.coneIdentityMatrixEq, RadialMetricAction.boxIdentity]
     have : c.W'.IsDense := c.dense
     have spanUniv_33 : T'.firstMoment = 0 := by
@@ -250,4 +250,4 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
     rw [sqrtLog_7]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

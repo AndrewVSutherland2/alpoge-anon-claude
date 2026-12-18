@@ -78,7 +78,7 @@ theorem rangeBoundGtSqrtLog (w : PairMemDomUpperData) {P : Nat.Primes} (h7 : 7 �
   · have hConeIdentity_2 : w.lNeCard P n ![toNNRealInProof_2 (minMaxMaxLam t ((k : ℝ) * t)) e om, toNNRealInProof_3 e om] ![submoduleZMod_135, submoduleZMod_136] =
         (w.core P).evalEqZero_2 (spanRange (w.sys P h7) n (toNNRealLam t ((k : ℝ) * t) e om) submoduleZMod_135 ⊞₂
           spanRange (w.sys P h7) n (toNNRealInProof_7 e om) submoduleZMod_136) := by
-      simp only [PairMemDomUpperData.lNeCard, spanIdentity_23, PairMemDomUpperData.coneImpl, dif_pos h7, Core.coneIdentityMatrixEq, toNNRealLam, toNNRealInProof_7,
+      simp only [PairMemDomUpperData.lNeCard, spanIdentity_23, PairMemDomUpperData.localDigitFiltration, dif_pos h7, Core.coneIdentityMatrixEq, toNNRealLam, toNNRealInProof_7,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     set spanRangeSys := spanRange (w.sys P h7) n (toNNRealLam t ((k : ℝ) * t) e om) submoduleZMod_135 ⊞₂ spanRange (w.sys P h7) n (toNNRealInProof_7 e om) submoduleZMod_136
       with sysInProof_2
@@ -153,7 +153,7 @@ theorem notNonemptyIffEqEmptySumEmpty : NeZeroLogCondition_2 := by
     rwa [← inv_pow] at h1
   have num := fun P (hP : P ∈ ω.S) =>
     PowLeNamesEtaSideData.logBound_156 hS ht hk hY (hPowEqMono P hP).1 (hPowEqMono P hP).2 hq' hLogIdentity_15
-  obtain ⟨⟨hnS, -, ht1Impl, hk3, -, -, differentiableOnEqExp⟩, ⟨expInProof_149, -, hRangeBoundLeY, -, -, -⟩, ⟨hOneIdentity_12, hN2, hkH, hSYImpl⟩, -, -, -⟩ := num P₀ hP₀
+  obtain ⟨⟨hnS, -, ht1Impl, hk3, -, -, argumentInProof_397⟩, ⟨expInProof_149, -, hRangeBoundLeY, -, -, -⟩, ⟨hOneIdentity_12, hN2, hkH, hSYImpl⟩, -, -, -⟩ := num P₀ hP₀
   have hζ1 : (S ^ 300)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ hS1)
   refine ⟨?_, locIdentity_29 hOneIdentity_12 hN2 hS1 hSYImpl consValFinOne hζ1 hq⟩
   intro om hom hle hstepImpl _
@@ -188,7 +188,7 @@ theorem notNonemptyIffEqEmptySumEmpty : NeZeroLogCondition_2 := by
     intro P hP
     obtain ⟨⟨hSys_4, hnp, hCoeffEqAlgebraMap, hAddEqHk, zeroLeCardDistinct, hYLeP, hFinrankIdentity_3⟩, ⟨hByIdentity_9, hPBound_12, hSys_5, hPY, hAddBound_18, hSubLeMul⟩, ⟨hSys_3, hPowEqPowLePowRight_8, -, -⟩,
       ⟨coprimeCard, hQ, -, hτ, -, -, hCardLeG_2⟩, ⟨hValueNonneg_4, hSumMemPowerset, hδ1, hValuationEqNeZero⟩, -⟩ := num P hP
-    exact existsSubmoduleZMod_5 (w.sys P (h7 P hP)) w.fueterPolyaConjectureStatement hyps hSys_3 hPowEqPowLePowRight_8 hYLeP hQ coprimeCard hS1 hSys_4 hnp hFinrankIdentity_3 hCoeffEqAlgebraMap
+    exact existsSubmoduleZMod_5 (w.sys P (h7 P hP)) w.window_spec hyps hSys_3 hPowEqPowLePowRight_8 hYLeP hQ coprimeCard hS1 hSys_4 hnp hFinrankIdentity_3 hCoeffEqAlgebraMap
       (by omega) hSys_5 hSubLeMul hValuationEqNeZero (by positivity) hAddBound_18 hAddEqHk zeroLeCardDistinct hτ hCardLeG_2 hValueNonneg_4 hSumMemPowerset hδ1 (by positivity)
   choose submoduleZMod_135 submoduleZMod_136 hE hI using hex
   have logHeightLeFinrank : ∀ᶠ I in Filter.atTop, ∀ P ∈ ω.S, ∀ hP : P ∈ ω.S,

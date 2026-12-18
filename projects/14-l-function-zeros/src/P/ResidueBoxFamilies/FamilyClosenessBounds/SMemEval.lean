@@ -28,7 +28,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtT
 theorem sMemEval {Γ : Type} [Fintype Γ] [AddCommGroup Γ] {q' : ℕ} [NeZero q'] {δ : ℝ}
     (hTBound_2 : (100 : ℝ) ≤ sc.T) (he : 100 * sc.e * sc.T ≤ 1 / sc.T) (hLogBound_77 : Real.log Q ≤ sc.T / 2)
     (hQ : (q : ℝ) * sc.T ^ 10 ≤ Q) (hQ' : (q' : ℝ) * sc.T ^ 10 ≤ Q)
-    (differentiableOnEqExp : Real.log (Fintype.card (ZMod Q × Γ)) ≤ sc.T)
+    (argumentInProof_397 : Real.log (Fintype.card (ZMod Q × Γ)) ≤ sc.T)
     (J : w.AtTopMeasureCondition sc Q a) {ζ : NeZeroFamZModCellData w sc q a} {ζ' : NeZeroFamZModCellData w sc q' a} (hζ : NeZeroSubmoduleZModData ζ) (hζ' : NeZeroSubmoduleZModData ζ')
     {P : MixedSampleSpace → Γ} {X : MixedSampleSpace → ZMod q} {X' : MixedSampleSpace → ZMod q'} {B₁ B' : MixedSampleSpace → ZMod Q}
     (iBInProof_2 : IsUniformLocal (pairVariables P X')) (evalInProof_31 : IsUniformLocal X) (hXc : IsDeterminedBy X (pairVariables P X'))
@@ -168,7 +168,7 @@ theorem sMemEval {Γ : Type} [Fintype Γ] [AddCommGroup Γ] {q' : ℕ} [NeZero q
   have hMaxEqMaxLe : ∀ V : MixedSampleSpace → ZMod Q, Loc (pairVariables V P) → radius (entropyFiltration W (pairVariables V P)) ≤ √sc.T := by
     intro V hV
     rw [Real.le_sqrt (valueNonneg _) hT0Impl.le, radius_sq_entropyFiltration_eq_entropy hV]
-    exact (ArithmeticProofFramework.Ultralimits.NatCastModDivLtOfLtMulTheory.logBound_28 hV).trans differentiableOnEqExp
+    exact (ArithmeticProofFramework.Ultralimits.NatCastModDivLtOfLtMulTheory.logBound_28 hV).trans argumentInProof_397
   have hIBInProof_6 : radius (entropyFiltration W B₁ ⊞₂ entropyFiltration W P) ≤ √sc.T := by rw [← hMatrixIdentityIdentity_4]; exact hMaxEqMaxLe B₁ hIndepIffIdentity_31.1
   have hNLeAdd : radius (entropyFiltration W B' ⊞₂ entropyFiltration W P) ≤ √sc.T := by rw [← hMatrixIdentityIdentity_5]; exact hMaxEqMaxLe B' hIndepIffIdentity_18.1
   have hIBInProof_7 := matrixLeDist_4 (J.Y U) (entropyFiltration W B₁ ⊞₂ entropyFiltration W P) (entropyFiltration W B' ⊞₂ entropyFiltration W P)

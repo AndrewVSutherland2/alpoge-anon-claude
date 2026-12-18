@@ -23,7 +23,7 @@ theorem aevalNeEval (F : ℕ → ℕ) (g : SubmoduleCompletionPairIdentityData F
     (Q.natDegreeEqQ (lieLieTheor o) (subgroupZMod_14 o) _ g2 (ComplexityBounds.MapBindKerTheory.ssImpl ⟨g1, fun _ => le_rfl⟩)
       (ComplexityBounds.MulVecSingleOneCastInjectiveTheory.valuationLeCard_2 (ComplexityBounds.natDegreeNeEval g1.le) ⟨g1, fun _ => le_rfl⟩ (ComplexityBounds.MapBindKerTheory.ssImpl ⟨g.tosubmoduleCompletion, fun _ => le_rfl⟩)))
 theorem coeffCondition_38 (maxIdentity : EtaleCoordinatesIsOpenCondition) (F : ℕ → ℕ) (g : SubmoduleCompletionPairIdentityData F) (re : SubmoduleIsHomogeneousCondition (casesZero (casesZero (casesZero F)))) (instValuationSubring : SubmoduleIsHomogeneousCondition (casesZero (casesZero (casesZero (casesZero F)))))
-    (ok : ContainsSpecialLinearAckMinpolyData (casesZero (casesZero (casesZero (casesZero F))))) : CoeffCondition := OfNatLeRelIndexTheory.top (aevalIdentity_2 o)
+    (ok : ContainsSpecialLinearAckMinpolyData (casesZero (casesZero (casesZero (casesZero F))))) : OptimalBoundsAndSpecialEquations := OfNatLeRelIndexTheory.top (aevalIdentity_2 o)
   (PureShimuraBounds.F.existsFrameMulMembership (rangeIdentity_2 o) (canonicalHeights_7 o) (lieHcMin o) (mvPolynomialCanonicalHeights o) (mvPolynomialInProof_79 o) (mvPolynomialInProof_48 o) (mvPolynomialInProof_68 o) (mvPolynomialInProof_69 o)
     (PureShimura.SubmoduleCondition_4.M.cutClosed (lieLieTheor o) (lieLieTheor_2 o) (lieHcMin_2 o) (submoduleMatrixCanonicalHeights o) (tendstoAtTop o) (spanIff o)))
   (AddRightCommCompHasStrictFDerivAtTheory.fderivIdentity (canonicalHeights_7 o) (mvPolynomialInProof_58 o) (mvPolynomialInProof_48 o) (mvPolynomialInProof_66 o) (mvPolynomialInProof_75 o) (mvPolynomialInProof_68 o))

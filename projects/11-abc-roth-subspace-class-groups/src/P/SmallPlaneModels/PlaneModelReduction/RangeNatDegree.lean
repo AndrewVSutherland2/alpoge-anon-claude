@@ -74,10 +74,10 @@ theorem aevalIdentity_301 (b : valuationSubringInProof k F) {w : F} (hw : b.valu
   | zero => exact ⟨0, a, ha, by simp⟩
   | succ N ih =>
     obtain ⟨p, a', ha', e⟩ := ih
-    have finsuppStrictBound : w ≠ 0 := fun h => by simp [h, valuationSubringInProof.valuationIdentity] at hw
+    have argumentInProof_399 : w ≠ 0 := fun h => by simp [h, valuationSubringInProof.valuationIdentity] at hw
     refine ⟨p + C (b.ev a') * X ^ N, (a' - algebraMap k F (b.ev a')) / w, ?_, ?_⟩
     · have h1 := withZeroBound_3 b (b.specMapIdentity ha')
-      rw [map_div₀, b.subtypeIdentity finsuppStrictBound, hw]
+      rw [map_div₀, b.subtypeIdentity argumentInProof_399, hw]
       exact div_le_one_of_le₀ h1 zero_le
     · rw [e, map_add, map_mul, aeval_C, map_pow, aeval_X, pow_succ]
       field_simp
@@ -293,9 +293,9 @@ theorem finrankBoundHaLe {w : k⟮x⟯} (withZeroInProof : CoeffSubfieldConditio
     have := congrArg (IntermediateField.val k⟮x⟯) e
     rwa [map_add, map_mul, map_pow, ← aeval_algHom_apply] at this
   have hreg : Q.1 (a' : F) ≤ 1 := oneBound_196 Q ha'
-  have finsuppStrictBound : w ≠ 0 := fun h => by simp [h, valuationSubringInProof.valuationIdentity] at hb
+  have argumentInProof_399 : w ≠ 0 := fun h => by simp [h, valuationSubringInProof.valuationIdentity] at hb
   have hw1 : Q.1 (w : F) ≤ WithZero.exp (-1) :=
-    (withZeroBound_6 Q ((b.valuationIdentityPos finsuppStrictBound).1 (by omega))).trans
+    (withZeroBound_6 Q ((b.valuationIdentityPos argumentInProof_399).1 (by omega))).trans
       (WithZero.exp_le_exp.2 (by have := (intermediateFieldInProof_15 x).valuePos Q; omega))
   have hw1Impl : Q.1 (w : F) ≤ 1 :=
     hw1.trans (by rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega)

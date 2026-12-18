@@ -5,7 +5,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
@@ -41,18 +41,18 @@ private theorem submoduleMatrixSmulEq {Γ : Type} [Fintype Γ] {X : MixedSampleS
   have hKEqPeriodPair : IsFixedByStabilizer X (K • v) := (submoduleMatrixIsClosed X).1.smul K _ hvImpl
   rw [iocIdentity hB hKEqPeriodPair K, iocIdentity hB hvImpl 1, one_smul, ← boxIdentity, projIdentitySmulEq]
 
-private theorem matrixIdentity_889 {Γ : Type} [Fintype Γ] {X : MixedSampleSpace → Γ} {B : FamElimInrDepNilData} (hB : B.Is X) {u : w.A.M.F}
-    (hu : IsFixedByStabilizer X u) : conePairing u (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = -conePairing u (entropyFiltration w.A.toGaussianGeometry X) := by
-  have hk := FamElimInrDepNilData.topInProof_3 (W := w.A.toGaussianGeometry) (LevelLift.subringInProof_29 hB hu)
-  have h := (L2Filtration.IsOpposite.sEqStep (FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) B) u).1 hk
-  rw [FamElimInrDepNilData.Is.top hB] at h
+private theorem matrixIdentity_889 {Γ : Type} [Fintype Γ] {X : MixedSampleSpace → Γ} {B : RenamedBlock} (hB : B.Is X) {u : w.A.M.F}
+    (hu : IsFixedByStabilizer X u) : conePairing u (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = -conePairing u (entropyFiltration w.A.toGaussianGeometry X) := by
+  have hk := RenamedBlock.topInProof_3 (W := w.A.toGaussianGeometry) (LevelLift.subringInProof_29 hB hu)
+  have h := (L2Filtration.IsOpposite.sEqStep (RenamedBlock.topInProof (W := w.A.toGaussianGeometry) B) u).1 hk
+  rw [RenamedBlock.Is.top hB] at h
   linarith
 
 theorem univCardSmul_2 {Γ : Type} [Fintype Γ] (u v : FamImpl w Γ) (K : ℝ≥0) {δ₃ specCommRingCat_9 : ℝ}
-    (h₃ : FamilyOperations.submoduleInProof_46 (FamilyOperations.univCard 1 v) ≤ δ₃)
+    (h₃ : FamilyOperations.uniformRadius (FamilyOperations.univCard 1 v) ≤ δ₃)
     (h₄ : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → conePairing (u.Y X) (entropyFiltration w.A.toGaussianGeometry X) - specCommRingCat_9 ≤ conePairing (u.Y X) (v.Y X)) :
     FamilyOperations.CondSuccCondition (FamilyOperations.univCard K (FamilyOperations.add (v.smul K) u)) u
-      (√(2 * K * specCommRingCat_9 + 2 * K * δ₃ * FamilyOperations.submoduleInProof_46 u + (K : ℝ) ^ 2 * δ₃ ^ 2)) := by
+      (√(2 * K * specCommRingCat_9 + 2 * K * δ₃ * FamilyOperations.uniformRadius u + (K : ℝ) ^ 2 * δ₃ ^ 2)) := by
   intro X hX
   obtain ⟨B, hB⟩ := IndepIsDenseTheory.existsIndRangeIdentity hX
   have hu : IsFixedByStabilizer X (u.Y X) := u.fix X hX
@@ -61,8 +61,8 @@ theorem univCardSmul_2 {Γ : Type} [Fintype Γ] (u v : FamImpl w Γ) (K : ℝ≥
   have hy : IsFixedByStabilizer X (K • v.Y X ⊞₂ u.Y X) := (submoduleMatrixIsClosed X).1.box _ hKEqPeriodPair _ hu
   show dist (aevalEqRange w.A.toGaussianGeometry K (K • v.Y X ⊞₂ u.Y X)) (u.Y X) ≤ _
   set c := aevalEqRange w.A.toGaussianGeometry K (K • v.Y X ⊞₂ u.Y X)
-  have hnuImpl : FamilyOperations.submoduleInProof_46 u = radius (u.Y X) := FamilyOperations.submoduleIdentity_5 u X hX
-  have hn1 : FamilyOperations.submoduleInProof_46 (FamilyOperations.univCard 1 v) = radius (aevalEqRange w.A.toGaussianGeometry 1 (v.Y X)) :=
+  have hnuImpl : FamilyOperations.uniformRadius u = radius (u.Y X) := FamilyOperations.submoduleIdentity_5 u X hX
+  have hn1 : FamilyOperations.uniformRadius (FamilyOperations.univCard 1 v) = radius (aevalEqRange w.A.toGaussianGeometry 1 (v.Y X)) :=
     FamilyOperations.submoduleIdentity_5 (FamilyOperations.univCard 1 v) X hX
   have hd : dist c (aevalEqRange w.A.toGaussianGeometry K (K • v.Y X)) ≤ radius (u.Y X) := by
     refine (distBound_25 (hy.impMono hX.1) (hKEqPeriodPair.impMono hX.1) K).trans (le_of_eq ?_)
@@ -80,12 +80,12 @@ theorem univCardSmul_2 {Γ : Type} [Fintype Γ] (u v : FamImpl w Γ) (K : ℝ≥
     linarith
   have hip : radius (u.Y X) ^ 2 - K * specCommRingCat_9 ≤ conePairing c (u.Y X) := by
     have h1 := (projIdentity (submoduleMatrixIsClosed (X := w.A.M.F) X).1 (submoduleMatrixIsClosed X).2
-      (K • v.Y X ⊞₂ u.Y X ⊞₂ K • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)).2.2.1 _ hu
-    have hce : c = projFixedByStabilizer X (K • v.Y X ⊞₂ u.Y X ⊞₂ K • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := iocIdentity hB hy K
+      (K • v.Y X ⊞₂ u.Y X ⊞₂ K • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)).2.2.1 _ hu
+    have hce : c = projFixedByStabilizer X (K • v.Y X ⊞₂ u.Y X ⊞₂ K • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := iocIdentity hB hy K
     rw [hce]
     refine le_trans ?_ h1
     rw [matrixIdentity]
-    have h2 := matrixBound (u.Y X) (K • v.Y X ⊞₂ u.Y X) (K • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
+    have h2 := matrixBound (u.Y X) (K • v.Y X ⊞₂ u.Y X) (K • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
     have h3 := matrixBound (u.Y X) (K • v.Y X) (u.Y X)
     rw [matrixIdentity_2] at h2 h3
     rw [matrixEqPow] at h3
@@ -96,7 +96,7 @@ theorem univCardSmul_2 {Γ : Type} [Fintype Γ] (u v : FamImpl w Γ) (K : ℝ≥
   have hsq : radius c ^ 2 ≤ (radius (u.Y X) + K * δ₃) ^ 2 := pow_le_pow_left₀ hX0NeAlgebraMap hnc 2
   have hds := integrableOnEqIoi c (u.Y X)
   have hmainImpl : dist c (u.Y X) ^ 2 ≤
-      2 * K * specCommRingCat_9 + 2 * K * δ₃ * FamilyOperations.submoduleInProof_46 u + (K : ℝ) ^ 2 * δ₃ ^ 2 := by
+      2 * K * specCommRingCat_9 + 2 * K * δ₃ * FamilyOperations.uniformRadius u + (K : ℝ) ^ 2 * δ₃ ^ 2 := by
     rw [hds, hnuImpl]
     nlinarith
   exact Real.le_sqrt_of_sq_le hmainImpl

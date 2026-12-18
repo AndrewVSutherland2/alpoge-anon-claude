@@ -9,16 +9,16 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.H
 open Matrix PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero ElimCardValuationSubringCondition mvPowerSeries_3 subalgebraInProof_3 ExplicitInequalitiesImpl)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero ElimCardValuationSubringCondition mvPowerSeries_3 subalgebraInProof_3 ExplicitInequalitiesImpl)
 open SiegelModularVarieties (IdealIndRenameBindData spanBound pNeEval)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
 def MatrixRankCondition : Prop := ∀ (D : Dt) U y, D.IntegralIdentityLogCondition U y → ∃ (H : Dt) (φ : Matrix (Fin D.n) (Fin H.n) ℚ), φ.rank = H.n ∧
   (∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) ∧ LinearMap.range φ.mulVecLin = D.aevalEqPolynomial U ∧ y - matrixInProof_4 φ *ᵥ H.y₀ ∈ submoduleInProof_2 (U ⊓ D.cenImpl U) ∧
   (fun x => matrixInProof_4 φ *ᵥ x + (y - matrixInProof_4 φ *ᵥ H.y₀)) '' H.X = D.submoduleSubmodule U y
-def SubgroupZModContainsSpecialLinear : Prop := AdelicGaloisAction.DerivationSubringCondition fun g D _ π => ∀ M 𝒯 R, SiegelModularVarieties.MatrixZModCondition g M 𝒯 → 3 ∣ M → ContainsSpecialLinearImpl R → g ≤ R → M ≤ R → D.n ≤ R →
+def SubgroupZModContainsSpecialLinear : Prop := AdelicGaloisAction.DerivationSubringCondition fun g D _ π => ∀ M 𝒯 R, SiegelModularVarieties.MatrixZModCondition g M 𝒯 → 3 ∣ M → IsLarge R → g ≤ R → M ≤ R → D.n ≤ R →
   ∃ (Λ : _) (k m : ℕ) (H : _ → ℂ) (t : _ → SiegelModularVarieties.Pt g), InvariantKernel.MatrixZModCondition D Λ (A 3 R) ∧ k + m ≤ A 3 R ∧ (∀ τ ∈ pNeEval g, t (π τ) = τ) ∧
     (∀ y ∈ D.X, H y ≠ 0) ∧ AdelicGaloisAction.SubgroupMemPtsMvPolynomialDerivData D M Λ k fun y (I : Fin m → SiegelModularVarieties.toLexInProof g M) => H y * ∏ l, spanBound M (t y) (I l)
-def IntermediateFieldGeneralType : Prop := ∀ (P κ : Type) [Fintype κ] X (θ : P → κ → ℂ) 𝒯 R Y Z, SiegelModularVarieties.F.ModelInProof X θ 𝒯 → ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) Y →
+def IntermediateFieldGeneralType : Prop := ∀ (P κ : Type) [Fintype κ] X (θ : P → κ → ℂ) 𝒯 R Y Z, SiegelModularVarieties.F.ModelInProof X θ 𝒯 → IsLarge R → Fintype.card κ ≤ R → SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) Y →
   Maximal (fun W => SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) W ∧ W ⊆ Y) Z → (ElimCardValuationSubringCondition R fun z => ∃ p ∈ Y, IdealIndRenameBindData (θ p) z) → ElimCardValuationSubringCondition (A 9 R) fun z => ∃ p ∈ Z, IdealIndRenameBindData (θ p) z
 def UniformBoundsGeneralPosition : Prop := ∀ g M, MixedSiegelBounds.subringInProof 8 g M → ∀ r R, MixedSiegelBounds.repEqTop g r M R → ∀ (𝔥 : SiegelModularVarieties.Lie (g + r)) T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T → OptimalSubvarieties.TotalDegreeCondition 𝔥 R →
   ElimCardValuationSubringCondition (A 30 R) fun z => ∃ T' ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T), IdealIndRenameBindData (OptimalSubvarieties.co M T') z

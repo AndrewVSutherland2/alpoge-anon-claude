@@ -169,7 +169,7 @@ theorem mvPolynomialUniqueAlgEquiv_2 : LogFinrankPairCondition := by
   intro g k _ _ θ hValuePos_26 hgen hexc
   obtain ⟨H, hH0, boundedDegree_138, hUniqueAlgEquiv_4⟩ := hexc
   set f : ℤ[X] := MvPolynomial.uniqueAlgEquiv ℤ Unit H with hfdefImpl
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rw [hfdefImpl, ne_eq, map_eq_zero_iff _ (MvPolynomial.uniqueAlgEquiv ℤ Unit).injective]
     exact hH0
   obtain ⟨hfdegImpl, hfc⟩ := mvPolynomialBound_24 boundedDegree_138
@@ -190,7 +190,7 @@ theorem mvPolynomialUniqueAlgEquiv_2 : LogFinrankPairCondition := by
     rw [hgen, IntermediateField.finrank_top'] at h1
     rw [h1]
     have hMinpolyNePolynomial : f.map (algebraMap ℤ ℚ) ≠ 0 :=
-      (Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 rEqZero
+      (Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 argumentInProof_438
     have hdvd : minpoly ℚ (θ : k) ∣ f.map (algebraMap ℤ ℚ) :=
       minpoly.dvd ℚ _ (by rw [aeval_map_algebraMap, oneLeExpExp])
     exact (natDegree_le_of_dvd hdvd hMinpolyNePolynomial).trans (natDegree_map_le.trans hfdegImpl)
@@ -205,7 +205,7 @@ theorem mvPolynomialUniqueAlgEquiv_2 : LogFinrankPairCondition := by
       simpa using this
     have hz : (f.map (Int.castRingHom ℂ)).IsRoot (φ (θ : k)) := by
       rw [IsRoot.def, eval_map, ← algebraMap_int_eq, ← aeval_def, h0]
-    exact normLeB f rEqZero hMaxEqPowNonneg hfc _ hz
+    exact normLeB f argumentInProof_438 hMaxEqPowNonneg hfc _ hz
   let pb := PowerBasis.ofAdjoinEqTop hIsIntegralEqOfFinite_2 hadj
   have hGenEqPowerBasis : pb.gen = (θ : k) := rfl
   have hdim : pb.dim = finrank ℚ k := pb.finrank.symm

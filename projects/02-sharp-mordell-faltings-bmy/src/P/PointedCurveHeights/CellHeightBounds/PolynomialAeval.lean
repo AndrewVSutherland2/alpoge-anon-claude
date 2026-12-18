@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.OrderTopAddEqRightOrderTopSingleTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.OrderTopAddEqRightOrderTopSingleTheory
 
 variable {k : Type} [Field k]
 
@@ -94,4 +94,4 @@ theorem polynomialAeval_7 {g : ℕ} (hg : 0 < g) (A : Subalgebra k k⸨X⸩)
   have : (g : ℕ∞) ≠ 0 := by exact_mod_cast hg.ne'
   exact this hOrderDistinct.symm
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.OrderTopAddEqRightOrderTopSingleTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.OrderTopAddEqRightOrderTopSingleTheory

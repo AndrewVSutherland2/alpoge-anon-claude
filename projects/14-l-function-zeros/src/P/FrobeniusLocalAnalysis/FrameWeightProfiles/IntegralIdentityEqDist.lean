@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.FrobeniusChainProfiles
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLeSum
 public import P.FrobeniusLocalAnalysis.MixedRadixResidues.PowEqLog
@@ -38,13 +38,13 @@ theorem integralIdentityEqDist_4 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E
     _ ≤ E.A * E.Z := mul_le_mul_of_nonneg_left (hc'.trans hn) E.A.2
     _ ≤ E.A * E.Z ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) E.A.2
 
-theorem integralIdentityEqDist (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem integralIdentityEqDist (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r₀ q : ℕ) [NeZero q] (g : MvPolynomialSubringCondition L) (X : MixedSampleSpace → expIdentity E.w.D q) (n : E.S.X), 1 ≤ m → (r₀ : ℝ) ≤ E.Z ^ 3 →
       (∀ τ j, g τ j ≤ m) →
       (∀ x y : (L ≃ₐ[ℚ] L) × ℕ, g x.1 x.2 ≠ 0 → g y.1 y.2 ≠ 0 → E.logInProof_8 x = E.logInProof_8 y → x = y) →
       (∀ V, E.univRange g V ≤ r₀) → E.MatrixPosCardBitsData m (E.idealInclusion g) q → E.NumberFieldCloseLogHeightSetupData m r₀ q → IsUniformLocal X → E.S.integralIdentity n = 0 →
       dist n L2Point.o ≤ E.A * E.Z ^ 2 →
-      ∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure, E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ j (g τ j))) q X) n - E.g.β * (E.Z ^ k)⁻¹ ≤
+      ∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure, E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ j (g τ j))) q X) n - E.g.β * (E.Z ^ k)⁻¹ ≤
         E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion g) q X) n := by
   intro k
   obtain ⟨c, hc⟩ := distLeSum_6 hH k
@@ -86,9 +86,9 @@ theorem integralIdentityEqDist (hH : QuantitativeImpl.NeZeroMeasurableConditionC
   by_cases hex : ∃ x ∈ (Finset.univ ×ˢ Finset.range E.intermediateFieldAlgebraicClosure).filter (fun x => E.logInProof_8 x = V), g x.1 x.2 ≠ 0
   · obtain ⟨x₀, hx₀, hValueNeZero_49⟩ := hex
     have hMemFilterIdentity_2 : E.logInProof_8 x₀ = V := (Finset.mem_filter.1 hx₀).2
-    have honeImpl : gVImpl = artinLSeriesLocalResolutionData x₀.1 x₀.2 (g x₀.1 x₀.2) := by
+    have honeImpl : gVImpl = singleAt x₀.1 x₀.2 (g x₀.1 x₀.2) := by
       funext τ j
-      simp only [hgV, artinLSeriesLocalResolutionData]
+      simp only [hgV, singleAt]
       by_cases hNotLtIdentity_2 : (τ, j) = x₀
       · subst hNotLtIdentity_2
         simp [hMemFilterIdentity_2]
@@ -104,14 +104,14 @@ theorem integralIdentityEqDist (hH : QuantitativeImpl.NeZeroMeasurableConditionC
         by_contra h
         exact hNeInProof (huniq x x₀ h hValueNeZero_49 ((Finset.mem_filter.1 hx).2.trans hMemFilterIdentity_2.symm))
       rw [hgx]
-      exact hzeroImpl _ fun τ j _ => by simp [artinLSeriesLocalResolutionData]
+      exact hzeroImpl _ fun τ j _ => by simp [singleAt]
     · intro h
       exact absurd hx₀ h
   · push_neg at hex
     rw [hzeroImpl gVImpl ?_]
     · refine Finset.sum_nonpos fun x hx => ?_
       rw [hex x hx]
-      exact (hzeroImpl _ fun τ j _ => by simp [artinLSeriesLocalResolutionData]).le
+      exact (hzeroImpl _ fun τ j _ => by simp [singleAt]).le
     · intro τ j hj
       simp only [hgV]
       split_ifs with hV

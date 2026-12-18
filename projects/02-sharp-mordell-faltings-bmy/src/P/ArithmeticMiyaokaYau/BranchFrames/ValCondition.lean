@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -68,4 +68,4 @@ theorem valCondition_6 : ValCondition_6 := by
   · rw [MatrixDimDimData.aevalIdentity_4, Real.log_le_iff_le_exp t0]
     exact max_le (Real.one_le_exp hθ) (Real.iSup_le ((op _ (Real.exp_pos _).le).mp h.op) (Real.exp_pos _).le)
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

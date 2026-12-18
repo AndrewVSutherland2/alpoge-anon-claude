@@ -183,7 +183,7 @@ def NumberFieldSmoothCurveCondition_48 : Prop := ∀ (m k M : ℕ) (N : ℕ+), 0
 def NumberFieldFieldCondition_3 (Φ : NodalFamily) (U : Φ.X.Opens) (S : Φ.K → Set Φ.K) {V : Φ.T.Opens} (g : Set Γ(Φ.T, V)) (m : ℕ) :
     Prop := ∀ N : ℕ+, ∃ (M : ℕ) (N' : ℕ+),
   ∀ (E : Type) [Field E] [NumberField E] (φ : Φ.ModelValuationSubringFieldAdjoinData E) (τ κ : φ.C.field) (H : ℝ), 0 ≤ H →
-    φ.IsFormImpl (κ • D E _ τ) → (∀ a ∈ g, ∀ γ, SchemeStalkClosedPointToCondition φ.t a γ → logHeight₁ γ ≤ H) →
+    φ.IsFiberRestriction (κ • D E _ τ) → (∀ a ∈ g, ∀ γ, SchemeStalkClosedPointToCondition φ.t a γ → logHeight₁ γ ≤ H) →
       ∃ Z : Finset (φ.C.field × φ.C.field × E), Z.card ≤ M ∧ (∀ z ∈ Z, CardCondition_8 τ M H z) ∧ ∀ β (η : Φ.K) η', AevalUniformBoundsCondition β →
         AddSubmonoidTotalDegreeCondition φ.q (β N) U (S η) → Value φ.q (η / Φ.c (comapAlgebraMap φ.q) ^ m) η' →
           ∃ z ∈ Z, ArithmeticSmoothCurveCondition_8 (β (N * N')) m (η' * κ ^ m) z

@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.PolydiscPointCounting.ProductSubmodules
+import P.PureShimuraBounds.PolydiscPointCounting.AnalyticAtIffCoord
 
 set_option autoImplicit false
 noncomputable section
@@ -50,9 +50,9 @@ theorem integralBound {κ : Type} {𝒜 : ℤˣ × Fin k → Finset κ} {x : ℕ
   exact (Finset.sum_le_card_nsmul _ _ _ fun o _ => (Fintype.card_coe _).trans_le (c o)).trans_eq (by simp)
 theorem valuationIdentity_15 (e : ℤˣ) {x : ℕ} (h : 65536 ≤ x) : |-(e : ℤ)| ≤ x := by
   rcases Int.units_eq_one_or e with rfl | rfl <;> simp only [Units.val_neg, Units.val_one, abs_neg, abs_one] <;> omega
-theorem tendstoGtCoeff (x : V (a + 1)) : AnalyticAt ℂ (Fin.tail : V (a + 1) → V a) x := productSubmodules.2 fun i => degreeOfEqMinpoly i.succ x
+theorem tendstoGtCoeff (x : V (a + 1)) : AnalyticAt ℂ (Fin.tail : V (a + 1) → V a) x := analyticAt_iff_coord.2 fun i => degreeOfEqMinpoly i.succ x
 theorem distBound_5 {f : V (a + 1) → ℂ} {x : V (a + 1)} (h : AnalyticAt ℂ f x) :
-    AnalyticAt ℂ (fun y => (Fin.cons (f y) (Fin.tail y) : V (a + 1))) x := productSubmodules.2 (Fin.cases h fun i => degreeOfEqMinpoly i.succ x)
+    AnalyticAt ℂ (fun y => (Fin.cons (f y) (Fin.tail y) : V (a + 1))) x := analyticAt_iff_coord.2 (Fin.cases h fun i => degreeOfEqMinpoly i.succ x)
 theorem mvPolynomialEqDet (e : ℤˣ) (w : ℂ) : (w ^ (e : ℤ)) ^ (e : ℤ) = w := by rcases Int.units_eq_one_or e with rfl | rfl <;> simp
 def polynomialMvPolynomial (f : V a → V k) (i : Fin k) (e : ℤˣ) (y : V (a + 1)) : V (a + 1) := Fin.cons (f (Fin.tail y) i + y 0 ^ (e : ℤ)) (Fin.tail y)
 namespace H
@@ -61,7 +61,7 @@ include h p
 theorem hasDerivAtGtAeval : a + 1 ≤ F^[5] R := h.mulEqDiagonal (ad (j := 0) (h.factorialBound 4) p.1 (coeffEqSupport (h.factorialBound 4) (by decide)))
 theorem continuousMatrix (i : Fin k) (e : ℤˣ) : MatrixDimDimData ζ (F^[22] R) 1000 (polynomialMvPolynomial f i e) := by
   have n : ∀ y : V (a + 1), Fin.tail y ∈ RangeIsAlgClosedCondition 1000 a → AnalyticAt ℂ (fun y : V (a + 1) => f (Fin.tail y) i) y := fun y t =>
-    (productSubmodules.1 (h.analyticAtGtPolynomial p _ t) i).comp (tendstoGtCoeff y)
+    (analyticAt_iff_coord.1 (h.analyticAtGtPolynomial p _ t) i).comp (tendstoGtCoeff y)
   have n1 : AnalyticOnNhd ℂ (polynomialMvPolynomial f i e) (RangeIsAlgClosedCondition 1000 (a + 1)) := fun y t => distBound_5 ((n y fun j => t j.succ).add ((degreeOfEqMinpoly 0 y).zpow (t 0).1))
   have l1 := ((h.on h.ord 5 _ (h.hasDerivAtGtAeval p)).1 1 1000 (fun i j => le_trans (by rw [one_apply]; split_ifs <;> decide) (h.factorialBound 5)) (by simp)).1
   rw [show mono (1 : Matrix (Fin (a + 1)) _ ℕ) = id from funext₂ fun w j => by simp [mono, one_apply]] at l1
@@ -91,14 +91,14 @@ theorem continuousMatrix (i : Fin k) (e : ℤˣ) : MatrixDimDimData ζ (F^[22] R
 theorem gen (q : ∀ x ∈ RangeIsAlgClosedCondition 1000 a, Function.Injective (f x)) (T : Set (Fin k)) : MvPolynomialSubmoduleSubgroupData ζ (F^[30] R)
     {y : V (a + 1) | Fin.tail y ∈ subalgebraInProof a ∧ ∃ i, y 0 ≠ f (Fin.tail y) i ∧ ∀ l ∈ T, ‖y 0 - f (Fin.tail y) i‖ ≤ ‖y 0 - f (Fin.tail y) l‖}
     fun a' ψ => ∀ w ∈ RangeIsAlgClosedCondition 1000 a', Fin.tail (ψ w) ∈ RangeIsAlgClosedCondition 1000 a ∧ ∀ l ∈ T, ψ w 0 ≠ f (Fin.tail (ψ w)) l := by
-  have n : ∀ i l, AnalyticOnNhd ℂ (fun x => f x l - f x i) (RangeIsAlgClosedCondition 1000 a) := fun i l x t => (productSubmodules.1 (h.analyticAtGtPolynomial p _ t) l).sub (productSubmodules.1 (h.analyticAtGtPolynomial p _ t) i)
+  have n : ∀ i l, AnalyticOnNhd ℂ (fun x => f x l - f x i) (RangeIsAlgClosedCondition 1000 a) := fun i l x t => (analyticAt_iff_coord.1 (h.analyticAtGtPolynomial p _ t) l).sub (analyticAt_iff_coord.1 (h.analyticAtGtPolynomial p _ t) i)
   have z : ∀ i l, l ≠ i → ∀ x ∈ RangeIsAlgClosedCondition 1000 a, f x l - f x i ≠ 0 := fun i l e x t => sub_ne_zero.2 ((q x t).ne e)
   have : ∀ i l, ∃ α : Fin a → ℤ, (∀ j, |α j| ≤ F^[11] R) ∧ (l ≠ i → ∀ x ∈ RangeIsAlgClosedCondition 800 a,
       ‖f x l - f x i‖ ≤ F^[11] R * ∏ j, ‖x j‖ ^ α j ∧ ∏ j, ‖x j‖ ^ α j ≤ F^[11] R * ‖f x l - f x i‖) := fun i l => by
     by_cases e : l = i
     · exact ⟨0, fun _ => abs_zero.trans_le (Nat.cast_nonneg _), fun t => (t e).elim⟩
     · exact (h.on h.unit 8 a (h.le p.1) _ (n i l) (elimMono (h.rtImpl p p.2.1 (fun x l => f x l - f x i) (fun l => X none - (X (some l) - X (some i)))
-        (fun x t => productSubmodules.2 fun l => n i l x t) (fun _ => castLeMvPolynomial (totalDegreeSubCoeffSub (inlEqPow _) (totalDegreeSubCoeffSub (inlEqPow _) (inlEqPow _))) (by decide)) fun x _ l => by simp [ringHomBound]) l)
+        (fun x t => analyticAt_iff_coord.2 fun l => n i l x t) (fun _ => castLeMvPolynomial (totalDegreeSubCoeffSub (inlEqPow _) (totalDegreeSubCoeffSub (inlEqPow _) (inlEqPow _))) (by decide)) fun x _ l => by simp [ringHomBound]) l)
         (z i l e)).imp fun _ t => ⟨t.1, fun _ => t.2⟩
   choose α hOneBound_38 hOutIdentity_2 using this
   have gcdInProof_2 : ∀ (e : ℤˣ) i l j, |(Fin.cons (-e) (α i l) : Fin (a + 1) → ℤ) j| ≤ F^[11] R := fun e i l => Fin.cases (valuationIdentity_15 e (h.factorialBound 11)) (hOneBound_38 i l)
@@ -127,7 +127,7 @@ theorem gen (q : ∀ x ∈ RangeIsAlgClosedCondition 1000 a, Function.Injective 
   have li : l ≠ i := fun t => t0 _ (s hu) (by rw [e3Impl, t, sub_self])
   have elimInProof_8 := h.analyticAtGtPolynomial (countableMvPolynomial _ _ hM).1
   refine centerInvariant (T := fun u => mono M u 0 ^ (e : ℤ)) (D := fun u => f (Fin.tail (mono M u)) l - f (Fin.tail (mono M u)) i)
-    (fun v t => (productSubmodules.1 (elimInProof_8 v t) 0).zpow (m1 t 0).1) ((n i l).comp (fun v t => (tendstoGtCoeff _).comp (elimInProof_8 v t)) fun v t => t8 _ (prodEqMul v t)) t0
+    (fun v t => (analyticAt_iff_coord.1 (elimInProof_8 v t) 0).zpow (m1 t 0).1) ((n i l).comp (fun v t => (tendstoGtCoeff _).comp (elimInProof_8 v t)) fun v t => t8 _ (prodEqMul v t)) t0
     (fun v t => z i l li _ (t8 _ (prodEqMul v t))) ?_ (s hu) (s (polyInProof_5 hx)) (o u hu x (polyInProof_5 hx)) (by simpa [e2, e1, mvPolynomialEqDet] using hRLeY l hl) e3Impl
   obtain ⟨δ, hδ⟩ : ∃ δ, δ = (Fin.cons (-e) (α i l) : Fin (a + 1) → ℤ) ᵥ* M.map (Nat.cast : ℕ → ℤ) := ⟨_, rfl⟩
   obtain ⟨N, d1, d2⟩ : ∃ N : ℕ, (∀ j, |δ j| ≤ N) ∧ F^[11] R * (2 ^ N) ^ (a + 1) ≤ F^[13] R := ⟨_, hδ ▸ matrixIdentity_10 (gcdInProof_2 e i l) (c2 _ _ hM).1,

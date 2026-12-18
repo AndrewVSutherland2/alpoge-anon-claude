@@ -30,7 +30,7 @@ private def matrixInProof_610 {κ μ : Type} (s : Finset T) (R : T → Matrix κ
 
 variable {μ κ : Type} [Fintype μ] [Fintype κ] {M : FiniteMassSubmoduleSystem.{u} K}
 
-private theorem matrixEqSubmoduleSystem_2 (s : Finset T) (χ : T → G →+* K) (hχ : Set.InjOn χ s) (R : T → Matrix κ μ K)
+private theorem map_stacked_matrix_eq_pi_map (s : Finset T) (χ : T → G →+* K) (hχ : Set.InjOn χ s) (R : T → Matrix κ μ K)
     (ρ : G → Matrix μ μ K) (hR : ∀ τ a, R τ * ρ a = χ τ a • R τ) {Z : M.Sub μ} (hZImpl : ∀ a, Z.map (ρ a) ≤ Z) :
     Z.map (matrixInProof_610 s R) = SubmoduleSystem.Sub.pi fun τ : s => Z.map (R τ) := by
   classical
@@ -77,7 +77,7 @@ private theorem relBound_57 (s : Finset T) (χ : T → G →+* K) (hχ : Set.Inj
     _ = M.rel (SubmoduleSystem.Sub.pi fun τ : s => Z'.map (R τ)) (SubmoduleSystem.Sub.pi fun τ : s => Z.map (R τ)) :=
         (MeasuredSubmoduleSystem.relIdentity_12 _ _ _).symm
     _ = M.rel (Z'.map (matrixInProof_610 s R)) (Z.map (matrixInProof_610 s R)) := by
-        rw [matrixEqSubmoduleSystem_2 s χ hχ R ρ hR hZ', matrixEqSubmoduleSystem_2 s χ hχ R ρ hR hZImpl]
+        rw [map_stacked_matrix_eq_pi_map s χ hχ R ρ hR hZ', map_stacked_matrix_eq_pi_map s χ hχ R ρ hR hZImpl]
     _ ≤ M.rel Z' Z := MeasuredSubmoduleSystem.relBound_5 _ _ _ _
 
 end leftMulMatrixInProof_3

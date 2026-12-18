@@ -89,7 +89,7 @@ theorem sMemEval (ssImpl : ChevalleyGroups.SSImpl) (F : Subfield ℂ) (g : FlipC
       (mvPolynomialIff σ (γ.lieInProof_4 m').2 (y' := τ.toRingHom ∘ (R *ᵥ Y)) (by rw [← mulVec_mulVec, baseInProof_2, mapMatrixIdentity_7, fractionRingSubring τ p]) zMod_4
         ((algebraMapIdentity_2 (c := H.L.c) _ _).symm.trans ((congrArg (Matrix.map · τ.toRingHom) hboundaryEq).trans (diagonal_map τ.toRingHom.map_zero)))
         fun i q => (map_ne_zero τ.toRingHom).2 (hideal i q))
-    exact ⟨m, fun j q => (hω.ex γ.toTwoFamGenSymData m j).imp fun i s => hω.scalarColumnImage q s.1⟩
+    exact ⟨m, fun j q => (hω.ex γ.toTwoFamGenSymData m j).imp fun i s => hω.apply_eq_zero_of_ne q s.1⟩
   · have m := mul_mem (mul_mem r1 p) r2
     refine gMemTop_3 σ χ (fun i s m m0 => smul_ne_zero m0.ne' (hideal i s)) m fun a a' s => mul_left_cancel₀ s ?_
     have := congrFun₂ ((γ.lieInProof_4 m).2 (R *ᵥ Y)) a a'
@@ -110,7 +110,7 @@ theorem mulMemTop_6 (ssImpl : ChevalleyGroups.SSImpl) (F : Subfield ℂ) {κ : T
   exacts [(continuousLinearMapInProof i (sub_eq_zero.1 s)).1, (continuousLinearMapInProof i (sub_eq_zero.1 s)).2 _ (Finset.mem_univ _)]
 omit σ
 theorem metricStrictBound {p : ℕ} (e : Loc p) (w : IsNoetherianRingMaximalIdeal e.W e.ϖ) (a : e.K) (q : e.v.ν a < 1) : e.v.ν a ≤ (p : ℝ)⁻¹ := by
-  obtain ⟨-, finsuppStrictBound, w1Impl⟩ := w
+  obtain ⟨-, argumentInProof_399, w1Impl⟩ := w
   have m : ∀ a : e.K, a ∈ e.W ↔ e.v.ν a ≤ 1 := fun a => e.valuationLePow_2 a
   obtain ⟨u, hu⟩ := Ideal.mem_span_singleton'.1 (w1Impl.le ((IsLocalRing.mem_maximalIdeal ⟨a, (m a).2 q.le⟩).2 fun z => by
     obtain ⟨u, hu⟩ := z.exists_left_inv

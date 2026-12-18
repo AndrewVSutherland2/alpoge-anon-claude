@@ -137,7 +137,7 @@ theorem intermediateFieldNeZero_7 {τ : Pt g} (h : τ ∈ pNeEval g) : intermedi
     simp [intermediateFieldInProof_2, term, inrIdentityIntermediateField, addEqMul]) 0
   have h2 := this.unique (hasSum_single (0 : Fin g → ℤ) fun b hb => by simp [hb.symm])
   simp [inrIdentityIntermediateField, oneIdentity] at h2
-theorem matrixIffElim (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) (v : idealMvPowerSeries_2 g → ℂ) :
+theorem matrixIffElim (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) (v : idealMvPowerSeries_2 g → ℂ) :
     matrixInProof_12 (ofRealIdentity τ) *ᵥ v = I • v ↔ ∃ w, v = Sum.elim (τ *ᵥ w) w := by
   have h1 : ∀ w, matrixInProof_12 (ofRealIdentity τ) *ᵥ Sum.elim (τ *ᵥ w) w = I • Sum.elim (τ *ᵥ w) w := fun w => by
     have := congrArg (· *ᵥ w) ((((l1 g).1 τ h).2.2.2.2 _).2 rfl)
@@ -153,7 +153,7 @@ theorem matrixIffElim (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval
     have := congrArg (matrixInProof_12 (τ.map im) *ᵥ ·) h3
     simpa [← map_mul, mul_nonsing_inv _ h.2.det_pos.ne'.isUnit] using this
   rw [← sub_eq_zero, e, h4]; simp
-theorem subgroupGtArithmeticAction (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) : BaseRedAlgebraMapOnFunData (J (Fin g) ℤ) aevalIdentity_3 (ofRealIdentity τ) (intermediateFieldInProof_2 τ) := by
+theorem subgroupGtArithmeticAction (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) : BaseRedAlgebraMapOnFunData (J (Fin g) ℤ) aevalIdentity_3 (ofRealIdentity τ) (intermediateFieldInProof_2 τ) := by
   have hH : intermediateFieldInProof_2 τ ∈ submoduleInProof_44 (J (Fin g) ℤ) (ofRealIdentity τ) := ⟨intermediateFieldInProof_46 h, fun v hvImpl => by
     obtain ⟨w, rfl⟩ := (matrixIffElim l1 h v).1 hvImpl; exact submoduleMatrixIntermediateField h.1 w⟩
   have hL : ∀ m, L (J (Fin g) ℤ) (zeroLocusGt m) (intermediateFieldInProof_2 τ) = aevalIdentity_3 m • intermediateFieldInProof_2 τ := fun m => subringIdentityIff.2 (intermediateFieldEqAevalIdentity τ m)

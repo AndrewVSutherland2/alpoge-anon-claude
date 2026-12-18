@@ -2,7 +2,7 @@ import P.BombieriLangHeights.AmpleCotangent.HcardEqZeroOrPos
 import P.BombieriLangHeights.AmpleCotangent.UnfoldMatrix
 import P.BombieriLangHeights.AmpleCotangent.HcardNeZero
 import P.BombieriLangHeights.AmpleCotangent.SelExistsMaxImage
-import P.BombieriLangHeights.AmpleCotangent.ComapSubmoduleIdentity
+import P.BombieriLangHeights.AmpleCotangent.LimitLeOfForallPos
 import P.BombieriLangHeights.AmpleCotangent.HqnHmn
 import P.BombieriLangHeights.AmpleCotangent.IdealSubalgebra
 import P.BombieriLangHeights.AmpleCotangent.UnfoldAeval
@@ -36,6 +36,6 @@ theorem unfoldMatrixIdealSubalgebra : NumberFieldMvPolynomialCondition_3 :=
         finrankEqCardBasisHomogeneous (matrixDiagonalTransvection linearMapSubtype finrankHomogeneousSubmodule matrixTransvection_6) matrixDet_22 inductionOnEmpty_3 supportCoeff_24
         sumIdentity_16)
       neIffCastNeZero)
-    comapSubmoduleIdentity_7 logInProof_46
+    limit_le_of_forall_pos logInProof_46
 
 end Arithmetic.TangentFormHeights

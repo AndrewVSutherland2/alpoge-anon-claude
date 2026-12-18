@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
+open SiegelOptimalBounds (IsLarge E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}

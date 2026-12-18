@@ -39,10 +39,10 @@ theorem jumpInProof_28 {Γ : ℕ → ℕ} (hΓ : MvPolynomialCardCondition_11 Γ
   intro g d m b hg hm hgb hdb hmb X hX J e he hJImpl
   have hG := hΓ.1
   set K := jump^[8] Γ
-  have hK : ValuationCondition K := hG.valuationConditionEffectiveForm 8
+  have hK : IsGrowthFunction K := hG.valuationConditionEffectiveForm 8
   have hsize : (0 : ℝ) ≤ X.size := zero_le_one.trans X.oneLeMax
   have hJ₀ : X.size ≤ J := by
-    have h1 : (1 : ℝ) ≤ (jump^[9] Γ b : ℕ) := Nat.one_le_cast.2 ((hG.valuationConditionEffectiveForm 9).valuationStrictBound_2 b).pos
+    have h1 : (1 : ℝ) ≤ (jump^[9] Γ b : ℕ) := Nat.one_le_cast.2 ((hG.valuationConditionEffectiveForm 9).lt_apply b).pos
     nlinarith
   refine X.laElimCondition hG hg hgb hdb hX hJ₀ he fun s hs hsbImpl V hV hVJ hEqInProof_39 => ?_
   set b₁ := jump^[6] Γ b

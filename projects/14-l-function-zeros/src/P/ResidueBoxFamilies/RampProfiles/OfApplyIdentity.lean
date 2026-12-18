@@ -4,11 +4,11 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
+public import P.ResidueBoxFamilies.RampProfiles.WindowParameterBounds
 
 @[expose] public section
 

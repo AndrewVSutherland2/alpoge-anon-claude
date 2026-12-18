@@ -57,7 +57,7 @@ theorem rangeIdentity_185 (c : Fin k) (n : ℕ) :
 theorem rangeIdentity_257 {a : ℕ} (ha : (a : ℚ) ≠ 0) (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k)
     (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ) (n : ℕ) (q : ℚ[X])
     (hP : natDegreeIdentity F a comapIffValuation = (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m) * q) :
-    arithmeticRoth_3 F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation =
+    partialFractionTaylorCoeff F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation =
       (∏ m ∈ (Finset.range n).filter (fun m => F.mvPolynomialNeZero_3 c m ≠ F.mvPolynomialNeZero_3 c n),
           (F.ProjectiveVarietiesCondition_3 a c m).eval (nodeInProof_5 F a (F.mvPolynomialNeZero_3 c n))) /
         (polynomialNode_4 F).eval (nodeInProof_5 F a (F.mvPolynomialNeZero_3 c n)) ^ (2 * F.intermediateFieldFrame) * q.eval (nodeInProof_5 F a (F.mvPolynomialNeZero_3 c n)) := by
@@ -103,8 +103,8 @@ theorem existsLam_4 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (c 
       ∀ (f : Fin (k * (2 * F.intermediateFieldFrame) - n) → ℚ) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ),
         (intMatrixCast ℚ F.matrixInProof_40 * F.matrixInProof_16 a).mulVec comapIffValuation =
             (polyMulMatrix (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m) (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame))).mulVec f →
-          (∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < n → (F.evalDistinctElim a c).mulVec comapIffValuation m = 0) ∧
-            (F.evalDistinctElim a c).mulVec comapIffValuation n = lam * (monomialRow (F.nodeInProof_4 a (F.mvPolynomialNeZero_3 c n)) (k * (2 * F.intermediateFieldFrame) - n)).mulVec f () := by
+          (∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < n → (F.taylorCoeffMatrix a c).mulVec comapIffValuation m = 0) ∧
+            (F.taylorCoeffMatrix a c).mulVec comapIffValuation n = lam * (monomialRow (F.nodeInProof_4 a (F.mvPolynomialNeZero_3 c n)) (k * (2 * F.intermediateFieldFrame) - n)).mulVec f () := by
   have ha' : (a : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
   refine ⟨(a : ℚ) ^ (2 * (n : ℕ) + 1 - ((n : ℕ) / k)) *
       (∏ m ∈ (Finset.range n).filter (fun m => F.mvPolynomialNeZero_3 c m ≠ F.mvPolynomialNeZero_3 c n),
@@ -170,7 +170,7 @@ theorem existsLam_4 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (c 
 
 theorem matrixIdentity_848 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k) {n : ℕ}
     (hn : n ≤ k * (2 * F.intermediateFieldFrame)) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ)
-    (h : ∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < n → (F.evalDistinctElim a c).mulVec comapIffValuation m = 0) :
+    (h : ∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < n → (F.taylorCoeffMatrix a c).mulVec comapIffValuation m = 0) :
     ∃ f : Fin (k * (2 * F.intermediateFieldFrame) - n) → ℚ, (intMatrixCast ℚ F.matrixInProof_40 * F.matrixInProof_16 a).mulVec comapIffValuation =
       (polyMulMatrix (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m) (k * (2 * F.intermediateFieldFrame) - n) (k * (2 * F.intermediateFieldFrame))).mulVec f := by
   have ha' : (a : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)

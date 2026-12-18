@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.TowerConstants.DegreeBelow
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
-open Arithmetic.BinaryForms Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.BinaryForms Arithmetic.E.ConstantTowerBounds
 
 private theorem monicConditionBound (q t : ℕ) (hq : 3 ≤ q) : 20 ≤ monicCondition_2 q t := by
   unfold monicCondition_2 cardMaxCandidateOrder

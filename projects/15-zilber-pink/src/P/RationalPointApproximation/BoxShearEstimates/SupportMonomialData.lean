@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.OneCoordSub
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.Frobenius
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.UnivFilterCondition

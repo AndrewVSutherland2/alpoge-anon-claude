@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.FunctionFieldModels.Generate
+import P.PointedCurveHeights.FunctionFieldModels.IsEtaleAtlas
 
 noncomputable section
 namespace Arithmetic.SmoothCurve
@@ -35,7 +35,7 @@ def EtaleChart : Prop := ∀ (R K : Type) [CommRing R] [Field K] [Algebra R K] (
 
 def NumberFieldEqnConditionCondition : Prop := ∀ (R K : Type) [CommRing R] [Field K] [Algebra R K] (X : Scheme.{0}) [IsIntegral X]
   (t : X ⟶ Spec (.of R)) [SmoothOfRelativeDimension 1 t] [IsProper t] (e : X.functionField ≃+* K),
-  (∀ a, e (constants t a) = algebraMap R K a) → ∃ 𝒜 : Set (Subalgebra R K × K), UnivRelativeInequalityAtCondition 𝒜
+  (∀ a, e (constants t a) = algebraMap R K a) → ∃ 𝒜 : Set (Subalgebra R K × K), IsEtaleAtlas 𝒜
 
 def AlgebraicNumbersDerivationCondition (P : ∀ {F : Type} [Field F] (C : SmoothCurve F) (O : ValuationSubring F) (𝒳 : Scheme.{0})
     (_ : 𝒳 ⟶ Spec (.of O)) (_ : C.X ⟶ 𝒳), Prop) : Prop := ∀ (F : Type) [Field F] (C : SmoothCurve F)

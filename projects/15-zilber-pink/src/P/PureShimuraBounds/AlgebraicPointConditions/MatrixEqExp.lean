@@ -12,7 +12,7 @@ theorem matrixEqExp : PtsCardCarrierCondition := fun n L J _ J' m M R r θ' ζ k
     rw [← h, ← isPreconnectedIsPreconnectedEq L m, ← subMembershipIdentity_4 h]
     exact ⟨θ', (modelIffSubMembership_2 L).1 a, rfl⟩
   refine ⟨θ, (modelIffSubMembership_2 L).2 p, ?_⟩
-  unfold ComputableNumberFieldCondition_3 Over IsLeastCondition at b ⊢
+  unfold LieHullAndDenominatorBounds Over IsLeastCondition at b ⊢
   rwa [show cone L J θ = cone L J' θ' from q, ← h, ← subMembershipIdentity_4 h, ← unfoldEqInProof_20 h]
 
 end PureShimuraBounds.G

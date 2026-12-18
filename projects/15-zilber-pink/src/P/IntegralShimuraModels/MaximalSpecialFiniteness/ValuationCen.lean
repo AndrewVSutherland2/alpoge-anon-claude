@@ -13,7 +13,7 @@ theorem valuationCen (cn : ClosureIsPreconnectedCondition) (constantCoeffEqAdd :
   have h1 : ∀ f ∈ m.B V ⊥, ConeConditionCastAddCondition m V f → ∀ y, m.Pt V y → V.valuation (T.ev y f) < 1 := fun f a n y h => by
     obtain ⟨P, -, l, e⟩ := cenImpl h
     exact algebraicIndependentEqZero G a (T.ev y : T.R →+* ℂ) V (vMembership_2 h a) (fun b k => (e b).1 (l k)) fun b k => (u b).2.1 (k _ T.ι w fun g o =>
-      isFractionRingRingEquivOfRingEquivEq (T.ρ g).toRingEquiv f ▸ (comapIffValuation_8 w _ _).1 (n _ (u.comapSubmodule o)))
+      isFractionRingRingEquivOfRingEquivEq (T.ρ g).toRingEquiv f ▸ (comapIffValuation_8 w _ _).1 (n _ (u.comap o)))
   refine ⟨h1, fun Δ x K le h d => ?_⟩
   have h2 : ∀ f ∈ m.B V ⊥, AevalNormCondition V Δ x f → ConeConditionCastAddCondition m V f := fun f a v w u =>
     algebraicIndependentEqZero G a T.ι w (u.int (m.valuationBound_12.1 a).2) (fun b => (u b).2.2) fun b k => d b fun η o t r =>

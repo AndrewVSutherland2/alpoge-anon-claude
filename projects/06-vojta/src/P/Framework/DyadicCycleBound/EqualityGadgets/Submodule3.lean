@@ -80,7 +80,7 @@ lemma sumIdentity_275 {A B : Type} [Fintype A] [Fintype B] (H : A → A → B �
   exact Fintype.sum_equiv ⟨fun u => (u.2.2.1, u.2.2.2, u.1, u.2.1), fun u => (u.2.2.1, u.2.2.2, u.1, u.2.1),
     fun _ => rfl, fun _ => rfl⟩ _ _ fun _ => rfl
 
-lemma cutOutInWeightGtAddSubgroup_3 (P : MatrixSubmoduleGoodFailData x' w) (c : Fin (x' + 1)) : CutOutInWeightImpl (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1)
+lemma cutOutInWeightGtAddSubgroup_3 (P : MatrixSubmoduleGoodFailData x' w) (c : Fin (x' + 1)) : SplitRankLeTwoPow (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1)
     (w + 2 * ((x' + 1 - c) * w)) fun y => hat P c (addSubgroupInProof_44 y) := by
   refine ((cutOutInWeightGtSum fun θ => cutOutInWeightGtSum fun t₀ => cutOutInWeightGtSum fun t₁ =>
     (cutOutInWeightGt_3 (fun q => (false, false, q)) (fun q => (true, false, q)) false (fun _ => rfl) (fun _ => rfl)
@@ -92,7 +92,7 @@ lemma cutOutInWeightGtAddSubgroup_3 (P : MatrixSubmoduleGoodFailData x' w) (c : 
     simp only [Fintype.sum_mul_sum, mul_assoc]
     rfl
 
-lemma cutOutInWeightGtAddSubgroup_2 (G : (Fin 4 → addSubgroupInProof x' w → F) → submoduleInProof_3) : CutOutInWeightImpl (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (2 * (x' * w))
+lemma cutOutInWeightGtAddSubgroup_2 (G : (Fin 4 → addSubgroupInProof x' w → F) → submoduleInProof_3) : SplitRankLeTwoPow (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (2 * (x' * w))
     fun y => G (addSubgroupInProof_44 y) :=
   (cutOutInWeightGt_2 (fun q : Bool × addSubgroupInProof x' w => (q.1, false, q.2)) false (fun _ => rfl) fun u =>
     cutOutInWeightGt_3 (fun q => (true, true, q)) (fun q => (false, true, q)) true (fun _ => rfl) (fun _ => rfl)
@@ -166,7 +166,7 @@ theorem embeddingNonemptyOfCardLe_5 (hx : x' ≤ x) (hs : w ≤ s) : AddSubgroup
   · simp only [Sum.elim_inl, Sum.elim_inr]
     by_cases q : ∃ m, a = elimInl_11 e e' m
     swap
-    · exact CutOutInWeightImpl.aevalIff.congr fun y => by_contra fun k => q (aEqElimInl S e e' k)
+    · exact SplitRankLeTwoPow.aevalIff.congr fun y => by_contra fun k => q (aEqElimInl S e e' k)
     obtain ⟨c | h, rfl⟩ := q
     · refine ((cutOutInWeightGtAddSubgroup_3 S.P c).mono (le_of_eq ?_)).congr fun y => submoduleEqElim_6 ..
       rw [elimInlEqAdd, show hvImpl (elimInl_11 e e' (.inl c)) = 0 from elimEqZero_3 _]

@@ -183,7 +183,7 @@ private theorem binEntropyBound_8 (Y : Ω → α) (Z : Ω → β) (f : β → α
       linarith)
   simp only [apply_ite fun x => -Real.log x] at h
   rw [cardEqAdd_10, hright, ← hε] at h
-  have differentiableOnEqExp : ε * -Real.log (ε / s.card) = ε * -Real.log ε + ε * Real.log s.card := by
+  have argumentInProof_397 : ε * -Real.log (ε / s.card) = ε * -Real.log ε + ε * Real.log s.card := by
     rcases hε0.eq_or_lt with h0 | h0
     · simp [← h0]
     · rw [Real.log_div h0.ne' hk.ne']; ring

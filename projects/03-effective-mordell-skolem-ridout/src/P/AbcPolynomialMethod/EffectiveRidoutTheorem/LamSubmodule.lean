@@ -14,8 +14,8 @@ theorem lamSubmodule_4 : PrimeMvPolynomialCondition_34 := by
   classical
   obtain ⟨Q, hQ, hOneLeMul_3⟩ := existsLiftSupport p n d t R F A E hF hA isIntegralInProof_181
   obtain ⟨hMulEqMulComm, elimInProof_170⟩ := Submodule.mem_inf.1 hQ
-  set Qh := ∑ a ∈ Q.support.filter (fun a => 1 ≤ asIdealEqP p arithmeticRoth_65 a), monomial a (Q.coeff a) with multinomialInProof_2
-  set DiffNegOneZsmulTheory := ∑ a ∈ Q.support.filter (fun a => ¬ 1 ≤ asIdealEqP p arithmeticRoth_65 a), monomial a (Q.coeff a) with hQl
+  set Qh := ∑ a ∈ Q.support.filter (fun a => 1 ≤ asIdealEqP p weightNone a), monomial a (Q.coeff a) with multinomialInProof_2
+  set DiffNegOneZsmulTheory := ∑ a ∈ Q.support.filter (fun a => ¬ 1 ≤ asIdealEqP p weightNone a), monomial a (Q.coeff a) with hQl
   have hsplit : Q = Qh + DiffNegOneZsmulTheory := by
     rw [multinomialInProof_2, hQl, Finset.sum_filter_add_sum_filter_not]
     exact Q.as_sum
@@ -25,22 +25,22 @@ theorem lamSubmodule_4 : PrimeMvPolynomialCondition_34 := by
     intro ω P a c h b hb
     rw [Finset.mem_singleton.1 (support_monomial_subset hb)]
     exact h
-  have hValuationIdentity_16 : Qh ∈ submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_45 d) E := by
+  have hValuationIdentity_16 : Qh ∈ submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) (weightDNoneTwo d) E := by
     rw [multinomialInProof_2]
     exact Submodule.sum_mem _ fun a ha =>
       depIffSupport_2.2 (hmonImpl _ (· = E) a _ (depIffSupport_2.1 hMulEqMulComm a (Finset.mem_filter.1 ha).1))
-  have hMulEqOne_3 : Qh ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) arithmeticRoth_65 1 := by
+  have hMulEqOne_3 : Qh ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) weightNone 1 := by
     rw [multinomialInProof_2]
     exact Submodule.sum_mem _ fun a ha => depIffSupport_3.2 (hmonImpl _ (1 ≤ ·) a _ (Finset.mem_filter.1 ha).2)
-  have hLENeZero : DiffNegOneZsmulTheory ∈ submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_45 d) E := by
+  have hLENeZero : DiffNegOneZsmulTheory ∈ submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) (weightDNoneTwo d) E := by
     rw [hQl]
     exact Submodule.sum_mem _ fun a ha =>
       depIffSupport_2.2 (hmonImpl _ (· = E) a _ (depIffSupport_2.1 hMulEqMulComm a (Finset.mem_filter.1 ha).1))
-  have hlt : DiffNegOneZsmulTheory ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) arithmeticRoth_55 t := by
+  have hlt : DiffNegOneZsmulTheory ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) weightNoneTwo t := by
     rw [hQl]
     exact Submodule.sum_mem _ fun a ha =>
       depIffSupport_3.2 (hmonImpl _ ((t : ℝ) ≤ ·) a _ (depIffSupport_3.1 elimInProof_170 a (Finset.mem_filter.1 ha).1))
-  have hlg : DiffNegOneZsmulTheory ∈ submoduleDep_6 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) arithmeticRoth_65 1 := by
+  have hlg : DiffNegOneZsmulTheory ∈ submoduleDep_6 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) weightNone 1 := by
     rw [hQl]
     exact Submodule.sum_mem _ fun a ha =>
       depIffSupport_4.2 (hmonImpl _ (· < 1) a _ (not_le.1 (Finset.mem_filter.1 ha).2))

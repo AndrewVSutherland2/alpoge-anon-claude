@@ -184,7 +184,7 @@ theorem logPos_9 (x : K) :
     have e := congrArg (algebraMap (𝓞 K) K) hy
     rw [map_mul, map_mul, map_natCast] at e
     change (y : K) * (b : K) = (Ideal.absNorm B : K) * (a : K) at e
-    have hValueEqZero_18 : (b : K) ≠ 0 := by exact_mod_cast hb0Impl
+    have argumentInProof_421 : (b : K) ≠ 0 := by exact_mod_cast hb0Impl
     field_simp
     linear_combination e
   · have h1 : (w.mult : ℝ) * Real.log (max 1 (w ((a : K) / b))) ≤

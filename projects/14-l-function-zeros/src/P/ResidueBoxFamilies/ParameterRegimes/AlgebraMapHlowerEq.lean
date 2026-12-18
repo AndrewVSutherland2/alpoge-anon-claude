@@ -1,9 +1,9 @@
 module
 public import P.ResidueBoxFamilies.ParameterRegimes.AlgebraMapMatrixSqrtData2
-public import P.ResidueBoxFamilies.ParameterRegimes.ACondition
+public import P.ResidueBoxFamilies.ParameterRegimes.RefinementStep
 public import P.ResidueBoxFamilies.OrderReduction.NeZeroMatrixCondition
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ theorem mvPolynomialInProof_2.existsMvPolynomial_19 {w : ZeroFreeHalfPlane.PairM
   subst hq
   exact ⟨s, fun _ _ _ _ h => h⟩
 
-theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL : NeZeroMatrixCondition hH) : ArtinLSeriesCondition_11 := by
+theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL : NeZeroMatrixCondition hH) : RefinementStep := by
   obtain ⟨algebraMapInProof, hlowerEq⟩ := lamGe_2 hH hL
   obtain ⟨matrixInProof_11, hAlgebraMapMemO⟩ := existsLog_2
   obtain ⟨cS, hSc⟩ := evalIffEqMove
@@ -47,7 +47,7 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
   ·
     have hMEqSubtype : ∀ α : Λ × Fin (0 + 1), e' α.2 = e α.2 := fun α => by
       rw [Fin.fin_one_eq_zero α.2]; exact he0
-    have hq' : (artinLSeries_13 0 e : Λ × Fin (0 + 1) → ℕ) = artinLSeries_13 0 e' := funext fun α => by simp only [artinLSeries_13, hMEqSubtype α]
+    have hq' : (dyadicModulus 0 e : Λ × Fin (0 + 1) → ℕ) = dyadicModulus 0 e' := funext fun α => by simp only [dyadicModulus, hMEqSubtype α]
     obtain ⟨intermediateFieldEqSubmodule, hMvPolynomialHq⟩ := mvPolynomialInProof_2.existsMvPolynomial_19 hq' S
     have hD : matrixMatrix_3 h η 0 f e E ≤ matrixMatrix_3 h η 0 f e' (E + 1 / Θ) := by
       unfold matrixMatrix_3
@@ -60,7 +60,7 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
       hPowEqRpowLeRpowOfExponentLe intermediateFieldEqSubmodule
     refine ⟨leSupLeftLeRflMem, fun hAlgebraMapIffValuation => ?_⟩
     rw [hy2]
-    refine artinLSeriesAct (by have : (0 : ℝ) ≤ Θ ^ 3 := (by positivity); linarith) ?_ (hMvPolynomialHq _ _ _ _ hAlgebraMapIffValuation)
+    refine productApprox_mono (by have : (0 : ℝ) ≤ Θ ^ 3 := (by positivity); linarith) ?_ (hMvPolynomialHq _ _ _ _ hAlgebraMapIffValuation)
     have : 0 ≤ Θ ^ 6 * (o + o₁ sc + Real.sqrt η) := by positivity
     linarith
   set ε₀ := max ε 0 with hε₀
@@ -111,10 +111,10 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
   obtain ⟨hIntermediateFieldEqTop_4, -, hSubmoduleZModArrGt_2, mvPolynomialLam, submoduleZMod_10, arrGt, hInjectiveEvalIdentity, fU, hSubmoduleZModArrGt⟩ := N.hSumIdentity κ hIdealIdentity_9
   have finiteIndexInProof_17 : matrixInProof_119 κ (matrixInProof_119 (1 - 2 * (L.sum : ℝ≥0) * toNNRealAlgebraMap Θ) (matrixInProof_106 m f)) = matrixInProof_106 m f := by
     funext α j k; simp only [matrixInProof_119]; rw [← mul_assoc, ← hA, hMulEqInvMulCancel_2, one_mul]
-  have hq1Impl : ∀ α : Λ × Fin (m + 1), artinLSeries_13 m (L.foldl depInProof_6 e) α = artinLSeries_13 m e' α := by
-    intro α; simp only [artinLSeries_13, hF]; rw [hEEqHe α.2 (Nat.lt_succ_iff.mp α.2.isLt)]
-  have logInProof_150 : ∀ α : Λ × Fin (m + 1), Real.log (artinLSeries_13 m (L.foldl depInProof_6 e) α) = Real.log (2 ^ e' α.2) := by
-    intro α; rw [hq1Impl]; simp [artinLSeries_13]
+  have hq1Impl : ∀ α : Λ × Fin (m + 1), dyadicModulus m (L.foldl depInProof_6 e) α = dyadicModulus m e' α := by
+    intro α; simp only [dyadicModulus, hF]; rw [hEEqHe α.2 (Nat.lt_succ_iff.mp α.2.isLt)]
+  have logInProof_150 : ∀ α : Λ × Fin (m + 1), Real.log (dyadicModulus m (L.foldl depInProof_6 e) α) = Real.log (2 ^ e' α.2) := by
+    intro α; rw [hq1Impl]; simp [dyadicModulus]
   have hCardBound_13 : (κ : ℝ) ≤ 2 := by
     have h1 : (κ : ℝ) * (1 / 2) ≤ (κ : ℝ) * (1 - 2 * L.sum * toNNRealAlgebraMap Θ) :=
       mul_le_mul_of_nonneg_left (by linarith [N.bMembership]) κ.coe_nonneg
@@ -142,7 +142,7 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
     (by simpa only [hsumeq] using N.divisorsImageMatrix) (fun α => by rw [logInProof_150]; exact N.hLogBound_2 _ (Nat.lt_succ_iff.mp α.2.isLt)) N.hLogBound_31 hLogBound_56
     (by linarith [hyp.monotoneLe]) (fun α => by rw [finiteIndexInProof_17]; exact N.matrixLog_8 α) hIntermediateFieldEqTop_4 hPowEqBy_213 Fintype.card_pos intermediateFieldEqSubmodule
   obtain ⟨elimEncodeBound, hy3Impl⟩ := mvPolynomialInProof_2.existsMvPolynomial finiteIndexInProof_17 leSupLeftLeRflMem
-  obtain ⟨sliceInProof_19, hMvPolynomialArtinLSeries⟩ := mvPolynomialInProof_2.existsMvPolynomial_19 (q' := artinLSeries_13 m e') (funext hq1Impl) elimEncodeBound
+  obtain ⟨sliceInProof_19, argumentInProof_297⟩ := mvPolynomialInProof_2.existsMvPolynomial_19 (q' := dyadicModulus m e') (funext hq1Impl) elimEncodeBound
   obtain ⟨hMvPolynomialMono, hPowEqOneLePow_16⟩ := mvPolynomialInProof_2.mono (D' := matrixMatrix_3 h η m f e' (E + 1 / Θ))
     (R' := Θ ^ 3 * Real.sqrt (Fintype.card (Λ × Fin (m + 1)))) (o' := 2 * o + sc.T⁻¹) (ε' := Θ ^ (-c₁))
     (by simpa only [hsumeq] using mvPolynomialLam) submoduleZMod_10 arrGt (hInjectiveEvalIdentity.trans hc₁) sliceInProof_19
@@ -152,8 +152,8 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
   have h1 := hMvPolynomialHq δ h0
   have h2 := hLogInProof_15 _ h1
   rw [← hy3Impl, finiteIndexInProof_17] at h2
-  have h4 := hMvPolynomialArtinLSeries _ _ _ _ h2
+  have h4 := argumentInProof_297 _ _ _ _ h2
   rw [← hPowEqOneLePow_16] at h4
-  exact artinLSeriesAct fU (hSubmoduleZModArrGt δ hδ) h4
+  exact productApprox_mono fU (hSubmoduleZModArrGt δ hδ) h4
 
 end ArtinLSeries.FilterExpCondition

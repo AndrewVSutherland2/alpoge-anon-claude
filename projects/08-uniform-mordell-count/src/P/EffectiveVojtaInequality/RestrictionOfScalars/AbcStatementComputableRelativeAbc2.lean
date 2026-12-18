@@ -6,10 +6,10 @@ import P.EffectiveVojtaInequality.RestrictionOfScalars.CoeffIdentityComputable
 namespace Arithmetic.E.PosMatrixSubData
 open Arithmetic Arithmetic.E Arithmetic.modularFormCard
 
-theorem arithmeticInProof_69 (hH : CoprimeAbcStatementCondition) (hV : HeightOneSpectrumIdealCondition) (hI : InjectiveHeightOneSpectrumCondition) (hN : ArithmeticCondition_185) (hQ : AbcStatementRelativeInequalityAt_6) : AbcStatementTowerCondition_2 :=
+theorem arithmeticInProof_69 (hH : CoprimeAbcStatementCondition) (hV : HeightOneSpectrumIdealCondition) (hI : InjectiveHeightOneSpectrumCondition) (hN : ArithmeticCondition_185) (hQ : AbcStatementRelativeInequalityAt_6) : NaturalInequalityAtOfRelativeInequalityAt :=
   fun n A h => hQ hH (hN hV hI) _ A (by positivity) h
 
-theorem abcStatementComputableRelativeAbc_3 (hD : DepCardCondition_2 ConstantFamily.comparisonConstantDiagonal) (hP : ConstantMCondition auxiliaryConstant) (h₁ : ConstantMConditionConstantMCondition) (h₂ : ConstantCConstantHCondition) (h₃ : ConstantHAbcStatementCondition)
+theorem abcStatementComputableRelativeAbc_3 (hD : DepCardCondition_2 ConstantFamily.comparisonConstantDiagonal) (hP : ConstantMCondition auxiliaryConstant) (h₁ : ConstantMConditionConstantMCondition) (h₂ : ConstantCConstantHCondition) (h₃ : IntegerCriterionBudgetOfCoprimeBudget)
     (hO : BlockSizeCardCondition blockSize) (hF : NumberFieldLmulCharpolyCondition F.arithmeticInProof_18) (hA : CardPrimeCondition) (hc : MonicConditionSubmoduleCondition)
     (subfieldInProof_10 : ConstantFamilyCondition) (xC : ArithmeticCondition_324) (cm : Computable MonicCondition.inlInProof_6) (matrixInProof_23 : Computable MonicCondition.inlInProof_18)
     (hH : CoprimeAbcStatementCondition) (hV : HeightOneSpectrumIdealCondition) (hI : InjectiveHeightOneSpectrumCondition) (hN : ArithmeticCondition_185) (hQ : AbcStatementRelativeInequalityAt_6) :

@@ -139,15 +139,15 @@ theorem heightLeMax {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (c : �
         · exact h'
       have h2 : ((1 : ℕ) : ℝ) ≤ (E.sumR : ℝ) := Nat.cast_le.2 h3
       simpa [r] using h2
-    have hAlgebraMapNeZero : 0 ≤ Real.log (2 * E.H * r) := Real.log_nonneg (by nlinarith)
+    have argumentInProof_405 : 0 ≤ Real.log (2 * E.H * r) := Real.log_nonneg (by nlinarith)
     have hl : Real.log (2 * E.H * r) ≤ Λ := Real.log_le_log (by positivity) (by nlinarith)
     have hA : c * r ^ 2 * Real.log (2 * E.H * r) ≤ max c 0 * ((r + 1) ^ 2 * Λ) := by
       have e1 : c * r ^ 2 * Real.log (2 * E.H * r) ≤ max c 0 * r ^ 2 * Real.log (2 * E.H * r) := by
-        have : 0 ≤ r ^ 2 * Real.log (2 * E.H * r) := mul_nonneg (sq_nonneg _) hAlgebraMapNeZero
+        have : 0 ≤ r ^ 2 * Real.log (2 * E.H * r) := mul_nonneg (sq_nonneg _) argumentInProof_405
         nlinarith
       have e2 : r ^ 2 * Real.log (2 * E.H * r) ≤ (r + 1) ^ 2 * Λ := by
         have : r ^ 2 ≤ (r + 1) ^ 2 := by nlinarith
-        exact mul_le_mul this hl hAlgebraMapNeZero (by positivity)
+        exact mul_le_mul this hl argumentInProof_405 (by positivity)
       have e3Impl : max c 0 * r ^ 2 * Real.log (2 * E.H * r) ≤ max c 0 * ((r + 1) ^ 2 * Λ) := by
         rw [mul_assoc]; exact mul_le_mul_of_nonneg_left e2 hm
       linarith

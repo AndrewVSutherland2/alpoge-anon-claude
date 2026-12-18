@@ -38,7 +38,7 @@ theorem intermediateFieldEqToFinset (h : 0 < τ.im) (ne : ∀ s t, mulMemOfReal 
       (1, 0)].toFinset, intermediateFieldDiagonal b.1 b.2 τ ^ 3 *
       (valuationIdentity_4 2 (diagonal fun _ => τ) x (mulMemOfReal b.1 b.2) + valuationIdentity_4 2 (diagonal fun _ =>
         τ) (-x) (mulMemOfReal b.1 b.2)) := by
-  have h₁ := siegelGtMul (ν := Unit) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
   obtain ⟨e₁, e₂⟩ := powIdentity_109 h
   obtain ⟨c, hc, hc'⟩ := cardEqSym h₁
   have sum : ∀ f : FactorialCarrier Unit 2 → ℂ, ∑ b,
@@ -70,7 +70,7 @@ theorem normStrictBound_8 (h : 0 < τ.im) (n₁ : intermediateFieldDiagonal 1 0 
     (intermediateFieldDiagonal 0 0 τ)‖) (k : ℕ)
     (m n : ℤ) : ‖j (intermediateFieldDiagonal_2 τ (2 ^ k) m n)‖ ≤ ‖j (intermediateFieldDiagonal 0 0 τ)‖ ∧
       (Odd m → ‖j (intermediateFieldDiagonal_2 τ (2 ^ k) m n)‖ < ‖j (intermediateFieldDiagonal 0 0 τ)‖) := by
-  have h₁ := siegelGtMul (ν := Unit) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
   obtain ⟨e₁, e₂⟩ := powIdentity_109 h
   have pos := (norm_nonneg _).trans_lt small
   have eq : ‖j (intermediateFieldDiagonal 0 1 τ)‖ = ‖j (intermediateFieldDiagonal 0 0 τ)‖ :=
@@ -171,7 +171,7 @@ theorem existsNumberFieldExp {g : ℕ} {Ω : Matrix (Fin g) (Fin g) ℂ} (h : Is
       ValuationSubringRegularOnCondition F.exp.ker Ω 1 := by
   obtain ⟨Λ, hΛ, k⟩ := addSubgroupIff_6 h
   obtain ⟨P, hP⟩ := h.existsToFunMapAdd
-  have tor : SiegelAlgebraMapCondition e Λ (expInProof_24 4 _) :=
+  have tor : IsProjectiveEmbeddingWithAlgTorsion e Λ (expInProof_24 4 _) :=
     ⟨k.diff, k.ne, k.inj, k.imm, k.existsValuationSubringAlgebraMap, fun z n n₀ m => by
     obtain ⟨a, rfl⟩ := P.surjective z
     rw [← map_nsmul, hP, hΛ, addSubgroupIff_9] at m
@@ -228,7 +228,7 @@ theorem ringEquivToRingHom : NumberFieldDimCondition_11 := by
   rw [map_div₀, norm_div, div_lt_one (norm_pos_iff.2 ((map_ne_zero j).2 n₀))] at small
   have := AlgebraicClosure.isAlgebraic ℚ
   let e : algebraicClosureInProof →+* ℂ := (IsAlgClosed.lift : algebraicClosureInProof →ₐ[ℚ] ℂ)
-  obtain ⟨K, _, A, F, cover⟩ := existsNumberFieldExp (siegelGtMul h) key e
+  obtain ⟨K, _, A, F, cover⟩ := existsNumberFieldExp (siegel_diagonal_of_im_pos h) key e
   obtain ⟨L, _, _, z, hz⟩ := key 8 (by decide) (by decide)
   obtain ⟨κ, infinitePlaceInProof, hκ⟩ := z.addSubgroupInProof_4
   choose y hy using fun b => GroundNumberFieldCondition.xIdentity_10 e

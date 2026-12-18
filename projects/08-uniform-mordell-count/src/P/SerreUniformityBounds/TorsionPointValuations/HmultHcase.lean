@@ -227,7 +227,7 @@ theorem hmultHcase : CorollariesCondition_288 := by
       linear_combination (f θ ^ 2 - f θ) * (P.xRep 0) * hθ
   obtain ⟨P, hPs, hP0⟩ := Finset.exists_mem_ne (s := s) (by rw [hs]; nlinarith [hp.two_le])
     (0 : (weierstrassCurve_2 j₀ (0 : L')).toAffine.Point)
-  obtain ⟨a', b', l, Q, hprime, hAlgebraMapNeZero, hlpImpl, hSubfieldIdentity_12, hQx⟩ :=
+  obtain ⟨a', b', l, Q, hprime, argumentInProof_405, hlpImpl, hSubfieldIdentity_12, hQx⟩ :=
     addOrderOfEqXRep hp h5 hPowIdentity_269 e₀ hbEq_2 (valueEqZero_776 hj) P hP0 (hspImpl P hPs)
   have hpQ : p • Q = 0 := by rw [← hSubfieldIdentity_12]; exact addOrderOf_nsmul_eq_zero Q
   have hAevalEqHmono : ∀ i : ℕ, 0 < i → i < p → w'.valuation L' ((i • Q).xRep 0) ≤ 1 := by
@@ -244,8 +244,8 @@ theorem hmultHcase : CorollariesCondition_288 := by
     fun k hk hkp => (hx k hk hkp).2.2 inferInstance w' hValuationIdentity_82 hAevalEqHmono
   have hIcoEqLeRfl : 1 < p := hp.one_lt
   obtain ⟨u', φ', hmult', mapNegY_2, hcong⟩ := algebraMapInProof_155 L' p j₀ a' b' l (f θ) T (x 1) (x l) hp h5 hprime
-    hValuationIdentityEqNegNeg (by simpa using (hx 1 one_pos hIcoEqLeRfl).1) (hx l hAlgebraMapNeZero hlpImpl).1
-    (by rw [(hx l hAlgebraMapNeZero hlpImpl).2.1, (hx 1 one_pos hIcoEqLeRfl).2.1, one_smul]; exact hQx)
+    hValuationIdentityEqNegNeg (by simpa using (hx 1 one_pos hIcoEqLeRfl).1) (hx l argumentInProof_405 hlpImpl).1
+    (by rw [(hx l argumentInProof_405 hlpImpl).2.1, (hx 1 one_pos hIcoEqLeRfl).2.1, one_smul]; exact hQx)
   obtain ⟨G, hG, hSubringIdentity_3⟩ := hmult_8 L' w' j₀ p T hj hp hValuationIdentity_122
     (fun k hk hkp => ⟨x k, (hx k hk hkp).1, isIntegralInProof_186 k hk hkp⟩)
   obtain ⟨U, hU, hU0Impl, hPowerSeries_24⟩ := jInvEqHahnSeries (K := L') hj

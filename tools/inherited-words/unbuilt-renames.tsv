@@ -1,0 +1,10 @@
+project	base_module	line	old	new	found
+project-zeros	P.ArtinLFunctions.ArtinHolomorphy.ArtinLSeries3	8	artinLSeries_48	rayClassGRH_of_erh	18 December 2026
+project-zeros	P.ArtinLFunctions.ArtinHolomorphy.DeductionArtinLSeries	7	artinLSeries_48	rayClassGRH_of_erh	18 December 2026
+project-zeros	P.ArtinLFunctions.ArtinHolomorphy.DeductionArtinLSeries	6	deductionArtinLSeries	rayClassGRH	18 December 2026
+project-zeros	P.ArtinLFunctions.GaloisRepresentations.Isomorphic20	72	isomorphicImpl_2	homQuotientEquivInvariants	18 December 2026
+project-zeros	P.ArtinLFunctions.GaloisRepresentations.Isomorphic20	109	isomorphicImpl_2	homQuotientEquivInvariants	18 December 2026
+project-zeros	P.DedekindZetaFunctions.GaloisLocalIndex.AbcAndLogarithmicRadicalBoundIff	15	abcAndLogarithmicRadicalBoundIff_2	exists_monoidHom_ker_le_pUnits	18 December 2026
+project-zeros	P.DedekindZetaFunctions.GaloisLocalIndex.IndexDistinct	35	abcAndLogarithmicRadicalBoundIff_2	exists_monoidHom_ker_le_pUnits	18 December 2026
+project-zeros	P.ArtinLFunctions.ArtinHolomorphy.DeductionArtinLSeries	4	artinLSeries_83	RayClassGRH	18 December 2026
+project-zeros	P.ArtinLFunctions.ArtinHolomorphy.DeductionArtinLSeries	9	artinLSeries_83	RayClassGRH	18 December 2026

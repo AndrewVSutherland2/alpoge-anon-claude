@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
+open SiegelOptimalBounds (IsLarge E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
@@ -45,7 +45,7 @@ end
 
 section
 variable {σ τ : Type}
-def SmoothHypersurfacesImpl (R : ℕ) (f : (σ → ℂ) → ℂ) : Prop := ∃ P : MvPolynomial σ ℤ, submoduleInProof_10 P R (2 ^ R) ∧ ∀ x, f x = aeval x P
+def IntPolyFunOfSize (R : ℕ) (f : (σ → ℂ) → ℂ) : Prop := ∃ P : MvPolynomial σ ℤ, submoduleInProof_10 P R (2 ^ R) ∧ ∀ x, f x = aeval x P
 def MvPolynomialSubmoduleCondition_2 (d : ℕ) (f : (σ → ℂ) → ℂ) : Prop := ∃ P : MvPolynomial σ ℤ, submoduleInProof_10 P d 1 ∧ ∀ x, f x = aeval x P
 variable {d d' R : ℕ} {f f' : (σ → ℂ) → ℂ}
 theorem MvPolynomialSubmoduleCondition_2.ackMembership : MvPolynomialSubmoduleCondition_2 0 fun _ : σ → ℂ => 1 := ⟨1, fun t ρ _ _ => by simp, fun _ => by simp⟩
@@ -68,15 +68,15 @@ theorem MvPolynomialSubmoduleCondition_2.inlMemInr {ι : Type} (s : Finset ι) {
     simp only [Finset.prod_insert ha, Finset.card_insert_of_notMem ha]
     exact ((h a).mul ih).mono (by ring_nf; rfl)
 theorem MvPolynomialSubmoduleCondition_2.pow (h : MvPolynomialSubmoduleCondition_2 1 f) (n : ℕ) : MvPolynomialSubmoduleCondition_2 n fun x => f x ^ n := by simpa using MvPolynomialSubmoduleCondition_2.inlMemInr (Finset.range n) fun _ => h
-theorem SmoothHypersurfacesImpl.mprInProof {ι : Type} (s : Finset ι) {f : ι → (σ → ℂ) → ℂ} (h : ∀ i, MvPolynomialSubmoduleCondition_2 R (f i)) (c : s.card ≤ R) :
-    SmoothHypersurfacesImpl R fun x => ∑ i ∈ s, f i x := by
+theorem IntPolyFunOfSize.mprInProof {ι : Type} (s : Finset ι) {f : ι → (σ → ℂ) → ℂ} (h : ∀ i, MvPolynomialSubmoduleCondition_2 R (f i)) (c : s.card ≤ R) :
+    IntPolyFunOfSize R fun x => ∑ i ∈ s, f i x := by
   choose P a b using h
   refine ⟨∑ i ∈ s, P i, fun t ρ x y => ?_, fun x => by simp only [map_sum, b]⟩
   rw [map_sum]
   refine (norm_sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun i _ => a i t ρ x y).trans ?_)
   rw [nsmul_eq_mul, one_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast c.trans Nat.lt_two_pow_self.le) (by positivity)
-theorem SmoothHypersurfacesImpl.intermediateFieldGt (h : MvPolynomialSubmoduleCondition_2 R f) (h' : MvPolynomialSubmoduleCondition_2 R f') (c : 1 ≤ R) : SmoothHypersurfacesImpl R fun x => f x - f' x := by
+theorem IntPolyFunOfSize.intermediateFieldGt (h : MvPolynomialSubmoduleCondition_2 R f) (h' : MvPolynomialSubmoduleCondition_2 R f') (c : 1 ≤ R) : IntPolyFunOfSize R fun x => f x - f' x := by
   obtain ⟨P, a, b⟩ := h
   obtain ⟨Q, a', e⟩ := h'
   refine ⟨P - Q, fun t ρ x y => ?_, fun x => by rw [map_sub, ← b, ← e]⟩
@@ -84,8 +84,8 @@ theorem SmoothHypersurfacesImpl.intermediateFieldGt (h : MvPolynomialSubmoduleCo
   refine (norm_sub_le _ _).trans ((add_le_add (a t ρ x y) (a' t ρ x y)).trans ?_)
   rw [← add_mul]
   exact mul_le_mul_of_nonneg_right (le_trans (by norm_num) (pow_le_pow_right₀ one_le_two c)) (by positivity)
-theorem SmoothHypersurfacesImpl.comp {D : ℕ} {F : MvPolynomial τ ℤ} (h : submoduleInProof_10 F D (2 ^ D)) {e : (σ → ℂ) → τ → ℂ} (he : ∀ k, MvPolynomialSubmoduleCondition_2 d fun x => e x k)
-    (l : d * D ≤ R) (l' : D ≤ R) : SmoothHypersurfacesImpl R fun x => aeval (e x) F := by
+theorem IntPolyFunOfSize.comp {D : ℕ} {F : MvPolynomial τ ℤ} (h : submoduleInProof_10 F D (2 ^ D)) {e : (σ → ℂ) → τ → ℂ} (he : ∀ k, MvPolynomialSubmoduleCondition_2 d fun x => e x k)
+    (l : d * D ≤ R) (l' : D ≤ R) : IntPolyFunOfSize R fun x => aeval (e x) F := by
   choose Q a b using he
   have k : ∀ x, aeval x (aeval Q F) = aeval (e x) F := fun x => by
     rw [← AlgHom.comp_apply, comp_aeval]; exact congrArg (aeval · F) (funext fun k => (b k x).symm)
@@ -94,10 +94,10 @@ theorem SmoothHypersurfacesImpl.comp {D : ℕ} {F : MvPolynomial τ ℤ} (h : su
   refine (h _ (ρ ^ d) (one_le_pow₀ x) fun i => by rw [show e t i = _ from b i t]; simpa using a i t ρ x y).trans ?_
   rw [← pow_mul]
   exact mul_le_mul (pow_le_pow_right₀ one_le_two l') (pow_le_pow_right₀ x l) (by positivity) (by positivity)
-theorem SmoothHypersurfacesImpl.supportEqAlgebraMap (h : SmoothHypersurfacesImpl R f) (e : σ → τ) : SmoothHypersurfacesImpl R fun x => f fun i => x (e i) := by
+theorem IntPolyFunOfSize.supportEqAlgebraMap (h : IntPolyFunOfSize R f) (e : σ → τ) : IntPolyFunOfSize R fun x => f fun i => x (e i) := by
   obtain ⟨P, a, b⟩ := h
   simp only [b]
-  exact SmoothHypersurfacesImpl.comp a (fun k => MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (e k)) (by omega) le_rfl
+  exact IntPolyFunOfSize.comp a (fun k => MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (e k)) (by omega) le_rfl
 theorem submoduleSubmoduleGt_3 {K : Subfield ℂ} (h : submoduleSubmodule_2 K f) (e : σ → τ) : submoduleSubmodule_2 K fun x => f fun i => x (e i) := by
   obtain ⟨P, a, b⟩ := h
   simp only [b]
@@ -181,11 +181,11 @@ theorem fMemS (σ : Type) [Fintype σ] (Z : ℕ) : ∃ s : Finset (MvPolynomial 
     Finsupp.ext fun _ => rfl⟩) fun d _ hd => by rw [notMem_support_iff.1 hd, map_zero]).symm.trans f.as_sum.symm
 end
 
-theorem elimEqZero_2 (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) {α₀ α β : Type} [Fintype α₀] [Fintype α] [Fintype β] {R : ℕ} (hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R)
+theorem elimEqZero_2 (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) {α₀ α β : Type} [Fintype α₀] [Fintype α] [Fintype β] {R : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R)
     (c1 : Fintype.card (α₀ ⊕ α) ≤ R) (c2 : Fintype.card β ≤ R) (K : Subfield ℂ) [Countable K] (a₀ : α₀ → ℂ) (a : α → ℂ)
     (b : β → ℂ) : (∃ f : MvPolynomial (α₀ ⊕ α) ℤ, submoduleInProof_10 f (E 2 R) (2 ^ E 2 R) ∧ aeval (Sum.elim a₀ a) f = 0 ∧
       ∃ y, aeval (Sum.elim a₀ y) f ≠ 0) ∨ ∃ a' b', AlgebraicIndependent K a' ∧
-      (∀ f, SmoothHypersurfacesImpl R f → f (Sum.elim (Sum.elim a₀ a) b) = 0 → f (Sum.elim (Sum.elim a₀ a') b') = 0) ∧
+      (∀ f, IntPolyFunOfSize R f → f (Sum.elim (Sum.elim a₀ a) b) = 0 → f (Sum.elim (Sum.elim a₀ a') b') = 0) ∧
       ∀ f, submoduleSubmodule_2 K f → f (Sum.elim (Sum.elim a₀ a') b') = 0 → f (Sum.elim (Sum.elim a₀ a) b) = 0 := by
   refine or_iff_not_imp_left.2 fun hn => ?_
   let φ : MvPolynomial (α₀ ⊕ α) ℂ →ₐ[ℂ] MvPolynomial α ℂ := aeval (Sum.elim (fun i => C (a₀ i)) X)

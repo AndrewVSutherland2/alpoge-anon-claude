@@ -47,7 +47,7 @@ theorem finrankFinrankPos_27 (discrInProof_3 : NumberFieldWeierstrassCurveCondit
   obtain ⟨-, logInProof_152, -, hbig⟩ := powLtLog hAInProof_4 hAr hPowEqLtOfLeOfLt
   have hLogNonneg : 0 ≤ log (p : ℝ) := le_trans zero_le_one logInProof_152
   obtain ⟨hHPBound_4, valuationWithZero_4⟩ := hNS K V p hΔ hp hPBound hASubsetZMod
-  have isDedekindDomainHeightOneSpectrum_8 := discrInProof_3 B hB K V p d hV hp hFinrankLeFactorial hPowEqBy_472 hMulDivisibility hpB
+  have argumentInProof_385 := discrInProof_3 B hB K V p d hV hp hFinrankLeFactorial hPowEqBy_472 hMulDivisibility hpB
   have hh : 0 ≤ ht (jInv V) := valueNonneg_2 _
   have hD1 : (1 : ℝ) ≤ |(discr K : ℝ)| := by
     have : (1 : ℤ) ≤ |discr K| := Int.one_le_abs (discr_ne_zero K)
@@ -105,6 +105,6 @@ theorem finrankFinrankPos_27 (discrInProof_3 : NumberFieldWeierstrassCurveCondit
     refine le_trans h ?_
     gcongr
   exact hdiscHimage (p := (p : ℝ)) (A := (A d : ℝ)) (d := (d : ℝ)) hAInProof_4 hAr hPowEqLtOfLeOfLt hh carrierInProof_15
-    hdisc isDedekindDomainHeightOneSpectrum_8 valuationWithZero_4 himage
+    hdisc argumentInProof_385 valuationWithZero_4 himage
 
 end Corollaries.LargeModPImage

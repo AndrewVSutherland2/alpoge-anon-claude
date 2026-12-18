@@ -15,9 +15,9 @@ namespace MinimalPeriodDvdMinimalPeriodPosTheory
 
 variable {L K : Type} [Field L] [Field K] [Algebra L K] [IrreducibleSubmoduleCondition L K]
 
-theorem arithmeticActionIff_9 (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) (x : K) : x ∈ (arithmeticActionImpl φ P).R ↔ φ.symm x ∈ P.R := Iff.rfl
+theorem arithmeticActionIff_9 (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) (x : K) : x ∈ (mapPlace φ P).R ↔ φ.symm x ∈ P.R := Iff.rfl
 
-theorem arithmeticActionIdentity (φ ψ : K ≃ₐ[L] K) (P : PlaceImpl L K) : arithmeticActionImpl (φ * ψ) P = arithmeticActionImpl φ (arithmeticActionImpl ψ P) := by
+theorem arithmeticActionIdentity (φ ψ : K ≃ₐ[L] K) (P : PlaceImpl L K) : mapPlace (φ * ψ) P = mapPlace φ (mapPlace ψ P) := by
   apply PlaceImpl.pEqQ
   ext x
   rw [arithmeticActionIff_9, arithmeticActionIff_9, arithmeticActionIff_9]
@@ -26,7 +26,7 @@ theorem arithmeticActionIdentity (φ ψ : K ≃ₐ[L] K) (P : PlaceImpl L K) : a
     simp [AlgEquiv.mul_apply]
   rw [this]
 
-theorem arithmeticActionEqEval (P : PlaceImpl L K) : arithmeticActionImpl 1 P = P := by
+theorem arithmeticActionEqEval (P : PlaceImpl L K) : mapPlace 1 P = P := by
   apply PlaceImpl.pEqQ
   ext x
   rw [arithmeticActionIff_9]
@@ -35,19 +35,19 @@ theorem arithmeticActionEqEval (P : PlaceImpl L K) : arithmeticActionImpl 1 P = 
     simp
   rw [this]
 
-theorem arithmeticActionIdentity_30 (φ : K ≃ₐ[L] K) (n : ℕ) : arithmeticActionImpl (φ ^ n) = (arithmeticActionImpl φ)^[n] := by
+theorem arithmeticActionIdentity_30 (φ : K ≃ₐ[L] K) (n : ℕ) : mapPlace (φ ^ n) = (mapPlace φ)^[n] := by
   induction n with
   | zero => funext P; simp only [pow_zero, Function.iterate_zero, id_eq]; exact arithmeticActionEqEval P
   | succ n ih => funext P; rw [pow_succ, arithmeticActionIdentity, ih, Function.iterate_succ_apply]
 
-theorem bijectiveGtSmoothCurve (φ : K ≃ₐ[L] K) : Function.Bijective (arithmeticActionImpl φ) :=
-  Function.bijective_iff_has_inverse.2 ⟨arithmeticActionImpl φ⁻¹, fun P => by rw [← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval],
+theorem bijectiveGtSmoothCurve (φ : K ≃ₐ[L] K) : Function.Bijective (mapPlace φ) :=
+  Function.bijective_iff_has_inverse.2 ⟨mapPlace φ⁻¹, fun P => by rw [← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval],
     fun P => by rw [← arithmeticActionIdentity, mul_inv_cancel, arithmeticActionEqEval]⟩
 
 theorem orderOfPos (φ : K ≃ₐ[L] K) (hφ : IsOfFinOrder φ) (P : PlaceImpl L K) :
     0 < mapsToIdentity φ P ∧ mapsToIdentity φ P ∣ orderOf φ := by
-  have hp : Function.IsPeriodicPt (arithmeticActionImpl φ) (orderOf φ) P := by
-    show (arithmeticActionImpl φ)^[orderOf φ] P = P
+  have hp : Function.IsPeriodicPt (mapPlace φ) (orderOf φ) P := by
+    show (mapPlace φ)^[orderOf φ] P = P
     rw [← arithmeticActionIdentity_30, pow_orderOf_eq_one, arithmeticActionEqEval]
   exact ⟨hp.minimalPeriod_pos hφ.orderOf_pos, hp.minimalPeriod_dvd⟩
 
@@ -70,10 +70,10 @@ theorem pullIdentity_29 (arithmeticSubmoduleMatrix_87 : SupportMonomialCondition
   | succ n ih => rw [pow_succ, pow_succ, pullIdentity_18 arithmeticSubmoduleMatrix_87, ih]
 
 theorem algebraicIndependentEqZero (hC : CardInjectiveSupportMonomialPrimes) (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) (f : K) :
-    (arithmeticActionImpl φ P).valuationIdentity (φ f) = P.valuationIdentity f ∧ (arithmeticActionImpl φ P).val (φ f) = P.val f :=
+    (mapPlace φ P).valuationIdentity (φ f) = P.valuationIdentity f ∧ (mapPlace φ P).val (φ f) = P.val f :=
   hC.ratFunc_12 L K K ⟨φ.toRingEquiv, .refl L, φ.commutes⟩ P f
 
-theorem aevalEqU (hC : CardInjectiveSupportMonomialPrimes) (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) (h : arithmeticActionImpl φ P = P) (f : K) :
+theorem aevalEqU (hC : CardInjectiveSupportMonomialPrimes) (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) (h : mapPlace φ P = P) (f : K) :
     P.valuationIdentity (φ f) = P.valuationIdentity f ∧ P.val (φ f) = P.val f := by
   have := algebraicIndependentEqZero hC φ P f
   rw [h] at this
@@ -86,7 +86,7 @@ theorem aevalIdentityEqOne_5 (hC : CardInjectiveSupportMonomialPrimes) (P : Plac
 theorem inj (φ : K ≃ₐ[L] K) (f : K) (hf : f ≠ 0) : φ f ≠ 0 :=
   fun h => hf (φ.injective (h.trans (map_zero φ).symm))
 
-theorem cartanMatrixIdentity (hC : CardInjectiveSupportMonomialPrimes) (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) (h : arithmeticActionImpl φ P = P) (f : K) (hf : f ≠ 0) :
+theorem cartanMatrixIdentity (hC : CardInjectiveSupportMonomialPrimes) (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) (h : mapPlace φ P = P) (f : K) (hf : f ≠ 0) :
     P.valuationIdentity (φ f / f) = 0 ∧ P.val (φ f / f) = aevalIdentity_12 φ P ^ P.valuationIdentity f := by
   have hM := hC.unfoldVAdd
   refine ⟨by rw [P.valuationIdentityIdentity_2 hM (inj φ f hf) hf, (aevalEqU hC φ P h f).1, sub_self], ?_⟩
@@ -118,7 +118,7 @@ theorem cartanMatrixIdentity (hC : CardInjectiveSupportMonomialPrimes) (φ : K �
   rfl
 
 theorem univIdentity_2 (hC : CardInjectiveSupportMonomialPrimes) (arithmeticSubmoduleMatrix_87 : SupportMonomialCondition) (X : Frame L K) (φ : K ≃ₐ[L] K) (P : PlaceImpl L K)
-    (h : arithmeticActionImpl φ P = P) (q : K) (hq : q ≠ 0) :
+    (h : mapPlace φ P = P) (q : K) (hq : q ≠ 0) :
     P.valuationIdentity (pull X φ q / q) = 0 ∧ P.val (pull X φ q / q) = aevalIdentity_12 φ P ^ (P.valuationIdentity q + 2 * X.K P + 2) := by
   have hM := hC.unfoldVAdd
   have hz := P.evalIdentity_6 hC.ratFunc_3
@@ -144,8 +144,8 @@ theorem univIdentity_2 (hC : CardInjectiveSupportMonomialPrimes) (arithmeticSubm
   have hrestrict := hC.ratFunc_18 L K X P P.aevalIff_4 _ hz hgeImpl
   have hvs : P.val s = 1 := by rw [hs, ← hrestrict, hMetricIdentity]
   have hw0 : (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2 ≠ 0 := pow_ne_zero _ (div_ne_zero hz0Impl hDz)
-  have rEqZero : q * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2 ≠ 0 := mul_ne_zero hq hw0
-  obtain ⟨ho, hvImpl⟩ := cartanMatrixIdentity hC φ P h _ rEqZero
+  have argumentInProof_438 : q * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2 ≠ 0 := mul_ne_zero hq hw0
+  obtain ⟨ho, hvImpl⟩ := cartanMatrixIdentity hC φ P h _ argumentInProof_438
   have algebraMapAdjoinRoot : P.valuationIdentity (q * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2) = P.valuationIdentity q + 2 * X.K P + 2 := by
     rw [hM L K P _ _ hq hw0, P.orderIdentity_3 hM (div_ne_zero hz0Impl hDz), P.valuationIdentityIdentity_2 hM hz0Impl hDz, hz, hK]
     push_cast; ring
@@ -156,11 +156,11 @@ theorem univIdentity_2 (hC : CardInjectiveSupportMonomialPrimes) (arithmeticSubm
     try ring
   have hs2Impl : P.valuationIdentity (s ^ 2) = 0 := by rw [P.orderIdentity_3 hM hs0, heightOneSpectrum_6, mul_zero]
   refine ⟨?_, ?_⟩
-  · rw [hidImpl, hM L K P _ _ (div_ne_zero (inj φ _ rEqZero) rEqZero) (pow_ne_zero _ hs0), ho, hs2Impl, add_zero]
+  · rw [hidImpl, hM L K P _ _ (div_ne_zero (inj φ _ argumentInProof_438) argumentInProof_438) (pow_ne_zero _ hs0), ho, hs2Impl, add_zero]
   · rw [hidImpl, P.algebraMapInProof_2 hM hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 (Or.inr ho.ge) (Or.inr hs2Impl.ge), hvImpl,
       P.valuationEqUnder hC (Or.inr heightOneSpectrum_6.ge), hvs, one_pow, mul_one, algebraMapAdjoinRoot]
 
-theorem continuousLinearMapInProof (hC : CardInjectiveSupportMonomialPrimes) (φ ψ : K ≃ₐ[L] K) (P : PlaceImpl L K) (h : arithmeticActionImpl φ P = P) (h' : arithmeticActionImpl ψ P = P) :
+theorem continuousLinearMapInProof (hC : CardInjectiveSupportMonomialPrimes) (φ ψ : K ≃ₐ[L] K) (P : PlaceImpl L K) (h : mapPlace φ P = P) (h' : mapPlace ψ P = P) :
     aevalIdentity_12 (φ * ψ) P = aevalIdentity_12 φ P * aevalIdentity_12 ψ P := by
   have hz0Impl := P.aevalIffNeZero hC.ratFunc_3
   have hu0 := inj φ _ hz0Impl

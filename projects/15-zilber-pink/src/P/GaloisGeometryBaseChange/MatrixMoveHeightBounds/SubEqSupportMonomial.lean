@@ -29,7 +29,7 @@ theorem subEqSupportMonomial {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k
     simp only [BinaryForms.Data.natDegreeNeEval, mul_neg, mul_one] at this ⊢
     rw [← neg_add]
     exact neg_ne_zero.mpr this
-  have hcomImpl := E.toData.comapSubmoduleIdentity_5 (α := (1 : L)) (β := -x) (by simpa using onePointInfty_2) j
+  have hcomImpl := E.toData.comapIdentity_5 (α := (1 : L)) (β := -x) (by simpa using onePointInfty_2) j
   rw [hkerImpl, ← hcomImpl]
   apply Subtype.ext
   change (E.sections (j + 1)).1 ⊓ Submodule.map _ ⊤ =

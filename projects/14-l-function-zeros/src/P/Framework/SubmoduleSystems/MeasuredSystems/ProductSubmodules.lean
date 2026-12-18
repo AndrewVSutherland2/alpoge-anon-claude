@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.SubmoduleSystems.MeasuredSystems.ToFunMapAdd
 
 @[expose] public section
@@ -107,7 +107,7 @@ def submoduleInProof_129 (A B : M.Sub κ) {ι : Type} (S : Submodule R (ι → A
 def Sub.mvPolynomialIffEval (ι : Type) [Fintype ι] (A : M.Sub κ) : M.Sub (ι × κ) :=
   (Sub.pi fun _ : ι => A).comap (selImpl R Prod.swap)
 theorem Sub.subIff_7 {A : M.Sub κ} {x} : x ∈ (A.mvPolynomialIffEval ι).1 ↔ ∀ i, (fun k => x (i, k)) ∈ A.1 :=
-  by simp only [Sub.mvPolynomialIffEval, Sub.comapSubmoduleIff_2, Sub.submoduleSystemIff, Function.comp_apply, Prod.swap_prod_mk]
+  by simp only [Sub.mvPolynomialIffEval, Sub.comapIff_2, Sub.submoduleSystemIff, Function.comp_apply, Prod.swap_prod_mk]
 section appInProof_9
 variable (A B : M.Sub κ) {ι ι' : Type}
 omit [Fintype κ] in
@@ -220,7 +220,7 @@ theorem subEqBot_11 : productSubmodulesSub (⊥ : ∀ i, (N i).Sub ι) = ⊥ := 
 theorem subTheoreGt (t : Matrix κ ι R) (S : ∀ i, (N i).Sub ι) :
     productSubmodulesSub (fun i => (S i).map t) = (productSubmodulesSub S).map t :=
   Subtype.ext (arithmeticActionIdentity_141 t fun i => (S i).1).symm
-theorem comapSubmoduleIdentity_9 (t : Matrix κ ι R) (S : ∀ i, (N i).Sub κ) :
+theorem comapIdentity_9 (t : Matrix κ ι R) (S : ∀ i, (N i).Sub κ) :
     productSubmodulesSub (fun i => (S i).comap t) = (productSubmodulesSub S).comap t :=
   Subtype.ext (comapIdentity_44 t fun i => (S i).1).symm
 omit [Fintype ι] in
@@ -234,7 +234,7 @@ def Hom.productSubmodules_2 (φ : ∀ i, M.Hom (N i)) : M.Hom (productSubmodules
       map_top' := (congrArg productSubmodulesSub (funext fun _ => map_top _)).trans subEqTop_8
       map_bot' := (congrArg productSubmodulesSub (funext fun _ => map_bot _)).trans subEqBot_11 }
   app_map t A := (congrArg productSubmodulesSub (funext fun i => (φ i).app_map t A)).trans (subTheoreGt t _)
-  app_comap t A := (congrArg productSubmodulesSub (funext fun i => (φ i).app_comap t A)).trans (comapSubmoduleIdentity_9 t _)
+  app_comap t A := (congrArg productSubmodulesSub (funext fun i => (φ i).app_comap t A)).trans (comapIdentity_9 t _)
 theorem Hom.productSubmodulesEqApp (φ : ∀ i, M.Hom (N i)) (A : M.Sub ι) :
     (Hom.productSubmodules_2 φ).app ι A = productSubmodulesSub fun i => (φ i).app ι A := rfl
 omit [Fintype ι] in
@@ -255,7 +255,7 @@ theorem appIdentity_19 (i : I) :
     fun t A => congrFun (sIdentity_45 (S := fun i => (subInProof_52 A i).map t)
       (by rw [subTheoreGt, aIdentity_11])) i,
     fun t B => congrFun (sIdentity_45 (S := fun i => (subInProof_52 B i).comap t)
-      (by rw [comapSubmoduleIdentity_9, aIdentity_11])) i⟩, fun _ _ S => congrFun (sIdentity_10 S) i⟩
+      (by rw [comapIdentity_9, aIdentity_11])) i⟩, fun _ _ S => congrFun (sIdentity_10 S) i⟩
 end appInProof_8
 section Matrix2g
 variable {A B : M.Sub κ} {hBA : B ≤ A}
@@ -274,7 +274,7 @@ theorem matrixIdentity_187 {ι' : Type} [Fintype ι'] (t : Matrix ι' ι R) (S :
       (subInProof_58 S).map (Matrix.kroneckerMap (· * ·) t (1 : Matrix κ κ R)) ⊔ B.mvPolynomialIffEval ι' :=
   Subtype.ext ((submoduleIdentity_110 A B t S.1).trans (congrArg (_ ⊔ ·) (submoduleInProof_386 A B hBA)))
 open Classical in
-theorem comapSubmoduleIdentity_22 {ι' : Type} [Fintype ι'] (t : Matrix ι' ι R) (S : (sNeMass A B hBA).Sub ι') :
+theorem comapIdentity_22 {ι' : Type} [Fintype ι'] (t : Matrix ι' ι R) (S : (sNeMass A B hBA).Sub ι') :
     subInProof_58 (S.comap t) =
       (subInProof_58 S).comap (Matrix.kroneckerMap (· * ·) t (1 : Matrix κ κ R)) ⊓ A.mvPolynomialIffEval ι :=
   Subtype.ext ((submoduleIdentity_153 A B t S.1).trans (congrArg (_ ⊓ ·) (submoduleInProof_420 A B)))
@@ -322,7 +322,7 @@ private def subalgebraEnd_7 {N : SubmoduleSystem.{u} R} (φ : M.Hom N) {A' B' : 
   app_map t S := injectiveSub_2 (by
     simp only [appIdentity_63, matrixIdentity_187, Hom.appIdentity_3, Hom.app_map, Hom.appIdentity_24, hB])
   app_comap t S := injectiveSub_2 (by
-    simp only [appIdentity_63, comapSubmoduleIdentity_22, Hom.appIdentity, Hom.app_comap, Hom.appIdentity_24, hA])
+    simp only [appIdentity_63, comapIdentity_22, Hom.appIdentity, Hom.app_comap, Hom.appIdentity_24, hA])
 theorem Hom.tagEqMul {N : SubmoduleSystem.{u} R} (φ : M.Hom N) (hBA : B ≤ A) {A' B' : N.Sub κ}
     (hA : φ.app κ A = A') (hB : φ.app κ B = B') (h' : B' ≤ A') :
     ∃ ψ : (sNeMass A B hBA).Hom (sNeMass A' B' h'),

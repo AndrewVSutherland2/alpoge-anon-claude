@@ -3,7 +3,7 @@ module
 public import P.WittLinearExtension.TeichmullerFibres.AddIdentity
 public import P.WittLinearExtension.TeichmullerFibres.LamGamCondition
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
-public import P.WittLinearExtension.TeichmullerFibres.MatrixConditionGt
+public import P.WittLinearExtension.TeichmullerFibres.EqOfSubmatrixEqMul
 public import P.WittLinearExtension.TeichmullerFibres.DiagonalTransvection
 
 @[expose] public section
@@ -55,7 +55,7 @@ theorem matrixIdentity_1001 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matri
     rw [matrixIdentity_1272 w hα, hξ.mvPolynomialDvdAeval Z (matrixInProof_865 w s₀) (wt a) (Sum.inl α₀) (Sum.inr α₀) 0 1 Sum.inl_ne_inr hZImpl
       (matrixInProof_807 hw s₀) (fun k => le_of_eq rfl), ih]
 
-theorem hwArtinLSeriesEq (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matrix ι ι (WittVectorSubfieldCarrier p)} (hw : IsUnit w.det)
+theorem eq_of_submatrix_eq_mul (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matrix ι ι (WittVectorSubfieldCarrier p)} (hw : IsUnit w.det)
     {M : Matrix (ι ⊕ ι) (ι ⊕ ι) (WittVectorSubfieldCarrier p)} (hM : OrthonormalCondition M) (e : ι ↪ ι ⊕ ι) (L : Matrix ι (ι ⊕ ι) ℤ)
     (hML : M.submatrix e id = w * L.map (Int.cast : ℤ → WittVectorSubfieldCarrier p))
     (Z : ι ⊕ ι → MixedSampleSpace → ZMod (p ^ n)) (hZImpl : IsUniformLocal fun ω α => Z α ω) (Y : ι → MixedSampleSpace → ZMod (p ^ n))
@@ -93,7 +93,7 @@ theorem zModGt_109 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matrix ι ι (
     convert h using 1
     funext ω α
     simp
-  have hAlgebraMapNeZero : ∀ q : (ι ⊕ ι) × Fin n, q.1 ∉ Set.range (⟨Sum.inl, Sum.inl_injective⟩ : ι ↪ ι ⊕ ι) → powBoundInProof_16 a q = 0 := by
+  have argumentInProof_405 : ∀ q : (ι ⊕ ι) × Fin n, q.1 ∉ Set.range (⟨Sum.inl, Sum.inl_injective⟩ : ι ↪ ι ⊕ ι) → powBoundInProof_16 a q = 0 := by
     rintro ⟨i | i, j⟩ h
     · exact absurd ⟨i, rfl⟩ h
     · rfl
@@ -102,19 +102,19 @@ theorem zModGt_109 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matrix ι ι (
     · rfl
     · exact absurd ⟨i, rfl⟩ h
   have h1 : ξ Z (matrixInProof_865 w Finset.univ) (powBoundInProof_16 a) = ξ (fun α ω => E ω α + E' ω α) w a :=
-    hwArtinLSeriesEq hξ hw (matrixInProof_807 hw _) ⟨Sum.inl, Sum.inl_injective⟩ (Matrix.fromCols 1 1)
+    eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inl, Sum.inl_injective⟩ (Matrix.fromCols 1 1)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])
-      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hS (powBoundInProof_16 a) a hAlgebraMapNeZero fun q => rfl
+      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hS (powBoundInProof_16 a) a argumentInProof_405 fun q => rfl
   have h2 : ξ Z (matrixInProof_865 w Finset.univ) (pderivDivisibility a) = ξ (fun α ω => E' ω α) w a :=
-    hwArtinLSeriesEq hξ hw (matrixInProof_807 hw _) ⟨Sum.inr, Sum.inr_injective⟩ (Matrix.fromCols 0 1)
+    eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inr, Sum.inr_injective⟩ (Matrix.fromCols 0 1)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])
       Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hEImpl (pderivDivisibility a) a hr0 fun q => rfl
   have h3 : ξ Z (matrixInProof_865 w ∅) (powBoundInProof_16 a) = ξ (fun α ω => E ω α) w a :=
-    hwArtinLSeriesEq hξ hw (matrixInProof_807 hw _) ⟨Sum.inl, Sum.inl_injective⟩ (Matrix.fromCols 1 0)
+    eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inl, Sum.inl_injective⟩ (Matrix.fromCols 1 0)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])
-      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hE (powBoundInProof_16 a) a hAlgebraMapNeZero fun q => rfl
+      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hE (powBoundInProof_16 a) a argumentInProof_405 fun q => rfl
   have h4 : ξ Z (matrixInProof_865 w ∅) (pderivDivisibility a) = ξ (fun α ω => E' ω α) w a :=
-    hwArtinLSeriesEq hξ hw (matrixInProof_807 hw _) ⟨Sum.inr, Sum.inr_injective⟩ (Matrix.fromCols 0 1)
+    eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inr, Sum.inr_injective⟩ (Matrix.fromCols 0 1)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])
       Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hEImpl (pderivDivisibility a) a hr0 fun q => rfl
   calc ξ (fun α ω => E ω α + E' ω α) w a ⊞₂ ξ (fun α ω => E' ω α) w a

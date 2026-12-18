@@ -1,5 +1,5 @@
 import P.ArithmeticMiyaokaYau.WronskianConditions.Split
-import P.ArithmeticMiyaokaYau.WronskianConditions.DerivIdealSheafIteratePowLe
+import P.ArithmeticMiyaokaYau.WronskianConditions.ScaledWronskianSpanMembership
 
 noncomputable section
 
@@ -105,7 +105,7 @@ theorem dimBound_13 (matrixIdentity_5 : ValuationMatrixCondition_2) {S : FintFie
     have primrecGtUnpair := evalIffLeOne (κ • ρ i) (fun _ h => h) (ArithmeticLocCondition_2.mulMemIteratedPreimage (G 2 (τ (σ i))) (G 30) {φ | b ((κ • ρ i) φ) ≤ b q}
       (fun k => addBound i _ k hj) ((sc 30 (by simp)).2 _ (hDualIdentity_6 _ (σ i).2).1))
     have wittVector := b.map_sub_le ((map_mul b (κ ^ 3 * μ ^ 2) _).trans_le ((mul_le_of_le_one_left'
-      (ArithmeticLocCondition_2.finitePlaceLeOne (ArithmeticLocCondition_2.derivIdealSheafIterate_pow_le k1Impl 3) (ArithmeticLocCondition_2.derivIdealSheafIterate_pow_le μ1 2))).trans primrecGtUnpair)) u1
+      (ArithmeticLocCondition_2.finitePlaceLeOne (ArithmeticLocCondition_2.valuation_pow_le_one k1Impl 3) (ArithmeticLocCondition_2.valuation_pow_le_one μ1 2))).trans primrecGtUnpair)) u1
     have u4 : b κ ^ 4 * b μ ^ 2 * (b (l 2 (σ i) (κ • G 2 (τ (σ i)))) * b (ρ i (g 32 (σ i)))) ≤ b q := by
       convert wittVector using 1
       simp only [← map_pow, ← map_mul, Finset.sum_singleton, map_sub, map_smul (ρ i), smul_mul_assoc, mul_smul_comm,

@@ -46,7 +46,7 @@ namespace ProjectiveVarieties
 open AdjoinInsertAdjoinMapCoordZeroTheory
 attribute [local irreducible] elimInr_3 aevalInProof elimInrMonomial valueEqZero_11
 
-theorem boundedDegree_70 : CramerGeneratesSolutionsGlobalData → ArithmeticUnivCondition → ComputableFactorialCondition → CharZeroDerivationCondition → ProjectiveVarietiesCondition_31 → ProjectiveVarietiesCondition_37 → ProjectiveVarietiesCondition_29 → ProjectiveVarietiesCondition_26 → ProjectiveVarietiesCondition_38 → FderivMvPolynomialCondition → ProjectiveVarietiesCondition_20 → BoundedDegreeImpl → AlgebraicNumbersSubalgebraCondition := by
+theorem boundedDegree_70 : CramerGeneratesSolutionsGlobalData → ArithmeticUnivCondition → ComputableFactorialCondition → CharZeroDerivationCondition → ProjectiveVarietiesCondition_31 → ProjectiveVarietiesCondition_37 → ProjectiveVarietiesCondition_29 → ProjectiveVarietiesCondition_26 → ProjectiveVarietiesCondition_38 → FderivMvPolynomialCondition → ProjectiveVarietiesCondition_20 → UniformBoundOfDerivGrowth → AlgebraicNumbersSubalgebraCondition := by
   intro o hvImpl genIdentity coeffIffRange pa psImpl existsIsUnitFactorial_2 pu pm sl ilImpl valuationLePow s N n d a b p E _ _ τ δ F ha hb base aMemIntermediateField inj _
   have : CharZero E := charZero_of_injective_algebraMap (algebraMap AlgebraicNumbersImpl E).injective
   obtain ⟨u, u', hvImpl⟩ := hvImpl N n d

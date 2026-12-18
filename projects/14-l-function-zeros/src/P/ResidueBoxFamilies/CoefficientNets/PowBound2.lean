@@ -101,20 +101,20 @@ end OneLeIffNeZeroNeZeroTheory
 open OneLeIffNeZeroNeZeroTheory in
 theorem powBoundInProof_778 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c₁ ≤ c →
     ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {ε Θ : ℝ} {κ m N q' : ℕ} [NeZero N] [NeZero q']
-      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {ϖ : ℝ≥0} {R i₀ kl hMap : ℕ},
+      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {ϖ : ℝ≥0} {R i₀ kl argumentInProof_413 : ℕ},
     ParWidthFactorialBoundTestData c sc g → ResidueFamilyEstimates.TendstoNhdsCondition sc → 0 < ε → κ = ⌈ε⁻¹ ^ 2⌉₊ → (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → 100 ≤ Θ →
     (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T → (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → (ϖ : ℝ) * Θ ^ C ≤ R →
     (R : ℝ) ≤ ϖ * sc.T → Function.Injective (matrixInProof_47 𝓔 N) →
     (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ N * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C) → Real.log N ≤ Θ → sc.T ^ c ≤ N →
     Θ ^ (1000 * C) ≤ sc.T → 1 ≤ m → (q' : ℝ) * sc.T ^ c ≤ N →
     FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) →
-    ∀ ζ : ∀ β : matrixInProof_2 κ 0, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
+    ∀ ζ : ∀ β : matrixInProof_2 κ 0, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl argumentInProof_413 β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
     Le (matrixZMod_8 (k := 0) 𝓔 N (N₁ := q')) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-      (FamilyOperations.add (FamImpl.filterLocal ((m - 0 : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + 0 : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)))
+      (FamilyOperations.add (FamImpl.filterLocal ((m - 0 : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + 0 : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)))
       (C₁ * ((m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
   obtain ⟨AlgebraicNumbersSurjSurjectiveClass, hHmono_23⟩ := existsSubmoduleNeZero
   refine ⟨4 * AlgebraicNumbersSurjSurjectiveClass + 208, 12, ?_⟩
-  intro C c hC hc w sc g ε Θ κ m N q' _ _ 𝓔 ϖ R i₀ kl hMap invLeInv hByIdentity hε hκ hMBound_6 hLe_51 hΘ realInProof_72 hPowBound_3 hϖ hR1 hR2Impl
+  intro C c hC hc w sc g ε Θ κ m N q' _ _ 𝓔 ϖ R i₀ kl argumentInProof_413 invLeInv hByIdentity hε hκ hMBound_6 hLe_51 hΘ realInProof_72 hPowBound_3 hϖ hR1 hR2Impl
     hinj hbdImpl hLogBound_38 hadmImpl hPowEqLeSelfPow_13 hm hq' hmodImpl ζ hζ
   have hMaxEqLeMaxRight_3 : 8 ≤ C := by omega
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -180,7 +180,7 @@ theorem powBoundInProof_778 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C →
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
     exact_mod_cast (ZMod.val_lt _).le
   have hCardEqBy : ∀ v, Le (matrixSubmodule_5 𝓔 N ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))
-      (FamilyOperations.distDistBound (artinLSeries_26 m 0 v) id (famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) :=
+      (FamilyOperations.distDistBound (degreeGapWeight m 0 v) id (famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) :=
     fun v => matrixSubmoduleSubmodule_2 hByIdentity (by omega) hinj hinj0 hB0 hSubmoduleEqBy_18 hLogIdentity_147 hMulLeOne_3 v
   obtain ⟨hNNRealIdentity_2, hPowEqLeTrans_2⟩ := OneLeIffNeZeroNeZeroTheory.valuePos_257 sc g i₀ hLeTransIdentity_133 hϖ invLeInv.1.2
   have valuationAlgebraMap_7 : 0 < ϖ := by exact_mod_cast hNNRealIdentity_2
@@ -198,7 +198,7 @@ theorem powBoundInProof_778 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C →
   obtain ⟨hlowImpl, hlow0, R₀, hMonoIdentity_9⟩ := OneLeIffNeZeroNeZeroTheory.coeffConditionFam_4 (w := w) (sc := sc) (κ := κ) (m := m) (submoduleInProof_18 := submoduleInProof_18)
     hΘ hLe_51 hMBound_6 hMaxEqLeMaxRight_3 hNNRealIdentity_2 hR1 hLogBound_76 hLogBound_37
   obtain ⟨hNormEqBy_15, hle0⟩ := OneLeIffNeZeroNeZeroTheory.matrixSubmodule_12 (w := w) (sc := sc) (g := g) (κ := κ) (submoduleInProof_18 := submoduleInProof_18) (N₁ := q')
-    (R := R) (i₀ := i₀) (kl := kl) (hMap := hMap) valuationAlgebraMap_7 hPowEqLeTrans_2
+    (R := R) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) valuationAlgebraMap_7 hPowEqLeTrans_2
   obtain ⟨τ, hτ⟩ : ∃ τ : ℝ, τ = ((κ * (0 + 1) * q' : ℕ) : ℝ) / submoduleInProof_18 := ⟨_, rfl⟩
   have hSubmoduleEqPosOfNeZero : (0 : ℝ) < submoduleInProof_18 := by exact_mod_cast Nat.pos_of_ne_zero hSubmoduleNeMulNeZero
   have inlInProof_57 : 0 ≤ τ := by rw [hτ]; positivity
@@ -219,7 +219,7 @@ theorem powBoundInProof_778 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C →
   have hτ1 : τ ≤ 1 := hMulBound_29.trans (by rw [div_le_one hLtOfLtOfLeIdentity]; linarith)
   have hk := OneLeIffNeZeroNeZeroTheory.powBoundInProof_1839 hT inlInProof_57 hMulBound_29 hS
   have h := hHmono_23 (w := w) (sc := sc) (g := g) (κ := κ) (m := m) (k := 0) (N := N) (submoduleInProof_18 := submoduleInProof_18) (N₁ := q')
-    (𝓔 := 𝓔) (matrixInProof_962 := ({0} : Finset (matrixInProof_2 κ 0 → ℤ))) (ϖ := ϖ) (R := R) (R₀ := R₀) (i₀ := i₀) (kl := kl) (hMap := hMap)
+    (𝓔 := 𝓔) (matrixInProof_962 := ({0} : Finset (matrixInProof_2 κ 0 → ℤ))) (ϖ := ϖ) (R := R) (R₀ := R₀) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413)
     (δ := ResidueFamilyEstimates.oneInProof sc 7) (δ' := ResidueFamilyEstimates.oneInProof sc 7) (o := ResidueFamilyEstimates.oneInProof sc 7) (e := ResidueFamilyEstimates.oneInProof sc 7) (S := Θ ^ C) (τ := τ)
     hByIdentity (by omega) valuationAlgebraMap_7 ho hS hinj hinj0 (Finset.singleton_nonempty 0) hCoeffConditionIdentity_9 (fun v => hmono (hlowImpl v))
     (fun v => hmono (hlow0 v)) hUnfoldIdentity_13 hUnfoldIdentity_13 hUnfoldIdentity_13 hCardEqBy hmodImpl inlInProof_57 hτ1 hAlgebraMapMemIdentity (hmono hMonoIdentity_9) hNormEqBy_15 ζ hζ (hle0 ζ)

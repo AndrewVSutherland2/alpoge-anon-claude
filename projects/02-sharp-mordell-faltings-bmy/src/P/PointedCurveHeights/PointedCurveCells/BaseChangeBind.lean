@@ -6,7 +6,7 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoprimeSelfAddRightCoprimeOneRightTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoprimeSelfAddRightCoprimeOneRightTheory
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R]
@@ -170,4 +170,4 @@ theorem coprimeInProof_5 (n : ℕ) : n.Coprime (n + 1) :=
   Nat.coprime_self_add_right.2 (Nat.coprime_one_right n)
 
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoprimeSelfAddRightCoprimeOneRightTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoprimeSelfAddRightCoprimeOneRightTheory

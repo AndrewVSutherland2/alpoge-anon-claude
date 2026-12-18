@@ -129,7 +129,7 @@ theorem coneLeMax (hp : 7 ≤ p) {N : Finset (OnePoint (ZMod p))} (hN : N.card =
       nlinarith [mul_le_mul_of_nonneg_right hk' hμ0.le]
 
 theorem coneLeMatrixZMod (hp : 7 ≤ p) (L : PolynomialAPosMeasurableCondition p n) {N : Finset (OnePoint (ZMod p))} (hN : N.card = 3)
-    (hhi : ∀ j μ, μ ∉ artinLSeries_5 L.a → L.b j μ = 0 ∧ L.c j μ = 0) (j : ℕ) {μ : ℝ} (hμ : μ ∈ windowRange p) :
+    (hhi : ∀ j μ, μ ∉ tailSet L.a → L.b j μ = 0 ∧ L.c j μ = 0) (j : ℕ) {μ : ℝ} (hμ : μ ∈ windowRange p) :
     ∑ i : Fin (r + 1), ((ZeroFreeHalfPlane.Cone.toNNRealInProof_5 N (fun _ => L.a • L.b) j μ : ℝ) * ProjectiveLineCones.matrixZMod r i +
         ∑ v ∈ N, (((L.a • L.c) j μ : ℝ) + r * ((L.a • L.b) j μ : ℝ) / 2)) ^ 2 ≤
       ∑ i : Fin (r + 1), (indicatorMatrixZMod r L.a L.b L.c i j μ : ℝ) ^ 2 + ∑ i : Fin (r + 1), ProjectiveLineCones.matrixZMod r i ^ 2 := by
@@ -150,7 +150,7 @@ theorem coneLeMatrixZMod (hp : 7 ≤ p) (L : PolynomialAPosMeasurableCondition p
   have hg0 : (0 : ℝ) ≤ ZeroFreeHalfPlane.Cone.toNNRealInProof_5 N (fun _ => L.a • L.b) j μ := NNReal.coe_nonneg _
   have listHeightLog := valueNonneg_418 (L.a : ℝ) L.b j μ
   have hValuation := mulBoundInProof_457 ha L.b j μ
-  by_cases hh : μ ∈ artinLSeries_5 (L.a : ℝ)
+  by_cases hh : μ ∈ tailSet (L.a : ℝ)
   · have hhs : 0.76 * (L.a : ℝ) ≤ μ := hh
     have hb1 : (L.b j μ : ℝ) ≤ 1 := by exact_mod_cast L.hOneBound_5 j μ
     have hMatrixBound := coneLeMax hp hN L.a L.b j hμ (by nlinarith [mul_le_mul_of_nonneg_left hb1 ha])
@@ -184,14 +184,14 @@ theorem coneLeMatrixZMod (hp : 7 ≤ p) (L : PolynomialAPosMeasurableCondition p
     nlinarith [mul_le_mul_of_nonneg_right (show (ZeroFreeHalfPlane.Cone.toNNRealInProof_5 N (fun _ => L.a • L.b) j μ : ℝ) ^ 2 ≤ 1 by nlinarith) hS0]
 
 theorem rangeLeAdd_7 (hp : 7 ≤ p) (L : PolynomialAPosMeasurableCondition p n) {N : Finset (OnePoint (ZMod p))} (hN : N.card = 3)
-    (hhi : ∀ j μ, μ ∉ artinLSeries_5 L.a → L.b j μ = 0 ∧ L.c j μ = 0) :
+    (hhi : ∀ j μ, μ ∉ tailSet L.a → L.b j μ = 0 ∧ L.c j μ = 0) :
     ∑ j ∈ Finset.range n, coneToNNReal p r N (fun _ => L.a • L.b) (fun _ => L.a • L.c) j ≤
       coneInProof_3 p n (indicatorMatrixZMod r L.a L.b L.c) (indicatorMatrixZMod r L.a L.b L.c) + leTransPushNeg p r n := by
   haveI : IsFiniteMeasure (logMeasure p) := ZeroFreeHalfPlane.ComplexCarrier.isFiniteMeasureMeasure
   have hIooIdentity : MeasurableSet (windowRange p) := by unfold windowRange; exact measurableSet_Ioo
   have hS0 : 0 ≤ ∑ i : Fin (r + 1), ProjectiveLineCones.matrixZMod r i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
   have hSLeMul := matrixZModLePow_7 r
-  have differentiableOnEqExp : (logMeasure p).real (windowRange p) ≤ Real.log p := by
+  have argumentInProof_397 : (logMeasure p).real (windowRange p) ≤ Real.log p := by
     rw [← ZeroFreeHalfPlane.ComplexCarrier.measureEqLog]
     exact measureReal_mono (Set.subset_univ _) (measure_ne_top _ _)
   have hLogNonneg : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
@@ -221,7 +221,7 @@ theorem rangeLeAdd_7 (hp : 7 ≤ p) (L : PolynomialAPosMeasurableCondition p n) 
   unfold coneToNNReal
   have hENNRealGt : (logMeasure p).real (windowRange p) * ∑ i : Fin (r + 1), ProjectiveLineCones.matrixZMod r i ^ 2 ≤
       ((r : ℝ) + 1) * r ^ 2 * Real.log p := by
-    have := mul_le_mul differentiableOnEqExp hSLeMul hS0 hLogNonneg
+    have := mul_le_mul argumentInProof_397 hSLeMul hS0 hLogNonneg
     linarith
   calc _ ≤ ∫ μ in windowRange p, (∑ i : Fin (r + 1), (indicatorMatrixZMod r L.a L.b L.c i j μ : ℝ) ^ 2 +
           ∑ i : Fin (r + 1), ProjectiveLineCones.matrixZMod r i ^ 2) ∂logMeasure p := by

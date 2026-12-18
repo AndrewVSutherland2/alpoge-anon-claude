@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.NumberFieldFinrankCondition
+public import P.Framework.GaussianModels.StepRankIntegrals.GaussianGeometryReduction
 import P.Framework.GaussianModels.StepRankIntegrals.DepSubalgebraEndDegreeDepData
 import P.Framework.GaussianModels.StepRankIntegrals.CardIdentity2
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
@@ -77,7 +77,7 @@ private theorem actInProof_4 {a : FiniteMassSubmoduleSystem.ClosedAppSubAppData 
     exact (congrArg (fun V => D.R.T.localRank (SubmoduleSystem.Sub.isUnitGtElim w V)) (funext pow)).trans
       ((D.submoduleSystemIdentity_18 hP.out c w x β hx).trans (congrArg (fun V => D.R.T.localRank (SubmoduleSystem.Sub.isUnitGtElim w V)) (funext sum)).symm)
 
-theorem zMod_81 : Nonempty (NumberFieldFinrankCondition Z.massRep D.grpOverPrimes_2 (ZMod P)) := by
+theorem zMod_81 : Nonempty (GaussianGeometryReduction Z.massRep D.grpOverPrimes_2 (ZMod P)) := by
   obtain ⟨r⟩ := D.R.T.zMod_102 P (D.subgroupEquivProd hP.out)
   obtain ⟨a, hZModIntCastSurjective, hZModIntCastSurjective_2⟩ := r.subEqApp ZMod.intCast_surjective D.act
   have act : ∀ g ι [Fintype ι] (S : Z.M.Sub ι),

@@ -3,7 +3,7 @@ public import P.GaloisPrimeEstimates.WitnessContexts.ExistsNeZeroLeRfl
 public import P.GaloisPrimeEstimates.WitnessContexts.Submodule
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.LogBound
 import P.GaloisReductionEstimates.PrimeDigitCones.LocLocGt
-import P.GaloisReductionEstimates.EquivariantFamilies.ZilberPinkHeightsIdentity
+import P.GaloisReductionEstimates.EquivariantFamilies.EntropyDistBound
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -14,8 +14,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.WeightsMemToListTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.WeightsMemToListTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -98,4 +98,4 @@ theorem letIInProof_15 {w : PairMemDomUpperData L} {c c₂ cF : ℕ} {sc : Ultra
   rw [← U.lv.wittVectorIdentity]
   exact key
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.WeightsMemToListTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.WeightsMemToListTheory

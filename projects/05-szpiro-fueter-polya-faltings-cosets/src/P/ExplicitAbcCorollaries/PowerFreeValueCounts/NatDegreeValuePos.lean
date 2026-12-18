@@ -32,7 +32,7 @@ end ArithmeticExplicitInequalities_8
 open ArithmeticExplicitInequalities_8 in
 theorem natDegreeValuePos (hS : CastRingHomSeparableCondition_29) (h3 : CastRingHomSeparableCondition_41) (hW : IccCardCondition_2) : ArithmeticExplicitInequalities_8 := by
   intro f H A hsep hr hH hL X
-  have hC := hW (EvalPrimeCondition f) (powerSavingExponent f.natDegree (A : ℝ)) (2 * H + 2) (arithmeticExplicitInequalities_18 f.natDegree H A)
+  have hC := hW (HasLargePrimeSquareDivisor f) (powerSavingExponent f.natDegree (A : ℝ)) (2 * H + 2) (arithmeticExplicitInequalities_18 f.natDegree H A)
     (valuePos_220 hr A) (addIdentityDivLeDivIffLe hr A)
     (fun m s t hm hs hst ht => h3 f H A (2 * H + 2) hsep hr hH hL (hS f H hsep hH) m s t hm hs hst ht) X
   rw [addIdentity_723] at hC

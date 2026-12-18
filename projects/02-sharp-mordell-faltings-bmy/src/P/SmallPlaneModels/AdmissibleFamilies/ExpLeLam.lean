@@ -21,7 +21,7 @@ theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.expLeLam (hΓ : 
     Real.exp (-((m : ℝ)⁻¹ * V.J ())) ≤ V.lam () ⟨ValuationSubringNeZeroUnitGermData.mvPolynomialEqAeval_3 s.σ.g s.σ.two_le, a⟩ := by
   have hG := hΓ.1
   set H := jump^[7] Γ
-  have hH : ValuationCondition H := hG.valuationConditionEffectiveForm 7
+  have hH : IsGrowthFunction H := hG.valuationConditionEffectiveForm 7
   have heightLeFinrank : (0 : ℝ) ≤ (V.X ()).size := zero_le_one.trans (V.X ()).oneLeMax
   by_contra hlt
   obtain ⟨R, A, hR, hA, hscImpl⟩ := hV.sizeGt_2 hG hb hd hm hmb
@@ -31,8 +31,8 @@ theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.expLeLam (hΓ : 
   obtain ⟨U, q, hU⟩ := hscImpl () hJ1
   have root : Fin s.β.r := ⟨0, by have := (V.C ()).two_le; omega⟩
   obtain ⟨τ, hτ, ⟨F⟩⟩ := hU.existsRootLam hT (not_le.1 hlt).le root
-  have hBDvdH : b ≤ H b := (hH.valuationStrictBound_2 b).le
-  have hb2 : b ≤ H^[2] b := hH.bLePow 2 b
+  have hBDvdH : b ≤ H b := (hH.lt_apply b).le
+  have hb2 : b ≤ H^[2] b := hH.le_iterate 2 b
   have nhdsInProof : R ≤ H b := hG.xLeEffectiveForm_2 (k := 1) hR (by norm_num)
   have hComputableGt_2 : A ≤ H b := hG.xLeEffectiveForm_2 (k := 1) hA (by norm_num)
   have realInProof_43 : s.SizePolyCentreClassesData (H b) := hb.mono hBDvdH

@@ -11,29 +11,29 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 section Count
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
 
-def elimInr_59 : Fin n ⊕ Fin (n - 1) → elimInr (arithmeticRoth_2 n)
+def elimInr_59 : Fin n ⊕ Fin (n - 1) → elimInr (pairDep n)
   | .inl j => ⟨(0, j.1), j.2⟩
   | .inr j => ⟨(1, j.1 + 1), by have := j.2; show j.1 + 1 < n; omega⟩
 
-def elimInr_47 (hn : 1 ≤ n) : elimInr (arithmeticRoth_2 n) := ⟨(1, 0), hn⟩
+def elimInr_47 (hn : 1 ≤ n) : elimInr (pairDep n) := ⟨(1, 0), hn⟩
 
 theorem injectiveElimInr_8 : Function.Injective (elimInr_59 (n := n)) := by
   rintro (i | i) (j | j) h
-  · exact congrArg Sum.inl (Fin.ext (congrArg (fun v : elimInr (arithmeticRoth_2 n) => v.1.2) h))
-  · exact absurd (congrArg (fun v : elimInr (arithmeticRoth_2 n) => v.1.1) h) (by simp [elimInr_59])
-  · exact absurd (congrArg (fun v : elimInr (arithmeticRoth_2 n) => v.1.1) h) (by simp [elimInr_59])
-  · have h' : i.1 + 1 = j.1 + 1 := congrArg (fun v : elimInr (arithmeticRoth_2 n) => v.1.2) h
+  · exact congrArg Sum.inl (Fin.ext (congrArg (fun v : elimInr (pairDep n) => v.1.2) h))
+  · exact absurd (congrArg (fun v : elimInr (pairDep n) => v.1.1) h) (by simp [elimInr_59])
+  · exact absurd (congrArg (fun v : elimInr (pairDep n) => v.1.1) h) (by simp [elimInr_59])
+  · have h' : i.1 + 1 = j.1 + 1 := congrArg (fun v : elimInr (pairDep n) => v.1.2) h
     exact congrArg Sum.inr (Fin.ext (by omega))
 
 theorem elimInrDistinct (hn : 1 ≤ n) (s : Fin n ⊕ Fin (n - 1)) : elimInr_59 s ≠ elimInr_47 hn := by
   intro h
   rcases s with j | j
-  · have h' : (0 : Fin 2) = 1 := congrArg (fun v : elimInr (arithmeticRoth_2 n) => v.1.1) h
+  · have h' : (0 : Fin 2) = 1 := congrArg (fun v : elimInr (pairDep n) => v.1.1) h
     exact absurd h' (by decide)
-  · have h' : j.1 + 1 = 0 := congrArg (fun v : elimInr (arithmeticRoth_2 n) => v.1.2) h
+  · have h' : j.1 + 1 = 0 := congrArg (fun v : elimInr (pairDep n) => v.1.2) h
     omega
 
-theorem elimInrEqV_2 (hn : 1 ≤ n) (v : elimInr (arithmeticRoth_2 n)) (hvImpl : v ≠ elimInr_47 hn) : ∃ s, elimInr_59 s = v := by
+theorem elimInrEqV_2 (hn : 1 ≤ n) (v : elimInr (pairDep n)) (hvImpl : v ≠ elimInr_47 hn) : ∃ s, elimInr_59 s = v := by
   obtain ⟨⟨l, j⟩, hj⟩ := v
   have hj' : j < n := hj
   fin_cases l
@@ -42,7 +42,7 @@ theorem elimInrEqV_2 (hn : 1 ≤ n) (v : elimInr (arithmeticRoth_2 n)) (hvImpl :
     · exact absurd rfl hvImpl
     · exact ⟨.inr ⟨j, by omega⟩, rfl⟩
 
-theorem sumEqSuccPos (hn : 1 ≤ n) (f : elimInr (arithmeticRoth_2 n) → ℝ) :
+theorem sumEqSuccPos (hn : 1 ≤ n) (f : elimInr (pairDep n) → ℝ) :
     ∑ v, f v = f (elimInr_47 hn) + ∑ s, f (elimInr_59 s) := by
   classical
   rw [← Finset.add_sum_erase _ f (Finset.mem_univ (elimInr_47 hn))]
@@ -58,42 +58,42 @@ theorem finsuppEqInl {σ : Type} [Fintype σ] (w : σ → ℝ) (a : σ →₀ �
   rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ fun i => zero_smul ℕ (w i)]
   simp [nsmul_eq_mul]
 
-theorem elimInrIdentity_11 (hn : 1 ≤ n) (ω : Fin 2 → ℝ) (a : ProjectiveVarietiesCondition (arithmeticRoth_2 n)) :
+theorem elimInrIdentity_11 (hn : 1 ≤ n) (ω : Fin 2 → ℝ) (a : ProjectiveVarietiesCondition (pairDep n)) :
     asIdealEqP p ω a = a (elimInr_47 hn) * (ω 1 * natDegreeBound p (elimInr_47 hn)) +
       ∑ s, (a (elimInr_59 s) : ℝ) * (ω (elimInr_59 s).1.1 * natDegreeBound p (elimInr_59 s)) := by
   unfold asIdealEqP
   rw [finsuppEqInl, sumEqSuccPos hn]
   rfl
 
-theorem oneIdentity_445 : arithmeticRoth_32 0 = 1 := by simp [arithmeticRoth_32]
+theorem oneIdentity_445 : firstVarWeight 0 = 1 := by simp [firstVarWeight]
 
-theorem valueEqZero_526 : arithmeticRoth_32 1 = 0 := by simp [arithmeticRoth_32]
+theorem valueEqZero_526 : firstVarWeight 1 = 0 := by simp [firstVarWeight]
 
 theorem elimInrEqPow_4 (hn : 1 ≤ n) : natDegreeBound p (elimInr_47 hn) = (p : ℝ) / (p : ℝ) ^ n := by
   show (p : ℝ) ^ (0 + 1) / (p : ℝ) ^ n = _
   rw [zero_add, pow_one]
 
 def lamElimInr (p n : ℕ) (lam : ℝ) (s : Fin n ⊕ Fin (n - 1)) : ℝ :=
-  (1 + lam * arithmeticRoth_32 (elimInr_59 s).1.1) * natDegreeBound p (elimInr_59 s)
+  (1 + lam * firstVarWeight (elimInr_59 s).1.1) * natDegreeBound p (elimInr_59 s)
 
 theorem lamPos_5 {lam : ℝ} (hlam : 0 ≤ lam) (s : Fin n ⊕ Fin (n - 1)) : 0 < lamElimInr p n lam s := by
-  have hx : 0 ≤ arithmeticRoth_32 (elimInr_59 s).1.1 := by unfold arithmeticRoth_32; split_ifs <;> norm_num
+  have hx : 0 ≤ firstVarWeight (elimInr_59 s).1.1 := by unfold firstVarWeight; split_ifs <;> norm_num
   exact mul_pos (by nlinarith) (valuePos_16 (p := p) _)
 
-def finsuppEquivFunOnFinite_12 (a : ProjectiveVarietiesCondition (arithmeticRoth_2 n)) : (Fin n ⊕ Fin (n - 1)) →₀ ℕ :=
+def finsuppEquivFunOnFinite_12 (a : ProjectiveVarietiesCondition (pairDep n)) : (Fin n ⊕ Fin (n - 1)) →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun s => a (elimInr_59 s)
 
-theorem elimInrIdentity_14 (a : ProjectiveVarietiesCondition (arithmeticRoth_2 n)) (s : Fin n ⊕ Fin (n - 1)) :
+theorem elimInrIdentity_14 (a : ProjectiveVarietiesCondition (pairDep n)) (s : Fin n ⊕ Fin (n - 1)) :
     finsuppEquivFunOnFinite_12 a s = a (elimInr_59 s) := rfl
 
-theorem finsuppEqElimInr_3 (hn : 1 ≤ n) (lam : ℝ) (a : ProjectiveVarietiesCondition (arithmeticRoth_2 n)) :
+theorem finsuppEqElimInr_3 (hn : 1 ≤ n) (lam : ℝ) (a : ProjectiveVarietiesCondition (pairDep n)) :
     Finsupp.weight (lamElimInr p n lam) (finsuppEquivFunOnFinite_12 a) =
-      asIdealEqP p 1 a - a (elimInr_47 hn) * natDegreeBound p (elimInr_47 hn) + lam * asIdealEqP p arithmeticRoth_32 a := by
-  rw [finsuppEqInl, elimInrIdentity_11 hn 1 a, elimInrIdentity_11 hn arithmeticRoth_32 a]
+      asIdealEqP p 1 a - a (elimInr_47 hn) * natDegreeBound p (elimInr_47 hn) + lam * asIdealEqP p firstVarWeight a := by
+  rw [finsuppEqInl, elimInrIdentity_11 hn 1 a, elimInrIdentity_11 hn firstVarWeight a]
   simp only [elimInrIdentity_14, lamElimInr, Pi.one_apply, one_mul, valueEqZero_526, zero_mul, mul_zero, zero_add]
-  have h : ∀ s, (a (elimInr_59 s) : ℝ) * ((1 + lam * arithmeticRoth_32 (elimInr_59 s).1.1) * natDegreeBound p (elimInr_59 s)) =
+  have h : ∀ s, (a (elimInr_59 s) : ℝ) * ((1 + lam * firstVarWeight (elimInr_59 s).1.1) * natDegreeBound p (elimInr_59 s)) =
       a (elimInr_59 s) * natDegreeBound p (elimInr_59 s) +
-        lam * (a (elimInr_59 s) * (arithmeticRoth_32 (elimInr_59 s).1.1 * natDegreeBound p (elimInr_59 s))) := fun s => by ring
+        lam * (a (elimInr_59 s) * (firstVarWeight (elimInr_59 s).1.1 * natDegreeBound p (elimInr_59 s))) := fun s => by ring
   rw [Finset.sum_congr rfl fun s _ => h s, Finset.sum_add_distrib, ← Finset.mul_sum]
   ring
 
@@ -102,7 +102,7 @@ theorem lamIdentity_43 (lam : ℝ) :
   simp only [lamElimInr, Finset.prod_mul_distrib]
   congr 1
   rw [Fintype.prod_sum_type]
-  simp [elimInr_59, arithmeticRoth_32]
+  simp [elimInr_59, firstVarWeight]
 
 theorem cardEqMul (hn : 1 ≤ n) : Fintype.card (Fin n ⊕ Fin (n - 1)) = 2 * n - 1 := by
   simp only [Fintype.card_sum, Fintype.card_fin]
@@ -139,14 +139,14 @@ theorem lamBound_50 (hn : 1 ≤ n) {lam : ℝ} (hlam : 0 ≤ lam) :
   rw [Fintype.sum_sum_type]
   have eA : ∑ j : Fin n, lamElimInr p n lam (.inl j) = (1 + lam) * ∑ j : Fin n, (p : ℝ) ^ (j.1 + 1) / (p : ℝ) ^ n := by
     rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by simp [lamElimInr, elimInr_59, arithmeticRoth_32, natDegreeBound]
+    exact Finset.sum_congr rfl fun j _ => by simp [lamElimInr, elimInr_59, firstVarWeight, natDegreeBound]
   have eB : ∑ j : Fin (n - 1), lamElimInr p n lam (.inr j) = ∑ j : Fin (n - 1), (p : ℝ) ^ (j.1 + 1 + 1) / (p : ℝ) ^ n :=
-    Finset.sum_congr rfl fun j _ => by simp [lamElimInr, elimInr_59, arithmeticRoth_32, natDegreeBound]
+    Finset.sum_congr rfl fun j _ => by simp [lamElimInr, elimInr_59, firstVarWeight, natDegreeBound]
   rw [eA, eB]
   nlinarith
 
 
-theorem aEqB_61 (hn : 1 ≤ n) {a b : ProjectiveVarietiesCondition (arithmeticRoth_2 n)} {γ : ℝ} (ha : asIdealEqP p 1 a = γ)
+theorem aEqB_61 (hn : 1 ≤ n) {a b : ProjectiveVarietiesCondition (pairDep n)} {γ : ℝ} (ha : asIdealEqP p 1 a = γ)
     (hb : asIdealEqP p 1 b = γ) (h : finsuppEquivFunOnFinite_12 a = finsuppEquivFunOnFinite_12 b) : a = b := by
   have hs : ∀ s, a (elimInr_59 s) = b (elimInr_59 s) := fun s => DFunLike.congr_fun h s
   ext v
@@ -162,21 +162,21 @@ theorem aEqB_61 (hn : 1 ≤ n) {a b : ProjectiveVarietiesCondition (arithmeticRo
     exact hs s
 
 theorem ncardLeLam_3 (hn : 1 ≤ n) {lam : ℝ} (hlam : 0 ≤ lam) (e ν : ℕ) :
-    ((arithmeticRoth_63 p n e ν).ncard : ℝ) ≤ ((e : ℝ) + lam * ν + 2 * (2 + lam)) ^ (2 * n - 1) /
+    ((monomialsDegEqFstLt p n e ν).ncard : ℝ) ≤ ((e : ℝ) + lam * ν + 2 * (2 + lam)) ^ (2 * n - 1) /
       ((2 * n - 1).factorial * ((1 + lam) ^ n * ∏ s, natDegreeBound p (elimInr_59 (n := n) s))) := by
   have hw := lamPos_5 (p := p) (n := n) hlam
   have hT : 0 ≤ (e : ℝ) + lam * ν := by
     have := mul_nonneg hlam (Nat.cast_nonneg (α := ℝ) ν)
     have := Nat.cast_nonneg (α := ℝ) e
     linarith
-  have h1 : (arithmeticRoth_63 p n e ν).ncard ≤ {b : (Fin n ⊕ Fin (n - 1)) →₀ ℕ | Finsupp.weight (lamElimInr p n lam) b ≤ (e : ℝ) + lam * ν}.ncard := by
+  have h1 : (monomialsDegEqFstLt p n e ν).ncard ≤ {b : (Fin n ⊕ Fin (n - 1)) →₀ ℕ | Finsupp.weight (lamElimInr p n lam) b ≤ (e : ℝ) + lam * ν}.ncard := by
     refine Set.ncard_le_ncard_of_injOn finsuppEquivFunOnFinite_12 ?_ ?_ (finsuppBound_2 hw _)
     · rintro a ⟨ha1Impl, ha2Impl⟩
       show _ ≤ _
       rw [finsuppEqElimInr_3 hn, ha1Impl]
       have h0 : 0 ≤ (a (elimInr_47 hn) : ℝ) * natDegreeBound p (elimInr_47 hn) :=
         mul_nonneg (Nat.cast_nonneg _) (valuePos_16 (p := p) _).le
-      have h2 : lam * asIdealEqP p arithmeticRoth_32 a ≤ lam * ν := mul_le_mul_of_nonneg_left ha2Impl.le hlam
+      have h2 : lam * asIdealEqP p firstVarWeight a ≤ lam * ν := mul_le_mul_of_nonneg_left ha2Impl.le hlam
       linarith
     · rintro a ⟨ha, -⟩ b ⟨hb, -⟩ hab
       exact aEqB_61 hn ha hb hab
@@ -189,7 +189,7 @@ theorem ncardLeLam_3 (hn : 1 ≤ n) {lam : ℝ} (hlam : 0 ≤ lam) (e ν : ℕ) 
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact pow_le_pow_left₀ (by linarith) (by linarith [lamBound_50 (p := p) hn hlam]) _
 
-def finsuppSingle_27 (p : ℕ) (hn : 1 ≤ n) (e : ℕ) (b : (Fin n ⊕ Fin (n - 1)) →₀ ℕ) : ProjectiveVarietiesCondition (arithmeticRoth_2 n) :=
+def finsuppSingle_27 (p : ℕ) (hn : 1 ≤ n) (e : ℕ) (b : (Fin n ⊕ Fin (n - 1)) →₀ ℕ) : ProjectiveVarietiesCondition (pairDep n) :=
   Finsupp.single (elimInr_47 hn) (e * p ^ (n - 1) - ∑ s, b s * p ^ (elimInr_59 s).1.2) + Finsupp.mapDomain elimInr_59 b
 
 theorem finsuppSingleIdentity_8 (hn : 1 ≤ n) (e : ℕ) (b : (Fin n ⊕ Fin (n - 1)) →₀ ℕ)
@@ -233,20 +233,20 @@ theorem finsuppSingleEqE (hn : 1 ≤ n) (e : ℕ) (b : (Fin n ⊕ Fin (n - 1)) �
 
 theorem factorialElimInr (hn : 1 ≤ n) (e : ℕ) (he : 0 < e) :
     (e : ℝ) ^ (2 * n - 1) / ((2 * n - 1).factorial * ∏ s, natDegreeBound p (elimInr_59 (n := n) s)) ≤
-      (arithmeticRoth_36 p n e).ncard := by
+      (exponentsOfDegree p n e).ncard := by
   have hw : ∀ s, 0 < natDegreeBound p (elimInr_59 (n := n) s) := fun s => valuePos_16 (p := p) _
   have h1 := cardLeFinsupp hw (T := (e : ℝ)) (by exact_mod_cast he)
   rw [cardEqMul hn] at h1
   refine h1.trans (Nat.cast_le.2 ?_)
   refine Set.ncard_le_ncard_of_injOn (finsuppSingle_27 p hn e) (fun b hb => finsuppSingleEqE hn e b hb) ?_
-    ((depBound_4 (p := p) (dep := arithmeticRoth_2 n) (e : ℝ)).subset fun a (ha : asIdealEqP p 1 a = e) => ha.le)
+    ((depBound_4 (p := p) (dep := pairDep n) (e : ℝ)).subset fun a (ha : asIdealEqP p 1 a = e) => ha.le)
   intro b _ b' _ h
   ext s
   rw [← finsuppSingleIdentity_8 (p := p) hn e b s, h, finsuppSingleIdentity_8]
 
 theorem ncardStrictBound_2 (hn : 1 ≤ n) {d e ν : ℕ} {lam : ℝ} (he : 0 < e) (hlam : 0 ≤ lam)
     (h : (d : ℝ) * ((e : ℝ) + lam * ν + 2 * (2 + lam)) ^ (2 * n) < (1 + lam) ^ n * (e : ℝ) ^ (2 * n)) :
-    d * (arithmeticRoth_63 p n e ν).ncard < (arithmeticRoth_36 p n e).ncard := by
+    d * (monomialsDegEqFstLt p n e ν).ncard < (exponentsOfDegree p n e).ncard := by
   have hupImpl := ncardLeLam_3 (p := p) hn hlam e ν
   have hlowImpl := factorialElimInr (p := p) hn e he
   obtain ⟨E, hE⟩ : ∃ E, E = (e : ℝ) + lam * ν + 2 * (2 + lam) := ⟨_, rfl⟩
@@ -275,7 +275,7 @@ theorem ncardStrictBound_2 (hn : 1 ≤ n) {d e ν : ℕ} {lam : ℝ} (he : 0 < e
     rw [← mul_div_assoc, div_lt_div_iff₀ (by positivity) (by positivity)]
     have h4 := mul_lt_mul_of_pos_right h' (mul_pos hF hP)
     nlinarith
-  have hfin : ((d * (arithmeticRoth_63 p n e ν).ncard : ℕ) : ℝ) < (arithmeticRoth_36 p n e).ncard := by
+  have hfin : ((d * (monomialsDegEqFstLt p n e ν).ncard : ℕ) : ℝ) < (exponentsOfDegree p n e).ncard := by
     push_cast
     exact (mul_le_mul_of_nonneg_left hupImpl (Nat.cast_nonneg d)).trans_lt (hmid.trans_le hlowImpl)
   exact_mod_cast hfin

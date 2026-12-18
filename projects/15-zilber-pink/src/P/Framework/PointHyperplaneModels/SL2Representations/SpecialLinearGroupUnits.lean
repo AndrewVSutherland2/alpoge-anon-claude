@@ -26,12 +26,12 @@ theorem SubmoduleLiftCondition.zIdentity_32 (hP : SubmoduleLiftCondition K P) {z
 
 private theorem transfer [Infinite K]
     (f g : ∀ (R : Type) [CommRing R] [Algebra K R], Rˣ → Rˣ → R → R → R ⊗[K] A)
-    (hf : ∀ (R : Type) [CommRing R] [Algebra K R] (φ : GeneralPositionImpl K →ₐ[K] R) s t a b,
-      push A φ (f (GeneralPositionImpl K) s t a b) =
-        f R (Units.map (φ : GeneralPositionImpl K →* R) s) (Units.map (φ : GeneralPositionImpl K →* R) t) (φ a) (φ b))
-    (hg : ∀ (R : Type) [CommRing R] [Algebra K R] (φ : GeneralPositionImpl K →ₐ[K] R) s t a b,
-      push A φ (g (GeneralPositionImpl K) s t a b) =
-        g R (Units.map (φ : GeneralPositionImpl K →* R) s) (Units.map (φ : GeneralPositionImpl K →* R) t) (φ a) (φ b))
+    (hf : ∀ (R : Type) [CommRing R] [Algebra K R] (φ : DenLocalization K →ₐ[K] R) s t a b,
+      push A φ (f (DenLocalization K) s t a b) =
+        f R (Units.map (φ : DenLocalization K →* R) s) (Units.map (φ : DenLocalization K →* R) t) (φ a) (φ b))
+    (hg : ∀ (R : Type) [CommRing R] [Algebra K R] (φ : DenLocalization K →ₐ[K] R) s t a b,
+      push A φ (g (DenLocalization K) s t a b) =
+        g R (Units.map (φ : DenLocalization K →* R) s) (Units.map (φ : DenLocalization K →* R) t) (φ a) (φ b))
     (hK : ∀ s t a b, f K s t a b = g K s t a b) (R : Type) [CommRing R] [Algebra K R]
     (s t : Rˣ) (a b : R) :
     f R s t a b = g R s t a b := by

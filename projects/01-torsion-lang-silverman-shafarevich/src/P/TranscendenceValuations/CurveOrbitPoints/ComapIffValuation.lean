@@ -165,7 +165,7 @@ theorem existsMatrixTrace (j : ℤ) : ∃ (φ φ' : FunctionFieldHeights.EncPrim
   have g : GeneralPositionImpl (2 * φ.d) ((· ∘ Sum.inr) '' S.Y j : Set (MvPolynomialCarrier S.AlgebraicClosureMvPolynomialCarrier 1)) := gEqZero.2 fun G m a _ c => by_contra fun z =>
     (S.evalNeZero_18 j G (SubfieldWittVectorCondition.totalDegreeEqM a z).1).elim fun y w => w.2 (c _ ⟨y, w.1, rfl⟩)
   obtain ⟨f₁, r, tendstoGtAtTop, hr⟩ := ψ.sizeBound S.subfieldInProof_5.subtype (X := {x | ∃ (c : S.AlgebraicClosureMvPolynomialCarrier) (y : MvPolynomialCarrier S.subfieldInProof_5 1),
-      ψ.arithmeticActionImpl (S.subfieldInProof_5.subtype ∘ x) = c • S.subfieldInProof_5.subtype ∘ y}) ((evalEqMonomial S.subfieldInProof_5.subtype).1 (g.smul (by
+      ψ.evalVec (S.subfieldInProof_5.subtype ∘ x) = c • S.subfieldInProof_5.subtype ∘ y}) ((evalEqMonomial S.subfieldInProof_5.subtype).1 (g.smul (by
     rintro _ ⟨z, hz, rfl⟩
     have k : ∀ᶠ n in filterInProof_6, S.comapIffValuation_3 n (z ∘ .inr) ≠ 0 ∧ affineHeightImpl (S.comapIffValuation_3 n (z ∘ .inr)) ≤ (S.d n).τ ∧
         affineHeightImpl (S.comapIffValuation_3 n fun i => eval (z ∘ .inr) (φ.F i)) ≤ (S.d n).τ := by

@@ -37,19 +37,19 @@ theorem hCHn (A : ℕ → ℕ) : PrimeConditionCondition_18 A := by
     have := hExtendDet r
     simp only [w]
     linarith
-  have hWBound : ∀ r, |w r| ≤ (arithmeticRoth_73 A s L H : ℤ) := fun r => by
+  have hWBound : ∀ r, |w r| ≤ (linearRhsBound A s L H : ℤ) := fun r => by
     have := htermAbsMul H (succMaxLe A s L H) q (C r) (b r) n' hMvPolynomialDivisibility (hC r) (hb r) hn'
-    simp only [w, arithmeticRoth_73]
+    simp only [w, linearRhsBound]
     push_cast
     exact this
-  obtain ⟨z', hz', hHzHbound⟩ := hbound w (arithmeticRoth_73 A s L H) hWBound ⟨z₁, hwz⟩
+  obtain ⟨z', hz', hHzHbound⟩ := hbound w (linearRhsBound A s L H) hWBound ⟨z₁, hwz⟩
   refine ⟨n', z', fun r => ?_, fun i => (hn' i).trans ?_, fun d => (hHzHbound d).trans ?_⟩
   · have := hz' r
     simp only [w] at this
     linarith
   · unfold factorialInProof_68
     omega
-  · have hle : factorialInProof_34 L H + L * factorialInProof_34 L H * (arithmeticRoth_73 A s L H + D * (H + 1) *
+  · have hle : factorialInProof_34 L H + L * factorialInProof_34 L H * (linearRhsBound A s L H + D * (H + 1) *
         factorialInProof_34 L H) ≤ factorialInProof_68 A s L D H := by
       unfold factorialInProof_68
       rw [add_assoc]

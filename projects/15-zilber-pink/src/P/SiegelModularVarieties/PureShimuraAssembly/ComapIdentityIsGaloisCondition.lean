@@ -81,7 +81,7 @@ end PureShimura.H.MaxStepsIsLeTheory
 namespace PureShimura.HeckeWronskians.PairwiseOfForallProdEqTheory
 open Matrix Complex Polynomial PureShimura.L PureShimura.H PureShimura.H.MaxStepsIsLeTheory
 open PureShimura.N.LeOrderSmulMonomialOneEqTheory (mvPowerSeries_3 sumMembership_10 posOfMulPosLeftPowDvdPow zeroLePosOfMulPosLeft)
-open PureShimuraBounds (A ContainsSpecialLinearImpl)
+open PureShimuraBounds (A IsLarge)
 variable {n d e R j T Z : ℕ} {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {K : snocLast} {a : ℂ} {f : ℤ[X]}
 
 theorem primrecEqAdd {a b : ℕ} (z : 2 ≤ Z) (p : a ≤ Z ^ d) (q : b ≤ Z ^ e) : a + b ≤ Z ^ (d + e + 1) := by
@@ -113,7 +113,7 @@ theorem tLeNatAbs {x : ℤ} (d : f.natDegree ≤ T) (c : ∀ i, |f.coeff i| ≤ 
   generalize (f.eval x).natAbs * (T + x.natAbs) = p at u v w
   exact ⟨x + p, by omega, le_trans (by omega) v, by
     simpa using ((w.trans (dvd_of_eq (add_sub_cancel_left x p).symm)).trans (sub_dvd_eval_sub (x + p) x f)).add (dvd_refl _)⟩
-theorem aevalEquivEqMinpoly (factorialBoundIdentity : ContainsSpecialLinearImpl R) (m : f.Monic) (d : f.natDegree ≤ A 1 R) (r : ∀ z : ℂ, aeval z f = 0 → PureShimuraBounds.IsAlgebraicSubringCondition (A 1 R) z) (i : ℕ) :
+theorem aevalEquivEqMinpoly (factorialBoundIdentity : IsLarge R) (m : f.Monic) (d : f.natDegree ≤ A 1 R) (r : ∀ z : ℂ, aeval z f = 0 → PureShimuraBounds.IsAlgebraicSubringCondition (A 1 R) z) (i : ℕ) :
     |f.coeff i| ≤ A 4 R := by
   have b := coeff_bdd_of_roots_le (B := A 1 R + 1) (Int.castRingHom ℂ) m (IsAlgClosed.splits _) d
     (fun z k => (PureShimuraBounds.K.ForAllDataInProof.denIsIntegral _ z (r z ((eval_map_algebraMap f z).symm.trans (isRoot_of_mem_roots k)))).1) i
@@ -122,7 +122,7 @@ theorem aevalEquivEqMinpoly (factorialBoundIdentity : ContainsSpecialLinearImpl 
     (PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide))) (PureShimuraBounds.ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide))) ((Nat.choose_le_two_pow _ _).trans
       (PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity (PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide)) (PureShimuraBounds.ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide))))
   exact_mod_cast b.trans (show _ ≤ (A 4 R : ℝ) by exact_mod_cast this)
-theorem monicXPowAddCTwoNeZero (factorialBoundIdentity : ContainsSpecialLinearImpl R) : PureShimuraBounds.IsAlgebraicSubringCondition R I := ⟨X ^ 2 + C 1, (monic_X_pow_add_C 1 two_ne_zero).ne_zero,
+theorem monicXPowAddCTwoNeZero (factorialBoundIdentity : IsLarge R) : PureShimuraBounds.IsAlgebraicSubringCondition R I := ⟨X ^ 2 + C 1, (monic_X_pow_add_C 1 two_ne_zero).ne_zero,
   natDegree_X_pow_add_C.trans_le (le_trans (by decide) factorialBoundIdentity), fun i => by
     have : 65536 ≤ R := factorialBoundIdentity
     rw [coeff_add, coeff_X_pow, coeff_C, abs_le]
@@ -150,7 +150,7 @@ theorem leRflMatrix_3 (b : mvPowerSeries_3 K d a) (b' : mvPowerSeries_3 K d a⁻
     ((b'.add (posOfMulPosLeftPowDvdPow d0).existsCharZeroIsAlgClosed le_rfl).mul (p i j).2) le_rfl).add (oneApplyExacts (by positivity) i j) le_rfl)
   simp only [evalGtIdentity, Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
   ring
-theorem denContainsSpecialLinear {x : ℚ} (d0 : 0 < d) (h : mvPowerSeries_3 K d x) : x.den ∣ d ∧ ∀ {R j}, ContainsSpecialLinearImpl R → d ≤ A j R → PureShimuraBounds.IsAlgebraicSubringCondition (A (j + 2) R) x := by
+theorem denContainsSpecialLinear {x : ℚ} (d0 : 0 < d) (h : mvPowerSeries_3 K d x) : x.den ∣ d ∧ ∀ {R j}, IsLarge R → d ≤ A j R → PureShimuraBounds.IsAlgebraicSubringCondition (A (j + 2) R) x := by
   obtain ⟨w, e : (w : ℚ) = _⟩ := IsIntegrallyClosed.isIntegral_iff.1 ((isIntegral_algebraMap_iff (R := ℤ) (A := ℚ) (B := ℂ)
     (x := d * x)).1 (by simpa using h.2.1))
   have e' : x = w / (d : ℤ) := by rw [e, Int.cast_natCast, mul_div_cancel_left₀ _ (by positivity)]
@@ -202,7 +202,7 @@ theorem appIdentity_4 (h : y ∈ D.X) {O : ValuationSubring ℂ} {G H H' : FlipC
     (b : G *ᵥ v = μ • v) : ComapIdentityIsGaloisCondition D y v := by
   have c : _ * _ * _ = _ := comapIdentity_5 (connectedComponentIn_subset _ _ h)
   have k : ∀ s κ w, subMemSubmodule a s = κ → κ ≠ 0 → homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ w = s • w → G *ᵥ w = μ • w → w = 0 ∨ O.valuation μ = O.valuation κ :=
-    fun s κ w u z p q => or_iff_not_imp_left.2 fun finsuppStrictBound => polynomialMvPolynomial_3 h1 h2 i finsuppStrictBound z (u ▸ addMulVecSubMulVecEq a p) (e ▸ q)
+    fun s κ w u z p q => or_iff_not_imp_left.2 fun argumentInProof_399 => polynomialMvPolynomial_3 h1 h2 i argumentInProof_399 z (u ▸ addMulVecSubMulVecEq a p) (e ▸ q)
   have g : ∀ w, G *ᵥ w = μ • w → G *ᵥ homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ w = μ • homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ w := fun w q => by
     rw [mulVec_mulVec, (show Commute G (homogeneousComponentEqBind D.L (comapIdentity y)) from cm.smul_right I).eq, ← mulVec_mulVec, q, mulVec_smul]
   unfold ComapIdentityIsGaloisCondition

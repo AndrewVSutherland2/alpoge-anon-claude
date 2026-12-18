@@ -19,10 +19,10 @@ theorem iccIdentity_11 {P : ℕ → Type} (G : ∀ n, IccMaxData (P n)) (o : ∀
   let Q := {x : ∀ n, P n // ∃ b, ∀ n, (G n).d (o n) (x n) ≤ b}
   have bdd : ∀ p q : Q, ∃ b, ∀ n, (G n).d (p.1 n) (q.1 n) ≤ b := fun ⟨p, b, hb⟩ ⟨q, b', hb'⟩ =>
     ⟨b + b', fun n => ((G n).addBound_12 _ (o n) _).trans (add_le_add ((G n).orCommEq _ _ ▸ hb n) (hb' n))⟩
-  obtain ⟨F, hF, -⟩ := TensorValuation.existsTendstoFilter 𝒰 (fun n => (G n).comapSubmodule fun q : Q => q.1 n) fun p q =>
-    (bdd p q).imp fun b hb => .of_forall fun n => by rw [TensorValuation.comapSubmoduleIdentity_4]; exact hb n
+  obtain ⟨F, hF, -⟩ := TensorValuation.existsTendstoFilter 𝒰 (fun n => (G n).comap fun q : Q => q.1 n) fun p q =>
+    (bdd p q).imp fun b hb => .of_forall fun n => by rw [TensorValuation.comapIdentity_4]; exact hb n
   have lim : ∀ p q : Q, Tendsto (fun n => (G n).d (p.1 n) (q.1 n)) 𝒰 (𝓝 (F.d p q)) := fun p q => by
-    simpa only [TensorValuation.comapSubmoduleIdentity_4] using TensorValuation.tendstoGt_3 hF p q
+    simpa only [TensorValuation.comapIdentity_4] using TensorValuation.tendstoGt_3 hF p q
   have hIccIdentity_6 : ∀ p q : Q, ∀ r ∈ Icc (0 : ℝ) 1, ∃ b, ∀ n, (G n).d (o n) ((G n).aMemIntermediateField (p.1 n) (q.1 n) r) ≤ b :=
     fun p q r hr => by
       obtain ⟨b, hb⟩ := p.2

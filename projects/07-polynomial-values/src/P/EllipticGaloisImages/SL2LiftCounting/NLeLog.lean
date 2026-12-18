@@ -38,7 +38,7 @@ theorem nLeLog (n : ℕ) : n ≤ (Nat.log 2 n + 1) * n.totient := by
     (Nat.prime_of_mem_primeFactors hq).two_le
   have hprodImpl : 0 < ∏ q ∈ n.primeFactors, q :=
     Finset.prod_pos fun q hq => by have := hprime q hq; omega
-  have differentiableOnEqExp : n.primeFactors.card ≤ Nat.log 2 n := by
+  have argumentInProof_397 : n.primeFactors.card ≤ Nat.log 2 n := by
     apply Nat.le_log_of_pow_le one_lt_two
     calc 2 ^ n.primeFactors.card ≤ ∏ q ∈ n.primeFactors, q :=
           Finset.pow_card_le_prod _ _ _ hprime

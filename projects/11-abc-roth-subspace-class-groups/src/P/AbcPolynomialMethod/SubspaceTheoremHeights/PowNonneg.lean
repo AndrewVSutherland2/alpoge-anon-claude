@@ -137,7 +137,7 @@ theorem logLeMul_4 {n mvPolynomialInProof : ℕ} (lam : Fin n → ℝ) (hlpImpl 
     {q : ℝ} (hq0Impl : 0 ≤ q)
     (hE : ∀ k (hk : k < n), mvPolynomialInProof ≤ k → Real.log (lam ⟨k, hk⟩ / lam ⟨k - 1, by omega⟩) < q) :
     ∑ j : Fin n, Real.log (lam j) ≤ q * ((n : ℝ) * ((n : ℝ) - 1) / 2) := by
-  have differentiableOnEqExp : ∀ j (hj : j < n), Real.log (lam ⟨j, hj⟩) ≤ (j : ℝ) * q := by
+  have argumentInProof_397 : ∀ j (hj : j < n), Real.log (lam ⟨j, hj⟩) ≤ (j : ℝ) * q := by
     intro j
     induction j with
     | zero =>
@@ -169,7 +169,7 @@ theorem logLeMul_4 {n mvPolynomialInProof : ℕ} (lam : Fin n → ℝ) (hlpImpl 
       push_cast
       ring
   have h1 : ∑ j : Fin n, Real.log (lam j) ≤ ∑ j : Fin n, ((j : ℕ) : ℝ) * q :=
-    Finset.sum_le_sum fun j _ => differentiableOnEqExp j.val j.isLt
+    Finset.sum_le_sum fun j _ => argumentInProof_397 j.val j.isLt
   rw [← Finset.sum_mul, Fin.sum_univ_eq_sum_range (fun j => (j : ℝ)) n] at h1
   have h2 : ∑ i ∈ Finset.range n, (i : ℝ) = (n : ℝ) * ((n : ℝ) - 1) / 2 := by
     linarith [hSumBoundLePow n]

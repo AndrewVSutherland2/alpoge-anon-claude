@@ -22,7 +22,7 @@ def CardConditionFactorialCondition_3 : Prop := DivisorsCardCondition_2 → Iter
 def FactorialCardConditionCondition : Prop := ∀ m₀, CardCondition_67 (factorialInProof_91 m₀) → CardCondition_40 fun n => ⌈factorialInProof_91 m₀ (1 / (n + 1))⌉₊
 
 theorem cardConditionGtFactorial (divisors : DivisorsCardCondition_2) (measurableSetLeVolume : IteratedPreimageCondition) (m₀ : ℝ → ℕ) (small : CardCondition_47 m₀)
-    (jumpGt : CardConditionFactorialCondition_3) (relativeInequalityAt : FactorialCardConditionCondition) : CardCondition_40 fun n => ⌈factorialInProof_91 m₀ (1 / (n + 1))⌉₊ :=
-  relativeInequalityAt m₀ (jumpGt divisors measurableSetLeVolume m₀ small)
+    (jumpGt : CardConditionFactorialCondition_3) (argumentInProof_156 : FactorialCardConditionCondition) : CardCondition_40 fun n => ⌈factorialInProof_91 m₀ (1 / (n + 1))⌉₊ :=
+  argumentInProof_156 m₀ (jumpGt divisors measurableSetLeVolume m₀ small)
 
 end Arithmetic.IntegerPointCounting.OrderLinearOrderCondition

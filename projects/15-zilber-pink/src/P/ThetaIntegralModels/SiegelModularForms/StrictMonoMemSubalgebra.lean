@@ -245,7 +245,7 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
   obtain ⟨t₀, ht₀⟩ := siegelMatrix (g := g)
   obtain ⟨σ₀, hValuationGt, hPerm_4⟩ := valueNeZero_158 hM0Impl h4 ht₀
   obtain ⟨χ, hχ⟩ : ∃ χ : subalgebraOpens g, χ = ∏ s, expInProof_5 M (σ₀ s) := ⟨_, rfl⟩
-  have hValueEqZero_20 : χ ≠ 0 := by
+  have argumentInProof_422 : χ ≠ 0 := by
     obtain ⟨x₁, hx₁, hκ⟩ := matrixIdentity_48 ht₀ 1
     intro h0
     have h1 : χ.1 x₁ = expInProof_27 M (matrixInProof_117 t₀) σ₀ := by
@@ -257,7 +257,7 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
   have hDerivationEqAlgebraMap : χ ∈ subalgebraInProof_40 g M :=
     hχ ▸ prod_mem fun s _ => Algebra.subset_adjoin (expMembership_3 M (σ₀ s))
   obtain ⟨q, hq0Impl, hq⟩ := (halg N χ hDerivationEqAlgebraMap).exists_nonzero_coeff_and_aeval_eq_zero
-    (mem_nonZeroDivisors_of_ne_zero hValueEqZero_20)
+    (mem_nonZeroDivisors_of_ne_zero argumentInProof_422)
   have hP : ∀ j, ∃ P : MvPolynomial (arithmeticAbelianHeights_4 g) ℂ, MvPolynomial.aeval N.natDegreeIdentity P = (q.coeff j : subalgebraOpens g) := by
     intro j
     exact (AlgHom.mem_range _).1 ((Algebra.adjoin_range_eq_range_aeval ℂ N.natDegreeIdentity).le (q.coeff j).2)
@@ -342,13 +342,13 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
       by_contra hK0
       replace hK0 := not_lt.1 hK0
       nlinarith [Real.exp_pos (-c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)))]
-    have differentiableOnEqExp : Real.log (L / K) ≤ -c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)) := by
+    have argumentInProof_397 : Real.log (L / K) ≤ -c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)) := by
       rw [Real.log_le_iff_le_exp (div_pos hL hK0), div_le_iff₀ hK0, mul_comm]
       exact hLK
     rw [hT₀, le_div_iff₀ hc']
     calc hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)) * c' =
           -(-c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1))) := by ring
-      _ ≤ -Real.log (L / K) := neg_le_neg differentiableOnEqExp
+      _ ≤ -Real.log (L / K) := neg_le_neg argumentInProof_397
   obtain ⟨y, hy⟩ : ∃ y : ℕ → arithmeticAbelianHeights_4 g → ℂ, ∀ n, y n = elimInProof_165 M ((imageUniv_3 n).map (x n).1) :=
     ⟨_, fun _ => rfl⟩
   have hymemImpl : ∀ n, y n ∈ opensInProof g := fun n => by

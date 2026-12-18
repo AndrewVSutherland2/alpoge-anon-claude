@@ -209,13 +209,13 @@ theorem topIdentity_74 (l : submoduleInProof) : NatDegreeCoeffCondition_19 (f l)
   have h2 : NatDegreeCoeffCondition_19 (X - C l) 1 1 := ratFunc_77 (algebraMapEqTop natDegreeXLeCoeffXOne (coeffEqZeroOfNatDegreeLt (by simp))) rfl (by ring)
   exact ratFunc_77 (topIdentity_29 (topIdentity_29 natDegreeXLeCoeffXOne h1) h2) rfl (by ring)
 
-theorem squarefreeInProof_4 {l : submoduleInProof} (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) : Squarefree (f l) := by
+theorem squarefreeInProof_4 {l : submoduleInProof} (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) : Squarefree (f l) := by
   have e : f l = (X - C 0) * (X - C 1) * (X - C l) := by simp [f]
   rw [e]
   refine Separable.squarefree ((separable_X_sub_C.mul separable_X_sub_C ?_).mul separable_X_sub_C ?_)
   · exact isCoprime_X_sub_C_of_isUnit_sub (by norm_num : (0 : submoduleInProof) - 1 ≠ 0).isUnit
   · exact IsCoprime.mul_left
-      (isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.2 (Ne.symm hAlgebraMapNeZero)).isUnit)
+      (isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.2 (Ne.symm argumentInProof_405)).isUnit)
       (isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.2 (Ne.symm hl1Impl)).isUnit)
 
 theorem valueNeZero_150 (l : submoduleInProof) (C : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point) [Finite C] :
@@ -249,14 +249,14 @@ theorem isUnitNatDegreeEqZeroOfIsUnit [CharZero K] {f A B : K[X]} (c : K) (hf : 
     have h1 : π ∣ C ((j : K) + 1) * derivative π * u * B := by
       have := dvd_sub hd (dvd_mul_right π (derivative u * B - u * derivative B))
       rwa [hw, add_sub_cancel_right] at this
-    have hValueNeZero : 0 < π.natDegree := natDegree_pos_iff_degree_pos.2 (degree_pos_of_irreducible hπ)
+    have argumentInProof_428 : 0 < π.natDegree := natDegree_pos_iff_degree_pos.2 (degree_pos_of_irreducible hπ)
     rcases hp.dvd_or_dvd h1 with h1 | h1
     · rcases hp.dvd_or_dvd h1 with h1 | h1
       · rcases hp.dvd_or_dvd h1 with h1 | h1
         · have hu1 : IsUnit (C ((j : K) + 1)) := isUnit_C.2 (Ne.isUnit (Nat.cast_add_one_ne_zero j))
           exact hπ.not_isUnit (isUnit_of_dvd_unit h1 hu1)
         · have hd0Impl : derivative π ≠ 0 := fun h0 => by
-            rw [derivative_eq_zero.1 h0] at hValueNeZero; exact lt_irrefl 0 hValueNeZero
+            rw [derivative_eq_zero.1 h0] at argumentInProof_428; exact lt_irrefl 0 argumentInProof_428
           have := natDegree_le_of_dvd h1 hd0Impl
           have := natDegree_derivative_le π
           omega
@@ -271,7 +271,7 @@ theorem isUnitNatDegreeEqZeroOfIsUnit [CharZero K] {f A B : K[X]} (c : K) (hf : 
   exact hπ.not_isUnit (hf π (by rw [← sq]; exact hf2))
 
 theorem linearCombinationInProof (ratFunc_93 : SubmoduleCharZeroCondition_17) : ContainsSpecialLinearCardCondition_6 := by
-  intro submoduleInProof _ _ _ l hAlgebraMapNeZero hl1Impl C _ hD
+  intro submoduleInProof _ _ _ l argumentInProof_405 hl1Impl C _ hD
   have hQR : Q l C ^ 3 = R l C ^ 2 := by
     simp [HasDerivAtCondition_2, charpolyCarrier_4, charpolyCarrier_3, elimGt] at hD
     linear_combination hD
@@ -305,7 +305,7 @@ theorem linearCombinationInProof (ratFunc_93 : SubmoduleCharZeroCondition_17) : 
     simp only [map_neg, map_add, map_mul, map_pow, map_ofNat]
     ring
   obtain ⟨U, B, hB, hPolynomialIdentity_2, hX⟩ := monicEqAlgebraMap_4 l C
-  have h2 := ratFunc_93 submoduleInProof l hAlgebraMapNeZero hl1Impl C
+  have h2 := ratFunc_93 submoduleInProof l argumentInProof_405 hl1Impl C
   rw [hg] at h2
   simp only [map_mul, map_pow, map_sub, aeval_X, aeval_C] at h2
   set A := X * B + U - Polynomial.C e * B with hA
@@ -343,7 +343,7 @@ theorem linearCombinationInProof (ratFunc_93 : SubmoduleCharZeroCondition_17) : 
       hB1, map_mul, map_mul, mul_div_mul_left _ _ (RatFunc.algebraMap_ne_zero hG0Impl)]
   rw [hAlgebraMapIdentity_10, algebraMapIdentity_85 _ _ hMulZeroDistinct_2] at h2
   have hB1' := RatFunc.algebraMap_ne_zero hMulZeroDistinct_2
-  refine isUnitNatDegreeEqZeroOfIsUnit (e - e2) (squarefreeInProof_4 hAlgebraMapNeZero hl1Impl) hcop (by omega) ?_
+  refine isUnitNatDegreeEqZeroOfIsUnit (e - e2) (squarefreeInProof_4 argumentInProof_405 hl1Impl) hcop (by omega) ?_
   apply RatFunc.algebraMap_injective submoduleInProof
   simp only [derivative_add, derivative_mul, derivative_C, zero_mul, zero_add] at h2
   simp only [map_mul, map_pow, map_add, map_sub, RatFunc.algebraMap_C,
@@ -371,14 +371,14 @@ section ContainsSpecialLinearCardCondition_9
 
 variable {submoduleInProof : Type} [Field submoduleInProof] [CharZero submoduleInProof] [DecidableEq submoduleInProof]
 
-theorem derivativeEqPolynomial_3 (ratFunc_93 : SubmoduleCharZeroCondition_17) (l : submoduleInProof) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1)
+theorem derivativeEqPolynomial_3 (ratFunc_93 : SubmoduleCharZeroCondition_17) (l : submoduleInProof) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1)
     (C : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point) [Finite C] {U B : submoduleInProof[X]} (hB : B.Monic)
     (hX : submoduleZMod_4 l C = algebraMap submoduleInProof[X] (RatFunc submoduleInProof) (X * B + U) / algebraMap submoduleInProof[X] (RatFunc submoduleInProof) B) :
     f l * (derivative (X * B + U) * B - (X * B + U) * derivative B) ^ 2 =
       ((X * B + U) ^ 3 + Polynomial.C (arrIdentity l) * (X * B + U) ^ 2 * B +
         Polynomial.C (l - 5 * linearIndependentIff l C) * (X * B + U) * B ^ 2 +
         Polynomial.C (-4 * arrIdentity l * linearIndependentIff l C - 7 * spanIff l C) * B ^ 3) * B := by
-  have h := ratFunc_93 submoduleInProof l hAlgebraMapNeZero hl1Impl C
+  have h := ratFunc_93 submoduleInProof l argumentInProof_405 hl1Impl C
   rw [hX, algebraMapIdentity_85 _ _ hB.ne_zero, g] at h
   have hB' := RatFunc.algebraMap_ne_zero hB.ne_zero
   apply RatFunc.algebraMap_injective submoduleInProof
@@ -410,7 +410,7 @@ theorem cBound_42 {l : submoduleInProof} (C C' : AddSubgroup (weierstrassCurveSu
         rwa [WeierstrassCurve.Affine.Point.neg_some] at this
 
 theorem submoduleElimGt (ratFunc_88 : SubmoduleCharZeroCondition_16) (ratFunc_93 : SubmoduleCharZeroCondition_17) (ratFunc_87 : SubmoduleCharZeroCondition_18) : ContainsSpecialLinearCardCondition_9 := by
-  intro submoduleInProof _ _ _ l hAlgebraMapNeZero hl1Impl C C' _ _ hn hvImpl
+  intro submoduleInProof _ _ _ l argumentInProof_405 hl1Impl C C' _ _ hn hvImpl
   have hP : P l C = P l C' := by simpa [elimGt] using congrFun hvImpl 2
   have hQ : Q l C = Q l C' := by simpa [elimGt] using congrFun hvImpl 3
   have hR : R l C = R l C' := by simpa [elimGt] using congrFun hvImpl 4
@@ -427,8 +427,8 @@ theorem submoduleElimGt (ratFunc_88 : SubmoduleCharZeroCondition_16) (ratFunc_93
   have hp : p l C = p l C' := by unfold P at hP; linear_combination hP
   obtain ⟨U, B, hB, hPolynomialIdentity_2, hX⟩ := monicEqAlgebraMap_4 l C
   obtain ⟨U', B', hB', hStarRingEndIdentity_2, hX'⟩ := monicEqAlgebraMap_4 l C'
-  have E1Impl := derivativeEqPolynomial_3 ratFunc_93 l hAlgebraMapNeZero hl1Impl C hB hX
-  have E2 := derivativeEqPolynomial_3 ratFunc_93 l hAlgebraMapNeZero hl1Impl C' hB' hX'
+  have E1Impl := derivativeEqPolynomial_3 ratFunc_93 l argumentInProof_405 hl1Impl C hB hX
+  have E2 := derivativeEqPolynomial_3 ratFunc_93 l argumentInProof_405 hl1Impl C' hB' hX'
   rw [← ht1Impl, ← ht2Impl] at E2
   have hidImpl := derivativeEqPow_12 _ _ _ _ _ _ _ _ E1Impl E2
   have ecInProof_2 : submoduleZMod_4 l C = submoduleZMod_4 l C' := by
@@ -493,7 +493,7 @@ theorem submoduleElimGt (ratFunc_88 : SubmoduleCharZeroCondition_16) (ratFunc_93
     unfold M at h1 ⊢
     rw [subIdentity_236]
     linear_combination h1
-  have hL := (ratFunc_87 submoduleInProof l hAlgebraMapNeZero hl1Impl (submoduleRatFunc l C - submoduleRatFunc l C') 0 0 (by simp [hM])).1
+  have hL := (ratFunc_87 submoduleInProof l argumentInProof_405 hl1Impl (submoduleRatFunc l C - submoduleRatFunc l C') 0 0 (by simp [hM])).1
   rw [sub_eq_zero] at hL
   have hnR : ((valuationIdentity l C' : ℕ) : RatFunc submoduleInProof) ≠ 0 := by
     rw [← map_natCast (algebraMap submoduleInProof (RatFunc submoduleInProof))]
@@ -513,8 +513,8 @@ theorem submoduleElimGt (ratFunc_88 : SubmoduleCharZeroCondition_16) (ratFunc_93
 end ContainsSpecialLinearCardCondition_9
 
 theorem linearCombinationSubNeZero (ratFunc_93 : SubmoduleCharZeroCondition_17) : SubmoduleCharZeroCondition_11 := by
-  intro submoduleInProof _ _ _ l hAlgebraMapNeZero hl1Impl C _
-  refine ⟨?_, linearCombinationInProof ratFunc_93 submoduleInProof l hAlgebraMapNeZero hl1Impl C⟩
+  intro submoduleInProof _ _ _ l argumentInProof_405 hl1Impl C _
+  refine ⟨?_, linearCombinationInProof ratFunc_93 submoduleInProof l argumentInProof_405 hl1Impl C⟩
   have h1 : l - 1 ≠ 0 := sub_ne_zero.2 hl1Impl
   simp [tendstoGtAtTop, charpolyCarrier, YaImpl, elimGt, a]
   field_simp

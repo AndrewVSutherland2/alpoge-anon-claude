@@ -7,20 +7,20 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {ν : Type} [Fintype ν] [DecidableEq ν]
 
-def submoduleExpIdentity_18 {w : PairMemDomUpperData L} {AlgebraicNumbersImpl : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (x y : ν) :
-    ∀ i : TopGoodCutEqnData x y ⊕ Unit, MixedSampleSpace → expIdentity w.D (rowIdealSpan AlgebraicNumbersImpl x y i)
+def submoduleExpIdentity_18 {w : PairMemDomUpperData L} {argumentInProof_130 : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (x y : ν) :
+    ∀ i : TopGoodCutEqnData x y ⊕ Unit, MixedSampleSpace → expIdentity w.D (rowIdealSpan argumentInProof_130 x y i)
   | .inl γ => X γ.1
   | .inr _ => X y
 
-def zModElim (w : PairMemDomUpperData L) (AlgebraicNumbersImpl : ν → ℕ) (x y : ν) (hxy : x ≠ y) :
-    (∀ γ, expIdentity w.D (AlgebraicNumbersImpl γ)) ≃ expIdentity w.D (AlgebraicNumbersImpl x) × ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y × expIdentity w.D (AlgebraicNumbersImpl y) where
+def zModElim (w : PairMemDomUpperData L) (argumentInProof_130 : ν → ℕ) (x y : ν) (hxy : x ≠ y) :
+    (∀ γ, expIdentity w.D (argumentInProof_130 γ)) ≃ expIdentity w.D (argumentInProof_130 x) × ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y × expIdentity w.D (argumentInProof_130 y) where
   toFun f := (f x, fun γ => f γ.1, f y)
   invFun u γ := if h : γ = x then h ▸ u.1 else if h' : γ = y then h' ▸ u.2.2 else u.2.1 ⟨γ, h, h'⟩
   left_inv f := by
@@ -37,8 +37,8 @@ def zModElim (w : PairMemDomUpperData L) (AlgebraicNumbersImpl : ν → ℕ) (x 
     · funext γ; simp [γ.2.1, γ.2.2]
     · simp [hxy.symm]
 
-def submoduleZMod_83 (w : PairMemDomUpperData L) (AlgebraicNumbersImpl : ν → ℕ) (x y : ν) :
-    ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y × expIdentity w.D (AlgebraicNumbersImpl y) ≃ ∀ i : TopGoodCutEqnData x y ⊕ Unit, expIdentity w.D (rowIdealSpan AlgebraicNumbersImpl x y i) where
+def submoduleZMod_83 (w : PairMemDomUpperData L) (argumentInProof_130 : ν → ℕ) (x y : ν) :
+    ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y × expIdentity w.D (argumentInProof_130 y) ≃ ∀ i : TopGoodCutEqnData x y ⊕ Unit, expIdentity w.D (rowIdealSpan argumentInProof_130 x y i) where
   toFun u := fun
     | .inl γ => u.1 γ
     | .inr _ => u.2
@@ -48,18 +48,18 @@ def submoduleZMod_83 (w : PairMemDomUpperData L) (AlgebraicNumbersImpl : ν → 
     funext i
     rcases i with γ | ⟨⟩ <;> rfl
 
-variable {w : PairMemDomUpperData L} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+variable {w : PairMemDomUpperData L} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
-theorem zModGt_3 {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) :
+theorem zModGt_3 {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) :
     IsUniformLocal fun o => (X x o, (fun γ : TopGoodCutEqnData x y => X γ.1 o), X y o) :=
-  submoduleIndep hX (zModElim w AlgebraicNumbersImpl x y hxy)
+  submoduleIndep hX (zModElim w argumentInProof_130 x y hxy)
 
-theorem submoduleIndepSubmoduleZModGt {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) :
+theorem submoduleIndepSubmoduleZModGt {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) :
     IsUniformLocal fun o i => submoduleExpIdentity_18 X x y i o := by
   have h₁ : IsUniformLocal fun o => ((fun γ : TopGoodCutEqnData x y => X γ.1 o), X y o) :=
     submoduleHASubmodule (E := X x) (E' := fun o => ((fun γ : TopGoodCutEqnData x y => X γ.1 o), X y o)) (zModGt_3 hX hxy)
-  have h₂ := submoduleIndep h₁ (submoduleZMod_83 w AlgebraicNumbersImpl x y)
-  have e : (fun o i => submoduleExpIdentity_18 X x y i o) = fun o => submoduleZMod_83 w AlgebraicNumbersImpl x y ((fun γ : TopGoodCutEqnData x y => X γ.1 o), X y o) := by
+  have h₂ := submoduleIndep h₁ (submoduleZMod_83 w argumentInProof_130 x y)
+  have e : (fun o i => submoduleExpIdentity_18 X x y i o) = fun o => submoduleZMod_83 w argumentInProof_130 x y ((fun γ : TopGoodCutEqnData x y => X γ.1 o), X y o) := by
     funext o i
     rcases i with γ | ⟨⟩ <;> rfl
   rw [e]
@@ -115,14 +115,14 @@ theorem powLeCard_5 (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realI
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hB hc) (pow_nonneg hY _)
 
 theorem existsDivisorsImageAlgebraicNumbers (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {c : ℕ} (hc : c ≤ cF) (hc₂ : 2 ≤ c)
-    {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (hK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl a) (hν : (Fintype.card ν : ℝ) ≤ realInProof ^ 4 + 2)
-    {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y)
-    (hQ : (AlgebraicNumbersImpl y : ℝ) * sc.T ^ c ≤ AlgebraicNumbersImpl x) (τ : L ≃ₐ[ℚ] L) {matrixInProof_19 : ℝ} (isCoprimeAlgebraMap_2 : g.β ≤ matrixInProof_19) (hMatrixLePow_2 : matrixInProof_19 ≤ g.β * sc.T ^ 2)
+    {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (hK : K.MeasurableConditionAlgebraic argumentInProof_130 a) (hν : (Fintype.card ν : ℝ) ≤ realInProof ^ 4 + 2)
+    {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y)
+    (hQ : (argumentInProof_130 y : ℝ) * sc.T ^ c ≤ argumentInProof_130 x) (τ : L ≃ₐ[ℚ] L) {matrixInProof_19 : ℝ} (isCoprimeAlgebraMap_2 : g.β ≤ matrixInProof_19) (hMatrixLePow_2 : matrixInProof_19 ≤ g.β * sc.T ^ 2)
     (hint : ∀ m μ, a (y, τ) m μ ≤ a (x, τ) m μ ∧ a (x, τ) (m + 1) μ ≤ a (y, τ) m μ)
     (hMatrixBound : ∀ m μ, (a (x, τ) m μ : ℝ) - a (y, τ) m μ ≠ 0 →
       g.β / sc.T ^ 2 ≤ matrixInProof_19 * ((a (x, τ) m μ : ℝ) - a (y, τ) m μ) ∧ matrixInProof_19 * ((a (x, τ) m μ : ℝ) - a (y, τ) m μ) ≤ μ)
     (heq : ∀ τ', τ' ≠ τ → a (x, τ') = a (y, τ')) :
-    ∃ divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y),
+    ∃ divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y),
       DivisorsImageMatrixCondition x y hxy X a τ matrixInProof_19 divisorsImage := by
   obtain ⟨hβ, isOpenInProof_32, hTT, hd, hY⟩ := oneLeCard_4 K
   have hT := sc.tEqLeSelfPowLe
@@ -135,10 +135,10 @@ theorem existsDivisorsImageAlgebraicNumbers (K : ValuationSubringLogBoundTEqTEqD
       _ ≤ realInProof ^ 30 := powBoundInProof_947 isOpenInProof_32
   have hrestImpl : (Fintype.card (TopGoodCutEqnData x y) : ℝ) ≤ realInProof ^ 4 + 2 :=
     (Nat.cast_le.mpr (Fintype.card_subtype_le _)).trans hnuImpl
-  have cardInProof_138 : (Fintype.card (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) : ℝ) ≤ Real.exp sc.T := by
+  have cardInProof_138 : (Fintype.card (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) : ℝ) ≤ Real.exp sc.T := by
     rw [Fintype.card_pi]
     push_cast
-    calc (∏ γ : TopGoodCutEqnData x y, (Fintype.card (expIdentity w.D (AlgebraicNumbersImpl γ.1)) : ℝ)) ≤ ∏ antidiagonalTupleInProof_6 : TopGoodCutEqnData x y, Real.exp realInProof :=
+    calc (∏ γ : TopGoodCutEqnData x y, (Fintype.card (expIdentity w.D (argumentInProof_130 γ.1)) : ℝ)) ≤ ∏ antidiagonalTupleInProof_6 : TopGoodCutEqnData x y, Real.exp realInProof :=
           Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun γ _ => cardLeExp_3 (hK.2 γ.1).2.2)
       _ = Real.exp (Fintype.card (TopGoodCutEqnData x y) * realInProof) := by
           rw [Finset.prod_const, Finset.card_univ, ← Real.exp_nat_mul]
@@ -149,10 +149,10 @@ theorem existsDivisorsImageAlgebraicNumbers (K : ValuationSubringLogBoundTEqTEqD
                 mul_le_mul_of_nonneg_right hrestImpl (by linarith)
             _ = realInProof * (realInProof ^ 4 + 2) := by ring
             _ ≤ realInProof ^ 30 := powBoundInProof_947 isOpenInProof_32
-  have cardExpIdentity : (Fintype.card (expIdentity w.D (AlgebraicNumbersImpl y)) : ℝ) ≤ Real.exp sc.T :=
+  have cardExpIdentity : (Fintype.card (expIdentity w.D (argumentInProof_130 y)) : ℝ) ≤ Real.exp sc.T :=
     (cardLeExp_3 (hK.2 y).2.2).trans (Real.exp_le_exp.mpr hTT)
-  have hAlgOfSizeIdentity_6 : ∀ i, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ rowIdealSpan AlgebraicNumbersImpl x y i ∧
-      (Fintype.card w.D : ℝ) * Real.log (rowIdealSpan AlgebraicNumbersImpl x y i) ≤ sc.T := by
+  have hAlgOfSizeIdentity_6 : ∀ i, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ rowIdealSpan argumentInProof_130 x y i ∧
+      (Fintype.card w.D : ℝ) * Real.log (rowIdealSpan argumentInProof_130 x y i) ≤ sc.T := by
     rintro (γ | ⟨⟩)
     · exact powLeCard_5 K hc (hK.2 γ.1)
     · exact powLeCard_5 K hc (hK.2 y)
@@ -170,7 +170,7 @@ theorem existsDivisorsImageAlgebraicNumbers (K : ValuationSubringLogBoundTEqTEqD
     have hHNames : 0 < M := by exact_mod_cast hMPos
     have hPY : ((P : ℕ) : ℝ) ≤ sc.Y := (sc.existsComputableEffectiveCase P hP).2
     have hSumMemRange : (0 : ℝ) < ((P : ℕ) : ℝ) ^ sc.n := pow_pos (by exact_mod_cast P.2.pos) _
-    obtain ⟨E, hE⟩ := w.zModGt_4 hPs sc.n (q := rowIdealSpan AlgebraicNumbersImpl x y) ((P : ℕ) ^ sc.n * M)
+    obtain ⟨E, hE⟩ := w.zModGt_4 hPs sc.n (q := rowIdealSpan argumentInProof_130 x y) ((P : ℕ) ^ sc.n * M)
       (Nat.le_mul_of_pos_right _ hHNames)
       (fun i => by
         have h₁ := (hAlgOfSizeIdentity_6 i).1
@@ -192,7 +192,7 @@ theorem existsDivisorsImageAlgebraicNumbers (K : ValuationSubringLogBoundTEqTEqD
       nlinarith
     calc (Fintype.card w.D : ℝ) * 4 ≤ g.β⁻¹ * (B ^ 2 / 2) := hkeyImpl
       _ ≤ sc.τ * M := mul_le_mul hτ (by nlinarith) (by positivity) (by linarith [inv_pos.mpr filterInProof_54])
-  let divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y) :=
+  let divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y) :=
     { j := ()
       τ := τ
       card := hcard
@@ -222,4 +222,4 @@ theorem existsDivisorsImageAlgebraicNumbers (K : ValuationSubringLogBoundTEqTEqD
   refine ⟨divisorsImage, ?_⟩
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, fun _ => rfl, fun _ => rfl⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory

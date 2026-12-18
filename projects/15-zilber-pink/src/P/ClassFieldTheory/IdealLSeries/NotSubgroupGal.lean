@@ -9,7 +9,7 @@ import P.ClassFieldTheory.IdealLSeries.FinrankBound
 import P.ClassFieldTheory.IdealLSeries.ProdMembership
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -105,4 +105,4 @@ theorem notSubgroupGal (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

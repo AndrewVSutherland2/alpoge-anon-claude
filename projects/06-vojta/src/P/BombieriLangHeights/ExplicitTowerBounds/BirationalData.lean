@@ -5,16 +5,16 @@ open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmet
 
 structure DomIntegralIdentityFinFaceData : Prop where
   sizes : DivisorialModels.PairFilterLogUpdateCommData
-  langInProof_4 : DivisorialModels.CharZeroValuationSubringCondition_8
+  exists_bounded_pderiv_unit : DivisorialModels.CharZeroValuationSubringCondition_8
   fraction : DivisorialModels.CharZeroValuationSubringCondition_13
   cardIffValuationIdentity : DivisorialModels.FiniteDimensionalSubalgebraCondition
   descend : DivisorialModels.CharZeroTrdegCondition_2
-  langInProof_3 : DivisorialModels.CharZeroValuationSubringCondition_12
+  isDivisorial_of_coord : DivisorialModels.CharZeroValuationSubringCondition_12
   formallyUnramifiedLocalization : DivisorialModels.RingAutAlgebraicNumbersCondition
-  langInProof_5 : DivisorialModels.CharZeroDerivationCondition_13
-  langInProof_2 : DivisorialModels.EtaleCoordinatesAlgOfSizeCondition
+  quotOfSize_iterate_deriv : DivisorialModels.CharZeroDerivationCondition_13
+  jacobianDet_update_dual : DivisorialModels.EtaleCoordinatesAlgOfSizeCondition
   hTrueGt : CharZeroIntermediateFieldCondition_4.CharZeroSubalgebraCondition_2 fun _ _ _ _ => True
-  langInProof : IdealSheafHeights.CharZeroMvPolynomialCondition_7
+  exists_divisorial_not_mem : IdealSheafHeights.CharZeroMvPolynomialCondition_7
   base : IdealSheafHeights.NumberFieldCharZeroCondition_5
   closure : SpaceAnalyticAtCondition.CharZeroDerivationCondition_2
   maximalIdealEqLog : NumberFieldPlaceCondition
@@ -25,10 +25,10 @@ structure DomIntegralIdentityFinFaceData : Prop where
   basic : SizeCalculus.AlgOfSizeNatAbsCondition_2
   monic : SizeCalculus.AlgOfSizeMvPolynomialCondition
   charpoly : SizeCalculus.MatrixMvPolynomialCondition_11
-  langInProof_8 : SizeCalculus.PolynomialMvPolynomialCondition_5
-  langInProof_7 : SizeCalculus.MvPolynomialPolynomialCondition_6
+  exists_charpoly_add_mul : SizeCalculus.PolynomialMvPolynomialCondition_5
+  algOfSize_of_mul_root : SizeCalculus.MvPolynomialPolynomialCondition_6
   arithmeticInProof : GrowthSteps.MonotoneConditionCondition
-  root : LangImpl.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9]
+  root : PairHeightBounds.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9]
   height : NumberFieldQuotOfSizeCondition (GrowthSteps.arithmeticInProof 0)^[9]
   sized : CharZeroIsTranscendenceBasis
   reg : CharZeroGermCondition
@@ -37,7 +37,7 @@ structure DomIntegralIdentityFinFaceData : Prop where
 
 structure BirationalData : Prop where
   hcardToFinset : TowerFactorials.CharZeroAlgebraicIndependent
-  langInProof_17 : TowerFactorials.CharZeroValuationSubringCondition_28
+  matrixDet_sub_valuation_le : TowerFactorials.CharZeroValuationSubringCondition_28
   isUnitDet_8 : TowerFactorials.DerivationConditionCondition
   hstepHquot : TowerFactorials.ArithmeticCondition_10
   liftCondition_213 : TowerFactorials.LiftCondition_39
@@ -46,26 +46,26 @@ structure BirationalData : Prop where
   hliftBGt : TowerFactorials.ArithmeticCondition_78
   bGtFactor : TowerFactorials.LiftCondition_70
   lamCondition_12 : TowerFactorials.LamCondition_20
-  langInProof_10 : TowerFactorials.ArithmeticCondition_261
+  lift_valuation_matrixDet : TowerFactorials.ArithmeticCondition_261
   liftCondition_202 : TowerFactorials.LiftCondition_47
-  langInProof_13 : TowerFactorials.LiftConditionCondition_9
+  lift_place_matrixDet : TowerFactorials.LiftConditionCondition_9
   liftCondition_193 : TowerFactorials.LiftCondition_36
   liftCondition_210 : TowerFactorials.LiftCondition_35
   liftCondition_195 : TowerFactorials.LiftCondition_38
-  langInProof_19 : TowerFactorials.ErrCoreCondition
+  lift_errPair : TowerFactorials.ErrCoreCondition
   hgInProof : TowerFactorials.CardCarrierCondition
-  hqAeval : TowerFactorials.LiftLangCondition
+  hqAeval : TowerFactorials.FormValueInequalityOfCore
   hgHgg : TowerFactorials.LiftLangCondition_2
   errCondition_5 : TowerFactorials.ErrCondition_3
-  langCondition_21 : TowerFactorials.LangCondition_16
-  langCondition_23 : TowerFactorials.LangCondition_13
-  langCondition_22 : TowerFactorials.LangCondition_20
-  langInProof_9 : TowerFactorials.SizeDepthCondition_3
-  sizeHeight : TowerFactorials.AbcStatementTowerCondition
-  langInProof_16 : TowerFactorials.CharZeroGenCondition
-  langInProof_18 : TowerFactorials.TowerFactorialSizeCondition
+  algOfSizeClosureOfBasicRules : TowerFactorials.AlgOfSizeClosureOfBasicRules
+  basisSizeRulesOfSizedTransfer : TowerFactorials.BasisSizeRulesOfSizedTransfer
+  iterateSizeRulesOfComponents : TowerFactorials.IterateSizeRulesOfComponents
+  iterate_le_size_depth : TowerFactorials.SizeDepthCondition_3
+  sizeHeight : TowerFactorials.TowerComparisonsOfMonotone
+  exists_point_of_specialises : TowerFactorials.CharZeroGenCondition
+  exceptional_or_exists_point_explicit : TowerFactorials.TowerFactorialSizeCondition
   factorialBetaReduce : TowerFactorials.ArithmeticAllDegreesFormCondition_37
-  rootSharpMordellConjecture_11 : TowerFactorials.AbcStatementCondition
+  towerBounds_of_explicitBounds : TowerFactorials.TowerBoundsOfExplicitBounds
 
 theorem bGtPowLePowRight {a : ℕ} {G : ℕ → ℕ} (h : ∀ i, 0 < i → lamInProof a G^[i]) {i j : ℕ} (hi : 0 < i) (hij : 99 * i ≤ j) :
     MatrixTranslateIsSymmPhaseCases a G^[i] G^[j] := by
@@ -80,51 +80,51 @@ theorem bGtPowLePowRight {a : ℕ} {G : ℕ → ℕ} (h : ∀ i, 0 < i → lamIn
   exact Function.monotone_iterate_of_id_le le (by omega) b
 
 theorem basicMonic (k : DomIntegralIdentityFinFaceData) (p : BirationalData) : LamSizeCondition :=
-  p.langCondition_22 k.arithmeticInProof (p.langCondition_21 k.basic k.monic k.charpoly k.langInProof_8 k.langInProof_7) (p.langCondition_23 k.sized) k.root
+  p.iterateSizeRulesOfComponents k.arithmeticInProof (p.algOfSizeClosureOfBasicRules k.basic k.monic k.charpoly k.exists_charpoly_add_mul k.algOfSize_of_mul_root) (p.basisSizeRulesOfSizedTransfer k.sized) k.root
     k.height
 
-theorem basicMonicIterateMul (k : DomIntegralIdentityFinFaceData) (p : BirationalData) (a : ℕ) : PairValuationSubringCondition a (rankLePow a)^[99 ^ 2 * (2 * a + 1)] := by
+theorem basicMonicIterateMul (k : DomIntegralIdentityFinFaceData) (p : BirationalData) (a : ℕ) : PairValuationSubringCondition a (explicitGrowth a)^[99 ^ 2 * (2 * a + 1)] := by
   have powDvdIdeal := basicMonic k p a
   obtain ⟨c, hc⟩ : ∃ c, c = 2 * a + 1 := ⟨_, rfl⟩
   rw [← hc]
-  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases a (rankLePow a)^[i] (rankLePow a)^[j] := fun _ _ => bGtPowLePowRight powDvdIdeal
-  have tm := p.lamCondition_12 _ _ (rankLePow a)^[99 * c] (powDvdIdeal 99 (by norm_num))
+  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases a (explicitGrowth a)^[i] (explicitGrowth a)^[j] := fun _ _ => bGtPowLePowRight powDvdIdeal
+  have tm := p.lamCondition_12 _ _ (explicitGrowth a)^[99 * c] (powDvdIdeal 99 (by norm_num))
     (fun b => by rw [← Function.iterate_mul, hc]) (p.hliftBGt k.hTrueGt p.hcardToFinset _ _ _ (st 1 99 one_pos le_rfl))
     (p.bGtFactor p.hcardToFinset _ _ _ (st 1 99 one_pos le_rfl))
-  exact p.langInProof_10 k.closure k.langInProof_2 k.langInProof p.langInProof_17 _ _ _
+  exact p.lift_valuation_matrixDet k.closure k.jacobianDet_update_dual k.exists_divisorial_not_mem p.matrixDet_sub_valuation_le _ _ _
     (st (99 * c) (99 ^ 2 * c) (by omega) (by omega)) tm
 
 theorem coreSize (k : DomIntegralIdentityFinFaceData) (p : BirationalData) (g : ℕ) : Core g (size (depth g)) := by
   have powDvdIdeal := basicMonic k p (g + 1)
-  have bound := p.langInProof_9 g
+  have bound := p.iterate_le_size_depth g
   have natDegreeEqQ := basicMonicIterateMul k p (g + 1)
   obtain ⟨c, hc⟩ : ∃ c, c = 2 * (g + 1) + 1 := ⟨_, rfl⟩
   rw [← hc] at bound natDegreeEqQ
-  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases (g + 1) (rankLePow (g + 1))^[i] (rankLePow (g + 1))^[j] :=
+  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases (g + 1) (explicitGrowth (g + 1))^[i] (explicitGrowth (g + 1))^[j] :=
     fun _ _ => bGtPowLePowRight powDvdIdeal
   have re := fun j hj => p.isUnitDet_8 _ _ _ (st 1 j one_pos hj)
   have ge := p.hstepHquot _ _ _ (st 1 99 one_pos le_rfl)
-  have mulBoundInProof := p.liftCondition_213 k.langInProof_4 k.fraction k.cardIffValuationIdentity k.descend k.langInProof_3 k.formallyUnramifiedLocalization
-    k.langInProof_5 _ _ _ (st 99 (99 ^ 2) (by norm_num) (by norm_num)) ge
-  have constantCoeffEqAdd := p.boundIsLocalization k.langInProof_4 k.langInProof_2 _ _ _ (st (99 ^ 2) (99 ^ 3) (by norm_num) (by norm_num))
+  have mulBoundInProof := p.liftCondition_213 k.exists_bounded_pderiv_unit k.fraction k.cardIffValuationIdentity k.descend k.isDivisorial_of_coord k.formallyUnramifiedLocalization
+    k.quotOfSize_iterate_deriv _ _ _ (st 99 (99 ^ 2) (by norm_num) (by norm_num)) ge
+  have constantCoeffEqAdd := p.boundIsLocalization k.exists_bounded_pderiv_unit k.jacobianDet_update_dual _ _ _ (st (99 ^ 2) (99 ^ 3) (by norm_num) (by norm_num))
     (re _ (by norm_num)) mulBoundInProof
-  have algebraMapInProof_10 := p.liftCondition_197 k.langInProof_2 _ _ _ (st (99 ^ 3) (99 ^ 4) (by norm_num) (by norm_num)) (re _ (by norm_num)) constantCoeffEqAdd
-  have la := fun j hj => p.langInProof_13 k.maximalIdealEqLog _ _ _ (st (99 ^ 2 * c) j (by omega) hj) natDegreeEqQ
+  have algebraMapInProof_10 := p.liftCondition_197 k.jacobianDet_update_dual _ _ _ (st (99 ^ 3) (99 ^ 4) (by norm_num) (by norm_num)) (re _ (by norm_num)) constantCoeffEqAdd
+  have la := fun j hj => p.lift_place_matrixDet k.maximalIdealEqLog _ _ _ (st (99 ^ 2 * c) j (by omega) hj) natDegreeEqQ
   have psImpl := fun j hj => p.liftCondition_195 k.maximalIdealEqLog _ _ _ (st 1 j one_pos hj)
   have toPArithmeticAction := p.liftCondition_202 _ _ _ (st (99 ^ 4) (99 ^ 6 * c) (by norm_num) (by omega)) algebraMapInProof_10
   have aevalMemSubmodule := p.liftCondition_193 k.maximalIdealEqLog _ _ _ (st (99 ^ 6 * c) (99 ^ 7 * c) (by omega) (by omega)) (la _ (by omega)) toPArithmeticAction
   have fa := p.liftCondition_210 k.maximalIdealEqLog _ _ _ (st (99 ^ 7 * c) (99 ^ 8 * c) (by omega) (by omega)) (psImpl _ (by omega))
     (la _ (by omega)) aevalMemSubmodule
-  have hg := p.langInProof_19 k.maximalIdealEqLog k.count _ _ _ (st (99 ^ 8 * c) (99 ^ 9 * c) (by omega) (by omega))
+  have hg := p.lift_errPair k.maximalIdealEqLog k.count _ _ _ (st (99 ^ 8 * c) (99 ^ 9 * c) (by omega) (by omega))
     (psImpl _ (by omega)) fa
   exact ⟨_, powDvdIdeal _ (by omega), psImpl _ (by omega), hg, p.hgInProof _ _ _ (st 1 _ one_pos (by omega)), bound⟩
 
 theorem computableCurves (k : DomIntegralIdentityFinFaceData) (p : BirationalData)
     (h : NumberFieldGermCondition_3 (fun n β d => towerInProof (n + d) β) fun n β d L => L + towerInProof (n + d) β) :
     TowerCondition_2 ∧ TowerCondition_3 ∧ TowerCondition_4 := by
-  have good := p.langInProof_18 k.reg k.regular k.transfer p.hcardToFinset p.langInProof_16 _ _ h
+  have good := p.exceptional_or_exists_point_explicit k.reg k.regular k.transfer p.hcardToFinset p.exists_point_of_specialises _ _ h
   beta_reduce at good
-  obtain ⟨h₁, h₂, h₃⟩ := p.rootSharpMordellConjecture_11 (p.sizeHeight k.arithmeticInProof)
+  obtain ⟨h₁, h₂, h₃⟩ := p.towerBounds_of_explicitBounds (p.sizeHeight k.arithmeticInProof)
   have lang := h₂ (p.hgHgg k.sizes _ _ _ _ (coreSize k p) (fun _ _ _ hL => add_nonneg hL (Nat.cast_nonneg _)) good)
   refine ⟨h₁ (p.hqAeval k.sizes _ _ _ _ (coreSize k p) (fun _ _ _ hL => add_nonneg hL (Nat.cast_nonneg _)) good), lang, ?_⟩
   unfold TowerCondition_3 DivisorialModels.RegularPairCondition at lang
@@ -135,7 +135,7 @@ theorem computableCurves (k : DomIntegralIdentityFinFaceData) (p : BirationalDat
 theorem goodReg (k : DomIntegralIdentityFinFaceData) (p : BirationalData) (E : ℕ → ℕ → ℕ) (hE : ∀ g, E (g + 1) (sizeDepth_2 g) = towerFactorial g)
     (h : NumberFieldGermCondition_3 (fun n β _ => E n β) fun n β d L => E n β * (d * (1 + Real.log d) ^ E n β + L) + d) :
     AbcStatementPairCondition_2 ∧ TowerLogCondition ∧ TowerLogCondition_3 := by
-  have good := p.langInProof_18 k.reg k.regular k.transfer p.hcardToFinset p.langInProof_16 _ _ h
+  have good := p.exceptional_or_exists_point_explicit k.reg k.regular k.transfer p.hcardToFinset p.exists_point_of_specialises _ _ h
   simp only [hE] at good
   have nonneg : ∀ (g d : ℕ) (L : ℝ), 0 ≤ L → 0 ≤ towerFactorial g * (d * (1 + Real.log d) ^ towerFactorial g + L) + d :=
     fun g d L hL => by

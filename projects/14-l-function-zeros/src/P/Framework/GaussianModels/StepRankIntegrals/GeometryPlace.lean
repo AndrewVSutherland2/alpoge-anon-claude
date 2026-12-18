@@ -2,7 +2,7 @@ module
 public import P.Framework.GaussianModelRealization.GaussianModels.GaussianGeometry
 public import P.Framework.GaussianModels.StepRankIntegrals.LocalResolutionDataNeZero
 public import P.Framework.GaussianModels.StepRankIntegrals.DepSubalgebraEndDegreeDepData
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 import P.Framework.GaussianModels.StepRankIntegrals.GrpOverStep
 
 @[expose] public section

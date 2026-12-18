@@ -24,7 +24,7 @@ theorem addEqW {f : ℂ → ℂ} {q : ℚ} (h : TendstoComapCondition f q) (n : 
   have := valueNeZero (q * n)
   rw [Function.comp, H u hu, mul_add, addEqMul, addEqMul]; field_simp
 
-theorem inlInrAbel (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) : SubringPrimeCondition_2 := by
+theorem inlInrAbel (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) : SubringPrimeCondition_2 := by
   rintro g M ⟨expInProof_148, ⟨𝒯, ⟨hM, -⟩, -⟩, -⟩ c₀ τ z R e l s₀ N s hl lamInProof_80 - - hR inlInr hspImpl hτ hz hN ha
   obtain ⟨N₀, hR0Impl⟩ : ∃ N₀, R.1 = 1 + N₀ := ⟨R.1 - 1, by abel⟩
   have hχ := aevalIdentityIdentity_15 l1 (N := 2) (Or.inl hR)
@@ -45,7 +45,7 @@ theorem inlInrAbel (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) 
       congr 4; push_cast; ring
   obtain ⟨j, hj⟩ := addEqW hz e (a := 0) fun u hu => by rw [oneIdentity, one_mul, (hτ u hu).2.2.2]
   obtain ⟨M', rfl⟩ : ∃ M', M = 4 * M' := (Dvd.dvd.trans ⟨4, rfl⟩ expInProof_148 : 4 ∣ M)
-  have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
+  have argumentInProof_405 : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
   have hM0Impl : (M' : ℂ) ≠ 0 := by exact_mod_cast (by omega : M' ≠ 0)
   have := Fact.mk hl
   have nz : ∀ n : ℕ, 0 < n → n < l → (n : ZMod l) ≠ 0 := fun n a b h =>

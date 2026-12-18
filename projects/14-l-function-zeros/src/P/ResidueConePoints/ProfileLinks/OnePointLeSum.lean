@@ -41,18 +41,18 @@ theorem measurableCondition_67 {n : ℕ} {f : ℕ → ℝ → ℝ≥0} (hf : Zer
 
 omit [Fact p.Prime] [W.IsDense] in
 theorem hmonoHm {n r : ℕ} {ω c : ℕ → ℝ → ℝ≥0} (hω : ZeroFreeHalfPlane.MeasurableCondition n ω) (hc : ZeroFreeHalfPlane.MeasurableCondition n c) :
-    MeasurableConditionCondition n (artinLSeries_21 r ω c) := by
+    MeasurableConditionCondition n (affineProfileNsmul r ω c) := by
   intro i
   obtain ⟨hm, ⟨B, hB⟩, hmono, hz⟩ := hω
   obtain ⟨hm', ⟨B', hB'⟩, hSubmoduleIdentity_8, hz'⟩ := hc
   refine ⟨fun m => ((hm m).const_smul _).add (hm' m), ⟨((r - (i : ℕ) : ℕ) : ℝ≥0) * B + B', fun m μ => ?_⟩,
     fun m μ => ?_, fun m hHmIdentity => ?_⟩
-  · simp only [artinLSeries_21, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply]
+  · simp only [affineProfileNsmul, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply]
     exact add_le_add (mul_le_mul_of_nonneg_left (hB m μ) (by positivity)) (hB' m μ)
-  · simp only [artinLSeries_21, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply]
+  · simp only [affineProfileNsmul, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply]
     exact add_le_add (mul_le_mul_of_nonneg_left (hmono m μ) (by positivity)) (hSubmoduleIdentity_8 m μ)
   · funext μ
-    simp [artinLSeries_21, hz m hHmIdentity, hz' m hHmIdentity]
+    simp [affineProfileNsmul, hz m hHmIdentity, hz' m hHmIdentity]
 
 open Classical in
 theorem onePointLeSum (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlane.IooCondition) {n r : ℕ} (hn : 1 ≤ n) (hp : 3 < p) (hrp : r < p)
@@ -88,10 +88,10 @@ theorem onePointLeSum (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlane
     · simp only [ℓ, if_neg hvImpl]
       exact hValueNonneg_25 v
   have hIhn : ∀ β, IsUniformLocal (fun ω => Z ω β) := ((iffCardSubmoduleIndep (E := fun β ω => Z ω β)).mp hZImpl).1
-  have hNatCastApply : ∀ β, a • K β = artinLSeries_21 r (a • b β) (a • c β) := by
+  have hNatCastApply : ∀ β, a • K β = affineProfileNsmul r (a • b β) (a • c β) := by
     intro β
     funext i j μ
-    simp only [Pi.smul_apply, artinLSeries_21, Pi.add_apply, smul_eq_mul, nsmul_eq_mul, Pi.mul_apply,
+    simp only [Pi.smul_apply, affineProfileNsmul, Pi.add_apply, smul_eq_mul, nsmul_eq_mul, Pi.mul_apply,
       Pi.natCast_apply, hK]
     ring
   have hAevalGt_2 : ∀ β, MeasurableConditionCondition n (a • K β) := fun β => by
@@ -124,13 +124,13 @@ theorem onePointLeSum (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlane
       have hy : ∀ v ∈ N, IsFixedByStabilizer (fun ω (t : {x // x ∈ l}) => Z ω t.1) (lab l v) :=
         fun v _ => hfix l _ (fun β' hβ' ω ω' h => congrFun h ⟨β', hβ'⟩) v
       have hcongrImpl : fibZMod p N (lab (β :: l)) (OnePoint.some (s : ZMod p)) =
-          fibZMod p N (fun v => coneRev S n (artinLSeries_21 r (a • b β) (a • c β)) (fun ω => Z ω β) (ℓ v) ⊞₂ lab l v)
+          fibZMod p N (fun v => coneRev S n (affineProfileNsmul r (a • b β) (a • c β)) (fun ω => Z ω β) (ℓ v) ⊞₂ lab l v)
             (OnePoint.some (s : ZMod p)) := by
         apply OnePointMeasurableRealToNNRealTheory.memMapInvFunEq
         intro v hvImpl
         simp only [ℓ, if_pos hvImpl]
         show coneAevalIdentity S n (a • K β) (fun ω => Z ω β) (ν v) ⊞₂ lab l v =
-          coneAevalIdentity S n (artinLSeries_21 r (a • b β) (a • c β)) (fun ω => Z ω β) (ν v) ⊞₂ lab l v
+          coneAevalIdentity S n (affineProfileNsmul r (a • b β) (a • c β)) (fun ω => Z ω β) (ν v) ⊞₂ lab l v
         rw [hNatCastApply β]
       have h3 := coneRevLeRange S hW hn (hIhn β) hind N (fun _ => a • b β) (fun _ => a • c β)
         (fun _ => measurableCondition_67 (hb β) a) (fun _ => measurableCondition_67 (hc β) a) ℓ hℓ hy

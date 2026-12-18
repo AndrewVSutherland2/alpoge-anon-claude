@@ -108,10 +108,10 @@ theorem piFinsetIccImage {M κ δ : ℕ} (D : IsSymmSubCondition M κ δ) (k G :
   have hk : M + 1 ≤ k := by have := ok.le; have := D.two; omega
   have hR : k + u ≤ EffectiveElimination.T 0 (k + u) := EffectiveElimination.xBound_2 0 (k + u)
   have hT : 4 ^ ((2 * u + 1) * (M + 1)) ≤ EffectiveElimination.T 6 (k + u) := by
-    refine EffectiveElimination.cMFieldProperties 4 0 ?_
-    refine EffectiveElimination.Le.pow EffectiveElimination.Le.ackBound ?_
+    refine EffectiveElimination.le_T_of_tower_bound 4 0 ?_
+    refine EffectiveElimination.Le.pow EffectiveElimination.Le.of_le_65536 ?_
     refine EffectiveElimination.Le.lamInProof_2 (b := (4 * EffectiveElimination.T 0 (k + u)) * EffectiveElimination.T 0 (k + u)) ?_
-      ((EffectiveElimination.Le.mul EffectiveElimination.Le.ackBound (EffectiveElimination.Le.subInProof_2 le_rfl)).mul (EffectiveElimination.Le.mono (k := 1) (EffectiveElimination.Le.subInProof_2 (j := 0) le_rfl) (by norm_num)))
+      ((EffectiveElimination.Le.mul EffectiveElimination.Le.of_le_65536 (EffectiveElimination.Le.subInProof_2 le_rfl)).mul (EffectiveElimination.Le.mono (k := 1) (EffectiveElimination.Le.subInProof_2 (j := 0) le_rfl) (by norm_num)))
     exact Nat.mul_le_mul (by omega) (by omega)
   have hcard : S.card ≤ G := by
     calc S.card ≤ (iccImage_3 u).card ^ (M + 1) := by
@@ -132,7 +132,7 @@ theorem piFinsetIccImage {M κ δ : ℕ} (D : IsSymmSubCondition M κ δ) (k G :
   have hr0 : r i0 = 1 := by simp [maxInProof_116, hMvPolynomialIdentity_9]
   have hgr : logHeight r ≤ u := by
     rw [maxInProof_116, logHeight_smul_eq_logHeight q (inv_ne_zero hMvPolynomialIdentity_9), ← affineHeightEqLogHeight_4, ← hxq]
-    simpa [Matrix.one_mulVec] using hl x (D.normLeSingle (le_trans (le_trans (by norm_num) (EffectiveElimination.containsSpecialLinear _ _)) hu) hxP)
+    simpa [Matrix.one_mulVec] using hl x (D.normLeSingle (le_trans (le_trans (by norm_num) (EffectiveElimination.isLarge_T _ _)) hu) hxP)
   have hrR : ∀ j, r j ∈ iccImage_3 u := fun j => rMemIccImage u (r j) (by
     rw [logHeight₁_eq_logHeight]
     have e : ![r j, 1] = r ∘ ![j, i0] := by funext i; fin_cases i <;> simp [hr0]

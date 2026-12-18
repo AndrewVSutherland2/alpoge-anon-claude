@@ -57,22 +57,22 @@ private theorem addBound_689 {q e m N J s : ℝ} (hN : 0 < N) (hNLeJ : N ≤ J) 
 
 private def sqrtBound (G : ℕ → ℕ) (g i : ℕ) : ℕ := (G^[3])^[i] g
 
-private theorem monotoneSqrtBound {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : Monotone (sqrtBound G g) :=
+private theorem monotoneSqrtBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : Monotone (sqrtBound G g) :=
   monotone_nat_of_le_succ fun n => by
     simp only [sqrtBound, Function.iterate_succ_apply']
-    exact hG.bLePow 3 _
+    exact hG.le_iterate 3 _
 
-private theorem sqrtBoundLeJump {G : ℕ → ℕ} (hG : ValuationCondition G) {g i : ℕ} (d : ℕ) (hi : i ≤ g) :
+private theorem sqrtBoundLeJump {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g i : ℕ} (d : ℕ) (hi : i ≤ g) :
     G^[99] (sqrtBound G g i + d) ≤ jump G (g + d) := by
-  refine hG.powLeEffectiveForm (x := fun j => sqrtBound G g j + d) ?_ (hG.bLePow 99 (g + d)) fun j _ => ?_
-  · have := hG.addLeMax 97 (g + d)
+  refine hG.powLeEffectiveForm (x := fun j => sqrtBound G g j + d) ?_ (hG.le_iterate 99 (g + d)) fun j _ => ?_
+  · have := hG.add_le_iterate 97 (g + d)
     omega
   · simp only [sqrtBound, Function.iterate_succ_apply']
     have h₁ : G^[3] ((G^[3])^[j] g) ≤ G^[3] ((G^[3])^[j] g + d) :=
-      hG.powLeSize le_rfl (Nat.le_add_right _ _)
+      hG.iterate_mono le_rfl (Nat.le_add_right _ _)
     have h₂ : d ≤ G^[3] ((G^[3])^[j] g + d) :=
-      (Nat.le_add_left _ _).trans (hG.bLePow 3 _)
-    exact hG.up (j := 99) (hG.add_memInProof h₁ h₂) (by norm_num)
+      (Nat.le_add_left _ _).trans (hG.le_iterate 3 _)
+    exact hG.up (j := 99) (hG.add_le_iterate_succ h₁ h₂) (by norm_num)
 
 theorem liftCondition_55 : LiftCondition_58 := by
   intro G G' hJImpl arithmeticEffectiveForm_62 hAddIdentity_69 X g g' J τ _ ω S c hX hT hτ hω hS hA hgg' iffInProof_2 hc
@@ -81,7 +81,7 @@ theorem liftCondition_55 : LiftCondition_58 := by
   obtain ⟨d, rfl⟩ : ∃ d, g' = g + d := ⟨g' - g, by omega⟩
   have hJ0Impl : (0 : ℝ) ≤ J := (Nat.cast_nonneg _).trans iffInProof_2.1
   have hq : ((g + d : ℕ) : ℝ) + 1 ≤ G' (g + d) := by
-    have := (hG.valuationStrictBound_2 (g + d)).trans_le ((hG.xLeJump _).trans (hJ' _))
+    have := (hG.lt_apply (g + d)).trans_le ((hG.xLeJump _).trans (hJ' _))
     exact_mod_cast this
   have hN : (0 : ℝ) < G' (g + d) := lt_of_lt_of_le (by positivity) hq
   have finsuppSingle_53 : ∀ k, ((g + d : ℕ) + 1 : ℝ) * ht (c k) ≤ J := fun k =>
@@ -108,27 +108,27 @@ theorem liftCondition_55 : LiftCondition_58 := by
   have hnext : sqrtBound G g (i + 1) = G (G (G s)) := by
     simp only [sqrtBound, hs_defImpl, Function.iterate_succ_apply']
     rfl
-  have h3 : G (G (G s)) ≤ G^[3] b := hG.powLeSize (i := 3) le_rfl hsbImpl
-  have hG1Impl : G s ≤ G' g := (hG.powLeSize (i := 1) (j := 99) (by norm_num) le_rfl).trans hsg
-  have hG2Impl : G (G s) ≤ G' g := (hG.powLeSize (i := 2) (j := 99) (by norm_num) le_rfl).trans hsg
-  have hG3 : G (G (G s)) ≤ G' g := (hG.powLeSize (i := 3) (j := 99) (by norm_num) le_rfl).trans hsg
-  have hDerivativeIdentity_2 : g ≤ G s := hgs.trans (hG.valuationStrictBound_2 s).le
+  have h3 : G (G (G s)) ≤ G^[3] b := hG.iterate_mono (i := 3) le_rfl hsbImpl
+  have hG1Impl : G s ≤ G' g := (hG.iterate_mono (i := 1) (j := 99) (by norm_num) le_rfl).trans hsg
+  have hG2Impl : G (G s) ≤ G' g := (hG.iterate_mono (i := 2) (j := 99) (by norm_num) le_rfl).trans hsg
+  have hG3 : G (G (G s)) ≤ G' g := (hG.iterate_mono (i := 3) (j := 99) (by norm_num) le_rfl).trans hsg
+  have hDerivativeIdentity_2 : g ≤ G s := hgs.trans (hG.lt_apply s).le
   have infinitePlaceInProof_41 : G (G s + (g + d)) ≤ G' (g + d) := by
-    have h₁ : G s ≤ G^[1] b := hG.powLeSize (i := 1) (j := 1) le_rfl hsbImpl
-    have h₂ : g + d ≤ G^[1] b := hgb.trans (hG.bLePow 1 b)
-    exact (hG.up (hG.powBoundInProof_4 (hG.add_memInProof h₁ h₂)) (by norm_num : 3 ≤ 99)).trans hbg
+    have h₁ : G s ≤ G^[1] b := hG.iterate_mono (i := 1) (j := 1) le_rfl hsbImpl
+    have h₂ : g + d ≤ G^[1] b := hgb.trans (hG.le_iterate 1 b)
+    exact (hG.up (hG.powBoundInProof_4 (hG.add_le_iterate_succ h₁ h₂)) (by norm_num : 3 ≤ 99)).trans hbg
   have cardExpIdentity : card S₁.γ ≤ s := hS₁.1
   have hprodImpl : ((g + d : ℕ) + 1) * G (G (G s)) * (card S₁.γ + 1) ≤ G' (g + d) := by
-    have hb1 : b + 1 ≤ G^[1] b := hG.valuationStrictBound_2 b
+    have hb1 : b + 1 ≤ G^[1] b := hG.lt_apply b
     have h₁ : (g + d) + 1 ≤ G^[3] b := hG.up (le_trans (by omega) hb1) (by norm_num)
     have h₂ : card S₁.γ + 1 ≤ G^[3] b := hG.up (le_trans (by omega) hb1) (by norm_num)
-    have h₄ : ((g + d) + 1) * G (G (G s)) ≤ G^[4] b := hG.mulLeMax h₁ h3
+    have h₄ : ((g + d) + 1) * G (G (G s)) ≤ G^[4] b := hG.mul_le_iterate_succ h₁ h3
     have h₅ : card S₁.γ + 1 ≤ G^[4] b := hG.up h₂ (by norm_num)
-    exact (hG.up (hG.mulLeMax h₄ h₅) (by norm_num : 5 ≤ 99)).trans hbg
+    exact (hG.up (hG.mul_le_iterate_succ h₄ h₅) (by norm_num : 5 ≤ 99)).trans hbg
   have hXs : X.s + card τ ≤ G (G s) := by
     have h₁ : X.s ≤ s := (le_trans (by omega) hX.card_le).trans hgs
-    have h₂ : X.s + card τ ≤ G^[1] s := hG.add_memInProof (i := 0) h₁ (hτ.trans hgs)
-    exact h₂.trans (hG.valuationStrictBound_2 _).le
+    have h₂ : X.s + card τ ≤ G^[1] s := hG.add_le_iterate_succ (i := 0) h₁ (hτ.trans hgs)
+    exact h₂.trans (hG.lt_apply _).le
   obtain ⟨X', ε, hadj, hX', hAevalEqAlgebraMap_3, hLogIdentity_43, hswapInProof⟩ :=
     arithmeticEffectiveForm_62 X s τ ω S₁ c₁ (hXSized hgs hX) (hτ.trans hgs) hS₁ hA₁
   by_cases algebraMapInProof_156 : X'.SystemLeadCondition_3 (G (G s)) (J / ((G s + (g + d) : ℕ) + 1))
@@ -144,7 +144,7 @@ theorem liftCondition_55 : LiftCondition_58 := by
       · obtain ⟨k₀, hk₀⟩ := hc₁ k
         rw [hk, hk₀]
         exact (mul_le_mul_of_nonneg_right hr (heightNonneg _)).trans   (hc k₀)
-  have hnx := hAddIdentity_69 X (G (G s)) τ ω S₁ c₁ hXs (boundedDegree_132 (hG.bLePow 2 s) hS₁) hA₁
+  have hnx := hAddIdentity_69 X (G (G s)) τ ω S₁ c₁ hXs (boundedDegree_132 (hG.le_iterate 2 s) hS₁) hA₁
   have hsize' : ∀ S' : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ), S'.CardNatAbsCondition (G (G (G s))) → S'.CardNatAbsCondition (G' g) := fun S' h =>
     boundedDegree_132 hG3 h
   rcases hswapInProof _ _ algebraMapInProof_156 with hE | hR

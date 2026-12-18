@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace PureShimura.PadicEtaleCharts
 theorem weierstrassPIdentity (elimBound : PadicFrobenius.SubringCountableCondition) : SubmoduleCondition_11 := fun s => by
   obtain ⟨c, -, hc⟩ := PadicFrobenius.FrobeniusMatrices.algebIdentity s.hH.1
-  refine (sourceInProof_2.isDedekindDomainNeIsIntegral elimBound s c).imp fun _ h => ⟨h.1, fun p e a b O _ j φ N Z u G' Γ ⟨P, M, L, _⟩ z hu isUnitComap hs q => ?_⟩
+  refine (sourceInProof_2.exists_bound_localData_good elimBound s c).imp fun _ h => ⟨h.1, fun p e a b O _ j φ N Z u G' Γ ⟨P, M, L, _⟩ z hu isUnitComap hs q => ?_⟩
   obtain ⟨c1, hp, -, -, -, hμ, co, -⟩ := h.2 p e a b
   subst a
   obtain ⟨Γ₀, w, k, up, e1, k1Impl, e2⟩ := sourceInProof_2.polynomialIdentity ((hc p _ hp c1 hμ).2 O _ P.2 (Ideal.mem_span_singleton_self _)) P z hu hs q

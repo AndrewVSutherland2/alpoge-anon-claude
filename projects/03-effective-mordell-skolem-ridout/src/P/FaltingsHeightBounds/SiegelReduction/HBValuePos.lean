@@ -32,7 +32,7 @@ theorem hBValuePos : MaxConditionMaxCondition := by
   have h2 : 2 * max (B g) 1 ∣ M :=
     ((dvd_mul_left (2 * max (B g) 1) (L g)).trans (dvd_mul_right _ _)).trans hdvd
   have h4 : 4 * max (B' g) 1 ∣ M := (dvd_mul_left _ _).trans hdvd
-  exact hI (matrixSiegel_5 sumBoundCard) argumentInProof_34
+  exact hI (isPrime_vanishingIdeal_universalThetaCone_of_contDiff sumBoundCard) argumentInProof_34
     sumBoundCard_2 sumBoundCard isPrimeGinj
     hliftZeroLocus
     (hconnReplace evalMvPolynomial_2 hdiffHbound)

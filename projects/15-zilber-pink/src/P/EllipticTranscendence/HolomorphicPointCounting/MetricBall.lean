@@ -137,12 +137,12 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
       (fun α hP => hBallMembership_12 a α hP (isOpenMemTarget u) valuationAlgebraMap_5)
       (fun α hP => hzeroImpl a α hP u (hsub3 (hBallEqBallSubsetBall_4 hu))) hdom, ?_⟩
     obtain ⟨α, hP⟩ := sigInProof_9 a
-    obtain ⟨-, -, analyticAtInProof, hAlgebraMapNeZero, hne0, -⟩ := hBallMembership_12 a α hP (isOpenMemTarget u) valuationAlgebraMap_5
+    obtain ⟨-, -, analyticAtInProof, argumentInProof_405, hne0, -⟩ := hBallMembership_12 a α hP (isOpenMemTarget u) valuationAlgebraMap_5
     have hT0Impl : 0 < ‖sigInProof_2 (c a) (P a) analyticAtInProof (isOpenMemTarget u)‖ := by
       refine norm_pos_iff.2 fun h => hne0 ?_
       rw [← sigIdentity_6 (c a) (P a) analyticAtInProof (isOpenMemTarget u) α hP, h]
       rfl
-    by_cases hlk : (⟨analyticAtInProof, Nat.lt_succ_of_le hAlgebraMapNeZero⟩ : Fin (μ + 1)) = kf u a
+    by_cases hlk : (⟨analyticAtInProof, Nat.lt_succ_of_le argumentInProof_405⟩ : Fin (μ + 1)) = kf u a
     · rw [← hlk]
       exact hT0Impl
     · have h2 := hdom _ hlk

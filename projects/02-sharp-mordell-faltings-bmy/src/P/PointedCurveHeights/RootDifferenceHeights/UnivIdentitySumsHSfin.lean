@@ -31,11 +31,11 @@ open CoversAndRothBounds
 
 namespace univIdentitySumsHSfin
 
-theorem bStrictBound_2 {G : ℕ → ℕ} (hG : V.EffectiveForm.ValuationCondition G) (b : ℕ) : b < G b :=
+theorem bStrictBound_2 {G : ℕ → ℕ} (hG : V.EffectiveForm.IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le (lt_of_lt_of_le (Nat.lt_add_of_pos_right two_pos)
     (Nat.le_self_pow (by omega) _)) (hG.2 b)
 
-theorem monotoneGtPow {G : ℕ → ℕ} (hG : V.EffectiveForm.ValuationCondition G) (b : ℕ) : Monotone fun n => G^[n] b := by
+theorem monotoneGtPow {G : ℕ → ℕ} (hG : V.EffectiveForm.IsGrowthFunction G) (b : ℕ) : Monotone fun n => G^[n] b := by
   refine monotone_nat_of_le_succ fun n => ?_
   rw [Function.iterate_succ_apply']
   exact (bStrictBound_2 hG _).le
@@ -51,7 +51,7 @@ theorem logBound_5 {G G' : ℕ → ℕ} (hL : V.EffectiveForm.Lift G G') {g d : 
     (hSubMemPow : ε ≤ 1) :
     (1 + ε) * g * Real.log ((d : ℝ) ^ d) + |((G (G g) : ℕ) : ℝ)| ≤ G' g := by
   have hG := hL.1
-  have differentiableOnEqExp : Real.log ((d : ℝ) ^ d) ≤ (d : ℝ) ^ d := Real.log_le_self (by positivity)
+  have argumentInProof_397 : Real.log ((d : ℝ) ^ d) ≤ (d : ℝ) ^ d := Real.log_le_self (by positivity)
   have hn : 2 * g * d ^ d ≤ G (G g) :=
     le_trans (cardBound_9 hd) (le_trans (hG.2 g) (bStrictBound_2 hG _).le)
   have hn' : ((2 * g * d ^ d : ℕ) : ℝ) ≤ (G (G g) : ℝ) := by exact_mod_cast hn
@@ -68,15 +68,15 @@ theorem logBound_5 {G G' : ℕ → ℕ} (hL : V.EffectiveForm.Lift G G') {g d : 
   push_cast at h4Impl
   rw [abs_of_nonneg (by positivity)]
   have e1 : (1 + ε) * g * Real.log ((d : ℝ) ^ d) ≤ 2 * g * (d : ℝ) ^ d := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log ((d : ℝ) ^ d) := by
+    have argumentInProof_405 : 0 ≤ Real.log ((d : ℝ) ^ d) := by
       rcases Nat.eq_zero_or_pos d with rfl | hd0Impl
       · simp
       · exact Real.log_nonneg (one_le_pow₀ (by exact_mod_cast hd0Impl))
     have hg0 : (0 : ℝ) ≤ g := by positivity
     calc (1 + ε) * g * Real.log ((d : ℝ) ^ d) ≤ 2 * g * Real.log ((d : ℝ) ^ d) := by
-          apply mul_le_mul_of_nonneg_right _ hAlgebraMapNeZero
+          apply mul_le_mul_of_nonneg_right _ argumentInProof_405
           nlinarith
-      _ ≤ 2 * g * (d : ℝ) ^ d := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+      _ ≤ 2 * g * (d : ℝ) ^ d := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   linarith
 
 theorem logNonneg_69 {F : Type} [Field F] [NumberField F] (S : Set (FinitePlace F)) :

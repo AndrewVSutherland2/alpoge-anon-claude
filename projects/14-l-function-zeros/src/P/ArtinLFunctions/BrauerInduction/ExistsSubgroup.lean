@@ -25,7 +25,7 @@ end IffCardIsCyclicZpowersTheory
 
 theorem existsSubgroup_6 {G : Type*} [Group G] [Fintype G] (x : G) (p : ℕ)
     (hp : p.Prime) :
-    ∃ (H : Subgroup G) (m : ℕ), SubgroupPrimeCondition_2 H ∧ artinLSeries_3 H 1 x = m ∧ ¬ p ∣ m := by
+    ∃ (H : Subgroup G) (m : ℕ), SubgroupPrimeCondition_2 H ∧ inducedLinearCharacter H 1 x = m ∧ ¬ p ∣ m := by
   have : Fact p.Prime := ⟨hp⟩
   obtain ⟨e, b, hab, hbpImpl⟩ : ∃ e b : ℕ, p ^ e * b = orderOf x ∧ b.Coprime p :=
     ⟨_, _, Nat.ordProj_mul_ordCompl_eq_self _ _,
@@ -180,9 +180,9 @@ theorem existsSubgroup_6 {G : Type*} [Group G] [Fintype G] (x : G) (p : ℕ)
           rw [Nat.card_congr (QuotientGroup.preimageMkEquivSubgroupProdSet H' F), Nat.card_prod]
       _ = Nat.card H * Nat.card F := by
           rw [hPInProof_3, Subgroup.card_map_of_injective N.subtype_injective]
-  have hind : artinLSeries_3 H 1 x = (Nat.card F : ℂ) := by
+  have hind : inducedLinearCharacter H 1 x = (Nat.card F : ℂ) := by
     have hH0 : (Nat.card H : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
-    simp only [artinLSeries_3, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite,
+    simp only [inducedLinearCharacter, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite,
       Finset.sum_boole]
     rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card, hcountImpl, Nat.cast_mul]
     field_simp

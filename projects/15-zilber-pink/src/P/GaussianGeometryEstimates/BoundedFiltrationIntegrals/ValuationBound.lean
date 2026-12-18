@@ -23,17 +23,17 @@ private theorem zetaIdentity_4 (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n))
   funext v; fin_cases v <;> rfl
 
 omit [NeZero p] in
-private theorem valuationBoundEqSzpiroCount (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)) : valuationBound_7 ζ E = ζ E (szpiroCount n ![2, 1]) := rfl
+private theorem valuationBoundEqTopLevelWeight (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)) : valuationBound_7 ζ E = ζ E (topLevelWeight n ![2, 1]) := rfl
 
 private theorem valuationBoundEqZeta (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
     valuationBound_7 ζ E = zeta ζ (E 0) ⊞₂ (zeta ζ (E 0) ⊞₂ zeta ζ (E 1)) := by
   have e : (![2, 1] : Fin 2 → ℝ≥0) = Pi.single 0 1 + 1 := by
     funext v; fin_cases v <;> norm_num
-  rw [valuationBoundEqSzpiroCount, e, szpiroCountIdentity, h.add _ _ _ hE, szpiroCountEqZeta h hE, zetaEqSzpiroCount h hE]
+  rw [valuationBoundEqTopLevelWeight, e, topLevelWeightIdentity, h.add _ _ _ hE, topLevelWeightEqZeta h hE, zetaEqTopLevelWeight h hE]
 
 private theorem valuationBoundEqMul_3 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
     RadialMetricAction.radius (valuationBound_7 ζ E) ^ 2 = 5 * (n * κ) := by
-  rw [← RadialMetricAction.matrixEqPow, valuationBoundEqSzpiroCount, matrixEqSum_12 h hE]
+  rw [← RadialMetricAction.matrixEqPow, valuationBoundEqTopLevelWeight, matrixEqSum_12 h hE]
   simp [Fin.sum_univ_two]
   norm_num
 
@@ -94,7 +94,7 @@ private theorem shiftGt {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} {q l�
 omit [Fact p.Prime] in
 private theorem logBound_8 {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} {q l₁ l₂ : ℕ} (hE : IsUniformLocal fun ω α => E α ω)
     (hi : Indep (fun ω α => E α ω) (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂))) :
-    ∃ g : subgroupEquiv, (∀ α, moveVar g (E α) = shift E q l₁ l₂ α) ∧
+    ∃ g : mixedRenamingGroup, (∀ α, moveVar g (E α) = shift E q l₁ l₂ α) ∧
       moveVar g (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) = ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂) := by
   obtain ⟨g, h₁, h₂⟩ := ResidueGeometry.locIdentity_5 hE hi fun z => Equiv.addRight ![(z.1 : ZMod (p ^ n)), z.2]
   exact ⟨g, fun α => funext fun ω => congrFun (congrFun h₁ ω) α, h₂⟩
@@ -103,10 +103,10 @@ private theorem matrixEqMul_44 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l)
     {q l₁ l₂ : ℕ} (hi : Indep (fun ω α => E α ω) (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂))) :
     RadialMetricAction.conePairing (zeta ζ (E 0)) (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) = 2 * (n * κ) := by
   have e := matrixIdentity_287 h hE hi (topBot_9 _) (lab_7 (3 / 2 * l) (locSigma q l₁ l₂))
-    (szpiroCount n (Pi.single 0 1)) (szpiroCount n ![2, 1])
-  rw [RadialMetricAction.boxEqTop, RadialMetricAction.matrixEqZero_2, add_zero, matrixEqSum_12 h hE, szpiroCountEqZeta h hE] at e
+    (topLevelWeight n (Pi.single 0 1)) (topLevelWeight n ![2, 1])
+  rw [RadialMetricAction.boxEqTop, RadialMetricAction.matrixEqZero_2, add_zero, matrixEqSum_12 h hE, topLevelWeightEqZeta h hE] at e
   rw [labSigmaEqLab_2,
-    valuationBoundEqSzpiroCount (ζ := ζ) E, e]
+    valuationBoundEqTopLevelWeight (ζ := ζ) E, e]
   simp [Fin.sum_univ_two]
 
 private theorem matrixLeMul_8 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω)
@@ -119,10 +119,10 @@ private theorem matrixLeMul_8 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) 
   have hLocIdentity_59 : ResidueGeometry.Loc (ResidueGeometry.pairVariables A Z) := hA.1.evalEqZero hAZ.2.1
   have specInProof := zetaInProof_3 h hA (ResidueGeometry.ExportDependsOnTheory.submoduleInjective A Z)
   have fL := lab_7 (W := W) c hLocIdentity_59
-  have both := matrixIdentity_287 h hE hi specInProof fL (szpiroCount n (Pi.single 0 1)) (szpiroCount n ![2, 1])
-  have one := matrixIdentity_287 h hE hi (topBot_9 _) fL (szpiroCount n (Pi.single 0 1)) (szpiroCount n ![2, 1])
-  rw [szpiroCountEqZeta h hE, ← valuationBoundEqSzpiroCount (ζ := ζ) E, matrixEqMul_31 h hA hAZ] at both
-  rw [szpiroCountEqZeta h hE, ← valuationBoundEqSzpiroCount (ζ := ζ) E, RadialMetricAction.boxEqTop, RadialMetricAction.matrixEqZero_2, add_zero] at one
+  have both := matrixIdentity_287 h hE hi specInProof fL (topLevelWeight n (Pi.single 0 1)) (topLevelWeight n ![2, 1])
+  have one := matrixIdentity_287 h hE hi (topBot_9 _) fL (topLevelWeight n (Pi.single 0 1)) (topLevelWeight n ![2, 1])
+  rw [topLevelWeightEqZeta h hE, ← valuationBoundEqTopLevelWeight (ζ := ζ) E, matrixEqMul_31 h hA hAZ] at both
+  rw [topLevelWeightEqZeta h hE, ← valuationBoundEqTopLevelWeight (ζ := ζ) E, RadialMetricAction.boxEqTop, RadialMetricAction.matrixEqZero_2, add_zero] at one
   have sup := RadialMetricAction.matrixBound (valuationBound_7 ζ E ⊞₂ lab W c (ResidueGeometry.pairVariables A Z)) (zeta ζ fun ω => A ω + E 0 ω) (zeta ζ (E 0))
   rw [mvPolynomialDvdAeval, RadialMetricAction.boxMidIdentityEq (zeta ζ A), RadialMetricAction.matrixIdentity _ (zeta ζ (E 0) ⊞₂ _), both,
     RadialMetricAction.matrixIdentity _ (zeta ζ (E 0)), one, RadialMetricAction.matrixIdentity] at sup
@@ -135,7 +135,7 @@ private theorem distLeLog_16 {q l₁ l₂ : ℕ} (hq : 2 ≤ q) (z : Fin 3 → W
       dist (lab W l (submoduleInProof_480 q l₁ l₂ v)) (lab W l (submoduleInProof_226 q l₁ l₂ v)) := fun v => by
     rw [filterEqLab]
     simpa using RadialMetricAction.distBound (z v) (lab W l (submoduleInProof_480 q l₁ l₂ v)) (z v) (lab W l (submoduleInProof_226 q l₁ l₂ v))
-  have hLocEqLocSigma : ResidueGeometry.Loc (fun ω => sigmaInProof q l₁ ω + sigmaInProof q l₂ ω) := (locSigma q l₁ l₂).rootSharpMordellConjecture (submoduleSigma 1)
+  have hLocEqLocSigma : ResidueGeometry.Loc (fun ω => sigmaInProof q l₁ ω + sigmaInProof q l₂ ω) := (locSigma q l₁ l₂).of_isDeterminedBy (submoduleSigma 1)
   have hLocIdentity_44 : ResidueGeometry.Loc fun ω => (sigmaInProof q l₁ ω + sigmaInProof q l₂ ω) % q := hLocEqLocSigma.comp (· % q)
   have pairInProof_27 : ResidueGeometry.H (ResidueGeometry.pairVariables (fun ω => sigmaInProof q l₁ ω + sigmaInProof q l₂ ω) fun ω => (sigmaInProof q l₁ ω + sigmaInProof q l₂ ω) % q) =
       ResidueGeometry.H (fun ω => sigmaInProof q l₁ ω + sigmaInProof q l₂ ω) :=
@@ -157,14 +157,14 @@ private theorem distLeLog_16 {q l₁ l₂ : ℕ} (hq : 2 ≤ q) (z : Fin 3 → W
   linarith [e1.trans mid]
 
 private theorem labIdentity_21 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω)
-    {q l₁ l₂ : ℕ} (hi : Indep (fun ω α => E α ω) (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂))) {g : subgroupEquiv}
+    {q l₁ l₂ : ℕ} (hi : Indep (fun ω α => E α ω) (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂))) {g : mixedRenamingGroup}
     (hg : ∀ α, moveVar g (E α) = shift E q l₁ l₂ α)
     (hW : moveVar g (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) = ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) (v : Fin 3) :
     g • (isHomogeneousDvdCastRingHom ζ E v ⊞₂ lab W l (submoduleInProof_480 q l₁ l₂ v)) = isHomogeneousDvdCastRingHom ζ E v ⊞₂ lab W l (submoduleInProof_480 q l₁ l₂ v) := by
   obtain ⟨hu, hf⟩ := addGt_121 hE v
   have aIdentity_50 : moveVar g (submoduleInProof_480 q l₁ l₂ v) = submoduleInProof_480 q l₁ l₂ v := funext fun ω =>
     submoduleSigma v _ _ (congrFun hW ω)
-  have hLocEqLocSigma := (locSigma q l₁ l₂).rootSharpMordellConjecture (submoduleSigma (q := q) (l₁ := l₁) (l₂ := l₂) v)
+  have hLocEqLocSigma := (locSigma q l₁ l₂).of_isDeterminedBy (submoduleSigma (q := q) (l₁ := l₁) (l₂ := l₂) v)
   have ind : Indep (![E 0, fun ω => E 0 ω + E 1 ω, E 1] v) (submoduleInProof_480 q l₁ l₂ v) := hi.mono hf (submoduleSigma v)
   have existsMatrixFull : moveVar g (![E 0, fun ω => E 0 ω + E 1 ω, E 1] v) =
       fun ω => ![E 0, fun ω => E 0 ω + E 1 ω, E 1] v ω + (submoduleInProof_480 q l₁ l₂ v ω : ZMod (p ^ n)) := by
@@ -204,9 +204,9 @@ private theorem distLeLog_9 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E
     funext v
     exact labIdentity_21 h hE hi hg hW v
   have hValuationBoundIdentity_6 : g • (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) = valuationBound_7 ζ (shift E q l₁ l₂) ⊞₂ labSigma W l q l₁ l₂ := by
-    rw [ResidueGeometry.isometrySmulLipschitzWithEq, valuationBoundEqSzpiroCount (ζ := ζ) E, h.zMod_5 E _ g hE,
+    rw [ResidueGeometry.isometrySmulLipschitzWithEq, valuationBoundEqTopLevelWeight (ζ := ζ) E, h.zMod_5 E _ g hE,
       show (fun α => moveVar g (E α)) = shift E q l₁ l₂ from funext hg,
-      ← valuationBoundEqSzpiroCount (ζ := ζ) (shift E q l₁ l₂), labSigmaEqLab_2,
+      ← valuationBoundEqTopLevelWeight (ζ := ζ) (shift E q l₁ l₂), labSigmaEqLab_2,
       labEqZIdentity W g _ (locSigma q l₁ l₂), hW]
   rw [← hValuationBoundIdentity_6]
   have triImpl := dist_triangle (g • (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂))
@@ -321,7 +321,7 @@ private theorem matrixLeBinEntropy (h : SubmoduleZModSmulOnePointData ζ κ κ�
     linarith
   have hFinrankEqBy_19 : 0 ≤ Real.log ((q * q : ℕ) : ℝ) :=
     Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (by positivity))
-  have artinLSeriesCutOutInWeight := rangeLeCard_3 (Z := ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) fun ω =>
+  have argumentInProof_134 := rangeLeCard_3 (Z := ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) fun ω =>
     ⟨NatCastModDivLtOfLtMulTheory.sigmaLtQ hq l₁ ω, NatCastModDivLtOfLtMulTheory.sigmaLtQ hq l₂ ω⟩
   have cardInProof_8 := rangeLeCard_3 (Z := ResidueGeometry.pairVariables Y (sigmaInProof q l₂)) fun ω => ⟨hYDvdQ ω, NatCastModDivLtOfLtMulTheory.sigmaLtQ hq l₂ ω⟩
   have swap : ResidueGeometry.H (ResidueGeometry.pairVariables (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) (ResidueGeometry.pairVariables Y (sigmaInProof q l₂))) =
@@ -330,7 +330,7 @@ private theorem matrixLeBinEntropy (h : SubmoduleZModSmulOnePointData ζ κ κ�
         simp only [ResidueGeometry.pairVariables] at e ⊢; rw [(Prod.mk.inj e).1, (Prod.mk.inj e).2])
       (ResidueGeometry.logIdentityCardBoundLe (hLocSigmaIdentity.evalEqZero locInProof_4) fun _ _ e => by
         simp only [ResidueGeometry.pairVariables] at e ⊢; rw [(Prod.mk.inj e).1, (Prod.mk.inj e).2])
-  have t₁ := (ResidueGeometry.subLeBinEntropy hLocSigmaIdentity locInProof_4 artinLSeriesCutOutInWeight).trans (binEntropyBound_9 (NatCastModDivLtOfLtMulTheory.valueNonneg_6 _) hSigmaIdentity_4 hε' hFinrankEqBy_19 lq)
+  have t₁ := (ResidueGeometry.subLeBinEntropy hLocSigmaIdentity locInProof_4 argumentInProof_134).trans (binEntropyBound_9 (NatCastModDivLtOfLtMulTheory.valueNonneg_6 _) hSigmaIdentity_4 hε' hFinrankEqBy_19 lq)
   have t₂ := (ResidueGeometry.subLeBinEntropy locInProof_4 hLocSigmaIdentity cardInProof_8).trans (binEntropyBound_9 (NatCastModDivLtOfLtMulTheory.valueNonneg_6 _) hSigmaIdentity_3 hε' hFinrankEqBy_19 lq)
   rw [← swap] at t₂
   have derivationSubmodule : dist (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂)
@@ -351,7 +351,7 @@ private theorem matrixLeBinEntropy (h : SubmoduleZModSmulOnePointData ζ κ κ�
     (valuationBound_7 ζ E ⊞₂ lab W (3 / 2 * l) (ResidueGeometry.pairVariables (fun ω => (Y ω : ZMod (p ^ n)))
       (ResidueGeometry.pairVariables (fun ω => Y ω / p ^ n) (sigmaInProof q l₂))))
   simp only [RadialMetricAction.matrixEqZero, RadialMetricAction.matrixEqZero_2, sub_zero, add_zero] at q₁ q₂
-  have casesZero : dist (zeta ζ fun ω => (Y ω : ZMod (p ^ n)) + E 0 ω) 0 = √(n * κ) := zetaEqMul_2 h hZModIdentity_28
+  have casesZero : dist (zeta ζ fun ω => (Y ω : ZMod (p ^ n)) + E 0 ω) 0 = √(n * κ) := radius_zeta_eq_sqrt h hZModIdentity_28
   rw [casesZero] at q₂
   have m₁ := mul_le_mul d₁ instProperSpaceMatrix (RadialMetricAction.valueNonneg _) (by positivity)
   have m₂ := mul_le_mul_of_nonneg_left derivationSubmodule (Real.sqrt_nonneg (n * κ))
@@ -383,7 +383,7 @@ theorem mulLeLog_6 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 
   have distBound_4 := RadialMetricAction.matrixLeDist_3 (zeta ζ (shift E q l₁ l₂ 0)) 0 (valuationBound_7 ζ (shift E q l₁ l₂) ⊞₂ labSigma W l q l₁ l₂)
     (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂)
   simp only [RadialMetricAction.matrixEqZero_2, sub_zero, add_zero] at distBound_4
-  have casesZero : dist (zeta ζ (shift E q l₁ l₂ 0)) 0 = √(n * κ) := zetaEqMul_2 h ((ResidueGeometry.iffCardSubmoduleIndep.1 hs).1 0)
+  have casesZero : dist (zeta ζ (shift E q l₁ l₂ 0)) 0 = √(n * κ) := radius_zeta_eq_sqrt h ((ResidueGeometry.iffCardSubmoduleIndep.1 hs).1 0)
   rw [casesZero] at distBound_4
   have m := mul_le_mul_of_nonneg_left four (Real.sqrt_nonneg (n * κ))
   linarith

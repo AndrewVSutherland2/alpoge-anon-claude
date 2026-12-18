@@ -37,10 +37,10 @@ private theorem xMemCastRingHom {F : Type} [Field F] [NumberField F] {x : F} {f 
     {c : ℚ} (hc : c ≠ 0) (hf : f.map (Int.castRingHom ℚ) = C c * minpoly ℚ x) :
     x ∈ (f.map (Int.castRingHom F)).roots := by
   have hminImpl : minpoly ℚ x ≠ 0 := minpoly.ne_zero (Algebra.IsIntegral.isIntegral x)
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact mul_ne_zero (C_ne_zero.mpr hc) hminImpl (by simpa using hf.symm)
-  rw [mem_roots ((Polynomial.map_ne_zero_iff Int.cast_injective).mpr rEqZero), IsRoot,
+  rw [mem_roots ((Polynomial.map_ne_zero_iff Int.cast_injective).mpr argumentInProof_438), IsRoot,
     ← algebraMap_int_eq, eval_map_algebraMap, ← aeval_map_algebraMap ℚ, algebraMap_int_eq, hf]
   simp
 
@@ -65,13 +65,13 @@ theorem univBiUnion : ModelConditionCondition_2 := by
       (natDegree_map_le.trans (mvPolynomialLeAdd_3 B v)))
   have hB : B ≤ G^[1] g := hG.powBoundInProof_4 (i := 0) le_rfl
   have h₂ : 2 ≤ G^[1] g := le_trans (Nat.le_add_left 2 g) (hG.addBound_4 g)
-  have hLe_136 : 2 * B ≤ G^[2] g := hG.mulLeMax h₂ hB
+  have hLe_136 : 2 * B ≤ G^[2] g := hG.mul_le_iterate_succ h₂ hB
   have h₁ : 1 ≤ G^[2] g := hG.up (i := 1) (by omega) (by norm_num)
-  have hbase : 2 * B + 1 ≤ G^[3] g := hG.add_memInProof hLe_136 h₁
-  have hexpImpl : B + 1 ≤ G^[3] g := hG.add_memInProof (hG.up hB (by norm_num)) h₁
-  have hpowImpl : (2 * B + 1) ^ (B + 1) ≤ G^[4] g := hG.derivIdealSheafIterate_pow_le hbase hexpImpl
+  have hbase : 2 * B + 1 ≤ G^[3] g := hG.add_le_iterate_succ hLe_136 h₁
+  have hexpImpl : B + 1 ≤ G^[3] g := hG.add_le_iterate_succ (hG.up hB (by norm_num)) h₁
+  have hpowImpl : (2 * B + 1) ^ (B + 1) ≤ G^[4] g := hG.pow_le_iterate_succ hbase hexpImpl
   have hN : (2 * B + 1) ^ (B + 1) * B ≤ G' g :=
-    hL.le (hG.mulLeMax hpowImpl (hG.up hB (by norm_num))) (by norm_num)
+    hL.le (hG.mul_le_iterate_succ hpowImpl (hG.up hB (by norm_num))) (by norm_num)
   calc {x : F | ht x ≤ g}.encard ≤ (T : Set F).encard := Set.encard_le_encard hsub
     _ = T.card := Set.encard_coe_eq_coe_finsetCard T
     _ ≤ G' g := by exact_mod_cast hT.trans hN

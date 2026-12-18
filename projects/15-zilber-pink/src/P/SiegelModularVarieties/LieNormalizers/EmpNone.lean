@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.LieNormalizers.StatementEqProofType
+import P.SiegelModularVarieties.LieNormalizers.IsEquivComapOfComapEq
 set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.ThetaGaloisOrbits.subgroupInProof_6
@@ -85,7 +85,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
   obtain ⟨P, hP⟩ : ∃ P, 2 * a * (n * (m * (q + 6))) + 2 = P := ⟨_, rfl⟩
   simp only [hP] at top
   push_cast at top
-  have finsuppStrictBound : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
+  have argumentInProof_399 : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
   have w1Impl : (0 : ℝ) ≤ n * (P : ℝ) ^ c := by positivity
   have w2Impl : (0 : ℝ) ≤ M := Nat.cast_nonneg _
   have submoduleExpSym : (0 : ℝ) ≤ N₀ := Nat.cast_nonneg _
@@ -101,7 +101,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
   · obtain ⟨x, hx⟩ := (submoduleInProof_8.off T hy.1).2 none
     obtain ⟨γ, g1, g2⟩ := submoduleInProof_8.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
     exact ⟨.inr (g2 ▸ diag 𝔲 γ _ (baseVarInProof_2 l g1) (by linarith) T hy.1), .inl (emp ⟨γ, g1, T, yMemSubmoduleSubmodule _ hy.1, g2⟩)⟩
-  by_cases out : ∃ t, PostCarrier (M := M) 𝔲 (P ^ c) B T T' (.inl t)
+  by_cases out : ∃ t, ThetaCaseWitness (M := M) 𝔲 (P ^ c) B T T' (.inl t)
   · obtain ⟨t, o⟩ := out
     obtain ⟨nb, 𝔫, n1, -, n2Impl, toNNRealSubmodule, γ, g1, T₁, g2, continuousLinearMapInProof⟩ := postCarrier o (by linarith : (P : ℝ) ^ c ≤ A ^ (2 * e))
     refine ⟨.inr nb, or_iff_not_imp_left.2 fun h => ⟨𝔫, n1, toNNRealSubmodule, fun s => h (emp ?_), n2Impl⟩⟩
@@ -136,7 +136,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
     have z0 : u c₁ - u' c₁ ≠ 0 := sub_ne_zero.2 ne
     obtain ⟨ξ, yz, hOrd_3, hOrd_4, hOrd_9, hLogBound_4, hOrd_7, hOrd_5, -, hallImpl⟩ := hI k (u c₁ - u' c₁) ⟨_, hy.2.1⟩ (∏ x ∈ U, u x)⁻¹
       (∏ x ∈ U, u' x)⁻¹ u u' (fun x => (u x - u' x) / (u c₁ - u' c₁)) fun _ => 0
-    have hat : RelativeInequalityAt I c₀ T T' fun i => ξ i :=
+    have hat : EncodesThetaRatios I c₀ T T' fun i => ξ i :=
       ⟨hy.1, hy'.1, d, d', by simp only [hOrd_3], fun x => ⟨by simp only [hLogBound_4, euImpl], by simp only [hOrd_7, hHyIdentity]⟩⟩
     have his : Is I C P ξ (.inl (U, c₁)) := by
       refine ⟨tr, ?_, ?_, by rw [yz, hLogBound_4, hOrd_7], fun x => by rw [yz, hLogBound_4, hOrd_7, hOrd_5, mul_div_cancel₀ _ z0]⟩

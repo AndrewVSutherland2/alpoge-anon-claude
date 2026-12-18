@@ -30,7 +30,7 @@ private theorem sumEqNum {R S κ : Type} [CommRing R] [CommRing S] [Fintype κ] 
 
 
 variable {R A B : Type} [CommRing R] [CommRing A] [CommRing B] {ν : ProjectiveVarietiesCondition_2 R} {π : R →+* A} {ρ : R →+* B}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 theorem UnivSupCondition_2.sizeHcard (h : UnivSupCondition_2 ν (G^[i + 50] b) π ρ) {κ : Type} [Fintype κ] {N n m : ℕ}
@@ -38,7 +38,7 @@ theorem UnivSupCondition_2.sizeHcard (h : UnivSupCondition_2 ν (G^[i + 50] b) �
     {L : SubgroupZModOnePointZModPairAddData κ R} (hL : L.SizePolyCentreClassesData ν (G^[i] b)) (monicInProof_37 : L.G.Monic) (tableInProof_19 : CoeffNatDegreeCondition m L.π)
     {t : NumData κ N R} (ht : t.SizePolyCentreClassesData ν (G^[i] b)) (H : (t.toFunAdditive ρ).MonicEqnRangeNumData (L.toFunAdditive ρ) n m) :
     (t.toFunAdditive π).MonicEqnRangeNumData (L.toFunAdditive π) n m := by
-  have hnm : n * m ≤ G^[i + 1] b := hG.mulLeMax hn hm
+  have hnm : n * m ≤ G^[i + 1] b := hG.mul_le_iterate_succ hn hm
   have hcp : ν.starRingEndEqPadicAlgCl.size L.toAffinePoint_8 ≤ G^[i + 2] b := hL.sizeLePow_20 hG
   have hcard : (Finset.univ : Finset κ).card ≤ G^[i] b := hG.univLePow hκ
   refine ⟨fun c => ?_, fun c => ?_, fun γ => ?_⟩
@@ -49,12 +49,12 @@ theorem UnivSupCondition_2.sizeHcard (h : UnivSupCondition_2 ν (G^[i + 50] b) �
       have hj : j ≤ G^[i + 1] b := (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)).trans hnm
       have h1 : ν.finsuppEqAdd.size (C (((t.χ c).coeff j).comp L.toAffinePoint_8)) ≤ G^[i + 6] b :=
         ν.starRingEndEqPadicAlgCl.sizeLePow_2 hG (ν.sizeLePow_5 hG (hG.up (ν.starRingEndEqPadicAlgCl.aevalIdentityLeMax hG (ht.eqn c) j) (by omega)) hcp)
-      have h2 : ν.finsuppEqAdd.size (L.num c ^ j) ≤ G^[i + 2] b := ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hG.up (hL.num c) (by omega)) hj
+      have h2 : ν.finsuppEqAdd.size (L.num c ^ j) ≤ G^[i + 2] b := ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hG.up (hL.num c) (by omega)) hj
       have h3 : ν.finsuppEqAdd.size (C (L.D.comp L.toAffinePoint_8)) ≤ G^[i + 6] b :=
         ν.starRingEndEqPadicAlgCl.sizeLePow_2 hG (ν.sizeLePow_5 hG (hG.up hL.denom (by omega)) hcp)
       have hw : L.wt c * (n * m - j) ≤ G^[i + 6] b :=
-        hG.up (hG.mulLeMax (hG.up (hL.weight c) (by omega)) (hG.coordLeWithZero hnm)) (by omega)
-      have h4 := ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG h3 hw
+        hG.up (hG.mul_le_iterate_succ (hG.up (hL.weight c) (by omega)) (hG.coordLeWithZero hnm)) (by omega)
+      have h4 := ν.finsuppEqAdd.size_pow_le_iterate_succ hG h3 hw
       have h5 := ν.finsuppEqAdd.mulLeMax hG (i := i + 7) (hG.up h1 (by omega)) (hG.up h2 (by omega))
       exact ν.finsuppEqAdd.mulLeMax hG (i := i + 8) (hG.up h5 (by omega)) (hG.up h4 (by omega))
     have hd := H.eqn c
@@ -67,12 +67,12 @@ theorem UnivSupCondition_2.sizeHcard (h : UnivSupCondition_2 ν (G^[i + 50] b) �
     refine (h.transitionMapImpl hG (i := i + 34) (by omega)).powerSeriesEqRange hG (i := i + 32) ?_ ?_ (by rw [h1, h2]; exact H.trace γ)
     · have he : ∑ c, L.wt c * (γ c : ℕ) ≤ G^[i + 2] b :=
         hG.infinitePlaceLeLogHeight (i := i + 1) (hG.up hcard (by omega)) fun c _ =>
-          hG.mulLeMax (hL.weight c) ((γ c).2.le.trans hN)
-      have hD := ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG (hG.up hL.denom (by omega)) he
+          hG.mul_le_iterate_succ (hL.weight c) ((γ c).2.le.trans hN)
+      have hD := ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG (hG.up hL.denom (by omega)) he
       exact hG.up (ν.starRingEndEqPadicAlgCl.mulLeMax hG (hG.up (ht.trace γ) (by omega)) hD) (by omega)
     · have hP : ν.finsuppEqAdd.size (∏ c, L.num c ^ (γ c : ℕ)) ≤ G^[i + 2] b :=
         ν.finsuppEqAdd.logLeCard hG (i := i + 1) (hG.up hcard (by omega)) fun c _ =>
-          ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hL.num c) ((γ c).2.le.trans hN)
+          ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hL.num c) ((γ c).2.le.trans hN)
       have hT := ν.sizeLePow_23 hG (i := i + 2) (hG.up hn (by omega)) (hG.up hm (by omega))
         (hG.up hL.kerEqIdeal (by omega)) (hG.up hL.poly (by omega)) hP
       have hlinImpl : ν.starRingEndEqPadicAlgCl.size (C L.ρ * X + C L.b) ≤ G^[i + 28] b :=
@@ -93,7 +93,7 @@ theorem UnivSupCondition_2.sizeScale (h : UnivSupCondition_2 ν (G^[i + 80] b) �
   exact (h.transitionMapImpl hG (i := i + 80) le_rfl).sizeHcard hG (i := i + 30)
     (hG.up (cardLePow_12 hG hs.model.genusImpl) (by omega)) (hG.up (hs.powBoundInProof_240 hG) (by omega))
     (hG.up (hs.model.powBoundInProof_39 hG) (by omega)) (hG.up (hs.powBoundInProof_134 hG η) (by omega)) (s.valuePos_43 η)
-    ((hu.fieldIdentity hG hs hscImpl η).mono (hG.powLeSize (by omega) le_rfl)) (u.subsingletonOrNontrivial_2 _).orderEqLeadingCoeff
-    (u.subsingletonOrNontrivial_4 η) ((ht.table f η).mono (hG.powLeSize (by omega) le_rfl)) hH
+    ((hu.fieldIdentity hG hs hscImpl η).mono (hG.iterate_mono (by omega) le_rfl)) (u.subsingletonOrNontrivial_2 _).orderEqLeadingCoeff
+    (u.subsingletonOrNontrivial_4 η) ((ht.table f η).mono (hG.iterate_mono (by omega) le_rfl)) hH
 
 end Arithmetic.CurveReduction

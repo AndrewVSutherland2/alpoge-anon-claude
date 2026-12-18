@@ -77,7 +77,7 @@ theorem submoduleCard_6 : ArithmeticConditionTypCondition_2 := by
     exact_mod_cast hσ
   suffices mvPolynomialDvdAeval : ∀ {B : Type} [Fintype B] (top bot : B → σ) (c : B → K.C → ℤ), SubmoduleLiftCondition top bot → (∀ β, K.realInProof_2 ≤ z (bot β)) →
       (∀ β I, |(c β I : ℝ)| * Real.exp (z (bot β) + K.realInProof_2) ≤ Real.exp (z (top β) - K.existsMvPolynomialAeval I)) →
-      ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot_2 top bot c) Z) (K.π / (K.Q : ℝ) ^ 20) by
+      ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot_2 top bot c) Z) (K.π / (K.Q : ℝ) ^ 20) by
     refine ⟨fun _ i hi => (hfam Z (K.filterInProof_4 z) i hZImpl (fun _ => le_max_left _ _) ?_ hi).1, fun α γ u hαγ hγ hu => ?_,
       fun top bot c hs hz hc => (mvPolynomialDvdAeval top bot c hs hz hc).imp fun _ hg => hg.trans (powBoundInProof_370 hK)⟩
     · rw [cardIdentity_58]

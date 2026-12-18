@@ -34,7 +34,7 @@ theorem submoduleIdentity_48 (v : ℕ → MixedSampleSpace → ℤ) {r : ℕ} (h
     rw [if_neg (by omega), if_neg (by omega)]
   · omega
 
-theorem distLeMul_13 (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : TowerConstantsImpl g Lp) {c : ℕ} {G₀ e₀ ε₀ : ℝ}
+theorem distLeMul_13 (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : AntitoneWindowProfile g Lp) {c : ℕ} {G₀ e₀ ε₀ : ℝ}
     (hF : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) (v : ℕ → MixedSampleSpace → ℤ) (submoduleMatrixProjectiveVarieties : ℕ → ℕ) [∀ j, NeZero (submoduleMatrixProjectiveVarieties j)]
     (submoduleSubmoduleZMod : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.submoduleInProof_18 k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
     (castAddNatAdd : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (submoduleMatrixProjectiveVarieties k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀)

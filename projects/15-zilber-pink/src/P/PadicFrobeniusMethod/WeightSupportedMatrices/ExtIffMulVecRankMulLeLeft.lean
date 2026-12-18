@@ -1,6 +1,6 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.PowerSeriesMvPowerSeries
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.MvPolynomialPolynomial
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
@@ -21,8 +21,8 @@ theorem matrixIdentity_497 : MvPolynomialValuationCondition s.H.L (coeffEqF s) �
   simp only [noncommRing, noncommRing_2, arithmeticInProof_3, matrixInProof_40, diagonal_neg, diagonal_mul_diagonal, diagonal_sub, diagonal_add, ← diagonal_smul]
   refine ⟨?_, ?_, ?_⟩ <;> refine congrArg diagonal (funext fun i => ?_) <;> rcases t i with h | h | h <;>
     norm_num [h, dotProduct_neg]
-theorem countableLeIntermediateField {n : ℕ} (L : LieLattice n) (c : MatrixMvPolynomialCondition n ℂ) : (noncommRing (homogeneousComponentEqBind L c))ᵀ * isKillingDistinct L ℂ = isKillingDistinct L ℂ * noncommRing_2 (homogeneousComponentEqBind L c) := by
-  have a : (homogeneousComponentEqBind L c)ᵀ * isKillingDistinct L ℂ = -(isKillingDistinct L ℂ * homogeneousComponentEqBind L c) := by
+theorem countableLeIntermediateField {n : ℕ} (L : LieLattice n) (c : MatrixMvPolynomialCondition n ℂ) : (noncommRing (homogeneousComponentEqBind L c))ᵀ * killingMatrix L ℂ = killingMatrix L ℂ * noncommRing_2 (homogeneousComponentEqBind L c) := by
+  have a : (homogeneousComponentEqBind L c)ᵀ * killingMatrix L ℂ = -(killingMatrix L ℂ * homogeneousComponentEqBind L c) := by
     rw [homogeneousComponentEqBind, transpose_smul, smul_mul_assoc, mulIdentity_13, mul_smul_comm, smul_neg]
   rw [noncommRing, noncommRing_2, transpose_smul, smul_mul_assoc, mul_smul_comm, transpose_sub, transpose_mul]
   exact congrArg _ (by linear_combination (norm := noncomm_ring) (homogeneousComponentEqBind L c)ᵀ * a - a * homogeneousComponentEqBind L c - a)
@@ -39,8 +39,8 @@ theorem lamIff (cbImpl : MvPolynomialValuationCondition s.H.L c) : mvPolynomialI
     simp only [noncommRing, smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub, ← mul_assoc, h]
     module
   rw [← matrixIdentity_497.2.1, ← matrixIdentity_497.2.2]
-  refine ⟨fun u => ⟨ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.statement_eq_proof_type matrixIdentity_497.1 cbImpl _).2 (pp cbImpl v)),
-    mulIff_30.1 (ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.statement_eq_proof_type matrixIdentity_497.1 cbImpl _).1 (pp matrixIdentity_497.1 v)))⟩,
+  refine ⟨fun u => ⟨ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.iff_of_sub_mem matrixIdentity_497.1 cbImpl _).2 (pp cbImpl v)),
+    mulIff_30.1 (ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.iff_of_sub_mem matrixIdentity_497.1 cbImpl _).1 (pp matrixIdentity_497.1 v)))⟩,
     fun ⟨a, b⟩ => ?_⟩
   have a' := mulIff_30.1 a
   have b' := mulIff_30.2 b
@@ -57,15 +57,15 @@ theorem lamIff (cbImpl : MvPolynomialValuationCondition s.H.L c) : mvPolynomialI
     rw [dotProduct_neg]; omega, trivial⟩)
   rw [e]
   refine submoduleAddSubmonoid.add (fun i j n => ?_) fun i j n => ?_
-  · have h1 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans (congrArg₂ (· - ·) SubmoduleSystem a')) i j
-    have h2 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans ((congrArg₂ (· - ·) SubmoduleSystem b).trans (sub_self _))) i j
+  · have h1 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans (congrArg₂ (· - ·) weightProjection_mul_self a')) i j
+    have h2 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans ((congrArg₂ (· - ·) weightProjection_mul_self b).trans (sub_self _))) i j
     generalize matrixInProof_40 s.H s.μ ℂ - noncommRing_2 (homogeneousComponentEqBind s.H.L c) = X at n h1 h2
     simp only [matrixInProof_40, mul_diagonal, diagonal_mul, Matrix.zero_apply] at h1 h2
     have := w i
     rw [Set.mem_setOf, sub_dotProduct]
     split_ifs at h1 h2 <;> first | omega | simp_all
-  · have h1 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans (congrArg₂ (· - ·) a SubmoduleSystem)) i j
-    have h2 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans ((congrArg₂ (· - ·) b' SubmoduleSystem).trans (sub_self _))) i j
+  · have h1 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans (congrArg₂ (· - ·) a weightProjection_mul_self)) i j
+    have h2 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans ((congrArg₂ (· - ·) b' weightProjection_mul_self).trans (sub_self _))) i j
     generalize noncommRing (homogeneousComponentEqBind s.H.L c) - matrixInProof_40 s.H (-s.μ) ℂ = X at n h1 h2
     simp only [matrixInProof_40, mul_diagonal, diagonal_mul, Matrix.zero_apply, dotProduct_neg] at h1 h2
     have := w j
@@ -84,12 +84,12 @@ structure mvPowerSeries_2 : Prop where
   singleIdentity : ∀ a v, E *ᵥ ad D.L ℂ a *ᵥ v = ad s.H.L ℂ (E *ᵥ a) *ᵥ E *ᵥ v
   as : ∀ a z, ad D.L ℂ a *ᵥ S *ᵥ z = S *ᵥ ad s.H.L ℂ (E *ᵥ a) *ᵥ z
   ker : ∀ v, E *ᵥ v = 0 ↔ ∀ y ∈ D.X, D.ofRealIdentity_2 y *ᵥ v = 0
-theorem vEqZero_5 {v : MatrixMvPolynomialCondition D.n ℂ} (k : ∀ z, z ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ v = 0) : v = 0 := eq_zero_of_mulVec_eq_zero (detNeZero D.mem)
+theorem vEqZero_5 {v : MatrixMvPolynomialCondition D.n ℂ} (k : ∀ z, z ⬝ᵥ killingMatrix D.L ℂ *ᵥ v = 0) : v = 0 := eq_zero_of_mulVec_eq_zero (detNeZero D.mem)
   (funext fun i => (single_one_dotProduct i _).symm.trans (k _))
 theorem existsMatrixMulVecMulVec (u : Function.Surjective E.mulVec) (singleIdentity : ∀ a v, E *ᵥ ad D.L ℂ a *ᵥ v = ad s.H.L ℂ (E *ᵥ a) *ᵥ E *ᵥ v)
     (ker : ∀ v, E *ᵥ v = 0 ↔ ∀ y ∈ D.X, D.ofRealIdentity_2 y *ᵥ v = 0) : ∃ S, mvPowerSeries_2 E S := by
-  obtain ⟨T, t⟩ : ∃ T : Matrix (Fin D.n) (Fin s.s.N) ℂ, ∀ v z, v ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ T *ᵥ z = (E *ᵥ v) ⬝ᵥ isKillingDistinct s.H.L ℂ *ᵥ z :=
-    ⟨(isKillingDistinct D.L ℂ)⁻¹ * (Eᵀ * isKillingDistinct s.H.L ℂ), fun v z => by
+  obtain ⟨T, t⟩ : ∃ T : Matrix (Fin D.n) (Fin s.s.N) ℂ, ∀ v z, v ⬝ᵥ killingMatrix D.L ℂ *ᵥ T *ᵥ z = (E *ᵥ v) ⬝ᵥ killingMatrix s.H.L ℂ *ᵥ z :=
+    ⟨(killingMatrix D.L ℂ)⁻¹ * (Eᵀ * killingMatrix s.H.L ℂ), fun v z => by
       rw [mulVec_mulVec, mul_nonsing_inv_cancel_left _ _ (detNeZero D.mem).isUnit, ← mulVec_mulVec, dotProduct_mulVec v,
         vecMul_transpose]⟩
   have as : ∀ a z, ad D.L ℂ a *ᵥ T *ᵥ z = T *ᵥ ad s.H.L ℂ (E *ᵥ a) *ᵥ z := fun a z => sub_eq_zero.1 (vEqZero_5 fun v => by
@@ -142,7 +142,7 @@ end mvPowerSeries_2
 theorem matrixIffMvPolynomial (m : y ∈ D.X) : matrixInProof_3.Frame s.s y E ↔ (∃ S, mvPowerSeries_2 E S) ∧ mvPolynomialInProof_6 s.H.L (coeffEqF s) (coeffEqF s - E *ᵥ comapIdentity y) := by
   have w2Impl : ∀ a, s.H.wt a ⬝ᵥ -s.μ = -1 ↔ s.s.w a = 2 := fun a => by
     have := s.hH.2.2 a; rw [dotProduct_neg, Fin.ext_iff, Fin.val_two]; omega
-  have finsuppStrictBound : ∀ a, s.H.wt a ⬝ᵥ s.μ = -1 ↔ s.s.w a = 0 := fun a => by
+  have argumentInProof_399 : ∀ a, s.H.wt a ⬝ᵥ s.μ = -1 ↔ s.s.w a = 0 := fun a => by
     have := s.hH.2.2 a; rw [Fin.ext_iff, Fin.val_zero]; omega
   have k : ∀ S, mvPowerSeries_2 E S → (mvPolynomialInProof_6 s.H.L (coeffEqF s) (coeffEqF s - E *ᵥ comapIdentity y) ↔
       ∀ a, (s.s.w a ≠ 2 → E a ᵥ* D.natDegreeNeEval_2 y = 0) ∧ (s.s.w a = 0 → E a ᵥ* D.pm y = E a)) := fun S h => by
@@ -150,7 +150,7 @@ theorem matrixIffMvPolynomial (m : y ∈ D.X) : matrixInProof_3.Frame s.s y E �
       rw [← h.mvPolynomialSubring z, mulVec_mulVec (S *ᵥ z), e, mulVec_mulVec (S *ᵥ z)], fun e => by rw [e]⟩
     rw [lamIff (h.cbImpl m), ← c (_ * noncommRing _), ← c (_ * noncommRing_2 _), Matrix.mul_assoc, Matrix.mul_assoc, (h.comapIdentityIdentity_46 y).1, (h.comapIdentityIdentity_46 y).2,
       forall_and]
-    refine and_congr ?_ ?_ <;> simp only [← Matrix.ext_iff, matrixInProof_40, diagonal_mul, w2Impl, finsuppStrictBound] <;>
+    refine and_congr ?_ ?_ <;> simp only [← Matrix.ext_iff, matrixInProof_40, diagonal_mul, w2Impl, argumentInProof_399] <;>
       refine forall_congr' fun a => ?_ <;> split_ifs with b <;> simp [b, funext_iff, mul_apply', vecMul, eq_comm]
   rw [matrixInProof_3.Frame, ← s.hH.2.1]
   refine ⟨fun ⟨a, b, c, _, d⟩ => ?_, fun ⟨⟨S, h⟩, u⟩ => ?_⟩
@@ -166,7 +166,7 @@ theorem matrixIffMvPolynomial (m : y ∈ D.X) : matrixInProof_3.Frame s.s y E �
   rw [← (h.comapIdentityIdentity_46 y).1, r, ((congrArg rank a.symm).trans_le (rank_mul_le_left _ _)).antisymm
       ((congrArg rank b.symm).trans_le (rank_mul_le_left _ _)), ← rank_transpose,
     ← rank_mul_eq_left_of_isUnit_det _ _ (valuationLtOne s).k, matrixIdentity_273, rank_mul_eq_right_of_isUnit_det _ _ (valuationLtOne s).k, matrixInProof_40, rank_diagonal]
-  exact (Fintype.card_congr (s.s.low.trans (Equiv.subtypeEquivRight fun a => by simp [finsuppStrictBound])).symm).trans (Fintype.card_fin _)
+  exact (Fintype.card_congr (s.s.low.trans (Equiv.subtypeEquivRight fun a => by simp [argumentInProof_399])).symm).trans (Fintype.card_fin _)
 
 variable (E S) in
 def lift (q : FlipCondition s.s.N ℂ) : FlipCondition D.n ℂ := S * q * E + (1 - S * E)
@@ -188,13 +188,13 @@ theorem mvPowerSeries_2.expOfReal (h : mvPowerSeries_2 E S) (f : mvPolynomialInP
   have c : ∀ z, q *ᵥ q' *ᵥ z = z := fun z => by rw [mulVec_mulVec, e, one_mulVec]
   rw [matrixIffMvPolynomial k, and_iff_right ⟨_, h'⟩, comapIdentityIdentity_2]
   refine ⟨fun u => ?_, fun u => ?_⟩
-  · have := congrArg (S *ᵥ ·) (a.up e ((u.statement_eq_proof_type matrixIdentity_497.1 (h'.cbImpl k) _).1 (f.intermediateFieldGt u)))
+  · have := congrArg (S *ᵥ ·) (a.up e ((u.iff_of_sub_mem matrixIdentity_497.1 (h'.cbImpl k) _).1 (f.intermediateFieldGt u)))
     simp only [← mulVec_mulVec, c, ← (h.smulMulVecSubMulVecEq _ _).1, sub_sub_sub_cancel_left] at this
     rwa [mulVec_sub q, c, mulVec_sub S, h.starIdentity_2 k, ← add_zero (S *ᵥ _), ← sub_self (comapIdentity y), ← congrArg (comapIdentity y - ·) (h.starIdentity_2 m),
       ← mvPolynomialEqF] at this
   · have := (a.fderivIdentity e).up e' ((h.ofRealIdentity_18 _ _).1.symm.trans (congrArg (E *ᵥ ·) u))
     rw [mulVec_sub, h.subtypeEqP, mulVec_sub, mulVec_mulVec _ q' q, e', one_mulVec, mulVec_mulVec] at this
     simpa only [sub_sub_sub_eq, add_sub_add_right_eq_sub, sub_add_cancel, sub_sub, add_sub_cancel] using
-      f.intermediateFieldGt ((f.statement_eq_proof_type matrixIdentity_497.1 (h.cbImpl m) _).2 ((this.statement_eq_proof_type (h'.cbImpl k) (h.cbImpl m) _).1 this))
+      f.intermediateFieldGt ((f.iff_of_sub_mem matrixIdentity_497.1 (h.cbImpl m) _).2 ((this.iff_of_sub_mem (h'.cbImpl k) (h.cbImpl m) _).1 this))
 
 end PureShimura.PowerSeriesExpansions.Q

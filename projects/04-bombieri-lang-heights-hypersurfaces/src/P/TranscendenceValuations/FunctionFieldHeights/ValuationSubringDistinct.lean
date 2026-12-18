@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.UltraproductPlaces.Isomorphic
+import P.TranscendenceValuations.UltraproductPlaces.FiberLinearRelations
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
@@ -255,7 +255,7 @@ theorem getIdentity_6 {α : Type} {l₁ l₂ : List α} (h : l₁.Perm l₂) :
 theorem lamInProof_61 {σ σ' ι ι' L : Type} [Field L] [Fintype σ] [Fintype σ'] [Fintype ι]
     [Fintype ι'] (j : Φ →+* L) (π : σ → ι) (π' : σ' → ι') (x : σ → Φ) (x' : σ' → Φ) (lam : σ → L)
     (E : σ ≃ σ') (e : ι ≃ ι') (hπ : ∀ s, π' (E s) = e (π s)) (hx : ∀ s, x' (E s) = x s)
-    (h : SubMatrixRelEqCases j π x lam) : SubMatrixRelEqCases j π' x' (lam ∘ E.symm) := by
+    (h : FiberLinearRelations j π x lam) : FiberLinearRelations j π' x' (lam ∘ E.symm) := by
   obtain ⟨hrel, hgen, htrImpl⟩ := h
   refine ⟨fun i' => ?_, ?_, ?_⟩
   · rw [← hrel (e.symm i')]
@@ -272,10 +272,10 @@ theorem lamInProof_61 {σ σ' ι ι' L : Type} [Field L] [Fintype σ] [Fintype �
 
 theorem toRingHomEqN (h : l.Perm l') (N : ℕ)
     (hN : ∃ (L : Type) (_ : Field L) (_ : Algebra κ L) (j : Φ →ₐ[κ] L)
-      (lam : (Σ i : Fin l.length, l.get i) → L), SubMatrixRelEqCases j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam ∧
+      (lam : (Σ i : Fin l.length, l.get i) → L), FiberLinearRelations j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam ∧
         Module.finrank (adjoin κ (Set.range lam)) L = N) :
     ∃ (L : Type) (_ : Field L) (_ : Algebra κ L) (j : Φ →ₐ[κ] L)
-      (lam : (Σ i : Fin l'.length, l'.get i) → L), SubMatrixRelEqCases j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam ∧
+      (lam : (Σ i : Fin l'.length, l'.get i) → L), FiberLinearRelations j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam ∧
         Module.finrank (adjoin κ (Set.range lam)) L = N := by
   obtain ⟨e, he⟩ := getIdentity_6 h
   obtain ⟨L, fractionRingMvPolynomial_13, iA, j, lam, hs, hr⟩ := hN
@@ -311,7 +311,7 @@ theorem valueEqZero_1050 (h : Algebra.trdeg κ Φ ≠ l.length) : trdegSSup κ l
   · rfl
 theorem finrankIdentity_141 (L : Type) [Field L] [Algebra κ L] (j : Φ →ₐ[κ] L)
     (lam : (Σ i : Fin ([] : List (Finset Φ)).length, ([] : List (Finset Φ)).get i) → L)
-    (h : SubMatrixRelEqCases j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam) :
+    (h : FiberLinearRelations j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam) :
     Module.finrank (adjoin κ (Set.range lam)) L = Module.finrank κ Φ := by
   have hr : Set.range lam = ∅ := by
     rw [Set.range_eq_empty_iff]
@@ -340,7 +340,7 @@ theorem finrankIdentity_110 : trdegSSup κ ([] : List (Finset Φ)) = Module.finr
     rw [if_pos hc]
     have hsetImpl : {N | ∃ (L : Type) (_ : Field L) (_ : Algebra κ L) (j : Φ →ₐ[κ] L)
         (lam : (Σ i : Fin ([] : List (Finset Φ)).length, ([] : List (Finset Φ)).get i) → L),
-        SubMatrixRelEqCases j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam ∧
+        FiberLinearRelations j.toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam ∧
           Module.finrank (adjoin κ (Set.range lam)) L = N} = {Module.finrank κ Φ} := by
       ext N
       simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
@@ -350,7 +350,7 @@ theorem finrankIdentity_110 : trdegSSup κ ([] : List (Finset Φ)) = Module.finr
       · rintro rfl
         let lam : (Σ i : Fin ([] : List (Finset Φ)).length, ([] : List (Finset Φ)).get i) → Φ :=
           fun s => Fin.elim0 s.1
-        have hs : SubMatrixRelEqCases (AlgHom.id κ Φ).toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam := by
+        have hs : FiberLinearRelations (AlgHom.id κ Φ).toRingHom Sigma.fst (fun s => (s.2 : Φ)) lam := by
           refine ⟨fun i => Fin.elim0 i, ?_, ?_⟩
           · refine eq_top_iff.2 fun y _ => Subfield.subset_closure (Or.inl ⟨y, rfl⟩)
           · have h1 : Fintype.card (Σ i : Fin ([] : List (Finset Φ)).length, ([] : List (Finset Φ)).get i) = 0 :=
@@ -811,7 +811,7 @@ theorem toRingHomEqFinrank_2 {L L2 σ ι : Type} [Field L] [Field L2] [Algebra �
     (hrel : ∀ i, ∑ s with π s = i, mvPolynomialInProof_1020 s * j' (φ (x s)) = 0)
     (hind : AlgebraicIndependent j'.toRingHom.fieldRange (fun s : {s // s ∉ Set.range b} => mvPolynomialInProof_1020 s))
     (hgen : Subfield.closure (Set.range j'.toRingHom ∪ Set.range fun s : {s // s ∉ Set.range b} => mvPolynomialInProof_1020 s) = ⊤) :
-    ∃ (M : IntermediateField κ L2) (hValuationSubringGtPowerSeries : Φ →ₐ[κ] M) (hMap_321 : σ → M), SubMatrixRelEqCases hValuationSubringGtPowerSeries.toRingHom π x hMap_321 ∧
+    ∃ (M : IntermediateField κ L2) (hValuationSubringGtPowerSeries : Φ →ₐ[κ] M) (hMap_321 : σ → M), FiberLinearRelations hValuationSubringGtPowerSeries.toRingHom π x hMap_321 ∧
       Module.finrank (adjoin κ (Set.range mvPolynomialInProof_1020)) L2 = finrankLeMinpoly φ * Module.finrank (adjoin κ (Set.range hMap_321)) M := by
   set j : Φ →+* L2 := j'.toRingHom.comp φ.toRingHom with hj
   set μ : {s // s ∉ Set.range b} → L2 := fun s => mvPolynomialInProof_1020 s with hμ
@@ -1525,8 +1525,8 @@ theorem finrankIdentity_75 (t : ℕ) : ∀ (κ' Φ' : Type) [Field κ'] [Field �
       change algebraicIndependentEqZero κ' (placeWithZero a') ≠ 0
       rw [h]
       exact_mod_cast Nat.succ_ne_zero t
-    have hi : AlgebraicIndependent κ' lam := SubMatrixRelEqCases.pEqZero hs logHeightLeNum
-    obtain ⟨evalIdentity_27, -, hiff⟩ := SubMatrixRelEqCases.essFiniteTypeEqTrdeg hs
+    have hi : AlgebraicIndependent κ' lam := FiberLinearRelations.pEqZero hs logHeightLeNum
+    obtain ⟨evalIdentity_27, -, hiff⟩ := FiberLinearRelations.essFiniteTypeEqTrdeg hs
     have := evalIdentity_27
     have : CharZero (adjoin κ' (Set.range lam)) :=
       charZero_of_injective_algebraMap (algebraMap κ' (adjoin κ' (Set.range lam))).injective
@@ -1536,7 +1536,7 @@ theorem finrankIdentity_75 (t : ℕ) : ∀ (κ' Φ' : Type) [Field κ'] [Field �
       simp only [Fintype.card_unique, Nat.cast_one, Nat.cast_add] at h1
       exact (Cardinal.add_right_inj_of_lt_aleph0 Cardinal.one_lt_aleph0).mp h1
     have hNormLeK : algebraicIndependentEqZero (adjoin κ' (Set.range lam)) (placeWithZero (a'.image j)) = t := by
-      rw [SubMatrixRelEqCases.adjoinEqTrdeg_4 hs hx' (by rw [h, ht])]
+      rw [FiberLinearRelations.adjoinEqTrdeg_4 hs hx' (by rw [h, ht])]
       exact htKImpl
     have haK : PlaceWithZeroCondition (a'.image j) := ⟨j y, Finset.mem_image_of_mem _ hy, by simpa using hy0⟩
     have hAdjoinIdentity_10 := ih (adjoin κ' (Set.range lam)) L (a'.image j) haK htKImpl hNormLeK
@@ -1555,7 +1555,7 @@ theorem finrankIdentity_75 (t : ℕ) : ∀ (κ' Φ' : Type) [Field κ'] [Field �
     have hpos := replicatePos addBoundCls ht h
     obtain ⟨hfd, hclImpl⟩ := finiteDimensionalLeTrdegSSup (fun c hc => by rw [List.eq_of_mem_replicate hc]; exact addBoundCls) hpos.ne'
     have := hfd
-    have hfin := SubMatrixRelEqCases.finrankBound_9 hs hi ⟨⟨y, hy⟩, hy0⟩
+    have hfin := FiberLinearRelations.finrankBound_9 hs hi ⟨⟨y, hy⟩, hy0⟩
     have hr1 : Set.range x = (a' : Set Φ') := by
       ext z
       simp [x]
@@ -1778,10 +1778,10 @@ theorem valuationSubringDistinct_5 (ha : PlaceWithZeroCondition a) (hb : PlaceWi
   obtain ⟨L, _, _, j, lam, hS⟩ := existsLamToRingHom (κ := κ) (fun _ : b => (0 : Fin 1)) (fun y : b => (y : Φ)) hx1
   have hx : ∃ s : b, (s : Φ) ≠ 0 := ⟨⟨y₀, hy₀⟩, hReplicate⟩
   have hi : AlgebraicIndependent κ lam := by
-    refine SubMatrixRelEqCases.pEqZero hS ?_
+    refine FiberLinearRelations.pEqZero hS ?_
     change algebraicIndependentEqZero κ (placeWithZero b) ≠ 0
     rw [hb']; exact_mod_cast Nat.succ_ne_zero t
-  obtain ⟨evalIdentity_27, -, hiff⟩ := SubMatrixRelEqCases.essFiniteTypeEqTrdeg hS
+  obtain ⟨evalIdentity_27, -, hiff⟩ := FiberLinearRelations.essFiniteTypeEqTrdeg hS
   have : Algebra.EssFiniteType (adjoin κ (Set.range lam)) L := evalIdentity_27
   have htKImpl : Algebra.trdeg (adjoin κ (Set.range lam)) L = t := by
     have e := hiff.1 hi
@@ -1812,7 +1812,7 @@ theorem valuationSubringDistinct_5 (ha : PlaceWithZeroCondition a) (hb : PlaceWi
       obtain ⟨z, hz, hz0Impl⟩ := powMemPowPowNeZero a ha (n + 1)
       exact ⟨j z, Finset.mem_image_of_mem _ hz, (map_ne_zero j).2 hz0Impl⟩
     have htrImpl : algebraicIndependentEqZero (adjoin κ (Set.range lam)) (placeWithZero ((a ^ (n + 1)).image j)) = t := by
-      rw [SubMatrixRelEqCases.adjoinEqTrdeg_4 hS hx1 (powEqTrdeg a h n), htKImpl]
+      rw [FiberLinearRelations.adjoinEqTrdeg_4 hS hx1 (powEqTrdeg a h n), htKImpl]
     have h1 := finrankLeReplicate (κ := adjoin κ (Set.range lam)) (Φ := L) hImageEqBy_2 htKImpl htrImpl
     have hl' : ∀ c ∈ List.replicate t (a ^ (n + 1)), PlaceWithZeroCondition c := by
       intro c hc; rw [List.eq_of_mem_replicate hc]; exact powMemPowPowNeZero a ha (n + 1)
@@ -1833,7 +1833,7 @@ theorem valuationSubringDistinct_5 (ha : PlaceWithZeroCondition a) (hb : PlaceWi
     have h2 := hq₀ q
     rw [hn] at hlt h2
     exact lt_of_le_of_lt h1 (lt_of_lt_of_le hlt h2)
-  obtain ⟨P, hP0, hPc⟩ := SubMatrixRelEqCases.pNeCoeff hS hi hx (a ^ (n + 1)) (c * (n + 1)) hm
+  obtain ⟨P, hP0, hPc⟩ := FiberLinearRelations.pNeCoeff hS hi hx (a ^ (n + 1)) (c * (n + 1)) hm
   obtain ⟨α, hα⟩ := MvPolynomial.ne_zero_iff.1 hP0
   refine ⟨n + 1, P.coeff α, Nat.succ_pos n, hα, fun O hO => ?_⟩
   have hbx : ∀ y ∈ b, ∃ s : b, (s : Φ) = y := fun y hy => ⟨⟨y, hy⟩, rfl⟩

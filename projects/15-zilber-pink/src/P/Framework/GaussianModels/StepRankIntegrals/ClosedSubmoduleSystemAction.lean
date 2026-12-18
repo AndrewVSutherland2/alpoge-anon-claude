@@ -1,7 +1,7 @@
 module
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas3
 import P.Framework.GaussianModels.StepRankIntegrals.DirectSumSubmodules3
-import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 
 @[expose] public section
 
@@ -138,7 +138,7 @@ theorem existsToFunInvFun : ∃ mv : Γ →* (T.X ≃ᵢ T.X), ∀ g n, mv g n =
      map_mul' := fun g h => IsometryEquiv.ext (a.mulIdentity_475 g h) }, fun _ _ => rfl⟩
 end Action
 
-theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (gen : T.toLatticeSystem.GeneralPositionImpl U)
+theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (gen : T.toLatticeSystem.DenselyGenerates U)
     {Γ : Type} [Group Γ] (ψ : Γ → A → A) (one : ∀ α, U (ψ 1 α) = U α)
     (mul : ∀ g h α, U (ψ (g * h) α) = U (ψ g (ψ h α)))
     (integralIdentity : ∀ g {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ ℤ) (α : κ → A), ValuationSubringFintyCondition v →
@@ -166,7 +166,7 @@ theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (
     have h₂ := (c g).diteEqLeft h₁.right
     have h₃ := (c g).sInProof (f := ψ g⁻¹) h₁ h₂
     rw [comp, mul_inv_cancel, show (fun α => U (ψ 1 α)) = U from funext one] at h₃
-    exact ⟨_, c1.isomorphicImpl h₃ (IsomTendstoInvNatNhdsZeroTheory.SubInfinitePlaceBasicTagCases.reflImpl gen hY) ▸ h₂⟩
+    exact ⟨_, c1.right_unique h₃ (IsomTendstoInvNatNhdsZeroTheory.SubInfinitePlaceBasicTagCases.reflImpl gen hY) ▸ h₂⟩
   refine ⟨{ app := fun g {ι} [Fintype ι] S => (c g).eNNRealIdentity S
             mem := fun g {ι} [Fintype ι] S hS => ((c g).diteEqLeft hS).right
             one := fun {ι} [Fintype ι] S hS => (c 1).isomorphicEq (by

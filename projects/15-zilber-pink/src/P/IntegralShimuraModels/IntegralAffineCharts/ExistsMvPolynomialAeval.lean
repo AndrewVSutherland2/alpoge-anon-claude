@@ -15,7 +15,7 @@ theorem inlEqOne (D : Dt) : ∃ ε : FlipCondition D.n ℂ, (∀ x, (∀ y ∈ D
     simp only [Submodule.mem_iInf, LinearMap.mem_ker, mulVecLin_apply]
   obtain ⟨ε, e1, e2, e3Impl⟩ := continuousLinearMapProj (traceIdentityTraceMulCommEq (L := D.L)) (⨅ y ∈ D.X, LinearMap.ker (D.ofRealIdentity_2 y).mulVecLin) fun x a b => by_contra fun z => by
     have p := ((ofRealPosDef D.mem.2).dotProduct_mulVec_pos z).ne'
-    rw [show Matrix.map (-(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ D.y₀ ^ 2)) : FlipCondition D.n ℝ) ofReal = -(isKillingDistinct D.L ℂ * (1 + (2 : ℂ) • D.ofRealIdentity_2 D.y₀ ^ 2)) by
+    rw [show Matrix.map (-(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ D.y₀ ^ 2)) : FlipCondition D.n ℝ) ofReal = -(killingMatrix D.L ℂ * (1 + (2 : ℂ) • D.ofRealIdentity_2 D.y₀ ^ 2)) by
       rw [Dt.ofRealIdentity_2, comapIdentityEqOfRealHom, ofRealIdentity_10]
       ext i j
       simp [sq, Matrix.mul_apply, Matrix.one_apply, apply_ite ofReal], neg_mulVec, ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, sq,

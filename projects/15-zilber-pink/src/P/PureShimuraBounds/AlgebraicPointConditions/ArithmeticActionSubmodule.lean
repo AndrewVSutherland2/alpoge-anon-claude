@@ -57,7 +57,7 @@ theorem vMembership_26 (c : CutOutOverField D.L D.y₀ Θ K ω V) {σ : ℂ ≃+
   have : MvPolynomial.map σ.toRingHom P = P := MvPolynomial.ext _ _ fun d => (coeff_map _ _ _).trans (f _ ((g P p).2 d))
   rw [← this, eval_map]
   exact (eval₂_comp σ.toRingHom x P).symm.trans (by rw [m.2 P p x w, map_zero])
-variable (lv : PureShimura.F.CanonicalHeightsImpl)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff)
 include lv
 theorem coneIdentity_39 (h : ∀ i, IsForm D.L D.y₀ Γ k (Θ i)) (l : Γ ≤ D.subMembership M) (g : γ ∈ Γ) (y : MatrixMvPolynomialCondition D.n ℝ) :
     cone D.L D.y₀ Θ {arithmeticAction γ y} = cone D.L D.y₀ Θ {y} := by
@@ -89,13 +89,13 @@ theorem powMembership_28 (hg : SubMembershipSubgroupCondition D 1 b) (ixImpl : I
   exact_mod_cast Nat.pow_le_pow_right (Nat.succ_pos _) (l2Impl.le.trans (starIdentitySubEqAddNeg.trans_le (oneMemPow.trans t1)))
 theorem arithmeticActionSubmodule (g : t ∈ D.subMembership 1) (z : ∀ i j, |t.1 i j| ≤ (a : ℕ)) {A : Set (MatrixMvPolynomialCondition D.n ℤ)} (a1 : ∀ x ∈ A, ∀ i, (|x i| : ℝ) ≤ ω)
     (h : D.Sub (Submodule.span ℚ (zeroLocusGt '' A))) (o : D.n * (a * ω) ≤ ω') :
-    ComplexityAtMost D.L D.y₀ Γ ω' (fixedFieldMemIcc Γ (arithmeticAction t '' existsSurjectiveMapRingHom D.L D.y₀ (Submodule.span ℚ (zeroLocusGt '' A)))) := by
+    ComplexityAtMost D.L D.y₀ Γ ω' (fixedFieldMemIcc Γ (arithmeticAction t '' domain D.L D.y₀ (Submodule.span ℚ (zeroLocusGt '' A)))) := by
   refine ⟨(t.1 *ᵥ ·) '' A, forall_mem_image.2 fun x m i => le_trans ?_ o, ?_⟩
   · rw [mulVec, dotProduct, Int.cast_sum]
     exact (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ (a * ω) fun j _ => by
       rw [Int.cast_mul, abs_mul]
       exact mul_le_mul (by exact_mod_cast z i j) (a1 x m j) (abs_nonneg _) a.cast_nonneg).trans_eq (by simp))
-  change D.Sub (Submodule.span ℚ (zeroLocusGt '' _)) ∧ _ = fixedFieldMemIcc Γ (existsSurjectiveMapRingHom D.L D.y₀ (Submodule.span ℚ (zeroLocusGt '' _)))
+  change D.Sub (Submodule.span ℚ (zeroLocusGt '' _)) ∧ _ = fixedFieldMemIcc Γ (domain D.L D.y₀ (Submodule.span ℚ (zeroLocusGt '' _)))
   rw [show zeroLocusGt '' ((t.1 *ᵥ ·) '' A) = (idealIdentity ℚ t).mulVecLin '' (zeroLocusGt '' A) by
     rw [image_image, image_image]; exact congrArg (· '' A) (funext fun x => funext fun i => (Int.castRingHom ℚ).map_mulVec _ _ i),
     ← Submodule.map_span]

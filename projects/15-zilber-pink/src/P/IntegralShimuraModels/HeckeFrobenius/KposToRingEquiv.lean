@@ -146,12 +146,12 @@ theorem isAlgebraicInProof_14 : Algebra.IsAlgebraic T.F h.matrixMvPolynomial_3 :
       ((IsFractionRing.injective h.H _).comp Subtype.val_injective), IsFractionRing.lift_algebraMap _⟩
   let _ : Algebra T.F K := (κ.comp (h.matrixInProof_73.comp T.φ)).toAlgebra
   have n : i (algebraMap T.R h.H T.ν) ≠ 0 := (hκ (algebraMap T.R _ T.ν)).symm.trans_ne
-    ((map_ne_zero κ).2 ((h.matrixIdentity_1090 _).symm.trans_ne ((map_ne_zero _).2 ((map_ne_zero_iff _ injectiveInProof_4).2 T.hNeInProof_2.1))))
+    ((map_ne_zero κ).2 ((h.matrixIdentity_1090 _).symm.trans_ne ((map_ne_zero _).2 ((map_ne_zero_iff _ injectiveInProof_4).2 T.nu_ne_zero_and_weight_one.1))))
   have k : ∀ f, h.polynomialInProof_4 j f → IsIntegral T.F (i f.1 * (i (algebraMap T.R h.H T.ν))⁻¹ ^ j) := fun f a => distLeAdd.T.isIntegralAdjoin_2 fun U u => by
     have := submonoidEndAppEq ((Polynomial.eval₂RingHom i (i (algebraMap T.R h.H T.ν))⁻¹).comp γ) U (fun r => by
       rw [RingHom.comp_apply, g2, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_map, Polynomial.eval₂_eq_sum_range]
       refine sum_mem fun l _ => ?_
-      obtain ⟨c, e⟩ := (T.rangeIff _).2 ⟨l, _, _, matrixGam r l, one_mul l ▸ diagonalIdentity T.hNeInProof_2.2 l, rfl⟩
+      obtain ⟨c, e⟩ := (T.rangeIff _).2 ⟨l, _, _, matrixGam r l, one_mul l ▸ diagonalIdentity T.nu_ne_zero_and_weight_one.2 l, rfl⟩
       have : κ (h.matrixInProof_73 (T.φ c)) ∈ U := u c
       rwa [e, map_div₀, map_div₀, map_pow, map_pow, map_pow, matrixIdentity_1090, matrixIdentity_1090, hκ, hκ, div_eq_mul_inv, ← inv_pow] at this) f.2
     rwa [RingHom.comp_apply, g1 j f.1 a, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_monomial] at this
@@ -213,7 +213,7 @@ def mapDomainEqDegree : subgroupInProof where
   kpos := T.kpos
   d := h.linearIndependentMemSubmodule.choose
   ν := algebraMap T.R _ T.ν
-  hNeInProof_2 := ⟨(map_ne_zero_iff _ h.injectiveAlgebraMap_24).2 T.hNeInProof_2.1, h.polynomialAlgebraMap_3 T.hNeInProof_2.2⟩
+  nu_ne_zero_and_weight_one := ⟨(map_ne_zero_iff _ h.injectiveAlgebraMap_24).2 T.nu_ne_zero_and_weight_one.1, h.polynomialAlgebraMap_3 T.nu_ne_zero_and_weight_one.2⟩
   h := Units.map (algebraMap T.F h.matrixMvPolynomial_3).toMonoidHom T.h
 
 theorem algebraMapIdentity_559 (t : Fin T.n → T.F) : (of fun a b => h.linearIndependentMemSubmodule.choose a (algebraMap T.F h.matrixMvPolynomial_3 (t b))).det =

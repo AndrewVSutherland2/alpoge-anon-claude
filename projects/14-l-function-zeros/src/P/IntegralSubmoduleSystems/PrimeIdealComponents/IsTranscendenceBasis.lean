@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 import P.Framework.GaussianModels.StepRankIntegrals.RangeGtRel
 import P.Framework.SubmoduleSystems.MeasuredSystems.OverValuationCondition
 import P.Framework.SubmoduleSystems.MeasuredSystems.RelIdentity
@@ -18,9 +18,9 @@ open ArithmeticProofFramework
 
 variable (T : ClosedSubmoduleSystem)
 
-def ElimInrCondition (Λ : T.Sub Unit) : Prop := Λ ∈ T.L Unit ∧ ∃ φ, T.BoundedDegreeImpl Λ φ
+def ElimInrCondition (Λ : T.Sub Unit) : Prop := Λ ∈ T.L Unit ∧ ∃ φ, T.NearUnitLattice Λ φ
 
-namespace ClosedImpl
+namespace UnitLatticeChange
 
 variable {T} {Λ : T.Sub Unit} {ι : Type} [Fintype ι]
 
@@ -28,13 +28,13 @@ theorem closedNIdentityMem_2 : T.o ∈ T.C Unit := by
   have h := T.L_le_C Unit (T.pow_mem Unit)
   rwa [ArithmeticProofFramework.ClosedSubmoduleSystem.nIdentity] at h
 
-theorem boundedDegreeNonneg (h : ElimInrCondition T Λ) : ∃ ψ, 0 ≤ ψ ∧ T.BoundedDegreeImpl Λ ψ := by
+theorem boundedDegreeNonneg (h : ElimInrCondition T Λ) : ∃ ψ, 0 ≤ ψ ∧ T.NearUnitLattice Λ ψ := by
   obtain ⟨φ, h1, h2⟩ := h.2
   refine ⟨max φ 0, le_max_right _ _, ?_, ?_⟩
   · exact (ArithmeticProofFramework.ClosedSubmoduleSystem.subAddCancelSubNonnegLe (le_max_left φ 0) closedNIdentityMem_2).trans h1
   · exact h2.trans (ArithmeticProofFramework.ClosedSubmoduleSystem.subAddCancelSubNonnegLe (neg_le_neg (le_max_left φ 0)) closedNIdentityMem_2)
 
-theorem addBound_589 (hΛ : Λ ∈ T.L Unit) {ψ : ℝ} (hb : T.BoundedDegreeImpl Λ ψ) (a : ℝ) :
+theorem addBound_589 (hΛ : Λ ∈ T.L Unit) {ψ : ℝ} (hb : T.NearUnitLattice Λ ψ) (a : ℝ) :
     T.scale (a + ψ) (T.o.pow ι) ≤ T.scale a (Λ.pow ι) := by
   have hZeroNeTop : T.o.pow ι ∈ T.C ι := T.L_le_C ι (T.pow_mem ι)
   have hClosedIdentity_2 : Λ.pow ι ∈ T.C ι := T.L_le_C ι (LatticeSystem.comapLinearMap hΛ)
@@ -43,7 +43,7 @@ theorem addBound_589 (hΛ : Λ ∈ T.L Unit) {ψ : ℝ} (hb : T.BoundedDegreeImp
   rw [ArithmeticProofFramework.ClosedSubmoduleSystem.univIdentitySupIdentityEq ψ closedNIdentityMem_2]
   exact ArithmeticProofFramework.SubmoduleSystem.Sub.spanBound_2 hb.1
 
-theorem subBound_67 (hΛ : Λ ∈ T.L Unit) {ψ : ℝ} (hb : T.BoundedDegreeImpl Λ ψ) (a : ℝ) :
+theorem subBound_67 (hΛ : Λ ∈ T.L Unit) {ψ : ℝ} (hb : T.NearUnitLattice Λ ψ) (a : ℝ) :
     T.scale a (Λ.pow ι) ≤ T.scale (a - ψ) (T.o.pow ι) := by
   have hZeroNeTop : T.o.pow ι ∈ T.C ι := T.L_le_C ι (T.pow_mem ι)
   have hClosedIdentity_2 : Λ.pow ι ∈ T.C ι := T.L_le_C ι (LatticeSystem.comapLinearMap hΛ)
@@ -183,21 +183,21 @@ theorem tendstoGtRel_21 (h : ElimInrCondition T Λ) {A : T.Sub ι} (hA : A ∈ T
   · have e := subBound_67 (ι := ι) h.1 hb φ
     rwa [sub_eq_add_neg] at e
 
-end ClosedImpl
+end UnitLatticeChange
 
 def _root_.ArithmeticProofFramework.ClosedSubmoduleSystem.isTranscendenceBasisInProof (T : ClosedSubmoduleSystem) (Λ : T.Sub Unit) (h : ElimInrCondition T Λ) : ClosedSubmoduleSystem :=
   { T with
     o := Λ
-    pow_mem := fun ι _ => ClosedImpl.subUnivIdentityMem h ι
-    fin := fun _ hA => ClosedImpl.relDistinct_31 h hA
-    pow_le_shift_and_rel_eq := fun s ι _ hs => ClosedImpl.shiftEqENNReal h s ι hs
-    scale_sup_scale := fun t φ _ _ _ hS => ClosedImpl.subIdentity_331 h t φ hS
-    sup_scale_mem_L := fun φ _ _ _ hS => ClosedImpl.closedSupAssocMem h φ hS
-    rel_eq_iSup_rel_sup_scale := fun _ hS _ hS' => ClosedImpl.relIdentity_103 h hS hS'
-    limit := fun S hL hS => ClosedImpl.existsLeCeilKey h S hL hS
-    tails := fun _ hA => ClosedImpl.tendstoGtRel_21 h hA }
+    pow_mem := fun ι _ => UnitLatticeChange.subUnivIdentityMem h ι
+    fin := fun _ hA => UnitLatticeChange.relDistinct_31 h hA
+    pow_le_shift_and_rel_eq := fun s ι _ hs => UnitLatticeChange.shiftEqENNReal h s ι hs
+    scale_sup_scale := fun t φ _ _ _ hS => UnitLatticeChange.subIdentity_331 h t φ hS
+    sup_scale_mem_L := fun φ _ _ _ hS => UnitLatticeChange.closedSupAssocMem h φ hS
+    rel_eq_iSup_rel_sup_scale := fun _ hS _ hS' => UnitLatticeChange.relIdentity_103 h hS hS'
+    limit := fun S hL hS => UnitLatticeChange.existsLeCeilKey h S hL hS
+    tails := fun _ hA => UnitLatticeChange.tendstoGtRel_21 h hA }
 
-namespace ClosedImpl
+namespace UnitLatticeChange
 
 variable {T} {Λ : T.Sub Unit} {ι : Type} [Fintype ι]
 
@@ -227,6 +227,6 @@ theorem integralIdentityIdentity_12 (h : ElimInrCondition T Λ) {A : T.Sub ι} (
       (T.rel A (Λ.pow ι)).toReal - (T.rel (Λ.pow ι) A).toReal := h1
   linarith
 
-end ClosedImpl
+end UnitLatticeChange
 
 end ArtinLSeries.PlaceApproximation

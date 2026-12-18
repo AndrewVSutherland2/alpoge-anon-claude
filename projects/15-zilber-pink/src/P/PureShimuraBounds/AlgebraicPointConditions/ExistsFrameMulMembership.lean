@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.HImageDisjointAckConditionCondition3
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +10,7 @@ open SiegelOptimalBounds (MvPolynomialEvalCondition_5 SubfieldWittVectorConditio
 open SiegelOptimalBounds.SubmoduleCondition_4.K (subgroupRingAut)
 
 open SiegelOptimalBounds.submoduleTrace SiegelOptimalBounds.naturalInProof_48 SiegelOptimalBounds.SubmoduleCondition_4.K in
-theorem existsFrameMulMembership (f : subgroupRingAut) (lv : PureShimura.F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (fr : MatrixIsHomogeneousCondition) (rangeLeStar : SubMembershipIsAlgebraicCondition_2) : NeIffEvalMvPolynomialTheory.BaseConditionIsAlgebraicCondition := by
+theorem existsFrameMulMembership (f : subgroupRingAut) (lv : PureShimura.F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (fr : MatrixIsHomogeneousCondition) (rangeLeStar : SubMembershipIsAlgebraicCondition_2) : NeIffEvalMvPolynomialTheory.BaseConditionIsAlgebraicCondition := by
   intro D M κ _ θ 𝒯 M0 M3Impl B ζ b C matrixInProof_62 hspImpl existsMvPolynomialIdeal hX hb hm Γ l g V hV
   classical
   have hmodImpl := B.model

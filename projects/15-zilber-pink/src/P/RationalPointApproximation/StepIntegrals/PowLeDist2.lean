@@ -81,7 +81,7 @@ theorem powLeDist_4 {σ : Type} [Fintype σ] [DecidableEq σ] {ω : TotalDegreeR
     rw [spanIdentity_110]
     congr 1
     funext α
-    simp [PairMemDomUpperData.coneImpl, h7]
+    simp [PairMemDomUpperData.localDigitFiltration, h7]
   have hsub : IntegrableDoubleFactorialCondition (w.lNeCard P n b E) := by
     rw [mkRep]
     exact distInProof_7 _ fun k => Cone.integrableLeDoubleFactorial (w.sys P h7) hb squarefreeInProof_10 k

@@ -13,7 +13,7 @@ variable {D : Dt} {Γ : Subgroup (memPts D.n)} {γ : memPts D.n} {l : FlipCondit
 
 theorem arithmeticActionIff : mvPowerSeries_2 D Γ 1 k f ↔ f ∈ D.castGtDet ∧ ∀ γ ∈ Γ, ∀ y ∈ D.X, f (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * f y := by
   simp only [mvPowerSeries_2, InvariantKernel.distLeAdd, matrixIff_7, mul_one, one_mul, forall_const]; rfl
-theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
+theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : IsAut D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
 theorem existsEqNegOfNatSmul (h : γ ∈ D.subMembership 3) : D.subsemiringDep D (isAlgebraicIff γ) := (canonicalHeights D 3).2 γ (subgroupEquiv_2 h)
 theorem aevalIffEqArithmeticAction (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : aevalIff_2 (isAlgebraicIff γ) y = arithmeticAction γ y := congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
 theorem mulIdentity_7 (γ δ : memPts D.n) : isAlgebraicIff (γ * δ) = isAlgebraicIff γ * isAlgebraicIff δ := idealIdentityIdentity_2 γ δ
@@ -65,14 +65,14 @@ theorem ltIsLUBIffHalfLtSelfMem {C : ℝ} {S : Set (MatrixMvPolynomialCondition 
 
 theorem coe (nm : PrimrecPrimrecRelCondition_2) (m : z ∈ D.X) (M : FlipCondition D.n ℝ) : ∃ A : ℕ, ∀ w, ‖M *ᵥ w‖ ≤ A + instValuationSubringMax D z w := by
   obtain ⟨c, -, h⟩ := nm D.n
-  obtain ⟨A, hA⟩ := exists_nat_ge (∑ i, instValuationSubringMax D z ((M * (isKillingDistinct D.L ℝ)⁻¹) i))
+  obtain ⟨A, hA⟩ := exists_nat_ge (∑ i, instValuationSubringMax D z ((M * (killingMatrix D.L ℝ)⁻¹) i))
   refine ⟨A, fun w => (pi_norm_le_iff_of_nonneg (add_nonneg A.cast_nonneg (valueNonneg_24 m w))).2 fun i => ?_⟩
-  have p := ((h D le_rfl z m z m).2.2.2.2.2.2.2 ((M * (isKillingDistinct D.L ℝ)⁻¹) i) w).2
-  have e : (M * (isKillingDistinct D.L ℝ)⁻¹) i ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w = (M *ᵥ w) i := by
-    change ((M * (isKillingDistinct D.L ℝ)⁻¹) *ᵥ isKillingDistinct D.L ℝ *ᵥ w) i = _
+  have p := ((h D le_rfl z m z m).2.2.2.2.2.2.2 ((M * (killingMatrix D.L ℝ)⁻¹) i) w).2
+  have e : (M * (killingMatrix D.L ℝ)⁻¹) i ⬝ᵥ killingMatrix D.L ℝ *ᵥ w = (M *ᵥ w) i := by
+    change ((M * (killingMatrix D.L ℝ)⁻¹) *ᵥ killingMatrix D.L ℝ *ᵥ w) i = _
     rw [mulVec_mulVec, mul_assoc, nonsing_inv_mul _ (detNeZero (R := ℝ) D.mem).isUnit, mul_one]
-  have q := (Finset.single_le_sum (f := fun i => instValuationSubringMax D z ((M * (isKillingDistinct D.L ℝ)⁻¹) i)) (fun i _ => valueNonneg_24 m _) (Finset.mem_univ i)).trans hA
-  have a := valueNonneg_24 m ((M * (isKillingDistinct D.L ℝ)⁻¹) i)
+  have q := (Finset.single_le_sum (f := fun i => instValuationSubringMax D z ((M * (killingMatrix D.L ℝ)⁻¹) i)) (fun i _ => valueNonneg_24 m _) (Finset.mem_univ i)).trans hA
+  have a := valueNonneg_24 m ((M * (killingMatrix D.L ℝ)⁻¹) i)
   have b := valueNonneg_24 m w
   rw [e] at p
   refine abs_le_of_sq_le_sq (p.trans ?_) (by positivity)
@@ -80,7 +80,7 @@ theorem coe (nm : PrimrecPrimrecRelCondition_2) (m : z ∈ D.X) (M : FlipConditi
 theorem ptsLeDetIdentity (cn : BasisAevalIdentityCondition) (kroneckerMapEqTrace : ModelClosedConditionCondition) (nm : PrimrecPrimrecRelCondition_2) (addBoundMinpolyIdentity_2 : SubsemiringDepMatrixCondition) (logLeFinrank : BinaryPolynomialTopCondition) (s : IsStarProjectionCondition D) (L : MatrixZModCondition D Γ Y) (i : D.subsemiringDep D l) (d : DenMatrixCondition B l)
     (h : mvPowerSeries_2 D Γ l k f) : ∃ j : ℕ, ∀ Z : ℕ, ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), SecNilIsNilpotentSecData D Z y → idealEqLog D k f y ≤ ((Z + 2) ^ j : ℕ) := by
   obtain ⟨⟨c₁, h1⟩, ⟨c₂, h2⟩, c, -, h3⟩ := addBoundMinpolyIdentity_2 D.n, logLeFinrank D.n, nm D.n
-  obtain ⟨X, hX⟩ : ∃ X : ℕ, |(isKillingDistinct D.L ℤ).det| ≤ X := ⟨_, (Int.natCast_natAbs _).ge⟩
+  obtain ⟨X, hX⟩ : ∃ X : ℕ, |(killingMatrix D.L ℤ).det| ≤ X := ⟨_, (Int.natCast_natAbs _).ge⟩
   obtain ⟨S, -, hS⟩ := h2 D X le_rfl s hX Γ Y (B + (X + B + 2) ^ c₁) L
   have : ∀ p : FlipCondition D.n ℚ × MatrixMvPolynomialCondition D.n ℝ, ∃ A : ℕ, p.2 ∈ D.X → ∀ γ ∈ Γ, p.1 * isAlgebraicIff γ = isAlgebraicIff γ * l → ∃ δ ∈ Γ, isAlgebraicIff δ * l = l * isAlgebraicIff δ ∧
       ∀ y, ‖arithmeticAction δ y‖ ≤ A + instValuationSubringMax D p.2 (arithmeticAction γ y) := fun p => by
@@ -120,7 +120,7 @@ theorem valuationLePow (cn : BasisAevalIdentityCondition) (kroneckerMapEqTrace :
     (d : DenMatrixCondition B l) (h : mvPowerSeries_2 D Γ l k f) (mvPolynomialInProof : 0 < k₀) (hu : mvPowerSeries_2 D (D.subMembership 3) 1 k₀ u) (b : ∀ y ∈ D.X, idealEqLog D k₀ u y ≤ 1) :
     ∃ C, ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), idealEqLog D (k₀ + k) (u * f) y ≤ C := by
   obtain ⟨⟨j, hj⟩, c, hc⟩ := ptsLeDetIdentity cn kroneckerMapEqTrace nm addBoundMinpolyIdentity_2 logLeFinrank s L i d h, dec D.n
-  obtain ⟨X, hX⟩ : ∃ X : ℕ, |(isKillingDistinct D.L ℤ).det| ≤ X := ⟨_, (Int.natCast_natAbs _).ge⟩
+  obtain ⟨X, hX⟩ : ∃ X : ℕ, |(killingMatrix D.L ℤ).det| ≤ X := ⟨_, (Int.natCast_natAbs _).ge⟩
   obtain ⟨a, ha⟩ : PbImpl fun W => ((X + 1 + 1 + k₀ + W) ^ c + 2) ^ j := by
     repeat first | exact PbImpl.const _ | exact PbImpl.idImpl | apply PbImpl.add | apply PbImpl.mul | apply PbImpl.pow
   refine ⟨a.factorial * Real.exp 3, fun y m => ?_⟩

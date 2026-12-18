@@ -98,9 +98,9 @@ theorem algebraicNumbersAlgebraicNumbers (submoduleInProof_8 : MBImpl) (commuteR
   classical
   have b := submoduleInProof_8 g r M c 𝒯 hg
   obtain ⟨N, hN⟩ := degreeEqN D
-  have d0 : F.MvPolynomialIsHomogeneousCondition_9 D.θ F.AlgebraicNumbersImpl (detEqUniv g r) :=
+  have d0 : F.MvPolynomialIsHomogeneousCondition_9 D.θ F.AlgebraicNumbersImpl (upperLeftSiegelDomain g r) :=
     algebraicNumbers_11 G b1Impl hg b commuteRefl D fun T h => ⟨_, ((l.extInProof_3 g r).2.2 T h).1, fun _ a => a.1⟩
-  have pu : ∀ T ∈ detEqUniv g r, ∀ x ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IdealIndRenameBindData (D.θ T) (D.θ x) := fun T h x a =>
+  have pu : ∀ T ∈ upperLeftSiegelDomain g r, ∀ x ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IdealIndRenameBindData (D.θ T) (D.θ x) := fun T h x a =>
     (D.sep T h x a.1).2 (xMembership _ a)
   refine ⟨d0, fun K => ⟨bindMonomialSubset _ hN K, fun W => ⟨?_, ?_⟩, fun T hT => ?_⟩, fun γ hγ => ?_⟩
   · rintro ⟨𝒮, s, rfl⟩
@@ -165,10 +165,10 @@ theorem algebraicNumbersAlgebraicNumbers (submoduleInProof_8 : MBImpl) (commuteR
     have m := (h1 _).2 ⟨a, rfl⟩
     have matrixInProof_8 := distBoundEqPowBound (M := M) l b1Impl hT (isSymmInProof_3 D.symm m)
     have w := (submoduleSubmoduleEqSubmodule l D.symm hT).ge ⟨_, m, rfl⟩
-    obtain ⟨a1, a2⟩ := hα (co M (T + distBound_6 g (∑ j, a j • S j))) (by
+    obtain ⟨a1, a2⟩ := hα (co M (T + lowerRightBlock g (∑ j, a j • S j))) (by
       rintro (i | i) <;> rw [matrixInProof_8]
       exacts [mul_ne_zero (valueNeZero _) (hZImpl.2 i).2, mul_ne_zero (valueNeZero _) hc])
-    rw [← evalEqZero_38 (X := detEqUniv g r) (θ := fun x => optionEquivLeftEqZero α (co M x)) ⟨w.1, fun f h => (s w).2 f (bindMonomialSubset _ hn K h)⟩
+    rw [← evalEqZero_38 (X := upperLeftSiegelDomain g r) (θ := fun x => optionEquivLeftEqZero α (co M x)) ⟨w.1, fun f h => (s w).2 f (bindMonomialSubset _ hn K h)⟩
       a1 some o e]
     congr 2
     funext i
@@ -178,7 +178,7 @@ theorem algebraicNumbersAlgebraicNumbers (submoduleInProof_8 : MBImpl) (commuteR
         mul_div_assoc, ha]
       exact div_mul_cancel₀ _ (div_ne_zero (hZImpl.2 i).1 (hZImpl.2 i).2)
     · exact invNeZeroDivEqInvMul_2 (pu T hT _ w) _ _
-  · have fwd : ∀ γ, baseVarInProof γ → ∀ f ∈ D.isHomogeneousIdentity, ∃ f' ∈ D.isHomogeneousIdentity, ∀ T ∈ detEqUniv g r, f T = 0 ↔ f' (arithmeticActionImpl γ.1 T) = 0 := by
+  · have fwd : ∀ γ, baseVarInProof γ → ∀ f ∈ D.isHomogeneousIdentity, ∃ f' ∈ D.isHomogeneousIdentity, ∀ T ∈ upperLeftSiegelDomain g r, f T = 0 ↔ f' (arithmeticActionImpl γ.1 T) = 0 := by
       rintro γ hγ _ ⟨m, P, hP, -, rfl⟩
       obtain ⟨e, e0, h⟩ := b.mono
       obtain ⟨π, ζ, h1, h2, h3⟩ := h γ hγ

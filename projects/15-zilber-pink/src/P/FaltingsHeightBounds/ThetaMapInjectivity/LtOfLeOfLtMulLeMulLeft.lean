@@ -96,7 +96,7 @@ theorem zIdentity_30 {Ω : Matrix (Fin g) (Fin g) ℂ} (h : subringMvPolynomial 
   obtain ⟨P, hP⟩ := h.algebraMapEqAeval
   exact ⟨P.symm z, by rw [← hP]; simp⟩
 
-theorem zIdentityNeIff : MatrixSiegelCondition_3 := by
+theorem zIdentityNeIff : ThetaVectorNeZeroEven := by
   intro g N τ z hN hN2 hτ
   have h : subringMvPolynomial τ := hτ
   obtain ⟨a, rfl⟩ := zIdentity_30 h z
@@ -107,7 +107,7 @@ theorem zIdentityNeIff : MatrixSiegelCondition_3 := by
   simp only [expInProof_9, Pi.zero_apply] at e'
   rw [belowEqIsLeft h, e', mul_zero, Pi.zero_apply]
 
-theorem neIffTwoPos : MatrixSiegelCondition_28 := by
+theorem neIffTwoPos : ExistsLevelTwoThetaNeZero := by
   intro g τ hτ z
   exact Function.ne_iff.1 (zIdentityNeIff g 2 τ z two_pos dvd_rfl hτ)
 
@@ -140,7 +140,7 @@ open Complex Matrix ThetaCharacteristics.K ExplicitAbelianVarieties MvPolynomial
 
 variable {g : ℕ}
 
-theorem differentiableDifferentiableOnUniv : MatrixSiegelCondition_7 := by
+theorem differentiableDifferentiableOnUniv : ThetaJetLinearIndependentEven := by
   intro g N τ z hN hN2 hτ
   have h : subringMvPolynomial τ := hτ
   have natDegreeBound : Differentiable ℂ (periodPair 2 τ) := differentiableOn_univ.1
@@ -286,11 +286,11 @@ theorem factorialMulPos : MatrixMvPolynomialCondition_13 := by
       change eval (valuationIdentity_4 N τ a0) G' ≠ 0
       rw [ev]
       exact mul_ne_zero (pow_ne_zero _ (valueNeZero_7 _)) hz)
-  have hAlgebraMapNeZero := hl H (Finset.mem_singleton_self _)
-  rw [hPInProof_3, eval_rename] at hAlgebraMapNeZero
-  change eval (valuationIdentity_4 N τ (nNeValuation (N * k.factorial) (l 0))) G' ≠ 0 at hAlgebraMapNeZero
-  rw [ev, elimCexpIdentity_4, hvan, mul_zero] at hAlgebraMapNeZero
-  exact hAlgebraMapNeZero rfl
+  have argumentInProof_405 := hl H (Finset.mem_singleton_self _)
+  rw [hPInProof_3, eval_rename] at argumentInProof_405
+  change eval (valuationIdentity_4 N τ (nNeValuation (N * k.factorial) (l 0))) G' ≠ 0 at argumentInProof_405
+  rw [ev, elimCexpIdentity_4, hvan, mul_zero] at argumentInProof_405
+  exact argumentInProof_405 rfl
 
 end Arithmetic.AbelianHeights.HomBindEvenIffTwoDvdTheory
 

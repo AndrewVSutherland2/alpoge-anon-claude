@@ -16,30 +16,30 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {b a : M.Sub
 def subalgebraEnd_7 : subalgebraSubalgebraEnd b a →ₐ[K] (M.relDistinctSubmoduleSystem b a h).toSubmoduleSystem.subalgebraEnd := (existsSubalgebraEndSub h).choose
 
 open Classical in
-def arithmeticActionImpl (f : M.toSubmoduleSystem.subalgebraEnd) : (M.relDistinctSubmoduleSystem b a h).toSubmoduleSystem.subalgebraEnd := if hf : f ∈ subalgebraSubalgebraEnd b a then subalgebraEnd_7 h ⟨f, hf⟩ else 0
+def subquotientEnd (f : M.toSubmoduleSystem.subalgebraEnd) : (M.relDistinctSubmoduleSystem b a h).toSubmoduleSystem.subalgebraEnd := if hf : f ∈ subalgebraSubalgebraEnd b a then subalgebraEnd_7 h ⟨f, hf⟩ else 0
 
 variable {h} {f g : M.toSubmoduleSystem.subalgebraEnd}
 
-theorem arithmeticActionIdentity_9 (hf : f ∈ subalgebraSubalgebraEnd b a) : arithmeticActionImpl h f = subalgebraEnd_7 h ⟨f, hf⟩ := dite_eq_left hf
+theorem arithmeticActionIdentity_9 (hf : f ∈ subalgebraSubalgebraEnd b a) : subquotientEnd h f = subalgebraEnd_7 h ⟨f, hf⟩ := dite_eq_left hf
 
-theorem arithmeticActionEqEval : arithmeticActionImpl h 1 = 1 := (arithmeticActionIdentity_9 (one_mem _)).trans (map_one (subalgebraEnd_7 h))
+theorem arithmeticActionEqEval : subquotientEnd h 1 = 1 := (arithmeticActionIdentity_9 (one_mem _)).trans (map_one (subalgebraEnd_7 h))
 
-theorem arithmeticActionEqZero : arithmeticActionImpl h 0 = 0 := (arithmeticActionIdentity_9 (zero_mem _)).trans (map_zero (subalgebraEnd_7 h))
+theorem arithmeticActionEqZero : subquotientEnd h 0 = 0 := (arithmeticActionIdentity_9 (zero_mem _)).trans (map_zero (subalgebraEnd_7 h))
 
-theorem arithmeticActionIdentity (hf : f ∈ subalgebraSubalgebraEnd b a) (hg : g ∈ subalgebraSubalgebraEnd b a) : arithmeticActionImpl h (f * g) = arithmeticActionImpl h f * arithmeticActionImpl h g := by
+theorem arithmeticActionIdentity (hf : f ∈ subalgebraSubalgebraEnd b a) (hg : g ∈ subalgebraSubalgebraEnd b a) : subquotientEnd h (f * g) = subquotientEnd h f * subquotientEnd h g := by
   rw [arithmeticActionIdentity_9 hf, arithmeticActionIdentity_9 hg, arithmeticActionIdentity_9 (mul_mem hf hg), ← map_mul]
   rfl
 
-theorem arithmeticActionIdentity_5 (hf : f ∈ subalgebraSubalgebraEnd b a) (hg : g ∈ subalgebraSubalgebraEnd b a) : arithmeticActionImpl h (f + g) = arithmeticActionImpl h f + arithmeticActionImpl h g := by
+theorem arithmeticActionIdentity_5 (hf : f ∈ subalgebraSubalgebraEnd b a) (hg : g ∈ subalgebraSubalgebraEnd b a) : subquotientEnd h (f + g) = subquotientEnd h f + subquotientEnd h g := by
   rw [arithmeticActionIdentity_9 hf, arithmeticActionIdentity_9 hg, arithmeticActionIdentity_9 (add_mem hf hg), ← map_add]
   rfl
 
-theorem actIdentity (r : K) (hf : f ∈ subalgebraSubalgebraEnd b a) : arithmeticActionImpl h (r • f) = r • arithmeticActionImpl h f := by
+theorem actIdentity (r : K) (hf : f ∈ subalgebraSubalgebraEnd b a) : subquotientEnd h (r • f) = r • subquotientEnd h f := by
   rw [arithmeticActionIdentity_9 hf, arithmeticActionIdentity_9 (Subalgebra.smul_mem _ hf r), ← map_smul]
   rfl
 
 theorem arithmeticActionIdentity_44 {ι : Type} (s : Finset ι) {F : ι → M.toSubmoduleSystem.subalgebraEnd} (hF : ∀ i ∈ s, F i ∈ subalgebraSubalgebraEnd b a) :
-    arithmeticActionImpl h (∑ i ∈ s, F i) = ∑ i ∈ s, arithmeticActionImpl h (F i) := by
+    subquotientEnd h (∑ i ∈ s, F i) = ∑ i ∈ s, subquotientEnd h (F i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simpa using arithmeticActionEqZero
@@ -48,13 +48,13 @@ theorem arithmeticActionIdentity_44 {ι : Type} (s : Finset ι) {F : ι → M.to
     rw [Finset.sum_insert hi, Finset.sum_insert hi, arithmeticActionIdentity_5 (hF i (Finset.mem_insert_self i s)) (sum_mem hs), ih hs]
 
 theorem arithmeticActionIdentity_49 (hf : f ∈ subalgebraSubalgebraEnd b a) {S : M.Sub Unit} (hS : S ≤ a) :
-    (subInProof_31 h Unit S).subInProof_3 (arithmeticActionImpl h f) = subInProof_31 h Unit (S.subInProof_3 f) := by
+    (subInProof_31 h Unit S).subInProof_3 (subquotientEnd h f) = subInProof_31 h Unit (S.subInProof_3 f) := by
   rw [arithmeticActionIdentity_9 hf]
   exact (existsSubalgebraEndSub h).choose_spec.1 ⟨f, hf⟩ S hS
 
 def subalgebraEnd_6 (u : M.toSubmoduleSystem.subalgebraEndˣ) (hu : u.1 ∈ subalgebraSubalgebraEnd b a) (hu' : u⁻¹.1 ∈ subalgebraSubalgebraEnd b a) :
     (M.relDistinctSubmoduleSystem b a h).toSubmoduleSystem.subalgebraEndˣ :=
-  Units.mk (arithmeticActionImpl h u.1) (arithmeticActionImpl h u⁻¹.1) (by rw [← arithmeticActionIdentity hu hu', Units.mul_inv, arithmeticActionEqEval])
+  Units.mk (subquotientEnd h u.1) (subquotientEnd h u⁻¹.1) (by rw [← arithmeticActionIdentity hu hu', Units.mul_inv, arithmeticActionEqEval])
     (by rw [← arithmeticActionIdentity hu' hu, Units.inv_mul, arithmeticActionEqEval])
 
 variable (h)
@@ -88,7 +88,7 @@ theorem idealSpanIdentity_25 {A ι : Type} [Ring A] [Algebra (intermediateFieldA
 omit [Fintype B] [DecidableEq B] in
 theorem idealSpanEqArithmeticAction {M : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p)} {b a : M.Sub Unit} (h : b ≤ a) (T : WittCoordinatePolynomials.ProjectiveVarietiesCondition (elimInrDep j) →₀ M.toSubmoduleSystem.subalgebraEnd)
     (hT : ∀ I, T I ∈ subalgebraSubalgebraEnd b a) (ξ : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)) :
-    idealSpan (T.mapRange (arithmeticActionImpl h) arithmeticActionEqZero) ξ = arithmeticActionImpl h (idealSpan T ξ) := by
+    idealSpan (T.mapRange (subquotientEnd h) arithmeticActionEqZero) ξ = subquotientEnd h (idealSpan T ξ) := by
   rw [idealSpan, WittCoordinatePolynomials.val, Finsupp.sum_mapRange_index fun _ => smul_zero _, idealSpan, WittCoordinatePolynomials.val, Finsupp.sum, Finsupp.sum,
     arithmeticActionIdentity_44 _ fun I _ => Subalgebra.smul_mem _ (hT I) _]
   exact Finset.sum_congr rfl fun I _ => (actIdentity _ (hT I)).symm

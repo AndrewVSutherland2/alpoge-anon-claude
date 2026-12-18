@@ -4,7 +4,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.LengthSingletonLengthAp
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace ProjectiveDynamics.ContainsSpecialLinearImpl
+namespace ProjectiveDynamics.PreimageHeightDrop
 open MvPolynomial Module ValuationHeightToolkit
 noncomputable section
 variable {L : Type} [Field L] (O : ValuationSubring L) {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
@@ -663,4 +663,4 @@ theorem existsBasisHomogeneousSubmodule {s b₀ : ℕ} (Φ : Fin 3 → ModelEmbZ
   exact hBS (Subtype.property _)
 
 end
-end ProjectiveDynamics.ContainsSpecialLinearImpl
+end ProjectiveDynamics.PreimageHeightDrop

@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.TowerConstants.ArithmeticCondition
-import P.AbcPolynomialMethod.TowerConstants.SubmoduleRelativeInequalityAt
+import P.AbcPolynomialMethod.TowerConstants.SubmoduleAtom
 
 noncomputable section
 namespace Arithmetic.AbcPolynomialMethod

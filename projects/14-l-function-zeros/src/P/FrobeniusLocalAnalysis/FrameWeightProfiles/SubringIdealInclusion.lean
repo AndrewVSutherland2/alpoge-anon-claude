@@ -16,9 +16,9 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
 theorem idealInclusionEqIndicator (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ] L) (i F : ℕ) (τ' : L ≃ₐ[ℚ] L) (k : ℕ) (μ : ℝ) :
-    E.idealInclusion (artinLSeriesLocalResolutionData τ i F) τ' k μ =
+    E.idealInclusion (singleAt τ i F) τ' k μ =
       if τ' = τ ∧ i < E.intermediateFieldAlgebraicClosure ∧ k < F then (E.framePre_2 i).indicator 1 μ else 0 := by
-  unfold LocalResolutionData.idealInclusion artinLSeriesLocalResolutionData
+  unfold LocalResolutionData.idealInclusion singleAt
   by_cases hτ : τ' = τ
   · by_cases hi : i < E.intermediateFieldAlgebraicClosure
     · rw [Finset.sum_eq_single i]
@@ -38,7 +38,7 @@ theorem idealInclusionEqIndicator (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ
       simp [hτ]
 
 theorem idealInclusionBound_9 (E : LocalResolutionData L) (f : MvPolynomialSubringCondition L) (τ : L ≃ₐ[ℚ] L) (i : ℕ) (τ' : L ≃ₐ[ℚ] L) (k : ℕ)
-    (μ : ℝ) : E.idealInclusion (artinLSeriesLocalResolutionData τ i (f τ i)) τ' k μ ≤ E.idealInclusion f τ' k μ := by
+    (μ : ℝ) : E.idealInclusion (singleAt τ i (f τ i)) τ' k μ ≤ E.idealInclusion f τ' k μ := by
   rw [idealInclusionEqIndicator]
   by_cases hc : τ' = τ ∧ i < E.intermediateFieldAlgebraicClosure ∧ k < f τ i
   · rw [if_pos hc, hc.1]
@@ -53,7 +53,7 @@ theorem idealInclusionBound_9 (E : LocalResolutionData L) (f : MvPolynomialSubri
     exact zero_le
 
 theorem subringIdealInclusion_3 (E : LocalResolutionData L) {m : ℕ} {f : MvPolynomialSubringCondition L} (h : MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.idealInclusion f))
-    (τ : L ≃ₐ[ℚ] L) (i : ℕ) : MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.idealInclusion (artinLSeriesLocalResolutionData τ i (f τ i))) := by
+    (τ : L ≃ₐ[ℚ] L) (i : ℕ) : MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.idealInclusion (singleAt τ i (f τ i))) := by
   intro τ'
   obtain ⟨⟨-, -, -, hz⟩, -, h1⟩ := h τ'
   have hle := idealInclusionBound_9 E f τ i τ'
@@ -61,11 +61,11 @@ theorem subringIdealInclusion_3 (E : LocalResolutionData L) {m : ℕ} {f : MvPol
     fun k μ => (hle k μ).trans (h1 k μ)⟩
   · intro k
     by_cases hc : τ' = τ ∧ i < E.intermediateFieldAlgebraicClosure ∧ k < f τ i
-    · have hf : E.idealInclusion (artinLSeriesLocalResolutionData τ i (f τ i)) τ' k = (E.framePre_2 i).indicator 1 :=
+    · have hf : E.idealInclusion (singleAt τ i (f τ i)) τ' k = (E.framePre_2 i).indicator 1 :=
         funext fun μ => by rw [idealInclusionEqIndicator, if_pos hc]
       rw [hf]
       exact measurable_const.indicator (MeasurableSetBiUnionOneAddMulLePowTheory.measurableSetInProof_15 E i)
-    · have hf : E.idealInclusion (artinLSeriesLocalResolutionData τ i (f τ i)) τ' k = 0 :=
+    · have hf : E.idealInclusion (singleAt τ i (f τ i)) τ' k = 0 :=
         funext fun μ => by rw [idealInclusionEqIndicator, if_neg hc]; rfl
       rw [hf]
       exact measurable_const

@@ -14,7 +14,7 @@ variable {D : Dt} {m : ℕ} (ρ : Fin D.n → FlipCondition m ℚ) (ψ a : FlipC
 def elimCard_3 (x : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition m ℝ := ∑ k, x k • matrixInProof_6 (ρ k)
 def Lift (h : FlipCondition D.n ℝ) (A : FlipCondition m ℝ) : Prop := Aᵀ * matrixInProof_6 ψ * A = matrixInProof_6 ψ ∧ A * matrixInProof_6 a = matrixInProof_6 a * A ∧ ∀ x, A * elimCard_3 ρ x = elimCard_3 ρ (h *ᵥ x) * A
 structure subsemiringMvPolynomial (y : MatrixMvPolynomialCondition D.n ℝ) (t : Fin 2 → FlipCondition D.n ℚ) (e : Fin 2 → FlipCondition m ℚ) (X : ℕ) (q : ℚ) : Prop where
-  cut : IsStarProjectionCondition D ∧ y ∈ D.X ∧ |(isKillingDistinct D.L ℤ).det| ≤ X ∧ ∀ i, aevalIff_2 (t i) y = y
+  cut : IsStarProjectionCondition D ∧ y ∈ D.X ∧ |(killingMatrix D.L ℤ).det| ≤ X ∧ ∀ i, aevalIff_2 (t i) y = y
   pair : Pair D m ρ ψ a z t e ∧ a ≠ 0 ∧ ElimInrCondition_2 ρ ψ z y
   hcAnd : ∀ c : FlipCondition m ℚ, c * a = a * c → (∀ i, c * ρ i = ρ i * c) → c ∈ Algebra.adjoin ℚ {a}
   cenImpl : ∀ i (c : FlipCondition m ℚ), c * a = a * c → (∀ x, t i *ᵥ x = x → c * ∑ k, x k • ρ k = (∑ k, x k • ρ k) * c) → c * e i = e i * c
@@ -73,7 +73,7 @@ def UniformUniformBoundsCondition : Prop := ∀ m, ∃ c : ℕ, ∀ (ψ a : Flip
           fromBlocks j 0 0 (SiegelModularVarieties.ofRealIdentity (τ 1)) * φ.map Rat.cast ∧ ((fromBlocks ψ 0 0 (-J (Fin g) ℚ))⁻¹ * φᵀ *
             fromBlocks ψ 0 0 (-J (Fin g) ℚ) * φ).trace ≤ (X + B + 2) ^ c
 def PtsMatrixCondition : Prop := ∀ D₀ m₀ ρ₀ matrixInProof_953 a₀ z₀ y₀ t₀ e₀ i H₀ φ₀ c₀ y' s₀ j H₁ φ₁ c₁ e₁, CardSubMembershipCondition (D := D₀) (m := m₀) ρ₀ matrixInProof_953 a₀ y₀ z₀ t₀ e₀ →
-  MatrixRankEvalDistinctSpanData D₀ (t₀ i) H₀ φ₀ c₀ → CutOutInWeightImpl H₀ y' s₀ → MatrixRankEvalDistinctSpanData H₀ (s₀ j) H₁ φ₁ c₁ → e₁ * e₀ i = e₁ → (∀ b ∈ CommuteIsHomogeneousCondition ρ₀ a₀ φ₀, b * matrixInProof_8 e₁ = matrixInProof_8 e₁ * b) →
+  MatrixRankEvalDistinctSpanData D₀ (t₀ i) H₀ φ₀ c₀ → FixingInvolutionPair H₀ y' s₀ → MatrixRankEvalDistinctSpanData H₀ (s₀ j) H₁ φ₁ c₁ → e₁ * e₀ i = e₁ → (∀ b ∈ CommuteIsHomogeneousCondition ρ₀ a₀ φ₀, b * matrixInProof_8 e₁ = matrixInProof_8 e₁ * b) →
   submonoidInProof_5 ρ₀ matrixInProof_953 a₀ (aevalIff_2 φ₀ y' + c₀) (φ₀ * φ₁) e₁ → ∀ n, ∃ c : ℕ, ∀ D ι X t m ρ ψ a z e q α l e' H φ ι' s l' H' φ' z', D.n ≤ n →
     PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → subsemiringMvPolynomial (m := m) ρ ψ a z (aevalIff_2 ι y₀) t e X q → SubmoduleParSubalgebraMatrixBindData ρ ψ a z ι ρ₀ matrixInProof_953 a₀ z₀ e₀ e X → submonoidInProof_4 D X α →
     l * α = α * t i → subringInProof_7 ρ ψ a (matrixInProof_6 α) (e i) e' → MatrixRankEvalDistinctSpanData D l H φ (aevalIff_2 (α * ι) c₀) → DenMatrixCondition 1 φ → φ * ι' = α * ι * φ₀ → PrimeMatrixCondition H₀ H ι' X X →

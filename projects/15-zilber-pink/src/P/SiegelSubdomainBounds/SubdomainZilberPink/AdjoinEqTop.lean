@@ -9,7 +9,7 @@ open SiegelModularVarieties hiding ClosedImpl ClosedCondition monotoneInProof_2 
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ} {𝔥 : Lie g} {G : Type} [Group G] {a : G → Pt g → Pt g} {j : G → Pt g → ℂ} {ν : Pt g → ℝ}
 
-theorem mvPolynomialEqAdjoin (l1 : coefficientNormImpl) (D : CardSubMembershipCondition 𝔥 a j ν) (γ : G) (𝔨 : Lie g) (le : 𝔨 ≤ 𝔥) : ∃ lieComap ≤ 𝔥, a γ '' existsSurjectiveMapRingHom 𝔨 = existsSurjectiveMapRingHom lieComap := by
+theorem mvPolynomialEqAdjoin (l1 : ComplexStructureFacts) (D : CardSubMembershipCondition 𝔥 a j ν) (γ : G) (𝔨 : Lie g) (le : 𝔨 ≤ 𝔥) : ∃ lieComap ≤ 𝔥, a γ '' existsSurjectiveMapRingHom 𝔨 = existsSurjectiveMapRingHom lieComap := by
   obtain ⟨φ, ψ, h1, h3⟩ := D.rat γ
   have h2 : ∀ τ ∈ existsSurjectiveMapRingHom 𝔥, ∀ Y, OfRealFromRowsCondition τ Y → OfRealFromRowsCondition (a γ τ) (ψ Y) := fun τ h Y c =>
     (((l1 g).1 _ ((D.mul τ h).2 γ).1.1).2.2.2.2 _).2 (by rw [h3 τ h, (((l1 g).1 τ h.1).2.2.2.2 Y).1 c])
@@ -64,7 +64,7 @@ theorem ratDifferentiableOnMem (D : CardSubMembershipCondition 𝔥 a j ν) (γ 
   rw [mul_assoc, ← mul_pow]
   exact mul_le_mul (le_abs_self C) (pow_le_pow_left₀ h6Impl h7 n) (pow_nonneg h6Impl n) (abs_nonneg C)
 
-theorem adjoinEqTop_6 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (n2Impl : F.submoduleMatrix_16) (q : F.SubgroupClosedCondition) : ExplicitConstantsFormCondition := by
+theorem adjoinEqTop_6 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (n2Impl : F.submoduleMatrix_16) (q : F.SubgroupClosedCondition) : ExplicitConstantsFormCondition := by
   intro iffClosedForms isSymmEqFromRows singleMembership g 𝔥 G _ a j ν d totalDegreeIffEval τ hτ
   have am := fun γ x hx => ((d.mul x hx).2 γ).1
   have mu := fun δ γ x hx => (((d.mul x hx).2 γ).2 δ).1
@@ -141,13 +141,13 @@ theorem adjoinEqTop_6 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterConditio
       rw [st _ (generalPositionDominates k1Impl)]; exact e.trans (ssImpl _ (generalPositionDominates k1Impl)).symm⟩, by
       rintro ⟨_, ⟨𝔨, k1Impl, k2Impl, rfl⟩, rfl⟩
       exact ⟨𝔨, k1Impl, k2Impl, by rw [st _ (generalPositionDominates k1Impl)]; exact ssImpl _ (generalPositionDominates k1Impl)⟩⟩) ⟨primrecGtPair, hPrimrecGt⟩
-  have hu : ∀ W, isGaloisLeFinrank (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
+  have hu : ∀ W, hull (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
     ⟨fun ⟨x, u, γ, e⟩ => ⟨γ, trivial, x, u, e⟩, fun ⟨γ, _, x, u, e⟩ => ⟨x, u, γ, e⟩⟩
   refine ⟨⟨fun x hx => ?_, fun W h => (hu W).trans ((iffClosedForms g 𝔥 G a j ν d ⊤ W).1 h).2, q4Impl.1, ?_, q4Impl.2⟩, q5 primrecGt,
     n2Impl _ _ _ _ q1Impl q4Impl (q5 primrecGt)⟩
   · have s := singleton_subset_iff.2 hx
     have b := p2 x hx
-    rw [show isGaloisLeFinrank (fun p q => ∃ γ ∈ Γ, q = arithmeticActionImpl γ.1.1 p) {x} = inrBound (fun δ : subgroupInProof_19 𝔥 => arithmeticActionImpl δ.1.1) Γ {x} from Set.ext fun _ =>
+    rw [show hull (fun p q => ∃ γ ∈ Γ, q = arithmeticActionImpl γ.1.1 p) {x} = inrBound (fun δ : subgroupInProof_19 𝔥 => arithmeticActionImpl δ.1.1) Γ {x} from Set.ext fun _ =>
       ⟨fun ⟨x, u, γ, v, e⟩ => ⟨γ, v, x, u, e⟩, fun ⟨γ, v, x, u, e⟩ => ⟨x, u, γ, v, e⟩⟩, st _ s] at b
     rw [hu, ← ssImpl _ s]
     exact q2Impl _ b

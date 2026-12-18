@@ -17,13 +17,13 @@ variable {𝔽 O : Type} [Field 𝔽] [CharZero 𝔽] [CommRing O] [IsDomain O] 
 theorem toFLeMatrix_3 (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) O} (hg : g.det = 1)
     {x : OnePoint (AlgebraicClosureZMod P)} (hgx : g.map ι = toZeroMatrix x) {y : M.F} {n : ℕ} (hy : IsIntegerStepWithin y n) {q : ℕ}
     (hq : 2 * n ≤ q) :
-    c.matrixLimUnder (toF g) y n ≤ conePairing (Z.resInProof y) (Z.resInProof_2 c (onePointMatrix (toZeroMatrix x))) + Z.ValuationLamCondition c x q := by
+    c.matrixLimUnder (toF g) y n ≤ conePairing (Z.resInProof y) (Z.resInProof_2 c (firstRowKernelVector (toZeroMatrix x))) + Z.ValuationLamCondition c x q := by
   have hG := Z.toFLeMatrix c hg hgx hy hq
   have hd : (toZeroMatrix x).det ≠ 0 := by rw [matrixEqOne_2]; exact one_ne_zero
   have hyR := Z.supportMonomialRes_2 hy
   rw [← SaturatedFiltration.natAbsInlBoundEq hd (Z.stepRes c) hyR] at hG
   have hf := SaturatedFiltration.matrixBound_3 hd (Z.stepRes c) (Z.resInProof y)
-  have he : Z.resInProof_2 c (onePointMatrix (toZeroMatrix x)) = (Z.stepRes c).fiber (onePointMatrix (toZeroMatrix x)) := rfl
+  have he : Z.resInProof_2 c (firstRowKernelVector (toZeroMatrix x)) = (Z.stepRes c).fiber (firstRowKernelVector (toZeroMatrix x)) := rfl
   rw [he]
   linarith
 

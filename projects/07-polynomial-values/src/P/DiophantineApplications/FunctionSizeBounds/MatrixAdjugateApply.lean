@@ -64,7 +64,7 @@ private lemma sumLeLog_23 {F α ι : Type} [Field F] [NumberField F] (S : Finset
   have hmul := mulHeightLeTotalWeight s z (∑ a ∈ S, y a) (by positivity) hExpBound_8 hnon
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hw : (totalWeight F : ℝ) = finrank ℚ F := by rw [NumberField.totalWeight_eq_finrank]
-  have differentiableOnEqExp : logHeight₁ (∑ a ∈ S, y a) ≤
+  have argumentInProof_397 : logHeight₁ (∑ a ∈ S, y a) ≤
       finrank ℚ F * Real.log #S + ∑ i ∈ s, logHeight₁ (z i) := by
     rw [logHeight₁_eq_log_mulHeight₁]
     calc Real.log (mulHeight₁ (∑ a ∈ S, y a))
@@ -179,7 +179,7 @@ private theorem detLeSupportHouse {F : Type} [Field F] [NumberField F] (r e : �
         _ = (r + e + 2) ^ (2 * r) := by ring
     have hcard1 : (0 : ℝ) < #((univ : Finset (Equiv.Perm (Fin r))) ×ˢ
         Fintype.piFinset (fun _ : Fin r ↦ range (e + 1))) := by exact_mod_cast hS.card_pos
-    have differentiableOnEqExp : Real.log #((univ : Finset (Equiv.Perm (Fin r))) ×ˢ
+    have argumentInProof_397 : Real.log #((univ : Finset (Equiv.Perm (Fin r))) ×ˢ
         Fintype.piFinset (fun _ : Fin r ↦ range (e + 1))) ≤
           ((2 * r * (r + e + 2) : ℕ) : ℝ) := by
       calc Real.log #((univ : Finset (Equiv.Perm (Fin r))) ×ˢ

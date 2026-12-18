@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl.LamNumberFieldCondition
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory Parshin.SlopeInequality.MatrixAddRightEmbeddingData
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 open scoped Classical
 
 abbrev FamElimInrDepNilData (r M : ℕ) : Type := Fin r × Fin M ⊕ Fin r × Fin M
@@ -28,7 +28,7 @@ variable [IrreducibleSubmoduleCondition k K] {s L : ℕ} {b : Fin s → k} (hb :
   (hQ : Set.range Q = normLePow X b L)
 include hb hw hL hQ
 
-theorem Dual.isomorphicImpl (evalIdentity_4 : PointsImpl) (h : Dual X Q w σ A f) (h' : Dual X Q w σ A' f') : A = A' := by
+theorem Dual.unique (evalIdentity_4 : EvalAtPlaces) (h : Dual X Q w σ A f) (h' : Dual X Q w σ A' f') : A = A' := by
   choose g hg using fun i => (Submodule.mem_span_range_iff_exists_fun k).1 (h.1.2 ▸ BijectiveOfRealCondition.zModIff h'.1 i)
   have e := ((evalIdentity_4 k K X s b hb L w M Q r f hw hL hQ (BijectiveOfRealCondition.zModIff h.1)).2.1 r (.of g)).1
   simp only [Matrix.of_apply, hg] at e
@@ -42,7 +42,7 @@ theorem Dual.isomorphicImpl (evalIdentity_4 : PointsImpl) (h : Dual X Q w σ A f
   rcases t with t | t
   exacts [(h.2.2.1 t).trans (h'.2.2.1 t).symm, (h.2.2.2 t).trans (h'.2.2.2 t).symm]
 
-theorem isIntegralDistinct_2 (no : DataImpl.SubMatrixLowRelEqCases) (h : BijectiveOfRealCondition X w f) : ∃ (σ : Fin r → Fin M) (A : FamElimInrDepNilData r M → k) (f : Fin r → K),
+theorem isIntegralDistinct_2 (no : BranchFrames.SubMatrixLowRelEqCases) (h : BijectiveOfRealCondition X w f) : ∃ (σ : Fin r → Fin M) (A : FamElimInrDepNilData r M → k) (f : Fin r → K),
     Dual X Q w σ A f := by
   obtain ⟨σ, f, h1, h2⟩ := (no k K X s b hb L w M Q r f hw hL hQ (BijectiveOfRealCondition.zModIff h) h).1
   refine ⟨σ, Sum.elim (fun t => (Q t.2).val (f t.1)) fun t => (Q t.2).val (X.D (f t.1)), f, h1, fun t => ?_,
@@ -162,7 +162,7 @@ theorem submoduleGt_37 (minAnalyticAt : roleInProof) (wl : SubCondition_3) (Γ :
     (submoduleGtDual minAnalyticAt wl 7 _ p' (d 7) (hM.comp t) (intermediateFieldGt hy' fun _ t => .inr (.inr (.inr (.inl t)))) hQ)
     (submoduleGtDual minAnalyticAt wl 17 _ p' (d 17) (hM.comp t) (intermediateFieldGt hy' fun _ t => .inr (.inr (.inr (.inr t)))) hQ)
 
-theorem inlGt_4 (evalIdentity_4 : PointsImpl) (relIndexNeZero : CoeffFrameCondition) (π : IdealIndRenameBindData) (C : FieldAlgTopParData) : ValFrameCondition .inl fun y => ChainLiftValidData π y C := fun c => by
+theorem inlGt_4 (evalIdentity_4 : EvalAtPlaces) (relIndexNeZero : CoeffFrameCondition) (π : IdealIndRenameBindData) (C : FieldAlgTopParData) : ValFrameCondition .inl fun y => ChainLiftValidData π y C := fun c => by
   have one (X : Frame ℂ C.K) (Q) : {y | (∃ e, DistCondition π.g 2 2 π.N π.N C.z X (fun i => c (.inr i)) e) ∧ LimTendstoAtTopAntiData π y X Q ∧
       y ∘ .inl = c}.Subsingleton := by
     rintro y ⟨⟨e, hf⟩, ⟨h0, ⟨_, h₁⟩, ⟨_, h₂⟩, ⟨_, h₃⟩, _, h₄⟩, rfl⟩ y' ⟨-, ⟨h0Impl, ⟨_, h₁'⟩, ⟨_, h₂'⟩, ⟨_, h₃'⟩, _, hPowDvdAdd⟩, hc⟩
@@ -170,10 +170,10 @@ theorem inlGt_4 (evalIdentity_4 : PointsImpl) (relIndexNeZero : CoeffFrameCondit
     funext v
     rcases v with t | t | (t | t) | t | t
     exacts [(congrFun hc t).symm, (h0.2 t).trans (h0Impl.2 t).symm,
-      congrFun (h₁.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₁') t,
-      congrFun (h₂.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₂') t,
-      congrFun (h₃.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₃') t,
-      congrFun (h₄.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 hPowDvdAdd) t]
+      congrFun (h₁.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₁') t,
+      congrFun (h₂.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₂') t,
+      congrFun (h₃.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₃') t,
+      congrFun (h₄.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 hPowDvdAdd) t]
   refine ((relIndexNeZero ℂ C.K C.z π.g 2 2 π.N π.s).1.biUnion fun X _ =>
     (cardLeN_3 (normLePow X (fun i => c (.inr i)) (33 * π.N ^ 2)) π.M).biUnion fun Q _ => (one X Q).countable).mono ?_
   rintro y ⟨⟨X, e, h1, Q, h2⟩, rfl⟩

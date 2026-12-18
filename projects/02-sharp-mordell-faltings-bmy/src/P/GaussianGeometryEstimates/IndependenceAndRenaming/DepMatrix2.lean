@@ -59,9 +59,9 @@ private theorem lamLeMul {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDepD
   have f4 : (K.Q : ℝ) ^ 11 * K.lam * (K.erImpl 60 + k / (K.Q : ℝ) ^ 15 + K.S.algebraicIndependentEqZero) =
       K.lam * ((K.Q : ℝ) ^ 11 * K.erImpl 60) + (K.Q : ℝ) ^ 11 * K.lam * (k / (K.Q : ℝ) ^ 15) +
         (K.Q : ℝ) ^ 11 * (K.lam * K.S.algebraicIndependentEqZero) := by ring
-  have subNeZero := (hK.valuePos_4 10).le
-  have a1 := mul_le_mul_of_nonneg_left hny subNeZero
-  have a2 := mul_le_mul_of_nonneg_left hnx subNeZero
+  have argumentInProof_440 := (hK.valuePos_4 10).le
+  have a1 := mul_le_mul_of_nonneg_left hny argumentInProof_440
+  have a2 := mul_le_mul_of_nonneg_left hnx argumentInProof_440
   have hMulEqZeroIdentity : (K.Q : ℝ) * K.erImpl 10 = K.erImpl 9 := hK.addIdentity_58 9
   have a3 : K.erImpl 10 * (K.Q * K.lam) = K.erImpl 9 * K.lam := by rw [← hMulEqZeroIdentity]; ring
   have a4Impl := mul_le_mul_of_nonneg_left hk₂ hk0Impl
@@ -125,10 +125,10 @@ theorem depMatrix_3 : DepConditionCondition_23 := by
     hlowImpl.2.1 hPointSubmoduleBound a.integralIdentity hp hK.valuePos_3.le (hK.valuePos_4 10).le hdist (hb y) htop hDx
   have hC : K.S.c₀ * (K.S.ratFuncSubmodule : ℝ) * Real.log (2 * K.S.ratFuncSubmodule) ≤ K.J * (1 / (K.Q : ℝ) ^ 60) := by
     have hR1 : (1 : ℝ) ≤ K.S.ratFuncSubmodule := by exact_mod_cast K.S.one_le
-    have differentiableOnEqExp : Real.log (2 * K.S.ratFuncSubmodule) ≤ 2 * K.S.ratFuncSubmodule :=
+    have argumentInProof_397 : Real.log (2 * K.S.ratFuncSubmodule) ≤ 2 * K.S.ratFuncSubmodule :=
       (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
     calc K.S.c₀ * (K.S.ratFuncSubmodule : ℝ) * Real.log (2 * K.S.ratFuncSubmodule) ≤ K.S.c₀ * K.S.ratFuncSubmodule * (2 * K.S.ratFuncSubmodule) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg K.S.bGt.nonneg (by linarith))
+          mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg K.S.bGt.nonneg (by linarith))
       _ = 2 * K.S.c₀ * (K.S.ratFuncSubmodule : ℝ) ^ 2 := by ring
       _ ≤ K.J / (K.Q : ℝ) ^ 60 := hK.lamBinEntropy
       _ = _ := by ring

@@ -427,7 +427,7 @@ private theorem hprimeExacts_4 (hVC : WeierstrassCurveVariableChange)
     have : jInv (W.baseChange L) = 0 := by simp [jInv, h0]
     rw [this] at aevalInProof_80
     norm_num [h1728] at aevalInProof_80
-  have hValueNeZero_19 : j₀ = 0 → (W.baseChange L).c₆ ≠ 0 := by
+  have argumentInProof_432 : j₀ = 0 → (W.baseChange L).c₆ ≠ 0 := by
     rintro rfl h0
     have : jInv (W.baseChange L) = 1728 := by
       rw [jInv, div_eq_iff hBaseChangeEqAlgebraMap]
@@ -435,7 +435,7 @@ private theorem hprimeExacts_4 (hVC : WeierstrassCurveVariableChange)
     rw [this] at aevalInProof_80
     norm_num [h1728] at aevalInProof_80
   obtain ⟨L', _, _, _, w', r, t₀, C, s, hr, hvalImpl, ht₀, hC, hs, hPBoundHprime⟩ :=
-    hNF L (W.baseChange L) w j₀ p hBaseChangeEqAlgebraMap hp hMulLeAdd hc₄ hValueNeZero_19 h6Impl (hjL ▸ hCoeffIdentity_27) aevalInProof_80
+    hNF L (W.baseChange L) w j₀ p hBaseChangeEqAlgebraMap hp hMulLeAdd hc₄ argumentInProof_432 h6Impl (hjL ▸ hCoeffIdentity_27) aevalInProof_80
   obtain ⟨ε, hε⟩ := hVC L' ((W.baseChange L).baseChange L') C
   let matrixInProof_24 : ((W.baseChange L).baseChange L').toAffine.Point :=
     Affine.Point.map (W' := W.baseChange L) (Algebra.ofId L L') T

@@ -132,15 +132,15 @@ theorem canonicalHeights_5 : SubgroupZModSubalgebraCondition_3 := fun univPiFins
     .mul_left ((Nat.coprime_primes Nat.prime_three v.hp.1).2 (by omega)) (cp.pow_left i)⟩
   obtain ⟨W, hW⟩ := addBound_87 (p := l) (fun i => (w (3 * l ^ i)).1) fun i => expSym_4 (dvd_mul_left _ 3)
     ((h.zModIdentity _ (L i)).2 _ (L _) (mul_dvd_mul_left 3 (pow_dvd_pow l i.le_succ)))
-  have artinLSeriesCutOutInWeight_3 := existsIsAlgebraic_5 (L := D.L) hW (v := (w (3 * l ^ 1))⁻¹.1) (by rw [Units.inv_mul]; exact expSym_3) fun i x =>
+  have argumentInProof_172 := existsIsAlgebraic_5 (L := D.L) hW (v := (w (3 * l ^ 1))⁻¹.1) (by rw [Units.inv_mul]; exact expSym_3) fun i x =>
     (((canonicalHeights D 3).1 _).1 (h.zModIdentity _ (L i)).1).1.1 x ▸ expSym_3
   have padicAlgCl_2 : ∀ A : FlipCondition D.n ℤ, matrixMvPolynomial j (isHomogeneousDvdCastRingHom l A) = A.map Int.cast := fun A => Matrix.ext fun _ _ =>
     map_intCast (j.comp PadicInt.Coe.ringHom) _
   refine ⟨matrixMvPolynomial j W, ?_, ?_⟩
   · have i := lv _ (inv_mem (h.zModIdentity _ (L 2)).1)
     rw [← one_mul (matrixMvPolynomial j W), ← (idealIdentityIdentity (w (3 * l ^ 2))).1, mul_assoc]
-    refine mul_mem (lv _ (h.zModIdentity _ (L 2)).1) (inr D _ ⟨(IsUnit.of_mul_eq_one _ (idealIdentityIdentity _).1).mul (artinLSeriesCutOutInWeight_3.1.map _),
-      (withLpEqStar i).1.mul (mapMatrixInProof _ artinLSeriesCutOutInWeight_3.2)⟩ ((congrArg CharZeroModelCondition_2 ((map_mul (matrixMvPolynomial j) _ W).trans (congrArg (· * _) (padicAlgCl_2 _)))).mp
+    refine mul_mem (lv _ (h.zModIdentity _ (L 2)).1) (inr D _ ⟨(IsUnit.of_mul_eq_one _ (idealIdentityIdentity _).1).mul (argumentInProof_172.1.map _),
+      (withLpEqStar i).1.mul (mapMatrixInProof _ argumentInProof_172.2)⟩ ((congrArg CharZeroModelCondition_2 ((map_mul (matrixMvPolynomial j) _ W).trans (congrArg (· * _) (padicAlgCl_2 _)))).mp
         (oneLtValuation _ l j _ fun s t => (mulDvdPow l).trans (powIffMinpolyIdentity_2.2 ?_ s t))))
     rw [map_mul, minpolyIdentityIdentity_18, hW, ← map_mul, Units.inv_mul, map_one, map_one]
   generalize mvPolynomialInProof_20 : q ^ _ = d at hB

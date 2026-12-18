@@ -136,7 +136,7 @@ namespace Corollaries.Curves
 open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.EffectiveForm AbcStatement Corollaries.ModelValuationSubringFieldAdjoinData
 
 theorem integralInProof_6 : CorollariesIntegralCondition := by
-  have hArithmeticIdentity_18 : ValuationConditionJumpCondition := Arithmetic.V.EffectiveForm.iterateSuccPos
+  have hArithmeticIdentity_18 : GrowthIterationLaws := Arithmetic.V.EffectiveForm.iterateSuccPos
   have hCorollariesCurvesIdentity : CharZeroTranscendentalCondition := corollariesCurves
   have hFrame_68 : NumberFieldIsIntegralCondition := hspanLinearMap
   have hFrame_49 : CharZeroTranscendentalCondition_2 := isAlgebraicZeroHcomapEq hCorollariesCurvesIdentity hFrame_68

@@ -43,7 +43,7 @@ private theorem prodIdentityEqIsHomogeneous_2 (β : σ) :
     (d.prodIdentity_5 β 0).up = isHomogeneousInProof (d.b.logLeNatAbs β) ((d.b.X β).ζ (isHomogeneousMemAlgebraMap (basisVec 0) (j β + 1))) := by
   rw [prodIdentityEqIsHomogeneous, _root_.zero_smul, add_zero]
 
-private def prodIdentity_108 : σ × Bool → ArithmeticProofFramework.PrimePowerModules.MatrixZModCondition W.M
+private def prodIdentity_108 : σ × Bool → ArithmeticProofFramework.PrimePowerModules.OppositeFiltrationPair W.M
   | (β, false) => d.prodIdentity_5 β 0
   | (β, true) => d.uEqToLex β
 
@@ -52,13 +52,13 @@ private theorem prodIdentityEqAdd : ∀ q, (prodIdentity_108 d q).up = ζ E (inr
   | (β, true) => isHomogeneousEqAdd_4 d β le_rfl
 
 private def subInProof_185 : MeasurableSpaceMeasureFinCellData (σ × Bool → ℝ) (W.M.Sub Unit) :=
-  d.C.comapSubmodule (flat σ) (flat σ).measurable
+  d.C.map (flat σ) (flat σ).measurable
 
 private theorem subMembershipEqAdd_5 : ∃ f : σ × Bool → Lp ℝ 2 (subInProof_185 d).ν,
     (∀ q, f q =ᵐ[(subInProof_185 d).ν] fun x => x q) ∧
       ∀ q, (subInProof_185 d).subMembership (f q) = ζ E (inrEqPow n q (j q.1 + 1)) := by
   have cells : ∀ q a, (subInProof_185 d).cell {x | a ≤ x q} = (prodIdentity_108 d q).up.step a ∧
-      (subInProof_185 d).cell {x | a ≤ -x q} = (prodIdentity_108 d q).totalDegreeIffEval.step a := by
+      (subInProof_185 d).cell {x | a ≤ -x q} = (prodIdentity_108 d q).down.step a := by
     rintro ⟨β, _ | _⟩ a
     · exact ⟨d.cellIff_2.hCellEqProdIdentity β a, d.cellIff_2.hCellEqProdIdentity_2 β a⟩
     · exact ⟨d.cellIff_2.hCellEqStep β a, d.cellIff_2.hCellEqStep_2 β a⟩

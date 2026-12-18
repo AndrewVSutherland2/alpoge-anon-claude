@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
 @[expose] public section
 
@@ -27,20 +27,20 @@ theorem polynomialNeNum (x : ι → X) (y : κ → X) :
   obtain ⟨g, hg⟩ := aevalAevalEqEvalEval (x := y) (w := w) (e ▸ subset_union_right)
   exact ⟨n, w, f, g, hw, hf, hg⟩
 
-theorem comapSubmoduleEqS {f : ι → κ} (hf : Injective f) (S : M.Sub ι) : (S.comap (selImpl R f)).map (selImpl R f) = S := by
+theorem comapEqS {f : ι → κ} (hf : Injective f) (S : M.Sub ι) : (S.comap (selImpl R f)).map (selImpl R f) = S := by
   refine Sub.ext fun y => ⟨fun h => ?_, fun h => ?_⟩
   · obtain ⟨x, hx, rfl⟩ := Sub.selIff.1 h
-    exact Sub.comapSubmoduleIff_2.1 hx
+    exact Sub.comapIff_2.1 hx
   · have e : extend f y 0 ∘ f = y := extend_comp hf y 0
-    exact Sub.selIff.2 ⟨_, Sub.comapSubmoduleIff_2.2 (e.symm ▸ h), e⟩
+    exact Sub.selIff.2 ⟨_, Sub.comapIff_2.2 (e.symm ▸ h), e⟩
 
-theorem comapSubmoduleEqSel_2 (f : ι → κ) (T : M.Sub (ι ⊕ μ)) :
+theorem comapEqSel_2 (f : ι → κ) (T : M.Sub (ι ⊕ μ)) :
     (T.comap (selImpl R (Sum.map f id))).map (selImpl R Sum.inl) = (T.map (selImpl R Sum.inl)).comap (selImpl R f) := by
   refine Sub.ext fun y => ⟨fun h => ?_, fun h => ?_⟩
   · obtain ⟨x, hx, rfl⟩ := Sub.selIff.1 h
-    exact Sub.comapSubmoduleIff_2.2 (Sub.selIff.2 ⟨_, Sub.comapSubmoduleIff_2.1 hx, rfl⟩)
-  · obtain ⟨x, hx, e⟩ := Sub.selIff.1 (Sub.comapSubmoduleIff_2.1 h)
-    refine Sub.selIff.2 ⟨Sum.elim y (x ∘ Sum.inr), Sub.comapSubmoduleIff_2.2 ?_, rfl⟩
+    exact Sub.comapIff_2.2 (Sub.selIff.2 ⟨_, Sub.comapIff_2.1 hx, rfl⟩)
+  · obtain ⟨x, hx, e⟩ := Sub.selIff.1 (Sub.comapIff_2.1 h)
+    refine Sub.selIff.2 ⟨Sum.elim y (x ∘ Sum.inr), Sub.comapIff_2.2 ?_, rfl⟩
     convert hx using 1
     funext k
     cases k with
@@ -57,7 +57,7 @@ def pull {α : Type} (x : α → X) (S : M.Sub α) : Submodule R (X → M.W) := 
 theorem frameIff {α : Type} {x : α → X} {S : M.Sub α} {ω : X → M.W} : ω ∈ pull x S ↔ ω ∘ x ∈ S.1 := Iff.rfl
 
 theorem pullIdentity_9 (z : κ → X) (f : ι → κ) (S : M.Sub ι) : pull (z ∘ f) S = pull z (S.comap (selImpl R f)) :=
-  Submodule.ext fun _ => by rw [frameIff, frameIff, Sub.comapSubmoduleIff_2]; rfl
+  Submodule.ext fun _ => by rw [frameIff, frameIff, Sub.comapIff_2]; rfl
 
 theorem pullIdentity_20 (x : ι → X) (S T : M.Sub ι) : pull x (S ⊓ T) = pull x S ⊓ pull x T := rfl
 
@@ -131,7 +131,7 @@ theorem Le.congr {z : ι → X} (hz : Injective z) {S T : M.Sub ι} (h : Le c (p
   obtain ⟨n, w, f, g, hw, rfl, rfl⟩ := polynomialNeNum z y
   simp only [pullIdentity_9] at h₁ h₃
   have h := c.trans (c.of_le (sLeT_5 hw h₁)) (c.trans (c.comap _ h₂) (c.of_le (sLeT_5 hw h₃)))
-  simpa only [comapSubmoduleEqS hz.of_comp] using c.map (selImpl R f) h
+  simpa only [comapEqS hz.of_comp] using c.map (selImpl R f) h
 
 theorem Le.elim {s : Set X} (hC : subringInProof_3 M s C) (hA : subringInProof_3 M s A) {x : ι → X} (hx : range x ⊆ s) {y : μ → X}
     (hy : Injective y) (hysImpl : ∀ j, y j ∉ s) {T : M.Sub (ι ⊕ μ)} (h : Le c (C ⊓ pull (Sum.elim x y) T) A) :
@@ -151,7 +151,7 @@ theorem Le.elim {s : Set X} (hC : subringInProof_3 M s C) (hA : subringInProof_3
   simp only [pullIdentity_9] at h ⊢
   rw [e₁, e₁, ← pullIdentity_20] at h
   have h' := c.map (selImpl R Sum.inl) (h.congr hwy)
-  rw [comapSubmoduleEqS Sum.inl_injective, inf_comm, Sub.comapSubmoduleIdentity_2, comapSubmoduleEqSel_2, inf_comm] at h'
+  rw [comapEqS Sum.inl_injective, inf_comm, Sub.comapIdentity_2, comapEqSel_2, inf_comm] at h'
   exact pullInProof_4 w h'
 
 def ev (M : SubmoduleSystem.{u} R) {α : Type} (v : α → X →₀ R) : (X → M.W) →ₗ[R] (α → M.W) where
@@ -205,13 +205,13 @@ theorem iffInterIdentityInterSelf {α : Type} {v : α → X →₀ R} {S : M.Sub
 theorem liftEqPull {α : Type} (x : α → X) (S : M.Sub α) : intermediateFieldGt (liftInProof_4 R x) S = pull x S :=
   Submodule.ext fun ω => by rw [iffInterIdentityInterSelf, liftIdentity_14, frameIff]
 
-theorem arithmeticActionEqComapSubmodule (t : Matrix κ ι R) (v : ι → X →₀ R) (S : M.Sub κ) :
+theorem arithmeticActionEqComap (t : Matrix κ ι R) (v : ι → X →₀ R) (S : M.Sub κ) :
     intermediateFieldGt (arithmeticAction (X →₀ R) t v) S = intermediateFieldGt v (S.comap t) :=
   Submodule.ext fun ω => by rw [iffInterIdentityInterSelf, arithmeticActionIdentity_61, iffInterIdentityInterSelf, Sub.submoduleSystemIffArithmeticAction]
 
 theorem pullComap (v : ι → X →₀ R) {S T : M.Sub ι} (h : c.le S T) : Le c (intermediateFieldGt v S) (intermediateFieldGt v T) := by
   obtain ⟨n, x, V, rfl⟩ := isUnitEqFinsupp v
-  rw [arithmeticActionEqComapSubmodule, arithmeticActionEqComapSubmodule, liftEqPull, liftEqPull]
+  rw [arithmeticActionEqComap, arithmeticActionEqComap, liftEqPull, liftEqPull]
   exact pullInProof_4 x (c.comap V h)
 
 end ArithmeticProofFramework.ElimCompMapPullTheory

@@ -6,7 +6,7 @@ open Set Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData CoeffCondition_2)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData CoeffCondition_2)
 open PointedCurveAlgebra (CoeffConditionCondition shift)
 
 private theorem valueIdentity_3 (p : ℕ → ℂ) (c : ℂ) (y : ℂ⸨X⸩) : valueImpl p (c • y) = c * valueImpl p y := by

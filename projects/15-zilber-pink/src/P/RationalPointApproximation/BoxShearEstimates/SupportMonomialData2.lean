@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -69,4 +69,4 @@ theorem matrixSupportMonomialGt (w : PairMemDomUpperData L) {k : ℕ} {existsIsU
       exact hnd v) (fun v => rfl) (fun v => le_rfl) s]
   exact cDistinctSupportMonomialEq _ (supportMonomialNeZero s) (zeroNeOneMatrix w hdetImpl hap hp hoff _ R hz) hs
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

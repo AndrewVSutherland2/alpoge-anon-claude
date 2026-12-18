@@ -40,7 +40,7 @@ theorem treeLog (hT : ModelEmptyCondition) {γ Φ B : Type} {s : ℕ} {𝓖 : Mo
   have root : subInProof_4 c (fun i => (t i : L)) ϑ 𝓖.W = 0 := by
     have := hat.root
     rwa [subInProof_4, Polynomial.eval₂_eq_eval_map, ← (hP L _).2.1, ← Polynomial.eval₂_eq_eval_map] at this
-  refine hV J c t b.factorial (by linarith) (fun g => ?_) (hH hat.theoremProved) ht ((hP ℚ t).1 ▸ hat.ne)
+  refine hV J c t b.factorial (by linarith) (fun g => ?_) (hH hat.relations) ht ((hP ℚ t).1 ▸ hat.ne)
     (fun f => (hP ℚ t).2.2 f ▸ hat.sep f) (Int.natCast_ne_zero.2 b.factorial_ne_zero) ?_ L ϑ w β τ βi hat.card
     ((hP L _).2.1 ▸ hat.split.1) (fun f => (hP L _).2.2 f ▸ hat.split.2 f) root (fun q => ⟨(hw q).1, fun h i => ?_⟩) ?_
   · have := mul_le_mul_of_nonneg_left ((resultantLeLog (by omega) (hc g)).trans (mul_le_mul_of_nonneg_right bbImpl analyticAtInProof)) LatticeSubmoduleCondition
@@ -67,9 +67,9 @@ theorem finCover : ArithmeticSubmoduleMatrixCondition_30 := by
   have : ∀ b s S, Finite (𝒢 b s S) := fun b s S => (fin b s S).to_subtype
   choose κ J₀ Q hQ using fun (b : ℕ) (i : Σ (s : Fin d) (S : Finset (Frame d (s + 1))), 𝒢 (b + 1) (s + 1) S) =>
     hV _ _ _ _ i.2.2.1 (b + 1) (Nat.succ_pos _) b.succ_pos
-  choose zilberPinkHeightsIdentity realInProof_51 using fun b => ptsLeEval (κ b)
+  choose argumentInProof_168 realInProof_51 using fun b => ptsLeEval (κ b)
   choose finrankBound_3 hFieldTermLeMul using fun b m => ptsLeEval fun i => 2 * (J₀ b i m + Q b i m * (b + 1) ^ 2)
-  refine ⟨fun b => zilberPinkHeightsIdentity (b - 1), fun b => finrankBound_3 (b - 1), fun G hKMembership_2 s S 𝓜 X b m J t L _ _ _ ϑ w β τ βi hs hsdImpl hdb hX hsmImpl hJImpl hat
+  refine ⟨fun b => argumentInProof_168 (b - 1), fun b => finrankBound_3 (b - 1), fun G hKMembership_2 s S 𝓜 X b m J t L _ _ _ ϑ w β τ βi hs hsdImpl hdb hX hsmImpl hJImpl hat
     ht hw hsum => ?_⟩
   obtain ⟨s, rfl⟩ : ∃ s', s = s' + 1 := ⟨s - 1, by omega⟩
   obtain ⟨b, rfl⟩ : ∃ b', b = b' + 1 := ⟨b - 1, by omega⟩

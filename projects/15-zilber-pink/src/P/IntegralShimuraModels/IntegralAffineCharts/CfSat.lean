@@ -14,7 +14,7 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K : 
 
 abbrev subringMvPolynomial_3 (δ₁ : W.CardSubMembershipCondition v M Q) (δ' : W.CardSubMembershipCondition v M R') (η' : R' →+* Q) : Prop :=
   W.S δ'.j ≤ δ₁.S ∧ ∀ (a : W.S δ'.j) (b : δ₁.S), a.1 = b.1 → η' (δ'.φ a) = δ₁.lam b
-theorem totalDegreeIffEval (c : subringMvPolynomial_3 δ₁ δ' η') {x} (t : δ₁.RelativeInequalityAt x y) : W.Pt y ((comapIffValuation_3 v (x.comp η')).comp δ'.φ) := fun a =>
+theorem totalDegreeIffEval (c : subringMvPolynomial_3 δ₁ δ' η') {x} (t : δ₁.IsEvalAt x y) : W.Pt y ((comapIffValuation_3 v (x.comp η')).comp δ'.φ) := fun a =>
   (congrArg (comapIffValuation_3 v x) (c.2 a ⟨a, c.1 a.2⟩ rfl)).symm ▸ t ⟨a, c.1 a.2⟩
 variable (A : W.FinFiniteDimensionalAlgebraicData H N)
 def pairIdentity (j : Fin W.n) (l : Fin (C.r 3)) : W.S j := ⟨_, A.setoidBoundLeRflMem_2 l⟩
@@ -60,9 +60,9 @@ include P
 theorem co (sat : IsAlgClosedIntermediateField) (h : SrcCompatAevalIffTgtData a δ ι) {f} (c : OverSpecOpensData a i f) (l) : ι (δ.φ (pairIdentity A _ l)) = ι (δ.φ (pairIdentity A _ i)) * f l :=
   ((((sat _ _ _ _ W _ H N A p v P M R δ a ι h).2.2.1 _ fun _ => rfl).2 i f c l).symm.trans (mul_comm _ _))
 theorem sMemEval (tendstoGtCompletion : AddSubmonoidProjCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (fb : IdealMvPolynomialCondition_3) (mk : EtaleCoordinatesToRingHomCondition) (pMemIdeal : EtaleCoordinatesOverCondition) (h : SrcCompatAevalIffTgtData a δ ι) (h' : SrcCompatAevalIffTgtData b δ' ι') (m : δ₁.EncPrimrecCondition δ 1 η) (c : subringMvPolynomial_3 δ₁ δ' η')
-    {γ} (g : γ ∈ D.subMembership 3) {x} (t : δ₁.RelativeInequalityAt x y) (t' : δ'.RelativeInequalityAt (x.comp η') (arithmeticAction γ y)) {ι₁ : Q →+* Q'} (cp : affineHeightIdeal p ι₁) (cbImpl : subgroupEquiv_3 p B)
+    {γ} (g : γ ∈ D.subMembership 3) {x} (t : δ₁.IsEvalAt x y) (t' : δ'.IsEvalAt (x.comp η') (arithmeticAction γ y)) {ι₁ : Q →+* Q'} (cp : affineHeightIdeal p ι₁) (cbImpl : subgroupEquiv_3 p B)
     {ζ : Q' →+* B} {ξ finiteIndexInProof} (z : (ζ.comp ι₁).comp η = RingHom.comp ξ ι) (z' : (ζ.comp ι₁).comp η' = RingHom.comp finiteIndexInProof ι') :
-    ∃ (c : EtaleCoordinates v C s M) (e : Q' ≃+* c.R) (δ₂ : W.CardSubMembershipCondition v M Q), SrcCompatAevalIffTgtData c δ₂ (e.toRingHom.comp ι₁) ∧ δ₂.RelativeInequalityAt x y ∧ ∃ θ θ' k k', Over c a θ k 1 ∧
+    ∃ (c : EtaleCoordinates v C s M) (e : Q' ≃+* c.R) (δ₂ : W.CardSubMembershipCondition v M Q), SrcCompatAevalIffTgtData c δ₂ (e.toRingHom.comp ι₁) ∧ δ₂.IsEvalAt x y ∧ ∃ θ θ' k k', Over c a θ k 1 ∧
       Over c b θ' k' (isAlgebraicIff γ.1) ∧ (ζ.comp e.symm.toRingHom).comp θ = ξ ∧ (ζ.comp e.symm.toRingHom).comp θ' = finiteIndexInProof := by
   have le := sup_le δ₁.mulMemToSubmodule.le c.1
   obtain ⟨δ₂, m', t₂, k⟩ := (fb _ _ _ _ W _ H N A p v P M Q δ₁ M R' δ').2 1 _ η' x y (subMembershipAddIff g) (by simp)
@@ -76,7 +76,7 @@ theorem sMemEval (tendstoGtCompletion : AddSubmonoidProjCondition) (coeffIffRang
   exact ⟨d, e, δ₂, h₂, t₂, θ, θ', u, u', o, o', (up tendstoGtCompletion h _ cbImpl).unique (by rw [RingHom.comp_assoc, q, ← RingHom.comp_assoc, eeImpl, z]) rfl,
     (up tendstoGtCompletion h' _ cbImpl).unique (by rw [RingHom.comp_assoc, q', ← RingHom.comp_assoc, eeImpl, z']) rfl⟩
 theorem cardBound_65 (tendstoGtCompletion : AddSubmonoidProjCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (fb : IdealMvPolynomialCondition_3) (mk : EtaleCoordinatesToRingHomCondition) (pMemIdeal : EtaleCoordinatesOverCondition) (h : SrcCompatAevalIffTgtData a δ ι) (h' : SrcCompatAevalIffTgtData b δ' ι') (m : δ₁.EncPrimrecCondition δ 1 η) (c : subringMvPolynomial_3 δ₁ δ' η')
-    {x} (t : δ₁.RelativeInequalityAt x y) (t' : δ'.RelativeInequalityAt (x.comp η') y) (cbImpl : subgroupEquiv_3 p B) {ζ : Q →+* B} {ξ finiteIndexInProof} (z : ζ.comp η = RingHom.comp ξ ι)
+    {x} (t : δ₁.IsEvalAt x y) (t' : δ'.IsEvalAt (x.comp η') y) (cbImpl : subgroupEquiv_3 p B) {ζ : Q →+* B} {ξ finiteIndexInProof} (z : ζ.comp η = RingHom.comp ξ ι)
     (z' : ζ.comp η' = RingHom.comp finiteIndexInProof ι') : ∃ c ∈ W.etaleCoordinates_2 v M, ∃ θ θ' k k' ζ', Over c a θ k 1 ∧ Over c b θ' k' 1 ∧
       RingHom.comp ζ' θ = ξ ∧ RingHom.comp ζ' θ' = finiteIndexInProof := by
   obtain ⟨⟨Q', _, ι₁, cp⟩, k⟩ := tendstoGtCompletion p _ Q _ Fact.out δ₁.grImpl
@@ -94,7 +94,7 @@ theorem lamIdentity_141 (fb : IdealMvPolynomialCondition_3) (sat : IsAlgClosedIn
       rw [(Subtype.ext e1 : u = pairIdentity A _ l), (Subtype.ext e2 : w = pairIdentity A _ l'), (Subtype.ext e3Impl : u' = pairIdentity A _ l), (Subtype.ext e4 : w' = pairIdentity A _ l'),
         ξ.comp_apply, ξ.comp_apply, finiteIndexInProof.comp_apply, finiteIndexInProof.comp_apply, co A P sat h c l, co A P sat h c l', co A P sat h' c' l,
         co A P sat h' c' l', map_mul, map_mul, map_mul, map_mul, mul_mul_mul_comm, e, mul_mul_mul_comm]
-theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (submoduleSystem_5 : SubringSubgroupEquivCondition) (pt : SubmoduleCondition_6) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (mapDomainEqDegree : StdHomogeneousCondition) (fb : IdealMvPolynomialCondition_3) (mk : EtaleCoordinatesToRingHomCondition) (pMemIdeal : EtaleCoordinatesOverCondition) (sat : IsAlgClosedIntermediateField) :
+theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (argumentInProof_189 : SubringSubgroupEquivCondition) (pt : SubmoduleCondition_6) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (mapDomainEqDegree : StdHomogeneousCondition) (fb : IdealMvPolynomialCondition_3) (mk : EtaleCoordinatesToRingHomCondition) (pMemIdeal : EtaleCoordinatesOverCondition) (sat : IsAlgClosedIntermediateField) :
     CoprimeSubringCondition (W.etaleCoordinates_2 v) := by
   rintro M - a ⟨R, _, δ, ι, h⟩ b ⟨R', _, δ', ι', h'⟩ i f i' f' cf cf' B _ W₀ j ξ finiteIndexInProof cbImpl dbImpl hW pr pderivCMul cr
   have hp : p.Prime := Fact.out
@@ -103,7 +103,7 @@ theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoG
   obtain ⟨c₁, e₁, h₁⟩ := mk _ _ _ _ W _ H N A p v P _ Q δ₁ Q' ι₀ cp
   generalize e₁.toRingHom.comp ι₀ = ι₁ at h₁
   have op := fun (R : Type) [CommRing R] (δ : W.CardSubMembershipCondition v (3 * M) R) (a : EtaleCoordinates v C s (3 * M)) ι (h : SrcCompatAevalIffTgtData a δ ι) =>
-    submoduleSystem_5 p v.V _ R _ hp v.lt P.pr.2.2.1 δ.grImpl a.R B ι a.d W₀ j h.cp (dualNumber_4 h) cbImpl dbImpl fun x r c0 => by
+    argumentInProof_189 p v.V _ R _ hp v.lt P.pr.2.2.1 δ.grImpl a.R B ι a.d W₀ j h.cp (dualNumber_4 h) cbImpl dbImpl fun x r c0 => by
       obtain ⟨⟨δ₃, -, -, k⟩, k', -⟩ := mapDomainEqDegree _ _ _ _ W _ H N A p v P _ R δ
       obtain ⟨y, t⟩ := ((mapDomainEqDegree _ _ _ _ W _ H N A p v P _ R δ₃).2.1 (x.comp ι)).1 rfl
       obtain ⟨-, δ', -, t'⟩ := (k' (x.comp ι)).2 y ((k _ _).1 t)
@@ -113,7 +113,7 @@ theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoG
   obtain ⟨ζ, rfl, -⟩ := up tendstoGtCompletion h₁ ζ cbImpl
   obtain ⟨x, hx⟩ := (op Q δ₁ c₁ ι₁ h₁).1 ζ
   have key : ∀ (R : Type) [CommRing R] (δ : W.CardSubMembershipCondition v (3 * M) R) (a : EtaleCoordinates v C s (3 * M)) ι, SrcCompatAevalIffTgtData a δ ι → ∀ (η : R →+* Q) ξ,
-      (ζ.comp ι₁).comp η = RingHom.comp ξ ι → SubringEtaleCoordinatesCondition a j ξ → ∃ y, δ.RelativeInequalityAt ((x.comp ι₁).comp η) y := fun R _ δ a ι h η ξ z ⟨x₀, y₀, _, o, q⟩ => by
+      (ζ.comp ι₁).comp η = RingHom.comp ξ ι → SubringEtaleCoordinatesCondition a j ξ → ∃ y, δ.IsEvalAt ((x.comp ι₁).comp η) y := fun R _ δ a ι h η ξ z ⟨x₀, y₀, _, o, q⟩ => by
     obtain ⟨θ, t, -⟩ := up tendstoGtCompletion h (ι₁.comp η) c₁.tendstoGtCompletion
     obtain rfl : ζ.comp θ = ξ := (up tendstoGtCompletion h _ cbImpl).unique ((congrArg ζ.comp t).trans z) rfl
     have := ((tendstoGtCompletion p _ R _ hp δ.grImpl).2 a.R ι h.cp).2.1
@@ -128,7 +128,7 @@ theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoG
       (ι.comp δ.lam).toIntAlgHom)).trans (congrArg x (DFunLike.congr_fun t _)))).symm.trans ((o b).toPIdentity (e ▸ A.algebraMapMemSubring o.zModIff c))
   obtain ⟨y, t⟩ := key R δ a ι h η ξ z pr
   obtain ⟨y', t'⟩ := key R' δ' b ι' h' η' finiteIndexInProof z' pderivCMul
-  replace t : δ₁.RelativeInequalityAt (x.comp ι₁) y := detDistinctSubringIdentity A δ.mulMemToSubmodule.le eSImpl fun u k => (m.2.1 ⟨u, k⟩).elim fun _ e =>
+  replace t : δ₁.IsEvalAt (x.comp ι₁) y := detDistinctSubringIdentity A δ.mulMemToSubmodule.le eSImpl fun u k => (m.2.1 ⟨u, k⟩).elim fun _ e =>
     (congrArg (comapIffValuation_3 v (x.comp ι₁)) (e.trans (congrArg δ₁.lam (Subtype.ext (A.aIdentity_42 u.1) : _ = u)))) ▸ t ⟨u, k⟩
   have c : subringMvPolynomial_3 δ₁ δ' η' := ⟨le_sup_right.trans eSImpl.ge, c⟩
   obtain ⟨γ, g, rfl⟩ := (((pt _ _ _ _ W _ H N A δ'.j).2.1 _).2 y y' (totalDegreeIffEval c t)).1 (t'.finrankBound δ'.mulMemToSubmodule.le)
@@ -137,7 +137,7 @@ theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoG
     fun r c0 => hx _ fun i => algebraMapIff_10 aevalEqPolynomial tendstoGtCompletion hp δ₂.grImpl h₂.cp (dualNumber_4 h₂) e.symm.toRingHom c₁.tendstoGtCompletion c0 _⟩
 omit A P
 
-theorem ofNatCond (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (submoduleSystem_5 : SubringSubgroupEquivCondition) (pt : SubmoduleCondition_6) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (mapDomainEqDegree : StdHomogeneousCondition) (fb : IdealMvPolynomialCondition_3) (minAnalyticAt : SubringCoprimeCondition) (mk : EtaleCoordinatesToRingHomCondition)
+theorem ofNatCond (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (argumentInProof_189 : SubringSubgroupEquivCondition) (pt : SubmoduleCondition_6) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (mapDomainEqDegree : StdHomogeneousCondition) (fb : IdealMvPolynomialCondition_3) (minAnalyticAt : SubringCoprimeCondition) (mk : EtaleCoordinatesToRingHomCondition)
     (pMemIdeal : EtaleCoordinatesOverCondition) (sat : IsAlgClosedIntermediateField) : logHeightDistinct := fun D C s K W _ H N A p _ v P 𝒢 ok => ⟨by
   rintro a ⟨R, _, δ, ι, h⟩ b ⟨R', _, δ', ι', h'⟩ i f f' cf cf' B _ ξ finiteIndexInProof cbImpl dbImpl e
   obtain ⟨Q, _, δ₁, η, η', ζ, m, -, eSImpl, c, z, z'⟩ := lamIdentity_141 A P fb sat h h' cf cf' cbImpl dbImpl (ξ := ξ) (finiteIndexInProof := finiteIndexInProof) fun l l' => by rw [e, e, mul_comm]
@@ -146,7 +146,7 @@ theorem ofNatCond (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPolyn
   obtain ⟨y', t'⟩ := ((mapDomainEqDegree _ _ _ _ W _ H N A p v P _ R' δ').2.1 (x.comp η')).1 rfl
   obtain ⟨-, p2, p3Impl⟩ := pt _ _ _ _ W _ H N A δ'.j
   exact cardBound_65 A P tendstoGtCompletion coeffIffRange fb mk pMemIdeal h h' m c t (((p3Impl _ _ _ _ δ'.mulMemToSubmodule).2 y' y t').2 (((p2 _).2 y' y (t'.finrankBound δ'.mulMemToSubmodule.le)).1 (totalDegreeIffEval c t))) cbImpl z z',
-  idealEqP A P aevalEqPolynomial tendstoGtCompletion submoduleSystem_5 pt coeffIffRange mapDomainEqDegree fb mk pMemIdeal sat, by
+  idealEqP A P aevalEqPolynomial tendstoGtCompletion argumentInProof_189 pt coeffIffRange mapDomainEqDegree fb mk pMemIdeal sat, by
   rintro M a ⟨R, _, δ, ι, h⟩ i f cf k _ _ _ ξ ⟨T, hT, ho⟩
   let β := algebraMap (PowerSeries k) (LaurentSeries k)
   let χ := (ξ.comp ι).comp δ.φ

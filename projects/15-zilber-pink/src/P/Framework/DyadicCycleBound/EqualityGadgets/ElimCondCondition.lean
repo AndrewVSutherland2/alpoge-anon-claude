@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.EqualityGadgets.MaskRightNeZeroOfMul
+public import P.Framework.DyadicCycleBound.EqualityGadgets.IsMaskedCompression
 
 @[expose] public section
 
@@ -13,17 +13,17 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-namespace mvPowerSeries_6
+namespace MaskGadgets
 variable {n J z : ℕ}
 
-def existsNumberFieldFinrank (n : ℕ) : (Fin n → F) ≃ Fin (2 ^ n) := finFunctionFinEquiv (m := 2)
+def binaryWordEquivFin (n : ℕ) : (Fin n → F) ≃ Fin (2 ^ n) := finFunctionFinEquiv (m := 2)
 abbrev snocLast (n : ℕ) := (Bool ⊕ Fin 4) × Fin n
 def condInProof_5 (n p : ℕ) (b : Bool) : ℕ := cond b (n - p) p
 
 lemma encEqA {l : ℕ} (h : l ≤ n) : ∃ (enc : Fin (2 ^ l) → Fin n → F) (dec : (Fin n → F) → Fin (2 ^ l)),
     (∀ y, dec (enc y) = y) ∧ (∀ y (r : Fin n), ¬ r < l → enc y r = 0) ∧
     ∀ a, (∀ r : Fin n, ¬ r < l → a r = 0) → enc (dec a) = a := by
-  refine ⟨fun y => mvPolynomialIdentity_6 n ((existsNumberFieldFinrank l).symm y), fun a => existsNumberFieldFinrank l fun i => a (Fin.castLE h i), fun y => ?_, fun y r hr => ?_,
+  refine ⟨fun y => mvPolynomialIdentity_6 n ((binaryWordEquivFin l).symm y), fun a => binaryWordEquivFin l fun i => a (Fin.castLE h i), fun y => ?_, fun y r hr => ?_,
     fun a ha => ?_⟩
   · rw [← Equiv.eq_symm_apply]; funext i; simp [mvPolynomialIdentity_6]
   · simp [mvPolynomialIdentity_6, hr]
@@ -171,24 +171,24 @@ theorem existsDenCof {B : FamElimInrDepNilData (Fin 4 → Fin (2 ^ n)) J z} {lo 
     (hG : ∀ j, ∃ p ≤ n, SignTypeCondition (weierstrassCurveSubmodule := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] (B.t j))
     (hB : B.Spec lo hi acc I) (h1 : lo ≤ R) (h2 : hi + z ≤ R) :
     ∃ S : MaskedFourVertexModel (BsImpl J z) (snocLast n) (Fin 3 ⊕ Bool) (Fin n), S.flag = elimInr_19 ∧
-      (∀ i st x, S.term i st x = B.term lo hi i I (fun v => existsNumberFieldFinrank n (x v)) st) ∧
+      (∀ i st x, S.term i st x = B.term lo hi i I (fun v => binaryWordEquivFin n (x v)) st) ∧
       (∀ st, wt (S.mask st (some false)) + wt (S.mask st (some true)) ≤ n) ∧
       (∀ st, wt (S.mask st none) ≤ if st.isRight then 4 * n else 0) ∧ ∀ v st x d, |(S.τ v st x d).2| ≤ R := by
   choose p hp hW using hG
   choose T hT using fun j => signTypeSubmodule (hp j) (hW j)
   let f : Option (Fin 3 × Fin (z + 1)) → (Fin 4 → Fin n → F) → SignType × ℤ := fun o w =>
-    o.elim ((if I fun v => existsNumberFieldFinrank n (w v) then 1 else 0), 0) fun dg => B.signType lo hi dg.1 dg.2 fun v => existsNumberFieldFinrank n (w v)
+    o.elim ((if I fun v => binaryWordEquivFin n (w v) then 1 else 0), 0) fun dg => B.signType lo hi dg.1 dg.2 fun v => binaryWordEquivFin n (w v)
   refine ⟨⟨fun st ch => st.elim (fun j => inlCond n (p j) ch) fun _ => inrInProof_22 n ch, elimInr_19,
-    fun v st x d => st.elim (fun j => (T j v (existsNumberFieldFinrank n x) d, if v = 0 then -B.h j else 0)) fun o => signType_8 (f o) v x d⟩,
+    fun v st x d => st.elim (fun j => (T j v (binaryWordEquivFin n x) d, if v = 0 then -B.h j else 0)) fun o => signType_8 (f o) v x d⟩,
     rfl, ?_, ?_, ?_, ?_⟩
   · intro i st x; rcases st with j | o
-    · have hm : ∀ v d, mono i (T j v (existsNumberFieldFinrank n (x v)) d, if v = 0 then -B.h j else 0) =
-          (T j v (existsNumberFieldFinrank n (x v)) d : submoduleInProof_3) * if v = 0 then mono i (1, -B.h j) else 1 := by
+    · have hm : ∀ v d, mono i (T j v (binaryWordEquivFin n (x v)) d, if v = 0 then -B.h j else 0) =
+          (T j v (binaryWordEquivFin n (x v)) d : submoduleInProof_3) * if v = 0 then mono i (1, -B.h j) else 1 := by
         intro v d; split_ifs
         · exact monoEqSubmodule _ _ _
         · rw [monoEqSubmodule_2, mul_one]
       simp only [MaskedFourVertexModel.term, Sum.elim_inl, FamElimInrDepNilData.term, hm, prod_mul_distrib, prod_ite_eq', mem_univ, ite_true]
-      rw [hT j (fun v => existsNumberFieldFinrank n (x v)), sum_mul]; exact sum_congr rfl fun d _ => (mul_assoc _ _ _).symm
+      rw [hT j (fun v => binaryWordEquivFin n (x v)), sum_mul]; exact sum_congr rfl fun d _ => (mul_assoc _ _ _).symm
     · simp only [MaskedFourVertexModel.term, Sum.elim_inr]; rw [inrEqMono]
       rcases o with _ | dg
       · simp only [f, Option.elim, FamElimInrDepNilData.term, Sum.elim_inr, monoEqSubmodule_2]; split_ifs <;> simp [adjoinEqTop, *]
@@ -209,6 +209,6 @@ theorem existsDenCof {B : FamElimInrDepNilData (Fin 4 → Fin (2 ^ n)) J z} {lo 
       · simp [f]
       · have := k.2; fin_cases c <;> simp [f, FamElimInrDepNilData.signType] <;> rw [abs_le] <;> constructor <;> omega
 
-end mvPowerSeries_6
+end MaskGadgets
 end
 end ArithmeticProofFramework.DyadicCycleBound

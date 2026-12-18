@@ -9,8 +9,8 @@ open Complex Filter Topology
 theorem metricBall_2 : CardBallCondition := by
   intro ι _ _ E J f g hf hg hfg
   by_contra hNeInProof
-  obtain ⟨rEqZero, hg0⟩ := not_or.mp hNeInProof
-  obtain ⟨q, hq⟩ : ∃ q, f q ≠ 0 := by simpa using Function.ne_iff.mp rEqZero
+  obtain ⟨argumentInProof_438, hg0⟩ := not_or.mp hNeInProof
+  obtain ⟨q, hq⟩ : ∃ q, f q ≠ 0 := by simpa using Function.ne_iff.mp argumentInProof_438
   obtain ⟨q', hq'⟩ : ∃ q', g q' ≠ 0 := by simpa using Function.ne_iff.mp hg0
   set w := q' - q with hw
   set e : ℂ → ℂ := fun t => exp ((Real.pi * ‖t‖ ^ 2 * detIdentity E J w / 2 : ℝ) : ℂ) with he

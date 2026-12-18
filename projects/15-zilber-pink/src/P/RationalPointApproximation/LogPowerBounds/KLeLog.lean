@@ -21,12 +21,12 @@ theorem kLeLog {S L l P k : ℝ} (hS : 100 ≤ S) (hL : 2 ≤ L) (hBallMembershi
     nlinarith [pow_nonneg (by linarith : (0 : ℝ) ≤ S) 2]
   have toBlocksInProof_2 : 4 * S ^ 2 ≤ l := le_trans hLogEqMulNonneg_3 hl
   have hLogEqBy_19 : 100 ≤ l := by nlinarith
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hll : l ≤ l ^ 2 := le_self_pow₀ (by linarith) (by norm_num)
   have hP0 : 0 < P := by linarith
   have hLogNonneg : 0 ≤ Real.log P := Real.log_nonneg (by linarith)
   have hsq : √(Real.log P) ≤ L := Real.sqrt_le_iff.mpr ⟨by linarith, by nlinarith⟩
-  have existsDenCast : 4 * k * √(Real.log P) ≤ l := by
+  have argumentInProof_398 : 4 * k * √(Real.log P) ≤ l := by
     have h : k * √(Real.log P) ≤ L ^ 2 * L :=
       mul_le_mul hKStrictBound hsq (Real.sqrt_nonneg _) (by positivity)
     have h3 : L ^ 2 * L = L ^ 3 := by ring
@@ -34,10 +34,10 @@ theorem kLeLog {S L l P k : ℝ} (hS : 100 ≤ S) (hL : 2 ≤ L) (hBallMembershi
   refine ⟨by linarith, by nlinarith, ?_, ?_, ?_⟩
   · rw [div_le_one hP0]
     calc 4 * k * l * √(Real.log P) = l * (4 * k * √(Real.log P)) := by ring
-      _ ≤ l * l := mul_le_mul_of_nonneg_left existsDenCast hAlgebraMapNeZero.le
+      _ ≤ l * l := mul_le_mul_of_nonneg_left argumentInProof_398 argumentInProof_405.le
       _ = l ^ 2 := by ring
       _ ≤ P := hValueNonneg_30
-  · rw [inv_eq_one_div, div_le_div_iff₀ hAlgebraMapNeZero (by positivity)]
+  · rw [inv_eq_one_div, div_le_div_iff₀ argumentInProof_405 (by positivity)]
     linarith
   · have h2 : 10000 ≤ S ^ 2 := by nlinarith
     have h6Impl : S ^ 2 ≤ S ^ 6 := pow_le_pow_right₀ hS1 (by norm_num)

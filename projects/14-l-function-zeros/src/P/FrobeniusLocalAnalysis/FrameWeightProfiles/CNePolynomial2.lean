@@ -26,10 +26,10 @@ theorem cNePolynomial : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : Loc
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
     ∀ (Θ : ι → MeasurableBddAboveCarrier L) (s : ℝ≥0), (∀ b, MeasurableBddAboveCarrier.subringInProof_3 E.g m (Θ b)) → s ≤ 1 →
     ∀ f : κ → MvPolynomialSubringCondition L, (∀ b τ j, LocalResolutionData.univFilter_19 detEqFromCols f b τ j ≤ m) →
-      (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb).firstMoment = 0 ∧
-      radius (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ E.Z ^ (infinitePlaceInProof + 2) ∧
-      (E.spanUniv Θ (fun _ => q') Xb ⊞₂ s • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb).firstMoment = 0 ∧
-      radius (E.spanUniv Θ (fun _ => q') Xb ⊞₂ s • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ E.Z ^ (infinitePlaceInProof + 2) := by
+      (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb).firstMoment = 0 ∧
+      radius (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ E.Z ^ (infinitePlaceInProof + 2) ∧
+      (E.spanUniv Θ (fun _ => q') Xb ⊞₂ s • E.shiftedEntropyFiltration detEqFromCols X Xb).firstMoment = 0 ∧
+      radius (E.spanUniv Θ (fun _ => q') Xb ⊞₂ s • E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ E.Z ^ (infinitePlaceInProof + 2) := by
   intro infinitePlaceInProof
   obtain ⟨cn, hn⟩ := powBoundInProof_42 (L := L) infinitePlaceInProof
   refine ⟨cn, ?_⟩
@@ -47,30 +47,30 @@ theorem cNePolynomial : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : Loc
     ⟨hm1, hmn, E.g, E.logBound, E.hMulLeB, (hIdealInclusionIdentity_5 b).2.2.2.1⟩
   have hExpBound_12 : ∀ b, lamInProof E.w E.sc E.matrixInProof_11 E.B m (Θ b) := fun b => ⟨hm1, hmn, E.g, E.logBound, E.hMulLeB, hdiscInProof_2 b⟩
   have hloc : Loc (fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) := hUT'.1
-  have hNoetherian : IsPolarToInvariants (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := matrixCondition hloc
+  have hNoetherian : IsPolarToInvariants (E.shiftedEntropyFiltration detEqFromCols X Xb) := matrixCondition hloc
   have hNB : IsPolarToInvariants (E.spanUniv_21 detEqFromCols f q' Xb) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hTB b) hHnormal (hUbImpl b)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hTB b) hHnormal (hUbImpl b)
   have hLogBound_64 : IsPolarToInvariants (E.spanUniv Θ (fun _ => q') Xb) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHnormal (hUbImpl b)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHnormal (hUbImpl b)
   have hmAImpl := ArtinLSeries.LocalResolutionData.REqIsGaloisTheory.IsGaloisPiOptionEquivProdTheory.ExtIsGaloisTheory.valueEqZero_194 E.w.toExt hNoetherian
   have hmBImpl := ArtinLSeries.LocalResolutionData.REqIsGaloisTheory.IsGaloisPiOptionEquivProdTheory.ExtIsGaloisTheory.valueEqZero_194 E.w.toExt hNB
   have hMBound_6 := ArtinLSeries.LocalResolutionData.REqIsGaloisTheory.IsGaloisPiOptionEquivProdTheory.ExtIsGaloisTheory.valueEqZero_194 E.w.toExt hLogBound_64
   have hZ1 : (1 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound
   have hPowEqPowAdd : (1 : ℝ) ≤ E.Z ^ infinitePlaceInProof := one_le_pow₀ hZ1
-  have hSubalgebraEqCardSubalgebra : radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ^ 2 = E.cardLog κ q := by
-    rw [show E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb = entropyFiltration E.w.W (fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) from rfl,
+  have hSubalgebraEqCardSubalgebra : radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ^ 2 = E.cardLog κ q := by
+    rw [show E.shiftedEntropyFiltration detEqFromCols X Xb = entropyFiltration E.w.W (fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) from rfl,
       powEqLog E _ hUT', LocalResolutionData.cardLog, Fintype.card_fun, Fintype.card_fun, ZMod.card]
     push_cast
     rw [Real.log_pow, Real.log_pow]
     ring
-  have analyticAtInProof_74 : radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
-    have h2 : radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ^ 2 ≤ (E.Z ^ infinitePlaceInProof) ^ 2 := by
+  have analyticAtInProof_74 : radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
+    have h2 : radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ^ 2 ≤ (E.Z ^ infinitePlaceInProof) ^ 2 := by
       rw [hSubalgebraEqCardSubalgebra]; nlinarith
     nlinarith
-  have hInfinitePlaceEqBy_3 : radius (s • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
+  have hInfinitePlaceEqBy_3 : radius (s • E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
     rw [RadialMetricAction.valuationIdentity_3]
-    have h0 : 0 ≤ radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := valueNonneg _
-    calc (s : ℝ) * radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ 1 * radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) :=
+    have h0 : 0 ≤ radius (E.shiftedEntropyFiltration detEqFromCols X Xb) := valueNonneg _
+    calc (s : ℝ) * radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ 1 * radius (E.shiftedEntropyFiltration detEqFromCols X Xb) :=
           mul_le_mul_of_nonneg_right (by exact_mod_cast hs1) h0
       _ ≤ E.Z ^ infinitePlaceInProof := by rw [one_mul]; exact analyticAtInProof_74
   have hnB : radius (E.spanUniv_21 detEqFromCols f q' Xb) ≤ E.Z ^ (infinitePlaceInProof + 1) :=

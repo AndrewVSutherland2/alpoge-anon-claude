@@ -31,7 +31,7 @@ private theorem errMatrix {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q 
       (∀ α, ZModCondition_2 τ' (E' α) (lieLeNorm fun o => existsEquivPerm b (B o) α)) →
         dist (w.A.reduceFiltration P (boxSum Finset.univ fun α : matrixInProof_2 κ m =>
             ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • (J α.2).Y (fun o => existsEquivPerm b (B o) α)))
-          (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.coneImpl P sc.n a (E' α)) ≤ err)
+          (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.localDigitFiltration P sc.n a (E' α)) ≤ err)
     (E : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)) (hE : SubmoduleCondition_2 sc.τ E (fun α o => ((B o α).val : ℤ))) :
     dist (w.A.reduceFiltration P ((famInProof_7 (κ := κ) J (some b)).Y B))
         ((w.core P).evalEqZero_2 (boxSum Finset.univ fun k : Fin κ =>
@@ -51,7 +51,7 @@ private theorem errMatrix {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q 
   have hd := hP _ submoduleZMod_124
   obtain ⟨𝒦, hOfApply_2, hmem, hIn⟩ := sysMemMatrixCondition (w := w) h7 (J 0).of_applyInProof hInfinitePlaceIdentity
   have hidImpl := coreSys h7 (J 0).of_applyInProof b E hInfinitePlaceIdentity hOfApply_2 hmem
-  have hcone : (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.coneImpl P sc.n a
+  have hcone : (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.localDigitFiltration P sc.n a
       (fun o => existsEquivPerm (κ := κ) (Q := fun _ : Fin (m + 1) => (P : ℕ) ^ sc.n) b (fun β => E β o) α)) =
       (w.core P).evalEqZero_2 (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) •
         spanRange (w.sys P h7) sc.n a
@@ -59,7 +59,7 @@ private theorem errMatrix {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q 
     rw [Core.spanIdentity_10]
     refine spanIdentity fun α _ => ?_
     rw [Core.isometryDistEqEq]
-    simp only [PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+    simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
   refine ⟨?_, ?_⟩
   · rw [hidImpl, ← hcone]
     exact hd
@@ -72,7 +72,7 @@ private theorem errMatrix_2 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {
       (∀ α, ZModCondition_2 τ' (E' α) (lieLeNorm fun o => matrixZMod_12 (B o) α)) →
         dist (w.A.reduceFiltration P (boxSum Finset.univ fun α : matrixInProof_2 κ m =>
             ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • (J (Fin.rev α.2)).Y (fun o => matrixZMod_12 (B o) α)))
-          (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.coneImpl P sc.n a (E' α)) ≤ err)
+          (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.localDigitFiltration P sc.n a (E' α)) ≤ err)
     (E : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)) (hE : SubmoduleCondition_2 sc.τ E (fun α o => ((B o α).val : ℤ))) :
     dist (w.A.reduceFiltration P ((famInProof_7 (κ := κ) J none).Y B))
         ((w.core P).evalEqZero_2 (boxSum Finset.univ fun k : Fin κ =>
@@ -95,14 +95,14 @@ private theorem errMatrix_2 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {
   have hd := hP _ submoduleZMod_124
   obtain ⟨𝒦, hOfApply_2, hmem, hIn⟩ := sysMemMatrixCondition (w := w) h7 (J 0).of_applyInProof hInfinitePlaceIdentity
   have hidImpl := spanIdentity_134 h7 (J 0).of_applyInProof E squarefreeInProof_10 hOfApply_2 hmem
-  have hcone : (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.coneImpl P sc.n a
+  have hcone : (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) • w.localDigitFiltration P sc.n a
       (E (α.1, Fin.rev α.2))) =
       (w.core P).evalEqZero_2 (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - ((α.2 : ℕ) : ℝ≥0)) •
         spanRange (w.sys P h7) sc.n a (E (α.1, Fin.rev α.2))) := by
     rw [Core.spanIdentity_10]
     refine spanIdentity fun α _ => ?_
     rw [Core.isometryDistEqEq]
-    simp only [PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+    simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
   refine ⟨?_, ?_⟩
   · rw [hidImpl, ← hcone]
     exact hd

@@ -58,20 +58,20 @@ theorem generalPositionDominates {A κ : Type} [Fintype κ] {X : Set A} {B B' k 
   (q.2.2.2 σ x t z).trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 l) (by positivity))⟩
 
 theorem pull (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MatrixPullCondition := by
-  rintro D₀ D infinitePlaceInProof κ _ _ θ z α w w' B ⟨hm, finsuppStrictBound, w1Impl, constantZeroImpl, j, hj, j0Impl, d⟩
+  rintro D₀ D infinitePlaceInProof κ _ _ θ z α w w' B ⟨hm, argumentInProof_399, w1Impl, argumentInProof_141, j, hj, j0Impl, d⟩
   refine ⟨fun x hx η hValuePos_3 n ⟨_, s, s0, h⟩ => ?_, fun k B' F hF natStarIdentityGt => ?_⟩
-  · obtain ⟨t, e⟩ := IsAlgClosed.exists_pow_nat_eq (s ^ w' * j x) finsuppStrictBound
-    exact ⟨n, t, ne_zero_pow finsuppStrictBound.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ s0) (j0Impl x hx))), fun i => natAbsInProof_3 finsuppStrictBound (by positivity) (by
+  · obtain ⟨t, e⟩ := IsAlgClosed.exists_pow_nat_eq (s ^ w' * j x) argumentInProof_399
+    exact ⟨n, t, ne_zero_pow argumentInProof_399.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ s0) (j0Impl x hx))), fun i => natAbsInProof_3 argumentInProof_399 (by positivity) (by
       rw [mul_pow, e, mul_assoc]; exact actSmulExpAdd (valueNonposIsIntegral (d i) hx) h)⟩
   obtain ⟨c₀, -⟩ := addBound_2 D₀
   obtain ⟨c, -⟩ := addBound_2 D
   have f : D₀.OpensDifferentiableAtToMulData fun x => F (aevalIff_2 α x) := bijPullIffGt hc ce c₀ c (L.matrixIdentity_14 hm) hm.2 hF
-  have d1 := (W.BaseChangeLmulCharpolyBaseChangeTheory.mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 finsuppStrictBound (impGt_2 (g := aevalIff_2 α) natStarIdentityGt hm.2)).2.1
-  have d2 := (W.BaseChangeLmulCharpolyBaseChangeTheory.mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 finsuppStrictBound d1).2.2.2.2 j
+  have d1 := (W.BaseChangeLmulCharpolyBaseChangeTheory.mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 argumentInProof_399 (impGt_2 (g := aevalIff_2 α) natStarIdentityGt hm.2)).2.1
+  have d2 := (W.BaseChangeLmulCharpolyBaseChangeTheory.mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 argumentInProof_399 d1).2.2.2.2 j
   refine ⟨_, (pullIff c₀).2 ((((pullIff c₀).1 hj).pow k).mul (((pullIff c₀).1 f).pow w)),
     (W.BaseChangeLmulCharpolyBaseChangeTheory.mvPolynomialLin _ _ _ _ _ B _ _ _ _ θ w1Impl d2).1 d, fun x hx => ⟨fun e => eq_zero_of_pow_eq_zero
       ((mul_eq_zero.1 e).resolve_left (pow_ne_zero _ (j0Impl x hx))), fun m o => ?_⟩⟩
-  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one.2 finsuppStrictBound
+  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one.2 argumentInProof_399
   exact (orderIdentity_2 (isBigOCompTendstoGt _ hm.2 o) (valuationEqWithZero (((continuousOnGtFderiv c₀ hj x hx).pow k).mul ((continuousOnGtFderiv c₀ f x hx).pow w)))).congr_left
     fun y => (mul_left_comm _ _ _).trans (congrArg _ (pow_succ' _ _).symm)
 

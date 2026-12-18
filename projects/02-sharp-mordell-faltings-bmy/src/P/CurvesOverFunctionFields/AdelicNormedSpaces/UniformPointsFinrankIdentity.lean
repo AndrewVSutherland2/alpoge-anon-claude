@@ -97,12 +97,12 @@ theorem polynomialNeNum (n : ℕ) :
     intro e f he hf hs
     have hmem : ∀ i, f i ∈ Submodule.span Ω (Set.range e) := fun i => hs ▸ Submodule.subset_span ⟨i, rfl⟩
     choose g hg using fun i => UnivSupCondition.yMemSubmodule_2 (f i) (hmem i)
-    obtain ⟨⟨k, l⟩, -, existsDenCast⟩ := Finset.exists_max_image Finset.univ
+    obtain ⟨⟨k, l⟩, -, argumentInProof_398⟩ := Finset.exists_max_image Finset.univ
       (fun p : Fin (n + 1) × Fin (n + 1) => b (g p.1 p.2)) Finset.univ_nonempty
     have h0 : g k l ≠ 0 := by
       intro h
       have hz : ∀ j, g 0 j = 0 := fun j => (Valuation.zero_iff b).mp
-        (le_antisymm ((existsDenCast (0, j) (Finset.mem_univ _)).trans (by rw [h, Valuation.map_zero])) (by positivity))
+        (le_antisymm ((argumentInProof_398 (0, j) (Finset.mem_univ _)).trans (by rw [h, Valuation.map_zero])) (by positivity))
       have h1 := hf.apply 0
       rw [hg 0] at h1
       simp only [hz, zero_smul, Finset.sum_const_zero] at h1
@@ -119,7 +119,7 @@ theorem polynomialNeNum (n : ℕ) :
         exact (Equiv.sum_comp τ fun j => g (σ i) j • e j).symm)
       (fun i j => by
         simp only [σ, τ, Equiv.swap_apply_left]
-        exact existsDenCast (σ i, τ j) (Finset.mem_univ _))
+        exact argumentInProof_398 (σ i, τ j) (Finset.mem_univ _))
       (by simpa [σ, τ] using h0)
     exact ⟨E, C, hE.trans (by rw [hrange]), consSelfTail, hOneIdentity_19⟩
 

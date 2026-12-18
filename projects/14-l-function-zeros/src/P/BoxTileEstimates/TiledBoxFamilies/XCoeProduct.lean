@@ -149,7 +149,7 @@ theorem valuationConditionLeAdd_2 [NeZero q] [NeZero D] (hP : 1 ≤ P) (mvPowerS
   have naturalInProof_47 := le_trans (unfoldMeasureRealMonoLe_2 hsub) (addBound_10 _ _)
   have hNormLeExp := addBound_10 (fun ω => (X'' ω).val < P * (Y₀ ω).val ∨ (Y₀ ω).val < divAddMod P Ω (X'' ω))
     (fun ω => P * (zMod_97 P Ω (X'' ω) (Y₀ ω)).val % Ω < P)
-  have hU2Impl := addBound_10 (fun ω => (X'' ω).val < P * (Y₀ ω).val) (fun ω => (Y₀ ω).val < divAddMod P Ω (X'' ω))
+  have argumentInProof_197 := addBound_10 (fun ω => (X'' ω).val < P * (Y₀ ω).val) (fun ω => (Y₀ ω).val < divAddMod P Ω (X'' ω))
   have h0 : (0 : ℝ) ≤ (P : ℝ) * D / q := by positivity
   have h0Impl : (0 : ℝ) ≤ (Ω : ℝ) / D := by positivity
   have hPowEqInjective_2 : (0 : ℝ) ≤ (P : ℝ) / Ω := by positivity

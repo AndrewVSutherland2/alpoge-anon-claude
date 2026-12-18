@@ -1,9 +1,9 @@
 import Mathlib
 import P.ClassFieldTheory.RiemannHypothesisReductions.Dslope
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -48,6 +48,6 @@ theorem heightOneSpectrumEqTotient {p : ℕ} (hp : p.Prime) (coprimeCard : ¬ p 
     rw [hbot, Ideal.mem_bot] at hmem
     exact hp0 hmem
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

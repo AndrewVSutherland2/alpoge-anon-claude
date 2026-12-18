@@ -15,11 +15,11 @@ open SubmoduleSystem SubmoduleSystem.Sub
 section Closed
 variable {T : ClosedSubmoduleSystem} {ρ : Type} [Fintype ρ]
 
-theorem scalarColumnImageMembership (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) : U.columnImage v ∈ T.C ρ :=
+theorem columnImageMembership (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) : U.columnImage v ∈ T.C ρ :=
   T.map_mem_C _ U h
 theorem hSSIdentityMem : T.o ∈ T.C Unit := by
   simpa only [ClosedSubmoduleSystem.nIdentity] using ClosedSubmoduleSystem.hSSIdentityMem (T := T) (ι := Unit)
-theorem scalarColumnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) :
+theorem columnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) :
     T.scale t (U.columnImage v) = (T.scale t U).columnImage v :=
   ClosedSubmoduleSystem.mapMatrixEqUnits t _ h
 theorem relIdentity_64 {P P' V : T.Sub ρ} (hP : T.IsPure P) (hP' : T.IsPure P') (hV : V ∈ T.C ρ)
@@ -126,8 +126,8 @@ theorem grpOverEqENNReal {s : FilteredColumnSystem MixedAlphabetIndex ρ κ} (hs
       exact (D.grpOverPrimes_2.pure _).1.1
     have hn' := D.R.T.scale_mem_C (s.β i) n hnCImpl
     have le1Impl : (D.R.U (s.x i)).columnImage (fun j => s.v j i) ≤ D.R.T.scale (s.β i) n := by
-      refine comapSubmoduleIff.2 ((csup.2.2 _ (D.R.T.inf_comap_mem_C _ _ (hU i) _ hn')
-        (Set.forall_mem_range.2 fun b => le_inf (csup.2.1 _ ⟨b, rfl⟩) (comapSubmoduleIff.1 ?_))).trans
+      refine comapIff.2 ((csup.2.2 _ (D.R.T.inf_comap_mem_C _ _ (hU i) _ hn')
+        (Set.forall_mem_range.2 fun b => le_inf (csup.2.1 _ ⟨b, rfl⟩) (comapIff.1 ?_))).trans
           inf_le_right)
       change (D.R.T.scale (-b) (D.R.mvPolynomialEqLam (s.x i) b)).columnImage (fun j => s.v j i) ≤ _
       have col : (D.R.mvPolynomialEqLam (s.x i) b).columnImage (fun j => s.v j i) ≤ A (b + s.β i) := by
@@ -135,13 +135,13 @@ theorem grpOverEqENNReal {s : FilteredColumnSystem MixedAlphabetIndex ρ κ} (hs
         refine (grpOverBound_6 D.grpOverPrimes_2 _ _).trans (D.grpOverPrimes_2.grpOver.monotone ?_)
         simpa only [add_sub_cancel_right] using
           stepBoundInProof_18 s.v (fun i => Z.F (s.x i)) s.β (b + s.β i) i
-      rw [← scalarColumnImageIdentity_2 (-b) _ (mem b)]
-      refine ((ClosedSubmoduleSystem.monotoneInProof _ (scalarColumnImageMembership _ (mem b)) (pure _).1).2 col).trans ?_
+      rw [← columnImageIdentity_2 (-b) _ (mem b)]
+      refine ((ClosedSubmoduleSystem.monotoneInProof _ (columnImageMembership _ (mem b)) (pure _).1).2 col).trans ?_
       rw [show -b = s.β i + -(b + s.β i) by ring, ClosedSubmoduleSystem.singleEqMul _ _ (pure _).1]
       exact (ClosedSubmoduleSystem.monotoneInProof _ (D.R.T.scale_mem_C _ _ (pure _).1) hnCImpl).2 (sup.2.1 _ ⟨_, rfl⟩)
-    have mvPolynomialPolynomial_4 := (ClosedSubmoduleSystem.monotoneInProof (-s.β i) (scalarColumnImageMembership _ (hU i)) hn').2 le1Impl
+    have mvPolynomialPolynomial_4 := (ClosedSubmoduleSystem.monotoneInProof (-s.β i) (columnImageMembership _ (hU i)) hn').2 le1Impl
     rw [← ClosedSubmoduleSystem.singleEqMul _ _ hnCImpl, neg_add_cancel, ClosedSubmoduleSystem.sIdentity hnCImpl] at mvPolynomialPolynomial_4
-    exact (scalarColumnImageIdentity_2 _ _ (hU i)).ge.trans mvPolynomialPolynomial_4
+    exact (columnImageIdentity_2 _ _ (hU i)).ge.trans mvPolynomialPolynomial_4
   have hspanImpl : isUnitGtElim s.v (fun i => D.R.T.scale (-s.β i) (D.R.U (s.x i))) ∈ D.R.T.L ρ :=
     D.R.T.toLatticeSystem.submoduleSystemMembership (matrixMulApply_3 hs.2) fun i => ClosedSubmoduleSystem.hSTendstoMem _ (D.R.fMembershipMem (hs.1 i))
   have hvol : D.R.T.toLatticeSystem.logIndex n = Z.J s := by

@@ -188,19 +188,19 @@ theorem eq (h : ComputableEncodeBoundCondition_2 F) (h' : ComputableEncodeBoundC
   obtain ⟨t, ht, h⟩ := h
   obtain ⟨s, hs, h'⟩ := h'
   exact ⟨fun a => .eq (t a) (s a), affineHeightIdeal.computableGtPair (Computable.const 0) (affineHeightIdeal.computableGtPair ht hs),
-    fun a p _ v => by simp only [h, h', BaseIntNotPairCases.IsSaturatedImpl]⟩
+    fun a p _ v => by simp only [h, h', BaseIntNotPairCases.Realize]⟩
 
 theorem algebraMapIdentity (h : ComputableEncodeBoundCondition_2 F) :
     ComputableEncodeBoundCondition fun a p _ v => ∃ x : ℚ_[p], algebraMap ℚ_[p] (PadicAlgCl p) x = F a p v := by
   obtain ⟨t, ht, h⟩ := h
   exact ⟨fun a => .base (t a), affineHeightIdeal.computableGtPair (Computable.const 1) ht,
-    fun a p _ v => by simp only [h, BaseIntNotPairCases.IsSaturatedImpl]⟩
+    fun a p _ v => by simp only [h, BaseIntNotPairCases.Realize]⟩
 
 theorem algebraMapIdentity_167 (h : ComputableEncodeBoundCondition_2 F) :
     ComputableEncodeBoundCondition fun a p _ v => ∃ x : ℤ_[p], algebraMap ℚ_[p] (PadicAlgCl p) x = F a p v := by
   obtain ⟨t, ht, h⟩ := h
   exact ⟨fun a => .int (t a), affineHeightIdeal.computableGtPair (Computable.const 2) ht,
-    fun a p _ v => by simp only [h, BaseIntNotPairCases.IsSaturatedImpl]⟩
+    fun a p _ v => by simp only [h, BaseIntNotPairCases.Realize]⟩
 
 end ComputableEncodeBoundCondition_2
 

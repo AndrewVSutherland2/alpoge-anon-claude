@@ -28,7 +28,7 @@ theorem weilOfDiscs : WeilOfDiscs :=
       (submoduleSubfield_12.branchInProof_8 compactnessRegSpecialise b.powers b.chain)
       (submoduleSubfield_12.branchInProof_6 compactnessRegSpecialise b.powers b.chain b.fieldInProof_5
         (submoduleSubfield_12.branchInProof_10 compactnessRegSpecialise b.powers b.chain b.fieldInProof_5))
-      (proCondition_2 b (DiscFormComparison.cellsHCring GenusImpl.NormalForms.framePre) DiscFormComparison.subalgebraHopen MarkedCurves.ValuationSubringSubfieldDerivation.filterInProof_2.clear rootIff))
+      (proCondition_2 b (DiscFormComparison.cellsHCring PointedCurveNormalForms.NormalForms.framePre) DiscFormComparison.subalgebraHopen MarkedCurves.ValuationSubringSubfieldDerivation.filterInProof_2.clear rootIff))
     (lineTwoPosMap b (convergentRootIff b DiscFormComparison.subalgebraHopen rootIff)) (mulPosPowPosMap b)
     (valuationBoundCompactSpaceMap b bGt (FamilyHeightBounds.filterInProof_2.restrictInProof_78 b bGt
       (FamilyHeightBounds.filterInProof_2.restrictInProof_66 b (FamilyHeightBounds.filterInProof_2.restrictInProof_48 b) bGt)) (FamilyHeightBounds.filterInProof_2.restrictInProof_96 b))

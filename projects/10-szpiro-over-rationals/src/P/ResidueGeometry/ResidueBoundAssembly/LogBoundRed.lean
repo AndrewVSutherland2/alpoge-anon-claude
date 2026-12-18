@@ -75,7 +75,7 @@ end ArithmeticCondition_98
 
 open ArithmeticCondition_98 in
 theorem logBoundRed : ArithmeticCondition_98 := by
-  intro logBound onePointInfinite red lines polynomialMvPolynomial_2 testInProof K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hj hQ differentiableOnEqExp he₁ he₂ hPowBound_73 hPowBound_75
+  intro logBound onePointInfinite red lines polynomialMvPolynomial_2 testInProof K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
   obtain ⟨hT, halImpl, hbe, -⟩ := hW.ok
   have ht : 10 ^ 6 ≤ sumIffAeval s := (Arithmetic.ScaleRegime.xLeSubring le_rfl).trans hT
   have hl : sumIffAeval s ^ 20 ≤ s.lam := (pow_le_pow_right₀ (by linarith) hW.exponent).trans halImpl
@@ -98,7 +98,7 @@ theorem logBoundRed : ArithmeticCondition_98 := by
   choose hf hz spanUniv_33 hy hzy hcyImpl using hvImpl
   have comapInProof_11 : ∑ v, d.D (z v) ≤ s.J ^ 4 := hDz.trans (powBoundInProof_677 (by rw [hT0Impl]; positivity)
     (by rw [hT0Impl]; linarith) (by linarith) hScIdentity_5 hPowBound_73 hPowBound_75 (by linarith) hPowLeJ_7)
-  have hred := red z R Q hf hz hA hW.ok hQ hk hR differentiableOnEqExp comapInProof_11
+  have hred := red z R Q hf hz hA hW.ok hQ hk hR argumentInProof_397 comapInProof_11
   obtain ⟨houseInProof_8, logHeightLeNum⟩ := TranscendentalAevalCondition.isRatOff hA hf hz hQ spanUniv_33
   obtain ⟨_, rfl, hFinrankIdentity⟩ := Arithmetic.ScaleRegime.logBound_40 hA 2
   have hk2Impl : ((sumIdentity_11 (sumIffAeval s) + 2 : ℕ) : ℝ) ≤ s.lam ^ 2 := hk.trans (le_self_pow₀ (by linarith) two_ne_zero)

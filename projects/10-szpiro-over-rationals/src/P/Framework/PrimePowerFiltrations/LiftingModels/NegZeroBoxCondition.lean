@@ -45,9 +45,9 @@ private theorem addIdentity_1014 {d d' : FpSpace p} (hd : LinearIndependent (ZMo
   have ne : d ≠ 0 := hd.ne_zero 0
   have ne' : d' ≠ 0 := hd.ne_zero 1
   rw [B.addIdentity_13 hγ hγ' ne']
-  refine (RadialMetricAction.IdealIndRenameBindData.elimInProof (B.topInProof hγ' hφ h₁) ?_ ?_).symm
-  · rw [RadialMetricAction.IdealIndRenameBindData, B.matrixEqZero_7 hγ hγ' hd, B.matrixEqZero_13 hγ hγ' hφ ne h₀, add_zero]
-  · rw [RadialMetricAction.IdealIndRenameBindData, B.matrixEqIntegral hγ hγ' ne', B.matrixEqIntegral_2 hγ hγ' hφ h₁, add_neg_cancel]
+  refine (RadialMetricAction.ConePairingsCancelAt.elimInProof (B.topInProof hγ' hφ h₁) ?_ ?_).symm
+  · rw [RadialMetricAction.ConePairingsCancelAt, B.matrixEqZero_7 hγ hγ' hd, B.matrixEqZero_13 hγ hγ' hφ ne h₀, add_zero]
+  · rw [RadialMetricAction.ConePairingsCancelAt, B.matrixEqIntegral hγ hγ' ne', B.matrixEqIntegral_2 hγ hγ' hφ h₁, add_neg_cancel]
 end WeightedProjectiveModel
 
 theorem ConjMetricSpaceTheory.linearIndependentZMod_6 (c : ZMod p) : LinearIndependent (ZMod p)
@@ -78,7 +78,7 @@ theorem WeightedProjectiveModel.finsuppIdentity_11 {M : FiniteMassSubmoduleSyste
 namespace LiftingModel
 variable [W.IsDense] (O : LiftingModel D η l G) (h : IsAdmissibleWindow p η l) (hG : IsGoodRule D η l j G) {g : stableGLModPow p j}
 def NegZeroBoxCondition (g : stableGLModPow p j) (y : O.T.N.F) : Prop :=
-  ∀ i, RadialMetricAction.IdealIndRenameBindData (O.G' (column g i)) (O.lowRange g i) y ∧ conePairing (O.G' (column g i)) y = 0
+  ∀ i, RadialMetricAction.ConePairingsCancelAt (O.G' (column g i)) (O.lowRange g i) y ∧ conePairing (O.G' (column g i)) y = 0
 omit [W.IsDense] in
 theorem huMatrixEq (c : ℝ≥0) (u : W.M.F) : O.embed (c • u) = c • O.embed u := O.T.huMatrixEq c u
 include h hG
@@ -113,8 +113,8 @@ theorem subgroupZModEvalIff (g : stableGLModPow p j) {γ} (hγ : IsBoundedWeight
 theorem evalIffSmul_7 (g : stableGLModPow p j) : SmulBoxSpanDisjointUnionRightData {y | O.NegZeroBoxCondition g y} where
   zero i := ⟨evalIff_2 _ _, matrixEqZero _⟩
   smul c y hy i := ⟨(hy i).1.smul c, by rw [matrixIdentity_2, (hy i).2, mul_zero]⟩
-  box x hx y hy i := ⟨RadialMetricAction.IdealIndRenameBindData.box (O.finrankIdentityEqZero h hG g i).1 (hx i).1 (hy i).1, by
-    rw [RadialMetricAction.IdealIndRenameBindData.matrixIdentity_15 (O.finrankIdentityEqZero h hG g i).1 (hx i).1 (hy i).1, (hx i).2, (hy i).2, add_zero]⟩
+  box x hx y hy i := ⟨RadialMetricAction.ConePairingsCancelAt.box (O.finrankIdentityEqZero h hG g i).1 (hx i).1 (hy i).1, by
+    rw [RadialMetricAction.ConePairingsCancelAt.matrixIdentity_15 (O.finrankIdentityEqZero h hG g i).1 (hx i).1 (hy i).1, (hx i).2, (hy i).2, add_zero]⟩
 theorem finrankIdentityMatrix {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) (hy' : O.NegZeroBoxCondition g y') (a b a' b' : ℝ≥0) :
     let x := a • O.G' (column g 0) ⊞₂ b • O.G' (column g 1)
     let x' := a' • O.G' (column g 0) ⊞₂ b' • O.G' (column g 1)
@@ -123,7 +123,7 @@ theorem finrankIdentityMatrix {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) 
   rintro _ ⟨a, b, rfl⟩ y hy
   obtain ⟨topInProof, off⟩ := O.finrankIdentityEqZero h hG g 1
   have comapBoundZeroLeOneLe := (topInProof.sEqStep _).1 (off _ ((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.submoduleZModFinrankIdentity_8 g one_ne_zero)).1
-  rw [matrixIdentity, RadialMetricAction.IdealIndRenameBindData.matrixBound (valueEqZero_12 topInProof b) ((RadialMetricAction.IdealIndRenameBindData.smul comapBoundZeroLeOneLe a).stepCondition b) ((hy 1).1.stepCondition b),
+  rw [matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound (valueEqZero_12 topInProof b) ((RadialMetricAction.ConePairingsCancelAt.smul comapBoundZeroLeOneLe a).stepCondition b) ((hy 1).1.stepCondition b),
     matrixIdentity_2, matrixIdentity_2, matrixIdentity y, matrixIdentity y, (hy 0).2, (hy 1).2]
   simp
 theorem matrixIdentity_230 {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) (hy' : O.NegZeroBoxCondition g y') (a a' : ℝ≥0) :

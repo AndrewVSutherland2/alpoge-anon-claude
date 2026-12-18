@@ -27,7 +27,7 @@ theorem fin {σ A : Type} [CommRing A] (P : MvPolynomial σ A) : (Set.range fun 
 end derivativeEqSubmodule
 
 open derivativeEqSubmodule in
-theorem sizedHeightTransfer_2 : MvPolynomialIsHomogeneousCondition_3 → MvPolynomialIsHomogeneousCondition_6 → SizedImpl → HeightTransferImpl → CharZeroIntermediateFieldCondition_17 → IsHomogeneousIsSmoothFormCondition_3 → SubMonotoneRelRelMapData := by
+theorem sizedHeightTransfer_2 : MvPolynomialIsHomogeneousCondition_3 → MvPolynomialIsHomogeneousCondition_6 → SizedImpl → InvariantUnderEmbedding → CharZeroIntermediateFieldCondition_17 → IsHomogeneousIsSmoothFormCondition_3 → SubMonotoneRelRelMapData := by
   intro _ fib sz tr traceEqZero nlImpl n d N y d3 ny
   obtain ⟨K, _, _, _, z, rfl, top⟩ := gen y
   obtain ⟨ho, smImpl, mp⟩ := (nlImpl n d N K).1 z

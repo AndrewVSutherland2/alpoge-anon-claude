@@ -116,7 +116,7 @@ theorem minIdentity_7 (s : ℝ≥0) : 5 * min s (1 / 5) = min 1 (5 * s) := by
         _ ≤ 5 * s := by gcongr
     rw [min_eq_right hs, h5, min_eq_left this]
 
-theorem unfoldDsimp (kl hMap m i : ℕ) : (matrixInProof_223 kl hMap m i).SubringLamCondition m (-(kl : ℤ)) hMap := by
+theorem unfoldDsimp (kl argumentInProof_413 m i : ℕ) : (matrixInProof_223 kl argumentInProof_413 m i).SubringLamCondition m (-(kl : ℤ)) argumentInProof_413 := by
   refine ⟨fun k j j' hjj => ?_, fun j k => ?_, fun j k hj => ?_, fun j k hNeInProof => ?_⟩
   · unfold matrixInProof_223
     dsimp only

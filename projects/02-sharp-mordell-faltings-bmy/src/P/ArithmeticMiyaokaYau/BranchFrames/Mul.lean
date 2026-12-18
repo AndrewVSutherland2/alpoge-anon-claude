@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -41,4 +41,4 @@ theorem coneExacts : DualCondition_4 := by
     ⟨hQ, hQ', hQ₁⟩, ⟨hf.valuationBound_2.1, hL', hL₁⟩, fun ν => ⟨(hc ν).1, ((n2Impl _ (hb ν _ hw)).2 σ e' c1 c2).1, hb ν⟩, ⟨a1, b1Impl⟩,
     a2, b2Impl⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

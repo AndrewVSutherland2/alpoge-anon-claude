@@ -10,21 +10,21 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem liftInProof_4 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
-      ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
+      ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
     w.subalgebraInProof sc.ω ∧ w.algebraMapInProof ≤ sc.T ∧ (1 : ℝ) < sc.lo ∧ Loc (fun o α => W α o) ∧ IsUniformLocal (fun o α => W α o) ∧
       Real.log (Fintype.card (κ → expIdentity w.D ω)) ≤ sc.G := by
-  refine ⟨1, fun c hc cF _ w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X pos ω _ W hG => ?_⟩
+  refine ⟨1, fun c hc cF _ w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X pos ω _ W hG => ?_⟩
   obtain ⟨⟨_, hStepIdentity_2⟩, withTopInProof_6⟩ := K.logBound
   obtain ⟨_, hPowIdentity_14, hAlgebraMapEqLogBound⟩ := withTopInProof_6
   obtain ⟨_, _, hPowBound_72, hLoBound_3, -⟩ := hStepIdentity_2
@@ -67,18 +67,18 @@ theorem liftInProof_4 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ
           linarith
         calc sc.τ ≤ (sc.e / sc.T) ^     4 := sc.hPowBound_2
           _ ≤ 1 := pow_le_one₀ (div_nonneg sc.valuePos.le hT0Impl.le) he1
-      have hQPos : (0 : ℝ) < AlgebraicNumbersImpl (pos α) := by exact_mod_cast Nat.pos_of_ne_zero hAevalGtElim
+      have hQPos : (0 : ℝ) < argumentInProof_130 (pos α) := by exact_mod_cast Nat.pos_of_ne_zero hAevalGtElim
       have hd0Impl : (0 : ℝ) ≤ Fintype.card w.D := Nat.cast_nonneg _
       have hdl : (Fintype.card w.D :    ℝ) * Real.log ω ≤ realInProof := by
         rcases Nat.eq_zero_or_pos (Fintype.card w.D) with hd | hd
         · rw [hd, Nat.cast_zero, zero_mul]
           linarith
         · have hd1Impl : (1 : ℝ) ≤ Fintype.card w.D := by exact_mod_cast hd
-          have hAlgebraicNumbersEqBy_2 : (ω : ℝ) ≤ AlgebraicNumbersImpl (pos α) := by
+          have hAlgebraicNumbersEqBy_2 : (ω : ℝ) ≤ argumentInProof_130 (pos α) := by
             nlinarith [mul_nonneg (sub_nonneg.2 hτ1) hQPos.le,
               mul_nonneg (sub_nonneg.2  hd1Impl) (by linarith : (0 : ℝ) ≤ ω)]
           calc (Fintype.card w.D : ℝ)   * Real.log ω
-              ≤ Fintype.card w.D * Real.log (AlgebraicNumbersImpl (pos α)) :=
+              ≤ Fintype.card w.D * Real.log (argumentInProof_130 (pos α)) :=
                 mul_le_mul_of_nonneg_left (Real.log_le_log (by linarith) hAlgebraicNumbersEqBy_2) hd0Impl
             _ ≤ realInProof := hLogEqMulLeMulOfNonnegLeft
       calc (Fintype.card κ : ℝ) * ((Fintype.card w.D : ℝ) * Real.log ω) ≤ realInProof * realInProof :=
@@ -86,4 +86,4 @@ theorem liftInProof_4 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ
         _ = realInProof ^ 2 := by ring
         _ ≤ sc.G := hIndepGt
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory

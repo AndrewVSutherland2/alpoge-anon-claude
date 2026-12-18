@@ -1,7 +1,7 @@
 module
 
 public import P.AbcPolynomialMethod.VanishingRuleSystems.SubalgebraMvPolynomial
-public import P.AbcPolynomialMethod.RankDimensionComparison.ElimInrGe
+public import P.AbcPolynomialMethod.RankDimensionComparison.ColumnImageBound8
 public import P.CellFunctionalCalculus.CellBoxCounting.AppIdentity
 public import P.AbcPolynomialMethod.VanishingRuleSystems.PrimeSubmodule
 
@@ -104,15 +104,15 @@ theorem forAllDataGtPair (dep : ι → ℕ) : DepCondition_6 dep fun S C => ∀ 
   refine ⟨6 * C, min ε₀ ε₁, by positivity, lt_min hε₀ hε₁, fun S hS α Z b x y hx hy => ?_⟩
   obtain ⟨t, ht⟩ := gen S (hS.trans (min_le_left ..))
   obtain ⟨⟨encodeBound, addBound_58⟩, mass⟩ := h S (hS.trans (min_le_right ..))
-  have uniformMordellCountSharpEqRoot := relEval (f := S.existsAlgebraicIndepOnInjective t) (b := fun a => S.subDep t (b a)) (fun Z _ => S.liftInfMatrixDepEq t Z) (addBound_58 t ht)
+  have argumentInProof_166 := relEval (f := S.existsAlgebraicIndepOnInjective t) (b := fun a => S.subDep t (b a)) (fun Z _ => S.liftInfMatrixDepEq t Z) (addBound_58 t ht)
     (hx.mono fun a => encodeBound t ht _ _) (hy.mono fun a => encodeBound t ht _ _)
   have finrankDim_2 := S.analyticAtFinrank t (x.eval b) (y.eval b) (mass t ht)
   have err : 0 ≤ C * S.P.ε * S.X.analyticAtInProof S.P := (abs_nonneg _).trans finrankDim_2
   have size : (1 : ℝ) ≤ subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y := by exact_mod_cast (oneBound_17 x).trans (Nat.le_add_right ..)
-  rw [S.relEqEval] at uniformMordellCountSharpEqRoot
+  rw [S.relEqEval] at argumentInProof_166
   calc _ ≤ _ := abs_sub_le _ (finrankInProof (x.eval b) (y.eval b) * rank (S.oneLeValuation t)) _
     _ ≤ 5 * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * (C * S.P.ε * S.X.analyticAtInProof S.P) + (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * (C * S.P.ε * S.X.analyticAtInProof S.P) :=
-      add_le_add uniformMordellCountSharpEqRoot (finrankDim_2.trans (le_mul_of_one_le_left err size))
+      add_le_add argumentInProof_166 (finrankDim_2.trans (le_mul_of_one_le_left err size))
     _ = _ := by ring
 
 end ArithmeticProofFramework.PrimePowerModules.WittCellGeometry

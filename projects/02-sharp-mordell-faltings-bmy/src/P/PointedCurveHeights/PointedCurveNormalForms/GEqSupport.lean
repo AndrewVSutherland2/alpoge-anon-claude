@@ -2,7 +2,7 @@ import Mathlib
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MvPolynomialCoeffCondition_5
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MvPolynomialCoeffCondition_5
 open MvPolynomial
 
 variable {R : Type} [CommRing R]
@@ -54,4 +54,4 @@ theorem gEqSupport {a b : ℕ} (hb : 0 < b) {F : MvPolynomial (Fin 2) R}
     rw [hdegImpl] at h2
     exact lt_of_le_of_lt h1 ((Polynomial.natDegree_lt_iff_degree_lt hNeInProof).2 h2)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MvPolynomialCoeffCondition_5
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MvPolynomialCoeffCondition_5

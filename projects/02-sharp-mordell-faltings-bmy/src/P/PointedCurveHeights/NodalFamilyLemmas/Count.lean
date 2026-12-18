@@ -24,7 +24,7 @@ theorem finrankEqWithTop (F E E₁ : Type) [Field F] [NumberField F] [Field E] [
       exact mul_mem (Subalgebra.algebraMap_mem _ _) (show _ ∈ T from subset_adjoin E _ (.inr ⟨i, rfl⟩))
   exact ⟨T, _, .of_module_finite E T, _, _, ψ.toAlgebra, inferInstance, .of_algHom ψ, ⟨l, subset_adjoin E _ (.inl rfl)⟩, Subtype.ext e⟩
 
-theorem countImpl {F A κ : Type} [Field F] [CommRing A] [Field κ] [Algebra F A] [Algebra F κ] {I : Ideal A} (p : 0 < finrank F (A ⧸ I))
+theorem exists_eq_of_injective_finrank {F A κ : Type} [Field F] [CommRing A] [Field κ] [Algebra F A] [Algebra F κ] {I : Ideal A} (p : 0 < finrank F (A ⧸ I))
     {χ : Fin (finrank F (A ⧸ I)) → A →ₐ[F] κ} (i : Function.Injective χ) (h : ∀ i, ∀ f ∈ I, χ i f = 0) (ψ : A →ₐ[F] κ)
     (h' : ∀ f ∈ I, ψ f = 0) : ∃ i, χ i = ψ := by
   have := Module.finite_of_finrank_pos p
@@ -80,7 +80,7 @@ theorem injectiveEqAlgebraMap (hE : CoversAndRothBounds.NumberFieldLogHeightCond
       ∀ i, logHeight₁ (l ^ 2 * χ i x) ≤ finrank F E' * H := by
   obtain ⟨g, x, y, a, b, hx, hy, e⟩ := isHomogeneousIffClosure hA
   obtain ⟨E₁, _, _, _, χ, μ, ν, c1, c2, d1, d2, d3, mulLePow⟩ := D
-  obtain ⟨w, finsuppStrictBound, hw⟩ : ∃ w ≠ 0, ∀ i, logHeight₁ (mvPolynomialEqAeval x χ a b i / w) ≤ finrank F E₁ * H := by
+  obtain ⟨w, argumentInProof_399, hw⟩ : ∃ w ≠ 0, ∀ i, logHeight₁ (mvPolynomialEqAeval x χ a b i / w) ≤ finrank F E₁ * H := by
     have z : ∀ i w, mvPolynomialEqAeval x χ a b i = 0 → logHeight₁ (mvPolynomialEqAeval x χ a b i / w) ≤ finrank F E₁ * H := fun i w z => by
       rw [z, zero_div, logHeight₁_zero]; positivity
     by_cases n : ∃ i, mvPolynomialEqAeval x χ a b i ≠ 0
@@ -107,7 +107,7 @@ theorem injectiveEqAlgebraMap (hE : CoversAndRothBounds.NumberFieldLogHeightCond
       linarith [mul_le_mul_of_nonneg_left (hw i) (Nat.cast_nonneg (finrank E₁ E')), mul_nonneg n.cast_nonneg (zero_le_logHeight₁ t)]
   refine ⟨E', _, ‹_›, _, _, ‹_›, fun i => (IsScalarTower.toAlgHom F E₁ E').comp (χ i), x, y, a, b, l,
     fun i j u => c1 (AlgHom.ext fun f => (algebraMap E₁ E').injective (DFunLike.congr_fun u f)), fun i f u => by simp [c2 i f u],
-    hx, hy, e, ne_zero_pow (n := 12) (by norm_num) (by simp [hl, finsuppStrictBound]), k none _ 2 ?_, k (some none) _ 1 ?_,
+    hx, hy, e, ne_zero_pow (n := 12) (by norm_num) (by simp [hl, argumentInProof_399]), k none _ 2 ?_, k (some none) _ 1 ?_,
     fun i => k (some (some i)) _ 5 ?_⟩ <;> simp [mvPolynomialEqAeval, map_ofNat, ← IsScalarTower.algebraMap_apply] <;> ring
 
 end FilterCondition_3
@@ -176,7 +176,7 @@ theorem goodDeg (g : NodalFamilyLemmas.PowersChainRestrictData) (equivPerm : Spl
     exact ((g.sections' F _ P.C.hom U s1.1).2.1 s).1 s1 _ (U1Impl.ge fun z => P.off (z ▸ δ))
   let τ := (residue V).comp ((algebraMap E' _).codRestrict V pMemIdeal)
   let _ := (τ.comp (algebraMap F E')).toAlgebra
-  obtain ⟨t, ht⟩ := countImpl (κ := ResidueField V) (k.pos.trans_eq (totalDegreeIffEval.trans deg.symm))
+  obtain ⟨t, ht⟩ := exists_eq_of_injective_finrank (κ := ResidueField V) (k.pos.trans_eq (totalDegreeIffEval.trans deg.symm))
     (χ := fun t => AlgHom.comp ⟨τ, fun _ => rfl⟩ (χ t)) (fun s t u => c1 (AlgHom.ext fun f => τ.injective (DFunLike.congr_fun u f)))
     (fun t f u => (congrArg τ (c2 t f u)).trans τ.map_zero)
     ⟨(residue V).comp ((i'.comp (i.comp r)).codRestrict V coeffIffRange), fun c => congrArg (residue V)

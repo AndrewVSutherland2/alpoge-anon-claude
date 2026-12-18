@@ -63,7 +63,7 @@ private lemma atTopLeDim (l : ModelCondition) (diamondInProof_3 : TopologicalSpa
   have ht : s * ε / b * (2 * (a + 1)) = s * δ := by
     rw [univErase_21]
     field_simp
-  have charZeroSubEqZero : (m : ℝ) * a ≤ s * δ := by
+  have argumentInProof_395 : (m : ℝ) * a ≤ s * δ := by
     nlinarith [mul_le_mul_of_nonneg_right hm2Impl.le ha, mul_nonneg ht0Impl ha]
   have coefficientNormInProof : W.ContinuousOnClosedBallCondition (s • (ψ + ε • Q)) :=
     Submodule.smul_mem _ _ (Submodule.add_mem _ hψ (Submodule.smul_mem _ _ hQ))
@@ -73,7 +73,7 @@ private lemma atTopLeDim (l : ModelCondition) (diamondInProof_3 : TopologicalSpa
   have hmul := (diamondInProof_3 N X X W id 1 (s • (ψ + ε • Q)) (a • P - b • Q) g m hW (isEvenlyCoveredToIsEvenlyCovered W) coefficientNormInProof hPowBound_72 hg hg0).1
   refine hmul.trans (dimBound_38 l W hW.1 hT2Impl fun x => ?_)
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-  nlinarith [mul_le_mul_of_nonneg_right hmb (hAevalGtElim x), mul_le_mul_of_nonneg_right charZeroSubEqZero (hP0 x)]
+  nlinarith [mul_le_mul_of_nonneg_right hmb (hAevalGtElim x), mul_le_mul_of_nonneg_right argumentInProof_395 (hP0 x)]
 
 private lemma integralIdentityBound_6 (l : ModelCondition) {X : Type} [TopologicalSpace X] {n : ℕ} (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
     (hU : U.MvPolynomialEvalCondition) {φ : X → ℝ} (hφ : U.ContinuousOnClosedBallCondition φ)
@@ -230,10 +230,10 @@ theorem logBound_398 : ModelConditionCondition_28 := by
     exact ⟨ε, hε, logHeightLeFinrank.mono fun s hs => (hdim _ (hsU s ε)).symm.le.trans hs⟩
   · obtain ⟨h, hh, mvPowerSeriesPderiv, -⟩ := hUV.2.2.1
     constructor
-    · rintro ⟨k, hk, f, hf, rEqZero⟩
+    · rintro ⟨k, hk, f, hf, argumentInProof_438⟩
       have hSubmoduleIdentity_80 : U.ContinuousOnClosedBallCondition ((k : ℝ) • φ) := Submodule.smul_mem _ _ hφ
       obtain ⟨g, hg, hgf⟩ := (hcov.2.2.2.2 _ (hcont _ hSubmoduleIdentity_80)).2.1 f hf
-      obtain ⟨x, hx⟩ := Function.ne_iff.1 rEqZero
+      obtain ⟨x, hx⟩ := Function.ne_iff.1 argumentInProof_438
       have hxV : x ∈ V.Ω := by
         by_contra hxV
         exact hx (hf.2.1 x hxV)

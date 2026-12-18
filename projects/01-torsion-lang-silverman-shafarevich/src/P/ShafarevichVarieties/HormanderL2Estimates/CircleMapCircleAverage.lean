@@ -175,9 +175,9 @@ theorem sMemEval {v : (Fin p → ℂ) → ℝ} {w₀ : Fin p → ℂ} {r K B : �
       have k1Impl : K ≤ (r ^ 2)⁻¹ := by rwa [← one_div, le_div_iff₀ (by positivity)]
       have k2Impl := mul_le_mul k1Impl (normLeHouse z) (sq_nonneg _) (by positivity)
       linarith⟩
-  have RelativeInequalityAtElimCondition : ContinuousOn (fun y => max (v y * ρ y) (v w₀ / 2)) (ball w₀ r) := fun y hy => (Gc y hy).continuousWithinAt
-  have m := eNNRealLeBall (a := v w₀) RelativeInequalityAtElimCondition fun z hz => aLeCircleAverage v0 (fun _ => EvalEvalCondition _)
-    (RelativeInequalityAtElimCondition.comp (f := fun ζ : ℂ => w₀ + ζ • z) (by fun_prop) fun ζ hζ => powMemSpan w₀ (by simpa using le_of_eq hζ) hz)
+  have argumentInProof_184 : ContinuousOn (fun y => max (v y * ρ y) (v w₀ / 2)) (ball w₀ r) := fun y hy => (Gc y hy).continuousWithinAt
+  have m := eNNRealLeBall (a := v w₀) argumentInProof_184 fun z hz => aLeCircleAverage v0 (fun _ => EvalEvalCondition _)
+    (argumentInProof_184.comp (f := fun ζ : ℂ => w₀ + ζ • z) (by fun_prop) fun ζ hζ => powMemSpan w₀ (by simpa using le_of_eq hζ) hz)
     (by have := k z hz; rwa [EvalBallCondition] at this)
   have ms : MeasurableSet {w : Fin p → ℂ | eval w Δ ≠ 0} := (isOpen_ne_fun hEvalEqMvPolynomial_2 continuous_const).measurableSet
   have up : ∫⁻ w in ball w₀ r, ‖max (v w * ρ w) (v w₀ / 2)‖ₑ ≤ ENNReal.ofReal (v w₀ / 2) * volume (ball w₀ r) +

@@ -6,7 +6,7 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.FrobeniusCongruences.addSubgroupLam
 open Matrix PureShimura.GradedRingModels PureShimura.HeckeFrobenius PureShimura.L
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
 open PureShimura.IntegralExpansions
 open AdelicGaloisAction (ExpSymMatrixCondition mvPolynomialIsHomogeneous_2 idealSpan_2 mulEqSurjective ofRealHomInProof mapMatrixEqMul submonoidDepCondition existsNumMatrix subalgebraIffIdeal idealSpanIff idealSpanIdentity idealSpanEqOne injectiveIdealSpan)
 theorem cardCardFin {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion F) (toPArithmeticAction : PureShimuraBounds.M.PolynomialSubringCondition F) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle F) : PureShimuraBounds.M.OneSubgroupZModCondition (PureShimuraBounds.casesZero F) := fun D 𝔱 R o factorialBoundIdentity => by
@@ -21,7 +21,7 @@ theorem cardCardFin {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion
   let s := {z : ℂ | PureShimuraBounds.IsAlgebraicSubringCondition (F (F R)) z}
   have rangeNatDegree_23 : ∀ x y, PureShimuraBounds.IsAlgebraicSubringCondition (F R) (E x y) := fun x y => cardInProof_2 x y ▸ starIdentity_2 _ _
   have hTor := G.instInvMatrix rangeNatDegree_23 i nR
-  have idealSpan_3 := G.valuationSubringGtMul (G.valuationSubringGtMul (E := Eᵀ) (E' := isKillingDistinct D.L ℂ) (fun x y => rangeNatDegree_23 y x) (fun x y => PureShimuraBounds.AckLeAckLtAckRightTheory.subringInProof_14 (PureShimuraBounds.M.detBound_3 G factorialBoundIdentity.1 x y) (by omega)) nR)
+  have idealSpan_3 := G.valuationSubringGtMul (G.valuationSubringGtMul (E := Eᵀ) (E' := killingMatrix D.L ℂ) (fun x y => rangeNatDegree_23 y x) (fun x y => PureShimuraBounds.AckLeAckLtAckRightTheory.subringInProof_14 (PureShimuraBounds.M.detBound_3 G factorialBoundIdentity.1 x y) (by omega)) nR)
     (E' := E) (fun x y => (rangeNatDegree_23 x y).up) (by omega)
   refine PureShimuraBounds.M.withReducibleLeRfl_3 (PureShimuraBounds.M.maxGt (fkImpl.algebraMapEqSingle (F (F R))) (PureShimuraBounds.M.impPrime (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.toSubringGt rangeNatDegree_23) (PureShimuraBounds.M.toSubringGt hTor))
     (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.ofFiniteProdPosGt fun x => PureShimuraBounds.M.ofFiniteProdPosGt fun y => PureShimuraBounds.M.isFractionRingIsAlgebraicIffMem_2 (starIdentity_2 x y))
@@ -47,10 +47,10 @@ theorem cardCardFin {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion
   have submoduleZMod_9 : ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank P) := by rw [derivationSubmodule]; exact (castInProof_12 P').smul vandermondeEqProd
   have primrecGtUnpair : v.V.valuation 2 = 1 := un 2 two_pos (by omega)
   have inlInr_2 := pow_pos hp.pos (j + 1)
-  have hAlgebraMapNeZero_2 : ((p ^ (j + 1) : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 inlInr_2.ne'
+  have argumentInProof_406 : ((p ^ (j + 1) : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 inlInr_2.ne'
   have πs : ∀ {x}, ((p ^ (j + 1) : ℕ) : ℂ)⁻¹ * x ∈ v.V → v.V.valuation x < 1 := fun {x} h => by
     have := smImpl (mul_mem (pow_mem (natCast_mem _ p) j) h) v.lt
-    rwa [← mul_assoc, ← pow_succ', ← Nat.cast_pow, mul_inv_cancel_left₀ hAlgebraMapNeZero_2] at this
+    rwa [← mul_assoc, ← pow_succ', ← Nat.cast_pow, mul_inv_cancel_left₀ argumentInProof_406] at this
   replace ap := ap (j + 1)
   rw [← Nat.cast_pow] at ap
   have fin := w.c _ _ inlInr_2 (pow_dvd_pow p j.le_succ)
@@ -75,7 +75,7 @@ theorem cardCardFin {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion
     have c : ∀ σ, (N : ℂ)⁻¹ * ((s' σ - 1) / (s' σ + 1) - α σ) ∈ v.V := fun σ => by
       have q : idealEqFinrank P *ᵥ y = (N : ℂ)⁻¹ • (x - comapIdentity (isAdicCompleteIdeal (P *ᵥ zeroLocusGt b))) := by
         rw [comapIffValuation, ← congrArg (· - _) (primrecGtUnpair_2 x (sum_mem fun σ _ => Submodule.smul_mem _ _ (ρ.tor σ))), ← mulVec_sub, ← mulVec_smul]
-        exact congrArg _ (funext fun k => by simp [x, e, comapIdentity, isAdicCompleteIdeal, zeroLocusGt, hAlgebraMapNeZero_2])
+        exact congrArg _ (funext fun k => by simp [x, e, comapIdentity, isAdicCompleteIdeal, zeroLocusGt, argumentInProof_406])
       have := ColDetAbsoluteValueColData.ad (L := D.L) (submoduleZMod_9.inlIdentity m)
       rw [q, dg (ad D.L ℂ ((N : ℂ)⁻¹ • (x - comapIdentity (isAdicCompleteIdeal (P *ᵥ zeroLocusGt b))))) (fun k => (N : ℂ)⁻¹ * (((s' k.1 - 1) / (s' k.1 + 1) - α k.1) * (1 - (k.2.1 : ℂ)))) (fun k => by
         simp [matrixMapSmulEq, subIdentity, ← caImpl, x, sumIdentity_2, smul_mulVec, sub_mulVec, sum_mulVec, z, ρ.wt, smul_smul, ← sub_smul, sub_mul]), diagonalIff i a a'] at this
@@ -139,10 +139,10 @@ theorem cardCardFin {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion
     have := castInProof_38 (v := v) (expSym_19 w.c w.c (by rw [← AdelicGaloisAction.matrixEqIdealSpan, w.h, fx]) e e inlInr_2)
     rwa [mulIdentity_7, mulIdentity_7, castEqMatrix, castEqMatrix, e, Nat.cast_one, one_smul, caImpl, show comapIdentity (isAdicCompleteIdeal (zeroLocusGt (P' *ᵥ Pi.single k 1))) = idealEqFinrank (isAlgebraicIff P') *ᵥ Pi.single k 1 from
       funext fun x => by simp [comapIdentity, isAdicCompleteIdeal, zeroLocusGt]] at this
-  have c3Impl : MatrixCastCondition v N ((idealEqFinrank (isAlgebraicIff (u N)))ᵀ * isKillingDistinct D.L ℂ * idealEqFinrank (isAlgebraicIff (u N)) - isKillingDistinct D.L ℂ) := by
-    have := castInProof_38 (v := v) ((subalgebraIffIdeal ((ExpSymMatrixCondition.mul (u := fun N => (u N)ᵀ) (fun _ _ a b x y => w.c _ _ a b y x) (.const (isKillingDistinct D.L ℤ))).mul w.c)
-      (.const (isKillingDistinct D.L ℤ))).2 (by rw [mulEqSurjective, mulEqSurjective, ofRealHomInProof, show idealSpan_2 (AdelicGaloisAction.isAlgebraicIff (isKillingDistinct D.L ℤ)) = _ from (AdelicGaloisAction.idealSpanIdentity_6 D.L).symm]; exact w.h.isKillingDistinct w.i) N inlInr_2)
-    rwa [mulIdentity_7, mulIdentity_7, castEqMatrix, castEqMatrix, castIdentity (isKillingDistinct D.L ℤ)] at this
+  have c3Impl : MatrixCastCondition v N ((idealEqFinrank (isAlgebraicIff (u N)))ᵀ * killingMatrix D.L ℂ * idealEqFinrank (isAlgebraicIff (u N)) - killingMatrix D.L ℂ) := by
+    have := castInProof_38 (v := v) ((subalgebraIffIdeal ((ExpSymMatrixCondition.mul (u := fun N => (u N)ᵀ) (fun _ _ a b x y => w.c _ _ a b y x) (.const (killingMatrix D.L ℤ))).mul w.c)
+      (.const (killingMatrix D.L ℤ))).2 (by rw [mulEqSurjective, mulEqSurjective, ofRealHomInProof, show idealSpan_2 (AdelicGaloisAction.isAlgebraicIff (killingMatrix D.L ℤ)) = _ from (AdelicGaloisAction.idealSpanIdentity_6 D.L).symm]; exact w.h.isKillingDistinct w.i) N inlInr_2)
+    rwa [mulIdentity_7, mulIdentity_7, castEqMatrix, castEqMatrix, castIdentity (killingMatrix D.L ℤ)] at this
   have kUImpl : ColDetAbsoluteValueColData (IntermediateField.adjoin ℚ s).toSubalgebra.toSubring (E' * idealEqFinrank (isAlgebraicIff (u N)) * E) := (ColDetAbsoluteValueColData.mul (fun x y =>
     s1 _ (hTor x y)) (castInProof_12 _)).mul fun x y => s1 _ ((rangeNatDegree_23 x y).up (G.auxTerm _))
   have elimInr_9 := (a'.mul mU).mul a
@@ -178,19 +178,19 @@ theorem cardCardFin {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion
   have polynomialMvPolynomial_3 : ColDetAbsoluteValueColData v.V.toSubring (diagonal fun x => X x x) := fun x y => by rw [diagonal_apply]; split_ifs; exacts [elimInr_9 x x, zero_mem _]
   have powBoundInProof_2 := (((c3Impl.q (A := Eᵀ) fun x y => a y x).r a).intermediateFieldGt ((MatrixCastCondition.r (X := (X - diagonal fun x => X x x)ᵀ) (fun x y => x2Impl y x) vK).r elimInr_9)).intermediateFieldGt
     (x2Impl.q (polynomialMvPolynomial_3.mul vK))
-  rw [show Eᵀ * (_ - isKillingDistinct D.L ℂ) * E = Xᵀ * (Eᵀ * isKillingDistinct D.L ℂ * E) * X - Eᵀ * isKillingDistinct D.L ℂ * E by
+  rw [show Eᵀ * (_ - killingMatrix D.L ℂ) * E = Xᵀ * (Eᵀ * killingMatrix D.L ℂ * E) * X - Eᵀ * killingMatrix D.L ℂ * E by
     rw [mul_sub, sub_mul, ← mul_assoc, ← mul_assoc, ← transpose_mul, toFunFinsupp]; simp only [mul_assoc, i, mul_one, transpose_mul],
     transpose_sub, diagonal_transpose] at powBoundInProof_2
-  have mulLeCast : ∀ σ, (Eᵀ * isKillingDistinct D.L ℂ * E) (t.symm (σ, 0)) (t.symm (σ, 2)) ≠ 0 := fun σ z => by
-    refine mt (det_eq_zero_of_row_eq_zero (A := Eᵀ * isKillingDistinct D.L ℂ * E) (t.symm (σ, 0))) (by
+  have mulLeCast : ∀ σ, (Eᵀ * killingMatrix D.L ℂ * E) (t.symm (σ, 0)) (t.symm (σ, 2)) ≠ 0 := fun σ z => by
+    refine mt (det_eq_zero_of_row_eq_zero (A := Eᵀ * killingMatrix D.L ℂ * E) (t.symm (σ, 0))) (by
       simp [det_ne_zero_of_left_inverse i, detNeZero D.mem]) (t.symm.surjective.forall.2 fun ⟨τ, k⟩ => ?_)
     have := congrArg (fun Y => (Eᵀ * Y * E) (t.symm (σ, 0)) (t.symm (τ, k))) (addEqZero (L := D.L) (ρ.e (σ, 1)))
     simp only [mul_add, add_mul, ← mul_assoc, ← transpose_mul] at this
     rw [submoduleGt_4, mul_assoc _ E', mul_assoc _ _ E, mul_assoc _ _ E, mul_assoc _ E', i, mul_one, transpose_mul, diagonal_transpose, mul_assoc, ← mul_assoc Eᵀ,
       ← mul_assoc _ E] at this
-    generalize Eᵀ * isKillingDistinct D.L ℂ * E = K at *
+    generalize Eᵀ * killingMatrix D.L ℂ * E = K at *
     by_cases e : σ = τ <;> fin_cases k <;> first | simpa [e] using this | simpa [e] using z
-  generalize Eᵀ * isKillingDistinct D.L ℂ * E = K at *
+  generalize Eᵀ * killingMatrix D.L ℂ * E = K at *
   rw [show ∀ d : FlipCondition D.n ℂ, Xᵀ * K * X - K - (Xᵀ - d) * K * X - d * K * (X - d) = d * K * d - K from fun d => by noncomm_ring] at powBoundInProof_2
   obtain ⟨l, el⟩ : ∃ l : _ → ℂ, ∀ k, l k = X (t.symm k) (t.symm k) := ⟨_, fun _ => rfl⟩
   have powBoundInProof_8 : ∀ σ, (N : ℂ)⁻¹ * (l (σ, 0) * l (σ, 2) - 1) ∈ v.V := fun σ => by

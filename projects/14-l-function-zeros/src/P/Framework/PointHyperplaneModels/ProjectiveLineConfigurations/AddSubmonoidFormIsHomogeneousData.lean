@@ -137,7 +137,7 @@ theorem AddSubmonoidFormIsHomogeneousData.ltOrGeBotLeMem {𝔟 : SaturatedFamily
   · have hc : (((c.R : ℤ) - (i : ℕ) : ℤ) : ℝ) = (c.R : ℝ) - (i : ℕ) := by push_cast; ring
     have hInvNonnegIdentity_4 : (fun _ => κ i) ∈ (c.z.step (((c.R : ℤ) - (i : ℕ) : ℤ) : ℝ)).1 := by
       rw [hc]; simpa using h i
-    have hlead : (fun _ => κ i) ∈ ((𝔟.supportMemIdeal g (2 * c.R + 1) ⊓ piSubspace fun i' : Fin (2 * c.R + 1) =>
+    have hlead : (fun _ => κ i) ∈ ((𝔟.truncComap g (2 * c.R + 1) ⊓ piSubspace fun i' : Fin (2 * c.R + 1) =>
         c.z.step (c.R - i' + if (i' : ℕ) < (i : ℕ) then 1 else 0)).map (coordImpl K _ i)).1 := by
       refine ⟨arithmeticAction M.W (trunc K (2 * c.R + 1) e) κ, Submodule.mem_inf.2 ⟨?_, ?_⟩, ?_⟩
       · exact (le_iSup (fun e' => ((𝔟.b e').comap (symPowMatrix g e')).map (trunc K (2 * c.R + 1) e')) e)

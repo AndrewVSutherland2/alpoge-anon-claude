@@ -35,13 +35,13 @@ theorem levelComputable (h : IsWeightedHomogeneousLogHeightTheory.ComputableCond
       ((flatMapComputableGt ((H * H) ^ H * 2 ^ H * H ^ H) (H + 1)).map List.length).sum :=
     ⟨_, AlgebraicNumberSetting.affineHeightIdeal.computableGtSum (AlgebraicNumberSetting.affineHeightIdeal.map computableGtPow_2 (AlgebraicNumberSetting.affineHeightIdeal.computableGt_3 .snd)), fun _ => rfl⟩
   obtain ⟨Y, hY, y⟩ : ∃ Y : ℕ → ℕ, Computable Y ∧ ∀ n, Y n =
-      towerConstImpl (D n) * (towerConstFactorial_2 n n * (towerConstFactorial_2 n n).factorial + towerConstFactorial_2 n n + 1) := by
+      discrBoundConst (D n) * (towerConstFactorial_2 n n * (towerConstFactorial_2 n n).factorial + towerConstFactorial_2 n n + 1) := by
     obtain ⟨P, countablePolynomial, p⟩ : ∃ P : ℕ → ℕ, Computable P ∧ ∀ n, towerConstFactorial_2 n n = P n := by
       unfold towerConstFactorial_2
-      generalize towerConstImpl = τ, factorialInProof_21 = d at addBound_2 cp ⊢
+      generalize discrBoundConst = τ, factorialInProof_21 = d at addBound_2 cp ⊢
       exact ⟨fun n => d n + n + 3 ^ (τ (d n) * (n * n.factorial + n + 1)), by fun_prop, fun _ => rfl⟩
     simp only [p]
-    generalize towerConstImpl = τ at addBound_2 ⊢
+    generalize discrBoundConst = τ at addBound_2 ⊢
     exact ⟨fun n => τ (D n) * (P n * (P n).factorial + P n + 1), by fun_prop, fun _ => rfl⟩
   refine ⟨fun n => S ((W (3 ^ (c n * (1 + Y n) + D n)) + 1) ^ e n + 16 * n) + 3 ^ (c n * (1 + Y n) + D n),
     by fun_prop, fun n K _ A σ U t u hb (hA : _ ≤ n) hK good x => ?_⟩

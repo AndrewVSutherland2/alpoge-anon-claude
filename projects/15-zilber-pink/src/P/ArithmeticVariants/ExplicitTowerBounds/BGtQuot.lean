@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 import P.ArithmeticVariants.ExplicitTowerBounds.Arithmetic
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds
 open Arithmetic.V.valuationInProof IsWeightedHomogeneousLogHeightTheory
 open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
@@ -180,7 +180,7 @@ theorem bGtQuot : MonotoneMonotoneConditionCondition := by
   have hyΦ : aeval y Φ = 0 := by rw [hy, aevalIdentity_781 hΦ, hx, mul_zero]
   have hAevalIdentity_215 : ∀ i, aeval y (pderiv i Φ) = t ^ (N - 1) * aeval x (pderiv i Φ) := fun i =>
     aevalIdentity_781 hΦ.pderiv t x
-  have hPrimrecSuccEqZero_9 : aeval y (pderiv none Φ) ≠ 0 := by
+  have argumentInProof_419 : aeval y (pderiv none Φ) ≠ 0 := by
     rw [hAevalIdentity_215]
     exact mul_ne_zero (pow_ne_zero _ ht0Impl) h0
   have hy1 : y (some s₀) = 1 := by
@@ -202,7 +202,7 @@ theorem bGtQuot : MonotoneMonotoneConditionCondition := by
   set x' := idealEqZero y with hx'
   let lead : S.B → S.σ := fun _ => s₀
   have hl : S.InlLeadCondition_2 lead := fun _ => rfl
-  have hyp : S.OrderReductionHypotheses x' (elimInProof_97 w) := systemGtAeval hΦ y hyΦ hPrimrecSuccEqZero_9
+  have hyp : S.OrderReductionHypotheses x' (elimInProof_97 w) := systemGtAeval hΦ y hyΦ argumentInProof_419
   have hN : S.InlLeadCondition lead x' := ⟨fun s => hyz s, fun _ => hy1⟩
   have hcardS : card (S.σ ⊕ S.ν) = n + 1 := by
     change card (Fin n ⊕ Unit) = n + 1
@@ -220,7 +220,7 @@ theorem bGtQuot : MonotoneMonotoneConditionCondition := by
         simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, matrixEqElim, Option.elim_some,
           hw]
         field_simp
-    rw [hgy, logHeight_smul_eq_logHeight _ hPrimrecSuccEqZero_9]
+    rw [hgy, logHeight_smul_eq_logHeight _ argumentInProof_419]
     refine (logHeight_mul_le _ _).trans ?_
     rw [logHeightEqZero_6, zero_add]
     exact logHeight_comp_le (fun o => (⟨elimInl_14 o, rfl⟩ :
@@ -323,4 +323,4 @@ theorem bGtQuot : MonotoneMonotoneConditionCondition := by
     rw [hLogHeightIdentity_11] at hε
     linarith
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

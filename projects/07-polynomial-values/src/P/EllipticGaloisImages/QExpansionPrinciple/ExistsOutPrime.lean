@@ -254,11 +254,11 @@ theorem existsOutPrime
     · have e : upperHalfPlane 1728 = UpperHalfPlane.I := by simp [upperHalfPlane]
       rw [e, upperHalfPlaneIdentity, Nat.cast_ofNat]
   obtain ⟨Λ, hΛ, hτ, -⟩ := P.lattice
-  have hValueNeZero_15 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     exact (map_ne_zero _).2 hΔ
   have hGermIdentity : modularFormDiscriminant P.τ = ι (algebraMap F L (jInv W)) := by
-    rw [jInvIdentity hJImpl _ hValueNeZero_15 Λ hΛ P.τ hτ]
+    rw [jInvIdentity hJImpl _ argumentInProof_429 Λ hΛ P.τ hτ]
     simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
   set k := corollariesInProof_7 c with hk
   set τ₀ := upperHalfPlane c with isSymmInProof_32

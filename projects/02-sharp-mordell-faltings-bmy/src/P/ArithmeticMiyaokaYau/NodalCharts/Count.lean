@@ -131,7 +131,7 @@ theorem stalkMapIffFormallySmooth {R B : Type} [CommRing R] [CommRing B] [Algebr
       exact Scheme.Hom.stalkMap_comp j t q)
   exact (RingHom.FormallySmooth.respectsIso.arrow_mk_iso_iff e).trans (key _ hj)
 
-theorem pointsImpl {R B k : Type} [CommRing R] [CommRing B] [Algebra R B] [Field k] [Algebra R k]
+theorem algHom_equiv_chartPoints {R B k : Type} [CommRing R] [CommRing B] [Algebra R B] [Field k] [Algebra R k]
     {X : Scheme.{0}} (t : X ⟶ Spec (.of R)) (j : Spec (.of B) ⟶ X) [IsOpenImmersion j]
     (hj : j ≫ t = spec (algebraMap R B)) :
     ∃ e : (B →ₐ[R] k) ≃ {p : Spec (.of k) ⟶ X // p ≫ t = spec (algebraMap R k) ∧
@@ -201,8 +201,8 @@ theorem countImpl (F K : Type) [Field F] [Field K] [Algebra F K] (O : ValuationS
   obtain ⟨δ', hComputable_7, hArrow_2, -, hquotHB⟩ := h2.aevalEqPolynomial
   have := G.isOpenImmersion
   have := G.isOpenImmersion_2
-  obtain ⟨e1, he1⟩ := pointsImpl (k := k) G.t G.a G.wittVectorSingleLe
-  obtain ⟨e2, he2Impl⟩ := pointsImpl (k := k) G.t G.b G.hSpecIdentity
+  obtain ⟨e1, he1⟩ := algHom_equiv_chartPoints (k := k) G.t G.a G.wittVectorSingleLe
+  obtain ⟨e2, he2Impl⟩ := algHom_equiv_chartPoints (k := k) G.t G.b G.hSpecIdentity
   have key1Impl : ∀ f : existsCharZeroIsAlgClosed_2 O x →ₐ[O] k,
       (G.t.stalkMap ((e1 f).1 (IsLocalRing.closedPoint k))).hom.FormallySmooth ↔
         ∃ b, f (δ b) ≠ 0 := by

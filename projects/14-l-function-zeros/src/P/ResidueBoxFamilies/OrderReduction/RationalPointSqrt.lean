@@ -44,7 +44,7 @@ theorem rationalPointSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rIn
   have hsq : sg ^ 2 = (Fintype.card σ : ℝ) * z := Real.sq_sqrt (by linarith)
   have hOneLeSqrtIdentity : 1 ≤ sg := Real.one_le_sqrt.mpr hCardEqOneLeMulOfOneLeOfOneLe_3
   have hBox_16 : sg ≤ S₁ := by nlinarith
-  have differentiableOnEqExp : Real.log (sg / realInProof_39) ≤ 2 * Real.log S₁ := by
+  have argumentInProof_397 : Real.log (sg / realInProof_39) ≤ 2 * Real.log S₁ := by
     have h1 : sg / realInProof_39 ≤ S₁ * S₁ := by
       rw [div_le_iff₀ hValueNonneg]
       nlinarith
@@ -69,7 +69,7 @@ theorem rationalPointSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rIn
   have hρ : ((1 : ℝ≥0) : ℝ) ≤ S₁ := by rw [NNReal.coe_one]; linarith
   set g := 20 * ((1 : ℝ≥0) : ℝ) * sg * (1 + Real.log (sg / realInProof_39)) + 1 with hgdef
   have hLogIdentity_137 : 0 ≤ S₁ ^ 6 * Real.log S := by positivity
-  have h1 := rationalPointComapSubmodule (e.bijectiveBijectiveIffInjectiveAnd ha wi) h
+  have h1 := rationalPointComap (e.bijectiveBijectiveIffInjectiveAnd ha wi) h
   have h2 := rationalPointLog hr 1 hρ (e.boxInProof_6 a wi) hOneLeSqrtIdentity hBox_16 (hNormLeX _) (by linarith) (by linarith) h1
   have h3 := rationalPointLog hr 1 hρ e.boxInProof_4 hOneLeSqrtIdentity hBox_16 (hNormLeX _) (by linarith) (by linarith) h2
   have h4 := rationalPointLog hr 1 hρ e.mvPowerSeries_5 hOneLeSqrtIdentity hBox_16 (hNormLeX _) (by linarith) (by linarith) h3

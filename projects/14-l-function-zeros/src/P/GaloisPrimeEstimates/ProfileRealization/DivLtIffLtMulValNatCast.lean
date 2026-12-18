@@ -6,7 +6,7 @@ public import P.GaloisPrimeEstimates.ProfileRealization.SrcCompatAevalIffTgtData
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -305,4 +305,4 @@ theorem fEqCoeff {D : Type} [Fintype D] [DecidableEq D] {m : ℕ} [NeZero m] (r 
 
 end CoprimePowRightIffSplitTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

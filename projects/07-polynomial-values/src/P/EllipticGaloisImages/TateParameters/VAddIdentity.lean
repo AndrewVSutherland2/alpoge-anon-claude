@@ -48,11 +48,11 @@ private lemma mvPolynomialIdentity_172 {ι R S : Type} [Fintype ι] [CommRing R]
 
 private lemma valueEqZero_389 {Ω : Type} [Field Ω] (ν : AddValuation Ω (WithTop ℝ))
     {p : ℕ} (hp : 0 < p) {ω : Ω} (hω : ω ^ p = 1) : ν ω = 0 := by
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rintro rfl
     rw [zero_pow hp.ne'] at hω
     exact zero_ne_one hω
-  obtain ⟨c, hc⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.ne_top_iff ν).2 hValueNeZero_18)
+  obtain ⟨c, hc⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.ne_top_iff ν).2 argumentInProof_431)
   have h := congrArg ν hω
   rw [AddValuation.map_pow, AddValuation.map_one, ← hc, ← WithTop.coe_nsmul] at h
   have h' : (p : ℝ) * c = 0 := by
@@ -160,10 +160,10 @@ theorem vAddIdentity_6
     if i.2 = 0 then 0 else (corollariesInProof_2 i.1 p : L) * algebraMapXRep P.e i.1 i.2
   have hGermIdentity : modularFormDiscriminant P.τ = ι (algebraMap F L (jInv W)) := by
     obtain ⟨Λ₀, hRestrictScalarsEqBy, hτ, -⟩ := P.lattice
-    have hValueNeZero_15 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
+    have argumentInProof_429 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
       rw [WeierstrassCurve.map_Δ]
       exact (map_ne_zero _).2 hΔ
-    rw [jInvIdentity hJImpl _ hValueNeZero_15 Λ₀ hRestrictScalarsEqBy P.τ hτ]
+    rw [jInvIdentity hJImpl _ argumentInProof_429 Λ₀ hRestrictScalarsEqBy P.τ hτ]
     simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
   have hAlgebraMapNeRoot_2 : ι.comp κ = (subringInProof_6 p).subtype := RingHom.ext hκ
   have hyL : mvPolynomialInProof_178 E periodPairDerivWeierstrassP =
@@ -295,7 +295,7 @@ theorem vAddIdentity_6
       intro τ
       rw [e1]
       simpa using hβ'.2 τ
-    have h2 := HasSumPowerSeriesCondition.isomorphicImpl hp0 (hS (k, b)) h1
+    have h2 := HasSumPowerSeriesCondition.unique hp0 (hS (k, b)) h1
     intro r
     apply Subtype.ext
     have h3 := congrArg (PowerSeries.coeff r) h2

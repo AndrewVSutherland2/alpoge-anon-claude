@@ -70,7 +70,7 @@ theorem lstEqInl (x : ∀ p, setoidMembership (fun v => X v × X₀ v) (fun _ : 
         obtain ⟨v, hvImpl⟩ := Function.ne_iff.1 hxv
         rw [Fintype.prod_sum_type, prod_eq_zero (mem_univ v) (valueEqZero_9 fun e => hvImpl e.symm), zero_mul,
           mul_zero]]
-    refine sum_congr rfl fun z0 _ => sum_congr rfl fun finsuppStrictBound _ => sum_congr rfl fun l _ => ?_
+    refine sum_congr rfl fun z0 _ => sum_congr rfl fun argumentInProof_399 _ => sum_congr rfl fun l _ => ?_
     simp only [isLeftInProof_4, postInProof, FamImpl.fderivEqMul, mul_sum, sum_mul]
     refine sum_congr rfl fun zzImpl _ => ?_
     simp [nodeEqInr, FamImpl.kroneckerMapEqTrace, ArithmeticProofFramework.tensorKroneckerProduct, inlInProof_41, unfoldMem, Fintype.prod_sum_type, lst_3, sizeZMod, mulEqZero,
@@ -180,14 +180,14 @@ theorem emptyLeLog [Fintype W]
     funext fun p => by cases p <;> rfl] at v3
   have gLePow : F.val (labelledTensor (polynomialMvPolynomial_10 t T T₀ s) (Sum.elim y D.pos)) ≤
       Φ + ∑ b, sinInProof (D.valuationIdentity_11 b) * Real.log (sumLePow_3 Z₀ W₀ t b).card := hΦ _ _ _ _ hL
-  have isDedekindDomainHeightOneSpectrum : ∑ b, sinInProof (D.valuationIdentity_11 b) * Real.log (sumLePow_3 Z₀ W₀ t b).card ≤
+  have argumentInProof_181 : ∑ b, sinInProof (D.valuationIdentity_11 b) * Real.log (sumLePow_3 Z₀ W₀ t b).card ≤
       ∑ b, (sinInProof (D.valuationIdentity_11 b) * Real.log (Fintype.card W₀) +
         Fintype.card Z₀ * (sinInProof (D.valuationIdentity_11 b) * Real.log (Fintype.card t.FrameCondition))) :=
     sum_le_sum fun b _ => by
       by_cases hb : D.pt b = true
       · simp [hD.onePointIdentity_7 b hb]
       · nlinarith [logBound_401 (Z₀ := Z₀) (W₀ := W₀) t hb, valueNonneg_37 (bornologyIsBounded_2 (D := D) b)]
-  rw [sum_add_distrib] at isDedekindDomainHeightOneSpectrum
+  rw [sum_add_distrib] at argumentInProof_181
   have v6 : F.val (labelledTensor (mvPolynomialLeCard t Z₀ V) (D.elimPos_2 y)) =
       ∑ j, (Fintype.card Z₀ : ℝ) * (D.lengthInProof j * Real.log (Fintype.card t.TrdegOverCondition)) := by
     rw [mvPolynomialLeCard, polynomialEqLog]

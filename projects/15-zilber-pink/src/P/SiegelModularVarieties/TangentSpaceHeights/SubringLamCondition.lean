@@ -74,12 +74,12 @@ lemma morGtBound (sec : ValuationConditionSubCondition) (S : mvPolynomialInProof
     (pderiv none (Q q)))), fun y => Ξ (fun z => β y z ∘ π) (y ∘ π ∘ I) ^ k, ?_, fun b hb => ?_, fun y hy g1 => ?_⟩
   · simp only [map_mul, map_prod, aevalIdentity_11, eval_rename, polynomialIdentityToRatAlgHomGt j (q3Impl _)]
     exact mul_ne_zero (mul_ne_zero g0Impl h0) (Finset.prod_ne_zero_iff.2 fun q _ => (map_ne_zero j).2 (q2Impl q))
-  · have s1 := b1Impl _ artinLSeriesLocalResolutionDataEq g0Impl
-    have e0 := b0Impl _ artinLSeriesLocalResolutionDataEq g0Impl
+  · have s1 := b1Impl _ mem_zeroLocus_vanishingIdeal_self g0Impl
+    have e0 := b0Impl _ mem_zeroLocus_vanishingIdeal_self g0Impl
     have t := s1.1.continuousAt.tendsto
     rw [e0] at t
-    obtain ⟨z, z1Impl, z2Impl, powMemAddSubmonoid, finCasesExacts⟩ := ((not_eventually.1 fun c => hb (b3Impl _ artinLSeriesLocalResolutionDataEq g0Impl b c)).and_eventually (s1.2.and
-      ((t.eventually (loc _ artinLSeriesLocalResolutionDataEq g0Impl (by rwa [eval_rename]))).and ((H _ _ (s1.comp π) (by rwa [e0])).2.1.continuousAt.eventually_ne
+    obtain ⟨z, z1Impl, z2Impl, powMemAddSubmonoid, finCasesExacts⟩ := ((not_eventually.1 fun c => hb (b3Impl _ mem_zeroLocus_vanishingIdeal_self g0Impl b c)).and_eventually (s1.2.and
+      ((t.eventually (loc _ mem_zeroLocus_vanishingIdeal_self g0Impl (by rwa [eval_rename]))).and ((H _ _ (s1.comp π) (by rwa [e0])).2.1.continuousAt.eventually_ne
         (H0 _ (s1.comp π) (congrArg (· ∘ π) e0)))))).exists
     refine ⟨_, z2Impl.1, z1Impl, pow_ne_zero _ ?_⟩
     rwa [powMemAddSubmonoid z2Impl.1, z2Impl.2]
@@ -130,7 +130,7 @@ lemma evalEqZero_7 (p1 : SiegelModularVarieties.F.colIdentityMemValuationSubring
   have r1 : ∀ q ∈ Ls δ L₀ (n + 1), q ∈ subringPadicAlgCl L := fun q c => rangeIffCoeff (hL c)
   have le : ∀ y ∈ Yv fun a : L => j a, ∀ q ∈ L, morGt y q ≤ 1 + ‖y‖ := fun y hy q hq =>
     (congrArg norm ((polynomialEqEval j hy).val ⟨q, hq⟩)).trans_le ((norm_le_pi_norm y _).trans (le_add_of_nonneg_left zero_le_one))
-  obtain ⟨A, b, b0Impl, hb⟩ := aevalMemSubmodule L _ g f (e' + a) C pr (pNotMemAlgebraicNumbers artinLSeriesLocalResolutionDataEq g0Impl) fun y hy g1 => ⟨by
+  obtain ⟨A, b, b0Impl, hb⟩ := aevalMemSubmodule L _ g f (e' + a) C pr (pNotMemAlgebraicNumbers mem_zeroLocus_vanishingIdeal_self g0Impl) fun y hy g1 => ⟨by
     obtain ⟨x, t, valuationLePow⟩ := (H y hy g1).2
     have V := (polynomialEqEval j hy).polynomialMvPolynomial_3 (NormedField.toAbsoluteValue ℂ)
     have := valuationLePow c₀ w _ (le_add_of_nonneg_right (norm_nonneg y)) fun a => ⟨S.mem a, le y hy _ (hL (S.mem' _ a))⟩

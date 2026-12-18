@@ -6,12 +6,12 @@ noncomputable section
 namespace PureShimuraBounds.ComplexityBounds.BasIsIntegrallyClosedDvdTheory
 open PureShimura PureShimura.LT.A Matrix PureShimuraBounds.AckLeAckLtAckRightTheory
 variable {F G : Sc} {R : ℕ} {σ τ ι : Type} [Fintype σ] {M : ι → Matrix τ σ ℂ} {x : σ → ℂ}
-theorem cardEqLinearMap (lin : CardCondition_2 F) (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) (m : ∀ a, subringInProof_5 R (M a)) (e : ∀ a, M a *ᵥ x = 0) :
+theorem cardEqLinearMap (lin : CardCondition_2 F) (b : IsLarge R) (c : Fintype.card σ ≤ R) (m : ∀ a, subringInProof_5 R (M a)) (e : ∀ a, M a *ᵥ x = 0) :
     x ∈ Submodule.span ℂ {y | (∀ a, M a *ᵥ y = 0) ∧ submoduleInProof_32 (F R) y} := by
   refine Submodule.span_mono ?_ (((lin R σ (ι × τ) (of fun p => M p.1 p.2) 0 ⊤ b c
     (fun p => m p.1 p.2) fun _ => subringCard (b2Impl b)).1 fun _ => ⟨trivial, fun _ => trivial⟩).1 x (funext fun p => congrFun (e p.1) p.2))
   exact fun _ h => ⟨fun a => funext fun i => congrFun h.1 (a, i), h.2.1⟩
-theorem submoduleEqM (lin : CardCondition_2 F) (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) (m : ∀ a, subringInProof_5 R (M a)) (v : ∀ a, submoduleInProof_32 R (M a *ᵥ x))
+theorem submoduleEqM (lin : CardCondition_2 F) (b : IsLarge R) (c : Fintype.card σ ≤ R) (m : ∀ a, subringInProof_5 R (M a)) (v : ∀ a, submoduleInProof_32 R (M a *ᵥ x))
     (u : ∀ y, (∀ a, M a *ᵥ y = 0) → y = 0) : submoduleInProof_32 (F R) x := by
   obtain ⟨y, e, s, -⟩ := ((lin R σ (ι × τ) (of fun p => M p.1 p.2) (fun p => (M p.1 *ᵥ x) p.2) ⊤ b c
     (fun p => m p.1 p.2) fun p => v p.1 p.2).1 fun _ => ⟨trivial, fun _ => trivial⟩).2 x rfl

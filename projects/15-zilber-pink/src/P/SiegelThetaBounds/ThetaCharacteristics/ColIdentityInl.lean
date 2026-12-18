@@ -10,7 +10,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (LtImpl aevalIdentity_2 matrixInPr
 variable {g r M m n : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas.R (algebraicIndependentIffLinear tendstoGtAtTop_29 tendstoGtAtTop_20 tendstoGtAtTop_3 uMembership_4)
 
-theorem existsContinuousMatrix (l : submoduleFrame) {K : Set (Pt (g + r))} (h : K ⊆ detEqUniv g r) (hK : IsCompact K) : ∃ B, ∀ T ∈ K, Bd B (grImpl T) := by
+theorem existsContinuousMatrix (l : submoduleFrame) {K : Set (Pt (g + r))} (h : K ⊆ upperLeftSiegelDomain g r) (hK : IsCompact K) : ∃ B, ∀ T ∈ K, Bd B (grImpl T) := by
   have c1 : ∀ a j, Continuous fun T : Pt (g + r) => matrixInProof_37 T a j := by
     rintro (a | a) j
     exacts [continuous_apply_apply a j, continuous_const]
@@ -28,7 +28,7 @@ theorem existsContinuousMatrix (l : submoduleFrame) {K : Set (Pt (g + r))} (h : 
     (norm_le_pi_norm (G := fun _ => idealMvPowerSeries_2 (g + r) → ℂ) (grImpl T) i)).trans (hB T hT)⟩
 theorem properClosedBall (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (hq : ∀ U, U ∈ 𝒯 ↔ CardSubalgebraCondition U)
     {U : Finset (elimAddCases g r M)} (hU : ExpConditionInlCondition U) {c₀ : toLexInProof g M} {β : ℂ → Pt (g + r)} {B : ℝ}
-    (h : ∀ᶠ t : ℝ in atTop, β (t * I) ∈ detEqUniv g r ∧ (∀ c, ‖F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (β (t * I)) c‖ ≤ B) ∧
+    (h : ∀ᶠ t : ℝ in atTop, β (t * I) ∈ upperLeftSiegelDomain g r ∧ (∀ c, ‖F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (β (t * I)) c‖ ≤ B) ∧
       ∃ x : ℂ, ‖x‖ ≤ B ∧ x * ∏ c ∈ U, F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (β (t * I)) c = 1) : AtTopBaseVarCondition β := by
   obtain ⟨K, k1Impl, k2Impl, k3⟩ := submoduleInProof_8.proper (closedBall 0 B ∩ {x | 1 ≤ B * ‖∏ c ∈ U, x c‖})
     ((isCompact_closedBall _ _).inter_right (isClosed_le continuous_const (by fun_prop))) fun x hx => by
@@ -68,7 +68,7 @@ theorem mulDistinct_3 (b1Impl : B1Impl) {𝒯 : Finset (Finset (toLexInProof g M
   obtain ⟨c, hc⟩ := (submoduleInProof_8.off _ hb.1).2 none
   exact hc (by rw [h1, h0, zero_mul])
 theorem mvPolynomialEqArithmeticAction (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (hMDivisibility : 64 ∣ M) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T T' : Pt (g + r)}
-    (h : T ∈ detEqUniv g r) (h' : T' ∈ detEqUniv g r) (e : IdealIndRenameBindData (OptimalSubvarieties.co M T) (OptimalSubvarieties.co M T')) : ∃ κ, mvPolynomialInProof_2 M κ ∧ T' = arithmeticActionImpl κ.1 T := by
+    (h : T ∈ upperLeftSiegelDomain g r) (h' : T' ∈ upperLeftSiegelDomain g r) (e : IdealIndRenameBindData (OptimalSubvarieties.co M T) (OptimalSubvarieties.co M T')) : ∃ κ, mvPolynomialInProof_2 M κ ∧ T' = arithmeticActionImpl κ.1 T := by
   obtain ⟨γ, hγ, e⟩ := submoduleInProof_8.sep _ h _ h' e
   have d : 32 ∣ 2 * M := Dvd.dvd.mul_left (Dvd.dvd.trans (by norm_num) hMDivisibility) 2
   rcases (submoduleInProof_8.idealIdentity_2 γ hγ).1 with c | ⟨rfl, c⟩

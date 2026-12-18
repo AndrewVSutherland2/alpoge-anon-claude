@@ -30,7 +30,7 @@ theorem localResolutionDataSubmodule_3 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E :
           E.spanUniv c (fun _ => E.P ^ e) T)) ≤ (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨k', c', hM⟩ := finrankBoundBound (L := L) (κ + 1) k
-  refine ⟨k', c', fun E hE ν _ _ m r e c₁ c₀ cc X Y H T hν hr hreImpl hf1 rEqZero mvPolynomialInProof_1067 hfc hR1 hR0Impl houseCoeff hS0 hS2 mvPolynomialInProof_11 hU => ?_⟩
+  refine ⟨k', c', fun E hE ν _ _ m r e c₁ c₀ cc X Y H T hν hr hreImpl hf1 argumentInProof_438 mvPolynomialInProof_1067 hfc hR1 hR0Impl houseCoeff hS0 hS2 mvPolynomialInProof_11 hU => ?_⟩
   have : NeZero E.P := ⟨E.p.1.P.prop.ne_zero⟩
   have : NeZero (E.P ^ r) := ⟨pow_ne_zero _ E.p.1.P.prop.ne_zero⟩
   have hd0Impl : E.P ^ r ∣ E.P ^ e := pow_dvd_pow _ hreImpl
@@ -75,7 +75,7 @@ theorem localResolutionDataSubmodule_3 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E :
   have elimSym_2 : ∀ i, E.MatrixPosCardBitsData m (AndTruePowDvdPowTheory.afImpl c₁ c₀ cc i)
       (AndTruePowDvdPowTheory.matrixInProof_17 (E.P ^ e * E.Υ ^ 2) (E.P ^ e) (fun _ : ν => E.P ^ e) i) := by
     intro i; rcases i with _ | _ | z
-    exacts [hf1, rEqZero, hfc z]
+    exacts [hf1, argumentInProof_438, hfc z]
   have hScEqHn : ∀ i, E.MatrixPosCardBitsData m (AndTruePowDvdPowTheory.afImpl c₁ c₀ cc i)
       (AndTruePowDvdPowTheory.matrixInProof_17 (E.P ^ e * E.Υ ^ 2) (E.P ^ e * E.Υ ^ 4) (fun _ : ν => E.P ^ e) i) := by
     intro i; rcases i with _ | _ | z

@@ -21,7 +21,7 @@ theorem mvPowerSeriesEqFinsupp {E : Type} [Field E] [CharZero E] (D : Derivation
     Nat.sum_antidiagonal_succ, Nat.sum_antidiagonal_succ']
   simp only [Derivation.leibniz, t1, smul_eq_mul, sum_add_distrib, Nat.cast_zero, zero_mul, mul_zero, zero_add]
   exact (add_comm _ _).trans (congrArg (· + _) (sum_congr rfl fun _ _ => mul_comm _ _))
-theorem uniformMordellCountSharpEqRoot {σ E : Type} [Fintype σ] [DecidableEq σ] [Field E] (D : σ → Derivation ℤ E E) (B : Set E) (c : E)
+theorem exists_divided_derivative_mem {σ E : Type} [Fintype σ] [DecidableEq σ] [Field E] (D : σ → Derivation ℤ E E) (B : Set E) (c : E)
     (cm : ∀ i j u, D i (D j u) = D j (D i u)) (hc : ∀ i, D i c = 0)
     (h : ∀ i m, ∀ f ∈ B, ∃ b ∈ B, m.factorial * b = c ^ (2 * m) * (D i)^[m] f) {f : E} (hf : f ∈ B) (l : List σ) :
     ∃ b ∈ B, maxFactorial l * b = c ^ (2 * l.length) * l.foldr (D ·) f := by
@@ -60,13 +60,13 @@ variable {k σ F : Type} [Field k] (V : ValuationSubring k)
 theorem valuationBound_14 [CharZero k] [Algebra.IsAlgebraic ℤ k] {π a : V} (u : ¬ IsUnit π) (a0 : a ≠ 0) : ∃ n, a ∣ π ^ n := by
   have al : ∀ a : V, IsAlgebraic ℤ a := fun a => (isAlgebraic_algebraMap_iff (A := k) Subtype.val_injective).1
     (Algebra.IsAlgebraic.isAlgebraic _)
-  obtain rfl | hAlgebraMapNeZero_2 := eq_or_ne π 0
+  obtain rfl | argumentInProof_406 := eq_or_ne π 0
   · exact ⟨1, by simp⟩
   obtain ⟨q, hq⟩ := CharP.exists (ResidueField V)
   have un : ∀ n : ℤ, IsUnit (n : V) ↔ ¬ (q : ℤ) ∣ n := fun n => by
     rw [← residue_ne_zero_iff_isUnit, map_intCast, Ne, CharP.intCast_eq_zero_iff _ q]
   haveI : Fact q.Prime := ⟨(CharP.char_is_prime_or_zero (ResidueField V) q).resolve_right fun z => by
-    obtain ⟨m, m0, d⟩ := (al π).exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero hAlgebraMapNeZero_2)
+    obtain ⟨m, m0, d⟩ := (al π).exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero argumentInProof_406)
     exact u (isUnit_of_dvd_unit d ((un m).2 (by simpa [z] using m0)))⟩
   have natDegreeEqEval : Prime (q : ℤ) := Nat.prime_iff_prime_int.1 Fact.out
   obtain ⟨m, m0, d⟩ := (al a).exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero a0)
@@ -161,7 +161,7 @@ theorem ackMembership (hsvImpl : CharZeroFiniteDimensionalCondition_6) (hj : ∀
   haveI : CharZero E := charZero_of_injective_algebraMap (algebraMap F E).injective
   obtain ⟨A, a1, a2⟩ := algebraicIndependentIdentity (F := F) (σ := σ) V
   refine ⟨A, a1, fun i m f hf => ?_⟩
-  have hAlgebraMapNeZero_2 : π ≠ 0 := fun z => hVNotMem (by simp [z])
+  have argumentInProof_406 : π ≠ 0 := fun z => hVNotMem (by simp [z])
   have isAdicCompleteIdeal_2 : ∀ c, ι (C c) ∈ A ↔ c ∈ V := fun c => (a1 _).trans ⟨fun h => by simpa using h 0, fun h μ => by
     rw [coeff_C]; split_ifs; exacts [h, zero_mem V]⟩
   have gAImpl : ∀ q, ι (map V.subtype q) ∈ A := fun q => (a1 _).2 fun μ => coeff_map V.subtype q μ ▸ (q.coeff μ).2
@@ -188,7 +188,7 @@ theorem ackMembership (hsvImpl : CharZeroFiniteDimensionalCondition_6) (hj : ∀
       rw [map_mul, map_mul, t2]
       exact sum_mem fun _ _ => mul_mem (hp _) (lin _ (by rw [pderiv_X, Pi.single_apply]; split_ifs <;> simp) _)
   refine ⟨_, hsvImpl F E A ⟨_, (isAdicCompleteIdeal_2 π).2 isUnitInProof_122⟩ T (fun u => u.exists_right_inv.elim fun b e => hVNotMem ((isAdicCompleteIdeal_2 _).1 ?_)) (fun a a0 => ?_)
-    (fun z => (_root_.map_ne_zero ((ι).comp C)).2 hAlgebraMapNeZero_2 (congrArg Subtype.val z)) t0 t2 (fun m a => ?_) m f hf,
+    (fun z => (_root_.map_ne_zero ((ι).comp C)).2 argumentInProof_406 (congrArg Subtype.val z)) t0 t2 (fun m a => ?_) m f hf,
     by rw [mul_left_comm, t1, hj]⟩
   · exact ((eq_inv_of_mul_eq_one_right (congrArg Subtype.val e)).trans (map_inv₀ ((ι).comp C) π).symm : _ = ι (C π⁻¹)) ▸ b.2
   · have n : a.1 ≠ 0 := fun z => a0 (Subtype.ext z)
@@ -242,10 +242,10 @@ theorem rangeEqIdeal (hsvImpl : CharZeroFiniteDimensionalCondition_6) [IsAlgClos
       obtain ⟨π, hπ⟩ := IsAlgClosed.exists_pow_nat_eq (((minpoly (MvPolynomial σ k) y).coeff t).coeff μ)⁻¹
         (3 * (2 * l.length) * ((minpoly F y).natDegree - t)).succ_pos
       have hVNotMem : π⁻¹ ∉ V := fun h => v2 (by rw [← inv_eq_iff_eq_inv.2 hπ, ← inv_pow]; exact pow_mem h _)
-      have hAlgebraMapNeZero_2 : π ≠ 0 := fun z => hVNotMem (by simp [z])
+      have argumentInProof_406 : π ≠ 0 := fun z => hVNotMem (by simp [z])
       obtain ⟨A, a1, a2⟩ := ackMembership V hsvImpl hj hD ((V.mem_or_inv_mem π).resolve_right hVNotMem) hVNotMem
       have onePointSubfield : ∀ p, ι (map i₀ p) ∈ A := fun p => (a1 _).2 fun μ => coeff_map i₀ p μ ▸ v1 ((hZImpl _).2 ⟨_, rfl⟩)
-      obtain ⟨b, b1Impl, b2Impl⟩ := uniformMordellCountSharpEqRoot D (integralClosure A E) _ cm (fun i => by simp [Derivation.leibniz_pow, hD]) a2 (f := f)
+      obtain ⟨b, b1Impl, b2Impl⟩ := exists_divided_derivative_mem D (integralClosure A E) _ cm (fun i => by simp [Derivation.leibniz_pow, hD]) a2 (f := f)
         (hf.elim fun P h => ⟨P.map (((ι).comp (map i₀)).codRestrict A onePointSubfield), h.1.map _, by
           rw [Polynomial.eval₂_map, ← h.2]; congr 1; exact RingHom.ext fun a => (hj _).symm⟩) l
       have i1Impl : IsIntegral A (ι (C π) ^ (3 * (2 * l.length)) • y) := by
@@ -255,13 +255,13 @@ theorem rangeEqIdeal (hsvImpl : CharZeroFiniteDimensionalCondition_6) [IsAlgClos
           show algebraMap A E ⟨_, onePointSubfield p⟩ = _ from (hj _).symm]
         ring
       have := congrArg (·.coeff t) ((IsIntegrallyClosed.minpoly_smul (pow_ne_zero _ (show ι (C π) ≠ 0 from
-        (_root_.map_ne_zero ((ι).comp C)).2 hAlgebraMapNeZero_2)) (IsIntegral.of_finite F y)).symm.trans
+        (_root_.map_ne_zero ((ι).comp C)).2 argumentInProof_406)) (IsIntegral.of_finite F y)).symm.trans
         (minpoly.isIntegrallyClosed_eq_field_fractions' F i1Impl))
       simp only [Polynomial.coeff_scaleRoots, Polynomial.coeff_map] at this
       rw [← pow_mul, congrArg (·.coeff t) (minpoly.isIntegrallyClosed_eq_field_fractions' F hy), Polynomial.coeff_map, ← map_pow,
         ← map_pow, ← map_mul, mul_comm] at this
       have := (a1 _).1 (by rw [this]; exact Subtype.property _) μ
-      rw [coeff_C_mul, ← inv_eq_iff_eq_inv.2 hπ, pow_succ', mul_inv_rev, mul_inv_cancel_left₀ (pow_ne_zero _ hAlgebraMapNeZero_2)] at this
+      rw [coeff_C_mul, ← inv_eq_iff_eq_inv.2 hπ, pow_succ', mul_inv_rev, mul_inv_cancel_left₀ (pow_ne_zero _ argumentInProof_406)] at this
       exact hVNotMem this)) (minpoly.monic hy)
   exact ⟨Q, q2Impl, by rw [← Polynomial.eval₂_map, q1Impl]; exact minpoly.aeval _ y⟩
 

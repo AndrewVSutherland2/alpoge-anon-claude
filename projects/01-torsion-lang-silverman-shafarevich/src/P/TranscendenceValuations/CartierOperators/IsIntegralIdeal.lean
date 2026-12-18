@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.CartierOperators.PerfectFieldValuation
-import P.TranscendenceValuations.CartierOperators.ComapSubmodule
+import P.TranscendenceValuations.CartierOperators.Comap
 import P.TranscendenceValuations.CartierOperators.MvPolynomialOptionEquivPolynomialAdjoinMapAlgEquiv
 set_option autoImplicit false
 

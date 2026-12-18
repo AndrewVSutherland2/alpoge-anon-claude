@@ -13,7 +13,7 @@ open RadialMetricAction IsCompleteCAT0
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {g g' : stableGLModPow p j} {d : ℕ} {β β' : ℕ →₀ ℝ} {u u' : W.M.F}
 
 theorem iffSubmoduleSizeRangeImage : RangeImageTopCondition d g β u ↔ SubmoduleDependsOnCondition_3 p j u ∧
-    RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))) (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) u ∧
+    RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))) (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) u ∧
     ∀ σ, RenamingBothCondition (p ^ (j + 1)) (Finset.range d) σ → σ • (u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) = u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β := by
   simp only [RangeImageTopCondition, rangeIff_7]
   exact and_congr_right fun _ => and_congr_left' ((submoduleSize_3 _).sEqStep u)
@@ -37,7 +37,7 @@ theorem matrixZMod_17 (hg : stableGL.ActsBelow g d) (hβ : β.support ⊆ Finset
   refine iffSubmoduleSizeRangeImage.2 ⟨⟨I ∪ coordIndices _ evenEmbedding d, (on.mono Finset.subset_union_left).renaming
     (supportEqAlgebraMap.mono Finset.subset_union_right), fun l hl => (Finset.mem_union.1 hl).elim (off l) (disjointDisjointRightNotMem d l)⟩, ?_,
     fun σ hσ => ?_⟩
-  · rwa [RadialMetricAction.IdealIndRenameBindData, ← matrixIdentity_11 (stableGLToRenaming _ evenEmbedding g'), ← matrixIdentity_11 (stableGLToRenaming _ evenEmbedding g') u, (submoduleSizeIdentity_4 supportEqAlgebraMap).1, (submoduleSizeIdentity_4 supportEqAlgebraMap).2] at par
+  · rwa [RadialMetricAction.ConePairingsCancelAt, ← matrixIdentity_11 (stableGLToRenaming _ evenEmbedding g'), ← matrixIdentity_11 (stableGLToRenaming _ evenEmbedding g') u, (submoduleSizeIdentity_4 supportEqAlgebraMap).1, (submoduleSizeIdentity_4 supportEqAlgebraMap).2] at par
   · have both : stableGLToRenaming _ evenEmbedding g' • u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 (g' * g) β =
         (stableGLToRenaming _ evenEmbedding g' * stableGLToRenaming _ submoduleSubfieldZMod_4 g') • (u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) := by
       have supp : RenamingDisjointCondition (coordIndices (p ^ (j + 1)) submoduleSubfieldZMod_4 d) (AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 (g' * g) β) := matrixZModEqMul (W := W) g' ▸
@@ -50,7 +50,7 @@ theorem uMembership_9 (h : SubmoduleDependsOnCondition_3 p j u) (g : stableGLMod
   let ⟨_, on, off⟩ := h
   zMembership_5 on off g
 theorem submoduleSize_14 {I J : Finset MixedAlphabetIndex} (h : RenamingDisjointCondition I u) (hd : Disjoint J I) :
-    RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize J)) (negCoordinateFiltration W J) u :=
+    RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize J)) (negCoordinateFiltration W J) u :=
   ((submoduleSize_3 J).sEqStep u).1 fun t => submoduleSize_5 (h.existsMvPolynomialAeval hd t)
 theorem comapBoundSubgroup (h : RenamingDisjointCondition (coordIndices (p ^ (j + 1)) evenEmbedding d) u)
     (fix : ∀ σ, RenamingBothCondition (p ^ (j + 1)) (Finset.range d) σ → σ • (u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) = u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) :
@@ -70,7 +70,7 @@ theorem matrixLeSum {x : PrimePowerFiltrationRule W (j + 1)} {m : ℝ} (hx : Smo
     rw [← fix σ hσ, matrixIdentity_11, level.matrixBound comapBoundZeroLeOneLe (zMembership_5 hSubmoduleMatrixEqSmul (disjointDisjointRightNotMem d) g),
       matrixEqZero_6 (disjointInProof_7 d d) (matrixCondition_16 hx.eqvRefl) hSubmoduleMatrixEqSmul hRangeImageIdentity_2, add_zero]
   have h₂ := matrixBound (u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) (σ • V evenEmbedding x 1 (Finset.range d)) (entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d)))
-  rw [rangeIdentity_37 hx hσ, rangeIdentity_22 (ι := submoduleSubfieldZMod_4) hx hg, RadialMetricAction.IdealIndRenameBindData.matrixBound (submoduleSize_3 _) (submoduleSize_14 hRangeImageEqEqvRefl (disjointInProof_7 d d))
+  rw [rangeIdentity_37 hx hσ, rangeIdentity_22 (ι := submoduleSubfieldZMod_4) hx hg, RadialMetricAction.ConePairingsCancelAt.matrixBound (submoduleSize_3 _) (submoduleSize_14 hRangeImageEqEqvRefl (disjointInProof_7 d d))
     (par.box (submoduleSize_3 _) (submoduleSize_14 hRangeImageIdentity_2 (disjointInProof_7 d d)))] at h₂
   have h₃ : conePairing (V submoduleSubfieldZMod_4 x g (Finset.range d)) (u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) = (β.sum fun _ b => b) * m := by
     rw [level.matrixBound comapBoundZeroLeOneLe (spanMem hx.eqvRefl.eqv), matrixEqZero_6 (disjointInProof off d).symm (matrixCondition_16 hx.eqvRefl) hRangeImageEqEqvRefl on, zero_add,
@@ -148,7 +148,7 @@ theorem offPar_2 (hg : stableGL.ActsBelow g d) (hβ : β.support ⊆ Finset.rang
   have neg : RangeImageTopCondition d g (∑ l ∈ Finset.range d, Finsupp.single l (-1))
       (AddSubmonoidIsFormCondition W evenEmbedding g (∑ l ∈ Finset.range d, Finsupp.single l (-1))) := by
     rw [(rangeEqSubmoduleSize hg).2]
-    refine comapBoundSubgroup (by simpa [FamElimInrDepNilData.subringInProof_3, FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul] using (FamElimInrDepNilData.cardLeMul _).subringTop.2) fun σ hσ => ?_
+    refine comapBoundSubgroup (by simpa [RenamedBlock.subringInProof_3, RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset] using (RenamedBlock.ofFinset _).subringTop.2) fun σ hσ => ?_
     rw [(rangeEqSubmoduleSize hg).2, ← unionIdentity_2 (disjointInProof_7 d d)]
     exact (submoduleSizeIdentity_4 hσ.1).2
   obtain ⟨c, hc⟩ : ∃ c : ℝ≥0, ∀ l, 0 ≤ β l + c := by

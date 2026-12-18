@@ -42,7 +42,7 @@ theorem matrixMvPolynomial_20 (l : 2 ≤ b) (i j i' j' : σ) : matrixInProof_9 b
     exacts [polynomialXSubCNeZero_2 (n := 0) l zero_le_one (by simp), polynomialXSubCNeZero_2 (n := 1) l le_rfl (by simp), polynomialXSubCNeZero_2 (n := -1) l le_rfl (by simp),
       polynomialXSubCNeZero_2 (n := 0) l zero_le_one (by simp)]⟩
 theorem sumMemProd {s : Finset τ} {f : τ → σ →₀ ℕ} {a : τ → ℤ} (i : Function.Injective f) (h : ∀ t ∈ s, ((f t).sum fun _ e => e) ≤ R)
-    (h' : ∀ t, |a t| ≤ R) : TotalDegreeCondition R (∑ t ∈ s, monomial (f t) (a t)) := by
+    (h' : ∀ t, |a t| ≤ R) : SizeAtMost R (∑ t ∈ s, monomial (f t) (a t)) := by
   classical
   refine ⟨totalDegree_finsetSum_le fun t u => (totalDegree_monomial_le _ _).trans (h t u), fun m => ?_⟩
   simp only [coeff_sum, coeff_monomial]
@@ -53,7 +53,7 @@ theorem sumMemProd {s : Finset τ} {f : τ → σ →₀ ℕ} {a : τ → ℤ} (
     exacts [h' t, Nat.cast_nonneg R]
   · rw [Finset.sum_eq_zero fun t _ => if_neg fun e => k ⟨t, e⟩]
     exact Nat.cast_nonneg R
-theorem algebraMapEqZero_3 (a : IsAlgebraicSubringCondition R ζ) : ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ TotalDegreeCondition R P ∧ aeval (fun _ => ζ) P = 0 := by
+theorem algebraMapEqZero_3 (a : IsAlgebraicSubringCondition R ζ) : ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost R P ∧ aeval (fun _ => ζ) P = 0 := by
   obtain ⟨p, p0, d, s, e⟩ := a
   refine ⟨p.toMvPolynomial (), fun z => p0 (Polynomial.toMvPolynomial_injective () (z.trans (map_zero _).symm)), ?_,
     (aeval_toMvPolynomial _ _ _).trans e⟩
@@ -74,7 +74,7 @@ theorem valuationEqAeval (denIsIntegral : PureShimuraBounds.K.IsIntegralFactoria
     ring
 theorem finrankIdentity_2 (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (q : ∀ z : ℂ, IsAlgebraicSubringCondition b z → ∃ q : Polynomial ℚ, q.natDegree ≤ c ∧ (∀ i, IsAlgebraicSubringCondition c (q.coeff i)) ∧ Polynomial.aeval ζ q = z)
     (l : c + b ≤ R) (l' : c.factorial * c ≤ R) {G : MvPolynomial σ ℂ} (h : matrixInProof_9 b G) :
-    ∃ H : MvPolynomial (Option σ) ℤ, TotalDegreeCondition R H ∧ ∀ x, aeval (fun o => o.elim ζ x) H = 0 ↔ eval x G = 0 := by
+    ∃ H : MvPolynomial (Option σ) ℤ, SizeAtMost R H ∧ ∀ x, aeval (fun o => o.elim ζ x) H = 0 ↔ eval x G = 0 := by
   choose Q q1Impl q2Impl q3Impl using fun m => q _ (h.2 m)
   choose w w1Impl w2Impl using fun t : (σ →₀ ℕ) × ℕ => valuationEqAeval denIsIntegral (q2Impl t.1 t.2)
   refine ⟨∑ t ∈ G.support ×ˢ Finset.range (c + 1), monomial (single none t.2 + mapDomain some t.1) (w t),

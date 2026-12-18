@@ -6,7 +6,7 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.AlgebraicCoordinates.H.ValuationMapSumLtTheory
 open Matrix W
-theorem existsSubmodule_26 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (jac : CharZeroMvPolynomialCondition_3) {n : ℕ} (mulMemOfReal : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MatrixAckCondition => h n) c) :
+theorem existsSubmodule_26 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (jac : CharZeroMvPolynomialCondition_3) {n : ℕ} (mulMemOfReal : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MatrixAckCondition => h n) c) :
     ∃ c ≤ PureShimuraBounds.A 2 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : LamDetCondition => h n) c := by
   obtain ⟨c, s₀, H⟩ := mulMemOfReal
   replace H := fun D => H D
@@ -16,7 +16,7 @@ theorem existsSubmodule_26 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   · refine ⟨1, one_ne_zero, ⟨isIntegral_one, fun σ => ?_⟩, fun α h => (l' (h.2.1.trans_le l)).elim⟩
     rw [map_one, norm_one, ← Nat.cast_mul]
     exact Real.one_le_exp (by have := Real.log_natCast_nonneg (N * ν); positivity)
-  have mvPolynomialInProof : ∀ D : Dt, 0 < (isKillingDistinct D.L ℤ).det.natAbs := fun D =>
+  have mvPolynomialInProof : ∀ D : Dt, 0 < (killingMatrix D.L ℤ).det.natAbs := fun D =>
     Int.natAbs_pos.2 (Int.cast_ne_zero.1 ((Int.cast_det _).trans_ne (L.detNeZero (R := ℚ) D.mem)))
   have finsuppAntidiagIffDegree : ∀ {D : Dt} {r M w} {z : _ → Fin r → ℂ} {β lam}, submoduleRatFunc D M w z β lam ((Δ + 2) ^ (3 * c + 1)) B →
       submoduleRatFunc D M w z β lam ((Δ + 2) ^ c) B := fun ⟨a, b, S, s, t⟩ =>

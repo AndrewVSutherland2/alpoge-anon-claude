@@ -96,7 +96,7 @@ theorem bGtHlength : OrderCondition_7 := by
     · refine ⟨0, fun _ => rfl, fun h => ⟨⟨fun O σ _ => differentiableOn_const 0, fun _ _ => rfl, 0, fun _ _ => by simp⟩,
         fun x _ B _ => by simpa using mul_nonneg (le_max_right C₀ 0) (Real.exp_pos (L x)).le,
         fun hd => absurd ⟨h, hd⟩ hj⟩⟩
-  choose f rEqZero hf using hsecImpl
+  choose f argumentInProof_438 hf using hsecImpl
   let s : ℕ → A.Z → ℂ := fun j z => f j (Quotient.mk'' z)
   have hHlengthIdentity_3 := (hlength X A i).2.2.2.1
   have hIsLocalRingEqBy_2 : MatrixSquareAlternatingBlockData (A.N i) (Quotient.mk'' : A.Z → A.GenElimCondition i) V.Ω :=
@@ -114,7 +114,7 @@ theorem bGtHlength : OrderCondition_7 := by
       have circleMapInProof_4 : (V.pull (A.polynomialIdentity_2 hij)).IsOpenDifferentiableOnCondition O ((Quotient.mk'' : A.Z → A.GenElimCondition j) ∘ σ) :=
         ⟨hσ.1, hmkImpl.comp_continuousOn hσ.2.1, fun ξ hξ => hσ.2.2 ξ hξ⟩
       exact ((hf j hij).1).1 O _ circleMapInProof_4
-    · have h0 : s j = 0 := funext fun z => by simp [s, rEqZero j hij]
+    · have h0 : s j = 0 := funext fun z => by simp [s, argumentInProof_438 j hij]
       rw [h0]; exact differentiableOn_const 0
   have hsum : ∀ B : Finset (A.N i), ∀ᶠ j in atTop, ∀ (a : A.N i) z, (Quotient.mk'' z : A.GenElimCondition i) ∈ V.Ω →
       ∑ g ∈ B, ‖s j ((a * g) • z)‖ ^ 2 ≤ max C₀ 0 * Real.exp (L (Quotient.mk'' z)) := by

@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.IndepCondition
-public import P.ResidueBoxFamilies.ResidueFamilyEstimates.UnfoldArtinLSeries
+public import P.ResidueBoxFamilies.ResidueFamilyEstimates.GoodCellAddClose
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
@@ -22,9 +22,9 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtT
 
 private theorem measurableCondition_70 {n : ℕ} {a b : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (hb : ZeroFreeHalfPlane.MeasurableCondition n b) :
     ZeroFreeHalfPlane.MeasurableCondition n (a + b) := by
-  obtain ⟨charZeroSubEqZero, ⟨A, hA⟩, hTsum_2, hza⟩ := ha
+  obtain ⟨argumentInProof_395, ⟨A, hA⟩, hTsum_2, hza⟩ := ha
   obtain ⟨hmb, ⟨B, hB⟩, hTsum, hzb⟩ := hb
-  refine ⟨fun j => (charZeroSubEqZero j).add (hmb j), ⟨A + B, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
+  refine ⟨fun j => (argumentInProof_395 j).add (hmb j), ⟨A + B, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
   · simp only [Pi.add_apply]; exact add_le_add (hA j μ) (hB j μ)
   · simp only [Pi.add_apply]; exact add_le_add (hTsum_2 j μ) (hTsum j μ)
   · funext μ; simp [hza j hj, hzb j hj]
@@ -194,7 +194,7 @@ private theorem distBound_275 (H : IndepCondition w sc grImpl q q' p g g' top la
   obtain ⟨hZeroGe_16, leOne_3⟩ := NumberFieldIndepConditionCondition.2.1
   obtain ⟨hZeroGe_12, leOne⟩ := mvPolynomialInProof_18.2.1
   obtain ⟨hZeroGe_14, leOne_2⟩ := NumberFieldFinrankCondition_7.2.1
-  have valuationAlgebraMap_5 := ArtinLSeries.ResidueFamilyEstimates.unfoldArtinLSeries hQq hLogIdentity_16 H.subfieldIdentity_2 (S0.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some (S1.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some
+  have valuationAlgebraMap_5 := ArtinLSeries.ResidueFamilyEstimates.goodCell_add_close hQq hLogIdentity_16 H.subfieldIdentity_2 (S0.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some (S1.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some
     (S2Impl.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some (NumberFieldIndepConditionCondition.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some leOne_3 (mvPolynomialInProof_18.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some leOne
     (NumberFieldFinrankCondition_7.1 Q hPosOfNeZeroIdentity hLogIdentity_16).some leOne_2 rpowLeRpowOfExponentLe tmInProof_3 hζ
   exact valuationAlgebraMap_5 Z hZImpl

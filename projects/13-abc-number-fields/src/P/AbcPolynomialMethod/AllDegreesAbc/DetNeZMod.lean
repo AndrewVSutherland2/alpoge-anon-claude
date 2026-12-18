@@ -6,7 +6,7 @@ section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField
 
 namespace OneMonomialZeroTheory
@@ -170,14 +170,14 @@ theorem aevalAevalEqEvalEval {b : Pt p κ (idealMvPowerSeries K fun _ : Arithmet
 end OneMonomialZeroTheory
 open OneMonomialZeroTheory
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial WittVectorDegrees
 
 section
@@ -298,12 +298,12 @@ theorem leRflSupportIff : PrimeWittVectorCondition_5 := by
     intro a ha
     exact (h a ha).2
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open MvPolynomial
 
 section
@@ -413,6 +413,6 @@ theorem hsuppWittVector_2 : PrimeWittVectorCondition_7 := by
     have := hsupp (b, i) h
     omega
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end

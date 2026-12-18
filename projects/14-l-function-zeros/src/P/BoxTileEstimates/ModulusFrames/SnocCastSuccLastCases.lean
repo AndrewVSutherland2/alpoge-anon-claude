@@ -110,8 +110,8 @@ theorem logLeZ_2 {σ : Type} {ch : Finset σ} {T u z : ℝ} {q q' : σ → ℕ} 
   have hp0 : (0 : ℝ) < pp Q j := by exact_mod_cast valuePos_151 Q j
   have hle : (pp Q j : ℝ) * T ≤ q α :=
     (mulBoundInProof_355 hp0.le hT0Impl.le (by exact_mod_cast hq' α) hu).trans hα'
-  have differentiableOnEqExp := Real.log_le_log (mul_pos hp0 hT0Impl) hle
-  rw [Real.log_mul hp0.ne' hT0Impl.ne'] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (mul_pos hp0 hT0Impl) hle
+  rw [Real.log_mul hp0.ne' hT0Impl.ne'] at argumentInProof_397
   have hj' := logBound_257 Q (fun i => hcoordEach_2.trans
     (Real.log_le_log (by linarith) (xBound_11 hT0Impl.le (hQ i)).1)) j hj
   linarith [logInProof_150 α]

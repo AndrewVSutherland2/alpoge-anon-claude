@@ -6,7 +6,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl GenusImpl.NormalForms.MetricBallTheory.IsAdmissibleCoeffCondition.IsDomainEvalCondition
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAdmissibleCoeffCondition.IsDomainEvalCondition
 
 variable {R : Type} [CommRing R] {g : ℕ}
 

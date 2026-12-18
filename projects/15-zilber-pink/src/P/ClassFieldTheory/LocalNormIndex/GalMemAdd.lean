@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.LocalNormIndex.XEqZero
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -81,4 +81,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

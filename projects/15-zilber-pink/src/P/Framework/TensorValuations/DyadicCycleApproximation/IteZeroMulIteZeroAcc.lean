@@ -44,13 +44,13 @@ theorem topBoundNeIff [Nonempty Q] {O : MemConstMaxMaxData} (h : ¬ MaxCondition
   refine MemExpCondition.expBound_12 (Integral.sumMemSubmodule fun i => by cases i <;> exact integralInProof_25 (Q := Q) _ _ _ _)
     ((MaxCondition.subInProof_44 (topBound_3 (Q := Q)) true).finrankBound.lamNeZero hs) fun F hF => ?_
   have hle := not_lt.1 fun hlt => h ⟨F, hF, hlt⟩
-  have differentiableOnEqExp : 0 ≤ Real.log (Fintype.card Q) := Real.log_natCast_nonneg _
+  have argumentInProof_397 : 0 ≤ Real.log (Fintype.card Q) := Real.log_natCast_nonneg _
   rw [polynomialInProof_67 F ![true, false, true, false] (by decide)]
   rcases le_max_iff.1 hle with h1 | h1
-  · exact (mul_le_mul_of_nonneg_right h1 differentiableOnEqExp).trans
+  · exact (mul_le_mul_of_nonneg_right h1 argumentInProof_397).trans
       ((polynomialInProof_67 F ![true, true, false, false] (by decide)).symm.trans_le
         (F.isEmptyOrNonemptyFinrankBoundLe topBound_3 id true))
-  · exact (mul_le_mul_of_nonneg_right h1 differentiableOnEqExp).trans
+  · exact (mul_le_mul_of_nonneg_right h1 argumentInProof_397).trans
       ((polynomialInProof_67 F ![true, false, false, true] (by decide)).symm.trans_le
         (F.isEmptyOrNonemptyFinrankBoundLe topBound_3 id false))
 

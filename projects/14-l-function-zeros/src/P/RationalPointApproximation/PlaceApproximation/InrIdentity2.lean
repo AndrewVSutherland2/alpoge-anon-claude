@@ -15,7 +15,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 namespace BlockNormLeTheory
@@ -137,16 +137,16 @@ theorem spaceNeZero : ∀ l : List h.W.M.F, (∀ z ∈ l, ∃ I : Finset MixedAl
     · exact (hJImpl z hz).mono Finset.subset_union_right
 
 theorem inlIdentity_37 (x y : h.W.M.F) : (inlInProof_7 h).φ (x ⊞₂ y) = (inlInProof_7 h).φ x ⊞₂ (inlInProof_7 h).φ y :=
-  FiniteMassSubmoduleSystem.coneIdentity (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A) x y
+  FiniteMassSubmoduleSystem.coneIdentity (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A) x y
 
 theorem distIdentity_88 (x y : h.W.M.F) : dist ((inlInProof_7 h).φ x) ((inlInProof_7 h).φ y) = dist x y :=
-  (FiniteMassSubmoduleSystem.isometryCone (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A)).dist_eq x y
+  (FiniteMassSubmoduleSystem.isometryCone (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A)).dist_eq x y
 
 theorem aevalIffIdentity_8 : (inlInProof_7 h).φ 0 = 0 :=
-  FiniteMassSubmoduleSystem.coneEqZero (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A)
+  FiniteMassSubmoduleSystem.coneEqZero (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A)
 
 theorem inlIdentity_48 (x : h.W.M.F) : ((inlInProof_7 h).φ x).firstMoment = x.firstMoment := by
-  have e := FiniteMassSubmoduleSystem.coneIdentity_3 (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A) x
+  have e := FiniteMassSubmoduleSystem.coneIdentity_3 (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A) x
   unfold L2Filtration.firstMoment
   exact congrArg (fun μ => ∫ a, a ∂μ) e
 
@@ -223,7 +223,7 @@ theorem polynomialIdentity_2 (U : IndepCondition h p ℓ A ρ o) (hρ : 1 ≤ ρ
   have hValuePos_26 : 0 ≤ U.θ := U.hValuePos_15.le
   have hAevalIdentity_4 : ∀ Y X : h.W.M.F,
       U.s.toExtInProof_2.b (k • Y) (U.s.toExtInProof_2.isUnitIffEval (k • X)) = U.s.toExtInProof_2.b Y (U.s.toExtInProof_2.isUnitIffEval X) := fun Y X => by
-    rw [ArtinLSeries.LamDenseIsDenseLamData.artinLSeriesEq, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq]
+    rw [ArtinLSeries.LamDenseIsDenseLamData.realizeCentered_equivariant, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq]
   rw [BlockNormLeTheory.toExtIdentity_5 U.s (L2Filtration.ofLatticeElement (v.step a)), ← hAevalIdentity_4 (y ⊞₂ z), ← hAevalIdentity_4 z,
     BlockNormLeTheory.indepConditionEq, BlockNormLeTheory.stepIdentity_100, BlockNormLeTheory.toExtEqPairCondition_2,
     BlockNormLeTheory.toExtEqPairCondition_2, BlockNormLeTheory.inlIdentity_37]
@@ -240,7 +240,7 @@ theorem polynomialIdentity_2 (U : IndepCondition h p ℓ A ρ o) (hρ : 1 ≤ ρ
   have signIdentity : ∀ x : h.W.M.F, RenamingDisjointCondition J x → CardFilterCondition x → StepConditionCondition x → radius x ≤ ρ + U.θ →
       CardFilterCondition (σ • (inlInProof_7 h.toExt).φ x) ∧ StepConditionCondition (σ • (inlInProof_7 h.toExt).φ x) ∧
         radius (σ • (inlInProof_7 h.toExt).φ x) ≤ ρ + U.θ ∧
-        ∀ c : ℝ≥0, c * (ρ + U.θ) ≤ U.r' → c • (σ • (inlInProof_7 h.toExt).φ x) ∈ artinLSeries_12 h.toExt U.r' := by
+        ∀ c : ℝ≥0, c * (ρ + U.θ) ≤ U.r' → c • (σ • (inlInProof_7 h.toExt).φ x) ∈ centeredStepBall h.toExt U.r' := by
     intro x hxJ hxc hxb hxn
     obtain ⟨a, ha⟩ := hxb
     have ofRealIdentity : CardFilterCondition (σ • (inlInProof_7 h.toExt).φ x) := by

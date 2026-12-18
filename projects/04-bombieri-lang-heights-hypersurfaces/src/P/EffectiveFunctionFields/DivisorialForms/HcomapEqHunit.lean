@@ -76,7 +76,7 @@ open hcomapEqHunit in
 theorem hcomapEqHunit : LiftCondition_152 := by
   intro hcomapEq hSC G G' hG hS hRb hSt s n m r X t b O u hX ht hm hb hO hu hunit hω
   have hgood := hG.1
-  have hupImpl : ∀ k, s ≤ G^[k] s := fun k => hgood.bLePow k s
+  have hupImpl : ∀ k, s ≤ G^[k] s := fun k => hgood.le_iterate k s
   have hn : n ≤ s := hu.1
   have hcard : ∀ k, Fintype.card (Fin n) ≤ G^[k] s := fun k => by
     rw [Fintype.card_fin]; exact hn.trans (hupImpl k)
@@ -90,9 +90,9 @@ theorem hcomapEqHunit : LiftCondition_152 := by
   have hDe := hS.2.2.2.2.2.2.2.1
   have hτ : ∀ {k k' : ℕ} {x : X.K}, k ≤ k' → AlgOfSize (G^[k] s) X.τ x →
       AlgOfSize (G^[k'] s) X.τ x :=
-    fun hk hx => algOfSize (hgood.powLeSize hk le_rfl) hx
+    fun hk hx => algOfSize (hgood.iterate_mono hk le_rfl) hx
   have hU : ∀ {k k' : ℕ} {x : X.K}, k ≤ k' → AlgOfSize (G^[k] s) u x → AlgOfSize (G^[k'] s) u x :=
-    fun hk hx => algOfSize (hgood.powLeSize hk le_rfl) hx
+    fun hk hx => algOfSize (hgood.iterate_mono hk le_rfl) hx
   have hAlgOfSizeEqBy_15 : ∀ {k : ℕ} {x : X.K}, AlgOfSize (G^[k] s) X.τ x → AlgOfSize (G^[k + 1] s) u x := by
     intro k x hx; rw [Function.iterate_succ_apply']; exact (htrImpl _ (hupImpl k) x).1 hx
   have toT : ∀ {k : ℕ} {x : X.K}, AlgOfSize (G^[k] s) u x → AlgOfSize (G^[k + 1] s) X.τ x := by
@@ -169,7 +169,7 @@ theorem hcomapEqHunit : LiftCondition_152 := by
       rintro rfl
       simp at hlt
     have hbT : AlgOfSize (G^[4] s) X.τ b := hτ (k := 0) (by norm_num) hb
-    have hPowEqHgood : 1 ≤ G^[4] s := by have := hgood.addLeMax 4 s; omega
+    have hPowEqHgood : 1 ≤ G^[4] s := by have := hgood.add_le_iterate 4 s; omega
     have hc : AlgOfSize (G^[5] s) X.τ (ω ^ m * b⁻¹) := by
       rw [Function.iterate_succ_apply']
       refine (hRLeA E₀ (G^[4] s) (Fin 2)).1 ![ω, b] _ (fun l => by fin_cases l; exacts [hAlgOfSizeEqBy_11, hbT])
@@ -194,7 +194,7 @@ theorem hcomapEqHunit : LiftCondition_152 := by
     have hc0 : ω ^ m * b⁻¹ ≠ 0 := mul_ne_zero (pow_ne_zero _ hω) (inv_ne_zero hb0Impl)
     have hOu : ArithmeticCondition_2 O u := ⟨hO.1, fun l => (O.valuation_le_one_iff _).1 (hunit l).le⟩
     obtain ⟨O', hdivImpl, hKaehlerDifferentialEqBy, hdom⟩ := hSt (G^[7] s) X.K O n u D (ω ^ m * b⁻¹)
-      (huInProof_2 (show G s ≤ G^[7] s from hgood.powLeSize (i := 1) (by norm_num) le_rfl) hHu_4)
+      (huInProof_2 (show G s ≤ G^[7] s from hgood.iterate_mono (i := 1) (by norm_num) le_rfl) hHu_4)
       hDd hOu hc0 hcU hvc hcaseImpl
     have hAlgOfSize_4 : ∀ {k : ℕ} {x : X.K}, k ≤ 7 → AlgOfSize (G^[k] s) u x → x ∈ O → x ∈ O' :=
       fun hk hx hxO => (hdom _ (hU hk hx)).1 hxO

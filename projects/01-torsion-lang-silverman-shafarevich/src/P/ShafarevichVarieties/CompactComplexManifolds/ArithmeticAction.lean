@@ -41,7 +41,7 @@ def submatrixInProof (x : Z.M) : K.S →ₗ[ℂ] V := LinearMap.proj (R := ℂ) 
 def toPArithmeticAction (c : EtaleCoordinates n Z.M) (y : E n) : K.S →ₗ[ℂ] V := (G.Γ (toP c y) : V →ₗ[ℂ] V) ∘ₗ submatrixInProof K (c.symm y)
 variable (H : BinaryPolynomialSourceConditionSub)
 include H
-theorem arithmeticActionImpl (s : K.S) : K.ι (K.P.N s) = (fun x => G.N (K.ι s x)) ∧ K.ι (K.P.h s) = fun x => G.h (K.ι s x) :=
+theorem iota_N_and_iota_h (s : K.S) : K.ι (K.P.N s) = (fun x => G.N (K.ι s x)) ∧ K.ι (K.P.h s) = fun x => G.h (K.ι s x) :=
   ⟨funext ((H.repCondition n V G Z K).1 (fun _ => G.N) ((H.MatrixIntermediateFieldCondition_2 n V G Z).2.2.2.1 _ List.mem_cons_self) s),
     funext ((H.repCondition n V G Z K).1 (fun _ => G.h) ((H.MatrixIntermediateFieldCondition_2 n V G Z).2.2.2.1 _ (List.mem_cons_of_mem _ List.mem_cons_self)) s)⟩
 theorem smImpl (s : K.S) {c : EtaleCoordinates n Z.M} (h : SourceChartAtCondition c) {y : E n} (m : y ∈ c.target) : ContDiffAt ℝ ∞ (G.rep (K.ι s) c) y :=
@@ -50,8 +50,8 @@ theorem mulEqPow_2 (s : K.S) {c : EtaleCoordinates n Z.M} (h : SourceChartAtCond
   obtain ⟨d1, -, d2, -⟩ := (H.MatrixIntermediateFieldCondition_2 n V G Z).2.1 c ((H.D1 n Z).1 c h).1 y m
   have d3 := ((H.MatrixIntermediateFieldCondition_2 n V G Z).2.2.1 c h y m).2.2.1
   have e : G.rep (K.ι (degreeOfEqMinpoly n 0 (K.P.N - K.P.h) s)) c y = degreeOfEqMinpoly n 0 (G.N - G.h) (G.rep (K.ι s) c y) := (aevalIdentity_132 (toPArithmeticAction K c y) (X := K.P.N - K.P.h) (Y := G.N - G.h) (fun s => by
-    have a1 : G.rep (K.ι (K.P.N s)) c y = G.N (G.rep (K.ι s) c y) := by rw [(arithmeticActionImpl K H s).1, (d1 fun _ => G.N).2.1 (K.ι s), d3]
-    have a2 : G.rep (K.ι (K.P.h s)) c y = G.h (G.rep (K.ι s) c y) := by rw [(arithmeticActionImpl K H s).2, (d1 fun _ => G.h).2.1 (K.ι s), d2]
+    have a1 : G.rep (K.ι (K.P.N s)) c y = G.N (G.rep (K.ι s) c y) := by rw [(iota_N_and_iota_h K H s).1, (d1 fun _ => G.N).2.1 (K.ι s), d3]
+    have a2 : G.rep (K.ι (K.P.h s)) c y = G.h (G.rep (K.ι s) c y) := by rw [(iota_N_and_iota_h K H s).2, (d1 fun _ => G.h).2.1 (K.ι s), d2]
     exact (map_sub (toPArithmeticAction K c y) (K.P.N s) (K.P.h s)).trans (congrArg₂ (· - ·) a1 a2 :)) (Lagrange.basis (Finset.range (n + 1)) (existsIdealMvPolynomial n) 0) s :)
   rw [e]
   refine ((H.MinpolyIdentitySubDepCondition n V G).2.2.1 _).1 ?_ j
@@ -62,7 +62,7 @@ theorem shift (s : K.S) : K.P.grpOver (degreeOfEqMinpoly n 0 (K.P.N - K.P.h) s) 
   obtain ⟨-, -, -, -, -, -, -, -, w1Impl, -, w2Impl, -⟩ := H.B1Impl K.S K.P ((H.IdealMvPolynomialCondition_5 n V G Z).2 K).1.1
   have g : AevalLagrangeCondition n (padicIntIffValuation (K.P.N - K.P.h)) := (aevalIdentity_425 _ _).trans (LinearMap.ext fun s => K.inj (funext fun x => by
     have := aevalIdentity_132 (submatrixInProof K x) (X := K.P.N - K.P.h) (Y := G.N - G.h) (fun s => (map_sub (submatrixInProof K x) (K.P.N s) (K.P.h s)).trans
-      (congrArg₂ (· - ·) (congrFun (arithmeticActionImpl K H s).1 x) (congrFun (arithmeticActionImpl K H s).2 x) :)) (Lagrange.nodal (Finset.range (n + 1)) (existsIdealMvPolynomial n)) s
+      (congrArg₂ (· - ·) (congrFun (iota_N_and_iota_h K H s).1 x) (congrFun (iota_N_and_iota_h K H s).2 x) :)) (Lagrange.nodal (Finset.range (n + 1)) (existsIdealMvPolynomial n)) s
     rw [show aeval (G.N - G.h) (Lagrange.nodal (Finset.range (n + 1)) (existsIdealMvPolynomial n)) = 0 from (H.MinpolyIdentitySubDepCondition n V G).1] at this
     exact this.trans (congrFun (map_zero K.ι) x).symm))
   have w : submoduleInProof_3 (padicIntIffValuation (K.P.N - K.P.h)) K.P.grpOver (-2) := by

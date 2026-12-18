@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IntegrableGtNorm
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open Matrix Module PureShimura.L Filter
 open Lie (Sub)
 variable {n c₀ : ℕ} {L : LieLattice n} {K ι κ : Type} [Field K] [Fintype ι] [Fintype κ] [DecidableEq ι]
@@ -102,7 +102,7 @@ theorem matrixIdentityMatrixGt (x y) : ad L K (u q x) *ᵥ u q y = u q fun k => 
 theorem matrixEqTrace_6 (X Y : ℕ → Matrix ι ι ℂ) : (matrixInProof_133 q X * matrixInProof_133 q Y).trace = q fun k => (X k * Y k).trace := by
   rw [← map_mul]
   exact (map_sum q _ _).symm.trans (congrArg q (funext fun k => Finset.sum_apply k _ _))
-theorem traceIdentityMatrixIdentityGt (x y) : u q x ⬝ᵥ isKillingDistinct L K *ᵥ u q y = q fun k => x k ⬝ᵥ isKillingDistinct L ℂ *ᵥ y k := by simp only [traceIdentity, matrixIdentity_757, matrixEqTrace_6]
+theorem traceIdentityMatrixIdentityGt (x y) : u q x ⬝ᵥ killingMatrix L K *ᵥ u q y = q fun k => x k ⬝ᵥ killingMatrix L ℂ *ᵥ y k := by simp only [traceIdentity, matrixIdentity_757, matrixEqTrace_6]
 variable {q} (hs : Function.Surjective q) (hq : ∀ a b, q a = q b ↔ ∀* k, a k = b k)
 section
 include hs
@@ -194,7 +194,7 @@ theorem matrixIffPowNeZero (z : ∀ k, β k ≠ 0) {X : ℕ → Matrix ι ι ℂ
 
 set_option maxHeartbeats 800000 in
 include hs in
-theorem filterEqOne (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJImpl : J ∈ pts L) {U : ℕ → subringInProof_5 n ℂ} (d : ∀ k, Loc L ι c₀ (O k) (β k) (U k)) (s : ∀ k, (d k).SubmoduleSpanCondition)
+theorem filterEqOne (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJImpl : J ∈ periodPoints L) {U : ℕ → subringInProof_5 n ℂ} (d : ∀ k, Loc L ι c₀ (O k) (β k) (U k)) (s : ∀ k, (d k).SubmoduleSpanCondition)
     (hQ : ∀ r : ℚ, ∀* k, β k * r ∈ O k) : ∃ k, submonoidInProof_5 L (O k) (β k ^ (k + 1)) (U k) := by_contra fun h => by
   simp only [submonoidInProof_5, not_exists, not_forall] at h
   choose x x1 x2Impl powBoundInProof_2 using h
@@ -248,7 +248,7 @@ theorem filterEqOne (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJI
     exact (Submodule.mem_span_range_iff_exists_fun K).2 ⟨u q c, (matrixIdentity_829 q c _).trans (((matrixIff_23 hq).2 e).trans (matrixIdentity_757 q a).symm)⟩
   · rintro _ ⟨y, p, rfl⟩ h
     choose a a1 a2 a3 using fun k => powMemO (O := O k) LinearMap.id (fun _ h => h) (d k).𝔢
-      (dotProductBilin ℂ ℂ (y k) ∘ₗ (isKillingDistinct L ℂ).mulVecLin)
+      (dotProductBilin ℂ ℂ (y k) ∘ₗ (killingMatrix L ℂ).mulVecLin)
     obtain ⟨j, r⟩ := submoduleIffSub.1 (traceIdentityMatrixIdentityGt q y a ▸ h _ ⟨a, .of_forall a1, rfl⟩ (singleIdentitySumMem.2 ⟨0, .of_forall (by simpa using a2)⟩))
     exact (congrArg (subalgebraInProof _) (one_smul K _)).mpr <| singleIdentitySumMem.2 ⟨j + 1, p.mp (r.mono fun k v w => s1 k j (y k) ▸ (d k).aevalIdentity.2 _
       (Submodule.smul_mem _ _ w) fun b m l => smul_dotProduct (β k ^ j) (y k) _ ▸ a3 k _ v b m l)⟩
@@ -328,4 +328,4 @@ theorem fderivLeNonnegative (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) 
     rw [← Rat.cast_intCast r.num, ← Rat.mul_den_eq_num]; push_cast; ring]
   exact mul_mem (mul_mem (natCast_mem _ _) (d k).aevalIdentity.1) (intCast_mem _ _)
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

@@ -4,26 +4,26 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace sigmaAnd
 
 def mk (a : ℝ) (n : ℤ) : Γ :=
   ((Multiplicative.ofAdd (toLex (a, -n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
 
-def E (x : Γ) (s : ℝ) : ℝ := logLeNatAbs x + primrecSucc x * s
+def E (x : Γ) (s : ℝ) : ℝ := logSize x + ord x * s
 
 lemma valueNeZero_152 (a : ℝ) (n : ℤ) : mk a n ≠ 0 := WithZero.coe_ne_zero
 
-lemma multiplicativeEqR (a : ℝ) (n : ℤ) : logLeNatAbs (mk a n) = a := by
-  simp [logLeNatAbs, mk]
+lemma multiplicativeEqR (a : ℝ) (n : ℤ) : logSize (mk a n) = a := by
+  simp [logSize, mk]
 
-lemma primrecSuccIdentity_3 (a : ℝ) (n : ℤ) : primrecSucc (mk a n) = n := by
-  simp [primrecSucc, mk]
+lemma primrecSuccIdentity_3 (a : ℝ) (n : ℤ) : ord (mk a n) = n := by
+  simp [ord, mk]
 
-lemma multiplicativeIdentity {x : Γ} (hx : x ≠ 0) : x = mk (logLeNatAbs x) (primrecSucc x) := by
+lemma multiplicativeIdentity {x : Γ} (hx : x ≠ 0) : x = mk (logSize x) (ord x) := by
   obtain ⟨y, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
-  simp only [logLeNatAbs, primrecSucc, mk, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_neg]
+  simp only [logSize, ord, mk, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_neg]
   congr 1
 
 lemma mulEqAdd_5 (a b : ℝ) (n m : ℤ) : mk a n * mk b m = mk (a + b) (n + m) := by
@@ -44,10 +44,10 @@ lemma valuationEq : (1 : Γ) = mk 0 0 := by
   simp [mk]; rfl
 
 
-lemma mulBoundInProof_5 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : logLeNatAbs (x * y) = logLeNatAbs x + logLeNatAbs y := by
+lemma mulBoundInProof_5 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : logSize (x * y) = logSize x + logSize y := by
   rw [multiplicativeIdentity hx, multiplicativeIdentity hy, mulEqAdd_5, multiplicativeEqR, multiplicativeEqR, multiplicativeEqR]
 
-lemma primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (x * y) = primrecSucc x + primrecSucc y := by
+lemma primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : ord (x * y) = ord x + ord y := by
   rw [multiplicativeIdentity hx, multiplicativeIdentity hy, mulEqAdd_5, primrecSuccIdentity_3, primrecSuccIdentity_3, primrecSuccIdentity_3]
 
 lemma mulEqAdd_151 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (s : ℝ) : E (x * y) s = E x s + E y s := by
@@ -59,7 +59,7 @@ lemma invEqOfMulEqOneRightEq (a : ℝ) (n : ℤ) : (mk a n)⁻¹ = mk (-a) (-n) 
 lemma subIdentity_67 {x : Γ} (hx : x ≠ 0) (s : ℝ) : E x⁻¹ s = - E x s := by
   rw [multiplicativeIdentity hx, invEqOfMulEqOneRightEq]; simp only [E, multiplicativeEqR, primrecSuccIdentity_3]; push_cast; ring
 
-lemma iffUnfoldNegLeNegIff_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : primrecSucc x = primrecSucc y) : x ≤ y ↔ logLeNatAbs x ≤ logLeNatAbs y := by
+lemma iffUnfoldNegLeNegIff_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : ord x = ord y) : x ≤ y ↔ logSize x ≤ logSize y := by
   rw [multiplicativeIdentity hx, multiplicativeIdentity hy, iffWithZeroCoeLeCoe, multiplicativeEqR, multiplicativeEqR, h]
   constructor
   · rintro (h | ⟨h, -⟩) <;> linarith
@@ -67,10 +67,10 @@ lemma iffUnfoldNegLeNegIff_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : primr
     · exact Or.inl h'
     · exact Or.inr ⟨h', le_rfl⟩
 
-lemma iffNotLe_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : primrecSucc x = primrecSucc y) : x < y ↔ logLeNatAbs x < logLeNatAbs y := by
+lemma iffNotLe_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : ord x = ord y) : x < y ↔ logSize x < logSize y := by
   rw [← not_le, ← not_le, iffUnfoldNegLeNegIff_2 hy hx h.symm]
 
-lemma iffSigmaAnd {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : primrecSucc x = primrecSucc y) : x = y ↔ logLeNatAbs x = logLeNatAbs y := by
+lemma iffSigmaAnd {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : ord x = ord y) : x = y ↔ logSize x = logSize y := by
   constructor
   · rintro rfl; rfl
   · intro h'; rw [multiplicativeIdentity hx, multiplicativeIdentity hy, h, h']
@@ -79,32 +79,32 @@ lemma nhdsWithinIio {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (h : x < y) :
     ∀ᶠ s in nhdsWithin (0 : ℝ) (Set.Iio 0), E x s < E y s := by
   rw [multiplicativeIdentity hx, multiplicativeIdentity hy, toLexIff] at h
   rcases h with h | ⟨h1, h2⟩
-  · have hc : Filter.Tendsto (fun s : ℝ => (logLeNatAbs y - logLeNatAbs x) + ((primrecSucc y : ℝ) - primrecSucc x) * s)
-        (nhds 0) (nhds ((logLeNatAbs y - logLeNatAbs x) + ((primrecSucc y : ℝ) - primrecSucc x) * 0)) :=
+  · have hc : Filter.Tendsto (fun s : ℝ => (logSize y - logSize x) + ((ord y : ℝ) - ord x) * s)
+        (nhds 0) (nhds ((logSize y - logSize x) + ((ord y : ℝ) - ord x) * 0)) :=
       ((continuous_const.add (continuous_const.mul continuous_id)).tendsto 0)
     have := hc.eventually_const_lt
-      (show (0 : ℝ) < logLeNatAbs y - logLeNatAbs x + ((primrecSucc y : ℝ) - primrecSucc x) * 0 by simp; linarith)
+      (show (0 : ℝ) < logSize y - logSize x + ((ord y : ℝ) - ord x) * 0 by simp; linarith)
     filter_upwards [nhdsWithin_le_nhds this] with s hs
     simp only [E]; linarith
   · filter_upwards [self_mem_nhdsWithin] with s (hs : s < 0)
     simp only [E, h1]
-    have : ((primrecSucc x : ℝ) - primrecSucc y) * s < 0 :=
+    have : ((ord x : ℝ) - ord y) * s < 0 :=
       mul_neg_of_pos_of_neg (by exact_mod_cast sub_pos.mpr h2) hs
     nlinarith
 
-lemma logInvEq {x : Γ} (hx : x ≠ 0) : logLeNatAbs x⁻¹ = - logLeNatAbs x := by
+lemma logInvEq {x : Γ} (hx : x ≠ 0) : logSize x⁻¹ = - logSize x := by
   rw [multiplicativeIdentity hx, invEqOfMulEqOneRightEq, multiplicativeEqR, multiplicativeEqR]
 
-lemma primrecSuccIdentity_4 {x : Γ} (hx : x ≠ 0) : primrecSucc x⁻¹ = - primrecSucc x := by
+lemma primrecSuccIdentity_4 {x : Γ} (hx : x ≠ 0) : ord x⁻¹ = - ord x := by
   rw [multiplicativeIdentity hx, invEqOfMulEqOneRightEq, primrecSuccIdentity_3, primrecSuccIdentity_3]
 
-lemma primrecSuccIdentity_2 {x : Γ} (hx : x ≠ 0) (n : ℕ) : primrecSucc (x ^ n) = n * primrecSucc x := by
+lemma primrecSuccIdentity_2 {x : Γ} (hx : x ≠ 0) (n : ℕ) : ord (x ^ n) = n * ord x := by
   induction n with
   | zero => rw [pow_zero, valuationEq, primrecSuccIdentity_3]; simp
   | succ n ih => rw [pow_succ, primrecSuccIdentity (pow_ne_zero _ hx) hx, ih]; push_cast; ring
 
 def Val {p : ℕ} [Fact p.Prime] (γ : Γ) : Prop :=
-  ∃ t : PadicAlgCl p, t ≠ 0 ∧ logLeNatAbs γ = Real.log ‖t‖
+  ∃ t : PadicAlgCl p, t ≠ 0 ∧ logSize γ = Real.log ‖t‖
 
 section
 variable {p : ℕ} [Fact p.Prime]
@@ -277,7 +277,7 @@ local notation "ι" => algebraMap (PadicAlgCl p) F
 
 variable (b) in
 def ValuationSubringAbsoluteValueData (g : F) (γ : Γ) : Prop :=
-  g ≠ 0 ∧ γ ≠ 0 ∧ ∀ᶠ σ in filterPadicAlgCl p, logLeNatAbs (evalEqZero_3 H b σ g) = E γ (Real.log ‖σ‖)
+  g ≠ 0 ∧ γ ≠ 0 ∧ ∀ᶠ σ in filterPadicAlgCl p, logSize (evalEqZero_3 H b σ g) = E γ (Real.log ‖σ‖)
 
 include H hb in
 lemma subIff_20 : ∀ᶠ σ in filterPadicAlgCl p, IntegralIdentityLogCondition c 0 (idealMembership b c σ) ∧ ‖c‖ < ‖σ‖ := by
@@ -287,7 +287,7 @@ lemma subIff_20 : ∀ᶠ σ in filterPadicAlgCl p, IntegralIdentityLogCondition 
 lemma valueNeZero_360 {σ : PadicAlgCl p} {g : F} (hg : g ≠ 0) : evalEqZero_3 H b σ g ≠ 0 :=
   (Valuation.ne_zero_iff _).mpr hg
 
-lemma primrecSuccEqZero_30 (σ : PadicAlgCl p) (g : F) : primrecSucc (evalEqZero_3 H b σ g) = 0 := H.real _ _ g
+lemma primrecSuccEqZero_30 (σ : PadicAlgCl p) (g : F) : ord (evalEqZero_3 H b σ g) = 0 := H.real _ _ g
 
 lemma filterUpwardsEventuallyLt {g h : F} {γ γ' : Γ} (hg : ValuationSubringAbsoluteValueData H b g γ) (hh : ValuationSubringAbsoluteValueData H b h γ')
     (hlt : γ < γ') : ∀ᶠ σ in filterPadicAlgCl p, evalEqZero_3 H b σ g < evalEqZero_3 H b σ h := by
@@ -321,7 +321,7 @@ lemma logInProof_142 {t : PadicAlgCl p} (ht : t ≠ 0) :
 
 include hb in
 lemma keyLog_2 : ValuationSubringAbsoluteValueData H b z (twoNeZeroSub b c) := by
-  have key : ∀ᶠ σ in filterPadicAlgCl p, logLeNatAbs (evalEqZero_3 H b σ z) = E (twoNeZeroSub b c) (Real.log ‖σ‖) := by
+  have key : ∀ᶠ σ in filterPadicAlgCl p, logSize (evalEqZero_3 H b σ z) = E (twoNeZeroSub b c) (Real.log ‖σ‖) := by
     filter_upwards [subIff_20 H hb] with σ hσ
     simp only [evalEqZero_3]; rw [aevalXSupportXEq H hσ.1, H.norm, logIdentity_217 hb hσ.2]
   refine ⟨?_, by unfold twoNeZeroSub; split <;> exact valueNeZero_152 _ _, key⟩
@@ -532,7 +532,7 @@ lemma sigmaEqSupport {P : (PadicAlgCl p)[X]} (hP : P ≠ 0) :
   refine Finset.sup_congr rfl fun n hn => ?_
   rw [sigmaEqLog H hb (Polynomial.mem_support_iff.mp hn), sigmaIdentity_4]
 
-lemma primrecSuccNeZero_2 : primrecSucc (twoNeZeroSub b c) ≠ 0 := by
+lemma primrecSuccNeZero_2 : ord (twoNeZeroSub b c) ≠ 0 := by
   unfold twoNeZeroSub; split <;> simp [primrecSuccIdentity_3]
 
 lemma sigmaStrictBound {P Q : (PadicAlgCl p)[X]} (hQ : Q ≠ 0)
@@ -600,7 +600,7 @@ lemma sigmaStrictBound {P Q : (PadicAlgCl p)[X]} (hQ : Q ≠ 0)
     refine lt_of_le_of_ne hle' fun h => hnj ?_
     have hc0 : W (ι (R.coeff n)) ≠ 0 :=
       (Valuation.ne_zero_iff _).mpr ((_root_.map_ne_zero _).mpr hn')
-    have subgroupZMod_3 := congrArg primrecSucc h
+    have subgroupZMod_3 := congrArg ord h
     rw [hQj, primrecSuccIdentity hc0 (pow_ne_zero _ hz), primrecSuccIdentity hQc.ne' (pow_ne_zero _ hz),
       primrecSuccIdentity_2 hz, primrecSuccIdentity_2 hz, hW, sigmaEqLog H hb hn', sigmaEqLog H hb hCoeffNePolynomial, primrecSuccIdentity_3, primrecSuccIdentity_3,
       sigmaIdentity_4] at subgroupZMod_3
@@ -697,7 +697,7 @@ theorem sigmaAnd : RestrictIsOpenBaseSecData := by
     simp only [sigmaAnd.evalEqZero_3, e] at h
     rw [h]; rfl
   · have hap : ∀ᶠ σ in sigmaAnd.filterPadicAlgCl p,
-        IsHomogeneousSubalgebraCondition p (sigmaAnd.evalEqZero_3 H.tosubmoduleInProof_22 b σ) (H.δ 0) := by
+        IsApproximateDerivation p (sigmaAnd.evalEqZero_3 H.tosubmoduleInProof_22 b σ) (H.δ 0) := by
       filter_upwards [sigmaAnd.subIff_20 H.tosubmoduleInProof_22 hb] with σ hσ
       exact H.ap 0 _ hσ.1
     refine ⟨fun g h => ?_, fun g h => ?_, ?_⟩
@@ -726,7 +726,7 @@ theorem sigmaAnd : RestrictIsOpenBaseSecData := by
   · intro g
     by_cases hg : g = 0
     · refine ⟨0, ?_, by simp [hg]⟩
-      rw [hg, map_zero]; simp [logLeNatAbs]
+      rw [hg, map_zero]; simp [logSize]
     · obtain ⟨γ, hγ, t, ht, e⟩ := sigmaAnd.existsVal_4 H.tosubmoduleInProof_22 hb hg
       refine ⟨t, ?_, by simp [ht, hg]⟩
       rw [sigmaAnd.sigmaIdentity_5, sigmaAnd.sigmaAndEq H.tosubmoduleInProof_22 hb hγ, e]

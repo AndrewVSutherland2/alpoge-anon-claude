@@ -11,7 +11,7 @@ open PadicEtaleCharts.SplitTorusWeights (matrixIff_3 mvPolynomialEqInr)
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 variable {R b : ℕ}
 
-theorem existsRBoundSep {s : matrixInProof_3.DepTauCardDepData} {l} {H : SingleSubmoduleSpanCoprimeData s.N l} {μ} (d : s.L = H.L ∧ Std H ∧ ∀ i, ((s.w i : ℕ) : ℤ) = 1 - H.wt i ⬝ᵥ μ) (hR : ContainsSpecialLinearImpl R)
+theorem existsRBoundSep {s : matrixInProof_3.DepTauCardDepData} {l} {H : SingleSubmoduleSpanCoprimeData s.N l} {μ} (d : s.L = H.L ∧ Std H ∧ ∀ i, ((s.w i : ℕ) : ℤ) = 1 - H.wt i ⬝ᵥ μ) (hR : IsLarge R)
     (sz : Sc R H.L) (e : submoduleInProof_12 R 6 ≤ b) : ∃ 𝒬, C.SubmoduleMvPolynomialOutRowData b s H μ 𝒬 := by
   have σ := d.2.1
   have h := rBound_8 hR
@@ -49,7 +49,7 @@ theorem existsRBoundSep {s : matrixInProof_3.DepTauCardDepData} {l} {H : SingleS
   obtain ⟨wittVector, u4⟩ := subalgebraInProof_99 ⊤ u u1
   rw [mul_one, one_mul] at primrecGtUnpair
   exact ⟨u, ((sep u).1 wittVector).1, (w u).2 u4, ((sep u).1 wittVector).2, (congrArg (· * g) primrecGtUnpair.symm).trans (by rw [mul_assoc, mul_eq_one_comm.1 g2, mul_one])⟩
-theorem existsMatrix_26 (o : SubringMatrixConditionCondition) (D : Dt) (hR : ContainsSpecialLinearImpl R) (c : D.n ≤ R) (e : A 1 R ≤ b) :
+theorem existsMatrix_26 (o : SubringMatrixConditionCondition) (D : Dt) (hR : IsLarge R) (c : D.n ≤ R) (e : A 1 R ≤ b) :
     ∃ (s : matrixInProof_3.DepTauCardDepData) (l : ℕ) (H : SingleSubmoduleSpanCoprimeData s.N l), ∃ ν 𝒬 E₀, C.SubmoduleMvPolynomialOutRowData b s H ν 𝒬 ∧ FInProof D s E₀ := by
   obtain ⟨s, l, H, ν, -, E, ⟨⟨d1, σ, d2⟩, -⟩, b1Impl, ⟨f1, f2, f3Impl, f4, f5⟩, b2Impl⟩ := o D
   have h := rBound_8 hR

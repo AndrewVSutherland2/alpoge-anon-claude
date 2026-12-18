@@ -252,7 +252,7 @@ theorem infinit : FinrankSizeCondition := by
     have hgIImpl : ∀ w : InfinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
         Real.log (w ((d.matrixInProof_155 ch (d.clsInfinitePlace ch w) j).2 i i)) = memOfValuationLeOne_2 w - memOfValuationLeOne_3 w := by
       intro w; rw [hnI, hLMemI]; exact logIdentity_100 w.1 (hI w).2.2 (hI w).1 j hjn
-    have constantHImpl : ∀ w : FinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
+    have argumentInProof_140 : ∀ w : FinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
         Real.log (w ((d.matrixInProof_155 ch (d.clsMatrix ch w) j).2 i i)) = hLamEqLamSubmodule w - lF w := by
       intro w; rw [hAddBound_16, hOutDistinct]; exact logIdentity_100 w.1 (hF w).2.2 (hF w).1 j hjn
     have hsupp : ∀ w ∉ T, hLamEqLamSubmodule w - lF w = 0 := by
@@ -263,7 +263,7 @@ theorem infinit : FinrankSizeCondition := by
       rw [submoduleFrame_2 w fun h => hw (hST h), hT w hw _ _ (hl _), hT w hw _ _ (hl _), Real.log_one,
         sub_self]
     unfold NumberFieldMatrixInfinitePlaceData.mvPolynomialInProof_4
-    simp_rw [hgIImpl, constantHImpl]
+    simp_rw [hgIImpl, argumentInProof_140]
     rw [finsum_eq_sum_of_support_subset (s := T) _ fun w hw => ?_]
     by_contra h; exact hw (hsupp w h)
   obtain ⟨δ, hAddIdentity_8⟩ : ∃ x : F, x = ((d.fieldIdentity (ch.π j) j).submatrix finSumFinEquiv.symm id).det :=
@@ -433,10 +433,10 @@ theorem logBound_270 (w : FinitePlace F) {y u : F} (hy : y ≠ 0) (hu : u ≠ 0)
   have l₂ := Real.log_le_log (by positivity) h₂
   rw [Real.log_one, Real.log_mul hy'.ne' (zpow_pos hu' _).ne', Real.log_zpow] at l₁
   rw [Real.log_one, Real.log_div (zpow_pos hu' _).ne' hy'.ne', Real.log_zpow] at l₂
-  have differentiableOnEqExp : Real.log (w y) = e * Real.log (w u) := by push_cast at l₁; linarith
+  have argumentInProof_397 : Real.log (w y) = e * Real.log (w u) := by push_cast at l₁; linarith
   have hE : (1 : ℝ) ≤ |(e : ℝ)| := by
     rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs he
-  rw [differentiableOnEqExp, abs_mul]
+  rw [argumentInProof_397, abs_mul]
   calc -Real.log (w u) ≤ |Real.log (w u)| := neg_le_abs _
     _ = 1 * |Real.log (w u)| := (one_mul _).symm
     _ ≤ |(e : ℝ)| * |Real.log (w u)| := mul_le_mul_of_nonneg_right hE (abs_nonneg _)

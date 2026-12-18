@@ -24,15 +24,15 @@ theorem insertIdentity_2 {K : Type} [Field K] [Infinite K] (p : ℕ) [Fact p.Pri
     radius (frobeniusLimit p (insert w N) (Function.update z w (t • entropyFiltration W T ⊞₂ t • entropyFiltration W R)) s) ^ 2 =
       radius (frobeniusLimit p (insert w N) (Function.update z w (t • entropyFiltration W T)) s) ^ 2 + (t : ℝ) ^ 2 * H R := by
   obtain ⟨B, integerInProof_17, hByIdentity_3⟩ := IsUniformLocal.rangeIdentity hR hi.symm
-  have ihInProof_2 : L2Filtration.IsOpposite (B.top W) (B.existsCharZeroIsAlgClosed W) := by
-    show B.top W ⊞₂ B.existsCharZeroIsAlgClosed W = 0
+  have ihInProof_2 : L2Filtration.IsOpposite (B.top W) (B.smulNegCoordinateFiltration W) := by
+    show B.top W ⊞₂ B.smulNegCoordinateFiltration W = 0
     rw [boxMidIdentityEq]
     exact LevelLift.topEqZero B
-  have hnN : IsPolarToInvariants (B.top W) ∧ B.subringInProof_3 (B.top W) := ⟨(FamElimInrDepNilData.topInProof_2 (W := W) B).1, (FamElimInrDepNilData.subringTop (W := W) B).1⟩
-  have hMatrixConditionEqTop_3 : IsPolarToInvariants (B.existsCharZeroIsAlgClosed W) ∧ B.subringInProof_3 (B.existsCharZeroIsAlgClosed W) := ⟨(FamElimInrDepNilData.topInProof_2 (W := W) B).2, (FamElimInrDepNilData.subringTop (W := W) B).2⟩
+  have hnN : IsPolarToInvariants (B.top W) ∧ B.subringInProof_3 (B.top W) := ⟨(RenamedBlock.topInProof_2 (W := W) B).1, (RenamedBlock.subringTop (W := W) B).1⟩
+  have hMatrixConditionEqTop_3 : IsPolarToInvariants (B.smulNegCoordinateFiltration W) ∧ B.subringInProof_3 (B.smulNegCoordinateFiltration W) := ⟨(RenamedBlock.topInProof_2 (W := W) B).2, (RenamedBlock.subringTop (W := W) B).2⟩
   have hnR : B.top W = entropyFiltration W R := integerInProof_17.top
   have hoff : ∀ y : W.M.F, IsFixedByStabilizer Z₀ y →
-      L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) y ∧ conePairing (B.top W) y = 0 ∧ conePairing (B.existsCharZeroIsAlgClosed W) y = 0 :=
+      L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) y ∧ conePairing (B.top W) y = 0 ∧ conePairing (B.smulNegCoordinateFiltration W) y = 0 :=
     fun y hy => matrixIdentity_58 ihInProof_2 hnN hMatrixConditionEqTop_3 (IsFixedByStabilizer.existsMvPolynomialAeval hy hByIdentity_3)
   have hSubmoduleMatrixEqSmul_3 : IsFixedByStabilizer Z₀ (t • entropyFiltration W T) := (submoduleMatrixIsClosed Z₀).1.smul t _ ((submoduleMatrix_3 (W := W) hT).mono updateInProof_20)
   have hSubmoduleMatrixEqBy_4 : ∀ v ∈ insert w N, IsFixedByStabilizer Z₀ (Function.update z w (t • entropyFiltration W T) v) := by
@@ -41,7 +41,7 @@ theorem insertIdentity_2 {K : Type} [Field K] [Infinite K] (p : ℕ) [Fact p.Pri
     · simpa using hSubmoduleMatrixEqSmul_3
     · rw [Function.update_of_ne h]
       exact hfix v ((Finset.mem_insert.1 hvImpl).resolve_left h)
-  have hk : ∀ v ∈ insert w N, L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) (Function.update z w (t • entropyFiltration W T) v) :=
+  have hk : ∀ v ∈ insert w N, L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) (Function.update z w (t • entropyFiltration W T) v) :=
     fun v hvImpl => (hoff _ (hSubmoduleMatrixEqBy_4 v hvImpl)).1
   have edgeInProof_6 := sumIdentity_6 (p := p) (N := insert w N) (z := Function.update z w (t • entropyFiltration W T)) (s := s) ihInProof_2 hk
     (fun v => if v = w then t else 0)
@@ -60,10 +60,10 @@ theorem insertIdentity_2 {K : Type} [Field K] [Infinite K] (p : ℕ) [Fact p.Pri
     have hK := onePointLab (p := p) (N := insert w N) (z := Function.update z w (t • entropyFiltration W T)) (s := s) ihInProof_2 hk
     have h1 := (ihInProof_2.sEqStep _).1 hK
     have hpos := matrixBound_6 (p := p) (N := insert w N) (z := Function.update z w (t • entropyFiltration W T)) (s := s) (B.top W)
-    have injectivePos_2 := matrixBound_6 (p := p) (N := insert w N) (z := Function.update z w (t • entropyFiltration W T)) (s := s) (B.existsCharZeroIsAlgClosed W)
+    have injectivePos_2 := matrixBound_6 (p := p) (N := insert w N) (z := Function.update z w (t • entropyFiltration W T)) (s := s) (B.smulNegCoordinateFiltration W)
     have e1 : ∑ v ∈ insert w N, conePairing (Function.update z w (t • entropyFiltration W T) v) (B.top W) = 0 :=
       Finset.sum_eq_zero fun v hvImpl => by rw [matrixIdentity]; exact (hoff _ (hSubmoduleMatrixEqBy_4 v hvImpl)).2.1
-    have e2 : ∑ v ∈ insert w N, conePairing (Function.update z w (t • entropyFiltration W T) v) (B.existsCharZeroIsAlgClosed W) = 0 :=
+    have e2 : ∑ v ∈ insert w N, conePairing (Function.update z w (t • entropyFiltration W T) v) (B.smulNegCoordinateFiltration W) = 0 :=
       Finset.sum_eq_zero fun v hvImpl => by rw [matrixIdentity]; exact (hoff _ (hSubmoduleMatrixEqBy_4 v hvImpl)).2.2
     linarith
   rw [hcongrImpl, edgeInProof_6, hsum, powEqMatrix, valuationIdentity_3, matrixIdentity_2, hip, mul_pow, hnR, radius_sq_entropyFiltration_eq_entropy hR.1]

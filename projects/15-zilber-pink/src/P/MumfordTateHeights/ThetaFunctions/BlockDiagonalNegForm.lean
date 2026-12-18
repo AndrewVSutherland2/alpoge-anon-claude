@@ -246,7 +246,7 @@ theorem qDvdPull (A : Matrix ι ι ℤ) (D : ℕ) (y : ι → ℝ) :
     fderivEqZero ((D : ℝ)⁻¹ • ThetaFunctions.matrixInProof_4 (ThetaFunctions.isAlgebraicIff A) *ᵥ y) = (D : ℂ)⁻¹ • matrixInProof_8 A *ᵥ fderivEqZero y := funext fun i => by
   simp [fderivEqZero, ThetaFunctions.matrixInProof_4, ThetaFunctions.isAlgebraicIff, mulVec, dotProduct, matrixIdentity_70]
 
-theorem grpOverEqSpan (l1 : coefficientNormImpl) : OnePointCenterInvariantCondition := by
+theorem grpOverEqSpan (l1 : ComplexStructureFacts) : OnePointCenterInvariantCondition := by
   have q : ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℤ), ThetaFunctions.matrixInProof_4 (ThetaFunctions.isAlgebraicIff A) = matrixInProof_6 A := fun A =>
     Matrix.ext fun i j => Rat.cast_intCast _
   refine ⟨fun g A D hD hA τ hτ τ' hτ' hJImpl => ?_, fun g τ hτ κ _ _ A D ⟨hD, hA, hJImpl⟩ => ?_⟩

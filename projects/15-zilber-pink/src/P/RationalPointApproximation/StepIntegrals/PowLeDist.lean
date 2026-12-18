@@ -16,7 +16,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 theorem spanIdentity_104 {K : Type} [Field K] {W : GaussianGeometry K} (c : Core W) {σ : Type} (s : Finset σ)
@@ -92,7 +92,7 @@ theorem powLeDist_4 {ν : Type} [Fintype ν] {ω : TotalDegreeRegularCondition} 
     rw [spanIdentity_104]
     congr 1
     funext i
-    simp [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, h7]
+    simp [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, h7]
   have hsub : IntegrableDoubleFactorialCondition (w.derivationInProof.lNeCard P n b E) := by
     rw [mkRep]
     exact isRatInProof_10 _ fun k => Cone.integrableLeDoubleFactorial (w.derivationInProof.sys P h7) hb squarefreeInProof_10 k
@@ -174,4 +174,4 @@ theorem powLeDist_4 {ν : Type} [Fintype ν] {ω : TotalDegreeRegularCondition} 
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

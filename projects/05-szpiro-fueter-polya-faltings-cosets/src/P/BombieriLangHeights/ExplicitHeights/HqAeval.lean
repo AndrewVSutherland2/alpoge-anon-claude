@@ -8,9 +8,9 @@ public import P.BombieriLangHeights.ExplicitHeights.ExceptionalLeLogHeight
 
 noncomputable section
 namespace Arithmetic.ExplicitHeights
-open MvPolynomial LiftLangCondition
+open MvPolynomial LiftFormValueInequality
 
-theorem hqAeval : LiftLangCondition := by
+theorem hqAeval : LiftFormValueInequality := by
   intro G G' hL logHeightInProof_12 typCondition_2 logHeightInProof_16
   refine ⟨fun posLogInProof_3 => ?_, fun posLogInProof_3 => ?_⟩ <;>
   · intro g P T m k N f p q hB hF _ hq F _ _ y hy

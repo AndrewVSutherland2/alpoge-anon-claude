@@ -17,6 +17,6 @@ theorem hbnImpl (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCon
     (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) (h0 : ThetaGaloisOrbits.submoduleField) (good : SubringSubCondition_2) (go : InfinitePlaceValuationCondition 7) (cutExistsInjective : SubringMvPolynomialCondition_2) (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (SiegelOptimalBounds.iteratedTower 20)) (polySubmoduleCompletion : H.SubringNumberFieldCondition_6)
     (inv : H.IdealValuationSubringCondition) : SubringConditionMvPolynomial_2 :=
   top h0 submoduleInProof_8 go H.subalgebraInProof_78 H.ackBoundSqrtBound H.matrixLogEqSum H.existsAddSubmonoid_2 (H.impMvPolynomial_2 sizeInProof) polySubmoduleCompletion inv (subringFactorialDvdFactorial l2Impl j2Impl withReducibleInProof_5 hValuationSubringGtPowerSeries ci prodEqMul maxLeMaxRightMap b1Impl submoduleInProof_8 good cutExistsInjective)
-    (sMemEval matrixInProof_17 (SzProdZpowTheory.evalEqZero_19 (idealQuotientXBound c0 isAlgClosedAlgebraicClosure_2)) elimPairIdentity memFactorialBound (haveIAlgebraMap (tanPairIdentity IntegralClosureBounds.subgroupInProof_6.p3Impl isAlgClosedAlgebraicClosure_2)) uniformBoundsArtinLSeries subgroupInProof_5)
+    (sMemEval matrixInProof_17 (SzProdZpowTheory.evalEqZero_19 (idealQuotientXBound c0 isAlgClosedAlgebraicClosure_2)) elimPairIdentity memFactorialBound (haveIAlgebraMap (tanPairIdentity IntegralClosureBounds.subgroupInProof_6.p3Impl isAlgClosedAlgebraicClosure_2)) exists_small_tangent_vector_or_basis subgroupInProof_5)
 
 end MixedSiegelBounds.ThetaHeightBounds

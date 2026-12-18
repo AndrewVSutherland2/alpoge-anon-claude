@@ -83,13 +83,13 @@ def supportEqAlgebraMap (ι : ℕ ↪ ℕ) : eventuallyFixingGL p →* mixedRena
 theorem locIdentity_11 (g : eventuallyFixingGL p) (d : FpSpace p) : moveVar (supportEqAlgebraMap ι g) (linearForm p ι d) = linearForm p ι (g.1 d) :=
   matrixZModIdentity_2 ι logHeightLeLog _ d
 
-def arithmeticActionImpl (W : ResidueGaussianGeometry p) (ι : ℕ ↪ ℕ) : ResidueGeometry.Action (eventuallyFixingGL p) W.M where
-  hom := (W.act.comapSubmodule (supportEqAlgebraMap ι)).hom
-  one := (W.act.comapSubmodule (supportEqAlgebraMap ι)).one
-  mul := (W.act.comapSubmodule (supportEqAlgebraMap ι)).mul
+def eventuallyFixingGLAction (W : ResidueGaussianGeometry p) (ι : ℕ ↪ ℕ) : ResidueGeometry.Action (eventuallyFixingGL p) W.M where
+  hom := (W.act.compHom (supportEqAlgebraMap ι)).hom
+  one := (W.act.compHom (supportEqAlgebraMap ι)).one
+  mul := (W.act.compHom (supportEqAlgebraMap ι)).mul
   rank_hom_app g := W.rank_act (supportEqAlgebraMap ι g)
 
-theorem arithmeticActionIdentity_80 (g : eventuallyFixingGL p) (y : W.M.F) : (arithmeticActionImpl W ι).smul g y = supportEqAlgebraMap ι g • y := rfl
+theorem arithmeticActionIdentity_80 (g : eventuallyFixingGL p) (y : W.M.F) : (eventuallyFixingGLAction W ι).smul g y = supportEqAlgebraMap ι g • y := rfl
 
 theorem sumSingleMapFinsuppSum {g : stableGL (ZMod p)} {n : ℕ} (hg : stableGL.ActsBelow g n) {d : FpSpace p} (hd : IsSupportedBelow p n d) :
     IsSupportedBelow p n (g.1 d) := by
@@ -170,11 +170,11 @@ theorem rangeSInfIdentity_6 {φ : FpDual p} (hφ : LowStepFtopData {0, 1} φ) {d
   rw [rangeSInfIdentity hφ, formsInProof_2, formsIdentity_2 hd hsub]
 
 omit [W.IsDense] in
-private theorem shiftElimEq {n n' x y : W.M.F} (h : n ⊞₂ n' = 0) (hx : RadialMetricAction.IdealIndRenameBindData n n' x)
-    (hy : RadialMetricAction.IdealIndRenameBindData n n' y) :
+private theorem shiftElimEq {n n' x y : W.M.F} (h : n ⊞₂ n' = 0) (hx : RadialMetricAction.ConePairingsCancelAt n n' x)
+    (hy : RadialMetricAction.ConePairingsCancelAt n n' y) :
     (x ⊞₂ n) ⊞₂ (y ⊞₂ n) = ((x ⊞₂ y) ⊞₂ n) ⊞₂ n := by
-  rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof h (hx.box h (matrixIdentitySmul h)) hy, boxMidIdentityEq (x ⊞₂ n) y,
-    ← RadialMetricAction.IdealIndRenameBindData.elimInProof h hy hx, boxMidIdentityEq y x]
+  rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof h (hx.box h (matrixIdentitySmul h)) hy, boxMidIdentityEq (x ⊞₂ n) y,
+    ← RadialMetricAction.ConePairingsCancelAt.elimInProof h hy hx, boxMidIdentityEq y x]
 
 theorem rangeSInfIdentity_2 : rangeSInf W ι (coordFunctional p 0 + coordFunctional p 1) ⊞₂ rangeSInf W ι (coordFunctional p 1) =
     rangeSInf W ι (coordFunctional p 0) ⊞₂ rangeSInf W ι (coordFunctional p 1) := by
@@ -198,12 +198,12 @@ theorem rangeSInfIdentity_2 : rangeSInf W ι (coordFunctional p 0 + coordFunctio
   have topInProof := submoduleSize_3 (W := W) (cardLeMul p ι {0, 1})
   have h := (boxMidIdentityEq _ _).trans topInProof
   have par := fun {y : W.M.F} (hy : RenamingDisjointCondition (cardLeMul p ι {0, 1}) y) =>
-    RadialMetricAction.IdealIndRenameBindData.symm ((topInProof.sEqStep _).1 hy.comapBound)
+    RadialMetricAction.ConePairingsCancelAt.symm ((topInProof.sEqStep _).1 hy.comapBound)
   rw [hA, hB, hC, shiftElimEq h (par (locRenamingZIdentity sAImpl)) (par (locRenamingZIdentity s0)),
     shiftElimEq h (par (locRenamingZIdentity s1)) (par (locRenamingZIdentity s0)),
     addIdentity_276 hi, mulEqMvPolynomial, mulIdentity_214 (neg_ne_zero.2 one_ne_zero)]
 
-def rootIff_2 (W : ResidueGaussianGeometry p) [W.IsDense] (ι : ℕ ↪ ℕ) : PointHyperplaneModel (arithmeticActionImpl W ι) where
+def rootIff_2 (W : ResidueGaussianGeometry p) [W.IsDense] (ι : ℕ ↪ ℕ) : PointHyperplaneModel (eventuallyFixingGLAction W ι) where
   F d := entropyFiltration W (linearForm p ι d)
   H := rangeSInf W ι
   smul_F g d _ := by rw [arithmeticActionIdentity_80, locIdentity _ (locInProof_8 d), locIdentity_11]

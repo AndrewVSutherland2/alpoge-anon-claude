@@ -13,13 +13,13 @@ open RadialMetricAction ArithmeticProofFramework.ResidueGeometry
 variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ) {ι : Type}
   {a b c d i D : ℕ} {k : ℕ →₀ ℤ} {N : subringInProof_5 p m} {s q : ZMod (p ^ (m + 1))}
 
-theorem torEqY {n : MatrixZModCondition Ω} {y : Ω.F} (h : n.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (n.tor p D t) • y = y :=
-  subgroupSubEqX fun a => MatrixZModCondition.stabInProof (h a) _
+theorem torEqY {n : OppositeFiltrationPair Ω} {y : Ω.F} (h : n.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (n.tor p D t) • y = y :=
+  subgroupSubEqX fun a => OppositeFiltrationPair.stabInProof (h a) _
 
-theorem torEqY_2 {n : MatrixZModCondition Ω} {y : Ω.F} (h : n.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (n.tor p D t)⁻¹ • y = y := by
+theorem torEqY_2 {n : OppositeFiltrationPair Ω} {y : Ω.F} (h : n.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (n.tor p D t)⁻¹ • y = y := by
   rw [← map_inv, torEqY h]
 
-theorem torEqSubfield_3 (g : stableGLModPow p m) (n : MatrixZModCondition Ω) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) (y : Ω.F) :
+theorem torEqSubfield_3 (g : stableGLModPow p m) (n : OppositeFiltrationPair Ω) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) (y : Ω.F) :
     X.a g • subgroupSub (n.tor p D t)⁻¹ • y = subgroupSub ((X.subfieldInProof_8 g n).tor p D t)⁻¹ • X.a g • y := by
   rw [← map_inv, ← map_inv, smul_smul, X.torEqSubfield, mul_smul]
 
@@ -50,11 +50,11 @@ def aevalIff_5 (a c : ℕ) (N : subringInProof_5 p m) (D : ℕ) (t : (PrimeField
 
 theorem aevalIffGt_2 (h : SubIffFamCondition a b c d) (hs : IsUnit s) (t : ι → (PrimeFieldClosure p)ˣ) :
     AtTopCondition p (fun D x => aevalIff_5 X a c (primrecGtUnpair_2 i a b s) D (t x)) fun D x => X.argInProof_4 i a b s D (t x) := by
-  have k : (X.powBoundInProof_16 (Finsupp.single c 1)).DifferentiableOnIccCondition (X.ζ (primrecGtUnpair_2 i a b s)) :=
+  have k : (X.powBoundInProof_16 (Finsupp.single c 1)).PairingsCancelOnSteps (X.ζ (primrecGtUnpair_2 i a b s)) :=
     X.powBoundInProof_24 (.inl (aevalIdentitySup _ _ _ _)) (finsuppSingle_15 (supLeLe_2 h.ac.symm h.toAffinePoint.symm))
   have := SubfieldActSubgroupZModModulesData.powBoundGt ((subringConditionFinsupp_2 X (i := i) h.differentiableOnIdentity hs).evalEqZero_3 ι) (AtTopOfForallCondition.zeroDivStab fun _ _ => k) fun x => (t x)⁻¹
   simp only [map_mul, mul_smul, torEqY k] at this
-  simp only [map_inv (MatrixZModCondition.tor _ _ _)] at this
+  simp only [map_inv (OppositeFiltrationPair.tor _ _ _)] at this
   exact this
 
 theorem submoduleIdentity_173 (h : SubIffFamCondition a b c d) (t : (PrimeFieldClosure p)ˣ) :
@@ -91,26 +91,26 @@ theorem isCMConditionSubmodule_2 (h : SubIffFamCondition a b c d) : AtTopConditi
   exact base.smul fun _ _ => X.a (subgroupZMod_16 q a b c d)
 
 theorem aevalIffIdentity_9 (h : SubIffFamCondition a b c d) (hi : i ≤ m) (t : (PrimeFieldClosure p)ˣ) :
-    aevalIff_5 X a c (valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s)) D t ⊞₂ X.ζ (natDegreeNeEval_2 1 c d) =
-      aevalIff_5 X a c (primrecGtUnpair_2 i a b s) D t ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d) := by
-  have fix : ∀ q, subgroupSub ((X.powBoundInProof_16 (starIdentity a c)).tor p D t)⁻¹ • X.ζ (natDegreeNeEval_2 q c d) = X.ζ (natDegreeNeEval_2 q c d) := fun q =>
+    aevalIff_5 X a c (valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s)) D t ⊞₂ X.ζ (supScaledBasisSpans 1 c d) =
+      aevalIff_5 X a c (primrecGtUnpair_2 i a b s) D t ⊞₂ X.ζ (supScaledBasisSpans (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (supScaledBasisSpans 1 c d) := by
+  have fix : ∀ q, subgroupSub ((X.powBoundInProof_16 (starIdentity a c)).tor p D t)⁻¹ • X.ζ (supScaledBasisSpans q c d) = X.ζ (supScaledBasisSpans q c d) := fun q =>
     torEqY_2 (X.powBoundInProof_24 (.inl aevalIdentitySup_2) (finsuppSingleSupLe _)) D t
-  have finSuccEquivGtScalarColumnImage : Disjoint (primrecGtUnpair_2 i a b s) (natDegreeNeEval_2 ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d) :=
+  have argumentInProof_177 : Disjoint (primrecGtUnpair_2 i a b s) (supScaledBasisSpans ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d) :=
     (isComplSubring h.cd).disjoint.symm.mono
       (le_inf (supLeLe_2 h.ac.symm h.toAffinePoint.symm) (supLeLe_2 h.ad.symm h.valuationLePow.symm)) oneSmulSupLeSupLe
   rw [← fix 1, ← fix (p ^ (m + 1 - i)), aevalIff_5, aevalIff_5, ← subgroupInProof_17.boxIdentity, ← subgroupInProof_17.boxIdentity, ← subgroupInProof_17.boxIdentity,
-    ← X.aevalIdentityIdentity_11 (.inl (aevalIdentitySup _ _ _ _)) (.inl aevalIdentitySup_2) finSuccEquivGtScalarColumnImage,
+    ← X.aevalIdentityIdentity_11 (.inl (aevalIdentitySup _ _ _ _)) (.inl aevalIdentitySup_2) argumentInProof_177,
     X.bGt.mod _ _ (.inl (iffNIdentityInvMulCancel.2 (aevalIdentitySup _ _ _ _))) (.inl aevalIdentitySup_2),
     X.bGt.mod (_ ⊔ _) _ (.inl ((aevalIdentitySup _ _ _ _).sup aevalIdentitySup_2)) (.inl aevalIdentitySup_2), subgroupZModIdentity_4 h, subgroupZModEqZMod h hi, disjointMonoLeftEq h,
     sup_assoc, sup_eq_right.2 oneSmulSupLeSupLe]
 
-theorem submoduleIdentity_117 (h : SubIffFamCondition a b c d) : X.a (submoduleInProof_42 a (basisVec b) * submoduleInProof_42 c (basisVec d)) • X.ζ (natDegreeNeEval_2 q c d) = X.ζ (natDegreeNeEval_2 q c d) := by
+theorem submoduleIdentity_117 (h : SubIffFamCondition a b c d) : X.a (submoduleInProof_42 a (basisVec b) * submoduleInProof_42 c (basisVec d)) • X.ζ (supScaledBasisSpans q c d) = X.ζ (supScaledBasisSpans q c d) := by
   rw [X.zModSubfieldEq _ (.inl aevalIdentitySup_2), mulIdentity_18, submoduleIdentity_64 h.cd, submoduleEqN _ (supLeSubmoduleSubfieldLe h.ac h.ad)]
 
 theorem isCMConditionSubmodule (h : SubIffFamCondition a b c d) (hi : i ≤ m) : AtTopCondition p (ι := IsCMCondition p)
-    (fun D x => X.a (submoduleInProof_42 a (basisVec b)) • X.argInProof_4 i a b (-1) D x.1.1 ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d))
-    fun D x => X.argInProof_4 i a b 1 D x.1.2 ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d) := by
-  have r := (isCMConditionSubmodule_2 X (q := p ^ i) h).box (AtTopCondition.reflImpl fun _ _ => X.ζ (natDegreeNeEval_2 1 c d))
+    (fun D x => X.a (submoduleInProof_42 a (basisVec b)) • X.argInProof_4 i a b (-1) D x.1.1 ⊞₂ X.ζ (supScaledBasisSpans (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (supScaledBasisSpans 1 c d))
+    fun D x => X.argInProof_4 i a b 1 D x.1.2 ⊞₂ X.ζ (supScaledBasisSpans (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (supScaledBasisSpans 1 c d) := by
+  have r := (isCMConditionSubmodule_2 X (q := p ^ i) h).box (AtTopCondition.reflImpl fun _ _ => X.ζ (supScaledBasisSpans 1 c d))
   conv at r => enter [2, D, x]; rw [← submoduleIdentity_117 X h, ← subgroupInProof_17.boxIdentity]
   simp only [aevalIffIdentity_9 X h hi, subgroupInProof_17.boxIdentity, submoduleIdentity_117 X h] at r
   have l := (aevalIffGt_2 X (i := i) h isUnit_one.neg fun x : IsCMCondition p => x.1.1).smul
@@ -119,8 +119,8 @@ theorem isCMConditionSubmodule (h : SubIffFamCondition a b c d) (hi : i ≤ m) :
   exact ((l.symm.box (.reflImpl _)).box (.reflImpl _)).trans
     (r.trans (((aevalIffGt_2 X h isUnit_one _).box (.reflImpl _)).box (.reflImpl _)))
 
-def SubringSubfieldCondition_2 (a c d : ℕ) (x : Ω.F) : Prop := ∃ (A B : subringInProof_5 p m) (n : MatrixZModCondition Ω) (D : ℕ) (t : (PrimeFieldClosure p)ˣ),
-  (A.FG ∧ A ≤ hyp 1 c ⊓ hyp 1 d) ∧ (B.FG ∧ B ≤ hyp 1 c ⊓ hyp 1 d) ∧ n.up = X.ζ A ∧ n.totalDegreeIffEval = X.ζ (hyp 1 a) ∧
+def SubringSubfieldCondition_2 (a c d : ℕ) (x : Ω.F) : Prop := ∃ (A B : subringInProof_5 p m) (n : OppositeFiltrationPair Ω) (D : ℕ) (t : (PrimeFieldClosure p)ˣ),
+  (A.FG ∧ A ≤ hyp 1 c ⊓ hyp 1 d) ∧ (B.FG ∧ B ≤ hyp 1 c ⊓ hyp 1 d) ∧ n.up = X.ζ A ∧ n.down = X.ζ (hyp 1 a) ∧
     x = subgroupSub (n.tor p D t)⁻¹ • X.ζ B
 
 theorem leInfInProof (h : SubIffFamCondition a b c d) (t : (PrimeFieldClosure p)ˣ) : SubringSubfieldCondition_2 X a c d (X.argInProof_4 i a b s D t) :=
@@ -144,10 +144,10 @@ variable {X} {x : Ω.F}
 theorem subringInProof_263 : AtTopCondition_4 (hyp 1 c ⊓ hyp 1 d : subringInProof_5 p m) := (filterUpwardsEventuallyNeAtTop _ _).degreeOfLeN (filterUpwardsEventuallyNeAtTop _ _)
 
 theorem SubringSubfieldCondition_2.comapBound (h : SubIffFamCondition a b c d) (hx : SubringSubfieldCondition_2 X a c d x) :
-    (X.oneLtLog aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd)).DifferentiableOnIccCondition x := by
+    (X.oneLtLog aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd)).PairingsCancelOnSteps x := by
   obtain ⟨A, B, n, D, t, hA, hB, up, totalDegreeIffEval, rfl⟩ := hx
   have le := fun {N} => X.bGt.toSubfieldSubringMassModulesData.comapBoundHA (N := N) aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd)
-  refine MatrixZModCondition.CommuteIsHomogeneousCondition.comapBound (MatrixZModCondition.CommuteIsHomogeneousCondition.fderivIdentity (MatrixZModCondition.topStabIff ?_ ?_ _)) (le (.inl hB.1) (.inr hB.2))
+  refine OppositeFiltrationPair.CommuteIsHomogeneousCondition.comapBound (OppositeFiltrationPair.CommuteIsHomogeneousCondition.fderivIdentity (OppositeFiltrationPair.topStabIff ?_ ?_ _)) (le (.inl hB.1) (.inr hB.2))
   · exact up ▸ le (.inl hA.1) (.inr hA.2)
   · exact totalDegreeIffEval ▸ X.bGt.toSubfieldSubringMassModulesData.comapBoundHA_2 aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd) (.inr (filterUpwardsEventuallyNeAtTop _ _))
       (.inl (supLeSubmoduleSubfieldLe h.ac h.ad))
@@ -166,13 +166,13 @@ theorem SubringSubfieldCondition_2.over (h : SubIffFamCondition a b c d) (hx : S
 
 theorem subringBGt (h : SubIffFamCondition a b c d) (hi : i ≤ m) {x y : ℕ → ι → Ω.F} (hx : ∀ D l, SubringSubfieldCondition_2 X a c d (x D l))
     (hy : ∀ D l, SubringSubfieldCondition_2 X a c d (y D l))
-    (r : AtTopCondition p (fun D l => x D l ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d))
-      fun D l => y D l ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d)) : AtTopCondition p x y := by
+    (r : AtTopCondition p (fun D l => x D l ⊞₂ X.ζ (supScaledBasisSpans (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (supScaledBasisSpans 1 c d))
+      fun D l => y D l ⊞₂ X.ζ (supScaledBasisSpans (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (supScaledBasisSpans 1 c d)) : AtTopCondition p x y := by
   let n := X.oneLtLog aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd)
-  have z : n.DifferentiableOnIccCondition (X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d)) :=
+  have z : n.PairingsCancelOnSteps (X.ζ (supScaledBasisSpans (p ^ (m + 1 - i)) c d)) :=
     X.bGt.toSubfieldSubringMassModulesData.comapBoundHA aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd) (.inl aevalIdentitySup_2) (.inl oneSmulSupLeSupLe)
-  obtain ⟨e, he⟩ := AtTopCondition.equivEqZero n.topInProof (fun D l => n.topInProof.stepInProof ((hx D l).comapBound h) z)
-    (fun D l => n.topInProof.stepInProof ((hy D l).comapBound h) z) r
+  obtain ⟨e, he⟩ := AtTopCondition.equivEqZero n.isOpposite (fun D l => n.isOpposite.stepInProof ((hx D l).comapBound h) z)
+    (fun D l => n.isOpposite.stepInProof ((hy D l).comapBound h) z) r
   refine ⟨e, he.mono fun D hD l => ?_⟩
   refine SubfieldActSubgroupZModModulesData.inductionOnEmpty 1 {c, d} (j := fun _ => i) (fun _ _ => hi.trans m.le_succ) ((hx D l).over h) ((hy D l).over h) ?_
   exact zModEqFinrankIdentity (p := p) (m := m) c d i ▸ hD l

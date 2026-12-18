@@ -19,7 +19,7 @@ theorem jLeFinrank (hP : IdealBirationalCondition) (hG : CharZeroIntermediateFie
   obtain ⟨l, hl⟩ := hP L ι Z h0
   exact ⟨_, hZImpl l hl⟩
 
-theorem Indep.le (k : SchemeBranchSmoothCurveIntegralData) (hA : ArithmeticInterCondition_3) (hN : NumberFieldAbelianVarietyCondition) (hM : QuantitativeImpl) (ht : ElimInrCondition L t) (hs : ElimCondition_2 Φ s)
+theorem Indep.le (k : SchemeBranchSmoothCurveIntegralData) (hA : ArithmeticInterCondition_3) (hN : NumberFieldAbelianVarietyCondition) (hM : DivisorHeightBound) (ht : ElimInrCondition L t) (hs : ElimCondition_2 Φ s)
     (hs' : ElimCondition_2 Φ s') {σ φ : F} (hσ : ValuationCondition L t Φ s σ) (h0 : φ ≠ 0) (hφ : φ ∈ pImpl Ω (aMemB Ω s'))
     (hd : ∀ x, evalGt Ω s' φ x = 0 ∨ evalGt Ω s σ x = 0) : ackBound L t s s' φ ≤ ackBound L t s' s σ := by
   choose c c1 c2 c3Impl using fun b => (((hA L Ω F t ht κ s' hs'.1 b).2 1).2 φ (by simpa using hφ)).1 h0

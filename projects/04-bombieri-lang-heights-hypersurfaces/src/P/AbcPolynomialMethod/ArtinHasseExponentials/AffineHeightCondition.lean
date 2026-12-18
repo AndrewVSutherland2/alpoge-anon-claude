@@ -1,6 +1,6 @@
 module
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
-public import P.AbcPolynomialMethod.ArtinHasseExponentials.ComapSubmodule
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
+public import P.AbcPolynomialMethod.ArtinHasseExponentials.Comap
 
 @[expose] public section
 
@@ -22,7 +22,7 @@ omit [Fact p.Prime] [Fintype ι] [DecidableEq ι] in
 theorem addIdentity_292 (ω : ι → ℝ) (s s' : ProjectiveVarietiesCondition dep) : finsuppWeight p ω (s + s') = finsuppWeight p ω s + finsuppWeight p ω s' := map_add _ _ _
 
 omit [Fact p.Prime] [Fintype ι] [DecidableEq ι] in
-theorem affineHeightIdentity_9 (s s' : ProjectiveVarietiesCondition dep) : affineHeightImpl p (s + s') = affineHeightImpl p s + affineHeightImpl p s' := map_add _ _ _
+theorem affineHeightIdentity_9 (s s' : ProjectiveVarietiesCondition dep) : coordIndexWeight p (s + s') = coordIndexWeight p s + coordIndexWeight p s' := map_add _ _ _
 
 omit [Fact p.Prime] [Fintype ι] [DecidableEq ι] in
 theorem finsuppEqPow_5 (ω : ι → ℝ) (β : elimInr dep) (e : ℕ) :
@@ -97,10 +97,10 @@ theorem depConditionSingle (β : elimInr dep) {k : ℕ} (hk : k ≤ β.1.2) :
     simp
 
 variable (p) in
-def subInProof_13 (a s : ProjectiveVarietiesCondition dep) : Prop := (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ affineHeightImpl p a ≤ affineHeightImpl p s
+def subInProof_13 (a s : ProjectiveVarietiesCondition dep) : Prop := (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ coordIndexWeight p a ≤ coordIndexWeight p s
 
 variable (p) in
-def AffineHeightCondition (a s : ProjectiveVarietiesCondition dep) : Prop := (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ affineHeightImpl p a < affineHeightImpl p s
+def AffineHeightCondition (a s : ProjectiveVarietiesCondition dep) : Prop := (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ coordIndexWeight p a < coordIndexWeight p s
 
 omit [Fact p.Prime] [Fintype ι] in
 theorem depInProof_63 : AddCommMonoidData (subInProof_13 p (dep := dep)) where
@@ -147,13 +147,13 @@ theorem DepConditionDegreeCondition.finsuppSingle_18 {β : elimInr dep} {s : Pro
     rw [hs, finsuppEqPow_5, depEq, ite_eq_left rfl, mul_eq_right₀ (by positivity), Nat.cast_eq_one] at hβ
     omega
   refine ⟨hdegImpl, ?_⟩
-  have e : affineHeightImpl p (Finsupp.single β 1) = β.1.2 * finsuppWeight p (valuationLtOne_2 {β.1.1}) s := by
-    rw [hβ, affineHeightImpl, Finsupp.weight_single, one_smul, mul_one_div]
+  have e : coordIndexWeight p (Finsupp.single β 1) = β.1.2 * finsuppWeight p (valuationLtOne_2 {β.1.1}) s := by
+    rw [hβ, coordIndexWeight, Finsupp.weight_single, one_smul, mul_one_div]
   have key : ∀ γ : elimInr dep, s γ ≠ 0 → (β.1.2 : ℝ) * (s γ * (valuationLtOne_2 {β.1.1} γ.1.1 / (p : ℝ) ^ γ.1.2)) =
       s γ * (β.1.2 / (p : ℝ) ^ γ.1.2) := fun γ hγ => by
     rw [depEq, ite_eq_left (hEquivFinIff γ hγ).1]
     ring
-  rw [e, finsuppWeight, affineHeightImpl, expBoundEqIci, expBoundEqIci, Finset.mul_sum]
+  rw [e, finsuppWeight, coordIndexWeight, expBoundEqIci, expBoundEqIci, Finset.mul_sum]
   refine Finset.sum_lt_sum (fun γ _ => ?_) ⟨γ, Finset.mem_univ _, ?_⟩
   · by_cases h0 : s γ = 0
     · simp [h0]

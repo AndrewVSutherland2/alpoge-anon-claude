@@ -47,7 +47,7 @@ private lemma powBoundInProof_6 (hG : MonotoneCondition a G) {i j b b' : ℕ} (h
     G^[i] b ≤ G^[j] b' :=
   (hG.1.iterate i hb).trans (Function.monotone_iterate_of_id_le hG.idLeG hij b')
 
-private lemma derivIdealSheafIterate_pow_le (hG : MonotoneCondition a G) {i b x e : ℕ} (hx : x ≤ G^[i] b + a + 2)
+private lemma pow_le_iterate_succ (hG : MonotoneCondition a G) {i b x e : ℕ} (hx : x ≤ G^[i] b + a + 2)
     (he : e ≤ (a + 10) ^ 2) : x ^ e ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   calc x ^ e ≤ (a + G^[i] b + 2) ^ e := Nat.pow_le_pow_left (by omega) e
@@ -62,7 +62,7 @@ private lemma mulLeMax (hG : MonotoneCondition a G) {i b x y : ℕ} (hx : x ≤ 
   calc 1000 * (x + y + x * y + 1) ≤ (G^[i] b + 2) ^ 10 * (G^[i] b + 2) ^ 2 :=
         Nat.mul_le_mul h2 h1
     _ = (G^[i] b + 2) ^ 12 := by ring
-    _ ≤ G^[i + 1] b := hG.derivIdealSheafIterate_pow_le (by omega)
+    _ ≤ G^[i + 1] b := hG.pow_le_iterate_succ (by omega)
         ((by norm_num : 12 ≤ 10 ^ 2).trans (Nat.pow_le_pow_left (by omega) 2))
 
 private lemma iterateMonotoneIterateOfIdLe (hG : MonotoneCondition a G) {i : ℕ} {G' : ℕ → ℕ}
@@ -79,7 +79,7 @@ theorem monotoneLeRfl : MonotoneConditionCondition := fun a =>
     fun i b => (by omega : (arithmeticInProof a)^[i] b ≤ a + 2 + (arithmeticInProof a)^[i] b).trans
       (powBoundInProof_373 a b i),
     fun _ hG => ⟨fun _ _ _ _ hij hb => hG.powBoundInProof_6 hij hb,
-      fun _ _ _ _ hx he => hG.derivIdealSheafIterate_pow_le hx he,
+      fun _ _ _ _ hx he => hG.pow_le_iterate_succ hx he,
       fun _ _ _ _ hx hy => ⟨hG.mulLeMax hx hy, by
         rw [Function.iterate_succ_apply']
         exact hG.1 hx⟩,

@@ -1,5 +1,5 @@
 import P.InvariantKernelsAndNorms.FundamentalDomains.IsFundamentalDomainSetAverageEq
-import P.InvariantKernelsAndNorms.FundamentalDomains.ProveClosedDistanceConstraints
+import P.InvariantKernelsAndNorms.FundamentalDomains.ExistsRepExtensionOfDenseRange
 
 set_option autoImplicit false
 noncomputable section

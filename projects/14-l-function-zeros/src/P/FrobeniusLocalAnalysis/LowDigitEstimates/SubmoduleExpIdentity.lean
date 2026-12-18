@@ -53,7 +53,7 @@ theorem submoduleIndepZMod (E : LocalResolutionData L) {μ : Type} [Fintype μ] 
 
 theorem finrankBoundEqZMod (E : LocalResolutionData L) (r : ℕ) {q : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (o : MixedSampleSpace) (j : E.w.D) :
     E.finrankBound r X o j = (((X o j).val : ℕ) : ZMod (E.P ^ r)) := by
-  simp only [LocalResolutionData.finrankBound, expIdentity_2, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5]
+  simp only [LocalResolutionData.finrankBound, expIdentity_2, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5]
   rw [ZeroFreeHalfPlane.Field.lieLeNorm, Module.Basis.repr_sum_self, Int.cast_natCast]
 
 theorem finrankBoundIdentity_32 (E : LocalResolutionData L) {μ : Type} {q : Option μ → ℕ} [∀ i, NeZero (q i)]

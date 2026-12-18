@@ -21,7 +21,7 @@ theorem traceIdentity_42 (A : matrixSymplecticGroup g ℤ) : (derivationInProof 
 theorem traceIdentity_97 (N : ℕ) (A : matrixSymplecticGroup g ℤ) : (fractionRingAlgebraMap N A).trace = (A.trace : ℤ) := by simp [fractionRingAlgebraMap, Matrix.trace]
 theorem finsuppAntidiagIffDegree_2 {τ : Pt g} {Y : matrixSymplecticGroup g ℝ} : Y ∈ normLeSingle τ ↔ ofRealIdentity τ * Y + Y * ofRealIdentity τ = 0 := Iff.rfl
 
-theorem toRIdentity_21 (l1 : coefficientNormImpl) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) {𝔥 𝔩 : Lie g} {τ : Pt g}
+theorem toRIdentity_21 (l1 : ComplexStructureFacts) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) {𝔥 𝔩 : Lie g} {τ : Pt g}
     (a : SubDepLieCondition 𝔥 τ) (hl : PlaceSubmoduleCondition 𝔩 τ) {C : matrixSymplecticGroup g ℚ} (hC : C ∈ 𝔥) (o : ∀ Y ∈ 𝔩, (C * Y).trace = 0) :
     ofRealIdentity τ * toR C = toR C * ofRealIdentity τ := by
   have NumberFieldIsCMCondition := ((l1 g).1 τ a.1.1).1
@@ -64,7 +64,7 @@ theorem coreCondition_42 {D N : ℕ} (h : 0 < D) {A B : matrixSymplecticGroup g 
   rw [← smul_sub, Matrix.smul_apply, smul_eq_mul, Nat.cast_mul] at this
   exact Int.dvd_of_mul_dvd_mul_left (by positivity) this
 
-theorem inlInrSrc (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (c0 : addSubgroupToAffine) (g2 : idealMvPowerSeries_3) (continuousLinearMapInProof : MvPolynomialIdealCondition)
+theorem inlInrSrc (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (c0 : addSubgroupToAffine) (g2 : idealMvPowerSeries_3) (continuousLinearMapInProof : MvPolynomialIdealCondition)
     (impLieMem : MinpolyIdentitySubDepCondition) {σ : ℂ ≃+* ℂ} {τ : Pt g} {u : ℕ → matrixSymplecticGroup g ℤ} (mk : SrcTgtCoreConditionToRData σ τ τ u)
     (h4 : CoreCondition 4 (u 4) 1 ∨ CoreCondition 4 (u 4) (-1)) {𝔥 : Lie g} (a : SubDepLieCondition 𝔥 τ) : SupportMonomialCondition u 𝔥 𝔥 := by
   intro N inlInr_2 A hA
@@ -153,7 +153,7 @@ theorem coreCondition_49 {u u' : ℕ → matrixSymplecticGroup g ℤ} (zModIdent
   exact coreCondition_3 (matrixIffMulAssoc co (coreCondition_2 _ _)) (coreCondition_3 (coreCondition d subalgebraMatrixOfReal)
     (matrixIffMulAssoc (coreCondition_3 matrixInProof_81 (coreCondition_43 v' cBImpl)) (coreCondition_4 co)))
 
-theorem xMemT (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (c0 : addSubgroupToAffine) (g2 : idealMvPowerSeries_3) (continuousLinearMapInProof : MvPolynomialIdealCondition)
+theorem xMemT (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (c0 : addSubgroupToAffine) (g2 : idealMvPowerSeries_3) (continuousLinearMapInProof : MvPolynomialIdealCondition)
     (impLieMem : MinpolyIdentitySubDepCondition) {σ : ℂ ≃+* ℂ} {τ : Pt g} {u : ℕ → matrixSymplecticGroup g ℤ} (mk : SrcTgtCoreConditionToRData σ τ τ u)
     (h4 : CoreCondition 4 (u 4) 1 ∨ CoreCondition 4 (u 4) (-1)) {𝔥 : Lie g} (a : SubDepLieCondition 𝔥 τ) {D : ℕ} {v : DerivationConstLinOrdCases g ℤ} (p : AddSubmonoidFormIsHomogeneousData 𝔥 D v)
     {N : ℕ} (inlInr_2 : 0 < N) {A B : matrixSymplecticGroup g ℤ} (h : CoreCondition N (u N * A) (B * u N)) :

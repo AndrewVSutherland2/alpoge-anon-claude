@@ -6,7 +6,7 @@ import P.PureShimuraVarieties.RootsAndWeights.StarExpSeriesHasSumExp
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.OperatorTraceMulCommTheory
-open Matrix Polynomial SubmoduleSystem InvariantKernel.A Topology
+open Matrix Polynomial TraceFormEmbeddings InvariantKernel.A Topology
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 Pair)
 open NormedSpace (exp)
 variable {D : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z A B : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
@@ -61,10 +61,10 @@ theorem mulEqSubring (hy : y ∈ D.X) (fderivEqAdd : ∀ v ∈ D.pp y, (∀ i, a
     obtain ⟨φ, pairIdentity, f⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 n)
     have d := L.detNeZero (R := ℝ) (L.yMemPts hy)
     obtain ⟨v, hvImpl⟩ := mulVec_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 d.isUnit) fun i => φ (Pi.single i 1)
-    have stepSub : ∀ x, φ x = x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v := fun x => by
+    have stepSub : ∀ x, φ x = x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v := fun x => by
       conv_lhs => rw [pi_eq_sum_univ' x]
       simp [hvImpl, dotProduct]
-    have k : ∀ M : FlipCondition D.n ℝ, (∀ x, (M *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v = x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ M *ᵥ v) → (∀ x, φ ((1 + M) *ᵥ x) = 0) →
+    have k : ∀ M : FlipCondition D.n ℝ, (∀ x, (M *ᵥ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ v = x ⬝ᵥ killingMatrix D.L ℝ *ᵥ M *ᵥ v) → (∀ x, φ ((1 + M) *ᵥ x) = 0) →
         M *ᵥ v = -v := fun M s h => eq_neg_of_add_eq_zero_right (eq_zero_of_mulVec_eq_zero d (dotProduct_eq_zero _ fun x => by
       rw [dotProduct_comm, mulVec_add, dotProduct_add, ← s, ← add_dotProduct, ← stepSub, ← h x, add_mulVec, one_mulVec]))
     simp only [sup_le_iff] at f

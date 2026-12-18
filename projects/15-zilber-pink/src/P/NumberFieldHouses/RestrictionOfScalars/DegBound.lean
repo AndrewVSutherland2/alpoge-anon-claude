@@ -58,7 +58,7 @@ theorem degBoundInProof_9 (d : ArakelovDegree A) (he : ReprExpCondition e) (g : 
     ring
   have hc0 : 0 ≤ c := (StableProdCongrApplyTheory.valueNonneg_84 _).trans (hc (Classical.arbitrary ι) (Classical.arbitrary ι))
   have hLogNonneg : 0 ≤ Real.log (maxEntryNatAbs (matrixInProof_198 e g)) := Real.log_natCast_nonneg _
-  have differentiableOnEqExp := logBound_319 e he g c hc
+  have argumentInProof_397 := logBound_319 e he g c hc
   have hmgImpl := StableProdCongrApplyTheory.cardBound_11 (matrixInProof_198 e g)
   simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin, Nat.cast_mul, Nat.cast_add] at hmgImpl
   have hm : 0 ≤ m := Nat.cast_nonneg _
@@ -73,7 +73,7 @@ theorem degBoundInProof_9 (d : ArakelovDegree A) (he : ReprExpCondition e) (g : 
     nlinarith [sq_nonneg (Real.log D)]
   have hs0 : 0 ≤ s := by positivity
   have hprodImpl : FiniteMassSubmoduleSystem.rank Y * Real.log (maxEntryNatAbs (matrixInProof_198 e g)) ≤ m * (D + D) * (c + 8 * s) :=
-    mul_le_mul hlg differentiableOnEqExp hLogNonneg (by positivity)
+    mul_le_mul hlg argumentInProof_397 hLogNonneg (by positivity)
   have hMLeD : 0 ≤ m * (D + D) := by positivity
   have hAddEqAddMul_2 : logRowSupportCost (matrixInProof_198 e g) ≤ m * (D + D) * (Real.log (1 + m) + s) :=
     hmgImpl.trans (mul_le_mul_of_nonneg_left (hsplit.trans (by linarith)) hMLeD)

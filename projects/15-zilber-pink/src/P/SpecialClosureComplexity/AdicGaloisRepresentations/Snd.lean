@@ -5,14 +5,14 @@ import P.SpecialClosureComplexity.AdicGaloisRepresentations.FiniteSpectrumCommut
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B1Impl
 open Algebra (adjoin)
 open W (submoduleSubgroup_2 constantCoeffEqAdd G)
 open SpecialClosureComplexity.R (integralBoundLeLinearMap qParamIff integralBoundMembership)
 
 section
-variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {S H Z : subringInProof_5 n ℂ} {a b z : MatrixMvPolynomialCondition n ℂ}
+variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {S H Z : subringInProof_5 n ℂ} {a b z : MatrixMvPolynomialCondition n ℂ}
 include hJImpl
 theorem snd (s : submoduleSubgroup_2 L S) : ∀ x ∈ S, (∀ y ∈ S, subalgebraInProof_15 L x y = 0) → x = 0 := fun x m h =>
   have := s.isKillingDistinct
@@ -46,31 +46,31 @@ theorem adjoinEqA (c : ∀ x ∈ Z, ad L ℂ a *ᵥ x = 0 ∧ ∀ y ∈ Z, ad L 
       (∀ x ∈ Z, ad L ℂ x *ᵥ w' = ω' x • w') → (∀ x ∈ Z ⊓ H, ω x = ω' x) → ω z = ω' z) : ad L ℂ z ∈ adjoin ℂ {ad L ℂ a} := by
   have t : ∀ (μ ν : ℂ) v, v ≠ 0 → ad L ℂ a *ᵥ v = μ • v → ad L ℂ z *ᵥ v = ν • v → ∃ w, ∃ ω : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] ℂ, w ≠ 0 ∧
       ad L ℂ a *ᵥ w = μ • w ∧ ω z = ν ∧ ∀ x ∈ Z, ad L ℂ x *ᵥ w = ω x • w := fun μ ν v o p q => by
-    obtain ⟨w, ⟨w1Impl, w2Impl⟩, finsuppStrictBound, submoduleExpSym⟩ := evalGt_6 (𝒜 := ad L ℂ '' Z) (by rintro _ ⟨x, r, rfl⟩ _ ⟨y, s, rfl⟩; exact commuteInProof_25 ((c x r).2 y s))
+    obtain ⟨w, ⟨w1Impl, w2Impl⟩, argumentInProof_399, submoduleExpSym⟩ := evalGt_6 (𝒜 := ad L ℂ '' Z) (by rintro _ ⟨x, r, rfl⟩ _ ⟨y, s, rfl⟩; exact commuteInProof_25 ((c x r).2 y s))
       ((ad L ℂ a).mulVecLin.eqLocus (LinearMap.lsmul ℂ _ μ) ⊓ (ad L ℂ z).mulVecLin.eqLocus (LinearMap.lsmul ℂ _ ν))
       ((Submodule.ne_bot_iff _).2 ⟨v, ⟨p, q⟩, o⟩) (by
         rintro _ ⟨x, r, rfl⟩ y ⟨s, s'⟩
         exact ⟨(comapValuation (commuteInProof_25 (c x r).1) y).trans ((congrArg _ s).trans (mulVec_smul ..)),
           (comapValuation (commuteInProof_25 ((c z m).2 x r)) y).trans ((congrArg _ s').trans (mulVec_smul ..))⟩)
-    obtain ⟨i, submoduleInProof_20⟩ := Function.ne_iff.1 finsuppStrictBound
+    obtain ⟨i, submoduleInProof_20⟩ := Function.ne_iff.1 argumentInProof_399
     have e : ∀ x (μ : ℂ), ad L ℂ x *ᵥ w = μ • w → ((w i)⁻¹ • LinearMap.proj i ∘ₗ (evalFinrankIdentity L).flip w) x = μ := fun x μ r =>
       (congrArg ((w i)⁻¹ * · i) r).trans ((congrArg ((w i)⁻¹ * ·) (mul_comm μ (w i))).trans (inv_mul_cancel_left₀ submoduleInProof_20 μ))
-    exact ⟨w, _, finsuppStrictBound, w1Impl, e z ν w2Impl, fun x r => (submoduleExpSym _ ⟨x, r, rfl⟩).elim fun μ s => (e x μ s).symm ▸ s⟩
+    exact ⟨w, _, argumentInProof_399, w1Impl, e z ν w2Impl, fun x r => (submoduleExpSym _ ⟨x, r, rfl⟩).elim fun μ s => (e x μ s).symm ▸ s⟩
   have : ∀ μ : ℂ, ∃ ν' : ℂ, ∀ (ν : ℂ) v, v ≠ 0 → ad L ℂ a *ᵥ v = μ • v → ad L ℂ z *ᵥ v = ν • v → ν = ν' := fun μ => by
     by_cases k : ∃ (ν : ℂ) (v : _), v ≠ 0 ∧ ad L ℂ a *ᵥ v = μ • v ∧ ad L ℂ z *ᵥ v = ν • v
     swap
     · exact ⟨0, fun ν v o p q => (k ⟨ν, v, o, p, q⟩).elim⟩
     obtain ⟨ν', v', o', p', q'⟩ := k
     refine ⟨ν', fun ν v o p q => ?_⟩
-    obtain ⟨w, ω, finsuppStrictBound, w1Impl, rfl, w2Impl⟩ := t μ ν v o p q
+    obtain ⟨w, ω, argumentInProof_399, w1Impl, rfl, w2Impl⟩ := t μ ν v o p q
     obtain ⟨w', ω', hNormIdentity_3, hSuccIdentity, rfl, hConstMulIdentity⟩ := t μ ν' v' o' p' q'
-    refine h w w' ω ω' finsuppStrictBound hNormIdentity_3 w2Impl hConstMulIdentity fun x r => ?_
+    refine h w w' ω ω' argumentInProof_399 hNormIdentity_3 w2Impl hConstMulIdentity fun x r => ?_
     obtain ⟨s, ⟨-, s1⟩, s2⟩ := sMemEval hJImpl (I := ⊤) (fun _ _ _ => trivial) d le_top measureInProof_2 valuationBound r.2 (c x r.1).1
     obtain ⟨ψ, f⟩ := existsCast (show ad L ℂ s ∈ adjoin ℂ {ad L ℂ a} from s1)
     have e : ∀ w (ν : ℂ), w ≠ 0 → ad L ℂ a *ᵥ w = μ • w → ad L ℂ x *ᵥ w = ν • w → ν = ψ μ := fun w ν o p q => by
       have : ad L ℂ (x - s) *ᵥ w = (ν - ψ μ) • w := by rw [subIdentity, sub_mulVec, q, f μ w p, sub_smul]
       exact sub_eq_zero.1 ((smul_eq_zero.1 (this.symm.trans (valueEqZero_348 s2 this))).resolve_right o)
-    exact (e w _ finsuppStrictBound w1Impl (w2Impl x r.1)).trans (e w' _ hNormIdentity_3 hSuccIdentity (hConstMulIdentity x r.1)).symm
+    exact (e w _ argumentInProof_399 w1Impl (w2Impl x r.1)).trans (e w' _ hNormIdentity_3 hSuccIdentity (hConstMulIdentity x r.1)).symm
   choose ψ f using this
   obtain ⟨M, p, q⟩ := existsAdjoinCast (ad L ℂ a) ψ
   rwa [sub_eq_zero.1 (mEqZero (M := ad L ℂ z - M) d totalDegreeEqElim (commuteInProof_25 (c z m).1).symm fun μ ν v r s => ?_)]
@@ -101,4 +101,4 @@ theorem xMemIntegralBound_3 {D : Dt} {y} {V 𝔰 : subringInProof_5 D.n ℂ} {a 
       (Submodule.mem_sup_left u1)⟩))⟩]) b p.1
   simpa [add_neg_eq_zero] using this
 
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+end PureShimura.MatrixLieAlgebras.subringInProof_7

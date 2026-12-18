@@ -28,8 +28,8 @@ variable (k) in
 def DominatesDerivationCondition (E : ℕ) : Prop := 0 < P.m ∧ (∀ i, ∃ l, P.w i l ≠ 0) ∧ (∀ l, DominatesImpl k (P.w 2) (P.w 3 l)) ∧
   ∀ (n : ℕ) (ξ : Fin n → K), ∃ T : Finset K, ∀ (D : Fin n → Derivation k K K) (R : Subalgebra k K) (U : SpaceMvPolynomialIsCoveringMapOnData (MvPolynomialAevalCondition R) n),
     DerivationDimKerIsClopenFormallyData U ξ D → IsTranscendenceBasis k ξ → (∀ a ∈ T, a ∈ R) → (∀ i l, P.w i l ∈ R ∧ (P.w i l)⁻¹ ∈ R) →
-      (∃ A : TowerConstantsImpl (MvPolynomialAevalCondition R), A.PlaceIsOfFinOrderCondition U P.ψ ∧ A.LogConditionCondition_2 U P.θ) ∧ U.CoeffFrameCondition P.θ ∧
-        ∀ ε > (0 : ℝ), U.EffectiveFormImpl ((E : ℝ) • P.ψ - P.vEqAlgebraicIndependent 4 + ε • U.α)
+      (∃ A : CoveringTower (MvPolynomialAevalCondition R), A.PlaceIsOfFinOrderCondition U P.ψ ∧ A.LogConditionCondition_2 U P.θ) ∧ U.CoeffFrameCondition P.θ ∧
+        ∀ ε > (0 : ℝ), U.IsEffective ((E : ℝ) • P.ψ - P.vEqAlgebraicIndependent 4 + ε • U.α)
 
 end FilterCondition_2
 

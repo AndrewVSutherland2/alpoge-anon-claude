@@ -4,7 +4,7 @@ import P.SiegelSubdomainBounds.SubdomainZeroEstimates.DifferentiableOnVanishingI
 
 set_option autoImplicit false
 noncomputable section
-namespace SubdomainZilberPink.artinLSeries
+namespace SubdomainZilberPink.CliffordEmbedding
 open Matrix Complex SiegelModularVarieties
 open SubdomainZilberPink.ColIdentityBallData (singleIdentity_8 coneImpl valuationStrictBound RelEvalCondition OfRealSingleIdentityCondition ArithmeticActionOrderOfCondition ZilberPinkHolds)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -88,4 +88,4 @@ def ValuationSubringMvPolynomial_6 : Prop := ∀ (A B : Type) (X : Set A) (Y : S
   (∀ W, S W ↔ ∃ W', T W' ∧ W = X ∩ φ ⁻¹' W') → (∀ p ∈ X, ∀ q, R p q ↔ q ∈ X ∧ R' (φ p) (φ q)) →
   ZilberPinkHolds Y 𝓖 T R' n → ZilberPinkHolds X 𝓕 S R n
 
-end SubdomainZilberPink.artinLSeries
+end SubdomainZilberPink.CliffordEmbedding

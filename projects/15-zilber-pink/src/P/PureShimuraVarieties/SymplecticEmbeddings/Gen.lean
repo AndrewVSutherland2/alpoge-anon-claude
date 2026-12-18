@@ -2,13 +2,13 @@ import P.IntegralShimuraModels.AutomorphicGradedModel.MkIffTransposeSingle
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+namespace PureShimura.MatrixLieAlgebras.subgroupInProof_3
 open Matrix Complex PureShimura.L PureShimura.SymplecticEmbeddings W Ab PadicInt IntermediateField
 open PadicPlaces.M hiding algebraMapIdentity_2 mapMatrixIdentity
 open PadicPlaces (valuationSubringArithmeticAction intermediateFieldMatrix evalEqFderivGt)
 open E (snocLast)
 
-theorem gen (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (base : SiegelModularVarieties.SubringBaseCondition) (a1 : SiegelModularVarieties.FromBlocksUCondition) (dbImpl : SiegelModularVarieties.MumfordTateBounds.StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (addBound_3 : F.LieSubmoduleCondition)
+theorem gen (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (base : SiegelModularVarieties.SubringBaseCondition) (a1 : SiegelModularVarieties.FromBlocksUCondition) (dbImpl : SiegelModularVarieties.MumfordTateBounds.StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (addBound_3 : F.LieSubmoduleCondition)
     (dimInProof_2 : F.LieValuationPrimesCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (hk : AdelicGaloisAction.YPairCondition) (psImpl : AdelicGaloisAction.submoduleInProof_10) (sk : AdelicGaloisAction.SubringSpanBoundCondition) (fin : SpecialPointFrobenius.MvPolynomialEvalCondition_4) (S : EvenAevalIdentityValuationData) : SubgroupZModDerivationCondition S := by
   intro _ _ fx logLeNatAbs pl injectiveIdentity re sp _ s0 ht rk avImpl differentiableOnIdentity D y k l hl P i U 𝔢 d
   have pairIdentity : ∀ c : ℂ, (∀ σ : valuationSubringArithmeticAction, σ c = c) → ∃ q : ℚ, (q : ℂ) = c := fun c h => by
@@ -74,4 +74,4 @@ theorem gen (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelMo
   rw [map_smul, smul_smul] at this
   exact (B.toSubmodule.smul_mem_iff (mul_ne_zero (Nat.cast_ne_zero.2 st.1.1.ne') (Nat.cast_ne_zero.2 c.factorial_ne_zero))).1 this
 
-end PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+end PureShimura.MatrixLieAlgebras.subgroupInProof_3

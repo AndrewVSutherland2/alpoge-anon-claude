@@ -61,7 +61,7 @@ theorem integralIdentityLeLog_2 [DecidableEq ι] (hS : A.IsStepGenerated S) {g :
 theorem integralIdentityLeCard {X : A.M.Sub (ι ⊕ κ)} (hX : A.IsStepGenerated X) :
     d.integralMapDegreeDefect X (projLeftMatrix ι κ) ≤ Fintype.card (ι ⊕ κ) * Real.log 2 := by
   unfold ArakelovDegree.integralMapDegreeDefect
-  rw [matrixEqEvalDistinct, d.directSum _ _ (SubmoduleSystem.GeneratedBy.bot ι) (comapSubmoduleSub _ hX), degEqZero, zero_add]
+  rw [matrixEqEvalDistinct, d.directSum _ _ (SubmoduleSystem.GeneratedBy.bot ι) (comapSub _ hX), degEqZero, zero_add]
   linarith [d.cut X hX]
 
 theorem integralIdentityEqLog (hS : A.IsStepGenerated S) {q : ℤ} (hq : q ≠ 0) :
@@ -129,7 +129,7 @@ theorem degBoundInProof [DecidableEq ι] (hS : A.IsStepGenerated S) (hS' : A.IsS
   rw [hpu, globalImageDefect_eq_zero_of_leftInverse hsuImpl, globalImageDefect_eq_zero_of_leftInverse hsuImpl, add_zero, add_zero] at hUnfoldIdentity
   have himageInProof : firstProjection (rationalImage u (directSumSubspace S S')) = S ⊔ S' := by
     unfold firstProjection rationalImage directSumSubspace
-    rw [SubmoduleSystem.Sub.hIdentity, ← MatrixDegreeCalculus.castIdentity_3, hpu, MatrixDegreeCalculus.matrixIdentity_118, MatrixDegreeCalculus.oneIdentity_8, SubmoduleSystem.Sub.directSumSubmodulesIdentity,
+    rw [SubmoduleSystem.Sub.hIdentity, ← MatrixDegreeCalculus.castIdentity_3, hpu, MatrixDegreeCalculus.matrixIdentity_118, MatrixDegreeCalculus.oneIdentity_8, SubmoduleSystem.Sub.directSumIdentity,
       SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
   have hact : ∀ x, arithmeticAction A.M.W (intMatrixCast ℚ u) x = Sum.elim (fun i => x (.inl i) + x (.inr i))
       fun i => x (.inr i) := fun x => by
@@ -137,7 +137,7 @@ theorem degBoundInProof [DecidableEq ι] (hS : A.IsStepGenerated S) (hS' : A.IsS
     rcases j with i | i <;> simp [u, arithmeticActionEqSum, Fintype.sum_sum_type, Matrix.one_apply]
   have hflatImpl : flat (rationalImage u (directSumSubspace S S')) = S ⊓ S' := by
     refine SubmoduleSystem.Sub.aEqB fun y => ?_
-    simp only [flat, rationalImage, directSumSubspace, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumSubmodulesIffInl,
+    simp only [flat, rationalImage, directSumSubspace, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumIffInl,
       arithmeticActionCastRingHom, hact]
     constructor
     · rintro ⟨x, ⟨ha, hb⟩, e⟩

@@ -17,7 +17,7 @@ theorem evalIffLog : EvalIffLogCondition := by
     nlinarith
   have hd0Impl : (0 : ℝ) ≤ d * (Real.log p + 1) := by positivity
   have hLogEqLogNonneg_13 : (10 : ℝ) ^ 8 ≤ l := by linarith
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by linarith
+  have argumentInProof_405 : (0 : ℝ) < l := by linarith
   have hMr : ((M : ℝ)) ^ 4 ≤ p := by exact_mod_cast hM
   have hp0 : (0 : ℝ) < p := lt_of_le_of_lt (by positivity) hp
   have hI0 : 0 < I := by
@@ -83,7 +83,7 @@ theorem evalIffLog : EvalIffLogCondition := by
     have hd : (0 : ℝ) ≤ d := Nat.cast_nonneg d
     nlinarith
   have hLogLeL_2 : Real.log l ≤ l := by
-    have := Real.log_le_sub_one_of_pos hAlgebraMapNeZero
+    have := Real.log_le_sub_one_of_pos argumentInProof_405
     linarith
   have hLogBound_41 : Real.log Y ≤ 99 + Y / 100 := by
     have h1 := Real.log_le_sub_one_of_pos (show 0 < Y / 100 by positivity)

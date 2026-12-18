@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace SmoothHypersurfaces.Hodge
 open MvPolynomial
 
-theorem closedInProof_19 : ModelCondition → CommuteMvPolynomialCondition → AddSubmonoidEndCondition → ClosedImpl := by
+theorem closedInProof_19 : ModelCondition → CommuteMvPolynomialCondition → AddSubmonoidEndCondition → ClosedDetectsNontangent := by
   intro bGt mvPolynomialNeAeval xMembership_10 n S _ _ M d F ξ hd hF hξ oneLtValuation
   have L := bGt n S M
   have cp : ∀ i j, Commute ((2 : ℂ) • M.c (.inr i)) (M.p' j) := fun i j =>

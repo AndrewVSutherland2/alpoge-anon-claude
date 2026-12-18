@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.DivLeDivRightIndexNonemptyTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DivLeDivRightIndexNonemptyTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 theorem unfoldSqrtLeSqrtLe {τ τ' h h' : ℝ} (hτ : 0 ≤ τ) (hdiagInProof : τ ≤ τ') (hh : 0 ≤ h) (permInProof_12 : h ≤ h') :
@@ -68,4 +68,4 @@ theorem logBound_35 {Y M : ℕ} (hY : 1 ≤ Y) (hM : 1 ≤ M) :
     mul_le_mul_of_nonneg_left hY' (by positivity)
   nlinarith [h]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.DivLeDivRightIndexNonemptyTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DivLeDivRightIndexNonemptyTheory

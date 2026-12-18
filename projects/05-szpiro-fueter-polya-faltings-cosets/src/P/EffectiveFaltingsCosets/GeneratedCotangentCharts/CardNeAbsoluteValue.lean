@@ -20,7 +20,7 @@ open Arithmetic.V.EffectiveForm OptionEquivRightApplyOptionEquivTheory
 variable {r : ℕ} {B : Finset (Fin (r + 1))}
 
 open Classical in
-theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G) {g : ℕ} {k : Type}
+theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G) {g : ℕ} {k : Type}
     [Field k] [NumberField k] {θ : k} {ι : Type} [Fintype ι] {ρ : ι → MvPolynomial (Fin (r + 1)) k}
     {deg : ι → ℕ} (hρ : ∀ i, (ρ i).IsHomogeneous (deg i)) (ω : MvPolynomialHomogeneousIsData_2 ρ)
     (hdata : IntermediateFieldAdjoinCondition_2 g θ ρ ω) {qs : MvPolynomial (Option (Fin (r + 1))) ℤ} {e : ℕ}
@@ -44,12 +44,12 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
             N * Real.log (univImageEffectiveForm IsDomainHenselianLocalRingCondition.Z ω (aeval IsDomainHenselianLocalRingCondition.Z.ξ (specialise θ qs)) e φ v b) +
               Real.log ((if IsNonarchimedean v then 1 else (R : ℝ)) *
                 max 1 (⨆ c : S, v (algebraMap k F c))) := by
-  have hgm : g < IsDomainHenselianLocalRingCondition.m := (hG.valuationStrictBound_2 g).trans_le (hm₀.trans IsDomainHenselianLocalRingCondition.powBoundInProof_64)
+  have hgm : g < IsDomainHenselianLocalRingCondition.m := (hG.lt_apply g).trans_le (hm₀.trans IsDomainHenselianLocalRingCondition.powBoundInProof_64)
   have hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m := hdata.addLeG.trans hgm.le
   have hLe_66 : ω.g ≤ IsDomainHenselianLocalRingCondition.m := hdata.gBound.trans hgm.le
   have hθ := hdata.intermediateFieldEqTop
   have hc := hdata.arithmeticIdentity
-  have hg : g ≤ G IsDomainHenselianLocalRingCondition.m := hgm.le.trans (hG.valuationStrictBound_2 _).le
+  have hg : g ≤ G IsDomainHenselianLocalRingCondition.m := hgm.le.trans (hG.lt_apply _).le
   set t := aeval IsDomainHenselianLocalRingCondition.Z.ξ (specialise θ qs) with ht
   set W := effectiveForm_5 IsDomainHenselianLocalRingCondition.Z ω with hW
   set N := G^[6] IsDomainHenselianLocalRingCondition.m with hN
@@ -71,7 +71,7 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
     intro b f₀ I
     by_cases h0 : f₀.1 = 0
     · exact ⟨∅, fun h => absurd h0 h⟩
-    · have hAlgebraMapEqMulLeMul : G^[5] IsDomainHenselianLocalRingCondition.m ≤ G^[7] IsDomainHenselianLocalRingCondition.m := hG.powLeSize (by norm_num) le_rfl
+    · have hAlgebraMapEqMulLeMul : G^[5] IsDomainHenselianLocalRingCondition.m ≤ G^[7] IsDomainHenselianLocalRingCondition.m := hG.iterate_mono (by norm_num) le_rfl
       obtain ⟨S, hS⟩ := oneLeExpExp IsDomainHenselianLocalRingCondition.indepInProof_4 (G^[7] IsDomainHenselianLocalRingCondition.m) Unit _ IsDomainHenselianLocalRingCondition.mvPolynomialInProof_320 (IsDomainHenselianLocalRingCondition.aevalSpecialise ω b f₀.1)
         (quot b f₀.1 I) (famInProof_29 hAlgebraMapEqMulLeMul (IsDomainHenselianLocalRingCondition.indepFam hG hr))
         (famInProof_29 hAlgebraMapEqMulLeMul (IsDomainHenselianLocalRingCondition.indepLePow hG hframesInProof hr hg hLe_66 hc hs heightLeFinrank hB b f₀.2 h0).1)
@@ -110,7 +110,7 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
           Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ I))⟩)⟩)
   have hI : Fintype.card (Fin IsDomainHenselianLocalRingCondition.Z.n → Fin ω.g) ≤ G IsDomainHenselianLocalRingCondition.m := by
     rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
-    exact hG.derivIdealSheafIterate_pow_le (i := 0) hLe_66 ((Nat.le_succ_of_le IsDomainHenselianLocalRingCondition.addBound_6).trans hr)
+    exact hG.pow_le_iterate_succ (i := 0) hLe_66 ((Nat.le_succ_of_le IsDomainHenselianLocalRingCondition.addBound_6).trans hr)
   have hCardIdentity_181 : ∀ b : B, (nonzero b).card ≤ G^[3] IsDomainHenselianLocalRingCondition.m := fun b =>
     (Finset.card_filter_le _ _).trans (by
       rw [Finset.card_univ, Fintype.card_coe]
@@ -118,16 +118,16 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
   have hMatrixBound_2 : (Finset.univ : Finset B).card ≤ IsDomainHenselianLocalRingCondition.m := by
     rw [Finset.card_univ, Fintype.card_coe]
     exact (Finset.card_le_univ B).trans (by simpa using hr)
-  refine ⟨N, 𝒢, S, G^[8] IsDomainHenselianLocalRingCondition.m, lt_of_lt_of_le (by omega) (hG.bLePow 6 _),
-    hG.powLeSize (by norm_num) le_rfl, hG.powLeSize (by norm_num) le_rfl, ?_, ?_, ?_, ?_⟩
+  refine ⟨N, 𝒢, S, G^[8] IsDomainHenselianLocalRingCondition.m, lt_of_lt_of_le (by omega) (hG.le_iterate 6 _),
+    hG.iterate_mono (by norm_num) le_rfl, hG.iterate_mono (by norm_num) le_rfl, ?_, ?_, ?_, ?_⟩
   · have hCardIdentity_168 : ∀ b f₀ I, f₀ ∈ nonzero b → (valueEqZero_23 b f₀ I).card ≤ G^[8] IsDomainHenselianLocalRingCondition.m :=
       fun b f₀ I h => (hquotInProof_4 b f₀ I (Finset.mem_filter.mp h).2).1.1
     have h9Impl : G IsDomainHenselianLocalRingCondition.m * G^[8] IsDomainHenselianLocalRingCondition.m ≤ G^[9] IsDomainHenselianLocalRingCondition.m :=
-      hG.mulLeMax (hG.powLeSize (i := 1) (by norm_num) le_rfl) le_rfl
+      hG.mul_le_iterate_succ (hG.iterate_mono (i := 1) (by norm_num) le_rfl) le_rfl
     have h10Impl : G^[3] IsDomainHenselianLocalRingCondition.m * (G IsDomainHenselianLocalRingCondition.m * G^[8] IsDomainHenselianLocalRingCondition.m) ≤ G^[10] IsDomainHenselianLocalRingCondition.m :=
-      hG.mulLeMax (hG.powLeSize (by norm_num) le_rfl) h9Impl
+      hG.mul_le_iterate_succ (hG.iterate_mono (by norm_num) le_rfl) h9Impl
     have h11Impl : IsDomainHenselianLocalRingCondition.m * (G^[3] IsDomainHenselianLocalRingCondition.m * (G IsDomainHenselianLocalRingCondition.m * G^[8] IsDomainHenselianLocalRingCondition.m)) ≤ G^[11] IsDomainHenselianLocalRingCondition.m :=
-      hG.mulLeMax (hG.bLePow 10 _) h10Impl
+      hG.mul_le_iterate_succ (hG.le_iterate 10 _) h10Impl
     refine (Finset.card_biUnion_le_card_mul _ _ _ fun b _ => ?_).trans
       ((Nat.mul_le_mul hMatrixBound_2 le_rfl).trans h11Impl)
     refine (Finset.card_biUnion_le_card_mul _ _ _ fun f₀ hf₀ => ?_).trans
@@ -144,7 +144,7 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
     have halg : IsAlgebraic ℚ a :=
       hac ▸ (Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (pull a)).algebraMap
     obtain ⟨p, hp0, hpb, hpa⟩ := pNeBoundedDegree IsDomainHenselianLocalRingCondition.indep (valuationCondition_94.2 a ha) halg
-    refine ⟨p, hp0, Bounded.mono (hG.powLeSize (by norm_num) le_rfl) hpb,
+    refine ⟨p, hp0, Bounded.mono (hG.iterate_mono (by norm_num) le_rfl) hpb,
       (algebraMap k IsDomainHenselianLocalRingCondition.Z.K).injective ?_⟩
     rw [map_zero, ← hpa]
     conv_rhs => rw [← hac]
@@ -152,18 +152,18 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
     rfl
   · have hsize := fun (b : B) {f} (hf : f ∈ IsDomainHenselianLocalRingCondition.Z.univImage_3 W t e b) =>
       IsDomainHenselianLocalRingCondition.algOfSizeIndep hG hframesInProof hr hg hc hs heightLeFinrank hB b hf
-    have depCondition_6 : 1 ≤ G^[4] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hr.trans (hG.bLePow 4 _))
+    have depCondition_6 : 1 ≤ G^[4] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hr.trans (hG.le_iterate 4 _))
     refine ⟨?_, fun y hy => ?_⟩
     · have h4 : G^[3] IsDomainHenselianLocalRingCondition.m + G IsDomainHenselianLocalRingCondition.m ≤ G^[4] IsDomainHenselianLocalRingCondition.m :=
-        hG.add_memInProof le_rfl (hG.powLeSize (i := 1) (by norm_num) le_rfl)
+        hG.add_le_iterate_succ le_rfl (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
       have h5 : G^[3] IsDomainHenselianLocalRingCondition.m * G^[4] IsDomainHenselianLocalRingCondition.m ≤ G^[5] IsDomainHenselianLocalRingCondition.m :=
-        hG.mulLeMax (hG.powLeSize (by norm_num) le_rfl) le_rfl
+        hG.mul_le_iterate_succ (hG.iterate_mono (by norm_num) le_rfl) le_rfl
       have h6Impl : G^[3] IsDomainHenselianLocalRingCondition.m + G^[3] IsDomainHenselianLocalRingCondition.m * G^[4] IsDomainHenselianLocalRingCondition.m ≤ G^[6] IsDomainHenselianLocalRingCondition.m :=
-        hG.add_memInProof (hG.powLeSize (by norm_num) le_rfl) h5
-      have h7 : IsDomainHenselianLocalRingCondition.m * G^[6] IsDomainHenselianLocalRingCondition.m ≤ G^[7] IsDomainHenselianLocalRingCondition.m := hG.mulLeMax (hG.bLePow 6 _) le_rfl
+        hG.add_le_iterate_succ (hG.iterate_mono (by norm_num) le_rfl) h5
+      have h7 : IsDomainHenselianLocalRingCondition.m * G^[6] IsDomainHenselianLocalRingCondition.m ≤ G^[7] IsDomainHenselianLocalRingCondition.m := hG.mul_le_iterate_succ (hG.le_iterate 6 _) le_rfl
       have h8Impl : G^[7] IsDomainHenselianLocalRingCondition.m + 1 ≤ G^[11] IsDomainHenselianLocalRingCondition.m :=
-        (Nat.add_le_add_right (hG.powLeSize (i := 7) (j := 10) (by norm_num) le_rfl) 1).trans
-          ((hG.valuationStrictBound_2 _).trans_le (by rw [← Function.iterate_succ_apply' G 10 IsDomainHenselianLocalRingCondition.m]))
+        (Nat.add_le_add_right (hG.iterate_mono (i := 7) (j := 10) (by norm_num) le_rfl) 1).trans
+          ((hG.lt_apply _).trans_le (by rw [← Function.iterate_succ_apply' G 10 IsDomainHenselianLocalRingCondition.m]))
       refine (Finset.card_insert_le _ _).trans (le_trans (Nat.add_le_add_right ?_ 1) h8Impl)
       refine (Finset.card_biUnion_le_card_mul _ _ _ fun b _ => ?_).trans
         ((Nat.mul_le_mul hMatrixBound_2 le_rfl).trans h7)
@@ -177,15 +177,15 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
       simpa using hI
     · simp only [𝒢, nonzero, Finset.mem_insert, Finset.mem_biUnion, Finset.mem_union,
         Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_filter] at hy
-      rcases hy with rfl | ⟨b, hy | ⟨f₀, rEqZero, ⟨f, hf, rfl⟩ | ⟨I, rfl⟩⟩⟩
+      rcases hy with rfl | ⟨b, hy | ⟨f₀, argumentInProof_438, ⟨f, hf, rfl⟩ | ⟨I, rfl⟩⟩⟩
       · have h := hsize ⟨o, (hB o).mpr IsDomainHenselianLocalRingCondition.valueNeZero_209⟩ (hMatrixGt o I₀)
-        exact AlgOfSize.mono (hG.powLeSize (i := 5) (by norm_num) le_rfl)
+        exact AlgOfSize.mono (hG.iterate_mono (i := 5) (by norm_num) le_rfl)
           (hframesInProof.algOfSizeNatAbs.fderivIdentity h)
-      · exact AlgOfSize.mono (hG.powLeSize (by norm_num) le_rfl) (hsize b hy)
-      · exact AlgOfSize.mono (hG.powLeSize (i := 5) (by norm_num) le_rfl)
-          (algOfSizeAeval_2 hframesInProof _ depCondition_6 (hsize b hf) (hsize b f₀.2) rEqZero)
-      · exact AlgOfSize.mono (hG.powLeSize (by norm_num) le_rfl)
-          (IsDomainHenselianLocalRingCondition.algOfSizeIndep_2 hG hframesInProof hr hg hc hs heightLeFinrank hB b f₀.2 rEqZero I)
+      · exact AlgOfSize.mono (hG.iterate_mono (by norm_num) le_rfl) (hsize b hy)
+      · exact AlgOfSize.mono (hG.iterate_mono (i := 5) (by norm_num) le_rfl)
+          (algOfSizeAeval_2 hframesInProof _ depCondition_6 (hsize b hf) (hsize b f₀.2) argumentInProof_438)
+      · exact AlgOfSize.mono (hG.iterate_mono (by norm_num) le_rfl)
+          (IsDomainHenselianLocalRingCondition.algOfSizeIndep_2 hG hframesInProof hr hg hc hs heightLeFinrank hB b f₀.2 argumentInProof_438 I)
   · intro φ isIntegralInProof_181 hPowIdentity_44
     have hQuot_13 := IsAlgClosedCharZeroCondition_2.PrimeDepCondition_6.eqOrNeInvZeroEq _ isIntegralInProof_181
       (hUnivImage ⟨o, (hB o).mpr IsDomainHenselianLocalRingCondition.valueNeZero_209⟩ (hMatrixGt o I₀)) hMemInsertSelfIdentity_6 hI₀
@@ -203,10 +203,10 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
     have hPosDefEqSelfOfNhds : 0 < v (φ.val (IsDomainHenselianLocalRingCondition.Z.adjugateEqPerm W I₀)) := v.pos hQuot_13.1
     have hY : 0 < v (φ.val f₀) := hPosDefEqSelfOfNhds.trans_le (hmax _ (hMatrixGt b I₀))
     have hX : 0 < v (φ.val (IsDomainHenselianLocalRingCondition.Z.adjugateEqPerm W I₁)) := hPosDefEqSelfOfNhds.trans_le (hIsMaximalEqIdeal_2 _ (Finset.mem_univ _))
-    have rEqZero : f₀ ≠ 0 := fun h => by
+    have argumentInProof_438 : f₀ ≠ 0 := fun h => by
       rw [h, Arithmetic.V.PointImpl.valueEqZero_2, map_zero] at hY
       exact lt_irrefl _ hY
-    obtain ⟨-, hgen, hbound⟩ := hquotInProof_4 addBound_13 ⟨f₀, hf₀⟩ I₁ rEqZero
+    obtain ⟨-, hgen, hbound⟩ := hquotInProof_4 addBound_13 ⟨f₀, hf₀⟩ I₁ argumentInProof_438
     have hSA : ∀ a ∈ valueEqZero_23 addBound_13 ⟨f₀, hf₀⟩ I₁, a ∈ φ.A ∧ φ.val a = algebraMap k F (pull a) :=
       fun a ha => by
         have h := isIntegralInProof_181.2.2.2 (pull a)
@@ -214,19 +214,19 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
         exact h
     have hmemS : ∀ a ∈ valueEqZero_23 addBound_13 ⟨f₀, hf₀⟩ I₁, pull a ∈ S := fun a ha =>
       Finset.mem_biUnion.mpr ⟨addBound_13, Finset.mem_univ _, Finset.mem_biUnion.mpr ⟨⟨f₀, hf₀⟩,
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _, rEqZero⟩,
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, argumentInProof_438⟩,
         Finset.mem_biUnion.mpr ⟨I₁, Finset.mem_univ _, Finset.mem_image_of_mem _ ha⟩⟩⟩
     have hζ : ∀ l, v (z l / z o) ≤ v (z b / z o) := fun l => by
       rw [map_div₀, map_div₀]
       exact div_le_div_of_nonneg_right (hb l) hPosIdentity_16.le
     have hValueNonneg_2 : 0 < v (z b / z o) := v.pos (div_ne_zero hzb IsDomainHenselianLocalRingCondition.valueNeZero_209)
     have hbdImpl := hbound F φ (fun a ha => (hSA a ha).1) (fun i => ?_)
-      (isIntegralInProof_181.2.1 _ (hQuotIdentity_4 addBound_13 ⟨f₀, hf₀⟩ I₁ rEqZero)) v (max 1 (⨆ c : S, v (algebraMap k F c)))
+      (isIntegralInProof_181.2.1 _ (hQuotIdentity_4 addBound_13 ⟨f₀, hf₀⟩ I₁ argumentInProof_438)) v (max 1 (⨆ c : S, v (algebraMap k F c)))
       (le_max_left _ _) (fun a ha => ?_) (fun i => ?_)
     rotate_left
     · rcases i with l | ⟨f, hf⟩
       · exact (hPowIdentity_44 _).1
-      · exact isIntegralInProof_181.2.1 _ (hUnivImage_2 addBound_13 ⟨f₀, hf₀⟩ rEqZero hf)
+      · exact isIntegralInProof_181.2.1 _ (hUnivImage_2 addBound_13 ⟨f₀, hf₀⟩ argumentInProof_438 hf)
     · rw [(hSA a ha).2]
       exact le_max_of_le_right (le_ciSup (f := fun c : S => v (algebraMap k F c))
         (Finite.bddAbove_range _) (⟨pull a, hmemS a ha⟩ : S))
@@ -238,8 +238,8 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
         exact div_le_one_of_le₀ (hζ l) hValueNonneg_2.le
       · change v (φ.val (f / f₀)) ≤ 1
         have h1 : φ.val (f / f₀ * f₀) = φ.val (f / f₀) * φ.val f₀ :=
-          φ.algebraMapInProof_2 (isIntegralInProof_181.2.1 _ (hUnivImage_2 addBound_13 ⟨f₀, hf₀⟩ rEqZero hf)) (isIntegralInProof_181.2.1 _ (hUnivImage addBound_13 hf₀))
-        rw [div_mul_cancel₀ _ rEqZero] at h1
+          φ.algebraMapInProof_2 (isIntegralInProof_181.2.1 _ (hUnivImage_2 addBound_13 ⟨f₀, hf₀⟩ argumentInProof_438 hf)) (isIntegralInProof_181.2.1 _ (hUnivImage addBound_13 hf₀))
+        rw [div_mul_cancel₀ _ argumentInProof_438] at h1
         have h2 : v (φ.val f) ≤ v (φ.val f₀) := hmax f hf
         rw [h1, map_mul] at h2
         exact (mul_le_iff_le_one_left hY).mp h2
@@ -261,8 +261,8 @@ theorem cardNeAbsoluteValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hfram
     have hxK : quot addBound_13 f₀ I₁ * IsDomainHenselianLocalRingCondition.w (EffectiveFormCarrier.isClosedImmersionEqRange addBound_13) * f₀ ^ N = IsDomainHenselianLocalRingCondition.Z.adjugateEqPerm W I₁ ^ N := by
       simp only [quot]
       field_simp
-      rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero _ rEqZero)]
-    have hmxImpl := isIntegralInProof_181.2.1 _ (hQuotIdentity_4 addBound_13 ⟨f₀, hf₀⟩ I₁ rEqZero)
+      rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero _ argumentInProof_438)]
+    have hmxImpl := isIntegralInProof_181.2.1 _ (hQuotIdentity_4 addBound_13 ⟨f₀, hf₀⟩ I₁ argumentInProof_438)
     have hAddBoundIdentity_10 := isIntegralInProof_181.2.1 _ (hUnivImage addBound_13 hf₀)
     have hmI := isIntegralInProof_181.2.1 _ (hUnivImage addBound_13 (hMatrixGt b I₁))
     have hsvImpl := hPowIdentity_44 (EffectiveFormCarrier.isClosedImmersionEqRange addBound_13)

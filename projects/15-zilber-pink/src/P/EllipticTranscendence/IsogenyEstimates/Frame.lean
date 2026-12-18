@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 
@@ -56,7 +56,7 @@ def frameInProof_45 : Frame W := fr.reorder (Equiv.swap 1 2)
 def addSubgroupLam (N : ℕ) (T : Pt W) (n : ℕ) : AddSubgroup (weierstrassCurveSubmodule fr.lam).toAffine.Point :=
   AddSubgroup.zmultiples (fr.mvPolynomialEqAeval ((N / n) • T))
 
-def H : ℝ := affineHeightImpl fr.lam + 1
+def H : ℝ := absoluteLogHeight fr.lam + 1
 
 end Frame
 
@@ -147,7 +147,7 @@ def NumberFieldLamCondition : Prop :=
 def NumberFieldWeierstrassCurveCondition_40 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ) (T : Pt W),
     UltrafilterTendstoTendstoCharZero W N T → ∀ (fr : Frame W) (subalgebraInProof_15 : ℕ), 1024 ≤ subalgebraInProof_15 →
-      affineHeightImpl fr.lam ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ∨ (N : ℝ) ≤ 16 * (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ^ 9 ∨
+      absoluteLogHeight fr.lam ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ∨ (N : ℝ) ≤ 16 * (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ^ 9 ∨
         logNumberField_2 (intermediateFieldInProof_16 fr.lamDivMem) ≤ (Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) *
           (2 * (Core.coreInProof_2 subalgebraInProof_15 : ℝ) + Real.log (6 * N) +
             (Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) * logFinrank_8 (intermediateFieldAlgebraicClosure W) fr.lamDivMem +

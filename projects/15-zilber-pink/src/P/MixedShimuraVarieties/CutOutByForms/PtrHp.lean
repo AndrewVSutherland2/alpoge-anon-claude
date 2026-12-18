@@ -9,7 +9,7 @@ noncomputable section
 namespace MixedShimuraBounds
 open MixedShimura PureShimura PureShimura.L MixedShimura.SubmoduleFinAttributeCandData SiegelModularVarieties.F MixedShimura.FinModelModelPData MvPolynomial Module Matrix
 open SiegelModularVarieties (IdealIndRenameBindData)
-open PureShimuraBounds (ContainsSpecialLinearImpl IsAlgebraicSubringCondition mvPowerSeries_3 casesZero)
+open PureShimuraBounds (IsLarge IsAlgebraicSubringCondition mvPowerSeries_3 casesZero)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem submoduleSubmoduleLtMinpoly_2 (x : LieCanonicalHeightsAddBoundGraphData) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) {D : Dt} {c N' : ℕ} (hN : ∀ (U V : CoeffConstantZeroCondition D.n) y, D.SubSubmoduleCondition U y → D.SubSubmoduleCondition V y → D.SubSubmoduleCondition (U ⊔ V) y →
@@ -82,7 +82,7 @@ abbrev submoduleSubmoduleZMod.ixImpl {g M : ℕ} {b : toLexInProof g M} {E' E₂
 
 set_option maxHeartbeats 800000 in
 theorem facConj (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (y₀ : SubgroupZModSpanIdentityDerivation) (continuousLinearMapProj : MonodromyBounds.MatrixContainsSpecialLinearCondition) (sumMemMap : SubMembershipIsFormCondition) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (aevalEqZero : SubgroupZModSubmoduleCondition) (sg : StarRingEndNcardCondition) (addBoundLieClosure : AlgebraicNumbersCondition_3)
-    (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition 9) (rel : ModSpecTheory.InfinitePlaceSubfieldCondition 9) (finsuppStrictBound : ModSpecTheory.InfinitePlaceSubmoduleCondition 9) (al : ModSpecTheory.MatrixOptCondition 9) (am : OptimalSubvarieties.InfinitePlaceSpecCondition 9) (subringInProof_30 : ∀ g M, MixedSiegelBounds.subringInProof 9 g M → 3 ∣ M) : LieCondition_6 := by
+    (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition 9) (rel : ModSpecTheory.InfinitePlaceSubfieldCondition 9) (argumentInProof_399 : ModSpecTheory.InfinitePlaceSubmoduleCondition 9) (al : ModSpecTheory.MatrixOptCondition 9) (am : OptimalSubvarieties.InfinitePlaceSpecCondition 9) (subringInProof_30 : ∀ g M, MixedSiegelBounds.subringInProof 9 g M → 3 ∣ M) : LieCondition_6 := by
   rintro mvPolynomialEqT Φ S pxImpl ⟨pd, mk, aMembershipReplace, ofNatLeNatCastNatAbs_2, singleMembershipAppIdentity, leRflRel, fac, isIntegralDistinct⟩ g M lv b fb R₀ facInProof
   have grImpl := pxImpl.grImpl.tosubmoduleCompletion
   have cjImpl := y₀.conj
@@ -101,7 +101,7 @@ theorem facConj (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalH
   choose f hf using fac g M lv
   have fj : ∀ j : submoduleSubmoduleZMod b h e₂ R, repEqTop (j.ixImpl h) j.c := fun j => ⟨j.mulEqCard, matrixInProof_221 (B := b.B.up h) ⟨finiteTypeEqSpec.2.2.2.1, finiteTypeEqSpec.2.2.1, toNNRealInProof, finiteTypeEqSpec.2.2.2.2⟩ j.le⟩
   choose s2 subalgebraInProof_9 s3Impl s4Impl using fun j : submoduleSubmoduleZMod b h e₂ R =>
-    monoDepGt a x₀ sumMemMap traceMemSpan l1 aevalEqZero sg addBoundLieClosure finsuppAntidiagIffDegree rel finsuppStrictBound al lv h3 h₂ fb (f (j.ixImpl h)) j.valuationLtOne.1 j.q j.valuationLtOne.2.1 j.sc
+    monoDepGt a x₀ sumMemMap traceMemSpan l1 aevalEqZero sg addBoundLieClosure finsuppAntidiagIffDegree rel argumentInProof_399 al lv h3 h₂ fb (f (j.ixImpl h)) j.valuationLtOne.1 j.q j.valuationLtOne.2.1 j.sc
   replace finsuppAntidiagIffDegree := finsuppAntidiagIffDegree g M lv
   replace al := al g M lv
   have bs := fun D => (S.C D).base M M0 h3
@@ -202,8 +202,8 @@ theorem facConj (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalH
   · rintro σ hσ p p' p₁ p₁' ⟨hp, hp', x, u, x', v, q, w, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ c1 c2
     have wittVector_4 := le_refl (Φ j.c)
     have hPowIdentity_39 : σ (SiegelModularVarieties.ex (1 / (2 * M ^ 2))) = SiegelModularVarieties.ex (1 / (2 * M ^ 2)) := by
-      have := hσ _ (impOfNatLe_2 (castNeZeroNe_5 (n := 2 * M ^ 2) (by positivity)) (((SiegelOptimalBounds.integralBoundEqMin factorialBound (SiegelOptimalBounds.Le.mono (j := 3) (SiegelOptimalBounds.Le.mul SiegelOptimalBounds.Le.ackBound
-        (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.subInProof_2 CoreConditionGeneralPosition) SiegelOptimalBounds.Le.ackBound)))).trans (ackBoundPowBound (m := 0) grImpl factorialBound le_rfl)).trans (grImpl.mono j.le)))
+      have := hσ _ (impOfNatLe_2 (castNeZeroNe_5 (n := 2 * M ^ 2) (by positivity)) (((SiegelOptimalBounds.integralBoundEqMin factorialBound (SiegelOptimalBounds.Le.mono (j := 3) (SiegelOptimalBounds.Le.mul SiegelOptimalBounds.Le.of_le_65536
+        (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.subInProof_2 CoreConditionGeneralPosition) SiegelOptimalBounds.Le.of_le_65536)))).trans (ackBoundPowBound (m := 0) grImpl factorialBound le_rfl)).trans (grImpl.mono j.le)))
       exact_mod_cast this
     have hDistB := hσ _ (impOfNatLe_2 (pxImpl.nm.nm _ M R finiteTypeEqSpec.2.1 ⟨M0, h3, CoreConditionGeneralPosition⟩).ζ (grImpl.mono j.le))
     have connInProof_2 := hσ _ (impOfNatLe_2 (pxImpl.nm.nm _ M R finiteTypeEqSpec.2.2.2.1 ⟨M0, h3, CoreConditionGeneralPosition⟩).ζ (grImpl.mono j.le))

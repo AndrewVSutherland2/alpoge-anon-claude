@@ -18,7 +18,7 @@ def elimInProof_13 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g → �
   Sum.elim (s • expInProof_4 M τ) (t • fun c => expInProof_2 M τ z c)
 
 open Classical in
-def matrixSiegel_3 (M : ℕ) (I : Option (Fin g) → CharZeroDerivationRankGermData g M)
+def imageFrameDet (M : ℕ) (I : Option (Fin g) → CharZeroDerivationRankGermData g M)
     (x : CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M → ℂ) : ℂ :=
   if h : ∃ p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) × ℂ × ℂ,
       SiegelImpl p.1 ∧ x = elimInProof_13 M p.1 p.2.1 p.2.2.1 p.2.2.2 then
@@ -31,19 +31,19 @@ def zeroLocusEval_2 (g M : ℕ) : Set (CharZeroDerivationRankGermData g M ⊕ Ch
     (∃ T : Finset (CharZeroDerivationRankGermData g M), BijOnCondition M T ∧
       eval (fun c => x (Sum.inl c)) (mvPolynomialInProof_24 T) ≠ 0) ∧ ∃ c, x (Sum.inr c) ≠ 0}
 
-def MatrixSiegelCondition_44 : Prop :=
+def ScaledThetaJacobianWellDefined : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (τ₁ τ₂ : Matrix (Fin g) (Fin g) ℂ)
       (z₁ z₂ : Fin g → ℂ) (s₁ t₁ s₂ t₂ : ℂ), SiegelImpl τ₁ → SiegelImpl τ₂ →
       elimInProof_13 M τ₁ z₁ s₁ t₁ = elimInProof_13 M τ₂ z₂ s₂ t₂ →
       s₁ ^ 2 * t₁ ^ (g + 1) * matrixElim M τ₁ z₁ I = s₂ ^ 2 * t₂ ^ (g + 1) * matrixElim M τ₂ z₂ I
 
-def ContinuousOnMatrixSiegelCondition : Prop :=
+def ContinuousOnImageFrameDet : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ I : Option (Fin g) → CharZeroDerivationRankGermData g M,
-      ContinuousOn (matrixSiegel_3 M I) (zeroLocusEval_2 g M)
+      ContinuousOn (imageFrameDet M I) (zeroLocusEval_2 g M)
 
-def MatrixSiegelCondition_63 : Prop :=
+def ExistsMonicPresentationNear : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ (τ : Matrix (Fin g) (Fin g) ℂ) (z₀ : Fin g → ℂ), SiegelImpl τ →
       (∃ c, expInProof_2 M τ z₀ c ≠ 0) →
@@ -83,8 +83,8 @@ def IsPrimeCondition : Prop :=
 
 def ArithmeticAbelianHeightsCondition_124 : Prop :=
   (∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → PolynomialMvPolynomialCondition_10 g M) →
-    MatrixSiegelCondition_44 → ContinuousOnMatrixSiegelCondition → MatrixSiegelCondition_63 →
-    IdealMvPolynomialCondition_38 → IdealMvPolynomialCondition_36 → IsPrimeCondition → MatrixSiegelCondition_37 →
-    MatrixSiegelCondition → IdealMvPolynomialCondition_34 → MatrixSiegelCondition_2 → MatrixSiegelCondition_166
+    ScaledThetaJacobianWellDefined → ContinuousOnImageFrameDet → ExistsMonicPresentationNear →
+    IdealMvPolynomialCondition_38 → IdealMvPolynomialCondition_36 → IsPrimeCondition → ThetaFunctionNeZero →
+    ThetaEntireInZ → IdealMvPolynomialCondition_34 → ExistsQuarterCharThetaNullProdNeZero → ThetaJacobianIsFraction
 
 end Arithmetic.AbelianHeights

@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -88,4 +88,4 @@ theorem inrNotMemLab {σ₀ σ₁ : Type} [Fintype σ₀] [Fintype σ₁] {A₀ 
 
 end inrIdentity_77
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory

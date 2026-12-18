@@ -117,9 +117,9 @@ theorem isRatBound (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (y z
       (A.reduceFiltration p.1 y ⊞₂ A.reduceFiltration p.1 z)]
 private theorem bLeIsRat_4 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (u : ℕ → A.M.F) (N : ℕ) (R B : ℝ),
     (∀ i < N, IsRat d (u i) R B) → (N : ℝ) ≤ s.lam ^ c → R ≤ s.lam ^ c → B ≤ 2 * s.J ^ 2 →
-    ∃ w, IsRat d w (N * (R + 1)) (N * (B + s.lam ^ C')) ∧ dist w (succBoxMem u N) ≤ N * s.tiImpl (2 * c + 1) ∧
+    ∃ w, IsRat d w (N * (R + 1)) (N * (B + s.lam ^ C')) ∧ dist w (partialBoxSum u N) ≤ N * s.tiImpl (2 * c + 1) ∧
       EvalGtNcardCondition (N * s.tiImpl (2 * c + 1)) fun p : submoduleInProof_12 C₀ s.J =>
-        dist (A.reduceFiltration p.1 w) (succBoxMem (fun i => A.reduceFiltration p.1 (u i)) N) ≤ N * s.tiImpl (2 * c + 1) := by
+        dist (A.reduceFiltration p.1 w) (partialBoxSum (fun i => A.reduceFiltration p.1 (u i)) N) ≤ N * s.tiImpl (2 * c + 1) := by
   obtain ⟨C', box⟩ := isRatBound hA h₀ (2 * c + 1)
   refine ⟨C', ?_⟩
   filter_upwards [box, cLeLam 2, lamBound 3 c, lamBound 1 C', cBound 2] with s box hl hc hC hJImpl u N R B hu hN hR hB
@@ -133,8 +133,8 @@ private theorem bLeIsRat_4 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, 
       _ = _ := by ring
   induction N with
   | zero =>
-    refine ⟨0, by simpa using IsRat.aevalIff hA, by simp [succBoxMem], .filterCondition (by simp) fun p => ?_⟩
-    simpa [succBoxMem] using iffDistEqZeroDistIdentity.1 ((resIdentity_2 (A := A) p.1 0).2.trans valueEqZero_8)
+    refine ⟨0, by simpa using IsRat.aevalIff hA, by simp [partialBoxSum], .filterCondition (by simp) fun p => ?_⟩
+    simpa [partialBoxSum] using iffDistEqZeroDistIdentity.1 ((resIdentity_2 (A := A) p.1 0).2.trans valueEqZero_8)
   | succ N ih =>
     have hN' : (N : ℝ) ≤ s.lam ^ c := le_trans (by simp) hN
     obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := ih (fun i hi => hu i (hi.trans N.lt_succ_self)) hN'
@@ -146,23 +146,23 @@ private theorem bLeIsRat_4 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, 
         _ ≤ _ := le_trans (by gcongr) height
     obtain ⟨w', matrixEqQ, valuationIff_2, hValuationIffBox⟩ := box w (u N) _ _ _ _ rat (hu N N.lt_succ_self) hw (by nlinarith) hw'
       (by nlinarith)
-    simp only [succBoxMem, Nat.cast_succ]
+    simp only [partialBoxSum, Nat.cast_succ]
     refine ⟨w', matrixEqQ.mono (by linarith) (by linarith), ?_, (algebraMapGt.depGt hValuationIffBox).mono (by linarith) fun p hp => ?_⟩
-    · have := distBound w (u N) (succBoxMem u N) (u N)
+    · have := distBound w (u N) (partialBoxSum u N) (u N)
       rw [dist_self] at this
-      linarith [dist_triangle w' (w ⊞₂ u N) (succBoxMem u N ⊞₂ u N)]
-    · have := distBound (A.reduceFiltration p.1 w) (A.reduceFiltration p.1 (u N)) (succBoxMem (fun i => A.reduceFiltration p.1 (u i)) N) (A.reduceFiltration p.1 (u N))
+      linarith [dist_triangle w' (w ⊞₂ u N) (partialBoxSum u N ⊞₂ u N)]
+    · have := distBound (A.reduceFiltration p.1 w) (A.reduceFiltration p.1 (u N)) (partialBoxSum (fun i => A.reduceFiltration p.1 (u i)) N) (A.reduceFiltration p.1 (u N))
       rw [dist_self] at this
       linarith [hp.1, hp.2, dist_triangle (A.reduceFiltration p.1 w') (A.reduceFiltration p.1 w ⊞₂ A.reduceFiltration p.1 (u N))
-        (succBoxMem (fun i => A.reduceFiltration p.1 (u i)) N ⊞₂ A.reduceFiltration p.1 (u N))]
+        (partialBoxSum (fun i => A.reduceFiltration p.1 (u i)) N ⊞₂ A.reduceFiltration p.1 (u N))]
 theorem bLeIsRat_3 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (u : ℕ → A.M.F) (N : ℕ) (R B : ℝ), 0 < N →
     (∀ i < N, IsRat d (u i) R B) → (N : ℝ) ≤ s.lam ^ c → R ≤ s.lam ^ c → B ≤ 2 * s.J ^ 2 →
     ∃ w, IsRat d w (R + 1) (B + s.lam ^ C') ∧ dist w (spanToList u N) ≤ s.tiImpl c ∧
       EvalGtNcardCondition (s.tiImpl c) fun p : submoduleInProof_12 C₀ s.J => dist (A.reduceFiltration p.1 w) (spanToList (fun i => A.reduceFiltration p.1 (u i)) N) ≤ s.tiImpl c := by
-  obtain ⟨C', sumsImpl⟩ := bLeIsRat_4 hA h₀ c
+  obtain ⟨C', argumentInProof_160⟩ := bLeIsRat_4 hA h₀ c
   refine ⟨C', ?_⟩
-  filter_upwards [sumsImpl, lamBound_4 1 c c, antitoneStrictBound] with s sumsImpl small ⟨_, _, pos, anti⟩ u N R B N₀ hu hN hR hB
-  obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := sumsImpl u N R B hu hN hR hB
+  filter_upwards [argumentInProof_160, lamBound_4 1 c c, antitoneStrictBound] with s argumentInProof_160 small ⟨_, _, pos, anti⟩ u N R B N₀ hu hN hR hB
+  obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := argumentInProof_160 u N R B hu hN hR hB
   have cancel : ∀ r : ℝ, (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * (N * r) = r := fun r => by
     rw [NNReal.coe_inv, NNReal.coe_natCast, inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 N₀.ne')]
   have mean : ∀ r : ℝ, r ≤ N * s.tiImpl (2 * c + 1) → (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * r ≤ s.tiImpl c := fun r hr =>

@@ -83,10 +83,10 @@ theorem mvPolynomialNeTotalDegree_4 {s n k κ : ℕ} (clear : PrimeCharPConditio
 
 variable {G : ℕ → ℕ}
 
-theorem idealLeValuationBound (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+theorem idealLeValuationBound (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-theorem bLePow (hG : ValuationCondition G) (d b : ℕ) : b ≤ G^[d] b := by
+theorem bLePow (hG : IsGrowthFunction G) (d b : ℕ) : b ≤ G^[d] b := by
   induction d with
   | zero => exact le_rfl
   | succ d ih =>
@@ -94,12 +94,12 @@ theorem bLePow (hG : ValuationCondition G) (d b : ℕ) : b ≤ G^[d] b := by
     have := idealLeValuationBound hG (G^[d] b)
     nlinarith
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨d, rfl⟩ : ∃ d, j = d + i := ⟨j - i, by omega⟩
   rw [Function.iterate_add_apply]
   exact bLePow hG d _
 
-theorem maxLePow_18 (hG : ValuationCondition G) (S N : ℕ) : maxInProof_25 S N ≤ G^[S] N := by
+theorem maxLePow_18 (hG : IsGrowthFunction G) (S N : ℕ) : maxInProof_25 S N ≤ G^[S] N := by
   induction S generalizing N with
   | zero => exact le_rfl
   | succ S ih =>
@@ -111,7 +111,7 @@ theorem maxLePow_18 (hG : ValuationCondition G) (S N : ℕ) : maxInProof_25 S N 
     exact max_le ((bLePow hG (S + 1) N).trans_eq (Function.iterate_succ_apply G S N))
       ((ih _).trans (hG.1.iterate S hN))
 
-theorem maxLeJump (hG : ValuationCondition G) (s n k : ℕ) :
+theorem maxLeJump (hG : IsGrowthFunction G) (s n k : ℕ) :
     maxInProof_25 ((s + 1) * (n - 1)) (n * k) + 2 * (s + 1) * n ≤ jump G (s + n + k) := by
   set b := s + n + k with hb
   set S := (s + 1) * (n - 1) with hS

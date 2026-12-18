@@ -20,7 +20,7 @@ theorem isUnitOneDiagonal (σ : Pt g) : SiegelModularVarieties.arithmeticActionI
 theorem intermediateFieldEqTop_5 (γ γ' : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction (γ * γ') y = arithmeticAction γ (arithmeticAction γ' y) :=
   (congrArg (· *ᵥ y) (idealIdentityIdentity_2 γ γ')).trans (mulVec_mulVec _ _ _).symm
 theorem arithmeticActionEqY (y : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction 1 y = y := (congrArg (· *ᵥ y) idealIdentityEqOne).trans (one_mulVec y)
-theorem subgroupEquiv_2 (a : γ ∈ D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 a).1
+theorem subgroupEquiv_2 (a : γ ∈ D.subMembership 3) : IsAut D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 a).1
 theorem arithmeticActionIdentity_56 (a : γ ∈ D.subMembership 3) (y v : MatrixMvPolynomialCondition D.n ℝ) : instValuationSubringMax D (arithmeticAction γ y) (arithmeticAction γ v) = instValuationSubringMax D y v :=
   A.Is.instValuationSubringMax (m := D.mem) (m' := D.mem) ⟨(idealIdentityIdentity γ).1, idealIdentityIdentity_3 (subgroupEquiv_2 a)⟩ y v
 theorem arithmeticActionMemMatrix_2 (a : γ ∈ D.subMembership 3) (c : isAlgebraicIff γ * l = l * isAlgebraicIff γ) (hy : y ∈ subgroupRingAut D (matrixInProof_6 l)) : arithmeticAction γ y ∈ subgroupRingAut D (matrixInProof_6 l) := by
@@ -65,7 +65,7 @@ theorem ackBound (B N c c₁ : ℕ) {k m : ℕ} (l : k ≤ m) : (2 * (((B + (B +
     (B + N + 2) ^ (((2 * c₁ + 1 + 1) * c * 3 + 1 + 1 + 1 + 1) * m) := by
   rw [pow_mul (B + N + 2)]
   refine (Nat.pow_le_pow_left (Nat.cast_le (α := ℝ).1 ?_) _).trans (Nat.pow_le_pow_right (by positivity) l)
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have submoduleMatrix : (0 : ℝ) ≤ N := N.cast_nonneg
   push_cast
   obtain ⟨x, hx⟩ : ∃ x : ℝ, x = B + N + 2 := ⟨_, rfl⟩

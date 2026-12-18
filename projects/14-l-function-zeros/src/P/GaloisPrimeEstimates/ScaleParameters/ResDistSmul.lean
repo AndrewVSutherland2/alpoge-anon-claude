@@ -76,10 +76,10 @@ theorem algebraMapInProof_9 {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : 
     nlinarith
   exact algebraMapInProof_25 w (setoidKer hZImpl) hN he he1 hn
 
-theorem algebraMapInProof_14 (B : FamElimInrDepNilData) {N e : ℝ} (hN : 1 ≤ N) (he : 0 < e) (he1 : e ≤ 1)
-    (hn : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ N) :
-    w.IsHomogeneousSubalgebraCondition (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (10 * N ^ 2 / e) (2000 * (N + 1)) e := by
-  have hneg : B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry = B.g • w.A.F (PartitionPath.negativeStep ⊤ B.I) := rfl
+theorem algebraMapInProof_14 (B : RenamedBlock) {N e : ℝ} (hN : 1 ≤ N) (he : 0 < e) (he1 : e ≤ 1)
+    (hn : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ≤ N) :
+    w.IsHomogeneousSubalgebraCondition (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (10 * N ^ 2 / e) (2000 * (N + 1)) e := by
+  have hneg : B.smulNegCoordinateFiltration w.A.toGaussianGeometry = B.g • w.A.F (PartitionPath.negativeStep ⊤ B.I) := rfl
   have hg : radius (B.g • w.A.F (PartitionPath.negativeStep ⊤ B.I)) = radius (w.A.F (PartitionPath.negativeStep ⊤ B.I)) := by
     have h := _root_.dist_smul B.g (w.A.F (PartitionPath.negativeStep ⊤ B.I)) (0 : w.A.M.F)
     rw [valueEqZero_4] at h

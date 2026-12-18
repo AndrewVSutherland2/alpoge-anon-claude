@@ -187,7 +187,7 @@ theorem exceptionalLeErr {C T S M β n z t L D W ε evalTaylor_4 evalTaylor_3 o 
     have h1 : z ^ 2 ≤ S ^ 40 := le_trans hPowEqPowLePowLeft_36 (pow_le_pow_right₀ hS1 (by norm_num))
     have := mul_le_mul hz hz (by norm_num) hz0Impl.le
     linarith
-  have differentiableOnEqExp : Real.log (32 * (R + Rx + 4) * T) ≤ 4 * T := by
+  have argumentInProof_397 : Real.log (32 * (R + Rx + 4) * T) ≤ 4 * T := by
     have h1 : 32 * (R + Rx + 4) * T ≤ T ^ 4 := by
       have := mul_le_mul_of_nonneg_right hNormLeT hT0Impl.le
       have h2 := mul_le_mul_of_nonneg_right hByIdentity_636 (pow_nonneg hT0Impl.le 3)
@@ -202,7 +202,7 @@ theorem exceptionalLeErr {C T S M β n z t L D W ε evalTaylor_4 evalTaylor_3 o 
       have := mul_le_mul (show (1 : ℝ) ≤ 32 * (R + Rx + 4) by linarith) coefficientNormInProof zero_le_one (by linarith)
       linarith)
   have IndepMatrixCondition : 2000 * (R + Rx + 4) * Real.log (32 * (R + Rx + 4) * T) ≤ 1 / 2 * (M * β / z) := by
-    have h1 := mul_le_mul hNormLeT differentiableOnEqExp hLogNonneg (by positivity)
+    have h1 := mul_le_mul hNormLeT argumentInProof_397 hLogNonneg (by positivity)
     have hzT : 32000 * z ≤ T := by
       have h2 : z ^ 2 ≤ S ^ 40 := le_trans hPowEqPowLePowLeft_36 (pow_le_pow_right₀ hS1 (by norm_num))
       have := mul_le_mul_of_nonneg_right (show (32000 : ℝ) ≤ z by linarith) hz0Impl.le

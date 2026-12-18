@@ -30,7 +30,7 @@ theorem infinitePlaceLocalResolutionData_2 : ∀ infinitePlaceInProof k : ℕ, �
     ∀ (r : ℕ) (Θ : ι → MeasurableBddAboveCarrier L) (s : ℝ), (∀ b, MeasurableBddAboveCarrier.subringInProof_3 E.g m (Θ b)) → (∀ b, E.NeZeroSubmoduleCondition m r (E.Z ^ k')⁻¹ (Θ b)) →
       E.NumberFieldCloseLogHeightSetupData m r q → E.NumberFieldCloseLogHeightSetupData m r q' → (r : ℝ) ≤ E.Z ^ 3 → s ≤ E.A → E.g.β ≤ s → ∀ k₁ : κ,
       conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁))) (E.S.polynomialIdentity (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-               (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)) ≤ (E.Z ^ k)⁻¹ := by
+               (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb)) ≤ (E.Z ^ k)⁻¹ := by
   intro infinitePlaceInProof k
   obtain ⟨k', c₁, h₁⟩ := LocalResolutionData.localResolutionDataNeZero_3 (L := L) (infinitePlaceInProof + 2) k
   obtain ⟨c₂, h₂⟩ := IsGaloisProdCongrTheory.expIdentityBound_5 (L := L) infinitePlaceInProof
@@ -96,24 +96,24 @@ theorem infinitePlaceLocalResolutionData_2 : ∀ infinitePlaceInProof k : ℕ, �
     le_trans (by exact_mod_cast Fintype.card_subtype_le _) hι
   have ht1Impl : (s / (E.A : ℝ)).toNNReal ≤ 1 := Real.toNNReal_le_one.2 ((div_le_one hA0Impl).2 hsA)
   have hValuationPrimesDistinct : E.valuationPrimes (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-      (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by
+      (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) := by
     have h := h₃ E hMonoIdentity (ν := {b : ι // b ≠ detEqFromCols k₁}) (μ := Unit) m (fun b => Θ b.1) (fun _ => q')
       (fun b => Xb b.1) (fun _ => κ → expIdentity E.w.D q) (fun _ o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) (fun _ => 1)
       (fun _ => (s / (E.A : ℝ)).toNNReal) hCardEqBy_31
       (by simp only [Fintype.card_unit, Nat.cast_one]; exact one_le_pow₀ hZ1)
       (fun b => hToNNReal_13 b.1) (fun b => eqnsInProof_3 b.1) (fun _ => hSuppLogBound) (fun _ => hLogLeAdd_3) (fun _ => le_rfl) (fun _ => ht1Impl)
     rw [← hsub]
-    simpa [Finset.univ_unique, LocalResolutionData.artinLSeriesLocalResolutionData_2] using h
+    simpa [Finset.univ_unique, LocalResolutionData.shiftedEntropyFiltration] using h
   have hSubmoduleMatrixDistinct : IsFixedByStabilizer V (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-      (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by
+      (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) := by
     have hb : IsFixedByStabilizer V (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b))) :=
       (submoduleMatrixIsClosed V).1.spanInProof fun b hb => IsFixedByStabilizer.mono (E.ℛ.fix (Xb b) (hExpBound_12 b) hHcardHstalk (eqnsInProof_3 b)) fun ω ω' h =>
         congrFun (congrArg Prod.snd h) ⟨b, (Finset.mem_filter.1 hb).2⟩
-    have hA : IsFixedByStabilizer V (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := IsFixedByStabilizer.mono (submoduleMatrix_3 hSuppLogBound.1) fun ω ω' h => congrArg Prod.fst h
+    have hA : IsFixedByStabilizer V (E.shiftedEntropyFiltration detEqFromCols X Xb) := IsFixedByStabilizer.mono (submoduleMatrix_3 hSuppLogBound.1) fun ω ω' h => congrArg Prod.fst h
     exact (submoduleMatrixIsClosed V).1.box _ hb _ ((submoduleMatrixIsClosed V).1.smul _ _ hA)
   have hres := h₁ E hCoeffMemExpBound (ν := Unit) m r (fun _ => Θ (detEqFromCols k₁)) (fun _ => q) (fun _ => X k₁) (fun _ => Ê) V
     (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-      (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)
+      (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb)
     (by simp only [Fintype.card_unit, Nat.cast_one]; exact one_le_pow₀ hZ1) realInProof_34 hr (fun _ => hToNNReal)
     (fun _ => evalInProof_33 _) (fun _ => hS) hJImpl hUV (fun _ => hHS_4) hValuationPrimesDistinct hshapeImpl.2.2.2.2.2 hSubmoduleMatrixDistinct
   have hsum : E.spanUniv (fun _ : Unit => Θ (detEqFromCols k₁)) (fun _ => q) (fun _ => X k₁) = E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁) := by

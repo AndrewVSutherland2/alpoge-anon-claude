@@ -59,9 +59,9 @@ theorem commuteMatrix_2 (a b : FlipCondition n R) : Commute (matrixInProof_89 a)
 theorem commuteMatrix (a b : FlipCondition n R) : Commute (endInProof_4 a) (matrixInProof_60 b) :=
   show endInProof_4 a * matrixInProof_60 b = matrixInProof_60 b * endInProof_4 a from aEqB_11 fun _ _ => by simp only [Module.End.mul_apply, matrixEqMul_11, toLin'ApplyEndEq]
 section
-variable (u : IsUnit (isKillingDistinct L R).det)
+variable (u : IsUnit (killingMatrix L R).det)
 include u
-theorem rep (φ : MatrixMvPolynomialCondition n R →ₗ[R] R) : ∃ y, ∀ x, x ⬝ᵥ isKillingDistinct L R *ᵥ y = φ x := ⟨(isKillingDistinct L R)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
+theorem rep (φ : MatrixMvPolynomialCondition n R →ₗ[R] R) : ∃ y, ∀ x, x ⬝ᵥ killingMatrix L R *ᵥ y = φ x := ⟨(killingMatrix L R)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
   rw [mulVec_mulVec, mul_nonsing_inv _ u, one_mulVec]
   exact ((congrArg φ (pi_eq_sum_univ' x)).trans (by simp only [map_sum, map_smul]; rfl)).symm⟩
 theorem valuationBound_6 {δ : FlipCondition n R} (d : ∀ x, ad L R (δ *ᵥ x) = δ * ad L R x - ad L R x * δ) : ∃ y, δ = ad L R y := by
@@ -136,7 +136,7 @@ theorem liftZeroAdd (r : CoeffEvalCondition ρ L h) (x : MatrixMvPolynomialCondi
     have := (matrixMulAssoc_8 B B').mul A (S * V)
     rwa [← mul_assoc, mul_assoc A, ← k, mul_assoc, hV, mul_one] at this
   rwa [algebraMapIdentity_2, show evalRingHom 1 ∘ (C ∘ h + (X : R[X]) • C ∘ (x - h)) = x from funext fun i => by simp] at this
-variable (u : (isKillingDistinct L ℚ).det ≠ 0) (r : CoeffEvalCondition ρ L h)
+variable (u : (killingMatrix L ℚ).det ≠ 0) (r : CoeffEvalCondition ρ L h)
 include u r
 theorem powSuccZeroMul (a : MvPolynomialIsHomogeneousCondition L (1 + g)) (z : IsNilpotent g) : CardMonoCondition ρ g := by
   obtain ⟨k, z⟩ := z
@@ -146,7 +146,7 @@ theorem powSuccZeroMul (a : MvPolynomialIsHomogeneousCondition L (1 + g)) (z : I
       rw [IsNilpotent.exp_add_of_commute (commuteMatrix N N) (fromBlocksInProof_2.aevalEqZero_2 n1) (mulOneEnd.aevalEqZero_2 n1), ← germInProof.ex n1, ← fromBlocksInProof_2.ex n1, ← mulOneEnd.ex n1, n2Impl]
       exact LinearMap.ext fun x => by rw [Module.End.mul_apply, matrixEqMul_15, toLin'ApplyEndEq, matrixEqMul_11]; exact a x)
   obtain ⟨y, rfl⟩ := valuationBound_6 (L := L) (δ := N) (by
-    rw [show isKillingDistinct L R = (algebraMap ℚ R).mapMatrix (isKillingDistinct L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ R) _).symm,
+    rw [show killingMatrix L R = (algebraMap ℚ R).mapMatrix (killingMatrix L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ R) _).symm,
       ← RingHom.map_det]
     exact u.isUnit.map _) fun x => eq_sub_of_add_eq (by
       have := (LinearMap.congr_fun q x).symm

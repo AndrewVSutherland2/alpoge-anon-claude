@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open IsLocalRing
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable.CoeffSingleSameSinglePowTheory
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {R R' : Type} [CommRing R] [CommRing R']

@@ -44,7 +44,7 @@ theorem primrecSuccSpanRange : LiftConditionCondition_15 := by
     rfl)
   have analyticAtInProof := ((co _).2.2.2 f1).1
   have μb : b.1 μ ≠ 0 := fun h => by simp [hμ, h, valueEqZero_57] at analyticAtInProof
-  have valueNeZero_2 : μ ≠ 0 := (map_ne_zero _).mp μb
+  have argumentInProof_443 : μ ≠ 0 := (map_ne_zero _).mp μb
   have μ1 : b.1 μ < 1 := (iffUnfoldNegPos μb).mp (hμ ▸ analyticAtInProof)
   have powBoundInProof_77 : M.mvPolynomialEqEval_2 X k (S.topInProof β).1 t = b.1 μ := by
     have comapIffValuation := T.loc.parInProof_4 L Ω F t₀ hB X b S M hM _ f1
@@ -52,10 +52,10 @@ theorem primrecSuccSpanRange : LiftConditionCondition_15 := by
     have a2 := (comapIffValuation _ (fun x hx => x.inrOrderIdentity hC (powerSeries _) (z1Impl x hx)) (by rw [map_inv₀, v1, inv_one])).1
     rw [hM.redIdentity_2 v1, PlaceImpl.orderIdentity _ hC.unfoldVAdd ((hM.redIff v1.le).mp v1), h1Impl, map_inv₀, logInvEq] at a2
     rw [h1Impl] at a1
-    have finsuppStrictBound : M.v (S.topInProof (S.signIdentity β)).1 (t * M.gen X (S.signIdentity β) ^ k) ≠ 0 := (map_ne_zero _).mpr (powerSeries _)
+    have argumentInProof_399 : M.v (S.topInProof (S.signIdentity β)).1 (t * M.gen X (S.signIdentity β) ^ k) ≠ 0 := (map_ne_zero _).mpr (powerSeries _)
     rw [← tt, ← (grImpl _ k t).2.1, zpow_natCast]
     push_cast at a1 a2
-    exact le_antisymm ((iffUnfoldNegLeNegIff μb finsuppStrictBound).mp (by linarith)) ((iffUnfoldNegLeNegIff finsuppStrictBound μb).mp (by linarith))
+    exact le_antisymm ((iffUnfoldNegLeNegIff μb argumentInProof_399).mp (by linarith)) ((iffUnfoldNegLeNegIff argumentInProof_399 μb).mp (by linarith))
   have natDegreeBound : ∀ γ, (∀ x, M.Over x γ → x.valuationIdentity (t * M.gen X γ ^ k) = 0) → b.1 μ ≤ M.mvPolynomialEqEval_2 X k γ.1 t →
       b.1 μ ≤ M.mvPolynomialEqEval_2 X k (S.topInProof γ).1 t → ∃ u ∈ M.idealMvPowerSeries γ, algebraMap Ω F μ = t * M.gen X γ ^ k * u := fun γ a1 a2 a3 => by
     rw [← (grImpl γ k t).1, zpow_natCast] at a2
@@ -106,7 +106,7 @@ theorem primrecSuccSpanRange : LiftConditionCondition_15 := by
     refine ⟨_, m1, g, hg, ?_, e2⟩
     obtain ⟨s1, s2⟩ := smImpl _ m1 _ e2
     rw [K.smul, mul_eq_left₀ μb] at s1
-    rw [K.qEqIdeal _ _ μ⁻¹ (by rwa [inv_smul_smul₀ valueNeZero_2]), inv_smul_smul₀ valueNeZero_2] at s2
+    rw [K.qEqIdeal _ _ μ⁻¹ (by rwa [inv_smul_smul₀ argumentInProof_443]), inv_smul_smul₀ argumentInProof_443] at s2
     rw [ValuationRedRedData.ev, hm.redEqTop_3 (fun c hc => b.algebraMapEqOne hc) hg]
     exact (PlaceImpl.valuationIdentityIff_2 _ hC ((hM.redIff s1.le).mp s1) (.inr s2.ge)).mpr s2
 

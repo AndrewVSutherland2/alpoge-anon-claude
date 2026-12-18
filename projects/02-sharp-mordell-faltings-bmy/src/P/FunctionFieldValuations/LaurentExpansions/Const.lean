@@ -92,7 +92,7 @@ theorem logInProof_88 (_h : ValuationSubringData_26) : LaurentExpansions.PrimeNe
     (by omega) (FiniteDimensionalRangeFiniteRangeTheory.valueNeZero_194 _ ha) one_ne_zero one_ne_zero (finiteDimensionalFieldRange (σ : E →+* K) T
       (fun Δ => (x.ev (t⁻¹ / Δ.u))⁻¹) fun v => (hμ' v).imp fun _ h => ⟨h.1, by rw [map_inv₀, h.2.1]⟩)
     (fun v => ?_) fun v => ?_
-  · simp only [FiniteDimensionalRangeFiniteRangeTheory.subEqSubmoduleSystem, Nat.cast_one, one_mul, logHeight_one, sub_zero, map_inv₀, Real.log_inv, mul_neg,
+  · simp only [FiniteDimensionalRangeFiniteRangeTheory.logHeight_comp_ringHom, Nat.cast_one, one_mul, logHeight_one, sub_zero, map_inv₀, Real.log_inv, mul_neg,
       Finset.sum_neg_distrib, finsum_neg_distrib, a, logHeight_comp_equiv] at this
     have p : (0 : ℝ) < finrank ℚ E := Nat.cast_pos.2 finrank_pos
     have p' : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 finrank_pos

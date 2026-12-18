@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.OddGcd
 
 noncomputable section
 namespace Arithmetic.LevelSeven.ExplicitInequalitiesImpl
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField NumberField Height Module
 
 section SectionsConesFramesSeparatesData
 def Bounded (g : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=
@@ -62,8 +62,8 @@ def CellData (a b d : ℤ) (L : Type) [Field L] [Algebra ℚ L] (x y : L) : Prop
     O.valuation (x - algebraMap ℚ L (a / b)) < 1 ∧ O.valuation (y - algebraMap ℚ L (d / b)) < 1
 def finInf (a : Fin 7) : ℕ := if a = 0 then 1 else (6 + (a : ℕ)) / a
 def FormsNcardCondition {L : Type} [Field L] [Algebra ℚ L] (x y : L) : Prop := ∃ (T : Finset (Valuation L Γ)) (dg : _ → ℕ)
-  (cl : _ → Fin 4 × Fin 7), (∀ v, v ∈ T ↔ PlaceImpl ℚ v ∧ (∃ t, primrecSucc (v t) = 1) ∧ v (Polynomial.aeval x f) < 1) ∧
-  (∀ v ∈ T, ((cl v).2 = 0 ∨ primrecSucc (v (natDegreeNeEval c 1 x y (cl v).1)) = (cl v).2) ∧ ∀ g : Fin (dg v + 1) → L, (∀ j, v (g j) ≤ 1) →
+  (cl : _ → Fin 4 × Fin 7), (∀ v, v ∈ T ↔ PlaceImpl ℚ v ∧ (∃ t, ord (v t) = 1) ∧ v (Polynomial.aeval x f) < 1) ∧
+  (∀ v ∈ T, ((cl v).2 = 0 ∨ ord (v (natDegreeNeEval c 1 x y (cl v).1)) = (cl v).2) ∧ ∀ g : Fin (dg v + 1) → L, (∀ j, v (g j) ≤ 1) →
     ∃ q : Fin (dg v + 1) → ℚ, q ≠ 0 ∧ v (∑ j, q j • g j) < 1) ∧
   ∑ v ∈ T, dg v * (84 / finInf (cl v).2) + 168 * Ψ.totalDegree < 84 * Ψ.totalDegree * f.natDegree
 

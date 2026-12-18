@@ -175,7 +175,7 @@ private lemma baseChangeLeTwoCubic {C : ℕ → ℕ → ℕ} {P R : ℕ → ℕ}
   have mvPowerSeriesPderiv := (hdescInProof_3 (2 * n + 1) W hΔ hminImpl).1
   rw [hidx] at mvPowerSeriesPderiv
   have hR := updateInProof_19 k W hΔ hminImpl Q hQ
-  have differentiableOnEqExp := oneLeLog_15 W hΔ
+  have argumentInProof_397 := oneLeLog_15 W hΔ
   have hValueNonneg : 0 < δ := by
     rw [hδ]
     positivity
@@ -185,7 +185,7 @@ private lemma baseChangeLeTwoCubic {C : ℕ → ℕ → ℕ} {P R : ℕ → ℕ}
   set Ω := twoCubicInProof (W.map (Int.castRingHom ℝ))
   set ρ := canonicalHeightsPoly (W.baseChange ℚ) Q
   set N := (corollariesInProof_3 W : ℝ)
-  have hMulEqLeTrans_3 : 1 ≤ (R k : ℝ) * ρ := le_trans (one_le_pow₀ differentiableOnEqExp) hR
+  have hMulEqLeTrans_3 : 1 ≤ (R k : ℝ) * ρ := le_trans (one_le_pow₀ argumentInProof_397) hR
   have hMem_49 : 1 ≤ (P (2 * n + 1) : ℝ) * (N ^ (1 / 2 + δ) * Ω) := by
     have hsplit : N ^ (1 / 2 + δ) * N ^ (-(1 / 2 + δ / 2)) = N ^ (δ / 2) := by
       rw [← rpow_add hNpos]
@@ -327,14 +327,14 @@ private lemma padicValNatLePadicValRat {m l : ℕ} {C : ℕ → ℕ → ℕ} {P 
     have addBound_7 : (t : ℝ) ≤ 3 * p₀ := by exact_mod_cast htle
     have hclImpl : (c : ℝ) * p₀ ≤ (m * log (2 * M)) * (l * log (2 * M)) :=
       mul_le_mul hcCImpl hContDiffAtIdentity (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) hX.le)
-    have differentiableOnEqExp := logLePow_14 hM1 n hδ
+    have argumentInProof_397 := logLePow_14 hM1 n hδ
     rw [hSpecEqFromSpec]
     calc (c : ℝ) * t ≤ c * (3 * p₀) := mul_le_mul_of_nonneg_left addBound_7 (Nat.cast_nonneg _)
       _ = 3 * (c * p₀) := by ring
       _ ≤ 3 * ((m * log (2 * M)) * (l * log (2 * M))) := by linarith
       _ = 3 * m * l * log (2 * M) ^ 2 := by ring
       _ ≤ 3 * m * l * (32 * ((n : ℝ) + 1) ^ 2 * (M : ℝ) ^ (δ / 2)) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have hBaseMembership : ‖G 1‖ ≤ (C 0 (4 * n + 3) : ℝ) * (M : ℝ) ^ (θ + δ / 4) := by
     have := hCoeffInProof_15 0 (4 * n + 3) M f a G θ hM hf hE.2.1 hR hG hθ
     rw [iteratedDeriv_zero, hidx] at this

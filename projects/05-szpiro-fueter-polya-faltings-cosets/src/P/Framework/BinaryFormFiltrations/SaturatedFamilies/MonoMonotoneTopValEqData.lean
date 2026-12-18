@@ -91,11 +91,11 @@ structure MonoMonotoneTopValEqData {L : Type*} [CompleteRankLattice L] (f : Satu
   val_eq : ∀ 𝔟, val (f 𝔟) = q * 𝔟.rank
 
 theorem oneMulGt {p : K × K} (hp : p ≠ 0) : MonoMonotoneTopValEqData (fun 𝔟 : SaturatedFamily M => 𝔟.fiber p) 1 :=
-  ⟨fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe h p, SaturatedFamily.constEqS _ p, fun 𝔟 => (𝔟.tendstoNhdsUniqueEq hp).trans (one_mul _).symm⟩
+  ⟨fun _ _ h => SaturatedFamily.fiber_mono h p, SaturatedFamily.constEqS _ p, fun 𝔟 => (𝔟.tendstoNhdsUniqueEq hp).trans (one_mul _).symm⟩
 
 theorem constIdentityMulIdentityGt {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (q : ℕ) :
-    MonoMonotoneTopValEqData (fun 𝔟 : SaturatedFamily M => 𝔟.supportMemIdeal g q) q :=
-  ⟨fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe_2 h g q, (SaturatedFamily.constIdentity _ hg q).trans subEqTop, fun 𝔟 => 𝔟.mulIdentity_17 hg q⟩
+    MonoMonotoneTopValEqData (fun 𝔟 : SaturatedFamily M => 𝔟.truncComap g q) q :=
+  ⟨fun _ _ h => SaturatedFamily.truncComap_mono h g q, (SaturatedFamily.constIdentity _ hg q).trans subEqTop, fun 𝔟 => 𝔟.mulIdentity_17 hg q⟩
 
 namespace MonoMonotoneTopValEqData
 variable {L : Type*} [CompleteRankLattice L] {f : SaturatedFamily M → L} {q : ℝ} (h : MonoMonotoneTopValEqData f q) {c c' : SaturatedFiltration M} {x y : L2Filtration L}

@@ -1,5 +1,5 @@
 import Mathlib
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 
 set_option autoImplicit false
 noncomputable section
@@ -185,10 +185,10 @@ theorem valInProof_23 : Val A x (1 : T.F) 1 :=
 theorem valInProof_31 {a : T.F} {c : ℂ} (h : Val A x a c) (hc0 : c ≠ 0) : Val A x a⁻¹ c⁻¹ := by
   obtain ⟨j, f, hf, g, hg, hdfImpl, torsionPoints, hx, ha, hc⟩ := h
   have hfx : T.ev x f ≠ 0 := by rw [← hc]; exact mul_ne_zero hc0 hx
-  have rEqZero : T.ι f ≠ 0 := by
+  have argumentInProof_438 : T.ι f ≠ 0 := by
     intro h0; apply hfx
     rw [(IsFractionRing.injective T.R T.Ω (h0.trans (map_zero _).symm)), map_zero]
-  have hφ : T.φ a ≠ 0 := by intro h0; apply rEqZero; rw [← ha, h0, zero_mul]
+  have hφ : T.φ a ≠ 0 := by intro h0; apply argumentInProof_438; rw [← ha, h0, zero_mul]
   refine ⟨j, g, hg, f, hf, torsionPoints, hdfImpl, hfx, ?_, ?_⟩
   · rw [map_inv₀, ← ha]; field_simp
   · rw [← hc]; field_simp
@@ -475,7 +475,7 @@ theorem matrixIdentity_893 (m : T.AlgebraicNumbersMatrixIntermediate) (I : Fin (
   have hMapZeroIdentity_2 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) (m.J I) := by
     apply matrixInProof_912 hg10 hg1
     rw [hMulIdentity_10, show T.k * (T.n + 1) + 1 + j1Impl = 1 * (T.k * (T.n + 1)) + (1 + j1Impl) by ring]
-    exact matrixInProof_769 (matrixInProof_895 (m.z1Impl (I 0)) _) (matrixInProof_769 T.hNeInProof_2.2 hf1)
+    exact matrixInProof_769 (matrixInProof_895 (m.z1Impl (I 0)) _) (matrixInProof_769 T.nu_ne_zero_and_weight_one.2 hf1)
   have hMatrixEqBy_13 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) tendstoGtAtTop := by
     obtain ⟨j2Impl, f2, g2, hf2, hg2, he2Impl⟩ := (T.rangeIff _).1 (RingHom.mem_range_self T.φ (d i u))
     by_cases hPowIdentity_37 : g2 = 0
@@ -624,7 +624,7 @@ theorem subringBound_31 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a 
   obtain ⟨b, hb, hbf⟩ := Subring.mem_map.1 ((Subring.closure_le.2 submoduleSpanInProof_54) h1)
   rwa [← T.φ.injective hbf]
 
-theorem existsRelativeInequalityAt_9 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (x : T.X) (hx : T.ev x a.u ≠ 0) : ∃ ε, a.RelativeInequalityAt x ε := by
+theorem existsIsEvalAt_9 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (x : T.X) (hx : T.ev x a.u ≠ 0) : ∃ ε, a.IsEvalAt x ε := by
   have hz0Impl : T.ev x (m.z (a.I 0)) ≠ 0 := by
     obtain ⟨-, c, -, u', hu, -⟩ := a.hu
     rw [hu, map_mul, map_mul, map_mul] at hx
@@ -846,8 +846,8 @@ theorem f1EqF2 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continu
   rw [← hBEqSubtype]
   exact hb
 
-theorem existsRelativeInequalityAtToRingHom (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (hu0 : a.u ≠ 0) (ε : a.A →+* ℂ) :
-    ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.RelativeInequalityAt x (σ.toRingHom.comp ε) := by
+theorem existsIsEvalAtToRingHom (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (hu0 : a.u ≠ 0) (ε : a.A →+* ℂ) :
+    ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.IsEvalAt x (σ.toRingHom.comp ε) := by
   classical
   obtain ⟨S, _, ι, j, θ, σ, hι, hMapNeZeroDistinct, naturalInProof_59, hint⟩ := existsInjectiveAlgebraicNumbers (algebraicNumbers_21 T) a.A ε
   have hcst := qIdentity_32 (algebraicNumbers_21 T) ι θ hι hint
@@ -976,6 +976,6 @@ theorem existsRelativeInequalityAtToRingHom (m : T.AlgebraicNumbersMatrixInterme
 end aInProof_27
 
 theorem finiteTypeInProof : FamIsAlgClosedCondition := fun T m n =>
-  ⟨fun a => ⟨finiteTypeInProof_8 m a, existsRelativeInequalityAt_9 m a, fun hu0 ε => existsRelativeInequalityAtToRingHom m a hu0 ε⟩, fun u hu => powEqSum_13 m u hu⟩
+  ⟨fun a => ⟨finiteTypeInProof_8 m a, existsIsEvalAt_9 m a, fun hu0 ε => existsIsEvalAtToRingHom m a hu0 ε⟩, fun u hu => powEqSum_13 m u hu⟩
 
 end PureShimura.IntegralLieConnections

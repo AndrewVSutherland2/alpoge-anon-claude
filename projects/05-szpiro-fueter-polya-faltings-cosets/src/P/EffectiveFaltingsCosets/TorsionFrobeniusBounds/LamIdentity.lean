@@ -15,8 +15,8 @@ private theorem algebraMapIdentity_19 (σ : Ω ≃ₐ[S.k] Ω) (e : S.E) :
     ∃ e', algebraMap S.E Ω e' = σ (algebraMap S.E Ω e) := by
   haveI : IsAlgClosed S.E := IsAlgClosure.isAlgClosed S.k
   have hint : IsIntegral S.k e := Algebra.IsIntegral.isIntegral e
-  have rEqZero : (minpoly S.k e).map (algebraMap S.k S.E) ≠ 0 := Polynomial.map_ne_zero (minpoly.ne_zero hint)
-  refine Polynomial.Splits.mem_range_of_isRoot (IsAlgClosed.splits _) rEqZero ?_
+  have argumentInProof_438 : (minpoly S.k e).map (algebraMap S.k S.E) ≠ 0 := Polynomial.map_ne_zero (minpoly.ne_zero hint)
+  refine Polynomial.Splits.mem_range_of_isRoot (IsAlgClosed.splits _) argumentInProof_438 ?_
   rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq, Polynomial.IsRoot, Polynomial.eval_map_algebraMap,
     Polynomial.aeval_algHom_apply, Polynomial.aeval_algebraMap_apply, minpoly.aeval, map_zero, map_zero]
 

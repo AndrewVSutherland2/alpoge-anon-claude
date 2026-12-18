@@ -32,9 +32,9 @@ theorem filterInProof_17 {u : ℕ → ℕ} {t : ℝ} (ht : 0 < t)
   by_contra hlt
   rcases (show u i = 0 ∨ u i = 1 by omega) with h0 | h0 <;> simp [h0] at hi
 
-theorem monoLeTrans {u v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v)) (h : ∀ i, u i ≤ v i) : R.FilterExpCondition_2 (coeffEqSupport u) := by
+theorem monoLeTrans {u v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (castNatSeq v)) (h : ∀ i, u i ≤ v i) : R.FilterExpCondition_2 (castNatSeq u) := by
   obtain ⟨C, hC⟩ := hvImpl
   refine ⟨C, hC.mono fun i hi => le_trans ?_ hi⟩
-  simpa [coeffEqSupport] using (Nat.cast_le (α := ℝ)).2 (h i)
+  simpa [castNatSeq] using (Nat.cast_le (α := ℝ)).2 (h i)
 
 end ArithmeticProofFramework.Ultralimits.SqueezeZeroNormDivAtTopTheory

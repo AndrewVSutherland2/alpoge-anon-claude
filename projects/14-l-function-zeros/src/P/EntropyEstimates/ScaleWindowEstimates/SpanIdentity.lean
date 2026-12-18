@@ -31,7 +31,7 @@ theorem isUnitIdentity_3 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} (hm1
     sc.ω.EvalGtNcardCondition ((Fintype.card (matrixInProof_2 κ m) + 1) * sc.e) fun P =>
       ∀ E' : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), (∀ α, ZModCondition_2 τ' (E' α) (lieLeNorm (X α))) →
         dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => wt α • (J α).Y (X α)))
-          (boxSum Finset.univ fun α => wt α • w.coneImpl P sc.n a (E' α)) ≤
+          (boxSum Finset.univ fun α => wt α • w.localDigitFiltration P sc.n a (E' α)) ≤
         20 * (Fintype.card (matrixInProof_2 κ m) + 1) * (m * sc.e) + sc.e +
           Fintype.card (matrixInProof_2 κ m) * (m * (sc.e + 4 * toFunToLex (2 * τ') sc.T)) := by
   classical
@@ -64,7 +64,7 @@ theorem isUnitIdentity_3 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} (hm1
   choose J' hJ' using hLe_96
   have hCardEqStep := sc.ω.inductionOnEmptyMem Finset.univ (fun _ => sc.e)
     (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 τ' E (lieLeNorm (X α)) →
-      dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.coneImpl P sc.n a E) ≤ sc.e + 4 * toFunToLex (2 * τ') sc.T)
+      dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.localDigitFiltration P sc.n a E) ≤ sc.e + 4 * toFunToLex (2 * τ') sc.T)
     (fun α _ => by
       have h := (J' α).names (X α) (hX α)
       rw [hJ' α] at h
@@ -95,13 +95,13 @@ theorem isUnitIdentity_3 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} (hm1
   · rintro P _ ⟨hn, hs⟩ E' hEImpl
     simp only [one_smul] at hs
     calc dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => wt α • (J α).Y (X α)))
-          (boxSum Finset.univ fun α => wt α • w.coneImpl P sc.n a (E' α))
+          (boxSum Finset.univ fun α => wt α • w.localDigitFiltration P sc.n a (E' α))
         ≤ dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => wt α • (J α).Y (X α)))
             (boxSum Finset.univ fun α => w.A.reduceFiltration P (wt α • (J α).Y (X α))) +
           dist (boxSum Finset.univ fun α => w.A.reduceFiltration P (wt α • (J α).Y (X α)))
-            (boxSum Finset.univ fun α => wt α • w.coneImpl P sc.n a (E' α)) := dist_triangle _ _ _
+            (boxSum Finset.univ fun α => wt α • w.localDigitFiltration P sc.n a (E' α)) := dist_triangle _ _ _
       _ ≤ (20 * ((N + 1 : ℕ) : ℝ) * (m * sc.e) + sc.e) +
-          ∑ α, dist (w.A.reduceFiltration P (wt α • (J α).Y (X α))) (wt α • w.coneImpl P sc.n a (E' α)) :=
+          ∑ α, dist (w.A.reduceFiltration P (wt α • (J α).Y (X α))) (wt α • w.localDigitFiltration P sc.n a (E' α)) :=
           add_le_add hs (distBound_7 _ _ _)
       _ ≤ (20 * ((N + 1 : ℕ) : ℝ) * (m * sc.e) + sc.e) +
           ∑ _α : matrixInProof_2 κ m, (m : ℝ) * (sc.e + 4 * toFunToLex (2 * τ') sc.T) := by
@@ -142,7 +142,7 @@ variable {P : Nat.Primes} (h7 : 7 ≤ (P : ℕ))
 
 theorem sysMemMatrixCondition {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     {E' : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hEImpl : IsUniformLocal fun o α => E' α o) :
-    ∃ 𝒦 : Set (w.core P).W'.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ α, spanRange (w.sys P h7) n a (E' α) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set (w.core P).W'.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ α, spanRange (w.sys P h7) n a (E' α) ∈ 𝒦) ∧
       ∀ y ∈ 𝒦, IsPolarToInvariants y :=
   matrixConditionMembership (cardZModGt hEImpl) fun α =>
     ⟨(Cone.spanRange_4 (w.sys P h7) ha).isCentered _ (evalAddMonoidHomZMod hEImpl α),
@@ -151,7 +151,7 @@ theorem sysMemMatrixCondition {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha :
 theorem coreSys {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (b : ℤ)
     (E : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hEImpl : IsUniformLocal fun o α => existsEquivPerm (κ := κ) (Q := fun _ : Fin (m + 1) => (P : ℕ) ^ n) b (fun β => E β o) α)
-    {𝒦 : Set (w.core P).W'.M.F} (hK : SmulBoxMatrixInfixlData 𝒦)
+    {𝒦 : Set (w.core P).W'.M.F} (hK : IsPairingAdditiveCone 𝒦)
     (hmem : ∀ α, spanRange (w.sys P h7) n a
       (fun o => existsEquivPerm (κ := κ) (Q := fun _ : Fin (m + 1) => (P : ℕ) ^ n) b (fun β => E β o) α) ∈ 𝒦) :
     (boxSum Finset.univ fun k : Fin κ =>
@@ -185,7 +185,7 @@ theorem coreSys {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCon
         exact hprodImpl.symm
 
 theorem spanIdentity_134 {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (E : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
-    (squarefreeInProof_10 : ∀ α, IsUniformLocal (E α)) {𝒦 : Set (w.core P).W'.M.F} (hK : SmulBoxMatrixInfixlData 𝒦)
+    (squarefreeInProof_10 : ∀ α, IsUniformLocal (E α)) {𝒦 : Set (w.core P).W'.M.F} (hK : IsPairingAdditiveCone 𝒦)
     (hmem : ∀ α : matrixInProof_2 κ m, spanRange (w.sys P h7) n a (E (α.1, Fin.rev α.2)) ∈ 𝒦) :
     (boxSum Finset.univ fun k : Fin κ =>
       coneRev (w.sys P h7) n (fun i : Fin (m + 1) => ((m : ℕ) - (i : ℕ)) • a) (fun o i => E (k, i) o) none) =

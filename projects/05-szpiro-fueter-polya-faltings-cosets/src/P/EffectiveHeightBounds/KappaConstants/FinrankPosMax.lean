@@ -52,13 +52,13 @@ theorem finrankPosMax : NumberFieldFinrankCondition_171 := by
       rw [InfinitePlace.pos_iff]
       exact_mod_cast hx
     have h1 : 1 ≤ w (x : F) * H ^ (d - 1) := hN1.trans (key w)
-    have differentiableOnEqExp : 0 ≤ Real.log (w (x : F)) + ((d - 1 : ℕ) : ℝ) * Real.log H := by
+    have argumentInProof_397 : 0 ≤ Real.log (w (x : F)) + ((d - 1 : ℕ) : ℝ) * Real.log H := by
       rw [← Real.log_pow, ← Real.log_mul hw0.ne' (by positivity)]
       exact Real.log_nonneg h1
     rw [hlh]
     have hc : ((d - 1 : ℕ) : ℝ) = (d : ℝ) - 1 := by
       rw [Nat.cast_sub hd1Impl, Nat.cast_one]
-    rw [hc] at differentiableOnEqExp
+    rw [hc] at argumentInProof_397
     linarith
 
 end Arithmetic.Roth.Subspace

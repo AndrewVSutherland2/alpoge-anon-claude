@@ -2,7 +2,7 @@ import P.MumfordTateHeights.SymplecticBlockEmbeddings.InlInr
 
 set_option autoImplicit false
 open PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory (submoduleInProof_35 inlInr_2 adjoinMembership mulLePow_21 powBoundInProof_201 mvPolynomialGt_2 mvPolynomialGt)
-variable {R₀ : ℕ} (B₀ : PureShimuraBounds.ContainsSpecialLinearImpl R₀)
+variable {R₀ : ℕ} (B₀ : PureShimuraBounds.IsLarge R₀)
 
 section
 
@@ -131,7 +131,7 @@ namespace PureShimura.SymplecticEmbeddings
 open Matrix SiegelModularVarieties SiegelModularVarieties.ThetaGaloisAction
 open scoped Kronecker
 variable {g : ℕ}
-theorem submoduleInProof_449 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (s3Impl : NumberFieldIndepConditionCondition) {g : ℕ} (z₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subringMvPolynomial g R₀) : submoduleInProof_35 20 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.SubmoduleSubsemiringDepCondition g) := by
+theorem submoduleInProof_449 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (s3Impl : NumberFieldIndepConditionCondition) {g : ℕ} (z₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subringMvPolynomial g R₀) : submoduleInProof_35 20 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.SubmoduleSubsemiringDepCondition g) := by
   obtain ⟨c₀, c₁, c₂, C, ⟨c0, red⟩, ⟨c1, s4Impl⟩, ⟨c2, s1⟩, mulBoundInProof, hA⟩ := z₀.red
   have c3Impl := lt_min c1 c2
   replace mulBoundInProof := PureShimura.R.matrixMatrixIdentity_8 mulBoundInProof
@@ -259,7 +259,7 @@ noncomputable section
 namespace PureShimura.SymplecticEmbeddings
 open Matrix Complex SiegelModularVarieties SiegelModularVarieties.MumfordTateBounds IntermediateField
 variable {g : ℕ}
-theorem submoduleSubmoduleElim (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (dbImpl : StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) {g : ℕ} (z₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subringMvPolynomial g R₀) : submoduleInProof_35 10 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleElim_3 g) := by
+theorem submoduleSubmoduleElim (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (dbImpl : StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) {g : ℕ} (z₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subringMvPolynomial g R₀) : submoduleInProof_35 10 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleElim_3 g) := by
   obtain ⟨M, m₀, hM, d, ⟨_, 𝒯, b⟩, a1, -⟩ := z₀.subMembership
   have d3 : 3 ∣ M := dvd_trans ⟨4, rfl⟩ d
   have continuousLinearMapInProof := subalgebraSubmoduleMatrix_6 l2Impl (ThetaGaloisAction.srcTgt l1 l2Impl) dbImpl c2 hM (dvd_trans ⟨3, rfl⟩ d) b a1
@@ -354,7 +354,7 @@ open SiegelModularVarieties.MumfordTateBounds (snocLast ArithmeticActionSpanBoun
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ} (k : snocLast) (τ : Pt g) {N N' : ℕ}
 variable {k τ}
-theorem submoduleSubmoduleElim_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (a1 : FromBlocksUCondition) (dbImpl : StdIntermediateFieldCondition)
+theorem submoduleSubmoduleElim_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (a1 : FromBlocksUCondition) (dbImpl : StdIntermediateFieldCondition)
     (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) {g : ℕ} (z₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subringMvPolynomial g R₀) (z₁ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subringMvPolynomial (subgroupInProof_4 g) R₀) : submoduleInProof_35 30 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleElim_5 g) := by
   obtain ⟨c, c₀, d1⟩ := castBound B₀ l2Impl logLeMul dimInProof_3 dimInProof_2 dimInProof_5 dbImpl f1 z₀
   obtain ⟨e, e₀, d2⟩ := castBound B₀ l2Impl logLeMul dimInProof_3 dimInProof_2 dimInProof_5 dbImpl f1 z₁
@@ -391,7 +391,7 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.FactPrimeTwoIntroLeftTheory
-open Matrix BinaryPolynomialImpl Filter Topology IntermediateField
+open Matrix MatrixLieAlgebras Filter Topology IntermediateField
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity derivationInProof)
 theorem submoduleSubmoduleIdeal (a3 : SiegelModularVarieties.CoreConditionToRCondition) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (coeffIffRange : CoreConditionCondition) (matrixInProof_26 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (algebraMapEqSingle : SubfieldSubringCondition_2) (S : EvenAevalIdentityValuationData) (D : Dt) {g : ℕ} (z₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subringMvPolynomial g R₀) :
     submoduleInProof_35 9 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleIdeal S D g) := by

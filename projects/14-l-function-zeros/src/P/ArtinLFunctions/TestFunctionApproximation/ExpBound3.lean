@@ -85,7 +85,7 @@ theorem expBound_55 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 :
       _ ≤ Real.exp (11 / 40 * T) * Real.exp ((ε + 1 / 2) * T) := by gcongr
       _ ≤ _ := h5
   have hnpos : (0 : ℝ) < expInProof_42 ε T Δ r := lt_of_lt_of_le (Real.exp_pos _) (hE1.trans hn1)
-  have differentiableOnEqExp : Real.log (expInProof_42 ε T Δ r) ≤ (2 * ε * T + r * Δ) / 2 + Real.log (2 / ε) := by
+  have argumentInProof_397 : Real.log (expInProof_42 ε T Δ r) ≤ (2 * ε * T + r * Δ) / 2 + Real.log (2 / ε) := by
     have hPowBoundEqZero : 1 ≤ E := le_trans (Real.one_le_exp (by positivity)) hE1
     have h1 : Real.log (expInProof_42 ε T Δ r) ≤ Real.log (2 * E) :=
       Real.log_le_log hnpos (by linarith)
@@ -122,7 +122,7 @@ theorem expBound_55 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 :
       _ = (η * ((⌊β / η⌋₊ : ℝ) + 1)) * (expInProof_42 ε T Δ r : ℝ) := by ring
       _ ≤ 1 * (expInProof_42 ε T Δ r : ℝ) := mul_le_mul_of_nonneg_right h3 hnpos.le
       _ = _ := one_mul _
-  exact ⟨hn1, hn2, hE1.trans hn1, hn2.trans (by linarith), differentiableOnEqExp, hRangeEqBy_13,
+  exact ⟨hn1, hn2, hE1.trans hn1, hn2.trans (by linarith), argumentInProof_397, hRangeEqBy_13,
     hlev, hRangeEqBy_16⟩
 
 end ArtinLSeries.IntervalIntegralEVariationOnTheory

@@ -13,14 +13,14 @@ namespace ArithmeticProofFramework.PrimePowerModules.InftyIsDenseTheory
 open RadialMetricAction IsCompleteCAT0 ResidueGeometry RenamingSupportSingleSubsetTheory
 variable {p : ℕ} [Fact p.Prime]
 
-section Curves
+section CurvesImpl
 variable {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : Finset (OnePoint (PrimeFieldClosure p))} {z z' : OnePoint (PrimeFieldClosure p) → M.F}
 
-theorem precInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData n n' (z v)) (s) :
-    RadialMetricAction.IdealIndRenameBindData n n' (frobeniusLimit p N z s) :=
+theorem precInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.ConePairingsCancelAt n n' (z v)) (s) :
+    RadialMetricAction.ConePairingsCancelAt n n' (frobeniusLimit p N z s) :=
   (L2Filtration.IsOpposite.sEqStep hn _).1 (onePointLab p N z s hn fun v hvImpl => (L2Filtration.IsOpposite.sEqStep hn _).2 (hk v hvImpl))
 
-theorem toNatIdentity {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData n n' (z v))
+theorem toNatIdentity {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.ConePairingsCancelAt n n' (z v))
     (a : OnePoint (PrimeFieldClosure p) → ℝ≥0) (s) :
     frobeniusLimit p N (fun v => z v ⊞₂ a v • n) s = frobeniusLimit p N z s ⊞₂ (∑ v ∈ N, a v) • n :=
   sumIdentity_6 p N z s hn (fun v hvImpl => (L2Filtration.IsOpposite.sEqStep hn _).2 (hk v hvImpl)) a
@@ -44,13 +44,13 @@ theorem partInductionOnGt {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData 
       have one := toNatIdentity topInProof (fun v hvImpl => par _ (mem v hvImpl)) (fun v => if v = a then 1 else 0) s
       rw [Finset.sum_ite_eq', ite_eq_left (hD (Finset.mem_insert_self a D)), one_smul] at one
       refine ⟨y ⊞₂ x a, (hy.box hP (hx a)).congr fun u _ => by rw [Finset.sum_insert ha, add_comm], ?_⟩
-      rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof (precInProof topInProof (fun v hvImpl => par _ (hz v hvImpl)) s) (par y hy.mem), ← e, ← one]
+      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof topInProof (precInProof topInProof (fun v hvImpl => par _ (hz v hvImpl)) s) (par y hy.mem), ← e, ← one]
       refine rangeConditionOnePointEq p _ _ _ _ fun v _ => ?_
       by_cases hvImpl : v = a
       · simp [hvImpl, ha]
       · simp [hvImpl]
   obtain ⟨y', hy', e⟩ := part N subset_rfl
-  rw [hy.isomorphicImpl hy' fun _ _ => rfl, ← e]
+  rw [hy.eq_of_eqOn hy' fun _ _ => rfl, ← e]
   exact rangeConditionOnePointEq p _ _ _ _ fun v hvImpl => (ite_eq_left hvImpl).symm
 
 theorem submoduleIdentity_37 (h : ∀ s ∉ N, frobeniusLimit p N z s = frobeniusLimit p N z' s) : submoduleInProof_34 p N z = submoduleInProof_34 p N z' := by
@@ -69,7 +69,7 @@ theorem memMapLeftInverseInvFunGt (C : Finset (OnePoint (ZMod p))) (z : OnePoint
   rangeConditionOnePointEq p _ _ _ _ fun v hvImpl => by
     obtain ⟨w, -, rfl⟩ := Finset.mem_map.1 hvImpl
     rw [Function.leftInverse_invFun (onePointEmbedding p).injective]
-end Curves
+end CurvesImpl
 
 variable {W : ResidueGaussianGeometry p} {j : ℕ}
 

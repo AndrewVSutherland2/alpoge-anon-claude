@@ -23,7 +23,7 @@ theorem prodIff_6 {b₀ : Fin (Y₀.M + 1)} {b : Fin (Y.M + 1)} {q : PrimeSpectr
     fun l' => wMemLocalRing Y b q (aevalMemChart_2 hg hb l')
   have hπ : (∏ i, z i ^ a i) ∈ Y.localRingImpl b q :=
     prodMemLocalRing _ fun i _ => powMemLocalRing (hz i).1 (a i)
-  have hValueNeZero : (∏ i, z i ^ a i) ≠ 0 :=
+  have argumentInProof_428 : (∏ i, z i ^ a i) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (hz i).2.1
   have hDivNeZeroDistinct : aevalInProof_9 Y₀ g d b₀ l ≠ 0 := div_ne_zero hg0 (pow_ne_zero _ (Y₀.x_ne b₀))
   constructor
@@ -35,7 +35,7 @@ theorem prodIff_6 {b₀ : Fin (Y₀.M + 1)} {b : Fin (Y.M + 1)} {q : PrimeSpectr
   · rintro ⟨l', h⟩ h0
     refine h ?_
     have he : aevalInProof_9 Y₀ g d b₀ l' = aevalInProof_9 Y₀ g d b₀ l' / (∏ i, z i ^ a i) * ∏ i, z i ^ a i :=
-      (div_mul_cancel₀ _ hValueNeZero).symm
+      (div_mul_cancel₀ _ argumentInProof_428).symm
     rw [he, localRingIdentity ψ (hLocalRingIdentity_2 l') hπ, h0, mul_zero]
 
 variable {b₀ : Fin (Y.M + 1) → Fin (Y₀.M + 1)}

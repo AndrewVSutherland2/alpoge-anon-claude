@@ -16,7 +16,7 @@ structure LatticeIndexCardCarrierCoordinate : Prop extends SchemeBranchSmoothCur
   wedge : ModelValuationSubringCondition_3
   gauge : ProjectiveVarietiesCondition_2
   coordinateInProof : MatrixDetStarCondition
-  points : IntegralPointsImpl
+  points : PointIntegralEqEmbedding
   coordinateInProof_2 : NumberFieldSmoothCurveCondition_45
   arithmeticSchemeSetting_8 : SectionIdentities
 
@@ -37,7 +37,7 @@ theorem intermediateFieldEqAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) 
   let a2 : Algebra E C'.field := ((algebraMap L C'.field).comp (algebraMap E L)).toAlgebra
   have a3 : IsScalarTower E C.field C'.field := IsScalarTower.of_algebraMap_eq fun a => (hi1 a).symm
   have a4Impl : IsScalarTower E L C'.field := IsScalarTower.of_algebraMap_eq fun a => rfl
-  have h := ((k.fieldInProof E C.field L C'.field (k.uniformMordellCountSharpEqRoot E C).1 inferInstance hi2Impl).2.2 t ht).1
+  have h := ((k.fieldInProof E C.field L C'.field (k.functionFieldGenusAndPoints E C).1 inferInstance hi2Impl).2.2 t ht).1
   obtain ⟨d', h1, h2, -⟩ := Scheme.mvPolynomialField k.toCMFieldPropertiesCentreSmoothCurve L C' _ h
   refine ⟨a1, a2, a3, a4Impl, d', hi2Impl, fun a => ?_, h2, h1, h⟩
   let δ : Derivation E C.field C'.field := (d'.restrictScalars E).compAlgebraMap C.field
@@ -48,10 +48,10 @@ theorem intermediateFieldEqAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) 
 
 theorem transitionMapImpl (k : LatticeIndexCardCarrierCoordinate) (hp : IsPullbackSpecCondition p) {m : ℕ} (hm : 0 < m) {h : ℝ} (hV : EtaleCoordinatesPrimesCondition_2 C' m (finrank E L * h)) :
     EtaleCoordinatesPrimesCondition_2 C m h := by
-  obtain ⟨t, ht, -⟩ := (k.uniformMordellCountSharpEqRoot E C).1.1
+  obtain ⟨t, ht, -⟩ := (k.functionFieldGenusAndPoints E C).1.1
   obtain ⟨d, d1, d2, -⟩ := Scheme.mvPolynomialField k.toCMFieldPropertiesCentreSmoothCurve E C t ht
   obtain ⟨_, _, _, _, d', e1, e2, e3Impl, e4, e5⟩ := intermediateFieldEqAlgebraMap k.toSchemeBranchSmoothCurveIntegralData hp ht d2
-  exact (k.coordinateInProof_5 E C d t m h ht d1 d2 hm).2 (k.coordinateInProof_3 E _ (k.uniformMordellCountSharpEqRoot E C).1 d t m ht d1 d2 hm L _ d' e1 e2 e3Impl h
+  exact (k.coordinateInProof_5 E C d t m h ht d1 d2 hm).2 (k.coordinateInProof_3 E _ (k.functionFieldGenusAndPoints E C).1 d t m ht d1 d2 hm L _ d' e1 e2 e3Impl h
     ((k.coordinateInProof_5 L C' d' _ m _ e5 e4 e3Impl hm).1 hV))
 
 end
@@ -107,7 +107,7 @@ theorem finrankEqMul (k : LatticeIndexCardCarrierCoordinate) {F E : Type} [Field
     obtain ⟨r, hr⟩ := valuationEqAlgebraMap hL (comp hp hq)
     obtain ⟨_, _, _, _, d', e1, e2, e3Impl, e4, e5⟩ := intermediateFieldEqAlgebraMap k.toSchemeBranchSmoothCurveIntegralData hq ht d2
     refine transitionMapImpl k hr hm ((k.coordinateInProof_5 N C'' d' _ m _ e5 e4 e3Impl hm).2 ?_)
-    convert (k.coordinateInProof_4 E _ (k.uniformMordellCountSharpEqRoot E C').1 d t m ht d1 d2 hm N _ d' e1 e2 e3Impl hA M n s hM hs hs').1 using 1
+    convert (k.coordinateInProof_4 E _ (k.functionFieldGenusAndPoints E C').1 d t m ht d1 d2 hm N _ d' e1 e2 e3Impl hA M n s hM hs hs').1 using 1
     have h1 : (finrank F L : ℝ) * finrank L N = finrank F E * finrank E N := by
       exact_mod_cast (finrank_mul_finrank F L N).trans (finrank_mul_finrank F E N).symm
     rw [← mul_assoc, mul_comm (finrank L N : ℝ), h1]
@@ -117,7 +117,7 @@ theorem finrankEqMul (k : LatticeIndexCardCarrierCoordinate) {F E : Type} [Field
     have : IsScalarTower F E N := .of_algebraMap_eq fun _ => rfl
     obtain ⟨⟨C'', q, hq⟩, -⟩ := k.arithmeticSmoothCurve E N C'
     obtain ⟨_, _, _, _, d', e1, e2, e3Impl, e4, e5⟩ := intermediateFieldEqAlgebraMap k.toSchemeBranchSmoothCurveIntegralData hq ht d2
-    have h1 := (k.coordinateInProof_4 E _ (k.uniformMordellCountSharpEqRoot E C').1 d t m ht d1 d2 hm N _ d' e1 e2 e3Impl hA M n s hM hs hs').2 hi _
+    have h1 := (k.coordinateInProof_4 E _ (k.functionFieldGenusAndPoints E C').1 d t m ht d1 d2 hm N _ d' e1 e2 e3Impl hA M n s hM hs hs').2 hi _
       ((k.coordinateInProof_5 N C'' d' _ m _ e5 e4 e3Impl hm).1 (hh N C'' _ (comp hp hq)))
     rw [← finrank_mul_finrank F E N, Nat.cast_mul, mul_comm (finrank F E : ℝ), mul_assoc] at h1
     exact (div_le_iff₀' pos).2 (le_of_mul_le_mul_left h1 (Nat.cast_pos.2 finrank_pos))
@@ -131,7 +131,7 @@ theorem fieldIdentity_18 (k : LatticeIndexCardCarrierCoordinate) (hf : IsModel C
       (∀ φ, CoeffEvalCondition d m φ ↔ φ ∈ Submodule.span E (M : Set C.field)) ∧ ∀ φ, (e φ).1 = φ.1 • power E m (D E _ t) := by
   obtain ⟨d, d1, d2, -⟩ := Scheme.mvPolynomialField k.toCMFieldPropertiesCentreSmoothCurve E C t ht
   obtain ⟨hA, hH⟩ := k.coordinateInProof_6 E C 𝒳 f i m hf hm d t ht d1 d2
-  obtain ⟨M, m1, prodEqMul, maxLeMaxRightMap⟩ := k.lattice E _ (k.uniformMordellCountSharpEqRoot E C).1 d t m ht d1 d2 hm hA
+  obtain ⟨M, m1, prodEqMul, maxLeMaxRightMap⟩ := k.lattice E _ (k.functionFieldGenusAndPoints E C).1 d t m ht d1 d2 hm hA
   let g : C.field ≃ₗ[𝓞 E] ⨂[C.field]^m Ω[C.field⁄E] := (LinearEquiv.ofBijective
     (LinearMap.toSpanSingleton C.field _ (power E m (D E _ t))) (transLe.bijectiveGtSmoothCurve C k.toSchemeBranchSmoothCurveIntegralData ht m)).restrictScalars _
   refine ⟨d, M, g.ofSubmodules M _ ?_, d1, d2, hA, m1, prodEqMul, maxLeMaxRightMap, fun _ => rfl⟩
@@ -189,7 +189,7 @@ open hsFieldIdentity
 theorem hsFieldIdentity (k : LatticeIndexCardCarrierCoordinate) : SubmoduleFieldFieldCondition := by
   intro F E _ _ _ _ _ C C' p 𝒳 f i hp hf m n ξ s t a hm h ha
   obtain ⟨d, M, d1, d2, hA, hM, hs, hs', -, hw, -⟩ := fieldIdentity k hf hm h
-  have hg := fun σ => (k.gauge E _ (k.uniformMordellCountSharpEqRoot E C').1 d t m h.coordinate d1 d2 hm σ n s).2.2 hs
+  have hg := fun σ => (k.gauge E _ (k.functionFieldGenusAndPoints E C').1 d t m h.coordinate d1 d2 hm σ n s).2.2 hs
   have h1 : ∀ σ, Real.log (wedgeNorm C' a σ m s t).toReal =
       n * m / 2 * Real.log a + Real.log (matrixDet_10 m (embeddingInProof_2 σ m s t)).toReal := fun σ => by
     have h2 := k.coordinateInProof m n _ hm (hg σ)
@@ -211,7 +211,7 @@ theorem fieldIdentityIffFg (k : LatticeIndexCardCarrierCoordinate) : DegreeIdent
     obtain ⟨r, hr⟩ := exists_linearIndependent_of_le_finrank (R := 𝓞 E) (M := M) le_rfl
     exact ⟨_, fun j => e (r j), fun j => r j, e.finrank_eq.symm, hr.map' e.toLinearMap e.ker, ht, fun j => he _⟩
   obtain ⟨d, M, d1, d2, hA, hM, hs, hs', h0, hw, hc⟩ := fieldIdentity k hf hm h
-  have hg := fun σ => k.gauge E _ (k.uniformMordellCountSharpEqRoot E C).1 d t m h.coordinate d1 d2 hm σ n s
+  have hg := fun σ => k.gauge E _ (k.functionFieldGenusAndPoints E C).1 d t m h.coordinate d1 d2 hm σ n s
   have a0 : (a : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.2 ha.ne'
   refine ⟨hw ▸ h0, hw.trans hc, fun σ => ?_, fun σ c => ?_, fun finiteIndexInProof s' t' h' => ?_⟩
   · have h1 := (hg σ).2.2 hs
@@ -231,7 +231,7 @@ theorem finrankSubmoduleField (k : LatticeIndexCardCarrierCoordinate) : RankEq :
   intro F E _ _ _ _ _ C C' p 𝒳 f i hp hf hg
   rw [← ((k.arithmeticSmoothCurve F E C).2 C' p hp).1] at hg ⊢
   have h : ∀ m, 0 < m → finrank (𝓞 E) (submoduleField C' f i m) = finrank E (C'.submoduleField_3 ∅ m) := fun m hm => by
-    obtain ⟨t, ht, -⟩ := (k.uniformMordellCountSharpEqRoot E C').1.1
+    obtain ⟨t, ht, -⟩ := (k.functionFieldGenusAndPoints E C').1.1
     obtain ⟨n, ξ, s, h⟩ := (fieldIdentityIffFg k E C' 𝒳 f i m hf hm).1 t ht
     obtain ⟨d, M, d1, -, -, -, hs, -⟩ := fieldIdentity k hf hm h
     rw [h.rank, ← (transLe.idealIffSubmodule C' k.toSchemeBranchSmoothCurveIntegralData ht d1 m s).2 hs.2, finrank_span_eq_card, Fintype.card_fin]

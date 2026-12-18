@@ -246,10 +246,10 @@ public theorem subNeZeroSumBound : NumberFieldInjectiveCondition_13 := by
       (4 * N + 2) * S + 2 * N ^ 2 * finrank ℚ L := by
     rw [← hJImpl]
     ring
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos two_pos]
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos two_pos]
   have hFinrankIdentity_3 : (N : ℝ) ^ 2 * ((finrank ℚ L : ℝ) * Real.log 2) ≤ N ^ 2 * finrank ℚ L := by
     rw [← mul_assoc]
-    exact mul_le_of_le_one_right (by positivity) differentiableOnEqExp
+    exact mul_le_of_le_one_right (by positivity) argumentInProof_397
   rw [hkeyImpl]
   nlinarith [mul_nonneg (Nat.cast_nonneg N : (0 : ℝ) ≤ N) hS0]
 

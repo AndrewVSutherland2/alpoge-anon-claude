@@ -62,10 +62,10 @@ theorem sideBound_2 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     linarith
   have hLeTransIdentity_99 : (1 : ℝ) ≤ padicIntDistinct := by exact_mod_cast le_trans (Nat.le_add_left 1 _) algebraMapInProof_149
   have hl2Impl : 2 ≤ Real.log x := by linarith [abs_nonneg B]
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := by linarith
+  have argumentInProof_405 : 0 ≤ Real.log x := by linarith
   have hp1 : 1 ≤ x ^ (0.95 : ℝ) := Real.one_le_rpow hx1Impl (by norm_num)
   have realInProof_36 : Real.log x ≤ Real.log x ^ 3 := by
-    nlinarith [mul_nonneg hAlgebraMapNeZero (by nlinarith : (0 : ℝ) ≤ Real.log x ^ 2 - 1)]
+    nlinarith [mul_nonneg argumentInProof_405 (by nlinarith : (0 : ℝ) ≤ Real.log x ^ 2 - 1)]
   have hbasisInl : |B| * Real.log x ≤ (|B| + 2) * Real.log x ^ 3 := by
     calc |B| * Real.log x ≤ |B| * Real.log x ^ 3 := mul_le_mul_of_nonneg_left realInProof_36 (abs_nonneg B)
       _ ≤ (|B| + 2) * Real.log x ^ 3 := by nlinarith [pow_pos (by linarith : (0 : ℝ) < Real.log x) 3]
@@ -75,8 +75,8 @@ theorem sideBound_2 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
       _ = (|B| + 2) * x ^ (0.95 : ℝ) * Real.log x ^ 3 := by ring
       _ ≤ x := hNInProof_13
   have hordle : |B| * Real.log x ≤ x :=
-    le_trans (le_mul_of_one_le_left (mul_nonneg (abs_nonneg B) hAlgebraMapNeZero) hp1) hLogEqBy_336
-  have htargetInProof : B * Real.log x ≤ |B| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self B) hAlgebraMapNeZero
+    le_trans (le_mul_of_one_le_left (mul_nonneg (abs_nonneg B) argumentInProof_405) hp1) hLogEqBy_336
+  have htargetInProof : B * Real.log x ≤ |B| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self B) argumentInProof_405
   have logInProof_151 : (n : ℝ) * Real.log Y ≤ x := by
     have hLogEqLogNonneg_33 : 0 ≤ Real.log Y := Real.log_nonneg hW.hMulLeY
     have hLLeY : Real.log Y ≤ |B| * Real.log x := le_trans hW.hLogBound_5 htargetInProof
@@ -104,9 +104,9 @@ theorem sideBound_2 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     linarith
   have ha1Impl : a + 1 ≤ hasDerivAtGtAeval a := by unfold hasDerivAtGtAeval; linarith [le_max_left a 4]
   have hLtSuccIffIdentity : 6 ≤ hasDerivAtGtAeval a := by unfold hasDerivAtGtAeval; linarith [le_max_right a 4]
-  have hOneStrictBound_2 : carrierInProof_14 = x ^ hasDerivAtGtAeval a := by rw [hw.hArtinLSeriesIdentity]; rfl
-  have hTBound_3 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.hArtinLSeriesIdentity_2, hw.hArtinLSeriesIdentity]; rfl
-  have hPowEqLeTrans : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.hArtinLSeriesIdentity_2]; rfl
+  have hOneStrictBound_2 : carrierInProof_14 = x ^ hasDerivAtGtAeval a := by rw [hw.eq_firstScale]; rfl
+  have hTBound_3 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.eq_secondScale, hw.eq_firstScale]; rfl
+  have hPowEqLeTrans : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.eq_secondScale]; rfl
   have hK : 2 * ⌈A₁⌉₊ + 28 ≤ kkImpl C A₁ := by unfold kkImpl; omega
   have hK2 : 2 ≤ kkImpl C A₁ := by unfold kkImpl; omega
   have hNInProof_6 : 100 ≤ carrierInProof_14 := by linarith
@@ -117,7 +117,7 @@ theorem sideBound_2 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     rw [hOneStrictBound_2, ← Real.rpow_add_one (by linarith : x ≠ 0)]
     exact Real.rpow_le_rpow_of_exponent_le hx1Impl ha1Impl
   have inlInr : (N₀ : ℝ) ≤ carrierInProof_14 ^ 26 := by
-    have hN : N₀ = ⌈carrierInProof_14 ^ 25⌉₊ := by rw [hw.hProdIdentity, hw.hArtinLSeriesIdentity]; rfl
+    have hN : N₀ = ⌈carrierInProof_14 ^ 25⌉₊ := by rw [hw.hProdIdentity, hw.eq_firstScale]; rfl
     have hlt := Nat.ceil_lt_add_one (pow_nonneg hPowEqInvAnti 25)
     have hp : 1 ≤ carrierInProof_14 ^ 25 := one_le_pow₀ (by linarith)
     have hmarkedImpl := mul_le_mul_of_nonneg_left hNInProof_6 (by linarith : (0 : ℝ) ≤ carrierInProof_14 ^ 25)

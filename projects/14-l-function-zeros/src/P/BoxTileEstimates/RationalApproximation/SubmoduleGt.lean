@@ -8,7 +8,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.SetoidSizeCarrier
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.CoreApproximation
 private def mk (N m : ℕ) (p : ZMod m × Fin (N / m) × ZMod N) : ZMod N :=
   if N / m * m ≤ p.2.2.val then p.2.2 else ((p.1.val + m * (p.2.1 : ℕ) : ℕ) : ZMod N)
 private theorem addLtMul_7 {N m : ℕ} [NeZero m] (e : ZMod m) (t : Fin (N / m)) :
@@ -202,18 +202,18 @@ private theorem locLocGt {σ : Type} [Fintype σ] {Γ Δ : σ → Type} {Z : ∀
   obtain ⟨g, I, hd, hDepPos_3⟩ := h.pairwiseGtDisjoint
   have h1 : MutuallyIndependent fun α => moveVar g (fun o => f α (Z α o)) :=
     keyInductionOn (fun α => dependsOnInProof_3 (hDepPos_3 α) (dependsOnGt _ _)) hd
-  have hL : ∀ α, Loc fun o => f α (Z α o) := fun α => Loc.rootSharpMordellConjecture (h.1 α) (dependsOnGt _ _)
+  have hL : ∀ α, Loc fun o => f α (Z α o) := fun α => Loc.of_isDeterminedBy (h.1 α) (dependsOnGt _ _)
   refine ⟨hL, fun c => ?_⟩
   have e := h1.2 c
   have hA : Loc fun o => ∀ α, f α (Z α o) = c α :=
-    Loc.rootSharpMordellConjecture (Loc.productSubmodules h.1) fun o o' ho => by
+    Loc.of_isDeterminedBy (Loc.pi h.1) fun o o' ho => by
       have : ∀ α, Z α o = Z α o' := fun α => congrFun ho α
       simp only [this]
   rw [show (fun ω => ∀ α, moveVar g (fun o => f α (Z α o)) ω = c α) =
       moveVar g (fun o => ∀ α, f α (Z α o) = c α) from rfl, locIdentity_2 g hA] at e
   rw [e]
   refine Finset.prod_congr rfl fun α _ => ?_
-  have hA' : Loc fun o => f α (Z α o) = c α := Loc.rootSharpMordellConjecture (hL α) fun o o' ho => by rw [ho]
+  have hA' : Loc fun o => f α (Z α o) = c α := Loc.of_isDeterminedBy (hL α) fun o o' ho => by rw [ho]
   exact locIdentity_2 g hA'
 private theorem unfoldMeasureRealMonoLe_2 {A B : MixedSampleSpace → Prop} (h : ∀ o, A o → B o) : eventProbability A ≤ eventProbability B :=
   measureReal_mono fun o ho => h o ho

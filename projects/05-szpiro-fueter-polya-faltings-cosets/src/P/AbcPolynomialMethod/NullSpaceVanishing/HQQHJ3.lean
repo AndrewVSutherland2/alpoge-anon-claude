@@ -4,7 +4,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.ConstantTuple.SizedImpl
 open ArithmeticProofFramework MvPolynomial DivLeDivOfNonnegLeftHQTheory
-open Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 variable [CardNatAbsCondition]
 

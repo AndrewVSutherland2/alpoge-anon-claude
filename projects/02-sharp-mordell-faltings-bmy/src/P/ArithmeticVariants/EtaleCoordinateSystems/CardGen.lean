@@ -42,14 +42,14 @@ end DerivationFamCondition_2
 open DerivationFamCondition_2 in
 theorem cardGen : ValuationConditionCondition_42 := by
   intro finrankInProof_28 G hG _ systemInProof_10 reflInProof_10 E g s γ _ c D τ₀ hc hs hD isSymmInProof_32 F _ z w hz hz₀
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.lt_apply g).le
   have hτ : card E.τ ≤ G g := hc.1.trans hDerivativeIdentity_2
   let S : Set E.K := {f | f ∈ gen c ∧ AlgOfSize (G g) E.y f}
   have hfin : S.Finite := (systemInProof_10 E (G g) hτ).1.subset fun f hf => hf.2
   have : Fintype S := hfin.fintype
   have hle : G^[4] (G g) ≤ G^[12] g := by
     rw [← Function.iterate_succ_apply]
-    exact hG.powLeSize (by norm_num) le_rfl
+    exact hG.iterate_mono (by norm_num) le_rfl
   have hmem : ∀ σ : Fin s → E.K, (∀ a, AlgOfSize (G g) E.y (σ a)) →
       matrixDet_2 D σ ∈ z.A ∧ (matrixDet_2 D σ)⁻¹ ∈ z.A := by
     intro σ hσ

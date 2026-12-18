@@ -13,15 +13,15 @@ theorem eqBotIffSubmodule : PlaceConditionCondition_8 := by
   rw [eq_bot_iff]
   intro f hf
   rw [Submodule.mem_bot]
-  by_contra rEqZero
+  by_contra argumentInProof_438
   rw [hI k F] at hf
   have hnn : 0 ≤ (evalLePow k f + E).asIdealEqP := by
     apply EqnLocallyOpensToBaseData.degreeNonneg
     intro P
-    rw [Finsupp.add_apply, valuationIdentityIdentity_4 hZImpl rEqZero]
-    have := (hf P).resolve_left rEqZero
+    rw [Finsupp.add_apply, valuationIdentityIdentity_4 hZImpl argumentInProof_438]
+    have := (hf P).resolve_left argumentInProof_438
     omega
-  rw [EqnLocallyOpensToBaseData.mLeAdd, hD k F f rEqZero] at hnn
+  rw [EqnLocallyOpensToBaseData.mLeAdd, hD k F f argumentInProof_438] at hnn
   omega
 
 end Arithmetic.FunctionFieldCurves

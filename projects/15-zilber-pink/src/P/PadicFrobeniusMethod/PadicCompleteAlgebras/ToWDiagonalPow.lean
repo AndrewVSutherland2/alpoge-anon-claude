@@ -34,13 +34,13 @@ theorem subalgebraInProof_98 (h : DenEqvCondition D D d α) : subalgebraInProof 
   obtain ⟨Z, z⟩ := (addIff_2.1 h).2.2.2.2.1
   have z' : (Z a b : ℂ) = d * α a b := by exact_mod_cast (congrFun₂ z a b : (Z a b : ℚ) = d * α a b)
   exact (z' ▸ intCast_mem v.V (Z a b) : (d : ℂ) * α a b ∈ v.V)
-theorem submoduleSystemSubalgebra : SubmoduleSystem D p α → subalgebraInProof v.V (idealEqFinrank α) := fun ⟨d, c, h⟩ => by
+theorem entries_mem_of_pIntegralAutomorphism : PIntegralAutomorphism D p α → subalgebraInProof v.V (idealEqFinrank α) := fun ⟨d, c, h⟩ => by
   obtain ⟨w, m, q⟩ := mulEqOne_34 v (Nat.isCoprime_iff_coprime.2 c)
   have := (subalgebraInProof_98 v h).smul m
   rwa [smul_smul, ← Int.cast_natCast, q, one_smul] at this
-theorem submoduleSystem_8 : SubmoduleSystem D p α → SubmoduleSystem D p α⁻¹ := fun ⟨d, c, h⟩ => ⟨d, c, addIff h⟩
-theorem submoduleSystem_4 : SubmoduleSystem D p α → SubmoduleSystem D p β → SubmoduleSystem D p (α * β) := fun ⟨_, c, h⟩ ⟨_, c', h'⟩ => ⟨_, c.mul_left c', mulApplyOfRealAdd h h'⟩
-theorem submoduleSystem_13 {γ} (h : γ ∈ D.subMembership N) : SubmoduleSystem D p (algebraMapIffMul γ) := ⟨1, Nat.coprime_one_left p, subMembershipAddIff h⟩
+theorem pIntegralAutomorphism_inv : PIntegralAutomorphism D p α → PIntegralAutomorphism D p α⁻¹ := fun ⟨d, c, h⟩ => ⟨d, c, addIff h⟩
+theorem pIntegralAutomorphism_mul : PIntegralAutomorphism D p α → PIntegralAutomorphism D p β → PIntegralAutomorphism D p (α * β) := fun ⟨_, c, h⟩ ⟨_, c', h'⟩ => ⟨_, c.mul_left c', mulApplyOfRealAdd h h'⟩
+theorem pIntegralAutomorphism_of_mem_level {γ} (h : γ ∈ D.subMembership N) : PIntegralAutomorphism D p (algebraMapIffMul γ) := ⟨1, Nat.coprime_one_left p, subMembershipAddIff h⟩
 variable [Fact p.Prime]
 theorem valuationBound_7 (j : ℕ) : (p : ℂ) ^ j ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 mvPolynomialIsHomogeneous.ne_zero)
 theorem existsCoprime (h : DenEqvCondition D D d α) (k : matrixInProof_10 p α ∈ existsSingle D p 3) (u : subalgebraInProof v.V (((p ^ j : ℕ) : ℂ) • idealEqFinrank α)) (u' : subalgebraInProof v.V (((p ^ j : ℕ) : ℂ) • idealEqFinrank α⁻¹)) :
@@ -65,15 +65,15 @@ theorem submoduleToEquiv (h : DenEqvCondition D D d α) (o : DisjointRenamingCon
 theorem subalgebraInProof_225 {a b : Type} (x : Matrix a b e.W) : subalgebraInProof e.w.V (padicIntDistinct e x) := fun _ _ => (e.ι _).2
 theorem injectiveInProof_11 {a b : Type} {x y : Matrix a b e.W} (h : padicIntDistinct e x = padicIntDistinct e y) : x = y :=
   Matrix.ext fun i j => injectiveInProof_9 _ (Subtype.ext (congrFun₂ h i j))
-theorem oneIdentity_28 : padicIntDistinct e (1 : submoduleSystemCoprime e) = 1 := map_one (submoduleInProof_59 e).mapMatrix
-theorem powIdentity_1068 (x : submoduleSystemCoprime e) (j : ℕ) : padicIntDistinct e (x ^ j) = padicIntDistinct e x ^ j := map_pow (submoduleInProof_59 e).mapMatrix x j
+theorem oneIdentity_28 : padicIntDistinct e (1 : WMatrix e) = 1 := map_one (submoduleInProof_59 e).mapMatrix
+theorem powIdentity_1068 (x : WMatrix e) (j : ℕ) : padicIntDistinct e (x ^ j) = padicIntDistinct e x ^ j := map_pow (submoduleInProof_59 e).mapMatrix x j
 theorem diagonalIdentity_19 (x : Fin e.s.N → e.W) : padicIntDistinct e (diagonal x) = diagonal fun i => submoduleInProof_59 e (x i) := diagonal_map (map_zero (submoduleInProof_59 e))
 theorem powIdentity_354 {a b : Type} (x : Matrix a b e.W) (j : ℕ) : padicIntDistinct e ((p : e.W) ^ j • x) = (p : ℂ) ^ j • padicIntDistinct e x := Matrix.ext fun _ _ =>
   (map_mul (submoduleInProof_59 e) _ _).trans (by rw [map_pow, map_natCast]; rfl)
-theorem subalgebraInProof_85 {b : Type} {E : Matrix _ b ℂ} {k : submoduleSystemCoprime e} (u : IsUnit k) : subalgebraInProof_9 e.w.V E (padicIntDistinct e k * E) := subalgebraInProof_71 (f := submoduleInProof_59 e) (fun _ => (e.ι _).2) u
-theorem toW (h : ∀ i j, g i j ∈ subfieldInProof_4 e) (u : subalgebraInProof e.w.V g) : ∃ G : submoduleSystemCoprime e, padicIntDistinct e G = g ∧ G.map e.toRingHomSubtype = G :=
+theorem subalgebraInProof_85 {b : Type} {E : Matrix _ b ℂ} {k : WMatrix e} (u : IsUnit k) : subalgebraInProof_9 e.w.V E (padicIntDistinct e k * E) := subalgebraInProof_71 (f := submoduleInProof_59 e) (fun _ => (e.ι _).2) u
+theorem toW (h : ∀ i j, g i j ∈ subfieldInProof_4 e) (u : subalgebraInProof e.w.V g) : ∃ G : WMatrix e, padicIntDistinct e G = g ∧ G.map e.toRingHomSubtype = G :=
   ⟨of fun i j => ⟨⟨g i j, (h i j).1⟩, u i j⟩, rfl, Matrix.ext fun i j => Subtype.ext (Subtype.ext ((e.hK.1 _).trans (h i j).2))⟩
-theorem polynomialConditionArithmetic {Γ Γ' : submoduleSystemCoprime e} (h : L.MvPolynomialIsHomogeneousCondition e.H.L g) (i : g * g' = 1) (s : g ∈ ChevalleyGroups.submoduleInProof_7 e.H ℂ (ChevalleyGroups.evalGt ⊤ e.μ)) (a : padicIntDistinct e Γ = (p : ℂ) ^ N • g)
+theorem polynomialConditionArithmetic {Γ Γ' : WMatrix e} (h : L.MvPolynomialIsHomogeneousCondition e.H.L g) (i : g * g' = 1) (s : g ∈ ChevalleyGroups.submoduleInProof_7 e.H ℂ (ChevalleyGroups.evalGt ⊤ e.μ)) (a : padicIntDistinct e Γ = (p : ℂ) ^ N • g)
     (b : padicIntDistinct e Γ' = (p : ℂ) ^ N • g') : mvPolynomialInProof_6 p e.H (ChevalleyGroups.evalGt ⊤ e.μ) N Γ := by
   refine ⟨fun x => injectiveInProof_11 ?_, ⟨Γ', injectiveInProof_11 ?_⟩, fun i j z => by_contra fun c => z (injectiveInProof_9 _ (Subtype.ext ?_))⟩
   · have k : ∀ x, padicIntDistinct e (ad e.H.L _ x) = _ := fun x => (algebraMapIdentity_2 (submoduleInProof_59 e) x).symm
@@ -169,7 +169,7 @@ theorem subalgebraInProof_232 {d'} (h : DenEqvCondition D D d α) (h' : DenEqvCo
   obtain ⟨k, -, u, -, -, r⟩ := r.mul (idealEqFinrank α⁻¹)
   rw [Matrix.mul_assoc, Matrix.mul_assoc, ← castEqMatrix, mulEqOne_7 h, Matrix.mul_one] at r
   rw [← mul_one (idealEqFinrank _), ← add_sub_cancel (padicIntDistinct e (S * F)) 1, mul_add, hS.2 _ _ (mulApplyOfRealAdd h' (addIff h))]
-  refine .add ?_ fun a b => (mulVecMulVecSubmoduleSystem (addIff h) o' (submoduleToEquiv h o) (fun i => (1 - padicIntDistinct e (S * F)) i b) ((f.fr.1.2.2.1 _).1
+  refine .add ?_ fun a b => (preservesIntegral_mul (addIff h) o' (submoduleToEquiv h o) (fun i => (1 - padicIntDistinct e (S * F)) i b) ((f.fr.1.2.2.1 _).1
     (funext fun i => ?_))).1 (fun i => submoduleEqElim.intermediateFieldGt (subalgebraInProof_225 _) i b) a
   · rw [mulIdentity_33, Matrix.mul_assoc, r]; exact (subalgebraInProof_225 S).mul (u.mul (subalgebraInProof_225 F))
   · change (padicIntDistinct e F * (1 - padicIntDistinct e (S * F) : FlipCondition D.n ℂ) : subringInProof_4 e) i b = 0

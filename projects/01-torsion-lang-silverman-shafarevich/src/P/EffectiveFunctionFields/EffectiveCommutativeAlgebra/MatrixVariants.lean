@@ -144,7 +144,7 @@ theorem hGGHcard_3 : GermCondition := by
   obtain ⟨l, -, hl⟩ := Finset.exists_ne_zero_of_sum_ne_zero (h1 ▸ tendstoAtTop_26)
   have hl' : aeval x (B () l) ≠ 0 := left_ne_zero_of_mul hl
   refine ⟨s, B () l, (boundedDegree_2 σ σ _ _ (B () l) (B () l)).1 ?_ (hBs.2 () l), fun i => Ideal.subset_span ⟨s i, rfl⟩, fun F hF => ?_, ?_⟩
-  · exact hGG'.le (hGG'.1.powBoundInProof_4 (i := 1) (by simpa using hGG'.1.valuationStrictBound_2 g)) (by norm_num)
+  · exact hGG'.le (hGG'.1.powBoundInProof_4 (i := 1) (by simpa using hGG'.1.lt_apply g)) (by norm_num)
   · obtain ⟨c, rfl⟩ := Ideal.mem_span_range_iff_exists_fun.mp hF
     rw [Finset.mul_sum]
     refine Ideal.sum_mem _ fun j _ => ?_

@@ -62,11 +62,11 @@ theorem subgroupMulAction (hM : M.mass = 1) (a : Action Γ M) (V : ℕ → M.F)
             mass := tendsto_nhds_unique U.tendstoGtLam_4
               (tendsto_const_nhds.congr fun d => ((grImpl d).eNNRealLeMetric.trans hM).symm)
             U := 𝒰, hU := h𝒰, embed := U.valueNonnegPolynomialLe grImpl
-            low := fun x => U.mvPolynomialIffHyperfilter fun d => (grImpl d).mapFiltration (x d) ⊞₂ V' d
+            low := fun x => U.ultralimitFiltration fun d => (grImpl d).mapFiltration (x d) ⊞₂ V' d
             dist_low := fun x y hx hy => ((((U.subInProof_35 Unit).tendstoGtDist (lamGt x hx) (lamGt y hy)).congr
               fun d => IntegralMonoUltrafilterTheory.distEqMul_2 (filterInProof_3 d) (x d) (y d)).limUnder_eq).symm
             embed_eq_low := fun u => (U.appGt grImpl u).trans
-              (congrArg U.mvPolynomialIffHyperfilter (funext fun d => (IntegralMonoUltrafilterTheory.lowIdentity_6 (filterInProof_3 d) u).symm))
+              (congrArg U.ultralimitFiltration (funext fun d => (IntegralMonoUltrafilterTheory.lowIdentity_6 (filterInProof_3 d) u).symm))
             b := ⟨B.toAction, B.logLeNatAbs⟩
             act_low := fun g x hx => ?_
             act_embed := fun g ι _ S => ?_

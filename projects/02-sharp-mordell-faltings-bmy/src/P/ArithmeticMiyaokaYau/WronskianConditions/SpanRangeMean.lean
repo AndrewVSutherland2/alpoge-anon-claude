@@ -93,10 +93,10 @@ theorem spanRangeMean : LiftConditionCondition_13 := by
     rw [K.smul, s3Impl] at hc
     have c0 : b.1 c ≠ 0 := left_ne_zero_of_mul_eq_one hc
     have synthInstanceCheckSynthOrder := congrArg logLeNatAbs hc
-    have finsuppStrictBound : M.v β.1 h ≠ 0 := (map_ne_zero _).mpr h0
-    have valuationSubringMembership := (iffUnfoldNegLeNegIff one_ne_zero finsuppStrictBound).mpr hh.2.1
+    have argumentInProof_399 : M.v β.1 h ≠ 0 := (map_ne_zero _).mpr h0
+    have valuationSubringMembership := (iffUnfoldNegLeNegIff one_ne_zero argumentInProof_399).mpr hh.2.1
     rw [mulBoundInProof_5 c0 hValueNonneg_29, valueEqZero_15] at synthInstanceCheckSynthOrder
-    rw [S.hTopIdentity, K.smul, mulBoundInProof_5 c0 finsuppStrictBound, ((co β).2.2.2 n1).2] at cardGt
+    rw [S.hTopIdentity, K.smul, mulBoundInProof_5 c0 argumentInProof_399, ((co β).2.2.2 n1).2] at cardGt
     rw [valueEqZero_15] at valuationSubringMembership
     have analyticAtInProof := ((co β).2.2.2 n1).1
     have : ((-1 : ℤ) : ℝ) < (S.topInProof β).2.valuationIdentity (M.red (S.topInProof β).1 (c • h)) :=

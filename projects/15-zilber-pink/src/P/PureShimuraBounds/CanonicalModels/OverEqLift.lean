@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.CanonicalModels.OfNatLeSecondCountableTopology
-import P.PureShimuraBounds.CanonicalModels.StatementEqProofType
+import P.PureShimuraBounds.CanonicalModels.JOfSameSigmaAndPoints
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +12,7 @@ theorem zIdentity_18 (σ : ℂ ≃+* ℂ) {S : Set ℂ} (h : ∀ z ∈ S, σ z =
   | add x y _ _ a b => rw [map_add, a, b]
   | inv x _ a => rw [map_inv₀, a]
   | mul x y _ _ a b => rw [map_mul, a, b]
-theorem isAlgebraicIff_2 {b : ℕ} (h : ContainsSpecialLinearImpl b) : ∃ ζ, IsAlgebraicSubringCondition (A 1 b) ζ ∧ IsAlgebraic ℚ ζ ∧ ∀ σ : ℂ ≃+* ℂ, σ ζ = ζ ↔ subgroupRingAut b σ := by
+theorem isAlgebraicIff_2 {b : ℕ} (h : IsLarge b) : ∃ ζ, IsAlgebraicSubringCondition (A 1 b) ζ ∧ IsAlgebraic ℚ ζ ∧ ∀ σ : ℂ ≃+* ℂ, σ ζ = ζ ↔ subgroupRingAut b σ := by
   obtain ⟨-, -, ζ, a, i, e, -⟩ := ForAllDataInProof.detIdentity_2 b {z | IsAlgebraicSubringCondition b z} h fun _ => id
   exact ⟨ζ, a, (i.tower_top (A := ℚ)).isAlgebraic, fun σ => ⟨fun s z m => zIdentity_18 σ (S := {ζ}) (fun x (q : x = ζ) => q ▸ s)
     (e.ge (IntermediateField.subset_adjoin _ _ m)), fun s => zIdentity_18 σ s (e.le (IntermediateField.mem_adjoin_simple_self _ _))⟩⟩

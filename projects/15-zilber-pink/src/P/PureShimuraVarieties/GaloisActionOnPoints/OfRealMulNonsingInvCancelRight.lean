@@ -42,8 +42,8 @@ theorem cardBound (s : T.σ = .refl ℂ) (j : K.idealInProof_4 T k η θ) : ∀�
   filter_upwards [(tendsto_const_nhds.prodMk tendsto_id).eventually ((H.ofRealIdentity D K _ T.ok.2.2.1 _ T.ok.1 _ t).2.1 _
     self_mem_nhdsWithin), eventually_all.2 fun i => eventually_eventually_nhdsWithin.2 ((p _ _ _).1 (j i)).2,
     self_mem_nhdsWithin] with x a b hx
-  obtain ⟨d, d1, d2, -, mulLePow, -, valueEqZero_18⟩ := mk K H T T.ok.2.2.1 hx (a T.ok.2.2.1).1 (H.matrixIdentityEqToP D K T).1
-  exact ⟨d, d1, d2, fun i => valueEqZero_18 _ _ _ (differentiableAtGtTop H (B.2.2.1 i).1 (a T.ok.2.2.1).2) (b i), by rw [mulLePow]⟩
+  obtain ⟨d, d1, d2, -, mulLePow, -, argumentInProof_441⟩ := mk K H T T.ok.2.2.1 hx (a T.ok.2.2.1).1 (H.matrixIdentityEqToP D K T).1
+  exact ⟨d, d1, d2, fun i => argumentInProof_441 _ _ _ (differentiableAtGtTop H (B.2.2.1 i).1 (a T.ok.2.2.1).2) (b i), by rw [mulLePow]⟩
 theorem shift (subIdentity_4 : SubmoduleSpanCondition_4 D e) (a : Q K k e η θ h x) (b : Q K k e η θ h' x) (p : Q K k e η θ h y) : Q K k e η θ h' y := by
   obtain ⟨c, c1, c2, c3Impl, ofNatCond⟩ := a
   obtain ⟨d, d1, d2, d3, mulLePow⟩ := b
@@ -60,7 +60,7 @@ theorem const (subIdentity_4 : SubmoduleSpanCondition_4 D e) (a : ∀ x ∈ D.X,
       fun q => shift H B subIdentity_4 p q ⟨T, t1, rfl, t3Impl, rfl⟩⟩) (fun _ _ _ _ _ _ p q => q ∘ p) hx hy
 
 omit B in
-theorem subIdentityEval_2 (la : ProConditionRelativeInequalityAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := by
+theorem subIdentityEval_2 (la : ProConditionConjugatesJetsAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := by
   intro D K k r θ B e c subIdentity_4 he evalInProof t
   refine ⟨fun j f m => ⟨?_, ?_⟩, fun g d q s p jd => ?_⟩
   · exact (up H B evalInProof (fun x hx => (t x hx).2) (ι := Unit) (fun _ => dvd_mul_right k j) fun _ => m).elim fun f h => ⟨_, h.1 ()⟩
@@ -91,6 +91,6 @@ theorem subIdentityEval_2 (la : ProConditionRelativeInequalityAt) (cm : Subsemir
 
 omit H B in
 theorem ballContinuousAt (cn : AutomorphicForms.BasisAevalIdentityCondition) (ofRealIdentity : ToRCondition) (matrixIdentityEqToP : LamBijectiveCondition) (epImpl : OfRealCondition) (it : DifferentiableAnalyticOnNhdCondition) (rk : ProConditionIdealCondition) (un : MatrixIsNilpotentCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (fromBlocksIdentity : ContractibleSpaceIsPreconnected) (el : IsAlgebraicSubDepCondition)
-    (la : ProConditionRelativeInequalityAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := subIdentityEval_2 ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, fromBlocksIdentity, el⟩ la cm
+    (la : ProConditionConjugatesJetsAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := subIdentityEval_2 ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, fromBlocksIdentity, el⟩ la cm
 
 end PureShimura.GaloisActionOnPoints.subgroupInProof_12

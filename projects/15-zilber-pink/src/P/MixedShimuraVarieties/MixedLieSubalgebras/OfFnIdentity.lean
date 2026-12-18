@@ -22,17 +22,17 @@ theorem invPosTransLe {P c y} (s : subringMvPolynomial R P) (h : D.KillingFormTo
   have q := (inv_pos.2 p).trans_le l
   ⟨P, s, hcMulLeMulOfNonnegRight a (one_div_pos.2 q) ((one_div _).le.trans (inv_le_of_inv_le₀ p l)) h⟩
 theorem containsSpecialLinearPolynomial (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (G : submoduleCompletion F) : SubgroupZModSubalgebraCondition F := by
-  have up : ∀ {R k y}, SiegelOptimalBounds.ContainsSpecialLinearImpl R → Le k (E 2 R) y → k ≤ 99 → y ≤ F R := fun b l o =>
+  have up : ∀ {R k y}, SiegelOptimalBounds.IsLarge R → Le k (E 2 R) y → k ≤ 99 → y ≤ F R := fun b l o =>
     (SiegelOptimalBounds.polynomialIdentity_2 b (l.mono o)).trans (ackBoundPowBound G (m := 0) b le_rfl)
   have A : ∀ {R y}, y ≤ R → Le 0 (E 2 R) y := fun l => .subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 2 l)
-  have n1 : ∀ {R}, Le 0 R 1 := .ackBound
-  have n2Impl : ∀ {R}, Le 0 R 2 := .ackBound
+  have n1 : ∀ {R}, Le 0 R 1 := .of_le_65536
+  have n2Impl : ∀ {R}, Le 0 R 2 := .of_le_65536
   refine ⟨fun D D' E' e R y y' p s s' ⟨P, u, v⟩ ⟨P', u', v'⟩ => ?_, fun g D _ π R τ s hg s2 s4Impl t => ?_⟩
   · have intermediateFieldFrame : (0 : ℝ) < R := Nat.cast_pos.2 (lt_of_lt_of_le (by norm_num) s.1)
     have ce : Le 1 (E 2 R) (Fintype.card (Fin D.n ⊕ Fin D'.n)) := (MixedSiegelBounds.S.ad (A s.2.1.1) (A s'.2.1.1)).lamInProof_2 (by simp)
     have nu := up s.1 (evalGtIdentity (MixedSiegelBounds.S.ad (evalIdentity_4 ce n2Impl) n1) (A le_rfl)) (by norm_num)
-    refine invPosTransLe a (P := ⟨AdelicGaloisAction.fromBlocksIdentity e P.1 P'.1, AdelicGaloisAction.fromBlocksIdentity e P⁻¹.1 P'⁻¹.1, by rw [AdelicGaloisAction.SubmoduleSystem.eIdentity_5, P.mul_inv, P'.mul_inv, AdelicGaloisAction.SubmoduleSystem.matrixEqOne_26],
-      by rw [AdelicGaloisAction.SubmoduleSystem.eIdentity_5, P.inv_mul, P'.inv_mul, AdelicGaloisAction.SubmoduleSystem.matrixEqOne_26]⟩) (impCastLe (fun i j => ⟨subgroupZModLeX e (fun i j => (u i j).1) (fun i j => (u' i j).1) i j,
+    refine invPosTransLe a (P := ⟨AdelicGaloisAction.fromBlocksIdentity e P.1 P'.1, AdelicGaloisAction.fromBlocksIdentity e P⁻¹.1 P'⁻¹.1, by rw [AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, P.mul_inv, P'.mul_inv, AdelicGaloisAction.ShimuraDatumOperations.matrixEqOne_26],
+      by rw [AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, P.inv_mul, P'.inv_mul, AdelicGaloisAction.ShimuraDatumOperations.matrixEqOne_26]⟩) (impCastLe (fun i j => ⟨subgroupZModLeX e (fun i j => (u i j).1) (fun i j => (u' i j).1) i j,
         subgroupZModLeX e (fun i j => (u i j).2) (fun i j => (u' i j).2) i j⟩) (rStrictBound G R).le)
       (memPtsSubgroupZMod a.G.f.conjInProof_19 p (one_div_pos.2 intermediateFieldFrame) P P' _ y y' rfl v v') (by positivity) ?_
     rw [inv_div, one_mul, div_div_eq_mul_div, div_one]
@@ -43,7 +43,7 @@ theorem containsSpecialLinearPolynomial (denIsIntegral : PureShimuraBounds.K.IsI
     obtain ⟨P, q1Impl, q2Impl⟩ := submoduleMembership_114 a h c0
     have cg : Le 2 (E 2 R) (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) := (evalGtIdentity (MixedSiegelBounds.S.ad (A hg) (A hg)) (MixedSiegelBounds.S.ad (A hg) (A hg))).lamInProof_2 (by simp)
     have nu := up s2.1 (evalGtIdentity (evalGtIdentity (MixedSiegelBounds.S.ad (evalGtIdentity n2Impl (A hg)) n2Impl) (MixedSiegelBounds.S.ad (evalIdentity_4 cg n2Impl) n1)) (evalIdentity_4 (Le.subInProof_2 (j := 0) le_rfl) n2Impl)) (by norm_num)
-    refine invPosTransLe a (impCastLe (signIdentity_3 (x := R) P fun k i => ?_) (up s2.1 (MixedSiegelBounds.S.ad (evalGtIdentity (A s2.2.1.1).primrecGtFactorial
+    refine invPosTransLe a (impCastLe (signIdentity_3 (x := R) P fun k i => ?_) (up s2.1 (MixedSiegelBounds.S.ad (evalGtIdentity (A s2.2.1.1).factorial
       (evalIdentity_4 (MixedSiegelBounds.S.ad (A le_rfl) n1) (A s2.2.1.1))) (MixedSiegelBounds.S.ad (A le_rfl) n1)) (by norm_num))) (q2Impl _ t.1 (k₁ _ t).1) (by positivity) ?_
     · obtain ⟨p, q, o⟩ := q1Impl k i
       obtain ⟨Q, oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4⟩ := s4Impl i p q
@@ -64,7 +64,7 @@ theorem ofFnIdentity : SubmoduleCompletionCondition_13 F := by
   have w1Impl := (red B.E _ (dimBound_3 s3Impl (f1.trans (rStrictBound G _).le))).2.1 _ _ N' w (r1 _ _ _ _ _ _ _ B.prodIdentity_2 (dimBound_3 s2 f1) (dimBound_3 s1 f1)
     (r2 g _ _ _ R _ B.singleIdentity_6 (by omega) s2 s4Impl h1.2.1) (invPosTransLe a (impCastLe u f1) v (one_div_pos.2 intermediateFieldFrame) (by
       rw [one_div, inv_inv]; exact Nat.cast_le.2 f1))) (PureShimura.L.submoduleSpanInduction h3.2) hw
-  have e1 : 3 ^ e ≤ casesZero F R := (SiegelOptimalBounds.polynomialIdentity_2 s1.1 ((evalIdentity_4 (Le.ackBound (j := 0)) (Le.subInProof_2 (j := 0) he)).mono (by norm_num))).trans
+  have e1 : 3 ^ e ≤ casesZero F R := (SiegelOptimalBounds.polynomialIdentity_2 s1.1 ((evalIdentity_4 (Le.of_le_65536 (j := 0)) (Le.subInProof_2 (j := 0) he)).mono (by norm_num))).trans
     ((ackBoundPowBound G (m := 0) s1.1 le_rfl).trans (powBoundInProof_28 G (by norm_num) R))
   have e2 : F (F (F R)) ≤ casesZero F R := powBoundInProof_28 G (m := 3) (by norm_num) R
   have e3Impl : 2 ≤ casesZero F R := le_trans (le_trans (by norm_num) s1.1) (powBoundInProof_28 G (m := 0) (by norm_num) R)

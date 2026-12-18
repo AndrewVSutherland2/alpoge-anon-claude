@@ -9,7 +9,7 @@ public import P.ResidueGeometry.SplittingSteps.FibClip
 
 noncomputable section
 
-namespace ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition
+namespace ArtinLSeries.BoxTileEstimates.IntegerPointFiber
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory
 
@@ -48,7 +48,7 @@ private theorem logBound_295 {H R : ℕ} {T : ℝ} (hH : 1 ≤ H) (hLogLePow_23 
 
 private theorem logIdentity_27 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {m : ℕ} (D : BinaryForms.Data w.A.M m) (cs : Fin m → ℤ)
     (hg : ∀ v, D.g v = zMod_9 (cs v)) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ}
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) :
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) :
     ∃ E : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData w.A m, E.toData = D ∧ (∀ v, E.existsIsUnitFactorial v = !![1, -cs v; 0, 1]) ∧ 1 ≤ E.H ∧
       Real.log E.H ≤ T ^ 2 := by
   classical
@@ -81,7 +81,7 @@ private theorem logIdentity_27 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {m : 
         rw [Nat.cast_natAbs, Int.cast_abs]
         ring
       rw [h1]
-      exact differentiableOnEqExp v
+      exact argumentInProof_397 v
 
 private theorem dataCast {A : ArithmeticGaussianGeometry} {m : ℕ} (D : BinaryForms.Data A.M m) (cs : Fin m → ℤ)
     (hg : ∀ v, D.g v = zMod_9 (cs v)) (s : ℤ) (hs : ∀ v, s ≠ cs v) : D.subalgebraMvPolynomial ((s : ℚ), 1) := by
@@ -96,7 +96,7 @@ private theorem dataCast {A : ArithmeticGaussianGeometry} {m : ℕ} (D : BinaryF
 open Classical in
 theorem resLeMul (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegularCondition) {m : ℕ} (D : BinaryForms.Data w.A.M m) (cs : Fin m → ℤ)
     (hg : ∀ v, D.g v = zMod_9 (cs v)) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ}
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) {K : ℝ} (hK : 0 < K) :
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) {K : ℝ} (hK : 0 < K) :
     ω.EvalGtNcardCondition (existsLinearMapMkContinuous w D T / (K * ω.Λ)) fun P =>
       Function.Injective (fun v => (cs v : ZMod P)) → (∀ v, (cs v : ZMod P) ≠ (s : ZMod P)) →
       ∀ z : OnePoint (AlgebraicClosureZMod P) → (w.A.res P).M.F, (∀ v, z (onePoint_8 P cs v) = w.A.reduceFiltration P (D.z v)) →
@@ -104,7 +104,7 @@ theorem resLeMul (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRe
           (frobeniusLimit (P : ℕ) (Finset.univ.image (onePoint_8 P cs)) z ((s : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) ^ 2 ≤
             4 * D.sumR * K := by
   classical
-  obtain ⟨E, hE, hgzImpl, expInProof_149, hLogLePow_23⟩ := logIdentity_27 w D cs hg hfin differentiableOnEqExp
+  obtain ⟨E, hE, hgzImpl, expInProof_149, hLogLePow_23⟩ := logIdentity_27 w D cs hg hfin argumentInProof_397
   subst hE
   obtain ⟨evalInProof_2, hEvalGoodReduction, hsum, hred⟩ := w.bGt.goodReduction E
   have hbound : ∑ P ∈ ω.S, evalInProof_2 P * Real.log P ≤ existsLinearMapMkContinuous w E.toData T := by
@@ -156,10 +156,10 @@ theorem resLeMul (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRe
 
 theorem isRatLog (w : ZeroFreeHalfPlane.PairMemDomUpperData) {m : ℕ} (D : BinaryForms.Data w.A.M m) (cs : Fin m → ℤ)
     (hg : ∀ v, D.g v = zMod_9 (cs v)) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ}
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
     (logInProof_155 : Real.log (1 + |(s : ℝ)|) ≤ T ^ 2) (spanUniv_33 : ∑ v, (D.z v).firstMoment = 0) :
     IsRat w.d (D.saturatedFiltration.fiber ((s : ℚ), 1)) D.sumR (logInProof_47 w D T) := by
-  obtain ⟨E, hE, hgzImpl, expInProof_149, hLogLePow_23⟩ := logIdentity_27 w D cs hg hfin differentiableOnEqExp
+  obtain ⟨E, hE, hgzImpl, expInProof_149, hLogLePow_23⟩ := logIdentity_27 w D cs hg hfin argumentInProof_397
   subst hE
   have hoff := dataCast E.toData cs hg s hs
   have hp0 : ((s : ℚ), (1 : ℚ)) ≠ 0 := hoff.1
@@ -197,7 +197,7 @@ theorem matrixIdentity_308 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.
 open Classical in
 theorem powLeMatrix_37 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegularCondition) {m : ℕ} (D : BinaryForms.Data w.A.M m) (cs : Fin m → ℤ)
     (hg : ∀ v, D.g v = zMod_9 (cs v)) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ}
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
     (logInProof_155 : Real.log (1 + |(s : ℝ)|) ≤ T ^ 2) (spanUniv_33 : ∑ v, (D.z v).firstMoment = 0)
     {y : w.A.M.F} {R B e : ℝ} (hy : w.IsHomogeneousSubalgebraCondition y R B e) {δ S K ε b : ℝ} (hδ : 0 < δ)
     (hS : (D.sumR : ℝ) + 2 * δ ≤ S) (hS' : R + 2 * δ ≤ S) (hK : 0 < K)
@@ -208,9 +208,9 @@ theorem powLeMatrix_37 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDe
     b - √(4 * D.sumR * K) * radius y - ((radius (D.saturatedFiltration.fiber ((s : ℚ), 1)) + radius y) * (2 * (e + 4 * δ) + √(8 * S * K)) +
       (2 * (e + 4 * δ) + √(8 * S * K)) ^ 2 / 2) ≤ conePairing (D.saturatedFiltration.fiber ((s : ℚ), 1)) y := by
   classical
-  have hOnePoint_8 := isRatLog w D cs hg hfin differentiableOnEqExp s hs logInProof_155 spanUniv_33
+  have hOnePoint_8 := isRatLog w D cs hg hfin argumentInProof_397 s hs logInProof_155 spanUniv_33
   have hx : w.IsHomogeneousSubalgebraCondition (D.saturatedFiltration.fiber ((s : ℚ), 1)) D.sumR (logInProof_47 w D T) 0 := ⟨_, hOnePoint_8, by simp⟩
-  have valuationAlgebraMap_5 := resLeMul w ω D cs hg hfin differentiableOnEqExp s hK
+  have valuationAlgebraMap_5 := resLeMul w ω D cs hg hfin argumentInProof_397 s hK
   have hM := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω h valuationAlgebraMap_5
   have hb : ω.EvalGtNcardCondition (ε + existsLinearMapMkContinuous w D T / (K * ω.Λ)) fun P =>
       b - √(4 * D.sumR * K) * radius y ≤ conePairing (w.A.reduceFiltration P (D.saturatedFiltration.fiber ((s : ℚ), 1))) (w.A.reduceFiltration P y) := by
@@ -245,4 +245,4 @@ theorem powLeMatrix_37 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDe
   rw [zero_add] at hD
   linarith [hD]
 
-end ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition
+end ArtinLSeries.BoxTileEstimates.IntegerPointFiber

@@ -21,7 +21,7 @@ theorem logBound_44 (k : ℕ) {a B : ℕ} (h : a ≤ B) :
   have hB : (0:ℝ) ≤ B := Nat.cast_nonneg B
   have hALeB : (a:ℝ) ≤ B := by exact_mod_cast h
   have h1 : (1:ℝ) ≤ ((B:ℝ) + 2) * (k + 1) := by nlinarith
-  have differentiableOnEqExp : 0 ≤ Real.log (((B:ℝ) + 2) * (k + 1)) := Real.log_nonneg h1
+  have argumentInProof_397 : 0 ≤ Real.log (((B:ℝ) + 2) * (k + 1)) := Real.log_nonneg h1
   have hmax : max 1 |((a : ℤ) : ℝ)| ≤ ((B:ℝ) + 2) * (k + 1) := by
     refine max_le h1 ?_
     rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg a)]
@@ -347,7 +347,7 @@ theorem addLeS_2 (K R w c e c1 polynomialMvPolynomial mu ga placeMaxMembership S
   have E2 : K ^ 4 * w * (1 / (12 * K ^ 2)) = K ^ 2 * w / 12 := by
     linear_combination (K ^ 2 * w / 12) * h12
   have colIdentityMemValuationSubring : c1 * (1 / K) ≤ c1 := mul_le_of_le_one_right hC1Nonneg hu1
-  have BinaryPolynomialImpl : polynomialMvPolynomial * (1 / K) ≤ polynomialMvPolynomial := mul_le_of_le_one_right hValueNonneg_62 hu1
+  have argumentInProof_136 : polynomialMvPolynomial * (1 / K) ≤ polynomialMvPolynomial := mul_le_of_le_one_right hValueNonneg_62 hu1
   have subIff : 0 ≤ c1 * (K ^ 2 * (1 / R)) := mul_nonneg hC1Nonneg (mul_nonneg (by positivity) hv0Impl)
   have ModelSpecCondition : 0 ≤ polynomialMvPolynomial * (K ^ 2 * (1 / R)) := mul_nonneg hValueNonneg_62 (mul_nonneg (by positivity) hv0Impl)
   have ModelSpecCondition_2 : c1 * ga ≤ w * (K ^ 2 / 4) := mul_le_mul hc1 hga hGaNonneg hw

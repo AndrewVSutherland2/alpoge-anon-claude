@@ -11,11 +11,11 @@ namespace PureShimuraBounds.EffectiveWitnesses
 open Matrix PureShimura PureShimura.PadicFrobenius IntermediateField AckLeAckLtAckRightTheory
 
 def TopSubringCondition (F : ℕ → ℕ) : Prop := ∀ (D : Dt) 𝔱 R, Top.CastAddCondition D → ComplexityBounds.MatrixContainsSpecialLinearCondition_2 R D D.y₀ 𝔱 → ∃ (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData D.n l) (P : FlipCondition D.n ℂ),
-  MatrixDerivationCondition H.L (F R) ∧ ComplexityBounds.subringInProof_5 (F R) P ∧ ChevalleyGroups.Std H ∧ IsUnit P ∧ (∀ x, P * ad H.L ℂ x = ad D.L ℂ (P *ᵥ x) * P) ∧
+  Small H.L (F R) ∧ ComplexityBounds.subringInProof_5 (F R) P ∧ ChevalleyGroups.Std H ∧ IsUnit P ∧ (∀ x, P * ad H.L ℂ x = ad D.L ℂ (P *ᵥ x) * P) ∧
     ∀ x, ChevalleyGroups.AddSubgroupIsOpenDifferentiableOn H x → P *ᵥ x ∈ Submodule.span ℂ (comapIdentity '' (submoduleInProof_2 𝔱 : Set (MatrixMvPolynomialCondition D.n ℝ)))
 namespace TotalDegreeOneMemRangeSuccIffTheory
 variable {R R' n : ℕ} {F : ℕ → ℕ} {D : Dt}
-theorem sizeInProof_2 {L : LieLattice n} (h : MatrixDerivationCondition L R) (l : R ≤ R') : MatrixDerivationCondition L R' :=
+theorem sizeInProof_2 {L : LieLattice n} (h : Small L R) (l : R ≤ R') : Small L R' :=
   ⟨h.1.trans l, fun i j k => (h.2 i j k).trans (Int.ofNat_le.2 l)⟩
 theorem submoduleMono (h : mvPowerSeries_3 D R) (l : R ≤ R') : mvPowerSeries_3 D R' := ⟨h.1.trans l, sizeInProof_2 h.2.1 l, fun j => subringMono (h.2.2 j) l⟩
 theorem hALe {σ B : Type} [CommRing B] {ρ : σ → B} {a : B} (h : PureShimuraBounds.C.AnalyticOnNhdBallMapsToKroneckerData R ρ a) (l : R ≤ R') : PureShimuraBounds.C.AnalyticOnNhdBallMapsToKroneckerData R' ρ a :=

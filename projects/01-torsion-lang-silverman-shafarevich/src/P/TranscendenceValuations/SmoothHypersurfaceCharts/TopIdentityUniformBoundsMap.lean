@@ -8,9 +8,9 @@ open DynamicalSetting (AlgebraicClosureCarrier)
 
 namespace ProjectiveVarieties.K.hGBound_4
 
-theorem aevalEqRange {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {s w b J x p : Γ} {j m : ℕ} (finsuppStrictBound : 0 < w) (w1Impl : w ≤ 1) (l : j ≤ m)
+theorem aevalEqRange {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {s w b J x p : Γ} {j m : ℕ} (argumentInProof_399 : 0 < w) (w1Impl : w ≤ 1) (l : j ≤ m)
     (q : s * w ^ j ≤ b * (J * x) ^ m) (h : x * p ≤ w) : s * p ^ m ≤ b * J ^ m := by
-  refine le_of_mul_le_mul_right ?_ (pow_pos finsuppStrictBound m)
+  refine le_of_mul_le_mul_right ?_ (pow_pos argumentInProof_399 m)
   calc s * p ^ m * w ^ m ≤ s * p ^ m * w ^ j := mul_le_mul' le_rfl (pow_le_pow_right_of_le_one' w1Impl l)
     _ = s * w ^ j * p ^ m := mul_right_comm _ _ _
     _ ≤ b * (J * x) ^ m * p ^ m := mul_le_mul' q le_rfl
@@ -83,7 +83,7 @@ theorem topIdentityUniformBoundsMap : SmoothHypersurfacesProjectiveData → Subm
   have key : ∀ O : ValuationSubring R, ∃ γ ≠ (0 : R), ∀ (n : ℕ) (u : Fin n → R) i, IsTranscendenceBasisValuation AlgebraicClosureCarrier O u i → ¬ Over Ω O →
       ∀ s, CharZeroCondition_3 AlgebraicClosureCarrier Ω R (Fin (s + 1)) fun _ _ _ _ _ ι => ∀ a : (Fin (s + 1) → Fin r') → Ω,
         SubringSubalgebraCondition_4 AlgebraicClosureCarrier ν t z ι m c b (∑ J, a J • ∏ i, ι i (ψ (J i))) →
-          RelativeInequalityAt D O (m * (s + 1)) (∑ J, a J • ∏ i, ψ (J i)) (O.valuation γ) := fun O => by
+          BoundedByJacobianPow D O (m * (s + 1)) (∑ J, a J • ∏ i, ψ (J i)) (O.valuation γ) := fun O => by
     by_cases h : (∃ (n : ℕ) (u : Fin n → R) (i : Fin n), IsTranscendenceBasisValuation AlgebraicClosureCarrier O u i) ∧ ¬ Over Ω O
     swap
     · exact ⟨1, one_ne_zero, fun n u i a b => (h ⟨⟨n, u, i, a⟩, b⟩).elim⟩

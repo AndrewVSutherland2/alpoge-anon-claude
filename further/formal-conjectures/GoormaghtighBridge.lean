@@ -13,7 +13,7 @@ is reduced to a finite (astronomically large) check.
   below) from FormalConjectures/Wikipedia/Goormaghtigh.lean (Formal Conjectures commit dafc97c4). No
   adjustment was needed.
 * `GoormaghtighEquation`: the standalone statement of
-  `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.goormaghtigh_bounded` (project 05), copied from
+  `Arithmetic.AckermannBounds.PolynomialValueApplications.goormaghtigh_bounded` (project 05), copied from
   `further/statements/GoormaghtighEquation.lean` (the copy carries the file's sha256).
 
 The bridge uses only `GoormaghtighBound T`: given two repunit representations of `N` in bases
@@ -42,7 +42,7 @@ end FC.Goormaghtigh
 
 section StatementCopy
 
--- Copy of further/statements/GoormaghtighEquation.lean of the repository (sha256 711aa18dcb173c847faad24428110535d0b44a26f1160ef2319b9d1bba8dfe49), without its import line.
+-- Copy of further/statements/GoormaghtighEquation.lean of the repository (sha256 2ece5a6a836b0881b7513d80ba51bd6a7567d827c10638a995c4f1c0b2ab3df0), without its import line.
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
@@ -52,7 +52,7 @@ set_option maxSynthPendingDepth 3
 `(x^m - 1)/(x - 1) = (y^n - 1)/(y - 1)` in naturals with `2 ≤ x < y` and `3 ≤ n < m` (stated as
 `∑_{i<m} x^i = ∑_{i<n} y^i`) has `x, y, m, n ≤ T`. This is effective finiteness, not a classification of
 the solutions.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.goormaghtigh_bounded` (project 05). -/
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.goormaghtigh_bounded` (project 05). -/
 
 namespace GoormaghtighEquation
 

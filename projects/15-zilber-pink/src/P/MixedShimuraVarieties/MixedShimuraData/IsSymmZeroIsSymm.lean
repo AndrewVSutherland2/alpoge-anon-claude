@@ -6,7 +6,7 @@ noncomputable section
 namespace MixedShimura.SiegelModel.NumberFieldFinrankCondition_4
 open Matrix PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open SiegelModularVarieties (matrixSymplecticGroup idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData derivationInProof toR)
-open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl subringInProof_9 subalgebraInProof_3 LowLieCondition SubringSubalgebraCondition CharZeroSymplecticGroupCondition DetMatrixCondition low baseVarInProof submatrixIdentity_2 coeffMembership detEqUniv toC)
+open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl subringInProof_9 subalgebraInProof_3 LowLieCondition SubringSubalgebraCondition CharZeroSymplecticGroupCondition DetMatrixCondition low baseVarInProof submatrixIdentity_2 coeffMembership upperLeftSiegelDomain toC)
 variable {g r : ℕ} {c c' t : ℚ} {a a' : matrixSymplecticGroup g ℚ} {v v' u b : subringInProof_9 g r ℚ} {S S' : subalgebraInProof_3 r ℚ}
 
 theorem addIdentity_21 (j : Fin r) (h : ∀ u : subringInProof_9 g r ℚ, a * u = a' * u) : a = a' := by

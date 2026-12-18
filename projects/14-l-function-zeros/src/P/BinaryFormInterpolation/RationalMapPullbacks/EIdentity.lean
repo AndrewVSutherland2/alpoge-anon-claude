@@ -30,7 +30,7 @@ theorem iffUnfoldForallCongr {J : Type} [Fintype J] {A : J → M.Sub Unit} {y : 
   show arithmeticAction M.W _ y ∈ (A j).1 ↔ _
   rw [h]
 
-theorem comapSubmoduleEqAdd_3 (U : ℕ → M.Sub Unit) (e : ℕ) :
+theorem comapEqAdd_3 (U : ℕ → M.Sub Unit) (e : ℕ) :
     (maximalIdealMembership U (e + 1)).comap (linearMulMatrix (1 : K) 0 e) = maximalIdealMembership (fun j => U (j + 1)) e := by
   have hX : linearMulMatrix (1 : K) 0 e = polyMulMatrix (X ^ 1 : K[X]) e (e + 1) := by
     rw [matrixIdentity_30]; simp
@@ -46,7 +46,7 @@ theorem comapSubmoduleEqAdd_3 (U : ℕ → M.Sub Unit) (e : ℕ) :
     refine ⟨?_, h⟩
     exact (U 0).1.zero_mem
 
-theorem comapSubmoduleEqAdd_2 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (U : ℕ → M.Sub Unit) (e : ℕ) :
+theorem comapEqAdd_2 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (U : ℕ → M.Sub Unit) (e : ℕ) :
     (existsIdealMvPolynomial g U (e + 1)).comap (linearMulMatrix (g 0 0) (g 0 1) e) = existsIdealMvPolynomial g (fun j => U (j + 1)) e := by
   have hF : ∀ n, IsUnit (symPowMatrix g n).det := fun n => (matrixNeZero_2 hg n).isUnit
   have key : linearMulMatrix (g 0 0) (g 0 1) e * symPowMatrix g e = symPowMatrix g (e + 1) * linearMulMatrix (1 : K) 0 e := by
@@ -63,9 +63,9 @@ theorem comapSubmoduleEqAdd_2 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) 
       _ = linearMulMatrix (1 : K) 0 e * (symPowMatrix g e)⁻¹ := by
           rw [key, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ (hF (e + 1)), Matrix.one_mul]
   simp only [existsIdealMvPolynomial]
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ (hF (e + 1))) (Matrix.nonsing_inv_mul _ (hF (e + 1))),
-    SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ (hF e)) (Matrix.nonsing_inv_mul _ (hF e)),
-    SubmoduleSystem.Sub.comapEqV, keyImpl, ← SubmoduleSystem.Sub.comapEqV, comapSubmoduleEqAdd_3]
+  rw [SubmoduleSystem.Sub.comapIdentity (Matrix.mul_nonsing_inv _ (hF (e + 1))) (Matrix.nonsing_inv_mul _ (hF (e + 1))),
+    SubmoduleSystem.Sub.comapIdentity (Matrix.mul_nonsing_inv _ (hF e)) (Matrix.nonsing_inv_mul _ (hF e)),
+    SubmoduleSystem.Sub.comapEqV, keyImpl, ← SubmoduleSystem.Sub.comapEqV, comapEqAdd_3]
 
 theorem subEqE {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) :
     ∀ (m : ℕ) (U : ℕ → M.Sub Unit) (e e'' : ℕ), e'' = e + m →
@@ -87,7 +87,7 @@ theorem subEqE {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) :
     have hl : polyMulMatrix (rowPolynomial g 0) (e + m) (e + (m + 1)) = linearMulMatrix (g 0 0) (g 0 1) (e + m) :=
       (matrixIdentity_30 _ _ _).symm
     rw [hl]
-    erw [comapSubmoduleEqAdd_2 hg U (e + m)]
+    erw [comapEqAdd_2 hg U (e + m)]
     rw [ih (fun j => U (j + 1)) e (e + m) rfl]
     congr 1
 
@@ -110,7 +110,7 @@ theorem eIdentity_22 {g g' : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {U : �
     have hl : polyMulMatrix (rowPolynomial g' 0) (e + m) (e + (m + 1)) = linearMulMatrix (g' 0 0) (g' 0 1) (e + m) :=
       (matrixIdentity_30 _ _ _).symm
     rw [hl]
-    erw [comapSubmoduleIdentity_23 hg hU h (e + m)]
+    erw [comapIdentity_23 hg hU h (e + m)]
     exact ih e (e + m) rfl
 
 theorem eIdentity_9 {k : ℕ} {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {U : ℕ → M.Sub Unit}

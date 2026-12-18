@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.ExplicitRoth.ExplicitBoundsRothTheoremCondition
+import P.AbcPolynomialMethod.ExplicitRoth.PairDep
 
 noncomputable section
 

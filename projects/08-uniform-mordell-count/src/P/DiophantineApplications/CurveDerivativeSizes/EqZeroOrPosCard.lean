@@ -178,12 +178,12 @@ theorem eqZeroOrPosCard : CharZeroPowerSeriesCondition_2 := by
   have hfnImpl : f.coeff n = 1 := by
     rw [← hfdegImpl]
     exact hf ▸ Lagrange.nodal_monic
-  obtain ⟨pairIdentity, rEqZero⟩ : ∃ pairIdentity : PowerSeries E, pairIdentity = ∏ j, -u j := ⟨_, rfl⟩
+  obtain ⟨pairIdentity, argumentInProof_438⟩ : ∃ pairIdentity : PowerSeries E, pairIdentity = ∏ j, -u j := ⟨_, rfl⟩
   have hEvalEqPairIdentity : f.eval 0 = pairIdentity := by
-    rw [hf, Lagrange.eval_nodal, rEqZero]
+    rw [hf, Lagrange.eval_nodal, argumentInProof_438]
     simp only [zero_sub]
   have hPowerSeriesDistinct_6 : PowerSeries.constantCoeff pairIdentity ≠ 0 := by
-    rw [rEqZero, map_prod]
+    rw [argumentInProof_438, map_prod]
     refine Finset.prod_ne_zero_iff.mpr fun j _ => ?_
     rw [map_neg]
     exact neg_ne_zero.mpr (by simpa using hNeInProof j 0 (Nat.zero_le _))
@@ -207,7 +207,7 @@ theorem eqZeroOrPosCard : CharZeroPowerSeriesCondition_2 := by
         ((r e : PowerSeries E) * ∏ j, ((e : PowerSeries E) - u j) -
           (p e : PowerSeries E) * ∏ j, -u j) := by
       rw [hD, eval_sub, eval_mul, eval_C, eval_mul, eval_C, hSubmoduleIdentity_99 e he, hf, Lagrange.eval_nodal,
-        map_natCast, ← hRecInlIdentity_3 e he, Polynomial.coe_mul, ← rEqZero]
+        map_natCast, ← hRecInlIdentity_3 e he, Polynomial.coe_mul, ← argumentInProof_438]
       ring
     rw [h2]
     exact dvd_mul_of_dvd_right h1 _

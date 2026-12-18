@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.PluriformReduction.OneSigmaMkInjective
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module
 open scoped NNReal Classical
@@ -174,7 +174,7 @@ theorem rankLeAdjoin (hC : CardInjectiveSupportMonomialPrimes) (hK : GenusRangeB
   simp only [ne_eq] at f2
   omega
 
-theorem variantsInProof_3 : CardInjectiveSupportMonomialPrimes → SkelGaussSumVertexParData → SubgroupCoreConditionCondition → RangeBoundGenusCondition → MvPolynomialIsPreconnectedCondition → VariantsImpl.RangeBoundPushCondition := by
+theorem variantsInProof_3 : CardInjectiveSupportMonomialPrimes → SkelGaussSumVertexParData → SubgroupCoreConditionCondition → RangeBoundGenusCondition → MvPolynomialIsPreconnectedCondition → DifferentialDegreeFormula.RangeBoundPushCondition := by
   intro hC hK hF rr hAnalyticAtLeMax L Ω F _ _ _ _ _ _ t hB hg X b S M hM x hx k hk
   refine ((hF L Ω F t hB hg X b S M hM).2.2.2.2 1 _ fun y hy => ?_).2 ?_
   · rwa [not_not.mp fun h => hy (Finsupp.single_eq_of_ne h)]
@@ -186,4 +186,4 @@ theorem variantsInProof_3 : CardInjectiveSupportMonomialPrimes → SkelGaussSumV
   rw [Frame.R]
   omega
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

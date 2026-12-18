@@ -1,5 +1,5 @@
 import P.MixedShimuraVarieties.LieAlgebraLifts.VecMulVecToR
-import P.PureShimuraVarieties.LieLattices.ScalarColumnImage
+import P.PureShimuraVarieties.LieLattices.MulVecEqSumSmulColumn
 import P.PureShimuraVarieties.GaloisActionOnPoints.GrindMatchScalars
 import P.SiegelModularVarieties.AnalyticGerms.MatrixMatrixCondition
 

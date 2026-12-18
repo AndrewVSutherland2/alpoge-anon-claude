@@ -112,7 +112,7 @@ private lemma biUnionLeSum {ι α : Type*} [DecidableEq α] (s : Finset ι)
 theorem hcoverHeightOneSpectrum : NumberFieldHeightOneSpectrum_39 := by
   intro F _ _ s x hs _ _ hcover
   classical
-  have differentiableOnEqExp : ∀ v : HeightOneSpectrum (𝓞 F), 0 ≤ log (Ideal.absNorm v.asIdeal : ℝ) := by
+  have argumentInProof_397 : ∀ v : HeightOneSpectrum (𝓞 F), 0 ≤ log (Ideal.absNorm v.asIdeal : ℝ) := by
     intro v
     apply log_nonneg
     exact_mod_cast (NumberField.HeightOneSpectrum.one_lt_absNorm v).le
@@ -138,8 +138,8 @@ theorem hcoverHeightOneSpectrum : NumberFieldHeightOneSpectrum_39 := by
     rw [finsum_eq_if]
     split_ifs
     · exact le_rfl
-    · exact differentiableOnEqExp v
-  have h2 := biUnionLeSum s heightOneSpectrum_23 differentiableOnEqExp
+    · exact argumentInProof_397 v
+  have h2 := biUnionLeSum s heightOneSpectrum_23 argumentInProof_397
   have h3 : ∑ z ∈ s, ∑ v ∈ heightOneSpectrum_23 z, log (Ideal.absNorm v.asIdeal : ℝ) ≤
       ∑ z ∈ s, 2 * logHeight₁ z := Finset.sum_le_sum fun z _ ↦ logBound_32 z
   have hd : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 Module.finrank_pos

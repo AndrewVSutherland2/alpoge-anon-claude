@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
 
 @[expose] public section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.He'0HrTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.He'0HrTheory
 
 theorem powLeSubmodule_6 {h N M n r r' ρ logBound_706 C₁ C₃ E D valuationSubringSubmodule valuationSubringInProof_5 addCasesSym submoduleInProof_105 S eq eA e' ε L A K₁ : ℝ}
     (hh : 0 ≤ h) (hN : 1 ≤ N) (hM : 1 ≤ M) (hn : 1 ≤ n) (hr : 0 ≤ r) (hrn : r ≤ n) (hr' : 0 ≤ r')
@@ -98,4 +98,4 @@ theorem powLeSubmodule_6 {h N M n r r' ρ logBound_706 C₁ C₃ E D valuationSu
   have e5 := mul_le_mul_of_nonneg_left h5 inlInr
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.He'0HrTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.He'0HrTheory

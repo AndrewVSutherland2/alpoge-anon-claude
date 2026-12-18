@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
@@ -147,16 +147,16 @@ theorem zMod_166 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     rw [div_le_one (by linarith [sc.tEqLeSelfPowLe])]; linarith [sc.tEqLeSelfPowLe]
   have hB₂ : sc.G ^ 30 + sc.G ^ 30 + 10 ^ 4 * (sc.G ^ 4 + sc.G ^ 4 + 1) * Real.log (sc.G ^ 30) ≤
       3 * sc.G ^ 30 := by
-    have differentiableOnEqExp : Real.log (sc.G ^ 30) ≤ 30 * sc.G := by
+    have argumentInProof_397 : Real.log (sc.G ^ 30) ≤ 30 * sc.G := by
       rw [Real.log_pow]
       push_cast
       have := Real.log_le_sub_one_of_pos hG0Impl
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (sc.G ^ 30) := Real.log_nonneg (one_le_pow₀ hG1Impl)
+    have argumentInProof_405 : 0 ≤ Real.log (sc.G ^ 30) := Real.log_nonneg (one_le_pow₀ hG1Impl)
     have h4 : (1 : ℝ) ≤ sc.G ^ 4 := one_le_pow₀ hG1Impl
     have hA : 10 ^ 4 * (sc.G ^ 4 + sc.G ^ 4 + 1) * Real.log (sc.G ^ 30) ≤
         10 ^ 4 * (3 * sc.G ^ 4) * (30 * sc.G) :=
-      mul_le_mul (by linarith) differentiableOnEqExp hAlgebraMapNeZero (by positivity)
+      mul_le_mul (by linarith) argumentInProof_397 argumentInProof_405 (by positivity)
     have h3 : (100 : ℝ) ^ 3 ≤ sc.G ^ 3 := pow_le_pow_left₀ (by norm_num) hG 3
     have memComplSingletonIff_5 : (9 * 10 ^ 5 : ℝ) ≤ sc.G ^ 25 :=
       le_trans (by linarith [h3]) (pow_le_pow_right₀ hG1Impl (by norm_num : 3 ≤ 25))
@@ -254,4 +254,4 @@ theorem zMod_166 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     have hCardEqAddMem : 17 / sc.G = 17 * (1 / sc.G) := by ring
     linarith
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

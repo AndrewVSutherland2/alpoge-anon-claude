@@ -6,7 +6,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCo
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.ShareDistSmulTheory
 export _root_.ArithmeticProofFramework.ResidueGeometry.ShareDistSmulTheory (BinEntropyLogCondition indepIndepGtEq distBound_17 distBound_57 addIdentity_34 addIdentity_70)
-export _root_.ArithmeticProofFramework.ResidueGeometry.ShareDistSmulTheory (submoduleMatrixGt submoduleMatrix_11 submoduleMatrix_7 spanLeCard logBound_37 distBound_12)
+export _root_.ArithmeticProofFramework.ResidueGeometry.ShareDistSmulTheory (submoduleMatrixGt submoduleMatrix_11 submoduleMatrix_7 radius_box_le_add logBound_37 distBound_12)
 export _root_.ArithmeticProofFramework.ResidueGeometry.ShareDistSmulTheory (indepGtMonoEq vIdentity)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.ShareDistSmulTheory
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry
@@ -90,7 +90,7 @@ theorem distBound_92 {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) {y : Fin 3 �
   exact distBound_42 hp (hZImpl.locInProof g) hZImpl (fun v => (hy v).smul g) hy θ
 
 omit hp [W.IsDense] in
-theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {j : ℕ} (hj : j < n)
+theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η} {j : ℕ} (hj : j < n)
     {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r = T.f j ∨ r = T.G (j + 1)) :
     IsCenteredEquivariant r ∧ Le r (entropyFiltration W) := by
   rcases hr with rfl | rfl
@@ -99,7 +99,7 @@ theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl
 end ShareDistSmulTheory
 open ShareDistSmulTheory
 
-variable [NeZero p] [W.IsDense] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η}
+variable [NeZero p] [W.IsDense] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η}
 theorem lamToNNReal (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F}
     (hr : r = T.f j ∨ r = T.G (j + 1)) {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
     {Z : MixedSampleSpace → Δ} (hi : Indep (pairVariables E₁ E₂) Z) {y : Fin 3 → W.M.F} (hy : ∀ v, IsFixedByStabilizer Z (y v)) (σ : mixedRenamingGroup)
@@ -118,15 +118,15 @@ theorem lamToNNReal (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {r : (MixedSampleSpace
       (shiftZMod_2 (submoduleInjective _ _) (submoduleInjective_2 _ _) _)) _)
       (submoduleMatrix_7 ((hG.eqv.aevalEqU (indepIff.1 hE).2.1).mono (submoduleInjective_2 _ _)) _)
   have primeInProof := injectiveAlgebraicClosure hinj fx 6
-  have xEqZero := injectiveAlgebraicClosure hinj hy 6
+  have argumentInProof_444 := injectiveAlgebraicClosure hinj hy 6
   set w := hZImpl p (fun v => (toNNRealSubmodule v : ℤ)) x 6 ⊞₂ hZImpl p (fun v => (toNNRealSubmodule v : ℤ)) y 6 with hw
   have submoduleInProof_37 : IsFixedByStabilizer (pairVariables (pairVariables E₁ E₂) Z) w :=
-    submoduleMatrixGt (primeInProof.mono (submoduleInjective _ _)) (xEqZero.mono (submoduleInjective_2 _ _))
+    submoduleMatrixGt (primeInProof.mono (submoduleInjective _ _)) (argumentInProof_444.mono (submoduleInjective_2 _ _))
   have hloc := hi.1.evalEqZero hi.2.1
   obtain ⟨hSupportEqSumLeCardNsmul, primrecGtUnpair, powDivisibility⟩ := indepIff.1 (shiftZMod hE 6)
   have hΦ : IsPolarToInvariants Φ := (polynomialIffMatrixCondition powDivisibility ((T.hLtInProof_2 j hj).isCentered _ hSupportEqSumLeCardNsmul) ((T.hLtInProof_2 j hj).eqv.aevalEqU hSupportEqSumLeCardNsmul)
     (submoduleMatrix_7 (hG.eqv.aevalEqU primrecGtUnpair) _)).2 ((hG.isCentered _ primrecGtUnpair).smul _)
-  have hcb := distLeLamSubmodule hE hi primeInProof xEqZero (toNNRealSubmodule_3 η lam) hN (hCutEqMin ▸ hΦ)
+  have hcb := distLeLamSubmodule hE hi primeInProof argumentInProof_444 (toNNRealSubmodule_3 η lam) hN (hCutEqMin ▸ hΦ)
   rw [hCutEqMin] at hcb
   have hε := (le_abs_self _).trans (Real.abs_le_sqrt (hcb.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left (add_le_add (sumBound_9 p hinj x 6) le_rfl) zero_le_two)
@@ -209,7 +209,7 @@ theorem distLeLam_6 {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r 
     have a1 := mul_le_mul_of_nonneg_left ((logBound_37 hrn.1 hrn.2 affineInProof).trans ok.normLeN) ok.valueNonneg_39
     have a2 := mul_le_mul_of_nonneg_left ((logBound_37 hG (T.diffHj j hj.le) subInProof_14).trans ok.normLeN)
       ok.valueNonneg_39
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3, valuationIdentity_3, ok.lamIdentity_12]
     linarith
   have hS := (Finset.sum_le_sum fun (v : Fin 3) _ =>
@@ -219,9 +219,9 @@ theorem distLeLam_6 {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r 
     rw [IsUniformLocal.H hA, Fintype.card_prod, Nat.cast_mul, Real.log_mul hc0 hc0]
     nlinarith [(Real.sqrt_le_iff.1 ok.normLeN).2]⟩
   have hθ := mul_le_mul ok.lamBound_18 hH (Real.sqrt_nonneg _) (by linarith [ok.valueNonneg_39])
-  have hValueNeZero := (valueNonneg _).trans hπ
+  have argumentInProof_428 := (valueNonneg _).trans hπ
   have h9Impl := mul_le_mul (add_le_add hS hθ) hπ (valueNonneg _) (by nlinarith [ok.valueNonneg_39])
-  nlinarith [ok.valueNonneg_39, mul_nonneg (mul_nonneg ok.valueNonneg_39 hℓ) hValueNeZero]
+  nlinarith [ok.valueNonneg_39, mul_nonneg (mul_nonneg ok.valueNonneg_39 hℓ) argumentInProof_428]
 
 theorem lamSpanUniv {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r = T.f j ∨ r = T.G (j + 1))
     {V D : MixedSampleSpace → ZMod (p ^ n)} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) (hD : IsUniformLocal D) (extInProof_22 : IsDeterminedBy D Z)

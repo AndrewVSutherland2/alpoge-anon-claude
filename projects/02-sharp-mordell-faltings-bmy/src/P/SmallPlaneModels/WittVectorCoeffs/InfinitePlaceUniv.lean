@@ -8,9 +8,9 @@ namespace Arithmetic.CurveReduction.RootParFinrankBoundJacData
 variable {ι L : Type} [Field L] {v : AbsoluteValue L ℝ} {a : ι → L}
 
 private theorem posSubNeZeroMem (ha : Function.Injective a) {κ : ℝ} {i j k l : ι}
-    (existsDenCast : k ≠ l) (h : v (a i - a j) ≤ κ * v (a k - a l)) : (i, j, k, l) ∈ arithmeticInProof_121 v a κ := by
-  have hpos : 0 < v (a k - a l) := v.pos (sub_ne_zero.2 (ha.ne existsDenCast))
-  refine ⟨existsDenCast, ?_⟩
+    (argumentInProof_398 : k ≠ l) (h : v (a i - a j) ≤ κ * v (a k - a l)) : (i, j, k, l) ∈ arithmeticInProof_121 v a κ := by
+  have hpos : 0 < v (a k - a l) := v.pos (sub_ne_zero.2 (ha.ne argumentInProof_398))
+  refine ⟨argumentInProof_398, ?_⟩
   rw [arithmeticInProof_24, map_div₀, div_le_iff₀ hpos]
   exact h
 

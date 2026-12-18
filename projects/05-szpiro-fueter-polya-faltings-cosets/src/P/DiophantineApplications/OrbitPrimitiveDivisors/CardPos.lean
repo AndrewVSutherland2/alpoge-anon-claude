@@ -68,17 +68,17 @@ private theorem finrankBound_8 {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) :
   have hG := hL.1
   have h₂ := hG.powBoundInProof_7 g
   have h₄ : 8 * g + 12 ≤ G^[4] g :=
-    hG.add_memInProof (hG.mulLeMax (le_trans (by norm_num) h₂) (hG.bLePow 2 g))
+    hG.add_le_iterate_succ (hG.mul_le_iterate_succ (le_trans (by norm_num) h₂) (hG.le_iterate 2 g))
       (hG.up (le_trans (by norm_num) h₂) (by norm_num))
   have h₅ := hG.powBoundInProof_4 h₄
   have h₆ := hG.powBoundInProof_4 h₅
   set M := G^[6] g with hM
-  have hGLeM : g ≤ M := hG.bLePow 6 g
+  have hGLeM : g ≤ M := hG.le_iterate 6 g
   have hValueNonneg_31 : G g ≤ M := hG.up (hG.powBoundInProof_4 (i := 0) le_rfl) (by norm_num)
   have hAddIdentity_205 : 8 * g + 12 ≤ M := hG.up h₄ (by norm_num)
   have hAddIdentity_335 : G (8 * g + 12) ≤ M := hG.up h₅ (by norm_num)
   have hbig : 1000 ≤ M := hG.up h₂ (by norm_num)
-  have h₇ : M ^ 3 ≤ G^[7] g := hG.derivIdealSheafIterate_pow_le le_rfl (le_trans (by norm_num) hbig)
+  have h₇ : M ^ 3 ≤ G^[7] g := hG.pow_le_iterate_succ le_rfl (le_trans (by norm_num) hbig)
   refine hL.le (i := 7) (le_trans ?_ h₇) (by norm_num)
   have hprodImpl := Nat.mul_le_mul (Nat.add_le_add_right hAddIdentity_335 1) hAddIdentity_335
   nlinarith [Nat.mul_le_mul_right (M * M) hbig, Nat.mul_le_mul_right M hbig]
@@ -126,7 +126,7 @@ theorem cardPos_8 : LiftNumberFieldCondition_3 := by
     nlinarith [Nat.cast_nonneg (α := ℝ) (G (G (8 * g + 12))), Nat.cast_nonneg (α := ℝ) (G g),
       Nat.cast_nonneg (α := ℝ) g]
   have hcountImpl : 2 * ht a - G (G (8 * g + 12)) ≤ heightOneSpectrumValuation_14 P a := by
-    have hg₂ : g ≤ G (8 * g + 12) := le_trans (by omega) (hL.1.valuationStrictBound_2 (8 * g + 12)).le
+    have hg₂ : g ≤ G (8 * g + 12) := le_trans (by omega) (hL.1.lt_apply (8 * g + 12)).le
     have h₁ := (valuationInProof_108 (G (8 * g + 12)) P hg₂ hPb hlev.2.1 a hPa).2
     have hdegImpl : (8 : ℝ) ≤ P.natDegree := by exact_mod_cast hs.trans hsP
     nlinarith [valueNonneg_2 a]

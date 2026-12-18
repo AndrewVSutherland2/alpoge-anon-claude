@@ -141,23 +141,23 @@ private theorem sizeLeNatDegree {p q : R[X]} (hq : q.Monic) (hd : 1 ≤ q.natDeg
 
 end Division
 
-variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : ValuationCondition G) {i b n m : ℕ} {p q : R[X]}
+variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b n m : ℕ} {p q : R[X]}
 include hG
 
 private theorem sizeBound_45 (hm : q.Monic) (hd : 1 ≤ q.natDegree) (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b)
     (hq : ν.starRingEndEqPadicAlgCl.size q ≤ G^[i] b) (k : ℕ) :
     ν.size ((p %ₘ q).coeff k) ≤ G^[i + 6] b ∧ ν.size ((p /ₘ q).coeff k) ≤ G^[i + 6] b := by
   have hN : p.natDegree ≤ G^[i] b := ν.minpolyBound hG hp
-  have h1 : 1 ≤ G^[i + 1] b := le_trans (by omega) (hG.addLeMax (i + 1) b)
+  have h1 : 1 ≤ G^[i + 1] b := le_trans (by omega) (hG.add_le_iterate (i + 1) b)
   have h2 : 2 ^ p.natDegree ≤ G^[i + 1] b := hG.powLeExp hN
-  have h3 : G^[i + 1] b + 1 ≤ G^[i + 2] b := hG.add_memInProof le_rfl h1
-  have h4 : 2 ^ p.natDegree * (G^[i + 1] b + 1) ≤ G^[i + 3] b := hG.mulLeMax (hG.up h2 (by omega)) h3
+  have h3 : G^[i + 1] b + 1 ≤ G^[i + 2] b := hG.add_le_iterate_succ le_rfl h1
+  have h4 : 2 ^ p.natDegree * (G^[i + 1] b + 1) ≤ G^[i + 3] b := hG.mul_le_iterate_succ (hG.up h2 (by omega)) h3
   have h5 : G^[i + 1] b + 2 ^ p.natDegree * (G^[i + 1] b + 1) ≤ G^[i + 4] b :=
-    hG.add_memInProof (hG.up (le_refl (G^[i + 1] b)) (by omega)) h4
+    hG.add_le_iterate_succ (hG.up (le_refl (G^[i + 1] b)) (by omega)) h4
   have h6Impl : G^[i + 1] b + 2 ^ p.natDegree * (G^[i + 1] b + 1) + 1 ≤ G^[i + 5] b :=
-    hG.add_memInProof h5 (hG.up h1 (by omega))
-  have h7 : p.natDegree + 1 ≤ G^[i + 5] b := hG.add_memInProof (hG.up hN (by omega)) (hG.up h1 (by omega))
-  have hB := hG.mulLeMax h7 h6Impl
+    hG.add_le_iterate_succ h5 (hG.up h1 (by omega))
+  have h7 : p.natDegree + 1 ≤ G^[i + 5] b := hG.add_le_iterate_succ (hG.up hN (by omega)) (hG.up h1 (by omega))
+  have hB := hG.mul_le_iterate_succ h7 h6Impl
   have hc := sizeLeNatDegree ν hm hd (fun k => ν.aevalIdentityLeMax hG hp k) (fun k => ν.aevalIdentityLeMax hG hq k) k
   exact ⟨hc.1.trans hB, hc.2.trans hB⟩
 
@@ -193,7 +193,7 @@ theorem sizeLePow_46 (hn : n ≤ G^[i] b) (hq : ν.starRingEndEqPadicAlgCl.size 
   · rw [Finset.card_range]
     exact hG.up hn (by omega)
   · have hj' : j ≤ G^[i + 1] b := hG.up ((Finset.mem_range.mp hj).le.trans hn) (by omega)
-    have hX : ν.starRingEndEqPadicAlgCl.size ((X : R[X]) ^ j) ≤ G^[i + 2] b := ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG (ν.sizeLePow_4 hG (i := i)) hj'
+    have hX : ν.starRingEndEqPadicAlgCl.size ((X : R[X]) ^ j) ≤ G^[i + 2] b := ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG (ν.sizeLePow_4 hG (i := i)) hj'
     have hpX : ν.starRingEndEqPadicAlgCl.size (p * X ^ j) ≤ G^[i + 3] b := ν.starRingEndEqPadicAlgCl.mulLeMax hG (hG.up hp (by omega)) hX
     have hmodImpl := ν.sizeLePow_7 hG hpX (hG.up hq (by omega))
     exact hG.up (ν.aevalIdentityLeMax hG hmodImpl j) (by omega)

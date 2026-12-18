@@ -100,7 +100,7 @@ theorem transcendentalEqFinrank [CharZero F] [Mono q] {E : Type} [Field E] [Alge
 
 open MilnorWood MarkedCurves.EqnLocallyOpensToBaseData in
 omit base in
-theorem field [NumberField F] (ring : NumberFieldIsDedekindDomainCondition_2) (S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 F)))
+theorem field [NumberField F] (ring : MemValuationSubringIffFinitePlace) (S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 F)))
     (h : ∀ l ∉ S, ∃ B : Subalgebra (l.valuation F).valuationSubring.toSubring κ, Submodule.span F (B : Set κ) = ⊤ ∧
       Module.Finite (l.valuation F).valuationSubring.toSubring B ∧
         Algebra.FormallyUnramified (l.valuation F).valuationSubring.toSubring B) :

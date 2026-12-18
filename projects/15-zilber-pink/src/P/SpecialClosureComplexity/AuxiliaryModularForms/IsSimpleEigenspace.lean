@@ -70,7 +70,7 @@ theorem subalgebraValuationSubring.lieSub (h : subalgebraValuationSubring L S e)
     fun x => Subtype.ext x.2, fun _ => rfl, fun _ _ => rfl⟩
   obtain ⟨z, z1Impl, z2Impl⟩ := (Submodule.ne_bot_iff I.toSubmodule).1 (mt (LieSubmodule.toSubmodule_eq_bot I).1 d)
   obtain ⟨c, c1, c2⟩ := h.min (I.toSubmodule.map K.incl.toLinearMap) (fun a u _ ⟨c, v, w⟩ t => ⟨⁅(⟨_, h.eeImpl a⟩ : K), c⁆,
-    I.lie_mem v, (congrArg (colIdentity L _) w).trans (h.arithmeticActionImpl s (s.sub a u) t).symm⟩) z ⟨z, z1Impl, rfl⟩ z.2 (fun d => z2Impl (Subtype.ext d)) b
+    I.lie_mem v, (congrArg (colIdentity L _) w).trans (h.ad_apply_eq_ad_proj_apply s (s.sub a u) t).symm⟩) z ⟨z, z1Impl, rfl⟩ z.2 (fun d => z2Impl (Subtype.ext d)) b
   exact (Subtype.ext (c2.trans b.2) : c = b) ▸ c1
 variable (L S T) in
 def MvPolynomialTotalDegreeCondition : Prop := (∀ t ∈ T, (∀ b ∈ S, colIdentity L t b ∈ S) ∧ ∀ t' ∈ T, colIdentity L t t' = 0) ∧ ∀ z ∈ S, (∀ t ∈ T, colIdentity L t (colIdentity L t z) = 0) → z ∈ T
@@ -82,7 +82,7 @@ theorem subalgebraValuationSubring.linearIndependentMemSubmodule (h : subalgebra
       (∀ x, x ∈ H ↔ j x ∈ T) ∧ ∀ a, (∀ b ∈ S, colIdentity L a b ∈ S) → ∀ y, j ⁅p a, y⁆ = colIdentity L a (j y) := by
   obtain ⟨𝔤, _, _, _, _, j, p, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := h.lieSub s
   have hPowerSeriesGt : ∀ x, e *ᵥ j x = j x := fun x => by rw [← j2Impl, j1Impl]
-  have gcdCondition_10 : ∀ a, (∀ b ∈ S, colIdentity L a b ∈ S) → ∀ y, j ⁅p a, y⁆ = colIdentity L a (j y) := fun a u y => by rw [hValuationSubringGtPowerSeries, j2Impl, ← h.arithmeticActionImpl s u (hPowerSeriesGt y)]
+  have gcdCondition_10 : ∀ a, (∀ b ∈ S, colIdentity L a b ∈ S) → ∀ y, j ⁅p a, y⁆ = colIdentity L a (j y) := fun a u y => by rw [hValuationSubringGtPowerSeries, j2Impl, ← h.ad_apply_eq_ad_proj_apply s u (hPowerSeriesGt y)]
   have hMulLeMulOfNonnegLeftIdentity_7 : ∀ x y, j x ∈ T → j y ∈ T → ⁅x, y⁆ = 0 := fun x y u v => by rw [← j1Impl ⁅x, y⁆, hValuationSubringGtPowerSeries, (c.1 _ u).2 _ v, map_zero]
   obtain ⟨r, ⟨b⟩⟩ := R.linearIndependentMemSubmodule (H := ⟨T.comap j, fun u v => Set.mem_of_eq_of_mem (hMulLeMulOfNonnegLeftIdentity_7 _ _ u v) (zero_mem (T.comap j))⟩)
     (fun x u y v => hMulLeMulOfNonnegLeftIdentity_7 x y u v) fun y k => c.2 _ (hPowerSeriesGt y ▸ h.le _) fun t u => by

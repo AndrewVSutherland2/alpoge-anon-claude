@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.RenamingSubgroup
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MulIdentity
 
 @[expose] public section
@@ -16,11 +16,11 @@ section Field
 variable {K : Type} [Field K] {W : GaussianGeometry K} (c : Core W)
 
 theorem succGt_2 (u : ℕ → c.W'.M.F) (N : ℕ) :
-    c.evalEqZero_2 (ResidueGeometry.succBoxMem u N) = ResidueGeometry.succBoxMem (fun i => c.evalEqZero_2 (u i)) N := by
+    c.evalEqZero_2 (ResidueGeometry.partialBoxSum u N) = ResidueGeometry.partialBoxSum (fun i => c.evalEqZero_2 (u i)) N := by
   induction N with
   | zero => exact c.valueEqZero_31
   | succ n ih =>
-    show c.evalEqZero_2 (ResidueGeometry.succBoxMem u n ⊞₂ u n) = ResidueGeometry.succBoxMem (fun i => c.evalEqZero_2 (u i)) n ⊞₂ c.evalEqZero_2 (u n)
+    show c.evalEqZero_2 (ResidueGeometry.partialBoxSum u n ⊞₂ u n) = ResidueGeometry.partialBoxSum (fun i => c.evalEqZero_2 (u i)) n ⊞₂ c.evalEqZero_2 (u n)
     rw [c.coneIdentityMatrixEq, ih]
 
 theorem foldrIdentity_2 {σ : Type} (l : List σ) (u : σ → c.W'.M.F) :

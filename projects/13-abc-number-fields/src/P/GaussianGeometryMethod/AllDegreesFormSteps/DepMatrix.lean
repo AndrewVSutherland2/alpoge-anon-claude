@@ -500,7 +500,7 @@ theorem depMatrix_2 : DepConditionCondition_16 := by
         (V.x 0 (Pi.single b 1)).step (V.subMembership 0 (Pi.single b 1) 0) := by
       change A.cardPos_2 (a.mv 0) _ = _
       rw [a.existsFilter]
-      exact A.arithmeticActionImpl.one Unit _
+      exact A.act.one Unit _
     rw [hvalImpl] at h
     have hl : (0 : ℝ) ≤ (V.subMembership 0 (Pi.single b 1) 0 : ℝ) := by
       have := (V.subInProof 0 (Pi.single b 1) 0).1

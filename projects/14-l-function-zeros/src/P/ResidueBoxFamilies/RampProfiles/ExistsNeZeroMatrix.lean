@@ -4,11 +4,11 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses2
 public import P.ResidueBoxFamilies.RampProfiles.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RampProfiles.LogLeOfApply3
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeries
+public import P.ResidueBoxFamilies.RampProfiles.RampProfileShape
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.NeZeroCard
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
@@ -34,8 +34,8 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     OrderReductionHypotheses ce c Θ B x sc h η β m r σ₀ g q q₁ k₀ D R o e U δ δ₁ subringInProof_5 neZeroSubring em →
     ∀ Y : NeZeroMatrixSubringBoxData w sc h η (σ₀ × Fin (r + 1)) q q₁ (fun α => matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2))
       (fun α => matrixInProof_139 r η k₀ α.2) 0 (1 / 2) D R o ν e (3 * sc.n * Real.log sc.Y) U δ δ₁ subringInProof_5 neZeroSubring em,
-    ∀ ζ₁ : ∀ α : σ₀ × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((logbPrimeSmul r η k₀ α.2).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
-      Le zMod_2 (famBox_8 q₁ Y.y) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl)
+    ∀ ζ₁ : ∀ α : σ₀ × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((rampMatrix r η k₀ α.2).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
+      Le zMod_2 (famBox_8 q₁ Y.y) (FamImpl.pi fun α => (ζ₁ α).toFamImpl)
         ((C * δ₁ + C * em + ResidueFamilyEstimates.oneInProof sc 9) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨naturalInProof_34, algebraMapInProof_149⟩ := LeMulInvIffThinTheory.logLeOfApply_3 hH
   refine ⟨naturalInProof_34, 10, fun ce hce => ?_⟩
@@ -69,7 +69,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   have hLogEqLeTrans_4 : Real.log q₁ ≤ Θ := le_trans (Real.log_le_log hCastPosIdentity_4 hLeTransIdentity_10) H.hCardBound
   have hPowEqLeMulOfOneLeRight_5 : (q₁ : ℝ) ≤ q₁ * sc.T ^ 11 := le_mul_of_one_le_right hCastPosIdentity_4.le (one_le_pow₀ coefficientNormInProof)
   have hPowEqLeTrans_99 : (q₁ : ℝ) ≤ q * sc.T ^ 11 := le_trans hLeTransIdentity_10 (le_mul_of_one_le_right (by linarith) (one_le_pow₀ coefficientNormInProof))
-  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.scales.hPowLeH
   have hLogBound_37 : Real.log sc.T ≤ Θ :=
     le_trans (Real.log_le_log hLtOfLtOfLeIdentity (le_mul_of_one_le_left hT0Impl hh1Impl)) H.step.hT
   have hY : (1 : ℝ) ≤ sc.Y := by
@@ -157,22 +157,22 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   have gMemTop_5 : ∀ (i : ℕ) (f : ℝ≥0 → ℝ≥0), f 0 = 0 → Monotone f → f 1 ≤ 1 →
       ∀ (Q : ℕ) [NeZero Q], (q₁ : ℝ) ≤ Q * sc.T ^ 11 → Real.log Q ≤ Θ →
       ∃ ζ : NeZeroFamZModCellData w sc Q (fun j μ => f ((matrixInProof_139 r η k₀ i).of_applyInProof h η j μ)), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
-    intro i f rEqZero hfm hf1 Q _ hQ logInProof_156
-    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f rEqZero hfm fun x hx => le_trans (hfm hx) hf1)).1 Q hQ logInProof_156
-    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f rEqZero] at this
+    intro i f argumentInProof_438 hfm hf1 Q _ hQ logInProof_156
+    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f argumentInProof_438 hfm fun x hx => le_trans (hfm hx) hf1)).1 Q hQ logInProof_156
+    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f argumentInProof_438] at this
   have hMonotone_2 : ∀ (i : ℕ) (f : ℝ≥0 → ℝ≥0), f 0 = 0 → Monotone f → f 1 ≤ 1 →
       ∀ (Q : ℕ) [NeZero Q], (q₁ : ℝ) ≤ Q * sc.T ^ 11 → Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) →
       Nonempty (w.AtTopMeasureCondition sc Q (fun j μ => f ((matrixInProof_139 r η k₀ i).of_applyInProof h η j μ))) := by
-    intro i f rEqZero hfm hf1 Q _ hQ logInProof_156
-    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f rEqZero hfm fun x hx => le_trans (hfm hx) hf1)).2 Q hQ logInProof_156
-    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f rEqZero] at this
+    intro i f argumentInProof_438 hfm hf1 Q _ hQ logInProof_156
+    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f argumentInProof_438 hfm fun x hx => le_trans (hfm hx) hf1)).2 Q hQ logInProof_156
+    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f argumentInProof_438] at this
   have nn : ∀ {a b : ℝ≥0}, (a : ℝ) ≤ b → a ≤ b := fun h => NNReal.coe_le_coe.mp h
   have iffIdealMemSpanSingleton : Monotone fun x : ℝ≥0 => x := monotone_id
   have iterateAttributeLe : Monotone fun x : ℝ≥0 => 1 / 2 * x := fun a b hab => by dsimp only; gcongr
   have mM : Monotone fun x : ℝ≥0 => min (1 / 2 * x) (1 / 10) := fun a b hab => by dsimp only; gcongr
   have idealMvPowerSeries_4 : Monotone fun x : ℝ≥0 => 1 / 2 * x - 1 / 10 := fun a b hab => by dsimp only; gcongr
   have hMonotoneEqDsimp : Monotone fun x : ℝ≥0 => 1 / 2 * (1 / 2 * x) := fun a b hab => by dsimp only; gcongr
-  have kappa10Impl : Monotone fun x : ℝ≥0 => 1 / 2 * (1 / 2 * x + min (1 / 2 * x) (1 / 10)) :=
+  have argumentInProof_147 : Monotone fun x : ℝ≥0 => 1 / 2 * (1 / 2 * x + min (1 / 2 * x) (1 / 10)) :=
     fun a b hab => by dsimp only; gcongr
   have hMonotoneIdentity_3 : Monotone fun x : ℝ≥0 => 1 / 2 * (1 / 2 * x + (1 / 2 * x - 1 / 10)) :=
     fun a b hab => by dsimp only; gcongr
@@ -184,7 +184,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   have bM : min (1 / 2 * 1 : ℝ≥0) (1 / 10) ≤ 1 := le_trans (min_le_right _ _) (nn (by norm_num))
   have matrixOfApply : (1 / 2 * 1 - 1 / 10 : ℝ≥0) ≤ 1 := le_trans tsub_le_self bAImpl
   have hMulIdentity_124 : (1 / 2 * (1 / 2 * 1) : ℝ≥0) ≤ 1 := nn (by norm_num)
-  have kappa6Impl : (1 / 2 * (1 / 2 * 1 + min (1 / 2 * 1) (1 / 10)) : ℝ≥0) ≤ 1 :=
+  have argumentInProof_149 : (1 / 2 * (1 / 2 * 1 + min (1 / 2 * 1) (1 / 10)) : ℝ≥0) ≤ 1 :=
     le_trans (by gcongr <;> exact min_le_right _ _) (nn (by norm_num : ((1 / 2 * (1 / 2 * 1 + 1 / 10) : ℝ≥0) : ℝ) ≤ 1))
   have hAddIdentity_110 : (1 / 2 * (1 / 2 * 1 + (1 / 2 * 1 - 1 / 10)) : ℝ≥0) ≤ 1 :=
     le_trans (by gcongr <;> exact tsub_le_self) (nn (by norm_num : ((1 / 2 * (1 / 2 * 1 + 1 / 2 * 1) : ℝ≥0) : ℝ) ≤ 1))
@@ -220,7 +220,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     (gMemTop_5 α.2 _ (by simp) hMonotoneEqDsimp hMulIdentity_124 q₁ hPowEqLeMulOfOneLeRight_5 hLogEqLeTrans_4 :
       ∃ ζ : NeZeroFamZModCellData w sc q₁ ((1 / 2 : ℝ≥0) • ((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η)), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ)
   choose minInProof_44 minInProof_41 using fun α : σ₀ × Fin (r + 1) =>
-    (gMemTop_5 α.2 _ (by simp) kappa10Impl kappa6Impl q₁ hPowEqLeMulOfOneLeRight_5 hLogEqLeTrans_4 :
+    (gMemTop_5 α.2 _ (by simp) argumentInProof_147 argumentInProof_149 q₁ hPowEqLeMulOfOneLeRight_5 hLogEqLeTrans_4 :
       ∃ ζ : NeZeroFamZModCellData w sc q₁ ((1 / 2 : ℝ≥0) • ((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η +
         fun m μ => min (((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η) m μ) (1 / 10 : ℝ≥0))), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ)
   choose minInProof_35 minInProof_32 using fun α : σ₀ × Fin (r + 1) =>
@@ -255,7 +255,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     (hMonotone_2 α.2 _ (by simp) hMonotoneEqDsimp hMulIdentity_124 q hPowEqLeTrans_99 logInProof_150 :
       Nonempty (w.AtTopMeasureCondition sc q ((1 / 2 : ℝ≥0) • ((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η))))
   have hAddIdentity_437 := fun α : σ₀ × Fin (r + 1) =>
-    (hMonotone_2 α.2 _ (by simp) kappa10Impl kappa6Impl q hPowEqLeTrans_99 logInProof_150 :
+    (hMonotone_2 α.2 _ (by simp) argumentInProof_147 argumentInProof_149 q hPowEqLeTrans_99 logInProof_150 :
       Nonempty (w.AtTopMeasureCondition sc q ((1 / 2 : ℝ≥0) • ((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η +
         fun m μ => min (((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η) m μ) (1 / 10 : ℝ≥0)))))
   have hAddIdentity_378 := fun α : σ₀ × Fin (r + 1) =>
@@ -272,7 +272,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
         ((fun m μ => min (((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η) m μ) (1 / 10 : ℝ≥0)) +
           (10 : ℝ≥0) • fun m μ => min (((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η) m μ) (1 / 10 : ℝ≥0)))))
   have L1 := Y.upper ζ₁ hζ₁
-  have hFamGt : Le zMod_2 Y.y (FamImpl.smul (1 / 2) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl))
+  have hFamGt : Le zMod_2 Y.y (FamImpl.smul (1 / 2) (FamImpl.pi fun α => (ζ₁ α).toFamImpl))
       (δ₁ * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) :=
     ⟨L1.1, fun A X modInProof => by simpa only [HjjCompAntitoneTheory.famIdentity_10] using L1.2 A X modInProof⟩
   have N2 := HjjCompAntitoneTheory.famGtCard_2 (1 / 2) (F := fun α => (ζ₁ α).toFamImpl) (G := fun α => (minInProof_24 α).toFamImpl)
@@ -280,7 +280,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
       (hζ₁ α) (hAlgebraMapEqBy_6 α))
   have L2 := actInProof_2 hFamGt N2
   have SubmoduleFinrankCondition := ResidueFamilyEstimates.powNonnegAct (q' := fun _ => q₁) (q₁ := fun _ => q₁) (q₁' := fun _ => q₁') (1 / 10) Y.y
-    (FamImpl.productSubmodules fun α => (minInProof_24 α).toFamImpl) L2 Y.mod hT hσ (fun _ => H.hPowLeQ) (fun _ => h1Impl) (fun _ => h1Impl)
+    (FamImpl.pi fun α => (minInProof_24 α).toFamImpl) L2 Y.mod hT hσ (fun _ => H.hPowLeQ) (fun _ => h1Impl) (fun _ => h1Impl)
   have hValuePos_26 : (sc.T)⁻¹ ≤ ((1 / 10 : ℝ≥0) : ℝ) := by
     have : (sc.T)⁻¹ ≤ (1 / 10 : ℝ) := by
       rw [inv_le_comm₀ hLtOfLtOfLeIdentity (by norm_num)]
@@ -295,18 +295,18 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     (fun _ => hQ₂) (fun _ => hLogIdentity_22) hAddIdentity_407
   have ModelSequenceOfBlowupsCondition := actInProof_2 SubmoduleFinrankCondition AlgebraicNumbersIsCMCondition_2
   have LieSubmoduleCondition := actSmul ModelSequenceOfBlowupsCondition 10
-  have evalMemMul : ∀ α : σ₀ × Fin (r + 1), (logbPrimeSmul r η k₀ α.2).of_applyInProof h η =
+  have evalMemMul : ∀ α : σ₀ × Fin (r + 1), (rampMatrix r η k₀ α.2).of_applyInProof h η =
       (10 : ℝ≥0) • fun m μ => min (((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η) m μ) (1 / 10 : ℝ≥0) := by
     intro α
     rw [minUnfoldEq r H.hOneLeR η k₀ α.2]
     exact HjjCompAntitoneTheory.matrixEqOfApply_2 _ (fun x => 10 * min (1 / 2 * x) (1 / 10)) (by simp) h η
   have hMinInProof := HjjCompAntitoneTheory.famGtCard_2 (10 : ℝ≥0) (F := fun α => (hMulBoundIdentity_2 α).toFamImpl)
-    (G := fun α => (HjjCompAntitoneTheory.artinLSeries_53 (evalMemMul α) (hGInProof α)).toFamImpl)
+    (G := fun α => (HjjCompAntitoneTheory.castProfile (evalMemMul α) (hGInProof α)).toFamImpl)
     (fun α => ResidueFamilyEstimates.famSmul 10 (Q := q) H.hPowLeQ logInProof_150 hT (hAddIdentity_93 α).some (hAddIdentity_13 α).some (hAddIdentity_384 α).some (minInProof_30 α) (hPowIdentity_17 α)
-      (HjjCompAntitoneTheory.artinLSeries_58 (evalMemMul α) (subringInProof_516 α)))
+      (HjjCompAntitoneTheory.good_castProfile (evalMemMul α) (subringInProof_516 α)))
   have IsSymmMatrixCondition := actInProof_2 LieSubmoduleCondition hMinInProof
-  have hpi : (FamImpl.productSubmodules fun α => (HjjCompAntitoneTheory.artinLSeries_53 (evalMemMul α) (hGInProof α)).toFamImpl) = FamImpl.productSubmodules fun α => (hGInProof α).toFamImpl :=
-    congrArg FamImpl.productSubmodules (funext fun α => HjjCompAntitoneTheory.artinLSeriesIdentity_3 (evalMemMul α) (hGInProof α))
+  have hpi : (FamImpl.pi fun α => (HjjCompAntitoneTheory.castProfile (evalMemMul α) (hGInProof α)).toFamImpl) = FamImpl.pi fun α => (hGInProof α).toFamImpl :=
+    congrArg FamImpl.pi (funext fun α => HjjCompAntitoneTheory.toFamImpl_castProfile (evalMemMul α) (hGInProof α))
   rw [hpi] at IsSymmMatrixCondition
   refine actInProof IsSymmMatrixCondition ?_
   haveI : Nonempty (σ₀ × Fin (r + 1)) := by

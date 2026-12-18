@@ -2,9 +2,9 @@ import Mathlib
 import P.ClassFieldTheory.RiemannHypothesisReductions.Dslope
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -36,10 +36,10 @@ theorem asIdealNotMem_6 (v : HeightOneSpectrum (𝓞 K)) {p N : ℕ}
 
 theorem isPrimePowIdeal (v : HeightOneSpectrum (𝓞 K)) {j : ℕ} (hj : 1 ≤ j) :
     IsPrimePow (Ideal.absNorm v.asIdeal ^ j) := by
-  obtain ⟨q, f, hq, hf, he⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+  obtain ⟨q, f, hq, hf, he⟩ := DedekindZetaLogDeriv.primeEqPow v
   rw [he, ← pow_mul]
   exact ⟨q, f * j, hq.prime, Nat.mul_pos hf (by omega), rfl⟩
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

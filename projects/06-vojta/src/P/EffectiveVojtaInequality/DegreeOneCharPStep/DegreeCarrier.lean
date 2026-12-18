@@ -75,16 +75,16 @@ theorem boundedDegreeDen {γ α β σ μ : Type} (den : MvPolynomial (γ ⊕ α)
 section CoeffCondition
 variable {G : ℕ → ℕ} {b i j x y : ℕ}
 
-theorem addLeMax_27 (h : ValuationCondition G) (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x + y ≤ G^[max i j + 1] b :=
-  h.add_memInProof (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+theorem addLeMax_27 (h : IsGrowthFunction G) (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x + y ≤ G^[max i j + 1] b :=
+  h.add_le_iterate_succ (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
 
-theorem mulLeMax_12 (h : ValuationCondition G) (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x * y ≤ G^[max i j + 1] b :=
-  h.mulLeMax (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+theorem mulLeMax_12 (h : IsGrowthFunction G) (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x * y ≤ G^[max i j + 1] b :=
+  h.mul_le_iterate_succ (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
 
-theorem powLeMax_18 (h : ValuationCondition G) (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x ^ y ≤ G^[max i j + 1] b :=
-  h.derivIdealSheafIterate_pow_le (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+theorem powLeMax_18 (h : IsGrowthFunction G) (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x ^ y ≤ G^[max i j + 1] b :=
+  h.pow_le_iterate_succ (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
 
-theorem powBoundInProof_1067 (h : ValuationCondition G) (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := h.powBoundInProof_4 hx
+theorem powBoundInProof_1067 (h : IsGrowthFunction G) (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := h.powBoundInProof_4 hx
 
 end CoeffCondition
 

@@ -39,7 +39,7 @@ theorem modExistsDim (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     obtain ⟨𝒟, ε, -, q⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 a.l.extInProof_3 (a.b.extInProof_2 _ _ _ c hMinpolyIdentityPar valuationLtOne) minpolyIdentity
     have u : isHomogeneousIdentity (intermediateFieldIdentity (B := B') 𝒟.θ ((S.C B'.D).θ (M * M₀))) = isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co (M * M₀)) ((S.C B'.D).θ (M * M₀))) :=
       OptimalSubvarieties.matrixInProof_45.formsEqEvalIff (ε.prodCongr (.refl _)) (fun x i => congrArg (· * (S.C B'.D).θ (M * M₀) x.2 i.2) (q x.1 i.1)) _
-    replace z : SiegelModularVarieties.F.ClosedConditionCondition_2 (B'.X (r * j)) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ ((S.C B'.D).θ (M * M₀)))) (subMembershipSubalgebra (M * M₀) ⊥) := z (r * j) ⊥ 𝒟 maxLeMaxRightMap B'
+    replace z : SiegelModularVarieties.F.OptFinite (B'.X (r * j)) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ ((S.C B'.D).θ (M * M₀)))) (subMembershipSubalgebra (M * M₀) ⊥) := z (r * j) ⊥ 𝒟 maxLeMaxRightMap B'
     rw [u] at z
     obtain ⟨hModelMod, modelInProof_6⟩ := h'.mod
     obtain ⟨hPartialSups, measurableGtMvPolynomial⟩ := MvPolynomialSubgroupCondition_13.xLePow_6 finsuppAntidiagIffDegree j
@@ -53,7 +53,7 @@ theorem modExistsDim (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     exact ⟨c, fun 𝒢 i => monoModel (o 𝒢 i) (l ⟨𝒢, fun F m => v F ⟨(p1 _ F R _ (i F m).1).1, fun μ => by
       exact_mod_cast (p1 _ F R _ (i F m).1).2 μ⟩, rfl⟩)⟩
   choose setInProof_3 hEqInProof_40 k c k' using k
-  obtain ⟨b, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ b, PureShimuraBounds.ContainsSpecialLinearImpl b ∧ Fintype.card (OptimalSubvarieties.elimAddCases g r M × Fin ((S.C B.D).r M)) ≤ b ∧ b₀ ≤ b ∧ (g + r) ^ 2 + B.E.n ≤ b :=
+  obtain ⟨b, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ b, PureShimuraBounds.IsLarge b ∧ Fintype.card (OptimalSubvarieties.elimAddCases g r M × Fin ((S.C B.D).r M)) ≤ b ∧ b₀ ≤ b ∧ (g + r) ^ 2 + B.E.n ≤ b :=
     (((Filter.eventually_ge_atTop 65536).and ((Filter.eventually_ge_atTop _).and ((Filter.eventually_ge_atTop _).and
       (Filter.eventually_ge_atTop _))))).exists
   obtain ⟨C, c1, c2⟩ : ∃ C : ℕ → ℕ, Monotone C ∧ ∀ R j, j ≤ R → c j R ≤ C R := ⟨_, (partialSups fun R => partialSups (c · R) R).monotone,

@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.MeasurableConditionAlgebraic
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.ExistsLogLab
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.CardBound2
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.MeasurableConditionLeOne
@@ -16,8 +16,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.OneLtPowTwoLeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.OneLtPowTwoLeTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 theorem measurableCondition_13 {n n' : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (h : n ≤ n') : MeasurableCondition n' a :=
   ⟨ha.1, ha.2.1, ha.2.2.1, fun m hm => ha.2.2.2 m (le_trans h hm)⟩
@@ -64,10 +64,10 @@ theorem xLePow_27 {x T : ℝ} (hT : 1 ≤ T) (h : x ^ 10 ≤ T) : x ≤ T ∧ x 
         _ = x ^ 10 := by ring
         _ ≤ T := h
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.OneLtPowTwoLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.OneLtPowTwoLeTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -148,9 +148,9 @@ theorem existsNeZeroLeRfl_8 (hH : NeZeroMeasurableConditionCondition L) (c₂ : 
     · exact le_trans (mul_nonpos_of_nonpos_of_nonneg hY0Impl.le (pow_nonneg (by linarith) _))
         (Nat.cast_nonneg _)
   let U : w.NeZeroCardLogPartData sc₁ σ κ (fun α => icoIndicatorLog (logLeFloor g sc.T) (iA α) Q) g.β cF :=
-    { idealUpdateMembership := fun α N _ hN differentiableOnEqExp => Classical.choose
+    { idealUpdateMembership := fun α N _ hN argumentInProof_397 => Classical.choose
         (sinInProof_4 σ (icoIndicatorLog (logLeFloor g sc.T) (iA α) Q) N (hIsSaturatedIdentity α) (hTiles_2 α) (hle1 α) (hadm N hN)
-          (by rw [← hEncardEqLtOfLeOfLt]; exact differentiableOnEqExp)) }
+          (by rw [← hEncardEqLtOfLeOfLt]; exact argumentInProof_397)) }
   have he₂ : sc₂.e ≤ 1 / 100 := by
     rw [h2InProof_5, one_div]
     exact inv_anti₀ (by norm_num) (le_trans hLeTransIdentity_19 (le_self_pow₀ ht1Impl (by omega)))
@@ -237,10 +237,10 @@ theorem existsNeZeroLeRfl_8 (hH : NeZeroMeasurableConditionCondition L) (c₂ : 
     have := OneLtPowTwoLeTheory.measurableConditionLeOne_3 g sc.T σ sc.n sc.nBound κ Ps iA tA S h.depth h.below i
     rw [h2n]; exact this
   · intro γ
-    obtain ⟨h0, hY, differentiableOnEqExp⟩ := hCardBound_12 γ
-    refine ⟨h0, ?_, differentiableOnEqExp⟩
+    obtain ⟨h0, hY, argumentInProof_397⟩ := hCardBound_12 γ
+    refine ⟨h0, ?_, argumentInProof_397⟩
     show sc₁.Y ^ sc₁.n * (g.β * sc₁.T) ^ (cF : ℝ) ≤ _
     rw [hByIdentity_4, hH1NeZero, hEncardEqLtOfLeOfLt, hPowEqLeTrans_3]
     exact hY
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HantiConstSmulTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HantiConstSmulTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.ShiftedCoefficientFamilies Classical
 
@@ -53,4 +53,4 @@ theorem zModGtUniv (P : Nat.Primes) (n : ℕ) {k : ℕ} (ν : Fin k → ℤ) (nd
       (fun α => measurableCondition_11 (hst _ α) _) (t * c h.choose) (nd h.choose) γ E hE
   · exact ArithmeticProofFramework.ResidueGeometry.valueEqZero_4 γ
 
-end ArtinLSeries.CutOutInWeightImpl.HantiConstSmulTheory
+end ArtinLSeries.ProductFamilyEstimates.HantiConstSmulTheory

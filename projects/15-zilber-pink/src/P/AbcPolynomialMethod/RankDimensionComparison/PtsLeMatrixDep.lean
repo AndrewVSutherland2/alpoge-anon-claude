@@ -63,7 +63,7 @@ theorem cardLeSup (𝒜 : Finset (WittCoordinatePolynomials.ProjectiveVarietiesC
     𝒜.card * (rank (S.oneLeValuation t) - rank (S.oneLeValuation t ⊓ S.cardEqLinearMap)) ≤
       rank (𝒜.sup fun a => (S.oneLeValuation t).subInProof_3 (S.h.ϱ (MvPolynomial.monomial a 1))) := by
   classical
-  induction 𝒜 using Finset.induction_on_min_value (WittCoordinatePolynomials.affineHeightImpl S.p) with
+  induction 𝒜 using Finset.induction_on_min_value (WittCoordinatePolynomials.coordIndexWeight S.p) with
   | empty => simp [FiniteMassSubmoduleSystem.rank_bot]
   | x_2 => infer_instance
   | insert a 𝒜 ha hminImpl ih =>

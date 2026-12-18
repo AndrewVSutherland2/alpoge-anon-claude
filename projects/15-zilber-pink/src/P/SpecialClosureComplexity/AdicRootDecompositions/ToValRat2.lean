@@ -83,14 +83,14 @@ theorem hom' (σ : valuationSubringArithmeticAction) (y : MatrixMvPolynomialCond
   have := congrArg (· * b.J.map σ) (mulIdentity_162 b σ (b.J'.map σ *ᵥ y))
   simp only [mulVec_mulVec, depIdentity_8 (evalInProof b σ), evalInProof b σ y, Matrix.mul_assoc, jjImpl, mulIdentity_28] at this
   rw [this, ← aevalGtEval σ hε, ← Matrix.mul_assoc, mulIdentity_28]
-theorem sumIdentity_667 : isKillingDistinct D₁.L ℂ = ∑ σ ∈ b.s, (b.J'.map σ)ᵀ * isKillingDistinct D.L ℂ * b.J'.map σ := PureShimura.L.mvPolynomialIdentity_4 fun x y => by
+theorem sumIdentity_667 : killingMatrix D₁.L ℂ = ∑ σ ∈ b.s, (b.J'.map σ)ᵀ * killingMatrix D.L ℂ * b.J'.map σ := PureShimura.L.mvPolynomialIdentity_4 fun x y => by
   rw [PureShimura.L.traceIdentity, aEqSum b (_ * _), trace_sum, sum_mulVec, dotProduct_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec x, vecMul_transpose, PureShimura.L.traceIdentity, trace_mul_comm, ← Matrix.mul_assoc,
     hom b hε, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc _ _ (b.J.map σ), hom b hε, Matrix.mul_assoc, jjImpl, ← aevalGtEval σ hε,
     ← depIdentity_8 (aevalGtEval σ hε), mulVec_mulVec, argInProof]
-theorem mulIdentity_795 {A : FlipCondition D₁.n ℂ} (h : ∀ σ : valuationSubringArithmeticAction, ∃ B, b.J'.map σ * A = B * b.J'.map σ ∧ Bᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * B) :
-    Aᵀ * isKillingDistinct D₁.L ℂ = isKillingDistinct D₁.L ℂ * A := by
+theorem mulIdentity_795 {A : FlipCondition D₁.n ℂ} (h : ∀ σ : valuationSubringArithmeticAction, ∃ B, b.J'.map σ * A = B * b.J'.map σ ∧ Bᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * B) :
+    Aᵀ * killingMatrix D₁.L ℂ = killingMatrix D₁.L ℂ * A := by
   rw [sumIdentity_667 b hε, Matrix.mul_sum, Matrix.sum_mul]
   refine Finset.sum_congr rfl fun σ _ => ?_
   obtain ⟨B, p, r⟩ := h σ
@@ -147,13 +147,13 @@ theorem lift (F₀ : snocLast) (A : valuationSubringArithmeticAction → Prop) (
   · obtain ⟨ρ, s, t⟩ := a3 σ h
     rw [p σ h ρ s t, matrixReflEq i t, ← valuationStrictBound, e]
   · rw [r σ h, mulVec_zero]
-theorem artinLSeries_25 {y₀ : MatrixMvPolynomialCondition D.n ℂ} (e : ε *ᵥ y₀ = y₀) (f : ∀ ρ, v.commuteInProof ρ → ValuationAlgebraMapCondition F ρ (.refl ℂ) → ρ ∘ y₀ = y₀) : ∃ y : MatrixMvPolynomialCondition D₁.n ℚ_[l],
+theorem exists_lift_of_fixed {y₀ : MatrixMvPolynomialCondition D.n ℂ} (e : ε *ᵥ y₀ = y₀) (f : ∀ ρ, v.commuteInProof ρ → ValuationAlgebraMapCondition F ρ (.refl ℂ) → ρ ∘ y₀ = y₀) : ∃ y : MatrixMvPolynomialCondition D₁.n ℚ_[l],
     b.J' *ᵥ (v.κ ∘ y) = y₀ ∧ ∀ σ, ¬ subringInProof_3 v F σ → b.J'.map σ *ᵥ (v.κ ∘ y) = 0 := by
   obtain ⟨y, h⟩ := lift b F (subringInProof_3 v F) le_rfl (b.jjImpl.1 ▸ sumMemMulMem b.rat.2.1 b.rat.1) (fun _ _ => subringIff_12) (fun _ _ => subringIff_19) (fun _ => id) e f
   exact ⟨y, (h _).1 ⟨_, commuteRefl_2, reflSymmApplyEq⟩ _ commuteRefl_2 reflSymmApplyEq, fun σ => (h σ).2⟩
 theorem mulEqZero_21 {A₀ : Matrix (Fin D.n) a ℂ} (e : ε * A₀ = A₀) (f : IntegralBoundLieCondition F A₀) : ∃ A : Matrix (Fin D₁.n) a ℚ_[l],
     b.J' * A.map v.κ = A₀ ∧ ∀ σ, ¬ subringInProof_3 v F σ → b.J'.map σ * A.map v.κ = 0 := by
-  choose y p r using fun j => artinLSeries_25 b (v := v) (y₀ := fun i => A₀ i j) (funext fun i => congrFun (congrFun e i) j)
+  choose y p r using fun j => exists_lift_of_fixed b (v := v) (y₀ := fun i => A₀ i j) (funext fun i => congrFun (congrFun e i) j)
     fun ρ _ g => funext fun i => g _ (f i j)
   exact ⟨of fun i j => y j i, Matrix.ext fun i j => congrFun (p j) i, fun σ n => Matrix.ext fun i j => congrFun (r j σ n) i⟩
 

@@ -41,11 +41,11 @@ private lemma zIdentity_41 {L : Type} [Field L] {p : ℕ} [Fact p.Prime] {ι : L
 
 private lemma valueEqZero_551 {Ω : Type} [Field Ω] (ν : AddValuation Ω (WithTop ℝ))
     {p : ℕ} (hp : 0 < p) {ω : Ω} (hω : ω ^ p = 1) : ν ω = 0 := by
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rintro rfl
     rw [zero_pow hp.ne'] at hω
     exact zero_ne_one hω
-  obtain ⟨c, hc⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.ne_top_iff ν).2 hValueNeZero_18)
+  obtain ⟨c, hc⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.ne_top_iff ν).2 argumentInProof_431)
   have h := congrArg ν hω
   rw [AddValuation.map_pow, AddValuation.map_one, ← hc, ← WithTop.coe_nsmul] at h
   have h' : (p : ℝ) * c = 0 := by
@@ -90,7 +90,7 @@ private lemma mulIdentity_608 {Ω : Type} [Field Ω] (ν : AddValuation Ω (With
     intro h
     rw [h, AddValuation.map_zero] at hx₂
     exact WithTop.top_ne_coe hx₂
-  have hValueNeZero_18 : ω ≠ 0 := hω.ne_zero hp.ne'
+  have argumentInProof_431 : ω ≠ 0 := hω.ne_zero hp.ne'
   set y := x₁ ^ n₂ * (x₂ ^ n₁)⁻¹ with cardInProof_146
   have hy : ν y = 0 := by
     have hMulHeight : x₁ ≠ 0 := by
@@ -118,7 +118,7 @@ private lemma mulIdentity_608 {Ω : Type} [Field Ω] (ν : AddValuation Ω (With
     rw [habInProof, mul_pow, inv_pow, ← pow_mul, ← pow_mul, mul_comm _ p, mul_comm _ p, pow_mul ω p,
       pow_mul ω p, hω.pow_eq_one, one_pow, one_pow, inv_one, mul_one]
   have hOneBound_22 := vEqOne ν hν hPowEqInjective hpos
-  rw [habInProof, mul_inv_eq_one₀ (pow_ne_zero _ hValueNeZero_18)] at hOneBound_22
+  rw [habInProof, mul_inv_eq_one₀ (pow_ne_zero _ argumentInProof_431)] at hOneBound_22
   have hdvd : p ∣ c₁.val * n₂ + (p - 1) * (c₂.val * n₁) := by
     have hb : c₂.val * n₁ + (p - 1) * (c₂.val * n₁) = p * (c₂.val * n₁) := by
       calc c₂.val * n₁ + (p - 1) * (c₂.val * n₁) = (1 + (p - 1)) * (c₂.val * n₁) := by ring

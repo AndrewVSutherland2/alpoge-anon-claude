@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open NumberField Module Arithmetic.AllDegreesForm
 open AbcStatement (ht)
 open scoped Pointwise
@@ -43,4 +43,4 @@ def FiniteDimensionalFinrankCondition_5 : Prop := ∀ (F E : Type) [Field F] [Fi
   (y : Finset E) (N : ℕ), finrank F E ≤ N →
   Subalgebra.toSubmodule (Algebra.adjoin F (y : Set E)) ≤ Submodule.span F (((insert 1 y) ^ N : Finset E) : Set E)
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

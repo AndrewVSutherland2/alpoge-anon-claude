@@ -68,7 +68,7 @@ theorem normalizerInProof_2 (sizeInProof : LieIntegralBoundCondition) (modelInPr
   · simpa only [mul_assoc, nonsing_inv_nonsing_inv _ u, nonsing_inv_mul_cancel_left _ _ u, nonsing_inv_mul _ u, mul_one]
       using symplecticGroupSymplecticDet (modelInProof_3 g r α h).1 H
 
-theorem sumIdentity_13 (x : Ext) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) : ∃ v s U L, s.IsSymm ∧
+theorem sumIdentity_13 (x : Ext) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) : ∃ v s U L, s.IsSymm ∧
     ConstVarSaturationData (SiegelModularVarieties.subDep (rankLeMinpoly T)) U L ∧ numberFieldHeight (mulMembership 1 v s) (lieInProof_2 𝔲 T) (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) U L) := by
   obtain ⟨f, -, -, ⟨m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof, modelInProof_3, lieInProof_5⟩, -⟩ := x
   obtain ⟨v, s, hs, hw⟩ := (lieInProof_5 g r T hT).1
@@ -99,7 +99,7 @@ theorem sumIdentity_13 (x : Ext) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {�
     exact this ▸ add_mem (le_sup_left (a := OptimalSubvarieties.subDep T₁) (q.ge ((a _).2 ⟨c, h, m, hm, w, hw, R, hR, rfl⟩)))
       (le_sup_right (b := detNeAlgebraMap g 𝔲) (((m1 g r).2.2.1 𝔲 _).2 ⟨S', hS', rfl⟩))
 
-theorem lieIff (x : Ext) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) {𝔩} (hl : PlaceSubmoduleCondition 𝔩 (rankLeMinpoly T)) (A) :
+theorem lieIff (x : Ext) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) {𝔩} (hl : PlaceSubmoduleCondition 𝔩 (rankLeMinpoly T)) (A) :
     (A ∈ closedBallMembership 𝔲 T → LowLieCondition A ∧ (∀ Y ∈ sMemEval (lieInProof_2 𝔲 T), A * Y - Y * A ∈ sMemEval (lieInProof_2 𝔲 T)) ∧ ∃ b ∈ 𝔩, coeffMembership A - b ∈ subalgebraEnd_2 (-ofRealIdentity (rankLeMinpoly T))) ∧
     (LowLieCondition A → (∀ Y ∈ sMemEval (lieInProof_2 𝔲 T), A * Y - Y * A ∈ lieInProof_2 𝔲 T) → (∃ b ∈ 𝔩, coeffMembership A - b ∈ subalgebraEnd_2 (-ofRealIdentity (rankLeMinpoly T))) → A ∈ closedBallMembership 𝔲 T) := by
   obtain ⟨v, s, U, L, hs, t, c⟩ := sumIdentity_13 x hT subIsSymm

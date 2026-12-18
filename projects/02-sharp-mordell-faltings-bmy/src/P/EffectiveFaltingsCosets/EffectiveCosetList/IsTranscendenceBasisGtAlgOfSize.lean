@@ -51,7 +51,7 @@ theorem dEqZero (S : UltrafilterTendstoTendstoCharZero) {Ω : Type} [Field Ω] [
 end MemSpanSingletonSpanSingletonEqTheory
 
 open MemSpanSingletonSpanSingletonEqTheory in
-theorem isTranscendenceBasisGtAlgOfSize {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (submoduleFrame_2 : PointCardCondition G) (hG : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero)
+theorem isTranscendenceBasisGtAlgOfSize {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (submoduleFrame_2 : PointCardCondition G) (hG : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero)
     {g : ℕ} {θ : S.k} (hS : S.GenCardCondition g θ) {Ω : Type} [Field Ω] [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω]
     [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] {P : S.G.Point Ω} {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → Ω}
     {T : Finset (Fin (S.r + 1))} (hP : S.AlgebraicIndependentAlgOfSize_2 g P o ξ T) (hb : IsTranscendenceBasis S.E fun t : T => ξ t)

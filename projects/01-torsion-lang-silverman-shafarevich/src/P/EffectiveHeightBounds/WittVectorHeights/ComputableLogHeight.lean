@@ -12,7 +12,7 @@ namespace LtAddOneIffLogHeightSwapTheory
 
 open MvPolynomial NumberField Height Module
 
-def valueImpl (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℝ) : ℝ :=
+def heightConstant (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℝ) : ℝ :=
   let EncArrTopEncData := IsOpenIsConnectedCondition + B * W₁
   let CastCharZeroIntegerData := l + EncArrTopEncData * δ
   let C₁ := (P + B + 1) * (Δ + d + 1) + 1
@@ -29,29 +29,29 @@ def computableInProof_55 (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : 
     (2 * C₂ + B + 1 + 2 * k * C₁ + 2 * k + CastCharZeroIntegerData) + Z * (c * (2 * C₂ + B + 1) + Δ + B + 2)
 
 lemma valueIdentity_67 (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℕ) :
-    ((computableInProof_55 P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℕ) : ℝ) = valueImpl P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c := by
-  simp only [computableInProof_55, valueImpl]
+    ((computableInProof_55 P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℕ) : ℝ) = heightConstant P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c := by
+  simp only [computableInProof_55, heightConstant]
   push_cast
   ring
 
 lemma valueBound_2 {P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c P' B' Z' valueBound_3 W₁' k' l' δ' d' Δ' c' : ℝ}
     (hP0 : 0 ≤ P) (hB0 : 0 ≤ B) (hZ0 : 0 ≤ Z) (hL0Impl : 0 ≤ IsOpenIsConnectedCondition) (hPolynomialGtAlgebraMap : 0 ≤ W₁) (hk0Impl : 0 ≤ k)
-    (hAlgebraMapNeZero : 0 ≤ l) (hValueNonneg : 0 ≤ δ) (hd0Impl : 0 ≤ d) (hValueNonneg_26 : 0 ≤ Δ) (hc0 : 0 ≤ c)
+    (argumentInProof_405 : 0 ≤ l) (hValueNonneg : 0 ≤ δ) (hd0Impl : 0 ≤ d) (hValueNonneg_26 : 0 ≤ Δ) (hc0 : 0 ≤ c)
     (hP : P ≤ P') (hB : B ≤ B') (hZImpl : Z ≤ Z') (hL : IsOpenIsConnectedCondition ≤ valueBound_3) (hW : W₁ ≤ W₁') (hk : k ≤ k')
     (hl : l ≤ l') (hδ : δ ≤ δ') (hd : d ≤ d') (hΔ : Δ ≤ Δ') (hc : c ≤ c') :
-    valueImpl P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c ≤ valueImpl P' B' Z' valueBound_3 W₁' k' l' δ' d' Δ' c' := by
+    heightConstant P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c ≤ heightConstant P' B' Z' valueBound_3 W₁' k' l' δ' d' Δ' c' := by
   have hCoeffNePowNeZero : 0 ≤ P' := hP0.trans hP
   have hB0' : 0 ≤ B' := hB0.trans hB
   have hZNeNe : 0 ≤ Z' := hZ0.trans hZImpl
   have hMulNonnegIdentity_7 : 0 ≤ valueBound_3 := hL0Impl.trans hL
   have hAlgebraMapIdentity_40 : 0 ≤ W₁' := hPolynomialGtAlgebraMap.trans hW
   have hMatrixIdentity_3 : 0 ≤ k' := hk0Impl.trans hk
-  have integerInProof_23 : 0 ≤ l' := hAlgebraMapNeZero.trans hl
+  have integerInProof_23 : 0 ≤ l' := argumentInProof_405.trans hl
   have hComputable_7 : 0 ≤ δ' := hValueNonneg.trans hδ
   have hAlgebraMapNeIsFractionRing : 0 ≤ d' := hd0Impl.trans hd
   have hAlgebraMapNeMapNeZero_10 : 0 ≤ Δ' := hValueNonneg_26.trans hΔ
   have hCoeffEqPosOfNeZero : 0 ≤ c' := hc0.trans hc
-  simp only [valueImpl]
+  simp only [heightConstant]
   gcongr
 
 lemma supportLeTotalDegree {σ : Type} [Fintype σ] (p : MvPolynomial σ ℤ) :
@@ -96,7 +96,7 @@ lemma supportLePow_8 (𝒞 : Cone) {N : ℕ} (hs : 𝒞.CardEqnCondition N) :
         gcongr
 
 def valueLog (𝒞 : Cone) (P B Z IsOpenIsConnectedCondition InlPolynomialCondition d K : ℕ) : ℝ :=
-  valueImpl P B Z IsOpenIsConnectedCondition (1 + ∑ j, (𝒞.wt j : ℝ)) 𝒞.k₁
+  heightConstant P B Z IsOpenIsConnectedCondition (1 + ∑ j, (𝒞.wt j : ℝ)) 𝒞.k₁
     (Real.log (∑ f, ∑ e ∈ (𝒞.W f).support, |((𝒞.W f).coeff e : ℝ)| + 1))
     (∑ f, (𝒞.W f).totalDegree : ℕ) d (d * (K + InlPolynomialCondition)) (Fintype.card 𝒞.Φ)
 
@@ -120,14 +120,14 @@ lemma valueLogLeBound {FP MvPolynomialSubringCondition_2 IdealMvPolynomialCondit
     have : ∑ f, (𝒞.W f).totalDegree ≤ ∑ _f : 𝒞.Φ, N := Finset.sum_le_sum fun f _ => (hWDvdN f).1
     rw [Finset.sum_const, Finset.card_univ, smul_eq_mul] at this
     exact this.trans (Nat.mul_le_mul_right N hNatDegreeEqLtSuccSelf)
-  have differentiableOnEqExp : Real.log (∑ f, ∑ e ∈ (𝒞.W f).support, |((𝒞.W f).coeff e : ℝ)| + 1) ≤
+  have argumentInProof_397 : Real.log (∑ f, ∑ e ∈ (𝒞.W f).support, |((𝒞.W f).coeff e : ℝ)| + 1) ≤
       ((N * ((N + 1) ^ (2 * N) * N) : ℕ) : ℝ) := by
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < _ + 1)
     linarith
   rw [bound, valueIdentity_67, valueLog]
   refine valueBound_2 (by positivity) (by positivity) (by positivity) (by positivity)
     (by positivity) (by positivity) (Real.log_nonneg (by linarith)) (by positivity) (by positivity)
-    (by positivity) (by positivity) le_rfl le_rfl le_rfl le_rfl ?_ (by exact_mod_cast hkN) differentiableOnEqExp
+    (by positivity) (by positivity) le_rfl le_rfl le_rfl le_rfl ?_ (by exact_mod_cast hkN) argumentInProof_397
     (by exact_mod_cast hdegImpl) (by exact_mod_cast hd) ?_ (by exact_mod_cast hNatDegreeEqLtSuccSelf)
   · exact_mod_cast hwt
   · exact_mod_cast Nat.mul_le_mul hd (Nat.add_le_add_right hK _)

@@ -17,8 +17,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResNeZeroTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -37,37 +37,37 @@ theorem existsValuationSubringAlgebraic_7 (hH : NeZeroMeasurableConditionConditi
     ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
-      ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W →
-    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
+      ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
+    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : RenamedBlock), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
-      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) := by
+      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.smulNegCoordinateFiltration (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) := by
   refine ⟨0, ?_⟩
-  intro c _ cF _ w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X pos ω _ W hG k TrdegSubmoduleCondition BallEvalCondition _ _ _ hBMemW hGt_11 _
+  intro c _ cF _ w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X pos ω _ W hG k TrdegSubmoduleCondition BallEvalCondition _ _ _ hBMemW hGt_11 _
   haveI : w.W.IsDense := w.toSubmoduleMaskElimMaskData.isDense
-  have ihInProof_2 : L2Filtration.IsOpposite (BallEvalCondition.top w.W) (BallEvalCondition.existsCharZeroIsAlgClosed w.W) := topInProof_6 w.toSubmoduleMaskElimMaskData BallEvalCondition
+  have ihInProof_2 : L2Filtration.IsOpposite (BallEvalCondition.top w.W) (BallEvalCondition.smulNegCoordinateFiltration w.W) := topInProof_6 w.toSubmoduleMaskElimMaskData BallEvalCondition
   have hXLeExp : ∀ γ, IsUniformLocal (X γ) := (iffCardSubmoduleIndep.mp hG.hGt_2).1
   have nonnegativeLeMax : ∀ γ ∈ (Finset.univ : Finset ν),
-      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top w.W) (BallEvalCondition.existsCharZeroIsAlgClosed w.W) (Λ.part γ (X γ)) := by
+      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top w.W) (BallEvalCondition.smulNegCoordinateFiltration w.W) (Λ.part γ (X γ)) := by
     intro γ _
     have hfunImpl : IsDeterminedBy (X γ) (fun o γ' => X γ' o) := fun o o' h => congrFun h γ
     have hfix : IsFixedByStabilizer (fun o γ' => X γ' o) (Λ.part γ (X γ)) := IsFixedByStabilizer.mono (Λ.fix γ (X γ) (hXLeExp γ)) hfunImpl
     exact (topEqMatrix w.toSubmoduleMaskElimMaskData BallEvalCondition (Λ.topInProof_2 γ (X γ) (hXLeExp γ)) (IsFixedByStabilizer.existsMvPolynomialAeval hfix hGt_11)).1
-  have hy : L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top w.W) (BallEvalCondition.existsCharZeroIsAlgClosed w.W) (Λ.mvPolynomialEqAeval X) := spanInProof_9 ihInProof_2 Finset.univ nonnegativeLeMax
+  have hy : L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top w.W) (BallEvalCondition.smulNegCoordinateFiltration w.W) (Λ.mvPolynomialEqAeval X) := spanInProof_9 ihInProof_2 Finset.univ nonnegativeLeMax
   have htop : BallEvalCondition.top w.W = entropyFiltration w.W (fun o α => W α o) := by
-    have hB' : Setoid.ker (fun o α => W α o) = BallEvalCondition.existsArithmeticAbelianHeights := hBMemW
-    unfold entropyFiltration FamElimInrDepNilData.top
+    have hB' : Setoid.ker (fun o α => W α o) = BallEvalCondition.movedCoordinatePartition := hBMemW
+    unfold entropyFiltration RenamedBlock.top
     rw [hB']
   have hu : QuantitativeCondition w.toSubmoduleMaskElimMaskData (BallEvalCondition.top w.W) := by
     rw [htop]
     exact setoidKer_2 hBMemW.detLog
-  have hu' : QuantitativeCondition w.toSubmoduleMaskElimMaskData (BallEvalCondition.existsCharZeroIsAlgClosed w.W) := renamingConditionSubmodule BallEvalCondition
-  have hr : L2Filtration.IsOpposite (w.resInProof p (BallEvalCondition.top w.W)) (w.resInProof p (BallEvalCondition.existsCharZeroIsAlgClosed w.W)) := by
+  have hu' : QuantitativeCondition w.toSubmoduleMaskElimMaskData (BallEvalCondition.smulNegCoordinateFiltration w.W) := renamingConditionSubmodule BallEvalCondition
+  have hr : L2Filtration.IsOpposite (w.resInProof p (BallEvalCondition.top w.W)) (w.resInProof p (BallEvalCondition.smulNegCoordinateFiltration w.W)) := by
     simpa only [one_smul] using resTop w.toSubmoduleMaskElimMaskData p BallEvalCondition 1
   have hk := (resEqMatrix w.toSubmoduleMaskElimMaskData p hu hu' ihInProof_2 ihInProof_2 hy hr).1
   rwa [resEqTop w.toSubmoduleMaskElimMaskData p BallEvalCondition, resIdentity_13 w.toSubmoduleMaskElimMaskData p BallEvalCondition] at hk
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResNeZeroTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResNeZeroTheory

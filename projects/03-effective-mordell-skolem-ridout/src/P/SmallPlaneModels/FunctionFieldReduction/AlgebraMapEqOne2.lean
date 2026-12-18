@@ -61,10 +61,10 @@ variable [IsAlgClosed k] [submoduleInProof_4 k L] [IsAlgClosed cardFactorial] [s
 theorem MapDomainCondition.aevalAevalInProof_8 (hspImpl : R.MapDomainCondition sp) {f : L} (hf : f ∈ pImpl A) {P : valuationSubringInProof k L}
     (hP : WithZeroExpCondition (A.mapDomain sp) (R.existsPresheafStalk f) (sp P)) : WithZeroExpCondition A f P := by
   have h0 : R.existsPresheafStalk f ≠ 0 := hP.lamNeZero
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact h0 (by simp)
-  exact (valuationIdentityIff_6 rEqZero).2 (hspImpl.valuationIdentityIdentity_52 hf h0 ((valuationIdentityIff_6 h0).1 hP))
+  exact (valuationIdentityIff_6 argumentInProof_438).2 (hspImpl.valuationIdentityIdentity_52 hf h0 ((valuationIdentityIff_6 h0).1 hP))
 
 theorem MapDomainCondition.finrankIdentity_47 (hspImpl : R.MapDomainCondition sp) (hs : ∀ i, s i ∈ pImpl A)
     (hW : ∀ i, s i ∈ R.W) (hc : CommGroupTopologicalSpaceOpenData (A.mapDomain sp) fun i => R.existsPresheafStalk (s i)) :

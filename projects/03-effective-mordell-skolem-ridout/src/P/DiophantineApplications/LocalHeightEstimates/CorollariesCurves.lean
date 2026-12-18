@@ -9,8 +9,8 @@ open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.E
 
 set_option maxHeartbeats 2000000 in
 open Classical in
-theorem corollariesCurves_13 (hbl : ValuationConditionJumpCondition) (cardUnionLe : MvPolynomialBoundedDegreeCondition) (hgvImpl : CharZeroCardCarrierCondition) {G G' : ℕ → ℕ}
-    (hJImpl : ClosedConditionDimCondition 1 G G') (hrep : SubmonoidConditionRepCondition G) {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K]
+theorem corollariesCurves_13 (hbl : GrowthIterationLaws) (cardUnionLe : MvPolynomialBoundedDegreeCondition) (hgvImpl : CharZeroCardCarrierCondition) {G G' : ℕ → ℕ}
+    (hJImpl : JumpLift 1 G G') (hrep : SubmonoidConditionRepCondition G) {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K]
     {𝓑 : MatrixIsSymmHermiteHermiteData F K} {P₀ : F[X][X]} {y : K} {g k : ℕ} {H₀ H : ℝ} {M : Type} [Fintype M] [DecidableEq M]
     (P : PadicAlgClCondition 𝓑.D (𝓑.CardCarrier ⊕ M)) (j : 𝓑.CardCarrier ↪ M) (o : M) (a₀ a₁ : 𝓑.CardCarrier) (heightLeFinrank : SizedImpl 𝓑 P₀ y g H₀)
     (hHH : H₀ ≤ H) (hM : Fintype.card M ≤ g) (ho : o ∉ Set.range j) (ha : a₀ ≠ a₁) (hg2 : 2 ≤ g)

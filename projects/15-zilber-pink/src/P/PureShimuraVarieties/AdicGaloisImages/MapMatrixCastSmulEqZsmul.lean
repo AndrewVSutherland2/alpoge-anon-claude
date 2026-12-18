@@ -87,7 +87,7 @@ theorem sMembership_5 {Γ : Subgroup (memPts n)} (h : ∀ x, ad L ℚ x ∈ Subm
 
 variable {l : ℕ} [Fact l.Prime]
 
-theorem aevalEqPolynomial {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (X : FlipCondition n ℚ_[l]) (t : ℕ → ℚ_[l]) (a : ℕ → FlipCondition n ℚ_[l])
+theorem aevalEqPolynomial {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (X : FlipCondition n ℚ_[l]) (t : ℕ → ℚ_[l]) (a : ℕ → FlipCondition n ℚ_[l])
     (h : ∀ i, t i ≠ 0 ∧ MvPolynomialIsHomogeneousCondition L (1 + t i • a i)) (ht : Tendsto t atTop (𝓝 0)) (ha : Tendsto a atTop (𝓝 X)) :
     ∃ y, X = ad L ℚ_[l] y := by
   refine existsIsUnitTraceLinearMap hJImpl fun x => ?_
@@ -120,7 +120,7 @@ theorem zeroLeOnePadic (Γ : Subgroup (memPts n)) : Bd (mvPolynomialIdentity_8 l
 
 theorem idealMembership_2 : StdSingleCondition := by
   intro D l _ Γ le sp
-  have auImpl : ∀ γ ∈ Γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym 3 γ.1 1 := fun γ m => ((canonicalHeights D 3).1 γ).1 (le m)
+  have auImpl : ∀ γ ∈ Γ, IsAut D.L D.y₀ γ ∧ expSym 3 γ.1 1 := fun γ m => ((canonicalHeights D 3).1 γ).1 (le m)
   have hm : ∀ g ∈ mvPolynomialIdentity_8 l Γ, MvPolynomialIsHomogeneousCondition D.L g := by
     rintro _ ⟨γ, m, rfl⟩
     exact idealIdentityIdentity_3 (auImpl γ m).1

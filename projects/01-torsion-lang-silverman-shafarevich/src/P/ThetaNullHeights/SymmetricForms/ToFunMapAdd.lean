@@ -88,17 +88,17 @@ public theorem nontrivialLoc_2 : ArithmeticAbelianHeightsCondition_152 := by
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
   rw [Fintype.linearIndependent_iff]
   intro lam hlam
-  obtain ⟨arithmeticRoth, hAlgebraMapCoeff⟩ : ∃ arithmeticRoth : 𝒮.SubfieldWittVectorCondition → A, arithmeticRoth = ∑ j, lam j • ∑ a', c j a' • w a' := ⟨_, rfl⟩
-  have hzeroImpl : ∀ l, adjugateEqPerm (𝒜.loc a) y l arithmeticRoth = 0 := by
+  obtain ⟨argumentInProof_131, hAlgebraMapCoeff⟩ : ∃ argumentInProof_131 : 𝒮.SubfieldWittVectorCondition → A, argumentInProof_131 = ∑ j, lam j • ∑ a', c j a' • w a' := ⟨_, rfl⟩
+  have hzeroImpl : ∀ l, adjugateEqPerm (𝒜.loc a) y l argumentInProof_131 = 0 := by
     intro l
     have h := congrFun hlam l
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, periodPair, Pi.zero_apply] at h
     rw [← locEq, hAlgebraMapCoeff, map_sum]
     simpa only [map_smul, smul_eq_mul] using h
-  have hspanImpl : arithmeticRoth ∈ Submodule.span A
+  have hspanImpl : argumentInProof_131 ∈ Submodule.span A
       (Set.range fun b => (𝒜.loc a).funcDualNumber.finrankEqLogHeight y ((𝒜.loc a).subgroupGtArithmeticAction.formsInProof ((𝒜.loc a).funcDualNumber.func (β b)))) := by
     by_contra hn
-    have hli : LinearIndependent A fun o : Option (Fin 𝒮.rank) => o.elim arithmeticRoth fun b =>
+    have hli : LinearIndependent A fun o : Option (Fin 𝒮.rank) => o.elim argumentInProof_131 fun b =>
         (𝒜.loc a).funcDualNumber.finrankEqLogHeight y ((𝒜.loc a).subgroupGtArithmeticAction.formsInProof ((𝒜.loc a).funcDualNumber.func (β b))) :=
       linearIndependent_option.mpr ⟨hβ, hn⟩
     obtain ⟨γ, hγ⟩ := Arithmetic.AbelianHeights.PDerivationLifts.matrixLinearIndependent A _ _ _ hli
@@ -108,7 +108,7 @@ public theorem nontrivialLoc_2 : ArithmeticAbelianHeightsCondition_152 := by
     convert h using 2
     ext i j
     cases j <;> simp [updateCol_apply]
-  have hkerImpl : ∀ b, Φ b arithmeticRoth = 0 := fun b => LinearMap.mem_ker.mp <| (Submodule.span_le.mpr (by
+  have hkerImpl : ∀ b, Φ b argumentInProof_131 = 0 := fun b => LinearMap.mem_ker.mp <| (Submodule.span_le.mpr (by
     rintro _ ⟨j, rfl⟩
     exact LinearMap.mem_ker.mpr (by rw [hvalImpl, hexact, map_zero]))) hspanImpl
   have hmuImpl : ∀ b, ∑ j, lam j * c j b = 0 := by

@@ -94,11 +94,11 @@ theorem submoduleDepLeFinrankBound (h : S.GeneralPositionImpl t C₀) : WittCoor
   show _ ≤ _
   linarith
 
-theorem scalarColumnImageBound_7 {Z : S.Ω.Sub Unit} {v : toLexInProof S.p dep S.P.N → intermediateFieldAlgebraicClosure S.p}
+theorem columnImageBound_7 {Z : S.Ω.Sub Unit} {v : toLexInProof S.p dep S.P.N → intermediateFieldAlgebraicClosure S.p}
     (hvImpl : ∑ a, v a • MvPolynomial.monomial a.1 1 ∈ finrankBound_4 S t (S.m.lift Z)) : (S.oneLeValuation t).columnImage v ≤
              S.existsAlgebraicIndepOnInjective t Z := by
   refine le_inf (Sub.iffIffConst.2 fun x hx => ?_) (Sub.iffIffConst.2 fun x hx => ?_) <;>
-    obtain ⟨w, hw, rfl⟩ := Sub.scalarColumnImageIff.1 hx
+    obtain ⟨w, hw, rfl⟩ := Sub.columnImageIff.1 hx
   · exact Sub.aevalMemSubmodule_3.2 fun i => by simpa [Pi.smul_def] using (S.oneLeValuation t).1.smul_mem (v i) hw
   · have := Sub.iffIffConst.1 ((finrankBoundIff_11 S).1 hvImpl) (Submodule.mem_map_of_mem hw)
     refine Submodule.mem_comap.2 ?_

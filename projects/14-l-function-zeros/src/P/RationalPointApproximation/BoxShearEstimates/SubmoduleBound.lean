@@ -61,7 +61,7 @@ theorem submoduleBound_57 {sc : UltrafilterTendstoAtTopRepData} (he : sc.e ≤ (
       ∀ E F : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E → IsUniformLocal F →
         eventProbability (fun o => E o ≠ submoduleInProof_2 _ (lieLeNorm B) o) ≤ 3 * (sc.T ^ 4)⁻¹ →
         eventProbability (fun o => F o ≠ submoduleInProof_2 _ (lieLeNorm V) o) ≤ 3 * (sc.T ^ 4)⁻¹ →
-        dist (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B ⊞₂ Jy.Y V)) (w.coneImpl P sc.n a E ⊞₂ w.coneImpl P sc.n c F) ≤ 5 / sc.T := by
+        dist (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B ⊞₂ Jy.Y V)) (w.localDigitFiltration P sc.n a E ⊞₂ w.localDigitFiltration P sc.n c F) ≤ 5 / sc.T := by
   classical
   have hT := sc.tEqLeSelfPowLe
   have hT0Impl : 0 < sc.T := by linarith
@@ -155,13 +155,13 @@ theorem submoduleBound_57 {sc : UltrafilterTendstoAtTopRepData} (he : sc.e ≤ (
   have d3 : dist (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43) (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B) ⊞₂ w.A.reduceFiltration P (Jy.Y V)) ≤
       sc.e + sc.e :=
     (distBound _ _ _ _).trans (add_le_add ((w.distBound_9 P _ _).trans hdx) ((w.distBound_9 P _ _).trans hdy))
-  have mulLePow : dist (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B) ⊞₂ w.A.reduceFiltration P (Jy.Y V)) (w.coneImpl P sc.n a E ⊞₂ w.coneImpl P sc.n c F) ≤
+  have mulLePow : dist (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B) ⊞₂ w.A.reduceFiltration P (Jy.Y V)) (w.localDigitFiltration P sc.n a E ⊞₂ w.localDigitFiltration P sc.n c F) ≤
       (sc.e + 4 * toFunToLex (2 * (3 * (sc.T ^ 4)⁻¹)) sc.T) + (sc.e + 4 * toFunToLex (2 * (3 * (sc.T ^ 4)⁻¹)) sc.T) :=
     (distBound _ _ _ _).trans (add_le_add hxE nonnegativeGt)
   have d := dist_triangle4 (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B ⊞₂ Jy.Y V)) (w.A.reduceFiltration P z)
-    (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43) (w.coneImpl P sc.n a E ⊞₂ w.coneImpl P sc.n c F)
+    (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43) (w.localDigitFiltration P sc.n a E ⊞₂ w.localDigitFiltration P sc.n c F)
   have hDistTriangleIdentity_2 := dist_triangle (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43)
-    (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B) ⊞₂ w.A.reduceFiltration P (Jy.Y V)) (w.coneImpl P sc.n a E ⊞₂ w.coneImpl P sc.n c F)
+    (w.A.reduceFiltration P (submoduleSubmoduleZMod.Y B) ⊞₂ w.A.reduceFiltration P (Jy.Y V)) (w.localDigitFiltration P sc.n a E ⊞₂ w.localDigitFiltration P sc.n c F)
   rw [show (5 : ℝ) / sc.T = 5 * sc.T⁻¹ from div_eq_mul_inv _ _]
   linarith
 

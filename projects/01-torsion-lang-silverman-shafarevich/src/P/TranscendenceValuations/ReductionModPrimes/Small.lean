@@ -251,7 +251,7 @@ section
 variable {E L σ : Type} [Field E] [CharZero E] [Field L] [CharZero L] [Algebra E L] [Fintype σ] [DecidableEq σ] {n : ℕ}
   {D : Fin (n + 1) → Derivation ℚ L L} {y u : Fin (n + 1) → L} {O : ValuationSubring L} {Z : σ → E}
 
-theorem isDedekindDomainNeIsIntegral {D₀ : σ → Derivation ℚ E E} (memSupMapAddMem : IsTranscendenceBasis ℚ Z) (d0 : ∀ a b, D₀ a (Z b) = if a = b then 1 else 0)
+theorem isAlgebraic_and_jacobianDet_ne_zero {D₀ : σ → Derivation ℚ E E} (memSupMapAddMem : IsTranscendenceBasis ℚ Z) (d0 : ∀ a b, D₀ a (Z b) = if a = b then 1 else 0)
     (tb : IsTranscendenceBasis ℚ y) (dual : ∀ a b, D a (y b) = if a = b then 1 else 0) (hy : ∀ i, ∃ a, algebraMap E L a = y i) :
     Algebra.IsAlgebraic E L ∧ ∃ (e : Fin (n + 1) ≃ σ) (j : E), j ≠ 0 ∧
       algebraMap E L j = (Matrix.of fun a b => D a (algebraMap E L (Z (e b)))).det := by

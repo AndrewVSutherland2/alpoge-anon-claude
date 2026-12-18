@@ -36,7 +36,7 @@ theorem emptyElimAtlasLoc : NumberFieldIdealSheafDataCondition := emptyElim_3 at
 theorem valueIdentityAddSubgroup : ArithmeticCondition_192 :=
   genericPointDimDistinct finiteDimensionalLeDegree.valueIdentity finiteDimensionalLeDegree.addSubgroupInProof_8 (finiteDimensionalLeDegree.arithmeticCondition_21 finiteDimensionalLeDegree.addSubgroupInProof_8) finiteDimensionalLeDegree.rank locInProof_2.wedge
 
-theorem eNNReal_5 : MatrixSiegelCondition_83 :=
+theorem eNNReal_5 : LogNormLeSumWeilFunctions :=
   independentInProof finiteDimensionalLeDegree.maximalIdealEqLog atlasLoc basisDerivation_4 arithmeticInProof_102 arithmeticInProof_95 finiteDimensionalLeDegree.weakInProof_2 _ localResolutionDataNeZero.2.2.2
 
 theorem atlasLocBasisDerivation : NumberFieldEqnCondition := finrankBoundSupportIdentity finiteDimensionalLeDegree.maximalIdealEqLog atlasLoc basisDerivation_4

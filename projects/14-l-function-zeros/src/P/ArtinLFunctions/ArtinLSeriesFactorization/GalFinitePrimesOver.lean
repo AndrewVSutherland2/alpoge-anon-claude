@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory
+namespace ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory
 
 open NumberField IsDedekindDomain
 
@@ -93,4 +93,4 @@ theorem idealBound_3 (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.as
 
 end Norm
 
-end ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory
+end ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory

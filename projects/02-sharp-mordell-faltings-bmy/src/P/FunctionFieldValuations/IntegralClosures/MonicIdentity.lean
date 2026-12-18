@@ -184,8 +184,8 @@ theorem monicIdentity_4 (h : ContractDataContractData) (W : ValuationSubring K) 
     have h3 : (Q j).1 (algebraMap K L D.leadingCoeff⁻¹) * (Q j).1 (aeval f D) ≤ 1 :=
       mul_le_one' (algebraMapLeOne _ _) (aevalLeOne _ (hQ j).1 D)
     exact ((mul_le_of_le_one_left' h3).trans (mul_le_of_le_one_right' h2)).trans_lt h1
-  obtain ⟨valueEqZero_27, hV0⟩ := hNeInProof
-  have hPowDistinct_21 : η / d f ^ k ≠ 0 := fun e => by simpa [e] using hη.1 valueEqZero_27 hV0
+  obtain ⟨argumentInProof_442, hV0⟩ := hNeInProof
+  have hPowDistinct_21 : η / d f ^ k ≠ 0 := fun e => by simpa [e] using hη.1 argumentInProof_442 hV0
   have hValueNonneg_21 : η ≠ 0 := fun e => hPowDistinct_21 (by rw [e, zero_div])
   have hPowIdentity_594 : ∀ V ∈ isReducedCompleteOrthogonal W f, η / d f ^ k ∈ V.V ∧ (η / d f ^ k)⁻¹ ∈ V.V := fun V hV =>
     ⟨(V.V.valuation_le_one_iff _).1 (hη.1 V hV).le,
@@ -208,10 +208,10 @@ theorem monicIdentity_4 (h : ContractDataContractData) (W : ValuationSubring K) 
     fun P hP hP1 => (hPowIdentity_862 P hP hP1).le
   have hToSubringIdentity_3 : (η / d f ^ k)⁻¹ ∈ c.ring W.toSubring := hvalImpl _ (fun V hV => (hPowIdentity_594 V hV).2)
     fun P hP hP1 => by rw [map_inv₀, hPowIdentity_862 P hP hP1, inv_one]
-  have differentiableOnEqExp : c.valuationBound_8 Q d = d f / c.val (derivative G) := by
+  have argumentInProof_397 : c.valuationBound_8 Q d = d f / c.val (derivative G) := by
     simp [EtaleCoordinates.valuationBound_8, EtaleCoordinates.existsMvPolynomialAeval_2, c]
   have e : η / c.valuationBound_8 Q d ^ k = η / d f ^ k * c.val (derivative G) ^ k := by
-    rw [differentiableOnEqExp, div_pow, div_div_eq_mul_div, mul_div_right_comm]
+    rw [argumentInProof_397, div_pow, div_div_eq_mul_div, mul_div_right_comm]
   have hdegImpl : G.natDegree = finrank K⟮f⟯ L := by
     have h1 : (G.map (aeval f).toRingHom).natDegree = G.natDegree :=
       natDegree_map_eq_of_injective (transcendental_iff_injective.1 hf) G

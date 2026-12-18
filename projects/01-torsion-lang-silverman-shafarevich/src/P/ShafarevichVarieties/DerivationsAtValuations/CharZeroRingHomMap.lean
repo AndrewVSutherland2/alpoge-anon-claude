@@ -14,7 +14,7 @@ theorem charZeroRingHomMap : CramerGeneratesSolutionsGlobalData → IsAlgClosedD
   refine ⟨L, inferInstance, inferInstance, j.toRingHom, δ',
     ⟨MapLeNonZeroDivisorsOfInjectiveToTheory.intermediateFieldEqTop_2 j hb.fg top, algebraicIndependentElim.isTranscendenceBasis_iff_isAlgebraic.2 (UniformBounds.StopLinTheory.vanishingIdealIff j hb.basis top), hδ⟩,
     fun c => (j.commutes c).trans (IsScalarTower.algebraMap_apply k ℂ L c), fun a x => ?_, top,
-    fun x hx => MapLeNonZeroDivisorsOfInjectiveToTheory.subEqSubmoduleSystem j hb.fg hb.basis algebraicIndependentElim top x hx, fun O hO => ?_⟩
+    fun x hx => MapLeNonZeroDivisorsOfInjectiveToTheory.mem_span_of_forall_valuationSubring j hb.fg hb.basis algebraicIndependentElim top x hx, fun O hO => ?_⟩
   · let _i : Algebra E L := j.toRingHom.toAlgebra
     have _i : IsScalarTower k E L := .of_algebraMap_eq fun c => (j.commutes c).symm
     have h := ((o.smoothHypersurfaces k L).2.2 E).2 p τ δ hb.basis hb.dual ((δ' a).restrictScalars k) x

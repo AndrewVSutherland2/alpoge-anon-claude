@@ -28,21 +28,21 @@ theorem bigDivisorialGt {L K : Type} [Field L] {_ : Algebra ℚ L} [Field K] [Ch
     simp only [D₁, D₂, derivationIdentity_25, het, Matrix.cons_val_zero, Matrix.cons_val_one, P.dual.1, P.dual.2.1,
       P.dual.2.2.1, P.dual.2.2.2, map_one, map_zero, and_self]
   set f : Fin 3 → L := fun i => e.symm (φ i) with hf
-  have hConstantCoeffEqZero : φ 0 ≠ 0 := fun h => by
+  have argumentInProof_407 : φ 0 ≠ 0 := fun h => by
     have := hind.injective.ne (show (0 : Fin 2) ≠ 1 by decide)
     simp [h] at this
-  have rEqZero : f 0 ≠ 0 := by simpa [f] using hConstantCoeffEqZero
+  have argumentInProof_438 : f 0 ≠ 0 := by simpa [f] using argumentInProof_407
   have hW : wedgeD ℚ 2 t = wedgeD ℚ 2 ![t 0, t 1] := congrArg _ ht
   refine ⟨⟨?_, fun i => f i.succ / f 0, ?_, fun i => ?_⟩, fun i O hO => ?_⟩
   · beta_reduce
     rw [hW]
-    exact piTensorProductNeZero (t 0) (t 1) D₁ D₂ hd m (f 0) rEqZero
+    exact piTensorProductNeZero (t 0) (t 1) D₁ D₂ hd m (f 0) argumentInProof_438
   · refine algebraicIndependent_12 e ?_
     convert hind using 1
     funext i
     fin_cases i <;> simp [f, map_div₀]
   · beta_reduce
-    rw [smul_smul, div_mul_cancel₀ _ rEqZero]
+    rw [smul_smul, div_mul_cancel₀ _ argumentInProof_438]
   · obtain ⟨-, hNeInProof, z, -, hz⟩ := hO
     have hdivImpl : MvPolynomialPrimeCondition (O.comap (e.symm : K →+* L)) := by
       refine ⟨fun htop' => hNeInProof (ValuationSubring.ext O ⊤ fun l => ⟨fun _ => ValuationSubring.mem_top _, fun _ => ?_⟩),

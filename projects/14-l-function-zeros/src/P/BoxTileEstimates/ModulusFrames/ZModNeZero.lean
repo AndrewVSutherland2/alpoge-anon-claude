@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.ModulusFrames.Frame
-public import P.GaloisReductionEstimates.EquivariantFamilies.ComapSubmodule
+public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 import P.GaloisReductionEstimates.PrimeDigitCones.LocLocGt
 import P.BoxTileEstimates.ModulusFrames.InjEqPropext

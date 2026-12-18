@@ -7,7 +7,7 @@ noncomputable section
 namespace UniformPoints.TExistsCongrTheory
 open MvPolynomial EffectiveDefinability.subalgebraInProof_5 SmoothHypersurfaces.EffectiveFormImpl.BddSigmaTheory
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {ι κ ν : Type} [Fintype κ] (P : MvPolynomial ι ℂ) (A : κ → MvPolynomial ι ℂ) (Q : Option ι → MvPolynomial κ ℂ)
   (F : κ × ν → MvPolynomial κ ℂ)
 def submoduleInProof_146 (z : ι → ℂ) (c : κ) (q : κ → ℂ) : Prop := eval z P = 0 ∧ eval z (A c) ≠ 0 ∧ ∀ i, eval z (A c) * q i = eval z (A i)
@@ -21,7 +21,7 @@ def MatrixMvPolynomialCondition_3 (n : ℕ) : Prop := ∀ c q, EvalSubmoduleCond
 def MvPolynomialTotalDegreeCondition_10 (ν : Type) (b n : ℕ) (o : κ) : Prop := (∃ Q : Option ι → MvPolynomial κ ℂ, (∀ j, (Q j).totalDegree ≤ b) ∧ R1Impl P A Q o ∧ R2Impl P A Q o) ∧
   ∃ F : κ × ν → MvPolynomial κ ℂ, (∀ j, (F j).totalDegree ≤ b) ∧ SubmoduleEvalCondition P A F ∧ MatrixMvPolynomialCondition_3 F n
 def AlgebraicNumbersProjCondition (ν : Type) (b n : ℕ) (o : κ) : Prop := ∃ A : κ → MvPolynomial ι ℂ, (∀ j, (A j).totalDegree ≤ b) ∧ MvPolynomialTotalDegreeCondition_10 P A ν b n o
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 theorem submoduleIffToR (b n : ℕ) (P : MvPolynomial (Fin (n + 1)) ℂ) : (∃ M ≤ b, AlgebraicNumbersProjCondition P (Fin b) b n (0 : Fin (M + 1))) ↔ ValuationSubringOverCondition b P :=
   exists_congr fun _ => and_congr_right fun _ => exists_congr fun _ =>
@@ -74,7 +74,7 @@ theorem submoduleGt_45 (t : PrimrecPrimrecRelCondition Γ ι) (t' : PrimrecPrimr
     MatrixPderivGtNotAndCases Γ fun a => submoduleInProof_146 (P a) (A a) (z a) (c a) (q a) := by
   have a1 := tendstoGtAtTop_2 K (mvPolynomialInProof_124 K t hP hz)
   have e := mvPolynomialInProof_124 K t (tLeFinrank K hA hc) hz
-  have a2 := nonnegativeInProof K (tendstoGtAtTop_2 K e)
+  have a2 := definable_not K (tendstoGtAtTop_2 K e)
   have a3 := natNonnegativeGt K t' (Φ := fun a i => eval (z a) (A a (c a)) * q a i = eval (z a) (A a i)) fun Δ σ μ i hi => by
     have e₁ := matrixGtEval K μ e
     have q₁ := matrixGt_9 K μ hq hi
@@ -102,9 +102,9 @@ theorem submoduleEvalGt_2 (t : PrimrecPrimrecRelCondition Γ ι) (t' : PrimrecPr
   have q₁ := pyImpl K M q0
   have a1 := submoduleGt_45 K t₁ t₂ P₁ A₁ z₁ c₁ hq
   have a2 := natNonnegativeGt K t₂ (Φ := fun u i => q u i ≠ 0) fun _ _ m i hi => by
-    have a := nonnegativeInProof K (tendstoGtAtTop_2 K (matrixGt_9 K m hq hi))
+    have a := definable_not K (tendstoGtAtTop_2 K (matrixGt_9 K m hq hi))
     exact a
-  have a3 := nonnegativeInProof K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K t₂ q₁ hq))
+  have a3 := definable_not K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K t₂ q₁ hq))
   have a := analyticAtGtPolynomial K a1 (analyticAtGtPolynomial K a2 a3)
   exact a
 theorem submoduleEvalGt (t : PrimrecPrimrecRelCondition Γ ι) (t' : PrimrecPrimrecRelCondition Γ κ) (hP : TotalDegreeMatrixCondition Γ P) (hA : filterInProof Γ A) (hQ : filterInProof Γ Q) (hc : Dt Γ c) :

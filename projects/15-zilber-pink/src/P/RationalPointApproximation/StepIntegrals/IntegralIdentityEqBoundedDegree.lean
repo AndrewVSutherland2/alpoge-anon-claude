@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDistCondition
 public import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.GaussianGeometryIsDense
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.UnivFilterCondition
 public import P.RationalPointApproximation.StepIntegrals.BoundedDegree
@@ -19,7 +19,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 section PlaceImpl
@@ -32,7 +32,7 @@ theorem distBound_26 (y y' : L2Filtration 𝔏) : dist (v.isUnitIffEval y) (v.is
   (v.integralIdentityIdentity y y').1.trans (L2Filtration.distBound_2 v.totalRank_eq_one y y')
 
 theorem boundedDegree_62 {y : L2Filtration 𝔏} {φ : ℝ} (hφ : 0 ≤ φ) (hy : StepCondition y.shiftByNegFirstMoment φ) :
-    v.T.BoundedDegreeImpl (v.isUnitIffEval y).pt.1 φ :=
+    v.T.NearUnitLattice (v.isUnitIffEval y).pt.1 φ :=
   ExistsNatOneDivLtTendstoOneDivAddTheory.boundedDegree_46 v hφ hy
 
 theorem stepCondition_25 (hm : totalRank 𝔏 = 1) (y : L2Filtration 𝔏) (a : ℝ≥0) : StepCondition (y.truncate a).shiftByNegFirstMoment (2 * (a : ℝ)) := by
@@ -68,7 +68,7 @@ theorem distLePow_40 {x : L2Filtration 𝔏} (hx : IntegrableDoubleFactorialCond
   nlinarith [key, hc, dist_nonneg (x := x) (y := x.truncate a)]
 
 theorem integralIdentityEqBoundedDegree_2 {x : L2Filtration 𝔏} (hx : IntegrableDoubleFactorialCondition x) {a : ℝ≥0} (ha : 0 < a) :
-    ∃ n : v.T.toLatticeSystem.X, v.integralIdentity n = 0 ∧ v.T.BoundedDegreeImpl n.pt.1 (2 * (a : ℝ)) ∧
+    ∃ n : v.T.toLatticeSystem.X, v.integralIdentity n = 0 ∧ v.T.NearUnitLattice n.pt.1 (2 * (a : ℝ)) ∧
       dist n (v.isUnitIffEval x) ≤ 4 * radius x ^ 2 / a := by
   refine ⟨v.isUnitIffEval (x.truncate a), integralIdentityEqZero_2 v _, boundedDegree_62 v (by positivity) (stepCondition_25 v.totalRank_eq_one x a), ?_⟩
   calc dist (v.isUnitIffEval (x.truncate a)) (v.isUnitIffEval x) ≤ dist (x.truncate a) x := distBound_26 v _ _
@@ -85,10 +85,10 @@ theorem quantitativeInProof_26 {x : h.W.M.F} (hx : QuantitativeCondition h x) : 
   exact lawGaussianReal (W := h.W) hy
 
 theorem integralIdentityEqBoundedDegree (p : valuationSubringInProof L) {x : h.W.M.F} (hx : QuantitativeCondition h x) {a : ℝ≥0} (ha : 0 < a) :
-    ∃ n : (h.surjectiveIffValuation p).T.toLatticeSystem.X, (h.surjectiveIffValuation p).integralIdentity n = 0 ∧ (h.surjectiveIffValuation p).T.BoundedDegreeImpl n.pt.1 (2 * (a : ℝ)) ∧
+    ∃ n : (h.surjectiveIffValuation p).T.toLatticeSystem.X, (h.surjectiveIffValuation p).integralIdentity n = 0 ∧ (h.surjectiveIffValuation p).T.NearUnitLattice n.pt.1 (2 * (a : ℝ)) ∧
       dist n ((h.surjectiveIffValuation p).isUnitIffEval x) ≤ 4 * radius x ^ 2 / a :=
   integralIdentityEqBoundedDegree_2 (h.surjectiveIffValuation p) (quantitativeInProof_26 h hx) ha
 
 end Host
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory

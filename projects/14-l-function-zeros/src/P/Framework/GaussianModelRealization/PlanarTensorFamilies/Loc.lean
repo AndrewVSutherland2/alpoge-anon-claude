@@ -9,9 +9,9 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.BlankFlatTheory
 open Flat (Vleft)
 
-variable {a b : kroneckerMapTraceEnd}
+variable {a b : WeightedLabelledTensor}
 
-theorem prodIdentity_59 {𝕜 J : Type} [CommMonoid 𝕜] [Fintype J] (a b : kroneckerMapTraceEnd) (q : J → EuclideanPlane)
+theorem prodIdentity_59 {𝕜 J : Type} [CommMonoid 𝕜] [Fintype J] (a b : WeightedLabelledTensor) (q : J → EuclideanPlane)
     (A : J → (∀ v, a.X v) → (∀ v, b.X v) → 𝕜)
     (loc : ∀ j x₁ x₂ x₁' x₂', (∀ v, a.y v = q j → x₁ v = x₂ v) →
       (∀ v, b.y v = q j → x₁' v = x₂' v) → A j x₁ x₁' = A j x₂ x₂') :
@@ -31,12 +31,12 @@ theorem prodIdentityLoc {J : Type} [Fintype J] (q : J → EuclideanPlane)
     (loc : ∀ j x₁ x₂ x₁' x₂', (∀ v, a.y v = q j → x₁ v = x₂ v) →
       (∀ v, b.y v = q j → x₁' v = x₂' v) → A j x₁ x₁' = A j x₂ x₂')
     (hT : ∀ x, a.T x = ∑ x', (∏ j, A j x x') * b.T x')
-    (hw : ∀ x x', b.T x' ≠ 0 → ∏ j, A j x x' ≠ 0 → a.supportLeUniv x ≤ b.supportLeUniv x') : a.MatrixTranslateIsSymmPhaseCases b := by
+    (hw : ∀ x x', b.T x' ≠ 0 → ∏ j, A j x x' ≠ 0 → a.totalWeight x ≤ b.totalWeight x') : a.MatrixTranslateIsSymmPhaseCases b := by
   obtain ⟨S, hS⟩ := prodIdentity_59 a b q A loc
   exact ⟨S, fun x => by simp_rw [hS]; exact hT x,
     fun x x' hb hz => hw x x' hb (hS x x' ▸ prod_ne_zero_iff.2 fun z _ => hz z)⟩
 
-def Loc (a b : kroneckerMapTraceEnd) (r : (∀ v, a.X v) → ∀ v, b.X v) : Prop :=
+def Loc (a b : WeightedLabelledTensor) (r : (∀ v, a.X v) → ∀ v, b.X v) : Prop :=
   ∀ v' x₁ x₂, (∀ v, a.y v = b.y v' → x₁ v = x₂ v) → r x₁ v' = r x₂ v'
 
 open Classical in
@@ -50,7 +50,7 @@ private lemma prod_ite_eq' {V R : Type} [Fintype V] [CommMonoidWithZero R] {X : 
 
 open Classical in
 theorem keyProdIteZero (r : (∀ v, a.X v) → ∀ v, b.X v) (hr : Loc a b r)
-    (hT : ∀ x, a.T x = b.T (r x)) (hw : ∀ x, a.T x ≠ 0 → a.supportLeUniv x ≤ b.supportLeUniv (r x)) : a.ZXCondition b := by
+    (hT : ∀ x, a.T x = b.T (r x)) (hw : ∀ x, a.T x ≠ 0 → a.totalWeight x ≤ b.totalWeight (r x)) : a.ZXCondition b := by
   refine .single (prodIdentityLoc b.y (fun v x x' => if r x v = x' v then 1 else 0)
     (fun j _ _ _ _ h h' => by rw [hr j _ _ h, h' j rfl]) (fun x => ?_) fun x x' hb h => ?_)
   · simp [prod_ite_eq', ite_mul, hT]
@@ -62,7 +62,7 @@ theorem pushInProof_3 (m : (∀ v, b.X v) → ∀ v, a.X v) (hm : Loc b a m)
     (inj : ∀ x₁ x₂, b.T x₁ ≠ 0 → b.T x₂ ≠ 0 → m x₁ = m x₂ → x₁ = x₂)
     (hT : ∀ x, b.T x ≠ 0 → a.T (m x) = b.T x)
     (gEqInl : ∀ x, a.T x ≠ 0 → ∃ x', b.T x' ≠ 0 ∧ m x' = x)
-    (hw : ∀ x, b.T x ≠ 0 → a.supportLeUniv (m x) ≤ b.supportLeUniv x) : a.ZXCondition b := by
+    (hw : ∀ x, b.T x ≠ 0 → a.totalWeight (m x) ≤ b.totalWeight x) : a.ZXCondition b := by
   refine .single (prodIdentityLoc a.y (fun v x x' => if x v = m x' v then 1 else 0)
     (fun j _ _ _ _ h h' => by rw [h j rfl, hm j _ _ h']) (fun x => ?_) fun x x' hb h => ?_)
   · simp only [prod_ite_eq', prod_const_one, ite_mul, one_mul, zero_mul]
@@ -81,21 +81,21 @@ theorem pushInProof_3 (m : (∀ v, b.X v) → ∀ v, a.X v) (hm : Loc b a m)
 
 theorem pushInj (r : (∀ v, a.X v) → ∀ v, b.X v) (hr : Loc a b r) (inj : Function.Injective r)
     (hT : ∀ x, a.T x = b.T (r x)) (gEqInl : ∀ x', b.T x' ≠ 0 → ∃ x, r x = x')
-    (hw : ∀ x, a.T x ≠ 0 → a.supportLeUniv x = b.supportLeUniv (r x)) : a.ZXCondition b ∧ b.ZXCondition a :=
+    (hw : ∀ x, a.T x ≠ 0 → a.totalWeight x = b.totalWeight (r x)) : a.ZXCondition b ∧ b.ZXCondition a :=
   ⟨keyProdIteZero r hr hT fun x h => (hw x h).le,
     pushInProof_3 r hr (fun _ _ _ _ e => inj e) (fun x h => (hT x).symm)
       (fun x' h => (gEqInl x' h).imp fun x e => ⟨by rw [hT, e]; exact h, e⟩)
       fun x h => (hw x h).ge⟩
 
 open Classical in
-theorem sumIdentity_103 (a : kroneckerMapTraceEnd) (g : ∀ v, a.X v → ℕ) (e : ℕ)
+theorem sumIdentity_103 (a : WeightedLabelledTensor) (g : ∀ v, a.X v → ℕ) (e : ℕ)
     (h : ∀ x, a.T x ≠ 0 → e ≤ ∑ v, g v (x v)) :
-    (a.evalIffShift fun x => if ∑ v, g v (x v) = e then a.T x else 0).TotalDegreeTopCondition a := by
-  obtain ⟨S, hS⟩ := prodIdentity_59 (a.evalIffShift fun x => if ∑ v, g v (x v) = e then a.T x else 0) a a.y
+    (a.withTensor fun x => if ∑ v, g v (x v) = e then a.T x else 0).TotalDegreeTopCondition a := by
+  obtain ⟨S, hS⟩ := prodIdentity_59 (a.withTensor fun x => if ∑ v, g v (x v) = e then a.T x else 0) a a.y
     (fun v x x' => if x' v = x v then (Polynomial.X : Polynomial ℚ) ^ g v (x v) else 0)
     fun j _ _ _ _ h h' => by rw [h j rfl, h' j rfl]
   refine ⟨S, e, fun (x : ∀ v, a.X v) i hi => ?_, fun (x x' : ∀ v, a.X v) hb hz => ?_⟩
-  · simp only [hS x, prod_ite_eq', kroneckerMapTraceEnd.evalIffShift, ite_mul, zero_mul, sum_ite_eq', mem_univ, ite_true,
+  · simp only [hS x, prod_ite_eq', WeightedLabelledTensor.withTensor, ite_mul, zero_mul, sum_ite_eq', mem_univ, ite_true,
       prod_pow_eq_pow_sum, Polynomial.coeff_mul_C, Polynomial.coeff_X_pow]
     by_cases ha : a.T x = 0
     · simp [ha]
@@ -112,16 +112,16 @@ variable {ι : Type} {L : ι → Type} {X : ∀ i, L i → Type} [∀ i, Fintype
   {z : ∀ p : Σ i, L i, Option (X p.1 p.2)}
 
 theorem arithmeticActionIdentity_21 {x : ∀ l, X i l} (h : ∀ j l, j ≠ i → z ⟨j, l⟩ = none)
-    (hx : ∀ l, z ⟨i, l⟩ = some (x l)) : kroneckerMapTraceEnd.recInProof i T z = T x := by
+    (hx : ∀ l, z ⟨i, l⟩ = some (x l)) : WeightedLabelledTensor.recInProof i T z = T x := by
   classical
-  rw [kroneckerMapTraceEnd.recInProof, ite_eq_left h,
+  rw [WeightedLabelledTensor.recInProof, ite_eq_left h,
     sum_eq_single x (fun x' _ hNeInProof => ite_eq_right fun h' => hNeInProof ?_) (by simp), ite_eq_left hx]
   exact funext fun l => Option.some_injective _ ((h' l).symm.trans (hx l))
 
-theorem iteNeRightIffExistsNeZeroOfSumNeNe (h : kroneckerMapTraceEnd.recInProof i T z ≠ 0) :
+theorem iteNeRightIffExistsNeZeroOfSumNeNe (h : WeightedLabelledTensor.recInProof i T z ≠ 0) :
     (∀ j l, j ≠ i → z ⟨j, l⟩ = none) ∧ ∃ x, (∀ l, z ⟨i, l⟩ = some (x l)) ∧ T x ≠ 0 := by
   classical
-  rw [kroneckerMapTraceEnd.recInProof] at h
+  rw [WeightedLabelledTensor.recInProof] at h
   split_ifs at h with h0
   · obtain ⟨x, -, hx⟩ := exists_ne_zero_of_sum_ne_zero h
     exact ⟨h0, x, ite_ne_right_iff.1 hx⟩

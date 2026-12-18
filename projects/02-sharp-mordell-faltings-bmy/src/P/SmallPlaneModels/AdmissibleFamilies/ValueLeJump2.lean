@@ -16,7 +16,7 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {hT : LogConditionLeafData} {s : BasisBranchData} {d b : ℕ} {Ω : Type} {ψ φ : Type}
 
-theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.valueLeJump (hG : ValuationCondition G) (hs : s.LinearIndependentCondition) (hb : s.SizePolyCentreClassesData b) (hd : d ≤ b)
+theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.valueLeJump (hG : IsGrowthFunction G) (hs : s.LinearIndependentCondition) (hb : s.SizePolyCentreClassesData b) (hd : d ≤ b)
     {V : LamLogCardBoundAdmissibleData hT s d Ω} (hV : V.SizePolyCentreClassesData b) (c : PivotSecondPowerLcInvData s ψ φ) (hp : c.power = s.reductionInProof) {δ : ℝ}
     (hδ : 0 < δ) (hLe_2 : δ ≤ 1) (F : ∀ o, (V.C o).LamHeightOneSpectrumInfinitePlace c (V.lam o) (δ * V.J o)) :
     ∃ t : BaseClassesPairLcInvData s ψ φ V.SubringCarrier, ∀ o, (t.toFunAdditive (V.valueImpl o)).LeadingDenominatorCondition c ∧

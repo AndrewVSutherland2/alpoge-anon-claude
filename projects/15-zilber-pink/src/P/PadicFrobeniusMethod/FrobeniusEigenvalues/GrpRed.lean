@@ -207,7 +207,7 @@ theorem encardLePow_7 {b u} {W : ℕ → memPts D.n} (bs : BsImpl P b γ.1) (pol
   exact ne ((valuePos_6 i auxTerm).trans ((Set.ext fun B => ⟨sub _ _ (fun q m => (r q m).2) B, sub _ _ (fun q m => (r q m).1) B⟩).trans (valuePos_6 j measurableGtMvPolynomial).symm))
 
 end
-theorem grpRed (derivationCondition_2 : E.DerivationCondition) (aut : SpecialPointFrobenius.DetMatrixCondition_2) (evalEqSum : CoreConditionSpanInsertCondition) (vIdentityToLin : GroundNumberFieldCondition_5) : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.SubringRelativeInequalityAtCondition := fun D C p hp e h3 ofNatCond c1 c2 c3Impl notBallCountable logLeFinrank grp red oneBound withLpEqStar
+theorem grpRed (derivationCondition_2 : E.DerivationCondition) (aut : SpecialPointFrobenius.DetMatrixCondition_2) (evalEqSum : CoreConditionSpanInsertCondition) (vIdentityToLin : GroundNumberFieldCondition_5) : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.TorusCentralizerCountBound := fun D C p hp e h3 ofNatCond c1 c2 c3Impl notBallCountable logLeFinrank grp red oneBound withLpEqStar
     P b γ u t θ N W w 𝔱 V x bs mk lieSubalgebraLieSpan cN polynomialMvPolynomial isSymmOneUnivIdentity lw ⟨wK, ⟨x₀, valuationBound⟩, tg⟩ hx tV hw c' hc => by
   have ga := grp.2.1
   obtain ⟨r1, r2, -⟩ := red

@@ -107,16 +107,16 @@ private lemma analyticAtEqInstFintype {instFintypeInProof coverInProof_2 : ℕ} 
       μ t ^ instFintypeInProof * F (UpperHalfPlane.ofComplex (τ t)) = 6 ^ instFintypeInProof ∧
       μ t ^ coverInProof_2 * G (UpperHalfPlane.ofComplex (τ t)) = 6 ^ coverInProof_2 * t := by
   have hFa := analyticAtUpperHalfPlane_2 F isSymmInProof_32
-  have hPolynomialEqZero_2 := analyticAtUpperHalfPlane_2 G isSymmInProof_32
+  have argumentInProof_417 := analyticAtUpperHalfPlane_2 G isSymmInProof_32
   obtain ⟨n, hn, hnk⟩ := analyticAtIdentity_6 hFa hF hInstFintypeNeZero
   have hn0Impl : n τ₀ ≠ 0 := fun h ↦ hF (by rw [← hnk τ₀, h, zero_pow hInstFintypeNeZero])
   set g : ℂ → ℂ := fun w ↦ G (UpperHalfPlane.ofComplex w) / n w ^ coverInProof_2 with finitePlaceLog_9
-  have hga : AnalyticAt ℂ g τ₀ := hPolynomialEqZero_2.div (hn.pow coverInProof_2) (pow_ne_zero _ hn0Impl)
+  have hga : AnalyticAt ℂ g τ₀ := argumentInProof_417.div (hn.pow coverInProof_2) (pow_ne_zero _ hn0Impl)
   have hg0 : g τ₀ = 0 := by simp [g, hG]
   have hg1 : deriv g τ₀ ≠ 0 := by
     have hd : HasDerivAt g ((deriv (fun w ↦ G (UpperHalfPlane.ofComplex w)) τ₀ * n τ₀ ^ coverInProof_2 -
         G (UpperHalfPlane.ofComplex τ₀) * deriv (fun w ↦ n w ^ coverInProof_2) τ₀) / (n τ₀ ^ coverInProof_2) ^ 2) τ₀ :=
-      hPolynomialEqZero_2.differentiableAt.hasDerivAt.div (hn.pow coverInProof_2).differentiableAt.hasDerivAt
+      argumentInProof_417.differentiableAt.hasDerivAt.div (hn.pow coverInProof_2).differentiableAt.hasDerivAt
         (pow_ne_zero _ hn0Impl)
     rw [hd.deriv, hG, zero_mul, sub_zero]
     exact div_ne_zero (mul_ne_zero hG1Impl (pow_ne_zero _ hn0Impl)) (pow_ne_zero _ (pow_ne_zero _ hn0Impl))

@@ -58,11 +58,11 @@ theorem ackMembership {ι : Type} [Fintype ι] {n : ℕ} (n0 : 0 < n) (u : (ι �
     rw [map_mul, pNeNatDegree v (hζ j), one_mul]
     exact le_trans (Finite.le_ciSup_of_le (f := fun i => v (u (ξ j) i)) l le_rfl) (hj j)
   rw [e2] at e3Impl
-  have finsuppStrictBound : 0 ≤ (if IsNonarchimedean v then (1 : ℝ) else n) := by split_ifs <;> positivity
+  have argumentInProof_399 : 0 ≤ (if IsNonarchimedean v then (1 : ℝ) else n) := by split_ifs <;> positivity
   rw [map_mul, map_pow, mul_assoc, ← mul_pow, ← map_mul]
   refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (v.nonneg _) e3Impl 3) (v.nonneg _)).trans ?_
   rw [mul_pow, mul_left_comm]
-  exact mul_le_mul_of_nonneg_left (h j₀) (pow_nonneg finsuppStrictBound 3)
+  exact mul_le_mul_of_nonneg_left (h j₀) (pow_nonneg argumentInProof_399 3)
 
 theorem ackBound {n N N' : ℕ} {h c H : ℝ} (n0 : 0 < n) (l : n ≤ N) (l' : N ≤ N') (c0 : 0 ≤ c) (cH : c ≤ H)
     (e : ((3 : ℕ) : ℝ) * h ≤ Real.log ((n ^ 3 * N : ℕ) : ℝ) + N * c + c) : h ≤ N' * (H + 1) := by

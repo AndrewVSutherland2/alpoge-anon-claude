@@ -9,7 +9,7 @@ open NumberField Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData
-open CoversAndRothBounds GenusImpl GenusImpl.NormalForms
+open CoversAndRothBounds PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 private theorem algebraMapEqPowerSeries {R S : Type} [CommRing R] [CommRing S] [Algebra R S] (r : R) :
     algebraMap R S⸨X⸩ r = HahnSeries.single 0 (algebraMap R S r) := by
@@ -76,10 +76,10 @@ private theorem coeffIdentity_335 {R : Type} [CommRing R] {g : ℕ} {C : MvPolyn
     exact absurd hi h
 
 theorem cellsSums : SubalgebraConditionCondition_14 := by
-  intro cells sumsImpl ext F L _ _ _ _ _ g A A' j w v ι μ O B hg hj hA hvImpl hB
+  intro cells argumentInProof_160 ext F L _ _ _ _ _ g A A' j w v ι μ O B hg hj hA hvImpl hB
   obtain ⟨E, hVolumeBound, hAlgebraMapMembership, padicValNatInProof_3⟩ := CoeLeOneToNNRealLeOneIffTheory.isAdmissibleEqRange_2 cells hg hA hB
   obtain ⟨⟨hμ, hahnSeries_10, hdisc⟩, hO, hBi, hspanImpl, hsmImpl⟩ := hB
-  have hvw : ∀ x : F, v (algebraMap F L x) ≤ 1 ↔ w x ≤ 1 := fun x => ((sumsImpl.2.2.1 F L).2.2 w v hvImpl x).1
+  have hvw : ∀ x : F, v (algebraMap F L x) ≤ 1 ↔ w x ≤ 1 := fun x => ((argumentInProof_160.2.2.1 F L).2.2 w v hvImpl x).1
   obtain ⟨C, hcoverAdm, hCe, hCA⟩ := (cells.rootIff.extensionsInProof F g A).1 hA.2.1 hA.2.2
   obtain ⟨-, hlift⟩ := (ext F L A).2 A' j hj
   have hφc : ∀ c : F, ((toFunAlgebraMap_2 F L : F⸨X⸩ →+* L⸨X⸩).comp (ι : A →+* F⸨X⸩)) (algebraMap F A c) =

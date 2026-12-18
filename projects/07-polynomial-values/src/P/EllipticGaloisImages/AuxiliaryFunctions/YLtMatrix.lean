@@ -65,8 +65,8 @@ private theorem normLeB_5 (H : DetModularGroupCondition t N₀ m₀ c F) (hψ : 
     rw [norm_neg, hynImpl]
     exact (mul_le_of_le_one_right (by positivity) (pow_le_one₀ (norm_nonneg _) l₂)).trans
       ((pow_le_of_le_one (norm_nonneg _) (by linarith) (by omega)).trans l₁)
-  have differentiableOnEqExp := Complex.norm_log_one_add_half_le_self finsuppSingle_53
-  rw [norm_neg, ← sub_eq_add_neg, hynImpl] at differentiableOnEqExp
+  have argumentInProof_397 := Complex.norm_log_one_add_half_le_self finsuppSingle_53
+  rw [norm_neg, ← sub_eq_add_neg, hynImpl] at argumentInProof_397
   have hsq : √((((-(((i + 1 : ℕ) : ℤ) * -(((j + 1 : ℕ) : ℤ)))) : ℤ) : ℝ)) ≤
       ((i + 1 : ℕ) : ℝ) + ((j + 1 : ℕ) : ℝ) := by
     rw [Real.sqrt_le_left (by positivity)]

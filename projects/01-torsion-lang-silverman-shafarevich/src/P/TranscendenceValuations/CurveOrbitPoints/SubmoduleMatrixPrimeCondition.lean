@@ -77,7 +77,7 @@ theorem colIdentityAddSubmonoid (isRelPrimeBind : IsAlgClosedPrimeCondition_6) (
     refine (comp_aeval_apply X ψ _).symm.trans ((hψ _).2 ?_)
     rw [aeval_X_left_apply]
     refine (((Nat.cast_ne_zero (R := κ)).2 f.d_pos.ne').isUnit.map C).dvd_mul_left.1 ((hq.dvd_or_dvd ?_).resolve_left nb)
-    obtain ⟨finsuppStrictBound, z0⟩ := z i 0
+    obtain ⟨argumentInProof_399, z0⟩ := z i 0
     obtain ⟨w1Impl, z1Impl⟩ := z i 1
     obtain ⟨w2Impl, z2Impl⟩ := z i 2
     have e1 := (Fin.sum_univ_three _).symm.trans (f.hom i).sum_X_mul_pderiv
@@ -87,8 +87,8 @@ theorem colIdentityAddSubmonoid (isRelPrimeBind : IsAlgClosedPrimeCondition_6) (
     rw [map_natCast, ← e1]
     obtain rfl | rfl | rfl : b = 0 ∨ b = 1 ∨ b = 2 := by fin_cases b <;> simp
     exacts [⟨(q.totalDegree : addSubmonoidInProof κ 2) * pderiv 0 (f.F i) + X 1 * w2Impl - X 2 * w1Impl, by
-      linear_combination pderiv 0 (f.F i) * e2 + X 1 * z2Impl - X 2 * z1Impl⟩, ⟨(q.totalDegree : addSubmonoidInProof κ 2) * pderiv 1 (f.F i) + X 2 * finsuppStrictBound - X 0 * w2Impl, by
-      linear_combination pderiv 1 (f.F i) * e2 + X 2 * z0 - X 0 * z2Impl⟩, ⟨(q.totalDegree : addSubmonoidInProof κ 2) * pderiv 2 (f.F i) + X 0 * w1Impl - X 1 * finsuppStrictBound, by
+      linear_combination pderiv 0 (f.F i) * e2 + X 1 * z2Impl - X 2 * z1Impl⟩, ⟨(q.totalDegree : addSubmonoidInProof κ 2) * pderiv 1 (f.F i) + X 2 * argumentInProof_399 - X 0 * w2Impl, by
+      linear_combination pderiv 1 (f.F i) * e2 + X 2 * z0 - X 0 * z2Impl⟩, ⟨(q.totalDegree : addSubmonoidInProof κ 2) * pderiv 2 (f.F i) + X 0 * w1Impl - X 1 * argumentInProof_399, by
       linear_combination pderiv 2 (f.F i) * e2 + X 0 * z1Impl - X 1 * z0⟩])
   obtain ⟨w, hw⟩ := (hq.associated_of_dvd X_prime ((hψ _).1 (congrFun y0Impl 0))).symm.dvd.trans ((hψ _).1 (congrFun y0Impl 1))
   simpa using congrArg (eval (Pi.single 1 1)) hw

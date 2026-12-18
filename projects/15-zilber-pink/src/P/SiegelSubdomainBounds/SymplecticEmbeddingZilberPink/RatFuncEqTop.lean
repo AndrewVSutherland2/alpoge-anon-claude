@@ -2,7 +2,7 @@ import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.VecMulVecLift
 
 set_option autoImplicit false
 noncomputable section
-namespace SubdomainZilberPink.artinLSeries
+namespace SubdomainZilberPink.CliffordEmbedding
 open Matrix Complex SiegelModularVarieties
 open SubdomainZilberPink.ColIdentityBallData (singleIdentity_8 coneImpl valuationStrictBound RelEvalCondition OfRealSingleIdentityCondition ArithmeticActionOrderOfCondition ZilberPinkHolds)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -233,4 +233,4 @@ theorem contDiffAtEqFderiv (alg : CharZeroFamCondition) : InlPolynomialCondition
   rw [CardSubMembershipCondition.padicAlgCl_2, CardSubMembershipCondition.padicAlgCl_2, singleIdentityIdentity_17 hh, e1, e2, inv_eq_right_inv u1, mul_smul_comm, smul_mul_assoc, ← mul_assoc,
     toRIdentity_19 ackBound_2, mul_assoc _ (toR x), toRIdentity_19 ackBound_2, mul_assoc, mul_assoc, u1, mul_one, smul_mul_smul_comm, heImpl, one_smul]
 
-end SubdomainZilberPink.artinLSeries
+end SubdomainZilberPink.CliffordEmbedding

@@ -215,7 +215,7 @@ theorem spanRangeGtZMod {specCommRingCat_9 ϱ : ℝ} (hH : MeasurableConditionSp
       rw [hca.2.2.2 le_rfl, NNReal.coe_one]
       have hz : iioIffEval om μ i = 0 := by simp [iioIffEval, h.of_applyInProof.2.2.2 i hi₀]
       have hq : SpaceIsCompactCondition.q e (coeffGt t μ) (primrecGtUnpair_2 lam μ) (iioIffEval om μ) i i = 0 := by
-        unfold SpaceIsCompactCondition.q SpaceIsCompactCondition.zilberPinkHeightsIdentity
+        unfold SpaceIsCompactCondition.q SpaceIsCompactCondition.cappedT
         rw [Finset.Ioo_self, Finset.sum_empty, (SpaceIsCompactCondition.valueEqZero_114 hy).2 i (by omega)]
         split_ifs <;> simp [hy.hValuePos_14.le]
       unfold SpaceIsCompactCondition.a'

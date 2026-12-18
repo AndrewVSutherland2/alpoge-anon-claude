@@ -8,7 +8,7 @@ import P.DiophantineApplications.SectorPacking.SymIdentity
 import P.DiophantineApplications.SectorPacking.NcardCondition
 import P.DiophantineApplications.SectorPacking.HconjInjOn
 import P.DiophantineApplications.SectorPacking.ProjectiveExistsDualEqOne
-import P.DiophantineApplications.BinaryPolynomialValues.SzpiroCount
+import P.DiophantineApplications.BinaryPolynomialValues.BinaryPolynomialValues
 import P.DiophantineApplications.SectorPacking.Range
 
 namespace Arithmetic.Deduction.SectorPacking

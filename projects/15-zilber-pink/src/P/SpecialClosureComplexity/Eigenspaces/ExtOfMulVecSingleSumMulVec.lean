@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SpecialClosureComplexity.Eigenspaces.EndMemEigenspaceIff
 import P.SpecialClosureComplexity.Eigenspaces.BaseSupportEquivBaseSupp
 
@@ -54,7 +54,7 @@ structure IsSymmSubCondition : Prop where
   mulEqDiagonal_2 : ∀ k ∈ S, ad L ℂ h * π k = (k : ℂ) • π k ∧ π k * e = π k ∧ e * π k = π k ∧ ∀ l ∈ S, k ≠ l → π k * π l = 0
 variable (S π f) in
 def matrixDep_2 : FlipCondition n ℂ := ∑ k ∈ S, f k • π k
-theorem isPrimitiveRootIdentity (wf : ArithmeticBoundConditionCondition) (d : (isKillingDistinct L ℂ).det ≠ 0) (s : subringInProof_5 L e) (c : TwoNegPosLieSubalgebraData L e 𝔰) (w : ω ∈ rangeFilter L e 𝔰) : ∃ (m : ℕ) (ζ : ℂ) (h : _) (S : _) (π : _),
+theorem isPrimitiveRootIdentity (wf : ArithmeticBoundConditionCondition) (d : (killingMatrix L ℂ).det ≠ 0) (s : subringInProof_5 L e) (c : TwoNegPosLieSubalgebraData L e 𝔰) (w : ω ∈ rangeFilter L e 𝔰) : ∃ (m : ℕ) (ζ : ℂ) (h : _) (S : _) (π : _),
     0 < m ∧ IsPrimitiveRoot ζ m ∧ IsSymmSubCondition L e h S π ∧ ∀ b ∈ 𝔰, matrixDep_2 S π (ζ ^ ·) *ᵥ b = ω *ᵥ b := by
   obtain ⟨𝔤, _, _, _, _, j, p, p1, p2, p3Impl⟩ := existsLieRingLieAlgebra s
   have argInProof : ∀ x, e *ᵥ j x = j x := fun x => by rw [← p2, p1]
@@ -252,7 +252,7 @@ theorem haveIIntermediateField (wf : ArithmeticBoundConditionCondition) (ch : Su
   have B1Impl : ∀ b ∈ 𝔰, B *ᵥ b ∈ 𝔰 := hB ▸ pr fun k => (u ^ k)⁻¹
   obtain ⟨α, hα⟩ : ∃ α : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] Module.End ℂ (MatrixMvPolynomialCondition n ℂ), ∀ ν, α ν = toLinAlgEquiv' (ad L ℂ (B *ᵥ ν) * e) :=
     ⟨toLin'.toLinearMap ∘ₗ LinearMap.mulRight ℂ e ∘ₗ PureShimura.L.matrixInProof_14 L ℂ ∘ₗ B.mulVecLin, fun _ => rfl⟩
-  obtain ⟨ν, hNeInProof_2, hLeAddLeftIdentity⟩ := idealMemAdjoin (𝔰.toAddSubmonoid ⊓ .pi .univ fun _ => K.toSubfield.toAddSubmonoid) α fun a p =>
+  obtain ⟨ν, argumentInProof_195, hLeAddLeftIdentity⟩ := idealMemAdjoin (𝔰.toAddSubmonoid ⊓ .pi .univ fun _ => K.toSubfield.toAddSubmonoid) α fun a p =>
     ⟨by rw [hα, minpoly.algEquiv_eq]; exact c.2 _ (B1Impl a p.1), fun b q => by
       have a1 : Commute _ e := s.2.2.1 _ (mvPolynomialSubring _ (B1Impl a p.1))
       have b1Impl : Commute _ e := s.2.2.1 _ (mvPolynomialSubring _ (B1Impl b q.1))
@@ -262,18 +262,18 @@ theorem haveIIntermediateField (wf : ArithmeticBoundConditionCondition) (ch : Su
       exact ((this.mul_right b1Impl).mul_left (a1.symm.mul_right (.refl e))).map _⟩
   simp only [hα, toLinAlgEquiv'_apply, ← mulVec_mulVec] at hLeAddLeftIdentity
   have : ∀ i, (g *ᵥ B *ᵥ ν) i ∈ F := fun i => by
-    rw [g2 _ (B1Impl ν hNeInProof_2.1), mulVec_mulVec, hB, t.mul, en]
-    refine sum_mem fun j a => mul_mem ?_ (iooCarrier ν (hNeInProof_2.2 · trivial) j a i)
+    rw [g2 _ (B1Impl ν argumentInProof_195.1), mulVec_mulVec, hB, t.mul, en]
+    refine sum_mem fun j a => mul_mem ?_ (iooCarrier ν (argumentInProof_195.2 · trivial) j a i)
     rw [Pi.mul_apply, ← powIdentity_1020 u0, Int.emod_def, sub_sub_cancel, _root_.zpow_mul, _root_.zpow_natCast, hu]
     exact zpow_mem (natCast_mem F l) _
   choose a ha using fun i => p1 _ (this i)
   replace ha : v.κ ∘ a = g *ᵥ B *ᵥ ν := funext ha
   refine ⟨l, _, v, τ, a, 𝔰.map g.mulVecLin, fun x => l1 (x.mul_right _), fun x y => p1 x ((le_sup_left.trans le) y), hOneBound_28,
-    ⟨_, B1Impl ν hNeInProof_2.1, ha.symm⟩, fun b b1Impl b2Impl => ?_, g, g1, rfl, fun μ q => funext fun i => ?_⟩
+    ⟨_, B1Impl ν argumentInProof_195.1, ha.symm⟩, fun b b1Impl b2Impl => ?_, g, g1, rfl, fun μ q => funext fun i => ?_⟩
   · obtain ⟨b, rfl⟩ := mulVec_surjective_iff_isUnit.2 ga.1 b
     have inj := mulVec_injective_iff_isUnit.2 ga.1
     replace b1Impl : e *ᵥ b = b := inj (by rw [mulVec_mulVec, ga.2.1, ← mulVec_mulVec, b1Impl])
-    rw [ha, ← mulVecMulVecEq s ga (mvPolynomialSubring _ (B1Impl ν hNeInProof_2.1)) b1Impl, ← mulVec_zero g] at b2Impl
+    rw [ha, ← mulVecMulVecEq s ga (mvPolynomialSubring _ (B1Impl ν argumentInProof_195.1)) b1Impl, ← mulVec_zero g] at b2Impl
     refine ⟨b, (c.1 b).2 ⟨b1Impl, fun x y => ?_⟩, rfl⟩
     have := hLeAddLeftIdentity b (by rw [b1Impl, inj b2Impl]) _ (Submodule.span_mono (fun μ q => by exact ⟨q.1, fun i _ => hOfRealRatCastIdentity μ q i⟩) (sp (pr (u ^ ·) x y)))
     rwa [b1Impl, mulVec_mulVec, hB, t.mul, show _ * _ = (1 : ℤ → ℂ) from funext fun j => inv_mul_cancel₀ (zpow_ne_zero _ u0), t.ackMembership, mvPolynomialSubring x y] at this

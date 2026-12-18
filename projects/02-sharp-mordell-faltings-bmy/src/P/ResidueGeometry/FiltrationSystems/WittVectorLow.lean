@@ -50,7 +50,7 @@ private theorem lamLeMatrix_2 (m d : ℕ) : L2Filtration.IsOpposite (S.wittVecto
         conePairing u (boxSum (Finset.range d) fun l => S.co γ lam (m + 1) (isHomogeneousIdentity ι (basisVec l : VectorModPow p m))) →
       L2Filtration.PairingsCancelOnSteps (S.wittVector_4 γ ι (low p m d)) (S.spanRange_6 γ lam ι m d) u := by
   obtain ⟨cN, cF⟩ := S.spanGtLam (lam := lam) (ι := ι) ok.pf m d
-  have := pointSubmoduleMatrixCondition (B := .cardLeMul (coordIndices (p ^ (m + 1)) ι d)) ⟨cN, subringIff_3.2 (cF.renamingZIdentity (dependsOnSubmoduleSize _))⟩
+  have := pointSubmoduleMatrixCondition (B := .ofFinset (coordIndices (p ^ (m + 1)) ι d)) ⟨cN, subringIff_3.2 (cF.renamingZIdentity (dependsOnSubmoduleSize _))⟩
     (subringIff_3.2 (rangeImageWittVector S ok.pf le_rfl)) (wittVectorEqLam S ok.pf ok.le d)
   simpa only [spanRange_6, oneSmulSubringEq, subringIff_3, topEqSubmoduleSize_2] using this
 
@@ -111,7 +111,7 @@ theorem lamRangeImage (h : ModulesCondition N) :
 private theorem spanRangeEqZero (m d : ℕ) : S.spanRange_6 γ lam ι m d ⊞₂ S.wittVector_4 γ ι (low p m d) = 0 := (S.wittVectorLow_2 ok m d).1.symm
 
 private theorem spanRangeLam_2 (h : N ≤ low p m d) :
-    RadialMetricAction.IdealIndRenameBindData (S.spanRange_6 γ lam ι m d) (S.wittVector_4 γ ι (low p m d)) (S.wittVector_4 γ ι N) :=
+    RadialMetricAction.ConePairingsCancelAt (S.spanRange_6 γ lam ι m d) (S.wittVector_4 γ ι (low p m d)) (S.wittVector_4 γ ι N) :=
   ((S.wittVectorLow_2 ok m d).1.iffStepAddComm.1 (S.wittVectorLow_3 ok h)).symm
 
 private theorem matrixEqBot_7 (h : N ≤ low p m d) : conePairing (S.wittVector_4 γ ι N) (S.spanRange_6 γ lam ι m d) = -(weightInner p γ γ * logbToAddSubgroup N ⊥) := by
@@ -136,9 +136,9 @@ private theorem lamIdentity_40 (hN : N.FG) (hC : AtTopCondition_4 C) :
   have sup : N ⊔ C ⊓ low p m d ≤ low p m d := sup_le hd inf_le_right
   rw [S.lamEqWittVector hN, S.lamEqWittVector (leLowIff hN inf_le_left), S.lamEqWittVector_2 ok signIdentity,
     S.lamEqWittVector_2 ok fun l hl => Submodule.mem_sup_right (signIdentity l hl), sup_inf_assoc_of_le _ hd,
-    ← RadialMetricAction.IdealIndRenameBindData.elimInProof (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok hd) (S.spanRangeLam_2 ok inf_le_right),
+    ← RadialMetricAction.ConePairingsCancelAt.elimInProof (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok hd) (S.spanRangeLam_2 ok inf_le_right),
     S.wittVectorIdentity_15 ok.pf hN (leLowIff (lowInProof d) inf_le_right), inf, boxMidIdentityEq (S.wittVector_4 γ ι (N ⊔ _)),
-    RadialMetricAction.IdealIndRenameBindData.elimInProof (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok (inf_le_left.trans hd)) (S.spanRangeLam_2 ok sup), boxMidIdentityEq]
+    RadialMetricAction.ConePairingsCancelAt.elimInProof (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok (inf_le_left.trans hd)) (S.spanRangeLam_2 ok sup), boxMidIdentityEq]
 
 private theorem lamIdentity_57 {C' : subringInProof_5 p m} (hC : AtTopCondition_4 C) (hC' : AtTopCondition_4 C') :
     S.wittVectorLow γ lam ι C ⊞₂ S.wittVectorLow γ lam ι C' = S.wittVectorLow γ lam ι (C ⊔ C') ⊞₂ S.wittVectorLow γ lam ι (C ⊓ C') := by
@@ -158,7 +158,7 @@ private theorem matrixEqMul_10 (hN : N.FG) (hC : AtTopCondition_4 C) :
     conePairing (S.wittVectorLow γ lam ι N) (S.wittVectorLow γ lam ι C) = -(weightInner p γ γ * logbToAddSubgroup N C) := by
   obtain ⟨d, hd, signIdentity⟩ := cMembership_6 hN hC
   rw [S.lamEqWittVector hN, S.lamEqWittVector_2 ok signIdentity,
-    RadialMetricAction.IdealIndRenameBindData.matrixBound (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok inf_le_right) (S.spanRangeLam_2 ok hd), S.matrixEqBot_7 ok hd,
+    RadialMetricAction.ConePairingsCancelAt.matrixBound (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok inf_le_right) (S.spanRangeLam_2 ok hd), S.matrixEqBot_7 ok hd,
     S.matrixEqMeasurePrime_2 ok.pf hN (leLowIff (lowInProof d) inf_le_right), botIdentity_24 hN C, ← inf_assoc,
     inf_eq_left.2 (inf_le_left.trans hd)]
   ring
@@ -168,12 +168,12 @@ private theorem matrixEqTop {C' : subringInProof_5 p m} (hC : AtTopCondition_4 C
   obtain ⟨d, signIdentity, hMvPolynomialEqLeTrans⟩ := existsEventuallyAtTopAnd hC hC'
   have topInProof := S.spanRangeEqZero (ι := ι) ok m d
   have fg : ∀ A : subringInProof_5 p m, (A ⊓ low p m d).FG := fun _ => leLowIff (lowInProof d) inf_le_right
-  have par : ∀ A : subringInProof_5 p m, RadialMetricAction.IdealIndRenameBindData (S.spanRange_6 γ lam ι m d) (S.wittVector_4 γ ι (low p m d)) (S.wittVector_4 γ ι (A ⊓ low p m d)) :=
+  have par : ∀ A : subringInProof_5 p m, RadialMetricAction.ConePairingsCancelAt (S.spanRange_6 γ lam ι m d) (S.wittVector_4 γ ι (low p m d)) (S.wittVector_4 γ ι (A ⊓ low p m d)) :=
     fun _ => S.spanRangeLam_2 ok inf_le_right
   have self : conePairing (S.spanRange_6 γ lam ι m d) (S.spanRange_6 γ lam ι m d) = weightInner p γ γ * logbToAddSubgroup (low p m d) ⊥ := by
     rw [eq_neg_of_add_eq_zero_left (matrixIdentitySmul topInProof), matrixIdentity, S.matrixEqBot_7 ok le_rfl, neg_neg]
-  rw [S.lamEqWittVector_2 ok signIdentity, S.lamEqWittVector_2 ok hMvPolynomialEqLeTrans, RadialMetricAction.IdealIndRenameBindData.matrixBound topInProof (par C') ((par C).box topInProof (matrixIdentitySmul topInProof)),
-    matrixIdentity, matrixIdentity (_ ⊞₂ _), RadialMetricAction.IdealIndRenameBindData.matrixBound topInProof (par C) (par C'), RadialMetricAction.IdealIndRenameBindData.matrixBound topInProof (par C) (matrixIdentitySmul topInProof),
+  rw [S.lamEqWittVector_2 ok signIdentity, S.lamEqWittVector_2 ok hMvPolynomialEqLeTrans, RadialMetricAction.ConePairingsCancelAt.matrixBound topInProof (par C') ((par C).box topInProof (matrixIdentitySmul topInProof)),
+    matrixIdentity, matrixIdentity (_ ⊞₂ _), RadialMetricAction.ConePairingsCancelAt.matrixBound topInProof (par C) (par C'), RadialMetricAction.ConePairingsCancelAt.matrixBound topInProof (par C) (matrixIdentitySmul topInProof),
     self, matrixIdentity (S.spanRange_6 γ lam ι m d), S.matrixEqBot_7 ok inf_le_right, S.matrixEqBot_7 ok inf_le_right,
     S.matrixEqMeasurePrime_2 ok.pf (fg C') (fg C), topEqLow fun l hl => Submodule.mem_sup_left (signIdentity l hl), lowIdentity_10 signIdentity hMvPolynomialEqLeTrans,
     inf_comm (C' ⊓ _), eq_sub_of_add_eq (botIdentity_10 (fg C) (fg C'))]

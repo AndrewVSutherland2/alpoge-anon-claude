@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem notNotInPrime (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) {g : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hg : 0 < g) (hC : C.IsAdmissibleImpl)
     (hn : IsIntegrallyClosed C.ring) : ¬ C.notInPrime := by

@@ -88,12 +88,12 @@ theorem gDvdRangeCoeff {G u : K[X][X]} (hP : Prime G) (hg : ¬ G ∣ derivative 
     G ∣ rangeCoeff_10 N u (derivative G) (natDegreeLeIffCoeffEqZeroCoeffEq Q) := by
   have hu : G ∣ derivative G * submoduleEqZero_4 G u - ((1 : ℕ) : K[X][X]) * u * submoduleEqZero_4 G (derivative G) := by
     simpa using hD
-  have hEvalEqZero : G ∣ derivative G * submoduleEqZero_4 G (derivative G) -
+  have argumentInProof_411 : G ∣ derivative G * submoduleEqZero_4 G (derivative G) -
       ((1 : ℕ) : K[X][X]) * derivative G * submoduleEqZero_4 G (derivative G) := by simp
   have hy : ∀ i ∈ Finset.range (N + 1), G ∣ derivative G * submoduleEqZero_4 G (u ^ i * derivative G ^ (N - i)) -
       (N : K[X][X]) * (u ^ i * derivative G ^ (N - i)) * submoduleEqZero_4 G (derivative G) := by
     intro i hi
-    have h := gDvdDerivative_2 (gDvdDerivative_3 hu i) (gDvdDerivative_3 hEvalEqZero (N - i))
+    have h := gDvdDerivative_2 (gDvdDerivative_3 hu i) (gDvdDerivative_3 argumentInProof_411 (N - i))
     rwa [Nat.add_sub_cancel' (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))] at h
   have hδ : G ∣ submoduleEqZero_4 G (rangeCoeff_10 N u (derivative G) Q) := by
     obtain ⟨k, hk⟩ := hQ

@@ -87,7 +87,7 @@ theorem framesCondition_3 : FramesCondition_2 := by
   classical
   intro frames logFinrankFinrank hMemSubtype isAlgebraicHaveI k K _ _ _ _ Y Δ p m r τ f t hk ht hΔ
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
-  obtain ⟨rEqZero, hg⟩ := insertDistinct_2 Δ hΔ
+  obtain ⟨argumentInProof_438, hg⟩ := insertDistinct_2 Δ hΔ
   obtain ⟨hτ, hfaImpl, -⟩ := logFinrankFinrank k K Y Δ p m τ f hΔ
   obtain ⟨D, r', u, G₁, hZeroLeLogHeight_10, S, C₁, hD, hu, hZeroLeLogHeight_4, injectiveAlgebraMap_26⟩ := hMemSubtype k K Y Δ p m τ f hΔ
   set E := IntermediateField.adjoin k (Set.range τ ∪ Set.range f)
@@ -99,7 +99,7 @@ theorem framesCondition_3 : FramesCondition_2 := by
   have ht0Impl : ∀ l, arithmeticSchemeSetting l ≠ 0 := fun l => (map_ne_zero _).mpr (ht.1.ne_zero l)
   have hfne : ∀ i, f i ≠ 0 := by
     intro i
-    refine Fin.cases rEqZero (fun l hl => ?_) i
+    refine Fin.cases argumentInProof_438 (fun l hl => ?_) i
     exact hg.ne_zero l (by simp [hl])
   obtain ⟨P, ι, t₀, ext, hFIdentity_2, hLeSupLeftIdentity, ht₀, fIdentity⟩ := algebraMapEqMatrixDependent hk t ht τ f hτ hfaImpl hfne D hD
   have hu0 : ∀ β i, u β i ≠ 0 := fun β i h0 => (hu β).1 (by
@@ -223,7 +223,7 @@ theorem framesCondition_3 : FramesCondition_2 := by
     (fun q => by change ι (q : P.K) ∈ z.A; rw [map_ratCast]; exact hq q) a' b'
   simp only [pullIdentity_15] at hFV
   have hv0Impl : z.val (f 0) * z.val (f 0)⁻¹ = 1 := by
-    rw [← algebraMapInProof_2 z (hfA 0) hZeroLeLogHeight_2, mul_inv_cancel₀ rEqZero, valuationEqOne]
+    rw [← algebraMapInProof_2 z (hfA 0) hZeroLeLogHeight_2, mul_inv_cancel₀ argumentInProof_438, valuationEqOne]
   set H := logHeight fun i => z.val (f i)
   have hgh : ∀ l : Fin p, logHeight₁ (z.val (f l.succ / f 0)) ≤ H := fun l => by
     have hgvImpl : z.val (f l.succ / f 0) = z.val (f l.succ) / z.val (f 0) := by

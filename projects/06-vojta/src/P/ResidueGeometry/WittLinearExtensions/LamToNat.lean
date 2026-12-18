@@ -35,13 +35,13 @@ theorem lamToNat : LamSubfieldCondition_2 := by
   let i : Bool ↪ ℕ := ⟨Bool.toNat, fun a b h => by cases a <;> cases b <;> simp_all⟩
   obtain ⟨N, hN, up, totalDegreeIffEval⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
   have hNX : N = (X.finsuppEqAdd z).map hφ := by
-    refine MatrixZModCondition.ext ?_ ?_
+    refine OppositeFiltrationPair.ext ?_ ?_
     · rw [up]
       change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).up
       rw [SubfieldActSubgroupZModModulesData.algebraMapEqFinrank, isHomogeneousInProof, val _ (.inl (submoduleFgSpanSingleton _ _)), submoduleSubfieldEqAevalIdentity]
       rfl
     · rw [totalDegreeIffEval]
-      change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).totalDegreeIffEval
+      change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).down
       rw [SubfieldActSubgroupZModModulesData.stabEq_2, isHomogeneousInProof, val _ (.inr (filterUpwardsEventuallyNeAtTop _ _))]
       rfl
   rw [← hNX, ← updateEqSubmoduleZMod ι z]

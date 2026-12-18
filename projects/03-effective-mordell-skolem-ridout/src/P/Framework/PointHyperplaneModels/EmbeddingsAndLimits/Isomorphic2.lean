@@ -21,7 +21,7 @@ theorem stepIff_3 {x : ∀ i, (M i).F} {y : M'.F} :
     funext fun b => SubmoduleSystem.Sub.ext fun w => (hA b w).trans SubmoduleSystem.iffInlIffSubmoduleSystem.symm
   exact h a
 
-theorem StepIciData.isomorphicImpl {x : ∀ i, (M i).F} {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x y') : y = y' :=
+theorem StepIciData.unique {x : ∀ i, (M i).F} {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x y') : y = y' :=
   L2Filtration.ext (funext fun a => (stepIff_3.1 h a).trans (stepIff_3.1 h' a).symm)
 
 theorem ofForallLamIdentity {x : ∀ i, (M i).F} {R : ℝ≥0} (h : ∀ i, (x i).LowStepFtopData R) : FilterDistCondition 𝒰 x :=
@@ -55,7 +55,7 @@ theorem StepIciData.tendstoGtLim (hC : ∀ i, (M i).mass ≤ C) {x x' : ∀ i, (
     {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x' y') :
     Tendsto (fun i => conePairing (x i) (x' i)) 𝒰 (𝓝 (conePairing y y')) := by
   obtain ⟨lim, hlim⟩ := (U.subInProof_110 hC).filterEqLim C hC
-  rw [h.isomorphicImpl (stepIff_3.2 (hlim x x (hx.evalEqZero hx)).2.2), h'.isomorphicImpl (stepIff_3.2 (hlim x' x' (hx'.evalEqZero hx')).2.2),
+  rw [h.unique (stepIff_3.2 (hlim x x (hx.evalEqZero hx)).2.2), h'.unique (stepIff_3.2 (hlim x' x' (hx'.evalEqZero hx')).2.2),
     (hlim x x' (hx.evalEqZero hx')).1]
   obtain ⟨B, hB⟩ := hx.filterLeB hC
   obtain ⟨B', hB'⟩ := hx'.filterLeB hC
@@ -108,7 +108,7 @@ theorem StepIciData.mulGeValuation {x : ∀ i, (M i).F} {y : M'.F} (h : StepIciD
   · rw [← h.idealInclusionEqIio hx, ← U.clsEqBot]
     exact congrArg U.idealInclusion (funext fun i => (hx i).2.2)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {k : ℕ} {D : ∀ i, Data (M i) k} {D' : Data M' k} (hg : ∀ i, (D i).g = D'.g) (hR : ∀ i, (D i).R = D'.R)
   (hz : ∀ v a, (U.idealInclusion fun i => ((D i).z v).step a) = (D'.z v).step a)
 
@@ -134,6 +134,6 @@ theorem idealInclusionEqStep [Infinite K] {p : K × K} (hp : p ≠ 0) (a : ℝ) 
     (U.idealInclusion fun i => ((D i).saturatedFiltration.fiber p).step a) = (D'.saturatedFiltration.fiber p).step a := by
   have idx : ∀ i, (D i).sectionCoeffCountAt a = D'.sectionCoeffCountAt a := fun i => by rw [Data.sectionCoeffCountAt, Data.sumR, hR, Data.sectionCoeffCountAt, Data.sumR]
   simp only [Data.stepIdentity_4, idx, Data.isSaturatedIdentity _ _ hp, U.idealInclusionIdentity_4, idealInclusionIdentity_27 hg hR hz]
-end CMFieldPropertiesImpl
+end Auxiliary
 
 end ArithmeticProofFramework.BinaryForms

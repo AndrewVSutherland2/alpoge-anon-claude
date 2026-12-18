@@ -51,7 +51,7 @@ theorem unfoldHmono_2 (h0 : MvPolynomialCondition_3) : IsAlgClosedPrimeCondition
     nlinarith [mul_le_mul_of_nonneg_left (show (1 : ℤ) ≤ 30 * N by linarith) haN]
   have hMulIdentity_52 : (0 : ℤ) ≤ p * a * N := by positivity
   have hMulEqOneLeIffNeZero : (1 : ℤ) ≤ a * (N - 1) := by nlinarith
-  have hValueNeZero_18 : (0 : ℤ) ≤ subringIdentity p N := Nat.cast_nonneg _
+  have argumentInProof_431 : (0 : ℤ) ≤ subringIdentity p N := Nat.cast_nonneg _
   have uniformPointsIffValuationSubring : submoduleInProof_3 a 0 (1 : K[X][X]) := by simpa using hmonImpl 0 0
   have hSubmoduleEqBy_21 : ∀ (k : ℕ) (n : ℤ) (x : K[X][X]), submoduleInProof_3 a n x → submoduleInProof_3 a (k * n) (x ^ k) := by
     intro k n x hx

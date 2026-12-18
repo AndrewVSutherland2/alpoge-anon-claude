@@ -196,17 +196,17 @@ theorem rangeIdentity_14 {ι κ : Type} [Fintype ι] [Fintype κ] {g m D R : ℕ
     simp [map_mul, map_pow]
 
 
-theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   calc b < b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-theorem powLeSize {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powLeSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   refine monotone_nat_of_le_succ (f := fun n => G^[n] b) (fun n => ?_) hij
   rw [Function.iterate_succ_apply']
   exact (bStrictBound hG _).le
 
-theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b X v : ℕ} (hX : X ≤ G^[i] b)
+theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b X v : ℕ} (hX : X ≤ G^[i] b)
     (hvImpl : v ≤ (X + 2) ^ (X + 2)) : v ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hvImpl.trans ((hG.2 X).trans (hG.1 hX))

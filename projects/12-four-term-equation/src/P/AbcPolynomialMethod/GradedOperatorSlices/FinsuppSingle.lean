@@ -84,9 +84,9 @@ theorem finsuppSingleEqSum (β β' : B) (I : Fin (j β + 1) →₀ ℕ) :
     rw [mul_right_comm, ← pow_add, Nat.sub_add_cancel (Nat.le_of_lt_succ i.2), mul_comm]
   · simp
 
-theorem _root_.ArithmeticProofFramework.PrimePowerModules.IsLocalRingIdealCondition.mulMemAddSubmonoid {M : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p)} {β : B} {N : MatrixZModCondition M} {D : ℕ}
-    {f : WittVector p (intermediateFieldAlgebraicClosure p) → mvPolynomialMatrix M} {co : (Fin (j β + 1) →₀ ℕ) → mvPolynomialMatrix M} (h : IsLocalRingIdealCondition N D f co) (a b : ℤ) :
-    (fun ξ => N.degreeOfEqMinpoly p D a * f (ξ β) * N.degreeOfEqMinpoly p D b) ∈ addSubmonoidInProof p j (mvPolynomialMatrix M) (Pi.single β ((b - a) * p ^ j β)) := by
+theorem _root_.ArithmeticProofFramework.PrimePowerModules.IsLocalRingIdealCondition.mulMemAddSubmonoid {M : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p)} {β : B} {N : OppositeFiltrationPair M} {D : ℕ}
+    {f : WittVector p (intermediateFieldAlgebraicClosure p) → systemEndAlgebra M} {co : (Fin (j β + 1) →₀ ℕ) → systemEndAlgebra M} (h : IsLocalRingIdealCondition N D f co) (a b : ℤ) :
+    (fun ξ => N.degreeOfEqMinpoly p D a * f (ξ β) * N.degreeOfEqMinpoly p D b) ∈ addSubmonoidInProof p j (systemEndAlgebra M) (Pi.single β ((b - a) * p ^ j β)) := by
   rcases lt_or_ge b a with hab | hab
   · simp only [h.up _ a b hab]
     exact zero_mem _

@@ -68,7 +68,7 @@ theorem logLeMax_5 (d D : ℕ) (h : ℝ) (hd : 1 ≤ d) (hD : 1 ≤ D) (hh : 0 �
   set a : ℝ := h + 1 with ha
   have ha1Impl : 1 ≤ a := by linarith
   have hLogNonneg : 0 ≤ Real.log (2 * B) := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp : Real.log (2 * B) ≤ 14 * (D : ℝ) ^ 2 := by
+  have argumentInProof_397 : Real.log (2 * B) ≤ 14 * (D : ℝ) ^ 2 := by
     have := Real.log_le_sub_one_of_pos (show 0 < 2 * B by linarith)
     linarith
   set S : ℝ := 8 * d * (h + 9) + d ^ 2 * Real.log (2 * B) with hS
@@ -83,7 +83,7 @@ theorem logLeMax_5 (d D : ℕ) (h : ℝ) (hd : 1 ≤ d) (hD : 1 ≤ D) (hh : 0 �
       linarith
     have e2 : (d : ℝ) ^ 2 * Real.log (2 * B) ≤ 14 * ((d : ℝ) ^ 2 * (D : ℝ) ^ 2 * a) := by
       have : (d : ℝ) ^ 2 * Real.log (2 * B) ≤ (d : ℝ) ^ 2 * (14 * (D : ℝ) ^ 2) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       have : (d : ℝ) ^ 2 * (D : ℝ) ^ 2 ≤ (d : ℝ) ^ 2 * (D : ℝ) ^ 2 * a := le_mul_of_one_le_right (by positivity) ha1Impl
       nlinarith
     linarith

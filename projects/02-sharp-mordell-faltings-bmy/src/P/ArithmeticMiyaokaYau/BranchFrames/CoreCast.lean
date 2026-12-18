@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val NumberField
 open scoped Classical NNReal
@@ -38,4 +38,4 @@ theorem coreCast : CoreCondition_3 := by
   rw [dif_pos ⟨hm, hε⟩]
   exact key
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

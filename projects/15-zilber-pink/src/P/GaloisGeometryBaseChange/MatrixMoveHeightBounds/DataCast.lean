@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ZeroFreeHalfPlane.Field
 namespace CastInjNegInjTheory
 
@@ -107,4 +107,4 @@ theorem algebraMapBound_4 (w : PairMemDomUpperData L) {k : ℕ} (E : w.SupportMo
     _ = _ := by ring
 
 end CastInjNegInjTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

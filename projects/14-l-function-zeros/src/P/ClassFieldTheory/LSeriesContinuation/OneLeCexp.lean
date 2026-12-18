@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 import P.ClassFieldTheory.LSeriesContinuation.IsRealInfinitePlace
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -226,4 +226,4 @@ theorem oneLeCexp (S : FractionalIdeal (𝓞 K)⁰ K) (hS : S ≠ 0)
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

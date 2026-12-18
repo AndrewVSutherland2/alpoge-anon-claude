@@ -12,7 +12,7 @@ open Comp (CompCondition)
 open Fintype (card)
 noncomputable section
 
-lemma DepSubmoduleSubgroupEquivDepData.isomorphicImpl_2 {p : FrameFrameNormData} {k : ℕ} {X X' R : Type} [Fintype X] [Fintype X'] [Fintype R] {f : X → submoduleInProof_3}
+lemma DepSubmoduleSubgroupEquivDepData.comp_equiv {p : FrameFrameNormData} {k : ℕ} {X X' R : Type} [Fintype X] [Fintype X'] [Fintype R] {f : X → submoduleInProof_3}
     {lab : R → Option (ℕ × Bool)} {V : (R → F) → X → submoduleInProof_3} (H : DepSubmoduleSubgroupEquivDepData p k f lab V) (e : X' ≃ X) :
     DepSubmoduleSubgroupEquivDepData p k (fun x => f (e x)) lab fun κ x => V κ (e x) := by
   refine ⟨H.1, fun Q _ hQ L hL hn => ?_⟩
@@ -33,18 +33,18 @@ def name (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) : Exp
 def pairIndicatorIdentity (v : S → submoduleInProof_6 l) (x : submoduleInProof_23 → submoduleInProof_6 l) : ExplicitConstantsFormCarrier S submoduleInProof_23 l → F :=
   Sum.elim (fun a => cond a.1 (v a.2.1 a.2.2) 0) fun a => x a.1 a.2
 
-def DeductionImpl (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) (v : S → submoduleInProof_6 l) (x : submoduleInProof_23 → submoduleInProof_6 l) : Prop :=
+def DeterminedByName (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) (v : S → submoduleInProof_6 l) (x : submoduleInProof_23 → submoduleInProof_6 l) : Prop :=
   ∀ a b : ExplicitConstantsFormCarrier S submoduleInProof_23 l, name nm a = name nm b → pairIndicatorIdentity v x a = pairIndicatorIdentity v x b
 
 lemma deductionGtElim (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) (x : submoduleInProof_23 → submoduleInProof_6 l) (y : submoduleInProof_49 → submoduleInProof_6 l) :
-    DeductionImpl nm (fun s => (nm s).elim 0 (Sum.elim x y)) x := by
+    DeterminedByName nm (fun s => (nm s).elim 0 (Sum.elim x y)) x := by
   have key : ∀ a : ExplicitConstantsFormCarrier S submoduleInProof_23 l, pairIndicatorIdentity (fun s => (nm s).elim 0 (Sum.elim x y)) x a =
       (name nm a).1.elim 0 (Sum.elim x y) (name nm a).2 := by
     rintro (⟨_ | _, s, p⟩ | ⟨o, p⟩) <;> rfl
   intro a b h
   rw [key, key, h]
 
-lemma DeductionImpl.inlMemCone {nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)} {v : S → submoduleInProof_6 l} {x : submoduleInProof_23 → submoduleInProof_6 l} (h : DeductionImpl nm v x) :
+lemma DeterminedByName.inlMemCone {nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)} {v : S → submoduleInProof_6 l} {x : submoduleInProof_23 → submoduleInProof_6 l} (h : DeterminedByName nm v x) :
     ∃ y : submoduleInProof_49 → submoduleInProof_6 l, (∀ t, (∀ s, nm s ≠ some (.inr t)) → y t = 0) ∧ ∀ s, v s = (nm s).elim 0 (Sum.elim x y) := by
   refine ⟨fun t => if ht : ∃ s, nm s = some (.inr t) then v ht.choose else 0,
     fun t ht => dite_eq_right (not_exists.2 ht), fun s => funext fun p => ?_⟩
@@ -87,7 +87,7 @@ def cardLeN (w : matrixSubmodule_2 × (Ls ⊕ submoduleInProof_25 × zMod l) →
 
 def combBoxCondition (leCiSupBddAboveRangeLe : matrixSubmodule_2 → Ls → F) (tg : matrixSubmodule_2 → submoduleInProof_25 → Option (submoduleInProof_23 ⊕ submoduleInProof_49 × Bool)) (x : submoduleInProof_23 → submoduleInProof_6 l)
     (w : matrixSubmodule_2 × (Ls ⊕ submoduleInProof_25 × zMod l) → F) : Prop :=
-  (∀ k : matrixSubmodule_2 × Ls, w (k.1, .inl k.2) = leCiSupBddAboveRangeLe k.1 k.2) ∧ DeductionImpl (submoduleInProof_425 tg) (cardLeN w) x
+  (∀ k : matrixSubmodule_2 × Ls, w (k.1, .inl k.2) = leCiSupBddAboveRangeLe k.1 k.2) ∧ DeterminedByName (submoduleInProof_425 tg) (cardLeN w) x
 
 lemma sumIdentity_167 [Fintype submoduleInProof_49] [Fintype matrixSubmodule_2] [Fintype Ls] [Fintype submoduleInProof_25] {E : (Ls ⊕ submoduleInProof_25 × zMod l → F) → submoduleInProof_3}
     {leCiSupBddAboveRangeLe : matrixSubmodule_2 → Ls → F} {tg : matrixSubmodule_2 → submoduleInProof_25 → Option (submoduleInProof_23 ⊕ submoduleInProof_49 × Bool)} {v : (submoduleInProof_23 → submoduleInProof_6 l) → submoduleInProof_3} (h : MatrixSubmoduleSubmoduleCondition E leCiSupBddAboveRangeLe tg v)

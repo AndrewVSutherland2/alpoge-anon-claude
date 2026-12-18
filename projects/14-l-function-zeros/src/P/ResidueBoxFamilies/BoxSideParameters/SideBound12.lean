@@ -24,9 +24,9 @@ theorem expBound_4 {x A₁ η : ℝ} {k₀ : ℤ} (hx : 1 ≤ x) (hη : 0 < η) 
   have hfl := Int.sub_one_lt_floor (Real.log (x ^ (-A₁)) / η)
   rw [← hk] at hfl
   have hq : Real.log (x ^ (-A₁)) / η * η = Real.log (x ^ (-A₁)) := div_mul_cancel₀ _ hη.ne'
-  have differentiableOnEqExp : Real.log (x ^ (-A₁)) = -A₁ * Real.log x := Real.log_rpow hxpos _
+  have argumentInProof_397 : Real.log (x ^ (-A₁)) = -A₁ * Real.log x := Real.log_rpow hxpos _
   have h1 : (Real.log (x ^ (-A₁)) / η - 1) * η < (k₀ : ℝ) * η := mul_lt_mul_of_pos_right hfl hη
-  rw [sub_mul, hq, differentiableOnEqExp, one_mul] at h1
+  rw [sub_mul, hq, argumentInProof_397, one_mul] at h1
   have h2 : -((k₀ : ℝ) * η) ≤ A₁ * Real.log x + η := by linarith
   have h3 : Real.exp η ≤ 3 := by
     have := Real.exp_one_lt_d9
@@ -69,8 +69,8 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     hx₀ x hx0 η n m L side h0 subringMvPolynomial_2 A r k₀ N₀ κ N' N'' eq' e₁ e₁' eq₂ e₃ carrierInProof_14 hOneNeZero hOrder_17 nEq_2 hw
   have hxpos : 0 < x := by linarith
   have cardInProof_131 : 100 ≤ carrierInProof_14 := hLeTransIdentity_6.trans hSide_9
-  have hArtinLSeriesIdentity_6 : 100 ≤ hOneNeZero := cardInProof_131.trans h12
-  have hAevalDistinctIdentity_3 : 100 ≤ hOrder_17 := hArtinLSeriesIdentity_6.trans h23
+  have argumentInProof_269 : 100 ≤ hOneNeZero := cardInProof_131.trans h12
+  have hAevalDistinctIdentity_3 : 100 ≤ hOrder_17 := argumentInProof_269.trans h23
   have hHxpos_6 : 0 < carrierInProof_14 := by linarith
   have hHxpos_4 : 0 < hOrder_17 := by linarith
   have hA₁ : 20 ≤ A₁ := h0.hLe_31
@@ -81,8 +81,8 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     simp only [kkImpl]
     push_cast
     linarith
-  have e2 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.hArtinLSeriesIdentity_2, hw.hArtinLSeriesIdentity, artinLSeries_22]
-  have e3Impl : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.hArtinLSeriesIdentity_2, aevalDistinct_6]
+  have e2 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.eq_secondScale, hw.eq_firstScale, secondScale]
+  have e3Impl : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.eq_secondScale, aevalDistinct_6]
   have e4 : nEq_2 = hOrder_17 ^ (30 * kkImpl C A₁) := by rw [hw.hAevalDistinctIdentity_2, hw.hAevalDistinctIdentity, aevalDistinct_8]
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
   have hLogEqLogNonneg_9 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
@@ -99,17 +99,17 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     rw [Real.rpow_one] at this
     linarith
   have hPowEqLeCeil_8 : (x ^ A₁) ^ 2 ≤ κ := by
-    rw [hw.hPowIdentity, zilberPinkHeightsIdentity, hy]
+    rw [hw.hPowIdentity, kappa, hy]
     exact Nat.le_ceil _
   have hLogFactorial : (κ : ℝ) ≤ 2 * (x ^ A₁) ^ 2 := by
-    rw [hw.hPowIdentity, zilberPinkHeightsIdentity, hy]
+    rw [hw.hPowIdentity, kappa, hy]
     exact HN'leEqEqTheory.mulBoundInProof_137 (by nlinarith)
   have hPowEqBy_502 : carrierInProof_14 ^ 25 ≤ N₀ := by
-    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.hArtinLSeriesIdentity]
+    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.eq_firstScale]
     exact Nat.le_ceil _
   have hPowEqOneLePow_87 : 1 ≤ carrierInProof_14 ^ 25 := one_le_pow₀ (by linarith)
   have hLeOfDvdIdentity_2 : (N₀ : ℝ) ≤ 2 * carrierInProof_14 ^ 25 := by
-    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.hArtinLSeriesIdentity]
+    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.eq_firstScale]
     exact HN'leEqEqTheory.mulBoundInProof_137 hPowEqOneLePow_87
   have hLeMaxRightIdentity : (1 : ℝ) ≤ κ := by exact_mod_cast hOneStrictBound_3
   have hMulEqCastMul_2 : ((N₀ * κ : ℕ) : ℝ) = N₀ * κ := Nat.cast_mul _ _
@@ -178,7 +178,7 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     exact Nat.le_ceil _
   have h10Impl : hOneNeZero ^ C ≤ hOrder_17 := by
     rw [e3Impl]
-    exact HN'leEqEqTheory.powBoundInProof_1123 (by linarith only [hArtinLSeriesIdentity_6]) (by linarith only [hK, hA₁])
+    exact HN'leEqEqTheory.powBoundInProof_1123 (by linarith only [argumentInProof_269]) (by linarith only [hK, hA₁])
   exact ⟨hPowEqBy_657, hSideEqBy_9, hValueNonneg_34.trans (hSide_9.trans h12), h4, hSideEqBy_9.trans h12, h6Impl, hexpImpl, hPowEqBy_749,
     (hscImpl eq' heq).trans (h12.trans h23), h10Impl, hexpImpl.trans ltTransPolynomialIdentityLt,
     (hscImpl eq₂ hLogEqMulNonneg_10).trans (h12.trans (h23.trans ltTransPolynomialIdentityLt)), h13, depCondition_6⟩

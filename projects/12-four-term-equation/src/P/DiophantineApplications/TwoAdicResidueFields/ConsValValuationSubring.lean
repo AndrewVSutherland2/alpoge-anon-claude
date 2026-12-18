@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.TacticVr
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (E : Derivation K F F) (u θ η : Fin 4 → F) (δ : F → F)
 def subringIdentityColIdentity (i j : Fin 4) : F := subringIdentity E (u i) - subringIdentity E (u j)
@@ -94,20 +94,20 @@ theorem colIdentityIdentity_5 (m : Fin 4) : inrEqPow (FourTermFunctionFields.alg
   refine castAddEqV ?_ ?_ ?_ ?_ <;> simp only [FourTermFunctionFields.algebraMapMemV, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, inrEqPow, germFilter] <;> field_simp
 end Dt
 
-theorem totalDegreeEqElim (h : IsHomogeneousSubalgebraCondition 2 w δ) : δ 0 = 0 := by simpa using h.add 0 0
-theorem addEqG (h : IsHomogeneousSubalgebraCondition 2 w δ) {x y z : F} (a : w x ≤ w z) (b : w y ≤ w z) :
+theorem totalDegreeEqElim (h : IsApproximateDerivation 2 w δ) : δ 0 = 0 := by simpa using h.add 0 0
+theorem addEqG (h : IsApproximateDerivation 2 w δ) {x y z : F} (a : w x ≤ w z) (b : w y ≤ w z) :
     ∃ r ∈ w.valuationSubring, δ (x + y) = δ x + δ y + 2 * z * r := by
   obtain ⟨r, hr, e⟩ := polynomialDvdP (x := δ (x + y) - δ x - δ y) (y := 2 * z) ((h.add x y).trans (by
     rw [map_mul, Nat.cast_ofNat]; exact mul_le_mul' le_rfl (max_le a b)))
   exact ⟨r, hr, by linear_combination e⟩
-theorem totalDegreeLeMax (h : IsHomogeneousSubalgebraCondition 2 w δ) {x y z : F} (a : w x ≤ w z) (b : w y ≤ w z) :
+theorem totalDegreeLeMax (h : IsApproximateDerivation 2 w δ) {x y z : F} (a : w x ≤ w z) (b : w y ≤ w z) :
     ∃ r ∈ w.valuationSubring, δ (x - y) = δ x - δ y + 2 * z * r := by
   obtain ⟨r, hr, e⟩ := addEqG h (w.map_sub_le a b) b
   rw [sub_add_cancel] at e
   exact ⟨-r, neg_mem hr, by linear_combination -e⟩
-theorem totalDegreeLeP (h : IsHomogeneousSubalgebraCondition 2 w δ) {y z : F} (b : w y ≤ w z) : ∃ r ∈ w.valuationSubring, δ (-y) = -δ y + 2 * z * r := by
+theorem totalDegreeLeP (h : IsApproximateDerivation 2 w δ) {y z : F} (b : w y ≤ w z) : ∃ r ∈ w.valuationSubring, δ (-y) = -δ y + 2 * z * r := by
   simpa [totalDegreeEqElim h] using totalDegreeLeMax h (x := 0) (by simp) b
-theorem totalDegreeEqAeval_4 (h : IsHomogeneousSubalgebraCondition 2 w δ) (x y : F) : ∃ r ∈ w.valuationSubring, δ (x * y) = x * δ y + y * δ x + 2 * (x * y) * r := by
+theorem totalDegreeEqAeval_4 (h : IsApproximateDerivation 2 w δ) (x y : F) : ∃ r ∈ w.valuationSubring, δ (x * y) = x * δ y + y * δ x + 2 * (x * y) * r := by
   obtain ⟨r, hr, e⟩ := polynomialDvdP (x := δ (x * y) - x * δ y - y * δ x) (y := 2 * (x * y)) ((h.mul x y).trans_eq (by
     rw [map_mul, map_mul, Nat.cast_ofNat]))
   exact ⟨r, hr, by linear_combination e⟩
@@ -232,7 +232,7 @@ theorem shift {δ' : F → F} {φ : F} (hc : ∀ g, w (δ' g - δ g - φ * E g) 
     exact mul_le_mul' le_rfl (w.map_sub_le (le_max_of_le_left (show _ ∈ w.valuationSubring by vr))
       (le_max_of_le_right (xLeY (by assumption) rfl)))
 end Pt
-theorem Pt.submoduleBound_3 [CharZero F] (h : Pt E u θ η w 1) (hz : w (1 ^ 7 * ZcImpl E u θ) ≤ w 8) (ap : IsHomogeneousSubalgebraCondition 2 w δ) (m : Fin 4) :
+theorem Pt.submoduleBound_3 [CharZero F] (h : Pt E u θ η w 1) (hz : w (1 ^ 7 * ZcImpl E u θ) ≤ w 8) (ap : IsApproximateDerivation 2 w δ) (m : Fin 4) :
     w (submoduleInProof_19 E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) δ - submoduleInProof_19 E u θ η δ) ≤ w 4 := by
   have subringInProof_22 : w (adjugateEqDet E u) ≤ w 2 := by simpa using h.subringInProof_22
   have := h.valuationSubringMembership

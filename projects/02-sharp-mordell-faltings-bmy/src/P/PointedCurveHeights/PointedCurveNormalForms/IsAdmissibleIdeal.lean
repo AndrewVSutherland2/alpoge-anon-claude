@@ -8,7 +8,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 open MetricBallTheory.IsAlgClosedIsAdmissibleCondition.IsDedekindDomainIffIsDiscreteTheory MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ModEqIffDvdOrderOneTheory MetricBallTheory.IsAlgClosedIsAdmissibleCondition.SingleZeroMulEqSmulLiftTmulTheory
 open MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ApplyMkRestrictScalarsEquivSymmMkTheory
@@ -45,4 +45,4 @@ theorem isAdmissibleIdeal : ArithmeticGenusCondition_32 := by
       rw [nsmul_eq_mul]; push_cast; ring
     rw [hpowImpl, hxo, h3, Int.toNat_natCast]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

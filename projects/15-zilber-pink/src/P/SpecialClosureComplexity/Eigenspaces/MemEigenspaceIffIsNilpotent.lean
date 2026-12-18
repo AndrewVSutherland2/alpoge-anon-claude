@@ -88,7 +88,7 @@ variable (L) in
 def evalFinrankIdentity : MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K := LinearMap.mk₂ K (fun x y => ad L K x *ᵥ y) (fun x y z => by rw [addIdentity_2, add_mulVec])
   (fun c x y => by rw [matrixMapSmulEq, smul_mulVec]) (fun _ _ _ => mulVec_add _ _ _) fun _ _ _ => mulVec_smul _ _ _
 variable (L) in
-def subalgebraInProof_15 : MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K →ₗ[K] K := LinearMap.mk₂ K (fun x y => x ⬝ᵥ isKillingDistinct L K *ᵥ y) (fun _ _ _ => add_dotProduct _ _ _)
+def subalgebraInProof_15 : MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K →ₗ[K] K := LinearMap.mk₂ K (fun x y => x ⬝ᵥ killingMatrix L K *ᵥ y) (fun _ _ _ => add_dotProduct _ _ _)
   (fun _ _ _ => smul_dotProduct _ _ _) (fun _ _ _ => by rw [mulVec_add, dotProduct_add]) fun _ _ _ => by rw [mulVec_smul, dotProduct_smul]
 theorem mulIdentityNegZeroEq (x y : MatrixMvPolynomialCondition n K) : subalgebraInProof_15 L x y = subalgebraInProof_15 L y x := traceIdentityTraceMulCommEq x y
 theorem mulIdentity_83 (x u v : MatrixMvPolynomialCondition n K) : subalgebraInProof_15 L (ad L K x *ᵥ u) v = -subalgebraInProof_15 L u (ad L K x *ᵥ v) := vecMulTransposeDotProductMulVecEq x u v
@@ -195,7 +195,7 @@ theorem engelBound (s : Lie.Sub L V) (k : ∀ x ∈ V, IsNilpotent (ad L K x)) (
   exact (traceIdentity _ _).trans (traceEqZero_5 (fun k => (submoduleInProof_235 L V)^[k] ⊤) rfl (f ⊤) fun k v c => by
     rw [← mulVec_mulVec]; exact submoduleMembership_64 e (fun _ _ => Submodule.mem_top) _ _ (submoduleMembership_14 k x m v c))
 
-variable {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+variable {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 include hJImpl
 theorem xEqZero_9 (e : ∀ y, subalgebraInProof_15 L x y = 0) : x = 0 := eq_zero_of_mulVec_eq_zero (detNeZero hJImpl) (funext fun i => by
   have := (mulIdentityNegZeroEq (Pi.single i 1) x).trans (e _)

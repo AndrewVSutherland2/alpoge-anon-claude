@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -76,8 +76,8 @@ theorem PairMemDomUpperData.FamilyCondition.elimGt_5 {w : PairMemDomUpperData L}
     (h : w.FamilyCondition ω S n a V B e) {σ' : Type} [Fintype σ'] [DecidableEq σ'] (V' : σ' → MixedSampleSpace → 𝓞 L) :
     w.FamilyCondition ω S n (fun P => Sum.elim (a P) 0) (Sum.elim V V') B e := by
   unfold PairMemDomUpperData.FamilyCondition PairMemDomUpperData.PrimesIsRatCondition at h ⊢
-  obtain ⟨y, f, hy, rEqZero, hfsImpl, hf⟩ := h
-  refine ⟨y, f, hy, rEqZero, hfsImpl, fun P hP E hE => ?_⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfsImpl, hf⟩ := h
+  refine ⟨y, f, hy, argumentInProof_438, hfsImpl, fun P hP E hE => ?_⟩
   have h7 : 7 ≤ (P : ℕ) := ω.naturalInProof P hP
   have hsa : ∀ x, MeasurableCondition n (Sum.elim (a P) (0 : σ' → ℕ → ℝ → ℝ≥0) x) := by
     rintro (α | β)
@@ -94,8 +94,8 @@ theorem PairMemDomUpperData.FamilyCondition.unfoldAddNonneg {w : PairMemDomUpper
     (hab : ∀ P ∈ ω.S, ∑ α, Cone.finrankZMod (P : ℕ) n (a P α) (b P α) ≤ r ^ 2) {V : σ → MixedSampleSpace → 𝓞 L} {B e : ℝ}
     (h : w.FamilyCondition ω S n a V B e) : w.FamilyCondition ω S n b V B (e + r) := by
   unfold PairMemDomUpperData.FamilyCondition PairMemDomUpperData.PrimesIsRatCondition at h ⊢
-  obtain ⟨y, f, hy, rEqZero, hfsImpl, hf⟩ := h
-  refine ⟨y, fun P => f P + r, hy, fun P => add_nonneg (rEqZero P) hr, ?_, fun P hP E hE => ?_⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfsImpl, hf⟩ := h
+  refine ⟨y, fun P => f P + r, hy, fun P => add_nonneg (argumentInProof_438 P) hr, ?_, fun P hP E hE => ?_⟩
   · simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, ω.expLeAdd, one_mul]
     linarith
   · have h7 : 7 ≤ (P : ℕ) := ω.naturalInProof P hP
@@ -113,8 +113,8 @@ theorem PairMemDomUpperData.FamilyCondition.totalDegreeInProof {w : PairMemDomUp
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} (hst : MeasurableConditionCardCondition ω S j a) {V : σ → MixedSampleSpace → 𝓞 L} {B e : ℝ}
     (h : w.FamilyCondition ω S j a V B e) : w.FamilyCondition ω S n a V B e := by
   unfold PairMemDomUpperData.FamilyCondition PairMemDomUpperData.PrimesIsRatCondition at h ⊢
-  obtain ⟨y, f, hy, rEqZero, hfsImpl, hf⟩ := h
-  refine ⟨y, f, hy, rEqZero, hfsImpl, fun P hP E hE => ?_⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfsImpl, hf⟩ := h
+  refine ⟨y, f, hy, argumentInProof_438, hfsImpl, fun P hP E hE => ?_⟩
   rw [w.derivationInProof.polynomialIdentityIdentity_11 P hjn (hst.1 P hP).1 hE.1]
   exact hf P hP _ (hE.polynomialIdentity hjn)
 
@@ -122,13 +122,13 @@ theorem PairMemDomUpperData.FamilyCondition.finitePlaceLeInfinitePlace {w : Pair
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {V : σ → MixedSampleSpace → 𝓞 L} (ht : w.lamInProof ω S n a V) (hst : MeasurableConditionCardCondition ω S j a)
     {B e : ℝ} (h : w.FamilyCondition ω S n a V B e) : w.FamilyCondition ω S j a V B (e + 1 / S) := by
   unfold PairMemDomUpperData.FamilyCondition PairMemDomUpperData.PrimesIsRatCondition at h ⊢
-  obtain ⟨y, f, hy, rEqZero, hfsImpl, hf⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfsImpl, hf⟩ := h
   have hS : (100 : ℝ) ≤ S := hreg.1.1
   have hS0 : 0 < S := by linarith
   have isIntegralInProof_185 : S⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
   have hInvNonnegIdentity : 0 ≤ S⁻¹ := inv_nonneg.mpr hS0.le
   have depInProof_133 : S⁻¹ ≤ 100⁻¹ := inv_anti₀ (by norm_num) hS
-  refine ⟨y, fun P => f P + 1 / S, hy, fun P => add_nonneg (rEqZero P) (by positivity), ?_, fun P hP E hE => ?_⟩
+  refine ⟨y, fun P => f P + 1 / S, hy, fun P => add_nonneg (argumentInProof_438 P) (by positivity), ?_, fun P hP E hE => ?_⟩
   · simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, ω.expLeAdd, one_mul]
     linarith
   · obtain ⟨-, hcard, htP⟩ := ht
@@ -160,4 +160,4 @@ theorem PairMemDomUpperData.FamilyCondition.finitePlaceLeInfinitePlace {w : Pair
           dist_triangle _ _ _
       _ ≤ f P + 1 / S := by linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

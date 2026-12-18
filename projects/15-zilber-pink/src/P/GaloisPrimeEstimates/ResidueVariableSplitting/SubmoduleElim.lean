@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped BigOperators NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IndepHsplitTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IndepHsplitTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def submoduleElim {κ : Type} {Γ Θ : κ → Type} (E : ∀ α, MixedSampleSpace → Γ α) (V : ∀ α, MixedSampleSpace → Θ α) :
@@ -57,4 +57,4 @@ theorem submoduleElim_2 {Γ₁ : Type} {W₁ : MixedSampleSpace → Γ₁} {κ :
     rw [logHeightLeFinrank, hzInProof.2.2 (fun α => c (.inr α)) (fun α => c (.inl α)), Fintype.prod_sum_type, hVpImpl, hMaxEqBy, mul_comm]
     rfl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IndepHsplitTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IndepHsplitTheory

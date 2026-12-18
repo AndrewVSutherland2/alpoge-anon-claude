@@ -24,7 +24,7 @@ theorem small {ι : Type*} [Finite ι] (c : ι → k) (h : ∀ i, c i ≠ 0) : �
 theorem nonZeroDivisorsMembership [IsAlgClosed k] {L : Type*} [CommRing L] [IsDomain L] [Algebra k L] (B : Subring L)
     (hV : ∀ c ∈ V, algebraMap k L c ∈ B) (den : ∀ y : L, ∃ c : k, c ≠ 0 ∧ c • y ∈ B)
     (isTranscendenceBasisEqTrdeg : ∀ W : Submodule k L, W.FG → ∀ l : L →ₗ[k] k, ∃ c, ∀ y ∈ W, y ∈ B → V.valuation (l y) ≤ V.valuation c)
-    (W : Submodule k L) (hW : W.FG) {π : k} (hAlgebraMapNeZero_2 : π ≠ 0) : ∃ ε : k, ε ≠ 0 ∧ ∀ a ∈ W, ∀ b ∈ W, a ∈ B → b ∈ B → ∀ η : k,
+    (W : Submodule k L) (hW : W.FG) {π : k} (argumentInProof_406 : π ≠ 0) : ∃ ε : k, ε ≠ 0 ∧ ∀ a ∈ W, ∀ b ∈ W, a ∈ B → b ∈ B → ∀ η : k,
       V.valuation η < V.valuation ε → (∃ c ∈ B, a * b = η • c) → π⁻¹ • a ∈ B ∨ π⁻¹ • b ∈ B := by
   classical
   haveI := Module.Finite.iff_fg.mpr hW
@@ -107,11 +107,11 @@ theorem nonZeroDivisorsMembership [IsAlgClosed k] {L : Type*} [CommRing L] [IsDo
     rw [smul_smul]
     convert this using 2
     field_simp [d0 i]
-  obtain ⟨ε, ε0, hε⟩ := small V (fun x : ι × ι => c x * (π * d x.1 * (π * d x.2)) ^ N x) fun x => by simp [c0, d0, hAlgebraMapNeZero_2]
-  refine ⟨ε, ε0, fun a artinLSeriesCutOutInWeight_3 b rootsInProof_2 botGt addBound_13 η lt h => by_contra fun n => ?_⟩
-  obtain ⟨i, hi⟩ := factorialBound a artinLSeriesCutOutInWeight_3 fun e => n (.inl e)
+  obtain ⟨ε, ε0, hε⟩ := small V (fun x : ι × ι => c x * (π * d x.1 * (π * d x.2)) ^ N x) fun x => by simp [c0, d0, argumentInProof_406]
+  refine ⟨ε, ε0, fun a argumentInProof_172 b rootsInProof_2 botGt addBound_13 η lt h => by_contra fun n => ?_⟩
+  obtain ⟨i, hi⟩ := factorialBound a argumentInProof_172 fun e => n (.inl e)
   obtain ⟨j, hj⟩ := factorialBound b rootsInProof_2 fun e => n (.inr e)
-  refine lt.not_ge ((hε (i, j)).trans (le_trans ?_ (hc (i, j) ⟨(a, b), ⟨artinLSeriesCutOutInWeight_3, botGt⟩, rootsInProof_2, addBound_13⟩ η h)))
+  refine lt.not_ge ((hε (i, j)).trans (le_trans ?_ (hc (i, j) ⟨(a, b), ⟨argumentInProof_172, botGt⟩, rootsInProof_2, addBound_13⟩ η h)))
   rw [map_mul, map_mul _ (c _), map_pow, map_pow, map_pow, map_mul, map_mul (aeval _), aeval_X, aeval_X, map_mul _ (pt _ _)]
   exact mul_le_mul' le_rfl (pow_le_pow_left' (mul_le_mul' hi hj) _)
 

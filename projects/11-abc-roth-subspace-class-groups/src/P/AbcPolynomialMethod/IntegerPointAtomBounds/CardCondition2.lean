@@ -341,7 +341,7 @@ private theorem cardLePow (hL : ExpVectorCondition ι κ φ n s k) (hφ : Fintyp
     exact Finset.sum_congr rfl fun i _ => by simp [i.isLt]
   have e2 := submodulePointsEqRange (κ := κ) (n := n) x s
   have h3 := submodulePointsLeCard (κ := κ) (n := n) hφ x s
-  have hB := hL.uniformMordellCountSharpEqRoot
+  have hB := hL.total_size_le
   omega
 
 section valuationLtOne

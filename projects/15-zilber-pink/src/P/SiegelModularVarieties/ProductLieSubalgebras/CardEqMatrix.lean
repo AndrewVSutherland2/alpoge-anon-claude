@@ -89,12 +89,12 @@ theorem cardEqMatrix (T : Matrix κ κ ℤ) (R : ℝ) (hR : 1 ≤ R)
     ∃ (D k : ℕ) (U : Matrix κ κ ℤ), 0 < D ∧ (D : ℝ) ≤ (2 * R) ^ Fintype.card κ ∧ T * U = U * T ∧
       T ^ k * ((D : ℤ) • (1 : Matrix κ κ ℤ) - T * U) = 0 := by
   set χ := T.charpoly with hχ
-  have hValueEqZero_20 : χ ≠ 0 := T.charpoly_monic.ne_zero
+  have argumentInProof_422 : χ ≠ 0 := T.charpoly_monic.ne_zero
   set k := χ.natTrailingDegree with hk
   obtain ⟨q, hq⟩ : X ^ k ∣ χ :=
     Polynomial.X_pow_dvd_iff.2 fun d hd => Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hd
   have hq0Impl : q.coeff 0 = χ.coeff k := by rw [hq, ← Polynomial.coeff_X_pow_mul q k 0, zero_add]
-  have ha : χ.coeff k ≠ 0 := Polynomial.trailingCoeff_nonzero_iff_nonzero.2 hValueEqZero_20
+  have ha : χ.coeff k ≠ 0 := Polynomial.trailingCoeff_nonzero_iff_nonzero.2 argumentInProof_422
   set a := χ.coeff k with hAEqAdd_2
   refine ⟨a.natAbs, k, aeval T (-(C a.sign * q.divX)), Int.natAbs_pos.2 ha, ?_, ?_, ?_⟩
   · have hb := Polynomial.coeff_bdd_of_roots_le (B := R) (d := Fintype.card κ) (Int.castRingHom ℂ)

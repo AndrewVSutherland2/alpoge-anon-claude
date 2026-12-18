@@ -9,9 +9,9 @@ namespace PureShimuraBounds.MatrixNatCastNatAbsTheory.AndMaxSizeTheory
 open PureShimura Matrix PureShimuraBounds.K PureShimuraBounds.ValInvImpTheory IntermediateField
 open Z.AndMaxSizeTheory (mvPolynomialEqAeval existsIsUnitFactorial_2 valuationEqOne_3 degreeOfEqMinpoly inrLeCard)
 open Module (finrank)
-theorem addIdentityForAllData : ContainsSpecialLinearCardCondition_45 := fun κ κ' _ _ R G p q k η B n n' g h c s => addIdentity_4 (j := 1) (k := 2) ▸ ForAllDataInProof.affineHeightImpl κ κ' _ p q k η (factorialBound B) (powIdentity_2 n) (powIdentity_2 n') s
+theorem addIdentityForAllData : ContainsSpecialLinearCardCondition_45 := fun κ κ' _ _ R G p q k η B n n' g h c s => addIdentity_4 (j := 1) (k := 2) ▸ ForAllDataInProof.size_bound_of_algebraic_over κ κ' _ p q k η (factorialBound B) (powIdentity_2 n) (powIdentity_2 n') s
   ((ForAllDataInProof.intermediateFieldInProof_10 (κ → ℂ) (κ' → ℂ) R B (by simpa [contDiffAtEqFderiv, LstSubgroupCondition.ι] using n) (by simpa [contDiffAtEqFderiv, LstSubgroupCondition.ι] using n') _ g () p q h).2 c).1
-theorem finrankStrictBound {R r r' : ℕ} (B : ContainsSpecialLinearImpl R) (h : r ≤ R) (h' : r' ≤ R) {G : (Fin r → ℂ) × (Fin r' → ℂ) → Prop} (g : ElimCardValuationSubringCondition R G) (j) :
+theorem finrankStrictBound {R r r' : ℕ} (B : IsLarge R) (h : r ≤ R) (h' : r' ≤ R) {G : (Fin r → ℂ) × (Fin r' → ℂ) → Prop} (g : ElimCardValuationSubringCondition R G) (j) :
     ElimCardValuationSubringCondition (A 1 R) fun u => G u ∧ u.2 j = 1 := by
   have : mulIdentity (cardGt B) r 0 := ⟨h⟩
   have : mulIdentity (cardGt B) r' 0 := ⟨h'⟩

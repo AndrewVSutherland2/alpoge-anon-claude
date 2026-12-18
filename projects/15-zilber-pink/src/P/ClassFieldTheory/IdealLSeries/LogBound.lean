@@ -3,11 +3,11 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 variable {K : Type*} [Field K] [NumberField K]
 
@@ -57,6 +57,6 @@ theorem logBound_32 (p : ‚Ñï) (hp : p.Prime) (S : Finset (HeightOneSpectrum (ùì
   apply Real.log_le_log (Finset.prod_pos hpos)
   exact_mod_cast hle
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
-end DeductionImpl
+end ClassFieldTheory

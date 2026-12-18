@@ -19,16 +19,16 @@ private theorem algOfSize_4 {τ K : Type} [CommRing K] {y : τ → K} {x : K} {a
   obtain ⟨P, hP, hb, hx⟩ := h
   exact ⟨P, hP, (boundedDegree_2 (Option τ) (Option τ) a b P P).1 hab hb, hx⟩
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   le_trans (by omega) ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : ∀ n, b ≤ G^[n] b
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : ∀ n, b ≤ G^[n] b
   | 0 => le_rfl
   | n + 1 => by
     rw [Function.iterate_succ_apply']
     exact (bLePow_3 hG b n).trans (mulLePow_3 hG _)
 
-private theorem powBoundInProof_173 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_173 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
@@ -44,7 +44,7 @@ private theorem aevalMemS_2 {K ι : Type} [CommRing K] (S : Subring K) (v : ι �
 theorem ringHomKer_7 {R K Λ ι κ : Type} [CommRing R] [Field K] [CharZero K] [Algebra R K] [Fintype Λ] [Fintype ι] [Fintype κ]
     (hinj : Function.Injective (algebraMap R K)) (w : Λ → R)
     (hw : Function.Surjective (aeval w : MvPolynomial Λ ℤ →ₐ[ℤ] R)) (y : ι → K) (hy : ∀ a, y a ≠ 0)
-    {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
+    {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
     (heightLeFinrank : AlgebraicIndependentFamCondition s (Sum.elim (fun l => algebraMap R K (w l)) y)) (hκ : Fintype.card κ ≤ s)
     (H : κ → MvPolynomial Λ ℤ) (hH : ∀ i, Bounded s (H i)) (hH0 : ∀ i, aeval w (H i) ≠ 0)
     {N : ℕ} (inlInr : 0 < N) (hN : (G^[10] s)! ∣ N) (D : κ → R) (hD : ∀ i, D i = (N : R) * aeval w (H i))

@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.ThetaMapImages.StatementEqProofType
+import P.SiegelThetaBounds.ThetaMapImages.ExistsEqActOfSameImage
 import P.SiegelThetaBounds.ThetaNullValues.OddIsLeft
 import P.SiegelModularVarieties.ThetaValueFields.IsIntegralDistinct
 
@@ -24,8 +24,8 @@ theorem analyticAtGtSym_6 (v : submoduleInProof_9 G) (i j) : AnalyticAt ℂ (fun
 theorem continuousGtSym {G' : ℕ} (f : Fin G' → Fin G) : Continuous fun v : submoduleInProof_9 G => isTranscendenceBasisEqTrdeg ((sym v).submatrix f f) :=
   continuous_pi fun _ => continuous_iff_continuousAt.2 fun v => (analyticAtGtSym_6 v _ _).continuousAt
 
-theorem mulMembershipEqToR (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T} (h : T ∈ detEqUniv g r) :
-    (den γ.1 T).det ≠ 0 ∧ arithmeticActionImpl γ.1 T ∈ detEqUniv g r ∧ (∃ γ₀ : submoduleAddSubmonoid g, rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) ∧
+theorem mulMembershipEqToR (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T} (h : T ∈ upperLeftSiegelDomain g r) :
+    (den γ.1 T).det ≠ 0 ∧ arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r ∧ (∃ γ₀ : submoduleAddSubmonoid g, rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) ∧
       ∀ i j, (ssImpl (arithmeticActionImpl γ.1 T) i j).im = (ssImpl T i j).im := by
   obtain ⟨a1, -, a2, -⟩ := prodEqMul g r
   obtain ⟨b1Impl, b2Impl, b3Impl, -⟩ := maxLeMaxRightMap g r
@@ -41,8 +41,8 @@ theorem mulMembershipEqToR (l2Impl : TendstoFilterCondition) (prodEqMul : CharZe
   exact ⟨by rw [b3Impl γ hγ, ← e]; exact (((l2Impl g).2.1 γ₀).2 _ h.2).1, c1, ⟨γ₀, c2⟩, fun i j => by simp [c3Impl, matrixInProof_12]⟩
 
 theorem aevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) {𝒯} (b : OffMonoBaseVarTData g r M 𝒯) :
-    submonoidInProof_5 (subgroupInProof_5 g r M) {v | sym v ∈ detEqUniv g r} fun v => OptimalSubvarieties.co M (sym v) := by
-  have analyticAtGtPolynomial : AnalyticOnNhd ℂ (fun v => OptimalSubvarieties.co M (sym v)) {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} := fun v hvImpl =>
+    submonoidInProof_5 (subgroupInProof_5 g r M) {v | sym v ∈ upperLeftSiegelDomain g r} fun v => OptimalSubvarieties.co M (sym v) := by
+  have analyticAtGtPolynomial : AnalyticOnNhd ℂ (fun v => OptimalSubvarieties.co M (sym v)) {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} := fun v hvImpl =>
     analyticAt_pi_iff.2 fun k => (((b1Impl g r).1 _ hvImpl).2.2.1 _).comp_of_eq ((submoduleInProof_100 _).analyticAt v) rfl
   have cs := fun v => ((j2Impl (g + r)).2.1 v).1
   have subIsSymm := fun v => ((j2Impl (g + r)).2.1 v).2
@@ -51,7 +51,7 @@ theorem aevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlow
     fun v hvImpl w s e => (cs w).symm.trans (congrArg isTranscendenceBasisEqTrdeg (b.imm _ hvImpl _ s (subIsSymm w) fun k => ?_)), ?_⟩
   · convert (hValuationSubringGtPowerSeries g).1.preimage (continuousGtSym (Fin.castAdd r)) using 1
     ext v
-    simp only [Set.mem_preimage, submoduleInProof_11, detEqUniv, Set.mem_ofPred_eq, subIsSymm, true_and, symIdentity_2 ((subIsSymm v).submatrix _)]
+    simp only [Set.mem_preimage, submoduleInProof_11, upperLeftSiegelDomain, Set.mem_ofPred_eq, subIsSymm, true_and, symIdentity_2 ((subIsSymm v).submatrix _)]
   · obtain ⟨p, q⟩ := (b.mem γ).1 hγ
     obtain ⟨a1, a2, -⟩ := mulMembershipEqToR l2Impl prodEqMul maxLeMaxRightMap p hvImpl
     simp only [Set.mem_ofPred_eq, submoduleInProof_13, symIdentity_2 a2.1]
@@ -103,7 +103,7 @@ theorem coreConditionCoeffMembership_3 {N : ℕ} {A B : matrixSymplecticGroup (g
 
 theorem symDistinct (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hCardBound_3 : LieCondition) {Γ : Subgroup (submoduleAddSubmonoid (g + r))}
     (h : ∀ γ ∈ Γ, baseVarInProof γ) : ∃ φ : (Bool → Γ) →* submoduleAddSubmonoid (subgroupEquiv g r), Function.Injective φ ∧
-      (∀ γ, (φ γ).1 = rootMultiplicityEqD (γ false).1.1 (γ true).1.1) ∧ ∀ γ (v : Bool → submoduleInProof_9 (g + r)), (∀ j, sym (v j) ∈ detEqUniv g r) →
+      (∀ γ, (φ γ).1 = rootMultiplicityEqD (γ false).1.1 (γ true).1.1) ∧ ∀ γ (v : Bool → submoduleInProof_9 (g + r)), (∀ j, sym (v j) ∈ upperLeftSiegelDomain g r) →
         (den (φ γ).1 (sym (matrixInProof_73 v))).det ≠ 0 ∧ submoduleInProof_13 (φ γ) (matrixInProof_73 v) = matrixInProof_73 fun j => submoduleInProof_13 (γ j) (v j) := by
   choose δ d1 d2 d3 using fun γ : Bool → Γ => (hCardBound_3 g r g r).2.1 _ _ (h _ (γ false).2) (h _ (γ true).2)
   refine ⟨MonoidHom.mk' δ fun a b => Subtype.ext ?_, fun a b e => ?_, d2, fun γ v hvImpl => ⟨?_, ?_⟩⟩
@@ -119,7 +119,7 @@ theorem symDistinct (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowup
     simp only [submoduleInProof_13, symIdentity_40 j2Impl, MonoidHom.mk'_apply, d3 γ _ (hvImpl _) _ (hvImpl _)]
     simp only [matrixInProof_73, this]
 
-theorem matrixEqFinitePlace {𝒯} (b : OffMonoBaseVarTData g r M 𝒯) (hT : ∀ U ∈ 𝒯, U.card = 4 ^ g) : ∃ C : ℕ, ∀ T ∈ detEqUniv g r,
+theorem matrixEqFinitePlace {𝒯} (b : OffMonoBaseVarTData g r M 𝒯) (hT : ∀ U ∈ 𝒯, U.card = 4 ^ g) : ∃ C : ℕ, ∀ T ∈ upperLeftSiegelDomain g r,
     ∀ (P : elimAddCases g r M → Prop) (β : ℝ), 1 ≤ β → (∃ U ∈ 𝒯, ∀ c ∈ U, P (none, c)) → (∀ o, ∃ c, P (o, c)) →
     (∀ c, P c → ∀ c', ‖OptimalSubvarieties.co M T c'‖ ≤ Real.exp β * ‖OptimalSubvarieties.co M T c‖) → ∀ i j, |(ssImpl T i j).im| ≤ C * β := by
   obtain ⟨C, H⟩ := b.matrixEqFinitePlace
@@ -214,7 +214,7 @@ theorem cNePolynomial {I : submoduleSubmoduleZMod g r M m} {C X : ℕ} {t} {s : 
             linarith [(abs_le.1 (k c (d c hc)).2).1]) (by linarith))⟩, fun c hc => by linarith [(abs_le.1 (k' c fun h => hc (h3 c h))).2]⟩
 
 theorem finitePlaceEqFinrank (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) {𝒯} (b : OffMonoBaseVarTData g r M 𝒯) (hT : ∀ U, U ∈ 𝒯 ↔ CardSubalgebraCondition U) : ∃ C C' : ℕ, 0 < C ∧
-    ∀ (I : submoduleSubmoduleZMod g r M m) X t (s : Fin m → ℂ) (β t' : ℝ) (j : Bool) c₀, ∀ T ∈ detEqUniv g r, Is I C X s t → s I.z ≠ 0 → 1 ≤ β →
+    ∀ (I : submoduleSubmoduleZMod g r M m) X t (s : Fin m → ℂ) (β t' : ℝ) (j : Bool) c₀, ∀ T ∈ upperLeftSiegelDomain g r, Is I C X s t → s I.z ≠ 0 → 1 ≤ β →
       (∀ i, ‖s i‖ ≤ Real.exp β) → OptimalSubvarieties.co M T c₀ ≠ 0 → F.totalDegreeEqAeval (OptimalSubvarieties.co M) c₀ T = s ∘ cond j I.u' I.u → C' * β ≤ t' →
       ((ssImpl T).map im + t' • (1 : Matrix (Fin r) (Fin r) ℝ)).PosDef := by
   obtain ⟨C, H⟩ := matrixEqFinitePlace b fun U hU => ((hT U).1 hU).1
@@ -258,7 +258,7 @@ theorem finitePlaceEqFinrank (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl :
   split_ifs <;> simp [-ofReal_div]
 
 theorem both {𝒯} (b : OffMonoBaseVarTData g r M 𝒯) (hT : ∀ U, U ∈ 𝒯 ↔ CardSubalgebraCondition U) : ∃ C' : ℝ,
-    ∀ (I : submoduleSubmoduleZMod g r M m) C X t (s : Fin m → ℂ) (β β' : ℝ) (j : Bool) c₀, ∀ T ∈ detEqUniv g r, Is I C X s t → 0 < C →
+    ∀ (I : submoduleSubmoduleZMod g r M m) C X t (s : Fin m → ℂ) (β β' : ℝ) (j : Bool) c₀, ∀ T ∈ upperLeftSiegelDomain g r, Is I C X s t → 0 < C →
       s I.z ≠ 0 → 1 ≤ β → (∀ i, ‖s i‖ ≤ Real.exp β) → OptimalSubvarieties.co M T c₀ ≠ 0 →
       F.totalDegreeEqAeval (OptimalSubvarieties.co M) c₀ T = s ∘ cond j I.u' I.u → |Real.log ‖s I.z‖| ≤ β' →
       ∀ i i', |(ssImpl T i i').im| ≤ C' * (β + X * β') := by

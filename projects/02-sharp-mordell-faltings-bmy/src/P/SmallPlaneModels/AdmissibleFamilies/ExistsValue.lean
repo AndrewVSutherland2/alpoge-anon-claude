@@ -29,7 +29,7 @@ private theorem mapRingHomIdentity_41 (c : s.σ.Γ) :
   obtain ⟨G, -, -, hG⟩ := existsSubringMonic (la := V.normLePow c) s.σ.two_le
     (fun o => (V.admissible o).toSpanEqSubmoduleSpanReductionData) (fun o => ⟨_, (V.C o).rangeInProof c⟩)
   have hmapImpl : ∀ o, G.map (mapRingHom (V.valueImpl o)) = (V.C o).G c := fun o =>
-    (hG o).fieldIdentity_2.isomorphicImpl ((V.C o).rangeInProof c).fieldIdentity_2
+    (hG o).fieldIdentity_2.unique ((V.C o).rangeInProof c).fieldIdentity_2
   refine ⟨G, subringInProof_31.valueGt.polynomial.transitionMapMinpolyBound fun o => ?_, hmapImpl⟩
   rw [hmapImpl]
   exact coeffNatDegreeLeRfl ((V.C o).rangeInProof c).fieldIdentity_2.monic

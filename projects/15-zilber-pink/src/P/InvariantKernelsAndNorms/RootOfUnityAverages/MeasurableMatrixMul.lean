@@ -84,7 +84,7 @@ theorem proj (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework
   have matrixInProof_43 : ∀ g : submonoidInProof_9 gp D, (g • S.y).1 = g.1 *ᵥ D.y₀ := fun g => by rw [hy]; rfl
   refine ⟨C, fun ε hε => ?_⟩
   obtain ⟨R, c, hR⟩ := hC ε hε
-  obtain ⟨B, constantZeroImpl, B1Impl⟩ : ∃ B : ℝ, 0 < B ∧ R ≤ B ^ 2 := ⟨|R| + 1, by positivity, by nlinarith [le_abs_self R, abs_nonneg R]⟩
+  obtain ⟨B, argumentInProof_141, B1Impl⟩ : ∃ B : ℝ, 0 < B ∧ R ≤ B ^ 2 := ⟨|R| + 1, by positivity, by nlinarith [le_abs_self R, abs_nonneg R]⟩
   obtain ⟨c₂, h₂⟩ := mvPolynomialEqAlgebraMap_8 (small (3 * (S.c * B)) one_pos)
   refine ⟨(3 * (S.c * B)) ^ 2, max c c₂, fun k hk Φ m b => ?_⟩
   obtain ⟨τ, t0, t1, t2, -⟩ := h₂ k (le_of_max_le_right hk)
@@ -96,9 +96,9 @@ theorem proj (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework
   rw [← y1Impl] at k1Impl k2Impl k3 k4
   obtain ⟨u, u1, primrecGtUnpair⟩ := J.proj (mulEqDiagonal cn topEquivFin J y1Impl) (measurableGtMvPolynomial em) (isAdicCompleteIdeal_2 hA) (bjImpl cn hq) (aevalIdentity_12 topEquivFin hA y1Impl) (k := k) (μ := μ)
     (Φ := fun g => Φ g.1) (measurableSet_Iio (a := B * τ)) p0 (by linarith)
-    (fun s h _ => mul_lt_mul_of_pos_left h c0) (mul_pos constantZeroImpl t0) k1Impl k2Impl k3 (le_trans (setIntegral_mono_set k1Impl.integrableOn
+    (fun s h _ => mul_lt_mul_of_pos_left h c0) (mul_pos argumentInProof_141 t0) k1Impl k2Impl k3 (le_trans (setIntegral_mono_set k1Impl.integrableOn
       (Eventually.of_forall fun _ => Real.sqrt_nonneg _) (HasSubset.Subset.eventuallyLE fun g hg => B1Impl.trans (le_of_not_gt fun o =>
-        hg ((hq _ _).trans_lt ((matrixInProof_58 t2 t0 constantZeroImpl).2 o))))) k4) (m.comp em.measurable) fun _ => b _
+        hg ((hq _ _).trans_lt ((matrixInProof_58 t2 t0 argumentInProof_141).2 o))))) k4) (m.comp em.measurable) fun _ => b _
   have ex := Subtype.val_injective.extend_apply u 0
   generalize Function.extend Subtype.val u 0 = U at ex
   refine ⟨U, (AutomorphicForms.P.pullIff ch).2 fun v hvImpl => ?_, fun h heightLeExp => ?_⟩
@@ -130,6 +130,6 @@ theorem proj (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework
     have powBoundInProof := (S.fderivIdentity (x := g • S.y) (by linarith)).2
     simp only [powBoundInProof]
     rw [matrixInProof_43, y1Impl]
-    exact p3Impl g g.2 (by rw [← matrixInProof_43]; exact lt _ (by nlinarith [S.c1, mul_pos constantZeroImpl t0]))
+    exact p3Impl g g.2 (by rw [← matrixInProof_43]; exact lt _ (by nlinarith [S.c1, mul_pos argumentInProof_141 t0]))
   rwa [S.hYIdentity, matrixInProof_43, y1Impl] at this
 end PureShimura.SupportMonomialCondition_2

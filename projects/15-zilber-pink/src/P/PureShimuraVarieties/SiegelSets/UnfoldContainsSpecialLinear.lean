@@ -10,7 +10,7 @@ open Matrix
 open SiegelModularVarieties (matrixInProof_33 submoduleInProof_3)
 
 theorem unfoldContainsSpecialLinear : aevalIdentityEqArithmeticAction := fun κ _ _ R hR hκ Q B P P' Z χ ν e z w d s h0 t => by
-  have R1Impl : 1 ≤ R := by unfold ContainsSpecialLinearImpl at hR; omega
+  have R1Impl : 1 ≤ R := by unfold IsLarge at hR; omega
   have subsemiringMvPolynomial : (0 : ℝ) < R := by exact_mod_cast R1Impl
   obtain ⟨C, hC, H⟩ := SiegelModularVarieties.hcCardFactorial κ (1 / R) (by positivity) R hR hκ (by rw [one_div, inv_inv])
   have e' : P' * P = 1 := mul_eq_one_comm.1 e

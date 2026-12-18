@@ -33,7 +33,7 @@ theorem lastIdentity_4 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤
     (hlo : 1 ≤ lo) (hlh : lo ≤ hi) (hhi : hi ≤ matrixInProof_20) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (hτ : 0 ≤ τ) (hLe_10 : τ ≤ matrixInProof_981) (hCardBound_5 : 8 * Fintype.card (Option (σ₀ ⊕ σ₁)) * matrixInProof_981 ≤ 1 / 2)
-    (hc : Function.Injective c) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (hc : Function.Injective c) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective fun v => (c v : ZMod P))
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
@@ -91,7 +91,7 @@ theorem lastIdentity_4 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤
         have hvImpl : (c v : AlgebraicClosureZMod P) = algebraMap (ZMod P) (AlgebraicClosureZMod P) (c v : ZMod P) := by simp
         rw [hu, hvImpl] at h1
         exact (algebraMap (ZMod P) (AlgebraicClosureZMod P)).injective h1
-  have hMaxDistinctIdentity := maxDistinct w b V none (some (.inr j)) c D coefficientNormInProof hk1Impl differentiableOnEqExp hg hR hfin hD submoduleZMod_7 hlab _ hdi hsi
+  have hMaxDistinctIdentity := maxDistinct w b V none (some (.inr j)) c D coefficientNormInProof hk1Impl argumentInProof_397 hg hR hfin hD submoduleZMod_7 hlab _ hdi hsi
     (fun _ => OnePoint.infty) hri hInjectiveGt_2 hε hΛ
   clear hΛ
   have hValueEqZero_15 : (3 : ℝ) ≤ k := by exact_mod_cast hk
@@ -107,7 +107,7 @@ theorem lastIdentity_4 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤
     exact dist_nonneg.trans (hQ E hE)
   have hB0 : 0 ≤ B := (w.d.valueNonneg_4 (hfin ⟨0, hk0Impl⟩)).trans (hD ⟨0, hk0Impl⟩)
   have h3 := hNormLeT.1
-  have hT₁ : Loc T₁ := Loc.rootSharpMordellConjecture h3 fun ω ω' h => (Prod.ext_iff.mp (Prod.ext_iff.mp h).2).2
+  have hT₁ : Loc T₁ := Loc.of_isDeterminedBy h3 fun ω ω' h => (Prod.ext_iff.mp (Prod.ext_iff.mp h).2).2
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have hMulEqBy_59 : H T₁ ≤ 3 * T := by
     have h1 : H T₁ ≤ H (fun ω => (X ω, T₀ ω, T₁ ω)) :=

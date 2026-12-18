@@ -44,7 +44,7 @@ theorem differentialEqAevalAeval {G M : Type} [Group G] [AddCommGroup M] [Module
   exact (hV _ _).1 (this a q u ((hV _ _).2 fun b r => h b (t l r))).1 1 (t k.zero_le t1)
 
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {R : ℕ}
-theorem maximalIdealMembership {δ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ δ) (u : FlipCondition D.n ℂ) :
+theorem maximalIdealMembership {δ : memPts D.n} (g : IsAut D.L D.y₀ δ) (u : FlipCondition D.n ℂ) :
     (1 - D.natDegreeNeEval_2 (arithmeticAction δ y)) * u * D.natDegreeNeEval_2 (arithmeticAction δ y) = 0 ↔ (1 - D.natDegreeNeEval_2 y) * (idealIdentity ℂ δ⁻¹ * u * idealIdentity ℂ δ) * D.natDegreeNeEval_2 y = 0 := by
   rw [← (IsUnit.of_mul_eq_one _ (idealIdentityIdentity (R := ℂ) δ).1).mul_right_eq_zero (b := (1 - D.natDegreeNeEval_2 y) * _ * _),
     ← (IsUnit.of_mul_eq_one _ (idealIdentityIdentity (R := ℂ) δ).2).mul_left_eq_zero (a := idealIdentity ℂ δ * _), comapIdentityIdentity_2,
@@ -64,7 +64,7 @@ theorem mulEqDiagonal {n k : ℕ} {a b : FlipCondition n ℤ} (p : ∀ i j, |a i
   rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_assoc, pow_succ']
   exact_mod_cast Nat.mul_le_mul_right _ (Nat.le_succ _)
 
-variable (lv : PureShimura.F.CanonicalHeightsImpl) (bs : PureShimura.SubringBaseCondition) (subringInProof_8 : PureShimura.H.BaseConditionMvPolynomialCondition)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) (bs : PureShimura.SubringBaseCondition) (subringInProof_8 : PureShimura.H.BaseConditionMvPolynomialCondition)
 include lv bs subringInProof_8
 theorem cardBound_4 (ge : SubMembershipSubgroupCondition D 3 R) (m : y ∈ D.X) {u : FlipCondition D.n ℂ} (h : ∀ δ ∈ D.subMembership 3, (∀ i j, |δ.1 i j| ≤ ((D.n * R + 1) ^ (D.n * D.n) : ℕ)) →
     (1 - D.natDegreeNeEval_2 (arithmeticAction δ y)) * u * D.natDegreeNeEval_2 (arithmeticAction δ y) = 0) : elimAddCases D u := by
@@ -92,7 +92,7 @@ theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) 
   have : Dd (sAImpl B) D 0 := ⟨h⟩
   have : CsImpl ℝ (sAImpl B) y 0 := ⟨ay⟩
   have cardBound_4 := fun u => cardBound_4 lv bs subringInProof_8 ge m (u := u)
-  have cbImpl := subgroupEquivEval (sAImpl B) ((D.n * R + 1) ^ (D.n * D.n)) 4
+  have cbImpl := le_seq_of_le (sAImpl B) ((D.n * R + 1) ^ (D.n * D.n)) 4
   generalize (D.n * R + 1) ^ (D.n * D.n) = c at cardBound_4 cbImpl
   have fin : {δ : D.subMembership 3 | ∀ i j, |δ.1.1 i j| ≤ c}.Finite :=
     ((Set.Finite.pi' fun i => Set.Finite.pi' fun j => Set.finite_Icc (-c : ℤ) c).preimage (f := fun δ : D.subMembership 3 => δ.1.1)
@@ -109,7 +109,7 @@ theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) 
   have az : ∀ a, ad D.L ℂ (toSubmoduleInProof ℂ a) = (Int.castRingHom ℂ).mapMatrix (ad D.L ℤ a) := fun a =>
     (PureShimura.H.MaxStepsIsLeTheory.algebraMapIdentity_2 (Int.castRingHom ℂ) a).symm
   have := evalEqOne (toLexInProof D.n) {f | addSubmonoidInProof ℂ ((sAImpl B).mvPolynomialInProof_3 40) f ∧ O.valuation (f pt) < 1} (fun x => (wxImpl x true - 1 : FlipCondition D.n ℂ) i j) (A 40 R) (ValInvImpTheory.factorialBound B)
-    (subgroupEquivEval (sAImpl B) _ 40) (Set.forall_mem_insert.2 ⟨natDegreeNeEval_2 (sAImpl B) 40, fun f q => q.1⟩) (fun x x1 u0 => ?_) O c0 pt p0 fun f q => q.2
+    (le_seq_of_le (sAImpl B) _ 40) (Set.forall_mem_insert.2 ⟨natDegreeNeEval_2 (sAImpl B) 40, fun f q => q.1⟩) (fun x x1 u0 => ?_) O c0 pt p0 fun f q => q.2
   · beta_reduce at this
     rwa [p1, ← map_one (Int.castRingHom ℂ).mapMatrix, ← map_sub] at this
   have us : ∀ F : (toLexInProof D.n → ℂ) → FlipCondition D.n ℂ, addSubmonoidInProof ℂ ((sAImpl B).mvPolynomialInProof_3 40) F → (∀ i j, O.valuation (F pt i j) < 1) → F x = 0 := fun F p q =>
@@ -131,7 +131,7 @@ theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) 
     simp only [primrecGtUnpair]
   · have ez : ∀ a : MatrixMvPolynomialCondition D.n ℤ, comapIdentity (isAdicCompleteIdeal (zeroLocusGt a)) = toSubmoduleInProof ℂ a := fun a => funext fun i => by simp [comapIdentity, isAdicCompleteIdeal, zeroLocusGt]
     have mvPolynomialInProof_15 := (ForAllDataInProof.intermediateFieldSubalgebraGt_2 (Fin D.n) (A 21 R)
-        {l | ∃ δ ∈ D.subMembership 3, (∀ i j, |δ.1 i j| ≤ c) ∧ ∃ i, l = D.ofRealIdentity_2 (arithmeticAction δ y) i} (ValInvImpTheory.factorialBound       B) (subgroupEquivEval (sAImpl B) _ 21)
+        {l | ∃ δ ∈ D.subMembership 3, (∀ i j, |δ.1 i j| ≤ c) ∧ ∃ i, l = D.ofRealIdentity_2 (arithmeticAction δ y) i} (ValInvImpTheory.factorialBound       B) (le_seq_of_le (sAImpl B) _ 21)
         fun l ⟨δ, _, q, i, e⟩ t => by have := smImpl δ q; rw [e]; exact sc (M := D.ofRealIdentity_2 (arithmeticAction                δ y)) (integralBound _ 20) i t.1).1 (zeroLocusGt a) (fun l ⟨δ, g, _, i, e⟩ => by
           rw [e]
           exact (congrFun (comapIdentityIdentity_4 _ (isAdicCompleteIdeal (zeroLocusGt a))) i).trans (by

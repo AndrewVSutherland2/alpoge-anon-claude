@@ -279,7 +279,7 @@ theorem formHeightPts : PtsConditionCondition_4 := by
     rcases lt_or_ge (innerToLp y z) r₁ with h1 | h1
     · obtain ⟨c, hc, hcz, hdist⟩ := valuationAlgebraMap_5 z hz (h1.le.trans (by rw [hr₁]; linarith))
       have hw0 : c • z ≠ 0 := hcz.1
-      have hEvalEqZero : innerToLp y (c • z) < r₁ := by rw [hcPowNeZeroEq y z hc]; exact h1
+      have argumentInProof_411 : innerToLp y (c • z) < r₁ := by rw [hcPowNeZeroEq y z hc]; exact h1
       have hlowerImpl : ψ (c • z) - specCommRingCat_9 ≤ ψ' (c • z) := by
         rw [hSpaceMaxMin]
         simp only
@@ -292,7 +292,7 @@ theorem formHeightPts : PtsConditionCondition_4 := by
       have logHeightLeFinrank : ψ' =ᶠ[𝓝 (c • z)] fun u => (ψ u + σ * innerToLp y u) + -(4 * ε) := by
         have hcont : ContinuousAt (innerToLp y) (c • z) :=
           (contDiffOnInProof_8 y).continuousOn.continuousAt (hopen _ hw0)
-        filter_upwards [hcont.eventually_lt continuousAt_const hEvalEqZero] with u hu
+        filter_upwards [hcont.eventually_lt continuousAt_const argumentInProof_411] with u hu
         have h2 : maxMin_6 u = 0 := by
           rw [hMaxMinSpace]
           exact Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith) hr.le)

@@ -1,5 +1,5 @@
 module
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.ResidueGeometry.ScaleRegimes.SitesLam
 public import P.ResidueGeometry.ScaleRegimes.AddNeLog
 public import P.ResidueGeometry.TowerStepDistances.PowBoundAddBoundLamSqLeData
@@ -12,7 +12,7 @@ namespace ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory
 variable [Arithmetic.AbsoluteValueCastCondition.subringInProof]
 open RadialMetricAction
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.lamBound_11 (c : ℕ)
-    (hAddLeArithmetic : 4 * c + 1 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.be) : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, s.lam ^ c * zilberPinkHeightsIdentity s ≤ s.tiImpl c := by
+    (hAddLeArithmetic : 4 * c + 1 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.be) : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, s.lam ^ c * entropyDistBound s ≤ s.tiImpl c := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.nLeLam c (Arithmetic.AbsoluteValueCastCondition.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.AbsoluteValueCastCondition.cBound 0 (Arithmetic.AbsoluteValueCastCondition.xLeSubring (by norm_num))] with s h h0
   clear hAddLeArithmetic
@@ -46,15 +46,15 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.subIff_12 (n : ℕ) {C₀ :
           gcongr <;> nlinarith
       _ = A ^ (n + 3) * s.J ^ 20 := by ring
       _ ≤ b := hbase
-  have heightLeFinrank : ∀ k, (s.logHeightLeFinrank_2 n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.logHeightLeFinrank_2, hb]
+  have heightLeFinrank : ∀ k, (s.powAddTwo n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.powAddTwo, hb]
   have hbkImpl : ∀ k : ℕ, 1 ≤ b ^ k := fun k => one_le_pow₀ (by linarith)
   refine ⟨hJImpl, ht, hn, htlImpl, by linarith, ?_, fun k hk => ?_, ?_, fun k => ?_, fun k => ?_, hp1⟩
   · have hti : s.tiImpl 3 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
-    calc 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ s.lam * s.lam ^ 2 * zilberPinkHeightsIdentity s := by gcongr; exact valueNonneg_23 s
-      _ = s.lam ^ 3 * zilberPinkHeightsIdentity s := by ring
+    calc 16 * s.lam ^ 2 * entropyDistBound s ≤ s.lam * s.lam ^ 2 * entropyDistBound s := by gcongr; exact valueNonneg_23 s
+      _ = s.lam ^ 3 * entropyDistBound s := by ring
       _ ≤ 1 := hκ.trans hti
   · have hk' : (k : ℝ) + 1 ≤ 2 * n + 52 := by exact_mod_cast (by omega : k + 1 ≤ 2 * n + 52)
-    calc Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
+    calc Real.log (s.powAddTwo n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
           Real.log_le_log (by rw [heightLeFinrank]; positivity) (by rw [heightLeFinrank, pow_succ]; nlinarith [hbkImpl k])
       _ = (k + 1) * s.logSubIff n C₀ := by rw [Real.log_pow, Sc.logSubIff]; push_cast; rfl
       _ ≤ (2 * n + 52) * (((n + 4) * C₀ + 21) * s.t) := by

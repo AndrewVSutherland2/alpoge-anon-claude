@@ -35,7 +35,7 @@ private theorem submoduleInProof_72.subIdentity_174 (w : submoduleInProof_72 R A
   have key : ∀ s : Finset κ, ∃ w' : submoduleInProof_72 R A (ι × κ), ∀ (M : SubmoduleSystem.{u} R) (U : A → M.Sub Unit),
       w'.eval U = s.inf fun k => (w.eval U).comap (selImpl R fun i => (i, k)) := fun s => by
     induction s using Finset.cons_induction with
-    | empty => exact ⟨(submoduleInProof_72.bot Unit).comap 0, fun _ _ => comapSubmoduleEqTop _⟩
+    | empty => exact ⟨(submoduleInProof_72.bot Unit).comap 0, fun _ _ => comapEqTop _⟩
     | cons k s _ ih =>
       obtain ⟨w', hw'⟩ := ih
       exact ⟨(w.comap (selImpl R fun i => (i, k))).inf w', fun M U => by rw [Finset.inf_cons, ← hw']; rfl⟩

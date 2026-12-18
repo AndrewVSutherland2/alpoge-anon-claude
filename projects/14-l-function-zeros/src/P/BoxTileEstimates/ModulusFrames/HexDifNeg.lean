@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisReductionEstimates.EquivariantFamilies.ComapSubmodule
+public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ICondition

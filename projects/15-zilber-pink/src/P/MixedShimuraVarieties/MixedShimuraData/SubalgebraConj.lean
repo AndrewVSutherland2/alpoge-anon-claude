@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.MixedShimuraData.ExistsMvPolynomialIdeal
 import P.MixedShimuraVarieties.MixedShimuraData.CastHomSumMulVec
-import P.MixedShimuraVarieties.MixedShimuraData.ProductSubmodules
+import P.MixedShimuraVarieties.MixedShimuraData.BlockMap
 import P.MixedShimuraVarieties.MixedShimuraData.CenterInvariant3
 import P.MixedShimuraVarieties.MixedShimuraData.CenterInvariant2
 import P.MixedShimuraVarieties.MixedShimuraData.SubringCoefficientNormMap
@@ -17,7 +17,7 @@ set_option autoImplicit false
 namespace MixedShimura.SiegelModel
 
 theorem ptsSubfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) : MatrixMatrixCondition_3 :=
-  have pt := SiegelModel.pts a
+  have pt := SiegelModel.mem_periodPoints_and_domain_iff a
   have b := toAffinePoint a.l.extInProof_7
   have t := subringCoefficientNormMap a b pt
   have f := vEqZero b a.l.extInProof_7 a.l.extInProof_9 pt IsSymmSubCondition.spanBoundPiNormLeIffOfNonneg

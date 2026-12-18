@@ -1,7 +1,7 @@
 module
 public import P.EffectiveFunctionFields.IntegralPointCorollaries.LiftCondition
 public import P.DiophantineApplications.RationalDistanceSets.RationalDistanceNearLineOrCircle
-public import P.EffectiveLogDerivatives.AckermannBounds.ValuationConditionJumpAckCondition
+public import P.EffectiveLogDerivatives.AckermannBounds.HeightBoundSteps
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 @[expose] public section
@@ -13,16 +13,16 @@ def jumpAck_2 : ℕ → ℕ := jump^[6] ackInProof
 
 def jumpJumpAck : ℕ → ℕ := jump^[7] jumpAck
 
-def CorollariesGeneratorsCondition : Prop := ∀ G G' : ℕ → ℕ, ClosedConditionDimCondition 1 G G' →
+def CorollariesGeneratorsCondition : Prop := ∀ G G' : ℕ → ℕ, JumpLift 1 G G' →
   ((MvPolynomialCardCondition_4 G fun g d => G (g + d)) → CorollariesCondition_4 G') ∧ (MvPolynomialCardCondition_7 G G → CorollariesCondition_5 G')
 
-theorem valuationCondition_26 {G : ℕ → ℕ} (h : ValuationCondition G) : ∀ i, ValuationCondition (jump^[i] G)
+theorem valuationCondition_26 {G : ℕ → ℕ} (h : IsGrowthFunction G) : ∀ i, IsGrowthFunction (jump^[i] G)
   | 0 => h
   | i + 1 => by
     rw [Function.iterate_succ_apply']
     exact (iterateSuccPos _ (valuationCondition_26 h i)).2.2.1
 
-theorem jumpLift {G : ℕ → ℕ} (h : ValuationCondition G) (i k j : ℕ) : ClosedConditionDimCondition k (jump^[i] G) (jump^[k + j + i] G) := by
+theorem jumpLift {G : ℕ → ℕ} (h : IsGrowthFunction G) (i k j : ℕ) : JumpLift k (jump^[i] G) (jump^[k + j + i] G) := by
   rw [Function.iterate_add_apply]
   exact (iterateSuccPos _ (valuationCondition_26 h i)).2.2.2.2.2.2.2.2.2.1 k j
 
@@ -40,16 +40,16 @@ theorem computableCurves_2 (c : ComputableJumpCondition) (e : ValuationCondition
   exact ⟨computableGtPow_3 c e.2.1 6, (fieldEqCorollaries _ _ (jumpLift e.1 1 5 0)).1 f,
     (integral _ _ (jumpLift e.1 1 1 4)).1 f⟩
 
-theorem curvesJump {G : ℕ → ℕ} (h : ValuationCondition G) (frames : MvPolynomialCardCondition_7 G G) (fibre : CorollariesGeneratorsCondition)
+theorem curvesJump {G : ℕ → ℕ} (h : IsGrowthFunction G) (frames : MvPolynomialCardCondition_7 G G) (fibre : CorollariesGeneratorsCondition)
     (fieldEqCorollaries : Curves.CorollariesIntegralCondition) (integral : Integral.CorollariesIntegralCondition) (hPNeUniv : IsSquareCosphericalTheory.CorollariesIntegralCondition) :
     Curves.NumberFieldGenusCondition_2 (jump^[7] G) ∧ Curves.NumberFieldGenusCondition (jump^[7] G) ∧
       Integral.NumberFieldIntegralPointsBound (jump^[7] G) ∧ Integral.NumberFieldEncardCondition_2 (jump^[7] G) ∧
       IsSquareCosphericalTheory.RationalDistanceNearLineOrCircle (jump^[7] G 0) ∧ IsSquareCosphericalTheory.RationalDistanceGeneralPosition (jump^[7] G 0) := by
-  have j₁ : ClosedConditionDimCondition 1 G (jump^[1] G) := jumpLift h 0 1 0
-  have hJumpEqJumpLift_2 : ClosedConditionDimCondition 1 G (jump^[6] G) := jumpLift h 0 1 5
-  have hJumpEqJumpLift : ClosedConditionDimCondition 5 (jump^[1] G) (jump^[6] G) := jumpLift h 1 5 0
-  have hJumpEqJumpLift_3 : ClosedConditionDimCondition 5 (jump^[1] G) (jump^[7] G) := jumpLift h 1 5 1
-  have hJumpEqJumpLift_4 : ClosedConditionDimCondition 1 (jump^[6] G) (jump^[7] G) := jumpLift h 6 1 0
+  have j₁ : JumpLift 1 G (jump^[1] G) := jumpLift h 0 1 0
+  have hJumpEqJumpLift_2 : JumpLift 1 G (jump^[6] G) := jumpLift h 0 1 5
+  have hJumpEqJumpLift : JumpLift 5 (jump^[1] G) (jump^[6] G) := jumpLift h 1 5 0
+  have hJumpEqJumpLift_3 : JumpLift 5 (jump^[1] G) (jump^[7] G) := jumpLift h 1 5 1
+  have hJumpEqJumpLift_4 : JumpLift 1 (jump^[6] G) (jump^[7] G) := jumpLift h 6 1 0
   have f₁ := (fibre _ _ j₁).2 frames
   have f₆ := (fibre _ _ hJumpEqJumpLift_2).2 frames
   have c₆ := (fieldEqCorollaries _ _ hJumpEqJumpLift).2 f₁

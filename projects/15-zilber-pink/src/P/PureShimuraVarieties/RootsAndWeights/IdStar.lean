@@ -33,7 +33,7 @@ instance addBound_2 {f : α → Matrix σ τ ℂ} [h : valuationSubringInProof �
   algebraMapLeMul h.up.c fun x y => sumIdentity_13 (h := h.existsNeZeroInjective y x)
 instance : MatrixSymCondition ℝ ℂ ℝ := ⟨fun h h' => (mul (h := instValuationSubring_3 (h := h)) (h' := h')).up.continuousAtGt fun _ => real_smul⟩
 theorem fderivEqZero {β : Type} [LstSubgroupCondition ℂ α] [LstSubgroupCondition ℂ β] [LstSubgroupCondition ℝ β] [InrInlCondition α] [InrInlCondition β] {f : α → β} (h : valuationSubringInProof ℂ s f i) [mulIdentity s (contDiffAtEqFderiv ℝ α) j] : valuationSubringInProof ℝ s f (max i j + 1) :=
-  casesZero (subgroupEquivEval s _ _) (P.fderivEqZero (s.factorialBoundIdentity _) h.up.c (subgroupEquivEval s _ _) h.up.h)
+  casesZero (le_seq_of_le s _ _) (P.fderivEqZero (s.factorialBoundIdentity _) h.up.c (le_seq_of_le s _ _) h.up.h)
 end valuationSubringInProof
 
 end PureShimuraBounds.K

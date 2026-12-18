@@ -30,9 +30,9 @@ theorem realEqAdd (hν : Integrable (fun a => a) ν) (hν' : Integrable (fun a =
   have hb1 : 0 < b - 1 := by linarith [hb.1]
   rw [tendsto_nhds_unique (h1.congr' ?_) h2]; ring
   filter_upwards [eventually_gt_atTop (b - 1)⁻¹] with ξ hξ
-  have hValueNeZero_17 : 0 < ξ := (inv_pos.2 hb1).trans hξ
-  have hinv : ξ⁻¹ < b - 1 := (inv_lt_comm₀ hValueNeZero_17 hb1).2 hξ
-  have e1 := e (b - ξ⁻¹) ⟨by linarith, by linarith [hb.2, inv_pos.2 hValueNeZero_17]⟩
+  have argumentInProof_430 : 0 < ξ := (inv_pos.2 hb1).trans hξ
+  have hinv : ξ⁻¹ < b - 1 := (inv_lt_comm₀ argumentInProof_430 hb1).2 hξ
+  have e1 := e (b - ξ⁻¹) ⟨by linarith, by linarith [hb.2, inv_pos.2 argumentInProof_430]⟩
   rw [← mul_sub, sub_sub_sub_comm, e1, e b ⟨hb.1.le, hb.2⟩]
   field_simp; ring
 omit [IsFiniteMeasure ν] in
@@ -94,16 +94,16 @@ omit h in
 theorem powEqMax {l μ : ℝ} (hl : l ∈ Icc (1 : ℝ) p) (hμ : μ ∈ Ico (1 : ℝ) p) :
     stepBoundOnePoint p l μ ^ 2 = ((p + 1) * l / 2 - p * μ) ^ 2 - (p + 1) * (p - 1) * (μ * max (μ - l) 0) := by
   have hp : (1 : ℝ) < p := pStrictBound
-  have hAlgebraMapNeZero : 0 < l := zero_lt_one.trans_le hl.1
+  have argumentInProof_405 : 0 < l := zero_lt_one.trans_le hl.1
   rw [powEqLogbPrime]
   rcases le_or_gt l μ with hMemFilterDistinct | hMemFilterDistinct
-  · rw [logbPrimeIdentity hAlgebraMapNeZero hMemFilterDistinct (hμ.2.trans_le (le_mul_of_one_le_right (by linarith) hl.1)),
+  · rw [logbPrimeIdentity argumentInProof_405 hMemFilterDistinct (hμ.2.trans_le (le_mul_of_one_le_right (by linarith) hl.1)),
       max_eq_left (sub_nonneg.2 hMemFilterDistinct)]; ring
-  · rw [logbPrimeEqPow (n := 1) hAlgebraMapNeZero (zero_lt_one.trans_le hμ.1)
+  · rw [logbPrimeEqPow (n := 1) argumentInProof_405 (zero_lt_one.trans_le hμ.1)
       (by rw [zpow_one]; nlinarith [hl.2, hμ.1])
       (by rw [zpow_one, mul_comm]; exact mul_lt_mul_of_pos_left hMemFilterDistinct (by linarith)), zpow_one,
       max_eq_right (by linarith)]; ring
-theorem constInProof_14 {l : ℝ≥0} (hl : (l : ℝ) ∈ Icc (1 : ℝ) p) : (const (p := p) l).measureLogbPrime m =
+theorem constInProof_14 {l : ℝ≥0} (hl : (l : ℝ) ∈ Icc (1 : ℝ) p) : (const (p := p) l).roundingDeviationSq m =
     (p + 1) ^ 2 / 2 * m.real univ * l ^ 2 - 2 * (p + 1) * p * (wt m).real univ * l +
       2 * p ^ 2 * ∫ a, a ∂wt m - 2 * (p + 1) * (p - 1) * ∫ a, max (a - l) 0 ∂wt m := by
   have key : ∫ μ, 2 * stepBoundOnePoint p ((const (p := p) l).1 μ) μ ^ 2 ∂m =
@@ -118,7 +118,7 @@ theorem constInProof_14 {l : ℝ≥0} (hl : (l : ℝ) ∈ Icc (1 : ℝ) p) : (co
   · simp only [smul_eq_mul]; ring
   all_goals exact integrableInProof_19 h (Continuous.continuousOn (by fun_prop))
 include h'
-variable (e : ∀ l : ℝ≥0, 0 < l → (const (p := p) l).measureLogbPrime m = (const (p := p) l).measureLogbPrime m')
+variable (e : ∀ l : ℝ≥0, 0 < l → (const (p := p) l).roundingDeviationSq m = (const (p := p) l).roundingDeviationSq m')
 include e
 theorem realIdentity_9 {b : ℝ} (hb : b ∈ Icc (1 : ℝ) p) : (wt m).real (Ici b) =
     (wt m').real (Ici b) + (p + 1) * (m.real univ - m'.real univ) / (2 * (p - 1)) * (p - b) := by

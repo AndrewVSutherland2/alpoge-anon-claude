@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.ScalarColumnImage
+public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Column
 public import P.Framework.FlatPrimeFunctionals.ConvexHullPerimeters.MaximalIdealIdentity
 
 @[expose] public section
@@ -90,16 +90,16 @@ theorem rIdentity {r r' : Fin n → ρ} {i i' : Fin n → κ} {ω ω' : Fin n �
   simp only [evalIdentity_2, inlLab, Prod.mk.injEq, Sum.inr.injEq] at h'
   exact ⟨funext fun k => (h' k).1, funext fun k => UniformDyadicSample.injectiveCMFieldProperties (h' k).2⟩
 
-theorem valuePos_10 (j : ℕ) : 0 < derivMemW j := Real.sqrt_pos.2 (by positivity)
+theorem valuePos_10 (j : ℕ) : 0 < dyadicScale j := Real.sqrt_pos.2 (by positivity)
 
 theorem inlInrIdentity_4 (E : Finset ℝ) (j : ℕ) (L : ℝ) :
-    inlInr_8 E j L = inlInr_23 (fun e : E => e * derivMemW j) L := by
+    inlInr_8 E j L = inlInr_23 (fun e : E => e * dyadicScale j) L := by
   funext v
   rcases v with (_ | _) | _ <;> rfl
 
 theorem subgroupEquivGt (hmono : ∀ i, Monotone (s.x i)) {M : ℝ} (hM0Impl : 0 ≤ M)
     (hM : ∀ e ∈ E, 0 ≤ e ∧ e ≤ M) (h : moveCarrier s I E j n τ ≠ 0) :
-    EquivPermRangeChainData (moveCarrier s I E j n τ) (fun e : E => e * derivMemW j) (M * derivMemW j)
+    EquivPermRangeChainData (moveCarrier s I E j n τ) (fun e : E => e * dyadicScale j) (M * dyadicScale j)
       (subgroupEquiv_14 (moveCarrier s I E j n τ)) (subgroupEquivEquiv _) := by
   have hw := (valuePos_10 j).le
   refine ⟨h, mul_nonneg hM0Impl hw, fun e => ⟨mul_nonneg (hM e e.2).1 hw,

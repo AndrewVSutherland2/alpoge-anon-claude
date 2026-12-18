@@ -56,7 +56,7 @@ end CharZeroIffHinnerTheory
 
 open CharZeroIffHinnerTheory in
 theorem charZeroRingHom_2 : SmoothModelBirationalCondition := by
-  intro iSupConstZero_2 hLog sigmaInProof_5 xZero_2 midInProof_2 k K _ _ _ _ Y n s d e g G hn htrImpl hg hgx hG hEvalNeZero hMod
+  intro iSupConstZero_2 hLog sigmaInProof_5 xZero_2 midInProof_2 k K _ _ _ _ Y n s d e g G hn htrImpl hg hgx hG argumentInProof_412 hMod
   have : CharZero k := (RingHom.charZero_iff (algebraMap k ℂ).injective).mpr inferInstance
   obtain ⟨Y', hY'⟩ := hLog k K Y n s d g htrImpl hg hgx
   obtain ⟨C, ω, ε, hHinnerHY, hMin, hinner⟩ := sigmaInProof_5 k K Y Y' n s d g htrImpl hg hY'
@@ -111,7 +111,7 @@ theorem charZeroRingHom_2 : SmoothModelBirationalCondition := by
       simpa only [mvPolynomialEqAeval_11, Set.mem_ofPred_eq] using hmem
   have hNeInProof : aeval Y'.x (h * aeval a₀ G) ≠ 0 := by
     rw [map_mul, aevalIdentity_27, haxImpl, aevalIdentity_107 hG]
-    exact mul_ne_zero hhx (mul_ne_zero (pow_ne_zero _ hq) hEvalNeZero)
+    exact mul_ne_zero hhx (mul_ne_zero (pow_ne_zero _ hq) argumentInProof_412)
   obtain ⟨m, j, w, hjm, hw, hW⟩ := midInProof_2 k K n Y' C ω ε ξ D lamIdentity ζ (h * aeval a₀ G) hn hHinnerHY hNo hNeInProof
     (fun y hy hy0 => hbound y hy hy0)
   exact hsecImpl m j w hjm hw hW

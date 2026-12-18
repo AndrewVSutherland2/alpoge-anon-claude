@@ -112,7 +112,7 @@ private theorem supportLeTotalDegree {E n : Type} [CommSemiring E] [Fintype n] (
     _ = (d + 1) ^ Fintype.card n := by simp
     _ ≤ (d + 1) ^ g := Nat.pow_le_pow_right (by omega) hn
 
-private theorem monicNeEval {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {E K n : Type} [Field E]
+private theorem monicNeEval {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {E K n : Type} [Field E]
     [CharZero E] [Field K] [Algebra E K] [Fintype n] (ζ : n → K) (T : Finset n) {g d : ℕ}
     (hn : Fintype.card n ≤ g) (hind : AlgebraicIndependent E fun t : T => ζ t)
     (hsize : ∀ l, AlgOfSize g (fun t : T => ζ t) (ζ l)) (P : MvPolynomial n E) (hd : P.totalDegree ≤ d)
@@ -164,10 +164,10 @@ private theorem monicNeEval {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : 
     exact h1 (hι (by rw [← key, ← key]; exact hpq))
   let MatrixMulApplyCondition : FieldCharZeroCharZeroQuotData := { K := K', τ := P.support ⊕ T, y := y, indep := hy }
   let w : n ⊕ P.support → K' := Sum.elim (fun l => ι (C (ζ l))) fun s => ι (X s)
-  have hNeInProof_9 : 2 ≤ G^[3] b := le_trans (by norm_num) ((hG.powBoundInProof_7 b).trans (hG.powLeSize (by norm_num) le_rfl))
+  have hNeInProof_9 : 2 ≤ G^[3] b := le_trans (by norm_num) ((hG.powBoundInProof_7 b).trans (hG.iterate_mono (by norm_num) le_rfl))
   have hw : ∀ i, AlgOfSize (G^[3] b) MatrixMulApplyCondition.y (w i) := by
     rintro (l | s)
-    · exact algOfSize (hgb.trans (hG.bLePow 3 b))
+    · exact algOfSize (hgb.trans (hG.le_iterate 3 b))
         (algOfSizeGtAlgebraMap (ι.comp C) Sum.inr Sum.inr_injective (fun _ => rfl) (hsize l))
     · exact algOfSize hNeInProof_9 (algOfSize_3 y (Sum.inl s))
   set xA : A := C (aeval (fun t : T => ζ t) laurentSeries) *
@@ -207,12 +207,12 @@ private theorem monicNeEval {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : 
     have hmul := (boundedDegree_2 (n ⊕ P.support) n _ _ _ _).2.2.2.2.2.2.1 hAevalIdentity_4 hsum
     refine boundedDegree_15 ?_ hmul
     simp only [Finset.card_univ]
-    have h1 : Fintype.card n * g ≤ G^[1] b := hG.mulLeMax (i := 0) (hn.trans hgb) hgb
-    have h2 : d * (Fintype.card n * g) ≤ G^[2] b := hG.mulLeMax (hG.up (i := 0) (by omega : d ≤ b) (by norm_num)) h1
-    have h3 : Fintype.card P.support ≤ G^[1] b := hS.trans (hG.derivIdealSheafIterate_pow_le (i := 0) (by omega : d + 1 ≤ b) hgb)
+    have h1 : Fintype.card n * g ≤ G^[1] b := hG.mul_le_iterate_succ (i := 0) (hn.trans hgb) hgb
+    have h2 : d * (Fintype.card n * g) ≤ G^[2] b := hG.mul_le_iterate_succ (hG.up (i := 0) (by omega : d ≤ b) (by norm_num)) h1
+    have h3 : Fintype.card P.support ≤ G^[1] b := hS.trans (hG.pow_le_iterate_succ (i := 0) (by omega : d + 1 ≤ b) hgb)
     have h4 : 1 + d + Fintype.card P.support ≤ G^[2] b :=
-      hG.add_memInProof (hG.up (i := 0) (by omega : 1 + d ≤ b) (by norm_num)) h3
-    exact hG.add_memInProof h2 h4
+      hG.add_le_iterate_succ (hG.up (i := 0) (by omega : 1 + d ≤ b) (by norm_num)) h3
+    exact hG.add_le_iterate_succ h2 h4
   have hq : QuotOfSize (G^[3] b) w (ι xA) :=
     ⟨a, 1, hab, ⟨by simp, by simp [Nat.one_le_two_pow]⟩, by simp, by simp [haw]⟩
   have hx := (hL.2.1 MatrixMulApplyCondition (G^[3] b) (n ⊕ P.support)).1 w (ι xA) hw hq
@@ -221,10 +221,10 @@ private theorem monicNeEval {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : 
   have hcard : Fintype.card (P.support ⊕ T) ≤ G^[4] b := by
     rw [Fintype.card_sum]
     have hT : Fintype.card T ≤ G^[1] b :=
-      ((Fintype.card_subtype_le _).trans (hn.trans hgb)).trans (hG.bLePow 1 b)
-    exact hG.up (hG.add_memInProof (hS.trans (hG.derivIdealSheafIterate_pow_le (i := 0) (by omega : d + 1 ≤ b) hgb)) hT) (by norm_num)
+      ((Fintype.card_subtype_le _).trans (hn.trans hgb)).trans (hG.le_iterate 1 b)
+    exact hG.up (hG.add_le_iterate_succ (hS.trans (hG.pow_le_iterate_succ (i := 0) (by omega : d + 1 ≤ b) hgb)) hT) (by norm_num)
   have hfam : MatrixMulApplyCondition.FamImpl (G^[4] b) y :=
-    ⟨hcard, hcard, fun i => algOfSize (hNeInProof_9.trans (hG.powLeSize (by norm_num) le_rfl)) (algOfSize_3 y i)⟩
+    ⟨hcard, hcard, fun i => algOfSize (hNeInProof_9.trans (hG.iterate_mono (by norm_num) le_rfl)) (algOfSize_3 y i)⟩
   have hFamEqHcard : MatrixMulApplyCondition.FamImpl (G^[4] b) c₀ := ⟨hcard, by simp, fun i => i.elim⟩
   have hint : IsIntegral (Algebra.adjoin (gen c₀) (Set.range y)) (ι xA) := by
     set ValuationSubringOverCondition := Algebra.adjoin (gen c₀) (Set.range y)
@@ -306,7 +306,7 @@ private theorem monicNeEval {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : 
       exact RingHom.congr_fun (RingHom.ext_rat ((ι.comp C).comp (algebraMap ℚ K)) (algebraMap ℚ K')) (ρ r)
     · cases i <;> simp [y, MatrixMulApplyCondition]
 
-theorem aevalNeZero_32 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {E K n : Type} [Field E] [CharZero E]
+theorem aevalNeZero_32 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {E K n : Type} [Field E] [CharZero E]
     [Field K] [Algebra E K] [Fintype n] (ζ : n → K) (T : Finset n) {g d : ℕ} (hn : Fintype.card n ≤ g)
     (hind : AlgebraicIndependent E fun t : T => ζ t) (hsize : ∀ l, AlgOfSize g (fun t : T => ζ t) (ζ l))
     (P : MvPolynomial n E) (hd : P.totalDegree ≤ d) (hP : aeval ζ P ≠ 0) :
@@ -322,7 +322,7 @@ theorem aevalNeZero_32 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeC
   refine ⟨(W.map φ).trailingCoeff, mt Polynomial.trailingCoeff_eq_zero.1 (hW.map φ).ne_zero, ?_, ?_⟩
   · rw [Polynomial.trailingCoeff, Polynomial.coeff_map]
     refine (evalLeTotalDegree_2 _ (fun r => by simp) _ (by rintro (_ | _) <;> simp) _).trans ?_
-    exact (hNatDegreeIdentity _).trans (hG.powLeSize (by norm_num) le_rfl)
+    exact (hNatDegreeIdentity _).trans (hG.iterate_mono (by norm_num) le_rfl)
   · intro L' _ _ y hy hH
     refine aevalNeZero_55 ζ T P L₁ (W.map φ) ?_ (by rw [hL₁]; exact mul_ne_zero hL0Impl hP) L' y hy hH
     let ev : MvPolynomial P.support K →+* K := (aeval fun s : P.support => algebraMap E K (P.coeff s)).toRingHom

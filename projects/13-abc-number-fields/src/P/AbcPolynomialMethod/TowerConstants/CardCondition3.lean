@@ -44,7 +44,7 @@ theorem cardCondition_16 (depInProof_145 : NumberFieldOrderReductionCondition) {
     rw [hV.zero, hV.small T.o hOverEqArithmetic.zero] at h
     simpa using h
   have hRelGtIdentity := relGt_4 L hH (iccMembership_7 hτ hIdealEqBy hV) ξ Z w σ _ hY0Impl (hR _ hYDvdQ)
-  obtain ⟨hAlgebraMapNeZero, hDepHalfPos⟩ := hs p W ζ ξ σ l Z w y' symplecticGroupInProof_19 hU hLinearIndependentGt hDifferentiableOnEqPullIff hCardEqLeAddRight
+  obtain ⟨argumentInProof_405, hDepHalfPos⟩ := hs p W ζ ξ σ l Z w y' symplecticGroupInProof_19 hU hLinearIndependentGt hDifferentiableOnEqPullIff hCardEqLeAddRight
   intro r hr
   obtain ⟨hS, hK, hPowEqBy_9, hValueNonneg_24, hKBound_4, hlen, hplImpl⟩ := filterInProof.ruleForAllData T hOverEqArithmetic (20 * T.k ^ 4) (by omega) r hr
   have hdpImpl := iccMembership_7 hτ hIdealEqBy hV r hr
@@ -57,7 +57,7 @@ theorem cardCondition_16 (depInProof_145 : NumberFieldOrderReductionCondition) {
     have : (0 : ℝ) ≤ T.k := Nat.cast_nonneg _
     linarith
   obtain ⟨hC0Impl, hC⟩ := sumCondition r.pl (fun f => normFinrank (y r.z f.ϖ) / J * f.g) T.k (3 * T.k) hlen (by positivity) hc
-  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl hAlgebraMapNeZero hC0Impl hC hValueNonneg_24 hKBound_4
+  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl argumentInProof_405 hC0Impl hC hValueNonneg_24 hKBound_4
   have hRelDepIdentity : 0 < relDep_2 ξ Z w σ s := by
     by_contra h
     have h := not_lt.mp h

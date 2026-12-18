@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.InterpolationDeterminants.AckAddSubgroup
 import P.EffectiveAbelianVarieties.InterpolationDeterminants.TermF
-import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.TowerConst
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.DiscrBoundConst
 import P.EllipticTranscendence.IsogenyEstimates.LogLeFinrank
 set_option autoImplicit false
 

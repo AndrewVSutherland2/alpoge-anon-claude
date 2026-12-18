@@ -18,7 +18,7 @@ def mvPolynomialInProof_340 {s g : ℕ} {κ : Type} (h : κ → MvPolynomial (Fi
     MvPolynomial (Fin s × Fin g) ℂ →ₗ[ℂ] ℂ :=
   (basisMonomials (Fin s × Fin g) ℂ).constr ℂ fun μ => ∏ b, h (c b) (monomial (finsuppEquivFunOnFinite_5 μ b) 1)
 
-def MatrixSiegelCondition_127 : Prop := ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
+def ThetaSeriesEvalIsLinear : Prop := ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
   (c : CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M), SiegelImpl τ → IsLinearMap ℂ (evalCexp τ c)
 
 def MvPolynomialTotalDegreeCondition_38 : Prop := ∀ (g s n : ℕ) (κ : Type) [Fintype κ] [DecidableEq κ]

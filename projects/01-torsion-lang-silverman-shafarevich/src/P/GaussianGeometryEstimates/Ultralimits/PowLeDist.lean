@@ -44,7 +44,7 @@ theorem lamEqFilter_2 : (fun i => S.lam i * ((S.lam i : ℝ) ^ 2 * R.J i)) =o[(R
   exact ((lamEqFilter_3 S).mul (sq.mul (isBigO_refl R.J _))).trans_isLittleO
     (expIdentity.congr_left fun i => by simp only [Function.comp]; ring)
 
-theorem filterIdentity_36 {s₁ s₂ : uniformOnInProof} (h₁ : R.FilterExpCondition_2 s₁) (h₂ : R.FilterExpCondition_2 s₂) :
+theorem filterIdentity_36 {s₁ s₂ : IntSeq} (h₁ : R.FilterExpCondition_2 s₁) (h₂ : R.FilterExpCondition_2 s₂) :
     (fun i => ht (s₁ i, s₂ i)) =O[(R.U : Filter ℕ)] R.J := by
   obtain ⟨C₁, h₁⟩ := h₁
   obtain ⟨C₂, h₂⟩ := h₂
@@ -62,7 +62,7 @@ theorem filterIdentity_36 {s₁ s₂ : uniformOnInProof} (h₁ : R.FilterExpCond
   · rw [Real.log_le_iff_le_exp (Nat.cast_pos.2 positive), Nat.cast_max]
     exact max_le (exp h₁ (le_max_left _ _)) (exp h₂ (le_max_right _ _))
 
-variable {S} {E : ℕ → ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData S.A k} {N : Fin k → ℤ} {H : ℕ} {c : ℝ≥0} {s₁ s₂ : uniformOnInProof}
+variable {S} {E : ℕ → ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData S.A k} {N : Fin k → ℤ} {H : ℕ} {c : ℝ≥0} {s₁ s₂ : IntSeq}
 
 namespace OnePointZModCondition
 
@@ -101,22 +101,22 @@ theorem filterIdentity_2 (h : OnePointZModCondition S E N H c) (h₁ : R.FilterE
     filter_upwards [hs, off] with i hi hoff
     rw [Real.norm_of_nonneg (S.d.valueNonneg_4 (fin i))]
     exact ((S.hA.clsInProof (E i) _ hi.2.1 hoff).trans_eq (add_right_comm _ _ _)).trans (le_abs_self _)
-  obtain ⟨y, adm, lab, statement_eq_proof_type⟩ := IndepCondition.supportMonomialIdentity _ (fun i => (E i).sumR)
+  obtain ⟨y, adm, lab, argumentInProof_159⟩ := IndepCondition.supportMonomialIdentity _ (fun i => (E i).sumR)
     (off.mono fun i hi => ⟨fin i, (E i).stepIdentityUnusedVariablesEq hi ▸ (E i).onePointInfty hi.1⟩)
     (h.filterIdentity_22.trans (lamEqFilter S)) mean height
   obtain ⟨x, rep⟩ := adm.idealBound_2
     ⟨c, h.range.mono fun i hi => ((lab i).existsComputableEffectiveCase.filterLeB (Nat.cast_nonneg _) S.A.mass.le).trans hi⟩
   have bdd : x ∈ S.lamInProof_5 c :=
     ⟨y, rep, h.range.mono fun i hi => (lab i).mono (Nat.cast_le.1 (hi.trans (Nat.le_ceil _)))⟩
-  exact ⟨⟨x, IndepCondition.lamInProof_5.powDvdIdeal bdd⟩, y, rep, statement_eq_proof_type.mono fun i hi => ⟨hi, lab i⟩⟩
+  exact ⟨⟨x, IndepCondition.lamInProof_5.powDvdIdeal bdd⟩, y, rep, argumentInProof_159.mono fun i hi => ⟨hi, lab i⟩⟩
 end OnePointZModCondition
 
-abbrev valuationIdentity_5 (s₁ s₂ : uniformOnInProof) (p : ℕ × Nat.Primes) : ZMod p.2 := (s₁ p.1 : ZMod p.2) / (s₂ p.1 : ZMod p.2)
+abbrev valuationIdentity_5 (s₁ s₂ : IntSeq) (p : ℕ × Nat.Primes) : ZMod p.2 := (s₁ p.1 : ZMod p.2) / (s₂ p.1 : ZMod p.2)
 
-abbrev powLeDist (N : Fin k → ℤ) (u : Fin k → S.TorCondition) (s₁ s₂ : uniformOnInProof) : S.TorCondition := fun p =>
+abbrev powLeDist (N : Fin k → ℤ) (u : Fin k → S.TorCondition) (s₁ s₂ : IntSeq) : S.TorCondition := fun p =>
   evalIdentity_7 (K := AlgebraicClosure (ZMod p.2)) p.2 (fun v => onePointAlgebraicClosure (N v : ZMod p.2)) (fun v => u v p) (onePointAlgebraicClosure (valuationIdentity_5 s₁ s₂ p))
 
-theorem zModNeZero_3 {u : uniformOnInProof} (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
+theorem zModNeZero_3 {u : IntSeq} (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
     ∀ᶠ p in R.filterPrimes, (u p.1 : ZMod p.2) ≠ 0 :=
   (R.filterPrimes_2 u hu h0).mono fun _ hp e => hp ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 e)
 
@@ -132,14 +132,14 @@ theorem injectiveGtZMod_2 (R : UltrafilterFilterAtTopUniformOnData) (hN : Functi
 
 theorem OnePointZModCondition.polynomialIdentity (h : OnePointZModCondition S E N H c) (hN : Function.Injective N) (h₁ : R.FilterExpCondition_2 s₁) (h₂ : R.FilterExpCondition_2 s₂)
     (hs : ∀ᶠ i in (R.U : Filter ℕ), s₂ i ≠ 0 ∧ ∀ v, s₁ i ≠ N v * s₂ i) {x : S.X} {y} (rep : S.InlCondition y x.1)
-    (statement_eq_proof_type : ∀ᶠ i in (R.U : Filter ℕ), y i = (E i).ringHomBound (atTopElim (s₁ i, s₂ i))) :
+    (argumentInProof_159 : ∀ᶠ i in (R.U : Filter ℕ), y i = (E i).ringHomBound (atTopElim (s₁ i, s₂ i))) :
     S.KillingFormToSubmoduleCondition x (powLeDist N (fun v p => S.A.reduceFiltration p.2 ((E p.1).z v)) s₁ s₂) := by
   choose evalInProof_2 nonneg sum completionIdentity using fun i => S.hA.goodReduction (E i)
   have total := ((h.filterIdentity_22.const_mul_left 2).mul (h.logEqFilter S.c₀)).trans_isLittleO (lamEqFilter_2 S)
   have small := R.powBoundInProof_58 evalInProof_2 (.of_forall nonneg) (total.eventuallyLE.mono fun i hi s =>
     (sum i s).trans ((le_abs_self _).trans (hi.trans_eq (Real.norm_of_nonneg (by positivity)))))
   have off : ∀ v, ∀ᶠ p in R.filterPrimes, ((s₁ p.1 - N v * s₂ p.1 : ℤ) : ZMod p.2) ≠ 0 := fun v =>
-    (zModNeZero_3 (h₁.add ((UltrafilterFilterAtTopUniformOnData.cGt (N v)).mul h₂).existsCharZeroIsAlgClosed)
+    (zModNeZero_3 (h₁.add ((UltrafilterFilterAtTopUniformOnData.cGt (N v)).mul h₂).neg)
       (hs.mono fun i hi => by simpa [← sub_eq_add_neg, sub_eq_zero] using hi.2 v)).mono
       fun p hp => by simpa [sub_eq_add_neg] using hp
   have linear : (fun i => 4 * ((E i).sumR : ℝ)) =o[(R.U : Filter ℕ)] fun i => (S.lam i : ℝ) ^ 2 :=
@@ -148,10 +148,10 @@ theorem OnePointZModCondition.polynomialIdentity (h : OnePointZModCondition S E 
   refine (IndepCondition.resGt rep).congr (IsLittleO.of_pow (n := 2) (IsBigO.trans_isLittleO (.of_bound' ?_)
     (linear.comp_tendsto R.tendstoFilterPrimes)) two_ne_zero)
   filter_upwards [small, eventually_all.2 off, injectiveGtZMod_2 R hN, zModNeZero_3 h₂ (hs.mono fun _ hi => hi.1),
-    R.tendstoFilterPrimes.eventually statement_eq_proof_type, R.tendstoFilterPrimes.eventually (oneBound_6 R)] with p small off inj unit statement_eq_proof_type hJImpl
+    R.tendstoFilterPrimes.eventually argumentInProof_159, R.tendstoFilterPrimes.eventually (oneBound_6 R)] with p small off inj unit argumentInProof_159 hJImpl
   have isOpenMemTarget := distRes (E p.1) (h.existsIsUnitFactorial p.1) p.2 (fun E' red => (completionIdentity p.1 p.2 E' red).2 (s₁ p.1, s₂ p.1)) inj unit off
   have le_one : evalInProof_2 p.1 p.2 ≤ 1 := small.trans ((div_le_one (by positivity)).2 (one_le_pow₀ hJImpl))
-  rw [Pi.pow_apply, Real.norm_of_nonneg (sq_nonneg _), statement_eq_proof_type]
+  rw [Pi.pow_apply, Real.norm_of_nonneg (sq_nonneg _), argumentInProof_159]
   exact isOpenMemTarget.trans ((mul_le_of_le_one_right (by positivity) le_one).trans (le_abs_self _))
 
 end ArithmeticProofFramework.Ultralimits.PrimesMassTheory

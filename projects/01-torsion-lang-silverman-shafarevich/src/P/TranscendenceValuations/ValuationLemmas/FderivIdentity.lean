@@ -895,9 +895,9 @@ theorem valuationEqIsIntegral (h : S.GeneralPositionImpl y) {O : ValuationSubrin
   set K : IntermediateField k Ω := IntermediateField.adjoin k (insert b (Set.range y)) with hK
   have hIsIntegralIdentity : ∀ i, y i ∈ K := fun i =>
     IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
-  have hValueEqZero_18 : b ∈ K := IntermediateField.subset_adjoin _ _ (Set.mem_insert _ _)
+  have argumentInProof_421 : b ∈ K := IntermediateField.subset_adjoin _ _ (Set.mem_insert _ _)
   let t : S.ι → K := fun i => ⟨y i, hIsIntegralIdentity i⟩
-  let b₀ : K := ⟨b, hValueEqZero_18⟩
+  let b₀ : K := ⟨b, argumentInProof_421⟩
   let f : K →ₐ[k] Ω := K.val
   have hft : f '' Set.range t = Set.range y := by
     rw [← Set.range_comp]; rfl

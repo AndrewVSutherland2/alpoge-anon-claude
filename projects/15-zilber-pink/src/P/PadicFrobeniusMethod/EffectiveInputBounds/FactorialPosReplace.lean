@@ -15,8 +15,8 @@ variable {s : Finset ℤ} {O : Finset (MatrixMvPolynomialCondition n K)} {χ ψ 
 theorem factorialPosReplace : DetMatrixCondition_3 := by
   refine fun n L u => ⟨_, Nat.factorial_pos ((n + 1) ^ n), fun K _ _ h z z0 ⟨s, hs⟩ => ?_⟩
   classical
-  replace u : (isKillingDistinct L K).det ≠ 0 := by
-    rw [show isKillingDistinct L K = (Rat.castHom K).mapMatrix (isKillingDistinct L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← RingHom.map_det]
+  replace u : (killingMatrix L K).det ≠ 0 := by
+    rw [show killingMatrix L K = (Rat.castHom K).mapMatrix (killingMatrix L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← RingHom.map_det]
     exact (_root_.map_ne_zero _).2 u
   replace hs : ValuationSubringValuationCondition L s h := by
     rw [← aeval_map_algebraMap K] at hs

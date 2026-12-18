@@ -14,6 +14,6 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {K : Type} [Field K] (W : GaussianGeometry K)
 
-def toExtLeMatrix (B : FamElimInrDepNilData) (ϱ : ℝ≥0) (y : W.M.F) : W.M.F := (y ⊞₂ ϱ • B.top W) ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W
+def toExtLeMatrix (B : RenamedBlock) (ϱ : ℝ≥0) (y : W.M.F) : W.M.F := (y ⊞₂ ϱ • B.top W) ⊞₂ ϱ • B.smulNegCoordinateFiltration W
 
 end ArtinLSeries.GaloisConjugateShifts

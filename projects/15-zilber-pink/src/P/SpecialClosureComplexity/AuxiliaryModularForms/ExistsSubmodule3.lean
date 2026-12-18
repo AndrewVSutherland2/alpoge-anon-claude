@@ -58,9 +58,9 @@ theorem tanFinrankIdentity (mvPolynomialLeFinrank : ElimInrAckCondition) (autInP
   · exact (finSigmaFinEquiv.symm.surjective.forall (p := fun u => Λ u.1 r u.2 = 0)).2 (congrFun z) ⟨i, t⟩
   · rw [← algebraMapIdentity_50 dl ⟨_, mvPolynomialBound_2 (sub hb)⟩, ← difPosCastEq, (isHomogeneousIdentity _ _ (spanIffMvPolynomial finrankIdentity_2 finrankIdentity_2.ddImpl.1)).1.2 γ g y u.1, e, mul_zero]
 set_option maxHeartbeats 1000000 in
-theorem existsSubmodule_27 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (isDomainInProof_2 : SubringCondition_12) (singleIdentity_6 : LinearMapRangeCondition) (elimEqMonomial : IntermediateFieldInrInlCondition) (memSubtype_2 : UnivAevalCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) (compContinuousWithinAt_2 : SubMembershipCondition_3) (memSubtype : SubmoduleSubmoduleSubmoduleCondition_2 S)
+theorem existsSubmodule_27 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (isDomainInProof_2 : SubringCondition_12) (singleIdentity_6 : LinearMapRangeCondition) (elimEqMonomial : IntermediateFieldInrInlCondition) (memSubtype_2 : UnivAevalCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) (compContinuousWithinAt_2 : SubMembershipCondition_3) (memSubtype : SubmoduleSubmoduleSubmoduleCondition_2 S)
     (span : SubmoduleAdjoinCondition S) {n C₂ c₁ c₃ c₄ : ℕ} {c₂ : ℕ → ℕ} (_ : n ≤ submoduleInProof_30) (_ : C₂ ≤ submoduleInProof_30) (_ : c₁ ≤ submoduleInProof_30) (_ : c₃ ≤ submoduleInProof_30) (_ : c₄ ≤ submoduleInProof_30)
-    (isDomainFin : ∀ e, PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_2 e (c₂ e)) (hC : ∀ e ≤ n, c₂ e ≤ C₂) (proveClosedDistanceConstraints : PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_4 S n c₁) (abs : PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_5 S n c₃) (signIdentityMatrix : PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_3 n c₄) :
+    (isDomainFin : ∀ e, PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_2 e (c₂ e)) (hC : ∀ e ≤ n, c₂ e ≤ C₂) (argumentInProof_154 : PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_4 S n c₁) (abs : PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_5 S n c₃) (signIdentityMatrix : PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_3 n c₄) :
     ∃ c ≤ PureShimuraBounds.A 20 submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg S n c := by
   obtain ⟨⟨_, memSubtype⟩, _, span⟩ := And.intro (memSubtype n) (span n)
   obtain ⟨c, toAffinePoint, hc⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow ((2 * (2 * .X + 2 * .X ^ c₁ + n ^ 2 * .X) ^ C₂ + 2 + (.X + 1) * .X) + .X * (.X * (2 * .X ^ c₄)) ^ n * .X ^ c₃ +
@@ -69,10 +69,10 @@ theorem existsSubmodule_27 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   refine ⟨c, toAffinePoint.trans (by simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Polynomial.eval_X, Nat.cast_id]; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity), fun D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval ch fixInProof_5 sub finiteSet_5 d Z R m k₀ hp differentiableOnIdentity lt => ?_⟩
   obtain ⟨x, δ, dl, finrankIdentity_2⟩ := singleIdentity_5 D Γ M w Ξ Y s 𝔇 β h ch
   obtain ⟨jt, primrecSucc⟩ := memSubtype D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
-  obtain ⟨Δ, hMultiEqMatrix, cl⟩ := proveClosedDistanceConstraints D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
+  obtain ⟨Δ, hMultiEqMatrix, cl⟩ := argumentInProof_154 D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
   obtain ⟨q, q0, span⟩ := span D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
   replace abs := abs D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval ch fixInProof_5 sub d differentiableOnIdentity
-  obtain ⟨finsuppStrictBound, w1Impl, d1, hz, nz⟩ := logHeightLeFinrank_2 ch
+  obtain ⟨argumentInProof_399, w1Impl, d1, hz, nz⟩ := logHeightLeFinrank_2 ch
   obtain ⟨lv, valueEqZero_22, y2, mvPolynomialBound_2, al⟩ := ch.subMembership
   obtain ⟨x', δ', hSymbol_58, hSingleIdentityEmb⟩ := singleIdentity_5 D _ M w Ξ Y s 𝔇 β h ⟨ch.emb, ch.analyticAtLeTrans, ⟨lv.1, lv.2.1, lv.2.2.1.trans lv.2.2.2, le_rfl⟩, valueEqZero_22, y2, mvPolynomialBound_2, al⟩
   obtain rfl : x = x' := funext fun i => Subtype.ext ((dl i).1.trans (hSymbol_58 i).1.symm)
@@ -141,7 +141,7 @@ theorem existsSubmodule_27 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     (span k (hk ▸ (hj ▸ dvd_mul_right q _).mul_left _)) (fun r a z b u => (primrecSucc r b _).2 (hΛ r a z _ (Finset.mem_subtype.1 u))) fun i => by
       obtain ⟨-, hyInProof_2, a1, a2, a3⟩ := (degreeEqSum_2 _).1 (𝒯.equivFin.symm i).2
       obtain ⟨f, p1, p2⟩ := signIdentityMatrix D Γ M Z hyInProof_2 totalDegreeIffEval lv a2 j₀ (w * k) (le_trans (by
-        rw [hk, mul_comm 2, mul_assoc]; exact Nat.mul_le_mul_left _ (by omega)) (Nat.le_mul_of_pos_left k finsuppStrictBound))
+        rw [hk, mul_comm 2, mul_assoc]; exact Nat.mul_le_mul_left _ (by omega)) (Nat.le_mul_of_pos_left k argumentInProof_399))
       choose r r1 r2 using fun i => mk lv (p1 i)
       have li : LinearIndependent ℂ ((E (𝒯.equivFin.symm i)).mkQ ∘ r) := Fintype.linearIndependent_iff.2 fun a z =>
         congrFun (p2 a fun b hb => by

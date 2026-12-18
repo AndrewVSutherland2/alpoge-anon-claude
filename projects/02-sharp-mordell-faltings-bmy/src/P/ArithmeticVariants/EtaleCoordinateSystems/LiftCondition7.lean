@@ -59,7 +59,7 @@ private theorem indexBound {G G' : ℕ → ℕ} (hG : Lift G G') {g k b i : ℕ}
     (hi : i ≤ 96) : 2 ^ k * b ≤ G' g := by
   have h1 : 2 ^ k ≤ G^[i + 1] g := (Nat.pow_le_pow_right (by norm_num) hk).trans (hG.1.powLeExp hb)
   have h2 : b ≤ G^[i + 1] g := hG.1.up hb (Nat.le_succ i)
-  exact hG.le (hG.1.mulLeMax h1 h2) (by omega)
+  exact hG.le (hG.1.mul_le_iterate_succ h1 h2) (by omega)
 
 private theorem aevalElim_2 {α β F : Type} [CommRing F] (c : α → F) (i : β) (P : MvPolynomial (α ⊕ β) ℤ) :
     aeval (Sum.elim (fun a => C (c a)) X : α ⊕ β → MvPolynomial β F) (pderiv (Sum.inr i) P) =
@@ -249,7 +249,7 @@ private theorem cardStrictBound_15 (hCutEqMin : CharZeroMvPolynomialCondition_8)
       (fun i => aeval (Sum.elim (fun j => C (c j)) X) (S.R i)) (Sum.elim (W.z.val ∘ W.T) ω) μ isIntegralInProof_181.2
       ⟨y, hcondImpl, hNormEqLeMaxRight⟩ (by rw [fractionalIdeal_5, mvPolynomialEqAeval_5]; exact hHt)
     have hl' : l.length ≤ g := hl.trans hdegImpl
-    have hG1Impl : g ≤ G^[1] g := hG.1.bLePow 1 g
+    have hG1Impl : g ≤ G^[1] g := hG.1.le_iterate 1 g
     refine ⟨MvPolynomialSmallAevalIsLeftData.mk S.γ S.U S.H (S.T.erase j) (Function.update S.R j (rename (Sum.map Subtype.val Subtype.val)
         (l.foldr (fun i Q => pderiv (Sum.inr i) Q) H))), c, ⟨?_, ?_, ?_⟩, ⟨⟨isIntegralInProof_181.1, ?_⟩, fun i => ?_, e, he⟩,
       fun j' => ⟨j', rfl⟩, Finset.card_erase_lt_of_mem j.2⟩
@@ -317,7 +317,7 @@ private theorem cardIdentity_205 (hCutEqMin : CharZeroMvPolynomialCondition_8) {
       obtain rfl : u = ⟨e k, (he k).1⟩ := Subtype.ext hk.symm
       exact (hy k).trans (he k).2.symm
     obtain ⟨l, j, hj, hl, hE⟩ := hCutEqMin S.γ ℤ ℚ S.U (Finset.univ.image e) S.H c h isIntegralInProof_181.1 ⟨y, hcondImpl, hyh⟩ hvalImpl
-    have hG1Impl : g ≤ G^[1] g := hG.1.bLePow 1 g
+    have hG1Impl : g ≤ G^[1] g := hG.1.le_iterate 1 g
     refine ⟨MvPolynomialSmallAevalIsLeftData.mk S.γ (S.U.erase j) (Function.update S.H j (rename Subtype.val (l.foldr (fun i P => pderiv i P) h)))
       S.T S.R, c, ⟨?_, ?_, ?_⟩, ⟨⟨hE, isIntegralInProof_181.2⟩, hX, e, fun k => ⟨Finset.mem_erase.mpr ⟨fun hk => hj ?_, (he k).1⟩,
         (he k).2⟩⟩, fun j' => ⟨j', rfl⟩, rfl, Finset.card_erase_lt_of_mem j.2⟩
@@ -385,9 +385,9 @@ private theorem cardStrictBound_17 (hCutEqMin : CharZeroMvPolynomialCondition_8)
     have h1 : Fintype.card E = (g + 1) ^ S.T.card := by simp [E]
     rw [h1]
     refine (Nat.pow_le_pow_right (Nat.succ_pos g) hExpIdentity_3).trans ?_
-    exact hG.1.derivIdealSheafIterate_pow_le (hG.1.addLeMax 1 g) (hG.1.bLePow 1 g)
+    exact hG.1.pow_le_iterate_succ (hG.1.add_le_iterate 1 g) (hG.1.le_iterate 1 g)
   have hb₀ : Fintype.card E + (g + 1) ≤ G^[3] g :=
-    hG.1.add_memInProof hCardEqBy_79 (hG.1.up (hG.1.addLeMax 1 g) (by norm_num))
+    hG.1.add_le_iterate_succ hCardEqBy_79 (hG.1.up (hG.1.add_le_iterate 1 g) (by norm_num))
   have hCardEqBy_101 : MatrixDerivationCondition 2 (Fintype.card E + (g + 1)) Pt := by
     constructor
     · refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun m hm => ?_)
@@ -414,14 +414,14 @@ private theorem cardStrictBound_17 (hCutEqMin : CharZeroMvPolynomialCondition_8)
   obtain ⟨l, j, hj, hl, hE⟩ := hCutEqMin (Fin W.s ⊕ τ) ℚ ℚ S.T (Finset.univ.image Sum.inl)
     (fun i => aeval (Sum.elim (fun j => C (c j)) X) (S.R i)) (Sum.elim (W.z.val ∘ W.T) ω) P isIntegralInProof_181.2
     ⟨y, hcondImpl, hyP⟩ (by rw [← coe_aeval_eq_eval] at hEvalGtElim; exact hEvalGtElim)
-  have hG1Impl : g ≤ G^[1] g := hG.1.bLePow 1 g
+  have hG1Impl : g ≤ G^[1] g := hG.1.le_iterate 1 g
   refine ⟨MvPolynomialSmallAevalIsLeftData.mk (S.γ ⊕ E) (S.U.disjSum Finset.univ) (Sum.elim (fun j => rename Sum.inl (S.H j)) 0) (S.T.erase j)
     (Function.update (fun i => rename (Sum.map Sum.inl id) (S.R i)) j
       (rename (Sum.map id Subtype.val) (l.foldr (fun i Q => pderiv (Sum.inr i) Q) Pt))), Sum.elim c d,
     ⟨?_, ?_, ?_⟩, ⟨⟨disjSumGtRename isIntegralInProof_181.1 d, ?_⟩, fun i => ?_, e.trans Function.Embedding.inl,
       fun k => ⟨Finset.inl_mem_disjSum.mpr (he k).1, (he k).2⟩⟩, ?_, Finset.card_erase_lt_of_mem j.2⟩
   · rw [Fintype.card_sum]
-    exact hG.le (hG.1.add_memInProof (hS.1.trans (hG.1.bLePow 2 g)) hCardEqBy_79) (by norm_num)
+    exact hG.le (hG.1.add_le_iterate_succ (hS.1.trans (hG.1.le_iterate 2 g)) hCardEqBy_79) (by norm_num)
   · intro i
     rcases i with i | e
     · exact sizeInProof_2 (submoduleMatrixRename (hS.2.1 i) Sum.inl_injective) (hG.le hG1Impl (by norm_num))

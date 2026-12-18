@@ -79,14 +79,14 @@ theorem submoduleMemCoprime (hS : NeZeroMeasurableConditionCondition) :
   have hSubmoduleIdentity_114 : ((submoduleInProof_35 * M : ℕ) : ℝ) ≤ Real.exp (sc.T / 2) :=
     (Real.log_le_iff_le_exp (by rw [hNM]; positivity)).1 hMeasureLeAdd
   have hexpImpl : Real.exp (sc.T / 2) ≤ Real.exp sc.T := Real.exp_le_exp.2 (by linarith)
-  have hConstantCoeffEqZero_2 : (q₀ : ℝ) ^ m * sc.T ^ cF ≤ q' :=
+  have argumentInProof_408 : (q₀ : ℝ) ^ m * sc.T ^ cF ≤ q' :=
     le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ coefficientNormInProof (by omega)) (by positivity)) hq'
   have injectiveAlgebraMap_26 : ParWidthFactorialBoundTestData cF sc g := ParWidthFactorialBoundTestData.mono (by omega) hR
   have errInProof_15 : (g.β * sc.T) ^ cF ≤ sc.G := le_trans (pow_le_pow_right₀ hMulEqLeTrans_5 (by omega)) hG
   have hEBound : sc.e * sc.T ^ 20 ≤ 1 := by
-    have memComplSingletonIff : (sc.T ^ (cF + 30))⁻¹ ≤ (sc.T ^ 20)⁻¹ :=
+    have argumentInProof_436 : (sc.T ^ (cF + 30))⁻¹ ≤ (sc.T ^ 20)⁻¹ :=
       inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by omega))
-    have := mul_le_mul_of_nonneg_right (qIdentity.trans memComplSingletonIff) (by positivity : (0 : ℝ) ≤ sc.T ^ 20)
+    have := mul_le_mul_of_nonneg_right (qIdentity.trans argumentInProof_436) (by positivity : (0 : ℝ) ≤ sc.T ^ 20)
     rwa [inv_mul_cancel₀ (by positivity)] at this
   obtain ⟨r, B'', hMinGt_2⟩ := BSubRightTheory.finsuppIdentity (M := M) X₁ E X' hU
   obtain ⟨naturalInProof_47, hOneIdentity_15, hVr, hIsUnitEqBy, hWcImpl, hXLeExp, hXB, indepInProof_55, bInProof_3⟩ := BSubRightTheory.bGt hMinGt_2
@@ -168,7 +168,7 @@ theorem submoduleMemCoprime (hS : NeZeroMeasurableConditionCondition) :
     linarith
   have h1 := distLeMul_10 w Jst J (submoduleInProof_35 := 1) le_rfl (fun P _ => Nat.coprime_one_left _) hLocIdentity_39 hcardB hXLeExp hXB
     (fun b : ZMod (submoduleInProof_35 * M) => ((b.val : ℕ) : ℤ)) hIsUnitEqBy ((BSubRightTheory.submoduleZModLeSubmodule hMinGt_2).trans hAlgebraMapIdentity_39)
-  have h3 := hF w sc g injectiveAlgebraMap_26 errInProof_15 q₀ hq₀ hMulLeMulOfNonnegLeftIdentity_3 l L hAlgebraMapEqLL hL a m hm hst hle hon hIcoInclusion q' hConstantCoeffEqZero_2 M hMaxEqBy_16 hLogEqLeTrans_9 labOfApply B'' X' hBX
+  have h3 := hF w sc g injectiveAlgebraMap_26 errInProof_15 q₀ hq₀ hMulLeMulOfNonnegLeftIdentity_3 l L hAlgebraMapEqLL hL a m hm hst hle hon hIcoInclusion q' argumentInProof_408 M hMaxEqBy_16 hLogEqLeTrans_9 labOfApply B'' X' hBX
   have hC := ζ'.cell M hMaxEqBy_16 hLogEqLeTrans_9 labOfApply B'' X' hBX
   have hlowImpl := PairMemDomUpperData.AtTopMeasureCondition.mulLeMatrix w Jst hIsUnitEqBy hLocEqLocGt carrierInProof_20
   have key := SqrtSqBTheory.distLeB_3 w.A naturalInProof_47 bInProof_4 bInProof_3 indepInProof_55 hFDivisibility hVfImpl hWcImpl (Jst.mean _ hIsUnitEqBy) (labOfApply.mean _ hOneIdentity_15)

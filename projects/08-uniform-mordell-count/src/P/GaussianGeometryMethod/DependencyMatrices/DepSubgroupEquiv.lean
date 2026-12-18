@@ -11,7 +11,7 @@ variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι :
   {dep : ι → ℕ} {τ : ι → ℝ≥0}
 
 theorem DepPrimesMatrixDepData.DepSubMembershipFinDepData.finrankIdentityGeDep (hR : ArithmeticCondition_7) {a : DepPrimesMatrixDepData K dep τ} (hK : K.LamLowDepData) (V : a.DepSubMembershipFinDepData)
-    {g : subgroupEquiv} {z : ι → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
+    {g : mixedRenamingGroup} {z : ι → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
     (hoff : subalgebraMvPolynomial (submoduleInProof_21 g a.F) (G.finrankIdentity dep z a.F) K.π) :
     K.subsemiringMvPolynomial (G.finrankIdentity dep z a.F) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.x s t) ((1 : ℕ) * K.erImpl 52) 90 1 := by
   have L := hR K hK (matrixInProof_2 dep)
@@ -21,7 +21,7 @@ theorem DepPrimesMatrixDepData.DepSubMembershipFinDepData.finrankIdentityGeDep (
   simpa using h₃
 
 theorem DepPrimesMatrixDepData.DepSubMembershipFinDepData.stepSpecialisesElim (hS : DepCondition_7) {a : DepPrimesMatrixDepData K dep τ} (hK : K.LamLowDepData)
-    (depInProof_133 : DepTauCardDepData K dep τ) (V : a.DepSubMembershipFinDepData) {g : subgroupEquiv} {z : ι → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ)
+    (depInProof_133 : DepTauCardDepData K dep τ) (V : a.DepSubMembershipFinDepData) {g : mixedRenamingGroup} {z : ι → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ)
     (hw : DepCondition_2 s t)
     (h : K.subsemiringMvPolynomial (G.finrankIdentity dep z a.F) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.x s t) ((1 : ℕ) * K.erImpl 52) 90 1) :
     a.submoduleInProof_47 (cardPos_2 A g ((V.x s t).step l)) (a.specialisesElim z s t l) (1 / (K.Q : ℝ) ^ 32) 3 := by
@@ -32,7 +32,7 @@ theorem DepPrimesMatrixDepData.DepSubMembershipFinDepData.stepSpecialisesElim (h
 
 theorem depSubgroupEquiv : DepConditionCondition_21 := by
   intro _ hR hF hS hO A d n ι _ _ K dep τ a hK depInProof_133 V
-  have existsMatrixFull : ∀ (g : subgroupEquiv) z s t (l : ℤ), DepCondition_2 s t → subalgebraMvPolynomial (submoduleInProof_21 g a.F) (G.finrankIdentity dep z a.F) K.π →
+  have existsMatrixFull : ∀ (g : mixedRenamingGroup) z s t (l : ℤ), DepCondition_2 s t → subalgebraMvPolynomial (submoduleInProof_21 g a.F) (G.finrankIdentity dep z a.F) K.π →
       a.submoduleInProof_47 (cardPos_2 A g ((V.x s t).step l)) (a.specialisesElim z s t l) (1 / (K.Q : ℝ) ^ 32) 3 ∧
       (s ≤ t → a.submoduleInProof_47 (cardPos_2 A g ((V.x s t).step l)) (a.specialisesElim 0 s t l) (1 / (K.Q : ℝ) ^ 32) 3) := by
     intro g z s t l hw hoff

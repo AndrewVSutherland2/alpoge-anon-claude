@@ -50,7 +50,7 @@ private theorem iocIdentity_20 (hY : NumberFieldFinrankCondition_10.AntiAntitone
   simpa only [← neg_add, Finset.sum_neg_distrib, neg_le_neg_iff] using neg
 end Order
 
-section OnePointZModCondition
+section SampleClassTuple
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y y' : M.F} {ρ ρ' : ℕ}
 
 private theorem iocIdentity_21 (h : BinaryForms.IsIntegerStepWithin y ρ) (φ : M.Sub Unit → ℝ) (k : ℕ) :
@@ -100,7 +100,7 @@ theorem ceilNonposCastOne (U : M.Sub Unit) : BinaryForms.IsIntegerStepWithin (L2
   have low : ((⌈a⌉ : ℤ) : ℝ) ≤ 0 ↔ a ≤ 0 := by exact_mod_cast Int.ceil_le (z := 0)
   have high : ((⌈a⌉ : ℤ) : ℝ) ≤ 1 ↔ a ≤ 1 := by exact_mod_cast Int.ceil_le (z := 1)
   simp only [L2Filtration.stepEqBot_2, low, high]
-end OnePointZModCondition
+end SampleClassTuple
 
 section BoundCondition
 variable {L : Type*} [CompleteRankLattice L] {y y' w w' : L2Filtration L}
@@ -136,25 +136,25 @@ end BoundCondition
 section HyperbolicUniformPointsCondition
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y y' : A.M.F} {ρ ρ' : ℕ}
 
-private theorem iocIdentity_5 (xEqZero : A.IsFiniteStepGenerated y) (h : BinaryForms.IsIntegerStepWithin y ρ) :
+private theorem iocIdentity_5 (argumentInProof_444 : A.IsFiniteStepGenerated y) (h : BinaryForms.IsIntegerStepWithin y ρ) :
     d.D y = -∑ i ∈ Finset.Ioc (-(ρ : ℤ)) ρ, d.deg (y.step i) := by
-  simpa only [d.trivIdentity, d.trivEqDeg] using d.iocIdentity_2 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) xEqZero h
+  simpa only [d.trivIdentity, d.trivEqDeg] using d.iocIdentity_2 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) argumentInProof_444 h
 
-theorem addBound_47 (xEqZero : A.IsFiniteStepGenerated y) (closeInProof : A.IsFiniteStepGenerated y') (h : BinaryForms.IsIntegerStepWithin y ρ) (h' : BinaryForms.IsIntegerStepWithin y' ρ') (hc : StepCondition_4 y y') :
+theorem addBound_47 (argumentInProof_444 : A.IsFiniteStepGenerated y) (closeInProof : A.IsFiniteStepGenerated y') (h : BinaryForms.IsIntegerStepWithin y ρ) (h' : BinaryForms.IsIntegerStepWithin y' ρ') (hc : StepCondition_4 y y') :
     d.D (y ⊞₂ y') = d.D y + d.D y' := by
-  rw [iocIdentity_5 d (xEqZero.box closeInProof) (h.box h'), iocIdentity_5 d xEqZero h, iocIdentity_5 d closeInProof h', iocIdentity_11 h h' hc, neg_add]
+  rw [iocIdentity_5 d (argumentInProof_444.box closeInProof) (h.box h'), iocIdentity_5 d argumentInProof_444 h, iocIdentity_5 d closeInProof h', iocIdentity_11 h h' hc, neg_add]
 
 theorem logBoundIdentity_4 (h : BinaryForms.IsIntegerStepWithin y ρ) (h' : BinaryForms.IsIntegerStepWithin y' ρ') (hc : StepCondition_4 y y') (z : A.M.F) (r : ℕ) (t : ℚ) :
     d.logBound_16 (y ⊞₂ y') z (ρ + ρ') r t = d.logBound_16 y z ρ r t + d.logBound_16 y' z ρ' r t :=
   iocIdentity_11 h h' hc fun U =>
     d.supportGtLog (ArithmeticGaussianGeometry.subInProof_37 z r) (matrixInProof_110 t r) U - FiniteMassSubmoduleSystem.rank U * (z.firstMoment * Real.log |(t : ℝ)|)
 
-theorem scalarColumnImageIdentity_10 (ℓ : Nat.Primes) (U U' : A.M.Sub Unit) : A.scalarColumnImage ℓ (L2Filtration.ofLatticeElement U) (L2Filtration.ofLatticeElement U') = A.localJoinDefect ℓ U U' := by
+theorem localBoxSumDefectIdentity_10 (ℓ : Nat.Primes) (U U' : A.M.Sub Unit) : A.localBoxSumDefect ℓ (L2Filtration.ofLatticeElement U) (L2Filtration.ofLatticeElement U') = A.localJoinDefect ℓ U U' := by
   have m := supportMonomialIff.2 (ceilNonposCastOne U)
   have m' := supportMonomialIff.2 (ceilNonposCastOne U')
   have levels : Finset.Ioc (-(2 * (1 : ℕ) : ℤ)) (2 * (1 : ℕ)) = {-1, 0, 1, 2} := by decide
   have hIccIdentity_5 : Finset.Icc (-((1 : ℕ) : ℤ)) (1 : ℕ) = {-1, 0, 1} := by decide
-  rw [ArithmeticGaussianGeometry.scalarColumnImageEqIoc ℓ one_pos m m']
+  rw [ArithmeticGaussianGeometry.localBoxSumDefectEqIoc ℓ one_pos m m']
   simp only [m.stepEqIcc one_pos m', div_one, Nat.floor_natCast, levels, hIccIdentity_5]
   norm_num [L2Filtration.stepEqBot_2, ArithmeticGaussianGeometry.subEqBot, ArithmeticGaussianGeometry.localJoinDefect]
   rw [(A.pl ℓ).T.rel_eq_zero_of_le le_sup_left, (A.pl ℓ).T.rel_eq_zero_of_le (le_sup_of_le_right le_sup_left),
@@ -169,11 +169,11 @@ theorem primesLogEqDeg {U U' : A.M.Sub Unit} (h : A.IsStepGenerated U) (h' : A.I
     rw [L2Filtration.natAbsIdentity_2, boxMidIdentityEq, L2Filtration.natAbsIdentity_2, boxMidIdentityEq, L2Filtration.natAbsIdentity, ← boxIdentity, L2Filtration.iInfMonoEq]
   have chain := addBound_47 d (ArithmeticGaussianGeometry.IsFiniteStepGenerated.adjoinEqTop (h.sup h')) (ArithmeticGaussianGeometry.IsFiniteStepGenerated.adjoinEqTop (h.inf h')) (ceilNonposCastOne _) (ceilNonposCastOne _)
     (stepCondition_14 inf_le_sup)
-  simp only [ArakelovDegree.primesLog, box, d.natAbsEqMul_2, chain, d.degIdentity, ArithmeticGaussianGeometry.scalarColumnImageIdentity_6, ArithmeticGaussianGeometry.scalarColumnImageIdentity_5, scalarColumnImageIdentity_10,
+  simp only [ArakelovDegree.primesLog, box, d.natAbsEqMul_2, chain, d.degIdentity, ArithmeticGaussianGeometry.localBoxSumDefectIdentity_6, ArithmeticGaussianGeometry.localBoxSumDefectIdentity_5, localBoxSumDefectIdentity_10,
     mul_left_comm _ (t : ℝ), tsum_mul_left]
   ring
 
-theorem distBound_29 (xEqZero : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y ρ) (a : ℝ≥0) : ∃ w, A.IsFiniteStepGenerated w ∧ d.D w ≤ d.D y ∧
+theorem distBound_29 (argumentInProof_444 : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y ρ) (a : ℝ≥0) : ∃ w, A.IsFiniteStepGenerated w ∧ d.D w ≤ d.D y ∧
     dist w (y.truncate a).shiftByNegFirstMoment ≤ 2 ∧ BinaryForms.IsIntegerStepWithin w (2 * ⌈(a : ℝ)⌉₊) ∧ StepCondition_5 w y := by
   have hm := TransIsBigOCeilLtAddOneTheory.matrixIdentity_7 A
   set n := ⌈(a : ℝ)⌉₊
@@ -182,7 +182,7 @@ theorem distBound_29 (xEqZero : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsI
   have low : -(n : ℤ) ≤ ⌈-m⌉ := by
     exact_mod_cast (show -(n : ℝ) ≤ ⌈-m⌉ by linarith [(abs_le.1 mean).2, Int.le_ceil (-m)])
   have high : ⌈-m⌉ ≤ n := Int.ceil_le.2 (by push_cast; linarith [(abs_le.1 mean).1])
-  refine ⟨(y.truncate n).shift (⌈-m⌉ : ℤ), (xEqZero.inlConditionLeDist n).natAbsInProof _, (TransIsBigOCeilLtAddOneTheory.natAbsIdentity_5 d _ _).trans_le (d.negLeNegIntegralMonoLe xEqZero n),
+  refine ⟨(y.truncate n).shift (⌈-m⌉ : ℤ), (argumentInProof_444.inlConditionLeDist n).natAbsInProof _, (TransIsBigOCeilLtAddOneTheory.natAbsIdentity_5 d _ _).trans_le (d.negLeNegIntegralMonoLe argumentInProof_444 n),
     ?_, ((TransIsBigOCeilLtAddOneTheory.lowCeilLe hy n).natAbsInProof _).mono (by omega), (stepCondition_21 y n).natAbsInProof _⟩
   have shift : dist ((y.truncate n).shift (⌈-m⌉ : ℤ)) (y.truncate n).shiftByNegFirstMoment ≤ 1 := by
     have e : (y.truncate n).shift (⌈-m⌉ : ℤ) = (y.truncate n).shiftByNegFirstMoment.shift (⌈-m⌉ + m) := by

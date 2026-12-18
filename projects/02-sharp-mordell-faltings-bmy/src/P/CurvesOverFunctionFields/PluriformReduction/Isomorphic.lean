@@ -32,14 +32,14 @@ theorem CondSuccCondition.mul (h : CondSuccCondition b.1 c l) (h' : CondSuccCond
   · exact mul_lt_one_of_nonneg_of_lt_one_right h.le (by simp) h'
   · exact mul_lt_one_of_nonneg_of_lt_one_right (b.algebraMapLeOne_2 _) (by simp) h
 
-theorem CondSuccCondition.isomorphicImpl (h : CondSuccCondition b.1 c l) (h' : CondSuccCondition b.1 c l') : l = l' := by
+theorem CondSuccCondition.unique (h : CondSuccCondition b.1 c l) (h' : CondSuccCondition b.1 c l') : l = l' := by
   by_contra e
   have := h.intermediateFieldGt h'
   rw [CondSuccCondition, sub_self, zero_sub, Valuation.map_neg, b.algebraMapEqOne (sub_ne_zero.2 e)] at this
   exact lt_irrefl _ this
 
 theorem CondSuccCondition.cEqOne (h : CondSuccCondition b.1 c l) (hl : l ≠ 0) : b.1 c = 1 :=
-  h.le.antisymm (not_lt.1 fun e => hl (h.isomorphicImpl (by simpa [CondSuccCondition] using e)))
+  h.le.antisymm (not_lt.1 fun e => hl (h.unique (by simpa [CondSuccCondition] using e)))
 
 theorem sumMembership_18 {κ : Type} (s : Finset κ) {f : κ → Ω} {g : κ → L} (h : ∀ x ∈ s, CondSuccCondition b.1 (f x) (g x)) :
     CondSuccCondition b.1 (∑ x ∈ s, f x) (∑ x ∈ s, g x) := by

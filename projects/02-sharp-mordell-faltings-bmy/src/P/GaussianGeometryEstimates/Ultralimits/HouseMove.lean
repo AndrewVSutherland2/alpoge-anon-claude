@@ -119,7 +119,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   obtain ⟨h0, -, hT, -, -, -, -, ArithmeticActionSpanBoundCondition⟩ := un.height
   obtain ⟨-, -, -, x1, hLeTransIdentity_7⟩ := un.range
   have hObj := un.lamBinEntropy_2.2.2.1
-  have hAlgebraMapNeZero_2 := hN.arithmeticOrder.1
+  have argumentInProof_406 := hN.arithmeticOrder.1
   have hMulLeftCancelIdentity := un.placeForm.1
   have U : (100 : ℝ) ≤ L.U := by exact_mod_cast hN.arithmeticAllDegreesFormLe.1
   have hAddEqAddMul : c * L.ε ≤ L.U * L.ε := mul_le_mul_of_nonneg_right (Nat.cast_le.2 cUImpl) (by linarith)
@@ -134,7 +134,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   have int := (house (0 : A.idealMvPowerSeries) 0).2.2.2.2.2.2.1
   have scale : ∀ (N : ℕ) (x : A.M.F), A.D ((N : ℝ≥0) • x) = N * A.D x := fun N x => by
     rw [← A.natAbsIdentity_5 _ 0, A.natAbsEqMul_2, NNReal.coe_natCast]
-  have existsMatrixFull : ∀ a : subgroupEquiv, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a obj.1
+  have existsMatrixFull : ∀ a : mixedRenamingGroup, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a obj.1
   have steps : ∀ i, ∃ f : Nat.Primes → ℝ, PrimePadicValNatCondition f ((L.U : ℝ) ^ 13 * L.top + logInProof_6 L.S.c₀ (L.U ^ 13) L.ρ (L.U ^ 13)) ∧
       ∀ (q : Nat.Primes) (m : ℕ), 0 < m → f q ≤ 1 → |(t i : ℝ)| * ((q : ℕ) : ℝ) ^ m ≤ Real.exp Y → dist
         ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • g (t i * (q : ℕ) ^ m) • y)) ≤ m * (5 * (L.U * L.ε)) := fun i => by
@@ -164,7 +164,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
         ((mul_le_mul_of_nonneg_left (by
           rw [← Int.cast_abs, abs_neg, abs_of_nonneg (by omega)]
           exact_mod_cast v.2) (abs_nonneg _)).trans (ht i).2)⟩)
-    have close : ∀ (N : ℕ) (a : subgroupEquiv), (N : ℝ) ≤ Real.exp Y → L.S.SubmoduleFinrankBoundCondition Z (matrixInProof_31 top bot (fun _ => (N : A.idealMvPowerSeries)) (submoduleIdentityCard u w))
+    have close : ∀ (N : ℕ) (a : mixedRenamingGroup), (N : ℝ) ≤ Real.exp Y → L.S.SubmoduleFinrankBoundCondition Z (matrixInProof_31 top bot (fun _ => (N : A.idealMvPowerSeries)) (submoduleIdentityCard u w))
         (cardIffValuationIdentity o) (a • y) (c * L.ε) (95 * L.π) (c * L.μ₁ + 2 * (2 * L.J)) → ∀ (q : Nat.Primes) (m : ℕ),
         dist ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • ((L.U ^ 13 : ℕ) : ℝ≥0)⁻¹ • C.ringHomBound N)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • a • y)) ≤
           m * (2 * (L.U * L.ε) + 2 * L.ε) := fun N a hN' r q m => by
@@ -210,18 +210,18 @@ theorem houseMove_2 : TypConditionCondition_9 := by
       rw [Nat.cast_pow (q : ℕ) m] at d₁
       refine (dist_triangle4 _ _ _ _).trans ((add_le_add (add_le_add d₀ d₂) d₁).trans ?_)
       linarith [mul_le_mul_of_nonneg_left (show 2 + 5 * L.ε ≤ L.U * L.ε by nlinarith) (zero_le_one.trans m1)]
-  choose f sumsImpl isOpenMemTarget using steps
+  choose f argumentInProof_160 isOpenMemTarget using steps
   have primrecInProof_3 : 0 < L.U ^ 6 := pow_pos (by have := hN.arithmeticAllDegreesFormLe.1; omega) 6
   have hObjIdentity := obj.1.smul ((L.U ^ 6 : ℕ) : ℝ≥0)
   have col := (L.S.bGt.box.box _ y' (L.U ^ 6 * L.ρ) (Nat.mul_pos primrecInProof_3 (by have := un.weight.2.2.2; omega)) hObjIdentity obj'.1
     (obj.2.1.smul _) (obj'.2.1.mono (Nat.le_mul_of_pos_left _ primrecInProof_3))).1
   have d1 := A.one_le_dim
   obtain ⟨q, hq, small⟩ := oneStrictBound_7 (𝒬 := 𝒬) (X := L.μ₁ / 12 + A.dim * (2 * L.J)) (g := fun q =>
-    A.B.scalarColumnImage q (((L.U ^ 6 : ℕ) : ℝ≥0) • y) y' + ∑ i, f i q + padicValInt q (Algebra.norm ℤ s)) (by
+    A.B.localBoxSumDefect q (((L.U ^ 6 : ℕ) : ℝ≥0) • y) y' + ∑ i, f i q + padicValInt q (Algebra.norm ℤ s)) (by
       simp only [add_mul, Finset.sum_add_distrib, Finset.sum_mul]
       refine add_le_add ?_ ?_
       · have a := col.2 𝒬
-        have b := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (sumsImpl i).2 𝒬
+        have b := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (argumentInProof_160 i).2 𝒬
         rw [scale, Nat.cast_pow (α := ℝ)] at a
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Finset.sum_comm] at b
         have powerSeries := h0.trans hT
@@ -237,10 +237,10 @@ theorem houseMove_2 : TypConditionCondition_9 := by
       linarith [mul_le_mul_of_nonneg_left hPowIdentity_41 (zero_le_one.trans d1),
         le_mul_of_one_le_left (show 0 ≤ L.μ₁ by linarith) d1]) many)
   have s₁ := col.1 q
-  have s₂ := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (sumsImpl i).1 q
+  have s₂ := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (argumentInProof_160 i).1 q
   have s₃ := Nat.cast_nonneg (α := ℝ) (padicValInt q (Algebra.norm ℤ s))
   refine ⟨q, (offInProof q hq).1, (offInProof q hq).2, isCoprimeInProof_8 sne (by linarith), fun m m0 => ⟨?_, fun i =>
-    isOpenMemTarget i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (sumsImpl i).1 q) (Finset.mem_univ i)])⟩⟩
+    isOpenMemTarget i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (argumentInProof_160 i).1 q) (Finset.mem_univ i)])⟩⟩
   have m1 : (1 : ℝ) ≤ m := by exact_mod_cast m0
   have cross : (A.natDegreeNeEval_2 q).b ((m : ℝ≥0) • y') ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) - conePairing ((m : ℝ≥0) • y).shiftByNegFirstMoment ((m : ℝ≥0) • y').shiftByNegFirstMoment ≤ _ :=
     L.S.bGt.twist.cross q y y' L.ρ (L.U ^ 6) m obj.1 obj'.1 obj.2.1 obj'.2.1 primrecInProof_3

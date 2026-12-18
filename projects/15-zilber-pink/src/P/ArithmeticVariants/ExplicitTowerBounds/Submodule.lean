@@ -1,6 +1,6 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.FiniteDimensionalFinrankCondition
 
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 
 open Module
 open scoped Pointwise
@@ -67,4 +67,4 @@ theorem submoduleInProof_200 : FiniteDimensionalFinrankCondition_5 := by
     Algebra.adjoin_le fun x hx => hle 1 (by rw [pow_one]; exact Submodule.subset_span (by simp [hx]))
   exact fun x hx => hA hx
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

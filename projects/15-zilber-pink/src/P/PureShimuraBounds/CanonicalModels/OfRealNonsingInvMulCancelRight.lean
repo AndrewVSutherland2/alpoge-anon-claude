@@ -143,7 +143,7 @@ theorem charPIsLocalRing {φ : Matrix (Fin D.n) (Fin H.n) ℚ} (h : matrixInProo
       have s := p2 _ rfl
       have t := d2 P p (by rw [ofNatCond, mul_assoc, mul_assoc, ← (L.st P p).1]; simp only [← mul_assoc, s])
       rw [ofNatCond, linearMapEqDet p.1 (L.st P p).1, (L.st P p).2, mul_one, det_eq_prod_roots_charpoly, Multiset.prod_eq_pow_single μ
-        fun ν d k => (mulVecMulVecMulAddNe p.1 s k).resolve_right fun ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ => d (smul_left_injective ℂ finsuppStrictBound (w2Impl.symm.trans ((p1 w).1 w1Impl)))] at t
+        fun ν d k => (mulVecMulVecMulAddNe p.1 s k).resolve_right fun ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ => d (smul_left_injective ℂ argumentInProof_399 (w2Impl.symm.trans ((p1 w).1 w1Impl)))] at t
       obtain ⟨k, hk⟩ := Nat.dvd_factorial (Multiset.count_pos.2 (pNeNatDegree.2 ⟨v, v0, show renameEqCoeff P (c.map ofReal) *ᵥ v = μ • v by
         rw [renameEqCoeff, s, add_mulVec, sub_mulVec, ← mulVec_mulVec, (p1 v).2 e, one_mulVec, sub_self, add_zero, e]⟩))
         ((Multiset.count_le_card _ _).trans ((Polynomial.card_roots' _).trans (by simpa using l)))

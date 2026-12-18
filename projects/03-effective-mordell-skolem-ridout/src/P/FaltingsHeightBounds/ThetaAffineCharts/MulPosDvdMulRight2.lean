@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.HeightBaseChange.ArithmeticAbelianHeightsCondition5
+public import P.FaltingsHeightBounds.HeightBaseChange.ThetaModelFiniteLocalLowerBound
 
 @[expose] public section
 

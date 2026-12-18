@@ -39,13 +39,13 @@ theorem elimDistinct (o : AllData) (a : ValInvImpTheory.SubmoduleSubmoduleCondit
     mvPowerSeriesDegree := fun D C s K N g d J f => natDegreeNeEval_2 7 (allDataValuationIdentity o D C s K N g d J f) fun R b ⟨c, t, u, v, w⟩ =>
       ⟨_, le_rfl, mvPowerSeriesDegree (EvalMonomialProdPUnitTheory.pts PureShimuraBounds.K.ForAllDataInProof.intermediateFieldInProof_10) D C s K N g R f b c t d J u v w⟩
     gen := fun {D C} s {K N} g f ζ z => matrixGt_32 5 (TrdegOverCondition.gen (topInProof_34 o) g z) fun R b ⟨c, t, u, v⟩ =>
-      let ⟨n, l, h⟩ := EvalMonomialProdPUnitTheory.gen PureShimuraBounds.K.ForAllDataInProof.affineHeightImpl (EvalMonomialProdPUnitTheory.pts PureShimuraBounds.K.ForAllDataInProof.intermediateFieldInProof_10) D C s K N g R f b c t ζ u v; ⟨n, ValInvImpTheory.powIdentity_2 l, _, le_rfl, h⟩
+      let ⟨n, l, h⟩ := EvalMonomialProdPUnitTheory.gen PureShimuraBounds.K.ForAllDataInProof.size_bound_of_algebraic_over (EvalMonomialProdPUnitTheory.pts PureShimuraBounds.K.ForAllDataInProof.intermediateFieldInProof_10) D C s K N g R f b c t ζ u v; ⟨n, ValInvImpTheory.powIdentity_2 l, _, le_rfl, h⟩
     hb := fun S D s t => natDegreeNeEval_2 30 (frameSubmoduleSubmoduleLie o S D s t) fun _ _ ⟨⟨R, l, i⟩, _⟩ => (hbnImpl (allDataHcomapRange o) (subringInProof_46 o) (subgroupZMod_20 o)
       (allDataLieTheor o) (yUCondition o) (valuationSubalgebra o) (uniformPointsSubring o) S D R s t i).imp fun _ h => ⟨h.1.trans (matrixInProof_19 _ l), h.2⟩
     cn := hMap_11.grpRed_2
     rangeLeStar := hMap_11.grpRed (derivationCondition_4 o) (subalgebraInProof_55 o) (subgroupZModSubmodule o) (hMap_11.vIdentityToLin (vIdentitySubalgebra o))
     ce := hMap_11.redReplace (derivationCondition_4 o) (subalgebraInProof_55 o) }
-theorem ackBound_7 {h : ℕ} (b : ContainsSpecialLinearImpl R) (e : h ≤ 99 := by decide) : letI := pxImpl R; ValuationSubringValuationCondition (mvPolynomialInProof_3 h) R ≤ ack 8 R := by
+theorem ackBound_7 {h : ℕ} (b : IsLarge R) (e : h ≤ 99 := by decide) : letI := pxImpl R; ValuationSubringValuationCondition (mvPolynomialInProof_3 h) R ≤ ack 8 R := by
   letI := pxImpl R
   have t : ∀ x, 2 ^ (x + 2) ≤ ack 3 x := fun x => by have := Nat.two_pow_pos x; rw [ack_three, pow_add, pow_add]; omega
   have a : ∀ k, ValuationSubringValuationCondition k R ≤ A (2 * k) R := fun k => by
@@ -58,14 +58,14 @@ theorem ackBound_7 {h : ℕ} (b : ContainsSpecialLinearImpl R) (e : h ≤ 99 := 
       exact ack_mono_right 6 (le_trans (by rw [pow_add]; unfold ValuationSubringValuationCondition at *; omega) ((t _).trans (ack_le_ack (by decide) i)))
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' ((by decide : 1 ≤ 65536).trans b)
   have c : mvPolynomialInProof_3 h ≤ 2 ^ (r - 1) := ((Nat.pow_le_pow_left (show Nat.pow 10 100 ≤ 2 ^ 400 by decide) h).trans_eq (pow_mul 2 400 h).symm).trans
-    (Nat.pow_le_pow_right two_pos (by unfold ContainsSpecialLinearImpl at b; omega))
+    (Nat.pow_le_pow_right two_pos (by unfold IsLarge at b; omega))
   have d := @Nat.lt_two_pow_self r
   have f : 2 ^ (r - 1) ≤ 2 ^ r := Nat.pow_le_pow_right two_pos (r.sub_le 1)
   rw [ack_succ_succ 7]
   exact (a _).trans ((J.ackBound_14 6 _ _).trans (ack_mono_right 7 (le_trans (by rw [pow_add]; omega) ((t r).trans (ack_mono_left r (by decide))))))
 theorem exit : SubmoduleSubringCondition_2 := fun w S D R r₀ _ s i r2 l => by
   letI := pxImpl R
-  have o : AllData := ⟨w.valuationSubringValuation, w.ch⟩
+  have o : AllData := ⟨w.zeroFreeStrip, w.ch⟩
   haveI := elimDistinct o i.abs
   have x : ((IsOpenIsConnectedCondition S D).depGt ((subringInProof_5 D).depGt (subringInProof_5 r₀))).p R :=
     ⟨⟨R, le_rfl, i⟩, ⟨⟨R, le_rfl, let ⟨_, _, h, _⟩ := i.env; h.1⟩, R, le_rfl, fun c => (i.valuationInProof_5 c).2.1⟩, l⟩

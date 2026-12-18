@@ -52,7 +52,7 @@ theorem mulBoundInProof_167 (hT : TendstoNhdsCondition sc) : 60 * √(sc.e * sc.
 theorem matrixFam {a b : σ → ℕ → ℝ → ℝ≥0} {Q : σ → ℕ} [∀ α, NeZero (Q α)]
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α)) (J' : ∀ α, w.AtTopMeasureCondition sc (Q α) (b α)) {X : MixedSampleSpace → ∀ α, ZMod (Q α)}
     (hX : IsUniformLocal X) :
-    |conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) -
+    |conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) -
              ∑ α, rangeIoi sc.n (a α) (b α)| ≤ 100 * sc.e * sc.T * Fintype.card σ := by
   classical
   have hXc := (iffCardSubmoduleIndep (E := fun α ω => X ω α)).1 hX
@@ -60,7 +60,7 @@ theorem matrixFam {a b : σ → ℕ → ℝ → ℝ≥0} {Q : σ → ℕ} [∀ �
     fun α => ⟨(J α).fix _ (hXc.1 α), (J α).mean _ (hXc.1 α)⟩
   have prodEqMul : ∀ α, (J' α).Y (fun o => X o α) ∈ submoduleMatrix_14 w.A (fun o => X o α) :=
     fun α => ⟨(J' α).fix _ (hXc.1 α), (J' α).mean _ (hXc.1 α)⟩
-  have hip : conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) =
+  have hip : conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) =
       ∑ α, conePairing ((J α).Y fun o => X o α) ((J' α).Y fun o => X o α) :=
     InvLeInvMulLtMulTheory.matrixIdentity_82 hXc.2 m1 prodEqMul
   rw [hip, ← Finset.sum_sub_distrib]
@@ -92,15 +92,15 @@ theorem mulIdentity_498 (n : ℕ) (c : ℝ≥0) (a : ℕ → ℝ → ℝ≥0) :
 
 theorem famGtCard_2 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (c : ℝ≥0) (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α))
     (J' : ∀ α, w.AtTopMeasureCondition sc (Q α) (c • p α)) :
-    CondSuccCondition (FamImpl.smul c (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    CondSuccCondition (FamImpl.smul c (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       ((1 + c) * (10 * √(sc.e * sc.T * Fintype.card σ))) := by
   intro X hX
   have h11Impl := abs_le.1 (matrixFam J J hX)
   have memComplSingletonIff_2 := abs_le.1 (matrixFam J' J' hX)
   have h12 := abs_le.1 (matrixFam J J' hX)
   simp only [mulIdentity_458, mulIdentity_498, ← Finset.mul_sum] at memComplSingletonIff_2 h12
-  set x := (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
-  set z := (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
+  set x := (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
+  set z := (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
   set G := ∑ α, rangeIoi sc.n (p α) (p α)
   set E := 100 * sc.e * sc.T * Fintype.card σ
   have hc : (0 : ℝ) ≤ c := c.2
@@ -130,9 +130,9 @@ theorem integrableOnGtIoi_14 {f g : ℝ → ℝ≥0} (hf : Measurable f) (hg : M
     rw [Set.indicator_of_mem (show μ ∈ Set.Ioo 1 L from ⟨h1, h2⟩), Real.norm_eq_abs]
     have hf' : (f μ : ℝ) ≤ 1 := by exact_mod_cast hf1 μ
     have hg' : (g μ : ℝ) ≤ 1 := by exact_mod_cast hg1 μ
-    have rEqZero : (0 : ℝ) ≤ f μ := (f μ).2
+    have argumentInProof_438 : (0 : ℝ) ≤ f μ := (f μ).2
     have hg0 : (0 : ℝ) ≤ g μ := (g μ).2
-    rw [abs_of_nonneg (div_nonneg (mul_nonneg rEqZero hg0) (by linarith)), div_le_one (by linarith)]
+    rw [abs_of_nonneg (div_nonneg (mul_nonneg argumentInProof_438 hg0) (by linarith)), div_le_one (by linarith)]
     nlinarith
 
 theorem addIdentity_348 (n : ℕ) {a b c : ℕ → ℝ → ℝ≥0}
@@ -162,8 +162,8 @@ theorem integrableOnGtIoi_17 {Q Q' : ℕ} [NeZero Q] [NeZero Q'] {a c : ℕ → 
 theorem famGtCard_5 {p' : σ → ℕ → ℝ → ℝ≥0} {Q : σ → ℕ} [∀ α, NeZero (Q α)]
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) (J' : ∀ α, w.AtTopMeasureCondition sc (Q α) (p' α))
     (labOfApply : ∀ α, w.AtTopMeasureCondition sc (Q α) ((p + p') α)) :
-    CondSuccCondition (add (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-      (FamImpl.productSubmodules fun α => (labOfApply α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (30 * √(sc.e * sc.T * Fintype.card σ)) := by
+    CondSuccCondition (add (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (FamImpl.pi fun α => (labOfApply α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (30 * √(sc.e * sc.T * Fintype.card σ)) := by
   intro X hX
   have haaImpl := abs_le.1 (matrixFam J J hX)
   have hbbImpl := abs_le.1 (matrixFam J' J' hX)
@@ -188,9 +188,9 @@ theorem famGtCard_5 {p' : σ → ℕ → ℝ → ℝ≥0} {Q : σ → ℕ} [∀ 
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun α _ => ?_
     exact addIdentity_348 sc.n (integrableOnGtIoi_17 (J α) (J' α)) (integrableOnGtIoi_17 (J' α) (J' α))
-  set x := (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
-  set y := (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
-  set z := (FamImpl.productSubmodules fun α => (labOfApply α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
+  set x := (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
+  set y := (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
+  set z := (FamImpl.pi fun α => (labOfApply α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X
   set E := 100 * sc.e * sc.T * Fintype.card σ
   have prodMulDistribHprod := matrixBound z x y
   have hd : dist (x ⊞₂ y) z ^ 2 ≤ 9 * E := by
@@ -206,7 +206,7 @@ theorem famGtCard_5 {p' : σ → ℕ → ℝ → ℝ≥0} {Q : σ → ℕ} [∀ 
 theorem univCardGtCard {θ : ℝ≥0} {Q : σ → ℕ} [∀ α, NeZero (Q α)] {E : ℝ} (hE : 0 ≤ E)
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) (J' : ∀ α, w.AtTopMeasureCondition sc (Q α) (fun m μ => p α m μ - θ))
     (hCutEqMin : ∀ α, CondSuccCondition (univCard θ (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl E) :
-    CondSuccCondition (univCard θ (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    CondSuccCondition (univCard θ (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (E * √(Fintype.card σ)) := by
   classical
   intro X hX

@@ -20,20 +20,20 @@ private lemma nEqZero_4 {p : ℕ} [Fact p.Prime]
     apply hns (J 0 0)
     rw [hDMemJ, h11Impl, h0]
     ring
-  have subNeZero := congrFun (congrFun hc 1) 0
+  have argumentInProof_440 := congrFun (congrFun hc 1) 0
   have mulIdentity_22 := congrFun (congrFun hc 0) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at subNeZero mulIdentity_22
-  rw [h11Impl] at subNeZero
+  simp only [Matrix.mul_apply, Fin.sum_univ_two] at argumentInProof_440 mulIdentity_22
+  rw [h11Impl] at argumentInProof_440
   have hsq : (J 1 0 * N 0 0 - J 0 0 * N 1 0) ^ 2 + J.det * N 1 0 ^ 2 = 0 := by
     rw [hDMemJ, h11Impl]
-    linear_combination (J 1 0) ^ 2 * hd - (J 1 0 * N 0 0) * subNeZero + (J 1 0 * N 1 0) * mulIdentity_22
+    linear_combination (J 1 0) ^ 2 * hd - (J 1 0 * N 0 0) * argumentInProof_440 + (J 1 0 * N 1 0) * mulIdentity_22
   have hDetPow : N 1 0 = 0 := by
     by_contra hn
     apply hns ((J 1 0 * N 0 0 - J 0 0 * N 1 0) / N 1 0)
     rw [div_pow]
     field_simp
     linear_combination hsq
-  rw [hDetPow] at hsq subNeZero mulIdentity_22
+  rw [hDetPow] at hsq argumentInProof_440 mulIdentity_22
   have hCastNonnegIdentity_27 : N 0 0 = 0 := by
     have : (J 1 0 * N 0 0) ^ 2 = 0 := by linear_combination hsq
     exact (mul_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp this)).resolve_left hC1Nonneg
@@ -41,7 +41,7 @@ private lemma nEqZero_4 {p : ℕ} [Fact p.Prime]
     have : J 1 0 * N 0 1 = 0 := by linear_combination mulIdentity_22
     exact (mul_eq_zero.mp this).resolve_left hC1Nonneg
   have hDetPow_2 : N 1 1 = 0 := by
-    have : J 1 0 * N 1 1 = 0 := by linear_combination subNeZero + J 1 0 * hCastNonnegIdentity_27
+    have : J 1 0 * N 1 1 = 0 := by linear_combination argumentInProof_440 + J 1 0 * hCastNonnegIdentity_27
     exact (mul_eq_zero.mp this).resolve_left hC1Nonneg
   ext i j
   fin_cases i <;> fin_cases j <;> simp [hCastNonnegIdentity_27, hNonnegativeEqLeMaxLeft, hDetPow, hDetPow_2]

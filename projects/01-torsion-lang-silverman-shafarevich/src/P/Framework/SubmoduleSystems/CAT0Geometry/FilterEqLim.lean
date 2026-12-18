@@ -88,7 +88,7 @@ include hd anti max hx mid
 
 theorem matrixBound_129 {a : ℝ} (h₁ : -R < a) (h₂ : a ≤ R) :
     conePairing (ofLatticeElement (s a)) x ≤ d (s a) ∧ conePairing (ofLatticeElement (s a)) x - conePairing (ofLatticeElement ⊤) x ≤ d (s a) - d ⊤ := by
-  have statement_eq_proof_type : ∀ u v, -R ≤ u → u ≤ v → v ≤ R → ∫ b in u..v, val (x.step b) = ∫ b in u..v, val (s b) :=
+  have argumentInProof_159 : ∀ u v, -R ≤ u → u ≤ v → v ≤ R → ∫ b in u..v, val (x.step b) = ∫ b in u..v, val (s b) :=
     fun u v hu huv hvImpl => by
       rw [intervalIntegral.integral_of_le huv, intervalIntegral.integral_of_le huv]
       exact setIntegral_congr_fun measurableSet_Ioc fun b hb => by rw [mid b (hu.trans_lt hb.1) (hb.2.trans hvImpl)]
@@ -101,12 +101,12 @@ theorem matrixBound_129 {a : ℝ} (h₁ : -R < a) (h₂ : a ≤ R) :
       rcases le_or_gt b R with h | h
       · rw [constEqTop_2 h]; exact le_top
       · rw [hx.high b h]; exact bot_le
-    rw [statement_eq_proof_type a R h₁.le h₂ le_rfl, mid a h₁ h₂, mid R (h₁.trans_le h₂) le_rfl] at e₂
+    rw [argumentInProof_159 a R h₁.le h₂ le_rfl, mid a h₁ h₂, mid R (h₁.trans_le h₂) le_rfl] at e₂
     rw [hd.bot, CompleteRankLattice.val_bot] at h₃
     linarith
   · have e₁ := mulEqIntegral_3 anti max h₁.le
     have e₂ := mulEqIntegral_3 x.anti (topGtMatrix x) h₁.le
-    rw [statement_eq_proof_type (-R) a le_rfl h₁.le h₂, mid a h₁ h₂, hx.low _ le_rfl] at e₂
+    rw [argumentInProof_159 (-R) a le_rfl h₁.le h₂, mid a h₁ h₂, hx.low _ le_rfl] at e₂
     linarith [(max (-R)).2 ⊤ hd.top_mem]
 
 theorem memStepLe (hR : 0 < R) {B : ℝ}

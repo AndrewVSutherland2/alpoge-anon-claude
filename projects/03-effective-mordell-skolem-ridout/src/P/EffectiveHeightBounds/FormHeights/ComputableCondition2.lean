@@ -140,7 +140,7 @@ theorem computableCondition_8
     (hComputableGt_6 : Computable fun p : ℕ × ℕ × ℕ => finitePlace_24 p.1 p.2.1 p.2.2)
     (hComputableGt_3 : Computable fun p : ℕ × ℕ × ℕ => C₇ p.1 p.2.1 p.2.2)
     (hComputableGt_4 : Computable fun p : ℕ × ℕ × ℕ => Cₛ p.1 p.2.1 p.2.2) (computableInProof_143 : Computable naturalInProof_49)
-    (hH : NumberFieldFinrankCondition_19 IsUnitSubmonoidCondition) (argumentInProof_4 : ArithmeticRothCondition_15) (schemeInProof_22 : ArithmeticRothCondition_24) (h₁ : NumberFieldFinitePlaceCondition_7) (h₃ : NumberFieldFinrankCondition_30 C₃)
+    (hH : NumberFieldFinrankCondition_19 IsUnitSubmonoidCondition) (argumentInProof_4 : MinimaGapHeightOfSteps) (schemeInProof_22 : SubspaceWithOfSteps) (h₁ : NumberFieldFinitePlaceCondition_7) (h₃ : NumberFieldFinrankCondition_30 C₃)
     (h₄ : NumberFieldFinrankCondition_39 finitePlace_24) (hCB : MatrixMatrixCondition_5) (hclosedInProof_2 : AbsoluteValueMatrixCondition_3) (hDU : AbsoluteValueMaxCondition)
     (argumentInProof_12 : NumberFieldLinearIndependent_2) (h₇ : NumberFieldFinrankCondition_34 C₇) (nhdsInProof : NumberFieldSubmoduleCondition_13) (hN : NumberFieldSubmoduleCondition_3) (hS : NumberFieldFinrankCondition_52 Cₛ)
     (hP : NumberFieldFinrankCondition_42 naturalInProof_49) : ComputableCondition_18 :=
@@ -148,7 +148,7 @@ theorem computableCondition_8
     computableGt_11 hComputableGt_5 c₃ hComputableGt_6 hComputableGt_3 hComputableGt_4 computableInProof_143 Computable.fst (Computable.fst.comp Computable.snd)
       (Computable.fst.comp (Computable.snd.comp Computable.snd))
       (Computable.snd.comp (Computable.snd.comp Computable.snd)),
-    arithmeticRoth_40 hH argumentInProof_4 schemeInProof_22 h₁ h₃ h₄ hCB hclosedInProof_2 hDU argumentInProof_12 h₇ nhdsInProof hN hS hP⟩
+    exists_hyperplane_of_steps hH argumentInProof_4 schemeInProof_22 h₁ h₃ h₄ hCB hclosedInProof_2 hDU argumentInProof_12 h₇ nhdsInProof hN hS hP⟩
 
 theorem computableCondition_10
     (hComputableGt_5 : Computable fun p : ℕ × ℕ × ℕ × ℕ × ℕ => IsUnitSubmonoidCondition p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2)
@@ -157,7 +157,7 @@ theorem computableCondition_10
     (hComputableGt_3 : Computable fun p : ℕ × ℕ × ℕ => C₇ p.1 p.2.1 p.2.2)
     (hComputableGt_4 : Computable fun p : ℕ × ℕ × ℕ => Cₛ p.1 p.2.1 p.2.2) (computableInProof_143 : Computable naturalInProof_49)
     (computableInProof_154 : Computable adjoinMembership_36)
-    (hH : NumberFieldFinrankCondition_19 IsUnitSubmonoidCondition) (argumentInProof_4 : ArithmeticRothCondition_15) (schemeInProof_22 : ArithmeticRothCondition_24) (h₁ : NumberFieldFinitePlaceCondition_7) (h₃ : NumberFieldFinrankCondition_30 C₃)
+    (hH : NumberFieldFinrankCondition_19 IsUnitSubmonoidCondition) (argumentInProof_4 : MinimaGapHeightOfSteps) (schemeInProof_22 : SubspaceWithOfSteps) (h₁ : NumberFieldFinitePlaceCondition_7) (h₃ : NumberFieldFinrankCondition_30 C₃)
     (h₄ : NumberFieldFinrankCondition_39 finitePlace_24) (hCB : MatrixMatrixCondition_5) (hclosedInProof_2 : AbsoluteValueMatrixCondition_3) (hDU : AbsoluteValueMaxCondition)
     (argumentInProof_12 : NumberFieldLinearIndependent_2) (h₇ : NumberFieldFinrankCondition_34 C₇) (nhdsInProof : NumberFieldSubmoduleCondition_13) (hN : NumberFieldSubmoduleCondition_3) (hS : NumberFieldFinrankCondition_52 Cₛ)
     (hP : NumberFieldFinrankCondition_42 naturalInProof_49) (hQ : AdjoinMembershipCondition) (hG : NumberFieldFinrankCondition_128 adjoinMembership_36) (hB : NumberFieldAffineHeightCondition_4)

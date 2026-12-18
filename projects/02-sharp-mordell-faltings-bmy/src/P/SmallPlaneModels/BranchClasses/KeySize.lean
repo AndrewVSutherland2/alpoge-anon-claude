@@ -15,7 +15,7 @@ open scoped Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 variable {R A B : Type} [CommRing R] [CommRing A] [CommRing B] {ν : ProjectiveVarietiesCondition_2 R} {π : R →+* A} {ρ : R →+* B}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type}
 include hG
 
 theorem UnivSupCondition_2.keySize_2 (h : UnivSupCondition_2 ν (G^[i + 80] b) π ρ) (hs : s.SizePolyCentreClassesData (G^[i] b)) {c : PivotLineConeClassesData s φ}
@@ -25,7 +25,7 @@ theorem UnivSupCondition_2.keySize_2 (h : UnivSupCondition_2 ν (G^[i + 80] b) �
     fun x y hx hy hxy => h.eq hG hx hy hxy
   have hε : ∀ f, 8 * c.ε f ≤ G^[i + 2] b := fun f => hG.subalgebraBound (by have := c.cardDepLe f; omega)
   have hq : ∀ f, ν.size (t.base.computableGt_4 ^ (8 * c.ε f)) ≤ G^[i + 3] b := fun f =>
-    ν.derivIdealSheafIterate_pow_le hG (hG.up ht.base.computableGt_4 (by omega)) (hε f)
+    ν.size_pow_le_iterate_succ hG (hG.up ht.base.computableGt_4 (by omega)) (hε f)
   refine ⟨(h.transitionMapImpl hG (i := i + 60) (by omega)).modelPowBound hG hs ht.base H.base,
     h.sizeScale hG hs ht.base ht.classes H.classes, fun f => ?_, fun f a => ?_, fun f k hk hk' => ?_,
     fun f a => ?_⟩
@@ -43,7 +43,7 @@ theorem UnivSupCondition_2.keySize_2 (h : UnivSupCondition_2 ν (G^[i + 80] b) �
     have hA : c.A * c.ε f ≤ G^[i] b :=
       (Nat.mul_le_mul_left c.A (c.cardDepLe f)).trans (by rw [mul_one]; exact hc.toAlgebraSubtype)
     refine key _ _ (hG.up (ht.classes.scale f _) (by omega))
-      (hG.up (ν.derivIdealSheafIterate_pow_le hG ht.base.computableGt_4 hA) (by omega)) ?_
+      (hG.up (ν.size_pow_le_iterate_succ hG ht.base.computableGt_4 hA) (by omega)) ?_
     rw [map_pow]
     exact H.hLe_32 f k hk hk'
   · have hcard : (Finset.univ : Finset (Fin (branchInProof s.σ.g 4))).card ≤ G^[i + 6] b := by
@@ -56,7 +56,7 @@ theorem UnivSupCondition_2.keySize_2 (h : UnivSupCondition_2 ν (G^[i + 80] b) �
     have hy : ν.size (if a = c.pivot then t.base.U * t.base.q ^ (8 * c.ε f) * t.classes.scale f (s.inlTwoLe a)
         else 0) ≤ G^[i + 5] b :=
       ν.sizeLePow_10 hG (ν.mulLeMax hG (ν.mulLeMax hG (hG.up ht.base.U (by omega))
-        (ν.derivIdealSheafIterate_pow_le hG (hG.up ht.base.q (by omega)) (hε f))) (hG.up (ht.classes.scale f _) (by omega)))
+        (ν.size_pow_le_iterate_succ hG (hG.up ht.base.q (by omega)) (hε f))) (hG.up (ht.classes.scale f _) (by omega)))
         (ν.sizeLePow hG)
     have hxy := key _ _ (hG.up hx (by omega)) (hG.up hy (by omega)) (by
       have := H.dual f a
@@ -83,9 +83,9 @@ theorem UnivSupCondition_2.keySize (h : UnivSupCondition_2 ν (G^[i + 80] b) π 
     have hE : 8 * (8 * s.σ.g - 8) * c.ε f ≤ G^[i + 4] b :=
       (Nat.mul_le_mul_left _ (c.cardDepLe f)).trans (by
         rw [mul_one]
-        exact hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hs.model.genusImpl))
+        exact hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hs.model.genusImpl))
     refine key _ _ (hG.up (ht.classes.scale f _) (by omega))
-      (hG.up (ν.derivIdealSheafIterate_pow_le hG (hG.up ht.base.q (by omega)) hE) (by omega)) ?_
+      (hG.up (ν.size_pow_le_iterate_succ hG (hG.up ht.base.q (by omega)) hE) (by omega)) ?_
     rw [map_pow]
     exact H.updateInverse f
   · show π _ = π _ ^ _
@@ -93,7 +93,7 @@ theorem UnivSupCondition_2.keySize (h : UnivSupCondition_2 ν (G^[i + 80] b) π 
     have hA : c.A * c.ε f ≤ G^[i] b :=
       (Nat.mul_le_mul_left c.A (c.cardDepLe f)).trans (by rw [mul_one]; exact hc.toAlgebraSubtype)
     refine key _ _ (hG.up (ht.classes.scale f _) (by omega))
-      (hG.up (ν.derivIdealSheafIterate_pow_le hG ht.base.computableGt_4 hA) (by omega)) ?_
+      (hG.up (ν.size_pow_le_iterate_succ hG ht.base.computableGt_4 hA) (by omega)) ?_
     rw [map_pow]
     exact H.hLe_32 f k hk
   · have := H.part f j k hjk
@@ -105,9 +105,9 @@ theorem UnivSupCondition_2.keySize (h : UnivSupCondition_2 ν (G^[i + 80] b) π 
     change (ρ _ - ρ _) * ρ _ ^ _ = ρ _ ^ _ * ρ _ at this
     rw [← map_sub, ← map_pow, ← map_pow, ← map_mul, ← map_mul]
     rw [← map_sub, ← map_pow, ← map_pow, ← map_mul, ← map_mul] at this
-    exact key _ _ (hG.up (ν.mulLeMax hG (ν.coordLeWithZero hG (hvalImpl k) (hvalImpl j)) (ν.derivIdealSheafIterate_pow_le hG (hG.up (hsmImpl f) (by omega))
+    exact key _ _ (hG.up (ν.mulLeMax hG (ν.coordLeWithZero hG (hvalImpl k) (hvalImpl j)) (ν.size_pow_le_iterate_succ hG (hG.up (hsmImpl f) (by omega))
         (hG.up (hc.raise f j k) (by omega)))) (by omega))
-      (hG.up (ν.mulLeMax hG (ν.derivIdealSheafIterate_pow_le hG (hsmImpl f) (hc.lower f j k)) (hG.up (ht.part f j k) (by omega))) (by omega)) this
+      (hG.up (ν.mulLeMax hG (ν.size_pow_le_iterate_succ hG (hsmImpl f) (hc.lower f j k)) (hG.up (ht.part f j k) (by omega))) (by omega)) this
   · have := H.hPartEqSmall f j k hjk
     rw [BaseClassesPairLcInvData.smallIdentity_2] at this
     rw [BaseClassesPairLcInvData.smallIdentity_2]

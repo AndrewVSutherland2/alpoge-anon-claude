@@ -27,26 +27,26 @@ theorem keyCardEq (S : E.B.M.Sub ι) : T'.IsPure (E.subInProof_84 ℓ h ι S) �
     exact_mod_cast (Module.finrank_pos (R := ℚ) (M := 𝔽)).ne'
   exact (mul_left_cancel₀ hd key).symm
 
-theorem directSumSubmodulesIdentity_10 (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
+theorem directSumIdentity_10 (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
     E.subInProof_84 ℓ h (ι ⊕ κ) (S.directSum S') = (E.subInProof_84 ℓ h ι S).directSum (E.subInProof_84 ℓ h κ S') := by
   apply (h.e (ι ⊕ κ)).injective
-  rw [h.directSumSubmodulesEqEquiv, grpOverIdentity_10, grpOverIdentity_10, grpOverIdentity_10, E.st.directSumSubmodulesEqEquiv, ← top_inf_eq ((E.st.e ι S).comap _),
+  rw [h.directSumEqEquiv, grpOverIdentity_10, grpOverIdentity_10, grpOverIdentity_10, E.st.directSumEqEquiv, ← top_inf_eq ((E.st.e ι S).comap _),
     ← InfAssocFromRowsTheory.selIdentity_2 (R := ℚ), ← InfAssocFromRowsTheory.selIdentity_2 (R := ℚ), A.realize_inf_comap, A.realize_inf_comap,
     show A.realize ℓ ⊤ = _ from (A.grpOverPrimes_2 ℓ).subIdentity_2 A.mass, inf_assoc]
   refine inf_eq_right.2 ?_
   rw [SubmoduleSystem.Sub.iffIffConst]
   intro x hx
-  have h1 := (SubmoduleSystem.Sub.comapSubmoduleIff_2.1 hx.1)
-  have h2 := (SubmoduleSystem.Sub.comapSubmoduleIff_2.1 hx.2)
+  have h1 := (SubmoduleSystem.Sub.comapIff_2.1 hx.1)
+  have h2 := (SubmoduleSystem.Sub.comapIff_2.1 hx.2)
   rw [SubmoduleSystem.Sub.aevalMemSubmodule_3]
   rintro ⟨j | j, m⟩
   · exact SubmoduleSystem.Sub.aevalMemSubmodule_3.1 ((A.isPure_and_localRank_eq_rank ℓ (E.st.e ι S)).1.2.1 h1) (j, m)
   · exact SubmoduleSystem.Sub.aevalMemSubmodule_3.1 ((A.isPure_and_localRank_eq_rank ℓ (E.st.e κ S')).1.2.1 h2) (j, m)
 
-theorem comapSubmoduleIdentity_26 (t : Matrix κ ι ℤ) (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
+theorem comapIdentity_26 (t : Matrix κ ι ℤ) (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
     E.subInProof_84 ℓ h ι (S ⊓ S'.comap (intMatrixCast 𝔽 t)) = E.subInProof_84 ℓ h ι S ⊓ (E.subInProof_84 ℓ h κ S').comap t := by
   apply (h.e ι).injective
-  rw [grpOverIdentity_10, map_inf, E.st.comapSubmoduleIdentity_49, A.realize_inf_comap, map_inf, h.comap, grpOverIdentity_10, grpOverIdentity_10]
+  rw [grpOverIdentity_10, map_inf, E.st.comapIdentity_49, A.realize_inf_comap, map_inf, h.comap, grpOverIdentity_10, grpOverIdentity_10]
 
 theorem appEqAct (a : T'.Action (renamingGroup MixedAlphabetIndex))
     (ha : ∀ g ι [Fintype ι] (S : T'.Sub ι), h.e ι (a.app g S) = (A.localAct ℓ).app g (h.e ι S)) (g : renamingGroup MixedAlphabetIndex) (ι : Type)

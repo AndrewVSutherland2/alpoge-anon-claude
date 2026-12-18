@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition9
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaChartLocalRingUFD
 
 @[expose] public section
 

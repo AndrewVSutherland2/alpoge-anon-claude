@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.ThetaValueHeights.ActionCover
 import P.EffectiveAbelianVarieties.AbelianVarietyFoundations.Height
-import P.EffectiveAbelianVarieties.TraceHeightBounds.MonotoneFactorial
+import P.EffectiveAbelianVarieties.TraceHeightBounds.IsGrowthFunction
 
 namespace ExplicitAbelianVarieties.ThetaHeights
 
@@ -139,7 +139,7 @@ def GrpCoverCondition : Prop := NumberFieldAlgebraicNumbersCondition_17 fun {_ _
 def PrimeAsIdealCondition : Prop := NumberFieldAlgebraicNumbersCondition_17 fun {K _ A _ _} c u => ∀ k (Z : MatrixLinearCoverActionData c u k) X S (w : MatrixSubmoduleArithmeticAction K), Z.MeasureMassUnivIntegrableData X →
   X.AlgebraicNumbersPrimeCondition S → (∀ p ∈ S, p.Prime → (p : 𝓞 K) ∉ w.asIdeal) → MvPolynomialSubtypeCondition A w
 
-def AbelianSettingSiegelCondition : Prop := ∀ g (Ω : AbelianSetting.SiegelImpl g) (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) y,
+def ThetaConstantsDegreeHeightBound : Prop := ∀ g (Ω : AbelianSetting.SiegelImpl g) (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) y,
   IdealSpanCondition i y (intermediateFieldInProof_3 8 Ω.1) → AbelianSetting.GroundNumberFieldCondition_3 Ω (128 * finrank ℚ L) (128 * logHeight y)
 
 def MatrixNumberFieldCondition : Prop := ∀ (g N : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ) (a : V (Fin g)) (L : Type) [Field L] [NumberField L]
@@ -152,8 +152,8 @@ def ExplicitInequalitiesImpl : Prop := ∀ e C, CosSinDistCondition e C → Abel
     ∀ c, AbelianSetting.CharZeroIntermediateFieldCondition_2 c → IsDenseSubmoduleCondition_3 fun g d => hcoeffHnorm_3 e C g d * (c (g, d, 1) + 1)
 
 def PairFilterLogUpdateCommData : Prop := ∀ e C : ℕ → ℕ → ℕ, (Computable₂ e → Computable₂ C → Computable₂ (hcoeffHnorm_3 e C)) ∧
-  ∀ G, ClosedImpl.ValuationCondition G → (∀ t n, e t n ≤ G (t + n)) → (∀ t n, C t n ≤ G (t + n)) →
-    ∀ g d, hcoeffHnorm_3 e C g d ≤ ClosedImpl.jump^[3] G (g + d)
+  ∀ G, IterateBounds.IsGrowthFunction G → (∀ t n, e t n ≤ G (t + n)) → (∀ t n, C t n ≤ G (t + n)) →
+    ∀ g d, hcoeffHnorm_3 e C g d ≤ IterateBounds.jump^[3] G (g + d)
 
 open AbelianSetting in
 def RealCondition_7 : Prop := ∀ c c' : ℕ → ℕ → ℕ, (∀ g d, c g d ≤ c' g d) → (AbelianVarietyCondition_2 c → AbelianVarietyCondition_2 c') ∧

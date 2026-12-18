@@ -35,7 +35,7 @@ theorem isHermitianPosDef {X : Type} [TopologicalSpace X] {M : X → FlipConditi
   have k : 0 < ‖v‖⁻¹ := inv_pos.2 (norm_pos_iff.2 d)
   rw [mulVec_smul, smul_dotProduct, dotProduct_smul] at this
   exact (mul_pos_iff_of_pos_left k).1 ((mul_pos_iff_of_pos_left k).1 this)
-theorem expEqMatrix_2 (h : y ∈ pts L) (v : MatrixMvPolynomialCondition n ℝ) : exp (ad L ℝ (Real.pi • y)) *ᵥ v = matrixInProof_21 L y *ᵥ v := by
+theorem expEqMatrix_2 (h : y ∈ periodPoints L) (v : MatrixMvPolynomialCondition n ℝ) : exp (ad L ℝ (Real.pi • y)) *ᵥ v = matrixInProof_21 L y *ᵥ v := by
   have h1 := congrArg (· *ᵥ v) h.1
   simp only [pow_three, ← mulVec_mulVec, neg_mulVec] at h1
   rw [matrixMapSmulEq, matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec]
@@ -58,15 +58,15 @@ theorem singleIdentity_9 (s t : ℝ) : eeImpl s * eeImpl t = eeImpl (s + t) := f
   ring_nf)
 theorem valuationIdentityIff_5 : oneLeFinrank L y 0 = y := by rw [oneLeFinrank, valueEqZero, NormedSpace.exp_zero, one_mulVec]
 theorem traceMulCommMulVecSmulEq : addSubmonoidOneBound L x y = addSubmonoidOneBound L y x := trace_mul_comm _ _
-theorem submoduleSystemMembership_4 (p : PpImpl L y Y) (t : ℝ) : PpImpl L y (t • Y) := by rw [PpImpl, mulVec_smul, p, smul_neg]
-theorem atTopElim (h : x ∈ pts L) : matrixInProof_17 L x * (matrixInProof_21 L x * matrixInProof_21 L y) = matrixInProof_17 L y := by
+theorem ppImpl_smul (p : PpImpl L y Y) (t : ℝ) : PpImpl L y (t • Y) := by rw [PpImpl, mulVec_smul, p, smul_neg]
+theorem atTopElim (h : x ∈ periodPoints L) : matrixInProof_17 L x * (matrixInProof_21 L x * matrixInProof_21 L y) = matrixInProof_17 L y := by
   rw [matrixInProof_17, matrixInProof_17, neg_mul, mul_assoc, ← mul_assoc (matrixInProof_21 L x), matrixEqOne_6 h.1, one_mul]
-variable (h : y ∈ pts L) (p : PpImpl L y Y)
+variable (h : y ∈ periodPoints L) (p : PpImpl L y Y)
 include h
 theorem nIdentity_16 : addSubmonoidOneBound L y y = n := by rw [addSubmonoidOneBound, matrixEqOne_6 h.1, trace_one, Fintype.card_fin]
 include p
 theorem aMemIntermediateField (c : subalgebraValuationSubring (matrixInProof_17 L y) (ad L ℝ Y)) (t : ℝ) : matrixInProof_21 L (oneLeFinrank L y (t • Y)) = matrixInProof_21 L y * c.F (eeImpl t) := by
-  have := (submoduleSystemMembership_4 p t).sNeMass h rfl
+  have := (ppImpl_smul p t).sNeMass h rfl
   rw [show -ad L ℝ (t • Y) = c.F ((-t) • id) by rw [map_smul, c.id, matrixMapSmulEq, neg_smul], c.exp, ← map_mul] at this
   rw [← one_mul (matrixInProof_21 L _), ← matrixEqOne_6 h.1, mul_assoc, oneLeFinrank, this]
   exact congrArg (fun f => matrixInProof_21 L y * c.F f) (funext fun a => (Real.exp_add _ _).symm.trans (congrArg Real.exp (by
@@ -74,8 +74,8 @@ theorem aMemIntermediateField (c : subalgebraValuationSubring (matrixInProof_17 
     ring)))
 theorem matrixEqMul_6 (c : subalgebraValuationSubring (matrixInProof_17 L y) (ad L ℝ Y)) (s t : ℝ) : addSubmonoidOneBound L (oneLeFinrank L y (s • Y)) (oneLeFinrank L y (t • Y)) = (c.F (eeImpl (t - s))).trace := by
   rw [addSubmonoidOneBound, aMemIntermediateField h p c t, show eeImpl t = eeImpl s * eeImpl (t - s) by rw [singleIdentity_9, add_sub_cancel], map_mul, ← mul_assoc (matrixInProof_21 L y),
-    ← aMemIntermediateField h p, ← mul_assoc, show matrixInProof_21 L (oneLeFinrank L y (s • Y)) * _ = 1 from matrixEqOne_6 ((submoduleSystemMembership_4 p s).expMemPts h).1, one_mul]
-theorem conv (hx : x ∈ pts L) {r : ℝ} (a : addSubmonoidOneBound L x y < r) (b : addSubmonoidOneBound L x (oneLeFinrank L y Y) < r) (t0 : 0 ≤ t) (t1 : t ≤ 1) :
+    ← aMemIntermediateField h p, ← mul_assoc, show matrixInProof_21 L (oneLeFinrank L y (s • Y)) * _ = 1 from matrixEqOne_6 ((ppImpl_smul p s).expMemPts h).1, one_mul]
+theorem conv (hx : x ∈ periodPoints L) {r : ℝ} (a : addSubmonoidOneBound L x y < r) (b : addSubmonoidOneBound L x (oneLeFinrank L y Y) < r) (t0 : 0 ≤ t) (t1 : t ≤ 1) :
     addSubmonoidOneBound L x (oneLeFinrank L y (t • Y)) < r := by
   obtain ⟨c⟩ := mulEqOneCommMatrix (matrixPosDef h) (p.sym h)
   have h1 : ∀ f : ℝ → ℝ, (∀ a, 0 ≤ f a) → 0 ≤ (matrixInProof_21 L x * matrixInProof_21 L y * c.F f).trace := fun f hf => traceMemSpan (matrixPosDef hx) (by

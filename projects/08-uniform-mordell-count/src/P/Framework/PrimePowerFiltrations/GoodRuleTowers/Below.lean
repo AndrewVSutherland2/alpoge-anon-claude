@@ -171,8 +171,8 @@ theorem mulLeMatrix_6 (h : ResidueGeometry.IsAdmissibleWindow p η l) (h' : Resi
     (L' : GoodRuleTower D η' l') (hj : j ≤ j') (hj' : j' ≤ n) (hE : IsUniformLocal E) :
     j * weightInner p (windowIndicator η l) (windowIndicator η' l') ≤ conePairing ((L.G j).up n E) ((L'.G j').up n E) := by
   have fix := (PrimeCharPCondition_3.eqvTop hj' (L'.good j').isCenteredEquivariant).eqv.aevalEqU hE
-  rcases le_or_gt (min (hiEnd η l) (hiEnd η' l')) (max (lo η l) (lo η' l')) with finSuccEquivGtScalarColumnImage | lt
-  · rw [valueEqZero_249 finSuccEquivGtScalarColumnImage, mul_zero]
+  rcases le_or_gt (min (hiEnd η l) (hiEnd η' l')) (max (lo η l) (lo η' l')) with argumentInProof_177 | lt
+  · rw [valueEqZero_249 argumentInProof_177, mul_zero]
     exact matrixNonneg_4 h L (hj.trans hj') hE fix
   obtain ⟨η₁, l₁, h₁, a₁, b₁, L₁, hLeMaxLeft_3⟩ := differentiableAtIdentity h hI L (le_max_left _ (lo η' l'))
     (lt.trans_le (min_le_left _ _))

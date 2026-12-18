@@ -6,7 +6,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory
 open NormalForms
 
 variable {L : Type} [Field L] (O : ValuationSubring L) {g : ℕ} (D : MvPolynomialPolynomialConstBallData O g) (Y : ℕ → L⸨X⸩)
@@ -163,4 +163,4 @@ theorem coeffMemO_2 (cells : TopIntSmulSubData) (algebraicIndependentIdentity : 
   have := (hG (submoduleZMod_130 j)).1.mp hinImpl n
   rwa [hMulEqTrace j ⟨hjaImpl, hjb⟩] at this
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory

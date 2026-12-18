@@ -19,7 +19,7 @@ open scoped ComplexOrder
 section
 variable {n : ℕ} {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} {g : FlipCondition n ℝ}
 theorem detIdentity_3 {R : Type} [CommRing R] {g g' : FlipCondition n R} (h : MvPolynomialIsHomogeneousCondition L g) (e : g * g' = 1) (u v : MatrixMvPolynomialCondition n R) :
-    (g *ᵥ u) ⬝ᵥ isKillingDistinct L R *ᵥ g *ᵥ v = u ⬝ᵥ isKillingDistinct L R *ᵥ v := by
+    (g *ᵥ u) ⬝ᵥ killingMatrix L R *ᵥ g *ᵥ v = u ⬝ᵥ killingMatrix L R *ᵥ v := by
   rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, h.isKillingDistinct e]
 abbrev ofRealIdentity : FlipCondition n ℝ →+* FlipCondition n ℂ := ofRealHom.mapMatrix
 theorem injectiveInProof_51 : Function.Injective (ofRealIdentity (n := n)) := Matrix.map_injective ofReal_injective
@@ -46,7 +46,7 @@ theorem expIdentity_195 (h : MvPolynomialIsHomogeneousCondition L g) {w : Matrix
     ofRealIdentity g * (exp (ad L ℂ w)).map (starRingEnd ℂ) = exp (ad L ℂ w) * ofRealIdentity g := by
   rw [expIdentity_95 _ continuous_conj, starIdentity_18]
   exact expIdentity_57 (by rw [ofRealHomInProof h, e])
-variable (h : y ∈ pts L)
+variable (h : y ∈ periodPoints L)
 include h
 theorem matrixPosDef_2 : (ofRealIdentity (matrixInProof_17 L y)).PosDef := by
   obtain ⟨P, P', -, e, q, -⟩ := mulEqDiagonal_3 (matrixPosDef h) (T := 1) (by simp)
@@ -70,16 +70,16 @@ theorem aevalEqPolynomial {c : FlipCondition n ℂ} (a : MvPolynomialIsHomogeneo
 theorem expIdentity_184 {Z₀ : MatrixMvPolynomialCondition n ℂ} (t : ofRealIdentity (matrixInProof_21 L y) *ᵥ star Z₀ = Z₀) (f : exp (ad L ℂ Z₀) *ᵥ comapIdentity y = comapIdentity y) :
     ∃ x, exp (ad L ℂ Z₀) = ofRealIdentity (exp (ad L ℝ x)) := by
   have m := matrixInProof_71 h.1
-  have H : ∀ Z, ofRealIdentity (matrixInProof_21 L y) *ᵥ star Z = Z → star Z ⬝ᵥ ofRealIdentity (matrixInProof_17 L y) *ᵥ Z = -(Z ⬝ᵥ isKillingDistinct L ℂ *ᵥ Z) := fun Z e => by
+  have H : ∀ Z, ofRealIdentity (matrixInProof_21 L y) *ᵥ star Z = Z → star Z ⬝ᵥ ofRealIdentity (matrixInProof_17 L y) *ᵥ Z = -(Z ⬝ᵥ killingMatrix L ℂ *ᵥ Z) := fun Z e => by
     rw [matrixInProof_17, ← matrixIdentity_114 h, map_neg, map_mul, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, dotProduct_mulVec,
       show ofRealIdentity (matrixInProof_21 L y)ᵀ = (ofRealIdentity (matrixInProof_21 L y))ᵀ from rfl, vecMul_transpose, e, ofRealIdentity_10]
     rfl
-  obtain ⟨Z, ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩, aevalEqZero⟩ := (isCompactInProof_4 (matrixPosDef_2 h) (-(Z₀ ⬝ᵥ isKillingDistinct L ℂ *ᵥ Z₀)).re (S := {Z | ofRealIdentity (matrixInProof_21 L y) *ᵥ star Z = Z ∧
-      exp (ad L ℂ Z) = exp (ad L ℂ Z₀) ∧ Z ⬝ᵥ isKillingDistinct L ℂ *ᵥ Z = Z₀ ⬝ᵥ isKillingDistinct L ℂ *ᵥ Z₀})
+  obtain ⟨Z, ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩, aevalEqZero⟩ := (isCompactInProof_4 (matrixPosDef_2 h) (-(Z₀ ⬝ᵥ killingMatrix L ℂ *ᵥ Z₀)).re (S := {Z | ofRealIdentity (matrixInProof_21 L y) *ᵥ star Z = Z ∧
+      exp (ad L ℂ Z) = exp (ad L ℂ Z₀) ∧ Z ⬝ᵥ killingMatrix L ℂ *ᵥ Z = Z₀ ⬝ᵥ killingMatrix L ℂ *ᵥ Z₀})
     ((isClosed_eq (continuous_const.matrix_mulVec continuous_star) continuous_id).inter ((isClosed_eq
       (expIdentity_26.comp (matrixInProof_14 L ℂ).continuous_of_finiteDimensional) continuous_const).inter (isClosed_eq
       (continuous_id.dotProduct (continuous_const.matrix_mulVec continuous_id)) continuous_const)))
-    fun Z z => by rw [H Z z.1, z.2.2]).exists_isMinOn ⟨Z₀, t, rfl, rfl⟩ (f := fun Z => (comapIdentity y ⬝ᵥ isKillingDistinct L ℂ *ᵥ Z).re)
+    fun Z z => by rw [H Z z.1, z.2.2]).exists_isMinOn ⟨Z₀, t, rfl, rfl⟩ (f := fun Z => (comapIdentity y ⬝ᵥ killingMatrix L ℂ *ᵥ Z).re)
     (continuous_re.comp (continuous_const.dotProduct (continuous_const.matrix_mulVec continuous_id))).continuousOn
   obtain ⟨w, hw⟩ : ∃ w, w = ad L ℂ Z *ᵥ comapIdentity y := ⟨_, rfl⟩
   have w1Impl : ofRealIdentity (matrixInProof_21 L y) *ᵥ star w = w := by
@@ -87,32 +87,32 @@ theorem expIdentity_184 {Z₀ : MatrixMvPolynomialCondition n ℂ} (t : ofRealId
       show ofRealIdentity _ *ᵥ comapIdentity y = _ from (comapIdentityEqOfReal _ y).symm, matrixEqY]
   have w2Impl : exp (ad L ℂ Z) *ᵥ w = w := by
     rw [hw, (rangeEqExp Z).colIdentity, normedSpaceEqExp (a := 0) (by rw [valueEqZero_5, zero_smul]), z2Impl, f, Complex.exp_zero, one_smul]
-  have := existsMonicNatDegree (ad L ℂ w) 0 1 ⟨⟨fun M => (comapIdentity y ⬝ᵥ isKillingDistinct L ℂ *ᵥ M *ᵥ Z).re, fun A B => by
+  have := existsMonicNatDegree (ad L ℂ w) 0 1 ⟨⟨fun M => (comapIdentity y ⬝ᵥ killingMatrix L ℂ *ᵥ M *ᵥ Z).re, fun A B => by
     rw [add_mulVec, mulVec_add, dotProduct_add, add_re]⟩, fun r A => by
       simp only [smul_mulVec, mulVec_smul, dotProduct_smul, smul_re, RingHom.id_apply]⟩ fun s => by
     rw [smul_zero, NormedSpace.exp_zero, mul_one, mul_one, ← coe_smul, ← matrixMapSmulEq]
     have i := expEqOne_2 (ad L ℂ ((s : ℂ) • w))
     have a := rangeEqExp (L := L) ((s : ℂ) • w)
-    refine (congrArg (fun v => (comapIdentity y ⬝ᵥ isKillingDistinct L ℂ *ᵥ v).re) (one_mulVec Z)).trans_le (aevalEqZero ⟨?_, ?_, (detIdentity_3 a i _ _).trans powMemAddSubmonoid⟩)
+    refine (congrArg (fun v => (comapIdentity y ⬝ᵥ killingMatrix L ℂ *ᵥ v).re) (one_mulVec Z)).trans_le (aevalEqZero ⟨?_, ?_, (detIdentity_3 a i _ _).trans powMemAddSubmonoid⟩)
     · rw [starEqStarRingEnd_2, mulVec_mulVec, expIdentity_195 m (by rw [star_smul, mulVec_smul, w1Impl]; simp), ← mulVec_mulVec, z1Impl]
     · rw [← mul_one (exp (ad L ℂ (_ *ᵥ Z))), ← i, ← mul_assoc, ← expIdentity_57 (a Z), ← expIdentity_57 (g := exp (ad L ℂ Z))
         (A := ad L ℂ ((s : ℂ) • w)) (by rw [rangeEqExp Z, mulVec_smul, w2Impl]), mul_assoc, i, mul_one, z2Impl]
-  have finsuppStrictBound : w = 0 := by_contra fun o => by
+  have argumentInProof_399 : w = 0 := by_contra fun o => by
     have p := (pos_iff.1 ((matrixPosDef_2 h).dotProduct_mulVec_pos o)).1
-    change (comapIdentity y ⬝ᵥ isKillingDistinct L ℂ *ᵥ _ *ᵥ Z).re = 0 at this
+    change (comapIdentity y ⬝ᵥ killingMatrix L ℂ *ᵥ _ *ᵥ Z).re = 0 at this
     rw [mul_one, mul_zero, add_zero, mulVecDotProductEq, mulVec_neg, dotProduct_neg, ← vecMulTransposeDotProductMulVecEq, ← hw] at this
     rw [H w w1Impl, neg_re, this] at p
     simp at p
   have finCasesExacts : ofRealIdentity (matrixInProof_21 L y) *ᵥ Z = Z := by
-    have : ofRealIdentity (ad L ℝ y) *ᵥ Z = 0 := by rw [show ofRealIdentity _ = _ from (comapIdentityEqOfRealHom y).symm, mulVecDotProductEq, ← hw, finsuppStrictBound, neg_zero]
+    have : ofRealIdentity (ad L ℝ y) *ᵥ Z = 0 := by rw [show ofRealIdentity _ = _ from (comapIdentityEqOfRealHom y).symm, mulVecDotProductEq, ← hw, argumentInProof_399, neg_zero]
     simp only [matrixInProof_21, two_smul, sq, map_add, map_mul, map_one, add_mulVec, one_mulVec, ← mulVec_mulVec, this, mulVec_zero, add_zero]
   obtain ⟨x, rfl⟩ := isNonarchimedeanIff (x := Z) (by have := starEqV (matrixEqOne_6 h.1) (star Z); rwa [star_star, finCasesExacts, z1Impl, eq_comm] at this)
   exact ⟨x, z2Impl.symm.trans (expIdentity_102 x).symm⟩
 end
 
 variable {D : Dt} (gp : IsHomogeneousAevalCondition) {x x' : MatrixMvPolynomialCondition D.n ℝ} {g : FlipCondition D.n ℝ}
-theorem mvPolynomialEqAeval (h : x ∈ D.X) : x ∈ pts D.L := connectedComponentIn_subset _ _ h
-theorem matrixIdentity_37 (x v : MatrixMvPolynomialCondition D.n ℝ) : instValuationSubringMax D x v = -(v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L x *ᵥ v) := by
+theorem mvPolynomialEqAeval (h : x ∈ D.X) : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
+theorem matrixIdentity_37 (x v : MatrixMvPolynomialCondition D.n ℝ) : instValuationSubringMax D x v = -(v ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L x *ᵥ v) := by
   rw [mulVec_mulVec, ← dotProduct_neg, ← neg_mulVec]; rfl
 theorem vEqZero_12 (h : x ∈ D.X) {v : MatrixMvPolynomialCondition D.n ℝ} (l : instValuationSubringMax D x v ≤ 0) : v = 0 :=
   by_contra fun o => ((matrixPosDef (mvPolynomialEqAeval h)).dotProduct_mulVec_pos o).not_ge l
@@ -129,14 +129,14 @@ theorem aevalEqU (h : x ∈ D.X) (h' : x' ∈ D.X) (e : matrixInProof_21 D.L x *
   obtain ⟨_, ⟨w, rfl⟩, q, u⟩ := ((gp D).2.2.2.2 x h).2.2.1 x' h'
   rw [q, mulMemOfReal ((u _ (matrixInProof_920 gp h) e matrixEqY).symm.trans (mulVecMulVecNegMulVec (mvPolynomialEqAeval h) w)), valueEqZero, NormedSpace.exp_zero, one_mulVec]
 theorem mid (h : x ∈ D.X) (h' : x' ∈ D.X) : ∃ v, x' = exp (ad D.L ℝ v) *ᵥ exp (ad D.L ℝ v) *ᵥ x ∧
-    instValuationSubringMax D x (exp (ad D.L ℝ v) *ᵥ x) = -(x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x') := by
+    instValuationSubringMax D x (exp (ad D.L ℝ v) *ᵥ x) = -(x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x') := by
   obtain ⟨v, p, q, -⟩ := ((gp D).2.2.2.2 x h).2.2.1 x' h'
   have e : x' = exp (ad D.L ℝ ((2⁻¹ : ℝ) • v)) *ᵥ exp (ad D.L ℝ ((2⁻¹ : ℝ) • v)) *ᵥ x := by
     rw [mulVec_mulVec, ← Matrix.exp_add_of_commute _ _ (Commute.refl _), ← addIdentity_2, ← add_smul, q]; norm_num
   refine ⟨_, e, ?_⟩
   rw [matrixIdentity_37, matrixEqExp_5 h (Submodule.smul_mem _ _ p), ← detIdentity_3 (rangeEqExp ((2⁻¹ : ℝ) • v)) (expEqOne_2 _), ← e, mulVec_mulVec x, expEqOne_2,
     one_mulVec, traceIdentityTraceMulCommEq]
-theorem totalDegreeEqAeval_2 (h : x ∈ D.X) (h' : x' ∈ D.X) (l : (x - x') ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (x - x') ≤ 0) : x = x' := by
+theorem totalDegreeEqAeval_2 (h : x ∈ D.X) (h' : x' ∈ D.X) (l : (x - x') ⬝ᵥ killingMatrix D.L ℝ *ᵥ (x - x') ≤ 0) : x = x' := by
   obtain ⟨v, e, q⟩ := mid gp h h'
   have k := detIdentity_3 (rangeEqExp (L := D.L) v) (expEqOne_2 _)
   have k1Impl := k x x
@@ -147,7 +147,7 @@ theorem totalDegreeEqAeval_2 (h : x ∈ D.X) (h' : x' ∈ D.X) (l : (x - x') ⬝
   rw [← e] at k2Impl
   rw [matrixIdentity_37] at q
   have := aevalEqU gp h hm (sub_eq_zero.1 (vEqZero_12 h (by
-    simp only [matrixIdentity_37, mulVec_sub, sub_dotProduct, dotProduct_sub, sumIffAeval (mvPolynomialEqAeval h)] at l ⊢
+    simp only [matrixIdentity_37, mulVec_sub, sub_dotProduct, dotProduct_sub, mulVec_mulVec_eq_self (mvPolynomialEqAeval h)] at l ⊢
     linarith [traceIdentityTraceMulCommEq (L := D.L) x x', traceIdentityTraceMulCommEq (L := D.L) m (matrixInProof_21 D.L x *ᵥ m)])))
   rw [e, this, hm', this]
 
@@ -162,7 +162,7 @@ theorem idealEqLog {P : Set (FlipCondition D.n ℝ)} (cl : IsClosed P) (cjImpl :
   have mvPolynomialInProof : exp (ad D.L ℝ v) * k = g := by rw [hk, ← mul_assoc, expEqOne_2, one_mul]
   have k1Impl : StarCastGtCondition D k := hk ▸ detMulMulVecMulVec (matrixMapNegEq (L := D.L) v ▸ expMembership_2 D _) a
   have k2Impl : k *ᵥ D.y₀ = D.y₀ := by rw [hk, ← mulVec_mulVec, q, mulVec_mulVec, mul_eq_one_comm.1 (expEqOne_2 _), one_mulVec]
-  let l : FlipCondition D.n ℝ →ₗ[ℝ] ℝ := ⟨⟨fun M => -(D.y₀ ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ M *ᵥ D.y₀), fun A B => by
+  let l : FlipCondition D.n ℝ →ₗ[ℝ] ℝ := ⟨⟨fun M => -(D.y₀ ⬝ᵥ killingMatrix D.L ℝ *ᵥ M *ᵥ D.y₀), fun A B => by
     rw [add_mulVec, mulVec_add, dotProduct_add, neg_add]⟩, fun r A => by
       simp only [smul_mulVec, mulVec_smul, dotProduct_smul, smul_neg, RingHom.id_apply]⟩
   have isAdicCompleteIdeal : Continuous (derivLogDeriv D D.y₀) := (continuous_sub_right _).dotProduct (continuous_const.matrix_mulVec (continuous_sub_right _))
@@ -196,11 +196,11 @@ theorem idealEqLog {P : Set (FlipCondition D.n ℝ)} (cl : IsClosed P) (cjImpl :
   have t2 := matrixEqOne_6 D.mem.1
   have ofNatCond := mul_eq_one_comm.1 c3Impl
   have z : ad D.L ℝ D.y₀ *ᵥ (c *ᵥ D.y₀ + c' *ᵥ D.y₀) = 0 := eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (dotProduct_eq_zero _ fun w => by
-    have e : -(D.y₀ ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (ad D.L ℝ w * c + c * -ad D.L ℝ w) *ᵥ D.y₀) = 0 := cr w
+    have e : -(D.y₀ ⬝ᵥ killingMatrix D.L ℝ *ᵥ (ad D.L ℝ w * c + c * -ad D.L ℝ w) *ᵥ D.y₀) = 0 := cr w
     have e1 := detIdentity_3 c1.1.2 c3Impl (c' *ᵥ D.y₀) (ad D.L ℝ w *ᵥ D.y₀)
     have e2 := vecMulTransposeDotProductMulVecEq (L := D.L) D.y₀ w (c *ᵥ D.y₀ + c' *ᵥ D.y₀)
     rw [mulVec_mulVec D.y₀ c c', c3Impl, one_mulVec, traceIdentityTraceMulCommEq (c' *ᵥ _)] at e1
-    rw [mulVecDotProductEq, neg_dotProduct, mulVec_add (isKillingDistinct _ _), dotProduct_add, vecMulTransposeDotProductMulVecEq w D.y₀ (c *ᵥ _)] at e2
+    rw [mulVecDotProductEq, neg_dotProduct, mulVec_add (killingMatrix _ _), dotProduct_add, vecMulTransposeDotProductMulVecEq w D.y₀ (c *ᵥ _)] at e2
     rw [mul_neg, add_mulVec, neg_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, mulVec_add, mulVec_neg, dotProduct_add,
       dotProduct_neg] at e
     rw [dotProduct_comm]; linarith)
@@ -209,7 +209,7 @@ theorem idealEqLog {P : Set (FlipCondition D.n ℝ)} (cl : IsClosed P) (cjImpl :
   have z2Impl := totalDegreeEqAeval_2 gp (c1.2 _ h) (t1.2 _ (c2.2 _ h)) (by
     have e : 0 ≤ instValuationSubringMax D D.y₀ (c *ᵥ D.y₀ - matrixInProof_21 D.L D.y₀ *ᵥ c' *ᵥ D.y₀) := (matrixPosDef D.mem).posSemidef.dotProduct_mulVec_nonneg _
     rw [mulVec_add] at z1Impl
-    rwa [matrixIdentity_37, mulVec_sub (matrixInProof_21 _ _), sumIffAeval D.mem, sub_eq_sub_iff_add_eq_add.2 z1Impl, neg_nonneg] at e)
+    rwa [matrixIdentity_37, mulVec_sub (matrixInProof_21 _ _), mulVec_mulVec_eq_self D.mem, sub_eq_sub_iff_add_eq_add.2 z1Impl, neg_nonneg] at e)
   have powMemAddSubmonoid := congrArg (matrixInProof_21 D.L) z2Impl
   rw [MvPolynomialIsHomogeneousCondition.matrixInProof_21 c1.1.2 c3Impl, MvPolynomialIsHomogeneousCondition.matrixInProof_21 t1.1.2 t2, MvPolynomialIsHomogeneousCondition.matrixInProof_21 c2.1.2 ofNatCond] at powMemAddSubmonoid
   linear_combination (norm := noncomm_ring) powMemAddSubmonoid * matrixInProof_21 D.L D.y₀ + matrixInProof_21 D.L D.y₀ * c' * matrixInProof_21 D.L D.y₀ * c * t2
@@ -220,10 +220,10 @@ theorem detNePow (T : Subgroup ℂˣ) (hT : ∀ u ∈ T, ∀ d, 0 < d → u ^ d 
   obtain ⟨c, m, c', r, i, o, k⟩ := idealEqLog gp cl cjImpl a algebraicIndependentElim m
   have t1 := matrixInProof_71 D.mem.1
   have t2 := matrixEqOne_6 D.mem.1
-  obtain ⟨n1, d⟩ := subEqSubmoduleSystem (matrixPosDef_2 D.mem) (c := ofRealIdentity c) (c' := ofRealIdentity (matrixInProof_21 D.L D.y₀ * c' * matrixInProof_21 D.L D.y₀)) (by
+  obtain ⟨n1, d⟩ := eigen_star_and_eigenspan_of_posDef (matrixPosDef_2 D.mem) (c := ofRealIdentity c) (c' := ofRealIdentity (matrixInProof_21 D.L D.y₀ * c' * matrixInProof_21 D.L D.y₀)) (by
     rw [matrixConjOfRealEq, ← map_mul, ← map_mul, matrixInProof_17]
     congr 1
-    linear_combination (norm := noncomm_ring) isKillingDistinct D.L ℝ * t2 * c' * matrixInProof_21 D.L D.y₀ + cᵀ * isKillingDistinct D.L ℝ * i * matrixInProof_21 D.L D.y₀ -
+    linear_combination (norm := noncomm_ring) killingMatrix D.L ℝ * t2 * c' * matrixInProof_21 D.L D.y₀ + cᵀ * killingMatrix D.L ℝ * i * matrixInProof_21 D.L D.y₀ -
       MvPolynomialIsHomogeneousCondition.isKillingDistinct r.1.2 i * c' * matrixInProof_21 D.L D.y₀) (by rw [← map_mul, k, map_mul _ _ c])
   obtain ⟨φ, hφ⟩ := logBound_33 T hT (finSuccEquivEqAeval (ofRealIdentity c)) (ev c m)
   have z : ∀ a ∈ subringInProof_10 (ofRealIdentity c), a ≠ 0 := fun a ha => (hφ a ha).1 ▸ exp_ne_zero _

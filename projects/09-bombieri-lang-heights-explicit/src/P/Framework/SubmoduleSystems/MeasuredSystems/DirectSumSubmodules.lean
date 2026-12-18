@@ -41,7 +41,7 @@ theorem selInlEq (X : M.Sub (ι ⊕ κ)) (A : M.Sub ι) (hX : ∀ x ∈ X.1, x �
 
 theorem directSumSubmodules (A : M.Sub ι) (B : M.Sub κ) : l (A.directSum B) = l A + l B := by
   have hkerImpl : ∀ x : ι ⊕ κ → M.W, x ∈ (SubmoduleSystem.Sub.comap (selImpl R Sum.inr) (⊥ : M.Sub κ)).1 ↔ x ∘ Sum.inr = 0 :=
-    fun x => SubmoduleSystem.Sub.comapSubmoduleIff_2
+    fun x => SubmoduleSystem.Sub.comapIff_2
   rw [h.matrixSub_14 (selImpl R Sum.inr) (A.directSum B)]
   congr 1
   · refine h.selInlEq _ A (fun x hx _ => (hkerImpl x).1 hx.2) fun y => ⟨fun hy => ?_, ?_⟩
@@ -53,7 +53,7 @@ theorem directSumSubmodules (A : M.Sub ι) (B : M.Sub κ) : l (A.directSum B) = 
       exact hx.2
     · exact ⟨Sum.elim 0 y, ⟨A.1.zero_mem, hy⟩, rfl⟩
 
-theorem subDirectSumSubmodules (t : Matrix κ ι R) (A : M.Sub ι) (B : M.Sub κ) :
+theorem map_sup_add_inf_comap (t : Matrix κ ι R) (A : M.Sub ι) (B : M.Sub κ) :
     l (A.map t ⊔ B) + l (A ⊓ B.comap t) = l A + l B := by
   classical
   have hact : ∀ x : ι ⊕ κ → M.W, arithmeticAction M.W (Matrix.fromCols t 1) x = arithmeticAction M.W t (x ∘ Sum.inl) + x ∘ Sum.inr :=
@@ -84,7 +84,7 @@ theorem towGt : SubmoduleSystemRelSubRelMapData_2 M fun A B => ENNReal.ofReal (l
   rel_map t A B := by
     simp only [inf_eq_right.2 (le_sup_right : B ≤ A.map t ⊔ B)]
     congr 1
-    linarith [h.subDirectSumSubmodules t A B]
+    linarith [h.map_sup_add_inf_comap t A B]
 
 end ValuationSubringMvPolynomial
 end ArithmeticProofFramework.PreorderOrderTopTheory

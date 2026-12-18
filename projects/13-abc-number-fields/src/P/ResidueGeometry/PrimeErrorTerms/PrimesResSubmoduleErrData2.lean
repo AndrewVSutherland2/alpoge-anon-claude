@@ -36,7 +36,7 @@ def RedAlgebraMapMapAlgebraMapOnFunData (C : ℕ) (l : Λ) (j : Fin n) (z : ℝ)
           (l, j) then 1 else 0) ≤
         2 * t⁻¹ ^ 5
 
-abbrev zilberPinkHeightsIdentity (t : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership t) l ^ 2 * ResidueGeometry.windowMass (subringMembership t)
+abbrev windowSecondMoment (t : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership t) l ^ 2 * ResidueGeometry.windowMass (subringMembership t)
 abbrev subringMembership_3 (t : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership t) l * ResidueGeometry.windowMass (subringMembership t)
 
 structure PrimesResLargeErrData (b C : ℕ) (J t : ℝ) (Λ : Finset ℝ)
@@ -92,7 +92,7 @@ theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraM
     (j : Fin n)
     (hz : C * t ≤ z) (hz' : z ≤ 2 * J) (size : ResidueGeometry.MeasureUniformOnCondition J z L) : ∃ y supportLeLog err,
       (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊t ^ (b + 5)⌋₊) ∧
-          PrimesResSubmoduleErrData d c b C J t (zilberPinkHeightsIdentity t Λ) ζ j z L y supportLeLog err := by
+          PrimesResSubmoduleErrData d c b C J t (windowSecondMoment t Λ) ζ j z L y supportLeLog err := by
   classical
   obtain ⟨ht, mem, card, 𝒥, hζ, h⟩ := h
   obtain ⟨hη, existsCongr⟩ := valueNonneg_19 ht
@@ -192,7 +192,7 @@ theorem primesRes {b : ℕ} {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1) (hb : 3
         (pow_le_pow_right₀ (by linarith) hb))
   have high : 2 * t ^ b ≤ J ^ 10 := by
     nlinarith [pow_le_pow_right₀ (by linarith : 1 ≤ J) (by norm_num : 2 ≤ 10)]
-  choose ζ' comapSubmodule_3 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
+  choose ζ' argumentInProof_175 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
     existsLam (hKN P h.1 h.2).2 hη.le (nonemptyIffNeEmptyEmpty h0 h1 hη existsCongr hL small)
       (lowIooSubsetIooSubset h0 h1 hη existsCongr low (high.trans h.1)) (cardBound_21 h0 h1 hη existsCongr)
           (lam := (leCeilPrimes b t))
@@ -205,6 +205,6 @@ theorem primesRes {b : ℕ} {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1) (hb : 3
   · rw [subringMembership, inv_pow, div_inv_eq_mul]
   · funext σ _
     exact dite_eq_left ⟨h, h'⟩
-  · refine (comapSubmodule_3 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
+  · refine (argumentInProof_175 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
 
 end Arithmetic.E.LeFloorIffPrimesTheory

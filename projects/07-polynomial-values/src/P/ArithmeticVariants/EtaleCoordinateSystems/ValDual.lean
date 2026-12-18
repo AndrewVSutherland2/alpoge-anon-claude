@@ -46,9 +46,9 @@ private theorem arithmeticInProof_266 {G : ℕ → ℕ} {X : EtaleCoordinates} {
   obtain ⟨X', ε, g₁, hA, h₁, h₂, hD⟩ := h
   exact ⟨X', ε, g₁, hA, hg.trans h₁, h₂.trans he, hD⟩
 
-private theorem addLePow_116 {H : ℕ → ℕ} (hH : ValuationCondition H) (b : ℕ) : 4 * b + 4 ≤ H^[99] b := by
+private theorem addLePow_116 {H : ℕ → ℕ} (hH : IsGrowthFunction H) (b : ℕ) : 4 * b + 4 ≤ H^[99] b := by
   have h₁ : (b + 2) ^ 2 ≤ H b := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hH.2 b)
-  have h₂ : H b ≤ H^[99] b := by simpa using hH.powLeSize (i := 1) (j := 99) (by norm_num) (le_refl b)
+  have h₂ : H b ≤ H^[99] b := by simpa using hH.iterate_mono (i := 1) (j := 99) (by norm_num) (le_refl b)
   nlinarith
 
 private def univInProof_15 (X : EtaleCoordinates) (τ : Type) [Fintype τ] : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ) where
@@ -81,14 +81,14 @@ theorem valDual_2 : LiftCondition_9 := by
     omega
   obtain ⟨E, hBallIdentity_2⟩ : ∃ E, E = g' + H^[2 * g + 1] g := ⟨_, rfl⟩
   have hgEImpl : ∀ d ≤ 2 * g, ∀ k, H^[d] g ≤ H^[k] E := fun d hd k =>
-    ((hH.powLeSize (by omega) le_rfl : H^[d] g ≤ H^[2 * g + 1] g).trans (by omega)).trans (hH.bLePow k E)
-  have hPowIdentity_808 : ∀ k, g' ≤ H^[k] E := fun k => (show g' ≤ E by omega).trans (hH.bLePow k E)
+    ((hH.iterate_mono (by omega) le_rfl : H^[d] g ≤ H^[2 * g + 1] g).trans (by omega)).trans (hH.le_iterate k E)
+  have hPowIdentity_808 : ∀ k, g' ≤ H^[k] E := fun k => (show g' ≤ E by omega).trans (hH.le_iterate k E)
   have hsize : ∀ d ≤ 2 * g, H (H^[d] g) ≤ G' g := fun d hd => by
     rw [← Function.iterate_succ_apply' H d g]
     exact (hH.powLeJump_2 (by have := addLePow_116 hH g; omega)).trans (hJumpIdentity_2 g)
   have infinitePlaceInProof_41 : ∀ k ≤ 2 * g, H (H^[k] E) ≤ G' g' := fun k hk => by
     have h₁ : E ≤ H^[2 * g + 1 + 1] g' :=
-      hBallIdentity_2 ▸ hH.add_memInProof (hH.bLePow _ _) (hH.powLeSize le_rfl hg')
+      hBallIdentity_2 ▸ hH.add_le_iterate_succ (hH.le_iterate _ _) (hH.iterate_mono le_rfl hg')
     rw [← Function.iterate_succ_apply' H k E]
     refine (hH.powBoundInProof_32 (k + 1) h₁).trans ((hH.powLeJump_2 ?_).trans (hJumpIdentity_2 g'))
     have := addLePow_116 hH g'
@@ -100,7 +100,7 @@ theorem valDual_2 : LiftCondition_9 := by
     induction k with
     | zero =>
       intro d S c hk hd hSd hA hc
-      have hgd := hH.bLePow d g
+      have hgd := hH.le_iterate d g
       rcases level X (H^[d] g) (H^[0] E) J τ ω S c (sizeBound_2 hgd hX) (mulLeMulOfNonnegRight_2 hgd hJ0Impl hT)
           (hτ.trans hgd) (fun t => (hω t).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hgd) hJ0Impl)) hSd hA
           (hgEImpl d (by omega) 0) (arithmeticInProof_80 (infinitePlaceInProof_41 0 (by omega)) hS) hc with
@@ -111,7 +111,7 @@ theorem valDual_2 : LiftCondition_9 := by
       · omega
     | succ k ih =>
       intro d S c hk hd hSd hA hc
-      have hgd := hH.bLePow d g
+      have hgd := hH.le_iterate d g
       rcases level X (H^[d] g) (H^[k + 1] E) J τ ω S c (sizeBound_2 hgd hX) (mulLeMulOfNonnegRight_2 hgd hJ0Impl hT)
           (hτ.trans hgd) (fun t => (hω t).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hgd) hJ0Impl)) hSd hA
           (hgEImpl d (by omega) (k + 1)) (arithmeticInProof_80 (infinitePlaceInProof_41 (k + 1) (by omega)) hS) hc with

@@ -218,28 +218,28 @@ private lemma finrankPos (g c m : ℕ) : g + m * ((g + c) + (g + c)) ≤ corolla
   have h : g + c + 1 ≤ (g + c + 1) ^ 5 := Nat.le_self_pow (by norm_num) _
   nlinarith [Nat.mul_le_mul_right (m + 1) h]
 
-private lemma logBound_55 {SubmoduleSystemMatrixCondition H L m c1 c2 c3Impl : ℝ} (hS1 : 1 ≤ SubmoduleSystemMatrixCondition) (hH : 0 ≤ H) (hL0Impl : 0 ≤ L) (hm0 : 0 ≤ m)
-    (h1 : c1 ≤ 3 * SubmoduleSystemMatrixCondition ^ 2 + m * (16 * SubmoduleSystemMatrixCondition ^ 4)) (h2 : c2 ≤ m * (3 + 6 * L + 15 * SubmoduleSystemMatrixCondition))
-    (h3 : c3Impl ≤ 2 * SubmoduleSystemMatrixCondition ^ 2 * H + m * (6 * SubmoduleSystemMatrixCondition ^ 3 * (1 + H))) :
-    c1 + c2 + c3Impl ≤ 100 * SubmoduleSystemMatrixCondition ^ 5 * (m + 1) * (1 + H + L) := by
-  have p2 : SubmoduleSystemMatrixCondition ^ 2 ≤ SubmoduleSystemMatrixCondition ^ 5 := pow_le_pow_right₀ hS1 (by norm_num)
-  have p3Impl : SubmoduleSystemMatrixCondition ^ 3 ≤ SubmoduleSystemMatrixCondition ^ 5 := pow_le_pow_right₀ hS1 (by norm_num)
-  have primrecGtPair : SubmoduleSystemMatrixCondition ^ 4 ≤ SubmoduleSystemMatrixCondition ^ 5 := pow_le_pow_right₀ hS1 (by norm_num)
-  have p1 : SubmoduleSystemMatrixCondition ≤ SubmoduleSystemMatrixCondition ^ 5 := by simpa using pow_le_pow_right₀ hS1 (by norm_num : 1 ≤ 5)
-  have p0 : 1 ≤ SubmoduleSystemMatrixCondition ^ 5 := one_le_pow₀ hS1
-  have q1Impl : m * SubmoduleSystemMatrixCondition ^ 4 ≤ m * SubmoduleSystemMatrixCondition ^ 5 := mul_le_mul_of_nonneg_left primrecGtPair hm0
-  have q2Impl : m * SubmoduleSystemMatrixCondition ≤ m * SubmoduleSystemMatrixCondition ^ 5 := mul_le_mul_of_nonneg_left p1 hm0
-  have q3Impl : m * SubmoduleSystemMatrixCondition ^ 3 ≤ m * SubmoduleSystemMatrixCondition ^ 5 := mul_le_mul_of_nonneg_left p3Impl hm0
-  have q4Impl : m * 1 ≤ m * SubmoduleSystemMatrixCondition ^ 5 := mul_le_mul_of_nonneg_left p0 hm0
-  have q5 : (m * L) * 1 ≤ (m * L) * SubmoduleSystemMatrixCondition ^ 5 := mul_le_mul_of_nonneg_left p0 (mul_nonneg hm0 hL0Impl)
-  have q6 : SubmoduleSystemMatrixCondition ^ 2 * H ≤ SubmoduleSystemMatrixCondition ^ 5 * H := mul_le_mul_of_nonneg_right p2 hH
-  have hSubmoduleIdentity_4 : (m * H) * SubmoduleSystemMatrixCondition ^ 3 ≤ (m * H) * SubmoduleSystemMatrixCondition ^ 5 := mul_le_mul_of_nonneg_left p3Impl (mul_nonneg hm0 hH)
-  have r1 : 0 ≤ SubmoduleSystemMatrixCondition ^ 5 * L := by positivity
-  have r2 : 0 ≤ m * H * SubmoduleSystemMatrixCondition ^ 5 := by positivity
-  have addBound : 0 ≤ SubmoduleSystemMatrixCondition ^ 5 * H := by positivity
-  have zMod_4 : 0 ≤ m * SubmoduleSystemMatrixCondition ^ 5 := by positivity
-  have hboundaryEq : 0 ≤ m * L * SubmoduleSystemMatrixCondition ^ 5 := by positivity
-  have hideal : 0 ≤ SubmoduleSystemMatrixCondition ^ 5 := by positivity
+private lemma logBound_55 {argumentInProof_192 H L m c1 c2 c3Impl : ℝ} (hS1 : 1 ≤ argumentInProof_192) (hH : 0 ≤ H) (hL0Impl : 0 ≤ L) (hm0 : 0 ≤ m)
+    (h1 : c1 ≤ 3 * argumentInProof_192 ^ 2 + m * (16 * argumentInProof_192 ^ 4)) (h2 : c2 ≤ m * (3 + 6 * L + 15 * argumentInProof_192))
+    (h3 : c3Impl ≤ 2 * argumentInProof_192 ^ 2 * H + m * (6 * argumentInProof_192 ^ 3 * (1 + H))) :
+    c1 + c2 + c3Impl ≤ 100 * argumentInProof_192 ^ 5 * (m + 1) * (1 + H + L) := by
+  have p2 : argumentInProof_192 ^ 2 ≤ argumentInProof_192 ^ 5 := pow_le_pow_right₀ hS1 (by norm_num)
+  have p3Impl : argumentInProof_192 ^ 3 ≤ argumentInProof_192 ^ 5 := pow_le_pow_right₀ hS1 (by norm_num)
+  have primrecGtPair : argumentInProof_192 ^ 4 ≤ argumentInProof_192 ^ 5 := pow_le_pow_right₀ hS1 (by norm_num)
+  have p1 : argumentInProof_192 ≤ argumentInProof_192 ^ 5 := by simpa using pow_le_pow_right₀ hS1 (by norm_num : 1 ≤ 5)
+  have p0 : 1 ≤ argumentInProof_192 ^ 5 := one_le_pow₀ hS1
+  have q1Impl : m * argumentInProof_192 ^ 4 ≤ m * argumentInProof_192 ^ 5 := mul_le_mul_of_nonneg_left primrecGtPair hm0
+  have q2Impl : m * argumentInProof_192 ≤ m * argumentInProof_192 ^ 5 := mul_le_mul_of_nonneg_left p1 hm0
+  have q3Impl : m * argumentInProof_192 ^ 3 ≤ m * argumentInProof_192 ^ 5 := mul_le_mul_of_nonneg_left p3Impl hm0
+  have q4Impl : m * 1 ≤ m * argumentInProof_192 ^ 5 := mul_le_mul_of_nonneg_left p0 hm0
+  have q5 : (m * L) * 1 ≤ (m * L) * argumentInProof_192 ^ 5 := mul_le_mul_of_nonneg_left p0 (mul_nonneg hm0 hL0Impl)
+  have q6 : argumentInProof_192 ^ 2 * H ≤ argumentInProof_192 ^ 5 * H := mul_le_mul_of_nonneg_right p2 hH
+  have hSubmoduleIdentity_4 : (m * H) * argumentInProof_192 ^ 3 ≤ (m * H) * argumentInProof_192 ^ 5 := mul_le_mul_of_nonneg_left p3Impl (mul_nonneg hm0 hH)
+  have r1 : 0 ≤ argumentInProof_192 ^ 5 * L := by positivity
+  have r2 : 0 ≤ m * H * argumentInProof_192 ^ 5 := by positivity
+  have addBound : 0 ≤ argumentInProof_192 ^ 5 * H := by positivity
+  have zMod_4 : 0 ≤ m * argumentInProof_192 ^ 5 := by positivity
+  have hboundaryEq : 0 ≤ m * L * argumentInProof_192 ^ 5 := by positivity
+  have hideal : 0 ≤ argumentInProof_192 ^ 5 := by positivity
   linarith
 
 theorem inlConditionLog {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {t y f : K}
@@ -267,14 +267,14 @@ theorem inlConditionLog {F K : Type} [Field F] [NumberField F] [Field K] [Algebr
   obtain ⟨ι, _, x, hcard, hh, ⟨k, hk⟩, hHcardMatrixLog, isCoprimeAlgebraMap_2, matrixLog_2, hQ⟩ := cardIdentity_70 hB hR hE (distMvPolynomial 1) (distMvPolynomial 2) (distMvPolynomial 0) hA dA
     hB₀ hDegreeLeIdentity_3 ⟨none, rfl⟩ ⟨none, rfl⟩ m
   have hF : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
-  set SubmoduleSystemMatrixCondition : ℝ := (s : ℝ) + 1 with hMatrixZModEqZMod
-  have hS1 : 1 ≤ SubmoduleSystemMatrixCondition := by simp [hMatrixZModEqZMod]
+  set argumentInProof_192 : ℝ := (s : ℝ) + 1 with hMatrixZModEqZMod
+  have hS1 : 1 ≤ argumentInProof_192 := by simp [hMatrixZModEqZMod]
   set L := Real.log ((m : ℝ) + 1) with hLdef
   have hL0Impl : 0 ≤ L := Real.log_nonneg (by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)])
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-  have hg : (g : ℝ) + 1 ≤ SubmoduleSystemMatrixCondition := by simp [hMatrixZModEqZMod, hs]
-  have hc : (c : ℝ) + 1 ≤ SubmoduleSystemMatrixCondition := by simp [hMatrixZModEqZMod, hs]
-  have hc1 : Real.log (Fintype.card ι) ≤ 3 * SubmoduleSystemMatrixCondition ^ 2 + m * (16 * SubmoduleSystemMatrixCondition ^ 4) := by
+  have hg : (g : ℝ) + 1 ≤ argumentInProof_192 := by simp [hMatrixZModEqZMod, hs]
+  have hc : (c : ℝ) + 1 ≤ argumentInProof_192 := by simp [hMatrixZModEqZMod, hs]
+  have hc1 : Real.log (Fintype.card ι) ≤ 3 * argumentInProof_192 ^ 2 + m * (16 * argumentInProof_192 ^ 4) := by
     rw [hcard]
     simp only [Fintype.card_option, Fintype.card_prod, Fintype.card_fin]
     push_cast
@@ -283,11 +283,11 @@ theorem inlConditionLog {F K : Type} [Field F] [NumberField F] [Field K] [Algebr
     rw [Real.log_mul h1.ne' (pow_pos h2 m).ne', Real.log_pow]
     have e1 := Real.log_le_self h1.le
     have e2 := Real.log_le_self h2.le
-    have e3Impl : 2 * (((g : ℝ) + 1) * (g + 1)) + 1 ≤ 3 * SubmoduleSystemMatrixCondition ^ 2 := by nlinarith
-    have e4 : (3 * (((s : ℝ) + 1) * (s + 1)) + 1) * (3 * ((s + 1) * (s + 1)) + 1) ≤ 16 * SubmoduleSystemMatrixCondition ^ 4 := by
+    have e3Impl : 2 * (((g : ℝ) + 1) * (g + 1)) + 1 ≤ 3 * argumentInProof_192 ^ 2 := by nlinarith
+    have e4 : (3 * (((s : ℝ) + 1) * (s + 1)) + 1) * (3 * ((s + 1) * (s + 1)) + 1) ≤ 16 * argumentInProof_192 ^ 4 := by
       rw [← hMatrixZModEqZMod]; nlinarith [pow_le_pow_left₀ zero_le_one hS1 2]
     nlinarith
-  have hc2Impl : Real.log (iterateInProof_2 g s m) ≤ m * (3 + 6 * L + 15 * SubmoduleSystemMatrixCondition) := by
+  have hc2Impl : Real.log (iterateInProof_2 g s m) ≤ m * (3 + 6 * L + 15 * argumentInProof_192) := by
     have hb := powBoundInProof_1271 g s m
     have hb1 := oneBound_382 g s m
     have hpos : (0 : ℝ) < 3 * ((m : ℝ) + 1) ^ 6 * ((g : ℝ) + 2 * s + 1) ^ 5 := by positivity
@@ -297,11 +297,11 @@ theorem inlConditionLog {F K : Type} [Field F] [NumberField F] [Field K] [Algebr
       _ = m * (Real.log 3 + 6 * L + 5 * Real.log ((g : ℝ) + 2 * s + 1)) := by
           rw [Real.log_pow, Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
             Real.log_pow, Real.log_pow]; push_cast; ring
-      _ ≤ m * (3 + 6 * L + 15 * SubmoduleSystemMatrixCondition) := by
+      _ ≤ m * (3 + 6 * L + 15 * argumentInProof_192) := by
           have e1 : Real.log 3 ≤ 3 := (Real.log_le_self (by norm_num)).trans le_rfl
           have e2 := Real.log_le_self (by positivity : (0 : ℝ) ≤ (g : ℝ) + 2 * s + 1)
-          have e3Impl : (g : ℝ) + 2 * s + 1 ≤ 3 * SubmoduleSystemMatrixCondition := by simp [hMatrixZModEqZMod, hs]; nlinarith
-          have : Real.log 3 + 6 * L + 5 * Real.log ((g : ℝ) + 2 * s + 1) ≤ 3 + 6 * L + 15 * SubmoduleSystemMatrixCondition := by linarith
+          have e3Impl : (g : ℝ) + 2 * s + 1 ≤ 3 * argumentInProof_192 := by simp [hMatrixZModEqZMod, hs]; nlinarith
+          have : Real.log 3 + 6 * L + 5 * Real.log ((g : ℝ) + 2 * s + 1) ≤ 3 + 6 * L + 15 * argumentInProof_192 := by linarith
           exact mul_le_mul_of_nonneg_left this hm0
   have hdata : ∀ k i j, ht (((![E, C B, C R] k).coeff i).coeff j) ≤ (c + 1) * (1 + H) := by
     intro k i j
@@ -317,24 +317,24 @@ theorem inlConditionLog {F K : Type} [Field F] [NumberField F] [Field K] [Algebr
     fin_cases k
     · exact coeffInProof_56 i j
     · exact coeffLeB_2 B hH coeffInProof_57 i j
-  have hc3 : Height.logHeight x / finrank ℚ F ≤ 2 * SubmoduleSystemMatrixCondition ^ 2 * H + m * (6 * SubmoduleSystemMatrixCondition ^ 3 * (1 + H)) := by
+  have hc3 : Height.logHeight x / finrank ℚ F ≤ 2 * argumentInProof_192 ^ 2 * H + m * (6 * argumentInProof_192 ^ 3 * (1 + H)) := by
     have a1 := logHeightLePow_2 ![A, C B] g hx0
     have a2 := logHeightLePow_2 ![E, C B, C R] s hdata
     rw [hh, add_div, mul_div_assoc, mul_div_assoc]
     push_cast at a1 a2
-    have b1Impl : 2 * ((g : ℝ) + 1) ^ 2 * H ≤ 2 * SubmoduleSystemMatrixCondition ^ 2 * H := by gcongr
-    have b2Impl : 2 * (3 * ((s : ℝ) + 1) ^ 2 * ((c + 1) * (1 + H))) ≤ 6 * SubmoduleSystemMatrixCondition ^ 3 * (1 + H) := by
+    have b1Impl : 2 * ((g : ℝ) + 1) ^ 2 * H ≤ 2 * argumentInProof_192 ^ 2 * H := by gcongr
+    have b2Impl : 2 * (3 * ((s : ℝ) + 1) ^ 2 * ((c + 1) * (1 + H))) ≤ 6 * argumentInProof_192 ^ 3 * (1 + H) := by
       rw [← hMatrixZModEqZMod]
-      have : SubmoduleSystemMatrixCondition ^ 2 * ((c + 1) * (1 + H)) ≤ SubmoduleSystemMatrixCondition ^ 2 * (SubmoduleSystemMatrixCondition * (1 + H)) := by gcongr
+      have : argumentInProof_192 ^ 2 * ((c + 1) * (1 + H)) ≤ argumentInProof_192 ^ 2 * (argumentInProof_192 * (1 + H)) := by gcongr
       nlinarith
-    have b3Impl : 2 * (Height.logHeight (coeffInProof_10 ![E, C B, C R] s) / finrank ℚ F) ≤ 6 * SubmoduleSystemMatrixCondition ^ 3 * (1 + H) := by linarith
+    have b3Impl : 2 * (Height.logHeight (coeffInProof_10 ![E, C B, C R] s) / finrank ℚ F) ≤ 6 * argumentInProof_192 ^ 3 * (1 + H) := by linarith
     have b4Impl := mul_le_mul_of_nonneg_left b3Impl hm0
     linarith
   have hbound : ∀ u, CoeffConditionCondition_4 x (iterateInProof_2 g s m) u →
       ht u ≤ (corollariesCurves_10 g c : ℝ) * ((m : ℝ) + 1) * (1 + H + L) := by
     intro u hu
     refine (logBound_279 (oneBound_382 g s m) hk hu).trans ?_
-    have hP : (corollariesCurves_10 g c : ℝ) = 100 * SubmoduleSystemMatrixCondition ^ 5 := by simp [corollariesCurves_10, hMatrixZModEqZMod, hs]
+    have hP : (corollariesCurves_10 g c : ℝ) = 100 * argumentInProof_192 ^ 5 := by simp [corollariesCurves_10, hMatrixZModEqZMod, hs]
     rw [hP]
     exact logBound_55 hS1 hH hL0Impl hm0 hc1 hc2Impl hc3
   refine ⟨polynomialInProof_50 B R E A m, B ^ (m + 1) * R ^ m, mul_ne_zero (pow_ne_zero _ hB0) (pow_ne_zero _ hR0Impl), ?_, ?_,

@@ -6,8 +6,8 @@ namespace ProjectiveVarieties.K.NonemptyOfPosSInfCsInfSingletonTheory
 open IntermediateField ValuationHeightToolkit UniformBounds GT Set UniformBoundedness.ReductionModP.J submoduleInProof_65 submoduleInProof_65.CeilDivOneCeilDivZeroTheory Classical
 open Fintype (card)
 variable {Ω R : Type} [Field Ω] [Field R] [Algebra Ω R] {n q : ℕ}
-theorem valuationDistinct_9 [CharZero Ω] (valuationIff : RelativeInequalityAtValuation) (uniformBounds_2 : RelativeInequalityAtCardCondition) {z : Fin n → R} {D : Fin n → Derivation Ω R R} (isHomogeneousIdentity : subringInProof_4 z D) {O : ValuationSubring R} (o : KillKillData Ω O) {m a : ℕ} (m0 : 0 < m) (am : a ≤ m) {g : R}
-    (h : ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ (m - a)) 1) : ∃ (π : R) (u : Fin n → R), π ≠ 0 ∧ O.valuation π < 1 ∧ O.valuation (g / π ^ a) ≤ O.valuation ((evalInProof D u / ∏ j, u j) ^ m) := by
+theorem valuationDistinct_9 [CharZero Ω] (valuationIff : BoundedByJacobianPowValuation) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {z : Fin n → R} {D : Fin n → Derivation Ω R R} (isHomogeneousIdentity : subringInProof_4 z D) {O : ValuationSubring R} (o : KillKillData Ω O) {m a : ℕ} (m0 : 0 < m) (am : a ≤ m) {g : R}
+    (h : ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O m (g * π ^ (m - a)) 1) : ∃ (π : R) (u : Fin n → R), π ≠ 0 ∧ O.valuation π < 1 ∧ O.valuation (g / π ^ a) ≤ O.valuation ((evalInProof D u / ∏ j, u j) ^ m) := by
   rcases valuationIff Ω R isHomogeneousIdentity.fg _ z D isHomogeneousIdentity O o with d | ⟨u, i, d, un⟩
   · have := o.1
     obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible O
@@ -48,7 +48,7 @@ theorem ackMembershipIdentity_3 (h : ∀ O, (∀ i, y i ∈ O) → μ O = 1) (O 
       subset_antisymm (fun c ⟨_, _, _, _, e⟩ => e.symm) (by rintro _ rfl; exact ⟨z, (), o, a, rfl⟩), csInf_singleton]
 theorem existsMvPolynomialAeval (O : ValuationSubring R) : subalgebraMvPolynomial {none} O.valuation (Option.elim · 1 y) ↔ ∀ j, y j ∈ O := by
   simp [subalgebraMvPolynomial, Option.forall, O.valuation_le_one_iff]
-theorem linearIndependentEqInl (submoduleInProof_192 : SubalgebraAckMembershipCondition) (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (uniformBounds_4 : SubmoduleSubalgebraCondition) [Algebra DynamicalSetting.AlgebraicClosureCarrier Ω] [Algebra DynamicalSetting.AlgebraicClosureCarrier R] [IsScalarTower DynamicalSetting.AlgebraicClosureCarrier Ω R] {d : ℕ} {t : Fin d → Ω} {z : Fin n → R}
+theorem linearIndependentEqInl (submoduleInProof_192 : SubalgebraAckMembershipCondition) (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (uniformBounds_4 : SubmoduleSubalgebraCondition) [Algebra DynamicalSetting.AlgebraicClosureCarrier Ω] [Algebra DynamicalSetting.AlgebraicClosureCarrier R] [IsScalarTower DynamicalSetting.AlgebraicClosureCarrier Ω R] {d : ℕ} {t : Fin d → Ω} {z : Fin n → R}
     {D : Fin n → Derivation Ω R R} (tb : IsTranscendenceBasis DynamicalSetting.AlgebraicClosureCarrier t) (co : subringInProof_4 z D) (h1 : ∀ O, (∀ i, y i ∈ O) → μ O = 1) (factorialBoundIdentity : KerIsOfFinAddOrderRangeKerData D μ) : EvenAevalIdentityValuationData DynamicalSetting.AlgebraicClosureCarrier (isUnitIffEval Ω y μ) t z D := by
   have := zeroLocusGt DynamicalSetting.AlgebraicClosureCarrier Ω
   refine ⟨fun I I' L L' _ _ _ _ _ e' e α O _ => ?_, ⟨q, y, fun O _ h => if_pos fun _ => h⟩, fun l x => ?_, fun m m0 r g hg => ?_⟩
@@ -82,7 +82,7 @@ theorem linearIndependentEqInl (submoduleInProof_192 : SubalgebraAckMembershipCo
     have r := CeilDivOneCeilDivZeroTheory.algebraicIndependentEqZero (e i) O H1 (hT _) (hu i)
     rwa [valuationEqMatrix, map_div₀, map_prod] at r
   obtain ⟨a, a'⟩ := cr u (fun i => e i (g (K i))) hg'
-  have k : RelativeInequalityAt D' O m (_ * π ^ (m - m ⌈/⌉ (if ∀ i j, e i (y j) ∈ O then 1 else 0 : ℕ))) _ := starIdentity p hβ H1 a fun h1 of => a' h1 fun i c => valuationEqOne_29 (e i : R →+* L) O (hu' i (fun c m =>
+  have k : BoundedByJacobianPow D' O m (_ * π ^ (m - m ⌈/⌉ (if ∀ i j, e i (y j) ∈ O then 1 else 0 : ℕ))) _ := starIdentity p hβ H1 a fun h1 of => a' h1 fun i c => valuationEqOne_29 (e i : R →+* L) O (hu' i (fun c m =>
     (O.valuation_le_one_iff _).1 ((congrArg O.valuation ((e i).commutes c)).trans_le ((hT _ c m).trans_eq h1))) ((existsMvPolynomialAeval _).2 (of i)) c)
   by_cases c1 : ∀ i j, e i (y j) ∈ O
   · rw [if_pos c1] at k

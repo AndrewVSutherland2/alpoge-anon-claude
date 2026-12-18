@@ -116,9 +116,9 @@ theorem logHeightLeAdd_3 [NumberField L] {J : ℝ} (hdegImpl : finrank ℚ L ≤
     (hu : logHeight₁ u ≤ J) (hvImpl : logHeight₁ v ≤ J) : logHeight₁ (u - v) ≤ (n + 2) * J := by
   have h := logHeight₁_sub_le u v
   rw [totalWeight_eq_finrank] at h
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
   have h2 : (finrank ℚ L : ℝ) * Real.log 2 ≤ n * J :=
-    mul_le_mul (by exact_mod_cast hdegImpl) (differentiableOnEqExp.trans hJImpl) (Real.log_nonneg (by norm_num)) (by positivity)
+    mul_le_mul (by exact_mod_cast hdegImpl) (argumentInProof_397.trans hJImpl) (Real.log_nonneg (by norm_num)) (by positivity)
   nlinarith
 
 theorem finitePlaceIff_3 [NumberField L] (w : FinitePlace L) {y : L} (hy : y ≠ 0) :

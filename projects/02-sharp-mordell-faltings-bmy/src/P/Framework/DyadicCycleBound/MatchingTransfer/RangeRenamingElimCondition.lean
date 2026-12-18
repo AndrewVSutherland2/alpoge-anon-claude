@@ -82,8 +82,8 @@ lemma cardBound_101 (h1 : ElimCondition A) (h5 : RangeRenamingElimCondition IsOp
   generalize ∑ b, wt (fun j => z (.inr (.inr (b, j)))) = n₂ at *
   rify at b1Impl b2Impl b3Impl hN
   push_cast
-  have finsuppStrictBound : (0 : ℝ) ≤ w := w.cast_nonneg
-  nlinarith [mul_le_mul_of_nonneg_right b1Impl finsuppStrictBound, mul_le_mul_of_nonneg_right b3Impl finsuppStrictBound, mul_le_mul_of_nonneg_right hN finsuppStrictBound,
+  have argumentInProof_399 : (0 : ℝ) ≤ w := w.cast_nonneg
+  nlinarith [mul_le_mul_of_nonneg_right b1Impl argumentInProof_399, mul_le_mul_of_nonneg_right b3Impl argumentInProof_399, mul_le_mul_of_nonneg_right hN argumentInProof_399,
     mul_le_mul_of_nonneg_left b2Impl (show (0 : ℝ) ≤ (x + 2) * w by positivity),
     (by positivity : (0 : ℝ) ≤ x * w * n₁), (by positivity : (0 : ℝ) ≤ w * n₁), (by positivity : (0 : ℝ) ≤ N * w)]
 

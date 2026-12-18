@@ -150,7 +150,7 @@ private lemma powerSeriesEqAeval_4 {σ : Type} [DecidableEq σ] (P : MvPolynomia
 
 theorem vEqW_3 {σ : Type} [DecidableEq σ] (P : MvPolynomial σ R) (v w : σ → R⸨X⸩) (k : σ)
     (hvImpl : ∀ i, v i ∈ subalgebraInProof_108 R) (hw : ∀ i, w i ∈ subalgebraInProof_108 R) (hvw : ∀ i ≠ k, v i = w i)
-    (h0 : (v k).coeff 0 = (w k).coeff 0) (hPv : aeval v P = 0) (hMvPolynomialEqZero_2 : aeval w P = 0)
+    (h0 : (v k).coeff 0 = (w k).coeff 0) (hPv : aeval v P = 0) (argumentInProof_415 : aeval w P = 0)
     (hu : IsUnit ((aeval v (pderiv k P)).coeff 0)) : v = w := by
   set d := w k - v k with hSubEqD
   have hd : d ∈ subalgebraInProof_108 R := Subalgebra.sub_mem _ (hw k) (hvImpl k)
@@ -161,7 +161,7 @@ theorem vEqW_3 {σ : Type} [DecidableEq σ] (P : MvPolynomial σ R) (v w : σ �
     · subst hi; simp [d]
     · simp [Function.update_of_ne hi, hvw i hi]
   obtain ⟨r, hr, h⟩ := aevalIdentity_882 (subalgebraInProof_108 R) P v k d hvImpl hd
-  rw [← hwv, hMvPolynomialEqZero_2, hPv, zero_add] at h
+  rw [← hwv, argumentInProof_415, hPv, zero_add] at h
   have hcmImpl : aeval v (pderiv k P) + d * r ∈ subalgebraInProof_108 R :=
     Subalgebra.add_mem _ (aevalMemSubalgebra _ v hvImpl) (Subalgebra.mul_mem _ hd hr)
   have hcu : IsUnit ((aeval v (pderiv k P) + d * r).coeff 0) := by

@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 
 namespace EffectiveElimination.submoduleMatrix_10
 theorem aBound_29 {a x : ℕ} (k : ℕ) (hk : 2 ≤ k) (h : a ≤ 65536 * ((x + 65536) * (x + 65536))) : a ≤ Q.T k x :=
-  h.trans (Q.cMFieldProperties 2 0 (Q.Le.mul .ackBound ((Q.Le.subInProof_2 (Q.xBound 0 _)).mul (.subInProof_2 (Q.xBound 0 _)))))
+  h.trans (Q.le_T_of_Le_T 2 0 (Q.Le.mul .of_le_65536 ((Q.Le.subInProof_2 (Q.xBound 0 _)).mul (.subInProof_2 (Q.xBound 0 _)))))
 end EffectiveElimination.submoduleMatrix_10
 
 namespace ProjectiveDynamics.K.submoduleMatrix_10
@@ -32,17 +32,17 @@ def CardMvPolynomialCondition_31 (B : ℕ → ℕ) : Prop := ∀ (ι κ : Type) 
   (∀ i, AlgImpl AlgebraicClosureCarrier (z ∘ e) (z i)) → q.totalDegree ≤ T → aeval z q ≠ 0 → ∃ r : MvPolynomial κ AlgebraicClosureCarrier, r.totalDegree ≤ T ^ c ∧
     aeval (z ∘ e) r ≠ 0 ∧ (∀ i, HsImpl AlgebraicClosureCarrier (z ∘ e) (T ^ c) (aeval (z ∘ e) r * z i)) ∧
       HsImpl AlgebraicClosureCarrier (z ∘ e) (T ^ c) (aeval (z ∘ e) r / aeval z q)
-def BinaryPolynomialTopCondition_6 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (BinaryPolynomialImpl N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ : Fin N → Ω), 2 ≤ T →
+def BinaryPolynomialTopCondition_6 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (PairMvPolynomial N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ : Fin N → Ω), 2 ≤ T →
   TotalDegreeTopCondition S T → AlgebraicIndependentIntermediate ξ → {η | Top S (Sum.elim ξ η) ∧ ∀ l, AlgImpl AlgebraicClosureCarrier ξ (η l)}.encard ≤ (T ^ c : ℕ)
-def BinaryPolynomialTotalDegreeCondition_12 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (BinaryPolynomialImpl N)), 2 ≤ T → TotalDegreeTopCondition S T → ∃ q q' : colIdentityMemValuationSubring N, q ≠ 0 ∧ q' ≠ 0 ∧
+def BinaryPolynomialTotalDegreeCondition_12 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (PairMvPolynomial N)), 2 ≤ T → TotalDegreeTopCondition S T → ∃ q q' : colIdentityMemValuationSubring N, q ≠ 0 ∧ q' ≠ 0 ∧
   q.totalDegree ≤ T ^ c ∧ q'.totalDegree ≤ T ^ c ∧ ∀ a b : Fin N → AlgebraicClosureCarrier, subringInProof_3 S (Sum.elim a b) → eval a q ≠ 0 → eval b q' ≠ 0 →
     ∃ (Ω : Type) (_ : Field Ω) (_ : Algebra AlgebraicClosureCarrier Ω) (_ : IsAlgClosed Ω) (ξ η : Fin N → Ω), AlgebraicIndependentIntermediate ξ ∧ AlgebraicIndependentIntermediate η ∧
       subringInProof_3 S (Sum.elim ξ η) ∧ colLeSpan AlgebraicClosureCarrier (Sum.elim ξ η) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim a b)
-def BinaryPolynomialIsAlgClosedCondition_3 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (BinaryPolynomialImpl N)) (Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω]
+def BinaryPolynomialIsAlgClosedCondition_3 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (PairMvPolynomial N)) (Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω]
   [IsAlgClosed Ω] (ξ η : Fin N → Ω) (E : IntermediateField AlgebraicClosureCarrier Ω), 2 ≤ T → TotalDegreeTopCondition S T → den Φ η ≠ 0 →
-  Top S (Sum.elim ξ (arithmeticActionImpl Φ η)) → (∀ l, ξ l ∈ E) → (∀ x ∈ E, AlgImpl AlgebraicClosureCarrier ξ x) →
-  (∀ l, η l ∈ E ⊔ IntermediateField.adjoin AlgebraicClosureCarrier (Set.range (arithmeticActionImpl Φ η))) → (∃ l, ¬ AlgImpl AlgebraicClosureCarrier ξ (arithmeticActionImpl Φ η l)) → Φ.d ≤ T ^ c
-def BinaryPolynomialTopCondition_7 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (BinaryPolynomialImpl N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ η : Fin N → Ω), 2 ≤ T →
+  Top S (Sum.elim ξ (affineChartMap Φ η)) → (∀ l, ξ l ∈ E) → (∀ x ∈ E, AlgImpl AlgebraicClosureCarrier ξ x) →
+  (∀ l, η l ∈ E ⊔ IntermediateField.adjoin AlgebraicClosureCarrier (Set.range (affineChartMap Φ η))) → (∃ l, ¬ AlgImpl AlgebraicClosureCarrier ξ (affineChartMap Φ η l)) → Φ.d ≤ T ^ c
+def BinaryPolynomialTopCondition_7 (B : ℕ → ℕ) : Prop := ∀ N, ∃ c ≤ B N, ∀ (T : ℕ) (S : Set (PairMvPolynomial N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ η : Fin N → Ω), 2 ≤ T →
   TotalDegreeTopCondition S T → Top S (Sum.elim ξ η) → AlgebraicIndependentIntermediate ξ → (∀ l, AlgImpl AlgebraicClosureCarrier ξ (η l)) → ∃ a : ℕ, 0 < a ∧ a ≤ T ^ c ∧ ∀ p q,
     a * (p + N).choose N ≤ finrank AlgebraicClosureCarrier (submoduleInProof_39 AlgebraicClosureCarrier ξ η p a) ∧
       finrank AlgebraicClosureCarrier (submoduleInProof_39 AlgebraicClosureCarrier ξ η p q) ≤ a * (p + (q + 1) * T ^ c + N).choose N
@@ -92,7 +92,7 @@ theorem mulGt_44 : CardMvPolynomialCondition_26 (fun x => 2 * x) := fun ι κ _ 
       rw [aeval_rename, ← p1]; congr 2; funext o; cases o <;> rfl)) (fun e => p0 (rename_injective _ singleMembership
         (e.trans (map_zero _).symm))) a).trans_eq (renameEqZero_2 _ _ fun b e => n ⟨b, e⟩)))
   refine ⟨rename (fun o : Option I => o.elim l fun b => Sum.elim (↑) (fun _ => l) b.1) (rename f R'), fun e => r1.ne_zero ?_,
-    (totalDegree_rename_le _ _).trans (r2.trans (derivIdealSheafIterate_pow_le hT _)), ?_⟩
+    (totalDegree_rename_le _ _).trans (r2.trans (succ_mul_pow_le_pow_two_mul hT _)), ?_⟩
   · rw [rename_rename] at e
     rw [rename_injective _ ?_ (e.trans (map_zero _).symm), map_zero]
     rintro (_ | a) (_ | b) h
@@ -115,7 +115,7 @@ theorem addGt_72 : CardMvPolynomialCondition_31 (fun x => 2 * (2 * (x + 1))) := 
       have := s.card_le_univ
       rw [Fintype.card_option] at this
       rw [smul_eq_mul, ← Nat.succ_mul]
-      exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by omega) (by omega))).trans (derivIdealSheafIterate_pow_le hT _))
+      exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by omega) (by omega))).trans (succ_mul_pow_le_pow_two_mul hT _))
   have h : ∀ o : Option ι, HsImpl AlgebraicClosureCarrier (z ∘ e) _ (aeval (z ∘ e) (∏ o, r o) * o.elim (aeval z q)⁻¹ z) := fun o => by
     rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ o), map_mul, mul_assoc]
     exact ((aevalInProof_13 _ le_rfl).mul (addBound o)).mono (d _)
@@ -174,12 +174,12 @@ theorem addGt_158 : BinaryPolynomialIsAlgClosedCondition_3 (fun N => (2 * (2 * (
   classical
   obtain ⟨c, hcb, int⟩ := addGt_72 (Fin N ⊕ Fin N) (Fin N ⊕ Fin N)
   refine ⟨(c + 1) * Fintype.card (Fin N ⊕ Fin N), (by simp only [Fintype.card_sum, Fintype.card_fin] at hcb ⊢; exact Nat.mul_le_mul_right _ (by omega)), fun T S Φ Ω _ _ _ ξ η E h d n t m al toSubmoduleInProof_2 ⟨l₀, h₀⟩ => ?_⟩
-  have fr : ∀ i, Φ.eNNRealIdentity (mvPolynomialIsHomogeneous_2 η) i = mvPolynomialIsHomogeneous_2 (arithmeticActionImpl Φ η) i * den Φ η := fun i => by
+  have fr : ∀ i, Φ.eNNRealIdentity (mvPolynomialIsHomogeneous_2 η) i = mvPolynomialIsHomogeneous_2 (affineChartMap Φ η) i * den Φ η := fun i => by
     cases i using Fin.cases
     exacts [(one_mul _).symm, (div_mul_cancel₀ _ n).symm]
-  have idealMvPolynomial : range (arithmeticActionImpl Φ η) ⊆ isAlgClosedIsLocalRing (range η) := range_subset_iff.2 fun l => intermediateFieldSubsetClosure
+  have idealMvPolynomial : range (affineChartMap Φ η) ⊆ isAlgClosedIsLocalRing (range η) := range_subset_iff.2 fun l => intermediateFieldSubsetClosure
     (fMembership_7 (a := η) (fun s => subset_adjoin _ _ (mem_range_self s)) (fun _ => Φ) 0 1 l)
-  generalize arithmeticActionImpl Φ η = ζ at t toSubmoduleInProof_2 h₀ fr idealMvPolynomial
+  generalize affineChartMap Φ η = ζ at t toSubmoduleInProof_2 h₀ fr idealMvPolynomial
   obtain ⟨A, -, hA⟩ := (toFinite {A : Set (Fin N) | ¬ range ζ ⊆ isAlgClosedIsLocalRing (range ξ ∪ ζ '' A)}).exists_le_maximal (a := ∅)
     fun k => h₀ (closureIffIsAlgebraic.1 (by simpa using k (mem_range_self l₀)))
   obtain ⟨l, hl⟩ := not_forall.1 (mt range_subset_iff.2 hA.1)

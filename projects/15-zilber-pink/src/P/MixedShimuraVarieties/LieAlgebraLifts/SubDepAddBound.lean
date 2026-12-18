@@ -38,7 +38,7 @@ theorem continuousAtIdentity (B : SubmoduleFinAttributeCandData g) : ∃ ψ : Ma
   exact this
 section
 open SiegelModularVarieties OptimalSubvarieties OptimalSubvarieties.C
-theorem existsSubDep (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem existsSubDep (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     ∃ V S, T = mvPolynomialEqAeval (rankLeMinpoly T) V S ∧ ∀ τ, SiegelModularVarieties.IntegralIdentityLogCondition (SiegelModularVarieties.subDep (rankLeMinpoly T)) τ → OptimalSubvarieties.IntegralIdentityLogCondition (OptimalSubvarieties.subDep T) (mvPolynomialEqAeval τ V S) := by
   obtain ⟨v₀, s₀, subIsSymm, hw⟩ := (l.extInProof_23 g r T h).1
   obtain ⟨m₁, -, mul⟩ := (l.extInProof_9 g r T h).2.2.2 _ (mulMembership_2 l v₀ subIsSymm)

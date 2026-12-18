@@ -184,11 +184,11 @@ variable [Infinite K]
 theorem stepBoundInProof_48 (D : Data M k) (hk : 2 ≤ k) {v₀ : Fin k} (h₀ : D.g v₀ 0 0 = 0)
     (hoff : D.subalgebraMvPolynomial (0, 1))
     {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (h₁ : g 0 1 = 0) (β : ℝ) (q : ℕ) :
-        (D.saturatedFiltration.step β).supportMemIdeal g q ≤
+        (D.saturatedFiltration.step β).truncComap g q ≤
       piSubspace fun j : Fin q => (D.saturatedFiltration.fiber (0, 1)).step (β - (j : ℕ) * (k - 2 : ℝ)) := by
   have hc : g 0 0 ≠ 0 := fun h => hg (by simp [Matrix.det_fin_two, h, h₁])
-  have hz : D.subalgebraMvPolynomial (onePointMatrix g) :=
-    ⟨by simp [onePointMatrix, h₁, hc], fun v => by simpa [Data.natDegreeNeEval, onePointMatrix, h₁, hc] using hoff.2 v⟩
+  have hz : D.subalgebraMvPolynomial (firstRowKernelVector g) :=
+    ⟨by simp [firstRowKernelVector, h₁, hc], fun v => by simpa [Data.natDegreeNeEval, firstRowKernelVector, h₁, hc] using hoff.2 v⟩
   have hk2Impl : (0 : ℝ) ≤ k - 2 := by rw [sub_nonneg]; exact_mod_cast hk
   have hA : Monotone fun j : ℕ => (D.saturatedFiltration.fiber (0, 1)).step (β - (j : ℕ) * (k - 2 : ℝ)) :=
       fun i j hij =>
@@ -206,15 +206,15 @@ theorem stepBoundInProof_48 (D : Data M k) (hk : 2 ≤ k) {v₀ : Fin k} (h₀ :
       (matrixDetFinTwoLe D hg h₁ hA (by omega) hE)).trans (matrixBound_201 hg _ (by omega))
 
 theorem stepBoundInProof_8 (D : Data M k) (hk : 2 ≤ k) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0)
-    (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) (β : ℝ) (q : ℕ) : (D.saturatedFiltration.step β).supportMemIdeal g q ≤
-      piSubspace fun j : Fin q => (D.saturatedFiltration.fiber (onePointMatrix g)).step (β - (j : ℕ) * (k - 2 : ℝ)) := by
+    (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) (β : ℝ) (q : ℕ) : (D.saturatedFiltration.step β).truncComap g q ≤
+      piSubspace fun j : Fin q => (D.saturatedFiltration.fiber (firstRowKernelVector g)).step (β - (j : ℕ) * (k - 2 : ℝ)) := by
   obtain ⟨v₀⟩ : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩
-  obtain ⟨γ, mulIdentity_22, hPermIdentity, subNeZero, e11⟩ : ∃ γ : Matrix (Fin 2) (Fin 2) K, γ 0 0 = -D.g v₀ 0 1 ∧ γ 0 1 =
+  obtain ⟨γ, mulIdentity_22, hPermIdentity, argumentInProof_440, e11⟩ : ∃ γ : Matrix (Fin 2) (Fin 2) K, γ 0 0 = -D.g v₀ 0 1 ∧ γ 0 1 =
       -g 0 1 ∧
       γ 1 0 = D.g v₀ 0 0 ∧ γ 1 1 = g 0 0 := ⟨!![-D.g v₀ 0 1, -g 0 1; D.g v₀ 0 0, g 0 0], by simp⟩
   have hdetImpl : γ.det ≠ 0 := fun h => hoff.2 v₀ (by
-    rw [Matrix.det_fin_two, mulIdentity_22, hPermIdentity, subNeZero, e11] at h
-    simp only [Data.natDegreeNeEval, onePointMatrix]; linear_combination -h)
+    rw [Matrix.det_fin_two, mulIdentity_22, hPermIdentity, argumentInProof_440, e11] at h
+    simp only [Data.natDegreeNeEval, firstRowKernelVector]; linear_combination -h)
   let γ' : GL (Fin 2) K :=
       ⟨γ, γ⁻¹, Matrix.mul_nonsing_inv _ hdetImpl.isUnit, Matrix.nonsing_inv_mul _ hdetImpl.isUnit⟩
   let D' : Data M k := { D with
@@ -224,14 +224,14 @@ theorem stepBoundInProof_8 (D : Data M k) (hk : 2 ≤ k) {g : Matrix (Fin 2) (Fi
       refine (mul_eq_zero.1 ?_).resolve_right hdetImpl
       simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] at h ⊢
       linear_combination h }
-  have hSLeUniv : D'.saturatedFiltration.fiber (0, 1) = D.saturatedFiltration.fiber (onePointMatrix g) := by
+  have hSLeUniv : D'.saturatedFiltration.fiber (0, 1) = D.saturatedFiltration.fiber (firstRowKernelVector g) := by
     rw [addIdentity_63 D D' γ hdetImpl (fun _ => rfl) rfl (0, 1)]
-    simp [onePointMatrix, hPermIdentity, e11]
+    simp [firstRowKernelVector, hPermIdentity, e11]
   rw [← SaturatedFamily.algebraMapIdentity_41 _ γ' g q, ← stepIdentity_52 D D' γ' (fun _ => rfl) rfl β, ← hSLeUniv]
   refine stepBoundInProof_48 D' hk (v₀ := v₀) ?_ ⟨by simp, fun v => ?_⟩ ?_ ?_ β q
-  · simp only [D', Matrix.mul_apply, Fin.sum_univ_two, mulIdentity_22, subNeZero]; ring
+  · simp only [D', Matrix.mul_apply, Fin.sum_univ_two, mulIdentity_22, argumentInProof_440]; ring
   · convert hoff.2 v using 1
-    simp only [Data.natDegreeNeEval, D', onePointMatrix, Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity, e11]; ring
+    simp only [Data.natDegreeNeEval, D', firstRowKernelVector, Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity, e11]; ring
   · rw [Matrix.det_mul]; exact mul_ne_zero hg hdetImpl
   · show (g * γ) 0 1 = 0
     simp only [Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity, e11]; ring

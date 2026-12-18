@@ -58,10 +58,10 @@ def NumberFieldIdealCondition_2 : Prop :=
 variable {T} (ho : T.CommGroupTopologicalSpaceOpenData o)
 
 def coordBlowupChartRing_2 : T.Pt (coordBlowupChartRing ρ o) :=
-  (T.existsRelativeInequalityAt ho oneIdentity_474 aevalEqZero_98).choose
+  (T.exists_hasChartCoords ho oneIdentity_474 aevalEqZero_98).choose
 
-theorem relativeInequalityAt_21 : T.RelativeInequalityAt (coordBlowupChartRing_2 ho) o (arithmeticAbelianHeights_81 ρ o) :=
-  (T.existsRelativeInequalityAt ho oneIdentity_474 aevalEqZero_98).choose_spec
+theorem hasChartCoords_universalPoint : T.HasChartCoords (coordBlowupChartRing_2 ho) o (arithmeticAbelianHeights_81 ρ o) :=
+  (T.exists_hasChartCoords ho oneIdentity_474 aevalEqZero_98).choose_spec
 
 def awayMvPolynomial : Spec (.of (coordBlowupChartRing ρ o)) ⟶ G.X.left :=
   (ψ _ (coordBlowupChartRing_2 ho)).toMul.left
@@ -74,13 +74,13 @@ variable {ψ}
 theorem pEqQ_12 {P Q : T.Pt R} (h : (ψ R P).toMul.left = (ψ R Q).toMul.left) : P = Q :=
   (ψ R).injective (Additive.toMul.injective (Over.OverMorphism.ext h))
 
-theorem toMulEqSpecMap (hψ : NumberFieldIdealCondition_2 T ψ) {P : T.Pt R} {x} (h : T.RelativeInequalityAt P o x) :
-    (ψ R P).toMul.left = specMap (homogeneousLocalizationAway_2 x (T.relativeInequalityAtIff h).1 (T.relativeInequalityAtIff h).2 : coordBlowupChartRing ρ o →+* R) ≫ awayMvPolynomial ψ ho := by
-  have e : T.map (homogeneousLocalizationAway_2 x (T.relativeInequalityAtIff h).1 (T.relativeInequalityAtIff h).2) (coordBlowupChartRing_2 ho) = P := by
-    refine T.ext (T.relativeInequalityAtIff_2 _ (relativeInequalityAt_21 ho)) ?_
+theorem toMulEqSpecMap (hψ : NumberFieldIdealCondition_2 T ψ) {P : T.Pt R} {x} (h : T.HasChartCoords P o x) :
+    (ψ R P).toMul.left = specMap (homogeneousLocalizationAway_2 x (T.eq_one_and_aeval_eq_zero h).1 (T.eq_one_and_aeval_eq_zero h).2 : coordBlowupChartRing ρ o →+* R) ≫ awayMvPolynomial ψ ho := by
+  have e : T.map (homogeneousLocalizationAway_2 x (T.eq_one_and_aeval_eq_zero h).1 (T.eq_one_and_aeval_eq_zero h).2) (coordBlowupChartRing_2 ho) = P := by
+    refine T.ext (T.hasChartCoords_map _ (hasChartCoords_universalPoint ho)) ?_
     convert h using 1
     exact funext fun i => idealQuotientEq_2 _ _ _ i
-  have := hψ _ R (homogeneousLocalizationAway_2 x (T.relativeInequalityAtIff h).1 (T.relativeInequalityAtIff h).2) (coordBlowupChartRing_2 ho)
+  have := hψ _ R (homogeneousLocalizationAway_2 x (T.eq_one_and_aeval_eq_zero h).1 (T.eq_one_and_aeval_eq_zero h).2) (coordBlowupChartRing_2 ho)
   rw [e] at this
   exact this
 
@@ -103,8 +103,8 @@ theorem specMapPreimageEq (hψ : NumberFieldIdealCondition_2 T ψ) {R : CommRing
     have h' := h
     rw [← Spec.map_preimage g₁, ← Spec.map_preimage g₂] at h'
     exact h'
-  have a₁ := T.relativeInequalityAtIff_2 f₁ (relativeInequalityAt_21 ho)
-  have a₂ := T.relativeInequalityAtIff_2 f₂ (relativeInequalityAt_21 ho)
+  have a₁ := T.hasChartCoords_map f₁ (hasChartCoords_universalPoint ho)
+  have a₂ := T.hasChartCoords_map f₂ (hasChartCoords_universalPoint ho)
   rw [e] at a₁
   have hx := T.hXIdentity a₁ a₂
   simp only [oneIdentity_474, map_one, one_smul] at hx

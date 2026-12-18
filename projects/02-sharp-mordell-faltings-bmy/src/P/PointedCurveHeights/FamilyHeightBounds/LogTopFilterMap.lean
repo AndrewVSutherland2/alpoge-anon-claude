@@ -92,7 +92,7 @@ theorem logTopFilterMap : DualDualConditionExpansionData → OrderAlgebraMapCond
     exact (filterInProof_2.convergentInProof hG.cells DiscFormComparison.projectiveVarietiesMap F₀ F _ 0 _ Fin.elim0 hA.2).1
   have finrankBoundIffToSubring := finrankInProof_7 DiscFormComparison.projectiveVarietiesMap L.ring hA.2.1 hk (hh.2 j₀ I (hgen ▸ hg) hj hI)
   rw [hgen] at finrankBoundIffToSubring
-  have computablePredGt_6 : NumberFieldSubalgebraCondition_23 := filterInProof_2.convergentInProof_2 (DiscFormComparison.cellsHCring GenusImpl.NormalForms.framePre) DiscFormComparison.localSubringOfPrime
+  have computablePredGt_6 : NumberFieldSubalgebraCondition_23 := filterInProof_2.convergentInProof_2 (DiscFormComparison.cellsHCring PointedCurveNormalForms.NormalForms.framePre) DiscFormComparison.localSubringOfPrime
     filterInProof_2.convergentInProof_3 filterInProof_2.clear
   rw [σ.divisor]
   have logHeightInProof_9 : IsFunctionFieldImpl F σ.C.field := (hG.words' F σ.C).1

@@ -101,7 +101,7 @@ def NumberFieldCardCondition_21 : Prop := ∀ (γ σ E : Type) [Fintype γ] [Fin
           elimPadicNorm w (m₀ * 𝒮.valuationIdentity_9 c t ϑ (Sum.elim (fun k => z' b k) v) l) ≤ w.elim (m₀ * m₁ : ℝ) fun _ => 1
 
 def MvPolynomialCardCondition_41 : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (g : ℕ) (x : σ ⊕ Fin r → ℚ) V A
-  (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ), card σ + r ≤ a → (∀ i, 𝓛.ρ i = rename .inr (ρ i)) → 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A →
+  (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ), card σ + r ≤ a → (∀ i, 𝓛.ρ i = rename .inr (ρ i)) → 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A →
   let t := fun i => x (.inl (𝓛.e i))
   MvPolynomialAevalCondition_2 (G g) (G g * 𝓛.heightImpl) t ∨ ∃ (γ : Type) (_ : Fintype γ) (𝒮 : FieldCharZeroCharZeroData γ 𝓛.s (σ ⊕ Fin r)) (c : γ → ℚ) (ϑ : ℚ),
     𝒮.CardNatAbsCondition ρ (G g) ∧ (∀ k, ht (c k) ≤ G g * 𝓛.heightImpl) ∧ 𝒮.IsAdmissibleImpl ρ c 𝓛.e ∧ 𝒮.RegularImpl c t ϑ ∧ 𝒮.coordImpl c t ϑ = x ∧
@@ -118,7 +118,7 @@ def DenCondition_2 : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldC
 def HeightTransferCondition_50 : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → CardMvPolynomialCondition_11 a G' ∧ CardMvPolynomialCondition_9 a G'
 def HeightTransferCondition_2 : Prop := EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.CharZeroPointCondition → ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → NumberFieldQuotOfSizeCondition G →
   CharZeroMvPolynomialCondition_4 a G → IsHomogeneousGenCondition_2 a G → PolynomialMvPolynomialCondition_3 G → MvPolynomialCardCondition_41 a G'
-def HeightTransferCondition_4 : Prop := PolynomialElimination.HeightTransferImpl → PolynomialElimination.EtaleCoordinatesDerivationCondition_2 → NumberFieldCardCondition_21 → ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' →
+def HeightTransferCondition_4 : Prop := PolynomialElimination.SolvabilitySpecializes → PolynomialElimination.EtaleCoordinatesDerivationCondition_2 → NumberFieldCardCondition_21 → ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' →
   MvPolynomialCardCondition_41 a G → CharZeroIsAlgClosedCondition_54 a G → CardMvPolynomialCondition_11 a G → CardMvPolynomialCondition_9 a G →
   NumberFieldCardCondition_3 a G' fun g => 2 ^ G' g
 

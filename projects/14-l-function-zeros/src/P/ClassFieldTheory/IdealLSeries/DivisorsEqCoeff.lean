@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LogEqHeightOneSpectrum
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -25,14 +25,14 @@ private lemma toFunIdentity_11 (c : NumberFieldToFunIdealModulusData K) (I : Ide
   | succ k ih => rw [pow_succ, c.map_mul, ih, pow_succ]
 
 private lemma idealBound_3 (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.asIdeal := by
-  obtain ⟨p, f, hp, hf, h⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+  obtain ⟨p, f, hp, hf, h⟩ := DedekindZetaLogDeriv.primeEqPow v
   rw [h]
   calc 2 ≤ p := hp.two_le
     _ = p ^ 1 := (pow_one p).symm
     _ ≤ p ^ f := Nat.pow_le_pow_right hp.pos hf
 
 private lemma sumIdentity_636 (c : NumberFieldToFunIdealModulusData K) {n d : ℕ} (hd : d ≠ 0) (hdn : d ≤ n) :
-    c.heightOneSpectrumIcc d = ∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset,
+    c.heightOneSpectrumIcc d = ∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset,
       ∑ k ∈ Finset.Icc 1 n, if Ideal.absNorm v.asIdeal ^ k = d then
         c.toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0 := by
   rw [heightOneSpectrumIcc, finsum_eq_sum_of_support_subset]
@@ -64,14 +64,14 @@ private lemma sumIdentity_636 (c : NumberFieldToFunIdealModulusData K) {n d : �
 
 open scoped Classical in
 private lemma logEqPrimeFactors {n : ℕ} (hn : n ≠ 0) (I : Ideal (𝓞 K)) (hI : Ideal.absNorm I = n) :
-    Real.log n = ∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset,
+    Real.log n = ∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset,
       ∑ k ∈ Finset.Icc 1 n, if v.asIdeal ^ k ∣ I then Real.log (Ideal.absNorm v.asIdeal) else 0 := by
   have hI0 : I ≠ ⊥ := by
     rintro rfl
     rw [Ideal.absNorm_bot] at hI
     exact hn hI.symm
   subst hI
-  rw [InfinitePlaceIsDedekindDomainTheory.logEqHeightOneSpectrum I hI0, finsum_eq_sum_of_support_subset]
+  rw [DedekindZetaLogDeriv.logEqHeightOneSpectrum I hI0, finsum_eq_sum_of_support_subset]
   intro v hvImpl
   rw [Function.mem_support] at hvImpl
   obtain ⟨k, hk, hNeInProof⟩ := Finset.exists_ne_zero_of_sum_ne_zero hvImpl
@@ -146,7 +146,7 @@ theorem divisorsEqCoeff (c : NumberFieldToFunIdealModulusData K) (n : ℕ) :
     simp only [Nat.mem_divisors, hn0Impl, ne_eq, not_false_eq_true, and_true]
     split_ifs <;> ring
   calc ∑ d ∈ n.divisors, c.heightOneSpectrumIcc d * c.coeff (n / d)
-      = ∑ d ∈ n.divisors, ∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset,
+      = ∑ d ∈ n.divisors, ∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset,
           ∑ k ∈ Finset.Icc 1 n, (if Ideal.absNorm v.asIdeal ^ k = d then
             c.toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0) *
               c.coeff (n / d) := by
@@ -154,19 +154,19 @@ theorem divisorsEqCoeff (c : NumberFieldToFunIdealModulusData K) (n : ℕ) :
         rw [sumIdentity_636 c (Nat.pos_of_mem_divisors hd).ne' (Nat.divisor_le hd),
           Finset.sum_mul]
         simp_rw [Finset.sum_mul]
-    _ = ∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset, ∑ k ∈ Finset.Icc 1 n,
+    _ = ∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset, ∑ k ∈ Finset.Icc 1 n,
           ∑ d ∈ n.divisors, (if Ideal.absNorm v.asIdeal ^ k = d then
             c.toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0) *
               c.coeff (n / d) := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun v _ => ?_
         rw [Finset.sum_comm]
-    _ = ∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset, ∑ k ∈ Finset.Icc 1 n,
+    _ = ∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset, ∑ k ∈ Finset.Icc 1 n,
           ∑ I ∈ (Ideal.finite_setOfPred_absNorm_eq (S := 𝓞 K) n).toFinset,
             c.toFun I * ((if v.asIdeal ^ k ∣ I then Real.log (Ideal.absNorm v.asIdeal) else 0 : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun k _ => key v k
     _ = ∑ I ∈ (Ideal.finite_setOfPred_absNorm_eq (S := 𝓞 K) n).toFinset, c.toFun I *
-          ((∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset, ∑ k ∈ Finset.Icc 1 n,
+          ((∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset, ∑ k ∈ Finset.Icc 1 n,
             (if v.asIdeal ^ k ∣ I then Real.log (Ideal.absNorm v.asIdeal) else 0 : ℝ)) : ℂ) := by
         simp_rw [Finset.mul_sum]
         symm
@@ -183,4 +183,4 @@ theorem divisorsEqCoeff (c : NumberFieldToFunIdealModulusData K) (n : ℕ) :
 
 end NumberFieldToFunIdealModulusData
 
-end DeductionImpl
+end ClassFieldTheory

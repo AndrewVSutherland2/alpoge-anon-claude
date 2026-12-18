@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 import P.PureShimuraVarieties.LieLattices.Pair
 
 set_option autoImplicit false
@@ -60,10 +60,10 @@ theorem mvPolynomialIff_2 : X ∈ prodGt L R ↔ ∀ x, X * ad L R x = ad L R x 
   (Subalgebra.mem_centralizer_iff R).trans (Set.forall_mem_range.trans (forall_congr' fun _ => eq_comm))
 theorem polynomialEqCastHom (h : X ∈ prodGt L R) (x : MatrixMvPolynomialCondition n R) : ad L R (X *ᵥ x) = X * ad L R x := ext_iff_mulVec.2 fun y => by
   rw [mulVecDotProductEq, mulVec_mulVec, ← mvPolynomialIff_2.1 h, ← mulVec_mulVec, mulVecDotProductEq y, mulVec_neg, neg_neg, mulVec_mulVec]
-theorem traceIdentityMulAssocEq (h : X ∈ prodGt L R) (u v : MatrixMvPolynomialCondition n R) : (X *ᵥ u) ⬝ᵥ isKillingDistinct L R *ᵥ v = u ⬝ᵥ isKillingDistinct L R *ᵥ X *ᵥ v := by
+theorem traceIdentityMulAssocEq (h : X ∈ prodGt L R) (u v : MatrixMvPolynomialCondition n R) : (X *ᵥ u) ⬝ᵥ killingMatrix L R *ᵥ v = u ⬝ᵥ killingMatrix L R *ᵥ X *ᵥ v := by
   rw [traceIdentity, traceIdentity, polynomialEqCastHom h, polynomialEqCastHom h, mvPolynomialIff_2.1 h u, mul_assoc]
 variable [CharZero R]
-theorem mulIdentity_40 {J : MatrixMvPolynomialCondition n ℝ} (p : J ∈ pts L) (h : X ∈ prodGt L R) (h' : Y ∈ prodGt L R) : X * Y = Y * X :=
+theorem mulIdentity_40 {J : MatrixMvPolynomialCondition n ℝ} (p : J ∈ periodPoints L) (h : X ∈ prodGt L R) (h' : Y ∈ prodGt L R) : X * Y = Y * X :=
   ext_iff_mulVec.2 fun x => injectiveLieAlgebra p (by
     rw [← mulVec_mulVec, ← mulVec_mulVec, polynomialEqCastHom h, polynomialEqCastHom h' x, mvPolynomialIff_2.1 h' x, polynomialEqCastHom h', mvPolynomialIff_2.1 h' (X *ᵥ x), polynomialEqCastHom h, mul_assoc])
 theorem singleIdentity_27 (i : Fin n) : subIffIdeal R (Pi.single i 1) = Pi.single i 1 := funext fun k => by

@@ -93,7 +93,7 @@ theorem negMulLogLeBinEntropy (c : ℕ) (j : ρ) : Real.negMulLog (u j) + ∑ i,
   have hNormLeX := negMulLogBound s (fun i => w j (.inr i)) fun i => h.nonneg j _
   rw [hsum, Finset.sum_subset s.subset_univ fun i hi hi' => by rw [hoff i hi hi', Real.negMulLog_zero]] at hNormLeX
   have hu : 0 ≤ u j := inlIdentity_66 h j ▸ h.nonneg j _
-  have differentiableOnEqExp : Real.log s.card ≤ Real.log (c + relBound_6 v j : ℕ) := by
+  have argumentInProof_397 : Real.log s.card ≤ Real.log (c + relBound_6 v j : ℕ) := by
     rcases Nat.eq_zero_or_pos s.card with h0 | h0
     · rw [h0, Nat.cast_zero, Real.log_zero]
       exact Real.log_natCast_nonneg _

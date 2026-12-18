@@ -286,7 +286,7 @@ private lemma normLeLog_3 {M : ℕ} (hM : 1 ≤ M) (f : CuspForm (Gamma0 M) 2) (
     simp only [one_div_one_div] at h
     have hu : 0 < (M : ℝ) * t := mul_pos hMPos ht
     have hu1 : (M : ℝ) * t ≤ M := by nlinarith
-    have differentiableOnEqExp := logBound_31 hM1 hu hu1
+    have argumentInProof_397 := logBound_31 hM1 hu hu1
     have e1 : ((M : ℝ) * t) ^ (3 / 2 : ℝ) = ((M : ℝ) * t) ^ 2 * ((M : ℝ) * t) ^ (-(1 / 2) : ℝ) := by
       rw [← rpow_natCast, ← rpow_add hu]; norm_num
     have e2 : ((M : ℝ) * t) ^ (-(1 / 2) : ℝ) = (M : ℝ) ^ (-(1 / 2) : ℝ) * t ^ (-(1 / 2) : ℝ) :=

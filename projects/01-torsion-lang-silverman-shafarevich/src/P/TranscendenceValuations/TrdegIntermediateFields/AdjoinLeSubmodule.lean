@@ -20,13 +20,13 @@ theorem aevalIdentity (O : ValuationSubring K) [IsDiscreteValuationRing O] : ∃
   rw [map_mul, q, one_mul, map_pow] at c ⊢
   exact pow_le_of_le_one zero_le l.le fun z => by simp [z] at c
 
-theorem sMemEval [CharZero k] {O : ValuationSubring K} {π : K} (hAlgebraMapNeZero_2 : π ≠ 0) (isUnitInProof_122 : O.valuation π < 1) (fac : ∀ f ∈ O, f ≠ 0 → ∃ (e : ℕ) (w : K), O.valuation w = 1 ∧ f = w * π ^ e)
+theorem sMemEval [CharZero k] {O : ValuationSubring K} {π : K} (argumentInProof_406 : π ≠ 0) (isUnitInProof_122 : O.valuation π < 1) (fac : ∀ f ∈ O, f ≠ 0 → ∃ (e : ℕ) (w : K), O.valuation w = 1 ∧ f = w * π ^ e)
     {A : Subalgebra k K} (IdealMvPolynomialCondition_12 : ∀ a ∈ A, a ∈ O) (fr : ∃ a ∈ A, ∃ b ∈ A, π = a / b) (δ : Derivation k K K) (dA : ∀ a ∈ A, δ a ∈ A)
     (h : ∀ a ∈ O, ∃ b ∈ O, δ a - δ π * b ∈ O) : δ π ∈ O := by
   by_contra n
   have c1 : 1 < O.valuation (δ π) := not_le.1 fun q => n ((O.valuation_le_one_iff _).1 q)
   have c0 := one_pos.trans c1
-  have p0 : 0 < O.valuation π := (Valuation.pos_iff _).2 hAlgebraMapNeZero_2
+  have p0 : 0 < O.valuation π := (Valuation.pos_iff _).2 argumentInProof_406
   have valuationLePow : ∀ a ∈ O, O.valuation (δ a) ≤ O.valuation (δ π) := fun a m => by
     obtain ⟨b, submoduleInProof_8, q⟩ := h a m
     rw [← sub_add_cancel (δ a) (δ π * b)]
@@ -57,7 +57,7 @@ theorem sMemEval [CharZero k] {O : ValuationSubring K} {π : K} (hAlgebraMapNeZe
     obtain ⟨n, s⟩ := ih e' l w' q' (r ▸ dA _ m)
     exact ⟨n + 1, by rw [pow_succ γ, ← s, ← r, b, map_mul, q, one_mul, map_pow, pow_succ, mul_assoc, mul_comm _ γ, hγ]⟩
   obtain ⟨a, measureInProof_2, b, submoduleInProof_8, q⟩ := fr
-  obtain ⟨a0, b0Impl⟩ := div_ne_zero_iff.1 (q.symm.trans_ne hAlgebraMapNeZero_2)
+  obtain ⟨a0, b0Impl⟩ := div_ne_zero_iff.1 (q.symm.trans_ne argumentInProof_406)
   obtain ⟨e, w, r, rfl⟩ := fac a (IdealMvPolynomialCondition_12 a measureInProof_2) a0
   obtain ⟨e', w', r', rfl⟩ := fac b (IdealMvPolynomialCondition_12 b submoduleInProof_8) b0Impl
   obtain ⟨n, s⟩ := key e w r measureInProof_2

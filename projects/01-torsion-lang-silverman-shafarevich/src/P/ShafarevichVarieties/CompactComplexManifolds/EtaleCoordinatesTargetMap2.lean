@@ -61,7 +61,7 @@ theorem etaleCoordinatesTargetMap : MatrixConditionSubmonoidSingleData → Submo
   intro l d1 d3 n V _ _ _ G Z
   obtain ⟨c1, -, c3Impl, ofNatCond, -⟩ := d1 n Z
   obtain ⟨g1, g2, continuousLinearMapInProof, -, -, liftExistsNatGe⟩ := l.G2 n V G
-  obtain ⟨-, -, -, k4, hDelIdentity, hMap, -⟩ := l.MvPolynomialIdealCondition n V G
+  obtain ⟨-, -, -, k4, hDelIdentity, argumentInProof_413, -⟩ := l.MvPolynomialIdealCondition n V G
   have i1Impl : ∀ c : EtaleCoordinates n Z.M, SourceChartAtCondition_2 c → ∀ y ∈ c.target, G.Γ (toP c y) * G.Γ (chartAtInProof c y) = 1 := fun c s y m => by rw [← g2, (c3Impl c s y m).2.1, g1]
   have i2Impl : ∀ c : EtaleCoordinates n Z.M, SourceChartAtCondition_2 c → ∀ y ∈ c.target, G.Γ (chartAtInProof c y) * G.Γ (toP c y) = 1 := fun c s y m => by rw [← g2, (c3Impl c s y m).1, g1]
   have differentiableAtEqToP : ∀ (a : Z.M → V →L[ℂ] V) (c : EtaleCoordinates n Z.M), SourceChartAtCondition_2 c → ∀ y ∈ c.target, (∃ c', SourceChartAtCondition_2 c' ∧ c.symm y ∈ c'.source ∧ ContDiffAt ℝ ∞ (G.toPChartAt a c') (c' (c.symm y))) →
@@ -78,7 +78,7 @@ theorem etaleCoordinatesTargetMap : MatrixConditionSubmonoidSingleData → Submo
   have evalIdentity_31 : ∀ (a : Z.M → V →L[ℂ] V) (F : EtaleCoordinates n Z.M → E n → V →L[ℂ] V), (∀ c, SourceChartAtCondition c → ∀ y ∈ c.target, G.toPChartAt a c y = F c y ∧ ContDiffAt ℝ ∞ (F c) y) →
       SourceContDiffAtCondition_2 (G.toPChartAt a) := fun a F h => loc a fun c s y m => (h c s y m).2.congr_of_eventuallyEq (eventually_of_mem (c.open_target.mem_nhds m) fun z k => (h c s z k).1)
   have comapInProof_2 : ∀ c : EtaleCoordinates n Z.M, SourceChartAtCondition_2 c → ∀ y ∈ c.target, G.toPChartAt (fun _ => G.h) c y = G.h := fun c s y m => valuationIdentity_10 (i1Impl c s y m) (by
-    rw [hMap, mul_sub, sub_mul, (k4 (toP c y) (.id ℝ _) (.id ℝ _) rfl).1, mul_smul_comm, smul_mul_assoc, mul_one, one_mul])
+    rw [argumentInProof_413, mul_sub, sub_mul, (k4 (toP c y) (.id ℝ _) (.id ℝ _) rfl).1, mul_smul_comm, smul_mul_assoc, mul_one, one_mul])
   have lamIdentityMatrix : ∀ c : EtaleCoordinates n Z.M, SourceChartAtCondition c → ∀ y ∈ c.target, G.toPChartAt (fun _ => G.N) c y = G.N := fun c s y m => valuationIdentity_10 (i1Impl c (c1 c s).1 y m) (by
     rw [hDelIdentity, mul_smul_comm, smul_mul_assoc, (k4 (toP c y) (Jm n) (Jm n) (ContinuousLinearMap.ext fun w => (((c1 c s).2 y m).1 w).symm)).1])
   have isSaturatedIff_3 := fun (c : EtaleCoordinates n Z.M) (s : SourceChartAtCondition c) y (m : y ∈ c.target) =>

@@ -1,6 +1,6 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.PDiagonal
 import P.PadicFrobeniusMethod.FrobeniusDeformations.ToLocIsPrincipalOfFG
-import P.PadicFrobeniusMethod.LocalFrobeniusData.SubmoduleSystem
+import P.PadicFrobeniusMethod.LocalFrobeniusData.PIntegralAutomorphism
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.SubgroupZModModelCondition
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.LeJacobsonBotPad
 
@@ -25,7 +25,7 @@ abbrev evalInProof : e.W →+* ℂ := e.w.V.subtype.comp e.ι
 theorem injectiveEval : Function.Injective (evalInProof e) := e.w.V.subtype_injective.comp (injectiveInProof_4 e.toLoc)
 theorem mulIdentity_33 {r s t : Type} [Fintype s] (g : Matrix r s e.W) (h : Matrix s t e.W) : padicIntDistinct e (g * h) = padicIntDistinct e g * padicIntDistinct e h :=
   Matrix.map_mul (f := evalInProof e)
-theorem oneIdentity_28 : padicIntDistinct e (1 : submoduleSystemCoprime e) = 1 := oneIdentity_15 (evalInProof e)
+theorem oneIdentity_28 : padicIntDistinct e (1 : WMatrix e) = 1 := oneIdentity_15 (evalInProof e)
 theorem xIdentity_39 {R : Type} [CommRing R] {x x' : R →+* e.W} (h : e.ι.comp x = e.ι.comp x') : x = x' :=
   RingHom.ext fun r => injectiveInProof_4 e.toLoc (DFunLike.congr_fun h r)
 theorem expLeNorm : 3 ∣ 3 * M := dvd_mul_right 3 M
@@ -35,8 +35,8 @@ include κ
 theorem mvPolynomialInProof_10 (j : e.W →+* A) : ChevalleyGroups.StdIsUnitSepData e.H A ∧ ChevalleyGroups.Decompositions.StdIsUnitSepKaData e.H A := let ⟨_, u, k⟩ := κ.mulIdentity_5; k.existsIsUnitFactorial A (isUnitFactorial_3 u j)
 theorem subInProof_6 : ChevalleyGroups.TwoFamGenSymData e.H e.W := (κ.mvPolynomialInProof_10 (.id _)).1.toTwoFamGenSymData
 theorem submoduleCompletionEval : ChevalleyGroups.TwoFamGenSymData e.H ℂ := (κ.mvPolynomialInProof_10 (evalInProof e)).1.toTwoFamGenSymData
-theorem matrixFull {g : submoduleSystemCoprime e} (h : g ∈ G e.H ⊤ ⊤) : SubalgebraSubringCondition e.H g := ⟨κ.subInProof_6.lieInProof_4 h, fun _ _ f => supLeMaxBoundMem f κ.subInProof_6.two (fun _ _ => trivial) h⟩
-theorem detLog {g : submoduleSystemCoprime e} (a : IsUnitCondition e.H.L g) (h : padicIntDistinct e g ∈ G e.H ⊤ ⊤) : g ∈ G e.H ⊤ ⊤ := let ⟨_, u, k⟩ := κ.mulIdentity_5; k.loc _ u g a ℂ (evalInProof e) h
+theorem matrixFull {g : WMatrix e} (h : g ∈ G e.H ⊤ ⊤) : SubalgebraSubringCondition e.H g := ⟨κ.subInProof_6.lieInProof_4 h, fun _ _ f => supLeMaxBoundMem f κ.subInProof_6.two (fun _ _ => trivial) h⟩
+theorem detLog {g : WMatrix e} (a : IsUnitCondition e.H.L g) (h : padicIntDistinct e g ∈ G e.H ⊤ ⊤) : g ∈ G e.H ⊤ ⊤ := let ⟨_, u, k⟩ := κ.mulIdentity_5; k.loc _ u g a ℂ (evalInProof e) h
 theorem valuationBound : (idealValuationSubring p e.W).IsMaximal := show (Ideal.span _).IsMaximal from κ.maximalIdealEqIdeal ▸ maximalIdeal.isMaximal e.W
 theorem matrixZMod : ∃ ρ : e.w.V →+* e.W ⧸ idealValuationSubring p e.W, ρ.comp e.ι = Ideal.Quotient.mk _ := by
   let ε := RingEquiv.ofBijective (Ideal.quotientMap (maximalIdeal e.w.V) e.ι κ.aevalIdentity_5.ge) ⟨Ideal.quotientMap_injective' κ.aevalIdentity_5.le, fun v => by
@@ -60,7 +60,7 @@ theorem comp (l : 3 ∣ L) (l' : 3 ∣ L') (hb : b ∈ e.𝒜 L') {η g η' g'} 
   refine ⟨E, E₂, h, mulIdentity_6 β α y ▸ u', ?_⟩
   rw [Nat.cast_one, one_smul, castEqMatrix, ← Matrix.mul_assoc, v', Matrix.mul_assoc, v, ← Matrix.mul_assoc]
   exact congrArg (· * E) (Matrix.map_mul (f := e.w.V.subtype.comp x) (L := g'.1.map η)).symm
-theorem isUnitGtElim {a : MvPolynomialTotalDegreeCondition e (3 * M)} {ξ} (countableMvPolynomial : M.Coprime p) (ha : a ∈ e.𝒜 _) (o : a.subringInProof_3 ξ y E) (h : SubmoduleSystem D p θ) (f : algebraicIndependentEqZero θ y = y) :
+theorem isUnitGtElim {a : MvPolynomialTotalDegreeCondition e (3 * M)} {ξ} (countableMvPolynomial : M.Coprime p) (ha : a ∈ e.𝒜 _) (o : a.subringInProof_3 ξ y E) (h : PIntegralAutomorphism D p θ) (f : algebraicIndependentEqZero θ y = y) :
     ∃ M', M'.Coprime p ∧ ∃ c ∈ e.𝒜 (3 * M'), ∃ η g η' g' ζ E', Over c a η g 1 ∧ Over c a η' g' θ ∧ RingHom.comp ζ η = ξ ∧
       RingHom.comp ζ η' = ξ ∧ c.subringInProof_3 ζ y E' := by
   obtain ⟨d, cd, h⟩ := h

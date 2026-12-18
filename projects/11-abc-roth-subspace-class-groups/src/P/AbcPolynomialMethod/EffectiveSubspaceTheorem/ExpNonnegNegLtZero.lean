@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.NcardConditionCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 
 noncomputable section
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
@@ -50,7 +50,7 @@ theorem expInProof_90 : ENNRealOfRealCondition_3 := by
     have := Real.exp_lt_exp.2 (neg_lt_zero.2 (mul_pos hd (hy0 j)))
     rw [Real.exp_zero] at this; linarith
   have htermImpl : ∀ (d : ℝ) (α : Fin (m + 1) → ℕ),
-      ENNReal.ofReal (Real.exp (-(d * explicitBoundsRothTheorem_2 p α / (θ * p ^ m)))) =
+      ENNReal.ofReal (Real.exp (-(d * wittWeight p α / (θ * p ^ m)))) =
       ∏ j, ENNReal.ofReal (Real.exp (-(d * y j))) ^ α j := by
     intro d α
     have hj : ∀ j, ENNReal.ofReal (Real.exp (-(d * y j))) ^ α j =
@@ -60,7 +60,7 @@ theorem expInProof_90 : ENNRealOfRealCondition_3 := by
         (fun j _ => Real.exp_nonneg _),
       ← Real.exp_sum]
     congr 2
-    simp only [explicitBoundsRothTheorem_2, hy]
+    simp only [wittWeight, hy]
     push_cast
     rw [mul_sum, sum_div, ← sum_neg_distrib]
     exact sum_congr rfl (fun j _ => by ring)

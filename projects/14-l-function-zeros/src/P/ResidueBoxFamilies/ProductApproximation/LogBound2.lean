@@ -9,7 +9,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.ExistsCardLog
 public import P.ResidueBoxFamilies.ProductApproximation.LogBound4
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.RationalPointProperty.Mono
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.ProductApproximation.LogBound
 public import P.ResidueBoxFamilies.ProductApproximation.SqrtBound3
 public import P.ResidueBoxFamilies.ProductApproximation.SqrtBound6
@@ -27,7 +27,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition ArtinLSeries.RampProfiles
 
@@ -58,7 +58,7 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
         sc.T ^ (1 / 1000 : ℝ) / 8 ≤ U → U ≤ sc.T ^ (1 / 1000 : ℝ) / 4 →
         δ ≤ x ^ (-(A₁ / 4)) → δ₁ ≤ x ^ (-(A₁ / 4)) →
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) → aInProof_5 ≤ (n : ℝ) ^ (-C₃) + x ^ (-(A₁ / 3)) →
-        CondSuccCondition S.y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (aInProof_5 * Real.sqrt (Fintype.card (Φ × Fin (r + 1)))) →
+        CondSuccCondition S.y (FamImpl.pi fun α => (ζ α).toFamImpl) (aInProof_5 * Real.sqrt (Fintype.card (Φ × Fin (r + 1)))) →
         Nonempty (MvPolynomialMatrixCarrier_2 w sc h η r (Λ := Fin (topEqMatrix_2 (minInProof_7 β₀) r h₀) × Fin M')
           (fun α => rangeFilter_10 η (minInProof_7 β₀) r h₀ α.1) (fun s => realInProof_104 + (G' + 1) * s)
           (C * (E + n ^ 2 * Real.log n)) n (sc.T ^ (-(3 / 5 : ℝ))) (x ^ (-A''))) := by
@@ -145,8 +145,8 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
   have hnx : (n : ℝ) ≤ x := hn'.trans (by simpa using hmono (0.95 : ℝ) 1 (by norm_num))
   have hLeTransIdentity : 10 ^ 4 ≤ (n : ℝ) := by linarith only [hAInProof_21, hn, hCardEqBy_44, hB0, hMaxEqLeMaxRight_5, ha0, hValuePos_48, scaleInProof_5, frameInProof_4]
   have hFinrankLinearMap : (r : ℝ) ≤ n := by exact_mod_cast hrn
-  have hLeTransIdentity_8 : (artinLSeriesCutOutInWeight β r : ℝ) ≤ 60 * n / β + 1 := (IsLittleOLogRpowRpowAtTopCeilTheory.zModValuationSubring hβ hLe_141 hPowLeX_3 hOneStrictBound_6 hnx hFinrankLinearMap).1
-  have hPowIdentity_618 : (artinLSeriesCutOutInWeight β r : ℝ) + 1 ≤ x ^ 2 := (IsLittleOLogRpowRpowAtTopCeilTheory.zModValuationSubring hβ hLe_141 hPowLeX_3 hOneStrictBound_6 hnx hFinrankLinearMap).2
+  have hLeTransIdentity_8 : (stepCount β r : ℝ) ≤ 60 * n / β + 1 := (IsLittleOLogRpowRpowAtTopCeilTheory.zModValuationSubring hβ hLe_141 hPowLeX_3 hOneStrictBound_6 hnx hFinrankLinearMap).1
+  have hPowIdentity_618 : (stepCount β r : ℝ) + 1 ≤ x ^ 2 := (IsLittleOLogRpowRpowAtTopCeilTheory.zModValuationSubring hβ hLe_141 hPowLeX_3 hOneStrictBound_6 hnx hFinrankLinearMap).2
   have hr1 : (r : ℝ) + 1 ≤ 2 * x := by linarith only [hFinrankLinearMap, hnx, hPowLeX_3]
   have latticeInProof_18 : (Fintype.card Φ : ℝ) ≤ x ^ |a| := hΦ.trans (hmono _ _ (le_abs_self a))
   have hG'' : (G' : ℝ) ≤ |C'| * Real.log x := hG'.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hL0Impl)
@@ -170,7 +170,7 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
     Nat.mul_pos (Nat.mul_pos (Nat.mul_pos Fintype.card_pos (Nat.ceil_pos.mpr (pow_pos hZeroLtIffIdentity _)))
       (Nat.ceil_pos.mpr (pow_pos (pow_pos hZeroLtIffIdentity _) _))) (Nat.ceil_pos.mpr (pow_pos (pow_pos hZeroLtIffIdentity _) _))
   have hCardIdentity_176 : ((topEqMatrix_2 β r h₀ * (Fintype.card Φ * N₂ * N₃ * N₄) : ℕ) : ℝ) ≤ x ^ (|a| + 10 + b * 10 ^ 7) :=
-    IsLittleOLogRpowRpowAtTopCeilTheory.powBoundInProof_545 (w := artinLSeriesCutOutInWeight β r) (c := Fintype.card Φ) hPowLeX_3 (by linarith only [frameInProof_4]) hFinitePlace_23
+    IsLittleOLogRpowRpowAtTopCeilTheory.powBoundInProof_545 (w := stepCount β r) (c := Fintype.card Φ) hPowLeX_3 (by linarith only [frameInProof_4]) hFinitePlace_23
       (by linarith only [ha0, frameInProof_4, hA₁]) hPowIdentity_618 h2h latticeInProof_18 hPowEqOneLePow_49 hPowEqOneLePow_75 hPowEqOneLePow_69
   have hPowEqBy_353 : 10 ^ 6 / β₀ ≤ (2 : ℝ) ^ h₀ := by
     have := hPowIdentity_474 (2 * A + 2) (by linarith only [frameInProof_4]); linarith only [this, hk2Impl, realInProof_47, hPowEqPowLePowRight_25]
@@ -188,7 +188,7 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
   have hKA : A₁ + 2 ≤ (K : ℝ) * (A₁ + 2) := by nlinarith only [hK1, frameInProof_4, hA₁]
   have hKBound_6 : η ≤ x ^ (-((K : ℝ) * (A₁ + 2))) :=
     existsCongr.trans (hmono _ _ (by linarith only [frameInProof_4]))
-  have hW : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) = Fintype.card Φ * ((r : ℝ) + 1) * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) := by
+  have hW : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) = Fintype.card Φ * ((r : ℝ) + 1) * ((stepCount β r : ℝ) + 1) := by
     simp only [SubringOrderExponentTestData, Fintype.card_prod, Fintype.card_fin]; push_cast; ring
   have hCardEqBy_109 : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ x ^ b := by
     rw [hW]; exact IsLittleOLogRpowRpowAtTopCeilTheory.finrankLeNcard hPowLeX_3 latticeInProof_18 hr1 hPowIdentity_618 (by linarith only [frameInProof_4, hA₁])
@@ -204,7 +204,7 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
   · exact IsLittleOLogRpowRpowAtTopCeilTheory.logBound_360 hrn hLeTransIdentity hTBound_2 (Real.log_le_log (by linarith only [hTBound_2]) intermediateFieldInProof_131) hcg.le hSt.hLogBound_8
   set maxInProof_137 : ℝ := max aInProof_5 0 with maxInProof_130
   obtain ⟨S', hS'⟩ := ArtinLSeries.Base.NeZeroMatrixToNNRealData.mono S hD hR ho hν le_rfl le_rfl hδ hδ₁ le_rfl le_rfl
-  have hFamEqBy_4 : CondSuccCondition S'.y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (maxInProof_137 * Real.sqrt M₀) := by
+  have hFamEqBy_4 : CondSuccCondition S'.y (FamImpl.pi fun α => (ζ α).toFamImpl) (maxInProof_137 * Real.sqrt M₀) := by
     rw [hS']
     intro X hX
     exact (argumentInProof_6 X hX).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))
@@ -227,10 +227,10 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
     apply Int.floor_nonpos
     apply div_nonpos_of_nonpos_of_nonneg _ hValueNonneg_21.le
     rw [Real.log_rpow hx0]; nlinarith only [hL0Impl, frameInProof_4, hA₁]
-  have hCutOutInWeightIdentity_2 : CutOutInWeightImpl.PowBoundAddBoundLamSqLeData h η β r k₀ := ⟨listHeightLog, hβ, by linarith only [hLe_141], hValueNonneg_21, hLe_63, hFinrankIdentity_2, hByIdentity_515⟩
+  have hCutOutInWeightIdentity_2 : ProductFamilyEstimates.PowBoundAddBoundLamSqLeData h η β r k₀ := ⟨listHeightLog, hβ, by linarith only [hLe_141], hValueNonneg_21, hLe_63, hFinrankIdentity_2, hByIdentity_515⟩
   have hxA : x ≤ x ^ (A₁ + 2) := hPowIdentity_474 _ (by linarith only [frameInProof_4, hA₁])
   have hPowEqFrame : x ^ 2 ≤ x ^ (A₁ + 2) := hpn 2 _ (by push_cast; linarith only [frameInProof_4, hA₁])
-  have hPowIdentity_434 : (artinLSeriesCutOutInWeight β r : ℝ) ≤ x ^ (A₁ + 2) := by linarith only [hPowIdentity_618, hPowEqFrame]
+  have hPowIdentity_434 : (stepCount β r : ℝ) ≤ x ^ (A₁ + 2) := by linarith only [hPowIdentity_618, hPowEqFrame]
   have hPowEqBy_648 : 1 / β ≤ x ^ (A₁ + 2) := by
     have : 1 / β ≤ 10 ^ 4 / β := div_le_div_of_nonneg_right (by norm_num) hβ.le
     linarith only [this, finrankInProof_24, hPowEqPowLePowRight_25, hxA]
@@ -255,7 +255,7 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
     have hx3 : x ^ (-(A₁ / 3)) ≤ 1 / 100 := IsLittleOLogRpowRpowAtTopCeilTheory.powBoundInProof_391 (by linarith only [hPowLeX_3]) (by linarith only [frameInProof_4, hA₁])
     exact max_le (by linarith only [hMaxEqBy_11, hnr, hx3]) zero_le_one
   have hValueNonneg_64 : ∀ α, 0 ≤ MatrixInProof.wt (finiteIndexInProof_18 α) η r 0 ⌈Real.log 1.9 / η⌉ := fun α => NSideTheory.valueNonneg_26 _ hValueNonneg_21.le _ _ _
-  have hExpEqBy_29 := IsLittleOLogRpowRpowAtTopCeilTheory.artinLSeriesLeCard finiteIndexInProof_18 (fun α j k => (S.hLe_24 α j k).trans (CeilNonnegToNNRealEqZeroTheory.oneBound_51 _ _ _ _ _ _))
+  have hExpEqBy_29 := IsLittleOLogRpowRpowAtTopCeilTheory.sum_wt_le_card_mul finiteIndexInProof_18 (fun α j k => (S.hLe_24 α j k).trans (CeilNonnegToNNRealEqZeroTheory.oneBound_51 _ _ _ _ _ _))
     (c := 1.9) hValueNonneg_21 hOneBound_22 (by norm_num) (by norm_num) (hFinrankLinearMap.trans hnx)
   have hS0 : 0 ≤ ∑ α, MatrixInProof.wt (finiteIndexInProof_18 α) η r 0 ⌈Real.log 1.9 / η⌉ := Finset.sum_nonneg fun α _ => hValueNonneg_64 α
   have hValueNonneg_34 : 5 + 2 * logBound_706 ≤ x := by linarith only [hCardEqBy_44, hPowEqPowLePowRight_25, hB0, hMaxEqLeMaxRight_5, ha0, scaleInProof_5, frameInProof_4, hValuePos_48]
@@ -268,11 +268,11 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
       logBound_706 * h * M₀ * (E + sc.n ^ 2) ≤ h * Θ := by
     exact MulNonnegPowLePowLeftTheory.exceptionalLeLogHeight hx1 listHeightLog.le hValuePos_48.le hS0 hExpEqBy_29 hPowEqBy_378 (by positivity) algebraMapInProof_162 hE0 hE hnx hValueNonneg_34
       (IsLittleOLogRpowRpowAtTopCeilTheory.addLeM hPowLeX_3 (by linarith only [frameInProof_4, hA₁]))
-  obtain ⟨hLogBoundFrame, hLogBoundFrame_2, hLogBoundFrame_3⟩ := LeSubOfAddLeOneSubInvLeLogOfPosTheory.logBound_13 (Y := sc.Y) (w := artinLSeriesCutOutInWeight β r) hβ hValuePos_48 hPL frameInProof_5 hn1 hrn hLeTransIdentity_8
+  obtain ⟨hLogBoundFrame, hLogBoundFrame_2, hLogBoundFrame_3⟩ := LeSubOfAddLeOneSubInvLeLogOfPosTheory.logBound_13 (Y := sc.Y) (w := stepCount β r) hβ hValuePos_48 hPL frameInProof_5 hn1 hrn hLeTransIdentity_8
     hG'' heq hEqBound_3 realInProof_159 hSe.hLogBound_5
-  have hMulEqSubLe : eq₁ - 3 * artinLSeriesCutOutInWeight β r - 9 * sc.n ≤ eq := (Nat.sub_le _ _).trans ((Nat.sub_le _ _).trans hEqBound_3)
+  have hMulEqSubLe : eq₁ - 3 * stepCount β r - 9 * sc.n ≤ eq := (Nat.sub_le _ _).trans ((Nat.sub_le _ _).trans hEqBound_3)
   obtain ⟨hSqrtBound_17, hSqrtBound_15, hSqrtBound_16, hSqrtBound_18⟩ := XleRpowZeroTheory.sqrtBound_14 (A₁ := A₁) (h₁ := (K : ℝ) * (A₁ + 2) + 20 * A + 20)
-    (CP := CP) (aInProof_5 := maxInProof_137) (eq := eq) (eA := eq₁ - 3 * artinLSeriesCutOutInWeight β r - 9 * sc.n) frameInProof_4 hA₁
+    (CP := CP) (aInProof_5 := maxInProof_137) (eq := eq) (eA := eq₁ - 3 * stepCount β r - 9 * sc.n) frameInProof_4 hA₁
     (by nlinarith only [hKA, frameInProof_4, hA₁]) (by nlinarith only [hKA, frameInProof_4, hA₁]) scaleInProof_5 hPowLeX_3 hValueNonneg_21 existsCongr hn1 hnx hL0Impl frameInProof_14
     (xleInProof_2.trans hn) heq' hMulEqSubLe hk2Impl h2h (le_max_right _ _)
     (max_le hMaxEqBy_11 (add_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) (hxr _)))
@@ -281,7 +281,7 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
     (by positivity) hSqrtEqSqrtBound (Real.rpow_nonneg (by linarith only [hTBound_2]) _) le_rfl hrn hLogIdentity_374
     (Real.rpow_nonneg hx0.le _) hPowBoundIdentity_16 (Real.rpow_nonneg hx0.le _) hPowBoundIdentity_16 (le_max_right _ _) hByIdentity_446 hE0 hE
     hMatrixNonneg_7 hMatrixLog le_rfl (Real.sqrt_nonneg _) le_rfl hEqBound_3 realInProof_159 hLogBoundFrame hSqrtBound_17
-  set eA : ℕ := eq₁ - 3 * artinLSeriesCutOutInWeight β r - 9 * sc.n with germInProof_15
+  set eA : ℕ := eq₁ - 3 * stepCount β r - 9 * sc.n with germInProof_15
   have hCardIdentity_91 : (Fintype.card (SubringOrderExponentTestData Φ β r × Fin N₂) : ℝ) = Fintype.card (SubringOrderExponentTestData Φ β r) * N₂ := by
     rw [Fintype.card_prod, Fintype.card_fin]; push_cast; ring
   have hZModEqBy_3 : (Fintype.card (SubringOrderExponentTestData Φ β r × Fin N₂) : ℝ) ≤ 2 * Θ ^ 451 := by
@@ -319,7 +319,7 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
   have hFinitePlaceIdentity_12 : ∀ p : SubringOrderExponentTestData Φ β r × Fin N₂, 0 ≤ MatrixInProof.wt (matrixInProof_167 (β := β) h η p.1) η r 0 (FilterExpCondition.logInProof_3 η) :=
     fun p => NSideTheory.valueNonneg_26 _ hValueNonneg_21.le _ _ _
   have hSumNonnegIdentity_8 := Finset.sum_nonneg fun p (_ : p ∈ Finset.univ) => hFinitePlaceIdentity_12 p
-  have hExpIdentity_21 := IsLittleOLogRpowRpowAtTopCeilTheory.artinLSeriesLeCard (fun p : SubringOrderExponentTestData Φ β r × Fin N₂ => matrixInProof_167 (β := β) h η p.1)
+  have hExpIdentity_21 := IsLittleOLogRpowRpowAtTopCeilTheory.sum_wt_le_card_mul (fun p : SubringOrderExponentTestData Φ β r × Fin N₂ => matrixInProof_167 (β := β) h η p.1)
     (fun p j k => (PermCondition.ltSuccIffIsLt listHeightLog hValueNonneg_21 hβ (by linarith only [hLe_141]) hFinrankIdentity_2 hByIdentity_515 p.1).2.1 j k)
     (c := 1.8) hValueNonneg_21 hOneBound_22 (by norm_num) (by norm_num) (hFinrankLinearMap.trans hnx)
   have hMulNeNeZero : (0 : ℝ) ≤ (eA : ℝ) * Real.log 2 := by positivity
@@ -367,4 +367,4 @@ theorem logBound_268 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInP
   obtain ⟨s', -⟩ := mvPolynomialInProof_2.mono hMatrixMatrix le_rfl hSqrtBoundLeAddLeft_2 hSqrt_31 hHLInProof_4
   exact ⟨s'⟩
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier

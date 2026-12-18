@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition4
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFiberIsLatticeCosetTwo
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.CexpIdentityTsumMulLeft
 
 noncomputable section

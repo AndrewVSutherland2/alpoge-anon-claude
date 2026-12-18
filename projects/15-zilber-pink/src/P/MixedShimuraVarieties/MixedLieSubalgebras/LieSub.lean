@@ -4,14 +4,14 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds
 open Matrix PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData
-open PureShimuraBounds (ContainsSpecialLinearImpl IsAlgebraicSubringCondition ElimCardValuationSubringCondition mvPowerSeries_3)
+open PureShimuraBounds (IsLarge IsAlgebraicSubringCondition ElimCardValuationSubringCondition mvPowerSeries_3)
 open SiegelModularVarieties (IdealIndRenameBindData)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable (F : ℕ → ℕ) (S : EvenAevalIdentityValuationData)
 def SubgroupZModSubringCondition : Prop := ∀ (D D' : Dt) R, mvPowerSeries_3 D R → mvPowerSeries_3 D' R → ∃ (E : Dt) (e : Fin D.n ⊕ Fin D'.n ≃ Fin E.n), AdelicGaloisAction.SubgroupZModCondition_2 e ∧ mvPowerSeries_3 E (F R)
 def SubringFilterCondition : Prop := subringInProof_3 S 8 fun _ _ a _ R => ∀ σ : ℂ ≃+* ℂ, (∀ z, IsAlgebraicSubringCondition (F R) z → σ z = z) → ∀ x x', SiegelModularVarieties.F.ClosedConditionDimCondition_2 (a.B.X a.r) (a.θ S) σ x x' →
   ∃ u, (S.C a.B.E).SrcTgtCoreConditionToRData σ (a.B.filterInProof_4 x) (a.B.filterInProof_4 x') u
-def ContainsSpecialLinearLieCondition_5 : Prop := ∀ g r R, ContainsSpecialLinearImpl R → g + r ≤ R → ∀ (𝔮 𝔫 lieInProof_139 : SiegelModularVarieties.Lie (g + r)) (𝔲 subInProof_23 : OptimalSubvarieties.Sub r) T T', OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲 → OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition subInProof_23 →
+def ContainsSpecialLinearLieCondition_5 : Prop := ∀ g r R, IsLarge R → g + r ≤ R → ∀ (𝔮 𝔫 lieInProof_139 : SiegelModularVarieties.Lie (g + r)) (𝔲 subInProof_23 : OptimalSubvarieties.Sub r) T T', OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲 → OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition subInProof_23 →
   OptimalSubvarieties.LieSubNormalizerClsData 𝔮 𝔫 lieInProof_139 subInProof_23 → OptimalSubvarieties.detNeAlgebraMap g 𝔲 ≤ 𝔫 → OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 T → OptimalSubvarieties.SubSubmoduleCondition 𝔫 T → T' ∈ OptimalSubvarieties.submoduleSubmodule 𝔫 T → OptimalSubvarieties.IntegralIdentityLogCondition lieInProof_139 T' → OptimalSubvarieties.submoduleSubmodule 𝔫 T ⊆ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.lieInProof_2 𝔲 T) T →
   OptimalSubvarieties.TotalDegreeCondition 𝔫 R → OptimalSubvarieties.ThetaGaloisOrbits.SubValuationSubringCondition subInProof_23 R T' →
     ∃ 𝔪, OptimalSubvarieties.SubSubmoduleCondition 𝔪 T ∧ OptimalSubvarieties.detNeAlgebraMap g 𝔲 ≤ 𝔪 ∧ OptimalSubvarieties.submoduleSubmodule 𝔪 T ⊆ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.lieInProof_2 𝔲 T) T ∧ OptimalSubvarieties.minpolyIdentity 𝔫 T < OptimalSubvarieties.minpolyIdentity 𝔪 T ∧ OptimalSubvarieties.TotalDegreeCondition 𝔪 (F R)

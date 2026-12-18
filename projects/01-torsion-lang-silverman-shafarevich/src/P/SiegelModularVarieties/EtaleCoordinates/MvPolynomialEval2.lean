@@ -29,11 +29,11 @@ private theorem submoduleIdentity_224 (X : PderivGtCondition S Γ g') {φ : subm
 
 private theorem analyticOnNhdIdentity_8 (hS : MvPolynomialSubgroupMemZeroLocusData h S Γ) (X : PderivGtCondition S Γ g') {φ : submoduleInProof_9 g' → ℝ}
     (hφ : ∀ γ : Γ, ∀ v ∈ submoduleInProof_11 g', φ (submoduleInProof_13 (X.π γ) v) = φ v)
-    {finsuppStrictBound : d → ℂ} (hw0 : MvPolynomial.eval finsuppStrictBound h ≠ 0) :
+    {argumentInProof_399 : d → ℂ} (hw0 : MvPolynomial.eval argumentInProof_399 h ≠ 0) :
     ∃ r > 0, ∃ 𝓑 : Set ((d → ℂ) → ZModTailDistSigData g e), 𝓑.Finite ∧
-      (∀ σ ∈ 𝓑, AnalyticOnNhd ℂ σ (ball finsuppStrictBound r) ∧ ∀ w ∈ ball finsuppStrictBound r, (w, σ w) ∈ S) ∧
-      ∀ w ∈ ball finsuppStrictBound r, cexpInProof_19 X φ w = (fun σ => φ (X.pr (σ w).1)) '' 𝓑 := by
-  obtain ⟨r, hr, 𝓑, hfin, hB, hcov⟩ := hS.loc finsuppStrictBound hw0
+      (∀ σ ∈ 𝓑, AnalyticOnNhd ℂ σ (ball argumentInProof_399 r) ∧ ∀ w ∈ ball argumentInProof_399 r, (w, σ w) ∈ S) ∧
+      ∀ w ∈ ball argumentInProof_399 r, cexpInProof_19 X φ w = (fun σ => φ (X.pr (σ w).1)) '' 𝓑 := by
+  obtain ⟨r, hr, 𝓑, hfin, hB, hcov⟩ := hS.loc argumentInProof_399 hw0
   refine ⟨r, hr, 𝓑, hfin, hB, fun w hw => ?_⟩
   ext x
   constructor
@@ -82,11 +82,11 @@ private theorem mvPolynomialIff_29 {w : d → ℂ} (w' : d → ℂ) (hw : MvPoly
   refine ⟨P.roots.toFinset, fun t => ?_⟩
   rw [Multiset.mem_toFinset, Polynomial.mem_roots hP0, Polynomial.IsRoot.def, hPdef, key]
 
-private theorem siegelGtAdd (powBoundLeTrans : MatrixIntermediateFieldCondition_3) (hS : MvPolynomialSubgroupMemZeroLocusData h S Γ) (hNeInProof : S.Nonempty) (X : PderivGtCondition S Γ g')
+private theorem fibreSup_eq_max_subharmonic (powBoundLeTrans : MatrixIntermediateFieldCondition_3) (hS : MvPolynomialSubgroupMemZeroLocusData h S Γ) (hNeInProof : S.Nonempty) (X : PderivGtCondition S Γ g')
     {φ : submoduleInProof_9 g' → ℝ} (cexpInProof_23 : SubmoduleAnalyticOnNhdAnalyticAtIs φ) (hφ : ∀ γ : Γ, ∀ v ∈ submoduleInProof_11 g', φ (submoduleInProof_13 (X.π γ) v) = φ v)
     (w w' : d → ℂ) {t0 : ℂ} (ht0Impl : MvPolynomial.eval (w + t0 • (w' - w)) h ≠ 0) :
     ∃ r > 0, ∃ 𝓕 : Set (ℂ → ℝ), 𝓕.Finite ∧
-      (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ relativeInequalityAtDet f t ∧
+      (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ laplacian f t ∧
         f t ≤ sSupInProof_4 X φ (w + t • (w' - w))) ∧
       ∀ t ∈ ball t0 r, ∃ f ∈ 𝓕, f t = sSupInProof_4 X φ (w + t • (w' - w)) := by
   set v := w' - w with hvImpl
@@ -161,7 +161,7 @@ private theorem normLeExp_31 (coreInProof_55 : MvPolynomialSubgroupCondition_35)
   obtain ⟨q, hq, rfl⟩ := hx
   have hpi := Real.pi_pos
   have hz : z ≠ 0 := norm_pos_iff.mp hz0Impl
-  have differentiableOnEqExp : Real.log ‖z‖ ≤ -(2 * Real.pi) := (Real.log_le_iff_le_exp hz0Impl).mpr hz1Impl
+  have argumentInProof_397 : Real.log ‖z‖ ≤ -(2 * Real.pi) := (Real.log_le_iff_le_exp hz0Impl).mpr hz1Impl
   set u : ℂ := ⟨Complex.arg z / (2 * Real.pi), -Real.log ‖z‖ / (2 * Real.pi)⟩ with hu
   have maxInProof_112 : cexp (2 * Real.pi * I * u) = z := by
     have : 2 * Real.pi * I * u = Complex.log z := by
@@ -193,8 +193,8 @@ private theorem mLeLog_3 (C k : ℝ) {ε : ℝ} (hε : 0 < ε) (M : ℝ) :
     ∀ᶠ L in atTop, M ≤ L ∧ C + C * Real.log ((L + k) / (2 * Real.pi)) ≤ ε * L := by
   have hpi : 1 < 2 * Real.pi := by linarith [Real.pi_gt_three]
   have hc : 0 < ε / (2 * (|C| + 1)) := by positivity
-  have differentiableOnEqExp := Real.isLittleO_log_id_atTop.bound hc
-  filter_upwards [differentiableOnEqExp, eventually_ge_atTop M, eventually_ge_atTop (2 * |C| / ε),
+  have argumentInProof_397 := Real.isLittleO_log_id_atTop.bound hc
+  filter_upwards [argumentInProof_397, eventually_ge_atTop M, eventually_ge_atTop (2 * |C| / ε),
     eventually_ge_atTop (|k| / (2 * Real.pi - 1)), eventually_ge_atTop (2 * Real.pi + |k|)]
     with L hL hM hC hk1Impl hk2Impl
   refine ⟨hM, ?_⟩
@@ -206,7 +206,7 @@ private theorem mLeLog_3 (C k : ℝ) {ε : ℝ} (hε : 0 < ε) (M : ℝ) :
   have hk1' : |k| ≤ L * (2 * Real.pi - 1) := (div_le_iff₀ (by linarith)).mp hk1Impl
   have hyL : (L + k) / (2 * Real.pi) ≤ L := by
     rw [div_le_iff₀ (by positivity)]; nlinarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log ((L + k) / (2 * Real.pi)) := Real.log_nonneg hy1
+  have argumentInProof_405 : 0 ≤ Real.log ((L + k) / (2 * Real.pi)) := Real.log_nonneg hy1
   have hAlgebraMapEqLL : Real.log ((L + k) / (2 * Real.pi)) ≤ Real.log L := Real.log_le_log (by linarith) hyL
   have hL' : Real.log L ≤ ε / (2 * (|C| + 1)) * L := by
     have := le_abs_self (Real.log L)
@@ -221,7 +221,7 @@ private theorem mLeLog_3 (C k : ℝ) {ε : ℝ} (hε : 0 < ε) (M : ℝ) :
     rw [h2]; exact mul_le_of_le_one_left (by positivity) h1
   calc C + C * Real.log ((L + k) / (2 * Real.pi))
       ≤ |C| + |C| * Real.log ((L + k) / (2 * Real.pi)) :=
-        add_le_add (le_abs_self C) (mul_le_mul_of_nonneg_right (le_abs_self C) hAlgebraMapNeZero)
+        add_le_add (le_abs_self C) (mul_le_mul_of_nonneg_right (le_abs_self C) argumentInProof_405)
     _ ≤ |C| + |C| * (ε / (2 * (|C| + 1)) * L) := by
         gcongr; exact hAlgebraMapEqLL.trans hL'
     _ ≤ ε * L := by linarith
@@ -329,7 +329,7 @@ private theorem sSupIdentity_13 (powBoundLeTrans : MatrixIntermediateFieldCondit
     sSupInProof_4 X φ w = sSupInProof_4 X φ w' := by
   obtain ⟨Z, hZImpl⟩ := mvPolynomialIff_29 w' hw
   have key := k2Impl Z (fun t => sSupInProof_4 X φ (w + t • (w' - w)))
-    (fun t0 ht0Impl => siegelGtAdd powBoundLeTrans hS hNeInProof X cexpInProof_23 hφ w w' (mt (hZImpl t0).2 ht0Impl))
+    (fun t0 ht0Impl => fibreSup_eq_max_subharmonic powBoundLeTrans hS hNeInProof X cexpInProof_23 hφ w w' (mt (hZImpl t0).2 ht0Impl))
     (fun _ _ _ hε => sSupLeLog_3 powBoundLeTrans coreInProof_55 hS hNeInProof X cexpInProof_23 hφ w w' Z hZImpl hε)
     (fun ε hε => sSupLeLog_4 powBoundLeTrans coreInProof_55 hS hNeInProof X cexpInProof_23 hφ w w' Z hZImpl hε)
     0 (fun h0 => hw (by simpa using (hZImpl 0).1 h0)) 1 (fun h1 => hw' (by simpa using (hZImpl 1).1 h1))
@@ -339,9 +339,9 @@ end cexpInProof_25
 
 theorem mvPolynomialEval_13 : MvPolynomialSubgroupCondition_32 := by
   intro powBoundLeTrans k2Impl coreInProof_55 g d e _ _ h S Γ hS hNeInProof g' X φ cexpInProof_23 hφ
-  by_cases hex : ∃ finsuppStrictBound, MvPolynomial.eval finsuppStrictBound h ≠ 0
-  · obtain ⟨finsuppStrictBound, hw0⟩ := hex
-    refine ⟨sSupInProof_4 X φ finsuppStrictBound, fun w hw => ?_⟩
+  by_cases hex : ∃ argumentInProof_399, MvPolynomial.eval argumentInProof_399 h ≠ 0
+  · obtain ⟨argumentInProof_399, hw0⟩ := hex
+    refine ⟨sSupInProof_4 X φ argumentInProof_399, fun w hw => ?_⟩
     obtain ⟨⟨q, hq, hqv⟩, -⟩ := sSupBound_19 powBoundLeTrans hS hNeInProof X hφ hw
     exact ⟨q, hq, hqv.trans (sSupIdentity_13 powBoundLeTrans k2Impl coreInProof_55 hS hNeInProof X cexpInProof_23 hφ hw hw0)⟩
   · exact ⟨0, fun w hw => absurd ⟨w, hw⟩ hex⟩

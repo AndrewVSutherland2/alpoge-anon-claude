@@ -69,7 +69,7 @@ theorem linearIndependentAlgebraicClosureMap : ModelSubmoduleCondition → Subgr
   intro hL hA F K _ _ _ _ logHeightInProof_9 O d hO hd _ n B θ ch s N ⟨a1, a2, P, _, ev, m, h, hvImpl⟩ he
   have pi : ∀ {ν N : ℕ} {p : Fin ν → P} {g : Fin N → ∀ i, B i}, (LinearIndependent (AlgebraicClosure (ResidueField O))
     fun j k => ev (p j) (g k)) → Function.Injective p := fun hl _ _ e => hl.injective (by simp only [e])
-  have polynomialInProof : UnivRelativeInequalityAtCondition O d B θ ch (Nat.card P) := ⟨a1, a2, fun x hx => by
+  have polynomialInProof : LogChartAtlasWithCount O d B θ ch (Nat.card P) := ⟨a1, a2, fun x hx => by
     obtain ⟨ν, p, p1, γ, gcdInProof_2, gcdInProof_3⟩ := h.uNeFinrank hA fun k i => ⟨x k i, hx k i⟩
     refine ⟨γ (Fin.last _), by_contra fun hu => (mem_maximalIdeal _).1 ?_ gcdInProof_2, ?_⟩
     · rw [Matrix.det_succ_row γ (Fin.last _)]

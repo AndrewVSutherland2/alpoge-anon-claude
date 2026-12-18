@@ -13,19 +13,19 @@ namespace ValuationConditionGCondition_2
 section Bounds
 variable {G G' : ℕ → ℕ}
 
-theorem bStrictBound (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+theorem bStrictBound (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
   induction hij with
   | refl => exact le_rfl
   | step _ ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans (bStrictBound hG _).le
 
-theorem addLeMax (hG : ValuationCondition G) (b n : ℕ) : b + n ≤ G^[n] b := by
+theorem addLeMax (hG : IsGrowthFunction G) (b n : ℕ) : b + n ≤ G^[n] b := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -33,7 +33,7 @@ theorem addLeMax (hG : ValuationCondition G) (b n : ℕ) : b + n ≤ G^[n] b := 
     have := bStrictBound hG (G^[n] b)
     omega
 
-theorem powBoundInProof_38 (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) {n : ℕ} (hn : n ≤ 99) : G^[n] g ≤ G' g := by
+theorem powBoundInProof_38 (hJImpl : JumpLift 1 G G') (g : ℕ) {n : ℕ} (hn : n ≤ 99) : G^[n] g ≤ G' g := by
   have h2 : G^[n] g ≤ G^[G^[99] g] g :=
     powBoundInProof_6 hJImpl.1 g (by have := addLeMax hJImpl.1 g 99; omega)
   have h3 : jump G g ≤ G' g := by simpa using hJImpl.2 g
@@ -50,7 +50,7 @@ theorem quotOfSize {τ K : Type} [CommRing K] {w : τ → K} {x : K} {g g' : ℕ
   exact ⟨a, b, ⟨ha.1.trans hg, ha.2.trans (Nat.pow_le_pow_right two_pos hg)⟩,
     ⟨hb.1.trans hg, hb.2.trans (Nat.pow_le_pow_right two_pos hg)⟩, h0, he⟩
 
-theorem natAbsLePow_4 (hG : ValuationCondition G) {g n D m : ℕ} (hn : n ≤ G g) (hD : D ≤ G g) (hm : m ≤ g) :
+theorem natAbsLePow_4 (hG : IsGrowthFunction G) {g n D m : ℕ} (hn : n ≤ G g) (hD : D ≤ G g) (hm : m ≤ g) :
     n * (D + 1) ^ m + 1 ≤ G (G g) := by
   have hg : g ≤ G g := (bStrictBound hG g).le
   have hpos : 1 ≤ (G g + 1) ^ g := Nat.one_le_pow _ _ (Nat.succ_pos _)

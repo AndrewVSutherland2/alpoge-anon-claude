@@ -16,7 +16,7 @@ variable (p c) in
 structure SubalgebraCarrier (F : FamImpl K A (elimInr dep → ℕ)) (D : ℕ) (n : elimInr dep → ℕ → A) (M : ℕ)
     (ν : ι → ℕ → A) : Prop where
   le : ∀ l, dep l ≤ M
-  mem : ∀ l i, ν l i ∈ (F.comapSubmodule (shift p D)).G (DepCondition p (Pi.single l (p ^ i)))
+  mem : ∀ l i, ν l i ∈ (F.comap (shift p D)).G (DepCondition p (Pi.single l (p ^ i)))
   nil : ∀ l i, ν l i ^ p ^ dep l = 0
   eq : charPIsLocalRing p c D n = ∏ l, ∏ i ∈ Finset.range M, cardEqAlgebraMap p dep c l i (ν l i)
 
@@ -34,36 +34,36 @@ theorem ptsLeEval [DecidableEq ι] (T : idealMvPowerSeries A dep) :
 theorem FamElimInrDepNilData.existsSubalgebraCarrier (h : FamElimInrDepNilData p F D n) (hc : WittVectorRangeCoeffToZModData p c) : ∃ M ν, SubalgebraCarrier p c F D n M ν := by
   obtain ⟨M, hd, hM⟩ := ptsLeEval (p := p) (charPIsLocalRing p c D n)
   obtain ⟨ν, hm, hn, e⟩ := (h.nilInProof hc).appIdentity_2 hc K M hM
-  exact ⟨M, ν, hd, fun l i => h.comapSubmoduleBound_7 _ (hm l i), hn, e⟩
+  exact ⟨M, ν, hd, fun l i => h.comapBound_7 _ (hm l i), hn, e⟩
 
 variable {M : ℕ} {ν : ι → ℕ → A}
 
 theorem SubalgebraCarrier.genIdentity_17 (g : SubalgebraCarrier p c F D n M ν) (h : FamElimInrDepNilData p F D n) (hc : WittVectorRangeCoeffToZModData p c) (β : elimInr dep) :
     ν β.1.1 (dep β.1.1 - 1 - β.1.2) - n β D ∈
-      (F.comapSubmodule (shift p D)).G (AffineHeightCondition p (Finsupp.single β 1)) := by
+      (F.comap (shift p D)).G (AffineHeightCondition p (Finsupp.single β 1)) := by
   have hl : 0 < dep β.1.1 := (Nat.zero_le _).trans_lt β.2
   have hi : dep β.1.1 - 1 - β.1.2 < M := by have := β.2; have := g.le β.1.1; omega
   have h1 := depMemSingle (c := c) hc (valueEqZero_53 K) depConditionDep mapAddAddLeAdd
-    (F := F.comapSubmodule (shift p D)) (Finset.univ ×ˢ Finset.range M)
+    (F := F.comap (shift p D)) (Finset.univ ×ˢ Finset.range M)
     (fun a _ => g.mem a.1 a.2) (fun a _ => g.nil a.1 a.2) hl
     (dep β.1.1 - 1 - β.1.2)
   simp only [Finset.prod_product, ← g.eq, Finset.sum_product_right, ite_and, Finset.sum_ite_eq',
     Finset.mem_univ, Finset.mem_range, hi, if_true] at h1
-  have h2 := sub_mem (h.coeffMemComapSubmodule hc β hl) h1
+  have h2 := sub_mem (h.coeffMemComap hc β hl) h1
   rw [sub_sub_sub_cancel_left] at h2
-  exact (F.comapSubmodule _).mono (fun _ hs => DepConditionDegreeCondition.finsuppSingle_18 hs) h2
+  exact (F.comap _).mono (fun _ hs => DepConditionDegreeCondition.finsuppSingle_18 hs) h2
 
 theorem SubalgebraCarrier.lead (g : SubalgebraCarrier p c F D n M ν) (h : FamElimInrDepNilData p F D n) (hc : WittVectorRangeCoeffToZModData p c) (a : ProjectiveVarietiesCondition dep) :
     ∏ β : elimInr dep, ν β.1.1 (dep β.1.1 - 1 - β.1.2) ^ a β - ∏ β, n β D ^ a β ∈
-      (F.comapSubmodule (shift p D)).G (AffineHeightCondition p a) := by
-  have hy : ∀ β, n β D ∈ (F.comapSubmodule (shift p D)).G (subInProof_13 p (Finsupp.single β 1)) := fun β =>
-    (F.comapSubmodule _).mono (fun s hs => by rw [hs, pow_zero]; exact ⟨fun _ => rfl, le_rfl⟩)
-      (h.addMemComapSubmodule β 0)
-  have key := (F.comapSubmodule (shift p D)).natDegreeEqCoeff (R' := AffineHeightCondition p) depInProof_63 (fun _ _ h => ⟨h.1, h.2.le⟩)
+      (F.comap (shift p D)).G (AffineHeightCondition p a) := by
+  have hy : ∀ β, n β D ∈ (F.comap (shift p D)).G (subInProof_13 p (Finsupp.single β 1)) := fun β =>
+    (F.comap _).mono (fun s hs => by rw [hs, pow_zero]; exact ⟨fun _ => rfl, le_rfl⟩)
+      (h.addMemComap β 0)
+  have key := (F.comap (shift p D)).natDegreeEqCoeff (R' := AffineHeightCondition p) depInProof_63 (fun _ _ h => ⟨h.1, h.2.le⟩)
     addIdentityAddLtAddOfLtOfLe Finset.univ (a := fun β => a β • Finsupp.single β 1)
     (x := fun β => ν β.1.1 (dep β.1.1 - 1 - β.1.2) ^ a β) (y := fun β => n β D ^ a β)
-    (fun β _ => (F.comapSubmodule _).comapLinearMap depInProof_63 (hy β) _) fun β _ =>
-      (F.comapSubmodule _).powMembership_9 (R' := AffineHeightCondition p) depInProof_63 (fun _ _ h => ⟨h.1, h.2.le⟩) addIdentityAddLtAddOfLtOfLe (hy β)
+    (fun β _ => (F.comap _).comapLinearMap depInProof_63 (hy β) _) fun β _ =>
+      (F.comap _).powMembership_9 (R' := AffineHeightCondition p) depInProof_63 (fun _ _ h => ⟨h.1, h.2.le⟩) addIdentityAddLtAddOfLtOfLe (hy β)
         (g.genIdentity_17 h hc β) _
   simpa only [Finsupp.smul_single_one, Finsupp.univ_sum_single] using key
 
@@ -103,7 +103,7 @@ theorem SubalgebraCarrier.valuationIdentity_4 (g : SubalgebraCarrier p c F D n M
     (fun l i => wittVectorMemN (p := p) hc.zero
       (F.powGtTrue (F.mono (fun _ _ => trivial) (g.mem l i))) _ _)
     (fun l i hi => wittVectorMemN_2 (p := p) hc.zero (fun s => ?_) _ _) g.le
-  have := (F.comapSubmodule (shift p D)).comapLinearMap depConditionDep (g.mem l i) (s + 1)
+  have := (F.comap (shift p D)).comapLinearMap depConditionDep (g.mem l i) (s + 1)
   rw [← Pi.single_smul, smul_eq_mul] at this
   refine F.mono ?_ this
   rintro w ⟨s', hs', rfl⟩

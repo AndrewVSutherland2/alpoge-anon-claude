@@ -35,10 +35,10 @@ private lemma jInvDistinct_3 (hT : KroneckerSymmetricSeparationData) {F : Type} 
     (hΛ : CorollariesCondition_2 (W.map σ) Λ) (τ : ℍ) (complexInProof_17 : (τ : ℂ) = Λ.ω₁ / Λ.ω₂)
     (hPeriodPairMembership : ∀ α : ℂ, (∀ ω ∈ (periodPair_3 τ).lattice, α * ω ∈ (periodPair_3 τ).lattice) → ∃ n : ℤ, α = n) :
     jInv W ≠ 0 ∧ jInv W ≠ 1728 := by
-  have hValueNeZero_15 : (W.map σ).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map σ).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     exact (map_ne_zero σ).2 hΔ
-  have hJImpl := jInvIdentity hT.periodPair_7 _ hValueNeZero_15 Λ hΛ τ complexInProof_17
+  have hJImpl := jInvIdentity hT.periodPair_7 _ argumentInProof_429 Λ hΛ τ complexInProof_17
   have hmapImpl : jInv (W.map σ) = σ (jInv W) := by
     simp only [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ, map_div₀, map_pow]
   by_contra hcon

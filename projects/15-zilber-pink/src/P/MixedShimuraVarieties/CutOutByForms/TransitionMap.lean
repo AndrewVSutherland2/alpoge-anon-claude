@@ -101,7 +101,7 @@ theorem closedInProof_3 (ratFunc_6 : F.ClosedImpl X' (F.isHomogeneousIdentity θ
 
 theorem fin (n1 : F.submoduleMatrix) (n2Impl : F.submoduleMatrix_16) (k3 : F.subgroupInProof_7) (aLePow : F.SubgroupClosedCondition) (tr : BijOnClosedCondition) {G : Type} [Group G] {a : G → A → A}
     {Γ : Subgroup G} {setInProof_3 : Set A' → Prop} {setInProof_8 : Set (A → ℂ)} {setInProof_10 : Set A → Prop} {R : A → A → Prop} {N : ℕ}
-    (no : F.EmptyClosedUnionDimData X' (F.isHomogeneousIdentity θ)) (topIdentity_2 : F.ClosedConditionIsLeastCondition X' (F.isHomogeneousIdentity θ) setInProof_3) (op : F.ClosedConditionCondition_2 X' (F.isHomogeneousIdentity θ) setInProof_3)
+    (no : F.EmptyClosedUnionDimData X' (F.isHomogeneousIdentity θ)) (topIdentity_2 : F.ClosedConditionIsLeastCondition X' (F.isHomogeneousIdentity θ) setInProof_3) (op : F.OptFinite X' (F.isHomogeneousIdentity θ) setInProof_3)
     (ne : ∀ T ∈ X', θ T ≠ 0) (m : ∀ p ∈ X, σ p ∈ X') (sY : setInProof_3 (up X' θ σ X))
     (detLaw : F.dim X' (F.isHomogeneousIdentity θ) (up X' θ σ X) = N)
     (ac : ∀ p ∈ X, a 1 p = p ∧ ∀ γ ∈ Γ, a γ p ∈ X ∧ ∀ δ ∈ Γ, a (δ * γ) p = a δ (a γ p))
@@ -113,7 +113,7 @@ theorem fin (n1 : F.submoduleMatrix) (n2Impl : F.submoduleMatrix_16) (k3 : F.sub
       ∀ γ ∈ Γ, ∀ p ∈ X, f p = 0 → f (a γ p) = 0)
     (f2 : ∀ h ∈ F.isHomogeneousIdentity θ, ∃ f ∈ setInProof_8, ∀ p ∈ X, f p = 0 ↔ ∃ γ ∈ Γ, h (σ (a γ p)) = 0)
     (𝒟 : Set (Set A)) (dX : ∀ D ∈ 𝒟, D ⊆ X ∧ ∀ γ ∈ Γ, a γ '' D ∈ 𝒟)
-    (s0 : ∀ S, setInProof_10 S ↔ ∃ D ∈ 𝒟, S = isGaloisLeFinrank R D)
+    (s0 : ∀ S, setInProof_10 S ↔ ∃ D ∈ 𝒟, S = hull R D)
     (s1 : ∀ S' ⊆ up X' θ σ X, setInProof_3 S' ↔ ∃ D ∈ 𝒟, S' = up X' θ σ D) :
     ZilberPinkHolds X setInProof_8 setInProof_10 R N := by
   classical
@@ -140,7 +140,7 @@ theorem fin (n1 : F.submoduleMatrix) (n2Impl : F.submoduleMatrix_16) (k3 : F.sub
     ⟨by rw [← ((ac p hp).2 γ hγ).2 _ (Γ.inv_mem hγ), inv_mul_cancel, (ac p hp).1],
       by rw [← ((ac p hp).2 _ (Γ.inv_mem hγ)).2 _ hγ, mul_inv_cancel, (ac p hp).1]⟩
   have am : ∀ γ ∈ Γ, ∀ p ∈ X, a γ p ∈ X := fun γ hγ p hp => ((ac p hp).2 γ hγ).1
-  have hs : ∀ W ⊆ X, isGaloisLeFinrank R W = F.inrBound a Γ W := fun W s => Set.ext fun q =>
+  have hs : ∀ W ⊆ X, hull R W = F.inrBound a Γ W := fun W s => Set.ext fun q =>
     ⟨fun ⟨p, hp, h⟩ => let ⟨γ, x, y⟩ := (hR p (s hp) q).1 h; ⟨γ, x, p, hp, y⟩,
       fun ⟨γ, x, p, hp, y⟩ => ⟨p, hp, (hR p (s hp) q).2 ⟨γ, x, y⟩⟩⟩
   have ssImpl : ∀ W ⊆ X, W ⊆ F.inrBound a Γ W := fun W s p hp => ⟨1, Γ.one_mem, p, hp, (ac p (s hp)).1.symm⟩

@@ -15,7 +15,7 @@ namespace ArithmeticProofFramework.Ultralimits
 namespace DistGtValuationSubringFilterDepth
 variable {R : UltrafilterFilterAtTopUniformOnData} {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c) {σ : Type} [Fintype σ]
 
-theorem boundLeMvPolynomial {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ t α ≤ R.logHeightLeFinrank_2 (z α))
+theorem boundLeMvPolynomial {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ t α ≤ R.scaledUltralimit (z α))
     {ε : ℝ} (hε : 0 < ε) : ∃ τ : W.toConeActMulActionDepthData.CharZeroInjectiveCondition, τ.bound ≤ ε ∧
       ∀ x, matrixInProof x (W.K Z (elimInProof_19 o t)) - ε * idealEqLog x ≤ τ.mvPolynomialInProof_4 x := by
   set M := idealEqLog (W.K Z (elimInProof_19 o t))
@@ -33,7 +33,7 @@ theorem boundLeMvPolynomial {Z : σ → submoduleProjectiveVarieties} {z} (h : R
   · gcongr
     linarith
 
-theorem distNonnegLeOfForallPosLeAddLe {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ t α ≤ R.logHeightLeFinrank_2 (z α))
+theorem distNonnegLeOfForallPosLeAddLe {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ t α ≤ R.scaledUltralimit (z α))
     (x : W.X) : matrixInProof x (W.K Z (elimInProof_19 o t)) ≤ W.D x := by
   have hx : 0 ≤ idealEqLog x := dist_nonneg
   refine le_of_forall_pos_le_add fun δ hδ => ?_

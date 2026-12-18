@@ -138,7 +138,7 @@ theorem haveISucc : NumberFieldUnivConditionCondition_2 := by
   · unfold affineHeight
     exact div_le_div_of_nonneg_right (Real.log_le_log hBddAboveRange le1Impl) hd.le
   · unfold affineHeight
-    have differentiableOnEqExp : Real.log (relativeLogHeight x) ≤
+    have argumentInProof_397 : Real.log (relativeLogHeight x) ≤
         (Module.finrank ℚ K : ℝ) * Real.log n + Real.log (relativeLogHeight (fun j : Fin n => x j.succ)) := by
       calc Real.log (relativeLogHeight x)
           ≤ Real.log ((n : ℝ) ^ Module.finrank ℚ K * relativeLogHeight (fun j : Fin n => x j.succ)) :=

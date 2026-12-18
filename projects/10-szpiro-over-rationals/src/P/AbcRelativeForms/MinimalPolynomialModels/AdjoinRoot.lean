@@ -150,7 +150,7 @@ theorem hGInt (hH : MaxDerivationCondition) (hR : PolynomialMonicCondition_2) (h
   have l₂ : b ≤ G b₁ + b₁ ∧ G b₁ ≤ G b₁ + b₁ := by omega
   generalize G b₁ + b₁ = b₂ at hn hw hdl l₂
   have toSubmoduleInProof_3 := fun φ => hM X b₂ b s _ _ (weightInProof φ) hX rk (hw φ)
-  choose μ valueNeZero_2 μs toSubmoduleInProof_11 _ using fun φ => hG X b₂ s _ hX (hs.trans l₂.1) (hw φ) ((toSubmoduleInProof_3 φ).2.1.trans l₂.1)
+  choose μ argumentInProof_443 μs toSubmoduleInProof_11 _ using fun φ => hG X b₂ s _ hX (hs.trans l₂.1) (hw φ) ((toSubmoduleInProof_3 φ).2.1.trans l₂.1)
   have hδ : DerivationMvPolynomialCondition X (b₂ + b * G b₂) (derivationInProof_4 (ν * (∏ φ, P φ) * ∏ φ, μ φ)) := by
     rw [map_mul]
     exact mul hdl (prod _ fun φ => hDerivationIdentity_16 (μs φ))
@@ -184,7 +184,7 @@ theorem hGInt (hH : MaxDerivationCondition) (hR : PolynomialMonicCondition_2) (h
     small := ⟨smImpl (hC X _ s _ hX (mono hdl l₃)).2.2 n₁, smImpl (hC X _ s _ hX hδ).2.2 n₁,
       evalEqDerivative_2 (hM X b b s _ Θ (mem_adjoin_simple_self _ _) hX rk hΘ).1 (n₂ b (l₂.1.trans l₃)),
       fun φ => ⟨evalEqDerivative_2 (existsNcardIsIntegral φ) (by omega), evalEqDerivative_2 (toSubmoduleInProof_3 φ).1 (n₂ b₂ l₃)⟩⟩
-    ne := ⟨mul_ne_zero hProdNeMulNeZero (Finset.prod_ne_zero_iff.2 fun φ _ => valueNeZero_2 φ), dvd_mul_right _ _⟩
+    ne := ⟨mul_ne_zero hProdNeMulNeZero (Finset.prod_ne_zero_iff.2 fun φ _ => argumentInProof_443 φ), dvd_mul_right _ _⟩
     rel := rel
     A := A
     ι := ι

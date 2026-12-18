@@ -253,7 +253,7 @@ private theorem algebraicNumbersDsimpEq (hM : 0 < M) (hτ : SiegelImpl τ)
     ∀ᵐ z, mvPolynomialInProof_34 s τ σ ε ρ ((a / b : intermediateFieldInProof_4 hM ρ) : F) z =
       mvPolynomialInProof_34 s τ σ ε ρ (a : F) z / mvPolynomialInProof_34 s τ σ ε ρ (b : F) z := by
   obtain ⟨⟨Pa, naturalInProof_63⟩, hQa, ha⟩ := existsMvPolynomial_9 hM a
-  obtain ⟨⟨PbImpl, AlgebraicNumbersImpl⟩, hQb, hb⟩ := existsMvPolynomial_9 hM b
+  obtain ⟨⟨PbImpl, argumentInProof_130⟩, hQb, hb⟩ := existsMvPolynomial_9 hM b
   dsimp only at hQa ha hQb hb
   by_cases hPb : ρ PbImpl = 0
   · have hb0Impl : (b : F) = 0 := by rw [hb, hPb, zero_div]
@@ -263,7 +263,7 @@ private theorem algebraicNumbersDsimpEq (hM : 0 < M) (hτ : SiegelImpl τ)
       differentiableAtIdentity_3 hτ hkerImpl hQb          hb] with z hz hzb
     rw [hz.1, hzb.1, valueEqZero_156          hkerImpl hPb z]
     simp [mvPolynomialEval_3]
-  · have hab : ((a / b : intermediateFieldInProof_4 hM ρ) : F) = ρ (Pa * AlgebraicNumbersImpl) / ρ (naturalInProof_63 * PbImpl) := by
+  · have hab : ((a / b : intermediateFieldInProof_4 hM ρ) : F) = ρ (Pa * argumentInProof_130) / ρ (naturalInProof_63 * PbImpl) := by
       rw [IntermediateField.coe_div, ha, hb, map_mul, map_mul, div_div_div_eq]
     filter_upwards [differentiableAtIdentity_3 hτ hkerImpl (by rw [map_mul]; exact mul_ne_zero hQa hPb) hab,
       differentiableAtIdentity_3 hτ hkerImpl hQa ha, differentiableAtIdentity_3 hτ hkerImpl hQb hb]

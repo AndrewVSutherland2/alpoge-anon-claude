@@ -4,8 +4,8 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.RampProfiles.ExistsCardLog
 public import P.ResidueBoxFamilies.RampProfiles.LogLePow4
@@ -51,7 +51,7 @@ theorem logLeMax {r : ℕ} {C δ o Θ A s : ℝ} (h1r : 1 ≤ r) (hC0Impl : 1 �
   rw [e1]
   exact mul_le_mul_of_nonneg_right (by linarith) hs
 
-theorem logLePow_71 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ,
+theorem logLePow_71 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ,
     ∀ C : ℝ, C₀ ≤ C → ∀ A : ℝ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m r : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
       (g : σ₀ → ℤ → ℕ) (q q' : ℕ) [NeZero q] [NeZero q'] (unpairPair : ℕ) (D R o ε U δ : ℝ),
@@ -67,7 +67,7 @@ theorem logLePow_71 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
       Real.log Q₀ ≤ U - C * sc.n - c * Real.log sc.T + 5 * Real.log sc.T →
     ∀ J₀ : ∀ α : σ₀ × Fin (r + 1), w.AtTopMeasureCondition sc Q₀ ((matrixInProof_103 r (g α.1) α.2).of_applyInProof h η),
       Le (zMod_2 (Q := fun _ : σ₀ × Fin (r + 1) => Q₀) (q := fun _ => q'))
-        (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+        (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
         (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair)
         ((C * δ + C * r ^ 2 * o + Θ ^ (-A)) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨k1InProof, hP0⟩ := PowLeHqTheory.existsCardLog_3 hH
@@ -130,8 +130,8 @@ theorem logLePow_71 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hr0 : (10 * r : ℝ≥0) ≠ 0 := by
     have : (1 : ℝ≥0) ≤ r := by exact_mod_cast h1r
     positivity
-  have h3 : CondSuccCondition (((FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).smul (10 * r : ℝ≥0)).smul (10 * r : ℝ≥0)⁻¹)
-      (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
+  have h3 : CondSuccCondition (((FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).smul (10 * r : ℝ≥0)).smul (10 * r : ℝ≥0)⁻¹)
+      (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
     intro X hX
     show dist ((10 * r : ℝ≥0)⁻¹ • ((10 * r : ℝ≥0) • _)) _ ≤ 0
     rw [smul_smul, inv_mul_cancel₀ hr0, one_smul, dist_self]

@@ -15,8 +15,8 @@ open RadialMetricAction ResidueGeometry
 section BlockCopies
 variable {Γ Δ : Type}
 
-private theorem indepGt_16 {Z : MixedSampleSpace → Γ} {arithmeticRoth : ℕ → MixedSampleSpace → Δ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z arithmeticRoth g)
-    (N : ℕ) : Indep (fun ω (l : Fin (N + 1)) => arithmeticRoth l ω) Z := by
+private theorem indepGt_16 {Z : MixedSampleSpace → Γ} {argumentInProof_131 : ℕ → MixedSampleSpace → Δ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z argumentInProof_131 g)
+    (N : ℕ) : Indep (fun ω (l : Fin (N + 1)) => argumentInProof_131 l ω) Z := by
   induction N with
   | zero =>
     refine (DependsOnIndATheory.indepInProof_14 (h.ind 0)).mono (fun _ _ e => funext fun l => ?_) fun _ _ e => e
@@ -36,16 +36,16 @@ theorem distLeMulNNRealLe {Z : MixedSampleSpace → Γ} {e : MixedSampleSpace �
     (topInProof : ∀ {Θ : Type} (V : MixedSampleSpace → Θ), Indep V Z →
       ∃ hyInProof_2, L2Filtration.IsOpposite Ξ hyInProof_2 ∧ L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 b ∧ ∀ y, IsFixedByStabilizer V y → L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 y) :
     radius (projFixedByStabilizer Z x) ≤ radius b := by
-  obtain ⟨arithmeticRoth, g, rfl, h⟩ := InjInjectivePadicValNatData.addGt_11 he ind
+  obtain ⟨argumentInProof_131, g, rfl, h⟩ := InjInjectivePadicValNatData.addGt_11 he ind
   have ly := (distLeTendsto h (InjInjectivePadicValNatData.submoduleMatrixGt (ha.mono (DependsOnIndATheory.submoduleInjective_2 Z _))
-    (hb.mono (DependsOnIndATheory.submoduleInjective _ (arithmeticRoth 0))))).2
+    (hb.mono (DependsOnIndATheory.submoduleInjective _ (argumentInProof_131 0))))).2
   rw [projectionToBaseCongrMatrixEq ind (fun _ _ e => e) hN ha hb, InjInjectivePadicValNatData.vIdentity_5 hb] at ly
   have bound := IsDenseEqvTheory_2.powBoundInProof_89 (Ξ := Ξ) (distLeTendsto h hx).2 ly fun N => by
     obtain ⟨hyInProof_2, o, cardFactorial, grpOverEqSpan⟩ := topInProof _ (indepGt_16 h N)
     refine ⟨Ξ, hyInProof_2, o, fun i hi => ⟨?_, ?_⟩, le_rfl⟩
     · rw [isometrySmulLipschitzWithEq, hb _ (h.keep i)]
       refine (LevelLift.evalIffSmul o).box _ (grpOverEqSpan _ ?_) _ cardFactorial
-      have singleMembership : IsFixedByStabilizer (arithmeticRoth i) (g i • a) := by simpa only [h.move] using ha.smul (g i)
+      have singleMembership : IsFixedByStabilizer (argumentInProof_131 i) (g i • a) := by simpa only [h.move] using ha.smul (g i)
       exact singleMembership.mono fun ω ω' e => congrFun e ⟨i, Nat.lt_succ_of_le hi⟩
     · rw [IsAsymptotic, ← powerSeriesCoeff_13 _ (h.keep i), IsDenseEqvTheory_2.smulCommRootEq]
       exact isOpenMemTarget

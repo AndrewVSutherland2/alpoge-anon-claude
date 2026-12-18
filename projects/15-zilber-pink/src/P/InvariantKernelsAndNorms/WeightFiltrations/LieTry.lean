@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.WeightFiltrations.ScalarColumnImage
+import P.InvariantKernelsAndNorms.WeightFiltrations.CoMulVec
 
 set_option autoImplicit false
 noncomputable section
@@ -11,9 +11,9 @@ open AutomorphicForms (cardEqT kroneckerMapEqTrace adjoinEqA)
 open AutomorphicForms.P (normLeC connectedComponentInEqCastGtEq cardEqLinearMap valuePos_30 mvPolynomialEqSum detIdentity_9 ringHomEqSupport E ofApplyEqRange renameEqCoeff)
 variable {D : Dt} {g B : ℕ} {q : ℚ} {l : FlipCondition D.n ℚ} {r : Fin D.n → matrixSymplecticGroup g ℚ} {τ : MatrixMvPolynomialCondition D.n ℝ → Pt g} {x x' y v : MatrixMvPolynomialCondition D.n ℝ} {ξ : MatrixMvPolynomialCondition D.n ℂ}
 
-theorem mulIdentity_797 (M : FlipCondition D.n ℂ) : isKillingDistinct D.L ℂ * ringHomEqSupport D M = Mᴴ * isKillingDistinct D.L ℂ := mul_nonsing_inv_cancel_left _ _ AutomorphicForms.P.isUnitDet_3
+theorem mulIdentity_797 (M : FlipCondition D.n ℂ) : killingMatrix D.L ℂ * ringHomEqSupport D M = Mᴴ * killingMatrix D.L ℂ := mul_nonsing_inv_cancel_left _ _ AutomorphicForms.P.isUnitDet_3
 theorem lieEqProd {b : MatrixMvPolynomialCondition D.n ℝ} (h : b ∈ Lie.tailGt D.L D.y₀) {s : ℕ} {t : Fin s → ℝ} {c : Fin s → MatrixMvPolynomialCondition D.n ℝ} (f : Lie.subringInProof_4 D.L D.y₀ b t c)
-    (q : ∀ a, 0 < 1 - t a ^ 2) : cardEqT D (Lie.polynomialInProof_2 D.L D.y₀ b) = ∏ a, (1 - t a ^ 2) ^ (c a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ c a) := by
+    (q : ∀ a, 0 < 1 - t a ^ 2) : cardEqT D (Lie.polynomialInProof_2 D.L D.y₀ b) = ∏ a, (1 - t a ^ 2) ^ (c a ⬝ᵥ killingMatrix D.L ℝ *ᵥ c a) := by
   obtain ⟨B, hB⟩ := AutomorphicForms.P.fieldIdentity (D := D)
   have e := lieInProof_13 _ D.L _ D.mem b h s t c f B hB
   have a := detIdentity_9 hB (ringHomEqSupport D (Lie.expBound_7 D.L (Lie.xiImpl D.L D.y₀ b)) * Lie.expBound_7 D.L (Lie.xiImpl D.L D.y₀ b))
@@ -42,8 +42,8 @@ theorem detEqTrace {ι κ : Type} [Fintype κ] [DecidableEq κ] (e : ι → Matr
     push_cast
     rw [← detEqRank i, map_sub, map_one]
     exact congrArg (fun M : Matrix κ κ ℂ => (1 - M).det) (Matrix.ext fun i j => ofReal_mul _ _)
-theorem matrixNegMulVecEq (hy : y ∈ D.X) (p : v ∈ D.pp y) : instValuationSubringMax D y v = v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v := by
-  rw [instValuationSubringMax, show D.summableGtExp y = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) from rfl, neg_mulVec, ← mulVec_mulVec, (iffMulVecLinApplyMulVecNeg (yMemPts hy)).1 p, mulVec_neg, neg_neg]
+theorem matrixNegMulVecEq (hy : y ∈ D.X) (p : v ∈ D.pp y) : instValuationSubringMax D y v = v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v := by
+  rw [instValuationSubringMax, show D.summableGtExp y = -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) from rfl, neg_mulVec, ← mulVec_mulVec, (iffMulVecLinApplyMulVecNeg (yMemPts hy)).1 p, mulVec_neg, neg_neg]
 theorem hdetImpl {κ : Type} [Fintype κ] [DecidableEq κ] {A : MatrixMvPolynomialCondition D.n ℝ → Matrix κ κ ℂ} (a : ∀ i j, D.OpensDifferentiableAtToMulData fun x => A x i j) :
     D.OpensDifferentiableAtToMulData fun x => (A x).det := by
   simp only [det_apply']
@@ -74,7 +74,7 @@ theorem castGtEqGrpOver (hx : x ∈ subgroupRingAut D (matrixInProof_6 l)) (hy :
   replace traceEqZero : ∀ a, matrixInProof_6 l *ᵥ c a = c a := traceEqZero _ s1 (s1 y hy.2) fb
   have pc : ∀ a, c a ∈ D.pp y := fun a => (lieInProof_6 D y hy.1).2.1.le (f.pos a).2.2.1
   have t1 : ∀ i, 0 < 1 - t i ^ 2 := fun i => sub_pos.2 (pow_lt_one₀ (f.pos i).1.le (ht.1 m i) two_ne_zero)
-  have mvPolynomialInProof : ∀ a, 0 ≤ c a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ c a := fun a =>
+  have mvPolynomialInProof : ∀ a, 0 ≤ c a ⬝ᵥ killingMatrix D.L ℝ *ᵥ c a := fun a =>
     matrixNegMulVecEq hy.1 (pc a) ▸ (matrixPosDef (yMemPts hy.1)).posSemidef.dotProduct_mulVec_nonneg (c a)
   have grImpl := (congrArg (cardEqT (normLeC hy.1)) e).symm.trans (lieEqProd (D := normLeC hy.1) m f t1)
   have g0Impl := mvPolynomialIdentity_8 (D := normLeC hy.1) ((connectedComponentInEqCastGtEq hy.1).ge hx.1)

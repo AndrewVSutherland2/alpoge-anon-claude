@@ -40,8 +40,8 @@ theorem powBoundInProof_505 (sc : UltrafilterTendstoAtTopRepData) {qInProof : �
   mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith [sc.tEqLeSelfPowLe]) hab) hR
 
 theorem PairFilterLogUpdateCommData.mono {C c C' c' : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0}
-    {i₀ kl hMap : ℕ} (h : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (hC : C' ≤ C) (hc : c' ≤ c) :
-    PairFilterLogUpdateCommData C' c' sc g ε Θ r κ m N ϖ i₀ kl hMap := by
+    {i₀ kl argumentInProof_413 : ℕ} (h : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) (hC : C' ≤ C) (hc : c' ≤ c) :
+    PairFilterLogUpdateCommData C' c' sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 := by
   have hΘ : (1 : ℝ) ≤ Θ := by linarith [h.leTransLe]
   refine { h with sizeLePow_2 := ?_, hPowBound_7 := ?_, posCardLe := ?_ }
   · exact le_trans (by exact_mod_cast hC) h.sizeLePow_2

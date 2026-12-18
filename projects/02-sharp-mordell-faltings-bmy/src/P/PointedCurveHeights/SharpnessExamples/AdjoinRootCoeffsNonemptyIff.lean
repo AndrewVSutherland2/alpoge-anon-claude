@@ -6,12 +6,12 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace adjoinRoot_4
 open IsDedekindDomain
 
-section arithmeticAbelianHeights_3
+section IsApproximateQuadraticRelation
 variable {O : Type} [CommRing O] (G₀ : O[X])
 
 def distBound_4 : O[X][X] := X ^ 2 - C G₀
@@ -53,7 +53,7 @@ lemma idealBound_2 (r : AdjoinRoot (distBound_4 G₀)) :
   have := modByMonic_add_div p (distBound_4 G₀)
   linear_combination (-1 : O[X][X]) * this
 
-end arithmeticAbelianHeights_3
+end IsApproximateQuadraticRelation
 
 section Loc
 variable {R K L : Type} [CommRing R] [Field K] [Field L] (φ : R →+* K) (ψ : R →+* L)
@@ -230,8 +230,8 @@ theorem rangeEqIdeal : MatrixFilterConditionCondition := by
   intro existsSubring_4 inlEqMvPolynomial gen F K _ _ _ _ g G N x y w hgood hN hH
   have hNF : (N : F) ≠ 0 := by
     intro h0; rw [h0, map_zero] at hN; exact zero_ne_one hN
-  have constantHImpl := hgood F hNF
-  obtain ⟨ofMulPow_2, hEvalRingHomEqBy, hNatDegreeIdentity_3, -⟩ := constantHImpl
+  have argumentInProof_140 := hgood F hNF
+  obtain ⟨ofMulPow_2, hEvalRingHomEqBy, hNatDegreeIdentity_3, -⟩ := argumentInProof_140
   have hMulEqLeCeil : (N : intermediateFieldResidueField w) ≠ 0 := by
     rw [← map_intCast (finrankBound w), Ne, finrankBoundIff_2, not_lt]
     have : ((N : ring w) : F) = N := by push_cast; rfl

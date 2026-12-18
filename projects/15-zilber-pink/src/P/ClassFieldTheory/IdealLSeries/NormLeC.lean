@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.IdealLSeries.CoeffEqOne
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -14,7 +14,7 @@ theorem normLeC_15 {K : Type*} [Field K] [NumberField K] (c : NumberFieldToFunId
     ∃ C : ℝ, ∀ s : ℂ, 2 ≤ s.re → ‖c.lSeriesCoeff s‖ ≤ C := by
   set N : ℕ → ℂ := fun n ↦ (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n} : ℂ) with hN
   have hS : LSeriesSummable N 2 :=
-    DeductionImpl.InfinitePlaceIsDedekindDomainTheory.lSeriesSummableIdentity (K := K) (s := 2) (by norm_num)
+    ClassFieldTheory.DedekindZetaLogDeriv.lSeriesSummableIdentity (K := K) (s := 2) (by norm_num)
   have hSn : Summable (fun n ↦ ‖LSeries.term N 2 n‖) := hS.norm
   refine ⟨∑' n, ‖LSeries.term N 2 n‖, fun s hs => ?_⟩
   have hbound : ∀ n, ‖LSeries.term c.coeff s n‖ ≤ ‖LSeries.term N 2 n‖ := by
@@ -25,7 +25,7 @@ theorem normLeC_15 {K : Type*} [Field K] [NumberField K] (c : NumberFieldToFunId
       have h1 : ‖c.coeff n‖ ≤ ‖N n‖ := by
         rw [hN]
         simp only [Complex.norm_natCast]
-        exact DeductionImpl.NumberFieldToFunIdealModulusData.coeffLeCard_2 c n
+        exact ClassFieldTheory.NumberFieldToFunIdealModulusData.coeffLeCard_2 c n
       have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
       have h2 : (n : ℝ) ^ (2 : ℂ).re ≤ (n : ℝ) ^ s.re := by
         apply Real.rpow_le_rpow_of_exponent_le hn1
@@ -41,4 +41,4 @@ theorem normLeC_15 {K : Type*} [Field K] [NumberField K] (c : NumberFieldToFunId
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

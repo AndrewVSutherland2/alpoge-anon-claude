@@ -27,7 +27,7 @@ theorem idealEqRingHom_2 {t : Fin g → Γ(A.X.left, U)} {u : (Fin g → ℂ) �
     W = {z | ⊤ ≤ (u z).xIdentity_2 ⁻¹ᵁ c.domain j} ∧ q = fun z i => ev (u z).xIdentity_2 (c.domain j) (c.ratio j i)
   let co : ChartsAndUniformization.OverSpecOpensData A.X (Fin m) := ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩
   have hXIdentityIdentity_3 : ∀ x, ∃ j, ⊤ ≤ (u x).xIdentity_2 ⁻¹ᵁ c.domain j := fun x => by
-    obtain ⟨y, j, hj, -⟩ := co.existsRelativeInequalityAt (u x).xIdentity_2
+    obtain ⟨y, j, hj, -⟩ := co.existsHasHomogeneousCoords (u x).xIdentity_2
     exact ⟨j, hj⟩
   have addBound_2 : ComplexTori.T.AddSubgroupIsOpenDifferentiableOn u.ker R := by
     refine ⟨fun x => ?_, fun W q k => ?_, fun W q W' q' k k' => ?_, fun l hl W q k => ?_⟩

@@ -139,24 +139,24 @@ def NumberFieldMvPolynomialCondition_54 : Prop :=
         (x : Fin (r + 1) → L), ω.AevalCondition b x → ∀ (D : Derivation k L L) l,
           D (x l) = ∑ a, ω.value a b x D * aeval x (d a l)
 
-def ValuationConditionCondition_44 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → FamGenCondition_3 G'
-def ValuationConditionCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → SizeCalculus.FamAlgebraicIndependentCondition G → MvPolynomialCardCondition_14 G'
-def ValuationConditionGCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → FamAlgOfSizeCondition_4 G'
-def ValuationConditionGCondition : Prop := NumberFieldMvPolynomialCondition_67 → ∀ G G', ValuationCondition G → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' → NumberFieldMvPolynomialCondition_106 G'
-def GCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroMvPolynomialCondition_66 G'
-def GCondition_8 : Prop := ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G → MvPolynomialCardCondition_14 G → CharZeroCardCondition_2 G G' → CharZeroMvPolynomialCondition_7 G''
-def GCondition_15 : Prop := ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G → MvPolynomialCardCondition_14 G → CharZeroCardCondition_2 G G' → CharZeroMvPolynomialCondition_73 G''
+def ValuationConditionCondition_44 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → FamGenCondition_3 G'
+def ValuationConditionCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → SizeCalculus.FamAlgebraicIndependentCondition G → MvPolynomialCardCondition_14 G'
+def ValuationConditionGCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → FamAlgOfSizeCondition_4 G'
+def ValuationConditionGCondition : Prop := NumberFieldMvPolynomialCondition_67 → ∀ G G', IsGrowthFunction G → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' → NumberFieldMvPolynomialCondition_106 G'
+def GCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroMvPolynomialCondition_66 G'
+def GCondition_8 : Prop := ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G → MvPolynomialCardCondition_14 G → CharZeroCardCondition_2 G G' → CharZeroMvPolynomialCondition_7 G''
+def GCondition_15 : Prop := ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G → MvPolynomialCardCondition_14 G → CharZeroCardCondition_2 G G' → CharZeroMvPolynomialCondition_73 G''
 def GConditionCondition_5 : Prop :=
-  ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → FamAlgOfSizeCondition_4 G → CharZeroMvPolynomialCondition_66 G → CharZeroMvPolynomialCondition_7 G → CharZeroMvPolynomialCondition_20 G'
+  ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → FamAlgOfSizeCondition_4 G → CharZeroMvPolynomialCondition_66 G → CharZeroMvPolynomialCondition_7 G → CharZeroMvPolynomialCondition_20 G'
 def GConditionCondition_4 : Prop :=
-  ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → FamAlgOfSizeCondition_4 G → CharZeroMvPolynomialCondition_66 G → CharZeroMvPolynomialCondition_73 G → CharZeroMvPolynomialCondition_48 G'
+  ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → FamAlgOfSizeCondition_4 G → CharZeroMvPolynomialCondition_66 G → CharZeroMvPolynomialCondition_73 G → CharZeroMvPolynomialCondition_48 G'
 def GConditionCondition_6 : Prop :=
-  ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroMvPolynomialCondition_66 G → CharZeroMvPolynomialCondition_48 G → CharZeroMvPolynomialCondition_52 G'
-def GCondition_6 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → FamGenCondition_3 G → NumberFieldMvPolynomialCondition_106 G → CharZeroMvPolynomialCondition_20 G →
+  ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroMvPolynomialCondition_66 G → CharZeroMvPolynomialCondition_48 G → CharZeroMvPolynomialCondition_52 G'
+def GCondition_6 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → FamGenCondition_3 G → NumberFieldMvPolynomialCondition_106 G → CharZeroMvPolynomialCondition_20 G →
   CharZeroMvPolynomialCondition_48 G → CharZeroMvPolynomialCondition_52 G → NumberFieldMvPolynomialCondition_39 G (atSum G) →
   NumberFieldMvPolynomialCondition_48 G' (atSum G') ∧ NumberFieldMvPolynomialCondition_55 G' (atSum G')
 def GCondition_10 : Prop := AddSubgroupPointCondition → NumberFieldMvPolynomialCondition_67 → NumberFieldMvPolynomialCondition_54
-def GCondition_13 : Prop := NumberFieldMvPolynomialCondition_54 → ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G →
+def GCondition_13 : Prop := NumberFieldMvPolynomialCondition_54 → ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G →
   CharZeroCardCondition_2 G G' → PointCondition_2 G → CharZeroIsAlgClosedCondition_31 G → PointSupportMatrixCondition G → CharZeroLamCondition G → FamGenCondition_3 G →
   CharZeroMvPolynomialCondition_20 G → NumberFieldFinrankCondition_103 G'' (atSum G'')
 def CorollariesLogCotangentCondition_33 : Prop := NumberFieldMvPolynomialCondition_67 → NumberFieldMvPolynomialCondition_89

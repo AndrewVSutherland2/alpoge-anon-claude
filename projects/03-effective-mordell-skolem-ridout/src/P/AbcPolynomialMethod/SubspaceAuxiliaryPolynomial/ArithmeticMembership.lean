@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.PrimeInfinitePlaceCondition
+public import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.StepDegreeBound
 
 @[expose] public section
 

@@ -23,7 +23,7 @@ theorem keyTraceIdentity (o : TopGoodCutEqnData) (k : OptimalSubvarieties.matrix
     (haveIConnAlg o) (OptimalSubvarieties.matrixInProof_45.subringInProof_8 (submoduleFrame_3 ⟨⟩) (tUConditionSubmoduleFrame ⟨⟩) IntegralClosureBounds.subgroupInProof_6.subInProof_7) k
     (OptimalSubvarieties.matrixInProof_45.traceIdentity_3 SiegelOptimalBounds.rangeIdentity_2 (coefficientNormInProof_6 ⟨⟩) (submoduleFrame_3 ⟨⟩) (submoduleFrameMonoGood_2 ⟨⟩))
 
-theorem abcStatementUniform (o : TopGoodCutEqnData) (k : OptimalSubvarieties.matrixInProof_45.hImageDisjoint) : SubMembershipSubgroupCondition_3 ∧ SubMembershipSubgroupCondition_5 :=
+theorem effective_optimalBounds (o : TopGoodCutEqnData) (k : OptimalSubvarieties.matrixInProof_45.hImageDisjoint) : SubMembershipSubgroupCondition_3 ∧ SubMembershipSubgroupCondition_5 :=
   OptimalSubvarieties.JacobiForms.pass (coefficientNormCount ⟨⟩) (submoduleFrame_3 ⟨⟩) (submoduleFrame_6 ⟨⟩) (tUConditionSubmoduleFrame ⟨⟩) (idealConditionCoefficientNorm_4 ⟨⟩) coefficientNormSubgroupRel pairIdentity_2.alg pairIdentity_2.valueEqZero_17
     (keyTraceIdentity o k)
 

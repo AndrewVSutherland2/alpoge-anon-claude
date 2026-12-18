@@ -72,7 +72,7 @@ private theorem mvPolynomialIdentity_587 {k : ℕ} (t₀ : Fin (k + 1) → ℚ) 
     · simp [formallySmoothIsLocalRing]
     · simp [formallySmoothIsLocalRing]
 
-theorem towerImpl (E : Type) [Field E] [CharZero E] : ∀ (k : ℕ) (t₀ : Fin k → ℚ),
+theorem exists_place_lifting_simple_roots (E : Type) [Field E] [CharZero E] : ∀ (k : ℕ) (t₀ : Fin k → ℚ),
     ∃ (K : Type) (_ : Field K) (_ : CharZero K) (z : PointImpl K E) (ψ : MvPolynomial (Fin k) ℚ →+* K),
       ArithmeticCondition_4 z ∧ Function.Injective ψ ∧ (∀ p, ψ p ∈ z.A ∧ z.val (ψ p) = ((MvPolynomial.eval t₀ p : ℚ) : E)) ∧
       ∀ (Q : (MvPolynomial (Fin k) ℚ)[X]) (realInProof_3 : E), Q.Monic → aeval realInProof_3 (Q.map (MvPolynomial.eval t₀)) = 0 →
@@ -92,7 +92,7 @@ theorem towerImpl (E : Type) [Field E] [CharZero E] : ∀ (k : ℕ) (t₀ : Fin 
       refine ⟨realInProof_3, Subring.mem_top _, ?_, hvImpl realInProof_3⟩
       rw [IsRoot, ← map_map, eval_map, ← aeval_def, h₀]
   | k + 1, t₀ => by
-    obtain ⟨K, _, _, z, ψ, hz, injectiveInProof_268, hψ, normIdentity_9⟩ := towerImpl E k (t₀ ∘ Fin.succ)
+    obtain ⟨K, _, _, z, ψ, hz, injectiveInProof_268, hψ, normIdentity_9⟩ := exists_place_lifting_simple_roots E k (t₀ ∘ Fin.succ)
     obtain ⟨z', hz', hlift⟩ := powerSeriesIdentity_39 z hz
     have hcs := powerSeriesIdentity_55 ψ (t₀ 0)
     have logHeightLeFinrank := mvPolynomialIdentity_587 t₀

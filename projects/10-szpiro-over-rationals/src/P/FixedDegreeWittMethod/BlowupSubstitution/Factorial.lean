@@ -48,9 +48,9 @@ theorem coeffLeAdd_5 {σ : Type} {W : Polynomial (MvPolynomial σ ℤ)} (hW : W.
     have coeff : ∀ j, (F - W * (Polynomial.C (F.coeff n) * Polynomial.X ^ (n - W.natDegree))).coeff j = F.coeff j -
         if n - W.natDegree ≤ j then W.coeff (j - (n - W.natDegree)) * F.coeff n else 0 := fun j => by
       rw [Polynomial.coeff_sub, ← mul_assoc, Polynomial.coeff_mul_X_pow', Polynomial.coeff_mul_C]
-    have statement_eq_proof_type : F %ₘ W = (F - W * (Polynomial.C (F.coeff n) * Polynomial.X ^ (n - W.natDegree))) %ₘ W := by
+    have argumentInProof_159 : F %ₘ W = (F - W * (Polynomial.C (F.coeff n) * Polynomial.X ^ (n - W.natDegree))) %ₘ W := by
       rw [Polynomial.sub_modByMonic, Polynomial.self_mul_modByMonic hW, sub_zero]
-    rw [statement_eq_proof_type]
+    rw [argumentInProof_159]
     refine (ih _ (d + b) (fun j hj => ?_) (fun j => ?_) k).trans (le_of_eq (by ring))
     · rw [coeff, if_pos (by omega)]
       rcases hj.eq_or_lt with rfl | hj

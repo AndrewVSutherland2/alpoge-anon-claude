@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -121,4 +121,4 @@ theorem idealEqUnits (J : (Ideal (𝓞 K))⁰) (W : K → ℂ) (f : Ideal (𝓞 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

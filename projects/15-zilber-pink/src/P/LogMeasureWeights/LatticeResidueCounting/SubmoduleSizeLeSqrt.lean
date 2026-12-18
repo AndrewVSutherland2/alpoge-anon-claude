@@ -2,7 +2,7 @@ module
 public import P.LogMeasureWeights.LatticeResidueCounting.NeZeroSubmoduleZModData
 import P.Framework.PrimePowerFiltrations.EquivariantRules.EquivPermSubtype
 import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.RationalPointApproximation.BoxShearEstimates.ZModInr
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
@@ -69,7 +69,7 @@ theorem submoduleSizeLeSqrt {K : Type} [Field K] (W : GaussianGeometry K) {Y N' 
   refine ⟨?_, fun v => ?_, ?_⟩
   · have e := radius_sq_entropyFiltration_eq_entropy (W := W) (locSubmoduleSize (zMod_20 Y N'))
     exact (le_abs_self _).trans (Real.abs_le_sqrt (by rw [e]; exact hT))
-  · have e := radius_sq_entropyFiltration_eq_entropy (W := W) (hLocEqInr.rootSharpMordellConjecture (hL v))
+  · have e := radius_sq_entropyFiltration_eq_entropy (W := W) (hLocEqInr.of_isDeterminedBy (hL v))
     exact (le_abs_self _).trans (Real.abs_le_sqrt (by rw [e]; exact (logIdentityCardBoundLe hLocEqInr (hL v)).trans hHV))
   · have e := (powEqSubmoduleSize (W := W) (zMod_20 Y N')).2
     exact (le_abs_self _).trans (Real.abs_le_sqrt (by rw [e]; exact hT))

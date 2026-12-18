@@ -8,10 +8,10 @@ open Matrix Dt K FrobeniusMatrices IsLocalRing MvPowerSeries
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank EtaleCoordinates Over)
 section
 variable {n l p : ℕ} {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l} {μ : Fin l → ℤ} {A B : Type} [CommRing A] [CommRing B] {X' Y G G₁ k : FlipCondition n A}
-theorem constantCoeffDivisibility (f : SubmoduleSystemMatrixCondition 1 A) : X 0 ∣ f - C (constantCoeff f) := X_dvd_iff.2 fun m h => by
+theorem constantCoeffDivisibility (f : FinMvPowerSeries 1 A) : X 0 ∣ f - C (constantCoeff f) := X_dvd_iff.2 fun m h => by
   obtain rfl : m = 0 := Finsupp.ext fun i => Subsingleton.elim 0 i ▸ h
   simp
-theorem mvPowerSeriesIdentity_2 {φ₀ : A →+* A} {φ : SubmoduleSystemMatrixCondition 1 A →+* SubmoduleSystemMatrixCondition 1 A} (p0 : p ≠ 0) (h : LiftDerivationConditionCondition p φ₀ φ) : φ₀.comp constantCoeff = constantCoeff.comp φ :=
+theorem mvPowerSeriesIdentity_2 {φ₀ : A →+* A} {φ : FinMvPowerSeries 1 A →+* FinMvPowerSeries 1 A} (p0 : p ≠ 0) (h : LiftDerivationConditionCondition p φ₀ φ) : φ₀.comp constantCoeff = constantCoeff.comp φ :=
   RingHom.ext fun f => by
     obtain ⟨g, t⟩ := constantCoeffDivisibility f
     rw [sub_eq_iff_eq_add.1 t]; simp [h.2.2.1, h.2.2.2, p0]
@@ -54,7 +54,7 @@ variable {L L' N d : ℕ} {r : subringPadicAlgCl e.toLoc} {𝔞 : AdImpl r N} {P
 theorem constantCoeffIdentity (r : subringPadicAlgCl e.toLoc) : e.toRingHomSubtype.comp constantCoeff = constantCoeff.comp r.φ₁ := mvPowerSeriesIdentity_2 mvPolynomialIsHomogeneous.ne_zero r.finrankEqSubmodule.1
 theorem ringHomDFunLike (r : subringPadicAlgCl e.toLoc) : ExpExpSymCondition e (r.ι.comp C) r.φ := ⟨r.ringHomDFunLike.1, r.ringHomDFunLike.2.1, RingHom.ext fun c =>
   (DFunLike.congr_fun r.finrankEqSubmodule.2.1 (C c)).trans (congrArg r.ι (r.finrankEqSubmodule.1.2.2.2 c)), r.ringHomDFunLike.2.2.1⟩
-theorem subInProof_41 {f} (h : ¬ (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ f) : IsUnit (r.ι f) := by
+theorem subInProof_41 {f} (h : ¬ (p : FinMvPowerSeries 1 e.W) ∣ f) : IsUnit (r.ι f) := by
   obtain ⟨y, i, m, t⟩ := r.ringHomDFunLike.2.2.1.exists_inv fun z => h (r.ringHomDFunLike.2.2.2 f (Ideal.mem_span_singleton.1 z))
   exact isUnit_of_mul_isUnit_right (submoduleInProof_18.matrixBound_22 (z := y * r.ι f) r.ringHomDFunLike.1.2 (by rw [← t, sub_add_cancel_left]; exact neg_mem m))
 theorem subringInProof_134 {a a' : EtaleCoordinates e.w 𝒞 e.s L} {x x'} (s : 𝔞.MatrixTranslateIsSymmPhaseCases a a' x x' P Q) :
@@ -63,14 +63,14 @@ theorem subringInProof_134 {a a' : EtaleCoordinates e.w 𝒞 e.s L} {x x'} (s : 
 namespace MvPowerSeriesIsReducedIdealRescale
 variable (κ : MvPowerSeriesIsReducedIdealRescale e)
 include κ
-theorem pS : IsRegularIsAdicCompleteCondition p (SubmoduleSystemMatrixCondition 1 e.W) := (κ.finrankIdentityNeZero p 1 _ _ mvPolynomialIsHomogeneous κ.pW κ.liftInProof).2.2.1
+theorem pS : IsRegularIsAdicCompleteCondition p (FinMvPowerSeries 1 e.W) := (κ.finrankIdentityNeZero p 1 _ _ mvPolynomialIsHomogeneous κ.pW κ.liftInProof).2.2.1
 theorem liftInProof_8 (r : subringPadicAlgCl e.toLoc) : Lift p r.φ₁ := (κ.finrankIdentityNeZero p 1 _ _ mvPolynomialIsHomogeneous κ.pW κ.liftInProof).2.1 _ r.finrankEqSubmodule.1
 theorem injectiveInProof_39 (r : subringPadicAlgCl e.toLoc) : Function.Injective r.ι := (injective_iff_map_eq_zero _).2 fun f h =>
   vEqZero_14 κ.pS fun i => powDvdA r.ringHomDFunLike.2.2.2 r.ringHomDFunLike.1.1 i f (h ▸ dvd_zero _)
 section
-variable {a : EtaleCoordinates e.w 𝒞 e.s L} (ha : a ∈ e.𝒜 L) {G k : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} {f : a.R →+* SubmoduleSystemMatrixCondition 1 e.W}
+variable {a : EtaleCoordinates e.w 𝒞 e.s L} (ha : a ∈ e.𝒜 L) {G k : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} {f : a.R →+* FinMvPowerSeries 1 e.W}
 include ha
-theorem finrankBound_3 {x k₀} (w : submoduleInProof_38 p e.H e.μ ⊤ G) (h : MatrixLiftCondition_3 a e.toRingHomSubtype (G.map constantCoeff) x k₀) : ∃! z : (a.R →+* SubmoduleSystemMatrixCondition 1 e.W) × FlipCondition _ _,
+theorem finrankBound_3 {x k₀} (w : submoduleInProof_38 p e.H e.μ ⊤ G) (h : MatrixLiftCondition_3 a e.toRingHomSubtype (G.map constantCoeff) x k₀) : ∃! z : (a.R →+* FinMvPowerSeries 1 e.W) × FlipCondition _ _,
     MatrixLiftCondition_3 a r.φ₁ G z.1 z.2 ∧ constantCoeff.comp z.1 = x ∧ z.2.map constantCoeff = k₀ := by
   obtain ⟨φ, l, u, v, G₀, fb, c⟩ := h
   have := (Ideal.isRadical_iff_quotient_reduced _).1 (κ.maximalIdealEqIdeal ▸ maximalIdeal.isMaximal e.W).isPrime.isRadical
@@ -82,7 +82,7 @@ theorem finrankBound_3 {x k₀} (w : submoduleInProof_38 p e.H e.μ ⊤ G) (h : 
   obtain ⟨continuousLinearMapInProof, subgroupInProof_2, G₁, decayLog, liftExistsNatGe⟩ := topIff.1 g
   exact submoduleEqM z' ⟨continuousLinearMapInProof, subgroupInProof_2, ⟨G₁, κ.submodulePhiReplace ha κ.pS (κ.liftInProof_8 r) decayLog l, liftExistsNatGe⟩, 1, g1 ▸ κ.k.ackMembership (submoduleInProof_18.phiReplace e ha l) (κ.pderivEqTotalDegree κ.pW) _, (mul_one _).trans g2⟩
 theorem constantCoeffIdentity_2 {c} (h : ∀ i, a.d i c = 0) : f c = C (constantCoeff (f c)) := by
-  have q : ∀ (u : e.W) (g : SubmoduleSystemMatrixCondition 1 e.W) m, coeff m (rescale (fun _ => u) g) = u ^ m 0 * coeff m g := fun u g m => by
+  have q : ∀ (u : e.W) (g : FinMvPowerSeries 1 e.W) m, coeff m (rescale (fun _ => u) g) = u ^ m 0 * coeff m g := fun u g m => by
     rw [coeff_rescale, Finsupp.prod_pow, Fin.prod_univ_one]
   have := κ.coeffEqSupport ha (x := (rescale fun _ => 0).comp f) (x' := (rescale fun _ => (p : e.W)).comp f) (κ.pderivEqTotalDegree κ.pS) (fun s => by
     choose u hu using fun m : ℕ => sub_dvd_pow_sub_pow (p : e.W) 0 m
@@ -98,10 +98,10 @@ theorem constantCoeffIdentity_2 {c} (h : ∀ i, a.d i c = 0) : f c = C (constant
   · rw [z, pow_zero, one_mul]
   · rw [zero_pow z, zero_mul] at this ⊢
     exact ((κ.pW.1.pow _).left.mul_left_eq_zero_iff.1 this.symm).symm
-theorem degreeOfEqMinpoly {y E} (o : a.subringInProof_3 (e.ι.comp (constantCoeff.comp f)) y E) {A : Type} [CommRing A] {i : SubmoduleSystemMatrixCondition 1 e.W →+* A} {I π z}
+theorem degreeOfEqMinpoly {y E} (o : a.subringInProof_3 (e.ι.comp (constantCoeff.comp f)) y E) {A : Type} [CommRing A] {i : FinMvPowerSeries 1 e.W →+* A} {I π z}
     (P : RangeIsAlgClosedCondition p I π) (m : distLeAdd (Ideal.span {π}) (i.comp f) z) : PrImpl e a (i.comp C) z :=
   ⟨_, y, E, o, fun _ h => ⟨_, rfl, (κ.coeffEqSupport ha P m h).symm.trans (congrArg i (κ.constantCoeffIdentity_2 ha h))⟩⟩
-theorem existsIsUnit_2 (F : MatrixLiftCondition_3 a r.φ₁ G f k) (h : ¬ (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ coeffEqSum e.H e.μ G) :
+theorem existsIsUnit_2 (F : MatrixLiftCondition_3 a r.φ₁ G f k) (h : ¬ (p : FinMvPowerSeries 1 e.W) ∣ coeffEqSum e.H e.μ G) :
     ∃ G₁, MatrixLiftCondition e a r.φ (r.ι.comp f) G₁ ∧ IsUnit (coeffEqSum e.H e.μ G₁) :=
   let ⟨u, v, G₁, s, t⟩ := topIff.1 (famLoc F r.ι r.finrankEqSubmodule.2.1)
   ⟨G₁, s, isUnitInProof_19 (finsuppLeN e.tosubmoduleInProof_7) r.ringHomDFunLike.1 t (κ.submoduleInProof_116 ha r.ringHomDFunLike.1 r.ringHomDFunLike.2.1 s) (analyticAtGtDet u) v (pointGtHIdentityGt r.ι ▸ subInProof_41 h)⟩

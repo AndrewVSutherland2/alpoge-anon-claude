@@ -22,12 +22,12 @@ namespace ArtinLSeries.ResidueFamilyEstimates.NeZeroMeasureTheoryTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates
 
 theorem mulIdentityLePow_3 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhdsCondition sc) {mulIdentity : ℝ} (hMulIdentityEqSqrt : 1 ≤ mulIdentity) (hMulIdentityLePow : mulIdentity ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    1 / sc.T + 20 * oneInProof sc 2 * mulIdentity ≤ artinLSeries_4 sc ^ 2 / 4 := by
+    1 / sc.T + 20 * oneInProof sc 2 * mulIdentity ≤ tRpowNegInv27 sc ^ 2 / 4 := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have e2 : oneInProof sc 2 = sc.T ^ (-(1 / 9 : ℝ)) := by unfold oneInProof; norm_num
-  have c3Impl : artinLSeries_4 sc ^ 2 = sc.T ^ (-(2 / 27 : ℝ)) := by
-    unfold artinLSeries_4 oneInProof
+  have c3Impl : tRpowNegInv27 sc ^ 2 = sc.T ^ (-(2 / 27 : ℝ)) := by
+    unfold tRpowNegInv27 oneInProof
     rw [← Real.rpow_natCast, ← Real.rpow_mul hT0Impl.le]
     norm_num
   set a : ℝ := -(1 / 9 : ℝ) + 1 / 1000 with ha
@@ -81,15 +81,15 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     (v : FamImpl w (∀ α, ZMod (q α))) (hvImpl : AlgebraMapCondition_2 sc p v lo U δ)
     (submoduleZMod_125 : ∀ X : MixedSampleSpace → ∀ α, ZMod (q α), IsUniformLocal X → radius (v.Y X) ≤ sc.T ^ (1 / 2 : ℝ))
     {rpowLeRpowOfExponentLe_3 : ∀ α, NeZeroFamZModCellData w sc (D α) (p' α)} (rpowLeRpowOfExponentLe_2 : ∀ α, NeZeroSubmoduleZModData (rpowLeRpowOfExponentLe_3 α))
-    (hle : Le zMod_2 v (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
+    (hle : Le zMod_2 v (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
     {finiteIndexInProof_22 : ∀ α, NeZeroFamZModCellData w sc (q' α) (p α)} (rpowLeRpowOfExponentLe : ∀ α, NeZeroSubmoduleZModData (finiteIndexInProof_22 α)) :
-    AlgebraMapCondition_2 sc p (restrictImpl 1 q' v) lo (U - 10 * Real.log sc.T) (δ + artinLSeries_4 sc) ∧
+    AlgebraMapCondition_2 sc p (restrictImpl 1 q' v) lo (U - 10 * Real.log sc.T) (δ + tRpowNegInv27 sc) ∧
       ∀ X : MixedSampleSpace → ∀ α, ZMod (q' α), IsUniformLocal X →
-        dist ((restrictImpl 1 q' v).Y X) ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
+        dist ((restrictImpl 1 q' v).Y X) ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
           (√(∑ α, rangeIoi sc.n (p' α) (p' α)) +
-              ((δ' + artinLSeries_4 sc) * √(Fintype.card σ) + e₀ +
+              ((δ' + tRpowNegInv27 sc) * √(Fintype.card σ) + e₀ +
                 Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S)) ^ 2 -
-            ∑ α, rangeIoi sc.n (p α) (p α) + 20 * (δ + artinLSeries_4 sc) * Fintype.card σ * mulIdentity := by
+            ∑ α, rangeIoi sc.n (p α) (p α) + 20 * (δ + tRpowNegInv27 sc) * Fintype.card σ * mulIdentity := by
   classical
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -105,10 +105,10 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
       ∀ α, Nonempty (w.AtTopMeasureCondition sc (Q α) (p α)) := fun Q _ h1 h2 α => (hex Q h1 h2 α).1
   have hA1 : AlgebraMapCondition_2 sc p (restrictImpl 1 q' v) lo (U - 10 * Real.log sc.T) (δ + oneInProof sc 2) :=
     restrictLog hT hσ hU realInProof_54 hLogLeU v hExpEqOneLeExp hvImpl
-  have hByIdentity_501 : oneInProof sc 2 ≤ artinLSeries_4 sc := by
-    unfold artinLSeries_4 oneInProof
+  have hByIdentity_501 : oneInProof sc 2 ≤ tRpowNegInv27 sc := by
+    unfold tRpowNegInv27 oneInProof
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hA2 : AlgebraMapCondition_2 sc p (restrictImpl 1 q' v) lo (U - 10 * Real.log sc.T) (δ + artinLSeries_4 sc) := by
+  have hA2 : AlgebraMapCondition_2 sc p (restrictImpl 1 q' v) lo (U - 10 * Real.log sc.T) (δ + tRpowNegInv27 sc) := by
     intro Q' _ h1 h2 J
     exact actInProof (hA1 Q' h1 h2 J) (mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
   refine ⟨hA2, fun X hX => ?_⟩
@@ -131,7 +131,7 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have hXs := (iffCardSubmoduleIndep (E := fun α o => X o α)).1 hX
   have mZ : ∀ α, (finiteIndexInProof_22 α).Y (fun o => X o α) ∈ submoduleMatrix_14 w.A (fun o => X o α) :=
     fun α => ⟨(finiteIndexInProof_22 α).toFamImpl.fix _ (hXs.1 α), (finiteIndexInProof_22 α).toFamImpl.mean _ (hXs.1 α)⟩
-  have hZ2 : radius ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((finiteIndexInProof_22 α).Y fun o => X o α) ^ 2 := by
+  have hZ2 : radius ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((finiteIndexInProof_22 α).Y fun o => X o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact InvLeInvMulLtMulTheory.matrixIdentity_82 hXs.2 mZ mZ
@@ -139,7 +139,7 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     have h := (rpowLeRpowOfExponentLe α).powEqFinrank _ (hXs.1 α)
     rw [abs_le] at h
     linarith [h.2]
-  have hZImpl : radius ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
+  have hZImpl : radius ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
       ∑ α, rangeIoi sc.n (p α) (p α) + Fintype.card σ * (1 / sc.T) := by
     rw [hZ2]
     refine (Finset.sum_le_sum fun α _ => hValLt α).trans (le_of_eq ?_)
@@ -148,23 +148,23 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have inlInr : (0 : ℝ) ≤ Fintype.card σ := Nat.cast_nonneg _
   have hsq : √(Fintype.card σ : ℝ) ^ 2 = Fintype.card σ := Real.sq_sqrt inlInr
   have h5 : Fintype.card σ * (1 / sc.T) + 20 * oneInProof sc 2 * mulIdentity * Fintype.card σ ≤
-      artinLSeries_4 sc ^ 2 / 4 * Fintype.card σ := by
+      tRpowNegInv27 sc ^ 2 / 4 * Fintype.card σ := by
     have := mul_le_mul_of_nonneg_right hSumMemPowerset inlInr
     linarith
-  have hd := RadialMetricAction.integrableOnEqIoi ((restrictImpl 1 q' v).Y X) ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X)
+  have hd := RadialMetricAction.integrableOnEqIoi ((restrictImpl 1 q' v).Y X) ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X)
   have ha0 := valueNonneg ((restrictImpl 1 q' v).Y X)
   set a := radius ((restrictImpl 1 q' v).Y X) with ha
   set A' := √(∑ α, rangeIoi sc.n (p' α) (p' α)) with hA'
-  set d₀ := (δ' + artinLSeries_4 sc / 2) * √(Fintype.card σ : ℝ) + e₀ +
+  set d₀ := (δ' + tRpowNegInv27 sc / 2) * √(Fintype.card σ : ℝ) + e₀ +
     Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S with hd₀
-  set s := artinLSeries_4 sc / 2 * √(Fintype.card σ : ℝ) with hs
-  have hc0 : 0 ≤ artinLSeries_4 sc := by unfold artinLSeries_4 oneInProof; positivity
+  set s := tRpowNegInv27 sc / 2 * √(Fintype.card σ : ℝ) with hs
+  have hc0 : 0 ≤ tRpowNegInv27 sc := by unfold tRpowNegInv27 oneInProof; positivity
   have hs0 : 0 ≤ s := by positivity
   have h2 : a ^ 2 ≤ (A' + d₀) ^ 2 := pow_le_pow_left₀ ha0 hn 2
   have gam_3 : 0 ≤ A' + d₀ := ha0.trans hn
   have h6Impl : (A' + d₀) ^ 2 + s ^ 2 ≤ (A' + (d₀ + s)) ^ 2 := by nlinarith [mul_nonneg gam_3 hs0]
-  have h7 : s ^ 2 = artinLSeries_4 sc ^ 2 / 4 * Fintype.card σ := by rw [hs, mul_pow, hsq]; ring
-  have h8Impl : (δ' + artinLSeries_4 sc) * √(Fintype.card σ : ℝ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S =
+  have h7 : s ^ 2 = tRpowNegInv27 sc ^ 2 / 4 * Fintype.card σ := by rw [hs, mul_pow, hsq]; ring
+  have h8Impl : (δ' + tRpowNegInv27 sc) * √(Fintype.card σ : ℝ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S =
       d₀ + s := by rw [hd₀, hs]; ring
   rw [h8Impl]
   rw [hd]

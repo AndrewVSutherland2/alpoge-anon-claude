@@ -12,7 +12,7 @@ theorem matrixLeAffineHeight (varArithmetic : VarRepInlConditionLiouvilleData) (
     {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : DepPrimesMatrixDepData K dep τ) (hK : K.Std) (hS : DepTauCardDepData K dep τ)
     (s t : FamElimInrDepNilData dep → ℝ≥0) (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1) :
     ∃ y : A.M.F, A.IsFiniteStepGenerated y ∧ K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial a.F (G.wt dep s t) y (K.erImpl 60) 100 1 ∧
-      d.D y ≤ K.affineHeightImpl a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
+      d.D y ≤ K.depthWeightedSum a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
       logInProof_2 d a.q a.Λ y ≤ 2 * K.erImpl 9 * K.lam * K.J := by
   have hN := hK.num
   have injectiveAlgebraMap_25 := hR K dep τ hN hS
@@ -50,7 +50,7 @@ theorem hKDep : DepConditionCondition_20 := by
   have hN := hK.num
   have hx : ∀ s t : FamElimInrDepNilData dep → ℝ≥0, ∃ y : A.M.F, A.IsFiniteStepGenerated y ∧ ((∀ β, s β ≤ 1 ∧ t β ≤ 1) →
       K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial a.F (G.wt dep s t) y (K.erImpl 60) 100 1 ∧
-      d.D y ≤ K.affineHeightImpl a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
+      d.D y ≤ K.depthWeightedSum a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
       logInProof_2 d a.q a.Λ y ≤ 2 * K.erImpl 9 * K.lam * K.J) := by
     intro s t
     by_cases hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1

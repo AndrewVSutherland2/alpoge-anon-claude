@@ -16,16 +16,16 @@ theorem mulLeSubmodule_4 {c x κ κ' : ℕ} (n δ e : ℕ) (h : c ≤ κ') (h' :
     rw [← pow_add, ← two_mul, ← pow_succ']
     exact Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (u m x))
   exact (Nat.mul_le_mul (h.trans (le_add_self.trans (F.T2Impl.xBound _ _))) h').trans ((v (n ^ 2 + 97) _).trans (recPowLePowRightLe _ (by omega)))
-theorem impCastMul {n r M s a b : ℕ} {L : LieLattice n} {J} {θ : Fin r → FrameMatrix L J → ℂ} {ζ C} (h : NumberFieldWeierstrassCurveCondition_17 L J θ M s ζ C a) (p : 0 < a) (l : a ≤ b) :
-    NumberFieldWeierstrassCurveCondition_17 L J θ M s ζ C b := fun Γ u V w r' Θ δ d e K e0 k z c c' => let ⟨a1, a2, a3⟩ := h Γ u V w r' Θ δ d e K e0 k z c c'
+theorem impCastMul {n r M s a b : ℕ} {L : LieLattice n} {J} {θ : Fin r → FrameMatrix L J → ℂ} {ζ C} (h : FewOptimalForCompatibleForms L J θ M s ζ C a) (p : 0 < a) (l : a ≤ b) :
+    FewOptimalForCompatibleForms L J θ M s ζ C b := fun Γ u V w r' Θ δ d e K e0 k z c c' => let ⟨a1, a2, a3⟩ := h Γ u V w r' Θ δ d e K e0 k z c c'
   ⟨a1, a2, fun W o => ⟨(a3 W o).1, (a3 W o).2.imp fun _ s => ⟨s.1, s.2.imp fun _ q => ⟨fun x m i => (q.1 x m i).trans (by
     rw [← Nat.cast_mul]
     rcases (C δ 1 * d).eq_zero_or_pos with y | y
     · rw [y, Nat.cast_zero, zero_pow p.ne']; positivity
     · exact pow_le_pow_right₀ (Nat.one_le_cast.2 y) l), q.2⟩⟩⟩⟩
-theorem mulMembership {D : Dt} (M : ℕ) {Γ : Subgroup (memPts D.n)} (h : ∀ γ ∈ Γ, ArithmeticActionCondition_2 D.L D.y₀ γ) :
+theorem mulMembership {D : Dt} (M : ℕ) {Γ : Subgroup (memPts D.n)} (h : ∀ γ ∈ Γ, IsAut D.L D.y₀ γ) :
     ∃ Λ, D.subMembership M ≤ Λ ∧ Λ ≤ D.subMembership 1 ∧ ∀ T, fixedFieldMemIcc (D.subMembership M) (fixedFieldMemIcc Γ T) = fixedFieldMemIcc Λ T := by
-  have one : ∀ γ, γ ∈ D.subMembership 1 ↔ ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ => ((L.canonicalHeights D 1).1 γ).trans (and_iff_left fun i j => by simp)
+  have one : ∀ γ, γ ∈ D.subMembership 1 ↔ IsAut D.L D.y₀ γ := fun γ => ((L.canonicalHeights D 1).1 γ).trans (and_iff_left fun i j => by simp)
   have le : D.subMembership M ≤ D.subMembership 1 := fun β b => (one β).2 (((L.canonicalHeights D M).1 β).1 b).1
   have nm : ∀ γ ∈ Γ, ∀ β ∈ D.subMembership M, γ * β * γ⁻¹ ∈ D.subMembership M := fun γ a β b => ((L.canonicalHeights D M).1 _).2
     ⟨(one _).1 (mul_mem (mul_mem ((one γ).2 (h γ a)) (le b)) (inv_mem ((one γ).2 (h γ a)))), fun i j => by
@@ -48,9 +48,9 @@ theorem mulMembership {D : Dt} (M : ℕ) {Γ : Subgroup (memPts D.n)} (h : ∀ �
 
 theorem top : HImageDisjointAckConditionCondition := fun sp fr lieLeNorm smImpl mv tr maxIdentity etaleLam cm F ok fractionRingAlgebraMap eq n L J M s m sl M0 M3Impl l r θ ζ finsuppAntidiagIffDegree => by
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
-  have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
+  have subgroupZMod_6 : ∀ i, Small L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m
   obtain ⟨θ', finsuppAntidiagIffDegree, back⟩ := mv n L J m J' j1Impl M s r θ ζ finsuppAntidiagIffDegree
   refine back _ _ _ ?_
@@ -74,7 +74,7 @@ theorem top : HImageDisjointAckConditionCondition := fun sp fr lieLeNorm smImpl 
     (fun x => (x, x)) _).continuousAtGt fun _ x => ⟨fun ⟨y, m, s, s0, e⟩ => ⟨y, m, s, s, s0, s0, Prod.ext e e⟩,
       fun ⟨y, m, s, _, s0, _, e⟩ => ⟨y, m, s, s0, congrArg Prod.fst e⟩⟩).h) ((monoMvPolynomial g b).up (by decide))
   have B := ((S.C D).base M M0 M3Impl).1
-  obtain ⟨a', x1, x2Impl⟩ := smImpl D M _ _ _ M0 M3Impl B _ k a ch.hom.1 ch.hom.2 i1Impl _ ((monoMvPolynomial g b).factorialBoundIdentity 9) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) valueEqZero_14
+  obtain ⟨a', x1, x2Impl⟩ := smImpl D M _ _ _ M0 M3Impl B _ k a ch.hom.1 ch.hom.2 i1Impl _ ((monoMvPolynomial g b).factorialBoundIdentity 9) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) valueEqZero_14
     (P.eqvAddSubmonoid supportEqUpdate (specialisesElim g b 2 7 le_rfl))
   obtain ⟨-, -, ξ, z1Impl, z2Impl, powMemAddSubmonoid, -⟩ := K.ForAllDataInProof.detIdentity_2 ((monoMvPolynomial g b).mvPolynomialInProof_3 19) {z | IsAlgebraicSubringCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 19) z} ((monoMvPolynomial g b).factorialBoundIdentity 19) fun _ => id
   have finCasesExacts : ∀ z, IsAlgebraicSubringCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 19) z → z ∈ IntermediateField.adjoin ℚ {ξ} := fun z h => powMemAddSubmonoid ▸ IntermediateField.subset_adjoin _ _ h
@@ -90,24 +90,24 @@ theorem top : HImageDisjointAckConditionCondition := fun sp fr lieLeNorm smImpl 
   have : mulIdentity (monoMvPolynomial g b) M 0 := ⟨l.trans (o 0)⟩
   have : mulIdentity (monoMvPolynomial g b) D.n 0 := ⟨(subgroupZMod_6 0).1⟩
   have : mulIdentity (monoMvPolynomial g b) k₀ 2 := ⟨n2Impl.trans u0⟩
-  refine ⟨impCastMul (maxIdentity D M s r θ' ζ ((monoMvPolynomial g b).mvPolynomialInProof_3 2) ((monoMvPolynomial g b).mvPolynomialInProof_3 10) _ _ _ M0 M3Impl finsuppAntidiagIffDegree (e2 ▸ (fractionRingAlgebraMap D _ sd).2.2 1 one_pos (subgroupEquivEval _ _ _)) (subgroupEquivEval _ _ _) (by omega)
-    (tr D M _ _ _ M0 M3Impl B r θ' Θ k _ a' ξ ((monoMvPolynomial g b).mvPolynomialInProof_3 20) _ _ ch' (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (impOfNatLe_2 z1Impl (specialisesElim g b 19 1 le_rfl))
+  refine ⟨impCastMul (maxIdentity D M s r θ' ζ ((monoMvPolynomial g b).mvPolynomialInProof_3 2) ((monoMvPolynomial g b).mvPolynomialInProof_3 10) _ _ _ M0 M3Impl finsuppAntidiagIffDegree (e2 ▸ (fractionRingAlgebraMap D _ sd).2.2 1 one_pos (le_seq_of_le _ _ _)) (le_seq_of_le _ _ _) (by omega)
+    (tr D M _ _ _ M0 M3Impl B r θ' Θ k _ a' ξ ((monoMvPolynomial g b).mvPolynomialInProof_3 20) _ _ ch' (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (impOfNatLe_2 z1Impl (specialisesElim g b 19 1 le_rfl))
       (fun m i => finCasesExacts _ (impOfNatLe_2 ((x1 m).2.2 i) (specialisesElim g b 9 10 le_rfl))) (fun σ f y u => (sc.overSpec σ f y u).imp fun _ c => c.1.2)
-      (fr D M _ _ _ M0 M3Impl B ξ _ _ z2Impl.tower_top.isAlgebraic sc existsMvPolynomialIdeal ofRealIdentity (by omega) (subgroupEquivEval _ _ _)))
-    fun δ e => mulLeSubmodule_4 (κ' := (monoMvPolynomial g b).mvPolynomialInProof_3 30) _ δ e (subgroupEquivEval _ _ _) (KillKillData.logBound_20 _ δ e (subgroupEquivEval _ _ _) (monoMvPolynomial g b).up (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _))
-      ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff)) (by omega) ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff), fun Γ ar T => ⟨fun ω ⟨E, c, d, t⟩ => ?_, cm D M Γ M0 ar T⟩⟩
-  have b' : ContainsSpecialLinearImpl (ω + s + 65536) := le_add_self
+      (fr D M _ _ _ M0 M3Impl B ξ _ _ z2Impl.tower_top.isAlgebraic sc existsMvPolynomialIdeal ofRealIdentity (by omega) (le_seq_of_le _ _ _)))
+    fun δ e => mulLeSubmodule_4 (κ' := (monoMvPolynomial g b).mvPolynomialInProof_3 30) _ δ e (le_seq_of_le _ _ _) (KillKillData.logBound_20 _ δ e (le_seq_of_le _ _ _) (monoMvPolynomial g b).up (le_seq_of_le _ _ _) (le_seq_of_le _ _ _))
+      ((le_seq_of_le (monoMvPolynomial g b) _ 99).trans mvPolynomialIff)) (by omega) ((le_seq_of_le (monoMvPolynomial g b) _ 99).trans mvPolynomialIff), fun Γ ar T => ⟨fun ω ⟨E, c, d, t⟩ => ?_, cm D M Γ M0 ar T⟩⟩
+  have b' : IsLarge (ω + s + 65536) := le_add_self
   have up : ∀ i, (monoMvPolynomial g b).mvPolynomialInProof_3 i ≤ (monoMvPolynomial g b').mvPolynomialInProof_3 i := fun i => g.mono.iterate i (show s + 65536 ≤ ω + s + 65536 by omega)
   have o' : ω ≤ (monoMvPolynomial g b').mvPolynomialInProof_3 1 := (show ω ≤ ω + s + 65536 by omega).trans ((monoMvPolynomial g b').up (Nat.zero_le 1))
   have psImpl : ∀ {σ} {P : MvPolynomial σ ℂ} {x y}, matrixInProof_9 x P → x ≤ y → matrixInProof_9 y P := fun p l => ⟨p.1.trans l, fun i => impOfNatLe_2 (p.2 i) l⟩
   obtain ⟨Λ, u, v, w⟩ := mulMembership M ar.1
   obtain ⟨𝒢, g1, g2⟩ := eq D _ M _ (castLeMatrix sd (up 1)) (notBallCountable D) ⟨M0, M3Impl, lv.2.2.trans (up 1)⟩ Λ u v (fixedFieldMemIcc (D.subMembership M) T)
     ⟨E, fun a h i => (c a h i).trans (Nat.cast_le.2 o'), d, (congrArg _ t).trans (w _)⟩
-  obtain ⟨η, ⟨P, p⟩, 𝓔, x, y⟩ := etaleLam D _ r _ θ' Θ k _ a' ((monoMvPolynomial g b').mvPolynomialInProof_3 20) _ ch' ((monoMvPolynomial g b').factorialBoundIdentity 20) ((subgroupEquivEval _ _ 20).trans (up 20))
-    ((subgroupEquivEval _ _ 20).trans (up 20)) ((subgroupEquivEval _ _ 20).trans (up 20)) (fun m => psImpl (x1 m).2 ((specialisesElim g b 9 11 le_rfl).trans (up 20)))
-    (P.eqvAddSubmonoid valueEqZero_14 ((subgroupEquivEval _ _ 20).trans (up 20))) ⟨𝒢, fun P h => psImpl (g1 P h) (((monoMvPolynomial g b').succImpl 1).ge.trans (monoMvPolynomial g b').up), g2⟩
+  obtain ⟨η, ⟨P, p⟩, 𝓔, x, y⟩ := etaleLam D _ r _ θ' Θ k _ a' ((monoMvPolynomial g b').mvPolynomialInProof_3 20) _ ch' ((monoMvPolynomial g b').factorialBoundIdentity 20) ((le_seq_of_le _ _ 20).trans (up 20))
+    ((le_seq_of_le _ _ 20).trans (up 20)) ((le_seq_of_le _ _ 20).trans (up 20)) (fun m => psImpl (x1 m).2 ((specialisesElim g b 9 11 le_rfl).trans (up 20)))
+    (P.eqvAddSubmonoid valueEqZero_14 ((le_seq_of_le _ _ 20).trans (up 20))) ⟨𝒢, fun P h => psImpl (g1 P h) (((monoMvPolynomial g b').succImpl 1).ge.trans (monoMvPolynomial g b').up), g2⟩
   have e := ((specialisesElim (k := 60) g b' 20 7 le_rfl).trans (monoMvPolynomial g b').up).trans (G.mvPolynomialBound_9 g ok.grImpl.2 (ω + s) b')
-  have z : ∀ {σ} {P : MvPolynomial σ ℤ}, TotalDegreeCondition _ P → TotalDegreeCondition _ P := fun u => ⟨u.1.trans e, fun m => (u.2 m).trans (Nat.cast_le.2 e)⟩
+  have z : ∀ {σ} {P : MvPolynomial σ ℤ}, SizeAtMost _ P → SizeAtMost _ P := fun u => ⟨u.1.trans e, fun m => (u.2 m).trans (Nat.cast_le.2 e)⟩
   exact ⟨η, ⟨P, p.1, z p.2.1, p.2.2⟩, 𝓔, fun P h => z (x P h), y⟩
 
 end PureShimuraBounds.SubgroupEqDivIffTheory.OfNatLeRelIndexTheory

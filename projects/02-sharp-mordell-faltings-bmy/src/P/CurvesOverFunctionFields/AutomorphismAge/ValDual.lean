@@ -15,7 +15,7 @@ theorem valDual (skelInProof_31 : IsCMConditionCardConditionCondition_6) (skelIn
     (skelInProof_23 : CanonConditionSpanConditionCondition_3) (spanCondition_9 : SpanCondition_2) (skelInProof_32 : DerivativeConditionMatrixFderiv) (skelInProof_11 : DerivativeConditionMatrixFderiv_2) (reflInProof_10 : MatrixFderivPositivityCondition_2)
     (skelInProof_2 : MatrixFderivPositivityCondition) (skelInProof_38 : PositivityCanonConditionCondition) (skelInProof_41 : LiftEtaleCoordinatesCondition) (boundsInProof : LiftCountCondition) (c : CardInjectiveSupportMonomialPrimes)
     (a : NormValuationMeanVData) (m : SkelGaussSumVertexParData) (i1Impl : MvPolynomialIsPreconnectedCondition) (i2Impl : GenusConditionEtaleCoordinates) (i3Impl : SubgroupCoreConditionCondition) (i4Impl : GenusConditionSubmoduleCondition)
-    (powBoundInProof_12 : FrameDerivationCondition) (powDivisibility : GenusConditionDerivationCondition) (mulLePow_6 : DerivativeCondition) (addBound_23 : GenusConditionDeltaCondition) (oneBound_24 : PositivityImpl) (powBoundInProof_48 : SubgroupEquivBoxPminData) : CountImpl :=
+    (powBoundInProof_12 : FrameDerivationCondition) (powDivisibility : GenusConditionDerivationCondition) (mulLePow_6 : DerivativeCondition) (addBound_23 : GenusConditionDeltaCondition) (oneBound_24 : PositivityImpl) (powBoundInProof_48 : SubgroupEquivBoxPminData) : DerivationEstimates :=
   have hSkel_19 : EndSubmoduleCondition := skelInProof_31
   have hSkel_23 : EndSubmoduleCondition_3 := skelInProof_27 hSkel_19
   have hSkel_29 : EndSubmoduleCondition_2 := skelInProof_18
@@ -39,10 +39,10 @@ theorem valDual (skelInProof_31 : IsCMConditionCardConditionCondition_6) (skelIn
   have topInProof_72 : FiniteDimensionalSubalgebraCondition := skelInProof_9 c hSkel_12 hSkel_7
   have hSkel_28 : ExpSymSubmoduleValuationSubringData := interInProof c hSkel_19 hSkel_18 hSkel_12 hSkel_7
   have hSkel_21 : AnalyticOnNhdSubfieldCondition := skelInProof_7 hCardConditionIdentity_2 hSkel_18 hSkel_5 hSkel_17 topInProof_72 hSkel_28
-  have hSchemeSettingIdentity : SchemeSettingImpl := skelInProof_39 c hSkel_18
+  have hSchemeSettingIdentity : GenusZeroTwoPlaces := skelInProof_39 c hSkel_18
   have hSkel_26 : FrameSingleCondition := skelInProof_28 c
   have hSkelIdentity_4 : TopRangeBoundCondition := skelInProof_43 c m.skel hSkel_18
-  have hSkelIdentity_10 : RelativeInequalityAtSingleCondition := skelInProof_36 c m.skel hSkel_10 hSkelIdentity_4
+  have hSkelIdentity_10 : PowRestrictsToSingleCondition := skelInProof_36 c m.skel hSkel_10 hSkelIdentity_4
   have hVInProof_3 : DepSubalgebraEndDegreeDepData := skelInProof_14 c m.skel hSchemeSettingIdentity hSkel_26
   have hSkelIdentity_2 : ClsPrimesCondition := skelInProof_6 m.skel hSkel_19 hSkel_23 hSkel_2 hIsCMConditionIdentity hSkel_7 hSkel_3 hSkelIdentity_4 hSkelIdentity_10
     hVInProof_3

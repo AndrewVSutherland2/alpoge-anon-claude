@@ -9,7 +9,7 @@ import P.GaloisPrimeEstimates.DigitExpansions.IsRatLeSqrt
 import P.ResidueConePoints.TransvectionCones.AppIncGt
 import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.EquivariantRules.SubmoduleMatrix
 import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
@@ -25,7 +25,7 @@ namespace ArtinLSeries.Filter.IndicatorConeTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 
 theorem logLeCard_2 {κ m : ℕ} (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)] {L : ℝ}
     (hL : ∀ i, Real.log (Q i) ≤ L) :
@@ -191,14 +191,14 @@ theorem logBound_517 {T G adjoinRange_35 logBound_713 : ℝ} (hT : 100 ≤ T) (h
   exact ⟨by nlinarith, one_div_le_one_div_of_le (by positivity) (hPowEqPowLePowLeft_34.trans (pow_le_pow_right₀ hG1Impl (by norm_num))),
     hPowEqPowLePowRight_157, by nlinarith, by linarith, aevalInProof_82.trans hCardIdentity_14, hBuImpl, inlInr, hNS, hq _ hsq1, hq _ hsq2⟩
 
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 section scInProof_15
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} (c : Core W)
 
-theorem distBound_268 {Γ : Type} {X : MixedSampleSpace → Γ} {evalFinrankIdentity : FamElimInrDepNilData} (hB : evalFinrankIdentity.Is X) (θ : ℝ≥0) {q : PartitionPath MixedAlphabetIndex} (hq : q.IsFinitelySupportedFiltration)
-    (hneg : evalFinrankIdentity.existsCharZeroIsAlgClosed c.W' = c.W'.F q) {a μ μ' ρ σ : W.M.F} (ha : IsFixedByStabilizer X a) {δ₁ e δ δ₂ : ℝ}
+theorem distBound_268 {Γ : Type} {X : MixedSampleSpace → Γ} {evalFinrankIdentity : RenamedBlock} (hB : evalFinrankIdentity.Is X) (θ : ℝ≥0) {q : PartitionPath MixedAlphabetIndex} (hq : q.IsFinitelySupportedFiltration)
+    (hneg : evalFinrankIdentity.smulNegCoordinateFiltration c.W' = c.W'.F q) {a μ μ' ρ σ : W.M.F} (ha : IsFixedByStabilizer X a) {δ₁ e δ δ₂ : ℝ}
     (h1 : dist μ (ρ ⊞₂ θ • σ) ≤ δ₁) (h2 : dist ρ a ≤ e) (h3 : dist σ (W.F q) ≤ δ)
     (h4 : ∀ z : c.W'.M.F, dist μ' (c.evalEqZero_2 (projFixedByStabilizer X z)) ≤ dist μ (c.evalEqZero_2 z) + δ₂)
     (y : c.W'.M.F) (hy : SubmoduleMatrixSubmoduleSize y) :
@@ -262,9 +262,9 @@ theorem coreGt (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegu
   obtain ⟨evalFinrankIdentity, topInProof_63, -⟩ := IsUniformLocal.rangeIdentity hX hind
   have hMatrixNonneg_4 : ((PartitionPath.negativeStep ⊤ evalFinrankIdentity.I).move evalFinrankIdentity.g.1).IsFinitelySupportedFiltration := (submoduleCondition evalFinrankIdentity.I).move evalFinrankIdentity.g.2
   have hScInProof_25 : ∀ {K' : Type} [Field K'] (W : GaussianGeometry K'),
-      evalFinrankIdentity.existsCharZeroIsAlgClosed W = W.F ((PartitionPath.negativeStep ⊤ evalFinrankIdentity.I).move evalFinrankIdentity.g.1) := by
+      evalFinrankIdentity.smulNegCoordinateFiltration W = W.F ((PartitionPath.negativeStep ⊤ evalFinrankIdentity.I).move evalFinrankIdentity.g.1) := by
     intro K' _ W
-    rw [FamElimInrDepNilData.existsCharZeroIsAlgClosed, negCoordinateFiltration]
+    rw [RenamedBlock.smulNegCoordinateFiltration, negCoordinateFiltration]
     exact moveIdentity_2 evalFinrankIdentity.g (submoduleCondition evalFinrankIdentity.I)
   have hCutEqMin : aevalEqRange w.A.toGaussianGeometry θ x =
       projFixedByStabilizer X (x ⊞₂ θ • w.A.toGaussianGeometry.F ((PartitionPath.negativeStep ⊤ evalFinrankIdentity.I).move evalFinrankIdentity.g.1)) := by
@@ -273,13 +273,13 @@ theorem coreGt (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegu
     have h2 : radius (entropyFiltration w.A.toGaussianGeometry X) ^ 2 ≤ T ^ 2 := by
       rw [radius_sq_entropyFiltration_eq_entropy hX.1, IsUniformLocal.H hX]; exact hcard
     nlinarith [valueNonneg (entropyFiltration w.A.toGaussianGeometry X)]
-  have hnN : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = radius (entropyFiltration w.A.toGaussianGeometry X) := by
-    have ho : evalFinrankIdentity.top w.A.toGaussianGeometry ⊞₂ evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry = 0 := FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) evalFinrankIdentity
-    have e := distIdentity_4 (evalFinrankIdentity.top w.A.toGaussianGeometry) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
+  have hnN : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) = radius (entropyFiltration w.A.toGaussianGeometry X) := by
+    have ho : evalFinrankIdentity.top w.A.toGaussianGeometry ⊞₂ evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry = 0 := RenamedBlock.topInProof (W := w.A.toGaussianGeometry) evalFinrankIdentity
+    have e := distIdentity_4 (evalFinrankIdentity.top w.A.toGaussianGeometry) (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry)
     rw [ho] at e
     have e2 := distIdentity_4 (0 : w.A.M.F) (evalFinrankIdentity.top w.A.toGaussianGeometry)
     rw [xIdentity] at e2
-    rw [← e, dist_comm, e2, FamElimInrDepNilData.Is.top topInProof_63]
+    rw [← e, dist_comm, e2, RenamedBlock.Is.top topInProof_63]
   obtain ⟨hValueNonneg, hδ1, hTBound_4, idealInProof_70, hPowBound_113, hValueNonneg_81, hMulNeg⟩ := logPos_49 hT hValuePos_26 expInProof_156
   obtain ⟨s, hs, hsdImpl, hsP⟩ := isRatLePrimes_2 w.bGt hMatrixNonneg_4 (σ := T) (by linarith) hValueNonneg (by linarith)
     (by rw [← hScInProof_25, hnN]; exact hAddBound_16)
@@ -332,20 +332,20 @@ theorem coreGt (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegu
 end PairMemDomUpperData
 
 theorem neZeroLeSc_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ R' : ℕ, (ϖ : ℝ) * sc.G ^ 2 ≤ R' → (R' : ℝ) ≤ sc.G ^ 4 →
     ∀ sc' : UltrafilterTendstoAtTopRepData, padicAlgCl c sc' g → sc'.ω = sc.ω → sc'.T = sc.T → sc'.G = sc.G → sc'.n = m →
     ∀ (Q' : Fin (m + 1) → ℕ) [∀ i, NeZero (Q' i)], UnivFilterCondition_2 ((g.β * sc.T) ^ c) Q' →
       (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))),
+    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))),
     ∀ B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q', IsUniformLocal B →
       sc.ω.EvalGtNcardCondition (1 / 16) fun P => ∀ y : (w.core P).W'.M.F, SubmoduleMatrixSubmoduleSize y →
         dist (w.A.reduceFiltration P ((famInProof_10 (κ := κ) ϖ R' K).Y B)) ((w.core P).evalEqZero_2 (aevalEqRange (w.core P).W' (5 * m) y)) ≤
           3 * dist (w.A.reduceFiltration P ((famInProof_3 ϖ R' fun v => famInProof_7 (κ := κ) K v).Y B)) ((w.core P).evalEqZero_2 y) + ResidueFamilyEstimates.oneInProof sc 3 := by
   obtain ⟨c₁, hc₁⟩ := ArtinLSeries.Filter.MeasureTheoryBigOperatorsTheory_2.existsNeZeroLog_3
   refine ⟨0, c₁ + 4300, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS R' hR1 hR2Impl sc' hEImpl hω hT hG hn Q' _ hQ hLogLePow_12 K B hB
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS R' hR1 hR2Impl sc' hEImpl hω hT hG hn Q' _ hQ hLogLePow_12 K B hB
   have hRpowNonnegIdentity : 270 / sc.T ≤ ResidueFamilyEstimates.oneInProof sc 3 := leTransPowLePowRightLe_3 sc hE.subfieldIdentity_2.1
   have hΛ : sc.G ^ (c₁ + 4300) ≤ sc.ω.Λ := hE.hPowBound
   have hΘ := hS.leTransLe
@@ -361,7 +361,7 @@ theorem neZeroLeSc_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
   have hβ : sc.T ^ 2 ≤ g.β := isPreconnectedInProof_12.trans hPowBound_72
   have hELeK : Real.exp (i₀ * g.η) ≤ sc.T := by
     refine le_trans (Real.exp_le_exp.mpr ?_) expInProof_150
-    have : (i₀ : ℝ) ≤ g.K := by exact_mod_cast (Nat.le_add_right i₀ hMap).trans hS.hAddBound_4
+    have : (i₀ : ℝ) ≤ g.K := by exact_mod_cast (Nat.le_add_right i₀ argumentInProof_413).trans hS.hAddBound_4
     exact mul_le_mul_of_nonneg_right this g.hValuePos_2.le
   have he1 : 1 ≤ Real.exp (i₀ * g.η) := Real.one_le_exp (by have := g.hValuePos_2.le; positivity)
   have hLe_57 : sc'.T ≤ ϖ := by

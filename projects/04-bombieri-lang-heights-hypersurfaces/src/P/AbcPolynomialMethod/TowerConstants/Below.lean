@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.AbcNullCertificates.ConstantZero
 namespace Arithmetic.E
 open modularFormCard AbcStatement
 
-namespace LamIdentityAbcStatementCondition
+namespace ConstantTowerBounds
 
 theorem towerBoundInProof_2 (h y c : ℕ) : tower h y + c ≤ tower h (y + c) := by
   induction h with
@@ -145,8 +145,8 @@ theorem lamIdentityLePow_2 (d t : ℕ) : lamIdentity MonicCondition.submoduleInP
   have e : lamIdentity MonicCondition.submoduleInProof_50 d t = 8800 * (2 ^ d * (t + 2)) := by rw [lamIdentity, MonicCondition.submoduleIdentity_49]; ring
   have e' : 2 ^ (d + 14) * (t + 2) = 16384 * (2 ^ d * (t + 2)) := by ring
   omega
-end LamIdentityAbcStatementCondition
-open LamIdentityAbcStatementCondition
+end ConstantTowerBounds
+open ConstantTowerBounds
 
 theorem towerBoundInProof_4 (d n : ℕ) : A0Impl d n ≤ tower 9 (2 ^ (d + 14) * (n + 2)) :=
   le_trans (belowLamIdentity d n) (monotoneTower 9 ((Nat.add_le_add_left (by decide) _).trans (lamIdentityLePow_2 d n)))

@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 import P.ArithmeticVariants.EffectiveNumberFieldBounds.MvPolynomial
 
 noncomputable section
-namespace Arithmetic.PointsImpl.MvPolynomialCardCondition_8
+namespace Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8
 open AbcStatement NumberField Height MvPolynomial Arithmetic.V.EffectiveForm
 open Arithmetic.V.BoundedDegreeImpl (mvPolynomialInProof_150 mvPolynomialIsHomogeneous_4 evalIdentity_43
   maxLeFinrank)
@@ -196,4 +196,4 @@ theorem tangentGt_2 [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν]
 
 end Quotients
 
-end Arithmetic.PointsImpl.MvPolynomialCardCondition_8
+end Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8

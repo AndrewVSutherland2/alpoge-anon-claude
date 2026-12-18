@@ -34,17 +34,17 @@ theorem topIdentity_13 (ι : Type) [Fintype ι] : c.subInProof_27 ι ⊤ = ⊤ :
 theorem botIdentity_8 (ι : Type) [Fintype ι] : c.subInProof_27 ι ⊥ = ⊥ := c.topInt_2.subEqBot_9
 theorem topIntMatrixLe {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι K) (A : M.Sub ι) :
     (c.subInProof_27 ι A).map t ≤ c.subInProof_27 κ (A.map t) := c.topInt_2.fixLe t A
-theorem comapSubmoduleBound_9 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι K) (B : M.Sub κ) :
-    c.subInProof_27 ι (B.comap t) ≤ (c.subInProof_27 κ B).comap t := c.topInt_2.comapSubmoduleBound_6 t B
-theorem directSumSubmodulesIdentity_14 {ι κ : Type} [Fintype ι] [Fintype κ] (A : M.Sub ι) (B : M.Sub κ) :
-    c.subInProof_27 (ι ⊕ κ) (A.directSum B) = (c.subInProof_27 ι A).directSum (c.subInProof_27 κ B) := c.topInt_2.directSumSubmodulesIdentity_4 A B
+theorem comapBound_9 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι K) (B : M.Sub κ) :
+    c.subInProof_27 ι (B.comap t) ≤ (c.subInProof_27 κ B).comap t := c.topInt_2.comapBound_6 t B
+theorem directSumIdentity_14 {ι κ : Type} [Fintype ι] [Fintype κ] (A : M.Sub ι) (B : M.Sub κ) :
+    c.subInProof_27 (ι ⊕ κ) (A.directSum B) = (c.subInProof_27 ι A).directSum (c.subInProof_27 κ B) := c.topInt_2.directSumIdentity_4 A B
 def valueNonnegPolynomialLe : FiniteMassSubmoduleSystem.LaxHom M M where
   app ι _ := ⟨c.subInProof_27 ι, c.monotoneInProof_13 ι⟩
   rank_app ι _ := c.topIntMatrixEq ι
   app_top ι _ := c.topIdentity_13 ι
   map_le := c.topIntMatrixLe
-  le_comap := c.comapSubmoduleBound_9
-  app_directSum := c.directSumSubmodulesIdentity_14
+  le_comap := c.comapBound_9
+  app_directSum := c.directSumIdentity_14
 theorem topIntSub (S : M.Sub Unit) : L2Filtration.PairingsCancelAt c.z c.z' (c.subInProof_27 Unit S) := c.topInt_2.iffSub_3 S
 theorem sIdentity_8 {S : M.Sub Unit} (h : L2Filtration.PairingsCancelAt c.z c.z' S) : c.subInProof_27 Unit S = S := c.topInt_2.sIdentity_35 h
 theorem lawEq (x : M.F) : conePairing (c.valueNonnegPolynomialLe.mapFiltration x) c.z = conePairing x c.z := by

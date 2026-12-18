@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.V.EffectiveForm.HeightBounds
 open AbcStatement MvPolynomial Module
 
-namespace AbcStatementPairCondition
+namespace DualDerivationBasis
 
 variable {K : Type} [Field K] [CharZero K]
 
@@ -88,6 +88,6 @@ theorem matrixIdentity_259 {n : ℕ} {t : Fin n → K} (aevalEqPolynomial b : Ba
   rw [DFunLike.congr_fun (hb (aevalEqPolynomial j)) (u i), sumIdentity_9, Finset.sum_div]
   exact Finset.sum_congr rfl fun l _ => by ring
 
-end AbcStatementPairCondition
+end DualDerivationBasis
 
 end Arithmetic.V.EffectiveForm.HeightBounds

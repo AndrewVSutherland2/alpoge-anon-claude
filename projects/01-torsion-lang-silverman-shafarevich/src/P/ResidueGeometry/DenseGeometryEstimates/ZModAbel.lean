@@ -12,9 +12,9 @@ private theorem monoSubmoduleInjectiveEq {p : ℕ} [Fact p.Prime] [NeZero p] {W 
   have fx := (hx.aevalEqU t.indAInProof).mono (submoduleInjective A Z)
   have subringInProof_8 := hz.mono (submoduleInjective_2 A Z)
   have n := hy.isCentered D t.indAInProof_2
-  have xEqZero := hy.eqv.aevalEqU t.indAInProof_2
-  exact ⟨by rw [(distIdentity_3 t.indepInProof_8 n xEqZero fx subringInProof_8).2, boxMidIdentityEq (y D)],
-    by rw [boxMidIdentityEq (x A), (distIdentity_3 t.indepInProof_8 n xEqZero subringInProof_8 fx).2]⟩
+  have argumentInProof_444 := hy.eqv.aevalEqU t.indAInProof_2
+  exact ⟨by rw [(distIdentity_3 t.indepInProof_8 n argumentInProof_444 fx subringInProof_8).2, boxMidIdentityEq (y D)],
+    by rw [boxMidIdentityEq (x A), (distIdentity_3 t.indepInProof_8 n argumentInProof_444 subringInProof_8 fx).2]⟩
 
 private theorem distLeA {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {Γ Δ : Type} [Fintype Γ]
     [AddCommGroup Γ] {x y : (MixedSampleSpace → Γ) → W.M.F} (hx : Eqv x) (hy : IsCenteredEquivariant y) {A D : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ}

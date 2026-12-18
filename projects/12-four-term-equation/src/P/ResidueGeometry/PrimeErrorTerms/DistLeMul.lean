@@ -123,11 +123,11 @@ theorem toNNRealDist (h : IsAdmissibleWindow p η l) {α : ℝ} (hα : 2 * Real.
     (by rw [onePointIdentity hc, mul_comm (k : ℝ)]; exact (div_le_iff₀ k₀).1 hα)
   rw [← univIdentity_3 (z := x) fun v => by rw [hx, label]; rfl, onePointIdentity hc] at norm isOpenMemTarget
   refine ⟨fun v => ?_, ?_⟩
-  · have statement_eq_proof_type : radius (x v) ^ 2 = radius ((lo η l).toNNReal •
+  · have argumentInProof_159 : radius (x v) ^ 2 = radius ((lo η l).toNNReal •
         lab (normLeBoundedContinuousFunction (T.G j) (T.G (j + 1)) α) (T.G j) E₁ E₂ (existsIdealMvPolynomial p s)) ^ 2 := by
       rw [hx, label, valuationIdentity_3, valuationIdentity_3, mul_pow, mul_pow, powEqMatrixIdentity eqvRefl low.eqv hE, powEqMatrixIdentity eqvRefl low.eqv hE, toNNRealSubmodule_2]
     have completionIdentity : 0 ≤ 2 * k * lo η l * (hiEnd η l - lo η l) := by have := sub_nonneg.2 hLabel; positivity
-    rw [mul_pow, statement_eq_proof_type, norm]
+    rw [mul_pow, argumentInProof_159, norm]
     nlinarith [mul_le_mul_of_nonneg_left hα₁ completionIdentity, pow_le_pow_left₀ isLocalHomInProof_8 hLabel 2]
   · obtain ⟨hTsubLeSelf, -, -⟩ := T.zModGt_2 j hj (α - (k : ℝ≥0)⁻¹) (tsub_le_self.trans le)
     obtain ⟨hAboveInv, -, above⟩ := T.zModGt_2 j hj (k : ℝ≥0)⁻¹ (inv'.trans le)

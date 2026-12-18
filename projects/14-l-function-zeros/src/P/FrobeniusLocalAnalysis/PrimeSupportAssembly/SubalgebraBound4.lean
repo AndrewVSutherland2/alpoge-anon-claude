@@ -14,7 +14,7 @@ namespace ArtinLSeries.RpowPosOfPosNEqTheory
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
 
 omit [IsGalois ℚ L] in
 theorem valueNonneg_317 (c' : L ≃ₐ[ℚ] L) (P : ℕ) : 0 ≤ frobeniusWeight L c' P := by
@@ -39,7 +39,7 @@ theorem oneBound_311 (c' : L ≃ₐ[ℚ] L) (P : ℕ) : frobeniusWeight L c' P �
       exact_mod_cast hinj
   · exact zero_le_one
 
-theorem subalgebraLeCard_3 (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) :
+theorem subalgebraLeCard_3 (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) :
     ∑ p ∈ R.logLeFinrank, subalgebraInProof.w.logCard p.1 * (1 / ((R.L' p).P : ℝ)) ≤
       (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * Real.log ((R.q₀ ^ 2 : ℕ) : ℝ) *
         (1 + Real.log ((R.q₀ ^ 2 : ℕ) : ℝ)) := by
@@ -94,7 +94,7 @@ theorem subalgebraLeCard_3 (R : SubalgebraGamPrimitiveElementData subalgebraInPr
     _ = _ := by ring
 
 theorem powLeSqrt_9 (G e x n a₀ valueEqZero_22 : ℝ) (hG : 0 ≤ G) (he : 0 ≤ e) (hx : 2 ≤ x)
-    (hxC : 6912 * G ^ 2 * (1 + e) ^ 2 ≤ x) (hn0Impl : 0 ≤ n) (hn : n ≤ 2 * x) (hAlgebraMapNeZero : 0 ≤ valueEqZero_22)
+    (hxC : 6912 * G ^ 2 * (1 + e) ^ 2 ≤ x) (hn0Impl : 0 ≤ n) (hn : n ≤ 2 * x) (argumentInProof_405 : 0 ≤ valueEqZero_22)
     (hl : valueEqZero_22 ≤ 2 * (1 + e) * x) (ha : 0 ≤ a₀) :
     G * valueEqZero_22 * (1 + valueEqZero_22) * (96 * G * n ^ 2 * a₀ * (x ^ 27)⁻¹) ≤ a₀ / (3 * Real.sqrt x) := by
   have hx0 : 0 < x := by linarith
@@ -110,7 +110,7 @@ theorem powLeSqrt_9 (G e x n a₀ valueEqZero_22 : ℝ) (hG : 0 ≤ G) (he : 0 �
     calc G * valueEqZero_22 * (1 + valueEqZero_22) = G * (valueEqZero_22 * (1 + valueEqZero_22)) := by ring
       _ ≤ G * ((2 * (1 + e) * x) * (3 * (1 + e) * x)) :=                    mul_le_mul_of_nonneg_left this hG
       _ = 6 * G * (1 + e) ^ 2 * x ^ 2 := by ring
-  have hA0Impl : 0 ≤ G * valueEqZero_22 * (1 + valueEqZero_22) := mul_nonneg (mul_nonneg hG hAlgebraMapNeZero) (by linarith)
+  have hA0Impl : 0 ≤ G * valueEqZero_22 * (1 + valueEqZero_22) := mul_nonneg (mul_nonneg hG argumentInProof_405) (by linarith)
   have hB : n ^ 2 ≤ 4 * x ^ 2 := by nlinarith
   have hR0Impl : 0 ≤ 6 * G * (1 + e) ^ 2 * x ^ 2 :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hG) (sq_nonneg _)) (sq_nonneg _)
@@ -138,7 +138,7 @@ theorem powLeSqrt_9 (G e x n a₀ valueEqZero_22 : ℝ) (hG : 0 ≤ G) (he : 0 �
     _ = a₀ * (x ^ 6 * (x ^ 27)⁻¹) := by ring
     _ ≤ a₀ := hend
 
-theorem cardBound_260 (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (hx : 2 ≤ subalgebraInProof.x) (p : R.supp) :
+theorem cardBound_260 (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (hx : 2 ≤ subalgebraInProof.x) (p : R.supp) :
     8 * Fintype.card (L ≃ₐ[ℚ] L) * (subalgebraInProof.sc.n : ℝ) ^ 2 * (R.L' p).expInProof_12 ((R.L' p).intermediateFieldAlgebraicClosure - (R.L' p).m₁) /
         (R.L' p).P *
       ((((⌈subalgebraInProof.x ^ (a + 3)⌉₊ : ℕ) : ℝ) + 1) * (R.L' p).localResolutionData_2 + 1 / (((R.L' p).N₁ : ℝ) - 1)) ≤
@@ -241,8 +241,8 @@ theorem cardBound_260 (R : SubalgebraGamPrimitiveElementData subalgebraInProof K
     _ = 1 / (E.P : ℝ) * (96 * Fintype.card (L ≃ₐ[ℚ] L) * (subalgebraInProof.sc.n : ℝ) ^ 2 * subalgebraInProof.a₀ * subalgebraInProof.x ^ (-27 : ℝ)) := by
         ring
 
-theorem subalgebraBound_19 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B : ℝ) : ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem subalgebraBound_19 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B : ℝ) : ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       ∑ p ∈ R.logLeFinrank, subalgebraInProof.w.logCard p.1 *
           (8 * Fintype.card (L ≃ₐ[ℚ] L) * (subalgebraInProof.sc.n : ℝ) ^ 2 * (R.L' p).expInProof_12 ((R.L' p).intermediateFieldAlgebraicClosure - (R.L' p).m₁) /
               (R.L' p).P *
@@ -261,7 +261,7 @@ theorem subalgebraBound_19 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElemen
   have ha₀ : 0 ≤ subalgebraInProof.a₀ := (mul_pos hh hx0).le
   have hG : (0 : ℝ) ≤ Fintype.card (L ≃ₐ[ℚ] L) := Nat.cast_nonneg _
   have hn : (subalgebraInProof.sc.n : ℝ) ≤ 2 * subalgebraInProof.x := by
-    have h1 : subalgebraInProof.sc.n = ⌈subalgebraInProof.x⌉₊ := subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq
+    have h1 : subalgebraInProof.sc.n = ⌈subalgebraInProof.x⌉₊ := subalgebraInProof.scales.n_eq
     rw [h1]
     have := Nat.ceil_lt_add_one hx0.le
     linarith

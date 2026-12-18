@@ -25,13 +25,13 @@ theorem subInProof_142 : SubalgebraEndTopIntIdemData a b (⊥ : M.Sub ι) := fun
 theorem SubalgebraEndTopIntIdemData.submoduleEqTop {S T : M.Sub ι} (hS : SubalgebraEndTopIntIdemData a b S) (hT : SubalgebraEndTopIntIdemData a b T) : SubalgebraEndTopIntIdemData a b (S ⊔ T) := fun e he =>
   (lSupEq e S T).trans_le (sup_le_sup (hS e he) (hT e he))
 
-theorem scalarColumnImage_2 (v : ι → K) {U : M.Sub Unit} (hU : L2Filtration.PairingsCancelAt a b U) : SubalgebraEndTopIntIdemData a b (U.columnImage v) := fun e he =>
+theorem columnImage_invariant (v : ι → K) {U : M.Sub Unit} (hU : L2Filtration.PairingsCancelAt a b U) : SubalgebraEndTopIntIdemData a b (U.columnImage v) := fun e he =>
   (subtypeSubmoduleEq e _ U).trans_le (monoIdentity _ (he.2 U hU))
 
 theorem topEqStep_3 (h : L2Filtration.IsOpposite a b) (t : ℝ) : ∃ e, ReadCondition_2 a b e ∧ subInProof_3 e ⊤ = a.step t := by
   have comm : L2Filtration.TopComapBoundConstData (fun _ : Unit => a) fun _ => b := ⟨fun _ => h, fun _ _ => ⟨h.constSmul, h.constSmulConst⟩⟩
   obtain ⟨C, cell, comapBound⟩ := comm.cellIff
-  obtain ⟨e, -, inter, -, image, intermediateFieldAlgebraicNumbers⟩ := submoduleSystemLeS C
+  obtain ⟨e, -, inter, -, image, intermediateFieldAlgebraicNumbers⟩ := exists_cellEndomorphisms C
   have measurableGtENNReal : MeasurableSet {p : Unit → ℝ | t ≤ p ()} := measurableSet_le measurable_const (measurable_pi_apply ())
   refine ⟨e _, ⟨?_, fun U hU => (intermediateFieldAlgebraicNumbers U).1 (comapBound U fun _ => hU) _ measurableGtENNReal⟩, (image _ measurableGtENNReal).trans (cell () t).1⟩
   rw [← inter _ _ measurableGtENNReal measurableGtENNReal, Set.inter_self]
@@ -50,12 +50,12 @@ theorem memImageEq {c c' : M.Sub Unit} (h : c' ≤ c) {e : M.toSubmoduleSystem.s
   rintro x ⟨⟨hxS, hxTImpl⟩, hxc⟩
   obtain ⟨t, ⟨ht, -⟩, β, hβ, rfl⟩ := Submodule.mem_sup.1 hxTImpl
   have low : (fun i => e.1 ((t + β) i)) ∈ (c'.pow ι).1 := mem.2 fun i => idem _
-  have statement_eq_proof_type : (t + β - fun i => e.1 ((t + β) i)) = t - fun i => e.1 (t i) := by
+  have argumentInProof_159 : (t + β - fun i => e.1 ((t + β) i)) = t - fun i => e.1 (t i) := by
     funext i
     simp only [Pi.sub_apply, Pi.add_apply, map_add, mem.1 hβ i, add_sub_add_right_eq_sub]
   refine Submodule.mem_sup.2 ⟨_, ⟨⟨sub_mem hxS (iffSub_2.1 hS _ hxS), ?_⟩,
     sub_mem hxc (spanBound_2 h low)⟩, _, low, sub_add_cancel _ _⟩
-  rw [statement_eq_proof_type]
+  rw [argumentInProof_159]
   exact sub_mem ht (iffSub_2.1 hT _ ht)
 
 theorem mulOneAIdentityEq (h : L2Filtration.IsOpposite a b) (C : M.SubAntiAntitoneCastSuccLeSuccData) (hC : ∀ j, C.c j = ⊤ ∨ C.c j = ⊥ ∨ ∃ t, C.c j = a.step t)
@@ -86,24 +86,24 @@ theorem existsSub_8 (a : M.F) : ∃ (N : FiniteMassSubmoduleSystem.{0} K) (d : L
   rw [meet, d.rank_app, d.rank_app] at this
   linarith [rank_sup_add_rank_inf S T]
 
-theorem scalarColumnImageNeIff {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
+theorem rank_columnImage_of_ne_zero {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
   classical
   obtain ⟨i, hi⟩ : ∃ i, v i ≠ 0 := Function.ne_iff.1 hvImpl
-  refine subInfBotEq (comapSubmoduleEqBot (s := Matrix.of fun _ k => if k = i then (v i)⁻¹ else 0) ?_) U
+  refine subInfBotEq (comapEqBot (s := Matrix.of fun _ k => if k = i then (v i)⁻¹ else 0) ?_) U
   ext
   simp [Matrix.mul_apply, inv_mul_cancel₀ hi]
 
-theorem scalarColumnImageIdentity_11 (d : LaxHom M N) (v : ι → K) (U : M.Sub Unit) : d.app ι (U.columnImage v) = (d.app Unit U).columnImage v := by
+theorem columnImageIdentity_11 (d : LaxHom M N) (v : ι → K) (U : M.Sub Unit) : d.app ι (U.columnImage v) = (d.app Unit U).columnImage v := by
   refine (RealValuedLattice.aEqB_3 (L := N.Sub ι) (d.map_le _ U) ?_).symm
   rcases eq_or_ne v 0 with rfl | hvImpl
   · rw [show (Matrix.of fun i (_ : Unit) => (0 : ι → K) i) = 0 from rfl, matrixEqBot, matrixEqBot, d.subEqBot_9]
-  · exact ((d.rank_app ι _).trans ((scalarColumnImageNeIff hvImpl U).trans ((d.rank_app Unit U).symm.trans (scalarColumnImageNeIff hvImpl _).symm))).le
+  · exact ((d.rank_app ι _).trans ((rank_columnImage_of_ne_zero hvImpl U).trans ((d.rank_app Unit U).symm.trans (rank_columnImage_of_ne_zero hvImpl _).symm))).le
 
 section Sum
 variable {d : LaxHom M N} (sup : ∀ S T : M.Sub ι, SubalgebraEndTopIntIdemData a b S → SubalgebraEndTopIntIdemData a b T → d.app ι (S ⊔ T) = d.app ι S ⊔ d.app ι T)
 include sup
 
-theorem scalarColumnImageIdentity_12 {κ : Type} [Fintype κ] (v : κ → ι → K) {U : κ → M.Sub Unit} (hU : ∀ i, L2Filtration.PairingsCancelAt a b (U i)) :
+theorem columnImageIdentity_12 {κ : Type} [Fintype κ] (v : κ → ι → K) {U : κ → M.Sub Unit} (hU : ∀ i, L2Filtration.PairingsCancelAt a b (U i)) :
     SubalgebraEndTopIntIdemData a b (⨆ i, (U i).columnImage (v i) : M.Sub ι) ∧
       d.app ι (⨆ i, (U i).columnImage (v i)) = ⨆ i, ((d.app Unit (U i)).columnImage (v i) : N.Sub ι) := by
   classical
@@ -112,7 +112,7 @@ theorem scalarColumnImageIdentity_12 {κ : Type} [Fintype κ] (v : κ → ι →
   | empty => exact ⟨subInProof_142, d.subEqBot_9⟩
   | insert i s _ ih =>
     rw [Finset.sup_insert, Finset.sup_insert]
-    exact ⟨(scalarColumnImage_2 _ (hU i)).submoduleEqTop ih.1, by rw [sup _ _ (scalarColumnImage_2 _ (hU i)) ih.1, ih.2, scalarColumnImageIdentity_11]⟩
+    exact ⟨(columnImage_invariant _ (hU i)).submoduleEqTop ih.1, by rw [sup _ _ (columnImage_invariant _ (hU i)) ih.1, ih.2, columnImageIdentity_11]⟩
 end Sum
 
 section submoduleCompletion
@@ -140,8 +140,8 @@ theorem submoduleSystemSub_7 {a b b' : M.F} (h : L2Filtration.IsOpposite a b) (h
       rank (M := M) ((⨆ i, columnImage (v i) ((x i).step (α i))) ⊔ (⨆ k, columnImage (v' k) ((y k ⊞₂ c).step (β k)))) =
       rank (M := N) ((⨆ i, columnImage (v i) ((d.mapFiltration (x i)).step (α i))) ⊔
         (⨆ k, columnImage (v' k) ((d.mapFiltration (y k) ⊞₂ a').step (β k)))) := fun c hc cardBound_4 grpOverEqSpan => by
-    obtain ⟨hAddIdentity_51, e₁⟩ := scalarColumnImageIdentity_12 (sup c hc ρ) v fun i => cardBound_4 i (α i)
-    obtain ⟨hSupStep, e₂⟩ := scalarColumnImageIdentity_12 (sup c hc ρ) v' fun k => hc.stepInProof (grpOverEqSpan k) hc.constSmulConst (β k)
+    obtain ⟨hAddIdentity_51, e₁⟩ := columnImageIdentity_12 (sup c hc ρ) v fun i => cardBound_4 i (α i)
+    obtain ⟨hSupStep, e₂⟩ := columnImageIdentity_12 (sup c hc ρ) v' fun k => hc.stepInProof (grpOverEqSpan k) hc.constSmulConst (β k)
     rw [← d.rank_app, sup c hc ρ _ _ hAddIdentity_51 hSupStep, e₁, e₂]
     simp only [← d.stepEqApp, topMatrixIdentityEq grImpl hc (grpOverEqSpan _)]
   rw [read b h (fun i => (hx i).1) fun k => (hy k).1, read b' h' (fun i => (hx i).2) fun k => (hy k).2]

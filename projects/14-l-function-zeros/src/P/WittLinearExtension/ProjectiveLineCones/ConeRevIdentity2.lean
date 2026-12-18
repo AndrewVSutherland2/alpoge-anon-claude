@@ -1,5 +1,5 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.TeichmullerFibres.MatrixZMod
 public import P.ResidueConePoints.ProfileSpans.SqrtBound
@@ -49,17 +49,17 @@ private theorem measurableNsmulEqMul (k : ℕ) {f : ℝ → ℝ≥0} (hf : IsBou
   exact nsmul_le_nsmul_right (hB ⟨μ, hμ, rfl⟩) k
 
 private theorem filterCone {ω c : ℝ → ℝ≥0} (hω : IsBoundedWeight p ω) (hc : IsBoundedWeight p c) (i : Fin (r + 1)) (m : ℕ) :
-    IsWindowRangeWeight p (ZeroFreeHalfPlane.Cone.zMod_16 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i) p m) := by
+    IsWindowRangeWeight p (ZeroFreeHalfPlane.Cone.zMod_16 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i) p m) := by
   have hγ : IsBoundedWeight p ((r - (i : ℕ)) • ω + c) := linkInProof (measurableNsmulEqMul _ hω) hc
-  have mulLeAdd : ∀ k μ, artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i k μ ≤
+  have mulLeAdd : ∀ k μ, affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i k μ ≤
       ((r - (i : ℕ)) • ω + c) μ := by
     intro k μ
-    simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, Pi.add_apply, Pi.smul_apply]
+    simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, Pi.add_apply, Pi.smul_apply]
     split_ifs <;> simp
-  have hmeas : ∀ k, Measurable (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i k) := by
+  have hmeas : ∀ k, Measurable (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i k) := by
     intro k
     have h1 := (measurableNsmulEqMul (r - (i : ℕ)) hω).1
-    simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+    simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
     split_ifs
     · exact h1.add hc.1
     · simp only [_root_.smul_zero, add_zero]
@@ -85,12 +85,12 @@ private theorem coneIdentity_78 {n : ℕ} {σ : Type} [Fintype σ] [DecidableEq 
 theorem locEqSubmoduleZMod_3 {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ 1)} (hZImpl : IsUniformLocal Z) {Δ : Type} {Z' : MixedSampleSpace → Δ}
     (indepInProof_43 : Indep Z Z') :
     ∃ (ι : ℕ ↪ ℕ) (g : mixedRenamingGroup), moveVar g Z = submoduleZMod_53 ι r ∧
-      (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition (moveVar g Z') := by
+      (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition (moveVar g Z') := by
   classical
   obtain ⟨B, hB, hoff⟩ := IsUniformLocal.rangeIdentity hZImpl indepInProof_43
   have hq : 2 ≤ p ^ 1 := by rw [pow_one]; exact (Fact.out : p.Prime).two_le
   have : NeZero (p ^ 1) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
-  obtain ⟨g, hg, hcov⟩ := FamElimInrDepNilData.mvPolynomialEqAlgOfSize (q := p ^ 1) (E := fun (α : Fin (r + 1)) ω => Z ω α) hq hB hZImpl
+  obtain ⟨g, hg, hcov⟩ := RenamedBlock.mvPolynomialEqAlgOfSize (q := p ^ 1) (E := fun (α : Fin (r + 1)) ω => Z ω α) hq hB hZImpl
     (Fin.valEmbedding.trans (Function.Embedding.refl ℕ))
   refine ⟨Function.Embedding.refl ℕ, g⁻¹, ?_, ?_⟩
   · funext ω l
@@ -101,12 +101,12 @@ theorem locEqSubmoduleZMod_3 {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^
       rw [Subgroup.coe_inv, Equiv.Perm.inv_def, Equiv.symm_symm]
     rw [h2, ← h1, isHomogeneousIdentity, finsuppEqCoord]
     rfl
-  · have h2 : (FamElimInrDepNilData.mk g (Finset.univ.image fun α : Fin (r + 1) =>
+  · have h2 : (RenamedBlock.mk g (Finset.univ.image fun α : Fin (r + 1) =>
         coordIndex (p ^ 1) ((Fin.valEmbedding.trans (Function.Embedding.refl ℕ)) α))).LocSetoidCondition Z' :=
       ⟨hoff.1, hcov ▸ hoff.2⟩
     have h3 := ExportDependsOnTheory.moveLoc_3 h2 g⁻¹
     convert h3 using 1
-    simp only [FamElimInrDepNilData.move, FamElimInrDepNilData.cardLeMul, inv_mul_cancel]
+    simp only [RenamedBlock.move, RenamedBlock.ofFinset, inv_mul_cancel]
     congr 1
     ext x
     simp [coordIndices, Fin.exists_iff]
@@ -114,10 +114,10 @@ theorem locEqSubmoduleZMod_3 {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^
 
 theorem coneRevIdentity_5 {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ 1)} (hZImpl : IsUniformLocal Z) {ω c : ℝ → ℝ≥0}
     (hω : IsBoundedWeight p ω) (hc : IsBoundedWeight p c) (g : mixedRenamingGroup) (w : SpecAlgebraicClosureCarrier) :
-    g • coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c)) Z w =
-      coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c)) (moveVar g Z) w := by
+    g • coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c)) Z w =
+      coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c)) (moveVar g Z) w := by
   have hA : ∀ (i : Fin (r + 1)) m,
-      IsWindowRangeWeight p (ZeroFreeHalfPlane.Cone.zMod_16 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i) p m) :=
+      IsWindowRangeWeight p (ZeroFreeHalfPlane.Cone.zMod_16 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i) p m) :=
     filterCone hω hc
   cases w with
   | none =>

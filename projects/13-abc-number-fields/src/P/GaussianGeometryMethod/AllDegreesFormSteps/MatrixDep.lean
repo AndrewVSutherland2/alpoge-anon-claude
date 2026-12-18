@@ -14,8 +14,8 @@ private theorem polynomialBound_10 {A : SubmoduleMaskElimMaskData} {c : ℝ} (hL
     (hp : (A.natDegreeNeEval_2 q).integralIdentity p = 0) {T T' : A.M.Sub Unit} (hdegImpl : A.asIdealEqP T' = A.asIdealEqP T) :
     A.polynomialInProof_2 q p T - Real.log (q : ℕ) * (√(RealValuedLattice.rankDistance T T') * dist p L2Point.o) ≤ A.polynomialInProof_2 q p T' := by
   have h := (hL.twist.evalBoundInProof q p p hp hp).2.2 T T'
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
-  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 argumentInProof_397
   rw [mul_sub] at hb
   simp only [SubmoduleMaskElimMaskData.polynomialInProof_2, hdegImpl]
   linarith
@@ -28,13 +28,13 @@ private theorem logLeMul_7 {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDe
     refine Real.sqrt_le_iff.2 ⟨by have := hN.powStrictBound_2 15; positivity, ?_⟩
     rw [div_pow, one_pow, ← pow_mul]
     exact hδ
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
   have h8Impl : (K.Q : ℝ) ^ 15 = (K.Q : ℝ) ^ 8 * (K.Q : ℝ) ^ 7 := by rw [← pow_add]
   have hPowEqOnePow := (hN.powStrictBound_2 8).ne'
   have hMulLeMulOfNonnegLeftIdentity := (hN.powStrictBound_2 7).ne'
   calc Real.log (q : ℕ) * (√δ * r) = √δ * (Real.log (q : ℕ) * r) := by ring
     _ ≤ 1 / (K.Q : ℝ) ^ 15 * ((K.Q : ℝ) ^ 8 * K.lam * K.J) :=
-        mul_le_mul hs hr (mul_nonneg differentiableOnEqExp hr0) (by have := hN.powStrictBound_2 15; positivity)
+        mul_le_mul hs hr (mul_nonneg argumentInProof_397 hr0) (by have := hN.powStrictBound_2 15; positivity)
     _ = K.erImpl 7 * K.J := by
         rw [RealDepData.erImpl, RealDepData.lam, h8Impl]
         field_simp
@@ -88,14 +88,14 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
   obtain ⟨hv1, -⟩ := fderivEqAdd a hN hS V
   have honeImpl : ∀ T, A.cardPos_2 (a.mv 0) T = T := fun T => by
     rw [a.existsFilter]
-    exact A.arithmeticActionImpl.one Unit T
+    exact A.act.one Unit T
   have injectiveWord : A.SubGenBotBotMemCases T₀ := by
     have := (hv1 (a.mv 0) 0 x.s x.t l hW (a.submoduleMatrixDep 0 (hadm 0 hadm0))).1.1
     rwa [honeImpl] at this
-  have hinv : ∀ g : subgroupEquiv, A.polynomialInProof_2 a.q (g • a.Λ) (A.cardPos_2 g T₀) = A.polynomialInProof_2 a.q a.Λ T₀ :=
+  have hinv : ∀ g : mixedRenamingGroup, A.polynomialInProof_2 a.q (g • a.Λ) (A.cardPos_2 g T₀) = A.polynomialInProof_2 a.q a.Λ T₀ :=
     fun g => (hL.twist.inv a.q g a.Λ).1 T₀ injectiveWord
-  have hdegImpl : ∀ g : subgroupEquiv, A.asIdealEqP (A.cardPos_2 g T₀) = A.asIdealEqP T₀ := fun g => A.cardPosIdentity g injectiveWord
-  have hvol : ∀ g : subgroupEquiv, (A.natDegreeNeEval_2 a.q).integralIdentity (g • a.Λ) = 0 :=
+  have hdegImpl : ∀ g : mixedRenamingGroup, A.asIdealEqP (A.cardPos_2 g T₀) = A.asIdealEqP T₀ := fun g => A.cardPosIdentity g injectiveWord
+  have hvol : ∀ g : mixedRenamingGroup, (A.natDegreeNeEval_2 a.q).integralIdentity (g • a.Λ) = 0 :=
     fun g => (A.integralIdentityIdentity_3 a.q g a.Λ).1.trans a.integralIdentity
   have hsum := addLeMul_7 hN
   have hJImpl := hN.valuePos_3
@@ -183,7 +183,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
   intro A T K a Q' M equivFinInProof_2 y e hK hQ hEquivFinIff hι hV
   have hN := hK.num
   have hq0Impl : (0 : ℝ) < ((a.q : ℕ) : ℝ) := by exact_mod_cast a.q.2.pos
-  have differentiableOnEqExp : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos (by exact_mod_cast a.q.2.one_lt)
+  have argumentInProof_397 : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos (by exact_mod_cast a.q.2.one_lt)
   obtain ⟨m, c', hm0, hm, hc'⟩ :=
     hK.hCIdentity (Fin equivFinInProof_2.length × T.ι) (fun p => y (equivFinInProof_2.get p.1) p.2) (by
     rw [Fintype.card_prod, Fintype.card_fin, sq]
@@ -213,7 +213,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
     have hk : 0 ≤ 1 / (T.k : ℝ) * K.J := mul_nonneg (by positivity) hN.valuePos_3.le
     have h3 : (e v l : ℝ) * Real.log ((a.q : ℕ) : ℝ) ≤ (a.PrimrecConstCondition l : ℝ) * Real.log ((a.q : ℕ) : ℝ) := by
       nlinarith
-    exact_mod_cast le_of_mul_le_mul_right h3 differentiableOnEqExp
+    exact_mod_cast le_of_mul_le_mul_right h3 argumentInProof_397
   refine ⟨m, fun v l I => ((a.q : ℕ) : ℤ) ^ (a.PrimrecConstCondition l - e v l) * d v l I,
     ⟨⟨hm0, hm⟩, he, fun v l I => ?_, fun v l hy => ?_, fun v hvImpl => ?_, fun v hvImpl l => ?_⟩⟩
   ·

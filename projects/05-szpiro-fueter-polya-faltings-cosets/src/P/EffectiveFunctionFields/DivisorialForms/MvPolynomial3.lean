@@ -65,7 +65,7 @@ theorem hMemMvPolynomial {H : MvPolynomial σ ℤ} (hH : Bounded e H) : H ∈ mv
 theorem boundedDegree {g g' : ℕ} {P : MvPolynomial σ ℤ} (h : Bounded g P) (hg : g ≤ g') : Bounded g' P :=
   ⟨h.1.trans hg, h.2.trans (Nat.pow_le_pow_right two_pos hg)⟩
 
-theorem addBound_223 {G : ℕ → ℕ} (hG : ValuationCondition G) (e n : ℕ) :
+theorem addBound_223 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (e n : ℕ) :
     (2 ^ (e + 1) + 1) ^ (e + 1) ^ n * e ≤ G^[3] (e + n) := by
   set b := e + n
   have key : (2 ^ (e + 1) + 1) ^ (e + 1) ^ n * e ≤ (2 ^ (b + 2)) ^ ((b + 2) ^ (b + 2) + 1) := by
@@ -93,7 +93,7 @@ theorem addBound_223 {G : ℕ → ℕ} (hG : ValuationCondition G) (e n : ℕ) :
 end MonomialZeroEqZeroOfAevalEqZeroTheory
 
 open MonomialZeroEqZeroOfAevalEqZeroTheory in
-theorem aevalNeZero_18 {G : ℕ → ℕ} (hG : ValuationCondition G) (e : ℕ) (σ : Type) [Fintype σ] :
+theorem aevalNeZero_18 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (e : ℕ) (σ : Type) [Fintype σ] :
     ∃ Q : MvPolynomial σ ℤ, Bounded (G^[3] (e + Fintype.card σ)) Q ∧
       (∀ {F : Type} [CommRing F] (t : σ → F), aeval t Q ≠ 0 → ¬ Exceptional e t) ∧
       ∀ {K : Type} [Field K] [CharZero K] (t : σ → K), AlgebraicIndependent ℚ t → aeval t Q ≠ 0 := by

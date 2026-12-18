@@ -357,7 +357,7 @@ theorem haveIIsAlgebraic : CorollariesLogCotangentCondition_2 := by
   have hLe_2 : δ = pointArithmeticAction J - ξ := by
     rw [hδ, ← map_sub]
     rfl
-  have hMvPolynomialDistinct : S.StepSubmoduleSystemCondition P δ := by
+  have hMvPolynomialDistinct : S.SatisfiesLogFormRelations P δ := by
     intro mvPolynomialInProof_1020 expInProof_154 D
     obtain ⟨c, hc⟩ := lamIdentity_52 lam mvPolynomialInProof_1020 (fun v hvImpl => expInProof_154 v ((hN v).2 (by
       have := (hlam S.E v).1 (fun b => by simpa [smul_eq_mul] using hvImpl b)

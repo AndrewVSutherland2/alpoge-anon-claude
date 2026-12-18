@@ -39,9 +39,9 @@ def boxInProof_3 (i : Fin d) : idealMvPowerSeries K (arithmeticInProof_62 r m) �
   ev (p := p) K (arithmeticInProof_62 r m) (fun y => aevalIdentity p (arithmeticInProof_87 d r m) K (y, i))
 
 def arithmeticInProof_112 : Pt p (Fin 2) (idealMvPowerSeries K (arithmeticInProof_62 r m)) :=
-  ![aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * aevalIdentity p (arithmeticInProof_62 r m) K
+  ![aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * aevalIdentity p (arithmeticInProof_62 r m) K
       Arithmetic.modularFormCard.LtImpl.aevalEqCoeff,
-    aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * aevalIdentity p (arithmeticInProof_62 r m) K
+    aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * aevalIdentity p (arithmeticInProof_62 r m) K
             Arithmetic.modularFormCard.LtImpl.b0Impl]
 
 def arithmeticInProof_86 (y : Arithmetic.modularFormCard.LtImpl r) : idealMvPowerSeries K (arithmeticInProof_62 r m) := grpOver p (arithmeticInProof_62 r m) K (X y)
@@ -83,11 +83,11 @@ def explicitBounds_68 (d κ : ℕ) (i : Fin d) : ℕ := arithmeticSubgroupEquiv 
 section ValuationFilterCondition
 
 def mvPolynomialArithmetic_2 (r : ℕ) : MvPolynomial (Arithmetic.modularFormCard.LtImpl r) ℤ :=
-  Arithmetic.modularFormCard.finrankEqSubmodule r 0 * (Arithmetic.modularFormCard.finrankEqSubmodule r 2 * X (Arithmetic.modularFormCard.LtImpl.q 1) + X Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * Arithmetic.modularFormCard.finrankEqSubmodule r
+  Arithmetic.modularFormCard.finrankEqSubmodule r 0 * (Arithmetic.modularFormCard.finrankEqSubmodule r 2 * X (Arithmetic.modularFormCard.LtImpl.q 1) + X Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * Arithmetic.modularFormCard.finrankEqSubmodule r
       1 * X (Arithmetic.modularFormCard.LtImpl.q 2))
 
 def mvPolynomialArithmetic_3 (r : ℕ) : MvPolynomial (Arithmetic.modularFormCard.LtImpl r) ℤ :=
-  Arithmetic.modularFormCard.finrankEqSubmodule r 1 * (Arithmetic.modularFormCard.finrankEqSubmodule r 2 * X (Arithmetic.modularFormCard.LtImpl.q 0) - X Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * Arithmetic.modularFormCard.finrankEqSubmodule
+  Arithmetic.modularFormCard.finrankEqSubmodule r 1 * (Arithmetic.modularFormCard.finrankEqSubmodule r 2 * X (Arithmetic.modularFormCard.LtImpl.q 0) - X Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * Arithmetic.modularFormCard.finrankEqSubmodule
       r 0 * X (Arithmetic.modularFormCard.LtImpl.q 2))
 
 variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (r m : ℕ)
@@ -126,7 +126,7 @@ def ArithmeticSubmoduleCondition (p r s l m : ℕ) (a : ProjectiveVarietiesCondi
 def arithmeticSubmodule_3 (r s l m : ℕ) (τ : Arithmetic.modularFormCard.LtImpl r → ℝ) : ℝ :=
   τ Arithmetic.modularFormCard.LtImpl.aevalEqCoeff * ((Arithmetic.modularFormCard.submoduleInProof_26 m * (l + s) : ℕ) : ℝ) + τ Arithmetic.modularFormCard.LtImpl.b0Impl *
       ((Arithmetic.modularFormCard.submoduleInProof_26 m * (l + s) : ℕ) : ℝ) +
-    τ Arithmetic.modularFormCard.LtImpl.coeffGt * ((Arithmetic.modularFormCard.submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) + τ Arithmetic.modularFormCard.LtImpl.equivPerm_2 *
+    τ Arithmetic.modularFormCard.LtImpl.aPowerBase * ((Arithmetic.modularFormCard.submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) + τ Arithmetic.modularFormCard.LtImpl.bPowerBase *
         ((Arithmetic.modularFormCard.submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ)
 
 def submoduleSpanInProof_7 (p : ℕ) [Fact p.Prime] (r s l m k : ℕ) (τ : Arithmetic.modularFormCard.LtImpl r → ℝ) :

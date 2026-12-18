@@ -50,7 +50,7 @@ variable {M : SubmoduleSystem.{u} R} {𝒲 : ∀ (ι : Type) [Fintype ι], Set (
 include c
 private theorem topMembership_8 (ι : Type) [Fintype ι] : ⊤ ∈ 𝒲 ι := by
   simpa using c.comap (0 : Matrix Unit ι R) ⊥ (c.bot Unit)
-private theorem submoduleSystemMembership_9 {ι J : Type} [Fintype ι] [Fintype J] {A : J → M.Sub ι}
+private theorem pi {ι J : Type} [Fintype ι] [Fintype J] {A : J → M.Sub ι}
     (h : ∀ j, A j ∈ 𝒲 ι) :
     SubmoduleSystem.Sub.pi A ∈ 𝒲 (ι × J) := by
   rw [SubmoduleSystem.Sub.subEqUniv]
@@ -83,7 +83,7 @@ private theorem iffAndCongrSwap {S : M.Sub ι} {T : M.Sub κ} {x : ι × κ → 
   have e : S.rectProd T = pi (fun _ : κ => S) ⊓ (pi fun _ : ι => T).comap (selImpl R Prod.swap) := by
     rw [rectProd, swapEqSel]
   exact (Iff.of_eq (congrArg (fun A : M.Sub (ι × κ) => x ∈ A.1) e)).trans
-    (Submodule.mem_inf.trans (and_congr submoduleSystemIff (comapSubmoduleIff_2.trans submoduleSystemIff)))
+    (Submodule.mem_inf.trans (and_congr submoduleSystemIff (comapIff_2.trans submoduleSystemIff)))
 private theorem productSubmodulesIdentity_5 (V : κ → M.Sub Unit) (U : M.Sub Unit) :
     (pi fun i => V i ⊓ U) = pi V ⊓ U.pow (Unit × κ) := by
   rw [subIdentity_8 V fun _ => U]
@@ -91,40 +91,40 @@ private theorem productSubmodulesIdentity_5 (V : κ → M.Sub Unit) (U : M.Sub U
   refine Sub.ext fun x => (submoduleSystemIff.trans ?_).trans aevalMemSubmodule_3.symm
   exact ⟨fun h p => h p.2, fun h j => h ((), j)⟩
 open Classical in
-theorem comapSubmoduleIdentity_47 (S : M.Sub ι) (T : M.Sub κ) :
+theorem comapIdentity_47 (S : M.Sub ι) (T : M.Sub κ) :
     T.rectProd S = (S.rectProd T).comap fun (p : ι × κ) (q : κ × ι) => if p = q.swap then 1 else 0 := by
   rw [swapEqSel]
   exact Sub.ext fun x =>
-    iffAndCongrSwap.trans (and_comm.trans ((comapSubmoduleIff_2 (f := Prod.swap)).trans iffAndCongrSwap).symm)
+    iffAndCongrSwap.trans (and_comm.trans ((comapIff_2 (f := Prod.swap)).trans iffAndCongrSwap).symm)
 open Classical in
-theorem singleIdentityEqComapSubmodule (S : M.Sub ι) (U : M.Sub Unit) :
+theorem singleIdentityEqComap (S : M.Sub ι) (U : M.Sub Unit) :
     S.rectProd U = (S ⊓ U.pow ι).comap fun (i : ι) (p : ι × Unit) => if i = p.1 then 1 else 0 := by
   rw [selIdentity_8]
   refine Sub.ext fun x => iffAndCongrSwap.trans (Iff.trans ?_
-    (comapSubmoduleIff_2.trans (Submodule.mem_inf.trans (and_congr Iff.rfl aevalMemSubmodule_3))).symm)
+    (comapIff_2.trans (Submodule.mem_inf.trans (and_congr Iff.rfl aevalMemSubmodule_3))).symm)
   exact ⟨fun h => ⟨h.1 (), fun i => h.2 i⟩, fun h => ⟨fun _ => h.1, fun i => h.2 i⟩⟩
 
 end SubmoduleSystem.Sub
 
 namespace FiniteMassSubmoduleSystem
 variable {M : FiniteMassSubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι] [Fintype κ]
-private theorem comapSubmoduleSel_3 (e : κ ≃ ι) (X : M.Sub κ) :
+private theorem comapSel_3 (e : κ ≃ ι) (X : M.Sub κ) :
     rank (M := M) (X.comap (selImpl R e)) = rank X := by
   classical
   have a : selImpl R e.symm * selImpl R e = 1 := by rw [selIdentity, e.self_comp_symm, oneIdentity_6]
   have b : selImpl R e * selImpl R e.symm = 1 := by rw [selIdentity, e.symm_comp_self, oneIdentity_6]
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity a b]
+  rw [← SubmoduleSystem.Sub.comapIdentity a b]
   refine le_antisymm (subBound_3 _ X) ?_
   calc rank X = rank ((X.map (selImpl R e.symm)).map (selImpl R e)) := by rw [SubmoduleSystem.Sub.hIdentity, b, SubmoduleSystem.Sub.matrixEqS]
     _ ≤ _ := subBound_3 _ _
 private theorem singleIdentity_32 (S : M.Sub ι) (T : M.Sub κ) :
     rank (M := M) (T.rectProd S) = rank (M := M) (S.rectProd T) := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_47, SubmoduleSystem.Sub.swapEqSel]
-  exact comapSubmoduleSel_3 (Equiv.prodComm ι κ) _
+  rw [SubmoduleSystem.Sub.comapIdentity_47, SubmoduleSystem.Sub.swapEqSel]
+  exact comapSel_3 (Equiv.prodComm ι κ) _
 private theorem singleIdentitySubmoduleSystem (S : M.Sub ι) (U : M.Sub Unit) :
     rank (M := M) (S.rectProd U) = rank (M := M) (S ⊓ U.pow ι) := by
-  rw [SubmoduleSystem.Sub.singleIdentityEqComapSubmodule, SubmoduleSystem.Sub.selIdentity_8]
-  exact comapSubmoduleSel_3 (Equiv.prodPUnit ι).symm _
+  rw [SubmoduleSystem.Sub.singleIdentityEqComap, SubmoduleSystem.Sub.selIdentity_8]
+  exact comapSel_3 (Equiv.prodPUnit ι).symm _
 end FiniteMassSubmoduleSystem
 
 def FiniteMassSubmoduleSystem.Indep (M : FiniteMassSubmoduleSystem.{u} R) (𝒲 matrixSub_16 : ∀ (ι : Type) [Fintype ι], Set (M.Sub ι)) : Prop :=
@@ -171,7 +171,7 @@ private theorem subBot : SublatticeBotTopIciData (SubmoduleSystem.ClosedImpl.iff
 theorem submoduleSystemIdentity_22 (v : Matrix ι κ R) {V : κ → M.Sub Unit} (hV : ∀ i, V i ∈ 𝒲 Unit) {U : M.Sub Unit}
     (hU : U ∈ matrixSub_16 Unit) : SubmoduleSystem.Sub.isUnitGtElim v (fun i => V i ⊓ U) = SubmoduleSystem.Sub.isUnitGtElim v V ⊓ U.pow ι := by
   rw [SubmoduleSystem.Sub.subIdentity_17, SubmoduleSystem.Sub.subIdentity_17, SubmoduleSystem.Sub.productSubmodulesIdentity_5]
-  exact leInfMonoIdentityEq h c c' (SubmoduleSystem.ClosedImpl.submoduleSystemMembership_9 c hV) hU _
+  exact leInfMonoIdentityEq h c c' (SubmoduleSystem.ClosedImpl.pi c hV) hU _
 variable {y y' z z' : M.F} (hm : M.mass = 1) (hy : ∀ a, y.step a ∈ 𝒲 Unit)
   (hz : ∀ a, z.step a ∈ matrixSub_16 Unit)
 include hm hy hz

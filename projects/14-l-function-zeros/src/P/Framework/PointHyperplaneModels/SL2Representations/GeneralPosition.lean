@@ -51,17 +51,17 @@ def den (K : Type) [Field K] : MvPolynomial (Fin 4) K := MvPolynomial.X 0 * MvPo
 theorem denNeZero_2 : den K ≠ 0 :=
   mul_ne_zero (MvPolynomial.X_ne_zero _) (MvPolynomial.X_ne_zero _)
 
-abbrev GeneralPositionImpl (K : Type) [Field K] : Type := Localization.Away (den K)
+abbrev DenLocalization (K : Type) [Field K] : Type := Localization.Away (den K)
 
-def valuationIdentity_4 (x : Fin 4 → R) (h : IsUnit (x 0 * x 1)) : GeneralPositionImpl K →ₐ[K] R :=
+def valuationIdentity_4 (x : Fin 4 → R) (h : IsUnit (x 0 * x 1)) : DenLocalization K →ₐ[K] R :=
   IsLocalization.liftAlgHom (M := Submonoid.powers (den K)) (f := MvPolynomial.aeval x)
     (by rintro ⟨_, n, rfl⟩; simpa [den] using h.pow n)
 
 theorem valuationIdentityEqMvPolynomial (x : Fin 4 → R) (h : IsUnit (x 0 * x 1)) (p : MvPolynomial (Fin 4) K) :
-    valuationIdentity_4 x h (algebraMap _ (GeneralPositionImpl K) p) = MvPolynomial.aeval x p := by
+    valuationIdentity_4 x h (algebraMap _ (DenLocalization K) p) = MvPolynomial.aeval x p := by
   simp [valuationIdentity_4]
 
-theorem haveICharZero_2 [Infinite K] : SubmoduleLiftCondition K (GeneralPositionImpl K) := by
+theorem haveICharZero_2 [Infinite K] : SubmoduleLiftCondition K (DenLocalization K) := by
   intro p hp
   obtain ⟨⟨q, _, n, rfl⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers (den K)) p
   dsimp only at hp
@@ -69,17 +69,17 @@ theorem haveICharZero_2 [Infinite K] : SubmoduleLiftCondition K (GeneralPosition
   refine mul_left_cancel₀ denNeZero_2 (MvPolynomial.funext fun x => ?_)
   by_cases hx : x 0 * x 1 = 0
   · simp [den, hx]
-  have e := congrArg (valuationIdentity_4 x (isUnit_iff_ne_zero.mpr hx)) (IsLocalization.mk'_spec (GeneralPositionImpl K) q
+  have e := congrArg (valuationIdentity_4 x (isUnit_iff_ne_zero.mpr hx)) (IsLocalization.mk'_spec (DenLocalization K) q
     ⟨den K ^ n, (Submonoid.mem_powers_iff _ _).mpr ⟨n, rfl⟩⟩)
   rw [map_mul, hp, zero_mul, valuationIdentityEqMvPolynomial] at e
   have hq : MvPolynomial.eval x q = 0 := e.symm
   simp [hq]
 
-theorem ncardEqAlgebraMap (s t : Rˣ) (a b : R) : ∃ (φ : GeneralPositionImpl K →ₐ[K] R) (s' t' : (GeneralPositionImpl K)ˣ) (a' b' : GeneralPositionImpl K),
-    Units.map (φ : GeneralPositionImpl K →* R) s' = s ∧ Units.map (φ : GeneralPositionImpl K →* R) t' = t ∧ φ a' = a ∧ φ b' = b := by
-  have hu : IsUnit (algebraMap (MvPolynomial (Fin 4) K) (GeneralPositionImpl K) (.X 0) *
-      algebraMap (MvPolynomial (Fin 4) K) (GeneralPositionImpl K) (.X 1)) := by
-    simpa [den] using IsLocalization.Away.algebraMap_isUnit (S := GeneralPositionImpl K) (den K)
+theorem ncardEqAlgebraMap (s t : Rˣ) (a b : R) : ∃ (φ : DenLocalization K →ₐ[K] R) (s' t' : (DenLocalization K)ˣ) (a' b' : DenLocalization K),
+    Units.map (φ : DenLocalization K →* R) s' = s ∧ Units.map (φ : DenLocalization K →* R) t' = t ∧ φ a' = a ∧ φ b' = b := by
+  have hu : IsUnit (algebraMap (MvPolynomial (Fin 4) K) (DenLocalization K) (.X 0) *
+      algebraMap (MvPolynomial (Fin 4) K) (DenLocalization K) (.X 1)) := by
+    simpa [den] using IsLocalization.Away.algebraMap_isUnit (S := DenLocalization K) (den K)
   refine ⟨valuationIdentity_4 ![(s : R), t, a, b] (s * t).isUnit, (isUnit_of_mul_isUnit_left hu).unit,
     (isUnit_of_mul_isUnit_right hu).unit, algebraMap (MvPolynomial (Fin 4) K) _ (.X 2),
     algebraMap (MvPolynomial (Fin 4) K) _ (.X 3), ?_, ?_, ?_, ?_⟩

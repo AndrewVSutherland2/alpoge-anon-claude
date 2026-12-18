@@ -112,7 +112,7 @@ variable {Ω F K : Type} [Field Ω] [Field F] [Field K] [Algebra F K]
 theorem generalPositionGtAlgebraMap (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] (V : ValuationSubring K) {ι : Type} (s : Finset ι) (g : ι → F)
     (hg : (fun i : s => g i.1) ≠ 0) {u : F}
     (hu : (V.comap (algebraMap F K)).valuation u = s.sup fun i => (V.comap (algebraMap F K)).valuation (g i)) :
-    GeneralPositionImpl (idealInclusion (algebraMap F K ∘ fun i : s => g i.1)) V (algebraMap F K u) := by
+    IsLocalEquation (idealInclusion (algebraMap F K ∘ fun i : s => g i.1)) V (algebraMap F K u) := by
   have hNeInProof : (algebraMap F K ∘ fun i : s => g i.1) ≠ 0 := by
     intro h; apply hg; funext i; simpa using congrFun h i
   rw [(hG K V).2.2.2 _ _ _ hNeInProof]
@@ -121,7 +121,7 @@ theorem generalPositionGtAlgebraMap (hG : CharZeroIsHomogeneousCondition_2) [IsA
   exact (Finset.sup_attach s _).symm
 
 theorem generalPositionIffValuation (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] [Algebra Ω K] (V : ValuationSubring K) (t : Ω) (c : K) :
-    GeneralPositionImpl (ringHomBound K t) V c ↔ V.valuation c = max 1 (V.valuation (algebraMap Ω K t)) := by
+    IsLocalEquation (ringHomBound K t) V c ↔ V.valuation c = max 1 (V.valuation (algebraMap Ω K t)) := by
   rw [ringHomBound, (hG K V).2.2.2 _ _ _ (by intro h; simpa using congrFun h 0)]
   simp [Fin.univ_succ]
 
@@ -155,15 +155,15 @@ theorem letIToRingHom : FamIndepCondition := by
   have : IsAlgClosed K := hx.closed
   obtain ⟨b₀⟩ := k.algebraMapIff_4 hB
   have hAdm : IntegralIdentityLogCondition E n d := (hF b₀).adm
-  obtain ⟨⟨hAlgebraMapNeZero, -⟩, hH⟩ := contDiffAtInProof_18 L Ω F t hB hg ρ r E η ξ hE
+  obtain ⟨⟨argumentInProof_405, -⟩, hH⟩ := contDiffAtInProof_18 L Ω F t hB hg ρ r E η ξ hE
   obtain ⟨⟨hs0, -⟩, ⟨hg0, -⟩, -⟩ := hH n d hAdm
   have hcomap : ∀ (b : FieldPointAbsoluteValueStrictData L t) (V : ValuationSubring K), ValuationConditionConjCondition b.1 V → ValuationConditionConjCondition b.1 (V.comap (algebraMap F K)) :=
     fun b V hV a ha => by
       rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]; exact hV a ha
   have key : ∀ (b : FieldPointAbsoluteValueStrictData L t) (V : ValuationSubring K), ValuationConditionConjCondition b.1 V → ∃ u x σ : F, u ≠ 0 ∧ x ≠ 0 ∧ σ ≠ 0 ∧
-      GeneralPositionImpl (continuousGtFderiv K d) V (algebraMap F K u) ∧
-      GeneralPositionImpl (algebraMapInProof t K E) V (algebraMap F K σ / (algebraMap F K u * algebraMap F K x)) ∧
-      GeneralPositionImpl (-polynomialInProof_5 t K E d) V (algebraMap F K x) ∧ algebraMap F K x ∈ V ∧
+      IsLocalEquation (continuousGtFderiv K d) V (algebraMap F K u) ∧
+      IsLocalEquation (algebraMapInProof t K E) V (algebraMap F K σ / (algebraMap F K u * algebraMap F K x)) ∧
+      IsLocalEquation (-polynomialInProof_5 t K E d) V (algebraMap F K x) ∧ algebraMap F K x ∈ V ∧
       DepTauCardDepData {v | ν b v ≤ 1} (mvPolynomialSubring d) (((valuationLtIsAlgebraic d).image (toFunAlgebraMap_4 F K ρ) : Finset (submoduleAddSubmonoid K ρ)) : Set (submoduleAddSubmonoid K ρ)) V
         (algebraMap F K u) (algebraMap F K x) (algebraMap F K σ) ∧
       (V.comap (algebraMap F K)).valuation σ = mvPolynomialPolynomial_3 d (V.comap (algebraMap F K)) ∧
@@ -175,12 +175,12 @@ theorem letIToRingHom : FamIndepCondition := by
     obtain ⟨-, hgen, hpowImpl, -⟩ := hG K V
     have hlast := valuationEqSup hsh
     rw [valuationLtIsAlgebraic, Finset.sup_image] at hlast
-    have explicitBounds_11 : GeneralPositionImpl (continuousGtFderiv K d) V (algebraMap F K u) := generalPositionGtAlgebraMap hG V d (fun i => i.s) hs0 hsuImpl
-    have univIdentityMemSpan : GeneralPositionImpl (idealInclusion (algebraMap F K ∘ fun i : d => i.1.g.2)) V (algebraMap F K σ) :=
+    have explicitBounds_11 : IsLocalEquation (continuousGtFderiv K d) V (algebraMap F K u) := generalPositionGtAlgebraMap hG V d (fun i => i.s) hs0 hsuImpl
+    have univIdentityMemSpan : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun i : d => i.1.g.2)) V (algebraMap F K σ) :=
       generalPositionGtAlgebraMap hG V d (fun i => i.g.2) hg0 hlast
     obtain ⟨a, -, ha1Impl, -⟩ := supEqComap V (algebraMap F K) E.l fun q => q
-    have existsCastSubmatrix : GeneralPositionImpl (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) V (algebraMap F K a) :=
-      generalPositionGtAlgebraMap hG V E.l (fun q => q) hAlgebraMapNeZero ha1Impl.symm
+    have existsCastSubmatrix : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) V (algebraMap F K a) :=
+      generalPositionGtAlgebraMap hG V E.l (fun q => q) argumentInProof_405 ha1Impl.symm
     have httImpl : algebraMap Ω F t ∈ V.comap (algebraMap F K) ↔ algebraMap Ω K t ∈ V := by
       rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]
     let τ : F := if algebraMap Ω F t ∈ V.comap (algebraMap F K) then 1 else algebraMap Ω F t
@@ -201,7 +201,7 @@ theorem letIToRingHom : FamIndepCondition := by
       · rw [map_one, map_one, max_eq_left ((V.valuation_le_one_iff _).2 (httImpl.1 h))]
       · rw [← IsScalarTower.algebraMap_apply]
         exact (max_eq_right (le_of_lt (not_le.1 (mt (V.valuation_le_one_iff _).1 (mt httImpl.2 h))))).symm
-    have dualNumberModel : GeneralPositionImpl (ringHomBound K t) V (algebraMap F K τ) := (generalPositionIffValuation hG V t _).2 hτ
+    have dualNumberModel : IsLocalEquation (ringHomBound K t) V (algebraMap F K τ) := (generalPositionIffValuation hG V t _).2 hτ
     have htwImpl : mapDomainEqDegree t E (V.comap (algebraMap F K)) = (V.comap (algebraMap F K)).valuation τ ^ E.k := by
       rw [hτ']; rfl
     have heq' : (V.comap (algebraMap F K)).valuation (σ ^ 3 * τ ^ E.k) =
@@ -214,22 +214,22 @@ theorem letIToRingHom : FamIndepCondition := by
     have hfx : algebraMap F K x ≠ 0 := (map_ne_zero _).2 hx0
     have hfσ : algebraMap F K σ ≠ 0 := (map_ne_zero _).2 hσ
     have hfτ : algebraMap F K τ ≠ 0 := (map_ne_zero _).2 inlInProof_57
-    have g1 : GeneralPositionImpl (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1) - (E.k : ℚ) • ringHomBound K t) V
+    have g1 : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1) - (E.k : ℚ) • ringHomBound K t) V
         (algebraMap F K a / algebraMap F K τ ^ E.k) := ((hgen _ _ existsCastSubmatrix).2.2.2 _ _ ((hpowImpl _ _ E.k).1 dualNumberModel)).2
-    have g2 : GeneralPositionImpl (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1) - (E.k : ℚ) • ringHomBound K t) V
+    have g2 : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1) - (E.k : ℚ) • ringHomBound K t) V
         ((algebraMap F K σ / (algebraMap F K u * algebraMap F K x)) ^ 3) := by
       refine ((hgen _ _ g1).2.2.1 _).2 ?_
       rw [map_pow, map_div₀, map_div₀, map_mul, map_pow, div_pow,
         div_eq_div_iff (pow_ne_zero _ (mul_ne_zero ((map_ne_zero _).2 hfu) ((map_ne_zero _).2 hfx)))
           (pow_ne_zero _ ((map_ne_zero _).2 hfτ)), hFractionRingIdentity, mul_pow, mul_pow]
       ac_rfl
-    have continuousLinearMapInProof : GeneralPositionImpl (((3 : ℕ) : ℚ) • algebraMapInProof t K E) V ((algebraMap F K σ / (algebraMap F K u * algebraMap F K x)) ^ 3) := by
+    have continuousLinearMapInProof : IsLocalEquation (((3 : ℕ) : ℚ) • algebraMapInProof t K E) V ((algebraMap F K σ / (algebraMap F K u * algebraMap F K x)) ^ 3) := by
       rw [algebraMapInProof, smul_smul]
       norm_num
       exact g2
     have continuousLinearMapProj_3 := (hpowImpl _ _ 3).2 (by norm_num) continuousLinearMapInProof
     have subgroupInProof_2 := ((hgen _ _ explicitBounds_11).2.2.2 _ _ continuousLinearMapProj_3).1
-    have decayLog : GeneralPositionImpl (polynomialInProof_5 t K E d) V _ := ((hgen _ _ subgroupInProof_2).2.2.2 _ _ univIdentityMemSpan).2
+    have decayLog : IsLocalEquation (polynomialInProof_5 t K E d) V _ := ((hgen _ _ subgroupInProof_2).2.2.2 _ _ univIdentityMemSpan).2
     have liftExistsNatGe := (hgen _ _ decayLog).2.1
     have hθ : algebraMap F K u * (algebraMap F K σ / (algebraMap F K u * algebraMap F K x)) / algebraMap F K σ =
         (algebraMap F K x)⁻¹ := by
@@ -279,7 +279,7 @@ theorem letIToRingHom : FamIndepCondition := by
     obtain ⟨-, hgen, hpowImpl, -⟩ := hG K V
     have impLieMem := (hgen _ _ equivFinInProof).2.1
     rw [neg_neg] at impLieMem
-    have subDep_3 : GeneralPositionImpl (((3 : ℕ) : ℚ) • polynomialInProof_5 t K E d) V (1 ^ 3) := by
+    have subDep_3 : IsLocalEquation (((3 : ℕ) : ℚ) • polynomialInProof_5 t K E d) V (1 ^ 3) := by
       refine ((hgen _ _ ((hpowImpl _ _ 3).1 impLieMem)).2.2.1 _).2 ?_
       rw [one_pow, map_one, map_pow, map_inv₀, inv_pow, hExpEqExpLeExp_4, map_one, inv_one]
     exact (hpowImpl _ _ 3).2 (by norm_num) subDep_3
@@ -291,8 +291,8 @@ theorem letIToRingHom : FamIndepCondition := by
     have hvImpl := ((hgen _ _ explicitBounds_11).2.2.1 u').1 hu'
     obtain ⟨g0Impl, hg0, rfl⟩ := Finset.mem_image.1 hg
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hg0
-    have differentiableOnEqExp := (hF b).log _ (hcomap b V hb) i hi
-    have hm := algebraMapMemSubmodule V (addMonoidHomProdMap_2 F K) algebraMapIdentity_457 differentiableOnEqExp
+    have argumentInProof_397 := (hF b).log _ (hcomap b V hb) i hi
+    have hm := algebraMapMemSubmodule V (addMonoidHomProdMap_2 F K) algebraMapIdentity_457 argumentInProof_397
     rw [aevalIdentity_31]
     refine Submodule.span_le.2 ?_ hm
     rintro _ ⟨ω, ⟨i', hi', i'', hi'', rfl⟩, rfl⟩

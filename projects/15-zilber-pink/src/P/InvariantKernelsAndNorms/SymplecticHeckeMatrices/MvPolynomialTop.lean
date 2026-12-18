@@ -33,7 +33,7 @@ theorem matrixLePow_34 (fractionRingAlgebraMap : PureShimuraBounds.SizeBounds.Su
     have := inv_pos.2 ha
     have := inv_pos.2 (pow_pos m0 2)
     exact ⟨by linarith, k _ hc (by linarith), k _ ha (by linarith), k _ (pow_pos m0 2) (by linarith)⟩
-  refine ⟨2 * R ^ 3, Nat.cast_pos (α := ℝ).1 (by push_cast; positivity), fun σ hσ 𝒜 ν hNeInProof_2 h hs => ?_⟩
+  refine ⟨2 * R ^ 3, Nat.cast_pos (α := ℝ).1 (by push_cast; positivity), fun σ hσ 𝒜 ν argumentInProof_195 h hs => ?_⟩
   obtain ⟨δ, r⟩ := fractionRingAlgebraMap σ hσ
   have e := SiegelModularVarieties.MumfordTateBounds.T.toRIdentity zmultiplesInProof δ hσ
   obtain ⟨χ, x1, x2Impl⟩ : ∃ χ : idealMvPowerSeries_2 g → ℝ, (∀ i, χ (.inl i) = ((SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)⁻¹ ∧ χ (.inr i) = (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im) ∧
@@ -52,7 +52,7 @@ theorem matrixLePow_34 (fractionRingAlgebraMap : PureShimuraBounds.SizeBounds.Su
     have z := fun p => mul_nonneg (w.2.1 p).le (sq_nonneg (A' p.1 p.2))
     exact (Finset.single_le_sum (fun p _ => z p) (Finset.mem_univ (i, j))).trans ((le_mul_of_one_le_left
       (Finset.sum_nonneg fun p _ => z p) MatrixMvPolynomialCondition_3).trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left this R.cast_nonneg))
-  have hMulEqOneLeMulOfOneLeOfOneLe_11 : 1 ≤ R * ν := one_le_mul_of_one_le_of_one_le R1Impl hNeInProof_2
+  have hMulEqOneLeMulOfOneLeOfOneLe_11 : 1 ≤ R * ν := one_le_mul_of_one_le_of_one_le R1Impl argumentInProof_195
   have y1Impl : ∀ i, (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im ≤ R * ν := fun i => not_lt.1 fun lt => by
     refine (r.1.2.inv.diag_pos (i := i)).ne' ((congrFun (congrFun e (.inr i)) (.inl i)).trans (LinearMap.mem_ker (f := entryLinearMap ℝ ℝ
       (Sum.inr i) (Sum.inl i) ∘ₗ LinearMap.mulRight ℝ (matrixInProof_33 δ⁻¹.1) ∘ₗ LinearMap.mulLeft ℝ (matrixInProof_33 δ.1)).1 (Submodule.span_le.2 ?_ hs)))
@@ -66,7 +66,7 @@ theorem matrixLePow_34 (fractionRingAlgebraMap : PureShimuraBounds.SizeBounds.Su
       exact_mod_cast (one_le_sq_iff_one_le_abs _).2 (Int.one_le_abs (by exact_mod_cast z))
     nlinarith [mul_le_mul_of_nonneg_left z1Impl (mul_self_nonneg (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)]
   have y2 : ∀ i, ((SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)⁻¹ ≤ R * ν := fun i => (inv_anti₀ hc (r.2.1 i)).trans
-    (((inv_le_iff_one_le_mul₀ hc).2 R2Impl).trans (le_mul_of_one_le_right R.cast_nonneg hNeInProof_2))
+    (((inv_le_iff_one_le_mul₀ hc).2 R2Impl).trans (le_mul_of_one_le_right R.cast_nonneg argumentInProof_195))
   have hRLeY : ∀ i, χ i ≤ R * ν ∧ (χ i)⁻¹ ≤ R * ν := by
     rintro (i | i)
     exacts [by rw [(x1 i).1, inv_inv]; exact ⟨y2 i, y1Impl i⟩, by rw [(x1 i).2]; exact ⟨y1Impl i, y2 i⟩]
@@ -101,14 +101,14 @@ theorem mvPolynomialTop_3 (fractionRingAlgebraMap : PureShimuraBounds.SizeBounds
   refine ⟨C + 8 * e * 2, fun D l r τ B n1 s1 k1Impl h => ?_⟩
   obtain ⟨m, V, R, z, m1⟩ := cardIdentityEqZero h
   refine ⟨m, V, R, z, fun Z => ?_⟩
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have SubalgebraAddBoundMatrixIdentityData : (0 : ℝ) ≤ Z := Z.cast_nonneg
   have q0 : (0 : ℝ) < q := by exact_mod_cast h.inv.2.2.2.2
   obtain ⟨x, hx⟩ : ∃ x : ℝ, x = B + Z + 2 := ⟨_, rfl⟩
   have t : 2 ≤ x := by linarith
   have x1 : ∀ k, 0 < k → x ≤ x ^ k := fun k mvPolynomialInProof => le_self_pow₀ (by linarith) mvPolynomialInProof.ne'
   have prodEqMul : (m : ℝ) ≤ x ^ e := (Nat.cast_le.2 m1).trans (by
-    rw [Nat.cast_pow]; exact (pow_le_pow_left₀ constantZeroImpl (by linarith) _).trans (idealBound t (by omega)))
+    rw [Nat.cast_pow]; exact (pow_le_pow_left₀ argumentInProof_141 (by linarith) _).trans (idealBound t (by omega)))
   have q1Impl : (B : ℝ) + q ≤ x ^ e := (add_le_add (le_trans (by linarith) (x1 _ (Nat.succ_pos ⌈q⌉₊))) (le_trans
     (by exact_mod_cast Nat.le_ceil q) ((powBoundInProof_239 t _).trans (idealBound t (Nat.le_succ _))))).trans ((subInProof_7 t _).trans (idealBound t e3Impl))
   have l1 : x ^ e ≤ x ^ (C + 8 * e * 2) := idealBound t (by omega)

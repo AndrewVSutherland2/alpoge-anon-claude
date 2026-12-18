@@ -72,7 +72,7 @@ theorem stepEqFramePre_3 (fin : (range x.step).Finite) (hx : CoeffCondition x β
 
 theorem framePreMemS {S : Sublattice L} (hx : CoeffCondition x β) (hxS : ∀ a, x.step a ∈ S) (hyS : ∀ a, y.step a ∈ S)
     (D : Finset (Fin (n + 1) × Fin (m + 1))) : framePre x y β γ D ∈ S := by
-  obtain ⟨a, ha⟩ := hx.numberFieldEqOne
+  obtain ⟨a, ha⟩ := hx.exists_step_eq_bot
   exact Finset.sup_induction (ha ▸ hxS a) (fun _ h₁ _ h₂ => S.supClosed h₁ h₂)
     fun i _ => S.infClosed (hxS _) (hyS _)
 end TendstoFinsetSumCondition

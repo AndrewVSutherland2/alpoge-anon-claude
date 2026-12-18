@@ -9,13 +9,13 @@ namespace Corollaries.Curves
 namespace DetEqSumMulAdjugateRowUpdateRowTheory
 open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.EffectiveForm AbcStatement
 
-private lemma powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : (x + 2) ^ 2 ≤ G x :=
+private lemma powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : (x + 2) ^ 2 ≤ G x :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 x)
 
-private lemma idLeG_2 {G : ℕ → ℕ} (hG : ValuationCondition G) : id ≤ G := fun x =>
+private lemma idLeG_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : id ≤ G := fun x =>
   (show x ≤ (x + 2) ^ 2 by nlinarith).trans (powBoundInProof_49 hG x)
 
-private lemma bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) :
+private lemma bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) :
     ∀ k b : ℕ, 1 ≤ k → (b + 2) ^ (2 ^ k) ≤ G^[k] b := by
   intro k b hk
   induction k, hk using Nat.le_induction with

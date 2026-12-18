@@ -258,15 +258,15 @@ omit [Fact p.Prime] in
 private theorem logValueInProof {R A : Type} [CommRing R] [CommRing A] (f : R →+* A) {s m : ℕ}
     (u : WittVector p A) (u' : Fin s → WittVector p A) (t : Fin s → A) (a : A)
     (ha : u.coeff 0 * a = 1) (v : explicitBounds_96 s m) :
-    logValueImpl p (m := m) u u' t (Sum.inl (none, 0)) ^ explicitBounds_98 p v *
+    wittCoeffValues p (m := m) u u' t (Sum.inl (none, 0)) ^ explicitBounds_98 p v *
         coeffInProof_43 p u u' a (fun i => t i * a) v =
-      eval₂ f (logValueImpl p u u' t) (mvPolynomialInProof_1002 p R v) := by
+      eval₂ f (wittCoeffValues p u u' t) (mvPolynomialInProof_1002 p R v) := by
   have h (k : ℕ) : (u.coeff 0 * a) ^ k = 1 := by rw [ha, one_pow]
   obtain ⟨_ | i, j⟩ := v
-  · simp only [mvPolynomialInProof_1002, coeffInProof_43, explicitBounds_98, eval₂_X, logValueImpl, Sum.elim_inl,
+  · simp only [mvPolynomialInProof_1002, coeffInProof_43, explicitBounds_98, eval₂_X, wittCoeffValues, Sum.elim_inl,
       Option.elim_none, Fin.val_zero, Fin.val_succ]
     linear_combination u.coeff ((j : ℕ) + 1) * h (p ^ ((j : ℕ) + 1))
-  · simp only [mvPolynomialInProof_1002, coeffInProof_43, explicitBounds_98, eval₂_mul, eval₂_pow, eval₂_X, logValueImpl,
+  · simp only [mvPolynomialInProof_1002, coeffInProof_43, explicitBounds_98, eval₂_mul, eval₂_pow, eval₂_X, wittCoeffValues,
       Sum.elim_inl, Sum.elim_inr, Option.elim_none, Option.elim_some, Fin.val_zero, Fin.val_succ]
     linear_combination t i ^ p ^ ((j : ℕ) + 1) * (u' i).coeff ((j : ℕ) + 1) * h (p ^ ((j : ℕ) + 1))
 
@@ -283,7 +283,7 @@ theorem primeCharP_4 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP 
   obtain ⟨a, ha⟩ := hu.exists_right_inv
   have key := familyInProof_3 R A (explicitBounds_96 s m) (jacInProof_2 s m) f.toRingHom (explicitBounds_98 p) W
     (aeval (mvPolynomialInProof_803 p R e) q) (coeffInProof_43 p u u' a fun i => t i * a) (mvPolynomialInProof_1002 p R)
-    (logValueImpl p u u' t) (Sum.inl (none, 0))
+    (wittCoeffValues p u u' t) (Sum.inl (none, 0))
     (fun b hb => (finsuppBound_24 p b).trans (polynomialConditionAeval p K e q hW b hb))
     (logValueInProof p f.toRingHom u u' t a ha)
   refine Eq.trans ?_ key

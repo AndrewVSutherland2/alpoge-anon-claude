@@ -5,18 +5,18 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory
 open Matrix Complex SubdomainZilberPink SubdomainZilberPink.ColIdentityBallData SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
-theorem adjoinEqTop_12 (l1 : coefficientNormImpl) : AnalyticOnCondition := by
+theorem adjoinEqTop_12 (l1 : ComplexStructureFacts) : AnalyticOnCondition := by
   intro differentiableAtGtFderiv main bas pt gEqInl vEqZero nu idealIdentityArithmeticAction uniformBounds_7 mulIdentity_75 n L J₀ Γ h ⟨g, m, ⟨c⟩⟩ ar
   obtain ⟨hBas, starIdentitySubEqAddNeg, hd, -⟩ := bas g n m L J₀ c h
   replace pt := pt g n m L J₀ c h
   obtain ⟨B, T, d, b1Impl, t1, d1, b2Impl⟩ := vEqZero g n m L J₀ c h
   replace b2Impl : ∀ τ x, c.subringMvPolynomial_3 τ x → IsFrame L J₀ x (B τ) ∧
-      (of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B τ) = (of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B c.τ₀) ∧ ∀ F, IsFrame L J₀ x F → of (T F) = τ ∧
+      (of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B τ) = (of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B c.τ₀) ∧ ∀ F, IsFrame L J₀ x F → of (T F) = τ ∧
         ∃ u : Matrix (Fin (complexDimension L J₀)) (Fin (complexDimension L J₀)) ℂ, u.det ≠ 0 ∧ of F = of (B τ) * u ∧ d F = u.det := b2Impl
   obtain ⟨s1, s2, s3Impl⟩ := mulIdentity_75 g n m L J₀ c h
   choose! φ hφ using gEqInl g n m L J₀ c h
@@ -51,7 +51,7 @@ theorem adjoinEqTop_12 (l1 : coefficientNormImpl) : AnalyticOnCondition := by
       differentiableOn_pi.1 (differentiableOn_pi.1 (t1.differentiableOn.comp i1Impl i2Impl) p) q⟩
   have hAnalyticAtIdentity_7 : ∀ (γ : Γ), ∀ x ∈ hermitianDomain L J₀, PureShimura.arithmeticAction γ.1 x ∈ hermitianDomain L J₀ ∧ φ (PureShimura.arithmeticAction γ.1 x) = a γ (φ x) := fun γ x hx =>
     ⟨(auImpl γ).2.subset ⟨x, hx, rfl⟩, submoduleEqM (hφ _ ((auImpl γ).2.subset ⟨x, hx, rfl⟩)) (ha γ _ x (hφ x hx))⟩
-  have D : CardSubMembershipCondition c.prodMemF a j fun τ => ‖((of (B τ))ᴴ * isKillingDistinct L ℂ * of (B τ)).det‖ := by
+  have D : CardSubMembershipCondition c.prodMemF a j fun τ => ‖((of (B τ))ᴴ * killingMatrix L ℂ * of (B τ)).det‖ := by
     refine ⟨hBas.2.1, ⟨_, starIdentitySubEqAddNeg.1⟩, fun τ hτ => ?_, differentiableAtGtTop, fun γ => ?_, fun γ τ hτ => ?_,
       nu g n m L J₀ c h B fun τ x o => ⟨(b2Impl τ x o).1, (b2Impl τ x o).2.1⟩, (idealIdentityArithmeticAction g n m L J₀ c h Γ a ar.1 ha).2,
       (idealIdentityArithmeticAction g n m L J₀ c h Γ a ar.1 ha).1⟩
@@ -87,10 +87,10 @@ theorem adjoinEqTop_12 (l1 : coefficientNormImpl) : AnalyticOnCondition := by
         fun v f' w => by
           obtain ⟨f, k, y, rfl⟩ := u w
           exact (cardIdentity_2 y x hx).2 (v f ⟨⟨k, y⟩, w⟩)⟩)⟩⟩
-  have sp : ∀ (𝔨 : Lie g) U, 𝔨 ≤ c.prodMemF → (∀ τ x, c.subringMvPolynomial_3 τ x → (τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.existsSurjectiveMapRingHom L J₀ U)) →
-      ((existsSurjectiveMapRingHom 𝔨).Nonempty ↔ (PureShimura.existsSurjectiveMapRingHom L J₀ U).Nonempty) ∧ {x | ∃ γ ∈ Γ, ∃ y ∈ PureShimura.existsSurjectiveMapRingHom L J₀ U, x = PureShimura.arithmeticAction γ y} =
+  have sp : ∀ (𝔨 : Lie g) U, 𝔨 ≤ c.prodMemF → (∀ τ x, c.subringMvPolynomial_3 τ x → (τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.domain L J₀ U)) →
+      ((existsSurjectiveMapRingHom 𝔨).Nonempty ↔ (PureShimura.domain L J₀ U).Nonempty) ∧ {x | ∃ γ ∈ Γ, ∃ y ∈ PureShimura.domain L J₀ U, x = PureShimura.arithmeticAction γ y} =
         hermitianDomain L J₀ ∩ φ ⁻¹' inrBound a ⊤ (existsSurjectiveMapRingHom 𝔨) := fun 𝔨 U le e => by
-    have up : ∀ τ ∈ existsSurjectiveMapRingHom 𝔨, ∃ y ∈ PureShimura.existsSurjectiveMapRingHom L J₀ U, c.subringMvPolynomial_3 τ y := fun τ ⟨u, Y, v, w⟩ =>
+    have up : ∀ τ ∈ existsSurjectiveMapRingHom 𝔨, ∃ y ∈ PureShimura.domain L J₀ U, c.subringMvPolynomial_3 τ y := fun τ ⟨u, Y, v, w⟩ =>
       (pt τ ⟨u, Y, Submodule.span_mono (Set.image_mono le) v, w⟩).imp fun y o => ⟨(e τ y o.2).1 ⟨u, Y, v, w⟩, o.2⟩
     refine ⟨⟨fun ⟨τ, u⟩ => (up τ u).imp fun _ o => o.1, fun ⟨x, u⟩ => ⟨_, (e _ x (hφ x u.1)).2 u⟩⟩, Set.ext fun x => ⟨?_, ?_⟩⟩
     · rintro ⟨γ, u, y, v, rfl⟩
@@ -98,8 +98,8 @@ theorem adjoinEqTop_12 (l1 : coefficientNormImpl) : AnalyticOnCondition := by
     · rintro ⟨hx, γ, -, τ, u, v⟩
       obtain ⟨y, y1Impl, y2⟩ := up τ u
       exact ⟨γ.1, γ.2, y, y1Impl, hXEqInjectiveMatrix (hφ x hx) (v.symm ▸ ha γ τ y y2)⟩
-  have z := SubdomainZilberPink.artinLSeries.subringCoefficientNormMap _ _ (hermitianDomain L J₀) (existsSurjectiveMapRingHom c.prodMemF) φ 𝓕
-    (analyticOnInProof c.prodMemF a j (fun τ => ‖((of (B τ))ᴴ * isKillingDistinct L ℂ * of (B τ)).det‖) ⊤) (PureShimura.Special L J₀ Γ) (ArithmeticActionCondition c.prodMemF a ⊤)
+  have z := SubdomainZilberPink.CliffordEmbedding.subringCoefficientNormMap _ _ (hermitianDomain L J₀) (existsSurjectiveMapRingHom c.prodMemF) φ 𝓕
+    (analyticOnInProof c.prodMemF a j (fun τ => ‖((of (B τ))ᴴ * killingMatrix L ℂ * of (B τ)).det‖) ⊤) (PureShimura.Special L J₀ Γ) (ArithmeticActionCondition c.prodMemF a ⊤)
     (fun p q => ∃ γ ∈ Γ, q = PureShimura.arithmeticAction γ p) (fun p q => ∃ γ, q = a γ p) _
     (Set.Subset.antisymm (fun _ ⟨x, u, e⟩ => e ▸ (hφ x u).1) fun τ u => (pt τ u).imp fun x o => ⟨o.1, submoduleEqM (hφ x o.1) o.2⟩)
     (by
@@ -151,7 +151,7 @@ theorem adjoinEqTop_12 (l1 : coefficientNormImpl) : AnalyticOnCondition := by
   rw [ce]
   refine ⟨⟨fun x hx => ?_, z.1.2.2⟩, z.2⟩
   have := z.1.1 x hx
-  rwa [show isGaloisLeFinrank (fun p q => ∃ γ ∈ Γ, q = PureShimura.arithmeticAction γ p) {x} = {q | ∃ γ ∈ Γ, q = PureShimura.arithmeticAction γ x} from
+  rwa [show hull (fun p q => ∃ γ ∈ Γ, q = PureShimura.arithmeticAction γ p) {x} = {q | ∃ γ ∈ Γ, q = PureShimura.arithmeticAction γ x} from
     Set.ext fun _ => exists_eq_left] at this
 
 end SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory

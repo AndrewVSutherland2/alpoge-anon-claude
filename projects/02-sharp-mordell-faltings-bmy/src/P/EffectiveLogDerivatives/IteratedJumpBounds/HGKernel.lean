@@ -8,7 +8,7 @@ open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Topological
 namespace JumpConditionCondition_5
 
 private theorem localInProof_9 {A : ℕ → ℕ} (hA : ValuationConditionLocalCondition A) {n : ℕ} (hn : 0 < n) : LocalImpl A^[n] :=
-  hA.2.2.1 _ fun _ => hA.1.powLeSize (i := 1) hn le_rfl
+  hA.2.2.1 _ fun _ => hA.1.iterate_mono (i := 1) hn le_rfl
 
 end JumpConditionCondition_5
 

@@ -84,7 +84,7 @@ theorem adjoinEqTop_3 : IsWeightedHomogeneousCondition_2 := by
     rw [hC X, Matrix.inv_eq_right_inv F.mul]; rfl
   have submoduleMatrix_8 : numberFieldHeight α' 𝔩 (mk false 𝔫 B₁ L) := fun X => by
     rw [hcomapImpl, Matrix.inv_eq_right_inv F'.mul, ← starRingEndIdentity_2, zIdentity_13 F.mul]
-  have hm : T ∈ detEqUniv g r := (M.inlEqMvPolynomial T hT).1.1
+  have hm : T ∈ upperLeftSiegelDomain g r := (M.inlEqMvPolynomial T hT).1.1
   obtain ⟨d1, -, -, k⟩ := modelInProof g r T hm
   obtain ⟨k1Impl, k2Impl, -⟩ := k α' F'.natDegreeEqEval
   obtain ⟨x, hx, e⟩ := subringCondition_11 g r 𝔫 B₁ L (castToBlocks α' T) (H.comap (cjImpl (OptimalSubvarieties.toC α) (OptimalSubvarieties.toC α'))) triImpl
@@ -118,7 +118,7 @@ theorem adjoinEqTop_3 : IsWeightedHomogeneousCondition_2 := by
     map_zero] at h1
   rwa [← sub_eq_zero, ← evalIdentity_16, iffMinpolyRootSet d1]
 
-theorem isSymmEqMatrix_2 (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem isSymmEqMatrix_2 (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     ∃ v S, S.IsSymm ∧ grImpl T = analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) v S := by
   refine ⟨_, _, IsSymm.sub (IsSymm.smul ?_ _) (((isSymmInProof_2 m1 _ _).map _).smul _), (modelInProof g r T hT).2.2.1⟩
   refine (hT.1.submatrix _).add (IsSymm.smul ?_ _)
@@ -131,7 +131,7 @@ theorem triShape : LieMvPolynomialCondition_6 := by
   generalize mulMembership 1 v₀ s₀ = α at *
   have hcomapImpl : ∀ X, X ∈ mk false 𝔫 B₁ L ↔ cjImpl α α' X ∈ 𝔩 := fun X => by
     rw [hC X, Matrix.inv_eq_right_inv F.mul]; rfl
-  have hm : ∀ T ∈ B, T ∈ detEqUniv g r := fun T hT => (M.inlEqMvPolynomial T hT).1.1
+  have hm : ∀ T ∈ B, T ∈ upperLeftSiegelDomain g r := fun T hT => (M.inlEqMvPolynomial T hT).1.1
   have hG : ∀ T ∈ B, ∃ v S, cjImpl (OptimalSubvarieties.toC α) (OptimalSubvarieties.toC α') (analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) v S) = grImpl T := fun T hT => by
     obtain ⟨v, S, h1, h2⟩ := isSymmEqMatrix_2 m1 modelInProof (hm T hT)
     obtain ⟨v', S', -, h3⟩ := F'.conj I _ v S (matrixInProof_492 (τ := rankLeMinpoly T) (hm T hT).2.1) h1

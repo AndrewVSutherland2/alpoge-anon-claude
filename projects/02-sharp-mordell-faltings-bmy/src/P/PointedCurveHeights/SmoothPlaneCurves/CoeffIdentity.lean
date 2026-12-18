@@ -8,7 +8,7 @@ open scoped LaurentSeries
 open HahnSeries (single)
 
 namespace Arithmetic.MilnorWood.PlaneCurves.CrossApplyChooseOneRightTheory_2
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {R : Type} [CommRing R]
 
@@ -74,8 +74,8 @@ private lemma aevalEqTag {R' : Type} [CommRing R'] (φ : R →+* R') {σ : Type}
   rw [aeval_def, aeval_def, eval₂_map, eval₂_comp_left]
   congr 1
   ext r n
-  rw [RingHom.comp_apply, RingHom.comp_apply, tagEqCoeff_2, GenusImpl.algebraMapEqHahnSeries,
-    GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_single, HahnSeries.coeff_single]
+  rw [RingHom.comp_apply, RingHom.comp_apply, tagEqCoeff_2, PointedCurveNormalForms.algebraMapEqHahnSeries,
+    PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_single, HahnSeries.coeff_single]
   split_ifs <;> simp
 
 theorem tagTagIdentityGt {G : SubfieldWittVectorCondition R} {x : Fin 3 → R} {X : Fin 3 → R⸨X⸩} {ρ : R⸨X⸩} (h : AevalCoeffCondition G x X ρ)

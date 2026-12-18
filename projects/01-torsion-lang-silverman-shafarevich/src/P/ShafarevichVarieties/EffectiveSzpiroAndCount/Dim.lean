@@ -51,7 +51,7 @@ theorem monotoneInProof_50 : CramerGeneratesSolutionsGlobalData → SizedSizedTr
   rintro _ ⟨β, rfl⟩
   refine ⟨continuousLinearMapInProof.nice.1.1 β, fun α => ?_⟩
   have r1 : 1 ≤ Module.finrank ℚ K := Module.finrank_pos
-  obtain ⟨H, H1, nb, H2⟩ := szpiro_3.ackBound elimIdentity_3.searchInProof_2 (cm (τ σ)) r1 D1 t0 one_pos P0 ht (Nat.cast_one.trans_le (D1.trans (elimIdentity_3.searchInProof_2 _ 0 _ 0 0 _ 0 r1 D1).1))
+  obtain ⟨H, H1, nb, H2⟩ := HeightParameterBound.ackBound elimIdentity_3.searchInProof_2 (cm (τ σ)) r1 D1 t0 one_pos P0 ht (Nat.cast_one.trans_le (D1.trans (elimIdentity_3.searchInProof_2 _ 0 _ 0 0 _ 0 r1 D1).1))
   rw [mul_one] at nb
   have := ((o.smoothHypersurfaces_3 K _).2.1 _ H1 ⟨(hg (e β α)).1, fun ι => ((hg (e β α)).2 ι).trans nb⟩).trans H2
   rwa [← he] at this

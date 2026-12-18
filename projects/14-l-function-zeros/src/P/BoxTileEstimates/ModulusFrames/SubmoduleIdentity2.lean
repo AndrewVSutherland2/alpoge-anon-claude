@@ -253,7 +253,7 @@ theorem submoduleIdentity_118 (hH : NeZeroMeasurableConditionCondition) : ∃ c 
     calc τ₀ = (e0 / T2Impl) ^ 4 := rfl
       _ ≤ e0 / T2Impl := pow_le_of_le_one hu0 (by linarith) (by norm_num)
       _ ≤ 1 / 2 := hu
-  have differentiableOnEqExp : ∀ α, Real.log (((Q j : ℕ) : ℝ) * q α) ≤ T2Impl := by
+  have argumentInProof_397 : ∀ α, Real.log (((Q j : ℕ) : ℝ) * q α) ≤ T2Impl := by
     intro α
     have hP0 : (0 : ℝ) < ((Q j : ℕ) : ℝ) := by exact_mod_cast (Q j).2.pos
     have hq0Impl : (0 : ℝ) < (q α : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (q α))
@@ -272,7 +272,7 @@ theorem submoduleIdentity_118 (hH : NeZeroMeasurableConditionCondition) : ∃ c 
       rw [hNBound_4 _ hDivLtDivOfLtOfDvd, univFilter_6]
       exact Finset.dvd_prod_of_mem _ (Finset.mem_filter.2 ⟨Finset.mem_univ _, hkA⟩)
     refine distLeMul_101 (V := fun ω => ((((X k ω).val : ZMod (Q j : ℕ)), X k ω),
-      ((((X₁ k ω).val + (E k ω).val : ℕ) : ZMod (Q j : ℕ)), X₁ k ω))) W ?_ ?_ hByIdentity_805 (differentiableOnEqExp k.1)
+      ((((X₁ k ω).val + (E k ω).val : ℕ) : ZMod (Q j : ℕ)), X₁ k ω))) W ?_ ?_ hByIdentity_805 (argumentInProof_397 k.1)
     · exact locGt_4 (locGt_19 evalInProof_31.1 hU.1) (fun p => ((((p.1 k).val : ZMod (Q j : ℕ)), p.1 k),
         ((((p.2 k).1.val + (p.2 k).2.1.val : ℕ) : ZMod (Q j : ℕ)), (p.2 k).1)))
     · refine le_trans (unfoldMeasureRealMonoLe_2 (B := fun ω => X₁ k ω ∈

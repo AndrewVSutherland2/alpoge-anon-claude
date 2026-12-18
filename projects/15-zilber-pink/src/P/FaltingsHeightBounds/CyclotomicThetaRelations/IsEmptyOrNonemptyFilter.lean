@@ -168,8 +168,8 @@ private theorem isOpenEqX [Fintype ι] {P : Ideal (MvPolynomial ι ℂ)}
     exact (((contDiffInProof_2 (𝒢.polynomialMvPolynomial_4 i)).contDiffAt).comp s pairInProof_27).div
       (evalGt_55 _).contDiffAt hs.2
   · intro s hs
-    obtain ⟨-, hConstantCoeffEqZero⟩ := hRs s hs
-    obtain ⟨x, hAddLeX, hxc, hxl⟩ := oneLeExpExp s (y s) hs.2 hConstantCoeffEqZero
+    obtain ⟨-, argumentInProof_407⟩ := hRs s hs
+    obtain ⟨x, hAddLeX, hxc, hxl⟩ := oneLeExpExp s (y s) hs.2 argumentInProof_407
     have := hEvalIdentity_79 x hAddLeX s hxc hxl hs.2
     rw [this]
     exact ⟨hAddLeX, hxc⟩

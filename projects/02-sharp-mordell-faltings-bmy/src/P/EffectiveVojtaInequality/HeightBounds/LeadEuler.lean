@@ -241,10 +241,10 @@ theorem logHeightLeSum {F : Type} [Field F] [NumberField F] (euler : SystemOrder
     · push Not at hs
       exact absurd (euler S F x v hyp l hs) hxl
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
 
-theorem addLeMul_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + b ≤ G b ∧ b * b ≤ G b := by
+theorem addLeMul_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + b ≤ G b ∧ b * b ≤ G b := by
   have h : (b + 2) ^ 2 ≤ G b := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
   constructor <;> nlinarith
 

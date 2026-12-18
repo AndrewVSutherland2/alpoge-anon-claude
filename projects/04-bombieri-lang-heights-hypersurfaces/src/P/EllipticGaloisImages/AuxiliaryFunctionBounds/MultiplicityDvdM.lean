@@ -26,8 +26,8 @@ theorem multiplicityDvdM {q : Ideal (𝓞 K)} [q.IsMaximal] {l : ℕ} (hl : l.Pr
   obtain ⟨u, hmuImpl, hu⟩ := hSupportEqBy_15.exists_eq_pow_mul_and_not_dvd
   generalize multiplicity (l : ℤ) m = c at hmuImpl
   subst hmuImpl
-  have hAlgebraMapNeZero : (l : 𝓞 K) ≠ 0 := Nat.cast_ne_zero.mpr hl.ne_zero
-  have hQNeIdeal : q ≠ ⊥ := fun h ↦ hAlgebraMapNeZero (by simpa [h] using hlq)
+  have argumentInProof_405 : (l : 𝓞 K) ≠ 0 := Nat.cast_ne_zero.mpr hl.ne_zero
+  have hQNeIdeal : q ≠ ⊥ := fun h ↦ argumentInProof_405 (by simpa [h] using hlq)
   have hqp : Prime q := Ideal.prime_of_isPrime hQNeIdeal inferInstance
   have hcop : IsCoprime (l : ℤ) u :=
     (Int.prime_iff_natAbs_prime.mpr (by simpa using hl)).coprime_iff_not_dvd.mpr hu

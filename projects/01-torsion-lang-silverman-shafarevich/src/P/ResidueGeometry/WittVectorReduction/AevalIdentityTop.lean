@@ -9,7 +9,7 @@ namespace PrimeSubfieldCondition_17
 
 variable {p : ℕ} [Fact p.Prime] {m : ℕ} {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} {X : SubfieldActSubgroupZModModulesData m Ω κ}
 
-theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : ConstantHAbcStatementCondition (Finsupp.single 0 1) N := by
+theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : IsHomogeneous (Finsupp.single 0 1) N := by
   rcases h with ⟨-, le⟩ | ⟨-, mem⟩
   · simpa using SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (N' := ⊥) le bot_le 1
   · have line : aevalIdentity_2 (basisVec 0) ≤ N := (Submodule.span_singleton_le_iff_mem _ _).2 mem
@@ -19,13 +19,13 @@ theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityConditio
     rw [split]
     exact SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 inf_le_left le_rfl 1
 
-theorem comapBoundSubmoduleSystem {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).DifferentiableOnIccCondition x := by
+theorem pairingsCancelOnSteps_of_over {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).PairingsCancelOnSteps x := by
   have comapBound := hx Ω (SubmoduleSystem.Hom.idImpl Ω.toSubmoduleSystem) (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) (X.nlImpl 0) fun N hN =>
     X.powBoundInProof_24 hN.inlInr_11 (finsuppSingle_24 hN)
-  have statement_eq_proof_type : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
-  rwa [statement_eq_proof_type] at comapBound
+  have argumentInProof_159 : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
+  rwa [argumentInProof_159] at comapBound
 
-theorem evalDistinctBotLe_2 (k : ℕ) : (X.nlImpl 0).DifferentiableOnIccCondition (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) := by
+theorem evalDistinctBotLe_2 (k : ℕ) : (X.nlImpl 0).PairingsCancelOnSteps (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) := by
   have evalDistinct_2 := SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (p := p) (m := m) (N := ⊥) bot_le (SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentityBound_2 (basisVec 0) k) 1
   rw [bot_sup_eq] at evalDistinct_2
   exact X.powBoundInProof_24 (.inl (submoduleFgSpanSingleton _ _)) evalDistinct_2
@@ -35,9 +35,9 @@ end PrimeSubfieldCondition_17
 open PrimeSubfieldCondition_17 in
 theorem aevalIdentityTop : PrimeSubfieldCondition_17 := by
   intro p _ m Ω κ X x y k c hk hx hy h
-  have hz : L2Filtration.IsOpposite (X.ζ (aevalIdentity_2 (basisVec 0))) (X.nlImpl 0).totalDegreeIffEval := X.aevalIdentityIdentity_2 0 ▸ (X.nlImpl 0).topInProof
-  have topInProof_12 := (X.nlImpl 0).topInProof.stepInProof (comapBoundSubmoduleSystem hx) (evalDistinctBotLe_2 k)
-  have topInProof_13 := (X.nlImpl 0).topInProof.stepInProof (comapBoundSubmoduleSystem hy) (evalDistinctBotLe_2 k)
+  have hz : L2Filtration.IsOpposite (X.ζ (aevalIdentity_2 (basisVec 0))) (X.nlImpl 0).down := X.aevalIdentityIdentity_2 0 ▸ (X.nlImpl 0).isOpposite
+  have topInProof_12 := (X.nlImpl 0).isOpposite.stepInProof (pairingsCancelOnSteps_of_over hx) (evalDistinctBotLe_2 k)
+  have topInProof_13 := (X.nlImpl 0).isOpposite.stepInProof (pairingsCancelOnSteps_of_over hy) (evalDistinctBotLe_2 k)
   rw [X.aevalIdentityIdentity_2 0] at topInProof_12 topInProof_13
   have isOpenMemTarget := h.equivEqZero hz topInProof_12 topInProof_13
   have sup : (⊥ : subringInProof_5 p m) ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column 1 0) k = isHomogeneousMemAlgebraMap (basisVec 0) k := bot_sup_eq _

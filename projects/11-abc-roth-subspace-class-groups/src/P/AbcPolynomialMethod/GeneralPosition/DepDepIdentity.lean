@@ -69,8 +69,8 @@ end SubgroupCoreConditionCondition
 section Blocks
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
 
-theorem depIdentity_3 (T : Finset ι) : subgroupEquivEval dep T = (aevalEqZero_3 dep T).card := by
-  unfold subgroupEquivEval aevalEqZero_3 FamElimInrDepNilData.submatrixIdentity
+theorem depIdentity_3 (T : Finset ι) : coordIndexCountOver dep T = (aevalEqZero_3 dep T).card := by
+  unfold coordIndexCountOver aevalEqZero_3 FamElimInrDepNilData.submatrixIdentity
   congr 1
   exact Finset.filter_congr_decidable _ _ _
 
@@ -181,7 +181,7 @@ theorem depIdentity_7 (z : ι → ZMod (p ^ n)) (T : Finset ι) (θ : ℝ) :
       (fun β : FamElimInrDepNilData dep => if FamElimInrDepNilData.submatrixIdentity β ∈ T then (1 : ℝ≥0) else 0) = aevalIdentity_3 (aevalEqZero_3 dep T) := by
     funext β
     by_cases h : β.1.1 ∈ T <;> simp [aevalIdentity_3, aevalEqZero_3, FamElimInrDepNilData.submatrixIdentity, h]
-  have scale : (subgroupEquivEval dep T * s.A - θ * s.N) * σ = (aevalEqZero_3 dep T).card * P.A - θ * P.N := by
+  have scale : (coordIndexCountOver dep T * s.A - θ * s.N) * σ = (aevalEqZero_3 dep T).card * P.A - θ * P.N := by
     rw [depIdentity_3, hA, hN]; ring
   simp only [UltrafilterTendstoAtTopRepData.S, submoduleInProof_6.evalIdentity_23, submoduleInProof_6.evalIdentity_20, submoduleInProof_6.atomIdentity, depInProof_25 d hB hA,
     depInProof_24 d hB hA hN hΔ, mulIdentity_166 d, UltrafilterTendstoAtTopRepData.isOpenMemTarget, weight, scale]

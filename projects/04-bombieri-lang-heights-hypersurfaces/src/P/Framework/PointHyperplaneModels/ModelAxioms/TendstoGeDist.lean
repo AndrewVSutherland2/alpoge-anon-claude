@@ -55,7 +55,7 @@ variable {L : Type*} [CompleteRankLattice L] {n n' m m' x y : L2Filtration L} (h
 include hn hm aevalEqZero casesZero ny valuationBound my
 theorem valuationBoundEq : (n ⊞₂ m) ⊞₂ (x ⊞₂ y) = (n ⊞₂ x) ⊞₂ (m ⊞₂ y) := by
   rw [boxMidIdentityEq n x, boxMidIdentityEq m y, boxMidIdentityEq (n ⊞₂ m),
-    IdealIndRenameBindData.elimBoxEq_2 hn hm (hn.evalIffAeval casesZero) (hn.evalIffAeval ny) (hm.evalIffAeval valuationBound) (hm.evalIffAeval my) (hm.evalIffAeval aevalEqZero)]
+    ConePairingsCancelAt.elimBoxEq_2 hn hm (hn.evalIffAeval casesZero) (hn.evalIffAeval ny) (hm.evalIffAeval valuationBound) (hm.evalIffAeval my) (hm.evalIffAeval aevalEqZero)]
 theorem valueEqZero_237 (h₁ : conePairing n x = 0) (h₂ : conePairing n y = 0) (h₃ : conePairing m x = 0) (h₄ : conePairing m y = 0) :
     conePairing (n ⊞₂ m) (x ⊞₂ y) = 0 := by
   rw [matrixIdentity, hm.matrixBound aevalEqZero (hm.stepInProof valuationBound my), matrixIdentity _ n, matrixIdentity _ m, hn.matrixIdentity_15 casesZero ny,

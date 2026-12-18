@@ -6,9 +6,9 @@ import P.DiophantineApplications.PolynomialValueRadicals.Corollaries20
 import P.DiophantineApplications.PolynomialValueRadicals.Corollaries16
 import P.DiophantineApplications.PolynomialValueRadicals.Corollaries18
 
-namespace Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory
+namespace Arithmetic.AckermannBounds.ExplicitConsequences
 
-open AbcStatement Corollaries OfNatLeAbsPosTheory
+open AbcStatement Corollaries PolynomialValueApplications
 
 theorem explicitInequalitiesArithmetic : CastRingHomSeparableCondition_8 explicitInequalities_11 := fun f hf H n h2 hH =>
   PolynomialAbcCorollaries.ExplicitInequalitiesImpl.arithmeticVariants_18 _ n f hf rfl H h2 hH
@@ -71,4 +71,4 @@ theorem rangeHcoef_3 : CastRingHomSeparableCondition_58 (corollariesInProof_89 e
 theorem rangeHcoef_4 : CastRingHomSeparableCondition_64 (corollariesInProof_150 explicitInequalities_11) :=
   rangeHcoef_2 explicitInequalitiesArithmetic
 
-end Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory
+end Arithmetic.AckermannBounds.ExplicitConsequences

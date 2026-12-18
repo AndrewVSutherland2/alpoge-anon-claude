@@ -98,10 +98,10 @@ private theorem valueNonneg_205 (m D i : ℕ) {T : ℝ} (hT : 0 < T) : 0 ≤ exp
   unfold expLog_2
   have hexpImpl : Real.exp (-(i : ℝ) / T) ≤ 1 :=
     Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg (by simp) hT.le)
-  have differentiableOnEqExp : Real.log (1 - Real.exp (-(i : ℝ) / T)) ≤ 0 :=
+  have argumentInProof_397 : Real.log (1 - Real.exp (-(i : ℝ) / T)) ≤ 0 :=
     Real.log_nonpos (by linarith) (by linarith [Real.exp_pos (-(i : ℝ) / T)])
   have hneg : 0 ≤ -T * Real.log (1 - Real.exp (-(i : ℝ) / T)) :=
-    mul_nonneg_of_nonpos_of_nonpos (by linarith) differentiableOnEqExp
+    mul_nonneg_of_nonpos_of_nonpos (by linarith) argumentInProof_397
   exact mul_nonneg (mul_nonneg (by positivity) (Real.exp_pos _).le)
     (add_nonneg hneg (by positivity))
 

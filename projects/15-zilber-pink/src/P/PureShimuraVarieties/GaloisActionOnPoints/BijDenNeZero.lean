@@ -113,7 +113,7 @@ theorem idealIdentity_7 (h : γ ∈ D.subMembership M) : StarCastGtCondition D (
 theorem subringIdentity_14 (β : memPts D.n) (h : γ ∈ D.subMembership M) (hy : y ∈ D.X) : AutomorphicForms.idealInProof D γ k (AutomorphicForms.idealInProof D β k f) y = AutomorphicForms.idealInProof D (β * γ) k f y := by
   rw [subringEqIdeal, subringEqIdeal, subringEqIdeal, idealIdentity_13 cn _ (idealIdentity_7 cn h) hy, idealIdentityIdentity_2]
 
-theorem invMemNonunitsIff (h : StarCastGtCondition D (idealIdentity ℝ γ)) : ArithmeticActionCondition_2 D.L D.y₀ γ :=
+theorem invMemNonunitsIff (h : StarCastGtCondition D (idealIdentity ℝ γ)) : IsAut D.L D.y₀ γ :=
   have mp : ∀ y : MatrixMvPolynomialCondition D.n ℤ, (ad D.L ℤ y).map (Int.castRingHom ℝ) = ad D.L ℝ fun i => y i := fun y =>
     Matrix.ext fun _ _ => by simp [ad, Matrix.sum_apply, -zsmul_eq_mul]
   ⟨fun x => Matrix.map_injective (f := Int.castRingHom ℝ) Int.cast_injective (Matrix.map_mul.trans ((congrArg _ (mp x)).trans
@@ -122,7 +122,7 @@ theorem invMemNonunitsIff (h : StarCastGtCondition D (idealIdentity ℝ γ)) : A
     (Set.image_subset_iff.2 h.2).antisymm fun y hy => ⟨_, ((cn D).2.1 _ h).1.2 y hy,
       (mulVec_mulVec _ _ _).trans (by rw [mul_nonsing_inv _ h.1.1, one_mulVec])⟩⟩
 
-theorem conj (lv : F.CanonicalHeightsImpl) {g : FlipCondition D.n ℚ} (h : D.subsemiringDep D g) : ∃ d, 0 < d ∧ ∀ M, ∀ β ∈ D.subMembership (M * d), ∃ β' ∈ D.subMembership M,
+theorem conj (lv : F.MemCongruenceSubgroupIff) {g : FlipCondition D.n ℚ} (h : D.subsemiringDep D g) : ∃ d, 0 < d ∧ ∀ M, ∀ β ∈ D.subMembership (M * d), ∃ β' ∈ D.subMembership M,
     idealIdentity ℝ β' * matrixInProof_4 g = matrixInProof_4 g * idealIdentity ℝ β := by
   have u := matrixEqOne_35 h
   have u' := mul_eq_one_comm.1 u

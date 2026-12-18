@@ -39,8 +39,8 @@ theorem subringEqAdd_2 (s) : logbToAddSubgroup (subringInProof_63 g s) ⊥ = 2 *
   ring
 theorem isComplSubmodule (s : ZMod (p ^ (m + 1))) : IsCompl (.span _ {ResidueGeometry.column g 0 + s • ResidueGeometry.column g 1}) (hyp g 0) := by
   obtain ⟨g', e₀, e, -⟩ := addIdentity_117 g s
-  have statement_eq_proof_type : hyp g' 0 = hyp g 0 := congrArg (Submodule.span _) (Set.image_congr fun l hl => e l hl)
-  exact e₀ ▸ statement_eq_proof_type ▸ isComplSpan g' 0
+  have argumentInProof_159 : hyp g' 0 = hyp g 0 := congrArg (Submodule.span _) (Set.image_congr fun l hl => e l hl)
+  exact e₀ ▸ argumentInProof_159 ▸ isComplSpan g' 0
 omit [Fact p.Prime] in
 theorem signIdentityBound : signIdentity g 2 ≤ hyp g 0 :=
   Submodule.span_mono (Set.image_mono fun l (hl : 2 ≤ l) => show l ≠ 0 by omega)

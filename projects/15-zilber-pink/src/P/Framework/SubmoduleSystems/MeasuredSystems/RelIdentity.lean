@@ -72,18 +72,18 @@ theorem relIdentity_6 (t : Matrix κ ι R) (A : M.toSubmoduleSystem.Sub ι) (B :
 theorem relBound_5 (t : Matrix κ ι R) (A B : M.toSubmoduleSystem.Sub ι) :
     M.rel (A.map t) (B.map t) ≤ M.rel A B := by
   rw [relIdentity_6]
-  exact relBound M A (Sub.aLeComapSubmodule t B)
+  exact relBound M A (Sub.aLeComap t B)
 
 theorem relBound_8 (t : Matrix κ ι R) (A B : M.toSubmoduleSystem.Sub κ) :
     M.rel (A.comap t) (B.comap t) ≤ M.rel A B := by
   rw [← relIdentity_6]
-  exact relBound_3 M (Sub.comapSubmoduleLeB t A) B
+  exact relBound_3 M (Sub.comapLeB t A) B
 
 theorem relIdentity_80 (e : κ ≃ ι) (A B : M.toSubmoduleSystem.Sub κ) :
     M.rel (A.comap (selImpl R e)) (B.comap (selImpl R e)) = M.rel A B := by
   have key : ∀ C : M.toSubmoduleSystem.Sub κ, (C.comap (selImpl R e)).comap (selImpl R e.symm) = C := fun C => by
     ext x
-    rw [Sub.comapSubmoduleIff_2, Sub.comapSubmoduleIff_2, Function.comp_assoc, e.symm_comp_self,
+    rw [Sub.comapIff_2, Sub.comapIff_2, Function.comp_assoc, e.symm_comp_self,
       Function.comp_id]
   refine le_antisymm (relBound_8 M _ A B) ?_
   have h := relBound_8 M (selImpl R e.symm) (A.comap (selImpl R e)) (B.comap (selImpl R e))
@@ -122,7 +122,7 @@ theorem relIdentity_74 {J : Type} [Fintype J] [DecidableEq J] (A B : J → M.toS
         P ⊓ (B a).comap (selImpl R fun i => (i, a)) := by
       ext x
       rw [hP]
-      simp only [Sub.iffIff, subIff_47, Sub.comapSubmoduleIff_2, Finset.forall_mem_insert,
+      simp only [Sub.iffIff, subIff_47, Sub.comapIff_2, Finset.forall_mem_insert,
         Function.comp_def]
       tauto
     have absoluteValueInProof_13 : P ≤ Sub.pi A := Sub.subBound_5 fun j => by split_ifs <;> simp
@@ -155,33 +155,33 @@ private theorem aIdentity_147 {N : SubmoduleSystem.{u} R} (A : N.Sub ι) (B : N.
     (A.directSum B).map (selImpl R (Sum.inl : ι → ι ⊕ κ)) = A := by
   ext y
   rw [Sub.selIff]
-  exact ⟨fun ⟨x, hx, e⟩ => e ▸ (Sub.directSumSubmodulesIffInl.1 hx).1,
-    fun hy => ⟨Sum.elim y 0, Sub.directSumSubmodulesIffInl.2 ⟨hy, B.1.zero_mem⟩, rfl⟩⟩
+  exact ⟨fun ⟨x, hx, e⟩ => e ▸ (Sub.directSumIffInl.1 hx).1,
+    fun hy => ⟨Sum.elim y 0, Sub.directSumIffInl.2 ⟨hy, B.1.zero_mem⟩, rfl⟩⟩
 
 private theorem bIdentity_29 {N : SubmoduleSystem.{u} R} (A : N.Sub ι) (B : N.Sub κ) :
     (A.directSum B).map (selImpl R (Sum.inr : κ → ι ⊕ κ)) = B := by
   ext y
   rw [Sub.selIff]
-  exact ⟨fun ⟨x, hx, e⟩ => e ▸ (Sub.directSumSubmodulesIffInl.1 hx).2,
-    fun hy => ⟨Sum.elim 0 y, Sub.directSumSubmodulesIffInl.2 ⟨A.1.zero_mem, hy⟩, rfl⟩⟩
+  exact ⟨fun ⟨x, hx, e⟩ => e ▸ (Sub.directSumIffInl.1 hx).2,
+    fun hy => ⟨Sum.elim 0 y, Sub.directSumIffInl.2 ⟨A.1.zero_mem, hy⟩, rfl⟩⟩
 
 private theorem subIdentity_225 {N : SubmoduleSystem.{u} R} :
     (⊥ : N.Sub ι).comap (selImpl R (Sum.inl : ι → ι ⊕ κ)) = (⊥ : N.Sub ι).directSum (⊤ : N.Sub κ) := by
-  rw [Sub.directSumSubmodulesEqComap, Sub.subEqTop_2, inf_top_eq]
+  rw [Sub.directSumEqComap, Sub.subEqTop_2, inf_top_eq]
 
 private theorem subIdentity_297 {N : SubmoduleSystem.{u} R} :
     (⊥ : N.Sub κ).comap (selImpl R (Sum.inr : κ → ι ⊕ κ)) = (⊤ : N.Sub ι).directSum (⊥ : N.Sub κ) := by
-  rw [Sub.directSumSubmodulesEqComap, Sub.subEqTop_2, top_inf_eq]
+  rw [Sub.directSumEqComap, Sub.subEqTop_2, top_inf_eq]
 
 theorem relIdentity_43 (A : M.toSubmoduleSystem.Sub ι) (B : M.toSubmoduleSystem.Sub κ) :
     M.rel (A.directSum B) ⊥ = M.rel A ⊥ + M.rel B ⊥ := by
   have h1 : M.rel (A.directSum B) ((⊥ : M.toSubmoduleSystem.Sub ι).directSum B) = M.rel A ⊥ := by
     rw [relIdentity_3 M (B' := (⊥ : M.toSubmoduleSystem.Sub ι).comap (selImpl R Sum.inl))
-      (by rw [subIdentity_225, Sub.directSumSubmodulesIdentity_3, Sub.directSumSubmodulesIdentity_3]; simp), ← relIdentity_6, aIdentity_147]
+      (by rw [subIdentity_225, Sub.directSumIdentity_3, Sub.directSumIdentity_3]; simp), ← relIdentity_6, aIdentity_147]
   have h2 : M.rel ((⊥ : M.toSubmoduleSystem.Sub ι).directSum B) ⊥ = M.rel B ⊥ := by
     rw [relIdentity_3 M (B' := (⊥ : M.toSubmoduleSystem.Sub κ).comap (selImpl R Sum.inr))
-      (by rw [subIdentity_297, Sub.directSumSubmodulesIdentity_3]; simp), ← relIdentity_6, bIdentity_29]
-  rw [M.rel_add bot_le (Sub.directSumSubmodulesBound bot_le le_rfl), h1, h2]
+      (by rw [subIdentity_297, Sub.directSumIdentity_3]; simp), ← relIdentity_6, bIdentity_29]
+  rw [M.rel_add bot_le (Sub.directSumBound bot_le le_rfl), h1, h2]
 
 theorem relIdentity_75 {g : (ι → M.W) →ₗ[R] (κ → M.W)} {Γ : M.toSubmoduleSystem.Sub (ι ⊕ κ)}
     (hΓ : ∀ x, x ∈ Γ.1 ↔ (fun k => x (.inr k)) = g fun i => x (.inl i))
@@ -193,19 +193,19 @@ theorem relIdentity_75 {g : (ι → M.W) →ₗ[R] (κ → M.W)} {Γ : M.toSubmo
     ext y
     rw [hA, Submodule.mem_map, Sub.selIff, hG]
     exact ⟨fun ⟨x, hx, e⟩ =>
-        ⟨Sum.elim x (g x), Sub.iffIff.2 ⟨(hΓ _).2 rfl, Sub.comapSubmoduleIff_2.2 hx⟩, e⟩,
-      fun ⟨z, hz, e⟩ => ⟨_, Sub.comapSubmoduleIff_2.1 (Sub.iffIff.1 hz).2,
+        ⟨Sum.elim x (g x), Sub.iffIff.2 ⟨(hΓ _).2 rfl, Sub.comapIff_2.2 hx⟩, e⟩,
+      fun ⟨z, hz, e⟩ => ⟨_, Sub.comapIff_2.1 (Sub.iffIff.1 hz).2,
         ((hΓ z).1 (Sub.iffIff.1 hz).1).symm.trans e⟩⟩
   have h2 : A = G.map (selImpl R (Sum.inl : ι → ι ⊕ κ)) := by
     ext y
     rw [Sub.selIff, hG]
-    exact ⟨fun hy => ⟨Sum.elim y (g y), Sub.iffIff.2 ⟨(hΓ _).2 rfl, Sub.comapSubmoduleIff_2.2 hy⟩, rfl⟩,
-      fun ⟨z, hz, e⟩ => e ▸ Sub.comapSubmoduleIff_2.1 (Sub.iffIff.1 hz).2⟩
+    exact ⟨fun hy => ⟨Sum.elim y (g y), Sub.iffIff.2 ⟨(hΓ _).2 rfl, Sub.comapIff_2.2 hy⟩, rfl⟩,
+      fun ⟨z, hz, e⟩ => e ▸ Sub.comapIff_2.1 (Sub.iffIff.1 hz).2⟩
   have h3 : G ⊓ B'.comap (selImpl R (Sum.inl : ι → ι ⊕ κ)) =
       G ⊓ B.comap (selImpl R (Sum.inr : κ → ι ⊕ κ)) := by
     ext z
     rw [hG]
-    simp only [Sub.iffIff, Sub.comapSubmoduleIff_2, hB, Submodule.mem_comap]
+    simp only [Sub.iffIff, Sub.comapIff_2, hB, Submodule.mem_comap]
     exact and_congr_right fun h => by rw [show z ∘ Sum.inr = g (z ∘ Sum.inl) from (hΓ z).1 h.1]
   calc M.rel A' B = M.rel (G.map (selImpl R (Sum.inr : κ → ι ⊕ κ))) B := by rw [h1]
     _ = M.rel G (B.comap (selImpl R (Sum.inr : κ → ι ⊕ κ))) := relIdentity_6 M   _ _ _

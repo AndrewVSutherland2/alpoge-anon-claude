@@ -16,7 +16,7 @@ def grImpl {A : Type} [CommRing A] (μ : A →+* R') (s : A →+* R) : Subring (
   one_mem' := ⟨1, 1, by simp⟩
   zero_mem' := ⟨0, 1, by simp⟩
 
-theorem evalDistinctEqComapSubmodule (li : LinearIndependent Ω (j ∘ Module.Basis.ofVectorSpace E R)) (top : adjoin Ω (range j) = ⊤) :
+theorem exists_specialization_graph (li : LinearIndependent Ω (j ∘ Module.Basis.ofVectorSpace E R)) (top : adjoin Ω (range j) = ⊤) :
     ∃ Γ : ∀ B : Subalgebra E Ω, (B →ₐ[E] E) → Subring (R' × R), (∀ B σ, (∀ r, (0, r) ∈ Γ B σ → r = 0) ∧ (∀ r, (j r, r) ∈ Γ B σ) ∧
       ∀ b : B, (algebraMap Ω R' b, algebraMap E R (σ b)) ∈ Γ B σ) ∧
       ∀ y, ∃ T : Set Ω, T.Finite ∧ ∀ (B : Subalgebra E Ω) σ, T ⊆ B → ∃ r, (y, r) ∈ Γ B σ := by
@@ -59,7 +59,7 @@ theorem rangeEqIdeal (li : LinearIndependent Ω (j ∘ Module.Basis.ofVectorSpac
     ∃ T : Set Ω, T.Finite ∧ ∀ (B : Subalgebra E Ω) (σ : B →ₐ[E] E), T ⊆ B → ∃ x' : ι → R, (∀ u, adjoin E (x' '' U u) = ⊤) ∧
       ∀ P : MvPolynomial ι B, eval₂ ((algebraMap Ω R').comp (B.val : B →+* Ω)) x P = 0 →
         eval₂ ((algebraMap E R).comp (σ : B →+* E)) x' P = 0 := by
-  obtain ⟨Γ, g, t⟩ := evalDistinctEqComapSubmodule j li top
+  obtain ⟨Γ, g, t⟩ := exists_specialization_graph j li top
   have un : ∀ B σ y r r', (y, r) ∈ Γ B σ → (y, r') ∈ Γ B σ → r = r' := fun B σ y r r' p q =>
     sub_eq_zero.1 ((g B σ).1 _ (by simpa using sub_mem p q))
   have key : ∀ u y, ∃ T : Set Ω, T.Finite ∧ ∀ (B : Subalgebra E Ω) σ (x' : ι → R), T ⊆ B → (∀ i, (x i, x' i) ∈ Γ B σ) →

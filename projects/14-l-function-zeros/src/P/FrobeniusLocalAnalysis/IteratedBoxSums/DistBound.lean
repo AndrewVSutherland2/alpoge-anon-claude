@@ -20,7 +20,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open REqIsGaloisTheory_3 in
-theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ (F : E.LocalLogConditionRLeTopLeData) (k : ℕ),
+theorem distBound_224 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ (F : E.LocalLogConditionRLeTopLeData) (k : ℕ),
     k < F.r → dist (E.S.isUnitIffEval (E.A • normLeBoundedContinuousFunction F (k + 1))) (E.S.isUnitIffEval (E.A • normLeBoundedContinuousFunction F k)) ≤ E.g.β / E.sc.T := by
   classical
   obtain ⟨c₀, hc₀⟩ := ArtinLSeries.ResidueInvariance.existsToExtValuationSubring hH
@@ -106,12 +106,12 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
     rw [toIntegerInProof]; exact Real.exp_le_exp.2 (F.adm (k + 1) (by omega)).2
   have cardInProof_138 : (Fintype.card (ExpIdentityCarrier F k) : ℝ) ≤ Real.exp E.sc.T := cardLeExp_6 F hk hPowBound_108
   have hAlgOfSizeIdentity_6 : ∀ γ : Spec k F.S.r ⊕ Unit, E.sc.Y ^ (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m').n * (E.g.β * E.sc.T) ^ c₀ ≤
-      (AlgebraicNumbersImpl F k γ : ℝ) ∧ (Fintype.card E.w.D : ℝ) * Real.log (AlgebraicNumbersImpl F k γ) ≤ E.sc.T := by
+      (coordModulus F k γ : ℝ) ∧ (Fintype.card E.w.D : ℝ) * Real.log (coordModulus F k γ) ≤ E.sc.T := by
     intro γ
     have ha := F.adm _ (aIdentityLeCard F hk (some γ))
     rw [hn]
     exact ⟨(mul_le_mul_of_nonneg_left hLoNonneg_2 (pow_nonneg hY0Impl _)).trans ha.1, ha.2⟩
-  have hCardIdentity_38 : (AlgebraicNumbersImpl F k (.inr ()) : ℝ) * E.sc.T ^ c₀ ≤ F.S.N k ∧
+  have hCardIdentity_38 : (coordModulus F k (.inr ()) : ℝ) * E.sc.T ^ c₀ ≤ F.S.N k ∧
       (Fintype.card E.w.D : ℝ) * Real.log (F.S.N k) ≤ E.sc.T := by
     refine ⟨?_, (F.adm k hk.le).2⟩
     show (F.S.N (k + 1) : ℝ) * E.sc.T ^ c₀ ≤ F.S.N k
@@ -158,7 +158,7 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
   have hIsOpenImmersionEqHU : ∀ γ, IsUniformLocal (sizeInProof_5 F k γ) := fun γ => (iffCardSubmoduleIndep.1 hNames).1 γ
   have hValuationEqBy_4 : ∀ α, IsUniformLocal (eisensteinSeriesUpperHalfPlane F k (aIdentity k F.S.r α)) := by
     rintro (_ | γ)
-    · show IsUniformLocal (eisensteinSeriesUpperHalfPlane F k k); rw [artinLSeriesLocalResolutionDataEq]; exact hBoundedDegreeIdentity
+    · show IsUniformLocal (eisensteinSeriesUpperHalfPlane F k k); rw [hybrid_apply_self]; exact hBoundedDegreeIdentity
     · exact hIsOpenImmersionEqHU γ
   have hAIdentityEqBy : ∀ α, IsUniformLocal (eisensteinSeriesUpperHalfPlane F (k + 1) (aIdentity k F.S.r α)) := by
     rintro (_ | γ)
@@ -190,7 +190,7 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
     funext α
     rcases α with _ | γ
     · show E.w.submoduleInProof_5 1 (eisensteinSeriesUpperHalfPlane F k k) = E.w.submoduleInProof_5 1 (F.X.X k)
-      rw [artinLSeriesLocalResolutionDataEq]
+      rw [hybrid_apply_self]
     · rfl
   rw [hV1] at hx1
   rw [hV0] at hx0
@@ -214,7 +214,7 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
     have hHNames : 0 < M := by exact_mod_cast hMPos
     have hPY : ((P : ℕ) : ℝ) ≤ E.sc.Y := (E.sc.existsComputableEffectiveCase P hP).2
     have hSumMemRange : (0 : ℝ) < ((P : ℕ) : ℝ) ^ (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m').n := pow_pos (by exact_mod_cast P.2.pos) _
-    obtain ⟨optionInProof_2, idealSpan_49⟩ := E.w.zModGt_4 hPs (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m').n (q := AlgebraicNumbersImpl F k)
+    obtain ⟨optionInProof_2, idealSpan_49⟩ := E.w.zModGt_4 hPs (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m').n (q := coordModulus F k)
       ((P : ℕ) ^ (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m').n * M) (Nat.le_mul_of_pos_right _ hHNames)
       (fun γ => by
         have h₁ := (F.adm _ (aIdentityLeCard F hk (some γ))).1
@@ -222,7 +222,7 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
           rw [hn]
           exact mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) hPY _) (hM2.trans hLogEqBy_2) hMPos.le
             (pow_nonneg hY0Impl _)
-        have h₃ : ((((P : ℕ) ^ (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m').n * M : ℕ)) : ℝ) ≤ (AlgebraicNumbersImpl F k γ : ℝ) := by
+        have h₃ : ((((P : ℕ) ^ (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m').n * M : ℕ)) : ℝ) ≤ (coordModulus F k γ : ℝ) := by
           push_cast; exact h₂.trans h₁
         exact_mod_cast h₃)
       (sizeInProof_5 F k) hNames
@@ -242,8 +242,8 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
       linarith
     calc (Fintype.card E.w.D : ℝ) * 4 ≤ E.g.β⁻¹ * (rulesImpl ^ 2 / 2) := hkeyImpl
       _ ≤ E.sc.τ * M := mul_le_mul hAlgebraMapIdentity_9 (by linarith) (by positivity) (by linarith [inv_pos.mpr filterInProof_54])
-  let divisorsImage : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroAlgebraicNumbersNoneData E.w (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m') E.g c₀ (Spec k F.S.r) Unit (ExpIdentityCarrier F k)
-      (expIdentity E.w.D (F.S.N (k + 1))) (F.S.N k) (AlgebraicNumbersImpl F k) :=
+  let divisorsImage : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroAlgebraicNumbersNoneData E.w (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m') E.g c₀ (Spec k F.S.r) Unit (ExpIdentityCarrier F k)
+      (expIdentity E.w.D (F.S.N (k + 1))) (F.S.N k) (coordModulus F k) :=
     { j := ()
       τ := F.τ
       card := hcard
@@ -303,7 +303,7 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
     have h2 := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 + F.S.P by positivity)
     have h3 : (F.S.P : ℝ) ≤ E.sc.T := by rw [hSP]; exact hPdimT
     linarith
-  have hAlgebraMapNeZero : Real.log (1 + NumberField.house (((0 : 𝓞 L)) : L)) ≤ E.sc.T := by
+  have argumentInProof_405 : Real.log (1 + NumberField.house (((0 : 𝓞 L)) : L)) ≤ E.sc.T := by
     have h1 : NumberField.house (((0 : 𝓞 L)) : L) = 0 := by simp [NumberField.house]
     rw [h1]; simp; linarith
   have hLocEqBy : Loc (E.w.submoduleInProof_5 1 (F.X.X' k)) := Loc.comp hHNames_2.1 (fun z : expIdentity E.w.D (F.S.N k) => lieLeNorm (E.w.linearIndependentMemSubmodule 1) z)
@@ -317,10 +317,10 @@ theorem distBound_224 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
         E.w.submoduleInProof_5 1 (F.X.X k) o + (0 : 𝓞 L) * E.w.submoduleInProof_5 1 (sizeInProof_5 F k (.inr ())) o) = 0 := by simp [eventProbability]
     rw [this]; linarith [E.sc.valuePos_2]
   have hS := hc₀ E.w E.cp E.p E.S
-  exact hS (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m') E.g (ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.RpowNonnegCondition.mono E.w (by omega) E.logBound) hPdimT
-    (Spec k F.S.r) Unit (ExpIdentityCarrier F k) (expIdentity E.w.D (F.S.N (k + 1))) (F.S.N k) (AlgebraicNumbersImpl F k) divisorsImage
+  exact hS (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m') E.g (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.RpowNonnegCondition.mono E.w (by omega) E.logBound) hPdimT
+    (Spec k F.S.r) Unit (ExpIdentityCarrier F k) (expIdentity E.w.D (F.S.N (k + 1))) (F.S.N k) (coordModulus F k) divisorsImage
     (E.expInProof_12 F.i) (expInProof_70 E F.i) hw.1 hw.2.1 hw.2.2.1 hw.2.2.2 sizesInProof_7
-    ((F.S.P : ℕ) : 𝓞 L) 0 hu hu0 hl hAlgebraMapNeZero (E.w.submoduleInProof_5 1 (F.X.X' k)) (E.w.submoduleInProof_5 1 (F.X.X k)) hLocEqBy hLocEqBy_4 hp1 hp0
+    ((F.S.P : ℕ) : 𝓞 L) 0 hu hu0 hl argumentInProof_405 (E.w.submoduleInProof_5 1 (F.X.X' k)) (E.w.submoduleInProof_5 1 (F.X.X k)) hLocEqBy hLocEqBy_4 hp1 hp0
     (normLeBoundedContinuousFunction F (k + 1)) (normLeBoundedContinuousFunction F k) hx1 hx0
 
 end ArtinLSeries.LocalResolutionData.REqIsGaloisTheory

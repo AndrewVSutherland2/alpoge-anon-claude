@@ -108,14 +108,14 @@ private theorem sqrtBound_4 {Θ m c ϖ R : ℝ} (hΘ : 100 ≤ Θ) (hm0 : 0 ≤ 
   have hMDivisibility : (1 : ℝ) ≤ 64 * Θ ^ 4 := by
     have : (1 : ℝ) ≤ Θ ^ 4 := one_le_pow₀ (by linarith)
     linarith
-  have differentiableOnEqExp : 1 + Real.log (64 * Θ ^ 4) ≤ 64 * Θ ^ 4 := by
+  have argumentInProof_397 : 1 + Real.log (64 * Θ ^ 4) ≤ 64 * Θ ^ 4 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 64 * Θ ^ 4 by positivity)
     linarith
   have hA0Impl : 0 ≤ 1 + Real.log (64 * Θ ^ 4) := by
     have := Real.log_nonneg hMDivisibility
     linarith
   have k1Impl : 20 * (2 * Θ ^ 2) * (1 + Real.log (64 * Θ ^ 4)) ≤ 20 * (2 * Θ ^ 2) * (64 * Θ ^ 4) :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+    mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have k2Impl : m * (20 * (2 * Θ ^ 2) * (1 + Real.log (64 * Θ ^ 4))) ≤ Θ * (20 * (2 * Θ ^ 2) * (64 * Θ ^ 4)) :=
     mul_le_mul hMBound_6 k1Impl (by positivity) (by positivity)
   have k3 : c * (m * (20 * (2 * Θ ^ 2) * (1 + Real.log (64 * Θ ^ 4)))) ≤
@@ -147,21 +147,21 @@ private theorem uniformBoundsLeCard {Θ m ϖ n d : ℝ} (hΘ : 100 ≤ Θ) (hm :
 
 set_option maxHeartbeats 800000 in
 theorem existsNeZeroExp : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ E : Finset (Fin κ → Fin (m + 1) → ℤ),
     (∀ y ∈ E, ∀ k l, |((y k l : ℤ) : ℝ)| ≤ Real.exp (Θ ^ 2)) →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
-    ∀ X : MixedSampleSpace → CoeffEvalCondition (matrixInProof_253 E) N, IsUniformLocal X → ∀ B : FamElimInrDepNilData, B.Is X → ∀ i : Fin 3,
-      (ϖ : ℝ) * conePairing ((FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N))).Y X)
-          (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) - ϖ * (m + ResidueFamilyEstimates.oneInProof sc 5 / 3) ≤
-        conePairing (BinaryForms.roundedTruncation R (ϖ • (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i)
-          (matrixInProof_47 (matrixInProof_253 E) N))).Y X)) (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) := by
+    ∀ X : MixedSampleSpace → CoeffEvalCondition (matrixInProof_253 E) N, IsUniformLocal X → ∀ B : RenamedBlock, B.Is X → ∀ i : Fin 3,
+      (ϖ : ℝ) * conePairing ((FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 (matrixInProof_253 E) N))).Y X)
+          (RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry B) - ϖ * (m + ResidueFamilyEstimates.oneInProof sc 5 / 3) ≤
+        conePairing (BinaryForms.roundedTruncation R (ϖ • (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i)
+          (matrixInProof_47 (matrixInProof_253 E) N))).Y X)) (RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry B) := by
   refine ⟨10, 3, ?_⟩
-  intro w sc g hMaxEqBy_2 ε Θ r κ m N _ ϖ i₀ kl hMap hS E hE R hR₁ _ X hX B hB i
-  set v : SpecAlgebraicClosureCarrier := artinLSeriesFilter_2 i with hvImpl
+  intro w sc g hMaxEqBy_2 ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS E hE R hR₁ _ X hX B hB i
+  set v : SpecAlgebraicClosureCarrier := threePoints i with hvImpl
   set Y : w.A.M.F := (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) m v (matrixInProof_47 (matrixInProof_253 E) N))).Y X with hAlgebraMapEqAeval
-  set powBoundInProof_14 : w.A.M.F := FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B with hnB
+  set powBoundInProof_14 : w.A.M.F := RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry B with hnB
   have hΘ : (100 : ℝ) ≤ Θ := hS.leTransLe
   have hFrameIdentity_4 : (0 : ℝ) < Θ := by linarith
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hS.hOneLeM
@@ -191,10 +191,10 @@ theorem existsNeZeroExp : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUp
   set σ : ℝ := 2 * Θ ^ 2 with hRoots_5
   have hσ : 1 ≤ σ := by nlinarith
   have hPowIdentity_13 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ σ ^ 2 := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
     have e1 : (κ : ℝ) * (m + 1) ≤ Θ * (Θ + 1) := mul_le_mul hLe_51 (by linarith) (by positivity) (by positivity)
     have e2 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ Θ * (Θ + 1) * (Θ ^ 2 + Θ + 3) :=
-      mul_le_mul e1 realInProof_36 hAlgebraMapNeZero (by positivity)
+      mul_le_mul e1 realInProof_36 argumentInProof_405 (by positivity)
     have f1 : Θ * (Θ + 1) ≤ 2 * Θ ^ 2 := by nlinarith
     have f2 : Θ ^ 2 + Θ + 3 ≤ 2 * Θ ^ 2 := by nlinarith
     have e3Impl : Θ * (Θ + 1) * (Θ ^ 2 + Θ + 3) ≤ (2 * Θ ^ 2) * (2 * Θ ^ 2) :=
@@ -203,9 +203,9 @@ theorem existsNeZeroExp : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUp
     linarith
   have hHLeAdd : H X ≤ σ ^ 2 := (ArtinLSeries.Filter.FloorNonnegCardIccTheory.logBound_91 hinj h1 matrixInProof_955 X hX).trans hPowIdentity_13
   have sqrtLog_7 : radius powBoundInProof_14 = radius (entropyFiltration w.A.toGaussianGeometry X) := by
-    have hB' : Setoid.ker X = B.existsArithmeticAbelianHeights := hB
+    have hB' : Setoid.ker X = B.movedCoordinatePartition := hB
     rw [hnB, ArtinLSeries.BoxTileEstimates.DistCommMeasureTheoryTheory.topIdentity_32]
-    simp only [FamElimInrDepNilData.top, entropyFiltration, hB']
+    simp only [RenamedBlock.top, entropyFiltration, hB']
   have hn0Impl : 0 ≤ radius powBoundInProof_14 := valueNonneg _
   have hn : radius powBoundInProof_14 ≤ σ := by
     have hsq : radius powBoundInProof_14 ^ 2 ≤ σ ^ 2 := by rw [sqrtLog_7, radius_sq_entropyFiltration_eq_entropy hX.1]; exact hHLeAdd

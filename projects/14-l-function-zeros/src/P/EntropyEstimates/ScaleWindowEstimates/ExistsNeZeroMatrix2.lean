@@ -19,15 +19,15 @@ namespace ArtinLSeries.Filter.PowRpowInvNatCastRLeTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem existsNeZeroMatrix_9 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)],
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ X : MixedSampleSpace → CoeffEvalCondition 𝓔 N, IsUniformLocal X →
       radius ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) ≤ sc.T ^ (1 / 1000 : ℝ) := by
   refine ⟨0, 5000, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 Q _ hQ J X hX
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 Q _ hQ J X hX
   classical
   have hΘ : (100 : ℝ) ≤ Θ := hS.leTransLe
   have hExpBound_12 : Θ ^ 5000 ≤ sc.T := hS.hPowBound_7
@@ -54,7 +54,7 @@ theorem existsNeZeroMatrix_9 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMem
     simp only [matrixInProof_2, Fintype.card_prod, Fintype.card_fin]
     push_cast
     nlinarith
-  have differentiableOnEqExp : Real.log (Fintype.card (AffineHeightSubfieldCondition (κ := κ) Q)) ≤
+  have argumentInProof_397 : Real.log (Fintype.card (AffineHeightSubfieldCondition (κ := κ) Q)) ≤
       Fintype.card (matrixInProof_2 κ m) * (sc.T ^ (1 / 1000 : ℝ) / 2) := by
     simp only [AffineHeightSubfieldCondition, Fintype.card_pi, ZMod.card]
     push_cast
@@ -66,13 +66,13 @@ theorem existsNeZeroMatrix_9 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMem
   by_cases hC : ∃ C : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q, IsUniformLocal (pairVariables C X)
   · obtain ⟨C, hCX⟩ := hC
     have e := FamImpl.projIdentity_3 (FamilyOperations.distDistBound 1 Prod.fst
-      (FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
-        (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) C X hCX
+      (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
+        (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) C X hCX
     unfold arithmeticSearchHeights
     rw [e]
     have hB : IsUniformLocal fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o) :=
       FamilyOperations.comapGt zModToFun (pairVariables C X) hCX
-    have hpi := RpowLeRpowRLeTheory.famProductSubmodules_2 hE.subfieldIdentity_2 hS J _ hB
+    have hpi := RpowLeRpowRLeTheory.radius_pi_le_pow_four hE.subfieldIdentity_2 hS J _ hB
     have hCuImpl : IsUniformLocal C := (indepIff.1 hCX).1
     have hF := SumMapLeLogIffExpLeTheory.powLeLog_12 w.A.toGaussianGeometry hCuImpl (Z := C) (fun _ _ h => h)
     have hMap_2 : radius (entropyFiltration w.A.toGaussianGeometry C) ≤ sc.T ^ (1 / 1000 : ℝ) / 2 := by
@@ -89,9 +89,9 @@ theorem existsNeZeroMatrix_9 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMem
       exact h
     refine (hDivisorsImageDistinct_2 _).trans ((ResidueFamilyEstimates.InvLeInvMulLtMulTheory.spanLeCard _ _).trans ?_)
     rw [valuationIdentity_3, NNReal.coe_one, one_mul]
-    have hDistGtFam : radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) ≤
+    have hDistGtFam : radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) ≤
         Θ ^ 4 := hpi
-    show radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) +
+    show radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) +
       radius (entropyFiltration w.A.toGaussianGeometry C) ≤ _
     linarith
   · unfold arithmeticSearchHeights

@@ -9,7 +9,7 @@ open private aevalNeZero_6 from P.EffectiveAbelianVarieties.LevelThetaRelations.
 
 variable {g M : ℕ}
 
-theorem lKInProof_2 (hM : 0 < M) (h₄ : 4 ∣ M) : MatrixSiegelCondition_56 g M hM (factorialInProof_66 g M) := by
+theorem lKInProof_2 (hM : 0 < M) (h₄ : 4 ∣ M) : ThetaFieldProjectionDegreeLe g M hM (factorialInProof_66 g M) := by
   intro Ω mvPowerSeriesPderiv L _ _ i y hy F _ _ ρ hρ L'' _ _ K'' _ _ _ _ _ _ a top free
   obtain ⟨t, ht⟩ : ∃ t, t = ((g + 1) * M ^ 2) ^ g := ⟨_, rfl⟩
   have hk : (g + 1) * t ≠ 0 := by rw [ht]; positivity

@@ -14,7 +14,7 @@ open FrobeniusMatrices (aevalIdentity_7 isAlgebraicValuation analyticAtGtDet add
 open submoduleInProof_18 hiding adjoinEqTop_5
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank EtaleCoordinates)
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p N M L : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {P Q U U' : Pt e} {h : FlipCondition e.s.N e.K} {r : subringPadicAlgCl e.toLoc}
-  {G k k' : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} {c c' : EtaleCoordinates e.w 𝒞 e.s 3} {y : MatrixMvPolynomialCondition D.n ℝ} {α β : FlipCondition D.n ℚ} {F F' : subringInProof_4 e}
+  {G k k' : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} {c c' : EtaleCoordinates e.w 𝒞 e.s 3} {y : MatrixMvPolynomialCondition D.n ℝ} {α β : FlipCondition D.n ℚ} {F F' : subringInProof_4 e}
 variable (E : ackIterateSuccApply e) (psImpl : PrimeLiftCondition) {bothIdealIdentity : MvPolynomialTopCondition_14} (sumLeIsNonarchimedean : PrimeSubalgebraCondition bothIdealIdentity e.toLoc) {monoInProof_6 : MvPolynomialTopCondition_45} (fd : SubalgebraLocCondition_2 monoInProof_6 e)
 include E psImpl sumLeIsNonarchimedean fd
 theorem mulIdentity_1372 {a : EtaleCoordinates e.w 𝒞 e.s (3 * M)} (measureInProof_2 : a ∈ e.𝒜 _) (m : c ∈ e.𝒜 3) {η g f f'} (o : matrixInProof_3.Over a c η g 1) (u : IsUnit h.det)
@@ -45,7 +45,7 @@ theorem powEqMatrix_11 {xIdentity_22 : MvPolynomialTopCondition_52} (rc : Subalg
     (q : M.Coprime p) (st : 𝔟.mvPolynomialInProof_2 P Q) (primeWittVector_2 : P.a ∈ existsSingle D p 3) (hExistsSingleMembership : Q.a ∈ existsSingle D p 3) (m : c ∈ e.𝒜 3) (m' : c' ∈ e.𝒜 3) {f f'}
     (pr : Pair p e.H e.μ ⊤ r.φ₁ (2 * N) 𝔟.G (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) (constInProof r.φ₁ 𝔟.G 𝔟.Γ N))
     (t : PrimeOverCondition c r P 𝔟.h 𝔟.G f k) (t' : PrimeOverCondition c' r Q (e.matrixMvPolynomial_3 𝔟.b N 𝔟.h') (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) f' k') {j d : ℕ}
-    (evalIdentity_4 : r.ArithmeticCardConditionCarrier ⊤ j (constInProof r.φ₁ 𝔟.G 𝔟.Γ N)) (le : 2 * j ≤ d) {i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d} {u π : r.A d} (hi : (r.A d).subtype.comp i = r.ι)
+    (evalIdentity_4 : r.ArithmeticCardConditionCarrier ⊤ j (constInProof r.φ₁ 𝔟.G 𝔟.Γ N)) (le : 2 * j ≤ d) {i : FinMvPowerSeries 1 e.W →+* r.A d} {u π : r.A d} (hi : (r.A d).subtype.comp i = r.ι)
     (hu : u.1 = p * r.τ⁻¹.1 ^ d) (hπ : π.1 = p * r.τ⁻¹.1 ^ j) (pd : RangeIsAlgClosedCondition p (Ideal.span {u}) π) {x Y}
     (minpolyIdentity : distLeAdd (Ideal.span {π}) (i.comp f') x) (ty : SubringSubtypeCondition_2 c' (Ideal.span {u}) (i.comp f') x Y)
     (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (Y * (k'⁻¹ * constInProof r.φ₁ 𝔟.G 𝔟.Γ N * k).map i)) {s ev} (v : r.subringInProof_10 d s ev)

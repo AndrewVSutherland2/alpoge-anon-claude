@@ -49,7 +49,7 @@ theorem filterInProof_2 : BirationalData where
   step := hsizePowBound
   algebraicIndependentGtIdeal := dualContractionCoordinateCompare
 
-theorem leafClearFilter : NumberFieldRelativeInequalityAt_4 := leafClear filterInProof_2
+theorem leafClearFilter : NumberFieldEtalePointTangentFrames_4 := leafClear filterInProof_2
 
 theorem relativeForm : AbcRelativeFixedDegree := abcRelativeFixedDegree filterInProof_2
 

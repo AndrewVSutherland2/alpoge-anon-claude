@@ -67,7 +67,7 @@ theorem _root_.Arithmetic.ScaleRegime.mapsToIdentity
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (𝒮 : Arithmetic.ScaleRegime.FamImpl A n C₀ s) (j : ℕ), j < n → ∀ (B : boxInitCondition s n C₀ j) (G y : A.M.F)
     (R D D' ε ε' ς e : ℝ), Arithmetic.ScaleRegime.InitCondition d 𝒮 B G ε' D' → Arithmetic.ScaleRegime.MvPolynomialSmallAevalIsLeftData d 𝒮 B y R D ε → Arithmetic.ScaleRegime.MatrixAlgCondition B y G ς e →
     EvalGtNcardCondition (ε + ε' + ς) fun p => ∃ yo, submoduleInProof_7 (𝒮 p).T j (ε * s.lam) yo ∧
-      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo ∧
+      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.powAddTwo n C₀ (ex n j)) yo ∧
       dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (yo B.X)) ≤ ε * s.lam := by
   filter_upwards [Arithmetic.ScaleRegime.subIff_6,
     Arithmetic.ScaleRegime.arithmeticSubIff_4 n h₀] with s hs hat 𝒮 j hj B G y R D D' ε ε' ς e hG hy move

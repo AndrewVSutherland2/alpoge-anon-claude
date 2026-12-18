@@ -66,7 +66,7 @@ theorem characterEqFinrank (hI : SubgroupFiniteDimensionalCondition) [FiniteDime
 
 theorem galIdentity_6 [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(L/K) V)
     (h1 : Module.finrank ℂ V = 1) :
-    ∃ ψ : subgroupGal K M →* ℂˣ, ∀ g, galInProof_5 M ρ g = artinLSeries_3 (subgroupGal K M) ψ g := by
+    ∃ ψ : subgroupGal K M →* ℂˣ, ∀ g, galInProof_5 M ρ g = inducedLinearCharacter (subgroupGal K M) ψ g := by
   refine ⟨(Units.map (LinearMap.det : (V →ₗ[ℂ] V) →* ℂ)).comp
     ((Representation.asGroupHom ρ).comp (mulIdentity_44 L M)), fun g => ?_⟩
   refine congrArg (fun F => subtypeToMonoidHom (subgroupGal K M) F g) (funext fun h => ?_)

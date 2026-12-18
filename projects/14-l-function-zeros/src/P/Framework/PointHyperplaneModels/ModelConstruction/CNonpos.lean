@@ -52,11 +52,11 @@ theorem powBoundInProof_319 [IsAlgClosed K] (hM : M.mass = 1) (h₁ : IsBoxSum Y
       -(2 * (p + 1)) * polynomialMvPolynomial_2 (W.f 0) (W.h 0) Φ.H₀ + 4 * ((p + 1) * radius (W.f 0)) ^ 2 := by
   have o := eqOrNeElim Y 0
   have kf := eqOrNeExacts h₁.1.symm 0 0
-  have hMap := eqOrNeExacts_2 h₁.1.symm 0 0
+  have argumentInProof_413 := eqOrNeExacts_2 h₁.1.symm 0 0
   have a₁ := v₁ (by rw [h₁.2.1]; exact o.stepInProof o.constSmul kf)
-  have a₂ := v₂ (by rw [h₂.differentiableGtEval.1]; exact o.stepInProof o.constSmul hMap)
+  have a₂ := v₂ (by rw [h₂.differentiableGtEval.1]; exact o.stepInProof o.constSmul argumentInProof_413)
   rw [h₁.2.1, boxMidIdentityEq (Y.f 0), o.xIdentity_4 kf] at a₁
-  rw [h₂.differentiableGtEval.1, boxMidIdentityEq (Y.f 0), o.xIdentity_4 hMap, (eqOrNeElim W 0).addMonoidAlgebraEqSupport] at a₂
+  rw [h₂.differentiableGtEval.1, boxMidIdentityEq (Y.f 0), o.xIdentity_4 argumentInProof_413, (eqOrNeElim W 0).addMonoidAlgebraEqSupport] at a₂
   have n₁ := h₁.2.1 ▸ powEqMatrix (Y.f 0) (W.f 0)
   have n₂ := h₂.differentiableGtEval.1 ▸ powEqMatrix (Y.f 0) (W.h 0)
   rw [(eqOrNeElim W 0).matrixIdentity_61 (eqOrNeExacts h₁.1 0 0), (eqOrNeElim W 0).addMonoidAlgebraEqSupport] at n₂

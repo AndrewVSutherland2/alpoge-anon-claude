@@ -30,15 +30,15 @@ def AlgebraMapRedCondition_2 : Prop := FrameConditionEtaleCoordinates fun L Ω F
   (β ∈ S.rangeBound → logLeNatAbs (m (M.par (S.topInProof β))) = M.lengthInProof β - logLeNatAbs (b c))
 
 def RangeBoundCutOutInWeightCondition : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ _ b S M => ∀ β ∈ S.rangeBound, ∀ c, M.SubmoduleSubmoduleConditionCondition b β c →
-  ∃ C : CutOutInWeightImpl L Ω F, SubalgebraEndTopIntIdemData b M β c C
+  ∃ C : RationalComponent L Ω F, SubalgebraEndTopIntIdemData b M β c C
 
-def RangeBoundCutOutInWeightCondition_3 : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ _ b S M => ∀ β ∈ S.rangeBound, ∀ c (C : CutOutInWeightImpl L Ω F),
+def RangeBoundCutOutInWeightCondition_3 : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ _ b S M => ∀ β ∈ S.rangeBound, ∀ c (C : RationalComponent L Ω F),
   SubalgebraEndTopIntIdemData b M β c C → ∀ l a (e e₁ e₂ : Ω), C.m (e • a) = 1 → M.v β.1 (e₁ • a) = 1 → M.v (S.topInProof β).1 (e₂ • a) = 1 →
     ∑ᶠ (x) (_ : M.Over x β ∧ C.τ x = l), x.valuationIdentity a = (C.pt l).valuationIdentity (C.red (e • a)) +
       (if l = none then β.2.valuationIdentity (M.red β.1 (e₁ • a)) else 0) +
       if l = some 0 then (S.topInProof β).2.valuationIdentity (M.red (S.topInProof β).1 (e₂ • a)) else 0
 
-def RangeBoundCutOutInWeightCondition_2 : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ _ b S M => ∀ β ∈ S.rangeBound, ∀ c (C : CutOutInWeightImpl L Ω F),
+def RangeBoundCutOutInWeightCondition_2 : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ _ b S M => ∀ β ∈ S.rangeBound, ∀ c (C : RationalComponent L Ω F),
   SubalgebraEndTopIntIdemData b M β c C → ∀ w : Valuation F ℝ≥0, (∀ e, w (algebraMap Ω F e) = b e) → (∀ a ∈ M.idealMvPowerSeries β, w a ≤ 1) →
     ∃ l, ∀ a, (∀ x, M.Over x β → C.τ x = l → x.oneLeFinrank 0 a) → C.m a ≤ 1 → (l = none → M.v β.1 a ≤ 1) →
       (l = some 0 → M.v (S.topInProof β).1 a ≤ 1) → w a ≤ 1
@@ -48,14 +48,14 @@ def RangeBoundValuationCondition : Prop := FrameConditionEtaleCoordinates fun _ 
     ∀ a, (∀ x, M.Over x β → b c < b (x.val (M.par β)) → x.oneLeFinrank 0 a) → m a ≤ 1 → M.v β.1 a ≤ 1 → w a ≤ 1
 
 def CutOutInWeightCondition_2 : Prop := ∀ (L Ω F : Type) [Field L] [Field Ω] [Field F] [Algebra Ω F] (S : FintFieldAlgRedData L)
-  (E : Finset S.endInProof) (C : E → CutOutInWeightImpl L Ω F), S.RangeBoundTopCondition_5 E → Nonempty (S.RingExpCharProveClosedDistance C)
+  (E : Finset S.endInProof) (C : E → RationalComponent L Ω F), S.RangeBoundTopCondition_5 E → Nonempty (S.RingExpCharProveClosedDistance C)
 
 def CutOutInWeightEtaleCoordinates : Prop := ∀ (L Ω F : Type) [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F] (S : FintFieldAlgRedData L)
-  (E : Finset S.endInProof) (C : E → CutOutInWeightImpl L Ω F), S.RangeBoundTopCondition_5 E → ∀ (I : S.RingExpCharProveClosedDistance C) (M : EtaleCoordinates Ω F S), ∃ sp p, EtaleCoordinatesCutOutInWeightData M I sp p
+  (E : Finset S.endInProof) (C : E → RationalComponent L Ω F), S.RangeBoundTopCondition_5 E → ∀ (I : S.RingExpCharProveClosedDistance C) (M : EtaleCoordinates Ω F S), ∃ sp p, EtaleCoordinatesCutOutInWeightData M I sp p
 
 def CutOutInWeightTopPosCondition (r : ∀ (L Ω F : Type) [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F]
     (_ : Valuation Ω ℝ≥0) (S : FintFieldAlgRedData L), EtaleCoordinates Ω F S → Prop) : Prop :=
-  FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ _ b S M => ∀ (E : Finset S.endInProof) (c : S.endInProof → Ω) (C : E → CutOutInWeightImpl L Ω F) (I : S.RingExpCharProveClosedDistance C) sp p,
+  FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ _ b S M => ∀ (E : Finset S.endInProof) (c : S.endInProof → Ω) (C : E → RationalComponent L Ω F) (I : S.RingExpCharProveClosedDistance C) sp p,
     S.RangeBoundTopCondition_5 E → (∀ e : E, SubalgebraEndTopIntIdemData b M e.1 (c e.1) (C e)) → EtaleCoordinatesCutOutInWeightData M I sp p → r L Ω F b I.topPos (M.isIntegralAdjoin I sp p)
 
 def ArithmeticCondition_294 : Prop := CutOutInWeightTopPosCondition fun _ _ _ _ _ _ _ _ b _ M => ValuationAlgebraMapInjRedData b M.toValuationRedRedData ∧ M.AlgebraMapCondition_3 b
@@ -128,7 +128,7 @@ def EtaleCoordinatesNewCondition_3 : Prop := FrameConditionEtaleCoordinates fun 
     (∀ β ∈ S.rangeBound, β ∈ E ∨ S.topInProof β ∈ E ↔ q (S.d β.1) ∧ q (S.d (S.topInProof β).1)) ∧ ValuationEtaleCoordinatesSlopePar b M' ∧ EtaleCoordinatesNewAllNewData e E new ∧
       ∀ j, IntegralIdentityLogCondition L b j → M.IsAlgebraicInlIdentityCondition j → M'.IsAlgebraicInlIdentityCondition j
 
-def CountImpl : Prop := ∀ (L : Type) [Field L] (S : FintFieldAlgRedData L) (E : Finset S.endInProof), S.submonoidMatrix → S.GenusCondition_4 → 0 < ∑ i, S.d i →
+def EdgeCardLtVertexCard : Prop := ∀ (L : Type) [Field L] (S : FintFieldAlgRedData L) (E : Finset S.endInProof), S.submonoidMatrix → S.GenusCondition_4 → 0 < ∑ i, S.d i →
   S.RangeBoundTopCondition_5 E → E.Nonempty → (∀ β ∈ E, S.d β.1 = 0 ∧ S.d (S.topInProof β).1 = 0) →
     E.card < {i | ∃ β : S.endInProof, β.1 = i ∧ (β ∈ E ∨ S.topInProof β ∈ E)}.ncard
 
@@ -148,42 +148,42 @@ def PrimePullCondition : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _
   ∃ (S' : FintFieldAlgRedData L) (M' : EtaleCoordinates Ω F S'), ValuationEtaleCoordinatesSlopePar b M' ∧ ∃ β' ∈ S'.rangeBound, M'.v β'.1 = M.v β.1 ∧
     (∀ a, β'.2.valuationIdentity (M'.red β'.1 a) = β.2.valuationIdentity (M.red β.1 a)) ∧ M.differentialEqAevalAeval β - η ≤ M'.lengthInProof β' ∧ M'.lengthInProof β' ≤ M.differentialEqAevalAeval β
 
-def BirationalLiftConditionCondition : Prop := GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → ModelDominatesCondition
-def GroundCoreConditionCondition_2 : Prop := GroundImpl → ValuationSubringOverCondition_2 → EtaleCoordinatesSubsemiringDep
-def GroundCoreConditionCondition : Prop := GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → ModelValuationSubringCondition
-def FilterConditionFreeRingCondition : Prop := GroundImpl → ValuationSubringOverCondition_2 → ModelDominatesCondition → ModelValuationSubringCondition → CoeffFrameCondition
-def CoreCondition_4 : Prop := GroundImpl → ValuationSubringOverCondition_2 → EtaleCoordinatesSubsemiringDep → CoeffFrameCondition → ArithmeticSubringConditionCondition_2
+def BirationalLiftConditionCondition : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → ModelDominatesCondition
+def GroundCoreConditionCondition_2 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → EtaleCoordinatesSubsemiringDep
+def GroundCoreConditionCondition : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → ModelValuationSubringCondition
+def FilterConditionFreeRingCondition : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → ModelDominatesCondition → ModelValuationSubringCondition → CoeffFrameCondition
+def CoreCondition_4 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → EtaleCoordinatesSubsemiringDep → CoeffFrameCondition → ArithmeticSubringConditionCondition_2
 def UniformCondition : Prop := CardInjectiveSupportMonomialPrimes → IsAlgClosedCharZeroCondition
-def GroundCondition_24 : Prop := GroundImpl → ValuationSubringOverCondition_2 → ModelDominatesCondition → AlgebraMapRedCondition_2
-def GroundCondition_25 : Prop := GroundImpl → ValuationSubringOverCondition_2 → IsAlgClosedCharZeroCondition → AlgebraMapRedCondition_2 → RangeBoundCutOutInWeightCondition
-def GroundCondition_20 : Prop := GroundImpl → ValuationSubringOverCondition_2 → AlgebraMapRedCondition_2 → RangeBoundCutOutInWeightCondition_3
-def GroundCondition_18 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundValuationCondition
-def GroundCondition_14 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundValuationCondition → RangeBoundCutOutInWeightCondition_2
+def GroundCondition_24 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → ModelDominatesCondition → AlgebraMapRedCondition_2
+def GroundCondition_25 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → IsAlgClosedCharZeroCondition → AlgebraMapRedCondition_2 → RangeBoundCutOutInWeightCondition
+def GroundCondition_20 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → AlgebraMapRedCondition_2 → RangeBoundCutOutInWeightCondition_3
+def GroundCondition_18 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundValuationCondition
+def GroundCondition_14 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundValuationCondition → RangeBoundCutOutInWeightCondition_2
 def GroundCondition_19 : Prop := CutOutInWeightCondition_2
 def GroundCondition_10 : Prop := CutOutInWeightEtaleCoordinates
-def GroundCondition_27 : Prop := GroundImpl → ValuationSubringOverCondition_2 → AlgebraMapRedCondition_2 → RangeBoundCutOutInWeightCondition_2 → ArithmeticCondition_294
-def GroundCondition_32 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundCutOutInWeightCondition_3 → ArithmeticCondition_211
-def GroundCondition_5 : Prop := GroundImpl → ValuationSubringOverCondition_2 → ArithmeticCondition_270
+def GroundCondition_27 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → AlgebraMapRedCondition_2 → RangeBoundCutOutInWeightCondition_2 → ArithmeticCondition_294
+def GroundCondition_32 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundCutOutInWeightCondition_3 → ArithmeticCondition_211
+def GroundCondition_5 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → ArithmeticCondition_270
 def GroundCondition_21 : Prop := RangeBoundCutOutInWeightCondition → CutOutInWeightCondition_2 → CutOutInWeightEtaleCoordinates → ArithmeticCondition_294 → ArithmeticCondition_211 → ArithmeticCondition_270 → EtaleCoordinatesNewCondition
 def GroundCondition_23 : Prop := GenusRangeBoundCondition_2 → EtaleCoordinatesNewCondition_2
-def GroundCondition_7 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundTopCondition_8
-def GroundCondition_22 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundTopCondition_11
-def GroundCondition_12 : Prop := GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → RangeBoundGenusCondition_2
-def GroundCondition_8 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundGenusCondition_2 → RangeBoundTopCondition_7
-def GroundCondition_28 : Prop := GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → RangeBoundTopCondition_8 → RangeBoundTopCondition_7 → RangeBoundTopCondition_10
-def GroundCondition_26 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundGenusCondition_2 → RangeBoundTopCondition_10 → RangeBoundTopCondition_9
+def GroundCondition_7 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundTopCondition_8
+def GroundCondition_22 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundTopCondition_11
+def GroundCondition_12 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → RangeBoundGenusCondition_2
+def GroundCondition_8 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundGenusCondition_2 → RangeBoundTopCondition_7
+def GroundCondition_28 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → RangeBoundTopCondition_8 → RangeBoundTopCondition_7 → RangeBoundTopCondition_10
+def GroundCondition_26 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundGenusCondition_2 → RangeBoundTopCondition_10 → RangeBoundTopCondition_9
 def GroundCondition_6 : Prop := GenusRangeBoundCondition_2 → TopToExtCondition_2
-def GroundCondition_31 : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundTopCondition_8 → RangeBoundTopCondition_11 → TopToExtCondition
-def CanonConditionSpanConditionCondition : Prop := GroundImpl → ValuationSubringOverCondition_2 → RangeBoundTopCondition_9 → TopToExtCondition_2 → TopToExtCondition → IsAlgebraicCondition
-def GroundCountCondition : Prop := GroundImpl → ValuationSubringOverCondition_2 → SubDegLowFlagData
-def GroundCountCondition_2 : Prop := GroundImpl → ValuationSubringOverCondition_2 → ArithmeticSubringConditionCondition_2 → AlgebraMapRedCondition_2 → SubDegLowFlagData → SubmoduleFinrankBoundCondition_2
+def GroundCondition_31 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundTopCondition_8 → RangeBoundTopCondition_11 → TopToExtCondition
+def CanonConditionSpanConditionCondition : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → RangeBoundTopCondition_9 → TopToExtCondition_2 → TopToExtCondition → IsAlgebraicCondition
+def GroundCountCondition : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → SubDegLowFlagData
+def GroundCountCondition_2 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → ArithmeticSubringConditionCondition_2 → AlgebraMapRedCondition_2 → SubDegLowFlagData → SubmoduleFinrankBoundCondition_2
 def CountCondition_2 : Prop := EtaleCoordinatesNewCondition → SubDegLowFlagData → SubmoduleFinrankBoundCondition_2 → EtaleCoordinatesNewCondition_3
-def LiftCountCondition : Prop := GenusRangeBoundCondition_2 → CountImpl
+def LiftCountCondition : Prop := GenusRangeBoundCondition_2 → EdgeCardLtVertexCard
 def CountGroundCondition : Prop := GenusRangeBoundCondition_2 → AddSubgroupRealCondition
 def CountGroundCondition_3 : Prop := ValuationSubringOverCondition_2 → MvPolynomialIsPreconnectedCondition → IsAlgebraicCondition → SubmoduleFinrankBoundCondition_2 → GenusConditionEtaleCoordinates_4
-def CountGroundCondition_2 : Prop := ValuationSubringOverCondition_2 → MvPolynomialIsPreconnectedCondition → EtaleCoordinatesNewCondition_2 → IsAlgebraicCondition → SubmoduleFinrankBoundCondition_2 → EtaleCoordinatesNewCondition_3 → CountImpl → AddSubgroupRealCondition → GenusConditionRangeBoundCondition
+def CountGroundCondition_2 : Prop := ValuationSubringOverCondition_2 → MvPolynomialIsPreconnectedCondition → EtaleCoordinatesNewCondition_2 → IsAlgebraicCondition → SubmoduleFinrankBoundCondition_2 → EtaleCoordinatesNewCondition_3 → EdgeCardLtVertexCard → AddSubgroupRealCondition → GenusConditionRangeBoundCondition
 def ArithmeticAbelianHeightsCondition_19 : Prop := ValuationSubringOverCondition_2 → GenusConditionEtaleCoordinates_2 → EtaleCoordinatesNewCondition_2 → EtaleCoordinatesNewCondition_3 → GenusConditionEtaleCoordinates_4 → GenusConditionRangeBoundCondition → GenusConditionEtaleCoordinates
-def GroundCondition_29 : Prop := GroundImpl → ValuationSubringOverCondition_2 → AlgebraMapRedCondition_2 → EtaleCoordinatesNewCondition → EtaleCoordinatesNewCondition_2 → IsAlgebraicCondition → PrimePullCondition
-def GroundCondition_11 : Prop := GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → PrimePullCondition → TopIdentityCondition
+def GroundCondition_29 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → AlgebraMapRedCondition_2 → EtaleCoordinatesNewCondition → EtaleCoordinatesNewCondition_2 → IsAlgebraicCondition → PrimePullCondition
+def GroundCondition_11 : Prop := ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → PrimePullCondition → TopIdentityCondition
 
 end Arithmetic.FunctionFieldCurves.SkelParTheory

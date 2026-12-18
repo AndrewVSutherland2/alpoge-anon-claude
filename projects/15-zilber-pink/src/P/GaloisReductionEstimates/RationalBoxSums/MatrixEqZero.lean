@@ -39,8 +39,8 @@ theorem pairwiseEqDist {A : ArithmeticGaussianGeometry} {σ : Type} [DecidableEq
     have hjl : Disjoint (L j) (l.toFinset.biUnion L) :=
       (Finset.disjoint_biUnion_right _ _ _).mpr fun k hk => hp.1 k (List.mem_toFinset.mp hk)
     have hon : ∀ u : σ → A.M.F, (∀ k, RenamingDisjointCondition (L k) (u k)) →
-        (FamElimInrDepNilData.cardLeMul (L j)).subalgebraMvPolynomial A.toGaussianGeometry ((l.map u).foldr (· ⊞₂ ·) 0) := fun u hu => by
-      show StepIntegrableCondition _ (L j) ((1 : mixedRenamingGroup)⁻¹ • (l.map u).foldr (· ⊞₂ ·) 0)
+        (RenamedBlock.ofFinset (L j)).InvSmulStepsMemDisjointStepClosure A.toGaussianGeometry ((l.map u).foldr (· ⊞₂ ·) 0) := fun u hu => by
+      show StepsMemDisjointStepClosure _ (L j) ((1 : mixedRenamingGroup)⁻¹ • (l.map u).foldr (· ⊞₂ ·) 0)
       rw [inv_one, one_smul]
       exact RenamingDisjointCondition.existsMvPolynomialAeval (foldrMemK_2 (isClosedInProof _).1 u l fun k hk =>
         (hu k).mono (Finset.subset_biUnion_of_mem L (List.mem_toFinset.mpr hk))) hjl
@@ -48,7 +48,7 @@ theorem pairwiseEqDist {A : ArithmeticGaussianGeometry} {σ : Type} [DecidableEq
       ⟨⟨(isClosedInProof _).1.zero, L2Filtration.valueEqZero_6⟩, fun c u hu => ⟨(isClosedInProof _).1.smul c u hu.1, by
         rw [L2Filtration.mulIdentity_2, hu.2, mul_zero]⟩, fun u hu v hvImpl => ⟨(isClosedInProof _).1.box u hu.1 v hvImpl.1, by
         rw [L2Filtration.addIdentity, hu.2, hvImpl.2, add_zero]⟩⟩
-    have h := (distIdentity_23 (B := FamElimInrDepNilData.cardLeMul (L j)) hK (fun x hx => ⟨matrixCondition_2 hx.2, LevelLift.subringIff.mpr hx.1⟩)
+    have h := (distIdentity_23 (B := RenamedBlock.ofFinset (L j)) hK (fun x hx => ⟨matrixCondition_2 hx.2, LevelLift.subringIff.mpr hx.1⟩)
       (x := y j) (x' := b j) ⟨hy j, hy0 j⟩ ⟨hb j, hb0Impl j⟩ (hon y hy) (hon b hb)).1
     rw [h, ih hp.2]
 

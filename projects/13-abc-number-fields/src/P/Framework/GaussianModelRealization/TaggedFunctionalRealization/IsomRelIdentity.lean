@@ -23,9 +23,9 @@ theorem matrixIdentity_734 (v : Matrix ρ κ R) (v' : Matrix ρ κ' R) (U : κ �
 theorem subGt_17 (v : Matrix ρ κ R) (U U' : κ → M.Sub Unit) :
     isUnitGtElim v (fun i => U i ⊔ U' i) = isUnitGtElim v U ⊔ isUnitGtElim v U' := by
   rw [subIdentity_17, subIdentity_17, subIdentity_17, subIdentity_10]
-  exact Sub.subDirectSumSubmodules _ _ _
+  exact Sub.map_sup _ _ _
 
-theorem productSubmodulesUniqueGt {v : Matrix ρ κ R} (h : ValuationSubringFintyCondition v) (V : M.Sub Unit) : isUnitGtElim v (fun _ => V) = V.pow ρ := by
+theorem isUnitGtElim_const_eq_pow {v : Matrix ρ κ R} (h : ValuationSubringFintyCondition v) (V : M.Sub Unit) : isUnitGtElim v (fun _ => V) = V.pow ρ := by
   have hpi : pi (fun _ : κ => V) = V.pow (Unit × κ) :=
     aEqB fun x => by simp only [submoduleSystemIff, aevalMemSubmodule_3, Prod.forall, Unique.forall_iff]
   obtain ⟨s, hs⟩ := h
@@ -70,7 +70,7 @@ theorem relEqENNReal_4 {φ φ' : ℝ} (h : φ ≤ φ') (v : Matrix ρ κ ℤ) (l
     R.N.rel (isUnitGtElim v (fun i => R.U (l i)) ⊔ (R.idealMvPowerSeries φ).pow ρ) ((R.idealMvPowerSeries φ').pow ρ) =
       ENNReal.ofReal (τ.r φ v l + Fintype.card ρ * (φ' - φ)) := by
   classical
-  rw [← τ.matrixEqCard_3 φ φ' h, ← R.value, ← productSubmodulesUniqueGt (v := 1) (matrixIff_11.2 ⟨1, one_mul _⟩),
+  rw [← τ.matrixEqCard_3 φ φ' h, ← R.value, ← isUnitGtElim_const_eq_pow (v := 1) (matrixIff_11.2 ⟨1, one_mul _⟩),
     ← matrixIdentity_734]
   congr 2
   funext i
@@ -92,7 +92,7 @@ theorem relEqENNReal_9 (φ : ℝ) (l : T) :
     R.N.rel (R.U l) (R.idealMvPowerSeries φ) = ENNReal.ofReal (τ.r φ (fun _ _ : Unit => 1) fun _ => l) := by
   have h : ValuationSubringFintyCondition (Matrix.of fun _ _ : Unit => (1 : ℤ)) := ⟨Matrix.of fun _ _ => 1, by simp [Matrix.mul_apply]⟩
   have hvImpl := R.value φ (Matrix.of fun _ _ : Unit => (1 : ℤ)) fun _ => l
-  rwa [productSubmodulesUniqueGt h, nIdentity, nIdentity] at hvImpl
+  rwa [isUnitGtElim_const_eq_pow h, nIdentity, nIdentity] at hvImpl
 
 theorem relEqENNReal_46 (ϑ φ : ℝ) (v : Matrix ρ κ ℤ) (a : κ → T × ℝ) :
     R.N.rel (isUnitGtElim v fun i => R.subInProof_2 (τ.ofRealNeTop ϑ (a i))) ((R.idealMvPowerSeries (φ - ϑ)).pow ρ) =

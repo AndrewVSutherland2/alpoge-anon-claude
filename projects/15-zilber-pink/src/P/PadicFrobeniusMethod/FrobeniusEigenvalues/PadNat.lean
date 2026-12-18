@@ -16,7 +16,7 @@ variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ}
 section
 variable {s : matrixInProof_3.DepTauCardDepData} {E : Matrix (Fin s.N) (Fin D.n) ℂ}
 def prodMemF (s : matrixInProof_3.DepTauCardDepData) (E : Matrix (Fin s.N) (Fin D.n) ℂ) (y : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition s.N ℂ := ad s.L ℂ (E *ᵥ (I • comapIdentity y))
-theorem matrixInProof_78 {u v : MatrixMvPolynomialCondition s.N ℂ} (h : ∀ a b, (s.w a : ℕ) + s.w b = 2 → u a = 0 ∨ v b = 0) : u ⬝ᵥ isKillingDistinct s.L ℂ *ᵥ v = 0 := by
+theorem matrixInProof_78 {u v : MatrixMvPolynomialCondition s.N ℂ} (h : ∀ a b, (s.w a : ℕ) + s.w b = 2 → u a = 0 ∨ v b = 0) : u ⬝ᵥ killingMatrix s.L ℂ *ᵥ v = 0 := by
   simp only [dotProduct, mulVec, mul_sum]
   refine sum_eq_zero fun a _ => sum_eq_zero fun b _ => ?_
   by_cases c : (s.w a : ℕ) + s.w b = 2
@@ -25,7 +25,7 @@ theorem matrixInProof_78 {u v : MatrixMvPolynomialCondition s.N ℂ} (h : ∀ a 
     have := s.grImpl a j i (left_ne_zero_of_mul z)
     have := s.grImpl b i j (right_ne_zero_of_mul z)
     omega)
-  simp [isKillingDistinct, this]
+  simp [killingMatrix, this]
 variable (F : Frame s y E)
 include F
 theorem surjectiveMulVec (v : MatrixMvPolynomialCondition s.N ℂ) : ∃ z, E *ᵥ z = v :=
@@ -49,13 +49,13 @@ theorem valueEqZero_597 {Z : MatrixMvPolynomialCondition s.N ℂ} (f : filterPad
   refine sum_eq_zero (s := univ) fun c _ => mul_eq_zero.2 ((eq_or_ne (s.w c) 0).symm.imp (fun x => f a c (h ▸ x.bot_lt)) fun x => ?_)
   rw [← row F x, pm, ofRealIdentity_2, pow_two]
   simp [mulVec_smul, smul_mulVec, sub_mulVec, ← mulVec_mulVec, valueEqZero_5]
-theorem matrixMembership (k : (isKillingDistinct s.L ℚ).det ≠ 0) : SubalgebraEndIdemSupportIdentityData s.w (prodMemF s E y) := fun i j l => by
-  have nd : ∀ u : MatrixMvPolynomialCondition s.N ℂ, (∀ v, u ⬝ᵥ isKillingDistinct s.L ℂ *ᵥ v = 0) → u = 0 := fun u h => eq_zero_of_vecMul_eq_zero (M := isKillingDistinct s.L ℂ)
+theorem matrixMembership (k : (killingMatrix s.L ℚ).det ≠ 0) : SubalgebraEndIdemSupportIdentityData s.w (prodMemF s E y) := fun i j l => by
+  have nd : ∀ u : MatrixMvPolynomialCondition s.N ℂ, (∀ v, u ⬝ᵥ killingMatrix s.L ℂ *ᵥ v = 0) → u = 0 := fun u h => eq_zero_of_vecMul_eq_zero (M := killingMatrix s.L ℂ)
     (fun z => k (Rat.cast_injective (α := ℂ) (((Rat.castHom ℂ).map_det _).trans ((congrArg det (Matrix.ext fun _ _ =>
       Rat.cast_intCast _)).trans (z.trans Rat.cast_zero.symm)))))
     (funext fun a => (dotProduct_single_one _ a).symm.trans ((dotProduct_mulVec _ _ _).symm.trans (h (Pi.single a 1))))
   have sk := vecMulTransposeDotProductMulVecEq (L := s.L) (E *ᵥ (I • comapIdentity y))
-  change ∀ u v, (prodMemF s E y *ᵥ u) ⬝ᵥ _ = -(u ⬝ᵥ isKillingDistinct s.L ℂ *ᵥ prodMemF s E y *ᵥ v) at sk
+  change ∀ u v, (prodMemF s E y *ᵥ u) ⬝ᵥ _ = -(u ⬝ᵥ killingMatrix s.L ℂ *ᵥ prodMemF s E y *ᵥ v) at sk
   have mid : ∀ v a, s.w a ≠ 2 → (prodMemF s E y *ᵥ prodMemF s E y *ᵥ v - prodMemF s E y *ᵥ v) a = 0 := fun v a h => by
     obtain ⟨z, rfl⟩ := surjectiveMulVec F v
     have : ad D.L ℂ (I • comapIdentity y) * ad D.L ℂ (I • comapIdentity y) - ad D.L ℂ (I • comapIdentity y) = (2 : ℂ) • D.natDegreeNeEval_2 y := by

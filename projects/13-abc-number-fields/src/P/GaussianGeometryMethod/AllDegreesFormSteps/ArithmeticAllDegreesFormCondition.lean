@@ -8,20 +8,20 @@ namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod
 
 def HeightTransferCondition_16 : Prop := NumberFieldPrimesCondition → NumberFieldCondition_3
 def HeightTransferCondition_22 : Prop := NumberFieldExpCondition_2
-def HeightTransferCondition : Prop := NumberFieldCondition_3 → HeightTransferImpl
+def HeightTransferCondition : Prop := NumberFieldCondition_3 → ReductionTransfer
 def HeightTransferCondition_23 : Prop := ArithmeticAllDegreesFormCondition_12
 def HeightTransferCondition_8 : Prop := TypCondition_2
 def HeightTransferCondition_11 : Prop := SubmoduleDecCondition
 def HeightTransferCondition_14 : Prop := SubmoduleFamCondition
 def HeightTransferCondition_15 : Prop := SubmoduleElimCondition
-def HeightTransferCondition_26 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleFamCondition_2
-def HeightTransferCondition_9 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleDecCondition → SubmoduleCardCondition_7
+def HeightTransferCondition_26 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleFamCondition_2
+def HeightTransferCondition_9 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleDecCondition → SubmoduleCardCondition_7
 def HeightTransferCondition_12 : Prop := NumberFieldCondition_3 → NumberFieldExpCondition_2 → PminInjectiveCondition
 def HeightTransferCondition_13 : Prop := NumberFieldCondition_3 → TypCondition_2 → PminInjectiveCondition → SubmoduleTopCondition
-def HeightTransferCondition_10 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleLocCondition_2
+def HeightTransferCondition_10 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleLocCondition_2
 def HeightTransferCondition_19 : Prop := SubmoduleLocCondition_4
-def HeightTransferCondition_27 : Prop := NumberFieldCondition_3 → HeightTransferImpl → SubmoduleLocCondition_4 → SubgroupEquivCardCondition
-def HeightTransferCondition_20 : Prop := HeightTransferImpl → SubgroupEquivCardCondition → SubgroupEquivCondition
+def HeightTransferCondition_27 : Prop := NumberFieldCondition_3 → ReductionTransfer → SubmoduleLocCondition_4 → SubgroupEquivCardCondition
+def HeightTransferCondition_20 : Prop := ReductionTransfer → SubgroupEquivCardCondition → SubgroupEquivCondition
 def HeightTransferCondition_18 : Prop := PlaceMatrixCondition
 def HeightTransferCondition_17 : Prop := TypCondition_2 → SubmoduleDecCondition → SubmoduleCondition_15
 def TypConditionCardConditionCondition_2 : Prop := MetricSpaceDistCondition
@@ -199,22 +199,22 @@ private theorem arithmeticAllDegreesForm_51 {g : Nat.Primes → ℝ} {X X' : ℝ
 
 theorem oneBoundBoundedDegree : HeightTransferCondition := by
   intro mk A n S y y' hy hy'
-  obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
+  obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
   obtain ⟨closeInProof, hHy_3, hHy_2⟩ := hy'
   have hc := S.bGt.nonneg
   have hR : (1 : ℝ) ≤ S.ratFuncSubmodule := by exact_mod_cast S.one_le
   have hη := S.hValuePos_2
-  obtain ⟨hcol, hdist, hip⟩ := S.bGt.box.box y y' S.ratFuncSubmodule S.one_le xEqZero closeInProof ly hHy_3
-  have D0Impl := A.valueNonneg_4 xEqZero
+  obtain ⟨hcol, hdist, hip⟩ := S.bGt.box.box y y' S.ratFuncSubmodule S.one_le argumentInProof_444 closeInProof ly hHy_3
+  have D0Impl := A.valueNonneg_4 argumentInProof_444
   have hSubtypeDistinct_4 := A.valueNonneg_4 closeInProof
-  have hBoxIdentity_7 := A.valueNonneg_4 (xEqZero.box closeInProof)
-  have differentiableOnEqExp : Real.log (2 * S.ratFuncSubmodule) ≤ 2 * S.ratFuncSubmodule :=
+  have hBoxIdentity_7 := A.valueNonneg_4 (argumentInProof_444.box closeInProof)
+  have argumentInProof_397 : Real.log (2 * S.ratFuncSubmodule) ≤ 2 * S.ratFuncSubmodule :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   have hmgImpl : S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.lamBinEntropy := by
     calc S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.c₀ * S.ratFuncSubmodule * (2 * S.ratFuncSubmodule) := by gcongr
       _ = S.lamBinEntropy := by rw [SubReadSurjReadData.lamBinEntropy]; ring
   have hLeTransIdentity_16 : 0 ≤ S.lamBinEntropy := by rw [SubReadSurjReadData.lamBinEntropy]; positivity
-  have hX : PrimePadicValNatCondition (fun ℓ => A.B.scalarColumnImage ℓ y y') (2 * S.TrdegOverCondition + S.lamBinEntropy) := arithmeticAllDegreesForm_51 hcol (by linarith)
+  have hX : PrimePadicValNatCondition (fun ℓ => A.B.localBoxSumDefect ℓ y y') (2 * S.TrdegOverCondition + S.lamBinEntropy) := arithmeticAllDegreesForm_51 hcol (by linarith)
   have hempty := hcol.2 ∅
   rw [Finset.sum_empty] at hempty
   refine ⟨by linarith, div_nonneg (by linarith) hη.le, ?_⟩
@@ -345,7 +345,7 @@ theorem hyHR : HeightTransferCondition_26 := by
   have d2 : dist (A.resInProof P y') (S.mvPolynomialEqAeval w b P E) ≤ e' := h2.2 E hE
   have heImpl : 0 ≤ e' := dist_nonneg.trans d2
   have hL := hEvalGtElim S P w E hP h1.1 hE.1
-  obtain ⟨hdist, hna, charZeroSubEqZero, hgam⟩ := hL.metric a b
+  obtain ⟨hdist, hna, argumentInProof_395, hgam⟩ := hL.metric a b
   obtain ⟨-, hnb, hmb, -⟩ := hL.metric b a
   have key : ∀ x z : (A.finrankBound P).M.F, |radius x - radius z| ≤ dist x z := fun x z => abs_dist_sub_le x z 0
   have hENNRealGt : ArithmeticProofFramework.totalRank ((A.finrankBound P).M.Sub Unit) = 1 := (A.finrankBound P).mass
@@ -357,7 +357,7 @@ theorem hyHR : HeightTransferCondition_26 := by
     have t := L2Filtration.subLeDist_2 hENNRealGt (A.resInProof P x) (S.mvPolynomialEqAeval w u P E)
     rw [A.resIdentity_2, hu, sub_zero] at t
     exact t.trans hx
-  have hymImpl := spanUniv_33 y e a charZeroSubEqZero d1
+  have hymImpl := spanUniv_33 y e a argumentInProof_395 d1
   have hMIdentity_2 := spanUniv_33 y' e' b hmb d2
   have evalBoundInProof : dist (A.resInProof P y) (A.resInProof P y') ≤ dist y y' := by
     simpa using (A.distBound_3 P).dist_le_mul y y'
@@ -393,7 +393,7 @@ theorem hyHR : HeightTransferCondition_26 := by
       rw [show y.shiftByNegFirstMoment = y.shift (-y.firstMoment) from rfl, A.resIdentity_9, ← A.resIdentity_2 P y]
       rfl
     have hz : (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = S.mvPolynomialEqAeval w a P E := by
-      rw [show (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = (S.mvPolynomialEqAeval w a P E).shift (-(S.mvPolynomialEqAeval w a P E).firstMoment) from rfl, charZeroSubEqZero,
+      rw [show (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = (S.mvPolynomialEqAeval w a P E).shift (-(S.mvPolynomialEqAeval w a P E).firstMoment) from rfl, argumentInProof_395,
         neg_zero]
       simp
     rw [← A.resIdentity_3 P y.shiftByNegFirstMoment, hc, ← hna, ← hz]

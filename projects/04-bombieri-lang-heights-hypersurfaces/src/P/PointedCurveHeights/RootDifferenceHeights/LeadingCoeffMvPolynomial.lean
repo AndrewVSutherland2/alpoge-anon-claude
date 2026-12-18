@@ -57,7 +57,7 @@ theorem ioiEqPow_2 {d : ℕ} (l : Fin d → ℂ) :
 
 end leadingCoeffMvPolynomial
 
-theorem leadingCoeffMvPolynomial : RothUniformConditionCondition_3 := by
+theorem leadingCoeffMvPolynomial : BinaryFormRootTransformOfDiscr := by
   intro hD f d x y V α hd hr hxy hV hV0
   have hf := leadingCoeffMvPolynomial.mvPolynomialEqAlgebraMap_39 (S := ℂ) f d α hd hr (x : ℂ) (y : ℂ)
   have hVC : (V : ℂ) = f.leadingCoeff * ∏ i, ((x : ℂ) - α i * y) := by
@@ -80,7 +80,7 @@ theorem leadingCoeffMvPolynomial : RothUniformConditionCondition_3 := by
     have h := hHomogenize
     rw [hVC] at h
     exact left_ne_zero_of_mul h
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h
     simp [h] at hlc
   obtain ⟨a, b, hab⟩ := hxy
@@ -133,7 +133,7 @@ theorem leadingCoeffMvPolynomial : RothUniformConditionCondition_3 := by
     rw [hetaleCoord, hg, eq_intCast]
   refine ⟨hVC, g, β, hgd, hetaleCoord, ?_, ?_, hβ⟩
   · apply hinj
-    rw [(hD ℤ ℂ g d β hg0 hrgImpl).2, (hD ℤ ℂ f d α rEqZero hr).2, hetaleCoord]
+    rw [(hD ℤ ℂ g d β hg0 hrgImpl).2, (hD ℤ ℂ f d α argumentInProof_438 hr).2, hetaleCoord]
     simp_rw [hβ, div_pow, Finset.prod_div_distrib]
     rw [leadingCoeffMvPolynomial.ioiEqPow_2 (fun i => (x : ℂ) - α i * y), eq_intCast, hVC, mul_pow]
     have hP : (∏ i, ((x : ℂ) - α i * y)) ^ (2 * d - 2) ≠ 0 :=

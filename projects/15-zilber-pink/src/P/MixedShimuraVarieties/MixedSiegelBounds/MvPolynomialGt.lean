@@ -22,7 +22,7 @@ lemma subNeIffGt {A κ : Type} {X : Set A} {θ : A → κ → ℂ} {σ : ℂ ≃
     rtImpl (θ p') = fun i => σ (rtImpl (θ p) i) := by
   rw [mulDivMulLeftEq h.2.2]; ext i; simp [rtImpl]
 lemma neIffDegree {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {σ : ℂ ≃+* ℂ} {T T' : Pt (g + r)}
-    (h : F.ClosedConditionDimCondition_2 (detEqUniv g r) (OptimalSubvarieties.co M) σ T T') : F.ClosedConditionDimCondition_2 (detEqUniv g r) D.θ σ T T' := by
+    (h : F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) σ T T') : F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) D.θ σ T T' := by
   obtain ⟨h1, h2, s, s0, e⟩ := h
   obtain ⟨j, -⟩ := Function.ne_iff.1 (D.evalIffFilter h1)
   refine ⟨h1, h2, s ^ (D.α j).degree, pow_ne_zero _ s0, funext fun i => ?_⟩
@@ -39,8 +39,8 @@ lemma idealSpanIdentity_20 (S : subalgebraInProof_3 r ℚ) (m : PrimrecConstCond
 lemma addIdentity_447 (S S' : Pt r) (o : Ox r) : mvPolynomialGt (S + S') o = mvPolynomialGt S o + mvPolynomialGt S' o := by simp [mvPolynomialGt, add_mulVec]
 lemma mulIdentity_196 (c : ℂ) (S : Pt r) (o : Ox r) : mvPolynomialGt (c • S) o = c * mvPolynomialGt S o := by simp [mvPolynomialGt, smul_mulVec]
 lemma valueEqZero_247 (S : Pt r) : mvPolynomialGt S none = 0 := by simp [mvPolynomialGt, inlIdentity, dotProduct]
-lemma distBoundEqMul (l : submoduleFrame) (b1Impl : B1Impl) (M : ℕ) {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r}
-    (hS : S ∈ submoduleMatrix_6 ℂ 𝔲) (k : elimAddCases g r M) : OptimalSubvarieties.co M (T + distBound_6 g S) k = OptimalSubvarieties.co M T k * ex (mvPolynomialGt S k.1 / 2) := by
+lemma distBoundEqMul (l : submoduleFrame) (b1Impl : B1Impl) (M : ℕ) {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r}
+    (hS : S ∈ submoduleMatrix_6 ℂ 𝔲) (k : elimAddCases g r M) : OptimalSubvarieties.co M (T + lowerRightBlock g S) k = OptimalSubvarieties.co M T k * ex (mvPolynomialGt S k.1 / 2) := by
   have subIsSymm : S.IsSymm := by
     induction hS using Submodule.span_induction with
     | mem x hx => obtain ⟨A, hA, rfl⟩ := hx; exact (hu A hA).map _
@@ -92,7 +92,7 @@ lemma bijectiveGtIdealSpan {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) : ∃ s
   exact li.fintype_card_le_finrank
 
 theorem isAlgebraicLeN (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c 𝒯)
-    {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) : ∃ n : ℕ, ∀ p ∈ detEqUniv g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p, matrixInProof_2 M 𝔲 T ∧
+    {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) : ∃ n : ℕ, ∀ p ∈ upperLeftSiegelDomain g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p, matrixInProof_2 M 𝔲 T ∧
       ∀ (k : snocLast) [NumberField k], ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → (∀ i, rtImpl (D.θ T) i ∈ k) →
         (∀ i, IsAlgebraic ℚ (rtImpl (OptimalSubvarieties.co M T) i)) ∧ (numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T))).ncard ≤ n := by
   classical
@@ -123,13 +123,13 @@ theorem isAlgebraicLeN (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
   let t : s → ℂ := fun m => Complex.log (OptimalSubvarieties.co M p (none, cc none) / OptimalSubvarieties.co M p (some m.1, cc (some m.1))) / (Real.pi * I)
   let S : Pt r := ∑ m : s, t m • (e m).1.map (Rat.cast : ℚ → ℂ)
   have hS : S ∈ submoduleMatrix_6 ℂ 𝔲 := Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, (e m).2, rfl⟩)
-  have W : ∀ T ∈ detEqUniv g r, OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T = _ := fun T h => (((l.extInProof_3 g r).2.2 T h).2.2.2.2.2 𝔲 hu).2.2.2
-  have addMembership : p + distBound_6 g S ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p := W p hp ▸ ⟨S, hS, rfl⟩
+  have W : ∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T = _ := fun T h => (((l.extInProof_3 g r).2.2 T h).2.2.2.2.2 𝔲 hu).2.2.2
+  have addMembership : p + lowerRightBlock g S ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p := W p hp ▸ ⟨S, hS, rfl⟩
   have x0 : ex (0 / 2) = 1 := by simp [ex]
   have elimIff : (Real.pi : ℂ) * I ≠ 0 := mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) I_ne_zero
-  have n0 : OptimalSubvarieties.co M (p + distBound_6 g S) (none, cc none) ≠ 0 := by
+  have n0 : OptimalSubvarieties.co M (p + lowerRightBlock g S) (none, cc none) ≠ 0 := by
     rw [distBoundEqMul l b.hB1 M hu hp hS, valueEqZero_247, x0, mul_one]; exact hc none
-  have n1 : ∀ m ∈ s, OptimalSubvarieties.co M (p + distBound_6 g S) (some m, cc (some m)) = OptimalSubvarieties.co M (p + distBound_6 g S) (none, cc none) := fun m hm => by
+  have n1 : ∀ m ∈ s, OptimalSubvarieties.co M (p + lowerRightBlock g S) (some m, cc (some m)) = OptimalSubvarieties.co M (p + lowerRightBlock g S) (none, cc none) := fun m hm => by
     have : mvPolynomialGt S (some m) = t ⟨m, hm⟩ := by
       have : mvPolynomialGt S (some m) = ∑ a : s, t a * mvPolynomialGt ((e a).1.map (Rat.cast : ℚ → ℂ)) (some m) := by
         simp [S, mvPolynomialGt, sum_mulVec, dotProduct_sum, smul_mulVec]
@@ -140,7 +140,7 @@ theorem isAlgebraicLeN (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
       Complex.exp_log (div_ne_zero (hc _) (hc _)), mul_div_cancel₀ _ (hc _)]
   refine ⟨_, addMembership, ⟨s, cc, hs, n0, n1⟩, fun k _ hz hk => ?_⟩
   have hT := addMembership.1
-  generalize p + distBound_6 g S = T at n0 n1 hk hT ⊢
+  generalize p + lowerRightBlock g S = T at n0 n1 hk hT ⊢
   have sub : numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T)) ⊆ (fun ω : Ox r → ℂ => rtImpl fun i : elimAddCases g r M => OptimalSubvarieties.co M T i * ω i.1) '' Ω := by
     rintro _ ⟨σ, hσ, rfl⟩
     obtain ⟨T', -, -, cjImpl⟩ := b.conjInProof g r M hg.maxIdentity.1 hg.overSpec σ (hσ _ (by rw [SiegelModularVarieties.mvPolynomialInProof_7, powEqMvPolynomial hg.maxIdentity.1]; exact zpow_mem hz _)) T hT

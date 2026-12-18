@@ -22,27 +22,27 @@ theorem resIdentity_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_
     w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e Z)) ⊞₂ w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v Z)) =
       w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry Z) := by
   classical
-  have hnuImpl : ∀ (π : Pl) (i : Fin 2), i ≠ 0 → ¬ e.LimitsPullbackCondition (e (Sum.inl (π, i))) := by
+  have hnuImpl : ∀ (π : Pl) (i : Fin 2), i ≠ 0 → ¬ e.IsUpperCoordinate (e (Sum.inl (π, i))) := by
     rintro π i hi ⟨π', h⟩
     have h' := e.injective h
     simp only [Sum.inl.injEq, Prod.mk.injEq] at h'
     exact hi h'.2.symm
-  have hIsUnitEqMapNonunit : ∀ j : rInProof_4, ¬ e.LimitsPullbackCondition (e (Sum.inr j)) := by
+  have hIsUnitEqMapNonunit : ∀ j : rInProof_4, ¬ e.IsUpperCoordinate (e (Sum.inr j)) := by
     rintro j ⟨π', h⟩
     exact Sum.inl_ne_inr (e.injective h)
-  have hElimInrEqBy : ∀ x : Pl ⊕ rInProof_4, ¬ e.LimitsPullbackCondition (elimInr_18 e x) := by
+  have hElimInrEqBy : ∀ x : Pl ⊕ rInProof_4, ¬ e.IsUpperCoordinate (elimInr_18 e x) := by
     rintro (π | j)
     · exact hnuImpl π 1 (by decide)
     · exact hIsUnitEqMapNonunit j
-  have hY : IsUniformLocal ((e.mvPolynomialDvdAeval v) ∘ Z) := ArithmeticProofFramework.ResidueGeometry.IsUniformLocal.comp hZImpl (e.submoduleCondition_3 v)
-  have hT := ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := fun α o => (e.mvPolynomialDvdAeval v) (Z o) α)).1 hY).2
+  have hY : IsUniformLocal ((e.boxShearEquiv v) ∘ Z) := ArithmeticProofFramework.ResidueGeometry.IsUniformLocal.comp hZImpl (e.submoduleCondition_3 v)
+  have hT := ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := fun α o => (e.boxShearEquiv v) (Z o) α)).1 hY).2
   have hT0Impl := ZeroFreeHalfPlane.indepGt_8 hT
-    (A := fun α o => if e.LimitsPullbackCondition α then (0 : ZMod (N α)) else (e.mvPolynomialDvdAeval v) (Z o) α)
-    (B := fun α o => if e.LimitsPullbackCondition α then (e.mvPolynomialDvdAeval v) (Z o) α else (0 : ZMod (N α)))
+    (A := fun α o => if e.IsUpperCoordinate α then (0 : ZMod (N α)) else (e.boxShearEquiv v) (Z o) α)
+    (B := fun α o => if e.IsUpperCoordinate α then (e.boxShearEquiv v) (Z o) α else (0 : ZMod (N α)))
     (fun α o o' h => by simp only [h])
     (fun α o o' h => by simp only [h])
     (fun α => by
-      by_cases hα : e.LimitsPullbackCondition α
+      by_cases hα : e.IsUpperCoordinate α
       · simp only [hα, if_true]
         exact ZeroFreeHalfPlane.indepGt 0 (hT.1 α)
       · simp only [hα, if_false]
@@ -59,7 +59,7 @@ theorem resIdentity_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_
     · intro o o' h
       funext π
       have hx := congrFun h (e.up π)
-      simp only [show e.LimitsPullbackCondition (e.up π) from ⟨π, rfl⟩, if_true] at hx
+      simp only [show e.IsUpperCoordinate (e.up π) from ⟨π, rfl⟩, if_true] at hx
       exact hx
   have pairInProof_27 : ArithmeticProofFramework.ResidueGeometry.IsDeterminedBy (ArithmeticProofFramework.ResidueGeometry.pairVariables (submoduleZMod_34 e Z) (submoduleZMod_36 e v Z)) Z := by
     intro o o' h
@@ -69,7 +69,7 @@ theorem resIdentity_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_
     intro o o' h
     have h1 : submoduleZMod_34 e Z o = submoduleZMod_34 e Z o' := congrArg Prod.fst h
     have h2 : submoduleZMod_36 e v Z o = submoduleZMod_36 e v Z o' := congrArg Prod.snd h
-    apply (e.mvPolynomialDvdAeval v).injective
+    apply (e.boxShearEquiv v).injective
     funext α
     obtain ⟨x, rfl⟩ := e.surjective α
     rcases x with ⟨π, i⟩ | j

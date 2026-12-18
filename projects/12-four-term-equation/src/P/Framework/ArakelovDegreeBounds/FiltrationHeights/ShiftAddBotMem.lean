@@ -76,7 +76,7 @@ theorem mapMatrixEqUnits (ϑ : ℝ) (t : Matrix κ ι ℤ) {X : T.toSubmoduleSys
     T.scale ϑ (X.map t) = (T.scale ϑ X).map t :=
   sIdentity_16 (T.scale_mem_C _ _ (T.map_mem_C t X hX)) (T.map_mem_C t _ (T.scale_mem_C _ _ hX)) fun φ => by
     have e : ∀ (ψ : ℝ) (Z : T.toSubmoduleSystem.Sub ι), (Z ⊔ subInProof T ψ ι).map t ⊔ subInProof T ψ κ = Z.map t ⊔ subInProof T ψ κ := fun ψ Z => by
-      rw [Sub.subDirectSumSubmodules, sup_assoc, sup_eq_right.2 (shiftIdentitySupEqRightLe_2 t ψ)]
+      rw [Sub.map_sup, sup_assoc, sup_eq_right.2 (shiftIdentitySupEqRightLe_2 t ψ)]
     have := T.shift_map_sup (-ϑ) t ⟨_, T.sup_scale_mem_L (φ - ϑ) X hX⟩ (T.shift (-(φ - ϑ)) κ ⟨_, T.pow_mem κ⟩)
     rw [← shiftIdentity_16 ϑ φ hX, ← T.shift_add, show -ϑ + -(φ - ϑ) = -φ by ring, ← shiftIdentity_13 T φ, e] at this
     rw [shiftIdentity_16 ϑ φ (T.map_mem_C t X hX), ← this]

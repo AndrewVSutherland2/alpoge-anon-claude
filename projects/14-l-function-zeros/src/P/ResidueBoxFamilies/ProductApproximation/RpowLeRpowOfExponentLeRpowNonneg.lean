@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity2
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.IsLittleOLogRpowRpowAtTopCeilTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.IsLittleOLogRpowRpowAtTopCeilTheory
 
 theorem oneLeLog_23 (Λ ϑ P : ℝ) (hValuePos_4 : 0 < ϑ) : ∃ x₀ : ℝ, 1 ≤ x₀ ∧ ∀ x : ℝ, x₀ ≤ x →
     Λ ≤ x ∧ Λ ≤ Real.log x ∧ Λ ≤ x ^ ϑ ∧ P * Real.log x ^ 6 ≤ x ^ ϑ ∧
@@ -104,7 +104,7 @@ theorem powBoundInProof_545 {x A a b Θ : ℝ} {w h₀ c N₂ N₃ N₄ : ℕ} (
         mul_le_mul (Real.rpow_le_rpow_of_exponent_le hx1 (by linarith only))
           (pow_le_pow_right₀ hOneStrictBound_2 (by norm_num)) (by positivity) (hxr _)
 
-theorem artinLSeriesLeCard {ι : Type} [Fintype ι] (P : ι → ArtinLSeries.MatrixInProof) (hP : ∀ i j k, P i j k ≤ 1) {η c x : ℝ} {r : ℕ}
+theorem sum_wt_le_card_mul {ι : Type} [Fintype ι] (P : ι → ArtinLSeries.MatrixInProof) (hP : ∀ i j k, P i j k ≤ 1) {η c x : ℝ} {r : ℕ}
     (hValueNonneg_21 : 0 < η) (hOneBound_22 : η ≤ 1) (hc1 : 1 ≤ c) (hc : c ≤ 2) (hrx : (r : ℝ) ≤ x) :
     ∑ i, ArtinLSeries.MatrixInProof.wt (P i) η r 0 ⌈Real.log c / η⌉ ≤ Fintype.card ι * (5 * x) := by
   have hk0Impl : 0 ≤ ⌈Real.log c / η⌉ := Int.ceil_nonneg (div_nonneg (Real.log_nonneg hc1) hValueNonneg_21.le)
@@ -248,4 +248,4 @@ theorem subInProof_61 {x A b : ℝ} {h₀ r e : ℕ} (hx : 10 ^ 4 ≤ x) (hA : 1
       exact Real.rpow_le_rpow_of_exponent_le hx1 (by push_cast; linarith only [hA])
     linarith only [h3, h4, hlo]
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.IsLittleOLogRpowRpowAtTopCeilTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.IsLittleOLogRpowRpowAtTopCeilTheory

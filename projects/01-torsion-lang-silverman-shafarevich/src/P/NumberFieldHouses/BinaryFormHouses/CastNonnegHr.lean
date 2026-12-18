@@ -1,7 +1,7 @@
 import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 private lemma powBoundInProof_446 {q r : ℕ} (hr : 2 ≤ r) :
@@ -25,7 +25,7 @@ private lemma logLePow_68 {q r : ℕ} (hr : 2 ≤ r) {H ℓ L Λ : ℝ} (hH : 0 
       100 * ((q : ℝ) + r) ^ 5 * (H + Λ) := by
   have hq : (0 : ℝ) ≤ q := Nat.cast_nonneg q
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
-  have differentiableOnEqExp : Real.log (q + 1) ≤ q := by
+  have argumentInProof_397 : Real.log (q + 1) ≤ q := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < q + 1 by linarith)
     linarith
   have h1 : ((q : ℝ) + (r : ℝ) ^ 4 + 2 * r + 6) * ℓ ≤ ((q : ℝ) + (r : ℝ) ^ 4 + 2 * r + 6) * (2 * Λ) :=
@@ -101,4 +101,4 @@ theorem castNonnegHr (hC : NumberFieldLogCondition_3) (hL : NumberFieldNormFinra
     exacts [b0Impl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, reindexFromBlocks]
   · linarith [hu i]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

@@ -82,7 +82,7 @@ theorem subLeBinEntropy {Z Z' : MixedSampleSpace → Γ} (h : Loc Z) (h' : Loc Z
       (Set.range_subset_iff.2 fun ω => ⟨submoduleSize K ω, submoduleSizeIdentity hK ω⟩)
   have hcard : s.card ≤ N := by
     rwa [← Set.ncard_coe_finset, Finset.coe_image, Finset.coe_univ, Set.image_univ, hR]
-  have differentiableOnEqExp : Real.log s.card ≤ Real.log N := by
+  have argumentInProof_397 : Real.log s.card ≤ Real.log N := by
     rcases Nat.eq_zero_or_pos s.card with h | h
     · simp [h, Real.log_natCast_nonneg]
     · exact Real.log_le_log (by exact_mod_cast h) (by exact_mod_cast hcard)
@@ -91,7 +91,7 @@ theorem subLeBinEntropy {Z Z' : MixedSampleSpace → Γ} (h : Loc Z) (h' : Loc Z
   have hP := dependsOnInProof_9 hK hK'
   simp only [ContinuousDifferentiableCondition.negMulLogInProof_2, id] at hF
   rw [sizeCarrierIdentity hP, sizeCarrierIdentity hK', sizeCarrierIdentity_2 hP fun p => p.1 ≠ p.2]
-  linarith [mul_le_mul_of_nonneg_left differentiableOnEqExp
+  linarith [mul_le_mul_of_nonneg_left argumentInProof_397
     (ContinuousDifferentiableCondition.valueNonneg_6 fun x => Z (extendByZero K x) ≠ Z' (extendByZero K x))]
 
 theorem binEntropyBound_2 [Fintype Γ] {Z : MixedSampleSpace → Γ} (h : Loc Z) (c₀ : Γ) :

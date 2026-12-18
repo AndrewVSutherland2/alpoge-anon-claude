@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace NumberFieldInjectiveCondition
 
@@ -153,7 +153,7 @@ theorem discrHeight : HeightBelowElimConditionCondition := by
         Polynomial.map_one, NumberFieldInjectiveCondition.finsuppMembershipIdentity]
       simp only [map_div₀, map_natCast]
       exact hENNRealGt t ht0Impl
-  have differentiableOnEqExp : ∀ (L : Type) [Field L] [Algebra ℚ L] (D : Derivation ℤ L L)
+  have argumentInProof_397 : ∀ (L : Type) [Field L] [Algebra ℚ L] (D : Derivation ℤ L L)
       (O : ValuationSubring L) (x y : L), y ≠ 0 → y ^ 2 = aeval x (finsuppMembership (t : ℤ)) →
         ValuationSubringAlgebraMapCondition_2 O D x y (R * x ^ 1 / y * D x) ∧
           (O.valuation (algebraMap ℚ L a') < 1 → ValuationSubringAlgebraMapCondition_2 O D x y (R / y * D x)) := by
@@ -161,7 +161,7 @@ theorem discrHeight : HeightBelowElimConditionCondition := by
     have h := integerInProof_27 (t : ℤ) L D O x y hmodImpl hy hxy
     exact ⟨by simpa only [pow_one] using h.1, fun hvImpl => h.2 (NumberFieldInjectiveCondition.depIdentity_7 O t hLeSelfPowIdentity_6 a' rfl hvImpl)⟩
   obtain ⟨A, hA, hgood, hlowImpl⟩ := independentInProof_2 ℚ 1 R (finsuppMembership (t : ℤ)) N a' b'
-    (fun _ => C ((t : ℚ) / c) * (X - 1)) inlInr hR0Impl hFinsuppMembershipEqBy hMaxEqLeMaxRight hb' hp differentiableOnEqExp
+    (fun _ => C ((t : ℚ) / c) * (X - 1)) inlInr hR0Impl hFinsuppMembershipEqBy hMaxEqLeMaxRight hb' hp argumentInProof_397
   have hS' : ∀ w ∉ S, GoodReduction 2 A w.1 := by
     intro w hw
     obtain ⟨hsmImpl, hWMemM⟩ := NumberFieldInjectiveCondition.applyNonnegCastMulEq w (small 2) M (hS w hw)

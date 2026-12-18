@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.ExistsLimSig
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 
 @[expose] public section
@@ -71,8 +71,8 @@ theorem comapSubmodule_13 {x x' : M.F} (h : L2Filtration.IsOpposite x x') (t : M
     (hS : L2Filtration.PairingsCancelAt (subInProof_49 κ x) (subInProof_49 κ x') S) : L2Filtration.PairingsCancelAt (subInProof_49 ι x) (subInProof_49 ι x') (S.comap t) := by
   obtain ⟨E, hE⟩ := subIff_33 h
   refine (hE ι _).2 fun e he => ?_
-  rw [← comapSubmoduleIff, ← subtypeSubmoduleEq]
-  exact (monotoneLLe e (comapSubmoduleLeB t S)).trans ((hE κ S).1 hS e he)
+  rw [← comapIff, ← subtypeSubmoduleEq]
+  exact (monotoneLLe e (comapLeB t S)).trans ((hE κ S).1 hS e he)
 
 theorem genXIdentity {x x' : M.F} (h : L2Filtration.IsOpposite x x') {𝒰 : Set (M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, L2Filtration.PairingsCancelAt x x' U)
     {S : M.Sub ι} (hS : GeneratedBy 𝒰 ι S) : L2Filtration.PairingsCancelAt (subInProof_49 ι x) (subInProof_49 ι x') S := by

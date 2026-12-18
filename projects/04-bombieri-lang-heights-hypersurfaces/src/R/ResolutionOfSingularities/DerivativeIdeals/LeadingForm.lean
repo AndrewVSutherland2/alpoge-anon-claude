@@ -334,15 +334,15 @@ theorem idealOrder_mul_2 {k R : Type*} [CommRing k] [CommRing R] [IsLocalRing R]
     (hDD : ∀ i j : Fin h, ∀ a : R, D i (D j a) = D j (D i a))
     (hunit : ∀ n : ℕ, 1 ≤ n → IsUnit ((n : ℕ) : R)) (f g : R) :
     sSupIsLocalRing_2 (f * g) = sSupIsLocalRing_2 f + sSupIsLocalRing_2 g := by
-  by_cases rEqZero : f = 0
-  · subst rEqZero
+  by_cases argumentInProof_438 : f = 0
+  · subst argumentInProof_438
     rw [zero_mul, topIdentity_61]
     exact le_antisymm le_self_add le_top
   · by_cases hg0 : g = 0
     · subst hg0
       rw [mul_zero, topIdentity_61]
       exact le_antisymm le_add_self le_top
-    · obtain ⟨r, hr⟩ := ENat.ne_top_iff_exists.mp (topDistinct_6 rEqZero)
+    · obtain ⟨r, hr⟩ := ENat.ne_top_iff_exists.mp (topDistinct_6 argumentInProof_438)
       obtain ⟨s, hs⟩ := ENat.ne_top_iff_exists.mp (topDistinct_6 hg0)
       have hfr : f ∈ IsLocalRing.maximalIdeal R ^ r := (isLocalRingIff_5 f r).mp (le_of_eq hr)
       have hfnImpl : f ∉ IsLocalRing.maximalIdeal R ^ (r + 1) := by

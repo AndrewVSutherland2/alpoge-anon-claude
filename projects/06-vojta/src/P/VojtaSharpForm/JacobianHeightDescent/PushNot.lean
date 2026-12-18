@@ -86,12 +86,12 @@ private theorem valuationLtOne_161 (hL : CharZeroValuationSubringCondition_17) {
       rwa [mul_comm ρ u, mul_inv_cancel_right₀ hρ] at this
     have hch := (𝒲.mul u huH ρ hMem_52).2
     have h3 := (hL Ω O N 𝒲 D).2.2.1 u huH ((O.valuation_le_one_iff _).1 hu)
-    have differentiableOnEqExp : D (ρ * u) / (ρ * u) = D u / u + D ρ / ρ := by
+    have argumentInProof_397 : D (ρ * u) / (ρ * u) = D u / u + D ρ / ρ := by
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
       field_simp
     have key2Impl : D u + u * (D ρ / ρ - 𝒲.ch ρ) = (D u - u * (D u / u - 𝒲.ch u)) +
         u * ((D (ρ * u) / (ρ * u) - 𝒲.ch (ρ * u)) + (𝒲.ch (u * ρ) - 𝒲.ch u - 𝒲.ch ρ)) := by
-      rw [differentiableOnEqExp, mul_comm ρ u]
+      rw [argumentInProof_397, mul_comm ρ u]
       field_simp
       ring
     rw [key2Impl]

@@ -82,16 +82,16 @@ def NumberFieldDimCondition : Prop := ∀ (k : Type) [Field k] [NumberField k] (
   AlgebraicIndependent ℚ τ → (∀ f, ∃ g, AlgOfSize g τ f) ∧
     ∃ aevalEqPolynomial : Basis (Fin V.dim) V.K (Derivation ℚ V.K V.K), ∀ a b, aevalEqPolynomial b (τ a) = if a = b then 1 else 0
 
-def LangCondition_2 : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → FamValuationSubringCondition G → NumberFieldGermCondition G'
-def LiftLangConditionCondition : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G →
+def PlaceNonvanishingBound : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → FamValuationSubringCondition G → NumberFieldGermCondition G'
+def LogJacobianPlaceSumBound : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G →
   (mvPolynomialMatrix.PairCardCondition_2 G → ArithmeticCondition_139 G') ∧ (HeightBounds.PairCardCondition G → ArithmeticCondition_187 G')
-def LangCondition_3 : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → NumberFieldGermCondition G → NumberFieldGermCondition_4 G'
-def LiftLangCondition_3 : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → NumberFieldGermCondition G → PairAlgOfSizeCondition G'
-def LangErrCondition : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → NumberFieldGermCondition G → LangImpl.PairAlgebraicIndependentCondition_2 G →
+def PlaceLogJacobianBound : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → NumberFieldGermCondition G → NumberFieldGermCondition_4 G'
+def PlaceMinorLogJacobianBound : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → NumberFieldGermCondition G → PairAlgOfSizeCondition G'
+def HeightLePlaceSum : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → NumberFieldGermCondition G → PairHeightBounds.PairAlgebraicIndependentCondition_2 G →
   NumberFieldGermCondition_2 G'
 def LiftCondition_184 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → PrimeWittVectorCondition G'
 def LiftCondition_21 : Prop := NumberFieldAffineOpensCondition_3 → RankDimCondition → NumberFieldCharZeroCondition →
-  ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.ModelCondition G → NumberFieldBasisCondition_9 G'
+  ∀ G G', JumpLift 1 G G' → SizeCalculus.ModelCondition G → NumberFieldBasisCondition_9 G'
 def LiftCondition_24 : Prop := RankDimCondition → NumberFieldCharZeroCondition_9 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → NumberFieldDimCondition
 def TowerConditionArithmeticCondition : Prop := NumberFieldPlaceCondition → ValuationSubringAlgebraMapCondition_7 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → NumberFieldGermCondition G →
   PrimeWittVectorCondition G → NumberFieldPointCondition G'

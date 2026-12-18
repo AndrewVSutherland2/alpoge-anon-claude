@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries3
+public import P.ResidueBoxFamilies.GaloisShiftParameters.FiniteFieldAffineSums
 public import P.ResidueBoxFamilies.GaloisShiftParameters.RexpAbsNonneg
 
 @[expose] public section
@@ -38,7 +38,7 @@ variable {F : Type} [Field F] [Fintype F] [DecidableEq F] {ι : Type} [Fintype �
 noncomputable def cardInProof_65 (X : F → G → ℝ → ℝ) : G → ℝ → ℝ :=
   (Fintype.card F : ℝ)⁻¹ • ∑ u, X u
 
-noncomputable def artinLSeries_29 (e : ι → F) (X : ι → F → G → ℝ → ℝ) (differentiableOnIdentity : F × F) : G → ℝ → ℝ :=
+noncomputable def affineLineSum (e : ι → F) (X : ι → F → G → ℝ → ℝ) (differentiableOnIdentity : F × F) : G → ℝ → ℝ :=
   ∑ i, X i (differentiableOnIdentity.1 * e i + differentiableOnIdentity.2)
 
 noncomputable def cardInProof_59 (Φ : F × F → ℝ) : ℝ :=
@@ -46,7 +46,7 @@ noncomputable def cardInProof_59 (Φ : F × F → ℝ) : ℝ :=
 
 theorem cardIdentity_141 {Φ : (G → ℝ → ℝ) → (G → ℝ → ℝ) → ℝ} (hΦ : SumLeftLamSumRightSumLeftData Φ) (e : ι → F)
     (he : Function.Injective e) (X : ι → F → G → ℝ → ℝ) (hX : ∀ i u, lamInProof (X i u)) :
-    cardInProof_59 (fun differentiableOnIdentity => Φ (artinLSeries_29 e X differentiableOnIdentity) (artinLSeries_29 e X differentiableOnIdentity)) =
+    cardInProof_59 (fun differentiableOnIdentity => Φ (affineLineSum e X differentiableOnIdentity) (affineLineSum e X differentiableOnIdentity)) =
       Φ (∑ i, cardInProof_65 (X i)) (∑ i, cardInProof_65 (X i)) - ∑ i, Φ (cardInProof_65 (X i)) (cardInProof_65 (X i)) +
         ∑ i, (Fintype.card F : ℝ)⁻¹ * ∑ u, Φ (X i u) (X i u) := by
   classical
@@ -55,10 +55,10 @@ theorem cardIdentity_141 {Φ : (G → ℝ → ℝ) → (G → ℝ → ℝ) → �
   have hY : ∀ differentiableOnIdentity : F × F, ∀ i, lamInProof (X i (differentiableOnIdentity.1 * e i + differentiableOnIdentity.2)) := fun differentiableOnIdentity i => hX _ _
   have hm : ∀ i, lamInProof (cardInProof_65 (X i)) := fun i =>
     (lamGtSum Finset.univ (X i) fun u _ => hX i u).smul _
-  have hexpImpl : ∀ differentiableOnIdentity : F × F, Φ (artinLSeries_29 e X differentiableOnIdentity) (artinLSeries_29 e X differentiableOnIdentity) =
+  have hexpImpl : ∀ differentiableOnIdentity : F × F, Φ (affineLineSum e X differentiableOnIdentity) (affineLineSum e X differentiableOnIdentity) =
       ∑ i, ∑ j, Φ (X i (differentiableOnIdentity.1 * e i + differentiableOnIdentity.2)) (X j (differentiableOnIdentity.1 * e j + differentiableOnIdentity.2)) := by
     intro differentiableOnIdentity
-    unfold artinLSeries_29
+    unfold affineLineSum
     rw [hΦ.sum_left _ _ _ (fun i _ => hY differentiableOnIdentity i) (lamGtSum _ _ fun j _ => hY differentiableOnIdentity j)]
     exact Finset.sum_congr rfl fun i _ =>
       hΦ.sum_right _ _ _ (hY differentiableOnIdentity i) (fun j _ => hY differentiableOnIdentity j)
@@ -107,13 +107,13 @@ theorem aLeAdd_7 {X : F → G → ℝ → ℝ} {A w : ℝ}
   obtain ⟨u, -, hu⟩ := Finset.exists_ne_zero_of_sum_ne_zero h'
   exact hA u τ v hu
 
-theorem cardEqArtinLSeries (sh : G → ℕ → ℝ) (K0 : ℕ) (T : ℝ) (e : ι → F)
+theorem iicRexp_affineLineSum_avg_eq (sh : G → ℕ → ℝ) (K0 : ℕ) (T : ℝ) (e : ι → F)
     (he : Function.Injective e) (X : ι → F → G → ℝ → ℝ) (hX : ∀ i u, lamInProof (X i u)) {w : ℝ}
     (hw : w ≤ Real.log 2)
     (hA : ∀ i, ∃ A : ℝ, ∀ u τ v, X i u τ v ≠ 0 → A ≤ v ∧ v < A + w) :
-    cardInProof_59 (fun differentiableOnIdentity => ArtinLSeries.iicRexp sh K0 T (artinLSeries_29 e X differentiableOnIdentity)) =
+    cardInProof_59 (fun differentiableOnIdentity => ArtinLSeries.iicRexp sh K0 T (affineLineSum e X differentiableOnIdentity)) =
       ArtinLSeries.iicRexp sh K0 T (∑ i, cardInProof_65 (X i)) := by
-  simp only [artinLSeriesEqIicRexp]
+  simp only [iicRexp_eq_iicRexp_2_self]
   rw [cardIdentity_141 (iicRexp_3 sh K0 T) e he X hX]
   have h1 : ∀ i, iicRexp_2 sh K0 T (cardInProof_65 (X i)) (cardInProof_65 (X i)) = 0 := fun i => by
     obtain ⟨A, hA⟩ := hA i
@@ -125,7 +125,7 @@ theorem cardEqArtinLSeries (sh : G → ℕ → ℝ) (K0 : ℕ) (T : ℝ) (e : ι
 
 theorem cardBound_212 (T : ℝ) (hT : 0 ≤ T) (e : ι → F) (he : Function.Injective e)
     (X : ι → F → G → ℝ → ℝ) (hX : ∀ i u, lamInProof (X i u)) (hpos : ∀ i u τ v, 0 ≤ X i u τ v) :
-    cardInProof_59 (fun differentiableOnIdentity => rexpInProof T (artinLSeries_29 e X differentiableOnIdentity) * eNNRealLeMetric T (artinLSeries_29 e X differentiableOnIdentity)) ≤
+    cardInProof_59 (fun differentiableOnIdentity => rexpInProof T (affineLineSum e X differentiableOnIdentity) * eNNRealLeMetric T (affineLineSum e X differentiableOnIdentity)) ≤
       rexpInProof T (∑ i, cardInProof_65 (X i)) * eNNRealLeMetric T (∑ i, cardInProof_65 (X i)) +
         ∑ i, (Fintype.card F : ℝ)⁻¹ * ∑ u, rexpInProof T (X i u) * eNNRealLeMetric T (X i u) := by
   rw [cardIdentity_141 (mulGt_119 T) e he X hX]

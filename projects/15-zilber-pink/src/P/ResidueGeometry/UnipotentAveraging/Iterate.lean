@@ -75,7 +75,7 @@ theorem mapsToIdentity : ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImpl A n C₀
     ∀ (B : boxInitCondition s n C₀ j) (G y : A.M.F) (R D D' ε ε' ς e : ℝ), InitCondition d 𝒮 B G ε' D' →
     MvPolynomialSmallAevalIsLeftData d 𝒮 B y R D ε → MatrixAlgCondition B y G ς e →
     EvalGtNcardCondition (ε + ε' + ς) fun p => ∃ yo, submoduleInProof_7 (𝒮 p).T j (ε * s.lam) yo ∧
-      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo ∧
+      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.powAddTwo n C₀ (ex n j)) yo ∧
       dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (yo B.X)) ≤ ε * s.lam := by
   filter_upwards [subIff_6, arithmeticSubIff_4 n h₀] with s hs expIdentityBound 𝒮 j hj B G y R D D' ε ε' ς e famZMod_3 st mv
   refine (st.shadow.depGt famZMod_3.lift).depGt mv |>.mono le_rfl
@@ -98,7 +98,7 @@ theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ,
   refine ⟨C₁ + C₂ + 2, ?_⟩
   filter_upwards [hC₁, hC₂, subIff_6, aevalIdentity_9 12 (2 * b + 3), lamBound 1 (C₁ + C₂ + 2)]
     with s hst hon hs hl hJImpl 𝒮 j hj B G hG
-  have hAlgebraMapNeZero := hs.lamStrictBound
+  have argumentInProof_405 := hs.lamStrictBound
   have ht := hs.valuePos_5
   have e₁ := hs.valuePos_4 (3 * b + 4)
   have e₂ := hs.valuePos_4 (2 * b)
@@ -131,7 +131,7 @@ theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ,
       (s.lam ^ C₂ + i * s.lam ^ C₁) ((i + 1) * s.erImpl (3 * b + 4))) (N := fun y : A.M.F => radius y ^ 2)
     (ValuationCondition := fun y => MatrixAlgCondition B y G (s.erImpl b) (3 * (s.erImpl b * s.lam) + 1))
     (κ := s.erImpl (2 * b) * s.lam ^ 2 / 2)
-    (by positivity) (fun y => sq_nonneg _) (by nlinarith [mul_pos e₂ (pow_pos hAlgebraMapNeZero 2)])
+    (by positivity) (fun y => sq_nonneg _) (by nlinarith [mul_pos e₂ (pow_pos argumentInProof_405 2)])
     (by
       obtain ⟨y, hy, hn⟩ := hon 𝒮 j hj B G (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (le_max_right a₁ a₂)))
       exact ⟨y, ratMono hs hy (by simp) (by simp) (by simp),
@@ -141,10 +141,10 @@ theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ,
       obtain ⟨hR, hD, hE⟩ := normLeEval i hi.le
       obtain ⟨y', Ψ, -, hy', hn', algebraMapInProof_147⟩ := hst 𝒮 j hj B G y _ _ _
         (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (le_max_left _ _))) hy hR (by linarith)
-        (by linarith [hs.mulLeOne_2 hb]) (by nlinarith [valueNonneg y, mul_pos ht hAlgebraMapNeZero])
+        (by linarith [hs.mulLeOne_2 hb]) (by nlinarith [valueNonneg y, mul_pos ht argumentInProof_405])
       by_cases small : Ψ ≤ (s.erImpl b * s.lam) ^ 2
       · refine .inl (algebraMapInProof_147.mono (hs.powLePowOfLeOneInvPosLe (by omega)) fun p hp => hp.trans ?_)
-        linarith [(Real.sqrt_le_sqrt small).trans_eq (Real.sqrt_sq (mul_pos (hs.valuePos_4 b) hAlgebraMapNeZero).le)]
+        linarith [(Real.sqrt_le_sqrt small).trans_eq (Real.sqrt_sq (mul_pos (hs.valuePos_4 b) argumentInProof_405).le)]
       refine .inr ⟨y', ratMono hs hy' (by push_cast; linarith) (by push_cast; linarith)
         (by push_cast; linarith), ?_⟩
       have := mul_le_mul_of_nonneg_right (hs.mulBoundInProof_8 (show 2 * b < 3 * b + 4 by omega))
@@ -163,9 +163,9 @@ theorem starIdentity {j : ℕ} (hj : j < n) (a' : ℕ) :
     with s lamInProof_116 hitImpl hper hs hl 𝒮
   obtain ⟨B, G, hG⟩ := lamInProof_116 𝒮
   obtain ⟨y, hy, algebraMapInProof_147⟩ := hitImpl 𝒮 j hj B G (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (le_max_left _ _)))
-  have hAlgebraMapNeZero := hs.lamStrictBound
+  have argumentInProof_405 := hs.lamStrictBound
   have hmarkedImpl : 100 * (s.erImpl (a' + 1) * s.lam) ≤ s.erImpl a' * s.lam := by
-    have := mul_le_mul_of_nonneg_right (hs.addBound_26 a') hAlgebraMapNeZero.le
+    have := mul_le_mul_of_nonneg_right (hs.addBound_26 a') argumentInProof_405.le
     linarith
   have h10Impl : 10 ≤ s.erImpl a' * s.lam := by
     have h1 : s.erImpl a' * s.t ^ a' = 1 := by simpa [mul_comm, Sc.erImpl] using hs.powIdentity_20 a' 0
@@ -174,6 +174,6 @@ theorem starIdentity {j : ℕ} (hj : j < n) (a' : ℕ) :
   refine ⟨B.naturalInProof_3, y, hy.rat, (hper 𝒮 j hj B G y _ _ _ _ _ _ _ hG hy algebraMapInProof_147).mono ?_
     fun p ⟨yo, sh, mapsToIdentity, isOpenMemTarget⟩ => ⟨yo, sh.mono hxl, mapsToIdentity.mono ?_, isOpenMemTarget.trans hxl⟩⟩
   · linarith [hs.addBound_26 a', hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1)), hs.valuePos_4 (a' + 1)]
-  · nlinarith [mul_le_mul_of_nonneg_right (hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1))) hAlgebraMapNeZero.le]
+  · nlinarith [mul_le_mul_of_nonneg_right (hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1))) argumentInProof_405.le]
 
 end ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases

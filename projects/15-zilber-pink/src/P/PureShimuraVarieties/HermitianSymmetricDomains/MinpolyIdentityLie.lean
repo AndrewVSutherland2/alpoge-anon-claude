@@ -57,11 +57,11 @@ theorem minpolyIdentityLie (cn : BasisAevalIdentityCondition) (minpolyIdentity :
   obtain ⟨E, hE⟩ : ∃ E : subalgebraInProof_6 D, E.1 = D.castGt (h'.map ofReal) := ⟨⟨_, castGtMembership cn _⟩, rfl⟩
   have e1 : ∀ x ∈ D.X, E.1 (h *ᵥ x) * D.castGt (h.map ofReal) x = 1 := fun x m => by
     rw [hE, ← (castGtDistinct cn a m).2, ofRealEqOne_2 u', castGtEqOne cn m]
-  obtain ⟨A, _, _, R, π, zilberPinkConjectureEqToL, lo, eq, r, sub⟩ := aevalEqZero_7 c.N
+  obtain ⟨A, _, _, R, π, argumentInProof_167, lo, eq, r, sub⟩ := aevalEqZero_7 c.N
   have finrankEqSubmodule : ∀ k f, π.comp t E ^ k * π.comp t f = π (t (E ^ k * f)) := fun k f => by
     rw [← map_pow, ← map_mul]; rfl
   have evalIffAeval_2 : ∀ f, R.ev (π.comp t f) = f.1 (h *ᵥ D.y₀) := fun f => (r _).1.trans ((ht f 0).trans (by rw [p0]))
-  refine ⟨A, _, _, R, π.comp t, π.comp t E, h.map ofReal * c.B, G * h'.map ofReal, zilberPinkConjectureEqToL, lo, ?_, ?_,
+  refine ⟨A, _, _, R, π.comp t, π.comp t E, h.map ofReal * c.B, G * h'.map ofReal, argumentInProof_167, lo, ?_, ?_,
     (evalIffAeval_2 E).trans_ne (left_ne_zero_of_mul_eq_one (e1 _ mvPolynomialEqSum)), fun f => ⟨evalIffAeval_2 f, ?_⟩, fun k f w hw => ?_, fun g i e => ?_⟩
   · rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ _ c.B, ofRealEqOne_2 u', Matrix.one_mul, g1]
   · rw [Matrix.mul_assoc, ← Matrix.mul_assoc c.B, g2, ← mul_assoc, ofRealIdentity_15 a.1, mul_assoc, ofRealEqOne_2 u, mul_one]

@@ -49,10 +49,10 @@ theorem isDiscreteValuationRingExists_3 : ModelConditionCondition_27 := by
   have hValuationIdentity_109 : ∀ a : M.O, a ≠ 0 → P.valuation (algebraMap M.O M.K a) = 1 := fun a ha =>
     isDiscreteValuationRingExists_3.valuationEqOne_11 (hinj a ha) (hAlgebraMapEqBy_44 a ha).1 (hAlgebraMapEqBy_44 a ha).2
   set p : M.K := algebraMap M.O M.K π with hp
-  have hValueNeZero : π ≠ 0 := hπ.ne_zero
-  have hp0 : p ≠ 0 := hinj π hValueNeZero
-  have hpP : p ∈ P := (hAlgebraMapEqBy_44 π hValueNeZero).1
-  have hAlgebraMapEqBy_13 : p⁻¹ ∈ P := (hAlgebraMapEqBy_44 π hValueNeZero).2
+  have argumentInProof_428 : π ≠ 0 := hπ.ne_zero
+  have hp0 : p ≠ 0 := hinj π argumentInProof_428
+  have hpP : p ∈ P := (hAlgebraMapEqBy_44 π argumentInProof_428).1
+  have hAlgebraMapEqBy_13 : p⁻¹ ∈ P := (hAlgebraMapEqBy_44 π argumentInProof_428).2
   have hpW : W.valuation p < 1 := hW.2 π hIsLocalRingIdentity_2
   have hdivImpl : ∀ c ∈ IsLocalRing.maximalIdeal M.O, ∃ c' : M.O, c = π * c' := by
     intro c hc

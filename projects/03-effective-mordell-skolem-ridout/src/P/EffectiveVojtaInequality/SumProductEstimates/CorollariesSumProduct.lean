@@ -16,11 +16,11 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
     (hNeInProof : ∀ Γ ∈ cls, Γ.Nonempty ∧ (0 : K) ∉ Γ) (hValueNonneg_64 : ∀ Γ, 0 ≤ wt Γ) (hClsEqOne : ∑ Γ ∈ cls, wt Γ = 1)
     (hAevalIdentity_7 : ∀ Γ ∈ cls, ∀ c ∈ Γ, ∀ c' ∈ Γ, (∀ q ∉ S, valuationIdentity q c = valuationIdentity q c') ∧ ∀ w : InfinitePlace K, w c < 2 * w c')
     (hm : ∀ q ∈ S, ∑ Γ ∈ cls, wt Γ * (∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ ≤ K₁ * Δ q) :
-    ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2 ≤
+    ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2 ≤
       Real.log 2 + 2 * K₁ * ((∑ q ∈ S, (Δ q : ℝ) * normFinrank q) / finrank ℚ K) := by
   set d : ℝ := (finrank ℚ K : ℝ) with hSubEqD
   have hd : 0 < d := Nat.cast_pos.2 Module.finrank_pos
-  have differentiableOnEqExp : ∀ q : HeightOneSpectrum (𝓞 K), 0 ≤ normFinrank q := fun q => Real.log_natCast_nonneg _
+  have argumentInProof_397 : ∀ q : HeightOneSpectrum (𝓞 K), 0 ≤ normFinrank q := fun q => Real.log_natCast_nonneg _
   set g : Finset K → K → ℝ := fun Γ c => ∑ q ∈ S, normFinrank q * |(valuationIdentity q c : ℝ) - m q Γ| with finitePlaceLog_9
   have hLogEqBy_10 : ∀ Γ : Finset K, (∑ c ∈ Γ, g Γ c) / #Γ =
       ∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ) := by
@@ -30,12 +30,12 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
     rw [sum_comm, sum_div]
     refine sum_congr rfl fun q _ => ?_
     rw [← mul_sum, mul_div_assoc]
-  have hMap_294 : ∀ Γ ∈ cls, (∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2 ≤
+  have hMap_294 : ∀ Γ ∈ cls, (∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2 ≤
       Real.log 2 + 2 * (∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ)) / d := by
     intro Γ hΓ
     obtain ⟨hCls_9, h0⟩ := hNeInProof Γ hΓ
     have hn : (0 : ℝ) < #Γ := by exact_mod_cast hCls_9.card_pos
-    have pairInProof_27 : ∀ c₀ ∈ Γ, ∀ c ∈ Γ, affineHeightImpl (c / c₀) ≤ Real.log 2 + (g Γ c + g Γ c₀) / d := by
+    have pairInProof_27 : ∀ c₀ ∈ Γ, ∀ c ∈ Γ, absoluteLogHeight (c / c₀) ≤ Real.log 2 + (g Γ c + g Γ c₀) / d := by
       intro c₀ hc₀ c hc
       have h := hcDivNeZero K S c₀ c (fun h => h0 (h ▸ hc₀)) (fun h => h0 (h ▸ hc)) (hAevalIdentity_7 Γ hΓ c₀ hc₀ c hc).1
         (hAevalIdentity_7 Γ hΓ c hc c₀ hc₀).2
@@ -47,8 +47,8 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
       refine sum_le_sum fun q _ => ?_
       have := abs_sub_le (valuationIdentity q c : ℝ) (m q Γ) (valuationIdentity q c₀)
       rw [abs_sub_comm (m q Γ : ℝ)] at this
-      nlinarith [differentiableOnEqExp q]
-    have hsum : ∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀) ≤
+      nlinarith [argumentInProof_397 q]
+    have hsum : ∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀) ≤
         ∑ c₀ ∈ Γ, ∑ c ∈ Γ, (Real.log 2 + (g Γ c + g Γ c₀) / d) :=
       sum_le_sum fun c₀ hc₀ => sum_le_sum fun c hc => pairInProof_27 c₀ hc₀ c hc
     have hcomp : ∑ c₀ ∈ Γ, ∑ c ∈ Γ, (Real.log 2 + (g Γ c + g Γ c₀) / d) =
@@ -60,7 +60,7 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
         (#Γ : ℝ) ^ 2 * Real.log 2 + 2 * #Γ * (∑ c ∈ Γ, g Γ c) / d := by
       field_simp
     linarith
-  calc ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2
+  calc ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2
       ≤ ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (Real.log 2 +
           2 * (∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ)) / d) := by
         refine sum_le_sum fun Γ hΓ => ?_
@@ -70,7 +70,7 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
           2 * (∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ)) / d) := by
         refine sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun Γ _ _ => mul_nonneg (hValueNonneg_64 Γ) ?_
         have : 0 ≤ ∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ) :=
-          sum_nonneg fun q _ => mul_nonneg (differentiableOnEqExp q) (div_nonneg (sum_nonneg fun c _ => abs_nonneg _)
+          sum_nonneg fun q _ => mul_nonneg (argumentInProof_397 q) (div_nonneg (sum_nonneg fun c _ => abs_nonneg _)
             (Nat.cast_nonneg _))
         have : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
         positivity
@@ -88,7 +88,7 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
         simp_rw [← mul_sum]
     _ ≤ Real.log 2 + 2 * (∑ q ∈ S, normFinrank q * (K₁ * Δ q)) / d := by
         gcongr with q hq
-        · exact differentiableOnEqExp q
+        · exact argumentInProof_397 q
         · exact hm q hq
     _ = Real.log 2 + 2 * K₁ * ((∑ q ∈ S, (Δ q : ℝ) * normFinrank q) / finrank ℚ K) := by
         simp only [mul_sum, sum_div]
@@ -97,15 +97,15 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
 
 private theorem affineHeightBound_22 {K : Type} [Field K] [NumberField K] (Γ : Finset K) (H : ℝ) (M : ℕ)
     (hH : 0 ≤ H) (h0 : (0 : K) ∉ Γ) (hNeInProof : Γ.Nonempty)
-    (hM : ∀ U : Finset K, (∀ x ∈ U, affineHeightImpl x ≤ H) → #U ≤ M) (hΓ : 2 * M ≤ #Γ) :
-    H / 2 ≤ (∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2 := by
-  have hg : ∀ x : K, 0 ≤ affineHeightImpl x := fun x => div_nonneg (Height.zero_le_logHeight₁ x) (Nat.cast_nonneg _)
+    (hM : ∀ U : Finset K, (∀ x ∈ U, absoluteLogHeight x ≤ H) → #U ≤ M) (hΓ : 2 * M ≤ #Γ) :
+    H / 2 ≤ (∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2 := by
+  have hg : ∀ x : K, 0 ≤ absoluteLogHeight x := fun x => div_nonneg (Height.zero_le_logHeight₁ x) (Nat.cast_nonneg _)
   have hProdPosIdentity : (0 : ℝ) < #Γ := by exact_mod_cast hNeInProof.card_pos
-  have key : ∀ c₀ ∈ Γ, (#Γ : ℝ) * H / 2 ≤ ∑ c ∈ Γ, affineHeightImpl (c / c₀) := by
+  have key : ∀ c₀ ∈ Γ, (#Γ : ℝ) * H / 2 ≤ ∑ c ∈ Γ, absoluteLogHeight (c / c₀) := by
     intro c₀ hc₀
     have hPowerSeriesDistinct_2 : c₀ ≠ 0 := fun h => h0 (h ▸ hc₀)
-    have finsuppSingle_53 : #(Γ.filter fun c => affineHeightImpl (c / c₀) ≤ H) ≤ M := by
-      have hinj : Set.InjOn (fun c => c / c₀) (Γ.filter fun c => affineHeightImpl (c / c₀) ≤ H : Set K) := by
+    have finsuppSingle_53 : #(Γ.filter fun c => absoluteLogHeight (c / c₀) ≤ H) ≤ M := by
+      have hinj : Set.InjOn (fun c => c / c₀) (Γ.filter fun c => absoluteLogHeight (c / c₀) ≤ H : Set K) := by
         intro x _ y _ hxy
         simpa [div_left_inj' hPowerSeriesDistinct_2] using hxy
       rw [← card_image_of_injOn hinj]
@@ -113,22 +113,22 @@ private theorem affineHeightBound_22 {K : Type} [Field K] [NumberField K] (Γ : 
       intro x hx
       obtain ⟨c, hc, rfl⟩ := mem_image.1 hx
       exact (mem_filter.1 hc).2
-    have hsplit := card_filter_add_card_filter_not (s := Γ) (fun c => affineHeightImpl (c / c₀) ≤ H)
-    have expInProof_151 : ((#Γ : ℝ) - M) * H ≤ ∑ c ∈ Γ with ¬ affineHeightImpl (c / c₀) ≤ H, affineHeightImpl (c / c₀) := by
-      have h1 : ∑ c ∈ Γ with ¬ affineHeightImpl (c / c₀) ≤ H, H ≤ ∑ c ∈ Γ with ¬ affineHeightImpl (c / c₀) ≤ H, affineHeightImpl (c / c₀) :=
+    have hsplit := card_filter_add_card_filter_not (s := Γ) (fun c => absoluteLogHeight (c / c₀) ≤ H)
+    have expInProof_151 : ((#Γ : ℝ) - M) * H ≤ ∑ c ∈ Γ with ¬ absoluteLogHeight (c / c₀) ≤ H, absoluteLogHeight (c / c₀) := by
+      have h1 : ∑ c ∈ Γ with ¬ absoluteLogHeight (c / c₀) ≤ H, H ≤ ∑ c ∈ Γ with ¬ absoluteLogHeight (c / c₀) ≤ H, absoluteLogHeight (c / c₀) :=
         sum_le_sum fun c hc => le_of_lt (not_le.1 (mem_filter.1 hc).2)
       rw [sum_const, nsmul_eq_mul] at h1
-      have h2 : (#Γ : ℝ) - M ≤ #(Γ.filter fun c => ¬ affineHeightImpl (c / c₀) ≤ H) := by
-        have e1 : (#Γ : ℝ) = #(Γ.filter fun c => affineHeightImpl (c / c₀) ≤ H) + #(Γ.filter fun c => ¬ affineHeightImpl (c / c₀) ≤ H) := by
+      have h2 : (#Γ : ℝ) - M ≤ #(Γ.filter fun c => ¬ absoluteLogHeight (c / c₀) ≤ H) := by
+        have e1 : (#Γ : ℝ) = #(Γ.filter fun c => absoluteLogHeight (c / c₀) ≤ H) + #(Γ.filter fun c => ¬ absoluteLogHeight (c / c₀) ≤ H) := by
           exact_mod_cast hsplit.symm
-        have e2 : (#(Γ.filter fun c => affineHeightImpl (c / c₀) ≤ H) : ℝ) ≤ M := by exact_mod_cast finsuppSingle_53
+        have e2 : (#(Γ.filter fun c => absoluteLogHeight (c / c₀) ≤ H) : ℝ) ≤ M := by exact_mod_cast finsuppSingle_53
         linarith
       nlinarith
-    have hrestImpl : ∑ c ∈ Γ with ¬ affineHeightImpl (c / c₀) ≤ H, affineHeightImpl (c / c₀) ≤ ∑ c ∈ Γ, affineHeightImpl (c / c₀) :=
+    have hrestImpl : ∑ c ∈ Γ with ¬ absoluteLogHeight (c / c₀) ≤ H, absoluteLogHeight (c / c₀) ≤ ∑ c ∈ Γ, absoluteLogHeight (c / c₀) :=
       sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun c _ _ => hg _
     have hM2 : (2 * M : ℝ) ≤ #Γ := by exact_mod_cast hΓ
     nlinarith
-  have hallImpl : (#Γ : ℝ) * (#Γ * H / 2) ≤ ∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀) := by
+  have hallImpl : (#Γ : ℝ) * (#Γ * H / 2) ≤ ∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀) := by
     have := sum_le_sum key
     rwa [sum_const, nsmul_eq_mul] at this
   rw [le_div_iff₀ (by positivity)]
@@ -139,12 +139,12 @@ private theorem notLogLogPos (r : ℕ) (κ K₁ A ε clsInProof_21 : ℝ) (k E M
     (hk : 8 * (r + 16 * A * K₁ / κ + 1) / κ ≤ k)
     (hSU : ∀ (K : Type) [Field K] [NumberField K], finrank ℚ K ≤ r → ∀ k' ≤ k,
       ∀ (S : Finset (HeightOneSpectrum (𝓞 K))) (s : K) (u : Fin k' → K) (T : ℝ), 0 ≤ T → s ≠ 0 →
-      (∀ j, u j ≠ 0 ∧ u j ≠ 1) → (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → affineHeightImpl s ≤ T →
-      (∀ j, affineHeightImpl (u j) ≤ T) → ¬ Exceptional E (fun o : Option (Fin k') => o.elim s u) →
+      (∀ j, u j ≠ 0 ∧ u j ≠ 1) → (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → absoluteLogHeight s ≤ T →
+      (∀ j, absoluteLogHeight (u j) ≤ T) → ¬ Exceptional E (fun o : Option (Fin k') => o.elim s u) →
         (∑ q ∈ S, ∑ j, (max 0 (valuationIdentity q (u j - 1)) : ℝ) * normFinrank q) / finrank ℚ K ≤
-          ∑ q ∈ S, normFinrank q + A * T + ε * ∑ j, affineHeightImpl (u j) + clsInProof_21)
+          ∑ q ∈ S, normFinrank q + A * T + ε * ∑ j, absoluteLogHeight (u j) + clsInProof_21)
     (hM : ∀ (K : Type) [Field K] [NumberField K] (U : Finset K), finrank ℚ K ≤ r →
-      (∀ x ∈ U, affineHeightImpl x ≤ 8 * (Real.log 2 + 2 * K₁ * (8 * (A + ε * k) * Real.log 2 / κ + clsInProof_21)) + 1) → #U ≤ M)
+      (∀ x ∈ U, absoluteLogHeight x ≤ 8 * (Real.log 2 + 2 * K₁ * (8 * (A + ε * k) * Real.log 2 / κ + clsInProof_21)) + 1) → #U ≤ M)
     (hD : ∀ (K : Type) [Field K] [CharZero K] (U : Fin (k + 1) → Finset K) (R : ℕ), 1 ≤ R → (∀ j, R ≤ #(U j)) →
       (#((Fintype.piFinset U).filter fun u => Exceptional E u) : ℝ) * R ≤ D * #(Fintype.piFinset U))
     (hOneBound_53 : 1 ≤ R₀) (hMulBound_64 : 2 * M ≤ R₀) (realInProof_181 : 4 * ((D : ℝ) + k) / κ ≤ R₀)
@@ -177,17 +177,17 @@ private theorem notLogLogPos (r : ℕ) (κ K₁ A ε clsInProof_21 : ℝ) (k E M
       rw [faInProof_2]; field_simp
     nlinarith
   have hunits : ∀ k' ≤ k, ∀ (s : K) (u : Fin k' → K), s ≠ 0 → (∀ j, u j ≠ 0 ∧ u j ≠ 1) →
-      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → affineHeightImpl s ≤ T → (∀ j, affineHeightImpl (u j) ≤ T) →
+      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → absoluteLogHeight s ≤ T → (∀ j, absoluteLogHeight (u j) ≤ T) →
       ¬ Exceptional E (fun o : Option (Fin k') => o.elim s u) →
         (∑ q ∈ S, ∑ j, (max 0 (valuationIdentity q (u j - 1)) : ℝ) * normFinrank q) / finrank ℚ K ≤ B := by
     intro k' hk' s u hs hu factInProof_2 hsTImpl logNumberField_3 hexc
     have h := hSU K hdegImpl k' hk' S s u T hT.le hs hu factInProof_2 hsTImpl logNumberField_3 hexc
-    have hsum : ∑ j, affineHeightImpl (u j) ≤ k * T := by
-      have h3 := sum_le_card_nsmul univ (fun j => affineHeightImpl (u j)) T fun j _ => logNumberField_3 j
+    have hsum : ∑ j, absoluteLogHeight (u j) ≤ k * T := by
+      have h3 := sum_le_card_nsmul univ (fun j => absoluteLogHeight (u j)) T fun j _ => logNumberField_3 j
       simp only [card_univ, Fintype.card_fin, nsmul_eq_mul] at h3
       have h4 : (k' : ℝ) * T ≤ k * T := mul_le_mul_of_nonneg_right (by exact_mod_cast hk') hT.le
       linarith
-    have hPowStrictBound_2 : ε * ∑ j, affineHeightImpl (u j) ≤ ε * k * T := by
+    have hPowStrictBound_2 : ε * ∑ j, absoluteLogHeight (u j) ≤ ε * k * T := by
       rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hsum hε.le
     linarith
   set B' : ℝ := B + k * ρ / 3 * ((D + k) / R₀) with clsInProof_20
@@ -197,13 +197,13 @@ private theorem notLogLogPos (r : ℕ) (κ K₁ A ε clsInProof_21 : ℝ) (k E M
   clear_value B' β
   have hMap_294 : ∀ Γ ∈ cls.filter fun Γ => R₀ ≤ #Γ,
       (k : ℝ) * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, valuationIdentityNormFinrank S Δ (c / c₀)) / (#Γ : ℝ) ^ 2) ≤
-        B' + β * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2) := by
+        B' + β * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2) := by
     intro Γ hΓ
     obtain ⟨hQuotientEqCircleMap, hAddIdentity_29⟩ := mem_filter.1 hΓ
     obtain ⟨hCls_9, h0⟩ := hNeInProof Γ hQuotientEqCircleMap
     have hn : (0 : ℝ) < #Γ := by exact_mod_cast hCls_9.card_pos
     have hc : ∀ c₀ ∈ Γ, (k : ℝ) * ((∑ c ∈ Γ, valuationIdentityNormFinrank S Δ (c / c₀)) / #Γ) ≤
-        B' + β * ((∑ c ∈ Γ, affineHeightImpl (c / c₀)) / #Γ) := fun c₀ hc₀ => by
+        B' + β * ((∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / #Γ) := fun c₀ hc₀ => by
       rw [clsInProof_20, hKInProof_3]
       exact sumLeAffineHeight S Δ Γ c₀ k E D R₀ ρ T B h0 hc₀
         (fun c hc q hq => (hAevalIdentity_7 Γ hQuotientEqCircleMap c hc c₀ hc₀).1 q hq) hAddIdentity_29 hOneBound_53 faInProof_2 hT hB
@@ -211,8 +211,8 @@ private theorem notLogLogPos (r : ℕ) (κ K₁ A ε clsInProof_21 : ℝ) (k E M
     have e1 : (k : ℝ) * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, valuationIdentityNormFinrank S Δ (c / c₀)) / (#Γ : ℝ) ^ 2) =
         (∑ c₀ ∈ Γ, (k : ℝ) * ((∑ c ∈ Γ, valuationIdentityNormFinrank S Δ (c / c₀)) / #Γ)) / #Γ := by
       rw [← mul_sum, ← sum_div]; field_simp
-    have e2 : B' + β * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2) =
-        (∑ c₀ ∈ Γ, (B' + β * ((∑ c ∈ Γ, affineHeightImpl (c / c₀)) / #Γ))) / #Γ := by
+    have e2 : B' + β * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2) =
+        (∑ c₀ ∈ Γ, (B' + β * ((∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / #Γ))) / #Γ := by
       rw [sum_add_distrib, sum_const, nsmul_eq_mul, ← mul_sum, ← sum_div]; field_simp
     rw [e1, e2]
     exact div_le_div_of_nonneg_right (sum_le_sum hc) hn.le
@@ -229,10 +229,10 @@ private theorem notLogLogPos (r : ℕ) (κ K₁ A ε clsInProof_21 : ℝ) (k E M
       _ = ∑ Γ ∈ cls with R₀ ≤ #Γ,
             wt Γ * ((k : ℝ) * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, valuationIdentityNormFinrank S Δ (c / c₀)) / (#Γ : ℝ) ^ 2)) := by
           rw [mul_sum]; exact sum_congr rfl fun Γ _ => by ring
-      _ ≤ ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (B' + β * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2)) :=
+      _ ≤ ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (B' + β * ((∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2)) :=
           sum_le_sum fun Γ hΓ => mul_le_mul_of_nonneg_left (hMap_294 Γ hΓ) (hValueNonneg_64 Γ)
       _ = B' * ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ +
-            β * ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2 := by
+            β * ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2 := by
           rw [mul_sum, mul_sum, ← sum_add_distrib]; exact sum_congr rfl fun Γ _ => by ring
       _ ≤ B' * 1 + β * H₁ :=
           add_le_add (mul_le_mul_of_nonneg_left withTopInProof_6 hB') (mul_le_mul_of_nonneg_left hClsIdentity_3 hβ)
@@ -265,13 +265,13 @@ private theorem notLogLogPos (r : ℕ) (κ K₁ A ε clsInProof_21 : ℝ) (k E M
     rw [logInProof_190]
     have h3 : 8 * ε * k * Real.log 2 / κ + 8 * A * Real.log 2 / κ = 8 * (A + ε * k) * Real.log 2 / κ := by ring
     linarith
-  have hupImpl : ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2 ≤ H₀ := by
+  have hupImpl : ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2 ≤ H₀ := by
     refine hClsIdentity_3.trans ?_
     rw [logInProof_188]
     have := mul_le_mul_of_nonneg_left hBallEqBallSubsetBall (by positivity : (0 : ℝ) ≤ 2 * K₁)
     linarith
   have hlowImpl : (8 * H₀ + 1) / 2 * ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ ≤
-      ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, affineHeightImpl (c / c₀)) / (#Γ : ℝ) ^ 2 := by
+      ∑ Γ ∈ cls with R₀ ≤ #Γ, wt Γ * (∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / (#Γ : ℝ) ^ 2 := by
     rw [mul_sum]
     refine sum_le_sum fun Γ hΓ => ?_
     obtain ⟨hQuotientEqCircleMap, hAddIdentity_29⟩ := mem_filter.1 hΓ

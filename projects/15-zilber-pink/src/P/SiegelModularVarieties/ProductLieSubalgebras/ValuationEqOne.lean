@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 variable {g : ℕ}
 
@@ -59,7 +59,7 @@ theorem aevalIdentityLeB (τ : Pt g) (B : ℝ) (h : Bd B (ofRealIdentity τ)) (i
   rw [aevalIdentityEqMatrix_2]
   exact (neg_le_abs _).trans (matrixMulApply_5 B _ h i i)
 
-theorem aevalIdentityPos_2 (l1 : coefficientNormImpl) (τ : Pt g) (hτ : τ ∈ pNeEval g) (B : ℝ) (h : Bd B (ofRealIdentity τ)) (y : idealMvPowerSeries_2 g → ℝ) (i : idealMvPowerSeries_2 g) :
+theorem aevalIdentityPos_2 (l1 : ComplexStructureFacts) (τ : Pt g) (hτ : τ ∈ pNeEval g) (B : ℝ) (h : Bd B (ofRealIdentity τ)) (y : idealMvPowerSeries_2 g → ℝ) (i : idealMvPowerSeries_2 g) :
     0 < B ∧ y i ^ 2 ≤ B * aevalIdentity_28 τ y := by
   obtain ⟨h1, -, hP, -⟩ := (l1 g).1 τ hτ
   have hB : 0 < B := lt_of_lt_of_le (by rw [aevalIdentityEqMatrix_2]; exact hP.diag_pos) (aevalIdentityLeB τ B h i)
@@ -80,7 +80,7 @@ theorem aevalIdentityPos_2 (l1 : coefficientNormImpl) (τ : Pt g) (hτ : τ ∈ 
   unfold aevalIdentity_28
   nlinarith [mul_le_mul_of_nonneg_left hz (sq_nonneg (y i))]
 
-theorem singleMulLeMulOfNonnegLeft (l1 : coefficientNormImpl) (τ τ' : Pt g) (hτ' : τ' ∈ pNeEval g) (B μ : ℝ) (A : matrixSymplecticGroup g ℝ) (hμ : 0 ≤ μ) (h : Bd B (ofRealIdentity τ))
+theorem singleMulLeMulOfNonnegLeft (l1 : ComplexStructureFacts) (τ τ' : Pt g) (hτ' : τ' ∈ pNeEval g) (B μ : ℝ) (A : matrixSymplecticGroup g ℝ) (hμ : 0 ≤ μ) (h : Bd B (ofRealIdentity τ))
     (h' : Bd B (ofRealIdentity τ')) (hA : ∀ x, aevalIdentity_28 τ' (A *ᵥ x) ≤ μ ^ 2 * aevalIdentity_28 τ x) (C : ℝ) (hC : 1 ≤ C) : Bd (C * B * μ) A := by
   intro i j
   obtain ⟨hB, h1⟩ := aevalIdentityPos_2 l1 τ' hτ' B h' (A *ᵥ Pi.single j 1) i

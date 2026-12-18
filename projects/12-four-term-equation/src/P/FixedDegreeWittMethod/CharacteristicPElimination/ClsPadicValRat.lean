@@ -78,11 +78,11 @@ def arithmeticSubmoduleMatrix_24 (k κ E k' m C a : ℕ) : ℕ :=
   (C + 1) * (k + 1) ^ 2 * (k * k' + κ * k + E * (k ^ 2 + 2) + k + 4) + 4 * m + 2 * (k' + E + κ + 1) + a + 2
 
 def MulIdentityCardCondition : Prop := BallEtaleSizedIteratesData → PrimeSubmoduleCondition_5 → PrimeCharPCondition_76 → MvPolynomialTotalDegreeCondition_27 → MvPolynomialTotalDegreeCondition_23 →
-  ∀ (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Fintype φ] [Nonempty σ] (n k t κ E k' m J₁ C₁ mulIdentity_70 mulIdentity_1577 AevalIdentitySubmoduleSystem : ℕ)
+  ∀ (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Fintype φ] [Nonempty σ] (n k t κ E k' m J₁ C₁ mulIdentity_70 mulIdentity_1577 argumentInProof_169 : ℕ)
     [Fintype (DegreeMvPolynomialCarrier σ κ)] [DecidableEq (DegreeMvPolynomialCarrier σ κ)], 0 < n → 0 < k → 0 < m →
     PrimeCharPCondition_163 (Fintype.card σ) n k t (k * (k * t + 1)) κ E k' → MvPolynomialIsHomogeneousCondition_79 σ κ m k J₁ C₁ →
-    NumberFieldMvPolynomialCondition_109 (SubalgebraCarrier α β σ κ) (subalgebraInProof_9 β σ κ) (Option φ) n 3 mulIdentity_70 mulIdentity_1577 AevalIdentitySubmoduleSystem → arithmeticSubmoduleMatrix_24 k κ E k' m C₁ (k * (k * t + 1)) ≤ mulIdentity_70 →
-    DenMvPolynomialCondition_8 α β σ φ n k κ m (mulIdentity_1577 + J₁ + k * Fintype.card α + 4 * AevalIdentitySubmoduleSystem + 1) (2 * AevalIdentitySubmoduleSystem + 1)
+    NumberFieldMvPolynomialCondition_109 (SubalgebraCarrier α β σ κ) (subalgebraInProof_9 β σ κ) (Option φ) n 3 mulIdentity_70 mulIdentity_1577 argumentInProof_169 → arithmeticSubmoduleMatrix_24 k κ E k' m C₁ (k * (k * t + 1)) ≤ mulIdentity_70 →
+    DenMvPolynomialCondition_8 α β σ φ n k κ m (mulIdentity_1577 + J₁ + k * Fintype.card α + 4 * argumentInProof_169 + 1) (2 * argumentInProof_169 + 1)
 
 def ArithmeticSubmoduleMatrixCondition_23 : Prop := PrimeSubmoduleCondition_5 → PrimeCharPCondition_76 → MvPolynomialTotalDegreeCondition_27 → MvPolynomialTotalDegreeCondition_23 → MvPolynomialIsHomogeneousCondition_22 → BirationalDataCondition
 
@@ -116,13 +116,13 @@ variable {σ ν ζ φ : Type} [Fintype φ] [DecidableEq φ] (k a : ℕ) (D : MvP
   (b : Option φ → ζ → MvPolynomial (σ ⊕ ν) ℤ) (bi : Option φ → ν)
 def optionEquivLeftEqZero (σ ν : Type) (T : Finset φ) : MvPolynomial (LeadInlCarrier σ ν φ) ℤ :=
   X (.inl none) * (∏ f : Option φ, X (.inr (.inl f))) * ∏ f ∈ T, X (.inr (.inr (f, 0)))
-def eighthPowerGapRatio (σ : Type) (f : Option φ) : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := X (.inl (some (.inr (bi f))))
-def mvPolynomialInProof_238 : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := rename .inl (hom k D) * (eighthPowerGapRatio bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
+def biVariable (σ : Type) (f : Option φ) : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := X (.inl (some (.inr (bi f))))
+def mvPolynomialInProof_238 : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := rename .inl (hom k D) * (biVariable bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
 def mvPolynomialInProof_189 : MvPolynomialInlCarrier ζ φ → MvPolynomial (LeadInlCarrier σ ν φ) ℤ
-  | .inl (f, w) => rename .inl (hom k (b f w)) * (X (.inr (.inl f)) * eighthPowerGapRatio bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
+  | .inl (f, w) => rename .inl (hom k (b f w)) * (X (.inr (.inl f)) * biVariable bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
   | .inr (f, i) => rename .inl (hom k D) * (optionEquivLeftEqZero σ ν (Finset.univ.erase f) *
-      if i = 0 then X (.inr (.inr (f, 1))) * eighthPowerGapRatio bi σ (some f) * X (.inr (.inl none)) ^ a
-      else eighthPowerGapRatio bi σ none * (1 - X (.inr (.inr (f, 2))) * X (.inr (.inr (f, 1))) * X (.inr (.inl (some f))) ^ a))
+      if i = 0 then X (.inr (.inr (f, 1))) * biVariable bi σ (some f) * X (.inr (.inl none)) ^ a
+      else biVariable bi σ none * (1 - X (.inr (.inr (f, 2))) * X (.inr (.inr (f, 1))) * X (.inr (.inl (some f))) ^ a))
 end
 def PrimeMvPolynomialCondition_39 : Prop := BallEtaleSizedIteratesData → MvPolynomialTotalDegreeCondition_30 → ∀ (σ ν ζ φ : Type) [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ] [DecidableEq φ]
   (n k : ℕ), 0 < n → 0 < k → ∃ k', ∀ (p : ℕ) [Fact p.Prime] (D : MvPolynomial (σ ⊕ ν) ℤ)

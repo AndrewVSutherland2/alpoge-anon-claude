@@ -61,7 +61,7 @@ variable [Algebra AlgebraicClosureCarrier ℂ] {K : GroundImpl}
 
 variable (K) in
 structure GroundIsIntegralAlgebraMapRingAut (L : GroundImpl) (m : ℕ) {J : Type} [Fintype J] (θ θ' : J → AlgebraicClosureCarrier) : Prop where
-  fueterPolyaConjectureStatement : ∀ j, θ j ∈ L ∧ IsIntegral ℤ (θ j) ∧ IsIntegral ℤ (m * θ' j)
+  integral : ∀ j, θ j ∈ L ∧ IsIntegral ℤ (θ j) ∧ IsIntegral ℤ (m * θ' j)
   one : ∑ j, θ j * θ' j = 1
   zero : ∀ σ : ℂ ≃+* ℂ, ArithmeticAbelianHeightsCondition_2 σ K → ¬ArithmeticAbelianHeightsCondition_2 σ L → ∑ j, σ (algebraMap AlgebraicClosureCarrier ℂ (θ j)) * algebraMap AlgebraicClosureCarrier ℂ (θ' j) = 0
 
@@ -70,14 +70,14 @@ theorem logDistinct_4 {L : GroundImpl} [NumberField K] [NumberField L] (le : K �
       finrank ℚ L * (Real.log |(discr L : ℝ)| / finrank ℚ L - Real.log |(discr K : ℝ)| / finrank ℚ K) := by
   classical
   let := (IntermediateField.inclusion le).toRingHom.toAlgebra
-  obtain ⟨n, θ, θ', fueterPolyaConjectureStatement, dual⟩ := isIntegralDistinct_2 K L
-  have towerImpl := natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow K (𝓞 K) L (𝓞 L)
-  have m₀ := left_ne_zero_of_mul (towerImpl ▸ Int.natAbs_ne_zero.2 (discr_ne_zero L))
-  refine ⟨_, n, fun j => θ j, fun j => θ' j, m₀, ⟨fun j => ⟨(θ j).2, (fueterPolyaConjectureStatement j).1.algebraMap (B := AlgebraicClosureCarrier),
-    by simpa using (fueterPolyaConjectureStatement j).2.algebraMap (B := AlgebraicClosureCarrier)⟩, (algebraMap AlgebraicClosureCarrier ℂ).injective ?_, fun σ hK hL =>
+  obtain ⟨n, θ, θ', argumentInProof_144, dual⟩ := isIntegralDistinct_2 K L
+  have argumentInProof_163 := natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow K (𝓞 K) L (𝓞 L)
+  have m₀ := left_ne_zero_of_mul (argumentInProof_163 ▸ Int.natAbs_ne_zero.2 (discr_ne_zero L))
+  refine ⟨_, n, fun j => θ j, fun j => θ' j, m₀, ⟨fun j => ⟨(θ j).2, (argumentInProof_144 j).1.algebraMap (B := AlgebraicClosureCarrier),
+    by simpa using (argumentInProof_144 j).2.algebraMap (B := AlgebraicClosureCarrier)⟩, (algebraMap AlgebraicClosureCarrier ℂ).injective ?_, fun σ hK hL =>
       (supportEqHeight dual ((σ : ℂ →+* ℂ).comp (algebraMapIdentity L)) (algebraMapIdentity L) hK).trans (if_neg fun e => hL fun c => RingHom.congr_fun e c)⟩, ?_⟩
   · simpa using supportEqHeight dual (algebraMapIdentity L) (algebraMapIdentity L) fun _ => rfl
-  have e := congrArg (fun x : ℕ => Real.log x) towerImpl
+  have e := congrArg (fun x : ℕ => Real.log x) argumentInProof_163
   have K₀ : (finrank ℚ K : ℝ) ≠ 0 := Nat.cast_ne_zero.2 finrank_pos.ne'
   have L₀ : (finrank K L : ℝ) ≠ 0 := Nat.cast_ne_zero.2 finrank_pos.ne'
   simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_natAbs, Int.cast_abs] at e
@@ -92,8 +92,8 @@ open Polynomial
 theorem GroundIsIntegralAlgebraMapRingAut.actionInProof {L : GroundImpl} {m m' : ℕ} {J : Type} [Fintype J] {θ θ' : J → AlgebraicClosureCarrier}
     (h : GroundIsIntegralAlgebraMapRingAut K L m θ θ') (hm : m ∣ m') : GroundIsIntegralAlgebraMapRingAut K L m' θ θ' := by
   obtain ⟨c, rfl⟩ := hm
-  refine ⟨fun j => ⟨(h.fueterPolyaConjectureStatement j).1, (h.fueterPolyaConjectureStatement j).2.1, ?_⟩, h.one, h.zero⟩
-  have := ((h.fueterPolyaConjectureStatement j).2.2).mul (isIntegral_algebraMap (R := ℤ) (A := AlgebraicClosureCarrier) (x := (c : ℤ)))
+  refine ⟨fun j => ⟨(h.integral j).1, (h.integral j).2.1, ?_⟩, h.one, h.zero⟩
+  have := ((h.integral j).2.2).mul (isIntegral_algebraMap (R := ℤ) (A := AlgebraicClosureCarrier) (x := (c : ℤ)))
   convert this using 1
   push_cast
   ring
@@ -110,15 +110,15 @@ theorem GroundIsIntegralAlgebraMapRingAut.normLePadicAlgCl_2 {L L' : GroundImpl}
   set B : ∀ x, Fin (f x).natDegree → AlgebraicClosureCarrier := fun x k => (f x /ₘ (X - C (α x))).coeff k * s x
   refine ⟨J × ((x : R) → Fin (f x).natDegree), inferInstance, fun p => θ p.1 * ∏ x, A x (p.2 x),
     fun p => θ' p.1 * ∏ x, B x (p.2 x), ⟨fun p => ⟨?_, ?_, ?_⟩, ?_, ?_⟩⟩
-  · exact L'.mul_mem (hCardinalIdentity_2 (hd.fueterPolyaConjectureStatement p.1).1) (prod_mem fun x _ => pow_mem (hMem_50 x) _)
-  · exact (hd.fueterPolyaConjectureStatement p.1).2.1.mul (IsIntegral.prod _ fun x _ => (hIsIntegralIdentity_9 x).pow _)
+  · exact L'.mul_mem (hCardinalIdentity_2 (hd.integral p.1).1) (prod_mem fun x _ => pow_mem (hMem_50 x) _)
+  · exact (hd.integral p.1).2.1.mul (IsIntegral.prod _ fun x _ => (hIsIntegralIdentity_9 x).pow _)
   · have key : ((m * n ^ Fintype.card R : ℕ) : AlgebraicClosureCarrier) * (θ' p.1 * ∏ x, B x (p.2 x)) =
         (m * θ' p.1) * ∏ x, (f x /ₘ (X - C (α x))).coeff (p.2 x) * (n * s x) := by
       simp only [B, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
       push_cast
       ring
     rw [key]
-    exact (hd.fueterPolyaConjectureStatement p.1).2.2.mul (IsIntegral.prod _ fun x _ =>
+    exact (hd.integral p.1).2.2.mul (IsIntegral.prod _ fun x _ =>
       (isIntegralCoeff_2 (fun k => (hf x k).2) (hIsIntegralIdentity_9 x) _).mul (hns x))
   · have := mulEqSupport_2 (RingHom.id AlgebraicClosureCarrier) (RingHom.id AlgebraicClosureCarrier) θ θ' A B
     simp only [RingHom.id_apply] at this
@@ -151,7 +151,7 @@ theorem GroundIsIntegralAlgebraMapRingAut.aevalIdentity_13 {L : GroundImpl} [Num
   have hm : ∀ i, (f i).Monic := fun i => (hΦ i).monic.map _
   have hf : ∀ i k, (f i).coeff k ∈ L ∧ IsIntegral ℤ ((f i).coeff k) := fun i k => by
     rw [hfdefImpl, coeff_map]
-    exact derivationMemIsIntegral ((hΦ i).fueterPolyaConjectureStatement.2 k) u₀
+    exact derivationMemIsIntegral ((hΦ i).integral.2 k) u₀
   have hIntegralClosureMvPolynomial : ∀ i k, IsIntegral ℤ (((b i).map (derivationInProof_2 u₀)).coeff k) := fun i k => by
     rw [coeff_map]
     exact (derivationMemIsIntegral (hab i k).2 u₀).2

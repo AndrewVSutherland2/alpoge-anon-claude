@@ -123,13 +123,13 @@ theorem UltrafilterTendstoTendstoCharZero.generatesEqUniv (hC : AddSubgroupPoint
       commutes' := fun c => Subtype.ext (by
         change algebraMap K Ω (algebraMap S.k K c) = algebraMap S.k Ω c
         rw [← IsScalarTower.algebraMap_apply]) }
-  have hValueEqZero_25 : S.ω.AevalCondition o fun l => ι (ζ l) :=
+  have argumentInProof_424 : S.ω.AevalCondition o fun l => ι (ζ l) :=
     ⟨hinImpl.1, show ι (ζ o) = 1 by rw [hinImpl.2.1, map_one], fun i => by
       rw [CorollariesLogCotangentCondition_8.aevalIdentity_27, hinImpl.2.2 i, map_zero]⟩
   obtain ⟨P, hP⟩ : ∃ P : S.G.Point K₁, P.SrcCompatAevalIffTgtData fun l => ι (ζ l) :=
-    LogForms.Point.existsPoint S.homogeneous hValueEqZero_25.2.2 ⟨o, hinImpl.1, by rw [hValueEqZero_25.2.1]; exact one_ne_zero⟩
+    LogForms.Point.existsPoint S.homogeneous argumentInProof_424.2.2 ⟨o, hinImpl.1, by rw [argumentInProof_424.2.1]; exact one_ne_zero⟩
   have hPowIdentity_114 : S.GeneratesInProof P := by
-    refine ⟨o, _, hValueEqZero_25, hP, ?_⟩
+    refine ⟨o, _, argumentInProof_424, hP, ?_⟩
     apply IntermediateField.lift_injective
     rw [IntermediateField.lift_adjoin, IntermediateField.lift_top, ← Set.range_comp]
     rfl

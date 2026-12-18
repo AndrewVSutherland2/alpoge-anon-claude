@@ -162,8 +162,8 @@ theorem valuationIdentityEqOne_10 (P : valuationSubringInProof k L) {a b : k} (h
     obtain ⟨r, hr, s, hs, rfl⟩ := mem_adjoin_iff_div.1 hmem
     have hs0 : s ≠ 0 := by rintro rfl; simp at hz
     have hr0 : r ≠ 0 := by rintro rfl; simp at hz
-    have key : ∀ f ∈ A, f ≠ 0 → P.valuationIdentity t ∣ P.valuationIdentity f := fun f hf rEqZero =>
-      hValuationIdentityEqBy_5 ((P.valuationIdentity f).toNat + 1) f (hAB f hf) rEqZero (by push_cast; omega)
+    have key : ∀ f ∈ A, f ≠ 0 → P.valuationIdentity t ∣ P.valuationIdentity f := fun f hf argumentInProof_438 =>
+      hValuationIdentityEqBy_5 ((P.valuationIdentity f).toNat + 1) f (hAB f hf) argumentInProof_438 (by push_cast; omega)
     rw [div_eq_mul_inv, P.orderIdentity_2 hr0 (inv_ne_zero hs0), ← zpow_neg_one, P.valuationIdentityIdentity]
     exact dvd_add (key r hr hr0) (dvd_mul_of_dvd_right (key s hs hs0) _)
   exact Int.eq_one_of_dvd_one ((P.vAddIffValuation t).2 hx.le) (P.withZeroIdentity.2.1 ▸ hallImpl _ P.withZeroIdentity.2.2)

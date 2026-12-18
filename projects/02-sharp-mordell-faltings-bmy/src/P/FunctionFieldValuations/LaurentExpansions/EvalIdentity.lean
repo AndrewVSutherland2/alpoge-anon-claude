@@ -57,7 +57,7 @@ theorem SmoothSmoothBijContDiffOnData.genEqSubring (H : SmoothSmoothBijContDiffO
     rw [this]
     exact sum_mem fun i _ => mul_mem (algebraMapMemGen (ha i)) (genMembership ⟨i, rfl⟩)
 
-theorem subEqSubmoduleSystem (tr : Transcendental K f) {s : Set L} (hs : gen W.toSubring s = subringInProof_23 W.toSubring f) :
+theorem integralClosure_top_le_gen (tr : Transcendental K f) {s : Set L} (hs : gen W.toSubring s = subringInProof_23 W.toSubring f) :
     subringInProof_23 (⊤ : Subring K) f ≤ gen (⊤ : Subring K) s := fun x hx => by
   obtain ⟨fin, -, -, -, b, -⟩ := h.closure K L W hW f tr
   have : ∀ V : OrderEmbOfFinCondition L W, ∃ a ∈ W, a ≠ 0 ∧ algebraMap K L a * x ∈ V.V := fun V => by
@@ -69,12 +69,12 @@ theorem subEqSubmoduleSystem (tr : Transcendental K f) {s : Set L} (hs : gen W.t
     refine ⟨a⁻¹, (W.mem_or_inv_mem a).resolve_left sumLeMul, inv_ne_zero a0, (V.V.valuation_le_one_iff _).1 ?_⟩
     rw [map_mul, ha, ← map_mul, ← map_mul, inv_mul_cancel₀ a0]
     simp
-  choose a artinLSeriesCutOutInWeight_3 a0 ha using this
+  choose a argumentInProof_172 a0 ha using this
   have p0 : ∏ V ∈ fin.toFinset, a V ≠ 0 := Finset.prod_ne_zero_iff.2 fun V _ => a0 V
   have : algebraMap K L (∏ V ∈ fin.toFinset, a V) * x ∈ subringInProof_23 W.toSubring f := by
     refine (b _).2 ⟨mul_mem (genLeSubring _ _ (algebraMapMemGen trivial)) hx, fun V hV => ?_⟩
     rw [← Finset.prod_erase_mul _ _ (fin.mem_toFinset.2 hV), map_mul, mul_assoc]
-    exact mul_mem ((V.above _).2 (prod_mem fun V _ => artinLSeriesCutOutInWeight_3 V)) (ha V)
+    exact mul_mem ((V.above _).2 (prod_mem fun V _ => argumentInProof_172 V)) (ha V)
   have := mul_mem (algebraMapMemGen (a := (∏ V ∈ fin.toFinset, a V)⁻¹) (Subring.mem_top _))
     (genBound_2 le_top subset_rfl (hs.ge this))
   rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ p0, map_one, one_mul] at this
@@ -100,10 +100,10 @@ theorem SmoothSmoothBijContDiffOnData.valuationIdentity_6 (hd : d ≠ 0) (hC : V
     obtain ⟨c, p, c₁, hp, c₂, c₃⟩ := h.signIdentity K L W hW f m Q ν t d C hd hC 16 η H.fieldEqRange
     have := lt c ⟨c₁, c₃⟩
     rw [c₂, EtaleCoordinates.val, aevalAeval_C, c₁] at this
-    obtain ⟨a, artinLSeriesCutOutInWeight_3, ha⟩ := sIdentity_4 (W := W) U hp (fun i => by simpa [c₂] using (c₃.2.1.coeff 0 i).2) this
+    obtain ⟨a, argumentInProof_172, ha⟩ := sIdentity_4 (W := W) U hp (fun i => by simpa [c₂] using (c₃.2.1.coeff 0 i).2) this
     obtain ⟨c, c₁, c₂, c₃⟩ := (h.valuationConditionIff K L W hW f m Q ν t d C hd hC).2.2 16 η H.fieldEqRange U differentiableOnIdentity
       (fun c => ha.not_ge (c.2 a)) (by
-        simpa using add_mem ((U.valuation_le_one_iff _).1 ha.le) ((differentiableOnIdentity a).2 artinLSeriesCutOutInWeight_3))
+        simpa using add_mem ((U.valuation_le_one_iff _).1 ha.le) ((differentiableOnIdentity a).2 argumentInProof_172))
     have hc : c ∈ S := ⟨c₁, ⟨c₂.1, c₂.2.1, fun _ _ => trivial⟩, c₃⟩
     exact (lt c hc).ne (valuationEqOne_11 c₃.1.ne ((U.valuation_le_one_iff _).1 (lt c hc).le)
       (c₂.2.2 (genMembership (by simp))))

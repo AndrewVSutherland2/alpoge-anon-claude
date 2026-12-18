@@ -30,7 +30,7 @@ theorem ackBound {ε J F A T G g C : ℝ} {j k : ℕ} (j0Impl : j ≠ 0) (ε0 : 
 theorem freeAlgebraLePow (x : LieCanonicalHeightsAddBoundGraphData) (comapIffValuation : AutomorphicForms.IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) {D : Dt} {M k b r : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (M0 : 0 < M) (maxLeMaxRightMap : 3 ∣ M) (b1Impl : 1 ≤ b)
     (h : GaloisActionOnPoints.BsImpl M k θ) : commuteInProof.mvPowerSeries_2 D θ (D.subMembership M) 1 k b 1 := by
   obtain ⟨⟨𝒯, boundedDegreePolynomial, one⟩, mvPolynomialInProof, isHomogeneousIdentity, -, full⟩ := h
-  have auImpl : ∀ γ ∈ D.subMembership M, PureShimura.ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ u => (((x.lv D M).1 γ).1 u).1
+  have auImpl : ∀ γ ∈ D.subMembership M, PureShimura.IsAut D.L D.y₀ γ := fun γ u => (((x.lv D M).1 γ).1 u).1
   have ta : ∀ γ ∈ D.subMembership M, ∀ y ∈ D.X, θ (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k • θ y := fun γ u y v => funext fun i => (isHomogeneousIdentity i).2 γ u y v
   obtain ⟨C₀, c, grImpl, -⟩ := (x.cone D).2.2.2.2
   refine ⟨⟨one_pos, mvPolynomialInProof, (one_mem (subalgebraInProof_6 D)).1, fun i => (boundedDegreePolynomial.differentiableAtGtTop i).1⟩, fun δ u => ⟨auImpl δ u, fun y v => ⟨_, ta δ u y v, by simp⟩⟩, ?_,

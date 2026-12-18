@@ -22,7 +22,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_21 (ids : AlgebraicIndependentMatrixC
   have continuousLinearMapInProof : g + 65536 ≤ U 41 g := addBound_56 40 g
   have subgroupInProof_2 := EffectiveElimination.xBound_2 20 (U 41 g)
   have sz : ∀ l, TotalDegreeCondition y (U 41 g) (Sum.elim a b l) := fun l => by
-    have := (ids K (σ ⊕ κ) τ (U 1 g) (by omega) _ y ind).2.2 (hs.mono (xBound_3 1 g)) sub l (GrpLeadingCoeffNeZeroTheory.proveClosedDistanceConstraintsIff.2 (al l))
+    have := (ids K (σ ⊕ κ) τ (U 1 g) (by omega) _ y ind).2.2 (hs.mono (xBound_3 1 g)) sub l (GrpLeadingCoeffNeZeroTheory.relAlgClosureIff.2 (al l))
     rwa [addIdentity_141] at this
   have key : ∀ i, a i ≠ 0 → ∃ R : MvPolynomial κ ℤ, Bounded (EffectiveElimination.T 20 (EffectiveElimination.T 20 (U 41 g))) R ∧
       aeval (fun l => b l / a i) R = 0 ∧ R.coeff 0 ≠ 0 := fun i hi =>
@@ -31,7 +31,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_21 (ids : AlgebraicIndependentMatrixC
         SummableSubMembershipCondition.mvPolynomialBound_3 (by omega) _, by rwa [aeval_X], by rw [aeval_X, aeval_X]; exact mul_div_cancel₀ _ hi⟩).2⟩
       fun O hO => SummableSubMembershipCondition.signIdentity O (hvImpl O (SummableSubMembershipCondition.elimBound_3 (AlgebraicClosure.isAlgebraic ℚ) O hO)) hi
   have decayLog : EffectiveElimination.T 20 (EffectiveElimination.T 20 (U 41 g)) ≤ U 43 g := leRflLeRfl (c := 42) (leRflLeRfl (c := 41) le_rfl)
-  have liftExistsNatGe : 2 * (2 ^ U 43 g).factorial ≤ U 44 g := mulLeAdd_6 43 5 (.mul .ackBound (.primrecGtFactorial (.pow (j := 0) .ackBound (x 43))))
+  have liftExistsNatGe : 2 * (2 ^ U 43 g).factorial ≤ U 44 g := mulLeAdd_6 43 5 (.mul .of_le_65536 (.factorial (.pow (j := 0) .of_le_65536 (x 43))))
   have impLieMem : U 44 g ≤ U 90 g := monotoneLe
   have subDep_3 : U 44 g ≤ U 91 g := monotoneLe
   have inlInr_2 := Nat.factorial_pos (2 ^ U 43 g)

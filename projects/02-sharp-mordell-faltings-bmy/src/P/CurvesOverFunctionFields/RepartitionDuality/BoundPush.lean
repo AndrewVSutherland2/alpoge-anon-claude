@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ArithmeticPointsCondition
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl.LiftAlgEquivTransFaithfulSMulTheory
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds.LiftAlgEquivTransFaithfulSMulTheory
 
 open Module IntermediateField
 
@@ -25,9 +25,9 @@ theorem finrankIdentity_114 {L Ω : Type} [Field L] [Field Ω] [Algebra L Ω] (t
       map_add' := fun _ _ => rfl }
   exact Algebra.finrank_eq_of_equiv_equiv i j (by ext; rfl)
 
-end Arithmetic.FunctionFieldCurves.PointsImpl.LiftAlgEquivTransFaithfulSMulTheory
+end Arithmetic.FunctionFieldCurves.ModuliBounds.LiftAlgEquivTransFaithfulSMulTheory
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField LiftAlgEquivTransFaithfulSMulTheory
 
@@ -117,4 +117,4 @@ theorem boundPush : CombConditionCondition_2 := by
   calc g ≤ 2 * finrank L⟮t⟯ N.1 := by omega
     _ ≤ 10 ^ 30 * finrank L⟮t⟯ N.1 := Nat.mul_le_mul_right _ (by norm_num)
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

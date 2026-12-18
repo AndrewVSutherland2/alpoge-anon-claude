@@ -112,7 +112,7 @@ theorem subfieldGt_4 (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.col
       obtain ⟨p, hp⟩ := evalEqFderiv.comapIffValuation.conn.nonempty
       exact ⟨(fun i => p.1 (finSuccEquiv n i), f _ p.2), p.2, by rwa [algebraMapInProof_149], rfl⟩)
     (fun a ⟨q, hq, _⟩ => by rw [logHeightLeFinrank]; exact (evalEqFderiv.comapIffValuation.evalEqFderiv.mem _ hq).1)
-    (fun finsuppStrictBound h0 => by
+    (fun argumentInProof_399 h0 => by
       rw [logHeightLeFinrank] at h0
       obtain ⟨r', hr, 𝓑, b0Impl, hLocBoundIdentity, b2Impl⟩ := evalEqFderiv.comapIffValuation.evalEqFderiv.loc _ h0
       refine ⟨r', hr, Set.image2 (fun c t w => f (w 0) (inrIdentity (Function.invFun cls c).1 (t (padicIntDistinct w)))) Set.univ 𝓑,
@@ -217,7 +217,7 @@ theorem haveIConn_2 (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (
   have hSpecMapIdentity : ∀ i, j (ξ i) = p₀.2.2 i := fun i => (hj _ (hξ i)).trans (e2 i).symm
   obtain ⟨h1, h2⟩ := isIntegralElemInProof_2 hE hT.1 mvPowerSeriesDegree (mvPowerSeriesCoeff ⟨p₀, hp₀⟩) j (by
     rw [hValuationLeOne_2]; exact hom_ext_of_comp_eq fun i => by rw [mvPolynomialIdentity_55, RingHom.comp_apply, mvPolynomialIdentity_55, hjT])
-  have finsuppStrictBound : p₀.1 (finSuccEquiv n 0) ≠ 0 := by rw [finSuccEquiv_zero]; exact valueNeZero_104 evalEqFderiv hp₀
+  have argumentInProof_399 : p₀.1 (finSuccEquiv n 0) ≠ 0 := by rw [finSuccEquiv_zero]; exact valueNeZero_104 evalEqFderiv hp₀
   have natAbsBound_15 : ∀ (L : ℕ) k, ∃ z : 𝕃, 0 < L → z ∈ subringInProof_12 T ∧ j z = matrixInProof_49 (2 * L) k := fun L k => by
     by_cases hL : 0 < L
     · obtain ⟨z, hz⟩ := h1 _ (iC _ (isAlgebraicMatrix (by omega : 0 < 2 * L) k))
@@ -228,7 +228,7 @@ theorem haveIConn_2 (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (
     · have nn : 0 ≤ ∑ i, |a (.inr (Fin.natAdd g i))| := Finset.sum_nonneg fun _ _ => abs_nonneg _
       obtain ⟨z, -, hz⟩ := h1 _ (iU b L (∑ i, |a (.inr (Fin.natAdd g i))|).toNat _ a hL (by
         rw [Int.toNat_of_nonneg nn]; exact le_mul_of_one_le_left nn (by omega)) le_rfl)
-      exact ⟨z / T 0 ^ _, fun _ => by rw [map_div₀, hz, toFunFinsupp, map_pow, hjT, mul_div_cancel_left₀ _ (pow_ne_zero _ finsuppStrictBound)]⟩
+      exact ⟨z / T 0 ^ _, fun _ => by rw [map_div₀, hz, toFunFinsupp, map_pow, hjT, mul_div_cancel_left₀ _ (pow_ne_zero _ argumentInProof_399)]⟩
     · exact ⟨0, fun h => (hL h).elim⟩
   choose IsIntegralSubgroupCondition z1Impl using natAbsBound_15
   choose V v1 using existsIsNoetherianNoetherian

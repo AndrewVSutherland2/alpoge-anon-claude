@@ -105,7 +105,7 @@ theorem distLeOne_3 (h : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerat
       S.d.D (y i) ≤ R.sumIffAeval i ^ 60)
     (h' : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerated (z i) ∧ BinaryForms.IsIntegerStepWithin (z i) (3 * R.matrixZMod i) ∧ S.d.D (z i) ≤ R.sumIffAeval i ^ 60) :
     ∀ᶠ p in R.filterPrimes, dist (S.A.reduceFiltration p.2 (y p.1 ⊞₂ z p.1)) (S.A.reduceFiltration p.2 (y p.1) ⊞₂ S.A.reduceFiltration p.2 (z p.1)) ≤ 1 := by
-  refine (scalarColumnImageLeDist (ρ := fun i => 3 * R.matrixZMod i) ?_).mono fun p hp => hp.2
+  refine (localBoxSumDefectLeDist (ρ := fun i => 3 * R.matrixZMod i) ?_).mono fun p hp => hp.2
   filter_upwards [h, h', R.cBound_7 6, R.powIdentity_142, R.oneLeMatrixZMod] with i ⟨f, r, hD⟩ ⟨f', r', hD'⟩ powBoundInProof_10 ⟨e, _⟩ ⟨r₁, _, r₂⟩
   have e' : R.J i ^ 3 = R.sumIffAeval i ^ 60 := by rw [e]; ring
   refine ⟨f, f', r, r', by omega, ?_, e' ▸ hD, e' ▸ hD'⟩

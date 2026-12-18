@@ -130,7 +130,7 @@ theorem measurableConditionLeOne_5 {h η : ℝ} {P : MatrixInProof} {m : ℕ} {k
 theorem ofApplyMatrix_4 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ) {h η : ℝ}
     {A : ℝ≥0} {f : σ → ℤ → ℕ} (hA1 : 1 / 2 ≤ A) (hA2 : A ≤ 1)
     (hplImpl : ∀ π j, f (e.lo π) j ≤ f (e.up π) j ∧ f (e.up π) j ≤ f (e.lo π) j + 1) :
-    BoxTileEstimates.ArtinLSeriesCondition_5 e (ofApply h η (matrixInProof_118 A f)) := by
+    BoxTileEstimates.ProfilesInterlace e (ofApply h η (matrixInProof_118 A f)) := by
   have hA1' : (1 / 2 : ℝ) ≤ A := by exact_mod_cast hA1
   intro π j μ
   simp only [ofApply, matrixInProof_118, matrixInProof_119, MatrixInProof.of_applyInProof, MatrixInProof.matrixInProof_42]

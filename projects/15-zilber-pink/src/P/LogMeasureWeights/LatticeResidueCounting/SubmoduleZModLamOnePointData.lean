@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
@@ -63,4 +63,4 @@ structure SubmoduleZModLamOnePointData (IsSymmSubCondition : PrimePowerFiltratio
   hValueNonneg_5 : 0 ≤ δ'
   hValueNonneg_2 : 0 ≤ ζ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

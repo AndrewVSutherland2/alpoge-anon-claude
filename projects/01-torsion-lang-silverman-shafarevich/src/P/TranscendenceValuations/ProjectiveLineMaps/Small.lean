@@ -19,13 +19,13 @@ theorem mvPolynomialDistinct_8 {K : Type} [Field K] [NumberField K] {de : ℕ} (
   obtain ⟨-, -, -, -, -, hact, -, ne, -⟩ := M.mvPolynomialModel K de g
   let row : T → Fin 2 × Fin (de + 1) → K := fun x p =>
     ![homogeneousCoords (evalDistinct g x) 1, -homogeneousCoords (evalDistinct g x) 0] p.1 * M.rowInProof_5 de (homogeneousCoords x.1) p.2
-  have bindEqAdd : ∀ (x : T) c, row x ⬝ᵥ c = 0 ↔ M.SubMatrixRelEqCases de c (homogeneousCoords x.1) (homogeneousCoords (evalDistinct g x)) := fun x c => by
+  have bindEqAdd : ∀ (x : T) c, row x ⬝ᵥ c = 0 ↔ M.BinaryFormsMapTo de c (homogeneousCoords x.1) (homogeneousCoords (evalDistinct g x)) := fun x c => by
     refine Iff.trans (Eq.congr_left ?_) sub_eq_zero
     rw [sum_mul, sum_mul, sub_eq_add_neg, ← sum_neg_distrib, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two]
     refine congrArg₂ _ (sum_congr rfl fun k _ => ?_) (sum_congr rfl fun k _ => ?_) <;>
       simp only [row, M.rowInProof_5, Matrix.cons_val_zero, Matrix.cons_val_one] <;> ring
-  have own : ∀ x ∈ T, M.SubMatrixRelEqCases de (formCoeffs de ![g.F, g.G]) (homogeneousCoords x) (homogeneousCoords (evalDistinct g x)) := fun x _ => by
-    rw [M.SubMatrixRelEqCases, ← hact, ← hact]; exact M.mulIdentity_826 _ _ rfl
+  have own : ∀ x ∈ T, M.BinaryFormsMapTo de (formCoeffs de ![g.F, g.G]) (homogeneousCoords x) (homogeneousCoords (evalDistinct g x)) := fun x _ => by
+    rw [M.BinaryFormsMapTo, ← hact, ← hact]; exact M.mulIdentity_826 _ _ rfl
   have toFunInvFun : ∀ y : Option K, logHeight ![homogeneousCoords y 1, -homogeneousCoords y 0] = logHeight (homogeneousCoords y) := fun y => by
     rw [logHeight_swap]
     cases y with

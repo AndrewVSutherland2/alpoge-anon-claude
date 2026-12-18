@@ -98,7 +98,7 @@ theorem gramHwEq {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {ζ :
 
 theorem distEqMul_4 {X : Type*} [MetricSpace X] [RadialMetricAction X] {c : ℝ≥0} (hc : c ≤ 1) (x : X) :
     dist (c • x) x = (1 - c) * radius x := by
-  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub c 1 x
+  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul c 1 x
   rw [one_smul] at h
   rw [h, RadialMetricAction.radius, NNReal.coe_one, abs_of_nonpos (by simpa using hc)]
   ring

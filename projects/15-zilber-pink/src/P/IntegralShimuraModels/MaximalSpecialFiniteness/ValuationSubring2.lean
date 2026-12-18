@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.HeckeFrobenius
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv DimFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff algebraicIndependentEqZero MvPolynomialIsHomogeneousCondition_4)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv DimFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff algebraicIndependentEqZero MvPolynomialIsHomogeneousCondition_4)
 
 theorem hNMulPosGt_3 {P Q : ℕ → ValuationSubring ℂ → Prop} (hP : PrimeValuationSubringCondition P) (hQ : PrimeValuationSubringCondition Q) :
     PrimeValuationSubringCondition fun p V => P p V ∧ Q p V := by

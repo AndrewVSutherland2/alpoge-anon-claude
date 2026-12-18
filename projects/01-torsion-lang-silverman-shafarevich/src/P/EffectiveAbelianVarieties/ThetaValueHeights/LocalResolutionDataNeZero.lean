@@ -29,7 +29,7 @@ private theorem NumberFieldLogHeightCondition_3.logBound_2 {g k Γ} {X : Subgrou
 private theorem EvenLatticeCondition.mono {g k Γ} {X : SubgroupRingAutMatrixActionData g k Γ} {S T} (h : EvenLatticeCondition X S) (le : S ⊆ T) :
     EvenLatticeCondition X T := fun r r₀ hr F hF z => h r r₀ hr F hF fun x hx => z x (le hx)
 
-private theorem inrIff_2 (uniformMordellCountSharpEqRoot : GroundNumberFieldCondition_9) (free : NumberFieldLogHeightCondition_9) (rules : IndexAddSubgroupCondition) (computableCondition : ComputableCondition_5)
+private theorem inrIff_2 (argumentInProof_166 : GroundNumberFieldCondition_9) (free : NumberFieldLogHeightCondition_9) (rules : IndexAddSubgroupCondition) (computableCondition : ComputableCondition_5)
     (principal : RealCondition_5) (algebraicIndependentGtIdeal : IndexHcoeffHnormCondition) (lift : RealCondition) (law : RealCondition_3) (hMap_36 : RealCondition_4)
     (point : IsAlgClosedValuationCondition) {e C} (elimInProof_3 : CosSinDistCondition e C) {c : A.Charts m} {P : A.AlgOfSizeQuotOfSizeCondition} {q : ℝ}
     (hq : c.TendstoHeightCondition P q) {ε : AlgebraicNumbers →+* ℂ} {U} {t : Fin (dim A.abelianVariety_4.grpProper_3) → _}
@@ -48,8 +48,8 @@ private theorem inrIff_2 (uniformMordellCountSharpEqRoot : GroundNumberFieldCond
     refine (rules _ _ _ X a q fixed).1 2 _ Z.infinitePlaceEqZero index.1 mvPolynomialDistinct ne fun δ δ₀ => ?_
     filter_upwards [hq.eventually_lt_const (show q < q + δ / 4 by linarith), eventually_gt_atTop 0] with j hj j₀
     intro L _ _ i y hy
-    obtain ⟨⟨x, hx⟩, e₁, -⟩ := ((uniformMordellCountSharpEqRoot.1 K A).2 (P ^ j)).2 m c
-    obtain ⟨⟨x', hx'⟩, e₂, -⟩ := ((uniformMordellCountSharpEqRoot.1 K A).2 (P ^ j)⁻¹).2 m c
+    obtain ⟨⟨x, hx⟩, e₁, -⟩ := ((argumentInProof_166.1 K A).2 (P ^ j)).2 m c
+    obtain ⟨⟨x', hx'⟩, e₂, -⟩ := ((argumentInProof_166.1 K A).2 (P ^ j)⁻¹).2 m c
     obtain ⟨w, hw, e₃⟩ := (ha j).2.2 x x' (by
       rw [natCast_zsmul]
       exact hx.imp fun _ h => ⟨h.1, h.2.1.isUnit, h.2.2⟩) (by
@@ -156,15 +156,15 @@ private theorem abelianSettingKer {B : OverSpecGrpGaloisData K} {ε : AlgebraicN
 
 section
 
-variable (uniformMordellCountSharpEqRoot : GroundNumberFieldCondition_9) (free : NumberFieldLogHeightCondition_9) (rules : IndexAddSubgroupCondition) (computableCondition : ComputableCondition_5)
+variable (argumentInProof_166 : GroundNumberFieldCondition_9) (free : NumberFieldLogHeightCondition_9) (rules : IndexAddSubgroupCondition) (computableCondition : ComputableCondition_5)
   (principal : RealCondition_5) (algebraicIndependentGtIdeal : IndexHcoeffHnormCondition) (lift : RealCondition) (law : RealCondition_3) (hMap_36 : RealCondition_4)
   (point : IsAlgClosedValuationCondition) {e C : ℕ → ℕ → ℕ} (elimInProof_3 : CosSinDistCondition e C)
-include uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3
+include argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3
 
 private theorem abelianSetting_7 : AbelianSetting.AbelianVarietyCondition_2 (hcoeffHnorm_3 e C) := fun K _ A m c P q hq => by
   obtain ⟨ε, U, t, u, hu⟩ := existsAlgebraicNumbersDim A
   obtain ⟨k, Z, X, a, W, ψ, χ, hX, ha, -, hχ, q₀, ν, measureInProof_22, hν, h⟩ :=
-    inrIff_2 uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 hq hu
+    inrIff_2 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 hq hu
   have B := (mulBoundInProof_331 e C A.dimension (finrank ℚ K)).1
   refine h.imp (fun o => ⟨ν, measureInProof_22, by omega, ?_⟩) fun ⟨_, _, _, _, Y, _, _, _, _, low⟩ => (NumberFieldLogHeightCondition_3.logBound_2 low).trans ?_
   · have := (ha ν).2.1 (natCast_zsmul a ν ▸ downCastIdentity hχ o)
@@ -179,7 +179,7 @@ private theorem abelianSetting_5 (mvPolynomialLeFinrank : NumberFieldLogConditio
     AbelianSetting.IsDenseSubmoduleCondition (hcoeffHnorm_3 e C) := fun K _ A m c P q hq g₀ h => by
   obtain ⟨ε, U, t, u, hu⟩ := existsAlgebraicNumbersDim A
   obtain ⟨k, Z, X, a, W, ψ, χ, hX, ha, -, hχ, q₀, ν, measureInProof_22, -, hν⟩ :=
-    inrIff_2 uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 hq hu
+    inrIff_2 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 hq hu
   obtain ⟨off, on⟩ := cardBound _ _ _ X a ν g₀ measureInProof_22.ne' (abelianVarietyGrpProper_3 dense rulesInProof_12 hu hX (ha 1).1 h)
   obtain ⟨g', -, k', -, Y, φ, b, -, hb, low⟩ := hν.resolve_left fun o => off (downCastIdentity hχ o)
   obtain ⟨S, hS, sum⟩ := low.idealNeZero
@@ -193,7 +193,7 @@ private theorem abelianSetting_5 (mvPolynomialLeFinrank : NumberFieldLogConditio
   push_cast at this
   nlinarith [mul_le_mul_of_nonneg_left sum (zero_le_one.trans d₁)]
 
-private theorem aevalAevalEqEvalEval (inside : RealRangeCondition) (classical : AbelianSettingSiegelCondition) {c : A.Charts m} {P : A.AlgOfSizeQuotOfSizeCondition} {q : ℝ}
+private theorem aevalAevalEqEvalEval (inside : RealRangeCondition) (classical : ThetaConstantsDegreeHeightBound) {c : A.Charts m} {P : A.AlgOfSizeQuotOfSizeCondition} {q : ℝ}
     (hq : c.TendstoHeightCondition P q) (g₀ : dim A.abelianVariety_4.grpProper_3 ≠ 0)
     (h : AbelianVariety.IsDense (AbelianVariety.submoduleInProof_229 P)) {ε : AlgebraicNumbers →+* ℂ} {U} {t : Fin (dim A.abelianVariety_4.grpProper_3) → _}
     {u : _ →+ Pt _ (ε.comp (algebraMap K AlgebraicNumbers))} (hu : OpensSurjSurjectiveData (X := A.abelianVariety_4.grpProper_3) (U := U) t u) :
@@ -201,9 +201,9 @@ private theorem aevalAevalEqEvalEval (inside : RealRangeCondition) (classical : 
       k ≤ hcoeffHnorm_3 e C A.dimension (finrank ℚ K) ∧ AbelianSetting.MatrixAddSubgroupCondition_7 u.ker Ω k ∧ GroundNumberFieldCondition_3 Ω
         (hcoeffHnorm_3 e C A.dimension (finrank ℚ K)) (hcoeffHnorm_3 e C A.dimension (finrank ℚ K) * q) := by
   obtain ⟨k, Z, X, a, W, ψ, χ, hX, ha, hψ, hχ, q₀, ν, measureInProof_22, -, hν⟩ :=
-    inrIff_2 uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 hq hu
+    inrIff_2 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 hq hu
   have off := (cardBound _ _ _ X a ν g₀ measureInProof_22.ne' (abelianVarietyGrpProper_3 dense rulesInProof_12 hu hX (ha 1).1 fun O hO =>
-    (h O hO).imp fun _ o => ⟨((uniformMordellCountSharpEqRoot.1 K A).2 P).1 o.1, o.2⟩)).1
+    (h O hO).imp fun _ o => ⟨((argumentInProof_166.1 K A).2 P).1 o.1, o.2⟩)).1
   obtain ⟨g', hg', k', hk', Y, φ, b, hφ, hb, low⟩ := hν.resolve_left fun o => off (downCastIdentity hχ o)
   obtain ⟨N, Q, hMulIdentity_112, hN, hQ⟩ := inside _ _ _ X _ W ψ χ g' k' Y φ a b ν hψ hχ hφ measureInProof_22.ne'
     (dense K _ ε m _ U t u hu k Z X ℤ (fun j => j • abelianVarietyGrpProper P) (fun j => j • a) hX (fun j => (ha j).1) fun O hO => by
@@ -217,24 +217,24 @@ private theorem aevalAevalEqEvalEval (inside : RealRangeCondition) (classical : 
   push_cast at this
   linarith
 
-private theorem abelianSetting_6 (inside : RealRangeCondition) (classical : AbelianSettingSiegelCondition) :
+private theorem abelianSetting_6 (inside : RealRangeCondition) (classical : ThetaConstantsDegreeHeightBound) :
     AbelianSetting.IsDenseSubmoduleCondition_2 (hcoeffHnorm_3 e C) := fun K _ A m c P q hq g₀ h σ Λ hΛ => by
   obtain ⟨ε, rfl⟩ := algebraMapDistinct σ
   obtain ⟨u, U, t, rfl, h₁, h₂, h₃, h₄⟩ := hΛ
-  exact aevalAevalEqEvalEval uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense rulesInProof_12
+  exact aevalAevalEqEvalEval argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense rulesInProof_12
     inside classical hq g₀ h (t := t) (u := u) ⟨h₁, h₂, h₃, h₄⟩
 
 end
 
 theorem localResolutionDataNeZero : GroundNumberFieldCondition_9 → NumberFieldLogHeightCondition_9 → IndexAddSubgroupCondition → ComputableCondition_5 → RealCondition_5 → NumberFieldLogCondition_7 → IndexHcoeffHnormCondition →
     UnivFilterCondition → RealRangeCondition → RealCondition → RealCondition_3 → RealCondition_4 → IsAlgClosedValuationCondition → RingHomOpensCondition → GrpCoverCondition → PrimeAsIdealCondition →
-    AbelianSettingSiegelCondition → ExplicitInequalitiesImpl :=
-  fun uniformMordellCountSharpEqRoot free rules computableCondition principal mvPolynomialLeFinrank algebraicIndependentGtIdeal cardBound inside lift law hMap_36 point dense rulesInProof_12 good
+    ThetaConstantsDegreeHeightBound → ExplicitInequalitiesImpl :=
+  fun argumentInProof_166 free rules computableCondition principal mvPolynomialLeFinrank algebraicIndependentGtIdeal cardBound inside lift law hMap_36 point dense rulesInProof_12 good
     classical _ _ elimInProof_3 =>
-  have supportLeLog := abelianSetting_5 uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense
+  have supportLeLog := abelianSetting_5 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense
     rulesInProof_12 mvPolynomialLeFinrank good
-  ⟨abelianSetting_7 uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3, supportLeLog,
-    abelianSetting_6 uniformMordellCountSharpEqRoot free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense rulesInProof_12
+  ⟨abelianSetting_7 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3, supportLeLog,
+    abelianSetting_6 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense rulesInProof_12
       inside classical, fun _ => abelianSettingGtAdd supportLeLog⟩
 
 end ExplicitAbelianVarieties.ThetaHeights

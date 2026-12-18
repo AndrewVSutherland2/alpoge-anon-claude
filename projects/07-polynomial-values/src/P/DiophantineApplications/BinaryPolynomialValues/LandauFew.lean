@@ -45,8 +45,8 @@ theorem mvPolynomialIdentity_3 (Q : BinaryPolynomial) (P : ℚ[X]) (z : ℤ × �
 
 theorem logPos_16 (N : ℝ) (hN : 2 ≤ N) : 0 < Real.sqrt (Real.log N) ∧
     1 ≤ N / Real.sqrt (Real.log N) ∧ Real.sqrt N ≤ N / Real.sqrt (Real.log N) := by
-  have differentiableOnEqExp : 0 < Real.log N := Real.log_pos (by linarith)
-  have hs : 0 < Real.sqrt (Real.log N) := Real.sqrt_pos.mpr differentiableOnEqExp
+  have argumentInProof_397 : 0 < Real.log N := Real.log_pos (by linarith)
+  have hs : 0 < Real.sqrt (Real.log N) := Real.sqrt_pos.mpr argumentInProof_397
   have hle : Real.log N ≤ N := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have h1 : Real.sqrt (Real.log N) ≤ Real.sqrt N := Real.sqrt_le_sqrt hle
   have h2 : Real.sqrt N * Real.sqrt (Real.log N) ≤ N :=
@@ -256,7 +256,7 @@ theorem landauFew_2 (hI : ValuationCondition_2) (hNCImpl : DirichletCharacterCar
       _ ≤ K * N := mul_le_mul_of_nonneg_right (le_max_right _ _) (by linarith)
   have hKN : 2 ≤ K * N := by nlinarith
   have hcountImpl := hC₀ (K * N) hKN W' hbound
-  have differentiableOnEqExp : Real.sqrt (Real.log N) ≤ Real.sqrt (Real.log (K * N)) :=
+  have argumentInProof_397 : Real.sqrt (Real.log N) ≤ Real.sqrt (Real.log (K * N)) :=
     Real.sqrt_le_sqrt (Real.log_le_log (by linarith) (by nlinarith))
   have hMulIdentity_469 : 0 ≤ K * N := by linarith
   have hW' : (W'.card : ℝ) ≤ max C₀ 0 * K * (N / Real.sqrt (Real.log N)) :=
@@ -265,7 +265,7 @@ theorem landauFew_2 (hI : ValuationCondition_2) (hNCImpl : DirichletCharacterCar
           div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hMulIdentity_469)
             (Real.sqrt_nonneg _)
       _ ≤ max C₀ 0 * (K * N) / Real.sqrt (Real.log N) :=
-          div_le_div_of_nonneg_left (mul_nonneg (le_max_right _ _) hMulIdentity_469) hs differentiableOnEqExp
+          div_le_div_of_nonneg_left (mul_nonneg (le_max_right _ _) hMulIdentity_469) hs argumentInProof_397
       _ = max C₀ 0 * K * (N / Real.sqrt (Real.log N)) := by ring
   have hTSubsetIcc : (T.card : ℝ) ≤ 2 * ((W'.card : ℝ) + 1) := by
     have : T.card ≤ 2 * (W'.card + 1) := by omega

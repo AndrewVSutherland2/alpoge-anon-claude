@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open MvPolynomial
 
 section
@@ -101,4 +101,4 @@ theorem hsuppWittVector_2 : PrimeWittVectorCondition_7 := by
     have := hsupp (b, i) h
     omega
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

@@ -38,8 +38,8 @@ noncomputable section
 namespace Arithmetic.AbelianHeights
 
 theorem logHquotCIdentity (hIn : ArithmeticAbelianHeightsCondition_22)
-    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), MatrixSiegelCondition_14 g M hM)
-    (hBC : NumberFieldIsCompositumCondition_2) : MatrixSiegelCondition_87 :=
+    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), BaseAlgClosedInThetaField g M hM)
+    (hBC : NumberFieldIsCompositumCondition_2) : ThetaModelHeightLeThetaNullHeight :=
   logInProof_99 hIn lamBoundAlgebraMap hformDifferentiable
     hagreeEqOn intermediateFieldDifferentiable hquotCIdentity charZeroIntermediateField
     valuationMembershipValuation algebraicClosureIntermediateField

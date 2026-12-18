@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 
 @[expose] public section
 
@@ -17,13 +17,13 @@ private lemma sEqZero_15 {ι : Type} {P Q : Ideal (MvPolynomial ι ℂ)} (hPQ : 
   obtain ⟨f, hf⟩ : (s : MvPolynomial ι ℂ ⧸ P) ∈ (aeval (R := ℂ) w).range := by
     rw [← Algebra.adjoin_range_eq_range_aeval]
     exact s.2
-  have rEqZero : aeval (Ideal.Quotient.factorₐ ℂ hPQ ∘ w) f = 0 := by
+  have argumentInProof_438 : aeval (Ideal.Quotient.factorₐ ℂ hPQ ∘ w) f = 0 := by
     change aeval (fun i => Ideal.Quotient.factorₐ ℂ hPQ (w i)) f = 0
     rw [← MvPolynomial.comp_aeval_apply, ← hs, ← hf]
     rfl
   have : f = 0 := by
     rw [algebraicIndependent_iff_injective_aeval] at hvImpl
-    exact hvImpl (by rw [rEqZero, map_zero])
+    exact hvImpl (by rw [argumentInProof_438, map_zero])
   apply Subtype.ext
   rw [← hf, this, map_zero]
   rfl

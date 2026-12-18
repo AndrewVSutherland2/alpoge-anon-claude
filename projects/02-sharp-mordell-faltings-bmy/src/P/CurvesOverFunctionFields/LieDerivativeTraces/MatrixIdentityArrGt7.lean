@@ -72,7 +72,7 @@ theorem matrixIdentityArrGt_3 : RedConditionCondition_3 := by
       · rw [if_neg h.not_gt, if_neg h.ne', sub_zero]
         exact (mulIffProdGt X co z1Impl n _ q).1 ((coeffIff_2 cl).1 hq x) _ (by rw [Finsupp.single_eq_same, valuationSubringInProof_2]; omega)
   choose e e1 e2 e3Impl using ex
-  refine ⟨e, fun j => ⟨e1 j, e3Impl j⟩, e2, fun j => ⟨?_, fun i => (finrankEqProd _ _ (e1 j) (e2 j) _).isomorphicImpl ?_⟩⟩
+  refine ⟨e, fun j => ⟨e1 j, e3Impl j⟩, e2, fun j => ⟨?_, fun i => (finrankEqProd _ _ (e1 j) (e2 j) _).unique ?_⟩⟩
   · rw [← pushEqSingle]
     exact ((arrGt L Ω F t ht hg X b S M hM).2.2.2.2 n _ (hE _)).1 _ (e1 j) (e2 j)
   · rw [e3Impl]

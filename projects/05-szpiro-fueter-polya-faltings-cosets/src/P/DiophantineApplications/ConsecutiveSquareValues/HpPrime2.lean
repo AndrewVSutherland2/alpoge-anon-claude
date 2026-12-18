@@ -21,7 +21,7 @@ private theorem dDvdDiscr {g : ℤ[X]} (hg : g.Monic) (hdegImpl : 0 < g.natDegre
   exact ((isUnit_neg_one.pow _).dvd_mul_left).mp hd
 
 theorem hpPrime : MonicNatDegreeCondition_13 := by
-  intro r f g k y hg hdegImpl _ hfr hgf hfg hfy rEqZero p hp hpg hpD
+  intro r f g k y hg hdegImpl _ hfr hgf hfg hfy argumentInProof_438 p hp hpg hpD
   have hp' : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
   have hLamIdentity_19 : ¬ (p : ℤ) ∣ g.derivative.eval k := fun h =>
     hpD (dDvdDiscr hg (by omega) hpg h)
@@ -39,16 +39,16 @@ theorem hpPrime : MonicNatDegreeCondition_13 := by
     exact dvd_add (dvd_mul_of_dvd_right h _) (dvd_mul_of_dvd_left hHomogeneousIdentity_2 _)
   have hφψ : IsRelPrime φ ψ :=
     hUniqueFactorizationMonoidIdentity.isRelPrime_iff_not_dvd.mpr fun h => hHwIdentity (hHomogeneousIdentity_2.trans (eval_dvd h))
-  have hValueEqZero_26 : f ≠ 0 := by rintro rfl; simp at rEqZero
-  obtain ⟨u, h, hAevalIdentity_29, rfl⟩ := WfDvdMonoid.max_power_factor hValueEqZero_26 hUniqueFactorizationMonoidIdentity
+  have argumentInProof_425 : f ≠ 0 := by rintro rfl; simp at argumentInProof_438
+  obtain ⟨u, h, hAevalIdentity_29, rfl⟩ := WfDvdMonoid.max_power_factor argumentInProof_425 hUniqueFactorizationMonoidIdentity
   have hPowEqBy_606 : h ∣ ψ ^ r := by
     rw [mul_pow] at hfg
     exact ((hUniqueFactorizationMonoidIdentity.isRelPrime_iff_not_dvd.mpr hAevalIdentity_29).symm.pow_right).dvd_of_dvd_mul_left
       ((dvd_mul_left h _).trans hfg)
   have hSubalgebraIdentity_7 : ψ ∣ h := (hφψ.symm.pow_right (n := u)).dvd_of_dvd_mul_left
     ((dvd_mul_left ψ φ).trans hgf)
-  have listHeightLog : h ≠ 0 := by rintro rfl; simp at rEqZero
-  have hConstantCoeffEqZero : φ ≠ 0 := hUniqueFactorizationMonoidIdentity.ne_zero
+  have listHeightLog : h ≠ 0 := by rintro rfl; simp at argumentInProof_438
+  have argumentInProof_407 : φ ≠ 0 := hUniqueFactorizationMonoidIdentity.ne_zero
   have finsuppSingle_54 : ψ ≠ 0 := by rintro rfl; simp at hdegImpl
   have hNatDegreeEqBy_17 : 0 < φ.natDegree := by
     by_contra! h0
@@ -62,17 +62,17 @@ theorem hpPrime : MonicNatDegreeCondition_13 := by
     obtain rfl : u = 0 := by omega
     exact hAevalIdentity_29 (by simpa using (dvd_mul_right φ ψ).trans hgf)
   have hNatDegreeLeOfDvdIdentity := natDegree_le_of_dvd hSubalgebraIdentity_7 listHeightLog
-  rw [natDegree_mul hConstantCoeffEqZero finsuppSingle_54] at hdegImpl
-  rw [natDegree_mul (pow_ne_zero _ hConstantCoeffEqZero) listHeightLog, natDegree_pow] at hfr
+  rw [natDegree_mul argumentInProof_407 finsuppSingle_54] at hdegImpl
+  rw [natDegree_mul (pow_ne_zero _ argumentInProof_407) listHeightLog, natDegree_pow] at hfr
   have valueNeZero_14 : u < r := by nlinarith
   have : Fact p.Prime := ⟨hp⟩
   rw [eval_mul]
   refine dvd_mul_of_dvd_left ?_ _
   by_contra hp2
-  rw [eval_mul, eval_pow] at rEqZero hfy
-  have hCommRingCatIdentity : φ.eval k ≠ 0 := fun h0 => by simp [h0, zero_pow (by omega : u ≠ 0)] at rEqZero
-  have hhk : h.eval k ≠ 0 := right_ne_zero_of_mul rEqZero
-  have hy : y ≠ 0 := ne_zero_pow (by omega) (hfy ▸ rEqZero)
+  rw [eval_mul, eval_pow] at argumentInProof_438 hfy
+  have hCommRingCatIdentity : φ.eval k ≠ 0 := fun h0 => by simp [h0, zero_pow (by omega : u ≠ 0)] at argumentInProof_438
+  have hhk : h.eval k ≠ 0 := right_ne_zero_of_mul argumentInProof_438
+  have hy : y ≠ 0 := ne_zero_pow (by omega) (hfy ▸ argumentInProof_438)
   have hvImpl : padicValInt p (φ.eval k) = 1 := by
     have h1 := (padicValInt_dvd_iff 1 _).mp (by simpa using hHomogeneousIdentity_2)
     have h2 := mt (padicValInt_dvd_iff 2 _).mpr hp2

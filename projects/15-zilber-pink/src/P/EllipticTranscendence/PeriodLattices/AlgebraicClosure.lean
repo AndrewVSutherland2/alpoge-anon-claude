@@ -446,7 +446,7 @@ variable {K : Type} [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElli
 
 theorem lamEqL_2 (l : AlgebraicClosure K)
     (submonoidEnd_2 : WeierstrassCurve.VariableChange (AlgebraicClosure K))
-    (hcoverAdm : submonoidEnd_2 • W.baseChange (AlgebraicClosure K) = weierstrassCurveSubmodule l) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) :
+    (hcoverAdm : submonoidEnd_2 • W.baseChange (AlgebraicClosure K) = weierstrassCurveSubmodule l) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) :
     ∃ fr : F.Frame W, fr.lam = l := by
   set u : AlgebraicClosure K := (submonoidEnd_2.u : AlgebraicClosure K) with hu
   have hu0 : u ≠ 0 := submonoidEnd_2.u.ne_zero
@@ -499,8 +499,8 @@ theorem lamEqL_2 (l : AlgebraicClosure K)
       | rfl
       | exact absurd (by linear_combination hij) hu2
       | exact absurd (by linear_combination -hij) hu2
-      | exact absurd (by linear_combination hij) (mul_ne_zero hu2 hAlgebraMapNeZero)
-      | exact absurd (by linear_combination -hij) (mul_ne_zero hu2 hAlgebraMapNeZero)
+      | exact absurd (by linear_combination hij) (mul_ne_zero hu2 argumentInProof_405)
+      | exact absurd (by linear_combination -hij) (mul_ne_zero hu2 argumentInProof_405)
       | exact absurd (by linear_combination hij) (mul_ne_zero hu2 (sub_ne_zero.mpr hl1Impl))
       | exact absurd (by linear_combination -hij) (mul_ne_zero hu2 (sub_ne_zero.mpr hl1Impl))
   refine ⟨⟨e, u, oneLeExpExp, hinj, by simp [e]⟩, ?_⟩
@@ -582,8 +582,8 @@ theorem submonoidEndHcoverAdm_2 : IsogenyEstimates.TranscendenceMethod.U.NumberF
   intro K _ _ W _ l hValueNeZero_21 ι L hf β hMulMemLattice_3 hPowBound_87
   obtain ⟨submonoidEnd_2, hcoverAdm⟩ := hValueNeZero_21
   obtain ⟨haddImpl, hkerImpl, -⟩ := arrIdentityIffLattice (ι l) L hf
-  obtain ⟨hAlgebraMapNeZero, hl1Impl⟩ := inrNeZero_2 (ι l) L haddImpl hkerImpl
-  have integerInProof_23 : l ≠ 0 := fun h => hAlgebraMapNeZero (by rw [h, map_zero])
+  obtain ⟨argumentInProof_405, hl1Impl⟩ := inrNeZero_2 (ι l) L haddImpl hkerImpl
+  have integerInProof_23 : l ≠ 0 := fun h => argumentInProof_405 (by rw [h, map_zero])
   have hLogEqLogNonneg_7 : l ≠ 1 := fun h => hl1Impl (by rw [h, map_one])
   obtain ⟨fr, hfr⟩ := lamEqL_2 W l submonoidEnd_2 hcoverAdm integerInProof_23 hLogEqLogNonneg_7
   subst hfr

@@ -49,9 +49,9 @@ theorem isIntegralEqAlgebraMap_4 (red : FreeNormedAddCommGroupCondition) {σ n :
       simpa using li
     refine le_trans (le_of_eq ?_) (Nat.mul_le_mul_right _ (ackBound hn finrank_pos hm))
     simp only [mul_assoc, mul_comm n]
-  · have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (k (Classical.arbitrary _) j)
+  · have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (k (Classical.arbitrary _) j)
     rw [Nat.cast_mul, mul_assoc]
-    exact mul_le_mul (le_of_eq (by push_cast; rfl)) (NormZsmulApplyToDualSymmApplyTheory.up K g φ constantZeroImpl k) (norm_nonneg _) (Nat.cast_nonneg _)
+    exact mul_le_mul (le_of_eq (by push_cast; rfl)) (NormZsmulApplyToDualSymmApplyTheory.up K g φ argumentInProof_141 k) (norm_nonneg _) (Nat.cast_nonneg _)
 
 theorem algebraMapMemEval {c P k R : ℕ} (intermediateFieldFrame : 1 ≤ R) (h : 2 * c ≤ 2 ^ (2 * k) ^ P * R) :
     ((2 * c * R * R : ℕ) : ℝ) ≤ valuationLePow P k 1 * (R : ℝ) ^ 4 := by
@@ -104,8 +104,8 @@ theorem redConstMap : PrimrecFactorialCondition → SmoothHypersurfacesEffective
     rw [mul_left_comm]
     exact mul_mem (hO O o i l).2 (derivationRatFunc_2 O o l j)
   · exact ((k z i j).2 _ fun e m => valuationBound_14 le_rfl hz (fun s => (co s.symm i m).2) e).trans_eq (by ring)
-  · have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans ((co 1 i j).2 e)
+  · have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans ((co 1 i j).2 e)
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (hMap_93.algebraMapMemEval finrank_pos hc) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)) (abs_nonneg _)) constantZeroImpl
+      (mul_le_mul_of_nonneg_right (hMap_93.algebraMapMemEval finrank_pos hc) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)) (abs_nonneg _)) argumentInProof_141
 
 end SmoothHypersurfaces.EffectiveFormImpl

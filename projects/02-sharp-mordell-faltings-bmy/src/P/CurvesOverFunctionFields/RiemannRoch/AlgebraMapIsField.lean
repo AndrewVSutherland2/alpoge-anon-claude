@@ -94,7 +94,7 @@ private theorem linearIndependentIntermediateField_2 (hk : ∀ c : k, algebraMap
   by_contra hgi
   let f : Fin r → F := fun j => (g j : F) * y j
   have hsum' : ∑ j ∈ s, f j = 0 := hsum
-  have rEqZero : ∀ j, g j ≠ 0 → A.valuation (f j) ≠ 0 := by
+  have argumentInProof_438 : ∀ j, g j ≠ 0 → A.valuation (f j) ≠ 0 := by
     intro j hj
     rw [Valuation.ne_zero_iff]
     refine mul_ne_zero (by simpa using hj) ?_
@@ -109,7 +109,7 @@ private theorem linearIndependentIntermediateField_2 (hk : ∀ c : k, algebraMap
     by_cases hgl : g l = 0
     · have : f l = 0 := by simp [f, hgl]
       rw [this, Valuation.map_zero, zero_lt_iff]
-      exact rEqZero j hj.2
+      exact argumentInProof_438 j hj.2
     · refine lt_of_le_of_ne (hmax l (Finset.mem_filter.2 ⟨hl.1, hgl⟩)) ?_
       have hLastEqSupportMonomial : (g l : F) ≠ 0 := by simpa using hgl
       have hValuation_16 : (g j : F) ≠ 0 := by simpa using hj.2
@@ -119,7 +119,7 @@ private theorem linearIndependentIntermediateField_2 (hk : ∀ c : k, algebraMap
           (hy l).2).symm
   have h := Valuation.map_sum_eq_of_lt A.valuation hj.1 hlt
   rw [hsum', Valuation.map_zero] at h
-  exact rEqZero j hj.2 h.symm
+  exact argumentInProof_438 j hj.2 h.symm
 
 private theorem isNoetherianRingInProof_7 (hk : ∀ c : k, algebraMap k F c ∈ A)
     (hfin : ∀ x : F, (∀ c : k, x ≠ algebraMap k F c) →

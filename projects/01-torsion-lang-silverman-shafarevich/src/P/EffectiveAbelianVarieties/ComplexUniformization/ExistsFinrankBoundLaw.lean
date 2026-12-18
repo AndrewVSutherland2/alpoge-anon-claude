@@ -14,7 +14,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D] 
     {G : D → E ⧸ Λ} (periodic : ∀ z, ∀ v ∈ Δ, G (z + v) = G z)
     (lift : ∀ w, ∃ P : D → E, AnalyticAt ℂ P w ∧ ∀ᶠ z in 𝓝 w, G z = P z) :
     ∃ T : D →L[ℂ] E, ∀ z, G z = G 0 + T z := by
-  have statement_eq_proof_type {P Q : D → E} {w} (countablePolynomial : ContinuousAt P w) (countableAlgebraicNumbers : ContinuousAt Q w) (hP : ∀ᶠ z in 𝓝 w, G z = P z)
+  have argumentInProof_159 {P Q : D → E} {w} (countablePolynomial : ContinuousAt P w) (countableAlgebraicNumbers : ContinuousAt Q w) (hP : ∀ᶠ z in 𝓝 w, G z = P z)
       (hQ : ∀ᶠ z in 𝓝 w, G z = Q z) : fderiv ℂ P w = fderiv ℂ Q w := by
     have m : ∀ᶠ z in 𝓝 w, P z - Q z ∈ Λ :=
       (hP.and hQ).mono fun z hz => QuotientAddGroup.eq_iff_sub_mem.1 (hz.1.symm.trans hz.2)
@@ -25,7 +25,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D] 
   choose P depInProof_5 hP using lift
   have isOpenMemTarget (w) : (fun z => fderiv ℂ (P z) z) =ᶠ[𝓝 w] fderiv ℂ (P w) := by
     filter_upwards [(depInProof_5 w).eventually_analyticAt, (hP w).eventually_nhds] with z z₁ z₂
-    exact statement_eq_proof_type (depInProof_5 z).continuousAt z₁.continuousAt (hP z) z₂
+    exact argumentInProof_159 (depInProof_5 z).continuousAt z₁.continuousAt (hP z) z₂
   have d : Differentiable ℂ fun z => fderiv ℂ (P z) z := fun w =>
     (depInProof_5 w).fderiv.differentiableAt.congr_of_eventuallyEq (isOpenMemTarget w)
   obtain ⟨T, hT⟩ := d.exists_const_forall_eq_of_bounded ((hK.image d.continuous).isBounded.subset (by
@@ -33,7 +33,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D] 
     obtain ⟨w, hw, m⟩ := cover z
     obtain ⟨v, rfl⟩ : ∃ v, z = w + v := ⟨z - w, by abel⟩
     have c : ContinuousAt (fun x => x + v) w := by fun_prop
-    refine ⟨w, hw, (statement_eq_proof_type (depInProof_5 w).continuousAt ((depInProof_5 _).continuousAt.comp c) (hP w) ?_).trans (fderiv_comp_add_right v)⟩
+    refine ⟨w, hw, (argumentInProof_159 (depInProof_5 w).continuousAt ((depInProof_5 _).continuousAt.comp c) (hP w) ?_).trans (fderiv_comp_add_right v)⟩
     exact (c.eventually (hP (w + v))).mono fun x e => (periodic x v (by simpa using m)).symm.trans e))
   have lc : IsLocallyConstant fun z => G z - (T z : E ⧸ Λ) := by
     refine (IsLocallyConstant.iff_eventually_eq _).2 fun w => ?_

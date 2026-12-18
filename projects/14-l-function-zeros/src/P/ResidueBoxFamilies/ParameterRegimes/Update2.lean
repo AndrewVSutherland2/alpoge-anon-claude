@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 
 @[expose] public section
 
@@ -11,9 +11,9 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {m : ℕ}
 
-def ArtinLSeriesCarrier_5 (m s : ℕ) (Λ : Type) : Type := {α : Λ × Fin (m + 1) // (α.2 : ℕ) ≠ s ∧ (α.2 : ℕ) ≠ s + 1}
+def OffPairIndex (m s : ℕ) (Λ : Type) : Type := {α : Λ × Fin (m + 1) // (α.2 : ℕ) ≠ s ∧ (α.2 : ℕ) ≠ s + 1}
 
-def toFunInl_4 (m s : ℕ) (hs : s < m) (Λ : Type) [DecidableEq Λ] : InjectiveElimCondition Λ (ArtinLSeriesCarrier_5 m s Λ) (Λ × Fin (m + 1)) where
+def toFunInl_4 (m s : ℕ) (hs : s < m) (Λ : Type) [DecidableEq Λ] : InjectiveElimCondition Λ (OffPairIndex m s Λ) (Λ × Fin (m + 1)) where
   toFun := fun x => match x with
     | Sum.inl (ℓ, i) => (ℓ, if i = 0 then ⟨s + 1, by omega⟩ else ⟨s, by omega⟩)
     | Sum.inr a => a.1
@@ -49,8 +49,8 @@ theorem addIdentity_374 (s : ℕ) (hs : s < m) (ℓ : Λ) :
       | simp [InjectiveElimCondition.lo, toFunInl_4]
 
 theorem matrixEqUpdate_4 (s : ℕ) (hs : s < m) {e : ℕ → ℕ} (he : 1 ≤ e s) :
-    (toFunInl_4 m s hs Λ).SignIdentityWittVectorCondition 2 (artinLSeries_13 m e) ∧
-      (toFunInl_4 m s hs Λ).matrixInProof_10 2 (artinLSeries_13 m e) = artinLSeries_13 m (updateInProof_2 e s) := by
+    (toFunInl_4 m s hs Λ).SignIdentityWittVectorCondition 2 (dyadicModulus m e) ∧
+      (toFunInl_4 m s hs Λ).matrixInProof_10 2 (dyadicModulus m e) = dyadicModulus m (updateInProof_2 e s) := by
   obtain ⟨k, hk⟩ : ∃ k, e s = k + 1 := ⟨e s - 1, by omega⟩
   refine ⟨⟨by norm_num, fun π => ?_⟩, ?_⟩
   · rw [(addIdentity_374 (Λ := Λ) s hs π).2]
@@ -64,15 +64,15 @@ theorem matrixEqUpdate_4 (s : ℕ) (hs : s < m) {e : ℕ → ℕ} (he : 1 ≤ e 
         else if h0 : (i : ℕ) = s then Sum.inl (ℓ, 1) else Sum.inr ⟨(ℓ, i), h0, h1⟩ := rfl
     by_cases h1 : (i : ℕ) = s + 1
     · have hNeInProof : s + 1 ≠ s := by omega
-      simp only [InjectiveElimCondition.matrixInProof_10, hsymm, h1, dite_true, artinLSeries_13, updateInProof_2, Function.update_apply, hNeInProof,
+      simp only [InjectiveElimCondition.matrixInProof_10, hsymm, h1, dite_true, dyadicModulus, updateInProof_2, Function.update_apply, hNeInProof,
         if_false, if_true]
       rw [pow_succ, mul_comm]
     · by_cases h0 : (i : ℕ) = s
-      · simp only [InjectiveElimCondition.matrixInProof_10, hsymm, h1, h0, dite_true, dite_false, artinLSeries_13, updateInProof_2,
+      · simp only [InjectiveElimCondition.matrixInProof_10, hsymm, h1, h0, dite_true, dite_false, dyadicModulus, updateInProof_2,
           Function.update_apply, if_true]
         rw [hk, pow_succ, Nat.mul_div_cancel _ two_pos, Nat.add_sub_cancel]
         simp
-      · simp only [InjectiveElimCondition.matrixInProof_10, hsymm, h1, h0, dite_false, artinLSeries_13, updateInProof_2, Function.update_apply,
+      · simp only [InjectiveElimCondition.matrixInProof_10, hsymm, h1, h0, dite_false, dyadicModulus, updateInProof_2, Function.update_apply,
           if_false]
 
 theorem valMkMap (s : ℕ) (hs : s < m) (f : Λ → ℤ → ℕ) (ℓ : Λ) (k : ℤ) :

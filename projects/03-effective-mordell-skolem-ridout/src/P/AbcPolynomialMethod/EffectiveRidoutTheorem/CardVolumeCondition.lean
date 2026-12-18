@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.EffectiveRidoutTheorem.PrimeRangeCondition
+public import P.AbcPolynomialMethod.EffectiveRidoutTheorem.FirstVarWeight
 
 @[expose] public section
 

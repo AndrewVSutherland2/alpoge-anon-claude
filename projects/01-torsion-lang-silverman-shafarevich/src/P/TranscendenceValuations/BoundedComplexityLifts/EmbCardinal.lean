@@ -1013,7 +1013,7 @@ theorem totalDegreeBound_51 {O : ValuationSubring K} (ξ : O →+* Ω) (hξ : �
     refine le_antisymm ((O.valuation_le_one_iff _).mpr (hc i)) (not_lt.mp fun hlt => hi ?_)
     rw [← hcc i]
     exact (hξ _).mpr hlt
-  have rEqZero : natDegreeIdentity e c ≠ 0 := by
+  have argumentInProof_438 : natDegreeIdentity e c ≠ 0 := by
     intro h
     have h1 : c i = 0 := by
       rw [← (coeffEqZero_26 he c).1 i, h]
@@ -1022,10 +1022,10 @@ theorem totalDegreeBound_51 {O : ValuationSubring K} (ξ : O →+* Ω) (hξ : �
     exact zero_ne_one hci
   have hF : F ≠ 0 := by
     rintro rfl
-    exact rEqZero (by rw [hFG, zero_mul])
+    exact argumentInProof_438 (by rw [hFG, zero_mul])
   have hG : G ≠ 0 := by
     rintro rfl
-    exact rEqZero (by rw [hFG, mul_zero])
+    exact argumentInProof_438 (by rw [hFG, mul_zero])
   obtain ⟨a, P, α, -, hP, hPα⟩ := aNeAlgebraMap_5 O hF
   obtain ⟨b, Q, β, -, hQ, hIsRootEqBy_2⟩ := aNeAlgebraMap_5 O hG
   have hinj : Function.Injective (algebraMap O K) := fun x y h => Subtype.ext h
@@ -1091,11 +1091,11 @@ theorem irreducibleInProof_7 [IsAlgClosed Ω] {e : ν → (A →₀ ℕ)} (he : 
     obtain ⟨F', G', hF', hG', -, h'⟩ := key (mul_one (natDegreeIdentity e c)).symm
     rw [totalDegree_one] at hG'
     omega
-  have rEqZero : natDegreeIdentity e c ≠ 0 := fun h0 => hpos (by rw [h0, totalDegree_zero] at hle; omega)
-  refine ⟨fun hu => hpos (by rw [(isUnitIffTotalDegree rEqZero).mp hu] at hle; omega), ?_⟩
+  have argumentInProof_438 : natDegreeIdentity e c ≠ 0 := fun h0 => hpos (by rw [h0, totalDegree_zero] at hle; omega)
+  refine ⟨fun hu => hpos (by rw [(isUnitIffTotalDegree argumentInProof_438).mp hu] at hle; omega), ?_⟩
   intro F G hFG
-  have hF : F ≠ 0 := fun h0 => rEqZero (by rw [hFG, h0, zero_mul])
-  have hG : G ≠ 0 := fun h0 => rEqZero (by rw [hFG, h0, mul_zero])
+  have hF : F ≠ 0 := fun h0 => argumentInProof_438 (by rw [hFG, h0, zero_mul])
+  have hG : G ≠ 0 := fun h0 => argumentInProof_438 (by rw [hFG, h0, mul_zero])
   have hsum : (natDegreeIdentity e c).totalDegree = F.totalDegree + G.totalDegree := by
     rw [hFG, totalDegree_mul_of_isDomain hF hG]
   obtain ⟨F', G', hF', hG', hirr, h'⟩ := key hFG
@@ -1264,8 +1264,8 @@ theorem mvPolynomialNeTotalDegree_3 (r e : ℕ) : ∃ B, ∀ (E L τ J : Type) [
     rw [mem_support_iff]
     intro h
     exact hα (by rw [h, map_zero])
-  obtain ⟨l, hAlgebraMapNeZero, hlB, hl⟩ := hB E τ J p hJImpl hdegImpl
-  refine ⟨l, hAlgebraMapNeZero, hlB, ?_⟩
+  obtain ⟨l, argumentInProof_405, hlB, hl⟩ := hB E τ J p hJImpl hdegImpl
+  refine ⟨l, argumentInProof_405, hlB, ?_⟩
   refine MvPolynomial.ext _ _ fun γ => ?_
   rw [show (0 : MvPolynomial τ L).coeff γ = 0 by simp]
   refine hθ _ ?_ fun i => ?_
@@ -1415,11 +1415,11 @@ theorem pNeTotalDegree_3 [Infinite k] (β m : ℕ) : ∃ B, ∀ (E : Intermediat
     intro γ α
     rw [coeff_map]
     exact Submodule.subset_span ⟨_, hCoeffEqBy γ α, rfl⟩
-  obtain ⟨l, hAlgebraMapNeZero, hlB, hl⟩ := hB E Ω (Fin (m + 1) × {i // i ≠ j}) (Fin (m + 1) → Fin (f + 1)) _
+  obtain ⟨l, argumentInProof_405, hlB, hl⟩ := hB E Ω (Fin (m + 1) × {i // i ≠ j}) (Fin (m + 1) → Fin (f + 1)) _
     (fun γ => map (aeval w).toRingHom (G γ)) (hV _) hcard hgd hgcImpl
   let Q : MvPolynomial (Fin (m + 1) × ι) E := ∑ γ, rename emb (l γ) * ∏ a, X (a, j) ^ (γ a : ℕ)
   refine ⟨map (algebraMap E Ω) Q, ?_, ?_, fun α => ?_, mvPolynomialMapZero fun u hu => ?_⟩
-  · exact fun h => renameNeZero_2 j hAlgebraMapNeZero
+  · exact fun h => renameNeZero_2 j argumentInProof_405
       ((map_injective _ (algebraMap E Ω).injective) (h.trans (map_zero _).symm))
   · refine (Finset.sup_mono (support_map_subset _ _)).trans ((totalDegree_finsetSum _ _).trans
       (Finset.sup_le fun γ _ => (totalDegree_mul _ _).trans (add_le_add ((totalDegree_rename_le _ _).trans (hlB γ))

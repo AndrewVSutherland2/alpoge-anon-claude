@@ -34,7 +34,7 @@ namespace Arithmetic.BombieriLang
 
 theorem towerInProof_10 : CharZeroPolynomialCondition := by
   intro F E _ _ _ _ r t θ P t₀ realInProof_3 ht hgen hP hirr hθ oneLeExpExp hAevalGtElim_2
-  obtain ⟨K, _, _, z, ψ, hz, injectiveInProof_268, hψ, normIdentity_9⟩ := OfPowerSeriesInjectivePowerSeriesTheory.towerImpl E r t₀
+  obtain ⟨K, _, _, z, ψ, hz, injectiveInProof_268, hψ, normIdentity_9⟩ := OfPowerSeriesInjectivePowerSeriesTheory.exists_place_lifting_simple_roots E r t₀
   obtain ⟨ρ, hMem_27, hρ, valuationInProof_90⟩ := normIdentity_9 P realInProof_3 hP oneLeExpExp hAevalGtElim_2
   obtain ⟨ι, hMapNeZeroDistinct_5, hAlgebraMapNeMapNeZero_3⟩ := OfPowerSeriesInjectivePowerSeriesTheory.mvPolynomialIdentity_207 r t θ P ψ injectiveInProof_268 ρ ht hgen hP hirr hθ
     (by rwa [IsRoot, eval_map] at hρ)

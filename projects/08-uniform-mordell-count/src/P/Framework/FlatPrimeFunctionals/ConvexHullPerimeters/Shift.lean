@@ -86,15 +86,15 @@ theorem posNodeLeSum (t : D.J → ℝ) : posNode_2 D t ≤ ∑ b, sinInProof (D.
 
 variable (F : Flat) (hD : D.ValuationCondition ε γ₀) (hc : Convex ℝ R) (hR : ∀ b, D.valuationIdentity_11 b ⊆ R)
 
-theorem comapSubmoduleSubtype {ψ : FamNodeData R B G} (hψ : ψ.StrictDerivationCondition F.toTensorValuation Subtype.val id) :
-    ψ.StrictDerivationCondition (F.toTensorValuation.comapSubmodule Subtype.val) id id := fun T y => hψ T y
+theorem comapSubtype {ψ : FamNodeData R B G} (hψ : ψ.StrictDerivationCondition F.toTensorValuation Subtype.val id) :
+    ψ.StrictDerivationCondition (F.toTensorValuation.comap Subtype.val) id id := fun T y => hψ T y
 
 theorem valueNonneg_65 (hγ : 0 < γ₀) {ψ : FamNodeData R B G} (hψ : ψ.StrictDerivationCondition F.toTensorValuation Subtype.val id)
     (t : D.J → Set.Icc (0 : ℝ) 1) (b : B) : 0 ≤ integralIdentityCoeffIdentity hD hc hR ψ t b := by
   obtain ⟨h, hh⟩ := surjectiveElimNode hD hγ b
   have : Nonempty {h // elimNode D h = b} := ⟨⟨h, hh⟩⟩
-  have h1 := ψ.posBound_3 (comapSubmoduleSubtype F hψ) b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h
-  rw [TensorValuation.comapSubmoduleIdentity_18, F.vleftIdentity] at h1
+  have h1 := ψ.posBound_3 (comapSubtype F hψ) b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h
+  rw [TensorValuation.comapIdentity_18, F.vleftIdentity] at h1
   rw [integralIdentityCoeffIdentity, posNodeEqFlat, sub_nonneg]
   exact h1
 
@@ -102,8 +102,8 @@ theorem elimNodeBound (hG : 0 < G) {ψ : FamNodeData R B G} (hψ : ψ.StrictDeri
     (t t' : D.J → Set.Icc (0 : ℝ) 1) (b : B) :
     (ψ.I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t' h) ≤
       (ψ.I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h) + shift D (fun j => t j) fun j => t' j := by
-  refine (ψ.posBound_2 hG (comapSubmoduleSubtype F hψ) b _ _).trans (add_le_add le_rfl ?_)
-  simp only [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist]
+  refine (ψ.posBound_2 hG (comapSubtype F hψ) b _ _).trans (add_le_add le_rfl ?_)
+  simp only [TensorValuation.comapIdentity_4, F.d_eq_dist]
   refine le_trans (le_of_eq ?_) (sum_le_sum_of_subset_of_nonneg (filter_subset (elimNode D · = b) univ)
     fun _ _ _ => dist_nonneg)
   exact (sum_subtype _ (by simp) fun h => dist (elimPos D (fun j => t j) h) (elimPos D (fun j => t' j) h)).symm

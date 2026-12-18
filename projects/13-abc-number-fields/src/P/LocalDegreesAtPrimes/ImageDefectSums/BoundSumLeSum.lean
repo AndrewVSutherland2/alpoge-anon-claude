@@ -31,8 +31,8 @@ end PrimesSupportMonomialCondition_4
 
 open PrimesSupportMonomialCondition_4 in
 theorem boundSumLeSum (step : PrimesSupportMonomialCondition_5) (eq : PrimesSupportMonomialCondition_3) : PrimesSupportMonomialCondition_4 := by
-  intro A y z R P s xEqZero subringInProof_8 hy hz
-  have bound := Finset.sum_le_sum fun i (_ : i ∈ Finset.Ioc (-(2 * R : ℤ)) (2 * R)) => step A y z R P s i xEqZero subringInProof_8 hy hz
+  intro A y z R P s argumentInProof_444 subringInProof_8 hy hz
+  have bound := Finset.sum_le_sum fun i (_ : i ∈ Finset.Ioc (-(2 * R : ℤ)) (2 * R)) => step A y z R P s i argumentInProof_444 subringInProof_8 hy hz
   rw [← Finset.mul_sum] at bound
   simp only [measureEqIoc A _ hy hz]
   rw [← Finset.mul_sum, Finset.sum_comm, eq A P y z R hy hz, mul_left_comm]

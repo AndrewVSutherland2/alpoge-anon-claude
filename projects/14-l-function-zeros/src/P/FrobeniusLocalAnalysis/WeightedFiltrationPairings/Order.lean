@@ -55,8 +55,8 @@ theorem localResolutionDataIdealInclusionLe (F : E.NeZeroSubmoduleExpIdentityMLe
   refine Finset.sum_le_sum fun j _ => ?_
   by_cases hc : (τ, j) = F.V ∧ k < F.r
   · have hMulNonneg := hc.2
-    have hV : artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r τ j = F.r := by
-      unfold artinLSeriesLocalResolutionData
+    have hV : singleAt F.V.1 F.V.2 F.r τ j = F.r := by
+      unfold singleAt
       rw [if_pos ⟨congrArg Prod.fst hc.1, congrArg Prod.snd hc.1⟩]
     have h1 := oneBound_146 F τ j k
     split_ifs with hk

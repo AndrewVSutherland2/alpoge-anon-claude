@@ -25,7 +25,7 @@ open JInvariantUnlikelyIntersections.A.DiffContOnClBallMemSphereTheory
 theorem hdiffAnalyticAt (rangeCondition_9 : RangeCondition_11) (h2b : InjectiveCardCondition_2) : BallSigCondition := by
   intro μ κ ρ f t s hρ conjInProof_3 hs hMinLeIffIdentity hnz z hz
   have hTotalDegreeEqConst := conjInProof_3
-  obtain ⟨hκ, hdiff, analyticAtInProof, hAlgebraMapNeZero, hAddLeArithmetic_2, -⟩ := hTotalDegreeEqConst
+  obtain ⟨hκ, hdiff, analyticAtInProof, argumentInProof_405, hAddLeArithmetic_2, -⟩ := hTotalDegreeEqConst
   set θ := aevalIdentity_4 μ κ with eNNRealOfReal_14
   have hθ : 0 < θ := aevalIdentityPos μ κ hκ
   have hAevalIdentityBound : θ * (16 * κ * 8 ^ (μ + 1)) = 1 := aevalIdentityEqOne_4 μ κ hκ
@@ -130,7 +130,7 @@ theorem hdiffAnalyticAt (rangeCondition_9 : RangeCondition_11) (h2b : InjectiveC
     linarith
   ·
     exfalso
-    have hValueEqZero_30 : f t ≠ 0 := hnz t (mem_ball_self hs)
+    have argumentInProof_427 : f t ≠ 0 := hnz t (mem_ball_self hs)
     have hMatrixIdentity_3 : (⟨0, by omega⟩ : Fin (μ + 1)) ≠ k := by
       intro h
       rw [← h] at hk0Impl
@@ -147,7 +147,7 @@ theorem hdiffAnalyticAt (rangeCondition_9 : RangeCondition_11) (h2b : InjectiveC
     have hmax := Complex.norm_le_of_forall_mem_frontier_norm_le (U := ball t s') isBounded_ball
       (hDenIdentity_4.diffContOnCl_ball (closedBall_subset_ball hs's)) (C := (5 / 8 * X)⁻¹) (z := t) ?_
       (by rw [closure_ball _ hSigInProof_2.ne']; exact mem_closedBall_self hSigInProof_2.le)
-    · rw [norm_inv, inv_le_inv₀ (norm_pos_iff.mpr hValueEqZero_30) (by positivity)] at hmax
+    · rw [norm_inv, inv_le_inv₀ (norm_pos_iff.mpr argumentInProof_427) (by positivity)] at hmax
       linarith
     · rw [frontier_ball _ hSigInProof_2.ne']
       intro y hy

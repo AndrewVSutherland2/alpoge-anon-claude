@@ -17,7 +17,7 @@ omit [NeZero p] [W.IsDense] in
 theorem _root_.Arithmetic.ScaleRegime.zModIdentity_30 {q m : ℕ} [NeZero q] [NeZero m] (hq : Real.log q ≤ s.J) {X : MixedSampleSpace → ZMod q} {E : MixedSampleSpace → ZMod m}
     {Q : MixedSampleSpace → Fin (q / m)} (hX : Loc X) (hu : Loc (pairVariables E Q))
     (hpr : eventProbability (fun ω => lieLeNorm X ω ≠ lieLeNorm E ω + m * (Q ω : ℕ)) ≤ s.J⁻¹ ^ 3) :
-    dist (entropyFiltration W X) (entropyFiltration W (pairVariables E Q)) ≤ 2 * zilberPinkHeightsIdentity s := by
+    dist (entropyFiltration W X) (entropyFiltration W (pairVariables E Q)) ≤ 2 * entropyDistBound s := by
   have back : IsDeterminedBy (pairVariables E Q) fun ω => lieLeNorm E ω + m * (Q ω : ℕ) := fun ω ω' e => by
     have cardInProof_2 : E ω = E ω' := by simpa [zModIdentity_13] using congrArg (Int.cast : ℤ → ZMod m) e
     have m0 : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
@@ -29,11 +29,11 @@ theorem _root_.Arithmetic.ScaleRegime.zModIdentity_30 {q m : ℕ} [NeZero q] [Ne
       rw [← Nat.card_eq_fintype_card, ← Set.ncard_univ, Set.range_comp]
       exact (Set.ncard_image_le (Set.toFinite _)).trans (Set.ncard_le_ncard (Set.subset_univ _))
   rw [leAntisymmSetoidBoundEq (zModValInjective X) (by traceDivisibilityY : IsDeterminedBy (lieLeNorm X) X), leAntisymmSetoidBoundEq back univInProof_6]
-  refine distLeMul_14 h.powBoundLamLe (hX.rootSharpMordellConjecture (by traceDivisibilityY)) (hu.rootSharpMordellConjecture univInProof_6) (N := q) ?_ ?_ hq hpr
+  refine distLeMul_14 h.powBoundLamLe (hX.of_isDeterminedBy (by traceDivisibilityY)) (hu.of_isDeterminedBy univInProof_6) (N := q) ?_ ?_ hq hpr
   · exact (card X fun x => x.val).trans_eq (ZMod.card q)
   · refine (card (pairVariables E Q) fun a => a.1.val + m * (a.2 : ℕ)).trans ?_
     simpa using Nat.mul_div_le q m
-theorem _root_.Arithmetic.ScaleRegime.distLeLam_10 {T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q] (hq : Real.log q ≤ s.J)
+theorem _root_.Arithmetic.ScaleRegime.distLeLam_10 {T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q] (hq : Real.log q ≤ s.J)
     (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hle : p ^ n ≤ q) {ρ : ℝ≥0} (hρ : 1 ≤ ρ) (hLamBound_4 : ρ ≤ s.lam)
     {X' : MixedSampleSpace → ZMod q} {V : MixedSampleSpace → ℤ} (hX : IsUniformLocal X') (hi : Indep X' V) {m : ℝ} (hm : ∀ ω, |(V ω : ℝ)| ≤ m)
     (hmqImpl : m / q ≤ s.J⁻¹ ^ 5) {X₀ L₀ : MixedSampleSpace → ZMod (p ^ n)} (eInProof_3 : IsUniformLocal X₀)
@@ -60,9 +60,9 @@ theorem _root_.Arithmetic.ScaleRegime.distLeLam_10 {T : TowerConstantsImpl W n s
     simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, add_zero, zModIdentity_13] at this
     rw [h₁.1, h₁.2, this, add_sub_cancel_right]
   have eqvRefl := T.hLtInProof_2 j hj
-  have dq := isOpenMemTarget h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) eqvInProof_53 uD boundRange
+  have dq := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) eqvInProof_53 uD boundRange
   have natStarIdentityGt := Arithmetic.ScaleRegime.zModIdentity_30 (W := W) h hq hValuationEqValuationIff.1 hESubtypeRange_2.1 (split.trans (by linarith))
-  have instLogDetMax := isOpenMemTarget h.powBoundLamLe h.logBound_27 (T.eqvReflSubmoduleMatrix (j + 1) hj).eqv (oneSmulGe (T.diffHj (j + 1) hj)) affineInProof hE.1
+  have instLogDetMax := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 (T.eqvReflSubmoduleMatrix (j + 1) hj).eqv (oneSmulGe (T.diffHj (j + 1) hj)) affineInProof hE.1
     ((addBound_5 idealInProof_5 hE.2 fun ω h₁ h₂ => not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)).trans (by linarith))
   set u := ρ • T.q j E₀ ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X' V) with hu
   set u' := ρ • T.q j (fun ω => E'' ω - L ω) ⊞₂ s.lamIdentity • entropyFiltration W (pairVariables E'' Q) with hu'
@@ -76,7 +76,7 @@ theorem _root_.Arithmetic.ScaleRegime.distLeLam_10 {T : TowerConstantsImpl W n s
   have hDistEqBy_26 : dist u u' ≤ 2 := by
     refine (distBound _ _ _ _).trans ?_
     rw [RadialMetricAction.distIdentity, RadialMetricAction.distIdentity, h.lamIdentityEqLam]
-    have h₁ : (ρ : ℝ) * dist (T.q j E₀) (T.q j fun ω => E'' ω - L ω) ≤ s.lam * (4 * (2 * s.lam) * zilberPinkHeightsIdentity s) := by
+    have h₁ : (ρ : ℝ) * dist (T.q j E₀) (T.q j fun ω => E'' ω - L ω) ≤ s.lam * (4 * (2 * s.lam) * entropyDistBound s) := by
       refine mul_le_mul hLamBound_4 (dq.trans ?_) dist_nonneg h.lamStrictBound.le
       have := h.lamBound_17.2
       have := valueNonneg_23 s
@@ -98,7 +98,7 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleLeDist {x x' : (MixedSampleSpace 
     (hi : Indep E' fun ω => X ω + Q * Y ω) (hSubmoduleDistinct_2 : eventProbability (fun ω => E' ω ≠ submoduleInProof_2 _ Y ω) ≤ s.J⁻¹ ^ 5) :
     ∃ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) ∧ eventProbability (fun ω => E₁ ω ≠ submoduleInProof_2 _ X ω ∨ E₂ ω ≠ submoduleInProof_2 _ Y ω) ≤ 3 * s.J⁻¹ ^ 5 ∧
       ∀ E, FilterPrimesPrimesCondition s E (fun ω => X ω + Q * Y ω) →
-        dist (projFixedByStabilizer (fun ω => X ω + Q * Y ω) (x (isHomogeneousMemAlgebraMap E₁ E₂ Q) ⊞₂ x' E₂)) (x E) ≤ 8 * zilberPinkHeightsIdentity s := by
+        dist (projFixedByStabilizer (fun ω => X ω + Q * Y ω) (x (isHomogeneousMemAlgebraMap E₁ E₂ Q) ⊞₂ x' E₂)) (x E) ≤ 8 * entropyDistBound s := by
   obtain ⟨cardGt, s4Impl⟩ := h.ncardCard 4
   obtain ⟨hNcardCard, s3Impl⟩ := h.ncardCard 3
   set V := fun ω => X ω + Q * Y ω with hV
@@ -114,7 +114,7 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleLeDist {x x' : (MixedSampleSpace 
   rw [show isHomogeneousMemAlgebraMap (fun ω => L ω - (Q : ZMod (p ^ n)) * E' ω) E' Q = L from funext fun ω => by simp [isHomogeneousMemAlgebraMap], boxMidIdentityEq,
     projectionToBaseCongrMatrixEq iL.symm (submoduleInjective_2 _ _) (hx'.isCentered _ eInProof) (hx'.eqv.aevalEqU eInProof) ((hx.eqv.aevalEqU affineInProof).mono (submoduleInjective _ _))]
   have d₁ := distLeAdd_6 h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hi.2.1 fVImpl idealInProof_5 (by linarith)
-  have d₂ := isOpenMemTarget h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hE.1
+  have d₂ := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hE.1
     ((addBound_5 idealInProof_5 hE.2 fun ω h₁ h₂ => not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)).trans (by linarith))
   simp only [NNReal.coe_one] at d₁ d₂
   linarith [dist_triangle_left (projFixedByStabilizer V (x L)) (x E) (x L)]

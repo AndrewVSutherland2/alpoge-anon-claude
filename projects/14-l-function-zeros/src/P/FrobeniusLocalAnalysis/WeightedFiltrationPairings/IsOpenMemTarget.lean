@@ -45,7 +45,7 @@ theorem quantitativeInProof_10 (E : LocalResolutionData L) {ν : Type} [Fintype 
   ArithmeticProofFramework.ResidueGeometry.IsUniformLocal.comp h (f := fun x => x i)
     (ArithmeticProofFramework.ResidueGeometry.cardEqFintypeCardCardSubtype (Pi.evalAddMonoidHom (fun _ : ν => expIdentity E.w.D Q) i) (Function.surjective_eval i))
 
-theorem isOpenMemTarget (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
+theorem isOpenMemTarget (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
     (F.M : ℝ) ≤ E.Z ^ κ → ∀ W : Option (Fin F.M) → MixedSampleSpace → expIdentity E.w.D E.top, E.LocalResolutionDataCondition W →
     (∀ j, eventProbability (fun ω => E.finrankBound (2 * F.r) (E.coeffIdentity F.X (F.elimInProof_4 j)) ω ≠ E.finrankBound (2 * F.r) (W (some j)) ω) ≤
       E.sc.τ / 8) →

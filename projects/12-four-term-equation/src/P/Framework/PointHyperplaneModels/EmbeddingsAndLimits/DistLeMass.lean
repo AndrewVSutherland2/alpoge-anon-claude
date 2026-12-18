@@ -23,8 +23,8 @@ include hM
 omit [IsAlgClosed K]
 
 theorem coneZMod_3 (h : s ≠ s') (c : ℝ≥0) (x : OneCoordFiltration M) :
-    IdealIndRenameBindData (c • normLeN M s) (c • normLeN M s') (mapFiltration (zMod_33 M) zModApp x) :=
-  IdealIndRenameBindData.stepCondition (((valBotOneIdentity hM h).sEqStep _).1 (zMod_98 hM s s' x)) c
+    ConePairingsCancelAt (c • normLeN M s) (c • normLeN M s') (mapFiltration (zMod_33 M) zModApp x) :=
+  ConePairingsCancelAt.stepCondition (((valBotOneIdentity hM h).sEqStep _).1 (zMod_98 hM s s' x)) c
 
 theorem coneZMod_2 (h : s ≠ s') (o : L2Filtration.IsOpposite (L s) (L s')) : L2Filtration.IsOpposite (coneZMod_4 L c s) (coneZMod_4 L c s') :=
   (matrixIdentityHnEq (valueEqZero_12 (valBotOneIdentity hM h) c) ((coneIff _ _).2 o) (coneZMod_3 hM h c _) (coneZMod_3 hM h c _)).1

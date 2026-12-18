@@ -73,7 +73,7 @@ theorem subfieldClosure (uniformPoints_3 : SubringSpanBoundCondition) (aut : F.S
   let E := IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range ξ)
   let K := IntermediateField.adjoin E (Set.range G.ζ ∪ Set.range G.U ∪ Set.range G.U')
   have e : G.K T ξ = K.restrictScalars (submoduleMatrix_5 T) := by
-    rw [IntermediateField.adjoin_adjoin_left, GeneralPositionImpl.K, ← Set.union_assoc, ← Set.union_assoc]
+    rw [IntermediateField.adjoin_adjoin_left, ThetaRatioPair.K, ← Set.union_assoc, ← Set.union_assoc]
   have contDiffAtInProof : FiniteDimensional (submoduleMatrix_5 T) E :=
     IntermediateField.finiteDimensional_adjoin fun x _ => (al.isAlgebraic x).isIntegral
   have addSubmonoidInProof_2 : FiniteDimensional E K :=

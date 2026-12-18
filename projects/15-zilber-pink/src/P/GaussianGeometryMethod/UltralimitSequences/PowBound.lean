@@ -12,7 +12,7 @@ open UltrafilterFilterAtTopUniformOnData ConeActMulActionDepthData ProbabilityTh
 
 variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R) {σ : Type} [Fintype σ]
 
-theorem powLeCard_7 {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (o : σ → Fin R.n) {t : σ → ℝ≥0}
+theorem powLeCard_7 {Z : σ → IntVariableSeq} (h : FamImpl R Z) (o : σ → Fin R.n) {t : σ → ℝ≥0}
     {b : ℝ} (ht : ∀ α, (t α : ℝ) ≤ b) :
     idealEqLog (W.K Z (elimInProof_19 o t)) ^ 2 ≤ Fintype.card σ * (b ^ 2 * W.z2Impl) := by
   classical
@@ -27,11 +27,11 @@ theorem powLeCard_7 {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) 
   rw [mul_pow, Real.sq_sqrt (valueNonneg_79 W)]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (t α).2 (ht α) 2) (valueNonneg_79 W)
 
-variable [DecidableEq σ] {𝔖 : Set (ℕ → ℝ)} {P : ℕ → ℕ} {z : σ → ℕ → ℝ} {A C : σ → submoduleProjectiveVarieties}
+variable [DecidableEq σ] {𝔖 : Set (ℕ → ℝ)} {P : ℕ → ℕ} {z : σ → ℕ → ℝ} {A C : σ → IntVariableSeq}
 
 theorem distLePow_34 (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P)
-    (hz : ∀ α, TowerConstantsImpl R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ) (h : R.LocMeasureCondition_2 A z) {α : σ}
-    {X : submoduleProjectiveVarieties} (h' : R.LocMeasureCondition_2 (Function.update A α X) z)
+    (hz : ∀ α, StepShiftsMem R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ) (h : R.LocMeasureCondition_2 A z) {α : σ}
+    {X : IntVariableSeq} (h' : R.LocMeasureCondition_2 (Function.update A α X) z)
     (hc : R.RealZMODCondition (fun i => P i ^ k α) (A α) X) {δ N : ℝ} (hValueNonneg : 0 ≤ δ)
     (hδ : (32 * R.n * k α + 64 * R.n ^ 2) * W.z2Impl ≤ δ ^ 2)
     (hN : idealEqLog (W.K A (elimInProof_19 o fun α => k α)) ≤ N) :
@@ -61,7 +61,7 @@ theorem distLeCard_30 {𝔭 : valuationSubringInProof} (a : σ × Fin R.n → �
   simpa using key Finset.univ
 
 theorem distLeCard_21 (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P)
-    (hz : ∀ α, TowerConstantsImpl R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ)
+    (hz : ∀ α, StepShiftsMem R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ)
     (h : ∀ s : Finset σ, R.LocMeasureCondition_2 (s.piecewise C A) z)
     (hc : ∀ α, R.RealZMODCondition (fun i => P i ^ k α) (A α) (C α)) {b δ e : ℝ} (hk : ∀ α, (k α : ℝ) ≤ b)
     (hValueNonneg : 0 ≤ δ) (hδ : (32 * R.n * b + 64 * R.n ^ 2) * W.z2Impl ≤ δ ^ 2) (he0 : 0 ≤ e)

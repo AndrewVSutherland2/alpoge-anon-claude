@@ -66,7 +66,7 @@ structure KeepHeightData : Prop where
   aevalEqPolynomial : NodalReduction.PolynomialIdentityCondition
   heightInProof_89 : NodalReduction.ValuationConditionPlaceCondition
   fibre : NodalReduction.ModelValuationSubringFieldAdjoinData
-  bounded : NodalReduction.BoundedDegreeImpl
+  bounded : NodalReduction.CoeffBoundOfLinearIndependent
   arithmeticAbelianHeights_203 : NodalReduction.SubmonoidIsLocalizationCondition
   heightInProof_15 : NodalReduction.ValuationConditionSumMaxCondition
   cardNeOne : NodalReduction.ModelDominatesCondition
@@ -74,7 +74,7 @@ structure KeepHeightData : Prop where
   moebius : NodalReduction.ValuationConditionCondition_9
   shift : NodalReduction.ArithmeticCondition_19
   modelCondition : NodalReduction.ModelCondition_4
-  transfer : NodalReduction.HeightTransferImpl
+  transfer : NodalReduction.VanishingTransfer
   heightInProof_13 : NodalReduction.ValuationConditionValuationCondition_4
   centre : NodalReduction.AlgebraMapCondition_3
   heightInProof_35 : NodalReduction.GenusRangeBoundCondition_3
@@ -199,7 +199,7 @@ structure PowIdentityDirectCardBoundHeightData : Prop where
   rotation : AutomorphismAge.PlaceIsOfFinOrderCondition
   heightInProof_48 : AutomorphismAge.IsOfFinOrderPlaceCondition
   heightInProof_93 : AutomorphismAge.PullFinrankCondition
-  placeDistinct : AutomorphismAge.SchemeSettingImpl
+  placeDistinct : AutomorphismAge.GenusZeroTwoPlaces
   heightInProof_57 : AutomorphismAge.TopRangeBoundCondition
   heightInProof_26 : AutomorphismAge.RangeBoundTopCondition_6
   lamCondition_13 : AutomorphismAge.LamCondition_19
@@ -210,7 +210,7 @@ structure PowIdentityDirectCardBoundHeightData : Prop where
   mult : AutomorphismAge.OrderOfFinInfCondition
   cardIffValuationIdentity : AutomorphismAge.FiniteDimensionalSubalgebraCondition
   matrixNeZero : AutomorphismAge.ExpSymSubmoduleValuationSubringData
-  heightInProof_67 : AutomorphismAge.RelativeInequalityAtSingleCondition
+  heightInProof_67 : AutomorphismAge.PowRestrictsToSingleCondition
   residue : AutomorphismAge.DepSubalgebraEndDegreeDepData
   heightInProof_63 : AutomorphismAge.LamTopIdentityCondition_2
   heightInProof_31 : AutomorphismAge.LamRangeBoundCondition
@@ -240,7 +240,7 @@ structure DeriveSubringConditionExpHeightData : Prop where
   nodes : FieldOfModuli.CoprimeCardCondition
   isIntegralEqMul : FieldOfModuli.MvPolynomialEvalCondition_23
   subringCondition_24 : FieldOfModuli.NumberFieldSmoothCurveCondition_31
-  effectiveMordellIffRoot : FieldOfModuli.PlaceCoprimeCondition
+  genus_add_card_singular_le : FieldOfModuli.PlaceCoprimeCondition
   hyperfilterNeMul : FieldOfModuli.GenusIsAlgClosedCondition
   subringCondition_28 : FieldOfModuli.IsAlgClosedFrameCondition
   subringCondition_35 : FieldOfModuli.IsAlgClosedDerivationCondition_3

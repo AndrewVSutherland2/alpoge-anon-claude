@@ -35,11 +35,11 @@ theorem aevalIdentity_40 {K : Type} [Field K] [CharZero K] {N : ℕ} {e : Fin N 
   rw [this] at hf
   exact (Submodule.mem_bot ℚ).mp hf
 
-theorem rec {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : MatrixTranslateIsSymmPhaseCases G) (s d L m j : ℕ) (X : LocMeasureCondition d)
+theorem rec {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : MatrixTranslateIsSymmPhaseCases G) (s d L m j : ℕ) (X : LocMeasureCondition d)
     (hy : X.FamImpl s X.y) (hL : 0 < L) (hs : L + m + j ≤ s) :
     ∀ (N k : ℕ) (e : Fin N → X.K), k + N ≤ s → X.FamImpl (G^[k] s) e →
       ∀ f ∈ isUnitGtElim e, f ≠ 0 →
-      (∀ a, X.IsFormImpl m (X.y a ^ j * f)) →
+      (∀ a, X.IsRegularLogPluriform m (X.y a ^ j * f)) →
         ∃ b ∈ isUnitGtElim e, b ≠ 0 ∧ AlgOfSize (G^[s] s) X.τ b ∧ X.CharZeroIsHomogeneousCondition L m j b := by
   intro N
   induction N with
@@ -50,7 +50,7 @@ theorem rec {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : MatrixTranslateI
   | succ N ih =>
     intro k e hk he f hf h0 hform
     by_cases hA : ∃ l, ¬ X.CharZeroIsHomogeneousCondition L m j (e l)
-    · have hst : s ≤ G^[k] s := hG.bLePow k s
+    · have hst : s ≤ G^[k] s := hG.le_iterate k s
       obtain ⟨e', heImpl, hsub, hspanImpl⟩ :=
         hS (G^[k] s) d L m j N X e (famInProof_5 X hst hy) he hL (hs.trans hst) hA
       have he'' : X.FamImpl (G^[k + 1] s) e' := by
@@ -64,7 +64,7 @@ theorem rec {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : MatrixTranslateI
     · push Not at hA
       obtain ⟨l, hl⟩ := aevalIdentity_40 hf h0
       exact ⟨e l, Submodule.subset_span ⟨l, rfl⟩, hl,
-        algOfSize (hG.powLeSize (by omega) le_rfl) (he.2 l), hA l⟩
+        algOfSize (hG.iterate_mono (by omega) le_rfl) (he.2 l), hA l⟩
 
 end hformRec
 
@@ -74,7 +74,7 @@ theorem hformRec : ModelConditionCondition_13 := by
     hformRec.rec hJImpl.1 hS s d L m j X hy hL hs N 0 e (by simpa using he.1)
       (by simpa using he) f hf h0 hform
   refine ⟨b, hb, hb0Impl, hformRec.algOfSize ?_ hbs, hba⟩
-  have h1 : s ≤ G^[99] s := hJImpl.1.bLePow 99 s
-  exact (hJImpl.1.powLeSize h1 le_rfl).trans (hJImpl.2 s)
+  have h1 : s ≤ G^[99] s := hJImpl.1.le_iterate 99 s
+  exact (hJImpl.1.iterate_mono h1 le_rfl).trans (hJImpl.2 s)
 
 end Arithmetic.MilnorWood.TupleHeightInequality

@@ -1,7 +1,7 @@
 module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogCardLeAdd
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IsUnitGtElim
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.DWord
@@ -73,8 +73,8 @@ theorem addLeSupportMonomial : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.Sup
   have hw := finInProof h E (e + 1)
   set S := E.sections (e + 1) with hS
   set σ := toFunInl_3 e
-  have hMvPolynomialEqZero_2 : h.W.IsStepGenerated (S.map (reindexMatrix L σ)) := SubmoduleSystem.GeneratedBy.map _ hw
-  have hCutEqMin := h.toExt.matrixLeComapSubmodule (κ := Unit) (κ' := Fin e) (S.map (reindexMatrix L σ)) hMvPolynomialEqZero_2
+  have argumentInProof_415 : h.W.IsStepGenerated (S.map (reindexMatrix L σ)) := SubmoduleSystem.GeneratedBy.map _ hw
+  have hCutEqMin := h.toExt.matrixLeComap (κ := Unit) (κ' := Fin e) (S.map (reindexMatrix L σ)) argumentInProof_415
   have hreImpl : h.onePoint (S.map (reindexMatrix L σ)) = h.onePoint S := h.toExt.matrixIdentity_135 σ S hw
   have onePointInfty_2 : E.subalgebraMvPolynomial (0, -(1 : L)) := by
     refine ⟨by simp, fun v => ?_⟩
@@ -82,24 +82,24 @@ theorem addLeSupportMonomial : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.Sup
     simp only [BinaryForms.Data.natDegreeNeEval, mul_zero, zero_add, mul_one, mul_neg] at this ⊢
     exact neg_ne_zero.mpr this
   have hcomap : (S.map (reindexMatrix L σ)).comap ((inclRightMatrix Unit (Fin e)).map (Int.castRingHom L)) = E.sections e := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_41 σ)
+    rw [SubmoduleSystem.Sub.comapIdentity (matrixEqOne_41 σ)
       (by simpa using matrixEqOne_41 (L := L) σ.symm), SubmoduleSystem.Sub.comapEqV,
       matrixEqSupportMonomial, hS]
-    exact E.toData.comapSubmoduleIdentity_5 onePointInfty_2 e
+    exact E.toData.comapIdentity_5 onePointInfty_2 e
   have hmapImpl : (S.map (reindexMatrix L σ)).map ((projLeftMatrix Unit (Fin e)).map (Int.castRingHom L)) =
       S.map (BinaryForms.monomialRow ((0 : L), (1 : L)) (e + 1)) := by
     rw [SubmoduleSystem.Sub.hIdentity, matrixEqSupportMonomial_3]
   rw [hcomap, hmapImpl, hreImpl] at hCutEqMin
   have hUnfoldIdentity : 0 ≤ h.A.globalImageDefect (idealMemAdjoin h.ω (toidealMvPowerSeries (projLeftMatrix Unit (Fin e)))) (h.e (Unit ⊕ Fin e) (S.map (reindexMatrix L σ))) /
       Fintype.card h.D :=
-    div_nonneg (WordSumSumSumCommTheory.valueNonneg_29 _ (h.submoduleSystemFinrank _ hMvPolynomialEqZero_2)) (Nat.cast_nonneg _)
+    div_nonneg (WordSumSumSumCommTheory.valueNonneg_29 _ (h.submoduleSystemFinrank _ argumentInProof_415)) (Nat.cast_nonneg _)
   have hcard : (Fintype.card (Unit ⊕ Fin e) : ℝ) = (e : ℝ) + 1 := by
     simp [Fintype.card_sum]; ring
   rw [hcard] at hCutEqMin
   have he : (0 : ℝ) ≤ (e : ℝ) + 1 := by positivity
-  have differentiableOnEqExp : Real.log 2 ≤ Real.log (2 * ((e : ℝ) + 1)) :=
+  have argumentInProof_397 : Real.log 2 ≤ Real.log (2 * ((e : ℝ) + 1)) :=
     Real.log_le_log (by norm_num) (by nlinarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e)])
-  have := mul_le_mul_of_nonneg_left differentiableOnEqExp he
+  have := mul_le_mul_of_nonneg_left argumentInProof_397 he
   nlinarith
 
 end HcomapIteSelfTheory

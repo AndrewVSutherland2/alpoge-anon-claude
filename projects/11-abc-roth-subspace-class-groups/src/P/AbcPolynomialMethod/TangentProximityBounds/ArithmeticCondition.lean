@@ -85,8 +85,8 @@ def NumberFieldMvPolynomialCondition_7 : Prop := ∀ (g s : ℕ) (F γ ι Ψ : T
                 co) (num f)) ∧
           ∀ h, Bounded g h → mvPolynomialInProof_13 c x h = 0 → mvPolynomialInProof_13 (c'' ∘ j) (v' ∘ co) h = 0
 
-def LangCondition_4 : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → MvPolynomialCardCondition_10 G → CharZeroMvPolynomialCondition_4 a G'
-def LangCondition_5 : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → Arithmetic.V.EffectiveForm.LangImpl.NumberFieldPolynomialCondition G →
+def BoundedAlgebraicRelation : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → MvPolynomialCardCondition_10 G → CharZeroMvPolynomialCondition_4 a G'
+def FactorHeightBound : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → Arithmetic.V.EffectiveForm.PairHeightBounds.NumberFieldPolynomialCondition G →
     Arithmetic.V.EffectiveForm.NumberFieldQuotOfSizeCondition G →
     NumberFieldMvPolynomialCondition_21 a G'
 def ArithmeticCondition_10 : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → Arithmetic.V.EffectiveForm.NumberFieldQuotOfSizeCondition G →

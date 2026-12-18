@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -71,4 +71,4 @@ theorem primesOverEqFinrank (hab : ∀ a b : Gal(L/K), a * b = b * a)
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

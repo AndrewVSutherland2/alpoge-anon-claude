@@ -1,5 +1,5 @@
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.GroupConditionCondition
-import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SpecOver
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SpecMapOver
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Preimage
 
 namespace AbelianSetting.GrpOverSpecDomainData
@@ -19,7 +19,7 @@ abbrev Pt (R : Type) [CommRing R] [Algebra K R] : Type := Over.mk (specMap (alge
 variable {G} {R S : Type} [CommRing R] [Algebra K R] [CommRing S] [Algebra K S]
 
 def toAffinePoint_16 (f : R →ₐ[K] S) : Pt G R →* Pt G S where
-  toFun P := specOverImpl f ≫ P
+  toFun P := specMapOver f ≫ P
   map_one' := MonObj.comp_one _
   map_mul' P Q := MonObj.comp_mul _ _ _
 
@@ -31,7 +31,7 @@ def basePoint (R : Type) [CommRing R] [Algebra K R] : Pt G R →* G.base.Point (
 
 theorem exists_liftImpl (P : G.base.Point (algebraMap K R)) :
     ∃ s : Set R, Ideal.span s = ⊤ ∧ ∀ f ∈ s, ∃ Q : Pt G (Localization.Away f),
-      Q ≫ G.proj.hom.hom = specOverImpl (IsScalarTower.toAlgHom K R (Localization.Away f)) ≫ P := by
+      Q ≫ G.proj.hom.hom = specMapOver (IsScalarTower.toAlgHom K R (Localization.Away f)) ≫ P := by
   classical
   choose U sec hxU hsecImpl using G.subschemeEqLimits
   choose I hI using fun x => specMapIffTop P.left (U x)
@@ -67,7 +67,7 @@ theorem exists_liftImpl (P : G.base.Point (algebraMap K R)) :
       rw [← Over.w G.proj.hom.hom, Category.assoc, reassoc_of% hgs, Over.w P]
       simp only [Over.mk_hom, specMap, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
     · apply Over.OverMorphism.ext
-      simp only [Over.comp_left, Over.homMk_left, specOverImpl, Category.assoc, IsScalarTower.coe_toAlgHom]
+      simp only [Over.comp_left, Over.homMk_left, specMapOver, Category.assoc, IsScalarTower.coe_toAlgHom]
       exact hgs
 
 variable {r n : ℕ} (c : G.base.Charts (r + 1)) (ρ : Fin n → MvPolynomial (Fin (r + 1)) K)
@@ -81,25 +81,25 @@ def groupInProof : GroupMapIdProjData (additivePoint c ρ hvImpl hk) G.t where
   group R _ _ := inferInstance
   map f := (toAffinePoint_16 f).toAdditive
   map_id P := by
-    change specOverImpl (AlgHom.id K _) ≫ Additive.toMul P = Additive.toMul P
+    change specMapOver (AlgHom.id K _) ≫ Additive.toMul P = Additive.toMul P
     rw [specOverIdentity_4, Category.id_comp]
   map_map f f' P := by
-    change specOverImpl f' ≫ specOverImpl f ≫ Additive.toMul P = specOverImpl (f'.comp f) ≫ Additive.toMul P
+    change specMapOver f' ≫ specMapOver f ≫ Additive.toMul P = specMapOver (f'.comp f) ≫ Additive.toMul P
     rw [specOverIdentity_5, Category.assoc]
   proj := (basePoint G _).toAdditive
   proj_map f P := by
-    change (specOverImpl f ≫ Additive.toMul P) ≫ G.proj.hom.hom = specOverImpl f ≫ Additive.toMul P ≫ G.proj.hom.hom
+    change (specMapOver f ≫ Additive.toMul P) ≫ G.proj.hom.hom = specMapOver f ≫ Additive.toMul P ≫ G.proj.hom.hom
     rw [Category.assoc]
   submoduleLeSum := (G.submoduleLeSum _).toAdditive
   carrierInProof_6 {R S} _ _ _ _ f u := by
-    change specOverImpl f ≫ G.submoduleLeSum _ u = G.submoduleLeSum _ fun j => Units.map (f : R →* S) (u j)
+    change specMapOver f ≫ G.submoduleLeSum _ u = G.submoduleLeSum _ fun j => Units.map (f : R →* S) (u j)
     have h := G.carrierInProof_12 (algebraMap K R) (f : R →+* S) u
     have key : ∀ i : K →+* S, i = algebraMap K S → ∀ v, (G.submoduleLeSum i v).left = (G.submoduleLeSum (algebraMap K S) v).left := by
       rintro _ rfl _
       rfl
     rw [key _ (AlgHom.comp_algebraMap f)] at h
     apply Over.OverMorphism.ext
-    simp only [specOverImpl, Over.comp_left, Over.homMk_left]
+    simp only [specMapOver, Over.comp_left, Over.homMk_left]
     exact h.symm
   hInjectiveIdentity {R} _ _ _ _ h := G.hInjectiveIdentity (algebraMap K R) h
   exact {R} _ _ P := (G.exact (algebraMap K R) (Additive.toMul P)).trans

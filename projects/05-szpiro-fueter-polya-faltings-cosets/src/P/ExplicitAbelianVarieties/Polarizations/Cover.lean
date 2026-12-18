@@ -172,7 +172,7 @@ private theorem xIdentityEqSpecMap_3 {K : intermediateFieldInProof_5} (A : OverS
 open CategoryTheory in
 private theorem xIdentityEqSpecMap_4 (K : intermediateFieldInProof_5) [NumberField K] {e : AlgebraicClosureCarrier →+* ℂ}
     {g m : ℕ}
-    {f : (Fin g → ℂ) → Fin m → ℂ} {Λ} (tor : SiegelAlgebraMapCondition e Λ f) (intermediateFieldAlgebraicNumbers : ∀ σ : subgroupRingAut_2
+    {f : (Fin g → ℂ) → Fin m → ℂ} {Λ} (tor : IsProjectiveEmbeddingWithAlgTorsion e Λ f) (intermediateFieldAlgebraicNumbers : ∀ σ : subgroupRingAut_2
       (e '' K),
       (∃ a : ℂ, σ.1 ∘ f 0 = a • f 0) ∧ ∀ z, ∃ z', ∃ a : ℂ, σ.1 ∘ f z = a • f z') :
     ∃ (A : OverSpecGrpData K) (F : AlgebraicNumbersChartOpensComplex A e g) (c : MatrixLinearIndependentCondition A.X (Fin m)) (T : (Fin g →

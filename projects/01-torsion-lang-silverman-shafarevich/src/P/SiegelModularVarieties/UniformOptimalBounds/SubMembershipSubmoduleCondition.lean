@@ -17,6 +17,6 @@ def SubgroupCoreConditionCondition_3 (g M : ℕ) (C : ℕ → ℕ → ℕ) (κ :
     ∀ δ D e K, 0 < e → IntermediateFieldAdjoinCondition D K → MvPolynomialEvalCondition_9 K M δ V →
       NcardFormsCondition Γ K M (C δ e * (D : ℝ) ^ (1 / (e : ℝ))) ((C δ 1 * D : ℝ) ^ κ) S V
 
-def SubMembershipSubmoduleCondition : Prop := ∀ g M, 0 < M → subMembership g ∣ M → SubgroupCoreConditionCondition_3 g M (submoduleInProof g M) (zilberPinkHeightsIdentity M)
+def SubMembershipSubmoduleCondition : Prop := ∀ g M, 0 < M → subMembership g ∣ M → SubgroupCoreConditionCondition_3 g M (submoduleInProof g M) (ackermannBound M)
 
 end SiegelOptimalBounds.X

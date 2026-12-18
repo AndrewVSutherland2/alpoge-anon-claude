@@ -13,12 +13,12 @@ namespace ArtinLSeries.Base.PowRpowInvNatCastRpowNegOneTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
 theorem lamIdentityLePow {Θ CsImpl m κ lamIdentity lamIdentity_147 : ℝ} (hΘ : 100 ≤ Θ) (hCs : 0 ≤ CsImpl) (hAddBound_35 : CsImpl + 2 ≤ Θ) (hm1 : 1 ≤ m)
-    (hMBound_6 : m ≤ Θ) (hOneStrictBound_3 : 1 ≤ κ) (hLe_51 : κ ≤ Θ) (hLamIdentityNonneg : 0 ≤ lamIdentity) (hGLeLamIdentity : lamIdentity ≤ Θ) (hAlgebraMapNeZero : 0 ≤ lamIdentity_147)
+    (hMBound_6 : m ≤ Θ) (hOneStrictBound_3 : 1 ≤ κ) (hLe_51 : κ ≤ Θ) (hLamIdentityNonneg : 0 ≤ lamIdentity) (hGLeLamIdentity : lamIdentity ≤ Θ) (argumentInProof_405 : 0 ≤ lamIdentity_147)
     (hl : lamIdentity_147 ≤ Θ ^ 2) : κ * (m + 1) * (lamIdentity + (CsImpl + 2) * m + (CsImpl + 2) * lamIdentity_147) + 1 ≤ (Θ ^ 3) ^ 2 := by
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hLogEqAddNonneg : 0 ≤ lamIdentity + (CsImpl + 2) * m + (CsImpl + 2) * lamIdentity_147 := by positivity
   have h1 : (CsImpl + 2) * m ≤ Θ * Θ := mul_le_mul hAddBound_35 hMBound_6 (by linarith) (by linarith)
-  have h2 : (CsImpl + 2) * lamIdentity_147 ≤ Θ * Θ ^ 2 := mul_le_mul hAddBound_35 hl hAlgebraMapNeZero (by linarith)
+  have h2 : (CsImpl + 2) * lamIdentity_147 ≤ Θ * Θ ^ 2 := mul_le_mul hAddBound_35 hl argumentInProof_405 (by linarith)
   have h3 : Θ ≤ Θ ^ 3 := le_self_pow₀ hOneStrictBound_2 (by norm_num)
   have e1 : Θ * Θ ^ 2 = Θ ^ 3 := by ring
   have h4 : Θ * Θ ≤ Θ ^ 3 := by nlinarith

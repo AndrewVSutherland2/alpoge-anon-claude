@@ -39,12 +39,12 @@ theorem castOneGt (R : Type) [CommRing R] (J : Type) :
 
 theorem redLeSubmoduleSystem (A : SubmoduleMaskElimMaskData) (π : A.PrImpl) {J : Type} [Fintype J] (S : J → A.M.Sub Unit) :
     A.B.red π (SubmoduleSystem.Sub.pi S) ≤ SubmoduleSystem.Sub.pi fun j => A.B.red π (S j) := by
-  rw [SubmoduleSystem.Sub.productSubmodulesEqUniv fun j => A.B.red π (S j)]
-  refine Finset.le_inf fun j _ => SubmoduleSystem.Sub.comapSubmoduleIff_3.1 ?_
+  rw [SubmoduleSystem.Sub.pi_eq_inf_comap_columns fun j => A.B.red π (S j)]
+  refine Finset.le_inf fun j _ => SubmoduleSystem.Sub.comapIff_3.1 ?_
   have h := redBound_2 A π (matrixInProof_76 ℤ fun i : Unit => (i, j)) (SubmoduleSystem.Sub.pi S)
   rw [castRingHomEq_5, castRingHomEq_5] at h
-  refine h.trans ((A.B.red π).mono (SubmoduleSystem.Sub.comapSubmoduleIff_3.2 ?_))
-  rw [SubmoduleSystem.Sub.productSubmodulesEqUniv S]
+  refine h.trans ((A.B.red π).mono (SubmoduleSystem.Sub.comapIff_3.2 ?_))
+  rw [SubmoduleSystem.Sub.pi_eq_inf_comap_columns S]
   exact Finset.inf_le (Finset.mem_univ j)
 
 theorem grpOverBound_13 (A : SubmoduleMaskElimMaskData) (ℓ : Nat.Primes) {J : Type} [Fintype J] (S : J → A.M.Sub Unit) (j : J) :
@@ -65,24 +65,24 @@ theorem resLeFinrank (A : SubmoduleMaskElimMaskData) (P : Nat.Primes) (s' : Fins
     ∑ τ ∈ s', (A.A₀.res P).M.rel (A.B.red ⟨P, τ⟩ (s.sup S)) (s.sup fun j => A.B.red ⟨P, τ⟩ (S j)) ≤
       Module.finrank ℚ A.F * (A.B.pl P).T.rel (A.B.grpOver P (s.sup S)) (s.sup fun j => A.B.grpOver P (S j)) := by
   have h := A.B.polynomialIdentityBound P s' (fun (_ : Unit) (_ : Unit × s) => (1 : ℤ)) (SubmoduleSystem.Sub.pi fun j : s => S j)
-  rw [castOneGt, SubmoduleSystem.Sub.submoduleSystemEqUniv, Finset.univ_eq_attach, Finset.sup_attach s S, castOneGt] at h
+  rw [castOneGt, SubmoduleSystem.Sub.map_pi_ones_eq_sup, Finset.univ_eq_attach, Finset.sup_attach s S, castOneGt] at h
   refine le_trans (Finset.sum_le_sum fun τ _ => ?_) (h.trans (mul_le_mul_of_nonneg_left ?_ zero_le))
   · refine (A.A₀.res P).M.relBound _ ((SubmoduleSystem.Sub.monoIdentity _ (redLeSubmoduleSystem A ⟨P, τ⟩ fun j : s => S j)).trans ?_)
-    rw [SubmoduleSystem.Sub.submoduleSystemEqUniv, Finset.univ_eq_attach, Finset.sup_attach s fun j => A.B.red ⟨P, τ⟩ (S j)]
+    rw [SubmoduleSystem.Sub.map_pi_ones_eq_sup, Finset.univ_eq_attach, Finset.sup_attach s fun j => A.B.red ⟨P, τ⟩ (S j)]
   · exact (A.B.pl P).T.relBound _ (Finset.sup_le fun j hj => grpOverBound_13 A P (fun j : s => S j) (⟨j, hj⟩ : s))
 
 end PrimesSupportMonomialCondition_5
 
 open PrimesSupportMonomialCondition_5 in
 theorem stepSupportMonomial (fin : SupportMonomialSummableCondition) : PrimesSupportMonomialCondition_5 := by
-  intro A y z R P s' i xEqZero subringInProof_8 hy hz
+  intro A y z R P s' i argumentInProof_444 subringInProof_8 hy hz
   have step : ∀ {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y z : M.F}, BinaryForms.IsIntegerStepWithin y R → BinaryForms.IsIntegerStepWithin z R →
       (y ⊞₂ z).step (i : ℝ) =
         (Finset.Icc (-(R : ℤ)) R).sup fun j : ℤ => y.step (j : ℝ) ⊓ z.step ((i - j : ℤ) : ℝ) := by
     intro K _ M y z hy hz
     simpa only [mul_one, div_one, Nat.floor_natCast] using
       (supportMonomialIff.2 hy).stepEqIcc one_pos (supportMonomialIff.2 hz) i
-  have hfin := (fin A y z R i xEqZero subringInProof_8 hy hz).1 P
+  have hfin := (fin A y z R i argumentInProof_444 subringInProof_8 hy hz).1 P
   rw [relGrpOver_6, step hy hz] at hfin ⊢
   have real := ENNReal.toReal_mono (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hfin)
     (resLeFinrank A P s' (Finset.Icc (-(R : ℤ)) R) fun j : ℤ => y.step (j : ℝ) ⊓ z.step ((i - j : ℤ) : ℝ))

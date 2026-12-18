@@ -68,7 +68,7 @@ theorem algebraMapIdentity_616 {τ θ L L' : Type} [Fintype τ] [DecidableEq τ]
 theorem factsHprod (hH : InjectiveMvPolynomialCondition) (hD : MvPolynomialIsHomogeneousCondition_53) : LiftBelowConditionCondition := by
   classical
   intro G G' hL hT hS s θ _ E _ L L' _ _ _ _ _ w a₀ T aevalEqPolynomial y v hdegImpl hgen
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hCompInProof_10 : SizeCalculus.SubmoduleColIdentityCondition G := hT.1.1.2.2.2.2.2.2.1
   have valuationCondition_92 : SizeCalculus.MvPolynomialAlgOfSizeCondition G := hT.1.1.2.2.2.2.2.2.2.2.1
   set x : θ → L' := algebraMap L L' ∘ y with hx
@@ -163,13 +163,13 @@ theorem factsHprod (hH : InjectiveMvPolynomialCondition) (hD : MvPolynomialIsHom
     have hb : Bounded (2 * G s) (rename (c l) (pderiv none (P l))) :=
       (boundedDegree_2 _ _ (2 * G s) 0 (pderiv none (P l)) 0).2.2.2.2.2.2.2.2.2.1
         ((boundedDegree_2 _ θ (G s) 0 (P l) 0).2.2.2.2.2.2.2.2.1 (hPb l) none) (c l)
-    have hsG : s ≤ 2 * G s := by have := hG.valuationStrictBound_2 s; omega
+    have hsG : s ≤ 2 * G s := by have := hG.lt_apply s; omega
     obtain ⟨H, hH0, boundedDegree_138, hHEqSpan⟩ := valuationCondition_92 E (2 * G s) θ w T (rename (c l) (pderiv none (P l))) hgen.free
       (fun j => algOfSize hsG (hgen.evalEqZero_3.2.2 j)) hb (by rw [aeval_rename, ← hwc]; exact hP1 l)
     have h1 := hHEqSpan L' x hSpecialisesEqBy_6 (by rw [aeval_rename, hyc, halg, hl, map_zero])
     left
     refine ⟨H, hH0, boundedDegree ?_ boundedDegree_138, ?_⟩
-    · have h2 : 2 * G s ≤ G^[2] s := hG.mulLeMax (i := 1) (by simpa using (hG.addBound_4 s).trans' (by omega))
+    · have h2 : 2 * G s ≤ G^[2] s := hG.mul_le_iterate_succ (i := 1) (by simpa using (hG.addBound_4 s).trans' (by omega))
         (by simp)
       exact hL.le (hG.powBoundInProof_4 h2) (by norm_num)
     · apply hinj
@@ -223,7 +223,7 @@ theorem factsHprod (hH : InjectiveMvPolynomialCondition) (hD : MvPolynomialIsHom
     ring
   have hcard : Fintype.card (Option E.τ ⊕ ν) ≤ 2 ^ G s := by
     rw [Fintype.card_congr e]
-    exact hgen.evalEqZero_3.2.1.trans ((hG.valuationStrictBound_2 s).le.trans Nat.lt_two_pow_self.le)
+    exact hgen.evalEqZero_3.2.1.trans ((hG.lt_apply s).le.trans Nat.lt_two_pow_self.le)
   have finsuppSingle_53 : ∀ l, IsWeightedHomogeneousLogHeightTheory.MatrixDerivationCondition (fun _ : Option E.τ ⊕ ν => ()) (2 ^ G s) (ρ l) := fun l =>
     ⟨⟨_, isWeightedHomogeneousGtSingle _ (inlInProof_63 l).choose_spec⟩, (hTotalDegreeIdentity_8 l).trans Nat.lt_two_pow_self.le,
       inlInProof_65 l⟩
@@ -232,17 +232,17 @@ theorem factsHprod (hH : InjectiveMvPolynomialCondition) (hD : MvPolynomialIsHom
 
   have hn2 : 2 ^ G s ≤ G^[2] s := hG.powLeExp (i := 1) (by simp)
   have hnd : 2 ^ G s + finrank ℚ L ≤ G^[3] s :=
-    hG.add_memInProof hn2 (hdegImpl.trans (hG.bLePow 2 s))
+    hG.add_le_iterate_succ hn2 (hdegImpl.trans (hG.le_iterate 2 s))
   have hC : G (2 ^ G s + finrank ℚ L) ≤ G^[4] s := hG.powBoundInProof_4 hnd
   rcases hres with ⟨H, hH0, hHs, hAevalIdentity_5⟩ | hbound
   ·
     obtain ⟨H', hValuePos_6, hBoundedDegreeIdentity_7, hIsHomogeneous⟩ := hD E.τ _ _ H hH0 (isHomogeneousInProof_72 _ hHs.1.choose_spec) hHs.2.1 hHs.2.2
     left
     refine ⟨H', hValuePos_6, boundedDegree ?_ hBoundedDegreeIdentity_7, ?_⟩
-    · have h5 : G (2 ^ G s + finrank ℚ L) + 1 ≤ G^[5] s := hG.add_memInProof hC (by have := hG.addLeMax 4 s; omega)
+    · have h5 : G (2 ^ G s + finrank ℚ L) + 1 ≤ G^[5] s := hG.add_le_iterate_succ hC (by have := hG.add_le_iterate 4 s; omega)
       have h5' : Fintype.card E.τ + 2 ≤ G^[5] s :=
         hG.up (i := 1) (by simpa using (hG.addBound_4 s).trans' (by have := hgen.evalEqZero_3.1; omega)) (by norm_num)
-      exact hL.le (hG.derivIdealSheafIterate_pow_le h5 h5') (by norm_num)
+      exact hL.le (hG.pow_le_iterate_succ h5 h5') (by norm_num)
     · rw [← hIsHomogeneous]
       have hxo : (fun o : Option E.τ => o.elim 1 (y ∘ T)) = x' ∘ Sum.inl := by
         funext o
@@ -323,7 +323,7 @@ theorem factsHprod (hH : InjectiveMvPolynomialCondition) (hD : MvPolynomialIsHom
   rw [hrel]
   have hh : 0 ≤ logHeight y := logHeight_nonneg y
   have hsn : (s : ℝ) ≤ ((2 ^ G s : ℕ) : ℝ) := by
-    exact_mod_cast ((hG.valuationStrictBound_2 s).le.trans Nat.lt_two_pow_self.le)
+    exact_mod_cast ((hG.lt_apply s).le.trans Nat.lt_two_pow_self.le)
   have hq : 1 / (((2 ^ G s : ℕ) : ℝ) + 1) * logHeight y ≤ 1 / ((s : ℝ) + 1) * logHeight y :=
     mul_le_mul_of_nonneg_right (one_div_le_one_div_of_le (by positivity) (by linarith)) hh
   have conjInProof : (G (2 ^ G s + finrank ℚ L) : ℝ) ≤ G' s := by exact_mod_cast hL.le hC (by norm_num)

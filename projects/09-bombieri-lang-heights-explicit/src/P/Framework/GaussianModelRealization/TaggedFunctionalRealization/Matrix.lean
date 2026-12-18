@@ -123,7 +123,7 @@ theorem hcolsMatrix_2 : Nonempty (PreorderSubMonotoneTagData r) := by
     rw [detNeZero_2, Finset.sup_univ_eq_iSup]
     exact hlg τ t
   refine ⟨⟨M.toCompleteMeasuredSubmoduleSystem, U ∘ mvPolynomialInProof_507 R, U ∘ mvPolynomialInProof_107 C, hU.comp monotoneInProof_42, hU.comp monotoneMvPolynomial_9, fun a b p q => ?_⟩⟩
-  rw [← Matrix.one_mul p, ← comapSubmoduleEqMul, ← matrixIdentity_65, ← M.rel_map, mulIdentity_217, Matrix.one_mul,
+  rw [← Matrix.one_mul p, ← comapEqMul, ← matrixIdentity_65, ← M.rel_map, mulIdentity_217, Matrix.one_mul,
     ← ENNReal.toReal_eq_toReal_iff' (FiniteMassSubmoduleSystem.relDistinct _ _) ENNReal.coe_ne_top, FiniteMassSubmoduleSystem.relEqSub le_sup_right,
     ← matrixIdentity_68, Function.comp_assoc, Function.comp_assoc, ← Sum.comp_elim, hcols, hcols, elimEqMvPolynomial_2]
   simp

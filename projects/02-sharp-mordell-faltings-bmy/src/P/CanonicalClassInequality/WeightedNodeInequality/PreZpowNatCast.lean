@@ -58,15 +58,15 @@ theorem keyTop : ValuationConditionCondition_6 := by
 theorem preModel : LiftCondition_150 := by
   intro o L Ω F _ _ _ _ _ _ t hB hg ρ r E η ξ hE b S M P w io hP hA ω N k hk
   have pre := hP.model.pre
-  have finsuppStrictBound : ∀ β ∈ P, w (io β) ≠ 0 := fun β h e => by
+  have argumentInProof_399 : ∀ β ∈ P, w (io β) ≠ 0 := fun β h e => by
     obtain ⟨c, c0, -, hc⟩ := (pre.par β).2.2 (hP.sub h)
     exact c0 ((algebraMap Ω F).injective (by rw [← hc, hA.width β h, e]))
   refine ⟨fun j => if ∃ β ∈ P, io β = j then ω / w j else 1, fun β h => ?_, fun j h => if_neg fun ⟨β, h1, h2⟩ =>
     h β h1 h2, fun j => ?_⟩
-  · rw [if_pos ⟨β, h, rfl⟩, hA.width β h, Algebra.smul_def, ← map_mul, div_mul_cancel₀ _ (finsuppStrictBound β h)]
+  · rw [if_pos ⟨β, h, rfl⟩, hA.width β h, Algebra.smul_def, ← map_mul, div_mul_cancel₀ _ (argumentInProof_399 β h)]
   split_ifs with h
   · obtain ⟨β, h, rfl⟩ := h
-    rw [map_div₀, one_le_div₀ (zero_lt_iff.2 (by simpa using finsuppStrictBound β h)), ← pre.ext (S.topInProof β).1, ← hA.width β h, map_mul,
+    rw [map_div₀, one_le_div₀ (zero_lt_iff.2 (by simpa using argumentInProof_399 β h)), ← pre.ext (S.topInProof β).1, ← hA.width β h, map_mul,
       parEqOne pre, mul_one, ← pow_le_pow_iff_left₀ zero_le zero_le (show N ≠ 0 by have := hk.one β; omega),
       (hk.pow β h).2]
     exact pow_le_pow_of_le_one zero_le (pre.par β).1.2.2 (hk.one β).2

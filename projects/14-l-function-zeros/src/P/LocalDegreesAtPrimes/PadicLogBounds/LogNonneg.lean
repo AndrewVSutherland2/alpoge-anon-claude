@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GeneralTypeAdjoin
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SectionsGraphMatrix
 
 @[expose] public section
 

@@ -6,15 +6,15 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.ReplaceNormAddLeOfLeTheory
 open PureShimura ValInvImpTheory Matrix Metric SpecialClosureComplexity SpecialClosureComplexity.PrimrecPredEncCondition
-local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)
+local notation "natPolyX" => (Polynomial.X : Polynomial ℕ)
 
-theorem leRflCastPos {R a k c₁ c₂ : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl R) (addBound_3 : F.LieSubmoduleCondition) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) (st : valuationLePow (fun _ : True => existsMvPolynomialSingle c) k)
+theorem leRflCastPos {R a k c₁ c₂ : ℕ} (factorialBoundIdentity : IsLarge R) (addBound_3 : F.LieSubmoduleCondition) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) (st : valuationLePow (fun _ : True => existsMvPolynomialSingle c) k)
     (isUnitComap : evalGt_3 (fun h : topInProof_5 => fieldEqCorollaries (D := D) h) c₁ c₂) (_ : c₁ ≤ R) (_ : c₂ ≤ R) (pr : EvalGtCondition_2 D R) (valuationLtOne_3 : SiegelSetBounds.MvPolynomialAnalyticOnNhdCondition_3 a R C)
     (cbImpl : MvPolynomialMatrixCondition ℂ a c.B) (y0Impl : ‖D.y₀‖ ≤ a) : ∃ k₁ ≤ A 30 R, 1 ≤ k₁ ∧ PolynomialEvalCondition C k k₁ R := by
   have : R ≤ R := le_rfl
   have intermediateFieldFrame : (0 : ℝ) < R := Nat.cast_pos.2 (lt_of_lt_of_le (by decide) factorialBoundIdentity)
-  obtain ⟨e, e1, he⟩ := aevalLePow (((artinLSeries_9 * (R * (1 + R * (1 + artinLSeries_9))) ^ R + 1 + 3) ^ c₁ + 2) ^ c₂ +
-    (artinLSeries_9 * (R * (1 + R * (1 + artinLSeries_9))) ^ R + 1 + 3) ^ c₁ + (1 + R * (1 + artinLSeries_9)) + R * (artinLSeries_9 + R))
+  obtain ⟨e, e1, he⟩ := aevalLePow (((natPolyX * (R * (1 + R * (1 + natPolyX))) ^ R + 1 + 3) ^ c₁ + 2) ^ c₂ +
+    (natPolyX * (R * (1 + R * (1 + natPolyX))) ^ R + 1 + 3) ^ c₁ + (1 + R * (1 + natPolyX)) + R * (natPolyX + R))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, map_one, Polynomial.aeval_X] at he
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_natCast, Polynomial.eval_X, Polynomial.eval_ofNat,
     Polynomial.eval_one, Nat.cast_id] at e1

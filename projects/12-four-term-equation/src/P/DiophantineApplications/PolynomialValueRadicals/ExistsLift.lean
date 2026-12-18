@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven.Field
 
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
 open IsDedekindDomain TwoAdicEighthPowers
 
 namespace hGGAsSum
@@ -95,7 +95,7 @@ theorem exists_liftImpl {A B M : Type*} [CommRing A] [CommRing B] [Field M] [IsA
 theorem boxConditionGt_2 {L M : Type} {A : Type*} [Field L] [Field M] [IsAlgClosed M] [CommRing A]
     [Algebra A L]
     (hA : Function.Injective (algebraMap A L)) (φ : A →+* M) (u : Fin 4 → A)
-    (h : BoxCondition_2 fun i => algebraMap A L (u i)) : BoxCondition_2 fun i => φ (u i) := by
+    (h : IsExceptionalEighthPowers fun i => algebraMap A L (u i)) : IsExceptionalEighthPowers fun i => φ (u i) := by
   obtain ⟨σ, α, A₁, B₁, C₁, E₁, hα, hA₁, hB₁, hC₁, hCoeffMemExpBound, h1, h2⟩ := h
   have hi : ∀ (t : L) (m : ℕ) (r : A), 0 < m → t ^ m = algebraMap A L r →
       t ∈ integralClosure A L := fun t m r hm ht => IsIntegral.of_pow hm (by
@@ -129,8 +129,8 @@ theorem boxConditionGt_2 {L M : Type} {A : Type*} [Field L] [Field M] [IsAlgClos
   · simpa only [map_add, map_mul, map_pow] using congrArg ψ r1
   · simpa only [map_add, map_mul, map_pow] using congrArg ψ r2
 
-theorem boxConditionGtMul {M : Type} [Field M] [IsAlgClosed M] (b : M) (u : Fin 4 → M) (h : BoxCondition_2 u) :
-    BoxCondition_2 fun i => b * u i := by
+theorem boxConditionGtMul {M : Type} [Field M] [IsAlgClosed M] (b : M) (u : Fin 4 → M) (h : IsExceptionalEighthPowers u) :
+    IsExceptionalEighthPowers fun i => b * u i := by
   obtain ⟨σ, α, A₁, B₁, C₁, E₁, hα, hA₁, hB₁, hC₁, hCoeffMemExpBound, h1, h2⟩ := h
   obtain ⟨β, hβ⟩ := IsAlgClosed.exists_pow_nat_eq b (by norm_num : 0 < 8)
   refine ⟨σ, α, β * A₁, β * B₁, β * C₁, β * E₁, hα, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -182,7 +182,7 @@ theorem hGGAsSum : ArithmeticActionCondition := by
       aeval ![u, v] (pl i) = natDegreeNeEval c 1 u v i := by
     intro R _ _ u v i
     simp [pl, natDegreeNeEval]
-  have hBoxConditionGtAlgebraMap : BoxCondition_2 fun i => algebraMap (aeval a : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] L).range L
+  have hBoxConditionGtAlgebraMap : IsExceptionalEighthPowers fun i => algebraMap (aeval a : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] L).range L
       (pairIdentity (pl i)) := by
     convert hdiscInProof_2 using 2 with i
     exact hplImpl periodPairWeierstrassP_2 periodPairDerivWeierstrassP i

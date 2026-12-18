@@ -13,7 +13,7 @@ theorem algebraMapIdentity_475 {G : (TruncatedWittVectorCarrier p k)[X][Y]} {x y
     (h1 : aevalAeval x y (derivative (natDegreeMapLeArithmetic G)) ≠ 0) :
     ∃ z : TruncatedWittVectorCarrier p K, toFunCoeff z = y ∧ (mapRingHomTag (algebraMap k K) G).evalEval (lamWittVector x) z = 0 := by
   have hg : aevalAeval x y (derivative (natDegreeMapLeArithmetic G)) ^ p ≠ 0 := pow_ne_zero _ h1
-  refine ⟨bombieriLangHeightsAbcStatement y (-aevalAeval x y (coeffEvalEval G) / aevalAeval x y (derivative (natDegreeMapLeArithmetic G)) ^ p),
+  refine ⟨ofCoeffs y (-aevalAeval x y (coeffEvalEval G) / aevalAeval x y (derivative (natDegreeMapLeArithmetic G)) ^ p),
     aIdentity_59 _ _, uEqV ?_ ?_⟩
   · rw [algebraMapEqAevalAeval_2, aIdentity_47, aIdentity_59, h0, map_zero]
   · rw [coeffEqAevalAeval, aIdentity_59, coeffEqB, coeffEqZero_9, mul_div_cancel₀ _ hg, add_neg_cancel]

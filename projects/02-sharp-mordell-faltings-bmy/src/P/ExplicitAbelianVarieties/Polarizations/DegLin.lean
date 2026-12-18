@@ -251,7 +251,7 @@ theorem NumberFieldLogHeightCondition_4.le {g M n B : ℕ} {C : ℕ → ℕ} (h 
     C k ≤ B) {L : intermediateFieldAlgebraicClosure_2}
     [NumberField L] (y : MatrixRootIntermediateFieldData g M L) (deg : finrank ℚ L ≤ BotLtDvdMulTheory.factorialInProof_4 n) {s : ℝ}
       {a : ℤ} (hs : 0 ≤ s)
-    (metricStrictBound : log |(discr L : ℝ)| ≤ BotLtDvdMulTheory.towerConstImpl (BotLtDvdMulTheory.factorialInProof_4 n) *
+    (metricStrictBound : log |(discr L : ℝ)| ≤ BotLtDvdMulTheory.discrBoundConst (BotLtDvdMulTheory.factorialInProof_4 n) *
       (s + log |(a : ℝ)| + 1)) :
     Height.logHeight y.y ≤ (factorialTowerConst n * B : ℕ) * (s + log |(a : ℝ)| + 1) := by
   have hD (a : ℤ) : 0 ≤ log |(a : ℝ)| := log_abs (a : ℝ) ▸ log_intCast_nonneg a

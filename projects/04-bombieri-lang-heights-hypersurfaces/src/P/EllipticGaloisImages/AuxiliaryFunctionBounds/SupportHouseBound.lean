@@ -142,13 +142,13 @@ theorem supportHouseBound_39 {G : Type*} [Group G] [Fintype G]
   have hn : (0 : ℝ) < Fintype.card G := by exact_mod_cast Fintype.card_pos
   have hMPos : (0 : ℝ) < M := by exact_mod_cast hM
   have hA : S - Real.log (supportHouse_2 k (F g₀) z) ≤ k * (ρ + 2 * Real.log 2) := by
-    have differentiableOnEqExp : Real.log (supportHouse_2 k (F g₀) z) = Real.log C + k * Real.log z.im := by
+    have argumentInProof_397 : Real.log (supportHouse_2 k (F g₀) z) = Real.log C + k * Real.log z.im := by
       rw [supportHouse_2, Real.log_mul hCPos.ne' (Real.rpow_pos_of_pos z.im_pos k).ne',
         Real.log_rpow z.im_pos]
     have hNormStrictBound : -Real.log 2 ≤ Real.log z.im := by
       rw [← Real.log_inv]
       exact Real.log_le_log (by norm_num) (by linarith)
-    rw [differentiableOnEqExp, hSdef]
+    rw [argumentInProof_397, hSdef]
     nlinarith
   have hCoshEqBy : Real.log (Real.cosh (ρ / 2)) ≤ ρ / 2 := by
     rw [Real.log_le_iff_le_exp (Real.cosh_pos _), Real.cosh_eq]

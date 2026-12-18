@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowLeOne
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory
 
 theorem sqrtBound_29 {N L n q z ε o locInProof_64 : ℝ} (hN : 1 ≤ N) (hL : 1 ≤ L) (hn : 2 ≤ n) (hnq : n ≤ q) (hz0Impl : 0 ≤ z)
     (hz : z ≤ q) (hε0 : 0 ≤ ε) (hε : ε ≤ 2) (hONonneg_2 : 0 ≤ o) (ho : o ≤ 1) (hLogBound_42 : 1000 ≤ locInProof_64)
@@ -56,4 +56,4 @@ theorem sqrtBound_29 {N L n q z ε o locInProof_64 : ℝ} (hN : 1 ≤ N) (hL : 1
     _ ≤ a * (n * b) := mul_le_mul_of_nonneg_left inner2 (by linarith)
     _ = n * (a * b) := by ring
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory

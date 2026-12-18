@@ -101,7 +101,7 @@ theorem arithmeticActionIdentity_107 (t : Matrix ι' ι R) (x : ι → κ → M.
   funext j
   simp [arithmeticActionEqSum, Finset.sum_apply]
 
-theorem comapSubmoduleIdentity_64 (t : Matrix ι' ι R) (B : M.Sub ι') : subInProof_116 κ (B.comap t) = (subInProof_116 κ B).comap t :=
+theorem comapIdentity_64 (t : Matrix ι' ι R) (B : M.Sub ι') : subInProof_116 κ (B.comap t) = (subInProof_116 κ B).comap t :=
   Sub.ext fun x => iffFlatIffSub.trans <| Iff.symm <| iffFlatIffSub.trans <| forall_congr' fun k =>
     iff_of_eq (congrArg (· ∈ B.1) (arithmeticActionIdentity_107 t x k))
 
@@ -121,7 +121,7 @@ def appToFun (M : SubmoduleSystem.{u} R) (κ : Type) [Fintype κ] : M.Hom (M.exi
       map_top' := by rw [subInProof_116, Sub.subEqTop_7, OrderIso.map_top]
       map_bot' := by rw [subInProof_116, Sub.subEqBot_10, OrderIso.map_bot] }
   app_map := subEq_4
-  app_comap := comapSubmoduleIdentity_64
+  app_comap := comapIdentity_64
 end SubmoduleSystem
 
 namespace FiniteMassSubmoduleSystem

@@ -63,21 +63,21 @@ theorem bindExacts {Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosu
   exacts [one_mem (subringMvPolynomial_6 E _), coeffMonomialExactsMem _]
 theorem denNeAeval_2 (Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (q : colIdentityMemValuationSubring N) {t : ℕ} (hq : q.totalDegree ≤ t) : ∃ p : colIdentityMemValuationSubring N, p.totalDegree ≤ t * Φ.d ∧
     (∀ E, subringMvPolynomial_3 E q → (∀ i, subringMvPolynomial_3 E (Φ.F i)) → subringMvPolynomial_3 E p) ∧ ∀ (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (y : Fin N → Ω), den Φ y ≠ 0 →
-      aeval y p = den Φ y ^ t * aeval (arithmeticActionImpl Φ y) q := by
+      aeval y p = den Φ y ^ t * aeval (affineChartMap Φ y) q := by
   obtain ⟨p, a, b, c⟩ := valuationEqAeval (fun l => detIsHomogeneous Φ l.succ) (detIsHomogeneous Φ 0) q hq (fun _ => aevalLeP _ _) (aevalLeP _ _)
   simp only [evalIdentity_41] at c
   exact ⟨p, a, fun E h k => b E h (fun _ => bindExacts k _) (bindExacts k _), c⟩
 theorem renameLeMul {d : ℕ} {A B : colIdentityMemValuationSubring N} (a : A.totalDegree ≤ d) (b : B.totalDegree ≤ d) (e e' : Fin N → ι) :
     (rename e A * rename e' B).totalDegree ≤ 2 * d :=
   (totalDegree_mul _ _).trans (by have := totalDegree_rename_le e A; have := totalDegree_rename_le e' B; omega)
-theorem denNeAeval {Φ Φ' : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} (h : Φ'.d = Φ.d) (q : BinaryPolynomialImpl N) : ∃ p : BinaryPolynomialImpl N, p.totalDegree ≤ q.totalDegree * (2 * Φ.d) ∧
+theorem denNeAeval {Φ Φ' : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} (h : Φ'.d = Φ.d) (q : PairMvPolynomial N) : ∃ p : PairMvPolynomial N, p.totalDegree ≤ q.totalDegree * (2 * Φ.d) ∧
     ∀ (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (x y : Fin N → Ω), den Φ x ≠ 0 → den Φ' y ≠ 0 →
-      (aeval (Sum.elim x y) p = 0 ↔ aeval (Sum.elim (arithmeticActionImpl Φ x) (arithmeticActionImpl Φ' y)) q = 0) := by
+      (aeval (Sum.elim x y) p = 0 ↔ aeval (Sum.elim (affineChartMap Φ x) (affineChartMap Φ' y)) q = 0) := by
   have d := fun i j => renameLeMul (aevalLeP Φ i) ((aevalLeP Φ' j).trans h.le) Sum.inl Sum.inr
   obtain ⟨p, a, -, c⟩ := valuationEqAeval (Sum.elim (fun l => rename Sum.inl (detIsHomogeneous Φ l.succ) * rename Sum.inr (detIsHomogeneous Φ' 0))
     fun l => rename Sum.inl (detIsHomogeneous Φ 0) * rename Sum.inr (detIsHomogeneous Φ' l.succ)) _ q le_rfl (by rintro (l | l) <;> exact d _ _) (d 0 0)
   refine ⟨p, a, fun Ω _ _ x y hx hy => ?_⟩
-  have e : ∀ i j, aeval (Sum.elim x y) (rename Sum.inl (detIsHomogeneous Φ i) * rename Sum.inr (detIsHomogeneous Φ' j) : BinaryPolynomialImpl N) =
+  have e : ∀ i j, aeval (Sum.elim x y) (rename Sum.inl (detIsHomogeneous Φ i) * rename Sum.inr (detIsHomogeneous Φ' j) : PairMvPolynomial N) =
       Φ.eNNRealIdentity (mvPolynomialIsHomogeneous_2 x) i * Φ'.eNNRealIdentity (mvPolynomialIsHomogeneous_2 y) j := fun i j => by simp [aeval_rename, evalIdentity_41]
   have h0 := (e 0 0).trans_ne (mul_ne_zero hx hy)
   rw [c Ω _ h0, mul_eq_zero, or_iff_right (pow_ne_zero _ h0)]
@@ -86,26 +86,26 @@ theorem denNeAeval {Φ Φ' : FunctionFieldHeights.EncPrimrecCondition AlgebraicC
   · rw [Sum.elim_inl, e, e]; exact mul_div_mul_right _ _ hy
   · rw [Sum.elim_inr, e, e]; exact mul_div_mul_left _ _ hx
 theorem denIdentity_21 {Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} (g : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) {a : Fin N → Ω} (h : den Φ a ≠ 0) :
-    den (Φ.pullDPos g) a = den Φ a ^ g.d * den g (arithmeticActionImpl Φ a) ∧ arithmeticActionImpl (Φ.pullDPos g) a = arithmeticActionImpl g (arithmeticActionImpl Φ a) := by
-  have e : Φ.eNNRealIdentity (mvPolynomialIsHomogeneous_2 a) = den Φ a • mvPolynomialIsHomogeneous_2 (arithmeticActionImpl Φ a) := funext fun i => by
+    den (Φ.pullDPos g) a = den Φ a ^ g.d * den g (affineChartMap Φ a) ∧ affineChartMap (Φ.pullDPos g) a = affineChartMap g (affineChartMap Φ a) := by
+  have e : Φ.eNNRealIdentity (mvPolynomialIsHomogeneous_2 a) = den Φ a • mvPolynomialIsHomogeneous_2 (affineChartMap Φ a) := funext fun i => by
     cases i using Fin.cases
     · exact (mul_one _).symm
     · exact (mul_div_cancel₀ _ h).symm
-  have k : ∀ i, (Φ.pullDPos g).eNNRealIdentity (mvPolynomialIsHomogeneous_2 a) i = den Φ a ^ g.d * g.eNNRealIdentity (mvPolynomialIsHomogeneous_2 (arithmeticActionImpl Φ a)) i := fun i =>
+  have k : ∀ i, (Φ.pullDPos g).eNNRealIdentity (mvPolynomialIsHomogeneous_2 a) i = den Φ a ^ g.d * g.eNNRealIdentity (mvPolynomialIsHomogeneous_2 (affineChartMap Φ a)) i := fun i =>
     (Φ.aevalIdentity_22 _ _).trans (by rw [e]; exact congrFun (g.powIdentity_11 _ _) i)
-  exact ⟨k 0, funext fun l => by rw [arithmeticActionImpl, den, k, k]; exact mul_div_mul_left _ _ (pow_ne_zero _ h)⟩
+  exact ⟨k 0, funext fun l => by rw [affineChartMap, den, k, k]; exact mul_div_mul_left _ _ (pow_ne_zero _ h)⟩
 variable {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} {j n : ℕ}
 def valuationBound_10 (f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (j n : ℕ) : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N := Nat.rec (.ackMembership _ _) (fun n Φ => Φ.pullDPos (f (j + n))) n
 theorem addIdentity_466 (a : Fin N → Ω) (i n : ℕ) : fixedFieldMemIcc f j a (i + n) = fixedFieldMemIcc f (j + i) (fixedFieldMemIcc f j a i) n := by
   induction n with
   | zero => rfl
-  | succ n ih => exact congrArg₂ arithmeticActionImpl (congrArg f (add_assoc j i n).symm) ih
+  | succ n ih => exact congrArg₂ affineChartMap (congrArg f (add_assoc j i n).symm) ih
 theorem SubringLamCondition.le {a : Fin N → Ω} (h : SubringLamCondition f j n a) {i : ℕ} (k : i ≤ n) : SubringLamCondition f j i a := fun t ht => h t (ht.trans_le k)
 theorem SubringLamCondition.shift {a : Fin N → Ω} (h : SubringLamCondition f j n a) {i t : ℕ} (k : i + t ≤ n) : SubringLamCondition f (j + i) t (fixedFieldMemIcc f j a i) := fun s hs => by
   rw [← addIdentity_466, add_assoc]; exact h _ (by omega)
-theorem SubringLamCondition.valuationBound_10 {a : Fin N → Ω} (h : SubringLamCondition f j n a) : den (valuationBound_10 f j n) a ≠ 0 ∧ arithmeticActionImpl (valuationBound_10 f j n) a = fixedFieldMemIcc f j a n := by
+theorem SubringLamCondition.valuationBound_10 {a : Fin N → Ω} (h : SubringLamCondition f j n a) : den (valuationBound_10 f j n) a ≠ 0 ∧ affineChartMap (valuationBound_10 f j n) a = fixedFieldMemIcc f j a n := by
   induction n with
-  | zero => simp [K.valuationBound_10, den, arithmeticActionImpl, fixedFieldMemIcc, FunctionFieldHeights.EncPrimrecCondition.ackMembership, FunctionFieldHeights.EncPrimrecCondition.eNNRealIdentity, mvPolynomialIsHomogeneous_2, funext_iff]
+  | zero => simp [K.valuationBound_10, den, affineChartMap, fixedFieldMemIcc, FunctionFieldHeights.EncPrimrecCondition.ackMembership, FunctionFieldHeights.EncPrimrecCondition.eNNRealIdentity, mvPolynomialIsHomogeneous_2, funext_iff]
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih (h.le n.le_succ)
     obtain ⟨k1Impl, k2Impl⟩ := denIdentity_21 (f (j + n)) h1
@@ -137,7 +137,7 @@ structure mvPowerSeries_3 (f : ℕ → FunctionFieldHeights.EncPrimrecCondition 
   one : 1 ≤ U
   nn : ∀ a : Fin N → AlgebraicClosureCarrier, 0 ≤ computableGt_8 a
   deg : ∀ j < L, W ≤ (f j).d ∧ (f j).d ≤ W ^ 2
-  cr : ∀ j < L, ∀ a, den (f j) a ≠ 0 → W * computableGt_8 a ≤ computableGt_8 (arithmeticActionImpl (f j) a) + U
+  cr : ∀ j < L, ∀ a, den (f j) a ≠ 0 → W * computableGt_8 a ≤ computableGt_8 (affineChartMap (f j) a) + U
 namespace mvPowerSeries_3
 variable {L W : ℕ} {U : ℝ} (s : mvPowerSeries_3 f L W U) {a : Fin N → AlgebraicClosureCarrier}
 include s

@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleMatrixCoreCondition
 import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleIdentity
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.VecMulInjectiveIffIsUnitCompEvalTheory
 open Fintype (card)
 
@@ -45,4 +45,4 @@ theorem hspanAdjoin : ArithmeticVariantsCondition_68 := by
         exact (valuationIdentityEqZero_11 𝒮 c' t₀ germInProof_16 _).symm
       | some p => rfl
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

@@ -21,17 +21,17 @@ theorem arithmeticExplicitInequalities_5_agree :
 
 theorem explicitInequalities_11_agree :
     @PowerFreeValuesDyadic.explicitInequalities_11 =
-      @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11 := by
+      @Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11 := by
   unfold PowerFreeValuesDyadic.explicitInequalities_11
-    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11
+    Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11
   rw [arithmeticExplicitInequalities_5_agree, abcStatementTower_4_agree]
 
 theorem arithmeticInProof_131_agree :
     @PowerFreeValuesDyadic.arithmeticInProof_131 =
-      @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131 := by
+      @Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131 := by
   funext e H n
   unfold PowerFreeValuesDyadic.arithmeticInProof_131
-    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131
+    Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131
   rw [explicitInequalities_11_agree]
 
 theorem corollariesUpdateCondition_3_agree :
@@ -93,11 +93,11 @@ theorem statement_agree :
     PowerFreeValuesDyadic.Statement =
       Corollaries.PowerFreeValues.PowerFreeValueInDyadicBound
         (Corollaries.PowerFreeValues.powerFreeDyadicThreshold
-          Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131) := by
+          Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131) := by
   unfold PowerFreeValuesDyadic.Statement
   rw [PowerFreeValueInDyadicBound_agree, powerFreeDyadicThreshold_agree, arithmeticInProof_131_agree]
 
 theorem theoremProved : PowerFreeValuesDyadic.Statement :=
-  statement_agree.mpr Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_powerFreeValue_Ioc_two_mul
+  statement_agree.mpr Arithmetic.AckermannBounds.PolynomialValueApplications.exists_powerFreeValue_Ioc_two_mul
 
 end PowerFreeValuesDyadicProof

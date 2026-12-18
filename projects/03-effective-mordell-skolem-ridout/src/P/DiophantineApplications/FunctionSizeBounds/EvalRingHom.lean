@@ -40,7 +40,7 @@ lemma valueValuationMem (hV : DerivationValuationCondition) {O : pointsImpl F K}
   obtain ⟨φ, hφ, -, hinv⟩ := (hV F K).1 O
   have hi : f⁻¹ ∈ O.1 := hinv f h
   refine ⟨hi, ?_⟩
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     apply h
     have := hφ ⟨0, O.1.zero_mem⟩
@@ -50,7 +50,7 @@ lemma valueValuationMem (hV : DerivationValuationCondition) {O : pointsImpl F K}
     rw [← map_mul, ← map_one φ]
     congr 1
     ext
-    simp [rEqZero]
+    simp [argumentInProof_438]
   rw [hφ, hφ] at hmul
   exact eq_inv_of_mul_eq_one_right hmul
 

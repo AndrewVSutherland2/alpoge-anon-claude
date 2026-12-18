@@ -1,5 +1,5 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.ProjectiveLineCones.MatrixNonneg
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
@@ -30,7 +30,7 @@ theorem spanRangeGam_3 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U) (h
   linarith
 
 theorem spanRangeGam_2 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U) (hUI : U ⊆ windowRange p) (hok : SubringLamCondition p (gam U) lam)
-    {y : W.M.F} (hy : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W y) :
+    {y : W.M.F} (hy : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W y) :
     L2Filtration.PairingsCancelOnSteps (S.spanRange_6 (gam U) lam ι 0 (r + 1)) (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) y := by
   obtain ⟨ihInProof_2, hN, hL⟩ := S.wittVectorLow_2 (ι := ι) hok 0 (r + 1)
   have hIntermediateFieldMembership : RenamingDisjointCondition (coordIndices (p ^ (0 + 1)) ι (r + 1)) (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) :=

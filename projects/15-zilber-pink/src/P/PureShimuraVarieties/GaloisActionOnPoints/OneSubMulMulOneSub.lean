@@ -43,11 +43,11 @@ theorem top {n : ℕ} (W : Submodule S (MatrixMvPolynomialCondition n S)) (f : R
   rw [pi_eq_sum_univ' x]
   exact sum_mem fun i _ => W.smul_mem _ (singleIdentity_18 f i ▸ h _)
 theorem injectiveInProof_32 [Algebra ℚ R] : Function.Injective (ad D.L R) := (injective_iff_map_eq_zero (matrixInProof_14 D.L R)).2 fun x e => by
-  have u : IsUnit (isKillingDistinct D.L R) := by
-    rw [show isKillingDistinct D.L R = (algebraMap ℚ R).mapMatrix (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ R) _).symm]
+  have u : IsUnit (killingMatrix D.L R) := by
+    rw [show killingMatrix D.L R = (algebraMap ℚ R).mapMatrix (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ R) _).symm]
     exact ((isUnit_iff_isUnit_det _).2 (detNeZero D.mem).isUnit).map _
   obtain ⟨v, hvImpl⟩ := u.exists_left_inv
-  rw [← one_mulVec x, ← hvImpl, ← mulVec_mulVec, show isKillingDistinct D.L R *ᵥ x = 0 from funext fun i => by
+  rw [← one_mulVec x, ← hvImpl, ← mulVec_mulVec, show killingMatrix D.L R *ᵥ x = 0 from funext fun i => by
     rw [← single_one_dotProduct i (_ *ᵥ x), traceIdentity, show ad D.L R x = 0 from e, mul_zero, trace_zero]; rfl, mulVec_zero]
 variable (D R) in
 abbrev subalgebraInProof_19 : Subalgebra R (FlipCondition D.n R) := Algebra.adjoin R (Set.range (ad D.L R))

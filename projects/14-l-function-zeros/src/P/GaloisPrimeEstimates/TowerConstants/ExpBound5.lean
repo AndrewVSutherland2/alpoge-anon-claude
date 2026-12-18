@@ -38,10 +38,10 @@ private theorem measurableCondition_25 {γ : ℝ → ℝ≥0} (hγ : Measurable 
     simp [show m ≠ 0 by omega]
 
 private theorem primesGt (ω : TotalDegreeRegularCondition) {S : ℝ} (hS : 1 ≤ S) {γ : ℝ → ℝ≥0} (hγ : Measurable γ)
-    {B : ℝ≥0} (hB : ∀ μ, γ μ ≤ B) (hBS : (B : ℝ) ≤ S) (differentiableOnEqExp : ∀ P ∈ ω.S, Real.log P ≤ S) :
+    {B : ℝ≥0} (hB : ∀ μ, γ μ ≤ B) (hBS : (B : ℝ) ≤ S) (argumentInProof_397 : ∀ P ∈ ω.S, Real.log P ≤ S) :
     MeasurableConditionCardCondition ω S 1 (fun (_ : Nat.Primes) (_ : Unit) => digitsInProof γ) := by
   refine ⟨fun P _ => ⟨fun _ => measurableCondition_25 hγ hB, fun _ m μ => ?_⟩, by simpa using hS,
-    fun P hP => by simpa using differentiableOnEqExp P hP⟩
+    fun P hP => by simpa using argumentInProof_397 P hP⟩
   dsimp only [digitsInProof]
   split_ifs
   · exact (NNReal.coe_le_coe.2 (hB μ)).trans hBS
@@ -248,9 +248,9 @@ theorem expBound_19 (hP : NeZeroAlgebraMapCondition) : ∃ c : ℕ, ∀ (w : Pai
       (hl j hjm).2 hY hG hW hT hb hlb elimSym_2 hbq (hqz.trans hz)
   have hBj : ∀ j ∈ Finset.Ico j₁ j₂, 0 ≤ (β * Real.exp ((j : ℝ) * h) * (∫ x, (measurableNNRealHbase L (maxMinToNNReal η) x : ℝ)) * Real.log q + β * Real.exp ((j : ℝ) * h) * L ^ c₁) ∧ (β * Real.exp ((j : ℝ) * h) * (∫ x, (measurableNNRealHbase L (maxMinToNNReal η) x : ℝ)) * Real.log q + β * Real.exp ((j : ℝ) * h) * L ^ c₁) ≤ 2 * (β * Real.exp (((j₂ : ℝ) + icc_2 η h) * h)) * S := by
     intro j hjm
-    have hAlgebraMapNeZero : 0 ≤ β * Real.exp ((j : ℝ) * h) := mul_nonneg hβ.le (Real.exp_pos _).le
+    have argumentInProof_405 : 0 ≤ β * Real.exp ((j : ℝ) * h) := mul_nonneg hβ.le (Real.exp_pos _).le
     have hla := (hl j hjm).2
-    refine ⟨add_nonneg (mul_nonneg (mul_nonneg hAlgebraMapNeZero hI0) hLqNonneg) (mul_nonneg hAlgebraMapNeZero (pow_nonneg hL0Impl.le _)), ?_⟩
+    refine ⟨add_nonneg (mul_nonneg (mul_nonneg argumentInProof_405 hI0) hLqNonneg) (mul_nonneg argumentInProof_405 (pow_nonneg hL0Impl.le _)), ?_⟩
     have e1 : β * Real.exp ((j : ℝ) * h) * (∫ x, (measurableNNRealHbase L (maxMinToNNReal η) x : ℝ)) ≤ (β * Real.exp (((j₂ : ℝ) + icc_2 η h) * h)) * 1 := mul_le_mul hla hI1 hI0 (by linarith)
     have e2 := mul_le_mul e1 hLogEqDerivation hLqNonneg (by linarith)
     have e3Impl := mul_le_mul hla hPowEqPowLePowRight_30 (pow_nonneg hL0Impl.le _) (by linarith)

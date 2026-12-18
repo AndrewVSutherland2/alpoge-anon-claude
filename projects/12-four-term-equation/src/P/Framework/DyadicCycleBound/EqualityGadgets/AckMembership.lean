@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-namespace mvPowerSeries_6
+namespace MaskGadgets
 
 @[reducible] def ackMembership {a : ℕ} (i : ℕ) (φ : (Fin a → F) → SignType × ℤ) : Val :=
   { a := a, matrixInProof_55 := Unit, var := fun _ => i, φ := fun _ => φ }
@@ -36,14 +36,14 @@ lemma submoduleLePow_15 {x w D s : ℕ} {A : Fin (x + 1) → Fin 4 → (Fin w �
   simp only [prod_const, card_univ, Fintype.card_fin, ← pow_mul]
   congr 1; ring
 
-theorem subalgebraEmbedding [V : Val] {E intermediateFieldInProof_6 Y Bl subalgebraInProof_5 : Type} [Fintype E] [Fintype Bl] [Fintype intermediateFieldInProof_6] [Fintype subalgebraInProof_5]
-    {S : MaskedFourVertexModel (subalgebraInProof_5 → F) E intermediateFieldInProof_6 Y} {x w N i D a σ Z s s' : ℕ} {p : AddMonoidAlgebraData} {φ : (Fin a → F) → SignType × ℤ}
+theorem subalgebraEmbedding [V : Val] {E argumentInProof_435 Y Bl subalgebraInProof_5 : Type} [Fintype E] [Fintype Bl] [Fintype argumentInProof_435] [Fintype subalgebraInProof_5]
+    {S : MaskedFourVertexModel (subalgebraInProof_5 → F) E argumentInProof_435 Y} {x w N i D a σ Z s s' : ℕ} {p : AddMonoidAlgebraData} {φ : (Fin a → F) → SignType × ℤ}
     (hφ : V.SrcCompatAevalIffTgtData i φ) (hD : ∀ y, |(φ y).2| ≤ D) (hS : ∀ V i, V.SrcCompatAevalIffTgtData i φ → S.IntermediateFieldValMaskMaskData V i)
-    (Q : addMonoidAlgebra → intermediateFieldInProof_6 → ℕ → Prop) (e : Bl × Y → addSubgroupInProof x w) (hw : 0 < w) (hq : card Bl * card subalgebraInProof_5 + N ≤ w)
+    (Q : addMonoidAlgebra → argumentInProof_435 → ℕ → Prop) (e : Bl × Y → addSubgroupInProof x w) (hw : 0 < w) (hq : card Bl * card subalgebraInProof_5 + N ≤ w)
     (hm : ∀ cd : Bl → subalgebraInProof_5 → F, wt (S.maskSubmodule cd (some false)) + wt (S.maskSubmodule cd (some true)) ≤ x * w)
-    (hN : ∀ cd : Bl → subalgebraInProof_5 → F, S.IsAlgebraicSubringCondition (Q none) cd → wt (S.maskSubmodule cd none) ≤ N)
+    (hN : ∀ cd : Bl → subalgebraInProof_5 → F, S.SatisfiesFlagWeights (Q none) cd → wt (S.maskSubmodule cd none) ≤ N)
     (h1 : card Bl + 1 ≤ Z) (h2 : w ≤ Z) (h3 : card (Bl × E) + (x + 1) * w ≤ Z) (h4 : card (Bl × E) + N ≤ Z)
-    (hσ : Z ≤ 2 ^ σ) (hs : 10 ^ 6 * (card intermediateFieldInProof_6 + 1) * Z * (σ + 2) ^ 3 ≤ s) (hs' : s ≤ s')
+    (hσ : Z ≤ 2 ^ σ) (hs : 10 ^ 6 * (card argumentInProof_435 + 1) * Z * (σ + 2) ^ 3 ≤ s) (hs' : s ≤ s')
     (hp : x + w + 4 * ((x + 1) * w) + 8 * s ≤ p.m)
     (triImpl : ∀ X : Fin 4 × addSubgroupInProof x w → F, (∀ t, idealEqLog D (S.matrixNeNatAbs i (Q t) fun b v r => X (v, e (b, r))) ≤ 2 ^ p.m) →
       ConstVarSaturationData D i p ((∀ j, X (0, j) = X (2, j)) ∧ ∀ j, X (1, j) = X (3, j))
@@ -59,17 +59,17 @@ theorem subalgebraEmbedding [V : Val] {E intermediateFieldInProof_6 Y Bl subalge
     let _ := ackMembership i φ
     refine submoduleInProof_27 (submoduleGtElim_2 (MaskedFourVertexModel.submoduleGt_23 (ι := Unit ⊕ Fin 4 × addSubgroupInProof x w) fractionRingAlgebraMap (Q (some b))
       (y := fun X b v r => X (.inr (v, e (b, r)))) fun _ _ _ => CompCondition.existsArithmeticAbelianHeights _) 0) (le_trans ?_ hs)
-    have a1 : (card intermediateFieldInProof_6 + 1) * Z * 1 ≤ (card intermediateFieldInProof_6 + 1) * Z * (σ + 2) ^ 3 :=
+    have a1 : (card argumentInProof_435 + 1) * Z * 1 ≤ (card argumentInProof_435 + 1) * Z * (σ + 2) ^ 3 :=
       Nat.mul_le_mul_left _ (Nat.pow_pos (by omega))
-    have a2 := Nat.mul_le_mul_left (card intermediateFieldInProof_6 + 2) h1
+    have a2 := Nat.mul_le_mul_left (card argumentInProof_435 + 2) h1
     rw [Fintype.card_prod Bl subalgebraInProof_5]
-    nlinarith [Nat.zero_le (card intermediateFieldInProof_6 * Z)]
+    nlinarith [Nat.zero_le (card argumentInProof_435 * Z)]
   have up : (2 : ℝ) ^ (2 * s) ≤ 2 ^ (2 * s') := pow_le_pow_right₀ one_le_two (by omega)
   have hFunctionValueBound := fun c v y => @submoduleInProof_14.filterLeB (ackMembership i φ) _ _ _ _ _ _ (pAImpl c v) ok y
   have realInProof_41 := fun b y => @submoduleInProof_14.filterLeB (ackMembership i φ) _ _ _ _ _ _ (morMvPolynomialGt b) ok y
   refine ⟨S.ring i (Q none) q e, fun b X => S.matrixNeNatAbs i (Q (some b)) fun b v r => X (v, e (b, r)),
     fun c v => submoduleInProof_27 ((pAImpl c v).lift' le) hs', fun b => submoduleInProof_27 ((morMvPolynomialGt b).lift' le) hs',
-    fun c v y => ⟨@submoduleInProof_14.maxWronskianRatio (ackMembership i φ) _ _ _ _ _ _ (pAImpl c v) ok y, (hFunctionValueBound c v y).trans up⟩, fun b y => (realInProof_41 b y).trans up,
+    fun c v y => ⟨@submoduleInProof_14.epImpl (ackMembership i φ) _ _ _ _ _ _ (pAImpl c v) ok y, (hFunctionValueBound c v y).trans up⟩, fun b y => (realInProof_41 b y).trans up,
     fun _ _ _ _ _ _ => MaskedFourVertexModel.cIdentity_7, fun _ _ _ => MaskedFourVertexModel.inrEqZero_2 hm, fun X => ?_⟩
   have key : submoduleInProof_252 (S.ring i (Q none) q e) (fun b X => S.matrixNeNatAbs i (Q (some b)) fun b v r => X (v, e (b, r))) X =
       fun t => S.matrixNeNatAbs i (Q t) fun b v r => X (v, e (b, r)) := by
@@ -139,27 +139,27 @@ theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fi
   refine ⟨φ, f1, fun V D i w x' hφ hD ⟨m, hm⟩ hw hx => ?_⟩
   obtain ⟨σ, s1, s2⟩ := sqrtBound x w
   obtain ⟨e⟩ : Nonempty (Fin (x' * m) × Fin n ≃ addSubgroupInProof x' w) := Fintype.card_eq.1 (by simp [hm]; ring)
-  obtain ⟨finsuppStrictBound, submoduleExpSym, κ, k1Impl, k2Impl⟩ := logBound hb hn hm hw hx
+  obtain ⟨argumentInProof_399, submoduleExpSym, κ, k1Impl, k2Impl⟩ := logBound hb hn hm hw hx
   have w1Impl : x' * m * n = x' * w := by rw [hm]; ring
   have w2Impl : x' * w ≤ x * w := Nat.mul_le_mul_right _ hx
   have hValuationEqMax : card (Fin (x' * m) × snocLast n) = 6 * (x' * w) := by simp [← w1Impl]; ring
   have mvPolynomialEval : 8 * (x + 1) * w = 8 * (x * w) + 8 * w := by ring
   refine subalgebraEmbedding (N := 8 * (n * κ)) (Z := 8 * (x + 1) * w) (s := K * w * logLeNatAbs w)
-    hφ (fun y => (f1 y).trans (by exact_mod_cast hD)) f2 (ElimCondCondition κ) e finsuppStrictBound (by simpa using k1Impl) (fun cd => ?_)
+    hφ (fun y => (f1 y).trans (by exact_mod_cast hD)) f2 (ElimCondCondition κ) e argumentInProof_399 (by simpa using k1Impl) (fun cd => ?_)
     (fun cd h => ?_) (by rw [Fintype.card_fin]; omega) (by omega) (by rw [hValuationEqMax, add_mul x']; omega)
     (by rw [hValuationEqMax]; omega) s1 ((Nat.mul_le_mul_left _ s2).trans_eq (by simp [hK]; ring)) (by gcongr; omega)
-    (addBound_385 hx finsuppStrictBound (Nat.pow_pos (by omega))) fun X h => ?_
+    (addBound_385 hx argumentInProof_399 (Nat.pow_pos (by omega))) fun X h => ?_
   · rw [MaskedFourVertexModel.maskSubmoduleEqMask, MaskedFourVertexModel.maskSubmoduleEqMask, ← sum_add_distrib]
     exact (sum_le_card_nsmul _ _ n fun c _ => smImpl _).trans_eq (by simp [w1Impl])
-  · have h' : CharZeroCondition_4 κ none fun c => dec (cd c) := (elimInrIff_2 ..).1 (by simpa only [MaskedFourVertexModel.IsAlgebraicSubringCondition, MaskedFourVertexModel.encodeBound_2, sf] using h)
+  · have h' : CharZeroCondition_4 κ none fun c => dec (cd c) := (elimInrIff_2 ..).1 (by simpa only [MaskedFourVertexModel.SatisfiesFlagWeights, MaskedFourVertexModel.encodeBound_2, sf] using h)
     rw [MaskedFourVertexModel.maskSubmoduleEqMask]
     refine (sum_le_sum fun c _ => isUnitEqMul (dec (cd c))).trans ?_
     rw [← sum_filter, sum_const, smul_eq_mul]
     exact (Nat.mul_le_mul_right _ (isRightLeMul h')).trans_eq (by ring)
   have key : ∀ t, (S.encodeBound_2 enc dec).matrixNeNatAbs i (ElimCondCondition κ t) (fun c v r => X (v, e (c, r))) = B.matrixNeNatAbs ((C + β) * n) (C' * n)
-      i κ (fun y => y 0 = y 2 ∧ y 1 = y 3) (fun c v => existsNumberFieldFinrank n fun r => X (v, e (c, r))) t := fun t => by
+      i κ (fun y => y 0 = y 2 ∧ y 1 = y 3) (fun c v => binaryWordEquivFin n fun r => X (v, e (c, r))) t := fun t => by
     rw [MaskedFourVertexModel.encodeBoundIdentity _ hd]
-    simp only [MaskedFourVertexModel.matrixNeNatAbs, FamElimInrDepNilData.matrixNeNatAbs, st, MaskedFourVertexModel.IsAlgebraicSubringCondition, sf, elimInrIff_2]
+    simp only [MaskedFourVertexModel.matrixNeNatAbs, FamElimInrDepNilData.matrixNeNatAbs, st, MaskedFourVertexModel.SatisfiesFlagWeights, sf, elimInrIff_2]
   simp only [key] at h ⊢
   have dvdRflMk : (C + β) * n * (x' * m) ≤ (C + β) * x * w := by
     rw [mul_assoc, mul_assoc, mul_comm n, w1Impl]
@@ -167,8 +167,8 @@ theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fi
   obtain ⟨c1, c2⟩ := addBound_315 hC hC' submoduleExpSym k2Impl dvdRflMk
   convert termSumInProof hB (by rwa [Fintype.card_fin, mul_assoc C]) (by rwa [Fintype.card_fin])
     (by rwa [Fintype.card_fin, mul_assoc C']) _ h using 1
-  simp only [(existsNumberFieldFinrank n).injective.eq_iff, funext_iff, e.surjective.forall, Prod.forall, forall_and]
+  simp only [(binaryWordEquivFin n).injective.eq_iff, funext_iff, e.surjective.forall, Prod.forall, forall_and]
 
-end mvPowerSeries_6
+end MaskGadgets
 end
 end ArithmeticProofFramework.DyadicCycleBound

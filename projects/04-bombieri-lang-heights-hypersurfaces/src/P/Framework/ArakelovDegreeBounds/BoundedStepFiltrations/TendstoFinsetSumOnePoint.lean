@@ -11,7 +11,7 @@ namespace ArithmeticProofFramework.ResidueGeometry.PerfectRingInfiniteTheory_2
 open RadialMetricAction IsCompleteCAT0 BinaryForms
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {k : ℕ}
 
-section OnePointZModCondition
+section SampleClassTuple
 variable (Λ : Frobenius K)
 
 theorem valueNeZero_77 (f : ℕ) : Λ.Q f ≠ 0 := (Λ.starPos f).ne'
@@ -77,7 +77,7 @@ theorem distBound_221 {f R R' : ℕ} {w w' : Fin k → OneCoordFiltration M} (h 
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
   rw [(h v).zIdentity, (h' v).zIdentity, ← RadialMetricAction.distIdentity, xIdentity_67, xIdentity_67]
-end OnePointZModCondition
+end SampleClassTuple
 
 variable [Infinite K] (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]
 local notation "Λ" => Frobenius.ofPerfectRing K p

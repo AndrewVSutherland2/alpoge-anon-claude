@@ -1,7 +1,7 @@
 import P.EffectiveAbelianVarieties.RiemannForms.ComputableNumberFieldCondition
 import P.EffectiveAbelianVarieties.RiemannForms.ComputableSum
 import P.EffectiveAbelianVarieties.RiemannForms.FlatLeCard
-import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.TowerConst
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.DiscrBoundConst
 import P.EffectiveAbelianVarieties.BoxEnumeration.RingHomLeIdeal
 
 namespace ExplicitAbelianVarieties

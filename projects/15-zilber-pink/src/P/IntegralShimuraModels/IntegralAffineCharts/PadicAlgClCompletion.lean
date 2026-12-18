@@ -1,7 +1,7 @@
 import P.IntegralShimuraModels.AutomorphicGradedModel.DomSubgroup
 import P.PadicFrobeniusMethod.LocalFrobeniusData.ContainsSpecialLinearIntermediate3
 import P.IntegralShimuraModels.EtaleCompletions.AlgebraicNumbers2
-import P.IntegralShimuraModels.IntegralExpansions.ComapSubmodule
+import P.IntegralShimuraModels.IntegralExpansions.Comap
 
 set_option autoImplicit false
 noncomputable section

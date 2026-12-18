@@ -25,7 +25,7 @@ def LamSubmoduleCondition_7 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {_} _ S
 
 def LamSubmoduleCondition_3 : Prop := PrimeNeZeroCondition_11 → LamSubgroupEquivCondition → PrimeNeZeroCondition_3 fun {p} _ _ {_} _ S U lam m => ∀ R : LamSubfieldGamLamData S U lam m,
   ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) (w : Matrix σ A (WittVectorSubfieldCarrier p)) a
-    (g : subgroupEquiv), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • actSpan R Z w a = actSpan R (fun α => moveVar g (Z α)) w a
+    (g : mixedRenamingGroup), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • actSpan R Z w a = actSpan R (fun α => moveVar g (Z α)) w a
 
 def LamSubmoduleCondition_8 : Prop := PrimeNeZeroCondition_11 → LamSubgroupEquivCondition → PrimeSubmoduleCondition_3 → PrimeNeZeroCondition_3 fun {p} _ _ {_} _ S U lam m =>
   ∀ R : LamSubfieldGamLamData S U lam m, ∀ {A A' σ : Type} [Fintype A] [DecidableEq A] [Fintype A'] [DecidableEq A'] [Fintype σ]

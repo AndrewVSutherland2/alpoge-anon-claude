@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace hahnSeries_3
@@ -119,25 +119,25 @@ lemma coeffEqZero_4 {u ω : ℂ⸨X⸩} (hu : ∀ n < 0, u.coeff n = 0) (hω : �
     (u * ω).coeff (-1) = 0 := by
   by_cases hu0 : u = 0
   · simp [hu0]
-  by_cases hValueNeZero_18 : ω = 0
-  · simp [hValueNeZero_18]
+  by_cases argumentInProof_431 : ω = 0
+  · simp [argumentInProof_431]
   apply HahnSeries.coeff_eq_zero_of_lt_order
-  rw [HahnSeries.order_mul hu0 hValueNeZero_18]
+  rw [HahnSeries.order_mul hu0 argumentInProof_431]
   have := hahnSeriesNonneg hu0 hu
-  have := hahnSeriesNonneg hValueNeZero_18 hω
+  have := hahnSeriesNonneg argumentInProof_431 hω
   omega
 
 lemma coeffIdentity_315 {k : ℕ} (n : ℤ) {φ y ω : ℂ⸨X⸩} (hφ : CoeffCondition_2 k φ) (hω : ∀ m < 0, ω.coeff m = 0)
     (hy : ∀ m < -(k : ℤ), (y - φ * HahnSeries.single (-n) 1).coeff m = 0) :
     (y * ω / φ).coeff (-1) = ω.coeff (n - 1) := by
-  have hConstantCoeffEqZero : φ ≠ 0 := by
+  have argumentInProof_407 : φ ≠ 0 := by
     intro h0; have := hφ.1; rw [h0] at this; simp at this
   set δ := y - φ * HahnSeries.single (-n) 1 with hδ
   have hsplit : y * ω / φ = HahnSeries.single (-n) 1 * ω + (δ / φ) * ω := by
     rw [hδ]; field_simp; ring
   have hq : ∀ m < 0, (δ / φ).coeff m = 0 := by
     apply coeffEqZero_125 hφ
-    rw [div_mul_cancel₀ _ hConstantCoeffEqZero]; exact hy
+    rw [div_mul_cancel₀ _ argumentInProof_407]; exact hy
   rw [hsplit, HahnSeries.coeff_add, coeffEqZero_4 hq hω, add_zero]
   have := HahnSeries.coeff_single_mul_add (r := (1 : ℂ)) (x := ω) (a := n - 1) (b := -n)
   rw [show n - 1 + -n = -1 by ring, one_mul] at this

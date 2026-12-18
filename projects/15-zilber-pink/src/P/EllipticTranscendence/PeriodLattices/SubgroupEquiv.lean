@@ -90,7 +90,7 @@ theorem isRootIdentity_3 (h0 : subgroupEquiv_4) (h1 : colIdentityMemValuationSub
     Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hpos, h00Impl⟩
   obtain ⟨analyticAtInProof, hAnalyticAtRange, hminImpl⟩ := ((Finset.range ν).filter (fun l => G.coeff l ≠ 0)).exists_min_image
     (fun l => (k (G.coeff l) : ℚ) / ((ν - l : ℕ) : ℚ)) ⟨0, h0S⟩
-  have hAlgebraMapNeZero : analyticAtInProof < ν := Finset.mem_range.mp (Finset.mem_filter.mp hAnalyticAtRange).1
+  have argumentInProof_405 : analyticAtInProof < ν := Finset.mem_range.mp (Finset.mem_filter.mp hAnalyticAtRange).1
   have hAddLeArithmetic_2 : G.coeff analyticAtInProof ≠ 0 := (Finset.mem_filter.mp hAnalyticAtRange).2
   obtain ⟨p, u0, hu0, hIsUnitCoeff, hPowIdentity_31⟩ : ∃ (p : ℕ) (u0 : idealMvPowerSeries), IsUnit u0 ∧ G.coeff analyticAtInProof = analyticAtId ^ p * u0 ∧
       ∀ l, l < ν → G.coeff l ≠ 0 → p * (ν - l) ≤ k (G.coeff l) * (ν - analyticAtInProof) := by
@@ -103,7 +103,7 @@ theorem isRootIdentity_3 (h0 : subgroupEquiv_4) (h1 : colIdentityMemValuationSub
   have hp : 0 < p := by
     rcases Nat.eq_zero_or_pos p with h | h
     · exfalso
-      have h3 := hCoeffIdentity_86 analyticAtInProof hAlgebraMapNeZero
+      have h3 := hCoeffIdentity_86 analyticAtInProof argumentInProof_405
       rw [hIsUnitCoeff, h, pow_zero, one_mul] at h3
       exact valueNeZero_642 hu0 h3
     · exact h
@@ -146,7 +146,7 @@ theorem isRootIdentity_3 (h0 : subgroupEquiv_4) (h1 : colIdentityMemValuationSub
     have h2 := hc analyticAtInProof
     rw [hIsUnitCoeff, map_mul, map_pow, powIdentity_313, ← pow_mul] at h2
     have h3 : (e : ℕ) * p + p * analyticAtInProof = p * ν := by
-      rw [he, mul_comm, ← mul_add, Nat.sub_add_cancel hAlgebraMapNeZero.le]
+      rw [he, mul_comm, ← mul_add, Nat.sub_add_cancel argumentInProof_405.le]
     have h4 : analyticAtId ^ (p * ν) * c analyticAtInProof = analyticAtId ^ (p * ν) * hasDerivAtEqEta e u0 := by
       rw [h2, ← h3]; ring
     exact mul_left_cancel₀ (htne _) h4

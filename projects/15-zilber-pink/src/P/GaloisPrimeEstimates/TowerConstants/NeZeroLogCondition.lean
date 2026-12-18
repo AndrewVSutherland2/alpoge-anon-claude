@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def NeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : Prop :=
@@ -22,4 +22,4 @@ def NeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : P
     (Y : ℝ) ^ n * (hi * S) ^ c ≤ q → (q : ℝ) ≤ Real.exp T →
     w.SrcCompatAevalIffTgtData ω S n (fun (_ : Nat.Primes) (_ : Unit) => elimEqMatrix j (Set.Ioc lo hi)) β (fun _ => q) (hi * T ^ c) T⁻¹
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

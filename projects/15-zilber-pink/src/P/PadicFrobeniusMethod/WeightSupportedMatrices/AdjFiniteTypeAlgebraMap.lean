@@ -36,9 +36,9 @@ theorem matrixMvPolynomial_5 {s : submoduleInProof_7} {E : frameInProof s D} {y}
   rw [matrixInProof_9, neg_zero, show ex s.H (0 : MatrixMvPolynomialCondition s.s.N ℂ) = 1 by simp [ex, L.valueEqZero], Matrix.one_mul]
 section
 variable [Fact p.Prime] {e : padicAlgCl D C p} {P : Pt e} {b : FlipCondition e.s.N e.K} {γ : FlipCondition D.n (expAevalIdentity p)}
-theorem relativeInequalityAt_25 {c x k} (u : RelativeInequalityAt P c x k) (g : FlipCondition e.s.N ℂ) : RelativeInequalityAt (⟨P.y, P.a, g * P.E⟩ : Pt e) c x (g * k) :=
+theorem presentedInChart_mul_left {c x k} (u : PresentedInChart P c x k) (g : FlipCondition e.s.N ℂ) : PresentedInChart (⟨P.y, P.a, g * P.E⟩ : Pt e) c x (g * k) :=
   let ⟨_, _, _, ⟨d, c, α, w, a, b, f⟩, k, o⟩ := mulMemExistsSingle_2 u
-  relativeInequalityAt u.1 ⟨d, c, α, w, a, b, by rw [← f]; simp only [Matrix.mul_assoc]⟩ k o
+  presentedInChart_of_eq u.1 ⟨d, c, α, w, a, b, by rw [← f]; simp only [Matrix.mul_assoc]⟩ k o
 theorem emptyMembershipSubtype (E : ackIterateSuccApply e) (h : BsImpl P b γ) : KInProof P 1 ∧ subsemiringMvPolynomial 3 1 P P.y P.E := by
   obtain ⟨a, ⟨h, m, -, f, -, c, x, u, -⟩, -⟩ := h
   obtain ⟨j, j1Impl, rfl⟩ := E.subInProof_6.1 m
@@ -95,7 +95,7 @@ theorem continuousMatrix (yMemMatrix : PrimeSubgroupZModCondition_4) (withLpEqSt
     rw [Matrix.mul_assoc, Matrix.mul_assoc, ← s3Impl, ← Matrix.mul_assoc, ← Matrix.mul_assoc, s1, Matrix.one_mul]⟩
   obtain ⟨j', st⟩ := r2 _ gi (let ⟨_, _, _, w, k, o⟩ := mulMemExistsSingle_2 u
     polynomialIdentityIffValuation (polynomialIdentityEqIdeal (Q := ⟨P.y, P.a, P.E * idealEqFinrank θ * S * P.E⟩) (coprimeMatrix w) (coprimeMatrix w :) k (intermediateFieldFrame.reflImpl (subringMatrix_2 o))) q)
-  have z := E.uniformPoints_7 st.2.2 (relativeInequalityAtIff (relativeInequalityAt_25 u _) q) (submoduleInProof_18.relativeInequalityAtFinrank u j') (.reflImpl E.v (E.K ⊤) (subalgebraSubring u.1) _)
+  have z := E.uniformPoints_7 st.2.2 (presentedInChartIff (presentedInChart_mul_left u _) q) (submoduleInProof_18.presentedInChartFinrank u j') (.reflImpl E.v (E.K ⊤) (subalgebraSubring u.1) _)
   rw [map_one, mul_one] at z
   have cm : matrixInProof_23 e j * matrixInProof_23 e j' = matrixInProof_23 e j' * matrixInProof_23 e j := by
     rw [← map_mul, ← map_mul, ((r1 _ _ ((r1 η j pp.1).1 _ _ st).1).1 _ _ ((r1 _ _ st).1 _ _ pp.1).1).2.1 (commuteGtMul (subringMonomial p) adj (by

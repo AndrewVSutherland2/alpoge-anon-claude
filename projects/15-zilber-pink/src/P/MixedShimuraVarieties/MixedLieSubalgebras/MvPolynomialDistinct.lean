@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.T
 open Matrix PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition SubmoduleFinAttributeCandData MixedShimuraBounds MixedShimuraBounds.MaxSizeSynthInstanceTheory
-open PureShimuraBounds (ContainsSpecialLinearImpl A ElimCardValuationSubringCondition MatrixCardCondition)
+open PureShimuraBounds (IsLarge A ElimCardValuationSubringCondition MatrixCardCondition)
 open SiegelModularVarieties (IdealIndRenameBindData)
 open OptimalSubvarieties (boundedDegreeMembership co optionEquivLeftEqZero)
 open OptimalSubvarieties.C (invNeZeroSmulSmul mulNeZeroSmulSmul)
@@ -29,7 +29,7 @@ theorem oneLtLog (valuationLtOne_3 : SubgroupZModCondition_2 e) {u} (h : u ∈ B
   rwa [elimBoundEqX, elimBoundIdentity, ← elimBoundIff valuationLtOne_3]
 theorem aevalIffArithmeticAction (x : LieCanonicalHeightsAddBoundGraphData) (valuationLtOne_3 : SubgroupZModCondition_2 e) (maxLeMaxRightMap : 3 ∣ M) {𝔲 subInProof_188 : OptimalSubvarieties.Sub r} (𝒟 : OptimalSubvarieties.distLeAdd g r M 𝔲) (onBaseInProof : OptimalSubvarieties.distLeAdd g r M subInProof_188) {𝒮 fderivGtValuationBound}
     (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒮) (andInProof_2 : OptimalSubvarieties.OffMonoBaseVarTData (g + g) (r + r) M fderivGtValuationBound) {π₁ π₂ : OptimalSubvarieties.elimAddCases (g + g) (r + r) M → OptimalSubvarieties.elimAddCases g r M}
-    (hπ : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, ∀ T' ∈ OptimalSubvarieties.detEqUniv g r, ∀ k, co M (boundedDegreeMembership T T') k = co M T (π₁ k) * co M T' (π₂ k))
+    (hπ : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, ∀ T' ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, ∀ k, co M (boundedDegreeMembership T T') k = co M T (π₁ k) * co M T' (π₂ k))
     (injectiveIdentity : ∀ k k' : OptimalSubvarieties.elimAddCases g r M, k.1 = none ∨ k'.1 = none → ∃ i, π₁ i = k ∧ π₂ i = k') {n n' n₂ : ℕ} {θ : _ → Fin n → ℂ} {θ' : _ → Fin n' → ℂ}
     {Θ : _ → Fin n₂ → ℂ} {𝒯 finiteSet hBaseInProof_4} (b : B.D.Base M θ 𝒯) (b' : B'.D.Base M θ' finiteSet) (b₂ : B₂.D.Base M Θ hBaseInProof_4) {𝔥 U} {G : CoeffConstantZeroCondition E₂.n} {W}
     (mapDomainEqDegree : ∀ (z : B.P r) (z' : B'.P r), IntegralIdentityLogCondition (B := B₂) (𝔥, U) (boundedDegreeMembership z.1 z'.1, degreeOfEqMinpoly e z.2 z'.2) ↔ KeepKeepData B B' e₂ 𝔥 G z z')
@@ -39,7 +39,7 @@ theorem aevalIffArithmeticAction (x : LieCanonicalHeightsAddBoundGraphData) (val
       (∃ p ∈ fixedFieldMemIcc M W, IdealIndRenameBindData (intermediateFieldIdentity (co M) Θ p) fun i => c (π₁ i.1) * c' (π₂ i.1) * η i.2) ∧
       MatrixCardCondition B₂.D.X Θ (fun y => θ fun i => y (e (.inl i))) (η, t) ∧ MatrixCardCondition B₂.D.X Θ (fun y => θ' fun i => y (e (.inr i))) (η, t') ∧
       (∀ i, v.1 i = (∏ k, c k ^ 𝒟.α i.1 k) * t i.2) ∧ ∀ i, v.2 i = (∏ k, c' k ^ onBaseInProof.α i.1 k) * t' i.2 := by
-  have mm : ∀ (z : B.P r) (z' : B'.P r), KeepKeepData B B' e₂ 𝔥 G z z' → (z.1 ∈ OptimalSubvarieties.detEqUniv g r ∧ z'.1 ∈ OptimalSubvarieties.detEqUniv g r) ∧ elimBound_2 e z.2 z'.2 ∈ B₂.D.X :=
+  have mm : ∀ (z : B.P r) (z' : B'.P r), KeepKeepData B B' e₂ 𝔥 G z z' → (z.1 ∈ OptimalSubvarieties.upperLeftSiegelDomain g r ∧ z'.1 ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) ∧ elimBound_2 e z.2 z'.2 ∈ B₂.D.X :=
     fun z z' t => ⟨(OptimalSubvarieties.LT.ReindexApplyFromBlocksTheory.addIff_5 _ _).1 t.1.1, ((B₂.prodIdentity_2.2.1 _ _).1 ((mapDomainEqDegree _ _).2 t).2.1).2⟩
   have ratFuncEqTop : ∀ {κ : Type} (c : κ → ℂ), IdealIndRenameBindData c c := fun c => ⟨1, one_ne_zero, (one_smul _ _).symm⟩
   refine ⟨?_, ?_⟩
@@ -89,7 +89,7 @@ theorem mvPolynomialDistinct_10 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
   dsimp only at *
   have grImpl := pxImpl.grImpl.tosubmoduleCompletion
   obtain ⟨factorialBoundIdentity, matrixGeneralLinearGroup_2, rR, CoreConditionGeneralPosition⟩ := MixedSiegelBounds.repEqTop.factorialBound lv finiteTypeEqSpec.1
-  replace factorialBoundIdentity : ContainsSpecialLinearImpl R := factorialBoundIdentity
+  replace factorialBoundIdentity : IsLarge R := factorialBoundIdentity
   have maxLeMaxRightMap : 3 ∣ M := (Nat.dvd_factorial three_pos (le_trans (by omega) (SiegelOptimalBounds.rBound 9 (g + 65536)))).trans lv.2
   obtain ne | ⟨z₀, valuationBound_151, t₀⟩ := (em (∃ z z' : _ × _, KeepKeepData (r := r) B B' e₂ 𝔥 G z z')).symm
   · exact fun _ _ _ _ _ ⟨z, z', t, _⟩ => absurd ⟨z, z', t⟩ ne
@@ -106,7 +106,7 @@ theorem mvPolynomialDistinct_10 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
     ((powBoundInProof_66 grImpl (powBoundInProof_66 grImpl (m := 7) le_rfl)).trans (powBoundInProof_28 grImpl (by omega) R))
   generalize F^[5] _ = Y at a7 logDetGt fin
   have rangeInclusionDep := rStrictBound grImpl Y
-  have y : ContainsSpecialLinearImpl Y := le_trans factorialBoundIdentity (by omega)
+  have y : IsLarge Y := le_trans factorialBoundIdentity (by omega)
   obtain ⟨c, 𝒮, hg⟩ := (go g).up M lv
   obtain ⟨c₂, fderivGtValuationBound, hg₂⟩ := (go (g + g)).adjoinIdentity_2 M lv
   have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒮 hg

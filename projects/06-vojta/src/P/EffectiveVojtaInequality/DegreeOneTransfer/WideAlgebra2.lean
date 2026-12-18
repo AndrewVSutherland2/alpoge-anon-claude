@@ -4,7 +4,7 @@ import P.EffectiveVojtaInequality.DegreeOneTransfer.WideAlgebra
 noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open NumberField Module Arithmetic.V
-open Arithmetic.V.EffectiveForm (ValuationCondition Lift)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction Lift)
 open Arithmetic.V.DegreeOneTransfer (MvPolynomialIsHomogeneousCondition_5)
 open Arithmetic.V.EffectiveForm.ModelProximityRelations.FiniteOfDegreeEqTotalDegreeTheory (DegreeCarrier cardBound_61)
 open Arithmetic.Variants.LogDerivativeLemmas.MatrixDetNumberFieldCondition.RangeConditionArithmeticCondition (addMemLeMaxLeft leMaxLeftLeMaxRight derivIdealSheafIteratePowLeLeMax powBoundInProof_517 factorialInProof_142 cLePow_5)
@@ -16,7 +16,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
   intro bGt cancel G G' hL wide algebra short bound γ α β σ _ _ _ _ den num e u n k a a' κ E g r hn hsize hden hnum
     hgr
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hg : 1 ≤ g := by
     rcases Nat.eq_zero_or_pos g with h | h
     · subst h

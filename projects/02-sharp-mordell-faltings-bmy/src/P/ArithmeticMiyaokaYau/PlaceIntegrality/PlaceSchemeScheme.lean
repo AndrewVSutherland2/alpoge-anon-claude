@@ -101,10 +101,10 @@ theorem evalEqZero (pl : NumberFieldPlaceCondition) (baseInProof_25 : ConeFintyp
   have k1Impl := coeffEqSupport _ _ (le_abs_self A₁) r1 (by linarith)
   have k2Impl := coeffEqSupport _ _ (le_abs_self A₂) r2 (by linarith)
   have k3 := coeffEqSupport _ _ le_rfl valueEqZero_22 (by linarith)
-  have constantZeroImpl : 0 ≤ B := (mul_nonneg hHcoordEachIdentity.le valueEqZero_22).trans k3
+  have argumentInProof_141 : 0 ≤ B := (mul_nonneg hHcoordEachIdentity.le valueEqZero_22).trans k3
   have differentiableOnGtEval : finrank ℚ F * (V₂ - V₁) ≤ transcendentalEqFinrank C 2 - transcendentalEqFinrank C 1 + (W + 2 * B) := by linarith
   have subalgebraEqTop := mul_nonneg (show (0 : ℝ) ≤ g by linarith) submoduleInProof_24
-  have gBImpl := mul_nonneg (show (0 : ℝ) ≤ g by linarith) constantZeroImpl
+  have gBImpl := mul_nonneg (show (0 : ℝ) ≤ g by linarith) argumentInProof_141
   refine ⟨fun E _ _ _ C' p S' m hp hS' => ?_, ?_⟩
   swap
   · have h1 := mul_le_mul_of_nonneg_left hslImpl hHcoordEachIdentity.le

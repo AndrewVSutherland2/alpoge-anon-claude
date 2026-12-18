@@ -224,12 +224,12 @@ def change (M : ModelInProof s ρ w θ u v T n) (c : Fin (n + 2) → ℤ) (hc : 
     have hsq : s * s ≤ s * (2 * s + 1) := Nat.mul_le_mul_left s (by omega)
     have h2 : ∀ j, (c j).natAbs ≤ 2 ^ s := fun j => (hcs j).trans (sLePow s)
     have hB : s + s * (2 * s + 1) ≤ s' := by omega
-    have hValueNeZero_15 := boundedDegreeMvPolynomial_44 hs0 c h2 hΔ
+    have argumentInProof_429 := boundedDegreeMvPolynomial_44 hs0 c h2 hΔ
     have hlinImpl : ∀ j, Bounded (s + 2) (natDegreeNeEval M c j) := fun j => by
       rw [natDegreeNeEval, sub_eq_add_neg]
       exact boundedDegree_6 (boundedDegree (by omega) (boundedDegreeMvPolynomial _))
         (boundedDegree_5 (boundedDegree_3 (boundedDegreeMvPolynomial_4 _ (h2 j)) (boundedDegreeMvPolynomial _)))
-    refine ⟨by omega, boundedDegree_7 (shiftToRingHom hs0 c h2 hF) hB, boundedDegree hB hValueNeZero_15,
+    refine ⟨by omega, boundedDegree_7 (shiftToRingHom hs0 c h2 hF) hB, boundedDegree hB argumentInProof_429,
       fun o => boundedDegree_7 (shiftToRingHom hs0 c h2 (hnum o)) hB, fun j q => ?_,
       boundedDegree (by omega) hoff, by omega, fun k => ?_, fun i => ?_, fun i hi => ?_⟩
     · simp only [arithmeticAbelianHeights_259]
@@ -245,7 +245,7 @@ def change (M : ModelInProof s ρ w θ u v T n) (c : Fin (n + 2) → ℤ) (hc : 
           boundedDegree_7 (shiftToRingHom hs0 c h2 (hgeImpl k).2) hB⟩
       | right j =>
         simp only [polynomialMvPolynomial_76, polynomialMvPolynomial_63, Fin.addCases_right]
-        exact ⟨polynomialInProof_9 (boundedDegree (by omega) (boundedDegree_3 hValueNeZero_15 (boundedDegreeMvPolynomial j))),
+        exact ⟨polynomialInProof_9 (boundedDegree (by omega) (boundedDegree_3 argumentInProof_429 (boundedDegreeMvPolynomial j))),
           polynomialMvPolynomial_37 (by omega) j⟩
     · simp only [mvPolynomialInProof_840]
       split_ifs with h
@@ -360,7 +360,7 @@ public theorem homogeneousNeZero : LiftCondition_3.ValuationConditionCharZeroCon
   have hs' : s + s * (2 * s + 1) + 4 ≤ G^[99 ^ 2] s := by
     have h1 : (s + 2) ^ 3 ≤ (s + 2) ^ (s + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     have h2 : (s + 2) ^ (s + 2) ≤ G s := hG.2 s
-    have h3 : G^[1] s ≤ G^[99 ^ 2] s := hG.powLeSize (by norm_num) le_rfl
+    have h3 : G^[1] s ≤ G^[99 ^ 2] s := hG.iterate_mono (by norm_num) le_rfl
     simp only [Function.iterate_one] at h3
     exact h4.trans (h1.trans (h2.trans h3))
   refine ⟨change M c hc hcs _ hs', ?_⟩

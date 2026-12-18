@@ -33,7 +33,7 @@ theorem addOrderOfBound_2 {B : ℕ → ℕ} (hB : NumberFieldWeierstrassCurveCon
   let W' : WeierstrassCurve F' := W.baseChange F'
   let P : AlgebraMapCarrier W →+ AlgebraMapCarrier W' :=
     toAffinePoint_11 (φ : AlgebraicClosure F →+* AlgebraicClosure F') (baseChangeIdentity_10 F' W φ)
-  have hValueNeZero_15 : W'.Δ ≠ 0 := by
+  have argumentInProof_429 : W'.Δ ≠ 0 := by
     simp only [W', WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ]
     exact (map_ne_zero _).2 hΔ
   have hW' : PeriodPairLatticeCondition_2 W' := by
@@ -67,7 +67,7 @@ theorem addOrderOfBound_2 {B : ℕ → ℕ} (hB : NumberFieldWeierstrassCurveCon
         exact ⟨(φ.apply_symm_apply _).symm, (φ.apply_symm_apply _).symm⟩
     obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp (hT σ hσ)
     exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, by rw [hcomm, ← hk, map_zsmul]⟩
-  have hP := hB F' W' (P T) m hValueNeZero_15 hW' hdegImpl hact
+  have hP := hB F' W' (P T) m argumentInProof_429 hW' hdegImpl hact
   rwa [addOrderOf_injective P (injectiveInProof_15 _ _) T] at hP
 
 end Corollaries.LargeModPImage

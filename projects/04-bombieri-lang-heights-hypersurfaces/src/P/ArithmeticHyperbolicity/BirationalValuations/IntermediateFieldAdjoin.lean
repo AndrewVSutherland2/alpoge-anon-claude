@@ -44,14 +44,14 @@ theorem algebraicIndependentIsAlgebraic (hLF : IsLocalRingValuationSubringCondit
   set W : PluriForm k K p m := PiTensorProduct.tprod K fun _ => wedgeD k p τ with hW
   have hpowImpl : ∀ y, existsSubalgebraAlgebraicIndependent k m τ y = y • W := fun _ => rfl
   have hPolynomialGtAlgebraMap : W ≠ 0 := fun h => h0 (by rw [hpowImpl, h, smul_zero])
-  have rEqZero : f 0 ≠ 0 := fun h => h0 (by rw [hpowImpl, h, zero_smul])
+  have argumentInProof_438 : f 0 ≠ 0 := fun h => h0 (by rw [hpowImpl, h, zero_smul])
   have hfsImpl : ∀ i : Fin p, f i.succ = g i * f 0 := by
     intro i
     have h := hgf i
     rw [hpowImpl, hpowImpl, smul_smul, ← sub_eq_zero, ← sub_smul] at h
     exact sub_eq_zero.mp ((smul_eq_zero.mp h).resolve_right hPolynomialGtAlgebraMap)
   have hSuccIdentity_4 : ∀ i : Fin p, g i = f i.succ / f 0 := fun i => by
-    rw [hfsImpl i, mul_div_cancel_right₀ _ rEqZero]
+    rw [hfsImpl i, mul_div_cancel_right₀ _ argumentInProof_438]
   rcases Nat.eq_zero_or_pos m with hm | hm
   · exfalso
     subst hm

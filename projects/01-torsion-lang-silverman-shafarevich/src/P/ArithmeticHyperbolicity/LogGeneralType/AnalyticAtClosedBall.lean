@@ -19,7 +19,7 @@ private lemma tMemClosedBall {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
     · exact ⟨0, by simp, Ne.symm h⟩
   let f : ℝ → ℂ := fun s => (1 - s) • z + s • w
   have hf : Continuous f := by fun_prop
-  have rEqZero : f 0 = z := by simp [f]
+  have argumentInProof_438 : f 0 = z := by simp [f]
   have hmem : ∀ s ∈ Ioo (0 : ℝ) 1, f s ∈ closedBall (0 : ℂ) 1 ∧ f s ≠ z := by
     intro s hs
     refine ⟨(convex_closedBall (0 : ℂ) 1) hz hw (by linarith [hs.2]) hs.1.le (by ring), fun h => ?_⟩
@@ -32,7 +32,7 @@ private lemma tMemClosedBall {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
   have logHeightLeFinrank : ∀ᶠ s in 𝓝[>] (0 : ℝ), s ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsGT one_pos
   have ht : Tendsto f (𝓝[>] (0 : ℝ)) (𝓝[≠] z) := by
     refine tendsto_nhdsWithin_iff.2 ⟨?_, logHeightLeFinrank.mono fun s hs => (hmem s hs).2⟩
-    rw [← rEqZero]
+    rw [← argumentInProof_438]
     exact hf.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   exact ht.frequently (logHeightLeFinrank.mono fun s hs => (hmem s hs).1).frequently
 

@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.ExplicitConstantsFormCondition
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.EffectiveWitnesses.AckAckSuccSucc
 
 set_option autoImplicit false
@@ -41,10 +41,10 @@ theorem ackBound (n δ e : ℕ) (h : 16 ≤ b) (l : 8 * b ≤ κ) (l' : a < κ) 
     (by nlinarith : y + 1 ≤ y * y))) 8)).trans_eq (by ring)
 variable {n r M : ℕ} {L : LieLattice n} {J : Fin n → ℝ} {θ : Fin r → FrameMatrix L J → ℂ} {ζ : ℂ}
 theorem modelInProof_11 (h : ModelInProof L J θ M a ζ) (l : a ≤ b) : ModelInProof L J θ M b ζ :=
-  have s : ∀ {σ} {P : MvPolynomial σ ℤ}, TotalDegreeCondition a P → TotalDegreeCondition b P := fun u => ⟨u.1.trans l, fun m => (u.2 m).trans (Nat.cast_le.2 l)⟩
+  have s : ∀ {σ} {P : MvPolynomial σ ℤ}, SizeAtMost a P → SizeAtMost b P := fun u => ⟨u.1.trans l, fun m => (u.2 m).trans (Nat.cast_le.2 l)⟩
   ⟨h.card.trans l, h.form.imp fun _ u => ⟨u.1, u.2.1.trans l, u.2.2⟩, h.ne, h.sep, h.alg.imp fun _ u => ⟨u.1, s u.2.1, u.2.2⟩,
     h.eqn.imp fun _ u => u.imp fun _ u => ⟨fun P m => s (u.1 P m), u.2⟩⟩
-theorem impCastMul_2 {C} (h : NumberFieldFinrankCondition_5 L J θ M ζ C a) (p : 0 < a) (l : a ≤ b) : NumberFieldFinrankCondition_5 L J θ M ζ C b := fun Γ u v V w =>
+theorem impCastMul_2 {C} (h : OptimalBoundsOverFGFields L J θ M ζ C a) (p : 0 < a) (l : a ≤ b) : OptimalBoundsOverFGFields L J θ M ζ C b := fun Γ u v V w =>
   ⟨(h Γ u v V w).1, fun δ d e K e0 k z c => let ⟨a1, a2, a3⟩ := (h Γ u v V w).2 δ d e K e0 k z c
     ⟨a1, a2, fun W o => ⟨(a3 W o).1, (a3 W o).2.imp fun _ s => ⟨s.1, s.2.imp fun _ q => ⟨fun x m i => (q.1 x m i).trans (by
       rw [← Nat.cast_mul]
@@ -54,7 +54,7 @@ theorem impCastMul_2 {C} (h : NumberFieldFinrankCondition_5 L J θ M ζ C a) (p 
 theorem fin (sp : IntermediateFieldAdjoinCondition_6) (fr : SequenceOfBlowupsSubmoduleCondition) {S : EvenAevalIdentityValuationData} {D : Dt} {θ : Fin r → FrameMatrix D.L D.y₀ → ℂ} (M0 : 0 < M) (M3Impl : 3 ∣ M)
     (z : (S.C D).ζ M ∈ IntermediateField.adjoin ℚ {ζ}) (finsuppAntidiagIffDegree : ModelInProof D.L D.y₀ θ M t ζ) (w : subgroupInProof D ((S.C D).θ M) θ ζ a)
     (d : CardSubMembershipCondition D M ((S.C D).θ M) b (pderivDivisibility D.n b)) (c : SubMembershipUnivCondition D M ((S.C D).θ M) b) (h : 16 ≤ b) (q : (S.C D).r M ≤ b) (l : 8 * b ≤ κ)
-    (l' : a < κ) : NumberFieldFinrankCondition_5 D.L D.y₀ θ M ζ (towerBound D.n κ) κ := by
+    (l' : a < κ) : OptimalBoundsOverFGFields D.L D.y₀ θ M ζ (towerBound D.n κ) κ := by
   refine impCastMul_2 (singleMembershipCastMul w (fr D M _ _ _ M0 M3Impl ((S.C D).base M M0 M3Impl).1 ζ b _ ?_ (sp S D M M0 M3Impl ζ z) d c h
     ((Fintype.card_fin _).trans_le q)) fun δ e => ackBound _ δ e h l l') (by omega) l
   obtain ⟨P, p0, -, p⟩ := finsuppAntidiagIffDegree.alg
@@ -74,9 +74,9 @@ theorem minpolyIdentityMulIdentity : ExplicitConstantsFormCondition_4 := fun sp 
   exact ⟨8 * b, r, θ, ζ, modelInProof_11 finsuppAntidiagIffDegree (by omega), fin sp fr M0 M3Impl z' finsuppAntidiagIffDegree t (d b (by omega)) (c b (by omega)) (by omega) (by omega)
     le_rfl (by omega)⟩
 
-theorem mvPolynomialIff {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 18 R) (s : ℕ) : 8 * F (F (s + 65536)) ≤ ackermannBound s := by
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
-  have b1Impl : ContainsSpecialLinearImpl (F (s + 65536)) := b.trans (PureShimuraBounds.J.idLeG g _)
+theorem mvPolynomialIff {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, IsLarge R → F R ≤ ack 18 R) (s : ℕ) : 8 * F (F (s + 65536)) ≤ ackermannBound s := by
+  have b : IsLarge (s + 65536) := le_add_self
+  have b1Impl : IsLarge (F (s + 65536)) := b.trans (PureShimuraBounds.J.idLeG g _)
   have u : s + 65536 ≤ ack 20 (s + 5) := by
     have := PureShimuraBounds.J.powLeAck_2 (m := 19) (i := 3) (by decide) (by decide) (s + 4)
     have := lt_ack_right (19 + 1) (s + 4)
@@ -90,13 +90,13 @@ theorem mvPolynomialIff {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R
     ((ack_mono_left _ (show 6 ≤ 18 by decide)).trans ((k ((h _ b1Impl).trans (k ((h _ b).trans (k u))))).trans (PureShimuraBounds.J.polynomialEqMatrix 20 (by omega))))
 theorem adjoinEqTop_6 : ExplicitConstantsFormCondition := fun sp fr mv F ok matrixIdentity_5 => by
   suffices h : ForAllData fun {n} L J M s => ∃ (r : ℕ) (θ : Fin r → FrameMatrix L J → ℂ), ∃ ζ, ModelInProof L J θ M (ackermannBound s) ζ ∧
-      NumberFieldFinrankCondition_5 L J θ M ζ (towerBound n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s)) from
+      OptimalBoundsOverFGFields L J θ M ζ (towerBound n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s)) from
     ⟨h, fun n L J M s a b c d e => let ⟨r, θ, ζ, u, _⟩ := h n L J M s a b c d e; ⟨r, θ, ζ, u⟩⟩
   intro n L J M s m smImpl M0 M3Impl l
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have r := PureShimuraBounds.J.idLeG g
-  have subgroupZMod_6 : ∀ {x}, s ≤ x → MatrixDerivationCondition L x := fun o => ⟨smImpl.1.trans o, fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 o)⟩
+  have subgroupZMod_6 : ∀ {x}, s ≤ x → Small L x := fun o => ⟨smImpl.1.trans o, fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 o)⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 le_self_add) J m
   obtain ⟨D, rfl, e, e'⟩ : ∃ D : Dt, D.n = n ∧ D.L ≍ L ∧ D.y₀ ≍ J' := ⟨⟨n, L, J', connectedComponentIn_subset _ _ j1Impl⟩, rfl, .rfl, .rfl⟩
   subst e e'

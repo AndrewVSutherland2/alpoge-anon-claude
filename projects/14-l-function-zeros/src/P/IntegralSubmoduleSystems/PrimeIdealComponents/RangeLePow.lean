@@ -1,5 +1,5 @@
 module
-public import P.IntegralSubmoduleSystems.PrimeIdealComponents.SumLeMul
+public import P.IntegralSubmoduleSystems.PrimeIdealComponents.ALeComap2
 
 @[expose] public section
 
@@ -30,7 +30,7 @@ theorem selIdentity_12 (n : T.Sub Unit) : n.pow (Fin 1) = n.map (selImpl ℤ (fu
   have hFE : selImpl ℤ (fun _ : Unit => (0 : Fin 1)) * selImpl ℤ (fun _ : Fin 1 => ()) = (1 : Matrix Unit Unit ℤ) := by
     ext i j
     simp [Matrix.mul_apply, selImpl]
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity hEF hFE, SubmoduleSystem.Sub.powEqENNReal]
+  rw [SubmoduleSystem.Sub.comapIdentity hEF hFE, SubmoduleSystem.Sub.powEqENNReal]
   simp
 
 theorem mulBoundInProof_479 {P : ℕ} (hP : 0 < P) (hE : 0 ≤ E) (hn : n ∈ T.L Unit) (hon : T.o ≤ n) (hNLtE : n ≤ T.scale (-E) T.o) (G : IsLocalRingIdealCondition M) {N : ℕ} (hN : 1 ≤ N) (u : ℤ) :

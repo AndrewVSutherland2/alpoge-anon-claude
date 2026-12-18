@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth5
+public import P.EffectiveHeightBounds.FormHeights.RootApproximationSetup
 
 @[expose] public section
 
@@ -9,7 +9,7 @@ open NumberField
 
 theorem hcoefCastRingHom {A : ℕ → ℕ → ℕ → ℕ} (hL : ComputableCondition_24 A) (hP : NumberFieldFormHeightCondition_11) (hS : PolynomialNatDegreeCondition_11)
     (hM : PolynomialNatDegreeCondition_13) (hR : PolynomialNatDegreeCondition_17) (hH : NumberFieldMaxCondition_2) (iSupConstZero : PolynomialNatDegreeCondition_9) (hB : NumberFieldFormHeightCondition) :
-    ComputableCondition_37 (arithmeticRoth_48 A) := by
+    ComputableCondition_37 (algebraicApproxConst A) := by
   intro k d t F _ _ hd σ α P hP0 hdegImpl β hβ hNeInProof
   obtain ⟨hM1, hcoefImpl⟩ := hM k P hP0 hdegImpl
   set M := (P.map (Int.castRingHom ℂ)).mahlerMeasure with hMdefImpl
@@ -23,8 +23,8 @@ theorem hcoefCastRingHom {A : ℕ → ℕ → ℕ → ℕ} (hL : ComputableCondi
   have he1 : 1 / ((t : ℝ) + 1) ≤ 1 := by
     rw [div_le_one (by positivity)]; have : (0 : ℝ) ≤ t := Nat.cast_nonneg t; linarith
   have hA0Impl : (0 : ℝ) ≤ A (k + 1) d t := Nat.cast_nonneg _
-  have hcast : (arithmeticRoth_48 A k d t : ℝ) = (A (k + 1) d t : ℝ) * (k + 1) + k * d + 2 * k * (k + 2) + 1 := by
-    simp only [arithmeticRoth_48]; push_cast; ring
+  have hcast : (algebraicApproxConst A k d t : ℝ) = (A (k + 1) d t : ℝ) * (k + 1) + k * d + 2 * k * (k + 2) + 1 := by
+    simp only [algebraicApproxConst]; push_cast; ring
   rw [hcast]
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num); linarith
@@ -44,17 +44,17 @@ theorem hcoefCastRingHom {A : ℕ → ℕ → ℕ → ℕ} (hL : ComputableCondi
       nlinarith
     linarith
   have hsum := hS F σ k α P hdegImpl
-  have hne0 : ∑ j, σ (arithmeticRoth_66 k α j) * (supportInProof k P j : ℂ) ≠ 0 := hsum ▸ hPa
-  have hlinImpl := hL (k + 1) d t F hd σ (arithmeticRoth_66 k α) (supportInProof k P) hne0
+  have hne0 : ∑ j, σ (powerVec k α j) * (supportInProof k P j : ℂ) ≠ 0 := hsum ▸ hPa
+  have hlinImpl := hL (k + 1) d t F hd σ (powerVec k α) (supportInProof k P) hne0
   rw [← hsum] at hlinImpl
   have oneLeExpExp := hR k P hdegImpl (σ α) β hβ
   have hcvImpl : supportInProof k P ≠ 0 := by
     intro h; apply hne0; simp [h]
-  have hs1 : 1 ≤ arithmeticRoth_4 (supportInProof k P) := hB.2 _ _ hcvImpl
-  obtain ⟨hp0, hph⟩ := hB.1 F (k + 1) (arithmeticRoth_66 k α)
+  have hs1 : 1 ≤ intSupNorm (supportInProof k P) := hB.2 _ _ hcvImpl
+  obtain ⟨hp0, hph⟩ := hB.1 F (k + 1) (powerVec k α)
   have hpowImpl := hP F k α
-  have hEvalDistinct : formHeightLog (arithmeticRoth_66 k α) ≤ ((k : ℝ) + 1) * hh := by
-    have e1 : formHeightLog (arithmeticRoth_66 k α) = hh + (formHeight (arithmeticRoth_66 k α) - formHeight ![α]) := by
+  have hEvalDistinct : formHeightLog (powerVec k α) ≤ ((k : ℝ) + 1) * hh := by
+    have e1 : formHeightLog (powerVec k α) = hh + (formHeight (powerVec k α) - formHeight ![α]) := by
       simp only [isLocalInProof, formHeightLog]; ring
     rw [e1]
     have : (k : ℝ) * formHeight ![α] ≤ k * hh := mul_le_mul_of_nonneg_left (by linarith) hk0Impl
@@ -66,16 +66,16 @@ theorem hcoefCastRingHom {A : ℕ → ℕ → ℕ → ℕ} (hL : ComputableCondi
   set E : ℝ := ((k + 1 : ℕ) : ℝ) - 1 + 1 / ((t : ℝ) + 1) with hE
   have naturalInProof_42 : E = (k : ℝ) + 1 / ((t : ℝ) + 1) := by rw [hE]; push_cast; ring
   have hE0 : 0 ≤ E := by rw [naturalInProof_42]; positivity
-  have hsup : (2 ^ k * M) ^ (-E) ≤ arithmeticRoth_4 (supportInProof k P) ^ (-E) :=
+  have hsup : (2 ^ k * M) ^ (-E) ≤ intSupNorm (supportInProof k P) ^ (-E) :=
     Real.rpow_le_rpow_of_nonpos (by linarith) hcoefImpl (by linarith)
   have hAddLePmin : (0 : ℝ) < 2 ^ k := by positivity
   have hsplit : (2 ^ k * M) ^ (-E) = Real.exp (-(k * Real.log 2 * E)) * M ^ (-E) := by
     rw [Real.mul_rpow hAddLePmin.le hMPos.le, Real.rpow_def_of_pos hAddLePmin, Real.log_pow]; ring_nf
   have hY : 0 < 2 ^ k * HsImpl ^ k * M := by positivity
-  have key : Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α))) * (Real.exp (-(k * Real.log 2 * E)) * M ^ (-E))
+  have key : Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α))) * (Real.exp (-(k * Real.log 2 * E)) * M ^ (-E))
       ≤ ‖σ α - β‖ * (2 ^ k * HsImpl ^ k * M) := by
-    calc _ = Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α))) * (2 ^ k * M) ^ (-E) := by rw [hsplit]
-      _ ≤ Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α))) * arithmeticRoth_4 (supportInProof k P) ^ (-E) :=
+    calc _ = Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α))) * (2 ^ k * M) ^ (-E) := by rw [hsplit]
+      _ ≤ Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α))) * intSupNorm (supportInProof k P) ^ (-E) :=
           mul_le_mul_of_nonneg_left hsup (by positivity)
       _ ≤ ‖Polynomial.aeval (σ α) P‖ := hlinImpl
       _ ≤ ‖σ α - β‖ * 2 ^ k * HsImpl ^ k * M := oneLeExpExp
@@ -91,15 +91,15 @@ theorem hcoefCastRingHom {A : ℕ → ℕ → ℕ → ℕ} (hL : ComputableCondi
     rw [← Real.exp_log hAddLePmin, Real.log_pow]
   have hexpImpl : Real.exp (-(((A (k + 1) d t : ℝ) * (k + 1) + k * d + 2 * k * (k + 2) + 1) * hh)) *
       (2 ^ k * HsImpl ^ k) ≤
-      Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α))) * Real.exp (-(k * Real.log 2 * E)) := by
+      Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α))) * Real.exp (-(k * Real.log 2 * E)) := by
     calc _ ≤ Real.exp (-(((A (k + 1) d t : ℝ) * (k + 1) + k * d + 2 * k * (k + 2) + 1) * hh)) *
           (Real.exp (k * Real.log 2) * Real.exp ((k : ℝ) * (d * formHeight ![α]))) := by
           rw [hPowEqExp_2]; gcongr
       _ = Real.exp (-(((A (k + 1) d t : ℝ) * (k + 1) + k * d + 2 * k * (k + 2) + 1) * hh) +
             (k * Real.log 2 + (k : ℝ) * (d * formHeight ![α]))) := by rw [← Real.exp_add, ← Real.exp_add]
-      _ ≤ Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α)) + -(k * Real.log 2 * E)) := by
+      _ ≤ Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α)) + -(k * Real.log 2 * E)) := by
           apply Real.exp_le_exp.mpr
-          have h1 : (A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α) ≤ (A (k + 1) d t : ℝ) * ((k + 1) * hh) :=
+          have h1 : (A (k + 1) d t : ℝ) * formHeightLog (powerVec k α) ≤ (A (k + 1) d t : ℝ) * ((k + 1) * hh) :=
             mul_le_mul_of_nonneg_left hEvalDistinct hA0Impl
           have h2 : (k : ℝ) * Real.log 2 * E ≤ k * 1 * (k + 1) := by
             rw [naturalInProof_42]
@@ -117,15 +117,15 @@ theorem hcoefCastRingHom {A : ℕ → ℕ → ℕ → ℕ} (hL : ComputableCondi
             have := sq_nonneg ((k : ℝ) + 1)
             linarith only [this]
           linarith only [h1, h2, h3, h4, h5, h6Impl]
-      _ = Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α))) * Real.exp (-(k * Real.log 2 * E)) := by
+      _ = Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α))) * Real.exp (-(k * Real.log 2 * E)) := by
           rw [← Real.exp_add]
   have hfin : Real.exp (-(((A (k + 1) d t : ℝ) * (k + 1) + k * d + 2 * k * (k + 2) + 1) * hh)) *
       M ^ (-((k : ℝ) + 1 + 1 / ((t : ℝ) + 1))) * (2 ^ k * HsImpl ^ k * M) ≤ ‖σ α - β‖ * (2 ^ k * HsImpl ^ k * M) := by
     calc _ = (Real.exp (-(((A (k + 1) d t : ℝ) * (k + 1) + k * d + 2 * k * (k + 2) + 1) * hh)) *
           (2 ^ k * HsImpl ^ k)) * (M ^ (-((k : ℝ) + 1 + 1 / ((t : ℝ) + 1))) * M) := by ring
-      _ ≤ (Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α))) * Real.exp (-(k * Real.log 2 * E))) *
+      _ ≤ (Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α))) * Real.exp (-(k * Real.log 2 * E))) *
           M ^ (-E) := by rw [hMulEqOne_2]; exact mul_le_mul_of_nonneg_right hexpImpl (by positivity)
-      _ = Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (arithmeticRoth_66 k α))) * (Real.exp (-(k * Real.log 2 * E)) * M ^ (-E)) := by
+      _ = Real.exp (-((A (k + 1) d t : ℝ) * formHeightLog (powerVec k α))) * (Real.exp (-(k * Real.log 2 * E)) * M ^ (-E)) := by
           ring
       _ ≤ ‖σ α - β‖ * (2 ^ k * HsImpl ^ k * M) := key
   exact le_of_mul_le_mul_right hfin hY

@@ -150,7 +150,7 @@ theorem unfoldPoints : ArithmeticCondition_519 := by
     have := W.inlEqValueNonpos_2 0
     rw [P.x_zero, W.aevalIffSumAlgEquiv, W.z_zero, mul_one] at this
     exact W.ι.injective (by rw [← this, map_one])
-  have differentiableOnEqExp : ∀ i : Fin (P.n + 1), P.AevalConditionMatrixDetCondition 1 0
+  have argumentInProof_397 : ∀ i : Fin (P.n + 1), P.AevalConditionMatrixDetCondition 1 0
       (W.z (Fin.castSucc i) / eval₂ W.ι W.z (pderiv (Fin.last _) F)) :=
     fun i => residue K P N F W (by omega) hF hsmImpl (Fin.castSucc i)
   have hind : AlgebraicIndependent ℚ (fun i : Fin P.n =>
@@ -163,7 +163,7 @@ theorem unfoldPoints : ArithmeticCondition_519 := by
       rw [Fin.castSucc_zero, W.z_zero, div_div_div_cancel_right₀ hD0, div_one]
     rw [this]
     exact algebraicIndependent_5 _ (fun j => P.aevalEqPolynomial j) fun i j => W.dual i j
-  obtain ⟨U, hU⟩ := taylorExpansion P 1 _ (by omega) differentiableOnEqExp hind K 0
+  obtain ⟨U, hU⟩ := taylorExpansion P 1 _ (by omega) argumentInProof_397 hind K 0
   have htc : ∀ y : Fin (P.M + 1) → K, P.heightOneSpectrumValuation y = 0 := by
     intro y
     obtain ⟨j, -⟩ := P.proper
@@ -183,10 +183,10 @@ theorem unfoldPoints : ArithmeticCondition_519 := by
     have := hU φ
     rw [htc] at this
     exact lt_irrefl _ this
-  obtain ⟨e, G₀, hG₀, hEvalNeZero, hpts⟩ := points P U.A U.singleMemAntidiagonalTupleMem U.fg
+  obtain ⟨e, G₀, hG₀, argumentInProof_412, hpts⟩ := points P U.A U.singleMemAntidiagonalTupleMem U.fg
   refine ⟨X 0 * eval₂ (C.comp (Int.castRingHom K)) (fun b => C (W.γ b) * X (W.e b)) G₀, ?_, ?_⟩
   · intro hdvd
-    apply hEvalNeZero
+    apply argumentInProof_412
     have hCoeffEqBy := (isHomogeneous_X K (0 : Fin (P.n + 2))).mul (evalGtIsHomogeneous (Int.castRingHom K) W.γ W.e hG₀)
     have := (W.specIdentity _ _ hCoeffEqBy).2 hdvd
     rw [eval₂_mul, eval₂_X, W.z_zero, one_mul, evalIdentity_341] at this

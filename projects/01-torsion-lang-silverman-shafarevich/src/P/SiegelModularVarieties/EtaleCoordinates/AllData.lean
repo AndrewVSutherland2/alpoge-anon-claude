@@ -170,21 +170,21 @@ namespace SiegelZilberPink
 structure AllData : Prop where
 
 theorem schemeSettingHcHbase (_o : AllData) : SiegelModularVarieties.SubmoduleIsHomogeneousCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.minLeLeft
+  SiegelModularVarieties.ThetaCharacteristicMaps.minLeLeft
 theorem hcHbaseSchemeSetting (_o : AllData) : SiegelModularVarieties.SubmoduleMatrixSpanBoundCondition_3 :=
   SiegelModularVarieties.hcHbase
 theorem schemeSettingSubmoduleMatrix_2 (_o : AllData) : SiegelModularVarieties.SubringBaseCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.baseInProof_3
+  SiegelModularVarieties.ThetaCharacteristicMaps.baseInProof_3
 theorem submoduleMatrix_99 (_o : AllData) : SiegelModularVarieties.submoduleMatrix_10 :=
   SiegelModularVarieties.submoduleMatrix_30
 theorem submoduleMatrixCoefficientNorm_4 (o : AllData) : SiegelModularVarieties.EtaleCoordinatesIsOpenCondition :=
   hcHbaseSchemeSetting o (schemeSettingSubmoduleMatrix_2 o) (schemeSettingHcHbase o) (submoduleMatrix_99 o)
-theorem coefficientNormInProof_6 (_o : AllData) : SiegelModularVarieties.coefficientNormImpl :=
+theorem coefficientNormInProof_6 (_o : AllData) : SiegelModularVarieties.ComplexStructureFacts :=
   SiegelModularVarieties.coefficientNormInProof_2
 theorem schemeSettingCoefficientNorm (_o : AllData) : SiegelModularVarieties.TendstoFilterCondition :=
   SiegelModularVarieties.zmultiplesInProof
 theorem schemeSettingCoefficientNorm_2 (_o : AllData) : SiegelModularVarieties.FromBlocksCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.dvdTransHL
+  SiegelModularVarieties.ThetaCharacteristicMaps.dvdTransHL
 theorem coefficientNormInProof_7 (o : AllData) : SiegelModularVarieties.FromBlocksUCondition :=
   SiegelModularVarieties.ThetaGaloisAction.coefficientNormInProof_22 (coefficientNormInProof_6 o) (schemeSettingCoefficientNorm o) (schemeSettingSubmoduleMatrix_2 o) (schemeSettingCoefficientNorm_2 o)
 theorem allDataSubmoduleMatrix_6 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleConditionUniformBounds_2 :=
@@ -363,7 +363,7 @@ theorem powBoundConstantZero_2 (_o : AllData) : SiegelModularVarieties.SequenceO
   SiegelModularVarieties.SequenceOfBlowupsCondition.powBoundInProof_151
 theorem constantZeroInProof_7 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.InlInrIdealIdentityCondition :=
   SiegelModularVarieties.SequenceOfBlowupsCondition.idealIdentityDet
-theorem constantZeroInProof_5 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.constantZeroImpl :=
+theorem constantZeroInProof_5 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.LinearODEUniqueness :=
   SiegelModularVarieties.SequenceOfBlowupsCondition.constantZeroInProof_2
 theorem hchainDeriv_4 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.MatrixCondition_31 :=
   SiegelModularVarieties.SequenceOfBlowupsCondition.subringIdentitySingle
@@ -434,7 +434,7 @@ theorem coefficientNormHselfUnfold_4 (o : AllData) : SiegelModularVarieties.LieD
 theorem coefficientNormSchemeSetting (o : AllData) : SiegelModularVarieties.CoreConditionToRCondition :=
   SiegelModularVarieties.ThetaGaloisAction.fderivIdentityTgt (coefficientNormInProof_6 o)
 theorem schemeSettingSubmoduleMatrix (_o : AllData) : SiegelModularVarieties.SubmoduleMatrixSpanBoundCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.subgroupSubDep
+  SiegelModularVarieties.ThetaCharacteristicMaps.subgroupSubDep
 theorem submoduleMatrixIdealCondition_4 (_o : AllData) : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 :=
   SiegelModularVarieties.withTopZeroAdd
 theorem submoduleMatrixIdealCondition (o : AllData) : SiegelModularVarieties.IdealMvPolynomialCondition_4 :=
@@ -552,11 +552,11 @@ theorem subIffFrame_2 (o : AllData) : SiegelModularVarieties.MumfordTateBounds.F
 theorem schemeSettingSubmoduleMatrix_4 (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.SubIffHscalarCondition :=
   SiegelModularVarieties.GaloisOrbitLemmas.heightLeFinrank_5
 theorem schemeSettingSubmoduleMatrix_3 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldSubalgebraCondition_3 :=
-  SiegelModularVarieties.SchemeSettingImpl.bijOnInProof (submoduleMatrix_99 o)
+  SiegelModularVarieties.ThetaCharacteristicMaps.bijOnInProof (submoduleMatrix_99 o)
 theorem subIff_43 (o : AllData) : SiegelModularVarieties.MumfordTateBounds.ContainsSpecialLinearCondition :=
   (SiegelModularVarieties.MumfordTateBounds.boundBound_2 (subIffFrame_2 o)).1
 theorem schemeSettingValuationBound (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldSubalgebraCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.sizeGtPosOfNeZero
+  SiegelModularVarieties.ThetaCharacteristicMaps.sizeGtPosOfNeZero
 theorem valuationBound_50 (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed :=
   SiegelModularVarieties.hPowIdentity_8.valuationBound_5
 theorem allDataHcomapRange (_o : AllData) : SiegelModularVarieties.F.SubfieldCountableCondition :=
@@ -699,7 +699,7 @@ theorem coefficientNormIdealCondition_7 (o : AllData) : SiegelModularVarieties.G
   SiegelModularVarieties.GaloisOrbitLemmas.R.inlInrAbel (coefficientNormInProof_6 o) (schemeSettingCoefficientNorm o)
 theorem idealConditionCanonicalHeights (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.SubringCharZeroCondition_7 :=
   SiegelModularVarieties.GaloisOrbitLemmas.R.colIdentityReplace (schemeSettingCoefficientNorm o) (idealCondition_20 o) (coefficientNormAllData o) (idealConditionMvPolynomial_2 o) (submoduleMatrixCoefficientNorm_9 o) (idealConditionCoefficientNorm_9 o) (coefficientNormIdealCondition_7 o)
-theorem canonicalHeights_47 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.CanonicalHeightsImpl :=
+theorem canonicalHeights_47 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.SpecialOrFewDegenerateConjugates :=
   coefficientNormHselfUnfold_17 o (coefficientNormHselfUnfold_19 o) (submoduleMatrixSubgroupRel o) (subgroupRelSubIff o) (idealCondition_14 o) (idealConditionSubmoduleMatrix_3 o) (idealConditionHcoordEach_3 o) (hcoordEach_5 o) (coefficientNormAllData o) (coefficientNormInProof_8 o) (coefficientNormIdealCondition_3 o) (idealConditionMvPolynomial o) (idealConditionMvPolynomial_2 o) (idealConditionNcardCard o) (ncardCardIdealCondition o) (idealConditionCoefficientNorm o) (submoduleMatrixCoefficientNorm_9 o) (idealConditionCoefficientNorm_7 o) (idealConditionCanonicalHeights o) (allDataSubmoduleMatrix o) (idealConditionAllData o) (submoduleMatrixAllData o)
 theorem idealCondition_6 (_o : AllData) : SiegelModularVarieties.IntegralClosureBounds.CharZeroIsAlgClosedCondition_15 :=
   SiegelModularVarieties.IntegralClosureBounds.haveIIsAlgebraicField
@@ -777,7 +777,7 @@ theorem hselfUnfoldMvPolynomial_5 (o : AllData) : SiegelModularVarieties.Arithme
   SiegelModularVarieties.QuotientGroupMkOutEqMulTheory.submoduleMatrix_73 (schemeSettingCoefficientNorm o) (hselfUnfold_3 o) (mvPolynomialInProof_62 o) (mvPolynomialHcMin_3 o) (submoduleMatrix_80 o) (coefficientNormHselfUnfold_4 o) (submoduleMatrix_39 o) (hselfUnfoldMvPolynomial o) (hselfUnfoldMvPolynomial_3 o) (submoduleMatrixHselfUnfold_4 o)
 theorem binaryPolynomialSubmoduleMatrix (o : AllData) : SiegelModularVarieties.F.IdealMvPolynomialCondition_11 :=
   SiegelModularVarieties.F.isNoetherianNoetherianMap (allDataHcomapRange o)
-theorem binaryPolynomial_2 (o : AllData) : SiegelModularVarieties.F.BinaryPolynomialImpl :=
+theorem binaryPolynomial_2 (o : AllData) : SiegelModularVarieties.F.GenericPointDimEqTrdeg :=
   SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial_3 (submoduleMatrix_34 o) (submoduleMatrixHselfUnfold_2 o) (submoduleMatrixHselfUnfold o) (submoduleMatrixCoefficientNorm o) (binaryPolynomialSubmoduleMatrix o)
 theorem subIff_13 (o : AllData) : SiegelModularVarieties.F.subIff :=
   SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial (submoduleMatrix_29 o) (submoduleMatrixCoefficientNorm_3 o) (submoduleMatrixHselfUnfold o) (subgroupInProof_33 o) (binaryPolynomial_2 o)

@@ -49,10 +49,10 @@ theorem ptsLeEval (O : ValuationSubring X.K) {t m : ℕ} (c : Fin t → X.K) (hc
       simp
 
 theorem mapZero_2 : ArithmeticCondition_381 := by
-  intro hF M r N s d X B k _ _ _ g x _ differentiableOnEqExp hoff
-  obtain ⟨-, m, ω, ⟨hValueNeZero_18, h, hh, hLogHeightEqBy_3⟩, hω⟩ := differentiableOnEqExp
+  intro hF M r N s d X B k _ _ _ g x _ argumentInProof_397 hoff
+  obtain ⟨-, m, ω, ⟨argumentInProof_431, h, hh, hLogHeightEqBy_3⟩, hω⟩ := argumentInProof_397
   obtain ⟨ev, hinj, logHeightLeFinrank⟩ := hF k X.K X.n m X.D
-  have h0 : ev (ω 0) ≠ 0 := fun h0 => hValueNeZero_18 (hinj (h0.trans (map_zero ev).symm))
+  have h0 : ev (ω 0) ≠ 0 := fun h0 => argumentInProof_431 (hinj (h0.trans (map_zero ev).symm))
   refine ⟨m, fun i => ev (ω i), ?_, fun i O b hb => ?_⟩
   · have infinitePlaceInProof_41 : (fun i : Fin X.n => ev (ω i.succ) / ev (ω 0)) = h := by
       funext i

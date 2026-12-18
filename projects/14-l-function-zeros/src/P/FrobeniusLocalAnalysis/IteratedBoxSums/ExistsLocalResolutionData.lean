@@ -19,16 +19,16 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-private theorem submoduleMatrix_147 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {Γ : Type} (Z : MixedSampleSpace → Γ) : IsFixedByStabilizer Z (0 : w.W.M.F) :=
+private theorem submoduleMatrix_147 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {Γ : Type} (Z : MixedSampleSpace → Γ) : IsFixedByStabilizer Z (0 : w.W.M.F) :=
   fun g _ => valueEqZero_4 g
 
-private theorem matrixCondition_86 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) : IsPolarToInvariants (0 : w.W.M.F) :=
-  ZeroFreeHalfPlane.Field.QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixCondition_3 w
+private theorem matrixCondition_86 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) : IsPolarToInvariants (0 : w.W.M.F) :=
+  ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixCondition_3 w
 
-private theorem matrixEqZero_133 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} (x : w.W.M.F) : conePairing (0 : w.W.M.F) x = 0 := by
+private theorem matrixEqZero_133 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} (x : w.W.M.F) : conePairing (0 : w.W.M.F) x = 0 := by
   simp [conePairing, radius, dist_comm]
 
-theorem existsLocalResolutionData_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem existsLocalResolutionData_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     |conePairing F.B (normLeBoundedContinuousFunction F 0) - rangeIoi_5 F.m' (E.coneAckMembershipNe F.v) (F.e 0)| ≤ E.sc.e * E.sc.T ^ 2 := by
   classical
   refine ⟨2, fun E epInProof_3 F => ?_⟩

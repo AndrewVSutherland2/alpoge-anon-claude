@@ -18,7 +18,7 @@ theorem cenIff_3 {t z : MatrixMvPolynomialCondition D.n ℚ} : z ∈ D.cenImpl (
   rw [matrixMapSmulEq, smul_mulVec, h, smul_zero]
 
 theorem mulVecDotProductEq_11 (a b : MatrixMvPolynomialCondition D.n ℤ) : lamNeZero_2 D (zeroLocusGt a) (zeroLocusGt b) = (lamNeZero_2 D a b : ℤ) := by
-  simp [lamNeZero_2, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]
+  simp [lamNeZero_2, zeroLocusGt, killingMatrix, mulVec, dotProduct]
 
 theorem spanIff (c2 : F.C2Impl) (m0 : modelInProof_2) (k : K) (prodEqZero : SubgroupZModCondition) (c1 : MvPolynomialAlgebraicNumbers) (addBound_2 : TorsionValuationSubringCondition) (pc : submoduleInProof_14) (subgroupZMod_3 : SubringSubmoduleConditionCondition) (mapMulMulNeZeroEq : ValuationPrimesExpSymCondition) : T2Impl := by
   intro D C σ y u U t y₁ m tiImpl hw p

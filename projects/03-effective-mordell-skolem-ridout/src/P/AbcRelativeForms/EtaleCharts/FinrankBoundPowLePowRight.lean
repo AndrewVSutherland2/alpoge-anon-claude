@@ -1,5 +1,5 @@
 module
-public import P.AbcRelativeForms.EtaleCharts.AbcStatementTowerCondition
+public import P.AbcRelativeForms.EtaleCharts.SharpInequalityOfSteps
 public import P.AbcRelativeForms.EtaleCharts.RangeIdentity
 
 @[expose] public section
@@ -31,7 +31,7 @@ theorem powBoundInProof_588 {b : ℕ} (hb : 16 ≤ b) : PrimeCharPCondition.arit
   have := p (by norm_num : 1 ≤ 8)
   omega
 
-theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition := by
+theorem dualContractionCoordinateCompare : SharpInequalityOfSteps := by
   intro hD hZImpl hM hS d n F _ _ hd x₀ h0 h1
   by_contra hlt
   rw [not_le] at hlt
@@ -44,8 +44,8 @@ theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition := by
   have ContainsSpecialLinearPtsCondition : 0 ≤ AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d :=
     add_nonneg (abcStatementNonneg x₀) (div_nonneg (Real.log_nonneg (by exact_mod_cast Int.one_le_abs (discr_ne_zero F)))
       (Nat.cast_nonneg d))
-  have C0 : (0 : ℝ) ≤ abcStatementSharpInequalityAll d n := Nat.cast_nonneg _
-  have hC : (abcStatementSharpInequalityAll d n : ℝ) ≤ AbcStatement.ht x₀ := by
+  have C0 : (0 : ℝ) ≤ iteratedSizeConstant d n := Nat.cast_nonneg _
+  have hC : (iteratedSizeConstant d n : ℝ) ≤ AbcStatement.ht x₀ := by
     have : 0 ≤ (1 + 1 / ((n : ℝ) + 1)) * (AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d) := by positivity
     linarith
   have hY : AbcStatement.ht x₀ / (n + 2) ≤ AbcStatement.ht x₀ - AbcStatement.logarithmicRadical x₀ - Real.log |(discr F : ℝ)| / d := by
@@ -149,7 +149,7 @@ theorem finrankBound_8 (d n s : ℕ) : ∀ L, d + 2 ≤ L →
         exact Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (by omega))
       _ ≤ _ := Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (by omega)))
 
-theorem finrankBoundPowLePowRight : AbcStatementTowerCondition_4 := fun d n => by
+theorem finrankBoundPowLePowRight : IteratedSizeConstantLeTower := fun d n => by
   refine (finrankBound_8 d n d _ (by omega)).trans
     (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos ?_)))
   have f : d + 3 ≤ (d + 3).factorial := Nat.self_le_factorial _

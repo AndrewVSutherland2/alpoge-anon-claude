@@ -63,13 +63,13 @@ def rangeIoi_6 (m : ℕ) (a : MeasurableBddAboveCarrier L) : ℝ := ∑ τ, rang
 
 def rangeIoi_12 (m : ℕ) (a a' : MeasurableBddAboveCarrier L) : ℝ := rangeIoi_5 m a a + rangeIoi_5 m a' a' - 2 * rangeIoi_5 m a a'
 
-def lamInProof (w : QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (c : ℕ) (B : ℝ) (m : ℕ) (a : MeasurableBddAboveCarrier L) : Prop :=
+def lamInProof (w : GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (c : ℕ) (B : ℝ) (m : ℕ) (a : MeasurableBddAboveCarrier L) : Prop :=
   1 ≤ m ∧ m ≤ sc.n ∧ ∃ g : TendstoFinsetSumCondition, w.RpowNonnegCondition c sc g ∧ g.β * sc.T ≤ B ∧ MeasurableBddAboveCarrier.subringInProof_3 g m a
 
-def IntegralIdentityLogCondition (w : QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (m q : ℕ) : Prop :=
+def IntegralIdentityLogCondition (w : GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (m q : ℕ) : Prop :=
   sc.Y ^ m * sc.lo ≤ q ∧ (Fintype.card w.D : ℝ) * Real.log q ≤ sc.T
 
-structure QuantitativeNeZeroSubmoduleDepthData (w : QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (c : ℕ) (B : ℝ) where
+structure QuantitativeNeZeroSubmoduleDepthData (w : GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (c : ℕ) (B : ℝ) where
   fractionRingAlgebraMap : MeasurableBddAboveCarrier L → (q : ℕ) → [NeZero q] → (MixedSampleSpace → expIdentity w.D q) → w.W.M.F
   eqv : ∀ {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L}, lamInProof w sc c B m a → IntegralIdentityLogCondition w sc m q → Eqv (fractionRingAlgebraMap a q)
   topInProof_2 : ∀ {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (X : MixedSampleSpace → expIdentity w.D q), lamInProof w sc c B m a → IntegralIdentityLogCondition w sc m q →

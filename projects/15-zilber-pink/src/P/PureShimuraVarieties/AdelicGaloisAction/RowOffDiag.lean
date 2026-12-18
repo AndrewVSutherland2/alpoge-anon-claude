@@ -18,7 +18,7 @@ theorem rowEqCoeff {n : ℕ} (p : Fin n) (y : MatrixMvPolynomialCondition n ℂ)
   rw [dotProduct, Fintype.sum_prod_type, Finset.sum_eq_single p (fun u _ d => by simp [row, d]) (by simp)]
   simp [row, algebraMapLeMul, mulVec, dotProduct, mul_comm]
 
-theorem subringIdentity (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (n : D.n ≤ R) (ρ : IntegralExpansions.SubmoduleMatrixCondition D 𝔱) (s : ∀ i, submoduleInProof_32 R (ρ.e i)) : ∃ (ω : FlipCondition D.n ℤ) (a : Fin ρ.r → ℂ),
+theorem subringIdentity (g : submoduleCompletion F) (b : IsLarge R) (n : D.n ≤ R) (ρ : IntegralExpansions.SubmoduleMatrixCondition D 𝔱) (s : ∀ i, submoduleInProof_32 R (ρ.e i)) : ∃ (ω : FlipCondition D.n ℤ) (a : Fin ρ.r → ℂ),
     subringInProof_5 (F^[3] R) ω ∧ Function.Injective a ∧ (∀ x, ω * ad D.L ℤ x = ad D.L ℤ x * ω) ∧ ∀ i, ω.map Int.cast *ᵥ ρ.e i = a i.1 • ρ.e i := by
   classical
   choose q hq using fun σ => Function.ne_iff.1 (ρ.e.ne_zero (σ, 1))
@@ -28,7 +28,7 @@ theorem subringIdentity (g : submoduleCompletion F) (b : ContainsSpecialLinearIm
     rw [Module.finrank_fin_fun, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin] at this
     omega
   have sq : ∀ {m}, m ≤ R → m * m ≤ F (F R) := fun h => (sq _).symm.trans_le
-    ((AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (h.trans (Nat.le_add_right _ _)) (Nat.le_add_left _ _)).trans ((submoduleCompletionMonotoneIterate (k := 1) g b).trans (le1Impl g _)))
+    ((AckLeAckLtAckRightTheory.pow_le_of_le_add_two (h.trans (Nat.le_add_right _ _)) (Nat.le_add_left _ _)).trans ((submoduleCompletionMonotoneIterate (k := 1) g b).trans (le1Impl g _)))
   let l : (Fin ρ.r × Fin 3) × Fin D.n → Fin D.n × Fin D.n → ℂ := fun i =>
     row i.2 (ρ.e (i.1.1, 1) (q i.1.1) • ρ.e i.1) - row (q i.1.1) (ρ.e i.1 i.2 • ρ.e (i.1.1, 1))
   let a : (Fin D.n × Fin D.n → ℂ) → Fin ρ.r → ℂ := fun x σ => (algebraMapLeMul x *ᵥ ρ.e (σ, 1)) (q σ) / ρ.e (σ, 1) (q σ)

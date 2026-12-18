@@ -16,10 +16,10 @@ def mvPolynomialInProof_2 (a b : ℕ) : Prop := 9 ≤ a ∧ 4 * a + 4 ≤ b ∧ 
 theorem submoduleMembership_49 (h : 9 ≤ a) : mvPolynomialInProof_2 a (AckLeAckLtAckRightTheory.finrankEqSubmodule^[2] a) := by
   have l1 : AckLeAckLtAckRightTheory.finrankEqSubmodule a ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[2] a := AckLeAckLtAckRightTheory.bLePow_2 _
   have l2Impl := AckLeAckLtAckRightTheory.idealLeValuationBound a
-  refine ⟨h, le_trans (le_trans (by nlinarith only) l2Impl) l1, le_trans ((pow_three a).ge.trans (AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (Nat.le_add_right _ _)
-    (Nat.add_le_add_right (le_trans (by decide) h) 2))) l1, AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (x := AckLeAckLtAckRightTheory.finrankEqSubmodule a) (le_trans (le_trans (by nlinarith only) l2Impl)
+  refine ⟨h, le_trans (le_trans (by nlinarith only) l2Impl) l1, le_trans ((pow_three a).ge.trans (AckLeAckLtAckRightTheory.pow_le_of_le_add_two (Nat.le_add_right _ _)
+    (Nat.add_le_add_right (le_trans (by decide) h) 2))) l1, AckLeAckLtAckRightTheory.pow_le_of_le_add_two (x := AckLeAckLtAckRightTheory.finrankEqSubmodule a) (le_trans (le_trans (by nlinarith only) l2Impl)
       (Nat.le_add_right _ _)) ((AckLeAckLtAckRightTheory.bLePow_2 a).trans (Nat.le_add_right _ _)), le_trans ((pow_succ' a a).ge.trans
-        (AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (Nat.le_add_right _ _) (Nat.le_succ _))) l1⟩
+        (AckLeAckLtAckRightTheory.pow_le_of_le_add_two (Nat.le_add_right _ _) (Nat.le_succ _))) l1⟩
 theorem mvPolynomialInProof_2.up (h : mvPolynomialInProof_2 a b) (l : b ≤ c) : mvPolynomialInProof_2 a c := ⟨h.1, h.2.1.trans l, h.2.2.1.trans l, h.2.2.2.1.trans l, h.2.2.2.2.trans l⟩
 theorem mulEqDiagonal (g : submoduleCompletion F) (s : mvPowerSeries_3 D R) (j : ℕ) : mvPolynomialInProof_2 (F^[j] R) (F^[j + 1] R) :=
   have B := (ackBoundZeroLe g s j).1

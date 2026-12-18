@@ -9,7 +9,7 @@ noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Real
 open Arithmetic.V.EffectiveForm.MvPolynomialBoundedDegreeCondition
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize quotOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16 addBound_4
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize quotOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16 addBound_4
   powBoundInProof_6 addLeMax_3)
 
 namespace LiftCondition_38
@@ -27,13 +27,13 @@ theorem addBound_6 {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (hP : Al
   have hinj : Function.Injective T := hP.2.1.injective.of_comp
   simpa using Fintype.card_le_of_injective T hinj
 
-theorem cardLePow {G : ℕ → ℕ} (hG : ValuationCondition G) {g m n : ℕ} (hm : m ≤ g) (hn : n ≤ g + 1) : g + m * (n * 1) ≤ G g := by
+theorem cardLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g m n : ℕ} (hm : m ≤ g) (hn : n ≤ g + 1) : g + m * (n * 1) ≤ G g := by
   have h1 : (g + 2) ^ 2 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 := hG.2 g
   have h3 : m * (n * 1) ≤ g * (g + 1) := by rw [mul_one]; exact Nat.mul_le_mul hm hn
   nlinarith
 
-theorem quotOfSize_15 {G : ℕ → ℕ} (hG : ValuationCondition G) {g m k N : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
+theorem quotOfSize_15 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g m k N : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
     {f : Fin N → P.K} (hf : QuotOfSizeMatrixDetCondition g P T m k f) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) (i : Fin N) :
     QuotOfSize (G g) P.x (f i) := by
   obtain ⟨a, b, ha, hb, hb0Impl, hab⟩ := hf.2.2 i

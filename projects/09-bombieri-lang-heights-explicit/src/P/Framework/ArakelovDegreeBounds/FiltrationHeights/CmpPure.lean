@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.OfApply
 
 @[expose] public section

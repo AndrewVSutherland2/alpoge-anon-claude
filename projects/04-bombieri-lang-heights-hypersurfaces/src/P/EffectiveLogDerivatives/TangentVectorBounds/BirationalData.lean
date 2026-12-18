@@ -20,11 +20,11 @@ open Arithmetic.V.EffectiveLogDerivatives.mvPolynomialMatrix
 
 structure BirationalData : Prop where
   minpoly : NumberFieldMinpolyCondition
-  towerImpl : DualConditionLiftCondition
+  lift_simple_roots : DualConditionLiftCondition
   expansionInProof_2 : DualConditionLiftCondition_2
   pole : LiftCondition_43
   sum : LiftCondition_116
-  towerConstantsLamIdentity : AbcStatementTowerCondition
+  towerConstantsLamIdentity : LogJacobianBoundOfLift
   liftCondition_34 : LiftCondition_66
   frames : LiftCondition_115
   quot : LiftCondition_105
@@ -35,7 +35,7 @@ structure BirationalData : Prop where
 
 theorem filterInProof_2 : BirationalData where
   minpoly := isIntegralIsIntegral
-  towerImpl := dualLiftInProof
+  lift_simple_roots := dualLiftInProof
   expansionInProof_2 := dualConstants
   pole := liftCondition_65
   sum := liftCondition_66

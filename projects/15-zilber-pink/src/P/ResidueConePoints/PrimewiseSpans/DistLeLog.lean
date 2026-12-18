@@ -22,7 +22,7 @@ theorem binEntropyLePow {τ : ℝ} (h₀ : 0 ≤ τ) (h₁ : τ ≤ 1) : Real.bi
     rw [show (3 : ℝ) / 4 = 1 + (-(1 : ℝ) / 4) by norm_num, Real.rpow_add hτ, Real.rpow_one]
   have hneg : 0 < τ ^ (-(1 : ℝ) / 4) := Real.rpow_pos_of_pos hτ _
   have he : (2 : ℝ) ≤ Real.exp 1 := by have := Real.add_one_le_exp (1 : ℝ); linarith
-  have differentiableOnEqExp : -Real.log τ ≤ 2 * τ ^ (-(1 : ℝ) / 4) := by
+  have argumentInProof_397 : -Real.log τ ≤ 2 * τ ^ (-(1 : ℝ) / 4) := by
     have h := Real.log_le_sub_one_of_pos (x := τ ^ (-(1 : ℝ) / 4) / Real.exp 1) (by positivity)
     rw [Real.log_div hneg.ne' (Real.exp_pos 1).ne', Real.log_exp, Real.log_rpow hτ] at h
     have hd : τ ^ (-(1 : ℝ) / 4) / Real.exp 1 ≤ τ ^ (-(1 : ℝ) / 4) / 2 :=
@@ -96,12 +96,12 @@ theorem PairMemDomUpperData.distLeCard (w : PairMemDomUpperData) (P : Nat.Primes
     dist (w.lNeCard P n a E) (w.lNeCard P n a E') ≤ 4 * ϱ * Fintype.card σ * toFunToLex τ' (n * Real.log P) := by
   have hu := (iffCardSubmoduleIndep.1 hE).1
   have hu' := (iffCardSubmoduleIndep.1 hEImpl).1
-  have htermImpl : ∀ α, dist (w.coneImpl P n (a α) (E α)) (w.coneImpl P n (a α) (E' α)) ≤
+  have htermImpl : ∀ α, dist (w.localDigitFiltration P n (a α) (E α)) (w.localDigitFiltration P n (a α) (E' α)) ≤
       4 * ϱ * toFunToLex τ' (n * Real.log P) := by
     intro α
     have hValueNonneg_43 : 0 ≤ ϱ := le_trans (a α 0 0).2 (hLamBound_3 α 0 0)
     have hk0Impl : 0 ≤ toFunToLex τ' (n * Real.log P) := Real.sqrt_nonneg _
-    unfold PairMemDomUpperData.coneImpl
+    unfold PairMemDomUpperData.localDigitFiltration
     split_ifs with h7
     · rw [(Core.isometryInProof _).dist_eq]
       have hm := ZeroFreeHalfPlane.Cone.distLeMul_5 (S := w.sys P h7) (ha α) (ϱ := ϱ.toNNReal)
@@ -126,7 +126,7 @@ theorem PairMemDomUpperData.distLeCard (w : PairMemDomUpperData) (P : Nat.Primes
       nlinarith [mul_le_mul_of_nonneg_right (hτ α) hl]
     · rw [dist_self]; positivity
   calc dist (w.lNeCard P n a E) (w.lNeCard P n a E')
-      ≤ ∑ α ∈ Finset.univ, dist (w.coneImpl P n (a α) (E α)) (w.coneImpl P n (a α) (E' α)) := distBound_7 _ _ _
+      ≤ ∑ α ∈ Finset.univ, dist (w.localDigitFiltration P n (a α) (E α)) (w.localDigitFiltration P n (a α) (E' α)) := distBound_7 _ _ _
     _ ≤ ∑ _α ∈ (Finset.univ : Finset σ), 4 * ϱ * toFunToLex τ' (n * Real.log P) := Finset.sum_le_sum fun α _ => htermImpl α
     _ = 4 * ϱ * Fintype.card σ * toFunToLex τ' (n * Real.log P) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring

@@ -32,11 +32,11 @@ attribute [local irreducible] intermediateFieldInProof_13
 
 theorem existsBallSubmoduleSubmodule (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (cn : SubringMvPolynomialCondition_5) {M R₀ δ m e : ℕ} (addLePow_2 : subringInProof 6 g M) (finiteTypeEqSpec : repEqTop g r M R₀) {𝔲 : Sub r}
     {D : distLeAdd g r M 𝔲} (ha : D.AlgImpl) {W : Set (Pt (g + r))} {β : Type} {f : β → MvPolynomial (elimAddCases g r M) ℂ}
-    (f1 : ∀ k, ∃ n ≤ δ, (f k).IsHomogeneous n) (f2 : ∀ T ∈ detEqUniv g r, (∀ k, eval (co M T) (f k) = 0) ↔ T ∈ W) {g₁ r₁ : ℕ}
+    (f1 : ∀ k, ∃ n ≤ δ, (f k).IsHomogeneous n) (f2 : ∀ T ∈ upperLeftSiegelDomain g r, (∀ k, eval (co M T) (f k) = 0) ↔ T ∈ W) {g₁ r₁ : ℕ}
     {c : ℝ} (ms : LieIntegralBoundCondition_4 (g₁ + g) (r₁ + r) c m) (e0 : 0 < e) {μ μ' : ℕ} (hδ : (μ + μ' + 1) * 3 ≤ δ) {s : Pt (g₁ + r₁)}
     (hs : MorGtSubmoduleCondition c s) {k N : ℕ} {Y : ℝ} (y1Impl : ((N + 2) ^ m : ℕ) ≤ Y) {S : Finset (Pt (g + r))}
-    (hS : ∀ p ∈ S, (MorGtSubringCondition p ∧ MorGtSubmoduleCondition c p) ∧ p ∈ W ∧ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) = k ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s p) ∧ TotalDegreeCondition 𝔥 N ∧
-      bMemV (integralBound 𝔥) (boundedDegreeMembership s p) = μ ∧ rNeDistBound (integralBound 𝔥) (boundedDegreeMembership s p) = μ' ∧ ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T) → T ∈ D.aevalIdentity_2 p)
+    (hS : ∀ p ∈ S, (MorGtSubringCondition p ∧ MorGtSubmoduleCondition c p) ∧ p ∈ W ∧ D.algDim (D.aevalIdentity_2 p) = k ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s p) ∧ TotalDegreeCondition 𝔥 N ∧
+      bMemV (integralBound 𝔥) (boundedDegreeMembership s p) = μ ∧ rNeDistBound (integralBound 𝔥) (boundedDegreeMembership s p) = μ' ∧ ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T) → T ∈ D.aevalIdentity_2 p)
     (hC : intermediateFieldInProof_13 (Fintype.card (rangeNatDegree_2 (g₁ + g + (r₁ + r)))) (δ + e) R₀ * Y ^ (1 / (e : ℝ)) < S.card) :
     ∃ T : ℂ → Pt (g + r), T 0 ∈ S ∧ MetricBallCondition_3 T ∧ (∀ t ∈ ball (0 : ℂ) 1, T t ∈ W) ∧ (∃ t ∈ ball (0 : ℂ) 1, T t ≠ T 0) ∧
       ∀ 𝔩, SubSubmoduleCondition 𝔩 (T 0) → (∀ t ∈ ball (0 : ℂ) 1, T t ∈ submoduleSubmodule 𝔩 (T 0)) → MvPolynomialMetricCondition (1 + minpolyIdentity (𝔩 ⊓ lieInProof_2 𝔲 (T 0)) (T 0)) (existsNeZeroInjective T) := by

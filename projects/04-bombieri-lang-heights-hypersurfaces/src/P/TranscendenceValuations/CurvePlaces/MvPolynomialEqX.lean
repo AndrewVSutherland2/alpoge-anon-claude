@@ -89,8 +89,8 @@ theorem mvPolynomialEqX (uniformPoints_5 : UniformPoints.Y.SubmoduleUniformBound
     ⟨fun l => aeval z (rename e.symm (b (some l))) / aeval z (rename e.symm (b none)), fun l => mul_div_cancel₀ _ b0Impl,
       hW.trans (congrArg (fun v => adjoin K (range v)) (funext fun l => by rw [singleIdentity, singleIdentity, Function.comp_apply, map_div₀]))⟩
   rw [hW'] at subalgebraEqTop
-  obtain ⟨subInProof_6, finsuppStrictBound⟩ := pNeNatDegree_2 down j algebraicIndependentElim w subalgebraEqTop u0 (hW'.le (subset_adjoin _ _ ⟨u, rfl⟩))
-  obtain ⟨Q, q0, hQ, subIffIdeal⟩ := h₃ (U 35 g₂) K₀ _ w ((idsInProof K₀ _ _ g₂ (by omega)).1 z w ⟨by omega, ids.mono (by omega)⟩ fun l => ⟨_, _, hb' _, hb' _, b0Impl, hw l⟩) subInProof_6 finsuppStrictBound
+  obtain ⟨subInProof_6, argumentInProof_399⟩ := pNeNatDegree_2 down j algebraicIndependentElim w subalgebraEqTop u0 (hW'.le (subset_adjoin _ _ ⟨u, rfl⟩))
+  obtain ⟨Q, q0, hQ, subIffIdeal⟩ := h₃ (U 35 g₂) K₀ _ w ((idsInProof K₀ _ _ g₂ (by omega)).1 z w ⟨by omega, ids.mono (by omega)⟩ fun l => ⟨_, _, hb' _, hb' _, b0Impl, hw l⟩) subInProof_6 argumentInProof_399
   obtain ⟨P, p0, hP, submoduleZMod_9⟩ := fin coeffEqSign idsInProof (g := g₄) (by omega) (by omega) (hI.mono (by omega)) mp (fun o => (hb' o).mono (by omega)) b0Impl hw q0 (hQ.mono (by omega))
     (GrpLeadingCoeffNeZeroTheory.intermediateFieldAlgebraicNumbers_2 (U 35 g₂)) (fun o α => (((hb' o).2 α).mono expLeNorm).zModIff) subIffIdeal
   refine ⟨n, by omega, P, hP, ⟨ξ, m, fun h => p0 (isIntegralInProof.ge h)⟩, fun κ x c v => submoduleZMod_9 _ (fun o => SubfieldClass.ratCast_mem _ _) ?_⟩

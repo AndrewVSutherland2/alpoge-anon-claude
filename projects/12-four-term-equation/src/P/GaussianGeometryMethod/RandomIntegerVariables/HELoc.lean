@@ -30,9 +30,9 @@ theorem hELoc : NeZeroSubmoduleCondition_9 := by
   have submoduleDep_17 : Real.binEntropy r ≤ Real.binEntropy (p + p') :=
     Real.binEntropy_strictMonoOn.monotoneOn ⟨hr0, by linarith [show (2:ℝ)⁻¹ = 1 / 2 by norm_num]⟩
       ⟨hr0.trans hr, by linarith [show (2:ℝ)⁻¹ = 1 / 2 by norm_num]⟩ hr
-  have differentiableOnEqExp : 0 ≤ Real.log q :=
+  have argumentInProof_397 : 0 ≤ Real.log q :=
     Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q))
-  have hmul : r * Real.log q ≤ (p + p') * Real.log q := mul_le_mul_of_nonneg_right hr differentiableOnEqExp
+  have hmul : r * Real.log q ≤ (p + p') * Real.log q := mul_le_mul_of_nonneg_right hr argumentInProof_397
   linarith
 
 end Arithmetic.E.elimInr

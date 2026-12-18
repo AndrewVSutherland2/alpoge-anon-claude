@@ -6,7 +6,7 @@ open NumberField MvPolynomial Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.NatCastSumXMulPderivTheory
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem valueIdentity_26 {δ : ℕ} {Δ : MvPolynomial (Fin 3 →₀ ℕ) ℤ} (hΔ : IsHomogeneousSupportCondition δ Δ) {K : Type} [Field K]
     (a : K) (G : SubfieldWittVectorCondition K) : valueImpl Δ (C a * G) = a ^ (3 * (δ - 1) ^ 2) * valueImpl Δ G := by

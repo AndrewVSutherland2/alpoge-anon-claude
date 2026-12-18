@@ -64,10 +64,10 @@ private theorem algOfSizeGtAlgebraMap_2 {σ L : Type} [CommRing L] {y : σ → L
     funext o
     cases o <;> simp [f]
 
-private theorem addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) _).trans (hG.2 b)
 
-private theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   induction j, hij using Nat.le_induction with
   | base => exact hG.1.iterate i hb
@@ -275,7 +275,7 @@ theorem hsizeAddBound : ArithmeticCondition_22 := by
     let w : Fin Q.N ⊕ Fin n → X.K := Sum.elim x' X.τ
     let A : MvPolynomial (Fin Q.N ⊕ Fin n) ℤ :=
       if 0 < Q.wt (T l) then MvPolynomial.X (Sum.inl (T l)) ^ (Q.W / (Q.wt (T l)).toNat) else 0
-    have hMvPolynomialEqZero_2 : ∀ (K : Type) [Field K] (v : Fin Q.N ⊕ Fin n → K),
+    have argumentInProof_415 : ∀ (K : Type) [Field K] (v : Fin Q.N ⊕ Fin n → K),
         aeval v (A - MvPolynomial.X (Sum.inr l)) = Q.pow (v ∘ Sum.inl) (T l) - v (Sum.inr l) := by
       intro K _ v
       simp only [A, System.pow]
@@ -294,9 +294,9 @@ theorem hsizeAddBound : ArithmeticCondition_22 := by
       exact (boundedDegree_2 _ (Fin Q.N ⊕ Fin n) s s (MvPolynomial.X (Sum.inr l)) 0).2.2.2.2.1
         (boundedDegree (by omega) (boundedDegreeMvPolynomial _))
     have h := X.aevalEqZero_144 hV z (by omega) hFilterConditionEqSubmodule w hArithmeticActionIdentity_2 _ hPb ?_
-    · rw [hMvPolynomialEqZero_2] at h
+    · rw [argumentInProof_415] at h
       simpa [w, sub_eq_zero] using h
-    · rw [hMvPolynomialEqZero_2]
+    · rw [argumentInProof_415]
       apply (algebraMap E E₁).injective
       rw [map_sub, map_zero, ← Q.unfoldSystemEq, sub_eq_zero]
       have h1 : algebraMap E E₁ ∘ (z.val ∘ w) ∘ Sum.inl = x₁ := by rw [← hAlgebraMapIdentity_160]; rfl

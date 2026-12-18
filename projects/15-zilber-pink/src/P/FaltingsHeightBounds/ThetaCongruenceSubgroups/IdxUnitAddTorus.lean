@@ -452,7 +452,7 @@ private lemma expIdentity_220 {a : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ} {f : (
   field_simp
   ring
 
-theorem haNe : MatrixSiegelCondition_43 := by
+theorem haNe : ThetaFunctionsSpannedByBasis := by
   intro g a τ ha hτ f hf
   have hp : ∀ z (m : Fin g → ℤ), f (z + eqnInProof m) = f z := fun z m => (hf.2 m z).1
   have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha.ne'

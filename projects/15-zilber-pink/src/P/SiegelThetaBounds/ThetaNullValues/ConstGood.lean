@@ -44,7 +44,7 @@ theorem existsHcExistsMax (M0 : 0 < M) (k : snocLast) [NumberField k] (c₀ : to
   push Not at good
   obtain ⟨b, hb⟩ := good
   have wp := (comapIffValuation_6 (algebraMap k ℂ) O (p : k)).2 (by simpa using vp)
-  obtain ⟨π, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, ord⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
+  obtain ⟨π, argumentInProof_406, isUnitInProof_122, valuationBound, ord⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
   choose! a ha using fun c => ord (u c) (mem c)
   by_cases factorialBound : ∃ c, u c ≠ 0 ∧ A ≤ a c
   · obtain ⟨c, c0, hc⟩ := factorialBound
@@ -60,7 +60,7 @@ theorem existsHcExistsMax (M0 : 0 < M) (k : snocLast) [NumberField k] (c₀ : to
   have singleIdentity : ∀ c, u c ≠ 0 → ((if h : u c = 0 then ⟨0, A0Impl⟩ else ⟨a c, factorialBound c h⟩ : Fin A) : ℕ) = a c := fun c h => by
     rw [dif_neg h]
   refine ⟨fun c => if h : u c = 0 then ⟨0, A0Impl⟩ else ⟨a c, factorialBound c h⟩, c₁, u0 c₁ h1, ?_, ⟨b, fun c hc => ?_⟩, pp, pM, _, π,
-    wp, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, fun c c0 => ?_⟩
+    wp, argumentInProof_406, isUnitInProof_122, valuationBound, fun c c0 => ?_⟩
   · exact (pos c₁ h2 (u0 c₁ h1)).trans_eq (singleIdentity c₁ (u0 c₁ h1)).symm
   · exact or_iff_not_imp_left.2 fun c0 => (pos c hc c0).trans_eq (singleIdentity c c0).symm
   · exact (ha c c0).trans (congrArg _ (singleIdentity c c0).symm)
@@ -84,9 +84,9 @@ theorem addPosCard : PowerSeriesSubIffCondition := by
     ((PbImpl.const q).mul ((pAImpl.pow q).mul (PbImpl.const q)))
   have pPImpl : PbImpl (constInProof_2 q) := ((((PbImpl.const 3).mul PbImpl.idImpl).mul filterIdentity).add pAImpl).add PbImpl.idImpl
   obtain ⟨c, hc⟩ := (filterIdentity.add (PbImpl.const 1)).mul (pPImpl.pow (c1 + c2))
-  refine ⟨c, fun τ k _ c₀ y 𝔥 N A P 𝒬 hinImpl n0 hy sumBound hden BinaryPolynomialImpl A0Impl AP hk hN hQ => or_iff_not_imp_left.2 fun evalEqOne => ?_⟩
+  refine ⟨c, fun τ k _ c₀ y 𝔥 N A P 𝒬 hinImpl n0 hy sumBound hden argumentInProof_136 A0Impl AP hk hN hQ => or_iff_not_imp_left.2 fun evalEqOne => ?_⟩
   obtain ⟨v, hpr⟩ := ((h5 g 𝔥 τ (submoduleSpanInduction sumBound.1)).2.2.2.1 N).1 hden
-  have hc' : ((constInProof q P : ℝ) + 1) * (constInProof_2 q P : ℝ) ^ (c1 + c2) ≤ P ^ c := by exact_mod_cast hc P BinaryPolynomialImpl
+  have hc' : ((constInProof q P : ℝ) + 1) * (constInProof_2 q P : ℝ) ^ (c1 + c2) ≤ P ^ c := by exact_mod_cast hc P argumentInProof_136
   have PQ : P ≤ constInProof_2 q P := Nat.le_add_left _ _
   have subringInProof_12 : gAImpl q P ≤ constInProof_2 q P := (Nat.le_add_left _ _).trans (Nat.le_add_right _ _)
   have IsNoetherianRingIsAlgebraicCondition : (1 : ℝ) ≤ constInProof_2 q P := Nat.one_le_cast.2 (by omega)
@@ -127,11 +127,11 @@ theorem addPosCard : PowerSeriesSubIffCondition := by
       rcases s.eq_empty_or_nonempty with rfl | ⟨p, hp⟩
       · rcases i with i | i | i <;> simp only [Finset.sum_empty, Sum.elim_inl, Sum.elim_inr] <;> positivity
       rcases i with ⟨c', T, φ, c₁⟩ | ⟨c', a, c₁⟩ | ⟨c', c₁⟩
-      · exact ((existsNumberFieldSubalgebra τ k c' _ 𝔥 N (constInProof_2 q P) v T φ c₁ s _ hinImpl ((dimForAllData c').1 (hs p hp).1) (yr c') sumBound hpr (BinaryPolynomialImpl.trans PQ)
+      · exact ((existsNumberFieldSubalgebra τ k c' _ 𝔥 N (constInProof_2 q P) v T φ c₁ s _ hinImpl ((dimForAllData c').1 (hs p hp).1) (yr c') sumBound hpr (argumentInProof_136.trans PQ)
           (hk.trans PQ) (hN.trans (Nat.pow_le_pow_right two_pos PQ)) h0 (fun c => hh c c') ⟨p, hp⟩
           fun p hp => (hs p hp).2).resolve_left fun h => evalEqOne (sizeInProof_2 h (t1.trans top))).trans (add_le_add_right t1 _)
       · exact ((addPos τ k c' _ 𝔥 N (constInProof_2 q P) v (fun c => a c) c₁ s _ hinImpl ((dimForAllData c').1 (hs p hp).1) (yr c') sumBound hpr
-          (BinaryPolynomialImpl.trans PQ) (hk.trans PQ) (hN.trans (Nat.pow_le_pow_right two_pos PQ)) h0 (fun c => hh c c')
+          (argumentInProof_136.trans PQ) (hk.trans PQ) (hN.trans (Nat.pow_le_pow_right two_pos PQ)) h0 (fun c => hh c c')
           ⟨T₀, hT₀, fun c hc => div_ne_zero (powerSeries c hc) (hs p hp).1⟩ (fun c => (a c).2.le.trans subringInProof_12) ⟨p, hp⟩
           fun p hp => (hs p hp).2).resolve_left fun h => evalEqOne (sizeInProof_2 h (t2.trans top))).trans (add_le_add_right t2 _)
       · have := (hB k _ (gAImpl q P) s (hs p hp).1 fun p hp => (hs p hp).2).trans (hh c₁ c')

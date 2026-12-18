@@ -17,7 +17,7 @@ theorem subringMvPolynomial_19 {r : ℕ} {A : ElimZeroCondition r} {ϖ v : submo
 omit [Fintype ι] in
 theorem intermediateFieldBound : subringInProof_5 (S.mvPolynomialInProof_3 j) (1 : PrimrecConstCondition ι) := fun p q => by rw [one_apply]; split_ifs; exacts [oneMemPow, starIdentitySubEqAddNeg]
 theorem mvPolynomialGt_32 {σ : Type} [Fintype σ] (a : Fintype.card σ ≤ S.mvPolynomialInProof_3 1) (b : Fintype.card ι ≤ S.mvPolynomialInProof_3 1) (f : ι → ι → σ) {R : ℕ} (l : S.mvPolynomialInProof_3 4 ≤ R) :
-    TotalDegreeCondition R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
+    SizeAtMost R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
   have : PureShimuraBounds.matrixInProof_9 R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
     rw [det_apply']
     refine matrixInProof_46 (matrixMonomial (R := S.mvPolynomialInProof_3 3) ?_ fun e _ => matrixInProof_46 (matrixInProof_99 (R := S.mvPolynomialInProof_3 2) (a.trans S.up) ?_ (matrixInProof_46 (submoduleMemCard a b
@@ -32,7 +32,7 @@ include c
 omit [DecidableEq ι] in
 theorem subringMvPolynomial_10 (a : subringInProof_5 (S.mvPolynomialInProof_3 j) M) (b : subringInProof_5 (S.mvPolynomialInProof_3 j) N) : subringInProof_5 (S.mvPolynomialInProof_3 (j + 2)) (M * N) := fun p q => smImpl (c _) fun k _ => evalGtIdentity (a p k) (b k q)
 theorem subringMvPolynomial_18 {d : ℝ} {u : ℚ} (a : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 6) (d : ℂ)) (b : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 6) (u : ℂ)) (y : subringInProof_5 (S.mvPolynomialInProof_3 6) M) : subringInProof_5 (S.mvPolynomialInProof_3 12) (kkImpl d u M) := fun p q =>
-  natDegreeNeEval_2 (j := 11) (intermediateFieldBound p q) (evalGtIdentity (j := 10) (evalGtIdentity (j := 9) (up (evalGtIdentity (nonnegativeInProof (c := 2) (starIdentity (S.factorialBoundIdentity _))) b)) (subringFderivIdentity (natDegreeNeEval_2 (j := 8) oneMemPow (evalGtIdentity (j := 7) (up a)
+  natDegreeNeEval_2 (j := 11) (intermediateFieldBound p q) (evalGtIdentity (j := 10) (evalGtIdentity (j := 9) (up (evalGtIdentity (natCast_of_le (c := 2) (starIdentity (S.factorialBoundIdentity _))) b)) (subringFderivIdentity (natDegreeNeEval_2 (j := 8) oneMemPow (evalGtIdentity (j := 7) (up a)
     (mvPolynomialEqX b (starIdentity (S.factorialBoundIdentity _))))))) (natDegreeNeEval_2 (j := 9) (up (y p q)) (evalGtIdentity (j := 8) (up b) (subringMvPolynomial_10 c y y p q))))
 end
 variable {F G : Sc}
@@ -43,7 +43,7 @@ theorem colOfRealNeZero (hG : WithTopCondition F G) : SubringContainsSpecialLine
     Fintype.mem_piFinset.2 fun i => mem_Icc.2 (abs_le.1 (w.valuationLePow m a i))) fun m _ m' _ e => sub_eq_zero.1 (by_contra fun d => by
       have := w.pos _ d
       rw [mulVec_sub, ← w.zModMatrix, ← w.zModMatrix, sub_right_injective e, sub_self, dotProduct_zero] at this
-      exact this.false)).trans (le_trans (by simp) ((derivIdealSheafIterate_pow_le (a := 3) ((starIdentity b).trans (Nat.le_add_right _ _))
+      exact this.false)).trans (le_trans (by simp) ((pow_le_of_le_add_two (a := 3) ((starIdentity b).trans (Nat.le_add_right _ _))
         (l.trans (Nat.le_add_right _ _))).trans (((monoMvPolynomial hG.1 b).mulEqDiagonal 0 1).trans (fin hG b 1))))
   refine ⟨c, fun p a i => ?_, fun I I' β t i => ?_⟩
   · obtain ⟨u, v⟩ := w.adjoinEqTop (P := fun m => (∀ i, 0 ≤ m i) ∧ ∑ i, m i ≤ #{m' ∈ s | ∑ i, m' i < ∑ i, m i}) (by simp) (fun m a i _ k =>
@@ -151,7 +151,7 @@ theorem aevalIdentity_12 (hG : WithTopCondition F G) : ContainsSpecialLinearSubm
         mul_inv_cancel_left₀ (prod_ne_zero_iff.2 fun i _ => zpow_ne_zero ((pp b).1 i) (hValuePos_3 i))]
       push_cast; rfl
     have c1 : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 1) (c b : ℂ) := by rw [e]; exact evalGtIdentity (j := 0) (hR (pp b)) (subringFderivIdentity (hR (qq b)))
-    have u1 : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 1) (u : ℂ) := k2Impl ▸ nonnegativeInProof (k1Impl.trans ((mulLeMax ((starIdentity hAckBound).trans (bLePow_2 R)) (mulLeMax (cs 0) (cs 0))).trans (S.mulEqDiagonal 0 2)))
+    have u1 : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 1) (u : ℂ) := k2Impl ▸ natCast_of_le (k1Impl.trans ((mulLeMax ((starIdentity hAckBound).trans (bLePow_2 R)) (mulLeMax (cs 0) (cs 0))).trans (S.mulEqDiagonal 0 2)))
     have y1Impl : subringInProof_5 (S.mvPolynomialInProof_3 4) (Y b) := fun p q => constantCoeffEqAdd (subringMvPolynomial_19 p q) (evalGtIdentity c1 (subringMvPolynomial_19 q p))
     exact ⟨subringMvPolynomial_18 cs (up c1) (up u1) fun p q => up (y1Impl p q), subringMvPolynomial_18 cs (up c1) (up u1) fun p q => (congrArg _ (zero_sub _)).mp (constantCoeffEqAdd starIdentitySubEqAddNeg (y1Impl p q))⟩
   clear natDegreeEqEval

@@ -47,7 +47,7 @@ theorem rangeIdentity (hc : WittVectorRangeCoeffToZModData p c) (ht : SubmoduleF
     rfl
 omit [CharP K p] in
 theorem submoduleSpanLeMem_2 {ht : SubmoduleFinrankBoundCondition p K t} {S : ProjectiveVarietiesCondition dep → Prop} {x : A}
-    (hx : x ∈ ((evalEqZero_3 ht f).comapSubmodule (shift p D)).G S) : f x ∈ ⨆ s ∈ {s | S s}, submoduleInProof_196 p K D t s := by
+    (hx : x ∈ ((evalEqZero_3 ht f).comap (shift p D)).G S) : f x ∈ ⨆ s ∈ {s | S s}, submoduleInProof_196 p K D t s := by
   refine (Submodule.span_le.2 ?_ : iteratedPreimage p K t _ ≤ _) ((iteratedPreimageIff ht).1 hx)
   rintro _ ⟨I, ⟨s, hs, e⟩, rfl⟩
   exact (le_iSup₂ (f := fun s _ => submoduleInProof_196 p K D t s) s hs)
@@ -61,7 +61,7 @@ theorem liftGt_3 (hc : WittVectorRangeCoeffToZModData p c) {ht : SubmoduleFinran
       fun β => f (n β D) := by
   refine ⟨fun β => ?_, fun a L hL hL' => ?_, fun z => ?_, fun β => ?_⟩
   · refine (iteratedPreimageIff ht).1 ((evalEqZero_3 ht f).mono (fun w ⟨s, hs, e⟩ β' => by subst hs e; simp [shift])
-      (h.addMemComapSubmodule β 0))
+      (h.addMemComap β 0))
   · have e1 : (L.map fun β => f (n β D) ^ a β).prod = f (∏ β, n β D ^ a β) := by
       simp only [← Finset.eq_univ_of_forall fun β => List.mem_toFinset.2 (hL' β),
         List.prod_toFinset _ hL, map_list_prod, List.map_map, Function.comp_def, map_pow]

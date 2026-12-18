@@ -1,6 +1,6 @@
 import P.ArithmeticHyperbolicity.PluriformHeightBounds.CountSize2
 import P.ArithmeticHyperbolicity.PluriformHeightBounds.Arithmetic
-import P.ArithmeticHyperbolicity.LogGeneralType.ComapSubmodule
+import P.ArithmeticHyperbolicity.LogGeneralType.Comap
 import P.ArithmeticHyperbolicity.LogGeneralType.LeRfl
 import P.ArithmeticHyperbolicity.StalksLocalRings.BaseCondition
 import P.ArithmeticHyperbolicity.AnalyticStepProofs.SpecCommRingCat

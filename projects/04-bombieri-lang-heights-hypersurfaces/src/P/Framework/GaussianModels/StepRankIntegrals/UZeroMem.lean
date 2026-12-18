@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModels.StepRankIntegrals.AevalIffMonotone
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 
 @[expose] public section
 
@@ -38,7 +38,7 @@ theorem diteEqLeftEq_3 {x : PartitionPath N} (hx : Q x) : subInProof_153 W x = W
 
 theorem aevalIffIdentity_14 : subInProof_153 W PartitionPath.zero = W.C.o := (diteEqLeftEq_3 W hQ.zero).trans W.unitInProof
 
-theorem generalPositionGt_2 : W.C.toLatticeSystem.GeneralPositionImpl fun p : {x // Q x} × ℝ => W.C.scale p.2 (subInProof_153 W p.1.1) := by
+theorem generalPositionGt_2 : W.C.toLatticeSystem.DenselyGenerates fun p : {x // Q x} × ℝ => W.C.scale p.2 (subInProof_153 W p.1.1) := by
   refine ⟨fun p => ClosedSubmoduleSystem.hSTendstoMem _ (diteEqLeftEq_3 W p.1.2 ▸ isAdmissibleMemMem W _), fun ι _ S hS ε hε => ?_⟩
   obtain ⟨e, he⟩ := W.gen.2 ι S hS ε hε
   obtain ⟨e', heImpl⟩ := GenDirectSumSubmodulesMatrixSubCases.polynomialEqAlgebraMap (V := fun p : {x // Q x} × ℝ => W.C.scale p.2 (subInProof_153 W p.1.1))

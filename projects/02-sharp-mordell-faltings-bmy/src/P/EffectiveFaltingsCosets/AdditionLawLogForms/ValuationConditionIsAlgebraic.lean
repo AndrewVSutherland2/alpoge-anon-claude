@@ -13,7 +13,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm GConditionCondition LogForms
 theorem valuationConditionIsAlgebraic : GConditionCondition := by
   intro G G' hJImpl hT errInProof_16 S g θ hS K₀ _ _ _ _ Z finiteIndexInProof_14 ζ T₀ hZImpl hZu L _ _ _ _ δ o b T hδ
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hba : ∀ l, IsAlgebraic (IntermediateField.adjoin S.E (Set.range fun t : T => b t)) (b l) :=
     fun l => isAlgebraicIntermediateField hδ.2.2.1 (hδ.2.2.2 l)
   obtain ⟨Ω, _, _, _, _, _, i₀, i₁, pointSubmodule, t, hxh, hxo, pointSubmodule_4, pointSubmodule_5, hTInclusion, hcard, hviImpl, hva, hyi⟩ :=
@@ -31,7 +31,7 @@ theorem valuationConditionIsAlgebraic : GConditionCondition := by
     intro M _ _ _ _ X
     have h1 := (Point.aevalEqZero_5 (E := S.E) hxh hZImpl.2.1 hxo hZImpl.1.2.1).2 pointSubmodule_5
     exact h1.trans (specialisesInProof_3 S hZu M X)
-  have hle : G^[40] g ≤ G' g := (ClosedConditionDimCondition.lift (i := 0) hJImpl).le le_rfl (by norm_num)
+  have hle : G^[40] g ≤ G' g := (JumpLift.lift (i := 0) hJImpl).le le_rfl (by norm_num)
   refine ⟨R, C, inferInstance, inferInstance, inferInstance, κ,
     fun l => ⟨⟨(hRb l).1.trans hle, fun k => ((hRb l).2 k).mono hle⟩, lastInProof_6 l⟩, ?_⟩
   intro M _ _ _ _ X x hX hOneIdentity_24

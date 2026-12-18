@@ -102,7 +102,7 @@ theorem sSupBound_2 {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (f : �
     fun v => f v (x v))
     (h0 : S ≠ 0) {ws : ∀ v, X v → ℝ} {wt : ∀ v, Y v → ℝ} (hw : ∀ v a, ws v a ≤ wt v (f v a)) :
     φ.sSupInProof_2 S ws ≤ φ.sSupInProof_2 T wt :=
-  φ.sSupBound_17 ((PolynomialCondition.reflImpl T _).comapSubmodule f (fun _ _ => True) (fun x _ => h x) (fun _ hx => absurd
+  φ.sSupBound_17 ((PolynomialCondition.reflImpl T _).comap f (fun _ _ => True) (fun x _ => h x) (fun _ hx => absurd
       (fun _ => trivial) hx)
     fun x _ => sum_le_sum fun v _ => hw v (x v)) h0
 

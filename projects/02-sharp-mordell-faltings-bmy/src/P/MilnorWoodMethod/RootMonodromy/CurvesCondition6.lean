@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 noncomputable section
 
@@ -90,7 +90,7 @@ theorem curvesCondition_24 : CurvesCondition_14 := by
     simp only [ε', h, h', ↓reduceDIte]
     rw [hInjectiveEqPolynomial u h'.choose_spec]
   refine ⟨{
-    R := R, S := S, ε := ε, edges := hε, pos := hk, genusImpl := factorialInProof_2, R' := R', «all» := joined,
+    R := R, S := S, ε := ε, edges := hε, pos := hk, sheets_le_branch_points := factorialInProof_2, R' := R', «all» := joined,
     all_eq := fun u => rfl, j := fun u => OrderEmbedding.ofStrictMono (j₀ u) (hmono u), m := m,
     ε' := ε', branch := fun u i => hMulLeAdd u i, point := ?_, cover := ?_, extend := ?_ }⟩
   · intro u l

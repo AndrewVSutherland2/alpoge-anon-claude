@@ -177,9 +177,9 @@ private theorem formHeightNonneg_2 (l : Fin n → K) : 0 ≤ formHeight l := by
   simp at h0
 
 private theorem infMatrixPos {R : ℕ} {L : Fin R → Fin n → K} {T : Finset (FinitePlace K)}
-    {infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R} {submoduleZMod_2 : FinitePlace K → Fin n → Fin R}
-    (hF : Frames L T infinitePlaceInProof_42 submoduleZMod_2) (b : InfinitePlace K → Fin n → ℝ) {z : Fin n → K} (hz : z ≠ 0) :
-    0 < infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) b z := by
+    {infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R} {argumentInProof_439 : FinitePlace K → Fin n → Fin R}
+    (hF : Frames L T infinitePlaceInProof_42 argumentInProof_439) (b : InfinitePlace K → Fin n → ℝ) {z : Fin n → K} (hz : z ≠ 0) :
+    0 < infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) b z := by
   obtain ⟨w⟩ := (inferInstance : Nonempty (InfinitePlace K))
   have hu : IsUnit (Matrix.of fun i j => L (infinitePlaceInProof_42 w i) j) :=
     Matrix.linearIndependent_rows_iff_isUnit.mp (hF.1 w)
@@ -192,20 +192,20 @@ private theorem infMatrixPos {R : ℕ} {L : Fin R → Fin n → K} {T : Finset (
   refine lt_of_lt_of_le hpos ?_
   refine le_ciSup_of_le (Finite.bddAbove_range _) w ?_
   exact le_ciSup (Finite.bddAbove_range fun i =>
-    Real.exp (-b w i) * w (((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w *ᵥ z) i)) i
+    Real.exp (-b w i) * w (((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w *ᵥ z) i)) i
 
 theorem heightLogHeight_2 : NumberFieldAffineHeightCondition_2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro K _ _ n x μ hμ
     exact affineHeightIdentity_11 x hμ
-  · intro K _ _ n R L T infinitePlaceInProof_42 submoduleZMod_2 x μ hμ
+  · intro K _ _ n R L T infinitePlaceInProof_42 argumentInProof_439 x μ hμ
     have hI : ∀ (w : InfinitePlace K) (i : Fin n),
         w (L (infinitePlaceInProof_42 w i) ⬝ᵥ (μ • x)) / infiniteNorm w (μ • x) = w (L (infinitePlaceInProof_42 w i) ⬝ᵥ x) / infiniteNorm w x := by
       intro w i
       rw [infiniteNormIdentity, dotProduct_smul, smul_eq_mul, map_mul]
       exact mul_div_mul_left _ _ (InfinitePlace.pos_iff.mpr hμ).ne'
     have hF : ∀ (v : FinitePlace K) (i : Fin n),
-        v (L (submoduleZMod_2 v i) ⬝ᵥ (μ • x)) / finiteNorm v (μ • x) = v (L (submoduleZMod_2 v i) ⬝ᵥ x) / finiteNorm v x := by
+        v (L (argumentInProof_439 v i) ⬝ᵥ (μ • x)) / finiteNorm v (μ • x) = v (L (argumentInProof_439 v i) ⬝ᵥ x) / finiteNorm v x := by
       intro v i
       rw [finiteNormIdentity, dotProduct_smul, smul_eq_mul, map_mul]
       exact mul_div_mul_left _ _ (FinitePlace.pos_iff.mpr hμ).ne'
@@ -231,9 +231,9 @@ theorem heightLogHeight_2 : NumberFieldAffineHeightCondition_2 := by
     have h2 : 0 ≤ Real.log (idealAbsNorm T) := Real.log_nonneg (oneBound_232 T)
     have h3 : 0 ≤ listHeight L := Real.iSup_nonneg fun r => formHeightNonneg_2 (L r)
     refine ⟨h1, h2, h3, ?_⟩
-    unfold prodMemF
+    unfold subspaceDataSize
     linarith
-  · intro K _ _ n R L T infinitePlaceInProof_42 submoduleZMod_2 hF a b x lam hS
+  · intro K _ _ n R L T infinitePlaceInProof_42 argumentInProof_439 hF a b x lam hS
     obtain ⟨hli, hallImpl⟩ := hS
     refine ⟨fun k => ?_, fun k k' hk => ?_⟩
     · rw [(hallImpl k).2.1]

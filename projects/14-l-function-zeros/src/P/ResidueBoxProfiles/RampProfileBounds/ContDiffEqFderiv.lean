@@ -16,8 +16,8 @@ public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.HUIoo
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.IndicatorLeSelfPunitProdTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.IndicatorLeSelfPunitProdTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
 namespace IndicatorLeSelfPunitProdTheory_2
 
@@ -73,7 +73,7 @@ theorem measureLeLog (p : ℕ) [Fact p.Prime] {h η Θ : ℝ} {k₀ : ℤ} (hh :
     measureReal_mono hsub hfin
   by_cases hAB : A ≤ B
   · have hI := ZeroFreeHalfPlane.HcposHceilTheory.measureLeENNReal p hA0Impl hAB
-    have differentiableOnEqExp : Real.log (B / A) = (logInProof_13 η : ℝ) * η - k₀ * η := by
+    have argumentInProof_397 : Real.log (B / A) = (logInProof_13 η : ℝ) * η - k₀ * η := by
       rw [hA, hB, mul_div_mul_left _ _ hh.ne', ← Real.exp_sub, Real.log_exp]
     have hr : (logMeasure p).real (Set.Icc A B) ≤ Real.log (B / A) := by
       have hnn : 0 ≤ Real.log (B / A) := Real.log_nonneg ((one_le_div hA0Impl).2 hAB)
@@ -149,12 +149,12 @@ open IndicatorLeSelfPunitProdTheory_2 in
 theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    ∀ P ∈ sc.ω.S, ∀ i : ℕ, ∀ E : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
+    ∀ P ∈ sc.ω.S, ∀ i : ℕ, ∀ E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       dist ((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ •
           ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => toNNRealOfApply h η β r k₀ i) E (some 0))
-        (ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => fun l => (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η) E
+        (ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => fun l => (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η) E
           (some 0)) ≤
-        10 * η * Real.sqrt (r * Θ * (artinLSeriesCutOutInWeight β r + 1)) := by
+        10 * η * Real.sqrt (r * Θ * (stepCount β r + 1)) := by
   classical
   refine ⟨0, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc hN hR P _ i E hE
@@ -168,10 +168,10 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     have h1 : 20 ≤ 1 / β := by rw [le_div_iff₀ hβ]; linarith [hN.hLe_12]
     linarith [hR.hLe_21]
   have hrn : r ≤ sc.n := hR.r_le
-  have hRHSImpl : 0 ≤ 10 * η * Real.sqrt (r * Θ * (artinLSeriesCutOutInWeight β r + 1)) := by positivity
+  have hRHSImpl : 0 ≤ 10 * η * Real.sqrt (r * Θ * (stepCount β r + 1)) := by positivity
   by_cases h7 : 7 ≤ (P : ℕ)
   swap
-  · have h0 : ∀ a : Unit → FinSignTypeAttributeData (artinLSeriesCutOutInWeight β r), ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n a E (some 0) = 0 := by
+  · have h0 : ∀ a : Unit → FinSignTypeAttributeData (stepCount β r), ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n a E (some 0) = 0 := by
       intro a; unfold ShiftedCoefficientFamilies.coreInProof_5; simp only [h7, ↓reduceDIte]
     rw [h0, h0]
     change radius _ ≤ _
@@ -181,26 +181,26 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     exact hRHSImpl
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   set S := w.sys P h7 with hS
-  set Z : MixedSampleSpace → Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n) := fun o l => E o ((), l) with spaceInProof_38
+  set Z : MixedSampleSpace → Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n) := fun o l => E o ((), l) with spaceInProof_38
   have hZImpl : IsUniformLocal Z :=
-    ExportDependsOnTheory.submoduleIndep hE (Equiv.arrowCongr (Equiv.punitProd (Fin (artinLSeriesCutOutInWeight β r + 1))) (Equiv.refl _))
-  have hT : ∀ a : FinSignTypeAttributeData (artinLSeriesCutOutInWeight β r), ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => a) E (some 0) =
+    ExportDependsOnTheory.submoduleIndep hE (Equiv.arrowCongr (Equiv.punitProd (Fin (stepCount β r + 1))) (Equiv.refl _))
+  have hT : ∀ a : FinSignTypeAttributeData (stepCount β r), ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => a) E (some 0) =
       coneRev S sc.n a Z (some 0) := by
     intro a
     unfold ShiftedCoefficientFamilies.coreInProof_5
     simp only [h7, ↓reduceDIte]
     simp [boxSum, boxEqTop, hS, spaceInProof_38]
-  set s : FinSignTypeAttributeData (artinLSeriesCutOutInWeight β r) := fun l => (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η with hs
-  set b : FinSignTypeAttributeData (artinLSeriesCutOutInWeight β r) := fun _ => contDiffEqFderiv h η r k₀ with hb
+  set s : FinSignTypeAttributeData (stepCount β r) := fun l => (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η with hs
+  set b : FinSignTypeAttributeData (stepCount β r) := fun _ => contDiffEqFderiv h η r k₀ with hb
   have hsTImpl : MeasurableConditionCondition sc.n s := fun l => measurableCondition_13 (ArtinLSeries.BoxShearEstimates.MeasurableCeilLtSelfPowTheory.measurableConditionOfApply_2 _
     (logInProof_68 hN i (Nat.lt_succ_iff.1 l.isLt)) hh hη hLe_62).1 hrn
   have hbT : MeasurableConditionCondition sc.n b := fun _ => measurableCondition_60 h η k₀ hrn
   have hAddIdentity_431 : MeasurableConditionCondition sc.n (s + b) := fun l => ZeroFreeHalfPlane.FrameRangeBoundCondition.measurableConditionGtAdd (hsTImpl l) (hbT l)
-  have hρ : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    unfold artinLSeriesCutOutInWeight_2; exact_mod_cast (by omega : 0 < artinLSeriesCutOutInWeight β r + 2 * r)
-  have ht0Impl : (0 : ℝ) < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_3; positivity
+  have hρ : (0 : ℝ) < (interpDenominator β r : ℝ) := by
+    unfold interpDenominator; exact_mod_cast (by omega : 0 < stepCount β r + 2 * r)
+  have ht0Impl : (0 : ℝ) < centerScale h * interpDenominator β r := by unfold centerScale; positivity
   set t3Impl : ℝ≥0 := ((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r with addBound_7
-  have hMulIdentity_372 : (t3Impl : ℝ) = 3 * (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
+  have hMulIdentity_372 : (t3Impl : ℝ) = 3 * (centerScale h * interpDenominator β r) := by
     rw [addBound_7, NNReal.coe_mul, rangeIdentity_4, Real.coe_toNNReal _ ht0Impl.le]; push_cast; ring
   have hIndicatorApply : t3Impl ≠ 0 := by
     intro h0
@@ -208,8 +208,8 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     simp only [hMulIdentity_372, NNReal.coe_zero] at this
     linarith
   have hm : toNNRealOfApply h η β r k₀ i = t3Impl • (s + b) := by
-    have valuationIdentity_252 : 0 ≤ 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := by nlinarith [ht0Impl]
-    have hMulEqMulPos_11 : 0 ≤ 30 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * η := by have := mul_pos ht0Impl hη; nlinarith
+    have valuationIdentity_252 : 0 ≤ 3 * centerScale h * (interpDenominator β r : ℝ) := by nlinarith [ht0Impl]
+    have hMulEqMulPos_11 : 0 ≤ 30 * centerScale h * (interpDenominator β r : ℝ) * η := by have := mul_pos ht0Impl hη; nlinarith
     have hMulLeU_2 : 0 ≤ 10 * η := by linarith
     funext l j μ
     apply NNReal.eq
@@ -236,14 +236,14 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hIcoInclusion.trans hLBound_3) (sq_nonneg _))
       (Nat.cast_nonneg _)
   have hsum : dist (coneRev S sc.n (s + b) Z (some 0)) (coneRev S sc.n s Z (some 0)) ^ 2 ≤
-      (10 * η) ^ 2 * (r * Θ * (artinLSeriesCutOutInWeight β r + 1)) := by
+      (10 * η) ^ 2 * (r * Θ * (stepCount β r + 1)) := by
     rw [hd]
-    calc ∑ l, ZeroFreeHalfPlane.Cone.finrankZMod (P : ℕ) sc.n ((s + b) l) (s l) ≤ ∑ _l : Fin (artinLSeriesCutOutInWeight β r + 1), (r : ℝ) * ((10 * η) ^ 2 * Θ) :=
+    calc ∑ l, ZeroFreeHalfPlane.Cone.finrankZMod (P : ℕ) sc.n ((s + b) l) (s l) ≤ ∑ _l : Fin (stepCount β r + 1), (r : ℝ) * ((10 * η) ^ 2 * Θ) :=
           Finset.sum_le_sum fun l _ => mulLeAdd l
-      _ = (10 * η) ^ 2 * (r * Θ * (artinLSeriesCutOutInWeight β r + 1)) := by
+      _ = (10 * η) ^ 2 * (r * Θ * (stepCount β r + 1)) := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
   have habs := Real.abs_le_sqrt hsum
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)] at habs
   exact (le_abs_self _).trans habs
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.IndicatorLeSelfPunitProdTheory
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.IndicatorLeSelfPunitProdTheory

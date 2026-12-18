@@ -125,7 +125,7 @@ theorem fin {τ : σ → E} (h : (⊤ : IntermediateField k E).FG) (hz : IsTrans
   exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
 
 open MvPolynomial nonZeroDivisors in
-theorem subEqSubmoduleSystem [CharZero k] [Finite σ] (j : E →ₐ[k] L) {τ : σ → E} (h : (⊤ : IntermediateField k E).FG)
+theorem mem_span_of_forall_valuationSubring [CharZero k] [Finite σ] (j : E →ₐ[k] L) {τ : σ → E} (h : (⊤ : IntermediateField k E).FG)
     (hz : IsTranscendenceBasis k τ) (algebraicIndependentElim : AlgebraicIndependent F (j ∘ τ)) (top : IntermediateField.adjoin F (range j) = ⊤)
     (x : L) (hx : ∀ O : ValuationSubring L, (∀ c, algebraMap F L c ∈ O) → range j ⊆ O → x ∈ O) :
     x ∈ Submodule.span F (range j) := by

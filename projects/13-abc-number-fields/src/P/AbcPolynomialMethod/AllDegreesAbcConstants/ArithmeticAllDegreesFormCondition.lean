@@ -7,7 +7,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 zilberPinkHeightsIdentity inlInr_3 inlInr_14 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 PrimeSubmoduleCondition PrimeRestrictSupportCondition)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 varWeight inlInr_3 inlInr_14 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 PrimeSubmoduleCondition PrimeRestrictSupportCondition)
 
 def PrimeSubfieldCondition_25 : Prop := ∀ (ι : Type) (s n k : ℕ) (τ : ι → ℝ) (p : ℕ) [Fact p.Prime] (N : ℕ)
   (F : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticCarrier ι Unit s => n)), F ∈ submoduleInProof_111 p (ResidueGeometry.PrimeFieldClosure p) n k τ N →
@@ -25,7 +25,7 @@ def PrimeSubfieldCondition_26 : Prop := ∀ (ι : Type) (s n k : ℕ) (τ : ι �
   (P : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n)) (x : ArithmeticCarrier ι Unit s → WittVectorSubfieldCarrier p) (v : WittVectorSubfieldCarrier p), 0 < n →
     (x aevalIff_5).coeff 0 = 1 → v * x aevalIff_5 = 1 →
     ev (ResidueGeometry.PrimeFieldClosure p) _ x (aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) n k τ P) =
-      ev (ResidueGeometry.PrimeFieldClosure p) _ (fun l => v ^ zilberPinkHeightsIdentity n k τ l * x (Sum.inl l)) P
+      ev (ResidueGeometry.PrimeFieldClosure p) _ (fun l => v ^ varWeight n k τ l * x (Sum.inl l)) P
 
 def PrimeSubfieldCondition_27 : Prop := ∀ (ι : Type) (s n k : ℕ) (hn : 0 < n) (τ : ι → ℝ) (p : ℕ) [Fact p.Prime] (E : ℕ)
   (P : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n)),
@@ -33,7 +33,7 @@ def PrimeSubfieldCondition_27 : Prop := ∀ (ι : Type) (s n k : ℕ) (hn : 0 < 
   ∀ (m : WittVectorSubfieldCarrier p) (z' : ArithmeticCarrier ι Unit s → WittVectorSubfieldCarrier p), m * z' aevalIff_5 = 1 →
     ev (ResidueGeometry.PrimeFieldClosure p) _ z' (supportMonomial_2 p (ResidueGeometry.PrimeFieldClosure p) n k hn τ E
         (aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) n k τ P)) = 0 →
-    ev (ResidueGeometry.PrimeFieldClosure p) _ (fun l => m ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) P = 0
+    ev (ResidueGeometry.PrimeFieldClosure p) _ (fun l => m ^ varWeight n k τ l * z' (Sum.inl l)) P = 0
 
 def ArithmeticAllDegreesFormCondition_14 : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → PrimeSubfieldCondition_25 → PrimeSubfieldCondition_21 → PrimeSubfieldCondition_26 → PrimeSubfieldCondition_27
 
@@ -49,7 +49,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5
   PrimeWittVectorCondition_7 arithmeticInProof_15
   arithmeticInProof_29 wittVector_5 inrInl_8 pNeTotalDegree inrInl_9)
 
@@ -63,7 +63,7 @@ end
 
 def TotalDegreeSupportCondition_2 {ι κ : Type} (n k : ℕ) (τ : ι → ℝ) {R : Type} [CommSemiring R] (ρ : κ → MvPolynomial ι R)
     (E : κ → ℕ) : Prop :=
-  ∀ i, (ρ i).totalDegree ≤ k ∧ (∀ a ∈ (ρ i).support, Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ E i) ∧ E i ≤
+  ∀ i, (ρ i).totalDegree ≤ k ∧ (∀ a ∈ (ρ i).support, Finsupp.weight (varWeight n k τ) a ≤ E i) ∧ E i ≤
       (n + 1) * k ^ 3
 
 def PrimeMvPolynomialCondition_54 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ) (hn : 0 < n), n ≤
@@ -78,26 +78,26 @@ def PrimeMvPolynomialCondition_54 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fin
         (arithmeticInProof_15 n k γ i) ∧
     supportMonomial_2 p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (arithmeticInProof_15 n k γ i)
         (aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) n k τ P) ∈
-      null p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) (mvPolynomialInProof_70 n k τ u) (inrAevalIff_2 k γ)
+      null p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) (mvPolynomialInProof_70 n k τ u) (inrAevalIff_2 k γ)
         (subfieldInProof_41 p n (arithmeticAllDegreesForm_6 s) g) (i + 1)
 
 def PrimeMvPolynomialCondition_24 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ) (hn : 0 < n) (τ : ι → ℝ)
     (u : ℕ → ι)
   (p : ℕ) [Fact p.Prime] (ρ : κ → MvPolynomial ι (WittVectorSubfieldCarrier p)) (E : κ → ℕ),
-  (∀ i, ∀ a ∈ (ρ i).support, Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ E i) → ∀ (i : κ), ∀ j < n,
+  (∀ i, ∀ a ∈ (ρ i).support, Finsupp.weight (varWeight n k τ) a ≤ E i) → ∀ (i : κ), ∀ j < n,
   (WittVector.map (aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) n k τ).toRingHom
       (evalWittVector_2 p n ρ i)).coeff j =
     (wittVector_5 (ι := ι) (φ := Unit) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n (E i) *
       eval₂ (WittVector.map C) (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) n)
-          (mvPolynomialInProof_76 (s := s) (zilberPinkHeightsIdentity n k τ) (E i) (ρ i))).coeff j ∧
-  pNeTotalDegree (ResidueGeometry.PrimeFieldClosure p) n hn ((evalWittVector_2 p n (relativeLogHeightImpl (s := s) n k τ E ρ u) (Sum.inl i)).coeff j) =
+          (mvPolynomialInProof_76 (s := s) (varWeight n k τ) (E i) (ρ i))).coeff j ∧
+  pNeTotalDegree (ResidueGeometry.PrimeFieldClosure p) n hn ((evalWittVector_2 p n (homogenizedSystem (s := s) n k τ E ρ u) (Sum.inl i)).coeff j) =
     (eval₂ (WittVector.map C) (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) n)
-        (mvPolynomialInProof_76 (s := s) (zilberPinkHeightsIdentity n k τ) (E i) (ρ i))).coeff j
+        (mvPolynomialInProof_76 (s := s) (varWeight n k τ) (E i) (ρ i))).coeff j
 
 def PrimeMvPolynomialCondition_25 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ) (τ : ι → ℝ) (u : ℕ → ι)
   (p : ℕ) [Fact p.Prime] (ρ : κ → MvPolynomial ι (WittVectorSubfieldCarrier p)) (E : κ → ℕ),
-  (∀ i, ∀ a ∈ (ρ i).support, Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ E i) → ∀ (i : κ), ∀ j < n,
-  (evalWittVector_2 p n (relativeLogHeightImpl (s := s) n k τ E ρ u) (Sum.inl i)).coeff j ∈ submoduleInProof_111 p (ResidueGeometry.PrimeFieldClosure p) n k τ
+  (∀ i, ∀ a ∈ (ρ i).support, Finsupp.weight (varWeight n k τ) a ≤ E i) → ∀ (i : κ), ∀ j < n,
+  (evalWittVector_2 p n (homogenizedSystem (s := s) n k τ E ρ u) (Sum.inl i)).coeff j ∈ submoduleInProof_111 p (ResidueGeometry.PrimeFieldClosure p) n k τ
       (E i * p ^ j)
 
 def PrimeMvPolynomialCondition_53 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ) (hn : 0 < n), n ≤ k →
@@ -108,7 +108,7 @@ def PrimeMvPolynomialCondition_53 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fin
         (inlInr_3 n k τ) (arithmeticInProof_29 n k) ∧
     supportMonomial_2 p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (arithmeticInProof_29 n k)
         (aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) n k τ (c * A)) ∈
-      submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) * submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1
+      submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) * submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1
           (2 * (arithmeticInProof_29 n k : ℝ))
 
 def ArithmeticAllDegreesFormCondition_57 : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → PrimeWittVectorCondition_5 → PrimeWittVectorCondition_7 → PrimeMvPolynomialCondition_24 → PrimeMvPolynomialCondition_25 →
@@ -125,23 +125,23 @@ def PrimeMvPolynomialCondition_21 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fin
     supportMonomial_2 p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (arithmeticInProof_29 n k)
         (aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) n k τ (subfieldInProof_41 p n u g j () * A)) ∈
       (Submodule.span _ {subfieldInProof_41 p n (arithmeticAllDegreesForm_6 (ι := ι) s) g j ()} ⊔
-        submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u))) * submoduleDep p _
+        submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u))) * submoduleDep p _
             (ResidueGeometry.PrimeFieldClosure p) 1 (2 * (arithmeticInProof_29 n k : ℝ))
 
 def PrimeMvPolynomialCondition_23 : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ) (hn : 0 < n), 1 ≤ k →
   ∀ (τ : ι → ℝ) (u : ℕ → ι) (p : ℕ) [Fact p.Prime] (ρ : κ → MvPolynomial ι (WittVectorSubfieldCarrier p)) (E : κ → ℕ)
       (j : Fin s),
-  ((evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u) (Sum.inr ((j, ()), 1))).coeff 0) ^ p ^ (n - 1) ∈
-      submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) ∧
+  ((evalWittVector_2 p n (homogenizedSystem n k τ E ρ u) (Sum.inr ((j, ()), 1))).coeff 0) ^ p ^ (n - 1) ∈
+      submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) ∧
   ∀ a G : ℕ, ∃ α β γ : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticCarrier ι Unit s => n),
     α ∈ submoduleDep p _ _ 1 (2 * (a + G)) ∧ β ∈ submoduleDep p _ _ 1 (2 * (a + G)) ∧ γ ∈ submoduleDep p _ _ 1 (2 * (a + G)) ∧
     1 = inrInl_9 p _ n hn ^ a * α + grpOver p _ _ (X (inrInProof j () 0)) ^ G * β +
-      ((evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u) (Sum.inr ((j, ()), 1))).coeff 0) ^ p ^ (n - 1) * γ
+      ((evalWittVector_2 p n (homogenizedSystem n k τ E ρ u) (Sum.inr ((j, ()), 1))).coeff 0) ^ p ^ (n - 1) * γ
 
 def ArithmeticAllDegreesFormCondition_59 : Prop := ∀ (ι : Type) (n s k : ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (g : ℕ → ℕ),
     0 < n → n ≤ k →
   (∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) → (∀ j < s, g j ≤ k ∧ 0 ≤ γ j ∧ γ j ≤ (k : ℝ) ^ 2 / 4) →
-  (∀ l, (zilberPinkHeightsIdentity n k τ l : ℝ) ≤ mvPolynomialSupport n k * τ l + 1 ∧ zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2) ∧
+  (∀ l, (varWeight n k τ l : ℝ) ≤ mvPolynomialSupport n k * τ l + 1 ∧ varWeight n k τ l ≤ (n + 1) * k ^ 2) ∧
   (∀ i < s, (mvPolynomialSupport n k : ℝ) * γ i + n * k ≤ arithmeticInProof_15 n k γ i ∧ n * k + arithmeticInProof_15 n k γ i ≤ arithmeticInProof_29 n k ∧
       subgroupInProof_14 n k * arithmeticInProof_15 n k γ i ≤ inrAevalIff_2 k γ i) ∧
   4 * arithmeticInProof_29 n k + 2 * k ≤ traceEqMul k
@@ -158,7 +158,7 @@ end
 
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open Arithmetic.E.ConstantHAbcStatementCondition (PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7)
 
 theorem hPdimT_2 (hH : PrimeSubmoduleCondition) (hΦ : PrimeRestrictSupportCondition) (hB : PrimeWittVectorCondition_5) (hW : PrimeWittVectorCondition_7) (hRP : PrimeMvPolynomialCondition_24)
     (nhdsInProof : PrimeMvPolynomialCondition_25)
@@ -190,7 +190,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier inlInr_14 depInProof_3 submoduleInProof_111)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier inlInr_14 depInProof_3 submoduleInProof_111)
 
 variable {ι : Type} {s n : ℕ} {p : ℕ} [Fact p.Prime]
 
@@ -208,7 +208,7 @@ private theorem subfieldEqDep (k : ℕ) (τ : ι → ℝ) (x : ArithmeticCarrier
       c ^ depInProof_3 p n k τ a * ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticCarrier ι Unit s => n) x (monomial a r) := by
   simp only [ev, aeval_monomial, wittVectorEqInlInr, mul_pow, Finsupp.prod_mul]
   have hw : (a.prod fun v e => (c ^ (inlInr_14 n k τ v.1.1 * p ^ v.1.2)) ^ e) = c ^ depInProof_3 p n k τ a := by
-    simp only [Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3, Finsupp.prod, ← pow_mul, Finset.prod_pow_eq_pow_sum]
+    simp only [Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3, Finsupp.prod, ← pow_mul, Finset.prod_pow_eq_pow_sum]
     congr 1
     exact Finset.sum_congr rfl fun v _ => by simp [mul_comm]
   rw [hw]
@@ -236,7 +236,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 tendstoAtTop)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 tendstoAtTop)
 
 private theorem finsuppEqProd_4 {ι : Type} {s n : ℕ} (hn : 0 < n) {p : ℕ} [Fact p.Prime]
     (x : ArithmeticCarrier ι Unit s → WittVectorSubfieldCarrier p) (hx : (x aevalIff_5).coeff 0 = 1) (b : ProjectiveVarietiesCondition (fun _ : ArithmeticCarrier ι Unit s => n))
@@ -270,24 +270,24 @@ end
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 zilberPinkHeightsIdentity wittVector_5 aevalIdentityInl_3 depIdentity_18 coeffTruncatedWittVectorGt wittVectorGtToRingHom)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 varWeight wittVector_5 aevalIdentityInl_3 depIdentity_18 coeffTruncatedWittVectorGt wittVectorGtToRingHom)
 
 theorem subfieldAevalIdentity : PrimeSubfieldCondition_26 := by
   intro ι s n k τ p _ P x v _ hx hvImpl
   rw [show aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) n k τ P =
       ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n)
           (fun l => aevalIdentity p (fun _ : ArithmeticCarrier ι Unit s => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl l) *
-        wittVector_5 (ι := ι) (φ := Unit) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n (zilberPinkHeightsIdentity n k τ l)) P from rfl, depIdentity_18]
+        wittVector_5 (ι := ι) (φ := Unit) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n (varWeight n k τ l)) P from rfl, depIdentity_18]
   refine coeffTruncatedWittVectorGt (fun l => ?_) P
   obtain ⟨b, hb1, hb2⟩ := wittVectorGtToRingHom (n := n) k τ x hx l
-  have hinv : WittVector.truncate n v ^ zilberPinkHeightsIdentity n k τ l * WittVector.truncate n
-      (x aevalIff_5) ^ zilberPinkHeightsIdentity n k τ l = 1 := by
+  have hinv : WittVector.truncate n v ^ varWeight n k τ l * WittVector.truncate n
+      (x aevalIff_5) ^ varWeight n k τ l = 1 := by
     rw [← mul_pow, ← map_mul, hvImpl, map_one, one_pow]
-  have hb : b = WittVector.truncate n v ^ zilberPinkHeightsIdentity n k τ l := by
-    calc b = (WittVector.truncate n v ^ zilberPinkHeightsIdentity n k τ l * WittVector.truncate n
-          (x aevalIff_5) ^ zilberPinkHeightsIdentity n k τ l) * b := by
+  have hb : b = WittVector.truncate n v ^ varWeight n k τ l := by
+    calc b = (WittVector.truncate n v ^ varWeight n k τ l * WittVector.truncate n
+          (x aevalIff_5) ^ varWeight n k τ l) * b := by
           rw [hinv, one_mul]
-      _ = WittVector.truncate n v ^ zilberPinkHeightsIdentity n k τ l := by rw [mul_assoc, hb2, mul_one]
+      _ = WittVector.truncate n v ^ varWeight n k τ l := by rw [mul_assoc, hb2, mul_one]
   change WittVector.truncate n (WittVector.map _ _) = _
   rw [hb1, hb, map_mul, map_pow, mul_comm]
 
@@ -301,20 +301,20 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 zilberPinkHeightsIdentity inlInr_3 inlInr_14 supportMonomial_2 supportMonomial aevalIdentityInl_3 submoduleInProof_111 tendstoAtTop)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 varWeight inlInr_3 inlInr_14 supportMonomial_2 supportMonomial aevalIdentityInl_3 submoduleInProof_111 tendstoAtTop)
 
 namespace ArithmeticAllDegreesFormCondition_14
 
 variable {ι : Type} {s n k : ℕ} {p : ℕ} [Fact p.Prime]
 
 theorem powBoundInProof_502 (hn : 0 < n) (τ : ι → ℝ) (E : ℕ) (a : ProjectiveVarietiesCondition (fun _ : ArithmeticCarrier ι Unit s => n))
-    (h : asIdealEqP p (inlInr_3 n k τ) a ≤ E) : Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ a ≤ p ^ (n - 1) * E := by
+    (h : asIdealEqP p (inlInr_3 n k τ) a ≤ E) : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ a ≤ p ^ (n - 1) * E := by
   have hom : ∀ t : ArithmeticCarrier ι Unit s, inlInr_3 n k τ t = (inlInr_14 n k τ t : ℝ) := by
     intro t
     rcases t with l | _ | _ <;> simp [inlInr_3, inlInr_14]
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  have key : (Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p (m + 1) k τ a : ℝ) = (p : ℝ) ^ m * asIdealEqP p (inlInr_3 (m + 1) k τ) a := by
-    simp only [Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3, asIdealEqP, Finsupp.weight_apply, Finsupp.sum, smul_eq_mul, nsmul_eq_mul,
+  have key : (Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p (m + 1) k τ a : ℝ) = (p : ℝ) ^ m * asIdealEqP p (inlInr_3 (m + 1) k τ) a := by
+    simp only [Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3, asIdealEqP, Finsupp.weight_apply, Finsupp.sum, smul_eq_mul, nsmul_eq_mul,
         Nat.cast_sum,
       Nat.cast_mul, Nat.cast_pow, Finset.mul_sum]
     refine Finset.sum_congr rfl fun v _ => ?_
@@ -322,31 +322,31 @@ theorem powBoundInProof_502 (hn : 0 < n) (τ : ι → ℝ) (E : ℕ) (a : Projec
     have hp : (p : ℝ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
     field_simp
     ring
-  have h' : (Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p (m + 1) k τ a : ℝ) ≤ ((p ^ m * E : ℕ) : ℝ) := by
+  have h' : (Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p (m + 1) k τ a : ℝ) ≤ ((p ^ m * E : ℕ) : ℝ) := by
     rw [key]
     push_cast
     exact mul_le_mul_of_nonneg_left h (by positivity)
-  simpa using (by exact_mod_cast h' : Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p (m + 1) k τ a ≤ p ^ m * E)
+  simpa using (by exact_mod_cast h' : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p (m + 1) k τ a ≤ p ^ m * E)
 
 theorem subfieldMembership_2 (hn : 0 < n) (τ : ι → ℝ) (N : ℕ)
     (F : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticCarrier ι Unit s => n))
-    (hF : ∀ a ∈ F.support, Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ a ≤ N) :
+    (hF : ∀ a ∈ F.support, Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ a ≤ N) :
     supportMonomial p (ResidueGeometry.PrimeFieldClosure p) n k hn τ N F ∈ submoduleInProof_111 p (ResidueGeometry.PrimeFieldClosure p) n k τ N := by
   refine Submodule.sum_mem _ fun a ha => ?_
   refine (MvPolynomial.mem_restrictSupport_iff _).2 fun b hb => ?_
   obtain rfl := Finset.mem_singleton.mp (MvPolynomial.support_monomial_subset hb)
-  show Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ _ = N
-  have h1 : Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ (Finsupp.single (tendstoAtTop (ι := ι) (φ := Unit) (s := s) n hn)
-      (N - Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ a)) =
-      N - Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ a := by
+  show Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ _ = N
+  have h1 : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ (Finsupp.single (tendstoAtTop (ι := ι) (φ := Unit) (s := s) n hn)
+      (N - Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ a)) =
+      N - Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ a := by
     show Finsupp.weight (fun v : elimInr (fun _ : ArithmeticCarrier ι Unit s => n) => inlInr_14 n k τ v.1.1 * p ^ v.1.2)
       (Finsupp.single _ _) = _
     rw [Finsupp.weight_single, smul_eq_mul]
     show _ * (1 * p ^ 0) = _
     rw [pow_zero, mul_one, mul_one]
   have h2 := hF a ha
-  rw [show Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ (a + _) =
-      Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ a + Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3 p n k τ _ from map_add _ _ _, h1]
+  rw [show Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ (a + _) =
+      Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ a + Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3 p n k τ _ from map_add _ _ _, h1]
   omega
 
 end ArithmeticAllDegreesFormCondition_14
@@ -388,11 +388,11 @@ theorem subInProof_92 : ArithmeticAllDegreesFormCondition_14 := by
   refine Eq.trans ?_ h2
   refine congrArg (fun y => ev (ResidueGeometry.PrimeFieldClosure p) _ y P) (funext fun l => ?_)
   simp only [hx]
-  rw [show inlInr_14 n k τ (Sum.inl l : ArithmeticCarrier ι Unit s) = zilberPinkHeightsIdentity n k τ l from rfl, map_pow,
-    show (WittVector.teichmuller p c * m) ^ zilberPinkHeightsIdentity n k τ l *
-        (WittVector.teichmuller p c⁻¹ ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) =
-      (WittVector.teichmuller p c * WittVector.teichmuller p c⁻¹) ^ zilberPinkHeightsIdentity n k τ l *
-        (m ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) by ring, hcc, one_pow, one_mul]
+  rw [show inlInr_14 n k τ (Sum.inl l : ArithmeticCarrier ι Unit s) = varWeight n k τ l from rfl, map_pow,
+    show (WittVector.teichmuller p c * m) ^ varWeight n k τ l *
+        (WittVector.teichmuller p c⁻¹ ^ varWeight n k τ l * z' (Sum.inl l)) =
+      (WittVector.teichmuller p c * WittVector.teichmuller p c⁻¹) ^ varWeight n k τ l *
+        (m ^ varWeight n k τ l * z' (Sum.inl l)) by ring, hcc, one_pow, one_mul]
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization
 

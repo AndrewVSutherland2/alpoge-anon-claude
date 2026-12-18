@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ProductSubmodules
+import P.PadicFrobeniusMethod.EtaleChartHenselLifting.Pi
 import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ExistsIsDomainEtale
 set_option autoImplicit false
 noncomputable section
@@ -10,11 +10,11 @@ open Ideal (span mem_span_singleton)
 variable {p m : ℕ} {W : Type} [CommRing W] {U : PadEtaleLamMvPolynomialMvPowerData p W m}
 
 variable (U) in
-def ExpCastNonnegCondition (θ : U.S →+* SubmoduleSystemMatrixCondition m W) : Prop := U.matrixInProof_7 (constantCoeff.comp θ) θ
+def ExpCastNonnegCondition (θ : U.S →+* FinMvPowerSeries m W) : Prop := U.matrixInProof_7 (constantCoeff.comp θ) θ
 variable (U) in
-def ValuationCondition (𝓡 : (U.S →+* SubmoduleSystemMatrixCondition m W) → SubmoduleSystemMatrixCondition m W → Prop) : Prop := ∃ (h : U.S) (V : PadEtaleLamMvPolynomialMvPowerData p W m) (π : U.S →+* V.S) (y : V.S),
-  ¬ (p : U.S) ∣ h ∧ MvPolynomialIsHomogeneousCondition U V π ∧ ∀ θ u, 𝓡 θ u → ExpCastNonnegCondition U θ → IsUnit (θ h) → ∃ θ' : V.S →+* SubmoduleSystemMatrixCondition m W, θ'.comp π = θ ∧ θ' y = u
-variable {𝓡 : (U.S →+* SubmoduleSystemMatrixCondition m W) → SubmoduleSystemMatrixCondition m W → Prop}
+def ValuationCondition (𝓡 : (U.S →+* FinMvPowerSeries m W) → FinMvPowerSeries m W → Prop) : Prop := ∃ (h : U.S) (V : PadEtaleLamMvPolynomialMvPowerData p W m) (π : U.S →+* V.S) (y : V.S),
+  ¬ (p : U.S) ∣ h ∧ MvPolynomialIsHomogeneousCondition U V π ∧ ∀ θ u, 𝓡 θ u → ExpCastNonnegCondition U θ → IsUnit (θ h) → ∃ θ' : V.S →+* FinMvPowerSeries m W, θ'.comp π = θ ∧ θ' y = u
+variable {𝓡 : (U.S →+* FinMvPowerSeries m W) → FinMvPowerSeries m W → Prop}
 
 theorem ExpCastNonnegCondition.inrBound (e2 : SubmoduleNonnegativeCondition) (w : valuationSubringInProof_5 p W) (d : U.TrdegOverCondition) {θ} (h : ExpCastNonnegCondition U θ) : IsSaturatedImpl p θ := fun a ha => by
   obtain ⟨s, s1, s2⟩ := (e2 p W m U w _ (show (constantCoeff.comp θ).comp U.j = _ by
@@ -27,11 +27,11 @@ theorem ExpCastNonnegCondition.inrBound (e2 : SubmoduleNonnegativeCondition) (w 
   rw [map_natCast] at this
   exact this.trans s1.dvd
 
-theorem ValuationCondition.mvPolynomialNeAeval_2 (d : U.TrdegOverCondition) {α : Type} {s : Set α} (hs : s.Finite) (𝓢 : α → (U.S →+* SubmoduleSystemMatrixCondition m W) → SubmoduleSystemMatrixCondition m W → Prop)
+theorem ValuationCondition.mvPolynomialNeAeval_2 (d : U.TrdegOverCondition) {α : Type} {s : Set α} (hs : s.Finite) (𝓢 : α → (U.S →+* FinMvPowerSeries m W) → FinMvPowerSeries m W → Prop)
     (h : ∀ a ∈ s, ValuationCondition U (𝓢 a)) (c : ∀ θ u, 𝓡 θ u → ExpCastNonnegCondition U θ → ∃ a ∈ s, 𝓢 a θ u) : ValuationCondition U 𝓡 := by
   haveI := hs.fintype
   choose g V π y h1 h2 h3 using fun a : s => h a a.2
-  refine ⟨∏ a, g a, productSubmodules V, RingHom.pi π, y, Finset.prod_induction _ (fun x => ¬ (p : U.S) ∣ x) (fun _ _ => mulDivisibility_3 d) (oneDivisibility_2 d)
+  refine ⟨∏ a, g a, pi V, RingHom.pi π, y, Finset.prod_induction _ (fun x => ¬ (p : U.S) ∣ x) (fun _ _ => mulDivisibility_3 d) (oneDivisibility_2 d)
     fun a _ => h1 a, ⟨RingHom.ext fun x => funext fun a => RingHom.congr_fun (h2 a).1 x, fun i => funext fun a => (h2 a).2 i⟩,
     fun θ u a b e => ?_⟩
   obtain ⟨i, hi, a⟩ := c θ u a b
@@ -40,7 +40,7 @@ theorem ValuationCondition.mvPolynomialNeAeval_2 (d : U.TrdegOverCondition) {α 
 
 theorem ValuationCondition.pull (w : valuationSubringInProof_5 p W) (d : U.TrdegOverCondition) {V : PadEtaleLamMvPolynomialMvPowerData p W m} {π} (hm : MvPolynomialIsHomogeneousCondition U V π) {h : U.S} (h0 : ¬ (p : U.S) ∣ h)
     (finrankEqProd : ∀ b, ¬ (p : V.S) ∣ b → ∃ a c, ¬ (p : U.S) ∣ a ∧ (p : V.S) ∣ π a - b * c) {𝓢} (g : ValuationCondition V 𝓢)
-    (c : ∀ θ u, 𝓡 θ u → IsUnit (θ h) → ∃ θ' : V.S →+* SubmoduleSystemMatrixCondition m W, θ'.comp π = θ ∧ 𝓢 θ' u) : ValuationCondition U 𝓡 := by
+    (c : ∀ θ u, 𝓡 θ u → IsUnit (θ h) → ∃ θ' : V.S →+* FinMvPowerSeries m W, θ'.comp π = θ ∧ 𝓢 θ' u) : ValuationCondition U 𝓡 := by
   obtain ⟨b, V', π', y, h1, h2, h3⟩ := g
   obtain ⟨a, x, a0, e⟩ := finrankEqProd b h1
   refine ⟨h * a, V', π'.comp π, y, mulDivisibility_3 d h0 a0, ringHomCompAssoc_4 hm h2, fun θ u r X un => ?_⟩
@@ -52,8 +52,8 @@ theorem ValuationCondition.pull (w : valuationSubringInProof_5 p W) (d : U.Trdeg
     (isUnit_of_mul_isUnit_left (isUnitIdentity (mvPolynomialIdentity_6 w.2.1).2 un.2 e))
   exact ⟨dInProof, rfl, e2⟩
 
-def SubmoduleMatrixCondition (N : ℕ) (P : U.S[X]) (y : U.S) (n : ℕ) (θ : U.S →+* SubmoduleSystemMatrixCondition m W) (u : SubmoduleSystemMatrixCondition m W) : Prop :=
-  P.eval₂ θ u = 0 ∧ ¬ (p : SubmoduleSystemMatrixCondition m W) ^ N ∣ P.derivative.eval₂ θ u ∧ (p : SubmoduleSystemMatrixCondition m W) ^ n ∣ u - θ y
+def SubmoduleMatrixCondition (N : ℕ) (P : U.S[X]) (y : U.S) (n : ℕ) (θ : U.S →+* FinMvPowerSeries m W) (u : FinMvPowerSeries m W) : Prop :=
+  P.eval₂ θ u = 0 ∧ ¬ (p : FinMvPowerSeries m W) ^ N ∣ P.derivative.eval₂ θ u ∧ (p : FinMvPowerSeries m W) ^ n ∣ u - θ y
 
 variable (el : IdealIsAdicCompleteCondition) (ex : SubmonoidSubmoduleCondition) (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (w : valuationSubringInProof_5 p W) (d : U.TrdegOverCondition)
 
@@ -63,7 +63,7 @@ theorem algebraMapIdentity (N : ℕ) (P : U.S[X]) (y : U.S) : ValuationCondition
   swap
   · exact .mvPolynomialNeAeval_2 d (Set.finite_empty (α := Unit)) (fun _ _ _ => False) (fun _ h => h.elim) fun θ u a b => (h ⟨θ, u, a, b⟩).elim
   obtain ⟨realInProof_3, u₀, ⟨a1, a2, a3⟩, a4Impl⟩ := h
-  have sumInProof : IsRegularIsAdicCompleteCondition p (SubmoduleSystemMatrixCondition m W) := mvPolynomialIdentity_6 w.2.1
+  have sumInProof : IsRegularIsAdicCompleteCondition p (FinMvPowerSeries m W) := mvPolynomialIdentity_6 w.2.1
   have n1 : ¬ (p : U.S) ^ N ∣ P.derivative.eval y := fun e => a2 (by
     have a := map_dvd realInProof_3 e
     have b := a3.trans (sub_dvd_eval_sub u₀ (realInProof_3 y) (P.derivative.map realInProof_3))
@@ -73,7 +73,7 @@ theorem algebraMapIdentity (N : ℕ) (P : U.S[X]) (y : U.S) : ValuationCondition
   obtain ⟨a, c, hc, c0⟩ := xEqPow ⟨N, n1⟩
   obtain ⟨r, rfl⟩ : ∃ r, N = a + r + 1 := Nat.exists_eq_add_of_lt (not_le.1 fun e => n1 (hc ▸ (pow_dvd_pow _ e).mul_right c))
   obtain ⟨H, hH⟩ := binomExpansion (P.map C) (C y) (C ((p : U.S) ^ (a + r + 1)) * X)
-  have T : ∀ (θ : U.S →+* SubmoduleSystemMatrixCondition m W) v, P.eval₂ θ (θ y + p ^ (a + r + 1) * v) = θ (P.eval y) +
+  have T : ∀ (θ : U.S →+* FinMvPowerSeries m W) v, P.eval₂ θ (θ y + p ^ (a + r + 1) * v) = θ (P.eval y) +
       p ^ (a + (a + r + 1)) * (θ c * v + p * (C ((p : U.S) ^ r) * H * X ^ 2).eval₂ θ v) := fun θ v => by
     have := congrArg (eval₂ θ v) hH
     rw [derivative_map, eval_map, eval_map, eval_map, eval₂_hom, eval₂_hom, hc, ← comp, eval₂_comp] at this
@@ -110,9 +110,9 @@ theorem algebraMapIdentity (N : ℕ) (P : U.S[X]) (y : U.S) : ValuationCondition
 include el ex e1 e2 w d in
 theorem polynomialIdentity_2 (N n : ℕ) (ih : ∀ V : PadEtaleLamMvPolynomialMvPowerData p W m, V.TrdegOverCondition → ∀ P y, ValuationCondition V (SubmoduleMatrixCondition N P y (n + 1))) (P : U.S[X]) (y : U.S) :
     ValuationCondition U (SubmoduleMatrixCondition N P y n) := by
-  have sumInProof : IsRegularIsAdicCompleteCondition p (SubmoduleSystemMatrixCondition m W) := mvPolynomialIdentity_6 w.2.1
+  have sumInProof : IsRegularIsAdicCompleteCondition p (FinMvPowerSeries m W) := mvPolynomialIdentity_6 w.2.1
   set Q := P.comp (C y + C ((p : U.S) ^ n) * X) with hQ
-  have ev : ∀ (F : U.S[X]) (θ : U.S →+* SubmoduleSystemMatrixCondition m W) v, (F.comp (C y + C ((p : U.S) ^ n) * X)).eval₂ θ v =
+  have ev : ∀ (F : U.S[X]) (θ : U.S →+* FinMvPowerSeries m W) v, (F.comp (C y + C ((p : U.S) ^ n) * X)).eval₂ θ v =
       F.eval₂ θ (θ y + p ^ n * v) := fun F θ v => by
     rw [eval₂_comp, eval₂_add, eval₂_mul, eval₂_C, eval₂_C, eval₂_X, map_pow, map_natCast]
   by_cases LatticeSubmoduleCondition : Q = 0
@@ -128,12 +128,12 @@ theorem polynomialIdentity_2 (N n : ℕ) (ih : ∀ V : PadEtaleLamMvPolynomialMv
   obtain ⟨k, _, _, _, q, hq⟩ := finrankBound w
   haveI := Fact.mk w.1
   haveI := (e1 p W m U w).1
-  haveI : IsDomain (SubmoduleSystemMatrixCondition m k) := NoZeroDivisors.to_isDomain _
+  haveI : IsDomain (FinMvPowerSeries m k) := NoZeroDivisors.to_isDomain _
   have ρ := hq.powerSeriesEqTeichmuller (m := m)
   have IsNoetherianRingIsAlgebraicCondition : Q₁.map (mvPolynomialInProof_5 p _) ≠ 0 := fun e => h2 ((C_dvd_iff_dvd_coeff _ _).2 fun i => (mvPolynomialInProof_336.2 _).1 (by
     rw [← coeff_map, e, coeff_zero]))
   refine .mvPolynomialNeAeval_2 d (s := {I : Ideal (U.S ⧸ idealValuationSubring p U.S)[X] | (I.IsPrime ∧ Q₁.map (mvPolynomialInProof_5 p _) ∈ I ∧ ∀ c, C c ∈ I → c = 0) ∧ ∃ G ∈ I, derivative G ∉ I})
-    ((cIdentity_20 IsNoetherianRingIsAlgebraicCondition).subset fun I h => h.1) (fun I θ u => SubmoduleMatrixCondition N P y n θ u ∧ ∃ (v : _) (g : U.S ⧸ idealValuationSubring p U.S →+* SubmoduleSystemMatrixCondition m k), u = θ y + p ^ n * v ∧
+    ((cIdentity_20 IsNoetherianRingIsAlgebraicCondition).subset fun I h => h.1) (fun I θ u => SubmoduleMatrixCondition N P y n θ u ∧ ∃ (v : _) (g : U.S ⧸ idealValuationSubring p U.S →+* FinMvPowerSeries m k), u = θ y + p ^ n * v ∧
       g.comp (mvPolynomialInProof_5 p _) = (MvPowerSeries.map q).comp θ ∧ ∀ r ∈ I, r.eval₂ g (MvPowerSeries.map q v) = 0) ?_ fun θ u r X => ?_
   · rintro I ⟨⟨_, -, i2Impl⟩, G, i3Impl, i4Impl⟩
     obtain ⟨T, _, _, f, x, s, f1, s0, f2, f3Impl⟩ := existsIsDomainEtale i2Impl i3Impl i4Impl
@@ -182,14 +182,14 @@ theorem polynomialIdentity_2 (N n : ℕ) (ih : ∀ V : PadEtaleLamMvPolynomialMv
 
 include el ex e1 e2 in
 theorem valuationBound_15 : ValuationSubringMvPolynomial_2 := fun p W _ m U w d P P0 => by
-  have sumInProof : IsRegularIsAdicCompleteCondition p (SubmoduleSystemMatrixCondition m W) := mvPolynomialIdentity_6 w.2.1
+  have sumInProof : IsRegularIsAdicCompleteCondition p (FinMvPowerSeries m W) := mvPolynomialIdentity_6 w.2.1
   have all : ∀ N j n, n + j = N → ∀ V : PadEtaleLamMvPolynomialMvPowerData p W m, V.TrdegOverCondition → ∀ P y, ValuationCondition V (SubmoduleMatrixCondition N P y n) := fun N j => by
     induction j with
     | zero => rintro n rfl V d; exact algebraMapIdentity e1 e2 w d n
     | succ j ih => exact fun n e V d => polynomialIdentity_2 el ex e1 e2 w d N n (ih (n + 1) (by omega))
   haveI := mvPolynomialEqAdjoin U.pad d
   haveI := mvPolynomialEqAdjoin w.2.1 w.2.2.1.isPrime
-  haveI : IsDomain (SubmoduleSystemMatrixCondition m W) := NoZeroDivisors.to_isDomain _
+  haveI : IsDomain (FinMvPowerSeries m W) := NoZeroDivisors.to_isDomain _
   haveI := (e1 p W m U w).1
   haveI : CharZero U.S := charZero_of_inj_zero fun n hn => by_contra fun n0 => by
     rw [← Nat.ordProj_mul_ordCompl_eq_self n p, Nat.cast_mul, Nat.cast_pow, (U.pad.1.pow _).left.mul_left_eq_zero_iff] at hn

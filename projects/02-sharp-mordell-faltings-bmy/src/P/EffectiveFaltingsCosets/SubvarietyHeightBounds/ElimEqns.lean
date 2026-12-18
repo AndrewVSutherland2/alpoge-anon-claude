@@ -158,9 +158,9 @@ theorem elimEqns [NumberField k] {g : ℕ} {θ : k} [Fintype ι] {ω : LogForms 
     rw [show Q ^ 4 = Q * Q * (Q * Q) by ring]
     exact Nat.le_mul_of_pos_right _ (Nat.mul_pos hQ1Impl hQ1Impl)
   have hSized_2 : 34 ≤ corollariesLogCotangent g := by linarith only [hQ, hMapSubLeIdentity, hAddBound_19, hQ1Impl]
-  have constantHImpl : g ≤ corollariesLogCotangent g := by linarith only [hQ, hMapSubLeIdentity, hAddBound_19, hgQImpl]
+  have argumentInProof_140 : g ≤ corollariesLogCotangent g := by linarith only [hQ, hMapSubLeIdentity, hAddBound_19, hgQImpl]
   have hN : (r + 1) * (Fintype.card (ArithmeticHyperbolicCarrier σ) * 4 + 1) ≤ Q * (5 * Q) := Nat.mul_le_mul (by omega) (by omega)
-  refine ⟨h1, ⟨μ, hμ, (Arithmetic.V.EffectiveForm.boundedDegree_2 Unit Unit g _ μ μ).1 constantHImpl arithmeticEffectiveForm_60, hHbasis_15⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨h1, ⟨μ, hμ, (Arithmetic.V.EffectiveForm.boundedDegree_2 Unit Unit g _ μ μ).1 argumentInProof_140 arithmeticEffectiveForm_60, hHbasis_15⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_option, Fintype.card_fin]
     have hNN := Nat.mul_le_mul hN hN
     have h2 : Fintype.card ι * (Fintype.card (ArithmeticHyperbolicCarrier σ) * 4 + 1) ≤ Q * (5 * Q) := Nat.mul_le_mul (by omega) (by omega)
@@ -178,7 +178,7 @@ theorem elimEqns [NumberField k] {g : ℕ} {θ : k} [Fintype ι] {ω : LogForms 
   · rintro ((⟨p, q⟩ | ⟨i, κ⟩ | ⟨l, s, t⟩) | p)
     · exact sizedInProof (sizedInProof_6 (sizedInProof_3 (sizedMvPolynomial_2 θ _) (sizedMvPolynomial_2 θ _)) (sizedInProof_3 (sizedMvPolynomial_2 θ _) (sizedMvPolynomial_2 θ _)))
         (by omega)
-    · exact sizedInProof (sizedMvPolynomial_3 _ (hρ i)) constantHImpl
+    · exact sizedInProof (sizedMvPolynomial_3 _ (hρ i)) argumentInProof_140
     · refine sizedInProof (?_ : Sized 3 θ (hNeBoundedDegree (k := k) l s t)) (by omega)
       fin_cases t
       · show Sized 3 θ (Y (l, some (s, 0)) * Y (l, some (s, 1)) - Y (l, none) ^ 2 : MvPolynomial _ k)

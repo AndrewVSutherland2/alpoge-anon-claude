@@ -22,7 +22,7 @@ def RangePrimeCondition : Prop :=
 open scoped Classical in
 def CastRingHomSeparableCondition_20 : Prop :=
   ∀ (f : ℤ[X]) (η : ℝ), (f.map (Int.castRingHom ℚ)).Separable → 1 ≤ f.natDegree → 0 < η → η ≤ 1 / 8 →
-    (∃ C : ℝ, ∀ X : ℕ, (heightOneSpectrumValuation_4 f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
+    (∃ C : ℝ, ∀ X : ℕ, (largePrimeSquareCount f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
     ∃ (z₀ : ℕ) (K : ℝ), ∀ z : ℕ, z₀ ≤ z → ∃ C : ℝ, ∀ X : ℕ,
       ∑ p ∈ Finset.range (X + 1) with
           ((p : ℕ).Prime ∧ f.eval ((p : ℕ) : ℤ) ≠ 0 ∧ ∃ l : ℕ, l.Prime ∧ z < l ∧ (l : ℤ) ^ 2 ∣ f.eval ((p : ℕ) : ℤ)),
@@ -51,7 +51,7 @@ def SummablePrimeCondition : Prop :=
 
 def CastRingHomSeparableCondition_19 : Prop :=
   ∀ (f : ℤ[X]) (η : ℝ), (f.map (Int.castRingHom ℚ)).Separable → 1 ≤ f.natDegree → LocallySquarefreeOnUnits f → 0 < η →
-    η ≤ 1 / 8 → (∃ C : ℝ, ∀ X : ℕ, (heightOneSpectrumValuation_4 f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
+    η ≤ 1 / 8 → (∃ C : ℝ, ∀ X : ℕ, (largePrimeSquareCount f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
       {p : ℕ | p.Prime ∧ Squarefree (f.eval (p : ℤ))}.Infinite
 
 end Arithmetic.PolynomialAbcCorollaries

@@ -9,7 +9,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
   intro finrankCastPos G G' lamTop wide algebra short bound γ α β σ _ _ _ _ den num e u n k d a a' κ E g
     r₁ hn hsize hden hnum hr₁
   classical
-  have hG : ValuationCondition G := lamTop.1
+  have hG : IsGrowthFunction G := lamTop.1
   have hg1 : 1 ≤ g := by omega
   set r : ℝ := min r₁ 1 with aevalCoeff_6
   have hMulBound_24 : (1 : ℝ) ≤ g := by exact_mod_cast hg1
@@ -35,7 +35,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
   set T : ℕ := k + a * k + (d + 1 + E) * PullBindCondition + 2 * W₀ with hT
   set A : ℕ := c₀ * T + 1 + a' * W₀ + d * a' * W₀ with hA
   set Γ : ℕ → ℕ := fun j => 4 * A * g * (4 * W₀ * d * g + 1) ^ j with hΓ
-  have hPullEqSubmoduleSystem : ∀ j, (A : ℝ) + W₀ * d * ∑ i ∈ Finset.range j, (Γ i : ℝ) ≤ r / 4 * Γ j :=
+  have argumentInProof_301 : ∀ j, (A : ℝ) + W₀ * d * ∑ i ∈ Finset.range j, (Γ i : ℝ) ≤ r / 4 * Γ j :=
     rangeLeMul_2 A W₀ d g hr
   set rangeInProof_120 : ℕ := ∑ j ∈ Finset.range d, Γ j with hRangeEqBy_7
   set K₁ : ℕ := k + d * (2 * PullBindCondition + W₀ + m * W₀ + m.factorial) with hK₁
@@ -66,7 +66,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
     have h2 := bLePow hG 2 g
     have h4 := bLePow hG 4 g
     have h8Impl := bLePow hG 8 g
-    have hMBound : m ≤ G^[3] g := hmle.trans (derivIdealSheafIterate_pow_le hG (add_memInProof hG hValueNonneg_22 h1) algebraMapInProof_146)
+    have hMBound : m ≤ G^[3] g := hmle.trans (pow_le_iterate_max_succ hG (add_memInProof hG hValueNonneg_22 h1) algebraMapInProof_146)
     have hPowEqPowBound_47 : addSubgroupLam ≤ G^[5] g := powBoundInProof_4 hG (xLePow_4 hG (add_memInProof hG hd0Impl hMBound) le_rfl)
     have hPowEqPowBound_52 : N₂ ≤ G^[3] g := powBoundInProof_4 hG (add_memInProof hG (h0 g le_rfl) h1)
     have hHmonoIdentity_5 : c₀ ≤ G^[2] g :=
@@ -91,7 +91,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
         exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega)
           (Finset.mem_range.mp hj).le)
       exact hle.trans ((mulLeMax hG hd0Impl (mulLeMax hG (mulLeMax hG (mulLeMax hG h4 hPowEqAddMem_3) (h0 g le_rfl))
-        (derivIdealSheafIterate_pow_le hG hPowEqAddMem_16 hd0Impl))).trans (powBoundInProof_6 hG (by norm_num) g))
+        (pow_le_iterate_max_succ hG hPowEqAddMem_16 hd0Impl))).trans (powBoundInProof_6 hG (by norm_num) g))
     have hPowEqPowBound_40 : k₀ ≤ G^[19] g := powBoundInProof_4 hG ((add_memInProof hG (xLePow_4 hG
       (add_memInProof hG (h0 g le_rfl) (h0 g le_rfl)) (by norm_num : 1 ≤ 1) |>.trans' (by omega)) hRangeEqBy_7).trans
       (powBoundInProof_6 hG (by norm_num) g))
@@ -113,7 +113,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
     have hRangeInclusionIdentity_2 : X ≤ G^[30] g := (add_memInProof hG (add_memInProof hG (add_memInProof hG (add_memInProof hG (add_memInProof hG hd0Impl
       hcard1) hcard2) hn0Impl) (add_memInProof hG hd0Impl h1)) hPowEqAddMem_17).trans (powBoundInProof_6 hG (by norm_num) g)
     have hR : R ≤ G^[40] g := (add_memInProof hG (add_memInProof hG (mulLeMax hG (mulLeMax hG h4 (h0 g le_rfl))
-      (add_memInProof hG hPowEqPowBound_47 h1)) (add_memInProof hG (mulLeMax hG (mulLeMax hG h8Impl hE0) (derivIdealSheafIterate_pow_le hG hd0Impl h2)) h1))
+      (add_memInProof hG hPowEqPowBound_47 h1)) (add_memInProof hG (mulLeMax hG (mulLeMax hG h8Impl hE0) (pow_le_iterate_max_succ hG hd0Impl h2)) h1))
       (mulLeMax hG (add_memInProof hG hPowEqPowBound_52 h1) (powBoundInProof_4 hG hRangeInclusionIdentity_2))).trans
       (powBoundInProof_6 hG (by norm_num) g)
     have hj := lamTop.2 g
@@ -155,7 +155,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
     have h3 := mul_le_mul_of_nonneg_left hWideIdentity (by positivity : (0 : ℝ) ≤ N₂ + 1)
     linarith
   refine ⟨ρ, ?_, wittVectorDivisibility_2 finrankCastPos hG wide algebra short bound den num e u hn hg1
-    (by omega) (by omega) hden hnum hr0 hr1 (min_le_left _ _) hCLeSetoidSmul monicInProof_36 hSumMemRange hT hA hPullEqSubmoduleSystem hK₁ le_rfl
+    (by omega) (by omega) hden hnum hr0 hr1 (min_le_left _ _) hCLeSetoidSmul monicInProof_36 hSumMemRange hT hA argumentInProof_301 hK₁ le_rfl
     hValuePos_46 kInProof algebraMapInProof_148 algebraMapInProof_170 hEqInProof_46 hWideBound⟩
   rw [hρ, mul_one_div, le_div_iff₀ hIdealEqPosOfNeZero, one_mul]
   exact_mod_cast isOfFinAddOrderInProof_5

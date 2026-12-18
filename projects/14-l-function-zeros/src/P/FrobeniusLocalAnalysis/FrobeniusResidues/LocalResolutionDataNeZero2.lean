@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataStar
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FrameIdentity
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ZMODLtPow
-public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrobeniusResidues.OtherIndices
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ResidualByPow
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.SubgroupIffMatrix
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.AtTopAlgebraMap
@@ -68,7 +68,7 @@ theorem powBoundInProof_1213 {K Z T : ℝ} {k n₀ M k₀ : ℕ} (hK : K ≤ n�
 
 set_option maxHeartbeats 800000 in
 open Classical in
-theorem localResolutionDataNeZero_8 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataNeZero_8 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ) (x y : ι)
       (i j Q : ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z))
       (τ τ' : L ≃ₐ[ℚ] L) (j₁ j₂ : ℕ),
@@ -151,7 +151,7 @@ theorem localResolutionDataNeZero_8 (hH : QuantitativeImpl.NeZeroMeasurableCondi
   have hZLePow : E.Z ≤ E.Z ^ M := by simpa using pow_le_pow_right₀ hZ1 (show 1 ≤ M by omega)
   have ncardInProof_5 : E.Z ^ k₀ ≤ E.sc.T := (epInProof_3 k₀ (by omega)).2.1
   have hExpBound_10 : E.Z ^ (10 * M) ≤ E.sc.T := (epInProof_3 (10 * M) (by omega)).2.1
-  let Q' : ResidueInvariance.NeZeroAlgebraicNumbersToExtData E.w (UltrafilterTendstoAtTopRepData.depth E.sc m) E.g E.matrixInProof_11 (ArtinLSeriesLocalResolutionData x y) (∀ z : ArtinLSeriesLocalResolutionData x y, expIdentity E.w.D (q z.1))
+  let Q' : ResidueInvariance.NeZeroAlgebraicNumbersToExtData E.w (UltrafilterTendstoAtTopRepData.depth E.sc m) E.g E.matrixInProof_11 (OtherIndices x y) (∀ z : OtherIndices x y, expIdentity E.w.D (q z.1))
       (expIdentity E.w.D (q y)) (q x) (elimInProof_113 q x y) C E.S :=
     { D := D
       E := G
@@ -176,7 +176,7 @@ theorem localResolutionDataNeZero_8 (hH : QuantitativeImpl.NeZeroMeasurableCondi
       resIdentity_12 := fun v => by rw [hLogBoundAlgebraicNumbers_2]; exact ((algebraMapInProof_147 (ul v)).1).trans ((algebraMapInProof_147 (ul c₀)).1).symm
       resIdentity_15 := fun v => by rw [hLogBoundAlgebraicNumbers_2]; exact ((algebraMapInProof_147 (ul v)).2.1).trans ((algebraMapInProof_147 (ul c₀)).2.1).symm
       lowIdentity := fun v => by rw [hLogBoundAlgebraicNumbers_2]; exact ((algebraMapInProof_147 (ul v)).2.2).trans ((algebraMapInProof_147 (ul c₀)).2.2).symm
-      u' := E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X
+      u' := E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X
       toExtInProof_5 := hUpdateApply_15
       v₁ := v₁
       realInProof_3 := (E.Z ^ k₀)⁻¹
@@ -238,10 +238,10 @@ theorem localResolutionDataNeZero_8 (hH : QuantitativeImpl.NeZeroMeasurableCondi
               exact Real.rpow_le_rpow (by positivity) (by rw [← pow_mul, mul_comm]; exact hExpBound_10) (by positivity)
       powIdentity_12 := ⟨by rw [hDX]; exact hUpdateApply_8, by rw [hPowEqLtTwoPowSelf_2]; exact hUpdateApply_4⟩ }
   have hcmp : conePairing (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q (Function.update X x (E.w.submoduleSubfieldZMod 1 (X x) fun o => ul c₀ * E.w.submoduleInProof_5 1 (X y) o)))) (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F' (t z).2)) q (Function.update X x (E.w.submoduleSubfieldZMod 1 (X x) fun o => ul c₀ * E.w.submoduleInProof_5 1 (X y) o)))) ≤
-      conePairing (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q (Function.update X x (E.w.submoduleSubfieldZMod 1 (X x) fun o => ul c₀ * E.w.submoduleInProof_5 1 (X y) o)))) (E.S.polynomialIdentity (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) +
+      conePairing (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q (Function.update X x (E.w.submoduleSubfieldZMod 1 (X x) fun o => ul c₀ * E.w.submoduleInProof_5 1 (X y) o)))) (E.S.polynomialIdentity (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) +
         K * (E.Z ^ M) ^ K * ((E.Z ^ k₀)⁻¹ + E.sc.T⁻¹) ^ ((1 : ℝ) / 8) := by
     rw [← hLogBoundAlgebraicNumbers_2]
-    exact hK E.w (UltrafilterTendstoAtTopRepData.depth E.sc m) E.g E.matrixInProof_11 (ArtinLSeriesLocalResolutionData x y) _ _ (q x) (elimInProof_113 q x y) C E.cp E.p E.S Q'
+    exact hK E.w (UltrafilterTendstoAtTopRepData.depth E.sc m) E.g E.matrixInProof_11 (OtherIndices x y) _ _ (q x) (elimInProof_113 q x y) C E.cp E.p E.S Q'
   rw [hx0] at hcmp
   have hErrBound := powBoundInProof_1213 (K := K) (T := E.sc.T) (k := k) (M := M) (Nat.le_ceil K) hK1 hZ2 rfl ncardInProof_5
   have ht1Impl : (fun z => E.idealInclusion (F ((Function.update (Function.update t x (i + 1, j)) y (i, j + 1)) z).1)) =
@@ -253,9 +253,9 @@ theorem localResolutionDataNeZero_8 (hH : QuantitativeImpl.NeZeroMeasurableCondi
       · subst hzx; simp [Function.update_apply, hzy, htx]
       · simp [Function.update_apply, hzy, hzx]
   have ht2Impl : (fun z => E.idealInclusion (F' ((Function.update (Function.update t x (i + 1, j)) y (i, j + 1)) z).2)) =
-      artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y := by
+      swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y := by
     funext z
-    unfold artinLSeriesLocalResolutionData_5
+    unfold swapEntries
     by_cases hzy : z = y
     · subst hzy; simp [Function.update_apply, Ne.symm hxy, htx]
     · by_cases hzx : z = x

@@ -67,14 +67,14 @@ theorem maxDistinct (errInProof_16 : NumberFieldPrimeCondition_2) {K : Type} [Fi
       · exact hSp 2 l hl
       · exact hSp 3 l hl
   have hd1Impl : (1 : ℝ) ≤ finrank ℚ K := by exact_mod_cast Module.finrank_pos
-  have differentiableOnEqExp : ∀ n : ℕ, 0 ≤ Real.log n := fun n => Real.log_natCast_nonneg n
+  have argumentInProof_397 : ∀ n : ℕ, 0 ≤ Real.log n := fun n => Real.log_natCast_nonneg n
   have hFactorialIdentity_2 : ∑ l ∈ T, Real.log l ≤ 8 * finrank ℚ K * (h + 9) := by
     have epsInProof_12 : ∑ l ∈ ({2, 3} : Finset ℕ), Real.log l = Real.log 2 + Real.log 3 := by
       rw [Finset.sum_pair (by norm_num)]; norm_num
-    have hu := sumBound_55 {2, 3} (S 0 ∪ S 1 ∪ S 2 ∪ S 3) differentiableOnEqExp
-    have hu1 := sumBound_55 (S 0 ∪ S 1 ∪ S 2) (S 3) differentiableOnEqExp
-    have hu2 := sumBound_55 (S 0 ∪ S 1) (S 2) differentiableOnEqExp
-    have hu3 := sumBound_55 (S 0) (S 1) differentiableOnEqExp
+    have hu := sumBound_55 {2, 3} (S 0 ∪ S 1 ∪ S 2 ∪ S 3) argumentInProof_397
+    have hu1 := sumBound_55 (S 0 ∪ S 1 ∪ S 2) (S 3) argumentInProof_397
+    have hu2 := sumBound_55 (S 0 ∪ S 1) (S 2) argumentInProof_397
+    have hu3 := sumBound_55 (S 0) (S 1) argumentInProof_397
     have hs := hsum
     rw [Fin.sum_univ_four] at hs
     have hm := mul_le_mul_of_nonneg_left hs (by positivity : (0 : ℝ) ≤ 2 * finrank ℚ K)

@@ -50,10 +50,10 @@ lemma toSubringLocalRing (hO : SubringIsDedekindDomainCondition) (liminfInProof 
     ((genericPoint_spec C.X).mem_open_set_iff U.isOpen).mpr ⟨x, trivial, hx⟩
   have hordle : ∀ f ∈ B, f ∈ localRing x := fun f hf =>
     ((hS F C.X C.hom U hgen).2.1 f).1 (hB ▸ hf) x hx
-  have hIsDedekindDomainIdentity_2 : IsDedekindDomain B.toSubring := hopenInProof
+  have argumentInProof_288 : IsDedekindDomain B.toSubring := hopenInProof
   have hFrMembership : IsFractionRing B.toSubring C.field := hfr
   have hBMemW : ((B.toSubring : Subring C.field) : Set C.field) ⊆ W := fun f hf => hW.1 (hordle f hf)
-  obtain ⟨hunit, hHunitField⟩ := (hO C.field B.toSubring hIsDedekindDomainIdentity_2 hFrMembership).2.2 W hBMemW
+  obtain ⟨hunit, hHunitField⟩ := (hO C.field B.toSubring argumentInProof_288 hFrMembership).2.2 W hBMemW
   refine ⟨?_, fun hNeInProof => (hHunitField hNeInProof).2⟩
   ext f
   constructor

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.CutOutInWeight
+public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLeTwoPow
 import P.Framework.DyadicCycleBound.SumProductFormulas.AddIdentity
 
 @[expose] public section
@@ -124,7 +124,7 @@ private lemma termInProof_3 (h : B.Spec lo hi acc I) (x : X) (s : BsImpl J z) :
 private lemma termInProof_2 (x : X) (s : BsImpl J z) : CoeffSupportCondition i (i + 1) (B.term lo hi i I x s) := by
   rcases s with j | _ | d
   · exact (CoeffSupportCondition.natAbsMvPolynomial _).mul (monoInProof_3 _ le_rfl i.lt_succ_self)
-  · exact (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio
+  · exact (SignTypeExactsCondition.adjoinEqTop _).epImpl
   · exact monoInProof_3 _ le_rfl i.lt_succ_self
 
 variable [Fintype Bl] {κ : ℕ}
@@ -217,7 +217,7 @@ theorem termSumInProof [Fintype Bl] {B : FamElimInrDepNilData X J z} {lo hi acc 
     {p : AddMonoidAlgebraData} (h1 : p.e + 2 * card Bl ≤ acc * κ) (h2 : lo * card Bl ≤ p.b) (h3 : p.ζ + lo * card Bl ≤ hi * κ)
     (x : Bl → X) (h4 : ∀ s, idealEqLog D (B.matrixNeNatAbs lo hi i κ I x s) ≤ 2 ^ p.m) :
     ConstVarSaturationData D i p (∀ b, I (x b)) (B.matrixNeNatAbs lo hi i κ I x) where
-  maxWronskianRatio _ := CoeffSupportCondition.mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (CoeffSupportCondition.inlMemInr fun _ _ => termInProof_2 _ _)
+  maxWronskianRatio _ := CoeffSupportCondition.mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (CoeffSupportCondition.inlMemInr fun _ _ => termInProof_2 _ _)
   sum := sumIdentity_338 h x
   small := (cardAcc h x).trans (by
     rw [div_le_div_iff₀ (by positivity) (by positivity), ← pow_add, one_mul, add_comm]

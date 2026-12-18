@@ -55,13 +55,13 @@ def MvPolynomialExpCondition : Prop := ∀ (A : Type) (X S D : Set A) (𝓕 : Se
   SiegelModularVarieties.F.ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra → subMembershipSubalgebra S → D ⊆ S → (∀ Z Z', Closed X 𝓕 Z → Closed X 𝓕 Z' → Z ⊆ S → Z ∩ D ⊆ Z' → Z ⊆ Z') →
   SiegelModularVarieties.F.EmptyClosedUnionDimData D 𝓕 ∧ (∀ W, Subvariety X 𝓕 W → W ⊆ S → Subvariety D 𝓕 (W ∩ D)) ∧ chains D 𝓕 D = chains X 𝓕 S ∧
     SiegelModularVarieties.F.ClosedConditionIsLeastCondition D 𝓕 (fun Y => ∃ T, subMembershipSubalgebra T ∧ T ⊆ S ∧ Y = T ∩ D) ∧
-    (ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra → ClosedConditionCondition_2 D 𝓕 fun Y => ∃ T, subMembershipSubalgebra T ∧ T ⊆ S ∧ Y = T ∩ D)
+    (OptFinite X 𝓕 subMembershipSubalgebra → OptFinite D 𝓕 fun Y => ∃ T, subMembershipSubalgebra T ∧ T ⊆ S ∧ Y = T ∩ D)
 def IsAlgClosedMvPolynomialCondition : Prop := ∀ g (𝔥 : Lie g) (G : Type) [Group G] (a : G → Pt g → Pt g) j w G₀ M 𝒯, mvPolynomialInProof_2 𝔥 a j w G₀ M 𝒯 →
   ∀ f ∈ formsImpl 𝔥 a j w ⊤, ∀ τ₀ ∈ existsSurjectiveMapRingHom 𝔥, f τ₀ ≠ 0 → ∃ k f', IsFormImpl 𝔥 a j w ⊤ k f' ∧ f' τ₀ ≠ 0 ∧
     (∀ τ ∈ existsSurjectiveMapRingHom 𝔥, f τ = 0 → f' τ = 0) ∧ ∃ C : ℝ, ∀ τ ∈ existsSurjectiveMapRingHom 𝔥, ‖f' τ‖ ^ 2 * (τ.map im).det ^ (w * k) ≤ C
-def HImageDisjointAckConditionCondition : Prop := LieCoreConditionCondition → LieMvPolynomialCondition_3 → PtsTailGtCondition → IsDomainHenselianLocalRingCondition → IsAlgClosedDenCondition → MvPolynomialExpCondition → QuantitativeImpl
+def HImageDisjointAckConditionCondition : Prop := LieCoreConditionCondition → LieMvPolynomialCondition_3 → PtsTailGtCondition → IsDomainHenselianLocalRingCondition → IsAlgClosedDenCondition → MvPolynomialExpCondition → ZilberPinkOnSubdomains
 
-example {A : Type} (X : Set A) 𝓕 subMembershipSubalgebra : ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra = SiegelModularVarieties.F.ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra ∧
+example {A : Type} (X : Set A) 𝓕 subMembershipSubalgebra : OptFinite X 𝓕 subMembershipSubalgebra = SiegelModularVarieties.F.OptFinite X 𝓕 subMembershipSubalgebra ∧
   AtypFinite X 𝓕 subMembershipSubalgebra = SiegelModularVarieties.F.AtypFinite X 𝓕 subMembershipSubalgebra := ⟨rfl, rfl⟩
 
 end SubdomainZilberPink

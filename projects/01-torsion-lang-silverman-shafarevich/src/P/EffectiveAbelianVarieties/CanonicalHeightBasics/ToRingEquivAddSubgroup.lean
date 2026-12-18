@@ -42,7 +42,7 @@ theorem logHeightLeFinrank_2 (idealInProof_2 : FactorialAckCondition) {c R : ℕ
 end CanonicalHeights.P.SymMulLtMulIffLeftTheory
 
 open CanonicalHeights.P.SymMulLtMulIffLeftTheory Module Matrix in
-theorem CanonicalHeights.P.canonicalHeights_13 (idealInProof_2 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (aevalEqSpan : CanonicalHeights.SubmonoidCondition) (canonicalHeights_14 : CanonicalHeights.SubmoduleCardCondition_9) (proveClosedDistanceConstraints : CanonicalHeights.ValuationSubringCondition_2) (sep : CanonicalHeights.PolynomialNatDegreeCondition) (minpolyIdentity : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) (matrixMembership : CanonicalHeights.FinrankValuationConditionCondition) : CanonicalHeights.InjectiveSubringMonomialCondition := by
+theorem CanonicalHeights.P.canonicalHeights_13 (idealInProof_2 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (aevalEqSpan : CanonicalHeights.SubmonoidCondition) (canonicalHeights_14 : CanonicalHeights.SubmoduleCardCondition_9) (argumentInProof_154 : CanonicalHeights.ValuationSubringCondition_2) (sep : CanonicalHeights.PolynomialNatDegreeCondition) (minpolyIdentity : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) (matrixMembership : CanonicalHeights.FinrankValuationConditionCondition) : CanonicalHeights.InjectiveSubringMonomialCondition := by
   intro ι T D _ _ _ k R β x ξ τ m K G _ ρ ψ S t H i t0 j h
   obtain ⟨L, E, e, starIdentitySubEqAddNeg, b⟩ := minpolyIdentity ι T D k R β x ξ τ m
   obtain ⟨⟨-, q1Impl⟩, q2Impl⟩ := canonicalHeights_12 ι T D k R β x ξ τ m L E e
@@ -64,8 +64,8 @@ theorem CanonicalHeights.P.canonicalHeights_13 (idealInProof_2 : CanonicalHeight
     induction u using AddSubgroup.closure_induction with
     | mem a u => exact ⟨(h a u).1, (h a u).2.1⟩
     | zero => exact ⟨fun s => map_zero _, by rw [map_zero]; exact starIdentitySubEqAddNeg⟩
-    | add a a' _ _ p p' => exact ⟨fun s => by rw [map_add, p.1, p'.1], by rw [map_add]; exact ((proveClosedDistanceConstraints ι T x L c).2 k e.subalgebraInProof_26 _ _ p.2 p'.2).1⟩
-    | neg a _ p => exact ⟨fun s => by rw [map_neg, p.1], by rw [map_neg, ← zero_sub]; exact ((proveClosedDistanceConstraints ι T x L c).2 k e.subalgebraInProof_26 _ _ starIdentitySubEqAddNeg p.2).2⟩
+    | add a a' _ _ p p' => exact ⟨fun s => by rw [map_add, p.1, p'.1], by rw [map_add]; exact ((argumentInProof_154 ι T x L c).2 k e.subalgebraInProof_26 _ _ p.2 p'.2).1⟩
+    | neg a _ p => exact ⟨fun s => by rw [map_neg, p.1], by rw [map_neg, ← zero_sub]; exact ((argumentInProof_154 ι T x L c).2 k e.subalgebraInProof_26 _ _ starIdentitySubEqAddNeg p.2).2⟩
   have ws : ∀ a : submoduleInProof_6 S n, a.1 ∈ AddSubgroup.closure S := by
     rintro ⟨_, l, -, u, rfl⟩
     exact list_sum_mem fun a p => (u a p).elim (fun z => AddSubgroup.subset_closure z) fun z => neg_mem_iff.1 (AddSubgroup.subset_closure z)

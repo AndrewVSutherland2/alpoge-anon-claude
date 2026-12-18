@@ -139,7 +139,7 @@ theorem impArithmeticGt (hB : ∀ g, 1 ≤ B g) (hS : ∀ g, 4 * g + 2 ≤ S g) 
       m * (B g * (d * (1 + Real.log d) ^ B g + L) + d) / d + (4 * g + 2) * Real.log (N g) + 1) :
     IsCMConditionIsAlgebraicCondition (fun g _ => E g) fun g _ d L => logInProof_45 (E g) d L := by
   intro g P T m k r f p q hF hD hP hq F _ _ y hy
-  refine (h g P T m k r f p q hF hD hP hq F y hy).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof
+  refine (h g P T m k r f p q hF hD hP hq F y hy).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof
     (addLeE (hB g) (by have := hS g; omega) (hE g))) fun hH => hH.trans (add_le_add le_rfl ?_)
   exact logBound_673 (by have := hF.2.1; omega) (hB g) (hS g) (hE g) Module.finrank_pos (PairLiftTheory.logNonneg_2 F)
     (Real.log_natCast_nonneg _) (logBound_449 _)
@@ -151,7 +151,7 @@ theorem valuationLtOne_14 {Q : ℕ → ∀ (P : Pair) (_ : ℕ), (Fin (P.n + 1) 
     PairAlgebraicIndependentCondition Q E (fun g _ => E g) fun g d L => logInProof_45 (E g) d L := by
   intro g P T m f hF hQ hI F _ _ y hy
   have hS₁ : 1 ≤ S g := by have := hS g; omega
-  refine (h g P T m f hF hQ hI F y hy).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof (addLeE (hB g) hS₁ (hE g)))
+  refine (h g P T m f hF hQ hI F y hy).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof (addLeE (hB g) hS₁ (hE g)))
     fun hH => hH.trans (add_le_add ?_ ?_)
   · exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (sLeE (hB g) (hE g))) (PairLiftTheory.valueNonneg_40 P y)
   · exact logBound_651 (hB g) hS₁ (hC g) (hE g) Module.finrank_pos (PairLiftTheory.logNonneg_2 F)
@@ -160,7 +160,7 @@ theorem valuationLtOne_14 {Q : ℕ → ∀ (P : Pair) (_ : ℕ), (Fin (P.n + 1) 
 theorem addGt_47 (hE : ∀ g, E g ≤ E' g) (h : NumberFieldIdealCondition_6 (fun g _ => E g) fun g d L => logInProof_45 (E g) d L) :
     NumberFieldIdealCondition_6 (fun g _ => E' g) fun g d L => logInProof_45 (E' g) d L := by
   intro g k _ _ θ V b hb n m T f w t h1 h2 h3 h4 h5 h6Impl F _ _ _ x hx hxb
-  exact (h g k θ V b hb n m T f h1 h2 h3 h4 h5 h6Impl F x hx hxb).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof (hE g))
+  exact (h g k θ V b hb n m T f h1 h2 h3 h4 h5 h6Impl F x hx hxb).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof (hE g))
     fun hH => hH.trans (logLeAddOfNonnegRightLe (hE g) Module.finrank_pos (PairLiftTheory.logNonneg_2 F))
 
 theorem elimInProof_3 {T : ℕ → ℕ → ℕ} (hT : ∀ g d, 1 ≤ T g d) (hS : ∀ g, 4 * g + 2 ≤ S g)
@@ -168,7 +168,7 @@ theorem elimInProof_3 {T : ℕ → ℕ → ℕ} (hT : ∀ g d, 1 ≤ T g d) (hS 
     (h : IsCMConditionIsAlgebraicCondition (fun g d => T g d + C g) fun g m d L => m * (L + T g d) / d + (4 * g + 2) * Real.log (N g) + 1) :
     DivisorialModels.PairMvPolynomialCondition E := by
   intro g P T' m k r f p q hF hD hP hq F _ _ y hy
-  refine (h g P T' m k r f p q hF hD hP hq F y hy).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof
+  refine (h g P T' m k r f p q hF hD hP hq F y hy).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof
     (addLeE (hT g _) (by have := hS g; omega) (hE g _))) fun hH => hH.trans (add_le_add le_rfl ?_)
   exact logLeAdd_21 (by have := hF.2.1; omega) (hT g _) (hS g) (hE g _) Module.finrank_pos (logBound_449 _)
 

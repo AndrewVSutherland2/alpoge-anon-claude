@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -59,4 +59,4 @@ theorem intNormMemM {K E : Type} [Field K] [NumberField K] [Field E] [NumberFiel
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

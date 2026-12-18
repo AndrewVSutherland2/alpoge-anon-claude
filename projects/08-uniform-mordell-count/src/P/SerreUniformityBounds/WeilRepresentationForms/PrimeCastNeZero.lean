@@ -187,7 +187,7 @@ private theorem exists_liftImpl {p : ℕ} [Fact p.Prime] {G : Type} [AddCommGrou
   · rw [hg, map_zero, map_zero, map_zero]
   · rw [hg, map_add e₂, map_add φ, map_add e₁, hg, hg]
 
-private theorem existsEqOneOrSelfOfDvdDvdOfModEqZero (p : ℕ) (hp : p.Prime) (memComplSingletonIff : 20 ≤ p) :
+private theorem existsEqOneOrSelfOfDvdDvdOfModEqZero (p : ℕ) (hp : p.Prime) (argumentInProof_436 : 20 ≤ p) :
     ∃ n s k, CorollariesCondition_3 p n s k := by
   have h2 : p % 2 = 1 := by
     by_contra h
@@ -304,7 +304,7 @@ theorem primeCastNeZero : CorollariesCondition_90 := by
   by_cases hj : 0 ≤ vAdd w (jInv W)
   · nlinarith
   push Not at hj
-  obtain ⟨v, hvImpl, hFInProof_2, isDedekindDomainHeightOneSpectrum_8⟩ := ToNontriviallyNormedFieldZpowMulTheory_2.subLeVAdd w p hp hw
+  obtain ⟨v, hvImpl, hFInProof_2, argumentInProof_385⟩ := ToNontriviallyNormedFieldZpowMulTheory_2.subLeVAdd w p hp hw
   set N : ℝ := (Ideal.absNorm w.asIdeal : ℝ) with hXIdentity_2
   have hN1 : 1 < N := by
     have := NumberField.HeightOneSpectrum.one_lt_absNorm w
@@ -448,7 +448,7 @@ theorem primeCastNeZero : CorollariesCondition_90 := by
         ring
       obtain ⟨c, hc⟩ := hdvd
       rw [hc, pow_mul, rpowLeRpowOfExponentLe, one_pow]
-  have h1 := isDedekindDomainHeightOneSpectrum_8 ζ rpowLeRpowOfExponentLe hζ1 hpm1
+  have h1 := argumentInProof_385 ζ rpowLeRpowOfExponentLe hζ1 hpm1
   have h2 := ToNontriviallyNormedFieldZpowMulTheory_2.vAddLeFinrank w p hp
   omega
 

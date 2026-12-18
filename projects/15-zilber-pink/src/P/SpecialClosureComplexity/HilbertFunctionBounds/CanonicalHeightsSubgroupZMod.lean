@@ -14,18 +14,18 @@ def evalGt_3 {X : Prop} {α β : Type} {P : α → β → Prop} (_ : X → ∃ a
 def sizedMatrix_2 {X : Prop} {α β γ : Type} {P : α → β → γ → Prop} (_ : X → ∃ a b c, P a b c) := P
 variable (S : EvenAevalIdentityValuationData) (D D' : Dt) (U₀ : CoeffConstantZeroCondition D.n) (factInProof_3 : CoeffConstantZeroCondition D'.n) (n f R : ℕ)
 
-def subgroupSubalgebraSubmonoid := valuationLePow fun h : E.EqvSymCondition => h
+def subgroupSubalgebraSubmonoid := valuationLePow fun h : E.ChebotarevBound => h
 def addBoundEvalGt_2 := valuationLePow fun h : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed => h
 def addBoundEvalGt := valuationLePow fun h => SpecialClosureComplexity.MaxStepsIsLeTheory.existsNcardIsIntegral h n
 def AddBoundEvalGtCondition : Prop := ∀ n (ε : FlipCondition n ℂ), valuationLePow (fun h => B.addBound_120 h ε) (2 * n ^ 2)
 def evalGtSubgroupZMod := evalGt_3 fun h : SpecialClosureComplexity.NumberFieldPrimeCondition S ∧ CastAddCondition D => h.1 D h.2
 def submoduleMvPolynomial_6 := valuationLePow fun h : AdelicGaloisAction.MatrixCondition_3 => h D
 def IsAlgebraicSubringCondition_3 (r₀ : ℕ) [Fact r₀.Prime] := sizedMatrix_2 fun h : ToMonoidHomUnderTheory.PrimeTopCondition S ∧ CastAddCondition D ∧ 2 < r₀ => h.1 D h.2.1 r₀ h.2.2
-def SubringSubalgebraCondition_8 (r₀ : ℕ) [Fact r₀.Prime] := evalGt_3 fun h : PadicFrobenius.BoxSubmoduleCondition S ∧ NumberFieldDifferentiableOnCondition ∧ CastAddCondition D ∧ Lie.SubmoduleColIdentityCondition D.L ∧ 2 < r₀ => h.1 h.2.1 D h.2.2.1 h.2.2.2.1 r₀ h.2.2.2.2
+def SubringSubalgebraCondition_8 (r₀ : ℕ) [Fact r₀.Prime] := evalGt_3 fun h : PadicFrobenius.BoxSubmoduleCondition S ∧ UniformZeroFreeStrip ∧ CastAddCondition D ∧ Lie.SubmoduleColIdentityCondition D.L ∧ 2 < r₀ => h.1 h.2.1 D h.2.2.1 h.2.2.2.1 r₀ h.2.2.2.2
 def SubMembershipArithmeticAction_7 (C : ℕ) : Prop := ∀ x ∈ D.X, ∃ γ ∈ D.subMembership 3, ∀ U N, D.SubSubmoduleCondition U (arithmeticAction γ x) → D.MatrixSubmoduleCondition U N →
   ∃ v, D.AddSubmonoidFormIsHomogeneousData U N v ∧ ∀ i j, |(v i j : ℝ)| ≤ (C * N ^ 2 : ℕ)
 def TotalDegreeCondition : Prop := D.n ≤ R ∧ ∀ i j k, (D.L.c i j k).natAbs ≤ R
-def SubmoduleSubmoduleCondition : Prop := ContainsSpecialLinearImpl R ∧ (∃ c ≤ R, subgroupSubalgebraSubmonoid c) ∧ ∃ c ≤ R, addBoundEvalGt_2 c
+def SubmoduleSubmoduleCondition : Prop := IsLarge R ∧ (∃ c ≤ R, subgroupSubalgebraSubmonoid c) ∧ ∃ c ≤ R, addBoundEvalGt_2 c
 structure subalgebraInProof : Prop where
   selImpl : SubmoduleForAllDataCondition D U₀
   sz : TotalDegreeCondition D R
@@ -59,6 +59,6 @@ def IntermediateFieldAdjoinCondition_10 := valuationLePow fun h : SpecialClosure
 def subalgebraInProof_45 := valuationLePow fun h : SpecialClosureComplexity.MatrixSubmoduleCondition_7 S ∧ SubmoduleForAllDataCondition D U₀ ∧ PlaceValuationIdentityCondition D ∧ SubmoduleForAllDataCondition D' factInProof_3 => h.1 f D U₀ D' factInProof_3 h.2.1 h.2.2.1 h.2.2.2
 def ContainsSpecialLinearFamCondition : Prop := ∀ D U₀ R, SubmoduleSubmoduleCondition R → subalgebraInProof S D U₀ R → ∃ c ≤ A 300 R, IntermediateFieldAdjoinCondition_10 S D U₀ c
 def SubalgebraCanonicalHeightsCondition_3 : Prop := ∀ D D' U₀ factInProof_3 f R, SubmoduleSubmoduleCondition R → subalgebraInProof S D U₀ R → FactCondition D R → subalgebraInProof S D' factInProof_3 R → f ≤ R → ∃ c ≤ A 300 R, subalgebraInProof_45 S D D' U₀ factInProof_3 f c
-def CanonicalHeightsSubgroupZMod_5 : Prop := F.CanonicalHeightsImpl → F.LieSubmoduleCondition → F.LieValuationPrimesCondition → F.SymplecticGroupSubDepCondition → SubmoduleIsHomogeneousCondition → LieDerivationCondition → AdelicGaloisAction.MatrixCondition_3 → ToMonoidHomUnderTheory.ValuationSubringComapCondition → SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition → AddBoundEvalGtCondition →
+def CanonicalHeightsSubgroupZMod_5 : Prop := F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.LieValuationPrimesCondition → F.SymplecticGroupSubDepCondition → SubmoduleIsHomogeneousCondition → LieDerivationCondition → AdelicGaloisAction.MatrixCondition_3 → ToMonoidHomUnderTheory.ValuationSubringComapCondition → SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition → AddBoundEvalGtCondition →
   ∀ S, SpecialClosureComplexity.Ext S → SpecialClosureComplexity.SubalgebraPrimeCondition_2 S → SpecialClosureComplexity.AevalIdentitySubmoduleSubmodule → ContainsSpecialLinearFamCondition S ∧ SubalgebraCanonicalHeightsCondition_3 S
 end PureShimuraBounds.ValInvImpTheory

@@ -3,7 +3,7 @@ import P.MilnorWoodMethod.HolomorphicFormNorms.BirationalData
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 
 open NormalForms (TopIntSmulSubData)
 open RootMonodromy (MonicNatDegreeCondition AnalyticAtSeparableCondition)
@@ -131,4 +131,4 @@ theorem cellsFilter : ArithmeticGenusCondition_18 := by
       exact ⟨τ, N, hN, hτ⟩
   exact ⟨N, hN, τ, r, C', hτ, h⟩
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

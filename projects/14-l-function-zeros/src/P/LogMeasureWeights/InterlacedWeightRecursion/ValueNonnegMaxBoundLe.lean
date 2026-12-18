@@ -64,20 +64,20 @@ theorem addBound_300 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i
   exact max_le (valueNonneg_105 h i) (min_le_left _ _)
 
 theorem valueNonneg_209 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) :
-    0 ≤ zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i ∧ zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i ≤ T e al primrecGtUnpair_2 ω i := by
+    0 ≤ cappedT e al primrecGtUnpair_2 ω i ∧ cappedT e al primrecGtUnpair_2 ω i ≤ T e al primrecGtUnpair_2 ω i := by
   have h0 := valueNonneg_105 h i
-  unfold zilberPinkHeightsIdentity
+  unfold cappedT
   split_ifs
   · exact ⟨h0, le_rfl⟩
   · exact ⟨le_min h0 h.hValuePos_14.le, min_le_left _ _⟩
 
-theorem valueEqZero_1445 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) {i : ℕ} (hi : T e al primrecGtUnpair_2 ω i = 0) : zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i = 0 := by
+theorem valueEqZero_1445 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) {i : ℕ} (hi : T e al primrecGtUnpair_2 ω i = 0) : cappedT e al primrecGtUnpair_2 ω i = 0 := by
   have := valueNonneg_209 h i
   rw [hi] at this
   exact le_antisymm this.2 this.1
 
 theorem addBound_130 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) :
-    q e al primrecGtUnpair_2 ω n i = zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i + T e al primrecGtUnpair_2 ω (i + 1) + q e al primrecGtUnpair_2 ω n (i + 1) := by
+    q e al primrecGtUnpair_2 ω n i = cappedT e al primrecGtUnpair_2 ω i + T e al primrecGtUnpair_2 ω (i + 1) + q e al primrecGtUnpair_2 ω n (i + 1) := by
   unfold q
   by_cases hinImpl : i + 1 < n
   · have hmem : i + 1 ∈ Finset.Ioo i n := Finset.mem_Ioo.mpr ⟨Nat.lt_succ_self i, hinImpl⟩
@@ -89,12 +89,12 @@ theorem addBound_130 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i
     rw [he]
     ring
   · have hT : T e al primrecGtUnpair_2 ω (i + 1) = 0 := (valueEqZero_114 h).2 _ (by omega)
-    have h1 : ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l) = 0 :=
+    have h1 : ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + cappedT e al primrecGtUnpair_2 ω l) = 0 :=
       Finset.sum_eq_zero fun l hl => by
         rw [Finset.mem_Ioo] at hl
         exfalso
         omega
-    have h2 : ∑ l ∈ Finset.Ioo (i + 1) n, (T e al primrecGtUnpair_2 ω l + zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l) = 0 :=
+    have h2 : ∑ l ∈ Finset.Ioo (i + 1) n, (T e al primrecGtUnpair_2 ω l + cappedT e al primrecGtUnpair_2 ω l) = 0 :=
       Finset.sum_eq_zero fun l hl => by
         rw [Finset.mem_Ioo] at hl
         exfalso

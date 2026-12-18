@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.InrApplyIntegrableOnIocTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InrApplyIntegrableOnIocTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -27,8 +27,8 @@ theorem topEqRes (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {T 
     [Fintype carrierInProof_14] (X : MixedSampleSpace → expIdentity w.D N) (T₀ : MixedSampleSpace → carrierInProof_13) (T₁ : MixedSampleSpace → carrierInProof_14) (hNormLeT : IsUniformLocal fun o => (X o, T₀ o, T₁ o))
     (hN : (Fintype.card w.D : ℝ) * Real.log N ≤ T) (cardInProof_129 : (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp T)
     (cardInProof_131 : (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp T) (U : MixedSampleSpace → 𝓞 L) (hU : IsDeterminedBy U T₁) :
-    ∃ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * T ∧
-      (w.res p).resInProof (evalFinrankIdentity.top w.W) ⊞₂ (w.res p).resInProof (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) = 0 ∧
+    ∃ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * T ∧
+      (w.res p).resInProof (evalFinrankIdentity.top w.W) ⊞₂ (w.res p).resInProof (evalFinrankIdentity.smulNegCoordinateFiltration w.W) = 0 ∧
       ∀ u : 𝓞 L, IsUniformLocal (fun o => (w.submoduleSubfieldZMod 1 X (fun o => u * U o) o, T₀ o)) ∧
         (w.res p).resInProof (entropyFiltration w.W T₁) ⊞₂ (w.res p).resInProof (entropyFiltration w.W fun o => (w.submoduleSubfieldZMod 1 X (fun o => u * U o) o, T₀ o)) =
           (w.res p).resInProof (evalFinrankIdentity.top w.W) := by
@@ -38,7 +38,7 @@ theorem topEqRes (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {T 
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne N)
   have hT0Impl : 0 ≤ T := le_trans (mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hN1)) hN
   refine ⟨evalFinrankIdentity, ?_, ?_, ?_⟩
-  · rw [FamElimInrDepNilData.Is.top topInProof_63, radius_sq_entropyFiltration_eq_entropy hNormLeT.1]
+  · rw [RenamedBlock.Is.top topInProof_63, radius_sq_entropyFiltration_eq_entropy hNormLeT.1]
     refine (ZeroFreeHalfPlane.logBound_3 hNormLeT.1).trans ?_
     rcases Nat.eq_zero_or_pos (Fintype.card (expIdentity w.D N × carrierInProof_13 × carrierInProof_14)) with h0 | h0
     · rw [h0]
@@ -58,7 +58,7 @@ theorem topEqRes (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {T 
       calc Real.log (Fintype.card (expIdentity w.D N × carrierInProof_13 × carrierInProof_14)) ≤ Real.log (Real.exp (3 * T)) :=
             Real.log_le_log (by exact_mod_cast h0) hc
         _ = 3 * T := Real.log_exp _
-  · show w.toSubmoduleMaskElimMaskData.resInProof p (evalFinrankIdentity.top w.W) ⊞₂ w.toSubmoduleMaskElimMaskData.resInProof p (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) = 0
+  · show w.toSubmoduleMaskElimMaskData.resInProof p (evalFinrankIdentity.top w.W) ⊞₂ w.toSubmoduleMaskElimMaskData.resInProof p (evalFinrankIdentity.smulNegCoordinateFiltration w.W) = 0
     rw [FrobeniusPrimeWitnesses.resEqTop, FrobeniusPrimeWitnesses.resIdentity_13, RadialMetricAction.boxMidIdentityEq]
     exact LevelLift.topEqZero evalFinrankIdentity
   · intro u
@@ -81,7 +81,7 @@ theorem topEqRes (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {T 
     refine ⟨hYLePow, ?_⟩
     show w.toSubmoduleMaskElimMaskData.resInProof p (entropyFiltration w.W T₁) ⊞₂ w.toSubmoduleMaskElimMaskData.resInProof p (entropyFiltration w.W fun o => (w.submoduleSubfieldZMod 1 X (fun o => u * U o) o, T₀ o)) =
       w.toSubmoduleMaskElimMaskData.resInProof p (evalFinrankIdentity.top w.W)
-    rw [FrobeniusPrimeWitnesses.resIdentity_4 _ p coefficientNormInProof.1, FrobeniusPrimeWitnesses.resIdentity_4 _ p hYLePow.1, FamElimInrDepNilData.Is.top topInProof_63, FrobeniusPrimeWitnesses.resIdentity_4 _ p hNormLeT.1,
+    rw [FrobeniusPrimeWitnesses.resIdentity_4 _ p coefficientNormInProof.1, FrobeniusPrimeWitnesses.resIdentity_4 _ p hYLePow.1, RenamedBlock.Is.top topInProof_63, FrobeniusPrimeWitnesses.resIdentity_4 _ p hNormLeT.1,
       ← (entropyFiltration_pair_and_orthogonal_of_indep (W := w.A.res p.1.P) hBallMembership_6.symm).1]
     apply leAntisymmSetoidBoundEq
     · intro o o' h
@@ -96,4 +96,4 @@ theorem topEqRes (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {T 
       simp only [PairMemDomUpperData.submoduleSubfieldZMod, expIdentity_3, hf o, hf o', h1] at hX
       exact add_right_cancel hX
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.InrApplyIntegrableOnIocTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InrApplyIntegrableOnIocTheory

@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition.ArithmeticCarrier_7
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition.ArithmeticCarrier_7
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -59,4 +59,4 @@ theorem powMonoidHomDistinct {V A : Type*} [CommGroup V] [CommGroup A] [Finite A
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition.ArithmeticCarrier_7
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition.ArithmeticCarrier_7

@@ -124,12 +124,12 @@ theorem singleCast_6 (R : Type) [CommRing R] (j : Fin n) :
   simp [sumIdentity_537, Pi.single_apply]
 
 theorem castTrace_3 (i j : Fin n) :
-    isKillingDistinct L ℚ i j = ((L.c i).map (Int.cast : ℤ → ℚ) * (L.c j).map (Int.cast : ℤ → ℚ)).trace := by
-  simp only [isKillingDistinct, Matrix.of_apply, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
+    killingMatrix L ℚ i j = ((L.c i).map (Int.cast : ℤ → ℚ) * (L.c j).map (Int.cast : ℤ → ℚ)).trace := by
+  simp only [killingMatrix, Matrix.of_apply, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
   push_cast; rfl
 
 theorem killingFormBasis (x : SubalgebraCarrier_2 L) (j : Fin n) :
-    killingForm ℚ (SubalgebraCarrier_2 L) x (basisInProof_12 L j) = ((x : Fin n → ℚ) ᵥ* isKillingDistinct L ℚ) j := by
+    killingForm ℚ (SubalgebraCarrier_2 L) x (basisInProof_12 L j) = ((x : Fin n → ℚ) ᵥ* killingMatrix L ℚ) j := by
   rw [killingFormEqTrace_3]
   have : ad L ℚ (basisInProof_12 L j : Fin n → ℚ) = (L.c j).map (Int.cast : ℤ → ℚ) := by
     rw [singleIdentity_115, singleCast_6]
@@ -139,12 +139,12 @@ theorem killingFormBasis (x : SubalgebraCarrier_2 L) (j : Fin n) :
   rw [hx, Finset.sum_mul, Matrix.trace_sum]
   simp [Matrix.trace_smul]
 
-instance instLieAlgebraIsKilling [Fact ((isKillingDistinct L ℚ).det ≠ 0)] : LieAlgebra.IsKilling ℚ (SubalgebraCarrier_2 L) := by
+instance instLieAlgebraIsKilling [Fact ((killingMatrix L ℚ).det ≠ 0)] : LieAlgebra.IsKilling ℚ (SubalgebraCarrier_2 L) := by
   constructor
   rw [eq_bot_iff]
   intro x hx
   rw [LieIdeal.mem_killingCompl] at hx
-  have hvImpl : (x : Fin n → ℚ) ᵥ* isKillingDistinct L ℚ = 0 := by
+  have hvImpl : (x : Fin n → ℚ) ᵥ* killingMatrix L ℚ = 0 := by
     funext j
     rw [Pi.zero_apply, ← killingFormBasis]
     have h := hx (basisInProof_12 L j) (LieSubmodule.mem_top _)
@@ -370,7 +370,7 @@ theorem existsLieModuleGenWeightSpace (ρ : LieModule.Weight ℚ (lieSubalgebra_
   rw [hx]
   exact valueEqZero_1121 L S x.2 hjSImpl
 
-theorem iEqJ_27 [Fact ((isKillingDistinct L ℚ).det ≠ 0)] (i j : Fin n) (hi : i ∉ S)
+theorem iEqJ_27 [Fact ((killingMatrix L ℚ).det ≠ 0)] (i j : Fin n) (hi : i ∉ S)
     (hij : ∀ x : lieSubalgebra_12 L S, subalgebraInProof_191 L i (x : SubalgebraCarrier_2 L) = subalgebraInProof_191 L j (x : SubalgebraCarrier_2 L)) : i = j := by
   have h1 := LieAlgebra.IsKilling.finrank_rootSpace_eq_one (lieModuleWeight L S i) (isNonZeroInProof_2 L S i hi)
   have auxTerm : basisInProof_12 L i ∈ LieAlgebra.rootSpace (lieSubalgebra_12 L S) (lieModuleWeight L S i) := basisMemLieModule L S i
@@ -395,7 +395,7 @@ end PureShimura.ChevalleyGroups
 namespace PureShimura.ChevalleyGroups
 open Matrix
 noncomputable section
-variable {n : ℕ} (L : LieLattice n) (S : Set (Fin n)) [Fact (DiagIsDiagIffToLinearApplyData L S)] [Fact ((isKillingDistinct L ℚ).det ≠ 0)]
+variable {n : ℕ} (L : LieLattice n) (S : Set (Fin n)) [Fact (DiagIsDiagIffToLinearApplyData L S)] [Fact ((killingMatrix L ℚ).det ≠ 0)]
 
 abbrev lieAlgebraIsKilling_7 := LieAlgebra.IsKilling.rootSystem (lieSubalgebra_12 L S)
 
@@ -537,7 +537,7 @@ end PureShimura.ChevalleyGroups
 namespace PureShimura.ChevalleyGroups
 open Matrix
 noncomputable section
-variable {n : ℕ} (L : LieLattice n) (S : Set (Fin n)) [Fact (DiagIsDiagIffToLinearApplyData L S)] [Fact ((isKillingDistinct L ℚ).det ≠ 0)]
+variable {n : ℕ} (L : LieLattice n) (S : Set (Fin n)) [Fact (DiagIsDiagIffToLinearApplyData L S)] [Fact ((killingMatrix L ℚ).det ≠ 0)]
   (b : (lieAlgebraIsKilling_7 L S).Base)
 
 def cardSupport : ℕ := Fintype.card b.support
@@ -628,7 +628,7 @@ def cardSupport_2 : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n (card
     · simp [ha, hd ha]
 
 theorem stdCardSupport (hc : ∀ i, (L.c i).IsDiag ∨ L.c i ^ 3 = 0) : Std (cardSupport_2 L S b) where
-  isKillingDistinct := (Fact.out : (isKillingDistinct L ℚ).det ≠ 0)
+  isKillingDistinct := (Fact.out : (killingMatrix L ℚ).det ≠ 0)
   expIdentity i hi := by
     have e : ad (cardSupport_2 L S b).L ℤ (Pi.single i 1) = L.c i := by
       show ad L ℤ (Pi.single i 1) = L.c i
@@ -710,7 +710,7 @@ theorem hdiagHaveI : LieDetCondition := by
   intro n L hS hk hc
   obtain ⟨S, hdiag, hiff⟩ := hS
   haveI : Fact (DiagIsDiagIffToLinearApplyData L S) := ⟨⟨hdiag, hiff⟩⟩
-  haveI : Fact ((isKillingDistinct L ℚ).det ≠ 0) := ⟨hk⟩
+  haveI : Fact ((killingMatrix L ℚ).det ≠ 0) := ⟨hk⟩
   obtain ⟨b⟩ := RootPairing.nonempty_base (lieAlgebraIsKilling_7 L S)
   exact ⟨cardSupport L S b, cardSupport_2 L S b, rfl, stdCardSupport L S b hc⟩
 

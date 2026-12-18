@@ -77,11 +77,11 @@ private theorem monicMemI_2 {q : k[X]} (hq : q ≠ 0)
     rw [h2]
     change eval₂ (ψ.toRingHom.comp (algebraMap _ _)) (ψ.toRingHom w) h = 0
     rw [← Polynomial.hom_eval₂, h0, map_zero]
-  obtain ⟨g, hg, hEvalEqZero⟩ := isIntegral_trans (R := k) _ hw
+  obtain ⟨g, hg, argumentInProof_411⟩ := isIntegral_trans (R := k) _ hw
   refine ⟨g, hg, ?_⟩
   rw [← Ideal.Quotient.eq_zero_iff_mem, ← Ideal.Quotient.mkₐ_eq_mk k,
     ← Polynomial.aeval_algHom_apply]
-  exact hEvalEqZero
+  exact argumentInProof_411
 
 private theorem aevalNotMemP_3 [CharZero k] (ht : Transcendental k t) {q : k[X]}
     (p : Ideal (Algebra.adjoin k {t})) (hp : p ≠ ⊤) (hp0 : p ≠ ⊥)

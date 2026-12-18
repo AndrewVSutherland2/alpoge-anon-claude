@@ -233,7 +233,7 @@ theorem expIdentityLeDist : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolution
     have hValuationIff : E.zModIdentity_15 r ratFuncSubmodule_2 H o = elimInProof_4 o := by
       funext j
       simp only [elimInProof_4, LocalResolutionData.zModIdentity_15, LocalResolutionData.submoduleExpIdentity_3, hr']
-    exact hNeInProof (by simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, hValuationIff])
+    exact hNeInProof (by simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, hValuationIff])
   have he1 : E.sc.e * E.sc.T ^ 2 ≤ (E.Z ^ (k₁ + 1))⁻¹ := powBoundInProof_209 E (by omega) hZT
   have he2Impl : E.sc.e * E.sc.T ^ 2 ≤ (E.Z ^ (k + 1))⁻¹ := powBoundInProof_209 E (by omega) hZT
   have hPowEqLeTrans_7 : (3 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound

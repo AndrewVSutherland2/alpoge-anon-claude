@@ -115,9 +115,9 @@ theorem gen : SubfieldSubringCondition := fun D J E ι _ _ h ν 𝔪 ρ m β ϱ 
   refine (Finset.sum_le_sum (g := fun t => _ + if valuationSubringInProof E (K.s t) (.refl ℂ) then 1 else 0) fun t _ => ?_).trans
     (Finset.sum_add_distrib.le.trans (Nat.add_le_add_left ?_ _))
   · split_ifs
-    · obtain ⟨y0Impl, V₀, v0, finsuppStrictBound, -⟩ := b0Impl (K.s t)
+    · obtain ⟨y0Impl, V₀, v0, argumentInProof_399, -⟩ := b0Impl (K.s t)
       obtain ⟨y1Impl, V₁, v1, -, w1Impl⟩ := b1Impl (K.s t)
-      rw [one_smul, mul_one (mvPolynomialIdentity_20 _ _), mul_one (_ * mvPolynomialIdentity_20 _ _), w1Impl, mul_assoc _ (xNeZeroIsHomogeneousXNotMem _), finsuppStrictBound, ← mul_assoc _ _ (xNeZeroIsHomogeneousXNotMem _),
+      rw [one_smul, mul_one (mvPolynomialIdentity_20 _ _), mul_one (_ * mvPolynomialIdentity_20 _ _), w1Impl, mul_assoc _ (xNeZeroIsHomogeneousXNotMem _), argumentInProof_399, ← mul_assoc _ _ (xNeZeroIsHomogeneousXNotMem _),
         rank_mul_eq_left_of_det_ne_zero _ _ (instLogDetMax y0Impl).2, mul_assoc (hRankMulEqRightOfDetNeZero _), rank_mul_eq_right_of_det_ne_zero _ _ (instLogDetMax y1Impl).1]
       exact c _ _ _ v0 v1
     · simp

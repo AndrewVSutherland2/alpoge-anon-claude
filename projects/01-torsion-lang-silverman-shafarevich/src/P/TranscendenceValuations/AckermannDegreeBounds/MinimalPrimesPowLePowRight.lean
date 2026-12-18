@@ -39,7 +39,7 @@ theorem finitePlaceEqAlgebraMap [CharZero k] [Fintype σ] (hT : 2 ≤ T) (hS : T
     refine ⟨(optionEquivLeft k J R).map (aeval fun j : J => (z ∘ e) j : _ →ₐ[k] Ω).toRingHom,
       (Polynomial.map_ne_zero_iff j1Impl).2 ((map_ne_zero_iff _ (AlgEquiv.injective _)).2 r1.ne_zero), Eq.trans ?_ ((addBound R).2 dvd_rfl),
       fun i => ⟨rename (↑) ((optionEquivLeft k J R).coeff i), (totalDegree_rename_le _ _).trans
-        ((totalDegree_coeff_optionEquivLeft_le _ _ _ _).trans (r2.trans (derivIdealSheafIterate_pow_le hT _))), by
+        ((totalDegree_coeff_optionEquivLeft_le _ _ _ _).trans (r2.trans (succ_mul_pow_le_pow_two_mul hT _))), by
           rw [aeval_rename, Polynomial.coeff_map]; rfl⟩⟩
     clear r1 r2 addBound
     induction R using MvPolynomial.induction_on with
@@ -72,7 +72,7 @@ theorem cardAddBound_2 : MvPolynomialTopCondition := fun ι κ _ _ => ⟨2 * (2 
       have := s.card_le_univ
       rw [Fintype.card_option] at this
       rw [smul_eq_mul, ← Nat.succ_mul]
-      exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by omega) (by omega))).trans (derivIdealSheafIterate_pow_le hT _))
+      exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by omega) (by omega))).trans (succ_mul_pow_le_pow_two_mul hT _))
   have h : ∀ o : Option ι, HsImpl AlgebraicClosureCarrier (z ∘ e) _ (aeval (z ∘ e) (∏ o, r o) * o.elim (aeval z q)⁻¹ z) := fun o => by
     rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ o), map_mul, mul_assoc]
     exact ((aevalInProof_13 _ le_rfl).mul (addBound o)).mono (d _)

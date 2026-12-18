@@ -177,7 +177,7 @@ theorem logBound_340 {ι : Type} (Ξ : Finset ι) (q : ι → F) (U : ι → Abs
     rw [h0, map_zero, mul_zero] at h
     exact (w.1.pos hx₂).not_ge h
   have hsmImpl := finsuppSingle_53 a b ha hb hU
-  have differentiableOnEqExp := heightLeFinrank_6 hx₂ S ((Ξ.image q).erase 0) (Finset.notMem_erase 0 _)
+  have argumentInProof_397 := heightLeFinrank_6 hx₂ S ((Ξ.image q).erase 0) (Finset.notMem_erase 0 _)
     (fun v => q (a v)) (fun w => q (b w))
     (fun w => Finset.mem_erase.2 ⟨hq0Impl w, Finset.mem_image_of_mem _ (hb w)⟩) (L := Real.log N) (B :=
         N)
@@ -189,9 +189,9 @@ theorem logBound_340 {ι : Type} (Ξ : Finset ι) (q : ι → F) (U : ι → Abs
     intro x
     simp only [ht]
     field_simp
-  simp only [hFinrankIdentity, ← Finset.mul_sum] at differentiableOnEqExp
+  simp only [hFinrankIdentity, ← Finset.mul_sum] at argumentInProof_397
   refine le_of_mul_le_mul_left ?_ hd
-  nlinarith [differentiableOnEqExp, hsmImpl]
+  nlinarith [argumentInProof_397, hsmImpl]
 
 end primeAlgebraicNumbers
 

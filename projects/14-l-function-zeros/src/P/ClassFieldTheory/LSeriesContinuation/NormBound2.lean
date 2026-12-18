@@ -6,7 +6,7 @@ import P.ClassFieldTheory.LSeriesContinuation.GammaLeExp
 import P.ClassFieldTheory.LSeriesContinuation.NormBound
 import P.ClassFieldTheory.IdealLSeries.NormLeC
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -256,4 +256,4 @@ theorem normBoundInProof_94 (c : NumberFieldToFunIdealModulusData K) : âˆƒ f : â
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

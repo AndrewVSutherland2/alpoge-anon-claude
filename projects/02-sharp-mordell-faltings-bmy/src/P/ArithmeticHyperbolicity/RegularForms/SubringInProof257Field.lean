@@ -153,17 +153,17 @@ lemma singleIdentity_14 (k m c : J) (w : Fin n → ℂ) : G χ h b k m c w =
   rw [singleIdentity_135, Finset.mul_sum, Finset.sum_mul]
   exact Finset.sum_congr rfl fun l _ => by ring
 
-lemma differentiableGtEval (A : UnivRelativeInequalityAtCondition U V T χ h b) (k j : J) {x : Fin n → ℂ} (hx : x ∈ U j) :
+lemma differentiableGtEval (A : ExactTopFormOnCompactAtlas U V T χ h b) (k j : J) {x : Fin n → ℂ} (hx : x ∈ U j) :
     DifferentiableAt ℝ (χ k j) x :=
   ((A.smooth k j).1.differentiableOn one_ne_zero).differentiableAt
     (((A.isOpen j j).1).mem_nhds hx)
 
-lemma valueEqZero_1457 (A : UnivRelativeInequalityAtCondition U V T χ h b) {j : J} {C : Set (Fin n → ℂ)}
+lemma valueEqZero_1457 (A : ExactTopFormOnCompactAtlas U V T χ h b) {j : J} {C : Set (Fin n → ℂ)}
     (hC0Impl : ∀ w ∈ U j \ C, χ j j w = 0) {w : Fin n → ℂ} (hw : w ∈ U j \ C) (v : Fin n → ℂ) :
     endInProof_2 (χ j j) w v = 0 :=
   valueEqZero_945 (A.isOpen j j).1 hw.1 (A.smooth j j).2 (hC0Impl w hw) v
 
-lemma integrableOnInProof (subringInProof_170 : IsOpenIsCompactCondition) (A : UnivRelativeInequalityAtCondition U V T χ h b) (k m c : J)
+lemma integrableOnInProof (subringInProof_170 : IsOpenIsCompactCondition) (A : ExactTopFormOnCompactAtlas U V T χ h b) (k m c : J)
     (injRingHom : k = c ∨ m = c) : IntegrableOn (G χ h b k m c) (U c) := by
   obtain ⟨C, hCUImpl, hC, hC0Impl⟩ := A.compact c
   have hU := (A.isOpen c c).1
@@ -183,7 +183,7 @@ lemma integrableOnInProof (subringInProof_170 : IsOpenIsCompactCondition) (A : U
   exact this.congr_fun (fun w _ => (singleIdentity_14 k m c w).symm) hU.measurableSet
 
 
-lemma volumeAddHaarImageEqZeroOfMem (A : UnivRelativeInequalityAtCondition U V T χ h b) (i j : J) :
+lemma volumeAddHaarImageEqZeroOfMem (A : ExactTopFormOnCompactAtlas U V T χ h b) (i j : J) :
     ∀ᵐ w : Fin n → ℂ, w ∈ V i j → ∀ l, w l ≠ 0 ∧ T i j w l ≠ 0 := by
   have hN : volume (T j i '' (V j i ∩ {v | ∃ l, v l = 0})) = 0 := by
     apply addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero
@@ -194,7 +194,7 @@ lemma volumeAddHaarImageEqZeroOfMem (A : UnivRelativeInequalityAtCondition U V T
   refine ⟨h1 l, fun h0 => h2 ⟨T i j w, ⟨(A.transition i j w hw).1, l, h0⟩, ?_⟩⟩
   exact (A.transition i j w hw).2.1
 
-lemma inlBound_2 (A : UnivRelativeInequalityAtCondition U V T χ h b) (HasDerivAtCondition : SymMapSymSymMapData) (i j : J) :
+lemma inlBound_2 (A : ExactTopFormOnCompactAtlas U V T χ h b) (HasDerivAtCondition : SymMapSymSymMapData) (i j : J) :
     ∫ w in U j, G χ h b i j j w = ∫ w in U i, G χ h b i j i w := by
   obtain ⟨hPullEqCover, hIsOpen, hVU⟩ := A.isOpen i j
   obtain ⟨hIndepEqAlgebraicIndependent, hValuationEqWithZero_3, hVU'⟩ := A.isOpen j i
@@ -227,7 +227,7 @@ lemma inlBound_2 (A : UnivRelativeInequalityAtCondition U V T χ h b) (HasDerivA
   rw [hdel, hbelow, mulIdentity_1482, A.top i j w hw, ← A.agree i i j w hw, map_mul]
   ring
 
-lemma iccLePow (subringInProof_170 : IsOpenIsCompactCondition) (A : UnivRelativeInequalityAtCondition U V T χ h b) (i : J) :
+lemma iccLePow (subringInProof_170 : IsOpenIsCompactCondition) (A : ExactTopFormOnCompactAtlas U V T χ h b) (i : J) :
     ∑ j, ∫ w in U i, G χ h b i j i w = 0 := by
   have hIndepEqAlgebraicIndependent := (A.isOpen i i).1
   rw [← integral_finsetSum _ fun j _ => integrableOnInProof subringInProof_170 A i j i (Or.inl rfl)]
@@ -238,7 +238,7 @@ lemma iccLePow (subringInProof_170 : IsOpenIsCompactCondition) (A : UnivRelative
     simp)]
   simp
 
-lemma adjoinEqMvPolynomial (subringInProof_170 : IsOpenIsCompactCondition) (Pa : ClsPrimesCondition) (A : UnivRelativeInequalityAtCondition U V T χ h b) (j : J) :
+lemma adjoinEqMvPolynomial (subringInProof_170 : IsOpenIsCompactCondition) (Pa : ClsPrimesCondition) (A : ExactTopFormOnCompactAtlas U V T χ h b) (j : J) :
     ∫ w in U j, ((χ j j w * ‖h j w‖ ^ 2 : ℝ) : ℂ) = -∑ i, ∫ w in U j, G χ h b i j j w := by
   obtain ⟨C, hCUImpl, hC, hC0Impl⟩ := A.compact j
   have hU := (A.isOpen j j).1
@@ -304,7 +304,7 @@ lemma adjoinEqMvPolynomial (subringInProof_170 : IsOpenIsCompactCondition) (Pa :
     _ = -∑ i, ∫ w in U j, G χ h b i j j w := by
         rw [integral_finsetSum _ fun i _ => integrableOnInProof subringInProof_170 A i j j (Or.inr rfl)]
 
-lemma evalEqZero_6 (subringInProof_170 : IsOpenIsCompactCondition) (Pa : ClsPrimesCondition) (HasDerivAtCondition : SymMapSymSymMapData) (A : UnivRelativeInequalityAtCondition U V T χ h b) (j : J) :
+lemma evalEqZero_6 (subringInProof_170 : IsOpenIsCompactCondition) (Pa : ClsPrimesCondition) (HasDerivAtCondition : SymMapSymSymMapData) (A : ExactTopFormOnCompactAtlas U V T χ h b) (j : J) :
     ∀ w ∈ U j, χ j j w * ‖h j w‖ ^ 2 = 0 := by
   have key : ∀ j, ((∫ w in U j, χ j j w * ‖h j w‖ ^ 2 : ℝ) : ℂ) =
       -∑ i, ∫ w in U i, G χ h b i j i w := by
@@ -334,7 +334,7 @@ lemma evalEqZero_6 (subringInProof_170 : IsOpenIsCompactCondition) (Pa : ClsPrim
   · filter_upwards [ae_restrict_mem hU.measurableSet] with w hw
     exact mul_nonneg ((A.smooth j j).2 w hw) (sq_nonneg _)
 
-lemma rangeEqIdeal (subringInProof_170 : IsOpenIsCompactCondition) (Pa : ClsPrimesCondition) (HasDerivAtCondition : SymMapSymSymMapData) (A : UnivRelativeInequalityAtCondition U V T χ h b) :
+lemma rangeEqIdeal (subringInProof_170 : IsOpenIsCompactCondition) (Pa : ClsPrimesCondition) (HasDerivAtCondition : SymMapSymSymMapData) (A : ExactTopFormOnCompactAtlas U V T χ h b) :
     ∀ j, ∀ w ∈ U j, h j w = 0 := by
   intro j w hw
   have hs := A.castZeroMapZeroEq j w hw

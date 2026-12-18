@@ -6,17 +6,17 @@ open scoped LaurentSeries
 open IsLocalRing NumberField
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open Cone GenusImpl NormalForms
+open Cone PointedCurveNormalForms NormalForms
 
 variable {g n : ℕ}
 
-private theorem subsemiringDepC_2 (hclImpl : GenusImpl.CoeffConditionAlgEquivCondition) {R : Type} [CommRing R] {C C' C'' : MvPolynomialPolynomialConstBallData R g} {μ ν : Rˣ}
+private theorem subsemiringDepC_2 (hclImpl : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {R : Type} [CommRing R] {C C' C'' : MvPolynomialPolynomialConstBallData R g} {μ ν : Rˣ}
     {Φ Ψ : R⸨X⸩ ≃ₐ[R] R⸨X⸩} (h : C.subsemiringDep C' μ Φ) (h' : C'.subsemiringDep C'' ν Ψ) : C.subsemiringDep C'' (μ * ν) (Φ.trans Ψ) := by
   refine ⟨(((hclImpl R).2 μ).2 Φ h.1).2.1 ν Ψ h'.1, ?_⟩
   rw [← h'.2, ← h.2, Subalgebra.map_map]
   rfl
 
-private theorem subsemiringDepAlgEquiv_3 (hclImpl : GenusImpl.CoeffConditionAlgEquivCondition) {R : Type} [CommRing R] {C C' : MvPolynomialPolynomialConstBallData R g}
+private theorem subsemiringDepAlgEquiv_3 (hclImpl : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {R : Type} [CommRing R] {C C' : MvPolynomialPolynomialConstBallData R g}
     (h : C.ring = C'.ring) : C.subsemiringDep C' 1 AlgEquiv.refl :=
   ⟨(hclImpl R).1, by rw [← h, AlgEquiv.refl_toAlgHom, Subalgebra.map_id]⟩
 
@@ -87,7 +87,7 @@ private theorem arithmeticGeneratorsCondition_4 {R R' : Type} [CommRing R] [Comm
   simpa using h L (ρ₀.comp ρ)
 
 private theorem isForm_2 (hb : IsAdmissibleCoeffCondition) (hml : IsAdmissibleSubsemiringDepCondition) (hg : 0 < g) {R R' : Type} [CommRing R]
-    [CommRing R'] (ρ : R →+* R') {M : CellData R g n} {S₀ : Finset ℕ} (h : M.IsFormImpl S₀) : (M.map ρ).IsFormImpl S₀ :=
+    [CommRing R'] (ρ : R →+* R') {M : CellData R g n} {S₀ : Finset ℕ} (h : M.IsNormalForm S₀) : (M.map ρ).IsNormalForm S₀ :=
   ⟨⟨((hb R g M.toMvPolynomialPolynomialConstBallData h.1.1).2.2.2.2.2.1 R' ρ).1,
     fun j w hw => by show ρ (M.c j w) = 0; rw [h.1.2.1 j w hw, map_zero],
     ((hb R g M.toMvPolynomialPolynomialConstBallData h.1.1).2.2.2.2.2.1 R' ρ).2.2.1 h.1.2.2.1, h.1.2.2.2⟩,
@@ -113,7 +113,7 @@ private theorem mulAssocUnits {R : Type} [CommRing R] {M M' : CellData R g n} {�
 
 private theorem evalIffMemForms (hml : IsAdmissibleSubsemiringDepCondition) (hg : 0 < g) {S₀ : Finset ℕ} {Q : System}
     {co : Fin Q.N → CardCarrier n} {cell : Fin Q.r → Finset ℕ} (hQ : DenMinpolyCondition g n S₀ Q co cell) {L : Type} [Field L]
-    [CharZero L] {M M' : CellData L g n} (hM : M.IsFormImpl S₀) (hM' : M'.IsFormImpl S₀) {μ : Lˣ} (hs : M.OrderTacticData μ M')
+    [CharZero L] {M M' : CellData L g n} (hM : M.IsNormalForm S₀) (hM' : M'.IsNormalForm S₀) {μ : Lˣ} (hs : M.OrderTacticData μ M')
     {z : Fin Q.r × (Fin Q.N → L)} (hz : z ∈ Q.formsImpl (M.evalIdentity_2 ∘ co)) :
     (z.1, Q.evalIff (μ : L) z.2) ∈ Q.formsImpl (M'.evalIdentity_2 ∘ co) := by
   obtain ⟨b, D, aevalElim_16, hDz⟩ := (hQ.formsImpl L M hM z).1 hz
@@ -125,7 +125,7 @@ private theorem evalIffMemForms (hml : IsAdmissibleSubsemiringDepCondition) (hg 
 
 private theorem evalIdentity_197 (hb : IsAdmissibleCoeffCondition) (hml : IsAdmissibleSubsemiringDepCondition) (hg : 0 < g) {S₀ : Finset ℕ} {Q : System}
     {co : Fin Q.N → CardCarrier n} {cell : Fin Q.r → Finset ℕ} (hQ : DenMinpolyCondition g n S₀ Q co cell) {E : Type} [Field E]
-    [CharZero E] {M M' : CellData E g n} (hM : M.IsFormImpl S₀) (hM' : M'.IsFormImpl S₀) {μ : Eˣ} (hs : M.OrderTacticData μ M')
+    [CharZero E] {M M' : CellData E g n} (hM : M.IsNormalForm S₀) (hM' : M'.IsNormalForm S₀) {μ : Eˣ} (hs : M.OrderTacticData μ M')
     (h : Q.LowOrbitRangeActionData (M.evalIdentity_2 ∘ co)) : Q.LowOrbitRangeActionData (M'.evalIdentity_2 ∘ co) := by
   intro L' _ ρ z hz
   have : CharZero L' := charZero_of_injective_ringHom ρ.injective
@@ -147,11 +147,11 @@ theorem coreCell : ArithmeticGeneratorsCondition_10 := by
   intro coreInProof_3 hplImpl hml _ g n S₀ Q co cell hg hQ F _ _ M S hM hgood E _ _ _ _ hsplit v hvImpl hW
   have hb := coreInProof_3.cells.rootIff.genusInProof
   have hvu : v ∈ CoversAndRothBounds.aevalEqZero_3 E (Set.univ : Set (FinitePlace F)) := by
-    rw [((coreInProof_3.sumsImpl.2.2.1 F E).1)]; trivial
+    rw [((coreInProof_3.finitePlace_basics.2.2.1 F E).1)]; trivial
   obtain ⟨w, -, hw⟩ := hvu
   have hvw : v ∈ CoversAndRothBounds.aevalEqZero_3 E {w} := ⟨w, rfl, hw⟩
   have hwS : w ∉ S := fun hwS => hvImpl ⟨w, hwS, hw⟩
-  have hcomp := (coreInProof_3.sumsImpl.2.2.1 F E).2.2 w v hvw
+  have hcomp := (coreInProof_3.finitePlace_basics.2.2.1 F E).2.2 w v hvw
   have hSmallNeFactorialNeZero : small g ≠ 0 := Nat.factorial_ne_zero _
   have hSmallEqHcomp : w (small g : F) = 1 := (hcomp _).2.1 (by rw [map_natCast, ← hQ.addLtCard.1]; exact hW)
   obtain ⟨O, D, μ, Ψ, hO, hD, hDd, hiso⟩ := hgood w hwS
@@ -197,7 +197,7 @@ theorem coreCell : ArithmeticGeneratorsCondition_10 := by
       (mem_maximalIdeal _).2 hnuImpl
     rw [hOneBound_25, RingHom.comp_apply, (residue_eq_zero_iff _).2 hm, map_zero]
   obtain ⟨M₁, Φ₁, hM₁, hs, hCells_13, hContradiction_3⟩ := (hml F g n M hg hM.2).2.1 μ
-  have hIsFormIdentity_2 : M₁.IsFormImpl S₀ := hContradiction_3 S₀ hM
+  have hIsFormIdentity_2 : M₁.IsNormalForm S₀ := hContradiction_3 S₀ hM
   have hCells_2 := (hml F g n M hg hM.2).2.2.2.2.2.2 L κ
   have hCells_5 := (hml F g n M₁ hg hM₁).2.2.2.2.2.2 L κ
   obtain ⟨hCells_16, ha⟩ := hCells_2.2.2 M₁ μ Φ₁ hM₁ hCells_13

@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable.RCellsTheory
-open GenusImpl
+open PointedCurveNormalForms
 open HahnSeries (single)
 
 theorem arithmeticGeneratorsConditionEq_2 {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g n : ℕ} (M : CellData R g n)

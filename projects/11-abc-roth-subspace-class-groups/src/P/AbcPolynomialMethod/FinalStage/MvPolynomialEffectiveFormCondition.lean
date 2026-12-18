@@ -34,7 +34,7 @@ def MvPolynomialMatrixCondition_11 (K k g κ m T : ℕ) : Prop :=
 
 def arithmeticOne_2 (K k L : ℕ) : ℕ := 10 ^ 12 * (K + 1) ^ 3 * k * (L + 1)
 
-def NumberFieldRelativeInequalityAt : Prop := ∀ K k L m : ℕ, 0 < k → k ≤ 2 ^ L →
+def ExplicitVanishingPolynomial : Prop := ∀ K k L m : ℕ, 0 < k → k ≤ 2 ^ L →
   MvPolynomialMatrixCondition_11 K k (2 ^ 2 ^ L) (2 ^ 2 ^ arithmeticOne_2 K k L) m ((m + 2) ^ 2 ^ 2 ^ arithmeticOne_2 K k L)
 
 def PowerSeriesCoeffCondition_3 {σ ι : Type} [Fintype σ] {d : ℕ} (ξ : ι → MvPolynomial (Fin d) ℤ) (a : Fin d → ℚ)

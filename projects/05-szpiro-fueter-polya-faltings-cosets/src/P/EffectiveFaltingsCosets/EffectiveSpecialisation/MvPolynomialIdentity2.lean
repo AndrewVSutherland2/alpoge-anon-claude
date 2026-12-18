@@ -13,10 +13,10 @@ open NumberField Height Module MvPolynomial
 namespace EffectiveFormImpl
 open Arithmetic.V.EffectiveForm
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (n := b + 2) (by omega) (b + 2))).trans (hG.2 b)
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b :=
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b :=
   Function.id_le_iterate_of_id_le (mulLePow_3 hG) k b
 
 section Val
@@ -108,7 +108,7 @@ variable {G w' : ℕ → ℕ} {ι F : Type} [Fintype ι] [DecidableEq ι] [Field
   {T₀ : Finset ι} {ρ₀ : ι → MvPolynomial ι ℤ} {x : ι → F} {m₀ : ℕ}
 
 omit [CharZero F] in
-theorem MvPolynomialMaxCardHspecData.aevalIffEval (S : MvPolynomialMaxCardHspecData G w' T₀ ρ₀ x m₀) (hG : ValuationCondition G) (j : ℕ)
+theorem MvPolynomialMaxCardHspecData.aevalIffEval (S : MvPolynomialMaxCardHspecData G w' T₀ ρ₀ x m₀) (hG : IsGrowthFunction G) (j : ℕ)
     (hw' : G^[j + 3] S.m ≤ w' S.m)
     (hnorm : SizeCalculus.MvPolynomialAlgOfSizeCondition G) (hetale : SizeCalculus.CharZeroMvPolynomialCondition_2 G) (hgen : Field.MvPolynomialSpecialisesCondition)
     (hcard : Fintype.card ι ≤ m₀)
@@ -126,7 +126,7 @@ theorem MvPolynomialMaxCardHspecData.aevalIffEval (S : MvPolynomialMaxCardHspecD
     (fun i hi => Bounded.mono hm (S.bounded i hi)) (hcard.trans (S.powBoundInProof_64.trans hm)) S.w S.spec
     S.rel S.indep hminImpl h hh hNeInProof hx
 
-theorem MvPolynomialMaxCardHspecData.mvPolynomialIdentity_10 (S : MvPolynomialMaxCardHspecData G w' T₀ ρ₀ x m₀) (hG : ValuationCondition G) (j : ℕ)
+theorem MvPolynomialMaxCardHspecData.mvPolynomialIdentity_10 (S : MvPolynomialMaxCardHspecData G w' T₀ ρ₀ x m₀) (hG : IsGrowthFunction G) (j : ℕ)
     (hj : 1 ≤ j) (hw' : G^[j + 3] S.m ≤ w' S.m)
     (hnorm : SizeCalculus.MvPolynomialAlgOfSizeCondition G) (hetale : SizeCalculus.CharZeroMvPolynomialCondition_2 G) (hgen : Field.MvPolynomialSpecialisesCondition)
     (hnInProof : Field.FamGenCondition G) (hcard : Fintype.card ι ≤ m₀) (𝒢 : Finset S.K)

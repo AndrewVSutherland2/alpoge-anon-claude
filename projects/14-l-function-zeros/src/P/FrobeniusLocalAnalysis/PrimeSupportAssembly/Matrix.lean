@@ -38,9 +38,9 @@ theorem mulLePow_120 {I s x d D : ℝ} (hI : 0 ≤ I) (hx : 1 ≤ x) (hd0Impl : 
     _ = Real.sqrt I ^ 2 * s * (x ^ (-10 : ℝ) * x ^ 2) := by ring
     _ = I * s * x ^ (-8 : ℝ) := by rw [hsq, h8Impl]
 
-theorem matrixInProof_137 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem matrixInProof_137 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ v : R.supp → Fin subalgebraInProof.I → LocalResolutionData.PrimesResLargeErrData L, (∀ p b, (R.L' p).SubringLocalResolutionDataCondition subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.bMembership p.1) (v p b)) →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       ∀ p ∈ R.logLeFinrank,
@@ -54,9 +54,9 @@ theorem matrixInProof_137 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroM
   intro β₀ A a K₀ Q cH
   obtain ⟨c₁, hc₁⟩ := ArtinLSeries.IsLittleOConstIdAtTopIPosTheory.gamPrimitiveElementConstant_2 (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₂, hc₂⟩ := ArtinLSeries.N'EqMemSuppTheory.expIdentityLeSubalgebra (L := L) β₀ A a K₀ Q cH
-  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := hc₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hOneBound_41) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := hc₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hOneBound_41) gam_2 primitiveElementConstantImpl c B
+  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := hc₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hOneBound_41) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := hc₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hOneBound_41) gam_2 argumentInProof_152 c B
   refine ⟨max 1 (max x₁ x₂), fun subalgebraInProof R hx v hvImpl X Xb hJU p hp => ?_⟩
   have hx1 : 1 ≤ subalgebraInProof.x := (le_max_left _ _).trans hx
   have hd := hx₁ subalgebraInProof R ((le_max_left _ _).trans ((le_max_right _ _).trans hx)) p X Xb hJU

@@ -181,12 +181,12 @@ theorem valuationConditionLift : GCondition_5 := by
   have hr : S.r + 1 ≤ g := dataLam.2.2.2.1
   have hLe_66 : S.ω.g ≤ g := dataLam.2.2.2.2.2.1
   have hL : SizeCalculus.ModelCondition G := arithmeticSubmoduleMatrix_88.1
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have liftInProof_39 : Lift G G' := hJImpl.lift
   have hfin : ∀ {x : ℕ} (k : ℕ), x = G^[k] g → k ≤ 99 → x ≤ G' g := fun k hx hk => liftInProof_39.le hx.le hk
   have hupImpl : ∀ {x : ℕ} (k : ℕ), 1 ≤ k → x ≤ g + 1 → x ≤ G^[k] g := fun k hk hx =>
-    hx.trans ((hG.addLeMax 1 g).trans (hG.powLeSize hk le_rfl))
-  have hgk : ∀ k : ℕ, g ≤ G^[k] g := fun k => hG.bLePow k g
+    hx.trans ((hG.add_le_iterate 1 g).trans (hG.iterate_mono hk le_rfl))
+  have hgk : ∀ k : ℕ, g ≤ G^[k] g := fun k => hG.le_iterate k g
   obtain ⟨hch, hOneNeZeroIdentity, -, heightLeFinrank⟩ := hP
   haveI : CharZero S.E := charZero_of_injective_algebraMap (algebraMap S.k S.E).injective
   haveI : Algebra.IsAlgebraic ℚ S.E := Algebra.IsAlgebraic.trans ℚ S.k S.E
@@ -204,7 +204,7 @@ theorem valuationConditionLift : GCondition_5 := by
   have hd : ∀ t l, b t (ξ l) ∈ K0 ∧ AlgOfSize (G (G g)) (fun t : T => ξ t) (b t (ξ l)) := by
     intro t l
     refine algOfSizeMembership_2 hL hy₁ (g := G g) (hupImpl 1 le_rfl (by omega)) K0 (fun s => hIntermediateFieldIdentity_15 s)
-      ((b t).restrictScalars ℚ) (fun s => ?_) (hIntermediateFieldIdentity_15 l) ((heightLeFinrank l).mono (hG.valuationStrictBound_2 g).le)
+      ((b t).restrictScalars ℚ) (fun s => ?_) (hIntermediateFieldIdentity_15 l) ((heightLeFinrank l).mono (hG.lt_apply g).le)
     show b t (ξ s) ∈ K0 ∧ AlgOfSize (G g) (fun t : T => ξ t) (b t (ξ s))
     rw [hb t s]
     split_ifs
@@ -308,7 +308,7 @@ theorem valuationConditionLift : GCondition_5 := by
     · exact hIntermediateFieldIdentity_15 _
   let n₂ := G (G^[7] g)
   have hHpres : g ≤ n₂ := hgk 8
-  have hLeRflIdentity_62 : 3 ≤ n₂ := hg3.trans (hG.powLeSize (i := 1) (j := 8) (by norm_num) le_rfl)
+  have hLeRflIdentity_62 : 3 ≤ n₂ := hg3.trans (hG.iterate_mono (i := 1) (j := 8) (by norm_num) le_rfl)
   have hd₂ : ∀ (t : T') l, b₂ (Sum.inr t) (ξ l) ∈ K0 ∧ AlgOfSize (G n₂) y₂ (b₂ (Sum.inr t) (ξ l)) := by
     intro t l
     rw [hb₂]
@@ -324,8 +324,8 @@ theorem valuationConditionLift : GCondition_5 := by
   have hV₂ : ∀ (t : T') a, S.homogeneousRestrictScalars (b₂ (Sum.inr t)) P a ∈ K0 ∧
       AlgOfSize (G^[2] (G n₂)) y₂ (S.homogeneousRestrictScalars (b₂ (Sum.inr t)) P a) := by
     intro t a
-    have h := valueMemAlgOfSize hL hG S hS hy₂ (m := G n₂) (hHpres.trans (hG.valuationStrictBound_2 _).le) K0 hAlgebraMapEqIntermediateField_3 o ξ
-      (fun l => ⟨hIntermediateFieldIdentity_15 l, (hAlgOfSizeEqBy_12 l).mono (hG.valuationStrictBound_2 _).le⟩) (b₂ (Sum.inr t)) (hd₂ t) a
+    have h := valueMemAlgOfSize hL hG S hS hy₂ (m := G n₂) (hHpres.trans (hG.lt_apply _).le) K0 hAlgebraMapEqIntermediateField_3 o ξ
+      (fun l => ⟨hIntermediateFieldIdentity_15 l, (hAlgOfSizeEqBy_12 l).mono (hG.lt_apply _).le⟩) (b₂ (Sum.inr t)) (hd₂ t) a
     rw [hElimGtIdentity]
     exact h
   let K' := IntermediateField.adjoin S.E (Set.range ξ)
@@ -400,7 +400,7 @@ theorem valuationConditionLift : GCondition_5 := by
     exact one_ne_zero this
   have hq' : q' ≤ S.ω.g := by simpa using Fintype.card_le_of_injective σ' hInjectiveIdentity_4
   let m₃ := G^[3] (G^[2] (G n₂))
-  have hAddIdentity_230 : g + 14 ≤ m₃ := hG.addLeMax 14 g
+  have hAddIdentity_230 : g + 14 ≤ m₃ := hG.add_le_iterate 14 g
   let mvPolynomialInProof_1057 : Fin S.ω.g → Fin S.ω.g → MvPolynomial (Fin q' × Fin S.ω.g) ℤ := fun i c =>
     MvPolynomial.C (if c = i then 1 else 0) - ∑ s, if c = σ' s then X (s, i) else 0
   have hBoundedDegreeEqBy_4 : ∀ i c, Bounded m₃ (mvPolynomialInProof_1057 i c) := by
@@ -456,15 +456,15 @@ theorem valuationConditionLift : GCondition_5 := by
   have hQuotOfSizeIdentity_2 : ∀ i c, QuotOfSize (G (G m₃)) W (algebraMap S.E Ω (hpresInProof e' σ' i c)) := fun i c =>
     (hL.2.2.2.2.1 : SizeCalculus.Quot G) { K := Ω, τ := Fin a ⊕ T', y := y₂, indep := hy₂ } (G m₃)
       (Option (Fin (S.r + 1))) W _
-      ⟨hCardEqBy_43, hCardEqCardImageLe_3.trans (((by omega : g + 1 ≤ g + 14).trans hAddIdentity_230).trans (hG.valuationStrictBound_2 _).le), hW _ _ (hgk 15)
-        fun l => (hAlgOfSizeEqBy_12 l).mono (hG.powLeSize (i := 8) (j := 15) (by norm_num) le_rfl)⟩
+      ⟨hCardEqBy_43, hCardEqCardImageLe_3.trans (((by omega : g + 1 ≤ g + 14).trans hAddIdentity_230).trans (hG.lt_apply _).le), hW _ _ (hgk 15)
+        fun l => (hAlgOfSizeEqBy_12 l).mono (hG.iterate_mono (i := 8) (j := 15) (by norm_num) le_rfl)⟩
       (hAlgOfSizeEqBy_30 i c) (hAlgebraMapEqBy_43 i c)
   have aclInProof : G (G^[7] g) ≤ G' g := hfin 8 rfl (by norm_num)
   have hLe_110 : G (G m₃) ≤ G' g := hfin 16 rfl (by norm_num)
   have hCardIdentity_11 : a + S.ω.g + S.r + 1 ≤ G' g := by
     have ha : a ≤ g := by omega
-    have h1 : a + S.ω.g ≤ G^[1] g := hG.add_memInProof (i := 0) ha hLe_66
-    have h2 : (a + S.ω.g) + (S.r + 1) ≤ G^[2] g := hG.add_memInProof (i := 1) h1 ((hr.trans (hgk 1)))
+    have h1 : a + S.ω.g ≤ G^[1] g := hG.add_le_iterate_succ (i := 0) ha hLe_66
+    have h2 : (a + S.ω.g) + (S.r + 1) ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) h1 ((hr.trans (hgk 1)))
     have := hfin 2 rfl (by norm_num) |>.trans' h2
     omega
   refine ⟨C, ⟨UltrafilterTendstoTendstoCharZero.CharZeroPointLamGData.mk a u T' S.ω.g (hpresInProof e' σ') hch hOneNeZeroIdentity hCardIdentity_11 hB' ?_

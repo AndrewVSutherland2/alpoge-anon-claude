@@ -41,7 +41,7 @@ private lemma formallySmoothAlgebraMap {R B : Type} [CommRing R] [CommRing B] [A
   exact AlgHom.congr_fun hf b
 
 set_option maxHeartbeats 1000000 in
-theorem evalIdentityHaveI : IsDedekindDomainSubalgebraCondition := by
+theorem evalIdentityHaveI : ExistsValuationPrimeOver := by
   intro evalIdentity_511 R F _ _ _ _ A Q _ hQ hAevalGtElim hfin hsmImpl evalIdentity_27 hOneLeMul_3
   classical
   haveI : IsNoetherianRing A := Algebra.EssFiniteType.isNoetherianRing R A

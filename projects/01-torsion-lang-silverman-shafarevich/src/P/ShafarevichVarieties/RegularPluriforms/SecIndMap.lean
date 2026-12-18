@@ -19,7 +19,7 @@ theorem secIndMap : RingsProductRootAdaptData → ValuationSubringSubalgebraCond
   obtain ⟨T, f, hT⟩ : ∃ T : (B →ₐ[E] E) → Set Ω, (∀ φ, (T φ).Finite) ∧ ∀ φ (O : ValuationSubring Ω), T φ ⊆ O ↔ ∀ a, (φ (s a) : Ω) ∈ O ∧ ∀ b, D' b (φ (s a) : Ω) ∈ O :=
     ⟨fun φ => Set.range (fun a => (φ (s a) : Ω)) ∪ Set.range fun q : ι × σ => D' q.2 (φ (s q.1) : Ω), fun _ => (Set.finite_range _).union (Set.finite_range _), fun φ O => by
       simp only [Set.union_subset_iff, Set.range_subset_iff, Prod.forall, forall_and, SetLike.mem_coe]⟩
-  obtain ⟨F, submoduleZMod_2, hF⟩ := coeffMembership (R := integralClosure A K) (K := K) φ₀ T (f φ₀) (fun q h => o.qMemAlgebraMap _ K q fun O a b => h O ⟨a, b⟩) (fun S => o.smoothHypersurfaces_2 Ω _ S T f) fun O l => by
+  obtain ⟨F, argumentInProof_439, hF⟩ := coeffMembership (R := integralClosure A K) (K := K) φ₀ T (f φ₀) (fun q h => o.qMemAlgebraMap _ K q fun O a b => h O ⟨a, b⟩) (fun S => o.smoothHypersurfaces_2 Ω _ S T f) fun O l => by
     have mvPolynomialIff := fun b => (IsFractionalOfFgMapCoeffsCTheory.detLog A (D b) (o.projectiveVarieties_5 ℚ K A specInProof _ (powEqMul b)) _ l.2).2
     refine (o.valuationIff ℚ K fg σ z D isHomogeneousIdentity _ ⟨l.1, (IsFractionalOfFgMapCoeffsCTheory.detLog A 0 (fun _ _ => isIntegral_zero) _ l.2).1⟩).imp (fun h a => ?_) fun ⟨u, i, d, _⟩ => ?_
     · obtain ⟨u, h1, h2⟩ := h a
@@ -36,7 +36,7 @@ theorem secIndMap : RingsProductRootAdaptData → ValuationSubringSubalgebraCond
       rintro _ ⟨x, rfl⟩ m
       rw [eD]
       exact mvPolynomialIff b x m
-  obtain ⟨q, φ, -, rfl⟩ := submoduleZMod_2.fin_param
+  obtain ⟨q, φ, -, rfl⟩ := argumentInProof_439.fin_param
   refine ⟨q, φ, fun c h O u => zModIff (R := integralClosure A K) O (fun r => zModIff (R := A) (O.comap (algebraMap K Ω)) (fun a => u ⟨a, a.2, rfl⟩) r.2) (hF c ?_)⟩
   rintro V _ ⟨j, rfl⟩ a b
   exact h V j (Set.image_subset_iff.2 fun x m => a (algebraMap A _ ⟨x, m⟩)) ((hT _ V).1 b)

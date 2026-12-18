@@ -2,11 +2,11 @@ import P.DiophantineApplications.WronskianRatioBounds.Arithmetic
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem powStrictBound_29 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F] {D : Derivation K F F} {w : Valuation F Γ}
-    {δ : F → F} {b : Fin 4 → F} {X : Γ} (h2 : w 2 < 1) (s : FourTermEighthPowers.SubMatrixRelEqCases D b) (h01Impl : w (b 0) < w (b 1))
-    (hAddNeZero_2 : w (b 0) < w (b 3)) (hZImpl : FourTermEighthPowers.MaxNonnegativeFullCondition D w δ b X) (hL : w 2 * FourTermEighthPowers.inlIdentityInr D w b ^ 2 ≤ X) :
+    {δ : F → F} {b : Fin 4 → F} {X : Γ} (h2 : w 2 < 1) (s : FourTermEighthPowers.EighthPowerSolution D b) (h01Impl : w (b 0) < w (b 1))
+    (argumentInProof_400 : w (b 0) < w (b 3)) (hZImpl : FourTermEighthPowers.MaxNonnegativeFullCondition D w δ b X) (hL : w 2 * FourTermEighthPowers.wronskianToPairRatio D w b ^ 2 ≤ X) :
     w (b 1) < w (b 3) ∧ w 2 * w (b 3) ^ 4 ≤ w (b 1) ^ 4 := by
   obtain ⟨σ, hR, hz, hn⟩ := hZImpl
   have inlInr_2 : 0 < maxCoordinateValuation w b := zero_lt_iff.2 (valueNeZero_309 w s.ne)
@@ -24,20 +24,20 @@ theorem powStrictBound_29 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra
   obtain ⟨rfl, M1Impl⟩ : σ = false ∧ FourTermEighthPowers.firstPairValuationRatio w b < 1 := by
     cases σ
     · refine ⟨rfl, by_contra fun z => ?_⟩
-      have hR' : FourTermEighthPowers.ToMultisetCondition D w δ b := hR
-      rw [FourTermEighthPowers.ToMultisetCondition, if_neg z, hnb] at hR'
+      have hR' : FourTermEighthPowers.WronskianValuationBounds D w δ b := hR
+      rw [FourTermEighthPowers.WronskianValuationBounds, if_neg z, hnb] at hR'
       exact z ((pow_lt_one_iff_of_nonneg zero_le' (by norm_num)).1 hR'.2.1)
     · exfalso
-      have hR' : FourTermEighthPowers.ToMultisetCondition D w δ (existsFrameFlat b) := hR
-      by_cases z : FourTermEighthPowers.firstPairValuationRatio w (existsFrameFlat b) < 1
-      · have z' : max (w (b 2)) (w (b 3)) / maxCoordinateValuation w (existsFrameFlat b) < 1 := z
+      have hR' : FourTermEighthPowers.WronskianValuationBounds D w δ (swapCoordinatePairs b) := hR
+      by_cases z : FourTermEighthPowers.firstPairValuationRatio w (swapCoordinatePairs b) < 1
+      · have z' : max (w (b 2)) (w (b 3)) / maxCoordinateValuation w (swapCoordinatePairs b) < 1 := z
         rw [leAntisymmFinCasesEq, div_lt_one₀ inlInr_2, max_lt_iff] at z'
-        have := powStrictBound_30 w (hAddNeZero_2.trans z'.2) z'.2 z'.1
+        have := powStrictBound_30 w (argumentInProof_400.trans z'.2) z'.2 z'.1
         rw [show b 0 ^ 8 + b 3 ^ 8 - b 2 ^ 8 = b 1 ^ 8 by linear_combination s.eq] at this
         exact (top (mStrictBound w this) z'.1 z'.2).false
-      · rw [FourTermEighthPowers.ToMultisetCondition, if_neg z] at hR'
-        have a1 : max (w (b 0)) (w (b 1)) / maxCoordinateValuation w (existsFrameFlat (existsFrameFlat b)) = 1 := hR'.1
-        have a2 : w (b 2 ^ 8 - b 3 ^ 8) / maxCoordinateValuation w (existsFrameFlat b) ^ 8 < 1 := hR'.2.1
+      · rw [FourTermEighthPowers.WronskianValuationBounds, if_neg z] at hR'
+        have a1 : max (w (b 0)) (w (b 1)) / maxCoordinateValuation w (swapCoordinatePairs (swapCoordinatePairs b)) = 1 := hR'.1
+        have a2 : w (b 2 ^ 8 - b 3 ^ 8) / maxCoordinateValuation w (swapCoordinatePairs b) ^ 8 < 1 := hR'.2.1
         rw [leAntisymmFinCasesEq, leAntisymmFinCasesEq, max_eq_right h01Impl.le] at a1
         rw [leAntisymmFinCasesEq, e', hbe, ← div_pow, a1, one_pow] at a2
         exact a2.false
@@ -50,8 +50,8 @@ theorem powStrictBound_29 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra
   have M0 : 0 < FourTermEighthPowers.firstPairValuationRatio w b := by
     rw [hem]; exact zero_lt_iff.2 (div_ne_zero (w.ne_zero_iff.2 (s.ne 1)) inlInr_2.ne')
   have subalgebraInProof_4 : 0 < maxWronskianRatio D w b := zero_lt_iff.2 (valueNeZero_282 w s)
-  have hspImpl : FourTermEighthPowers.inlIdentityInr D w b = maxWronskianRatio D w b / FourTermEighthPowers.firstPairValuationRatio w b := by
-    rw [FourTermEighthPowers.inlIdentityInr, smallerPairValuationRatio, matrixInProof_157, max_eq_right h01Impl.le, min_eq_left b1Impl.le, hem]
+  have hspImpl : FourTermEighthPowers.wronskianToPairRatio D w b = maxWronskianRatio D w b / FourTermEighthPowers.firstPairValuationRatio w b := by
+    rw [FourTermEighthPowers.wronskianToPairRatio, smallerPairValuationRatio, matrixInProof_157, max_eq_right h01Impl.le, min_eq_left b1Impl.le, hem]
   have h23 : w (coordinateWronskian D b 2 3) / maxCoordinateValuation w b ^ 2 ≤ FourTermEighthPowers.firstPairValuationRatio w b ^ 7 * maxWronskianRatio D w b := by
     have l : ∀ i, w (b i) ≤ w (b 1) → w (b i ^ 7 * coordinateWronskian D b i 3) ≤
         w (b 1) ^ 7 * Finset.univ.sup fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2) := fun i h => by
@@ -63,8 +63,8 @@ theorem powStrictBound_29 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra
     rw [hem, maxWronskianRatio, div_pow, ← mul_div_assoc, div_mul_eq_mul_div, div_eq_mul_inv _ (maxCoordinateValuation w b ^ 2),
       div_eq_mul_inv _ (maxCoordinateValuation w b ^ 2)]
     exact mul_le_mul' this le_rfl
-  have hnn : FourTermSeventhPowers.pairedWronskianRatio D w b = max (FourTermEighthPowers.firstWronskianRatio D w b) (w (coordinateWronskian D b 2 3) / maxCoordinateValuation w b ^ 2) := by
-    rw [FourTermSeventhPowers.pairedWronskianRatio, FourTermEighthPowers.firstWronskianRatio, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, max_mul]
+  have hnn : ValuationComplexes.pairedWronskianRatio D w b = max (FourTermEighthPowers.firstWronskianRatio D w b) (w (coordinateWronskian D b 2 3) / maxCoordinateValuation w b ^ 2) := by
+    rw [ValuationComplexes.pairedWronskianRatio, FourTermEighthPowers.firstWronskianRatio, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, max_mul]
   have p0 := subgroupEquiv_20 K F D w δ b X h2 s M1Impl
   have submoduleInProof_20 : w 4 ≤ 1 := by
     rw [show (4 : F) = 2 * 2 by norm_num, map_mul]; exact mul_le_one' h2.le h2.le

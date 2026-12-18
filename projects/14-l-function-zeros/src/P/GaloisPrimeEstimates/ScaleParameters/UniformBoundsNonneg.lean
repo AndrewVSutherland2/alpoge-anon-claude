@@ -10,12 +10,12 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 variable (w : PairMemDomUpperData)
 
-theorem uniformBoundsNonneg {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ yh : w.A.M.F} {R₁ fMemTop intermediateFieldPowerSeries B₁ δ E E' submoduleInProof_120 UniformBoundsImpl : ℝ}
+theorem uniformBoundsNonneg {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ yh : w.A.M.F} {R₁ fMemTop intermediateFieldPowerSeries B₁ δ E E' submoduleInProof_120 argumentInProof_165 : ℝ}
     (ν : ArithmeticGaussianGeometry.CharZeroInjectiveCondition w.A) (hA : IsRat w.d submoduleSubfield_4 R₁ fMemTop) (hB : IsRat w.d ofApplyExtIffEq R₁ intermediateFieldPowerSeries) (hR : 1 ≤ R₁)
-    (hSuppLogBound : w.d.suppLog ν submoduleSubfield_4 ≤ submoduleInProof_120) (hPolynomialIdentity_2 : w.d.suppLog ν ofApplyExtIffEq ≤ UniformBoundsImpl) (hdA : dist submoduleSubfield_4 pAImpl ≤ E) (hdB : dist ofApplyExtIffEq pB ≤ E)
+    (hSuppLogBound : w.d.suppLog ν submoduleSubfield_4 ≤ submoduleInProof_120) (hPolynomialIdentity_2 : w.d.suppLog ν ofApplyExtIffEq ≤ argumentInProof_165) (hdA : dist submoduleSubfield_4 pAImpl ≤ E) (hdB : dist ofApplyExtIffEq pB ≤ E)
     (mvPowerSeriesConstantCoeff_4 : Φ.firstMoment = 0) (hΦ : w.IsHomogeneousSubalgebraCondition Φ R₁ B₁ δ) (hd : dist ((pAImpl ⊞₂ Φ) ⊞₂ (pB ⊞₂ Φ)) yh ≤ E')
     (hy0 : yh.firstMoment = 0) (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
-    0 ≤ submoduleInProof_120 + UniformBoundsImpl + 2 * B₁ - 2 * boundedDegreeMembership ν Φ + boundedDegreeMembership ν yh + 10 ^ 6 * R₁ * Real.log (100 * R₁ / δ) +
+    0 ≤ submoduleInProof_120 + argumentInProof_165 + 2 * B₁ - 2 * boundedDegreeMembership ν Φ + boundedDegreeMembership ν yh + 10 ^ 6 * R₁ * Real.log (100 * R₁ / δ) +
       (2 * E + E' + 60 * δ) * suppLog_2 ν := by
   have ht := valueNonneg_25 ν
   obtain ⟨v₁, hv₁, hSmoothPullbackTripleEqBy_2, hDistTriangle_2⟩ := isRatLeSuppLog w hA mvPowerSeriesConstantCoeff_4 hΦ hδ hδ1 hR hR rfl rfl
@@ -55,8 +55,8 @@ theorem uniformBoundsNonneg {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ yh
     have hpos : 0 < 2 * S / δ := by positivity
     have hLogNonneg : 0 ≤ Real.log (2 * S / δ) := Real.log_nonneg (by
       rw [le_div_iff₀ hδ]; linarith)
-    have differentiableOnEqExp : Real.log (2 * S / δ) ≤ submoduleInProof_23 := Real.log_le_log hpos hMulEqFieldSimp
-    have := mul_le_mul hS differentiableOnEqExp hLogNonneg (by linarith)
+    have argumentInProof_397 : Real.log (2 * S / δ) ≤ submoduleInProof_23 := Real.log_le_log hpos hMulEqFieldSimp
+    have := mul_le_mul hS argumentInProof_397 hLogNonneg (by linarith)
     nlinarith
   have hK₁ := hLogNonneg_2 (R₁ + R₁ + 4) (by linarith) (by linarith)
     (div_le_div_of_nonneg_right (by linarith) hδ.le)

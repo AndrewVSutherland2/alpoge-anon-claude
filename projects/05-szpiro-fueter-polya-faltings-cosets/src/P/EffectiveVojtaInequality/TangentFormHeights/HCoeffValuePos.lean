@@ -40,7 +40,7 @@ theorem cardLeMatrix_10 {F : Type} [Field F] [NumberField F] {N : ℕ} {Λ : Fin
   have hh : 0 ≤ coeffHeightImpl (fun _ : Unit => G) := logHeight_nonneg _
   have hd : (0 : ℝ) ≤ finrank ℚ F := Nat.cast_nonneg _
   have hN' : (0 : ℝ) < N := Nat.cast_pos.mpr hN
-  have differentiableOnEqExp : Real.log N ≤ N := by linarith [Real.log_le_sub_one_of_pos hN']
+  have argumentInProof_397 : Real.log N ≤ N := by linarith [Real.log_le_sub_one_of_pos hN']
   have hcard : N - 1 + Λ.card ≤ N + 2 := by
     have := Λ.card_le_univ
     simp only [Fintype.card_fin] at this
@@ -48,7 +48,7 @@ theorem cardLeMatrix_10 {F : Type} [Field F] [NumberField F] {N : ℕ} {Λ : Fin
   have hm : (factorialMvPolynomial_4 3 (N - 1 + Λ.card) : ℝ) ≤ factorialMvPolynomial_4 3 (N + 2) := by exact_mod_cast unfoldFactorialLe_2 hcard
   have h1 : coeffHeightImpl (matrixZMod_5 Λ G) + finrank ℚ F ≤
       (N + 1) * (coeffHeightImpl (fun _ : Unit => G) + finrank ℚ F) := by
-    have : (finrank ℚ F : ℝ) * Real.log N ≤ finrank ℚ F * N := mul_le_mul_of_nonneg_left differentiableOnEqExp hd
+    have : (finrank ℚ F : ℝ) * Real.log N ≤ finrank ℚ F * N := mul_le_mul_of_nonneg_left argumentInProof_397 hd
     nlinarith [mul_nonneg hN'.le hh]
   calc (factorialMvPolynomial_4 3 (N - 1 + Λ.card) : ℝ) * (coeffHeightImpl (matrixZMod_5 Λ G) + finrank ℚ F)
       ≤ factorialMvPolynomial_4 3 (N - 1 + Λ.card) * ((N + 1) * (coeffHeightImpl (fun _ : Unit => G) + finrank ℚ F)) :=

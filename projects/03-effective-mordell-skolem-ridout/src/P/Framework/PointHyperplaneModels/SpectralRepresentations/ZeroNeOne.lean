@@ -42,15 +42,15 @@ theorem matrixIdentity_145 (g : eventuallyFixingGL p) (x y : M.F) : conePairing 
 theorem matrixIdentity_161 (h : Compatible X Y) {s t} (hst : s ≠ t) : conePairing (X.pointFiltration s) (Y.pointFiltration t) = -pairing X Y / 2 := by
   classical
   rw [h.matrixIdentity_87, ite_eq_right hst]
-theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : IdealIndRenameBindData (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) :=
+theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : ConePairingsCancelAt (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) :=
   (Y.setoidInProof_4 hst).iffStepAddComm.1 (h.setoidInProof_9 hst).1
-theorem setoidInProof_10 (h : Compatible X Y) {s t} (hst : s ≠ t) : IdealIndRenameBindData (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration t) :=
+theorem setoidInProof_10 (h : Compatible X Y) {s t} (hst : s ≠ t) : ConePairingsCancelAt (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration t) :=
   (Y.setoidInProof_4 hst).iffStepAddComm.1 (h.setoidInProof_9 hst).2
 theorem setoidIdentity_22 (h : Compatible Z X) {s t} (hst : s ≠ t) : Z.pointFiltration s ⊞₂ X.pointFiltration t ⊞₂ X.pointFiltration s = Z.pointFiltration s :=
-  IdealIndRenameBindData.equivEqZero (X.setoidInProof_4 hst.symm) (setoidInProof_6 h hst).symm
+  ConePairingsCancelAt.equivEqZero (X.setoidInProof_4 hst.symm) (setoidInProof_6 h hst).symm
 theorem matrixEqSub_6 (h : Compatible Z X) {s t} (hst : s ≠ t) :
     conePairing (Z.pointFiltration s ⊞₂ X.pointFiltration t) (X.pointFiltration s) = (pairing Z X - pairing X X) / 2 := by
-  rw [matrixIdentity, IdealIndRenameBindData.matrixBound (X.setoidInProof_4 hst.symm) (setoidInProof_6 h hst).symm (setoidInProof_6 X.topConstSmul hst).symm,
+  rw [matrixIdentity, ConePairingsCancelAt.matrixBound (X.setoidInProof_4 hst.symm) (setoidInProof_6 h hst).symm (setoidInProof_6 X.topConstSmul hst).symm,
     matrixIdentity_161 X.topConstSmul hst, matrixIdentity, h.matrixIdentity_115]
   ring
 

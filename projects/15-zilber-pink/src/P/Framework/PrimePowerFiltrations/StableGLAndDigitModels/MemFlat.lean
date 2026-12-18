@@ -163,7 +163,7 @@ theorem leSucc {D : PrimeDigitModel W} {η l : ℝ} (h : IsAdmissibleWindow p η
   ⟨eqvRefl, flat, rBound_10, unit, mass⟩
 
 theorem isFiniteMeasureGtIndicatorIdentity (hx : IsCenteredEquivariant x) {E : σ → MixedSampleSpace → ZMod (p ^ (j + 1))} (hE : IsUniformLocal fun ω α => E α ω) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ α, x (E α) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y :=
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ α, x (E α) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y :=
   matrixConditionMembership (iffCardSubmoduleIndep.1 hE).2 (x := fun α => x (E α)) fun α =>
     ⟨hx.isCentered _ ((iffCardSubmoduleIndep.1 hE).1 α), Eqv.aevalEqU hx.eqv ((iffCardSubmoduleIndep.1 hE).1 α)⟩
 
@@ -289,7 +289,7 @@ theorem spanIdentity_76 (hx : SmoothSmoothBijContDiffOnData x m) {E : σ → Mix
     (fun N l l' h hN => atTopAlgebraMap.2 N l l' _ h hN) M hM (by simp)).2
 
 theorem matrixConditionMembership_3 (hx : IsCenteredEquivariant x) (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (s : Finset ℕ) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ l ∈ s, x (vEqZero ι g l) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y := by
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ l ∈ s, x (vEqZero ι g l) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y := by
   have hU := ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory.embeddingSubtypeGt ι g s
   obtain ⟨K, hK, hmem, hN⟩ := ArithmeticProofFramework.ResidueGeometry.matrixConditionMembership (ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep.1 hU).2
     (x := fun l : s => x (RenamingSupportSingleSubsetTheory.vEqZero ι g l)) fun l =>
@@ -303,7 +303,7 @@ theorem rowFlatEq (hx : SmoothSmoothBijContDiffOnData x m)
     V ι x g s = V ι x g' s' := by
   have : Fact (1 < p ^ (j + 1)) := ⟨Nat.one_lt_pow (Nat.succ_ne_zero j) (Fact.out : p.Prime).one_lt⟩
   obtain ⟨i, M, hM, mulLeAdd⟩ := isUnitEqFinsupp e
-  have coe : ∀ (K : Set W.M.F), SmulBoxMatrixInfixlData K → ∀ (g : stableGLModPow p j) (t : Finset ℕ),
+  have coe : ∀ (K : Set W.M.F), IsPairingAdditiveCone K → ∀ (g : stableGLModPow p j) (t : Finset ℕ),
       (∀ l ∈ t, x (vEqZero ι g l) ∈ K) →
       (boxSum t fun l => x (vEqZero ι g l)) = boxSum Finset.univ fun l : t => x (vEqZero ι g l) := by
     intro K hK g t hm
@@ -364,7 +364,7 @@ theorem matrixEqSum_2 (hx : SmoothSmoothBijContDiffOnData x m) {β : ℕ →₀ 
   rw [(ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory.sumGt ι g β).lowIdentity _ (spanMem hx.eqvRefl.eqv), Finsupp.sum_mul]
   refine Finsupp.sum_congr fun l hl => ?_
   have hu := ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory.memSingletonSelfSubgroupZMod ι g l
-  rw [ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData.Is.top (ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory.coordSubgroupZMod ι g l),
+  rw [ArithmeticProofFramework.ResidueGeometry.RenamedBlock.Is.top (ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory.coordSubgroupZMod ι g l),
     ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory.matrixIdentity_223 hx.eqvRefl (hβ hl) (ArithmeticProofFramework.ResidueGeometry.submoduleMatrix_3 hu.1),
         RadialMetricAction.matrixIdentity, hx.mass _ hu]
 

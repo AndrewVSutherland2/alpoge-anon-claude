@@ -5,14 +5,14 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ExplicitFormulaBounds.HabCard
 import P.ClassFieldTheory.ExplicitFormulaBounds.LeOrGtFinrankLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField IsDedekindDomain
 
 theorem leReflHabCard (H : OrderReductionHypotheses) : NumberFieldIsGaloisCondition_18 2 := by
   have h := VonMangoldtArithmeticFunctionTheory.leOrGtFinrankLog (le_refl (3 / 2 : ℝ))
-    (VonMangoldtArithmeticFunctionTheory.habCard H.discrIdentity H.isDedekindDomainInProof H.subringEqOver H.order H.modulusInProof_2)
+    (VonMangoldtArithmeticFunctionTheory.habCard H.discrIdentity H.extendedRiemannHypothesis H.subringEqOver H.order H.modulusInProof_2)
   norm_num at h
   exact h
 
-end DeductionImpl
+end ClassFieldTheory

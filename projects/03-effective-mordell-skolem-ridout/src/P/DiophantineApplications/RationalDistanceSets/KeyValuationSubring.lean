@@ -77,7 +77,7 @@ private theorem kaehlerDifferentialIdentity_9 {O : ValuationSubring K}
       y⁻¹ • KaehlerDifferential.D k K t = c • KaehlerDifferential.D k K u := by
   have hu : t⁻¹ ∈ O := (O.mem_or_inv_mem t).resolve_left ht
   have ht0Impl : t ≠ 0 := by rintro rfl; exact ht O.zero_mem
-  have rEqZero : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 (by rintro rfl; simp at hf)
+  have argumentInProof_438 : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 (by rintro rfl; simp at hf)
   have hw2Impl : (y * t⁻¹ ^ 3) ^ 2 = aeval t⁻¹ (reflect 6 f) := by
     rw [← TranscendentalAlgebraAdjoinAdjoinTheory.aevalIdentity_101 ht0Impl hf.le, ← hy]
     ring
@@ -86,8 +86,8 @@ private theorem kaehlerDifferentialIdentity_9 {O : ValuationSubring K}
     conv_lhs => rw [← X_mul_divX_add (reflect 6 f)]
     simp [coeff_reflect, leadingCoeff, hf]
   have hR : O.valuation (aeval t⁻¹ (reflect 6 f)) = 1 := by
-    refine (O.valuation.map_eq_of_sub_lt ?_).trans (wEqOne hk rEqZero)
-    rw [hAevalIdentity_8, map_mul, wEqOne hk rEqZero]
+    refine (O.valuation.map_eq_of_sub_lt ?_).trans (wEqOne hk argumentInProof_438)
+    rw [hAevalIdentity_8, map_mul, wEqOne hk argumentInProof_438]
     exact (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (aevalMemAdjoin hk hu _))).trans_lt
       (valuationLtOne_38 hu (by rwa [inv_inv]))
   have hw : (y * t⁻¹ ^ 3)⁻¹ ∈ O := by

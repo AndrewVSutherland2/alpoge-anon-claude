@@ -13,7 +13,7 @@ public import P.GaloisReductionEstimates.LocalResidueTowers.FinrankBoundGt3
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
@@ -88,4 +88,4 @@ theorem finrankBoundGt_3 : IsUniformLocal fun ω => (L.finrankBound S.r ω, L.V 
 
 end RedData
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory

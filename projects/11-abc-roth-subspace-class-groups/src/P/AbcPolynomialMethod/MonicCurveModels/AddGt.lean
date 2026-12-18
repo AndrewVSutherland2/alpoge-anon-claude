@@ -19,7 +19,7 @@ private theorem evalNeZero_25 {F : Type} [Field F] [CharZero F] {f : F[X]}
 
 theorem addGt_27 : NumberFieldSquarefreeCondition_2 (fun _ m => m + 2) := by
   intro N m a F _ _ hN ha hm f hf hfm
-  have rEqZero : f ≠ 0 := hf.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
   have ha1Impl : 1 ≤ a := by
     rcases Nat.eq_zero_or_pos a with rfl | h
     · simp at ha
@@ -28,7 +28,7 @@ theorem addGt_27 : NumberFieldSquarefreeCondition_2 (fun _ m => m + 2) := by
   have haN : 1 ≤ a * N := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
   have hdegImpl : f.natDegree = a * N ∨ f.natDegree + 1 = a * N := by rw [hfm]; exact hm
   have hle : f.natDegree ≤ a * N := by omega
-  obtain ⟨j, hj, hFEqMvPolynomial⟩ := evalNeZero_25 rEqZero
+  obtain ⟨j, hj, hFEqMvPolynomial⟩ := evalNeZero_25 argumentInProof_438
   refine ⟨subringInProof_82 f (a * N) N, 1, (j : F), 0, ⟨ha1Impl, hN, subringInProof_144 f hN1,
     MvPolynomial.isHomogeneous_zero _ _ _, irreducibleSubring hf hN1 hdegImpl haN,
         fun h h1 h2 => ?_⟩,

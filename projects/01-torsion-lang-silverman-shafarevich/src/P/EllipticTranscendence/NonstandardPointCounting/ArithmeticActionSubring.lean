@@ -320,11 +320,11 @@ theorem normBoundInProof_232 {N ℓ : ℕ} (S : Finset (X N ℓ)) (R : Fin N →
       rw [hx.2] at this
       simpa using this
 
-theorem subgroupGtIsAlgebraic {N ℓ : ℕ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ) (containsSpecialLinearLog : ContainsSpecialLinearImpl T S)
+theorem subgroupGtIsAlgebraic {N ℓ : ℕ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ) (containsSpecialLinearLog : PolynomiallyLarge T S)
     (K0 : ℝ) (hK0 : 0 ≤ K0) (ρ : ℕ → ℝ) (argInProof_22 : arithmeticActionSubring T ρ)
     (filterInProof_55 : ∀ᶠ m in filterInProof_5, ∃ F ⊆ S m, ((S m).card : ℝ) ≤ (K0 + 1) * F.card ∧
       ∃ w : Fin N → ℂ, ∀ x ∈ F, ‖x.1 - w‖ ≤ ρ m) :
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧
       ∀ C : ℝ, ∀ᶠ m in filterInProof_5, ∃ t0 : Fin N → ℂ, ∀ x ∈ S' m, ‖x.1 - t0‖ ≤ T m ^ (-C) := by
   classical
   let ValuationCondition : ℕ → Finset (X N ℓ) → Prop := fun m F => F ⊆ S m ∧

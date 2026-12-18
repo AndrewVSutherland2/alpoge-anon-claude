@@ -141,12 +141,12 @@ private theorem mLeSetoid (h : EquivPermRangeChainData T ξ Y Γ ρ) (G : Flat) 
       linarith
   | insert a s _ hmax ih =>
     obtain ⟨u, m, hu, h0, -, hallImpl, hs⟩ := ih
-    obtain ⟨charZeroSubEqZero, hk⟩ := hallImpl a hmax
+    obtain ⟨argumentInProof_395, hk⟩ := hallImpl a hmax
     refine ⟨.inr a, ξ a, rfl, (h.range a).1, (h.range a).2,
       fun e he => ⟨he a (mem_insert_self a s), ?_⟩, ?_⟩
     · simpa [setoidElimCondition] using setoidBound_4 h (he a (mem_insert_self a s))
-    · have hinsImpl := evalIdentityBound_4 h G hL s a hu h0 charZeroSubEqZero hk
-      have hint := valuationBoundBound_10 (T := T) charZeroSubEqZero
+    · have hinsImpl := evalIdentityBound_4 h G hL s a hu h0 argumentInProof_395 hk
+      have hint := valuationBoundBound_10 (T := T) argumentInProof_395
       have hla : logInProof_26 T (.inr a) ≤ logInProof_26 T (.inl false) := by
         rw [logEqSubmoduleCard, logEqSubmoduleCard]; exact submoduleCardBound (setoidBound_5 h a)
       have hsq : √(L ^ 2 + m ^ 2) ≤ √(L ^ 2 + ξ a ^ 2) := Real.sqrt_le_sqrt (by nlinarith)

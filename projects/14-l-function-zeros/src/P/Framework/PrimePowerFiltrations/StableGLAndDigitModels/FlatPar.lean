@@ -22,7 +22,7 @@ abbrev submoduleZMod_39 (i : ℕ) (E : σ → MixedSampleSpace → ZMod (p ^ n))
   fun ω a => digitAt p a.1.2 (E a.1.1 ω)
 
 structure SubmoduleZModFlatFlatData (D : PrimeDigitModel W) (E : σ → MixedSampleSpace → ZMod (p ^ n)) (𝒦 : Set W.M.F) : Prop where
-  flat : SmulBoxMatrixInfixlData 𝒦
+  flat : IsPairingAdditiveCone 𝒦
   indicatorIdentity : ∀ {γ}, IsBoundedWeight p γ → ∀ α, ∀ i < n, D.weightedFiltration γ (digitAt p i ∘ E α) ∈ 𝒦
   topInProof_2 : ∀ x ∈ 𝒦, IsPolarToInvariants x
   fix : ∀ x ∈ 𝒦, IsFixedByStabilizer (fun ω α => E α ω) x
@@ -123,11 +123,11 @@ theorem submoduleZModIdentity_9 {i : ℕ} (hi : i ≤ n) : entropyFiltration W (
     · exact congrFun (congrArg Prod.snd hw) ⟨(α, ⟨k, hk⟩), not_lt.1 hki⟩
   rwa [polynomialIdentityEqX, polynomialIdentityEqX] at h2
 
-private theorem disjointEmptyRight (B : FamElimInrDepNilData) {q : W.M.F} (hq : IsRenamingInvariant q) : B.subalgebraMvPolynomial W q :=
+private theorem disjointEmptyRight (B : RenamedBlock) {q : W.M.F} (hq : IsRenamingInvariant q) : B.InvSmulStepsMemDisjointStepClosure W q :=
   RenamingDisjointCondition.existsMvPolynomialAeval (I := ∅) (fun g _ _ _ => by rw [hq B.g⁻¹, hq g]) (Finset.disjoint_empty_right _)
 
 omit [W.IsDense] in
-private theorem subringInProof_275 {B : FamElimInrDepNilData} {y : W.M.F} (hy : B.subringInProof_3 y) (c : ℝ≥0) : B.subringInProof_3 (c • y) := by
+private theorem subringInProof_275 {B : RenamedBlock} {y : W.M.F} (hy : B.subringInProof_3 y) (c : ℝ≥0) : B.subringInProof_3 (c • y) := by
   show RenamingDisjointCondition B.I (B.g⁻¹ • c • y)
   rw [smul_comm]
   exact fun g I' hr hd => by rw [smul_comm, hy g I' hr hd]
@@ -140,14 +140,14 @@ private theorem matrixBound_184 (y : W.M.F) {τ : Type} (s : Finset τ) (u : τ 
   | nil => simp
   | cons a l ih => simp only [List.map_cons, List.foldr_cons, List.sum_cons]; linarith [matrixBound y (u a) (l.map u |>.foldr (· ⊞₂ ·) 0)]
 
-theorem pointSubmoduleMatrixCondition {B : FamElimInrDepNilData} {x pointSubmodule : W.M.F} (hxc : IsPolarToInvariants pointSubmodule ∧ B.subringInProof_3 pointSubmodule) (hx : B.subringInProof_3 x) {ϱ : ℝ≥0}
-    (h : x ⊞₂ pointSubmodule = ϱ • B.top W) : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) ∧
-      B.subringInProof_3 (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) ∧
-      ∀ u, B.subringInProof_3 u → ϱ * conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule → L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) u := by
+theorem pointSubmoduleMatrixCondition {B : RenamedBlock} {x pointSubmodule : W.M.F} (hxc : IsPolarToInvariants pointSubmodule ∧ B.subringInProof_3 pointSubmodule) (hx : B.subringInProof_3 x) {ϱ : ℝ≥0}
+    (h : x ⊞₂ pointSubmodule = ϱ • B.top W) : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧
+      B.subringInProof_3 (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧
+      ∀ u, B.subringInProof_3 u → ϱ * conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule → L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) u := by
   have hxNImpl : IsPolarToInvariants x := fun q hq => by
     have h1 := matrixBound q x pointSubmodule
     rw [h, matrixIdentity_2, matrixIdentity q x, matrixIdentity q pointSubmodule, matrixEqZero_8 hxc.1 hxc.2 (disjointEmptyRight B hq), matrixIdentity q] at h1
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos ϱ.coe_nonneg ((FamElimInrDepNilData.topInProof_2 B).1 q hq)]
+    nlinarith [mul_nonpos_of_nonneg_of_nonpos ϱ.coe_nonneg ((RenamedBlock.topInProof_2 B).1 q hq)]
   rcases eq_or_ne ϱ 0 with rfl | hLamBound_3
   · rw [RadialMetricAction.valueEqZero_3] at h
     rw [RadialMetricAction.valueEqZero_3, boxEqTop]
@@ -160,7 +160,7 @@ theorem pointSubmoduleMatrixCondition {B : FamElimInrDepNilData} {x pointSubmodu
   have hback : ∀ y : W.M.F, ϱ • ϱ⁻¹ • y = y := fun y => by rw [smul_smul, mul_inv_cancel₀ hLamBound_3, one_smul]
   have h1 : ϱ⁻¹ • x ⊞₂ ϱ⁻¹ • pointSubmodule = B.top W := by rw [← boxIdentity, h, smul_smul, inv_mul_cancel₀ hLamBound_3, one_smul]
   obtain ⟨ihInProof_2, hN, hon, hk⟩ := aevalIdentity_5 ⟨hxNImpl.smul _, subringInProof_275 hx _⟩ ⟨hxc.1.smul _, subringInProof_275 hxc.2 _⟩ h1
-  have hptImpl : ϱ • (ϱ⁻¹ • pointSubmodule ⊞₂ B.existsCharZeroIsAlgClosed W) = pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W := by rw [boxIdentity, hback]
+  have hptImpl : ϱ • (ϱ⁻¹ • pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) = pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W := by rw [boxIdentity, hback]
   refine ⟨by simpa only [hback, hptImpl] using ihInProof_2.smul ϱ, hptImpl ▸ hN.smul ϱ, hptImpl ▸ subringInProof_275 hon ϱ, fun u hu hle => ?_⟩
   have hk := (hk u hu).2 (by
     rw [matrixIdentity_2, matrixIdentity_2, ← mul_add]
@@ -169,9 +169,9 @@ theorem pointSubmoduleMatrixCondition {B : FamElimInrDepNilData} {x pointSubmodu
       _ ≤ _ := mul_le_mul_of_nonneg_left hle (ϱ⁻¹).coe_nonneg)
   simpa only [hback, hptImpl] using ihInProof_2.smulStepCondition hk ϱ
 
-theorem existsSpanUnivMatrixCondition (hE : IsUniformLocal fun ω α => E α ω) {B : FamElimInrDepNilData} (hB : B.Is fun ω α => E α ω) :
+theorem existsSpanUnivMatrixCondition (hE : IsUniformLocal fun ω α => E α ω) {B : RenamedBlock} (hB : B.Is fun ω α => E α ω) :
     ∃ hyInProof_2, L2Filtration.IsOpposite (spanUniv_4 W n E) hyInProof_2 ∧ (IsPolarToInvariants (spanUniv_4 W n E) ∧ B.subringInProof_3 (spanUniv_4 W n E)) ∧
-      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.subalgebraMvPolynomial W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
+      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.InvSmulStepsMemDisjointStepClosure W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
       ∀ i < n, ∀ y, IsFixedByStabilizer (fun ω α => digitAt p i (E α ω)) y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y := by
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
   obtain ⟨𝒦, h⟩ := existsFlatIndicatorIdentity D hE

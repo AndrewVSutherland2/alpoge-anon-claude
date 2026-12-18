@@ -12,8 +12,8 @@ open Classical in
 theorem abvIdentity_3 {F : Type} [Field F] (abv : AbsoluteValue F ℝ) (Λ : Set (S.σ ⊕ S.ν)) (x : S.σ ⊕ S.ν → F)
     (v : S.σ → S.σ ⊕ S.ν → F) (I J : S.σ → S.σ ⊕ S.ν) :
     abv (matrixInProof_80 Λ x v I J) =
-      abv (adjugateEqPerm S v I) * ∏ t, if I t ∈ Λ then abv (x (J t)) / abv (x (I t)) else 1 := by
-  rw [matrixInProof_80, adjugateEqPerm, map_mul, map_prod]
+      abv (selectedColumnDet S v I) * ∏ t, if I t ∈ Λ then abv (x (J t)) / abv (x (I t)) else 1 := by
+  rw [matrixInProof_80, selectedColumnDet, map_mul, map_prod]
   congr 1
   refine prod_congr rfl fun t _ => ?_
   split_ifs <;> simp [map_div₀]
@@ -51,12 +51,12 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
       exact abv.pos (hxb t)
   have hWpos : ∀ K : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (K t) = S.β (.inl t)) →
       0 < ∏ t, expBound S Λ abv x fromBlocksIdentity (K t) := fun K hK => prod_pos fun t _ => hPosIffNeZeroIdentity t (K t) (hK t)
-  have hidImpl : adjugateEqPerm S v Sum.inl = 1 := by
-    rw [adjugateEqPerm]
+  have hidImpl : selectedColumnDet S v Sum.inl = 1 := by
+    rw [selectedColumnDet]
     convert Matrix.det_one (n := S.σ) (R := F)
     ext s t
     simp [h.2.2.1, Matrix.one_apply]
-  have hI0 : adjugateEqPerm S v I ≠ 0 := by
+  have hI0 : selectedColumnDet S v I ≠ 0 := by
     intro h0
     have h1 := hIsMaximalEqIdeal_2 Sum.inl fun _ => rfl
     rw [hidImpl, h0, map_one, map_zero, one_mul, mul_zero, zero_mul] at h1
@@ -66,7 +66,7 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
     · exact le_ciSup (f := fun l : {l // S.β l = S.β (.inl s)} => abv (x l)) (Finite.bddAbove_range _)
         ⟨fromBlocksIdentity (S.β (.inl s)), hb s⟩
     · exact Real.iSup_le (fun l => hmax s l.1 l.2) (abv.nonneg _)
-  have hfac : adjugateEqPerm S v I = (∏ s, x (fromBlocksIdentity (S.β (.inl s)))) * (∏ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) *
+  have hfac : selectedColumnDet S v I = (∏ s, x (fromBlocksIdentity (S.β (.inl s)))) * (∏ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) *
       S.matrixLead lead x v (fromBlocksIdentity, I, c) := inlIdentity_39 S h hl hN (fromBlocksIdentity, I, c) hI hlead hxb hu
   refine ⟨fun hJ0Impl => hI0 (by rw [hfac, hJ0Impl, mul_zero]), fun I' J' hI' hJ' => ?_⟩
   have hInlIdentity_43 : ∀ t, S.β (I' t) = S.β (.inl t) := fun t => congrFun hI' t
@@ -101,19 +101,19 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
       split_ifs <;> exact div_self (abv.pos (hxb t.1)).ne'
   have hC := hIsMaximalEqIdeal_2 I' hInlIdentity_43
   calc abv (matrixInProof_80 Λ x v I' J')
-      = abv (adjugateEqPerm S v I') * ∏ t, if I' t ∈ Λ then abv (x (J' t)) / abv (x (I' t)) else 1 :=
+      = abv (selectedColumnDet S v I') * ∏ t, if I' t ∈ Λ then abv (x (J' t)) / abv (x (I' t)) else 1 :=
         abvIdentity_3 S abv Λ x v I' J'
-    _ ≤ abv (adjugateEqPerm S v I') * ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) / expBound S Λ abv x fromBlocksIdentity (I' t) :=
+    _ ≤ abv (selectedColumnDet S v I') * ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) / expBound S Λ abv x fromBlocksIdentity (I' t) :=
         mul_le_mul_of_nonneg_left hB (abv.nonneg _)
-    _ = abv (adjugateEqPerm S v I') * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) / ∏ t, expBound S Λ abv x fromBlocksIdentity (I' t) := by
+    _ = abv (selectedColumnDet S v I') * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) / ∏ t, expBound S Λ abv x fromBlocksIdentity (I' t) := by
         rw [prod_div_distrib, mul_div_assoc]
-    _ ≤ κ ^ Fintype.card S.σ * abv (adjugateEqPerm S v I) * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) /
+    _ ≤ κ ^ Fintype.card S.σ * abv (selectedColumnDet S v I) * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) /
           ∏ t, expBound S Λ abv x fromBlocksIdentity (I t) := by
         rw [div_le_div_iff₀ (hWpos I' hInlIdentity_43) (hWpos I hI)]
-        calc abv (adjugateEqPerm S v I') * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) * ∏ t, expBound S Λ abv x fromBlocksIdentity (I t)
-            = (abv (adjugateEqPerm S v I') * ∏ t, expBound S Λ abv x fromBlocksIdentity (I t)) * ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) := by
+        calc abv (selectedColumnDet S v I') * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) * ∏ t, expBound S Λ abv x fromBlocksIdentity (I t)
+            = (abv (selectedColumnDet S v I') * ∏ t, expBound S Λ abv x fromBlocksIdentity (I t)) * ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) := by
               ring
-          _ ≤ (κ ^ Fintype.card S.σ * abv (adjugateEqPerm S v I) * ∏ t, expBound S Λ abv x fromBlocksIdentity (I' t)) *
+          _ ≤ (κ ^ Fintype.card S.σ * abv (selectedColumnDet S v I) * ∏ t, expBound S Λ abv x fromBlocksIdentity (I' t)) *
                 ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) := mul_le_mul_of_nonneg_right hC hP0
           _ = _ := by ring
     _ = κ ^ Fintype.card S.σ * ((∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) *

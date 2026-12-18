@@ -8,19 +8,19 @@ namespace PureShimura.MonodromyFramework
 open SiegelModularVarieties.SequenceOfBlowupsCondition OptimalSubvarieties.UniformizingMaps
 
 private lemma normLeR_7 {d : Type} [Fintype d] (P : Polynomial (MvPolynomial d ℂ))
-    (finsuppStrictBound : d → ℂ) (h0 : MvPolynomial.eval finsuppStrictBound P.leadingCoeff ≠ 0) :
-    ∃ R : ℝ, ∀ᶠ w in 𝓝 finsuppStrictBound, ∀ y : ℂ, subInProof_4 P w y = 0 → ‖y‖ ≤ R := by
+    (argumentInProof_399 : d → ℂ) (h0 : MvPolynomial.eval argumentInProof_399 P.leadingCoeff ≠ 0) :
+    ∃ R : ℝ, ∀ᶠ w in 𝓝 argumentInProof_399, ∀ y : ℂ, subInProof_4 P w y = 0 → ‖y‖ ≤ R := by
   set n := P.natDegree
   have hcont : ∀ i, Continuous fun w : d → ℂ => MvPolynomial.eval w (P.coeff i) :=
     fun i => MvPolynomial.continuous_eval _
-  set M : ℝ := ∑ i ∈ Finset.range n, (‖MvPolynomial.eval finsuppStrictBound (P.coeff i)‖ + 1)
-  set δ : ℝ := ‖MvPolynomial.eval finsuppStrictBound P.leadingCoeff‖ / 2
+  set M : ℝ := ∑ i ∈ Finset.range n, (‖MvPolynomial.eval argumentInProof_399 (P.coeff i)‖ + 1)
+  set δ : ℝ := ‖MvPolynomial.eval argumentInProof_399 P.leadingCoeff‖ / 2
   have hδ : 0 < δ := half_pos (norm_pos_iff.2 h0)
   refine ⟨max 1 (M / δ), ?_⟩
-  have h1 : ∀ᶠ w in 𝓝 finsuppStrictBound, δ < ‖MvPolynomial.eval w (P.coeff n)‖ :=
+  have h1 : ∀ᶠ w in 𝓝 argumentInProof_399, δ < ‖MvPolynomial.eval w (P.coeff n)‖ :=
     continuousAt_const.eventually_lt (hcont n).norm.continuousAt (half_lt_self (norm_pos_iff.2 h0))
-  have h2 : ∀ᶠ w in 𝓝 finsuppStrictBound, ∀ i ∈ Finset.range n,
-      ‖MvPolynomial.eval w (P.coeff i)‖ < ‖MvPolynomial.eval finsuppStrictBound (P.coeff i)‖ + 1 :=
+  have h2 : ∀ᶠ w in 𝓝 argumentInProof_399, ∀ i ∈ Finset.range n,
+      ‖MvPolynomial.eval w (P.coeff i)‖ < ‖MvPolynomial.eval argumentInProof_399 (P.coeff i)‖ + 1 :=
     (Filter.eventually_all_finset _).2 fun i _ =>
       (hcont i).norm.continuousAt.eventually_lt continuousAt_const (lt_add_one _)
   filter_upwards [h1, h2] with w hw1 hw2Impl y hy
@@ -44,7 +44,7 @@ private lemma normLeR_7 {d : Type} [Fintype d] (P : Polynomial (MvPolynomial d �
       _ = ∑ i ∈ Finset.range n, ‖c i‖ * ‖y‖ ^ (i + 1) := by
           rw [Finset.sum_mul]
           exact Finset.sum_congr rfl fun i _ => by ring
-      _ ≤ ∑ i ∈ Finset.range n, (‖MvPolynomial.eval finsuppStrictBound (P.coeff i)‖ + 1) * ‖y‖ ^ n :=
+      _ ≤ ∑ i ∈ Finset.range n, (‖MvPolynomial.eval argumentInProof_399 (P.coeff i)‖ + 1) * ‖y‖ ^ n :=
           Finset.sum_le_sum fun i hi => mul_le_mul (hw2Impl i hi).le
             (pow_le_pow_right₀ hy1.le (Finset.mem_range.1 hi)) (by positivity) (by positivity)
       _ = M * ‖y‖ ^ n := by rw [Finset.sum_mul]
@@ -63,12 +63,12 @@ private lemma normLeR_7 {d : Type} [Fintype d] (P : Polynomial (MvPolynomial d �
   linarith
 
 theorem mvPolynomialEval_7 : MvPolynomialEvalCondition_12 := by
-  intro g m d e _ _ _ U Q finsuppStrictBound hw0
-  have hlc : ∀ j, MvPolynomial.eval finsuppStrictBound (Q.P j).leadingCoeff ≠ 0 := by
+  intro g m d e _ _ _ U Q argumentInProof_399 hw0
+  have hlc : ∀ j, MvPolynomial.eval argumentInProof_399 (Q.P j).leadingCoeff ≠ 0 := by
     intro j hj
     obtain ⟨c, hc⟩ := Q.lc j
     exact hw0 (by rw [hc, map_mul, hj, zero_mul])
-  choose R hR using fun j => normLeR_7 (Q.P j) finsuppStrictBound (hlc j)
+  choose R hR using fun j => normLeR_7 (Q.P j) argumentInProof_399 (hlc j)
   set B : ℝ := ∑ j, |R j|
   have hB : 0 ≤ B := Finset.sum_nonneg fun j _ => abs_nonneg (R j)
   have hAlgebraMapMemO : ∀ j, R j ≤ B := fun j => (le_abs_self _).trans

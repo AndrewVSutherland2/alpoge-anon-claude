@@ -73,12 +73,12 @@ theorem leRflSubringMonic : DataSubringCondition := by
     · rw [ite_eq_left rfl]
       exact MvPolynomial.isHomogeneous_one (Fin 2) ℚ
   ·
-    set AlgebraicNumbersImpl := AlgebraicClosure ℚ
-    have hG : subringInProof_262.map (MvPolynomial.map (algebraMap ℚ AlgebraicNumbersImpl)) =
-        X ^ 2 - C ((MvPolynomial.X 0 ^ 6 - MvPolynomial.X 1 ^ 6 : MvPolynomial (Fin 2) AlgebraicNumbersImpl)) := by
+    set argumentInProof_130 := AlgebraicClosure ℚ
+    have hG : subringInProof_262.map (MvPolynomial.map (algebraMap ℚ argumentInProof_130)) =
+        X ^ 2 - C ((MvPolynomial.X 0 ^ 6 - MvPolynomial.X 1 ^ 6 : MvPolynomial (Fin 2) argumentInProof_130)) := by
       simp [subringInProof_262]
     rw [hG]
-    have hmonImpl : (X ^ 2 - C ((MvPolynomial.X 0 ^ 6 - MvPolynomial.X 1 ^ 6 : MvPolynomial (Fin 2) AlgebraicNumbersImpl))).Monic :=
+    have hmonImpl : (X ^ 2 - C ((MvPolynomial.X 0 ^ 6 - MvPolynomial.X 1 ^ 6 : MvPolynomial (Fin 2) argumentInProof_130))).Monic :=
       monic_X_pow_sub_C _ two_ne_zero
     by_contra hn
     obtain ⟨c₁, c₂, h0, h1⟩ := (hmonImpl.not_irreducible_iff_exists_add_mul_eq_coeff natDegree_X_pow_sub_C).1 hn
@@ -86,18 +86,18 @@ theorem leRflSubringMonic : DataSubringCondition := by
     norm_num at h0 h1
     have hc : c₂ = -c₁ := by linear_combination -h1
     subst hc
-    have hsq : (MvPolynomial.X 0 ^ 6 - MvPolynomial.X 1 ^ 6 : MvPolynomial (Fin 2) AlgebraicNumbersImpl) = c₁ * c₁ := by
+    have hsq : (MvPolynomial.X 0 ^ 6 - MvPolynomial.X 1 ^ 6 : MvPolynomial (Fin 2) argumentInProof_130) = c₁ * c₁ := by
       linear_combination -h0
-    let ψ : MvPolynomial (Fin 2) AlgebraicNumbersImpl →+* AlgebraicNumbersImpl[X] := (MvPolynomial.aeval (![X, 1] : Fin 2 → AlgebraicNumbersImpl[X])).toRingHom
+    let ψ : MvPolynomial (Fin 2) argumentInProof_130 →+* argumentInProof_130[X] := (MvPolynomial.aeval (![X, 1] : Fin 2 → argumentInProof_130[X])).toRingHom
     have hψ := congrArg ψ hsq
     simp only [map_sub, map_pow, map_mul] at hψ
     have hClosedBallMembership : ψ (MvPolynomial.X 0) = X := by simp [ψ]
     have hX1 : ψ (MvPolynomial.X 1) = 1 := by simp [ψ]
     rw [hClosedBallMembership, hX1, one_pow] at hψ
-    have hsfImpl : Squarefree (X ^ 6 - C (1 : AlgebraicNumbersImpl)) :=
-      (separable_X_pow_sub_C (1 : AlgebraicNumbersImpl) (by norm_num) one_ne_zero).squarefree
+    have hsfImpl : Squarefree (X ^ 6 - C (1 : argumentInProof_130)) :=
+      (separable_X_pow_sub_C (1 : argumentInProof_130) (by norm_num) one_ne_zero).squarefree
     have hu : IsUnit (ψ c₁) := hsfImpl _ ⟨1, by rw [map_one, ← hψ, mul_one]⟩
-    have hdegImpl := natDegree_eq_zero_of_isUnit (hψ ▸ hu.mul hu : IsUnit (X ^ 6 - (1 : AlgebraicNumbersImpl[X])))
+    have hdegImpl := natDegree_eq_zero_of_isUnit (hψ ▸ hu.mul hu : IsUnit (X ^ 6 - (1 : argumentInProof_130[X])))
     rw [← map_one C, natDegree_X_pow_sub_C] at hdegImpl
     exact absurd hdegImpl (by norm_num)
   ·

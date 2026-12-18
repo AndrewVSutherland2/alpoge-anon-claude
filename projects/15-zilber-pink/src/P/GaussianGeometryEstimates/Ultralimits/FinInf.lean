@@ -13,7 +13,7 @@ open RadialMetricAction
 
 theorem ArakelovDegree.logBound_292 {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {ι : Type} [Fintype ι] {s : ι → Finset Nat.Primes}
     (hs : Pairwise fun a a' => Disjoint (s a) (s a')) (n : ι → ∀ ℓ, A.X ℓ) (hn : ∀ a ℓ, (A.pl ℓ).integralIdentity (n a ℓ) = 0)
-    {y z : A.M.F} {ρ : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : BinaryForms.IsIntegerStepWithin y ρ) (hz : BinaryForms.IsIntegerStepWithin z ρ) :
+    {y z : A.M.F} {ρ : ℕ} (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : BinaryForms.IsIntegerStepWithin y ρ) (hz : BinaryForms.IsIntegerStepWithin z ρ) :
     d.primesLog y z ≤ d.D y + d.D z - d.D (y ⊞₂ z) - ∑ a,
       (∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b y (n a ℓ) + ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b z (n a ℓ) -
         ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b (y ⊞₂ z) (n a ℓ)) := by
@@ -22,15 +22,15 @@ theorem ArakelovDegree.logBound_292 {A : ArithmeticGaussianGeometry} (d : Arakel
   have idealMvPolynomial := supportMonomialIff.2 hz
   have adjoinIff_4 : ∀ a, ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b y (n a ℓ) +
       ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b z (n a ℓ) - ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b (y ⊞₂ z) (n a ℓ) ≤
-      ∑ ℓ ∈ s a, Real.log ℓ * A.scalarColumnImage ℓ y z := fun a => by
+      ∑ ℓ ∈ s a, Real.log ℓ * A.localBoxSumDefect ℓ y z := fun a => by
     rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     refine Finset.sum_le_sum fun ℓ _ => ?_
-    have hb := d.scalarColumnImageBound_3 one_pos xEqZero subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)
+    have hb := d.localBoxSumDefectBound_3 one_pos argumentInProof_444 subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)
     have hl : 0 ≤ Real.log (ℓ : ℕ) := Real.log_natCast_nonneg _
     nlinarith
   have disjointSpan : ((Finset.univ : Finset ι) : Set ι).PairwiseDisjoint s := fun a _ a' _ h => hs h
-  have tot := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 my idealMvPolynomial).sum_le_tsum (Finset.univ.biUnion s) fun ℓ _ =>
-    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y z)
+  have tot := (d.summableGtLog_2 one_pos argumentInProof_444 subringInProof_8 my idealMvPolynomial).sum_le_tsum (Finset.univ.biUnion s) fun ℓ _ =>
+    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   rw [Finset.sum_biUnion disjointSpan] at tot
   have := Finset.sum_le_sum fun a (_ : a ∈ Finset.univ) => adjoinIff_4 a
   simp only [ArakelovDegree.primesLog]
@@ -85,11 +85,11 @@ theorem eNonneg_3 (hy : S.InlCondition y x.1) (hy' : S.InlCondition y' z.1) (hc 
       (supportMonomialIff.2 (int i)) (supportMonomialIff.2 (isIntegralIff i))
     push_cast at box hr
     rw [div_one] at box
-    have differentiableOnEqExp : Real.log (2 * (c * S.lam i)) ≤ 2 * (c * S.lam i) :=
+    have argumentInProof_397 : Real.log (2 * (c * S.lam i)) ≤ 2 * (c * S.lam i) :=
       (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
     have c0 := S.hA.nonneg
     have bound : -(2 * S.c₀ * (c * S.lam i) ^ 2) ≤ E i := by
-      nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp
+      nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397
         (mul_nonneg c0 (by linarith : (0 : ℝ) ≤ c * S.lam i))]
     have pos : 0 < (S.lam i : ℝ) ^ 2 * R.J i := mul_pos (pow_pos (by linarith) 2) (by linarith)
     rw [le_div_iff₀ pos]
@@ -158,7 +158,7 @@ variable {ι : Type} [Fintype ι] {𝔭 : ι → valuationSubringInProof} (h : �
   (hd : Pairwise fun a a' => (𝔭 a).LinearIndependentCondition_2 R (𝔭 a')) (p : ∀ a, (S.surjectiveIffValuation (𝔭 a)).B)
 include h hd
 
-theorem depthLeAdd_2 {a₀ : ℝ≥0} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a₀) (hz : z ∈ S.isBoundedAtImInftyGtModularForm a₀) :
+theorem depthLeAdd_2 {a₀ : ℝ≥0} (hx : x ∈ S.integerStepWithin a₀) (hz : z ∈ S.integerStepWithin a₀) :
     ∑ a, (𝔭 a).depth R * ((S.surjectiveIffValuation _).limUnderAtTop x (p a) + (S.surjectiveIffValuation _).limUnderAtTop z (p a) - (S.surjectiveIffValuation _).limUnderAtTop (x ⊞ z) (p a)) ≤
       S.D x + S.D z - S.D (x ⊞ z) := by
   classical

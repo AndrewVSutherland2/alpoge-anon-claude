@@ -18,7 +18,7 @@ theorem valDual (closedCondition_24 : ClosedCondition_7) (closedCondition_28 : C
   have hScheme : ModelSubmoduleCondition := arithmeticCondition_170 hClosedConditionIdentity hHdiscConstIdentity
   have hClosedConditionIdentity_11 : SubgroupSubalgebraCondition := closedCondition_26
   have hClosedConditionIdentity_3 : ProjectivizationInfiniteCondition := closedCondition_22
-  have hClosedIdentity_5 : ClosedImpl := hMulDistinct_3 hClosedConditionIdentity hClosedConditionIdentity_3
+  have hClosedIdentity_5 : AlmostAllCentersClosed := hMulDistinct_3 hClosedConditionIdentity hClosedConditionIdentity_3
   have hRootArithmeticIdentity : ModelValuationSubringFieldAdjoinData := schemeInProof_23
   have hScheme_4 : SmoothCurveValuationSubringCondition_2 := schemeInProof_31 k
   have hGenDataIdentity : GenData := schemeInProof_25 k hClosedConditionIdentity hClosedConditionIdentity_7 hClosedConditionIdentity_4 hRootArithmeticIdentity hScheme_4
@@ -35,7 +35,7 @@ theorem valDual (closedCondition_24 : ClosedCondition_7) (closedCondition_28 : C
   have hScheme_8 : AlgebraMapRationalPointCondition := schemeInProof_26 c k hScheme_2
   have hScheme_7 : MvPolynomialFinrankCondition := schemeInProof_32 hClosedConditionIdentity_5
   have hScheme_3 : NumberFieldSmoothCurveCondition_15 := schemeInProof_33 k
-  have hTowerConstantsIdentity_2 : TowerConstantsImpl := comonInProof_2 c k
+  have hTowerConstantsIdentity_2 : CommonFrameOverQbar := comonInProof_2 c k
   schemeInProof_22 k hScheme_5 hScheme_6 hScheme_9 hClosedConditionIdentity_5 hClosedConditionIdentity_10 hGamSubmoduleIdentity hScheme_8 hScheme_7 hScheme_3 hTowerConstantsIdentity_2 sp fb
 
 end Arithmetic.Parshin.Scheme

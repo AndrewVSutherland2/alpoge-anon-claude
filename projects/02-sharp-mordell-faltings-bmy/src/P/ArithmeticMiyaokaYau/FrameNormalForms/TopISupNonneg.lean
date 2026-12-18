@@ -45,18 +45,18 @@ open Matrix SdiffSingletonEqEraseApplyUpdateTheory
 
 theorem topISupNonneg : SpanCondition_4 := by
   intro hR k J _ _ r v A ω hvImpl hω
-  have hValueNeZero_18 : ∀ j, 0 ≤ ω j := fun j => by
+  have argumentInProof_431 : ∀ j, 0 ≤ ω j := fun j => by
     obtain ⟨c, hc⟩ := hω j
     rw [hc]
     exact v.nonneg c
-  obtain ⟨-, hle, hSubmatrix_4, hmax, -⟩ := (hR k J r A).2 v ω hValueNeZero_18
-  have hTopEqPosOfNeZero : 0 ≤ top v A ω := Real.iSup_nonneg fun p => mul_nonneg (v.nonneg _) (hValueNeZero_18 _)
+  obtain ⟨-, hle, hSubmatrix_4, hmax, -⟩ := (hR k J r A).2 v ω argumentInProof_431
+  have hTopEqPosOfNeZero : 0 ≤ top v A ω := Real.iSup_nonneg fun p => mul_nonneg (v.nonneg _) (argumentInProof_431 _)
   have hTopEqBy_2 : ∀ i j, v (A i j) * ω j ≤ top v A ω := fun i j =>
     le_ciSup (f := fun p : Fin r × J => v (A p.1 p.2) * ω p.2) (Set.finite_range _).bddAbove (i, j)
   have hSumIdentity_63 : ∀ (a : Fin r → k) j, v (∑ i, a i * A i j) * ω j ≤ idealEqLog v A ω a := fun a j =>
     le_ciSup (f := fun j => v (∑ i, a i * A i j) * ω j) (Set.finite_range _).bddAbove j
   have hSubmatrix_2 : ∀ a, 0 ≤ idealEqLog v A ω a := fun a =>
-    Real.iSup_nonneg fun j => mul_nonneg (v.nonneg _) (hValueNeZero_18 _)
+    Real.iSup_nonneg fun j => mul_nonneg (v.nonneg _) (argumentInProof_431 _)
   have hSubmatrix : ∀ (a : Fin r → k) i, v (a i) ≤ ⨆ i, v (a i) := fun a i =>
     le_ciSup (f := fun i => v (a i)) (Set.finite_range _).bddAbove i
   have hISupNonnegIdentity : ∀ a : Fin r → k, 0 ≤ ⨆ i, v (a i) := fun a => Real.iSup_nonneg fun i => v.nonneg _
@@ -72,7 +72,7 @@ theorem topISupNonneg : SpanCondition_4 := by
         Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply,
         smul_eq_mul, hC, Matrix.det_transpose]
     have hb := valuationBound_19 hvImpl (C.updateCol i (C *ᵥ a)) (fun p => ω (σ p))
-      (Function.update (fun _ => max 1 (top v A ω)) i (idealEqLog v A ω a)) (fun p => hValueNeZero_18 _)
+      (Function.update (fun _ => max 1 (top v A ω)) i (idealEqLog v A ω a)) (fun p => argumentInProof_431 _)
       (fun l => by
         by_cases h : l = i
         · subst h
@@ -121,7 +121,7 @@ theorem topISupNonneg : SpanCondition_4 := by
     refine infinitePlaceLeLogHeight hvImpl _ _ (mul_nonneg hZeroLeOneIdentity_3 (hISupNonnegIdentity a)) fun i _ => ?_
     rw [mul_assoc, map_mul, map_mul, ← hc]
     calc v (a i) * (v (A i j) * ω j) ≤ (⨆ i, v (a i)) * top v A ω :=
-          mul_le_mul (hSubmatrix a i) (hTopEqBy_2 i j) (mul_nonneg (v.nonneg _) (hValueNeZero_18 j)) (hISupNonnegIdentity a)
+          mul_le_mul (hSubmatrix a i) (hTopEqBy_2 i j) (mul_nonneg (v.nonneg _) (argumentInProof_431 j)) (hISupNonnegIdentity a)
       _ ≤ maxTop v A ω * ⨆ i, v (a i) := by
           rw [mul_comm]
           exact mul_le_mul_of_nonneg_right htd (hISupNonnegIdentity a)
@@ -140,7 +140,7 @@ theorem topISupNonneg : SpanCondition_4 := by
     have hmle : submatrixDet v A ω ≤ 1 := by
       refine Real.iSup_le (fun σ => ?_) zero_le_one
       have h2 := valuationBound_19 hvImpl (A.submatrix id σ)ᵀ (fun p => ω (σ p)) (fun _ => top v A ω)
-        (fun p => hValueNeZero_18 _) (fun _ => hTopEqPosOfNeZero) (fun p l => hTopEqBy_2 l (σ p))
+        (fun p => argumentInProof_431 _) (fun _ => hTopEqPosOfNeZero) (fun p l => hTopEqBy_2 l (σ p))
       rw [Matrix.det_transpose, Finset.prod_const, Finset.card_univ, Fintype.card_fin] at h2
       exact h2.trans (pow_le_one₀ hTopEqPosOfNeZero htop)
     have hpos : 0 < submatrixDet v A ω := by
@@ -155,21 +155,21 @@ theorem topISupNonneg : SpanCondition_4 := by
             simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, A', Matrix.submatrix_apply,
               id, Pi.zero_apply] at h2
             simp [h2]
-          · simp [le_antisymm (not_lt.mp hj) (hValueNeZero_18 j)]
+          · simp [le_antisymm (not_lt.mp hj) (argumentInProof_431 j)]
         have h3 := hSubmatrix g i
         rw [← H, h0] at h3
         exact v.nonpos_iff.mp h3
-      have h4 := ((hR k {j // 0 < ω j} r A').2 v (fun j => ω j.1) fun j => hValueNeZero_18 _).2.2.2.2 hli
+      have h4 := ((hR k {j // 0 < ω j} r A').2 v (fun j => ω j.1) fun j => argumentInProof_431 _).2.2.2.2 hli
         fun j => j.2
       refine h4.trans_le (Real.iSup_le (fun σ' => ?_) (Real.iSup_nonneg fun σ =>
-        mul_nonneg (v.nonneg _) (Finset.prod_nonneg fun j _ => hValueNeZero_18 _)))
+        mul_nonneg (v.nonneg _) (Finset.prod_nonneg fun j _ => argumentInProof_431 _)))
       exact le_ciSup (f := fun σ : Fin r → J => v (A.submatrix id σ).det * ∏ j, ω (σ j))
         (Set.finite_range _).bddAbove (fun p => (σ' p).1)
     have hgeImpl : 1 ≤ submatrixDet v A ω := by
       obtain ⟨σ, hσ⟩ := hmax.resolve_right hpos.ne'
       set B := A.submatrix id σ with hB
       set W := ∏ p, ω (σ p) with hWdef
-      have hPolynomialGtAlgebraMap : 0 ≤ W := Finset.prod_nonneg fun p _ => hValueNeZero_18 _
+      have hPolynomialGtAlgebraMap : 0 ≤ W := Finset.prod_nonneg fun p _ => argumentInProof_431 _
       have hD : 0 < v B.det := by
         refine (v.nonneg _).lt_of_ne fun h => ?_
         rw [hσ, ← h, zero_mul] at hpos
@@ -183,12 +183,12 @@ theorem topISupNonneg : SpanCondition_4 := by
         set P := ∏ p ∈ Finset.univ.erase l, ω (σ p) with hPdef
         have hWP : W = ω (σ l) * P := (Finset.mul_prod_erase _ _ (Finset.mem_univ l)).symm
         have hP : 0 < P := by
-          rcases (show 0 ≤ P from Finset.prod_nonneg fun p _ => hValueNeZero_18 _).eq_or_lt with h | h
+          rcases (show 0 ≤ P from Finset.prod_nonneg fun p _ => argumentInProof_431 _).eq_or_lt with h | h
           · rw [hWP, ← h, mul_zero] at hW
             exact absurd hW (lt_irrefl _)
           · exact h
         have hn : idealEqLog v A ω (fun i => B⁻¹ l i) ≤ ω (σ l) := by
-          refine Real.iSup_le (fun j => ?_) (hValueNeZero_18 _)
+          refine Real.iSup_le (fun j => ?_) (argumentInProof_431 _)
           have he : ∑ i, B⁻¹ l i * A i j = (B⁻¹ *ᵥ fun i => A i j) l := rfl
           rw [he, Matrix.inv_def, Matrix.smul_mulVec, ← Matrix.cramer_eq_adjugate_mulVec,
             Pi.smul_apply, smul_eq_mul, Matrix.cramer_apply, hB, submatrixIdentity_17,
@@ -207,7 +207,7 @@ theorem topISupNonneg : SpanCondition_4 := by
             _ = v B.det * ω (σ l) * P := by ring
         exact (hSubmatrix (fun i => B⁻¹ l i) i).trans ((H _).symm.le.trans hn)
       have h5 := valuationBound_19 hvImpl (B⁻¹)ᵀ (fun _ => 1) (fun l => ω (σ l)) (fun _ => zero_le_one)
-        (fun l => hValueNeZero_18 _) (fun p l => by rw [mul_one]; exact mulLeAdd l p)
+        (fun l => argumentInProof_431 _) (fun p l => by rw [mul_one]; exact mulLeAdd l p)
       rw [Matrix.det_transpose, Matrix.det_nonsing_inv, Ring.inverse_eq_inv, map_inv₀,
         Finset.prod_const_one, mul_one] at h5
       rw [hσ]

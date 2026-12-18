@@ -10,7 +10,7 @@ import P.ShafarevichVarieties.JacobianCriterion.CharZeroCharZeroOfInjectiveAlgeb
 import P.ShafarevichVarieties.JacobianCriterion.MvPolynomialEvalMap
 import P.ShafarevichVarieties.JacobianCriterion.ToAlgebraSubgroupMap
 import P.ShafarevichVarieties.JacobianCriterion.Generates2
-import P.ShafarevichVarieties.AlternantForms.ScalarColumnImage
+import P.ShafarevichVarieties.AlternantForms.ExistsDetNeZeroOfLinearIndependent
 import P.ShafarevichVarieties.JacobianCriterion.AckMembershipIdealMap
 import P.ShafarevichVarieties.JacobianCriterion.HDTotalDegreeMap
 import P.ShafarevichVarieties.JacobianCriterion.GenAlgebraMapMap
@@ -67,7 +67,7 @@ import P.ShafarevichVarieties.AlternantForms.SatHv
 import P.ShafarevichVarieties.AlternantForms.CanSubringMap
 import P.ShafarevichVarieties.AlternantForms.CanDom
 import P.ShafarevichVarieties.AlternantForms.SatMoveMap
-import P.ShafarevichVarieties.AlternantForms.ProveClosedDistanceConstraintsMap
+import P.ShafarevichVarieties.AlternantForms.MapComapValuationSubringBaseChange
 import P.ShafarevichVarieties.AlternantForms.SatMove
 import P.ShafarevichVarieties.AlternantForms.SepIdealMap
 import P.ShafarevichVarieties.AlternantForms.FactorialFactorialPosMap
@@ -82,7 +82,7 @@ import P.ShafarevichVarieties.AlternantForms.SmoothHypersurfacesLam
 import P.ShafarevichVarieties.AlternantForms.SmoothHypersurfaces3
 import P.ShafarevichVarieties.DerivationsAtValuations.Mono
 import P.ShafarevichVarieties.AlternantForms.SmoothHypersurfacesLam2
-import P.ShafarevichVarieties.AlternantForms.SmoothHypersurfacesSzpiro
+import P.ShafarevichVarieties.AlternantForms.SzpiroOfReductionBound
 import P.ShafarevichVarieties.AlternantForms.BirationalCase
 
 namespace ProjectiveVarieties
@@ -160,7 +160,7 @@ theorem projectiveVarietiesDerive : DeriveConstantRatioFlowData where
   globalInProof_14 := canSubringMap
   hMap_95 := domCanMap
   sep := satMoveMap
-  closure := proveClosedDistanceConstraintsMap
+  closure := map_comap_valuationSubring_baseChange
   globalInProof_2 := algebraMapProveClosedDistanceMap
   globalInProof_7 := sepIdealMap
   zMod_57 := factorialFactorialPosMap
@@ -175,7 +175,7 @@ theorem projectiveVarietiesDerive : DeriveConstantRatioFlowData where
   hGGIndep := smoothHypersurfaces_11
   trueGt := submoduleHFConditionMap
   global := smoothHypersurfacesLam_2
-  szpiroConjectureSharpOverField := smoothHypersurfacesSzpiro
+  szpiro := szpiro_of_reductionBound
   smoothHypersurfacesQuantitative := birationalCase
 
 end ProjectiveVarieties

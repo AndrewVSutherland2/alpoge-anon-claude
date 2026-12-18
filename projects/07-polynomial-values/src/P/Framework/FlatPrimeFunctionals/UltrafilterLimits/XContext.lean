@@ -24,7 +24,7 @@ private theorem isAdmissibleInProof_3 {Q : PartitionPath BinaryIndex → Prop} {
   · obtain ⟨i, hi⟩ := hs'.2 r
     exact ⟨.inr i, by rintro (r' | r') <;> simp [FilteredColumnSystem.directSum, FilteredColumnSystem.blockUpperTriangular, hi]⟩
 
-private theorem localAevalIff (hE : ∀ a ∈ E, 0 < a) : LocalImpl I E PartitionPath.zero :=
+private theorem localAevalIff (hE : ∀ a ∈ E, 0 < a) : IsStepFiltration I E PartitionPath.zero :=
   ⟨⟨⟨∅, ElimCondition.aevalIff_6⟩, fun t ht => by rw [ElimCondition.aevalIffEqBot, ite_eq_left ht]⟩,
     ElimCondition.monoFinite ElimCondition.aevalIff_6 (empty_subset _), hE, fun s t hs hst _ => by
       rw [ElimCondition.aevalIffEqBot, ElimCondition.aevalIffEqBot, ite_eq_right hs.not_ge, ite_eq_right (hs.trans_le hst).not_ge]⟩
@@ -39,9 +39,9 @@ private theorem FlatVleftIntegralUltrafilterData.vleftIdentity_8 (Φ : FlatVleft
   (Φ.aevalIdentityIdentity_6 p S).trans (F.vleftIdentity _)
 
 private theorem FlatVleftIntegralUltrafilterData.tendstoGtCardSSup {I₁ I₂ : Finset BinaryIndex} (hd : Disjoint I₁ I₂) (Φ : FlatVleftIntegralUltrafilterData F (I₁ ∪ I₂) E)
-    {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (LocalImpl (I₁ ∪ I₂) E)) (hs' : s'.IsAdmissible (LocalImpl (I₁ ∪ I₂) E))
-    (h : s.IsSupportedOn I₁) {x' x'' : PartitionPath BinaryIndex} (hx' : LocalImpl (I₁ ∪ I₂) E x') (h' : x'.IsFiltrationOn I₂)
-    (hx'' : LocalImpl (I₁ ∪ I₂) E x'') (h'' : x''.IsFiltrationOn I₂) :
+    {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (IsStepFiltration (I₁ ∪ I₂) E)) (hs' : s'.IsAdmissible (IsStepFiltration (I₁ ∪ I₂) E))
+    (h : s.IsSupportedOn I₁) {x' x'' : PartitionPath BinaryIndex} (hx' : IsStepFiltration (I₁ ∪ I₂) E x') (h' : x'.IsFiltrationOn I₂)
+    (hx'' : IsStepFiltration (I₁ ∪ I₂) E x'') (h'' : x''.IsFiltrationOn I₂) :
     Tendsto (fun p : ℕ × ℕ => cardSSup (Φ.Φ p) ((s.mapLabels fun x => x.add x').directSum s') (I₁ ∪ I₂) p.2 p.1 -
       cardSSup (Φ.Φ p) ((s.mapLabels fun x => x.add x'').directSum s') (I₁ ∪ I₂) p.2 p.1) filterInProof_2 (𝓝 0) := by
   rcases isEmpty_or_nonempty (ρ ⊕ ρ') with hρ | hρ
@@ -74,7 +74,7 @@ theorem FlatVleftIntegralUltrafilterData.hsHx (Φ : FlatVleftIntegralUltrafilter
   have h0 := Φ.tendstoGtCardSSup hd' hs hs' (fun i => ElimCondition.monoFinite (h i) hI') hx' h' (localAevalIff hx'.2.2.1)
     (ElimCondition.monoFinite ElimCondition.aevalIff_6 (empty_subset _))
   have hzeroImpl : (s.mapLabels fun x => x.add PartitionPath.zero) = s := by simp only [aevalIffEqX_2, FilteredColumnSystem.mapLabels]
-  have hvImpl : (s.mapLabels fun x => x.add x').IsAdmissible (LocalImpl (I' ∪ I₂) E) := ⟨fun i => localInProof (hs.1 i) hx', hs.2⟩
+  have hvImpl : (s.mapLabels fun x => x.add x').IsAdmissible (IsStepFiltration (I' ∪ I₂) E) := ⟨fun i => localInProof (hs.1 i) hx', hs.2⟩
   rw [hzeroImpl] at h0
   exact sub_eq_zero.1 (tendsto_nhds_unique ((Φ.tendstoGtUltrafilter (isAdmissibleInProof_3 hvImpl hs')).sub (Φ.tendstoGtUltrafilter (isAdmissibleInProof_3 hs hs')))
     (h0.mono_left (Ultrafilter.of_le _)))

@@ -14,19 +14,19 @@ theorem aevalIdentity_420 {A : FlipCondition n K} {B : FlipCondition m K} {W : M
     W * aeval A P = aeval B P * W := by
   rw [aeval_eq_sum_range, aeval_eq_sum_range, Matrix.mul_sum, Matrix.sum_mul]
   exact Finset.sum_congr rfl fun k _ => by rw [Matrix.mul_smul, Matrix.smul_mul, powIdentity_65 h]
-theorem proj (hk : (isKillingDistinct L ℚ).det ≠ 0) (nd : ∀ w ∈ U, (∀ a ∈ U, w ⬝ᵥ isKillingDistinct L ℚ *ᵥ a = 0) → w = 0) :
-    ∃ π : FlipCondition n ℚ, (∀ x, π *ᵥ x ∈ U) ∧ (∀ a ∈ U, π *ᵥ a = a) ∧ πᵀ * isKillingDistinct L ℚ = isKillingDistinct L ℚ * π := by
-  choose u hu using fun i => (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := (toBilin' (isKillingDistinct L ℚ)).domRestrict₁₂ U U)
+theorem proj (hk : (killingMatrix L ℚ).det ≠ 0) (nd : ∀ w ∈ U, (∀ a ∈ U, w ⬝ᵥ killingMatrix L ℚ *ᵥ a = 0) → w = 0) :
+    ∃ π : FlipCondition n ℚ, (∀ x, π *ᵥ x ∈ U) ∧ (∀ a ∈ U, π *ᵥ a = a) ∧ πᵀ * killingMatrix L ℚ = killingMatrix L ℚ * π := by
+  choose u hu using fun i => (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := (toBilin' (killingMatrix L ℚ)).domRestrict₁₂ U U)
     Subspace.dual_finrank_eq.symm).1 ((injective_iff_map_eq_zero _).2 fun w e => Subtype.ext (nd _ w.2 fun a m =>
-      (toBilin'_apply' _ _ _).symm.trans (LinearMap.congr_fun e ⟨a, m⟩))) (toBilin' (isKillingDistinct L ℚ) (Pi.single i 1) ∘ₗ U.subtype)
-  obtain ⟨π, p1, p2⟩ : ∃ π : FlipCondition n ℚ, (∀ x, π *ᵥ x ∈ U) ∧ ∀ a ∈ U, πᵀ *ᵥ isKillingDistinct L ℚ *ᵥ a = isKillingDistinct L ℚ *ᵥ a :=
+      (toBilin'_apply' _ _ _).symm.trans (LinearMap.congr_fun e ⟨a, m⟩))) (toBilin' (killingMatrix L ℚ) (Pi.single i 1) ∘ₗ U.subtype)
+  obtain ⟨π, p1, p2⟩ : ∃ π : FlipCondition n ℚ, (∀ x, π *ᵥ x ∈ U) ∧ ∀ a ∈ U, πᵀ *ᵥ killingMatrix L ℚ *ᵥ a = killingMatrix L ℚ *ᵥ a :=
     ⟨(of fun i => (u i).1)ᵀ, fun x => by
       rw [mulVec_transpose, vecMul_eq_sum]; exact sum_mem fun i _ => U.smul_mem _ (u i).2, fun a m => funext fun i =>
-      (toBilin'_apply' (isKillingDistinct L ℚ) (u i).1 a).symm.trans ((LinearMap.congr_fun (hu i) ⟨a, m⟩).trans
-        ((toBilin'_apply' (isKillingDistinct L ℚ) (Pi.single i 1) a).trans (single_one_dotProduct _ _)))⟩
-  have subIsSymm : (isKillingDistinct L ℚ)ᵀ = isKillingDistinct L ℚ := PureShimura.L.mvPolynomialIdentity_4 fun a b => by
+      (toBilin'_apply' (killingMatrix L ℚ) (u i).1 a).symm.trans ((LinearMap.congr_fun (hu i) ⟨a, m⟩).trans
+        ((toBilin'_apply' (killingMatrix L ℚ) (Pi.single i 1) a).trans (single_one_dotProduct _ _)))⟩
+  have subIsSymm : (killingMatrix L ℚ)ᵀ = killingMatrix L ℚ := PureShimura.L.mvPolynomialIdentity_4 fun a b => by
     rw [dotProduct_mulVec, vecMul_transpose, dotProduct_comm, PureShimura.L.traceIdentity, PureShimura.L.traceIdentity, trace_mul_comm]
-  have e : πᵀ * isKillingDistinct L ℚ * π = isKillingDistinct L ℚ * π := ext_iff_mulVec.2 fun x => by simp only [← mulVec_mulVec, p2 _ (p1 x)]
+  have e : πᵀ * killingMatrix L ℚ * π = killingMatrix L ℚ * π := ext_iff_mulVec.2 fun x => by simp only [← mulVec_mulVec, p2 _ (p1 x)]
   have e' := congrArg transpose e
   rw [transpose_mul, transpose_mul, transpose_mul, subIsSymm, transpose_transpose, ← mul_assoc, e] at e'
   exact ⟨π, p1, fun a m => mulVec_injective_of_det_ne_zero hk (by rw [mulVec_mulVec, e', ← mulVec_mulVec, p2 a m]), e'.symm⟩
@@ -85,7 +85,7 @@ theorem addBoundZMod (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) : Cha
     rw [show (ρ ^ m).map Rat.cast = ρ.map Rat.cast ^ m from map_pow (Rat.castHom K).mapMatrix ρ m, mulVec_mulVec, ← powIdentity_65 e.symm,
       ← mulVec_mulVec, c])
   have f2 : ∀ v, a *ᵥ v ∈ filterInProof_6 K 𝔱 → g *ᵥ v = v := fun v c => ijImpl (by rw [mulVec_mulVec, ← e, ← mulVec_mulVec, castEqX it.2.2 c])
-  have k : (Rat.castHom K).mapMatrix (isKillingDistinct D.L ℚ) = isKillingDistinct D.L K := Matrix.ext fun _ _ => Rat.cast_intCast _
+  have k : (Rat.castHom K).mapMatrix (killingMatrix D.L ℚ) = killingMatrix D.L K := Matrix.ext fun _ _ => Rat.cast_intCast _
   have r := mapMatrixInProof_2 (Rat.castHom K) (⟨(isUnit_iff_isUnit_det ρ).2 it.2.1.isUnit, it.1.1⟩ : Lie.IsUnitCondition D.L ρ)
   refine sMemEval (g := g) hk (by simpa only [one_mul] using q2Impl 1 fun v m => by rwa [one_mulVec]) ?_ (fun u => q2Impl _ fun v => filterMembership_5
     (fun a m b m' => Submodule.subset_span ⟨_, hU.2.1 a m b m', rfl⟩) (q1Impl u)) ((mvPolynomialMemV π a₀).trans (congrArg _ (p2 _ u1)))

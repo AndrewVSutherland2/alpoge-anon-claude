@@ -4,7 +4,7 @@ import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeights5
 set_option autoImplicit false
 
 noncomputable section
-namespace SiegelModularVarieties.SchemeSettingImpl
+namespace SiegelModularVarieties.ThetaCharacteristicMaps
 open Arithmetic.AbelianHeights MvPolynomial
 
 theorem continuousInProof_4 {d : ℕ} (F : Polynomial (MvPolynomial (Fin d) ℂ)) :
@@ -73,4 +73,4 @@ theorem subgroupSubDep : SubmoduleMatrixSpanBoundCondition := by
     exact z2Impl (subset_closure ((interior_subset z1Impl).resolve_right fun hn => hn hz.1))
   exact hclImpl x (closure_minimal hsub isClosed_closure (hliftZeroLocus κ P h d 𝒢 hP hG hx)) hxh
 
-end SiegelModularVarieties.SchemeSettingImpl
+end SiegelModularVarieties.ThetaCharacteristicMaps

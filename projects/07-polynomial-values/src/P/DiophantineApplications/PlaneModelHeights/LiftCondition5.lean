@@ -110,15 +110,15 @@ theorem liftCondition_89 : LiftCondition_41 := by
             exact_mod_cast Nat.mul_le_mul_right _ this
     have hbasis : ∀ l, InlCondition F 𝓑.t y₁ g₄ H₄ (𝓑.ω l) ∧ InlCondition F 𝓑.t y₁ g₄ H₄ (𝓑.dual l) := fun l =>
       ⟨hlev _ (heightLeFinrank.basis l).1, hlev _ (heightLeFinrank.basis l).2⟩
-    have hValueNeZero_18 : ∀ l, 𝓑.ω l ≠ 0 := fun l => 𝓑.ω.ne_zero l
+    have argumentInProof_431 : ∀ l, 𝓑.ω l ≠ 0 := fun l => 𝓑.ω.ne_zero l
     have hDualDistinct : ∀ l, 𝓑.dual l ≠ 0 := fun l h => by
       have := 𝓑.traceEqRepr l l
       simp [h] at this
     have extInProof : (⋃ l, {O : pointsImpl F K | valueImpl O (𝓑.ω l) = 0}).encard ≤ ((𝓑.m + 1) * G g₄ : ℕ) := by
       refine (Set.encard_iUnion_le_of_fintype _).trans ?_
-      refine (Finset.sum_le_card_nsmul _ _ ((G g₄ : ℕ) : ℕ∞) fun l _ => hc2Impl _ (hbasis l).1 (hValueNeZero_18 l)).trans ?_
+      refine (Finset.sum_le_card_nsmul _ _ ((G g₄ : ℕ) : ℕ∞) fun l _ => hc2Impl _ (hbasis l).1 (argumentInProof_431 l)).trans ?_
       simp
-    have hU2Impl : (⋃ l, {O : pointsImpl F K | valueImpl O (𝓑.dual l) = 0}).encard ≤ ((𝓑.m + 1) * G g₄ : ℕ) := by
+    have argumentInProof_197 : (⋃ l, {O : pointsImpl F K | valueImpl O (𝓑.dual l) = 0}).encard ≤ ((𝓑.m + 1) * G g₄ : ℕ) := by
       refine (Set.encard_iUnion_le_of_fintype _).trans ?_
       refine (Finset.sum_le_card_nsmul _ _ ((G g₄ : ℕ) : ℕ∞) fun l _ => hc2Impl _ (hbasis l).2 (hDualDistinct l)).trans ?_
       simp
@@ -147,7 +147,7 @@ theorem liftCondition_89 : LiftCondition_41 := by
     have e8 := hc3 𝓑.t t₀ hrtImpl (hlev _ hHdataLeRfl) hSumNonnegIdentity_2
     have intermediateFieldIndepConditionMap := hc3 𝓑.t y₀ hrtImpl (hlev _ hHdataLeRfl_2) hSumNonnegIdentity_2
     refine (Set.encard_le_encard hsub).trans ((key _ _ _ _ (key _ _ _ _ (key _ _ _ _ (key _ _ _ _ (key _ _ _ _
-      (key _ _ _ _ (key _ _ _ _ (key _ _ _ _ hHeightLe_27 extInProof) hU2Impl) hroots) e4) e5) e7Impl) e8) intermediateFieldIndepConditionMap).trans ?_)
+      (key _ _ _ _ (key _ _ _ _ (key _ _ _ _ hHeightLe_27 extInProof) argumentInProof_197) hroots) e4) e5) e7Impl) e8) intermediateFieldIndepConditionMap).trans ?_)
     have hA : (𝓑.m + 1) * G g₄ ≤ g₁ * G g₄ := Nat.mul_le_mul_right _ hm
     have hB : (𝓑.m + 1) * (2 * g₁) * (2 * (𝓑.m + 1)) ≤ 4 * g₁ ^ 3 := by
       calc (𝓑.m + 1) * (2 * g₁) * (2 * (𝓑.m + 1)) ≤ g₁ * (2 * g₁) * (2 * g₁) :=

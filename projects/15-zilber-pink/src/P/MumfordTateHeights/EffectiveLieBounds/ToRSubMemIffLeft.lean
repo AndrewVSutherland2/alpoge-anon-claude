@@ -62,7 +62,7 @@ theorem submoduleIffLinearMap (h : MatrixMatrixCondition 𝔥) {a : matrixSymple
   | add x y _ _ a b => rw [SubringIsHomogeneousOneData, transpose_add, add_mul, mul_add, add_add_add_comm, a, b, add_zero]
   | smul t x _ a => rw [SubringIsHomogeneousOneData, transpose_smul, smul_mul_assoc, mul_smul_comm, ← smul_add, a, smul_zero]
 
-variable (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ detEqUniv g r)
+variable (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ upperLeftSiegelDomain g r)
 include m1 in
 theorem bIdentityMem (ε : Bool) (h : ConstVarSaturationData 𝔥 B L) : TwoFamGenSymData (mk ε 𝔥 B L) 𝔥 B L ∧ ∀ A ∈ mk ε 𝔥 B L, LowLieCondition A := by
   have k := ((m1 g r).2.2.2 ε 𝔥 B L h).1
@@ -133,7 +133,7 @@ theorem isSymmEqMatrix (ht : ConstVarSaturationData 𝔥 B L) : IntegralIdentity
   exact ⟨hT, (bIdentityMem m1 _ ht).2, a.2.2, ⟨b, c⟩,
     sub_mem (Submodule.smul_mem _ _ d) (Submodule.smul_mem _ _ (matrixIffSubmoduleMatrix (submoduleMatrixMembership_7 ht b c)))⟩
 
-theorem integralBoundIffSubmoduleSubmodule (hd : TwoFamGenSymData 𝔩 𝔥 B L) (ht : ConstVarSaturationData 𝔥 B L) (h : inlInr_2 𝔥 B L T) (hT' : T' ∈ detEqUniv g r) : grImpl T' - grImpl T ∈ integralBound 𝔩 ↔
+theorem integralBoundIffSubmoduleSubmodule (hd : TwoFamGenSymData 𝔩 𝔥 B L) (ht : ConstVarSaturationData 𝔥 B L) (h : inlInr_2 𝔥 B L T) (hT' : T' ∈ upperLeftSiegelDomain g r) : grImpl T' - grImpl T ∈ integralBound 𝔩 ↔
     rankLeMinpoly T' ∈ SiegelModularVarieties.submoduleSubmodule 𝔥 (rankLeMinpoly T) ∧ morGt T' - morGt T ∈ submoduleMatrix_6 ℝ B ∧ ssImpl T' - ssImpl T ∈ submoduleMatrix_6 ℂ L := by
   rw [(modelInProof g r T hT).2.2.1, (modelInProof g r T' hT').2.2.1, existsAevalCompAevalApply _ _ _ _ _ _ _ _ m1, sub_self, ← matrixIdentity_98, hd.comapIdentity,
     sub_sub_sub_comm, ← smul_sub, ← matrixIdentity_98, ← matrixIdentity_98, mulMemIcc, sub_sub_sub_comm, ← smul_sub, ← smul_sub, ← matrixIdentity_98,

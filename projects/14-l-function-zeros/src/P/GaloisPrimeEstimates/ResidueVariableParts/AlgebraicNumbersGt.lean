@@ -9,9 +9,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.ExtendApplyExtendApplyTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.ExtendApplyExtendApplyTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
@@ -39,9 +39,9 @@ theorem indicatorIndicatorOfMem_3 (g : TendstoFinsetSumCondition) {i₀ i₁ : �
         Set.indicator_of_notMem (hμ i (lt_of_lt_of_le (Finset.mem_Ico.mp hi).2 h)) _
     · rfl
 
-theorem algebraicNumbersGt (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ) {ν : Type} (AlgebraicNumbersImpl : ν → ℕ) (hQ : ∀ γ, K.CardLogCondition (AlgebraicNumbersImpl γ))
+theorem algebraicNumbersGt (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ) {ν : Type} (argumentInProof_130 : ν → ℕ) (hQ : ∀ γ, K.CardLogCondition (argumentInProof_130 γ))
     (pos : κ → ν) (hpos : Function.Injective pos) :
-    K.MeasurableConditionAlgebraic AlgebraicNumbersImpl (PairMemDomUpperData.extendPos pos σ fun α => icoIndicatorLog g (K.iA α) (quantitativeInProof_2 p)) := by
+    K.MeasurableConditionAlgebraic argumentInProof_130 (PairMemDomUpperData.extendPos pos σ fun α => icoIndicatorLog g (K.iA α) (quantitativeInProof_2 p)) := by
   classical
   have hP : (1 : ℝ) ≤ (quantitativeInProof p : ℝ) := by exact_mod_cast p.1.P.2.one_lt.le
   have hQ1Impl : (1 : ℝ) ≤ quantitativeInProof_2 p := one_le_pow₀ hP
@@ -63,4 +63,4 @@ theorem algebraicNumbersGt (K : ValuationSubringLogBoundTEqTEqData w c cF sc g r
       exact hzeroImpl
   · exact hzeroImpl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.ExtendApplyExtendApplyTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.ExtendApplyExtendApplyTheory

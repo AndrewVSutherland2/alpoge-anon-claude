@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.InvValRightInvTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.InvValRightInvTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction
 
@@ -71,4 +71,4 @@ theorem coneIdentity_49 (S : PrimePowerFiltrationSystem D) {n : ℕ} {A : σ →
   obtain ⟨a, i⟩ := x
   fin_cases i <;> simp [matrixInProof_748, zMod_230, Fin.sum_univ_two]
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.InvValRightInvTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.InvValRightInvTheory

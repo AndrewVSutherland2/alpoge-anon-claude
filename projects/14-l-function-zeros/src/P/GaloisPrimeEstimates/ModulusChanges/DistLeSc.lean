@@ -20,8 +20,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -93,7 +93,7 @@ theorem scGtSubmodule (sc sc' : UltrafilterTendstoAtTopRepData) (hScIdentity_4 :
     (hTT : sc.T ≤ sc'.T) (hc : w.algebraMapInProof ≤ sc.T) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
     (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G)
-    (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T) {M : ℕ} [NeZero M] {a : (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0}
+    (argumentInProof_397 : Real.log (sc.G / sc.e) ≤ sc'.T) {M : ℕ} [NeZero M] {a : (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0}
     (J : w.MulSemiringActionCarrier sc M a) {Y : MixedSampleSpace → expIdentity w.D M} (hY : IsUniformLocal Y) :
     w.SubmoduleZModCondition sc' (fun i : Unit × (L ≃ₐ[ℚ] L) => a i.2) (fun _ => w.submoduleInProof_5 1 Y) (w.pderivIdentity J Y) := by
   classical
@@ -135,14 +135,14 @@ theorem scGtSubmodule (sc sc' : UltrafilterTendstoAtTopRepData) (hScIdentity_4 :
   exact PairMemDomUpperData.spanGt w (sc := sc') (ν := Unit) (ι := L ≃ₐ[ℚ] L) Finset.univ
     (N := Fintype.card w.D) hcard hd1Impl (fun τ₀ => ((), τ₀)) (fun i _ j _ h => congrArg Prod.snd h)
     (fun i => a i.2) ha0 hst (q := fun _ => M) (G₀ := sc.G) (e₀ := sc.e) (ε₀ := sc.e) ζ hinImpl he0.le
-    (fun _ => Y) (fun _ _ => hY) (fun _ => w.submoduleInProof_5 1 Y) (fun _ _ => rfl) he0 cardInProof_134 heImpl (by linarith) differentiableOnEqExp hN' hG
+    (fun _ => Y) (fun _ _ => hY) (fun _ => w.submoduleInProof_5 1 Y) (fun _ _ => rfl) he0 cardInProof_134 heImpl (by linarith) argumentInProof_397 hN' hG
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
 
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -204,15 +204,15 @@ theorem PairMemDomUpperData.scGtLeRfl_2 (sc sc₁ sc' : UltrafilterTendstoAtTopR
     (hc : w.algebraMapInProof ≤ sc.T) (hTT : sc.T ≤ sc'.T) (hScIdentity_4 : sc'.ω = sc.ω) (hn' : sc'.n = sc.n) (hScIdentity_5 : sc'.lo = sc.lo) (hY' : sc'.Y = sc.Y)
     (hτ' : sc'.τ ≤ sc.τ) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
-    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T)
-    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
+    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (argumentInProof_397 : Real.log (sc.G / sc.e) ≤ sc'.T)
+    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
     (prodMulDistribHprod : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * adjoinMembership)
     (adjoinMembership_3 : w.AtTopMeasureCondition sc₁ 1 adjoinMembership (g.icoIndicator iA tA)) (adjoinMembership_35 : w.AtTopMeasureCondition sc σ adjoinMembership (finiteTypeEqSpec.rangeCardBound iA))
     (Y : MixedSampleSpace → expIdentity w.D adjoinMembership) (hYLePow : IsUniformLocal Y) :
     w.SubmoduleZModCondition sc' (fun i : Unit × (L ≃ₐ[ℚ] L) => (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof)
       (fun _ => w.submoduleInProof_5 1 Y) (adjoinMembership_3.Y Y ⊞₂ adjoinMembership_35.Y Y) := by
   exact ScHYTheory.scGtLeRfl w sc sc₁ sc' g h1 hω hT he hτ hG hlo hY hc hTT hScIdentity_4 hn' hScIdentity_5 hY' hτ' heImpl cardInProof_134
-    hG' differentiableOnEqExp σ finiteTypeEqSpec iA tA hIABound htA prodMulDistribHprod adjoinMembership_3 adjoinMembership_35 Y hYLePow
+    hG' argumentInProof_397 σ finiteTypeEqSpec iA tA hIABound htA prodMulDistribHprod adjoinMembership_3 adjoinMembership_35 Y hYLePow
 
 theorem PairMemDomUpperData.distLeSc (sc sc₁ sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (h1 : sc₁.n = 1) (hω : sc₁.ω = sc.ω)
     (hT : sc₁.T = sc.T) (he : sc₁.e = sc.e) (hτ : sc₁.τ = sc.τ) (hG : sc₁.G = sc.G) (hlo : sc₁.lo = sc.lo)
@@ -220,8 +220,8 @@ theorem PairMemDomUpperData.distLeSc (sc sc₁ sc' : UltrafilterTendstoAtTopRepD
     (hScIdentity_5 : sc'.lo = sc.lo)
     (hY' : sc'.Y = sc.Y) (hτ' : sc'.τ ≤ sc.τ) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
-    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T)
-    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K)
+    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (argumentInProof_397 : Real.log (sc.G / sc.e) ≤ sc'.T)
+    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K)
     {m0 M v₁ v' adjoinMembership q : ℕ} [NeZero m0] [NeZero M] [NeZero v₁] [NeZero v'] [NeZero adjoinMembership] [NeZero q]
     (hA : adjoinMembership = m0 * M * v₁) (hq : q = adjoinMembership * v') (hm0 : (m0 : ℝ) ≤ w.algebraMapInProof) (hclo : w.algebraMapInProof < sc.lo)
     (prodMulDistribHprod : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * M)
@@ -244,8 +244,8 @@ theorem PairMemDomUpperData.distLeSc (sc sc₁ sc' : UltrafilterTendstoAtTopRepD
     rw [hA]; push_cast; nlinarith [mul_le_mul_of_nonneg_left h1 (by linarith : (0 : ℝ) ≤ M)]
   have hCardIdentity_26 : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * adjoinMembership :=
     prodMulDistribHprod.trans (mul_le_mul_of_nonneg_left hMq hScIdentity_8.le)
-  have hx := ScHYTheory.scGtSubmodule w sc sc' hScIdentity_4 hn' hτ' hTT hc heImpl cardInProof_134 hG' differentiableOnEqExp J hmid
-  have hx' := w.scGtLeRfl_2 sc sc₁ sc' g h1 hω hT he hτ hG hlo hY hc hTT hScIdentity_4 hn' hScIdentity_5 hY' hτ' heImpl cardInProof_134 hG' differentiableOnEqExp
+  have hx := ScHYTheory.scGtSubmodule w sc sc' hScIdentity_4 hn' hτ' hTT hc heImpl cardInProof_134 hG' argumentInProof_397 J hmid
+  have hx' := w.scGtLeRfl_2 sc sc₁ sc' g h1 hω hT he hτ hG hlo hY hc hTT hScIdentity_4 hn' hScIdentity_5 hY' hτ' heImpl cardInProof_134 hG' argumentInProof_397
     σ finiteTypeEqSpec iA tA hIABound htA hCardIdentity_26 adjoinMembership_3 adjoinMembership_35 (fun o => zModQ adjoinMembership (X o)) hlowImpl
   have hSubalgebraEqAdjoinMembership : w.subalgebraInProof sc'.ω := by rw [hScIdentity_4, ← hω]; exact adjoinMembership_3.subalgebraInProof_10
   have hcTImpl : w.algebraMapInProof ≤ sc'.T := hc.trans hTT
@@ -287,4 +287,4 @@ theorem PairMemDomUpperData.distLeSc (sc sc₁ sc' : UltrafilterTendstoAtTopRepD
     obtain ⟨E, hE, hI⟩ := ScHYTheory.zModGtSubmodule w (hSubalgebraEqAdjoinMembership hP) sc'.n realInProof_31 hmid hCutEqMin.1 hind
     exact ⟨E, ScHYTheory.scCondition w hE hr, hI⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

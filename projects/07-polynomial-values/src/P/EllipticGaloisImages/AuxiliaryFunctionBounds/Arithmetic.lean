@@ -3,7 +3,7 @@ import P.EllipticGaloisImages.AuxiliaryFunctionBounds.NumberFieldWeierstrassCurv
 import P.EllipticGaloisImages.AuxiliaryFunctionBounds.RealCondition
 import P.EllipticGaloisImages.SerreUniformityAndFreyMazur.NumberFieldStatement
 
-namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+namespace Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
 open AbcStatement Corollaries NumberField Module Real
 
@@ -11,11 +11,11 @@ def arithmeticInProof_184 (d D : ℕ) : ℕ := (2 ^ 2 ^ (17500 * 2 ^ d) * D) ^ (
 
 theorem logLePow_46 {d : ℕ} {A D : ℝ} (hD : 1 ≤ D) (hA : 10 ^ 54 * d ^ 6 * 2 ^ d ≤ A) (hA1 : 1 ≤ A) :
     corollariesInProof_12 d D (7 / 6) (A * (1 + log D)) ≤ (A * D) ^ (1920 * d) := by
-  have differentiableOnEqExp : log D ≤ D - 1 := log_le_sub_one_of_pos (by linarith)
+  have argumentInProof_397 : log D ≤ D - 1 := log_le_sub_one_of_pos (by linarith)
   have hLogNonneg : 0 ≤ log D := log_nonneg hD
   have h1 : (1 + A * (1 + log D)) / (1 - 5 * (7 / 6) / 6) ≤ 72 * (A * D) := by
     rw [div_le_iff₀ (by norm_num)]
-    nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (by linarith : 0 ≤ A), mul_le_mul hA1 hD zero_le_one (by linarith)]
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (by linarith : 0 ≤ A), mul_le_mul hA1 hD zero_le_one (by linarith)]
   have h0 : 0 ≤ (1 + A * (1 + log D)) / (1 - 5 * (7 / 6) / 6) := div_nonneg (by positivity) (by norm_num)
   have hX : (0 : ℝ) ≤ d ^ 6 * 2 ^ d := by positivity
   have h2 : 10 ^ 50 * (d : ℝ) ^ 6 * 2 ^ d * D * ((1 + A * (1 + log D)) / (1 - 5 * (7 / 6) / 6)) ^ 2 ≤
@@ -80,4 +80,4 @@ theorem finrankNonnegArbitrary (h : NumberFieldWeierstrassCurveCondition_11) (hF
       (Int.natAbs_pos.2 (discr_ne_zero F))).trans hB.le) hD
     (h F _ c (by norm_num) (by norm_num) hc habc W σ p hΔ (hValueNonneg_31 σ) hp (hle.trans_lt (Nat.cast_lt.2 hB)))
 
-end Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+end Arithmetic.EllipticCurveBounds.GaloisImageBounds

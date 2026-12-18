@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds
 open Matrix PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData
-open PureShimuraBounds (ContainsSpecialLinearImpl submoduleCompletion SubmoduleCompletionPairIdentityData casesZero mvPowerSeries_3 subringInProof)
+open PureShimuraBounds (IsLarge submoduleCompletion SubmoduleCompletionPairIdentityData casesZero mvPowerSeries_3 subringInProof)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast rtImpl ht logDiscr_2 submoduleInProof_3 NotInPrimeSubalgebraCondition)
 def NumberFieldLamCondition_3 : Prop := ∀ (K k : snocLast) [NumberField K] [NumberField k] (κ : Type) [Fintype κ] (ξ : κ → ℂ)
   (T : Finset (κ → ℂ)) (lam : (κ → ℂ) → ℝ), k = K ⊔ IntermediateField.adjoin ℚ (Set.range ξ) → ↑T = OptimalSubvarieties.ThetaGaloisOrbits.numberFieldHeight K ξ \ {ξ} →

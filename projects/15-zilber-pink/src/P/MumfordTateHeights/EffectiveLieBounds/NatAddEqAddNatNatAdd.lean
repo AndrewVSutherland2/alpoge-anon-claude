@@ -1,13 +1,13 @@
 import P.MumfordTateHeights.EffectiveLieBounds.SubringSubalgebra
 import P.MumfordTateHeights.EffectiveLieBounds.Submodule
-import P.MumfordTateHeights.EffectiveLieBounds.WittVector
+import P.MumfordTateHeights.EffectiveLieBounds.ThetaSeriesWithCharacteristics
 set_option autoImplicit false
 set_option linter.deprecated false
 noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties
 open OptimalSubvarieties.ThetaValueBounds (valuationLePow Ext)
-open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 SmoothHypersurfacesImpl)
+open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 IntCoeffBounded)
 variable {g r : ℕ}
 variable {g₀ g₁ : ℕ}
 
@@ -93,7 +93,7 @@ theorem castAddIdentity_7 {τ₀ : Pt g₀} {τ₁ : Pt g₁} (h₀ : τ₀ ∈ 
     addIdentity_993, elimCardEq, fromBlocksEqCastAdd]
 theorem submatrixIdentityEq (T₀ : Pt (g₀ + r)) (T₁ : Pt (g₁ + r)) : rankLeMinpoly (boundedDegreeMembership T₀ T₁) = bbImpl (rankLeMinpoly T₀) (rankLeMinpoly T₁) :=
   xEqY_58 (by rintro (x | x) (y | y) <;> simp [bbImpl, rankLeMinpoly, boundedDegreeMembership, elimBoxEq])
-theorem castAddMorGt {T₀ : Pt (g₀ + r)} {T₁ : Pt (g₁ + r)} (h₀ : T₀ ∈ detEqUniv g₀ r) (h₁ : T₁ ∈ detEqUniv g₁ r) : morSubalgebraEndGt T₀ T₁ =
+theorem castAddMorGt {T₀ : Pt (g₀ + r)} {T₁ : Pt (g₁ + r)} (h₀ : T₀ ∈ upperLeftSiegelDomain g₀ r) (h₁ : T₁ ∈ upperLeftSiegelDomain g₁ r) : morSubalgebraEndGt T₀ T₁ =
     mvPolynomialEqAeval (bbImpl (rankLeMinpoly T₀) (rankLeMinpoly T₁)) (evalEqZero_2 ℝ (Fin.castAdd g₁ : Fin g₀ → _) * morGt T₀ + evalEqZero_2 ℝ (Fin.natAdd g₀ : Fin g₁ → _) * morGt T₁) (ssImpl T₀ + ssImpl T₁) := by
   have e2 : zzImpl (boundedDegreeMembership T₀ T₁) = bbImpl (zzImpl T₀) (zzImpl T₁) := xEqY_58 (by rintro (x | x) (y | y) <;> simp [bbImpl, zzImpl, boundedDegreeMembership, elimBoxEq, -Fin.natAdd_eq_addNat])
   have e3Impl : (boundedDegreeMembership T₀ T₁).submatrix (Fin.natAdd _) (Fin.natAdd _) = bbImpl (T₀.submatrix (Fin.natAdd _) (Fin.natAdd _))

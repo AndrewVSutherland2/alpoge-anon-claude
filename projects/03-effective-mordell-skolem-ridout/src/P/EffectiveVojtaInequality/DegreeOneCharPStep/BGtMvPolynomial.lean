@@ -278,7 +278,7 @@ theorem finrankCastPos (bGt : NumberFieldMaxCondition) (cofInProof : NumberField
 theorem mvPolynomialInProof_128 (bGt : NumberFieldMaxCondition) : NumberFieldLogCondition_2 := by
   intro F ι _ _ _ x
   classical
-  choose n hn hy differentiableOnEqExp hw using fun i => logPos_9 (x i)
+  choose n hn hy argumentInProof_397 hw using fun i => logPos_9 (x i)
   choose y₀ hy₀ using hy
   have hFinrankIdentity : ∀ i, 0 ≤ ht (x i) := fun i => div_nonneg (Height.zero_le_logHeight₁ _) (Nat.cast_nonneg _)
   have hH : ∀ i, ht (x i) ≤ ∑ j, ht (x j) := fun i => Finset.single_le_sum (fun j _ => hFinrankIdentity j) (Finset.mem_univ i)
@@ -286,7 +286,7 @@ theorem mvPolynomialInProof_128 (bGt : NumberFieldMaxCondition) : NumberFieldLog
   have hNpos : 0 < ∏ i, n i := Finset.prod_pos fun i _ => hn i
   have hLogBound_38 : Real.log ((∏ i, n i : ℕ) : ℝ) ≤ finrank ℚ F * ∑ i, ht (x i) := by
     rw [Nat.cast_prod, Real.log_prod (fun i _ => by exact_mod_cast (hn i).ne'), Finset.mul_sum]
-    exact Finset.sum_le_sum fun i _ => differentiableOnEqExp i
+    exact Finset.sum_le_sum fun i _ => argumentInProof_397 i
   have hyx : ∀ i, ((((∏ j ∈ Finset.univ.erase i, n j : ℕ) : 𝓞 F) * y₀ i : 𝓞 F) : F) =
       ((∏ j, n j : ℕ) : F) * x i := by
     intro i

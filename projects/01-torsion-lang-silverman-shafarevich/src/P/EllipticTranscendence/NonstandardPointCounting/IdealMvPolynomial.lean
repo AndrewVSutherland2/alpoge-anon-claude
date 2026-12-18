@@ -69,13 +69,13 @@ theorem finsuppUpdateApplyEq {ι : Type} [DecidableEq ι] (j : ι) {μ ν : ι �
 theorem mvPolynomialNeZero_20 {ι : Type} [DecidableEq ι] (j : ι) {G : MvPolynomial ι ℂ} (hG : G ≠ 0) :
     mvPolynomialInProof_290 j G ≠ 0 := by
   have hNeInProof : G.support.Nonempty := MvPolynomial.support_nonempty.2 hG
-  obtain ⟨valueNeZero_2, hμ0, hsup⟩ := Finset.exists_mem_eq_sup G.support hNeInProof (fun μ => μ j)
-  have hd : valueNeZero_2 j = G.degreeOf j := by rw [MvPolynomial.degreeOf_eq_sup, hsup]
-  have hmem : valueNeZero_2 ∈ G.support.filter (fun μ => μ j = G.degreeOf j) := Finset.mem_filter.2 ⟨hμ0, hd⟩
+  obtain ⟨argumentInProof_443, hμ0, hsup⟩ := Finset.exists_mem_eq_sup G.support hNeInProof (fun μ => μ j)
+  have hd : argumentInProof_443 j = G.degreeOf j := by rw [MvPolynomial.degreeOf_eq_sup, hsup]
+  have hmem : argumentInProof_443 ∈ G.support.filter (fun μ => μ j = G.degreeOf j) := Finset.mem_filter.2 ⟨hμ0, hd⟩
   intro h0
-  have hc := congrArg (fun p : MvPolynomial _ _ => p.coeff (Finsupp.update valueNeZero_2 j 0)) h0
+  have hc := congrArg (fun p : MvPolynomial _ _ => p.coeff (Finsupp.update argumentInProof_443 j 0)) h0
   unfold mvPolynomialInProof_290 at hc
-  rw [MvPolynomial.coeff_sum, Finset.sum_eq_single valueNeZero_2, MvPolynomial.coeff_monomial, if_pos rfl,
+  rw [MvPolynomial.coeff_sum, Finset.sum_eq_single argumentInProof_443, MvPolynomial.coeff_monomial, if_pos rfl,
     MvPolynomial.coeff_zero] at hc
   · exact (MvPolynomial.mem_support_iff.1 hμ0) hc
   · intro μ hμ hne'
@@ -872,7 +872,7 @@ theorem frameHS_4 : UnlikelyIntersections.ModelPointCounting.SubgroupModelCondit
   have hcov : ∀ᶠ m in filterInProof_5, ∀ x ∈ frameInProof.pull S S' m, ∃ i, x ∈ subalgebraValuationSubring i m :=
     Filter.Eventually.of_forall fun m x hx =>
       ⟨⟨col m x, Nat.lt_succ_of_le (min_le_right _ _)⟩, Finset.mem_filter.2 ⟨hx, rfl⟩⟩
-  have hContainsSpecialLinearEqBy : ContainsSpecialLinearImpl T (frameInProof.pull S S') := by
+  have hContainsSpecialLinearEqBy : PolynomiallyLarge T (frameInProof.pull S S') := by
     obtain ⟨η, hη, hc⟩ := containsSpecialLinearLog
     refine ⟨η, hη, hc.mono fun m hm => le_trans hm ?_⟩
     have hsub : S' m ⊆ (frameInProof.pull S S' m).image (frameInProof.emb m) := by
@@ -922,7 +922,7 @@ theorem frameHS_4 : UnlikelyIntersections.ModelPointCounting.SubgroupModelCondit
   · filter_upwards [hSEqBy] with m hn
     exact ⟨g m (p0 m), fun x _ => rfl⟩
 
-theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) (hB : ContainsSpecialLinearImpl T S) :
+theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) (hB : PolynomiallyLarge T S) :
     ∀ᶠ m in filterInProof_5, (S m).Nonempty := by
   obtain ⟨η, -, h⟩ := hB
   refine h.mono fun m hm => ?_
@@ -957,7 +957,7 @@ theorem monoInProof_13 {M : ModelInProof} {S S' : SequenceOfBlowups_2 M.K 0} {g 
   fun j hj => (h j hj).mono fun m hm => ⟨hm.1, fun x hx => hm.2 x (hs m hx)⟩
 
 theorem andFilter {M : ModelInProof} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 M.K 0} {g : ZetaCarrier_2 M} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T)
-    (hB : ContainsSpecialLinearImpl T S) (h : ZetaCondition S g ∅) : False := by
+    (hB : PolynomiallyLarge T S) (h : ZetaCondition S g ∅) : False := by
   obtain ⟨δ, hδ⟩ := h
   obtain ⟨m, ⟨G, hG0Impl, hEqInProof_36, -, mvPolynomialEval_42⟩, ⟨x, hx⟩⟩ := (hδ.and (filterInProof_21 hT hB)).exists
   have hC : G = MvPolynomial.C (G.coeff 0) :=
@@ -1011,7 +1011,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupMode
     intro v hvImpl submoduleZMod_125
     rw [varsX_2 _ (hRInProof hps hSumUnivSixIdentity) hpB] at hvImpl
     exact submoduleZMod_125 hvImpl
-  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨hAlgebraMapNeZero, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
+  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨argumentInProof_405, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
   ·
     obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_9 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF S' hs' hw
     exact (hmax v hvImpl submoduleZMod_125).elim
@@ -1020,7 +1020,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupMode
     have h2 := zetaInProof_8 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF J0Impl.card finiteIndexInProof_26 hJi S' hs' hrel
     rwa [hUnivIdentity_17] at h2
   ·
-    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF hl1Impl.symm hAlgebraMapNeZero S' hs' hclImpl
+    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF hl1Impl.symm argumentInProof_405 S' hs' hclImpl
     exact (hmax v hvImpl submoduleZMod_125).elim
   ·
     exact (zetaInProof_7 subgroupInProof_2 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof J0Impl.card finiteIndexInProof_26 hT hDimEqAdd hF hUnivEqBy_4 S' hs' hB' h4).elim
@@ -1032,11 +1032,11 @@ theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupMode
 theorem submoduleIdentityLie : UnlikelyIntersections.ModelPointCounting.ModelSequenceOfBlowupsCondition := by
   intro M T hL S g hT hR hB
   classical
-  have h0 : ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g 0 → False := by
+  have h0 : ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → PolynomiallyLarge T S → CardCondition_29 S g 0 → False := by
     intro S g hR hB hK
     obtain ⟨_, _, _, h1, _⟩ := hL S g 0 ∅ hT hR hB hK Finset.card_empty
     omega
-  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → ContainsSpecialLinearImpl T S →
+  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → PolynomiallyLarge T S →
       CardCondition_29 S g k → False := by
     intro k
     induction k with
@@ -1044,7 +1044,7 @@ theorem submoduleIdentityLie : UnlikelyIntersections.ModelPointCounting.ModelSeq
     | succ k ih =>
       intro S g hR hB hK
       have step : ∀ 𝒥 : Finset (Finset M.ι), (∀ J ∈ 𝒥, J.card = k + 1) →
-          ∃ (S' : SequenceOfBlowups_2 M.K 0) (δ : ℕ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ 1 ≤ δ ∧
+          ∃ (S' : SequenceOfBlowups_2 M.K 0) (δ : ℕ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ 1 ≤ δ ∧
             ∀ J ∈ 𝒥, FilterMvPolynomialCondition δ S' g J := by
         intro 𝒥
         refine Finset.induction_on 𝒥 ?_ ?_

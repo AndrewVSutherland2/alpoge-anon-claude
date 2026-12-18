@@ -55,7 +55,7 @@ theorem spanBoundArithmeticAction (matrixEqExp : PtsCardCarrierCondition) (k : D
     (C.wf _ _ _ _ m').2.2.1) (expSym_2 (((matrixEqExp D C σ d α y y' u k m).2.1 _ _ _ _ m' g).2.2.2 E E' e e' _ o) (expSym_8 expSym_3 (isSymmInProof b)))
   exact h σ x x' w w' z c n n' g'
 theorem aIdentity_126 (f : submoduleMatrix_2 K σ) (t : W.ClosedAppSubAppData σ u Ψ) : ∀ a ∈ W.S j, Ψ a = a := by
-  have k : ∀ a, W.κ a ∈ Ψ.toRingHom.eqLocus (.id _) := fun a => let ⟨c, e, _, u⟩ := A.zilberPinkHeightsIdentity a
+  have k : ∀ a, W.κ a ∈ Ψ.toRingHom.eqLocus (.id _) := fun a => let ⟨c, e, _, u⟩ := A.exists_integral_algebraicNumber a
     u ▸ t.cs c c (e ▸ (f _ (a : K).2).symm)
   exact (A.setoidBound (S := Ψ.toRingHom.eqLocus (.id _))).2 ⟨⟨k, t.fx _⟩, by simp, (map_inv₀ Ψ _).trans (congrArg _ (evalBoundInProof_2 k (t.fx _) _))⟩
 theorem mulEqA_8 (k : DenEqvCondition D D d α) (m : γ ∈ D.subMembership 3) : ∃ Ψ, SubgroupEquivSubmoduleCondition W v Ψ α (isAlgebraicIff γ.1 * α) ∧ ∀ a, Ψ a = a := by
@@ -187,12 +187,12 @@ theorem derivativeNotMemQ (m : y ∈ D.X) (l : W.S j ≤ W.L y) (h : ∀ q ∈ s
   obtain ⟨j', l'⟩ := existsNeIffBase_2 A (memPtsSubMembershipMem k m)
   obtain ⟨c, c1, c2⟩ := (A.hk j j' _ _ k).2 y m l l'
   obtain ⟨c', c3Impl, ofNatCond⟩ := (A.hk j j' _ _ k').2 y m l (e ▸ l')
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ := existsSubring_23 A k m l l'
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ := existsSubring_23 A k m l l'
   have u := (subringMembershipMembership (j := j) A t V hkbImpl matrixEqExp reg commuteIff j').1
-  obtain rfl : c = c' := Matrix.ext fun a b => let ⟨n, o⟩ := (u a b).1; mul_left_cancel₀ (pow_ne_zero n finsuppStrictBound)
+  obtain rfl : c = c' := Matrix.ext fun a b => let ⟨n, o⟩ := (u a b).1; mul_left_cancel₀ (pow_ne_zero n argumentInProof_399)
     ((h _ o _ ((w1Impl.pow n).mul (c1 a b))).toPIdentity (((h _ (subringMembership_76 A t V j') _ w1Impl).pow n).mul (c3Impl a b)))
   have i : ∀ a b, (W.c j j' β.1)⁻¹ a b ∈ W.L y := fun a b => let ⟨n, o⟩ := (u a b).2
-    subringBound w1Impl.zModIff (A.detDistinct_2 k (A.valueNeZero_12 j)) le_rfl (A.fderivIdentity w1Impl finsuppStrictBound).zModIff ⟨n, A.topBound_7 m l ((subringIff_29.1 o).2 β)⟩
+    subringBound w1Impl.zModIff (A.detDistinct_2 k (A.valueNeZero_12 j)) le_rfl (A.fderivIdentity w1Impl argumentInProof_399).zModIff ⟨n, A.topBound_7 m l ((subringIff_29.1 o).2 β)⟩
   have i' : (of fun a b => W.ev y ⟨_, i a b⟩) * c = 1 := Matrix.ext fun a b => mul_apply.trans <| subringInProof_10.toPIdentity
     (ringHomEqCoeff m Finset.univ fun r _ => (polynomialIdentityEqResidue_2 m ⟨_, i a r⟩).mul (c1 r b)) (by
     rw [← mul_apply, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 (A.hk j j' _ _ k).1.lie.1), one_apply, one_apply]
@@ -272,7 +272,7 @@ theorem logBound_4 (algebraizeAlgebraMap : RangeEtaleCondition) (etaleLamMvPolyn
     rintro y o ⟨_, c, r, rfl⟩
     exact ((A.algebraMapMemSubring m c).2.2.symm.trans (RingHom.congr_fun a ⟨_, c, r, rfl⟩).symm) ▸ A.algebraMapMemSubring o c
   obtain ⟨y, o⟩ := ((pt _ _ _ _ W _ H N A j).2.1 ((z.comp μ).comp (inclusion le_sup_left))).1.2 fun ⟨_, _⟩ r f => by
-    obtain ⟨c, g, -, g'⟩ := A.zilberPinkHeightsIdentity r
+    obtain ⟨c, g, -, g'⟩ := A.exists_integral_algebraicNumber r
     subst f
     exact (a' x m ⟨_, c, zIdentity_101.2 fun σ h => submoduleMatrix_188 A V h c.1 (g ▸ (r : K).2), g'.symm⟩).toPIdentity (A.lamBound_11 m r)
   obtain ⟨β, k⟩ := rtImpl y z (o.submoduleEqTop (a' y o.zModIff))

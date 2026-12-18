@@ -94,12 +94,12 @@ def CountImpl (β : ℕ → ℕ) : Prop := ∃ H : ℕ → ℕ, Computable H ∧
   finrank ℚ K ≤ min (β n) n → (discr K).natAbs ≤ n → ∃ l : List (AbelianVariety K), l.length ≤ H n ∧
     ∀ A : AbelianVariety K, A.AlgebraicNumbersFixedClassesPadic (β n) n.factorial → ∃ B ∈ l, Nonempty (A.toGrp ≅ B.toGrp)
 
-abbrev SearchProcedureImpl := List Algebraic × List (List (Algebraic × List ℕ))
+abbrev EncodedProjectiveModel := List Algebraic × List (List (Algebraic × List ℕ))
 
-def XIdentityGetCondition (x : SearchProcedureImpl) (A : AbelianVariety K) : Prop := (∀ a ∈ x.1, a ∈ K) ∧ (∀ Q ∈ x.2, ∀ t ∈ Q, t.1 ∈ K) ∧
+def XIdentityGetCondition (x : EncodedProjectiveModel) (A : AbelianVariety K) : Prop := (∀ a ∈ x.1, a ∈ K) ∧ (∀ Q ∈ x.2, ∀ t ∈ Q, t.1 ∈ K) ∧
   A.SmulBoxSpanDisjointUnionRightData x.1.get {y | ∀ Q ∈ x.2, (Q.map fun t => t.1 * (t.2.map ((List.ofFn y).getD · 0)).prod).sum = 0}
 
-def AlgebraicNumbersComputableCondition (L : (Algebraic × Algebraic) × ℕ → List SearchProcedureImpl) (b : ℕ) : Prop := ∀ α (δ : 𝓞 ℚ⟮α⟯), finrank ℚ ℚ⟮α⟯ ≤ b →
+def AlgebraicNumbersComputableCondition (L : (Algebraic × Algebraic) × ℕ → List EncodedProjectiveModel) (b : ℕ) : Prop := ∀ α (δ : 𝓞 ℚ⟮α⟯), finrank ℚ ℚ⟮α⟯ ≤ b →
   δ ≠ 0 → (∀ x ∈ L ((α, (δ : ℚ⟮α⟯)), b), ∃ A : AbelianVariety ℚ⟮α⟯, A.AlgebraicNumbersFixedClassesPadic b δ ∧ XIdentityGetCondition x A) ∧
     ∀ A : AbelianVariety ℚ⟮α⟯, A.AlgebraicNumbersFixedClassesPadic b δ → ∃ x ∈ L ((α, (δ : ℚ⟮α⟯)), b), XIdentityGetCondition x A
 

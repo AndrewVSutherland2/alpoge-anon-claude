@@ -91,7 +91,7 @@ theorem mulIdentityMatrix_4 (w : SubringCountableCondition) (mvPolynomialSubring
   choose g₂ hg using fun r t => un.2 p O T φ ψ ι (g' r t) mvPolynomialIsHomogeneous o' u' fun T' _ χ γ γ' d _ d' => congrFun₂ (key T' χ γ γ' d d').2 r t
   obtain rfl : (of g₂).map ι = g' := Matrix.ext hg
   rw [← Matrix.map_mul] at P₁ f3Impl
-  obtain ⟨⟨abcAndLogarithmicRadicalBound_7, lb⟩, cardFactorial⟩ := matrixInProof_23 _ b submoduleInProof_8
+  obtain ⟨⟨argumentInProof_201, lb⟩, cardFactorial⟩ := matrixInProof_23 _ b submoduleInProof_8
   obtain ⟨⟨G₂, decayLog, -⟩, -⟩ := fb _ _ _ (cardFactorial _ lb).1 O φ x' o.1 o.2.1
   refine ⟨b, submoduleInProof_8, κ, hExistsSingleMembership_2, x', of g₂, G₂, fun r => matrixMvPolynomial_9 (fun r => ⟨r, rfl⟩) (RingHom.IsIntegralElem.of_map f.injective
     ((ltOfLeOfNeSubAddCancel _).1 ((DFunLike.congr_fun t3Impl (x' r)) ▸ isIntegralZMod r))), ⟨isUnitInProof_34 o.1 o.2.2.2 u'.2.1.ne_top ι a2.1.1, fun r => Matrix.map_injective ijImpl (by

@@ -56,9 +56,9 @@ theorem valCondition_8 : ValCondition_30 := by
     have := (hA.valuationLtOne_8 q).2 hlq
     rw [hValuationDistinct_3] at this; exact_mod_cast this
   have hp0 : ((P.p l : ℕ) : F) ≠ 0 := Nat.cast_ne_zero.2 (P.prime l).ne_zero
-  have hValueNeZero : P.π l ≠ 0 := fun h => by
+  have argumentInProof_428 : P.π l ≠ 0 := fun h => by
     have := P.aIdentity l; rw [h, map_zero] at this; exact lt_irrefl _ this
-  have hB : 0 < v (up (P.π l / P.p l)) := v.pos ((_root_.map_ne_zero _).2 (div_ne_zero hValueNeZero hp0))
+  have hB : 0 < v (up (P.π l / P.p l)) := v.pos ((_root_.map_ne_zero _).2 (div_ne_zero argumentInProof_428 hp0))
   have hvp : 0 < v (up ((P.p l : ℕ) : F)) := v.pos ((_root_.map_ne_zero _).2 hp0)
   have cardCondition := hM.fin v hna (P.p l) (P.prime l) (hA.oneStrictBound_8 (P.lt l))
   have argumentInProof_10 := (hPL v s r b u).2.2 hna (P.p l) (P.prime l).ne_zero cardCondition

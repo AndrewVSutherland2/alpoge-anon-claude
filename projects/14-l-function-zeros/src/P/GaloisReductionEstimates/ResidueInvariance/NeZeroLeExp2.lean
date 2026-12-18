@@ -19,7 +19,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -27,7 +27,7 @@ namespace TsubPosOfLtZpowNonnegTheory
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
   {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p}
 
 theorem xLeSqrt {x a : ℝ} (hx : 0 ≤ x) (ha : 1 ≤ a) (h : x ^ 2 ≤ a) : x ≤ a := by
@@ -46,12 +46,12 @@ end TsubPosOfLtZpowNonnegTheory
 open TsubPosOfLtZpowNonnegTheory in
 theorem neZeroLeExp_2 : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ : Type) [Fintype σ₀]
     [DecidableEq σ₀] (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] (N : ℕ) [NeZero N]
-    (AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (C : Type) [Fintype C] [DecidableEq C] (cp : ExtSpecSubgroupEquivToExtData w.toExt)
-    (p : valuationSubringInProof L) (S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p) (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S),
+    (argumentInProof_130 : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (C : Type) [Fintype C] [DecidableEq C] (cp : ExtSpecSubgroupEquivToExtData w.toExt)
+    (p : valuationSubringInProof L) (S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p) (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S),
     ((p.1.P : ℕ) : ℝ) ^ Q.b * Q.D.hi ≤ Real.exp (-g.η) * (((p.1.P : ℕ) : ℝ) ^ Q.b' * Q.E.lo) →
     conePairing Q.submonoidEndRes_2 Q.submonoidEndHaveIPrime_2 ≤ conePairing (S.polynomialIdentity (Q.xs Q.D.c₀)) (S.polynomialIdentity Q.u') + K * Q.subringInProof_16 ^ K * (Q.realInProof_3 + sc.T⁻¹) ^ ((1 : ℝ) / 8) := by
   refine ⟨100, by norm_num, ?_⟩
-  intro w sc g c σ₀ i1Impl i2Impl carrierInProof_13 carrierInProof_14 i3Impl i4Impl powBoundInProof_12 powDivisibility N mulLePow_6 AlgebraicNumbersImpl addBound_23 C oneBound_24 powBoundInProof_48 cp p S Q ha
+  intro w sc g c σ₀ i1Impl i2Impl carrierInProof_13 carrierInProof_14 i3Impl i4Impl powBoundInProof_12 powDivisibility N mulLePow_6 argumentInProof_130 addBound_23 C oneBound_24 powBoundInProof_48 cp p S Q ha
   haveI : Fact (p.1.P : ℕ).Prime := ⟨p.1.P.2⟩
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hθ₀ := Q.hRealNonneg
@@ -67,7 +67,7 @@ theorem neZeroLeExp_2 : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L)
     linarith
   obtain ⟨V₀, locInl, hpr, htrImpl⟩ := Q.toExtInProof_3 Q.D.c₀
   have hlh : Real.log (1 + NumberField.house ((Q.D.ul Q.D.c₀ : 𝓞 L) : L)) ≤ sc.T ^ 2 :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ZpowNonnegZpowLeOneOfNonposTheory.logLePow_24 hT (NumberField.house_nonneg _) (Q.D.normLeHeight _)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ZpowNonnegZpowLeOneOfNonposTheory.logLePow_24 hT (NumberField.house_nonneg _) (Q.D.normLeHeight _)
   have hnDImpl := NeZeroAlgebraicNumbersCurData.powLeRes (D := Q.D) (Q.D.ul Q.D.c₀) (Q.D.off Q.D.c₀) hlh V₀ locInl hpr _ htrImpl
   have hNLtE := NeZeroAlgebraicNumbersCurData.powLeRes_2 (D := Q.E) Q.u' Q.toExtInProof_5
   have hnx := Q.filterLeB.1
@@ -169,7 +169,7 @@ theorem neZeroLeExp_2 : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L)
       have hNeInProof : ((((p.1.P : ℕ) ^ Q.b' : ℕ) : ℝ≥0)) ≠ 0 := by
         have := p.1.P.2.pos
         positivity
-      rw [hs, hSqrtEqMulLeMulOfNonnegLeft, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.subIdentity_13, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15,
+      rw [hs, hSqrtEqMulLeMulOfNonnegLeft, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.subIdentity_13, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15,
         mul_div_cancel_left₀ _ hNeInProof]
       have hlowImpl := NeZeroAlgebraicNumbersCurData.hyyHyLeSubmonoidEnd (D := Q.E) hOr toNNRealSubmodule_2 hloc.le
       rw [hY, hloc, hPowIdentity_19] at hlowImpl
@@ -182,7 +182,7 @@ theorem neZeroLeExp_2 : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L)
       linarith [subringIdentity_58, hHyyHyIdentity, hPolynomialIdentityEqBy_6]
     have hg2 : ((ε / (1 - θ) : ℝ≥0) : ℝ) * radius (S.polynomialIdentity Q.u') ^ 2 - rationalPointAlgebraicNumbersMem ≤
         submonoidEnd.isIntegralToSubring OnePoint.infty ((ε / (1 - θ)) • S.polynomialIdentity Q.u') Q.submonoidEndHaveIPrime_2 := by
-      rw [hLe_100, hCStrictBound, hSqrtEqMulLeMulOfNonnegLeft, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.subIdentity_13, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15]
+      rw [hLe_100, hCStrictBound, hSqrtEqMulLeMulOfNonnegLeft, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.subIdentity_13, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15]
       have hCardLeG : ((hCur_4 / (((p.1.P : ℕ) ^ Q.b' : ℕ) : ℝ≥0) : ℝ≥0) : ℝ) = g.β / ((p.1.P : ℕ) : ℝ) ^ Q.b' := by
         rw [NNReal.coe_div, hCStrictBound]
         norm_cast
@@ -213,7 +213,7 @@ theorem neZeroLeExp_2 : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L)
       exact mul_le_mul_of_nonneg_left hMvPolynomialEqZero_3 (NNReal.coe_nonneg t)
     have hPowBound_78 : dist (Q.submonoidEndHaveIPrime_2.ringHomBound OnePoint.infty) (S.polynomialIdentity Q.u') ≤
         Q.E.curInProof + √(2 * Q.E.hyyHy Q.realInProof_3 / Q.E.cur.k) / Q.E.divisorsImage.matrixInProof_19 := by
-      rw [hSqrtEqMulLeMulOfNonnegLeft, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.ringHomBound, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15]
+      rw [hSqrtEqMulLeMulOfNonnegLeft, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.ringHomBound, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15]
       exact NeZeroAlgebraicNumbersCurData.distLeHyyHy (D := Q.E) hOr Q.u' Q.toExtInProof_5
     have hSphereMembership := ZeroFreeHalfPlane.Field.OrderLinearOrderCondition.mvPolynomialInProof_4 _ OnePoint.infty θ ε hValuePos_26 hOneLeExp hε0 hg1 hg2 hg3 hPowBound_78
     have hResEqBy := S.polynomialIdentity_12 Q.quantitativeInProof_21 Q.quantitativeInProof_16 Q.toExtInProof_13
@@ -236,14 +236,14 @@ theorem neZeroLeExp_2 : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L)
         (hSubEqBy.trans (mul_le_mul_of_nonneg_left hZT filterInProof_54.le))
     have hSStrictBound : ((p.1.P : ℕ) : ℝ) ^ Q.b * ((t₂ : ℝ) * Q.D.divisorsImageInr - Q.D.o) ≤
         submonoidEnd.isIntegralToSubring OnePoint.infty (t • Q.D.repEqZero Q.D.Y) Q.submonoidEndRes_2 - Q.submonoidEndRes_2.ringHomEqSupport := by
-      rw [Q.pullIdentity_6.1, homogeneousInProof_2, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.subIdentity_13, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15, ← ht₂]
+      rw [Q.pullIdentity_6.1, homogeneousInProof_2, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.subIdentity_13, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.onePointIdentity_15, ← ht₂]
       have hinf := NeZeroAlgebraicNumbersCurData.mulLeSubmonoidEnd (D := Q.D) t₂ (by rw [← NNReal.coe_le_coe, NNReal.coe_one]; exact hLoLeIdentity)
         hByIdentity_99 hT₂
       have := mul_le_mul_of_nonneg_left hinf hValueNonneg_122
       linarith
     obtain ⟨s₀, hs₀, -⟩ := Q.haveIPrimeIdentity Q.D.c₀
     have hSLeUniv : dist (Q.submonoidEndRes_2.ringHomBound (s₀ : OnePoint (AlgebraicClosureZMod p.1.P))) (S.polynomialIdentity (Q.xs Q.D.c₀)) ≤ Q.D.curInProof := by
-      rw [homogeneousInProof_2, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory.ringHomBound, hs₀]
+      rw [homogeneousInProof_2, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory.ringHomBound, hs₀]
       exact NeZeroAlgebraicNumbersCurData.distBound_32 (D := Q.D) (Q.D.ul Q.D.c₀) (Q.D.off Q.D.c₀) hlh Q.D.c₀ rfl V₀ locInl hpr _ htrImpl
     have hβ' : -((t : ℝ) * (Q.D.divisorsImageInr + Q.realInProof_3)) ≤ conePairing (S.polynomialIdentity (Q.xs Q.D.c₀)) (t • S.polynomialIdentity Q.oneLeMulOfOneLeOfOneLe) := by
       have hkx := S.resEqMatrix Q.quantitativeInProof_21 Q.quantitativeInProof_16 Q.toExtInProof_13 Q.toExtInProof_9

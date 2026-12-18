@@ -95,7 +95,7 @@ theorem dualNumber_4 (g : submoduleCompletion F) (mvPolynomialMemP : M.CardAlgeb
   · simpa [w, (mulNeZeroIffMapMulNe v).2] using congrArg (·.coeff k) z
 section
 variable {B σ : Type} [CommRing B] [Fintype σ] {q : Fin 2 → AlgebraicNumbersImpl}
-theorem conv (g : ContainsSpecialLinearImpl R') (n : card (Fin 2 ⊕ σ) ≤ R') (l : A j b ≤ R') (h : ∀ z, IsAlgebraicSubringCondition (A j b) z → AnalyticOnNhdBallMapsToKroneckerData R' q z) {c : AlgebraicNumbersImpl →+* B} {ρ : σ → B}
+theorem conv (g : IsLarge R') (n : card (Fin 2 ⊕ σ) ≤ R') (l : A j b ≤ R') (h : ∀ z, IsAlgebraicSubringCondition (A j b) z → AnalyticOnNhdBallMapsToKroneckerData R' q z) {c : AlgebraicNumbersImpl →+* B} {ρ : σ → B}
     {y : B} (p : MvPolynomialCarrier_3 b c ρ j y) : AnalyticOnNhdBallMapsToKroneckerData (A 4 R') (Sum.elim (c ∘ q) ρ) y := by
   obtain ⟨P, p, rfl⟩ := p
   obtain ⟨Q, u, v⟩ := (mvPolynomialMatrix_4 (c := algebraMap ℤ B) (ρ := Sum.elim (c ∘ q) ρ) g n).ev (j := 0) (f := c) (g := ρ)
@@ -118,7 +118,7 @@ theorem primrecGtEncode (pt : FamIsAlgClosedCondition) (s : modelInProof_2 m b) 
   rintro w _ w' ξ h ⟨y, rfl⟩
   obtain ⟨-, ex, al⟩ := (pt T m n).1 a
   obtain ⟨P, p, injectiveIdentity⟩ := injectiveIdentity
-  have v : ∀ x ε, a.RelativeInequalityAt x ε → inlEqPow m x (a.I 0) ≠ 0 ∧ (∀ i, ε (ρ (.inl i)) = q i) ∧ (∀ i, ε (ρ (.inr (some i))) * inlEqPow m x (a.I 0) = inlEqPow m x i) ∧
+  have v : ∀ x ε, a.IsEvalAt x ε → inlEqPow m x (a.I 0) ≠ 0 ∧ (∀ i, ε (ρ (.inl i)) = q i) ∧ (∀ i, ε (ρ (.inr (some i))) * inlEqPow m x (a.I 0) = inlEqPow m x i) ∧
       ε (ρ (.inr none)) * T.ev x a.u = inlEqPow m x (a.I 0) ^ a.e := fun x ε t =>
     have z := (mulNeZeroIffMapMulNe (IntegralLieConnections.P.subalgebraInProof_110 a t.1)).1
     ⟨z, fun i => by simpa using algebraMapInProof_2 (u := 1) (t.2 _) ((congrArg _ T.ι.map_one).trans ((mul_one _).trans (r1 i))), fun i => algebraMapInProof_2 (t.2 _)
@@ -160,7 +160,7 @@ theorem ring (pt : FamIsAlgClosedCondition) (s : ModelElimCondition m b) (a : su
       (∀ f, S 30 f → ∃ v : f ∈ a'.A, AnalyticOnNhdBallMapsToKroneckerData (A 4 R') ρ ⟨f, v⟩) ∧ (∀ i, S 0 (a.t i) ∧ (∀ t, S 12 (a.d i (ρ t))) ∧ ∀ j f, 12 ≤ j → S j f → S (j + 3) (a.d i f)) ∧
       (∀ f, subringMvPolynomial_3 b m a (submoduleAddSubmonoid m b) f → S 9 f) ∧ ∀ f, T.φ f * T.ι u = T.ι (m.z (a.I 0) * m.J a.I) ^ E → S 3 f := by
   have B := s.1.1
-  have B' : ContainsSpecialLinearImpl R' := (ValInvImpTheory.factorialBound B).trans l
+  have B' : IsLarge R' := (ValInvImpTheory.factorialBound B).trans l
   have z0 : T.ι (m.z (a.I 0)) ≠ 0 := valueNeZero_443 (mulNeZeroIffMapMulNe h).1
   have r := algebraMapAlgebraicNumbersGt s.1
   have minpolyIdentity : T.matrixInProof_16 m.e (m.optionEquivLeftEqZero c) := mvPolynomialIdentity_25 c ▸ matrixMvPolynomial_26 m (isHomogeneous_monomial _ (m.hDegreeEqE.2 c k))

@@ -9,7 +9,7 @@ theorem InlHomIsUnitIffIsUnitFstTheory.degreeOfEqMinpoly {N n : ℕ} {K : Type} 
   rw [show map (RingHom.id K) = RingHom.id (AddSubmonoidSubmoduleCarrier N K) from RingHom.ext map_id, Ideal.map_id] at m
   obtain rfl : P = I := (Ideal.ext m).trans s
   exact ⟨p, fun l u => X_ne_zero l (z _ u (isHomogeneous_X K l))⟩
-theorem heightTransfer_3 : BGtProperSummandNaturalData → HeightTransferImpl := by
+theorem heightTransfer_3 : BGtProperSummandNaturalData → SmoothAfterIntegralChange := by
   intro o N n K _ _ O π I _ _ smImpl st _ hInrIdentity_4 g singleMembership k _ φ x x0 hx
   choose e f hf h using singleMembership.2
   obtain ⟨γ, hγ⟩ : ∃ γ : Matrix (Fin N) (Fin N) O, γ.map O.subtype = g.val := ⟨fun i j => ⟨_, singleMembership.1 i j⟩, rfl⟩

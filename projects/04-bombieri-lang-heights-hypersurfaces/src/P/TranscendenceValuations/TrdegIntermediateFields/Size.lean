@@ -5,7 +5,7 @@ noncomputable section
 namespace UniformPoints.AdjoinXAddOneMulTheory.C
 open IntermediateField UniformBounds Set Filter Finset
 
-theorem coneImpl {k K σ : Type} [Field k] [Field K] [Algebra k K] {z : σ → K} (fg : IntermediateFieldCharZeroCondition k K) (tb : IsTranscendenceBasis k z) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) :
+theorem isTranscendenceBasis_ratFunc {k K σ : Type} [Field k] [Field K] [Algebra k K] {z : σ → K} (fg : IntermediateFieldCharZeroCondition k K) (tb : IsTranscendenceBasis k z) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) :
     IntermediateFieldCharZeroCondition k (RatFunc K) ∧ IsTranscendenceBasis k (Option.elim · RatFunc.X (algebraMap K (RatFunc K) ∘ z)) ∧ NumberFieldHeightOneSpectrum k (RatFunc K) := by
   refine ⟨fg.trans (fg_def.2 ⟨_, finite_singleton _, RatFunc.adjoin_X⟩), ?_, fun a h => ?_⟩
   · have x : IsTranscendenceBasis K fun _ : Unit => (RatFunc.X : RatFunc K) := (algebraicIndependent_unique_type_iff.2 RatFunc.transcendental_X).isTranscendenceBasis_iff_isAlgebraic.2
@@ -29,7 +29,7 @@ theorem size (n : ℕ) : (n + 1).factorial * ((n + 1) * 2 ^ (2 * (n + 1 + 2) ^ 2
     _ ≤ _ := by
       simp only [← pow_mul, ← pow_add]
       exact Nat.pow_le_pow_right two_pos (by nlinarith [Nat.zero_le (n ^ 3), Nat.zero_le (n ^ 2)])
-theorem countImpl {n l J : ℕ} {β r : ℕ → ℕ} (hValuePos_27 : ∀ d, 0 < β d) (J0Impl : 0 < J) (lo : ∀ i > 0, l * (i * J) ^ (n + 1) ≤ (n + 1).factorial * r i)
+theorem le_two_pow_mul_prod_of_growth {n l J : ℕ} {β r : ℕ → ℕ} (hValuePos_27 : ∀ d, 0 < β d) (J0Impl : 0 < J) (lo : ∀ i > 0, l * (i * J) ^ (n + 1) ≤ (n + 1).factorial * r i)
     (up : ∃ᶠ i : ℕ in atTop, (r i : ℝ) ≤ ∏ d ∈ range (n + 1), ((n + 1 : ℕ) * 2 ^ (2 * (n + 1 + 2) ^ 2) * i / ((4 * (32 * (n + 3) ^ 3 * β d) * J : ℕ) : ℝ)⁻¹ + 1)) :
     l ≤ 2 ^ (4 * (n + 3) ^ 3) * ∏ d ∈ range (n + 1), β d := by
   obtain ⟨i, h, i0⟩ := (up.and_eventually (eventually_gt_atTop 0)).exists

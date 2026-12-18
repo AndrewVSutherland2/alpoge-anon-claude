@@ -25,7 +25,7 @@ theorem singleEqAdd_9 (a : Fin n →₀ ℕ) (i : Fin n) : cardEqAlgebraMap (a +
     · simp [h]
   simp only [cardEqAlgebraMap, this, Finset.prod_mul_distrib, Finset.prod_ite_eq, Finset.mem_univ, if_true]
 
-theorem arithmeticActionImpl {S : Type} [AddCommGroup S] [Module ℂ S] (φ : addSubmonoidInProof n →ₐ[ℂ] Module.End ℂ S) (T : addSubmonoidInProof n →ₗ[ℂ] S) (h : ∀ i p, φ (X i) (T p) = T (pderiv i p)) (g : addSubmonoidInProof n) :
+theorem exists_apply_eq_contraction {S : Type} [AddCommGroup S] [Module ℂ S] (φ : addSubmonoidInProof n →ₐ[ℂ] Module.End ℂ S) (T : addSubmonoidInProof n →ₗ[ℂ] S) (h : ∀ i p, φ (X i) (T p) = T (pderiv i p)) (g : addSubmonoidInProof n) :
     ∀ (p : addSubmonoidInProof n) (l : addSubmonoidInProof n →ₗ[ℂ] ℂ), (∀ a, cardEqAlgebraMap a * p.coeff a = l (monomial a 1)) → ∃ p' : addSubmonoidInProof n, (∀ a, cardEqAlgebraMap a * p'.coeff a = l (g * monomial a 1)) ∧ φ g (T p) = T p' := by
   induction g using MvPolynomial.induction_on with
   | C c =>
@@ -84,7 +84,7 @@ theorem endInrMap : ModelCondition → CommuteMvPolynomialCondition → AddSubmo
     exact ⟨(f ξ)⁻¹ • f, inv_mul_cancel₀ f1, fun i j => mul_eq_zero_of_right _ (pairIdentity (Submodule.subset_span ⟨(j, i), rfl⟩))⟩
   obtain ⟨p, hp⟩ := ex d l
   refine ⟨T p, fun i => ⟨h2 i p, ?_⟩, ?_⟩
-  · obtain ⟨q, q1Impl, q2Impl⟩ := arithmeticActionImpl φ T h1 (pderiv i F) p (l ∘ₗ homogeneousComponent d) hp
+  · obtain ⟨q, q1Impl, q2Impl⟩ := exists_apply_eq_contraction φ T h1 (pderiv i F) p (l ∘ₗ homogeneousComponent d) hp
     rw [q2Impl, show q = 0 from MvPolynomial.ext _ _ fun a => (mul_eq_zero.1 ((q1Impl a).trans ?_)).resolve_left (valueNeZero_542 a), map_zero]
     rw [LinearMap.comp_apply]
     by_cases z : a = 0
@@ -97,7 +97,7 @@ theorem endInrMap : ModelCondition → CommuteMvPolynomialCondition → AddSubmo
     rw [monomial_single_add, pow_one, ← mul_assoc, mul_comm _ (X j), top g]
     split_ifs
     exacts [analyticAtInProof i j, map_zero l]
-  · obtain ⟨q, q1Impl, q2Impl⟩ := arithmeticActionImpl φ T h1 ξ p (l ∘ₗ homogeneousComponent d) hp
+  · obtain ⟨q, q1Impl, q2Impl⟩ := exists_apply_eq_contraction φ T h1 ξ p (l ∘ₗ homogeneousComponent d) hp
     rw [q2Impl, show q = 1 from MvPolynomial.ext _ _ fun a => mul_left_cancel₀ (valueNeZero_542 a) ((q1Impl a).trans ?_), hT, map_one, Module.End.one_apply]
     rw [LinearMap.comp_apply, top hξ, coeff_one]
     split_ifs with z

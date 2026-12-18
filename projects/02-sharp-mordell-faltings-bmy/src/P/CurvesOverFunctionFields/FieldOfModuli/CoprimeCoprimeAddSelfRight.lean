@@ -45,10 +45,10 @@ theorem coprimeCoprimeAddSelfRight : ArithmeticSubringConditionCondition_13 := b
     hgeqImpl, htrImpl, ?_⟩
   intro q hq mulIdentity_8
   by_contra hq0Impl
-  have hConstantCoeffEqZero_2 : (⟨q, hq⟩ : X.R 2 0) ≠ 0 := fun h => hq0Impl (congrArg Subtype.val h)
+  have argumentInProof_408 : (⟨q, hq⟩ : X.R 2 0) ≠ 0 := fun h => hq0Impl (congrArg Subtype.val h)
   obtain ⟨φ, hφ⟩ : ∃ φ : Module.Dual Ω (X.R 2 0), φ ⟨q, hq⟩ ≠ 0 := by
     by_contra h
-    exact hConstantCoeffEqZero_2 ((Module.forall_dual_apply_eq_zero_iff Ω _).mp fun φ => by_contra fun h' => h ⟨φ, h'⟩)
+    exact argumentInProof_408 ((Module.forall_dual_apply_eq_zero_iff Ω _).mp fun φ => by_contra fun h' => h ⟨φ, h'⟩)
   obtain ⟨d, hd⟩ : φ ∈ LinearMap.range (θ.domRestrict (submoduleDerivation_2 Ω)) := htop ▸ Submodule.mem_top
   obtain ⟨hlift, -⟩ := liftIdentity_16 hP X ((d : Derivation ℤ Ω Ω), 0)
   have h1 := mulIdentity_8 d _ d.2 hlift

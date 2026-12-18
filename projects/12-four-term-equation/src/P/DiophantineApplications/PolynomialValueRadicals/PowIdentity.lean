@@ -1,6 +1,6 @@
 import P.DiophantineApplications.PolynomialValueRadicals.HeightOneSpectrumSupport
 
-namespace Arithmetic.SubIffFamCondition
+namespace Arithmetic.FourTermHeightBounds
 open Classical Arithmetic.LevelSeven Arithmetic.LevelSeven.Field Arithmetic.LevelSeven.Field.heightOneSpectrumSupport_2 NumberField IsDedekindDomain Height
 
 variable {F : Type} [Field F] [NumberField F] {c : Fin 4 → F} {N : ℕ}
@@ -29,7 +29,7 @@ theorem countNeOne (hN : 7 ≤ N) {x : Fin 4 → F} {t : F} (h : ∀ i, c i * x 
     (matrixIdentity_3 hN h z rfl h2.le).1.elim h2.ne h3.not_ge).trans_eq (finsum_mem_eq_finite_toFinset_sum _ f).symm
 
 theorem powIdentity_291 {A B : ℝ} (hA : 0 ≤ A) (hO : NumberFieldHeightOneSpectrum_43) (hN : 7 ≤ N) (h8Impl : N ≠ 8) (h : ∀ s : Fin 4 → F, IsNondegenerateZeroSum s →
-      (TwoAdicEighthPowers.BoxCondition_2 fun i => algebraMap F (AlgebraicClosure F) (s i)) ∨ logHeight s ≤ A * countHeightOneSpectrum s + B) :
+      (TwoAdicEighthPowers.IsExceptionalEighthPowers fun i => algebraMap F (AlgebraicClosure F) (s i)) ∨ logHeight s ≤ A * countHeightOneSpectrum s + B) :
     {x : Fin 4 → F | x 0 = 1 ∧ IsNondegenerateZeroSum fun i => c i * x i ^ N}.Finite := by
   by_cases hc : ∀ i, c i ≠ 0
   swap
@@ -57,4 +57,4 @@ theorem powIdentity_291 {A B : ℝ} (hA : 0 ≤ A) (hO : NumberFieldHeightOneSpe
     rw [Set.mem_setOf_eq, Polynomial.mem_nthRoots (by omega), ← Set.mem_singleton_iff.1 hx.2]
     field_simp
 
-end Arithmetic.SubIffFamCondition
+end Arithmetic.FourTermHeightBounds

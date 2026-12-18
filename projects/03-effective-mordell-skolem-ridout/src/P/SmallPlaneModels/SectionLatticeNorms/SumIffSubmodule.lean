@@ -11,7 +11,7 @@ open Arithmetic.V.EffectiveForm NumberField Polynomial
 open scoped Polynomial.Bivariate
 
 variable {F : Type} [Field F] [NumberField F] {K : Type} [Field K] [Algebra F K] {J : ℝ} {x y : K}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {E : F[X][Y]}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {E : F[X][Y]}
   (hE : TranscendentalTranscendentalMonic x y E) (submoduleSpanInProof_53 : (sizeMax F J).finsuppEqAdd.size E ≤ G^[i] b)
 include hG hE submoduleSpanInProof_53
 

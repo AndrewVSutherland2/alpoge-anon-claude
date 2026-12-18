@@ -245,13 +245,13 @@ private lemma iccEqOne_4 {Ω : Set (Space n)} (mvPowerSeriesPderiv : IsOpen Ω) 
   have hU : IsOpen U := continuousInProof_99.isOpen_inter_preimage mvPowerSeriesPderiv isOpen_Iio
   have hpos : ∀ y ∈ U, 0 < a + 2 - ρ y := fun y hy => by linarith [hy.2]
   have hContDiffAtIdentity_19 : ∀ y ∈ U, ContDiffAt ℝ ∞ ρ y := fun y hy => (hρ y hy.1).contDiffAt (mvPowerSeriesPderiv.mem_nhds hy.1)
-  have differentiableOnEqExp : ∀ y ∈ U, ContDiffAt ℝ ∞ (fun z => -Real.log (a + 2 - ρ z)) y := fun y hy =>
+  have argumentInProof_397 : ∀ y ∈ U, ContDiffAt ℝ ∞ (fun z => -Real.log (a + 2 - ρ z)) y := fun y hy =>
     ((contDiffAt_const.sub (hContDiffAtIdentity_19 y hy)).log (hpos y hy).ne').neg
   obtain ⟨f, hfeq⟩ : ∃ f : ℕ → Space n → ℝ,
       ∀ k, f k = fun z => 1 - Real.smoothTransition (-Real.log (a + 2 - ρ z) - k) := ⟨_, fun _ => rfl⟩
   have hf : ∀ k, ∀ y ∈ U, ContDiffAt ℝ ∞ (f k) y := fun k y hy => by
     rw [hfeq]
-    exact contDiffAt_const.sub (Real.smoothTransition.contDiffAt.comp y ((differentiableOnEqExp y hy).sub contDiffAt_const))
+    exact contDiffAt_const.sub (Real.smoothTransition.contDiffAt.comp y ((argumentInProof_397 y hy).sub contDiffAt_const))
   obtain ⟨CutOutInWeightContainsSpecial, hKc⟩ : ∃ CutOutInWeightContainsSpecial : ℕ → Set (Space n),
       ∀ k, CutOutInWeightContainsSpecial k = {y ∈ Ω | ρ y ≤ a + 2} ∩ ρ ⁻¹' Iic (a + 2 - Real.exp (-((k : ℝ) + 1))) := ⟨_, fun _ => rfl⟩
   have hIsClosedIdentity_4 : ∀ k, IsClosed (CutOutInWeightContainsSpecial k) := fun k => by
@@ -334,7 +334,7 @@ private lemma iccEqOne_4 {Ω : Set (Space n)} (mvPowerSeriesPderiv : IsOpen Ω) 
       _ = B ^ 2 * B₁ ^ 2 * Real.exp 2 * Real.exp (smoothTransitionLog a (ρ y)) := by ring
   · obtain ⟨k₀, hk₀⟩ := exists_nat_gt (-Real.log (a + 2 - ρ y))
     refine ⟨k₀, ?_⟩
-    filter_upwards [hU.mem_nhds hy, (differentiableOnEqExp y hy).continuousAt.eventually_lt continuousAt_const hk₀]
+    filter_upwards [hU.mem_nhds hy, (argumentInProof_397 y hy).continuousAt.eventually_lt continuousAt_const hk₀]
       with z hz hzkImpl k hk
     have hzk' : -Real.log (a + 2 - ρ z) < k₀ := hzkImpl
     have hkkImpl : (k₀ : ℝ) ≤ k := by exact_mod_cast hk

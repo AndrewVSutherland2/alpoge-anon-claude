@@ -30,22 +30,22 @@ theorem houseMove : CardConditionCondition_15 := by
   have sqrtInProof : ∑ β, o β ≤ L.U := le_of_add_le_left logBound.sum
   have hSumEqCastLe : ((∑ β, o β : ℕ) : ℝ) ≤ L.U := Nat.cast_le.2 sqrtInProof
   have card : Fintype.card 𝒜 ≤ L.N := le_of_add_le_left logBound.card
-  have hAlgebraMapNeZero_2 := hN.arithmeticOrder.1
+  have argumentInProof_406 := hN.arithmeticOrder.1
   have hMulLeftCancelIdentity := un.placeForm.1
-  have valueNeZero_2 : 0 ≤ L.μ₁ := by linarith
+  have argumentInProof_443 : 0 ≤ L.μ₁ := by linarith
   have mvPolynomialInProof := L.S.hValueNonneg_3
   have hAddEqAddMul : c * L.ε + 5 * L.ε ≤ L.U * L.ε := (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl (by linarith))
-  have twoInProof : c * L.μ₁ + 5 * L.μ₁ ≤ L.U * L.μ₁ := (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl valueNeZero_2)
+  have twoInProof : c * L.μ₁ + 5 * L.μ₁ ≤ L.U * L.μ₁ := (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl argumentInProof_443)
   have e0 : 0 ≤ c * L.ε := mul_nonneg (Nat.cast_nonneg _) (by linarith)
   have evalEqZero_3 : ∀ p, L.π ≤ p → L.S.FamImpl Z p := fun p hp P hP => ((boxFrame Z _ L.x hElimGt).1 L.S logBound.factorialBound P hP).imp fun E h =>
     ⟨h.1, h.2.trans (((mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (Nat.cast_le.2 card) zero_le_two)
       (Real.exp_pos _).le).trans un.arithmeticOrder).trans hp)⟩
-  have relativeInequalityAt_6 : ∑ β, min (o β) ((o ∘ Equiv.swap α γ) β) < ∑ β, o β :=
+  have argumentInProof_183 : ∑ β, min (o β) ((o ∘ Equiv.swap α γ) β) < ∑ β, o β :=
     Finset.sum_lt_sum (fun β _ => min_le_left _ _) ⟨α, Finset.mem_univ α, by simp only [Function.comp, Equiv.swap_apply_left]; omega⟩
   have hScIdentity_2 : valuationLtOne L.S (cardIffValuationIdentity (o ∘ Equiv.swap α γ)) 0 = valuationLtOne L.S (cardIffValuationIdentity o) 0 :=
     (pow_left_inj₀ (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) two_ne_zero).1 (sq'.trans (sum' ▸ sq.symm))
   obtain ⟨small, hSmallNorm, -⟩ := un.norm (valuationLtOne L.S (cardIffValuationIdentity o) 0) (Real.sqrt_nonneg _)
-    (sq ▸ le_mul_of_one_le_left mvPolynomialInProof (by exact_mod_cast Nat.one_le_of_lt relativeInequalityAt_6)) (sq ▸ mul_le_mul_of_nonneg_right hSumEqCastLe mvPolynomialInProof)
+    (sq ▸ le_mul_of_one_le_left mvPolynomialInProof (by exact_mod_cast Nat.one_le_of_lt argumentInProof_183)) (sq ▸ mul_le_mul_of_nonneg_right hSumEqCastLe mvPolynomialInProof)
   have obj : A.FamIsClosedIInterData L.ρ L.top y := ⟨fin, lab, hD.trans (below D c logBound.ht (by linarith))⟩
   have powerSeries := h0.trans hT
   have K0 : 0 < L.U ^ 13 := pow_pos (by omega) 13
@@ -55,8 +55,8 @@ theorem houseMove : CardConditionCondition_15 := by
   have low : ∀ {x : A.M.F}, A.FamIsClosedIInterData L.ρ ((L.U : ℝ) ^ 32 * L.top) x → L.S.SubmoduleCondition x := fun h =>
     ⟨h.1, h.2.1.mono ((Nat.le_mul_of_pos_left _ K0).trans coeffIffRange),
       h.2.2.trans (((le_mul_of_one_le_left (by linarith) K1).trans_eq split.symm).trans TrdegOverCondition)⟩
-  have statement_eq_proof_type : subalgebraMvPolynomial (submoduleInProof_21 1 (eNNRealIdentity id Z)) Z L.π :=
-    le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) hAlgebraMapNeZero_2.le
+  have argumentInProof_159 : subalgebraMvPolynomial (submoduleInProof_21 1 (eNNRealIdentity id Z)) Z L.π :=
+    le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) argumentInProof_406.le
   have shiftGt_2 : TopBotCondition id w w := ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩
   obtain ⟨g, nullCondition⟩ := atTopAlgebraMap Z hElimGt
   have quot : ∀ v : Fin (L.U ^ 13), ∃ t : ℤ, ((L.U ^ 13).factorial : ℤ) = -(((v : ℕ) : ℤ) + 1) * t := fun v =>
@@ -107,7 +107,7 @@ theorem houseMove : CardConditionCondition_15 := by
     (mul_le_mul fact hb b0Impl (Real.exp_pos _).le).trans (by rw [← Real.exp_add, Real.exp_le_exp]; linarith)
   obtain ⟨C₀, hInlDepOff, inlDep⟩ := aevalEqAlgebraMap 1 one_pos (scInProof_2 (Nat.cast_nonneg _) (by simpa using zero_le_one.trans x1))
   obtain ⟨y', obj', coeffEqAeval⟩ := finish L hN Z Z id _ _ _ _ 1 _ ((L.U : ℝ) ^ 32 * L.top) _ _ (pos_iff_ne_zero.2 Kne) hInlDepOff.1
-    (hInlDepOff.2.2.trans_eq (by rw [split, NNReal.coe_natCast])) inlDep (evalEqZero_3 _ le_rfl) hElimGt.1 statement_eq_proof_type shiftGt_2 card
+    (hInlDepOff.2.2.trans_eq (by rw [split, NNReal.coe_natCast])) inlDep (evalEqZero_3 _ le_rfl) hElimGt.1 argumentInProof_159 shiftGt_2 card
     (weights.trans (sum' ▸ hSumEqCastLe))
   have hLowIdentity_4 : L.S.SubmoduleCondition y := low ⟨fin, lab, obj.2.2.trans (by linarith)⟩
   obtain ⟨-, prod, ny, -⟩ := metric L.S Z _ _ _ y y' _ _ _ _ _ (evalEqZero_3 _ (by linarith)) hLowIdentity_4 (low obj') rep coeffEqAeval (by linarith)
@@ -159,7 +159,7 @@ theorem houseMove : CardConditionCondition_15 := by
   have ones : ∑ _v : Fin (L.U ^ 13), (1 : ℝ≥0) = (L.U ^ 13 : ℕ) := by
     rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
   have tr := hN.low.2.2.1
-  have existsMatrixFull : ∀ a : subgroupEquiv, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a fin
+  have existsMatrixFull : ∀ a : mixedRenamingGroup, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a fin
   have total := liouvilleInProof_31 q y y' _ _ (fun v => g (t v * ((q : ℕ) ^ m : ℕ))) (fun _ => 1) m _ _ (5 * (L.U * L.ε)) 0 _
     (law.trans (add_le_add le_rfl errs)) rfl (fun v => by rw [one_smul, dist_self])
     (fun v => by rw [Nat.cast_pow]; exact isOpenMemTarget v ((mul_le_mul_of_nonneg_right (trdegBound_6 v) (by positivity)).trans lo)) (by
@@ -171,7 +171,7 @@ theorem houseMove : CardConditionCondition_15 := by
   have bracket : conePairing y.shiftByNegFirstMoment y'.shiftByNegFirstMoment + (L.S.lam : ℝ) ^ 2 / (L.U : ℝ) ^ 3 - radius y.shiftByNegFirstMoment ^ 2 + 2 * (5 * (L.U * L.ε)) * radius y.shiftByNegFirstMoment ≤
       -L.S.κ + (L.S.lam : ℝ) ^ 2 / L.U / 10 := by
     have drop := mul_le_mul_of_nonneg_right (show ((∑ β, min (o β) ((o ∘ Equiv.swap α γ) β) : ℕ) : ℝ) + 1 ≤ (∑ β, o β : ℕ) by
-      exact_mod_cast relativeInequalityAt_6) mvPolynomialInProof
+      exact_mod_cast argumentInProof_183) mvPolynomialInProof
     rw [← sq] at drop
     generalize valuationLtOne L.S (cardIffValuationIdentity o) 0 = r at drop small hSmallNorm ny prod
     have e1 : 1 ≤ L.U * L.ε := by linarith
@@ -194,7 +194,7 @@ theorem houseMove : CardConditionCondition_15 := by
     rw [NNReal.coe_natCast, Nat.cast_succ]
     exact total.trans (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _))
   obtain ⟨x, hFinishOnePos, hFinishOnePos_2⟩ := finish L hN Z Z id _ _ _ _ 1 _ _ _ _ (pos_iff_ne_zero.2 Kne) hPowPosPos.1 height hTopGtPow (evalEqZero_3 _ le_rfl) hElimGt.1
-    statement_eq_proof_type shiftGt_2 card (weights.trans (sum' ▸ hSumEqCastLe))
+    argumentInProof_159 shiftGt_2 card (weights.trans (sum' ▸ hSumEqCastLe))
   refine ⟨x, hFinishOnePos, ?_⟩
   rwa [show c * L.ε + L.ε / 2 + L.ε / 2 = ((c + 1 : ℕ) : ℝ) * L.ε by push_cast; ring,
     show c * L.μ₁ + L.μ₁ = ((c + 1 : ℕ) : ℝ) * L.μ₁ by push_cast; ring] at hFinishOnePos_2

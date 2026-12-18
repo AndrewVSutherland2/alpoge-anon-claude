@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.FixedDegreeInequality.ArithmeticFixedDegreeCondition2
 import P.NumberFieldAbc.FixedDegreeInequality.WittVectorHJ
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 import P.NumberFieldAbc.FixedDegreeInequality.ElimInr3
 import P.NumberFieldAbc.FixedDegreeInequality.CastGtHsize
 import P.NumberFieldAbc.FixedDegreeInequality.WittVectorIndex2

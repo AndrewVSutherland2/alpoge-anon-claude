@@ -25,7 +25,7 @@ theorem summableInProof_8 {h : ℝ} (hh : 0 < h) {c : ℕ → ℂ}
   have hTanhEqTanhLtOne : r₀ < 1 := by linarith
   have hExpLeExpIdentity : r ≤ r₀ := by linarith
   set t : ℝ := -(h / (2 * π)) * Real.log r₀ with adicAbvAddLeMax_2
-  have differentiableOnEqExp : Real.log r₀ < 0 := Real.log_neg hr₀ hTanhEqTanhLtOne
+  have argumentInProof_397 : Real.log r₀ < 0 := Real.log_neg hr₀ hTanhEqTanhLtOne
   have ht : 0 < t := by
     have : 0 < h / (2 * π) := by positivity
     rw [adicAbvAddLeMax_2]

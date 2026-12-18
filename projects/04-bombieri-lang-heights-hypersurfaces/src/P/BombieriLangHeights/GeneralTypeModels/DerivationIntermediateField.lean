@@ -89,7 +89,7 @@ theorem regularInProof_7 (hn : 0 < X.n) {m : ℕ} (hm : 0 < m) {g : X.K} (hg : g
 theorem intermediateFieldInProof_115 (hn : 0 < X.n) (hG : SearchHeights.CharZeroIntermediateFieldCondition X.K) : AlgebraicClosureRatFuncCarrier (intermediateFieldInProof_24 X) X.K := by
   obtain ⟨m, f, hind, hf⟩ := hG X.n X.D hn
   have htrImpl := hind.transcendental ⟨0, hn⟩
-  have rEqZero : f 0 ≠ 0 := fun h0 => htrImpl (by simp [h0, isAlgebraic_zero])
+  have argumentInProof_438 : f 0 ≠ 0 := fun h0 => htrImpl (by simp [h0, isAlgebraic_zero])
   have hm : 0 < m := by
     rcases Nat.eq_zero_or_pos m with rfl | hm
     · exfalso
@@ -131,7 +131,7 @@ theorem intermediateFieldInProof_115 (hn : 0 < X.n) (hG : SearchHeights.CharZero
     rw [hu, mul_div_cancel_left₀ _ (pow_ne_zero _ hJImpl)]
   refine ⟨intermediateFieldIntermediateField_2 X, X.n, z, fun l => derivationIntermediateField_3 X (evalIdentity_3 X.D z l), m, f 0 / J.det ^ m,
     isTranscendenceBasisIntermediate_2 X hz, matrixEqOne_59 X.D hz, hm,
-    div_ne_zero rEqZero (pow_ne_zero _ hJImpl), hreg 0, fun i => ?_⟩
+    div_ne_zero argumentInProof_438 (pow_ne_zero _ hJImpl), hreg 0, fun i => ?_⟩
   have : f 0 / J.det ^ m * z i = f i.succ / J.det ^ m := by
     rw [ratFunc_83]
     field_simp

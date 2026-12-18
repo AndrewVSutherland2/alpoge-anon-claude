@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ToFunElim
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
@@ -220,7 +220,7 @@ theorem degLeRange_3 {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {r 
     rw [flatIdentity_10, hdegImpl, hcard] at hCutEqMin
     have h1 := ih a ha1Impl (G := ArithmeticGaussianGeometry.firstProjection (ArithmeticGaussianGeometry.reindexSubspace (zMod_72 a r completionEqZero).symm G))
       (ArithmeticGaussianGeometry.subInProof_16 (intMatrixCast ℚ (projLeftMatrix (Fin a) (Fin (r - a)))) hG')
-    have h2 := ih (r - a) hb1 (G := subInProof_59 a G) (ArithmeticGaussianGeometry.comapSubmoduleSub _ hG)
+    have h2 := ih (r - a) hb1 (G := subInProof_59 a G) (ArithmeticGaussianGeometry.comapSub _ hG)
     have hs1 : ∑ i ∈ Finset.range a, d.deg (subInProof_27 i (ArithmeticGaussianGeometry.firstProjection (ArithmeticGaussianGeometry.reindexSubspace (zMod_72 a r completionEqZero).symm G))) =
         ∑ i ∈ Finset.range a, d.deg (subInProof_27 i G) :=
       Finset.sum_congr rfl fun i hi => by rw [matrixIdentity_508 completionEqZero (Finset.mem_range.1 hi)]

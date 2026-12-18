@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -23,4 +23,4 @@ noncomputable def coreInProof_7 (x : ℝ) (s : ℂ) : ℂ :=
   ∫ t in (1 : ℝ)..x, ((coreInProof_35 x t : ℝ) : ℂ) * (t : ℂ) ^ (s - 1)
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

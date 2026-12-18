@@ -16,7 +16,7 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem SubalgebraGamPrimitiveElementData.subalgebraEqIic {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B}
-    {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ} (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (g : ℕ → (L ≃ₐ[ℚ] L) → ℝ) :
+    {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ} (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (g : ℕ → (L ≃ₐ[ℚ] L) → ℝ) :
     ∑ p ∈ R.logLeFinrank, subalgebraInProof.w.logCard p.1 * g (p.1.1.P : ℕ) (R.L' p).frameInProof =
       ∑ P ∈ Finset.Iic (R.q₀ ^ 2) with P.Prime ∧ K₀ < P, Real.log P * ∑ c, frobeniusWeight L c P * g P c := by
   classical

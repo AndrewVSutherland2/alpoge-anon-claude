@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.Place
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Classical Arithmetic.ChildParentTheory Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 section SectionsConesFramesSeparatesData
 variable (k K : Type) [Field k] [Field K] [Algebra k K]
@@ -52,17 +52,17 @@ def Over (P : ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [Algebra (PadicA
 def DepTauCardDepData : Prop := Over fun _ _ _ _ _ D => ∀ z c η Φ, CharZeroMvPolynomialCondition_2 z c η Φ → ∃ H : submoduleInProof_22 D z c, H.SignIdentityWittVectorCondition η
 def OverSubmoduleCondition : Prop := Over fun _ _ _ _ _ D => ∀ z c η Φ, CharZeroMvPolynomialCondition_2 z c η Φ → ∀ H : submoduleInProof_22 D z c, H.SignIdentityWittVectorCondition η → SubElimCondition z c η
 def SpaceAnalyticAtCondition : Prop := Over fun p _ F _ _ D => ∀ l z c η Φ, MaxCondition_5 p l → CharZeroMvPolynomialCondition_2 z c η Φ → ∀ H : submoduleInProof_22 D z c, H.SignIdentityWittVectorCondition η →
-  ∀ a ρ, IntegralIdentityLogCondition c a ρ → ∃ δ : F → F, IsHomogeneousSubalgebraCondition p (H.v a ρ) δ ∧ δ (z - algebraMap _ F a) = 0 ∧
+  ∀ a ρ, IntegralIdentityLogCondition c a ρ → ∃ δ : F → F, IsApproximateDerivation p (H.v a ρ) δ ∧ δ (z - algebraMap _ F a) = 0 ∧
     ∀ t, δ (algebraMap _ F t) = algebraMap _ F (t * l t)
 def MatrixLinearIndependentCondition : Prop := Over fun p _ _ _ _ D => ∀ l z c η Φ, MaxCondition_5 p l → CharZeroMvPolynomialCondition_2 z c η Φ → D z ≠ 0 →
   ∃ H : EtaleCoordinates l D z c, H.tosubmoduleInProof_22.SignIdentityWittVectorCondition η ∧ SubElimCondition z c η
 def RestrictIsOpenBaseSecData : Prop := Over fun p _ F _ _ D => ∀ l z c (H : EtaleCoordinates l D z c) (b : Bool), (b = false → c ≠ 0) →
-  ∃ w, H.Germ b w ∧ IsHomogeneousSubalgebraCondition p w (H.δ 0) ∧ (∀ g, ∃ t : PadicAlgCl p, logLeNatAbs (w g) = Real.log ‖t‖ ∧ (t = 0 ↔ g = 0)) ∧
+  ∃ w, H.Germ b w ∧ IsApproximateDerivation p w (H.δ 0) ∧ (∀ g, ∃ t : PadicAlgCl p, logSize (w g) = Real.log ‖t‖ ∧ (t = 0 ↔ g = 0)) ∧
     ∀ g, w g ≤ 1 → ∃ t : PadicAlgCl p, w (g - algebraMap _ F t) < 1
 def OverValuationCondition_4 : Prop := Over fun p _ F _ _ D => ∀ z η Φ (w : Valuation F Γ) δ δ', CharZeroMvPolynomialCondition_2 z (0 : PadicAlgCl p) η Φ →
-  SubElimCondition z (0 : PadicAlgCl p) η → D z ≠ 0 → (∀ g, primrecSucc (w g) = 0) → (∀ t : PadicAlgCl p, logLeNatAbs (w (algebraMap _ F t)) = Real.log ‖t‖) →
+  SubElimCondition z (0 : PadicAlgCl p) η → D z ≠ 0 → (∀ g, ord (w g) = 0) → (∀ t : PadicAlgCl p, logSize (w (algebraMap _ F t)) = Real.log ‖t‖) →
   (∀ P : (PadicAlgCl p)[X], w (aeval z P) = P.support.sup fun n => w (algebraMap _ F (P.coeff n))) →
-  (∀ g ∈ detLog z (0 : PadicAlgCl p) η, w g ≤ 1) → IsHomogeneousSubalgebraCondition p w δ → IsHomogeneousSubalgebraCondition p w δ' →
+  (∀ g ∈ detLog z (0 : PadicAlgCl p) η, w g ≤ 1) → IsApproximateDerivation p w δ → IsApproximateDerivation p w δ' →
   (∀ t : PadicAlgCl p, δ (algebraMap _ F t) = δ' (algebraMap _ F t)) →
   ∃ φ : F, ∀ g, w (δ' g - δ g - φ * D g) ≤ w p * w g
 def OverValuationConditionCondition : Prop := Over fun _ _ _ _ _ D => ∀ α x y, NumberFieldSmoothCurveCondition_2 D α x y → α ^ 3 ≠ 27 → PairSpaceCondition D
@@ -93,14 +93,14 @@ def CardConditionCondition_14 : Prop := MatrixLinearIndependentCondition → Res
 def RegularModelCondition : Prop := PrimePadicAlgClCondition_2 → ModelInProof
 def ModelValuationConditionCondition : Prop := PrimePadicAlgClCondition → ModelInProof → OverValuationConditionCondition → ValuationCondition → OrderOfFinInfCondition → CardCondition_21 → FilterCondition_3
 def TaylorExpansionCondition_3 : Prop := CastPosDefCondition → CharZeroTrdegCondition → BinaryPolynomialNatDegreeCondition
-def MordellCondition : Prop := ModelIntermediateFieldCondition → NumberFieldMvPolynomialCondition_9 fun _ _ _ _ _ => True
+def DiagonalPointsOnCurveOfNonDense : Prop := ModelIntermediateFieldCondition → NumberFieldMvPolynomialCondition_9 fun _ _ _ _ _ => True
 def AddSubmonoidProjectiveVarieties_5 : Prop := (NumberFieldMvPolynomialCondition_9 fun _ _ _ _ _ => True) → MordellImpl → BinaryPolynomialNatDegreeCondition → MvPolynomialPolynomialConstBallData
 
 theorem neZeroEval (h0 : PrimePadicAlgClCondition) (h1 : DepTauCardDepData) (h2 : OverSubmoduleCondition) (h3 : SpaceAnalyticAtCondition) (h4 : GermCondition) (h5 : RestrictIsOpenBaseSecData) (h6Impl : OverValuationCondition_4)
     (h7 : OverValuationConditionCondition) (h8Impl : BaseValuationConditionCondition) (h9Impl : CardConditionCondition_14) (h10Impl : CardCondition_21) (h11Impl : PrimePadicAlgClCondition_2) (h12 : RegularModelCondition) (h13 : ModelValuationConditionCondition) : FilterCondition_3 :=
   h13 h0 (h12 h11Impl) h7 (h8Impl (h4 h1 h2 h3) h5 h6Impl h7) (h9Impl (h4 h1 h2 h3) h5 h6Impl h7) h10Impl
 
-theorem mvPolynomialIff_13 (i1Impl : ModelIntermediateFieldCondition) (i2Impl : MordellImpl) (i3Impl : CastPosDefCondition) (i4Impl : CharZeroTrdegCondition) (h1 : TaylorExpansionCondition_3) (h2 : MordellCondition)
+theorem mvPolynomialIff_13 (i1Impl : ModelIntermediateFieldCondition) (i2Impl : MordellImpl) (i3Impl : CastPosDefCondition) (i4Impl : CharZeroTrdegCondition) (h1 : TaylorExpansionCondition_3) (h2 : DiagonalPointsOnCurveOfNonDense)
     (h3 : AddSubmonoidProjectiveVarieties_5) : MvPolynomialPolynomialConstBallData := h3 (h2 i1Impl) i2Impl (h1 i3Impl i4Impl)
 
 end Arithmetic.PadicValuationGraphs

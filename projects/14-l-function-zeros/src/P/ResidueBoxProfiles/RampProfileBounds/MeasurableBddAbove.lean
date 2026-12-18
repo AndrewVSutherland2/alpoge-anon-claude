@@ -10,9 +10,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.CeilNonnegToNNRealEqZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.CeilNonnegToNNRealEqZeroTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem mulIdentity_458 (n : ℕ) (c d : ℝ≥0) (a b : ℕ → ℝ → ℝ≥0) :
     rangeIoi n (c • a) (d • b) = (c : ℝ) * d * rangeIoi n a b := by
@@ -74,8 +74,8 @@ theorem distLeSqrt_5 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilt
   exact (pow_le_pow_iff_left₀ dist_nonneg (mul_nonneg (add_nonneg hc0 hd0Impl) (Real.sqrt_nonneg _))
     (by norm_num)).1 hsq
 
-theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r η k₀ i j k ≤ 1 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : RampProfiles.rampMatrix r η k₀ i j k ≤ 1 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs
   · rw [Real.toNNReal_le_one]
     have : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
@@ -85,8 +85,8 @@ theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : Ra
   · exact zero_le_one
 
 theorem valueEqZero_371 {r : ℕ} (hr : 1 ≤ r) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (hj : r ≤ j) (k : ℤ) :
-    RampProfiles.logbPrimeSmul r η k₀ i j k = 0 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    RampProfiles.rampMatrix r η k₀ i j k = 0 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   have hr' : (0 : ℝ) < r := by exact_mod_cast hr
   have hj' : (r : ℝ) ≤ j := by exact_mod_cast hj
   split_ifs with h1 h2 h3
@@ -97,9 +97,9 @@ theorem valueEqZero_371 {r : ℕ} (hr : 1 ≤ r) (η : ℝ) (k₀ : ℤ) (i j : 
   · rfl
   · rfl
 
-theorem unfoldLeTransLe_4 {r : ℕ} {η : ℝ} {k₀ : ℤ} (hη : 0 < η) (hk₀ : k₀ ≤ 0) (i j : ℕ) (k : ℤ) (h : RampProfiles.logbPrimeSmul r η k₀ i j k ≠ 0) :
+theorem unfoldLeTransLe_4 {r : ℕ} {η : ℝ} {k₀ : ℤ} (hη : 0 < η) (hk₀ : k₀ ≤ 0) (i j : ℕ) (k : ℤ) (h : RampProfiles.rampMatrix r η k₀ i j k ≠ 0) :
     k₀ ≤ k ∧ k < logInProof_13 η := by
-  unfold RampProfiles.logbPrimeSmul at h
+  unfold RampProfiles.rampMatrix at h
   unfold logInProof_13
   split_ifs at h with h1 h2
   · exact ⟨le_trans hk₀ h1.1, h1.2⟩
@@ -109,7 +109,7 @@ theorem unfoldLeTransLe_4 {r : ℕ} {η : ℝ} {k₀ : ℤ} (hη : 0 < η) (hk�
 
 theorem measurableBddAbove {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {P : MatrixInProof} {i : ℕ} (c : ℝ≥0) (hc : c ≤ 1)
     (dirInProof_10 : ∀ j k, (P j k : ℝ) ≤ r * ((P j k : ℝ) - P (j + 1) k))
-    (hle : ∀ j k, P j k ≤ RampProfiles.logbPrimeSmul r η k₀ i j k) :
+    (hle : ∀ j k, P j k ≤ RampProfiles.rampMatrix r η k₀ i j k) :
     (c • P).SubringLamCondition r k₀ (logInProof_13 η) := by
   have hr : (0 : ℝ) < r := by exact_mod_cast hN.hOneLeR
   have hanti : ∀ k, Antitone fun j => P j k := by
@@ -138,4 +138,4 @@ theorem measurableBddAbove {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBound
     refine unfoldLeTransLe_4 (r := r) hN.hValuePos_2 hN.hValueNonpos i j k fun h0 => hP ?_
     exact le_antisymm ((hle j k).trans h0.le) (by positivity)
 
-end ArtinLSeries.CutOutInWeightImpl.CeilNonnegToNNRealEqZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.CeilNonnegToNNRealEqZeroTheory

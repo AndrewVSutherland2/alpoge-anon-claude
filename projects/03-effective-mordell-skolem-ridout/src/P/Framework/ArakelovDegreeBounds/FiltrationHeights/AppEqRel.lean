@@ -15,7 +15,7 @@ theorem subLeSubLeMapSupLe {f : L → L'} (hf : Monotone f)
     (hvImpl : ∀ a b, b ≤ a → val (f a) - val (f b) ≤ val a - val b) (a b : L) : rankDistance (f a) (f b) ≤ rankDistance a b :=
   (sub_le_sub (strictMonotoneLe (hf.le_map_sup a b)) (strictMonotoneLe (hf.map_inf_le a b))).trans (hvImpl _ _ inf_le_sup)
 
-theorem leAntisymmLeOfForallPosLeAddEq {s : Set L} (dense : ∀ a, a ∈ isAlgClosedIsLocalRing s) {f g : L → L'} (hf : ∀ a b, rankDistance (f a) (f b) ≤ rankDistance a b)
+theorem leAntisymmLeOfForallPosLeAddEq {s : Set L} (dense : ∀ a, a ∈ rankClosure s) {f g : L → L'} (hf : ∀ a b, rankDistance (f a) (f b) ≤ rankDistance a b)
     (hg : ∀ a b, rankDistance (g a) (g b) ≤ rankDistance a b) (h : ∀ a ∈ s, f a = g a) (a : L) : f a = g a := by
   refine aEqB_5 (le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) (valueNonneg_8 _ _))
   obtain ⟨b, hb, hab⟩ := dense a (ε / 2) (half_pos hε)
@@ -26,7 +26,7 @@ theorem leAntisymmLeOfForallPosLeAddEq {s : Set L} (dense : ∀ a, a ∈ isAlgCl
 
 section Extend
 variable {P : L → L' → Prop} (val_eq : ∀ {a a'}, P a a' → val a' = val a)
-  (inf : ∀ {a a' b b'}, P a a' → P b b' → P (a ⊓ b) (a' ⊓ b')) (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'})
+  (inf : ∀ {a a' b b'}, P a a' → P b b' → P (a ⊓ b) (a' ⊓ b')) (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'})
 include val_eq inf
 
 theorem valEqInfEq {a b : L} {a' b' : L'} (ha : P a a') (hb : P b b') : rankDistance a' b' = rankDistance a b := by

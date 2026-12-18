@@ -74,7 +74,7 @@ theorem subringIdentity_11 (v : Val K) (d : y ≠ 0) : ∃ (s : K) (j : Fin n), 
   have p := (v.ν.pos h₀).trans_le (hj j₀ (mem_univ _))
   exact ⟨(y j)⁻¹, j, inv_mul_cancel₀ (v.ν.pos_iff.1 p), fun i => by
     rw [Pi.smul_apply, smul_eq_mul, map_mul, map_inv₀, inv_mul_le_iff₀ p, mul_one]; exact hj i (mem_univ _)⟩
-theorem detNeZero_40 (o : SubringLamCondition L v c b) : (isKillingDistinct L K).det ≠ 0 := fun e => by simpa [e, not_le.2 one_pos] using o.2
+theorem detNeZero_40 (o : SubringLamCondition L v c b) : (killingMatrix L K).det ≠ 0 := fun e => by simpa [e, not_le.2 one_pos] using o.2
 end
 theorem jIdentity {l : ℕ} [Fact l.Prime] {a u p j j' : ℕ} (h : j < l ^ (a - u)) (h' : j' < l ^ (a - u)) (pu : p ≤ u)
     (d : ‖(j : ℚ_[l]) - j'‖ * l ^ a ≤ l ^ p) : j = j' := by

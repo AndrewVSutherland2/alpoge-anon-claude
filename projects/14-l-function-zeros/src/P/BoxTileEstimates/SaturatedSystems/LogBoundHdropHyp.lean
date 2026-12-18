@@ -1,10 +1,10 @@
 module
-public import P.BoxTileEstimates.SaturatedSystems.ArtinLSeriesFullCondition
+public import P.BoxTileEstimates.SaturatedSystems.ExistsCoreApproximatingFamilies
 import P.ResidueBoxFamilies.FamilyOperations.ExistsLogExp
 import P.BoxTileEstimates.SaturatedSystems.LogBound
 import P.BoxTileEstimates.SaturatedSystems.LogFam
 import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp
-import P.BoxTileEstimates.SaturatedSystems.RationalPointFromBlocks
+import P.BoxTileEstimates.SaturatedSystems.PadicIntDistinctLeFour
 import P.BoxTileEstimates.SaturatedSystems.PowBound
 import P.BoxTileEstimates.SaturatedSystems.SysOnePoint
 import P.GaloisPrimeEstimates.ParameterInequalities.ParWidthFactorialBoundTestDataMono
@@ -15,8 +15,8 @@ import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 private theorem nLePow {Θ : ℝ} (hΘ : 2 ≤ Θ) (x : ℕ) : (x : ℝ) ≤ Θ ^ x :=
@@ -41,7 +41,7 @@ private theorem monoInProof_27 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc :
   intro X hX
   exact TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (h X hX) he fun P _ hP E hE hEX => (hP E hE hEX).trans he
 
-theorem logBoundHdropHyp (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ArtinLSeriesFullCondition := by
+theorem logBoundHdropHyp (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ExistsCoreApproximatingFamilies := by
   obtain ⟨hRpowLeRpowOfExponentLe_9, hValuationIff_3⟩ := existsLogExp_4 hTS
   obtain ⟨hLogBoundHdropHyp, hMaxEqMax'Mem⟩ := logBound_13 hdropHyp
   obtain ⟨hRpowLeRpowOfExponentLe_10, hHQQ_6⟩ := existsLogExp
@@ -188,7 +188,7 @@ theorem logBoundHdropHyp (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp
   have hMonoIdentity_66 := hHQQ_6 w sc g (ZeroFreeHalfPlane.ParWidthFactorialBoundTestData.mono (by omega) hR) (hPowEqPowLePowRight_21 hRpowLeRpowOfExponentLe_10 (hle _ (by omega))) hByIdentity (hPowEqPowLePowRight_56 hRpowLeRpowOfExponentLe_10 (hle _ (by omega))) Θ r
     m k hm1 hmkImpl hrn realInProof_61 hΘ (hpowImpl hRpowLeRpowOfExponentLe_10 (hle _ (by omega))) logInProof_151 hβ hη ϖ i₀ hLeTransIdentity_34 hϖ f hf hft R hR1 matroidInProof_2 q q' realInProof_54 hLogIdentity_3 hSubalgebraEqBy_5 J
   have toSInProof := (coeffConditionBound hByIdentity hmkT (ArtinLSeries.SomeEqIffExistsFinSuccTheory.measurableConditionRangeIndicator g f hf)
-    (ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory.oneBound_39 g f) J isMaximalInProof_12 hLogIdentity_3 hSubalgebraEqBy_5 (hPowEqPowLePowRight_56 100 (hle _ (by omega))) hLe_57 realInProof_86 hR1 matroidInProof_2).1
+    (ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory.oneBound_39 g f) J isMaximalInProof_12 hLogIdentity_3 hSubalgebraEqBy_5 (hPowEqPowLePowRight_56 100 (hle _ (by omega))) hLe_57 realInProof_86 hR1 matroidInProof_2).1
   have hLogIdentity_338 : Real.log N₁ ≤ sc.T ^ (1 / 1000 : ℝ) :=
     le_trans hGLeLamIdentity (le_trans (by linarith [Real.log_nonneg hPosOfNeZeroIdentity_2]) hLogIdentity_3)
   have hLogFamIdentity := logFam hByIdentity g (by omega : m ≤ sc.n) hMulEqBy_83 i₀ ⌈C * Real.log Θ / g.η⌉₊ ⌈Real.log 2 / g.η⌉₊ IsWeightedHomogeneousSingleCondition_2 hTraceIdentity
@@ -278,7 +278,7 @@ theorem logBoundHdropHyp (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp
     push_cast
     have hPowEqPowLePowRight_79 : Θ ^ 2 ≤ Θ ^ 3 := pow_le_pow_right₀ hOneStrictBound_2 (by norm_num)
     linarith
-  refine ⟨q', N₁, hRpowLeRpowOfExponentLe_8, iN, famZMod_6 m k J q' ϖ R, FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl),
+  refine ⟨q', N₁, hRpowLeRpowOfExponentLe_8, iN, famZMod_6 m k J q' ϖ R, FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl),
     sc.τ / sc.T, Θ ^ (-((A + 1 : ℕ) : ℝ)), 20 * ResidueFamilyEstimates.oneInProof sc 6, 10 * ResidueFamilyEstimates.oneInProof sc 5, Z, ?_⟩
   have hPowEqAdd_5 : sc.G ^ (10000 + 20 * ce) ≤ sc.ω.Λ := hPowEqPowLePowRight_56 (10000 + 20 * ce) (hle _ hAddIdentity_453)
   refine ⟨hZBound_4, hZT, logInProof_151.trans (hPowEqLeTrans.trans hPowEqLeTrans_7), hPowEqAdd_5, div_pos sc.valuePos_2 hT0Impl, div_le_self sc.valuePos_2.le coefficientNormInProof,
@@ -290,4 +290,4 @@ theorem logBoundHdropHyp (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp
   · linarith
   · linarith
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

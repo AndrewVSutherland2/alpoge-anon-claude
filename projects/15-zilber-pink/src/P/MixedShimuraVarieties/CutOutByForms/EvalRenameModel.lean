@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.ToFiniteDimensionalCoeffRenameNeTheory
 open MixedShimura MvPolynomial
-open PureShimuraBounds (ContainsSpecialLinearImpl A IsAlgebraicSubringCondition matrixInProof_9 ElimCardValuationSubringCondition LstSubgroupCondition)
+open PureShimuraBounds (IsLarge A IsAlgebraicSubringCondition matrixInProof_9 ElimCardValuationSubringCondition LstSubgroupCondition)
 open PureShimuraBounds.AckLeAckLtAckRightTheory (subringMono subringCard cardBound_8)
 open SiegelModularVarieties (IdealIndRenameBindData)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
@@ -75,14 +75,14 @@ theorem evalDistinct (S : FinModelModelPData) {p : S.A} (m : p ∈ S.X) {u x : S
   rintro q v _ ⟨t, -, rfl⟩
   rw [OptimalSubvarieties.mvPolynomialIdentity_2 b, c q v, mul_zero]
 theorem addIdentity_4 (m n R : ℕ) : A m (A n R) = A (m + n) R := (Function.iterate_add_apply _ _ _ _).symm
-theorem rBound_3 {a : ℕ} (b : ContainsSpecialLinearImpl R) (h : Le 99 R a) : a ≤ A 1 R :=
+theorem rBound_3 {a : ℕ} (b : IsLarge R) (h : Le 99 R a) : a ≤ A 1 R :=
   have : 65536 ≤ R := b
   (integralBoundEqMin b h).trans (ackBound_13 (by omega) (by omega))
 theorem rBound_37 (k R : ℕ) : R ≤ A k R := monotoneIterateOfIdLeLtAckRightLe_2 (Nat.zero_le k) R
 attribute [local irreducible] PureShimuraBounds.A
 
 theorem detIdentityContainsSpecialLinear (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) : ExplicitInequalitiesRedCondition := fun colLeSpan detIdentity_2 b B => by
-  have B1Impl : ∀ k, ContainsSpecialLinearImpl (A k b) := fun k => le_trans B (rBound_37 k b)
+  have B1Impl : ∀ k, IsLarge (A k b) := fun k => le_trans B (rBound_37 k b)
   obtain ⟨-, -, ζ, z1Impl, z2Impl, powMemAddSubmonoid, finCasesExacts, connInProof⟩ := detIdentity_2 (A 10 b) {z | IsAlgebraicSubringCondition (A 10 b) z} (B1Impl 10) fun _ h => h
   rw [addIdentity_4] at z1Impl finCasesExacts connInProof
   have l1 : A (1 + 10) b ≤ A 20 b := monotoneIterateOfIdLeLtAckRightLe_2 (by norm_num) b
@@ -126,7 +126,7 @@ theorem detIdentityContainsSpecialLinear (denIsIntegral : PureShimuraBounds.K.Is
     have D : ∀ {j}, Le j d d := Le.subInProof_2 le_rfl
     have := hf F (fun t ρ r1 r2 => (f1 t ρ r1 r2).trans (mul_le_mul (by
       exact_mod_cast ((rBound_3 Bd (Le.mul (Le.lamInProof_2 (cardBound_8 (c2.trans ((monotoneIterateOfIdLeLtAckRightLe_2 (by norm_num) b).trans l2Impl)) (g2.trans l2Impl))
-        (Le.pow (Le.add D Le.ackBound) (Le.add D Le.ackBound))) (Le.mul (Le.add D Le.ackBound) (Le.mul (Le.primrecGtFactorial D) D)))).trans expLeNorm).trans
+        (Le.pow (Le.add D Le.of_le_65536) (Le.add D Le.of_le_65536))) (Le.mul (Le.add D Le.of_le_65536) (Le.mul (Le.factorial D) D)))).trans expLeNorm).trans
         Nat.lt_two_pow_self.le) (pow_le_pow_right₀ r1 ((rBound_3 Bd (Le.add D D)).trans expLeNorm)) (by positivity) (by positivity)))
       (by rw [f2, g0Impl, mul_zero])
     rw [f2] at this

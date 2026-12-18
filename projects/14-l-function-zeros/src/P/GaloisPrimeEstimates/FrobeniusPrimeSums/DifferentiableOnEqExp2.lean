@@ -81,15 +81,15 @@ theorem differentiableOnEqExp_3 {N : ℕ} [NeZero N] (χ : DirichletCharacter �
       χ.LFunction w = exp ((∑' p : Nat.Primes, χ (p : ℕ) * (p : ℂ) ^ (-w)) + h w) := by
   refine ⟨fun w ↦ ∑' p : Nat.Primes,
     (-log (1 - χ (p : ℕ) * (p : ℂ) ^ (-w)) - χ (p : ℕ) * (p : ℂ) ^ (-w)), ?_, ?_⟩
-  · intro finsuppStrictBound hw0
+  · intro argumentInProof_399 hw0
     simp only [Set.mem_ofPred_eq] at hw0
-    have hσ : 1 / 2 < (1 / 2 + finsuppStrictBound.re) / 2 := by linarith
-    have algebraMapInProof_169 : (1 / 2 + finsuppStrictBound.re) / 2 < finsuppStrictBound.re := by linarith
-    have hU : IsOpen {w : ℂ | (1 / 2 + finsuppStrictBound.re) / 2 < w.re} :=
+    have hσ : 1 / 2 < (1 / 2 + argumentInProof_399.re) / 2 := by linarith
+    have algebraMapInProof_169 : (1 / 2 + argumentInProof_399.re) / 2 < argumentInProof_399.re := by linarith
+    have hU : IsOpen {w : ℂ | (1 / 2 + argumentInProof_399.re) / 2 < w.re} :=
       isOpen_lt continuous_const continuous_re
     have hsum : Summable (fun p : Nat.Primes ↦
-        (p : ℝ) ^ (-2 * ((1 / 2 + finsuppStrictBound.re) / 2)) *
-          ((1 - (2 : ℝ) ^ (-((1 / 2 + finsuppStrictBound.re) / 2)))⁻¹ / 2)) :=
+        (p : ℝ) ^ (-2 * ((1 / 2 + argumentInProof_399.re) / 2)) *
+          ((1 - (2 : ℝ) ^ (-((1 / 2 + argumentInProof_399.re) / 2)))⁻¹ / 2)) :=
       (Nat.Primes.summable_rpow.mpr (by linarith)).mul_right _
     have hd := differentiableOn_tsum_of_summable_norm hsum
       (fun p w hw ↦ (differentiableAtLog χ p (by

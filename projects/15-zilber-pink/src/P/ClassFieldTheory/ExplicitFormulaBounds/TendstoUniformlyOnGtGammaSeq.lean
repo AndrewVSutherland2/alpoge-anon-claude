@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace DigammaEulerMascheroniConstantTheory
 
@@ -167,4 +167,4 @@ theorem tendstoUniformlyOnGtGammaSeq (a b : ℝ) (ha : 0 < a) :
 
 end DigammaEulerMascheroniConstantTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

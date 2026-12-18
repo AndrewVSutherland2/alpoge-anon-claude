@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 theorem powBoundInProof_496 {realInProof β IntermediateFieldFiniteDimensional_2 nN instIsUltrametricDistMatrix : ℝ} (hT : 100 ≤ realInProof) (hβ : 1 ≤ β) (coeEvalRingHom : β ≤ IntermediateFieldFiniteDimensional_2) (inlInr : 0 ≤ nN)
     (hN : nN ≤ realInProof ^ 6) (hU0Impl : 0 ≤ instIsUltrametricDistMatrix) (hU : instIsUltrametricDistMatrix ≤ realInProof ^ 6) :
@@ -64,4 +64,4 @@ theorem powBoundInProof_467 {realInProof : ℝ} (hT : 2 ≤ realInProof) : 2 * r
   have hp := zpow_pos hT0Impl (-31 : ℤ)
   rw [h]; nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

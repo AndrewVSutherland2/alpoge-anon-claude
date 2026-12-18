@@ -109,7 +109,7 @@ end ContainsSpecialLinearCardCondition_7
 open ContainsSpecialLinearCardCondition_7
 
 theorem isCompactUnivEventuallyForallOfMap : MvPolynomialEvalCondition_2 → EtaleCoordinatesSourceCondition_3 → HomeomorphReflCondition := by
-  intro K finsuppStrictBound n a B _ _ _ O Z s Φ Γ hs hp H
+  intro K argumentInProof_399 n a B _ _ _ O Z s Φ Γ hs hp H
   have psImpl := hp s s.2
   refine (isCompact_univ.eventually_forall_of_forall_eventually
     (P := fun t x => ∀ ht : t ∈ O, ValuationCondition a (Γ s) (Γ t) (Φ ⟨t, ht⟩) x) fun x _ => ?_).mono
@@ -120,7 +120,7 @@ theorem isCompactUnivEventuallyForallOfMap : MvPolynomialEvalCondition_2 → Eta
   have hContinuousAtEqCompContinuousOn : ∀ q ∈ D, ContinuousAt Λ q := fun q h => hΛ ▸ (mvPolynomialEqSubtype.comp_continuousOn
     ((subalgebraInProof_272.continuousOn_fderiv_of_isOpen isOpenInProof_36 (by simp)).clm_comp continuousOn_const)).continuousAt (isOpenInProof_36.mem_nhds h)
   have matrixInProof_11 : ∀ x' ∈ c₀.source, ∀ t, (c₀ x', t) ∈ D → ContinuousAt R (c₀ x', t) := fun x' m t h => by
-    obtain ⟨u, v, -⟩ := (finsuppStrictBound n a _ _ psImpl).1 c₀ x' h₀ m
+    obtain ⟨u, v, -⟩ := (argumentInProof_399 n a _ _ psImpl).1 c₀ x' h₀ m
     rw [hR]
     exact ((cF.continuousAt (isOpenInProof_36.mem_nhds h)).mul ((hContinuousAtEqCompContinuousOn _ h).pow a)).div
       (ContinuousAt.comp (g := toPDet a (Γ s) c₀) (f := Prod.fst) (x := (c₀ x', t)) u.self_of_nhds.continuousAt continuousAt_fst) v
@@ -134,7 +134,7 @@ theorem isCompactUnivEventuallyForallOfMap : MvPolynomialEvalCondition_2 → Eta
     replace k : existsFderivContDiff (Φ t) x' * (arithmeticEqMvPolynomial (toP c₀ (c₀ x'))).det = (arithmeticEqMvPolynomial (toP (c t) (c t (Φ t x')))).det * Λ (c₀ x', t.1) := by
       rw [hΛ]
       exact k
-    have v' : (arithmeticEqMvPolynomial (toP c₀ (c₀ x'))).det ^ a ≠ 0 := left_ne_zero_of_mul ((finsuppStrictBound n a _ _ psImpl).1 c₀ x' h₀ m).2.1
+    have v' : (arithmeticEqMvPolynomial (toP c₀ (c₀ x'))).det ^ a ≠ 0 := left_ne_zero_of_mul ((argumentInProof_399 n a _ _ psImpl).1 c₀ x' h₀ m).2.1
     obtain ⟨e1, e2, e3Impl⟩ := e t _ h
     rw [c₀.left_inv m] at e1 e2
     refine ⟨k, fun z => v' (by rw [z, zero_pow psImpl.1.ne']), ?_⟩

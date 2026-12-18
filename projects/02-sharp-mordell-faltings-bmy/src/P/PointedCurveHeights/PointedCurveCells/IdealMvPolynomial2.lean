@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open MvPolynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open NormalForms
 
 variable {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ}
@@ -240,4 +240,4 @@ theorem idealMvPolynomial_32 : ArithmeticGenusCondition_36 := by
     rw [arithmeticGenusEq_2]
     exact coeffIdentityMapZero (ρ.comp π) ν _ (fun _ => rfl) this
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

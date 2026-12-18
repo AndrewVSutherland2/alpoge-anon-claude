@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.ExistsNeZeroLog3
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsGoodCell
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
 public import P.BoxTileEstimates.SaturatedSystems.CoefficientNormLeTrans
 
@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -92,7 +92,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
     ∀ (J : w.AtTopMeasureCondition sc q' a) (J' : w.AtTopMeasureCondition sc q' fun m μ => a m μ - 1 / 2),
       CondSuccCondition (univCard (1 / 2) J.toNeZeroSubmoduleZModDigitsData.toFamImpl) J'.toNeZeroSubmoduleZModDigitsData.toFamImpl (ResidueFamilyEstimates.oneInProof sc 4) := by
   obtain ⟨cH, hH⟩ := ArtinLSeries.ResidueFamilyEstimates.existsNeZeroLog_7
-  obtain ⟨cG, hG⟩ := ArtinLSeries.MatrixDimDimData.logLeArtinLSeries hdropHyp
+  obtain ⟨cG, hG⟩ := ArtinLSeries.MatrixDimDimData.exists_goodCell hdropHyp
   refine ⟨cG, fun ce _ => ?_⟩
   obtain ⟨cF, hF⟩ := ArtinLSeries.BoxShearEstimates.MeasurableCeilLtSelfPowTheory.existsNeZeroMeasurableCondition hdropHyp ce
   obtain ⟨cc, hcF, hMinLeMinRight, h10Impl⟩ : ∃ cc : ℕ, cF ≤ cc ∧ cG + cH + 1 ≤ cc ∧ 10 ≤ cc :=
@@ -100,7 +100,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
       (le_max_right _ _).trans (le_max_left _ _), le_max_right _ _⟩
   have rangeConst : cG ≤ cc := by omega
   refine ⟨cc, ?_⟩
-  intro w sc g hR hW hCoeffMemSubring hByIdentity he a m hm ha ha1Impl hon l L hAlgebraMapEqLL hexpImpl hIcoInclusion q q' _ _ minLeMinRight_4 hMulEqLinearCombination differentiableOnEqExp minLeMinRight_7 J J'
+  intro w sc g hR hW hCoeffMemSubring hByIdentity he a m hm ha ha1Impl hon l L hAlgebraMapEqLL hexpImpl hIcoInclusion q q' _ _ minLeMinRight_4 hMulEqLinearCombination argumentInProof_397 minLeMinRight_7 J J'
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : 0 ≤ sc.T := by linarith
   have coefficientNormInProof : 1 ≤ sc.T := by linarith
@@ -197,7 +197,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
   have hMinEqBy_2 : Nonempty (w.AtTopMeasureCondition sc q ((1 / 2 : ℝ≥0) • (a + fun j μ => min (a j μ) (1 / 2 : ℝ≥0)))) := by
     rw [hMinIdentity_9]
     exact hNeZeroMeasurableCondition _ q hMinLeMinRight_10 hMinLeMinRight_5 hMinLeMinRight_7 realInProof_54 hLogEqBy_159
-  have hArtinLSeriesMin : ∃ ζ : ArtinLSeries.NeZeroFamZModCellData w sc q' ((1 / 2 : ℝ≥0) • (a + fun j μ => min (a j μ) (1 / 2 : ℝ≥0))),
+  have argumentInProof_274 : ∃ ζ : ArtinLSeries.NeZeroFamZModCellData w sc q' ((1 / 2 : ℝ≥0) • (a + fun j μ => min (a j μ) (1 / 2 : ℝ≥0))),
       ArtinLSeries.ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
     rw [hMinIdentity_9]
     exact hNeZeroMeasurableCondition_2 _ q' hMinLeMinRight_4 hMinLeMinRight_7 hMinLeMinRight_5 (fun j μ h => hIcoInclusion j μ (hMinLeMinRight_13 j μ h)) hPowIdentity_951 hLogIdentity_301
@@ -205,7 +205,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
     hMulEqLinearCombination logInProof_150 (hNeZeroMeasurableCondition a q hMeasurableConditionIdentity_14 hon ha1Impl realInProof_54 hLogEqBy_159) (hNeZeroMeasurableCondition _ q hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 realInProof_54 hLogEqBy_159)
     (hNeZeroMeasurableCondition _ q hMinLeMinRight_8 hMinLeMinRight_3 hMinLeMinRight_11 realInProof_54 hLogEqBy_159) (hNeZeroMeasurableCondition_2 _ d hMinLeMinRight_6 hMinLeMinRight_9 hMinLeMinRight_2 hMinIco hDerivativeIdentity_3 hLogEqBy)
     (Q₂ := q * q') hQ₂ hLogIdentity_22 (hNeZeroMeasurableCondition a (q * q') hMeasurableConditionIdentity_14 hon ha1Impl hMulEqBy_145 hLogIdentity_310)
-    (hNeZeroMeasurableCondition _ (q * q') hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 hMulEqBy_145 hLogIdentity_310) hMinEqBy_2 hArtinLSeriesMin
+    (hNeZeroMeasurableCondition _ (q * q') hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 hMulEqBy_145 hLogIdentity_310) hMinEqBy_2 argumentInProof_274
     (hNeZeroMeasurableCondition _ q' hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 le_rfl hLogIdentity_387) J J'
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory

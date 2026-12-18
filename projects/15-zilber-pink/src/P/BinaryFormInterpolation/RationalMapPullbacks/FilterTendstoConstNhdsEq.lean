@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.TendstoGtNatAbs
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.DirectedE
 public import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.AppSub
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound

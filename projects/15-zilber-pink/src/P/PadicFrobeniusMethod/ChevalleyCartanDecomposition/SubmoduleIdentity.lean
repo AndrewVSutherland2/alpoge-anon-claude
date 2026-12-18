@@ -23,10 +23,10 @@ theorem prodIdentity_43 {R ι : Type} [CommRing R] (s : Finset ι) (ζ : ι → 
 theorem AlgebraicNumbersMatrixIntermediate.polynomialMvPolynomial {s op m ν h u measureInProof_22} (d : AlgebraicNumbersMatrixIntermediate D 𝔱 H P) (r : StdProjectionData H s op m ν h) (rangeLeStar : ∀ a, (∃ o ∈ s, a = o ∨ a = op o) ↔ ∃ σ, subalgebraInProof_9 P σ a k)
     (f : H.wt k ≠ 0) (hT : integralBound T = Submodule.span ℂ {v | ∃ o ∈ s, v = P *ᵥ h o ∨ v = P *ᵥ evalIdentity o ∨ v = P *ᵥ evalIdentity (op o)})
     (a : idealEqFinrank θ * P = P * logBound_4 H u) (z : ∀ a σ, subalgebraInProof_9 P σ a k → H.wt a ⬝ᵥ measureInProof_22 = 0)
-    (b : ∀ w, (∀ (σ : valuationSubringArithmeticAction) V, arithmeticRoth H H (P⁻¹ * P.map σ) V → (w ᵥ* V) ⬝ᵥ measureInProof_22 = 0) → subMemSubmodule u w = 1) :
+    (b : ∀ w, (∀ (σ : valuationSubringArithmeticAction) V, RespectsWeights H H (P⁻¹ * P.map σ) V → (w ᵥ* V) ⬝ᵥ measureInProof_22 = 0) → subMemSubmodule u w = 1) :
     subMemSubmodule u (H.wt k) = 1 ∧ (∀ g ∈ U H ⊤ {v | ∃ a σ, subalgebraInProof_9 P σ a k ∧ H.wt a = v}, Commute (logBound_4 H u) g) ∧ (∀ x ∈ D.submoduleSubmodule T D.y₀, matrixInProof_3.algebraicIndependentEqZero θ x = x) ∧
-      ∀ r M α, matrixInProof_3.StepSubmoduleSystemCondition D r M T α → Commute α θ := by
-  have z1Impl : ∀ (σ : valuationSubringArithmeticAction) V, arithmeticRoth H H (P⁻¹ * P.map σ) V → ∀ a τ, subalgebraInProof_9 P τ a k → H.wt a ⬝ᵥ V *ᵥ measureInProof_22 = 0 := fun σ V w a τ e => by
+      ∀ r M α, matrixInProof_3.IsCongruenceStep D r M T α → Commute α θ := by
+  have z1Impl : ∀ (σ : valuationSubringArithmeticAction) V, RespectsWeights H H (P⁻¹ * P.map σ) V → ∀ a τ, subalgebraInProof_9 P τ a k → H.wt a ⬝ᵥ V *ᵥ measureInProof_22 = 0 := fun σ V w a τ e => by
     obtain ⟨j, c⟩ := (d.sj σ).row a
     rw [← w.inlIdentity_2 c, z j _ (d.subalgebraInProof_79 (d.subalgebraInProof_67 c ((d.sj σ).countableInProof c ((d.sj τ).valueNeZero_45 e f))) e f)]
   have z2Impl : ∀ a, (∃ τ, subalgebraInProof_9 P τ a k) → subMemSubmodule u (H.wt a) = 1 := fun a ⟨τ, e⟩ => b _ fun σ V w => by rw [← dotProduct_mulVec, z1Impl σ V w a τ e]

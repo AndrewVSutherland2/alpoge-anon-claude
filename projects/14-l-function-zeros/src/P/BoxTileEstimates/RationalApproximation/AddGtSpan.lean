@@ -11,7 +11,7 @@ public import P.BoxTileEstimates.RationalApproximation.AddGtSpan2
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)]
@@ -98,13 +98,13 @@ theorem oneSmulGe (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     have : 1 / sc.T ≤ 1 := by rw [div_le_one (by linarith)]; linarith
     linarith [sc.addLeLog]
   have hτ1 : τ' ≤ 1 := tendstoAtTop_25.trans (sc.hPowBound_2.trans (pow_le_one₀ (div_nonneg sc.valuePos.le (by linarith)) hEBound))
-  have hConstantCoeffEqZero_2 : ∀ α, (0 : ℝ) < q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
+  have argumentInProof_408 : ∀ α, (0 : ℝ) < q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
   have hAevalGtElim : ∀ α, (0 : ℝ) < Q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
   have hLeMulOfOneLeRightIdentity_2 : ∀ α, (q α : ℝ) ≤ Q α := fun α => (hQ α).trans (by nlinarith [hAevalGtElim α])
   have hmqImpl : ∀ α, (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q α ≤ τ' / 10 := fun α => by
-    rw [div_le_iff₀ (hConstantCoeffEqZero_2 α)]; nlinarith [hq α]
+    rw [div_le_iff₀ (argumentInProof_408 α)]; nlinarith [hq α]
   have hMLeIntermediateField : ∀ α, (((P : ℕ) ^ sc.n : ℕ) : ℝ) / Q α ≤ τ' / 10 := fun α =>
-    (div_le_div_of_nonneg_left hm0 (hConstantCoeffEqZero_2 α) (hLeMulOfOneLeRightIdentity_2 α)).trans (hmqImpl α)
+    (div_le_div_of_nonneg_left hm0 (argumentInProof_408 α) (hLeMulOfOneLeRightIdentity_2 α)).trans (hmqImpl α)
   have hwr : ∀ α, (q α : ℝ) / (2 * Q α) ≤ τ' / 2 := fun α => by
     rw [div_le_iff₀ (by linarith [hAevalGtElim α])]; nlinarith [hQ α]
   refine PiSplitAtProdAssocTheory.hgLoc (eqvInProof_54 P) (isAlgebraicInProof_148 P) hEE ?_
@@ -138,7 +138,7 @@ theorem addGtSpan_3 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' :
     (hlq : ∀ α, Real.log (q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hQ : ∀ α, (q α : ℝ) ≤ τ' * Q α) (logInProof_156 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     {ξ : FamImpl w (∀ α, ZMod (Q α))} {y : FamImpl w (∀ α, ZMod (q α))} (θ : ℝ≥0) (hθ : (θ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
-    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y) δ)
+    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y) δ)
     {o : ℝ} (ho : o ≤ sc.T ^ (-(1 / 2 : ℝ))) (rationalPoint_11 : FamilyOperations.RationalPointInProof ξ sc.G sc.G o) (hyR : FamilyOperations.RationalPointInProof y sc.G sc.G o)
     {primesSubmodule_3 yp : ∀ P : Nat.Primes, (MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n)) → (w.core P).W'.M.F}
     (eqvInProof_54 : ∀ P, Eqv (primesSubmodule_3 P)) (isAlgebraicInProof_148 : ∀ P, Eqv (yp P)) (hξ : ArithmeticSearchHeightsCondition sc τ' ξ primesSubmodule_3 ε) (hy : ArithmeticSearchHeightsCondition sc τ' y yp ε) :
@@ -146,4 +146,4 @@ theorem addGtSpan_3 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' :
       (fun E => boxSum Finset.univ (fun α => θ • entropyFiltration (w.core P).W' fun o => E o α) ⊞₂ yp P E) :=
   MapZeroNeZeroTheory.addGtSpan hT hτ tendstoAtTop_25 cardInProof_127 hq hlq hQ logInProof_156 θ hθ hle ho rationalPoint_11 hyR eqvInProof_54 isAlgebraicInProof_148 hξ hy
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

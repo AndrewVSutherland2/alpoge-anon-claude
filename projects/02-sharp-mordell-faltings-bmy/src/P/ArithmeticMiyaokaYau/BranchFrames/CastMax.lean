@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val NumberField
 open scoped Classical NNReal
@@ -49,4 +49,4 @@ theorem castMax : FrameConditionCondition_2 := by
     nlinarith
   exact valueNonnegFinrank_2 hp (hM m hm r n' p u hu (min ε 1) (lt_min hε one_pos)) (min_le_left _ _) key
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

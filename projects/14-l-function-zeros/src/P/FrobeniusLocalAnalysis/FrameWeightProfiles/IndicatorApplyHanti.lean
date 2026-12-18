@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.FrobeniusChainProfiles
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.AddIdentity
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLeSum
@@ -217,20 +217,20 @@ theorem idealInclusionBound_8 (E : LocalResolutionData L) {σ : (L ≃ₐ[ℚ] L
 end NLeMToNNRealZeroTheory
 
 open NLeMToNNRealZeroTheory in
-theorem localResolutionDataSubring_4 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataSubring_4 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (f : ι → MvPolynomialSubringCondition L) (n m F : ℕ) (Λ : ℝ), E.NLeMDepthLeDisjointNLeMData f n m F Λ →
-      MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F)) ∧
-        E.NeZeroSubmoduleCondition m F (E.Z ^ k)⁻¹ (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F)) := by
+      MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (familySum f)) F)) ∧
+        E.NeZeroSubmoduleCondition m F (E.Z ^ k)⁻¹ (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (familySum f)) F)) := by
   intro k
   obtain ⟨c, hc⟩ := localResolutionDataSubring hH k
   refine ⟨c, fun E hE ι _ _ f n m F Λ h => ?_⟩
-  have hMulEqSubMem : ∀ V ∈ E.kernelInProof, ∀ j, E.localStarCondition (artinLSeriesLocalResolutionData_3 f) V j ≤ E.A := fun V hV j =>
+  have hMulEqSubMem : ∀ V ∈ E.kernelInProof, ∀ j, E.localStarCondition (familySum f) V j ≤ E.A := fun V hV j =>
     (E.mulBoundInProof_46 h hV j).trans h.hMulBound_17
-  have hAntitoneIdentity : ∀ V ∈ E.kernelInProof, Antitone (E.localStarCondition (artinLSeriesLocalResolutionData_3 f) V) := fun V hV =>
-    (E.antitoneBound (artinLSeriesLocalResolutionData_3 f) hV).1
-  have algebraMapInProof_146 : ∀ V ∈ E.kernelInProof, ∀ j, E.univRange (artinLSeriesLocalResolutionData_3 f) V ≤ j → E.localStarCondition (artinLSeriesLocalResolutionData_3 f) V j = 0 :=
-    fun V hV j hj => E.valueEqZero_299 (artinLSeriesLocalResolutionData_3 f) hV hj
-  have hon : MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F)) :=
+  have hAntitoneIdentity : ∀ V ∈ E.kernelInProof, Antitone (E.localStarCondition (familySum f) V) := fun V hV =>
+    (E.antitoneBound (familySum f) hV).1
+  have algebraMapInProof_146 : ∀ V ∈ E.kernelInProof, ∀ j, E.univRange (familySum f) V ≤ j → E.localStarCondition (familySum f) V j = 0 :=
+    fun V hV j hj => E.valueEqZero_299 (familySum f) hV hj
+  have hon : MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (familySum f)) F)) :=
     subringInProof_53 E (oneBound_37 E F hMulEqSubMem) (addBound_53 E F hAntitoneIdentity)
       (fun τ j k' hk' => valueEqZero_107 E _ (h.hFLeM.trans hk') τ j)
   refine ⟨hon, ?_⟩
@@ -240,7 +240,7 @@ theorem localResolutionDataSubring_4 (hH : QuantitativeImpl.NeZeroMeasurableCond
     calc (F : ℝ) ≤ m := by exact_mod_cast h.hFLeM
       _ ≤ E.Z := h.realInProof_10
       _ ≤ E.Z ^ 3 := le_self_pow₀ hZ1 (by norm_num)
-  refine hc E hE m F _ (logInProof_130 E (artinLSeriesLocalResolutionData_3 f)) hm1 h.realInProof_10 h.natAbsLeSubgroup hmapSpan (fun τ j => ?_) hon
+  refine hc E hE m F _ (logInProof_130 E (familySum f)) hm1 h.realInProof_10 h.natAbsLeSubgroup hmapSpan (fun τ j => ?_) hon
     (fun τ k' μ => idealInclusionBound_8 E F hMulEqSubMem algebraMapInProof_146 τ k' μ) (fun V => ?_)
   · exact (logLeF E h.flatLeM τ j).trans h.hFLeM
   · rw [logIdentity_166]

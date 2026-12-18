@@ -84,7 +84,7 @@ theorem finitePlaceLeLog (hM : NatAbsIccCondition) (hS : IccSquarefreeCondition)
   simp only [hPdef] at hdiff
   rw [hdiff]
   simp only [hn, ite_false, zero_add, ne_eq, not_false_eq_true, true_and]
-  have hIsDedekindDomainIff : ∀ d ∈ T, Y < d ∧ ((d : ℕ) : ℤ) ^ k ∣ n ∧ d ∈ Finset.Icc 1 B := by
+  have argumentInProof_289 : ∀ d ∈ T, Y < d ∧ ((d : ℕ) : ℤ) ^ k ∣ n ∧ d ∈ Finset.Icc 1 B := by
     intro d hd
     simp only [hT, Finset.mem_filter, not_le] at hd
     exact ⟨hd.2, hd.1.2, hd.1.1⟩
@@ -95,14 +95,14 @@ theorem finitePlaceLeLog (hM : NatAbsIccCondition) (hS : IccSquarefreeCondition)
         {d ∈ Finset.Icc 1 B | Squarefree d ∧ ((d : ℕ) : ℤ) ^ k ∣ n} := by
       intro d hd
       rw [Finset.mem_filter] at hd ⊢
-      obtain ⟨-, hdivImpl, hmem⟩ := hIsDedekindDomainIff d hd.1
+      obtain ⟨-, hdivImpl, hmem⟩ := argumentInProof_289 d hd.1
       exact ⟨hmem, hd.2, hdivImpl⟩
     have h1 := (Finset.card_le_card hsub).trans (hS k n B hk hn)
     exact_mod_cast h1
   · simp only [hex, ite_false]
     have hzeroImpl : ∑ d ∈ T, (ArithmeticFunction.moebius d : ℝ) = 0 := by
       refine Finset.sum_eq_zero fun d hd => ?_
-      obtain ⟨hY, hdivImpl, -⟩ := hIsDedekindDomainIff d hd
+      obtain ⟨hY, hdivImpl, -⟩ := argumentInProof_289 d hd
       have hsq : ¬ Squarefree d := fun hsq => hex ⟨d, hY, hsq, hdivImpl⟩
       simp [ArithmeticFunction.moebius_eq_zero_of_not_squarefree hsq]
     simp [hzeroImpl]

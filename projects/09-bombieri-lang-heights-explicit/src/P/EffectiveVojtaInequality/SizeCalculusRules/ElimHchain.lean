@@ -87,7 +87,7 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   let ⟨H, hH, hb, hz⟩ := hx
   ⟨H, hH, boundedDegree h hb, hz⟩
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   (Nat.lt_add_of_pos_right two_pos).trans_le ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
 theorem elimHchain : LiftCountCondition_4 := by

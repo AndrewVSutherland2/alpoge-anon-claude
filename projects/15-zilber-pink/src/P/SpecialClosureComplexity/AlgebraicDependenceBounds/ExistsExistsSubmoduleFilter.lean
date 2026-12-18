@@ -9,7 +9,7 @@ import P.SpecialClosureComplexity.AlgebraicDependenceBounds.EvalElimBound
 set_option autoImplicit false
 namespace PureShimura.AlgebraicCoordinates.H.X
 open W PureShimuraBounds PureShimuraBounds.ValInvImpTheory PureShimuraBounds.ContainsSpecialLinearCardCondition_7
-theorem existsExistsSubmoduleFilter {R : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl R) (bs' : SubringBaseCondition) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (derivationRatFunc_2 : CharZeroIsAlgClosedCondition_14) (sc : DifferentiableOnMetricCondition_3) (evalInProof : CharZeroMvPolynomialCondition_3) (tb : MvPolynomialVolumeCondition)
+theorem existsExistsSubmoduleFilter {R : ℕ} (factorialBoundIdentity : IsLarge R) (bs' : SubringBaseCondition) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (derivationRatFunc_2 : CharZeroIsAlgClosedCondition_14) (sc : DifferentiableOnMetricCondition_3) (evalInProof : CharZeroMvPolynomialCondition_3) (tb : MvPolynomialVolumeCondition)
     (evalEqFderiv : SubringCharZeroCondition) (sd : IsOpenDifferentiableOnCondition_4) {n : ℕ} (h : n ≤ R) : ∃ c ≤ A 114 R, ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : LamDetCondition => h n) c :=
   have rtImpl := F.existsSubmodule_25 factorialBoundIdentity adjoinIffDetMatrix h
   filterInProof_4 (j := 2) (k := 112) (ValuationMapSumLtTheory.existsSubmodule_26 (factorialBound factorialBoundIdentity) evalInProof (filterInProof_4 (j := 30) (k := 82) (subalgebraSubringClosedBall (factorialBound factorialBoundIdentity) adjoinIffDetMatrix derivationRatFunc_2 (powIdentity_2 h)

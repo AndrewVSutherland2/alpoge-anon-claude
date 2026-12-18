@@ -29,7 +29,7 @@ theorem cardBound_91 (F : MixedSampleSpace → σ → Γ) (hF : ∀ α, Loc fun 
       simpa using h1.trans h0
     | insert a s ha ih =>
       rw [Finset.sum_insert ha]
-      have hs : Loc fun ω (x : s) => F ω x := Loc.productSubmodules (Z := fun (x : s) ω => F ω x) fun x => hF x
+      have hs : Loc fun ω (x : s) => F ω x := Loc.pi (Z := fun (x : s) ω => F ω x) fun x => hF x
       have hfunImpl : IsDeterminedBy (fun ω (x : (insert a s : Finset σ)) => F ω x)
           (pairVariables (fun ω => F ω a) fun ω (x : s) => F ω x) := by
         intro ω ω' h
@@ -43,7 +43,7 @@ theorem cardBound_91 (F : MixedSampleSpace → σ → Γ) (hF : ∀ α, Loc fun 
         _ ≤ H (fun ω => F ω a) + H (fun ω (x : s) => F ω x) := addBound_24 (hF a) hs
         _ ≤ _ := by linarith
   calc H F ≤ H (fun ω (x : (Finset.univ : Finset σ)) => F ω x) :=
-        logIdentityCardBoundLe (Loc.productSubmodules (Z := fun (x : (Finset.univ : Finset σ)) ω => F ω x) fun x => hF x)
+        logIdentityCardBoundLe (Loc.pi (Z := fun (x : (Finset.univ : Finset σ)) ω => F ω x) fun x => hF x)
           fun ω ω' h => funext fun α => congrFun h ⟨α, Finset.mem_univ α⟩
     _ ≤ _ := key _
 
@@ -93,7 +93,7 @@ theorem distLeCard_2 {n : ℕ} (b : σ → ℕ → ℝ → ℝ≥0) (hb : ∀ α
   refine (cardBound_91 _ hloc).trans ?_
   have hcard : Real.log (Fintype.card (ZMod (p ^ n))) = n * Real.log p := by
     rw [ZMod.card, Nat.cast_pow, Real.log_pow]
-  have differentiableOnEqExp : 0 ≤ (n : ℝ) * Real.log p :=
+  have argumentInProof_397 : 0 ≤ (n : ℝ) * Real.log p :=
     mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le))
   calc ∑ α, H (fun ω => submoduleZMod_3 E i j (s : ZMod (p ^ n)) α ω - submoduleZMod_3 E'' i j (s : ZMod (p ^ n)) α ω)
       ≤ ∑ _α : σ, (Real.binEntropy ε + ε * (n * Real.log p)) := by

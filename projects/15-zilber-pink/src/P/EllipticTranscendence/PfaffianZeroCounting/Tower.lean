@@ -98,7 +98,7 @@ theorem valDual (c n N M : ℕ) (hc : 1 ≤ c) (hc' : c + 1 ≤ 2 ^ 11) (hn : n 
   obtain ⟨M', hM'⟩ : ∃ M', M' = 2 ^ (M + 16) := ⟨_, rfl⟩
   have hMulEqOne_2 : M < 2 ^ M := Nat.lt_two_pow_self
   have e1 : M' = 2 ^ M * 65536 := by rw [hM', pow_add]; norm_num
-  have hB : ContainsSpecialLinearImpl M' := by show 65536 ≤ M'; omega
+  have hB : IsLarge M' := by show 65536 ≤ M'; omega
   have e6 : iteratedTower 6 (M + 16) = iteratedTower 5 M' := by rw [hM']; exact (addIdentity_19 5 1 _).symm
   have hNM : N ≤ M' := by omega
   have hy : (6 * M + 100) ^ (c + 1) ^ N ≤ iteratedTower 2 M' := by
@@ -109,7 +109,7 @@ theorem valDual (c n N M : ℕ) (hc : 1 ≤ c) (hc' : c + 1 ≤ 2 ^ 11) (hn : n 
           have : 2 ^ N ≤ 2 ^ M := Nat.pow_le_pow_right (by norm_num) hN
           omega) _
   obtain ⟨Y, hY⟩ : ∃ Y, Y = iteratedTower 2 M' := ⟨_, rfl⟩
-  have hYbEqLam : 65536 ≤ Y := by rw [hY]; exact hB.mapDomainEqDegree 2
+  have hYbEqLam : 65536 ≤ Y := by rw [hY]; exact hB.iteratedTower 2
   have a1 : n ^ N ≤ iteratedTower 4 M' := by
     refine le_trans (powLeAdd_3 (k := 0) (c := 1) hB (by norm_num) (up (k := 0) (c := 100) hB (by norm_num)
       (hn.trans (Nat.pow_le_pow_left hB _))) (by rw [pow_one]; exact hNM)) (monotoneNatOfLeSuccAddBoundLe (by omega) _)
@@ -131,7 +131,7 @@ def MatrixTranslateIsSymmPhaseCases (c : ℕ) (D : HasDerivAtCondition ℂ) : Pr
     (C : HasDerivAtCondition X) (ξ : X → X →L[ℝ] X) (b : ℕ → ℕ), Monotone b → SmoothSmoothBijContDiffOnData C 30 ξ → NormedAddCommGroupNormedSpace_4 C b →
       NormedAddCommGroupNormedSpace_4 (C.inlMemInr D) (fun M => (M + 100) ^ c * b ((M + 100) ^ c))
 
-theorem towerImpl (h3 : subgroupInProof_7) (c N : ℕ) : ∀ D : Fin N → HasDerivAtCondition ℂ, (∀ i, MatrixTranslateIsSymmPhaseCases c (D i)) →
+theorem exists_product_zero_count_bound (h3 : subgroupInProof_7) (c N : ℕ) : ∀ D : Fin N → HasDerivAtCondition ℂ, (∀ i, MatrixTranslateIsSymmPhaseCases c (D i)) →
     ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : FiniteDimensional ℝ X)
       (C : HasDerivAtCondition X) (ξ : X → X →L[ℝ] X) (φ : (Fin N → ℂ) →L[ℝ] X), SmoothSmoothBijContDiffOnData C 30 ξ ∧ NormedAddCommGroupNormedSpace_4 C (bbImpl c N) ∧
       Function.Bijective φ ∧ (∀ z, (∀ i, z i ∈ (D i).U) → φ z ∈ C.U) ∧
@@ -183,7 +183,7 @@ theorem primrecGtIsOpen (h3 : subgroupInProof_7) (j1Impl : LamAlgebraicNumbersCo
     · choose f hf using fun i => hcov (z i) (hz i).1 (hz i).2
       refine mem_iUnion.2 ⟨finFunctionFinEquiv f, fun i => ?_⟩
       rw [Equiv.symm_apply_apply, hU]; exact hf i
-    · obtain ⟨X, i1Impl, i2Impl, i3Impl, C, ξ, φ, hC, hK, hφ, hm, hG⟩ := towerImpl h3 2000 N
+    · obtain ⟨X, i1Impl, i2Impl, i3Impl, C, ξ, φ, hC, hK, hφ, hm, hG⟩ := exists_product_zero_count_bound h3 2000 N
         (fun i => D' (finFunctionFinEquiv.symm k i)) fun i => ⟨hN _, hst _⟩
       refine mulGt_32 φ 6 (by norm_num) hC.smooth (hJImpl.inter ?_) (fun z hz => hm z hz.2) hφ.1.injOn
         (fun z _ => ⟨φ.differentiableAt, by rw [φ.fderiv]; exact hφ⟩) ?_ hK

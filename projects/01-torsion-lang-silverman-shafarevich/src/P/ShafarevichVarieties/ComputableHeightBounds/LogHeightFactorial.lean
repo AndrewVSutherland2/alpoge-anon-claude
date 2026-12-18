@@ -39,7 +39,7 @@ theorem heightLeFinrank (sh : NumberFieldExpCondition) {x : K} {S : ℝ} (h : Ca
   linarith
 
 theorem ackBound {h S L L' t A J q Q w c c' : ℝ} (h1 : h ≤ c * L + S / (w + A * J * Q + A + 1)) (h2 : S ≤ A * (L' + J * t)) (analyticAtInProof : 0 ≤ L') (l : L' ≤ L) (t0 : 0 ≤ t) (A0Impl : 0 ≤ A)
-    (J0Impl : 0 ≤ J) (finsuppStrictBound : 0 ≤ w) (q0 : 0 < q) (hQBound_5 : q ≤ Q) (cc : c + 1 ≤ c') : h ≤ c' * L + t / q := by
+    (J0Impl : 0 ≤ J) (argumentInProof_399 : 0 ≤ w) (q0 : 0 < q) (hQBound_5 : q ≤ Q) (cc : c + 1 ≤ c') : h ≤ c' * L + t / q := by
   have LatticeSubmoduleCondition : 0 < Q := q0.trans_le hQBound_5
   have p : 0 ≤ A * J * Q := by positivity
   have a1 : t / Q ≤ t / q := div_le_div_of_nonneg_left t0 q0 hQBound_5
@@ -47,7 +47,7 @@ theorem ackBound {h S L L' t A J q Q w c c' : ℝ} (h1 : h ≤ c * L + S / (w + 
   have a2 : S / (w + A * J * Q + A + 1) ≤ L' + t / Q := by
     rw [div_le_iff₀ (by positivity)]
     have : A * (J * t) = t / Q * (A * J * Q) := by field_simp
-    nlinarith [mul_nonneg analyticAtInProof p, mul_nonneg analyticAtInProof finsuppStrictBound, mul_nonneg a0 finsuppStrictBound, mul_nonneg a0 A0Impl]
+    nlinarith [mul_nonneg analyticAtInProof p, mul_nonneg analyticAtInProof argumentInProof_399, mul_nonneg a0 argumentInProof_399, mul_nonneg a0 A0Impl]
   nlinarith
 
 theorem factorialBound (sh : NumberFieldExpCondition) {σ : Type} (F : MvPolynomial σ K) : ∃ H : ℝ, 1 ≤ H ∧ ∀ α, CardNatAbsCondition H (F.coeff α) := by

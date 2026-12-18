@@ -157,7 +157,7 @@ namespace ExplicitAbelianVarieties
 open NumberField Module Real
 
 def factorialTowerConst (n : ℕ) : ℕ :=
-  BotLtDvdMulTheory.factorialInProof_4 n + BotLtDvdMulTheory.towerConstImpl (BotLtDvdMulTheory.factorialInProof_4 n)
+  BotLtDvdMulTheory.factorialInProof_4 n + BotLtDvdMulTheory.discrBoundConst (BotLtDvdMulTheory.factorialInProof_4 n)
 
 end ExplicitAbelianVarieties
 
@@ -285,7 +285,7 @@ section
 open Matrix Module NumberField
 
 def towerConstFactorial_2 (b n : ℕ) : ℕ :=
-  factorialInProof_21 b + n + 3 ^ (BotLtDvdMulTheory.towerConstImpl (factorialInProof_21 b) * (n * n.factorial + n + 1))
+  factorialInProof_21 b + n + 3 ^ (BotLtDvdMulTheory.discrBoundConst (factorialInProof_21 b) * (n * n.factorial + n + 1))
 
 end
 
@@ -303,7 +303,7 @@ def sumInProof_2 (H : ℕ) : ℕ :=
   ((flatMapComputableGt ((H * H) ^ H * 2 ^ H * H ^ H) (H + 1)).map List.length).sum
 
 def towerConstFactorial (b n E : ℕ) : ℕ :=
-  let Y := BotLtDvdMulTheory.towerConstImpl E * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n +
+  let Y := BotLtDvdMulTheory.discrBoundConst E * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n +
     1)
   toRowsInProof ((sumInProof_2 (3 ^ (E * (1 + Y) + E)) + 1) ^ E + 16 * b) + 3 ^ (E * (1 + Y) + E)
 
@@ -334,9 +334,9 @@ def factorialInProof_44 (b S k : ℕ) : ℕ :=
 
 def factorialTowerConst_2 (b n S t : ℕ) : ℕ :=
   let D := (((16 * t) ^ 2) ^ (2 * b)).factorial * b + (16 * t) ^ 2
-  let B := D + 3 ^ (BotLtDvdMulTheory.towerConstImpl D * (n * n.factorial + n + 1)) + (BotLtDvdMulTheory.factorialInProof_4
+  let B := D + 3 ^ (BotLtDvdMulTheory.discrBoundConst D * (n * n.factorial + n + 1)) + (BotLtDvdMulTheory.factorialInProof_4
     (b + t) +
-    3 ^ (BotLtDvdMulTheory.towerConstImpl (BotLtDvdMulTheory.factorialInProof_4 (b + t)) * (n * n.factorial + n + 1))) +
+    3 ^ (BotLtDvdMulTheory.discrBoundConst (BotLtDvdMulTheory.factorialInProof_4 (b + t)) * (n * n.factorial + n + 1))) +
       (factorialInProof_44 b S t + (b + b + 1 + t))
   B * 2 ^ B + 2 + (B * B + (B * 2 ^ B + 2)) + 1 + ackCondition B
 

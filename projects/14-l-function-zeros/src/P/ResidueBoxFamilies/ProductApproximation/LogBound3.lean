@@ -7,16 +7,16 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory
 
 theorem expLePow_12 {x A₁ η : ℝ} (hx : 3 ≤ x) (hA₁ : 0 ≤ A₁) (hValueNonneg_21 : 0 < η) (hOneBound_22 : η ≤ 1) :
     Real.exp (-((⌊Real.log (x ^ (-A₁)) / η⌋ : ℤ) * η)) ≤ x ^ (A₁ + 2) := by
   have hx0 : 0 < x := by linarith
-  have differentiableOnEqExp : Real.log (x ^ (-A₁)) = -A₁ * Real.log x := Real.log_rpow hx0 _
+  have argumentInProof_397 : Real.log (x ^ (-A₁)) = -A₁ * Real.log x := Real.log_rpow hx0 _
   set a := Real.log (x ^ (-A₁)) / η with ha
   have hfl : a - 1 < ((⌊a⌋ : ℤ) : ℝ) := Int.sub_one_lt_floor a
   have h2 : (a - 1) * η < ((⌊a⌋ : ℤ) : ℝ) * η := mul_lt_mul_of_pos_right hfl hValueNonneg_21
-  have h3 : a * η = -A₁ * Real.log x := by rw [ha, div_mul_cancel₀ _ hValueNonneg_21.ne', differentiableOnEqExp]
+  have h3 : a * η = -A₁ * Real.log x := by rw [ha, div_mul_cancel₀ _ hValueNonneg_21.ne', argumentInProof_397]
   have hl2Impl : Real.log 2 ≤ Real.log x := Real.log_le_log (by norm_num) (by linarith)
   have hLogEqLogNonneg : (69 / 100 : ℝ) < Real.log 2 := lt_trans (by norm_num) Real.log_two_gt_d9
   rw [Real.rpow_def_of_pos hx0]
@@ -69,4 +69,4 @@ theorem logBound_22 {x A T y n : ℝ} (hT : 100 ≤ T) (submoduleMatrix_214 : T 
   have hy2 : 0 ≤ Real.log y ^ 2 := sq_nonneg _
   nlinarith [mul_le_mul_of_nonneg_right hc hy2]
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory

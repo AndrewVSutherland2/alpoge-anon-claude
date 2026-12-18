@@ -1,6 +1,6 @@
 module
 
-public import P.LocalDegreesAtPrimes.WordMatrices.SignIdentityWittVectorCondition
+public import P.LocalDegreesAtPrimes.WordMatrices.ScaleGrowth
 
 @[expose] public section
 
@@ -12,10 +12,10 @@ open RadialMetricAction IsCompleteCAT0
 namespace SubMatrixWordWordData
 open ArithmeticGaussianGeometry
 variable {A : ArithmeticGaussianGeometry} {σ : UltrafilterFilterAtTopExpNonnegData} {d : ArakelovDegree A} (R : (linearIndependentEqInl d σ).Real)
-  {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.UltrafilterSubmoduleSystemProduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
+  {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.Ultraproduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
   {lam : ℕ → ℕ} {c : ℕ} {y z : ℕ → A.M.F}
 
-theorem tendstoGtLam_13 (hl : SignIdentityWittVectorCondition σ lam) {r' r : ℕ → ℕ} {x : ℕ → ℚ} {ξ : ℝ≥0}
+theorem tendstoGtLam_13 (hl : ScaleGrowth σ lam) {r' r : ℕ → ℕ} {x : ℕ → ℚ} {ξ : ℝ≥0}
     (h : ∀ J, A.IsFiniteStepGenerated (y J) ∧ A.IsFiniteStepGenerated (z J) ∧ BinaryForms.IsIntegerStepWithin (y J) (r' J) ∧ BinaryForms.IsIntegerStepWithin (z J) (r J) ∧
       r' J ≤ c * lam J ∧ r J ≤ c * lam J ∧ 1 ≤ |x J|)
     (hx : Tendsto (fun J => lam J * Real.log |(x J : ℝ)| / σ.u J) σ.𝒰 (𝓝 ξ)) :
@@ -30,12 +30,12 @@ theorem tendstoGtLam_13 (hl : SignIdentityWittVectorCondition σ lam) {r' r : �
   simp only [hb J _ ((h J).1.2 _), ArakelovDegree.logBound_16]
 
 theorem iocBound_10 {ι : Type} [Fintype ι] {S₀ : A.M.Sub ι} {t : Matrix Unit ι ℚ} (h₀ : A.IsStepGenerated S₀)
-    (ht : (S₀.map t : A.M.Sub Unit) = ⊤) {y z : A.M.F} {r : ℕ} (hr : 1 ≤ r) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
+    (ht : (S₀.map t : A.M.Sub Unit) = ⊤) {y z : A.M.F} {r : ℕ} (hr : 1 ≤ r) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
     (hy : BinaryForms.IsIntegerStepWithin y r) (hz : BinaryForms.IsIntegerStepWithin z r) :
     ∑ i ∈ Finset.Ioc (-(r : ℤ)) r, d.supportGtLog S₀ t (y.step i) + ∑ i ∈ Finset.Ioc (-(r : ℤ)) r, d.supportGtLog S₀ t (z.step i) -
         d.primesLog y z - 24 * lamBinEntropy r * (4 * Fintype.card ι) ≤
       ∑ i ∈ Finset.Ioc (-((r + r : ℕ) : ℤ)) (r + r : ℕ), d.supportGtLog S₀ t ((y ⊞₂ z).step i) := by
-  have merge := d.toRingHomEqFinrank one_pos (Nat.one_le_cast.2 hr) xEqZero subringInProof_8 (supportMonomialIff.2 hy) (supportMonomialIff.2 hz)
+  have merge := d.toRingHomEqFinrank one_pos (Nat.one_le_cast.2 hr) argumentInProof_444 subringInProof_8 (supportMonomialIff.2 hy) (supportMonomialIff.2 hz)
     (fun U => d.supportGtLog S₀ t U + d.deg U) (by rw [d.botEqZero_2 h₀, d.degEqZero, add_zero]) (fun ℓ => Real.log ℓ) 1
     (fun ℓ => by rw [one_mul, abs_of_nonneg (Real.log_natCast_nonneg _)]) (4 * Fintype.card ι) (by positivity)
     fun _ _ => d.degBoundInProof_3 h₀ ht
@@ -45,7 +45,7 @@ theorem iocBound_10 {ι : Type} [Fintype ι] {S₀ : A.M.Sub ι} {t : Matrix Uni
   rw [ArakelovDegree.primesLog, D hy, D hz, D (hy.castAddBox hz), lamBinEntropy, Nat.cast_add, ← two_mul]
   linarith
 
-theorem idealInclusionBound_7 (hl : SignIdentityWittVectorCondition σ lam) (hc : 1 ≤ c) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hz : A.SubmoduleSubmoduleConditionCondition_2 lam c z) {κ : ℝ}
+theorem idealInclusionBound_7 (hl : ScaleGrowth σ lam) (hc : 1 ≤ c) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hz : A.SubmoduleSubmoduleConditionCondition_2 lam c z) {κ : ℝ}
     (h : ∀ᶠ J in (σ.𝒰 : Filter ℕ), d.primesLog (y J) (z J) ≤ κ * (lam J * σ.u J))
     {n : R.C.X} (hn : n ∈ pointsImpl R) (h0 : R.C.toLatticeSystem.logIndex n.pt.1 = 0) :
     (surjectiveIffValuation R 𝔘).b (idealInclusion 𝔘 lam y) n + (surjectiveIffValuation R 𝔘).b (idealInclusion 𝔘 lam z) n - κ ≤
@@ -83,7 +83,7 @@ theorem idealInclusionBound_7 (hl : SignIdentityWittVectorCondition σ lam) (hc 
   gcongr
   linarith
 
-theorem idealInclusionBound (hl : SignIdentityWittVectorCondition σ lam) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hz : A.SubmoduleSubmoduleConditionCondition_2 lam c z) {κ : ℝ}
+theorem idealInclusionBound (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hz : A.SubmoduleSubmoduleConditionCondition_2 lam c z) {κ : ℝ}
     (h : ∀ᶠ J in (σ.𝒰 : Filter ℕ), d.primesLog (y J) (z J) ≤ κ * (lam J * σ.u J))
     (n) (hn : n ∈ (surjectiveIffValuation R 𝔘).B) (h0 : (surjectiveIffValuation R 𝔘).integralIdentity n = 0) :
     (surjectiveIffValuation R 𝔘).b (idealInclusion 𝔘 lam y) n + (surjectiveIffValuation R 𝔘).b (idealInclusion 𝔘 lam z) n - κ ≤

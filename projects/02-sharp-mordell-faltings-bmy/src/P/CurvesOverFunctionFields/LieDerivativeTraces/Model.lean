@@ -75,10 +75,10 @@ def PlaceValuationIdentityCondition_11 : Prop := ∀ (k₀ k F : Type) [Field k�
 
 def Sub : Prop := ∀ (k₀ k F : Type) [Field k₀] [Field k] [Field F] [Algebra k₀ k] [Algebra k F] [Algebra k₀ F]
   [IsScalarTower k₀ k F] [IrreducibleSubmoduleCondition k F] [IsAlgClosed k₀] (U : Finset F), adjoin k (U : Set F) = ⊤ →
-  (∀ u ∈ U, ∀ v ∈ U, ¬LinearIndependent k₀ fun p : ℕ × ℕ => u ^ p.1 * v ^ p.2) → SubmoduleSystemBasisSubmoduleRetData k₀ k F
+  (∀ u ∈ U, ∀ v ∈ U, ¬LinearIndependent k₀ fun p : ℕ × ℕ => u ^ p.1 * v ^ p.2) → DefinedOver k₀ k F
 
 def FamCardCondition : Prop := ∀ (k F : Type) [Field k] [Field F] [Algebra k F] [IrreducibleSubmoduleCondition k F] (d : Derivation ℤ k k),
-  ∃ k₀ : Subfield k, IsAlgClosed k₀ ∧ (∀ a, d a = 0 → a ∈ k₀) ∧ (SubmoduleSystemBasisSubmoduleRetData k₀ k F → FieldOfModuli.Flat F d)
+  ∃ k₀ : Subfield k, IsAlgClosed k₀ ∧ (∀ a, d a = 0 → a ∈ k₀) ∧ (DefinedOver k₀ k F → FieldOfModuli.Flat F d)
 
 def DistCondition : Prop := ∀ (k Ω F : Type) [Field k] [Field Ω] [Field F] [Algebra k Ω] [Algebra Ω F] (χ : Set Ω), χ.Finite →
   (∀ (Ω' F' : Type) [Field Ω'] [Field F'] [Algebra k Ω'] [Algebra Ω' F'] [IsAlgClosed Ω'] (i e : Ω →ₐ[k] Ω')
@@ -87,7 +87,7 @@ def DistCondition : Prop := ∀ (k Ω F : Type) [Field k] [Field Ω] [Field F] [
 
 def ModelInProof : Prop := AlgebraMapCondition fun k F _ _ _ _ X => 2 ≤ genusImpl k F → ∃ n : ℕ, 2 ≤ n ∧ (formallySmoothIsLocalRing X n).Finite ∧
   (mvPolynomialGtBit X (formallySmoothIsLocalRing X n)).Finite ∧ ∀ (k₀ : Type) [Field k₀] [Algebra k₀ k] [IsAlgClosed k₀],
-    mvPolynomialGtBit X (formallySmoothIsLocalRing X n) ⊆ Set.range (algebraMap k₀ k) → SubmoduleSystemBasisSubmoduleRetData k₀ k F
+    mvPolynomialGtBit X (formallySmoothIsLocalRing X n) ⊆ Set.range (algebraMap k₀ k) → DefinedOver k₀ k F
 
 def NodeConditionFrameConditionCondition_2 : Prop := DerivationPderivDivisibility
 def NodeConditionFrameConditionCondition : Prop := DerivationPderivDivisibility → DerivationSubmoduleCondition_3
@@ -112,7 +112,7 @@ def LiftEtaleCoordinatesCondition : Prop := NodeCondition → FamCardCondition
 def DistConditionCondition_3 : Prop := DistCondition
 def RegularModelCondition : Prop := IsClosedIsOpenCondition → PlaceCondition_10 → FlatComapBoundMemSpanData → PlaceValuationIdentityCondition_11 → Sub → ModelInProof
 def ContainsSpecialLinearCondition_6 : Prop := NodeCondition → ModelInProof → FamCardCondition → FrameCondition_18 → GenusCondition_14 → ArithmeticCondition_685 → GenusConditionGenusCondition_5 → GenusConditionPlaceCondition →
-  ArithmeticCondition_681 → ContainsSpecialLinearImpl
-def AbcRelativeFixedDegreeCondition : Prop := NodeCondition → ModelInProof → DistCondition → FrameCondition_18 → GenusCondition_14 → ArithmeticCondition_685 → PrimeCharPCondition
+  ArithmeticCondition_681 → ModuliHeightBound
+def ModuliFieldDescentOfSteps : Prop := NodeCondition → ModelInProof → DistCondition → FrameCondition_18 → GenusCondition_14 → ArithmeticCondition_685 → PrimeCharPCondition
 
 end Arithmetic.ModuliHeights.ArithmeticActionCondition

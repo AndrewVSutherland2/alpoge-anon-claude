@@ -4,7 +4,7 @@ import P.ResidueBoxFamilies.BoxPlaceSplittings.Small
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 
@@ -26,7 +26,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {Γ Δ : σ → Type} [∀ α
 
 theorem actGt_2 {act : ∀ α, Γ α → Δ α → Γ α} {F : ∀ α, FamImpl w (Γ α)} {G : ∀ α, FamImpl w (Δ α)} {δ : σ → ℝ}
     (h : ∀ α, Le (act α) (F α) (G α) (δ α)) :
-    Le (fun a d α => act α (a α) (d α)) (FamImpl.productSubmodules F) (FamImpl.productSubmodules G) (Real.sqrt (∑ α, δ α ^ 2)) := by
+    Le (fun a d α => act α (a α) (d α)) (FamImpl.pi F) (FamImpl.pi G) (Real.sqrt (∑ α, δ α ^ 2)) := by
   refine ⟨fun d => ?_, fun A X modInProof => ?_⟩
   · have hb : ∀ α, Function.Bijective fun a => act α a (d α) := fun α => (h α).1 (d α)
     refine ⟨fun a a' he => funext fun α => (hb α).1 (congrFun he α), fun c => ?_⟩
@@ -76,7 +76,7 @@ theorem actGt_2 {act : ∀ α, Γ α → Δ α → Γ α} {F : ∀ α, FamImpl w
       ⟨ResidueFamilyEstimates.InvLeInvMulLtMulTheory.submoduleMatrix_45 (hActIdentity_8 α) ((F α).fix _ (hM α)), (F α).mean _ (hM α)⟩
     have hN : ∀ α, ∀ y ∈ submoduleMatrix_14 w.A (Z α), IsPolarToInvariants y ∧ IsFixedByStabilizer (Z α) y := fun α y hy =>
       ⟨matrixCondition_2 hy.2, hy.1⟩
-    have hI : Indep (fun ω α => Z α ω) (fun _ : MixedSampleSpace => ()) := AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules overIndep_2.1)
+    have hI : Indep (fun ω α => Z α ω) (fun _ : MixedSampleSpace => ()) := AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi overIndep_2.1)
     have hC : ∀ α, SmulBoxSpanDisjointUnionRightData (submoduleMatrix_14 w.A (Z α)) := fun α => submoduleMatrix_19 w.A (Z α)
     have hr1 := (matrixConditionEqDist (W := w.A.toGaussianGeometry) overIndep_2 hI hC hN hu hvImpl (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.submoduleMatrix_12 (w := w) _)
       (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.submoduleMatrix_12 (w := w) _)).2.2.2

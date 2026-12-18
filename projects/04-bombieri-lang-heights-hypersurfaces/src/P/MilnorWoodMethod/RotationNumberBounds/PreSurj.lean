@@ -20,7 +20,7 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
     calc Real.exp w.re < Real.exp (Real.log r) := Real.exp_lt_exp.mpr hw
       _ = r := Real.exp_log hr
   have hNeInProof : ∀ s ∈ ball (0 : ℂ) r \ {0}, s ≠ 0 := fun s hs => by simpa using hs.2
-  have differentiableOnEqExp : ∀ s ∈ ball (0 : ℂ) r \ {0}, log s ∈ H := by
+  have argumentInProof_397 : ∀ s ∈ ball (0 : ℂ) r \ {0}, log s ∈ H := by
     intro s hs
     have h := hs.1
     rw [mem_ball_zero_iff] at h
@@ -95,7 +95,7 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
       ext s
       constructor
       · rintro ⟨hs, hst⟩
-        refine ⟨log s, ⟨differentiableOnEqExp s hs, ?_⟩, exp_log (hNeInProof s hs)⟩
+        refine ⟨log s, ⟨argumentInProof_397 s hs, ?_⟩, exp_log (hNeInProof s hs)⟩
         show derivationAlgebraicClosure_2 (log s) ∈ t
         rw [← hτ s hs]
         exact hst
@@ -107,7 +107,7 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
     rw [this]
     exact isOpenMap_exp _ ((continuousOn_open_iff hIsOpenEqIsOpenLt_2).mp hContinuousOnEqBy_7 t ht)
   · by_cases hs : s ∈ ball (0 : ℂ) r \ {0}
-    · rw [hτ s hs, hDiteEqLeftIdentity _ (differentiableOnEqExp s hs), hContinuousIdentity]
+    · rw [hτ s hs, hDiteEqLeftIdentity _ (argumentInProof_397 s hs), hContinuousIdentity]
       exact congrArg σ (exp_log (hNeInProof s hs))
     · simp only [τ, ite_eq_right hs, hpre]
 

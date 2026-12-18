@@ -34,7 +34,7 @@ theorem normBoundInProof_180 (L : LieLattice n) (y : MatrixMvPolynomialCondition
   obtain ⟨ε, e0, k⟩ := Metric.eventually_nhds_iff.1 ((c.continuousAt (x := 0)).eventually_ne (y := 0) (by simp [fderivEqZero, valueEqZero]))
   exact ⟨ε, e0, fun e d s => not_lt.1 fun l => d (eq_zero_of_mulVec_eq_zero (k (by rwa [dist_zero_right])) (by
     rw [sub_mulVec, s, one_mulVec, sub_self]))⟩
-theorem normPos_6 (h : y ∈ pts L) : ∃ C, 0 < C ∧ ∀ x ∈ hermitianDomain L y, ‖x‖ ≤ C * -(y ⬝ᵥ isKillingDistinct L ℝ *ᵥ x) := by
+theorem normPos_6 (h : y ∈ periodPoints L) : ∃ C, 0 < C ∧ ∀ x ∈ hermitianDomain L y, ‖x‖ ≤ C * -(y ⬝ᵥ killingMatrix L ℝ *ᵥ x) := by
   obtain ⟨R, intermediateFieldFrame, hR⟩ := normPos_13 (matrixPosDef h)
   obtain ⟨ε, e0, he⟩ := normBoundInProof_180 L y
   obtain ⟨δ, d0, d1, d2⟩ : ∃ δ, 0 < δ ∧ δ ≤ ε ∧ (y ≠ 0 → δ ≤ ‖y‖) := by
@@ -69,7 +69,7 @@ theorem normPos_6 (h : y ∈ pts L) : ∃ C, 0 < C ∧ ∀ x ∈ hermitianDomain
   rw [← mulIdentity_1219] at h2 h4
   have h1 := hR (c.F Real.exp *ᵥ y)
   have h3 := (pow_le_pow_left₀ d0.le prodEqMul 2).trans (hR _)
-  have : -(y ⬝ᵥ isKillingDistinct L ℝ *ᵥ c.F Real.exp *ᵥ y) = y ⬝ᵥ matrixInProof_17 L y *ᵥ c.F Real.exp *ᵥ y := by
+  have : -(y ⬝ᵥ killingMatrix L ℝ *ᵥ c.F Real.exp *ᵥ y) = y ⬝ᵥ matrixInProof_17 L y *ᵥ c.F Real.exp *ᵥ y := by
     generalize c.F Real.exp *ᵥ y = x
     rw [matrixInProof_17, ← matrixIdentity_114 h, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, dotProduct_mulVec y (_)ᵀ, vecMul_transpose, matrixEqY]
   rw [e, (expIdentity_7 c).1, this, div_mul_eq_mul_div, le_div_iff₀ d0]
@@ -83,20 +83,20 @@ theorem normPos_6 (h : y ∈ pts L) : ∃ C, 0 < C ∧ ∀ x ∈ hermitianDomain
   linarith [mul_le_mul_of_nonneg_left h5 h6Impl, mul_le_mul_of_nonneg_right h7 (sq_nonneg δ)]
 theorem isUnitEqResidue : SubmoduleSubmoduleCondition_2 := fun D => by
   obtain ⟨C, C0, h⟩ := normPos_6 D.mem
-  obtain ⟨K, K0, k⟩ := normPos_4 (isKillingDistinct D.L ℝ)
+  obtain ⟨K, K0, k⟩ := normPos_4 (killingMatrix D.L ℝ)
   obtain ⟨N, hN⟩ : ∃ N, N = (D.n * K + 1) * C := ⟨_, rfl⟩
   refine ⟨fun i => round (N * D.y₀ i), fun x m => ?_⟩
   have := Finset.sum_le_card_nsmul Finset.univ (fun i => (round (N * D.y₀ i) - N * D.y₀ i) *
-      (isKillingDistinct D.L ℝ *ᵥ x) i) (K * ‖x‖) fun i _ => (le_abs_self _).trans (by
+      (killingMatrix D.L ℝ *ᵥ x) i) (K * ‖x‖) fun i _ => (le_abs_self _).trans (by
     rw [abs_mul, abs_sub_comm]
     exact (mul_le_of_le_one_left (abs_nonneg _) ((abs_sub_round _).trans (by norm_num))).trans
-      ((norm_le_pi_norm (isKillingDistinct D.L ℝ *ᵥ x) i).trans (k x)))
+      ((norm_le_pi_norm (killingMatrix D.L ℝ *ᵥ x) i).trans (k x)))
   have h' := mul_le_mul_of_nonneg_left (h x m) (show 0 ≤ D.n * K + 1 by positivity)
   rw [← mul_assoc, ← hN] at h'
   simp only [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum, Finset.card_fin, nsmul_eq_mul] at this
   simp only [lamNeZero_2, dotProduct, isAdicCompleteIdeal, zeroLocusGt, Rat.cast_intCast] at h' ⊢
   linarith
-theorem injectivePolynomialMid (h : y ∈ pts L) (p : PpImpl L y b) {B : ℝ} (k : ∀ r : ℝ, ‖exp (ad L ℝ (r • b)) *ᵥ y‖ ≤ B) : b = 0 := by
+theorem injectivePolynomialMid (h : y ∈ periodPoints L) (p : PpImpl L y b) {B : ℝ} (k : ∀ r : ℝ, ‖exp (ad L ℝ (r • b)) *ᵥ y‖ ≤ B) : b = 0 := by
   obtain ⟨c⟩ := mulEqOneCommMatrix (matrixPosDef h) (p.sym h)
   obtain ⟨t, t1, -, e⟩ := spec h p c
   refine e.trans (Finset.sum_eq_zero fun a _ => False.elim ?_)
@@ -115,8 +115,8 @@ theorem linearIndependentIff : LieCastCondition := by
   rw [show isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt t - zeroLocusGt (v *ᵥ t)) = (N : ℝ) • isAdicCompleteIdeal (zeroLocusGt t) - isAdicCompleteIdeal (zeroLocusGt (v *ᵥ t)) from funext fun i => by simp [isAdicCompleteIdeal]] at valuationLtOne_3
   simp only [sub_dotProduct, smul_dotProduct, sub_eq_zero, smul_eq_mul] at valuationLtOne_3
   generalize isAdicCompleteIdeal (zeroLocusGt t) = T at ht valuationLtOne_3
-  obtain ⟨f, hf⟩ : ∃ f : MatrixMvPolynomialCondition D.n ℝ →L[ℝ] ℝ, ∀ x, T ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = f x :=
-    ⟨(toBilin' (isKillingDistinct D.L ℝ) T).toContinuousLinearMap, fun _ => (toBilin'_apply' _ _ _).symm⟩
+  obtain ⟨f, hf⟩ : ∃ f : MatrixMvPolynomialCondition D.n ℝ →L[ℝ] ℝ, ∀ x, T ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = f x :=
+    ⟨(toBilin' (killingMatrix D.L ℝ) T).toContinuousLinearMap, fun _ => (toBilin'_apply' _ _ _).symm⟩
   simp only [lamNeZero_2, hf] at ht valuationLtOne_3
   have cl : IsClosed (D.submoduleSubmodule U y) := (isClosedIdentity D.mem).2.inter
     ((submoduleInProof_2 U).closed_of_finiteDimensional.preimage (continuous_sub_right y))
@@ -144,7 +144,7 @@ theorem linearIndependentIff : LieCastCondition := by
     rw [mulIdentity_3, sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, e, logDetEqMax, mulVec_zero, mulVec_zero, sub_zero]
   refine injectivePolynomialMid (yMemPts hz.1) (mulVecMulVecNegMulVec (yMemPts hz.1) _) (B := -f z) fun r => ?_
   have m := expMemSubmoduleSubmodule nz ((submoduleInProof_2 U).smul_mem r (nz.2.2 a ha))
-  have k : ∀ w, ad D.L ℝ (r • ad D.L ℝ z *ᵥ isAdicCompleteIdeal a) *ᵥ w ∈ LinearMap.ker (toBilin' (isKillingDistinct D.L ℝ) s) := fun w =>
+  have k : ∀ w, ad D.L ℝ (r • ad D.L ℝ z *ᵥ isAdicCompleteIdeal a) *ᵥ w ∈ LinearMap.ker (toBilin' (killingMatrix D.L ℝ) s) := fun w =>
     (toBilin'_apply' _ _ _).trans (by rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, matrixMapSmulEq, smul_mulVec, bs, smul_zero, zero_dotProduct])
   have := (valuationLtOne_3 _ m.2).trans ((toBilin'_apply' _ _ _).symm.trans (mulMemBall (fun w _ => k w) (k z)))
   rw [mul_eq_zero, map_sub, sub_eq_zero] at this

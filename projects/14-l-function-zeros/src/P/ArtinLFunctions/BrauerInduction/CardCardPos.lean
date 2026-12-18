@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 
 @[expose] public section
 
@@ -38,7 +38,7 @@ theorem cardCardPos_2 : SubgroupCardCondition_2 := by
         have := congrArg (fun f => f a) h
         simpa using this
       simpa using sum_hom_units_eq_zero ((Units.coeHom ℂ).comp ψ) hNeInProof
-  simp only [artinLSeries_3, subtypeToMonoidHom]
+  simp only [inducedLinearCharacter, subtypeToMonoidHom]
   rw [← Finset.mul_sum, Finset.sum_comm]
   simp_rw [inner, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hsum,
     ← Nat.card_eq_fintype_card]

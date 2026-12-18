@@ -21,11 +21,11 @@ theorem addIdentity_56 {Γ Δ : Type} [Fintype Γ] [AddCommGroup Γ] [Fintype Δ
   have mvPolynomialLam : IsDeterminedBy (fun ω => E ω - L ω) (pairVariables L E) := by traceDivisibilityY
   have hMulLeQ : IsPolarToInvariants (l • entropyFiltration W Q) := (matrixCondition subalgebraInProof_21.1).smul l
   have mvPolynomialEval_2 : IsFixedByStabilizer Q (l • entropyFiltration W Q) := submoduleMatrix_7 (submoduleMatrix_3 subalgebraInProof_21.1) l
-  have xEqZero : IsFixedByStabilizer (pairVariables L E) (y fun ω => E ω - L ω) := (hy.aevalEqU uD).mono mvPolynomialLam
+  have argumentInProof_444 : IsFixedByStabilizer (pairVariables L E) (y fun ω => E ω - L ω) := (hy.aevalEqU uD).mono mvPolynomialLam
   have submoduleZMod : IsFixedByStabilizer (pairVariables L E) (l • entropyFiltration W E) := submoduleMatrix_7 ((submoduleMatrix_3 subInProof_14.1).mono (submoduleInjective_2 L E)) l
   have sum : (fun ω => L ω + (E ω - L ω)) = E := funext fun ω => add_sub_cancel _ _
-  rw [(entropyFiltration_pair_and_orthogonal_of_indep hESubtypeRange).1, boxIdentity, boxMidIdentityEq (l • entropyFiltration W E), ← indepIndepGtEq logMvPolynomial hMulLeQ mvPolynomialEval_2 xEqZero submoduleZMod,
-    projectionToBaseCongrMatrixEq logMvPolynomial (submoduleInjective L E) hMulLeQ mvPolynomialEval_2 (submoduleMatrixGt xEqZero submoduleZMod), addIdentity_17 hy l (finTwoArrowEquivLinearIndependent hL uD hIndepGtMono.symm),
+  rw [(entropyFiltration_pair_and_orthogonal_of_indep hESubtypeRange).1, boxIdentity, boxMidIdentityEq (l • entropyFiltration W E), ← indepIndepGtEq logMvPolynomial hMulLeQ mvPolynomialEval_2 argumentInProof_444 submoduleZMod,
+    projectionToBaseCongrMatrixEq logMvPolynomial (submoduleInjective L E) hMulLeQ mvPolynomialEval_2 (submoduleMatrixGt argumentInProof_444 submoduleZMod), addIdentity_17 hy l (finTwoArrowEquivLinearIndependent hL uD hIndepGtMono.symm),
     sum]
 
 include h
@@ -33,7 +33,7 @@ omit [NeZero p] [W.IsDense] in
 theorem zModIdentity_30 {q m : ℕ} [NeZero q] [NeZero m] (hq : Real.log q ≤ s.J) {X : MixedSampleSpace → ZMod q}
     {E : MixedSampleSpace → ZMod m} {Q : MixedSampleSpace → Fin (q / m)} (hX : Loc X) (hu : Loc (pairVariables E Q))
     (hpr : eventProbability (fun ω => lieLeNorm X ω ≠ lieLeNorm E ω + m * (Q ω : ℕ)) ≤ s.J⁻¹ ^ 3) :
-    dist (entropyFiltration W X) (entropyFiltration W (pairVariables E Q)) ≤ 2 * zilberPinkHeightsIdentity s := by
+    dist (entropyFiltration W X) (entropyFiltration W (pairVariables E Q)) ≤ 2 * entropyDistBound s := by
   let f : ZMod m × Fin (q / m) → ℕ := fun e => e.1.val + m * e.2
   have lt : ∀ e, f e < q := fun e => show e.1.val + m * e.2 < q by
     nlinarith [e.1.val_lt, Nat.mul_le_mul_left m e.2.isLt, Nat.mul_div_le q m]
@@ -43,18 +43,18 @@ theorem zModIdentity_30 {q m : ℕ} [NeZero q] [NeZero m] (hq : Real.log q ≤ s
     (ZMod.val_injective m (by rw [← (u e).2, h, (u e').2]))
     (Fin.ext (by rw [← (u e).1, h, (u e').1]))
   let Z : MixedSampleSpace → ZMod q := fun ω => (f (pairVariables E Q ω) : ZMod q)
-  have statement_eq_proof_type : entropyFiltration W (pairVariables E Q) = entropyFiltration W Z := by
+  have argumentInProof_159 : entropyFiltration W (pairVariables E Q) = entropyFiltration W Z := by
     refine leAntisymmSetoidBoundEq (fun ω ω' e => inj ?_) (fun ω ω' e => by simp only [Z, e])
     rw [← Nat.mod_eq_of_lt (lt _), ← Nat.mod_eq_of_lt (lt (pairVariables E Q ω'))]
     exact (ZMod.natCast_eq_natCast_iff' _ _ q).1 e
   have card : ∀ Y : MixedSampleSpace → ZMod q, (Set.range Y).ncard ≤ q := fun Y =>
     (Set.ncard_le_ncard (Set.subset_univ _)).trans (by simp [Set.ncard_univ])
-  rw [statement_eq_proof_type]
+  rw [argumentInProof_159]
   refine distLeMul_14 (by linarith [h.powBoundInProof_9]) hX (hu.comp fun e => (f e : ZMod q)) (card X) (card Z) hq
     ((measureRealMonoSubmoduleLe fun ω hNeInProof heq => hNeInProof ?_).trans hpr)
   rw [← zModIdentity_13 X ω, heq]; simp [Z, f, lieLeNorm]
 
-theorem maximalIdealIdentity_2 {T : TowerConstantsImpl W n s.lam s.subringMembership} {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q]
+theorem maximalIdealIdentity_2 {T : DigitLevelRules W n s.lam s.subringMembership} {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q]
     (hq : Real.log q ≤ s.J) (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hle : p ^ n ≤ q) {ρ : ℝ≥0}
     (hρ : 1 ≤ ρ) (hLamBound_4 : ρ ≤ s.lam)
     {X' : MixedSampleSpace → ZMod q} {V : MixedSampleSpace → ℤ} (hX : IsUniformLocal X') (hi : Indep X' V) {m : ℝ}
@@ -95,12 +95,12 @@ theorem maximalIdealIdentity_2 {T : TowerConstantsImpl W n s.lam s.subringMember
     (hSubmoduleMatrixIdentity_60.mono (submoduleInjective _ (submoduleInProof_2 (p ^ n) V)))
   have hSubmoduleIdentity_85 : IsDeterminedBy (submoduleInProof_2 (p ^ n) V) (pairVariables L V) := by traceDivisibilityY
   have d₂ : dist (projFixedByStabilizer V (ρ • T.q j (fun ω => E ω - submoduleInProof_2 (p ^ n) V ω) ⊞₂ s.lamIdentity • entropyFiltration W (pairVariables E Q)))
-      (shiftProj W s.lamIdentity (fun E' => ρ • T.q j E') L) ≤ ρ * (2 * 0 + 4 * hiN s.subringMembership s.lam * zilberPinkHeightsIdentity s) := by
+      (shiftProj W s.lamIdentity (fun E' => ρ • T.q j E') L) ≤ ρ * (2 * 0 + 4 * hiN s.subringMembership s.lam * entropyDistBound s) := by
     rw [← addIdentity_56 hy s.lamIdentity hESubtypeRange_2 affineInProof (hESubtypeRange.mono (submoduleInjectiveSubmodule _) (submoduleInjective L V)), resEq hIndepEqMono_31 fVImpl hSubmoduleMatrixIdentity_51,
       ← resEq hESubtypeRange hSubmoduleIdentity_85 hSubmoduleMatrixIdentity_51, ← resEq hESubtypeRange (submoduleInjective L V) primeInProof]
     refine (distBound_12 _ _ _).trans ((distBound_18 _ _ _).trans_eq (RadialMetricAction.distIdentity _ _ _) |>.trans
       (mul_le_mul_of_nonneg_left
-        (isOpenMemTarget hJImpl hl (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) eqvInProof_53 uD ?_) ρ.2))
+        (dist_le_of_eventProbability_le hJImpl hl (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) eqvInProof_53 uD ?_) ρ.2))
     exact (measureRealMonoSubmoduleLe fun ω hA hB => hA (by rw [hB])).trans (lieInProof_7.trans (by linarith))
   have d₃ : dist (shiftProj W s.lamIdentity (fun E' => ρ • T.q j E') L) (s.lamIdentity • T.G (j + 1) L) ≤
       √(s.lam ^ 2 / ρ) := (le_abs_self _).trans (Real.abs_le_sqrt (T.hLamGt j hj ρ hρ L affineInProof).2)
@@ -108,7 +108,7 @@ theorem maximalIdealIdentity_2 {T : TowerConstantsImpl W n s.lam s.subringMember
     fun ω e e' ne => ne ((not_not.1 e).trans (not_not.1 e').symm)).trans (by linarith)
   have rationalInProof_4 := (RadialMetricAction.distIdentity s.lamIdentity (T.G (j + 1) L) (T.G (j + 1) optionInProof_2)).trans_le
     (mul_le_mul_of_nonneg_left
-      (isOpenMemTarget hJImpl hl (T.eqvReflSubmoduleMatrix (j + 1) hj).eqv (oneSmulGe (T.diffHj (j + 1) hj)) affineInProof idealSpan_49.1 hPowEqAddBound_4) s.lamIdentity.2)
+      (dist_le_of_eventProbability_le hJImpl hl (T.eqvReflSubmoduleMatrix (j + 1) hj).eqv (oneSmulGe (T.diffHj (j + 1) hj)) affineInProof idealSpan_49.1 hPowEqAddBound_4) s.lamIdentity.2)
   have hRedIdentity_3 := zModIdentity_30 (W := W) h hq setoidInProof_20.1 hESubtypeRange_2.1 (hPowIdentity_557.trans (by linarith))
   have hl₂ : 2 ≤ s.lam := by linarith [h.powBoundInProof_15, h.hLe_6]
   have hGLeLamIdentity : (s.lamIdentity : ℝ) = s.lam := Real.coe_toNNReal _ (by linarith)
@@ -117,8 +117,8 @@ theorem maximalIdealIdentity_2 {T : TowerConstantsImpl W n s.lam s.subringMember
   have hhi : (hiN s.subringMembership s.lam : ℝ) ≤ 2 * s.lam := by
     rw [hiN, Real.coe_toNNReal', ArithmeticProofFramework.ResidueGeometry.hiEnd]; exact max_le (by nlinarith) (by linarith)
   have k₀ := valueNonneg_23 s
-  have B : s.lam * zilberPinkHeightsIdentity s ≤ 32⁻¹ := by nlinarith [h.powLePowRightLeTransLe, mul_nonneg (by linarith : 0 ≤ s.lam) k₀]
-  have C : (ρ : ℝ) * hiN s.subringMembership s.lam * zilberPinkHeightsIdentity s ≤ s.lam * (2 * s.lam) * zilberPinkHeightsIdentity s :=
+  have B : s.lam * entropyDistBound s ≤ 32⁻¹ := by nlinarith [h.powLePowRightLeTransLe, mul_nonneg (by linarith : 0 ≤ s.lam) k₀]
+  have C : (ρ : ℝ) * hiN s.subringMembership s.lam * entropyDistBound s ≤ s.lam * (2 * s.lam) * entropyDistBound s :=
     mul_le_mul_of_nonneg_right (mul_le_mul hLamBound_4 hhi (by positivity) (by linarith)) k₀
   refine ((dist_triangle _ _ _).trans (add_le_add ((dist_triangle4 _ _ _ _).trans
     (add_le_add (add_le_add ((distBound_12 V _ _).trans ((distBound_17 _ _ _).trans_eq
@@ -133,7 +133,7 @@ theorem symDistinct {x x' : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} {X Y 
     (hi : Indep E' fun ω => X ω + Q * Y ω) (hSubmoduleDistinct_2 : eventProbability (fun ω => E' ω ≠ submoduleInProof_2 _ Y ω) ≤ s.J⁻¹ ^ 5) :
     ∃ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) ∧ eventProbability (fun ω => E₁ ω ≠ submoduleInProof_2 _ X ω ∨ E₂ ω ≠ submoduleInProof_2 _ Y ω) ≤ 3 * s.J⁻¹ ^ 5 ∧
       ∀ E, FilterPrimesPrimesCondition s E (fun ω => X ω + Q * Y ω) →
-        dist (projFixedByStabilizer (fun ω => X ω + Q * Y ω) (x (isHomogeneousMemAlgebraMap E₁ E₂ Q) ⊞₂ x' E₂)) (x E) ≤ 8 * zilberPinkHeightsIdentity s := by
+        dist (projFixedByStabilizer (fun ω => X ω + Q * Y ω) (x (isHomogeneousMemAlgebraMap E₁ E₂ Q) ⊞₂ x' E₂)) (x E) ≤ 8 * entropyDistBound s := by
   obtain ⟨p₄, h4⟩ := h.ncardCard 3; obtain ⟨p₅, h5⟩ := h.ncardCard 4
   have hJImpl := h.powBoundLamLe; have hl := h.logBound_27
   have dualInProof_2 : IsDeterminedBy (submoduleInProof_2 (p ^ n) fun ω => X ω + Q * Y ω) fun ω => X ω + Q * Y ω := by traceDivisibilityY
@@ -150,7 +150,7 @@ theorem symDistinct {x x' : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} {X Y 
   rw [hZModIdentity_75, boxMidIdentityEq, projectionToBaseCongrMatrixEq hLieDual.symm (submoduleInjective_2 L _) (hx'.isCentered E' eInProof) (hx'.eqv.aevalEqU eInProof)
     ((hx.eqv.aevalEqU affineInProof).mono (submoduleInjective L _))]
   have d₁ := distLeAdd_6 hJImpl hl hx.eqv (oneSmulGe le) affineInProof hi.2.1 dualInProof_2 hLieIdentity_2 (by linarith)
-  have d₂ := isOpenMemTarget hJImpl hl hx.eqv (oneSmulGe le) affineInProof hE.1 ((addBound_5 hLieIdentity_2 hE.2
+  have d₂ := dist_le_of_eventProbability_le hJImpl hl hx.eqv (oneSmulGe le) affineInProof hE.1 ((addBound_5 hLieIdentity_2 hE.2
     fun ω e e' => fun ne => ne ((not_not.1 e).trans (not_not.1 e').symm)).trans (by linarith))
   rw [dist_comm] at d₁; simp only [NNReal.coe_one] at d₁ d₂
   linarith [dist_triangle (projFixedByStabilizer (fun ω => X ω + Q * Y ω) (x L)) (x L) (x E)]

@@ -23,7 +23,7 @@ theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : Ad
     (mapDomainEqDegree : Transcendental F w) (top : adjoin F {w} = ⊤) (torZMod : u = w ∨ u = w⁻¹) (hS : ∀ b ∈ S, b ≠ 0 → b ∈ T) (addBound_2 : MvPolynomialTotalDegreeCondition k T A β h)
     (hA : ∀ y, y ∈ A' ↔ y = w ∨ y = algebraMap F K β * w ∨ (∃ c ∈ A, algebraMap F K c = y) ∨ ∃ b ∈ S, u / (u - algebraMap F K b) = y) :
     MvPolynomialTotalDegreeCondition k (algebraMap F K '' T ∪ (fun b => u - algebraMap F K b) '' S) A' (algebraMap F K β * w) (Sum.elim (algebraMap F K ∘ h) fun _ : Fin 1 => w) := by
-  have finsuppStrictBound : w ≠ 0 := fun e => mapDomainEqDegree (e ▸ isAlgebraic_zero)
+  have argumentInProof_399 : w ≠ 0 := fun e => mapDomainEqDegree (e ▸ isAlgebraic_zero)
   have submoduleInProof_36 : Transcendental F u := by
     rcases torZMod with rfl | rfl
     exacts [mapDomainEqDegree, fun a => mapDomainEqDegree (IsAlgebraic.inv_iff.1 a)]
@@ -37,7 +37,7 @@ theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : Ad
     | inl i => exact maxLeMaxRightMap _ (addBound_2.mem.2.2 i)
     | inr i => exact m1
   have up : ∀ c, subalgebraInProof k A c → subalgebraInProof k A' (algebraMap F K c) := fun c p O o m => p (O.comap (algebraMap F K)) (overComap o) fun b q => m _ (maxLeMaxRightMap b q)
-  refine ⟨⟨(hA _).2 (.inr (.inl rfl)), mul_ne_zero hValuePos_27 finsuppStrictBound, heightLeExp⟩, fun O o m b => ?_, ?_⟩
+  refine ⟨⟨(hA _).2 (.inr (.inl rfl)), mul_ne_zero hValuePos_27 argumentInProof_399, heightLeExp⟩, fun O o m b => ?_, ?_⟩
   · have valuationLePow_2 : O.valuation w = 1 := zModMatrix (m _ m1) (m _ (maxLeMaxRightMap _ addBound_2.mem.1)) (by rw [mul_comm]; exact b)
     have hValuationIdentity_15 : ∀ τ ∈ T ∪ range h, O.valuation (algebraMap F K τ) = 1 := fun τ p => (comapIffValuation_3 _).1
       (addBound_2.unit (O.comap (algebraMap F K)) (overComap o) (fun c q => m _ (maxLeMaxRightMap c q)) ((comapIffValuation_3 _).2 (zModMatrix (m _ (maxLeMaxRightMap _ addBound_2.mem.1)) (m _ m1) b)) τ p)
@@ -80,12 +80,12 @@ theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : Ad
       rw [this]
       refine add_mem ?_ (up _ (q (.inl rfl)) O o m)
       rcases p1 with p | p
-      · rw [p, div_self finsuppStrictBound]
+      · rw [p, div_self argumentInProof_399]
         exact one_mem _
       · rw [p, zero_div]
         exact zero_mem _
     have o : Over k O := pa.2.elim fun _ q => q.elim fun _ q => elimBound_3 q.1
-    obtain ⟨e, he⟩ := mulIdentity_9 δ finsuppStrictBound torZMod p1
+    obtain ⟨e, he⟩ := mulIdentity_9 δ argumentInProof_399 torZMod p1
     refine (subgroupInProof_5 k K fg _ A' O δ pa).1 (Algebra.adjoin k s) submoduleValuationSubring hAdjoinEqTop_2 (fun x m => ⟨intermediateFieldGt o (fun y spanUniv_3 => ?_) m, adjoinLeSubmodule δ (fun y spanUniv_3 => ?_) m⟩) a trivial (ia O o pa.1)
     · rcases (hs y).1 spanUniv_3 with rfl | ⟨c, q, rfl⟩ | ⟨b, q, rfl⟩
       exacts [pa.1 _ m1, up c q O o pa.1, pa.1 _ (modelInProof b q)]

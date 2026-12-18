@@ -6,8 +6,8 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.subgroupInProof_6
 open Matrix PureShimura.L PureShimura.E.IsRegularIsAdicCompleteCondition Module Filter NumberField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (valuationSubringInProof subringInProof_5)
 open InvariantKernel (matrixInProof_8)
 open A (normIff normBoundInProof_3 adjugateMatrixIffNorm adjoinLeSubmodule normalizerIffMul iffAndCongrLeftMulVecMulVec submatrixIdentity_3 addLeMax_4)
@@ -37,7 +37,7 @@ theorem inlGtInr (s : D.Sub V) (h : D.MatrixSubmoduleCondition V N) (n : ¬ l �
     ⟨by rwa [e, smul_mulVec, ← mulVec_smul], by
       rwa [sub_mulVec, smul_mulVec, one_mulVec, smul_inv_smul₀ inlInr_2, mulVec_smul, ← smul_mulVec, show _ • AdelicGaloisAction.isAlgebraicIff P = π from e.symm] at v⟩
   have b : ∀ x ∈ V, π *ᵥ x = x := fun x m => (sub_eq_zero.1 (AdelicGaloisAction.matrixLeBot p ⟨sub_mem m (a x).1, (a x).2⟩)).symm
-  have c : ∀ x y, x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ π *ᵥ y = (π *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ π *ᵥ y := fun x y => by
+  have c : ∀ x y, x ⬝ᵥ killingMatrix D.L ℚ *ᵥ π *ᵥ y = (π *ᵥ x) ⬝ᵥ killingMatrix D.L ℚ *ᵥ π *ᵥ y := fun x y => by
     have := AdelicGaloisAction.matrixIff_16.1 (a x).2 _ (a y).1
     rwa [AdelicGaloisAction.lamNeZero_2, sub_dotProduct, sub_eq_zero] at this
   refine ⟨idealEqFinrank ℚ_[l] π, (normIff zero_le_one).2 ?_, (map_mul _ _ _).symm.trans (congrArg _ (ext_iff_mulVec.2 fun x =>

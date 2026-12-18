@@ -4,7 +4,7 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory
 
 variable {R : Type} [CommRing R] (ν : RingSeminorm R) {r : ℝ}
 
@@ -193,4 +193,4 @@ theorem coeffBound_4 (hν : ν 1 ≤ 1) (hr : 0 < r) {W V : PowerSeries R} (hWV 
     _ ≤ 1 + 1 / 2 := add_le_add (inrInlLeOne ν hν n) (hW n)
     _ ≤ 2 := by norm_num
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory

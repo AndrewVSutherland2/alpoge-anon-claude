@@ -13,23 +13,23 @@ namespace ArtinLSeries.RpowPosOfPosNEqTheory
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
 
-theorem subalgebraBound_17 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B C : ℝ) : ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem subalgebraBound_17 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B C : ℝ) : ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       2 * |C| * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * (subalgebraInProof.sc.n : ℝ) ^ 2 * (((subalgebraInProof.K + 2 : ℕ) : ℝ) + 1) *
           Real.log R.q₀ * Real.exp (-(Real.log R.q₀ - Real.log subalgebraInProof.x) / 10) ≤
         1 / (3 * Real.sqrt subalgebraInProof.x) := by
   have key : ∀ (F E x P e n K l : ℝ), 0 ≤ F → 0 ≤ E → 1 ≤ x → 48 * F * (1 + E) ≤ x → 1 ≤ P → 0 ≤ e →
       P * e * x ^ 9 ≤ 1 → 0 ≤ n → n ≤ 2 * x → 0 ≤ K → K ≤ 4 * x * P → 0 ≤ l → l ≤ (1 + E) * x →
       F * n ^ 2 * K * l * e ≤ 1 / (3 * Real.sqrt x) := by
-    intro F E x P e n K l hF hE hx hxF hP he0 he hn0Impl hn hK0 hK hAlgebraMapNeZero hl
+    intro F E x P e n K l hF hE hx hxF hP he0 he hn0Impl hn hK0 hK argumentInProof_405 hl
     have hx0 : 0 ≤ x := by linarith
     have hPe : 0 ≤ P * e := mul_nonneg (by linarith) he0
     have hn2 : n ^ 2 ≤ (2 * x) ^ 2 := pow_le_pow_left₀ hn0Impl hn 2
     have h1 : F * n ^ 2 * K * l * e ≤ F * (2 * x) ^ 2 * (4 * x * P) * ((1 + E) * x) * e := by
       apply mul_le_mul_of_nonneg_right _ he0
-      apply mul_le_mul _ hl hAlgebraMapNeZero (by positivity)
+      apply mul_le_mul _ hl argumentInProof_405 (by positivity)
       apply mul_le_mul (mul_le_mul_of_nonneg_left hn2 hF) hK hK0 (by positivity)
     have hsq : Real.sqrt x ≤ x := by
       calc Real.sqrt x ≤ Real.sqrt (x ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
@@ -77,11 +77,11 @@ theorem subalgebraBound_17 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElemen
     have h2 : subalgebraInProof.x ^ a ≤ subalgebraInProof.x * subalgebraInProof.x ^ a := le_mul_of_one_le_left hPosOfMulPosRightIdentity.le hx1
     linarith
   have hn : (subalgebraInProof.sc.n : ℝ) ≤ 2 * subalgebraInProof.x := by
-    rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]
+    rw [subalgebraInProof.scales.n_eq]
     have := Nat.ceil_lt_add_one hx0.le
     linarith
   have hNormEqNormPosIff : (0 : ℝ) < R.q₀ := by exact_mod_cast R.primeInProof_2.pos
-  have hAlgebraMapNeZero : 0 ≤ Real.log R.q₀ := Real.log_nonneg (by exact_mod_cast R.primeInProof_2.one_lt.le)
+  have argumentInProof_405 : 0 ≤ Real.log R.q₀ := Real.log_nonneg (by exact_mod_cast R.primeInProof_2.one_lt.le)
   have hlowImpl : ((a + 12) * (cH : ℝ) + 10 * (a + 8)) * Real.log subalgebraInProof.x ≤ Real.log R.q₀ := by
     rw [← Real.log_rpow hx0]
     exact Real.log_le_log (Real.rpow_pos_of_pos hx0 _) R.hSubalgebraBound_2
@@ -100,6 +100,6 @@ theorem subalgebraBound_17 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElemen
     nlinarith [mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ a + 12) (by linarith : (0 : ℝ) ≤ (cH : ℝ) - 1)) ht0Impl,
       mul_nonneg ha ht0Impl]
   exact key _ _ _ _ _ _ _ _ (by positivity) hE hx1 hAevalEqRange hP1 (Real.exp_pos _).le he (Nat.cast_nonneg _) hn
-    (by positivity) hK hAlgebraMapNeZero hl
+    (by positivity) hK argumentInProof_405 hl
 
 end ArtinLSeries.RpowPosOfPosNEqTheory

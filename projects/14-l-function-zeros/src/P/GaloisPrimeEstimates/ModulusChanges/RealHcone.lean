@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.ModulusChanges.SpanUniv
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData}
@@ -175,7 +175,7 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
     PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hLamMembership hSLeSubmoduleCompletion hHt (by linarith), ?_⟩
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) s (fun _ => ε₀)
     (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule (e i).2) (Z i o)) →
-      dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.coneImpl P sc.n (a (e i)) E) ≤ e₀)
+      dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.localDigitFiltration P sc.n (a (e i)) E) ≤ e₀)
     fun i hi => (J i).names (Z i) (hZImpl i hi)
   simp only [Finset.sum_const, nsmul_eq_mul] at hCardEqStep
   have hsN : (s.card : ℝ) ≤ N := by exact_mod_cast hs
@@ -191,15 +191,15 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
     rw [hV i hi] at h1
     convert h1 using 4 with o
     exact congrArg (w.fractionRingAlgebraMap P sc.n) (w.toExtOneSmulEq (e i).2 (Z i) o)
-  calc dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i))
+  calc dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i))
       = dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i)))
-          (boxSum s fun i => w.derivationInProof.coneImpl P sc.n (a (e i)) (E (e i))) :=
+          (boxSum s fun i => w.derivationInProof.localDigitFiltration P sc.n (a (e i)) (E (e i))) :=
         congrArg (fun z => dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) z) hci.symm
     _ ≤ dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) (boxSum s fun i => w.polynomialIdentity P ((J i).Y (Z i))) +
           dist (boxSum s fun i => w.polynomialIdentity P ((J i).Y (Z i)))
-            (boxSum s fun i => w.derivationInProof.coneImpl P sc.n (a (e i)) (E (e i))) := dist_triangle _ _ _
+            (boxSum s fun i => w.derivationInProof.localDigitFiltration P sc.n (a (e i)) (E (e i))) := dist_triangle _ _ _
     _ ≤ (20 * N * e₀ + sc.e / 2) +
-          ∑ i ∈ s, dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.coneImpl P sc.n (a (e i)) (E (e i))) :=
+          ∑ i ∈ s, dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.localDigitFiltration P sc.n (a (e i)) (E (e i))) :=
         add_le_add hm (distBound_7 _ _ _)
     _ ≤ (20 * N * e₀ + sc.e / 2) + ∑ i ∈ s, e₀ := by
         gcongr with i hi
@@ -237,21 +237,21 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.g {ν : Type} [Fintype ν] [D
       rw [e1, hgEImpl (α, τ')]
       exact hE.2 α τ'
     have h1 := hQ E' hByIdentity_25
-    have hcone : ∀ i, w.derivationInProof.coneImpl P sc.n (a i) (E i) = g • w.derivationInProof.coneImpl P sc.n (a i) (E' i) := by
+    have hcone : ∀ i, w.derivationInProof.localDigitFiltration P sc.n (a i) (E i) = g • w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i) := by
       intro i
-      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl]
+      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration]
       split_ifs with h7
       · rw [← (w.derivationInProof.core P).submoduleLocEq g,
           (ZeroFreeHalfPlane.Cone.spanRange_4 (w.derivationInProof.sys P h7) (ha i)).eqv g (E' i) ((hHyx i).locInProof g⁻¹), hgEImpl i]
       · exact (valueEqZero_4 g).symm
-    have prodMulDistribHprod : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) =
-        g • boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i) := by
+    have prodMulDistribHprod : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) =
+        g • boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i) := by
       rw [spanIdentity_2]; simp only [hcone]
     rw [w.polynomialIdentityIdentity_6 hP g x]
-    calc dist (g • w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i))
-        = dist (g • w.polynomialIdentity P x) (g • boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i)) :=
+    calc dist (g • w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i))
+        = dist (g • w.polynomialIdentity P x) (g • boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i)) :=
           congrArg (fun z => dist (g • w.polynomialIdentity P x) z) prodMulDistribHprod
-      _ = dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i)) :=
+      _ = dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i)) :=
           _root_.dist_smul g _ _
       _ ≤ sc.e := h1
 
@@ -277,8 +277,8 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.filterLeDist {ν : Type} [Fin
       (addBound_297 (E (α, τ')) (fun v => w.fractionRingAlgebraMap P sc.n (τ' • v)) (V α) (V' α)).trans
         (by linarith [hEV α τ', hVV α])⟩
     calc dist (w.polynomialIdentity P x) (w.polynomialIdentity P x')
-        ≤ dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) +
-            dist (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) (w.polynomialIdentity P x') :=
+        ≤ dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) +
+            dist (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) (w.polynomialIdentity P x') :=
           dist_triangle _ _ _
       _ ≤ sc.e + sc.e := add_le_add h1 ((dist_comm _ _).trans_le h2)
       _ = 2 * sc.e := by ring
@@ -294,4 +294,4 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.filterLeDist {ν : Type} [Fin
   rw [hsq] at hd
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

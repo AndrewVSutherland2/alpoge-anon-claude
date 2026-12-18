@@ -17,7 +17,7 @@ namespace LtMulDivSuccLogMonoRightTheory
 variable {V : Val} {frameInProof : Frame} {T h i₀ i₁ K : ℕ}
 
 lemma subgroupIffMatrix {b μ e A E D k₀ W₀ v₁ : ℕ} (H : GenElimCondition V frameInProof T h i₀ i₁ K b μ e A E D k₀ W₀ v₁) (hF : frameInProof.Flat i₀ i₁ h)
-    (K1 : 1 ≤ K) (valueNeZero_2 : 0 < μ) (cardInProof_2 : e ≤ E) (A2 : 2 ≤ A) (hD : 4000 * (b + 1) ≤ D) (j : ℕ) : ∀ i W k, i₀ ≤ i →
+    (K1 : 1 ≤ K) (argumentInProof_443 : 0 < μ) (cardInProof_2 : e ≤ E) (A2 : 2 ≤ A) (hD : 4000 * (b + 1) ≤ D) (j : ℕ) : ∀ i W k, i₀ ≤ i →
     i + j * E ≤ i₁ → k < μ ^ j → k ≤ T → W₀ ≤ W → v₁ ≤ integralIdentity W k → A ^ j * D * integralIdentity W k ≤ 2 ^ T →
     CardBoxCondition frameInProof T h i ⟨j * E, K * (A ^ j * D * integralIdentity W k), K * (A ^ j * D * integralIdentity W k) * (k₀ + 1) ^ 2, 0, A ^ j * D * integralIdentity W k⟩
       W (2 ^ (2 * k)) (b * k) := by
@@ -50,7 +50,7 @@ lemma subgroupIffMatrix {b μ e A E D k₀ W₀ v₁ : ℕ} (H : GenElimConditio
         _ = _ := by ring
     rw [add_one_mul] at hi'
     have B' := B _ (by simpa only [add_assoc] using hi') (ih (i + e) W' (k / μ) (by omega) (by omega)
-      ((Nat.div_lt_iff_lt_mul valueNeZero_2).2 hk) ((Nat.div_le_self _ _).trans hT) (hW.trans w1Impl) (hvImpl.trans w2Impl) (by omega))
+      ((Nat.div_lt_iff_lt_mul argumentInProof_443).2 hk) ((Nat.div_le_self _ _).trans hT) (hW.trans w1Impl) (hvImpl.trans w2Impl) (by omega))
     refine CardBoxCondition.mono B' ?_ (frameFlat hF hi (by simpa only [add_one_mul] using hi')) le_rfl le_rfl le_rfl
     generalize A ^ (j + 1) * D * integralIdentity W k = y, A ^ j * D * integralIdentity W' (k / μ) = y', D * integralIdentity W k = y'' at *
     have a3 : y' + y'' ≤ y := by omega

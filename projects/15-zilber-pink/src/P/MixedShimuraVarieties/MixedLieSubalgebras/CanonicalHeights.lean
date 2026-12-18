@@ -7,22 +7,22 @@ noncomputable section
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace MixedSiegelBounds
 open SiegelModularVarieties OptimalSubvarieties NumberField
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E rBound)
+open SiegelOptimalBounds (IsLarge E rBound)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast matrixInProof_2 rtImpl)
-def ValuationConditionSubCondition_2 : Prop := ∀ g M c 𝒯, OptimalSubvarieties.ValuationCondition g M c 𝒯 → ∀ (r : ℕ) (𝔲 : OptimalSubvarieties.Sub r) R, ContainsSpecialLinearImpl R → g ≤ R → r ≤ R → M ≤ R →
+def ValuationConditionSubCondition_2 : Prop := ∀ g M c 𝒯, OptimalSubvarieties.ValuationCondition g M c 𝒯 → ∀ (r : ℕ) (𝔲 : OptimalSubvarieties.Sub r) R, IsLarge R → g ≤ R → r ≤ R → M ≤ R →
   (∀ S ∈ 𝔲, S.IsSymm) → SubmoduleSpanCondition 𝔲 R → ∃ D : distLeAdd g r M 𝔲, D.n ≤ E 4 R ∧ ∀ i, (D.α i).degree ≤ E 4 R
-def SubringConditionSubmoduleSubmodule : Prop := SubringCondition_11 6 fun g r M 𝔲 D R => ∀ p ∈ detEqUniv g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p, matrixInProof_2 M 𝔲 T ∧
+def SubringConditionSubmoduleSubmodule : Prop := SubringCondition_11 6 fun g r M 𝔲 D R => ∀ p ∈ upperLeftSiegelDomain g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p, matrixInProof_2 M 𝔲 T ∧
   ∀ (k : snocLast) [NumberField k], ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → (∀ i, rtImpl (D.θ T) i ∈ k) →
     (∀ i, IsAlgebraic ℚ (rtImpl (OptimalSubvarieties.co M T) i)) ∧ (ThetaGaloisOrbits.numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T))).ncard ≤ E 9 R
 def SubmoduleSpanCondition_15 : Prop := ∀ (g r : ℕ) (𝔲 : OptimalSubvarieties.Sub r) R, SubmoduleSpanCondition 𝔲 R → ∀ (𝔩 : Lie (g + r)) N, (∀ A ∈ 𝔩, LowLieCondition A) → TotalDegreeCondition 𝔩 N →
   TotalDegreeCondition (detNeAlgebraMap g 𝔲 ⊔ 𝔩) (N + R)
-theorem repEqTop.factorialBound {k g r M R : ℕ} (l : subringInProof k g M) (h : repEqTop g r M R) : ContainsSpecialLinearImpl R ∧ g ≤ R ∧ r ≤ R ∧ M ≤ R :=
+theorem repEqTop.factorialBound {k g r M R : ℕ} (l : subringInProof k g M) (h : repEqTop g r M R) : IsLarge R ∧ g ≤ R ∧ r ≤ R ∧ M ≤ R :=
   ⟨(l.arithmeticAllDegreesForm_3.E 95).mono h.1, by have := h.2; omega, by have := h.2; omega, (rBound 95 M).trans h.1⟩
 end MixedSiegelBounds
 
 namespace OptimalSubvarieties.PolynomialBounds
 open Matrix Complex SiegelModularVarieties
-open SiegelOptimalBounds (E ContainsSpecialLinearImpl Le)
+open SiegelOptimalBounds (E IsLarge Le)
 variable {g r : ℕ}
 theorem oneMulVecSubmodule {𝔩 : Lie (g + r)} {N : ℕ} (h : SubmoduleSpanCondition 𝔩.toSubmodule N) : TotalDegreeCondition 𝔩 N :=
   ⟨1, fun _ => one_mulVec _, h.trans (Submodule.span_mono fun A ⟨a, B, b, e⟩ => ⟨a, B, b, by
@@ -64,7 +64,7 @@ def canonicalHeights_3 (o : Ox r) : subalgebraInProof_3 r ℚ →ₗ[ℚ] ℚ wh
   toFun S := inlIdentity o ⬝ᵥ S *ᵥ inlIdentity o
   map_add' a b := by simp [add_mulVec]
   map_smul' c a := by simp [smul_mulVec]
-theorem smoothHypersurfacesCanonical (o : Ox r) : SmoothHypersurfacesImpl 1 (canonicalHeights_3 o) := iffMatrixMono.2 fun i j => by
+theorem smoothHypersurfacesCanonical (o : Ox r) : IntCoeffBounded 1 (canonicalHeights_3 o) := iffMatrixMono.2 fun i j => by
   have e : canonicalHeights_3 o (single i j 1) = inlIdentity o i * inlIdentity o j := by
     change inlIdentity o ⬝ᵥ single i j 1 *ᵥ inlIdentity o = _
     rw [single_mulVec, one_mul]; exact dotProduct_single _ _ _
@@ -78,7 +78,7 @@ theorem smoothHypersurfacesCanonical (o : Ox r) : SmoothHypersurfacesImpl 1 (can
 theorem cardLeMul_12 (r : ℕ) : Fintype.card (ThetaGaloisOrbits.PrimrecConstCondition r) ≤ r * r := (Fintype.card_subtype_le _).trans (by simp)
 theorem cardLeAdd_21 (r : ℕ) : Fintype.card (Ox r) ≤ r * r + 1 := by
   rw [Fintype.card_option]; exact Nat.add_le_add_right (cardLeMul_12 r) 1
-theorem uLeCard {𝔲 : Sub r} {R : ℕ} (hB : ContainsSpecialLinearImpl R) (hr : r ≤ R) (h : SubmoduleSpanCondition 𝔲 R) : ∃ (K : ℕ) (t : Set (Ox r → ℤ)),
+theorem uLeCard {𝔲 : Sub r} {R : ℕ} (hB : IsLarge R) (hr : r ≤ R) (h : SubmoduleSpanCondition 𝔲 R) : ∃ (K : ℕ) (t : Set (Ox r → ℤ)),
     K ≤ E 2 R ∧ (∀ a ∈ t, ∀ o, (a o).natAbs ≤ K) ∧
       ∀ a, a ∈ AddSubgroup.closure t ↔ ∀ v ∈ C.subgroupEquiv 𝔲, ∑ o, (a o : ℚ) * v o = 0 := by
   let lv : (Ox r → ℚ) → Matrix Unit (Ox r) ℚ →ₗ[ℚ] ℚ := fun v => ∑ o, v o • entryLinearMap ℚ ℚ () o
@@ -108,11 +108,11 @@ theorem uLeCard {𝔲 : Sub r} {R : ℕ} (hB : ContainsSpecialLinearImpl R) (hr 
     fun a => ⟨fun ha => ?_, fun ha => ?_⟩⟩
   · have h1 : Fintype.card (Unit × Ox r) ≤ E 1 R := by
       rw [Fintype.card_prod, Fintype.card_unit, one_mul]
-      exact (cardLeAdd_21 r).trans (SiegelOptimalBounds.integralBoundEqMin hB (((Le.subInProof_2 hr).mul (Le.subInProof_2 hr)).add Le.ackBound))
+      exact (cardLeAdd_21 r).trans (SiegelOptimalBounds.integralBoundEqMin hB (((Le.subInProof_2 hr).mul (Le.subInProof_2 hr)).add Le.of_le_65536))
     have h2 := (subalgebraInProof_51 hB (Nat.zero_le R) hr le_rfl).2.2.2.1
     rw [hK]
-    exact SiegelOptimalBounds.polynomialIdentity_2 hB (Le.mono (Le.mul Le.ackBound (Le.mul (Le.subInProof_2 h1) (((valuationSubringCardFactorial _ _ h1).mono (j := 10)).val
-      ((valuationSubringCardFactorial _ _ h1).val (((Le.subInProof_2 h2).mul (Le.mul Le.ackBound (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 R)))).add Le.ackBound))))))
+    exact SiegelOptimalBounds.polynomialIdentity_2 hB (Le.mono (Le.mul Le.of_le_65536 (Le.mul (Le.subInProof_2 h1) (((valuationSubringCardFactorial _ _ h1).mono (j := 10)).val
+      ((valuationSubringCardFactorial _ _ h1).val (((Le.subInProof_2 h2).mul (Le.mul Le.of_le_65536 (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 R)))).add Le.of_le_65536))))))
   · exact (hU _).1 ((AddSubgroup.closure_le (U.toAddSubgroup.comap ((matrixInProof_323 ℚ).toAddMonoidHom.comp
       (Pi.constAddMonoidHom Unit (Ox r → ℤ))))).2 (fun a h => (hU _).2 h.1) ha)
   · exact AddSubgroup.mem_closure.2 fun H hH => aMemH (cardFactorial_7 q)
@@ -120,7 +120,7 @@ theorem uLeCard {𝔲 : Sub r} {R : ℕ} (hB : ContainsSpecialLinearImpl R) (hr 
         have := z2Impl () o
         rw [← hK, ← Int.natCast_natAbs] at this
         exact Nat.cast_le.1 this⟩) (of fun _ => a) ((hU _).2 ha)
-theorem idealSpanBound {𝔲 : Sub r} {R : ℕ} (hB : ContainsSpecialLinearImpl R) (hr : r ≤ R) (h : SubmoduleSpanCondition 𝔲 R) {s : Finset (ThetaGaloisOrbits.PrimrecConstCondition r)}
+theorem idealSpanBound {𝔲 : Sub r} {R : ℕ} (hB : IsLarge R) (hr : r ≤ R) (h : SubmoduleSpanCondition 𝔲 R) {s : Finset (ThetaGaloisOrbits.PrimrecConstCondition r)}
     (hs : Function.Injective fun (S : 𝔲) (m : s) => ThetaGaloisOrbits.idealSpan_2 S.1 m.1) (e : 𝔲) (m : s) (h1 : ThetaGaloisOrbits.idealSpan_2 e.1 m.1 = 1)
     (h0 : ∀ m' : s, m' ≠ m → ThetaGaloisOrbits.idealSpan_2 e.1 m'.1 = 0) (m' : ThetaGaloisOrbits.PrimrecConstCondition r) : (ThetaGaloisOrbits.idealSpan_2 e.1 m').den ≤ E 2 R := by
   let W : Sub r := ⨅ a : {a : s // a ≠ m}, LinearMap.ker (canonicalHeights_3 (some a.1.1))
@@ -149,15 +149,15 @@ theorem idealSpanBound {𝔲 : Sub r} {R : ℕ} (hB : ContainsSpecialLinearImpl 
   rw [← Int.natCast_natAbs] at z1Impl
   rw [e2]
   exact (Nat.le_of_dvd (Int.natAbs_pos.2 (Int.cast_ne_zero.1 powBoundInProof_2)) (Int.natCast_dvd.1 (Rat.den_dvd w z))).trans
-    ((Nat.cast_le.1 z1Impl).trans (SiegelOptimalBounds.polynomialIdentity_2 hB (Le.mono ((Le.subInProof_2 h2).mul (Le.mul Le.ackBound (((valuationSubringCardFactorial _ _ h2).mono (j := 11)).val
-      (((valuationSubringCardFactorial _ _ h2).val (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 R))).add Le.ackBound)))))))
-theorem aMembershipSubalgebra (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {M R : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (hB : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hr : r ≤ R) :
-    D.EncArrTopEncData (detEqUniv g r) (E 9 R) := by
+    ((Nat.cast_le.1 z1Impl).trans (SiegelOptimalBounds.polynomialIdentity_2 hB (Le.mono ((Le.subInProof_2 h2).mul (Le.mul Le.of_le_65536 (((valuationSubringCardFactorial _ _ h2).mono (j := 11)).val
+      (((valuationSubringCardFactorial _ _ h2).val (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 R))).add Le.of_le_65536)))))))
+theorem aMembershipSubalgebra (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {M R : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (hB : IsLarge R) (hg : g ≤ R) (hr : r ≤ R) :
+    D.EncArrTopEncData (upperLeftSiegelDomain g r) (E 9 R) := by
   obtain ⟨𝔭, T, a, e, p⟩ := C.aMembership_18 G l (g := g) (r := r)
   obtain ⟨f, pf, hf⟩ := existsValuationSubring_2 l.extInProof_7 _ (subalgebraInProof_51 hB hg hr le_rfl) (𝔭 := 𝔭.toSubmodule) fun A => ⟨a.2.1 A, p A⟩
   have := hf ⊤ 0 ⟨∅, fun _ h => h.elim, fun x => ⟨fun _ _ h => h.elim, fun _ => trivial⟩⟩
   rw [top_inf_eq] at this
-  refine ⟨𝔭, T, a, oneMulVecSubmodule (wordInProof this (SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 hB (pf.val Le.ackBound).mono))), ?_⟩
+  refine ⟨𝔭, T, a, oneMulVecSubmodule (wordInProof this (SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 hB (pf.val Le.of_le_65536).mono))), ?_⟩
   rw [e]
   refine Set.Subset.antisymm (fun _ h => xMembership _ h) ?_
   rintro _ ⟨γ, h, T', h', rfl⟩
@@ -183,7 +183,7 @@ theorem hgHKInProof (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b
     exact_mod_cast this
   have inlInr_2 : 0 < Fintype.card (Ox r) * (K + 1) := Nat.mul_pos Fintype.card_pos K.succ_pos
   have submoduleMatrix : Fintype.card (Ox r) * (K + 1) ≤ SiegelOptimalBounds.E 3 R := SiegelOptimalBounds.polynomialIdentity_2 hB (Le.mul (Le.lamInProof_2 (PolynomialBounds.cardLeAdd_21 r)
-    (((Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 2 hr)).mul (Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 2 hr))).add Le.ackBound)) ((Le.subInProof_2 hK').add Le.ackBound))
+    (((Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 2 hr)).mul (Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 2 hr))).add Le.of_le_65536)) ((Le.subInProof_2 hK').add Le.of_le_65536))
   generalize Fintype.card (Ox r) * (K + 1) = N at dA inlInr_2 submoduleMatrix
   have := ((Finsupp.finite_of_degree_le N).subset fun β h => (dA β h).le).to_subtype
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin A
@@ -192,7 +192,7 @@ theorem hgHKInProof (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b
       Nat.lt_succ_of_le ((Finsupp.le_degree k _).trans (dA _ (e.symm i).2).le)⟩ : Fin (N + 1))) fun i j h =>
         e.symm.injective (Subtype.ext (Finsupp.ext fun k => Fin.mk.inj (congrFun h k)))
     rw [Fintype.card_fin, Fintype.card_fun, Fintype.card_fin] at this
-    exact this.trans (SiegelOptimalBounds.polynomialIdentity_2 hB (((Le.subInProof_2 submoduleMatrix).add Le.ackBound).pow (Le.subInProof_2 (SiegelOptimalBounds.up (MixedSiegelBounds.R.cardBound_29 hB hg' hr hM)))))
+    exact this.trans (SiegelOptimalBounds.polynomialIdentity_2 hB (((Le.subInProof_2 submoduleMatrix).add Le.of_le_65536).pow (Le.subInProof_2 (SiegelOptimalBounds.up (MixedSiegelBounds.R.cardBound_29 hB hg' hr hM)))))
   obtain ⟨α, hα, ixImpl⟩ : ∃ α : Fin n → elimAddCases g r M →₀ ℕ, (∀ i, α i ∈ A) ∧ ∀ β ∈ A, ∃ i, α i = β :=
     ⟨fun i => e.symm i, fun i => (e.symm i).2, fun β h => ⟨e ⟨β, h⟩, by simp⟩⟩
   have dg := fun i => dA _ (hα i)
@@ -233,7 +233,7 @@ theorem hgHKInProof (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b
         rw [Pi.add_apply, Pi.add_apply, Nat.cast_add, h1, h1Impl]; push_cast; ring, by rw [map_add, map_add, h2, h2']⟩
   have evalIdentityNeZero_4 : ∀ {x : elimAddCases g r M → ℂ} {c}, (∀ o, x (o, c o) ≠ 0) → ∀ d, finsuppAntidiagIffDegree x (inrGtEqMatrix c d) ≠ 0 := fun h d => by
     rw [prodIdentity_16]; exact Finset.prod_ne_zero_iff.2 fun o _ => pow_ne_zero _ (h o)
-  have gen : ∀ T ∈ detEqUniv g r, ∀ s : Finset (elimAddCases g r M →₀ ℕ), (∀ β ∈ s, ∀ β' ∈ s, DegreeSumCondition 𝔲 β β') →
+  have gen : ∀ T ∈ upperLeftSiegelDomain g r, ∀ s : Finset (elimAddCases g r M →₀ ℕ), (∀ β ∈ s, ∀ β' ∈ s, DegreeSumCondition 𝔲 β β') →
       ∃ (γ : elimAddCases g r M →₀ ℕ) (e : ℕ), (∀ k ∈ γ.support, co M T k ≠ 0) ∧
         ∀ β ∈ s, ∃ j : Fin e → Fin n, β + γ = ∑ l, α (j l) := fun T hT s hs => by
     choose c hc using (b.off T hT).2
@@ -397,8 +397,8 @@ theorem starIdentityLie (l : submoduleFrame) : MixedSiegelBounds.SubmoduleSpanCo
   · rintro A ⟨a, B, b, e⟩
     exact ⟨le_sup_right (a := detNeAlgebraMap g 𝔲) a, B, fun i j => (b i j).trans (by push_cast; omega), e⟩
 theorem isAlgebraicLeN_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c 𝒯)
-    {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {R : ℕ} (hB : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hr : r ≤ R) (sp : SubmoduleSpanCondition 𝔲 R) :
-    ∃ n : ℕ, n ≤ SiegelOptimalBounds.E 3 R ∧ ∀ p ∈ detEqUniv g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p, matrixInProof_2 M 𝔲 T ∧
+    {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {R : ℕ} (hB : SiegelOptimalBounds.IsLarge R) (hr : r ≤ R) (sp : SubmoduleSpanCondition 𝔲 R) :
+    ∃ n : ℕ, n ≤ SiegelOptimalBounds.E 3 R ∧ ∀ p ∈ upperLeftSiegelDomain g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p, matrixInProof_2 M 𝔲 T ∧
       ∀ (k : snocLast) [NumberField k], ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → (∀ i, rtImpl (D.θ T) i ∈ k) →
         (∀ i, IsAlgebraic ℚ (rtImpl (OptimalSubvarieties.co M T) i)) ∧ (numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T))).ncard ≤ n := by
   classical
@@ -433,18 +433,18 @@ theorem isAlgebraicLeN_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
       exact Nat.mul_le_mul ((Finset.card_le_univ s).trans (PolynomialBounds.cardLeMul_12 r)) (PolynomialBounds.cardLeMul_12 r)) (r2.mul r2)))
   refine ⟨Ω.card, SiegelOptimalBounds.polynomialIdentity_2 hB (Le.lamInProof_2 ((Fintype.card_piFinset _).trans_le (Finset.prod_le_pow_card _ _ q fun _ _ =>
     (Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots q 1)))
-      (q1Impl.pow (Le.lamInProof_2 (PolynomialBounds.cardLeAdd_21 r) (r2.add Le.ackBound)).mono).mono), fun p hp => ?_⟩
+      (q1Impl.pow (Le.lamInProof_2 (PolynomialBounds.cardLeAdd_21 r) (r2.add Le.of_le_65536)).mono).mono), fun p hp => ?_⟩
   choose cc hc using (submoduleInProof_8.off p hp).2
   let t : s → ℂ := fun m => Complex.log (OptimalSubvarieties.co M p (none, cc none) / OptimalSubvarieties.co M p (some m.1, cc (some m.1))) / (Real.pi * I)
   let S : Pt r := ∑ m : s, t m • (e m).1.map (Rat.cast : ℚ → ℂ)
   have hS : S ∈ submoduleMatrix_6 ℂ 𝔲 := Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, (e m).2, rfl⟩)
-  have W : ∀ T ∈ detEqUniv g r, OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T = _ := fun T h => (((l.extInProof_3 g r).2.2 T h).2.2.2.2.2 𝔲 hu).2.2.2
-  have addMembership : p + distBound_6 g S ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p := W p hp ▸ ⟨S, hS, rfl⟩
+  have W : ∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T = _ := fun T h => (((l.extInProof_3 g r).2.2 T h).2.2.2.2.2 𝔲 hu).2.2.2
+  have addMembership : p + lowerRightBlock g S ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p := W p hp ▸ ⟨S, hS, rfl⟩
   have x0 : ex (0 / 2) = 1 := by simp [ex]
   have elimIff : (Real.pi : ℂ) * I ≠ 0 := mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) I_ne_zero
-  have n0 : OptimalSubvarieties.co M (p + distBound_6 g S) (none, cc none) ≠ 0 := by
+  have n0 : OptimalSubvarieties.co M (p + lowerRightBlock g S) (none, cc none) ≠ 0 := by
     rw [distBoundEqMul l b.hB1 M hu hp hS, valueEqZero_247, x0, mul_one]; exact hc none
-  have n1 : ∀ m ∈ s, OptimalSubvarieties.co M (p + distBound_6 g S) (some m, cc (some m)) = OptimalSubvarieties.co M (p + distBound_6 g S) (none, cc none) := fun m hm => by
+  have n1 : ∀ m ∈ s, OptimalSubvarieties.co M (p + lowerRightBlock g S) (some m, cc (some m)) = OptimalSubvarieties.co M (p + lowerRightBlock g S) (none, cc none) := fun m hm => by
     have : mvPolynomialGt S (some m) = t ⟨m, hm⟩ := by
       have : mvPolynomialGt S (some m) = ∑ a : s, t a * mvPolynomialGt ((e a).1.map (Rat.cast : ℚ → ℂ)) (some m) := by
         simp [S, mvPolynomialGt, sum_mulVec, dotProduct_sum, smul_mulVec]
@@ -455,7 +455,7 @@ theorem isAlgebraicLeN_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
       Complex.exp_log (div_ne_zero (hc _) (hc _)), mul_div_cancel₀ _ (hc _)]
   refine ⟨_, addMembership, ⟨s, cc, hs, n0, n1⟩, fun k _ hz hk => ?_⟩
   have hT := addMembership.1
-  generalize p + distBound_6 g S = T at n0 n1 hk hT ⊢
+  generalize p + lowerRightBlock g S = T at n0 n1 hk hT ⊢
   have sub : numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T)) ⊆ (fun ω : Ox r → ℂ => rtImpl fun i : elimAddCases g r M => OptimalSubvarieties.co M T i * ω i.1) '' Ω := by
     rintro _ ⟨σ, hσ, rfl⟩
     obtain ⟨T', -, -, cjImpl⟩ := b.conjInProof g r M hg.maxIdentity.1 hg.overSpec σ (hσ _ (by rw [SiegelModularVarieties.mvPolynomialInProof_7, powEqMvPolynomial hg.maxIdentity.1]; exact zpow_mem hz _)) T hT

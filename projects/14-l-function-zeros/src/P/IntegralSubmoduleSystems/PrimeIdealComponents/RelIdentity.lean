@@ -33,7 +33,7 @@ theorem submoduleSystemSubLe_6 (a : O) {S S' : T.Sub (κ × D)} (h : S ≤ S') :
 
 theorem submoduleSystemSubEq_4 (a : O) (S S' : T.Sub (κ × D)) :
     subInProof_36 T ω a (S ⊔ S') = subInProof_36 T ω a S ⊔ subInProof_36 T ω a S' :=
-  SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _
+  SubmoduleSystem.Sub.map_sup _ _ _
 
 theorem botIdentity_38 (S : T.Sub (κ × D)) : subInProof_36 T ω (0 : O) S = ⊥ := by
   have e : idealMemAdjoin ω ((0 : O) • (1 : Matrix κ κ O)) = 0 := by
@@ -172,7 +172,7 @@ theorem huSubmoduleSystemEq_2 {P : Nat.Primes} (hT : T.SubmoduleSystemSubConditi
     (SubmoduleSystem.Sub.monoIdentity _ inf_le_right).trans (isPrimeLe T ω hT (subGt_19 hε) hu' t)
   have e2 : subInProof_33 T ω t S = subInProof_33 T ω t (S ⊓ u κ) ⊔ subInProof_33 T ω t (S ⊓ u' κ) := by
     conv_lhs => rw [e1]
-    exact SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _
+    exact SubmoduleSystem.Sub.map_sup _ _ _
   have e3Impl : subInProof_33 T ω t (S ⊓ u' κ) ⊓ u κ' = ⊥ :=
     eq_bot_iff.mpr ((inf_le_inf_right _ hY).trans (le_of_eq (by rw [inf_comm, hc.2])))
   rw [e2, leAntisymmLeInfEq_2 T _ hX, e3Impl, sup_bot_eq]

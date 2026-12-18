@@ -51,7 +51,7 @@ private theorem addLePow_12 {t ε l τ ρ N : ℝ} (ht : 10 ^ 6 * (N + 1) ≤ t)
   have ht0Impl : 0 < t := by linarith
   have hle : ε ≤ 1 := le_trans (le_mul_of_one_le_left he.le ht1Impl) hte
   have powBoundInProof_10 : t ≤ t ^ 6 := le_self_pow₀ ht1Impl (by norm_num)
-  have hAlgebraMapNeZero : 0 < l := (mul_pos_iff_of_pos_left he).1 (lt_of_lt_of_le (by positivity) h6Impl)
+  have argumentInProof_405 : 0 < l := (mul_pos_iff_of_pos_left he).1 (lt_of_lt_of_le (by positivity) h6Impl)
   have hlt : t ^ 6 ≤ l := h6Impl.trans (by nlinarith)
   have hl1Impl : 1 ≤ l := ht1Impl.trans (powBoundInProof_10.trans hlt)
   have hτ1 : 1 ≤ τ := le_of_mul_le_mul_right (by rw [one_mul, hτ]; exact powBoundInProof_10.trans h6Impl) ht0Impl
@@ -59,7 +59,7 @@ private theorem addLePow_12 {t ε l τ ρ N : ℝ} (ht : 10 ^ 6 * (N + 1) ≤ t)
       (by nlinarith [mul_pos ht0Impl he])
   have key : t * (τ * t) ≤ √(t * ε) * l := by
     calc t * (τ * t) = t * ε * l := by rw [hτ]; ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right hsq hAlgebraMapNeZero.le
+      _ ≤ _ := mul_le_mul_of_nonneg_right hsq argumentInProof_405.le
   have hAddEqMulLeMulOfNonnegRight : (24 * N + 7) * τ ≤ t * τ := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
   have hMulIdentity_88 : t * τ ≤ t * (τ * t) := by nlinarith
   have hMulEqMulLeMulOfNonnegRight_5 : ρ * τ ≤ 2 * τ := mul_le_mul_of_nonneg_right hρ (by linarith)
@@ -81,7 +81,7 @@ private theorem addLePow_12 {t ε l τ ρ N : ℝ} (ht : 10 ^ 6 * (N + 1) ≤ t)
   · nlinarith [pow_le_pow_right₀ hl1Impl (show 5 ≤ 255 by norm_num),
         pow_le_pow_right₀ hl1Impl (show 138 ≤ 255 by norm_num)]
   · nlinarith
-  · rw [inv_le_iff_one_le_mul₀ hAlgebraMapNeZero]
+  · rw [inv_le_iff_one_le_mul₀ argumentInProof_405]
     nlinarith
 
 private theorem logHeightBound_3 [subringInProof] {s : Sc} (hl : 1 ≤ s.lam) (ht : 1 ≤ sumIffAeval s) :
@@ -101,17 +101,17 @@ theorem powZeroOneMul (resInProof_18 : SubringSubmoduleCondition) (resInProof_19
     (nameInProof_5 : PrimeNeZeroCondition_13) (nameInProof_6 : PrimeNeZeroCondition_20) : SubringArithmeticCondition := by
   intro K A d C n a s _ _ _ 𝒮 T hA hadm j hj
   simp only [EqvMvPolynomialCondition, pow_zero, one_mul, mul_one, Nat.sub_zero]
-  obtain ⟨-, -, h6Impl, -, -, -, heightLeFinrank, differentiableOnEqExp⟩ := resInProof_19 hadm
+  obtain ⟨-, -, h6Impl, -, -, -, heightLeFinrank, argumentInProof_397⟩ := resInProof_19 hadm
   obtain ⟨ht, he0, hte, hMulLeOne_2, hτ, hl1Impl, hAlgOfSizeIdentity_5⟩ := lamBound_14 hadm h6Impl
   have ht1Impl : 1 ≤ sumIffAeval s := by nlinarith
   have hJ1 : 1 ≤ s.J := (one_le_pow₀ hl1Impl).trans hAlgOfSizeIdentity_5
-  have hmono : Monotone fun k => (s.logHeightLeFinrank_2 n 10 k : ℝ) := monotone_nat_of_le_succ fun k => by
+  have hmono : Monotone fun k => (s.powAddTwo n 10 k : ℝ) := monotone_nat_of_le_succ fun k => by
     have := heightLeFinrank k
     have : (1 : ℝ) ≤ s.J ^ 45 := one_le_pow₀ hJ1
-    nlinarith [(Nat.cast_nonneg (s.logHeightLeFinrank_2 n 10 k) : (0 : ℝ) ≤ _)]
-  have hAlgebraMapNeZero : 0 ≤ s.lam := by linarith
+    nlinarith [(Nat.cast_nonneg (s.powAddTwo n 10 k) : (0 : ℝ) ≤ _)]
+  have argumentInProof_405 : 0 ≤ s.lam := by linarith
   rcases Nat.eq_zero_or_pos j with rfl | hj0
-  · have h0 : 0 ≤ √(sumIffAeval s * inlEqOne n a s) * s.lam := mul_nonneg (Real.sqrt_nonneg _) hAlgebraMapNeZero
+  · have h0 : 0 ≤ √(sumIffAeval s * inlEqOne n a s) * s.lam := mul_nonneg (Real.sqrt_nonneg _) argumentInProof_405
     refine ⟨fun _ _ => 0, fun _ g _ _ => valueEqZero_4 g, EvalGtNcardCondition.filterCondition (by linarith) fun p =>
       ⟨fun E E' _ => ?_, fun E E' _ => by rw [dist_self]; exact h0, fun E _ => ?_⟩,
       fun V _ _ => ⟨0, (IsRat.aevalIff hA).mono (by positivity) (by positivity),
@@ -137,7 +137,7 @@ theorem powZeroOneMul (resInProof_18 : SubringSubmoduleCondition) (resInProof_19
   obtain ⟨hN2, hPowBound_4, extInProof_11, hPowEqLeTrans_9, extInProof_21, hNDistinct, hR, hB, hti, -⟩ :=
     addLePow_12 (N := n) ht (Nat.cast_nonneg _) he0 hte hMulLeOne_2 hτ hρ
   replace hti : s.tiImpl 1 ≤ inlEqOne n a s := by show s.lam⁻¹ ^ 1 ≤ _; rwa [pow_one]
-  let m : ℝ := 2 * s.logHeightLeFinrank_2 n 10 (2 * n + 50)
+  let m : ℝ := 2 * s.powAddTwo n 10 (2 * n + 50)
   have hq2Impl : ∀ k, 2 ≤ size n s k := fun k => Nat.le_add_left 2 _
   have hsrc : ∀ p, LocLocValuationIdentitySourceData (submoduleSize (insert (c.name n) I)) x (ρ • uo p) j m s.J := fun p => by
     obtain ⟨hnum, -, -, hpn⟩ := resInProof_18 hadm p
@@ -151,7 +151,7 @@ theorem powZeroOneMul (resInProof_18 : SubringSubmoduleCondition) (resInProof_19
     · have h1 := heightLeFinrank (2 * n + 50)
       have h2 := hmono (show 2 * n + 50 + 1 ≤ 3 * n + 51 - (i : ℕ) by omega)
       have h3 : s.J ^ 5 ≤ s.J ^ 45 := pow_le_pow_right₀ hJ1 (by norm_num)
-      have h4 : (0 : ℝ) ≤ s.logHeightLeFinrank_2 n 10 (2 * n + 50) := Nat.cast_nonneg _
+      have h4 : (0 : ℝ) ≤ s.powAddTwo n 10 (2 * n + 50) := Nat.cast_nonneg _
       simp only [m]
       nlinarith
     · have h1 : (0 : ℝ) ≤ Real.log (size n s 0) :=
@@ -166,15 +166,15 @@ theorem powZeroOneMul (resInProof_18 : SubringSubmoduleCondition) (resInProof_19
   have hSizeIdentity_4 : ∀ k < n, (size n s (k + 1) : ℝ) * s.J ^ 45 ≤ size n s k := fun k hk => by
     have e : 3 * n + 51 - k = 3 * n + 51 - (k + 1) + 1 := by omega
     have := heightLeFinrank (3 * n + 51 - (k + 1))
-    have h4 : (0 : ℝ) ≤ s.logHeightLeFinrank_2 n 10 (3 * n + 51 - (k + 1)) * s.J ^ 45 := by positivity
-    show (s.logHeightLeFinrank_2 n 10 (3 * n + 51 - (k + 1)) : ℝ) * s.J ^ 45 ≤ s.logHeightLeFinrank_2 n 10 (3 * n + 51 - k)
+    have h4 : (0 : ℝ) ≤ s.powAddTwo n 10 (3 * n + 51 - (k + 1)) * s.J ^ 45 := by positivity
+    show (s.powAddTwo n 10 (3 * n + 51 - (k + 1)) : ℝ) * s.J ^ 45 ≤ s.powAddTwo n 10 (3 * n + 51 - k)
     rw [e]
     linarith
   have hmqImpl : m * s.J ^ 5 ≤ size n s n := by
     have h1 := heightLeFinrank (2 * n + 50)
     have h2 := hmono (show 2 * n + 50 + 1 ≤ 3 * n + 51 - n by omega)
     have h3 : s.J ^ 5 ≤ s.J ^ 45 := pow_le_pow_right₀ hJ1 (by norm_num)
-    have h4 : (0 : ℝ) ≤ s.logHeightLeFinrank_2 n 10 (2 * n + 50) := Nat.cast_nonneg _
+    have h4 : (0 : ℝ) ≤ s.powAddTwo n 10 (2 * n + 50) := Nat.cast_nonneg _
     simp only [m]
     nlinarith
   have hgood : EvalGtNcardCondition (2 * inlEqOne n a s) fun p => dist (A.reduceFiltration p.1 (ρ • u)) ((𝒮 p).evalEqZero_2 (ρ • uo p)) ≤
@@ -317,9 +317,9 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
     rw [← hD] at equivPerm ⊢
     rw [hGLeLamIdentity] at equivPerm
     set X := mvPolynomialInProof_4 a s ^ j * √(sumIffAeval s * inlEqOne n a s)
-    have hAlgebraMapNeZero : 0 ≤ s.lam := by linarith [sq_nonneg (sumIffAeval s)]
+    have argumentInProof_405 : 0 ≤ s.lam := by linarith [sq_nonneg (sumIffAeval s)]
     have hν : X * s.lam + 2 * (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s * s.lam) ≤ 3 * X * s.lam := by
-      linarith [mul_le_mul_of_nonneg_right hMvPolynomialEqBy_3 hAlgebraMapNeZero]
+      linarith [mul_le_mul_of_nonneg_right hMvPolynomialEqBy_3 argumentInProof_405]
     have hX1 : X ≤ 1 := by linarith [pow_le_one₀ (n := 2) hE0.le hE1]
     have h₂ : (X * s.lam + 2 * (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s * s.lam)) *
         (4 * s.lam + (X * s.lam + 2 * (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s * s.lam))) ≤
@@ -336,8 +336,8 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
       calc _ ≤ s.lam ^ 2 * (erImpl s a ^ 2 / 4) + s.lam ^ 2 * (21 / 10000 * erImpl s a ^ 2) := by linarith
         _ ≤ (3 / 5 * erImpl s a * s.lam) ^ 2 := by linarith [sq_nonneg (erImpl s a * s.lam)]
     exact (pow_le_pow_iff_left₀ (hD ▸ dist_nonneg) (by positivity) two_ne_zero).1 this
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith [mul_pos (by linarith : (0 : ℝ) < sumIffAeval s)
-                                             (by linarith : (0 : ℝ) < sumIffAeval s)]
+  have argumentInProof_405 : 0 < s.lam := by linarith [mul_pos (by linarith : (0 : ℝ) < sumIffAeval s)
+                                               (by linarith : (0 : ℝ) < sumIffAeval s)]
   have hLamIdentityNonneg : s.lamIdentity ≠ 0 := fun e => by rw [e, NNReal.coe_zero] at hGLeLamIdentity; linarith
   have leRfl_3 : Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (9 * mvPolynomialInProof_4 a s ^ j * inlEqOne n a s + 9 * mvPolynomialInProof_4 a s ^ j * inlEqOne n a s)
       (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s + 3 / 5 * erImpl s a) (s.lamIdentity⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by
@@ -351,7 +351,7 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
         T.link p j] at h₃
     show dist _ ((𝒮 p).evalEqZero_2 ((𝒮 p).T.G j E)) ≤ _
     rw [T.link p j]
-    exact le_of_mul_le_mul_left (h₃.ge.trans (h₂.trans_eq (by ring))) hAlgebraMapNeZero
+    exact le_of_mul_le_mul_left (h₃.ge.trans (h₂.trans_eq (by ring))) argumentInProof_405
   have hE2Impl : erImpl s a ^ 2 ≤ erImpl s a := pow_le_of_le_one hE0.le hE1 two_ne_zero
   have hMulEqAdm : 100 * erImpl s a ≤ 1 := hs.mulLeOne_2 adm.accuracy
   obtain ⟨G, hG, submoduleExpIdentity_7⟩ := Arithmetic.ScaleRegime.iffSubIffSubring.1

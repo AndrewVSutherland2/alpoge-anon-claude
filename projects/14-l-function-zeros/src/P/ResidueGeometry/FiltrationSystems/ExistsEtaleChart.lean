@@ -91,15 +91,15 @@ theorem flatLeCard (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b' => Nat.Coprim
   exact (key ω).trans ((congrArg (fun v : Fin _ => ((v : ℕ) : ZMod (Q b))) hω).trans (key ω').symm)
 theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b, 2 ≤ Q b)
     (hc : Pairwise fun b b' => Nat.Coprime (Q b) (Q b')) (idx : κ × σ ↪ ℕ) :
-    ∃ g : subgroupEquiv, ∀ b α, detEqFromCols α = c b → ∀ h : subgroupEquiv,
-      (∀ ω, (g⁻¹ * h * g : subgroupEquiv).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
+    ∃ g : mixedRenamingGroup, ∀ b α, detEqFromCols α = c b → ∀ h : mixedRenamingGroup,
+      (∀ ω, (g⁻¹ * h * g : mixedRenamingGroup).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
       productUniformMeasure.real {ω | ¬ Z α ω ≡ moveVar h (Z α) ω [ZMOD Q b]} ≤
-        2 * fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ))
+        2 * tvDist (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ))
           (Measure.pi fun α => measureInProof_6 (∏ b with c b = detEqFromCols α, Q b : ℕ)) := by
   classical
   obtain ⟨F, lF, hF, hres⟩ := flatLeCard detEqFromCols c hQ hc idx
   have liftInProof : Loc fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ) :=
-    (ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (∏ b with c b = detEqFromCols α, Q b : ℕ)
+    (ResidueGeometry.Loc.pi l).comp fun x α => x α % (∏ b with c b = detEqFromCols α, Q b : ℕ)
   obtain ⟨g, hg⟩ := realBound_2 lF liftInProof
   rw [hF, absSubCommMeasureEq] at hg
   refine ⟨g, fun b α hb h hh => ?_⟩

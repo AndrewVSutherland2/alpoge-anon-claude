@@ -5,7 +5,7 @@ import P.DiophantineApplications.ExplicitConsequences.MultiplesSquaresAndPowers
 
 namespace Arithmetic.AckermannBounds.NatAddToCompTheory
 
-open Corollaries OfNatLeAbsPosTheory SquareValuesAndRationalDistances
+open Corollaries PolynomialValueApplications SquareValuesAndRationalDistances
 
 def maxSzpiroIndex_4 (_ : Unit) :=
   (maxSzpiroIndex_3, maxSzpiroIndex_2, maxSzpiroIndex,

@@ -119,10 +119,10 @@ theorem denomNatDegree : CharZeroRatFuncCondition := by
       intro e
       exact hNeInProof (natDegree_eq_of_degree_eq_some e)
     obtain ⟨r, hr⟩ := IsAlgClosed.exists_root _ hMb
-    have hValueNeZero_15 : 4 * φ A ^ 3 + 27 * φ B ^ 2 ≠ 0 := by
+    have argumentInProof_429 : 4 * φ A ^ 3 + 27 * φ B ^ 2 ≠ 0 := by
       have := (map_ne_zero φ).2 hΔ
       simpa [map_ofNat] using this
-    refine existsEqPowRootMultiplicityMulAnd_2 (φ A) (φ B) (φ a) (φ b) r (h.num.map φ) (h.denom.map φ) hValueNeZero_15
+    refine existsEqPowRootMultiplicityMulAnd_2 (φ A) (φ B) (φ a) (φ b) r (h.num.map φ) (h.denom.map φ) argumentInProof_429
       ((RatFunc.isCoprime_num_denom h).map (mapRingHom φ))
       (Polynomial.map_ne_zero h.denom_ne_zero) hr ?_
     have := congrArg (Polynomial.map φ) E
@@ -139,7 +139,7 @@ theorem denomNatDegree : CharZeroRatFuncCondition := by
     · simpa using congrArg (coeff · 1) E
   · exfalso
     set N := h.num
-    have rEqZero : (X ^ 3 + C A * X + C B : L[X]) ≠ 0 := by
+    have argumentInProof_438 : (X ^ 3 + C A * X + C B : L[X]) ≠ 0 := by
       intro e
       have := congrArg natDegree e
       rw [natDegree_zero] at this
@@ -151,7 +151,7 @@ theorem denomNatDegree : CharZeroRatFuncCondition := by
         Nat.cast_ofNat, map_ofNat, mul_one]
       linear_combination N * E
     have hR : (derivative ((X ^ 3 + C A * X + C B) * N ^ 2)).natDegree = 2 * N.natDegree + 2 := by
-      rw [natDegree_derivative, natDegree_mul rEqZero (pow_ne_zero 2 hN), natDegree_pow, h3]
+      rw [natDegree_derivative, natDegree_mul argumentInProof_438 (pow_ne_zero 2 hN), natDegree_pow, h3]
       omega
     have hL : (2 * (C a + C b * X) * N).natDegree ≤ 1 + N.natDegree := by
       refine (natDegree_mul_le).trans (Nat.add_le_add_right ?_ _)

@@ -224,7 +224,7 @@ private theorem fromRowsIdentity_8 (a : matrixSymplecticGroup g ℂ) (τ : Pt g)
     simp [polynomialMvPolynomial_4, valuationEqSubring]
   rw [e, fromRows_mul, mul_nonsing_inv _ hu]
 
-private theorem toRIdentity_13 (hL1Impl : coefficientNormImpl) {α : matrixSymplecticGroup g ℚ} (hα : α ∈ symplecticGroup (Fin g) ℚ) {τ : Pt g}
+private theorem toRIdentity_13 (hL1Impl : ComplexStructureFacts) {α : matrixSymplecticGroup g ℚ} (hα : α ∈ symplecticGroup (Fin g) ℚ) {τ : Pt g}
     (hτ : τ ∈ pNeEval g) : ofRealIdentity (castToBlocks α τ) = toR α * ofRealIdentity τ * (toR α)⁻¹ := by
   set a := α.map (Rat.cast : ℚ → ℂ)
   have ha := castInProof_68 hα

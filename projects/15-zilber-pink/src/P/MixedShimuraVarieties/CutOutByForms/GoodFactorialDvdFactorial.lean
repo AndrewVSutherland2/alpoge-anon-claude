@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.ArithmeticActionDenCondition
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
-open Matrix PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.ProjectiveVarietiesImpl
+open Matrix PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.SymplecticEmbedding
 open SiegelModularVarieties (submoduleAddSubmonoid CoreCondition IdealIndRenameBindData derivationInProof adjoinLeSubmodule)
 open OptimalSubvarieties (co subgroupInProof_5 baseVarInProof)
 open SiegelOptimalBounds (E integralBoundEqMin rBound)
@@ -23,18 +23,18 @@ theorem prodLePow (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHe
     (mul : PureShimuraBounds.B.CardFactorialCondition) (sp : CoreConditionArithmeticAction_2) {F : ℕ → ℕ} (equivFinInProof : submoduleCompletion F) (gp : FactorialCardCarrierCondition F) : MatrixMorGtCondition (casesZero F) := by
   intro n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 q1Impl boundedDegreePolynomial ⟨M0, _⟩ natDegreeBound
   have sd := starIdentity_2.2.2.1.1
-  have b : SiegelOptimalBounds.ContainsSpecialLinearImpl R := sd.1
-  have b' : SiegelOptimalBounds.ContainsSpecialLinearImpl (R + M) := b.mono (Nat.le_add_right _ _)
+  have b : SiegelOptimalBounds.IsLarge R := sd.1
+  have b' : SiegelOptimalBounds.IsLarge (R + M) := b.mono (Nat.le_add_right _ _)
   have i0 : ∀ k R, R ≤ F^[k] R := fun k R => powBoundInProof_28 equivFinInProof (Nat.zero_le k) R
   have bindEqAlgebraMap : 65536 ≤ F R := b.trans (i0 1 R)
   obtain ⟨L, hL⟩ : ∃ L, (F R).factorial = L := ⟨_, rfl⟩
   have hLNonneg : 0 < L := hL ▸ Nat.factorial_pos _
   have idealIdentity : ∀ G ≤ g + g', ∀ M, 0 < M → L ∣ M → MixedSiegelBounds.PureGoodValuationConditionLieData G M (E 95 M) := fun G l M o d => valuationLtOne G M ⟨o, .trans (hL ▸
-    Nat.factorial_dvd_factorial ((SiegelOptimalBounds.stepIffWIdentityLe 6 (integralBoundEqMin b (.add (.lamInProof_2 l (.add (.subInProof_2 (le_of_add_le_left starIdentity_2.2.1)) (.subInProof_2 cs.1))) .ackBound))).trans
+    Nat.factorial_dvd_factorial ((SiegelOptimalBounds.stepIffWIdentityLe 6 (integralBoundEqMin b (.add (.lamInProof_2 l (.add (.subInProof_2 (le_of_add_le_left starIdentity_2.2.1)) (.subInProof_2 cs.1))) .of_le_65536))).trans
       ((SiegelOptimalBounds.addIdentity_3 6 1 R).trans_le (ackBoundPowBound (m := 0) equivFinInProof b le_rfl)))) d⟩
   have tendstoGtAtTop : R + 1 ≤ L := (rStrictBound equivFinInProof R).trans_le (hL ▸ Nat.self_le_factorial _)
   have r1 : R + 1 ≤ E 95 L := tendstoGtAtTop.trans (rBound _ _)
-  have r2 : E 95 L ≤ F^[3] R := ackBoundPowBound equivFinInProof (b.trans (le_of_lt tendstoGtAtTop)) ((hL ▸ integralBoundEqMin bindEqAlgebraMap (.primrecGtFactorial (.subInProof_2 le_rfl))).trans (ackBoundPowBound (m := 1) equivFinInProof bindEqAlgebraMap le_rfl))
+  have r2 : E 95 L ≤ F^[3] R := ackBoundPowBound equivFinInProof (b.trans (le_of_lt tendstoGtAtTop)) ((hL ▸ integralBoundEqMin bindEqAlgebraMap (.factorial (.subInProof_2 le_rfl))).trans (ackBoundPowBound (m := 1) equivFinInProof bindEqAlgebraMap le_rfl))
   have n1 : CondSuccCondition B.D (E 95 L) := PureShimuraBounds.B.CondSuccCondition.mono ⟨b.mono (Nat.le_succ R), ⟨sd.2.1.1.trans (Nat.le_succ R), fun i j k =>
     (sd.2.1.2 i j k).trans (Nat.cast_le.2 (Nat.le_succ R))⟩, _, AutomorphicForms.P.mvPolynomialEqSum, fun i => by
       obtain ⟨P, p1, p2, p3Impl, primrecGtPair⟩ := sd.2.2 (i, ())
@@ -72,7 +72,7 @@ theorem prodLePow (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHe
   have zMod_4 : F^[4] R ≤ F^[4] (R + M) := equivFinInProof.mono.iterate 4 (Nat.le_add_right _ _)
   have hboundaryEq := (r2.trans (powBoundInProof_28 equivFinInProof (n := 4) (by norm_num) R)).trans zMod_4
   have i1Impl := colLeSpan B.D g' _ τ Bd q (2 * M ^ 2) _ Λ (n1.mono hboundaryEq) comapIffValuation (fractionRingAlgebraMap _ hboundaryEq) (c1.1.trans hboundaryEq) ((b1Impl.trans (ackBoundPowBound equivFinInProof n1.1 r2)).trans zMod_4)
-    (q1Impl.trans ((le_of_lt r1).trans hboundaryEq)) (by positivity) ((integralBoundEqMin b' (.mul .ackBound (.pow (.subInProof_2 (Nat.le_add_left _ _)) .ackBound))).trans
+    (q1Impl.trans ((le_of_lt r1).trans hboundaryEq)) (by positivity) ((integralBoundEqMin b' (.mul .of_le_65536 (.pow (.subInProof_2 (Nat.le_add_left _ _)) .of_le_65536))).trans
       (ackBoundPowBound equivFinInProof b' (i0 3 _))) (fun γ h => ((hΛ γ).1 h).elim fun _ k => InvariantKernel.R.subgroupEquiv_2 k.2.1)
     fun γ δ k t => (hΛ γ).2 ⟨δ, (mul g' M _ G'.maxIdentity).2 δ k, t⟩
   obtain ⟨Γ₀, g1, -⟩ := gp n D μ₀ h₀ g r B 𝔲 e R starIdentity_2 L hLNonneg hL.dvd
@@ -94,9 +94,9 @@ theorem prodLePow (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHe
       (natDegreeEqQ _ ((InvariantKernel.R.subgroupEquiv_2 mulLePow.1).2.le ⟨_, x2Impl, rfl⟩)).2))
     have s0 := subgroupBound_5 fromBlocksIdentity M0 matrixIdentityToLieHom s
     obtain ⟨γ, o, k⟩ := eqvIffCast_2.1 ((g1.2.2 μ h μ' h').1.1 ⟨β, s0, δ, d3, _, rfl, Prod.ext w valuationIdentity_8⟩)
-    obtain ⟨β', s', δ₁, valueEqZero_18, R'⟩ := g1.2.1 γ o
+    obtain ⟨β', s', δ₁, argumentInProof_441, R'⟩ := g1.2.1 γ o
     have matrixInProof : ∀ {β}, β ∈ subgroupInProof_5 g r L → baseVarInProof β := fun h => ((m0.mem _).1 h).1
-    obtain ⟨hPrimrecGtZip, eventuallyMem⟩ := ((x.lv _ L).1 _).1 valueEqZero_18
+    obtain ⟨hPrimrecGtZip, eventuallyMem⟩ := ((x.lv _ L).1 _).1 argumentInProof_441
     have v := (ValuationSubmonoidCondition.matrixEqExp a (matrixInProof s') hPrimrecGtZip (γ := algebraMapIffMul γ) R' h).2
     rw [mvPolynomialEqCast, ← k] at v
     have mm := mul_mem (inv_mem s0) s'

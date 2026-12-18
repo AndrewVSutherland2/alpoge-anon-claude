@@ -13,14 +13,14 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation.PureBotLeTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 
 variable {𝔽 O : Type} [Field 𝔽] [CharZero 𝔽] [CommRing O] [IsDomain O] [Algebra O 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽}
   {P : Nat.Primes} {𝔓 : Ideal O} (B : PairCondition 𝔽 O M P 𝔓)
 
 theorem existsRangeStep {Λ : B.T.Sub Unit} (h : ElimInrCondition B.T Λ) (a : ℝ) :
     ∃ φ : ℝ, ∀ z : M.F, (Set.range z.step).Finite → StepCondition z a →
-      B.T.BoundedDegreeImpl ((B.isTranscendenceBasisInProof Λ h).surjectiveIffValuation.isUnitIffEval z).pt.1 φ := by
+      B.T.NearUnitLattice ((B.isTranscendenceBasisInProof Λ h).surjectiveIffValuation.isUnitIffEval z).pt.1 φ := by
   set v := (B.isTranscendenceBasisInProof Λ h).surjectiveIffValuation with hvImpl
   refine ⟨2 * a + valuationLePow h, fun z hfin hz => ?_⟩
   have hPrimrecSuccIdentity_3 : Λ ∈ B.T.C Unit := B.T.L_le_C _ h.1

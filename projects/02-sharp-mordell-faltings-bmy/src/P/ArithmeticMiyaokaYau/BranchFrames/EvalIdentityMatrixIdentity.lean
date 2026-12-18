@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.AdelicNormedSpaces.DropFinBasis
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -43,4 +43,4 @@ theorem evalIdentityMatrixIdentity : FamIndepCondition_3 := by
   rw [key, matrixIdentity_5.vInProof.smul _ _ d1, ← d2, hbas.2]
   exact ⟨matrixIdentity_5.map₂ (fun a _ => -1 * a) _ _ (by simp) d1 d1, by ring⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

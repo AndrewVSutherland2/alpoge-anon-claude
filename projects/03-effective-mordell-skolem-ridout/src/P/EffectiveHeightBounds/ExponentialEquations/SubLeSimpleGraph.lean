@@ -14,15 +14,15 @@ private def simpleGraphInProof (p : ι → ℕ) (𝓑 : Finset (Finset ι)) : Si
 private def SimpleGraphReachableCondition (p : ι → ℕ) (𝓑 : Finset (Finset ι)) (i : ι) : Prop :=
   ∃ j, (simpleGraphInProof p 𝓑).Reachable i j ∧ ∃ I ∈ 𝓑, j ∈ I ∧ ∃ k ∈ I, p k ≠ p j
 
-private def ArithmeticRothCondition_56 (p : ι → ℕ) (𝓑 : Finset (Finset ι)) (i : ι) : Prop :=
+private def IsSinglePrimeComponent (p : ι → ℕ) (𝓑 : Finset (Finset ι)) (i : ι) : Prop :=
   p i ≠ 1 ∧ ¬SimpleGraphReachableCondition p 𝓑 i
 
 private def sInfSimpleGraph (p e : ι → ℕ) (𝓑 : Finset (Finset ι)) (i : ι) : ℕ :=
   sInf (e '' {j | (simpleGraphInProof p 𝓑).Reachable i j})
 
 open Classical in
-private def arithmeticRoth_128 (p e : ι → ℕ) (𝓑 : Finset (Finset ι)) (m₀ P : ℕ) (i : ι) : ℕ :=
-  if ArithmeticRothCondition_56 p 𝓑 i then P * ((sInfSimpleGraph p e 𝓑 i - m₀) / P) else 0
+private def exponentShift (p e : ι → ℕ) (𝓑 : Finset (Finset ι)) (m₀ P : ℕ) (i : ι) : ℕ :=
+  if IsSinglePrimeComponent p 𝓑 i then P * ((sInfSimpleGraph p e 𝓑 i - m₀) / P) else 0
 
 variable {p e : ι → ℕ} {𝓑 : Finset (Finset ι)}
 
@@ -96,13 +96,13 @@ private theorem iffSimpleGraphReachable {i j : ι} (h : (simpleGraphInProof p �
   simp only [sInfSimpleGraph, hs]
 
 private theorem reduceIteEq_2 {m₀ P : ℕ} {i j : ι} (h : (simpleGraphInProof p 𝓑).Reachable i j) :
-    arithmeticRoth_128 p e 𝓑 m₀ P i = arithmeticRoth_128 p e 𝓑 m₀ P j := by
+    exponentShift p e 𝓑 m₀ P i = exponentShift p e 𝓑 m₀ P j := by
   obtain ⟨hminImpl, hSelfOfNhds⟩ := iffSimpleGraphReachable (e := e) h
-  have hl : ArithmeticRothCondition_56 p 𝓑 i ↔ ArithmeticRothCondition_56 p 𝓑 j := by
-    rw [ArithmeticRothCondition_56, ArithmeticRothCondition_56, nilConsEq_18 h, hSelfOfNhds]
-  by_cases hi : ArithmeticRothCondition_56 p 𝓑 i
-  · simp only [arithmeticRoth_128, hi, hl.1 hi, ↓reduceIte, hminImpl]
-  · simp only [arithmeticRoth_128, hi, mt hl.2 hi, ↓reduceIte]
+  have hl : IsSinglePrimeComponent p 𝓑 i ↔ IsSinglePrimeComponent p 𝓑 j := by
+    rw [IsSinglePrimeComponent, IsSinglePrimeComponent, nilConsEq_18 h, hSelfOfNhds]
+  by_cases hi : IsSinglePrimeComponent p 𝓑 i
+  · simp only [exponentShift, hi, hl.1 hi, ↓reduceIte, hminImpl]
+  · simp only [exponentShift, hi, mt hl.2 hi, ↓reduceIte]
 
 private theorem simpleGraphReachable_2 (i : ι) :
     (∃ j, (simpleGraphInProof p 𝓑).Reachable i j ∧ e j = sInfSimpleGraph p e 𝓑 i) ∧
@@ -113,38 +113,38 @@ private theorem simpleGraphReachable_2 (i : ι) :
   exact ⟨j, hj, hje⟩
 
 private theorem reduceIteDivAddModLe {m₀ P : ℕ} (hP : 0 < P) (i : ι) :
-    P ∣ arithmeticRoth_128 p e 𝓑 m₀ P i ∧ arithmeticRoth_128 p e 𝓑 m₀ P i ≤ sInfSimpleGraph p e 𝓑 i - m₀ ∧
-      (ArithmeticRothCondition_56 p 𝓑 i → sInfSimpleGraph p e 𝓑 i - m₀ < arithmeticRoth_128 p e 𝓑 m₀ P i + P) ∧
-      (¬ArithmeticRothCondition_56 p 𝓑 i → arithmeticRoth_128 p e 𝓑 m₀ P i = 0) := by
-  by_cases hi : ArithmeticRothCondition_56 p 𝓑 i
-  · have hvImpl : arithmeticRoth_128 p e 𝓑 m₀ P i = P * ((sInfSimpleGraph p e 𝓑 i - m₀) / P) := by
-      simp only [arithmeticRoth_128, hi, ↓reduceIte]
+    P ∣ exponentShift p e 𝓑 m₀ P i ∧ exponentShift p e 𝓑 m₀ P i ≤ sInfSimpleGraph p e 𝓑 i - m₀ ∧
+      (IsSinglePrimeComponent p 𝓑 i → sInfSimpleGraph p e 𝓑 i - m₀ < exponentShift p e 𝓑 m₀ P i + P) ∧
+      (¬IsSinglePrimeComponent p 𝓑 i → exponentShift p e 𝓑 m₀ P i = 0) := by
+  by_cases hi : IsSinglePrimeComponent p 𝓑 i
+  · have hvImpl : exponentShift p e 𝓑 m₀ P i = P * ((sInfSimpleGraph p e 𝓑 i - m₀) / P) := by
+      simp only [exponentShift, hi, ↓reduceIte]
     rw [hvImpl]
     have h1 := Nat.div_add_mod (sInfSimpleGraph p e 𝓑 i - m₀) P
     have h2 := Nat.mod_lt (sInfSimpleGraph p e 𝓑 i - m₀) hP
     exact ⟨Dvd.intro _ rfl, Nat.mul_div_le _ _, fun _ => by omega, fun h => absurd hi h⟩
-  · have hvImpl : arithmeticRoth_128 p e 𝓑 m₀ P i = 0 := by simp only [arithmeticRoth_128, hi, ↓reduceIte]
+  · have hvImpl : exponentShift p e 𝓑 m₀ P i = 0 := by simp only [exponentShift, hi, ↓reduceIte]
     rw [hvImpl]
     exact ⟨dvd_zero _, Nat.zero_le _, fun h => absurd h hi, fun _ => rfl⟩
 
 private theorem simpleGraphIdentity {I : Finset ι} (hI : I ∈ 𝓑) {i j : ι} (hi : i ∈ I) (hj : j ∈ I)
-    (hl : ArithmeticRothCondition_56 p 𝓑 i) : p j = p i ∧ (simpleGraphInProof p 𝓑).Reachable i j := by
+    (hl : IsSinglePrimeComponent p 𝓑 i) : p j = p i ∧ (simpleGraphInProof p 𝓑).Reachable i j := by
   have hpj : p j = p i := by
     by_contra h
     exact hl.2 ⟨i, SimpleGraph.Reachable.refl _, I, hI, hi, j, hj, h⟩
   exact ⟨hpj, simpleGraphReachable hI hi hj hpj.symm⟩
 
-public theorem subLeSimpleGraph : ArithmeticRothCondition_39 := by
+public theorem subLeSimpleGraph : ReducedExponentsExist := by
   intro ι _ _ p e 𝓑 B m₀ P hP hB
-  have hle : ∀ i, arithmeticRoth_128 p e 𝓑 m₀ P i ≤ e i := fun i =>
+  have hle : ∀ i, exponentShift p e 𝓑 m₀ P i ≤ e i := fun i =>
     (reduceIteDivAddModLe (e := e) (m₀ := m₀) hP i).2.1.trans
       ((Nat.sub_le _ _).trans ((simpleGraphReachable_2 i).2 i (SimpleGraph.Reachable.refl _)))
-  refine ⟨fun i => e i - arithmeticRoth_128 p e 𝓑 m₀ P i, fun i => ⟨Nat.sub_le _ _, ?_, fun hlt => ?_⟩,
+  refine ⟨fun i => e i - exponentShift p e 𝓑 m₀ P i, fun i => ⟨Nat.sub_le _ _, ?_, fun hlt => ?_⟩,
     fun i hp => ?_, fun I hI => ?_⟩ <;> dsimp only at *
   · rw [Nat.sub_sub_self (hle i)]
     exact (reduceIteDivAddModLe hP i).1
   · obtain ⟨-, h2, -, h4⟩ := reduceIteDivAddModLe (e := e) (m₀ := m₀) hP i
-    have hl : ArithmeticRothCondition_56 p 𝓑 i := by
+    have hl : IsSinglePrimeComponent p 𝓑 i := by
       by_contra h
       have := h4 h
       omega
@@ -154,7 +154,7 @@ public theorem subLeSimpleGraph : ArithmeticRothCondition_39 := by
     · have h1 := cardStrictBound_19 hB hp ha
       have h2 := (reduceIteDivAddModLe (e := e) (m₀ := m₀) hP i).2.2.2 fun h => h.2 ha
       omega
-    · have hl : ArithmeticRothCondition_56 p 𝓑 i := ⟨hp, ha⟩
+    · have hl : IsSinglePrimeComponent p 𝓑 i := ⟨hp, ha⟩
       obtain ⟨-, -, h3, -⟩ := reduceIteDivAddModLe (e := e) (m₀ := m₀) hP i
       have h3 := h3 hl
       obtain ⟨j, hj, hje⟩ := (simpleGraphReachable_2 (e := e) i).1
@@ -162,9 +162,9 @@ public theorem subLeSimpleGraph : ArithmeticRothCondition_39 := by
       have h5 : (Fintype.card ι - 1) * B ≤ Fintype.card ι * B :=
         Nat.mul_le_mul_right _ (Nat.sub_le _ _)
       omega
-  · by_cases hlowImpl : ∃ i ∈ I, ArithmeticRothCondition_56 p 𝓑 i
+  · by_cases hlowImpl : ∃ i ∈ I, IsSinglePrimeComponent p 𝓑 i
     · obtain ⟨i₀, hi₀, hl₀⟩ := hlowImpl
-      refine ⟨arithmeticRoth_128 p e 𝓑 m₀ P i₀, fun i hi => ⟨?_, fun _ j hj => ?_⟩⟩
+      refine ⟨exponentShift p e 𝓑 m₀ P i₀, fun i hi => ⟨?_, fun _ j hj => ?_⟩⟩
       · rw [reduceIteEq_2 (simpleGraphIdentity hI hi₀ hi hl₀).2]
         have := hle i
         omega

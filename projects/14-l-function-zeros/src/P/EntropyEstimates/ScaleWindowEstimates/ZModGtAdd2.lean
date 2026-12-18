@@ -27,19 +27,19 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} {Γ : Type} [Fintype Γ]
 
-theorem topIdentity_90 {X : MixedSampleSpace → Γ} {B : FamElimInrDepNilData} (hB : B.Is X) : entropyFiltration W X = B.top W := by
-  unfold entropyFiltration FamElimInrDepNilData.top
-  rw [show Setoid.ker X = B.existsArithmeticAbelianHeights from hB]
+theorem topIdentity_90 {X : MixedSampleSpace → Γ} {B : RenamedBlock} (hB : B.Is X) : entropyFiltration W X = B.top W := by
+  unfold entropyFiltration RenamedBlock.top
+  rw [show Setoid.ker X = B.movedCoordinatePartition from hB]
 
-theorem topEqZero_7 (B : FamElimInrDepNilData) (θ : ℝ≥0) : θ • B.top W ⊞₂ θ • B.existsCharZeroIsAlgClosed W = 0 := by
+theorem topEqZero_7 (B : RenamedBlock) (θ : ℝ≥0) : θ • B.top W ⊞₂ θ • B.smulNegCoordinateFiltration W = 0 := by
   rw [← boxIdentity, boxMidIdentityEq, LevelLift.topEqZero, RadialMetricAction.valueEqZero_10]
 
-theorem monoFderiv {n n' z : W.M.F} (h : RadialMetricAction.IdealIndRenameBindData n n' z) (θ : ℝ≥0) : RadialMetricAction.IdealIndRenameBindData (θ • n) (θ • n') z := by
-  unfold RadialMetricAction.IdealIndRenameBindData at *
+theorem monoFderiv {n n' z : W.M.F} (h : RadialMetricAction.ConePairingsCancelAt n n' z) (θ : ℝ≥0) : RadialMetricAction.ConePairingsCancelAt (θ • n) (θ • n') z := by
+  unfold RadialMetricAction.ConePairingsCancelAt at *
   rw [matrixIdentity_2, matrixIdentity_2, ← mul_add, h, mul_zero]
 
-theorem unfoldMatrixIdentity {n n' z : W.M.F} (h : RadialMetricAction.IdealIndRenameBindData n n' z) (a : ℝ≥0) : IdealIndRenameBindData n n' (a • z) := by
-  unfold RadialMetricAction.IdealIndRenameBindData at *
+theorem unfoldMatrixIdentity {n n' z : W.M.F} (h : RadialMetricAction.ConePairingsCancelAt n n' z) (a : ℝ≥0) : ConePairingsCancelAt n n' (a • z) := by
+  unfold RadialMetricAction.ConePairingsCancelAt at *
   rw [matrixIdentity_4, matrixIdentity_4, ← mul_add, h, mul_zero]
 
 theorem leTransSumLeSum {m : ℕ} {K K' : ℝ} {Q : Fin (m + 1) → ℕ} (h : UnivFilterCondition_2 K Q) (hK' : 0 ≤ K') (hK : K' ≤ K) :
@@ -50,51 +50,51 @@ theorem leTransSumLeSum {m : ℕ} {K K' : ℝ} {Q : Fin (m + 1) → ℕ} (h : Un
 
 variable [W.IsDense]
 
-theorem yIdentity_73 {X : MixedSampleSpace → Γ} {B : FamElimInrDepNilData} (hB : B.Is X) {y : W.M.F} (hy : IsFixedByStabilizer X y) (θ : ℝ≥0) :
-    (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) ⊞₂ θ • entropyFiltration W X = y := by
-  have hdiscInProof_2 : B.subringInProof_3 y := IsFixedByStabilizer.on hy (show B.existsArithmeticAbelianHeights ≤ Setoid.ker X from le_of_eq (show Setoid.ker X = B.existsArithmeticAbelianHeights from hB).symm)
-  have h0 : θ • B.top W ⊞₂ θ • B.existsCharZeroIsAlgClosed W = 0 := topEqZero_7 B θ
-  have hy' : RadialMetricAction.IdealIndRenameBindData (θ • B.top W) (θ • B.existsCharZeroIsAlgClosed W) y := monoFderiv (LevelLift.topInProof_4 hdiscInProof_2) θ
-  have hn : RadialMetricAction.IdealIndRenameBindData (θ • B.top W) (θ • B.existsCharZeroIsAlgClosed W) (θ • B.existsCharZeroIsAlgClosed W) :=
-    unfoldMatrixIdentity (monoFderiv (LevelLift.topInProof_4 (FamElimInrDepNilData.subringTop (W := W) B).2) θ) θ
-  rw [topIdentity_90 hB, RadialMetricAction.IdealIndRenameBindData.elimInProof h0 hy' hn, ← boxIdentity, LevelLift.topEqZero, RadialMetricAction.valueEqZero_10, RadialMetricAction.boxEqTop]
+theorem yIdentity_73 {X : MixedSampleSpace → Γ} {B : RenamedBlock} (hB : B.Is X) {y : W.M.F} (hy : IsFixedByStabilizer X y) (θ : ℝ≥0) :
+    (y ⊞₂ θ • B.smulNegCoordinateFiltration W) ⊞₂ θ • entropyFiltration W X = y := by
+  have hdiscInProof_2 : B.subringInProof_3 y := IsFixedByStabilizer.on hy (show B.movedCoordinatePartition ≤ Setoid.ker X from le_of_eq (show Setoid.ker X = B.movedCoordinatePartition from hB).symm)
+  have h0 : θ • B.top W ⊞₂ θ • B.smulNegCoordinateFiltration W = 0 := topEqZero_7 B θ
+  have hy' : RadialMetricAction.ConePairingsCancelAt (θ • B.top W) (θ • B.smulNegCoordinateFiltration W) y := monoFderiv (LevelLift.topInProof_4 hdiscInProof_2) θ
+  have hn : RadialMetricAction.ConePairingsCancelAt (θ • B.top W) (θ • B.smulNegCoordinateFiltration W) (θ • B.smulNegCoordinateFiltration W) :=
+    unfoldMatrixIdentity (monoFderiv (LevelLift.topInProof_4 (RenamedBlock.subringTop (W := W) B).2) θ) θ
+  rw [topIdentity_90 hB, RadialMetricAction.ConePairingsCancelAt.elimInProof h0 hy' hn, ← boxIdentity, LevelLift.topEqZero, RadialMetricAction.valueEqZero_10, RadialMetricAction.boxEqTop]
 
-theorem distBound_298 {X : MixedSampleSpace → Γ} {B : FamElimInrDepNilData} (hB : B.Is X) {y : W.M.F} (hy : IsFixedByStabilizer X y) (θ : ℝ≥0) :
-    dist y (projFixedByStabilizer X (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) ⊞₂ θ • entropyFiltration W X) ≤
-      dist (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) (projFixedByStabilizer X (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W)) := by
-  calc dist y (projFixedByStabilizer X (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) ⊞₂ θ • entropyFiltration W X)
-      = dist ((y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) ⊞₂ θ • entropyFiltration W X) (projFixedByStabilizer X (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) ⊞₂ θ • entropyFiltration W X) := by
+theorem distBound_298 {X : MixedSampleSpace → Γ} {B : RenamedBlock} (hB : B.Is X) {y : W.M.F} (hy : IsFixedByStabilizer X y) (θ : ℝ≥0) :
+    dist y (projFixedByStabilizer X (y ⊞₂ θ • B.smulNegCoordinateFiltration W) ⊞₂ θ • entropyFiltration W X) ≤
+      dist (y ⊞₂ θ • B.smulNegCoordinateFiltration W) (projFixedByStabilizer X (y ⊞₂ θ • B.smulNegCoordinateFiltration W)) := by
+  calc dist y (projFixedByStabilizer X (y ⊞₂ θ • B.smulNegCoordinateFiltration W) ⊞₂ θ • entropyFiltration W X)
+      = dist ((y ⊞₂ θ • B.smulNegCoordinateFiltration W) ⊞₂ θ • entropyFiltration W X) (projFixedByStabilizer X (y ⊞₂ θ • B.smulNegCoordinateFiltration W) ⊞₂ θ • entropyFiltration W X) := by
         rw [yIdentity_73 hB hy θ]
-    _ ≤ dist (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) (projFixedByStabilizer X (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W)) + dist (θ • entropyFiltration W X) (θ • entropyFiltration W X) :=
+    _ ≤ dist (y ⊞₂ θ • B.smulNegCoordinateFiltration W) (projFixedByStabilizer X (y ⊞₂ θ • B.smulNegCoordinateFiltration W)) + dist (θ • entropyFiltration W X) (θ • entropyFiltration W X) :=
         distBound _ _ _ _
     _ = _ := by rw [dist_self, add_zero]
 
-theorem matrixBound_276 {X : MixedSampleSpace → Γ} (hX : IsUniformLocal X) {B : FamElimInrDepNilData} (hB : B.Is X) (y : W.M.F) (θ : ℝ≥0) :
-    conePairing (projFixedByStabilizer X (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W)) (entropyFiltration W X) ≤
-      -conePairing y (B.existsCharZeroIsAlgClosed W) - θ * H X +
-        Real.sqrt (H X) * dist (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W) (projFixedByStabilizer X (y ⊞₂ θ • B.existsCharZeroIsAlgClosed W)) := by
-  set u := y ⊞₂ θ • B.existsCharZeroIsAlgClosed W with hu
+theorem matrixBound_276 {X : MixedSampleSpace → Γ} (hX : IsUniformLocal X) {B : RenamedBlock} (hB : B.Is X) (y : W.M.F) (θ : ℝ≥0) :
+    conePairing (projFixedByStabilizer X (y ⊞₂ θ • B.smulNegCoordinateFiltration W)) (entropyFiltration W X) ≤
+      -conePairing y (B.smulNegCoordinateFiltration W) - θ * H X +
+        Real.sqrt (H X) * dist (y ⊞₂ θ • B.smulNegCoordinateFiltration W) (projFixedByStabilizer X (y ⊞₂ θ • B.smulNegCoordinateFiltration W)) := by
+  set u := y ⊞₂ θ • B.smulNegCoordinateFiltration W with hu
   have hF : entropyFiltration W X = B.top W := topIdentity_90 hB
   have hAddBound_16 : radius (entropyFiltration W X) = Real.sqrt (H X) := by
     rw [← radius_sq_entropyFiltration_eq_entropy (W := W) hX.1, Real.sqrt_sq (valueNonneg _)]
-  have e0 : B.top W ⊞₂ B.existsCharZeroIsAlgClosed W = 0 := by rw [boxMidIdentityEq]; exact LevelLift.topEqZero B
-  have h1 : conePairing u (entropyFiltration W X) + conePairing u (B.existsCharZeroIsAlgClosed W) ≤ 0 := by
-    have := matrixBound u (B.top W) (B.existsCharZeroIsAlgClosed W)
+  have e0 : B.top W ⊞₂ B.smulNegCoordinateFiltration W = 0 := by rw [boxMidIdentityEq]; exact LevelLift.topEqZero B
+  have h1 : conePairing u (entropyFiltration W X) + conePairing u (B.smulNegCoordinateFiltration W) ≤ 0 := by
+    have := matrixBound u (B.top W) (B.smulNegCoordinateFiltration W)
     rw [e0, matrixEqZero, ← hF] at this
     exact this
-  have p1 := LevelLift.topInProof_4 (FamElimInrDepNilData.subringTop (W := W) B).2
-  have p2 := LevelLift.topInProof_4 (FamElimInrDepNilData.subringTop (W := W) B).1
-  unfold RadialMetricAction.IdealIndRenameBindData at p1 p2
+  have p1 := LevelLift.topInProof_4 (RenamedBlock.subringTop (W := W) B).2
+  have p2 := LevelLift.topInProof_4 (RenamedBlock.subringTop (W := W) B).1
+  unfold RadialMetricAction.ConePairingsCancelAt at p1 p2
   have d : conePairing (B.top W) (B.top W) = H X := by rw [matrixEqPow, ← hF, radius_sq_entropyFiltration_eq_entropy hX.1]
-  have c : conePairing (B.existsCharZeroIsAlgClosed W) (B.top W) = conePairing (B.top W) (B.existsCharZeroIsAlgClosed W) := matrixIdentity _ _
-  have hnn : conePairing (B.existsCharZeroIsAlgClosed W) (B.existsCharZeroIsAlgClosed W) = H X := by linarith
-  have h2 : conePairing (B.existsCharZeroIsAlgClosed W) y + θ * H X ≤ conePairing (B.existsCharZeroIsAlgClosed W) u := by
-    have := matrixBound (B.existsCharZeroIsAlgClosed W) y (θ • B.existsCharZeroIsAlgClosed W)
+  have c : conePairing (B.smulNegCoordinateFiltration W) (B.top W) = conePairing (B.top W) (B.smulNegCoordinateFiltration W) := matrixIdentity _ _
+  have hnn : conePairing (B.smulNegCoordinateFiltration W) (B.smulNegCoordinateFiltration W) = H X := by linarith
+  have h2 : conePairing (B.smulNegCoordinateFiltration W) y + θ * H X ≤ conePairing (B.smulNegCoordinateFiltration W) u := by
+    have := matrixBound (B.smulNegCoordinateFiltration W) y (θ • B.smulNegCoordinateFiltration W)
     rw [matrixIdentity_2, hnn] at this
     exact this
   have h3 : conePairing (entropyFiltration W X) (projFixedByStabilizer X u) - conePairing (entropyFiltration W X) u ≤ radius (entropyFiltration W X) * dist (projFixedByStabilizer X u) u := matrixLeDist _ _ _
   rw [matrixIdentity (entropyFiltration W X) (projFixedByStabilizer X u), matrixIdentity (entropyFiltration W X) u, hAddBound_16, dist_comm] at h3
-  rw [matrixIdentity (B.existsCharZeroIsAlgClosed W) y, matrixIdentity (B.existsCharZeroIsAlgClosed W) u] at h2
+  rw [matrixIdentity (B.smulNegCoordinateFiltration W) y, matrixIdentity (B.smulNegCoordinateFiltration W) u] at h2
   linarith
 
 end ArtinLSeries.Filter.SubgroupEquivCondition
@@ -105,13 +105,13 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem zModGtAdd_2 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition),
     padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ E : Finset (Fin κ → Fin (m + 1) → ℤ),
       (∑ v, coeffGt v * ∑ i : Fin m,
           ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
             fun (k : Fin κ) (l : Fin ((i : ℕ) + 1)) =>
-              toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
+              toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
         m * ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) => ω) +
           κ * (subringInProof_13 m : ℝ) * gam + m * (Real.log (4 * (((m + 1) * κ : ℕ) : ℝ)) + 4)) →
     (∀ y ∈ E, ∀ k l, |((y k l : ℤ) : ℝ)| ≤ Real.exp (Θ ^ 2)) →
@@ -130,7 +130,7 @@ theorem zModGtAdd_2 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCo
   obtain ⟨FiniteDimensionalStarCondition, countableMvPolynomial, hM⟩ := rangeLeAdd
   obtain ⟨c₀, hc₀⟩ := RpowNegRpowPosOfPosTheory_3.xLePow_33 CP
   refine ⟨CardBoxCondition + CP + hHrr_3 + FiniteDimensionalStarCondition, cBImpl + countablePolynomial + spanBoundSubmodule + countableMvPolynomial + c₀ + 1, ?_⟩
-  intro w sc g hE ε Θ r κ m N hN ϖ i₀ kl hMap hS E hreg hEb hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl
+  intro w sc g hE ε Θ r κ m N hN ϖ i₀ kl argumentInProof_413 hS E hreg hEb hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hS.leTransLe]
   have aevalInProof_82 : ∀ C' : ℕ, C' ≤ CardBoxCondition + CP + hHrr_3 + FiniteDimensionalStarCondition → (ϖ : ℝ) * Θ ^ C' ≤ R :=
     fun C' h => le_trans (powBoundInProof_232 ϖ hOneStrictBound_2 h) hR1
@@ -142,7 +142,7 @@ theorem zModGtAdd_2 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCo
     · rw [maxInProof_132, max_eq_left h]; exact hLogLePow_15
   have hLeMaxRightIdentity_43 : 1 ≤ maxInProof_122 := le_max_right _ _
   obtain ⟨sc', g', k, hEImpl, hω, hT, hG, -, -, hn', hβ', hWithZeroIdentity, hWithZeroIdentity_2, hknImpl, hPowIdentity_101, hValueEqZero_15, hKeyIdentity, hDepConditionIdentity, topInProof_65, ⟨J⟩⟩ :=
-    hI w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) maxInProof_122 hLeMaxRightIdentity_43 hLogEqBy_270
+    hI w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) maxInProof_122 hLeMaxRightIdentity_43 hLogEqBy_270
   have coefficientNormInProof : (1 : ℝ) ≤ sc'.T := by linarith [sc'.tEqLeSelfPowLe]
   have hTs : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hAddBound_15 : 1 ≤ g'.β := le_trans (one_le_pow₀ coefficientNormInProof) hEImpl.logBound.2.2.2.1
@@ -156,25 +156,25 @@ theorem zModGtAdd_2 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCo
   have hScIdentity_18 : ∀ i, sc'.Y ^ sc'.n * (g'.β * sc'.T) ^ (countablePolynomial * (sc'.n + 1)) ≤ (2 : ℝ) ^ k i := fun i =>
     le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ logInProof_149 (Nat.mul_le_mul_right _ (by omega)))
       (pow_nonneg sc'.valueNonneg_42 _)) (hKeyIdentity i)
-  have hbelow := hB w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega))
+  have hbelow := hB w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega))
     (matrixInProof_253 E) hinj maxInProof_122 hMatrixEqLeTrans_5 hLogEqBy_270 R (aevalInProof_82 CardBoxCondition (by omega)) hR2Impl sc' g' (hEImpl.mono (by omega)) hω hT hG hβ'
     hWithZeroIdentity hWithZeroIdentity_2 k (hScIdentity_19 cBImpl (by omega)) hDepConditionIdentity (hScIdentity_16 cBImpl (by omega)) hknImpl J
-  have hMonoIdentity_9 := hP w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega))
+  have hMonoIdentity_9 := hP w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega))
     (matrixInProof_253 E) hinj maxInProof_122 hMatrixEqLeTrans_5 hLogEqBy_270 R (aevalInProof_82 CP (by omega)) hR2Impl sc' g' hn' (hEImpl.mono (by omega)) hω hT hG hβ'
     hWithZeroIdentity hWithZeroIdentity_2 k (hScIdentity_19 countablePolynomial (by omega)) hDepConditionIdentity (hScIdentity_16 countablePolynomial (by omega)) hknImpl hScIdentity_18 topInProof_65 J _ hbelow
-  have hAddNeZero_3 : 2 * maxInProof_122 < (2 : ℝ) ^ sc'.n := by
-    have memComplSingletonIff : (1 : ℝ) ≤ sc.T ^ 20 := one_le_pow₀ hTs
+  have argumentInProof_401 : 2 * maxInProof_122 < (2 : ℝ) ^ sc'.n := by
+    have argumentInProof_436 : (1 : ℝ) ≤ sc.T ^ 20 := one_le_pow₀ hTs
     have : 2 * maxInProof_122 < 4 * maxInProof_122 * sc.T ^ 20 := by nlinarith
     exact lt_of_lt_of_le this hn'
-  have hι := EqZeroOfAbsLtDvdIntCastEqIntCastTheory.injectiveGtZMod_8 (n := sc'.n) hinj hMatrixEqLeTrans_5 hAddNeZero_3
+  have hι := EqZeroOfAbsLtDvdIntCastEqIntCastTheory.injectiveGtZMod_8 (n := sc'.n) hinj hMatrixEqLeTrans_5 argumentInProof_401
   have hErrBound : ResidueFamilyEstimates.oneInProof sc' 5 = ResidueFamilyEstimates.oneInProof sc 5 := by unfold ResidueFamilyEstimates.oneInProof; rw [hT]
   obtain ⟨hPowEqPowAdd_4, hAddIdentity_60⟩ := hc₀ _ (by omega) sc Θ hS.leTransLe hS.hPowBound_7
   have hθ : ((5 * m : ℕ) : ℝ≥0) = 5 * (m : ℝ≥0) := by push_cast; ring
-  have key : ∀ X : MixedSampleSpace → CoeffEvalCondition (matrixInProof_253 E) N, IsUniformLocal X → ∃ B : FamElimInrDepNilData, B.Is X ∧
+  have key : ∀ X : MixedSampleSpace → CoeffEvalCondition (matrixInProof_253 E) N, IsUniformLocal X → ∃ B : RenamedBlock, B.Is X ∧
       (mulNotMemNonunits (w := w) (matrixInProof_253 E) N ϖ R).Y X =
-        projFixedByStabilizer X ((MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X ⊞₂ (5 * m : ℝ≥0) • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ∧
-      dist ((MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X ⊞₂ (5 * m : ℝ≥0) • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
-        (projFixedByStabilizer X ((MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X ⊞₂ (5 * m : ℝ≥0) • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) ≤
+        projFixedByStabilizer X ((MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X ⊞₂ (5 * m : ℝ≥0) • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ∧
+      dist ((MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X ⊞₂ (5 * m : ℝ≥0) • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
+        (projFixedByStabilizer X ((MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X ⊞₂ (5 * m : ℝ≥0) • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)) ≤
         4 * (20 * ResidueFamilyEstimates.oneInProof sc 5 + Θ ^ CP * sc.T ^ (-(1 / 81 : ℝ))) := by
     intro X hX
     obtain ⟨B, hBX, hd⟩ := DistSmulAddRightCancelTheory.distLeMul_80 (w := w) hι hMonoIdentity_9 X hX
@@ -190,7 +190,7 @@ theorem zModGtAdd_2 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCo
   · obtain ⟨B, hBX, hCutEqMin, hd⟩ := key X hX
     rw [hCutEqMin]
     have h1 := SubgroupEquivCondition.matrixBound_276 hX hBX ((MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X) (5 * m : ℝ≥0)
-    have h2 := hM w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) E hreg hEb
+    have h2 := hM w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) E hreg hEb
       R (aevalInProof_82 FiniteDimensionalStarCondition (by omega)) hR2Impl X hX B hBX
     have hH0 : 0 ≤ H X := valueNonneg_20 X
     have hHLeAdd : H X ≤ κ * (m + 1) * Real.log (3 * maxInProof_122) := FloorNonnegCardIccTheory.logBound_91 hinj hLeMaxRightIdentity_43 hMatrixEqLeTrans_5 X hX

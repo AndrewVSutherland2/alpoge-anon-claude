@@ -1,19 +1,19 @@
 import P.ArithmeticVariants.GrowthSteps.ArithmeticVariantsCondition3
-import P.ArithmeticVariants.GrowthSteps.ArithmeticVariantsCondition5
+import P.ArithmeticVariants.GrowthSteps.NumberFieldEtalePointTangentFrames3
 
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 
 def ArithmeticVariantsCondition_100 : Prop := EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.CharZeroPointCondition → ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → NumberFieldQuotOfSizeCondition G →
   CharZeroMvPolynomialCondition_4 a G → IsHomogeneousGenCondition_2 a G → PolynomialMvPolynomialCondition_3 G → NumberFieldMvPolynomialCondition_21 a G → MvPolynomialCardCondition_41 a G'
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl)
 open Fintype (card)
 
 def NumberFieldPolynomialCondition_3 (a : ℕ) (G : ℕ → ℕ) : Prop := ∀ (F K γ : Type) [Field F] [NumberField F] [Fintype γ] [Field K]
@@ -28,7 +28,7 @@ def NumberFieldPolynomialCondition_3 (a : ℕ) (G : ℕ → ℕ) : Prop := ∀ (
 def MonotoneConditionCondition_17 : Prop := ∀ a G, MonotoneCondition a G → NumberFieldQuotOfSizeCondition G → NumberFieldMvPolynomialCondition_21 a G → NumberFieldPolynomialCondition_3 a G
 
 def ArithmeticPointsCondition_2 : Prop := PrimeCharPCondition_27 → SubringAlgebraMapCondition_2 → (∀ G, NumberFieldQuotOfSizeCondition G → NumberFieldMvPolynomialCondition_107 G) →
-  MvPolynomialAlgebraicIndependent_3 → NumberFieldRelativeInequalityAt_3 → NumberFieldRelativeInequalityAt_5 → MonotoneConditionCondition_17 → ArithmeticVariantsCondition_9 → ArithmeticVariantsCondition_44 →
-  Arithmetic.PointsImpl.ArithmeticVariantsCondition_100
+  MvPolynomialAlgebraicIndependent_3 → NumberFieldEtalePointTangentFrames_3 → NumberFieldEtalePointTangentFrames_5 → MonotoneConditionCondition_17 → ArithmeticVariantsCondition_9 → ArithmeticVariantsCondition_44 →
+  Arithmetic.ExplicitTowerBounds.ArithmeticVariantsCondition_100
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

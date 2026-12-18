@@ -65,7 +65,7 @@ theorem truncEqPow (r : K[X]) {i q n : ℕ} (hn : n ≤ q + i) (e : ℕ) :
 theorem truncIdentity_3 {q q' : ℕ} (h : q ≤ q') (e : ℕ) : trunc K q q' * trunc K q' e = trunc K q e := by
   simpa [← powerSeriesIdentity_4] using truncEqPow (1 : K[X]) (i := 0) h e
 
-theorem comapSubmoduleEqSub_3 (i q : ℕ) :
+theorem comapEqSub_3 (i q : ℕ) :
     comap (trunc K i (q + i)) (⊥ : M.Sub _) = (⊤ : M.Sub _).map (polyMulMatrix (X ^ i) q (q + i)) := by
   apply le_antisymm
   · intro x hx
@@ -81,13 +81,13 @@ theorem comapSubmoduleEqSub_3 (i q : ℕ) :
         (by simp), ite_eq_left (by simp; omega)]
       congr 1
       exact Fin.ext (by simp; omega)
-  · rw [← comapSubmoduleIff, SubmoduleSystem.Sub.hIdentity, truncIdentity_4 (by simp [add_comm])]
+  · rw [← comapIff, SubmoduleSystem.Sub.hIdentity, truncIdentity_4 (by simp [add_comm])]
     have : polyMulMatrix (X ^ i : K[X]) q i = 0 := by
       ext r k
       rw [polyMulMatrix, ← pow_add, coeff_X_pow, ite_eq_right (by omega), Matrix.zero_apply]
     rw [this, matrixEqBot]
 
-theorem comapSubmoduleEqBot_5 (i q : ℕ) : comap (polyMulMatrix (X ^ i : K[X]) q (q + i)) (⊥ : M.Sub _) = ⊥ :=
+theorem comapEqBot_5 (i q : ℕ) : comap (polyMulMatrix (X ^ i : K[X]) q (q + i)) (⊥ : M.Sub _) = ⊥ :=
   submoduleSystemSub_5 (pow_ne_zero i X_ne_zero) q i (by simp)
 
 theorem natDegreeLeOne (α β : K) : (C α * X + C β).natDegree ≤ 1 := natDegree_linear_le
@@ -113,7 +113,7 @@ theorem mkEqZeroBotLe (h : a.IsSaturated) : a.FamIsSaturatedCondition := fun α 
       simp [linearMulMatrix]
     rw [this, matrixEqBot]
     exact bot_le
-  · exact comapSubmoduleIff.2 (h α β e h₀).ge
+  · exact comapIff.2 (h α β e h₀).ge
 
 theorem powLeAdd_10 (h : a.FamIsSaturatedCondition) (e d : ℕ) : ∀ k ≤ d, (a e).map (polyMulMatrix (X ^ k) e (e + d)) ≤ a (e + d) := by
   induction d with

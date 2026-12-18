@@ -22,7 +22,7 @@ theorem detLogLeArithmeticAction (l2Impl : TendstoFilterCondition) (mulVecLinAri
       (∀ j, ∃ Δ ∈ evalEqCoeff 𝔫 (sym v), differentiableOnGtFderiv (F.totalDegreeEqAeval (co M) c₀) (sym v) Δ = fun k => D j (X.U.x v (X.ι k))) ∧
       OptimalSubvarieties.minpolyIdentity 𝔫 (sym v) + z ≤ sSupAlgebraicIndependent K σ + finrankLeMinpoly K (co M (sym v)) ∧
       (∃ T₀ ∈ OptimalSubvarieties.submoduleSubmodule 𝔫 (sym v), ∀ c k, co M T₀ k / co M T₀ c ∈ K) ∧
-      ∀ 𝔮 T₁, OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 T₁ → F.detLog (detEqUniv g r) (co M) K (sym v) ⊆ fixedFieldMemIcc (subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔮 T₁) →
+      ∀ 𝔮 T₁, OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 T₁ → F.detLog (upperLeftSiegelDomain g r) (co M) K (sym v) ⊆ fixedFieldMemIcc (subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔮 T₁) →
         ∃ γ ∈ subgroupInProof_5 g r M, ∃ hAckBound_7, numberFieldHeight (derivationInProof γ.1) 𝔫 hAckBound_7 ∧ hAckBound_7 ≤ 𝔮 ∧ OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 (arithmeticActionImpl γ.1 (sym v)) := by
   classical
   have hW : ∀ u ∈ X.U.Ω, u ∈ X.C.W := fun u hu => X.full.all.1 ▸ hu

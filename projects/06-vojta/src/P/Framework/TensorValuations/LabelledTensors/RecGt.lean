@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 import P.Framework.TensorValuations.LabelledTensors.AsIdealEqP
 import P.Framework.TensorValuations.LabelledTensors.MatrixEqAeval
 

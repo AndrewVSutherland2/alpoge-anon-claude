@@ -113,7 +113,7 @@ theorem truncEqCoeff (g : Matrix (Fin 2) (Fin 2) K) (n m : ℕ) (r' r : Fin Λ.q
   exact submatrixEqCoeff hdegImpl hf n r'
 
 theorem pullEqFam {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (n : ℕ) :
-    (𝔟.pull Λ).supportMemIdeal g n = GradedFamily.pull Λ.q (𝔟.supportMemIdeal (g.map Λ.φ)) n := by
+    (𝔟.pull Λ).truncComap g n = GradedFamily.pull Λ.q (𝔟.truncComap (g.map Λ.φ)) n := by
   have hBallMembership_11 : (g.map Λ.φ).det ≠ 0 := (RingEquiv.map_det Λ.φ g).symm.trans_ne ((_root_.map_ne_zero _).2 hg)
   have hinv : (g.map Λ.φ)⁻¹ = g⁻¹.map Λ.φ := Matrix.inv_eq_left_inv <| by
     simp [← Matrix.map_mul, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hg)]
@@ -122,12 +122,12 @@ theorem pullEqFam {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (n : ℕ) :
     refine iSup_le fun e => ?_
     refine le_trans (monotoneGtTrunc (chartImpl (𝔟.pull Λ) hg) n (Nat.le_mul_of_pos_left e Λ.q_pos)) ?_
     change (((𝔟.pull Λ).b (Λ.q * e)).comap (symPowMatrix g (Λ.q * e))).map (trunc K n (Λ.q * e)) ≤ _
-    rw [comapSubmoduleEqMatrix hg, SubmoduleSystem.Sub.hIdentity, show (𝔟.pull Λ).b (Λ.q * e) = _ from pullEqApprox 𝔟.b _]
+    rw [comapEqMatrix hg, SubmoduleSystem.Sub.hIdentity, show (𝔟.pull Λ).b (Λ.q * e) = _ from pullEqApprox 𝔟.b _]
     refine bBound_6 (bijectiveGtComapDistinct Λ.q_pos _) fun r => ?_
     refine iffAppLe (comapDistinct n) fun r' => ?_
     rw [Matrix.submatrix_submatrix, Function.comp_id, Function.id_comp, truncEqCoeff]
     refine (SubmoduleSystem.Sub.matrixLeS _ _ _).trans (le_iSup_of_le (lengthInProof Λ.q r (Λ.q * e)) (le_of_eq ?_))
-    rw [comapSubmoduleEqMatrix hBallMembership_11, SubmoduleSystem.Sub.hIdentity, hinv]
+    rw [comapEqMatrix hBallMembership_11, SubmoduleSystem.Sub.hIdentity, hinv]
   · rw [pullEqSum_2 Λ.q_pos, mulIdentity_17 _ hg, pullIdentity_11]
     simp only [mulIdentity_17 𝔟 hBallMembership_11, ← Finset.sum_mul, ← Nat.cast_sum, icoEqExp Λ.q_pos]
 

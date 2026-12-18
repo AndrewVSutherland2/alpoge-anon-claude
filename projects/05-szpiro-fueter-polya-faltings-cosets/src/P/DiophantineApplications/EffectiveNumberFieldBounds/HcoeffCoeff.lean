@@ -73,15 +73,15 @@ theorem hcoeffCoeff : LiftCondition_203 := by
       _ ≤ Q.support.card * (g * g.factorial) := Finset.sum_le_card_nsmul _ _ _ fun m _ ↦ hCoeffEqBy_32 m
       _ ≤ (g + 1) ^ 2 * (g * g.factorial) := Nat.mul_le_mul_right _ (supportLeTotalDegree hdegImpl)
   have hg₀ : g ≤ G^[0] g := le_rfl
-  have hg₁ : g + 1 ≤ G^[1] g := by simpa using hG.1.valuationStrictBound_2 g
+  have hg₁ : g + 1 ≤ G^[1] g := by simpa using hG.1.lt_apply g
   have htwo : 2 ≤ G^[1] g := by
     have := hG.1.addBound_4 g
     rw [Function.iterate_one]
     omega
-  have hsq : (g + 1) ^ 2 ≤ G^[2] g := hG.1.derivIdealSheafIterate_pow_le hg₁ htwo
+  have hsq : (g + 1) ^ 2 ≤ G^[2] g := hG.1.pow_le_iterate_succ hg₁ htwo
   have hprodImpl : g * g.factorial ≤ G^[2] g :=
-    hG.1.mulLeMax (hG.1.up hg₀ (by norm_num)) (hG.1.factorialLeExp hg₀)
-  have hN : (g + 1) ^ 2 * (g * g.factorial) ≤ G' g := hG.le (hG.1.mulLeMax hsq hprodImpl) (by norm_num)
+    hG.1.mul_le_iterate_succ (hG.1.up hg₀ (by norm_num)) (hG.1.factorial_le_iterate_succ hg₀)
+  have hN : (g + 1) ^ 2 * (g * g.factorial) ≤ G' g := hG.le (hG.1.mul_le_iterate_succ hsq hprodImpl) (by norm_num)
   refine ⟨H, fun h0 ↦ ?_, ⟨?_, ?_⟩, ?_⟩
   · rw [h0, map_zero, eq_comm, mul_eq_zero, C_eq_zero, Nat.cast_eq_zero] at hmapImpl
     exact hmapImpl.elim g.factorial_ne_zero hQ

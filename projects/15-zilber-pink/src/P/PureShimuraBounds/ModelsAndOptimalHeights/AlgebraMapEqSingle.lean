@@ -12,7 +12,7 @@ open PureShimura K SepSmulRightInjectiveTheory
 open MvPolynomial hiding funext
 variable {r m n b : ℕ}
 
-theorem inrLeCard {𝒯 : Finset (Finset (Fin r))} {Y : Set (Fin r → ℂ)} {Φ : MvPolynomial (Fin r ⊕ Option (Fin m)) ℂ} (B : ContainsSpecialLinearImpl b)
+theorem inrLeCard {𝒯 : Finset (Finset (Fin r))} {Y : Set (Fin r → ℂ)} {Φ : MvPolynomial (Fin r ⊕ Option (Fin m)) ℂ} (B : IsLarge b)
     (l : r + m + n ≤ b) (d : ElimCardValuationSubringCondition b (· ∈ Y)) (p : matrixInProof_9 b Φ) :
     ElimCardValuationSubringCondition (A 1 b) fun z : (Fin m → ℂ) × ({p : Fin r // {p} ∈ 𝒯} × (Fin r ⊕ Fin n) → ℂ) => ∃ (c c' : ℂ) (x : Fin r → ℂ), c ≠ 0 ∧ c' ≠ 0 ∧
       x ∈ Y ∧ (∀ w : Fin r ⊕ Option (Fin m) → ℂ, (∀ i, w (.inl i) = x i) → w (.inr none) = ∑ a, w (.inr (some a)) * (c * z.1 a) →
@@ -23,7 +23,7 @@ theorem inrLeCard {𝒯 : Finset (Finset (Fin r))} {Y : Set (Fin r → ℂ)} {Φ
   have := (logDet.subringLinearMap (s := cardGt B) d).comp
   have := valuationSubringInProof.aevalEqEval (s := cardGt B) p
   exact addSubmonoidImp B
-theorem submoduleCompletionSubring (lv : PureShimura.F.CanonicalHeightsImpl) (de : SubmoduleAnalyticOnNhdCondition) : ContainsSpecialLinearMatrixCondition := by
+theorem submoduleCompletionSubring (lv : PureShimura.F.MemCongruenceSubgroupIff) (de : SubmoduleAnalyticOnNhdCondition) : ContainsSpecialLinearMatrixCondition := by
   rintro D M k r θ 𝒯 - - bs wt j N m u Γ o Φ b B l d psImpl ⟨-, -, -, -, tr⟩ ⟨primrecGtUnpair_2, -⟩
   have lw : ∀ γ ∈ D.subMembership M, ∀ y ∈ D.X, θ (arithmeticAction γ y) = D.castGt (AutomorphicForms.adjoinEqA D γ) y ^ k • θ y := fun γ g y v => funext fun i => by
     have := ((wt.2 1 (θ · i)).2 ⟨X i, isHomogeneous_X _ _, fun _ _ => by simp⟩).2 γ g y v
@@ -57,7 +57,7 @@ theorem submoduleCompletionSubring (lv : PureShimura.F.CanonicalHeightsImpl) (de
     ring
   exact i.elim0
 
-theorem hasDerivAtGtEval {κ ι : Type} [Fintype κ] [Fintype ι] {Y : Set ((κ → ℂ) × (ι → ℂ))} {a : Fin r × Fin r → MvPolynomial κ ℂ} (B : ContainsSpecialLinearImpl b)
+theorem hasDerivAtGtEval {κ ι : Type} [Fintype κ] [Fintype ι] {Y : Set ((κ → ℂ) × (ι → ℂ))} {a : Fin r × Fin r → MvPolynomial κ ℂ} (B : IsLarge b)
     (l : Fintype.card κ + Fintype.card ι + r + n ≤ b) (d : ElimCardValuationSubringCondition b (· ∈ Y)) (p : ∀ m, matrixInProof_9 b (a m)) :
     ElimCardValuationSubringCondition (A 1 b) fun z : (Fin r → ℂ) × (ι → ℂ) => ∃ (c : ℂ) (v : κ → ℂ), c ≠ 0 ∧ (v, z.2) ∈ Y ∧
       ∀ m, eval v (a m) = c * (z.1 m.1 * z.1 m.2 ^ n) := by
@@ -101,8 +101,8 @@ theorem algebraMapEqSingle (fl : K.ContainsSpecialLinearNcardCondition) (denIsIn
   refine ⟨ξ, fun z h => a2.ge (IntermediateField.subset_adjoin _ _ (AckLeAckLtAckRightTheory.subringMono h (AckLeAckLtAckRightTheory.rBound_3 3 b))), fun n L J r θ Γ ζ h => ?_⟩
   obtain ⟨f, p0, p1, p2⟩ := h.alg
   obtain ⟨𝓔, 𝓧, e1, e2⟩ := h.eqn
-  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => AlgebraicNumbersMatrixIntermediate.finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 4) (G := G) denIsIntegral a3 (subgroupEquivEval (sAImpl B) _ 9) (subgroupEquivEval (sAImpl B) _ 9)
-  have : ∀ f : MvPolynomial (Option (Fin r)) ℤ, TotalDegreeCondition b f → ∃ H : MvPolynomial (Option (Fin r)) ℤ, TotalDegreeCondition (A 9 b) H ∧
+  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => AlgebraicNumbersMatrixIntermediate.finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 4) (G := G) denIsIntegral a3 (le_seq_of_le (sAImpl B) _ 9) (le_seq_of_le (sAImpl B) _ 9)
+  have : ∀ f : MvPolynomial (Option (Fin r)) ℤ, SizeAtMost b f → ∃ H : MvPolynomial (Option (Fin r)) ℤ, SizeAtMost (A 9 b) H ∧
       ∀ x, aeval (fun o => o.elim ξ x) H = 0 ↔ aeval (fun o => o.elim ζ x) f = 0 := fun f u =>
     let ⟨G, q1Impl, q2Impl⟩ := Q.H.matrixEqAeval_2 B h.card (NeIffEvalMvPolynomialTheory.AddRightCommCompHasStrictFDerivAtTheory.valuationSubringCardGt B p0 p1 p2) u
     (finrankIdentity_2 G q1Impl).imp fun _ v => ⟨v.1, fun x => (v.2 x).trans (by rw [q2Impl])⟩

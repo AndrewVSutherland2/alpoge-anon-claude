@@ -52,10 +52,10 @@ lemma morGtBound {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [Normed
     simp only [add_smul, mul_smul, Complex.coe_smul, map_add, map_smul, h]
   exact (differentiableAt_iff_restrictScalars ℝ d).2 ⟨{ fderiv ℝ φ v with map_smul' := k }, rfl⟩
 
-lemma zeroMemLie {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) : 0 ∈ Lie.tailGt L J :=
+lemma zeroMemLie {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) : 0 ∈ Lie.tailGt L J :=
   ⟨zero_mem _, by rw [matrixIdentity_13, map_zero, zero_pow two_ne_zero, sub_zero, mul_one]; exact hJImpl.2⟩
 
-lemma bMemLie {n : ℕ} {L : LieLattice n} {J b₀ : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (h : b₀ ∈ Lie.tailGt L J) :
+lemma bMemLie {n : ℕ} {L : LieLattice n} {J b₀ : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (h : b₀ ∈ Lie.tailGt L J) :
     ∀ᶠ b in 𝓝 b₀, b ∈ Lie.pp L J → b ∈ Lie.tailGt L J := by
   have cS : Continuous fun b => Lie.matrixInProof_17 L J * (1 - ad L ℝ b ^ 2) := continuous_matrix fun i j =>
     continuous_iff_continuousAt.2 fun v =>

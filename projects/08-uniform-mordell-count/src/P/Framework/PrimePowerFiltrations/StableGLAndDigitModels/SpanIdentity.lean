@@ -11,8 +11,8 @@ namespace ArithmeticProofFramework
 open RadialMetricAction IsCompleteCAT0 ResidueGeometry
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {σ τ : Type}
 
-namespace RadialMetricAction.SmulBoxMatrixInfixlData
-variable {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦)
+namespace RadialMetricAction.IsPairingAdditiveCone
+variable {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦)
 include h
 theorem spanIdentity_28 {s : Finset σ} {t : Finset τ} {u : σ → X} {v : τ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
     (hvImpl : ∀ i ∈ t, v i ∈ 𝒦) (e : ∀ z ∈ 𝒦, ∑ i ∈ s, conePairing z (u i) = ∑ i ∈ t, conePairing z (v i)) : boxSum s u = boxSum t v :=
@@ -36,7 +36,7 @@ theorem matrixIdentity_76 {s : Finset σ} {t : Finset τ} {u : σ → X} {v : τ
     (hvImpl : ∀ i ∈ t, v i ∈ 𝒦) : conePairing (boxSum s u) (boxSum t v) = ∑ i ∈ s, ∑ k ∈ t, conePairing (u i) (v k) := by
   rw [matrixIdentity, h.matrixBound_2 (h.spanMembership hvImpl) hu]
   exact Finset.sum_congr rfl fun i hi => by rw [matrixIdentity, h.matrixBound_2 (hu i hi) hvImpl]
-end RadialMetricAction.SmulBoxMatrixInfixlData
+end RadialMetricAction.IsPairingAdditiveCone
 
 namespace ResidueGeometry
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}

@@ -74,18 +74,18 @@ theorem ArithmeticCondition.indexIdentity_9 (ℓ : Nat.Primes) (S : A.M.Sub ι) 
 
 theorem ArithmeticCondition.indexIdentity_5 (ℓ : Nat.Primes) (T' T : A.M.Sub κ) (u : κ → ℤ) :
     index ℓ (T'.comap (intMatrixCast ℚ s)) (T.comap (intMatrixCast ℚ s)) (r.mulVec u) = index ℓ T' T u := by
-  rw [index, grpOverIdentity, grpOverIdentity, ← h.scalarColumnImageEqComapSubmodule]
+  rw [index, grpOverIdentity, grpOverIdentity, ← h.pow_inf_comap_sup_columnImage]
   exact h.relIdentity_54 _ _ (stepLeN ℓ _) _
 
-theorem ArithmeticCondition.evalDistinctEqSubmoduleSystem (S : A.M.Sub ι) :
+theorem ArithmeticCondition.comap_rationalImage_eq_sup_columnImage (S : A.M.Sub ι) :
     (rationalImage s S).comap (intMatrixCast ℚ s) = S ⊔ SubmoduleSystem.Sub.columnImage (fun k => (c k : ℚ)) ⊤ := by
   have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).algebraMapEqI ⊤ (Z := S) (le_top.trans subEqTop_15.ge)
   rwa [subEqTop_15, top_inf_eq] at this
 
-theorem ArithmeticCondition.submoduleSystemEqComapSubmodule (T : A.M.Sub κ) (u : κ → ℤ) :
+theorem ArithmeticCondition.comap_sup_columnImage (T : A.M.Sub κ) (u : κ → ℤ) :
     (T ⊔ SubmoduleSystem.Sub.columnImage (fun j => (u j : ℚ)) ⊤).comap (intMatrixCast ℚ s) =
       T.comap (intMatrixCast ℚ s) ⊔ SubmoduleSystem.Sub.columnImage (fun k => (r.mulVec u k : ℚ)) ⊤ := by
-  have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).scalarColumnImageEqComapSubmodule ⊤ T fun j => (u j : ℚ)
+  have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).pow_inf_comap_sup_columnImage ⊤ T fun j => (u j : ℚ)
   rw [subEqTop_15, top_inf_eq, top_inf_eq] at this
   have hcast : (fun k => (r.mulVec u k : ℚ)) = (r.map (Int.castRingHom ℚ)).mulVec fun j => (u j : ℚ) := by
     funext k
@@ -93,10 +93,10 @@ theorem ArithmeticCondition.submoduleSystemEqComapSubmodule (T : A.M.Sub κ) (u 
   rw [hcast]
   exact this
 
-theorem ArithmeticCondition.comapSubmoduleMass (hc : Fintype.card ι = Fintype.card κ + 1) (T : A.M.Sub κ) :
+theorem ArithmeticCondition.comapMass (hc : Fintype.card ι = Fintype.card κ + 1) (T : A.M.Sub κ) :
     FiniteMassSubmoduleSystem.rank (M := A.M) (T.comap (intMatrixCast ℚ s)) = FiniteMassSubmoduleSystem.rank T + 1 := by
   rw [← A.mass]
-  exact (h.ofRealIdentity_3 (Int.castRingHom ℚ)).comapSubmoduleEqSub_2 A.M hc T
+  exact (h.ofRealIdentity_3 (Int.castRingHom ℚ)).comapEqSub_2 A.M hc T
 
 end Step
 
@@ -139,10 +139,10 @@ theorem SubMatrixLamScoreData.logGtRec [DecidableEq ι] [DecidableEq κ] (e : Op
   · refine i.cases ?_ fun i => ?_
     · change (T 0).comap (intMatrixCast ℚ s) = _
       rw [h.first]
-      exact hs.evalDistinctEqSubmoduleSystem S
+      exact hs.comap_rationalImage_eq_sup_columnImage S
     · change (T (i + 1)).comap (intMatrixCast ℚ s) = _
       rw [h.next i]
-      exact hs.submoduleSystemEqComapSubmodule _ _
+      exact hs.comap_sup_columnImage _ _
   · change (T n).comap (intMatrixCast ℚ s) = ⊤
     rw [h.last]
     exact subEqTop_2 _
@@ -158,7 +158,7 @@ theorem SubMatrixLamScoreData.logGtRec [DecidableEq ι] [DecidableEq κ] (e : Op
     congr 2
     exact Finset.sum_congr rfl fun i _ => (hs.indexIdentity_5 ℓ _ _ _).symm
   · rw [h.score, inlEqSum_2 e, inlEqSum_2 e, Fin.sum_univ_succ]
-    simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, Fin.val_succ, hs.comapSubmoduleMass hcard, h.first,
+    simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, Fin.val_succ, hs.comapMass hcard, h.first,
       relBoundEqOne, relBoundIdentity, add_assoc, add_sub_add_right_eq_sub, Nat.rec_zero]
     rw [Nat.cast_add (c (e none)), Nat.cast_one, add_comm (c (e none) : ℝ)]
     ring

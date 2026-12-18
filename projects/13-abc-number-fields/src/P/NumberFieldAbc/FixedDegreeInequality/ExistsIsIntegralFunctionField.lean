@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.FixedDegreeInequality.Chart
 import P.NumberFieldAbc.FixedDegreeInequality.Matrix2
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 import P.NumberFieldAbc.FixedDegreeInequality.First
 import P.NumberFieldAbc.FixedDegreeInequality.EmptyElimEmpty
 import P.NumberFieldAbc.FixedDegreeInequality.SupportFilter

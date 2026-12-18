@@ -14,14 +14,14 @@ theorem coneExacts : DualCondition_4 := by
     by_cases h : φ ∈ Cone F (M := M)
     exacts [h.imp fun _ e _ => e, ⟨∅, fun e => absurd e h⟩]
   choose rep hr using ex
-  have cone : IsOpenIsOpenConnConnData (Cone F (M := M)) (EffectiveFormImpl F) :=
+  have cone : IsOpenIsOpenConnConnData (Cone F (M := M)) (effectiveDivisors F) :=
     ⟨by
       rintro _ ⟨A, a, rfl⟩ _ ⟨B, -, rfl⟩
       obtain ⟨S, s, -, e⟩ := hP M A B
       exact ⟨S, a.mono s, e⟩, by
       rintro _ ⟨A, -, rfl⟩
-      exact EffectiveFormImpl.effectiveFormMembership_3 (valueNonneg_73 _ _), EffectiveFormImpl.effectiveFormMembership_3 le_rfl, fun _ a _ b => EffectiveFormImpl.add a b⟩
-  have inter : Inter (Cone F (M := M)) (EffectiveFormImpl F) fun A => (I (rep ∘ A) : ℝ) :=
+      exact effectiveDivisors.effectiveFormMembership_3 (valueNonneg_73 _ _), effectiveDivisors.effectiveFormMembership_3 le_rfl, fun _ a _ b => effectiveDivisors.add a b⟩
+  have inter : Inter (Cone F (M := M)) (effectiveDivisors F) fun A => (I (rep ∘ A) : ℝ) :=
     { cone with
       symm := fun σ A => congrArg _ (L.symm σ (rep ∘ A))
       pos := fun A h => Nat.cast_pos.2 (L.pos _ fun j => (hr _ (h j)).1)

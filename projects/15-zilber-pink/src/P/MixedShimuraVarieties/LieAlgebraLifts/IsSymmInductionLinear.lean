@@ -164,11 +164,11 @@ theorem submoduleMatrixEqAdd {𝔲 : Sub r} {w : Ox r → ℂ} (h : w ∈ Submod
   | smul t x _ a =>
     obtain ⟨a, S, m, e⟩ := a
     exact ⟨t * a, _, Submodule.smul_mem _ t m, fun o => by rw [Pi.smul_apply, e, condIdentity_4, smul_eq_mul]; ring⟩
-theorem distBoundEqPowBound (l : submoduleFrame) (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm)
-    (β : elimAddCases g r M →₀ ℕ) : finsuppAntidiagIffDegree (co M (T + distBound_6 g S)) β = ex (powBoundInProof_16 β S) * finsuppAntidiagIffDegree (co M T) β := by
+theorem distBoundEqPowBound (l : submoduleFrame) (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm)
+    (β : elimAddCases g r M →₀ ℕ) : finsuppAntidiagIffDegree (co M (T + lowerRightBlock g S)) β = ex (powBoundInProof_16 β S) * finsuppAntidiagIffDegree (co M T) β := by
   rw [funext ((distBoundEqMul_2 l b1Impl h hS).2 M), mulIdentity_147, finsuppInductionLinearGt (subMemSubmodule S)]; rfl
-theorem submoduleSubmoduleEqSubmodule (l : submoduleFrame) {𝔲 : Sub r} (h : ∀ S ∈ 𝔲, S.IsSymm) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    submoduleSubmodule (detNeAlgebraMap g 𝔲) T = {T' | ∃ S ∈ submoduleMatrix_6 ℂ 𝔲, T' = T + distBound_6 g S} := (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 h).2.2.2
+theorem submoduleSubmoduleEqSubmodule (l : submoduleFrame) {𝔲 : Sub r} (h : ∀ S ∈ 𝔲, S.IsSymm) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    submoduleSubmodule (detNeAlgebraMap g 𝔲) T = {T' | ∃ S ∈ submoduleMatrix_6 ℂ 𝔲, T' = T + lowerRightBlock g S} := (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 h).2.2.2
 theorem aevalIdentity_36 {𝔲 : Sub r} {x : elimAddCases g r M → ℂ} {n : ℕ} {α : Fin n → elimAddCases g r M →₀ ℕ}
     (h : ∀ s : Finset (elimAddCases g r M →₀ ℕ), (∀ β ∈ s, ∀ β' ∈ s, DegreeSumCondition 𝔲 β β') → ∃ (γ : elimAddCases g r M →₀ ℕ) (e : ℕ),
       (∀ k ∈ γ.support, x k ≠ 0) ∧ ∀ β ∈ s, ∃ j : Fin e → Fin n, β + γ = ∑ i, α (j i)) {β β' : elimAddCases g r M →₀ ℕ}

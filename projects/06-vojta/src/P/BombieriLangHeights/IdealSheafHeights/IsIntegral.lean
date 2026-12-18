@@ -4,7 +4,7 @@ public import P.BombieriLangHeights.IdealSheafHeights.ExplicitInequalities
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CharZeroIntermediateFieldCondition_4.AlgebraicImpl
+namespace Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.ExplicitHeights
 
@@ -141,4 +141,4 @@ theorem isIntegralInProof_48 (valuationWithZero_4 : CharZeroSubalgebraCondition_
 
 end Root
 
-end Arithmetic.CharZeroIntermediateFieldCondition_4.AlgebraicImpl
+end Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality

@@ -8,7 +8,7 @@ open NumberField Module Arithmetic.V.DegreeOneTransfer Arithmetic.V.DegreeOneTra
 open Arithmetic.modularFormCard (varLocalHeight logDiscr)
 open Fintype (card)
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (j x : ℕ) : x ≤ G^[j] x := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (j x : ℕ) : x ≤ G^[j] x := by
   induction j with
   | zero => rfl
   | succ j ih =>

@@ -37,7 +37,7 @@ theorem addBound_95 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) {�
     (hSymplecticGroupMembership : γ₁ ≤ conePairing (castAddInProof fun ω => Z ω + κ (U ω, Yv ω)) ((e₀ ⊞₂ spanUniv_34) ⊞₂ m Z))
     (ho : dist (castAddInProof (moveVar σ fun ω => Z ω + κ (U ω, Yv ω)) ⊞₂ entropyFiltration A.toGaussianGeometry W)
       (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω)) ⊞₂ entropyFiltration A.toGaussianGeometry W) ≤ o)
-    (ho' : dist spanUnivSubmoduleZMod_2 spanUnivSubmoduleZMod ≤ o') (hMatrixBound_11 : ∀ B : FamElimInrDepNilData, B.Is W → -γ₂ ≤ conePairing spanUnivSubmoduleZMod_2 (B.existsCharZeroIsAlgClosed A.toGaussianGeometry))
+    (ho' : dist spanUnivSubmoduleZMod_2 spanUnivSubmoduleZMod ≤ o') (hMatrixBound_11 : ∀ B : RenamedBlock, B.Is W → -γ₂ ≤ conePairing spanUnivSubmoduleZMod_2 (B.smulNegCoordinateFiltration A.toGaussianGeometry))
     (hLamBound_3 : radius ((toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) ⊞₂ m Z) ≤ ϱ) :
     γ₁ - γ₂ - radius (castAddInProof fun ω => Z ω + κ (U ω, Yv ω)) * (η + o') - o * ϱ ≤
       (A.pl ℓ).b (castAddInProof fun ω => Z ω + κ (U ω, Yv ω))
@@ -109,18 +109,18 @@ theorem addBound_95 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) {�
     have := mul_le_mul_of_nonneg_left c2 hn
     linarith [abs_le.1 h]
   obtain ⟨B, hBMemW, hByIdentity_3⟩ := hIsUnitEqBy.rangeIdentity hIndepIdentity_6
-  have hTopIdentity_11 : B.top A.toGaussianGeometry = entropyFiltration A.toGaussianGeometry W := FamElimInrDepNilData.Is.top (W := A.toGaussianGeometry) hBMemW
-  have ihInProof_2 : L2Filtration.IsOpposite (B.top A.toGaussianGeometry) (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) := FamElimInrDepNilData.topInProof (W := A.toGaussianGeometry) B
-  have hsum : B.top A.toGaussianGeometry ⊞₂ B.existsCharZeroIsAlgClosed A.toGaussianGeometry = 0 := ihInProof_2
-  have hsum' : B.existsCharZeroIsAlgClosed A.toGaussianGeometry ⊞₂ B.top A.toGaussianGeometry = 0 := by rw [boxMidIdentityEq]; exact hsum
+  have hTopIdentity_11 : B.top A.toGaussianGeometry = entropyFiltration A.toGaussianGeometry W := RenamedBlock.Is.top (W := A.toGaussianGeometry) hBMemW
+  have ihInProof_2 : L2Filtration.IsOpposite (B.top A.toGaussianGeometry) (B.smulNegCoordinateFiltration A.toGaussianGeometry) := RenamedBlock.topInProof (W := A.toGaussianGeometry) B
+  have hsum : B.top A.toGaussianGeometry ⊞₂ B.smulNegCoordinateFiltration A.toGaussianGeometry = 0 := ihInProof_2
+  have hsum' : B.smulNegCoordinateFiltration A.toGaussianGeometry ⊞₂ B.top A.toGaussianGeometry = 0 := by rw [boxMidIdentityEq]; exact hsum
   have hTopEqDetLog : QuantitativeCondition A (B.top A.toGaussianGeometry) := hTopIdentity_11 ▸ setoidKer_2 hBMemW.detLog
-  have hMulEqMono : QuantitativeCondition A (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) := renamingConditionSubmodule B
+  have hMulEqMono : QuantitativeCondition A (B.smulNegCoordinateFiltration A.toGaussianGeometry) := renamingConditionSubmodule B
   have hTopEqPosOfNeZero : (B.top A.toGaussianGeometry).firstMoment = 0 := hTopEqDetLog.valueEqZero_6
-  have hTopInProof : (B.existsCharZeroIsAlgClosed A.toGaussianGeometry).firstMoment = 0 := hMulEqMono.valueEqZero_6
-  have hMatrixConditionIdentity := FamElimInrDepNilData.topInProof_2 (W := A.toGaussianGeometry) B
-  have hon := FamElimInrDepNilData.subringTop (W := A.toGaussianGeometry) B
-  have hoff : ∀ p : A.M.F, IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) p → B.subalgebraMvPolynomial A.toGaussianGeometry p := fun p hp => IsFixedByStabilizer.existsMvPolynomialAeval (W := A.toGaussianGeometry) hp hByIdentity_3
-  have hFinSuccEquivEqBy : B.subalgebraMvPolynomial A.toGaussianGeometry (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := hoff (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) (distInProof_15.mono hFDivisibility)
+  have hTopInProof : (B.smulNegCoordinateFiltration A.toGaussianGeometry).firstMoment = 0 := hMulEqMono.valueEqZero_6
+  have hMatrixConditionIdentity := RenamedBlock.topInProof_2 (W := A.toGaussianGeometry) B
+  have hon := RenamedBlock.subringTop (W := A.toGaussianGeometry) B
+  have hoff : ∀ p : A.M.F, IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) p → B.InvSmulStepsMemDisjointStepClosure A.toGaussianGeometry p := fun p hp => IsFixedByStabilizer.existsMvPolynomialAeval (W := A.toGaussianGeometry) hp hByIdentity_3
+  have hFinSuccEquivEqBy : B.InvSmulStepsMemDisjointStepClosure A.toGaussianGeometry (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := hoff (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) (distInProof_15.mono hFDivisibility)
   have hyk := matrixIdentity_58 ihInProof_2 ⟨hMatrixConditionIdentity.1, hon.1⟩ ⟨hMatrixConditionIdentity.2, hon.2⟩ hFinSuccEquivEqBy
   set pt := (toFunFinsupp ⊞₂ spanUniv_34) ⊞₂ m Z with rInProof_5
   have hSubmoduleMatrixIdentity_16 : IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) pt :=
@@ -152,22 +152,22 @@ theorem addBound_95 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) {�
     have hdist : dist (castAddInProof (moveVar σ (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry) ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry) ≤ o := by rw [hTopIdentity_11]; exact ho
     have := mul_le_mul hdist (hd ▸ hLamBound_3) dist_nonneg hONonneg_2
     linarith [abs_le.1 h]
-  have hparImpl : RadialMetricAction.IdealIndRenameBindData (B.top A.toGaussianGeometry) (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := (L2Filtration.IsOpposite.iffStepAddComm ihInProof_2).1 (FamElimInrDepNilData.lamInProof_4 (W := A.toGaussianGeometry) hFinSuccEquivEqBy)
-  have hTopEqBox : RadialMetricAction.IdealIndRenameBindData (B.top A.toGaussianGeometry) (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry) := RadialMetricAction.IdealIndRenameBindData.box hsum hparImpl (RadialMetricAction.matrixIdentitySmul hsum)
+  have hparImpl : RadialMetricAction.ConePairingsCancelAt (B.top A.toGaussianGeometry) (B.smulNegCoordinateFiltration A.toGaussianGeometry) (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := (L2Filtration.IsOpposite.iffStepAddComm ihInProof_2).1 (RenamedBlock.lamInProof_4 (W := A.toGaussianGeometry) hFinSuccEquivEqBy)
+  have hTopEqBox : RadialMetricAction.ConePairingsCancelAt (B.top A.toGaussianGeometry) (B.smulNegCoordinateFiltration A.toGaussianGeometry) ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry) := RadialMetricAction.ConePairingsCancelAt.box hsum hparImpl (RadialMetricAction.matrixIdentitySmul hsum)
   have hkx := (L2Filtration.IsOpposite.sEqStep ihInProof_2 ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry)).1 ((L2Filtration.IsOpposite.iffStepAddComm ihInProof_2).2 hTopEqBox)
-  have g1 : (A.pl ℓ).b ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry) ((A.pl ℓ).isUnitIffEval pt') + (A.pl ℓ).b (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) ((A.pl ℓ).isUnitIffEval pt') ≤ (A.pl ℓ).b (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ((A.pl ℓ).isUnitIffEval pt') := by
+  have g1 : (A.pl ℓ).b ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry) ((A.pl ℓ).isUnitIffEval pt') + (A.pl ℓ).b (B.smulNegCoordinateFiltration A.toGaussianGeometry) ((A.pl ℓ).isUnitIffEval pt') ≤ (A.pl ℓ).b (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ((A.pl ℓ).isUnitIffEval pt') := by
     have h := addBound_48 (A.pl ℓ) (x := (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top A.toGaussianGeometry) (by simp only [hm2Impl, hy0, hTopEqPosOfNeZero, add_zero, zero_add]) hTopInProof hTopEqPosOfNeZero hsum' (hMulEqMono.distIdentity_36 hI ℓ hTopEqDetLog)
       (by linarith) (hvol pt')
-    rwa [RadialMetricAction.IdealIndRenameBindData.equivEqZero hsum hparImpl] at h
+    rwa [RadialMetricAction.ConePairingsCancelAt.equivEqZero hsum hparImpl] at h
   have hSubmoduleMatrixIdentity_20 : ∀ p : A.M.F, IsFixedByStabilizer U p → IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) p := fun p hp =>
     hp.mono (fun ω ω' h => ExportDependsOnTheory.submoduleInjective U Yv ω ω' (ExportDependsOnTheory.submoduleInjective_2 Z (pairVariables U Yv) ω ω' h))
   have hLeRflIdentity := matrixIdentity_58 ihInProof_2 ⟨hMatrixConditionIdentity.1, hon.1⟩ ⟨hMatrixConditionIdentity.2, hon.2⟩ (hoff toFunFinsupp (hSubmoduleMatrixIdentity_20 toFunFinsupp heU))
   have injRingHom := matrixIdentity_58 ihInProof_2 ⟨hMatrixConditionIdentity.1, hon.1⟩ ⟨hMatrixConditionIdentity.2, hon.2⟩
     (hoff (m Z) (hSubmoduleMatrixEqEqv_3.mono (ExportDependsOnTheory.submoduleInjective Z (pairVariables U Yv))))
-  have g2 : -γ₂ ≤ (A.pl ℓ).b (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) ((A.pl ℓ).isUnitIffEval pt') := by
+  have g2 : -γ₂ ≤ (A.pl ℓ).b (B.smulNegCoordinateFiltration A.toGaussianGeometry) ((A.pl ℓ).isUnitIffEval pt') := by
     have h1 := hbnd _ _ hTopInProof hPtEqAddZero
-    have h2 := matrixBound (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) (m Z)
-    have h3 := matrixBound (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) toFunFinsupp spanUnivSubmoduleZMod_2
+    have h2 := matrixBound (B.smulNegCoordinateFiltration A.toGaussianGeometry) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) (m Z)
+    have h3 := matrixBound (B.smulNegCoordinateFiltration A.toGaussianGeometry) toFunFinsupp spanUnivSubmoduleZMod_2
     have h4 := hMatrixBound_11 B hBMemW
     rw [matrixIdentity] at h4
     rw [hLeRflIdentity.2.2] at h3; rw [injRingHom.2.2] at h2
@@ -187,17 +187,17 @@ theorem addBound_95 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) {�
     have := mul_le_mul_of_nonneg_left (hν.trans hd) (valueNonneg (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))))
     linarith [abs_le.1 h]
   obtain ⟨B', hReindexEqIsLocalRing, hRangeIdentity_59⟩ := hIdealIdentityNotMem.rangeIdentity hIndepEqMono_7.symm
-  have hTopIdentity_12 : B'.top A.toGaussianGeometry = entropyFiltration A.toGaussianGeometry G := FamElimInrDepNilData.Is.top (W := A.toGaussianGeometry) hReindexEqIsLocalRing
-  have uInProof_3 : L2Filtration.IsOpposite (B'.top A.toGaussianGeometry) (B'.existsCharZeroIsAlgClosed A.toGaussianGeometry) := FamElimInrDepNilData.topInProof (W := A.toGaussianGeometry) B'
-  have hsum2 : s • B'.top A.toGaussianGeometry ⊞₂ s • B'.existsCharZeroIsAlgClosed A.toGaussianGeometry = 0 := RadialMetricAction.valueEqZero_12 uInProof_3 s
+  have hTopIdentity_12 : B'.top A.toGaussianGeometry = entropyFiltration A.toGaussianGeometry G := RenamedBlock.Is.top (W := A.toGaussianGeometry) hReindexEqIsLocalRing
+  have uInProof_3 : L2Filtration.IsOpposite (B'.top A.toGaussianGeometry) (B'.smulNegCoordinateFiltration A.toGaussianGeometry) := RenamedBlock.topInProof (W := A.toGaussianGeometry) B'
+  have hsum2 : s • B'.top A.toGaussianGeometry ⊞₂ s • B'.smulNegCoordinateFiltration A.toGaussianGeometry = 0 := RadialMetricAction.valueEqZero_12 uInProof_3 s
   have hTopEqDetLog_2 : QuantitativeCondition A (B'.top A.toGaussianGeometry) := hTopIdentity_12 ▸ setoidKer_2 hReindexEqIsLocalRing.detLog
-  have hTopInProof_5 : QuantitativeCondition A (B'.existsCharZeroIsAlgClosed A.toGaussianGeometry) := renamingConditionSubmodule B'
+  have hTopInProof_5 : QuantitativeCondition A (B'.smulNegCoordinateFiltration A.toGaussianGeometry) := renamingConditionSubmodule B'
   have ha : IsFixedByStabilizer G (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod) := (submoduleMatrixIsClosed _).1.box _ (heU.mono topInProof_66) _ submoduleMatrix_222
-  have hpa : RadialMetricAction.IdealIndRenameBindData (B'.top A.toGaussianGeometry) (B'.existsCharZeroIsAlgClosed A.toGaussianGeometry) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod) :=
-    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (FamElimInrDepNilData.topInProof_3 (W := A.toGaussianGeometry) (IsFixedByStabilizer.on ha (le_of_eq (Eq.symm hReindexEqIsLocalRing))))
-  have hpmImpl : RadialMetricAction.IdealIndRenameBindData (B'.top A.toGaussianGeometry) (B'.existsCharZeroIsAlgClosed A.toGaussianGeometry) (m Z) :=
-    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (FamElimInrDepNilData.lamInProof_4 (W := A.toGaussianGeometry) (IsFixedByStabilizer.existsMvPolynomialAeval (W := A.toGaussianGeometry) hSubmoduleMatrixEqEqv_3 hRangeIdentity_59))
-  have hBoxIdentity_3 := (L2Filtration.IsOpposite.sEqStep uInProof_3 topInProof_135).1 ((L2Filtration.IsOpposite.iffStepAddComm uInProof_3).2 (RadialMetricAction.IdealIndRenameBindData.box uInProof_3 hpa hpmImpl))
+  have hpa : RadialMetricAction.ConePairingsCancelAt (B'.top A.toGaussianGeometry) (B'.smulNegCoordinateFiltration A.toGaussianGeometry) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod) :=
+    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (RenamedBlock.topInProof_3 (W := A.toGaussianGeometry) (IsFixedByStabilizer.on ha (le_of_eq (Eq.symm hReindexEqIsLocalRing))))
+  have hpmImpl : RadialMetricAction.ConePairingsCancelAt (B'.top A.toGaussianGeometry) (B'.smulNegCoordinateFiltration A.toGaussianGeometry) (m Z) :=
+    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (RenamedBlock.lamInProof_4 (W := A.toGaussianGeometry) (IsFixedByStabilizer.existsMvPolynomialAeval (W := A.toGaussianGeometry) hSubmoduleMatrixEqEqv_3 hRangeIdentity_59))
+  have hBoxIdentity_3 := (L2Filtration.IsOpposite.sEqStep uInProof_3 topInProof_135).1 ((L2Filtration.IsOpposite.iffStepAddComm uInProof_3).2 (RadialMetricAction.ConePairingsCancelAt.box uInProof_3 hpa hpmImpl))
   have logInProof_154 := matrixBound_7 (A.pl ℓ) hAddZeroIdentity_2 (by rw [L2Filtration.mulIdentity_2, hTopEqDetLog_2.valueEqZero_6, mul_zero])
     (by rw [L2Filtration.mulIdentity_2, hTopInProof_5.valueEqZero_6, mul_zero]) hy0 hsum2
     ((hTopEqDetLog_2.smul s).distIdentity_36 hI ℓ (hTopInProof_5.smul s))

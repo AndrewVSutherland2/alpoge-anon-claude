@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Coord2
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+namespace Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -76,4 +76,4 @@ theorem aMemIntermediateField (k : SchemeBranchSmoothCurveIntegralData) (no : Ge
   rw [← hx]
   linarith
 
-end Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+end Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData

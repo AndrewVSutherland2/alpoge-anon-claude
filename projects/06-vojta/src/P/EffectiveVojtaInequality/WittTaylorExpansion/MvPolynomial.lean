@@ -289,7 +289,7 @@ theorem liftCondition_29 : LiftCondition_57 := by
   refine ⟨mvPolynomialInProof_959 N E, Arithmetic.V.EffectiveForm.SizeCalculus.PolynomialMvPolynomialCondition_5.boundedDegree ?_ (boundedDegreeMvPolynomial_97 N E), mvPolynomialInProof_872 N E⟩
   calc E * ((N + 1) * (N + 1) + (N + 1) + N) + N ≤ (N + E + 2) ^ (N + E + 2) := cardLePow N E
     _ ≤ G (N + E) := hG.1.2 (N + E)
-    _ ≤ jump G (N + E) := ValuationCondition.xLeJump hG.1 (N + E)
+    _ ≤ jump G (N + E) := IsGrowthFunction.xLeJump hG.1 (N + E)
     _ ≤ G' (N + E) := by simpa using hG.2 (N + E)
 
 end Arithmetic.V.EffectiveForm.ModelProximityRelations

@@ -3,14 +3,14 @@ public import P.WittLinearExtension.TeichmullerFibres.PowBoundFinsuppSingle
 public import P.WittLinearExtension.TeichmullerFibres.SubmoduleZModFixOnePointData
 public import P.WittLinearExtension.TeichmullerFibres.SubgroupSubGt2
 public import P.ResidueGeometry.FiltrationSystems.WittVector
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.ResidueGeometry.FiltrationSystems.SubmoduleZMod
 public import P.ResidueGeometry.FiltrationSystems.SubmoduleSubfield
 public import P.ResidueGeometry.FiltrationSystems.WittVectorLow
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.MvPolynomialEqAeval
 public import P.CellFunctionalCalculus.CellStabilisers.TorCell
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 public import P.ResidueGeometry.GroupActionModules.FrangeAct
 
 @[expose] public section
@@ -39,12 +39,12 @@ theorem isHomogeneousEqSpan {K : Type} [Field K] {M M' : FiniteMassSubmoduleSyst
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem topInProof_31 {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (N : MatrixZModCondition Ω) : N.DifferentiableOnIccCondition 0 := (N.topInProof.sEqStep 0).2 (by simp)
+theorem topInProof_31 {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (N : OppositeFiltrationPair Ω) : N.PairingsCancelOnSteps 0 := (N.isOpposite.sEqStep 0).2 (by simp)
 
-theorem eqOrNeTop {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition Ω} {D : ℕ} {c : ℝ} {y : Ω.F} (h : N.TorCondition p D c y) (hc : 0 ≤ c)
+theorem eqOrNeTop {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair Ω} {D : ℕ} {c : ℝ} {y : Ω.F} (h : N.TorCondition p D c y) (hc : 0 ≤ c)
     (a : ℝ≥0) : N.TorCondition p D (a * c) (a • y) := by
   rcases eq_or_ne a 0 with rfl | ha
-  · simpa using MatrixZModCondition.TorCondition.zeroDivStab (N := N) (p := p) (D := D) (topInProof_31 N)
+  · simpa using OppositeFiltrationPair.TorCondition.zeroDivStab (N := N) (p := p) (D := D) (topInProof_31 N)
   · intro f hf hper b
     have h1 := h f hf hper (b / a)
     have ha' : (a : ℝ) ≠ 0 := by exact_mod_cast ha
@@ -53,12 +53,12 @@ theorem eqOrNeTop {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N 
     rw [L2Filtration.stepBoundInProof ha, L2Filtration.stepBoundInProof ha, e]
     exact h1
 
-theorem maxMonoGt {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition Ω} {y : Ω.F} (h : AtTopOfForallCondition N p fun _ (_ : Unit) => y) (a : ℝ≥0) :
+theorem maxMonoGt {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair Ω} {y : Ω.F} (h : AtTopOfForallCondition N p fun _ (_ : Unit) => y) (a : ℝ≥0) :
     AtTopOfForallCondition N p fun _ (_ : Unit) => a • y := by
   obtain ⟨c, hc⟩ := h
   exact ⟨a * max c 0, hc.mono fun D hD i => eqOrNeTop ((hD i).mono (le_max_left _ _)) (le_max_right _ _) a⟩
 
-theorem spanGt_10 {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition Ω} {σ : Type} (s : Finset σ) {u : σ → Ω.F}
+theorem spanGt_10 {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair Ω} {σ : Type} (s : Finset σ) {u : σ → Ω.F}
     (h : ∀ i, AtTopOfForallCondition N p fun _ (_ : Unit) => u i) : AtTopOfForallCondition N p fun _ (_ : Unit) => boxSum s u := by
   unfold boxSum
   generalize s.toList = l
@@ -68,10 +68,10 @@ theorem spanGt_10 {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N 
     simp only [List.map_cons, List.foldr_cons]
     exact (h i).box ih
 
-theorem isHomogeneousGt_3 {M M' : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition M} {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ) {y : M.F}
+theorem isHomogeneousGt_3 {M M' : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair M} {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ) {y : M.F}
     (hy : AtTopOfForallCondition N p fun _ (_ : Unit) => y) : AtTopOfForallCondition (N.map h) p fun _ (_ : Unit) => isHomogeneousInProof h y := by
   obtain ⟨c, hc⟩ := hy
-  exact ⟨c, hc.mono fun D hD i => (MatrixZModCondition.TorCondition.isHomogeneousIff_2 h).2 (hD i)⟩
+  exact ⟨c, hc.mono fun D hD i => (OppositeFiltrationPair.TorCondition.isHomogeneousIff_2 h).2 (hD i)⟩
 
 def zMod_34 {m : ℕ} (r : ℕ) (i : Fin (r + 1)) : VectorModPow p m :=
   ∑ l : Fin (r + 1), (((l : ℕ).choose (i : ℕ) : ℕ) : ZMod (p ^ (m + 1))) • (basisVec l : VectorModPow p m)

@@ -100,7 +100,7 @@ theorem algebraMapEqLog (G : MvPolynomial (Fin 2) K) (δ : ℕ) (H : ℝ) (hδ :
     have hmax : max 1 ((m : ℝ) * house (G.coeff finsuppAntidiagIffDegree)) ≤ m * max 1 (house (G.coeff finsuppAntidiagIffDegree)) :=
       max_le (by nlinarith [le_max_left 1 (house (G.coeff finsuppAntidiagIffDegree))])
         (mul_le_mul_of_nonneg_left (le_max_right _ _) (by linarith))
-    have differentiableOnEqExp : Real.log (max 1 ((m : ℝ) * house (G.coeff finsuppAntidiagIffDegree))) ≤
+    have argumentInProof_397 : Real.log (max 1 ((m : ℝ) * house (G.coeff finsuppAntidiagIffDegree))) ≤
         Real.log m + Real.log (max 1 (house (G.coeff finsuppAntidiagIffDegree))) := by
       rw [← Real.log_mul (by linarith) (by positivity)]
       exact Real.log_le_log (by positivity) hmax

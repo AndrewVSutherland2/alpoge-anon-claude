@@ -54,7 +54,7 @@ theorem topEqAlg {A B : Type} {X : Set A} {τ : A → B} {submoduleResidueField 
     obtain ⟨W, w, c, rfl⟩ := up Y y.1
     exact ⟨W, ⟨w, y.2.1.elim fun x m => ⟨_, m.2⟩, fun Y Z a b u => (y.2.2 _ _ (totalDegreeIffEval Y a) (totalDegreeIffEval Z b) fun x m =>
       (u m.2).imp (⟨m.1, ·⟩) (⟨m.1, ·⟩)).imp (h _ _ w a c) (h _ _ w b c)⟩, c, rfl⟩
-  have zilberPinkConjectureEqToL : ∀ Z, subgroupInProof_128 Z → Z ⊆ S → derivationMvPolynomial submoduleResidueField (isPullbackSpec X τ Z) = derivationMvPolynomial subgroupInProof_128 Z := fun Z z c => congrArg sSup (Set.ext fun n =>
+  have argumentInProof_167 : ∀ Z, subgroupInProof_128 Z → Z ⊆ S → derivationMvPolynomial submoduleResidueField (isPullbackSpec X τ Z) = derivationMvPolynomial subgroupInProof_128 Z := fun Z z c => congrArg sSup (Set.ext fun n =>
     ⟨fun ⟨k, k1Impl, k2Impl⟩ => by
       choose W w1Impl w2Impl submoduleExpSym using fun i => s2 _ (k2Impl i).1
       exact ⟨W, fun i i' u => (lt (w1Impl i).1 (w1Impl i').1 (w2Impl i) (w2Impl i')).1 (by rw [submoduleExpSym, submoduleExpSym]; exact k1Impl u),
@@ -65,14 +65,14 @@ theorem topEqAlg {A B : Type} {X : Set A} {τ : A → B} {submoduleResidueField 
     obtain ⟨T, ⟨t1, t2⟩, t3Impl⟩ := s0 W w
     have mvPowerSeries_4 : T ⊆ S := t3Impl ⟨hS, c⟩
     have a : IsLeast {n | ∃ Y, submoduleAddSubmonoid Y ∧ isPullbackSpec X τ W ⊆ Y ∧ derivationMvPolynomial submoduleResidueField Y = n} (derivationMvPolynomial subgroupInProof_128 T) :=
-      ⟨⟨_, (sp _).2 ⟨T, t1, mvPowerSeries_4, rfl⟩, finsuppAntidiagIffDegree t2, zilberPinkConjectureEqToL T (c0 T t1) mvPowerSeries_4⟩, by
+      ⟨⟨_, (sp _).2 ⟨T, t1, mvPowerSeries_4, rfl⟩, finsuppAntidiagIffDegree t2, argumentInProof_167 T (c0 T t1) mvPowerSeries_4⟩, by
         rintro _ ⟨Y, y, wittVector, rfl⟩
         obtain ⟨T', u1, primrecGtUnpair, rfl⟩ := (sp Y).1 y
-        rw [zilberPinkConjectureEqToL T' (c0 T' u1) primrecGtUnpair]
+        rw [argumentInProof_167 T' (c0 T' u1) primrecGtUnpair]
         exact i4Impl _ _ (t3Impl ⟨u1, h _ _ w.1 (c0 T' u1) c wittVector⟩)⟩
     have b : IsLeast {n | ∃ T, csInfEq T ∧ W ⊆ T ∧ derivationMvPolynomial subgroupInProof_128 T = n} (derivationMvPolynomial subgroupInProof_128 T) :=
       ⟨⟨T, t1, t2, rfl⟩, by rintro _ ⟨T', u1, primrecGtUnpair, rfl⟩; exact i4Impl _ _ (t3Impl ⟨u1, primrecGtUnpair⟩)⟩
-    rw [supportEqUpdate, supportEqUpdate, a.csInf_eq, b.csInf_eq, zilberPinkConjectureEqToL W w.1 c]
+    rw [supportEqUpdate, supportEqUpdate, a.csInf_eq, b.csInf_eq, argumentInProof_167 W w.1 c]
   intro Y y
   obtain ⟨W, w, c, rfl⟩ := s2 Y y.1
   refine ⟨W, ⟨w, h _ _ w.1 v1 c y.2.1, fun W' w' u u' => ?_⟩, rfl⟩

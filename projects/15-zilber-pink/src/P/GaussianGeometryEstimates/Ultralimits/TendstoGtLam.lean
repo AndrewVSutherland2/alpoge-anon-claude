@@ -70,7 +70,7 @@ private theorem powLeMatrix_23 (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondit
     rw [← e, mul_div_assoc', ← add_div]
     exact div_le_div_of_nonneg_right triImpl hp.le
 
-theorem comapSubmoduleIdentity_7 (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondition x u) (hz : S.KillingFormToSubmoduleCondition z w) (isOpenMemTarget : ∀ᶠ p in R.filterPrimes, dist (u p) (h p) ≤ δ p)
+theorem limit_pairing_ge_and_dist_le (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondition x u) (hz : S.KillingFormToSubmoduleCondition z w) (isOpenMemTarget : ∀ᶠ p in R.filterPrimes, dist (u p) (h p) ≤ δ p)
     (hδ : Tendsto (fun p => δ p / S.lam p.1) R.filterPrimes (𝓝 (k * tendstoGtCoeff)))
     (hμ : Tendsto (fun p => μ p / (S.lam p.1 : ℝ) ^ 2) R.filterPrimes (𝓝 m))
     (norm : ∀ᶠ p in R.filterPrimes, RadialMetricAction.radius (h p) ≤ k * RadialMetricAction.radius (w p))

@@ -32,11 +32,11 @@ private theorem tEqPolynomial : ∃ π : ℤ → M.toSubmoduleSystem.subalgebraE
     (∀ S : M.Sub Unit, S ≤ (mulMemLinearMap e).sup fun m => S.subInProof_3 (π m)) ∧
     ∀ S : M.Sub Unit, L2Filtration.PairingsCancelAt e.z e.z' S ↔ ∀ m, S.subInProof_3 (π m) ≤ S := by
   obtain ⟨π, idem, supportIdentity, sum, evalDistinct, -, -, comapBound⟩ := e.iccIff
-  have hSubmoduleSystemEqIteratedPreimage : ∀ m, SubmoduleSystem.Sub.subInProof_3 (π m) ⊤ = iteratedPreimage e m := evalDistinct
+  have argumentInProof_371 : ∀ m, SubmoduleSystem.Sub.subInProof_3 (π m) ⊤ = iteratedPreimage e m := evalDistinct
   have mem : ∀ m x, x ∈ (iteratedPreimage e m).1 → x ∈ (SubmoduleSystem.Sub.subInProof_3 (π m) (⊤ : M.Sub Unit)).1 :=
-    fun m x hx => by rwa [hSubmoduleSystemEqIteratedPreimage]
+    fun m x hx => by rwa [argumentInProof_371]
   refine ⟨π, fun m S x hx => ⟨x, hx.1, aevalEqU (idem m) (mem m x hx.2)⟩,
-    fun m S => (SubmoduleSystem.Sub.monotoneLLe _ le_top).trans (hSubmoduleSystemEqIteratedPreimage m).le, fun m S hS => ?_,
+    fun m S => (SubmoduleSystem.Sub.monotoneLLe _ le_top).trans (argumentInProof_371 m).le, fun m S hS => ?_,
     fun m m' S hmm hS => ?_, fun S => ?_, comapBound⟩
   · rintro _ ⟨x, hx, rfl⟩
     show (fun i => (π m).1 (x i)) ∈ S.1

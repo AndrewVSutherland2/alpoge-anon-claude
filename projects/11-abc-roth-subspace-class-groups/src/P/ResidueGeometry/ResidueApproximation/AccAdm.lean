@@ -19,9 +19,9 @@ theorem matrixNeNatAbs (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ 
     (θ : ℝ≥0), 2 ≤ q → 2 ≤ q' → Real.log q + Real.log q' ≤ (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2 → IsRat d z R D →
     R ≤ s.lam ^ c → D ≤ s.J → (∀ p, IsFixedByStabilizer (pairVariables B.X B.Y) (valueNonpos p)) → (θ : ℝ) ≤ 2 * s.lam →
     ∃ w, IsRat d w (3 * R + 3 * s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2) (3 * D + s.lam ^ C') ∧ EvalGtNcardCondition (s.tiImpl c) fun p =>
-      dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers θ B (valueNonpos p)))) ≤
+      dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination θ B (valueNonpos p)))) ≤
           3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20 ∧
-        radius (polynomialIff (countableAlgebraicNumbers θ B (valueNonpos p))) ≤ 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20) := by
+        radius (polynomialIff (boxTranslateCombination θ B (valueNonpos p))) ≤ 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20) := by
   obtain ⟨C₁, hArithmetic_2, pre⟩ := Arithmetic.ScaleRegime.existsSubIffIsRat hA h₀ (c + 3) (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
   obtain ⟨C₂, hArithmeticLogBound, proj⟩ := Arithmetic.ScaleRegime.bLeIsRat (n := n) hA h₀ (c + 3) (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
   set m := C₁ + C₂
@@ -61,8 +61,8 @@ theorem matrixNeNatAbs (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ 
   obtain ⟨u, hProjSubmoduleSize, -, hProjSubmoduleSize_2⟩ := proj 𝒮 (submoduleSize B.I) v _ _ (fun p => hZImpl p.1 (fun i => (toNNRealSubmodule i : ℤ))
     (fun i => B.g (toNNRealSubmodule i) • valueNonpos p) 6 ⊞₂ θ • negCoordinateFiltration (𝒮 p).W B.I) (submoduleSize_4 _).1 hPreArithmetic_2 (by linarith) (by linarith)
   have hLocIdentity_3 : Loc B.submoduleZMod_5 := Loc.locInProof ⟨_, dependsOnCoord q B.naturalInProof_3⟩ _
-  obtain ⟨w, submoduleCondition_67, -, hBoxRat⟩ := proj 𝒮 B.submoduleZMod_5 u _ _ (fun p => countableAlgebraicNumbers θ B (valueNonpos p)) hLocIdentity_3 hProjSubmoduleSize (by linarith) (by linarith)
-  have hArithmeticIdentity_3 := isRelPrimeBind 𝒮 u _ _ (fun p => countableAlgebraicNumbers θ B (valueNonpos p)) hProjSubmoduleSize (by linarith) (by linarith)
+  obtain ⟨w, submoduleCondition_67, -, hBoxRat⟩ := proj 𝒮 B.submoduleZMod_5 u _ _ (fun p => boxTranslateCombination θ B (valueNonpos p)) hLocIdentity_3 hProjSubmoduleSize (by linarith) (by linarith)
+  have hArithmeticIdentity_3 := isRelPrimeBind 𝒮 u _ _ (fun p => boxTranslateCombination θ B (valueNonpos p)) hProjSubmoduleSize (by linarith) (by linarith)
   refine ⟨(B.g 6)⁻¹ • w, (submoduleCondition_67.g hA _).mono (by linarith) (by linarith [step m]),
     (((hPreArithmetic.depGt hProjSubmoduleSize_2).depGt hBoxRat).depGt hArithmeticIdentity_3).mono (by linarith [pos (c + 3)]) ?_⟩
   rintro p ⟨⟨⟨h₁, h₂⟩, h₃⟩, h₄⟩
@@ -128,7 +128,7 @@ theorem genEqAeval (uXYInProof : SubmoduleIndepCondition_2) (B : Box q q') (hs :
     (hEX : eventProbability (fun ω => E ω ≠ submoduleInProof_2 _ (lieLeNorm B.submoduleZMod_5) ω) ≤ s.J⁻¹ ^ 4 / 2) :
     ∃ (g : mixedRenamingGroup) (E₂ : MixedSampleSpace → ZMod (p ^ n)), moveVar g B.submoduleZMod_5 = B.submoduleZMod_5 ∧ IsUniformLocal (pairVariables (moveVar g E) E₂) ∧
       Indep B.Y (pairVariables (moveVar g E) B.submoduleZMod_5) ∧ Indep E₂ (pairVariables (moveVar g E) B.submoduleZMod_5) ∧
-      dist (countableAlgebraicNumbers θ B (a ⊞₂ a')) (eqvInProof_7 θ y y' (lowDigits p (j + 1) ∘ moveVar g E) (lowDigits p (j + 1) ∘ E₂)) ≤ 12 * e := by
+      dist (boxTranslateCombination θ B (a ⊞₂ a')) (eqvInProof_7 θ y y' (lowDigits p (j + 1) ∘ moveVar g E) (lowDigits p (j + 1) ∘ E₂)) ≤ 12 * e := by
   have hSupportEqSumLeCardNsmul := hs.submoduleZMod_18 B 6
   obtain ⟨g, hg, hi₁⟩ := uXYInProof (T := submoduleZMod_4 B 6) (Z := B.Y) (E := E) hSupportEqSumLeCardNsmul.pEqZero hE.1
   obtain ⟨H, hH, hAevalEqZero_4⟩ := hs.subMemQ B.Y hSupportEqSumLeCardNsmul.snd
@@ -139,7 +139,7 @@ theorem genEqAeval (uXYInProof : SubmoduleIndepCondition_2) (B : Box q q') (hs :
   have hUXY_2 : IsUniformLocal (pairVariables E₁ E₂) :=
     indepIff.2 ⟨hE.locInProof g, hH.locInProof g₂, (ENNRealIsDenseTheory.indepInProof_2 hIndepIdentity_5 (ENNRealIsDenseTheory.submoduleInjective _ _)).symm⟩
   have locInProof_4 := hs.locInProof_22 B
-  have hLocIdentity_3 : Loc (lieLeNorm (submoduleZMod_4 B 6)) := hSupportEqSumLeCardNsmul.computableGt.1.rootSharpMordellConjecture (shareInProof _)
+  have hLocIdentity_3 : Loc (lieLeNorm (submoduleZMod_4 B 6)) := hSupportEqSumLeCardNsmul.computableGt.1.of_isDeterminedBy (shareInProof _)
   have h₁ : eventProbability (fun ω => E₁ ω ≠ submoduleInProof_2 _ (lieLeNorm (submoduleZMod_4 B 6)) ω) ≤ s.J⁻¹ ^ 4 / 2 := by
     have := locEqSubmodule_2 hE.1 hLocIdentity_3 g
     rw [show moveVar g (lieLeNorm (submoduleZMod_4 B 6)) = lieLeNorm (moveVar g (submoduleZMod_4 B 6)) from rfl, show moveVar g (submoduleZMod_4 B 6) = submoduleZMod_4 B 6 from hg] at this
@@ -200,24 +200,24 @@ theorem accAdm (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Subr
       (Arithmetic.ScaleRegime.evalEqDep 1 (Arithmetic.ScaleRegime.xLeSubring (by norm_num))).and <|
       (Arithmetic.ScaleRegime.lamBound 3 8 (Arithmetic.ScaleRegime.xLeSubring (by norm_num)) (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))).and <|
       (Arithmetic.ScaleRegime.lamBound_4 2 0 1 (Arithmetic.ScaleRegime.xLeSubring (by norm_num))).and Arithmetic.ScaleRegime.antitoneStrictBound) s adm.ok
-  obtain ⟨-, -, -, -, -, -, mvPolynomialLePow_2, differentiableOnEqExp⟩ := resInProof_19 adm
+  obtain ⟨-, -, -, -, -, -, mvPolynomialLePow_2, argumentInProof_397⟩ := resInProof_19 adm
   have hjn : j + 1 ≤ n := hj
   have h1 : 1 ≤ s.lam := by linarith
   have hJ1 : 1 ≤ s.J := by nlinarith [one_le_pow₀ (n := 8) h1]
-  have sz : ∀ p : submoduleInProof_12 10 s.J, PairFilterLogUpdateCommData s (((p.1 : ℕ)) ^ n) (s.logHeightLeFinrank_2 n 10 k) (s.logHeightLeFinrank_2 n 10 1) := fun p => sizes p 1 k le_rfl (by omega)
+  have sz : ∀ p : submoduleInProof_12 10 s.J, PairFilterLogUpdateCommData s (((p.1 : ℕ)) ^ n) (s.powAddTwo n 10 k) (s.powAddTwo n 10 1) := fun p => sizes p 1 k le_rfl (by omega)
   have two := Sc.leAddLeftLamIdentityLe s n 10 k
   have vIdentity_2 := Sc.leAddLeftLamIdentityLe s n 10 1
   have uXY := B.valuationIdentity_2 two vIdentity_2
   have hat : ∀ p : submoduleInProof_12 10 s.J, 2 * s.J⁻¹ ^ 5 ≤ s.J⁻¹ ^ 4 / 2 := fun p => by
     linarith [(sz p).share, (sz p).powNonneg]
-  have mono : Monotone fun i => (s.logHeightLeFinrank_2 n 10 i : ℝ) := monotone_nat_of_le_succ fun i => by
+  have mono : Monotone fun i => (s.powAddTwo n 10 i : ℝ) := monotone_nat_of_le_succ fun i => by
     have := mvPolynomialLePow_2 i
     have : (1 : ℝ) ≤ s.J ^ 45 := one_le_pow₀ hJ1
-    nlinarith [(s.logHeightLeFinrank_2 n 10 i).cast_nonneg (α := ℝ)]
+    nlinarith [(s.powAddTwo n 10 i).cast_nonneg (α := ℝ)]
   have hLogNonneg : 0 ≤ Real.log (size n s 0) := Real.log_nonneg (by exact_mod_cast (Sc.leAddLeftLamIdentityLe s n 10 _).trans' one_le_two)
-  have existsNeZeroInjective : Real.log (s.logHeightLeFinrank_2 n 10 k) + Real.log (s.logHeightLeFinrank_2 n 10 1) ≤ Arithmetic.ScaleRegime.sumIffAeval s ^ 2 := by
-    have l₁ := Real.log_le_log (by show (0 : ℝ) < s.logHeightLeFinrank_2 n 10 k; exact_mod_cast (show 0 < s.logHeightLeFinrank_2 n 10 k by omega)) (mono (show k ≤ 3 * n + 51 - 0 by omega))
-    have l₂ := Real.log_le_log (by show (0 : ℝ) < s.logHeightLeFinrank_2 n 10 1; exact_mod_cast (show 0 < s.logHeightLeFinrank_2 n 10 1 by omega)) (mono (show 1 ≤ 3 * n + 51 - 0 by omega))
+  have existsNeZeroInjective : Real.log (s.powAddTwo n 10 k) + Real.log (s.powAddTwo n 10 1) ≤ Arithmetic.ScaleRegime.sumIffAeval s ^ 2 := by
+    have l₁ := Real.log_le_log (by show (0 : ℝ) < s.powAddTwo n 10 k; exact_mod_cast (show 0 < s.powAddTwo n 10 k by omega)) (mono (show k ≤ 3 * n + 51 - 0 by omega))
+    have l₂ := Real.log_le_log (by show (0 : ℝ) < s.powAddTwo n 10 1; exact_mod_cast (show 0 < s.powAddTwo n 10 1 by omega)) (mono (show 1 ≤ 3 * n + 51 - 0 by omega))
     have : (1 : ℝ) ≤ n := by exact_mod_cast adm.order
     nlinarith
   have cenImpl : ∀ p : submoduleInProof_12 10 s.J, ∃ a : (𝒮 p).W.M.F, IsFixedByStabilizer B.X a ∧ ((∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.X) →
@@ -239,7 +239,7 @@ theorem accAdm (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Subr
     (by rw [show 3 * 2 + 2 = 8 from rfl]; linarith) subringInProof_8 hθ
   have lt := one_le_pow₀ (n := 2) ht
   have dimInProof_3 : s.lam ^ 9 ≤ s.lam ^ 255 := pow_le_pow_right₀ h1 (by norm_num)
-  refine ⟨B.g 6 • w, fun p => projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers θ B (a p ⊞₂ a' p)), (submoduleCondition_67.g hA _).mono (by nlinarith [mul_le_mul hl lt (by norm_num) (by linarith)])
+  refine ⟨B.g 6 • w, fun p => projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination θ B (a p ⊞₂ a' p)), (submoduleCondition_67.g hA _).mono (by nlinarith [mul_le_mul hl lt (by norm_num) (by linarith)])
     (by rw [show 3 * 2 + 2 = 8 from rfl, show 36 * 2 + 183 = 255 from rfl]; nlinarith [pow_succ s.lam 8, mul_le_mul_of_nonneg_left hl (pow_nonneg (by linarith : (0 : ℝ) ≤ s.lam) 8)]), fun p => submoduleMatrix_11 _ _, (((hBoxHv.depGt hTwoVIdentity).depGt hX).depGt hY).mono
     (by rw [pow_zero, mul_one] at small; linarith) fun p ⟨⟨⟨hz, hw⟩, hx⟩, hy⟩ => ?_⟩
   have bsInProof : s.tiImpl 2 ≤ 1 := by simpa [Sc.tiImpl] using anti (Nat.zero_le 2)
@@ -265,12 +265,12 @@ theorem accAdm (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Subr
     obtain ⟨h, rfl, rfl⟩ := IsUniformLocal.residualByPowEqDecayLog (PrimeCharPCondition_3.polynomialIdentity_8 hjn hjn hSubmoduleZModEqIndep) hEImpl
     rw [← eqvIdentity (idealLeOne p) θ (heqv p).1 (heqv p).2 (PrimeCharPCondition_3.polynomialIdentity_8 hjn hjn hSubmoduleZModEqIndep), (polynomialIffIdentity _ _).1]
     linarith [distBound_16 (eqvInProof_7 θ (y p) (y' p) (lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E₀) (lowDigits (p.1 : ℕ) (j + 1) ∘ E₂))
-      (countableAlgebraicNumbers θ B (a p ⊞₂ a' p)), dist_comm (eqvInProof_7 θ (y p) (y' p) (lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E₀) (lowDigits (p.1 : ℕ) (j + 1) ∘ E₂))
-      (countableAlgebraicNumbers θ B (a p ⊞₂ a' p)), hw.2]
+      (boxTranslateCombination θ B (a p ⊞₂ a' p)), dist_comm (eqvInProof_7 θ (y p) (y' p) (lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E₀) (lowDigits (p.1 : ℕ) (j + 1) ∘ E₂))
+      (boxTranslateCombination θ B (a p ⊞₂ a' p)), hw.2]
   · obtain ⟨g, E₂, hg, hSubmoduleZModEqIndep, iY, hIndepIdentity_5, hn⟩ := isOpenMemTarget E hE hpr
     have mvPolynomialInProof_95 := PrimeCharPCondition_3.polynomialIdentity_8 hjn hjn hSubmoduleZModEqIndep
-    have hu : IsFixedByStabilizer (pairVariables B.Y (submoduleZMod_4 B 6)) (countableAlgebraicNumbers θ B (a p ⊞₂ a' p)) := by
-      have : IsFixedByStabilizer (submoduleSize B.I) (countableAlgebraicNumbers θ B (a p ⊞₂ a' p)) := by
+    have hu : IsFixedByStabilizer (pairVariables B.Y (submoduleZMod_4 B 6)) (boxTranslateCombination θ B (a p ⊞₂ a' p)) := by
+      have : IsFixedByStabilizer (submoduleSize B.I) (boxTranslateCombination θ B (a p ⊞₂ a' p)) := by
         rw [Lift.labelMonoGt B two vIdentity_2 (idealLeOne p) θ (subringInProof_8 p)]
         exact submoduleMatrix_11 _ _
       exact this.mono (ENNRealIsDenseTheory.zInProof_2 (B.submoduleSize_2 two vIdentity_2).2 (submoduleZMod_47 B 6))
@@ -280,7 +280,7 @@ theorem accAdm (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Subr
     have hPolynomialIdentityIdentity := eqvEq (E := lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E) (V := lowDigits (p.1 : ℕ) (j + 1) ∘ E₂) (ENNRealIsDenseTheory.indepInProof_3 hIndepIdentity_5 fun ω ω' h => congrArg (lowDigits (p.1 : ℕ) (j + 1)) h)
       (fun ω ω' h => congrArg (lowDigits (p.1 : ℕ) (j + 1)) (congrArg Prod.fst h)) hc
     have e4 : Eqv fun F : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n) => y₄ p (lowDigits (p.1 : ℕ) (j + 1) ∘ F) := (hCutEqMin p).1.comp (polynomialIdentityZMod hjn)
-    have key : dist (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers θ B (a p ⊞₂ a' p))) (y₄ p (lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E)) ≤ 12 * e := by
+    have key : dist (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination θ B (a p ⊞₂ a' p))) (y₄ p (lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E)) ≤ 12 * e := by
       rw [(hCutEqMin p).2 _ _ mvPolynomialInProof_95, ← hSubmoduleInjectiveIdentity_2, eqvInProof_7, ← hPolynomialIdentityIdentity]
       exact (distBound_12 _ _ _).trans hn
     rw [← _root_.dist_smul g, submoduleMatrix_11 _ _ g hg]

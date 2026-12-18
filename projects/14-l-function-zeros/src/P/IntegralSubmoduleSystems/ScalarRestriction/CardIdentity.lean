@@ -80,7 +80,7 @@ theorem cardIdentity_106 [IsDedekindDomain O] {T : ClosedSubmoduleSystem} {ω : 
   obtain ⟨hsup, hinf⟩ := botIdentity_9 T ω hT hε hu hu' (κ := κ)
   have hle1 : T.scale 1 (u κ) ≤ u κ := T.scale_le 1 zero_le_one _ hmem
   have hao : (T.o.pow (κ × D)).map (idealMemAdjoin ω (a • (1 : Matrix κ κ O))) = T.scale 1 (u κ) ⊔ u' κ := by
-    rw [← hsup, SubmoduleSystem.Sub.subDirectSumSubmodules]
+    rw [← hsup, SubmoduleSystem.Sub.map_sup]
     exact congrArg₂ (· ⊔ ·) hA hB
   have hCutEqMin : u κ ⊓ (T.scale 1 (u κ) ⊔ u' κ) = T.scale 1 (u κ) := by
     rw [inf_comm, sup_inf_assoc_of_le _ hle1, inf_comm, hinf, sup_bot_eq]

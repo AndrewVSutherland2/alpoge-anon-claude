@@ -21,7 +21,7 @@ variable {X Λ C T matrixSubmodule_2 : Type} [Fintype X] [Fintype Λ] [Fintype C
 variable (st : X → Λ → Option (Option T)) (op : X → C → (Λ → submoduleInProof_6 l) → submoduleInProof_3)
 
 abbrev MatrixSubmoduleArithmeticAction (matrixSubmodule_2 : Type) (J M : ℕ) (j : Fin (J + 1)) : Type := matrixSubmodule_2 × Fin (2 ^ (M - j))
-def arithmeticActionMatrixSubmodule (v : X) : Bool → C ⊕ Λ → Prop := arithmeticActionImpl (st v) (op v)
+def arithmeticActionMatrixSubmodule (v : X) : Bool → C ⊕ Λ → Prop := IsActive (st v) (op v)
 def equivFinMatrixSubmodule (j : matrixSubmodule_2) (p : lstCardFactorial_2 J M) : Option X := equivFinInProof_2 γ (arithmeticActionMatrixSubmodule st op) (MatrixSubmoduleArithmeticAction matrixSubmodule_2 J M) ⟨p.1, j, p.2⟩
 def bindCanonicalHeights (j : matrixSubmodule_2) (s : lstCardFactorial J M) : Option T :=
   (equivFinMatrixSubmodule γ st op j s.1).bind fun v => (canonicalHeights_9 (arithmeticActionMatrixSubmodule st op v true) s.2).bind (integrableOnGtNorm (st v))
@@ -72,7 +72,7 @@ lemma matrixSubmoduleIff_2 (h : MatrixSubmoduleCondition_13 γ st op matrixSubmo
   refine ⟨fun ⟨_, _, hs⟩ => (canonicalHeightsIff_3.1 hs).imp fun _ ⟨i, _, _, hi⟩ => ⟨i, hi⟩,
     fun ⟨v, i, hi⟩ => ?_⟩
   obtain ⟨⟨j, p⟩, hp, -⟩ := h v
-  obtain ⟨k, hk⟩ := (canonicalHeightsIff_2 (distBoundLeCond_2 hp true) (.inr i)).1 (by simp [arithmeticActionMatrixSubmodule, arithmeticActionImpl, integrableOnGtNorm, hi])
+  obtain ⟨k, hk⟩ := (canonicalHeightsIff_2 (distBoundLeCond_2 hp true) (.inr i)).1 (by simp [arithmeticActionMatrixSubmodule, IsActive, integrableOnGtNorm, hi])
   exact ⟨j, ⟨p, k⟩, canonicalHeightsIff_3.2 ⟨v, i, hp, hk, hi⟩⟩
 
 lemma matrixSubmoduleIff (h : MatrixSubmoduleCondition_13 γ st op matrixSubmodule_2 J M) (t : T) :
@@ -109,10 +109,10 @@ lemma ofNatEqS (hγ : 1 ≤ γ) (j : Fin (J + 1)) (b : Bool) (s : Fin (2 ^ j.1 *
 
 def submoduleInProof_240 (st : X → Λ → Option (Option T)) (op : X → C → (Λ → submoduleInProof_6 l) → submoduleInProof_3) (x : T → submoduleInProof_6 l)
     (v : X) : submoduleInProof_3 :=
-  ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (w i)) * ∏ c, op v c w
+  ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (w i)) * ∏ c, op v c w
 
 lemma elimIdentity_68 {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0) (hc : cd.Injective)
-    (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ) (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c))
+    (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ) (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c))
     (x : T → submoduleInProof_6 l) (j : matrixSubmodule_2) :
     submoduleInProof_138 e cd J M γ
         (Sum.elim (elimCanonicalHeights e cd γ st op cl j) fun p => (bindCanonicalHeights γ st op j p.1).elim 0 x p.2) =
@@ -125,16 +125,16 @@ lemma elimIdentity_68 {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0) (hc 
   simp only [Sum.elim_inl, Sum.elim_inr, elimCanonicalHeights, bindCanonicalHeights, pMemIdeal, subringSubtype_3]
   rcases hp : equivFinMatrixSubmodule γ st op j p with _ | v
   · refine (subringEqIsSaturated e cd (fun _ => none) (fun _ : C => 1) (fun _ => none) (fun _ => none) hl hc h0
-      (by simp) (by simp [arithmeticActionImpl, Sum.forall]) (by simp [arithmeticActionImpl, integrableOnGtNorm, Sum.forall]) (by simp) x).trans
+      (by simp) (by simp [IsActive, Sum.forall]) (by simp [IsActive, integrableOnGtNorm, Sum.forall]) (by simp) x).trans
       ((sum_congr rfl fun w _ => ?_).trans (sumIdentity_4 0 fun _ => 1))
-    simp [IsSaturatedImpl, funext_iff]
+    simp [SatisfiesConstraint, funext_iff]
   · simp only [Option.elim_some, Option.bind_some, submoduleInProof_240]
     exact subringEqIsSaturated e cd _ _ _ _ hl hc h0 (hopImpl v) (canonicalHeightsIff_2 (distBoundLeCond_2 hp false))
       (canonicalHeightsIff_2 (distBoundLeCond_2 hp true)) (fun _ _ _ a b => Fin.ext (iIdentity a b)) x
 
 lemma matrixSubmoduleEqSubmodule (h : MatrixSubmoduleCondition_13 γ st op matrixSubmodule_2 J M) {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0)
     (hc : cd.Injective) (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ)
-    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c)) (x : T → submoduleInProof_6 l) :
+    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c)) (x : T → submoduleInProof_6 l) :
     ∏ j : matrixSubmodule_2, submoduleInProof_138 e cd J M γ
         (Sum.elim (elimCanonicalHeights e cd γ st op cl j) fun p => (bindCanonicalHeights γ st op j p.1).elim 0 x p.2) =
       ∏ v, submoduleInProof_240 st op x v := by
@@ -152,9 +152,9 @@ lemma distBoundIdentity_4 :
     ∑ v, distBound_5 (arithmeticActionMatrixSubmodule st op v true) = #{p : X × Λ | ∃ t, st p.1 p.2 = some (some t)} := by
   simp only [distBound_5, card_filter, Fintype.sum_sum_type, Fintype.sum_prod_type]
   refine sum_congr rfl fun v _ => ?_
-  rw [sum_eq_zero fun c _ => if_neg (by simp [arithmeticActionMatrixSubmodule, arithmeticActionImpl, integrableOnGtNorm]), zero_add]
+  rw [sum_eq_zero fun c _ => if_neg (by simp [arithmeticActionMatrixSubmodule, IsActive, integrableOnGtNorm]), zero_add]
   congr! with i
-  simp [arithmeticActionMatrixSubmodule, arithmeticActionImpl, integrableOnGtNorm, Option.ne_none_iff_exists', Option.join_eq_some_iff]
+  simp [arithmeticActionMatrixSubmodule, IsActive, integrableOnGtNorm, Option.ne_none_iff_exists', Option.join_eq_some_iff]
 
 lemma cardBound_87 {submoduleInProof_23 submoduleInProof_49 : Type} [Fintype submoduleInProof_23] {st : X → Λ → Option (Option (submoduleInProof_23 ⊕ submoduleInProof_49))}
     (h : ∀ o, ∃! p : X × Λ, st p.1 p.2 = some (some (.inl o))) :

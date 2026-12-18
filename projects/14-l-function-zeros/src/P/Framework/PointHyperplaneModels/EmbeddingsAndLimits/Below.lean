@@ -41,7 +41,7 @@ theorem stepComapBound {x x' : PartitionPath MixedAlphabetIndex} (h : x.IsFinite
   rw [← b.appEqStep h, ← b.appEqStep h', ← SubmoduleSystem.Hom.appIdentity, b.comapBound]
 theorem differentialEqAevalAeval : HasGaussianChainLaw PartitionPath.IsFinitelySupportedFiltration b.F := fun I x x' hx hx' => by
   simpa only [b.stepComapBound hx hx'] using W.chain I x x' hx hx'
-theorem subEqSubmoduleSystem (x x' : PartitionPath MixedAlphabetIndex) (h : x.IsFinitelySupportedFiltration) (h' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a a',
+theorem exists_rank_inf_bivariateGaussianTail (x x' : PartitionPath MixedAlphabetIndex) (h : x.IsFinitelySupportedFiltration) (h' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a a',
     FiniteMassSubmoduleSystem.rank (M := b.M) ((b.F x).step a ⊓ (b.F x').step a') = bivariateGaussianTail p q r a a' := by
   simpa only [b.stepComapBound h h'] using W.normal x x' h h'
 theorem evalIff (ξ : ℝ≥0) (x : PartitionPath MixedAlphabetIndex) (hξ : ξ ≠ 0) (h : x.IsFinitelySupportedFiltration) :
@@ -84,7 +84,7 @@ def cardIdentity : GaussianGeometry K where
   rank_act := b.act.logLeNatAbs
   act_step_eq_step_move := b.actEqMove
   chain := b.differentialEqAevalAeval
-  normal := b.subEqSubmoduleSystem
+  normal := b.exists_rank_inf_bivariateGaussianTail
   scale := b.evalIff
   add := b.add
   lift := b.lift
@@ -108,7 +108,7 @@ theorem asIdealIdentity (W : GaussianGeometry K) :
       W.F x ∈ Set.range (FiniteMassSubmoduleSystem.mapFiltration (W.M.genInProof_3 W.stepSubspaces) (FiniteMassSubmoduleSystem.genInProof_4 Unit)) := by
     rw [FiniteMassSubmoduleSystem.rangeEqStep]; exact fun a => FiniteMassSubmoduleSystem.aMembership_7 (SubmoduleSystem.GeneratedBy.gen ⟨x, a, hx, rfl⟩)
   obtain ⟨act, hact⟩ := FiniteMassSubmoduleSystem.ClosedAppSubAppData.appIdentity_2 (𝒰 := W.stepSubspaces) (⟨W.act, W.rank_act⟩ : FiniteMassSubmoduleSystem.ClosedAppSubAppData _ W.M)
-    fun g U hU => FiniteMassSubmoduleSystem.aMembership_7 (GaussianGeometry.IsStepGenerated.arithmeticActionImpl (SubmoduleSystem.GeneratedBy.gen hU) g)
+    fun g U hU => FiniteMassSubmoduleSystem.aMembership_7 (GaussianGeometry.IsStepGenerated.act_app (SubmoduleSystem.GeneratedBy.gen hU) g)
   exact ⟨⟨W.M.gen W.stepSubspaces, W.M.genInProof_3 W.stepSubspaces, FiniteMassSubmoduleSystem.genInProof_4,
     fun x => if h : x.IsFinitelySupportedFiltration then (hF x h).choose else 0,
     fun x hx => by simpa [hx] using (hF x hx).choose_spec, act, hact⟩,

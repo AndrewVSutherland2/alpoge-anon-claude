@@ -30,18 +30,18 @@ theorem sMemBox (s : V ⊗[k] V') : s ∈ box (⊤ : Submodule k V) (⊤ : Submo
   | add s t hs ht => exact Submodule.add_mem _ hs ht
 
 theorem sumsMembership {A : Set V} {A' : Set V'} {u : V} {q : V'} (hu : u ∈ A) (hq : q ∈ A') :
-    u ⊗ₜ[k] q ∈ sumsImpl k A A' := AddSubgroup.subset_closure ⟨u, hu, q, hq, rfl⟩
+    u ⊗ₜ[k] q ∈ tmulClosure k A A' := AddSubgroup.subset_closure ⟨u, hu, q, hq, rfl⟩
 
 theorem addSubgroupClosureInduction {A : Set V} {A' : Set V'} {p : V ⊗[k] V' → Prop}
     (tmul : ∀ u ∈ A, ∀ q ∈ A', p (u ⊗ₜ[k] q)) (zero : p 0) (add : ∀ s t, p s → p t → p (s + t))
-    (neg : ∀ s, p s → p (-s)) {s : V ⊗[k] V'} (hs : s ∈ sumsImpl k A A') : p s := by
+    (neg : ∀ s, p s → p (-s)) {s : V ⊗[k] V'} (hs : s ∈ tmulClosure k A A') : p s := by
   induction hs using AddSubgroup.closure_induction with
   | mem _ h => obtain ⟨u, hu, q, hq, rfl⟩ := h; exact tmul u hu q hq
   | zero => exact zero
   | add s t _ _ hs ht => exact add s t hs ht
   | neg s _ hs => exact neg s hs
 
-theorem sumsBound {A B : Set V} {A' B' : Set V'} (h : A ⊆ B) (h' : A' ⊆ B') : sumsImpl k A A' ≤ sumsImpl k B B' :=
+theorem sumsBound {A B : Set V} {A' B' : Set V'} (h : A ⊆ B) (h' : A' ⊆ B') : tmulClosure k A A' ≤ tmulClosure k B B' :=
   AddSubgroup.closure_mono (Set.image2_subset h h')
 
 variable {b : Valuation k ℝ≥0} {ν : V → ℝ≥0} {r : ℕ} {e : Fin r → V}
@@ -146,8 +146,8 @@ theorem boxMembership_2 {U U' W : Submodule k F} {u : F} (h : ∀ f ∈ U, u * f
   exact mulMemBox h (fun f hf => by simpa using hf) hs
 
 theorem mulMemSums {A A' B B' : Set F} {u u' : F} (h : ∀ f ∈ A, u * f ∈ B) (h' : ∀ f ∈ A', u' * f ∈ B')
-    {s : F ⊗[k] F} (hs : s ∈ sumsImpl k A A') : u ⊗ₜ[k] u' * s ∈ sumsImpl k B B' := by
-  refine addSubgroupClosureInduction (p := fun s => u ⊗ₜ[k] u' * s ∈ sumsImpl k B B') (fun f hf q hq => ?_) ?_ (fun s t hs ht => ?_)
+    {s : F ⊗[k] F} (hs : s ∈ tmulClosure k A A') : u ⊗ₜ[k] u' * s ∈ tmulClosure k B B' := by
+  refine addSubgroupClosureInduction (p := fun s => u ⊗ₜ[k] u' * s ∈ tmulClosure k B B') (fun f hf q hq => ?_) ?_ (fun s t hs ht => ?_)
     (fun s hs => ?_) hs
   · rw [Algebra.TensorProduct.tmul_mul_tmul]
     exact sumsMembership (h f hf) (h' q hq)

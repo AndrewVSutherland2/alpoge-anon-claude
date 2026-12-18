@@ -78,8 +78,8 @@ theorem isIntegralIntermediateField {I : Type} {U : Filter I} {K : Type} [Field 
     refine natDegree_sum_le_of_forall_le _ _ fun k hk => (natDegree_C_mul_X_pow_le _ _).trans ?_
     rw [Finset.mem_range] at hk
     omega
-  obtain ⟨M, hM0Impl, differentiableOnEqExp, hvImpl⟩ := hD F (φ i c) q hq0Impl oneLeExpExp
-  refine ⟨M, hM0Impl, differentiableOnEqExp.trans ?_, hvImpl⟩
+  obtain ⟨M, hM0Impl, argumentInProof_397, hvImpl⟩ := hD F (φ i c) q hq0Impl oneLeExpExp
+  refine ⟨M, hM0Impl, argumentInProof_397.trans ?_, hvImpl⟩
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hdegImpl) (Nat.cast_nonneg _)) (hpos _)
 
 end Arithmetic.Parshin.SpecialisationHeights.ApplyNatCastLeOnePartTheory
@@ -104,14 +104,14 @@ theorem inrGtThin : AvoidsCentersCondition := by
   filter_upwards [genTendsto h hfeq, eventually_all.2 hn, hC, h.lamNeZero ht₀,
     eventually_all.2 fun s : S => h.mul (c s) t₀] with i hf' hn' hC' hSubtypeDistinct_3 hmul
   intro F _ _ _ hF
-  choose M hM0Impl differentiableOnEqExp hvImpl using fun s => hn' s F hF
+  choose M hM0Impl argumentInProof_397 hvImpl using fun s => hn' s F hF
   have hle : ∀ s, ht ![φ i (c s)] ≤ C * (ht (fun t => φ i (a t)) + 1) := fun s =>
     ((hP.part.1 S (Fin 1) (fun j => φ i (c j)) ![φ i (c s)] fun j => Or.inr (Or.inr ⟨s, by simp⟩)).2).trans hC'
   refine ⟨∏ s, M s, Finset.prod_ne_zero_iff.2 fun s _ => hM0Impl s, ?_, ?_⟩
   · rw [Nat.cast_prod, Real.log_prod fun s _ => Nat.cast_ne_zero.2 (hM0Impl s)]
     calc ∑ s, Real.log (M s : ℝ)
         ≤ ∑ s, (n s : ℝ) * finrank ℚ F * (C * (ht (fun t => φ i (a t)) + 1)) :=
-          Finset.sum_le_sum fun s _ => (differentiableOnEqExp s).trans
+          Finset.sum_le_sum fun s _ => (argumentInProof_397 s).trans
             (mul_le_mul_of_nonneg_left (hle s) (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
       _ = finrank ℚ F * ((∑ s, (n s : ℝ)) * C * (ht (fun t => φ i (a t)) + 1)) := by
           rw [Finset.sum_mul, Finset.sum_mul, Finset.mul_sum]

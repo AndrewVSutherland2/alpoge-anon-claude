@@ -48,25 +48,25 @@ theorem algebraicIndependentMap : ArithmeticCondition_464 := by
     hτ.map' (f := E.val) Subtype.val_injective
   constructor
   · rintro ⟨h0, g, hg, hgi⟩
-    have rEqZero : f 0 ≠ 0 := (iffPluriForm hD hτ).1 h0
+    have argumentInProof_438 : f 0 ≠ 0 := (iffPluriForm hD hτ).1 h0
     have hrel : ∀ i, f i.succ = g i * f 0 := fun i => by
       rw [← iffAlgebraicIndependent hD hτ (m := m), ← mulIdentity_706]; exact hgi i
-    refine ⟨(iffPluriForm hD hFixingSubgroupMembership).2 (by simpa using rEqZero), fun i => (g i : K),
+    refine ⟨(iffPluriForm hD hFixingSubgroupMembership).2 (by simpa using argumentInProof_438), fun i => (g i : K),
       hg.map' (f := E.val) Subtype.val_injective, fun i => ?_⟩
     rw [mulIdentity_706, iffAlgebraicIndependent hD hFixingSubgroupMembership, hrel i]
     simp
   · rintro ⟨h0, g, hg, hgi⟩
-    have rEqZero : (f 0 : K) ≠ 0 := (iffPluriForm hD hFixingSubgroupMembership).1 h0
-    have hValueEqZero_26 : f 0 ≠ 0 := fun h => rEqZero (by simp [h])
+    have argumentInProof_438 : (f 0 : K) ≠ 0 := (iffPluriForm hD hFixingSubgroupMembership).1 h0
+    have argumentInProof_425 : f 0 ≠ 0 := fun h => argumentInProof_438 (by simp [h])
     have hrel : ∀ i, (f i.succ : K) = g i * f 0 := fun i => by
       rw [← iffAlgebraicIndependent hD hFixingSubgroupMembership (m := m), ← mulIdentity_706]; exact hgi i
     have hg' : (fun i => ((f i.succ / f 0 : E) : K)) = g := by
       funext i
-      simp [hrel i, rEqZero]
-    refine ⟨(iffPluriForm hD hτ).2 hValueEqZero_26, fun i => f i.succ / f 0, ?_, fun i => ?_⟩
+      simp [hrel i, argumentInProof_438]
+    refine ⟨(iffPluriForm hD hτ).2 argumentInProof_425, fun i => f i.succ / f 0, ?_, fun i => ?_⟩
     · apply AlgebraicIndependent.of_comp E.val
       have hc : (E.val ∘ fun i => f i.succ / f 0) = g := hg'
       rw [hc]; exact hg
-    · rw [mulIdentity_706, iffAlgebraicIndependent hD hτ, div_mul_cancel₀ _ hValueEqZero_26]
+    · rw [mulIdentity_706, iffAlgebraicIndependent hD hτ, div_mul_cancel₀ _ argumentInProof_425]
 
 end Arithmetic.GeneralTypeModels

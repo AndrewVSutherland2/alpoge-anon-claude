@@ -156,11 +156,11 @@ theorem mvPolynomialDvdAeval : ValuationFilterCondition := by
   have hd : 2 ≤ f.totalDegree := by
     by_contra h
     exact injectiveGtMvPolynomial (by omega) hf.1
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hd
   have hallImpl : ¬ ∀ r, (supportTotalDegree f).eval r = 0 := fun h =>
-    valueNeZero_616 rEqZero (Polynomial.funext fun r => by simpa using h r)
+    valueNeZero_616 argumentInProof_438 (Polynomial.funext fun r => by simpa using h r)
   obtain ⟨c, hc⟩ := not_forall.1 hallImpl
   set e := (supportTotalDegree f).eval c
   have hcoeff : (C (C e⁻¹) * binaryPolynomial_26 f c).coeff f.totalDegree = 1 := by

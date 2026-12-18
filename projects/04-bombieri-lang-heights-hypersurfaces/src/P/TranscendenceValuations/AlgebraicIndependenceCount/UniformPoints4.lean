@@ -11,12 +11,12 @@ open GT
 open MvPolynomial (aeval)
 theorem uniformPoints_25 (uniformPoints_22 : UniformPoints.S.MvPolynomialAevalCondition_13) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (eta : UniformBounds.ValuationSubringPolynomialCondition) : UniformPoints.S.GeneralTypeIsTranscendenceBasis := by
   rintro va k _ _ _ L _ _ N δ X ξ cut gp evalEqSuccAbove W _ _ gt ⟨j₀⟩
-  obtain ⟨n, z, D, m₀, g₀, tb, zilberPinkConjectureEqToL, -⟩ := gt.2
+  obtain ⟨n, z, D, m₀, g₀, tb, argumentInProof_167, -⟩ := gt.2
   have key : ∀ j : W →ₐ[k] L, (n ≤ N ∧ UniformBounds.IntermediateFieldCharZeroCondition k W) ∧ ∃ d ≠ (0 : L), ∀ g, Regular D (2 ^ 2 ^ (N + 12)) g →
       ∃ P : MvPolynomial (Fin N) k, P.totalDegree ≤ (δ + 2) ^ 2 ^ (N + 16) ∧ aeval ξ P = d * j g := fun j => by
     letI : Algebra W L := j.toRingHom.toAlgebra
     haveI : IsScalarTower k W L := IsScalarTower.of_algebraMap_eq fun c => (j.commutes c).symm
-    obtain ⟨nN, ι, _, _, y, E, φ, isHomogeneousIdentity, constantCoeffEqAdd, toOverBaseChange, h⟩ := UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.pull vEqZero (fun O o => UniformBounds.algebraMapInProof_160.isDiscreteValuationRingMembership O o _) ξ evalEqSuccAbove tb zilberPinkConjectureEqToL
+    obtain ⟨nN, ι, _, _, y, E, φ, isHomogeneousIdentity, constantCoeffEqAdd, toOverBaseChange, h⟩ := UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.pull vEqZero (fun O o => UniformBounds.algebraMapInProof_160.isDiscreteValuationRingMembership O o _) ξ evalEqSuccAbove tb argumentInProof_167
     obtain ⟨m, hm⟩ : ∃ m, m = 2 ^ 2 ^ (N + 12) := ⟨_, rfl⟩
     obtain ⟨d, d0, hd⟩ := UniformBounds.UnreachableTacticUnusedTacticTheory.powMemSpan_2 vEqZero uniformBounds isHomogeneousIdentity eta (B := (N + 1) * (δ + 1 + 2) ^ N) (m := m) (a := 2 * N * m) rfl rfl ξ constantCoeffEqAdd evalEqSuccAbove fun θ hθ => by
       obtain ⟨a, a1, e, sumLeMul⟩ := natDegreeNeEval isHomogeneousIdentity.tb constantCoeffEqAdd hθ δ
@@ -30,7 +30,7 @@ theorem uniformPoints_25 (uniformPoints_22 : UniformPoints.S.MvPolynomialAevalCo
     obtain ⟨P, p, q⟩ := UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.mvPolynomialEqX ξ _ _ (hd _ (h _ g hg))
     exact ⟨P, p.trans (ackBound rfl hm rfl rfl rfl), q.trans (mul_assoc _ _ _).symm⟩
   obtain ⟨⟨nN, fg⟩, -⟩ := key j₀
-  obtain ⟨g, g0Impl, a, w, w1Impl, w2Impl, submoduleExpSym⟩ := totalDegreeEqAeval fg tb (va n k W z D fg UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.aMemIntermediateField tb zilberPinkConjectureEqToL gt (2 ^ 2 ^ (N + 12))
+  obtain ⟨g, g0Impl, a, w, w1Impl, w2Impl, submoduleExpSym⟩ := totalDegreeEqAeval fg tb (va n k W z D fg UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.aMemIntermediateField tb argumentInProof_167 gt (2 ^ 2 ^ (N + 12))
     (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (Nat.add_le_add_right nN 12)))) fun _ O _ _ => ⟨1, fun _ => 1, by rw [Matrix.det_isEmpty, one_pow, mul_one]; rfl⟩
   refine ⟨n, nN, w, w1Impl, w2Impl, fun j => ?_⟩
   obtain ⟨-, d, d0, h⟩ := key j

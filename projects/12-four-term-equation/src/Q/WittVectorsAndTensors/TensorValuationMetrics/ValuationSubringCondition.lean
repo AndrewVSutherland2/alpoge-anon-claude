@@ -81,7 +81,7 @@ lemma idealInclusionIdentity_9 (n m l k : ℕ) : #(idealInclusion n m l) ^ k ≤
     simpa [mul_assoc] using this
   refine mem_filter.2 ⟨degreeIff e.le, e, ?_⟩
   rw [← finProdFinEquiv.sum_comp, Fintype.sum_prod_type_right]; simp [(h _).2]
-lemma rankLePow : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#(idealInclusion n m l) : ℝ) ≤ 2 ^ (c * √m)) ∧
+lemma exists_sharp_card_le_two_rpow_sqrt : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#(idealInclusion n m l) : ℝ) ≤ 2 ^ (c * √m)) ∧
     (∀ n j, (#(asIdealLeFinrank n j) : ℝ) ≤ (j + 1) ^ 4 * 2 ^ (c * √(2 * j))) ∧
     ∀ c' < c, 0 < c' → ∃ m : ℕ, 0 < m ∧ ∀ k : ℕ, ∃ n l, 2 ^ (c' * √m * k) ≤ (#(idealInclusion n (k * k * m) l) : ℝ) := by
   let f : ℕ × ℕ × ℕ → ℝ := fun p => Real.logb 2 #(idealInclusion p.1 p.2.1 p.2.2) / √p.2.1
@@ -148,7 +148,7 @@ def ValuationSubringCondition {Y : Type} (d : Y → Y → ℝ) (x y θ : ℝ) (a
     + x ^ 2 + y ^ 2 + θ ^ 2 * (d p p' ^ 2 + d q q' ^ 2) / 2
 set_option maxHeartbeats 600000 in
 lemma leOfMulLeMulLeftLeOfTendsto (h : submoduleAddSubmonoid φ) (x y : ℕ) {θ : ℝ} (valueNeZero_6 : 0 < θ) (a b c e p p' q q') : ValuationSubringCondition (d φ) x y θ a b c e p p' q q' := by
-  obtain ⟨κ, padicAlgCl_21, g1, g2, continuousLinearMapInProof⟩ := rankLePow
+  obtain ⟨κ, padicAlgCl_21, g1, g2, continuousLinearMapInProof⟩ := exists_sharp_card_le_two_rpow_sqrt
   refine le_of_mul_le_mul_left (le_of_tendsto (x := 𝓝[<] κ) ((tendsto_id.mul_const _).mono_left nhdsWithin_le_nhds)
     (mem_of_superset (Ioo_mem_nhdsLT padicAlgCl_21) fun κ' k => ?_)) padicAlgCl_21
   obtain ⟨m, m0, continuousLinearMapInProof⟩ := continuousLinearMapInProof κ' k.2 k.1
@@ -229,7 +229,7 @@ variable {N : ℝ × ℝ → ℝ} (n : M.matrixInProof_2 (Spec K) N)
 include n
 theorem evalEqSum_2 (u v) : N (u + v) ^ 2 + N (u - v) ^ 2 = 2 * N u ^ 2 + 2 * N v ^ 2 := by
   have I := specInProof_7 K
-  have n0 : ∀ u, 0 ≤ N u := fun u => by simpa using I.pairedWronskianRatio n.1 u 0
+  have n0 : ∀ u, 0 ≤ N u := fun u => by simpa using I.nonnegativeInProof n.1 u 0
   have two : ∀ u, N (u + u) = 2 * N u := fun u => by rw [← two_smul ℝ, n.2.1 _ two_pos.le]
   have smImpl : ∀ s δ (k : ℕ), 0 < k → ∃ z, k * (N (z + δ) + N (z - δ) + 2 * N s) ≤ k * (2 * N (z + s)) + 6 * N δ :=
     fun s δ k mvPolynomialInProof => by

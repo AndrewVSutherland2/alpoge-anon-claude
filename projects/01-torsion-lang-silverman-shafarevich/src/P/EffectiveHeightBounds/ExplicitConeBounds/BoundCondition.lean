@@ -233,7 +233,7 @@ private lemma valueLogBound {FP MvPolynomialSubringCondition_2 IdealMvPolynomial
   have hCeq : C = valueLog 𝒞 (FP N) (MvPolynomialSubringCondition_2 N) (IdealMvPolynomialCondition N) (submoduleFrame N) (RelAevalAllRelData N) d K := by
     subst hCdef hLogHeight_19 hLogHeight_18 hLogFiniteIndex hLogHeight_26 hPeriodPairIdentity_2 hPdef hBdefImpl hLogHeight_13 spaceInProof_38 hLogHeight_33 hLogHeight_17 hLogHeight_12
       hSupportCoeff hFiniteIndexTotalDegree logHeightInProof_24 logHeightInProof_27 logHeightInProof_26 logHeightInProof_28 submoduleFrame_39 logHeightInProof_30
-    simp only [valueLog, valueImpl, Nat.abs_cast]
+    simp only [valueLog, heightConstant, Nat.abs_cast]
   rw [← hCeq]
   obtain ⟨hdegImpl, hgen, hrel, -, ht0Impl, ⟨f₀, hf₀⟩, hdisc⟩ := hgood
   have hFinrankEqFinrankPos_6 : (1 : ℝ) ≤ finrank ℚ L := by exact_mod_cast (Module.finrank_pos : 0 < finrank ℚ L)

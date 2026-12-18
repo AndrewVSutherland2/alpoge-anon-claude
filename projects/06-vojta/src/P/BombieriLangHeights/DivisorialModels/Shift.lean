@@ -6,7 +6,7 @@ import P.BombieriLangHeights.DivisorialModels.AlgOfSizeMatrixDet
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LiftLangCondition_3
+namespace Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting Variety
 open MvPolynomial
 
@@ -72,10 +72,10 @@ theorem sqrtBound {G G' : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin
         AlgOfSize (G' g) (P.x ∘ T) (P.matrixDet (shift t I S)) := by
   classical
   have hgood := hG.1
-  have hn : P.n ≤ g := LangCondition_3.gBound_2 hP
+  have hn : P.n ≤ g := PlaceLogJacobianBound.gBound_2 hP
   have hg : 1 ≤ g := by obtain ⟨j, -⟩ := P.proper; have := j.pos; have := hP.1; omega
   have hlift : ∀ {i x}, x ≤ G^[i] g → i ≤ 99 → x ≤ G' g := fun hx hi => hG.le hx hi
-  have hupImpl : ∀ i, g ≤ G^[i] g := fun i => hgood.bLePow i g
+  have hupImpl : ∀ i, g ≤ G^[i] g := fun i => hgood.le_iterate i g
   set E := indepInProof_4 P T hP.2.1
   have hcard : Fintype.card E.τ = P.n := Fintype.card_fin _
   have hfam : ∀ l, E.FamImpl g fun i => P.aevalEqPolynomial l (E.y i) := by
@@ -107,15 +107,15 @@ theorem sqrtBound {G G' : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin
     fun I S => ⟨fun i => algOfSize_4 (hlift (i := 1) (by rw [Function.iterate_one]) (by norm_num)) (hshift I S i),
       ?_, ?_⟩⟩
   · rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
-    exact hgood.up (hgood.derivIdealSheafIterate_pow_le (i := 0) (by simpa using hs) (by simpa using hn)) (by norm_num)
+    exact hgood.up (hgood.pow_le_iterate_succ (i := 0) (by simpa using hs) (by simpa using hn)) (by norm_num)
   · have h4 : G (G^[3] g) ≤ G^[4] g := by rw [← Function.iterate_succ_apply' G 3]
     have h2 : (P.n + 1) * g ≤ G^[2] g :=
-      hgood.mulLeMax (i := 1) (by have := hgood.valuationStrictBound_2 g; simp only [Function.iterate_one]; omega) (hupImpl 1)
-    exact hlift (hgood.add_memInProof h4 (hgood.up h2 (by norm_num))) (by norm_num)
+      hgood.mul_le_iterate_succ (i := 1) (by have := hgood.lt_apply g; simp only [Function.iterate_one]; omega) (hupImpl 1)
+    exact hlift (hgood.add_le_iterate_succ h4 (hgood.up h2 (by norm_num))) (by norm_num)
   · exact algOfSize_4 (hlift le_rfl (by norm_num)) (hjacImpl I)
-  · have h := (LangCondition_3.algOfSizeMatrixDet hgood hS (powLePowRightTwoPos_3 (hupImpl 1) hP) hD
+  · have h := (PlaceLogJacobianBound.algOfSizeMatrixDet hgood hS (powLePowRightTwoPos_3 (hupImpl 1) hP) hD
       (algOfSize_4 (hupImpl 1) hb) (hshift I S)).1
     rw [← Function.iterate_add_apply] at h
     exact algOfSize_4 (hlift le_rfl (by norm_num)) h
 
-end Arithmetic.CompleteVarieties.LiftLangCondition_3
+end Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound

@@ -55,7 +55,7 @@ theorem topEqAlg {κ ν : Type} [Fintype κ] [DecidableEq κ] [Fintype ν] {c D 
   rw [mem_interior_iff_mem_nhds, nhds_subtype] at u
   exact ⟨y.2, ((eventually_comap (p := (· = y))).1 u).mono fun x u m => congrArg Subtype.val (u ⟨x, m⟩ rfl)⟩
 
-theorem chartImpl (l1 : coefficientNormImpl) {g M b₁ b : ℕ} (t : SubmoduleCardCondition_13 g M b₁) (hb : b₁ ≤ b) (hg : g ≤ b) (v : DerivationConstLinOrdCases g ℝ) (N : ℝ) (U : Submodule ℂ (toLexInProof g M → ℂ))
+theorem chartImpl (l1 : ComplexStructureFacts) {g M b₁ b : ℕ} (t : SubmoduleCardCondition_13 g M b₁) (hb : b₁ ≤ b) (hg : g ≤ b) (v : DerivationConstLinOrdCases g ℝ) (N : ℝ) (U : Submodule ℂ (toLexInProof g M → ℂ))
     (z : {σ ∈ pNeEval g | eNNRealIdentity v (ofRealIdentity σ) = N • ofRealIdentity σ ∧ spanBound M σ ∈ U}.Countable) (P : Finset (Pt g))
     (hP : ∀ σ ∈ P, MatrixDiagonalCondition σ ∧ eNNRealIdentity v (ofRealIdentity σ) = N • ofRealIdentity σ ∧ spanBound M σ ∈ U) : P.card ≤ SiegelOptimalBounds.iteratedTower 25 (2 * (1 + b + 2 * (b * b))) := by
   classical
@@ -108,9 +108,9 @@ theorem chartImpl (l1 : coefficientNormImpl) {g M b₁ b : ℕ} (t : SubmoduleCa
     (ht q m')), ← SiegelOptimalBounds.tailIdentity] at this
 omit casesOnInProof_4 padicIntDistinct
 
-theorem cmpUnit (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) : MvPolynomialEvalCondition_25 := fun casesOnInProof_4 padicIntDistinct g M b₀ b₁ b N 𝔥 σ G t h0 h1 leCiSupBddAboveRangeLe ad totalDegreeIffEval hN U F P hF hP => by
+theorem cmpUnit (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) : MvPolynomialEvalCondition_25 := fun casesOnInProof_4 padicIntDistinct g M b₀ b₁ b N 𝔥 σ G t h0 h1 leCiSupBddAboveRangeLe ad totalDegreeIffEval hN U F P hF hP => by
   classical
-  have zilberPinkConjectureEqToL : ∀ x, x ∈ existsSurjectiveMapRingHom 𝔥 ↔ IntegralIdentityLogCondition 𝔥 x := fun x => ⟨fun ⟨u, _, v, w⟩ => ⟨u, ad.2.1, (((l1 g).1 x u).2.2.2.2 _).1 w ▸ v⟩,
+  have argumentInProof_167 : ∀ x, x ∈ existsSurjectiveMapRingHom 𝔥 ↔ IntegralIdentityLogCondition 𝔥 x := fun x => ⟨fun ⟨u, _, v, w⟩ => ⟨u, ad.2.1, (((l1 g).1 x u).2.2.2.2 _).1 w ▸ v⟩,
     fun u => ⟨u.1, _, u.2.2, (((l1 g).1 x u.1).2.2.2.2 _).2 rfl⟩⟩
   have M0 : 0 < 8 * M ^ 2 := by have := G.aIdentity; positivity
   choose π ζ z1Impl _ z2Impl using G.base.mono
@@ -122,7 +122,7 @@ theorem cmpUnit (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (ex
   choose! γ 𝔨 v k1Impl k2Impl k3 k4 k5 using fun x (m : x ∈ P) => show ∃ (γ : submoduleAddSubmonoid g) (𝔨 : Lie g) (v : DerivationConstLinOrdCases g ℤ), MatrixDiagonalCondition (arithmeticActionImpl γ.1 x) ∧
       (∀ p q, |(v p q : ℝ)| ≤ b * N ^ 2) ∧ (∀ Y, eNNRealIdentity (v.map (Int.cast : ℤ → ℝ)) Y = (N : ℝ) • Y ↔ Y ∈ submoduleInProof_2 𝔨) ∧ ofRealIdentity (arithmeticActionImpl γ.1 x) ∈ submoduleInProof_2 𝔨 ∧
         arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔥 x = submoduleSubmodule 𝔨 (arithmeticActionImpl γ.1 x) by
-    have a := (zilberPinkConjectureEqToL x).1 (hP x m).1
+    have a := (argumentInProof_167 x).1 (hP x m).1
     obtain ⟨γ, r⟩ := G.red.1 x a.1
     obtain ⟨u, -, w⟩ := mulVecLinArithmeticAction g _ ((l2Impl g).2.1 γ).1
     obtain ⟨𝔨, c⟩ := u 𝔥
@@ -136,7 +136,7 @@ theorem cmpUnit (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (ex
   have g0Impl := G.subalgebraBound_2.trans h0
   have a : ∀ {n j}, n ≤ b → Le j b n := Le.subInProof_2
   have c3Impl : Le 4 b (2 * (1 + b + 2 * (b * b))) :=
-    Le.mul Le.ackBound ((Le.add (j := 1) Le.ackBound (a le_rfl)).add (Le.mul Le.ackBound (Le.mul (j := 0) (a le_rfl) (a le_rfl))))
+    Le.mul Le.of_le_65536 ((Le.add (j := 1) Le.of_le_65536 (a le_rfl)).add (Le.mul Le.of_le_65536 (Le.mul (j := 0) (a le_rfl) (a le_rfl))))
   have ofNatCond : Le (25 + 4) b (SiegelOptimalBounds.iteratedTower 25 (2 * (1 + b + 2 * (b * b)))) := fun B => (SiegelOptimalBounds.succPowLePowRightLe 25 (c3Impl B)).trans (SiegelOptimalBounds.addIdentity_19 25 4 b).le
   have ch := chartImpl casesOnInProof_4 padicIntDistinct l1 t h1 g0Impl
   generalize SiegelOptimalBounds.iteratedTower 25 (2 * (1 + b + 2 * (b * b))) = Δ at ofNatCond ch
@@ -159,7 +159,7 @@ theorem cmpUnit (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (ex
       ((Set.countable_range fun p : submoduleAddSubmonoid g × F => arithmeticActionImpl (γ x₀).1 (arithmeticActionImpl p.1.1 p.2.1)).mono fun τ ⟨u1, primrecGtUnpair, wittVector⟩ => by
         obtain ⟨x, w, rfl⟩ := (k5 x₀ p₀).ge ⟨u1, sub_mem ((k3 x₀ p₀ _).1 primrecGtUnpair) (k4 x₀ p₀)⟩
         obtain ⟨s, s0, e⟩ := z2Impl (γ x₀) x w.1
-        obtain ⟨y, y1Impl, y2, hRLeY⟩ := hF x ((zilberPinkConjectureEqToL x).2 ⟨w.1, ad.2.1, by simpa using add_mem w.2 ((zilberPinkConjectureEqToL _).1 (hP _ p₀).1).2.2⟩)
+        obtain ⟨y, y1Impl, y2, hRLeY⟩ := hF x ((argumentInProof_167 x).2 ⟨w.1, ad.2.1, by simpa using add_mem w.2 ((argumentInProof_167 _).1 (hP _ p₀).1).2.2⟩)
           ((U.smul_mem_iff s0).1 (e.subst (motive := (· ∈ U)) wittVector))
         obtain ⟨δ, -, rfl⟩ := G.base.sep y y2.1 x w.1 hRLeY
         exact ⟨(δ, ⟨y, y1Impl⟩), rfl⟩) (Q.image fun x => arithmeticActionImpl (γ x).1 x) (Finset.forall_mem_image.2 fun x m => by
@@ -174,14 +174,14 @@ theorem cmpUnit (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (ex
       exact ⟨s'⁻¹ * s, mul_ne_zero (inv_ne_zero s1) s0, by rw [mul_smul, u', inv_smul_smul₀ s1]⟩)] at this
   have c0 : Fintype.card (toLexInProof g M) ≤ b := by simpa [two_mul] using G.le.2.trans h0
   have c1 : Le 1 b (Fintype.card (idealMvPowerSeries_2 g)) := ((a g0Impl).add (a g0Impl)).lamInProof_2 (by simp)
-  have c2 : Le 3 b (b * b ^ 2) := (a le_rfl).mul (Le.pow (j := 0) (a le_rfl) Le.ackBound)
+  have c2 : Le 3 b (b * b ^ 2) := (a le_rfl).mul (Le.pow (j := 0) (a le_rfl) Le.of_le_65536)
   rw [Finset.card_product, Finset.card_product, Fintype.card_piFinset, Fintype.card_piFinset, Finset.prod_const, Finset.prod_const,
     Finset.card_univ, Finset.card_univ, Finset.card_univ, Fintype.card_fun, Fintype.card_prod, Fintype.card_prod,
     show (Finset.Icc (-(b * b ^ 2 : ℕ) : ℤ) (b * b ^ 2 : ℕ)).card = b * b ^ 2 + b * b ^ 2 + 1 by rw [Int.card_Icc]; omega]
   refine SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin (G.factorialBound.mono h0) (Le.mono (j := 25 + 4 + 1) (Le.mul ofNatCond
-    (Le.mono (j := 8) (Le.mul (((c2.add c2).add Le.ackBound).pow ((c1.mul c1).mul (c1.mul c1)).mono) (Le.mul ((a c0).pow (a c0))
+    (Le.mono (j := 8) (Le.mul (((c2.add c2).add Le.of_le_65536).pow ((c1.mul c1).mul (c1.mul c1)).mono) (Le.mul ((a c0).pow (a c0))
       (Le.pow (j := 4) ?_ (a c0))))))))
-  exact (Le.mul Le.ackBound (Le.pow (j := 1) (a (G.le.1.trans h0)) Le.ackBound)).lamInProof_2
+  exact (Le.mul Le.of_le_65536 (Le.pow (j := 1) (a (G.le.1.trans h0)) Le.of_le_65536)).lamInProof_2
     ((Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots _ _))
 
 end PureShimuraBounds.B.SetOfForallSumEqZeroIffOfNonnegTheory

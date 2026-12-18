@@ -99,7 +99,7 @@ private theorem distribSMulToLinearMap : M.toSubmoduleSystem.InrInlCondition_6 (
     (⊥ : M.Sub Unit)).2, fun x => ?_⟩
   rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, DistribSMul.toLinearMap_apply, iffAlgebraMapSmulMulComm hq e]
   simp [funext_iff, arithmeticActionEqSum, neg_add_eq_zero, @eq_comm _ (r • _)]
-private theorem kerSubmoduleSystemMem {ι : Type} [Fintype ι] (A : M.Sub ι) {x} (hx : x ∈ A.1) : s • x ∈ A.1 := by
+private theorem smul_mem_of_unit_denominator {ι : Type} [Fintype ι] (A : M.Sub ι) {x} (hx : x ∈ A.1) : s • x ∈ A.1 := by
   classical
   have ker : SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (q • (1 : Matrix ι ι R)) ⊥ = ⊥ := bot_unique fun y hy => by
     have := SubmoduleSystem.Sub.subIff_3.1 (SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.1 hy)
@@ -119,7 +119,7 @@ private theorem existsDistribSMulToLinearMap (M : FiniteMassSubmoduleSystem.{u} 
   have hMatrix_14 : ∀ {ι κ : Type} [Fintype ι] (t : Matrix κ ι R) (x : ι → M.W),
       arithmeticAction M.W (t.map (algebraMap R S)) x = arithmeticAction M.W t x := fun t x => funext fun k => by simp [arithmeticActionEqSum]
   refine ⟨submoduleSystemRel M h, ⟨⟨fun ι _ =>
-    { toFun A := submoduleSystemSub_18 M h A fun s _ => kerSubmoduleSystemMem M (hq s) (e s) A
+    { toFun A := submoduleSystemSub_18 M h A fun s _ => smul_mem_of_unit_denominator M (hq s) (e s) A
       invFun := subInProof_135 M h
       left_inv _ := rfl
       right_inv _ := rfl

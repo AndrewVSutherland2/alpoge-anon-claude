@@ -6,18 +6,18 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace MixedShimura.S
 open Matrix Complex PureShimura PureShimura.L Set Filter Topology
-open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup SubringIsHomogeneousOneData pNeEval ofRealIdentity coefficientNormImpl)
-open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv)
+open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts)
+open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl upperLeftSiegelDomain)
 variable {n m g r : ℕ} {D : Datum n} {y y₀ v v₀ : MatrixMvPolynomialCondition n ℝ} {s s₀ μ : MatrixMvPolynomialCondition n ℂ}
 
-theorem valueEqZero_1238 (h : SubRelCondition D y) : mapDomainEqDegree D ℝ y = 0 := by_contra fun c => by
+theorem valueEqZero_1238 (h : Pure D y) : mapDomainEqDegree D ℝ y = 0 := by_contra fun c => by
   have a : ∀ s ∈ G D ℝ 2, s = 0 := fun s q =>
     (smul_eq_zero.1 ((mulIdentity_77 (minAnalyticAt h) y q).symm.trans (h.2.2.2 s q))).resolve_left (mul_ne_zero two_ne_zero c)
   have b : ∀ v ∈ G D ℝ 1, v = 0 := fun v q => by_contra fun z => by
     simpa [a _ (addMembership_2 q (addMembership_2 (j := 0) h.1 q)), -mulVec_mulVec] using (h.2.2.1.choose_spec v q).2 z
   have e : W D ℝ = 0 := aEqB_2 fun u => by rw [← mulEqSubring (D := D) u, a _ (prodEqMul u), b _ (matrixEqOne_4 u), add_zero, add_zero, iffSubmoduleMemIInf.1 (matrixEqZero_4 u)]; simp
   exact c (by rw [tailIdentity, traceIdentity y, ← W, e]; simp)
-theorem comapIdentityEqZero_2 (h : SubRelCondition D y) : mapDomainEqDegree D ℂ (comapIdentity y) = 0 := (mapDotProductMvPolynomialEq ofRealHom y).symm.trans (by rw [valueEqZero_1238 h, map_zero])
+theorem comapIdentityEqZero_2 (h : Pure D y) : mapDomainEqDegree D ℂ (comapIdentity y) = 0 := (mapDotProductMvPolynomialEq ofRealHom y).symm.trans (by rw [valueEqZero_1238 h, map_zero])
 theorem mvPolynomialDistBound {k : ℕ} (h : v ∈ G D ℝ k) : comapIdentity v ∈ G D ℂ k := generalLinearGroupMembership ofRealHom h
 theorem addSubmonoidInProof_5 (h : addSubmonoidInProof D y v) : ∀ᶠ χ in 𝓝 v, addSubmonoidInProof D y χ := by
   have := ((isCompact_sphere (0 : MatrixMvPolynomialCondition n ℝ) 1).inter_right (G D ℝ 1).closed_of_finiteDimensional).eventually_forall_of_forall_eventually
@@ -31,56 +31,56 @@ theorem addSubmonoidInProof_5 (h : addSubmonoidInProof D y v) : ∀ᶠ χ in �
   exact (mul_pos_iff_of_pos_left (inv_pos.2 p)).1 ((mul_pos_iff_of_pos_left (inv_pos.2 p)).1 this)
 def SubmoduleLiftCondition (D : Datum n) (χ : Fin r → MatrixMvPolynomialCondition n ℚ) : Prop := (r = 0 ∧ D.w = 0) ∨ (r ≠ 0 ∧ mapDomainEqDegree D ℚ D.w = 1 ∧
   ∃ N : ℕ, ∀ i, ∃ j j', ∀ x : MatrixMvPolynomialCondition n ℚ, x i = N * (2 * (2 * χ j ⬝ᵥ x) - 2 * (2 * χ j' ⬝ᵥ x)))
-theorem aevalIdentity_3 (h : SubRelCondition D y) : ∃ (r : ℕ) (χ : Fin r → MatrixMvPolynomialCondition n ℚ), (∀ j, addSubmonoidInProof D y (ofRealIdentity_3 ℝ (χ j))) ∧ SubmoduleLiftCondition D χ := by
+theorem aevalIdentity_3 (h : Pure D y) : ∃ (r : ℕ) (χ : Fin r → MatrixMvPolynomialCondition n ℚ), (∀ j, addSubmonoidInProof D y (cast ℝ (χ j))) ∧ SubmoduleLiftCondition D χ := by
   obtain w | w := minAnalyticAt h
   · exact ⟨0, isEmptyElim, isEmptyElim, .inl ⟨rfl, w⟩⟩
   obtain ⟨χ, p⟩ := (DenseRange.piMap fun _ => Rat.denseRange_cast (𝕜 := ℝ)).mem_nhds
     (addSubmonoidInProof_5 (D := D) (y := y) fun u q => (h.2.2.1.choose_spec u q).2)
-  obtain ⟨N, q⟩ := (eventually_all.2 fun i : Fin n => (show Tendsto (fun N : ℕ => ofRealIdentity_3 ℝ χ + (1 / ((N : ℝ) + 1)) • Pi.single i 4⁻¹)
-    atTop (𝓝 (ofRealIdentity_3 ℝ χ)) by
-      simpa using ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).smul_const (Pi.single i 4⁻¹ : MatrixMvPolynomialCondition n ℝ)).const_add (ofRealIdentity_3 ℝ χ)).eventually
+  obtain ⟨N, q⟩ := (eventually_all.2 fun i : Fin n => (show Tendsto (fun N : ℕ => cast ℝ χ + (1 / ((N : ℝ) + 1)) • Pi.single i 4⁻¹)
+    atTop (𝓝 (cast ℝ χ)) by
+      simpa using ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).smul_const (Pi.single i 4⁻¹ : MatrixMvPolynomialCondition n ℝ)).const_add (cast ℝ χ)).eventually
       (addSubmonoidInProof_5 p)).exists
   refine ⟨n + 1, Fin.cons χ fun i => χ + (1 / ((N : ℚ) + 1)) • Pi.single i 4⁻¹, Fin.cases p fun i => ?_,
     .inr ⟨n.succ_ne_zero, w, N + 1, fun i => ⟨i.succ, 0, fun x => ?_⟩⟩⟩
   · convert q i using 1
     funext j
-    by_cases e : j = i <;> simp [ofRealIdentity_3, e]
+    by_cases e : j = i <;> simp [cast, e]
   · simp only [Fin.cons_succ, Fin.cons_zero, add_dotProduct, smul_dotProduct, single_dotProduct, smul_eq_mul]
     push_cast; field_simp; ring
 
 def matrixMvPolynomial_3 (D : Datum n) (y v : MatrixMvPolynomialCondition n ℝ) (s : MatrixMvPolynomialCondition n ℂ) : MatrixMvPolynomialCondition n ℂ :=
   ((1 + ad D.L ℂ s) * (1 + ad D.L ℝ v + (2 : ℝ)⁻¹ • ad D.L ℝ v ^ 2).map ofReal) *ᵥ fun i => -I * y i - D.w i / 2
-theorem subgroupEquivEqComapIdentity (h : SubRelCondition D y) (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 2) :
-    subgroupEquiv_4 D ℂ *ᵥ matrixMvPolynomial_3 D y v s = -I • comapIdentity y - (2 : ℂ)⁻¹ • ofRealIdentity_3 ℂ D.w ∧
+theorem subgroupEquivEqComapIdentity (h : Pure D y) (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 2) :
+    subgroupEquiv_4 D ℂ *ᵥ matrixMvPolynomial_3 D y v s = -I • comapIdentity y - (2 : ℂ)⁻¹ • cast ℂ D.w ∧
     colIdentityMemValuationSubring D ℂ *ᵥ matrixMvPolynomial_3 D y v s = I • ad D.L ℂ (comapIdentity y) *ᵥ comapIdentity v + (2 : ℂ)⁻¹ • comapIdentity v ∧
-    BinaryPolynomialImpl D ℂ *ᵥ matrixMvPolynomial_3 D y v s = (I / 2) • ad D.L ℂ (comapIdentity v) *ᵥ ad D.L ℂ (comapIdentity y) *ᵥ comapIdentity v + s := by
+    weightTwoProjector D ℂ *ᵥ matrixMvPolynomial_3 D y v s = (I / 2) • ad D.L ℂ (comapIdentity v) *ᵥ ad D.L ℂ (comapIdentity y) *ᵥ comapIdentity v + s := by
   have a := mvPolynomialDistBound (k := 0) h.1
   have b := mvPolynomialDistBound hvImpl
   have c : _ ∈ G D ℂ 1 := addMembership_2 (j := 0) (k := 1) a b
   have d : _ ∈ G D ℂ 2 := addMembership_2 (j := 1) (k := 1) b c
   have := toPIdentity (sub_mem (Submodule.smul_mem _ (-I) a) (Submodule.smul_mem _ (2 : ℂ)⁻¹ finsuppStrictBound)) (add_mem (Submodule.smul_mem _ I c)
     (Submodule.smul_mem _ (2 : ℂ)⁻¹ b)) (add_mem (Submodule.smul_mem _ (I / 2) d) hs)
-  refine (congrArg (fun z => subgroupEquiv_4 D ℂ *ᵥ z = _ ∧ colIdentityMemValuationSubring D ℂ *ᵥ z = _ ∧ BinaryPolynomialImpl D ℂ *ᵥ z = _) ?_).mp this
+  refine (congrArg (fun z => subgroupEquiv_4 D ℂ *ᵥ z = _ ∧ colIdentityMemValuationSubring D ℂ *ᵥ z = _ ∧ weightTwoProjector D ℂ *ᵥ z = _) ?_).mp this
   have e : (1 + ad D.L ℝ v + (2 : ℝ)⁻¹ • ad D.L ℝ v ^ 2).map ofReal = 1 + ad D.L ℂ (comapIdentity v) + (2 : ℂ)⁻¹ • ad D.L ℂ (comapIdentity v) ^ 2 := by
     change ofRealHom.mapMatrix _ = _
     rw [map_add, map_add, map_one, mapMatrixIdentity_17, map_pow, comapIdentityEqOfRealHom]; rfl
-  rw [matrixMvPolynomial_3, e, show (fun i => -I * y i - D.w i / 2) = -I • comapIdentity y - (2 : ℂ)⁻¹ • ofRealIdentity_3 ℂ D.w from
-    funext fun i => by simp [comapIdentity, ofRealIdentity_3, div_eq_inv_mul]]
+  rw [matrixMvPolynomial_3, e, show (fun i => -I * y i - D.w i / 2) = -I • comapIdentity y - (2 : ℂ)⁻¹ • cast ℂ D.w from
+    funext fun i => by simp [comapIdentity, cast, div_eq_inv_mul]]
   simp only [← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, pow_two, mulVec_add, mulVec_sub, mulVec_smul, mulVec_neg, toPIdentitySubgroupEquivEq b,
     toPIdentitySubgroupEquivEq hs, mulVecDotProductEq (comapIdentity v) (comapIdentity y), mulVecDotProductEq s (comapIdentity y), valueEqZero_5, valueEqZero_108 hs b, valueEqZero_108 hs c, valueEqZero_90 hs d,
     mulIdentity_77 (minAnalyticAt h) _ hs, comapIdentityEqZero_2 h, mulVec_zero]
   module
-theorem normLeExp (h : SubRelCondition D y₀) (hvImpl : v₀ ∈ G D ℝ 1) (hs : s₀ ∈ G D ℂ 2) :
+theorem normLeExp (h : Pure D y₀) (hvImpl : v₀ ∈ G D ℝ 1) (hs : s₀ ∈ G D ℂ 2) :
     μ ∈ hermitianDomain D (matrixMvPolynomial_3 D y₀ v₀ s₀) ↔ ∃ y ∈ affineHeightIdeal D y₀, ∃ v ∈ G D ℝ 1, ∃ s ∈ G D ℂ 2, μ = matrixMvPolynomial_3 D y v s := by
-  have p : ∀ {y v s}, SubRelCondition D y → v ∈ G D ℝ 1 → s ∈ G D ℂ 2 → (fun i => -((subgroupEquiv_4 D ℂ *ᵥ matrixMvPolynomial_3 D y v s) i).im) = y := fun a b c => by
-    rw [(subgroupEquivEqComapIdentity a b c).1]; funext i; simp [comapIdentity, ofRealIdentity_3]
+  have p : ∀ {y v s}, Pure D y → v ∈ G D ℝ 1 → s ∈ G D ℂ 2 → (fun i => -((subgroupEquiv_4 D ℂ *ᵥ matrixMvPolynomial_3 D y v s) i).im) = y := fun a b c => by
+    rw [(subgroupEquivEqComapIdentity a b c).1]; funext i; simp [comapIdentity, cast]
   refine ⟨fun q => ?_, ?_⟩
   · obtain ⟨y, v, s, a, b, c, rfl⟩ := connectedComponentIn_subset _ _ q
     refine ⟨y, (isPreconnected_connectedComponentIn.image (fun μ i => -((subgroupEquiv_4 D ℂ *ᵥ μ) i).im) (by fun_prop)).subset_connectedComponentIn
-      ⟨_, mem_connectedComponentIn (F := pts D) ⟨_, _, _, h, hvImpl, hs, rfl⟩, p h hvImpl hs⟩ ?_ ⟨_, q, p a b c⟩, v, b, s, c, rfl⟩
+      ⟨_, mem_connectedComponentIn (F := periodPoints D) ⟨_, _, _, h, hvImpl, hs, rfl⟩, p h hvImpl hs⟩ ?_ ⟨_, q, p a b c⟩, v, b, s, c, rfl⟩
     rintro _ ⟨_, q, rfl⟩
     obtain ⟨y, v, s, a, b, c, rfl⟩ := connectedComponentIn_subset _ _ q
-    exact (congrArg (SubRelCondition D) (p a b c)).mpr a
+    exact (congrArg (Pure D) (p a b c)).mpr a
   · rintro ⟨y, a, v, b, s, c, rfl⟩
     refine ((isPreconnected_connectedComponentIn.prod ((G D ℝ 1).convex.isPreconnected.prod
       ((G D ℂ 2).restrictScalars ℝ).convex.isPreconnected)).image (fun t => matrixMvPolynomial_3 D t.1 t.2.1 t.2.2)
@@ -111,7 +111,7 @@ theorem xIdentity_62 {X : matrixSymplecticGroup g ℝ} (h : X * X = -1) (p : (-(
   rw [ofRealIdentity, r, i, nonsing_inv_nonsing_inv _ u, nonsing_inv_mul_cancel_right _ _ u, ← e1, ← mul_assoc,
     eq_sub_of_add_eq h.1, sub_mul, mul_nonsing_inv_cancel_right _ _ u]
   simp
-theorem subEqZeroIsUnitEq (l : coefficientNormImpl) {τ τ' : SiegelModularVarieties.Pt g} (h : τ ∈ pNeEval g) (h' : τ' ∈ pNeEval g) (c : ofRealIdentity τ * ofRealIdentity τ' = ofRealIdentity τ' * ofRealIdentity τ) : τ = τ' := by
+theorem subEqZeroIsUnitEq (l : ComplexStructureFacts) {τ τ' : SiegelModularVarieties.Pt g} (h : τ ∈ pNeEval g) (h' : τ' ∈ pNeEval g) (c : ofRealIdentity τ * ofRealIdentity τ' = ofRealIdentity τ' * ofRealIdentity τ) : τ = τ' := by
   obtain ⟨a, -, b, -⟩ := (l g).1 τ h
   obtain ⟨a', -, b', -⟩ := (l g).1 τ' h'
   refine (l g).2.1 h h' (sub_eq_zero.1 ((b.add b').isUnit.mul_right_eq_zero.1 ?_))
@@ -120,7 +120,7 @@ theorem subEqZeroIsUnitEq (l : coefficientNormImpl) {τ τ' : SiegelModularVarie
 theorem injectiveMatrix_5 {a b : Type} : Function.Injective (matrixInProof_12 : Matrix a b ℝ → _) := map_injective ofReal_injective
 theorem matrixIdentity_25 {a b c : Type} [Fintype b] (A : Matrix a b ℝ) (B : Matrix b c ℝ) : matrixInProof_12 (A * B) = matrixInProof_12 A * matrixInProof_12 B :=
   Matrix.map_mul (f := ofRealHom)
-theorem injectiveLeCard (l : coefficientNormImpl) (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) : InjOn OptimalSubvarieties.grImpl (detEqUniv g r) := fun T h T' h' e => by
+theorem injectiveLeCard (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) : InjOn OptimalSubvarieties.grImpl (upperLeftSiegelDomain g r) := fun T h T' h' e => by
   rw [(NumberFieldValuationCondition g r T h).2.2.1, (NumberFieldValuationCondition g r T' h').2.2.1, ((M g r).1 ℂ _ _ 0 _ _ _ _ _ _).2.1] at e
   have a : rankLeMinpoly T = rankLeMinpoly T' := (l g).2.1 h.2 h'.2 (injectiveMatrix_5 e.2.1)
   have b : morGt T = morGt T' := Matrix.ext fun i j => by simpa [matrixInProof_12] using congrArg im (congrFun (congrFun e.2.2.1 i) j)
@@ -130,7 +130,7 @@ theorem injectiveLeCard (l : coefficientNormImpl) (M : SubringSubalgebraConditio
 
 namespace IsSymmSubCondition
 variable (k : IsSymmSubCondition D g r)
-theorem existsMvPolynomialZeroSmul (h : SubRelCondition D y) (p : ∀ j, addSubmonoidInProof D y (ofRealIdentity_3 ℝ (k.χ j))) : ∃ τ ∈ pNeEval g, ofRealIdentity τ = (2 : ℝ) • k.a ℝ y := by
+theorem existsMvPolynomialZeroSmul (h : Pure D y) (p : ∀ j, addSubmonoidInProof D y (cast ℝ (k.χ j))) : ∃ τ ∈ pNeEval g, ofRealIdentity τ = (2 : ℝ) • k.a ℝ y := by
   have e : ∀ j, ∀ u ∈ G D ℝ 1, k.a ℝ y *ᵥ mvPolynomialInProof_5 ℝ (k.E j) *ᵥ u = mvPolynomialInProof_5 ℝ (k.E j) *ᵥ ad D.L ℝ y *ᵥ u := fun j u q => by
     rw [k.aE _ q, valueEqZero_1238 h, (subgroupEquivEqBinaryPolynomial_2 h.1).1, zero_smul, sub_zero]
   refine xIdentity_62 (k.ext1 fun j u q => ?_) (PosDef.of_dotProduct_mulVec_pos ?_ fun u z => ?_)
@@ -152,7 +152,7 @@ theorem existsMvPolynomialZeroSmul (h : SubRelCondition D y) (p : ∀ j, addSubm
     by_cases c : mvPolynomialInProof_5 ℝ (k.F i) *ᵥ u = 0
     exacts [by simp [c, -mulVec_mulVec], (p i _ (k.morGt_2 u) c).le]
 variable {R : Type} [Field R] [CharZero R] (S : SubmoduleLiftCondition D k.χ) (M : SubringSubalgebraCondition)
-theorem subgroupEquivIdentity_8 (x : MatrixMvPolynomialCondition n R) : k.ρ R M x = analyticAtIdentity (-mapDomainEqDegree D R (subgroupEquiv_4 D R *ᵥ x)) (k.a R (subgroupEquiv_4 D R *ᵥ x)) (k.v R (colIdentityMemValuationSubring D R *ᵥ x)) (k.s R (BinaryPolynomialImpl D R *ᵥ x)) := by
+theorem subgroupEquivIdentity_8 (x : MatrixMvPolynomialCondition n R) : k.ρ R M x = analyticAtIdentity (-mapDomainEqDegree D R (subgroupEquiv_4 D R *ᵥ x)) (k.a R (subgroupEquiv_4 D R *ᵥ x)) (k.v R (colIdentityMemValuationSubring D R *ᵥ x)) (k.s R (weightTwoProjector D R *ᵥ x)) := by
   rw [existsEndIsPrimitiveRoot, aevalEqCoeff, valuationEqOne_9, valuationBound_18]; rfl
 theorem iffOfRealHom {c : R} {a v S x} : analyticAtIdentity c a v S = k.ρ R M x ↔ (r = 0 ∨ c = -mapDomainEqDegree D R x) ∧ a = k.a R x ∧ v = k.v R x ∧ S = k.s R x :=
   ((M g r).1 R _ _ 0 _ _ _ _ _ _).2.1
@@ -160,12 +160,12 @@ theorem iffImpCastHom {x y : MatrixMvPolynomialCondition n R} : k.ρ R M y = k.�
     k.s R y = k.s R x := k.iffOfRealHom M
 theorem impCastHomEq {x : MatrixMvPolynomialCondition n R} (h : x ∈ G D R 2) : k.ρ R M x = analyticAtIdentity 0 0 0 (k.s R x) := by simp [k.subgroupEquivIdentity_8, mulEqE h, mapDomainEqDegree]
 include S
-theorem rIdentity_14 : r = 0 ∨ mapDomainEqDegree D R (ofRealIdentity_3 R D.w) = 1 :=
+theorem rIdentity_14 : r = 0 ∨ mapDomainEqDegree D R (cast R D.w) = 1 :=
   S.imp And.left fun q => (mapDotProductMvPolynomialEq (Rat.castHom R) _).symm.trans (by rw [q.2.1, map_one])
-theorem subringInProof_25 : k.a R (ofRealIdentity_3 R D.w) = 0 := k.ext1 fun j u q => by
+theorem subringInProof_25 : k.a R (cast R D.w) = 0 := k.ext1 fun j u q => by
   rw [k.aE _ q, (k.rIdentity_14 S).resolve_left j.pos.ne', (subgroupEquivEqBinaryPolynomial_2 finsuppStrictBound).1, ← W, iffSubmoduleMemIInf.1 q]; simp
-theorem centerInvariant (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (h : SubRelCondition D y) (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 2) {τ : SiegelModularVarieties.Pt g} (t : τ ∈ pNeEval g)
-    (e : ofRealIdentity τ = (2 : ℝ) • k.a ℝ y) : ∃ T ∈ detEqUniv g r, rankLeMinpoly T = τ ∧ morGt T = k.v ℝ v ∧ OptimalSubvarieties.grImpl T = (2 * I) • k.ρ ℂ M (matrixMvPolynomial_3 D y v s) := by
+theorem centerInvariant (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (h : Pure D y) (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 2) {τ : SiegelModularVarieties.Pt g} (t : τ ∈ pNeEval g)
+    (e : ofRealIdentity τ = (2 : ℝ) • k.a ℝ y) : ∃ T ∈ upperLeftSiegelDomain g r, rankLeMinpoly T = τ ∧ morGt T = k.v ℝ v ∧ OptimalSubvarieties.grImpl T = (2 * I) • k.ρ ℂ M (matrixMvPolynomial_3 D y v s) := by
   obtain ⟨a, b, c, d, -⟩ := (M3Impl g r).2.1 τ t (k.v ℝ v) (k.s ℂ s) (isSymm_diagonal _)
   obtain ⟨pairIdentity, f1, f2⟩ := subgroupEquivEqComapIdentity h hvImpl hs
   have y0Impl := mvPolynomialDistBound (k := 0) h.1
@@ -182,12 +182,12 @@ theorem centerInvariant (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCon
   refine ⟨(k.rIdentity_14 (R := ℂ) S).imp_right fun q => ?_, ?_, ?_, ?_⟩
   · rw [mapDomainEqDegree, smul_dotProduct, sub_dotProduct, smul_dotProduct, smul_dotProduct, ← mapDomainEqDegree, ← mapDomainEqDegree, q, comapIdentityEqZero_2 h]; simp only [smul_eq_mul]; ring
   all_goals match_scalars <;> ring_nf <;> simp
-variable {L' : LieLattice m} {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} (A : InrInlCondition_2 D L' α β) (h : SubRelCondition D y₀)
+variable {L' : LieLattice m} {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} (A : InrInlCondition_2 D L' α β) (h : Pure D y₀)
 include A h
 theorem inj (x : MatrixMvPolynomialCondition n ℚ) (e : k.ρ ℚ M x = 0) (q : α *ᵥ x = 0) : x = 0 := by
   suffices t : x ∈ G D ℚ 0 ∧ ad D.L ℚ x = 0 by
-    have z : ad D.L ℝ (ofRealIdentity_3 ℝ x) = 0 := (algebraMapIdentity_2 (Rat.castHom ℝ) x).symm.trans (by rw [t.2, Matrix.map_zero _ (map_zero _)])
-    exact funext fun i => Rat.cast_eq_zero.1 (congrFun (A.zeroLocusGt (d := ofRealIdentity_3 ℝ x) h (generalLinearGroupMembership (Rat.castHom ℝ) t.1)
+    have z : ad D.L ℝ (cast ℝ x) = 0 := (algebraMapIdentity_2 (Rat.castHom ℝ) x).symm.trans (by rw [t.2, Matrix.map_zero _ (map_zero _)])
+    exact funext fun i => Rat.cast_eq_zero.1 (congrFun (A.zeroLocusGt (d := cast ℝ x) h (generalLinearGroupMembership (Rat.castHom ℝ) t.1)
       (A.yEqToCols.2 (by rw [z, mul_zero])) (by simp [traceIdentity, z]) (by simp [traceIdentity, z])) i)
   obtain ⟨-, w⟩ | ⟨tendstoGtAtTop, -, N, p⟩ := S
   · exact ⟨mvPolynomialInProof_113 w x, aEqB_2 fun u => ((A.existsMemPtsSubMembership (mvPolynomialInProof_113 w x)).1 q u (mvPolynomialInProof_113 w u)).trans (zero_mulVec u).symm⟩
@@ -197,10 +197,10 @@ theorem inj (x : MatrixMvPolynomialCondition n ℚ) (e : k.ρ ℚ M x = 0) (q : 
   obtain ⟨j⟩ := Fin.pos_iff_nonempty.1 (Nat.pos_of_ne_zero tendstoGtAtTop)
   have u : ∀ z, mvPolynomialInProof_5 ℚ (k.E j) *ᵥ z = 0 → colIdentityMemValuationSubring D ℚ *ᵥ z = 0 := fun z a => by
     simpa [a, -mulVec_mulVec] using (k.mvPolynomialIdentity_168 (i := j) (j := j) z).symm
-  have x2Impl : BinaryPolynomialImpl D ℚ *ᵥ x = 0 := funext fun i => by
+  have x2Impl : weightTwoProjector D ℚ *ᵥ x = 0 := funext fun i => by
     obtain ⟨j, j', p⟩ := p i
     have := fun j => (diagonal_apply_eq _ j).symm.trans (congrFun (congrFun e2 j) j)
-    rw [p (BinaryPolynomialImpl D ℚ *ᵥ x), ← xIdentity_38 (k.χ j), ← xIdentity_38 (k.χ j'), this, this]; simp
+    rw [p (weightTwoProjector D ℚ *ᵥ x), ← xIdentity_38 (k.χ j), ← xIdentity_38 (k.χ j'), this, this]; simp
   have x0 : x ∈ G D ℚ 0 := by
     rw [← mulEqSubring (D := D) x, x2Impl, u x (funext fun i => congrFun (congrFun e1 i) j), add_zero, add_zero]; exact matrixEqZero_4 x
   refine ⟨x0, aEqB_2 fun z => ?_⟩
@@ -215,11 +215,11 @@ theorem xIdentity_148 {x x' : MatrixMvPolynomialCondition n R} (e : k.ρ R M x =
     rw [← k.mvPolynomialIdentity_164, ← Matrix.map_zero φ φ.map_zero, ← e]
     exact (Finset.sum_congr rfl fun i _ => (mvPolynomialIdentity_39 φ _ _).symm).trans (map_sum φ.mapMatrix _ _).symm)
     (by rw [← castHomIdentity_2, mulVec_sub, q, sub_self]; exact funext fun _ => φ.map_zero))
-theorem rel (l : coefficientNormImpl) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (p : ∀ j, addSubmonoidInProof D y₀ (ofRealIdentity_3 ℝ (k.χ j))) (hvImpl : v₀ ∈ G D ℝ 1) (hs : s₀ ∈ G D ℂ 2) :
-    μ ∈ hermitianDomain D (matrixMvPolynomial_3 D y₀ v₀ s₀) ↔ ∃ x ∈ detEqUniv g r ×ˢ PureShimura.hermitianDomain L' (mvPolynomialInProof_5 ℝ α *ᵥ y₀), comapIdentity x.2 = I • mvPolynomialInProof_5 ℂ α *ᵥ μ ∧
+theorem rel (l : ComplexStructureFacts) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (p : ∀ j, addSubmonoidInProof D y₀ (cast ℝ (k.χ j))) (hvImpl : v₀ ∈ G D ℝ 1) (hs : s₀ ∈ G D ℂ 2) :
+    μ ∈ hermitianDomain D (matrixMvPolynomial_3 D y₀ v₀ s₀) ↔ ∃ x ∈ upperLeftSiegelDomain g r ×ˢ PureShimura.hermitianDomain L' (mvPolynomialInProof_5 ℝ α *ᵥ y₀), comapIdentity x.2 = I • mvPolynomialInProof_5 ℂ α *ᵥ μ ∧
       OptimalSubvarieties.grImpl x.1 = (2 * I) • k.ρ ℂ M μ := by
   have c : ∀ y, comapIdentity (mvPolynomialInProof_5 ℝ α *ᵥ y) = mvPolynomialInProof_5 ℂ α *ᵥ comapIdentity y := fun y => by rw [comapIdentityEqOfReal, ← mapMatrixEqMvPolynomial ofRealHom]; rfl
-  have f : ∀ {y v s}, SubRelCondition D y → v ∈ G D ℝ 1 → s ∈ G D ℂ 2 → comapIdentity (mvPolynomialInProof_5 ℝ α *ᵥ y) = I • mvPolynomialInProof_5 ℂ α *ᵥ matrixMvPolynomial_3 D y v s := fun a b d => by
+  have f : ∀ {y v s}, Pure D y → v ∈ G D ℝ 1 → s ∈ G D ℂ 2 → comapIdentity (mvPolynomialInProof_5 ℝ α *ᵥ y) = I • mvPolynomialInProof_5 ℂ α *ᵥ matrixMvPolynomial_3 D y v s := fun a b d => by
     rw [← A.mvPolynomialIdentity_75 (R := ℂ), ← mulVec_mulVec, (subgroupEquivEqComapIdentity a b d).1, mulVec_sub, mulVec_smul, mulVec_smul, A.subringInProof_25, c]; simp [smul_smul]
   rw [normLeExp h hvImpl hs]
   refine ⟨?_, ?_⟩
@@ -233,7 +233,7 @@ theorem rel (l : coefficientNormImpl) (M3Impl : MorGtIsSymmCondition) (NumberFie
   have y0Impl := mvPolynomialDistBound (k := 0) hy.1
   obtain ⟨τ, t, e⟩ := k.existsMvPolynomialZeroSmul hy fun j => u.1 _ (p j)
   obtain ⟨v, b, b'⟩ : ∃ v ∈ G D ℝ 1, k.v ℝ v = k.v ℝ fun i => (((2 * I) • μ) i).im := ⟨_, matrixEqOne_4 _, k.valuationEqOne_9 _⟩
-  obtain ⟨s, d, d'⟩ : ∃ s ∈ G D ℂ 2, (I / 2) • ad D.L ℂ (comapIdentity v) *ᵥ ad D.L ℂ (comapIdentity y) *ᵥ comapIdentity v + s = BinaryPolynomialImpl D ℂ *ᵥ μ :=
+  obtain ⟨s, d, d'⟩ : ∃ s ∈ G D ℂ 2, (I / 2) • ad D.L ℂ (comapIdentity v) *ᵥ ad D.L ℂ (comapIdentity y) *ᵥ comapIdentity v + s = weightTwoProjector D ℂ *ᵥ μ :=
     ⟨_, sub_mem (prodEqMul μ) (Submodule.smul_mem _ _ (addMembership_2 (j := 1) (k := 1) (mvPolynomialDistBound b) (addMembership_2 (j := 0) (k := 1) y0Impl (mvPolynomialDistBound b)))), add_sub_cancel _ _⟩
   obtain ⟨T', q', t1, t2, e3Impl⟩ := k.centerInvariant S M M3Impl NumberFieldValuationCondition hy b d t e
   refine ⟨y, a, _, b, _, d, smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero) 
@@ -261,19 +261,19 @@ theorem rel (l : coefficientNormImpl) (M3Impl : MorGtIsSymmCondition) (NumberFie
   rw [map_smul, map_smul, ← k.valuationBound_18, ← k.valuationBound_18 (matrixMvPolynomial_3 _ _ _ _), (subgroupEquivEqComapIdentity hy b d).2.2, d']
 end IsSymmSubCondition
 
-theorem aevalIdentityPts (l : coefficientNormImpl) (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (sp : AdelicGaloisAction.DerivationCondition_3) (pd : AdelicGaloisAction.divisorsImageImage) : MinpolyIdentityFinrankCondition := by
+theorem aevalIdentityPts (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (sp : AdelicGaloisAction.DerivationCondition_3) (pd : AdelicGaloisAction.divisorsImageImage) : MinpolyIdentityFinrankCondition := by
   rintro n D _ ⟨y₀, v₀, s₀, h, hvImpl, hs, rfl⟩
   obtain ⟨m, L', α, β, A⟩ := countableLeIntermediateField D
   obtain ⟨r, _, p, S⟩ := aevalIdentity_3 h
   obtain ⟨g, k, rfl⟩ := existsMatrixToLinearMap h _ p
   obtain ⟨DsImpl, ρ, π, sg⟩ := sp g
-  obtain ⟨E, e, pr⟩ := pd DsImpl ⟨m, L', _, A.pts h⟩
+  obtain ⟨E, e, pr⟩ := pd DsImpl ⟨m, L', _, A.mulVec_mem_periodPoints h⟩
   have c : ∀ x i j, k.ρ ℚ M x (OptimalSubvarieties.e3Impl g r (.inl i)) (OptimalSubvarieties.e3Impl g r (.inr (.inr j))) = (mvPolynomialInProof_5 ℚ (k.E j) *ᵥ x) i := fun x i j => by
     simp [IsSymmSubCondition.ρ, IsSymmSubCondition.ρ₀, analyticAtIdentity, OptimalSubvarieties.detEqFromCols, IsSymmSubCondition.v]
   have c' : ∀ (v : Fin r → MatrixMvPolynomialCondition n ℚ), (fun i => ∑ j, k.ρ ℚ M (v j) (OptimalSubvarieties.e3Impl g r (.inl i)) (OptimalSubvarieties.e3Impl g r (.inr (.inr j)))) =
       ∑ j, mvPolynomialInProof_5 ℚ (k.E j) *ᵥ v j := fun v => funext fun i => by simp only [c, Finset.sum_apply]
   refine ⟨g, r, ⟨_, DsImpl, E, ρ, π, e, sg, pr⟩, D.u.map (k.s ℚ), ⟨⟨k.ρ ℚ M, α, fun μ => Classical.epsilon fun x =>
-    x ∈ detEqUniv g r ×ˢ PureShimura.hermitianDomain L' (mvPolynomialInProof_5 ℝ α *ᵥ y₀) ∧ comapIdentity x.2 = I • mvPolynomialInProof_5 ℂ α *ᵥ μ ∧ OptimalSubvarieties.grImpl x.1 = (2 * I) • k.ρ ℂ M μ, ⟨?_, fun B => ?_⟩,
+    x ∈ upperLeftSiegelDomain g r ×ˢ PureShimura.hermitianDomain L' (mvPolynomialInProof_5 ℝ α *ᵥ y₀) ∧ comapIdentity x.2 = I • mvPolynomialInProof_5 ℂ α *ᵥ μ ∧ OptimalSubvarieties.grImpl x.1 = (2 * I) • k.ρ ℂ M μ, ⟨?_, fun B => ?_⟩,
     fun x => ⟨?_, A.hom x, k.mulIdentity_216 M (minAnalyticAt h) x⟩, ⟨A.uNeFinrank, k.inj S M A h, ?_, fun x q => (A.existsMemPtsSubMembership (R := ℚ) q).1⟩, fun μ x => ?_,
     ⟨mapsTo_univ _ _, fun u a v b q => funext fun j => ?_, fun u _ => ⟨_, fun j => k.morGt_2 u, (c' _).trans (k.isUnitGtElim u)⟩⟩, fun s q d i => ?_⟩⟩⟩
   · rintro _ ⟨x, -, rfl⟩

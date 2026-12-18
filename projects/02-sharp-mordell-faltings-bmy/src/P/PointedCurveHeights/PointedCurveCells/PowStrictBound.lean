@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.PointedCurveCells.CellsTrunc
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.StrictMonoNatOfLtSuccIterateZeroTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.StrictMonoNatOfLtSuccIterateZeroTheory
 
 theorem addBound_352 (s : ℕ) : s + 2 ≤ ex s :=
   Nat.le_self_pow (by omega) (s + 2)
@@ -79,4 +79,4 @@ theorem powStrictBound_8 {g k : ℕ} (hk : k ≤ 110 * g + 70) : ex^[k] g < powL
   have h9Impl : ex^[4] g ≤ ex^[9] g := monotoneGtPow_4 g (by norm_num)
   exact strictMonoGtPow g (show k < ex^[9] g by omega)
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.StrictMonoNatOfLtSuccIterateZeroTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.StrictMonoNatOfLtSuccIterateZeroTheory

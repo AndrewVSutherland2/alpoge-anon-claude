@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.CanonicalModels.OfRealNonsingInvMulCancelRight
-import P.InvariantKernelsAndNorms.WeightFiltrations.ScalarColumnImage
+import P.InvariantKernelsAndNorms.WeightFiltrations.CoMulVec
 
 set_option autoImplicit false
 noncomputable section
@@ -18,14 +18,14 @@ theorem mulEqOne_8 {a b : ℕ} {φ : Matrix (Fin a) (Fin b) ℚ} (r : φ.rank = 
     omega))
   exact ⟨LinearMap.toMatrix' s, mulVec_injective (funext fun v => by
     rw [← mulVec_mulVec, LinearMap.toMatrix'_mulVec, one_mulVec]; exact LinearMap.congr_fun e v)⟩
-theorem idealSpan_3 (D : Dt) : matrixInProof_4 (isKillingDistinct D.L ℚ) = isKillingDistinct D.L ℝ := Matrix.ext fun _ _ => Rat.cast_intCast _
+theorem idealSpan_3 (D : Dt) : matrixInProof_4 (killingMatrix D.L ℚ) = killingMatrix D.L ℝ := Matrix.ext fun _ _ => Rat.cast_intCast _
 theorem castIdentity {n : ℕ} (γ : memPts n) : matrixInProof_4 (isAlgebraicIff γ) = idealIdentity ℝ γ := Matrix.ext fun _ _ => Rat.cast_intCast _
 theorem idealIdentityIdentity_7 (γ : memPts D.n) : adjoinEqA D γ = (idealIdentity ℝ γ).map ofReal := Matrix.ext fun _ _ => (ofReal_intCast _).symm
 theorem subringMembership_27 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) {M : ℕ} (g : γ ∈ D.subMembership M) : γ ∈ (AutomorphicForms.P.normLeC hy).subMembership M :=
   let p := ((canonicalHeights D M).1 γ).1 g
   Subgroup.subset_closure ⟨⟨p.1.1, (connectedComponentInEqPtsEq hy).symm ▸ p.1.2⟩, p.2⟩
 theorem matrixInProof_592 (r : φ.rank = H.n) (a : ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) (c : ∀ x, ad D.L ℝ z *ᵥ isAdicCompleteIdeal (φ *ᵥ x) = 0)
-    (m : ∀ y ∈ H.X, matrixInProof_4 φ *ᵥ y + z ∈ D.X) (k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ) : matrixInProof_97 H D (matrixInProof_4 φ) z q where
+    (m : ∀ y ∈ H.X, matrixInProof_4 φ *ᵥ y + z ∈ D.X) (k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ) : matrixInProof_97 H D (matrixInProof_4 φ) z q where
   hom x := by
     induction (yMemSubmodule : x ∈ _) using Submodule.span_induction with
     | mem x b =>
@@ -41,9 +41,9 @@ theorem matrixInProof_592 (r : φ.rank = H.n) (a : ∀ x, φ * ad H.L ℚ x = ad
   isKillingDistinct := by
     rw [← idealSpan_3, ← idealSpan_3, show (matrixInProof_4 φ)ᵀ = matrixInProof_4 φᵀ from rfl, ← mulIdentity_4, ← mulIdentity_4, k]
     exact Matrix.ext fun _ _ => Rat.cast_mul _ _
-theorem monoDepGt_3 (s : MatrixRankEvalDistinctSpanData D l H φ z) (k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ) : matrixInProof_97 H D (matrixInProof_4 φ) z q :=
+theorem monoDepGt_3 (s : MatrixRankEvalDistinctSpanData D l H φ z) (k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ) : matrixInProof_97 H D (matrixInProof_4 φ) z q :=
   matrixInProof_592 s.hom.2.1 (fun x => (s.hom.2.2 x).1) (fun x => (s.hom.2.2 x).2) (fun y m => (s.evalDistinct.subset ⟨y, m, rfl⟩).1) k
-theorem qPos (s : MatrixRankEvalDistinctSpanData D l H φ z) (k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ) : 0 < q := by
+theorem qPos (s : MatrixRankEvalDistinctSpanData D l H φ z) (k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ) : 0 < q := by
   obtain ⟨q', p, k'⟩ := s.isKillingDistinct
   have : NeZero H.n := ⟨(Bc.valuationIdentity_7 s.hom.1).ne'⟩
   rwa [smul_left_injective ℚ (fun e => detNeZero (R := ℚ) H.mem (by rw [e, det_zero])) (k.symm.trans k')]

@@ -25,7 +25,7 @@ theorem matrixSubring_37 [PureShimuraBounds.T.Sc] (secInProof_7 : PureShimura.Ad
     (δ w t : SubsemiringDepSubringCondition n l) (d : subInProof_13 L l c a β B δ w t), B → Bd (subIffIdeal l) ((l : ℝ) ^ (2 * a + RangeStepCondition_2 * β)) t := by
   obtain ⟨RangeStepCondition_2, hG⟩ := secInProof_7 c
   refine ⟨RangeStepCondition_2, fun n L l _ a β B δ w t d hB => ?_⟩
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hl1Impl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
   have hlq : (l : ℚ_[l]) ≠ 0 := by exact_mod_cast (Fact.out : l.Prime).ne_zero
   have hc2Impl : 2 ≤ c := by have := d.ok.1.1; omega

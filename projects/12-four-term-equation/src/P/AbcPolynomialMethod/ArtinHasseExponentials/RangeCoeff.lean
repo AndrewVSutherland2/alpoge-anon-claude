@@ -67,7 +67,7 @@ theorem powDvdRangeCoeff [NoZeroDivisors T] [CharZero T] {b : ℕ → T} {n : �
       rangeInProof_22 p (fun j => WittVector.ghostComponent j (ξ + η)) n := by
     simp only [rangeInProof_22, map_add, add_mul, Finset.sum_add_distrib]
   rw [e] at h
-  refine (rangeCoeffGtWittVector hb (ξ + η)).isomorphicImpl h ?_ (rangeEqZero hp.out.ne_zero _ _)
+  refine (rangeCoeffGtWittVector hb (ξ + η)).X_pow_dvd_sub_of_coeff_zero_eq h ?_ (rangeEqZero hp.out.ne_zero _ _)
   simp only [mul_coeff_zero, rangeCoeffEqOne hb0Impl, mul_one]
 
 theorem rangeCoeffIdentity_2 {b : ℕ → ℤ_[p]} {n : ℕ} (hb0Impl : b 0 = 1)

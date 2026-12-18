@@ -60,7 +60,7 @@ namespace subgroupInProof_3
 lemma mono (h : subgroupInProof_3 D i s Φ) (hs : s ≤ s') (e : ∀ x, Φ x = Ψ x) : subgroupInProof_3 D i s' Ψ :=
   ⟨h.1.mono hs e, fun y => e y ▸ ⟨(h.2 y).1, (h.2 y).2.trans (by gcongr; norm_num)⟩⟩
 lemma fderivBound {p : (ι → F) → Prop} (h : submoduleInProof_14 s fun x => adjoinEqTop (p x)) : subgroupInProof_3 D i s fun x => adjoinEqTop (p x) :=
-  ⟨h, fun _ => ⟨(SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio, (oneBound_3 _).trans (one_le_pow₀ one_le_two)⟩⟩
+  ⟨h, fun _ => ⟨(SignTypeExactsCondition.adjoinEqTop _).epImpl, (oneBound_3 _).trans (one_le_pow₀ one_le_two)⟩⟩
 lemma comp {κ : Type} (h : subgroupInProof_3 D i s Φ) {g : (κ → F) → ι → F} (hg : ∀ j, CompCondition fun x => g x j) :
     subgroupInProof_3 D i s fun x => Φ (g x) := ⟨h.1.comp hg, fun _ => h.2 _⟩
 lemma mul (h : subgroupInProof_3 D i s Φ) (h' : subgroupInProof_3 D i s' Ψ) : subgroupInProof_3 D i (s + s') fun x => Φ x * Ψ x :=

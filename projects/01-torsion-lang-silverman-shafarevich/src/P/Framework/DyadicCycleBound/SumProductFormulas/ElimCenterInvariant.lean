@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-lemma iffStatementEqProofTypeNeNoneIff {J N T V : Type} (nm : J → Option N) (natDegreeEqQ : J → Prop) (cd : N → T) (hcd : cd.Injective)
+lemma pairing_iff_forall_eq_val {J N T V : Type} (nm : J → Option N) (natDegreeEqQ : J → Prop) (cd : N → T) (hcd : cd.Injective)
     {ac : J → Prop} {toPArithmeticAction : J → F} {tg : J → T} {polynomialMvPolynomial_3 : J → V} (val : N → V)
     (hac : ∀ i, ac i ↔ nm i ≠ none) (hro : ∀ i n, nm i = some n → toPArithmeticAction i = adjoinEqTop (natDegreeEqQ i))
     (eqnCutSubIff : ∀ i n, nm i = some n → tg i = cd n)
@@ -22,7 +22,7 @@ lemma iffStatementEqProofTypeNeNoneIff {J N T V : Type} (nm : J → Option N) (n
     (hex : ∀ i n, nm i = some n → ∃ k, nm k = some n ∧ (natDegreeEqQ k ↔ ¬ natDegreeEqQ i))
     (hvalImpl : ∀ i n, nm i = some n → ¬ natDegreeEqQ i → polynomialMvPolynomial_3 i = val n) :
     InlIdentityInlCondition ac toPArithmeticAction tg polynomialMvPolynomial_3 ↔ ∀ i n, nm i = some n → natDegreeEqQ i → polynomialMvPolynomial_3 i = val n := by
-  have statement_eq_proof_type : ∀ i k n, nm i = some n → ac k → tg i = tg k → nm k = some n := fun i k n hi hk e => by
+  have argumentInProof_159 : ∀ i k n, nm i = some n → ac k → tg i = tg k → nm k = some n := fun i k n hi hk e => by
     obtain ⟨m, hm⟩ := Option.ne_none_iff_exists'.1 ((hac k).1 hk)
     rw [eqnCutSubIff i n hi, eqnCutSubIff k m hm] at e
     rw [hm, hcd e]
@@ -30,7 +30,7 @@ lemma iffStatementEqProofTypeNeNoneIff {J N T V : Type} (nm : J → Option N) (n
   constructor
   · intro h i n hi li
     obtain ⟨j, evalFderiv, e, r, v, -⟩ := h i (act i n hi)
-    have hj := statement_eq_proof_type i j n hi evalFderiv e
+    have hj := argumentInProof_159 i j n hi evalFderiv e
     rw [hro i n hi, hro j n hj] at r
     exact v.trans (hvalImpl j n hj fun valuationEqMatrix => r (propextExactsEq (iff_of_true li valuationEqMatrix)))
   · intro h i algebraicIndependentElim
@@ -42,7 +42,7 @@ lemma iffStatementEqProofTypeNeNoneIff {J N T V : Type} (nm : J → Option N) (n
     refine ⟨j, act j n hj, by rw [eqnCutSubIff i n hi, eqnCutSubIff j n hj], ?_, by rw [all i n hi, all j n hj], fun k ackBound_6 e => ?_⟩
     · rw [hro i n hi, hro j n hj]
       by_cases li : natDegreeEqQ i <;> simp [valuationEqMatrix, li]
-    · have hk := statement_eq_proof_type i k n hi ackBound_6 e
+    · have hk := argumentInProof_159 i k n hi ackBound_6 e
       by_cases prodEqZero : natDegreeEqQ k ↔ natDegreeEqQ i
       · exact .inl (huniq k i n hk hi prodEqZero)
       · exact .inr (huniq k j n hk hj (by tauto))

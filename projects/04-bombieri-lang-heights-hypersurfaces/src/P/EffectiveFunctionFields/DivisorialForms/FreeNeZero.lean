@@ -68,7 +68,7 @@ theorem freeNeZero : SubmoduleConditionConeCondition_2 := by
   have hW : 0 < Q.W := hL.weights.1
   obtain ⟨hAlgebraMap_6, hSubmoduleIdentity_26, hAlgebraMap_11⟩ := hSLImpl Q X.K R.Ω (algebraMap X.K R.Ω) x R.u hL hptImpl hu0
   obtain ⟨hSystem_14, hSystem_16, -⟩ := hAlgebraMap_11 splitsMinpoly
-  obtain ⟨y, distInProof_13⟩ : ∃ y, Q.coneImpl R x = y := ⟨_, rfl⟩
+  obtain ⟨y, distInProof_13⟩ : ∃ y, Q.genericWeightedScaling R x = y := ⟨_, rfl⟩
   have e : Q.evalIff R.u (algebraMap X.K R.Ω ∘ x) = y := distInProof_13
   rw [e] at hAlgebraMap_6 hSubmoduleIdentity_26 hSystem_14 hSystem_16
   rw [distInProof_13]
@@ -148,10 +148,10 @@ theorem freeNeZero : SubmoduleConditionConeCondition_2 := by
     · rcases hneg p (not_lt.mp hwp) with h0 | ⟨hw0, h1⟩
       · refine halg _ 0 ?_
         rw [hx', ← distInProof_13]
-        simp [System.coneImpl, System.evalIff, h0]
+        simp [System.genericWeightedScaling, System.evalIff, h0]
       · refine halg _ 1 ?_
         rw [hx', ← distInProof_13]
-        simp [System.coneImpl, System.evalIff, h1, hw0]
+        simp [System.genericWeightedScaling, System.evalIff, h1, hw0]
   have hgen : gen x' = ⊤ := by
     apply IntermediateField.lift_injective K
     rw [IntermediateField.lift_adjoin, IntermediateField.lift_top, ← Set.range_comp]
@@ -243,10 +243,10 @@ theorem freeNeZero : SubmoduleConditionConeCondition_2 := by
     split_ifs <;> simp [hx']
   have hIsPointIdentity_2 : Q.IsPointInProof x' :=
     freeNeZero.isPoint_3 Q (algebraMap K R.Ω) x' (by rw [hMvPolynomialIdentity_35]; exact hAlgebraMap_6)
-  obtain ⟨f, rEqZero, hFMemO⟩ := hF K R.Ω (n + 1) c j k x' b (Nat.succ_pos n) hIsPointIdentity_2 hgen
+  obtain ⟨f, argumentInProof_438, hFMemO⟩ := hF K R.Ω (n + 1) c j k x' b (Nat.succ_pos n) hIsPointIdentity_2 hgen
     (by rw [hMvPolynomialIdentity_35]; exact hSystem_14)
     (by rw [hMvPolynomialIdentity_35, hSystem_16]; exact (Set.encard_image_le _ _).trans hc)
-  refine ⟨(f : R.Ω), f.2, (map_ne_zero (algebraMap K R.Ω)).mpr rEqZero, fun O hO => ?_⟩
+  refine ⟨(f : R.Ω), f.2, (map_ne_zero (algebraMap K R.Ω)).mpr argumentInProof_438, fun O hO => ?_⟩
   obtain ⟨v, hunit, hineq⟩ := hFMemO O hO
   refine ⟨fun i => (v i : R.Ω), fun i => (v i).2, fun hG => ?_, fun a ha B hB hBLtP p => ?_⟩
   · rw [← hMvPolynomialIdentity_35] at hG

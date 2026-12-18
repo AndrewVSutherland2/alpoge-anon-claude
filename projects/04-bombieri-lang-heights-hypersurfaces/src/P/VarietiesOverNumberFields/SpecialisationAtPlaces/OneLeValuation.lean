@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangCondition_2
+namespace Arithmetic.CompleteVarieties.PlaceNonvanishingBound
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 
 theorem comapIffValuation_30 {K L : Type} [Field K] [Field L] (f : K →+* L) (O : ValuationSubring L) (x : K) :
@@ -36,4 +36,4 @@ theorem oneLeValuation_9 {K α β : Type} [Field K] [CharZero K] (a : α → K) 
   obtain ⟨j, hj⟩ := h _ hO
   exact ⟨j, (comapIffValuation_30 _ O (b j)).1 hj⟩
 
-end Arithmetic.CompleteVarieties.LangCondition_2
+end Arithmetic.CompleteVarieties.PlaceNonvanishingBound

@@ -106,7 +106,7 @@ private lemma weierstrassPLeNorm (Lp : PeriodPair) {r M : ℝ} (hr : 0 < r)
     have h1 : f u = Lp.weierstrassP u + (1 / 0 ^ 2 - 1 / u ^ 2) := by
       simpa using Lp.weierstrassPExcept_def 0 u
     rw [h1, zero_pow two_ne_zero, div_zero]; ring
-  have rEqZero : f 0 = 0 := Lp.weierstrassPExcept_zero 0
+  have argumentInProof_438 : f 0 = 0 := Lp.weierstrassPExcept_zero 0
   have hsub : closedBall (0 : ℂ) (r / 2) ⊆ ((Lp.lattice : Set ℂ) \ {0})ᶜ := by
     intro u hu hmem
     have h1 := hsep u hmem.1 hmem.2
@@ -131,11 +131,11 @@ private lemma weierstrassPLeNorm (Lp : PeriodPair) {r M : ℝ} (hr : 0 < r)
     linarith [hM v hvImpl]
   have hmaps : MapsTo f (ball (0 : ℂ) (r / 2)) (closedBall (f 0) (M + 4 / r ^ 2)) := by
     intro u hu
-    rw [mem_closedBall, rEqZero, dist_zero_right]
+    rw [mem_closedBall, argumentInProof_438, dist_zero_right]
     exact hbound u (ball_subset_closedBall hu)
   have hs := Complex.dist_le_div_mul_dist_of_mapsTo_ball (hd.mono ball_subset_closedBall) hmaps
     (mem_ball_zero_iff.2 hw)
-  rw [rEqZero, dist_zero_right, dist_zero_right] at hs
+  rw [argumentInProof_438, dist_zero_right, dist_zero_right] at hs
   rw [hf w]
   refine (norm_add_le _ _).trans ?_
   rw [norm_div, norm_one, norm_pow]
@@ -229,7 +229,7 @@ private lemma memIcoLeOfDvd
   have hpP : p • (k • T) = 0 := by rw [smul_comm, ← hT, addOrderOf_nsmul_eq_zero, smul_zero]
   obtain ⟨Lp, z, hW, hz, hpz, hx⟩ := htrans W hΔ v p (k • T) hP hpP
   set W' := W.map v.embedding with hW'
-  have hValueNeZero_15 : W'.Δ ≠ 0 := by rw [hW', map_Δ]; exact (map_ne_zero v.embedding).2 hΔ
+  have argumentInProof_429 : W'.Δ ≠ 0 := by rw [hW', map_Δ]; exact (map_ne_zero v.embedding).2 hΔ
   set s := maxInProof_4 W'
   have hs : 0 < s := by
     by_contra hle
@@ -241,7 +241,7 @@ private lemma memIcoLeOfDvd
     have e6 : W'.c₆ = 0 := by
       have : ‖W'.c₆‖ ^ 2 = 0 := le_antisymm h2 (by positivity)
       exact norm_eq_zero.1 (pow_eq_zero_iff (by norm_num) |>.1 this)
-    apply hValueNeZero_15
+    apply argumentInProof_429
     have := W'.c_relation
     rw [e4, e6] at this
     have h1728 : (1728 : ℂ) ≠ 0 := by norm_num

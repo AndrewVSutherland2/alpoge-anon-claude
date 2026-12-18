@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LargePrimePredAt
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.FactorialMembership
 
 set_option autoImplicit false

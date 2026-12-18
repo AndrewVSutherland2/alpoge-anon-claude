@@ -62,7 +62,7 @@ theorem atTopLogCondition : ∀ᶠ C in atTop, d.LogCondition_6 C := by
 
 private theorem logBound_49 {C : ℝ} (hC : 90 ≤ C) {k : ℕ} (E : SupportMonomialDataMatrixDegData A k) (hR : 1 ≤ E.sumR) {e : ℕ}
     (he : e ≤ 2 * E.sumR + 1) (s : Finset Nat.Primes) :
-    ∑ P ∈ s, A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E e) (RedDisjointEmptyLeftTheory.numMemSpan E e) * Real.log P ≤
+    ∑ P ∈ s, A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E e) (RedDisjointEmptyLeftTheory.numMemSpan E e) * Real.log P ≤
       ∑ v, d.D (E.z v) + C * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR) := by
   have law := RedDisjointEmptyLeftTheory.logLeDeg E d hR he s
   rw [Finset.sum_neg_distrib] at law
@@ -70,7 +70,7 @@ private theorem logBound_49 {C : ℝ} (hC : 90 ≤ C) {k : ℕ} (E : SupportMono
 
 theorem atTopInProof_5 : ∀ᶠ C in atTop, d.LogDegCondition C := by
   filter_upwards [eventually_ge_atTop 90] with C hC k E e he hR
-  refine ⟨?_, fun P => A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E e) (RedDisjointEmptyLeftTheory.numMemSpan E e), fun _ => ENNReal.toReal_nonneg,
+  refine ⟨?_, fun P => A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E e) (RedDisjointEmptyLeftTheory.numMemSpan E e), fun _ => ENNReal.toReal_nonneg,
     d.logBound_49 hC E hR he, fun P E' h => RedDisjointEmptyLeftTheory.subBound_10 E d h e⟩
   have law := RedDisjointEmptyLeftTheory.logLeDeg E d hR he ∅
   rw [Finset.sum_empty, add_zero] at law

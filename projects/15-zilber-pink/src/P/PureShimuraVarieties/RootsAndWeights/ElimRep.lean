@@ -34,12 +34,12 @@ theorem InlCondition.valuationIdentity_6 (R : InlCondition L J E ι) (cm : Finit
   obtain ⟨τ, p, q⟩ := isSymmEqFromRows (e _ rfl).1 (e _ rfl).2
   exact ⟨g, _, ⟨⟨ρ, z, t, τ, Fintype.linearIndependent_iff.2 fun c u => congrFun (R.cEqZero_7 ((singleIdentity_20 _ _).trans ((a c).1 u))),
     fun i j => (a _).2 i j (by rw [← R.lie, singleIdentity_20]; simp only [singleIdentity_36, Rat.cast_intCast]), b, c, d, p, q⟩⟩⟩
-theorem existsZeroPowTwoNeZero (h : 0 ∈ pts L) : ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition L 0 g m) := by
-  obtain ⟨z, T, a, b, c, d⟩ := ofRealEqFromRows (Q := -isKillingDistinct L ℚ) (by
+theorem existsZeroPowTwoNeZero (h : 0 ∈ periodPoints L) : ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition L 0 g m) := by
+  obtain ⟨z, T, a, b, c, d⟩ := ofRealEqFromRows (Q := -killingMatrix L ℚ) (by
     have := h.2
     rw [valueEqZero, zero_pow two_ne_zero, smul_zero, add_zero, mul_one] at this
     convert this using 1
-    ext; simp [isKillingDistinct])
+    ext; simp [killingMatrix])
   have s : ∀ x : MatrixMvPolynomialCondition n ℚ, ad L ℚ x = ∑ k, x k • ad L ℚ (Pi.single k 1) := fun x => by
     conv_lhs => rw [pi_eq_sum_univ' x]
     simp only [sumIdentity_2, matrixMapSmulEq]
@@ -80,7 +80,7 @@ theorem conNeIff (h : TwoNegPosLieSubalgebraData A) {l μ : Fin r → ℤ} (z : 
   simpa only [zero_vecMul, sub_zero] using q j m o 0 .z
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) {g m} (C : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m) :
+theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) {g m} (C : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m) :
     Ab A (Set.range P.μ) := by
   let φ : SiegelModularVarieties.matrixSymplecticGroup g ℚ →+* SiegelModularVarieties.matrixSymplecticGroup g ℂ := (Rat.castHom ℂ).mapMatrix
   obtain ⟨ρ, hρ⟩ : ∃ ρ : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] SiegelModularVarieties.matrixSymplecticGroup g ℂ, ∀ x, ρ x = ∑ k, x k • φ (C.ρ k) :=

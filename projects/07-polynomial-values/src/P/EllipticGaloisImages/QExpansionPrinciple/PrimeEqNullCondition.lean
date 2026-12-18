@@ -80,7 +80,7 @@ private lemma powEqL (l : ℕ) (hl : l.Prime) (h3 : l % 3 = 1) :
       mul_nonneg (sub_nonneg.2 hxm) (neg_le_iff_add_nonneg.1 hValueEqZero_52),
       mul_nonneg (sub_nonneg.2 hymImpl) (neg_le_iff_add_nonneg.1 hPowIdentity_162)]
   obtain ⟨k, hk⟩ := hdvd
-  have hAlgebraMapNeZero : (0 : ℤ) < l := by exact_mod_cast hl.pos
+  have argumentInProof_405 : (0 : ℤ) < l := by exact_mod_cast hl.pos
   have hk0Impl : 0 < k := by nlinarith
   have hk3 : k < 3 := by nlinarith
   interval_cases k

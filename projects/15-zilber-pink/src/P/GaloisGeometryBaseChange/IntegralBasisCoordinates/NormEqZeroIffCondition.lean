@@ -122,7 +122,7 @@ theorem logDistinct_5 {χ : 𝓞 L → ℝ} {c C : ℝ} (hc : 0 ≤ c)
     apply hα0
     have : ((α : 𝓞 L) : L) = 0 := (map_eq_zero_iff _ (canonicalEmbedding L).injective).mp h0
     exact_mod_cast this
-  have differentiableOnEqExp : Real.log (house (α : L)) ≤
+  have argumentInProof_397 : Real.log (house (α : L)) ≤
       (Real.log B + Real.log (Ideal.absNorm J)) / Module.finrank ℚ L := by
     calc Real.log (house (α : L))
         ≤ Real.log ((B * Ideal.absNorm J) ^ ((Module.finrank ℚ L : ℝ)⁻¹)) :=

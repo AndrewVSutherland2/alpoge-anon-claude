@@ -4,8 +4,8 @@ import P.AbcPolynomialMethod.AllDegreesAbc.DetNeZMod
 open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField Arithmetic.E.ConstantHAbcStatementCondition.OneMonomialZeroTheory
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul inlInr_3 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 submoduleInProof_141 pNeTotalDegree PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7 arithmeticInProof_29 wittVector_5 inrInl_8)
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.OneMonomialZeroTheory
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 mvPolynomialSupport varWeight traceEqMul inlInr_3 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 submoduleInProof_141 pNeTotalDegree PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7 arithmeticInProof_29 wittVector_5 inrInl_8)
 
 theorem powPosCastPos : ArithmeticAllDegreesFormCondition_57 := by
   classical
@@ -15,15 +15,15 @@ theorem powPosCastPos : ArithmeticAllDegreesFormCondition_57 := by
   have hk : 1 ≤ k := by omega
   have hp : (0 : ℝ) < (p : ℝ) ^ m := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) m
   have law := hH ι Unit (m + 1) s k hn τ p (ResidueGeometry.PrimeFieldClosure p)
-  have hAddIdentity_83 := fun l => Arithmetic.E.ConstantHAbcStatementCondition.CardMvPolynomialCondition_3.powLePowRightLeTransLe (m + 1) k τ l (hτ l).2
-  have hw : ∀ i, ∀ a ∈ (ρ i).support, Finsupp.weight (zilberPinkHeightsIdentity (m + 1) k τ) a ≤ E i := fun i => (hρ i).2.1
+  have hAddIdentity_83 := fun l => Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.CardMvPolynomialCondition_3.powLePowRightLeTransLe (m + 1) k τ l (hτ l).2
+  have hw : ∀ i, ∀ a ∈ (ρ i).support, Finsupp.weight (varWeight (m + 1) k τ) a ≤ E i := fun i => (hρ i).2.1
   obtain ⟨dA, hHasFDerivAtContinuousLinear⟩ := (hΦ ι Unit (m + 1) s k hn τ p (ResidueGeometry.PrimeFieldClosure p) A).2.2.1 k (((m + 1 + 1) * k ^ 2 : ℕ) * k) hA
     (depIffSupport.2 fun a ha => (supportIdentitySumLeSumLe (ω' := fun _ => (((m + 1 + 1) * k ^ 2 : ℕ) : ℝ))
       (fun l => Nat.cast_le.2 (hAddIdentity_83 l)) a).trans (by
         refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left (depIffSupport.1 hA a ha) (Nat.cast_nonneg _))
         simp only [asIdealEqP, Finsupp.weight_apply, Finsupp.sum, Finset.mul_sum, Pi.one_apply, nsmul_eq_mul]
         exact Finset.sum_congr rfl fun v _ => by ring))
-  have fac := aevalAevalEqEvalEval (r := evalWittVector_2 p (m + 1) (relativeLogHeightImpl (s := s) (m + 1) k τ E ρ u)) (c := k * ((m + 1 + 1) * k ^ 2))
+  have fac := aevalAevalEqEvalEval (r := evalWittVector_2 p (m + 1) (homogenizedSystem (s := s) (m + 1) k τ E ρ u)) (c := k * ((m + 1 + 1) * k ^ 2))
     (fun i => (hρ i).2.2.trans (le_of_eq (by ring)))
     (fun i => hB ι Unit (m + 1) s k τ p (ResidueGeometry.PrimeFieldClosure p) (E i)) (hR ι κ (m + 1) s k τ u p ρ E hw)
   have phi := hP ι κ (m + 1) s k hn τ u p ρ E hw
@@ -42,7 +42,7 @@ theorem powPosCastPos : ArithmeticAllDegreesFormCondition_57 := by
   generalize aevalIdentityInl_3 (s := s) (φ := Unit) p (ResidueGeometry.PrimeFieldClosure p) (m + 1) k τ = Φ at dA hHasFDerivAtContinuousLinear phi ⊢
   generalize hz : (Sum.elim (fun i => wittVector_5 (ι := ι) (φ := Unit) (s := s) p (ResidueGeometry.PrimeFieldClosure p) (m + 1) (E i))
     fun i => WittVector.map (pNeTotalDegree (ResidueGeometry.PrimeFieldClosure p) (m + 1) m.succ_pos).toRingHom
-      (evalWittVector_2 p (m + 1) (relativeLogHeightImpl (s := s) (m + 1) k τ E ρ u) (.inl i))) = z at fac
+      (evalWittVector_2 p (m + 1) (homogenizedSystem (s := s) (m + 1) k τ E ρ u) (.inl i))) = z at fac
   have e : Φ (ev (ResidueGeometry.PrimeFieldClosure p) _ (evalWittVector_2 p (m + 1) ρ) B) = ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : κ ⊕ κ => m + 1) z
       (ev (ResidueGeometry.PrimeFieldClosure p) _ (fun i => aevalIdentity p (fun _ : κ ⊕ κ => m + 1) (ResidueGeometry.PrimeFieldClosure p) (.inl i) *
         aevalIdentity p (fun _ : κ ⊕ κ => m + 1) (ResidueGeometry.PrimeFieldClosure p) (.inr i)) B) := by
@@ -52,7 +52,7 @@ theorem powPosCastPos : ArithmeticAllDegreesFormCondition_57 := by
     have t1 := WittVectorDegrees.wittVectorIffCoeff.2 fun j hj => (phi i j (Nat.lt_succ_of_le hj)).1
     have t2 : WittVector.truncate (m + 1) (z (.inr i)) = WittVector.truncate (m + 1)
         (eval₂ (WittVector.map C) (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) (m + 1))
-          (mvPolynomialInProof_76 (s := s) (zilberPinkHeightsIdentity (m + 1) k τ) (E i) (ρ i))) :=
+          (mvPolynomialInProof_76 (s := s) (varWeight (m + 1) k τ) (E i) (ρ i))) :=
       WittVectorDegrees.wittVectorIffCoeff.2 fun j hj => by rw [← hz]; exact (phi i j (Nat.lt_succ_of_le hj)).2
     refine t1.trans ?_
     simp only [Pt.map] at t ⊢
@@ -60,10 +60,10 @@ theorem powPosCastPos : ArithmeticAllDegreesFormCondition_57 := by
     rfl
   obtain ⟨Z, hZImpl⟩ : ∃ Z : Submodule (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticCarrier ι Unit s => m + 1), ∀ X, X ∈ Z ↔
       X * Φ A ∈ submoduleDep p _ _ (inlInr_3 (m + 1) k τ) (arithmeticInProof_29 (m + 1) k) ∧ supportMonomial_2 p _ (m + 1) k hn τ (arithmeticInProof_29 (m + 1) k) (X * Φ A) ∈
-        submoduleInProof_15 p _ (m + 1) (traceEqMul k) (evalWittVector_2 p (m + 1) (relativeLogHeightImpl (s := s) (m + 1) k τ E ρ u)) *
+        submoduleInProof_15 p _ (m + 1) (traceEqMul k) (evalWittVector_2 p (m + 1) (homogenizedSystem (s := s) (m + 1) k τ E ρ u)) *
           submoduleDep p _ _ 1 (2 * (arithmeticInProof_29 (m + 1) k : ℝ)) :=
     ⟨(submoduleDep p _ _ (inlInr_3 (m + 1) k τ) (arithmeticInProof_29 (m + 1) k) ⊓
-      (submoduleInProof_15 p _ (m + 1) (traceEqMul k) (evalWittVector_2 p (m + 1) (relativeLogHeightImpl (s := s) (m + 1) k τ E ρ u)) *
+      (submoduleInProof_15 p _ (m + 1) (traceEqMul k) (evalWittVector_2 p (m + 1) (homogenizedSystem (s := s) (m + 1) k τ E ρ u)) *
         submoduleDep p _ _ 1 (2 * (arithmeticInProof_29 (m + 1) k : ℝ))).comap ({
           toFun := supportMonomial_2 p _ (m + 1) k hn τ (arithmeticInProof_29 (m + 1) k)
           map_add' := fun F G => (law _ 0 F G).2.2.1

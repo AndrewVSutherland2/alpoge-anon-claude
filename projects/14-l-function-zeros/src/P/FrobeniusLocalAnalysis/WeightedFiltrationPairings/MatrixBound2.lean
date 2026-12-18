@@ -88,7 +88,7 @@ theorem powEqSpanUniv : ∀ κ : ℕ, ∃ κ' c : ℕ, ∀ E : LocalResolutionDa
     have : radius F.spanUniv_3 ≤ E.Z ^ (κ + 1) := h3
     linarith [one_le_pow₀ (n := κ + 1) hZ1]
 
-theorem matrixBound_200 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
+theorem matrixBound_200 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
     (F.M : ℝ) ≤ E.Z ^ κ → (∀ j, -(E.Z ^ k)⁻¹ ≤ conePairing (F.matrixInProof_23 j) F.p) ∧ -(E.Z ^ k)⁻¹ ≤ conePairing F.p F.subgroupEquiv_3 := by
   intro κ k
   obtain ⟨cF, hF⟩ := residueIdentityLeTop (L := L)

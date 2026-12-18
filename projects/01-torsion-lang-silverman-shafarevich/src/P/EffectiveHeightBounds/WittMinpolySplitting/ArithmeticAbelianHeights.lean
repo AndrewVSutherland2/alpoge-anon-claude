@@ -1,6 +1,6 @@
 module
 public import P.EffectiveHeightBounds.WittMinpolySplitting.NumberFieldAlgebraMapCondition
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 
 @[expose] public section
 

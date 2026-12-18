@@ -19,7 +19,7 @@ theorem submoduleMembership_116 (h : F ∈ X.submoduleInProof_263 q σ) (t : Zmu
   obtain ⟨F', h, c⟩ := h
   obtain ⟨N, N₀, e⟩ := h.2
   obtain ⟨n, n₀, ht⟩ := X.nNeAddSubgroup t
-  obtain ⟨t', m⟩ := relativeInequalityAtGtInl (X := X) σ (n := 2 * n * N) (by positivity) t
+  obtain ⟨t', m⟩ := exists_matrixAlgCondition (X := X) σ (n := 2 * n * N) (by positivity) t
   exact ⟨_, latticeInProof_6 h t', actionInProof_9 N₀ e c n₀ ht m⟩
 
 theorem submoduleMembership_87 {s : ℕ} (h : F ∈ X.submoduleInProof_263 (s ^ 2) σ) (s₀ : s ≠ 0) (r : ℕ) :
@@ -92,7 +92,7 @@ theorem dNeLattice (r₀ : r ≠ 0) (hr : Even r)
   refine ⟨d, fun o => valueNeZero_52 X.pNeEval r₀ 0 (fEqZero X.pNeEval
     (latticeInProof (X := X) (t := 0) hr fun _ _ => ⟨0, by simp [subIsSymm]⟩).1 fun a => ?_), fun t ht => ?_⟩
   · obtain ⟨n, n₁, e⟩ := c a
-    obtain ⟨a', m⟩ := relativeInequalityAtGtInl (X := X) σ n₁ a
+    obtain ⟨a', m⟩ := exists_matrixAlgCondition (X := X) σ n₁ a
     simpa [o] using e a' m
   · have mem : (r * k) • t ∈ submoduleInProof_19 _ := aMemSubmodule_2 fun l hl => (ht _ (X.exponent l hl)).elim fun z hz =>
       ⟨-z, by rw [dotProductCommEq_2, mulIdentity_53, Int.cast_neg, ← hz, mulIdentity_57, Nat.cast_mul, mul_assoc]⟩

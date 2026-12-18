@@ -10,14 +10,14 @@ open SiegelModularVarieties (IdealIndRenameBindData)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem monoDepGt (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (sumMemMap : SubMembershipIsFormCondition) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (aevalEqZero : SubgroupZModSubmoduleCondition) (sg : StarRingEndNcardCondition) (addBoundLieClosure : AlgebraicNumbersCondition_3) {k : ℕ} (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition k)
-    (rel : ModSpecTheory.InfinitePlaceSubfieldCondition k) (finsuppStrictBound : ModSpecTheory.InfinitePlaceSubmoduleCondition k) (al : ModSpecTheory.MatrixOptCondition k) {S : EvenAevalIdentityValuationData} {g M : ℕ} (lv : MixedSiegelBounds.subringInProof k g M) (h3 : 3 ∣ M) {b : toLexInProof g M} {E' E₂ : Dt} {e'}
+    (rel : ModSpecTheory.InfinitePlaceSubfieldCondition k) (argumentInProof_399 : ModSpecTheory.InfinitePlaceSubmoduleCondition k) (al : ModSpecTheory.MatrixOptCondition k) {S : EvenAevalIdentityValuationData} {g M : ℕ} (lv : MixedSiegelBounds.subringInProof k g M) (h3 : 3 ∣ M) {b : toLexInProof g M} {E' E₂ : Dt} {e'}
     {h : AdelicGaloisAction.SubgroupZModCondition_2 (E := E') e'} {e₂} (h₂ : AdelicGaloisAction.SubgroupZModCondition_2 (E := E₂) e₂) {l : b.B.L b.r} {𝔮 lieInProof_139 subInProof_23} {ptrInProof : OptimalSubvarieties.distLeAdd g b.r M subInProof_23} {t c} (fb : AddSubgroupDiffDifferentiableData S b)
     (modelInProof_50 : AddSubgroupDiffDifferentiableData S ⟨b.r, subInProof_23, ptrInProof, b.B.up h⟩) {x₁} (n₁ : SubSubmoduleCondition l x₁) (q₁ : OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 x₁.1) (u : OptimalSubvarieties.detNeAlgebraMap g b.𝔲 ≤ l.1) (sc : Sc h e₂ l 𝔮 lieInProof_139 subInProof_23 t c) :
     (∀ x, SubSubmoduleCondition l x → OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 x.1 → minpolyIdentity l x = minpolyIdentity l x₁ ∧ ∃ x', submoduleInProof_25 l lieInProof_139 t x x') ∧ ∃ R : fb.aevalIdentity_2.ValuationSubmonoidCondition modelInProof_50.aevalIdentity_2, R.lam + finrank ℚ b.𝔲 = minpolyIdentity l x₁ ∧
       ∀ p p', R.R p p' ↔ p ∈ b.B.X b.r ∧ p' ∈ (b.B.up h).X b.r ∧ ∃ x ∈ fixedFieldMemIcc M {p}, ∃ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'},
         OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 x.1 ∧ submoduleInProof_25 l lieInProof_139 t x x' := by
   replace al := al g M lv
-  replace finsuppStrictBound := finsuppStrictBound g M lv
+  replace argumentInProof_399 := argumentInProof_399 g M lv
   replace finsuppAntidiagIffDegree := finsuppAntidiagIffDegree g M lv
   replace rel := rel g M lv
   have M0 := lv.1
@@ -140,15 +140,15 @@ theorem monoDepGt (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonica
           (Subfield.subset_closure ⟨k, i.2, rfl⟩)))), rfl⟩ ((ev p).trans (mul_eq_zero_of_right _ z))
       exact (mul_eq_zero.1 ((ev w).symm.trans this)).resolve_left (pow_ne_zero _ (inv_ne_zero hk))
     have hCountableRange := al b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)
-    have evalEqFderiv := (finsuppStrictBound b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
-    have statement_eq_proof_type : ∀ x z x', submoduleInProof_25 l lieInProof_139 t x x' → submoduleInProof_25 l lieInProof_139 t z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
+    have evalEqFderiv := (argumentInProof_399 b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
+    have argumentInProof_159 : ∀ x z x', submoduleInProof_25 l lieInProof_139 t x x' → submoduleInProof_25 l lieInProof_139 t z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
       ⟨⟨d.1.1.1, by simpa using sub_mem c.2.1.2 d.2.1.2⟩, d.1.2.1, by simpa using sub_mem c.2.2.2.1.2 d.2.2.2.1.2⟩
     obtain ⟨_, ⟨x', d, x, ⟨q, w⟩, rfl⟩, hZImpl⟩ := evalEqFderiv _ {Z | ∃ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'}, ∃ x, (OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 x.1 ∧ submoduleInProof_25 l lieInProof_139 t x x') ∧ Z = fixedFieldMemIcc M (submoduleSubmodule l x)} s0
       ((Set.countable_range fun q : SiegelModularVarieties.submoduleAddSubmonoid (g + b.r) × memPts b.B.E.n =>
         fixedFieldMemIcc M {x | submoduleInProof_25 l lieInProof_139 t x (valuationStrictBound (B := b.B.up h) q.1 q.2 p')}).mono (by
           rintro _ ⟨_, ⟨γ, -, δ, -, p₀, e, rfl⟩, x, ⟨-, w⟩, rfl⟩
           rw [show p₀ = p' from e] at w
-          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨statement_eq_proof_type x z _ w, w.move l1⟩)⟩))
+          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨argumentInProof_159 x z _ w, w.move l1⟩)⟩))
       (by rintro _ ⟨_, -, x, w, rfl⟩; exact (hCountableRange l x w.2.1 u).1.1) fun w hw => by
         obtain ⟨c1, -, x, c, x', d, q⟩ := hAlgOfSize w hw
         obtain ⟨w₀, e, o, -⟩ := xMembership_5 a (Set.singleton_subset_iff.2 c1) c

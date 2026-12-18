@@ -45,7 +45,7 @@ theorem ConstVarSaturationData.cjImpl (t : ConstVarSaturationData L x h) (hX : X
     · exact Submodule.mem_sup_right (t.vMemSubmodule_2 (submoduleMembership_16 hu h2) (by linarith)))
   obtain ⟨d, ⟨d0, d1⟩, _, hw, e0⟩ := Submodule.mem_sup.1 (h1 (sub_mem h0 hX))
   obtain ⟨b, hb, a, ha, rfl⟩ := Submodule.mem_sup.1 hw
-  have h2 : ∀ w ∈ zzImpl L h, w ⬝ᵥ isKillingDistinct L ℝ *ᵥ (h - X) = 0 := fun w hw => by
+  have h2 : ∀ w ∈ zzImpl L h, w ⬝ᵥ killingMatrix L ℝ *ᵥ (h - X) = 0 := fun w hw => by
     induction hw using Submodule.span_induction with
     | mem w hw =>
       obtain ⟨u, hu, z, rfl⟩ := hw
@@ -70,7 +70,7 @@ theorem ConstVarSaturationData.cjImpl (t : ConstVarSaturationData L x h) (hX : X
 
 theorem matrixMembership {D : Dt} {b : D.IsCompactIndLinearIndependentYData} {x h : MatrixMvPolynomialCondition D.n ℝ} (hP : MemTriSubalgebraGtAtTopData b x h) (a : D.IsCompactIndLinearIndependentYData)
     (ha : ∀ j, ad D.L ℝ h *ᵥ isAdicCompleteIdeal (zeroLocusGt (a.N j)) = isAdicCompleteIdeal (zeroLocusGt (a.N j))) : H.IsLocalRingIdealCondition a := by
-  have hx : x ∈ pts D.L := connectedComponentIn_subset _ _ hP.mem.1
+  have hx : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hP.mem.1
   have t : ConstVarSaturationData D.L x h := ⟨hx, by
     obtain ⟨v, rfl⟩ := hP.mem.2
     rw [mulVecLin_apply, mulVec_mulVec, matrixIdentity_213 hx.1, neg_mulVec], hP.triImpl, hP.subalgebraGt⟩
@@ -103,7 +103,7 @@ theorem matrixMembership {D : Dt} {b : D.IsCompactIndLinearIndependentYData} {x 
   replace ha := fun j => (h1 _ (ha j)).1
   generalize φ ∘ h = X at eXImpl ha
   have hSubEqGam := mul_eq_one_comm.1 eg
-  obtain ⟨c⟩ := mulEqOneCommMatrix (hg.pts eg hx).2 (matrixIdentity_240 (h := isAdicCompleteIdeal X) (hg.pts eg hx) (by
+  obtain ⟨c⟩ := mulEqOneCommMatrix (hg.mulVec_mem_periodPoints eg hx).2 (matrixIdentity_240 (h := isAdicCompleteIdeal X) (hg.mulVec_mem_periodPoints eg hx) (by
     rw [eXImpl, hg.matrixInProof_21 eg, mulVec_mulVec, mul_assoc, hSubEqGam, mul_one, ← mulVec_mulVec, t.p, mulVec_neg]))
   have hs : ∀ s ∈ c.s, ∃ i, s = mulEqZero i := fun s m => by
     obtain ⟨v, v0, hvImpl⟩ := c.mulEqDiagonal_2 s m

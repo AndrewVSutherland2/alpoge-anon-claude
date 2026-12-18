@@ -28,14 +28,14 @@ theorem sEqK (hvImpl : B L h v = s • v) (v0 : v ≠ 0) : ∃ k : ℤ, s = k :=
   obtain ⟨k, u0, u1⟩ := algebraMapMemEval he hvImpl two_ne_zero v0
   have primrecGtUnpair := submoduleInProof_224 he hvImpl k
   generalize (B L e ^ k) v = u at *
-  obtain ⟨l, finsuppStrictBound, w1Impl⟩ := algebraMapMemEval hf primrecGtUnpair (neg_ne_zero.2 two_ne_zero) u0
+  obtain ⟨l, argumentInProof_399, w1Impl⟩ := algebraMapMemEval hf primrecGtUnpair (neg_ne_zero.2 two_ne_zero) u0
   have : ∀ l : ℕ, B L e (B L f ((B L f ^ l) u)) = ((l + 1) * (s + k * 2 - l)) • (B L f ^ l) u := fun l => by
     induction l with
     | zero => rw [evalInProof, efImpl, pow_zero, End.one_apply, u1, primrecGtUnpair]; simp
     | succ l ih => rw [evalInProof, efImpl, submoduleInProof_224 hf primrecGtUnpair, pow_succ', End.mul_apply, ih, map_smul]; push_cast; module
-  have z := (smul_eq_zero.1 ((this l).symm.trans (by rw [w1Impl, map_zero]))).resolve_right finsuppStrictBound
+  have z := (smul_eq_zero.1 ((this l).symm.trans (by rw [w1Impl, map_zero]))).resolve_right argumentInProof_399
   exact ⟨l - k * 2, by push_cast; linear_combination (mul_eq_zero.1 z).resolve_left (Nat.cast_add_one_ne_zero l)⟩
-theorem addIdentity_238 (e0 : e ≠ 0) : ∃ N : ℕ, h ⬝ᵥ isKillingDistinct L ℂ *ᵥ h = (N + 4 : ℕ) := by
+theorem addIdentity_238 (e0 : e ≠ 0) : ∃ N : ℕ, h ⬝ᵥ killingMatrix L ℂ *ᵥ h = (N + 4 : ℕ) := by
   have ev : ∀ z, z ∈ (ad L ℂ h * ad L ℂ h).charpoly.roots ↔ ∃ x, x ≠ 0 ∧ B L h (B L h x) = z • x := fun z => by
     rw [Polynomial.mem_roots (charpoly_monic _).ne_zero, Polynomial.IsRoot, eval_charpoly, ← exists_mulVec_eq_zero_iff]
     simp only [sub_mulVec, sub_eq_zero, scalar_apply, diagonal_const_mulVec, eq_comm, fderivIdentityEvalEq, mulVec_mulVec]

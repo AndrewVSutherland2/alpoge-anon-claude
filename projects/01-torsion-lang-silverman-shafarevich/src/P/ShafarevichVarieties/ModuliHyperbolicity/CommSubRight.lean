@@ -33,7 +33,7 @@ theorem detIdentity (h : InrInlCondition_2 U U') (u : S) : ((‖U u‖ ^ 2 : ℝ
   rw [Complex.ofReal_pow]
   exact (inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (U u)).symm.trans (h u (U u))
 
-theorem subEqSubmoduleSystem (h : InrInlCondition_2 U U') (c : Commute U U') (u : S) : ‖U' u‖ = ‖U u‖ := by
+theorem norm_adjoint_apply_eq_of_commute (h : InrInlCondition_2 U U') (c : Commute U U') (u : S) : ‖U' u‖ = ‖U u‖ := by
   have e := detIdentity h.symm u
   rw [c.eq, ← detIdentity h u, Complex.ofReal_inj] at e
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 e
@@ -127,7 +127,7 @@ theorem addBoundEtaleCoordinatesMap : ModelCondition := by
       epImpl := fun s i => ⟨((M.polynomialEqMvPolynomial s _).1.sub_right (M.polynomialEqMvPolynomial s _).2.1).smul_right _, ((M.polynomialEqMvPolynomial s _).2.1.sub_right (M.polynomialEqMvPolynomial s _).1).smul_right _,
         ((M.polynomialEqMvPolynomial s _).2.2.1.sub_right (M.polynomialEqMvPolynomial s _).2.2.2).smul_right _, ((M.polynomialEqMvPolynomial s _).2.2.2.sub_right (M.polynomialEqMvPolynomial s _).2.2.1).smul_right _⟩
       enorm := fun s => zMemRange (M.aevalIff_3.adj s) ((M.aevalIff_3.aevalIff_3 s s).trans (by simp))
-      univSup_3 := fun g => subEqSubmoduleSystem (measureInProof_2 g) (prodEqMul g g)
-      expLenTagIdentity := fun i => subEqSubmoduleSystem (pa i) (q2Impl i i) }
+      univSup_3 := fun g => norm_adjoint_apply_eq_of_commute (measureInProof_2 g) (prodEqMul g g)
+      expLenTagIdentity := fun i => norm_adjoint_apply_eq_of_commute (pa i) (q2Impl i i) }
 
 end SmoothHypersurfaces.Hodge

@@ -41,7 +41,7 @@ theorem logBound_115 {F : Type} [Field F] [NumberField F] (a : 𝓞 F) {m : ℕ}
             fun w _ => pow_le_pow_left₀ (hSumNonnegIdentity w) (hinf w) _) (prodLeOne_2 hToAffineEqSubset hfin)
             (finprod_nonneg hToAffineEqSubset) (Finset.prod_nonneg fun _ _ => by positivity)
       _ = _ := mul_one _
-  have differentiableOnEqExp : logHeight₁ ((a : F) / m) ≤ finrank ℚ F * Real.log m := by
+  have argumentInProof_397 : logHeight₁ ((a : F) / m) ≤ finrank ℚ F * Real.log m := by
     rw [logHeight₁_div_eq_logHeight, logHeight_eq_log_mulHeight, ← Real.log_pow]
     exact Real.log_le_log (mulHeight_pos _) hH
   unfold AbcStatement.ht

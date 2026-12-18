@@ -65,9 +65,9 @@ theorem labBound {d : ArakelovDegree A} {C : ℝ} (hA : d.NumberFieldAlgebraMapC
   · have sc := d.natAbsEqMul_2 l 0 (((A.F (PartitionPath.F (Setoid.ker Z))).discretize (1 / l) 0 hl').truncate (ρ / l))
     rw [L2Filtration.natAbsEqX] at sc
     rw [sc, lab, RadialMetricAction.valuationIdentity_3]
-    have hAlgebraMapNeZero : (0 : ℝ) < l := by positivity
+    have argumentInProof_405 : (0 : ℝ) < l := by positivity
     calc (l : ℝ) * d.D _ ≤ l * (C * (RadialMetricAction.radius (A.F (PartitionPath.F (Setoid.ker Z))) + 1 / l)) :=
-          mul_le_mul_of_nonneg_left hD hAlgebraMapNeZero.le
+          mul_le_mul_of_nonneg_left hD argumentInProof_405.le
       _ = C * (l * RadialMetricAction.radius (A.F (PartitionPath.F (Setoid.ker Z))) + 1) := by field_simp
   · rw [L2Filtration.stepBoundInProof hl, L2Filtration.stepIdentity]
     split_ifs

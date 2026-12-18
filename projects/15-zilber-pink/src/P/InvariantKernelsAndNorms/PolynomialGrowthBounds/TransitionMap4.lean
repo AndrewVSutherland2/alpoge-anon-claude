@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.TraceFormEmbeddings.StatementEqProofType
+import P.InvariantKernelsAndNorms.TraceFormEmbeddings.InvolutionEqOfFixedLocusEq
 
 set_option autoImplicit false
 noncomputable section

@@ -1,12 +1,12 @@
-import P.ArithmeticVariants.GrowthSteps.ArithmeticVariantsCondition5
+import P.ArithmeticVariants.GrowthSteps.NumberFieldEtalePointTangentFrames3
 import P.ArithmeticVariants.GrowthSteps.DomainGtForm
 import P.ArithmeticVariants.GrowthSteps.InlUniv
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
-open Arithmetic.RelativeForm (RelativeInequalityAt)
+open Arithmetic.RelativeForm (EtalePointTangentFrames)
 open TrivSqZeroExt
 
 private theorem evalIdentity_257 {F κ : Type} [Field F] (y : κ → TrivSqZeroExt F F) (p : MvPolynomial κ ℤ) :
@@ -190,4 +190,4 @@ theorem hcoordInl : ArithmeticVariantsCondition_67 := by
   field_simp at h2 ⊢
   linear_combination -h2
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

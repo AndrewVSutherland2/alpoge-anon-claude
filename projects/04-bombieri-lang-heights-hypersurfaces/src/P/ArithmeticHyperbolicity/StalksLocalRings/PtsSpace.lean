@@ -17,7 +17,7 @@ variable {k K : Type} [Field k] [Algebra k ℂ] [Field K] [Algebra k K] {n s d :
 theorem ptsSpace (extInProof_5 : ConeIsCompactCondition) (hS : UltrafilterTendstoTendstoCharZero Y₀ Y g d n b₀) (D : ModelMvPolynomialDualIsHomogeneous Y₀ Y g d b₀)
     (C₀ : Cone (Y.M + 1) n) (G : Fin C₀.count → MvPolynomial (Fin (Y.M + 1)) k)
     (hG : ∀ j, C₀.eqn j = map (algebraMap k ℂ) (G j))
-    (hEvalNeZero : ∀ j, ∃ e, (G j).IsHomogeneous e ∧ aeval Y.x (G j) = 0)
+    (argumentInProof_412 : ∀ j, ∃ e, (G j).IsHomogeneous e ∧ aeval Y.x (G j) = 0)
     (hC₀ : MvPolynomialIsHomogeneousCondition_18 (k := k) Y.x C₀.pts) (y : Space (Y.M + 1)) (hy : y ∈ C₀.pts) :
     (∀ c, C₀.EqnCondition y (sumEqRange (fun i l => map (algebraMap k ℂ) (D.σ i l)) y c)) ∧
     (Matrix.of fun i a => MvPolynomial.eval y (map (algebraMap k ℂ) (D.θ i a))).rank = n + 1 ∧
@@ -38,7 +38,7 @@ theorem ptsSpace (extInProof_5 : ConeIsCompactCondition) (hS : UltrafilterTendst
     exact hy0 (funext h)
   obtain ⟨A, Q, W, L, Q', hL, hQ, hσ, hθ, hu, hPolynomialGtAlgebraMap, hind⟩ := mulEqAeval_6 hS D hcone hb
   have htan : ∀ c, C₀.EqnCondition y (sumEqRange (fun i l => map (algebraMap k ℂ) (D.σ i l)) y c) :=
-    eqnConditionGtAlgebraMap C₀ G hG hEvalNeZero hcone D.isHomogeneousInProof_13 D.hAevalIdentity
+    eqnConditionGtAlgebraMap C₀ G hG argumentInProof_412 hcone D.isHomogeneousInProof_13 D.hAevalIdentity
   have hAlgebraMapIdentity_176 : ∀ c, sumEqRange (fun i l => map (algebraMap k ℂ) (D.σ i l)) y c =
       y b ^ D.e • (c ᵥ* A ᵥ* W) := by
     intro c

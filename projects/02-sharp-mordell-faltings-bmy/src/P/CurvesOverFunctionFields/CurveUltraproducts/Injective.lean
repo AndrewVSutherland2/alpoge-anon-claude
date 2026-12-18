@@ -45,7 +45,7 @@ theorem injectiveInProof_131 : ModelConditionCondition_11 := by
       eventually_all.2 fun p => subfieldInProof_129.const.valuationIff_9 (b p.1) (b p.2)
     filter_upwards [h2] with i hi
     exact ⟨fun h j j' e => h ((hi (j, j')).2 e), fun h j j' e => h ((hi (j, j')).1 e)⟩
-  have isDedekindDomainHeightOneSpectrum_8 : (∀ᶠ i in U, ∀ y : PlaceImpl k (F i), y.oneLeFinrank 0 (X i).x → (X i).K y ≠ 0 →
+  have argumentInProof_385 : (∀ᶠ i in U, ∀ y : PlaceImpl k (F i), y.oneLeFinrank 0 (X i).x → (X i).K y ≠ 0 →
       y.val (X i).x ∈ Set.range (fun j => φ i (b j))) ↔
       ∀ y : PlaceImpl k₀ F₀, y.oneLeFinrank 0 X₀.x → X₀.K y ≠ 0 → y.val X₀.x ∈ Set.range b := by
     constructor
@@ -85,7 +85,7 @@ theorem injectiveInProof_131 : ModelConditionCondition_11 := by
         exact h3.2 (h0 P)
   refine ⟨iffMonoIffOfTrue U ?_, fun h => eventually_all.2 fun j => ?_⟩
   · simp only [rangeMembership_50, eventually_and, eventually_const]
-    rw [bIff hinj, isDedekindDomainHeightOneSpectrum_8, hinf]
+    rw [bIff hinj, argumentInProof_385, hinf]
   · rcases h j with ⟨n, hn⟩ | ⟨y, hy0, hIsIntegralIdentity, hyv⟩
     · filter_upwards [subfieldInProof_129.const.natCast n] with i hi
       exact Or.inl ⟨n, by rw [hn, hi]⟩

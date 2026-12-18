@@ -98,7 +98,7 @@ lemma reindexImpl {E : Type*} {M : ℕ → Set ℂ} (e : E ≃ Σ n, M n) (a : E
   rw [h1, ← e.symm.tsum_eq, ENNReal.tsum_sigma']
   rfl
 
-lemma injectiveSubSubmoduleSystemEq (x : ℝ≥0∞) {m : ℕ} (hm : 0 < m) : (x ^ m) ^ (2 / m : ℝ) = x ^ 2 := by
+lemma pow_rpow_two_div_eq_sq (x : ℝ≥0∞) {m : ℕ} (hm : 0 < m) : (x ^ m) ^ (2 / m : ℝ) = x ^ 2 := by
   rw [← ENNReal.rpow_natCast x m, ← ENNReal.rpow_mul]
   have hm' : (m : ℝ) ≠ 0 := by exact_mod_cast hm.ne'
   have : (m : ℝ) * (2 / m) = ((2 : ℕ) : ℝ) := by field_simp; norm_num
@@ -166,7 +166,7 @@ theorem hDKaehlerDifferential : ArithmeticSmoothCurveCondition_73 := by
         (fun χ => ‖χ.1 (s * d ^ m)‖ₑ ^ (2 / m : ℝ)) T).trans ?_
       refine tsum_congr fun n => tsum_congr fun z => ?_
       simp only [map_mul, map_pow, (key n z).1, (key n z).2.2.1, (key n z).2.2.2, enorm_mul,
-        enorm_pow, ENNReal.mul_rpow_of_nonneg _ _ hr, hDKaehlerDifferential.injectiveSubSubmoduleSystemEq _ hm]
+        enorm_pow, ENNReal.mul_rpow_of_nonneg _ _ hr, hDKaehlerDifferential.pow_rpow_two_div_eq_sq _ hm]
     have heightLeExp : ∀ n, Measurable fun z : M n => ‖h n z‖ₑ ^ (2 / m : ℝ) := fun n =>
       (ENNReal.continuous_rpow_const.comp
         (continuous_enorm.comp (hMaxEqMaxLe n).2.2.1.domRestrict)).measurable

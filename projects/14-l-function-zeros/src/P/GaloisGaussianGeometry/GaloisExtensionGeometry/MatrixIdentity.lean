@@ -84,11 +84,11 @@ theorem matrixIdentity_144 (p : h.W.M.F) (hp : IsRenamingInvariant p) (x y : h.W
     conePairing (x ⊞₂ y) p = conePairing x p + conePairing y p ∧ (x ⊞₂ p) ⊞₂ y = (x ⊞₂ y) ⊞₂ p ∧ dist (x ⊞₂ p) (y ⊞₂ p) = dist x y := by
   obtain ⟨p', -, ihInProof_2, hip⟩ := h.xEqZero_7 p hp
   have uInProof_3 : p ⊞₂ p' = 0 := ihInProof_2
-  have hx : IdealIndRenameBindData p p' x := hip x
-  have hy : IdealIndRenameBindData p p' y := hip y
-  refine ⟨?_, ?_, IdealIndRenameBindData.distBound uInProof_3 hx hy⟩
-  · rw [matrixIdentity, IdealIndRenameBindData.matrixIdentity_15 uInProof_3 hx hy, matrixIdentity p x, matrixIdentity p y]
-  · rw [boxMidIdentityEq (x ⊞₂ p) y, ← IdealIndRenameBindData.elimInProof uInProof_3 hy hx, boxMidIdentityEq y x]
+  have hx : ConePairingsCancelAt p p' x := hip x
+  have hy : ConePairingsCancelAt p p' y := hip y
+  refine ⟨?_, ?_, ConePairingsCancelAt.distBound uInProof_3 hx hy⟩
+  · rw [matrixIdentity, ConePairingsCancelAt.matrixIdentity_15 uInProof_3 hx hy, matrixIdentity p x, matrixIdentity p y]
+  · rw [boxMidIdentityEq (x ⊞₂ p) y, ← ConePairingsCancelAt.elimInProof uInProof_3 hy hx, boxMidIdentityEq y x]
 
 end Ext
 

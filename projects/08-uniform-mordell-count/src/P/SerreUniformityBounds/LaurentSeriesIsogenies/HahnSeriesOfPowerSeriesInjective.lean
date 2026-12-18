@@ -140,8 +140,8 @@ theorem hahnSeriesOfPowerSeriesInjective : CorollariesCondition_348 := by
     fun k hk hkp => ⟨xs k, hxs k hk hkp⟩
   obtain ⟨hcCImpl, hCNotMemAdjoin⟩ := constantCoeffIdentity_18 j₀ p T T₀ xs hxs icoConstantCoeff C A hC hA
   refine ⟨C, A, θ', hC, hA, ?_⟩
-  rcases hIcoMembership with ⟨hj, hOfPowerSeries_3, hc₄, hValueNeZero_19⟩ | ⟨hj, hOfPowerSeries_3, hc₄, hValueNeZero_19⟩
-  · exact Or.inl ⟨hj, hOfPowerSeries_3, hcCImpl.trans hc₄, hCNotMemAdjoin.trans hValueNeZero_19, h1728 hj⟩
-  · exact Or.inr ⟨hj, hOfPowerSeries_3, hcCImpl.trans hc₄, hCNotMemAdjoin.trans hValueNeZero_19, h0 hj⟩
+  rcases hIcoMembership with ⟨hj, hOfPowerSeries_3, hc₄, argumentInProof_432⟩ | ⟨hj, hOfPowerSeries_3, hc₄, argumentInProof_432⟩
+  · exact Or.inl ⟨hj, hOfPowerSeries_3, hcCImpl.trans hc₄, hCNotMemAdjoin.trans argumentInProof_432, h1728 hj⟩
+  · exact Or.inr ⟨hj, hOfPowerSeries_3, hcCImpl.trans hc₄, hCNotMemAdjoin.trans argumentInProof_432, h0 hj⟩
 
 end Corollaries

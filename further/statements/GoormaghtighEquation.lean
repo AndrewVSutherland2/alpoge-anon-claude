@@ -9,7 +9,7 @@ set_option maxSynthPendingDepth 3
 `(x^m - 1)/(x - 1) = (y^n - 1)/(y - 1)` in naturals with `2 ≤ x < y` and `3 ≤ n < m` (stated as
 `∑_{i<m} x^i = ∑_{i<n} y^i`) has `x, y, m, n ≤ T`. This is effective finiteness, not a classification of
 the solutions.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.goormaghtigh_bounded` (project 05). -/
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.goormaghtigh_bounded` (project 05). -/
 
 namespace GoormaghtighEquation
 

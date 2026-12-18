@@ -17,12 +17,12 @@ theorem detBound_3 {D : Dt} (s : mvPowerSeries_3 D R) (i j) : |(D.L.c i * D.L.c 
   refine (t _ (R * (R * R)) (by positivity) fun a => t _ _ (by positivity) fun c => (abs_mul _ _).trans_le
     (mul_le_mul (s.2.1.2 _ _ _) (s.2.1.2 _ _ _) (abs_nonneg _) (Nat.cast_nonneg _))).trans (.trans (le_of_eq ?_) (Int.ofNat_le.2 (g.pow R (a := R) (c := 4))))
   push_cast; ring
-theorem detBound_6 (b : ContainsSpecialLinearImpl R) (c : n ≤ R) {E : FlipCondition n ℤ} (h : ∀ i j, |E i j| ≤ R) : E.det.natAbs ≤ F (F R) := by
+theorem detBound_6 (b : IsLarge R) (c : n ≤ R) {E : FlipCondition n ℤ} (h : ∀ i j, |E i j| ≤ R) : E.det.natAbs ≤ F (F R) := by
   have := g.subMemSubmodule b
   have e := det_le (abv := .abs) h
   rw [Fintype.card_fin, AbsoluteValue.abs_apply, ← Int.natCast_natAbs, nsmul_eq_mul, ← Nat.cast_pow, ← Nat.cast_mul] at e
   exact (Int.ofNat_le.1 e).trans (g.mul (F R) (g.cardEqAlgebraMap R) (g.pow R))
-theorem castIdentity_27 (b : ContainsSpecialLinearImpl R) (c : n ≤ R) {U : CoeffConstantZeroCondition n} (h : AdelicGaloisAction.SubmoduleSpanCondition U R) : ∃ (P : FlipCondition n ℚ) (d : ℕ) (P' : FlipCondition n ℤ), (∀ x, P *ᵥ x ∈ U) ∧ (∀ x ∈ U, P *ᵥ x = x) ∧
+theorem castIdentity_27 (b : IsLarge R) (c : n ≤ R) {U : CoeffConstantZeroCondition n} (h : AdelicGaloisAction.SubmoduleSpanCondition U R) : ∃ (P : FlipCondition n ℚ) (d : ℕ) (P' : FlipCondition n ℤ), (∀ x, P *ᵥ x ∈ U) ∧ (∀ x ∈ U, P *ᵥ x = x) ∧
     0 < d ∧ d ≤ F (F R) ∧ P'.map Int.cast = (d : ℚ) • P := by
   let E : Matrix {a : MatrixMvPolynomialCondition n ℤ // zeroLocusGt a ∈ U ∧ ∀ i, |a i| ≤ R} (Fin n) ℤ := of fun a => a.1
   obtain ⟨r, l, f, k, z, e⟩ := expSym_6.adjugateEqPerm (expSym_6.cardFinCardLeOfInjective ((Fintype.card_fin n).trans_le c) E)

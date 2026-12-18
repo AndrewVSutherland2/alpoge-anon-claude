@@ -205,7 +205,7 @@ theorem gCondition_8 : GCondition_9 := by
       (by simp only [Fintype.card_fin]; omega)
   letI : Algebra S.k K₀ := ((algebraMap S.E K₀).comp (algebraMap S.k S.E)).toAlgebra
   haveI : IsScalarTower S.k S.E K₀ := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have filterInProof_55 : ValuationCondition G := hJImpl.1
+  have filterInProof_55 : IsGrowthFunction G := hJImpl.1
   obtain ⟨hlt, -, -, hmono, hHmonoArithmetic, h10Impl, -⟩ := iterateSuccPos G filterInProof_55
   have hPowEqHmono_5 : m ≤ G^[25] m := by simpa using hmono 0 25 m m (by norm_num) le_rfl
   have hAMembership : ∀ i, W i ∈ zp.A := fun i => (hzAImpl _ (algOfSize_4 (hsize i) hPowEqHmono_5)).1
@@ -389,7 +389,7 @@ theorem gCondition_8 : GCondition_9 := by
       congr 1
       ext t t'
       exact (hentry _ _).2
-    have rEqZero : submoduleZMod_8 none ≠ 0 := fun h0 => hJ0Impl ((hfA none).2.symm.trans (by rw [h0, valueEqZero_2]))
+    have argumentInProof_438 : submoduleZMod_8 none ≠ 0 := fun h0 => hJ0Impl ((hfA none).2.symm.trans (by rw [h0, valueEqZero_2]))
     have hMulEqMatrix : (submoduleZMod_8 none)⁻¹ ∈ zp.A := by
       have he : ∀ t t' : T, AlgOfSize (G (G^[9] m)) B.y
           (∑ l, aeval W (existsMvPolynomialAeval_3 π (.inr (J none t, o, l))) * D t' (W (.inr l))) := fun t t' =>
@@ -434,11 +434,11 @@ theorem gCondition_8 : GCondition_9 := by
         rw [← hXIdentity_8 b]
         exact (hzAImpl _ (algOfSize_4 (hsize _) hPowEqHmono_5)).2 hb
       have hunit := S.ω.unit K₀ mvPolynomialInProof_1018 hE0.1.2.2 ⟨o, hEmptyIdentity, by rw [hDivSelfIdentity_2]; exact one_ne_zero⟩ b hb0Impl
-      have hAlgebraMapNeZero : ∀ l ∈ S.ω.Λ b, W (.inr l) ≠ 0 := fun l hl h0 => hunit l hl (by rw [← hXIdentity_8 l, h0, valueEqZero_2])
+      have argumentInProof_405 : ∀ l ∈ S.ω.Λ b, W (.inr l) ≠ 0 := fun l hl h0 => hunit l hl (by rw [← hXIdentity_8 l, h0, valueEqZero_2])
       have hInrIdentity_23 : ∀ j, (W (.inr j))⁻¹ ∈ zp.A := fun j =>
         (hzAImpl _ (algOfSize_4 (phiInProof_4 B m _ _ (hsize (.inr j)) (hsize (.inr j))).2.2.2.1
           (hlift (i := 1) (by omega) le_rfl))).1
-      refine ⟨hAlgebraMapNeZero, fun i t => ?_⟩
+      refine ⟨argumentInProof_405, fun i t => ?_⟩
       by_contra hNeInProof
       have hCNotMemAdjoin : ∀ l, aeval (Sum.elim (fun j => W (.inl j)) fun j => W (.inr j) / W (.inr b))
           (existsMvPolynomialAeval_3 π (.inr (i, b, l))) ∈ zp.A ∧
@@ -487,7 +487,7 @@ theorem gCondition_8 : GCondition_9 := by
             · exact quotOfSize (hQuotOfSizeIdentity _) (by norm_num)
             · exact hNatDegreeStrictBound j
           · split_ifs with hl
-            · exact quotOfSize_2 (coeffCondition_101 l) (hNatDegreeStrictBound l) (div_ne_zero (hAlgebraMapNeZero l hl) hb)
+            · exact quotOfSize_2 (coeffCondition_101 l) (hNatDegreeStrictBound l) (div_ne_zero (argumentInProof_405 l hl) hb)
             · exact quotOfSize (coeffCondition_101 l) (by norm_num)
         have h := quotOfSizeCard_2 Finset.univ _ fun l _ => htermImpl l
         rw [Finset.card_univ, Fintype.card_fin] at h
@@ -497,7 +497,7 @@ theorem gCondition_8 : GCondition_9 := by
       exact (hA _ (hAevalIdentity_14 _ _ hN hq)).2 (sub_ne_zero.2 hNeInProof) hvalImpl
     have key := nhdsInProof m S.r p (SupportCarrier π) K W U T D S.ω.Λ o q J
     dsimp only at key
-    obtain ⟨h, coneInProof_47, hLogHeightIdentity, hbound⟩ := key (by omega) hgen hind hsize hD (fun i b l => hbu _) applyNonneg_2 hcharts rEqZero hjacImpl
+    obtain ⟨h, coneInProof_47, hLogHeightIdentity, hbound⟩ := key (by omega) hgen hind hsize hD (fun i b l => hbu _) applyNonneg_2 hcharts argumentInProof_438 hjacImpl
     have hcomp : ∀ f : MvPolynomial (SupportCarrier π ⊕ Fin (S.r + 1)) ℤ,
         aeval (Sum.elim subalgebraMatrixOfReal algebraMapInl_3) f = algebraMap S.k S.E (aeval (Sum.elim (coeffInProof_13 π) x) f) := fun f => by
       have := MvPolynomial.comp_aeval_apply (f := Sum.elim (coeffInProof_13 π) x) (algebraMap S.k S.E).toIntAlgHom f

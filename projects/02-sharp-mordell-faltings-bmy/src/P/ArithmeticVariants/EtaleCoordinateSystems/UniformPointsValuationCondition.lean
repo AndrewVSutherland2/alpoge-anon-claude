@@ -19,7 +19,7 @@ theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' : ℕ}
   obtain ⟨H, hH, hb, he⟩ := hx
   exact ⟨H, hH, MvPolynomialBoundedDegreeCondition.boundedDegree h hb, he⟩
 
-theorem arithmeticLangCondition {e e' : ℕ} {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} (h : e ≤ e')
+theorem algOfSizeCondition_anti {e e' : ℕ} {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} (h : e ≤ e')
     (hz : AlgOfSizeCondition e' y z) : AlgOfSizeCondition e y z :=
   fun f hf => hz f (algOfSize h hf)
 
@@ -102,7 +102,7 @@ open LiftConditionCondition_26
 theorem uniformPointsValuationCondition : LiftConditionCondition_26 := by
   classical
   intro hAlgebraMapMemO injectiveAlgebraMap_27 hJSubsetIci hBA hPR _ extInProof_5 uniformPoints_4 G G' liftInProof_39 hL hC hAB hNormLeT_2
-  have hG : ValuationCondition G := liftInProof_39.1
+  have hG : IsGrowthFunction G := liftInProof_39.1
   have hJImpl : DerivationCardCondition G^[4] := hJSubsetIci G hG hL
   have finrankInProof_28 : DerivationFamCondition_2 G^[12] G := hBA uniformPoints_4 G hG hL hC hJImpl
   have hPl : DerivationFamCondition_4 G^[12] G := hPR G hG hL hC hNormLeT_2 (injectiveAlgebraMap_27 extInProof_5 G (hAlgebraMapMemO G hAB)) hJImpl
@@ -113,7 +113,7 @@ theorem uniformPointsValuationCondition : LiftConditionCondition_26 := by
   have hinj : Function.Injective (algebraMap X.K K₁) := (algebraMap X.K K₁).injective
   have hcard := hX.card_le
   simp only [Fintype.card_sum, Fintype.card_fin] at hcard
-  have hDerivativeIdentity_2 : g ≤ G g := hG.bLePow 1 g
+  have hDerivativeIdentity_2 : g ≤ G g := hG.le_iterate 1 g
   let E : FieldCharZeroCharZeroQuotData := ⟨K₁, Fin X.m ⊕ Fin X.s, algebraMap X.K K₁ ∘ X.y,
     hX.indep.map' (f := IsScalarTower.toAlgHom ℚ X.K K₁) hinj⟩
   let w : X.γ ⊕ Fin X.s → X.K := Sum.elim X.c X.T
@@ -170,7 +170,7 @@ theorem uniformPointsValuationCondition : LiftConditionCondition_26 := by
     have h := Function.invFun_eq (f := algebraMap X.K K₁) ⟨f, rfl⟩
     have h' : pre (algebraMap X.K K₁ f) = f := hinj h
     exact ⟨h, by rw [h']; exact hf⟩
-  have hN : (G^[12] g).factorial ≤ G' g := liftInProof_39.le (hG.factorialLeExp le_rfl) (by norm_num)
+  have hN : (G^[12] g).factorial ≤ G' g := liftInProof_39.le (hG.factorial_le_iterate_succ le_rfl) (by norm_num)
   have hG' : ∀ {i}, i ≤ 99 → G^[i] g ≤ G' g := fun hi => liftInProof_39.le le_rfl hi
   refine ⟨Φ, (G^[12] g).factorial, Nat.factorial_pos _, hN, ⟨?_, fun f hf => ?_⟩, fun f hf => ((hAlgOfSizeIff f).1 hf).2.1, ?_⟩
   · calc Φ.card ≤ hfin.toFinset.card := Finset.card_filter_le _ _
@@ -179,7 +179,7 @@ theorem uniformPointsValuationCondition : LiftConditionCondition_26 := by
       _ ≤ G' g := hG' (i := 2) (by norm_num)
   · exact algOfSize (hG' (i := 1) (by norm_num)) ((hAlgOfSizeIff f).1 hf).1
   intro F _ _ z hz x hx
-  have hPowEqHG : AlgOfSizeCondition (G^[12] g) E.y z := arithmeticLangCondition (hG' (by norm_num)) hz
+  have hPowEqHG : AlgOfSizeCondition (G^[12] g) E.y z := algOfSizeCondition_anti (hG' (by norm_num)) hz
   have hIsAlgebraicEqIsIntegral : IsAlgebraic (gen c) x := by
     have hle : Algebra.adjoin ℚ (Set.range E.y) ≤ (gen c).toSubalgebra := by
       rw [Algebra.adjoin_le_iff]
@@ -276,7 +276,7 @@ theorem uniformPointsValuationCondition : LiftConditionCondition_26 := by
         rw [← v.norm_embedding_eq, map_natCast, Complex.norm_natCast]
       have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn0Impl
       have hM1 : (1 : ℝ) ≤ (G^[12] g : ℕ) := by
-        have := hG.addLeMax 12 g
+        have := hG.add_le_iterate 12 g
         exact_mod_cast (show 1 ≤ G^[12] g by omega)
       have hslImpl : evalNeTop v.1 (G^[12] g) ≤ (G^[12] g : ℕ) := by
         unfold evalNeTop

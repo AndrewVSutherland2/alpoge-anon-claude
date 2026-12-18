@@ -139,9 +139,9 @@ theorem rangeEqIdeal (O : ValuationSubring K) (m : ℕ) (f : K) (hf : f ≠ 0) (
 end hDSmoothHypersurfacesMap
 
 theorem hDSmoothHypersurfacesMap : SubmonoidMatrixSubmoduleIdealData := by
-  intro L K _ _ _ p m O ω f hf differentiableOnEqExp
+  intro L K _ _ _ p m O ω f hf argumentInProof_397
   classical
-  obtain ⟨t, c, y, hc, heq⟩ := differentiableOnEqExp
+  obtain ⟨t, c, y, hc, heq⟩ := argumentInProof_397
   set g : Fin t → Fin (m + 1) → ⋀[K]^p Ω[K⁄L] :=
     fun a e => (∏ i, y a e i)⁻¹ • Arithmetic.V.SchemeSetting.wedgeD L p (y a e) with hg
   have h : f • (PiTensorProduct.tprod K fun _ : Fin (m + 1) => ω) =

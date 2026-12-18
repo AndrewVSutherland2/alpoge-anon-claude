@@ -9,7 +9,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal
 
 variable {𝔽 O : Type} [Field 𝔽] [CharZero 𝔽] [CommRing O] [IsDomain O] [Algebra O 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽}
@@ -26,7 +26,7 @@ namespace ConcaveOnConvexIciTheory
 theorem integralIdentityEqZero_6 {n : B.T.toLatticeSystem.X} (h : ElimInrCondition B.T n.pt.1) (hn : B.surjectiveIffValuation.integralIdentity n = 0)
     {m : B.T.toLatticeSystem.X} (hm : B.surjectiveIffValuation.integralIdentity m = 0) :
     (B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.integralIdentity ((algebraicIndependentEqZero h).symm m) = 0 := by
-  have h1 := ClosedImpl.integralIdentityIdentity_12 h ((algebraicIndependentEqZero h).symm m).pt.2
+  have h1 := UnitLatticeChange.integralIdentityIdentity_12 h ((algebraicIndependentEqZero h).symm m).pt.2
   rw [Fintype.card_unit, Nat.cast_one, one_mul] at h1
   have h2 : B.T.toLatticeSystem.logIndex ((algebraicIndependentEqZero h).symm m).pt.1 = B.T.toLatticeSystem.logIndex m.pt.1 :=
     congrArg B.T.toLatticeSystem.logIndex (subtypeEqInProof_3 h m)

@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.HeckeFrobenius.ProdInductionNonemptyIsAlgebraicTheory
 open Matrix PureShimura.LT PureShimura.LT.A PureShimura.L Complex Submodule PureShimura.matrixInProof_3.TopAdjoinIUnionTheory
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian)
 
 section
 variable {I V : Type} [Fintype I] [AddCommGroup V] [Module ℂ V] (β : Module.Basis I ℂ V) {f : V →ₗ[ℂ] V} {χ : I → ℂ} {y : V} {j : I}
@@ -160,7 +160,7 @@ theorem small (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (v : 
     (hq.symm.trans (Int.cast_eq_zero.2 (Int.abs_lt_one_iff.1 (by exact_mod_cast this))))
 theorem mvPolynomialIdentity (h : c ∈ D.X) (g : MvPolynomialIsHomogeneousCondition D.L α) (i : α * β = 1) {l s : ℂ} (x0 : x ≠ 0) (e : matrixInProof_3.idealEqFinrank α *ᵥ x = l • x)
     (f : B D.L (comapIdentity c) x = s • x) : ‖l‖ = 1 := by_contra fun z => by
-  have k : ∀ (y : MatrixMvPolynomialCondition D.n ℂ) (l' : ℂ), matrixInProof_3.idealEqFinrank α *ᵥ y = l' • y → ‖l'‖ = ‖l‖ → x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ y = 0 := fun y l' e' q => by_contra fun d => by
+  have k : ∀ (y : MatrixMvPolynomialCondition D.n ℂ) (l' : ℂ), matrixInProof_3.idealEqFinrank α *ᵥ y = l' • y → ‖l'‖ = ‖l‖ → x ⬝ᵥ killingMatrix D.L ℂ *ᵥ y = 0 := fun y l' e' q => by_contra fun d => by
     have := congrArg (fun M => x ⬝ᵥ M *ᵥ y) (MvPolynomialIsHomogeneousCondition.isKillingDistinct (g := matrixInProof_3.idealEqFinrank α) (g' := matrixInProof_3.idealEqFinrank β) (Top.U.SubalgebraMatrixCondition_2.ofRealIdentity_3 ℂ g)
       ((Top.U.mvPolynomialIdentity_15 _ _).symm.trans (i ▸ Top.U.mvPolynomialEqOne)))
     simp only [← mulVec_mulVec] at this

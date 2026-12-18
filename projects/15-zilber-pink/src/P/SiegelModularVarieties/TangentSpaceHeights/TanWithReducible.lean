@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 import P.MixedShimuraVarieties.MixedSiegelBounds.OfAssociativeAlgebraOfAssociativeRing
 import P.MumfordTateHeights.EffectiveLieBounds.ConstLeAddRight
 import P.MixedShimuraVarieties.MixedSiegelBounds.CoeffWeightedHomogeneousComponentOfModuleFinite
@@ -9,7 +9,7 @@ noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties Filter Topology
 open MvPolynomial (aeval rename)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le polynomialIdentity_2 integralBoundEqMin rBound up addIdentity_3)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le polynomialIdentity_2 integralBoundEqMin rBound up addIdentity_3)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht logDiscr_2 submoduleInProof_3 PrimrecConstCondition tendstoGtAtTop_2 derivLogDeriv hasDerivAtGtEval rtImpl DimFinrankCondition submoduleField)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 open MixedSiegelBounds.H (MatrixPosDefCondition_4 comapIdentity ContainsSpecialLinearAevalIdentity_2 ContainsSpecialLinearSpanBound ContainsSpecialLinearAbsoluteValue SubContainsSpecialLinearCondition SubContainsSpecialLinearCondition_2 SubringNumberFieldCondition_6 IdealValuationSubringCondition)
@@ -28,7 +28,7 @@ theorem aevalIff_52 {σ : Type} {N : ℕ} {f : MvPolynomial σ ℚ} {P : MvPolyn
     (h : MvPolynomial.map (Int.castRingHom ℚ) P = 2 ^ N * f) (z : σ → ℂ) : aeval z P = 0 ↔ aeval z f = 0 := by
   rw [← MvPolynomial.aeval_map_algebraMap ℚ, algebraMap_int_eq, h, map_mul, map_pow, map_ofNat]
   exact mul_eq_zero_iff_left (pow_ne_zero _ two_ne_zero)
-theorem cardBound_90 {R μ n : ℕ} (hAckBound : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hr : r ≤ R) (hM : M ≤ R) (hμ : μ ≤ R) (hn : n ≤ R) (T : Pt (g + r)) :
+theorem cardBound_90 {R μ n : ℕ} (hAckBound : IsLarge R) (hg : g ≤ R) (hr : r ≤ R) (hM : M ≤ R) (hμ : μ ≤ R) (hn : n ≤ R) (T : Pt (g + r)) :
     2 * Fintype.card (expSym M T × (elimAddCases g r M ⊕ PrimrecConstCondition r ⊕ Fin n)) + Fintype.card (Fin μ ⊕ CanonicalHeightsSubMembership g r M (PrimrecConstCondition r ⊕ Fin n)) ≤ E 11 R ∧
     iteratedTower 5 R ≤ E 11 R ∧ 2 * iteratedTower 2 R ≤ E 11 R ∧ E 10 R ≤ E 11 R ∧ Fintype.card (elimAddCases g r M × elimAddCases g r M) * (4 * (E 3 (E 11 R) *
       (Fintype.card (Option (Fin 4 × toLexInProof g M)) * E 20 R + 1))) ≤ E 30 R := by
@@ -38,18 +38,18 @@ theorem cardBound_90 {R μ n : ℕ} (hAckBound : ContainsSpecialLinearImpl R) (h
   have c : E 3 (E 11 R) ≤ E 20 R := by rw [addIdentity_3]; exact up le_rfl
   have d := le_refl (E 20 R)
   generalize E 3 (E 11 R) = x at c
-  refine ⟨polynomialIdentity_2 (k := 10) hAckBound ?_, up (integralBoundEqMin hAckBound a.mono), up (integralBoundEqMin hAckBound (Le.mul Le.ackBound b).mono), up le_rfl,
+  refine ⟨polynomialIdentity_2 (k := 10) hAckBound ?_, up (integralBoundEqMin hAckBound a.mono), up (integralBoundEqMin hAckBound (Le.mul Le.of_le_65536 b).mono), up le_rfl,
     up (polynomialIdentity_2 (k := 20) hAckBound ?_)⟩ <;>
-  repeat' first | (apply Le.succPos; with_reducible assumption) | (apply Le.subInProof_2; with_reducible assumption) | (apply Le.mvPolynomialOfNat; decide) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.cardInProof_13 | apply Le.cardInProof_14 | apply Le.cardInProof_16 | apply Le.cardInProof_17 | apply Le.cardInProof_15 | apply Le.cardInProof_12)
+  repeat' first | (apply Le.succPos; with_reducible assumption) | (apply Le.subInProof_2; with_reducible assumption) | (apply Le.of_le_65536'; decide) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.cardInProof_13 | apply Le.cardInProof_14 | apply Le.cardInProof_16 | apply Le.cardInProof_17 | apply Le.cardInProof_15 | apply Le.cardInProof_12)
 
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower in
 theorem top (h0 : submoduleField) (submoduleInProof_8 : MBImpl) (go : InfinitePlaceValuationCondition 7) (subalgebraInProof_78 : ContainsSpecialLinearAevalIdentity_2) (supportMemIdeal : ContainsSpecialLinearSpanBound) (expEqSum : ContainsSpecialLinearAbsoluteValue) (aevalIdentity_3 : SubContainsSpecialLinearCondition) (par : SubContainsSpecialLinearCondition_2) (polySubmoduleCompletion : SubringNumberFieldCondition_6)
     (inv : IdealValuationSubringCondition) (tan : SubringNumberFieldCondition_7) : HImageDisjointAckConditionCondition := by
   classical
   rintro core g M lv r 𝔲 D R finiteTypeEqSpec μ hμ 𝒢 pr k k₁ _ _ a T IsCMConditionUniformBoundsCondition y t aevalIdentity_14 rk pts ⟨s, c, b1Impl, b2Impl, b3Impl⟩ sumLeMul wt
-  have hT : T ∈ detEqUniv g r := pts.1
+  have hT : T ∈ upperLeftSiegelDomain g r := pts.1
   have CoreConditionGeneralPosition : M ≤ R := (rBound 95 M).trans finiteTypeEqSpec.1.1
-  have hAckBound : ContainsSpecialLinearImpl R := lv.arithmeticAllDegreesForm_3.mono CoreConditionGeneralPosition
+  have hAckBound : IsLarge R := lv.arithmeticAllDegreesForm_3.mono CoreConditionGeneralPosition
   have matrixGeneralLinearGroup_2 : g ≤ R := (Nat.le_add_right g r).trans finiteTypeEqSpec.1.2
   have rR : r ≤ R := (Nat.le_add_left r g).trans finiteTypeEqSpec.1.2
   have h4 : 4 ∣ M := lv.aDvdM (by norm_num) (le_trans (by norm_num) ((subringInProof.factorialBound g).E 7))

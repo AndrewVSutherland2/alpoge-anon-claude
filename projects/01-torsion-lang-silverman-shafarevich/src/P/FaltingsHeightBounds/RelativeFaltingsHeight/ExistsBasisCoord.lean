@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateFieldAlgebraicClosure
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
 import Mathlib.RingTheory.Etale.Kaehler
 import Mathlib.RingTheory.Etale.Field
 import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree

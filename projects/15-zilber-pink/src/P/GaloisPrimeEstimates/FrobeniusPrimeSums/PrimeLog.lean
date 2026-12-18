@@ -24,11 +24,11 @@ theorem summablePrimeLog {ε : ℝ} (hε : 0 < ε) : Summable (primeLog_3 ε) :=
   unfold primeLog_3
   split_ifs with hn
   · have hn0Impl : (0 : ℝ) < n := by exact_mod_cast hn.pos
-    have differentiableOnEqExp : Real.log n ≤ (n :  ℝ) ^ (ε / 2) / (ε / 2) :=
+    have argumentInProof_397 : Real.log n ≤ (n :  ℝ) ^ (ε / 2) / (ε / 2) :=
       Real.log_le_rpow_div hn0Impl.le (by linarith)
     calc Real.log n * (n : ℝ) ^ (-(1  + ε))
         ≤ (n : ℝ) ^ (ε / 2) / (ε /    2) * (n : ℝ) ^ (-(1 + ε)) :=
-          mul_le_mul_of_nonneg_right  differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_right  argumentInProof_397 (by positivity)
       _ = (2 / ε) * (n : ℝ) ^ (-(1    + ε / 2)) := by
           have e : (n : ℝ) ^ (ε /     2) * (n : ℝ) ^ (-(1 + ε)) = (n : ℝ) ^ (-(1 + ε / 2)) := by
             rw [← Real.rpow_add hn0Impl]

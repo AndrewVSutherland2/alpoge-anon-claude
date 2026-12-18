@@ -20,10 +20,10 @@ theorem sumLeRange_2 {N : ℕ} (g : Fin N → ℂ → ℂ) (hg : ∀ j, Differen
           ‖(∑ j, c j * g j q) -
               ∑ k ∈ Finset.range (K + 1), JInvariantUnlikelyIntersections.ofRealIdentity_2 k (fun q => ∑ j, c j * g j q) 0 * q ^ k‖ ≤
             2 * (K0 * M) * (2 * ‖q‖) ^ (K + 1) := by
-  obtain ⟨valueNeZero_2, padicAlgCl_21, hA⟩ := JInvariantUnlikelyIntersections.A.memBallSelfToFun N g (ball 0 1) {0} (1 / 2) isOpen_ball
+  obtain ⟨argumentInProof_443, padicAlgCl_21, hA⟩ := JInvariantUnlikelyIntersections.A.memBallSelfToFun N g (ball 0 1) {0} (1 / 2) isOpen_ball
     (isConnected_ball one_pos) hg isCompact_singleton (by norm_num) (by norm_num)
     (fun ζ hζ => by rw [Set.mem_singleton_iff.1 hζ]; exact ball_subset_ball (by norm_num))
-  refine ⟨valueNeZero_2, max padicAlgCl_21 1, le_max_right _ _, fun c => ⟨?_, ?_⟩⟩
+  refine ⟨argumentInProof_443, max padicAlgCl_21 1, le_max_right _ _, fun c => ⟨?_, ?_⟩⟩
   · intro h0 q hq
     by_contra hNeInProof
     obtain ⟨-, -, l, hl, halImpl, -⟩ := hA c ⟨q, hq, hNeInProof⟩ 0 rfl
@@ -51,7 +51,7 @@ theorem sumLeRange_2 {N : ℕ} (g : Fin N → ℂ → ℂ) (hg : ∀ j, Differen
       apply DifferentiableOn.diffContOnCl
       rw [closure_ball _ (by norm_num)]
       exact hdiff.mono (closedBall_subset_ball (by norm_num))
-    have h := JInvariantUnlikelyIntersections.A.diffContOnClInProof_3 φ 0 (1 / 2) (max padicAlgCl_21 1 * M) (by norm_num) hdc hbdImpl (valueNeZero_2 + 1) q
+    have h := JInvariantUnlikelyIntersections.A.diffContOnClInProof_3 φ 0 (1 / 2) (max padicAlgCl_21 1 * M) (by norm_num) hdc hbdImpl (argumentInProof_443 + 1) q
       (by rw [sub_zero]; linarith)
     have e : ‖q - 0‖ / (1 / 2 : ℝ) = 2 * ‖q‖ := by rw [sub_zero]; ring
     simp only [sub_zero] at h

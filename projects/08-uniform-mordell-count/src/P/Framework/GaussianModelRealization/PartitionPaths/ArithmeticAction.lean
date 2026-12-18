@@ -41,12 +41,12 @@ def supportEqAlgebraMap (ι : ℕ ↪ ℕ) : eventuallyFixingGL p →* mixedRena
   (stableGLToRenaming p ι).comp (Subgroup.inclusion (show eventuallyFixingGL p ≤ stableGL (ZMod p) from fun _ h => h))
 theorem locIdentity_11 (g : eventuallyFixingGL p) (d : FpSpace p) : moveVar (supportEqAlgebraMap ι g) (linearForm p ι d) = linearForm p ι (g.1 d) :=
   matrixZModIdentity_2 ι logHeightLeLog ⟨g.1, g.2⟩ d
-def arithmeticActionImpl (W : ResidueGaussianGeometry p) (ι : ℕ ↪ ℕ) : Action (eventuallyFixingGL p) W.M where
-  hom := (W.act.comapSubmodule (supportEqAlgebraMap ι)).hom
-  one := (W.act.comapSubmodule (supportEqAlgebraMap ι)).one
-  mul := (W.act.comapSubmodule (supportEqAlgebraMap ι)).mul
+def eventuallyFixingGLAction (W : ResidueGaussianGeometry p) (ι : ℕ ↪ ℕ) : Action (eventuallyFixingGL p) W.M where
+  hom := (W.act.compHom (supportEqAlgebraMap ι)).hom
+  one := (W.act.compHom (supportEqAlgebraMap ι)).one
+  mul := (W.act.compHom (supportEqAlgebraMap ι)).mul
   rank_hom_app g := W.rank_act (supportEqAlgebraMap ι g)
-theorem arithmeticActionIdentity_80 (g : eventuallyFixingGL p) (y : W.M.F) : (arithmeticActionImpl W ι).smul g y = supportEqAlgebraMap ι g • y := rfl
+theorem arithmeticActionIdentity_80 (g : eventuallyFixingGL p) (y : W.M.F) : (eventuallyFixingGLAction W ι).smul g y = supportEqAlgebraMap ι g • y := rfl
 
 theorem sumSingleMapFinsuppSum {g : stableGL (ZMod p)} {n : ℕ} (hg : stableGL.ActsBelow g n) {d : FpSpace p} (hd : IsSupportedBelow p n d) : IsSupportedBelow p n (g.1 d) := by
   rw [← d.sum_single, map_finsuppSum]
@@ -120,14 +120,14 @@ theorem rangeSInfIdentity_2 : rangeSInf W ι (coordFunctional p 0 + coordFunctio
     rw [LinearMap.add_apply, w₀ l hl, w₁ l hl, add_zero]
   have topInProof := submoduleSize_3 (W := W) (cardLeMul p ι {0, 1})
   have valueEqZero_32 := (boxMidIdentityEq _ _).trans topInProof
-  have par : ∀ {d : FpSpace p}, d.support ⊆ {0, 1} → RadialMetricAction.IdealIndRenameBindData _ _ (entropyFiltration W (linearForm p ι d)) := fun hd =>
-    IdealIndRenameBindData.symm ((topInProof.sEqStep _).1 (locRenamingZIdentity hd).comapBound)
+  have par : ∀ {d : FpSpace p}, d.support ⊆ {0, 1} → RadialMetricAction.ConePairingsCancelAt _ _ (entropyFiltration W (linearForm p ι d)) := fun hd =>
+    ConePairingsCancelAt.symm ((topInProof.sEqStep _).1 (locRenamingZIdentity hd).comapBound)
   have valuationDistinct_2 : ∀ {d d' : FpSpace p}, d.support ⊆ {0, 1} → d'.support ⊆ {0, 1} →
       (entropyFiltration W (linearForm p ι d) ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1})) ⊞₂ (entropyFiltration W (linearForm p ι d') ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1})) =
       entropyFiltration W (linearForm p ι d) ⊞₂ entropyFiltration W (linearForm p ι d') ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1}) ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1}) :=
     fun hd hd' => by
-      rw [← IdealIndRenameBindData.elimInProof valueEqZero_32 (IdealIndRenameBindData.box valueEqZero_32 (par hd) (matrixIdentitySmul valueEqZero_32)) (par hd'), boxMidIdentityEq _ (entropyFiltration W _),
-        ← IdealIndRenameBindData.elimInProof valueEqZero_32 (par hd') (par hd), boxMidIdentityEq (entropyFiltration W _) (entropyFiltration W _)]
+      rw [← ConePairingsCancelAt.elimInProof valueEqZero_32 (ConePairingsCancelAt.box valueEqZero_32 (par hd) (matrixIdentitySmul valueEqZero_32)) (par hd'), boxMidIdentityEq _ (entropyFiltration W _),
+        ← ConePairingsCancelAt.elimInProof valueEqZero_32 (par hd') (par hd), boxMidIdentityEq (entropyFiltration W _) (entropyFiltration W _)]
   have indep : LinearIndependent (ZMod p) ![-e p 1, e p 0] := LinearIndependent.pair_iff.2 fun a b h => by
     simpa [e] using And.intro (DFunLike.congr_fun h 1) (DFunLike.congr_fun h 0)
   rw [rangeSInfIdentity_6 w₂ ⟨s₂, by simp [e, coordFunctional]⟩, rangeSInfIdentity_6 w₁ ⟨s₀, by simp [e, coordFunctional]⟩,
@@ -139,7 +139,7 @@ theorem rangeSInfIdentity_2 : rangeSInf W ι (coordFunctional p 0 + coordFunctio
       rw [eq_neg_of_add_eq_zero_right (show a + b = 0 by simpa [e, coordFunctional] using h)]
       module⟩
 
-def rootIff_2 (W : ResidueGaussianGeometry p) [W.IsDense] (ι : ℕ ↪ ℕ) : PointHyperplaneModel (arithmeticActionImpl W ι) where
+def rootIff_2 (W : ResidueGaussianGeometry p) [W.IsDense] (ι : ℕ ↪ ℕ) : PointHyperplaneModel (eventuallyFixingGLAction W ι) where
   F d := entropyFiltration W (linearForm p ι d)
   H := rangeSInf W ι
   smul_F g d _ := by rw [arithmeticActionIdentity_80, locIdentity _ (locInProof_8 d), locIdentity_11]

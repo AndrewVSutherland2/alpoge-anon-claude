@@ -88,7 +88,7 @@ theorem unfoldAddMul : ArithmeticConstantFamilyCondition_5 := by
 
 theorem evalBoundDep : ArithmeticConstantFamilyCondition_4 := by
   intro evalBoundInProof ι _ _ dep S
-  have hC := valueNonneg_315 (eighthPowerGapRatio dep)
+  have hC := valueNonneg_315 (coordIndexCount dep)
   have hb0Impl : (0 : ℝ) ≤ (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) := Nat.cast_nonneg _
   refine ⟨volumeLePts (ProbabilityTheoryInductionOnMinTheory.oneLeLam S) (fun _ => le_rfl) 0 _, ?_⟩
   have hN := S.valuePos_7
@@ -110,7 +110,7 @@ theorem evalBoundDep : ArithmeticConstantFamilyCondition_4 := by
 
 theorem evalBoundDep_2 : ArithmeticConstantFamilyCondition_9 := by
   intro evalBoundInProof ι _ _ dep S
-  have hC := valueNonneg_315 (eighthPowerGapRatio dep)
+  have hC := valueNonneg_315 (coordIndexCount dep)
   have hb0Impl : (0 : ℝ) ≤ (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) := Nat.cast_nonneg _
   set b : ℝ := ((Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℕ) : ℝ) with hBEqMatrix
   set s := 4 * b * S.P.Δ with hs
@@ -131,15 +131,15 @@ theorem evalBoundDep_2 : ArithmeticConstantFamilyCondition_9 := by
     rw [div_le_iff₀ hN']
     have : 8 * b * S.P.ε * (S.P.N / 2) ≤ 8 * b * S.P.ε * (S.P.N - s) := by gcongr; linarith
     linarith
-  have h' : cVImpl (eighthPowerGapRatio dep) * (s / (S.P.N - s)) * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) (S.P.N - s)) ≤
-      cVImpl (eighthPowerGapRatio dep) * (8 * b * S.P.ε) * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) S.P.N) := by gcongr
-  have e : maxInProof_40 (eighthPowerGapRatio dep) = cVImpl (eighthPowerGapRatio dep) * (8 * b) := rfl
+  have h' : cVImpl (coordIndexCount dep) * (s / (S.P.N - s)) * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) (S.P.N - s)) ≤
+      cVImpl (coordIndexCount dep) * (8 * b * S.P.ε) * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) S.P.N) := by gcongr
+  have e : maxInProof_40 (coordIndexCount dep) = cVImpl (coordIndexCount dep) * (8 * b) := rfl
   rw [e]
   linarith
 
 theorem evalBoundDep_3 : ArithmeticConstantFamilyCondition_10 := by
   intro evalBoundInProof ι _ _ dep S τ c hτ
-  have hC := valueNonneg_315 (eighthPowerGapRatio dep)
+  have hC := valueNonneg_315 (coordIndexCount dep)
   have hΔ : 0 ≤ S.P.Δ := by linarith [S.factorialBoundValuePosLe]
   have hε := S.ok.ε_pos
   have cardBound_2 := (evalBoundInProof (WittCoordinatePolynomials.elimInr dep) S.P.N (4 * Fintype.card (WittCoordinatePolynomials.elimInr dep) * S.P.Δ) S.valuePos_7
@@ -151,16 +151,16 @@ theorem evalBoundDep_3 : ArithmeticConstantFamilyCondition_10 := by
   rw [ratio] at cardBound_2
   have injectiveEqAlgebraMap := mul_le_mul_of_nonneg_left cardBound_2 S.ok.r_pos.le
   have bound := mul_le_mul_of_nonneg_left (ProbabilityTheoryMeasureRealMonoTheory.volumeLeAnalyticAt_2 S)
-    (show 0 ≤ cVImpl (eighthPowerGapRatio dep) * (4 * Fintype.card (WittCoordinatePolynomials.elimInr dep) * S.P.ε) by positivity)
-  have e : maxInProof_26 (eighthPowerGapRatio dep) = 8 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * cVImpl (eighthPowerGapRatio dep) := rfl
+    (show 0 ≤ cVImpl (coordIndexCount dep) * (4 * Fintype.card (WittCoordinatePolynomials.elimInr dep) * S.P.ε) by positivity)
+  have e : maxInProof_26 (coordIndexCount dep) = 8 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * cVImpl (coordIndexCount dep) := rfl
   rw [e]
   unfold ProbabilityTheoryMeasureRealMonoTheory.zMod_7
   linarith
 
 theorem cardBoundDep : ArithmeticConstantFamilyCondition_6 := by
   intro cardBound_2 ι _ _ dep C₀ S t h τ c c' hτ hc
-  have hC : 0 ≤ maxInProof_26 (eighthPowerGapRatio dep) := by
-    unfold maxInProof_26; have := valueNonneg_315 (eighthPowerGapRatio dep); positivity
+  have hC : 0 ≤ maxInProof_26 (coordIndexCount dep) := by
+    unfold maxInProof_26; have := valueNonneg_315 (coordIndexCount dep); positivity
   have hε := S.ok.ε_pos
   have hl := S.analyticAtPos
   have count := mul_le_mul_of_nonneg_right (ptsLeVolume (w := fun β : WittCoordinatePolynomials.elimInr dep => (S.p : ℝ) ^ β.1.2)
@@ -171,10 +171,10 @@ theorem cardBoundDep : ArithmeticConstantFamilyCondition_6 := by
     mul_le_mul_of_nonneg_left (by linarith [S.factorialBoundValuePosLe]) (Nat.cast_nonneg _)
   have isOpenMemTarget := (ProbabilityTheoryMeasureRealMonoTheory.zModBound_5 S τ hc (N₁ := S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (by linarith)).trans
     (cardBound_2 dep S τ c' hτ)
-  have small : maxInProof_26 (eighthPowerGapRatio dep) * S.P.ε * S.X.analyticAtInProof S.P ≤ maxInProof_26 (eighthPowerGapRatio dep) * 1 * S.X.analyticAtInProof S.P := by
+  have small : maxInProof_26 (coordIndexCount dep) * S.P.ε * S.X.analyticAtInProof S.P ≤ maxInProof_26 (coordIndexCount dep) * 1 * S.X.analyticAtInProof S.P := by
     gcongr; exact ProbabilityTheoryMeasureRealMonoTheory.oneBound_44 S
   have bound : ProbabilityTheoryMeasureRealMonoTheory.zMod_7 S τ (c + Fintype.card (WittCoordinatePolynomials.elimInr dep))
-      (S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) ≤ (2 + maxInProof_26 (eighthPowerGapRatio dep)) * S.X.analyticAtInProof S.P := by
+      (S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) ≤ (2 + maxInProof_26 (coordIndexCount dep)) * S.X.analyticAtInProof S.P := by
     linarith [ProbabilityTheoryMeasureRealMonoTheory.zModBound S τ c']
   have injectiveEqAlgebraMap := mul_le_mul_of_nonneg_left bound (mul_nonneg (abs_nonneg C₀) hε.le)
   unfold maxInProof_35

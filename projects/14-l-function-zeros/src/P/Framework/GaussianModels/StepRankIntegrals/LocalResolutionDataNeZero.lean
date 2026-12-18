@@ -1,5 +1,5 @@
 module
-public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.SubmoduleSystemSub
+public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.NonemptyLamSubMonoShiftData
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.SubEqApp
 
 @[expose] public section
@@ -16,7 +16,7 @@ namespace PreorderMonotoneMonotoneShiftData
 variable {T : Type} [Preorder T] (τ : PreorderMonotoneMonotoneShiftData T)
 
 theorem localResolutionDataNeZero_2 : Nonempty τ.Real := by
-  obtain ⟨P⟩ := τ.submoduleSystemSub_9
+  obtain ⟨P⟩ := τ.nonempty_lamSubMonoShiftData
   obtain ⟨C, ⟨e⟩⟩ := LatticeSystem.existsClosedsMvPolynomial P.N P.powDvdIdeal
   exact P.localResolutionDataNeZero_2 e
 

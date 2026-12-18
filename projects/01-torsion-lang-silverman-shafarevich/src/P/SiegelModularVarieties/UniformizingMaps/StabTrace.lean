@@ -26,7 +26,7 @@ structure MvPolynomialSubgroupSubmoduleStab (h : MvPolynomial d ℂ) (S : Set (i
     s₁ (submoduleInProof_13 γ.1 p.2.1) = s₁ p.2.1 + matrixInProof_4 (c γ) + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 (b γ)) (castMatrix ℝ (π γ) * v p.2.1)
   cr : ∀ p ∈ S, ∀ z, matrixInProof_35 ℝ v p.2.1 (I • z) = -(castAddNatAdd (pr p.2.1) * matrixInProof_35 ℝ v p.2.1 z) ∧
     matrixInProof_35 ℝ s₂ p.2.1 (I • z) = matrixInProof_35 ℝ s₁ p.2.1 z - (2 : ℝ)⁻¹ • bkImpl (v p.2.1) (matrixInProof_35 ℝ v p.2.1 z)
-  matrixEqFinitePlace : ∀ β, Lift h S β → ∃ C : ℝ, ∀ u ∈ HsInProof, traceMvPolynomial (matrixCardIdentity (pr (β u).2.1)) (v (β u).2.1) (v (β u).2.1) ≤ C * zilberPinkHeightsIdentity u ∧
+  matrixEqFinitePlace : ∀ β, Lift h S β → ∃ C : ℝ, ∀ u ∈ HsInProof, traceMvPolynomial (matrixCardIdentity (pr (β u).2.1)) (v (β u).2.1) (v (β u).2.1) ≤ C * halfPlaneWeight u ∧
     ∀ i j, |s₂ (β u).2.1 i j| ≤ C * (1 + u.im)
 def Stab {Γ : Type} [Group Γ] (π : Γ →* submoduleAddSubmonoid g) (B : Submodule ℚ (subringInProof_9 g r ℚ)) : Prop := ∀ γ, ∀ x ∈ B, castMatrix ℚ (π γ) * x ∈ B
 def SubringSubalgebraCondition_13 {Γ : Type} [Group Γ] (π : Γ →* submoduleAddSubmonoid g) (b : Γ → subringInProof_9 g r ℚ) (B : Submodule ℚ (subringInProof_9 g r ℚ)) : Prop :=
@@ -89,7 +89,7 @@ def D0Impl : Prop := IsTranscendenceBasisSubringCondition fun {_ g r _ _ _ _ _ S
     ∀ p ∈ S, ∀ q ∈ S, ((matrixInProof_4 μ)ᵀ * (X.v p.2.1 - X.v q.2.1)).trace = 0) ∧
   ∀ μ : subringInProof_9 g r ℝ, (∀ p ∈ S, ∀ q ∈ S, (μᵀ * (X.v p.2.1 - X.v q.2.1)).trace = 0) → ∀ l : ℝ →ₗ[ℚ] ℚ,
     (fun γ => ((μ.map l)ᵀ * X.b γ).trace) ∈ aevalEqZero_4 X.π
-def TorsionPointsSubmoduleCondition : Prop := TorsionPointsImpl → MvPolynomialSubgroupCondition_30 → SubringSubmoduleCondition_5 → SubringStabCondition → StabSubringCondition_4 → D0Impl
+def TorsionPointsSubmoduleCondition : Prop := MatrixCoeffAlgebraHopf → MvPolynomialSubgroupCondition_30 → SubringSubmoduleCondition_5 → SubringStabCondition → StabSubringCondition_4 → D0Impl
 def SubmoduleSpanCondition_21 : Prop := IsTranscendenceBasisSubringCondition fun {_ _ _ _ _ _ _ _ S _} X =>
   ∀ x ∈ Submodule.span ℝ {x | ∃ p ∈ S, ∃ q ∈ S, x = X.v p.2.1 - X.v q.2.1},
     (∀ γ, castMatrix ℝ (X.π γ) * x ∈ Submodule.span ℝ {x | ∃ p ∈ S, ∃ q ∈ S, x = X.v p.2.1 - X.v q.2.1}) ∧
@@ -115,11 +115,11 @@ def BinaryPolynomialIsAlgClosedCondition : Prop := ∀ (g r : ℕ) (Γ : Type) [
     (∀ A, (fun γ => l γ A) ∈ aevalEqZero_4 π) → (∀ x y, (fun γ => q γ x y) ∈ aevalEqZero_4 π) → (∀ x, (fun γ => μ γ x) ∈ aevalEqZero_4 π) →
     m ∈ aevalEqZero_4 π → (∀ γ, l γ (c γ) + q γ (b γ) (b γ) + μ γ (b γ) + m γ = 0) →
     ∀ γ, (∀ A ∈ L, l γ A = 0) ∧ (∀ x ∈ B, q γ x x = 0 ∧ μ γ x = 0) ∧ m γ = 0
-def intCard_2 : Prop := TorsionPointsImpl → SubmoduleCondition_39 → BinaryPolynomialIsAlgClosedCondition
+def intCard_2 : Prop := MatrixCoeffAlgebraHopf → SubmoduleCondition_39 → BinaryPolynomialIsAlgClosedCondition
 def SubmoduleAdjoinCondition : Prop := ∀ (g r : ℕ) (Γ : Type) [Group Γ] (π : Γ →* submoduleAddSubmonoid g) (b : Γ → subringInProof_9 g r ℚ) c B L, SubringSubalgebraSubmoduleStabData π b c B L →
   ∀ a, SubringIsHomogeneousOneData a → CastMatrixSubmoduleCondition π ℚ a → ∀ x ∈ B, ∀ A ∈ L, ∃ (s : Finset Γ) (t : Γ → ℚ), ∀ Y : matrixSymplecticGroup (g + r) ℚ, LowLieCondition Y →
     analyticAtIdentity 0 a x A * Y - Y * analyticAtIdentity 0 a x A =
       ∑ γ ∈ s, t γ • (mulMembership (castMatrix ℚ (π γ)) (b γ) (c γ) * Y * (mulMembership (castMatrix ℚ (π γ)) (b γ) (c γ))⁻¹ - Y)
-def HImageDisjointSubmoduleCondition : Prop := SubringSubalgebraCondition → CharZeroSymplecticGroupCondition → TorsionPointsImpl → BinaryPolynomialIsAlgClosedCondition → SubmoduleAdjoinCondition
+def HImageDisjointSubmoduleCondition : Prop := SubringSubalgebraCondition → CharZeroSymplecticGroupCondition → MatrixCoeffAlgebraHopf → BinaryPolynomialIsAlgClosedCondition → SubmoduleAdjoinCondition
 
 end OptimalSubvarieties.UniformizingMaps

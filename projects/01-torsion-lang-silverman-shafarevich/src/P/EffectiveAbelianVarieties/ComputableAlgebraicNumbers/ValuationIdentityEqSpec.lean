@@ -77,10 +77,10 @@ theorem commuteInProof.aevalEqRange [Fintype κ] {P : (κ → K) → K → Prop}
   · exact Or.inr e
   · exact Or.inl ((k' x z).2 ⟨c, hc, fun i => h3 i z, by rwa [h4]⟩)
 
-theorem relativeInequalityAtComputable [Finite ι] {P : A → (ι → K) → K → Prop}
-    (h : IsHomogeneousCondition (Ω := fun _ => K) (RelativeInequalityAt ε) fun a _ (x : Option ι → K) => P a (fun k => x (some k)) (x none))
+theorem singletonFamilyComputable [Finite ι] {P : A → (ι → K) → K → Prop}
+    (h : IsHomogeneousCondition (Ω := fun _ => K) (singletonFamily ε) fun a _ (x : Option ι → K) => P a (fun k => x (some k)) (x none))
     {n : A → ℕ} (hn : Computable n) :
-    IsHomogeneousCondition (Ω := fun _ => K) (RelativeInequalityAt ε) fun a _ x => {y | P a x y}.encard ≤ n a := by
+    IsHomogeneousCondition (Ω := fun _ => K) (singletonFamily ε) fun a _ x => {y | P a x y}.encard ≤ n a := by
   refine (IsHomogeneousCondition.card (P := fun a _ x (y : Unit → K) => P a x (y ()))
     (h.reindexImpl fun o => (o.elim (.inr ()) .inl : ι ⊕ Unit)) hn).congr fun a _ x =>
     iff_of_eq (congrArg (· ≤ _) ?_)
@@ -116,18 +116,18 @@ theorem elimBound_18 {Q : ComputableAlgebraicNumbers.K.ValuationSubmonoidConditi
     · exact .inr (le_trans (Set.encard_le_encard fun y hy c => hy (.inl c)) (a.trans le_self_add))
 
 theorem IsHomogeneousCondition.adjoinIntegralClosure [Finite ι] {P : A → (ι → K) → K → Prop}
-    (h : IsHomogeneousCondition (Ω := fun _ => K) (RelativeInequalityAt ε) fun a _ (x : Option ι → K) => P a (fun k => x (some k)) (x none)) :
-    IsHomogeneousCondition (Ω := fun _ => K) (RelativeInequalityAt ε) fun a _ x => {y | P a x y}.Finite := by
+    (h : IsHomogeneousCondition (Ω := fun _ => K) (singletonFamily ε) fun a _ (x : Option ι → K) => P a (fun k => x (some k)) (x none)) :
+    IsHomogeneousCondition (Ω := fun _ => K) (singletonFamily ε) fun a _ x => {y | P a x y}.Finite := by
   obtain ⟨n, n1, n2Impl⟩ := affineHeightIdeal.matrixIdentity_54 (r := fun a (n : ℕ) =>
       ∀ x, {y | P a x y}.encard ≤ n ∨ {y | ¬ P a x y}.encard ≤ n)
-    (IsHomogeneousCondition.decide (ε := ε) (.instLogDetMax_2 (relativeInequalityAtComputable (P := fun a : A × ℕ => P a.1) (h.comp .fst) .snd)
-      (relativeInequalityAtComputable (P := fun (a : A × ℕ) x y => ¬ P a.1 x y) (h.comp .fst).negDotProduct .snd))) fun a => by
+    (IsHomogeneousCondition.decide (ε := ε) (.instLogDetMax_2 (singletonFamilyComputable (P := fun a : A × ℕ => P a.1) (h.comp .fst) .snd)
+      (singletonFamilyComputable (P := fun (a : A × ℕ) x y => ¬ P a.1 x y) (h.comp .fst).negDotProduct .snd))) fun a => by
     obtain ⟨Q, -, hQ, eQImpl⟩ := IsHomogeneousCondition.lift h
     obtain ⟨n, hn⟩ := elimBound_18 (hQ a) ε
     refine ⟨n, fun x => ?_⟩
     have : ∀ y, P a x y ↔ Q a K ε fun o => o.elim y x := fun y => eQImpl a ⟨⟩ fun o => o.elim y x
     simpa only [this] using hn x
-  refine (relativeInequalityAtComputable h n1).congr fun a _ x => ⟨Set.finite_of_encard_le_coe, fun f => ?_⟩
+  refine (singletonFamilyComputable h n1).congr fun a _ x => ⟨Set.finite_of_encard_le_coe, fun f => ?_⟩
   exact (n2Impl a x).resolve_right fun c => Set.infinite_univ
     ((f.union (Set.finite_of_encard_le_coe c)).subset fun y _ => em _)
 
@@ -191,11 +191,11 @@ theorem algebraicNumbersGtAlgebraMap {σ : Type} [Fintype σ] (S : Finset (MvPol
     exact List.mem_cons_self
 
 theorem valuationIdentityEqSpec [Fintype ι] {P : A → (ι → AlgebraicNumbers) → Prop}
-    (h : IsHomogeneousCondition (Ω := fun _ => AlgebraicNumbers) (RelativeInequalityAt (RingHom.id AlgebraicNumbers)) fun a _ x => P a x) (k : ∀ a, ∃ x, P a x) :
+    (h : IsHomogeneousCondition (Ω := fun _ => AlgebraicNumbers) (singletonFamily (RingHom.id AlgebraicNumbers)) fun a _ x => P a x) (k : ∀ a, ∃ x, P a x) :
     ∃ x : A → ι → AlgebraicNumbers, (∀ j, Computable (x · j)) ∧ ∀ a, P a (x a) := by
   obtain ⟨l, l1, l2Impl⟩ := affineHeightIdeal.matrixIdentity_54
     (r := fun a (l : List AlgebraicNumbers) => P a fun j => l.getD (Fintype.equivFin ι j) 0)
-    (IsHomogeneousCondition.relativeInequalityAtEmpty (ε := RingHom.id AlgebraicNumbers) ((h.comp (g := fun a : A × List AlgebraicNumbers => a.1) .fst).subst
+    (IsHomogeneousCondition.singletonFamilyEmpty (ε := RingHom.id AlgebraicNumbers) ((h.comp (g := fun a : A × List AlgebraicNumbers => a.1) .fst).subst
       fun j => matrixInProof_24.coeffEqSupport (c := fun a : A × List AlgebraicNumbers => a.2.getD (Fintype.equivFin ι j) 0)
         (by simp only [Algebra.algebraMap_self, RingHom.id_apply]; fun_prop))) fun a => by
     obtain ⟨x, hx⟩ := k a

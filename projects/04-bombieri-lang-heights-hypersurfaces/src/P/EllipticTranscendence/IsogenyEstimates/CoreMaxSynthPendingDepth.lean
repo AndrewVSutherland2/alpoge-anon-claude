@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.DifferentialElimination.VarsCore
 import P.EllipticTranscendence.DifferentialElimination.Transfer
 import P.EllipticTranscendence.DifferentialElimination.LamInlInr

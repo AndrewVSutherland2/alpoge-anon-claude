@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.E.elimInr
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits Arithmetic.E
 
-def submoduleInProof_313 (g : subgroupEquiv) : MixedSampleSpace ≃ᵐ MixedSampleSpace where
+def submoduleInProof_313 (g : mixedRenamingGroup) : MixedSampleSpace ≃ᵐ MixedSampleSpace where
   toEquiv := g.1.symm
   measurable_toFun := measurableSubmodule g⁻¹
   measurable_invFun := measurableSubmodule g

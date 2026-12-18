@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 open MeasureTheory Set
 
-namespace ProjectiveVarieties.Hodge.BinaryPolynomialImpl
+namespace ProjectiveVarieties.Hodge.ChartPullback
 
 theorem integralIdentity_37 {X F : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {μ : Measure X} {A T : Set X} (hT : IsOpen T) (h : A ⊆ T) {f g : X → F} (e : ∀ y ∈ T, f y = g y) :
@@ -57,4 +57,4 @@ theorem measurableSetLeVolume {X Y ι : Type} [TopologicalSpace X] [TopologicalS
   have k := key Finset.univ univ MeasurableSet.univ fun y _ => (evalEqFderiv y).imp fun l hl => ⟨Finset.mem_univ l, hl⟩
   rwa [preimage_univ, Measure.restrict_univ, Measure.restrict_univ] at k
 
-end ProjectiveVarieties.Hodge.BinaryPolynomialImpl
+end ProjectiveVarieties.Hodge.ChartPullback

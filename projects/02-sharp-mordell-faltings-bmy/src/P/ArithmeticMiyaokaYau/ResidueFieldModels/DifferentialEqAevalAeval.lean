@@ -47,7 +47,7 @@ theorem totalDegreeEqAeval_2 (I p : Ideal B) [p.IsPrime] (x : B) (h : ∀ (n : �
     fun h => Set.disjoint_left.1 h3 h (Submonoid.mem_sup_left (Submonoid.mem_powers x))⟩
 
 theorem idealNeZero [IsDomain B] [IsNoetherianRing B] {k : Type} [Field k] (δ : Derivation ℤ B B) (e : B →+* k) {π : B}
-    (h0 : δ ≠ 0) (hAlgebraMapNeZero_2 : π ≠ 0) (h1 : δ π = 0) (h2 : e π = 0) (h3 : (Ideal.span {π}).IsRadical)
+    (h0 : δ ≠ 0) (argumentInProof_406 : π ≠ 0) (h1 : δ π = 0) (h2 : e π = 0) (h3 : (Ideal.span {π}).IsRadical)
     (h4 : ∀ a : k, ∃ q : ℕ, (q : k) = 0 ∧ a ^ q = a) :
     (∃ q : Ideal B, q.IsPrime ∧ q ≤ RingHom.ker e ∧ π ∈ q ∧ ∃ x ∉ q, e x = 0) ∧
       ∃ q : Ideal B, q.IsPrime ∧ q ≤ RingHom.ker e ∧ π ∉ q ∧ ∃ b ∈ q, b ≠ 0 := by
@@ -90,7 +90,7 @@ theorem idealNeZero [IsDomain B] [IsNoetherianRing B] {k : Type} [Field k] (δ :
     | succ n ih =>
       obtain ⟨u, hu⟩ := Ideal.mem_span_singleton.1 h
       obtain ⟨w, rfl⟩ := Ideal.mem_span_singleton.1 (b3Impl u (Ideal.mem_span_singleton.2 ⟨π ^ n * s, by rw [← hu]; ring⟩))
-      exact ih (Ideal.mem_span_singleton.2 ⟨w, mul_left_cancel₀ hAlgebraMapNeZero_2 (by linear_combination hu)⟩)
+      exact ih (Ideal.mem_span_singleton.2 ⟨w, mul_left_cancel₀ argumentInProof_406 (by linear_combination hu)⟩)
   exact ⟨q, q1Impl, q3Impl, q4Impl, b, q2Impl (Ideal.subset_span rfl), fun h => primrecGtPair (p2 (b3Impl x (by simp [h])))⟩
 
 end ZModTailDistSigData
@@ -117,8 +117,8 @@ theorem differentialEqAevalAeval : MvPolynomialReflMoveIntegerCases := by
       obtain ⟨t, ht⟩ := hx
       have h2 := hd t
       obtain ⟨u, w, hw, rfl⟩ := IsFractionRing.div_surjective (A := B) t
-      have finsuppStrictBound : algebraMap B K₀ w ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hw
-      rw [ht, X.hD, isDiscreteValuationRingHrest.valueEqZero_165 d finsuppStrictBound (div_mul_cancel₀ _ finsuppStrictBound) (h1 u) (h1 w), map_zero] at h2
+      have argumentInProof_399 : algebraMap B K₀ w ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hw
+      rw [ht, X.hD, isDiscreteValuationRingHrest.valueEqZero_165 d argumentInProof_399 (div_mul_cancel₀ _ argumentInProof_399) (h1 u) (h1 w), map_zero] at h2
       exact one_ne_zero h2)
     (fun h => hπ.ne_zero (Subtype.ext ((_root_.map_eq_zero (algebraMap F K₀)).1 (congrArg Subtype.val h))))
     (Subtype.ext (div_eq_zero_iff.2 (.inl (d.map_algebraMap π))))

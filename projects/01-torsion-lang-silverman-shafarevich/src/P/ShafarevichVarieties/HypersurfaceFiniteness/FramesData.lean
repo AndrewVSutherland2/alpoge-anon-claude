@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.AlternantForms.DeriveConstantRatioFlowData
-import P.ShafarevichVarieties.HypersurfaceFiniteness.ExplicitBounds
+import P.ShafarevichVarieties.HypersurfaceFiniteness.HyperbolicityInputs
 
 noncomputable section
 
@@ -33,7 +33,7 @@ structure FramesData : Prop where
   smoothHypersurfacesQuantitative_2 : InrGtFlowData → CharZeroAevalCondition → ValuationSubringSubgroupCondition → CharZeroValuationSubringCondition_16 → CharZeroIdealCondition_3 → AddSubmonoidEtaleCoordinates → MvPolynomialIsHomogeneousCondition_6 → SmoothHypersurfaces.CoeffEvalCondition →
     ∀ a b, 0 < a → ProjectiveVarietiesCondition_4 a b → MvPolynomialIdealCondition_3 a b
 
-theorem szpiro {a b : ℕ} (ha : 0 < a) (hm : ProjectiveVarietiesCondition_4 a b) (f : SmoothHypersurfaces.TangentTangentSmoothHypersurfaces) (y : SmoothHypersurfaces.FramesData) (z : SmoothHypersurfaces.ExplicitBoundsImpl)
+theorem szpiro {a b : ℕ} (ha : 0 < a) (hm : ProjectiveVarietiesCondition_4 a b) (f : SmoothHypersurfaces.TangentTangentSmoothHypersurfaces) (y : SmoothHypersurfaces.FramesData) (z : SmoothHypersurfaces.HyperbolicityInputs)
     (subringInProof_22 : PtsDetIdentityCondition) (decreasingByInProof : SmoothHypersurfaces.Hodge.ContinuousOnMetricCondition) (l : SmoothHypersurfacesCramerRadicalData) (m : TangentTangentSmoothHypersurfaces) (t : DeriveConstantRatioFlowData) (x : FramesData) :
     (NumberFieldHeightOneSpectrum_2 a b ∧ SzpiroImpl a b) ∧ MvPolynomialIdealCondition_3 a b :=
   have coeffIffRange := y.reg z.evaluation f.smoothHypersurfaces

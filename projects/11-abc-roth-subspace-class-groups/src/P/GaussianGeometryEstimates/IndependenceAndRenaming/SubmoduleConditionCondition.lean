@@ -7,48 +7,48 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 
 variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ}
 
-def DisjointRenamingCondition_2 (I : Finset MixedAlphabetIndex) (g : subgroupEquiv) : Prop := ∃ K : Finset MixedAlphabetIndex, Disjoint I K ∧ Renaming g.1 K
+def DisjointRenamingCondition_2 (I : Finset MixedAlphabetIndex) (g : mixedRenamingGroup) : Prop := ∃ K : Finset MixedAlphabetIndex, Disjoint I K ∧ Renaming g.1 K
 
 def SubmoduleResCondition (S : RootAckPrimesLogSizesData d n) (I : Finset MixedAlphabetIndex) (y : A.M.F) (e m : ℝ) : Prop :=
   S.PrimesCardCondition_2 m fun P => ∃ (Γ : Type) (E : MixedSampleSpace → Γ) (w : (A.res P).M.F), Indep E (ResidueGeometry.submoduleSize I) ∧
-    (∀ h : subgroupEquiv, moveVar h E = E → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e
+    (∀ h : mixedRenamingGroup, moveVar h E = E → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e
 
 def NatDegreeBoundedDegreeCondition_2 (S : RootAckPrimesLogSizesData d n) {σ : Type} [Fintype σ] [DecidableEq σ] (F : σ → submoduleInProof_63) (y :
     A.M.F)
     (e p m : ℝ) : Prop :=
   S.PrimesCardCondition_2 m fun P => ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), ZModCondition_2 ((P : ℕ) ^ n) F E p →
-    ∃ w : (A.res P).M.F, (∀ h : subgroupEquiv, (∀ α, moveVar h (E α) = E α) → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e
+    ∃ w : (A.res P).M.F, (∀ h : mixedRenamingGroup, (∀ α, moveVar h (E α) = E α) → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e
 
 def SubmoduleZModCondition_30 (S : RootAckPrimesLogSizesData d n) {σ : Type} [Fintype σ] [DecidableEq σ] (I : Finset MixedAlphabetIndex)
-    (F : σ → submoduleInProof_63) (g : subgroupEquiv) (p m : ℝ) : Prop :=
+    (F : σ → submoduleInProof_63) (g : mixedRenamingGroup) (p m : ℝ) : Prop :=
   S.PrimesCardCondition_2 m fun P => ∃ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), ZModCondition_2 ((P : ℕ) ^ n) F E p ∧
     Indep (fun ω α => moveVar g⁻¹ (E α) ω) (ResidueGeometry.submoduleSize I)
 
 structure NumberFieldOrderReductionCondition (S : RootAckPrimesLogSizesData d n) (I : Finset MixedAlphabetIndex) (Φ : A.M.F → ℝ) (a a' μ : ℝ) : Prop where
   box : ∀ y z : A.M.F, S.NumberFieldLogHeightCondition_3 y → S.NumberFieldLogHeightCondition_3 z → Φ y + Φ z - μ ≤ Φ (y ⊞₂ z)
-  inv : ∀ (g : subgroupEquiv) (y : A.M.F), DisjointRenamingCondition_2 I g → S.NumberFieldLogHeightCondition_3 y → Φ y - a' * radius y.shiftByNegFirstMoment ≤ Φ (g • y)
+  inv : ∀ (g : mixedRenamingGroup) (y : A.M.F), DisjointRenamingCondition_2 I g → S.NumberFieldLogHeightCondition_3 y → Φ y - a' * radius y.shiftByNegFirstMoment ≤ Φ (g • y)
   le : ∀ y : A.M.F, S.NumberFieldLogHeightCondition_3 y → Φ y ≤ a * radius y.shiftByNegFirstMoment
 
 def SubmoduleSubgroupEquivCondition_12 : Prop :=
-  ∀ {Γ : Type} (E : MixedSampleSpace → Γ) (I K K' : Finset MixedAlphabetIndex) (g : subgroupEquiv), Disjoint I (K ∪ K') → Disjoint K' K →
+  ∀ {Γ : Type} (E : MixedSampleSpace → Γ) (I K K' : Finset MixedAlphabetIndex) (g : mixedRenamingGroup), Disjoint I (K ∪ K') → Disjoint K' K →
     DependsOn E ((I ∪ K : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) → ResidueGeometry.EquivPermCondition g K K' →
       Indep E (ResidueGeometry.submoduleSize I) →
     Indep (moveVar g E) E ∧ Indep (ResidueGeometry.pairVariables (moveVar g E) E) (ResidueGeometry.submoduleSize I)
 
 def MetricSpaceMulActionCondition_2 : Prop :=
-  ∀ {X : Type} [MetricSpace X] [MulAction subgroupEquiv X] [IsIsometricSMul subgroupEquiv X] {Γ : Type} (E : MixedSampleSpace → Γ)
-    (w : X) (g g' : subgroupEquiv), (∀ h : subgroupEquiv, moveVar h E = E → h • w = w) → Indep (moveVar g E) E →
+  ∀ {X : Type} [MetricSpace X] [MulAction mixedRenamingGroup X] [IsIsometricSMul mixedRenamingGroup X] {Γ : Type} (E : MixedSampleSpace → Γ)
+    (w : X) (g g' : mixedRenamingGroup), (∀ h : mixedRenamingGroup, moveVar h E = E → h • w = w) → Indep (moveVar g E) E →
     Indep (moveVar g' E) E → dist w (g • w) = dist w (g' • w)
 
 def SubgroupEquivDisjointCondition_2 : Prop :=
-  ∀ {A : ArithmeticGaussianGeometry} (y : A.M.F), A.IsFiniteStepGenerated y → ∀ N : Finset MixedAlphabetIndex, ∃ (g : subgroupEquiv)
+  ∀ {A : ArithmeticGaussianGeometry} (y : A.M.F), A.IsFiniteStepGenerated y → ∀ N : Finset MixedAlphabetIndex, ∃ (g : mixedRenamingGroup)
     (N' : Finset MixedAlphabetIndex), Disjoint N N' ∧ dist y (g • y) ^ 2 = 2 * radius y.shiftByNegFirstMoment ^ 2 ∧
     ∀ {Γ : Type} (E : MixedSampleSpace → Γ), DependsOn E (N : Set MixedAlphabetIndex) → DependsOn (moveVar g E) (N' : Set MixedAlphabetIndex)
 
 def RootAckCardCondition : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : RootAckPrimesLogSizesData d n) (I : Finset MixedAlphabetIndex) (y : A.M.F) (e m : ℝ),
     S.NumberFieldLogHeightCondition_3 y → SubmoduleResCondition S I y e m → 0 ≤ e → m + 2 * S.rootAck_2 < S.idealNeZero.card →
-    ∃ g : subgroupEquiv, DisjointRenamingCondition_2 I g ∧ radius (y ⊞₂ g • y).shiftByNegFirstMoment ≤ Real.sqrt 2 * radius y.shiftByNegFirstMoment + (4 * e +
+    ∃ g : mixedRenamingGroup, DisjointRenamingCondition_2 I g ∧ radius (y ⊞₂ g • y).shiftByNegFirstMoment ≤ Real.sqrt 2 * radius y.shiftByNegFirstMoment + (4 * e +
         S.dimCondition_2) ∧
       SubmoduleResCondition S I (y ⊞₂ g • y) (2 * e + S.dimCondition_2) (m + S.rootAck_2)
 
@@ -78,7 +78,7 @@ def NeZeroSubmoduleCondition_13 : Prop :=
 
 def SubgroupEquivCondition_4 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : RootAckPrimesLogSizesData d n) {σ : Type} [Fintype σ] [DecidableEq σ]
-    (I : Finset MixedAlphabetIndex) (F : σ → submoduleInProof_63) (g : subgroupEquiv) (y : A.M.F) (e p m m' : ℝ), NatDegreeBoundedDegreeCondition_2 S F y e p m
+    (I : Finset MixedAlphabetIndex) (F : σ → submoduleInProof_63) (g : mixedRenamingGroup) (y : A.M.F) (e p m m' : ℝ), NatDegreeBoundedDegreeCondition_2 S F y e p m
         →
     SubmoduleZModCondition_30 S I F g p m' → SubmoduleResCondition S I (g⁻¹ • y) e (m + m')
 

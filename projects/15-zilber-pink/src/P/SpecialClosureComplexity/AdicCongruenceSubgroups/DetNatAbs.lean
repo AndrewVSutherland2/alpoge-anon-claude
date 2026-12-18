@@ -16,7 +16,7 @@ variable {n m : ℕ} {K a : Type} [Field K]
 end
 theorem detNatAbs_6 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] [SizedSubringUnivDescPochhammerClass] (hA : SiegelModularVarieties.F.SubfieldCountableCondition) (hB : NumberFieldIsTotallyRealCondition) : PureShimura.AdicIndexBounds.T.NumberFieldSubringCondition_2 := by
   classical
-  refine fun D sD f => ⟨((isKillingDistinct D.L ℤ).det.natAbs + 1) * (D.n * f + 1), fun F _ ε tr hf subtypeEqA id ε0 hε sc => ?_⟩
+  refine fun D sD f => ⟨((killingMatrix D.L ℤ).det.natAbs + 1) * (D.n * f + 1), fun F _ ε tr hf subtypeEqA id ε0 hε sc => ?_⟩
   choose x hx using fun φ : F →+* ℂ => (hA F.toSubfield (Module.finBasis ℚ F).equivFun.injective.countable).1 φ
   haveI : IsTotallyReal F := ⟨fun v => InfinitePlace.isReal_iff.2 (ComplexEmbedding.isReal_iff.2 (RingHom.ext fun z =>
     (tr.2 _ (hx v.embedding z ▸ (tr.2 z z.2 _).1) (.refl ℂ)).2))⟩
@@ -32,9 +32,9 @@ theorem detNatAbs_6 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
         rw [map_div₀]; exact (div_eq_iff hj).2 (congrFun (congrFun e i) j)
       exact ⟨(ε * Y) i j / ε i j, aEqB_10 (algebraMap F ℂ) (e.trans (Matrix.ext fun a b => by
         rw [← this]; exact (map_mul (algebraMap F ℂ) _ _).symm))⟩
-  have k1Impl : (isKillingDistinct D₁.L ℂ).det ≠ 0 := PureShimura.L.detNeZero D₁.mem
-  obtain ⟨J, hInsertEqImage, finiteIndexInProof_19⟩ : ∃ J, IntegralBoundLieCondition F J ∧ isKillingDistinct D₁.L ℂ * J = (P.map (algebraMap F ℂ))ᵀ * isKillingDistinct D.L ℂ :=
-    ⟨((isKillingDistinct D₁.L F)⁻¹ * (Pᵀ * isKillingDistinct D.L F)).map (algebraMap F ℂ), fun i j => Subtype.prop _, by
+  have k1Impl : (killingMatrix D₁.L ℂ).det ≠ 0 := PureShimura.L.detNeZero D₁.mem
+  obtain ⟨J, hInsertEqImage, finiteIndexInProof_19⟩ : ∃ J, IntegralBoundLieCondition F J ∧ killingMatrix D₁.L ℂ * J = (P.map (algebraMap F ℂ))ᵀ * killingMatrix D.L ℂ :=
+    ⟨((killingMatrix D₁.L F)⁻¹ * (Pᵀ * killingMatrix D.L F)).map (algebraMap F ℂ), fun i j => Subtype.prop _, by
       rw [← aevalMatrixEq (algebraMap F ℂ), ← ofRealIdentity_4, mul_nonsing_inv_cancel_left _ _ (PureShimura.L.detNeZero D₁.mem).isUnit, ofRealIdentity_4, aevalMatrixEq]; rfl⟩
   have hEvalDistinctEqPull : IntegralBoundLieCondition F (P.map (algebraMap F ℂ)) := fun i j => Subtype.prop _
   have S : ∑ σ ∈ Finset.univ.image x, (J * P.map (algebraMap F ℂ)).map σ = 1 := addIdentity_21 k1Impl <| by
@@ -46,7 +46,7 @@ theorem detNatAbs_6 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
     ⟨Finset.mem_image_of_mem _ (Finset.mem_univ _), fun z m => (hx ((σ : ℂ →+* ℂ).comp (algebraMap F ℂ)) ⟨z, m⟩).symm⟩, fun τ ⟨p, r⟩ => by
       obtain ⟨φ, -, rfl⟩ := Finset.mem_image.1 p
       exact congrArg x (RingHom.ext fun z => (hx φ z).symm.trans (r z z.2).symm)⟩
-  have submoduleExpIdentity_5 : ∀ i k, IsIntegral ℤ ((discr F : ℂ) * (isKillingDistinct D.L ℂ * P.map (algebraMap F ℂ)) i k) := fun i k => by
+  have submoduleExpIdentity_5 : ∀ i k, IsIntegral ℤ ((discr F : ℂ) * (killingMatrix D.L ℂ * P.map (algebraMap F ℂ)) i k) := fun i k => by
     rw [← aevalMatrixEq (algebraMap F ℂ), ← ofRealIdentity_4, ← map_intCast (algebraMap F ℂ), map_apply, ← map_mul]
     exact (totalDegreeIffEval i k).map (algebraMap F ℂ).toIntAlgHom
   have resInProof_5 (z) (m : z ∈ F) : ∃ ω ∈ cenImpl D₁.L ℚ, P.map (algebraMap F ℂ) * matrixInProof_8 ω = z • P.map (algebraMap F ℂ) :=
@@ -83,17 +83,17 @@ theorem detNatAbs_6 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
   have hValuationSubringGtPowerSeries : J * J' * J = J := by rw [Matrix.mul_assoc, jjImpl, mulIdentity_28]
   have a1 (y) : J' * ad D₁.L ℂ (J *ᵥ y) = ad D.L ℂ y * J' := by rw [varLocalHeight, mulVec_mulVec, jjImpl, depIdentity_8 hε, hε, Matrix.mul_assoc, e1]
   have a2 (y) : ad D₁.L ℂ (J *ᵥ y) * J = J * ad D.L ℂ y := by rw [ja, mulVec_mulVec, jjImpl, depIdentity_8 hε, ← Matrix.mul_assoc, mulIdentity_28]
-  have z0 (D : Dt) : 0 < (isKillingDistinct D.L ℤ).det.natAbs := Int.natAbs_pos.2 fun z => PureShimura.L.detNeZero (R := ℚ) D.mem
-    ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
-  have p0 : 0 < (discr F).natAbs * (isKillingDistinct D.L ℤ).det.natAbs := Nat.mul_pos (Int.natAbs_pos.2 (discr_ne_zero F)) (z0 D)
+  have z0 (D : Dt) : 0 < (killingMatrix D.L ℤ).det.natAbs := Int.natAbs_pos.2 fun z => PureShimura.L.detNeZero (R := ℚ) D.mem
+    ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
+  have p0 : 0 < (discr F).natAbs * (killingMatrix D.L ℤ).det.natAbs := Nat.mul_pos (Int.natAbs_pos.2 (discr_ne_zero F)) (z0 D)
   replace n1 : D₁.n + 1 ≤ D.n * f + 1 := Nat.succ_le_succ (n1.trans (Nat.mul_le_mul_left _ (by convert hf)))
-  refine ⟨D₁, (isKillingDistinct D₁.L ℤ).det.natAbs * ((discr F).natAbs * (isKillingDistinct D.L ℤ).det.natAbs),
+  refine ⟨D₁, (killingMatrix D₁.L ℤ).det.natAbs * ((discr F).natAbs * (killingMatrix D.L ℤ).det.natAbs),
     (Nat.le_succ _).trans (n1.trans (Nat.le_mul_of_pos_left _ (Nat.succ_pos _))), (Nat.mul_le_mul_right _ dt).trans ?_,
     ⟨⟨ι, J, J', m, O, X, _, ⟨s1, Nat.mul_pos (z0 D₁) p0, ⟨toAffinePoint.1, toAffinePoint.2.1, toAffinePoint.2.2.1, toAffinePoint.2.2.2.1, toAffinePoint.2.2.2.2.1.trans
       (Int.ofNat_le.2 (Nat.le_mul_of_pos_right _ p0)), toAffinePoint.2.2.2.2.2⟩, Int.natAbs_dvd_natAbs.1 (dvd_mul_right _ _), ci⟩, one,
       ⟨jjImpl, mulIdentity_28, e1, by rw [Matrix.mul_assoc, e2, mulIdentity_28], evalInProof, fun ω c => ?_, fun y => ?_⟩, hInsertEqImage, hEvalDistinctEqPull,
       mulCommCastMul ?_ (detNatAbs_3 (L := D₁.L) (d := discr F) fun i j => ?_), mulCommCastMul ?_ (detNatAbs_3 submoduleExpIdentity_5), fun σ => ⟨or σ, U σ⟩, S⟩⟩⟩
-  · rw [← pow_succ, pow_mul, pow_succ' _ (isKillingDistinct D.L ℤ).det.natAbs]
+  · rw [← pow_succ, pow_mul, pow_succ' _ (killingMatrix D.L ℤ).det.natAbs]
     exact (Nat.pow_le_pow_left (Nat.mul_le_mul (Nat.le_add_right _ 2) (Nat.lt_pow_self (by omega)).le) _).trans
       (Nat.pow_le_pow_right (by positivity) n1)
   · obtain ⟨z, e⟩ := sc (J' * ω * J) fun y => by

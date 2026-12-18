@@ -70,7 +70,7 @@ theorem frameInProof.aMemSubmodule_6 (F : frameInProof) {𝔨 : Lie g} {B : Subm
     mul_nonsing_inv _ d, mul_one] at k
   exact k
 
-theorem frameInProof.unfoldTransposeMul (F : frameInProof) (logLeMul : ModelSequenceOfBlowupsCondition) (lieInProof_5 : IsSymmSubDepCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) {𝔲 : Sub r} (u : IsSymmSubCondition 𝔲) {𝔨 : Lie g}
+theorem frameInProof.unfoldTransposeMul (F : frameInProof) (logLeMul : ModelSequenceOfBlowupsCondition) (lieInProof_5 : IsSymmSubDepCondition) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) {𝔲 : Sub r} (u : IsSymmSubCondition 𝔲) {𝔨 : Lie g}
     {B : Submodule ℚ (OptimalSubvarieties.subringInProof_9 g r ℚ)} (triImpl : ConstVarSaturationData 𝔨 B (subInProof_131 B)) {ε : matrixSymplecticGroup g ℝ} (e2 : εᵀ * J (Fin g) ℝ = J (Fin g) ℝ * ε)
     (k1Impl : ∀ Y ∈ submoduleInProof_2 𝔨, ε * Y = Y) (k2Impl : ∀ b ∈ submoduleMatrix_6 ℝ B, ε * b = b) (k3 : ∀ b ∈ B, analyticAtIdentity 0 0 b 0 ∈ lieInProof_2 (subInProof_28 r) T)
     (matrixIdentityEqToP : ε * ofRealIdentity (rankLeMinpoly T) ∈ submoduleInProof_2 𝔨) (hvImpl : ε * morGt T ∈ submoduleMatrix_6 ℝ B) (w1Impl : SiegelModularVarieties.submoduleSubmodule 𝔨 (rankLeMinpoly T) ⊆ SiegelModularVarieties.submoduleSubmodule (SiegelModularVarieties.subDep (rankLeMinpoly T)) (rankLeMinpoly T))

@@ -104,7 +104,7 @@ theorem arithmeticLeZ (m : ℕ → ℕ)
       linarith
 
 end depInProof_166
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {L V : Type} [DecidableEq L] (p : ℕ) [Fact p.Prime] (dep : L → ℕ) (N : ℝ)
     (y : V → L → ℤ)
 def submoduleSubfield_28 (w : submoduleInProof_6 (Arithmetic.IhCases L V)) : Submodule (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) dep) :=
@@ -132,5 +132,5 @@ theorem qMemSubmoduleSubfield_4 {w : submoduleInProof_6 (Arithmetic.IhCases L V)
     obtain ⟨_, h₃⟩ := submoduleSubfieldIffSubmoduleDep.1 (ih fun x hx => hl x (List.mem_cons_of_mem _ hx))
     exact submoduleSubfieldIffSubmoduleDep.2 ⟨h₁, h₂, h₃⟩
 
-end CMFieldPropertiesImpl
+end Auxiliary
 end ExplicitBounds.DepZMODTheory

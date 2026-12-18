@@ -25,15 +25,15 @@ private theorem sizedInProof {ι : Type} [Fintype ι] [DecidableEq ι] {𝒟 : N
   ⟨h.card_le.trans hg, fun l => boundedDegree_7 (h.bounded l) hg, h.pos,
     boundedDegree h.boundedDegree_26 hg, h.hDvd_2, h.hLeadDivisibility⟩
 
-private theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {k l : ℕ} (existsDenCast : k ≤ l) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {k l : ℕ} (argumentInProof_398 : k ≤ l) (b : ℕ) :
     G^[k] b ≤ G^[l] b :=
   monotone_nat_of_le_succ (f := fun j => G^[j] b)
-    (fun j => by simpa only [Function.iterate_succ_apply'] using bBound_2 hG _) existsDenCast
+    (fun j => by simpa only [Function.iterate_succ_apply'] using bBound_2 hG _) argumentInProof_398
 
-private theorem existsSizedSubmodule (hE : CharZeroExceptionalCondition_2) {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : HeightTransferImpl G)
+private theorem existsSizedSubmodule (hE : CharZeroExceptionalCondition_2) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : AlgebraicTransitivity G)
     (hC : PrimeCharPCondition_92 G) {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F] [CharZero F] {g : ℕ}
     {S : Set (MvPolynomial ι ℤ)} {D : MvPolynomial ι ℤ} {t : ι → F} (hι : card ι ≤ g)
     (hS : BoundedDegreeCondition_7 g S) (hD : Bounded g D) (ht : AevalCondition_7 S t) (hDt : aeval t D ≠ 0)

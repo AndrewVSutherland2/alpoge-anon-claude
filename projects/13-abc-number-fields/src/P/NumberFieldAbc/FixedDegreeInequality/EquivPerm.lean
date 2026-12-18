@@ -171,11 +171,11 @@ theorem eqZeroOrPosInjective : ArithmeticFixedDegreeCondition_48 := by
           (Real.sqrt |(discr F : ℝ)| ^ n * Real.exp (∑ w ∈ T, o w)) :=
           mul_le_mul_of_nonneg_left hcov hA
       _ ≤ _ := mul_le_mul_of_nonneg_right hdetImpl hD.le
-  have differentiableOnEqExp := Real.log_le_log (pow_pos (div_pos hP (pow_pos hc0 _)) _) hmainImpl
+  have argumentInProof_397 := Real.log_le_log (pow_pos (div_pos hP (pow_pos hc0 _)) _) hmainImpl
   rw [Real.log_pow, Real.log_div hP.ne' (pow_pos hc0 _).ne', Real.log_pow,
     Real.log_prod (fun k _ => (hpos k).ne'), Real.log_mul (Real.exp_pos _).ne' hD.ne',
     Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp, Real.log_exp,
-    Real.log_pow, Real.log_sqrt (abs_nonneg _)] at differentiableOnEqExp
+    Real.log_pow, Real.log_sqrt (abs_nonneg _)] at argumentInProof_397
   have hErrBound := realInProof_64 F n (card ι) hn hnm
   rw [← hc] at hErrBound
   have e1 : (finrank ℚ F : ℝ) * (∑ k, Real.log (infinitePlaceInProof_2 M (Pi.single k 1)) - n * Real.log c) =

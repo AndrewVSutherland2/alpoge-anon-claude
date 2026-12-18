@@ -84,21 +84,21 @@ theorem isAlgebraicIntermediateField_8 (h : subringMvPolynomial Ω) {κ : ℂ} (
     field_simp
 
 omit [Fintype ν] in
-theorem siegelGtMul [Finite ν] {τ : ℂ} (h : 0 < τ.im) : subringMvPolynomial (diagonal fun _ : ν => τ) :=
+theorem siegel_diagonal_of_im_pos [Finite ν] {τ : ℂ} (h : 0 < τ.im) : subringMvPolynomial (diagonal fun _ : ν => τ) :=
   ⟨isSymm_diagonal _, by
     rw [diagonal_map Complex.zero_im]
     exact posDef_diagonal_iff.2 fun _ => h⟩
 
 theorem univIdentity_9 {τ : ℂ} (h : 0 < τ.im) : ∃ c : ℂ, c ≠ 0 ∧ ∀ a : V ν, intermediateFieldInProof (diagonal fun _ => τ) a =
     c * ∏ i, intermediateFieldInProof (diagonal fun _ : Unit => τ) (fun _ => a.1 i, fun _ => a.2 i) := by
-  have h₁ := siegelGtMul (ν := Unit) h
-  have h₂ := siegelGtMul (ν := ν) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
+  have h₂ := siegel_diagonal_of_im_pos (ν := ν) h
   let T : ν → V ν →ₗ[ℝ] V Unit := fun i =>
     { toFun a := (fun _ => a.1 i, fun _ => a.2 i)
       map_add' _ _ := rfl
       map_smul' _ _ := rfl }
   have hs : ∀ a b, ∑ i, sym (T i a) (T i b) = sym a b := fun a b => by simp [T, sym, dotProduct]
-  obtain ⟨c, hc⟩ := h₂.isomorphicImpl (OpensDifferentiableAtToMulData.inlMemInr h₂ (k := 1) (fun _ => h₁) (fun _ => h₁.differentiableAtGtTop) T
+  obtain ⟨c, hc⟩ := h₂.exists_eq_smul_theta (OpensDifferentiableAtToMulData.inlMemInr h₂ (k := 1) (fun _ => h₁) (fun _ => h₁.differentiableAtGtTop) T
     (fun i => of fun _ => Pi.single i 1) (fun i a => by ext; simp [T, mapsToIdentity, ofRealIdentity, mulVec])
     (by simpa using hs)) fun l => funext fun a => by
       have e : ∀ i, T i (weierstrassPIdentity l) = weierstrassPIdentity (fun _ => l.1 i, fun _ => l.2 i) := fun i => rfl

@@ -59,7 +59,7 @@ theorem existsExpLtOfLtOfLe
     (hL : PrimeMatrixCondition_3) (hW : PrimeZModCondition_2) (hE : PrimeZModCondition) (hG : PrimeZModCondition_5)
     (hS : PrimeZModCondition_3) (hJImpl : PeriodPairCondition) (hR : PrimeZModCondition_4) (withTopInProof_7 : CorollariesCondition) (hO : AnalyticOrderAtOfComplexCondition)
     (hT : FiniteDimensionalDualCondition) {t : ZMod p} (hp : 37 ≤ p) (ht : t ≠ 0)
-    (hw : MvPolynomialAevalCondition_4 (rootSharpMordellConjecture_3 t) hOMembership_4 hMinpolyIdentity_7) (h1 : hOMembership_4 0 = 1) (hq : hMinpolyIdentity_7 0 = q)
+    (hw : MvPolynomialAevalCondition_4 (diagTOneModP t) hOMembership_4 hMinpolyIdentity_7) (h1 : hOMembership_4 0 = 1) (hq : hMinpolyIdentity_7 0 = q)
     (hwO : ∀ n : ℕ, 0 < n → exp (-2 * π * n / √p) / 1000 ≤ hOMembership_4 n ∧ hOMembership_4 n ≤ 39 * exp (-(n : ℝ) / √p))
     (hValuePos_33 : ∀ n : ℕ, 0 < n →
       exp (-2 * π * n / (p * √p)) / 1000 ≤ hMinpolyIdentity_7 n ∧ hMinpolyIdentity_7 n ≤ 39 * exp (-(n : ℝ) / (p * √p))) :
@@ -76,8 +76,8 @@ theorem existsExpLtOfLtOfLe
   have hsum := hasSumGtExp hp2
     (fun lam hlam => existsLamFinsuppLam hL hW hE hG hS hJImpl hR withTopInProof_7 hO hp ha ha0 lam hlam) ht hw h1 hq
   obtain ⟨m₀, hm₀, hk, w', hw', hrel⟩ := hT (MatrixZModCarrier p)
-    (Submodule.Quotient.mk (matrixZMod_10 q (rootSharpMordellConjecture_3 t)))
-    (fun i => Submodule.Quotient.mk (matrixZMod_11 (rootSharpMordellConjecture_3 t) i)) (expInProof_34 hOMembership_4 hMinpolyIdentity_7)
+    (Submodule.Quotient.mk (matrixZMod_10 q (diagTOneModP t)))
+    (fun i => Submodule.Quotient.mk (matrixZMod_11 (diagTOneModP t) i)) (expInProof_34 hOMembership_4 hMinpolyIdentity_7)
     hpos hsum (3 * p ^ 2) 3 (by norm_num)
   obtain ⟨M₀, hOneBound_23⟩ := hk
   have hM : p ^ 2 ≤ M₀ := by
@@ -85,26 +85,26 @@ theorem existsExpLtOfLtOfLe
     omega
   have hw'' : ∀ i < 3 * M₀, 9999 / 10000 * expInProof_34 hOMembership_4 hMinpolyIdentity_7 i ≤ (w' i : ℝ) ∧
       (w' i : ℝ) ≤ 10001 / 10000 * expInProof_34 hOMembership_4 hMinpolyIdentity_7 i := fun i hi => hw' i (by omega)
-  have hmem : matrixZMod_16 q (rootSharpMordellConjecture_3 t) (3 * M₀) w' ∈ submoduleMatrix_26 p ⊔ submoduleMatrix_27 p := by
+  have hmem : matrixZMod_16 q (diagTOneModP t) (3 * M₀) w' ∈ submoduleMatrix_26 p ⊔ submoduleMatrix_27 p := by
     rw [← Submodule.Quotient.mk_eq_zero, ← hOneBound_23, ← hrel, matrixZMod_16, Submodule.Quotient.mk_add]
     congr 1
     exact (map_sum (submoduleMatrix_26 p ⊔ submoduleMatrix_27 p).mkQ _ _).trans (by simp)
-  have heven : ∀ m X, matrixZMod_16 q (rootSharpMordellConjecture_3 t) (3 * M₀) w' (m, -X) = matrixZMod_16 q (rootSharpMordellConjecture_3 t) (3 * M₀) w' (m, X) := by
+  have heven : ∀ m X, matrixZMod_16 q (diagTOneModP t) (3 * M₀) w' (m, -X) = matrixZMod_16 q (diagTOneModP t) (3 * M₀) w' (m, X) := by
     intro m X
     classical
     simp only [matrixZMod_16, Finsupp.coe_add, Pi.add_apply, Finsupp.finsetSum_apply, Finsupp.smul_apply,
       matrixZModIdentity_30, matrixZModIdentity_36]
-  have hcongrImpl : ∀ m X, matrixZMod_16 q (rootSharpMordellConjecture_3 t) (3 * M₀) w' (m, X) ≠ 0 → (m : ZMod p) = X.det := by
+  have hcongrImpl : ∀ m X, matrixZMod_16 q (diagTOneModP t) (3 * M₀) w' (m, X) ≠ 0 → (m : ZMod p) = X.det := by
     intro m X hNeInProof
     by_contra hc
     apply hNeInProof
     classical
     simp only [matrixZMod_16, Finsupp.coe_add, Pi.add_apply, Finsupp.finsetSum_apply, Finsupp.smul_apply,
       matrixZModIdentity_14, matrixZModEqDet]
-    have hz : ∀ i, ¬(corollariesInProof_32 i = m ∧ DepthCondition (rootSharpMordellConjecture_3 t) i X) := by
+    have hz : ∀ i, ¬(corollariesInProof_32 i = m ∧ DepthCondition (diagTOneModP t) i X) := by
       rintro i ⟨rfl, h, -⟩
       exact hc h.symm
-    have h1 : ¬(0 = m ∧ X.det = 0 ∧ zMod_12 X (rootSharpMordellConjecture_3 t) = 0) := by
+    have h1 : ¬(0 = m ∧ X.det = 0 ∧ zMod_12 X (diagTOneModP t) = 0) := by
       rintro ⟨rfl, h, -⟩
       exact hc (by simp [h])
     have h2 : ¬(0 = m ∧ (0 : Matrix (Fin 2) (Fin 2) (ZMod p)) = X) := by

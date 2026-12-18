@@ -91,8 +91,8 @@ theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) (fromBlocksIdentity : 
     ⟨g', t', u0, u1, hIntegrableEqIntegrableGt, fun α => SzWellFoundedTheory.mono (sz' α) (uniformPointsIffValuationSubring.trans (by rw [Nat.cast_succ]; exact (Nat.lt_floor_add_one _).le))⟩))
   have fin : ((m + 1 : ℕ) : ℝ) ≤ valuationLePow (2 + z + 1 + 2) r (M * Δ) := logInProof_5.ge.trans ((pow_le_pow_left₀ (zero_le_one.trans primrecGtUnpair)
     ((sNeMass primrecGtUnpair (B1Impl z) (logInProof_5.trans (Nat.cast_succ m)) le).trans (matrixIdentity_5 (zero_le_one.trans (B1Impl z)) (l2Impl 2) le_rfl)) 2).trans (finrankEqSubmodule _ 2))
-  obtain ⟨w, finsuppStrictBound, -, hT⟩ := h6Impl _ hF' _ (B1Impl _) fun α => SzWellFoundedTheory.mono (sz α) fin
-  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 finsuppStrictBound.ne'
+  obtain ⟨w, argumentInProof_399, -, hT⟩ := h6Impl _ hF' _ (B1Impl _) fun α => SzWellFoundedTheory.mono (sz α) fin
+  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 argumentInProof_399.ne'
   rw [← ((submoduleInProof_8 s N K _).2.2.2.1 d hF.valueEqZero_17).2.1] at hT
   exact ⟨⟨(w : K) • g.val, (w : K)⁻¹ • (g⁻¹).val, by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ w1Impl, one_smul, Units.mul_inv], by

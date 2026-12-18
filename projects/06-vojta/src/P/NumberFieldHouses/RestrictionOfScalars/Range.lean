@@ -7,7 +7,7 @@ import P.NumberFieldHouses.CandidateOrderBounds.ComputableComputableFactorial
 import P.EffectiveVojtaInequality.FunctionFieldDerivations.AckBounded
 
 namespace Arithmetic.AllDegreesForm.BoundedDegree
-open KeepKeepData NumberField E.LamIdentityAbcStatementCondition
+open KeepKeepData NumberField E.ConstantTowerBounds
 open AbcStatement (tower)
 
 def rangeInProof_91 (k : ℕ) : ℕ := 2 ^ 2 ^ 2 ^ (4 * k + 160)

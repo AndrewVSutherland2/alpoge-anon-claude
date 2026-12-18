@@ -1,6 +1,6 @@
 module
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.SubmoduleExpIdentity
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.IndicatorBelow
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.IdealInclusionLePow
 
 @[expose] public section

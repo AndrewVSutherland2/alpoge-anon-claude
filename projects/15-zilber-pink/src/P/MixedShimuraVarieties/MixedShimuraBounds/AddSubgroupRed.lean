@@ -12,7 +12,7 @@ open MvPolynomial Height PureShimura PureShimura.Z.subringInProof PureShimura.Z.
 open SiegelModularVarieties.F (totalDegreeEqAeval)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast rtImpl ht NotInPrimeSubalgebraCondition submoduleField valueNonneg_2)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition (decreasingByInProof decreasingByNonneg decreasingByIdentity decreasingByBound)
-open PureShimuraBounds (A IsAlgebraicSubringCondition matrixInProof_9 SubmoduleMatrixCondition LstSubgroupCondition ContainsSpecialLinearImpl submoduleCompletion casesZero mvPowerSeries_3 subringInProof)
+open PureShimuraBounds (A IsAlgebraicSubringCondition matrixInProof_9 SubmoduleMatrixCondition LstSubgroupCondition IsLarge submoduleCompletion casesZero mvPowerSeries_3 subringInProof)
 open PureShimuraBounds.ValInvImpTheory (powIdentity_2 coeffEqSupport ad evalGtIdentity finrankEqSubmodule)
 section
 variable {k : snocLast} [NumberField k] {ι : Type} {s : Finset ι} {H : ℝ} {b : ℕ} {x : k}
@@ -135,7 +135,7 @@ theorem addSubgroupRed (a : SubmoduleFrameSubalgebraEmbGraphData) (adjoinIffSubm
     (nm : PureShimuraBounds.ExplicitInequalitiesImpl F S) (red : PureShimuraBounds.SubmoduleIsHomogeneousCondition F) : MixedShimuraBounds.SubringNumberFieldCondition_5 (casesZero F) S := fun D M R sd l y m k _ η powMemAddSubmonoid wittVectorLow hη => by
   have addSubgroupInProof := addGtOne g nm red sd l
   obtain ⟨M0, M3Impl, -⟩ := l
-  have B : ContainsSpecialLinearImpl (F (F R)) := le_trans sd.1 (PureShimuraBounds.Z.matrixEqTrace g (j := 0) (k := 2) (by omega) R)
+  have B : IsLarge (F (F R)) := le_trans sd.1 (PureShimuraBounds.Z.matrixEqTrace g (j := 0) (k := 2) (by omega) R)
   have N : A 30 (F (F R)) ≤ casesZero F R := (PureShimuraBounds.Z.monotoneSubmoduleCompletion g 4 2 R (by omega)).trans (PureShimuraBounds.Z.matrixEqTrace g (by omega) R)
   generalize casesZero F R = Z at N ⊢
   generalize F (F R) = b at addSubgroupInProof B N

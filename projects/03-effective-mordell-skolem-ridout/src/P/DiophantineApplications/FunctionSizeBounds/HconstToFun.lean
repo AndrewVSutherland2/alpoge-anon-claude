@@ -250,8 +250,8 @@ theorem hconstToFun : NumberFieldPointsCondition_3 := by
   · rw [derivativeInProof_23, map_sub, derivative_C, sub_zero]
     rfl
   · refine (injective_iff_map_eq_zero _).2 fun f hf => ?_
-    by_contra rEqZero
-    have hfK : (f : K) ≠ 0 := fun h => rEqZero (Subtype.ext h)
+    by_contra argumentInProof_438
+    have hfK : (f : K) ≠ 0 := fun h => argumentInProof_438 (Subtype.ext h)
     have : Module.Finite F⟮𝓑.t⟯ K := Module.Finite.of_basis 𝓑.ω
     have halg : IsAlgebraic (Algebra.adjoin F {𝓑.t}) (f : K) :=
       (Algebra.IsAlgebraic.isAlgebraic (R := F⟮𝓑.t⟯) (f : K)).restrictScalars _

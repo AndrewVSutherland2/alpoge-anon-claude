@@ -153,7 +153,7 @@ theorem existsLabValuationSubring (hS : PrimesCardCondition_3) : ∃ c : ℕ, �
         ((w.A.pl P).isUnitIffEval ((g.β * sc.T).toNNReal • x Finset.univ)) ≤ Fintype.card σ * (g.β / sc.T) := by
   obtain ⟨c, hc⟩ := hS
   refine ⟨c, ?_⟩
-  intro w sc g hR P hP σ _ _ hσ S hi hSb hf s hs hLogBound_2 qYImpl _ _ hPowBound_79 hLogLeU hAevalEqMapSub differentiableOnEqExp U Yv hUY V hVl hVr hE x hx
+  intro w sc g hR P hP σ _ _ hσ S hi hSb hf s hs hLogBound_2 qYImpl _ _ hPowBound_79 hLogLeU hAevalEqMapSub argumentInProof_397 U Yv hUY V hVl hVr hE x hx
   have hβ := g.hValuePos
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -261,7 +261,7 @@ theorem existsLabValuationSubring (hS : PrimesCardCondition_3) : ∃ c : ℕ, �
         have h2 : (qYImpl j : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne _
         rw [← Real.log_mul h1 h2, Real.exp_log (hpos j)]
       rw [heq]
-      refine Real.exp_le_exp.2 (le_trans ?_ differentiableOnEqExp)
+      refine Real.exp_le_exp.2 (le_trans ?_ argumentInProof_397)
       refine ((Finset.sum_subtype (Finset.univ.erase α) (p := fun β => β ≠ α) (fun β => by simp)
         (fun β => Real.log (hLogBound_2 β) + Real.log (qYImpl β))).symm.le).trans ?_
       exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _) fun β _ _ =>

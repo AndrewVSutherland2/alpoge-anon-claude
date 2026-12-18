@@ -291,7 +291,7 @@ theorem existsSubgroupZModFinsupp {φ : FpDual p} (hφ : IsNonzeroFinitelySuppor
     ∀ d, t ⊆ Finset.range d →
       IsAdaptedBasis g ((Finset.range d).erase i) d (LinearMap.ker φ ⊓ coordSubspace p d) := by
   classical
-  obtain ⟨hConstantCoeffEqZero, hfin⟩ := hφ
+  obtain ⟨argumentInProof_407, hfin⟩ := hφ
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 hfin
   set t := (Finset.range N).filter fun l => φ (Finsupp.single l 1) ≠ 0 with ht
   have hmem : ∀ l, l ∈ t ↔ φ (Finsupp.single l 1) ≠ 0 := fun l => by
@@ -300,7 +300,7 @@ theorem existsSubgroupZModFinsupp {φ : FpDual p} (hφ : IsNonzeroFinitelySuppor
   obtain ⟨i, hi⟩ : t.Nonempty := by
     rw [Finset.nonempty_iff_ne_empty]
     intro h0
-    refine hConstantCoeffEqZero (Finsupp.basisSingleOne.ext fun l => ?_)
+    refine argumentInProof_407 (Finsupp.basisSingleOne.ext fun l => ?_)
     rw [Finsupp.coe_basisSingleOne, LinearMap.zero_apply]
     exact not_not.1 fun h => by simpa [h0] using (hmem l).2 h
   have hInjectiveEqMvPolynomial : φ (Finsupp.single i 1) ≠ 0 := (hmem i).1 hi

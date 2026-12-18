@@ -107,7 +107,7 @@ variable [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {�
 def SubmoduleZModCondition_31 (ξ : SubmoduleZModCarrier W n) (κ : ℝ) : Prop :=
   ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (α γ : A) (j : Fin n)
     (F : Finset (ResidueGeometry.PrimeFieldClosure p)), α ≠ γ → IsUniformLocal (fun ω α => Z α ω) →
-    ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
+    ∃ c, IsTransvectionFamily ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
 
 theorem addMonoidAlgebraEqSupport (hR : BaseSubmoduleZModBotData ζ ξ κ) {A A' σ : Type} [Fintype A] [DecidableEq A] [Fintype A'] [DecidableEq A']
     [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (Z' : A' → MixedSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (WittVectorSubfieldCarrier p))
@@ -118,7 +118,7 @@ theorem addMonoidAlgebraEqSupport (hR : BaseSubmoduleZModBotData ζ ξ κ) {A A'
   exact (pow_left_inj₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1 e
 
 omit [NeZero p] in
-theorem distBound_35 (lim : PrimeSubfieldCondition_2) {x y : W.M.F} {ε : ℝ} (hε : 0 ≤ ε) (h : PrimePowerModules.CondSuccCondition x y ε) :
+theorem distBound_35 (lim : PrimeSubfieldCondition_2) {x y : W.M.F} {ε : ℝ} (hε : 0 ≤ ε) (h : PrimePowerModules.ShiftClose x y ε) :
     dist x y ≤ ε :=
   (lim p W.M fun _ => x).2.2 x y ε W.mass hε h
 
@@ -133,14 +133,14 @@ theorem wittVectorIdentity_108 (lim : PrimeSubfieldCondition_2) (htrImpl : Submo
     (fun _ => matrixInProof_409 hαγ _ matrixInProof_136)
   obtain ⟨c, -, -, B, hB, fib⟩ := hasFDerivAtIdentity E α γ j {t} hαγ hE
   have htBImpl : t ∉ B := Finset.disjoint_singleton_right.1 hB
-  have statement_eq_proof_type : ξ E (matrixInProof_163 α γ t' 1) (arithmeticAllDegreesForm_8 α γ j) =
+  have argumentInProof_159 : ξ E (matrixInProof_163 α γ t' 1) (arithmeticAllDegreesForm_8 α γ j) =
       ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j) :=
     (fib t htBImpl t' ht).1.symm.trans (fib t htBImpl _ (WittVector.teichmuller_coeff_zero p t)).1
   refine eq_of_forall_dist_le fun ε hε => ?_
   obtain ⟨Φ, -, hΦ, -, -, h⟩ := isOpenMemTarget (ε / 2) (half_pos hε)
   have h₁ := distBound_35 lim (half_pos hε).le (h true)
   have h₂ := distBound_35 lim (half_pos hε).le (h false)
-  simp only [ite_true, ite_false, Bool.false_eq_true, matrixIdentity_811, statement_eq_proof_type] at h₁ h₂
+  simp only [ite_true, ite_false, Bool.false_eq_true, matrixIdentity_811, argumentInProof_159] at h₁ h₂
   linarith [dist_triangle_left (ξ Z (matrixInProof_163 α γ t' w) (arithmeticAllDegreesForm_8 α γ j))
     (ξ Z (matrixInProof_163 α γ (WittVector.teichmuller p t) w) (arithmeticAllDegreesForm_8 α γ j))
     (PrimePowerModules.isHomogeneousInProof hΦ (ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j)))]
@@ -190,7 +190,7 @@ theorem tendstoGtAtTop_73 (C : ℝ) : Tendsto (fun k : ℕ => C / ((k : ℝ) + 1
 theorem isAdmissibleEqRange (lim : PrimeSubfieldCondition_2) (htrImpl : SubmoduleZModCondition_4 ξ) (hR : BaseSubmoduleZModBotData ζ ξ κ) (hasFDerivAtIdentity : SubmoduleZModCondition_31 ξ κ)
     {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n))
     (w : Matrix σ A (WittVectorSubfieldCarrier p)) {α γ : σ} (j : Fin n) (F : Finset (ResidueGeometry.PrimeFieldClosure p)) (hαγ : α ≠ γ)
-    (hZImpl : IsUniformLocal (fun ω α => Z α ω)) (hw : OrthonormalCondition w) : ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c := by
+    (hZImpl : IsUniformLocal (fun ω α => Z α ω)) (hw : OrthonormalCondition w) : ∃ c, IsTransvectionFamily ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c := by
   have := countableInProof_15 (p := p)
   have : Denumerable (ResidueGeometry.PrimeFieldClosure p) := (nonempty_denumerable _).some
   have := L2Filtration.completeSpace (L := BinaryForms.submonoidEnd_2 (BinaryForms.Frobenius.ofPerfectRing (ResidueGeometry.PrimeFieldClosure p) p) W.M)

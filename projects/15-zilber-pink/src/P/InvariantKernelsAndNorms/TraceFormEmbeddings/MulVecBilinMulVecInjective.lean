@@ -10,7 +10,7 @@ open Matrix Finset NormedSpace PureShimura.L
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition MatrixRankEvalDistinctSpanData matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition submonoidInProof_5)
 open InvariantKernel.A FixedLocusForms FixedLocusForms.Bc
-open FixedLocusForms.SubmoduleSystem hiding M
+open FixedLocusForms.TraceFormEmbeddings hiding M
 variable {D H H' H₁ : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a f : FlipCondition m ℚ} {z G : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
   {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {φ' : Matrix (Fin H.n) (Fin H'.n) ℚ} {c : MatrixMvPolynomialCondition D.n ℝ} {c' : MatrixMvPolynomialCondition H.n ℝ} {l : FlipCondition D.n ℚ}
 theorem valuationStrictBound {R : Type} [CommRing R] {i j k k' : ℕ} {A : Matrix (Fin i) (Fin k) R} {B : Matrix (Fin k) (Fin j) R}
@@ -169,7 +169,7 @@ theorem adjoinSubgroup {y : MatrixMvPolynomialCondition H.n ℝ} (hy : matrixInP
   refine (mul_assoc _ _ _).symm.trans ((congrArg (· * _) (diagonalEqZero_2 p _)).trans ?_)
   simpa only [neg_mul, mul_neg, mul_assoc] using! congrArg (fun w => -(matrixInProof_6 ψ * w)) this)
 omit u
-variable (inj : Function.Injective (continuousLinearMapProj_2 ρ)) {q : ℕ} (q0 : 0 < q) (dq : ∀ k, q • up ℝ (ρ k) ∈ Λ m) (derivationMvPolynomial : (isKillingDistinct D.L ℤ).det ∣ q)
+variable (inj : Function.Injective (continuousLinearMapProj_2 ρ)) {q : ℕ} (q0 : 0 < q) (dq : ∀ k, q • up ℝ (ρ k) ∈ Λ m) (derivationMvPolynomial : (killingMatrix D.L ℤ).det ∣ q)
 include inj q0 dq derivationMvPolynomial
 theorem powIdentity_103 {x : MatrixMvPolynomialCondition D.n ℝ} (h : continuousLinearMapProj_2 ρ x ∈ Λ m) : ∃ y : MatrixMvPolynomialCondition D.n ℤ, ∀ i, (y i : ℝ) = q ^ 2 * x i := by
   obtain ⟨x, rfl⟩ : ∃ y, isAdicCompleteIdeal y = x := by
@@ -195,15 +195,15 @@ theorem powIdentity_103 {x : MatrixMvPolynomialCondition D.n ℝ} (h : continuou
       rwa [show q • Pi.single k 1 = isAdicCompleteIdeal (q • Pi.single k 1) from funext fun l => by by_cases r : l = k <;> simp [isAdicCompleteIdeal, r], matrixIdentity_12, matrixIdentity_12,
         ← mulIdentity_4] at this)))
   obtain ⟨s, hs⟩ := derivationMvPolynomial
-  refine ⟨s • (isKillingDistinct D.L ℤ).adjugate *ᵥ w, fun i => ?_⟩
-  have e1 : (Int.castRingHom ℚ) ∘ w = isKillingDistinct D.L ℚ *ᵥ (q • x) := funext fun k => (hw k).trans (by
+  refine ⟨s • (killingMatrix D.L ℤ).adjugate *ᵥ w, fun i => ?_⟩
+  have e1 : (Int.castRingHom ℚ) ∘ w = killingMatrix D.L ℚ *ᵥ (q • x) := funext fun k => (hw k).trans (by
     rw [← traceIdentity, smul_dotProduct, single_one_dotProduct, mulVec_smul]; rfl)
-  have e2 := (Int.castRingHom ℚ).map_mulVec (isKillingDistinct D.L ℤ).adjugate w i
-  rw [e1, mulVec_mulVec, show isKillingDistinct D.L ℚ = (isKillingDistinct D.L ℤ).map (Int.castRingHom ℚ) from rfl, ← Matrix.map_mul, adjugate_mul] at e2
-  have e3Impl : (((isKillingDistinct D.L ℤ).adjugate *ᵥ w) i : ℚ) = (isKillingDistinct D.L ℤ).det * (q * x i) := e2.trans (by
+  have e2 := (Int.castRingHom ℚ).map_mulVec (killingMatrix D.L ℤ).adjugate w i
+  rw [e1, mulVec_mulVec, show killingMatrix D.L ℚ = (killingMatrix D.L ℤ).map (Int.castRingHom ℚ) from rfl, ← Matrix.map_mul, adjugate_mul] at e2
+  have e3Impl : (((killingMatrix D.L ℤ).adjugate *ᵥ w) i : ℚ) = (killingMatrix D.L ℤ).det * (q * x i) := e2.trans (by
     rw [smul_one_eq_diagonal, diagonal_map (map_zero _), mulVec_diagonal]; simp)
-  have e4 : (q : ℚ) = (isKillingDistinct D.L ℤ).det * s := by exact_mod_cast hs
-  exact_mod_cast (show ((s * ((isKillingDistinct D.L ℤ).adjugate *ᵥ w) i : ℤ) : ℝ) = ((q ^ 2 * x i : ℚ) : ℝ) by
+  have e4 : (q : ℚ) = (killingMatrix D.L ℤ).det * s := by exact_mod_cast hs
+  exact_mod_cast (show ((s * ((killingMatrix D.L ℤ).adjugate *ᵥ w) i : ℤ) : ℝ) = ((q ^ 2 * x i : ℚ) : ℝ) by
     rw [← Rat.cast_intCast]; congr 1; push_cast; rw [e3Impl, sq]; linear_combination -(q * x i) * e4).trans (by simp [isAdicCompleteIdeal])
 theorem expSymEqIdealIdentity (morSubalgebraEndGt : ∀ x ∈ Λ m, q • ringHomEqSupport ψ x ∈ Λ m) {N : ℕ} (inlInr_2 : 0 < N) {v : FlipCondition m ℝ} (hvImpl : v ∈ Λ m) (hDLeG : G = 1 + (q ^ 4 * N) • v)
     (g1 : ringHomEqSupport ψ G * G = 1) (h : ∀ x, G * continuousLinearMapProj_2 ρ x * ringHomEqSupport ψ G ∈ LinearMap.range (continuousLinearMapProj_2 ρ)) :

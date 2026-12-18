@@ -136,14 +136,14 @@ theorem isTorsionFreeInProof : Module.IsTorsionFree L⟮t⟯ Ω :=
     rw [Algebra.smul_def, mul_eq_zero] at h
     exact h.imp (fun h => (map_eq_zero _).1 h) id
 
-theorem subEqSubmoduleSystem (hB : ElimInrCondition L t) : Normal L⟮t⟯ Ω := by
+theorem normal_adjoin (hB : ElimInrCondition L t) : Normal L⟮t⟯ Ω := by
   have := isTorsionFreeInProof (L := L) (t := t)
   have : IsAlgClosure L⟮t⟯ Ω := ⟨hB.closed, hB.alg⟩
   exact IsAlgClosure.normal _ _
 
 theorem normalIffForallMapLeToNormalMem (hB : ElimInrCondition L t) (M : GenElimCondition L t) (hG : IsGalois L⟮t⟯ M.1)
     (σ : Ω ≃ₐ[L⟮t⟯] Ω) {x : Ω} (hx : x ∈ M.1) : σ x ∈ M.1 := by
-  have := subEqSubmoduleSystem hB
+  have := normal_adjoin hB
   exact (normal_iff_forall_map_le'.1 hG.to_normal σ) ((IntermediateField.mem_map _).2 ⟨x, hx, rfl⟩)
 
 theorem keyInductionOnGt (hM : BothOffVData L t) {ι : Type} (s : Finset ι) (p : ι → FieldPointAbsoluteValueStrictData L t → Prop)

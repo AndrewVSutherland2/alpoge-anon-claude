@@ -24,7 +24,7 @@ theorem submoduleSystemIdentity_44 [DecidableEq ι] [DecidableEq ι'] {t : Matri
     have := subIff_3.1 (submoduleSystemIffArithmeticAction.1 (h₂ hb))
     rwa [arithmeticActionIdentity_8, arithmeticActionIdentity, sub_eq_zero] at this
   refine aEqB fun y => ?_
-  simp only [specIffTop, iffIff, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero,
+  simp only [specIffTop, iffIff, submoduleSystemIffArithmeticAction, directSumIffInl, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero,
     arithmeticActionIdentity_11, zero_add]
   constructor
   · rintro ⟨x, ⟨⟨ha, hK⟩, hb⟩, rfl⟩
@@ -45,7 +45,7 @@ theorem cardBound_68 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t 
     d.rationalMapDegreeDefect S' t' ≤ d.rationalMapDegreeDefect S t + 2 * lamBinEntropy (Fintype.card ι + Fintype.card ι') := by
   classical
   have hK := submoduleSystemDirectSumSubmodules (submoduleSystemSub_6 hS t) hS'
-  have plus := d.matrixEqSubmoduleSystem hS hS' t t' h₃.le
+  have plus := d.rationalMapDegreeDefect_fromCols hS hS' t t' h₃.le
   have hHSIdentity_5 := fromColsEqSubmoduleSystem d hS hS' t t' h₃.ge
   have cut := matrixLeCard d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') (fromCols t t'))
   have snd : fromCols (0 : Matrix ι' ι ℚ) (1 : Matrix ι' ι' ℚ) * mvPolynomialDvdAeval (-g) = fromCols 0 1 := by
@@ -95,15 +95,15 @@ theorem triImpl (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t₁ : 
     rw [e₁, e₂, sub_add_cancel, elimEqX]
   have hkerImpl : directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols (0 : Matrix κ' ι ℚ) t₂) ⊥ = directSumSubspace S (S' ⊓ SubmoduleSystem.Sub.comap t₂ ⊥) :=
     aEqB fun x => by
-      simp only [iffIff, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, and_assoc]
+      simp only [iffIff, submoduleSystemIffArithmeticAction, directSumIffInl, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, and_assoc]
   have top : d.rationalMapDegreeDefect (directSumSubspace S (S' ⊓ SubmoduleSystem.Sub.comap t₂ ⊥)) (fromBlocks t₁ t₃ 0 t₂) =
       d.rationalMapDegreeDefect (directSumSubspace S (S' ⊓ SubmoduleSystem.Sub.comap t₂ ⊥)) (fromCols t₁ t₃) := by
     rw [← fromRowsIdentity_3 d (κ' := κ') (submoduleSystemDirectSumSubmodules hS hK) (fromCols t₁ t₃)]
     refine d.huSubmoduleSystemEq (submoduleSystemDirectSumSubmodules hS hK) fun x hx => ?_
     rw [submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionIdentity_8, arithmeticActionEqElim_2, arithmeticActionEqElim, arithmeticActionIdentity_6, arithmeticActionEqZero, arithmeticActionEqZero,
-      subIff_3.1 (submoduleSystemIffArithmeticAction.1 (directSumSubmodulesIffInl.1 hx).2.2), add_zero, sub_self]
-  have mul := d.submoduleSystemEqSub_2 (submoduleSystemDirectSumSubmodules hS hS') (fromCols (0 : Matrix κ' κ ℚ) 1) (fromBlocks t₁ t₃ 0 t₂)
-  have plus := d.matrixEqSubmoduleSystem hS hK t₁ t₃ (h₁ ▸ le_top)
+      subIff_3.1 (submoduleSystemIffArithmeticAction.1 (directSumIffInl.1 hx).2.2), add_zero, sub_self]
+  have mul := d.rationalMapDegreeDefect_mul (submoduleSystemDirectSumSubmodules hS hS') (fromCols (0 : Matrix κ' κ ℚ) 1) (fromBlocks t₁ t₃ 0 t₂)
+  have plus := d.rationalMapDegreeDefect_fromCols hS hK t₁ t₃ (h₁ ▸ le_top)
   have cut := fromColsLeCard d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hK) (fromCols t₁ t₃))
   simp only [fromCols_mul_fromBlocks, Matrix.zero_mul, Matrix.one_mul, zero_add] at mul
   rw [hkerImpl, top, gEqInl, fromColsEqZero d subInProof_24 subInProof_24, fromColsIdentity d hS hS'] at mul
@@ -113,10 +113,10 @@ theorem submoduleSystemIdentity_47 [DecidableEq ι] [DecidableEq ι'] (t : Matri
     (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t (x • t')) ⊥).map (wittVector_3 ι ι' x) =
       directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t t') ⊥ := by
   have : fromCols t (x • t') = fromCols t t' * wittVector_3 ι ι' x := by simp [fromCols_mul_fromBlocks]
-  rw [this, ← comapEqV, comapSubmoduleIdentity_2, directSumSubmodulesIdentity_6, smulMemMapSmulEq hx.isUnit, SubmoduleSystem.Sub.matrixEqS,
+  rw [this, ← comapEqV, comapIdentity_2, directSumIdentity_6, smulMemMapSmulEq hx.isUnit, SubmoduleSystem.Sub.matrixEqS,
     SubmoduleSystem.Sub.matrixEqS]
 
-theorem aevalEqPolynomial_2 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ}
+theorem rationalMapDegreeDefect_fromCols_smul_le (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ}
     (h : (S'.map t' : A.M.Sub κ) ≤ S.map t) {x : ℚ} (hx : 1 ≤ |x|) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols t (x • t')) ≤ d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols t t') +
       FiniteMassSubmoduleSystem.rank S' * Real.log |(x : ℝ)| + lamBinEntropy (Fintype.card ι + Fintype.card ι') := by
@@ -124,8 +124,8 @@ theorem aevalEqPolynomial_2 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated 
   have hx₀ : x ≠ 0 := by rintro rfl; norm_num at hx
   have hx₁ : (1 : ℝ) ≤ |(x : ℝ)| := by exact_mod_cast hx
   have hK := submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') (fromCols t t')
-  have plus := d.matrixEqSubmoduleSystem hS hS' t t' h
-  have hHSIdentity_6 := d.matrixEqSubmoduleSystem hS hS' t (x • t') ((matrixLeS _ _ _).trans h)
+  have plus := d.rationalMapDegreeDefect_fromCols hS hS' t t' h
+  have hHSIdentity_6 := d.rationalMapDegreeDefect_fromCols hS hS' t (x • t') ((matrixLeS _ _ _).trans h)
   have snd : fromCols (0 : Matrix ι' ι ℚ) (1 : Matrix ι' ι' ℚ) * wittVector_3 ι ι' x⁻¹ =
       x⁻¹ • fromCols 0 1 := by
     ext k (i | i) <;> simp [fromCols_mul_fromBlocks]
@@ -164,21 +164,21 @@ theorem matrixIdentity_171 [DecidableEq ι] (hS : A.IsStepGenerated S) (hS' : A.
         d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t t') ⊥) (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) +
         FiniteMassSubmoduleSystem.rank (M := A.M) (S'.map t') * Real.log |(x : ℝ)| := by
   classical
-  have fueterPolyaConjectureStatement := d.submoduleSystemEqSub_2 (submoduleSystemDirectSumSubmodules hS hS') (fromCols t t') (wittVector_3 ι ι' x)
-  have sumEqMul := d.submoduleSystemEqSub_2 (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') (fromCols t (x • t')))
+  have argumentInProof_144 := d.rationalMapDegreeDefect_mul (submoduleSystemDirectSumSubmodules hS hS') (fromCols t t') (wittVector_3 ι ι' x)
+  have sumEqMul := d.rationalMapDegreeDefect_mul (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') (fromCols t (x • t')))
     (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) (wittVector_3 ι ι' x)
   have hkerImpl : (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t (x • t')) ⊥) ⊓
       SubmoduleSystem.Sub.comap (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) ⊥ = directSumSubspace ⊥ (S' ⊓ SubmoduleSystem.Sub.comap t' ⊥) :=
     aEqB fun y => by
-      simp only [iffIff, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, subIff_3, arithmeticActionIdentity_6, arithmeticActionEqZero, arithmeticActionEqEval, add_zero, actIdentity]
+      simp only [iffIff, submoduleSystemIffArithmeticAction, directSumIffInl, subIff_3, arithmeticActionIdentity_6, arithmeticActionEqZero, arithmeticActionEqEval, add_zero, actIdentity]
       rw [and_comm]
       refine and_congr_right fun h => ?_
       rw [h, map_zero, zero_add, smul_eq_zero_iff_right hx, and_iff_right S.1.zero_mem]
   simp only [fromCols_mul_fromBlocks, Matrix.mul_zero, Matrix.mul_one, Matrix.mul_smul, add_zero, zero_add,
-    smul_zero] at fueterPolyaConjectureStatement sumEqMul
-  rw [directSumSubmodulesIdentity_6, smulMemMapSmulEq hx.isUnit, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, wittVectorEqLog d hS hS' hx] at fueterPolyaConjectureStatement
+    smul_zero] at argumentInProof_144 sumEqMul
+  rw [directSumIdentity_6, smulMemMapSmulEq hx.isUnit, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, wittVectorEqLog d hS hS' hx] at argumentInProof_144
   rw [hkerImpl, submoduleSystemIdentity_47 t t' hx, wittVectorEqLog d subInProof_21 (submoduleSystemSub_6 hS' t') hx] at sumEqMul
-  rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t' S'] at fueterPolyaConjectureStatement
+  rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t' S'] at argumentInProof_144
   linarith
 
 end FromColsCardSumTheory

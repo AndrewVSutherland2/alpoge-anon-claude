@@ -61,16 +61,16 @@ theorem subIffAlgebraicClosure {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc
   exact le_trans (by exact_mod_cast univLeAdd_3 _ _ _ c) card
 
 theorem logBound_57 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (k : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ k' ≤ k,
-    100 * Real.log (s.logHeightLeFinrank_2 n C₀ k') ≤ s.t ^ 3 := by
+    100 * Real.log (s.powAddTwo n C₀ k') ≤ s.t ^ 3 := by
   filter_upwards [mulLePow_2 n (C₀ := C₀) (by omega), evalEqDep (100 * (k * ((n + 4) * C₀ + 21) + 2)), evalEqDep 1, cBound 1]
     with s ⟨_, hD, _⟩ ht h1 hJImpl k' hk
   have base : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ := (one_le_pow₀ hJImpl).trans (Nat.le_ceil _)
   have hpowImpl : (1 : ℝ) ≤ (s.algebraMapIdentity n C₀ : ℝ) ^ k := one_le_pow₀ base
   have oneLeLog_6 : Real.log 3 ≤ 2 := (Real.log_le_sub_one_of_pos (by norm_num)).trans (by norm_num)
-  have : Real.log (s.logHeightLeFinrank_2 n C₀ k') ≤ (k * ((n + 4) * C₀ + 21) + 2) * s.t :=
-    calc Real.log (s.logHeightLeFinrank_2 n C₀ k') ≤ Real.log (3 * (s.algebraMapIdentity n C₀ : ℝ) ^ k) := by
+  have : Real.log (s.powAddTwo n C₀ k') ≤ (k * ((n + 4) * C₀ + 21) + 2) * s.t :=
+    calc Real.log (s.powAddTwo n C₀ k') ≤ Real.log (3 * (s.algebraMapIdentity n C₀ : ℝ) ^ k) := by
           refine Real.log_le_log (by exact_mod_cast Nat.succ_pos _) ?_
-          rw [Sc.logHeightLeFinrank_2]
+          rw [Sc.powAddTwo]
           push_cast
           linarith [pow_le_pow_right₀ base hk]
       _ = Real.log 3 + k * s.logSubIff n C₀ := by rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow, Sc.logSubIff]
@@ -94,7 +94,7 @@ theorem logBound_50 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ p : submodul
     _ ≤ s.J := by linarith
 
 theorem addLePow_8 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ k,
-    ((s.boxSubmoduleZMod C₀ + 1 : ℕ) * (s.logHeightLeFinrank_2 n C₀ k : ℝ)) / s.logHeightLeFinrank_2 n C₀ (k + 1) ≤ s.J⁻¹ ^ 4 := by
+    ((s.boxSubmoduleZMod C₀ + 1 : ℕ) * (s.powAddTwo n C₀ k : ℝ)) / s.powAddTwo n C₀ (k + 1) ≤ s.J⁻¹ ^ 4 := by
   filter_upwards [mulLePow_2 n (C₀ := C₀) (by omega), cBound 1] with s ⟨_, _, hb⟩ hJImpl k
   have one : 1 ≤ s.J ^ C₀ := one_le_pow₀ hJImpl
   have base : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ := (one_le_pow₀ hJImpl).trans (Nat.le_ceil _)
@@ -109,7 +109,7 @@ theorem addLePow_8 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc i
       _ ≤ (2 * s.J ^ C₀) ^ (n + 3) * s.J ^ 20 := by gcongr <;> linarith
       _ ≤ _ := hb
   rw [inv_pow, ← one_div, div_le_div_iff₀ (by exact_mod_cast Nat.succ_pos _) (by positivity), one_mul]
-  simp only [Sc.logHeightLeFinrank_2, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat] at nodes ⊢
+  simp only [Sc.powAddTwo, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat] at nodes ⊢
   calc _ ≤ 2 * (s.J ^ C₀) ^ 3 * (3 * (s.algebraMapIdentity n C₀ : ℝ) ^ k) * s.J ^ 4 := by gcongr; linarith
     _ = (s.algebraMapIdentity n C₀ : ℝ) ^ k * (6 * (s.J ^ C₀) ^ 3 * s.J ^ 4) := by ring
     _ ≤ (s.algebraMapIdentity n C₀ : ℝ) ^ k * s.algebraMapIdentity n C₀ := by gcongr

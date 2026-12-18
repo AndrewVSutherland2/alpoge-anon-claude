@@ -85,7 +85,7 @@ private theorem submoduleSystemApp_2 {𝒰 𝒰' : Set (A.M.Sub Unit)} (φ : A.M
   | sup _ _ a b => rw [SubmoduleSystem.Hom.appIdentity_3]; exact a.sup b
   | map t _ a => rw [SubmoduleSystem.Hom.app_map]; exact a.map t
   | comap t _ a => rw [SubmoduleSystem.Hom.app_comap]; exact a.comap t
-theorem IsStepGenerated.arithmeticActionImpl {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) (g : renamingGroup MixedAlphabetIndex) :
+theorem IsStepGenerated.act_app {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) (g : renamingGroup MixedAlphabetIndex) :
     A.IsStepGenerated ((A.act.hom g).app ι S) :=
   submoduleSystemApp_2 A (𝒰 := A.stepSubspaces) (𝒰' := A.stepSubspaces) _
     (fun _ ⟨x, a, hx, e⟩ => ⟨_, a, hx.move g.2, by rw [e]; exact A.act_step_eq_step_move g x a hx⟩) h
@@ -131,7 +131,7 @@ theorem valuationBound_40 {I I' : Finset MixedAlphabetIndex} {x x' : PartitionPa
   rw [(A.valuationBound_30 I).iffStepAddComm, A.add I I' x x' h h' hd]
   have c := h.liftValuationBound (ϱ := 0) (realInProof_38 := 0) le_rfl le_rfl
   rw [h.valuationEqZero] at c
-  refine IdealIndRenameBindData.box (A.valuationBound_30 I) ?_ ?_
+  refine ConePairingsCancelAt.box (A.valuationBound_30 I) ?_ ?_
   · show conePairing _ _ + conePairing _ _ = 0
     rw [A.matrixIdentity_249 c.2.1, A.matrixIdentity_249 c.2.2, PartitionPath.valuationBoundIdentity_4 I x, PartitionPath.valuationBoundIdentity_4 I x,
       PartitionPath.valuationBoundIdentity_18 h, add_neg_cancel]
@@ -169,8 +169,8 @@ theorem distEqMul_5 {I : Finset MixedAlphabetIndex} {Y Y' : SamplePartition Mixe
       (PartitionPath.zeroLeOneMove h').normEqValuationBound, (PartitionPath.valuationBoundIdentity_5 h le_rfl).2, (PartitionPath.valuationBoundIdentity_5 h' le_rfl).2]
     ring
 private theorem atTopIdentity (prod : IndependentRanksMultiply PartitionPath.IsFinitelySupportedFiltration A.F) {y : A.M.F} (fin : (Set.range y.step).Finite)
-    (uniformMordellCountSharpEqRoot : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0) : ∃ g, dist y (A.actFiltration g y) ^ 2 = 2 * radius y ^ 2 := by
-  have : ∀ U : Set.range y.step, ∃ I, A.SubmoduleSystemCondition I U.1 := fun ⟨_, a, e⟩ => by subst e; exact (uniformMordellCountSharpEqRoot a).existsElimInrSubring
+    (argumentInProof_166 : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0) : ∃ g, dist y (A.actFiltration g y) ^ 2 = 2 * radius y ^ 2 := by
+  have : ∀ U : Set.range y.step, ∃ I, A.SubmoduleSystemCondition I U.1 := fun ⟨_, a, e⟩ => by subst e; exact (argumentInProof_166 a).existsElimInrSubring
   choose J hJImpl using this
   have := fin.fintype
   obtain ⟨I', g, hd, -, h₁, h₂⟩ := KerMkEqBijectiveOfFiniteTheory.disjointEqMove (Finset.univ.sup J)
@@ -196,9 +196,9 @@ theorem valueEqZero_97 (prod : IndependentRanksMultiply PartitionPath.IsFinitely
     show A.actFiltration g (y.shift _) = y.shift _; rw [natAbsIdentity_3, h]
   have D := L2Filtration.denseMembership (𝒟 := {S | A.IsStepGenerated S}) (.gen A.subMembership_2) (.bot _) (fun _ a _ b => a.sup b) dense
   have key (ε : ℝ) (hε : 0 < ε) : radius y.shiftByNegFirstMoment < 3 * ε := by
-    obtain ⟨z, hz, fin, uniformMordellCountSharpEqRoot⟩ := Metric.dense_iff.1 D y ε hε
+    obtain ⟨z, hz, fin, argumentInProof_166⟩ := Metric.dense_iff.1 D y ε hε
     obtain ⟨g, hg⟩ := A.atTopIdentity (y := z.shiftByNegFirstMoment) prod
-      (fin.subset (Set.range_subset_iff.2 fun a => Set.mem_range_self _)) (fun a => uniformMordellCountSharpEqRoot _) (L2Filtration.valueEqZero_13 hm z)
+      (fin.subset (Set.range_subset_iff.2 fun a => Set.mem_range_self _)) (fun a => argumentInProof_166 _) (L2Filtration.valueEqZero_13 hm z)
     have d : dist z.shiftByNegFirstMoment y.shiftByNegFirstMoment < ε := (L2Filtration.distBound_2 hm z y).trans_lt hz
     have e := (A.isometryInProof_2 g).dist_eq y.shiftByNegFirstMoment z.shiftByNegFirstMoment
     rw [fix] at e

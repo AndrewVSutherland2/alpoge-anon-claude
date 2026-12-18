@@ -1,5 +1,5 @@
 module
-public import P.BoxTileEstimates.TiledBoxFamilies.BoxZMod
+public import P.BoxTileEstimates.TiledBoxFamilies.ShearOverflow
 
 @[expose] public section
 
@@ -59,8 +59,8 @@ private theorem univFilter_3 (n m : ℕ) [NeZero n] [NeZero m] (u : ℤ) :
 
 
 theorem injectiveBoxLe [Fintype σ] [DecidableEq σ] [∀ α, NeZero (N α)] (u : ℤ) {Z : MixedSampleSpace → Box N} (hZImpl : IsUniformLocal Z)
-    {CoprimeSupportSupMatrixToEData : ℝ} (hJImpl : 0 < CoprimeSupportSupMatrixToEData) (hMatrixBound : ArtinLSeriesCondition_2 e N (|u| * CoprimeSupportSupMatrixToEData) 1) (π : Pl) :
-    eventProbability (fun o => artinLSeries_24 e u (Z o) π = true) ≤ 1 / CoprimeSupportSupMatrixToEData := by
+    {CoprimeSupportSupMatrixToEData : ℝ} (hJImpl : 0 < CoprimeSupportSupMatrixToEData) (hMatrixBound : SideRatioBound e N (|u| * CoprimeSupportSupMatrixToEData) 1) (π : Pl) :
+    eventProbability (fun o => shearOverflow e u (Z o) π = true) ≤ 1 / CoprimeSupportSupMatrixToEData := by
   classical
   have hab : e.up π ≠ e.lo π := by
     intro h
@@ -75,9 +75,9 @@ theorem injectiveBoxLe [Fintype σ] [DecidableEq σ] [∀ α, NeZero (N α)] (u 
     refine ⟨Pi.single (e.up π) x + Pi.single (e.lo π) y, ?_⟩
     simp [f, hab, hab.symm]
   have hU : IsUniformLocal (fun o => f (Z o)) := hZImpl.comp (cardEqFintypeCardCardSubtype f hf)
-  have hpr : eventProbability (fun o => artinLSeries_24 e u (Z o) π = true) = eventProbability (fun o => (fun p : ZMod (N (e.up π)) × ZMod (N (e.lo π)) =>
+  have hpr : eventProbability (fun o => shearOverflow e u (Z o) π = true) = eventProbability (fun o => (fun p : ZMod (N (e.up π)) × ZMod (N (e.lo π)) =>
       ((p.1.val : ℤ) + u * (p.2.val : ℤ) < 0 ∨ (N (e.up π) : ℤ) ≤ (p.1.val : ℤ) + u * (p.2.val : ℤ))) (f (Z o))) :=
-    ExportDependsOnTheory.propextSubmoduleEq fun o => by simp [artinLSeries_24, f]
+    ExportDependsOnTheory.propextSubmoduleEq fun o => by simp [shearOverflow, f]
   rw [hpr]
   refine (le_of_eq (ExportDependsOnTheory.filterIdentityUnivGt hU (fun p : ZMod (N (e.up π)) × ZMod (N (e.lo π)) =>
       ((p.1.val : ℤ) + u * (p.2.val : ℤ) < 0 ∨ (N (e.up π) : ℤ) ≤ (p.1.val : ℤ) + u * (p.2.val : ℤ))))).trans ?_

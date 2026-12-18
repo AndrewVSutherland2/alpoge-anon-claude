@@ -337,7 +337,7 @@ theorem sMemEval [Fintype L] [Fintype β] (κ : Type) [Fintype κ] (𝔉 : Set (
     (hA : ∀ m, ∀ p' ∈ subringMvPolynomial m, ∃ A : κ → Fin K → ℤ, (∀ k j, |(A k j : ℝ)| ≤ T m) ∧
       (∀ s ζ, natDegreeNeEval A s = 0 → ValuationSubmonoidCondition (R m) (matrixInProof_81 (v m p')) ζ → ValuationSubmonoidCondition (R m) (matrixInProof_81 (v m p')) (ζ + s)) ∧
       ∀ p ∈ subringMvPolynomial m, ValuationSubmonoidCondition (R m) (matrixInProof_81 (v m p')) p → ‖natDegreeNeEval A p‖ ≤ T m)
-    (S : SequenceOfBlowups_2 K 0) (g : ZetaCarrier_2 (M1Impl F subringMvPolynomial v a R)) (hR : D.SubringCondition_2 (M1Impl F subringMvPolynomial v a R) S g) (hB : ContainsSpecialLinearImpl T S) :
+    (S : SequenceOfBlowups_2 K 0) (g : ZetaCarrier_2 (M1Impl F subringMvPolynomial v a R)) (hR : D.SubringCondition_2 (M1Impl F subringMvPolynomial v a R) S g) (hB : PolynomiallyLarge T S) :
     False := by
   classical
   refine D.algebraMapIdentity_4 (M1Impl F subringMvPolynomial v a R) T ⟨fun m d ζ h => (relEqENNReal_3 F subringMvPolynomial v a R m d ζ).2 h.2,

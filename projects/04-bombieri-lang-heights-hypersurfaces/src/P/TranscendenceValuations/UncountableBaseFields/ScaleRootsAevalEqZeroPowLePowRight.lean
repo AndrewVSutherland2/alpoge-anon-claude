@@ -35,7 +35,7 @@ theorem pNeNatDegree (m : p.Monic) (h : MvPolynomialValuationCondition O (O.valu
     · rw [k, m.coeff_natDegree, Nat.sub_self, pow_zero, one_mul]; exact one_mem O
     · rw [coeff_eq_zero_of_natDegree_lt k, zero_mul]; exact zero_mem O) ((monic_scaleRoots_iff _).2 m)
   exact ⟨q, n, by rw [← aeval_def, ← aeval_map_algebraMap F, e]; exact scaleRoots_aeval_eq_zero z⟩
-theorem valueImpl (h : MvPolynomialValuationCondition O (O.valuation c) p) (z : IsIntegral O (algebraMap F A c⁻¹ * x)) : IsIntegral O (algebraMap F A (c ^ (p.natDegree + 1))⁻¹ * aeval x p) := by
+theorem isIntegral_inv_pow_mul_aeval (h : MvPolynomialValuationCondition O (O.valuation c) p) (z : IsIntegral O (algebraMap F A c⁻¹ * x)) : IsIntegral O (algebraMap F A (c ^ (p.natDegree + 1))⁻¹ * aeval x p) := by
   rw [aeval_eq_sum_range, Finset.mul_sum]
   refine IsIntegral.sum _ fun i m => ?_
   obtain ⟨j, e⟩ := Nat.exists_eq_add_of_lt (Finset.mem_range.1 m)
@@ -82,7 +82,7 @@ theorem existsMonicNatDegree {d : ℕ} {Δ : F[X]} (m : Δ.Monic) (e : Δ.natDeg
     exact (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (o _))).trans
       ((mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (natCast_mem O _))).trans (h _))) (by rw [AdjoinRoot.aeval_eq, AdjoinRoot.mk_self])
   have k : 1 ≤ O.valuation (c ^ (Δ.natDegree + 1)) := by rw [map_pow]; exact one_le_pow_of_one_le' l _
-  refine (mvPolynomialEqCoeff_3 k i (valueImpl l h r) j).trans ((pow_le_pow_right' k n).trans_eq ?_)
+  refine (mvPolynomialEqCoeff_3 k i (isIntegral_inv_pow_mul_aeval l h r) j).trans ((pow_le_pow_right' k n).trans_eq ?_)
   rw [map_pow, e, pow_mul]
 
 theorem valuationLePow_12 (d : ℕ) : ∀ Δ : F[X], Δ.Monic → Δ.natDegree ≤ d → ∃ (f : F[X]) (S : Finset F) (N : ℕ), f.Monic ∧ 0 < f.natDegree ∧ f.natDegree ≤ d.factorial ∧

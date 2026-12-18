@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.LamMatrixDetCondition
-public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GenGenIdentity
+public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GPointConditionConditionGenerator
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.CardLead
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.CardIdentity
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.FinitePlaceLeLogHeight
@@ -122,7 +122,7 @@ private theorem infinitePlaceEqZero_10 {F : Type} [Field F] [NumberField F] {q :
   · intro v _
     exact (pow_pos (hvImpl v) _).ne'
 
-theorem matrixDetLeLogHeight {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hT : BallEtaleSizedIteratesData G) {g : ℕ} {γ k : Type}
+theorem matrixDetLeLogHeight {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hT : BallEtaleSizedIteratesData G) {g : ℕ} {γ k : Type}
     [Fintype γ] [Field k] [CharZero k] {c : γ → k} {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k}
     {ω : LogForms ρ} {K : Type} [Field K] [CharZero K] [Algebra k K] {o : Fin (r + 1)} {ξ : Fin (r + 1) → K}
     {Φ : ω.DerivDerivationVolumeMinorData o ξ} {U : Finset γ} {T : Finset (Fin (r + 1))} (hΦ : Φ.GenCardCondition g c U T) {Y : Type}
@@ -136,7 +136,7 @@ theorem matrixDetLeLogHeight {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCo
         (G' (g + finrank ℚ F) / 4 : ℝ) * (1 + Real.log |(discr F : ℝ)|) := by
   classical
   haveI := UnivConditionCondition.ofAlgebraMapEq (k := k) (K := K)
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have CharZeroGeneralTypeCondition := iterateSuccPos G hG
   have liftInProof_39 : ∀ b, G^[99] b ≤ G' b := ((CharZeroGeneralTypeCondition.2.2.2.2.2.2.2.2.2.2 0 G' hJImpl).1).2
   have hmono : ∀ i j b b', i ≤ j → b ≤ b' → G^[i] b ≤ G^[j] b' := CharZeroGeneralTypeCondition.2.2.2.1
@@ -233,7 +233,7 @@ theorem matrixDetLeLogHeight {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCo
     rw [(aevalIdentity_136 z _ algebraMapInProof_153 _).2]
     exact hzeroImpl
   obtain ⟨v₀⟩ : Nonempty (InfinitePlace F) := inferInstance
-  have hR : LangImpl.NumberFieldPolynomialCondition G := hT.2.2.2.2.2.2.1
+  have hR : PairHeightBounds.NumberFieldPolynomialCondition G := hT.2.2.2.2.2.2.1
   set δ := (Matrix.of fun i' i => Φ.D i (ξ (σ.symm i'))).det with hδ
   set idealInProof_3 := ∏ j : U, algebraMap k K (c j) with hPc
   have hIdealDistinct_16 : δ * idealInProof_3 ≠ 0 := by
@@ -394,7 +394,7 @@ theorem matrixDetLeLogHeight {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCo
         _ = (T.card : ℝ) * logHeight (fun l => z.val (ξ l)) := by simp
         _ ≤ (r + 1) * logHeight (fun l => z.val (ξ l)) := mul_le_mul_of_nonneg_right (by exact_mod_cast hTr) hNormEqBy_12
     exact add_le_add hLogHeightEqBy_18 h2
-  have memComplSingletonIff : G^[20] g + 1 ≤ G' g := by
+  have argumentInProof_436 : G^[20] g + 1 ≤ G' g := by
     have h1 : G^[20] g < G^[21] g := by
       have h := CharZeroGeneralTypeCondition.1 (G^[20] g)
       rw [hsucc] at h
@@ -404,7 +404,7 @@ theorem matrixDetLeLogHeight {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCo
   have hyBImpl : ∀ f m, logHeight₁ (z.val (y f m)) ≤
       (G (G^[20] g) : ℝ) * ((finrank ℚ F : ℝ) + ((∑ j, logHeight₁ (z.val (algebraMap k K (c j)))) + (r + 1) * logHeight (fun l => z.val (ξ l)))) := by
     intro f m
-    have h := FramesImpl.logHeightLeFinrank_28 hR hind memComplSingletonIff (hy f m) z hz
+    have h := FramesImpl.logHeightLeFinrank_28 hR hind argumentInProof_436 (hy f m) z hz
     refine h.trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
     linarith
   have hW : ∑ i, logHeight₁ (z.val (FramesImpl.finrankEqLogHeight c ξ y i)) ≤ (∑ j, logHeight₁ (z.val (algebraMap k K (c j)))) + (r + 1) * logHeight (fun l => z.val (ξ l)) +

@@ -39,24 +39,24 @@ theorem countableEqEval {m₀ : ℕ → ℕ} (levels : CoeffCondition m₀) (pos
         algebraicIndependent_empty_type⟩
     obtain ⟨f, reg, ind⟩ := levels M r X B e n₀ (fun j => (hd.2.1 j).1) ne (gen n₀)
     exact ⟨_, f, pos _ n₀, (le _).trans (hG.powBoundInProof_4 (show X.n ≤ G^[1] g by omega)), reg, ind⟩
-  have hb : G (G^[2] g + finrank ℚ F) ≤ G' (g + finrank ℚ F) := hL.le (hG.powBoundInProof_4 (hG.add_memInProof
-    (hG.powLeSize le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.bLePow 2 _)))) (by norm_num)
+  have hb : G (G^[2] g + finrank ℚ F) ≤ G' (g + finrank ℚ F) := hL.le (hG.powBoundInProof_4 (hG.add_le_iterate_succ
+    (hG.iterate_mono le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.le_iterate 2 _)))) (by norm_num)
   have ha : G (G^[2] g) ≤ G' g := hL.le (hG.powBoundInProof_4 le_rfl) (by norm_num)
   exact (level (G^[2] g) M r m B e X f (dataInProof_9 hd (by omega)) (hX.mono (by omega)) m₁ m₂ ne sec ind F y hy).imp
     (exceptionalInProof ha) fun h => h.trans (logBound_43 ha hb)
 
-theorem canonicalHeightsOneNeZero (hG : ValuationCondition G) (le : ∀ b, G b ≤ G₁ b) (hL : Lift G₁ G') (bGt : SizeCalculus.ModelCondition G) (algebraicIndependentGtIdeal : PrimeCharPCondition G G₁)
+theorem canonicalHeightsOneNeZero (hG : IsGrowthFunction G) (le : ∀ b, G b ≤ G₁ b) (hL : Lift G₁ G') (bGt : SizeCalculus.ModelCondition G) (algebraicIndependentGtIdeal : PrimeCharPCondition G G₁)
     (field : MvPolynomialDataCondition_6 G) : FamGenCondition G' := by
   intro g M r B e hd F _ _ y hy ne
   have hM := hd.1
   obtain ⟨s, X, a, b, hX, sp, free⟩ := algebraicIndependentGtIdeal (g + 2) M F y (by omega) hy
   have h₁ := hL.1
   have nine : G^[9] s ≤ G₁^[2] g := b.trans (h₁.powBoundInProof_4 (h₁.addBound_4 g))
-  have top : s ≤ G₁^[2] g := (hG.bLePow 9 s).trans nine
+  have top : s ≤ G₁^[2] g := (hG.le_iterate 9 s).trans nine
   have one : G s ≤ G^[9] s := hG.up (i := 1) le_rfl (by norm_num)
   by_cases gen : 0 < X.n → AlgebraicIndependentSuccCondition X B
-  · have hb : G (s + finrank ℚ F) ≤ G' (g + finrank ℚ F) := hL.le ((le _).trans (h₁.powBoundInProof_4 (h₁.add_memInProof (top.trans
-      (h₁.powLeSize le_rfl (Nat.le_add_right _ _))) ((Nat.le_add_left _ _).trans (h₁.bLePow 2 _))))) (by norm_num)
+  · have hb : G (s + finrank ℚ F) ≤ G' (g + finrank ℚ F) := hL.le ((le _).trans (h₁.powBoundInProof_4 (h₁.add_le_iterate_succ (top.trans
+      (h₁.iterate_mono le_rfl (Nat.le_add_right _ _))) ((Nat.le_add_left _ _).trans (h₁.le_iterate 2 _))))) (by norm_num)
     exact .inl (((field s M r B e X (dataInProof_9 hd (by omega)) hX (ne.imp fun j => mt (sp _)) gen F y sp).resolve_left
       fun h => free (exceptionalInProof one h)).trans (logBound_43 (hL.le (one.trans nine) (by norm_num)) hb))
   rw [Classical.not_imp] at gen

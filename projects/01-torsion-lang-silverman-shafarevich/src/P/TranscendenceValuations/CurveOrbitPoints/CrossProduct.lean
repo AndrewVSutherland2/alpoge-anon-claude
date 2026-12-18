@@ -339,13 +339,13 @@ theorem uMemIdeal (hL : ElimIsHomogeneousCondition κ) (A B : addSubmonoidInProo
   have hResIdentity_10 := addSubmonoidEqEval c0 c1
   have hPowEqPowLePowOfLeOne : bind₁ (![X 0, X 1, -(C c0 * X 0 + C c1 * X 1)] : Fin 3 → addSubmonoidInProof κ 1) (X 2 + C c0 * X 0 + C c1 * X 1) = 0 := by
     simp
-  have hAlgebraMapNeZero : (X 2 + C c0 * X 0 + C c1 * X 1 : addSubmonoidInProof κ 2) ≠ 0 := by
+  have argumentInProof_405 : (X 2 + C c0 * X 0 + C c1 * X 1 : addSubmonoidInProof κ 2) ≠ 0 := by
     intro h0
     have := congrArg (eval ![0, 0, 1]) h0
     simp at this
   generalize hρ : (bind₁ (![X 0, X 1, -(C c0 * X 0 + C c1 * X 1)] : Fin 3 → addSubmonoidInProof κ 1)) = ρ at hsecImpl hcong hResIdentity_10 hPowEqPowLePowOfLeOne
   generalize hσ : (bind₁ (![X 0, X 1] : Fin 2 → addSubmonoidInProof κ 2)) = σ at hsecImpl hcong
-  generalize hl : (X 2 + C c0 * X 0 + C c1 * X 1 : addSubmonoidInProof κ 2) = l at hcong hPowEqPowLePowOfLeOne hAlgebraMapNeZero hu
+  generalize hl : (X 2 + C c0 * X 0 + C c1 * X 1 : addSubmonoidInProof κ 2) = l at hcong hPowEqPowLePowOfLeOne argumentInProof_405 hu
   have hkerImpl : ∀ x, ρ x = 0 → l ∣ x := fun x hx => by
     have := hcong x
     rwa [hx, map_zero, sub_zero] at this
@@ -387,7 +387,7 @@ theorem uMemIdeal (hL : ElimIsHomogeneousCondition κ) (A B : addSubmonoidInProo
   obtain ⟨hOneBound_38, hα1⟩ := hkerImpl _ hα
   have e3Impl : l * u = l * (hOneBound_38 * A + hAevalEqDFunLike * B) := by
     linear_combination (-1 : addSubmonoidInProof κ 2) * hαβ + A * hα1 + B * hAddBound_15
-  rw [mul_left_cancel₀ hAlgebraMapNeZero e3Impl]
+  rw [mul_left_cancel₀ argumentInProof_405 e3Impl]
   exact Ideal.mem_span_pair.2 ⟨hOneBound_38, hAevalEqDFunLike, rfl⟩
 
 theorem addNeZero_21 (S : Set (Fin 3 → κ)) (hS : S.Finite) (h0 : (0 : Fin 3 → κ) ∉ S) :
@@ -1264,12 +1264,12 @@ theorem evalNeZero_45 (hL : ElimIsHomogeneousCondition κ) (q : addSubmonoidInPr
   have hlpImpl : Prime (natDegreeNeEval (crossProduct a b)) := (hL.2 _ hab).1
   have primrecInProof_91 := hlpImpl.associated_of_dvd hq hdivImpl
   obtain ⟨r, hr⟩ := primrecInProof_91.symm.dvd
-  have hAlgebraMapNeZero : natDegreeNeEval (crossProduct a b) ≠ 0 := hlpImpl.ne_zero
+  have argumentInProof_405 : natDegreeNeEval (crossProduct a b) ≠ 0 := hlpImpl.ne_zero
   have hr0 : r ≠ 0 := by
     rintro rfl
     simp at hr
-    exact hAlgebraMapNeZero hr
-  have h1 : (natDegreeNeEval (crossProduct a b)).totalDegree = 1 := (isHomogeneousInProof_58 _).totalDegree hAlgebraMapNeZero
+    exact argumentInProof_405 hr
+  have h1 : (natDegreeNeEval (crossProduct a b)).totalDegree = 1 := (isHomogeneousInProof_58 _).totalDegree argumentInProof_405
   have h3 : q.totalDegree = 3 := hh.totalDegree hq.ne_zero
   have := congrArg MvPolynomial.totalDegree hr
   rw [totalDegree_mul_of_isDomain hq.ne_zero hr0, h1, h3] at this

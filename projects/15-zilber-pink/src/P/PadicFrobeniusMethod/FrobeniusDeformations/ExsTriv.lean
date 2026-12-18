@@ -8,7 +8,7 @@ open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {L M N d : ℕ} {r : subringPadicAlgCl e.toLoc} {𝔞 : AdImpl r N}
   {P P' Q Q' Q₁ Q₂ : Pt e} {γ : memPts D.n}
 variable (𝔞) in
-structure mvPowerSeries (i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) : Prop where
+structure mvPowerSeries (i : FinMvPowerSeries 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) : Prop where
   hi : (r.A d).subtype.comp i = r.ι
   pd : RangeIsAlgClosedCondition p I π
   ex : ∃ t ev, r.subringInProof_10 d t ev
@@ -62,9 +62,9 @@ theorem triv : P.y = algebraicIndependentEqZero 1 P.y ∧ P.a = matrixInProof_10
 theorem matrixIdentity_378 : P.y = algebraicIndependentEqZero 1 P.y ∧ P.a = matrixInProof_10 p 1 * P.a * 1 ∧ P.E * idealEqFinrank (1 : FlipCondition D.n ℚ) = P.E := ⟨triv.1, triv.2.1.trans (mul_one _).symm, triv.2.2⟩
 theorem xIdentity_15 {R : Type} [CommRing R] {x x' : R →+* e.W} (h : e.ι.comp x = e.ι.comp x') : x = x' :=
   RingHom.ext fun r => injectiveInProof_4 _ (DFunLike.congr_fun h r)
-theorem relativeInequalityAt_12 (h : 𝔞.RelativeInequalityAt M P Q) (u : Eq P P') (v : Eq Q Q') : 𝔞.RelativeInequalityAt M P' Q' :=
+theorem linksAtLevel_congr (h : 𝔞.LinksAtLevel M P Q) (u : Eq P P') (v : Eq Q Q') : 𝔞.LinksAtLevel M P' Q' :=
   let ⟨_, _, a, a', x, x', s, t, w⟩ := h; ⟨_, _, a, a', x, x', mulLeftMulIdentity (mulIdentityAdjoinIff u) s, mulLeftMulIdentity (mulIdentityAdjoinIff v) t, w⟩
-theorem subringElim (h : 𝔞.RelativeInequalityAt M P Q) : Q.SubringLamCondition :=
+theorem subringElim (h : 𝔞.LinksAtLevel M P Q) : Q.SubringLamCondition :=
   let ⟨_, _, _, _, _, _, _, t, w⟩ := h; traceIdentityDualPair (mulIdentityAdjoinIff t) ⟨(subringInProof_134 w).2.elim fun _ => evalEqZero_7, w.2.2.2.1.1⟩
 variable {a a' b a₁ a₂ : EtaleCoordinates e.w 𝒞 e.s (3 * L)} {x : a.R →+* e.W} {x' : a'.R →+* e.W} {x₁ : a₁.R →+* e.W} {x₂ : a₂.R →+* e.W}
 theorem evalEqFderiv (cp : L.Coprime p) (ha : a ∈ e.𝒜 _) (hb : b ∈ e.𝒜 _) (u : γ ∈ D.subMembership 3) {y z z' E E'} (o : a.subringInProof_3 z y E)
@@ -74,7 +74,7 @@ theorem evalEqFderiv (cp : L.Coprime p) (ha : a ∈ e.𝒜 _) (hb : b ∈ e.𝒜
   obtain ⟨c, h, η, η₂, g, g₂, w, v, v₂, rfl, rfl, E₂, o₂⟩ := e.matrixInProof_50.meet _ a ha c' h' _ _ _ _ _ o o₁
   exact ⟨c, h, c', h', η, g, η₂, g₂, η₁, g₁, w, E₂, v, v₂, v₁, o₂, rfl, rfl⟩
 variable (a Q x 𝔞) in
-def rangeInProof_4 (i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) (f : a.R →+* SubmoduleSystemMatrixCondition 1 e.W) (k : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) (z : a.R →+* r.A d)
+def rangeInProof_4 (i : FinMvPowerSeries 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) (f : a.R →+* FinMvPowerSeries 1 e.W) (k : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) (z : a.R →+* r.A d)
     (Y : FlipCondition e.s.N (r.A d)) : Prop := constantCoeff.comp f = x ∧ DerivationSubmoduleDiagonalCondition e.H ⊤ k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧
   SubringSubmoduleCondition_2 a Q x (e.matrixMvPolynomial_3 𝔞.b N 𝔞.h') (k.map constantCoeff) ∧ distLeAdd (Ideal.span {π}) (i.comp f) z ∧ SubringSubtypeCondition_2 a I (i.comp f) z Y
 theorem mvPowerSeries.finrankEqProd {i I π} (R : mvPowerSeries (d := d) 𝔞 i I π) {f k z Y} (h : rangeInProof_4 𝔞 Q a x i I π f k z Y) {t ev} (v : r.subringInProof_10 d t ev) :
@@ -130,7 +130,7 @@ theorem pre (s₁ : 𝔞.MatrixTranslateIsSymmPhaseCases a a₁ x x₁ P Q₁) (
         nonsing_inv_mul_cancel_left _ _ (analyticAtGtDet U₁), mul_assoc, ← Matrix.map_mul, ← mul_assoc k₂⁻¹])
   rw [Matrix.mul_inv_rev, ← mul_assoc, mul_assoc Q₂.a, mulEqOne_4 κ.submoduleSubgroup hEvalDistinctEqPull.1, mul_one, ← R.hi] at ψ
   have := bindEqAlgebraMap_2 ev (mapZeroMapPow (j := i.comp C) (r.A d).subtype Subtype.val_injective (dvdZeroMatrixIff r.ringHomDFunLike.1 ψ))
-  obtain ⟨α, y, h, c, E, E', o, o', w⟩ := κ.psImpl.proveClosedDistanceConstraints L cp a₁ h₁ a₂ h₂ _ _ _ _ _ ((R.ev t ev v).2.1 ▸ this)
+  obtain ⟨α, y, h, c, E, E', o, o', w⟩ := κ.psImpl.exists_of_mem_zariskiClosure L cp a₁ h₁ a₂ h₂ _ _ _ _ _ ((R.ev t ev v).2.1 ▸ this)
   obtain ⟨γ, g, rfl⟩ := ratLog h (Nat.coprime_one_left p) three_pos (c3Impl κ.submoduleSubgroup) (matrixMemExistsSingle_3 h c (mulMemExistsSingle m₂ (existsSingleMembership κ.submoduleSubgroup m₁)))
   exact ⟨γ, g, c, y, E, E', o, o', (one_smul ℂ _).symm.trans w⟩
 theorem existsExistsSingle_2 {x₁ x₂ : a'.R →+* e.W} (s₁ : 𝔞.MatrixTranslateIsSymmPhaseCases a a' x x₁ P Q₁) (s₂ : 𝔞.MatrixTranslateIsSymmPhaseCases a a' x x₂ P Q₂)
@@ -147,7 +147,7 @@ theorem existsExistsSingle_2 {x₁ x₂ : a'.R →+* e.W} (s₁ : 𝔞.MatrixTra
         (norm_nonneg _) (existsSingleNormNonneg m₂) (iffSubZeroCastOne.1 m₁.2.2 l)), (matrixMemExistsSingle_2 u).2.2⟩
     rw [s] at o' w
     have o' := subringInProof_195 u' o'
-    have z := statement_eq_proof_type o o' (matrixInProof_85 (negSubNegMem (R.finrankEqProd H₁ v)) (matrixInProof_85 m (R.finrankEqProd H₂ v)))
+    have z := eq_of_congr_mod_maximalIdeal o o' (matrixInProof_85 (negSubNegMem (R.finrankEqProd H₁ v)) (matrixInProof_85 m (R.finrankEqProd H₂ v)))
     rw [← z] at o'
     rw [eIdentity_6 κ.submoduleSubgroup (dvd_mul_right 3 L) o o'] at w
     exact ⟨z, Matrix.map_injective (f := e.w.V.subtype) Subtype.val_injective ((overEqLift o (w.symm.trans (Matrix.one_mul E).symm)).trans
@@ -181,7 +181,7 @@ theorem existsExistsSingle (s₁ : 𝔞.MatrixTranslateIsSymmPhaseCases a a₁ x
   obtain ⟨_, o₁⟩ := (subringInProof_134 s₁).2
   have c1 := Nat.coprime_one_left p
   have m₁ := s₁.2.2.2.1
-  obtain ⟨z, ⟨⟨_, w⟩, n⟩, -⟩ := metricStrictBound o' (matrixInProof_187 ((e.oneLtLog.towerImpl L 0 cp).2.2 1 c1 _ _ _ (subMembershipAddIff u) (by
+  obtain ⟨z, ⟨⟨_, w⟩, n⟩, -⟩ := metricStrictBound o' (matrixInProof_187 ((e.oneLtLog.prime_to_p_levels L 0 cp).2.2 1 c1 _ _ _ (subMembershipAddIff u) (by
     rw [one_pow, mul_one]; exact aMemSpectrum o₁ o (R.finrankEqProd H₁ v))))
   have t := valueEqZero_74 (P := Q₁) (subMembershipAddIff u) c1
   obtain ⟨z, rfl, s⟩ := κ.yMemTarget cp s₁ t (mulMemExistsSingle (matrixMemExistsSingle_2 u) m₁) s₂.2.1 w
@@ -190,7 +190,7 @@ theorem existsExistsSingle (s₁ : 𝔞.MatrixTranslateIsSymmPhaseCases a a₁ x
     rwa [mul_assoc, mulEqOne_5 κ.submoduleSubgroup m₁.1, mul_one] at this)
   exact ⟨k, m, mulLeftMulIdentity t g⟩
 omit cp
-theorem xIdentity_22 (exs : SubalgebraSubtypeCondition (rfl : SubalgebraEndCondition_3 = subringInProof_10 _) e) (c : M.Coprime p) (f : frameInProof P 𝔞.h 𝔞.b) (h : 𝔞.RelativeInequalityAt M P Q) (m : P.a ∈ existsSingle D p 3)
+theorem xIdentity_22 (exs : SubalgebraSubtypeCondition (rfl : SubalgebraEndCondition_3 = subringInProof_10 _) e) (c : M.Coprime p) (f : frameInProof P 𝔞.h 𝔞.b) (h : 𝔞.LinksAtLevel M P Q) (m : P.a ∈ existsSingle D p 3)
     (m' : Q.a ∈ existsSingle D p 3) {a a' : EtaleCoordinates e.w 𝒞 e.s (3 * M ^ 2)} (ha : a ∈ e.𝒜 _) (ha' : a' ∈ e.𝒜 _) {x E x' E'} (o : a.subringInProof_3 x P.y E)
     (o' : a'.subringInProof_3 x' Q.y E') : ∃ x₀ x₀', x = e.ι.comp x₀ ∧ x' = e.ι.comp x₀' ∧ 𝔞.MatrixTranslateIsSymmPhaseCases a a' x₀ x₀' P Q := by
   obtain ⟨P', Q', b, b', z, z', u, v, s⟩ := h

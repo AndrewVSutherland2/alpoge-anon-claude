@@ -29,7 +29,7 @@ theorem MLeNEvalAddMonoidHomTheory.logLeMax (E : LocalResolutionData L) (k κ' :
   rw [h1, h2]
   nlinarith
 
-theorem wLeMatrix_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem wLeMatrix_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ (a₀ a₁ : MeasurableBddAboveCarrier L) (w : Fin F.M → ℝ≥0), MeasurableBddAboveCarrier.subringInProof_3 E.g F.m a₀ → MeasurableBddAboveCarrier.subringInProof_3 E.g F.m a₁ →
       (∀ τ j μ, a₀ τ j μ ≤ F.s τ j μ) → (∀ τ j μ, a₁ τ j μ ≤ F.s τ j μ) → w ≤ 1 →
       conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap a₀ F.q F.X ⊞₂ boxSum Finset.univ fun k => E.ℛ.fractionRingAlgebraMap a₁ F.q₁ (F.elimInProof_4 k)))

@@ -76,12 +76,12 @@ variable (w : PairMemDomUpperData)
 
 theorem PairMemDomUpperData.sumEqY (P : Nat.Primes) {n : ℕ} {ι : Type} (s : Finset ι) (a : ι → ℕ → ℝ → ℝ≥0) (c : ι → ℝ≥0)
     (ha : ∀ i ∈ s, MeasurableCondition n (a i)) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    w.coneImpl P n (fun m μ => ∑ i ∈ s, c i * a i m μ) E = boxSum s fun i => c i • w.coneImpl P n (a i) E := by
+    w.localDigitFiltration P n (fun m μ => ∑ i ∈ s, c i * a i m μ) E = boxSum s fun i => c i • w.localDigitFiltration P n (a i) E := by
   have hfunImpl : (fun m μ => ∑ i ∈ s, c i * a i m μ) = (s.toList.map fun i => c i • a i).sum := by
     rw [Finset.sum_map_toList]
     funext m μ
     simp [Finset.sum_apply, smul_eq_mul]
-  unfold PairMemDomUpperData.coneImpl
+  unfold PairMemDomUpperData.localDigitFiltration
   by_cases h7 : 7 ≤ (P : ℕ)
   · simp only [dif_pos h7]
     rw [hfunImpl, spanRangeIdentity_36 (w.sys P h7) hE _ _ fun i hi => (ha i (Finset.mem_toList.1 hi)).smul (c i)]

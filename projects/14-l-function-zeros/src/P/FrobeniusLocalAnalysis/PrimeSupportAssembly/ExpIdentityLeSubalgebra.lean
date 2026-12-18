@@ -20,15 +20,15 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace IsGaloisScTheory
 
-theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
     ∃ z : subalgebraInProof.w.W.M.F, subalgebraInProof.w.IsRat z (R.Z ^ 2) (subalgebraInProof.I * subalgebraInProof.h / 4) ∧ dist z (subalgebraInProof_116 R X) ≤ subalgebraInProof.x ^ (-12 : ℝ) := by
   intro β₀ A a K₀ Q cH
   obtain ⟨c₁, h₁⟩ := E'EqCeilMonoTheory.gamPrimitiveElementConstant_5 hH β₀ A a K₀ Q cH
-  refine ⟨c₁, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
+  refine ⟨c₁, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
   refine ⟨max x₁ (max 1 (40 * (2 * |(a + 12) * (cH : ℝ) + 10 * (a + 8)| + 5))),
     fun subalgebraInProof R hx X Xb hJU => ?_⟩
   haveI := subalgebraInProof.neZeroInProof
@@ -97,7 +97,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
   set B₁ : ℝ := subalgebraInProof.h * subalgebraInProof.x ^ (-(10 * a + 70)) with hB₁
   set e₀ : ℝ := subalgebraInProof.x ^ (-(2 * a + 20)) with he₀
   have hSubalgebraIdentity_40 : R.Z ^ 100 ≤ subalgebraInProof.h :=
-    le_trans (pow_le_pow_right₀ hZ1 (by omega : 100 ≤ 10 * (gam_2 + primitiveElementConstantImpl) + 100)) R.hGamLeSubalgebra
+    le_trans (pow_le_pow_right₀ hZ1 (by omega : 100 ≤ 10 * (gam_2 + argumentInProof_152) + 100)) R.hGamLeSubalgebra
   have listHeightLog : 0 ≤ subalgebraInProof.h := le_trans (pow_nonneg (by linarith) _) hSubalgebraIdentity_40
   have hLieSubalgebraIdentity : 16 * R.Z ^ 4 ≤ subalgebraInProof.h := by
     have hPowEqLeTrans_36 : (16 : ℝ) ≤ R.Z ^ 96 := le_trans (by linarith) (le_self_pow₀ hZ1 (by norm_num))
@@ -113,7 +113,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
   have hAlgebraMapLeZ : subalgebraInProof.w.algebraMapInProof ≤ R.Z := le_trans (le_self_pow₀ hOneLeC_2 (by norm_num)) R.algebraMapLeS
   have hxe : subalgebraInProof.x ^ (2 * a + 20) ≤ R.Z :=
     le_trans (Real.rpow_le_rpow_of_exponent_le hx1 (by linarith)) hTensorProductEqAlgebraMap
-  have differentiableOnEqExp : Real.log (2 * S / e₀) ≤ 2 * R.Z := by
+  have argumentInProof_397 : Real.log (2 * S / e₀) ≤ 2 * R.Z := by
     have hdivImpl : 2 * S / e₀ = 2 * S * subalgebraInProof.x ^ (2 * a + 20) := by
       rw [he₀, Real.rpow_neg hx0.le, div_inv_eq_mul]
     rw [hdivImpl]
@@ -129,7 +129,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
     have hSubalgebraIdentity_64 : subalgebraInProof.w.algebraMapInProof * N' * S ≤ R.Z * R.Z * R.Z :=
       mul_le_mul (mul_le_mul hAlgebraMapLeZ (hNS.trans hSLeZ) inlInr (by linarith)) hSLeZ hS0.le (by positivity)
     calc subalgebraInProof.w.algebraMapInProof * N' * S * Real.log (2 * S / e₀) ≤ subalgebraInProof.w.algebraMapInProof * N' * S * (2 * R.Z) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp hSubalgebraEqMulNonneg_4
+          mul_le_mul_of_nonneg_left argumentInProof_397 hSubalgebraEqMulNonneg_4
       _ ≤ R.Z * R.Z * R.Z * (2 * R.Z) := mul_le_mul_of_nonneg_right hSubalgebraIdentity_64 (by linarith)
       _ = 2 * R.Z ^ 4 := by ring
   have hNB : N' * B₁ ≤ subalgebraInProof.h / 8 := by
@@ -154,7 +154,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
     have hSubalgebraEqRpowLeRpowOfExponentLe : subalgebraInProof.x ^ (a + 1) * subalgebraInProof.x ^ (-(2 * a + 20)) ≤ subalgebraInProof.x ^ (-12 : ℝ) * subalgebraInProof.x⁻¹ := by
       rw [← Real.rpow_add hx0, ← Real.rpow_neg_one, ← Real.rpow_add hx0]
       exact Real.rpow_le_rpow_of_exponent_le hx1 (by linarith)
-    have memComplSingletonIff : 20 * K * subalgebraInProof.x⁻¹ ≤ 1 := by
+    have argumentInProof_436 : 20 * K * subalgebraInProof.x⁻¹ ≤ 1 := by
       rw [← div_eq_mul_inv, div_le_one hx0]
       linarith
     have hx12 : 0 ≤ subalgebraInProof.x ^ (-12 : ℝ) := Real.rpow_nonneg hx0.le _
@@ -163,7 +163,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
       _ = 20 * K * (subalgebraInProof.x ^ (a + 1) * subalgebraInProof.x ^ (-(2 * a + 20))) := by ring
       _ ≤ 20 * K * (subalgebraInProof.x ^ (-12 : ℝ) * subalgebraInProof.x⁻¹) := mul_le_mul_of_nonneg_left hSubalgebraEqRpowLeRpowOfExponentLe (by positivity)
       _ = subalgebraInProof.x ^ (-12 : ℝ) * (20 * K * subalgebraInProof.x⁻¹) := by ring
-      _ ≤ subalgebraInProof.x ^ (-12 : ℝ) * 1 := mul_le_mul_of_nonneg_left memComplSingletonIff hx12
+      _ ≤ subalgebraInProof.x ^ (-12 : ℝ) * 1 := mul_le_mul_of_nonneg_left argumentInProof_436 hx12
       _ = subalgebraInProof.x ^ (-12 : ℝ) := mul_one _
   have hSubalgebraEqBy_46 : ∀ V : ℝ, ∃ e₁ : ℝ, 0 < e₁ ∧ V / e₁ ^ 3 ≤ subalgebraInProof.sc.ω.Λ := by
     intro V
@@ -183,7 +183,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
   obtain ⟨⟨z, hz, hDistStrictBound⟩, -⟩ := subalgebraInProof.w.spanGtDist (Finset.univ : Finset (Fin subalgebraInProof.I × Fin R.evalIdentity_12))
     (N := subalgebraInProof.I * R.evalIdentity_12 + 1) (by simp) (Nat.le_add_left 1 _)
     (fun bi => R.ℛ.fractionRingAlgebraMap (logInProof_24 subalgebraInProof.a₀ (R.S (.inr bi))) subalgebraInProof.q (X (.inr bi))) (fun _ => 1) subalgebraInProof.sc.ω
-    subalgebraInProof.isDedekindDomainNeIsIntegral.thinInProof.2.1 (R₀ := R₁) (B₀ := B₁) (e₀ := e₀) (e₁ := e₁) (S := S)
+    subalgebraInProof.scales.thinInProof.2.1 (R₀ := R₁) (B₀ := B₁) (e₀ := e₀) (e₁ := e₁) (S := S)
     (fun i _ => (hcol i).1) (fun i _ => (hcol i).2) (fun _ _ => le_rfl) hR1
     (mul_nonneg listHeightLog (Real.rpow_nonneg hx0.le _)) he0 hRpowLeOneOfOneLeOfNonposIdentity he₁ hSdef hΛ
   refine ⟨z, ⟨hz.fin, hz.mean, hz.range.mono (hPowEqLeRfl.trans (le_self_pow₀ hZ1 (by norm_num))), hz.ht.trans hH⟩, ?_⟩

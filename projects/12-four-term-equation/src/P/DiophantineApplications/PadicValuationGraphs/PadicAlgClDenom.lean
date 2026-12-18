@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace singleIdentityFderiv
 
@@ -18,13 +18,13 @@ theorem lieEqFinrank {x y : ℝ} {k j : ℤ} : mk x k ≤ mk y j ↔ x < y ∨ x
   unfold mk
   rw [WithZero.coe_le_coe, Multiplicative.ofAdd_le, Prod.Lex.toLex_le_toLex]
 
-theorem multiplicativeIdentity {γ : Γ} (h : γ ≠ 0) : γ = mk (logLeNatAbs γ) (-primrecSucc γ) := by
+theorem multiplicativeIdentity {γ : Γ} (h : γ ≠ 0) : γ = mk (logSize γ) (-ord γ) := by
   obtain ⟨m, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp [mk, logLeNatAbs, primrecSucc]
+  simp [mk, logSize, ord]
 
 theorem sizeCarrier {p : ℕ} {F : Type} [Field F] (w : Valuation F Γ) (δ δ' : F → F)
-    (h : IsHomogeneousSubalgebraCondition p w δ') (hd : ∀ g, w (δ g - δ' g) ≤ w p * w g)
-    (hp : w (δ p - p) ≤ w p * w p) : IsHomogeneousSubalgebraCondition p w δ where
+    (h : IsApproximateDerivation p w δ') (hd : ∀ g, w (δ g - δ' g) ≤ w p * w g)
+    (hp : w (δ p - p) ≤ w p * w p) : IsApproximateDerivation p w δ where
   add g h' := by
     have e : δ (g + h') - δ g - δ h' = (δ' (g + h') - δ' g - δ' h')
         + (δ (g + h') - δ' (g + h')) - (δ g - δ' g) - (δ h' - δ' h') := by ring
@@ -56,16 +56,16 @@ namespace singleIdentityFderiv
 
 variable {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
 
-theorem algebraMapBound (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖) {t : PadicAlgCl p}
+theorem algebraMapBound (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖) {t : PadicAlgCl p}
     (ht : t ≠ 0) : v (algebraMap _ F t) = mk (Real.log ‖t‖) 0 := by
   have h0 : v (algebraMap _ F t) ≠ 0 := by
     rw [Valuation.ne_zero_iff]
     exact (map_ne_zero_iff _ (algebraMap (PadicAlgCl p) F).injective).mpr ht
   rw [multiplicativeIdentity h0, hn, hr, neg_zero]
 
-theorem valuationLeMax_2 (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖) (x t : PadicAlgCl p)
+theorem valuationLeMax_2 (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖) (x t : PadicAlgCl p)
     (h : ‖x‖ ≤ ‖((p : ℕ) : PadicAlgCl p)‖ * ‖t‖) :
     v (algebraMap _ F x) ≤ v (p : F) * v (algebraMap _ F t) := by
   by_cases hx : x = 0
@@ -87,13 +87,13 @@ theorem valuationLeMax_2 (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0
 
 theorem algebraMapIdentity_20 (l : PadicAlgCl p → PadicAlgCl p) (z : F)
     (hz : Transcendental (PadicAlgCl p) z) (a : PadicAlgCl p) (v : Valuation F Γ)
-    (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖)
-    (hl : ‖l p - 1‖ ≤ ‖((p : ℕ) : PadicAlgCl p)‖) (δ' : F → F) (h : IsHomogeneousSubalgebraCondition p v δ')
+    (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖)
+    (hl : ‖l p - 1‖ ≤ ‖((p : ℕ) : PadicAlgCl p)‖) (δ' : F → F) (h : IsApproximateDerivation p v δ')
     (hc : ∀ t, v (δ' (algebraMap _ F t) - algebraMap _ F (t * l t)) ≤
       v (p : F) * v (algebraMap _ F t))
     (hz0Impl : v (δ' (z - algebraMap _ F a)) ≤ v (p : F) * v (z - algebraMap _ F a)) :
-    ∃ δ : F → F, IsHomogeneousSubalgebraCondition p v δ ∧ δ (z - algebraMap _ F a) = 0 ∧
+    ∃ δ : F → F, IsApproximateDerivation p v δ ∧ δ (z - algebraMap _ F a) = 0 ∧
       ∀ t, δ (algebraMap _ F t) = algebraMap _ F (t * l t) := by
   classical
   let δ : F → F := fun g => if hg : ∃ t, algebraMap (PadicAlgCl p) F t = g then
@@ -719,7 +719,7 @@ theorem matrixIdentityLeMul_4 {p : ℕ} [Fact p.Prime] (l : intermediateFieldInP
 
 theorem matrixIdentity_994 (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (b : intermediateFieldInProof_13 p) (s : ℝ)
     (k : ℤ) (w : Valuation (hcoordEachInl p) Γ)
-    (hw : ∀ P, w (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P) = inrLeValuation b true s k P) : IsHomogeneousSubalgebraCondition p (w) (matrixIdentity_10 l b) :=
+    (hw : ∀ P, w (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P) = inrLeValuation b true s k P) : IsApproximateDerivation p (w) (matrixIdentity_10 l b) :=
   ⟨matrixIdentityLeMax_2 l hl b s k w hw, matrixIdentityLeMul_2 l hl b s k w hw, matrixIdentityLeMul_4 l hl b s k w hw⟩
 
 
@@ -750,7 +750,7 @@ theorem comapToRingHom_4 {l : PadicAlgCl p → PadicAlgCl p} (hl : MaxCondition_
     {D : Derivation (PadicAlgCl p) F F} {z : F} {c : PadicAlgCl p}
     (H : submoduleInProof_22 D z c) (hz : Transcendental (PadicAlgCl p) z) {a ρ : PadicAlgCl p}
     (hA : IntegralIdentityLogCondition c a ρ) :
-    IsHomogeneousSubalgebraCondition p ((H.v a ρ).comap (padicAlgCl_2 hz).toRingHom) (matrixIdentity_10 l a) :=
+    IsApproximateDerivation p ((H.v a ρ).comap (padicAlgCl_2 hz).toRingHom) (matrixIdentity_10 l a) :=
   matrixIdentity_994 p l hl a (Real.log ‖ρ‖) 0 _ (fun P => by
     rw [Valuation.comap_apply]
     exact (congrArg (H.v a ρ) (algebraMapEqAeval_30 hz P)).trans (mvPolynomialLePow_4 H hA P))
@@ -933,7 +933,7 @@ theorem algebraMapIdentity_301 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Al
       rw [Ne, Valuation.zero_iff]; simpa using ht
     rw [multiplicativeIdentity hNeInProof, hlg, subgroupZMod_3, one, neg_zero]
   · have hNeInProof : H.u α (z - algebraMap (PadicAlgCl p) F α) ≠ 0 := by
-      intro h; rw [h] at h1; simp [primrecSucc] at h1
+      intro h; rw [h] at h1; simp [ord] at h1
     rw [multiplicativeIdentity hNeInProof, hlg, h1, one]
     refine lt_of_not_ge fun h => ?_
     rw [lieEqFinrank] at h
@@ -981,7 +981,7 @@ theorem aevalEqOne_9 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
     have hP' : P / gcd P Q ≠ 0 := fun h => hP (by rw [ePImpl, h, mul_zero])
     have hQ' : Q / gcd P Q ≠ 0 := fun h => hQ (by rw [eQImpl, h, mul_zero])
     have hDistStrictBound : aeval z (gcd P Q) ≠ 0 := fun h => hz ⟨_, hd, h⟩
-    have statement_eq_proof_type : g * aeval z (Q / gcd P Q) / aeval z (P / gcd P Q)
+    have argumentInProof_159 : g * aeval z (Q / gcd P Q) / aeval z (P / gcd P Q)
         = g * aeval z Q / aeval z P := by
       have depInProof_5 : aeval z P = aeval z (gcd P Q) * aeval z (P / gcd P Q) := by
         rw [← map_mul, ← ePImpl]
@@ -989,7 +989,7 @@ theorem aevalEqOne_9 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
         rw [← map_mul, ← eQImpl]
       rw [depInProof_5, aQ, mul_left_comm, mul_div_mul_left _ _ hDistStrictBound]
     refine ⟨P / gcd P Q, Q / gcd P Q, isCoprime_div_gcd_div_gcd hQ, hP', hQ', ?_⟩
-    rw [statement_eq_proof_type]
+    rw [argumentInProof_159]
     exact key _ hvImpl hu
   · refine ⟨1, 1, isCoprime_one_left, one_ne_zero, one_ne_zero, ?_⟩
     have h0 : g * aeval z Q / aeval z P = 0 := by
@@ -2340,8 +2340,8 @@ theorem mvPolynomialLeC_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     _ = c := one_mul c
 
 theorem algebraMapIffNorm_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
-    [Algebra (PadicAlgCl p) F] (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖)
+    [Algebra (PadicAlgCl p) F] (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖)
     (s t : PadicAlgCl p) :
     v (algebraMap _ F s) ≤ v (algebraMap _ F t) ↔ ‖s‖ ≤ ‖t‖ := by
   by_cases hs : s = 0
@@ -2742,8 +2742,8 @@ theorem mvPolynomialLeOne_43 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
   exact pow_le_one' (hx i) _
 
 theorem algebraMapStrictBound_7 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
-    [Algebra (PadicAlgCl p) F] (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖) (t : PadicAlgCl p) :
+    [Algebra (PadicAlgCl p) F] (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖) (t : PadicAlgCl p) :
     (‖t‖ ≤ 1 → v (algebraMap _ F t) ≤ 1) ∧ (‖t‖ < 1 → v (algebraMap _ F t) < 1) := by
   by_cases ht : t = 0
   · simp [ht]
@@ -2879,8 +2879,8 @@ theorem padicAlgClLtOne_2 {p : ℕ} [Fact p.Prime] :
   exact Padic.norm_p_lt_one
 
 theorem algebraMapStrictBound_12 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
-    [Algebra (PadicAlgCl p) F] (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖) :
+    [Algebra (PadicAlgCl p) F] (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖) :
     (∀ t : PadicAlgCl p, ‖t‖ ≤ 1 → v (algebraMap _ F t) ≤ 1) ∧
       (∀ t : PadicAlgCl p, ‖t‖ < 1 → v (algebraMap _ F t) < 1) := by
   have h1 : (1 : Γ) = mk 0 0 := rfl
@@ -3988,10 +3988,10 @@ theorem mvPolynomialIdentity_359 {p : ℕ} [Fact p.Prime] (A : MvPolynomial (Fin
   have := (supportIff_11 N _).1 hmem m (MvPolynomial.mem_support_iff.2 h)
   omega
 
-def expInProof_126 (γ : Γ) : ℝ := if γ = 0 then 0 else Real.exp (logLeNatAbs γ)
+def expInProof_126 (γ : Γ) : ℝ := if γ = 0 then 0 else Real.exp (logSize γ)
 
-theorem xIdentity_178 (x : ℝ) (k : ℤ) : logLeNatAbs (mk x k) = x := by
-  simp [logLeNatAbs, mk]
+theorem xIdentity_178 (x : ℝ) (k : ℤ) : logSize (mk x k) = x := by
+  simp [logSize, mk]
 
 theorem expIdentity_207 (x : ℝ) (k : ℤ) :
     expInProof_126 (mk x k) = Real.exp x := by
@@ -4008,7 +4008,7 @@ theorem monotoneExp : Monotone expInProof_126 := by
   have hb : b ≠ 0 := by
     rintro rfl
     exact ha (le_antisymm h zero_le')
-  have h' : mk (logLeNatAbs a) (-primrecSucc a) ≤ mk (logLeNatAbs b) (-primrecSucc b) := by rwa [← multiplicativeIdentity ha, ← multiplicativeIdentity hb]
+  have h' : mk (logSize a) (-ord a) ≤ mk (logSize b) (-ord b) := by rwa [← multiplicativeIdentity ha, ← multiplicativeIdentity hb]
   rw [multiplicativeIdentity ha, multiplicativeIdentity hb, expIdentity_207, expIdentity_207]
   rw [lieEqFinrank] at h'
   rcases h' with h' | ⟨h', -⟩
@@ -4040,7 +4040,7 @@ theorem expIdentity_206 (a b : Γ) (hb : b ≠ 0) :
 
 theorem expEqNorm_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] (v : Valuation F Γ)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖) (t : PadicAlgCl p) :
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖) (t : PadicAlgCl p) :
     expInProof_126 (v (algebraMap (PadicAlgCl p) F t)) = ‖t‖ := by
   by_cases ht : t = 0
   · simp [ht, expInProof_126]
@@ -4905,7 +4905,7 @@ theorem freeInvDiv : OverSubmoduleCondition := by
     (fun a h => by rw [map_inv₀, hu a h, inv_one])
 
 theorem valueEqZero_999 {p : ℕ} [Fact p.Prime] (φ : Valuation (hcoordEachInl p) Γ) (δ0 : hcoordEachInl p → hcoordEachInl p)
-    (hδ : IsHomogeneousSubalgebraCondition p φ δ0) : δ0 0 = 0 := by
+    (hδ : IsApproximateDerivation p φ δ0) : δ0 0 = 0 := by
   have h := hδ.add 0 0
   rw [φ.map_zero, max_self, mul_zero, le_zero_iff, Valuation.zero_iff, add_zero, sub_self,
     zero_sub, neg_eq_zero] at h
@@ -4918,7 +4918,7 @@ theorem coeffLeSupportSup_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] (w : V
   rwa [one_pow, mul_one, Valuation.comap_apply] at h
 
 theorem evalLeMax {p : ℕ} [Fact p.Prime] {F : Type} [Field F] (w : Valuation F Γ)
-    (j : hcoordEachInl p →+* F) (δ0 : hcoordEachInl p → hcoordEachInl p) (hδ : IsHomogeneousSubalgebraCondition p (w.comap j) δ0) (η s : F)
+    (j : hcoordEachInl p →+* F) (δ0 : hcoordEachInl p → hcoordEachInl p) (hδ : IsApproximateDerivation p (w.comap j) δ0) (η s : F)
     (hη : w η ≤ 1) :
     (∀ E : (hcoordEachInl p)[X], w (E.eval₂ j η) ≤ supportSup_11 (w.comap j) 1 E) ∧
     (∀ E G : (hcoordEachInl p)[X], supportSup_11 (w.comap j) 1 (E - G) ≤
@@ -4973,14 +4973,14 @@ theorem evalLeMax {p : ℕ} [Fact p.Prime] {F : Type} [Field F] (w : Valuation F
           (max_le_max (coeffLeSupportSup_2 w j E n) (coeffLeSupportSup_2 w j G n))
 
 theorem valueEqZero_870 {p : ℕ} {K : Type} [Field K] {φ : Valuation K Γ} {δ : K → K}
-    (hδ : IsHomogeneousSubalgebraCondition p φ δ) : δ 0 = 0 := by
+    (hδ : IsApproximateDerivation p φ δ) : δ 0 = 0 := by
   have h := hδ.add 0 0
   rw [add_zero, φ.map_zero, max_self, mul_zero, le_zero_iff, sub_self, zero_sub,
     Valuation.map_neg, Valuation.zero_iff] at h
   exact h
 
 theorem sumLeMul_13 {p : ℕ} {K : Type} [Field K] {φ : Valuation K Γ} {δ : K → K}
-    (hδ : IsHomogeneousSubalgebraCondition p φ δ) {ι : Type} (s : Finset ι) (f : ι → K) (M : Γ)
+    (hδ : IsApproximateDerivation p φ δ) {ι : Type} (s : Finset ι) (f : ι → K) (M : Γ)
     (hf : ∀ x ∈ s, φ (f x) ≤ M) : φ (δ (∑ x ∈ s, f x) - ∑ x ∈ s, δ (f x)) ≤ φ p * M := by
   induction s using Finset.induction_on with
   | empty => simp [valueEqZero_870 hδ]
@@ -5019,7 +5019,7 @@ theorem evalLeC_2 {K F : Type} [Field K] [Field F] (w : Valuation F Γ) (j : K �
   exact mul_le_of_le_of_le_one (h n) (pow_le_one' hη n)
 
 theorem evalLeSupportSup {p : ℕ} [Fact p.Prime] {F : Type} [Field F] (w : Valuation F Γ)
-    (j : hcoordEachInl p →+* F) (δ0 : hcoordEachInl p → hcoordEachInl p) (hδ : IsHomogeneousSubalgebraCondition p (w.comap j) δ0) (η s : F)
+    (j : hcoordEachInl p →+* F) (δ0 : hcoordEachInl p → hcoordEachInl p) (hδ : IsApproximateDerivation p (w.comap j) δ0) (η s : F)
     (hη : w η ≤ 1) (E G : (hcoordEachInl p)[X]) :
     w (diagonalEqSubmoduleZMod j δ0 η s (E * G) - E.eval₂ j η * diagonalEqSubmoduleZMod j δ0 η s G - G.eval₂ j η * diagonalEqSubmoduleZMod j δ0 η s E) ≤
       w (p : F) * (supportSup_11 (w.comap j) 1 E * supportSup_11 (w.comap j) 1 G) := by
@@ -5257,8 +5257,8 @@ theorem subDvdE {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlg
 theorem oneIdentity_429 : mk 0 0 = 1 := rfl
 
 theorem algebraMapIdentity_624 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
-    (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖) (t : PadicAlgCl p) :
+    (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖) (t : PadicAlgCl p) :
     (‖t‖ ≤ 1 → v (algebraMap _ F t) ≤ 1) ∧ (‖t‖ < 1 → v (algebraMap _ F t) < 1) ∧
       (‖t‖ = 1 → v (algebraMap _ F t) = 1) := by
   by_cases ht : t = 0
@@ -5278,8 +5278,8 @@ theorem algebraMapIdentity_624 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Al
   · rw [h, Real.log_one]
 
 theorem algebraMapStrictBound_11 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
-    (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (v (algebraMap _ F t)) = Real.log ‖t‖) {s t : PadicAlgCl p}
+    (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (v (algebraMap _ F t)) = Real.log ‖t‖) {s t : PadicAlgCl p}
     (htsImpl : ‖t‖ < ‖s‖) : v (algebraMap _ F t) < v (algebraMap _ F s) := by
   have hs : s ≠ 0 := by
     rintro rfl
@@ -5899,8 +5899,8 @@ theorem matrixIdentityEqZero_8 {p : ℕ} [Fact p.Prime] (l : PadicAlgCl p → Pa
 
 theorem toRingHomIdentity_7 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     (l : PadicAlgCl p → PadicAlgCl p) (hl : MaxCondition_5 p l) {z : F}
-    (hz : Transcendental (PadicAlgCl p) z) (w : Valuation F Γ) (hr : ∀ g, primrecSucc (w g) = 0)
-    (hn : ∀ t : PadicAlgCl p, logLeNatAbs (w (algebraMap _ F t)) = Real.log ‖t‖) (a : PadicAlgCl p)
+    (hz : Transcendental (PadicAlgCl p) z) (w : Valuation F Γ) (hr : ∀ g, ord (w g) = 0)
+    (hn : ∀ t : PadicAlgCl p, logSize (w (algebraMap _ F t)) = Real.log ‖t‖) (a : PadicAlgCl p)
     (η s : F) :
     diagonalEqSubmoduleZMod (padicAlgCl_2 hz).toRingHom (matrixIdentity_10 l a) η s 1 = 0 ∧
     (∀ e, diagonalEqSubmoduleZMod (padicAlgCl_2 hz).toRingHom (matrixIdentity_10 l a) η s (Polynomial.C e) = padicAlgCl_2 hz (matrixIdentity_10 l a e)) ∧
@@ -5934,7 +5934,7 @@ theorem singleIdentityFderiv : SpaceAnalyticAtCondition := by
   intro p _ F _ _ D l z c η Φ hl hE H hF a ρ hA
   have hP : SubElimCondition z c η := singleIdentityFderiv.freeInvDiv p F D z c η Φ hE H hF
   obtain ⟨j, hj⟩ : ∃ j : singleIdentityFderiv.hcoordEachInl p →+* F, j = (singleIdentityFderiv.padicAlgCl_2 hE.free).toRingHom := ⟨_, rfl⟩
-  have hap : IsHomogeneousSubalgebraCondition p ((H.v a ρ).comap j) (singleIdentityFderiv.matrixIdentity_10 l a) := hj ▸ singleIdentityFderiv.comapToRingHom_4 hl H hE.free hA
+  have hap : IsApproximateDerivation p ((H.v a ρ).comap j) (singleIdentityFderiv.matrixIdentity_10 l a) := hj ▸ singleIdentityFderiv.comapToRingHom_4 hl H hE.free hA
   have hη : H.v a ρ η ≤ 1 := (hF.small a ρ hA).le
   obtain ⟨hdegImpl, hdvd⟩ := singleIdentityFderiv.subDvdE hE
   rw [← hj] at hdvd

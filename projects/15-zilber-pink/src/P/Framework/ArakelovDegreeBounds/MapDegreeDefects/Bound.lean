@@ -78,7 +78,7 @@ theorem evalDistinct (h : A.SubElimCondition S B) {g : Matrix κ ι ℤ} (hg : F
   · rintro (j | j)
     exacts [hU j, A.subMembership_3]
   rw [sub_sub_cancel, AnalyticOnNhdBallMapsToKroneckerData.elimIdentity_5, AnalyticOnNhdBallMapsToKroneckerData.subEqBot_6]
-  refine ((((((AbsoluteValueCastCondition.evalDistinctElim (a := fun _ => r) hg fun k i _ => by simpa using hr (k, i)).trans
+  refine ((((((AbsoluteValueCastCondition.of_rationalImage (a := fun _ => r) hg fun k i _ => by simpa using hr (k, i)).trans
     AbsoluteValueCastCondition.elimInProof).trans
     (AbsoluteValueCastCondition.shift (-r) (a' := Sum.elim 0 (Sum.elim (fun _ => -r) fun m => a' m - r)) ?_)).trans
     (hL _ _)).trans (AbsoluteValueCastCondition.shift r ?_)).trans AbsoluteValueCastCondition.elimInProof_69).mono (le_of_eq ?_)

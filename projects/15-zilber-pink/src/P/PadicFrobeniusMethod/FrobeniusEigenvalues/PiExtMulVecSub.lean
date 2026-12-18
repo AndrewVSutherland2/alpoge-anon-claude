@@ -1,7 +1,7 @@
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.TopLie
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.ExpSeriesHasSumExpOperator
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -58,13 +58,13 @@ theorem colIdentity_21 (a : MvPolynomialIsHomogeneousCondition D.L g) (c : numbe
   ofRealIdentity_17 _ _ (fun _ _ => (mulVec_sub _ _ _).symm) (fun _ _ => (a.colIdentity _ _).symm) c
 theorem colIdentity_14 (c : numberFieldHeight (colIdentity D.L ℂ) x y) : numberFieldHeight (colIdentity D.L ℂ) (-x) (-y) := c.lift (- ·) fun _ _ e => by
   simpa only [Function.onFun, colIdentity, matrixMapNegEq, neg_mulVec, mulVec_neg, neg_neg, neg_sub_neg] using e.symm
-theorem countableLeIntermediateField (x : MatrixMvPolynomialCondition D.n ℂ) : (natDegreeNeEval_2 (ad D.L ℂ x))ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * natDegreeNeEval_2 (-ad D.L ℂ x) :=
+theorem countableLeIntermediateField (x : MatrixMvPolynomialCondition D.n ℂ) : (natDegreeNeEval_2 (ad D.L ℂ x))ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * natDegreeNeEval_2 (-ad D.L ℂ x) :=
   .trans (by rw [natDegreeNeEval_2, natDegreeNeEval_2, transpose_smul, transpose_add, transpose_pow]) (mulIdentity_483 ((mulIdentity_13 x).trans (mul_neg _ _).symm))
 
 theorem topInProof (a : MvPolynomialIdealCondition D.L x) (a' : MvPolynomialIdealCondition D.L x') (t : (ad D.L ℂ x ^ 2).trace = (ad D.L ℂ x' ^ 2).trace) {S : FlipCondition D.n ℂ}
     (s : natDegreeNeEval_2 (ad D.L ℂ x') = S * (natDegreeNeEval_2 (ad D.L ℂ x) * natDegreeNeEval_2 (ad D.L ℂ x'))) : numberFieldHeight (colIdentity D.L ℂ) x x' := by
   have u := (isUnit_iff_isUnit_det _).2 (detNeZero (R := ℂ) D.mem).isUnit
-  obtain ⟨w, e⟩ := mulVec_surjective_iff_isUnit.2 u (Sᵀ *ᵥ isKillingDistinct D.L ℂ *ᵥ x)
+  obtain ⟨w, e⟩ := mulVec_surjective_iff_isUnit.2 u (Sᵀ *ᵥ killingMatrix D.L ℂ *ᵥ x)
   obtain ⟨ξ, e1, e2⟩ : ∃ ξ, ad D.L ℂ (-x) *ᵥ ξ = ξ ∧ natDegreeNeEval_2 (-ad D.L ℂ x') *ᵥ (x - ξ) = 0 := by
     refine ⟨natDegreeNeEval_2 (-ad D.L ℂ x) *ᵥ w, by rw [matrixMapNegEq, mulVec_mulVec, mulIdentity_663 (valuationSubringInProof_2 a)], mulVec_injective_iff_isUnit.2 u ?_⟩
     rw [mulVec_zero, mulVec_mulVec, ← countableLeIntermediateField, mulVec_sub, mulVec_mulVec, mul_assoc, ← countableLeIntermediateField, ← mul_assoc, ← mulVec_mulVec w, e,
@@ -136,7 +136,7 @@ theorem withLpEqStar (m : g ∈ submonoidInProof_4 D.L) : MvPolynomialIsHomogene
       mulVec_mulVec x g h ▸ (a4Impl x c).trans (colIdentity_21 a1 (b4Impl x c))⟩
 theorem comapIdentityEqOfRealHom (y : MatrixMvPolynomialCondition D.n ℝ) : ad D.L ℂ (comapIdentity y) = Complex.ofRealHom.mapMatrix (ad D.L ℝ y) := by
   ext i j; simp [ad, comapIdentity, Matrix.sum_apply]
-theorem rootSmulPow {y : MatrixMvPolynomialCondition D.n ℝ} (m : y ∈ pts D.L) : MvPolynomialIdealCondition D.L (evalGtIdentity y) := by
+theorem rootSmulPow {y : MatrixMvPolynomialCondition D.n ℝ} (m : y ∈ periodPoints D.L) : MvPolynomialIdealCondition D.L (evalGtIdentity y) := by
   rw [MvPolynomialIdealCondition, evalGtIdentity, matrixMapSmulEq, _root_.smul_pow, comapIdentityEqOfRealHom, ← map_pow, m.1, map_neg, smul_neg, ← neg_smul, Odd.neg_pow (by decide), neg_neg,
     Complex.I_pow_three]
 

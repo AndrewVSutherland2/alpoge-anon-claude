@@ -1,13 +1,13 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroUnpairPair
 public import P.ResidueBoxProfiles.RampProfileBounds.MatrixGt
 public import P.ResidueBoxFamilies.FamilyOperations.ActAct
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
-public import P.ResidueBoxFamilies.FamilyOperations.ArtinLSeriesComapSubmodule
+public import P.ResidueBoxFamilies.FamilyOperations.LeUnderIndexRegrouping
 public import P.BoxTileEstimates.SaturatedSystems.PowLeExp
 public import P.ResidueBoxFamilies.FamilyOperations.LogBound
 public import P.BoxTileEstimates.TiledBoxFamilies.EtaleCoordinatesBound
@@ -18,11 +18,11 @@ public import P.ResidueBoxFamilies.CoefficientNets.RangeBound3
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
+theorem existsLogExp_4 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
     ∀ (Θ : ℝ) (r m k : ℕ), 1 ≤ m → m + k = r → r ≤ sc.n → (r : ℝ) ≤ Θ → 100 ≤ Θ → Θ ^ c ≤ sc.T →
@@ -39,8 +39,8 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
       (IsWeightedHomogeneousSingleCondition_2 : ∀ α : Unit × Fin (m + 1),
         w.AtTopMeasureCondition sc N₁ (CoefficientNets.icoIndicator_3 g (κ := 1) i₀ ⌈C * Real.log Θ / g.η⌉₊ ⌈Real.log 2 / g.η⌉₊ ((0 : Fin 1), α.2))),
       Le zMod_2 (famZMod_6 m k J q' ϖ R)
-        (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal ((5 * r - k : ℕ) : ℝ≥0))
-          (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) (Θ ^ (-(A : ℝ))) := by
+        (FamImpl.famInProof_4 (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal ((5 * r - k : ℕ) : ℝ≥0))
+          (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) (Θ ^ (-(A : ℝ))) := by
   obtain ⟨c₀, hE⟩ := CoefficientNets.existsNeZeroUnpairPair hTS
   refine ⟨c₀, fun ce hce A => ?_⟩
   obtain ⟨C₀, etaleCoordinates, subalgebraMatrixOfReal, hE⟩ := hE ce hce
@@ -55,10 +55,10 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
   let ρ : SpecAlgebraicClosureCarrier → ℕ := fun v => match v with
     | none => k
     | some _ => 0
-  have hρ : ∀ v, ((ρ v : ℕ) : ℝ≥0) = artinLSeriesFull k v := by
-    intro v; cases v <;> simp [ρ, artinLSeriesFull]
+  have hρ : ∀ v, ((ρ v : ℕ) : ℝ≥0) = infinityWeight k v := by
+    intro v; cases v <;> simp [ρ, infinityWeight]
   let kl : ℕ := ⌈(C : ℝ) * Real.log Θ / g.η⌉₊
-  let hMap : ℕ := ⌈Real.log 2 / g.η⌉₊
+  let argumentInProof_413 : ℕ := ⌈Real.log 2 / g.η⌉₊
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hByIdentity.1
   have hT0Impl : (0 : ℝ) < sc.T := lt_of_lt_of_le one_pos coefficientNormInProof
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
@@ -118,8 +118,8 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
   have hMLeR_2 : (m : ℝ) ≤ r := by exact_mod_cast (show m ≤ r by omega)
   have hmn : m ≤ sc.n := by omega
   have hCarrierIdentity_5 : (m : ℝ) ≤ carrierInProof := by linarith
-  have hCardEqAdd_2 : (Fintype.card (CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m) : ℝ) = κ * (m + 1) := by
-    simp [CoefficientNets.ArtinLSeriesCarrier_2]
+  have hCardEqAdd_2 : (Fintype.card (CoefficientNets.CoeffIndex Unit κ m) : ℝ) = κ * (m + 1) := by
+    simp [CoefficientNets.CoeffIndex]
   have hRangeEqBy_3 : (κ : ℝ) * (m + 1) ≤ Θ ^ (2 * C + 2) := by
     have h1 : (m : ℝ) + 1 ≤ 2 * Θ := by linarith
     have h2 : (0 : ℝ) ≤ κ := Nat.cast_nonneg _
@@ -130,7 +130,7 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
   have hCarrierEqBy : (κ : ℝ) ≤ carrierInProof := by
     have : (κ : ℝ) ≤ κ * (m + 1) := le_mul_of_one_le_right (Nat.cast_nonneg _) (by linarith [(Nat.cast_nonneg m : (0:ℝ) ≤ m)])
     linarith [hPowIdentity_566 (2 * C + 2) (by omega)]
-  have hCardEqBy_129 : (Fintype.card (CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m) : ℝ) ≤ carrierInProof := by
+  have hCardEqBy_129 : (Fintype.card (CoefficientNets.CoeffIndex Unit κ m) : ℝ) ≤ carrierInProof := by
     rw [hCardEqAdd_2]; linarith [hPowIdentity_566 (2 * C + 2) (by omega)]
   have hCarrierIdentity_2 : ε⁻¹ ≤ carrierInProof := by rw [hMulEqMulInvCancel]; exact hPowIdentity_566 C (by omega)
   have hLogIdentity_350 : sc.n * Real.log sc.Y ≤ carrierInProof := by linarith
@@ -154,7 +154,7 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
     · show ((0 : ℕ) : ℝ) ≤ carrierInProof
       simp; linarith
   have hMBound_6 : (m : ℝ) ≤ Θ := by linarith
-  obtain ⟨realInProof_54, hQ, differentiableOnEqExp, hLogIdentity_194, hHcell_10, hTDistinct_2⟩ :=
+  obtain ⟨realInProof_54, hQ, argumentInProof_397, hLogIdentity_194, hHcell_10, hTDistinct_2⟩ :=
     PowRpowInvNatCastOneLeRpowTheory.logBound_341 hByIdentity hHcell hOneStrictBound_2 (show m ≤ r by omega) hq' hq logInProof_150
   obtain ⟨hHcell_8, hHcell_9, hHcell_7⟩ := InvLeInvPowLePowOfLeOneTheory.tInProof_2 hHcell_2 invLeInv hByIdentity hStepIdentity_2 hExpLeMul_5 hPowEqPowLePowRight
   obtain ⟨hLe_57, realInProof_86⟩ := InvLeInvPowLePowOfLeOneTheory.powBoundExpLe invLeInv hByIdentity hϖ hR isOfFinAddOrderInProof_5
@@ -178,39 +178,39 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
   have hLogEqLeMaxLeft_2 : Real.log q ≤ carrierInProof := le_max_left _ _
   have hR₁ : Fintype.card (Unit × Fin κ) * R ≤ κ * R := by simp
   haveI : Nonempty (Unit × Fin κ) := ⟨((), ⟨0, hOneStrictBound_3⟩)⟩
-  have hcell : ∀ α : CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m, ∃ z : NeZeroFamZModCellData w sc N₁ (CoefficientNets.icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)),
+  have hcell : ∀ α : CoefficientNets.CoeffIndex Unit κ m, ∃ z : NeZeroFamZModCellData w sc N₁ (CoefficientNets.icoIndicator_3 g i₀ kl argumentInProof_413 (α.1.2, α.2)),
       z.toFamImpl = (IsWeightedHomogeneousSingleCondition_2 ((), α.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl ∧ ResidueFamilyEstimates.NeZeroSubmoduleZModData z := fun α =>
     ResidueFamilyEstimates.existsOneDivInvAnti hByIdentity hLogIdentity_194 (IsWeightedHomogeneousSingleCondition_2 ((), α.2))
   choose ζ hζ using hcell
-  have expIdentityBound := FullImpl.matrixGt_22 (w := w) hByIdentity (Φ := Unit × Fin κ) (m := m) (k := k) (q := q) (q' := q')
-    (a := fun _ => rangeIndicator_2 g f) (fun _ => J.of_applyInProof) (fun _ => J.le_one) (fun _ => J) hPowEqBy_496 hnm hQ differentiableOnEqExp hPowEqBy_51 hLe_57 realInProof_86
+  have expIdentityBound := CoreApproximation.matrixGt_22 (w := w) hByIdentity (Φ := Unit × Fin κ) (m := m) (k := k) (q := q) (q' := q')
+    (a := fun _ => rangeIndicator_2 g f) (fun _ => J.of_applyInProof) (fun _ => J.le_one) (fun _ => J) hPowEqBy_496 hnm hQ argumentInProof_397 hPowEqBy_51 hLe_57 realInProof_86
     (R' := R) (R₁ := κ * R) hR hR₁
-  let Y : SpecAlgebraicClosureCarrier → FamImpl w (CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m → ZMod q) := fun v =>
-    ShiftedCoefficientFamilies.famZMod (Q := fun _ : CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m => q) (artinLSeriesFull k v) fun _ => J
-  have hCoeffConditionFam : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i))))
+  let Y : SpecAlgebraicClosureCarrier → FamImpl w (CoefficientNets.CoeffIndex Unit κ m → ZMod q) := fun v =>
+    ShiftedCoefficientFamilies.famZMod (Q := fun _ : CoefficientNets.CoeffIndex Unit κ m => q) (infinityWeight k v) fun _ => J
+  have hCoeffConditionFam : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i))
+      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoefficientNets.CoeffIndex Unit κ m => q') (threePoints i) (ρ (threePoints i) : ℝ≥0) (Y (threePoints i))))
       ((κ * R : ℕ) / ϖ) (ResidueFamilyEstimates.oneInProof sc 5) := by
     intro i
     rw [hρ]
-    refine expIdentityBound.2 (artinLSeriesFilter_2 i) ?_
+    refine expIdentityBound.2 (threePoints i) ?_
     intro u hu
-    fin_cases i <;> simp [artinLSeriesFilter_2] at hu <;> subst hu <;> norm_num
+    fin_cases i <;> simp [threePoints] at hu <;> subst hu <;> norm_num
   have hcoeffInProof_3 := hE w sc g invLeInv hHcell_8 hHcell_9 hHcell_7 he hByIdentity ε carrierInProof m κ hε0 hSubMemPow hη rfl hm hmn hCarrierIdentity_5 hCarrierEqBy hCarrierIdentity_2
-    hLogIdentity_350 hCarrierIdentity_4 hEtaleCoordinatesEqBy_3 hCarrierEqBy_2 ϖ i₀ kl hMap hi₀ hLeTransIdentity_34 hϖ rfl hKlEqLog_2 Unit q q' Y ρ hGT hCarrierEqBy_3 realInProof_54 hLogEqLeMaxLeft_2 hCardEqBy_129
+    hLogIdentity_350 hCarrierIdentity_4 hEtaleCoordinatesEqBy_3 hCarrierEqBy_2 ϖ i₀ kl argumentInProof_413 hi₀ hLeTransIdentity_34 hϖ rfl hKlEqLog_2 Unit q q' Y ρ hGT hCarrierEqBy_3 realInProof_54 hLogEqLeMaxLeft_2 hCardEqBy_129
     (κ * R) (ResidueFamilyEstimates.oneInProof sc 5) hCoeffConditionFam N₁ hHq_5 hHq_13 ζ (fun α => (hζ α).2)
-  have hpc : (5 * m : ℝ≥0) + CoefficientNets.sumInProof_4 (artinLSeriesFull k) = ((5 * r - k : ℕ) : ℝ≥0) := by
+  have hpc : (5 * m : ℝ≥0) + CoefficientNets.sumInProof_4 (infinityWeight k) = ((5 * r - k : ℕ) : ℝ≥0) := by
     have h5 : 5 * r - k = 5 * m + 4 * k := by omega
     rw [h5]
-    simp [CoefficientNets.sumInProof_4, Fin.sum_univ_three, artinLSeriesFilter_2, padicIntDistinct, artinLSeriesFull]
+    simp [CoefficientNets.sumInProof_4, Fin.sum_univ_three, threePoints, padicIntDistinct, infinityWeight]
   have hζ1 : ∀ α, (ζ α).toFamImpl = (IsWeightedHomogeneousSingleCondition_2 ((), α.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl := fun α => (hζ α).1
   simp only [hρ, hζ1] at hcoeffInProof_3
   have h1 := FamilyOperations.actInProof_3 hcoeffInProof_3 expIdentityBound.1
   rw [hpc] at h1
-  have h2 := SumUniqueHITheory.artinLSeriesComapSubmodule (famZMod_6 m k J q' ϖ R) (fun β => (IsWeightedHomogeneousSingleCondition_2 β).toNeZeroSubmoduleZModDigitsData.toFamImpl) _ _ h1
-  have h3 := FullImpl.actInProof_19 zMod_2 _ _ hOneStrictBound_3 h2
+  have h2 := SumUniqueHITheory.le_pi_of_le_comap (famZMod_6 m k J q' ϖ R) (fun β => (IsWeightedHomogeneousSingleCondition_2 β).toNeZeroSubmoduleZModDigitsData.toFamImpl) _ _ h1
+  have h3 := CoreApproximation.actInProof_19 zMod_2 _ _ hOneStrictBound_3 h2
   refine FamilyOperations.actInProof h3 ?_
   exact RpowLeRpowOfNonposSqrtLeLeftTheory.rangeBound_5 (C := C) rfl hcl1 hΘ hPowBound_3 rfl hMBound_6 hOneStrictBound_3
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
 
 end

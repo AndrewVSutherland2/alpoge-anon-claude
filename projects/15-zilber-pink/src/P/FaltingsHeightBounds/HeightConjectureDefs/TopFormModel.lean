@@ -1,5 +1,5 @@
 module
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 
 @[expose] public section
 
@@ -109,7 +109,7 @@ def intermediateFieldInProof_4 {L : Type} [Field L] {M : ℕ} (hM : 0 < M) {F : 
   IntermediateField.adjoin L
     (Set.range fun c => ρ (X c) / ρ (X (fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩)))
 
-def MatrixSiegelCondition_54 : Prop :=
+def ThetaModelHeightLeLogDiscr : Prop :=
   ∀ (g : ℕ) (ε : ℝ), 0 < ε → ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ∀ d : ℕ, ∃ C : ℝ,
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
@@ -119,7 +119,7 @@ def MatrixSiegelCondition_54 : Prop :=
         RingHomKerCondition L i τ M F ρ → ∀ m : TopFormModel L (intermediateFieldInProof_4 hM ρ) g, m.Regular →
           m.eReal ≤ (((g + ε) * Real.log |(discr L : ℝ)| + C : ℝ) : EReal)
 
-def MatrixSiegelCondition_87 : Prop :=
+def ThetaModelHeightLeThetaNullHeight : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ∀ d : ℕ, ∃ C : ℝ,
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
@@ -129,7 +129,7 @@ def MatrixSiegelCondition_87 : Prop :=
         RingHomKerCondition L i τ M F ρ → ∀ m : TopFormModel L (intermediateFieldInProof_4 hM ρ) g, m.Regular →
           m.eReal ≤ ((2 * logHeight y + C : ℝ) : EReal)
 
-theorem dvdDvd_5 (hθ : MatrixSiegelCondition_4) (hc : MatrixSiegelCondition_87) : MatrixSiegelCondition_54 := by
+theorem dvdDvd_5 (hθ : ThetaNullHeightBound) (hc : ThetaModelHeightLeThetaNullHeight) : ThetaModelHeightLeLogDiscr := by
   intro g ε hε
   obtain ⟨M₁, hM₁, h₁⟩ := hθ g ε hε
   obtain ⟨M₂, hM₂, h₂⟩ := hc g

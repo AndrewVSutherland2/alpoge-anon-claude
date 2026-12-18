@@ -16,9 +16,9 @@ open Corollaries.LogCotangent
 
 theorem embedsHchartIff : GroundNumberFieldCondition_16 :=
   embedsHchart (baseExistsEqAddOneOfNeZero listsSoundGood) (corollariesLogCotangent_4 originRedHringSecond)
-    (mvPolynomialCast_2 originRedHringSecond derivationRelativeInequalityAt equivFinCard) iffInProof
+    (mvPolynomialCast_2 originRedHringSecond invariantForms_closed equivFinCard) iffInProof
 
-theorem abelianSetting_4 : GrpOverSpecDomainData.GroundNumberFieldCondition_12 := cutPresentation embedsHchartIff Arithmetic.AckermannBounds.LogCotangentImpl.effectiveFaltingsIffRoot
+theorem abelianSetting_4 : GrpOverSpecDomainData.GroundNumberFieldCondition_12 := cutPresentation embedsHchartIff Arithmetic.AckermannBounds.LogCotangentImpl.coset_or_height_le
 
 theorem abelianSetting_3 : GrpOverSpecDomainData.GroundNumberFieldCondition_8 := matrixIdentitySpan embedsHchartIff Arithmetic.AckermannBounds.LogCotangentImpl.abelianSetting_3
 

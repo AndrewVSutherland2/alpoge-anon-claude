@@ -14,15 +14,15 @@ variable {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ι κ : Type} [Fin
 
 theorem relLe {U V : M.Sub Unit} (h : U ≤ V) : pow ι U ≤ pow ι V := spanBound_2 h
 
-theorem directSumSubmodulesIdentity_2 (U : M.Sub Unit) : pow (ι ⊕ κ) U = (pow ι U).directSum (pow κ U) := by
+theorem directSumIdentity_2 (U : M.Sub Unit) : pow (ι ⊕ κ) U = (pow ι U).directSum (pow κ U) := by
   ext
-  simp [aevalMemSubmodule_3, directSumSubmodulesIffInl, Sum.forall]
+  simp [aevalMemSubmodule_3, directSumIffInl, Sum.forall]
 
-theorem comapSubmoduleIdentity_16 [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
+theorem comapIdentity_16 [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
     (U : M.Sub Unit) : (pow κ U).comap t = pow ι U := by
-  refine le_antisymm ?_ (comapSubmoduleIff.mp (arithmeticActionSumMemLe t U))
+  refine le_antisymm ?_ (comapIff.mp (arithmeticActionSumMemLe t U))
   rw [← comapIffValuation_4 (pow ι U), ← h, ← comapEqV]
-  exact monotoneSetoid t (comapSubmoduleIff.mp (arithmeticActionSumMemLe s U))
+  exact monotoneSetoid t (comapIff.mp (arithmeticActionSumMemLe s U))
 end SubmoduleSystem.Sub
 
 namespace MeasuredSubmoduleSystem
@@ -48,7 +48,7 @@ private theorem relIdentity_108 (n : ℕ) (U V : M.toSubmoduleSystem.Sub Unit) :
     rw [M.rel_eq_zero_of_le (iffIffConst.mpr fun x _ => aevalMemSubmodule_3.mpr fun i => i.elim0)]
     simp
   | succ n ih =>
-    rw [M.relIdentity_76 finSumFinEquiv, directSumSubmodulesIdentity_2, directSumSubmodulesIdentity_2, M.relIdentity_13, ih,
+    rw [M.relIdentity_76 finSumFinEquiv, directSumIdentity_2, directSumIdentity_2, M.relIdentity_13, ih,
       ← M.relIdentity_76 finOneEquiv, nIdentity, nIdentity]
     push_cast
     ring

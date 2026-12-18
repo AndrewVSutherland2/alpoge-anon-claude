@@ -19,9 +19,9 @@ abbrev stableGLModPow (p j : ℕ) := stableGL (ZMod (p ^ (j + 1)))
 abbrev evenForm (a : VectorModPow p j) : MixedSampleSpace → ZMod (p ^ (j + 1)) := linearForm _ evenEmbedding a
 abbrev basisVec (l : ℕ) : VectorModPow p j := Finsupp.single l 1
 abbrev column (g : stableGLModPow p j) (l : ℕ) : VectorModPow p j := g.1 (basisVec l)
-def matrixZModSubgroupZMod (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (l : ℕ) : FamElimInrDepNilData := ⟨stableGLToRenaming _ ι g, {coordIndex (p ^ (j + 1)) (ι l)}⟩
+def matrixZModSubgroupZMod (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (l : ℕ) : RenamedBlock := ⟨stableGLToRenaming _ ι g, {coordIndex (p ^ (j + 1)) (ι l)}⟩
 def AddSubmonoidIsFormCondition (W : ResidueGaussianGeometry p) (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (β : ℕ →₀ ℝ) : W.M.F :=
-  boxSum β.support fun l => subMembership ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).existsCharZeroIsAlgClosed W) (β l)
+  boxSum β.support fun l => subMembership ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).smulNegCoordinateFiltration W) (β l)
 def columnBoxSum (G : PrimePowerFiltrationRule W j) (g : stableGLModPow p j) (s : Finset ℕ) : W.M.F := boxSum s fun l => G.up (j + 1) (evenForm (column g l))
 def coordBoxSum (G : PrimePowerFiltrationRule W j) (d : ℕ) : W.M.F := columnBoxSum G 1 (Finset.range d)
 def RenamingRangeImageCondition (p j d : ℕ) (σ : mixedRenamingGroup) : Prop :=
@@ -33,7 +33,7 @@ def SubmoduleDependsOnCondition (p j : ℕ) (u : W.M.F) : Prop := ∃ I, Renamin
 def DependsOnSubgroupZModCondition (p j : ℕ) {Δ : Type} (Z : MixedSampleSpace → Δ) : Prop :=
   ∃ I : Finset MixedAlphabetIndex, DependsOn Z (I : Set MixedAlphabetIndex) ∧ ∀ l, coordIndex (p ^ (j + 1)) l ∉ I
 def RangeImageTopCondition (d : ℕ) (g : stableGLModPow p j) (β : ℕ →₀ ℝ) (u : W.M.F) : Prop :=
-  SubmoduleDependsOnCondition_3 p j u ∧ L2Filtration.PairingsCancelOnSteps ((FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (j + 1)) evenEmbedding d)).top W) (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) u ∧
+  SubmoduleDependsOnCondition_3 p j u ∧ L2Filtration.PairingsCancelOnSteps ((RenamedBlock.ofFinset (coordIndices (p ^ (j + 1)) evenEmbedding d)).top W) (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) u ∧
     ∀ σ, RenamingRangeImageCondition p j d σ → σ • (u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) = u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β
 def AtTopMatrixCondition (G : PrimePowerFiltrationRule W j) (g : stableGLModPow p j) (β : ℕ →₀ ℝ) (u : W.M.F) : Prop :=
   ∀ᶠ d in atTop, RangeImageTopCondition d g β u ∧ conePairing (coordBoxSum G d) u = conePairing (coordBoxSum G d) (AddSubmonoidIsFormCondition W evenEmbedding g β)

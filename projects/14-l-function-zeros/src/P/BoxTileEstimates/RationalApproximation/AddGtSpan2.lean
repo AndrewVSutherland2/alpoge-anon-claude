@@ -12,8 +12,8 @@ public import P.BoxTileEstimates.RationalApproximation.LogBound2
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.MapZeroNeZeroTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.MapZeroNeZeroTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)]
@@ -64,7 +64,7 @@ theorem addGtSpan (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     (hlq : ∀ α, Real.log (q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hQ : ∀ α, (q α : ℝ) ≤ τ' * Q α) (logInProof_156 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     {ξ : FamImpl w (∀ α, ZMod (Q α))} {y : FamImpl w (∀ α, ZMod (q α))} (θ : ℝ≥0) (hθ : (θ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
-    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y) δ)
+    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y) δ)
     {o : ℝ} (ho : o ≤ sc.T ^ (-(1 / 2 : ℝ))) (rationalPoint_11 : FamilyOperations.RationalPointInProof ξ sc.G sc.G o) (hyR : FamilyOperations.RationalPointInProof y sc.G sc.G o)
     {primesSubmodule_3 yp : ∀ P : Nat.Primes, (MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n)) → (w.core P).W'.M.F}
     (eqvInProof_54 : ∀ P, Eqv (primesSubmodule_3 P)) (isAlgebraicInProof_148 : ∀ P, Eqv (yp P)) (hξ : ArithmeticSearchHeightsCondition sc τ' ξ primesSubmodule_3 ε) (hy : ArithmeticSearchHeightsCondition sc τ' y yp ε) :
@@ -98,20 +98,20 @@ theorem addGtSpan (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     have : 1 / sc.T ≤ 1 := by rw [div_le_one (by linarith)]; linarith
     linarith [sc.addLeLog]
   have hτ1 : τ' ≤ 1 := tendstoAtTop_25.trans (sc.hPowBound_2.trans (pow_le_one₀ (div_nonneg sc.valuePos.le (by linarith)) hEBound))
-  have hConstantCoeffEqZero_2 : ∀ α, (0 : ℝ) < q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
+  have argumentInProof_408 : ∀ α, (0 : ℝ) < q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
   have hAevalGtElim : ∀ α, (0 : ℝ) < Q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
   have hLeMulOfOneLeRightIdentity_2 : ∀ α, (q α : ℝ) ≤ Q α := fun α => (hQ α).trans (by nlinarith [hAevalGtElim α])
   have hmqImpl : ∀ α, (m : ℝ) / q α ≤ τ' / 10 := fun α => by
-    rw [div_le_iff₀ (hConstantCoeffEqZero_2 α)]; nlinarith [hq α]
+    rw [div_le_iff₀ (argumentInProof_408 α)]; nlinarith [hq α]
   have hMLeIntermediateField : ∀ α, (m : ℝ) / Q α ≤ τ' / 10 := fun α =>
-    (div_le_div_of_nonneg_left hm0 (hConstantCoeffEqZero_2 α) (hLeMulOfOneLeRightIdentity_2 α)).trans (hmqImpl α)
+    (div_le_div_of_nonneg_left hm0 (argumentInProof_408 α) (hLeMulOfOneLeRightIdentity_2 α)).trans (hmqImpl α)
   have hwr : ∀ α, (q α : ℝ) / (2 * Q α) ≤ τ' / 2 := fun α => by
     rw [div_le_iff₀ (by linarith [hAevalGtElim α])]; nlinarith [hQ α]
   have hCore_13 : ∀ α, m ≤ q α := fun α => by
     have h1 : (m : ℝ) ≤ q α := by
       have := hmqImpl α
-      rw [div_le_iff₀ (hConstantCoeffEqZero_2 α)] at this
-      nlinarith [hConstantCoeffEqZero_2 α]
+      rw [div_le_iff₀ (argumentInProof_408 α)] at this
+      nlinarith [argumentInProof_408 α]
     exact_mod_cast h1
   have hCore_12 : ∀ α, q α ≤ Q α := fun α => by exact_mod_cast hLeMulOfOneLeRightIdentity_2 α
   have : NeZero m := ⟨by rw [hMEqAdd]; exact pow_ne_zero _ P.2.ne_zero⟩
@@ -133,8 +133,8 @@ theorem addGtSpan (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
   obtain ⟨r1, r2⟩ := rr A X modInProof
   have hq0Impl := hle.2 A X modInProof
   have t3Impl : dist (w.A.reduceFiltration P (ξ.Y (fun o => zMod_2 (A o) (X o)) ⊞₂
-      (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).Y X))
-      (w.A.reduceFiltration P (ξ.Y A ⊞₂ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).Y X)) ≤ δ :=
+      (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).Y X))
+      (w.A.reduceFiltration P (ξ.Y A ⊞₂ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).Y X)) ≤ δ :=
     (w.distBound_9 P _ _).trans (by rw [dist_comm]; exact hq0Impl)
   set submoduleInProof_31 := normLeBoundedContinuousFunction (w.A.res P) (fun α => pairVariables (fun o => SubmonoidSubmoduleCondition o α) (fun o => T o α)) (fun _ => θ)
   set matrixDim := normLeBoundedContinuousFunction (w.A.res P) (fun α o => X o α) (fun _ => θ)
@@ -154,8 +154,8 @@ theorem addGtSpan (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
   have hsmImpl : (2 : ℝ) / sc.T ≤ 124 / sc.T := by gcongr; norm_num
   have hLtOfLtOfLeIdentity : (0 : ℝ) < sc.T := by linarith
   set R' := w.A.reduceFiltration P (ξ.Y (fun o => zMod_2 (A o) (X o)) ⊞₂
-      (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).Y X) with hR'
-  set R := w.A.reduceFiltration P (ξ.Y A ⊞₂ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).Y X) with hR
+      (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).Y X) with hR'
+  set R := w.A.reduceFiltration P (ξ.Y A ⊞₂ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).Y X) with hR
   have s1 : dist (i' ⊞₂ (submoduleInProof_31 ⊞₂ j)) (a' ⊞₂ (matrixDim ⊞₂ b)) ≤ ε + (1 / sc.T + ε) := by
     linarith [dist_comm submoduleInProof_31 matrixDim]
   have s2 : dist (a' ⊞₂ (matrixDim ⊞₂ b)) R' ≤ 60 * o + 61 / sc.T := by rw [dist_comm]; exact r2
@@ -177,4 +177,4 @@ theorem addGtSpan (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     linarith
   linarith
 
-end ArtinLSeries.FullImpl.MapZeroNeZeroTheory
+end ArtinLSeries.CoreApproximation.MapZeroNeZeroTheory

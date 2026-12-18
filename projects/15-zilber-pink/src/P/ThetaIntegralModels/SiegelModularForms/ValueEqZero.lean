@@ -67,7 +67,7 @@ theorem mulEqZero_63 {M : ℕ} (hM : 0 < M) {F G : subalgebraOpens g} (hF : LeRf
         expInProof_22 M (i.1.1.1 + submoduleExpIdentity_5 i.2) (i.1.1.2 + prodApply i.2) x.1‖ := by
     intro x
     obtain ⟨hstalk, hFn⟩ := hF.normGt_2 hM x
-    obtain ⟨hEvalNeZero, hPolynomialDvdG⟩ := hMvPolynomialEqZero x
+    obtain ⟨argumentInProof_412, hPolynomialDvdG⟩ := hMvPolynomialEqZero x
     have hsupp : Function.support
         (fun q : ℕ × (arithmeticAbelianHeights g → ℤ) => toFunCard M q.1 q.2 F * expInProof_22 M q.1 q.2 x.1) ⊆ S := by
       intro q hq
@@ -75,10 +75,10 @@ theorem mulEqZero_63 {M : ℕ} (hM : 0 < M) {F G : subalgebraOpens g} (hF : LeRf
       refine hq ?_
       change toFunCard M q.1 q.2 F * expInProof_22 M q.1 q.2 x.1 = 0
       rw [hF.valueEqZero_202 hM q.1 hqS, zero_mul]
-    let submoduleZMod_2 : S → ℂ := fun q => toFunCard M q.1.1 q.1.2 F * expInProof_22 M q.1.1 q.1.2 x.1
+    let argumentInProof_439 : S → ℂ := fun q => toFunCard M q.1.1 q.1.2 F * expInProof_22 M q.1.1 q.1.2 x.1
     let subgroupNormSq : J → ℂ := fun j => powIdentity_7 j * expInProof_22 M (submoduleExpIdentity_5 j) (prodApply j) x.1
-    have hHasSumEqHasSumSubtypeIffOfSupport : HasSum submoduleZMod_2 (F.1 x) := (hasSum_subtype_iff_of_support_subset hsupp).mpr hstalk
-    have hSummableEqSubtype : Summable fun q => ‖submoduleZMod_2 q‖ := hFn.subtype S
+    have hHasSumEqHasSumSubtypeIffOfSupport : HasSum argumentInProof_439 (F.1 x) := (hasSum_subtype_iff_of_support_subset hsupp).mpr hstalk
+    have hSummableEqSubtype : Summable fun q => ‖argumentInProof_439 q‖ := hFn.subtype S
     have htermImpl : ∀ i : S × J, toFunCard M i.1.1.1 i.1.1.2 F * powIdentity_7 i.2 *
         expInProof_22 M (i.1.1.1 + submoduleExpIdentity_5 i.2) (i.1.1.2 + prodApply i.2) x.1 =
         toFunCard M i.1.1.1 i.1.1.2 F * expInProof_22 M i.1.1.1 i.1.1.2 x.1 *
@@ -88,9 +88,9 @@ theorem mulEqZero_63 {M : ℕ} (hM : 0 < M) {F G : subalgebraOpens g} (hF : LeRf
       ring
     have hmul : HasSum (fun i : S × J => toFunCard M i.1.1.1 i.1.1.2 F * expInProof_22 M i.1.1.1 i.1.1.2 x.1 *
         (powIdentity_7 i.2 * expInProof_22 M (submoduleExpIdentity_5 i.2) (prodApply i.2) x.1)) (F.1 x * G.1 x) :=
-      HasSum.mul (f := submoduleZMod_2) (g := subgroupNormSq) hHasSumEqHasSumSubtypeIffOfSupport hEvalNeZero (summable_mul_of_summable_norm (f := submoduleZMod_2) (g := subgroupNormSq) hSummableEqSubtype hPolynomialDvdG)
+      HasSum.mul (f := argumentInProof_439) (g := subgroupNormSq) hHasSumEqHasSumSubtypeIffOfSupport argumentInProof_412 (summable_mul_of_summable_norm (f := argumentInProof_439) (g := subgroupNormSq) hSummableEqSubtype hPolynomialDvdG)
     have hnorm : Summable fun i : S × J => ‖toFunCard M i.1.1.1 i.1.1.2 F * expInProof_22 M i.1.1.1 i.1.1.2 x.1 *
-        (powIdentity_7 i.2 * expInProof_22 M (submoduleExpIdentity_5 i.2) (prodApply i.2) x.1)‖ := Summable.mul_norm (f := submoduleZMod_2) (g := subgroupNormSq) hSummableEqSubtype hPolynomialDvdG
+        (powIdentity_7 i.2 * expInProof_22 M (submoduleExpIdentity_5 i.2) (prodApply i.2) x.1)‖ := Summable.mul_norm (f := argumentInProof_439) (g := subgroupNormSq) hSummableEqSubtype hPolynomialDvdG
     have hvImpl : (F * G).1 x = F.1 x * G.1 x := rfl
     simp only [htermImpl, hvImpl]
     exact ⟨hmul, hnorm⟩

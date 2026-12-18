@@ -34,7 +34,7 @@ theorem evalIdentity_16 (Ψ : MvPolynomial (κ ⊕ Option μ) ℂ) (f : κ → �
   | add p q u v => simp only [map_add, u, v]
   | mul_X p i u => simp only [map_mul, u]; rcases i with i | _ | i <;> simp
 section
-variable {D : Dt} {u : MatrixMvPolynomialCondition D.n ℝ → Fin N → μ → ℂ} {α β : memPts D.n} {p q r : Fin N} (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : ArithmeticActionCondition_2 D.L D.y₀ β)
+variable {D : Dt} {u : MatrixMvPolynomialCondition D.n ℝ → Fin N → μ → ℂ} {α β : memPts D.n} {p q r : Fin N} (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : IsAut D.L D.y₀ β)
 include cn a
 theorem mulIdentity_18 (h : SubgroupEquivSubmoduleCondition D k u α p q) (h' : SubgroupEquivSubmoduleCondition D k u β q r) : SubgroupEquivSubmoduleCondition D k u (α * β) p r := fun y m => by
   rw [arithmeticActionIdentity, h _ (arithmeticActionMembership a m), h' y m, mulIdentity_14, (valuationSubringValuation cn a m).2.1, smul_smul, mul_pow]
@@ -49,7 +49,7 @@ omit a in
 theorem nIdentity_2 : SubgroupEquivSubmoduleCondition D k u 1 p p := fun y m => by
   rw [AutomorphicForms.P.arithmeticActionEqEval, show AutomorphicForms.adjoinEqA D 1 = 1 from Matrix.map_one _ Int.cast_zero Int.cast_one, AutomorphicForms.P.castGtEqOne cn m, one_pow, one_smul]
 end
-variable {r m : ℕ} (B : ContainsSpecialLinearImpl b) (l : r + j + N + m ≤ b) {Y : Set (Fin r → ℂ)} (d : ElimCardValuationSubringCondition b (· ∈ Y))
+variable {r m : ℕ} (B : IsLarge b) (l : r + j + N + m ≤ b) {Y : Set (Fin r → ℂ)} (d : ElimCardValuationSubringCondition b (· ∈ Y))
 include B l d
 theorem evalEqInl_3 (𝒯 : Finset (Finset (Fin r))) {Φ : MvPolynomial (Fin r ⊕ Option (Fin m)) ℂ} (h : matrixInProof_9 b Φ) :
     ElimCardValuationSubringCondition (A 1 b) fun z : {p // {p} ∈ 𝒯} × (Fin r ⊕ Fin m) → ℂ => ∃ (c : ℂ) (x : Fin r → ℂ) (v : Fin m → ℂ), c ≠ 0 ∧ x ∈ Y ∧

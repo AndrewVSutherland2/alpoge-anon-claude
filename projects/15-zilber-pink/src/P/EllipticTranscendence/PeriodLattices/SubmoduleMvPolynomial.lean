@@ -32,12 +32,12 @@ theorem argEqQ (q : ℂ) (hq : q ≠ 0) (c : ℕ) :
     eeImpl (((q.arg / (2 * Real.pi) + c : ℝ) : ℂ) +
       Complex.I * ((-Real.log ‖q‖ / (2 * Real.pi) : ℝ) : ℂ)) = q := by
   have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  have differentiableOnEqExp : Complex.log q = (Real.log ‖q‖ : ℂ) + (q.arg : ℂ) * Complex.I := by
+  have argumentInProof_397 : Complex.log q = (Real.log ‖q‖ : ℂ) + (q.arg : ℂ) * Complex.I := by
     apply Complex.ext <;> simp [Complex.log_re, Complex.log_im]
   have key : 2 * (Real.pi : ℂ) * Complex.I * (((q.arg / (2 * Real.pi) + c : ℝ) : ℂ) +
       Complex.I * ((-Real.log ‖q‖ / (2 * Real.pi) : ℝ) : ℂ)) =
       Complex.log q + (c : ℂ) * (2 * Real.pi * Complex.I) := by
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     push_cast
     field_simp
     linear_combination (-(Real.log ‖q‖ : ℂ)) * Complex.I_mul_I
@@ -129,9 +129,9 @@ theorem differentiableOnBound (φ : idealMvPowerSeries) (e' : ℕ) (h : 0 < e' �
       ∃ c : ℝ, 0 < c ∧ ∀ q ∈ ball (0 : ℂ) 1, c ≤ ((e' : ℂ) * (Complex.I * y1Impl) +
         instMulIdentityCard φ ((Real.exp (-2 * Real.pi * y1Impl) : ℂ) * q)).im := by
   obtain ⟨g, hg, hfg, -⟩ := ExistsEventuallyEqPowSmulNonzeroTheory.idealBound_2 φ
-  set finsuppStrictBound := instMulIdentityCard φ 0 with argInProof_23
-  have hw0 : finsuppStrictBound = ev φ := (ExistsEventuallyEqPowSmulNonzeroTheory.germValueRingHomEq φ).symm
-  set δ : ℝ := if e' = 0 then finsuppStrictBound.im / 2 else 1 with hδ
+  set argumentInProof_399 := instMulIdentityCard φ 0 with argInProof_23
+  have hw0 : argumentInProof_399 = ev φ := (ExistsEventuallyEqPowSmulNonzeroTheory.germValueRingHomEq φ).symm
+  set δ : ℝ := if e' = 0 then argumentInProof_399.im / 2 else 1 with hδ
   have hValuationEqZeroLtIff : 0 < δ := by
     simp only [hδ]
     split_ifs with he
@@ -143,13 +143,13 @@ theorem differentiableOnBound (φ : idealMvPowerSeries) (e' : ℕ) (h : 0 < e' �
   have hdiff : ∀ᶠ x in 𝓝 (0 : ℂ), DifferentiableAt ℂ (instMulIdentityCard φ) x := by
     filter_upwards [hfg.eventuallyEq_nhds, hg.eventually_analyticAt] with x h1 h2
     exact h2.differentiableAt.congr_of_eventuallyEq h1
-  have hcont : ∀ᶠ x in 𝓝 (0 : ℂ), ‖instMulIdentityCard φ x - finsuppStrictBound‖ < δ := by
+  have hcont : ∀ᶠ x in 𝓝 (0 : ℂ), ‖instMulIdentityCard φ x - argumentInProof_399‖ < δ := by
     have hc0 : ContinuousAt (instMulIdentityCard φ) 0 := hdiff.self_of_nhds.continuousAt
-    filter_upwards [hc0.eventually (Metric.ball_mem_nhds finsuppStrictBound hValuationEqZeroLtIff)] with x hx
+    filter_upwards [hc0.eventually (Metric.ball_mem_nhds argumentInProof_399 hValuationEqZeroLtIff)] with x hx
     rwa [dist_eq_norm] at hx
   obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff.mp (hdiff.and hcont)
   obtain ⟨hLtMinOnePos, -, hElimEqBy⟩ := expStrictBound_3 (lt_min hr one_pos)
-  refine ⟨max hLtMinOnePos (|finsuppStrictBound.im| + 2), fun y1Impl hy1 => ?_⟩
+  refine ⟨max hLtMinOnePos (|argumentInProof_399.im| + 2), fun y1Impl hy1 => ?_⟩
   set realInProof_37 := Real.exp (-2 * Real.pi * y1Impl) with expInProof_164
   have algebraMapInProof_148 : realInProof_37 < min r 1 := hElimEqBy y1Impl (le_trans (le_max_left _ _) hy1)
   have kInProof : 0 < realInProof_37 := Real.exp_pos _
@@ -159,28 +159,28 @@ theorem differentiableOnBound (φ : idealMvPowerSeries) (e' : ℕ) (h : 0 < e' �
     rw [mem_ball, dist_zero_right] at hq
     have : realInProof_37 * ‖q‖ ≤ realInProof_37 * 1 := mul_le_mul_of_nonneg_left hq.le kInProof.le
     linarith [min_le_left r 1]
-  refine ⟨?_, ⟨‖(e' : ℂ) * (Complex.I * y1Impl)‖ + ‖finsuppStrictBound‖ + δ, fun q hq => ?_⟩, ⟨δ, hValuationEqZeroLtIff, fun q hq => ?_⟩⟩
+  refine ⟨?_, ⟨‖(e' : ℂ) * (Complex.I * y1Impl)‖ + ‖argumentInProof_399‖ + δ, fun q hq => ?_⟩, ⟨δ, hValuationEqZeroLtIff, fun q hq => ?_⟩⟩
   · intro q hq
     have h1 := (hball (hmem q hq)).1
     exact ((differentiableAt_const _).add
       (h1.comp q (differentiableAt_id.const_mul _))).differentiableWithinAt
   · have h2 := (hball (hmem q hq)).2
-    have h3 : ‖instMulIdentityCard φ ((realInProof_37 : ℂ) * q)‖ ≤ ‖finsuppStrictBound‖ + ‖instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - finsuppStrictBound‖ := norm_le_insert' _ _
+    have h3 : ‖instMulIdentityCard φ ((realInProof_37 : ℂ) * q)‖ ≤ ‖argumentInProof_399‖ + ‖instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - argumentInProof_399‖ := norm_le_insert' _ _
     calc ‖(e' : ℂ) * (Complex.I * y1Impl) + instMulIdentityCard φ ((realInProof_37 : ℂ) * q)‖
         ≤ ‖(e' : ℂ) * (Complex.I * y1Impl)‖ + ‖instMulIdentityCard φ ((realInProof_37 : ℂ) * q)‖ := norm_add_le _ _
       _ ≤ _ := by linarith
   · have h2 := (hball (hmem q hq)).2
-    have h3 : |(instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - finsuppStrictBound).im| ≤ ‖instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - finsuppStrictBound‖ :=
+    have h3 : |(instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - argumentInProof_399).im| ≤ ‖instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - argumentInProof_399‖ :=
       Complex.abs_im_le_norm _
     have himImpl : ((e' : ℂ) * (Complex.I * y1Impl) + instMulIdentityCard φ ((realInProof_37 : ℂ) * q)).im =
         e' * y1Impl + (instMulIdentityCard φ ((realInProof_37 : ℂ) * q)).im := by simp
     rw [himImpl]
-    have h4 : finsuppStrictBound.im - δ ≤ (instMulIdentityCard φ ((realInProof_37 : ℂ) * q)).im := by
-      have h5 := neg_abs_le (instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - finsuppStrictBound).im
+    have h4 : argumentInProof_399.im - δ ≤ (instMulIdentityCard φ ((realInProof_37 : ℂ) * q)).im := by
+      have h5 := neg_abs_le (instMulIdentityCard φ ((realInProof_37 : ℂ) * q) - argumentInProof_399).im
       rw [Complex.sub_im] at h5 h3
       linarith
     by_cases he : e' = 0
-    · have hLe_2 : δ = finsuppStrictBound.im / 2 := by simp only [hδ, if_pos he]
+    · have hLe_2 : δ = argumentInProof_399.im / 2 := by simp only [hδ, if_pos he]
       rw [hLe_2] at h4 ⊢
       rw [he]
       simp only [Nat.cast_zero, zero_mul,      zero_add]
@@ -188,9 +188,9 @@ theorem differentiableOnBound (φ : idealMvPowerSeries) (e' : ℕ) (h : 0 < e' �
     · have hLe_2 : δ = 1 := by simp only [hδ, if_neg he]
       rw [hLe_2] at h4 ⊢
       have he1 : (1 : ℝ) ≤ e'     := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr he
-      have hy : |finsuppStrictBound.im| + 2 ≤ y1Impl := le_trans (le_max_right _ _) hy1
-      have hy0 : 0 ≤ y1Impl := by linarith [abs_nonneg finsuppStrictBound.im]
-      nlinarith [neg_abs_le finsuppStrictBound.im, mul_le_mul_of_nonneg_right he1 hy0]
+      have hy : |argumentInProof_399.im| + 2 ≤ y1Impl := le_trans (le_max_right _ _) hy1
+      have hy0 : 0 ≤ y1Impl := by linarith [abs_nonneg argumentInProof_399.im]
+      nlinarith [neg_abs_le argumentInProof_399.im, mul_le_mul_of_nonneg_right he1 hy0]
 
 end
 

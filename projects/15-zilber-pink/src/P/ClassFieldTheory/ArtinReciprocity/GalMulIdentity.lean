@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ArtinReciprocity.RestrictNormalEqPow
 import P.ClassFieldTheory.ArtinReciprocity.IsMaximalEqPow
 import P.ClassFieldTheory.ArtinReciprocity.GalMapMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -37,9 +37,9 @@ private lemma isOfFinOrderIsOfFinOrderIffPowEq_5 {R : Type} [CommRing R] {ζ : R
   exact hfin.pow_eq_pow_iff_modEq.1 h
 
 private lemma powIdentity_492 {G : Type} [Monoid G] {y : G} {n k l : ℕ} (hn : 0 < n)
-    (h : y ^ n = 1) (existsDenCast : k ≡ l [MOD n]) : y ^ k = y ^ l := by
+    (h : y ^ n = 1) (argumentInProof_398 : k ≡ l [MOD n]) : y ^ k = y ^ l := by
   have hfin : IsOfFinOrder y := isOfFinOrder_iff_pow_eq_one.2 ⟨n, hn, h⟩
-  exact hfin.pow_eq_pow_iff_modEq.2 (existsDenCast.of_dvd (orderOf_dvd_of_pow_eq_one h))
+  exact hfin.pow_eq_pow_iff_modEq.2 (argumentInProof_398.of_dvd (orderOf_dvd_of_pow_eq_one h))
 
 private lemma idealBound_3 {K : Type} [Field K] [NumberField K] {p : Ideal (𝓞 K)}
     (hp : p.IsMaximal) : 2 ≤ Ideal.absNorm p := by
@@ -312,4 +312,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

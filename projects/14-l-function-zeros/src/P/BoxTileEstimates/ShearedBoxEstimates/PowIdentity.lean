@@ -126,9 +126,9 @@ theorem valueEqZero_638 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof
   · have h1 : (fun o => (pairVariables h.choose Z o).1) = fun _ => (fun α => isEmptyElim α : Box Q) := by
       funext o
       exact Subsingleton.elim _ _
-    have hy : (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comapSubmodule (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod
+    have hy : (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comap (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod
         (famBox e J u))).Y (pairVariables h.choose Z) = 0 := by
-      show (FamilyOperations.comapSubmodule (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod (famBox e J u)).Y (pairVariables h.choose Z) ⊞₂
+      show (FamilyOperations.comap (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod (famBox e J u)).Y (pairVariables h.choose Z) ⊞₂
         (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => (pairVariables h.choose Z o).1) = 0
       rw [h1, valueEqZero_20, RadialMetricAction.valueEqZero_10, boxEqTop]
       show FamImpl.spanUniv_5 J _ = 0

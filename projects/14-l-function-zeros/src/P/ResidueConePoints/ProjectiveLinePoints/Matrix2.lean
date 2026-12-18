@@ -6,8 +6,8 @@ public import P.ResidueConePoints.ProjectiveLinePoints.AttachOnePoint
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -153,7 +153,7 @@ private theorem cardBound_216 (w : PairMemDomUpperData L) {ω : TotalDegreeRegul
 theorem castSuccEqMatrix (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCondition} {k : ℕ} (cN : Fin k → ℤ) (D : BinaryForms.Data w.W.M k)
     (hg : ∀ v, D.g v = toF (matrixInProof_31 ((cN v : ℤ) : 𝓞 L))) (hfin : ∀ v, w.RangeStepCondition (D.z v)) {T R B : ℝ}
     (hT : 100 ≤ T) (hk : 3 ≤ k) (hR1 : 1 ≤ R) (hB0 : 0 ≤ B) (hR : ∀ v, (D.R v : ℝ) ≤ R)
-    (hD : ∀ v, w.heightImpl (D.z v) ≤ B) (differentiableOnEqExp : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T ^ 2) (hAlgebraMapLeT : w.algebraMapInProof ≤ T)
+    (hD : ∀ v, w.heightImpl (D.z v) ≤ B) (argumentInProof_397 : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T ^ 2) (hAlgebraMapLeT : w.algebraMapInProof ≤ T)
     (hComputableGt : (Fintype.card w.D : ℝ) ≤ T) (hΛ : ((k + 2) * (R + B + T + 100)) ^ 90 ≤ ω.Λ)
     (y : w.W.M.F) (hyf : w.RangeStepCondition y) {R₁ : ℕ} (hyI : IsIntegerStepWithin y R₁) (hR₁ : (R₁ : ℝ) ≤ R) (hyh : w.heightImpl y ≤ R) :
     ∃ E : w.SupportMonomialDataMatrixExtData (k + 1), (∀ v : Fin k, E.existsIsUnitFactorial v.castSucc = matrixInProof_31 ((cN v : ℤ) : 𝓞 L)) ∧
@@ -199,7 +199,7 @@ theorem castSuccEqMatrix (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCon
     push_cast
     calc ∑ v, (((cN v).natAbs : ℝ) + 1) ≤ ∑ _v : Fin k, Real.exp (T ^ 2) := Finset.sum_le_sum fun v _ => by
           have h1 : (0 : ℝ) < 1 + |(cN v : ℝ)| := by positivity
-          have h2 := (Real.log_le_iff_le_exp h1).1 (differentiableOnEqExp v)
+          have h2 := (Real.log_le_iff_le_exp h1).1 (argumentInProof_397 v)
           rw [Nat.cast_natAbs, Int.cast_abs]
           linarith only [h2]
       _ = k * Real.exp (T ^ 2) := by simp
@@ -212,4 +212,4 @@ theorem castSuccEqMatrix (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCon
     linarith only [h1, h2, h3, realInProof_48]
   exact cardBound_216 w E hT hXBound_3 isometryInProof_8 hCardLeR numInProof_5 logInProof_157 hAlgebraMapLeT hComputableGt hΛ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory

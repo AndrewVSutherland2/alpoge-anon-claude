@@ -5,15 +5,15 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.B
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast PushLamCondition canonicalHeights_3 EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast PushLamCondition canonicalHeights_3 ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open InvariantKernel (matrixInProof_8)
 variable {S : EvenAevalIdentityValuationData}
 theorem topInProof_11 {D : Dt} {U₀} (h : Top.SubmoduleForAllDataCondition D U₀) : Top.CastAddCondition D := let ⟨E, p, a, _⟩ := h.2; ⟨E, p, a⟩
 theorem cLtP {p c r : ℕ} (v : MatrixSubmoduleArithmeticAction p) (h : ¬ p ∣ r) (d : c.factorial ∣ r) : c < p :=
   not_le.1 fun a => h ((v.hp.1.dvd_factorial.2 a).trans d)
-theorem topFactorialBound (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S) : SubmoduleSubalgebraCondition_5 S := by
+theorem topFactorialBound (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S) : SubmoduleSubalgebraCondition_5 S := by
   intro D U₀ s y hy k η R i σ hi hh top l _ v ε τ e hτ
   obtain ⟨r₀, _, r2, factorialBound⟩ := x.prodEqZero.1 D U₀ s
   obtain ⟨c, c', ζ, c0, az, prodEqZero⟩ := x.prodEqZero.2.1 D (topInProof_11 s) r₀ r2
@@ -70,7 +70,7 @@ theorem ackBound (a a' n n' b b' c : ℕ) : ∃ e : ℕ, ∀ X I d N s t t' : �
     s ≤ X ^ 1 → t ≤ X ^ b → t' ≤ X ^ b' → I ≤ a' * (a * (N ^ n * N ^ n')) → (I * d + (s + (t + t')) + 2) ^ c ≤ X ^ e :=
   ⟨_, fun _ _ _ _ _ _ _ x _ _ _ _ d N s t t' I => powMulPowLePowLeft (addLePow_6 x (addLePow_6 x (powAddMulLeMul x (I.trans (powAddMulLeMul x (powBoundInProof_41 x a') (powAddMulLeMul x (powBoundInProof_41 x a)
     (powAddMulLeMul x (powMulPowLePowLeft N n) (powMulPowLePowLeft N n'))))) d) (addLePow_6 x s (addLePow_6 x t t'))) (x.trans_eq (pow_one _).symm)) c⟩
-theorem polynomialIdentityLog (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) : ExtArtinLSeriesCondition S := fun x D D' s s' => by
+theorem polynomialIdentityLog (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) : SmallFrobeniusPrimeStep S := fun x D D' s s' => by
   obtain ⟨a, st⟩ := polynomialIdentity_2 natDegreeBound ne oneLtValuation log fullCondition_66 D 3
   obtain ⟨a', st'⟩ := polynomialIdentity_2 natDegreeBound ne oneLtValuation log fullCondition_66 D' 3
   obtain ⟨b, zMod_10⟩ := hasDerivAtEqEta x.prodEqZero.2.2.2.2.2 s

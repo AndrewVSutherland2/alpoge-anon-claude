@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.CongruenceSpans.RelativeInequalityAt
+import P.PureShimuraBounds.CongruenceSpans.SameValuationOrder
 
 set_option autoImplicit false
 noncomputable section
@@ -15,8 +15,8 @@ theorem existsValuationSubringAlgebraMap (fl : CardConditionCardCondition F) (ne
   obtain ⟨G, g1, g2⟩ : ∃ G : Finset (MvPolynomial m.κ AlgebraicNumbersImpl), G.card ≤ F (F R) ∧
       ∀ P, P ∈ G ↔ matrixInProof_9 (F R) P ∧ (aeval m.z P = 0 ∨ ∃ c ∈ m.χ, monomial c 1 = P) := by
     obtain ⟨f, n⟩ := primePadicAlgCl_2.countableMemPts (σ := m.κ) (primePadicAlgCl_2.polynomialBUnionRootsFinite (K := AlgebraicNumbersImpl) (F R)) (F R)
-    exact ⟨f.toFinset.filter _, (Finset.card_filter_le _ _).trans ((Set.ncard_eq_toFinset_card _ f).ge.trans (n.trans ((derivIdealSheafIterate_pow_le ((primePadicAlgCl_2.ncardLePow_3 _).trans
-      (Nat.le_add_right _ 2)) ((derivIdealSheafIterate_pow_le (x := F R) (by omega) (h.2.1.trans (by omega))).trans ((xLePow_2 2 _).trans (Nat.le_add_right _ 2)))).trans
+    exact ⟨f.toFinset.filter _, (Finset.card_filter_le _ _).trans ((Set.ncard_eq_toFinset_card _ f).ge.trans (n.trans ((pow_le_of_le_add_two ((primePadicAlgCl_2.ncardLePow_3 _).trans
+      (Nat.le_add_right _ 2)) ((pow_le_of_le_add_two (x := F R) (by omega) (h.2.1.trans (by omega))).trans ((xLePow_2 2 _).trans (Nat.le_add_right _ 2)))).trans
         ((powBoundUnfold (k := 4) b1Impl).trans (relIntermediateField g 1 _))))), fun P => Finset.mem_filter.trans (and_congr_left' f.mem_toFinset)⟩
   obtain ⟨N, u, e⟩ := o i
   choose P q using fun c => m.powBoundInProof_5 (S := (aeval m.z : _ →ₐ[AlgebraicNumbersImpl] T.R).range.toSubring) (fun c _ => Subalgebra.algebraMap_mem _ c)
@@ -78,7 +78,7 @@ theorem subtypeEqIdeal (topIdentity_2 : PureShimura.MBImpl.FullCondition_2) (r1 
   have l2Impl : R ≤ F (F R) := l.trans (relIntermediateField g 0 (F R))
   have powBoundInProof_2 : F (F (F R)) ≤ casesZero F R := x 3 (by omega)
   have x2Impl : F (F R) ≤ casesZero F R := x 2 (by omega)
-  have b1Impl : ContainsSpecialLinearImpl (F R) := le_trans h.1 l
+  have b1Impl : IsLarge (F R) := le_trans h.1 l
   have c := cardIdentity_17.trans_le (h.2.1.trans l)
   have c' := cardIdentity_17.trans_le (h'.2.1.trans l)
   obtain ⟨-, ⟨ξ, j⟩, -⟩ := ne T m R h

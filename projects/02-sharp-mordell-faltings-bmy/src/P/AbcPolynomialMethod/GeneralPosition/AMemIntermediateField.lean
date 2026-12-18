@@ -50,7 +50,7 @@ private theorem prodIdentityEqSpan (β : σ) (z : ZMod (p ^ (j β + 1))) :
 private theorem prodIdentityEqSpan_2 (β : σ) : (d.prodIdentity_5 β 0).up = isHomogeneousInProof (d.b.logLeNatAbs β) ((d.b.X β).ζ (isHomogeneousMemAlgebraMap (basisVec 0) (j β + 1))) := by
   rw [prodIdentityEqSpan, _root_.zero_smul, add_zero]
 
-private def mvPolynomialInProof_3 : σ × Bool → MatrixZModCondition W.M
+private def mvPolynomialInProof_3 : σ × Bool → OppositeFiltrationPair W.M
   | (β, false) => d.prodIdentity_5 β 0
   | (β, true) => d.uEqToLex β
 
@@ -58,11 +58,11 @@ private theorem subringToVal : ∀ q, (d.mvPolynomialInProof_3 q).up = ζ E (inr
   | (β, false) => (d.prodIdentityEqSpan_2 β).trans (d.isHomogeneousIdentity_7 β le_rfl)
   | (β, true) => d.isHomogeneousEqAdd_2 β le_rfl
 
-private def subringMvPolynomial_2 : MeasurableSpaceMeasureFinCellData (σ × Bool → ℝ) (W.M.Sub Unit) := d.C.comapSubmodule (flat σ) (flat σ).measurable
+private def subringMvPolynomial_2 : MeasurableSpaceMeasureFinCellData (σ × Bool → ℝ) (W.M.Sub Unit) := d.C.map (flat σ) (flat σ).measurable
 
 private theorem univLeAdd : ∃ f : σ × Bool → Lp ℝ 2 d.subringMvPolynomial_2.ν,
     (∀ q, f q =ᵐ[d.subringMvPolynomial_2.ν] fun x => x q) ∧ ∀ q, d.subringMvPolynomial_2.subMembership (f q) = ζ E (inrEqPow n q (j q.1 + 1)) := by
-  have cells : ∀ q a, d.subringMvPolynomial_2.cell {x | a ≤ x q} = (d.mvPolynomialInProof_3 q).up.step a ∧ d.subringMvPolynomial_2.cell {x | a ≤ -x q} = (d.mvPolynomialInProof_3 q).totalDegreeIffEval.step a := by
+  have cells : ∀ q a, d.subringMvPolynomial_2.cell {x | a ≤ x q} = (d.mvPolynomialInProof_3 q).up.step a ∧ d.subringMvPolynomial_2.cell {x | a ≤ -x q} = (d.mvPolynomialInProof_3 q).down.step a := by
     rintro ⟨β, _ | _⟩ a
     · exact ⟨d.cellIff_2.hCellEqProdIdentity β a, d.cellIff_2.hCellEqProdIdentity_2 β a⟩
     · exact ⟨d.cellIff_2.hCellEqStep β a, d.cellIff_2.hCellEqStep_2 β a⟩
@@ -100,7 +100,7 @@ theorem singleIdentity_26 (β : σ) (c : ℝ) (F : Set (σ → ℝ)) (hF : Measu
       (fractionRingSubring ζ j E (Pi.single β (p ^ j β)) (Pi.single β 1) 0).step c ⊓ d.C.cell (morGt ⁻¹' F) ⊔
         (fractionRingSubring ζ j E (Pi.single β (p ^ j β)) (Pi.single β 1) 0).step c ⊓ d.C.cell (morGt ⁻¹' F)ᶜ := by
   rw [d.singleEqProdIdentity_3]
-  exact stepInProof_16 (d.C.comapSubmodule morGt measurableMorGt) (d.prodIdentity_5 β _).topInProof (fun _ => d.prodIdentityCell β _) c F hF
+  exact stepInProof_16 (d.C.map morGt measurableMorGt) (d.prodIdentity_5 β _).isOpposite (fun _ => d.prodIdentityCell β _) c F hF
 def addSubmonoidGerm (β : σ) : W.M.F := isHomogeneousInProof (d.b.logLeNatAbs β) ((d.b.X β).ζ (isHomogeneousMemAlgebraMap (basisVec 0) (j β)) ⊞₂ (d.b.X β).ζ (isHomogeneousMemAlgebraMap (basisVec 1) 1))
 private theorem isHomogeneousIdentity_10 (β : σ) : d.addSubmonoidGerm β = isHomogeneousInProof (d.b.logLeNatAbs β) ((d.b.X β).ζ (subringInProof_141 p (j β))) :=
   congrArg (isHomogeneousInProof (d.b.logLeNatAbs β)) (subringIdentity_16 (d.b.X β).bGt.toSubfieldSubringMassModulesData)
@@ -120,7 +120,7 @@ private theorem isHomogeneousInProof_42 (β β' : σ) {l : ℕ} (hl : l = 0 ∨ 
 
 theorem stepInProof_10 (β : σ) (a : ℝ) : d.C.MeasurableSetCellCondition ((d.addSubmonoidGerm β).step a) :=
   d.cellIff_2.comapBound _ fun β' => ⟨by
-    rw [MatrixZModCondition.MeasurableSetCellCondition, prodIdentityEqSpan_2]
+    rw [OppositeFiltrationPair.MeasurableSetCellCondition, prodIdentityEqSpan_2]
     exact d.isHomogeneousInProof_42 β β' (.inl rfl) a, d.isHomogeneousInProof_42 β β' (.inr rfl) a⟩
 
 private def cellInProof_4 (n : ℕ) (j : σ → ℕ) (β : σ) : (σ × Bool) × Fin n → ℝ≥0 :=

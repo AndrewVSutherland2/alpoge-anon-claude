@@ -4,7 +4,7 @@ import P.TranscendenceValuations.UncountableBaseFields.Prods
 set_option autoImplicit false
 namespace UniformPoints.MtCardLtOfInjectiveOfNotMemTheory.W
 open Set
-open UniformPoints.W (Bd E TrdegOverCondition RelativeInequalityAtElimCondition)
+open UniformPoints.W (Bd E TrdegOverCondition IsGoodChartAt)
 theorem boundedDegree_75 (s : ℕ) : 2 ^ (s + s * (s * ((s ^ 4 + 1) * (s ^ 4 + 1)))) + (s + s * (s * ((s ^ 4 + 1) * (s ^ 4 + 1)))) * (s ^ 4 + 1 + (s ^ 4 + 1)) ≤ E (100 ^ 1) s := by
   have t : Bd 7 3 s (s ^ 4 + 1) := .succImpl (.pow .subInProof_2 .ackBound)
   have n : Bd 7 7 s (s + s * (s * ((s ^ 4 + 1) * (s ^ 4 + 1)))) := .add (.subInProof_2 le_rfl) (.mul (.subInProof_2 le_rfl) (.mul (.subInProof_2 le_rfl) (.mul t t)))
@@ -14,7 +14,7 @@ theorem uniformPoints_70 (natDegreeBound : UniformBounds.UpdateSubringCondition)
   intro k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity ι _ ξ top cs x1 rel comapIffValuation
   obtain ⟨μ, _, w, twoInProof, r1, r2, addBound⟩ := cardIdentity (n := s ^ 4) ξ
   replace twoInProof := twoInProof.trans_le (Nat.add_le_add cs (Nat.mul_le_mul cs (Nat.mul_le_mul_right _ cs)))
-  obtain ⟨x, e, zMod_4, ch⟩ := prodsImpl w
+  obtain ⟨x, e, zMod_4, ch⟩ := exists_subsetProds_div_mem w
   have d := uniformPoints_23 k K
   have d1 : ∀ a, TrdegOverCondition k ξ 1 ![ξ a] := ((d ι ι ξ ξ 1 1).2.1 ((d ι ι ξ ξ 1 1).1 (subset_insert _ _))).2.1
   have d2 : ∀ a p, TrdegOverCondition k ξ (p * 1) ![ξ a ^ p] := fun a => ((d ι ι ξ ξ 1 1).2.2.2 _ _ (d1 a) (d1 a)).2.2.2

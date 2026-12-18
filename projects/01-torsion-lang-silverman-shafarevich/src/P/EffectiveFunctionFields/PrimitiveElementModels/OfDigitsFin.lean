@@ -31,20 +31,20 @@ public theorem ofDigitsFin_2 : ValuationConditionArithmetic_3 := by
     have h1 : mvPolynomialCard_7 E Res = 0 :=
       MvPolynomial.map_injective _ (algebraMap ℤ ℚ).injective_int (by rw [h0, map_zero])
     rw [← pIdentity_33 Res, h1, map_zero]
-  have hg : (s + 1) ≤ G s := hG.valuationStrictBound_2 s
+  have hg : (s + 1) ≤ G s := hG.lt_apply s
   have fin : ∀ {k y : ℕ}, k ≤ 39 → y ≤ G^[k] (s + 1) → y ≤ G^[40] s := fun hk hy =>
-    hy.trans ((hG.powLeSize hk hg).trans (le_of_eq (Function.iterate_succ_apply G 39 s).symm))
-  have wittVector_7 : 1 ≤ G^[1] (s + 1) := (show 1 ≤ (s + 1) by omega).trans (hG.bLePow 1 (s + 1))
+    hy.trans ((hG.iterate_mono hk hg).trans (le_of_eq (Function.iterate_succ_apply G 39 s).symm))
+  have wittVector_7 : 1 ≤ G^[1] (s + 1) := (show 1 ≤ (s + 1) by omega).trans (hG.le_iterate 1 (s + 1))
   have h2g : 2 * (s + 1) + 1 ≤ G^[2] (s + 1) := by
-    have a1 : (s + 1) + (s + 1) ≤ G^[1] (s + 1) := hG.add_memInProof (i := 0) le_rfl le_rfl
-    have a2 : (s + 1) + (s + 1) + 1 ≤ G^[2] (s + 1) := hG.add_memInProof (i := 1) a1 wittVector_7
+    have a1 : (s + 1) + (s + 1) ≤ G^[1] (s + 1) := hG.add_le_iterate_succ (i := 0) le_rfl le_rfl
+    have a2 : (s + 1) + (s + 1) + 1 ≤ G^[2] (s + 1) := hG.add_le_iterate_succ (i := 1) a1 wittVector_7
     omega
   have hg1 : G (2 * (s + 1) + 1) ≤ G^[3] (s + 1) := hG.powBoundInProof_4 h2g
   have hg2 : G (G (G (2 * (s + 1) + 1))) ≤ G^[5] (s + 1) := hG.powBoundInProof_4 (hG.powBoundInProof_4 hg1)
-  have hAddIdentity_447 : (s + 1) ≤ G (2 * (s + 1) + 1) := (show (s + 1) ≤ 2 * (s + 1) + 1 by omega).trans (hG.valuationStrictBound_2 _).le
+  have hAddIdentity_447 : (s + 1) ≤ G (2 * (s + 1) + 1) := (show (s + 1) ≤ 2 * (s + 1) + 1 by omega).trans (hG.lt_apply _).le
   have h8Impl : 8 * (s + 1) ^ 2 ≤ G^[3] (s + 1) := by
-    have hsq : (s + 1) ^ 2 ≤ G^[2] (s + 1) := by rw [sq]; exact hG.up (hG.mulLeMax (i := 0) le_rfl le_rfl) (by norm_num)
-    exact hG.mulLeMax (le_trans (by norm_num) (hG.powBoundInProof_7 (s + 1)) : 8 ≤ G^[2] (s + 1)) hsq
+    have hsq : (s + 1) ^ 2 ≤ G^[2] (s + 1) := by rw [sq]; exact hG.up (hG.mul_le_iterate_succ (i := 0) le_rfl le_rfl) (by norm_num)
+    exact hG.mul_le_iterate_succ (le_trans (by norm_num) (hG.powBoundInProof_7 (s + 1)) : 8 ≤ G^[2] (s + 1)) hsq
   have hFamIdentity_12 : E.FamImpl (s + 1) (cardInProof_68 E) :=
     ⟨hτ.trans (Nat.le_succ s), by rw [Fintype.card_fin]; exact hτ.trans (Nat.le_succ s),
       fun k => algOfSize_4 (show 1 ≤ s + 1 by omega) (algOfSize_3 E.y _)⟩
@@ -68,7 +68,7 @@ public theorem ofDigitsFin_2 : ValuationConditionArithmetic_3 := by
         by simp, by simp⟩
       rw [← C_1]; exact boundedDegreeMvPolynomial_4 1 Nat.one_le_two_pow
     exact (toSInProof E (2 * s + 1) Unit).1 (fun _ => Y) _ (fun _ => hYLeS) hq
-  have hOneLeSqrtIdentity : s + 1 ≤ G (2 * s + 1) := (show s + 1 ≤ 2 * s + 1 by omega).trans (hG.valuationStrictBound_2 _).le
+  have hOneLeSqrtIdentity : s + 1 ≤ G (2 * s + 1) := (show s + 1 ≤ 2 * s + 1 by omega).trans (hG.lt_apply _).le
   have hg1 : G (2 * s + 1) ≤ G^[3] (s + 1) := hG.powBoundInProof_4 (by omega)
   have hθ : E.FamImpl (G (2 * s + 1)) (fun j : Fin (F.map (mvPolynomialCard_7 E)).natDegree => Y ^ (j : ℕ)) :=
     ⟨by omega, by rw [Fintype.card_fin]; omega, hAlgOfSizeIdentity_32⟩
@@ -129,8 +129,8 @@ public theorem ofDigitsFin_2 : ValuationConditionArithmetic_3 := by
   have mvPolynomialInProof_1021 : ∀ l j, ∃ mvPolynomialCard_15 : ℕ, 0 < mvPolynomialCard_15 ∧ mvPolynomialCard_15 ≤ 2 ^ G (G (G (2 * s + 1))) ∧
       ∃ d : MvPolynomial (Fin (card E.τ)) ℤ, map (algebraMap ℤ ℚ) d = (mvPolynomialCard_15 : MvPolynomial (Fin (card E.τ)) ℚ) * c l j :=
     fun l j => by
-      have hConstantCoeffEqZero_2 : mvPolynomialCard_7 E (q l j) ≠ 0 := fun h => (hpq l j).2.2.2.1 (by rw [← aevalIdentity_336, h, map_zero])
-      obtain ⟨m0, hm0⟩ := exists_coeff_ne_zero hConstantCoeffEqZero_2
+      have argumentInProof_408 : mvPolynomialCard_7 E (q l j) ≠ 0 := fun h => (hpq l j).2.2.2.1 (by rw [← aevalIdentity_336, h, map_zero])
+      obtain ⟨m0, hm0⟩ := exists_coeff_ne_zero argumentInProof_408
       obtain ⟨mvPolynomialCard_15, algebraicNumbersInr, hRes_11, d, hd⟩ := coeffEqMvPolynomial_5 _ _ (c l j) (hrel l j) hm0
       refine ⟨mvPolynomialCard_15, algebraicNumbersInr, hRes_11.trans ?_, d, hd⟩
       exact (Finset.single_le_sum (fun a _ => Nat.zero_le _) (mem_support_iff.mpr hm0)).trans
@@ -157,17 +157,17 @@ public theorem ofDigitsFin_2 : ValuationConditionArithmetic_3 := by
     (resInProof_34 l j).trans (hG.powLeExp (hG.powBoundInProof_4 (hG.powBoundInProof_4 hg1)))
   have hcardJ : card (κ × Fin (F.map (mvPolynomialCard_7 E)).natDegree) ≤ G^[6] (s + 1) := by
     rw [Fintype.card_prod, Fintype.card_fin]
-    exact hG.up (hG.mulLeMax (i := 0) (show card κ ≤ s + 1 by omega) (show (F.map (mvPolynomialCard_7 E)).natDegree ≤ s + 1 by omega))
+    exact hG.up (hG.mul_le_iterate_succ (i := 0) (show card κ ≤ s + 1 by omega) (show (F.map (mvPolynomialCard_7 E)).natDegree ≤ s + 1 by omega))
       (by norm_num)
-  have hPowEqLtOfLtOfLe_6 : 0 < G^[6] (s + 1) := lt_of_lt_of_le (Nat.succ_pos s) (hG.bLePow 6 _)
+  have hPowEqLtOfLtOfLe_6 : 0 < G^[6] (s + 1) := lt_of_lt_of_le (Nat.succ_pos s) (hG.le_iterate 6 _)
   have hPowEqBy_750 : N2 ≤ G^[7] (s + 1) := by
     have h1 : N2 ≤ G^[6] (s + 1) ^ card (κ × Fin (F.map (mvPolynomialCard_7 E)).natDegree) := by
       rw [hN2]
       have := Finset.prod_le_pow_card Finset.univ (fun t : κ × Fin (F.map (mvPolynomialCard_7 E)).natDegree => SubfieldExplicitInequalities t.1 t.2) (G^[6] (s + 1))
         fun t _ => hPowIdentity_888 t.1 t.2
       simpa using this
-    exact h1.trans ((Nat.pow_le_pow_right hPowEqLtOfLtOfLe_6 hcardJ).trans (hG.derivIdealSheafIterate_pow_le le_rfl le_rfl))
-  have hN : submoduleMatrix * N2 ≤ G^[10] (s + 1) := hG.mulLeMax hLogEqDivLeSelf (hG.up hPowEqBy_750 (by norm_num))
+    exact h1.trans ((Nat.pow_le_pow_right hPowEqLtOfLtOfLe_6 hcardJ).trans (hG.pow_le_iterate_succ le_rfl le_rfl))
+  have hN : submoduleMatrix * N2 ≤ G^[10] (s + 1) := hG.mul_le_iterate_succ hLogEqDivLeSelf (hG.up hPowEqBy_750 (by norm_num))
   have hExpEqBy_7 : submoduleMatrix * N2 ≤ 2 ^ G^[10] (s + 1) := hN.trans Nat.lt_two_pow_self.le
   have hBoundedDegreeEqBy_8 : Bounded (8 * (s + 1) ^ 2) Res := by
     have h := (modelElim s F Y hτ monicInProof_34 modelInProof_49 hF).boundedDegree_40
@@ -183,8 +183,8 @@ public theorem ofDigitsFin_2 : ValuationConditionArithmetic_3 := by
       have h2 := boundedDegree_3 h1 (boundedDegree_3 hBoundedDegreeEqBy_8 hpB)
       refine boundedDegree_8 ?_ h2
       have e1 : 8 * (s + 1) ^ 2 + G^[5] (s + 1) ≤ G^[11] (s + 1) :=
-        hG.add_memInProof (hG.up h8Impl (by norm_num)) (hG.up le_rfl (by norm_num))
-      exact hG.add_memInProof (hG.up le_rfl (by norm_num)) e1
+        hG.add_le_iterate_succ (hG.up h8Impl (by norm_num)) (hG.up le_rfl (by norm_num))
+      exact hG.add_le_iterate_succ (hG.up le_rfl (by norm_num)) e1
     have hvImpl : aeval E.y (q l j) * aeval E.y (mvPolynomialCard_12 E (D l j)) =
         aeval E.y (C ((submoduleMatrix * N2 : ℕ) : ℤ) * (Res * p l j)) := by
       rw [algebraMapInProof_152, map_mul, map_mul, aeval_C, ← huniq l j, ← (hpq l j).2.2.2.2]
@@ -193,22 +193,22 @@ public theorem ofDigitsFin_2 : ValuationConditionArithmetic_3 := by
     have hquot : QuotOfSize (G^[12] (s + 1)) E.y (aeval E.y (mvPolynomialCard_12 E (D l j))) :=
       ⟨_, _, hALeB, boundedDegree_8 (hG.up le_rfl (by norm_num)) coeffInProof_55, (hpq l j).2.2.2.1, hvImpl⟩
     have heightLeFinrank := (toSInProof E (G^[12] (s + 1)) E.τ).1 E.y _
-      (fun i => algOfSize_4 ((show 1 ≤ s + 1 by omega).trans (hG.bLePow 12 _)) (algOfSize_3 E.y i)) hquot
+      (fun i => algOfSize_4 ((show 1 ≤ s + 1 by omega).trans (hG.le_iterate 12 _)) (algOfSize_3 E.y i)) hquot
     have hb := errInProof_14 E (G (G^[12] (s + 1))) (mvPolynomialCard_12 E (D l j))
-      (hτ.trans ((Nat.le_succ s).trans ((hG.bLePow 12 _).trans (hG.valuationStrictBound_2 _).le))) heightLeFinrank
+      (hτ.trans ((Nat.le_succ s).trans ((hG.le_iterate 12 _).trans (hG.lt_apply _).le))) heightLeFinrank
     rwa [← Function.iterate_succ_apply' G 12, ← Function.iterate_succ_apply' G 13] at hb
   refine ⟨submoduleMatrix * N2, fun l => ∑ j, Polynomial.C (mvPolynomialCard_12 E (D l j)) * Polynomial.X ^ (j : ℕ),
     fun l => ((uniformPointsIffValuationSubring l).scaleRoots (C (N2 : ℤ))).map (mvPolynomialCard_12 E), Nat.mul_pos hN1 hProdPosIdentity_7, fin (k := 10) (by norm_num) hN,
     hResNeHdisc, fun l => ⟨?_, ?_, ?_, ?_, ?_⟩⟩
   · exact boundedDegree_35 (fin (k := 14) (by norm_num) le_rfl) (polynomialInProof_70 _ (hDb l)
-      (hms.trans ((Nat.le_succ s).trans (hG.bLePow 14 _))))
+      (hms.trans ((Nat.le_succ s).trans (hG.le_iterate 14 _))))
   · have hn : ∀ k ≤ (uniformPointsIffValuationSubring l).natDegree, N2 ^ k ≤ 2 ^ G^[10] (s + 1) := fun k hk =>
       ((Nat.pow_le_pow_right hProdPosIdentity_7 (hk.trans (hW1Impl l).2.1.1)).trans
         ((Nat.pow_le_pow_left (hPowEqBy_750.trans (hG.up le_rfl (by norm_num))) _).trans
-          (hG.derivIdealSheafIterate_pow_le le_rfl le_rfl))).trans Nat.lt_two_pow_self.le
+          (hG.pow_le_iterate_succ le_rfl le_rfl))).trans Nat.lt_two_pow_self.le
     have hscImpl := scaleRootsInProof (uniformPointsIffValuationSubring l) N2 (hW1Impl l).2.1 hn
     have hle : G^[9] (s + 1) + G^[10] (s + 1) ≤ G^[40] s :=
-      fin (k := 11) (by norm_num) (hG.add_memInProof (hG.up le_rfl (by norm_num)) le_rfl)
+      fin (k := 11) (by norm_num) (hG.add_le_iterate_succ (hG.up le_rfl (by norm_num)) le_rfl)
     exact boundedDegree_35 hle (renameToRingHom_2 _ hscImpl)
   · exact ((Polynomial.monic_scaleRoots_iff _).mpr (hW1Impl l).1).map _
   · simp only [Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_X_pow,

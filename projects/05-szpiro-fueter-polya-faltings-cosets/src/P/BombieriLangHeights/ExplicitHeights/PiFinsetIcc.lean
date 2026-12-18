@@ -40,12 +40,12 @@ theorem normLeExp_25 {F : Type*} [Field F] [NumberField F] {z : F} {B : ℝ}
       _ ≤ _ := Finset.single_le_sum (f := fun w : InfinitePlace F => (w.mult : ℝ) * (w z).posLog)
           (fun w _ => mul_nonneg (by positivity) Real.posLog_nonneg) (Finset.mem_univ v)
   have hfin : 0 ≤ ∑ᶠ w : FinitePlace F, (w z).posLog := finsum_nonneg fun w => Real.posLog_nonneg
-  have differentiableOnEqExp : Real.log ‖φ z‖ ≤ B := by
+  have argumentInProof_397 : Real.log ‖φ z‖ ≤ B := by
     rw [← InfinitePlace.apply]
     exact (Real.posLog_apply ▸ le_max_right _ _ : Real.log _ ≤ _).trans (by linarith)
   rcases eq_or_lt_of_le (norm_nonneg (φ z)) with h | h
   · rw [← h]; positivity
-  · exact (Real.log_le_iff_le_exp h).1 differentiableOnEqExp
+  · exact (Real.log_le_iff_le_exp h).1 argumentInProof_397
 
 theorem finrankMembership {F : Type*} [Field F] [NumberField F] [DecidableEq F] {z : F} {B : ℝ}
     (hz : logHeight₁ z ≤ B) :

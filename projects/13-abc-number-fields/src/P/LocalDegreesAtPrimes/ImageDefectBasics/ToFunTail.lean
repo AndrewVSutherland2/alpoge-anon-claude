@@ -121,7 +121,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory
 open ArithmeticProofFramework Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.GaussianGeometryMethod
 
-theorem submoduleSystemSub_10 : SubDegCondition_2 := by
+theorem deg_eq_zero_of_fin_zero : SubDegCondition_2 := by
   intro A S
   rw [SubmoduleSystem.Sub.sIdentity_2 S ⊥]
   have hsum : A.dg.deg (⊥ : A.M.Sub (Unit ⊕ Fin 0)) =
@@ -222,13 +222,13 @@ theorem matrixFinCases : DegLogCondition := by
     congr 1
     ext i j
     fin_cases i <;> fin_cases j <;> simp [matrixInProof_261]
-  have hSubmoduleSystemIdentity_6 : ∀ n, A.B.toGaussianGeometry.IsStepGenerated (E.sections n) :=
+  have argumentInProof_378 : ∀ n, A.B.toGaussianGeometry.IsStepGenerated (E.sections n) :=
       fun n => (E.submoduleSystem_2 (fun v => (E.fin v).2) n n).2
-  have hAddEqSubmoduleSystem : A.B.toGaussianGeometry.IsStepGenerated (subInProof_80 E s (e + 1)) := SubmoduleSystem.GeneratedBy.map _ (hSubmoduleSystemIdentity_6 _)
+  have argumentInProof_224 : A.B.toGaussianGeometry.IsStepGenerated (subInProof_80 E s (e + 1)) := SubmoduleSystem.GeneratedBy.map _ (argumentInProof_378 _)
   have hMatrixIdentity_99 : A.B.toGaussianGeometry.IsStepGenerated ((subInProof_80 E s (e + 1)).map (reindexMatrix A.F (toFunTail e))) :=
-    SubmoduleSystem.GeneratedBy.map _ hAddEqSubmoduleSystem
+    SubmoduleSystem.GeneratedBy.map _ argumentInProof_224
   have hCutEqMin := A.dg.cut _ hMatrixIdentity_99
-  have hreImpl := A.dg.reindex (toFunTail e) _ hAddEqSubmoduleSystem
+  have hreImpl := A.dg.reindex (toFunTail e) _ argumentInProof_224
   have hUnfoldIdentity : 0 ≤ A.B.rankLeMinpoly (projLeftMatrix Unit (Fin e))
       ((subInProof_80 E s (e + 1)).map (reindexMatrix A.F (toFunTail e))) :=
     tsum_nonneg fun _ => mul_nonneg (Real.log_natCast_nonneg _) ENNReal.toReal_nonneg
@@ -246,11 +246,11 @@ theorem matrixFinCases : DegLogCondition := by
   have hflatImpl : ((subInProof_80 E s (e + 1)).map (reindexMatrix A.F (toFunTail e))).comap
       (intMatrixCast A.F (inclRightMatrix Unit (Fin e))) =
       subInProof_80 E s e := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_41 e) (matrixEqOne_82 e), SubmoduleSystem.Sub.comapEqV,
+    rw [SubmoduleSystem.Sub.comapIdentity (matrixEqOne_41 e) (matrixEqOne_82 e), SubmoduleSystem.Sub.comapEqV,
       matrixEqSupportMonomial, subInProof_80, subInProof_80, hσ, hσ,
-      SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
-      SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
-      SubmoduleSystem.Sub.comapEqV, addIdentity_104, ← SubmoduleSystem.Sub.comapEqV, BinaryForms.Data.comapSubmoduleIdentity_5 _ hoff]
+      SubmoduleSystem.Sub.comapIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
+      SubmoduleSystem.Sub.comapIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
+      SubmoduleSystem.Sub.comapEqV, addIdentity_104, ← SubmoduleSystem.Sub.comapEqV, BinaryForms.Data.comapIdentity_5 _ hoff]
   have hcard : ((Fintype.card (Unit ⊕ Fin e) : ℕ) : ℝ) = e + 1 := by simp [add_comm]
   rw [hreImpl, himageInProof, hflatImpl, hcard] at hCutEqMin
   unfold SubmoduleMaskElimMaskData.asIdealEqP
@@ -315,8 +315,8 @@ theorem logBound_357 (s : 𝓞 F) (e : ℕ) (k i : Fin e) :
     rw [hNormLeX]
     refine (houseBound_32 s _ _ _).trans ?_
     exact mul_le_mul hch hpowImpl (pow_nonneg (house_nonneg _) _) (by positivity)
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hle
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hle
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at argumentInProof_397
   unfold varLocalHeight
   rw [← hm]
   linarith
@@ -358,14 +358,14 @@ theorem logBound_161 (m : ℕ) : m * Real.log 2 ≤ lamBinEntropy m := by
 end MatrixSubCondition_5
 
 open MatrixSubCondition_5 in
-theorem submoduleSystemInf_2 : MatrixSubCondition_5 := by
+theorem deg_graph_le_deg_comap : MatrixSubCondition_5 := by
   intro A ι κ _ _ _ _ t Λ hΛ
-  set X := RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule (intMatrixCast A.F t) Λ
+  set X := RedDisjointEmptyLeftTheory.restrictedGraph (intMatrixCast A.F t) Λ
   have hX : A.B.toGaussianGeometry.IsStepGenerated X :=
     SubmoduleSystem.GeneratedBy.inf (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top ι) hΛ) (SubmoduleSystem.GeneratedBy.comap _ (SubmoduleSystem.GeneratedBy.bot κ))
   have cut := A.dg.cut X hX
   have hmapImpl : X.map (intMatrixCast A.F (projLeftMatrix ι κ)) = Λ.comap (intMatrixCast A.F t) := by
-    rw [matrixIdentity_379]; exact RedDisjointEmptyLeftTheory.fromColsEqComapSubmodule _ _
+    rw [matrixIdentity_379]; exact RedDisjointEmptyLeftTheory.fromColsEqComap _ _
   have hbot : A.dg.deg (X.comap (intMatrixCast A.F (inclRightMatrix ι κ)) : A.M.Sub κ) ≤ 0 :=
     A.dg.nonpos _ (SubmoduleSystem.GeneratedBy.comap _ hX)
   have hUnfoldIdentity : 0 ≤ A.B.rankLeMinpoly (projLeftMatrix ι κ) X :=

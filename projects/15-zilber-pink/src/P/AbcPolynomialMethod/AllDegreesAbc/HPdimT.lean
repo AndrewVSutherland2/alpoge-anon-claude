@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticAllDegreesFormCondition2
 
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open Arithmetic.E.ConstantHAbcStatementCondition (PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7)
 
 theorem hPdimT_2 (hH : PrimeSubmoduleCondition) (hΦ : PrimeRestrictSupportCondition) (hB : PrimeWittVectorCondition_5) (hW : PrimeWittVectorCondition_7) (hRP : PrimeMvPolynomialCondition_24) (nhdsInProof : PrimeMvPolynomialCondition_25)
     (hRT : ArithmeticAllDegreesFormCondition_57) (hPdimT : PrimeMvPolynomialCondition_21) (argumentInProof_77 : PrimeMvPolynomialCondition_23) (hN : ArithmeticAllDegreesFormCondition_59) (hC : ArithmeticAllDegreesFormCondition_52) (hSc : PrimeSubfieldCondition_25)

@@ -53,12 +53,12 @@ theorem evalNeZero_61 (f : UniformBounds.subringInProof_4 z D) (O : ValuationSub
   rw [evalInProof, d, Matrix.det_diagonal]
   exact Finset.prod_ne_zero_iff.2 fun j _ => c0 j
 
-theorem valuationEqOne_2 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeInequalityAtValuation) (f : UniformBounds.subringInProof_4 z D) {V : ValuationSubring K} (comapInProof : KillKillData k V) (w : Fin n → K) {y : K}
-    (hy : 1 < V.valuation y) : RelativeInequalityAt D V 1 (aevalInProof_3 D w) (V.valuation y) := by
+theorem valuationEqOne_2 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (valuationIff : BoundedByJacobianPowValuation) (f : UniformBounds.subringInProof_4 z D) {V : ValuationSubring K} (comapInProof : KillKillData k V) (w : Fin n → K) {y : K}
+    (hy : 1 < V.valuation y) : BoundedByJacobianPow D V 1 (aevalInProof_3 D w) (V.valuation y) := by
   obtain h | ⟨u, i, natDegreeBound, un⟩ := valuationIff k K f.fg _ z D f V comapInProof
   · exact (h _).mono hy.le
-  by_cases finsuppStrictBound : aevalInProof_3 D w = 0
-  · exact ⟨0, fun _ => zero_mem V, by rw [finsuppStrictBound, map_zero]; exact zero_le⟩
+  by_cases argumentInProof_399 : aevalInProof_3 D w = 0
+  · exact ⟨0, fun _ => zero_mem V, by rw [argumentInProof_399, map_zero]; exact zero_le⟩
   obtain ⟨-, valuationSubringInProof_7, -, -, j, -⟩ := uniformBounds k K f.fg _ V u i natDegreeBound
   obtain ⟨E, d⟩ := (vEqZero k K f.fg _ u natDegreeBound.1).1.exists
   have c : evalInProof D w = evalInProof D u * evalInProof E w := ((vEqZero k K f.fg _ u natDegreeBound.1).2 z D f).2 E d w
@@ -69,9 +69,9 @@ theorem valuationEqOne_2 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds
     rw [map_inv₀] at s
     exact (mul_inv_cancel₀ y0Impl.ne').symm.trans_le (mul_le_mul' le_rfl s)
   rw [← map_prod, map_mul] at l
-  refine ⟨u, valuationSubringInProof_7, le_of_mul_le_mul_left ?_ ((Valuation.pos_iff V.valuation).2 (Finset.prod_ne_zero_iff.2 fun j (_ : j ∈ Finset.univ) => isHomogeneousMemAlgebraMap finsuppStrictBound j))⟩
+  refine ⟨u, valuationSubringInProof_7, le_of_mul_le_mul_left ?_ ((Valuation.pos_iff V.valuation).2 (Finset.prod_ne_zero_iff.2 fun j (_ : j ∈ Finset.univ) => isHomogeneousMemAlgebraMap argumentInProof_399 j))⟩
   calc V.valuation (∏ j, w j) * V.valuation (aevalInProof_3 D w) = V.valuation (evalInProof D u) * V.valuation (evalInProof E w) := by
-        rw [← map_mul, ← symInProof (isHomogeneousMemAlgebraMap finsuppStrictBound), c, map_mul]
+        rw [← map_mul, ← symInProof (isHomogeneousMemAlgebraMap argumentInProof_399), c, map_mul]
     _ ≤ V.valuation (evalInProof D u) * V.valuation (evalInProof E w) * (V.valuation y * V.valuation (u i)) := le_mul_of_one_le_right' t
     _ = V.valuation (evalInProof E w) * V.valuation (u i) * (V.valuation y * V.valuation (evalInProof D u) ^ 1) := by
         rw [pow_one]
@@ -85,12 +85,12 @@ theorem valuationStrictBound_23 {V : ValuationSubring K} (hj : j ∈ J) (o : ¬ 
   by_contra! H
   exact o ⟨j, hj, H⟩
 
-theorem valuationLtOne (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeInequalityAtValuation) (f : UniformBounds.subringInProof_4 z D) (hL : LogImpl D J x m a g) (hj : j ∈ J) (xj : x j ≠ 0) (l : α) :
+theorem valuationLtOne (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (valuationIff : BoundedByJacobianPowValuation) (f : UniformBounds.subringInProof_4 z D) (hL : LogImpl D J x m a g) (hj : j ∈ J) (xj : x j ≠ 0) (l : α) :
     TwoFamGenSymData D m (fun V => UniformBounds.ht (Sum.elim (fun i => x i / x j) fun l' => a l' / a l) V ^ (m + 1)) (g / a l) := by
   intro V comapInProof
   obtain ⟨l', w, isUnitInProof, h⟩ := hL V comapInProof.1 comapInProof.2
   replace h : V.valuation g ≤ V.valuation (a l' * aevalInProof_3 D w ^ m) := h
-  have key : RelativeInequalityAt D V 1 (aevalInProof_3 D w) (UniformBounds.ht (Sum.elim (fun i => x i / x j) fun l' => a l' / a l) V) := by
+  have key : BoundedByJacobianPow D V 1 (aevalInProof_3 D w) (UniformBounds.ht (Sum.elim (fun i => x i / x j) fun l' => a l' / a l) V) := by
     by_cases o : subalgebraMvPolynomial J V.valuation x
     · refine ⟨w, fun i => (V.valuation_le_one_iff _).1 (isUnitInProof o i).le, ?_⟩
       rw [pow_one, valuationIdentity_244 (isUnitInProof o)]

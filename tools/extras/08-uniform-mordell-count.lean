@@ -1,4 +1,4 @@
-import P.DiophantineApplications.CurveDerivativeSizes.DegreeBound
+import P.DiophantineApplications.CurveDerivativeSizes.UniformPointAndDistanceBounds
 import P.DiophantineApplications.CurveFunctionFields.JumpBaseBound
 
 #check @Arithmetic.CurveBounds.rationalDistance_generalPosition

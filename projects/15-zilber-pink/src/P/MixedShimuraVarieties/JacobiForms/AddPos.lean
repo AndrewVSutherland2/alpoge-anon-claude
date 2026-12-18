@@ -17,9 +17,9 @@ theorem addPos (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
     ClosedImpl (B.X r ×ˢ B.X r) (isHomogeneousIdentity fun p => evalEqSuccAbove (SubmoduleFinAttributeCandData.intermediateFieldIdentity 𝒟.θ θ p.1) (SubmoduleFinAttributeCandData.intermediateFieldIdentity 𝒟.θ θ p.2)) W ↔
       ClosedImpl (B.X r ×ˢ B.X r) (isHomogeneousIdentity fun p => SubmoduleFinAttributeCandData.intermediateFieldIdentity andInProof.θ Θ (jjImpl e p.1 p.2)) W := by
   obtain ⟨π₁, π₂, hπ, injectiveIdentity⟩ := (a.b.hB1 g r).2 g r M
-  have n0 : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, 𝒟.θ T ≠ 0 := 𝒟.model.ne
-  have sp : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, ∀ Z ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IdealIndRenameBindData (𝒟.θ T) (𝒟.θ Z) := fun T t Z u => (𝒟.sep T t Z u.1).2 (OptimalSubvarieties.xMembership _ u)
-  have hSubmoduleSubmoduleIdentity_10 : ∀ T ∈ OptimalSubvarieties.detEqUniv _ _, ∀ Z ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲)) T, IdealIndRenameBindData (andInProof.θ T) (andInProof.θ Z) := fun T t Z u =>
+  have n0 : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, 𝒟.θ T ≠ 0 := 𝒟.model.ne
+  have sp : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, ∀ Z ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IdealIndRenameBindData (𝒟.θ T) (𝒟.θ Z) := fun T t Z u => (𝒟.sep T t Z u.1).2 (OptimalSubvarieties.xMembership _ u)
+  have hSubmoduleSubmoduleIdentity_10 : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain _ _, ∀ Z ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲)) T, IdealIndRenameBindData (andInProof.θ T) (andInProof.θ Z) := fun T t Z u =>
     (andInProof.sep T t Z u.1).2 (OptimalSubvarieties.xMembership _ u)
   have n1 := fun p (h : p ∈ B.X r ×ˢ B.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 h.1.1
   have n2Impl := fun p (h : p ∈ B.X r ×ˢ B.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 h.2.1

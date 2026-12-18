@@ -74,7 +74,7 @@ theorem aevalIdentityIdentity_57 (hγ : IsBoundedWeight p γ) : D.univIciIndicat
     Function.LeftInverse.injective (g := Sigma.fst) (by rintro (_ | _) <;> rfl)
   have valuationIdentity_2 := fun l => hEImpl.reindexImpl (hi l)
   set y := D.boundedDegreeMembership β fun α => E' ⟨some α, 0⟩ with hy
-  have xEqZero : IsFixedByStabilizer (fun ω α => E' ⟨some α, 0⟩ ω) y := D.submoduleMatrixGt_2 hβ (valuationIdentity_2 0)
+  have argumentInProof_444 : IsFixedByStabilizer (fun ω α => E' ⟨some α, 0⟩ ω) y := D.submoduleMatrixGt_2 hβ (valuationIdentity_2 0)
   have transfer : D.univIciIndicatorIdentity β E a γ = L2Filtration.univIci ((NNReal.sqrt 2)⁻¹ • boxSum Finset.univ fun l : Fin 2 =>
       D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, l⟩)) y a := by
     have left : FiniteMassSubmoduleSystem.mapFiltration φ hφ (boxSum Finset.univ fun α => x (some α, ⟨β α, hβ α⟩)) = D.boundedDegreeMembership β fun α => E (some α) := by
@@ -95,12 +95,12 @@ theorem aevalIdentityIdentity_57 (hγ : IsBoundedWeight p γ) : D.univIciIndicat
   have sumMembership_55 := repGtSpan Finset.univ submatrixInProof
   have two : (boxSum Finset.univ fun l : Fin 2 => D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, l⟩)) =
       D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 0⟩) ⊞₂ D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 1⟩) :=
-    L2Filtration.Flat.isomorphicImpl (by simpa only [Fin.sum_univ_two] using sumMembership_55) (Φ.add r₀ r₁)
+    L2Filtration.Flat.rep_unique (by simpa only [Fin.sum_univ_two] using sumMembership_55) (Φ.add r₀ r₁)
   have supportIdentity : conePairing (D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 0⟩)) (D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 1⟩)) = 0 :=
     D.matrixEqZero_20 hr hEImpl (i := fun _ : Unit => ⟨none, 1⟩) (by simp)
       (((D.eqv _ hr).aevalEqU (hEImpl.ackMembership _)).mono fun _ _ e => congrFun e ())
   rw [transfer, two, L2Filtration.Flat.univIciIdentity (Φ.add r₀ r₁) ry, D.indicatorIdentityIdentity_4 hr (hEImpl.ackMembership _) hEImpl.1 (D.submoduleMatrixGtIndicatorIdentity hr hEImpl _)
-    (xEqZero.mono fun _ _ e => funext fun α => congrFun e _) supportIdentity (D.matrixEqZero_20 hr hEImpl (by simp) xEqZero) r₀ r₁ ry]
+    (argumentInProof_444.mono fun _ _ e => funext fun α => congrFun e _) supportIdentity (D.matrixEqZero_20 hr hEImpl (by simp) argumentInProof_444) r₀ r₁ ry]
   have e₀ := D.hEActEqEq hβ hE a hr (valuationIdentity_2 0)
   have e₁ := D.hEActEqEq hβ hE a hr (valuationIdentity_2 1)
   change _ = _ * (D.univIciIndicatorIdentity β (fun o => E' (i 0 o)) a _ + D.univIciIndicatorIdentity β (fun o => E' (i 1 o)) a _)

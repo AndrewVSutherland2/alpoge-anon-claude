@@ -65,10 +65,10 @@ theorem _root_.ExplicitBounds.EffectiveInequalities.FiltrationHeightBounds.finRa
   have dEqAdd := h.dEqAdd
   have hx : (1 : ℚ) ≤ c / a := (one_le_div (by positivity)).2
                                                  (by exact_mod_cast add ▸ Nat.le_add_right a b)
-  have towerImpl := sectionsInProof_2 _ R₀ (c / a) (fin 0) (h.int 0) (hx.trans (le_abs_self _))
-  rw [abs_of_nonneg (by positivity), Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast] at towerImpl
+  have argumentInProof_163 := sectionsInProof_2 _ R₀ (c / a) (fin 0) (h.int 0) (hx.trans (le_abs_self _))
+  rw [abs_of_nonneg (by positivity), Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast] at argumentInProof_163
   have above := h.aevalEqZero_3 d star
-  have below := h.finitePlaceEqFinrank d towerImpl
+  have below := h.finitePlaceEqFinrank d argumentInProof_163
   have sections := gam h.aevalIdentity_8 ν (2 * E.sumR) (by rw [h.aevalIdentityEqMul]; omega)
   simp only [FromColsSubTheory.SubIffFamCondition.aevalIdentity_8, Fin.sum_univ_three, Fin.castSucc_zero, Fin.castSucc_one,
       Fin.reduceCastSucc,

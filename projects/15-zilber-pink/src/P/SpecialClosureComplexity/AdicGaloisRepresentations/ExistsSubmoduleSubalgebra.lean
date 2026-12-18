@@ -8,14 +8,14 @@ namespace PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory B Filter Topology
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition SubalgebraNumberFieldCondition ModelSequenceOfBlowupsCondition_2)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open SpecialClosureComplexity.R (valuationLeOne_6 normLeHeight coeffLeCard integralBoundLeLinearMap integralBoundBound integralBoundMembership qParamIff matrixIdentity_62 colIdentity_2 matrixIdentity_94)
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
 open InvariantKernel (matrixInProof_8)
 open scoped IntermediateField
 variable {S : EvenAevalIdentityValuationData}
-theorem existsSubmodule_65 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (inrEqPow : ValuationPrimesAevalIdentity) (coeffIffRange : PrimeCanonicalHeightsCondition) (log : EncArrCondition) (fullCondition_65 : NumberFieldMatrixCondition) (commuteRefl : ValuationConditionLieCondition) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (ty : AevalIdentitySubmoduleSubmodule) {D U₀}
+theorem existsSubmodule_65 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (inrEqPow : ValuationPrimesAevalIdentity) (coeffIffRange : PrimeCanonicalHeightsCondition) (log : EncArrCondition) (fullCondition_65 : NumberFieldMatrixCondition) (commuteRefl : ValuationConditionLieCondition) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (ty : AevalIdentitySubmoduleSubmodule) {D U₀}
     (gen : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.evalGtLogBound D c) {r₀ : ℕ} [Fact r₀.Prime] (_ : r₀ ≤ submoduleInProof_30) (r2 : 2 < r₀) (factorialBound : ∀ y ∈ D.X, y ∈ submoduleInProof_2 U₀ → MulFinTwoEtaFinTwoTheory.subringInProof_5 D r₀ y)
     (prodEqZero : ∃ c, ∃ c' ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.SubringSubalgebraCondition_8 S D r₀ c c') : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.evalGtLogBound_2 S D U₀ c r₀ := by
   obtain ⟨c, c', _, -, prodEqZero⟩ := prodEqZero
@@ -31,7 +31,7 @@ theorem existsSubmodule_65 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
       exact_mod_cast (Nat.le_succ B).trans (Nat.le_mul_of_pos_right _ n0))
   have hValuePos_3 := o.1
   have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have x2Impl : ∀ p : ℝ, 0 ≤ p → 2 ≤ X + p := fun p q => by simp only [X]; linarith
   have hX : ∀ p : ℝ, 0 ≤ p → (finrank ℚ k + η + ((B + 1) * N : ℕ) + 2 + p) ^ c' ≤ (X + p) ^ ((1 + (1 * b + 1) + 1) * c') := fun p q =>
     powMulPowLePowLeft (le_of_eq_of_le (by push_cast; ring) (addLePow_6 (x2Impl p q) (valuationEqOne_3 (a := finrank ℚ k + η + 2 + p) (by simp only [X]; linarith)) (powAddMulLeMul (x2Impl p q)
@@ -57,13 +57,13 @@ namespace PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory B Filter Topology
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition SubalgebraNumberFieldCondition ModelSequenceOfBlowupsCondition_2)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open SpecialClosureComplexity.R (valuationLeOne_6 normLeHeight coeffLeCard integralBoundLeLinearMap integralBoundBound integralBoundMembership qParamIff matrixIdentity_62 colIdentity_2 matrixIdentity_94)
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
 open InvariantKernel (matrixInProof_8)
 open scoped IntermediateField
-theorem subalgebraBound_8 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) {D : Dt} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c) {ζ : ℂ} (az : PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ {y k η}, (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η →
+theorem subalgebraBound_8 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) {D : Dt} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c) {ζ : ℂ} (az : PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ {y k η}, (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η →
     ∃ (k₀ : snocLast) (r : ℕ), k₀ ≤ k ⊔ ℚ⟮ζ⟯ ∧ ζ ∈ k₀ ∧ (S.C D).subalgebraInProof k₀ y ∧ (S.C D).DerivationMvPolynomialCondition k₀ y (finrank ℚ k * η) ∧ 0 < r ∧ ValuationSubringIdealCondition r (matrixInProof_61 k₀) ∧
       Real.log r ≤ (finrank ℚ k + η + 2) ^ c := by
   obtain ⟨c, _, h⟩ := memSupportIffCoeffSum
@@ -76,7 +76,7 @@ theorem subalgebraBound_8 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : 
   exact ⟨k₀ ⊔ ℚ⟮ζ⟯, _, sup_le_sup_right l _, le_sup_right (a := k₀) (IntermediateField.mem_adjoin_simple_self ℚ ζ),
     valuationLeOne_6 i' le_sup_left inferInstance, normLeHeight o' le_sup_left le_rfl, mul_pos d0 tendstoGtAtTop, matrixInProof_650 (fullCondition_65 k₀).2 u,
     logLePow_5 (x2Impl k o.1) d0 tendstoGtAtTop (by rwa [Nat.cast_natAbs, Int.cast_abs]) (mulMemToSubmodule.trans (powBoundInProof_41 (x2Impl k o.1) _))⟩
-theorem existsSubmoduleSubalgebra_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
+theorem existsSubmoduleSubalgebra_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
     (mf' : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D' c) (polynomialIdentityLog : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_2 S D D' c) (factorialBoundFactorial_2 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D U₀ c N ζ)
     (hSubmoduleBound_6 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D' factInProof_3 c N ζ) {a : ℕ} (_ : a ≤ PureShimuraBounds.A 3 submoduleInProof_30) {n₀ : ℕ} (_ : n₀ ≤ submoduleInProof_30) (n0 : 0 < n₀) :
     ∃ N₀ : ℕ, 0 < N₀ ∧ n₀ ∣ N₀ ∧ ∃ c ≤ PureShimuraBounds.A 40 submoduleInProof_30, ∀ y ∈ submoduleInProof_2 U₀, ∀ y' ∈ submoduleInProof_2 factInProof_3, ∀ k η (k₁ : snocLast) (r₁ : ℕ), (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η →
@@ -134,7 +134,7 @@ theorem existsSubmoduleSubalgebra_2 {submoduleInProof_30 : ℕ} (factorialBoundI
       (logLePow_5 hMap_6 tendstoGtAtTop submoduleSubsetSpan (colIdentity.trans (powMulPowLePowLeft e2 _)) (br'.trans (powMulPowLePowLeft e2 _))))) (valuationEqOne_3 hMap_6)) c)
   exact addLePow_6 hMap_6 e3Impl (addLePow_6 hMap_6 (le_trans (by exact_mod_cast valuationLePow) (powMulPowLePowLeft e3Impl c₁)) (le_trans (by exact_mod_cast sumGtNorm) (powMulPowLePowLeft e3Impl c₂)))
   exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity
-theorem coefficientNormInProof_20 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (commuteRefl : ValuationConditionLieCondition) (log : EncArrCondition) (addBound_3 : F.LieSubmoduleCondition) (ty : AevalIdentitySubmoduleSubmodule) {D U₀}
+theorem coefficientNormInProof_20 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (commuteRefl : ValuationConditionLieCondition) (log : EncArrCondition) (addBound_3 : F.LieSubmoduleCondition) (ty : AevalIdentitySubmoduleSubmodule) {D U₀}
     (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c) (polynomialIdentityLog : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_2 S D D c) (factorialBoundFactorial_2 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D U₀ c N ζ)
     (continuousLinearMapProj : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.mulIdentity_169 D c) : ∃ c ≤ PureShimuraBounds.A 60 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.IntermediateFieldAdjoinCondition_10 S D U₀ c := by
   obtain ⟨N₀, -, -, c, _, h⟩ := existsSubmoduleSubalgebra_2 factorialBoundIdentity fullCondition_65 mk pxImpl memSupportIffCoeffSum memSupportIffCoeffSum polynomialIdentityLog factorialBoundFactorial_2 factorialBoundFactorial_2 (a := 1) (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity) (le_trans (by decide) factorialBoundIdentity) one_pos
@@ -182,13 +182,13 @@ theorem coefficientNormInProof_20 {submoduleInProof_30 : ℕ} (factorialBoundIde
   push_cast
   exact powAddMulLeMul x (powAddMulLeMul x (powBoundInProof_41 x b) (powMulPowLePowLeft ((u ..).2.trans bp) 2)) (powMulPowLePowLeft (((u ..).2.trans bp').trans (powMulPowLePowLeft (addLePow_6 x (valuationEqOne_3 le_rfl) ((u ..).1.trans bp)) c)) 2)
   exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity
-theorem existsSubmoduleSubalgebra_4 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (uniformBoundsArtinLSeries : ArtinLSeriesImpl S) {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
+theorem existsSubmoduleSubalgebra_4 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (argumentInProof_164 : ExistsFrobeniusCongruenceClass S) {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
     (mf' : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D' c) (polynomialIdentityLog : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_2 S D D' c) (factorialBoundFactorial_2 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D U₀ c N ζ)
     (hSubmoduleBound_6 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D' factInProof_3 c N ζ) {f n₀ : ℕ} (_ : n₀ ≤ submoduleInProof_30)
     (factorialBoundCut : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.evalGtLogBound_2 S D U₀ c n₀) (valuationBound_5 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.fullCondition_6 S D f c) (out : PureShimuraBounds.ValInvImpTheory.factInProof S D D' 1) : ∃ c ≤ PureShimuraBounds.A 70 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.subalgebraInProof_45 S D D' U₀ factInProof_3 f c := by
   obtain ⟨a, _, n0, prodEqZero⟩ := factorialBoundCut
   obtain ⟨N₀, inlInr_2, natDegreeBound, c, _, h⟩ := existsSubmoduleSubalgebra_2 factorialBoundIdentity fullCondition_65 mk pxImpl memSupportIffCoeffSum mf' polynomialIdentityLog factorialBoundFactorial_2 hSubmoduleBound_6 (a := 1 * a + (1 + 1 + 1) + 1) (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity) ‹_› n0
-  obtain ⟨_, st⟩ := uniformBoundsArtinLSeries D
+  obtain ⟨_, st⟩ := argumentInProof_164 D
   obtain ⟨b, _, supportEqUpdate⟩ := valuationBound_5
   obtain ⟨o, _, addBoundMinpolyIdentity⟩ : ∃ o ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.factInProof S D D' o := ⟨1, le_trans (by decide) factorialBoundIdentity, out⟩
   obtain ⟨g, hg⟩ : ∃ g, g = c + (1 + c + 1) * a + 1 := ⟨_, rfl⟩
@@ -197,12 +197,12 @@ theorem existsSubmoduleSubalgebra_4 {submoduleInProof_30 : ℕ} (factorialBoundI
   constructor
   constructor
   swap
-  intro y hy y' hy' k η U U' t B β e e' ψ i q i' q' gp ex _ mapDomainEqDegree lo F _ r submoduleZMod_2 tendstoGtAtTop
+  intro y hy y' hy' k η U U' t B β e e' ψ i q i' q' gp ex _ mapDomainEqDegree lo F _ r argumentInProof_439 tendstoGtAtTop
   obtain ⟨r₁, k₁, r1, colIdentity, f1, fkImpl, u, pl⟩ := prodEqZero y hy k η U t B i q gp
   obtain ⟨k', R, R', l, j, subringInProof_24⟩ := h y hy y' hy' k η k₁ r₁ i q i' q' f1 u
   have hValuePos_3 := q.1
   have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have l1 := Real.log_natCast_nonneg r
   have l2Impl : 0 ≤ Real.log |(discr F : ℝ)| := (Real.log_intCast_nonneg _).trans_eq (Real.log_abs _).symm
   generalize hY : finrank ℚ k + η + B + 2 + Real.log |(discr F : ℝ)| + Real.log r = Y
@@ -225,7 +225,7 @@ theorem existsSubmoduleSubalgebra_4 {submoduleInProof_30 : ℕ} (factorialBoundI
   obtain ⟨N, ⟨τ, m, cl⟩, bN⟩ := de (fun N => ∃ τ ∈ K R N₀ ⊓ K R' N₀, MvPolynomialSubringCondition R U t e F N τ) Y hMap_6 (st k' y R U t B j gp e F _ mapDomainEqDegree.fac.1
     inferInstance (Subgroup.index_inf_ne_zero (indexDistinct R inlInr_2).1 (indexDistinct R' inlInr_2).1)) fun N ⟨τ, m, cl⟩ => by
     obtain ⟨p, v, d, E, σ, G, x, w, 𝔱, δ₀, ev, -, mulIdentity_5, primeInProof, -, bp⟩ := specialisesElim N τ m cl
-    obtain ⟨N', hContinuousEqContinuousOfFinite, bN⟩ := supportEqUpdate k' y R U t B j gp e F p v σ E x w 𝔱 δ₀ mapDomainEqDegree.fac.1 submoduleZMod_2 ev mulIdentity_5 primeInProof
+    obtain ⟨N', hContinuousEqContinuousOfFinite, bN⟩ := supportEqUpdate k' y R U t B j gp e F p v σ E x w 𝔱 δ₀ mapDomainEqDegree.fac.1 argumentInProof_439 ev mulIdentity_5 primeInProof
     have n : (1 : ℝ) ≤ N := by exact_mod_cast cl.1
     have expLeNorm := Real.log_natCast_nonneg N
     have logLeMul := Nat.cast_add (R := ℝ) p E ▸ Real.log_natCast_nonneg (p + E)

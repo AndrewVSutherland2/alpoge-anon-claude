@@ -113,7 +113,7 @@ structure DerivationCardGenusDeltaData {L Ω F : Type} [Field L] [Field Ω] [Fie
 def GenElimCondition.overEqLift {L Ω : Type} [Field L] [Field Ω] [Algebra L Ω] {t : Ω} (N : GenElimCondition L t) : ℝ :=
   eNNRealLeBall (fun b : FieldPointAbsoluteValueStrictData L t => 1 - b.mvPolynomialIdentity N) - 2
 
-def CountImpl : Prop := GenusCondition fun _ Ω F _ _ _ _ _ _ _ C => 10 ^ 20 ≤ genusImpl Ω F →
+def DerivationEstimates : Prop := GenusCondition fun _ Ω F _ _ _ _ _ _ _ C => 10 ^ 20 ≤ genusImpl Ω F →
   ∀ (r : ℕ) d₀ (d : Fin r → _) a₀ a, DerivationCardGenusDeltaData C d₀ d a₀ a → 0 ≤ C.N.overEqLift ∧ C.isNonarchimedeanFactorial ≤ 20 * C.N.overEqLift ∧
     -(10 ^ 18 * C.N.overEqLift) ≤ integralIdentity_2 (C.hat 2) (.span Ω {q | q ∈ C.X.R 2 0 ∧ flipCondition C.X a₀ q = 0}) ∧
     ∀ b i, ∀ q ∈ C.X.R 2 0, flipCondition C.X a₀ q = 0 → b.1 (flipCondition C.X (a i) q) ≤ C.ν 2 b q

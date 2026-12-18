@@ -100,7 +100,7 @@ theorem mBound_9 (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDiffAtCondi
     refine setIntegral_nonneg measurableSet_ball fun z hz => ?_
     have hz' := mem_ball_zero_iff.1 hz
     have hzC : z ∈ closedBall (0 : ℂ) 1 := ball_subset_closedBall hz
-    have differentiableOnEqExp : 0 ≤ -Real.log ‖z‖ := neg_nonneg.2 (Real.log_nonpos (norm_nonneg z) hz'.le)
+    have argumentInProof_397 : 0 ≤ -Real.log ‖z‖ := neg_nonneg.2 (Real.log_nonpos (norm_nonneg z) hz'.le)
     have hcomp : fderivInProof (u ∘ φ) z 1 = fderivInProof u (φ z) (fderiv ℂ φ z 1) :=
       hL.2.1 ℂ ℂ u φ z 1 (hu (φ z) (hmapImpl z hzC)) (analyticAtConj ha hz'.le)
     have hlev : 0 ≤ fderivInProof (u ∘ φ) z 1 := by

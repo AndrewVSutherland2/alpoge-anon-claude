@@ -24,7 +24,7 @@ theorem diteEqLeftOfFintypeGt {N : Type} [CoordinateAlphabet N] [DecidableEq N] 
 
 private theorem submoduleSystemEqU (U : M.Sub Unit) : SubmoduleSystem.Sub.columnImage (fun _ : Unit => (1 : K)) U = U :=
   Subtype.ext <| Submodule.ext fun x => by
-    rw [SubmoduleSystem.Sub.scalarColumnImageIff]
+    rw [SubmoduleSystem.Sub.columnImageIff]
     refine ⟨fun ⟨w, hw, e⟩ => ?_, fun h => ⟨x (), h, funext fun _ => (one_smul _ _).symm⟩⟩
     rw [e]; simpa using hw
 

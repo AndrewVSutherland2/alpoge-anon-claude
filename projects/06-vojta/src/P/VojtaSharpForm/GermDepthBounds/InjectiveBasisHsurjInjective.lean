@@ -17,7 +17,7 @@ import P.VojtaSharpForm.GermDepthBounds.DsimpSizeBound
 namespace Arithmetic.V.SharpForm
 open GermDepthTheory_2.GermDepthTheory
 
-theorem injectiveBasisHsurjInjective : LangConditionCondition :=
+theorem injectiveBasisHsurjInjective : ExistsDerivMatrixPlaceBounds :=
   fIdentityHmult injectiveBasis linearIndependentIffSumApply hsurjInjective germMatrix aevalSubtype leTransZeroLeOne_2 depthFinInf
     hliftFIdentity fIdentityLog powBoundDim submatrixInProof_6 reindexImpl expLeExp dsimpSizeBound
 

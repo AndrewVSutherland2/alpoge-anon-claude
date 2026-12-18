@@ -188,7 +188,7 @@ private theorem matrixDetBound_2 (maximalIdealEqLog : NumberFieldPlaceCondition)
         X.matrixDet_6 E Φ v w) ∧
     (Function.support fun w => Real.log (X.matrixDet_6 E Φ v w)).Finite ∧ |X.integralIdentity E Φ v| ≤ G' g * J := by
   classical
-  have hG : ValuationCondition G := liftInProof_38.1
+  have hG : IsGrowthFunction G := liftInProof_38.1
   have hJImpl : (0 : ℝ) ≤ J := le_trans (Nat.cast_nonneg _) hX.2.2.1.1
   have hS : SizedImpl g X.toFieldCharZeroCharZeroContractionData X.y X.c X.w := hX.1
   have hsg : X.s ≤ g := by have := hS.card_le; omega
@@ -196,16 +196,16 @@ private theorem matrixDetBound_2 (maximalIdealEqLog : NumberFieldPlaceCondition)
   let B : FieldCharZeroCharZeroQuotData := { K := X.K, τ := Fin X.m ⊕ Fin X.s, y := X.y, indep := hS.indep }
   have hentry : ∀ a, ∀ f ∈ Φ, AlgOfSize (G^[3] g) X.y (v a f / f) := by
     intro a f hf
-    have rEqZero : AlgOfSize g X.y f := hΦ.1.2 f hf
-    have hf1 : AlgOfSize (G g) X.y f := algOfSize (hG.valuationStrictBound_2 g).le rEqZero
-    have hd : AlgOfSize (G g) X.y (v a f) := (foldrInProof_3 X g κ v hX.1 hvImpl).2.1 a f rEqZero
+    have argumentInProof_438 : AlgOfSize g X.y f := hΦ.1.2 f hf
+    have hf1 : AlgOfSize (G g) X.y f := algOfSize (hG.lt_apply g).le argumentInProof_438
+    have hd : AlgOfSize (G g) X.y (v a f) := (foldrInProof_3 X g κ v hX.1 hvImpl).2.1 a f argumentInProof_438
     have hi : AlgOfSize (G (G g)) X.y f⁻¹ := (sizes.1 B (G g) f f hf1 hf1).2.2.2.1
-    have hd' : AlgOfSize (G (G g)) X.y (v a f) := algOfSize (hG.valuationStrictBound_2 _).le hd
+    have hd' : AlgOfSize (G (G g)) X.y (v a f) := algOfSize (hG.lt_apply _).le hd
     rw [div_eq_mul_inv]
     exact (sizes.1 B (G (G g)) (v a f) f⁻¹ hd' hi).2.1
   have hAlgOfSizeIdentity_15 : ∀ f : κ → X.K, (∀ k, f k ∈ Φ) → AlgOfSize (G^[4] g) X.y (matrixDet_2 v f) := fun f hf =>
     (sizes.2.1 B (G^[3] g) κ).2 (Matrix.of fun a k => v a (f k) / f k)
-      ((hCardIdentity_8.trans hsg).trans (hG.bLePow 3 g)) fun a k => hentry a (f k) (hf k)
+      ((hCardIdentity_8.trans hsg).trans (hG.le_iterate 3 g)) fun a k => hentry a (f k) (hf k)
   have hAevalEqBy : ∀ x, ∀ i ≤ 99, AlgOfSize (G^[i] g) X.y x → x ∈ X.z.A := fun x i hi hx =>
     hX.2.2.2 x (algOfSize (liftInProof_38.le le_rfl hi) hx)
   have hHlocal : ∀ a, ∀ f ∈ Φ, v a f / f ∈ X.z.A := fun a f hf =>
@@ -214,13 +214,13 @@ private theorem matrixDetBound_2 (maximalIdealEqLog : NumberFieldPlaceCondition)
     hAevalEqBy _ 4 (by norm_num) (hAlgOfSizeIdentity_15 f hf)
   have hCoeffEqBy : G (G^[4] g) = G^[5] g := (Function.iterate_succ_apply' G 4 g).symm
   have pNat_3 : X.IntermediateFieldValMaskMaskData (G^[4] g) (G (G^[4] g)) J :=
-    sizeDim (hG.bLePow 4 g) (liftInProof_38.le (le_of_eq hCoeffEqBy) (by norm_num)) hX
+    sizeDim (hG.le_iterate 4 g) (liftInProof_38.le (le_of_eq hCoeffEqBy) (by norm_num)) hX
   have hvalImpl := (values X (G^[4] g) J).2 pNat_3
   have hT : ∀ j, X.z.val (1 + X.T j) = 1 + X.z.val (X.T j) ∧
       X.z.val (1 + (X.T j)⁻¹) = 1 + (X.z.val (X.T j))⁻¹ := fun j => by
     have sumCondition_5 := X.mem.2.2 j
     have hT0Impl : X.z.val (X.T j) ≠ 0 :=
-      (hvalImpl _ (algOfSize (hG.bLePow 4 g) (hΦ.1.2 _ (hΦ.2.2 j).1))).1 (hΦ.2.1 _ (hΦ.2.2 j).1)
+      (hvalImpl _ (algOfSize (hG.le_iterate 4 g) (hΦ.1.2 _ (hΦ.2.2 j).1))).1 (hΦ.2.1 _ (hΦ.2.2 j).1)
     obtain ⟨hIABound, hiv⟩ := eqOrNeInvZeroEq X.z X.isLocal sumCondition_5 hT0Impl
     refine ⟨by rw [addNePadicValRat X.z X.z.A.one_mem sumCondition_5, valuationEqOne], ?_⟩
     rw [addNePadicValRat X.z X.z.A.one_mem hIABound, valuationEqOne, hiv]
@@ -280,10 +280,10 @@ private theorem matrixDetBound_2 (maximalIdealEqLog : NumberFieldPlaceCondition)
   refine ⟨hMatrixDetIdentity_4, hSqrtEqBy_12, hfin, ?_⟩
   have hx : card (κ → Φ) ≤ G^[1] g := by
     rw [Fintype.card_fun, Fintype.card_coe]
-    exact hG.derivIdealSheafIterate_pow_le (i := 0) hΦ.1.1 (hCardIdentity_8.trans hsg)
-  have h2 : 2 ≤ G^[5] g := by have := hG.addLeMax 5 g; omega
+    exact hG.pow_le_iterate_succ (i := 0) hΦ.1.1 (hCardIdentity_8.trans hsg)
+  have h2 : 2 ≤ G^[5] g := by have := hG.add_le_iterate 5 g; omega
   have hprodImpl : card (κ → Φ) * (2 * G^[5] g) ≤ G' g :=
-    liftInProof_38.le (hG.mulLeMax (i := 6) (hG.up hx (by norm_num)) (hG.mulLeMax (i := 5) h2 le_rfl)) (by norm_num)
+    liftInProof_38.le (hG.mul_le_iterate_succ (i := 6) (hG.up hx (by norm_num)) (hG.mul_le_iterate_succ (i := 5) h2 le_rfl)) (by norm_num)
   have hFinrankIdentity : ∀ F ∈ N, 2 * ht (X.z.val (matrixDet_2 v fun k => (F k : X.K))) ≤ 2 * ((G^[5] g : ℕ) * J) := by
     intro F _
     have := (hvalImpl _ (hAlgOfSizeIdentity_15 _ fun k => (F k).2)).2.1

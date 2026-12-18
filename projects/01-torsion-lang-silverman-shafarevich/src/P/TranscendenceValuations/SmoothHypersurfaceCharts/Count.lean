@@ -7,11 +7,11 @@ open Submodule Set
 
 namespace ProjectiveVarieties.K
 
-theorem countInProof_14 : SmoothHypersurfacesProjectiveData → TrdegFinrankCondition → CountImpl := by
+theorem countInProof_14 : SmoothHypersurfacesProjectiveData → TrdegFinrankCondition → FlatOfMultiplicityBound := by
   intro o hH k E _ _ _ _ n r z D η hF _ hclImpl hJImpl f
   obtain ⟨C, hC⟩ := hJImpl
   obtain ⟨A, hA, -, hz, δ, hδ⟩ := o.intermediateFieldAlgebraicNumbers k E (Fin r) (range z) η hF.fg (finite_range z)
-  obtain ⟨l, c, x, h1, h2⟩ := CountLeLengthPermIffCountTheory.isDedekindDomainNeIsIntegral z η A hA (fun i => hz ⟨i, rfl⟩) fun i a ha => by
+  obtain ⟨l, c, x, h1, h2⟩ := CountLeLengthPermIffCountTheory.exists_span_pow_derivation_bound z η A hA (fun i => hz ⟨i, rfl⟩) fun i a ha => by
     have h := (δ i ⟨a, ha⟩).2
     rw [hδ] at h
     exact h

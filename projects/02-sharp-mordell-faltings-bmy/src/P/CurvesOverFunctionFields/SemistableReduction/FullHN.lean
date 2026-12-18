@@ -21,9 +21,9 @@ theorem fullHN : ArithmeticAbelianHeightsCondition_5 := by
   have hbu : b u ≤ 1 := by
     rw [hu]
     exact hb.logBound_5 l
-  have rEqZero : f ≠ 0 := fun h => hCK.tNeAlgebraMap 0 (by simp [h])
-  have hAlgebraMapNeSubNeZero : f - algebraMap Ω F u ≠ 0 := fun h => hCK.tNeAlgebraMap u (sub_eq_zero.1 h)
-  have hAlgebraMapEqInvMulCancel : g * (f - algebraMap Ω F u) = 1 := by rw [hg, hcst, inv_mul_cancel₀ hAlgebraMapNeSubNeZero]
+  have argumentInProof_438 : f ≠ 0 := fun h => hCK.tNeAlgebraMap 0 (by simp [h])
+  have argumentInProof_404 : f - algebraMap Ω F u ≠ 0 := fun h => hCK.tNeAlgebraMap u (sub_eq_zero.1 h)
+  have hAlgebraMapEqInvMulCancel : g * (f - algebraMap Ω F u) = 1 := by rw [hg, hcst, inv_mul_cancel₀ argumentInProof_404]
   have hTopIdentity_52 : ∀ β, β ∉ S.rangeBound → S.topInProof β = β := by
     intro β hβ
     by_contra h
@@ -80,7 +80,7 @@ theorem fullHN : ArithmeticAbelianHeightsCondition_5 := by
         x.subEqAddNeg hC.unfoldVAdd hC.addValuationWithTop hx1 (x.algebraMapInProof_4 hC.ratFunc u)
       have hordImpl : x.valuationIdentity (f - algebraMap Ω F u) = 0 := by
         rcases hfr with h | h
-        · exact absurd h hAlgebraMapNeSubNeZero
+        · exact absurd h argumentInProof_404
         · by_contra hNeInProof
           have h1 : x.oneLeFinrank 1 (f - algebraMap Ω F u - algebraMap Ω F 0) := by
             rw [map_zero, sub_zero]
@@ -89,7 +89,7 @@ theorem fullHN : ArithmeticAbelianHeightsCondition_5 := by
           exact hValueDistinct (hv1 ▸ x.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 h1)
       have hgr : x.oneLeFinrank 0 g := by
         right
-        rw [hg, hcst, x.orderIdentity hC.unfoldVAdd hAlgebraMapNeSubNeZero, hordImpl]
+        rw [hg, hcst, x.orderIdentity hC.unfoldVAdd argumentInProof_404, hordImpl]
         omega
       refine ⟨hgr, ?_⟩
       have hv2Impl : x.val g * (x.val f - u) = 1 := by
@@ -109,7 +109,7 @@ theorem fullHN : ArithmeticAbelianHeightsCondition_5 := by
         have h1 : x.oneLeFinrank (x.valuationIdentity f) (f - algebraMap Ω F u) :=
           x.subEqAddNeg hC.unfoldVAdd hC.addValuationWithTop (Or.inr le_rfl) (x.leTransInProof hneg.le (x.algebraMapInProof_4 hC.ratFunc u))
         rcases h1 with h | h
-        · exact absurd h hAlgebraMapNeSubNeZero
+        · exact absurd h argumentInProof_404
         · refine le_antisymm ?_ h
           by_contra hlt
           rw [not_le] at hlt
@@ -117,10 +117,10 @@ theorem fullHN : ArithmeticAbelianHeightsCondition_5 := by
             hC.addValuationWithTop Ω F x _ _ _ (Or.inr (by omega)) (x.leTransInProof (by omega) (x.algebraMapInProof_4 hC.ratFunc u))
           rw [sub_add_cancel] at h2
           rcases h2 with h2 | h2
-          · exact rEqZero h2
+          · exact argumentInProof_438 h2
           · omega
       have hgp : 1 ≤ x.valuationIdentity g := by
-        rw [hg, hcst, x.orderIdentity hC.unfoldVAdd hAlgebraMapNeSubNeZero, hordImpl]
+        rw [hg, hcst, x.orderIdentity hC.unfoldVAdd argumentInProof_404, hordImpl]
         omega
       refine ⟨Or.inr (by omega), ?_⟩
       have hvImpl : x.val g = 0 := x.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2

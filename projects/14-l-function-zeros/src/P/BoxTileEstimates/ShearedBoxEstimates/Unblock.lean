@@ -53,19 +53,19 @@ theorem injectiveNe (e : InjectiveElimCondition Pl rInProof_4 σ) (π : Pl) : e.
   have := e.injective h
   simp at this
 
-theorem notInjective (e : InjectiveElimCondition Pl rInProof_4 σ) (π : Pl) : ¬ e.LimitsPullbackCondition (e.lo π) := by
+theorem notInjective (e : InjectiveElimCondition Pl rInProof_4 σ) (π : Pl) : ¬ e.IsUpperCoordinate (e.lo π) := by
   rintro ⟨π', h⟩
   have := e.injective h
   simp at this
 
-theorem notInr (e : InjectiveElimCondition Pl rInProof_4 σ) (j : rInProof_4) : ¬ e.LimitsPullbackCondition (e (.inr j)) := by
+theorem notInr (e : InjectiveElimCondition Pl rInProof_4 σ) (j : rInProof_4) : ¬ e.IsUpperCoordinate (e (.inr j)) := by
   rintro ⟨π', h⟩
   have := e.injective h
   simp at this
 
 theorem inlIdentityEq (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ → ℕ} (u : ℤ) (X X' : Box Q) (α : σ)
-    (h : ∀ β, detEqFromCols e β = detEqFromCols e α → X β = X' β) : e.mvPolynomialDvdAeval u X α = e.mvPolynomialDvdAeval u X' α := by
-  by_cases hupImpl : e.LimitsPullbackCondition α
+    (h : ∀ β, detEqFromCols e β = detEqFromCols e α → X β = X' β) : e.boxShearEquiv u X α = e.boxShearEquiv u X' α := by
+  by_cases hupImpl : e.IsUpperCoordinate α
   · obtain ⟨π, rfl⟩ := hupImpl
     have hlo : detEqFromCols e (e.lo π) = detEqFromCols e (e.up π) := by
       rw [InjectiveElimCondition.up, InjectiveElimCondition.lo, inlIdentity_90, inlIdentity_90]
@@ -135,12 +135,12 @@ variable {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [DecidableE
 
 theorem famIdentity_31 (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ → ℕ} [∀ α, NeZero (Q α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ)
     (X : MixedSampleSpace → Box Q) (hX : IsUniformLocal X) :
-    (famBox e J u).Y X = (FamImpl.productSubmodules (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) := by
-  set p : σ → w.A.M.F := fun α => (J α).Y (fun o => e.mvPolynomialDvdAeval u (X o) α) with hp
-  have hU : ∀ α, IsUniformLocal (fun o => e.mvPolynomialDvdAeval u (X o) α) := fun α =>
+    (famBox e J u).Y X = (FamImpl.pi (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) := by
+  set p : σ → w.A.M.F := fun α => (J α).Y (fun o => e.boxShearEquiv u (X o) α) with hp
+  have hU : ∀ α, IsUniformLocal (fun o => e.boxShearEquiv u (X o) α) := fun α =>
     (iffCardSubmoduleIndep.mp (FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX)).1 α
   have hL : (famBox e J u).Y X = sumIdentity_5 (Finset.univ : Finset σ).toList p := rfl
-  have hR : (FamImpl.productSubmodules (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) =
+  have hR : (FamImpl.pi (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) =
       sumIdentity_5 (Finset.univ : Finset (Pl ⊕ rInProof_4)).toList
         (fun k => (famInlBox e J u k).Y (fun o => zMod_8 e Q (X o) k)) := rfl
   have hind : ∀ k, Indep (fun o (β : {β // detEqFromCols e β = k}) => X o β) (fun o (β : {β // ¬ detEqFromCols e β = k}) => X o β) :=
@@ -162,7 +162,7 @@ theorem famIdentity_31 (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ →
   rcases k with π | j
   · rw [sumIdentityIdentity_4 hnd (injectiveNe e π) (fun i => by simp [inlIff_9]) p]
     show _ = boxSum Finset.univ (fun i : Fin 2 => (J (inlInProof_15 e π i)).Y
-      (fun o => emptyInProof.mvPolynomialDvdAeval u (fun i => X o (inlInProof_15 e π i)) i))
+      (fun o => emptyInProof.boxShearEquiv u (fun i => X o (inlInProof_15 e π i)) i))
     rw [spanIdentity_23]
     congr 1
     · show (J (e.up π)).Y _ = (J (e.up π)).Y _
@@ -192,7 +192,7 @@ theorem famIdentity_14 (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ →
     {k : ℕ} {ν : Fin k → ℤ} (hν : Function.Injective ν) (pt : ℤ × ℤ) (t : ℝ≥0) (R : ℕ) (X : MixedSampleSpace → Box Q)
     (hX : IsUniformLocal X) :
     (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => famBox e J (ν v)).Y X =
-      (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => FamImpl.productSubmodules (famInlBox e J (ν v))).Y (fun o => zMod_8 e Q (X o)) := by
+      (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => FamImpl.pi (famInlBox e J (ν v))).Y (fun o => zMod_8 e Q (X o)) := by
   show FamilyOperations.relationsInProof hν pt t R _ X = FamilyOperations.relationsInProof hν pt t R _ _
   unfold FamilyOperations.relationsInProof FamilyOperations.supportMonomialData_2
   simp only [famIdentity_31 e J _ X hX]
@@ -231,7 +231,7 @@ theorem stepCondition_27 {L : Type} [CompleteRankLattice L] {x y : L2Filtration 
 
 end Range
 
-section OnePointZModCondition
+section SampleClassTuple
 
 theorem coeffCondition_20 {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc q a) {ρ : ℝ}
     (hρ : sc.G ≤ ρ) : FamilyOperations.CoeffCondition_3 J.toNeZeroSubmoduleZModDigitsData.toFamImpl ρ (2 * sc.e) := by
@@ -243,19 +243,19 @@ theorem coeffConditionGtMul_2 {sc : UltrafilterTendstoAtTopRepData} {Q : Fin 2 �
     (J : ∀ i, w.AtTopMeasureCondition sc (Q i) (a i)) (u : ℤ) {ρ : ℝ} (hρ : 2 * sc.G ≤ ρ) :
     FamilyOperations.CoeffCondition_3 (famBox emptyInProof (fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl) u) ρ (2 * sc.e) := by
   intro Y hY
-  have hU : ∀ i, IsUniformLocal (fun o => emptyInProof.mvPolynomialDvdAeval u (Y o) i) := fun i =>
+  have hU : ∀ i, IsUniformLocal (fun o => emptyInProof.boxShearEquiv u (Y o) i) := fun i =>
     (iffCardSubmoduleIndep.mp (FamilyOperations.comapGt (emptyInProof.submoduleCondition_3 u) Y hY)).1 i
   choose y hy hd using fun i => (J i).toNeZeroSubmoduleZModDigitsData.approx _ (hU i)
   refine ⟨boxSum Finset.univ y, ?_, ?_⟩
   · rw [spanIdentity_23]
     exact stepConditionR (stepCondition_27 (hy 0).range (hy 1).range) (by linarith)
   · show dist (boxSum Finset.univ y)
-      (boxSum Finset.univ fun i => (J i).toNeZeroSubmoduleZModDigitsData.Y fun o => emptyInProof.mvPolynomialDvdAeval u (Y o) i) ≤ _
+      (boxSum Finset.univ fun i => (J i).toNeZeroSubmoduleZModDigitsData.Y fun o => emptyInProof.boxShearEquiv u (Y o) i) ≤ _
     refine (distBound_7 _ _ _).trans ?_
     rw [Fin.sum_univ_two]
     linarith [hd 0, hd 1]
 
-end OnePointZModCondition
+end SampleClassTuple
 
 theorem powBoundInProof_673 (T : ℝ) (hT : 100 ≤ T) {c₁ c : ℕ} (hc : c₁ + 4 ≤ c) : 12 * T * (T ^ c)⁻¹ ≤ (T ^ c₁)⁻¹ := by
   have hT0Impl : 0 < T := by linarith

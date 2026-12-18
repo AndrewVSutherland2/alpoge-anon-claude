@@ -12,7 +12,7 @@ open Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.CurveReduction
 
-theorem SubmoduleInfinitePlacePosHPPData.existsNumberFieldSubmodule {G : ℕ → ℕ} (hG : ValuationCondition G) {F K : Type} [Field F] [NumberField F] [Field K]
+theorem SubmoduleInfinitePlacePosHPPData.existsNumberFieldSubmodule {G : ℕ → ℕ} (hG : IsGrowthFunction G) {F K : Type} [Field F] [NumberField F] [Field K]
     [Algebra F K] {b m M : ℕ} {E : Submodule F K} {Λ : Submodule (𝓞 F) K} {N : InfinitePlace F → K → ℝ}
     {u : Fin m → K} (h : SubmoduleInfinitePlacePosHPPData E Λ N M u) (hd : finrank ℚ F ≤ b) (hm : m ≤ b)
     (haddImpl : ∀ v s t, N v (s + t) ≤ N v s + N v t) (hsmulImpl : ∀ v (a : F) s, N v (a • s) = v a * N v s) :

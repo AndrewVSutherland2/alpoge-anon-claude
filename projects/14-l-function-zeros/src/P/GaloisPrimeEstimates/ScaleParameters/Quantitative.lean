@@ -196,7 +196,7 @@ private theorem spanLeCard_5 {z : ℝ} {v : σ → ℕ} [∀ α, NeZero (v α)] 
     simp only [Z] at h
     dsimp only
     rw [h]
-  have hLF : ∀ α, Loc (fun ω => F α (X ω α, Rx ω α)) := fun α => Loc.rootSharpMordellConjecture (hL α) (hfunImpl α)
+  have hLF : ∀ α, Loc (fun ω => F α (X ω α, Rx ω α)) := fun α => Loc.of_isDeterminedBy (hL α) (hfunImpl α)
   have hc : ∀ α, (s' α • entropyFiltration A.toGaussianGeometry (fun ω => F α (X ω α, Rx ω α))).firstMoment = 0 ∧
       IsFixedByStabilizer (Z α) (s' α • entropyFiltration A.toGaussianGeometry (fun ω => F α (X ω α, Rx ω α))) := fun α => by
     have hm : (entropyFiltration A.toGaussianGeometry (fun ω => F α (X ω α, Rx ω α))).firstMoment = 0 :=

@@ -27,7 +27,7 @@ private lemma circleMapIdentity (ρ : ℝ) (N : ℕ) (θ : ℝ) :
   push_cast
   ring_nf
 
-private lemma addMemEvalIff {k d : ℕ} (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (A : TowerConstantsImpl (ValuationCondition k (d + 2)))
+private lemma addMemEvalIff {k d : ℕ} (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (A : CoveringTower (ValuationCondition k (d + 2)))
     (Ω : Set (ValuationCondition k (d + 2))) (v : Fin k) (hR : Q.ProdCoeSortCondition_2 A Ω v) (rpowNonneg_2 : ScaleAlgebraMapCondition) (circleMapInProof_5 : TopologicalSpaceTowerConstants)
     (isWeightedHomogeneous_33 : ContinuousValuationCondition) (y : ℂ → ValuationCondition k (d + 2)) (N : ℕ) (e : ℤ) (u : ℂ → ComputableIrreducibleCondition k (d + 2))
     (hy : ∀ᶠ s in 𝓝[≠] (0 : ℂ), ContinuousAt y s ∧ y s ∈ Ω)
@@ -87,7 +87,7 @@ private lemma addMemEvalIff {k d : ℕ} (Q : SchemeBranchSmoothCurveIntegralData
     rw [circleMapIdentity, hWideBound, mul_zero, zero_add]
     exact (hyc 0).2
 
-private lemma eEqZero_4 {k d : ℕ} {A : TowerConstantsImpl (ValuationCondition k d)} {Ω : Set (ValuationCondition k d)} {e : ℤ}
+private lemma eEqZero_4 {k d : ℕ} {A : CoveringTower (ValuationCondition k d)} {Ω : Set (ValuationCondition k d)} {e : ℤ}
     {P : (ℝ → ValuationCondition k d) → Prop} (continuousCondition : ∀ x g, x 0 ∈ Ω → P x → ContinuousCondition A x g →
       ∃ b, ∀ t, A.c t (g • b) = A.c t b - e) {x : ℝ → ValuationCondition k d} (hx₀ : x 0 ∈ Ω) (hx : P x)
     (hl : ContinuousCondition A x 1) : e = 0 := by

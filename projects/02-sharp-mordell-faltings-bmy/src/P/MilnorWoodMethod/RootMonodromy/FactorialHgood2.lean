@@ -12,7 +12,7 @@ private theorem aEqB_23 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a b : ℝ}
   obtain ⟨c', hc'⟩ := hb
   by_contra hab
   have hpos : 0 < |a - b| := abs_pos.mpr (sub_ne_zero.mpr hab)
-  have differentiableOnEqExp : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] 0) atBot := by
+  have argumentInProof_397 : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] 0) atBot := by
     have hform : (fun s : ℂ => Real.log (‖s‖ ^ 2)) = fun s => 2 * Real.log ‖s‖ := by
       funext s
       rw [Real.log_pow]
@@ -20,7 +20,7 @@ private theorem aEqB_23 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a b : ℝ}
     rw [hform]
     exact (Real.tendsto_log_nhdsGT_zero.comp tendsto_norm_nhdsNE_zero).const_mul_atBot two_pos
   obtain ⟨s, hs, hs', hslImpl⟩ :=
-    (hc.and (hc'.and (differentiableOnEqExp.eventually (eventually_le_atBot (-((c + c' + 1) / |a - b|)))))).exists
+    (hc.and (hc'.and (argumentInProof_397.eventually (eventually_le_atBot (-((c + c' + 1) / |a - b|)))))).exists
   have hcpos : 0 ≤ c := (abs_nonneg _).trans hs
   have hAbsNonnegIdentity_4 : 0 ≤ c' := (abs_nonneg _).trans hs'
   set L := Real.log (‖s‖ ^ 2)
@@ -54,7 +54,7 @@ private def mulActionInProof_3 (Z : Type) : MulAction Unit Z where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-private def towerConstants_11 (X : Type) [TopologicalSpace X] : TowerConstantsImpl X where
+private def towerConstants_11 (X : Type) [TopologicalSpace X] : CoveringTower X where
   G := Unit
   Z := X
   act := mulActionInProof_3 X

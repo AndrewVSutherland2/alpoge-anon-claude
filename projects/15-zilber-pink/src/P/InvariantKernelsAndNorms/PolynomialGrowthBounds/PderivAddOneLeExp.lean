@@ -41,9 +41,9 @@ theorem cardDistinct [Fintype τ] [DecidableEq τ] {e Δ Q N : ℕ} {B : ℝ} (h
       · rw [← Finset.sum_mul, ← Nat.cast_sum, sumEqProd_3])
     ((Submodule.finrank_le _).trans (by simpa using hN.le)) v fun y => (evalIdentity_85 _ v).symm.trans (hvImpl _ (zc y y.2))
   rw [mapSumMapSmulGt_2] at h0
-  obtain ⟨w, ⟨w1Impl, w2Impl⟩, finsuppStrictBound⟩ := comapEqValuation sp h0
-  rw [← mapSumMapSmulGt_2] at finsuppStrictBound
-  refine ⟨w, subalgebraIffMul.1 ((evalIff_11 (aevalIsHomogeneous _ (isHomogeneousInProof_20 w))).2 (s2 d hQ _ (aevalIsHomogeneous _ (isHomogeneousInProof_20 w)) fun y hy => ?_)), finsuppStrictBound, fun ν => ?_⟩
+  obtain ⟨w, ⟨w1Impl, w2Impl⟩, argumentInProof_399⟩ := comapEqValuation sp h0
+  rw [← mapSumMapSmulGt_2] at argumentInProof_399
+  refine ⟨w, subalgebraIffMul.1 ((evalIff_11 (aevalIsHomogeneous _ (isHomogeneousInProof_20 w))).2 (s2 d hQ _ (aevalIsHomogeneous _ (isHomogeneousInProof_20 w)) fun y hy => ?_)), argumentInProof_399, fun ν => ?_⟩
   · have := (evalIdentity_85 _ w).trans (w1Impl ⟨y, hy⟩)
     rw [mulSumMulLeftCommEq_2, mvPolynomialIdentity_11 (isHomogeneousInProof_20 w)] at this
     rw [evalIdentity_66]
@@ -65,7 +65,7 @@ theorem idealPos : IsHomogeneousAdjoinCondition := by
   have d3 := (hN ▸ cardBound_40 _ d).trans (d2 _ (by simp))
   have mulLePow := d2 1 (by omega)
   have valuationIdentity_8 := (Nat.pow_le_pow_left (by omega : d - 1 + 1 ≤ d + 1) e).trans (d2 e (by omega))
-  have valueEqZero_18 : Δ + 2 ≤ (Δ + 2) ^ ((E + 1) * (e + 2)) := Nat.le_self_pow (by positivity) _
+  have argumentInProof_441 : Δ + 2 ≤ (Δ + 2) ^ ((E + 1) * (e + 2)) := Nat.le_self_pow (by positivity) _
   have c0 : (0 : ℝ) ≤ Fintype.card κ := Nat.cast_nonneg _
   have D0Impl : (0 : ℝ) ≤ Δ := Nat.cast_nonneg _
   have w1Impl : (Δ + Fintype.card κ + B + 2 : ℝ) ≤ (Δ + Fintype.card κ + B + 2) ^ ((E + 1) * (e + 2)) :=

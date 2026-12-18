@@ -72,7 +72,7 @@ def LiftCondition_225 : Prop := CharZeroSubalgebraCondition_2 IntermediateFieldI
 def ArithmeticCondition_78 : Prop := (CharZeroSubalgebraCondition_2 fun _ _ _ _ => True) → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G →
   FamAlgOfSizeCondition_2 G → CharZeroIsAlgClosedCondition_27 G'
 def LiftCondition_70 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → IsAlgClosedFamCondition G → IsAlgClosedValuationSubringCondition_5 G'
-def LiftCondition_221 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.ModelCondition G → CharZeroIsAlgClosedCondition_27 G → IsAlgClosedValuationSubringCondition_5 G → IsAlgClosedValuationSubringCondition_2 G'
+def LiftCondition_221 : Prop := ∀ G G', JumpLift 1 G G' → SizeCalculus.ModelCondition G → CharZeroIsAlgClosedCondition_27 G → IsAlgClosedValuationSubringCondition_5 G → IsAlgClosedValuationSubringCondition_2 G'
 def LiftPairConditionCondition_2 : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → (CharZeroSubalgebraCondition_2 fun _ _ _ _ => True) →
   ∀ G, IsAlgClosedValuationSubringCondition_2 G → IsAlgClosedValuationSubringCondition_3 G
 def LiftPairConditionCondition_3 : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G →
@@ -89,7 +89,7 @@ structure DualDualConditionExpansionData : Prop where
   root : LiftCondition_7
   minpoly : LiftCondition_67
   factor : LiftCondition_75
-  isAlgebraicAdjoin : ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.ModelCondition G → PolynomialCardCondition G → FamAlgOfSizeCondition_2 G → IsAlgClosedValuationSubringCondition G'
+  isAlgebraicAdjoin : ∀ G G', JumpLift 1 G G' → SizeCalculus.ModelCondition G → PolynomialCardCondition G → FamAlgOfSizeCondition_2 G → IsAlgClosedValuationSubringCondition G'
   computablePredGtPrime : ComputableJumpCondition
 
 structure BirationalData : Prop where
@@ -101,12 +101,12 @@ structure BirationalData : Prop where
   model : LiftCondition_221
   unit : LiftPairConditionCondition_2
   tagInProof_2 : LiftPairConditionCondition_3
-  szpiroCount : LiftPairConditionCondition
+  lift_height_bounds : LiftPairConditionCondition
 
 variable {G} in
-theorem jumpInProof_14 (k : DualDualConditionExpansionData) (s : BirationalData) (h₀ : ValuationCondition G) (bGt : ChainLiftValidData G SizeCalculus.ModelCondition) :
-    ChainLiftValidData (jump (jump G))^[99 ^ 1] PairCondition_10 := by
-  replace bGt : ChainLiftValidData G^[99 ^ 0] SizeCalculus.ModelCondition := bGt
+theorem jumpInProof_14 (k : DualDualConditionExpansionData) (s : BirationalData) (h₀ : IsGrowthFunction G) (bGt : HoldsAbove G SizeCalculus.ModelCondition) :
+    HoldsAbove (jump (jump G))^[99 ^ 1] PairCondition_10 := by
+  replace bGt : HoldsAbove G^[99 ^ 0] SizeCalculus.ModelCondition := bGt
   have h₁ := h₀.jumpImpl
   have h₂ := h₁.jumpImpl
   have valuationIdentity_7 := s.pole (s.finite k.pole s.place)
@@ -123,7 +123,7 @@ theorem jumpInProof_14 (k : DualDualConditionExpansionData) (s : BirationalData)
     (((ce.next h₀).next h₁).at h₂ 0) (differentiableOnIdentity.at h₂ 0) (s.unit k.dual k.ext valuationIdentity_7 _ (finsuppAntidiagIffDegree.at h₂ 0))
 
 variable {G} in
-theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BirationalData) (h₀ : ValuationCondition G) (bGt : ChainLiftValidData G SizeCalculus.ModelCondition) : PairCondition_10 (jump^[3] G) ∧
+theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BirationalData) (h₀ : IsGrowthFunction G) (bGt : HoldsAbove G SizeCalculus.ModelCondition) : PairCondition_10 (jump^[3] G) ∧
     (RegularConditionCondition (jump G) → ProConditionPairConditionCondition (jump^[3] G)) ∧ (PairMvPolynomialCondition (jump G) → ProCondition_3 (jump^[3] G)) ∧
     (RegularCondition (jump G) → PairCondition_7 (jump^[3] G)) ∧
     (RegularPairCondition (jump G) → PairCondition_8 (jump^[3] G)) := by
@@ -135,7 +135,7 @@ theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BirationalData) 
   have h₂ := h₁.jumpImpl
   generalize jump (jump G) = H at fr low h₂
   exact ⟨fr _ (h₂.powLeJump (by norm_num)),
-    s.szpiroCount _ _ _ (h₂.liftInProof_6 1 (h₂.powLeJump (by norm_num)))
+    s.lift_height_bounds _ _ _ (h₂.liftInProof_6 1 (h₂.powLeJump (by norm_num)))
       (fun b => (low b).trans (h₂.factorialBound_2 (i := 0) (by norm_num) b)) (fr.at h₂ 1)⟩
 
 def ExplicitInequalitiesImpl : Prop := (Computable effectiveFormJump_4 ∧ PairCondition_10 effectiveFormJump_4 ∧ ProConditionPairConditionCondition effectiveFormJump_4 ∧ PairCondition_7 effectiveFormJump_4) ∧
@@ -147,7 +147,7 @@ theorem explicitInequalities (k : DualDualConditionExpansionData) (s : Birationa
     k.computablePredGtPrime _ (k.computablePredGtPrime _ (k.computablePredGtPrime _ h))
   have a := jumpInProof_8 k s w.1 fun _ h => (w.2.2 _ h).existsLift.1
   have b := jumpInProof_8 k s e.1 fun _ h => (e.2.2 _ h).weak.existsLift.1
-  unfold ArithmeticCondition_14 jumpVojtaConst at weak
+  unfold ArithmeticCondition_14 jumpAckBound13 at weak
   unfold ExplicitHeights.CosSinDistCondition effectiveFormJump_3 at elimInProof_3
   unfold ExplicitInequalitiesImpl effectiveFormJump_4 effectiveFormJump_5
   exact ⟨⟨three w.2.1, a.1, a.2.1 weak.2.1, a.2.2.2.1 weak.2.2.1⟩, three e.2.1, b.2.2.1 elimInProof_3.2.1, b.2.2.2.2 elimInProof_3.2.2⟩

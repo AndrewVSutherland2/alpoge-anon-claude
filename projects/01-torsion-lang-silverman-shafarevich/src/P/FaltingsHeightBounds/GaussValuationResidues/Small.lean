@@ -41,7 +41,7 @@ import P.FaltingsHeightBounds.GaussValuationResidues.GenCastNeZero
 import P.FaltingsHeightBounds.GoodReduction.HcoverBiUnion
 import P.FaltingsHeightBounds.GaussValuationExtensions.AddNegEqZeroISup
 import P.FaltingsHeightBounds.GoodReduction.FractionalIdeal
-import P.FaltingsHeightBounds.GaussValuationExtensions.ComapSubmodule
+import P.FaltingsHeightBounds.GaussValuationExtensions.ArithmeticCondition4Comap
 import P.FaltingsHeightBounds.GaussValuationExtensions.MulBoundEven
 import P.FaltingsHeightBounds.GaussValuationExtensions.ToRatAlgHomHaveI
 import P.FaltingsHeightBounds.GaussValuationExtensions.AckGtHaveI
@@ -197,7 +197,7 @@ theorem dualInProof_4 : Dual.DerivationValuationCondition :=
   injInfinitePlace dualInProof_31 dualInProof_37 specIdentity
 theorem dualInProof_66 : Dual.ExpConditionCondition_5 :=
   genTendstoResidualOfIsOpenMap dualInProof_31 dualInProof_37 dualInProof_41 specIdentity dualInProof_4
-theorem dualInProof_14 : Dual.MatrixSiegelCondition_74 :=
+theorem dualInProof_14 : Dual.ThetaCharTranslateMul :=
   neMvPolynomial
 theorem dualInProof_29 : Dual.ArithmeticAbelianHeightsCondition_44 :=
   unfoldHdense dualInProof_37 specIdentity dualInProof_4 dualInProof_66 dualInProof_14

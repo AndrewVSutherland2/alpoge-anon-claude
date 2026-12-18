@@ -65,12 +65,12 @@ theorem algebraicClosureIsAlgClosed_3 (hC : AddSubgroupPointCondition) (extraInP
       commutes' := fun c => Subtype.ext (by
         change algebraMap K Ω (algebraMap S.k K c) = algebraMap S.k Ω c
         rw [← IsScalarTower.algebraMap_apply]) }
-  have hValueEqZero_25 : S.ω.AevalCondition o fun l => ι (ξ l) :=
+  have argumentInProof_424 : S.ω.AevalCondition o fun l => ι (ξ l) :=
     ⟨hinImpl.1, show ι (ξ o) = 1 by rw [hinImpl.2.1, map_one], fun i => by rw [aevalIdentity_27, hinImpl.2.2 i, map_zero]⟩
   obtain ⟨P, hP⟩ : ∃ P : S.G.Point K₁, P.SrcCompatAevalIffTgtData fun l => ι (ξ l) :=
-    LogForms.Point.existsPoint S.homogeneous hValueEqZero_25.2.2 ⟨o, hinImpl.1, by rw [hValueEqZero_25.2.1]; exact one_ne_zero⟩
+    LogForms.Point.existsPoint S.homogeneous argumentInProof_424.2.2 ⟨o, hinImpl.1, by rw [argumentInProof_424.2.1]; exact one_ne_zero⟩
   have hPowIdentity_114 : S.GeneratesInProof P := by
-    refine ⟨o, _, hValueEqZero_25, hP, ?_⟩
+    refine ⟨o, _, argumentInProof_424, hP, ?_⟩
     apply IntermediateField.lift_injective
     rw [IntermediateField.lift_adjoin, IntermediateField.lift_top, ← Set.range_comp]
     rfl
@@ -87,7 +87,7 @@ theorem algebraicClosureIsAlgClosed_3 (hC : AddSubgroupPointCondition) (extraInP
     exact schemeInProof_20
   have halg : ∀ c : K, IsAlgebraic S.k c → c ∈ Set.range (algebraMap S.k K) :=
     fun c hc => affineMembership S hstab ι hinImpl hadj hP hc
-  have tInProof_3 : S.StepSubmoduleSystemCondition P P := by
+  have tInProof_3 : S.SatisfiesLogFormRelations P P := by
     refine extraInProof S K₁ K₁ P P hPowIdentity_114 fun q e hq h0 => ?_
     refine (S.supportMatrixIffSpecialises P P).2 (fun _ _ _ h => h) q e hq fun p hp => h0 p ?_
     rw [SetLike.mem_coe, S.supportMatrixIff]
@@ -107,7 +107,7 @@ theorem algebraicClosureIsAlgClosed_3 (hC : AddSubgroupPointCondition) (extraInP
     rw [AlgHom.commutes, IsScalarTower.algebraMap_apply S.k S.E K₁] at h1
     rw [← h1]
     change S.G.natDegreeIdentity S.homogeneous a (D'.restrictScalars S.k) P = _
-    rw [LogForms.GroupLaw.evalIdentity_11 S.G S.homogeneous a _ hP hValueEqZero_25]
+    rw [LogForms.GroupLaw.evalIdentity_11 S.G S.homogeneous a _ hP argumentInProof_424]
     simp only [LogForms.value, map_sum, map_mul, aevalIdentity_27, Derivation.coe_restrictScalars, hD']
   have hMapNeZeroIffDistinct : ι (ξ b) ≠ 0 := (map_ne_zero ι).2 hValueNeZero_22
   have hreg := adjoinMembership_17 S hPowIdentity_114 H hH D' _ hElimGtIdentity hP hb hMapNeZeroIffDistinct l

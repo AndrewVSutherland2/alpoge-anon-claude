@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedFiltration
@@ -141,7 +141,7 @@ theorem isSaturatedLeMatrix {A : ArithmeticGaussianGeometry} (d : ArakelovDegree
       A.localImageDefect ℓ (monomialRow p (d' + 1)) (E.sections (d' + 1)) := fun ℓ => by
     rw [ArithmeticGaussianGeometry.toRealIdentity]
     exact (ENNReal.ofReal_le_iff_le_toReal (hfin ℓ)).1 (hτ ℓ)
-  have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
+  have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
     Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)
   have h2 : ∀ v, Real.log |(E.u v p : ℝ)| =
       ∑ ℓ ∈ s, (padicValInt ℓ (E.u v p) : ℝ) * Real.log ℓ := by
@@ -151,7 +151,7 @@ theorem isSaturatedLeMatrix {A : ArithmeticGaussianGeometry} (d : ArakelovDegree
       exact ⟨v, Finset.mem_univ _, (Set.Finite.mem_toFinset _).2 hℓ⟩)]
   have hsum := summableGtLog (A := A) (t := monomialRow p (d' + 1)) (S := E.sections (d' + 1)) (d.summable _ _ hw)
   have hnn : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ * A.localImageDefect ℓ (monomialRow p (d' + 1)) (E.sections (d' + 1)) := fun ℓ =>
-    mul_nonneg (differentiableOnEqExp ℓ) (by rw [ArithmeticGaussianGeometry.toRealIdentity]; exact ENNReal.toReal_nonneg)
+    mul_nonneg (argumentInProof_397 ℓ) (by rw [ArithmeticGaussianGeometry.toRealIdentity]; exact ENNReal.toReal_nonneg)
   calc ∑ v, Real.log |(E.u v p : ℝ)| * c v
       = ∑ v, c v * ∑ ℓ ∈ s, (padicValInt ℓ (E.u v p) : ℝ) * Real.log ℓ := by
         refine Finset.sum_congr rfl fun v _ => ?_
@@ -161,7 +161,7 @@ theorem isSaturatedLeMatrix {A : ArithmeticGaussianGeometry} (d : ArakelovDegree
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun ℓ _ => Finset.sum_congr rfl fun v _ => by ring
     _ ≤ ∑ ℓ ∈ s, Real.log ℓ * A.localImageDefect ℓ (monomialRow p (d' + 1)) (E.sections (d' + 1)) :=
-        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (differentiableOnEqExp ℓ)
+        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (argumentInProof_397 ℓ)
     _ ≤ A.globalImageDefect (monomialRow p (d' + 1)) (E.sections (d' + 1)) := by
         unfold ArithmeticGaussianGeometry.globalImageDefect
         exact hsum.sum_le_tsum s (fun ℓ _ => hnn ℓ)

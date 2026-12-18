@@ -83,40 +83,40 @@ theorem distEqFinrankZMod_6 (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finran
   have hm := finsuppSupportedMonoLe (p := p) hd
   exact ⟨matrixIdentity_129 h hG (hB.trans hm) (hB'.trans hm), distEqFinrankZMod_3 h hG (hB.trans hm) (hB'.trans hm)⟩
 
-theorem matrixEqZero_38 (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (finSuccEquivGtScalarColumnImage : BsImpl ⊓ finrankZModSubmodule = ⊥) :
+theorem matrixEqZero_38 (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (argumentInProof_177 : BsImpl ⊓ finrankZModSubmodule = ⊥) :
     conePairing (lowOnePoint T BsImpl) (lowOnePoint T finrankZModSubmodule) = 0 := by
   have hn : ∀ {B}, B ≤ coordSubspace p d₀ → radius (lowOnePoint T B) ^ 2 = finrankZMod B ⊥ := fun hB => by
     rw [radius, ← botEqZero_3 T h hG]; exact distEqFinrankZMod_6 T h hG hB bot_le
   unfold conePairing
   rw [hn hB, hn hB', distEqFinrankZMod_6 T h hG hB hB']
   simp only [finrankZMod]
-  rw [inf_bot_eq, inf_bot_eq, finSuccEquivGtScalarColumnImage, finrank_bot]
+  rw [inf_bot_eq, inf_bot_eq, argumentInProof_177, finrank_bot]
   push_cast; ring
 
-theorem hBSupLeEq (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (finSuccEquivGtScalarColumnImage : BsImpl ⊓ finrankZModSubmodule = ⊥) :
+theorem hBSupLeEq (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (argumentInProof_177 : BsImpl ⊓ finrankZModSubmodule = ⊥) :
     lowOnePoint T BsImpl ⊞₂ lowOnePoint T finrankZModSubmodule = lowOnePoint T (BsImpl ⊔ finrankZModSubmodule) := by
   refine T.lowIdentity_6 (rangeRenamingOnePoint h hG hB) (rangeRenamingOnePoint h hG hB') (rangeRenamingOnePoint h hG (sup_le hB hB')) ?_
   filter_upwards [eventually_ge_atTop d₀] with d hd
   have hm := finsuppSupportedMonoLe (p := p) hd
   exact ⟨matrixIdentity_129 h hG (hB.trans hm) (hB'.trans hm),
-    (onePointIdentity_10 h hG (hB.trans hm) (hB'.trans hm) finSuccEquivGtScalarColumnImage le_rfl).1⟩
+    (onePointIdentity_10 h hG (hB.trans hm) (hB'.trans hm) argumentInProof_177 le_rfl).1⟩
 
-theorem eventuallyGeAtTopMonoEq (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (finSuccEquivGtScalarColumnImage : BsImpl ⊓ finrankZModSubmodule = ⊥) :
+theorem eventuallyGeAtTopMonoEq (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (argumentInProof_177 : BsImpl ⊓ finrankZModSubmodule = ⊥) :
     lowOnePoint T BsImpl ⊞₂ existsIsUnitFactorial T d₀ finrankZModSubmodule = existsIsUnitFactorial T d₀ (BsImpl ⊔ finrankZModSubmodule) := by
   have e : ∀ᶠ d in atTop, subspaceFiltration G BsImpl d ⊞₂ subspaceFiltration G finrankZModSubmodule d₀ = subspaceFiltration G (BsImpl ⊔ finrankZModSubmodule) d₀ ⊞₂ coordBoxSum G d := by
     filter_upwards [eventually_ge_atTop d₀] with d hd
-    exact (onePointIdentity_10 h hG hB hB' finSuccEquivGtScalarColumnImage hd).1
+    exact (onePointIdentity_10 h hG hB hB' argumentInProof_177 hd).1
   have ha := (ofForallAtTopGt (coordBoxSum G) (subspaceFiltration G (BsImpl ⊔ finrankZModSubmodule) d₀)).congr (e.mono fun _ h => h.symm)
   rw [lowOnePoint, existsIsUnitFactorial, T.lowIdentity_5 (rangeRenamingOnePoint h hG hB) ha ?_, T.lowIdentity_2 ha e, ← T.embed_eq_low]
   · rfl
   filter_upwards [eventually_ge_atTop d₀] with d hd
-  exact (onePointIdentity_10 h hG hB hB' finSuccEquivGtScalarColumnImage hd).2
+  exact (onePointIdentity_10 h hG hB hB' argumentInProof_177 hd).2
 
-theorem elimLam (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (finSuccEquivGtScalarColumnImage : BsImpl ⊓ finrankZModSubmodule = ⊥)
+theorem elimLam (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (argumentInProof_177 : BsImpl ⊓ finrankZModSubmodule = ⊥)
     (sup : BsImpl ⊔ finrankZModSubmodule = coordSubspace p d₀) : L2Filtration.IsOpposite (lowOnePoint T BsImpl) (existsIsUnitFactorial T d₀ finrankZModSubmodule ⊞₂ spanRangeSubgroupZMod T D η l d₀) := by
   have o := leRfl_11 T h hG d₀; show _ ⊞₂ _ = 0
   rw [← o.symm.elimShiftEq (eventuallyGeAtTopMono T h hG hB).symm (leRflEventuallyGeAtTop T h hG hB').symm,
-    eventuallyGeAtTopMonoEq T h hG hB hB' finSuccEquivGtScalarColumnImage, sup]
+    eventuallyGeAtTopMonoEq T h hG hB hB' argumentInProof_177, sup]
   exact o
 
 theorem matrixNonneg_7 (hB : BsImpl ≤ finrankZModSubmodule) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) :

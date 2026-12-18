@@ -10,7 +10,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.LocLeAdd
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Box
 import P.Framework.PrimePowerFiltrations.EquivariantRules.EquivPermSubtype
 import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.RationalPointApproximation.BoxShearEstimates.ZModInr
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 
@@ -23,7 +23,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 
@@ -80,8 +80,8 @@ theorem locInProof_26 (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] (
   have hU := triCard T β N'
   have hU' := triCard_2 T β N'
   fin_cases i
-  · exact (locTri Y (w.cardInProof_5 Y N')).rootSharpMordellConjecture hU
-  · refine (locTri Y (w.cardInProof_5 Y N')).rootSharpMordellConjecture fun o o' h => ?_
+  · exact (locTri Y (w.cardInProof_5 Y N')).of_isDeterminedBy hU
+  · refine (locTri Y (w.cardInProof_5 Y N')).of_isDeterminedBy fun o o' h => ?_
     simp only [PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData.V, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rw [hU o o' h, hU' o o' h]
 
@@ -123,7 +123,7 @@ theorem subringLeSqrt {K : Type} [Field K] (W : GaussianGeometry K) (β : L ≃�
     rw [e1] at h
     rw [e2]
     nlinarith [Real.log_nonneg hHahnSeriesIdentity, Real.log_nonneg hM1]
-  have e := radius_sq_entropyFiltration_eq_entropy (W := W) (hloc.rootSharpMordellConjecture hf)
+  have e := radius_sq_entropyFiltration_eq_entropy (W := W) (hloc.of_isDeterminedBy hf)
   exact (le_abs_self _).trans (Real.abs_le_sqrt (by rw [e]; exact (logIdentityCardBoundLe hloc hf).trans hH))
 
 theorem nIdentity_4 (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] (hY : 2 ≤ Y) (hN : 2 ≤ N') :
@@ -214,7 +214,7 @@ theorem zModLePow (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] (hY :
   have hTriIdentity : IsDeterminedBy R₀ (triImpl Y M) := fun o o' h => by
     simp only [hR₀]
     rw [triCard T β N' o o' h]
-  have hLocIdentity_26 : Loc R₀ := (locTri Y M).rootSharpMordellConjecture hTriIdentity
+  have hLocIdentity_26 : Loc R₀ := (locTri Y M).of_isDeterminedBy hTriIdentity
   obtain ⟨subalgebraInProof_4, U₁, hdis, hSubalgebra_2, -, hSubalgebra_5, hFiniteDimensionalEqBy_2⟩ :=
     AbsSubLeExpectEqSumDivCardTheory.disjointBound (Z := fun _ : MixedSampleSpace => ()) hLocIdentity_26 hByIdentity_13 (AbsSubLeExpectEqSumDivCardTheory.indepGt hByIdentity_13.1) (w.cardInProof_6 Y N')
   set W := pairVariables (pairVariables (coordVar Y 0) (coordVar M 1)) (submoduleSize U₁) with hWdef
@@ -344,4 +344,4 @@ theorem locNIdentity (β : L ≃ₐ[ℚ] L) {S ζ' : ℝ} {n N' : ℕ} [NeZero Y
 
 end PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

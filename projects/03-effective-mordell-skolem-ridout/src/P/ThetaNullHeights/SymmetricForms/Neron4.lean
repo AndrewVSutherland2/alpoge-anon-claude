@@ -57,8 +57,8 @@ theorem neron (hC : CharZeroCardCondition_4) (hS : CharZeroConeCondition) (hE : 
   · left
     refine exceptionalInProof (hE G E s (G s) ι w (θ ∘ T) π.off F x hG hT.1 finInfLeD hy π.size.2.2.2.2.2.2
       π.ne_zero.2.2.2.2 hx hoff) ?_
-    have h2 : s + G s ≤ G^[2] s := hG.add_memInProof (hG.bLePow 1 s) le_rfl
-    exact ((hG.powBoundInProof_32 3 h2).trans (hG.powLeSize (by norm_num) le_rfl)).trans (hL.2 s)
+    have h2 : s + G s ≤ G^[2] s := hG.add_le_iterate_succ (hG.le_iterate 1 s) le_rfl
+    exact ((hG.powBoundInProof_32 3 h2).trans (hG.iterate_mono (by norm_num) le_rfl)).trans (hL.2 s)
   right
   obtain ⟨t, y, hΔ, hMvPolynomialEqZero_3, hnum⟩ := π.gEqInl F x hx hoff
   obtain ⟨i₀, j₀, hptImpl⟩ := π.point
@@ -117,7 +117,7 @@ theorem neron (hC : CharZeroCardCondition_4) (hS : CharZeroConeCondition) (hE : 
     (G (liftCondition_94 (G s) (s + 1) (card γ * card α) + (s + 2 ^ G s + b * (s + 1) + π.F.natDegree * π.wt) + s + ρ))
     hΔ ⟨a₀, by rw [hθ₀]; exact one_ne_zero⟩ (fun h => hu0 (congrFun h i₀)) (fun h => hv0Impl (congrFun h j₀)) hm
     (by positivity) (le_of_eq (one_div_mul_cancel (by positivity))) (by positivity) π.size.2.2.2.2.1 (fun j => by rw [hlinImpl j]; simp [isHomogeneousEqEval_2]) hB
-  have s1 : s ≤ G^[1] s := hG.bLePow 1 s
+  have s1 : s ≤ G^[1] s := hG.le_iterate 1 s
   have g1 : G s ≤ G^[1] s := le_rfl
   have c1 : 2 ≤ G^[1] s := le_trans (by omega) (hG.addBound_4 s)
   have k2Impl : 1000 ≤ G^[2] s := hG.powBoundInProof_7 s
@@ -125,35 +125,35 @@ theorem neron (hC : CharZeroCardCondition_4) (hS : CharZeroConeCondition) (hE : 
   have h11Impl : G (liftCondition_94 (G s) (s + 1) (card γ * card α) + (s + 2 ^ G s + b * (s + 1) + π.F.natDegree * π.wt)
       + s + ρ) ≤ G^[12] s := by
     have e1 : 2 ^ G s ≤ G^[2] s := hG.powLeExp g1
-    have e2 : s + 1 ≤ G^[2] s := hG.add_memInProof s1 (le_trans (by norm_num) c1)
-    have e3Impl : b * (s + 1) ≤ G^[3] s := hG.mulLeMax (U (le_trans (by omega) s1) (by norm_num)) e2
-    have e4 : π.F.natDegree * π.wt ≤ G^[2] s := hG.mulLeMax (hNatDegreeIdentity_3.trans g1) (hwt.trans g1)
-    have e5 : s + 2 ^ G s ≤ G^[3] s := hG.add_memInProof (U s1 (by norm_num)) e1
-    have e6 : s + 2 ^ G s + b * (s + 1) ≤ G^[4] s := hG.add_memInProof e5 e3Impl
-    have hp0 : s + 2 ^ G s + b * (s + 1) + π.F.natDegree * π.wt ≤ G^[5] s := hG.add_memInProof e6 (U e4 (by norm_num))
-    have f1 : 3 * G s ≤ G^[3] s := hG.mulLeMax (le_trans (by norm_num) k2Impl) (U g1 (by norm_num))
-    have f2 : 3 * G s + 3 ≤ G^[4] s := hG.add_memInProof f1 (U (le_trans (by norm_num) k2Impl) (by norm_num))
-    have f3Impl : (3 * G s + 3) ^ 2 ≤ G^[5] s := hG.derivIdealSheafIterate_pow_le f2 (U (le_trans (by norm_num) k2Impl) (by norm_num))
-    have f4 : s + 1 + 1 ≤ G^[3] s := hG.add_memInProof e2 (le_trans (by norm_num) k2Impl)
-    have f5 : (s + 1 + 1) * (3 * G s + 3) ^ 2 ≤ G^[6] s := hG.mulLeMax (U f4 (by norm_num)) (U f3Impl (by norm_num))
+    have e2 : s + 1 ≤ G^[2] s := hG.add_le_iterate_succ s1 (le_trans (by norm_num) c1)
+    have e3Impl : b * (s + 1) ≤ G^[3] s := hG.mul_le_iterate_succ (U (le_trans (by omega) s1) (by norm_num)) e2
+    have e4 : π.F.natDegree * π.wt ≤ G^[2] s := hG.mul_le_iterate_succ (hNatDegreeIdentity_3.trans g1) (hwt.trans g1)
+    have e5 : s + 2 ^ G s ≤ G^[3] s := hG.add_le_iterate_succ (U s1 (by norm_num)) e1
+    have e6 : s + 2 ^ G s + b * (s + 1) ≤ G^[4] s := hG.add_le_iterate_succ e5 e3Impl
+    have hp0 : s + 2 ^ G s + b * (s + 1) + π.F.natDegree * π.wt ≤ G^[5] s := hG.add_le_iterate_succ e6 (U e4 (by norm_num))
+    have f1 : 3 * G s ≤ G^[3] s := hG.mul_le_iterate_succ (le_trans (by norm_num) k2Impl) (U g1 (by norm_num))
+    have f2 : 3 * G s + 3 ≤ G^[4] s := hG.add_le_iterate_succ f1 (U (le_trans (by norm_num) k2Impl) (by norm_num))
+    have f3Impl : (3 * G s + 3) ^ 2 ≤ G^[5] s := hG.pow_le_iterate_succ f2 (U (le_trans (by norm_num) k2Impl) (by norm_num))
+    have f4 : s + 1 + 1 ≤ G^[3] s := hG.add_le_iterate_succ e2 (le_trans (by norm_num) k2Impl)
+    have f5 : (s + 1 + 1) * (3 * G s + 3) ^ 2 ≤ G^[6] s := hG.mul_le_iterate_succ (U f4 (by norm_num)) (U f3Impl (by norm_num))
     have pairIdentity_2 : 2 ^ ((s + 1 + 1) * (3 * G s + 3) ^ 2) ≤ G^[7] s := hG.powLeExp f5
-    have valueEqZero_24 : card γ * card α ≤ G^[2] s := hG.mulLeMax (le_trans (by omega) s1) (le_trans (by omega) s1)
-    have hcone : liftCondition_94 (G s) (s + 1) (card γ * card α) ≤ G^[8] s := hG.add_memInProof (U valueEqZero_24 (by norm_num)) pairIdentity_2
-    have hN := hG.add_memInProof hcone (U hp0 (by norm_num))
-    have h9Impl := hG.add_memInProof hN (U s1 (by norm_num))
-    have h10Impl := hG.add_memInProof h9Impl (U (show ρ ≤ G^[1] s from le_trans (by omega) s1) (by norm_num : 1 ≤ 8 + 1 + 1))
+    have valueEqZero_24 : card γ * card α ≤ G^[2] s := hG.mul_le_iterate_succ (le_trans (by omega) s1) (le_trans (by omega) s1)
+    have hcone : liftCondition_94 (G s) (s + 1) (card γ * card α) ≤ G^[8] s := hG.add_le_iterate_succ (U valueEqZero_24 (by norm_num)) pairIdentity_2
+    have hN := hG.add_le_iterate_succ hcone (U hp0 (by norm_num))
+    have h9Impl := hG.add_le_iterate_succ hN (U s1 (by norm_num))
+    have h10Impl := hG.add_le_iterate_succ h9Impl (U (show ρ ≤ G^[1] s from le_trans (by omega) s1) (by norm_num : 1 ≤ 8 + 1 + 1))
     exact hG.powBoundInProof_4 h10Impl
   generalize G (liftCondition_94 (G s) (s + 1) (card γ * card α) + (s + 2 ^ G s + b * (s + 1) + π.F.natDegree * π.wt)
     + s + ρ) = C0 at hK h11Impl
   have hnatImpl : s * (C0 + 2 * (s * (s * s)) + 2 * (G s + 1)) ≤ G' s := by
-    have k1Impl : s * (s * s) ≤ G^[3] s := hG.mulLeMax (U s1 (by norm_num)) (hG.mulLeMax s1 s1)
-    have matrixIdentity_41 : 2 * (s * (s * s)) ≤ G^[4] s := hG.mulLeMax (le_trans (by norm_num) (U k2Impl (by norm_num))) k1Impl
+    have k1Impl : s * (s * s) ≤ G^[3] s := hG.mul_le_iterate_succ (U s1 (by norm_num)) (hG.mul_le_iterate_succ s1 s1)
+    have matrixIdentity_41 : 2 * (s * (s * s)) ≤ G^[4] s := hG.mul_le_iterate_succ (le_trans (by norm_num) (U k2Impl (by norm_num))) k1Impl
     have k3 : 2 * (G s + 1) ≤ G^[3] s :=
-      hG.mulLeMax (le_trans (by norm_num) k2Impl) (hG.add_memInProof g1 (le_trans (by norm_num) c1))
-    have k4 : C0 + 2 * (s * (s * s)) ≤ G^[13] s := hG.add_memInProof h11Impl (U matrixIdentity_41 (by norm_num))
-    have k5 : C0 + 2 * (s * (s * s)) + 2 * (G s + 1) ≤ G^[14] s := hG.add_memInProof k4 (U k3 (by norm_num))
-    have k6 := hG.mulLeMax (U s1 (by norm_num)) k5
-    exact (k6.trans (hG.powLeSize (by norm_num) le_rfl)).trans (hL.2 s)
+      hG.mul_le_iterate_succ (le_trans (by norm_num) k2Impl) (hG.add_le_iterate_succ g1 (le_trans (by norm_num) c1))
+    have k4 : C0 + 2 * (s * (s * s)) ≤ G^[13] s := hG.add_le_iterate_succ h11Impl (U matrixIdentity_41 (by norm_num))
+    have k5 : C0 + 2 * (s * (s * s)) + 2 * (G s + 1) ≤ G^[14] s := hG.add_le_iterate_succ k4 (U k3 (by norm_num))
+    have k6 := hG.mul_le_iterate_succ (U s1 (by norm_num)) k5
+    exact (k6.trans (hG.iterate_mono (by norm_num) le_rfl)).trans (hL.2 s)
   have hcast : ((s + 1 : ℕ) : ℝ) = (s : ℝ) + 1 := by push_cast; ring
   rw [hcast] at hK
   refine hK.trans (add_le_add le_rfl ?_)

@@ -24,8 +24,8 @@ theorem coreCondition_40 {g N : ℕ} {γ δ : submoduleAddSubmonoid g}
   refine Finset.dvd_sum fun k _ => Dvd.dvd.mul_right ?_ _
   exact (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ N).1 (congrFun (congrFun h i) k).symm
 
-theorem ballMembership_4 {n : ℕ} {w finsuppStrictBound : Fin (n + 1) → ℂ} {r : ℝ} (hr : 0 < r) (h : w ∈ ball finsuppStrictBound r) :
-    padicIntDistinct w ∈ ball (padicIntDistinct finsuppStrictBound) r :=
+theorem ballMembership_4 {n : ℕ} {w argumentInProof_399 : Fin (n + 1) → ℂ} {r : ℝ} (hr : 0 < r) (h : w ∈ ball argumentInProof_399 r) :
+    padicIntDistinct w ∈ ball (padicIntDistinct argumentInProof_399) r :=
   (dist_pi_lt_iff hr).2 fun _ => (dist_pi_lt_iff hr).1 h _
 
 theorem haveINeZero (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.colIdentityMemValuationSubring) (hJImpl : SequenceOfBlowupsCondition.IdealCondition) (hA : AnalyticOnNhdSymCondition) (clsInProof_12 : SubringCoreConditionCondition) (hL : TendstoFilterCondition) : AddSubgroupRowCondition := by
@@ -75,7 +75,7 @@ theorem haveINeZero (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.colI
       obtain ⟨p, hp⟩ := evalEqFderiv.conn.nonempty
       exact ⟨(fun i => p.1 (finSuccEquiv n i), f p.2), p.2, by rwa [algebraMapInProof_149], rfl⟩)
     (fun a ⟨q, hq, _⟩ => by rw [logHeightLeFinrank]; exact (evalEqFderiv.evalEqFderiv.mem _ hq).1)
-    (fun finsuppStrictBound h0 => by
+    (fun argumentInProof_399 h0 => by
       rw [logHeightLeFinrank] at h0
       obtain ⟨r, hr, 𝓑, b0Impl, b1Impl, b2Impl⟩ := evalEqFderiv.evalEqFderiv.loc _ h0
       refine ⟨r, hr, Set.image2 (fun c t w => f (inrIdentity (Function.invFun cls c).1 (t (padicIntDistinct w)))) Set.univ 𝓑,

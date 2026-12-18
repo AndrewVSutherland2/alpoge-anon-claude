@@ -63,7 +63,7 @@ def DerivationMatrixConsCondition : Prop := CharZeroNeZeroCondition fun k K _ _ 
   matrixCons_5 Z.f (fun i => sumMonomial_4 (D i) Z.f) ≠ 0
 def FinInfFilterConditionCondition : Prop := CharZeroNeZeroCondition fun _ _ _ _ _ _ _ _ Z => Z.finInf ≠ 1
 def FilterCondition : Prop := CharZeroNeZeroCondition fun _ _ _ _ _ _ _ _ Z => ∃ Z', Over Z Z'
-def GenusSubmoduleCondition : Prop := CharZeroNeZeroCondition fun k K _ _ _ e n _ Z => ∀ S, 2 ≤ e → e + 3 ≤ n → GenusBoxCondition e n S →
+def GenusSubmoduleCondition : Prop := CharZeroNeZeroCondition fun k K _ _ _ e n _ Z => ∀ S, 2 ≤ e → e + 3 ≤ n → IsAdmissibleSubset e n S →
   ∀ O : ValuationSubring K, IsDivisorial k e O → ∃ (z : Fin e → K) (D : Fin e → Derivation k K K),
     (∀ i, z i ∈ O) ∧ DetIdentityCondition z D ∧ subringMembership Z D ^ (expBound e n * (expBound e n + 1)) * Z.existsMatrixTrace S ^ (expBound e n + 1) ∈ O ∧
     ∀ a, subringMembership Z D ^ (expBound e n * (expBound e n + 1)) * Z.existsMatrixTrace S ^ (expBound e n + 1) * Z.x a ∈ O
@@ -99,32 +99,32 @@ structure BirationalData : Prop where
   covolume : Dual → HeightOneSpectrumValuationIdentity → ForAllDataCondition_6 → AbsoluteValueMatrixCondition_10 → ForAllDataZModCondition
   hMap_272 : ForAllDataZModCondition → ForAllDataZModCondition_3
   smooth : CoeffFrameCondition → AbsoluteValueMatrixCondition_10 → SmoothImpl
-  count : CountImpl
-  logIdentity_32 : valuationInProof → CountImpl → ForAllDataZModCondition_2
+  count : ProdLeOfOrderStatLe
+  logIdentity_32 : valuationInProof → ProdLeOfOrderStatLe → ForAllDataZModCondition_2
   cases : valuationInProof → BoundCondition → WittVectorData → ForAllDataZModCondition_2 → ForAllDataPlaceCondition
   theta : valuationInProof → BoundCondition → ForAllDataZModCondition_2 → ForAllDataPlaceCondition → AddSubmonoidIsFormCondition
-  extra : valuationInProof → BoundCondition → ForAllDataZModCondition_2 → VariantsImpl
-  regular : valuationInProof → BoundCondition → ForAllDataZModCondition_2 → ForAllDataPlaceCondition → AddSubmonoidIsFormCondition → VariantsImpl → RegularImpl
+  extra : valuationInProof → BoundCondition → ForAllDataZModCondition_2 → SmallSizeOfNonintegralPoint
+  regular : valuationInProof → BoundCondition → ForAllDataZModCondition_2 → ForAllDataPlaceCondition → AddSubmonoidIsFormCondition → SmallSizeOfNonintegralPoint → RegularImpl
   edgeInProof_4 : NeZeroCondition
   discrete : UnitIsUnitPosEuclideanDomainData
   comapBound : DifferentiableOnIccCondition
   frame : UnitIsUnitPosEuclideanDomainData → DifferentiableOnIccCondition → Frame
   linar : SubringConditionDerivationCondition
-  isDedekindDomainNeIsIntegral : IndepCondition
+  exists_generating_cycle : IndepCondition
   edgeInProof_5 : DerivationMatrixConsCondition
   smoothInProof_21 : SmoothImpl → DerivationMatrixConsCondition → FinInfFilterConditionCondition
   specIdentity : FilterCondition
   valuationSmooth : valuationInProof → ForAllDataZModCondition_3 → SmoothImpl → RegularImpl → Frame → DerivationMatrixConsCondition → FinInfFilterConditionCondition → FilterCondition → GenusSubmoduleCondition
-  addGt_47 : NeZeroCondition → SubringConditionDerivationCondition → IndepCondition → DerivationMatrixConsCondition → FinInfFilterConditionCondition → FilterCondition → GenusSubmoduleCondition → GeneralTypeImpl
+  addGt_47 : NeZeroCondition → SubringConditionDerivationCondition → IndepCondition → DerivationMatrixConsCondition → FinInfFilterConditionCondition → FilterCondition → GenusSubmoduleCondition → PeriodModuliGeneralType
   dimension : ModelSubmoduleCondition_2
-  generalType_6 : BombieriLang → GeneralTypeImpl → ModelSubmoduleCondition_2 → NumberFieldMvPolynomialCondition_159
+  generalType_6 : BombieriLang → PeriodModuliGeneralType → ModelSubmoduleCondition_2 → NumberFieldMvPolynomialCondition_159
   hMap_264 : NumberFieldMvPolynomialCondition_159 → NumberFieldMvPolynomialCondition_145
   baseFieldInProof : AbcStatement.NumberFieldMvPolynomialCondition_113 → NumberFieldMvPolynomialCondition_145 → ModelIntermediateFieldCondition
   mvPolynomialDistinct : AlgOfSizeQuotOfSizeCondition
   cardInProof_4 : Exists
   dense : OverValuationCondition_2
 
-theorem BirationalData.generalType_2 (h : BirationalData) : GeneralTypeImpl ∧ AlgOfSizeQuotOfSizeCondition ∧ Exists := by
+theorem BirationalData.generalType_2 (h : BirationalData) : PeriodModuliGeneralType ∧ AlgOfSizeQuotOfSizeCondition ∧ Exists := by
   have hr := h.normLePadicAlgCl (h.hMap_284 h.pairwiseEqInjOn)
   have hg := h.algebraicIndependentIdentity
   have hs := h.steps hg
@@ -138,10 +138,10 @@ theorem BirationalData.generalType_2 (h : BirationalData) : GeneralTypeImpl ∧ 
   have hca := h.cases hg hs hc hra
   have hreImpl := h.regular hg hs hra hca (h.theta hg hs hra hca) (h.extra hg hs hra)
   have hNeInProof := h.smoothInProof_21 hm h.edgeInProof_5
-  exact ⟨h.addGt_47 h.edgeInProof_4 h.linar h.isDedekindDomainNeIsIntegral h.edgeInProof_5 hNeInProof h.specIdentity
+  exact ⟨h.addGt_47 h.edgeInProof_4 h.linar h.exists_generating_cycle h.edgeInProof_5 hNeInProof h.specIdentity
     (h.valuationSmooth hg ht hm hreImpl (h.frame h.discrete h.comapBound) h.edgeInProof_5 hNeInProof h.specIdentity), h.mvPolynomialDistinct, h.cardInProof_4⟩
 
-theorem BirationalData.zilberPinkConjectureEqToL_2 (h : BirationalData) (hB : BombieriLang) (hM : AbcStatement.NumberFieldMvPolynomialCondition_113) :
+theorem BirationalData.periods_of_bombieriLang (h : BirationalData) (hB : BombieriLang) (hM : AbcStatement.NumberFieldMvPolynomialCondition_113) :
     ModelIntermediateFieldCondition ∧ OverValuationCondition_2 :=
   ⟨h.baseFieldInProof hM (h.hMap_264 (h.generalType_6 hB h.generalType_2.1 h.dimension)), h.dense⟩
 

@@ -126,7 +126,7 @@ theorem smoothDetLog (P : valuationSubringInProof K L) (A : Subring L) (le : ∀
     obtain ⟨H, H', rfl⟩ := pEqAdd P ha hb (p := r) (by rw [← hr]; simpa [e, e'] using l)
     rw [aevalAevalEqAlgebraMap] at hr
     have t0 : t ≠ 0 := fun c => by simp [c] at e
-    have finsuppStrictBound : w ≠ 0 := fun c => by simp [c] at e'
+    have argumentInProof_399 : w ≠ 0 := fun c => by simp [c] at e'
     convert mul_mem (mul_mem (add_mem (mul_mem m (mem H)) (mul_mem m' (mem H'))) (mulInvCancelRightMem (yMembership_32 hw) e'))
       (mulInvCancelRightMem (yMembership_32 ht) e) using 1
     field_simp

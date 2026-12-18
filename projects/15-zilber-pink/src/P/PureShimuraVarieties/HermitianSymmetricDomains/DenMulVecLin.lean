@@ -40,7 +40,7 @@ theorem valueEqZero_1145 {y : MatrixMvPolynomialCondition D.n ℝ} (c : D.Finite
   have algebraMapAddApply : y ∈ submoduleInProof_2 (D.subDep y) := (subDep_2 c.1).2.2
   have differentiableOnIdentity : ∀ b ∈ D.subDep y, ∀ b' ∈ D.subDep y, ad D.L ℚ b *ᵥ b' = 0 := fun b m b' m' =>
     (Submodule.mem_bot ℚ).1 (c.2 ▸ Submodule.subset_span ⟨b, m, b', m', rfl⟩)
-  have z : ∀ b ∈ D.subDep y, b ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 → b = 0 := fun b m e =>
+  have z : ∀ b ∈ D.subDep y, b ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 → b = 0 := fun b m e =>
     PureShimura.AdelicGaloisAction.hMulEqZero_9.aEqZero_17 (PureShimura.AdelicGaloisAction.hMulEqZero_9.zEqZero_4 c.1 (submoduleEqZero_5 c.2 y algebraMapAddApply _ (submoduleMembership m)) (by
       rw [PureShimura.AdelicGaloisAction.lamNeZero_2, TorCondition.mulVecDotProductEq_3, e, Rat.cast_zero]))
   have s1 : ∀ b ∈ D.subDep y, ∀ x ∈ U, ad D.L ℚ b *ᵥ x = 0 := fun b m x hx => by
@@ -109,7 +109,7 @@ theorem existsSubMembershipSubgroupEquiv {F : ℕ → ℕ} (g : submoduleComplet
     change ad D.L ℚ (algebraMapIffMul γ *ᵥ u) *ᵥ (algebraMapIffMul γ *ᵥ w) = 0
     rw [mulVec_mulVec, ← hom u, ← mulVec_mulVec, differentiableOnIdentity u hu w hw, mulVec_zero]
   have mvPolynomialInProof_9 := ((ssImpl D _ (U.map (algebraMapIffMul γ).mulVecLin) (U.map (algebraMapIffMul γ).mulVecLin) sl).2.2.2 hMulVecLinIdentity_2).2.2.2.2.1 _ hMulVecLinIdentity hCIdentity_2
-  have Q : ContainsSpecialLinearImpl (F (F R)) := (s.1.trans (succHG g R)).trans (succHG g _)
+  have Q : IsLarge (F (F R)) := (s.1.trans (succHG g R)).trans (succHG g _)
   have tendstoGtAtTop : R ≤ A 0 (F (F R)) := (succHG g R).trans (succHG g _)
   have r2 : R ^ 2 ≤ A 1 (F (F R)) := finrankEqSubmodule Q tendstoGtAtTop (coeffEqSupport Q (by decide))
   have addBound : F (F R) * R ^ 2 ≤ A 2 (F (F R)) := evalGtIdentity Q (powIdentity_2 le_rfl) (up r2)

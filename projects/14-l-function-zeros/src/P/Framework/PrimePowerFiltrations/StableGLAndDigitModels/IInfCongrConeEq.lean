@@ -27,13 +27,13 @@ theorem spanEqZero (u : σ → X) : boxSum ∅ u = 0 := ArithmeticProofFramework
 theorem spanIdentity {s : Finset σ} {u v : σ → X} (h : ∀ i ∈ s, u i = v i) : boxSum s u = boxSum s v :=
   ArithmeticProofFramework.ResidueGeometry.spanIdentity h
 
-theorem smulBox {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) : SmulBoxSpanDisjointUnionRightData 𝒦 := h.coneGen
+theorem smulBox {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) : SmulBoxSpanDisjointUnionRightData 𝒦 := h.coneGen
 
-theorem elimBoxEq_2 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦)
+theorem elimBoxEq_2 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦)
     (hc : c ∈ 𝒦) (hd : d ∈ 𝒦) : (a ⊞₂ b) ⊞₂ (c ⊞₂ d) = (a ⊞₂ c) ⊞₂ (b ⊞₂ d) :=
   h.elimBoxEq_2 ha hb hc hd
 
-theorem spanIdentity_5 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
+theorem spanIdentity_5 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
     (hvImpl : ∀ i ∈ s, v i ∈ 𝒦) : boxSum s u ⊞₂ boxSum s v = boxSum s fun i => u i ⊞₂ v i :=
   (h.spanIdentity_5 hu hvImpl).symm
 

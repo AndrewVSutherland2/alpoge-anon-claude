@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -57,4 +57,4 @@ theorem mulEqFinrank (S : Set K) (W : K → ℂ) {d : ℕ} (hd : d ≠ 0) (s : �
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

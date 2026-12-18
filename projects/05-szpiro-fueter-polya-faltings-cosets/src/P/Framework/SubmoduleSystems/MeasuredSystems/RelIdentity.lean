@@ -64,16 +64,16 @@ theorem relIdentity_6 (t : Matrix κ ι R) (A : M.toSubmoduleSystem.Sub ι) (B :
     M.rel (A.map t) B = M.rel A (B.comap t) := by rw [← M.rel_map, relIdentity]
 
 theorem relBound_5 (t : Matrix κ ι R) (A B : M.toSubmoduleSystem.Sub ι) : M.rel (A.map t) (B.map t) ≤ M.rel A B :=
-  (relIdentity_6 M t A _).trans_le (relBound M A (aLeComapSubmodule t B))
+  (relIdentity_6 M t A _).trans_le (relBound M A (aLeComap t B))
 
 theorem relBound_8 (t : Matrix κ ι R) (A B : M.toSubmoduleSystem.Sub κ) : M.rel (A.comap t) (B.comap t) ≤ M.rel A B :=
-  (relIdentity_6 M t _ B).ge.trans (relBound_3 M (comapSubmoduleLeB t A) B)
+  (relIdentity_6 M t _ B).ge.trans (relBound_3 M (comapLeB t A) B)
 
 theorem relIdentity_80 (e : κ ≃ ι) (A B : M.toSubmoduleSystem.Sub κ) :
     M.rel (A.comap (selImpl R e)) (B.comap (selImpl R e)) = M.rel A B := by
   have top : (⊤ : M.toSubmoduleSystem.Sub ι).map (selImpl R e) = ⊤ :=
     top_unique fun y _ => selIff.2 ⟨y ∘ e.symm, trivial, funext fun k => by simp⟩
-  rw [← relIdentity_6, comapSubmoduleEqSub, top, top_inf_eq]
+  rw [← relIdentity_6, comapEqSub, top, top_inf_eq]
 
 theorem mapMatrixEqProductSubmodules {J : Type} [Fintype J] {N : SubmoduleSystem.{u} R} (C : J → N.Sub ι) (j : J) :
     (Sub.pi C).map (selImpl R fun i => (i, j)) = C j := by
@@ -100,7 +100,7 @@ theorem relIdentity_74 {J : Type} [Fintype J] [DecidableEq J] (A B : J → M.toS
     have cut : (Sub.pi fun k => if k ∈ insert j s then A k ⊓ B k else A k) =
         (Sub.pi fun k => if k ∈ s then A k ⊓ B k else A k) ⊓ (B j).comap (selImpl R fun i => (i, j)) :=
       Sub.ext fun x => by
-        rw [iffIff, subIff_47, subIff_47, Finset.forall_mem_insert, comapSubmoduleIff_2]
+        rw [iffIff, subIff_47, subIff_47, Finset.forall_mem_insert, comapIff_2]
         exact ⟨fun h => ⟨⟨h.1, h.2.2⟩, h.2.1⟩, fun h => ⟨h.1.1, h.2, h.1.2⟩⟩
     have le : (Sub.pi fun k => if k ∈ s then A k ⊓ B k else A k) ≤ Sub.pi A :=
       fun x hx => (subIff_47.1 hx).1
@@ -120,7 +120,7 @@ theorem relEqCard_2 (A B : M.toSubmoduleSystem.Sub κ) : M.rel (A.mvPolynomialIf
 theorem relEqCard_3 (ι : Type) [Fintype ι] (U V : M.toSubmoduleSystem.Sub Unit) :
     M.rel (U.pow ι) (V.pow ι) = Fintype.card ι * M.rel U V := by
   have pow : ∀ X : M.toSubmoduleSystem.Sub Unit, X.pow ι = (Sub.pi fun _ : ι => X).comap (selImpl R (Equiv.uniqueProd ι Unit)) :=
-    fun X => Sub.ext fun x => by rw [aevalMemSubmodule_3, comapSubmoduleIff_2, submoduleSystemIff]; rfl
+    fun X => Sub.ext fun x => by rw [aevalMemSubmodule_3, comapIff_2, submoduleSystemIff]; rfl
   rw [pow, pow, relIdentity_80, relIdentity_12, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 theorem relIdentity_43 (A : M.toSubmoduleSystem.Sub ι) (B : M.toSubmoduleSystem.Sub κ) : M.rel (A.directSum B) ⊥ = M.rel A ⊥ + M.rel B ⊥ := by
@@ -131,20 +131,20 @@ theorem relIdentity_43 (A : M.toSubmoduleSystem.Sub ι) (B : M.toSubmoduleSystem
   have h₁ : M.rel (A.directSum B) ((⊥ : M.toSubmoduleSystem.Sub ι).directSum B) = M.rel A ⊥ := by
     conv_rhs => rw [← left, relIdentity_6]
     refine relIdentity_3 M ?_
-    simp only [directSumSubmodulesEqComap]
+    simp only [directSumEqComap]
     ac_rfl
   have h₂ : M.rel ((⊥ : M.toSubmoduleSystem.Sub ι).directSum B) ⊥ = M.rel B ⊥ := by
     conv_rhs => rw [← right, relIdentity_6]
     refine relIdentity_3 M ?_
-    rw [← subEqBot_12, directSumSubmodulesIdentity_3]
-    simp only [directSumSubmodulesEqComap, inf_idem, comapSubmoduleIdentity_3, inf_assoc]
-  rw [M.rel_add bot_le (directSumSubmodulesBound bot_le le_rfl), h₁, h₂]
+    rw [← subEqBot_12, directSumIdentity_3]
+    simp only [directSumEqComap, inf_idem, comapIdentity_3, inf_assoc]
+  rw [M.rel_add bot_le (directSumBound bot_le le_rfl), h₁, h₂]
 
 theorem relIdentity_75 {g : (ι → M.W) →ₗ[R] (κ → M.W)} {Γ : M.toSubmoduleSystem.Sub (ι ⊕ κ)}
     (hΓ : ∀ x, x ∈ Γ.1 ↔ (fun k => x (.inr k)) = g fun i => x (.inl i)) {A B' : M.toSubmoduleSystem.Sub ι}
     {A' B : M.toSubmoduleSystem.Sub κ} (hA : A'.1 = A.1.map g) (hB : B'.1 = B.1.comap g) : M.rel A' B = M.rel A B' := by
   let G := Γ ⊓ A.comap (selImpl R Sum.inl)
-  have hG : ∀ x, x ∈ G.1 ↔ (x ∘ .inr = g (x ∘ .inl)) ∧ x ∘ .inl ∈ A.1 := fun x => and_congr (hΓ x) comapSubmoduleIff_2
+  have hG : ∀ x, x ∈ G.1 ↔ (x ∘ .inr = g (x ∘ .inl)) ∧ x ∘ .inl ∈ A.1 := fun x => and_congr (hΓ x) comapIff_2
   have left : G.map (selImpl R Sum.inl) = A := Sub.ext fun y => selIff.trans
     ⟨fun ⟨x, hx, e⟩ => e ▸ ((hG x).1 hx).2, fun hy => ⟨Sum.elim y (g y), (hG _).2 ⟨rfl, hy⟩, rfl⟩⟩
   have right : G.map (selImpl R Sum.inr) = A' := Sub.ext fun y => by
@@ -153,7 +153,7 @@ theorem relIdentity_75 {g : (ι → M.W) →ₗ[R] (κ → M.W)} {Γ : M.toSubmo
       fun ⟨z, hz, e⟩ => ⟨Sum.elim z y, (hG _).2 ⟨e.symm, hz⟩, rfl⟩⟩
   rw [← left, ← right, relIdentity_6, relIdentity_6]
   refine relIdentity_3 M (Sub.ext fun x => and_congr_right fun hx => ?_)
-  refine comapSubmoduleIff_2.trans (Iff.trans ?_ comapSubmoduleIff_2.symm)
+  refine comapIff_2.trans (Iff.trans ?_ comapIff_2.symm)
   rw [hB, ((hG x).1 hx).1, Submodule.mem_comap]
 
 theorem relIdentity_52 (t : Matrix κ ι M.toSubmoduleSystem.subalgebraEnd) (A : M.toSubmoduleSystem.Sub ι) (B : M.toSubmoduleSystem.Sub κ) :

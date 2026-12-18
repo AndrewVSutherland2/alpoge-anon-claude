@@ -84,10 +84,10 @@ theorem coeffIdentityGt_3 (E : LocalResolutionData L) {ι : Type} [Fintype ι] [
       expIdentity E.w.D (E.P ^ e * E.Υ ^ 2) × expIdentity E.w.D (E.P ^ e) × expIdentity E.w.D (E.P ^ (e - r) * E.Υ ^ 4) :=
     ((AddMonoidHom.fst _ _).comp (AddMonoidHom.fst _ _)).prod
       (((AddMonoidHom.fst _ _).comp ((AddMonoidHom.snd _ _).comp (AddMonoidHom.fst _ _))).prod (AddMonoidHom.snd _ _))
-  have rEqZero : Function.Surjective pairIdentity := by
+  have argumentInProof_438 : Function.Surjective pairIdentity := by
     rintro ⟨x, y, h⟩
     exact ⟨((x, y, 0, 0), h), by simp [pairIdentity]⟩
-  have h0 := IsUniformLocal.comp hU (cardEqFintypeCardCardSubtype pairIdentity rEqZero)
+  have h0 := IsUniformLocal.comp hU (cardEqFintypeCardCardSubtype pairIdentity argumentInProof_438)
   let ψ : expIdentity E.w.D (E.P ^ e * E.Υ ^ 2) × expIdentity E.w.D (E.P ^ e) × expIdentity E.w.D (E.P ^ (e - r) * E.Υ ^ 4) →
       expIdentity E.w.D (E.P ^ e * E.Υ ^ 2) × expIdentity E.w.D (E.P ^ e) × expIdentity E.w.D (E.P ^ (e - r) * E.Υ ^ 4) :=
     fun q => (fun j => q.1 j + (((q.2.1 j).val : ℕ) : ZMod (E.P ^ e * E.Υ ^ 2)), q.2.1, q.2.2)
@@ -196,7 +196,7 @@ theorem expIdentityBound_9 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subri
       simp only [LocalResolutionData.coeffIdentity]
       rw [ZMod.val_add, ZMod.val_natCast, Nat.mod_eq_of_lt (by omega : (U o j).val < E.P ^ e * E.Υ ^ 4),
         Nat.mod_eq_of_lt (by omega)]
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvImpl, Nat.cast_add, add_smul, Finset.sum_add_distrib]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvImpl, Nat.cast_add, add_smul, Finset.sum_add_distrib]
     ring
   refine (ZeroFreeHalfPlane.MulModMulRightOfPredOrTheory.unfoldMeasureRealMonoLe_4 himp).trans ?_
   refine (ZeroFreeHalfPlane.Field.ENatCastValTheory.sumBound_4 _ _).trans ?_

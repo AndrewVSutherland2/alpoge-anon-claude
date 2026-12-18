@@ -100,12 +100,12 @@ def EtaleCoordinatesCondition_10 : Prop := FrameConditionEtaleCoordinates fun L 
 def ElimExpCondition : Prop := FrameCondition_4 fun L Ω F _ _ _ _ _ _ X b => 2 ≤ genusImpl Ω F → ∀ η > (0 : ℝ),
   ∃ (S : FintFieldAlgRedData L) (M : EtaleCoordinates Ω F S) (E : Finset S.endInProof) (μ : Ω), IdealMvPolynomialCutMoveData X b M ∧ PolynomialNatDegreeCondition_2 b M E μ ∧ logLeNatAbs (b μ) ≤ η
 
-def CutOutInWeightGenCondition_2 : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ X b S M => ∀ (E : Finset S.endInProof) (c : S.endInProof → Ω) (C : E → CutOutInWeightImpl L Ω F)
+def CutOutInWeightGenCondition_2 : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ X b S M => ∀ (E : Finset S.endInProof) (c : S.endInProof → Ω) (C : E → RationalComponent L Ω F)
   (I : S.RingExpCharProveClosedDistance C) sp p, S.RangeBoundTopCondition_5 E → (∀ e : E, SubalgebraEndTopIntIdemData b M e.1 (c e.1) (C e)) → EtaleCoordinatesCutOutInWeightData M I sp p → ValuationEtaleCoordinatesSlopePar b (M.isIntegralAdjoin I sp p) →
     (∀ β, (M.isIntegralAdjoin I sp p).gen X (S.toLexIdentity C β) = M.gen X β) ∧ ∀ e : E, ∀ a ∈ M.idealMvPowerSeries e.1,
       ParTopCondition (M.isIntegralAdjoin I sp p) (S.toLexIdentity C e.1) a ↔ ∃ e₀, b e₀ ≤ b (c e.1) ∧ ParTopCondition M e.1 (a - algebraMap Ω F e₀)
 
-def CutOutInWeightGenCondition : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ X b S M => ∀ (E : Finset S.endInProof) (c : S.endInProof → Ω) (C : E → CutOutInWeightImpl L Ω F)
+def CutOutInWeightGenCondition : Prop := FrameConditionEtaleCoordinates fun L Ω F _ _ _ _ _ _ X b S M => ∀ (E : Finset S.endInProof) (c : S.endInProof → Ω) (C : E → RationalComponent L Ω F)
   (I : S.RingExpCharProveClosedDistance C) sp p, S.RangeBoundTopCondition_5 E → (∀ e : E, SubalgebraEndTopIntIdemData b M e.1 (c e.1) (C e)) → EtaleCoordinatesCutOutInWeightData M I sp p → ∀ (e : E) l (n : ℕ),
     ∀ s, s * M.gen X e.1 ^ n ∈ M.idealMvPowerSeries e.1 → e.1.2.val (idealIdentity_6 X M n e.1 s) ≠ 0 →
       (S.placeInlInr C e l).2.val (idealIdentity_6 X (M.isIntegralAdjoin I sp p) n (S.placeInlInr C e l) s) ≠ 0

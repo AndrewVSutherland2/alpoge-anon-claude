@@ -119,13 +119,13 @@ theorem varArithmeticVar : HeightTransferDepConditionCondition_2 := by
       have := mul_le_mul_of_nonneg_left hFilterGt.2.2 hValueEqZero_15.le
       linarith [hK.nodes.2.2.1, hK.nodes.2.2.2.2.2.1, hK.low.2.2.1]
     have sqrtInProof_22 : (K.k : ℝ) * K.ρ₀ ≤ K.ρ := by exact_mod_cast hK.nodes.2.1
-    have memComplSingletonIff : 100 * (K.Q : ℝ) ^ 0 ≤ (K.Q : ℝ) ^ 20 := hK.powLeF (by norm_num)
+    have argumentInProof_436 : 100 * (K.Q : ℝ) ^ 0 ≤ (K.Q : ℝ) ^ 20 := hK.powLeF (by norm_num)
     have h3 : 32 * (K.k * K.ρ₀) * K.D₀ ≤ K.μ := by
       have hl := hK.lamBinEntropy_2.2.2
       have hη := hK.levelLeOne
       have hμ := hK.valueNonneg_10
       have hPowEqPowPos_7 : 0 ≤ (K.ρ : ℝ) * K.D₀ := by positivity
-      rw [pow_zero, mul_one] at memComplSingletonIff
+      rw [pow_zero, mul_one] at argumentInProof_436
       nlinarith [mul_le_mul_of_nonneg_right sqrtInProof_22 hFactorialIdentity.le]
     rw [div_le_iff₀ hDivPosIdentity_2, mul_div_assoc', le_div_iff₀ (by positivity)]
     have hk1' : (1 : ℝ) ≤ K.k := by exact_mod_cast hk1Impl
@@ -136,7 +136,7 @@ theorem varArithmeticVar : HeightTransferDepConditionCondition_2 := by
     nlinarith [mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * (K.ρ₀ + 1))]
   refine hM.mono hDepGtIdentity hX fun P _ hP m hm hIsLocalRingEqIdeal => ?_
   have hq1Impl : (1 : ℝ) < ((P.1 : ℕ) : ℝ) := by exact_mod_cast P.1.2.one_lt
-  have differentiableOnEqExp : 0 ≤ m * Real.log (P.1 : ℕ) := mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hq1Impl.le)
+  have argumentInProof_397 : 0 ≤ m * Real.log (P.1 : ℕ) := mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hq1Impl.le)
   have hu : |((((P.1 : ℕ) : ℤ) ^ m : ℤ) : ℝ)| = Real.exp (m * Real.log (P.1 : ℕ)) := by
     rw [Int.cast_pow, Int.cast_natCast, abs_of_nonneg (by positivity), Real.exp_nat_mul,
       Real.exp_log (by linarith)]
@@ -167,7 +167,7 @@ theorem varArithmeticVar : HeightTransferDepConditionCondition_2 := by
     rw [d0.2.2.2.2, sub_zero] at this
     exact (le_abs_self _).trans this
   have hLogEqBy_29 : varLocalHeight (((((P.1 : ℕ) : ℤ) ^ m : ℤ)) : A.idealMvPowerSeries) ≤ 3 * K.J := by
-    have := hNodes_4 _ _ differentiableOnEqExp hu.le
+    have := hNodes_4 _ _ argumentInProof_397 hu.le
     linarith [hK.valuePos_3]
   have hU := hSLeUniv _ hLogEqBy_29 (hsN _ (by positivity))
   have hgy := hL.carry Z (powNeZero (updateTop α γ (((P.1 : ℕ) : ℤ) ^ m))) _ g' _ _ _ 99 1 _ hloc

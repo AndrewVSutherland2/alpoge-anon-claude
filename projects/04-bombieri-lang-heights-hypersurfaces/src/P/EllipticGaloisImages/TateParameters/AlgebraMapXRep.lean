@@ -80,7 +80,7 @@ theorem periodPairIdentity {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) {p : ℕ}
   have hValueNonneg_59 : periodPair_8 P.τ = Λ.ω₂ ^ 6 * ι (algebraMap F L W.c₆) := by
     rw [periodPair_8, PeriodPair.g₃, periodPairEqPow_2 hτ]
     linear_combination (216 * Λ.ω₂ ^ 6) * hg₃
-  have hValueNeZero_15 : periodPair_5 P.τ = Λ.ω₂ ^ 12 * ι (algebraMap F L W.Δ) := by
+  have argumentInProof_429 : periodPair_5 P.τ = Λ.ω₂ ^ 12 * ι (algebraMap F L W.Δ) := by
     rw [periodPair_5, hValueNonneg_45, hValueNonneg_59]
     linear_combination (-Λ.ω₂ ^ 12 / 1728) * hrel
   have hX : periodPairWeierstrassP p a P.τ =
@@ -93,7 +93,7 @@ theorem periodPairIdentity {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) {p : ℕ}
     field_simp
   fin_cases k <;>
     simp only [algebraMapXRep, periodPair_2, map_div₀, map_mul, map_add, map_pow, map_ofNat, hValueNonneg_45,
-      hValueNonneg_59, hValueNeZero_15, hX] <;>
+      hValueNonneg_59, argumentInProof_429, hX] <;>
     field_simp
 
 end Corollaries

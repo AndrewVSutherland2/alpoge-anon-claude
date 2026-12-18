@@ -15,8 +15,8 @@ namespace BinaryForms
 variable {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmoduleSystem.{0} K} {k : ℕ}
 
 theorem geOfTendstoEventuallyGtAtTopLe (D : Data M k) (hk : 2 ≤ k) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0)
-    (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) (ξ : ℝ≥0) (hξ : (k : ℝ) - 2 ≤ ξ) (h0 : ξ ≠ 0) (c : SaturatedFiltration M) :
-    D.saturatedFiltration.limUnderCofinite c / ξ ≤ c.isIntegralToSubring g (ξ⁻¹ • D.saturatedFiltration.fiber (onePointMatrix g)) :=
+    (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) (ξ : ℝ≥0) (hξ : (k : ℝ) - 2 ≤ ξ) (h0 : ξ ≠ 0) (c : SaturatedFiltration M) :
+    D.saturatedFiltration.limUnderCofinite c / ξ ≤ c.isIntegralToSubring g (ξ⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector g)) :=
   submoduleInProof_28.geOfTendstoEventuallyGtAtTopLe (hg := hg) (D := D) (hk := hk) (hoff := hoff) (hξ := hξ) (h0 := h0) c
 theorem addBound_2 (hM : M.mass = 1) (D : Data M k) (hk : 2 ≤ k) (g : Matrix (Fin 2) (Fin 2) K) (hg : g.det ≠ 0)
     (hoff : D.subalgebraMvPolynomial (-g 0 1, g 0 0)) (ξ : ℝ≥0) (hξ : (k : ℝ) - 2 ≤ ξ) (h0 : ξ ≠ 0) (z' : M.F) (R' : ℕ)
@@ -24,8 +24,8 @@ theorem addBound_2 (hM : M.mass = 1) (D : Data M k) (hk : 2 ≤ k) (g : Matrix (
     radius x ^ 2 / ξ - dist z'.shiftByNegFirstMoment (ξ⁻¹ • x) * radius x ≤
       (D.h hM).matrixLimUnder g z' R' - z'.firstMoment * ∑ v, (D.z v).firstMoment := by
   intro x
-  have hSLeUniv : D.saturatedFiltration.fiber (onePointMatrix g) = D.ringHomBound (-g 0 1, g 0 0) := D.stepIdentityUnusedVariablesEq hoff
-  have spanUniv_33 : (D.saturatedFiltration.fiber (onePointMatrix g)).firstMoment = ∑ v, (D.z v).firstMoment := D.sumIdentity_3 hoff.1
+  have hSLeUniv : D.saturatedFiltration.fiber (firstRowKernelVector g) = D.ringHomBound (-g 0 1, g 0 0) := D.stepIdentityUnusedVariablesEq hoff
+  have spanUniv_33 : (D.saturatedFiltration.fiber (firstRowKernelVector g)).firstMoment = ∑ v, (D.z v).firstMoment := D.sumIdentity_3 hoff.1
   have key := submoduleInProof_28.distBound_149 (hg := hg) (D := D) (hk := hk) (hoff := hoff) (hξ := hξ) (h0 := h0) hM z'
   rw [SaturatedFiltration.natAbsInlBoundEq hg _ hz, spanUniv_33, hSLeUniv] at key
   change _ ≤ D.saturatedFiltration.matrixLimUnder g z' R' - _

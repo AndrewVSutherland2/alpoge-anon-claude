@@ -78,7 +78,7 @@ private theorem flatEqSubmoduleSystem [DecidableEq ι] [DecidableEq κ] (t : Mat
     flat (rationalImage (matrixInProof_521 t) (directSumSubspace S S')) = S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ t) S' := by
   refine aEqB fun x => ?_
   simp only [arithmeticActionCastRingHom, SubmoduleSystem.Sub.specIffTop, arithmeticActionEqElim_5, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction,
-    SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+    SubmoduleSystem.Sub.directSumIffInl]
   constructor
   · rintro ⟨z, ⟨h1, h2⟩, e⟩
     obtain ⟨e1, rfl⟩ := Sum.elim_eq_iff.1 e
@@ -91,7 +91,7 @@ private theorem evalDistinctIdentity_11 [DecidableEq ι] (S S' : A.M.Sub ι) :
       (fun i => z (.inl i)) + fun i => z (.inr i) := by
     funext i; simp [arithmeticActionEqSum, Fintype.sum_sum_type, Matrix.one_apply]
   refine aEqB fun x => ?_
-  simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.addIff_3, h]
+  simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.addIff_3, h]
   constructor
   · rintro ⟨z, ⟨h1, h2⟩, rfl⟩; exact ⟨_, h1, _, h2, rfl⟩
   · rintro ⟨y, hy, w, hw, rfl⟩; exact ⟨Sum.elim y w, ⟨hy, hw⟩, rfl⟩
@@ -163,7 +163,7 @@ theorem genBot {𝒰 : Set (A.M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, Q Unit U) {S
     rw [SubmoduleSystem.Sub.smulMemMapSmulEq hc]; exact hQ.evalDistinct_15 t' a
   | comap t _ b =>
     obtain ⟨c, t', hc, rfl⟩ := isUnitIdentity_4 t
-    simpa [SubmoduleSystem.Sub.comapSubmoduleIdentity_6 hc] using hQ.submoduleSystemSub_4 t' (hQ.coneInProof_10 _) b
+    simpa [SubmoduleSystem.Sub.comapIdentity_6 hc] using hQ.submoduleSystemSub_4 t' (hQ.coneInProof_10 _) b
 end SubTopSumPermData
 
 end ArithmeticGaussianGeometry

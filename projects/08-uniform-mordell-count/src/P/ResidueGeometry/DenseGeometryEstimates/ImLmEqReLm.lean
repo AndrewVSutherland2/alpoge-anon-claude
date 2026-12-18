@@ -145,7 +145,7 @@ theorem hunifAckMembership (nameInProof_2 : PrimeNeZeroCondition_6) (castSuccInP
         rfl
       have hxv : x v = castAddNatAdd i ⊞₂ castAddNatAdd ⟨i + 1, h⟩ := by rw [hx, hon, matrixInProof_954]
       refine ⟨hxv ▸ hN _ (spanInProof_19.box _ (hmem i) _ (hmem _)), ?_⟩
-      rw [nameInProof_2 isIntegralInProof_185 hm hi', ← SmulBoxMatrixInfixlData.elimInProof spanInProof_19 (hmem i) (hmem _)
+      rw [nameInProof_2 isIntegralInProof_185 hm hi', ← IsPairingAdditiveCone.elimInProof spanInProof_19 (hmem i) (hmem _)
         (SmulBoxSpanDisjointUnionRightData.spanInProof ⟨spanInProof_19.zero, spanInProof_19.smul, spanInProof_19.box⟩ fun a _ => hmem a), hrestImpl, hO', hxv]
     · have hrestImpl : Finset.univ.erase i = O := by
         ext a

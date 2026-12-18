@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulLeOfFgOfLeTheory_2
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulLeOfFgOfLeTheory_2
 
 open MvPolynomial
 
@@ -85,4 +85,4 @@ theorem rangeIdeal [IsNoetherianRing A] (y z : A)
     calc (σ : A) * ((σ : A) * r) * (z - algebraMap L A (χ z)) = (σ : A) * (σ : A) * (r * (z - algebraMap L A (χ z))) := by ring
       _ = _ := by rw [← hc]; ring
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulLeOfFgOfLeTheory_2
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulLeOfFgOfLeTheory_2

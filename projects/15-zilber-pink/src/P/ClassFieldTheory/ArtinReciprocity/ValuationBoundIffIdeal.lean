@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtValuationBound
 import P.ClassFieldTheory.ArtinReciprocity.IdealEqIntermediateField
 import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtRestrictNormal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -15,7 +15,7 @@ noncomputable section
 
 theorem valuationBoundIffIdeal {K M : Type} [Field K] [NumberField K] [Field M]
     [NumberField M] [Algebra K M] [IsGalois K M] (hab : ∀ a b : Gal(M/K), a * b = b * a)
-    (D : Subgroup Gal(M/K)) {p : Ideal (𝓞 K)} (hp : p.IsMaximal) (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K M p) :
+    (D : Subgroup Gal(M/K)) {p : Ideal (𝓞 K)} (hp : p.IsMaximal) (argumentInProof_385 : ¬ IdealIsMaximalCondition K M p) :
     valuationBound_3 K M p ∈ D ↔ ∃ P : Ideal (𝓞 (IntermediateField.fixedField D)), P.IsMaximal ∧
       Ideal.relNorm (𝓞 K) P = p := by
   set F := IntermediateField.fixedField D with hArgIdentity
@@ -23,7 +23,7 @@ theorem valuationBoundIffIdeal {K M : Type} [Field K] [NumberField K] [Field M]
   · intro hF
     obtain ⟨P', hCyclotomic, hIdealExistsMaximalIdealLiesOverOf_3⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 M) p
     have hP' : P'.under (𝓞 K) = p := (Ideal.over_def P' p).symm
-    obtain ⟨h1, -, -⟩ := idealEqIntermediateField hab D hp isDedekindDomainHeightOneSpectrum_8 hF P' hP'
+    obtain ⟨h1, -, -⟩ := idealEqIntermediateField hab D hp argumentInProof_385 hF P' hP'
     exact ⟨P'.under (𝓞 F), Ideal.IsMaximal.under _ P', h1⟩
   · rintro ⟨P, hPmax, hSumMemRange⟩
     have hAsIdealIff : P.under (𝓞 K) = p := by
@@ -48,9 +48,9 @@ theorem valuationBoundIffIdeal {K M : Type} [Field K] [NumberField K] [Field M]
     have hCoeffMembership : Q.under (𝓞 K) = p := by rw [← Ideal.under_under Q (B := 𝓞 F), hQP, hAsIdealIff]
     have : Q.IsPrime := hQmax.isPrime
     obtain ⟨σ, hσ⟩ := IsArithFrobAt.exists_of_isInvariant (𝓞 F) Gal(M/F) Q
-    have hτ := isArithFrobAtValuationBound hab hp isDedekindDomainHeightOneSpectrum_8 Q hCoeffMembership
+    have hτ := isArithFrobAtValuationBound hab hp argumentInProof_385 Q hCoeffMembership
     have hmem := restrictScalarsMemInertia Q σ hσ (valuationBound_3 K M p) hτ
-    rw [hQP, hf, pow_one, inertiaEqBot isDedekindDomainHeightOneSpectrum_8 Q hCoeffMembership, Subgroup.mem_bot,
+    rw [hQP, hf, pow_one, inertiaEqBot argumentInProof_385 Q hCoeffMembership, Subgroup.mem_bot,
       mul_inv_eq_one] at hmem
     rw [← hmem, ← IntermediateField.fixingSubgroup_fixedField D, ← hArgIdentity,
       IntermediateField.mem_fixingSubgroup_iff]
@@ -61,4 +61,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

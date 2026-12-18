@@ -126,7 +126,7 @@ theorem matrixBound_191 {y x u : L2Filtration 𝔏} (hy : y.firstMoment = 0) (hx
     rw [hweqImpl]
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
-    have h := RadialMetricAction.dist_smul_smul_eq_abs_sub (1 - s).toNNReal 1 x
+    have h := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul (1 - s).toNNReal 1 x
     rw [one_smul] at h
     rw [h, Real.coe_toNNReal _ (by linarith), NNReal.coe_one,
       show (1 : ℝ) - s - 1 = -s by ring, abs_neg, abs_of_pos hs0]

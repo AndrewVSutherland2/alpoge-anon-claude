@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NormEqOne
 import P.ClassFieldTheory.ArtinReciprocity.IsCoprimeIffTop
 import P.ClassFieldTheory.ArtinReciprocity.EmbeddingOfIsRealIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -137,4 +137,4 @@ theorem mulNeZeroIdeal_2 (hH : NumberFieldDifferentiableCondition) (h₁ : Numbe
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

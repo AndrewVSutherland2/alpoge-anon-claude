@@ -62,24 +62,24 @@ end FiniteSingletonToExtTheory
 
 open FiniteSingletonToExtTheory in
 theorem matrixIdentityBound_8 (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (E : h.SupportMonomialDataMatrixExtData k), E.H ≤ H → E.subalgebraMvPolynomial (0, 1) →
-    ∀ z : Fin k → h.W.M.F, (∀ v, h.RangeStepCondition (z v)) → -C ≤ matrixIdentity_10 h E (artinLSeriesSubring h z 1) 1 := by
+    ∀ z : Fin k → h.W.M.F, (∀ v, h.RangeStepCondition (z v)) → -C ≤ matrixIdentity_10 h E (truncateFamily h z 1) 1 := by
   obtain ⟨C₁, hC₁, hstepImpl⟩ := matrixIdentityBound_4 h k H
   set K : ℝ := (Fintype.card (Fin k × Fin (2 * 1)) : ℝ) * h.W.M.mass with hK
   have hK0 : 0 ≤ K := mul_nonneg (Nat.cast_nonneg _) (ordNonneg h)
   have hl2Impl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   refine ⟨C₁ * (2 * K) + C₁ * Real.log 2, add_nonneg (mul_nonneg hC₁ (by linarith)) (mul_nonneg hC₁ hl2Impl), ?_⟩
   intro E hE h₀ z hz
-  have hzcImpl : ∀ v, h.RangeStepCondition (artinLSeriesSubring h z 1 v) := fun v => isRatInProof_7 h (hz v) _
-  have h3 := hstepImpl E hE h₀ 1 le_rfl (artinLSeriesSubring h z 1) (fun _ => (0 : h.W.M.F)) (supportMonomialToExt h _ hzcImpl 1)
+  have hzcImpl : ∀ v, h.RangeStepCondition (truncateFamily h z 1 v) := fun v => isRatInProof_7 h (hz v) _
+  have h3 := hstepImpl E hE h₀ 1 le_rfl (truncateFamily h z 1) (fun _ => (0 : h.W.M.F)) (supportMonomialToExt h _ hzcImpl 1)
     (supportMonomialToExt h _ (fun _ => evalEqZero_20 h) 1)
   rw [IteSelfBotTheory.matrixIdentityEqZero_2 h E h₀] at h3
-  have hA := subLeCard_11 h (subInProof_38 h (artinLSeriesSubring h z 1) 1) (subInProof_38 h (fun _ => (0 : h.W.M.F)) 1)
-  have hB := subLeCard_11 h (subInProof_38 h (fun _ => (0 : h.W.M.F)) 1) (subInProof_38 h (artinLSeriesSubring h z 1) 1)
+  have hA := subLeCard_11 h (subInProof_38 h (truncateFamily h z 1) 1) (subInProof_38 h (fun _ => (0 : h.W.M.F)) 1)
+  have hB := subLeCard_11 h (subInProof_38 h (fun _ => (0 : h.W.M.F)) 1) (subInProof_38 h (truncateFamily h z 1) 1)
   rw [inf_comm] at hB
   simp only [Nat.cast_one, mul_one] at h3
-  have hsum : C₁ * ((FiniteMassSubmoduleSystem.rank (subInProof_38 h (artinLSeriesSubring h z 1) 1) - FiniteMassSubmoduleSystem.rank (subInProof_38 h (artinLSeriesSubring h z 1) 1 ⊓ subInProof_38 h (fun _ => (0 : h.W.M.F)) 1)) +
+  have hsum : C₁ * ((FiniteMassSubmoduleSystem.rank (subInProof_38 h (truncateFamily h z 1) 1) - FiniteMassSubmoduleSystem.rank (subInProof_38 h (truncateFamily h z 1) 1 ⊓ subInProof_38 h (fun _ => (0 : h.W.M.F)) 1)) +
       (FiniteMassSubmoduleSystem.rank (subInProof_38 h (fun _ => (0 : h.W.M.F)) 1) -
-        FiniteMassSubmoduleSystem.rank (subInProof_38 h (artinLSeriesSubring h z 1) 1 ⊓ subInProof_38 h (fun _ => (0 : h.W.M.F)) 1))) ≤ C₁ * (2 * K) :=
+        FiniteMassSubmoduleSystem.rank (subInProof_38 h (truncateFamily h z 1) 1 ⊓ subInProof_38 h (fun _ => (0 : h.W.M.F)) 1))) ≤ C₁ * (2 * K) :=
     mul_le_mul_of_nonneg_left (by rw [hK]; linarith) hC₁
   linarith
 

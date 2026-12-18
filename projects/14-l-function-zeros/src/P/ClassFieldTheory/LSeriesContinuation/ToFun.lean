@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ModulusOneIdentityEq
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -77,4 +77,4 @@ theorem toFunBound (c : NumberFieldToFunIdealModulusData K) (J : Ideal (𝓞 K))
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

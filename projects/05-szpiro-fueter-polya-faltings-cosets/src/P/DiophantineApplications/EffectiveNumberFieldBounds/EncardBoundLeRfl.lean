@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open HeightOneSpectrumIsDedekindDomainTheory Filter
+open RationalDistanceHeights Filter
 
 private def subringInProof_185 (b : ℕ) : Finset ℝ :=
   (Finset.range (b + 1) ×ˢ Finset.range (b + 1)).image fun nd ↦ (nd.1 : ℝ) / nd.2

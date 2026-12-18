@@ -135,8 +135,8 @@ theorem hTypesLog : OneMatrixCondition := by
   classical
   intro hTypesInProof matrixCondition_92 hTypes a X L m J ι β _ _ _ x U I P ha hALeL hι hX hJImpl hx hhx hI hdetImpl hP hT hG
   obtain ⟨hG1Impl, hG2Impl⟩ := matrixCondition_92
-  have differentiableOnEqExp : 0 < Real.log X := Real.log_pos (by exact_mod_cast (by omega : 1 < X))
-  have hIdealEqBy : 0 < J := lt_of_lt_of_le (mul_pos (by positivity) differentiableOnEqExp) hT
+  have argumentInProof_397 : 0 < Real.log X := Real.log_pos (by exact_mod_cast (by omega : 1 < X))
+  have hIdealEqBy : 0 < J := lt_of_lt_of_le (mul_pos (by positivity) argumentInProof_397) hT
   rcases isEmpty_or_nonempty β with hβ | hβ
   · exfalso
     have h0 : ComputableFactorialCondition x (matrixEmpty ι) (matrixEmpty ι) (J / a) :=

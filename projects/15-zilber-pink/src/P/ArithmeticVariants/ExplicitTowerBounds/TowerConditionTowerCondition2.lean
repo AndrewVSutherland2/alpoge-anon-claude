@@ -4,7 +4,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerCondition2
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open MvPolynomial NumberField Module Height Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds Arithmetic.AllDegreesForm
 open Arithmetic.AllDegreesForm.UniformVojtaSteps
 open AbcStatement (ht tower)
@@ -46,8 +46,8 @@ def MonotoneConditionExplicitCondition : Prop := NumberFieldLogFinrankCondition 
 def MonotoneConditionExplicitCondition_2 : Prop := ∀ E a G G', MatrixTranslateIsSymmPhaseCases a G G' → PairMvPolynomialCondition_3 G → MvPolynomialCardCondition_8 E →
   AbcStatementPairCondition_3 (fun g => E (2 * (g + 1) ^ 4)) G'
 def MonotoneConditionExplicitCondition_3 : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → PairForm.NumberFieldFinitePlaceCondition_3 → PairForm.PairNumberFieldCondition → IntermediateFieldSubmoduleMatrixData PairMvPolynomialCondition_3 →
-  IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10 → LangCondition_4 → ArithmeticCondition_160 → MonotoneConditionCondition_8 → MonotoneConditionExplicitCondition_2 → MonotoneCondition_5 → TowerCondition →
+  IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10 → BoundedAlgebraicRelation → ArithmeticCondition_160 → MonotoneConditionCondition_8 → MonotoneConditionExplicitCondition_2 → MonotoneCondition_5 → TowerCondition →
   ExplicitInequalitiesImpl.PairMvPolynomialCondition_2 fun g => tower 3 (10 ^ 23 * (g + 1) ^ 60)
 def TowerConditionTowerCondition_2 : Prop := NumberFieldLogFinrankCondition → MonotoneCondition_5 → TowerCondition → ExplicitInequalitiesImpl.NumberFieldExceptionalCondition fun g => tower 3 (10 ^ 26 * (g + 1) ^ 30)
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

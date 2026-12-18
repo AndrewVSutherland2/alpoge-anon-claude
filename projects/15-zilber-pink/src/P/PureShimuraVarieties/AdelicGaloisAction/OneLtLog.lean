@@ -10,9 +10,9 @@ namespace PureShimura.AdelicGaloisAction.hMulEqZero_9
 open Matrix PureShimura.L
 variable {D : Dt} {x y z : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {a : MatrixMvPolynomialCondition D.n ℚ}
 theorem submoduleEqZero_17 (d : D.aevalEqPolynomial U = U) : ∀ a ∈ submoduleInProof_2 U, ∀ z ∈ submoduleInProof_2 (D.cenImpl U), lamNeZero_2 D a z = 0 := fun a m z c => by
-  refine (toBilin'_apply' _ _ _).symm.trans ((submoduleIff (W := LinearMap.ker (toBilin' (isKillingDistinct D.L ℝ) a))).2 (fun w k =>
+  refine (toBilin'_apply' _ _ _).symm.trans ((submoduleIff (W := LinearMap.ker (toBilin' (killingMatrix D.L ℝ) a))).2 (fun w k =>
     (toBilin'_apply' _ _ _).trans ((traceIdentityTraceMulCommEq _ _).trans (valueEqZero_60 (fun x hx => ?_) a m))) c)
-  have : D.aevalEqPolynomial U ≤ LinearMap.ker (toBilin' (isKillingDistinct D.L ℚ) w) := Submodule.span_le.2 (by
+  have : D.aevalEqPolynomial U ≤ LinearMap.ker (toBilin' (killingMatrix D.L ℚ) w) := Submodule.span_le.2 (by
     rintro _ ⟨u, hu, u', -, rfl⟩
     refine (toBilin'_apply' _ _ _).trans ?_
     rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, cenIff.1 k u hu, zero_dotProduct])
@@ -37,8 +37,8 @@ theorem oneLtLog : MvPolynomialSubgroupCondition := fun D => by
   refine ⟨?_, fun y h => ⟨fun a => ⟨fun k => submoduleIff_4.1 (submoduleMembership k) y (subDep_2 h).2.2, fun k =>
     aMemCen (sInf_le ⟨subLinearMap_2 a, yMemSubmodule_10 k⟩)⟩, fun _ => zEqZero_4 h, fun _ => submoduleEqZero_17⟩⟩
   have y0Impl : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
-  obtain ⟨U, -, t0, finsuppStrictBound⟩ := (dimInProof_2 D ⊤ D.y₀).1 (submoduleInfEqRight y0Impl)
-  have w : ∀ y ∈ D.X, y ∈ D.submoduleSubmodule U D.y₀ := fun y m => finsuppStrictBound ▸ ⟨m, yMemSubmodule⟩
+  obtain ⟨U, -, t0, argumentInProof_399⟩ := (dimInProof_2 D ⊤ D.y₀).1 (submoduleInfEqRight y0Impl)
+  have w : ∀ y ∈ D.X, y ∈ D.submoduleSubmodule U D.y₀ := fun y m => argumentInProof_399 ▸ ⟨m, yMemSubmodule⟩
   obtain ⟨tt, logDetGt, -⟩ := (dimInProof_2 D U _).2 t0
   have finrankEqProd : ∀ y V, D.SubSubmoduleCondition V y → (∀ x ∈ D.X, x - y ∈ submoduleInProof_2 V) → D.pp y ≤ submoduleInProof_2 V := fun y V v k b p => by
     obtain ⟨x, -, a, e⟩ := subIff_45 lieInProof_3 lieInProof_6 continuousContinuous v.1 Filter.univ_mem p

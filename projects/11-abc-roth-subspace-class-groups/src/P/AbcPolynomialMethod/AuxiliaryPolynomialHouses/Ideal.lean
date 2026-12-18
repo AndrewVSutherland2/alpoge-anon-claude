@@ -7,9 +7,9 @@ open Arithmetic Arithmetic.Roth Arithmetic.Roth.Subspace
 open _root_.NumberField Arithmetic
 
 def idealInProof_65 {F : Type} [Field F] [NumberField F] {N q : ℕ} (r : ℕ) (T : Finset (FinitePlace F))
-    (submoduleZMod_2 : FinitePlace F → Fin q) (a : FinitePlace F → Fin N → ℕ) (g : Fin q × Fin N) :
+    (argumentInProof_439 : FinitePlace F → Fin q) (a : FinitePlace F → Fin N → ℕ) (g : Fin q × Fin N) :
              Ideal (𝓞 F) :=
-  ∏ v ∈ T.filter (fun v => submoduleZMod_2 v = g.1), v.maximalIdeal.asIdeal ^ (a v g.2 / r)
+  ∏ v ∈ T.filter (fun v => argumentInProof_439 v = g.1), v.maximalIdeal.asIdeal ^ (a v g.2 / r)
 
 theorem mulBoundInProof_350 {c m r : ℕ} (a : ℕ) (hc : 0 < c) (hr : r = c * (m + 1)) :
     (1 - 1 / (c : ℝ)) * a - r ≤ ((r - m : ℕ) : ℝ) * (a / r : ℕ) := by
@@ -74,7 +74,7 @@ theorem addBound_603 (N q d t : ℕ) (hN : 2 ≤ N) (hq : 1 ≤ q) (hd : 1 ≤ d
 
 theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrankCondition_264 kappa26Impl := by
   classical
-  intro N q d t u hN F _ _ hd B _hB T submoduleZMod_2 y _hy a J submoduleZMod_138 submoduleZMod_150 submoduleZMod_140 hordImpl hvalImpl submoduleZMod_139 hJImpl hcTImpl
+  intro N q d t u hN F _ _ hd B _hB T argumentInProof_439 y _hy a J submoduleZMod_138 submoduleZMod_150 submoduleZMod_140 hordImpl hvalImpl submoduleZMod_139 hJImpl hcTImpl
   replace hcTImpl := PLift.up hcTImpl
   have hN1 : 1 ≤ N := by omega
   have hd1Impl : 1 ≤ d := hd ▸ Module.finrank_pos
@@ -82,45 +82,45 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
   have realInProof_33 : (2 : ℝ) ≤ N := by exact_mod_cast hN
   have card : Fintype.card (Fin q × Fin N) = explicitBounds_22 N q t := by simp [explicitBounds_22]
   obtain ⟨v₀⟩ := finitePlace_6 (F := F)
-  have hq : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (fun h => by subst h; exact (submoduleZMod_2 v₀).elim0)
+  have hq : 1 ≤ q := Nat.one_le_iff_ne_zero.mpr (fun h => by subst h; exact (argumentInProof_439 v₀).elim0)
   have wittVector_115 : ∀ v : FinitePlace F, (1 : ℝ) < Ideal.absNorm v.maximalIdeal.asIdeal := fun v => by
     exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm v.maximalIdeal
   have hlg : ∀ v : FinitePlace F, 0 ≤ Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) := fun v =>
     Real.log_nonneg (wittVector_115 v).le
-  have hNUImpl : ∀ g, (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) : ℝ) =
-      ∏ v ∈ T.filter (fun v => submoduleZMod_2 v = g.1), (Ideal.absNorm v.maximalIdeal.asIdeal :
+  have hNUImpl : ∀ g, (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) : ℝ) =
+      ∏ v ∈ T.filter (fun v => argumentInProof_439 v = g.1), (Ideal.absNorm v.maximalIdeal.asIdeal :
           ℝ) ^ (a v g.2 / matrixZModEqProd N q t) := by
     intro g
     simp only [idealInProof_65, map_prod, map_pow, Nat.cast_prod, Nat.cast_pow]
-  have hIdealEqBy_9 : ∀ g, (0 : ℝ) < Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) := by
+  have hIdealEqBy_9 : ∀ g, (0 : ℝ) < Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) := by
     intro g
     rw [hNUImpl]
     exact Finset.prod_pos fun v _ => pow_pos (by linarith [wittVector_115 v]) _
-  have hIdealEqBy_6 : ∀ g, (1 : ℝ) ≤ Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) := by
+  have hIdealEqBy_6 : ∀ g, (1 : ℝ) ≤ Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) := by
     intro g
-    have h : 0 < Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) := by exact_mod_cast hIdealEqBy_9 g
+    have h : 0 < Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) := by exact_mod_cast hIdealEqBy_9 g
     exact_mod_cast h
-  have hZZero : ∀ g, idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g ≠ ⊥ := by
+  have hZZero : ∀ g, idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g ≠ ⊥ := by
     intro g h
     have h1 := hIdealEqBy_9 g
     rw [h, Ideal.absNorm_bot] at h1
     simp at h1
-  have hLogEqFilter : ∀ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) =
-      ∑ v ∈ T.filter (fun v => submoduleZMod_2 v = g.1),
+  have hLogEqFilter : ∀ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) =
+      ∑ v ∈ T.filter (fun v => argumentInProof_439 v = g.1),
       ((a v g.2 / matrixZModEqProd N q t : ℕ) : ℝ) * Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) := by
     intro g
     rw [hNUImpl, Real.log_prod (fun v _ => (pow_pos (by linarith [wittVector_115 v]) _).ne')]
     exact Finset.sum_congr rfl fun v _ => Real.log_pow _ _
-  have hInfinitePlaceEqFinrank : ∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) = ∑ v ∈ T,
+  have hInfinitePlaceEqFinrank : ∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) = ∑ v ∈ T,
       ((∑ i, a v i / matrixZModEqProd N q t : ℕ) : ℝ) * Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) := by
     simp_rw [hLogEqFilter, Nat.cast_sum, Finset.sum_mul]
     rw [Fintype.sum_prod_type_right, Finset.sum_comm (s := T)]
-    exact Finset.sum_congr rfl fun i _ => Finset.sum_fiberwise T submoduleZMod_2 fun v =>
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_fiberwise T argumentInProof_439 fun v =>
       ((a v i / matrixZModEqProd N q t : ℕ) : ℝ) * Real.log (Ideal.absNorm v.maximalIdeal.asIdeal)
-  have hLogEqBy_25 : ∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) ≤ 6 * (d : ℝ) * N * J :=
+  have hLogEqBy_25 : ∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) ≤ 6 * (d : ℝ) * N * J :=
     hInfinitePlaceEqFinrank.trans_le (le_trans (Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_right
       (Nat.cast_le.2 (Finset.sum_le_sum fun i _ => Nat.div_le_self _ _)) (hlg v)) hordImpl)
-  have hLogIdentity_122 : ∀ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) ≤
+  have hLogIdentity_122 : ∀ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) ≤
       6 * (d : ℝ) * N * J := fun g =>
     (Finset.single_le_sum (fun g' _ => Real.log_nonneg (hIdealEqBy_6 g')) (Finset.mem_univ g)).trans hLogEqBy_25
   have hdisc : (0 : ℝ) ≤ Real.log |(discr F : ℝ)| := by
@@ -156,14 +156,14 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
     push_cast at h
     linarith
 
-  have hsg : ∀ g, ∃ x ∈ idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g, x ≠ 0 ∧ ∀ w : InfinitePlace F,
-      w (x : F) ≤ Real.exp (logDiscr_4 F d) * (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) :
+  have hsg : ∀ g, ∃ x ∈ idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g, x ≠ 0 ∧ ∀ w : InfinitePlace F,
+      w (x : F) ≤ Real.exp (logDiscr_4 F d) * (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) :
           ℝ) ^ ((1 : ℝ) / d) :=
-    fun g => finrankPosDiscr d F hd (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) (hZZero g)
+    fun g => finrankPosDiscr d F hd (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) (hZZero g)
   choose mvPolynomialEqDet hUBound_3 hUNeDivNeZero hHu'v using hsg
-  have hIdealEqMul : ∀ g, ∃ m : Ideal (𝓞 F), Ideal.span {mvPolynomialEqDet g} = idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g * m :=
+  have hIdealEqMul : ∀ g, ∃ m : Ideal (𝓞 F), Ideal.span {mvPolynomialEqDet g} = idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g * m :=
       fun g =>
-    Ideal.dvd_iff_le.mpr ((Ideal.span_singleton_le_iff_mem (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)).mpr
+    Ideal.dvd_iff_le.mpr ((Ideal.span_singleton_le_iff_mem (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)).mpr
         (hUBound_3 g))
   choose m hm using hIdealEqMul
   have valueNeZero_140 : ∀ g, m g ≠ ⊥ := by
@@ -185,7 +185,7 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
     (hIdealIdentity_25 g).trans (Ideal.span_singleton_dvd_span_singleton_iff_dvd.mpr
       (Int.cast_dvd_cast _ _ (by rw [hMdefImpl]; exact Finset.dvd_prod_of_mem _ (Finset.mem_univ g))))
   have hnorm : ∀ g, |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| =
-      (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) : ℝ) * Ideal.absNorm (m g) := by
+      (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) : ℝ) * Ideal.absNorm (m g) := by
     intro g
     have h1 := congrArg Ideal.absNorm (hm g)
     rw [Ideal.absNorm_span_singleton, map_mul] at h1
@@ -194,9 +194,9 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
     rw [← h2]
     exact_mod_cast h1
   have hLogEqBy_29 : ∀ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g) ≤ logDiscr_4 F d + Real.log
-      (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) / d := by
+      (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) / d := by
     intro g
-    have hR1 : 1 ≤ Real.exp (logDiscr_4 F d) * (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g) :
+    have hR1 : 1 ≤ Real.exp (logDiscr_4 F d) * (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g) :
         ℝ) ^ ((1 : ℝ) / d) :=
       one_le_mul_of_one_le_of_one_le (Real.one_le_exp hS0)
           (Real.one_le_rpow (hIdealEqBy_6 g) (by positivity))
@@ -209,19 +209,19 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
   have hLogDiscrEqBy_3 : ∀ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g) ≤ logDiscr_4 F d + 6 * N * J := by
     intro g
     have h1 := hLogEqBy_29 g
-    have h2 : Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) / d ≤ 6 * N * J := by
+    have h2 : Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) / d ≤ 6 * N * J := by
       rw [div_le_iff₀ (by positivity)]
       linarith [hLogIdentity_122 g]
     linarith
   have hLogDiscrEqBy_5 : ∑ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g) ≤ explicitBounds_22 N q t * logDiscr_4 F d + 6 * N * J := by
-    have h1 : (∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g))) / d ≤ 6 * N * J := by
+    have h1 : (∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g))) / d ≤ 6 * N * J := by
       rw [div_le_iff₀ (by positivity)]
       linarith [hLogEqBy_25]
     calc ∑ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g) ≤ ∑ g, (logDiscr_4 F d + Real.log
-          (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) / d) :=
+          (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) / d) :=
           Finset.sum_le_sum fun g _ => hLogEqBy_29 g
       _ = explicitBounds_22 N q t * logDiscr_4 F d + (∑ g, Real.log
-          (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g))) / d := by
+          (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g))) / d := by
           rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, card, Finset.sum_div,
             nsmul_eq_mul]
       _ ≤ _ := by linarith
@@ -235,8 +235,8 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
       Real.log_le_log hpos (le_max_right _ _)
     rw [hnorm, Real.log_mul (hIdealEqBy_9 g).ne' (by linarith [hIdealIdentity_34 g])] at h2
     have h3 := mul_le_mul_of_nonneg_left (hLogEqBy_29 g) (by positivity : (0 : ℝ) ≤ d)
-    have h4 : (d : ℝ) * (logDiscr_4 F d + Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) / d) =
-        d * logDiscr_4 F d + Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) := by
+    have h4 : (d : ℝ) * (logDiscr_4 F d + Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) / d) =
+        d * logDiscr_4 F d + Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) := by
       field_simp
     linarith
   have hMeasureLeAdd : Real.log (M : ℝ) ≤ explicitBounds_22 N q t * d * logDiscr_4 F d := by
@@ -259,7 +259,7 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
   have hrel : ∀ (g : Fin q) (i : Fin N) (b : Fin (N - 1)), ∃ z : 𝓞 F,
       (M : 𝓞 F) ^ matrixZModEqProd N q t * ∑ j, B g i j * y b j = mvPolynomialEqDet (g, i) ^ matrixZModEqProd N q t * z := by
     intro g i b
-    have presheafInProof_2 : idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a (g, i) ^ matrixZModEqProd N q t ∣ Ideal.span
+    have presheafInProof_2 : idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a (g, i) ^ matrixZModEqProd N q t ∣ Ideal.span
         {∑ j, B g i j * y b j} := by
       unfold idealInProof_65
       rw [← Finset.prod_pow]
@@ -272,13 +272,13 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
       · intro v hvImpl
         obtain ⟨hvT, hValuationIdentity_4⟩ := Finset.mem_filter.mp hvImpl
         apply maximalIdealDvdIdeal
-        have hf : submoduleZMod_2 v = g := hValuationIdentity_4
+        have hf : argumentInProof_439 v = g := hValuationIdentity_4
         have h1 := hvalImpl v hvT i b
         rw [hf] at h1
-        have hArithmeticRothEqSum : arithmeticRoth_3 B g i (fun j => ((y b j : 𝓞 F) : F)) =
+        have argumentInProof_229 : matrixFormValue B g i (fun j => ((y b j : 𝓞 F) : F)) =
             ((∑ j, B g i j * y b j : 𝓞 F) : F) := by
-          simp only [arithmeticRoth_3, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
-        rw [hArithmeticRothEqSum] at h1
+          simp only [matrixFormValue, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
+        rw [argumentInProof_229] at h1
         have castHomIdentity : a v i / matrixZModEqProd N q t * matrixZModEqProd N q t ≤ a v i := Nat.div_mul_le_self _ _
         exact h1.trans (inv_anti₀ (pow_pos (by linarith [wittVector_115 v]) _)
             (pow_le_pow_right₀ (wittVector_115 v).le castHomIdentity))
@@ -288,17 +288,17 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
     have hdivImpl : Ideal.span {mvPolynomialEqDet (g, i) ^ matrixZModEqProd N q t} ∣
         Ideal.span {(M : 𝓞 F) ^ matrixZModEqProd N q t * ∑ j, B g i j * y b j} := by
       rw [← Ideal.span_singleton_pow, hm (g, i), mul_pow, ← Ideal.span_singleton_mul_span_singleton,
-        mul_comm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a (g, i) ^ _)]
+        mul_comm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a (g, i) ^ _)]
       exact mul_dvd_mul hIdealEqBy_10 presheafInProof_2
     exact Ideal.span_singleton_dvd_span_singleton_iff_dvd.mp hdivImpl
   choose matrixInProof_43 hyyImpl using hrel
   have hW : ∀ v : FinitePlace F, ∃ f, v (((M ^ explicitBounds_21 N q t : ℤ) : 𝓞 F) : F) ≤
       v ((∏ f' ∈ Finset.univ.erase f, ∏ i, mvPolynomialEqDet (f', i) ^ explicitBounds_11 N q t : 𝓞 F) : F) := by
     intro v
-    refine ⟨submoduleZMod_2 v, ?_⟩
+    refine ⟨argumentInProof_439 v, ?_⟩
     rw [← Finset.prod_product' (f := fun f' i => mvPolynomialEqDet (f', i) ^ explicitBounds_11 N q t)]
-    generalize hs : Finset.univ.erase (submoduleZMod_2 v) ×ˢ (Finset.univ : Finset (Fin N)) = s
-    have hnot : ¬ (∏ g ∈ s, idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g ^ explicitBounds_11 N q t) ≤ v.maximalIdeal.asIdeal := by
+    generalize hs : Finset.univ.erase (argumentInProof_439 v) ×ˢ (Finset.univ : Finset (Fin N)) = s
+    have hnot : ¬ (∏ g ∈ s, idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g ^ explicitBounds_11 N q t) ≤ v.maximalIdeal.asIdeal := by
       intro hle
       obtain ⟨g, hg, hle'⟩ := (Ideal.IsPrime.prod_le v.maximalIdeal.isPrime).mp hle
       have hvImpl := vMemS v _ _ (Ideal.IsPrime.le_of_pow_le hle')
@@ -307,11 +307,11 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
     obtain ⟨z, hzUImpl, hzPImpl⟩ := SetLike.not_le_iff_exists.mp hnot
     apply idealMemSpanSingletonLe v z _ _ hzPImpl
     have e1 : ∀ g, Ideal.span {mvPolynomialEqDet g ^ explicitBounds_11 N q t} =
-        idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g ^ explicitBounds_11 N q t * m g ^ explicitBounds_11 N q t := by
+        idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g ^ explicitBounds_11 N q t * m g ^ explicitBounds_11 N q t := by
       intro g
       rw [← Ideal.span_singleton_pow, hm g, mul_pow]
     have hdivImpl : Ideal.span {∏ g ∈ s, mvPolynomialEqDet g ^ explicitBounds_11 N q t} ∣
-        (∏ g ∈ s, idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g ^ explicitBounds_11 N q t) * Ideal.span
+        (∏ g ∈ s, idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g ^ explicitBounds_11 N q t) * Ideal.span
             {((M ^ explicitBounds_21 N q t : ℤ) : 𝓞 F)} := by
       rw [← Ideal.prod_span_singleton]
       simp_rw [e1]
@@ -452,7 +452,7 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
             rw [hMulLeJ, mul_one]
         _ = (‖φ ((matrixInProof_43 g i b : 𝓞 F) : F)‖ * c0 ^ matrixZModEqProd N q t) * E := by ring
         _ ≤ Q * E := mul_le_mul_of_nonneg_right hQ' (by linarith)
-    have differentiableOnEqExp := logBound_109 (matrixInProof_43 g i b) (Q * E)
+    have argumentInProof_397 := logBound_109 (matrixInProof_43 g i b) (Q * E)
         (one_le_mul_of_one_le_of_one_le hQ1Impl hE1) hGenIdentity
     have hLogIdentity_98 : Real.log (Q * E) = matrixZModEqProd N q t * Real.log M + (Real.log N + (Real.log (maxHouse B) +
         (1 + 1 / (8 * (N : ℝ))) * J)) + matrixZModEqProd N q t * (((d : ℝ) - 1) * modularFormCard.varLocalHeight (mvPolynomialEqDet (g, i))) := by
@@ -466,7 +466,7 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
         Real.log_pow, Real.log_mul (ne_of_gt (by linarith)) hBe.ne',
             Real.log_mul (ne_of_gt (by linarith)) (Real.exp_pos _).ne',
         Real.log_exp, Real.log_exp]
-    rw [hLogIdentity_98] at differentiableOnEqExp
+    rw [hLogIdentity_98] at argumentInProof_397
     have k1Impl : (matrixZModEqProd N q t : ℝ) * Real.log M ≤ matrixZModEqProd N q t * (explicitBounds_22 N q t * d * logDiscr_4 F d) :=
       mul_le_mul_of_nonneg_left hMeasureLeAdd (Nat.cast_nonneg _)
     have k2Impl : Real.log N ≤ N := (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
@@ -494,7 +494,7 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
       Real.log_prod fun v _ => (one_pos.trans (wittVector_115 v)).ne'
     have h1 : (1 - 1 / (48 * N * (t + 1))) * logIdeal_7 T a - N * matrixZModEqProd N q t * Real.log (idealAbsNorm T) ≤
         ((matrixZModEqProd N q t - explicitBounds_10 N q t : ℕ) : ℝ) * ∑ g,
-            Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) := by
+            Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) := by
       rw [hInfinitePlaceEqFinrank, hT, logIdeal_7, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
           ← Finset.sum_sub_distrib]
       refine Finset.sum_le_sum fun v _ => ?_
@@ -513,7 +513,7 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
       simp only [explicitBounds_41, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one] at h
       rw [le_div_iff₀ (by positivity)]
       linarith only [h, le_mul_of_one_le_left hJ0Impl hdR]
-    have h5 : ∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T submoduleZMod_2 a g)) ≤
+    have h5 : ∑ g, Real.log (Ideal.absNorm (idealInProof_65 (matrixZModEqProd N q t) T argumentInProof_439 a g)) ≤
         ∑ g, Real.log |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| := Finset.sum_le_sum fun g _ => by
       rw [hnorm]
       exact Real.log_le_log (hIdealEqBy_9 g) (le_mul_of_one_le_right (hIdealEqBy_9 g).le (hIdealIdentity_34 g))

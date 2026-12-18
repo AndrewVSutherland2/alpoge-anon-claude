@@ -1,5 +1,5 @@
 module
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 
 @[expose] public section
@@ -168,7 +168,7 @@ theorem matrixGe (hγ : IsWindowRangeWeight p γ) (hE : IsUniformLocal E) (a : F
   have span : Span _ (S.aevalNeIdeal γ n a E) _ :=
     Span.spanInProof fun (j : Fin n) _ => .smul (a j) (.gen (S := fun x y =>
       ∃ j ≤ n, x = S.G γ n j E ∧ y = digitFiltration D n (low γ j) E) ⟨j + 1, j.2, rfl, rfl⟩)
-  obtain ⟨δ, hδ, e⟩ := G.submoduleSystemMembership span
+  obtain ⟨δ, hδ, e⟩ := G.mem_of_span span
   exact ⟨δ, hδ, e ▸ G.genRefl span⟩
 
 end PrimePowerFiltrationSystem

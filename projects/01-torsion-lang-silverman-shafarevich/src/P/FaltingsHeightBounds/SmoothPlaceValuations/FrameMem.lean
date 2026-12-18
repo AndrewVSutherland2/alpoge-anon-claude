@@ -125,22 +125,22 @@ private lemma ValuationValuationSubringIsLocalData.valuationLeMul (D : Valuation
     rw [Valuation.mem_valuationSubring_iff] at hc ⊢; rw [D.hAlgebraMapIdentity_6]; exact hc
   let valuationSubringAlgebraMap_8 : s.v.valuationSubring →+* w.valuationSubring := (algebraMap AlgebraicClosureCarrier Ω).restrict _ _ fun c hc => by
     rw [Valuation.mem_valuationSubring_iff] at hc ⊢; rw [D.hAlgebraMapIdentity_7]; exact hc
-  let artinLSeriesFilter : Fin g → v.valuationSubring := fun i => ⟨T i, D.hOneBound_21 i⟩
+  let argumentInProof_135 : Fin g → v.valuationSubring := fun i => ⟨T i, D.hOneBound_21 i⟩
   let mapDomainEqDegree : Fin g → w.valuationSubring := fun i => ⟨t i, D.hOneBound_20 i⟩
-  have eT : ((MvPolynomial.eval₂ φv artinLSeriesFilter P' : v.valuationSubring) : F) =
+  have eT : ((MvPolynomial.eval₂ φv argumentInProof_135 P' : v.valuationSubring) : F) =
       MvPolynomial.aeval T (MvPolynomial.map s.v.valuationSubring.subtype P') := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_map]
-    exact MvPolynomial.eval₂_comp_left v.valuationSubring.subtype φv artinLSeriesFilter P'
+    exact MvPolynomial.eval₂_comp_left v.valuationSubring.subtype φv argumentInProof_135 P'
   have etaleLam : ((MvPolynomial.eval₂ valuationSubringAlgebraMap_8 mapDomainEqDegree P' : w.valuationSubring) : Ω) =
       MvPolynomial.aeval t (MvPolynomial.map s.v.valuationSubring.subtype P') := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_map]
     exact MvPolynomial.eval₂_comp_left w.valuationSubring.subtype valuationSubringAlgebraMap_8 mapDomainEqDegree P'
   have hvImpl : MvPolynomial.aeval T (MvPolynomial.map s.v.valuationSubring.subtype P') ∈ v.valuationSubring :=
-    eT ▸ (MvPolynomial.eval₂ φv artinLSeriesFilter P').2
+    eT ▸ (MvPolynomial.eval₂ φv argumentInProof_135 P').2
   have hw : MvPolynomial.aeval t (MvPolynomial.map s.v.valuationSubring.subtype P') ∈ w.valuationSubring :=
     etaleLam ▸ (MvPolynomial.eval₂ valuationSubringAlgebraMap_8 mapDomainEqDegree P').2
   refine ⟨hvImpl, hw, ?_⟩
-  have submatrixEqMul : (⟨_, hvImpl⟩ : v.valuationSubring) = MvPolynomial.eval₂ φv artinLSeriesFilter P' := Subtype.ext eT.symm
+  have submatrixEqMul : (⟨_, hvImpl⟩ : v.valuationSubring) = MvPolynomial.eval₂ φv argumentInProof_135 P' := Subtype.ext eT.symm
   have kw : (⟨_, hw⟩ : w.valuationSubring) = MvPolynomial.eval₂ valuationSubringAlgebraMap_8 mapDomainEqDegree P' := Subtype.ext etaleLam.symm
   rw [submatrixEqMul, kw, MvPolynomial.eval₂_comp_left, MvPolynomial.eval₂_comp_left]
   congr 1
@@ -337,7 +337,7 @@ public theorem frameMem : FilterConditionFreeRingCondition_3 := by
   let iooCarrier : F ≃ₐ[K] IntermediateField.adjoin K {y} :=
     IntermediateField.topEquiv.symm.trans (IntermediateField.equivOfEq hIntermediateFieldEqTop_9.symm)
   let bindEqAlgebraMap : F →ₐ[K] Ω := (pb.lift _ hgen).comp iooCarrier.toAlgHom
-  have hValueEqZero_18 : ∀ k : K, bindEqAlgebraMap (algebraMap K F k) = a₀ k := fun k => bindEqAlgebraMap.commutes k
+  have argumentInProof_421 : ∀ k : K, bindEqAlgebraMap (algebraMap K F k) = a₀ k := fun k => bindEqAlgebraMap.commutes k
   have hby : bindEqAlgebraMap y = z := by
     have h : iooCarrier y = pb.gen := by
       apply Subtype.ext
@@ -348,9 +348,9 @@ public theorem frameMem : FilterConditionFreeRingCondition_3 := by
     { bindEqAlgebraMap.toRingHom with
       commutes' := fun c => by
         show bindEqAlgebraMap (algebraMap AlgebraicClosureCarrier F c) = algebraMap AlgebraicClosureCarrier Ω c
-        rw [IsScalarTower.algebraMap_apply AlgebraicClosureCarrier K F c, hValueEqZero_18]
+        rw [IsScalarTower.algebraMap_apply AlgebraicClosureCarrier K F c, argumentInProof_421]
         exact a₀.commutes c }
-  have haK : ∀ k : K, a (algebraMap K F k) = a₀ k := hValueEqZero_18
+  have haK : ∀ k : K, a (algebraMap K F k) = a₀ k := argumentInProof_421
   have hay : a y = z := hby
   have hring : ∀ x ∈ Subring.closure (insert y {x ∈ Set.range (algebraMap K F) | v x ≤ 1}),
       ∃ (nodeInProof : v.valuationSubring) (cardSubmodule : w.valuationSubring), (nodeInProof : F) = x ∧ (cardSubmodule : Ω) = a x ∧

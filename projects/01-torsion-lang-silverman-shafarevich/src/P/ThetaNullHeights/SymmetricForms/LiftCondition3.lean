@@ -367,21 +367,21 @@ public theorem liftCondition_118 : LiftCondition_18 := by
       have differentiableAtInProof_33 := hG.1
       have hE : Fintype.card E ≤ G^[0] s := by simp; omega
       have hg0 : g ≤ G^[0] s := by simp; omega
-      have hEE := differentiableAtInProof_33.mulLeMax hE hE
-      have hgg := differentiableAtInProof_33.mulLeMax hg0 hg0
+      have hEE := differentiableAtInProof_33.mul_le_iterate_succ hE hE
+      have hgg := differentiableAtInProof_33.mul_le_iterate_succ hg0 hg0
       have hn1 : Fintype.card τ ≤ G^[0 + 1] s := hng.trans (by rw [sq]; exact hgg)
-      have hpowImpl := differentiableAtInProof_33.derivIdealSheafIterate_pow_le hEE hn1
+      have hpowImpl := differentiableAtInProof_33.pow_le_iterate_succ hEE hn1
       have h3 : ∀ x, x ≤ G^[2] s → x ≤ G^[3] s := fun x hx => differentiableAtInProof_33.up hx (by norm_num)
       have hX1 := differentiableAtInProof_33.powBoundInProof_54 s
       have hPowEqPowLePowRight_42 := h3 _ hpowImpl
       have hn3 := h3 _ (differentiableAtInProof_33.up hn1 (by norm_num))
       have hg3 := h3 _ (differentiableAtInProof_33.up (show g ^ 2 ≤ G^[0 + 1] s by rw [sq]; exact hgg) (by norm_num))
-      have hk3 : k ≤ G^[3] s := hKLeG.trans ((show g ≤ s by omega).trans (differentiableAtInProof_33.bLePow 3 s))
+      have hk3 : k ≤ G^[3] s := hKLeG.trans ((show g ≤ s by omega).trans (differentiableAtInProof_33.le_iterate 3 s))
       have h6Impl : 6 * G^[3] s ≤ G^[3] s * G^[3] s := Nat.mul_le_mul_right _ (by omega)
       have hsum : 2 * Fintype.card τ + 1 + (Fintype.card E * Fintype.card E) ^ Fintype.card τ + 2 + g ^ 2 + k ≤
           G^[3] s * G^[3] s := by omega
-      have ecInProof_2 := differentiableAtInProof_33.mulLeMax (le_refl (G^[3] s)) (le_refl (G^[3] s))
-      have hLeReflIdentity_3 := differentiableAtInProof_33.mulLeMax (differentiableAtInProof_33.up (le_refl (G^[3] s)) (by norm_num : 3 ≤ 3 + 1)) ecInProof_2
+      have ecInProof_2 := differentiableAtInProof_33.mul_le_iterate_succ (le_refl (G^[3] s)) (le_refl (G^[3] s))
+      have hLeReflIdentity_3 := differentiableAtInProof_33.mul_le_iterate_succ (differentiableAtInProof_33.up (le_refl (G^[3] s)) (by norm_num : 3 ≤ 3 + 1)) ecInProof_2
       exact hG.le ((Nat.mul_le_mul hk3 hsum).trans hLeReflIdentity_3) (by norm_num)
     · have hsub : (fun q : Fin (4 * g ^ 4) × Fin g => ∑ e, C (H e q.2) * X (q.1, e)) ∘ Prod.map ε id =
           mvPolynomialInProof_50 (κ := Fin (4 * g ^ 4)) H ε := rfl

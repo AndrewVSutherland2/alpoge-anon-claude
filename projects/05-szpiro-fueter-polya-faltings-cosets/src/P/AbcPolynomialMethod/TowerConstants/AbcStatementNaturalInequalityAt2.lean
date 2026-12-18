@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
+import P.AbcPolynomialMethod.TowerConstants.CriterionBudgetAndTowerSteps
 import P.GaussianGeometryMethod.DependencyMatrices.ConstantMConditionAuxiliary
 import P.AbcPolynomialMethod.TowerConstants.Below
 
@@ -8,7 +8,7 @@ theorem cardCondition_60 : CardCondition_10 E.RuleSystemTransfer.maxSubmoduleCon
   fun _ _ hT hτ hι hn => E.RuleSystemTransfer.cardLeRfl E.RuleSystemTransfer.filterInProof_2 hT hτ hι hn
 
 section
-variable (hL : AbcStatementRelativeInequalityAt) (hH : CardConditionCondition_2) (hF : AbcStatementRelativeInequalityAt_5) (hT : LamIdentityAbcStatementCondition)
+variable (hL : CoprimeCriterionBudgetOfRuleBudget) (hH : CardConditionCondition_2) (hF : AbcStatementRelativeInequalityAt_5) (hT : LamIdentityAbcStatementCondition)
 include hL hH hF
 
 theorem cardConditionArithmetic : CardCondition_6 IntegerPrimeVanishingCriterion towerConstantsSize := hH _ (hL _ cardCondition_60)
@@ -20,7 +20,7 @@ include hT
 
 theorem abcStatementStrictBound (d t : ℕ) : AbcStatement.RelativeInequalityAt d (1 / (t + 1)) (lamIdentity_11 d t) ∧
     lamIdentity_11 d t < AbcStatement.tower 3 (10 ^ 5 * 2 ^ d * (t + 2)) :=
-  ⟨abcStatementRelativeInequalityAt_6 hL hH hF d t, (hT d t).trans_le (E.LamIdentityAbcStatementCondition.monotoneTower 3 (Nat.sub_le _ _))⟩
+  ⟨abcStatementRelativeInequalityAt_6 hL hH hF d t, (hT d t).trans_le (E.ConstantTowerBounds.monotoneTower 3 (Nat.sub_le _ _))⟩
 
 theorem abcStatementNaturalInequalityAt_2 (hN : AbcStatementTowerCondition_5) (n : ℕ) :
     AbcStatement.NaturalInequalityAt (1 / (n + 1)) (AbcStatement.tower 4 (2 * 10 ^ 5 * (n + 2)) : ℕ) := by

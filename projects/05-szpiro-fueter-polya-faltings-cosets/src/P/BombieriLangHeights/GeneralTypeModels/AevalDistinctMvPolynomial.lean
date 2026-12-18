@@ -171,7 +171,7 @@ theorem aevalDistinctMvPolynomial : CharZeroGenCondition_3 := by
       rw [← hj]
       exact (Classical.choose_spec h).symm
     · simp only [intermediateFieldMemAdjoinSimple_2, h, ↓reduceDIte, reduceCtorEq] at hj
-  have hValueNeZero_17 : ∀ j, ξ j ≠ Sum.inr 0 := by
+  have argumentInProof_430 : ∀ j, ξ j ≠ Sum.inr 0 := by
     intro j
     by_cases h : j ∈ Set.range e
     · simp only [intermediateFieldMemAdjoinSimple_2, h, ↓reduceDIte, ne_eq, Sum.inr.injEq]
@@ -212,7 +212,7 @@ theorem aevalDistinctMvPolynomial : CharZeroGenCondition_3 := by
   have hPderivIdentity_9 : ∀ q, pderiv (Sum.inr (Sum.inr 0)) (Ψ q) = 0 := by
     intro q
     rw [hIcoIdentity_3]
-    simp [hValueNeZero_17]
+    simp [argumentInProof_430]
   have hPderivIdentity_11 : ∀ l q, pderiv (Sum.inr (Sum.inr l.succ)) (Ψ q) = Ψ (pderiv (e l) q) := by
     intro l q
     rw [hIcoIdentity_3, Finset.sum_eq_single (e l)]

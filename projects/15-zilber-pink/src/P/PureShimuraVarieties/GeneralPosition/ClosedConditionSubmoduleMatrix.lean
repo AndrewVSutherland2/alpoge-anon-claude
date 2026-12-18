@@ -50,7 +50,7 @@ theorem arithmeticActionIdentity_20 {Γ : Subgroup (memPts D.n)} {γ} (g : γ �
   (by rintro _ ⟨δ, a, z, b, rfl⟩; exact ⟨δ * γ⁻¹, mul_mem a (inv_mem g), _, ⟨z, b, rfl⟩, by rw [← TorCondition.arithmeticActionIdentity, inv_mul_cancel_right]⟩)
 theorem fMembership_7 {Γ : Subgroup (memPts D.n)} {γ} (g : γ ∈ Γ) {S : Set (MatrixMvPolynomialCondition D.n ℝ)} (h : x ∈ fixedFieldMemIcc Γ S) : arithmeticAction γ x ∈ fixedFieldMemIcc Γ S :=
   let ⟨δ, a, z, b, e⟩ := h; ⟨γ * δ, mul_mem g a, z, b, by rw [TorCondition.arithmeticActionIdentity, e]⟩
-theorem normBoundInProof_59 (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (h : D.SubSubmoduleCondition U y) (a : x ∈ fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)) : ∃ V, D.SubSubmoduleCondition V x ∧
+theorem normBoundInProof_59 (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (h : D.SubSubmoduleCondition U y) (a : x ∈ fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)) : ∃ V, D.SubSubmoduleCondition V x ∧
     fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule V x) = fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y) ∧ (D.valuationPrimes U y → D.valuationPrimes V x) ∧ ∀ N, D.MatrixSubmoduleCondition U N → D.MatrixSubmoduleCondition V N := by
   obtain ⟨γ, g, z, b, rfl⟩ := a
   have auImpl := (((lv D 3).1 γ).1 g).1
@@ -97,9 +97,9 @@ theorem powBoundInProof_11 {a b d e : ℕ} (d0 : 0 < d) (c : ℕ) : (a * d ^ e +
   exact Nat.pow_le_pow_left (Nat.add_le_add_left (Nat.le_mul_of_pos_right _ (pow_pos d0 e)) _) c
 
 def ClosedConditionSubmoduleMatrix (S : EvenAevalIdentityValuationData) (D : Dt) : Prop := ∀ V, SiegelModularVarieties.F.Subvariety D.X (isHomogeneousIdentity ((S.C D).θ 3)) V → {Q | PrimrecConstCondition D.subMembershipSubalgebra V Q}.Finite
-theorem baseThreePos_3 (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (p3Impl : SiegelModularVarieties.F.subIff) (a0 : ModelSpecCondition_7) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition)
+theorem baseThreePos_3 (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (p3Impl : SiegelModularVarieties.F.subIff) (a0 : ModelSpecCondition_7) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition)
     (dimInProof_2 : F.LieValuationPrimesCondition) (dimInProof_5 : F.LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (lieClosure : F.LieClosureCondition) (fkImpl : F.IsCompactRelBoundCondition) (t0 : F.LieArithmeticActionCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (al : CharZeroFamCondition)
-    (rangeLeStar : NumberFieldSubmoduleCondition) (sc : IsDomainFiniteTypeCondition) (finsuppStrictBound : G.BaseConditionSubmoduleCondition) (ge : G.IdealMvPolynomialCondition_8) (m0 : modelInProof_2) (pt : SubmoduleSubmoduleCondition_2) (t1 : LieCastCondition) (t2 : T2Impl) (t3Impl : SpanBoundArithmeticActionCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition)
+    (rangeLeStar : NumberFieldSubmoduleCondition) (sc : IsDomainFiniteTypeCondition) (argumentInProof_399 : G.BaseConditionSubmoduleCondition) (ge : G.IdealMvPolynomialCondition_8) (m0 : modelInProof_2) (pt : SubmoduleSubmoduleCondition_2) (t1 : LieCastCondition) (t2 : T2Impl) (t3Impl : SpanBoundArithmeticActionCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition)
     (powBoundInProof_10 : PrimesSubCondition) (S : EvenAevalIdentityValuationData) (ofRealIdentity : SubalgebraFinrankCondition_5 S D) : ClosedConditionSubmoduleMatrix S D := fun V v => by
   obtain ⟨B, hζ⟩ := (S.C D).base 3 three_pos dvd_rfl
   obtain ⟨s1, s2⟩ := t0 D 3 _ _ _ three_pos dvd_rfl B rfl
@@ -118,7 +118,7 @@ theorem baseThreePos_3 (n1 : SiegelModularVarieties.F.submoduleMatrix) (kronecke
     ⟨((e * M + 2) ^ c₁ + (M + 2)) ^ c₂, 1 * c₁ * c₂, fun Q q d x hx g => ?_⟩
   obtain ⟨U₂, y₂, hThreePos, e₂⟩ := (s1 Q).1 q.1.1
   have ws : G.submoduleInProof_61 D 3 Q := ⟨U₂, y₂, submoduleSpanInduction hThreePos, e₂⟩
-  obtain ⟨U, u, y, n, i⟩ := ge Q (sInfDim n1 (kroneckerMapEqTrace _ _ _ _ _ B.model).1 (finsuppStrictBound D 3 _ _ _ three_pos dvd_rfl B).1 ⟨⟨ws, q.1.2⟩, by
+  obtain ⟨U, u, y, n, i⟩ := ge Q (sInfDim n1 (kroneckerMapEqTrace _ _ _ _ _ B.model).1 (argumentInProof_399 D 3 _ _ _ three_pos dvd_rfl B).1 ⟨⟨ws, q.1.2⟩, by
     rintro _ ⟨⟨U, y, n, rfl⟩, t⟩ l
     obtain ⟨z, z1Impl, z2Impl⟩ := closure_nonempty_iff.1 ⟨_, (lieClosure D).2.2 U₂ y₂ hThreePos⟩
     obtain ⟨W, n', e', -⟩ := normBoundInProof_59 lv dimInProof_2 mulVecLinArithmeticAction n (l (e₂.ge (TorCondition.xInclusion _ _ z1Impl)))
@@ -160,9 +160,9 @@ theorem baseThreePos_3 (n1 : SiegelModularVarieties.F.submoduleMatrix) (kronecke
   omega
 
 open mvPolynomialInProof_2 in
-theorem subMembership (n1 : SiegelModularVarieties.F.submoduleMatrix) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (lv : F.CanonicalHeightsImpl) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition)
+theorem subMembership (n1 : SiegelModularVarieties.F.submoduleMatrix) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (lv : F.MemCongruenceSubgroupIff) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition)
     (fr : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (sp : mvPolynomialInProof_2.SubringCharZeroCondition_3) (isUnitEqMul : InlIdentityUnivCondition) (S : EvenAevalIdentityValuationData) (h : ∀ D, ClosedConditionSubmoduleMatrix S D) : CardDimCondition := by
-  suffices k : ∀ (D : Dt) Γ, DimCondition D.L D.y₀ Γ → ∀ V, Subvariety D.L D.y₀ Γ V → {Q | PrimrecConstCondition (Special D.L D.y₀ Γ) V Q}.Finite ∧
+  suffices k : ∀ (D : Dt) Γ, Arithmetic D.L D.y₀ Γ → ∀ V, Subvariety D.L D.y₀ Γ V → {Q | PrimrecConstCondition (Special D.L D.y₀ Γ) V Q}.Finite ∧
       ∀ T, Special D.L D.y₀ Γ T → T ⊆ V → ∃ Q, PrimrecConstCondition (Special D.L D.y₀ Γ) V Q ∧ T ⊆ Q from
     fun n L J Γ m ar => ⟨isUnitEqMul n L J Γ m ar, k ⟨n, L, J, m⟩ Γ ar⟩
   intro D Γ ar V v

@@ -2,8 +2,8 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.IsHomogeneousHomogeneou
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
-open MvPolynomial Module ValuationHeightToolkit ProjectiveDynamics DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory
+open MvPolynomial Module ValuationHeightToolkit ProjectiveDynamics DynamicalSmallPoints.PreimageHeightDrop
 noncomputable section
 variable {L : Type} [Field L] {N : ℕ}
 
@@ -61,4 +61,4 @@ theorem matrixNeZero_18 {n m : ℕ} (g : Fin n → ModelEmbZetaZetaData L N) (hg
     exact hNeInProof hzeroImpl
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
+end DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory

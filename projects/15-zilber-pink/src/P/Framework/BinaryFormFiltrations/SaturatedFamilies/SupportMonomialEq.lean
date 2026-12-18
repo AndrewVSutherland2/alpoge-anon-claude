@@ -37,8 +37,8 @@ theorem matrixEqOne_2 (s : OnePoint K) : (toZeroMatrix s).det = 1 := by
   cases s <;> simp [toZeroMatrix, Matrix.det_fin_two]
 theorem valueNeZero_4 (s : OnePoint K) : homogeneousCoords s ≠ 0 := by
   cases s <;> simp [homogeneousCoords, Prod.ext_iff]
-theorem onePointAddNegEqZeroEq (s : OnePoint K) : onePointMatrix (toZeroMatrix s) = homogeneousCoords s ∨ onePointMatrix (toZeroMatrix s) = -homogeneousCoords s := by
-  cases s <;> simp [onePointMatrix, toZeroMatrix, homogeneousCoords]
+theorem onePointAddNegEqZeroEq (s : OnePoint K) : firstRowKernelVector (toZeroMatrix s) = homogeneousCoords s ∨ firstRowKernelVector (toZeroMatrix s) = -homogeneousCoords s := by
+  cases s <;> simp [firstRowKernelVector, toZeroMatrix, homogeneousCoords]
 theorem matrixIff_5 (v s : OnePoint K) :
     toZeroMatrix v 0 0 * (homogeneousCoords s).1 + toZeroMatrix v 0 1 * (homogeneousCoords s).2 = 0 ↔ v = s := by
   cases v <;> cases s <;> simp [toZeroMatrix, homogeneousCoords, add_neg_eq_zero, eq_comm]
@@ -72,7 +72,7 @@ private theorem xEqZero_34 {q : K[X]} (hq : q ≠ 0) {e m : ℕ} (hm : q.natDegr
   rw [(mul_eq_zero.1 h0).resolve_left hq]; funext; simp [ValInjValAddNatTheory.prodGt]
 theorem submoduleSystemSub_5 {q : K[X]} (hq : q ≠ 0) (e m : ℕ) (hm : q.natDegree ≤ m) :
     SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (polyMulMatrix q e (e + m)) ⊥ = ⊥ :=
-  SubmoduleSystem.Sub.comapSubmoduleEqBot_4 (xEqZero_34 hq hm)
+  SubmoduleSystem.Sub.comapEqBot_4 (xEqZero_34 hq hm)
 theorem submoduleSystemSub_2 {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (monomialRow p (e + 1)) ⊥ = SubmoduleSystem.Sub.map (linearMulMatrix p.2 (-p.1) e) ⊤ := by
   have hl : C p.2 * X + C (-p.1) ≠ 0 := fun h => hp (Prod.ext (by simpa using congrArg (coeff · 0) h)
@@ -95,7 +95,7 @@ theorem submoduleSystemSub_2 {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     · exact ⟨Pi.single 0 (c () / p.2 ^ e), funext fun ⟨⟩ => by simp [monomialRow]; field_simp⟩
   have hs : ∀ y, (linearMulMatrix p.2 (-p.1) e).mulVec y = 0 → y = 0 := fun y hy =>
     xEqZero_34 hl natDegree_linear_le y (by rwa [matrixIdentity_30] at hy)
-  exact SubmoduleSystem.Sub.comapSubmoduleEqTop_2 h0 (ValInjValAddNatTheory.xIdentity_61 h0 hs ht (by simp))
+  exact SubmoduleSystem.Sub.comap_bot_eq_map_top_of_exact h0 (ValInjValAddNatTheory.xIdentity_61 h0 hs ht (by simp))
 theorem matrixInProof_160 {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) K) (hg : ∀ v, (g v).det ≠ 0)
     (matrixInProof_15 : Pairwise fun v w => g v 0 0 * g w 0 1 ≠ g v 0 1 * g w 0 0) (q : Fin k → ℕ) (e : ℕ) :
     let J : Matrix (Σ v, Fin (q v)) (Fin (e + ∑ v, q v)) K := fun i j => matrixInProof_66 (g i.1) (q i.1) _ i.2 j
@@ -117,7 +117,7 @@ theorem matrixInProof_160 {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) K) (hg
     rw [Matrix.mulVec_mulVec] at this
     simpa [Matrix.mulVec_single] using this
   exact ⟨SubmoduleSystem.Sub.subEqTop_10 (ValInjValAddNatTheory.surjectiveMulVec_2 hex (by simp)),
-    SubmoduleSystem.Sub.comapSubmoduleEqTop_2 h0 hex⟩
+    SubmoduleSystem.Sub.comap_bot_eq_map_top_of_exact h0 hex⟩
 
 namespace Frobenius
 variable (Λ : Frobenius K)
@@ -127,8 +127,8 @@ theorem sIdentity_7 (f : ℕ) (s : OnePoint K) : Λ.down f (Λ.up f s) = s := by
   cases s <;> simp [up, down, (Function.LeftInverse.iterate Λ.φ.symm_apply_apply f) _]
 @[simp] theorem sIdentity_9 (s : OnePoint K) : Λ.down 0 s = s := by
   cases s <;> simp [down]
-@[simp] theorem ackMembershipEqS (f : ℕ) (s : OnePoint K) : (ackMembership K).down f s = s := by
-  cases s <;> simp [down, ackMembership]
+@[simp] theorem ackMembershipEqS (f : ℕ) (s : OnePoint K) : (identity K).down f s = s := by
+  cases s <;> simp [down, identity]
 theorem addIdentity_84 (f : ℕ) (s : OnePoint K) : Λ.up 1 (Λ.down (f + 1) s) = Λ.down f s := by
   have h : ∀ x, Λ.φ (Λ.φ.symm^[f] (Λ.φ.symm x)) = Λ.φ.symm^[f] x := fun x => by
     rw [← Function.iterate_succ_apply, Function.iterate_succ_apply', RingEquiv.apply_symm_apply]

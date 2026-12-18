@@ -68,8 +68,8 @@ theorem finrankFinrankPos_8 : NumberFieldExpCondition_7 := by
     · exact h
     · rw [← h, zero_pow finrank_pos.ne'] at hpowImpl
       exact absurd hpowImpl (not_le.mpr (inv_pos.mpr hD))
-  have differentiableOnEqExp := Real.log_le_log (inv_pos.mpr hD) hpowImpl
-  rw [Real.log_inv, Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (inv_pos.mpr hD) hpowImpl
+  rw [Real.log_inv, Real.log_pow] at argumentInProof_397
   rw [← Real.exp_log hh, Real.exp_le_exp, cfInProof, ← neg_div, div_le_iff₀ hd]
   linarith
 

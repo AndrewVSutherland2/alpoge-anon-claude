@@ -221,11 +221,11 @@ theorem natDegreeEqAlgebraMap (N : Finset (OnePoint k)) (hN : N.card = 3) (e : O
     rw [hP, natDegree_mul hh hp] at hNatDegreeLeN
     exact hNatDegreeLeN
   have hNatDegreeEqPolynomial : h.natDegree ≤ d := by
-    by_cases rEqZero : f = 0
-    · have hg0 : g ≠ 0 := fun hg0 => hFG ⟨by rw [hF, rEqZero, mul_zero], by rw [hG, hg0, mul_zero]⟩
+    by_cases argumentInProof_438 : f = 0
+    · have hg0 : g ≠ 0 := fun hg0 => hFG ⟨by rw [hF, argumentInProof_438, mul_zero], by rw [hG, hg0, mul_zero]⟩
       have := hdegImpl hG differentiableAtInProof_33 hg0
       omega
-    · have := hdegImpl hF finiteDimensionalInProof_43 rEqZero
+    · have := hdegImpl hF finiteDimensionalInProof_43 argumentInProof_438
       omega
   have coeffInProof_54 : ∀ {P p : k[X]}, P = h * p → P.natDegree ≤ d → h.natDegree + p.natDegree ≤ d := by
     intro P p hP hNatDegreeLeN

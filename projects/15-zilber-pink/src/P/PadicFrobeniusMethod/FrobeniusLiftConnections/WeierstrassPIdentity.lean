@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SubmoduleConditionCondition
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.FixesCentralizer
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LagrangeMemOfMemErase
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.CoprimeInvEqRightInv
 

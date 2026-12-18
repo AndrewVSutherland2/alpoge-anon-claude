@@ -31,7 +31,7 @@ theorem abcStatementSharpInequalityAt_2 (bGt : MonotoneConditionCondition) (gate
     (symbols : MvPolynomialEffectiveFormCondition)
     (algebraicIndependentGtIdeal : SharpInequalityReduction.ArithmeticSubmoduleMatrixCondition_2 SharpInequalityReduction.ArithmeticSubmoduleMatrixCondition_2.arithmeticSubmoduleMatrix_3) (zero :
         SharpInequalityReduction.NumberFieldFinrankCondition_28 SharpInequalityReduction.arithmeticSubmoduleMatrix_4) :
-    (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (FinalStage.abcStatementSharpInequalityAll d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
+    (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (FinalStage.iteratedSizeConstant d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
   computableCurves integerSimple bGt gate symbols algebraicIndependentGtIdeal zero SharpInequalityReduction.monoInProof_8
 
 end ExplicitBounds.NumberFieldAbc.MvPolynomialReflMoveIntegerCases

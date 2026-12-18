@@ -8,7 +8,7 @@ noncomputable section
 
 namespace ArtinLSeries.LeEdivIffMulLeIteCondEqFalseTheory
 
-theorem scalarColumnImageNeZero {η β₀ : ℝ} {ψ : ℕ → ℕ} {s : ℕ} (hη : 0 < η)
+theorem bounds_of_stepFunction_ne_zero {η β₀ : ℝ} {ψ : ℕ → ℕ} {s : ℕ} (hη : 0 < η)
     (hz : ∀ j : ℕ, β₀ < ((j : ℝ) + 1) * η → ψ j = 0) {u : ℝ}
     (h : polyInProof η (fun j => (ψ j : ℝ)) s u ≠ 0) :
     (s : ℝ) * η ≤ u ∧ u < s * η + β₀ ∧ ∃ j, ψ j ≠ 0 := by
@@ -23,7 +23,7 @@ theorem scalarColumnImageNeZero {η β₀ : ℝ} {ψ : ℕ → ℕ} {s : ℕ} (h
     exact ⟨h1, by linarith, _, hj⟩
   · exact absurd rfl h
 
-theorem scalarColumnImageNonneg (η : ℝ) (ψ : ℕ → ℕ) (s : ℕ) (u : ℝ) : 0 ≤ polyInProof η (fun j => (ψ j : ℝ)) s u := by
+theorem stepFunction_nonneg (η : ℝ) (ψ : ℕ → ℕ) (s : ℕ) (u : ℝ) : 0 ≤ polyInProof η (fun j => (ψ j : ℝ)) s u := by
   unfold polyInProof; split_ifs <;> positivity
 
 theorem polyEqM (η : ℝ) (ψ : ℕ → ℕ) (s : ℕ) (u : ℝ) : ∃ m : ℕ, polyInProof η (fun j => (ψ j : ℝ)) s u = m := by
@@ -31,7 +31,7 @@ theorem polyEqM (η : ℝ) (ψ : ℕ → ℕ) (s : ℕ) (u : ℝ) : ∃ m : ℕ,
   · exact ⟨_, rfl⟩
   · exact ⟨0, by simp⟩
 
-theorem scalarColumnImageLeAdd {η : ℝ} {ψ : ℕ → ℕ} {s M : ℕ} (hM : ∀ j, ψ j ≤ M) (u : ℝ) :
+theorem stepFunction_le {η : ℝ} {ψ : ℕ → ℕ} {s M : ℕ} (hM : ∀ j, ψ j ≤ M) (u : ℝ) :
     polyInProof η (fun j => (ψ j : ℝ)) s u ≤ M := by
   unfold polyInProof; split_ifs
   · show ((ψ _ : ℕ) : ℝ) ≤ M
@@ -133,7 +133,7 @@ theorem maxIdentity_49 {G : Type*} [Group G] [Fintype G] {η' L : ℝ} (hη : 0 
       (⌈L / η'⌉ ≤ k + 1 ∧ (k + 1 - ⌈L / η'⌉) / (logInProof_59 η' : ℤ) = i) := by
     rw [eA, eA]
     generalize (i : ℤ) * (logInProof_59 η' : ℤ) = colIdentityMemValuationSubring at *
-    generalize ((i : ℤ) + 1) * (logInProof_59 η' : ℤ) = BinaryPolynomialImpl at *
+    generalize ((i : ℤ) + 1) * (logInProof_59 η' : ℤ) = argumentInProof_136 at *
     omega
   have hB : (L ≤ k * η' ∧ (k + 1) * η' ≤ 2 * L) ↔ (L ≤ ((k + 1 : ℤ) : ℝ) * η' ∧ (((k + 1 : ℤ) : ℝ) + 1) * η' ≤ 2 * L) := by
     rw [eB, eB]; omega

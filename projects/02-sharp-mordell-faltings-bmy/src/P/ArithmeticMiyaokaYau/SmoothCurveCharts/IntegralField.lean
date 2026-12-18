@@ -55,10 +55,10 @@ def BijectiveOfRealCondition (m : ℕ) {n : ℕ} (s : Fin n → K) : Prop :=
 
 variable [NumberField E]
 
-def UnivRelativeInequalityAtCondition {n : ℕ} (B : Fin n → Subalgebra (𝓞 E) K) (θ : Fin n → K) : Prop := (∀ i, SubalgebraFinFiniteTypeIntegralData d (B i) (θ i)) ∧
+def LogChartAtlas {n : ℕ} (B : Fin n → Subalgebra (𝓞 E) K) (θ : Fin n → K) : Prop := (∀ i, SubalgebraFinFiniteTypeIntegralData d (B i) (θ i)) ∧
   ∀ W : ValuationSubring K, SmoothCurve.Over (𝓞 E) W → ∃ i, (B i : Set K) ⊆ W
 
-def PrimeSubfieldCondition_32 : Prop := ∃ (n : ℕ) (B : Fin n → Subalgebra (𝓞 E) K) (θ : Fin n → K), UnivRelativeInequalityAtCondition d B θ
+def PrimeSubfieldCondition_32 : Prop := ∃ (n : ℕ) (B : Fin n → Subalgebra (𝓞 E) K) (θ : Fin n → K), LogChartAtlas d B θ
 
 def CardSubmoduleCondition (t : K) (m : ℕ) (h : ℝ) : Prop := ∀ (n : ℕ) (s : Fin n → K) (γ : InfinitePlace E → Matrix (Fin n) (Fin n) E)
   (γ' : FinitePlace E → Matrix (Fin n) (Fin n) E), BijectiveOfRealCondition d m s →
@@ -72,7 +72,7 @@ def integerNatural {E K : Type} [Field E] [NumberField E] [Field K] [Algebra E K
     (s : Fin n → K) (t : K) : ℝ :=
   Real.log (index M s) - ∑ σ : E →+* ℂ, Real.log (matrixDet_10 m (embeddingInProof_2 σ m s t)).toReal
 
-def cardCharZero : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ _ f i => ∀ d : Derivation E C.field C.field, d ≠ 0 → ∀ U δ h,
+def cardCharZero : Prop := ForAllModels fun {E A} _ _ _ _ C _ _ f i => ∀ d : Derivation E C.field C.field, d ≠ 0 → ∀ U δ h,
   IsChart f U δ → ∃ (B : Subalgebra A C.field) (θ : C.field), (B : Set C.field) = .range (restrictImpl C i U h) ∧
     SubalgebraFinFiniteTypeIntegralData d B θ ∧ ∀ a, d (restrictImpl C i U h a) = restrictImpl C i U h (δ a) * θ
 
@@ -91,7 +91,7 @@ def SubalgebraValuationSubringCondition : Prop := NumberFieldDerivationCondition
     LogImpl d' O m (φ * algebraMap K K' θ ^ m) → φ ∈ Submodule.span O (algebraMap K K' '' B)
 
 def PrimeSubfieldCondition_3 : Prop := DerivationTranscendentalCondition fun {E K} _ _ _ _ d _ m => ∀ φ,
-  (∀ (n : ℕ) (B : Fin n → _) θ, UnivRelativeInequalityAtCondition d B θ → (∀ i, φ / θ i ^ m ∈ B i) → φ ∈ iffLinearIndependentSubmodule d m) ∧
+  (∀ (n : ℕ) (B : Fin n → _) θ, LogChartAtlas d B θ → (∀ i, φ / θ i ^ m ∈ B i) → φ ∈ iffLinearIndependentSubmodule d m) ∧
     ∀ (B : Subalgebra (𝓞 E) K) θ, SubalgebraFinFiniteTypeIntegralData d B θ → φ ∈ iffLinearIndependentSubmodule d m → φ / θ ^ m ∈ B
 
 def ArithmeticSchemeSettingCondition_34 : Prop := DerivationTranscendentalCondition fun {E K} _ _ _ _ d _ m => ∃ (n : ℕ) (s : Fin n → K), BijectiveOfRealCondition d m s
@@ -132,7 +132,7 @@ def BoundedDegreeCondition_16 : Prop := SchemeBranchSmoothCurveIntegralData → 
 def BoundedDegreeCondition_6 : Prop := SchemeBranchSmoothCurveIntegralData → SubalgebraValuationSubringCondition
 def LiftConeConditionCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → NumberFieldFinitePlaceCondition_24 → SubalgebraValuationSubringCondition → PrimeSubfieldCondition_3
 def BoundedDegreeMvPolynomialCondition : Prop := SchemeBranchSmoothCurveIntegralData → ArithmeticSchemeSettingCondition_34
-def ArithmeticCondition_38 : Prop := SchemeBranchSmoothCurveIntegralData → PrimeSubfieldCondition_3 → ArithmeticSchemeSettingCondition_34 → BoundedDegreeImpl → ModelSubmoduleCondition
+def ArithmeticCondition_38 : Prop := SchemeBranchSmoothCurveIntegralData → PrimeSubfieldCondition_3 → ArithmeticSchemeSettingCondition_34 → LocallyBoundedSubmoduleFG → ModelSubmoduleCondition
 def FinrankConditionCutOutInWeight : Prop := SchemeBranchSmoothCurveIntegralData → ValuationSubringSmoothCurveCondition → IsOpenValuationConditionCondition → ProjectiveVarietiesCondition_2
 def MvPolynomialCardCarrierCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → SubalgebraValuationSubringCondition → ModelValuationSubringCondition → PrimeSubfieldCondition_3 → ValuationSubringSubmoduleCondition_2
 def MvPolynomialCardCarrierCondition : Prop := SchemeBranchSmoothCurveIntegralData → mvPolynomialInProof_6
@@ -142,8 +142,8 @@ def IntegralPointsCondition_5 : Prop := AlgebraMapIdealCondition
 def IntegralPointsCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → MvPolynomialElimCondition
 def IntegralPointsCondition : Prop := SchemeBranchSmoothCurveIntegralData → EtaleCoordinatesSourceCondition
 def IntegralPointsCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → AlgebraMapIdealCondition → SchemeSpecCondition_3 → ValuationSubringIsDiscreteCondition_2
-def IntegralPointsCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → PointsImpl → NumberFieldSmoothCurveCondition_25
-def IntegralPointsCondition_7 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → PointsImpl → EtaleCoordinatesSourceCondition → ValuationSubringIsDiscreteCondition_2 → NumberFieldSmoothCurveCondition_25 → NumberFieldSmoothCurveCondition_18
+def IntegralPointsCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → NonSmoothPointsEmbedNodes → NumberFieldSmoothCurveCondition_25
+def IntegralPointsCondition_7 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → NonSmoothPointsEmbedNodes → EtaleCoordinatesSourceCondition → ValuationSubringIsDiscreteCondition_2 → NumberFieldSmoothCurveCondition_25 → NumberFieldSmoothCurveCondition_18
 def LocConditionCondition_3 : Prop := NodeIdentities → NumberFieldSmoothCurveCondition_18 → LocCondition → MatrixConditionFinrankCondition
 
 end Arithmetic.Parshin.SchemeSetting

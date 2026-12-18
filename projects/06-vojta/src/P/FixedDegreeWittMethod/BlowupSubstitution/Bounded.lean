@@ -97,61 +97,61 @@ def HeightLogHeightCondition_3 {γ Φ B : Type} {s : ℕ} (𝓜 : ModelInProof �
           Real.log ‖τ (𝓜.val c t ϑ (𝓜.primrecGtUnpair_2 βi))‖ →
         ValuationSubmonoidCondition κ m J t
 
-def DenMvPolynomialCondition_6 (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
+def DenMvPolynomialCondition_6 (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
   ∀ (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Fintype φ] [Nonempty σ] (n k g m : ℕ), 0 < n → 0 < k →
     n + k + Fintype.card α + Fintype.card β + Fintype.card σ + Fintype.card φ ≤ g →
-    DenMvPolynomialCondition_8 α β σ φ n k (zilberPinkHeightsIdentity g) m (finrankBound_3 g m) (finrankBound_3 g m)
-def CardFinrankBoundCondition (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
+    DenMvPolynomialCondition_8 α β σ φ n k (argumentInProof_168 g) m (finrankBound_3 g m) (finrankBound_3 g m)
+def CardFinrankBoundCondition (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
   ∀ (σ ν ζ φ : Type) [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ] (n k g m : ℕ), 0 < n → 0 < k →
     n + k + Fintype.card σ + Fintype.card ν + Fintype.card ζ + Fintype.card φ ≤ g →
-    MvPolynomialClsCondition σ ν ζ φ n k (zilberPinkHeightsIdentity g) m (finrankBound_3 g m) (finrankBound_3 g m)
-def AlgInfinitePlaceCondition_4 (logInProof : ℕ → ℕ → ℕ) (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
+    MvPolynomialClsCondition σ ν ζ φ n k (argumentInProof_168 g) m (finrankBound_3 g m) (finrankBound_3 g m)
+def AlgInfinitePlaceCondition_4 (logInProof : ℕ → ℕ → ℕ) (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
   ∀ (δ n : ℕ) (γ σ ν η ζ φ : Type) [Fintype γ] [Fintype σ] [Fintype ν] [Fintype η] [Fintype ζ] [Fintype φ]
     (𝒜 : AlgImpl γ (σ ⊕ ν) η ζ φ) (infinitePlaceInProof k g m : ℕ), 0 < n → 0 < k → 𝒜.W.natDegree ≤ δ → (∀ f i, (𝒜.idealMvPolynomial f i).natDegree ≤ δ) →
     δ + n + infinitePlaceInProof + k + Fintype.card γ + Fintype.card σ + Fintype.card ν + Fintype.card η + Fintype.card ζ +
-      Fintype.card φ ≤ g → BoundedDegreeModelCondition g 𝒜 → HeightLogHeightCondition_5 𝒜 δ n (logInProof δ n) infinitePlaceInProof k (zilberPinkHeightsIdentity g) m (finrankBound_3 g m) (finrankBound_3 g m)
-def ModelCardCondition (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
+      Fintype.card φ ≤ g → BoundedDegreeModelCondition g 𝒜 → HeightLogHeightCondition_5 𝒜 δ n (logInProof δ n) infinitePlaceInProof k (argumentInProof_168 g) m (finrankBound_3 g m) (finrankBound_3 g m)
+def ModelCardCondition (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
   ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : ModelInProof γ s Φ B) (k g m : ℕ), 0 < s → 0 < k →
     s + k + Fintype.card γ + Fintype.card Φ + Fintype.card B ≤ g → CardBoundedDegreeCondition g 𝓜 →
-    HeightLogHeightCondition_3 𝓜 k (zilberPinkHeightsIdentity g) m (finrankBound_3 g m) (finrankBound_3 g m)
+    HeightLogHeightCondition_3 𝓜 k (argumentInProof_168 g) m (finrankBound_3 g m) (finrankBound_3 g m)
 
 theorem iffIff_26 : PrimeCharPCondition_148 ↔ ∀ s n k : ℕ, 0 < n → ∃ t : ℕ, ∀ a : ℕ, ∃ κ E k' : ℕ, PrimeCharPCondition_163 s n k t a κ E k' :=
   Iff.rfl
 
-variable {logInProof : ℕ → ℕ → ℕ} {zilberPinkHeightsIdentity : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ}
+variable {logInProof : ℕ → ℕ → ℕ} {argumentInProof_168 : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ}
 
-theorem DenMvPolynomialCondition_6.trueGt (h : DenMvPolynomialCondition_6 zilberPinkHeightsIdentity finrankBound_3) : NumberFieldFinrankCondition_6 :=
+theorem DenMvPolynomialCondition_6.trueGt (h : DenMvPolynomialCondition_6 argumentInProof_168 finrankBound_3) : NumberFieldFinrankCondition_6 :=
   fun α β σ φ _ _ _ _ _ n k hn hk => ⟨_, fun m => ⟨_, _, h α β σ φ n k _ m hn hk le_rfl⟩⟩
 
-theorem CardFinrankBoundCondition.valuationBound_13 (h : CardFinrankBoundCondition zilberPinkHeightsIdentity finrankBound_3) : submoduleSubmodule_2 :=
+theorem CardFinrankBoundCondition.valuationBound_13 (h : CardFinrankBoundCondition argumentInProof_168 finrankBound_3) : submoduleSubmodule_2 :=
   fun σ ν ζ φ _ _ _ _ n k hn hk => ⟨_, fun m => ⟨_, _, h σ ν ζ φ n k _ m hn hk le_rfl⟩⟩
 
-theorem AlgInfinitePlaceCondition_4.logInfinitePlace (h : AlgInfinitePlaceCondition_4 logInProof zilberPinkHeightsIdentity finrankBound_3) : AlgInfinitePlaceCondition := by
+theorem AlgInfinitePlaceCondition_4.logInfinitePlace (h : AlgInfinitePlaceCondition_4 logInProof argumentInProof_168 finrankBound_3) : AlgInfinitePlaceCondition := by
   intro δ n hn
   refine ⟨logInProof δ n, fun γ σ ν η ζ φ _ _ _ _ _ _ 𝒜 infinitePlaceInProof k hk hW hm => ?_⟩
   obtain ⟨g, hg, hb⟩ := ((eventually_ge_atTop (δ + n + infinitePlaceInProof + k + Fintype.card γ + Fintype.card σ + Fintype.card ν +
     Fintype.card η + Fintype.card ζ + Fintype.card φ)).and (atTopInProof_31 𝒜)).exists
   exact ⟨_, fun m => ⟨_, _, h δ n γ σ ν η ζ φ 𝒜 infinitePlaceInProof k g m hn hk hW hm hg hb⟩⟩
 
-theorem ModelCardCondition.mvPolynomialEqEval_2 (h : ModelCardCondition zilberPinkHeightsIdentity finrankBound_3) : ModelHeightCondition := by
+theorem ModelCardCondition.mvPolynomialEqEval_2 (h : ModelCardCondition argumentInProof_168 finrankBound_3) : ModelHeightCondition := by
   intro γ Φ B _ _ _ s 𝓜 k hs hk
   obtain ⟨g, hg, hb⟩ := ((eventually_ge_atTop (s + k + Fintype.card γ + Fintype.card Φ + Fintype.card B)).and
     (atTopInProof_35 𝓜)).exists
   exact ⟨_, fun m => ⟨_, _, h γ Φ B s 𝓜 k g m hs hk hg hb⟩⟩
 
 def finrankBoundSize (size : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) (g m : ℕ) : ℕ := (finrankBound_3 (size g) m + 1) * size g
-def EffectiveFormLiftCondition_3 (zilberPinkHeightsIdentity : ℕ → ℕ) (size : ℕ → ℕ → ℕ) : Prop :=
-  ∀ B : ℕ → ℕ, CardCondition_5 B → DenMvPolynomialCondition_6 zilberPinkHeightsIdentity fun g m => (B (size g m) + 1) * size g m
+def EffectiveFormLiftCondition_3 (argumentInProof_168 : ℕ → ℕ) (size : ℕ → ℕ → ℕ) : Prop :=
+  ∀ B : ℕ → ℕ, CardCondition_5 B → DenMvPolynomialCondition_6 argumentInProof_168 fun g m => (B (size g m) + 1) * size g m
 def FinrankBoundSizeCondition (size : ℕ → ℕ) : Prop :=
-  ∀ (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), DenMvPolynomialCondition_6 zilberPinkHeightsIdentity finrankBound_3 → CardFinrankBoundCondition (zilberPinkHeightsIdentity ∘ size) (finrankBoundSize size finrankBound_3)
+  ∀ (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), DenMvPolynomialCondition_6 argumentInProof_168 finrankBound_3 → CardFinrankBoundCondition (argumentInProof_168 ∘ size) (finrankBoundSize size finrankBound_3)
 def FinrankBoundLogCondition (logInProof : ℕ → ℕ → ℕ) (size : ℕ → ℕ) : Prop :=
-  ∀ (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), CardFinrankBoundCondition zilberPinkHeightsIdentity finrankBound_3 → AlgInfinitePlaceCondition_4 logInProof (zilberPinkHeightsIdentity ∘ size) (finrankBoundSize size finrankBound_3)
+  ∀ (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), CardFinrankBoundCondition argumentInProof_168 finrankBound_3 → AlgInfinitePlaceCondition_4 logInProof (argumentInProof_168 ∘ size) (finrankBoundSize size finrankBound_3)
 def FinrankBoundLogCondition_2 (logInProof : ℕ → ℕ → ℕ) (size : ℕ → ℕ) : Prop :=
-  ∀ (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), AlgInfinitePlaceCondition_4 logInProof zilberPinkHeightsIdentity finrankBound_3 → ModelCardCondition (zilberPinkHeightsIdentity ∘ size) (finrankBoundSize size finrankBound_3)
+  ∀ (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), AlgInfinitePlaceCondition_4 logInProof argumentInProof_168 finrankBound_3 → ModelCardCondition (argumentInProof_168 ∘ size) (finrankBoundSize size finrankBound_3)
 
 theorem sizeGtAdd {B : ℕ → ℕ} {naturalInProof_92 : ℕ → ℕ → ℕ} {size₁ size₂ sizeCardCondition : ℕ → ℕ} (hB : CardCondition_5 B)
-    (h₀ : EffectiveFormLiftCondition_3 zilberPinkHeightsIdentity naturalInProof_92) (h₁ : FinrankBoundSizeCondition size₁) (h₂ : FinrankBoundLogCondition logInProof size₂) (h₃ : FinrankBoundLogCondition_2 logInProof sizeCardCondition) :
-    ModelCardCondition (((zilberPinkHeightsIdentity ∘ size₁) ∘ size₂) ∘ sizeCardCondition) (finrankBoundSize sizeCardCondition (finrankBoundSize size₂ (finrankBoundSize size₁
+    (h₀ : EffectiveFormLiftCondition_3 argumentInProof_168 naturalInProof_92) (h₁ : FinrankBoundSizeCondition size₁) (h₂ : FinrankBoundLogCondition logInProof size₂) (h₃ : FinrankBoundLogCondition_2 logInProof sizeCardCondition) :
+    ModelCardCondition (((argumentInProof_168 ∘ size₁) ∘ size₂) ∘ sizeCardCondition) (finrankBoundSize sizeCardCondition (finrankBoundSize size₂ (finrankBoundSize size₁
       fun g m => (B (naturalInProof_92 g m) + 1) * naturalInProof_92 g m))) :=
   h₃ _ _ (h₂ _ _ (h₁ _ _ (h₀ B hB)))
 

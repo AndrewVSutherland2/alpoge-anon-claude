@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.GeneralPosition.YU
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix Complex
 open Lie (colIdentity)
 open E (snocLast DualCondition PushLamCondition)
@@ -86,10 +86,10 @@ def SubgroupZModYUConditionCondition : Prop := LieAlgebraIsKillingCondition → 
 def YUConditionSubgroupZModCondition : Prop := EncArrCondition → LieValuationPrimesCondition_2 → YUCondition → CoreConditionSpanInsertCondition → AdelicGaloisAction.ValuationPrimesExpSymCondition → Top.MatrixSubmoduleCondition_3 → TopCanonicalHeightsCondition S → CanonicalHeightsLieCondition S
 def SubringContainsSpecialLinear_7 : Prop := LieAlgebraIsKillingCondition → SubmoduleSpanCondition_45 → NumberFieldSubringCondition → EncArrCondition → ValuationSubringComapCondition → CastGtCardCondition → SubfieldOverCondition → SubmoduleAdjoinCondition → CoreConditionCondition → AdelicGaloisAction.DerivationCondition_3 → MulFinTwoEtaFinTwoTheory.SubalgebraSubmoduleCondition S → E.ratFuncAlgebraicClosure S → SubalgebraSubfieldCondition S →
   CanonicalHeightsLieCondition S → SubfieldSubringCondition S
-def SubmoduleYPairConditionCondition : Prop := EncArrCondition → E.EqvSymCondition → E.PrimeMatrixCondition_10 → MulFinTwoEtaFinTwoTheory.TopPrimeCondition → E.NumberFieldPrimeCondition S → E.SubalgebraNumberFieldCondition S → E.SubMembershipValuationCondition S → E.SubmoduleValuationSubringCondition S → CastGtCardCondition → CanonicalHeightsLieCondition S → SubfieldSubringCondition S → TorsionPointsIsOfFinAddOrder S
+def SubmoduleYPairConditionCondition : Prop := EncArrCondition → E.ChebotarevBound → E.PrimeMatrixCondition_10 → MulFinTwoEtaFinTwoTheory.TopPrimeCondition → E.NumberFieldPrimeCondition S → E.SubalgebraNumberFieldCondition S → E.SubMembershipValuationCondition S → E.SubmoduleValuationSubringCondition S → CastGtCardCondition → CanonicalHeightsLieCondition S → SubfieldSubringCondition S → TorsionPointsIsOfFinAddOrder S
 def CompleteSpaceCondition_2 : Prop := LieAlgebraIsKillingCondition → ValuationSubringComapCondition → SubfieldSubringCondition S → TorsionPointsIsOfFinAddOrder S → ContainsSpecialLinearNcardCondition S
 def ExtCondition : Prop := ValuationSubringComapCondition → CastGtCardCondition → TorsionPointsIsOfFinAddOrder S → SubmoduleValuationSubringCondition S
 def AddSubgroupCondition_9 : Prop := ValuationSubringComapCondition → CastGtCardCondition → SubfieldOverCondition → SubmoduleAdjoinCondition → IsCompactSpanBoundCondition → AdelicGaloisAction.ValuationPrimesExpSymCondition → E.subalgebraInProof_25 S → SubalgebraSubfieldCondition S → SubfieldSubringCondition S → TorsionPointsIsOfFinAddOrder S → ContainsSpecialLinearNcardCondition S → AddSubgroupFamCondition S
 def FullConditionSubmonoidCondition : Prop := CastGtCardCondition → E.subalgebraInProof_25 S → SubmoduleValuationSubringCondition S → AddSubgroupFamCondition S → Top.SubmoduleCondition_17 S
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

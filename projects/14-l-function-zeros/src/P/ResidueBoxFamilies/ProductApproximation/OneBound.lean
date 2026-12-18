@@ -1,8 +1,8 @@
 module
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixNeZero
 public import P.ResidueBoxFamilies.ProductApproximation.DBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.ProductApproximation.FamIdentity
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardProdGt
@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
@@ -42,15 +42,15 @@ theorem ofApplyGt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     rw [h1]
     have key : ∀ a' (ha : a' = a), (X a').val = (X a).val := by rintro _ rfl; rfl
     exact (key _ (d.symm_apply_apply a)).symm
-  refine ⟨⟨fun a => s.ζ (d a), fun a => s.good (d a), FamilyOperations.comapSubmodule g (FamilyOperations.uniqueApplySymmApply g) s.y,
-    FamilyOperations.rationalPointComapSubmodule (FamilyOperations.uniqueApplySymmApply g) s.rat, ?_⟩, ?_⟩
+  refine ⟨⟨fun a => s.ζ (d a), fun a => s.good (d a), FamilyOperations.comap g (FamilyOperations.uniqueApplySymmApply g) s.y,
+    FamilyOperations.rationalPointComap (FamilyOperations.uniqueApplySymmApply g) s.rat, ?_⟩, ?_⟩
   · intro X hX
     have hZImpl : IsUniformLocal fun o => g (X o) := FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply g) X hX
     have h1 := s.isOpenMemTarget _ hZImpl
     have h2 := famIdentity d (fun α => (s.ζ α).toFamImpl) _ hZImpl
     have h3 : (fun o a => g (X o) (d a)) = X := funext fun o => hgd (X o)
     rw [h3] at h2
-    show dist (s.y.Y fun o => g (X o)) ((FamImpl.productSubmodules fun a => (s.ζ (d a)).toFamImpl).Y X) ≤ _
+    show dist (s.y.Y fun o => g (X o)) ((FamImpl.pi fun a => (s.ζ (d a)).toFamImpl).Y X) ≤ _
     rw [← h2, hcard]
     exact h1
   · intro lo U δ hA Q' _ hQ' hQInProof_7 J'
@@ -68,15 +68,15 @@ theorem ofApplyGt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     let eQImpl : (∀ a, ZMod (Q' a)) ≃ ∀ α, ZMod (Q' (d.symm α)) :=
       (Equiv.piCongrLeft (fun a => ZMod (Q' a)) d.symm).symm
     have h2 := actGt_3 h1 eQImpl
-    have valuationAlgebraMap_5 : CondSuccCondition (FamilyOperations.comapSubmodule eQImpl (FamilyOperations.uniqueApplySymmApply eQImpl) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-        (FamImpl.productSubmodules fun a => (J' a).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
+    have valuationAlgebraMap_5 : CondSuccCondition (FamilyOperations.comap eQImpl (FamilyOperations.uniqueApplySymmApply eQImpl) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.pi fun a => (J' a).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
       intro A hYMembership
       have h4 := famIdentity d.symm (fun a => (J' a).toNeZeroSubmoduleZModDigitsData.toFamImpl) A hYMembership
-      have hpi : (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) = FamImpl.productSubmodules fun α => (J' (d.symm α)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+      have hpi : (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) = FamImpl.pi fun α => (J' (d.symm α)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
         congr 1
         funext α
         exact hJImpl α
-      show dist ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => eQImpl (A o)) _ ≤ 0
+      show dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => eQImpl (A o)) _ ≤ 0
       rw [hpi, h4]
       exact le_of_eq (dist_eq_zero.mpr rfl)
     have h3 := actInProof_3 h2 valuationAlgebraMap_5
@@ -135,7 +135,7 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
         100 * Real.sqrt (N * Fintype.card (Λ × Fin (m + 1)) * z) * Real.log S₁ ≤
       ρ * Real.sqrt (N * Fintype.card (Λ × Fin (m + 1))) →
     Real.sqrt N * o + 1 / S₁ + 5 * realInProof_39 ≤ o' → ε + 2 * o₁ sc ≤ ε' →
-    ∀ s : mvPolynomialInProof_2 w sc h η (matrixInProof_106 m f) (fun _ => qs) D R o ε, submoduleInProof_46 s.y ≤ ν →
+    ∀ s : mvPolynomialInProof_2 w sc h η (matrixInProof_106 m f) (fun _ => qs) D R o ε, uniformRadius s.y ≤ ν →
       ∃ S' : MvPolynomialMatrixCarrier_2 w sc h η m (Λ := Fin N × Λ) (fun α => f α.2) e E ρ o' ε',
         ∀ δ : ℝ, ResidueFamilyEstimates.AlgebraMapCondition_2 sc (matrixOfApply_3 h η m f) s.y lo U δ →
           ResidueFamilyEstimates.AlgebraMapCondition_2 sc (matrixOfApply_3 h η m (Λ := Fin N × Λ) fun α => f α.2) S'.y lo (U - 20 * Real.log sc.T)
@@ -186,21 +186,21 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     rw [Fintype.card_prod, Fintype.card_fin]
     push_cast
     ring
-  have hArtinLSeriesIdentity_19 : ∀ p : Fin N × (Λ × Fin (m + 1)), (artinLSeries_13 m e p.2 : ℝ) * sc.T ^ 4 ≤ ((fun _ => qs) p : ℕ) :=
+  have argumentInProof_258 : ∀ p : Fin N × (Λ × Fin (m + 1)), (dyadicModulus m e p.2 : ℝ) * sc.T ^ 4 ≤ ((fun _ => qs) p : ℕ) :=
     fun p => by
-      simp only [artinLSeries_13]
+      simp only [dyadicModulus]
       push_cast
       exact hqe _ (Nat.lt_succ_iff.mp p.2.2.isLt)
-  have hLogIdentity_315 : ∀ p : Fin N × (Λ × Fin (m + 1)), zc ≤ Real.log (artinLSeries_13 m e p.2) := fun p => by
-    simp only [artinLSeries_13]
+  have hLogIdentity_315 : ∀ p : Fin N × (Λ × Fin (m + 1)), zc ≤ Real.log (dyadicModulus m e p.2) := fun p => by
+    simp only [dyadicModulus]
     rw [Nat.cast_pow, Real.log_pow]
     push_cast
     exact hSubringMemDep _ (Nat.lt_succ_iff.mp p.2.2.isLt)
   have hpos : 0 < Fintype.card (Fin N × (Λ × Fin (m + 1))) :=
     Fintype.card_pos_iff.mpr ⟨(⟨0, hN1⟩, Classical.arbitrary Λ, 0)⟩
-  obtain ⟨s2, -, hMulSmulIdentity⟩ := hc₂ (q' := fun p : Fin N × (Λ × Fin (m + 1)) => artinLSeries_13 m e p.2) hByIdentity memAppendLeft hSup
+  obtain ⟨s2, -, hMulSmulIdentity⟩ := hc₂ (q' := fun p : Fin N × (Λ × Fin (m + 1)) => dyadicModulus m e p.2) hByIdentity memAppendLeft hSup
     (fun p => epInProof_3 p.2) (fun _ => hzcImpl) (fun _ => hqz) hz1Impl (by rw [hcard2]; exact hcTImpl) hAddLeFoldl hR1
-    (by rw [hcard2]; exact hcSImpl) hDS (fun _ => hLogIdentity_130) hLogBound_83 hLogBound_56 hUT hArtinLSeriesIdentity_19 hLogIdentity_315 hpos s1
+    (by rw [hcard2]; exact hcSImpl) hDS (fun _ => hLogIdentity_130) hLogBound_83 hLogBound_56 hUT argumentInProof_258 hLogIdentity_315 hpos s1
   obtain ⟨s3Impl, hEquivProdAssoc⟩ := ofApplyGt (Equiv.prodAssoc (Fin N) Λ (Fin (m + 1))) s2
   have hcard3 : (Fintype.card ((Fin N × Λ) × Fin (m + 1)) : ℝ) = (N * Fintype.card (Λ × Fin (m + 1)) : ℝ) := by
     simp only [Fintype.card_prod, Fintype.card_fin]
@@ -219,7 +219,7 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     (by
       rw [hcard3, hcard2]
       exact hρ)
-    ho' (by linarith) (show mvPolynomialInProof_2 w sc h η (matrixInProof_106 m fun α : Fin N × Λ => f α.2) (artinLSeries_13 m e) _ _ _ _ from s3Impl)
+    ho' (by linarith) (show mvPolynomialInProof_2 w sc h η (matrixInProof_106 m fun α : Fin N × Λ => f α.2) (dyadicModulus m e) _ _ _ _ from s3Impl)
   refine ⟨s4Impl, fun δ hA => ?_⟩
   have h1 : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η fun p : Fin N × (Λ × Fin (m + 1)) => matrixInProof_106 m f p.2) s1.y lo U δ := by
     rw [hMatrix_47]
@@ -228,6 +228,6 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
   have h4 : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (matrixOfApply_3 h η m fun α : Fin N × Λ => f α.2) s3Impl.y lo (U - 10 * Real.log sc.T)
       (δ + o₁ sc) := h3
   rw [hSBound_4]
-  exact artinLSeriesAct (by linarith) (by linarith) h4
+  exact productApprox_mono (by linarith) (by linarith) h4
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

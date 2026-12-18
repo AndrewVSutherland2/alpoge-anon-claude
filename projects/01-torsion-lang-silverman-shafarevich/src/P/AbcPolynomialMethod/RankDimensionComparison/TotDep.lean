@@ -196,8 +196,8 @@ theorem depCount : ArithmeticConstantFamilyCondition_8 := by
 
 theorem totDep : ArithmeticConstantFamilyCondition := by
   intro tot basInProof ι _ _ dep C₀ S hS t ht Z hO hM
-  have hC₂ : 0 ≤ maxInProof_45 (subgroupEquivEval dep) C₀ := by unfold maxInProof_45 maxInProof_40 cVImpl; positivity
-  show |rank (S.existsAlgebraicIndepOnInjective t Z) - (rank Z - rank (S.X.idealMvPowerSeries S.P))| ≤ (maxInProof_30 (subgroupEquivEval dep) C₀ + maxInProof_45 (subgroupEquivEval dep) C₀ + 2) * S.P.ε * S.X.analyticAtInProof S.P
+  have hC₂ : 0 ≤ maxInProof_45 (coordIndexCount dep) C₀ := by unfold maxInProof_45 maxInProof_40 cVImpl; positivity
+  show |rank (S.existsAlgebraicIndepOnInjective t Z) - (rank Z - rank (S.X.idealMvPowerSeries S.P))| ≤ (maxInProof_30 (coordIndexCount dep) C₀ + maxInProof_45 (coordIndexCount dep) C₀ + 2) * S.P.ε * S.X.analyticAtInProof S.P
   obtain ⟨t₁, t₂⟩ := abs_le.1 (tot dep C₀ S hS t ht)
   have completionIdentity := basInProof dep C₀ S hS t ht
   have elimNeZero := ProbabilityTheoryInductionOnMinTheory.subIdentity_41 S.matrixDep_2 ((S.oneLeValuation t).pow _) (S.m.lift Z)
@@ -208,7 +208,7 @@ theorem totDep : ArithmeticConstantFamilyCondition := by
   rw [S.m.lift_top, top_inf_eq] at u₁ lamSubmodule
   rw [inf_eq_left.2 hM] at z₁ z₂
   rw [subEqCard_2] at elimNeZero
-  have pos : 0 ≤ maxInProof_45 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P := mul_nonneg (mul_nonneg hC₂ S.ok.ε_pos.le) S.analyticAtPos.le
+  have pos : 0 ≤ maxInProof_45 (coordIndexCount dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P := mul_nonneg (mul_nonneg hC₂ S.ok.ε_pos.le) S.analyticAtPos.le
   rw [SubringGenEvalCanData.existsAlgebraicIndepOnInjective, abs_le]
   constructor <;> linarith [analyticAtEqSub_2 S]
 

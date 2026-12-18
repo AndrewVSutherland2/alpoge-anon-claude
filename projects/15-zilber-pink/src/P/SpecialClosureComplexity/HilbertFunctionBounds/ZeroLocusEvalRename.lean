@@ -46,7 +46,7 @@ theorem normBoundInProof_91 {P : Polynomial (MvPolynomial κ ℂ)} (m : P.Monic)
 
 def toPArithmeticAction (κ ι : Type) (j : κ) : Option κ ⊕ ι := .inl (some j)
 omit [Fintype κ] [Fintype ι] in
-theorem coneImpl {P : Ideal (MvPolynomial κ ℂ)} (p : P.IsPrime) (B : ι → MvPolynomial κ ℂ) :
+theorem exists_isPrime_zeroLocus_smulGraph {P : Ideal (MvPolynomial κ ℂ)} (p : P.IsPrime) (B : ι → MvPolynomial κ ℂ) :
     ∃ P' : Ideal (MvPolynomial (Option κ ⊕ ι) ℂ), P'.IsPrime ∧ (∀ q, rename (toPArithmeticAction κ ι) q ∈ P' ↔ q ∈ P) ∧
       ∀ y, y ∈ zeroLocus ℂ P' ↔ (y ∘ toPArithmeticAction κ ι) ∈ zeroLocus ℂ P ∧
         ∀ i, y (.inr i) = y (.inl none) * eval (y ∘ toPArithmeticAction κ ι) (B i) := by
@@ -80,7 +80,7 @@ theorem evalEqZero_7 (ib : Z.IdealMvPolynomialCondition_7) {P : Ideal (MvPolynom
     (B : ι → MvPolynomial κ ℂ) {C : ℝ} (C0 : 0 ≤ C) (h : ∀ u ∈ zeroLocus ℂ P, eval u b ≠ 0 →
       ‖eval u a / eval u b‖ ≤ C * ‖fun i => eval u (B i)‖ ^ k) : ∃ Q : Polynomial (MvPolynomial ι ℂ), Q.Monic ∧
     ∀ u ∈ zeroLocus ℂ P, eval u b ≠ 0 → ∀ s : ℂ, Q.eval₂ (eval (s • fun i => eval u (B i))) (s ^ k * (eval u a / eval u b)) = 0 := by
-  obtain ⟨P', p', f1, f2⟩ := coneImpl p B
+  obtain ⟨P', p', f1, f2⟩ := exists_isPrime_zeroLocus_smulGraph p B
   obtain ⟨Q, q1Impl, q2Impl⟩ := ib (Option κ ⊕ ι) P' (X (Sum.inl none) ^ k * rename (toPArithmeticAction κ ι) a)
     (rename (toPArithmeticAction κ ι) b) (Set.range Sum.inr) p' (mt (f1 b).1 n) fun R => ⟨C * max R 0 ^ k, fun y m b0Impl r => by
     obtain ⟨m, e⟩ := (f2 y).1 m

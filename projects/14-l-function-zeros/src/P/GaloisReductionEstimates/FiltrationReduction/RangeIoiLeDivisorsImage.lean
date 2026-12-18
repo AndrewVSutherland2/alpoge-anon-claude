@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoiLeMul
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.InrApplyIntegrableOnIocTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InrApplyIntegrableOnIocTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -17,7 +17,7 @@ namespace InrApplyIntegrableOnIocTheory_2
 
 theorem integrableOnGtDivisorsImage {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
     [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-    {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+    {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
     (i : Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L)) (m : ℕ) :
     IntegrableOn (fun μ : ℝ => (divisorsImage.b i m μ : ℝ) / μ) (Set.Ioi 0) := by
   have hβ : 0 < g.β := g.hValuePos
@@ -45,7 +45,7 @@ end InrApplyIntegrableOnIocTheory_2
 
 theorem rangeIoiLeDivisorsImage {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
     [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-    {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+    {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
     (isCoprimeAlgebraMap_2 : 0 < divisorsImage.matrixInProof_19) {lo hi : ℝ} (hlo : 0 < lo) (hlh : lo ≤ hi) (hIcoInclusion : divisorsImage.AddMonoidAlgebraCondition lo hi) :
     hi * rangeIoi_3 sc.n divisorsImage.b ≤
       divisorsImage.singleIdentityLeD hi ((Finset.univ.erase divisorsImage.j).map Function.Embedding.inr) - divisorsImage.D₁ +
@@ -131,4 +131,4 @@ theorem rangeIoiLeDivisorsImage {w : PairMemDomUpperData L} {sc : UltrafilterTen
   refine le_of_eq ?_
   linear_combination hi * hENNRealGt - hDivisorsImageIdentity_8 - hDivisorsImageIdentity_7 + hi * hInrIdentity_6 - hi * hDivisorsImageIdentity_5
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.InrApplyIntegrableOnIocTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InrApplyIntegrableOnIocTheory

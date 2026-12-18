@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 
 theorem logLeMul_2 {algebraMapInProof R B B₁ κ : ℝ} (hc : 100 ≤ algebraMapInProof) (hR : 1 ≤ R) (hB : 0 ≤ B) (hB₁ : 0 ≤ B₁) (hκ : 0 < κ)
     (hOneStrictBound_3 : κ ≤ 1) :
@@ -70,4 +70,4 @@ theorem algebraMapBound_8 {algebraMapInProof E κ δ : ℝ} (hc : 100 ≤ algebr
       10 * algebraMapInProof * (E + κ) := by
   nlinarith [mul_le_mul_of_nonneg_right hc hE, mul_le_mul_of_nonneg_right hc hκ.le]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

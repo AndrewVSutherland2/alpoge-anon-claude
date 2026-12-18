@@ -5,7 +5,7 @@ import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.CardEqT
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.MvPolynomialIdentity
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.AevalEqSpan
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.FromBlocksIdentity
-import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.ProveClosedDistanceConstraints
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.CommutatorBoundAndPairClosure
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.SubmonoidClosureMonoidHom
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.HaveIAlgebraMap
 set_option autoImplicit false
@@ -23,9 +23,9 @@ theorem cardPolynomialIdentity_2 : ContainsSpecialLinearCardCondition_12 := by
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -33,8 +33,8 @@ theorem cardPolynomialIdentity_2 : ContainsSpecialLinearCardCondition_12 := by
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun B hB => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun B hB => ?_⟩
   set P := Fintype.card p with hP
   have hB1 : (1 : ℝ) ≤ B := by linarith
   have logHeightInProof_8 : (P : ℝ) + 1 ≤ B ^ P := by
@@ -94,7 +94,7 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 theorem posGramMap : MatrixPosDefCondition_3 → ContainsSpecialLinearCardCondition_12 → ContainsSpecialLinearSubmonoid := by
   classical
@@ -113,9 +113,9 @@ theorem posGramMap : MatrixPosDefCondition_3 → ContainsSpecialLinearCardCondit
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -123,8 +123,8 @@ theorem posGramMap : MatrixPosDefCondition_3 → ContainsSpecialLinearCardCondit
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun G _ y A K B hA hy hB hb => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun G _ y A K B hA hy hB hb => ?_⟩
   let u : DerivationConstLinOrdCases g ℤ →+ (p → ℤ) := AddMonoidHom.mk' (fun z x => z x.1 x.2) fun _ _ => rfl
   let u' : (p → ℤ) →+ DerivationConstLinOrdCases g ℤ := AddMonoidHom.mk' (fun z => Matrix.of fun a b => z (a, b)) fun _ _ => rfl
   have hu : ∀ z, u' (u z) = z := fun _ => rfl
@@ -187,7 +187,7 @@ section
 set_option linter.deprecated false
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 variable {g : ℕ}
 theorem finrankCard : CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 := by
@@ -203,9 +203,9 @@ theorem finrankCard : CoreConditionSpanInsertCondition → ContainsSpecialLinear
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -213,8 +213,8 @@ theorem finrankCard : CoreConditionSpanInsertCondition → ContainsSpecialLinear
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun G _ σ σ' A y B hB hy hA => ⟨?_, ?_⟩⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun G _ σ σ' A y B hB hy hA => ⟨?_, ?_⟩⟩
   · have hB1 : 1 ≤ B := by linarith
     have hNB : (N : ℝ) ≤ B ^ N :=
       (by exact_mod_cast Nat.lt_two_pow_self.le : (N : ℝ) ≤ 2 ^ N).trans (pow_le_pow_left₀ zero_le_two hB N)
@@ -287,11 +287,11 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
-theorem coefficientNormInProof_27 : coefficientNormImpl → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → CoreConditionSpanInsertCondition → PosDefTraceEndCondition → ContainsSpecialLinearLieCondition_6 := fun l1 _ logLeMul addBound_3 _ t2 g R₀ hR hg₀ => by
+theorem coefficientNormInProof_27 : ComplexStructureFacts → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → CoreConditionSpanInsertCondition → PosDefTraceEndCondition → ContainsSpecialLinearLieCondition_6 := fun l1 _ logLeMul addBound_3 _ t2 g R₀ hR hg₀ => by
   obtain ⟨-, -, t2⟩ := t2 g
   refine ⟨Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) + 1, (by
     have b0Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.cardLeMinpoly 0 hg₀)
@@ -301,9 +301,9 @@ theorem coefficientNormInProof_27 : coefficientNormImpl → SubmoduleFinrankCond
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -311,8 +311,8 @@ theorem coefficientNormInProof_27 : coefficientNormImpl → SubmoduleFinrankCond
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), le_add_of_nonneg_left (Nat.cast_nonneg _), fun 𝔩 τ N v hn hp => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), le_add_of_nonneg_left (Nat.cast_nonneg _), fun 𝔩 τ N v hn hp => ?_⟩
   obtain ⟨H, hH, q1Impl, q2Impl, q3Impl⟩ := t2 τ hn.1
   obtain ⟨a1, -, -, -, -, ackBound_3⟩ := addBound_3 g 𝔩 τ hn
   obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl⟩ := ackBound_3 N v hp
@@ -377,7 +377,7 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -395,9 +395,9 @@ theorem idealIdentityCardMap : LinearMapBilinFormCondition_2 → PosDefTraceEndC
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -405,8 +405,8 @@ theorem idealIdentityCardMap : LinearMapBilinFormCondition_2 → PosDefTraceEndC
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun 𝔩 τ N v n x B hn hp hB hN hx li st => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun 𝔩 τ N v n x B hn hp hB hN hx li st => ?_⟩
   obtain ⟨H, hH, q1Impl, -⟩ := t2 τ hn.1
   obtain ⟨d0, d1, -⟩ := t3Impl 𝔩 τ N v hn hp
   let φ : Module.End ℝ (DerivationConstLinOrdCases g ℝ) := LinearMap.mulRight ℝ (spanInsert v) - LinearMap.mulLeft ℝ (spanInsert v)
@@ -469,11 +469,11 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
-theorem lDvdM (aevalEqSpan : ContainsSpecialLinearCondition_8) (cg : ContainsSpecialLinearLieCondition_9) (g R₀ : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 4 R₀ ∧
+theorem lDvdM (aevalEqSpan : ContainsSpecialLinearCondition_8) (cg : ContainsSpecialLinearLieCondition_9) (g R₀ : ℕ) (hR : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 4 R₀ ∧
     ∀ (G : Type) [Group G] (σ σ' : G →* submoduleAddSubmonoid g) (A : Set G)
     (y : DerivationConstLinOrdCases g ℤ) (B : ℝ) (𝔥 : Lie g) τ N v, 2 ≤ B → Bd B y → submoduleInProof_7 σ A B → submoduleInProof_7 σ' A B → SubSubmoduleCondition 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v →
     (N : ℝ) ≤ B → Stab (Dd (ofRealIdentity τ) (ofRealIdentity τ)) (submonoidClosure σ σ' A y) → (∀ z ∈ submoduleInProof_67 (submonoidClosure σ σ' A y), z * spanInsert v = spanInsert v * z) ∨
@@ -490,9 +490,9 @@ theorem lDvdM (aevalEqSpan : ContainsSpecialLinearCondition_8) (cg : ContainsSpe
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -500,8 +500,8 @@ theorem lDvdM (aevalEqSpan : ContainsSpecialLinearCondition_8) (cg : ContainsSpe
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun G _ σ σ' A y B 𝔥 τ N v hB hy s s' hn hp hN st => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun G _ σ σ' A y B 𝔥 τ N v hB hy s s' hn hp hN st => ?_⟩
   obtain ⟨b, n, w, -, hw, li, sp⟩ := aevalEqSpan G σ σ' A y B hB hy fun a ha => ⟨(s a ha).1, (s a ha).2, s' a ha⟩
   have sub : (Set.range fun i => kroneckerMapCast_2 (σ (w i)) * y * kroneckerMapCast_2 (σ' (w i))⁻¹) ⊆ submonoidClosure σ σ' A y := by
     rintro _ ⟨i, rfl⟩
@@ -515,7 +515,7 @@ theorem lDvdM (aevalEqSpan : ContainsSpecialLinearCondition_8) (cg : ContainsSpe
     (by unfold Stab; rwa [e])
   rw [e, ← pow_mul] at this
   exact this.imp_right fun ⟨m, h1, h2, h3⟩ => ⟨m, h1, h2, fun l hl => h3 l fun i => hl _ (sub ⟨i, rfl⟩)⟩
-theorem coefficientNormInProof_34 : coefficientNormImpl → CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 → LieSpanInsertCondition → ContainsSpecialLinearLieCondition_9 → ContainsSpecialLinearFamCondition_3 := fun l1 _ aevalEqSpan t3Impl cg g R₀ hR hg₀ => by
+theorem coefficientNormInProof_34 : ComplexStructureFacts → CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 → LieSpanInsertCondition → ContainsSpecialLinearLieCondition_9 → ContainsSpecialLinearFamCondition_3 := fun l1 _ aevalEqSpan t3Impl cg g R₀ hR hg₀ => by
   obtain ⟨c, b₁, rr⟩ := lDvdM aevalEqSpan cg g R₀ hR hg₀
   obtain ⟨_, -, t3Impl⟩ := t3Impl g
   refine ⟨c, b₁, fun G _ ρ 𝒯 A B T 𝔥 N v F gen hB sh hT h1 h2 h3 s hs hn hp hN => ?_⟩
@@ -563,7 +563,7 @@ theorem coefficientNormInProof_34 : coefficientNormImpl → CoreConditionSpanIns
     exact Int.cast_eq_zero.1 (congrFun (congrFun h0 i) j)
   · rintro _ ⟨γ, -, rfl⟩
     simpa only [mulIdentity_198] using hl γ
-theorem coefficientNormInProof_20 : coefficientNormImpl → CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 → LieSpanInsertCondition → ContainsSpecialLinearLieCondition_9 → FamClosureCondition → ContainsSpecialLinearFamCondition := fun l1 _ aevalEqSpan t3Impl cg traceEqZero g R₀ hR hg₀ => by
+theorem coefficientNormInProof_20 : ComplexStructureFacts → CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 → LieSpanInsertCondition → ContainsSpecialLinearLieCondition_9 → FamClosureCondition → ContainsSpecialLinearFamCondition := fun l1 _ aevalEqSpan t3Impl cg traceEqZero g R₀ hR hg₀ => by
   obtain ⟨c, b₁, rr⟩ := lDvdM aevalEqSpan cg g R₀ hR hg₀
   obtain ⟨_, -, t3Impl⟩ := t3Impl g
   refine ⟨c, b₁, fun G _ ρ 𝒯 A B b 𝔥 N v F gen hB sh hb s hs hn hp hN ne => ?_⟩
@@ -594,11 +594,11 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
-theorem haMem (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearLieCondition_2) :
+theorem haMem (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearLieCondition_2) :
     SubringAffineHeightCondition := fun g R₀ hR hg₀ => by
   obtain ⟨c, b₁, colLeSpan⟩ := colLeSpan g R₀ hR hg₀
   refine ⟨c, SiegelOptimalBounds.up b₁, fun G _ ρ 𝒯 𝔥 lieInProof_140 N F s hs τ hτ ha ⟨x, x1, x2Impl, powBoundInProof_2⟩ ha' hd hn => ?_⟩

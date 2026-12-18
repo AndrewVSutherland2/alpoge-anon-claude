@@ -7,7 +7,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {A : Subalgebra ℂ ℂ⸨X⸩} {γ k d : ℕ} {φ f : A} {b : Fin k → A} {u : ComputableIrreducibleCondition k d}
 
@@ -40,7 +40,7 @@ theorem monicEqNatDegree_8 (hG : IsAdmissibleSubalgebraCondition) (hF : Subalgeb
     rw [aevalEqEvalEval, hcoefImpl, C_mul, C_pow]
     linear_combination (-(C c' * D' * M.det ^ 2) * (C M.det.leadingCoeff * C M.det.leadingCoeff⁻¹ + 1)) * h₁
   · rw [natDegree_mul_leadingCoeff_inv _ hdetImpl]
-    exact (((hG.2 B γ' hB).2.2.1 A i _ hrank).1).isomorphicImpl hA
+    exact (((hG.2 B γ' hB).2.2.1 A i _ hrank).1).unique hA
   · obtain ⟨q, hq⟩ := (hb' ⟨y, hy⟩).exists
     have h₁ := congrArg Subtype.val ((aevalIdentity_68 hM hq).trans (hsum _))
     rw [Subalgebra.coe_mul, polynomialIdentity_6] at h₁

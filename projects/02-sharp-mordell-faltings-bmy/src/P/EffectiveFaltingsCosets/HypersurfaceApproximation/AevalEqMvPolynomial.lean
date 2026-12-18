@@ -43,7 +43,7 @@ private theorem boundedDegreeAeval_4 {σ τ : Type} {g g' : ℕ} {P : MvPolynomi
     (f : σ → MvPolynomial τ ℤ) (hf : ∀ i, Bounded g' (f i)) : Bounded (g + g * g') (aeval f P) :=
   (boundedDegree_2 σ τ g g' P P).2.2.2.2.2.2.2.2.2.2.2.1 hP f hf
 
-private theorem addLePow_198 {G : ℕ → ℕ} (hG : ValuationCondition G) (m a : ℕ) (ha : a ≤ G (G m)) :
+private theorem addLePow_198 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m a : ℕ) (ha : a ≤ G (G m)) :
     2 + 2 * (2 * G (G m) + 1 + a) ≤ G^[50] m := by
   obtain ⟨-, -, -, hmono, hclImpl, h9Impl, -⟩ := iterateSuccPos G hG
   have hβ : G (G m) ≤ G^[3] m := hmono 2 3 m m (by norm_num) le_rfl
@@ -136,7 +136,7 @@ private theorem algOfSize_42 {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData 
       field_simp
   exact (hT.1.2.1 (depIndep hΦ) (g + 2) _).1 v _ hvImpl hq
 
-theorem aevalEqMvPolynomial (G G' G'' : ℕ → ℕ) (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G) (hC : MvPolynomialCardCondition_14 G)
+theorem aevalEqMvPolynomial (G G' G'' : ℕ → ℕ) (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') (hT : BallEtaleSizedIteratesData G) (hC : MvPolynomialCardCondition_14 G)
     (hL : CharZeroCardCondition_2 G G') {g : ℕ} {γ k : Type} [Fintype γ] [Field k] [CharZero k] {c : γ → k} {r : ℕ} {ι : Type}
     {ρ : ι → MvPolynomial (Fin (r + 1)) k} {ω : LogForms ρ} {K : Type} [Field K] [CharZero K] [Algebra k K]
     {o : Fin (r + 1)} {ξ : Fin (r + 1) → K} (Φ : ω.DerivDerivationVolumeMinorData o ξ) {U : Finset γ} {T : Finset (Fin (r + 1))}
@@ -160,7 +160,7 @@ theorem aevalEqMvPolynomial (G G' G'' : ℕ → ℕ) (hJImpl : ClosedConditionDi
         aeval (fun q => ∑ j, aeval X (pderiv j (R q.1)) * aeval X (d q.2 j)) F = 0 := by
   classical
   set x : Fin (r + 1) → K := fun l => ξ l / ξ b with hxdef
-  have differentiableAtInProof_33 : ValuationCondition G := hJImpl.1
+  have differentiableAtInProof_33 : IsGrowthFunction G := hJImpl.1
   let w : γ ⊕ (Fin (r + 1) ⊕ ((Fin Φ.n × Fin (r + 1)) ⊕ ι')) → K :=
     Sum.elim (fun j => algebraMap k K (c j))
       (Sum.elim x (Sum.elim (fun q => Φ.D q.1 (x q.2)) fun j => aeval x (τ j)))

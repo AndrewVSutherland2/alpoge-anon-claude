@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 public import P.GaloisReductionEstimates.RationalBoxSums.UnivCardSmul2
 
 @[expose] public section

@@ -6,7 +6,7 @@ open Matrix
 
 variable {R : Type} [Ring R] [StarRing R] {ι : Type} [Fintype ι] [DecidableEq ι] {τ : R →+ ℤ} {N d d' : ℕ}
 
-theorem MatrixCondition_8.isomorphicImpl_2 {ι' : Type} [Fintype ι'] [DecidableEq ι'] (h : MatrixCondition_8 R ι N) (e : ι' ≃ ι) : MatrixCondition_8 R ι' N := by
+theorem MatrixCondition_8.of_equiv {ι' : Type} [Fintype ι'] [DecidableEq ι'] (h : MatrixCondition_8 R ι N) (e : ι' ≃ ι) : MatrixCondition_8 R ι' N := by
   intro F hF
   have key : ∀ k, IsUnitMatrixCondition_2 ((F k).submatrix e.symm e.symm) := fun k => by
     obtain ⟨h1, h2, d, γ, hd, h3⟩ := hF k

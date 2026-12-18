@@ -181,8 +181,8 @@ theorem sysMemMatrixCondition {a : HasDerivAtCondition n m R} {b : HasDerivAtCon
   simp only [Matrix.map_add _ (map_add θ), Matrix.map_mul, ← algebraMapIdentity_2, s]
   rwa [show (g.map d).map θ = (g.map θ).map d' from Matrix.ext fun _ _ => (k _).symm])
 theorem invMemNonunitsIff (G : PadicFrobenius.FrobeniusMatrices.TwoFamGenSymData H μ A) (i : Function.Injective θ) (h : IsUnitCondition H.L (g.map θ)) : IsUnitCondition H.L g :=
-  ⟨(isUnit_iff_isUnit_det _).2 (isUnit_of_mul_isUnit_right (x := (gᵀ * isKillingDistinct H.L A).det) (by
-    rw [← det_mul, show gᵀ * isKillingDistinct H.L A * g = isKillingDistinct H.L A from Matrix.map_injective i (by
+  ⟨(isUnit_iff_isUnit_det _).2 (isUnit_of_mul_isUnit_right (x := (gᵀ * killingMatrix H.L A).det) (by
+    rw [← det_mul, show gᵀ * killingMatrix H.L A * g = killingMatrix H.L A from Matrix.map_injective i (by
       simp only [Matrix.map_mul, mapMatrixIdentity_6, transpose_map]; exact L.MvPolynomialIsHomogeneousCondition.isKillingDistinct h.2 (mul_nonsing_inv _ (isUnitDet h.1)))]
     exact G.k)), fun x => Matrix.map_injective i (by simp only [Matrix.map_mul, ← algebraMapIdentity_2, ← ringHomMapMulVecEq]; exact h.2 _)⟩
 

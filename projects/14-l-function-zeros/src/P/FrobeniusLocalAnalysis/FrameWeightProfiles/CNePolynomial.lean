@@ -29,9 +29,9 @@ theorem cNePolynomial : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : Loc
       (E.ℛ.fractionRingAlgebraMap a q (X k₁)).firstMoment = 0 ∧ radius (E.ℛ.fractionRingAlgebraMap a q (X k₁)) ≤ E.Z ^ (infinitePlaceInProof + 2) ∧
       (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁)).firstMoment = 0 ∧ radius (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁)) ≤ E.Z ^ (infinitePlaceInProof + 2) ∧
       (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-          (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb).firstMoment = 0 ∧
+          (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb).firstMoment = 0 ∧
       radius (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-              (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ E.Z ^ (infinitePlaceInProof + 2) := by
+              (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ E.Z ^ (infinitePlaceInProof + 2) := by
   intro infinitePlaceInProof
   obtain ⟨c1, h1⟩ := ArtinLSeries.LocalResolutionData.powBoundInProof_44 (L := L)
   refine ⟨c1, ?_⟩
@@ -68,26 +68,26 @@ theorem cNePolynomial : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : Loc
   have ht1Impl : (((s / (E.A : ℝ)).toNNReal : ℝ≥0) : ℝ) ≤ 1 := by
     rw [Real.coe_toNNReal']
     exact max_le ((div_le_one hA0Impl).2 hsA) zero_le_one
-  have hSubalgebraEqMatrixCondition : (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb).firstMoment = 0 := ZeroFreeHalfPlane.valueEqZero_44 E.w.W hSuppLogBound.1
-  have hInfinitePlaceEqBy_4 : radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
+  have hSubalgebraEqMatrixCondition : (E.shiftedEntropyFiltration detEqFromCols X Xb).firstMoment = 0 := ZeroFreeHalfPlane.valueEqZero_44 E.w.W hSuppLogBound.1
+  have hInfinitePlaceEqBy_4 : radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
     have h := ArtinLSeries.LocalResolutionData.powEqLog E (fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) hSuppLogBound
     have hcard : Real.log (Fintype.card (κ → expIdentity E.w.D q)) = E.cardLog κ q := by
       rw [ArtinLSeries.LocalResolutionData.cardLog]
       simp only [Fintype.card_fun, ZMod.card, Nat.cast_pow, Real.log_pow]
       ring
-    have h' : radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ^ 2 ≤ E.Z ^ infinitePlaceInProof := by
-      have e : radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ^ 2 = E.cardLog κ q := h.trans hcard
+    have h' : radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ^ 2 ≤ E.Z ^ infinitePlaceInProof := by
+      have e : radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ^ 2 = E.cardLog κ q := h.trans hcard
       rw [e]; exact mvPolynomialEval_43
     have hInfinitePlaceEqOneLePow : (1 : ℝ) ≤ E.Z ^ infinitePlaceInProof := one_le_pow₀ hZ1
-    nlinarith [h', ArithmeticProofFramework.RadialMetricAction.valueNonneg (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)]
+    nlinarith [h', ArithmeticProofFramework.RadialMetricAction.valueNonneg (E.shiftedEntropyFiltration detEqFromCols X Xb)]
   have hbmImpl : (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b))).firstMoment = 0 := by
-    rw [ZeroFreeHalfPlane.Field.QuantitativeImpl.spanEqZero_2 (h := E.w.toSubmoduleMaskElimMaskData)]
+    rw [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.spanEqZero_2 (h := E.w.toSubmoduleMaskElimMaskData)]
     exact Finset.sum_eq_zero fun b _ => hMatrixCondition_2 (E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHcardHstalk (eqnsInProof_3 b))
   have hbnImpl : radius (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b))) ≤
       (Fintype.card ι : ℝ) * E.Z := by
     calc radius (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)))
           ≤ ∑ b ∈ Finset.univ.filter (fun b => b ≠ detEqFromCols k₁), radius (E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) :=
-          ZeroFreeHalfPlane.Field.QuantitativeImpl.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _
+          ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _
       _ ≤ ∑ b ∈ Finset.univ.filter (fun b => b ≠ detEqFromCols k₁), E.Z :=
           Finset.sum_le_sum fun b _ => sqrtLog_7 ⟨hm1, hn, realInProof_34, hdiscInProof_2 b, hHcardHstalk⟩ (eqnsInProof_3 b)
       _ = ((Finset.univ.filter fun b => b ≠ detEqFromCols k₁).card : ℝ) * E.Z := by
@@ -99,9 +99,9 @@ theorem cNePolynomial : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : Loc
     hMatrixCondition_2 (E.ℛ.topInProof_2 (X k₁) (hExpBound_12 _) hALeAdd hBoundedDegreeIdentity), (sqrtLog_7 hToNNReal hBoundedDegreeIdentity).trans hZLePow, ?_, ?_⟩
   · rw [ArithmeticProofFramework.L2Filtration.addIdentity, ArithmeticProofFramework.L2Filtration.mulIdentity_2, hbmImpl, hSubalgebraEqMatrixCondition]
     simp
-  · have hsmImpl : radius ((s / (E.A : ℝ)).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
+  · have hsmImpl : radius ((s / (E.A : ℝ)).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ E.Z ^ infinitePlaceInProof := by
       rw [ArithmeticProofFramework.RadialMetricAction.valuationIdentity_3]
-      calc (((s / (E.A : ℝ)).toNNReal : ℝ≥0) : ℝ) * radius (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ 1 * E.Z ^ infinitePlaceInProof :=
+      calc (((s / (E.A : ℝ)).toNNReal : ℝ≥0) : ℝ) * radius (E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ 1 * E.Z ^ infinitePlaceInProof :=
             mul_le_mul ht1Impl hInfinitePlaceEqBy_4 (ArithmeticProofFramework.RadialMetricAction.valueNonneg _) zero_le_one
         _ = E.Z ^ infinitePlaceInProof := one_mul _
     have htriImpl : ∀ x y : E.w.W.M.F, radius (x ⊞₂ y) ≤ radius x + radius y := by

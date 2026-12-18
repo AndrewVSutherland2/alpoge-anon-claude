@@ -58,7 +58,7 @@ theorem valuationIdentity_10 {D : Dt} {κ : Type} {r k l : ℕ} {θ : MatrixMvPo
     linear_combination -a2)
   exact ⟨c' * c, mul_ne_zero c1 c0, by rw [p', p, smul_smul]⟩
 
-theorem mulIdentityCard (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (hilImpl : EvalMvPolynomialCondition_2) (dim : LieCardCondition) : SubringComapIdentityCondition :=
+theorem mulIdentityCard (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (hilImpl : EvalMvPolynomialCondition_2) (dim : LieCardCondition) : SubringComapIdentityCondition :=
     fun D M κ _ θ 𝒯 _ _ B r θ' Θ k l a ζ b C infinitePlaceInProof ch b1Impl b2Impl b3Impl b4Impl al co cjImpl h Λ u g V δ d e K e0 f ⟨T, t1, t2⟩ st => by
   obtain ⟨-, h⟩ := h Λ u g V ⟨T, fun f m => (t1 f m).imp fun _ => And.right, t2⟩
   have valuationLtOne_9 : V ⊆ D.X := fun y m => (t2.le m).1

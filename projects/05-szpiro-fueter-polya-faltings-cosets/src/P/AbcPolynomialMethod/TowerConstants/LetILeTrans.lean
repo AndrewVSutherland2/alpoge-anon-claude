@@ -100,7 +100,7 @@ theorem letILeTrans : CardCondition_15 := by
   have hP : 1 ≤ 3 ^ (a * a) := Nat.one_le_pow _ _ (by norm_num)
   have hG : 4 * a + 14 ≤ (4 * a + 14) * 3 ^ (a * a) := Nat.le_mul_of_pos_right _ hP
   generalize (4 * a + 14) * 3 ^ (a * a) = G at hg hw hG
-  have hPolynomialEqZero_2 : G + 8 ≤ (G + 8) * a := Nat.le_mul_of_pos_right _ ha
+  have argumentInProof_417 : G + 8 ≤ (G + 8) * a := Nat.le_mul_of_pos_right _ ha
   have up : ∀ {e : ℕ}, e ≤ 3 ^ (a ^ 2 + a + 8) → (2 * k + 2) ^ e ≤ CardNatAbsCondition.sz k := fun h =>
     hR ▸ Nat.pow_le_pow_right (by omega) h
   have one : ∀ e : ℕ, 1 ≤ (2 * k + 2) ^ e := fun e => Nat.one_le_pow _ _ (by omega)
@@ -136,7 +136,7 @@ theorem letILeTrans : CardCondition_15 := by
     exact_mod_cast h3
   · exact lt_of_lt_of_le (by omega) (hg2.trans (up (by omega)))
   · have hValueEqZero_15 : (1 : ℝ) ≤ k := by exact_mod_cast hk
-    have differentiableOnEqExp := Real.log_le_sub_one_of_pos
+    have argumentInProof_397 := Real.log_le_sub_one_of_pos
       (show (0 : ℝ) < ((gBImpl (Fintype.card ι) n k s : ℝ) + 2) * (k + 1) by positivity)
     have heq : eCImpl k / k * (CardNatAbsCondition.sz k : ℝ) = (CardNatAbsCondition.sz k : ℝ) / (12 * (k : ℝ) ^ 3) := by unfold eCImpl; field_simp
     have h₁ : (k + 1) * ((gBImpl (Fintype.card ι) n k s + 2) * (k + 1)) ≤ (2 * k + 2) ^ (G + 3) :=

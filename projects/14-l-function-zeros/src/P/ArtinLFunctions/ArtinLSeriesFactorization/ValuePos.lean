@@ -6,7 +6,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.IdealGal
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+namespace ArtinLSeries.LogEulerProduct.GalIsPrimeTheory
 
 open NumberField IsDedekindDomain
 
@@ -61,4 +61,4 @@ theorem valuePos_147 [IsGalois K L] [IsGalois K M] (v : HeightOneSpectrum (𝓞 
     exact hx.2 ▸ idealGalIdeal hx.1
   rw [hyNcard v j hy hy' hγ, hc]
 
-end ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+end ArtinLSeries.LogEulerProduct.GalIsPrimeTheory

@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmoduleIdentity
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionDistLeAddLeWeightedSum
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 
 @[expose] public section
 
@@ -14,26 +14,26 @@ variable {P : Type} (F : TensorValuation P)
 
 def DepthCondition (O : Option MemConstMaxMaxData) (F : TensorValuation P) : Prop := ∀ O' ∈ O, F.distLeAdd O'
 
-private theorem DepthCondition.comapSubmodule {Q : Type} {O : Option MemConstMaxMaxData} {F : TensorValuation P} (hF : F.DepthCondition O) (f : Q → P) :
-    (F.comapSubmodule f).DepthCondition O := fun O' h => distLeAdd.comapSubmodule (hF O' h) f
+private theorem DepthCondition.comap {Q : Type} {O : Option MemConstMaxMaxData} {F : TensorValuation P} (hF : F.DepthCondition O) (f : Q → P) :
+    (F.comap f).DepthCondition O := fun O' h => distLeAdd.comap (hF O' h) f
 
-private theorem comapSubmoduleEqElim {Z Ω : Type} [Fintype Ω] {O : Option MemConstMaxMaxData} (hF : F.DepthCondition O) (w : Ω → ℝ)
+private theorem comapEqElim {Z Ω : Type} [Fintype Ω] {O : Option MemConstMaxMaxData} (hF : F.DepthCondition O) (w : Ω → ℝ)
     (hw : ∀ ω, 0 ≤ w ω) (hw1 : ∑ ω, w ω = 1) (σ : Ω → Z → P) :
-    ∃ G : TensorValuation (P ⊕ Z), G.DepthCondition O ∧ G.comapSubmodule Sum.inl = F ∧
+    ∃ G : TensorValuation (P ⊕ Z), G.DepthCondition O ∧ G.comap Sum.inl = F ∧
       ∀ a b, G.d a b ≤ ∑ ω, w ω * F.d (Sum.elim id (σ ω) a) (Sum.elim id (σ ω) b) := by
-  have ext : ∃ G : TensorValuation (P ⊕ Z), G.DepthCondition O ∧ G.comapSubmodule Sum.inl = F ∧
-      ∀ x : LabelledTensor (P ⊕ Z), G.val x ≤ ∑ ω, w ω * (F.comapSubmodule (Sum.elim id (σ ω))).val x := by
+  have ext : ∃ G : TensorValuation (P ⊕ Z), G.DepthCondition O ∧ G.comap Sum.inl = F ∧
+      ∀ x : LabelledTensor (P ⊕ Z), G.val x ≤ ∑ ω, w ω * (F.comap (Sum.elim id (σ ω))).val x := by
     cases O with
-    | none => exact (F.comapSubmoduleIdentity_31 w hw hw1 σ).imp fun _ h => ⟨by simp [DepthCondition], h⟩
+    | none => exact (F.exists_extension_le_weighted_sum w hw hw1 σ).imp fun _ h => ⟨by simp [DepthCondition], h⟩
     | some O =>
-      exact (F.comapSubmoduleIdentity_40 O (hF O rfl) w hw hw1 σ).imp fun _ h => ⟨fun _ e => Option.some.inj e ▸ h.1, h.2⟩
+      exact (F.exists_extension_distLeAdd_le_weighted_sum O (hF O rfl) w hw hw1 σ).imp fun _ h => ⟨fun _ e => Option.some.inj e ▸ h.1, h.2⟩
   obtain ⟨G, hG, elimPos, hle⟩ := ext
   refine ⟨G, hG, elimPos, fun a b => ?_⟩
   refine (div_le_div_of_nonneg_right (hle (labelledTensor (equalityTensor (A := Bool) univ) ![a, b]))
     (Real.log_nonneg one_le_two)).trans_eq ?_
   rw [sum_div]
   refine sum_congr rfl fun ω _ => ?_
-  rw [mul_div_assoc, ← F.comapSubmoduleIdentity_4]
+  rw [mul_div_assoc, ← F.comapIdentity_4]
   rfl
 
 private noncomputable def measureInProof_8 (N : ℕ) (ω : Fin N) (z : P × P × ℝ) : P :=
@@ -67,13 +67,13 @@ private theorem elimLeFinrankExp (N : ℕ) (ω : Fin N) (a : P ⊕ P × P × ℝ
     split_ifs
     exacts [le_rfl, (F.valueEqZero_35 p).trans_le (F.valueNonneg_14 p q)]
 
-private theorem comapSubmoduleEqFinrankExp {O : Option MemConstMaxMaxData} (hF : F.DepthCondition O) {N : ℕ} (hN : 0 < N) :
-    ∃ G : TensorValuation (P ⊕ P × P × ℝ), G.DepthCondition O ∧ G.comapSubmodule Sum.inl = F ∧
+private theorem comapEqFinrankExp {O : Option MemConstMaxMaxData} (hF : F.DepthCondition O) {N : ℕ} (hN : 0 < N) :
+    ∃ G : TensorValuation (P ⊕ P × P × ℝ), G.DepthCondition O ∧ G.comap Sum.inl = F ∧
       (∀ a b, G.d a b ≤ F.finrankExp_2 a + F.d (algebraMapIdentity a) (algebraMapIdentity b) + F.finrankExp_2 b) ∧ ∀ p q, ∀ r ∈ Set.Icc (0 : ℝ) 1,
         G.d (.inl p) (.inr (p, q, r)) ≤ (r + 1 / N) * F.d p q ∧ G.d (.inr (p, q, r)) (.inl q) ≤ (1 - r) * F.d p q := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   have hw1 : ∑ _ω : Fin N, (1 / N : ℝ) = 1 := by simp [hN'.ne']
-  obtain ⟨G, hG, elimPos, hle⟩ := F.comapSubmoduleEqElim hF (fun _ : Fin N => 1 / N) (fun _ => by positivity) hw1 (measureInProof_8 N)
+  obtain ⟨G, hG, elimPos, hle⟩ := F.comapEqElim hF (fun _ : Fin N => 1 / N) (fun _ => by positivity) hw1 (measureInProof_8 N)
   refine ⟨G, hG, elimPos, fun a b => ?_, fun p q r hr => ?_⟩
   · refine ((hle a b).trans (sum_le_sum fun ω _ => mul_le_mul_of_nonneg_left ?_ (by positivity))).trans_eq
       (by rw [← sum_mul, hw1, one_mul])
@@ -90,24 +90,24 @@ private theorem comapSubmoduleEqFinrankExp {O : Option MemConstMaxMaxData} (hF :
     have hd := F.valueNonneg_14 p q
     constructor <;> nlinarith
 
-theorem comapSubmoduleEqIcc (O : Option MemConstMaxMaxData) (hF : F.DepthCondition O) :
-    ∃ G : TensorValuation (P ⊕ P × P × ℝ), G.DepthCondition O ∧ G.comapSubmodule Sum.inl = F ∧ ∀ p q, ∀ r ∈ Set.Icc (0 : ℝ) 1,
+theorem comapEqIcc (O : Option MemConstMaxMaxData) (hF : F.DepthCondition O) :
+    ∃ G : TensorValuation (P ⊕ P × P × ℝ), G.DepthCondition O ∧ G.comap Sum.inl = F ∧ ∀ p q, ∀ r ∈ Set.Icc (0 : ℝ) 1,
       G.d (.inl p) (.inr (p, q, r)) = r * F.d p q ∧ G.d (.inr (p, q, r)) (.inl q) = (1 - r) * F.d p q := by
-  choose G hG elimPos hbdImpl hdivImpl using fun n : ℕ => F.comapSubmoduleEqFinrankExp hF n.succ_pos
+  choose G hG elimPos hbdImpl hdivImpl using fun n : ℕ => F.comapEqFinrankExp hF n.succ_pos
   obtain ⟨H, hH, hmodImpl⟩ := existsTendstoFilter (hyperfilter ℕ) G fun a b => ⟨_, .of_forall fun n => hbdImpl n a b⟩
-  have hComapSubmoduleIdentity_3 : H.comapSubmodule Sum.inl = F := by
+  have argumentInProof_282 : H.comap Sum.inl = F := by
     ext x
     refine tendsto_nhds_unique (hH { x with y := Sum.inl ∘ x.y }) (tendsto_const_nhds.congr fun n => ?_)
     rw [← elimPos n]
     rfl
-  refine ⟨H, fun O' h => hmodImpl O' (.of_forall fun n => hG n O' h), hComapSubmoduleIdentity_3, fun p q r hr => ?_⟩
+  refine ⟨H, fun O' h => hmodImpl O' (.of_forall fun n => hG n O' h), argumentInProof_282, fun p q r hr => ?_⟩
   have hErrBound : Tendsto (fun n : ℕ => (r + 1 / (n.succ : ℝ)) * F.d p q) (hyperfilter ℕ) (𝓝 ((r + 0) * F.d p q)) := by
     refine ((tendsto_const_nhds.add ?_).mul_const _).mono_left Nat.hyperfilter_le_atTop
     simpa using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   have h₁ := le_of_tendsto_of_tendsto' (tendstoGt_3 hH _ _) hErrBound fun n => (hdivImpl n p q r hr).1
   have h₂ := le_of_tendsto' (tendstoGt_3 hH _ _) fun n => (hdivImpl n p q r hr).2
   have triImpl := H.addBound_12 (.inl p) (.inr (p, q, r)) (.inl q)
-  rw [← H.comapSubmoduleIdentity_4, hComapSubmoduleIdentity_3] at triImpl
+  rw [← H.comapIdentity_4, argumentInProof_282] at triImpl
   constructor <;> linarith
 
 private inductive VarNatNegPairCases (P : Type) : Type
@@ -142,20 +142,20 @@ private theorem mulIdentity_24 {O : Option MemConstMaxMaxData} (n : ℕ) (H : {H
     ∃ K : {H : TensorValuation (VarNatNegPairCases P) // H.DepthCondition O}, InsertUnionCondition n K.1 H.1 ∧
       ∀ a b : VarNatNegPairCases P, max a.depth b.depth = n → ∀ r ∈ Set.Icc (0 : ℝ) 1,
         K.1.d a (.aMemIntermediateField a b r) = r * H.1.d a b ∧ K.1.d (.aMemIntermediateField a b r) b = (1 - r) * H.1.d a b := by
-  obtain ⟨G, hG, elimPos, hdivImpl⟩ := H.1.comapSubmoduleEqIcc O H.2
-  refine ⟨⟨G.comapSubmodule (VarNatNegPairCases.inlBound n), hG.comapSubmodule _⟩, fun x hx => ?_, fun a b hn r hr => ?_⟩
+  obtain ⟨G, hG, elimPos, hdivImpl⟩ := H.1.comapEqIcc O H.2
+  refine ⟨⟨G.comap (VarNatNegPairCases.inlBound n), hG.comap _⟩, fun x hx => ?_, fun a b hn r hr => ?_⟩
   · have hy : VarNatNegPairCases.inlBound n ∘ x.y = Sum.inl ∘ x.y := funext fun v => VarNatNegPairCases.inlBoundEqInl (hx v)
     rw [← elimPos]
     exact congrArg (fun y => G.val { x with y := y }) hy
   · have hnew : (VarNatNegPairCases.aMemIntermediateField a b r).inlBound n = .inr (a, b, r) := ite_eq_right (by omega)
-    simp only [comapSubmoduleIdentity_4, hnew, VarNatNegPairCases.inlBoundEqInl (show a.depth ≤ n by omega),
+    simp only [comapIdentity_4, hnew, VarNatNegPairCases.inlBoundEqInl (show a.depth ≤ n by omega),
       VarNatNegPairCases.inlBoundEqInl (show b.depth ≤ n by omega)]
     exact hdivImpl a b r hr
 
-theorem comapSubmoduleIdentity_61 (O : Option MemConstMaxMaxData) (hF : F.DepthCondition O) :
-    ∃ (Q : Type) (G : IccMaxData Q) (i : P → Q), G.toTensorValuation.comapSubmodule i = F ∧ G.toTensorValuation.DepthCondition O := by
+theorem comapIdentity_61 (O : Option MemConstMaxMaxData) (hF : F.DepthCondition O) :
+    ∃ (Q : Type) (G : IccMaxData Q) (i : P → Q), G.toTensorValuation.comap i = F ∧ G.toTensorValuation.DepthCondition O := by
   choose next hagreeImpl hdivImpl using mulIdentity_24 (P := P) (O := O)
-  let S : ℕ → {H : TensorValuation (VarNatNegPairCases P) // H.DepthCondition O} := Nat.rec ⟨F.comapSubmodule VarNatNegPairCases.matrixEqCard, hF.comapSubmodule _⟩ next
+  let S : ℕ → {H : TensorValuation (VarNatNegPairCases P) // H.DepthCondition O} := Nat.rec ⟨F.comap VarNatNegPairCases.matrixEqCard, hF.comap _⟩ next
   have intermediateFieldAlgebraicNumbers : ∀ n m, n ≤ m → InsertUnionCondition n (S m).1 (S n).1 := fun n m h x hx => by
     induction m, h using Nat.le_induction with
     | base => rfl
@@ -178,12 +178,12 @@ theorem comapSubmoduleIdentity_61 (O : Option MemConstMaxMaxData) (hF : F.DepthC
   · ext x
     exact hG 0 { x with y := VarNatNegPairCases.of ∘ x.y } fun _ => le_rfl
 
-theorem isGaloisLeFinrank : ∃ (Q : Type) (G : IccMaxData Q) (i : P → Q), G.toTensorValuation.comapSubmodule i = F :=
-  let ⟨Q, G, i, h, _⟩ := F.comapSubmoduleIdentity_61 none (by simp [DepthCondition]); ⟨Q, G, i, h⟩
+theorem isGaloisLeFinrank : ∃ (Q : Type) (G : IccMaxData Q) (i : P → Q), G.toTensorValuation.comap i = F :=
+  let ⟨Q, G, i, h, _⟩ := F.comapIdentity_61 none (by simp [DepthCondition]); ⟨Q, G, i, h⟩
 
-theorem comapSubmoduleIdentity_43 {O : MemConstMaxMaxData} (hF : F.distLeAdd O) :
-    ∃ (Q : Type) (G : IccMaxData Q) (i : P → Q), G.toTensorValuation.comapSubmodule i = F ∧ G.distLeAdd O :=
-  let ⟨Q, G, i, h, h'⟩ := F.comapSubmoduleIdentity_61 (some O) (fun _ h => Option.some.inj h ▸ hF); ⟨Q, G, i, h, h' O rfl⟩
+theorem comapIdentity_43 {O : MemConstMaxMaxData} (hF : F.distLeAdd O) :
+    ∃ (Q : Type) (G : IccMaxData Q) (i : P → Q), G.toTensorValuation.comap i = F ∧ G.distLeAdd O :=
+  let ⟨Q, G, i, h, h'⟩ := F.comapIdentity_61 (some O) (fun _ h => Option.some.inj h ▸ hF); ⟨Q, G, i, h, h' O rfl⟩
 
 end TensorValuation
 

@@ -86,8 +86,8 @@ theorem locConeRev (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZImpl 
     exact Finset.single_le_sum (f := fun j => radius (coneRev S n (y j) Z none)) (fun j _ => valueNonneg _)
       (Finset.mem_univ j)
   obtain ⟨submoduleMatrix_50, hSubmoduleMatrixConeBound, hExpBound_11⟩ := coneBound_5 p n r
-  obtain ⟨intermediateFieldInProof_6, hIntermediateFieldDslopeBound, hIntermediateFieldNonneg⟩ := coneBound_6 p n r
-  set M : ℝ := submoduleMatrix_50 + intermediateFieldInProof_6 + 2 * coneRev_5 + coneRevRev + 2 * valueEqZero_403 + 4 with hM
+  obtain ⟨argumentInProof_435, hIntermediateFieldDslopeBound, hIntermediateFieldNonneg⟩ := coneBound_6 p n r
+  set M : ℝ := submoduleMatrix_50 + argumentInProof_435 + 2 * coneRev_5 + coneRevRev + 2 * valueEqZero_403 + 4 with hM
   have hM0Impl : 0 < M := by rw [hM]; linarith
   set δ₀ : ℝ := min 1 ((δ / M) ^ 2) with hδ₀
   have hLtMinIdentity_10 : 0 < δ₀ := lt_min one_pos (pow_pos (div_pos hδ hM0Impl) 2)
@@ -204,8 +204,8 @@ theorem locConeRev (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZImpl 
     exact h1.trans ((le_mul_of_one_le_right hε0 (by rw [hM]; linarith)).trans hSqrtEqLeTrans)
   ·
     intro B
-    have h1 := hMatrixIdentity_73 (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W))
-    have h2 : ∑ k, -coneInProof_9 p n (gam_2 (c k) (U k)) ≤ ∑ k, conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) (T k) :=
+    have h1 := hMatrixIdentity_73 (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W))
+    have h2 : ∑ k, -coneInProof_9 p n (gam_2 (c k) (U k)) ≤ ∑ k, conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) (T k) :=
       Finset.sum_le_sum fun k _ => (tendstoFilter_6 k).neg B
     have h3 : coneInProof_9 p n (gamSum_2 l c U) = ∑ k, coneInProof_9 p n (gam_2 (c k) (U k)) := by
       rw [coneIdentity_56 l (fun k _ => hcTImpl none k) (fun k _ => measurableSetInProof_34 k) (fun k _ => hUI k), hl, hUnivEqLog]
@@ -224,7 +224,7 @@ theorem locConeRev (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZImpl 
     have h4 := hIntermediateFieldNonneg (gamSum_2 l c U) σ (hsTImpl _ (hcTImpl none)) hσ
     have h5 : √(∑ i, ZeroFreeHalfPlane.Cone.finrankZMod p n (σ i) (gamSum_2 l c U i)) ≤ ε := Real.sqrt_le_sqrt (hDistLeLam none)
     have h6Impl := mul_le_mul_of_nonneg_left h5 hIntermediateFieldDslopeBound
-    have h7 := hscImpl intermediateFieldInProof_6 (by rw [hM]; linarith)
+    have h7 := hscImpl argumentInProof_435 (by rw [hM]; linarith)
     rw [h0] at torsionPoints
     linarith
   ·

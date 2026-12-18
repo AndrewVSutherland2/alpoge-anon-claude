@@ -8,9 +8,9 @@ namespace PureShimura.MulLeftRightNsmulMemTheory
 open Matrix Finset
 open PureShimuraBounds (matrixInProof_38)
 open PureShimuraBounds.B (subgroupInProof_24 ProjectiveVarietiesCondition_4 logHeightBound_2)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E cardLeMinpoly)
+open SiegelOptimalBounds (IsLarge E cardLeMinpoly)
 open scoped Pointwise
-def MatrixContainsSpecialLinearCondition_4 : Prop := ∀ (a b : Type) [Fintype a] [Fintype b] R (A : Matrix a b ℚ), ContainsSpecialLinearImpl R → Fintype.card a ≤ R → Fintype.card b ≤ R →
+def MatrixContainsSpecialLinearCondition_4 : Prop := ∀ (a b : Type) [Fintype a] [Fintype b] R (A : Matrix a b ℚ), IsLarge R → Fintype.card a ≤ R → Fintype.card b ≤ R →
   (∀ i j, matrixInProof_38 R (A i j)) → ∃ G : Matrix b a ℚ, A * G * A = A ∧ ∀ i j, matrixInProof_38 (E 1 R) (G i j)
 def ValuationMatrixCondition {α β : Type} (k Q : ℕ) (x : Matrix α β ℚ) : Prop := ∀ i j, matrixInProof_38 (E k Q) (x i j)
 variable {n k l Q : ℕ} {α β γ : Type} {ψ a : M n ℚ} {U : Submodule ℚ (M n ℚ)} {S : Set (M n ℚ)}
@@ -26,7 +26,7 @@ theorem CsImpl.iffPairIdentityAevalIdentity {ι κ : Type} [Fintype ι] [Fintype
 theorem submoduleEqAdjoin (S : Set (M n ℚ)) : Submodule.span ℚ (insert 1 S ^ (n * n)) = (Algebra.adjoin ℚ S).toSubmodule :=
   le_antisymm (Submodule.span_le.2 (epsilonInProof (P := fun _ x => x ∈ Algebra.adjoin ℚ S) (one_mem _) (fun _ _ _ r p =>
     mul_mem p (r.elim (fun e => e ▸ one_mem _) fun e => Algebra.subset_adjoin e)) _)) (adjoinLeSubmodule S (by simp [Module.finrank_matrix]))
-variable (g : ContainsSpecialLinearImpl Q)
+variable (g : IsLarge Q)
 include g
 theorem specialisesElim {x : Matrix α β ℚ} {j : ℕ} (h : ProjectiveVarietiesCondition_4 j (E k Q) x) (e : j ≤ 99 := by omega) : ValuationMatrixCondition (k + 1) Q x := fun i j => (h i j).polynomialIdentity_2 g e
 theorem houseBound_3 [Fintype β] (c : Fintype.card β ≤ Q) {x : Matrix α β ℚ} {y : Matrix β γ ℚ} (u : ValuationMatrixCondition k Q x) (v : ValuationMatrixCondition k Q y) :

@@ -48,10 +48,10 @@ def LiftValuationConditionCondition_5 : Prop := NumberFieldMaxCondition → ∀ 
   SizedNumberFieldCondition G → MvPolynomialCardCondition_56 G'
 def LiftValuationConditionCondition_3 : Prop := NumberFieldMaxCondition → BallEtaleSizedIteratesData → ∀ G G', Lift G G' → CardNumberFieldCondition G → MvPolynomialCardCondition_56 G →
   MvPolynomialCardCondition_11 G'
-def ValuationConditionCondition_47 : Prop := NumberFieldMaxCondition → ∀ G, ValuationCondition G → MvPolynomialCardCondition_11 G → IdealMvPolynomialCondition_17
+def ValuationConditionCondition_47 : Prop := NumberFieldMaxCondition → ∀ G, IsGrowthFunction G → MvPolynomialCardCondition_11 G → IdealMvPolynomialCondition_17
 
 structure BirationalData : Prop where
-  bGt : ValuationConditionJumpCondition
+  bGt : GrowthIterationLaws
   house : NumberFieldMaxCondition
   hGGIndepHspanHsize : BallEtaleSizedIteratesData
   finrankCastPos : NumberFieldIdealCondition
@@ -87,18 +87,18 @@ structure BirationalData : Prop where
   integral : LiftValuationConditionCondition_5
   point : LiftValuationConditionCondition_3
 
-theorem jumpLift (bGt : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (i j : ℕ) :
-    ClosedConditionDimCondition 1 (jump^[i] G) (jump^[1 + j + i] G) ∧ Lift (jump^[i] G) (jump^[1 + j + i] G) := by
-  have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
+theorem jumpLift (bGt : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (i j : ℕ) :
+    JumpLift 1 (jump^[i] G) (jump^[1 + j + i] G) ∧ Lift (jump^[i] G) (jump^[1 + j + i] G) := by
+  have good : ∀ i, IsGrowthFunction (jump^[i] G) := fun i => by
     induction i with
     | zero => exact hG
     | succ i ih => rw [Function.iterate_succ_apply']; exact (bGt _ ih).2.2.1
-  have h : ClosedConditionDimCondition 1 (jump^[i] G) (jump^[1 + j + i] G) := by
+  have h : JumpLift 1 (jump^[i] G) (jump^[1 + j + i] G) := by
     rw [Function.iterate_add_apply]
     exact (bGt _ (good i)).2.2.2.2.2.2.2.2.2.1 1 j
   exact ⟨h, ((bGt _ (good i)).2.2.2.2.2.2.2.2.2.2 0 _ h).1⟩
 
-theorem jumpInProof_13 (s : BirationalData) {G : ℕ → ℕ} (hG : ValuationCondition G) (maxInProof_9 : CardCondition_16 G) :
+theorem jumpInProof_13 (s : BirationalData) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (maxInProof_9 : CardCondition_16 G) :
     MvPolynomialCardCondition_11 (jump^[7] G) := by
   have L := fun i j => (jumpLift s.bGt hG i j).2
   have J := fun i j => (jumpLift s.bGt hG i j).1

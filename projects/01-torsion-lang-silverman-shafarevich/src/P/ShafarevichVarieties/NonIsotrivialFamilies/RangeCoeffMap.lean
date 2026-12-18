@@ -27,7 +27,7 @@ theorem rangeCoeffMap : SmoothHypersurfacesCondition → MvPolynomialIsHomogeneo
       map (φ.comp (Subalgebra.inclusion le) : A' →+* ℂ) G := by
     ext α
     rw [coeff_C_mul, coeff_map, coeff_map]
-    exact valueImpl A' A le φ _ _ _ he ((cG α).trans (congrArg _ (cF α)))
+    exact algHom_eq_inv_mul_of_eq_mul A' A le φ _ _ _ he ((cG α).trans (congrArg _ (cF α)))
   have h2 : ∀ b, ∑ a, φ (M b a) • map (φ : A →+* ℂ) (coeffIdentity_6 (δ a) F) = C (φ.comp (Subalgebra.inclusion le) ⟨e, eA⟩)⁻¹ *
       map (φ.comp (Subalgebra.inclusion le) : A' →+* ℂ) (coeffIdentity_6 (finrankBound A' (D b) (hD b).1) G - C ⟨_, (hD b).2⟩ * G) := by
     intro b
@@ -38,7 +38,7 @@ theorem rangeCoeffMap : SmoothHypersurfacesCondition → MvPolynomialIsHomogeneo
       rw [coeff_smul, coeff_map, ((constantCoeffEqAdd n A F).2.2.2.2.2.2.2.2.2 k (δ a)).1, map_mul, smul_eq_mul]
       rfl
     rw [h3, coeff_C_mul, coeff_map, coeff_sub, coeff_C_mul, ((constantCoeffEqAdd n A' G).2.2.2.2.2.2.2.2.2 k _).1]
-    refine valueImpl A' A le φ _ _ _ he ?_
+    refine algHom_eq_inv_mul_of_eq_mul A' A le φ _ _ _ he ?_
     have h4 : ((∑ a, M b a * δ a (F.coeff α) : A) : E) = D b (F.coeff α : A) := by
       rw [hM b]; push_cast; rfl
     rw [h4, ← field (D b) e _ e0, ← cF]

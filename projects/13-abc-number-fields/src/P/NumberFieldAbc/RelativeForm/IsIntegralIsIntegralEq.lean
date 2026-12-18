@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 import P.NumberFieldAbc.FixedDegreeInequality.NumberFieldAffineHeightCondition
 
 namespace Arithmetic.RelativeForm.NumberFieldLogHeightCondition_6

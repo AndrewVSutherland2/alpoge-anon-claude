@@ -49,12 +49,12 @@ theorem valuationDistinct_12 (f : BinaryPolynomialImpl) (a b : ℚ) (hm : f.Moni
   obtain ⟨hb, -⟩ := monicEqNatDegree_10 f b hm hd
   set ValuationMvPolynomialCondition := f - C (C a)
   set MatrixAevalIffCondition := f - C (C b)
-  have hPolynomialEqZero_2 : ValuationMvPolynomialCondition ≠ 0 := ha.ne_zero
+  have argumentInProof_417 : ValuationMvPolynomialCondition ≠ 0 := ha.ne_zero
   have hBaseMembership : MatrixAevalIffCondition ≠ 0 := hb.ne_zero
   have hua : ¬ IsUnit ValuationMvPolynomialCondition := fun hu => by
     have := natDegree_eq_zero_of_isUnit hu
     omega
-  obtain ⟨h, hi, hh⟩ := WfDvdMonoid.exists_irreducible_factor hua hPolynomialEqZero_2
+  obtain ⟨h, hi, hh⟩ := WfDvdMonoid.exists_irreducible_factor hua argumentInProof_417
   have hp : Prime h := UniqueFactorizationMonoid.irreducible_iff_prime.1 hi
   have hnb : ¬ h ∣ MatrixAevalIffCondition := fun hb' => by
     have hc : h ∣ C (C (b - a)) := by
@@ -77,7 +77,7 @@ theorem valuationDistinct_12 (f : BinaryPolynomialImpl) (a b : ℚ) (hm : f.Moni
     simpa [map_mul, map_pow] using e
   have hm0 : m ≠ 0 := by
     rintro rfl
-    simp [hPolynomialEqZero_2, hn0Impl] at key
+    simp [argumentInProof_417, hn0Impl] at key
   have e := congrArg (emultiplicity h) key
   rw [emultiplicity_mul hp, emultiplicity_mul hp, emultiplicity_pow hp, emultiplicity_pow hp,
     emultiplicity_eq_zero.2 hnb, (emultiplicity_eq_coe (n := 1)).2 ⟨by simpa using hh, hsq⟩,

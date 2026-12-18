@@ -58,7 +58,7 @@ private theorem weightedHomogeneousComponentInProof_4 {σ : Type} (w : σ → �
     (show q ∈ weightedHomogeneousSubmodule ℤ w e from hq)
   rwa [key, key] at h
 
-theorem mvPolynomialNeBoundedDegree {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
+theorem mvPolynomialNeBoundedDegree {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
     {s B : ℕ} (hP : LevelSizedElimConeData P s) (hsB : s ≤ B) (hgood : ArithmeticAbelianHeightsCondition_13 g M)
     (f : Fin B → MvPolynomial P.CardCarrier ℤ)
     (hf : ∀ j, f j ∈ P.idealIdentity_3 ∧ Bounded B (f j) ∧ ∃ e, (f j).IsWeightedHomogeneous P.expBound e)

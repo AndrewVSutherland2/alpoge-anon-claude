@@ -33,11 +33,11 @@ private theorem logLeMul_7 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree 
   have hs : √δ ≤ 1 / (K.Q : ℝ) ^ 15 := by
     refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
     rwa [div_pow, one_pow, ← pow_mul]
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
   have hQ := (h.powStrictBound_3 7).ne'
   calc Real.log (q : ℕ) * (√δ * r) = √δ * (Real.log (q : ℕ) * r) := by ring
     _ ≤ 1 / (K.Q : ℝ) ^ 15 * ((K.Q : ℝ) ^ 8 * K.levelLam * K.J) :=
-        mul_le_mul hs hr (mul_nonneg differentiableOnEqExp hr0) (by positivity)
+        mul_le_mul hs hr (mul_nonneg argumentInProof_397 hr0) (by positivity)
     _ = K.logFinrank_3 7 * K.J := by
         rw [K.logFinrankEqLevelLam, show (K.Q : ℝ) ^ 15 = (K.Q : ℝ) ^ 8 * (K.Q :     ℝ) ^ 7 by ring]
         field_simp
@@ -118,10 +118,10 @@ theorem logFinrankLeDegLog (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCa
   have htrImpl := V.repStep h hs
   have hT0Impl := htrImpl (a.move 0) 0 x.s x.t (V.level x.s x.t x.β) hW (a.imageIdentity_2 0 hadm0)
   simp only [honeImpl] at hT0Impl
-  have hinv : ∀ g : subgroupEquiv, PrimesStepTheory.degLog d a.q (g • a.Λ) (PrimesStepTheory.subInProof_99 A g T₀) =
+  have hinv : ∀ g : mixedRenamingGroup, PrimesStepTheory.degLog d a.q (g • a.Λ) (PrimesStepTheory.subInProof_99 A g T₀) =
       PrimesStepTheory.degLog d a.q a.Λ T₀ :=
     fun g => (PrimesStepTheory.sumCongrMatrixBound.evalIdentity_25 A d a.q g a.Λ).2.1 T₀ hT0Impl.1.1
-  have hdegImpl : ∀ g : subgroupEquiv, d.deg (PrimesStepTheory.subInProof_99 A g T₀) = d.deg T₀ :=
+  have hdegImpl : ∀ g : mixedRenamingGroup, d.deg (PrimesStepTheory.subInProof_99 A g T₀) = d.deg T₀ :=
       fun g => d.act g T₀ hT0Impl.1.1
   have hJImpl := h.valuePos_3
   have hsum : K.logFinrank_3 4 + K.logFinrank_3 7 + K.logFinrank_3 10 ≤ K.logFinrank_3 2 := by

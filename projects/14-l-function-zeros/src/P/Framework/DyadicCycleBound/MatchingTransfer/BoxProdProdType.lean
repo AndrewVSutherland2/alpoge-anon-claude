@@ -35,7 +35,7 @@ lemma sumLeCard_25 {ValuationSubringValuationCondition : Type} [Fintype Valuatio
   have hLogIdentity_126 : ∑ t, (fl t : ℝ) ≤ 4 * σ := by exact_mod_cast hfl
   have hσ' : (8 * (x + 2) * σ : ℝ) ≤ PrimrecPredEncCondition := by exact_mod_cast hσ
   have hCardIdentity_112 : (card ValuationSubringValuationCondition * N : ℝ) ≤ PrimrecPredEncCondition := by exact_mod_cast hCardBound_14
-  have hValueNeZero_15 : (Δ : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hΔ
+  have argumentInProof_429 : (Δ : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hΔ
   have hν' : (ν : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hν
   have hw : (0 : ℝ) ≤ w := by positivity
   have e : ∑ t, (2 * S + 9 * N * w - act t * w / 4 + 2 * (x + 2) * w * fl t : ℝ) =
@@ -133,7 +133,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
     refine boxLePow H rfl ?_ ?_ le_rfl ?_ <;> dsimp only [HAdd.hAdd, Add.add] <;>
       simp only [Nat.add_eq, Fintype.card_prod, Fintype.card_sum, Fintype.card_fin] <;> omega
   · intro y
-    refine ⟨HeightTransferImpl.mulBoundInProof_38.trans ((HeightTransferImpl.prodLeCard_2 fun t => (hLc _).2).trans
+    refine ⟨MatchingTransfer.mulBoundInProof_38.trans ((MatchingTransfer.prodLeCard_2 fun t => (hLc _).2).trans
       (pow_le_pow_right₀ (by norm_num) ?_)), (submoduleInProof_649 _).mul (CoeffSupportCondition.inlMemInr fun t _ => (hLc _).1.mono (Nat.zero_le _) (by omega))⟩
     rw [Fintype.card_prod, hCStrictBound_2, mul_assoc, mul_comm m]
     exact Nat.mul_le_mul_left _ (algebraMapInProof.trans hm')
@@ -182,7 +182,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
       (SubmoduleSpanCondition_3.congr (frameGtSum (T := T) (Q := Q) (i := i + 2) (m := C * N * (s + w)) (m' := C * N * w)
         (hF.intermediateFieldGt (by omega) (by omega) le_rfl) (fun z a => IsOpenIsConnectedCondition (submoduleMembership_2 z a) * PrImpl (r (submoduleMembership_2 z a))) (fun z a => nm (submoduleMembership_2 z a)) bbImpl
         (fun z a => ⟨((hLc _).1.mono (Nat.zero_le _) le_rfl).mul (submoduleInProof_649 _),
-          by rw [mul_comm]; exact HeightTransferImpl.mulBoundInProof_38.trans (hLc _).2⟩)
+          by rw [mul_comm]; exact MatchingTransfer.mulBoundInProof_38.trans (hLc _).2⟩)
         (by simpa using pow_le_pow_right₀ (by norm_num : 1 ≤ 2) hA) hc3 (fun ν c => by simp only [key]; exact hbbImpl ν c) (fun _ y => Bd fl σ y) TwoFamGenSymData hP ?_)
         (fun z a b => rfl) (fun z a b => ?_))
     · exact mulEqInl z a b

@@ -54,11 +54,11 @@ theorem rangeIdentity_284 {M : Type} [Field M] [CharZero M] (D : Derivation ℚ 
   linear_combination (-x) * key
 
 theorem strictValuation : CharZeroValuationSubringCondition_2 := by
-  intro M _ _ O strict D f x hf hW hdom differentiableOnEqExp
+  intro M _ _ O strict D f x hf hW hdom argumentInProof_397
   set v := O.valuation
   set W := x * f.derivative.eval x with hWdef
   have hx : x ≠ 0 := left_ne_zero_of_mul hW
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp [W] at hW
   have hWpos : 0 < v W := (Valuation.pos_iff v).mpr hW
@@ -71,18 +71,18 @@ theorem strictValuation : CharZeroValuationSubringCondition_2 := by
     intro h0
     have hN := hmax f.natDegree (self_mem_range_succ _)
     simp only [h0, map_zero] at hN
-    exact leadingCoeff_ne_zero.mpr rEqZero ((v.zero_iff).mp (le_antisymm hN zero_le))
+    exact leadingCoeff_ne_zero.mpr argumentInProof_438 ((v.zero_iff).mp (le_antisymm hN zero_le))
   have hsum := rangeIdentity_284 D f x hf hW k hak
   refine ⟨?_, fun hs hx1 => ?_⟩
   · rw [hsum, Valuation.map_neg]
     refine v.map_sum_le fun j _ => ?_
     rw [map_mul]
-    exact mul_le_one' (differentiableOnEqExp j k).1 (hr j)
+    exact mul_le_one' (argumentInProof_397 j k).1 (hr j)
   · rw [hsum, Valuation.map_neg]
     refine v.map_sum_lt one_ne_zero fun j hj => ?_
     rw [map_mul]
     by_cases hb : v (f.coeff j / f.coeff k) = 1
-    · exact (mul_le_of_le_one_right' (hr j)).trans_lt ((differentiableOnEqExp j k).2 hs hb)
+    · exact (mul_le_of_le_one_right' (hr j)).trans_lt ((argumentInProof_397 j k).2 hs hb)
     · have hb1 : v (f.coeff j / f.coeff k) ≤ 1 := by
         rw [map_div₀, div_le_one₀ ((Valuation.pos_iff v).mpr hak)]
         exact hmax j hj
@@ -92,6 +92,6 @@ theorem strictValuation : CharZeroValuationSubringCondition_2 := by
         rw [map_mul, map_mul, map_div₀ v (x ^ j), map_pow, map_pow, hx1]
         simp only [one_pow, div_one, mul_one]
         exact mul_le_of_le_one_right' (hr k)
-      exact (mul_le_of_le_one_left' (differentiableOnEqExp j k).1).trans_lt (depGt_2.trans_lt (lt_of_le_of_ne hb1 hb))
+      exact (mul_le_of_le_one_left' (argumentInProof_397 j k).1).trans_lt (depGt_2.trans_lt (lt_of_le_of_ne hb1 hb))
 
 end Arithmetic.V.SpaceAnalyticAtCondition

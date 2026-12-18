@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.SparseCompaction.ScalarColumnImage
+public import P.Framework.DyadicCycleBound.SparseCompaction.CollisionSet
 public import P.Framework.DyadicCycleBound.SumProductFormulas.StarCastGtConditionMono
 public import P.Framework.DyadicCycleBound.SparseCompaction.Shift
 import P.Framework.DyadicCycleBound.SparseCompaction.DataAt

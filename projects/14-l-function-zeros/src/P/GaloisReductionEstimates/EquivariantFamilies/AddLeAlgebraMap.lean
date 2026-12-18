@@ -33,13 +33,13 @@ theorem algebraMapBound_18 {T algebraMapInProof R nb δ S : ℝ} (hT : 100 ≤ T
     have h1 : nb * (algebraMapInProof * R) ≤ algebraMapInProof * T := by nlinarith
     nlinarith
   have hS0 : 0 < S := by linarith
-  have hAddNeZero_3 : 1 ≤ 2 * R / δ := by
+  have argumentInProof_401 : 1 ≤ 2 * R / δ := by
     rw [le_div_iff₀ hValueNonneg]
     have : δ ≤ 1 := by rw [hδ, div_le_one (by positivity)]; nlinarith
     linarith
   have hLogLePow_15 : Real.log (2 * R / δ) ≤ Real.log (2 * S / δ) :=
     Real.log_le_log (by linarith) (div_le_div_of_nonneg_right (by linarith) hValueNonneg.le)
-  have hLogEqLogNonneg_104 : 0 ≤ Real.log (2 * R / δ) := Real.log_nonneg hAddNeZero_3
+  have hLogEqLogNonneg_104 : 0 ≤ Real.log (2 * R / δ) := Real.log_nonneg argumentInProof_401
   have hL0Impl : 0 ≤ Real.log (2 * S / δ) := le_trans hLogEqLogNonneg_104 hLogLePow_15
   have hx : 2 * S / δ ≤ T ^ 5 := by
     rw [div_le_iff₀ hValueNonneg]

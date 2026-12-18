@@ -90,7 +90,7 @@ theorem tendstoGtRel (h : Tendsto A l (𝓝 S)) (h' : Tendsto A' l (𝓝 S')) :
 theorem tendstoGt_4 (t : Matrix κ ι R) (h : Tendsto A l (𝓝 S)) :
     Tendsto (fun x => (A x).map t) l (𝓝 (S.map t)) :=
   ((continuousInProof_21 (relBound_5 M t)).tendsto S).comp h
-theorem tendstoGtComapSubmodule (t : Matrix κ ι R) (h : Tendsto B l (𝓝 T)) :
+theorem tendstoGtComap (t : Matrix κ ι R) (h : Tendsto B l (𝓝 T)) :
     Tendsto (fun x => (B x).comap t) l (𝓝 (T.comap t)) :=
   ((continuousInProof_21 (relBound_8 M t)).tendsto T).comp h
 theorem tendstoGt_2 (h : Tendsto A l (𝓝 S)) (h' : Tendsto A' l (𝓝 S')) :

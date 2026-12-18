@@ -5,9 +5,9 @@ noncomputable section
 
 open scoped LaurentSeries TensorProduct
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.SingleZeroMulEqSmulLiftTmulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.SingleZeroMulEqSmulLiftTmulTheory
 
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -64,8 +64,8 @@ theorem powIdentity_66 {C : MvPolynomialPolynomialConstBallData R g} (hC : C.IsA
   simp [valuationEqOne_4]
 
 def toFunAdditive (C : MvPolynomialPolynomialConstBallData R g) {L : Type} [CommRing L] (ρ : R →+* L) : C.ring →+* (C.map ρ).ring :=
-  ((Arithmetic.MilnorWood.GenusImpl.BaseChange.toFunAlgebraMap ρ).comp (C.ring.val : C.ring →+* R⸨X⸩)).codRestrict
-    (C.map ρ).ring fun y => Arithmetic.MilnorWood.GenusImpl.BaseChange.adjoinInductionMemMem ρ y.2
+  ((Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange.toFunAlgebraMap ρ).comp (C.ring.val : C.ring →+* R⸨X⸩)).codRestrict
+    (C.map ρ).ring fun y => Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange.adjoinInductionMemMem ρ y.2
 
 theorem formallySmoothInProof_6 {R : Type} [CommRing R] {g : ℕ} (C : MvPolynomialPolynomialConstBallData R g)
     (hC : C.IsAdmissibleImpl) [Algebra.FormallySmooth R C.ring] {L : Type} [Field L] (ρ : R →+* L) :
@@ -78,7 +78,7 @@ theorem formallySmoothInProof_6 {R : Type} [CommRing R] {g : ℕ} (C : MvPolynom
       commutes' := fun r => by
         apply Subtype.ext
         show (algebraMap R R⸨X⸩ r).map ρ = algebraMap L L⸨X⸩ (ρ r)
-        rw [algebraMapEqHahnSeries, Arithmetic.MilnorWood.GenusImpl.BaseChange.singleIdentity_28, algebraMapEqHahnSeries] }
+        rw [algebraMapEqHahnSeries, Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange.singleIdentity_28, algebraMapEqHahnSeries] }
   let e₀ : L ⊗[R] C.ring →ₐ[L] (C.map ρ).ring :=
     Algebra.TensorProduct.lift (Algebra.ofId L _) φ fun _ _ => Commute.all _ _
   let traceEnd := Algebra.TensorProduct.basis L (valuationEqOne_4 hC)
@@ -86,7 +86,7 @@ theorem formallySmoothInProof_6 {R : Type} [CommRing R] {g : ℕ} (C : MvPolynom
     rw [Algebra.TensorProduct.basis_apply, Algebra.TensorProduct.lift_tmul, map_one, one_mul, powIdentity_66]
     rfl
   have hli : LinearIndependent L fun i => e₀ (traceEnd i) := by
-    have h := linearIndependentSubsetAdjoin (Arithmetic.MilnorWood.GenusImpl.BaseChange.isAdmissibleInProof_2 ρ hC)
+    have h := linearIndependentSubsetAdjoin (Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange.isAdmissibleInProof_2 ρ hC)
     have heq : (fun i : {l : ℕ // l ∉ C.cardLeDistBound} => e₀ (traceEnd i)) = subsetAdjoin_2 (C.map ρ) :=
       funext fun i => by rw [hvImpl]; rfl
     rw [heq]
@@ -110,4 +110,4 @@ theorem formallySmoothInProof_6 {R : Type} [CommRing R] {g : ℕ} (C : MvPolynom
     exact ⟨t, Subtype.ext ht⟩
   exact Algebra.FormallySmooth.of_equiv (AlgEquiv.ofBijective e₀ ⟨hinj, hsurj⟩)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.SingleZeroMulEqSmulLiftTmulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.SingleZeroMulEqSmulLiftTmulTheory

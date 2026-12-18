@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.AdelicGaloisAction.StarMemSInf
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.PureShimuraVarieties.GeneralPosition.DecSmulEqZeroOfRight
 
 set_option autoImplicit false
@@ -25,7 +25,7 @@ theorem normedSpaceEqExp {M : FlipCondition n ℝ} {v : MatrixMvPolynomialCondit
   show (_ • M ^ s) *ᵥ v = _
   rw [smul_mulVec, p, smul_assoc]
 
-theorem integralBoundEqMin {y u k w : MatrixMvPolynomialCondition n ℝ} {c μ : ℝ} (h : y ∈ pts L) (a1 : ad L ℝ y *ᵥ k = 0) (a2 : ad L ℝ u *ᵥ k = w)
+theorem integralBoundEqMin {y u k w : MatrixMvPolynomialCondition n ℝ} {c μ : ℝ} (h : y ∈ periodPoints L) (a1 : ad L ℝ y *ᵥ k = 0) (a2 : ad L ℝ u *ᵥ k = w)
     (a3 : ad L ℝ u *ᵥ w = (4 * c) • k) (a4Impl : ad L ℝ u *ᵥ y = μ • w) (ackBound_2 : ad L ℝ y *ᵥ ad L ℝ y *ᵥ w = -w) (mvPolynomialInProof : k ≠ 0)
     (c0 : c ≠ 0) : 0 < c ∧ ∀ p q : ℝ, 0 < p → p ^ 2 - 4 * c * q ^ 2 = 1 → y + μ • ((p - 1) • k + q • w) ∈ hermitianDomain L y := by
   have c1 : 0 < c := by
@@ -61,7 +61,7 @@ theorem integralBoundEqMin {y u k w : MatrixMvPolynomialCondition n ℝ} {c μ :
 theorem comapIdentityIdentity_14 (x y : MatrixMvPolynomialCondition n ℝ) : comapIdentity (x + y) = comapIdentity x + comapIdentity y := funext fun _ => ofReal_add _ _
 theorem comapIdentityIdentity_11 (x : MatrixMvPolynomialCondition n ℝ) : comapIdentity (-x) = -comapIdentity x := funext fun _ => ofReal_neg _
 theorem comapIdentityIdentity_23 (a : ℝ) (x : MatrixMvPolynomialCondition n ℝ) : comapIdentity (a • x) = (a : ℂ) • comapIdentity x := funext fun _ => ofReal_mul _ _
-theorem step1Impl {y : MatrixMvPolynomialCondition n ℝ} {e f h : MatrixMvPolynomialCondition n ℂ} {c : ℝ} {μ : ℤ} (hy : y ∈ pts L) (efImpl : B L e f = h) (he : B L h e = (2 : ℂ) • e)
+theorem step1Impl {y : MatrixMvPolynomialCondition n ℝ} {e f h : MatrixMvPolynomialCondition n ℂ} {c : ℝ} {μ : ℤ} (hy : y ∈ periodPoints L) (efImpl : B L e f = h) (he : B L h e = (2 : ℂ) • e)
     (hf : B L h f = -(2 : ℂ) • f) (starIdentity_2 : S cjImpl e = (c : ℂ) • f) (sh : S cjImpl h = -h) (ye : B L (comapIdentity y) e = (I * μ) • e)
     (depGtSubring : B L (comapIdentity y) f = -(I * μ) • f) (h0 : h ≠ 0) (c0 : c ≠ 0) (m0 : μ ≠ 0) : (μ : ℂ) ^ 2 = 1 ∧ 0 < c ∧ ∀ p q : ℝ, 0 < p →
       p ^ 2 - 4 * c * q ^ 2 = 1 → ∃ y' ∈ hermitianDomain L y, comapIdentity y' = comapIdentity y + (μ * I / 2) • ((p - 1 : ℂ) • h - (2 * q : ℂ) • (e - (c : ℂ) • f)) := by
@@ -78,7 +78,7 @@ theorem step1Impl {y : MatrixMvPolynomialCondition n ℝ} {e f h : MatrixMvPolyn
   have submoduleGt_4 := (evalEqCoeff_2 e h).trans (congrArg _ he)
   have baseSuppIdentity := (evalEqCoeff_2 f h).trans (congrArg _ hf)
   have eyImpl := (evalEqCoeff_2 e _).trans (congrArg _ ye)
-  have xEqZero := (evalEqCoeff_2 f _).trans (congrArg _ depGtSubring)
+  have argumentInProof_444 := (evalEqCoeff_2 f _).trans (congrArg _ depGtSubring)
   have yh : B L (comapIdentity y) h = 0 := by rw [← efImpl, evalInProof, ye, depGtSubring]; simp
   have := integralBoundEqMin (u := u) (k := k) (w := w) (c := c) (μ := μ / 2) hy (injectiveComapIdentity ?_) (injectiveComapIdentity ?_) (injectiveComapIdentity ?_) (injectiveComapIdentity ?_) (injectiveComapIdentity ?_)
     (fun z => smul_ne_zero I_ne_zero h0 (by rw [← hk, z]; rfl)) c0
@@ -86,7 +86,7 @@ theorem step1Impl {y : MatrixMvPolynomialCondition n ℝ} {e f h : MatrixMvPolyn
     simp only [comapIdentityIdentity_14, comapIdentityIdentity_23, hk, hw]
     push_cast; module
   all_goals simp only [comapIdentityIdentity_3, comapIdentityIdentity_23, comapIdentityIdentity_11, hu, hk, hw, map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.smul_apply, efImpl, ringHomEqMatrix,
-    submoduleGt_4, baseSuppIdentity, eyImpl, xEqZero, ye, depGtSubring, yh, fderivIdentity_5]
+    submoduleGt_4, baseSuppIdentity, eyImpl, argumentInProof_444, ye, depGtSubring, yh, fderivIdentity_5]
   · rw [smul_zero]; rfl
   · module
   · push_cast; module
@@ -127,7 +127,7 @@ theorem subalgebraInProof_111 (a : subalgebraInProof E w) (b : subalgebraInProof
   (b.add (a.colIdentity b)).add ((a.colIdentity (a.colIdentity b)).smul (inv_mem (ofNat_mem E 2)))
 theorem idealInProof_8.smul (N : idealInProof_8 L w) (c : ℂ) : idealInProof_8 L (c • w) := fun v => by simp only [map_smul, LinearMap.smul_apply, N v, smul_zero]
 theorem idealInProof_8.cjImpl (N : idealInProof_8 L w) (σ : valuationSubringArithmeticAction) : idealInProof_8 L (S σ w) := fun v => by rw [← xIdentity_8 σ v, ← mulVecDotProductEq_2, ← mulVecDotProductEq_2, ← mulVecDotProductEq_2, N, map_zero]
-theorem powEqZero_7 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) (e : B L (comapIdentity y) w = -I • w) : idealInProof_8 L w := fun v => by
+theorem powEqZero_7 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) (e : B L (comapIdentity y) w = -I • w) : idealInProof_8 L w := fun v => by
   have k := mulIdentity_152 (L := L) (comapIdentity y) w
   rw [show homogeneousComponentEqBind L (comapIdentity y) *ᵥ w = w by rw [homogeneousComponentEqBind, smul_mulVec, ← fderivIdentityEvalEq, e, smul_smul]; simp] at k
   have c := comapIdentity_5 h

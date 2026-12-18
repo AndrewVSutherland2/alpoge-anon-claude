@@ -13,7 +13,7 @@ theorem singleSubmoduleIdentity (factorialBoundIdentity : 4 ≤ b) (l : D.n ≤ 
     |(v i j : ℝ)| ≤ N * (b * (1 + ‖y‖)) ^ b := by
   obtain ⟨h1, h2⟩ := h y o.1
   obtain ⟨m, z⟩ := p.2 (Pi.single j 1)
-  have k := TorCondition.submoduleIdentity_3 (toLinearMap₂' ℝ (isKillingDistinct D.L ℝ) (isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt (Pi.single j 1) - zeroLocusGt (v *ᵥ Pi.single j 1)))) ⊥ (fun a ha => by
+  have k := TorCondition.submoduleIdentity_3 (toLinearMap₂' ℝ (killingMatrix D.L ℝ) (isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt (Pi.single j 1) - zeroLocusGt (v *ᵥ Pi.single j 1)))) ⊥ (fun a ha => by
     rw [toLinearMap₂'_apply', TorCondition.mulVecDotProductEq_3, z a ha]; simp) (TorCondition.matrixMemSubmodule o (TorCondition.toRMemSubmodule m))
   have e : |(v i j : ℝ)| ≤ ‖isAdicCompleteIdeal (zeroLocusGt (v *ᵥ Pi.single j 1))‖ := le_of_eq_of_le (by simp [isAdicCompleteIdeal, zeroLocusGt]) (norm_le_pi_norm _ i)
   rw [toLinearMap₂'_apply', Submodule.mem_bot, ← neg_eq_zero, ← TorCondition.traceIdentity_2, show isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt (Pi.single j 1) -

@@ -8,7 +8,7 @@ namespace Arithmetic.AllDegreesForm
 open ArithmeticProofFramework
 
 theorem existsMatrixSub_3 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) :
-    ∃ r : NumberFieldFinrankCondition A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P), ∀ {ι κ : Type} [Fintype ι] [Fintype κ]
+    ∃ r : GaussianGeometryReduction A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P), ∀ {ι κ : Type} [Fintype ι] [Fintype κ]
       (t : Matrix κ ι (AlgebraicClosureZMod P)) (S : A.M.Sub ι),
       FiniteMassSubmoduleSystem.rank (M := r.res.M) ((r.red S).map (t.map fun x => x ^ (P : ℕ))) =
           FiniteMassSubmoduleSystem.rank (M := r.res.M) ((r.red S).map t) := by
@@ -18,7 +18,7 @@ theorem existsMatrixSub_3 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) :
   exact ⟨r, fun t S => by simpa only [ZMod.card] using hr t S⟩
 
 noncomputable def arithmeticAllDegreesForm_60 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) :
-    NumberFieldFinrankCondition A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P) :=
+    GaussianGeometryReduction A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P) :=
   (existsMatrixSub_3 A P).choose
 
 noncomputable def _root_.ArithmeticProofFramework.ArithmeticGaussianGeometry.resRed_7 (A : ArithmeticGaussianGeometry) : ArithmeticGaussianGeometry :=
@@ -53,10 +53,10 @@ open ArithmeticProofFramework SubmoduleSystem
 section Closed
 variable (T : ClosedSubmoduleSystem) (n : Type) [Fintype n] [DecidableEq n] [Nonempty n]
 
-theorem ClosedImpl.comapSubmoduleMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] (e : κ ≃ ι) {X : T.Sub κ}
+theorem FlatPower.comapMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] (e : κ ≃ ι) {X : T.Sub κ}
     (hX : X ∈ T.C κ) : X.comap (selImpl ℤ e) ∈ T.C ι := by
   classical
-  rw [← Sub.comapSubmoduleIdentity (selEqOne e) (by simpa using selEqOne e.symm)]
+  rw [← Sub.comapIdentity (selEqOne e) (by simpa using selEqOne e.symm)]
   exact T.map_mem_C _ X hX
 
 def sublatticeSub_10 (ι : Type) [Fintype ι] : Sublattice ((T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) where
@@ -102,17 +102,17 @@ theorem sublatticeSubMembership_4 (t : Matrix κ ι ℤ) (A : (T.toSubmoduleSyst
   exact T.map_mem_C _ _ hA
 
 omit [DecidableEq n] [Nonempty n] in
-theorem comapSubmoduleMemSublatticeSub_2 (t : Matrix κ ι ℤ) (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι)
+theorem comapMemSublatticeSub_2 (t : Matrix κ ι ℤ) (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι)
     (B : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub κ) (hB : B ∈ sublatticeSub_10 T n κ) : A ⊓ B.comap t ∈ sublatticeSub_10 T n ι := by
   rw [sublatticeSubIffFlat_2, OrderIso.map_inf, flatIdentity_2]
   exact T.inf_comap_mem_C _ _ hA _ hB
 
 omit [DecidableEq n] [Nonempty n] in
-theorem directSumSubmodulesMemSublattice (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι)
+theorem directSumMemSublattice (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι)
     (B : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub κ)
     (hB : B ∈ sublatticeSub_10 T n κ) : A.directSum B ∈ sublatticeSub_10 T n (ι ⊕ κ) := by
   rw [sublatticeSubIffFlat_2, flatIdentity_4]
-  exact ClosedImpl.comapSubmoduleMembership_2 T _ (T.directSum_mem_C _ hA _ hB)
+  exact FlatPower.comapMembership_2 T _ (T.directSum_mem_C _ hA _ hB)
 
 omit [DecidableEq n] [Nonempty n] in
 theorem sublatticeSubMembership_10 (t : ℝ) (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι) :
@@ -173,14 +173,14 @@ theorem tendstoGtAtTop_78 (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicInd
   simp only [relFlat, flatIdentity_16, ← ENNReal.add_div]
   exact (tendstoIff (n := n)).2 (T.tails _ hA)
 
-def ClosedImpl.existsSubalgebraAlgebraicIndependent : ClosedSubmoduleSystem where
+def FlatPower.existsSubalgebraAlgebraicIndependent : ClosedSubmoduleSystem where
   toLatticeSystem := SubSublatticeFinMapMemData.existsSubalgebraAlgebraicIndependent T.toLatticeSystem n
   C := sublatticeSub_10 T n
   L_le_C := sublatticeSubBound_2 T n
   bot_mem' := botMemSublatticeSub T n
   map_mem_C := fun {_ _} [_] [_] t A hA => sublatticeSubMembership_4 T n t A hA
-  inf_comap_mem_C := fun {_ _} [_] [_] t A hA B hB => comapSubmoduleMemSublatticeSub_2 T n t A hA B hB
-  directSum_mem_C := fun {_ _} [_] [_] A hA B hB => directSumSubmodulesMemSublattice T n A hA B hB
+  inf_comap_mem_C := fun {_ _} [_] [_] t A hA B hB => comapMemSublatticeSub_2 T n t A hA B hB
+  directSum_mem_C := fun {_ _} [_] [_] A hA B hB => directSumMemSublattice T n A hA B hB
   scale := subInProof_165 T n
   scale_mem_C := fun t {_} [_] A hA => sublatticeSubMembership_10 T n t A hA
   scale_eq_shift_neg := fun t {_} [_] A => flatInjectiveEq T n t A
@@ -191,7 +191,7 @@ def ClosedImpl.existsSubalgebraAlgebraicIndependent : ClosedSubmoduleSystem wher
   limit := fun {_} [_] A hA h => existsSublatticeSub T n A hA h
   tails := fun {_} [_] A hA => tendstoGtAtTop_78 T n A hA
 
-def ClosedImpl.closedInProof_21 : ClosedSubMatrixActData T (ClosedImpl.existsSubalgebraAlgebraicIndependent T n) n where
+def FlatPower.closedInProof_21 : ClosedSubMatrixActData T (FlatPower.existsSubalgebraAlgebraicIndependent T n) n where
   e _ _ := flat
   map t S := by rw [matrixIdentity_281]; exact flat_map t S
   comap t S := by rw [matrixIdentity_281]; exact flatIdentity_2 t S
@@ -201,7 +201,7 @@ def ClosedImpl.closedInProof_21 : ClosedSubMatrixActData T (ClosedImpl.existsSub
   finrankEqSubmodule t _ _ S := flatIdentity_12 T n t S
 end Closed
 
-theorem closedClosed : ClosedCondition_3 := fun T n _ _ _ => ⟨ClosedImpl.existsSubalgebraAlgebraicIndependent T n, ⟨ClosedImpl.closedInProof_21 T n⟩⟩
+theorem closedClosed : ClosedCondition_3 := fun T n _ _ _ => ⟨FlatPower.existsSubalgebraAlgebraicIndependent T n, ⟨FlatPower.closedInProof_21 T n⟩⟩
 
 end Arithmetic.AllDegreesForm
 
@@ -225,14 +225,14 @@ private theorem selInProof {ι κ : Type} (n : Type) [DecidableEq n] (f : κ →
   by_cases hj : j = j' <;> by_cases hi : i =
       f k <;> simp [matrixInProof_109, selImpl, Prod.ext_iff, hj, hi, eq_comm]
 
-private theorem comapSubmoduleEqDirectSum_2 {M : SubmoduleSystem ℤ} {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n]
+private theorem comapEqDirectSum_2 {M : SubmoduleSystem ℤ} {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n]
     [DecidableEq n] (X : M.Sub (ι × n)) (Y : M.Sub (κ × n)) :
     X.comap (matrixInProof_109 n (selImpl ℤ Sum.inl)) ⊓ Y.comap (matrixInProof_109 n (selImpl ℤ Sum.inr)) =
       (X.directSum Y).map (selImpl ℤ (Equiv.sumProdDistrib ι κ n)) := by
   rw [selInProof, selInProof]
   ext y
-  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.selIff,
-      SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.selIff,
+      SubmoduleSystem.Sub.directSumIffInl]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨y ∘ (Equiv.sumProdDistrib ι κ n).symm, ⟨h1, h2⟩, funext fun p => by simp⟩
@@ -250,10 +250,10 @@ private theorem appIdentity_51 (g : renamingGroup MixedAlphabetIndex) {ι : Type
     h.e ι (subInProof_169 h a g S) = a.app g (h.e ι S) :=
   (h.e ι).apply_symm_apply _
 
-private theorem directSumSubmodulesEqEquiv {ι κ : Type} [Fintype ι] [Fintype κ] (S : T'.Sub ι) (B : T'.Sub κ) :
+private theorem directSumEqEquiv {ι κ : Type} [Fintype ι] [Fintype κ] (S : T'.Sub ι) (B : T'.Sub κ) :
     h.e (ι ⊕ κ) (S.directSum B) = ((h.e ι S).directSum (h.e κ B)).map
         (selImpl ℤ (Equiv.sumProdDistrib ι κ n)) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, OrderIso.map_inf, h.comap, h.comap, comapSubmoduleEqDirectSum_2]
+  rw [SubmoduleSystem.Sub.directSumEqComap, OrderIso.map_inf, h.comap, h.comap, comapEqDirectSum_2]
 
 end Power
 
@@ -296,7 +296,7 @@ theorem cardCardNeZero : ClosedSubgroupEquivCondition := by
     exact a.inf_comap g _ _ (hC hS) _ (hC hB)
   · intro g ι κ _ _ S hS B hB
     apply (h.e (ι ⊕ κ)).injective
-    simp only [appIdentity_51, directSumSubmodulesEqEquiv]
+    simp only [appIdentity_51, directSumEqEquiv]
     rw [a.map g _ _ (T.directSum_mem_C _ (hC hS) _ (hC hB)), a.directSum g _ (hC hS) _ (hC hB)]
   · intro g t ι _ S hS
     apply (h.e ι).injective
@@ -341,9 +341,9 @@ private theorem powEqMul_36 (p : Nat.Primes) {x : 𝓞 𝔽} (hx : x ≠ 0) (k :
 end
 
 theorem charPrime : ArithmeticAllDegreesFormCondition_48 := by
-  intro char uniformMordellCountSharpEqRoot A 𝔽 _ _ ω E ℓ ι _ _ S a hS ha
+  intro char argumentInProof_166 A 𝔽 _ _ ω E ℓ ι _ _ S a hS ha
   show A.localImageDefectENNReal ℓ (matrixInProof_293 ω ι a) (E.st.e ι S) = _
-  have hw : A.IsStepGenerated (E.st.e ι S) := (uniformMordellCountSharpEqRoot A 𝔽 ω E).1 ι S hS
+  have hw : A.IsStepGenerated (E.st.e ι S) := (argumentInProof_166 A 𝔽 ω E).1 ι S hS
   have hℓ : (ℓ : ℕ).Prime := ℓ.2
   have : Fact (ℓ : ℕ).Prime := ⟨hℓ⟩
   have hd0Impl : (0 : ℝ) < finrank ℚ 𝔽 := by exact_mod_cast Module.finrank_pos

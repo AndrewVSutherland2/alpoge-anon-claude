@@ -101,13 +101,13 @@ private theorem mulGt_69 (basic : BaseLiftCondition) (basicInProof_2 : MatrixCon
 
 private theorem mulGt_47 (basic : BaseLiftCondition) (basicInProof_2 : MatrixConditionCondition_2) (hU : L.FieldIdentitySubmatrixCondition)
     (hB : L.Base (3 * L.x)) (hN : 1 ≤ L.N) (m : ℕ) (hm : m ≤ n) (δ : A.idealMvPowerSeries) (hδ : δ ≠ 0)
-    (differentiableOnEqExp : normFinrank δ ≤ L.J) :
+    (argumentInProof_397 : normFinrank δ ≤ L.J) :
     L.CosSinDistCondition (fun _ : Unit => 3 * L.x) (fun _ _ : Unit => δ) (fun _ => m) 0 2 := by
   have h := mulGt_69 basic basicInProof_2 hU hB m hm
   have hx := completionIdentityPos hU
   have hdetImpl : (Matrix.of fun _ _ : Unit => δ).det = δ := by simp [Matrix.det_unique]
   have h2 := ((basicInProof_2 L hU _ _ _ 0 1).2 h).2.2.1 (Matrix.of fun _ _ => δ) (fun _ => hm)
-    (by rw [hdetImpl]; exact hδ) (by rw [hdetImpl]; exact differentiableOnEqExp)
+    (by rw [hdetImpl]; exact hδ) (by rw [hdetImpl]; exact argumentInProof_397)
     (fun _ _ _ => le_rfl) (fun _ => by linarith) (by simpa using hN)
   have he : (Matrix.of (fun _ _ : Unit => δ) * Matrix.of fun _ _ : Unit => (1 : A.idealMvPowerSeries)) =
       fun _ _ => δ := by
@@ -126,9 +126,9 @@ theorem houseBasic : CardConditionCondition_13 := by
   have hx := completionIdentityPos hU
   have hJImpl := oneLeLam_4 hU
   have hY0Impl : 0 ≤ Y := le_trans (mul_nonneg (by positivity) hx.le) hHahnSeriesIdentity
-  have differentiableOnEqExp : normFinrank δ ≤ L.J := (house δ δ).2.1.trans hlh
+  have argumentInProof_397 : normFinrank δ ≤ L.J := (house δ δ).2.1.trans hlh
   have hcnt := hR.logLeFinrank
-  have hW := mulGt_47 basic basicInProof_2 hU hB (by omega) m hmn δ hδ differentiableOnEqExp
+  have hW := mulGt_47 basic basicInProof_2 hU hB (by omega) m hmn δ hδ argumentInProof_397
   have hbig : ∀ l, L.x ≤ Sum.elim z (fun _ : Unit => 3 * L.x) l := by
     rintro (l | l)
     · exact hR.factorialBound l
@@ -305,7 +305,7 @@ private theorem pderivEqAeval_3 (typCondition_2 : TypCondition_2) (lamInProof_85
 
 private theorem smallBound {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDepData A n} (hN : K.LamLowDepData) {b : Bool} {z : ℝ}
     (h : K.CardNatAbsCondition b z) : 0 ≤ z ∧ z ≤ 2 * K.J := by
-  obtain ⟨hX1, hValueNonneg_30, hLogLeAbcStatement, hW, hW2Impl, hx⟩ := hN.logDetEqMax
+  obtain ⟨hX1, hValueNonneg_30, argumentInProof_292, hW, hW2Impl, hx⟩ := hN.logDetEqMax
   have hJImpl := hN.valuePos_3
   have h12 : 100 * (K.J / (K.Q : ℝ) ^ 12) ≤ K.J / (K.Q : ℝ) ^ 0 := hN.powBoundInProof_20 hJImpl.le (by norm_num)
   have relIndexInProof_2 : K.J / (K.Q : ℝ) ^ 60 ≤ K.J := div_le_self hJImpl.le (hN.oneLeLam 60)
@@ -334,8 +334,8 @@ private theorem smallBound {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDe
 
 private theorem affineHeightEqSum {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealDepData A n) {σ : Type} [Fintype σ] (z : σ → ℝ)
     (a : σ × Fin n → ℝ≥0) :
-    K.affineHeightImpl z a = ∑ i : σ × Fin n, (a i : ℝ) * (((i.2 : ℕ) + 1) * K.S.κ * z i.1) := by
-  simp only [RealDepData.affineHeightImpl, Ultralimits.eNNRealLeMetric, Fintype.sum_prod_type, Finset.sum_mul]
+    K.depthWeightedSum z a = ∑ i : σ × Fin n, (a i : ℝ) * (((i.2 : ℕ) + 1) * K.S.κ * z i.1) := by
+  simp only [RealDepData.depthWeightedSum, Ultralimits.eNNRealLeMetric, Fintype.sum_prod_type, Finset.sum_mul]
   exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun j _ => by ring
 
 theorem hsizeHcard_2 : HeightTransferCondition_7 := by
@@ -376,7 +376,7 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
   have hMulIdentity_73 : ∀ i, A.FamIsClosedIInterData R ((a i : ℝ) * c i) (y i) := fun i =>
     ⟨(hobj i).1, (hobj i).2.1.mono (hrange i), (hobj i).2.2⟩
   have hSLeMul_2 : ∑ i, ((a i : ℝ) * c i + K.S.lamBinEntropy) =
-      K.affineHeightImpl z a + (∑ i, (a i : ℝ)) * (K.erImpl 90 * K.lam * K.J) + N * K.S.lamBinEntropy := by
+      K.depthWeightedSum z a + (∑ i, (a i : ℝ)) * (K.erImpl 90 * K.lam * K.J) + N * K.S.lamBinEntropy := by
     rw [affineHeightEqSum, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
       Finset.sum_mul, ← Finset.sum_add_distrib]
     simp only [hCEqAdd, mul_add]
@@ -404,7 +404,7 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
   have formalMultilinearSeries_3 : 100 * K.J ≤ K.erImpl 60 * K.lam * K.J := by
     have : (100 : ℝ) ≤ K.erImpl 60 * K.lam := by nlinarith
     exact mul_le_mul_of_nonneg_right this hJImpl.le
-  have hDEqRange : ∑ i, ((a i : ℝ) * c i + K.S.lamBinEntropy) ≤ K.affineHeightImpl z a + K.erImpl 60 * K.lam * K.J := by
+  have hDEqRange : ∑ i, ((a i : ℝ) * c i + K.S.lamBinEntropy) ≤ K.depthWeightedSum z a + K.erImpl 60 * K.lam * K.J := by
     have h1 : 100 * (K.erImpl 62 * K.lam * K.J) ≤ K.erImpl 60 * K.lam * K.J := by
       have := mul_le_mul_of_nonneg_right hLogIdentity_14 (by positivity : 0 ≤ K.lam * K.J)
       linarith
@@ -418,15 +418,15 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
       exact (by exact_mod_cast this : ((i.2 : ℕ) : ℝ) + 1 ≤ n).trans hN.addBoundPowPosLe
     obtain ⟨hz0Impl, hz2⟩ := smallBound hN (hsize i.1)
     have hκ := K.S.hValueNonneg_3
-    exact mul_le_mul (mul_le_mul hj hN.zilberPinkHeightsIdentity.2 hκ hN.starPos.le) hz2 hz0Impl (by positivity)
-  have affineHeightFinsupp : K.affineHeightImpl z a ≤ (K.Q : ℝ) ^ 28 * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) := by
+    exact mul_le_mul (mul_le_mul hj hN.kappa_bounds.2 hκ hN.starPos.le) hz2 hz0Impl (by positivity)
+  have affineHeightFinsupp : K.depthWeightedSum z a ≤ (K.Q : ℝ) ^ 28 * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) := by
     rw [affineHeightEqSum]
     calc ∑ i, (a i : ℝ) * (((i.2 : ℕ) + 1) * K.S.κ * z i.1)
         ≤ ∑ i, (a i : ℝ) * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) :=
           Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (htermImpl i) (a i).2
       _ = (∑ i, (a i : ℝ)) * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) := by rw [Finset.sum_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_right hsum (by have := hN.starPos; positivity)
-  have hPowBound_73 : K.affineHeightImpl z a + K.erImpl 60 * K.lam * K.J ≤ K.D₁ := by
+  have hPowBound_73 : K.depthWeightedSum z a + K.erImpl 60 * K.lam * K.J ≤ K.D₁ := by
     have hOneIdentity_13 : K.erImpl 60 ≤ K.lam := (hN.powLePowOfLeOneInvPosLe (Nat.zero_le 60)).trans_eq RealDepData.LamLowDepData.lamIdentity_3
     have hW : 0 ≤ K.lam ^ 2 * K.J := by positivity
     have pointsInProof_17 : 100 * (K.Q : ℝ) ^ 29 ≤ (K.Q : ℝ) ^ 30 := hN.powLeF (by norm_num)
@@ -488,17 +488,17 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
     linarith
   have hByIdentity_2 : N * (K.μ / (K.Q : ℝ) ^ 20) + N * K.S.lamBinEntropy_2 ≤ K.μ := by
     have hμ := hN.valueNonneg_10
-    have hAlgebraMapNeZero := hN.lamBinEntropy_2.1
+    have argumentInProof_405 := hN.lamBinEntropy_2.1
     have h1 : (N : ℝ) * (K.μ / (K.Q : ℝ) ^ 20) ≤ K.μ / (K.Q : ℝ) ^ 4 :=
       (mul_le_mul_of_nonneg_right hPowIdentity_183 (div_nonneg hμ (hN.powStrictBound_2 20).le)).trans_eq
         (hN.powIdentity_15 K.μ (by norm_num : 20 = 4 + 16))
     have h2 : 100 * (K.μ / (K.Q : ℝ) ^ 4) ≤ K.μ / (K.Q : ℝ) ^ 0 := hN.powBoundInProof_20 hμ (by norm_num)
     rw [pow_zero, div_one] at h2
-    have h3 : (N : ℝ) * K.S.lamBinEntropy_2 ≤ (K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2 := mul_le_mul_of_nonneg_right hPowIdentity_183 hAlgebraMapNeZero
+    have h3 : (N : ℝ) * K.S.lamBinEntropy_2 ≤ (K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2 := mul_le_mul_of_nonneg_right hPowIdentity_183 argumentInProof_405
     have h4 : 100 * (K.Q : ℝ) ^ 16 ≤ (K.Q : ℝ) ^ 20 := hN.powLeF (by norm_num)
     have h5 := hN.lamBinEntropy_2.2.1
     have h6Impl : 100 * ((K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2) ≤ (K.Q : ℝ) ^ 20 * K.S.lamBinEntropy_2 := by
-      have := mul_le_mul_of_nonneg_right h4 hAlgebraMapNeZero
+      have := mul_le_mul_of_nonneg_right h4 argumentInProof_405
       linarith
     linarith
   obtain ⟨B, hB, hq⟩ := hSingle_7

@@ -36,7 +36,7 @@ theorem existsSubgroup_8 (s : T.submoduleResidueField a W) (l : B ⊆ W) (valuat
   have := mul_mem (t2 i) (inv_mem (t2 (i + j + 1)))
   rw [show δ⁻¹ = δ ^ j * (δ ^ i * (t i)⁻¹ * (δ ^ (i + j + 1) * (t (i + j + 1))⁻¹)⁻¹) by rw [← q]; group]
   exact mul_mem (pow_mem m j) (Submonoid.subset_closure fun x p => ⟨_, this, x, p, rfl⟩)
-theorem logHeightLeFinrank_3 {H : Subgroup G} (finsuppStrictBound : 0 < w) (differentiableOnIdentity : a ≤ b) (bN : b ≤ N) (s : T.submoduleInProof_32 N B) (l : T.Γ b ≤ H)
+theorem logHeightLeFinrank_3 {H : Subgroup G} (argumentInProof_399 : 0 < w) (differentiableOnIdentity : a ≤ b) (bN : b ≤ N) (s : T.submoduleInProof_32 N B) (l : T.Γ b ≤ H)
     (h : ∀ δ ∈ T.Γ a, (∀ x ∈ B, δ • x ∈ rangeLeStar (T.Γ b) B) → δ ∈ H) : ∃ C, ∀ K m, heightLeFinrank_4 (T.F a (K + w * C)) B m →
       heightLeFinrank_4 (T.F b K) (rangeLeStar (T.Γ a ⊓ H) B) ((T.Γ b).relIndex (T.Γ a ⊓ H) * m) := by
   classical
@@ -51,7 +51,7 @@ theorem logHeightLeFinrank_3 {H : Subgroup G} (finsuppStrictBound : 0 < w) (diff
       rintro _ ⟨p, rfl⟩; exact closedMembership_2 (T.hAddSubgroupMembership a _ (inv_mem (r1 _))) le_rfl cbImpl)).1 (fun q : {q // σ q ∈ H} => σ q • y)
     (fun q => ⟨T.mem _ _ (wSubsetX_3 s.1 y1Impl), by rintro ⟨_, ⟨p, rfl⟩, u⟩; exact y2 ⟨_, ⟨(q, p), rfl⟩, by simpa [mul_smul] using u⟩⟩)
     (iEqJ_11 (β := 1) (by simpa using fun q _ => T.anti a.zero_le (r1 q)) (by simpa using fun _ z => T.anti b.zero_le z)
-      (fun q q' u => Subtype.ext (addBound _ _ u)) (wSubsetX_3 s.1 y1Impl)) w finsuppStrictBound
+      (fun q q' u => Subtype.ext (addBound _ _ u)) (wSubsetX_3 s.1 y1Impl)) w argumentInProof_399
   refine ⟨C, fun K m u => actInProof (m := Fintype.card {q // σ q ∈ H} * m) (fun f hf => ?_) (Nat.mul_le_mul_right _ (cardLeRelIndex
     (T.relIndexNeZero (H := T.Γ a ⊓ H) (fun g p => T.hAddSubgroupMembership a g p.1) b) (fun q : {q // σ q ∈ H} => σ q) (fun q => ⟨r1 _, q.2⟩) fun q q' u => Subtype.ext (addBound _ _ u))) subset_rfl⟩
   obtain ⟨c, c0, v⟩ := BallDifferentiableOnCondition.sumDistinct_2 u _ (fun i t => trace r1 r2 addBound ((T.minpolyIdentity b).grImpl.mul _ _ _ (hf t) _ (x i).1)) (by simp)
@@ -81,7 +81,7 @@ structure SubgroupIntSubmoduleMatrixToHData (T : subgroupInProof G A) (z : A →
   k2Impl : ModelClosedConditionCondition_2
 variable (Z : SubgroupIntSubmoduleMatrixToHData T z w)
 include Z
-theorem addIff_53 (s : T.submoduleInProof_32 a W) : n ≤ T.zilberPinkConjectureEqToL a W ↔ CardMonoCondition z W (n + 1) := by
+theorem addIff_53 (s : T.submoduleInProof_32 a W) : n ≤ T.algDim a W ↔ CardMonoCondition z W (n + 1) := by
   have M := T.minpolyIdentity a
   refine (iffDim Z.k1Impl Z.k2Impl T.kroneckerMapEqTrace M.minpolyIdentity.1 s n).trans ⟨fun ⟨I, p⟩ => Z.existsGenAlgebraicIndependentIff _ _ _ _ _ _ _ _ _ M.grImpl (mulEqZeroImp M s) M.minpolyIdentity.2.1 Z.finsuppStrictBound (fun _ => M.minpolyIdentity.2.2 _)
     (fun i => fMembership_6 a.zero_le (Z.isHomogeneousIdentity i)) p fun f q => (Z.int _ _ f q).imp fun P u => ⟨u.1, u.2.1, fun y m => u.2.2 y (wSubsetX_3 s.1 m)⟩,
@@ -195,19 +195,19 @@ theorem comapDistinct (s : T.submoduleInProof_32 a W) (s0 : T.submoduleInProof_3
     _ ≤ _ := Nat.mul_le_mul_right _ (((Nat.mul_le_mul_left _ (d2.trans i3Impl)).trans_eq (i1Impl.trans i2Impl.symm)).trans (Nat.mul_le_mul_left _ i4Impl))
     _ ≤ _ := by rw [mul_right_comm]; exact Nat.mul_le_mul_right _ powBoundInProof_12)
 theorem maxIdentity {Y : Set A} {δ n : ℕ} {x : A} (c : T.submoduleResidueField a Y) (s' : T.submoduleInProof_32 N B) (m' : x ∈ B) (matrixInProof_63 : a + 2 * r ≤ N) (rk : CardMonoCondition z B (e + 1))
-    (gp : ∀ (R : Finset (Set A)) (d C : Set A → ℕ), (∀ i ∈ R, (T.zilberPinkConjectureEqToL a i = e ∧ Maximal (fun W => T.submoduleInProof_32 a W ∧ W ⊆ Y) i) ∧
+    (gp : ∀ (R : Finset (Set A)) (d C : Set A → ℕ), (∀ i ∈ R, (T.algDim a i = e ∧ Maximal (fun W => T.submoduleInProof_32 a W ∧ W ⊆ Y) i) ∧
       ∀ k, hgeImpl (T.F a (w * (k + C i))) i (d i * (k + e).choose e)) → ∑ i ∈ R, d i ≤ δ)
     (valuationLePow : ∀ (α : G) W, T.submoduleInProof_32 a W → α • x ∈ W → W ⊆ Y → Bd T a W ∧ ¬ CardMonoCondition z W (e + 2)) (α : Fin n → G)
     (hα : ∀ j, α j ∈ T.addSubgroupInProof r ∧ ∀ x ∈ B, α j • x ∈ Y) (inj : ∀ j j', α j * (α j')⁻¹ ∈ T.Γ 0 → j = j') : n ≤ 2 * S.card * δ := by
   classical
   choose C c1 c2 using fun j => comp c (hα j).1 matrixInProof_63 s' (hα j).2
   have c3Impl := fun j => valuationLePow _ _ (c1 j).1.1 (c2 j _ m') (c1 j).1.2
-  have ofNatCond : ∀ j, C j ⊆ rangeLeStar (T.Γ a) {x | (α j)⁻¹ • x ∈ B} ∧ T.zilberPinkConjectureEqToL a (C j) = e := fun j => by
+  have ofNatCond : ∀ j, C j ⊆ rangeLeStar (T.Γ a) {x | (α j)⁻¹ • x ∈ B} ∧ T.algDim a (C j) = e := fun j => by
     have o := submoduleMembership_86 s' (hα j).1 matrixInProof_63
     obtain ⟨I, p⟩ := idealGt Z s' (hα j).1 (by omega) rk
     have u := (addIff_53 Z o).2 ⟨I, mulEqZeroOfRightMono p fun x q => ⟨α j • x, bInclusion (by simpa using q), (T.J (α j) x ^ w)⁻¹,
       funext fun _ => div_eq_inv_mul _ _⟩⟩
-    have t : T.zilberPinkConjectureEqToL a (C j) ≤ e := not_lt.1 fun q => (c3Impl j).2 ((addIff_53 Z (c1 j).1.1).1 q)
+    have t : T.algDim a (C j) ≤ e := not_lt.1 fun q => (c3Impl j).2 ((addIff_53 Z (c1 j).1.1).1 q)
     have l : rangeLeStar (T.Γ a) {x | (α j)⁻¹ • x ∈ B} ⊆ C j :=
       Set.Subset.trans (subgroupSubfieldSubset le_rfl fun x q => bInclusion (by simpa using c2 j _ q)) (wInclusion_6 (c1 j).1.1.1)
     have : rangeLeStar (T.Γ a) {x | (α j)⁻¹ • x ∈ B} = C j := by_contra fun q =>
@@ -230,7 +230,7 @@ theorem maxIdentity {Y : Set A} {δ n : ℕ} {x : A} (c : T.submoduleResidueFiel
 theorem jEqCard (elimInProof_5 : CutOutInWeightRowCondition) {d v : ℕ} {Δ ℓ : ℕ → ℕ} {U : ℕ → Subgroup G} {f : A → ℂ} {y : A}
     (gp : ∀ a (R : Finset (Set A)) (d C : Set A → ℕ) Y e δ, (∀ i ∈ R, T.submoduleInProof_32 a i ∧ i ⊆ Y ∧ (∀ j ∈ R, i ⊆ j → i = j) ∧
       ∀ k, hgeImpl (T.F a (w * (k + C i))) i (d i * (k + e).choose e)) → matrixInProof_16 (T.F a) Y e δ → ∑ i ∈ R, d i ≤ e.factorial * (2 * w + 1) ^ e * δ)
-    (top : ∀ a, T.submoduleInProof_32 a T.Ω ∧ T.zilberPinkConjectureEqToL a T.Ω = d ∧ matrixInProof_16 (T.F a) T.Ω d (Δ a)) (finsuppAntidiagIffDegree : Monotone U) (ln : ∀ i, ∀ α ∈ U i, α ∈ T.addSubgroupInProof (ℓ i))
+    (top : ∀ a, T.submoduleInProof_32 a T.Ω ∧ T.algDim a T.Ω = d ∧ matrixInProof_16 (T.F a) T.Ω d (Δ a)) (finsuppAntidiagIffDegree : Monotone U) (ln : ∀ i, ∀ α ∈ U i, α ∈ T.addSubgroupInProof (ℓ i))
     (hf : f ∈ T.F 0 v) (v0 : 0 < v) (pairIdentity : ∃ x ∈ T.Ω, f x ≠ 0) (hy : y ∈ T.Ω) (valuationBound_4 : ∀ α ∈ U (d + 1), f (α • y) = 0)
     (valuationLePow : ∀ (α : G) a W, T.submoduleInProof_32 a W → α • y ∈ W → W ≠ T.Ω → Bd T a W) : ∃ i ≤ d, ∀ n (α : Fin n → G), (∀ j, α j ∈ U (i + 1)) →
       (∀ j j', α j * (α j')⁻¹ ∈ T.Γ 0 → j = j') →

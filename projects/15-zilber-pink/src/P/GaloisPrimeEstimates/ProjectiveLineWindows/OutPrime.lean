@@ -5,7 +5,7 @@ namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Residue
 export _root_.ArithmeticProofFramework.ResidueGeometry.WeightedProjectiveModel (allIdentity rangeIdentity_17 pullIffPullMem matrixEqIntegral measureRealEq univFinsupp)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.WeightedProjectiveModel
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
-export _root_.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData (mvPolynomialEqAlgOfSize)
+export _root_.ArithmeticProofFramework.ResidueGeometry.RenamedBlock (mvPolynomialEqAlgOfSize)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.subgroupZMod_2
 export _root_.ArithmeticProofFramework.ResidueGeometry.eventuallyFixingGL (derivationIdentity)
@@ -46,11 +46,11 @@ theorem iNotMem_3 (ι : ℕ ↪ ℕ) (I : Finset MixedAlphabetIndex) : ∀ᶠ l 
   rw [← Nat.cofinite_eq_atTop]
   exact Tendsto.eventually (f := fun l => coordIndex p (ι l)) (Function.Injective.tendsto_cofinite
     ((Prod.mk_right_injective _).comp ι.injective)) I.eventually_cofinite_notMem
-theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → MixedSampleSpace → ZMod p}
+theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : RenamedBlock} {E : Fin n → MixedSampleSpace → ZMod p}
     (hE : IsUniformLocal fun ω α => E α ω) (hB : B.Is fun ω α => E α ω) : ∃ g : mixedRenamingGroup,
       (∀ d, IsSupportedBelow p n d → moveVar g (linearForm p ι d) = fun ω => ∑ α : Fin n, d α * E α ω) ∧
-        g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.existsCharZeroIsAlgClosed W := by
-  obtain ⟨g, hg, evalEqFderiv⟩ := FamElimInrDepNilData.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
+        g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.smulNegCoordinateFiltration W := by
+  obtain ⟨g, hg, evalEqFderiv⟩ := RenamedBlock.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
   refine ⟨g, fun d hd => ?_, ?_⟩
   · rw [rangeIdentity_13 hd]
     funext ω
@@ -59,7 +59,7 @@ theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : FamElimInrDepNilData} {E :
         Finset.univ.image fun α : Fin n => coordIndex p (Fin.valEmbedding.trans ι α) := by
       ext; simp [cardLeMul, Fin.exists_iff]
     rw [this]
-    exact FamElimInrDepNilData.subIdentityBackEq evalEqFderiv
+    exact RenamedBlock.subIdentityBackEq evalEqFderiv
 theorem dIdentity_5 {d : FpSpace p} (hd : d ≠ 0) : ∃ g : eventuallyFixingGL p, g.1 (e p 0) = d := by
   obtain ⟨φ, hφ, h⟩ := ringHomEqLamSubmodule ![d] (linearIndependent_unique_iff.2 hd)
   obtain ⟨g, hg⟩ := eventuallyFixingGL.derivationIdentity ![d] φ hφ h
@@ -69,7 +69,7 @@ variable [W.IsDense]
 def outPrime (W : ResidueGaussianGeometry p) [W.IsDense] (ι : ℕ ↪ ℕ) : WeightedProjectiveModel p W.M where
   M₀ := W.M
   mass := W.mass
-  a := arithmeticActionImpl W ι
+  a := eventuallyFixingGLAction W ι
   X := rootIff_2 W ι
   B := (measurableSetEqIoc W.mass (rootIff_2 W ι)).some
   φ := SubmoduleSystem.Hom.idImpl _
@@ -118,7 +118,7 @@ omit hγ in
 theorem dNeTendsto (W : ResidueGaussianGeometry p) [W.IsDense] (ι ι' : ℕ ↪ ℕ) : ∃ g : ℕ → mixedRenamingGroup,
     (∀ d, ∀ᶠ n in atTop, moveVar (g n) (linearForm p ι d) = linearForm p ι' d) ∧ ∀ γ, IsBoundedWeight p γ → ∀ d, d ≠ 0 →
       Tendsto (fun n => g n • (outPrime W ι).F γ d) atTop (𝓝 ((outPrime W ι').F γ d)) := by
-  have hB : ∀ n, (FamElimInrDepNilData.cardLeMul (cardLeMul p ι' (Finset.range n))).Is
+  have hB : ∀ n, (RenamedBlock.ofFinset (cardLeMul p ι' (Finset.range n))).Is
       fun ω (α : Fin n) => coordVar p (ι' α) ω := fun n => by
       show Setoid.ker _ = coordinatePartition (cardLeMul p ι' (Finset.range n))
       rw [← setoidIdentity]

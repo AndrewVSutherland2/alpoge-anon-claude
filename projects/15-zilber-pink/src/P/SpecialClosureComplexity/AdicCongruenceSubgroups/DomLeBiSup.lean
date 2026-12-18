@@ -43,9 +43,9 @@ theorem subringInProof_148 (p : 0 ≤ r) (m : g ∈ mvPolynomialInProof_23 L v r
 def subgroupInProof_42 (L : LieLattice n) (V : Submodule K (MatrixMvPolynomialCondition n K)) : Subgroup (GL (Fin n) K) := G L K ⊓ Submonoid.units ⟨⟨{g | ∀ y ∈ V, g *ᵥ y ∈ V},
   fun a b y m => by rw [← mulVec_mulVec]; exact a _ (b y m)⟩, fun y m => by rwa [one_mulVec]⟩
 variable [CharZero K]
-theorem b1Impl (ok : SubringLamCondition L v c b) : 1 ≤ b ∧ (isKillingDistinct L K).det ≠ 0 ∧ ∀ k, SubringLamCondition L v c (b ^ (k + 1)) := by
-  have p := v.ν.nonneg ((2 * c).factorial * (isKillingDistinct L K).det)
-  have : v.ν ((2 * c).factorial * (isKillingDistinct L K).det) ≤ 1 := WeilRestrictionEmbeddings.natAbsIsNonarchimedean ((isIntegral_natCast _).mul
+theorem b1Impl (ok : SubringLamCondition L v c b) : 1 ≤ b ∧ (killingMatrix L K).det ≠ 0 ∧ ∀ k, SubringLamCondition L v c (b ^ (k + 1)) := by
+  have p := v.ν.nonneg ((2 * c).factorial * (killingMatrix L K).det)
+  have : v.ν ((2 * c).factorial * (killingMatrix L K).det) ≤ 1 := WeilRestrictionEmbeddings.natAbsIsNonarchimedean ((isIntegral_natCast _).mul
     (IsIntegral.det fun _ _ => isIntegral_intCast _))
   have o : 1 ≤ b := ok.2.trans (mul_le_of_le_one_right (le_of_not_gt fun w => by nlinarith [ok.2]) this)
   exact ⟨o, fun z => by have := ok.2; rw [z, mul_zero, map_zero, mul_zero] at this; exact this.not_gt one_pos, fun k =>
@@ -63,24 +63,24 @@ theorem prodInductionUnitsMem (p : subfieldInProof_2 L v c V (-a) r u) (q : ∀ 
   exact sum_mem fun k _ => by rw [smul_mulVec]; exact Submodule.smul_of_tower_mem _ _ (this k)
 
 omit [CharZero K] in
-theorem commuteInProof_11 (zilberPinkConjectureEqToL : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0) (s : g ∈ subgroupInProof_42 L V) (p : y ∈ V) (q : y ∈ wt L (g.1 *ᵥ a) 0) :
+theorem commuteInProof_11 (argumentInProof_167 : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0) (s : g ∈ subgroupInProof_42 L V) (p : y ∈ V) (q : y ∈ wt L (g.1 *ᵥ a) 0) :
     ad L K (g.1 *ᵥ h) *ᵥ y = 0 := by
   rw [← idealInProof_6 g y, iffInvMemComapBound s.1] at q
-  have := addLeN.1 ((iffInvMemComapBound s.1).2 (zilberPinkConjectureEqToL (g⁻¹.1 *ᵥ y) (s.2.2 y p) q))
+  have := addLeN.1 ((iffInvMemComapBound s.1).2 (argumentInProof_167 (g⁻¹.1 *ᵥ y) (s.2.2 y p) q))
   rwa [idealInProof_6, Int.cast_zero, zero_smul] at this
 variable (L v V a h r) in
 def MvPolynomialSubgroupCondition_13 (u u' : GL (Fin n) K) : Prop := u ∈ mvPolynomialInProof_23 L v r ∧ u * u' ∈ subgroupInProof_42 L V ∧ ∀ m ∈ subgroupInProof_42 L V, m.1 *ᵥ a = a →
   ∀ i y, (u' * m).1 *ᵥ y ∈ lo L (m.1 *ᵥ h) i ↔ y ∈ lo L h i
-theorem grpOverEqSpan (zilberPinkConjectureEqToL : ∀ y ∈ V, y ∈ lo L a (-1) → y ∈ lo L h 0) (p : subfieldInProof_2 L v c V (-a) b u) (p' : subfieldInProof_2 L v c V (-a) b u⁻¹) (s : g ∈ subgroupInProof_42 L V)
+theorem grpOverEqSpan (argumentInProof_167 : ∀ y ∈ V, y ∈ lo L a (-1) → y ∈ lo L h 0) (p : subfieldInProof_2 L v c V (-a) b u) (p' : subfieldInProof_2 L v c V (-a) b u⁻¹) (s : g ∈ subgroupInProof_42 L V)
     (f : g.1 *ᵥ a = a) : (u * g).1 *ᵥ y ∈ lo L (g.1 *ᵥ h) i ↔ y ∈ lo L h i := by
   have q : ∀ y ∈ V, y ∈ lo L a (-1) → y ∈ lo L (g.1 *ᵥ h) 0 := fun y p q => by
     rw [← idealInProof_6 g y, ← f, iffComapBoundInvMem s.1] at q
     rw [← idealInProof_6 g y, iffComapBoundInvMem s.1]
-    exact zilberPinkConjectureEqToL _ (s.2.2 y p) q
+    exact argumentInProof_167 _ (s.2.2 y p) q
   rw [evalGtIdentity, ← iffComapBoundInvMem (y := y) s.1]
   exact ⟨fun w => by simpa only [lieLeNorm] using prodInductionUnitsMem p' q _ w, prodInductionUnitsMem p q _⟩
-theorem rel (fin : SubringCondition_3) (d : (isKillingDistinct L K).det ≠ 0) (tendstoGtAtTop : 0 < r) (z : Zd L c h) (hV : h ∈ V) (ha : h ∈ wt L a 0)
-    (zilberPinkConjectureEqToL : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0) {𝒜 : Subgroup (GL (Fin n) K)} (is : 𝒜 ≤ mvPolynomialInProof_23 L v 1) (sV : 𝒜 ≤ subgroupInProof_42 L V)
+theorem rel (fin : SubringCondition_3) (d : (killingMatrix L K).det ≠ 0) (tendstoGtAtTop : 0 < r) (z : Zd L c h) (hV : h ∈ V) (ha : h ∈ wt L a 0)
+    (argumentInProof_167 : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0) {𝒜 : Subgroup (GL (Fin n) K)} (is : 𝒜 ≤ mvPolynomialInProof_23 L v 1) (sV : 𝒜 ≤ subgroupInProof_42 L V)
     (Q : ∀ g : 𝒜, ∃ u u', MvPolynomialSubgroupCondition_13 L v a h r V u u' ∧ g.1.1 *ᵥ a = (u * u').1 *ᵥ a) :
     (intermediateFieldAlgebraicClosure L v h r).relIndex 𝒜 ≠ 0 ∧ (intermediateFieldAlgebraicClosure L v h r).relIndex 𝒜 ≤ (2 * c + 1) ^ n := by
   choose w w' p q using Q
@@ -101,7 +101,7 @@ theorem rel (fin : SubringCondition_3) (d : (isKillingDistinct L K).det ≠ 0) (
   rintro _ ⟨g, rfl⟩
   refine ⟨topUniqueIdeal (s g).1.1 z, ?_⟩
   rintro _ ⟨g', rfl⟩
-  refine commuteInProof_11 zilberPinkConjectureEqToL (s g).1 ((s g').1.2.1 h hV) ?_
+  refine commuteInProof_11 argumentInProof_167 (s g).1 ((s g').1.2.1 h hV) ?_
   rw [(s g).2]
   exact (congrArg (fun a => _ ∈ wt L a 0) (s g').2).mp ((iffInvMemComapBound (s g').1.1).2 ha)
 
@@ -123,7 +123,7 @@ theorem mNePolynomial (p1 : MvPolynomialLinearMapCondition) (dom : IsAlgClosedDe
   replace un := un n L K v _ (ok (C₁ + C₃)) (LinearMap.range e.mulVecLin)
   replace xIdentity_6 := (xIdentity_6 n L K v b pd.ok.1).1
   have smImpl := pd.psImpl.1.1
-  obtain ⟨h, x, E, F, B, evalEqSuccAbove, zilberPinkConjectureEqToL⟩ := dom c (by omega) L K T R e μ a d smImpl pd.psImpl.2.1 t z o sp.1 sp.2.1 sp.2.2.1 sp.2.2.2.1
+  obtain ⟨h, x, E, F, B, evalEqSuccAbove, argumentInProof_167⟩ := dom c (by omega) L K T R e μ a d smImpl pd.psImpl.2.1 t z o sp.1 sp.2.1 sp.2.2.1 sp.2.2.2.1
   have hy := (idealSpan_3 n n' L L' K T' R' e e' ψ d (b1Impl pd.ok.2).2.1 pd.psImpl.1 pd.psImpl.2.2).2.2
   replace hy : filterInProof_5 R' e := ⟨smImpl, pd.psImpl.2.2, ⟨hy.1, fun k => (hy.2 k).1⟩, fun k => (hy.2 k).2.2⟩
   clear p1 genIdentity dom
@@ -140,9 +140,9 @@ theorem mNePolynomial (p1 : MvPolynomialLinearMapCondition) (dom : IsAlgClosedDe
   have realInProof_37 : ρ ≤ 1 := by
     by_contra! w
     exact (realInProof_96.trans_lt l).not_ge (le_mul_of_one_le_left (v.ν.nonneg _) (one_le_pow₀ w.le))
-  have d0 : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0 := fun y p q => (zilberPinkConjectureEqToL 0 y q ((rangeIff_2 y).1 p)).1 rfl
+  have d0 : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0 := fun y p q => (argumentInProof_167 0 y q ((rangeIff_2 y).1 p)).1 rfl
   have d1 : ∀ y ∈ V, y ∈ lo L a (-1) → y ∈ lo L h 0 := fun y p q => (rangeIff_2 y).1 p ▸ castDiv ((lo L h 0).comap e.mulVecLin)
-    (fun k l y q => (zilberPinkConjectureEqToL k _ (WeilRestrictionEmbeddings.mulVecMulVecMulVecSmulMem_3 (smImpl.2.2.1 a sp.2.2.1).symm q) (by rw [mulVec_mulVec, smImpl.1])).2 (by omega)) q
+    (fun k l y q => (argumentInProof_167 k _ (WeilRestrictionEmbeddings.mulVecMulVecMulVecSmulMem_3 (smImpl.2.2.1 a sp.2.2.1).symm q) (by rw [mulVec_mulVec, smImpl.1])).2 (by omega)) q
   have key : ∀ u u', subfieldInProof_2 L v c V a r u → subfieldInProof_2 L v c V (-a) (b ^ C₁) u' → MvPolynomialSubgroupCondition_13 L v a h ρ V u u' := fun u u' p p' => by
     have U := (un a r sp.2.2.2.1 la sub zMod_34 tendstoGtAtTop.le ((le_mul_of_one_le_left tendstoGtAtTop.le (one_le_pow₀ (one_le_pow₀ b0Impl))).trans
       (hρ.ge.trans (realInProof_37.trans (one_le_pow₀ b0Impl))))).2

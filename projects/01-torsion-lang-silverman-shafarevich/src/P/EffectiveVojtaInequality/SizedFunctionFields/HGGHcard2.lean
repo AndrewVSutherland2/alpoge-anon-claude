@@ -179,7 +179,7 @@ public theorem hGGHcard_5 : LiftBelowConditionCondition_3 := by
   let E : FieldCharZeroCharZeroQuotData := FieldCharZeroCharZeroQuotData.mk K T (fun t : T => w t) hind
   have hsize : ∀ l, AlgOfSize (G s) E.y (w l) := hetale s ι K T ρ w hcard (fun i _ => hρ i) hArithmeticIdentity_35
   have hMvPolynomialEqZero : G s ≤ G' s := hGG'.le (i := 1) le_rfl (by norm_num)
-  have hs : s ≤ G' s := (hGG'.1.valuationStrictBound_2 s).le.trans hMvPolynomialEqZero
+  have hs : s ≤ G' s := (hGG'.1.lt_apply s).le.trans hMvPolynomialEqZero
   by_cases h1 : w a₀ = 1
   · right
     obtain ⟨aevalEqPolynomial, hderImpl⟩ := isIntegralDistinct_2 (isTranscendenceBasisInProof_2 hgen hArithmeticIdentity_35 hind)

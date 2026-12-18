@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.LogConditionGtIccLog2
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.DepTauCardDepData
 
 set_option maxHeartbeats 800000 in
@@ -283,7 +283,7 @@ theorem logConditionGtIccLog (L : Type) [Field L] [NumberField L] [IsGalois ℚ 
   rw [hfunImpl] at hPrimesGtIcc
   have hOneBound_39 : (1 : ℝ) ≤ (m : ℝ) ^ 2 * (200 * ℓ) ^ (c + 50) :=
     one_le_mul_of_one_le_of_one_le (one_le_pow₀ hm1) (one_le_pow₀ hPowEqLeTrans_8)
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.DivLeDivIffOfPosRightPrimesTheory.primesGtToNNReal_2 hreg realInProof_44 hSqrt_3 hWdPos hr0 hq₁ toNNRealInProof_28 unitInProof_3 hAle measurableInProof_44 (hmSImpl 50 (by omega))
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DivLeDivIffOfPosRightPrimesTheory.primesGtToNNReal_2 hreg realInProof_44 hSqrt_3 hWdPos hr0 hq₁ toNNRealInProof_28 unitInProof_3 hAle measurableInProof_44 (hmSImpl 50 (by omega))
     (by rw [hTeqImpl]) (hScEqLeTrans_2.trans hEqInProof_35) (hScEqLeTrans_2.trans hIndepGt) hPowLeWd hOneBound_39 he₀ hPrimesGtIcc
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

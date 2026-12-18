@@ -18,7 +18,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n r : ℕ}
 
-theorem artinLSeriesFrames {w : Matrix (Fin (r + 1)) (Fin (r + 1)) (WittVectorSubfieldCarrier p)} (hw : IsUnit w.det) : OrthonormalCondition w :=
+theorem orthonormalCondition_of_isUnit_det {w : Matrix (Fin (r + 1)) (Fin (r + 1)) (WittVectorSubfieldCarrier p)} (hw : IsUnit w.det) : OrthonormalCondition w :=
   ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl.SubmoduleZModCondition_5.isUnitWittVector hw
 
 def SubMembershipCondition_5 (a : Fin (r + 1) × Fin n → ℝ≥0) : Prop :=
@@ -52,7 +52,7 @@ theorem updateRowEqDet_4 (hξ : BaseSubmoduleZModBotData ζ ξ κ) (hZImpl : IsU
     have hw' : IsUnit (w.updateRow α (w α + ∑ δ ∈ s, χ δ • w δ)).det := by rw [hd]; exact hw
     refine ⟨?_, ?_⟩
     · rw [e, Matrix.det_updateRow_add_smul_self _ hNeInProof, hd]
-    · have h := hξ.mvPolynomialDvdAeval Z (w.updateRow α (w α + ∑ δ ∈ s, χ δ • w δ)) a α γ 0 (χ γ) hNeInProof hZImpl (artinLSeriesFrames hw')
+    · have h := hξ.mvPolynomialDvdAeval Z (w.updateRow α (w α + ∑ δ ∈ s, χ δ • w δ)) a α γ 0 (χ γ) hNeInProof hZImpl (orthonormalCondition_of_isUnit_det hw')
         (fun k => ha α γ hMemInsertSelfIdentity.le k)
       rw [pow_zero, one_mul] at h
       rw [e, h, hx]
@@ -111,7 +111,7 @@ theorem mulIdentity_1153 (hξ : BaseSubmoduleZModBotData ζ ξ κ) (hZImpl : IsU
       rw [← mul_assoc, ← mul_assoc, IsUnit.mul_val_inv, one_mul]
     rw [hA, hB, add_comm]
   calc ξ Z (T * C) a = ξ Z (Matrix.of fun i l => T i i * V Finset.univ i l) a := by rw [hTsubC]
-    _ = ξ Z (V Finset.univ) a := hξ.unit Z _ a (fun i => T i i) hZImpl (artinLSeriesFrames (by rw [hfd]; exact hC)) hTuImpl
+    _ = ξ Z (V Finset.univ) a := hξ.unit Z _ a (fun i => T i i) hZImpl (orthonormalCondition_of_isUnit_det (by rw [hfd]; exact hC)) hTuImpl
     _ = ξ Z C a := hfin
 
 theorem rangeEqMax_7 {f : ℕ → ℝ≥0} (hf : Antitone f) (l : ℕ) : ∀ n : ℕ,
@@ -309,7 +309,7 @@ theorem matrixEqConeRev (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subrin
             ZMod (p ^ (m + 1))) * Z β ω) 1 (evalEqZero_2 (m + 1) y) := by rw [hL]
       _ = ξ Z (1 * (matrixInProof_53 r v : Matrix (Fin (r + 1)) (Fin (r + 1)) ℤ).map (Int.cast : ℤ → WittVectorSubfieldCarrier p))
             (evalEqZero_2 (m + 1) y) :=
-          hξ.2.pull Z _ 1 _ hZImpl hValueNonneg_33 (artinLSeriesFrames (by rw [Matrix.det_one]; exact isUnit_one))
+          hξ.2.pull Z _ 1 _ hZImpl hValueNonneg_33 (orthonormalCondition_of_isUnit_det (by rw [Matrix.det_one]; exact isUnit_one))
       _ = ξ Z (matrixInProof_53 r (v : WittVectorSubfieldCarrier p)) (evalEqZero_2 (m + 1) y) := by rw [hM]
   have e2 : matrixInProof_53 r x = T₂.submatrix Fin.rev Fin.rev * C.submatrix Fin.rev id := by
     refine Matrix.ext fun i l => ?_
@@ -326,7 +326,7 @@ theorem matrixEqConeRev (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subrin
   have hrule : ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c) = ξ Z C (evalEqZero_2 (m + 1) fun i => c (Fin.rev i)) := by
     rw [e2, mulIdentity_1153 (T := T₂.submatrix Fin.rev Fin.rev) (C := C.submatrix Fin.rev id) hξ.2 hZImpl (gamPosGam hUI ok hc hfc) (fun i j hij => hT2Impl (Fin.rev_lt_rev.mpr hij))
       (fun i => hMulEqBy_14 _) hC']
-    have hs := hξ.2.sub Z C Fin.revPerm.toEmbedding (evalEqZero_2 (m + 1) fun i => c (Fin.rev i)) hZImpl (artinLSeriesFrames hC)
+    have hs := hξ.2.sub Z C Fin.revPerm.toEmbedding (evalEqZero_2 (m + 1) fun i => c (Fin.rev i)) hZImpl (orthonormalCondition_of_isUnit_det hC)
       (fun q hq => (hq ⟨Fin.rev q.1, by simp⟩).elim)
     have hw : (fun q : Fin (r + 1) × Fin (m + 1) =>
         evalEqZero_2 (m + 1) (fun i => c (Fin.rev i)) (Fin.revPerm.toEmbedding q.1, q.2)) = evalEqZero_2 (m + 1) c := by
@@ -336,7 +336,7 @@ theorem matrixEqConeRev (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subrin
     exact hs.symm
   rw [finiteIndexInProof_17, h1, mulIdentity_1153 (T := T₁) (C := C) hξ.2 hZImpl (gamPosGam hUI ok hy hfy)
     (fun i j hij => coefficientNormInProof (OrderDual.toDual_lt_toDual.mpr hij)) hCoefficientNorm hC, hrule,
-    matrixEqCone_13 S hUI hξ hy hAntitoneConditionIdentity_2 hZImpl (artinLSeriesFrames hC)]
+    matrixEqCone_13 S hUI hξ hy hAntitoneConditionIdentity_2 hZImpl (orthonormalCondition_of_isUnit_det hC)]
   rfl
 
 end ArtinLSeries.ProjectiveLineCones.InductionOnMinRevLtRevTheory

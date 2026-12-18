@@ -54,8 +54,8 @@ theorem logHentry : ArithmeticVariantsCondition_21 := by
     refine lamInProof_84 (P a) w ((C * v) b) c e (eqZeroOrPosHm hB (ψ a) W w (P a) (m a) hW (hψ a)) (fun t => ?_) hc ?_
     · obtain ⟨γ, hγ⟩ := subgroupSubgroupEquiv_5 fun b' => t * C b b'
       exact ⟨γ, by rwa [mulEqSum_8]⟩
-    · intro f hf rEqZero
-      obtain ⟨l, hxl, hVl⟩ := withTopInProof_4 f hf rEqZero
+    · intro f hf argumentInProof_438
+      obtain ⟨l, hxl, hVl⟩ := withTopInProof_4 f hf argumentInProof_438
       have h1 : (C * V) b l / x l = valuationIdentity_9 (lmulCharpoly k d x₀) ((C * v) b) f := by
         rw [mulEqSum_6, valuationIdentityIdentity_29]
         simp only [hVl]

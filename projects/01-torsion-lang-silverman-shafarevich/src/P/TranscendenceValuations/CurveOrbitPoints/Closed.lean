@@ -134,7 +134,7 @@ theorem Pt.aDivisibility_2 {k τ : Type} [Field k] [IsAlgClosed k] [CharZero k] 
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hw
     exact ((hvImpl j).aevalIff_9 hA).2 (h j j.2)
   rw [Finset.card_image_of_injective _ fun i j e => Subtype.ext (by_contra fun hij => by
-    obtain ⟨c, hc⟩ := (hvImpl j).isomorphicImpl (e ▸ hvImpl i)
+    obtain ⟨c, hc⟩ := (hvImpl j).exists_eq_smul (e ▸ hvImpl i)
     exact hx i j hij c hc), ← P.fderivEqElim] at h1
   simp only [Finset.univ_eq_attach, Finset.card_attach] at h1
   exact absurd (by exact_mod_cast h1) (not_le.2 ht)
@@ -145,7 +145,7 @@ theorem ClosedDimCondition.eStrictBound {f : EncPrimrecCondition AlgebraicClosur
   classical
   by_contra hcon
   push Not at hcon
-  have hx0 : ∀ n, o.x n ≠ 0 := fun n e => o.hNeInProof_5 n (n + 1) (by omega) 0 (by simp [e])
+  have hx0 : ∀ n, o.x n ≠ 0 := fun n e => o.x_ne_smul n (n + 1) (by omega) 0 (by simp [e])
   choose β hβ using fun n => Function.ne_iff.1 (hx0 n)
   obtain ⟨b, b₀, hInrIdentity⟩ : ∃ (b : ℕ) (b₀ : Fin 3), ∀ s, ∃ m l, s ≤ m ∧ l ≠ 0 ∧ eval (o.x m) (P 0).H = 0 ∧
       eval (o.x (m + l)) (P 0).H = 0 ∧ (P l).e = b ∧ β (m + l) = b₀ := by
@@ -211,7 +211,7 @@ theorem ClosedDimCondition.eStrictBound {f : EncPrimrecCondition AlgebraicClosur
   have hA0Impl : ∀ s, A s ≠ 0 := fun s e => (hc' s).1 (funext (Fintype.linearIndependent_iff.1 ω.linearIndependent _
     (Subtype.ext (by simpa [hA] using e))))
   have gam_3 : ∀ s, (P (l s)).H ∣ A s := fun s => (P (l s)).aDivisibility_2 (coeffInProof_56 s) t (fun j => o.x (j + l s))
-    (by rw [hb]; omega) (fun _ => hx0 _) (fun i j hij => o.hNeInProof_5 _ _ (by omega)) (fun j hj => hon j _ (ht hj))
+    (by rw [hb]; omega) (fun _ => hx0 _) (fun i j hij => o.x_ne_smul _ _ (by omega)) (fun j hj => hon j _ (ht hj))
     fun j hj => (hz _ (coeffInProof_56 s)).1 ((hEvalIdentity_10 s _).trans ((hc' s).2 j hj))
   have hAn : ∀ s, ¬ (P 0).H ∣ A s := fun s h => by
     have h1 := totalDegree_le_of_dvd_of_isDomain ((hc _ (hl s)).mul_dvd h (gam_3 s)) (hA0Impl s)
@@ -247,7 +247,7 @@ theorem ClosedDimCondition.eStrictBound {f : EncPrimrecCondition AlgebraicClosur
         omega)
       exact ⟨g, hg, fun j hj => (logHeightLeFinrank s g _).symm.trans (hdvd (ht hj) hd)⟩
     have hRangeNotMem : ∀ s, (P 0).H ∣ ∑ p, g p s • Γ s p := fun s => (P 0).aDivisibility_2 (r := μ)
-      (IsHomogeneous.sum _ _ _ fun p _ => by rw [smul_eq_C_mul]; exact (hΓ s p).C_mul _) t o.x (by rw [← he]; omega) hx0 o.hNeInProof_5
+      (IsHomogeneous.sum _ _ _ fun p _ => by rw [smul_eq_C_mul]; exact (hΓ s p).C_mul _) t o.x (by rw [← he]; omega) hx0 o.x_ne_smul
       (fun j hj => ht hj) fun j hj => (logHeightLeFinrank s _ _).trans ((hg s).2 j hj)
     refine logHeightLeMul_5 _ hJImpl (fun q => g (.inr q)) (fun q => hgb _) _ (fun s h0 => (hg s).1 ?_) fun s => ?_
     · have h1 : ∀ q, g (.inr q) s = 0 := congrFun h0

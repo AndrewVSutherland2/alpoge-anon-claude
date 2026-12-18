@@ -6,11 +6,11 @@ open Matrix PadicFrobenius PadicFrobenius.K PadicFrobenius.A PadicFrobenius.Frob
 open Lie (IsUnitCondition)
 open Ideal (mem_span_singleton)
 
-def S2Impl : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ N, ∃ s : Finset (submoduleSystemCoprime e), ↑s ⊆ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N ∧ MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I =>
+def S2Impl : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ N, ∃ s : Finset (WMatrix e), ↑s ⊆ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N ∧ MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I =>
   ∀ a' ∈ e.𝒜 L, ∀ κ (z : U.S →+* e.W) x' Γ, SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' Γ → ∃ n ∈ s, ∃ g, IsUnit g ∧ Γ = g * n * I.e.map z
 theorem valuationBound_18 (w : SubringCountableCondition) (idealMvPolynomial : SubalgebraEvalGtCondition) (matrixInProof_23 : MatrixLiftCondition_2) (fb : MvPolynomialSubringCondition_2) (cn : IsUnitSubringCondition) (existsCastSubmatrix : ValuationSubringIsHomogeneous) (lt : SubmoduleCondition_11) (rtImpl : LogHeightCondition) : S2Impl := submoduleAbsLeGt (toE idealMvPolynomial) <| submoduleAbsLeGt matrixInProof_23 <|
     submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt (toE existsCastSubmatrix) <| submoduleAbsLeGt (toE lt) <| submoduleAbsLeGt rtImpl <|
-    langSilvermanConjectureCanonical fun D C p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ lt _ existsCastSubmatrix _ cn _ fb _ matrixInProof_23 _ idealMvPolynomial N => by
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ lt _ existsCastSubmatrix _ cn _ fb _ matrixInProof_23 _ idealMvPolynomial N => by
   obtain ⟨s, s1, s2⟩ := (existsCastSubmatrix N).2
   refine ⟨s, s1, fun M c a m U φ I l _ a' m' κ z x' Γ ⟨α, y, o, t⟩ => ?_⟩
   obtain ⟨-, finrankEqSubmodule, -, hCardIdentity_7, -⟩ := w.2 p e.toLoc
@@ -64,7 +64,7 @@ theorem valuationBound_18 (w : SubringCountableCondition) (idealMvPolynomial : S
 
 theorem sumIdentity_13 (w : SubringCountableCondition) (epImpl : EtaleIsNoetherianRingCondition) (cl : ValuationSubringCondition_2) (toAffinePoint : PrimeMatrixCondition) (mvPolynomialSubring : IsHausdorffCondition) (un : IsIntegralComapCondition) (nb : mulIdentityEqMatrix) (rtImpl : LogHeightCondition) (psImpl : InjectiveCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (sp : PolynomialNatDegreeCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent)
     (pr : IsMaximalCondition) (q1Impl : matrixInProof_59) (q2Impl : S2Impl) : NormedAddCommGroupNormedSpace_12 := submoduleAbsLeGt nb <| submoduleAbsLeGt rtImpl <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt sp <| submoduleAbsLeGt coeffIffRange <| submoduleAbsLeGt pr <| submoduleAbsLeGt q1Impl <| submoduleAbsLeGt q2Impl <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ h3 _ q2Impl _ q1Impl _ pr _ coeffIffRange _ sp _ isHomogeneousIdentity _ psImpl _ ⟨E₀, rtImpl⟩ _ nb N M c a m U φ I l instIsUltrametricDistMatrix a' m' κ hAlgebraMapIdentity_17 O _ χ z x' Γ o h => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ h3 _ q2Impl _ q1Impl _ pr _ coeffIffRange _ sp _ isHomogeneousIdentity _ psImpl _ ⟨E₀, rtImpl⟩ _ nb N M c a m U φ I l instIsUltrametricDistMatrix a' m' κ hAlgebraMapIdentity_17 O _ χ z x' Γ o h => by
   have valuationSubringInProof_3 := valuationSubringInProof_3 w e.toLoc
   obtain ⟨s, s1, s2⟩ := q2Impl N
   haveI := o.2.1.isPrime

@@ -17,7 +17,7 @@ theorem logBound_44 (k : ℕ) {a B : ℕ} (h : a ≤ B) :
   have hB : (0:ℝ) ≤ B := Nat.cast_nonneg B
   have hALeB : (a:ℝ) ≤ B := by exact_mod_cast h
   have h1 : (1:ℝ) ≤ ((B:ℝ) + 2) * (k + 1) := by nlinarith
-  have differentiableOnEqExp : 0 ≤ Real.log (((B:ℝ) + 2) * (k + 1)) := Real.log_nonneg h1
+  have argumentInProof_397 : 0 ≤ Real.log (((B:ℝ) + 2) * (k + 1)) := Real.log_nonneg h1
   have hmax : max 1 |((a : ℤ) : ℝ)| ≤ ((B:ℝ) + 2) * (k + 1) := by
     refine max_le h1 ?_
     rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg a)]

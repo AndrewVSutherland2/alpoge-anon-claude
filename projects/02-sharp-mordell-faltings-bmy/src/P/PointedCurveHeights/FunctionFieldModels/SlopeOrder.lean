@@ -6,7 +6,7 @@ open NumberField Module Filter IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field.LaurentSeriesOrderTheory
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 open DiscFormComparison (OrderEncardCondition)
 
 def SubringClosureCondition {k K : Type} [Field k] [Field K] [Algebra k K] (j : K →ₐ[k] k⸨X⸩) (A : Subalgebra k k⸨X⸩) : Prop :=

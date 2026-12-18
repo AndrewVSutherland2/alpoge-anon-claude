@@ -9,7 +9,7 @@ structure ClosedDimCondition (f : EncPrimrecCondition AlgebraicClosureCarrier N)
   two_le : 2 ≤ f.d
   x : ℕ → Fin (N + 1) → AlgebraicClosureCarrier
   step : ∀ n, x (n + 1) = f.eNNRealIdentity (x n)
-  hNeInProof_5 : ∀ m n, m ≠ n → ∀ c : AlgebraicClosureCarrier, x m ≠ c • x n
+  x_ne_smul : ∀ m n, m ≠ n → ∀ c : AlgebraicClosureCarrier, x m ≠ c • x n
 
 namespace ClosedDimCondition
 variable {f : EncPrimrecCondition AlgebraicClosureCarrier N} (o : ClosedDimCondition f)
@@ -40,7 +40,7 @@ theorem rankLePow (K : Subfield AlgebraicClosureCarrier) [NumberField K] (hx : �
     rw [← e1, eval_map]; exact h i
   have h1 : ∀ n, K.subtype ∘ (fun i => transitionMapImpl K (o.x n i)) = o.x n := fun n => funext fun i => transitionMapEqC (hx n i)
   refine logHeightPos (fun n i => transitionMapImpl K (o.x n i)) f.d o.two_le C (fun n => ?_) fun m n h c e =>
-    o.hNeInProof_5 m n h c (by rw [← h1 m, ← h1 n, e]; rfl)
+    o.x_ne_smul m n h c (by rw [← h1 m, ← h1 n, e]; rfl)
   rw [show (fun i => transitionMapImpl K (o.x (n + 1) i)) = fun i => eval (fun j => transitionMapImpl K (o.x n j)) (F i) from funext fun i =>
     K.subtype.injective (by rw [map_eval, h1, e1]; exact (transitionMapEqC (hx _ i)).trans (congrFun (o.step n) i))]
   exact hC _
@@ -48,9 +48,9 @@ theorem rankLePow (K : Subfield AlgebraicClosureCarrier) [NumberField K] (hx : �
 theorem atTopInProof_6 (p : Fin (N + 1) → AlgebraicClosureCarrier) : ∀ᶠ n in atTop, ∀ c : AlgebraicClosureCarrier, o.x n ≠ c • p := by
   by_cases h : ∃ (m : ℕ) (c : AlgebraicClosureCarrier), o.x m = c • p
   · obtain ⟨m, c, h⟩ := h
-    have hc : c ≠ 0 := fun e => o.hNeInProof_5 m (m + 1) (by omega) 0 (by rw [h, e, zero_smul, zero_smul])
+    have hc : c ≠ 0 := fun e => o.x_ne_smul m (m + 1) (by omega) 0 (by rw [h, e, zero_smul, zero_smul])
     filter_upwards [eventually_gt_atTop m] with n hn c' e
-    exact o.hNeInProof_5 n m hn.ne' (c' / c) (by rw [e, h, smul_smul, div_mul_cancel₀ _ hc])
+    exact o.x_ne_smul n m hn.ne' (c' / c) (by rw [e, h, smul_smul, div_mul_cancel₀ _ hc])
   · exact Eventually.of_forall fun n c e => h ⟨n, c, e⟩
 
 end ClosedDimCondition

@@ -46,7 +46,7 @@ theorem valDual (dualInProof_92 : LiftConditionCondition_21) (dualInProof_100 : 
   have hDual_2 : CharZeroIntermediateFieldCondition := dualInProof_83 dualInProof_111 hFormConditionIdentity
   have hDual_9 : AlgebraicIndependentAdjoinCondition_4 := dualInProof_103 hDual_18
   have hCardCarrierIdentity : CardCarrier := dualInProof_78 hDual_3 hDual_19 hDual_26
-  have hFullIdentity_2 : FullImpl := fullCondition_67 hFormConditionIdentity
+  have hFullIdentity_2 : AbhyankarEqualityCase := fullCondition_67 hFormConditionIdentity
   have hIterateClassIdentity : IterateClass := hRootInProof_7 hFormConditionIdentity
   have hDual : CardSubmoduleCondition := comonInProof hDual_25 hFactorialConditionIdentity hFactorialConditionIdentity_2 hConsConditionIdentity
   have hInter_2 : InterPairCondition := interInProof_10 hInterConditionIdentity

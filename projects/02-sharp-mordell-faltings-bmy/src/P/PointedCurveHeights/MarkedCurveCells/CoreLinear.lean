@@ -7,7 +7,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {g n N : ℕ} {co : Fin N → CardCarrier n}
 
@@ -18,23 +18,23 @@ private theorem qIdentity_35 (hcoImpl : Function.Injective co) (q : CardCarrier 
     co (equivOfInjective hcoImpl q hq) = q :=
   Equiv.apply_ofInjective_symm hcoImpl ⟨q, hq⟩
 
-private def genusRangeIcc (g : ℕ) (k : Fin (GenusImpl.rangeIccInProof g).card) : ℕ × ℤ := ((GenusImpl.rangeIccInProof g).equivFin.symm k).1
+private def genusRangeIcc (g : ℕ) (k : Fin (PointedCurveNormalForms.rangeIccInProof g).card) : ℕ × ℤ := ((PointedCurveNormalForms.rangeIccInProof g).equivFin.symm k).1
 
 private theorem injectiveInProof_174 (g : ℕ) : Function.Injective (genusRangeIcc g) :=
-  Subtype.val_injective.comp (GenusImpl.rangeIccInProof g).equivFin.symm.injective
+  Subtype.val_injective.comp (PointedCurveNormalForms.rangeIccInProof g).equivFin.symm.injective
 
-private theorem rangeEqGenus_2 (g : ℕ) : Set.range (genusRangeIcc g) = GenusImpl.rangeIccInProof g := by
+private theorem rangeEqGenus_2 (g : ℕ) : Set.range (genusRangeIcc g) = PointedCurveNormalForms.rangeIccInProof g := by
   ext q
-  refine ⟨fun ⟨k, hk⟩ => hk ▸ ((GenusImpl.rangeIccInProof g).equivFin.symm k).2, fun hq => ⟨(GenusImpl.rangeIccInProof g).equivFin ⟨q, hq⟩, ?_⟩⟩
+  refine ⟨fun ⟨k, hk⟩ => hk ▸ ((PointedCurveNormalForms.rangeIccInProof g).equivFin.symm k).2, fun hq => ⟨(PointedCurveNormalForms.rangeIccInProof g).equivFin ⟨q, hq⟩, ?_⟩⟩
   simp [genusRangeIcc]
 
-private theorem inlMemRange_2 (hrange : Set.range co = rangeIccInProof g n) (k : Fin (GenusImpl.rangeIccInProof g).card) :
+private theorem inlMemRange_2 (hrange : Set.range co = rangeIccInProof g n) (k : Fin (PointedCurveNormalForms.rangeIccInProof g).card) :
     Sum.inl (genusRangeIcc g k) ∈ Set.range co := by
   rw [hrange, rangeIccInProof, Finset.mem_coe, Finset.inl_mem_disjSum, ← Finset.mem_coe, ← rangeEqGenus_2]
   exact ⟨k, rfl⟩
 
 private def hrangeInProof (hcoImpl : Function.Injective co) (hrange : Set.range co = rangeIccInProof g n)
-    (k : Fin (GenusImpl.rangeIccInProof g).card) : Fin N :=
+    (k : Fin (PointedCurveNormalForms.rangeIccInProof g).card) : Fin N :=
   equivOfInjective hcoImpl _ (inlMemRange_2 hrange k)
 
 private def isEquivEqExp {A : Type} [CommRing A] (hcoImpl : Function.Injective co) (z : Fin N → A) (i : Fin n) (j : ℕ) : A :=
@@ -52,22 +52,22 @@ private theorem aevalIdentity_720 {τ A : Type} [CommRing A] (hcoImpl : Function
 private abbrev EqnsCarrier (g N : ℕ) : Type := Fin N ⊕ Fin N ⊕ Fin (2 * g + 3)
 
 private def genusRangeIcc_2 (hcoImpl : Function.Injective co) (hrange : Set.range co = rangeIccInProof g n) :
-    Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g + 3) → EqnsCarrier g N :=
+    Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g + 3) → EqnsCarrier g N :=
   Sum.map (hrangeInProof hcoImpl hrange) (Sum.map (hrangeInProof hcoImpl hrange) id)
 
 private def genusRangeIcc_3 (hcoImpl : Function.Injective co) (hrange : Set.range co = rangeIccInProof g n) :
-    Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g) → EqnsCarrier g N :=
+    Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g) → EqnsCarrier g N :=
   Sum.elim (fun k => Sum.inl (hrangeInProof hcoImpl hrange k)) fun h => Sum.inr (Sum.inr (Fin.castAdd 3 h))
 
 private def mvPolynomialInProof_845 (hcoImpl : Function.Injective co) (hrange : Set.range co = rangeIccInProof g n) (e : ℕ)
-    (T : ℕ → ℕ → MvPolynomial (Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) (i : Fin n) (l : ℕ) :
+    (T : ℕ → ℕ → MvPolynomial (Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) (i : Fin n) (l : ℕ) :
     MvPolynomial (EqnsCarrier g N) ℤ :=
   C ((small g ^ e : ℕ) : ℤ) * mvPolynomialInProof_758 hcoImpl Sum.inl i l -
     ∑ j ∈ Finset.range (4 * g + 2), rename (genusRangeIcc_3 hcoImpl hrange) (T l j) * mvPolynomialInProof_758 hcoImpl (Sum.inr ∘ Sum.inl) i j
 
 private def eqns (hcoImpl : Function.Injective co) (hrange : Set.range co = rangeIccInProof g n) (S : Finset ℕ)
-    (P₁ : Fin (powLeAck_2 g) → MvPolynomial (Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g + 3)) ℤ)
-    (e : ℕ) (T : ℕ → ℕ → MvPolynomial (Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) :
+    (P₁ : Fin (powLeAck_2 g) → MvPolynomial (Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g + 3)) ℤ)
+    (e : ℕ) (T : ℕ → ℕ → MvPolynomial (Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) :
     Fin (powLeAck_2 g) ⊕ (Fin n × Fin (4 * g + 2)) ⊕ (Fin n × Fin (4 * g + 2)) → MvPolynomial (EqnsCarrier g N) ℤ :=
   Sum.elim (fun i => rename (genusRangeIcc_2 hcoImpl hrange) (P₁ i)) (Sum.elim (fun a => mvPolynomialInProof_845 hcoImpl hrange e T a.1 a.2)
     fun a => if (a.2 : ℕ) ∈ S then mvPolynomialInProof_758 hcoImpl (Sum.inr ∘ Sum.inl) a.1 a.2 else 0)
@@ -183,9 +183,9 @@ private theorem aevalIff_38 {ι σ : Type} [Fintype ι] {m B : ℕ} (hm : Fintyp
       simp
 
 private theorem boundedDegreeCard_11 (hcoImpl : Function.Injective co) (hrange : Set.range co = rangeIccInProof g n) (S : Finset ℕ)
-    (P₁ : Fin (powLeAck_2 g) → MvPolynomial (Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g + 3)) ℤ)
+    (P₁ : Fin (powLeAck_2 g) → MvPolynomial (Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g + 3)) ℤ)
     (hP₁ : ∀ i, Bounded (powLeAck_2 g) (P₁ i)) (e : ℕ)
-    (T : ℕ → ℕ → MvPolynomial (Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) (he : small g ^ e ≤ 2 ^ powLeAck_2 g)
+    (T : ℕ → ℕ → MvPolynomial (Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) (he : small g ^ e ≤ 2 ^ powLeAck_2 g)
     (hT : ∀ l j, Bounded (powLeAck_2 g) (T l j)) (a) : Bounded (powLeAck_2 g + (4 * g + 4)) (eqns hcoImpl hrange S P₁ e T a) := by
   rcases a with i | a | a
   · exact boundedDegree (boundedDegreeRename (hP₁ i) _) (by omega)
@@ -240,8 +240,8 @@ private theorem coeffEqZero_88 {L R : Type} [CommRing L] [CommRing R] (ρ : L �
   simp [MvPolynomialPolynomialConstBallData.map, this]
 
 private theorem iffAevalElim (hcoImpl : Function.Injective co) (hrange : Set.range co = rangeIccInProof g n) (S : Finset ℕ)
-    (P₁ : Fin (powLeAck_2 g) → MvPolynomial (Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g + 3)) ℤ)
-    (e : ℕ) (T : ℕ → ℕ → MvPolynomial (Fin (GenusImpl.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) {L R : Type} [CommRing L]
+    (P₁ : Fin (powLeAck_2 g) → MvPolynomial (Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g + 3)) ℤ)
+    (e : ℕ) (T : ℕ → ℕ → MvPolynomial (Fin (PointedCurveNormalForms.rangeIccInProof g).card ⊕ Fin (2 * g)) ℤ) {L R : Type} [CommRing L]
     [CommRing R] (ρ : L →+* R) (M : CellData L g n) (hM : ∀ i, M.val i 0 = 1) (z : Fin N → R) (b : Fin (2 * g) → R)
     (u : Fin 3 → R) :
     (∀ a, aeval (Sum.elim (ρ ∘ M.evalIdentity_2 ∘ co) (Sum.elim z (Fin.append b u))) (eqns hcoImpl hrange S P₁ e T a) = 0) ↔

@@ -20,7 +20,7 @@ private theorem submoduleSizeEqZero_2 (hg : moveVar g (submoduleSize I₀) = sub
   rw [← boxIdentity, boxMidIdentityEq, h, RadialMetricAction.valueEqZero_10]
 
 private theorem submoduleSize_20 (hg : moveVar g (submoduleSize I₀) = submoduleSize I₀) {u : W.M.F} (hu : IsFixedByStabilizer (submoduleSize I₀) u) (θ : ℝ≥0) :
-    IdealIndRenameBindData (θ • (g • negCoordinateFiltration W I₀)) (θ • entropyFiltration W (submoduleSize I₀)) u := by
+    ConePairingsCancelAt (θ • (g • negCoordinateFiltration W I₀)) (θ • entropyFiltration W (submoduleSize I₀)) u := by
   have h : conePairing u (entropyFiltration W (submoduleSize I₀)) + conePairing u (g • negCoordinateFiltration W I₀) = 0 := submoduleSize_8 hg hu
   show conePairing u (θ • (g • negCoordinateFiltration W I₀)) + conePairing u (θ • entropyFiltration W (submoduleSize I₀)) = 0
   rw [matrixIdentity_2, matrixIdentity_2]
@@ -46,7 +46,7 @@ theorem DistSubmoduleSizeCondition.distBound_54 {η : ℝ} {u : W.M.F} (hu : Dis
 theorem distIdentity_123 (hg : moveVar g (submoduleSize I₀) = submoduleSize I₀) {u u' : W.M.F} (hu : IsFixedByStabilizer (submoduleSize I₀) u)
     (hu' : IsFixedByStabilizer (submoduleSize I₀) u') (θ : ℝ≥0) :
     dist (u ⊞₂ θ • (g • negCoordinateFiltration W I₀)) (u' ⊞₂ θ • (g • negCoordinateFiltration W I₀)) = dist u u' := by
-  exact IdealIndRenameBindData.distBound (submoduleSizeEqZero_2 hg θ) (submoduleSize_20 hg hu θ) (submoduleSize_20 hg hu' θ)
+  exact ConePairingsCancelAt.distBound (submoduleSizeEqZero_2 hg θ) (submoduleSize_20 hg hu θ) (submoduleSize_20 hg hu' θ)
 
 theorem midIdentity_8 (hg : moveVar g (submoduleSize I₀) = submoduleSize I₀) {u u' : W.M.F} (hu : IsFixedByStabilizer (submoduleSize I₀) u)
     (hu' : IsFixedByStabilizer (submoduleSize I₀) u') (θ : ℝ≥0) :
@@ -69,7 +69,7 @@ theorem matrixBound_65 (hg : moveVar g (submoduleSize I₀) = submoduleSize I₀
     rw [dist_self, add_zero] at this
     linarith
   have h3 := matrixBound y (projFixedByStabilizer (submoduleSize I₀) z ⊞₂ θ • (g • negCoordinateFiltration W I₀)) (θ • entropyFiltration W (submoduleSize I₀))
-  rw [IdealIndRenameBindData.equivEqZero (submoduleSizeEqZero_2 hg θ) (submoduleSize_20 hg hz0Impl θ), matrixIdentity_2] at h3
+  rw [ConePairingsCancelAt.equivEqZero (submoduleSizeEqZero_2 hg θ) (submoduleSize_20 hg hz0Impl θ), matrixIdentity_2] at h3
   have h4 := matrixLeDist y (projFixedByStabilizer (submoduleSize I₀) z) z
   rw [dist_comm] at h4
   have hy0 := valueNonneg y
@@ -79,25 +79,25 @@ theorem matrixBound_65 (hg : moveVar g (submoduleSize I₀) = submoduleSize I₀
   linarith
 
 theorem existsLocDisjoint {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) :
-    ∃ (B : FamElimInrDepNilData) (u : W.M.F), B.SetoidKerCondition Z ∧ SubmoduleMatrixSubmoduleSize u ∧ g • negCoordinateFiltration W I₀ = u ⊞₂ B.existsCharZeroIsAlgClosed W := by
+    ∃ (B : RenamedBlock) (u : W.M.F), B.SetoidKerCondition Z ∧ SubmoduleMatrixSubmoduleSize u ∧ g • negCoordinateFiltration W I₀ = u ⊞₂ B.smulNegCoordinateFiltration W := by
   obtain ⟨I, hI⟩ := hZImpl.locInProof g⁻¹
   have hd : Disjoint I₀ (I \ I₀) := Finset.disjoint_sdiff
   have hU : I₀ ∪ (I \ I₀) = I₀ ∪ I := Finset.union_sdiff_self_eq_union
   have hF : IsDeterminedBy (moveVar g⁻¹ Z) (submoduleSize (I₀ ∪ (I \ I₀))) := fun ω ω' h =>
     hI (fun i hi => congrFun h ⟨i, by rw [hU]; exact Finset.mem_union_right _ hi⟩)
-  have hIs : (FamElimInrDepNilData.cardLeMul (I₀ ∪ (I \ I₀))).Is (submoduleSize (I₀ ∪ (I \ I₀))) := ExportDependsOnTheory.setoidIff.2 rfl
-  have hB : (FamElimInrDepNilData.cardLeMul (I₀ ∪ (I \ I₀))).SetoidKerCondition (moveVar g⁻¹ Z) := by
-    show (FamElimInrDepNilData.cardLeMul (I₀ ∪ (I \ I₀))).existsArithmeticAbelianHeights ≤ Setoid.ker (moveVar g⁻¹ Z)
+  have hIs : (RenamedBlock.ofFinset (I₀ ∪ (I \ I₀))).Is (submoduleSize (I₀ ∪ (I \ I₀))) := ExportDependsOnTheory.setoidIff.2 rfl
+  have hB : (RenamedBlock.ofFinset (I₀ ∪ (I \ I₀))).SetoidKerCondition (moveVar g⁻¹ Z) := by
+    show (RenamedBlock.ofFinset (I₀ ∪ (I \ I₀))).movedCoordinatePartition ≤ Setoid.ker (moveVar g⁻¹ Z)
     rw [← hIs]
     intro a b hab
     exact hF a b hab
   have hB' := ExportDependsOnTheory.moveLoc_2 hB g
   rw [ExportDependsOnTheory.zIdentity_4] at hB'
   obtain ⟨I', hI'⟩ := (ExportDependsOnTheory.locSubmoduleSize (I \ I₀)).locInProof g
-  refine ⟨(FamElimInrDepNilData.cardLeMul (I₀ ∪ (I \ I₀))).move g, g • entropyFiltration W (submoduleSize (I \ I₀)), hB', ⟨I', ?_⟩, ?_⟩
+  refine ⟨(RenamedBlock.ofFinset (I₀ ∪ (I \ I₀))).move g, g • entropyFiltration W (submoduleSize (I \ I₀)), hB', ⟨I', ?_⟩, ?_⟩
   · exact ((submoduleMatrix_3 (ExportDependsOnTheory.locSubmoduleSize (I \ I₀))).smul g).mono
       (fun ω ω' h => hI' (fun i hi => congrFun h ⟨i, hi⟩))
   · rw [unionIdentity hd, isometrySmulLipschitzWithEq]
-    simp only [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.move, FamElimInrDepNilData.cardLeMul, mul_one]
+    simp only [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.move, RenamedBlock.ofFinset, mul_one]
 
 end ZeroFreeHalfPlane

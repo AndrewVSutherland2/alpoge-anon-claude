@@ -245,14 +245,14 @@ private theorem quotOfSizeCard_2 {ι μ K : Type} [Field K] [Fintype μ] {w : ι
     simp only [map_mul, map_prod]
     linear_combination (∏ k ∈ Finset.univ.erase j, aeval w (b k)) * aeval w (m j) * h1 j
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   ((by omega : b < b + 2).trans_le (Nat.le_self_pow (by omega) _)).trans_le (hG.2 b)
 
-private theorem monotoneGtPow {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) {i j : ℕ} (h : i ≤ j) :
+private theorem monotoneGtPow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) {i j : ℕ} (h : i ≤ j) :
     G^[i] g ≤ G^[j] g :=
   hG.1.monotone_iterate_of_le_map (bStrictBound hG g).le h
 
-private theorem addLePow_178 {G : ℕ → ℕ} (hG : ValuationCondition G) {i g x y : ℕ} (hx : x ≤ G^[i] g)
+private theorem addLePow_178 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i g x y : ℕ} (hx : x ≤ G^[i] g)
     (hy : y ≤ G^[i] g) : x + y ≤ G^[i + 1] g ∧ x * y ≤ G^[i + 1] g ∧ x ^ y ≤ G^[i + 1] g := by
   rw [Function.iterate_succ_apply']
   set m := G^[i] g
@@ -262,7 +262,7 @@ private theorem addLePow_178 {G : ℕ → ℕ} (hG : ValuationCondition G) {i g 
   have h2 : (m + 2) ^ 2 ≤ G m := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 m)
   exact ⟨by nlinarith, by nlinarith, hpowImpl⟩
 
-private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : ValuationCondition G) {i g x : ℕ} (hx : x ≤ G^[i] g) :
+private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i g x : ℕ} (hx : x ≤ G^[i] g) :
     G x ≤ G^[i + 1] g ∧ x + 1 ≤ G^[i + 1] g := by
   rw [Function.iterate_succ_apply']
   exact ⟨hG.1 hx, hx.trans_lt (bStrictBound hG _)⟩

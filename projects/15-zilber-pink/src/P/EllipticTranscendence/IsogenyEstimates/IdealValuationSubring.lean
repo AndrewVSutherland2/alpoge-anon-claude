@@ -442,7 +442,7 @@ theorem analyticAtCore (zmultiplesInProof_3 : CharZeroAnalyticAtCondition) (zmul
   have hN1 : Core.numberFieldHeightOneSpectrum w (N : F) = 1 := coreEqOne_3 w (by rwa [mul_comm] at hValuationIdentityIdentity_17) (hle N) hEquivEqBy
   have hUO : ValuationAnalyticAtCondition (valuationSubringInProof_14 w) analyticAtInProof N := ⟨(valuationSubringIffCore w _).2 hValuationIdentityIdentity_17, (valuationSubringIffCore w _).2 hPowIdentity_11,
     (valuationSubringIffCore w _).2 hWlPos, (valuationSubringIffCore w _).2 analyticAtInProof_80⟩
-  obtain ⟨hx, hy, -, -, hy2, -, hxx, hAlgebraMapNeZero, hmul⟩ := zmultiplesInProof_3 F analyticAtInProof x1 y1Impl h N (valuationSubringInProof_14 w) extInProof_19 hordImpl hUO
+  obtain ⟨hx, hy, -, -, hy2, -, hxx, argumentInProof_405, hmul⟩ := zmultiplesInProof_3 F analyticAtInProof x1 y1Impl h N (valuationSubringInProof_14 w) extInProof_19 hordImpl hUO
   obtain ⟨d1, hOIdentity_3, h1x, submoduleSubfield_55, h1l, -, valuationSubringInProof_119, -, isUnitInProof_126⟩ :=
     zmultiplesInProof_4 F analyticAtInProof x1 y1Impl h N (valuationSubringInProof_14 w) extInProof_19 hordImpl hUO hx hy
   obtain ⟨⟨DA, hMem_2, hDl, valuationSubringInProof_124⟩, hΦ⟩ := zmultiplesInProof_5 F analyticAtInProof x1 y1Impl h N (valuationSubringInProof_14 w) extInProof_19 hordImpl hUO hx hy
@@ -526,9 +526,9 @@ theorem analyticAtCore (zmultiplesInProof_3 : CharZeroAnalyticAtCondition) (zmul
   have isUnitSubmoduleSubfield : IsUnit (N : submoduleSubfield (valuationSubringInProof_14 w) x1 y1Impl hx hy) :=
     hSubmoduleSubfieldValuation_2 _ (by rw [map_natCast, map_natCast]; exact hN1)
   have hul : IsUnit (submoduleSubfield_3 (valuationSubringInProof_14 w) x1 y1Impl hx hy) :=
-    hSubmoduleSubfieldValuation_2 _ (by rw [ValuationSubring.algebraMap_apply, hAlgebraMapNeZero]; exact hWlPos)
+    hSubmoduleSubfieldValuation_2 _ (by rw [ValuationSubring.algebraMap_apply, argumentInProof_405]; exact hWlPos)
   have isUnitSubmoduleSubfield_2 : IsUnit (submoduleSubfield_3 (valuationSubringInProof_14 w) x1 y1Impl hx hy - 1) := hSubmoduleSubfieldValuation_2 _ (by
-    rw [map_sub, map_one, map_sub, map_one, ValuationSubring.algebraMap_apply, hAlgebraMapNeZero]
+    rw [map_sub, map_one, map_sub, map_one, ValuationSubring.algebraMap_apply, argumentInProof_405]
     have e := (NumberField.HeightOneSpectrum.adicAbv F w).map_sub (1 : F) analyticAtInProof
     show NumberField.HeightOneSpectrum.adicAbv F w (analyticAtInProof - 1) = 1
     rw [← e]; exact analyticAtInProof_80)
@@ -544,7 +544,7 @@ theorem analyticAtCore (zmultiplesInProof_3 : CharZeroAnalyticAtCondition) (zmul
   have valuationSubringInProof_123 : β (submoduleSubfield_5 (valuationSubringInProof_14 w) x1 y1Impl hx hy N) = 0 := Subtype.ext (by rw [← hLogEqBy_14, hSubmoduleSubfieldIdentity_4]; rfl)
   obtain ⟨evalAtomInProof, hOMembership_3⟩ : ∃ evalAtomInProof : valuationSubringInProof_14 w, evalAtomInProof = β (submoduleSubfield_3 (valuationSubringInProof_14 w) x1 y1Impl hx hy) -
       isLocalizationLift (valuationSubringInProof_14 w) x1 y1Impl hx hy (submoduleSubfield_3 (valuationSubringInProof_14 w) x1 y1Impl hx hy) := ⟨_, rfl⟩
-  have htF : (evalAtomInProof : F) = α (submoduleSubfield_3 (valuationSubringInProof_14 w) x1 y1Impl hx hy) - analyticAtInProof := by rw [hOMembership_3, ← hAlgebraMapNeZero, hLogEqBy_14]; rfl
+  have htF : (evalAtomInProof : F) = α (submoduleSubfield_3 (valuationSubringInProof_14 w) x1 y1Impl hx hy) - analyticAtInProof := by rw [hOMembership_3, ← argumentInProof_405, hLogEqBy_14]; rfl
   have htm : evalAtomInProof ∈ IsLocalRing.maximalIdeal (valuationSubringInProof_14 w) := hOMembership_3 ▸ valuationSubringInProof_121 _
   have ht0Impl : (evalAtomInProof : F) ≠ 0 := by rw [htF]; exact sub_ne_zero.2 hNeInProof
   have hk : IsUnit (k.factorial : valuationSubringInProof_14 w) := isUnitInProof_96 w _ (by

@@ -57,7 +57,7 @@ lemma submoduleCard_9 (hA : ∀ b, submoduleInProof_14 s (A b)) (hL : ∀ κ, su
 lemma addLeCard_9 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ idealEqLog D (A b y) ≤ 2 ^ (2 * s))
     (hL : ∀ κ y, CoeffSupportCondition (i + 1) (i + 1 + 1) (IsOpenIsConnectedCondition κ y) ∧ idealEqLog D (IsOpenIsConnectedCondition κ y) ≤ 2 ^ s') (z : addSubgroupInProof_5 J submoduleSubmonoidEnd T x w → F) :
     CoeffSupportCondition i (i + 2) (pImpl A IsOpenIsConnectedCondition z) ∧ idealEqLog D (pImpl A IsOpenIsConnectedCondition z) ≤ 2 ^ (card J * (2 * s) + card (intermediateFieldInProof_6 x) * s') := by
-  refine ⟨(SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul ((SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (((polynomialLeCard_4 hA _ _).1.mono le_rfl (by omega)).mul
+  refine ⟨(SignTypeExactsCondition.adjoinEqTop _).epImpl.mul ((SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (((polynomialLeCard_4 hA _ _).1.mono le_rfl (by omega)).mul
     (CoeffSupportCondition.inlMemInr fun κ _ => (hL ..).1.mono (by omega) le_rfl))), ?_⟩
   rw [pImpl, mul_comm, submoduleInProof_165, mul_comm (adjoinEqTop _), pow_add]
   exact mulLeR_3 (mulLeR_3 (mulLeCard.trans (mul_le_mul (polynomialLeCard_4 hA _ _).2 (prodLeCard_2 fun κ => (hL ..).2)

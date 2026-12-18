@@ -1,7 +1,7 @@
 import P.EffectiveHeightBounds.KappaConstants.ComputableCondition2
 import P.EffectiveHeightBounds.KappaConstants.Kappa29
 import P.EffectiveHeightBounds.FormHeights.ComputableCondition2
-import P.EffectiveHeightBounds.KappaConstants.ArithmeticRoth3
+import P.EffectiveHeightBounds.KappaConstants.SubspaceTheoremHyperplaneForm
 import P.EffectiveHeightBounds.FormHeights.ComputableCondition
 import P.EffectiveHeightBounds.KappaConstants.CastNonnegMatrixIdentity
 import P.EffectiveVojtaInequality.RestrictionOfScalars.AbcStatementComputableRelativeAbc
@@ -27,7 +27,7 @@ import P.EffectiveHeightBounds.KappaConstants.BlockSizePowTwo
 import P.EffectiveHeightBounds.KappaConstants.OneLeCastCastNonneg
 import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.InlInr
 import P.EffectiveHeightBounds.KappaConstants.MvPolynomial
-import P.EffectiveHeightBounds.KappaConstants.ArithmeticRoth
+import P.EffectiveHeightBounds.KappaConstants.SubspaceConstantInequality
 import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.ElimInr
 import P.EffectiveHeightBounds.KappaConstants.FinrankPosMax
 import P.EffectiveHeightBounds.KappaConstants.FinrankPosLogDiscr
@@ -42,7 +42,7 @@ import P.EffectiveHeightBounds.KappaConstants.LamIsUnit
 import P.EffectiveHeightBounds.KappaConstants.LamDim
 import P.EffectiveHeightBounds.KappaConstants.FinitePlaceMaximalIdeal
 import P.EffectiveHeightBounds.KappaConstants.ConvexBodyLTFactor
-import P.EffectiveHeightBounds.KappaConstants.ArithmeticRoth2
+import P.EffectiveHeightBounds.KappaConstants.GaloisClosureDiscriminantBound
 import P.EffectiveHeightBounds.KappaConstants.Submodule
 import P.EffectiveHeightBounds.KappaConstants.MatrixIdentity
 import P.EffectiveHeightBounds.KappaConstants.MatrixDetApply
@@ -64,7 +64,7 @@ import P.EffectiveHeightBounds.KappaConstants.UnfoldDivNonneg
 import P.EffectiveHeightBounds.KappaConstants.InjectiveEquiv
 import P.EffectiveHeightBounds.KappaConstants.Kappa28
 import P.EffectiveHeightBounds.KappaConstants.ComputableCondition
-import P.EffectiveHeightBounds.KappaConstants.SubmoduleZModArithmeticRoth
+import P.EffectiveHeightBounds.KappaConstants.SubspaceInequalityOfSteps
 import P.EffectiveHeightBounds.KappaConstants.HouseIntCastTrueOr
 import P.EffectiveHeightBounds.KappaConstants.LamLogDiscr
 import P.EffectiveHeightBounds.KappaConstants.HcomapEqHh
@@ -81,10 +81,10 @@ open Arithmetic.E
 
 def kappa41 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ := kappa30 (kappa29 (kappa31 constantZero blockSize) kappa28)
 
-def arithmeticRoth_85 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ := arithmeticRoth_26 kappa41
+def fullExponentKappa41 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ := fullExponentConstant kappa41
 
 def maxInProof_91 (n R d t : ℕ) : ℕ :=
-  max (matrixBlockSize kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36 n R d t) (arithmeticRoth_21 n)
+  max (matrixBlockSize kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36 n R d t) (orthogonalHeightFactor n)
 
 theorem hcArithmetic_3 : PrimeWittVectorCondition_20 :=
   hcomapEqHh hcArithmetic powPosOut_2 powPosOut monotoneDepFactorial
@@ -96,7 +96,7 @@ theorem finrankPosHsmulHbasic : NumberFieldFinrankCondition_46 kappa28 :=
       sumLeSumUniv)
     (hsmulHbasic matrixMulVecLin neIffHcard haAffineHeight) unfoldInProof_6 hNHd finrankPosMax
 
-theorem arithmeticRoth_88 : NumberFieldFinrankCondition_39 (kappa33 kappa32) :=
+theorem reducedMinimaBasis_kappa33 : NumberFieldFinrankCondition_39 (kappa33 kappa32) :=
   lamIsUnit eqZeroOrPosEquiv minpolyNatDegree
 
 theorem lamLog_4 : NumberFieldFinrankCondition_30 kappa34 := lamLog eqZeroOrPosEquiv
@@ -106,58 +106,58 @@ theorem lamDimLamLog : NumberFieldFinrankCondition_34 (kappa35 kappa34) := lamDi
 section
 
 theorem hcArithmetic_2 : PrimeWittVectorCondition_12 :=
-  inlInr_52 hcArithmetic_3 infinitePlaceHaveI arithmeticRoth_41 elimInrHsupp
+  inlInr_52 hcArithmetic_3 binaryFormEliminationModPrime halfKappa22_bounds elimInrHsupp
 
 theorem blockSizeConstantZero : NumberFieldFinrankCondition_25 kappa41 :=
   blockSizeInProof_3 constantZeroInProof blockSizeInProof blockSizePowTwo oneLeCastCastNonneg cardCondition_7
     logDiscr_10 finrankPosHsmulHbasic (hcArithmetic_2) finrankPos_4
 
-theorem arithmeticRoth_118 : NumberFieldFinrankCondition_19 arithmeticRoth_85 := logDiscr_11 _ (blockSizeConstantZero)
+theorem normalHeightBound_fullExponentKappa41 : NumberFieldFinrankCondition_19 fullExponentKappa41 := logDiscr_11 _ (blockSizeConstantZero)
 
-theorem lamLogCardUnivGt_2 : ArithmeticRothCondition_6 (matrixBlockSize arithmeticRoth_85 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) :=
-  arithmeticRoth_40 (arithmeticRoth_118) lamLogDiscr hhhListHeight infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt
+theorem lamLogCardUnivGt_2 : SubspaceWith (matrixBlockSize fullExponentKappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) :=
+  exists_hyperplane_of_steps (normalHeightBound_fullExponentKappa41) lamLogDiscr hhhListHeight infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt
     logDiscr_8
 
-theorem arithmeticRoth_115 : ArithmeticRothCondition_18 := fun n R d t hn => ⟨_, lamLogCardUnivGt_2 n R d t hn⟩
+theorem exists_subspaceBound : QualitativeSubspace := fun n R d t hn => ⟨_, lamLogCardUnivGt_2 n R d t hn⟩
 
-theorem adjoinMembershipGtFactorial : ArithmeticRothCondition_4 (adjoinMembership_6 arithmeticRoth_85 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36 factorialInProof_55) :=
-  adjoinMembership_7 (arithmeticRoth_118) lamLogDiscr hhhListHeight infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt
+theorem adjoinMembershipGtFactorial : IntSubspaceWith (adjoinMembership_6 fullExponentKappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36 factorialInProof_55) :=
+  adjoinMembership_7 (normalHeightBound_fullExponentKappa41) lamLogDiscr hhhListHeight infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt
     logDiscr_8 hdiscFinrank factorialInProof_110
     toAlgebraInProof toAlgebraInProof_2 neIffHy
 
-theorem arithmeticRoth_110 : ArithmeticRothCondition_31 := fun n R d t hn => ⟨_, adjoinMembershipGtFactorial n R d t hn⟩
+theorem exists_intSubspaceBound : QualitativeIntSubspace := fun n R d t hn => ⟨_, adjoinMembershipGtFactorial n R d t hn⟩
 
-theorem lamLogCardUnivGt : ArithmeticRothCondition_10 (matrixBlockSize arithmeticRoth_85 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) arithmeticRoth_64 :=
-  arithmeticRoth_42 (arithmeticRoth_118) lamLogDiscr submoduleZMod_72 infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim finrankSubmodule
+theorem lamLogCardUnivGt : SubspaceSmallHyperplaneWith (matrixBlockSize fullExponentKappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) hyperplaneHeightFactor :=
+  exists_hyperplane_listHeight_of_steps (normalHeightBound_fullExponentKappa41) lamLogDiscr submoduleZMod_72 infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim finrankSubmodule
     dGt logDiscr_8 heightLogHeight_2
 
-theorem arithmeticRoth_131 : ArithmeticRothCondition_27 :=
-  ⟨arithmeticRoth_64, fun n R d t hn => ⟨_, lamLogCardUnivGt n R d t hn⟩⟩
+theorem exists_subspaceBound_listHeight : QualitativeSubspaceSmallHyperplane :=
+  ⟨hyperplaneHeightFactor, fun n R d t hn => ⟨_, lamLogCardUnivGt n R d t hn⟩⟩
 
-theorem computableConditionGt_2 : ComputableCondition_11 (matrixBlockSize kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) arithmeticRoth_21 :=
-  computableCondition_4 (blockSizeConstantZero) lamLogDiscr_2 submoduleZModArithmeticRoth infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim
+theorem computableConditionGt_2 : ComputableCondition_11 (matrixBlockSize kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) orthogonalHeightFactor :=
+  computableCondition_4 (blockSizeConstantZero) lamLogDiscr_2 subspaceInequality_of_steps infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim
     finrankSubmodule dGt logDiscr_8
 
 theorem computableCondition_113 : ComputableCondition_26 :=
-  ⟨arithmeticRoth_21, fun n R d t hn => ⟨_, computableConditionGt_2 n R d t hn⟩⟩
+  ⟨orthogonalHeightFactor, fun n R d t hn => ⟨_, computableConditionGt_2 n R d t hn⟩⟩
 
 theorem computableConditionMax_4 : ComputableCondition_12 (maxInProof_91) :=
-  computableConditionGtMax (blockSizeConstantZero) lamLogDiscr_2 submoduleZModArithmeticRoth infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim
+  computableConditionGtMax (blockSizeConstantZero) lamLogDiscr_2 subspaceInequality_of_steps infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim
     finrankSubmodule dGt logDiscr_8 heightLogHeight_2
 
 theorem computableCondition_130 : ComputableCondition_29 := fun n R d t hn => ⟨_, computableConditionMax_4 n R d t hn⟩
 
 theorem computableCondition_16 : ComputableCondition_6 (kappa39 kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36) :=
-  computableCondition_2 (blockSizeConstantZero) lamLogDiscr_2 succInProof_2 infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog logDiscr_8
+  computableCondition_2 (blockSizeConstantZero) lamLogDiscr_2 succInProof_2 infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog logDiscr_8
     succEmbMemUniv
 
 theorem computableCondition_145 : ComputableCondition_41 := fun n d t hn => ⟨_, computableCondition_16 n d t hn⟩
 
-theorem computableCondition_74 : ManyTermAbcWith (kappa40 (kappa39 kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36)) :=
+theorem manyTermAbcWith_kappa40 : ManyTermAbcWith (kappa40 (kappa39 kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36)) :=
   computableCondition_5 (computableCondition_16) singletonNonemptyCard haveISucc listHeightUnfold
     iSupNonnegUnfold
 
-theorem computableCondition_142 : ManyTermAbcExists := fun n d t hn => ⟨_, computableCondition_74 n d t hn⟩
+theorem manyTermAbc_exists : ManyTermAbcExists := fun n d t hn => ⟨_, manyTermAbcWith_kappa40 n d t hn⟩
 
 theorem computableConditionMax_8 : ComputableCondition_7 (maxInProof_32 (maxInProof_91) factorialInProof_108) :=
   castNonnegMatrixIdentity (computableConditionMax_4) factorialInProof_102 unfoldDivNonneg injectiveEquiv iSupNonnegUnfold
@@ -220,7 +220,7 @@ theorem computableGt_181 :
   computableInProof_9 _ kappa28 computableConstantZero_3 computableCondition_11
 
 theorem computableGt_166 :
-    Computable fun p : ℕ × ℕ × ℕ × ℕ × ℕ => arithmeticRoth_85 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 :=
+    Computable fun p : ℕ × ℕ × ℕ × ℕ × ℕ => fullExponentKappa41 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 :=
   coeffIdentity (computableGt_30 (C := kappa41) computableGt_181 Computable.fst (Computable.fst.comp Computable.snd)
       (Computable.fst.comp (Computable.snd.comp Computable.snd))
       (coeffIdentity (coeffMemW (computableGtC 2) (Computable.fst.comp (Computable.snd.comp (Computable.snd.comp Computable.snd))))
@@ -244,23 +244,23 @@ theorem computableGtMax_8 :
 
 
 theorem computableCondition_94 : ComputableCondition_18 :=
-  computableCondition_8 computableGt_166 computableGt_52 computableGt_121 computableGt_73 computableGt_97 computableInProof_35 (arithmeticRoth_118) lamLogDiscr hhhListHeight
-    infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt logDiscr_8
+  computableCondition_8 computableGt_166 computableGt_52 computableGt_121 computableGt_73 computableGt_97 computableInProof_35 (normalHeightBound_fullExponentKappa41) lamLogDiscr hhhListHeight
+    infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt logDiscr_8
 
 theorem computableCondition_89 : ComputableCondition_15 :=
-  computableCondition_10 computableGt_166 computableGt_52 computableGt_121 computableGt_73 computableGt_97 computableInProof_35 computableFactorial_21 (arithmeticRoth_118) lamLogDiscr hhhListHeight
-    infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt logDiscr_8
+  computableCondition_10 computableGt_166 computableGt_52 computableGt_121 computableGt_73 computableGt_97 computableInProof_35 computableFactorial_21 (normalHeightBound_fullExponentKappa41) lamLogDiscr hhhListHeight
+    infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim_3 finrankSubmodule dGt logDiscr_8
     hdiscFinrank factorialInProof_110 toAlgebraInProof toAlgebraInProof_2
     neIffHy
 
 theorem computableCondition_125 : ComputableCondition_19 :=
-  computableCondition_6 computableGt_166 computableGt_52 computableGt_121 computableGt_73 computableGt_97 computableInProof_35 (arithmeticRoth_118) lamLogDiscr submoduleZMod_72
-    infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim finrankSubmodule dGt logDiscr_8
+  computableCondition_6 computableGt_166 computableGt_52 computableGt_121 computableGt_73 computableGt_97 computableInProof_35 (normalHeightBound_fullExponentKappa41) lamLogDiscr submoduleZMod_72
+    infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim finrankSubmodule dGt logDiscr_8
     heightLogHeight_2
 
 theorem computableGtComputable_7 : ComputableComputableCondition_3 :=
   computableGtComputable computableGt_181 computableGt_52 computableGt_121 computableGt_73 computableGt_97 computableInProof_35 (blockSizeConstantZero) lamLogDiscr_2
-    submoduleZModArithmeticRoth infMatrixIsUnit lamLog_4 arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim finrankSubmodule dGt
+    subspaceInequality_of_steps infMatrixIsUnit lamLog_4 reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog finrankDim finrankSubmodule dGt
     logDiscr_8
 
 theorem maxInProof_110 : ComputableComputableCondition_2 :=
@@ -275,7 +275,7 @@ theorem coeffIdentityComputableGt_2 : ManyTermAbcComputable :=
         (Computable.fst.comp Computable.snd)
         (coeffMemW (coeffIdentity (Computable.snd.comp Computable.snd) (computableGtC 1)) (coeffIdentity computableGt_106 (computableGtC 1))))
       (coeffMemW (coeffMemW (computableGtC 2) Computable.fst) Computable.fst),
-    computableCondition_74⟩
+    manyTermAbcWith_kappa40⟩
 
 set_option maxHeartbeats 2000000 in
 theorem computableMax {C_c : ℕ → ℕ → ℕ} (hP : NumberFieldFinitePlaceCondition_9 C_c) (hc : Computable fun p : ℕ × ℕ => C_c p.1 p.2) :

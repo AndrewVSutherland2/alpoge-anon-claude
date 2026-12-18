@@ -36,12 +36,12 @@ theorem sMemEval {e e' m m' : ℕ} (h : e' = e) (pt : SubfieldIntermediateFieldC
     rw [Matrix.det_apply']
     exact sum_mem fun σ _ => mul_mem (intCast_mem _ _) (prod_mem fun j _ =>
       CardDvdOfInjectiveClosureUnionTheory.adjoinLeSubmodule _ (fun a k => ⟨subfieldBound_4 k, subfieldBound_4 (CardDvdOfInjectiveClosureUnionTheory.subfieldMembership_4 du _ a k)⟩) (RowSubmoduleCondition j) (isIntegralIff_6.1 (RowSubmoduleCondition j)))
-  have artinLSeries : K ∈ subringMvPolynomial_2 t := hK ▸ mul_mem (pow_mem (div_mem (pow_mem zMod_16 _)
+  have argumentInProof_132 : K ∈ subringMvPolynomial_2 t := hK ▸ mul_mem (pow_mem (div_mem (pow_mem zMod_16 _)
     (fMembership_17 instLogDetMax (Set.mem_univ ()) d0 (Fin.cases (one_mem _) RowSubmoduleCondition))) _) (pow_mem (fMembership_17 mInProof_3 (Set.mem_univ ()) hslInProof (Fin.cases (one_mem _) mvPowerSeries_4)) _)
   obtain ⟨p1, p2⟩ := pt r Q _ w ν B t x δ b F E q _ du hF hb fd ga natDegreeBound (fun j => ⟨(hx j).1, rk _ t ![K * x j, K] Q₂ _ (Fin.forall_fin_two.2
-    ⟨r1 j.succ _ rfl (isIntegralIff_6.1 (mul_mem artinLSeries (RowSubmoduleCondition j))), r1 0 _ (mul_one K).symm (isIntegralIff_6.1 artinLSeries)⟩) (rangeIffLeTrans 0 1 K0 (by simp) LatticeSubmoduleCondition), (hx j).2⟩) logLeNatAbs
+    ⟨r1 j.succ _ rfl (isIntegralIff_6.1 (mul_mem argumentInProof_132 (RowSubmoduleCondition j))), r1 0 _ (mul_one K).symm (isIntegralIff_6.1 argumentInProof_132)⟩) (rangeIffLeTrans 0 1 K0 (by simp) LatticeSubmoduleCondition), (hx j).2⟩) logLeNatAbs
   have i := r2 (isIntegralIff_6.1 (hA ▸ mul_mem (mul_mem (pow_mem (mul_mem (natCast_mem _ _) (fMembership_27 (isAlgebraicIff d0.2.1))) _) (pow_mem (fMembership_27 (isAlgebraicIff hslInProof.2.1)) _))
-    (mul_mem artinLSeries (pow_mem (hFMembershipIdentity _ hu) _))))
+    (mul_mem argumentInProof_132 (pow_mem (hFMembershipIdentity _ hu) _))))
   rw [← hμ] at p1
   have eA : A = (μ * (d * (u / G) * (Matrix.of fun i j => δ i (x j)).det ^ w)) ^ w' * (d' * G') ^ w := by rw [hA, hK]; ring
   obtain ⟨l1, l2Impl⟩ := valueNonposIsIntegral mInProof_3 (Set.mem_univ ())
@@ -131,12 +131,12 @@ theorem addGtLam_2 {cd hContDiffOnEqBy A A' q q' π J} (derivationRatFunc_2 : Ch
   rw [← add_one_mul] at f1
   have hp : ∀ p : Fin r × Fin r', D'.OpensDifferentiableAtToMulData fun x => z (π x) p.1 * z' x p.2 := fun p =>
     (submoduleInProof_44 D').mul_mem (T.differentiableAtGtTop.2.2 _ (E.isHomogeneousIdentity _).1.1) (E'.isHomogeneousIdentity _).1.1
-  obtain ⟨y, ⟨v1, v2⟩, ⟨v3, gLePow⟩, isDedekindDomainHeightOneSpectrum, v6⟩ := (((subalgebraInProof_138 fun o => T.differentiableAtGtTop.2.2 _ (hG o)).depGt (subalgebraInProof_138 hG')).depGt
+  obtain ⟨y, ⟨v1, v2⟩, ⟨v3, gLePow⟩, argumentInProof_181, v6⟩ := (((subalgebraInProof_138 fun o => T.differentiableAtGtTop.2.2 _ (hG o)).depGt (subalgebraInProof_138 hG')).depGt
     (((subalgebraInProof_138 (elimGt_41 pairIdentity.1.1 hs')).depGt (algebraicNumbersMvPolynomialGt fun j => elimGt_41 (f1 j).1.1 hs')).depGt ((subalgebraInProof_138 hs).depGt (subalgebraInProof_138 hp)))).ex c'
   have m := v2.1
   obtain ⟨g0Impl, s0, q0, logLeNatAbs⟩ := logLeNatAbs _ (detLogAlgebraicNumbers T.on v1)
   obtain ⟨mInProof_2, hValueNeZero_29, -, hSupportMonomialIdentity_2⟩ := hSupportMonomialIdentity_2 _ v2
-  choose ξ hξ using aevalEqPolynomial derivationRatFunc_2 c' hs isDedekindDomainHeightOneSpectrum
+  choose ξ hξ using aevalEqPolynomial derivationRatFunc_2 c' hs argumentInProof_181
   have b1Impl := (pderivDivisibilityIdentity_7 (s := fun x j => s (π x) (j.cast (congrArg (· + 1) h))) fun a j => hξ a (.inl _)).trans
     (hw s (fun j => (fs j).1.1) y m)
   have b2Impl := pderivDivisibilityIdentity_7 (s := s') fun a j => hξ a (.inr j)
@@ -162,10 +162,10 @@ theorem mulMemOfReal (adjoinIffDetMatrix : ElimMvPolynomialCondition) (derivatio
       ((x + 2) ^ c₁ + x)| ≤ (x + 2) ^ c) (fun e => (Filter.eventually_ge_atTop c₁).and (show valuationSubringInProof _ by
     simp only [b1Impl, b2Impl, b3Impl]
     with_reducible_and_instances repeat' first | exact valuationSubringInProof.idImpl | exact valuationSubringInProof.const _ | apply valuationSubringInProof.add | apply valuationSubringInProof.mul | apply valuationSubringInProof.pow)) n
-  refine ⟨c, fun D D' r r' M M' w w' z z' Δ β β' lam mvPolynomialInProof_1020 B L ν hn hn' hM hM' constantZeroImpl hLNonneg hValuePos_28 E E' la la' => ?_⟩
+  refine ⟨c, fun D D' r r' M M' w w' z z' Δ β β' lam mvPolynomialInProof_1020 B L ν hn hn' hM hM' argumentInProof_141 hLNonneg hValuePos_28 E E' la la' => ?_⟩
   obtain ⟨h1, h2⟩ := hc (existsFderivContDiff D) (((Nat.div_le_self _ _).trans (Matrix.rank_le_width _)).trans hn)
-  obtain ⟨Q, A, q, d, l⟩ := natDegreeEqQ D r M w z Δ hn hM E β lam B constantZeroImpl (lamLeExp la (Nat.pow_le_pow_right (by omega) h1))
-  obtain ⟨Q', A', q', d', l'⟩ := natDegreeEqQ D' r' M' w' z' Δ hn' hM' E' β' mvPolynomialInProof_1020 B constantZeroImpl (lamLeExp la' (Nat.pow_le_pow_right (by omega) h1))
+  obtain ⟨Q, A, q, d, l⟩ := natDegreeEqQ D r M w z Δ hn hM E β lam B argumentInProof_141 (lamLeExp la (Nat.pow_le_pow_right (by omega) h1))
+  obtain ⟨Q', A', q', d', l'⟩ := natDegreeEqQ D' r' M' w' z' Δ hn' hM' E' β' mvPolynomialInProof_1020 B argumentInProof_141 (lamLeExp la' (Nat.pow_le_pow_right (by omega) h1))
   obtain ⟨cd, k⟩ := ex adjoinIffDetMatrix la.1
   obtain ⟨hContDiffOnEqBy, k'⟩ := ex adjoinIffDetMatrix la'.1
   have p0 : 0 ≤ Real.log (L * ν) := by exact_mod_cast Real.log_natCast_nonneg (L * ν)

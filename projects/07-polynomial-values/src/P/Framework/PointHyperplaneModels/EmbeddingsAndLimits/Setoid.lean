@@ -52,7 +52,7 @@ theorem conePairing_eq_entropy_of_isDeterminedBy {Z : MixedSampleSpace → Γ} {
   rw [entropyFiltration, entropyFiltration, W.matrixIdentity_249 chain.1, chain.2, partitionEntropy_ker_eq_entropy (hI.trans (setoidBound_2 h'))]
 theorem distEqSub_2 {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Loc Z) (h' : IsDeterminedBy Z' Z) :
     dist (entropyFiltration W Z) (entropyFiltration W Z') ^ 2 = H Z - H Z' := by
-  rw [integrableOnEqIoi, radius_sq_entropyFiltration_eq_entropy h, radius_sq_entropyFiltration_eq_entropy (h.rootSharpMordellConjecture h'), conePairing_eq_entropy_of_isDeterminedBy h h']
+  rw [integrableOnEqIoi, radius_sq_entropyFiltration_eq_entropy h, radius_sq_entropyFiltration_eq_entropy (h.of_isDeterminedBy h'), conePairing_eq_entropy_of_isDeterminedBy h h']
   ring
 theorem dist_entropyFiltration_le_sqrt_condEntropy_add {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Loc Z) (h' : Loc Z') :
     dist (entropyFiltration W Z) (entropyFiltration W Z') ≤ √(H (pairVariables Z Z') - H Z') + √(H (pairVariables Z Z') - H Z) := by

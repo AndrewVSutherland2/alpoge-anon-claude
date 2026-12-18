@@ -37,7 +37,7 @@ def PrimeZModCondition_38 : Prop :=
         (expInProof_4 κ τ x / Function.Periodic.qParam (24 * p) τ ^ n)) ∧
       b 0 = ∑ᶠ (v : Fin 3 → ℤ) (_ : v ⬝ᵥ v = 2 * n ∧ (fun i => (v i : ZMod p)) = x), κ v
 
-def MatrixSiegelCondition_12 : Prop :=
+def ExistsTernaryThetaNeZero : Prop :=
   ∀ (p n : ℕ) [Fact p.Prime] (κ : (Fin 3 → ℤ) → ℤ), 20 ≤ p → (n = 1 ∨ n = 7 ∨ n = 13 ∨ n = 19) →
     ZMODIsCoprimeCondition n κ → ∃ (x : Fin 3 → ZMod p) (τ : ℍ), expInProof_4 κ τ x ≠ 0
 
@@ -81,6 +81,6 @@ def PrimeZModCondition_48 : Prop :=
       zMod_13 ρ (SpecialLinearGroup.map (Int.castRingHom (ZMod p)) γ) (fun y => F y τ) x
 
 def ArithmeticVariantsCondition_86 : Prop :=
-  PrimeZModCondition_39 → PrimeZModCondition_49 → PrimeZModCondition_38 → MatrixSiegelCondition_12 → PrimeZModCondition_48 → PrimeZModCondition_6
+  PrimeZModCondition_39 → PrimeZModCondition_49 → PrimeZModCondition_38 → ExistsTernaryThetaNeZero → PrimeZModCondition_48 → PrimeZModCondition_6
 
 end Arithmetic.Variants.ModularFormHeights

@@ -81,13 +81,13 @@ private lemma integrableOnGtLog_7 {K : ℝ × ℝ → ℝ}
   obtain ⟨C, hC⟩ := (isCompact_Icc.prod isCompact_Icc).exists_bound_of_continuousOn hK
   have hsub : Ioo (0 : ℝ) 1 ×ˢ Ioo (-Real.pi) Real.pi ⊆ Icc (0 : ℝ) 1 ×ˢ Icc (-Real.pi) Real.pi :=
     prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self
-  have differentiableOnEqExp : Integrable (fun p : ℝ × ℝ => Real.log p.1)
+  have argumentInProof_397 : Integrable (fun p : ℝ × ℝ => Real.log p.1)
       ((volume.restrict (Ioo (0 : ℝ) 1)).prod (volume.restrict (Ioo (-Real.pi) Real.pi))) := by
     refine Integrable.comp_fst ?_ _
     have := (intervalIntegral.intervalIntegrable_log' (a := 0) (b := 1)).1
     exact this.mono_set Ioo_subset_Ioc_self
   rw [IntegrableOn, Measure.volume_eq_prod, ← Measure.prod_restrict]
-  have := differentiableOnEqExp.bdd_mul (f := K) (c := C) ?_ ?_
+  have := argumentInProof_397.bdd_mul (f := K) (c := C) ?_ ?_
   · simpa only [mul_comm] using this
   · rw [Measure.prod_restrict, ← Measure.volume_eq_prod]
     exact (hK.mono hsub).aestronglyMeasurable (measurableSet_Ioo.prod measurableSet_Ioo)

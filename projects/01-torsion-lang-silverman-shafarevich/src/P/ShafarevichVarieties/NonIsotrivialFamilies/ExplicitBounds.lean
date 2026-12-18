@@ -1,4 +1,4 @@
-import P.ShafarevichVarieties.HypersurfaceFiniteness.ExplicitBounds
+import P.ShafarevichVarieties.HypersurfaceFiniteness.HyperbolicityInputs
 import P.ArithmeticHyperbolicity.LogGeneralType.LangVojtaGenerated
 import P.ArithmeticHyperbolicity.PluriformHeightBounds.Arithmetic
 
@@ -6,7 +6,7 @@ namespace SmoothHypersurfaces
 
 open Arithmetic Arithmetic.Hyperbolic
 
-theorem explicitBounds_15 : ExplicitBoundsImpl :=
+theorem explicitBounds_15 : HyperbolicityInputs :=
   have i := Log.existsLift
   have s := Log.filterInProof_2
   have t := BombieriLang.filterInProof_2

@@ -20,8 +20,8 @@ theorem uNeInfinitePlace_2 (hP : NumberFieldIdealCondition) (I : Ideal (𝓞 F))
     ∃ u ∈ I, u ≠ 0 ∧ ∀ v : InfinitePlace F, Real.exp (t v - 2 * finrank ℚ F * logDiscr F) ≤ v (u : F) ∧
       v (u : F) ≤ Real.exp (t v + 2 * finrank ℚ F * logDiscr F) := by
   obtain ⟨u, hu, hu0, hb⟩ := hP F I hI t ht
-  have hValueEqZero_27 : (u : F) ≠ 0 := by exact_mod_cast hu0
-  exact ⟨u, hu, hu0, fun v => expBound_72 hValueEqZero_27 (hb v)⟩
+  have argumentInProof_426 : (u : F) ≠ 0 := by exact_mod_cast hu0
+  exact ⟨u, hu, hu0, fun v => expBound_72 argumentInProof_426 (hb v)⟩
 
 theorem logPos_17 {φ : Type} [Fintype φ] (A : ℕ) (y n β : φ → F) (v : InfinitePlace F) (f₀ : φ)
     (Y T δ B : ℝ) (hβ : ∀ f, β f ≠ 0)
@@ -64,10 +64,10 @@ theorem logPos_17 {φ : Type} [Fintype φ] (A : ℕ) (y n β : φ → F) (v : In
     exact hupImpl.trans hlowImpl
   have hsum := expLeSum v (fun f => y f * n f ^ A / β f) f₀ c h0 h1
   have hpos : 0 < Real.exp c / 2 := by positivity
-  have differentiableOnEqExp := Real.log_le_log hpos hsum
-  rw [Real.log_div (Real.exp_pos c).ne' two_ne_zero, Real.log_exp] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log hpos hsum
+  rw [Real.log_div (Real.exp_pos c).ne' two_ne_zero, Real.log_exp] at argumentInProof_397
   have hli : Real.log (v (β f₀))⁻¹ = - Real.log (v (β f₀)) := Real.log_inv _
-  rw [hc, hli] at differentiableOnEqExp
+  rw [hc, hli] at argumentInProof_397
   exact ⟨hpos.trans_le hsum, by linarith⟩
 
 end Arithmetic.V.DegreeOneTransfer.LogInvLogDivTheory

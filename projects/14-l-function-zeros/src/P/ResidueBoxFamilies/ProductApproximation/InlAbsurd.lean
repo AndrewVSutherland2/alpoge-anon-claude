@@ -2,10 +2,10 @@ module
 
 public import P.ResidueBoxFamilies.ProductApproximation.ZModNeZero
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ActAevalIff
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.ProductApproximation.PushGtInl
 public import P.ResidueBoxFamilies.ProductApproximation.Submodule2
 public import P.ResidueBoxFamilies.ProductApproximation.Submodule
@@ -16,9 +16,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.CutOutInWeightImpl.IsAlgebraicCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProductFamilyEstimates.IsAlgebraicCondition
 
 namespace ActBijectiveIdTheory
 
@@ -111,21 +111,21 @@ theorem existsNeZeroFrame (hH : NeZeroMeasurableConditionCondition) : ∃ c : �
         dist (y.Y X) (w.spanUniv_7 N J fun k ω => X ω k) ≤
           ε * Real.sqrt ((Fintype.card (σ₁ ⊕ σ₀) * N : ℕ) : ℝ)) →
       1 ≤ R → R ≤ sc.T → 0 ≤ D → D ≤ g.β * sc.T → 0 ≤ o → o ≤ (S ^ 10)⁻¹ → 0 ≤ ε → ε ≤ 1 →
-    ∀ (SubmoduleSystemMatrixCondition S₁ realInProof_39 : ℝ), ElimBoundHRData SubmoduleSystemMatrixCondition S₁ realInProof_39 →
+    ∀ (argumentInProof_192 S₁ realInProof_39 : ℝ), ElimBoundHRData argumentInProof_192 S₁ realInProof_39 →
       2 * R + S ^ 11 * Real.sqrt ((Fintype.card (σ₁ ⊕ σ₀) * N : ℕ) : ℝ) * Real.log sc.T ≤ S₁ →
       1 ≤ g.β * sc.T →
       D - N * ∑ i : σ₀, rangeIoi_8 sc.n (a (Sum.inr i)) *
           (Real.log (q (Sum.inr i)) - Real.log (q' i) - (2 * c + 1) * Real.log (g.β * sc.T)) +
-        ((Fintype.card (σ₁ ⊕ σ₀) * N : ℕ) : ℝ) * g.β * (20 * ε * sc.n * z ^ 2 + 10 / z) ≤ SubmoduleSystemMatrixCondition / 10 ^ 9 →
+        ((Fintype.card (σ₁ ⊕ σ₀) * N : ℕ) : ℝ) * g.β * (20 * ε * sc.n * z ^ 2 + 10 / z) ≤ argumentInProof_192 / 10 ^ 9 →
     ∃ (submoduleInProof_35 : σ₁ ⊕ σ₀ → ℕ) (_ : ∀ α, NeZero (submoduleInProof_35 α)) (y' : FamImpl w (∀ k : σ₁ × Fin N, ZMod (q (Sum.inl k.1)))),
       y' = famZMod_12 N q q' submoduleInProof_35 y (S ^ 10).toNNReal ∧
-      CondSuccCondition y' (FamImpl.productSubmodules fun k : σ₁ × Fin N => (J (Sum.inl k.1)).toFamImpl)
+      CondSuccCondition y' (FamImpl.pi fun k : σ₁ × Fin N => (J (Sum.inl k.1)).toFamImpl)
         ((ε + S ^ 10 * sc.T ^ (-(1 / 4 : ℝ))) * Real.sqrt ((Fintype.card (σ₁ ⊕ σ₀) * N : ℕ) : ℝ)) ∧
       RationalPointInProof y' (2 * R + S ^ 11 * Real.sqrt ((Fintype.card (σ₁ ⊕ σ₀) * N : ℕ) : ℝ) * Real.log sc.T + realInProof_39)
         (D - N * ∑ i : σ₀, rangeIoi_8 sc.n (a (Sum.inr i)) *
             (Real.log (q (Sum.inr i)) - Real.log (q' i) - (2 * c + 1) * Real.log (g.β * sc.T)) +
           ((Fintype.card (σ₁ ⊕ σ₀) * N : ℕ) : ℝ) * g.β * (20 * ε * sc.n * z ^ 2 + 10 / z) +
-          S₁ ^ 6 * Real.log SubmoduleSystemMatrixCondition)
+          S₁ ^ 6 * Real.log argumentInProof_192)
         (o + 2 / sc.T + 2 * realInProof_39) ∧
       (∀ subringInProof_5 Λ em : ℝ, distLeAdd y subringInProof_5 Λ em → 2 * N * ∑ i : σ₀, Real.log (q (Sum.inr i)) ≤ subringInProof_5 →
         distLeAdd y' subringInProof_5 (Λ + 2 * S ^ 10) em) ∧
@@ -136,7 +136,7 @@ theorem existsNeZeroFrame (hH : NeZeroMeasurableConditionCondition) : ∃ c : �
   obtain ⟨c, hc⟩ := existsNeZeroFrame_2 hH
   refine ⟨c, ?_⟩
   intro w hw sc g S z separableInProof_20 σ₁ σ₀ _ _ _ _ N a q Ω _ hF J M hMStrictBound hMeasureLeAdd sinInProof_4 q' _ helpersInProof realInProof_54 ζ' hζ' y R D o ε hy
-    hR1 hRT hD0 hbalanced hONonneg_2 hSqrtBoundIdentity hε0 hSubMemPow SubmoduleSystemMatrixCondition S₁ realInProof_39 hr hS₁ logInProof_149 hMatrixZModEqZMod
+    hR1 hRT hD0 hbalanced hONonneg_2 hSqrtBoundIdentity hε0 hSubMemPow argumentInProof_192 S₁ realInProof_39 hr hS₁ logInProof_149 hMatrixZModEqZMod
   obtain ⟨submoduleInProof_35, hNBound_4, -, hSubmoduleEqBy_3, -, prodMulDistribHprod⟩ := hc w hw sc g S z separableInProof_20 (σ₁ ⊕ σ₀) N a q Ω hF J M hMStrictBound hMeasureLeAdd sinInProof_4
     (univFilter_16 σ₁ σ₀) (elimInl_5 q q')
     (by
@@ -164,7 +164,7 @@ theorem existsNeZeroFrame (hH : NeZeroMeasurableConditionCondition) : ∃ c : �
   · intro X hX
     have inlInr : CondSuccCondition (famZMod_13 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35 y (S ^ 10).toNNReal) _ _ :=
       fun Z hZImpl => (prodMulDistribHprod Z hZImpl).1
-    have h1 := CondSuccCondition.push (CondSuccCondition.comapSubmodule (submoduleCondition_20 N q q') inlInr) X hX
+    have h1 := CondSuccCondition.push (CondSuccCondition.comap (submoduleCondition_20 N q q') inlInr) X hX
     have h2 := NeZeroZModTheory.pushGtInl N q q'
       (fun k => (ActBijectiveIdTheory.inlAbsurd ζ' k.1.1 k.2).toFamImpl) (fun α => (J α).toFamImpl) X hX
     calc _ ≤ _ := dist_triangle _ _ _
@@ -173,7 +173,7 @@ theorem existsNeZeroFrame (hH : NeZeroMeasurableConditionCondition) : ∃ c : �
   · have hR0Impl : RationalPointInProof (famZMod_13 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35 y (S ^ 10).toNNReal) _ _ _ :=
       fun Z hZImpl => (prodMulDistribHprod Z hZImpl).2
     rw [hSLeMul_2] at hR0Impl
-    exact rationalPointPush hr hS₁ hMatrixZModEqZMod (rationalPointComapSubmodule (submoduleCondition_20 N q q') hR0Impl)
+    exact rationalPointPush hr hS₁ hMatrixZModEqZMod (rationalPointComap (submoduleCondition_20 N q q') hR0Impl)
   · intro subringInProof_5 Λ em hm hValuationIdentity_2
     have hle : ∀ i, (submoduleInProof_35 (Sum.inr i) : ℝ) ≤ q (Sum.inr i) := by
       intro i
@@ -185,7 +185,7 @@ theorem existsNeZeroFrame (hH : NeZeroMeasurableConditionCondition) : ∃ c : �
       nlinarith [mul_nonneg h0 (sub_nonneg.2 h1),
         mul_nonneg (mul_nonneg h0 (zero_le_one.trans h1)) (sub_nonneg.2 h2)]
     have hcard := (ActBijectiveIdTheory.logBound_609 N q submoduleInProof_35 hle).trans hValuationIdentity_2
-    have h := pushInProof_5 (comapSubmodule_4 (submoduleCondition_20 N q q')
+    have h := pushInProof_5 (distLeAdd_comap (submoduleCondition_20 N q q')
       (NeZeroZModTheory.submoduleInProof_456 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35 y (S ^ 10).toNNReal hm hcard))
     rw [hρ] at h
     exact h
@@ -203,9 +203,9 @@ theorem existsNeZeroFrame (hH : NeZeroMeasurableConditionCondition) : ∃ c : �
         · simp [univFilter_16] at hk
         · rfl) δ h
     have hb := ActBijectiveIdTheory.bijectiveGtZMod_4 (Q := fun k : σ₁ × Fin N => q (Sum.inl k.1)) t
-    have h2 := ActHcommTheory.actComapSubmodule h1 (submoduleCondition_20 N q q')
+    have h2 := ActHcommTheory.actComap h1 (submoduleCondition_20 N q q')
       (act' := fun p d => (zMod_50 t p.1 d, p.2)) (fun d => (hb d).prodMap Function.bijective_id)
       (ActBijectiveIdTheory.zModIdentity_228 t)
     exact pushInProof (hMap_290 := zMod_50 t) hb (fun p d => rfl) h2
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

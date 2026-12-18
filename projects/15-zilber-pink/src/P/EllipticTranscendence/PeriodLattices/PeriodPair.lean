@@ -377,7 +377,7 @@ lemma powEqMul_79 (l r P Q : ℂ) (hr : 3 * r = -(1 + l)) (hP : P = 3 * r ^ 2 - 
   linear_combination X ^ 2 * h3
 
 lemma arrIdentityHdisc : IsogenyEstimates.TranscendenceMethod.U.PeriodPairLIdentityCondition_3 := by
-  intro l hAlgebraMapNeZero hl1Impl
+  intro l argumentInProof_405 hl1Impl
   set r : ℂ := arrIdentity l / 3 with maxInProof_116
   have hr : 3 * r = -(1 + l) := by
     rw [maxInProof_116, arrIdentity]
@@ -392,7 +392,7 @@ lemma arrIdentityHdisc : IsogenyEstimates.TranscendenceMethod.U.PeriodPairLIdent
     intro h
     have : 16 * l ^ 2 * (l - 1) ^ 2 = 0 := by rw [← hdisc, h]; ring
     have hLogEqLogNonneg_7 : l - 1 ≠ 0 := sub_ne_zero.mpr hl1Impl
-    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hAlgebraMapNeZero)) (pow_ne_zero 2 hLogEqLogNonneg_7) this
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 argumentInProof_405)) (pow_ne_zero 2 hLogEqLogNonneg_7) this
   obtain ⟨L, h2, h3, hred⟩ := hdiscSubNeZero (4 * P) (4 * Q) hNeInProof
   refine ⟨L, hred, ?_⟩
   rw [IsogenyEstimates.TranscendenceMethod.lIdentity, h2, h3, f]

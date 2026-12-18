@@ -22,12 +22,12 @@ def PointGeneratesCondition_3 : Prop :=
 def PointGeneratesCondition_2 : Prop :=
   ∀ (S : UltrafilterTendstoTendstoCharZero) (K : Type) [Field K] [Algebra S.k K] [Algebra S.E K] [IsScalarTower S.k S.E K]
     (L : Type) [Field L] [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L] (P : S.G.Point K)
-    (δ : S.G.Point L), S.GeneratesInProof P → S.StepSubmoduleSystemCondition P δ → ∀ c ∈ S.supportMatrix δ, ∀ c' ∈ S.supportMatrix δ, c - c' ∈ S.addSubgroupPoint P
+    (δ : S.G.Point L), S.GeneratesInProof P → S.SatisfiesLogFormRelations P δ → ∀ c ∈ S.supportMatrix δ, ∀ c' ∈ S.supportMatrix δ, c - c' ∈ S.addSubgroupPoint P
 
 def PointGeneratesCondition : Prop :=
   ∀ (S : UltrafilterTendstoTendstoCharZero) (K : Type) [Field K] [Algebra S.k K] [Algebra S.E K] [IsScalarTower S.k S.E K]
     (L : Type) [Field L] [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L] (P : S.G.Point K)
-    (δ : S.G.Point L), S.GeneratesInProof P → S.MvPolynomialIsHomogeneousCondition_8 (S.addSubgroupPoint P) δ → S.StepSubmoduleSystemCondition P δ
+    (δ : S.G.Point L), S.GeneratesInProof P → S.MvPolynomialIsHomogeneousCondition_8 (S.addSubgroupPoint P) δ → S.SatisfiesLogFormRelations P δ
 
 def PointIntermediateFieldCondition : Prop :=
   ∀ (S : UltrafilterTendstoTendstoCharZero) (K : Type) [Field K] [Algebra S.k K] [Algebra S.E K] [IsScalarTower S.k S.E K] (P : S.G.Point K),
@@ -88,7 +88,7 @@ def PointGeneratesCondition_4 (R : ℕ) : Prop :=
     S.GeneratesInProof P → ∀ S₀ ≤ S.addSubgroupPoint P, NumberFieldCondition S₀ → ∀ F : IntermediateField S.k S.E, FiniteDimensional S.k F →
     ∀ (T : Finset S.E) (A : Set (S.G.Point S.E)), S.MvPolynomialEvalCondition_8 P A →
       (∀ x ∈ A, (∀ τ ∈ F.fixingSubgroup, S.arithmeticActionImpl τ (R • x) - R • x ∈ S₀) ∧
-        ∀ O : ValuationSubring S.E, (∀ t ∈ T, t ∈ O) → S.Integral O (R • x)) → S.StepSubmoduleSystemCondition P P
+        ∀ O : ValuationSubring S.E, (∀ t ∈ T, t ∈ O) → S.Integral O (R • x)) → S.SatisfiesLogFormRelations P P
 
 def CorollariesLogCotangentCondition_14 : Prop :=
   CharZeroMvPolynomialCondition_19 → CharZeroMvPolynomialCondition_39 → ValuationSubringAlgebraMapCondition_12 → NumberFieldMvPolynomialCondition_97 → PointIntermediateFieldCondition → PointGeneratesCondition_4 1

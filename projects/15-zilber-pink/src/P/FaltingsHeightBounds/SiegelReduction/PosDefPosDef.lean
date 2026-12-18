@@ -334,7 +334,7 @@ private lemma expNeZero_6 {τ : Matrix (Fin g) (Fin g) ℂ}
     exact tendsto_const_nhds
   exact one_ne_zero (tendsto_nhds_unique hlim hconst)
 
-theorem posDefPosDef : MatrixSiegelCondition_28 := by
+theorem posDefPosDef : ExistsLevelTwoThetaNeZero := by
   intro g τ hτ z
   by_contra! h
   have hY : (τ.map Complex.im).PosDef := hτ.2

@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -28,12 +28,12 @@ private theorem spanIdentity_120 {X : Type} [MetricSpace X] [RadialMetricAction 
   | nil => simp
   | cons x l ih => simp only [List.map_cons, List.foldr_cons, boxIdentity, ih]
 
-private theorem coneIdentity_59 (finsuppStrictBound : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0}
+private theorem coneIdentity_59 (argumentInProof_399 : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0}
     (ha : MeasurableCondition n a) (c : ℝ≥0) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    finsuppStrictBound.coneImpl P n (fun m μ => c * a m μ) E = c • finsuppStrictBound.coneImpl P n a E := by
-  unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+    argumentInProof_399.localDigitFiltration P n (fun m μ => c * a m μ) E = c • argumentInProof_399.localDigitFiltration P n a E := by
+  unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
-  · rw [show (fun m μ => c * a m μ) = c • a from rfl, ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (finsuppStrictBound.sys P h7) ha c hE, Core.isometryDistEqEq]
+  · rw [show (fun m μ => c * a m μ) = c • a from rfl, ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (argumentInProof_399.sys P h7) ha c hE, Core.isometryDistEqEq]
   · exact (RadialMetricAction.valueEqZero_10 c).symm
 
 private theorem measurableConditionGtMul {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (c : ℝ≥0) :
@@ -69,8 +69,8 @@ theorem subringInProof_7.smul {ν : Type} [Fintype ν] [DecidableEq ν] {ω : To
   have hP' := hP E hE
   have hHyx : ∀ i, IsUniformLocal (E i) := (iffCardSubmoduleIndep.1 hE.1).1
   unfold ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard at hP' ⊢
-  have prodMulDistribHprod : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (fun m μ => c * a i m μ) (E i)) =
-      c • boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (a i) (E i) := by
+  have prodMulDistribHprod : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (fun m μ => c * a i m μ) (E i)) =
+      c • boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (a i) (E i) := by
     rw [spanIdentity_120]
     congr 1
     funext i
@@ -103,7 +103,7 @@ theorem spanEqIsRat {ν : Type} [Fintype ν] [DecidableEq ν] {ω : TotalDegreeR
     rw [L2Filtration.mulIdentity_2, PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.eNNRealLeBall w (J i) (hU i.1), mul_zero]
   have hn0Impl : ∀ i ∈ (Finset.univ : Finset (ν × (L ≃ₐ[ℚ] L))), ω.EvalGtNcardCondition ε fun P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n),
       w.DigitsCondition P n τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule i.2) (U i.1 o)) →
-        dist (w.polynomialIdentity P ((J i).Y (U i.1))) (w.derivationInProof.coneImpl P n (a i) E) ≤ e :=
+        dist (w.polynomialIdentity P ((J i).Y (U i.1))) (w.derivationInProof.localDigitFiltration P n (a i) E) ≤ e :=
     fun i _ => (J i).names (U i.1) (hU i.1)
   have hCardEqStep := ω.inductionOnEmptyMem Finset.univ (fun _ => ε) _ hn0Impl
   have hSmoothHypersurfacesEqIdx : ∑ _i : ν × (L ≃ₐ[ℚ] L), ε + δ ≤ N * ε + δ := by
@@ -120,7 +120,7 @@ theorem spanEqIsRat {ν : Type} [Fintype ν] [DecidableEq ν] {ω : TotalDegreeR
       exact (iffCardSubmoduleIndep.1 hE.1).1
     unfold ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard
     have htermImpl : ∀ i, dist (c i • w.polynomialIdentity P ((J i).Y (U i.1)))
-        (w.derivationInProof.coneImpl P n (fun m μ => c i * a i m μ) (E i)) ≤ e := by
+        (w.derivationInProof.localDigitFiltration P n (fun m μ => c i * a i m μ) (E i)) ≤ e := by
       intro i
       rw [coneIdentity_59 w.derivationInProof P (ha i) (c i) (hHyx i)]
       erw [RadialMetricAction.distIdentity]
@@ -132,16 +132,16 @@ theorem spanEqIsRat {ν : Type} [Fintype ν] [DecidableEq ν] {ω : TotalDegreeR
       have h2 : (c i : ℝ) ≤ 1 := by exact_mod_cast hc i
       exact (mul_le_mul_of_nonneg_right h2 dist_nonneg).trans (by linarith)
     have hsum : ∑ i, dist (c i • w.polynomialIdentity P ((J i).Y (U i.1)))
-        (w.derivationInProof.coneImpl P n (fun m μ => c i * a i m μ) (E i)) ≤ N * e := by
+        (w.derivationInProof.localDigitFiltration P n (fun m μ => c i * a i m μ) (E i)) ≤ N * e := by
       calc _ ≤ ∑ _i : ν × (L ≃ₐ[ℚ] L), e := Finset.sum_le_sum fun i _ => htermImpl i
         _ = Fintype.card (ν × (L ≃ₐ[ℚ] L)) * e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         _ ≤ N * e := mul_le_mul_of_nonneg_right hcard he.le
     calc dist (w.polynomialIdentity P (boxSum Finset.univ fun i => c i • (J i).Y (U i.1)))
-          (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (fun m μ => c i * a i m μ) (E i))
+          (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (fun m μ => c i * a i m μ) (E i))
         ≤ dist (w.polynomialIdentity P (boxSum Finset.univ fun i => c i • (J i).Y (U i.1)))
             (boxSum Finset.univ fun i => c i • w.polynomialIdentity P ((J i).Y (U i.1))) +
           dist (boxSum Finset.univ fun i => c i • w.polynomialIdentity P ((J i).Y (U i.1)))
-            (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (fun m μ => c i * a i m μ) (E i)) :=
+            (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (fun m μ => c i * a i m μ) (E i)) :=
           dist_triangle _ _ _
       _ ≤ (20 * N * e + δ) + N * e := add_le_add hc' ((distBound_7 _ _ _).trans hsum)
       _ = 21 * N * e + δ := by ring
@@ -183,7 +183,7 @@ open Classical in
 theorem derivationEqSpan {ν : Type} [Fintype ν] (β : (L ≃ₐ[ℚ] L)) (P : Nat.Primes) (n : ℕ)
     {b : ν → ℕ → ℝ → ℝ≥0} (hb : ∀ α, MeasurableCondition n (b α)) (E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hE : IsUniformLocal fun o i => E i o) :
-    w.derivationInProof.lNeCard P n (mulSemiringActionInProof β b) E = boxSum Finset.univ fun α => w.derivationInProof.coneImpl P n (b α) (E (α, β)) := by
+    w.derivationInProof.lNeCard P n (mulSemiringActionInProof β b) E = boxSum Finset.univ fun α => w.derivationInProof.localDigitFiltration P n (b α) (E (α, β)) := by
   unfold ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard
   have hst : ∀ i, MeasurableCondition n (mulSemiringActionInProof β b i) := by
     intro i
@@ -226,7 +226,7 @@ theorem spanEqIsRat_2 {ν : Type} [Fintype ν] [DecidableEq ν] {ω : TotalDegre
     rw [L2Filtration.mulIdentity_2, PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.eNNRealLeBall w (J α) (hU α), mul_zero]
   have hCardEqStep := ω.inductionOnEmptyMem Finset.univ (fun _ => ε)
     (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.DigitsCondition P n τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule β) (U α o)) →
-      dist (w.polynomialIdentity P ((J α).Y (U α))) (w.derivationInProof.coneImpl P n (a α) E) ≤ e)
+      dist (w.polynomialIdentity P ((J α).Y (U α))) (w.derivationInProof.localDigitFiltration P n (a α) E) ≤ e)
     (fun α _ => (J α).names (U α) (hU α))
   have hSmoothHypersurfacesEqIdx : ∑ _α : ν, ε + δ ≤ N * ε + δ := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
@@ -240,7 +240,7 @@ theorem spanEqIsRat_2 {ν : Type} [Fintype ν] [DecidableEq ν] {ω : TotalDegre
     have hHyx : ∀ i, IsUniformLocal (E i) := (iffCardSubmoduleIndep.1 hE.1).1
     rw [w.derivationEqSpan β P n (fun α => measurableConditionGtMul (ha α) (c α)) E hE.1]
     have htermImpl : ∀ α, dist (c α • w.polynomialIdentity P ((J α).Y (U α)))
-        (w.derivationInProof.coneImpl P n (fun m μ => c α * a α m μ) (E (α, β))) ≤ e := by
+        (w.derivationInProof.localDigitFiltration P n (fun m μ => c α * a α m μ) (E (α, β))) ≤ e := by
       intro α
       rw [coneIdentity_59 w.derivationInProof P (ha α) (c α) (hHyx (α, β))]
       erw [RadialMetricAction.distIdentity]
@@ -252,16 +252,16 @@ theorem spanEqIsRat_2 {ν : Type} [Fintype ν] [DecidableEq ν] {ω : TotalDegre
       have h2 : (c α : ℝ) ≤ 1 := by exact_mod_cast hc α
       exact (mul_le_mul_of_nonneg_right h2 dist_nonneg).trans (by linarith)
     have hsum : ∑ α, dist (c α • w.polynomialIdentity P ((J α).Y (U α)))
-        (w.derivationInProof.coneImpl P n (fun m μ => c α * a α m μ) (E (α, β))) ≤ N * e := by
+        (w.derivationInProof.localDigitFiltration P n (fun m μ => c α * a α m μ) (E (α, β))) ≤ N * e := by
       calc _ ≤ ∑ _α : ν, e := Finset.sum_le_sum fun α _ => htermImpl α
         _ = Fintype.card ν * e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         _ ≤ N * e := mul_le_mul_of_nonneg_right hcard he.le
     calc dist (w.polynomialIdentity P (boxSum Finset.univ fun α => c α • (J α).Y (U α)))
-          (boxSum Finset.univ fun α => w.derivationInProof.coneImpl P n (fun m μ => c α * a α m μ) (E (α, β)))
+          (boxSum Finset.univ fun α => w.derivationInProof.localDigitFiltration P n (fun m μ => c α * a α m μ) (E (α, β)))
         ≤ dist (w.polynomialIdentity P (boxSum Finset.univ fun α => c α • (J α).Y (U α)))
             (boxSum Finset.univ fun α => c α • w.polynomialIdentity P ((J α).Y (U α))) +
           dist (boxSum Finset.univ fun α => c α • w.polynomialIdentity P ((J α).Y (U α)))
-            (boxSum Finset.univ fun α => w.derivationInProof.coneImpl P n (fun m μ => c α * a α m μ) (E (α, β))) :=
+            (boxSum Finset.univ fun α => w.derivationInProof.localDigitFiltration P n (fun m μ => c α * a α m μ) (E (α, β))) :=
           dist_triangle _ _ _
       _ ≤ (20 * N * e + δ) + N * e := add_le_add hc' ((distBound_7 _ _ _).trans hsum)
       _ = 21 * N * e + δ := by ring
@@ -301,5 +301,5 @@ theorem submoduleGt_29 {ν : Type} [Fintype ν] [DecidableEq ν] (sc : Ultrafilt
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 

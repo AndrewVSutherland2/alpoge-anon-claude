@@ -82,7 +82,7 @@ theorem logLePow_117 (E : LocalResolutionData L) {m r q : ℕ} (h : E.NumberFiel
   calc Real.log q ≤ (⌈E.Z ^ 5⌉₊ : ℝ) * Real.log ((E.p.1.P : ℕ) : ℝ) := h2
     _ ≤ (E.Z ^ 5 + 1) * E.Z := mul_le_mul h3 hValueNonneg_30 hLogEqLogNonneg_34 (by positivity)
 
-theorem cNePolynomial (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ κ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem cNePolynomial (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ κ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     F.B.firstMoment = 0 ∧ radius F.B ≤ E.Z ^ κ ∧ (u₀ F).firstMoment = 0 ∧ radius (u₀ F) ≤ E.Z ^ κ ∧
       (hasStrictFDerivAtInProof F).firstMoment = 0 ∧ radius (hasStrictFDerivAtInProof F) ≤ E.Z ^ κ := by
   obtain ⟨c₁, hc₁⟩ := powBoundInProof_44 (L := L)
@@ -95,18 +95,18 @@ theorem cNePolynomial (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
     rw [F.r_eq]; exact (Nat.cast_le.2 F.r_le).trans F.realInProof_11
   have hfr : IsUniformLocal (pairVariables (fun ω (i : Fin F.S.r) => F.X.X' i ω)
       (fun ω => ((fun i : Fin (F.S.r + 1 - F.S.r) => F.X.X (F.S.r + i) ω), F.X.U ω))) :=
-    LocalImpl.ZeroEmodSubEmodTheory.Frame.matrixZModZModGt F.X F.S.r le_rfl
+    ResidueTowers.ZeroEmodSubEmodTheory.Frame.matrixZModZModGt F.X F.S.r le_rfl
   obtain ⟨hXs, -, hi⟩ := indepIff.1 hfr
   have hX' : ∀ j : Fin F.S.r, IsUniformLocal (F.X.X' j) := fun j => (iffCardSubmoduleIndep.1 hXs).1 j
   have hClosedBallMembership : IsUniformLocal (F.X.X 0) := by
-    have h0 := LocalImpl.ZeroEmodSubEmodTheory.Frame.matrixZModZModGt F.X 0 (Nat.zero_le _)
+    have h0 := ResidueTowers.ZeroEmodSubEmodTheory.Frame.matrixZModZModGt F.X 0 (Nat.zero_le _)
     exact (iffCardSubmoduleIndep.1 (ExportDependsOnTheory.submoduleSubmoduleHA (ExportDependsOnTheory.submoduleHASubmodule h0))).1 ⟨0, by omega⟩
   have hZIdentity : ∀ j : Fin F.S.r, IsUniformLocal (Zd F j) := by
     intro j
     have hij : ArithmeticProofFramework.ResidueGeometry.Indep (F.X.X' j) (fun ω => F.X.U ω) :=
       hi.mono (fun x y h => congrFun h j) (fun x y h => congrArg Prod.snd h)
     exact (ArithmeticProofFramework.ResidueGeometry.Indep.mvPolynomialDvdAeval (hX' j) hij
-      fun u => Equiv.subRight (LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (u j))).1
+      fun u => Equiv.subRight (ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (u j))).1
   have hadm : ∀ j : Fin F.S.r, IntegralIdentityLogCondition E.w E.sc F.m' (F.S.N j) := fun j =>
     F.adm j (by have h1 : (j : ℕ) < F.S.r := j.2; have h2 := F.r_eq; omega)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -157,14 +157,14 @@ theorem cNePolynomial (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
       have h1 := powEqLog E (Zd F j) (hZIdentity j)
       have hN1 : 1 ≤ F.S.N j := Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
       have hj : (j : ℕ) ≤ F.r := by have h1 : (j : ℕ) < F.S.r := j.2; have h2 := F.r_eq; omega
-      have differentiableOnEqExp := logLePow_117 E (F.side j hj) hN1
+      have argumentInProof_397 := logLePow_117 E (F.side j hj) hN1
       have hc : (Fintype.card (expIdentity E.w.D (F.S.N j)) : ℝ) = (F.S.N j : ℝ) ^ Fintype.card E.w.D := by
         simp [expIdentity, Fintype.card_pi, ZMod.card]
-      have hAlgebraMapNeZero : 0 ≤ Real.log (F.S.N j : ℝ) := Real.log_nonneg (by exact_mod_cast hN1)
+      have argumentInProof_405 : 0 ≤ Real.log (F.S.N j : ℝ) := Real.log_nonneg (by exact_mod_cast hN1)
       have h2 : radius (entropyFiltration E.w.W (Zd F j)) ^ 2 ≤ (E.Z ^ 4) ^ 2 := by
         rw [h1, hc, Real.log_pow]
         calc ((Fintype.card E.w.D : ℕ) : ℝ) * Real.log (F.S.N j) ≤ E.Z * ((E.Z ^ 5 + 1) * E.Z) :=
-              mul_le_mul hd differentiableOnEqExp hAlgebraMapNeZero (by linarith)
+              mul_le_mul hd argumentInProof_397 argumentInProof_405 (by linarith)
           _ ≤ E.Z * (E.Z ^ 6 * E.Z) := by gcongr
           _ = (E.Z ^ 4) ^ 2 := by ring
       exact (pow_le_pow_iff_left₀ (valueNonneg _) (by positivity) (by norm_num)).1 h2

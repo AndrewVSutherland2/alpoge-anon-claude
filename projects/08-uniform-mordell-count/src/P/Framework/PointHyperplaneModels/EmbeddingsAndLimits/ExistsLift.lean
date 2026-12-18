@@ -140,7 +140,7 @@ theorem fixFix {S : M.Sub Unit} (hS : S ∈ M.genClosure (finiteDimensionalLeDeg
   refine ⟨a.smul (subgroupZMod_5 p 0 n)⁻¹ (L2Filtration.ofLatticeElement B), ?_, ?_⟩
   · have back : a.smul (subgroupZMod_5 p 0 n) (a.smul (subgroupZMod_5 p 0 n)⁻¹ (L2Filtration.ofLatticeElement B)) = L2Filtration.ofLatticeElement B := by
       rw [← Action.mulIdentity_47, mul_inv_cancel, Action.xIdentity_9]
-    rwa [Set.mem_ofPred_eq, IdealIndRenameBindData, ← a.matrixIdentity_111 (subgroupZMod_5 p 0 n), ← a.matrixIdentity_111 (subgroupZMod_5 p 0 n) _ (Y.h 0), back, Y.equivIdentity_2,
+    rwa [Set.mem_ofPred_eq, ConePairingsCancelAt, ← a.matrixIdentity_111 (subgroupZMod_5 p 0 n), ← a.matrixIdentity_111 (subgroupZMod_5 p 0 n) _ (Y.h 0), back, Y.equivIdentity_2,
       Y.equivIdentity_3]
   · rw [← L2Filtration.distIdentity_19] at hd
     rw [← fix' (subgroupZMod_5 p 0 n)⁻¹]

@@ -15,7 +15,7 @@ theorem powBoundInProof_141 {s a c : ℕ} (ha : a ≤ E (100 ^ 1) s) (hc : c ≤
   have c' : Bd 7 300 s c := (Bd.eNNRealIdentity hc (.add (s0 _) m)).mono
   have d : Bd 7 300 s ((s * (2 * s + 1)) ^ s * (a * (2 * s + 1))) := (Bd.mul (b.mono (j' := 101)) m).mono
   exact Bd.mono (j := 302) (.add b.mono (.add c' d))
-theorem supIdentity (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_12 : UniformPoints.W.LinearIndependentMatrixCondition) (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) : UniformPoints.W.IsAlgClosedAlgCondition := by
+theorem supIdentity (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_12 : UniformPoints.W.LinearIndependentMatrixCondition) (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) : UniformPoints.W.IsAlgClosedAlgCondition := by
   obtain ⟨a, caImpl, ha⟩ := logLeFinrank
   obtain ⟨c', cc, hc⟩ := uniformPoints_12
   refine ⟨_, fun s => powBoundInProof_141 (caImpl s) (cc _), fun s => ?_⟩
@@ -54,7 +54,7 @@ theorem supIdentity (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition
     rw [mul_assoc]
     refine all (i := i) (subset_span x1) (fun i => evalMembership (subset_span x1) hy (pd i)) ?_
     rw [mul_assoc, mul_left_comm, div_mul_eq_mul_div]
-    exact hd _ fun O o => relativeInequalityAt_17 (uniformBounds_2 k K fg σ _ D' hUniformBoundsEqBy O o).1 (range_comp_subset_range J x) nonnegativeLtOne (idealSpan i O o.2)
+    exact hd _ fun O o => boundedByJacobianPow_of_le_ht_pow (uniformBounds_2 k K fg σ _ D' hUniformBoundsEqBy O o).1 (range_comp_subset_range J x) nonnegativeLtOne (idealSpan i O o.2)
   | zero => exact (mul_zero (_ : K)).symm ▸ zero_mem _
   | add w w' _ _ q q' => exact (mul_add (_ : K) w w').symm ▸ add_mem q q'
   | smul r w _ q => exact (mul_smul_comm r (_ : K) w).symm ▸ smul_mem _ r q

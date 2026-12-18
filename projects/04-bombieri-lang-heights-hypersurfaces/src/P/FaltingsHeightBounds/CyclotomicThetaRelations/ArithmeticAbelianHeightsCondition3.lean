@@ -80,7 +80,7 @@ def NumberFieldMatrixCondition_31 : Prop :=
       ∀ᵐ z, mvPolynomialInProof_34 i τ (Equiv.refl _) (fun _ => 1) ρ ((aeval k P : intermediateFieldInProof_4 hM ρ) : F)
         z = eval₂ i (fun j => mvPolynomialInProof_34 i τ (Equiv.refl _) (fun _ => 1) ρ (k j : F) z) P
 
-def MatrixSiegelCondition_135 : Prop :=
+def WedgeCoeffEqThetaJacobianRatio : Prop :=
   ∀ (g M : ℕ) (hM : 0 < M) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L) (κ : ℂ),
       expInProof M τ = κ • (i ∘ y) → κ ≠ 0 →
@@ -98,9 +98,9 @@ def MatrixSiegelCondition_135 : Prop :=
 
 def ArithmeticAbelianHeightsCondition_149 : Prop :=
   ExteriorPowerMultiCondition_2 → AlgebraMapCondition_23 → NumberFieldTopFormModelCondition_20 → NumberFieldTopFormModelCondition_15 →
-    NumberFieldMatrixCondition_36 → NumberFieldMatrixCondition_31 → MatrixSiegelCondition_135 → MatrixSiegelCondition_2 →
+    NumberFieldMatrixCondition_36 → NumberFieldMatrixCondition_31 → WedgeCoeffEqThetaJacobianRatio → ExistsQuarterCharThetaNullProdNeZero →
     ∀ (g M : ℕ) (hM : 0 < M) (N₁ : ℕ), 4 ∣ M → MvPolynomialIsWeightedHomogeneous_4 g M N₁ →
-      MatrixSiegelCondition_61 g M hM N₁
+      NormalizedThetaModelIntegral g M hM N₁
 
 
 def PolynomialMvPolynomialCondition_10 (g M : ℕ) : Prop :=

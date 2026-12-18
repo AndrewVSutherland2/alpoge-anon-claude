@@ -14,8 +14,8 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIden
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HNcardDiteCondEqTrueTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HNcardDiteCondEqTrueTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -112,8 +112,8 @@ theorem distLeMatrix_4 (w : PairMemDomUpperData L) (P : Nat.Primes) (hP : P ∈ 
     rw [hNcard]
     exact hMatrixBound m μ hd
   have hMatrixNonneg_2 : 0 < matrixInProof_20 := by linarith
-  have hw := zMODCard (w.sys P h7) b N w.fueterPolyaConjectureStatement hT hn hij hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN hk3 hMatrixBound_10 hMatrixNonneg_2 E hE
-  have hinf := distLeMatrix_5 (w.sys P h7) b N w.fueterPolyaConjectureStatement hT hn hij hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN hk3 hMatrixBound_10
+  have hw := zMODCard (w.sys P h7) b N w.window_spec hT hn hij hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN hk3 hMatrixBound_10 hMatrixNonneg_2 E hE
+  have hinf := distLeMatrix_5 (w.sys P h7) b N w.window_spec hT hn hij hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN hk3 hMatrixBound_10
     hMatrixNonneg_2 E hE
   dsimp only at hw
   obtain ⟨hcong, -, -, -⟩ := hw
@@ -173,4 +173,4 @@ theorem distLeMatrix_4 (w : PairMemDomUpperData L) (P : Nat.Primes) (hP : P ∈ 
         ((w.core P).evalEqZero_2 ((k : ℝ≥0) • M₀)) _
     _ ≤ k * e₁ + 2 * matrixInProof_20 * T + k * e := by linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HNcardDiteCondEqTrueTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HNcardDiteCondEqTrueTheory

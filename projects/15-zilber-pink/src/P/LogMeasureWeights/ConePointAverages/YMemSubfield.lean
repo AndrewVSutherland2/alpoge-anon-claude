@@ -1,6 +1,6 @@
 module
 public import P.ResidueConePoints.ProfileSpans.LabSpanRange
-public import P.PrimeDigitModels.GoodRuleTowers.LamLow
+public import P.PrimeDigitModels.GoodRuleTowers.SpanGenerator2
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 public import P.PrimeDigitModels.GoodRuleTowers.EqvZMod
 public import P.PrimeDigitModels.WeightApproximation.HUIoo

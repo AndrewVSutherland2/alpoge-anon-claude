@@ -6,7 +6,7 @@ public import P.WittLinearExtension.WittFrames.CombAddIdentityMatrixCombData
 public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.PrimePowerFiltrationSystem
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNhdsUniqueLeAntisymm
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.StableGL
 
 @[expose] public section
@@ -21,12 +21,12 @@ namespace PrimeNeZeroCondition_21
 
 open ArithmeticAllDegreesFormCondition_15
 
-theorem subfieldGe {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} (h : subgroupEquiv) {x y : W.M.F} {c : ℝ}
-    (hn : CondSuccCondition x y c) : CondSuccCondition (h • x) (h • y) c :=
+theorem subfieldGe {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} (h : mixedRenamingGroup) {x y : W.M.F} {c : ℝ}
+    (hn : ShiftClose x y c) : ShiftClose (h • x) (h • y) c :=
   (isHomogeneousIff (W.rank_act h)).2 hn
 
 
-theorem submoduleSubfield_27 {p : ℕ} [Fact p.Prime] {m : ℕ} {ι : ℕ ↪ ℕ} {h : subgroupEquiv} {g : stableGLModPow p m} {i k c : ℕ} {w : IsUnitRealZMODConditionCarrier p}
+theorem submoduleSubfield_27 {p : ℕ} [Fact p.Prime] {m : ℕ} {ι : ℕ ↪ ℕ} {h : mixedRenamingGroup} {g : stableGLModPow p m} {i k c : ℕ} {w : IsUnitRealZMODConditionCarrier p}
     (hw0 : w 0 = 0) (hwi : w i = 0) (hk : w k ≠ 0) (hH : valuationStrictBound g (hyp 1 0) = hyp 1 0) (hgi : g.1 (basisVec k) i = 0)
     (zMod_270 : moveVar h (isHomogeneousIdentity ι (basisVec k : VectorModPow p m)) = isHomogeneousIdentity ι (g.1 (basisVec k))) :
     let a : VectorModPow p m := (p : ZMod (p ^ (m + 1))) ^ c • basisVec k
@@ -49,9 +49,9 @@ end PrimeNeZeroCondition_21
 
 open PrimeNeZeroCondition_21 ArithmeticAllDegreesFormCondition_15 in
 theorem limLam_2 : PrimeNeZeroCondition_21 := by
-  intro lim uniformMordellCountSharpEqRoot linkInProof_5 hz linkInProof_6 p _ _ W _ D S U lam m hU hI ok ι Ω κ X φ hφ link O h g s i w hs hi0Impl hw0 hwi hg0 hH
+  intro lim argumentInProof_166 linkInProof_5 hz linkInProof_6 p _ _ W _ D S U lam m hU hI ok ι Ω κ X φ hφ link O h g s i w hs hi0Impl hw0 hwi hg0 hH
     algebraMapInProof_147 hvar hfix
-  obtain ⟨u, hu, huw⟩ := uniformMordellCountSharpEqRoot p m w
+  obtain ⟨u, hu, huw⟩ := argumentInProof_166 p m w
   have encodeBound : ∀ l ∈ u, l.1 0 = 0 ∧ l.1 i = 0 ∧ g.1 l.1 0 = 0 ∧ g.1 l.1 i = 0 ∧
       moveVar h (isHomogeneousIdentity ι l.1) = isHomogeneousIdentity ι (g.1 l.1) := fun l hl => by
     obtain ⟨k, hk, c, hc⟩ := hu l hl

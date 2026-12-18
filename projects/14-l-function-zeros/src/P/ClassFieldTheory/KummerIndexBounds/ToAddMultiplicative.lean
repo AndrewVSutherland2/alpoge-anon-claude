@@ -13,7 +13,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NDivisibility
 import P.ClassFieldTheory.KummerIndexBounds.NDvdUnits
 import P.ClassFieldTheory.KummerIndexBounds.FundSystemExistUniqueEqMulProd
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -190,4 +190,4 @@ theorem uEqV_8 {n : ℕ} (hn : 3 ≤ n) {ζ : K} (hζ : IsPrimitiveRoot ζ n)
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

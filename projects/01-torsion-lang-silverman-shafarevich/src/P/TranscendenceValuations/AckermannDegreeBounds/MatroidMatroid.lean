@@ -106,7 +106,7 @@ theorem isIntegralIff (h : MvPolynomialTopCondition) : MvPolynomialTopCondition_
       mul_zero]⟩
 
 abbrev subalgebraInProof_9 (N : ℕ) := (Fin N → AlgebraicClosureCarrier) → (Fin N → AlgebraicClosureCarrier) → Prop
-def AevalNormCondition (P : subalgebraInProof_9 N) (k : ℕ) : Set (BinaryPolynomialImpl N) := {q | q.totalDegree ≤ k ∧ ∀ a b, P a b → eval (Sum.elim a b) q = 0}
+def AevalNormCondition (P : subalgebraInProof_9 N) (k : ℕ) : Set (PairMvPolynomial N) := {q | q.totalDegree ≤ k ∧ ∀ a b, P a b → eval (Sum.elim a b) q = 0}
 variable {P P' : subalgebraInProof_9 N} {k k' : ℕ} {ξ η : Fin N → Ω}
 theorem subringInProof_3.valuationBound_4 (h : subringInProof_3 (AevalNormCondition P k) (Sum.elim ξ η)) (m : ∀ a b, P a b → P' a b) (l : k' ≤ k) : subringInProof_3 (AevalNormCondition P' k') (Sum.elim ξ η) :=
   fun q hq => h q ⟨hq.1.trans l, fun a b p => hq.2 a b (m a b p)⟩
@@ -123,8 +123,8 @@ theorem BinaryPolynomialTotalDegreeCondition_2.subalgebraSubring {f f' : ℕ →
   · simpa [aeval_rename] using aevalNeZero_15 i (q := rename Sum.inl (derivationMvPolynomial f j n)) (by simpa [eval_rename] using aevalIff_35.1 (m a b p).1)
   · simpa [aeval_rename] using aevalNeZero_15 i (q := rename Sum.inr (derivationMvPolynomial f' j n)) (by simpa [eval_rename] using aevalIff_35.1 (m a b p).2)
 theorem BinaryPolynomialTotalDegreeCondition_2.push {Φ Φ' : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} (e : Φ'.d = Φ.d) (h : BinaryPolynomialTotalDegreeCondition_2 ξ η (k * (2 * Φ.d)) P) (x : den Φ ξ ≠ 0)
-    (y : den Φ' η ≠ 0) (m : ∀ a b, P a b → den Φ a ≠ 0 ∧ den Φ' b ≠ 0 ∧ P' (arithmeticActionImpl Φ a) (arithmeticActionImpl Φ' b)) :
-    BinaryPolynomialTotalDegreeCondition_2 (arithmeticActionImpl Φ ξ) (arithmeticActionImpl Φ' η) k P' := fun q d n => by
+    (y : den Φ' η ≠ 0) (m : ∀ a b, P a b → den Φ a ≠ 0 ∧ den Φ' b ≠ 0 ∧ P' (affineChartMap Φ a) (affineChartMap Φ' b)) :
+    BinaryPolynomialTotalDegreeCondition_2 (affineChartMap Φ ξ) (affineChartMap Φ' η) k P' := fun q d n => by
   choose p p1 p2 using denNeAeval e
   obtain ⟨a, b, h1, h2, h3⟩ := h (p q) ((p1 q).trans (Nat.mul_le_mul_right _ d)) (mt (p2 q Ω ξ η x y).1 n)
   obtain ⟨m1, prodEqMul, maxLeMaxRightMap⟩ := m a b h1
@@ -138,9 +138,9 @@ theorem existsSubalgebraTop (g : submonoidInProof) (N : ℕ) : ∃ c : ℕ, ∀ 
     fun a b p => ?_⟩))
   rw [map_mul, mul_eq_zero, or_iff_not_imp_right]
   exact fun h => H a b p (addBound _ (fun q hq => hq.2 a b (m a b p)) h)
-def matrixCardIdentity (S : Set (BinaryPolynomialImpl N)) (m : ℕ) : Prop := ∀ (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω] (ξ η : Fin N → Ω), AlgebraicIndependentIntermediate ξ →
+def matrixCardIdentity (S : Set (PairMvPolynomial N)) (m : ℕ) : Prop := ∀ (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω] (ξ η : Fin N → Ω), AlgebraicIndependentIntermediate ξ →
   subringInProof_3 S (Sum.elim ξ η) → finrankLeMinpoly AlgebraicClosureCarrier (Sum.elim ξ η) ≤ m
-theorem matrixCardIdentity.top {S : Set (BinaryPolynomialImpl N)} {m : ℕ} (h : matrixCardIdentity S m) (i : AlgebraicIndependentIntermediate ξ) (o : subringInProof_3 S (Sum.elim ξ η)) (r : m ≤ finrankLeMinpoly AlgebraicClosureCarrier (Sum.elim ξ η)) :
+theorem matrixCardIdentity.top {S : Set (PairMvPolynomial N)} {m : ℕ} (h : matrixCardIdentity S m) (i : AlgebraicIndependentIntermediate ξ) (o : subringInProof_3 S (Sum.elim ξ η)) (r : m ≤ finrankLeMinpoly AlgebraicClosureCarrier (Sum.elim ξ η)) :
     Top S (Sum.elim ξ η) := ⟨o, fun Ω' _ _ _ z' o' l => by
   have := h Ω' (z' ∘ Sum.inl) (z' ∘ Sum.inr) (algebraicIndependentIffAevalRename l Sum.inl i)
   rw [Sum.elim_comp_inl_inr] at this
@@ -149,7 +149,7 @@ theorem totalDegreeDistinct (h : MatrixDetCondition_7) (N : ℕ) : ∃ c : ℕ, 
     (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ η : Fin N → Ω) (R : ℕ) (H β₀ : ℝ) (J : Type) [Fintype J] (cc : J → μ.X → AlgebraicClosureCarrier)
     (ψ : J → _), 2 ≤ R → R ^ c ≤ Φ.d → Φ'.d = Φ.d → finrank ℚ E ≤ R → 1 ≤ H → H ≤ θ * R → AlgebraicIndependentIntermediate ξ →
     (∀ j, ∃ B, ExpExpSymCondition E R (ψ j) B ∧ aeval η B ≠ 0) →
-    BinaryPolynomialTotalDegreeCondition_2 ξ η (Φ.d ^ c) (fun a b => subringInProof_5 Φ H a ∧ subringInProof_5 Φ' H b ∧ ∀ j, μ.equivPerm_2 (cc j) (ψ j) a b ≤ β₀) → ∃ q : BinaryPolynomialImpl N,
+    BinaryPolynomialTotalDegreeCondition_2 ξ η (Φ.d ^ c) (fun a b => subringInProof_5 Φ H a ∧ subringInProof_5 Φ' H b ∧ ∀ j, μ.equivPerm_2 (cc j) (ψ j) a b ≤ β₀) → ∃ q : PairMvPolynomial N,
       q.totalDegree ≤ Fintype.card J * Φ.d ^ c ∧ aeval (Sum.elim ξ η) q ≠ 0 ∧ ∀ a b,
         colLeSpan AlgebraicClosureCarrier (Sum.elim ξ η) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim a b) → eval (Sum.elim a b) q ≠ 0 → subringInProof_5 Φ H a → subringInProof_5 Φ' H b →
           ∀ j, μ.equivPerm_2 (cc j) (ψ j) a b ≤ β₀ + 1 / R := (h N).imp

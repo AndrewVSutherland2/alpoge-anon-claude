@@ -40,10 +40,10 @@ theorem logCondition_14 : LogCondition_20 := by
   set y : ℝ := (N : ℝ) ^ δ with hydef
   have hy1 : 1 ≤ y := Real.one_le_rpow hx hδ.le
   have hL := logBound_479 N hN
-  have differentiableOnEqExp := logLePow_85 hx hδ
+  have argumentInProof_397 := logLePow_85 hx hδ
   have hL' : ((Nat.log 2 N : ℕ) : ℝ) ≤ y / (δ * Real.log 2) := by
     calc ((Nat.log 2 N : ℕ) : ℝ) ≤ Real.log N / Real.log 2 := hL
-      _ ≤ (y / δ) / Real.log 2 := div_le_div_of_nonneg_right differentiableOnEqExp h2.le
+      _ ≤ (y / δ) / Real.log 2 := div_le_div_of_nonneg_right argumentInProof_397 h2.le
       _ = y / (δ * Real.log 2) := by rw [div_div]
   have hA : 2 / (δ * Real.log 2) = 14 / (ε * Real.log 2) := by
     rw [hAddIdentity_8]; field_simp; ring

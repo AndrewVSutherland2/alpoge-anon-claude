@@ -3,7 +3,7 @@ module
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.TagPreorder
 public import P.Framework.GaussianModelRealization.GaussianModels.SubSumMatrixCases
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas2
-import P.Framework.GaussianModelRealization.GaussianModels.UnivInductionOnGt
+import P.Framework.GaussianModelRealization.GaussianModels.ColumnImageBound4
 import P.Framework.GaussianModelRealization.GaussianModels.SingleIdentityCondition
 
 @[expose] public section
@@ -18,17 +18,17 @@ section subFinrank
 variable {M : SubmoduleSystem.{0} ℚ} {ι ι' κ κ' μ μ' : Type} [Fintype ι] [Fintype ι'] [Fintype κ] [Fintype κ']
   [Fintype μ] [Fintype μ']
 
-theorem scalarColumnImageBound_4 (q : Matrix μ ι ℚ) (U : ι → M.Sub Unit) (i : ι) :
+theorem columnImageBound_4 (q : Matrix μ ι ℚ) (U : ι → M.Sub Unit) (i : ι) :
     columnImage (fun m => q m i) (U i) ≤ detNeZero_2 q U :=
-  BotSupEqIntegrableOnExpMulIicTheory.scalarColumnImageBound_4 q U i
+  BotSupEqIntegrableOnExpMulIicTheory.columnImageBound_4 q U i
 
 theorem bBound_7 {q : Matrix μ ι ℚ} {U : ι → M.Sub Unit} {B : M.Sub μ}
     (h : ∀ i, columnImage (fun m => q m i) (U i) ≤ B) : detNeZero_2 q U ≤ B :=
   Finset.sup_le fun i _ => h i
 
-theorem scalarColumnImageIff {v : μ → ℚ} {U : M.Sub Unit} {x} :
+theorem columnImageIff {v : μ → ℚ} {U : M.Sub Unit} {x} :
     x ∈ (columnImage v U).1 ↔ ∃ y, (fun _ => y) ∈ U.1 ∧ x = fun m => v m • y :=
-  SubmoduleSystem.Sub.scalarColumnImageIff
+  SubmoduleSystem.Sub.columnImageIff
 
 theorem arithmeticActionIdentity_82 {q : Matrix μ ι ℚ} {U : ι → M.Sub Unit} {x} :
     x ∈ (detNeZero_2 q U).1 ↔ ∃ y : ι → M.W, (∀ i, (fun _ => y i) ∈ (U i).1) ∧ x = arithmeticAction M.W q y := by
@@ -37,19 +37,19 @@ theorem arithmeticActionIdentity_82 {q : Matrix μ ι ℚ} {U : ι → M.Sub Uni
   · intro hx
     have hle : detNeZero_2 q U ≤ (univ.inf fun i => (U i).comap (matrixInProof_76 ℚ fun _ : Unit => i)).map q := by
       refine bBound_7 fun i => fun x hx => ?_
-      obtain ⟨y, hy, rfl⟩ := scalarColumnImageIff.1 hx
-      refine ⟨Pi.single i y, infIff.2 fun j _ => comapSubmoduleIff_4.2 ?_, ?_⟩
+      obtain ⟨y, hy, rfl⟩ := columnImageIff.1 hx
+      refine ⟨Pi.single i y, infIff.2 fun j _ => comapIff_4.2 ?_, ?_⟩
       · by_cases h : j = i
         · subst h; simpa using hy
         · simp only [Pi.single_eq_of_ne h]; exact (U j).1.zero_mem
       · funext m; simp [arithmeticActionEqSum, Pi.single_apply]
     obtain ⟨y, hy, rfl⟩ := hle hx
-    exact ⟨y, fun i => comapSubmoduleIff_4.1 (infIff.1 hy i (mem_univ i)), rfl⟩
+    exact ⟨y, fun i => comapIff_4.1 (infIff.1 hy i (mem_univ i)), rfl⟩
   · rintro ⟨y, hy, rfl⟩
     have : arithmeticAction M.W q y = ∑ i, fun m => q m i • y i := by
       funext m; simp [arithmeticActionEqSum, Finset.sum_apply]
     rw [this]
-    exact Submodule.sum_mem _ fun i _ => scalarColumnImageBound_4 q U i (scalarColumnImageIff.2 ⟨y i, hy i, rfl⟩)
+    exact Submodule.sum_mem _ fun i _ => columnImageBound_4 q U i (columnImageIff.2 ⟨y i, hy i, rfl⟩)
 
 theorem subIff_7 {p : Matrix κ μ ℚ} {K : κ → M.Sub Unit} {x} :
     x ∈ (mvPolynomialIffEval p K).1 ↔ ∀ k, (fun _ => arithmeticAction M.W p x k) ∈ (K k).1 := by
@@ -69,11 +69,11 @@ theorem subEqTop_3 : pow μ (⊤ : M.Sub Unit) = ⊤ :=
 theorem spanBound_2 {U V : M.Sub Unit} (h : U ≤ V) : pow μ U ≤ pow μ V :=
   BotSupEqIntegrableOnExpMulIicTheory.spanBound_2 h
 
-theorem scalarColumnImageBound (v : μ → ℚ) (U : M.Sub Unit) : columnImage v U ≤ pow μ U :=
-  BotSupEqIntegrableOnExpMulIicTheory.scalarColumnImageBound v U
+theorem columnImageBound (v : μ → ℚ) (U : M.Sub Unit) : columnImage v U ≤ pow μ U :=
+  BotSupEqIntegrableOnExpMulIicTheory.columnImageBound v U
 
-theorem scalarColumnImageIdentity (v : μ → ℚ) (U V : M.Sub Unit) : columnImage v (U ⊔ V) = columnImage v U ⊔ columnImage v V :=
-  BotSupEqIntegrableOnExpMulIicTheory.scalarColumnImageIdentity v U V
+theorem columnImageIdentity (v : μ → ℚ) (U V : M.Sub Unit) : columnImage v (U ⊔ V) = columnImage v U ⊔ columnImage v V :=
+  BotSupEqIntegrableOnExpMulIicTheory.columnImageIdentity v U V
 
 theorem bBoundSpanBoundLe (q : Matrix μ ι ℚ) {U : ι → M.Sub Unit} {A : M.Sub Unit} (h : ∀ i, U i ≤ A) :
     detNeZero_2 q U ≤ pow μ A :=
@@ -101,7 +101,7 @@ theorem bBoundSumSmulLe (q : Matrix μ ι ℚ) (q' : Matrix μ ι' ℚ) {U : ι 
     detNeZero_2 q U ≤ detNeZero_2 q' U' ⊔ pow μ K := by
   refine bBound_7 fun i x hx => ?_
   obtain ⟨c, hq, hc⟩ := h i
-  obtain ⟨y, hy, rfl⟩ := scalarColumnImageIff.1 hx
+  obtain ⟨y, hy, rfl⟩ := columnImageIff.1 hx
   have e : (fun m => q m i • y) = ∑ j, c j • fun m => q' m j • y := by
     funext m
     simp only [hq m, Finset.sum_apply, Pi.smul_apply, Finset.sum_smul, smul_smul]
@@ -111,8 +111,8 @@ theorem bBoundSumSmulLe (q : Matrix μ ι ℚ) (q' : Matrix μ ι' ℚ) {U : ι 
   by_cases h0 : c j = 0
   · simp [h0]
   refine Submodule.smul_mem _ _ ?_
-  refine ((SubmoduleSystem.Sub.monoIdentity _ (hc j h0)).trans ?_) (scalarColumnImageIff.2 ⟨y, hy, rfl⟩)
-  exact (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).le.trans (sup_le_sup (scalarColumnImageBound_4 q' U' j) (scalarColumnImageBound _ K))
+  refine ((SubmoduleSystem.Sub.monoIdentity _ (hc j h0)).trans ?_) (columnImageIff.2 ⟨y, hy, rfl⟩)
+  exact (SubmoduleSystem.Sub.map_sup _ _ _).le.trans (sup_le_sup (columnImageBound_4 q' U' j) (columnImageBound _ K))
 
 def left (κ : Type) [Fintype κ] (S : M.Sub ι) : M.Sub (ι × κ) :=
   univ.inf fun k : κ => S.comap (matrixInProof_76 ℚ fun i => (i, k))

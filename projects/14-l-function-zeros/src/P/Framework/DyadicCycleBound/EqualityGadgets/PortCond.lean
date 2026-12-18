@@ -19,7 +19,7 @@ variable {H D : Type} [Fintype H] [Fintype D] [AddCommGroup H]
 def elimInr_21 (p : Option (Bool × H)) (b : Bool) : Bool × H ⊕ Bool :=
   p.elim (.inr b) fun s => cond b (.inr s.1) (.inl s)
 
-lemma inlGt_7 {𝓦 : ZeroRelativeInequalityAtSubmodule} {Λ : Type} {z : ℕ} (cl : Bool → Fin z → Λ) (s : H → ℕ) :
+lemma inlGt_7 {𝓦 : TensorClass} {Λ : Type} {z : ℕ} (cl : Bool → Fin z → Λ) (s : H → ℕ) :
     subsemiringMvPolynomial (11 * ∑ f, s f) elimInr_21 (fun p => p.elim (∑ f, s f) fun t => s t.2)
       fun x : Bool × H ⊕ Bool → Λ → 𝓦.W =>
       adjoinEqTop (∀ t : Σ f, {j : Fin z // j < s f},
@@ -33,7 +33,7 @@ lemma inlGt_7 {𝓦 : ZeroRelativeInequalityAtSubmodule} {Λ : Type} {z : ℕ} (
     (Wf.cardGt_3 (fun t => some (some (true, t.1))) fun _ => ⟨true, false, rfl, rfl⟩)) Λ
     (cl false ·.2) (cl true ·.2)).mono ?_ ?_
   · omega
-  have hf : ∀ f, subgroupEquivEval (fun t : Σ f, {j : Fin z // j < s f} => t.1 = f) ≤ s f := fun f =>
+  have hf : ∀ f, countSatisfying (fun t : Σ f, {j : Fin z // j < s f} => t.1 = f) ≤ s f := fun f =>
     (cardIdentity_73 _).trans_le ((Fintype.card_congr (Equiv.sigmaSubtype f)).trans_le cardLeM_3)
   rintro (_ | ⟨_ | _, f⟩)
   · simpa using hJImpl

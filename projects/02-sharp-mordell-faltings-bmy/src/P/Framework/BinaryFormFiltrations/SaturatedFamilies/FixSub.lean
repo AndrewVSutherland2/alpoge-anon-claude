@@ -130,21 +130,21 @@ theorem fixLe (t : Matrix κ ι K) (A : M.Sub ι) : (grImpl z z' A).map t ≤ gr
   · rw [← congrFun (arithmeticActionIdentity_32 (e m).1 t s) k, funext fix]
   · rw [← arithmeticActionIdentity_32, ← arithmeticActionIdentity_32, eq]
 
-theorem comapSubmoduleBound_6 (t : Matrix κ ι K) (B : M.Sub κ) : grImpl z z' (B.comap t) ≤ (grImpl z z' B).comap t :=
-  comapSubmoduleIff.1 ((c.fixLe t _).trans (monotoneSub (comapSubmoduleIff.2 le_rfl)))
+theorem comapBound_6 (t : Matrix κ ι K) (B : M.Sub κ) : grImpl z z' (B.comap t) ≤ (grImpl z z' B).comap t :=
+  comapIff.1 ((c.fixLe t _).trans (monotoneSub (comapIff.2 le_rfl)))
 
-theorem directSumSubmodulesIdentity_8 (m : ℤ) (A : M.Sub ι) (B : M.Sub κ) :
+theorem directSumIdentity_8 (m : ℤ) (A : M.Sub ι) (B : M.Sub κ) :
     iteratedPreimage z z' m (A.directSum B) = (iteratedPreimage z z' m A).directSum (iteratedPreimage z z' m B) := by
   refine Sub.ext fun x => ?_
-  simp only [directSumSubmodulesIffInl, c.iteratedPreimageIff_2]
+  simp only [directSumIffInl, c.iteratedPreimageIff_2]
   constructor
   · rintro ⟨s, hs, fix, rfl⟩
     exact ⟨⟨_, hs.1, fun i => fix _, rfl⟩, _, hs.2, fun i => fix _, rfl⟩
   · rintro ⟨⟨s, hs, fix, eq⟩, t, ht, fix', eq'⟩
     refine ⟨Sum.elim s t, ⟨hs, ht⟩, Sum.rec fix fix', funext (Sum.rec (congrFun eq) (congrFun eq'))⟩
 
-theorem directSumSubmodulesIdentity_4 (A : M.Sub ι) (B : M.Sub κ) : grImpl z z' (A.directSum B) = (grImpl z z' A).directSum (grImpl z z' B) :=
-  Sub.ext fun x => by simp only [directSumSubmodulesIffInl, c.iffInjIsLocalHom, c.directSumSubmodulesIdentity_8, forall_and]
+theorem directSumIdentity_4 (A : M.Sub ι) (B : M.Sub κ) : grImpl z z' (A.directSum B) = (grImpl z z' A).directSum (grImpl z z' B) :=
+  Sub.ext fun x => by simp only [directSumIffInl, c.iffInjIsLocalHom, c.directSumIdentity_8, forall_and]
 
 theorem iffSub_3 (S : M.Sub Unit) : L2Filtration.PairingsCancelAt z z' (grImpl z z' S) :=
   (c.sEqStep_2 _).2 fun m => iffSub_2.2 fun _ hx => iteratedPreimageBound m S (c.iffInjIsLocalHom.1 hx m)

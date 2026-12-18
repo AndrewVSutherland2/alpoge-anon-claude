@@ -5,9 +5,9 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.CardSdiffFilterNotTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CardSdiffFilterNotTheory
 
-open Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.GenusImpl.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
 
 variable {O K : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
   [IsFractionRing O K]
@@ -237,4 +237,4 @@ theorem isAdmissibleEqAlgebraMap (hS : NormedAddCommGroupInnerProduct_4) {g : �
     · refine yIdentity_81 Cb sizesInProof_6 hGenusIdentity_3 (hEqInProof_62 ▸ ⟨e, germInProof_15, rfl⟩) j ?_ hj
       exact coeffIdentity_267 _ S (le_max_left _ _) heN qIdentity
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.CardSdiffFilterNotTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CardSdiffFilterNotTheory

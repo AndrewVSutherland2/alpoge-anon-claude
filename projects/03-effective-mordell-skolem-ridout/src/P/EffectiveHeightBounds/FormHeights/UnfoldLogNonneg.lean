@@ -30,13 +30,13 @@ theorem logNonneg : 0 ≤ Real.log |(discr K : ℝ)| := by
   rw [← Int.cast_abs]
   exact_mod_cast h
 
-theorem oneBound_181 {n : ℕ} (x : Fin n → ℤ) (hx : x ≠ 0) : 1 ≤ arithmeticRoth_4 x := by
+theorem oneBound_181 {n : ℕ} (x : Fin n → ℤ) (hx : x ≠ 0) : 1 ≤ intSupNorm x := by
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
   have h1 : (1 : ℝ) ≤ |(x i : ℝ)| := by
     have h : (1 : ℤ) ≤ |x i| := Int.one_le_abs hi
     rw [← Int.cast_abs]
     exact_mod_cast h
-  unfold arithmeticRoth_4
+  unfold intSupNorm
   exact le_ciSup_of_le (Finite.bddAbove_range fun i => |(x i : ℝ)|) i h1
 
 theorem unfoldLogNonneg : NumberFieldFormHeightCondition :=

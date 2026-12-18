@@ -23,10 +23,10 @@ theorem isFormGtEval_2 (h : ∀ i, IsForm D.L D.y₀ Γ k (θ i)) {P : MvPolynom
   rw [← show ∑ i ∈ m.support, m i = j from by_contra fun z => mem_support_iff.1 u (p.coeff_eq_zero z), Finset.mul_sum]
   exact minpolyEqAevalIdentity _ fun i => isForm_3 (h i) _
 def CanonicalHeightsSubMembership (f : FrameMatrix D.L D.y₀ → ℂ) (J : MatrixMvPolynomialCondition D.n ℝ) : Prop := ∀ B, IsFrame D.L D.y₀ J B → f B = 0
-theorem finiteDimensionalNeIsIntegral (lv : F.CanonicalHeightsImpl) (l : Λ ≤ Γ) (g : Γ ≤ D.subMembership 1) (h : (Λ.subgroupOf (D.subMembership 1)).FiniteIndex) : DimCondition D.L D.y₀ Γ :=
+theorem finiteDimensionalNeIsIntegral (lv : F.MemCongruenceSubgroupIff) (l : Λ ≤ Γ) (g : Γ ≤ D.subMembership 1) (h : (Λ.subgroupOf (D.subMembership 1)).FiniteIndex) : Arithmetic D.L D.y₀ Γ :=
   ⟨fun _ u => mvPolynomialInProof_2.subgroupEquiv_2 lv (g u), _, Set.finite_range fun q : D.subMembership 1 ⧸ Λ.subgroupOf (D.subMembership 1) => q.out.1, fun γ u =>
     ⟨_, ⟨(⟨γ, mvPolynomialInProof_2.subMembershipMembership lv u⟩ : D.subMembership 1), rfl⟩, l (Subgroup.mem_subgroupOf.1 (QuotientGroup.eq.1 (QuotientGroup.out_eq' _)))⟩⟩
-theorem fin (lv : F.CanonicalHeightsImpl) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : PureShimuraBounds.B.GaussianRealDistCondition) (a : DimCondition D.L D.y₀ Γ) {ι : Type} (g : ι → FrameMatrix D.L D.y₀ → ℂ)
+theorem fin (lv : F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : PureShimuraBounds.B.GaussianRealDistCondition) (a : Arithmetic D.L D.y₀ Γ) {ι : Type} (g : ι → FrameMatrix D.L D.y₀ → ℂ)
     (h : ∀ i, ∃ k, IsForm D.L D.y₀ Γ k (g i)) : ∃ s : Set ι, s.Finite ∧ ∀ J ∈ D.X, (∀ i ∈ s, CanonicalHeightsSubMembership (g i) J) → ∀ i, CanonicalHeightsSubMembership (g i) J := by
   obtain ⟨_, ⟨s, u, rfl⟩, m⟩ := (evalEqOne D Γ a).1.wf ((fun s : Set ι => {J ∈ D.X | ∀ i ∈ s, CanonicalHeightsSubMembership (g i) J}) '' {s | s.Finite})
     ⟨_, ∅, Set.finite_empty, rfl⟩ (Set.forall_mem_image.2 fun s _ => (isHomogeneousIdentity D Γ (fun γ u => mvPolynomialInProof_2.subMembershipMembership lv (a.1 γ u)) _).1
@@ -37,11 +37,11 @@ variable (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition)
 include fr
 theorem starIdentity (u : IsFrame D.L D.y₀ J B) (v : IsFrame D.L D.y₀ J B') (k : ℕ) : ∃ s : ℂ, s ≠ 0 ∧ ∀ Γ f, IsForm D.L D.y₀ Γ k f → f B' = s * f B := by
   obtain ⟨B₀, T, d, _, -, -, -, h⟩ := fr D
-  obtain ⟨w, finsuppStrictBound, w1Impl, -⟩ := ((h J u.1).2.2.2.2.2 B u).2
+  obtain ⟨w, argumentInProof_399, w1Impl, -⟩ := ((h J u.1).2.2.2.2.2 B u).2
   obtain ⟨w', w2Impl, submoduleExpSym, -⟩ := ((h J u.1).2.2.2.2.2 B' v).2
-  refine ⟨w.det ^ k / w'.det ^ k, div_ne_zero (pow_ne_zero k finsuppStrictBound) (pow_ne_zero k w2Impl), fun Γ f a => ?_⟩
+  refine ⟨w.det ^ k / w'.det ^ k, div_ne_zero (pow_ne_zero k argumentInProof_399) (pow_ne_zero k w2Impl), fun Γ f a => ?_⟩
   rw [div_mul_eq_mul_div, eq_div_iff (pow_ne_zero k w2Impl), mul_comm (w.det ^ k)]
-  exact ((congrArg (f · * _) submoduleExpSym).trans (a.wt _ _ (h J u.1).1 w' w2Impl)).trans ((congrArg (f · * _) w1Impl).trans (a.wt _ _ (h J u.1).1 w finsuppStrictBound)).symm
+  exact ((congrArg (f · * _) submoduleExpSym).trans (a.wt _ _ (h J u.1).1 w' w2Impl)).trans ((congrArg (f · * _) w1Impl).trans (a.wt _ _ (h J u.1).1 w argumentInProof_399)).symm
 variable (h : ∀ i, IsForm D.L D.y₀ Γ k (θ i))
 include h
 theorem fderivIdentity_21 (u : IsFrame D.L D.y₀ J B) {x} : x ∈ cone D.L D.y₀ θ {J} ↔ ∃ s : ℂ, s ≠ 0 ∧ x = fun i => s * θ i B :=

@@ -37,12 +37,12 @@ theorem univDistinct_3 [Nonempty ι] (hd : ∀ l, 0 < dep l) : (Finset.univ : Fi
 theorem depthInProof_9 {R : UltrafilterFilterAtTopUniformOnData} {τ : ι → ℝ≥0} (hτ : ∀ l, 0 < τ l) : NatAbsMinCondition R τ 0 := by
   intro l
   refine ⟨⟨0, Filter.Eventually.of_forall fun i => by simp⟩, ?_⟩
-  have e : (fun i => Real.log (max 1 |(((0 : ι → uniformOnInProof) l i : ℤ) : ℝ)|)) = fun _ => 0 := by
+  have e : (fun i => Real.log (max 1 |(((0 : ι → IntSeq) l i : ℤ) : ℝ)|)) = fun _ => 0 := by
     funext i
     simp
   rw [e]
-  have e' : R.logHeightLeFinrank_2 (fun _ => (0 : ℝ)) = 0 := by
-    simp only [UltrafilterFilterAtTopUniformOnData.logHeightLeFinrank_2, UltrafilterFilterAtTopUniformOnData.mvPolynomialIffHyperfilter, zero_div]
+  have e' : R.scaledUltralimit (fun _ => (0 : ℝ)) = 0 := by
+    simp only [UltrafilterFilterAtTopUniformOnData.scaledUltralimit, UltrafilterFilterAtTopUniformOnData.realUltralimit, zero_div]
     exact tendsto_const_nhds.limUnder_eq
   rw [e']
   exact_mod_cast hτ l
@@ -51,7 +51,7 @@ section All
 variable (s : UltrafilterTendstoAtTopRepData) {R : UltrafilterFilterAtTopUniformOnData} {τ : ι → ℝ≥0}
 
 theorem depInProof_64 [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : NatAbsMinCondition R τ 0) :
-    (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).ForAllDataInProof fun a => NatAbsMinCondition R τ a.y ∧ a.ElimInrCondition_2 := by
+    (UltrafilterTendstoAtTopRepData.M dep s (V := ι → IntSeq)).ForAllDataInProof fun a => NatAbsMinCondition R τ a.y ∧ a.ElimInrCondition_2 := by
   have hNeInProof := univDistinct_3 (dep := dep) hd
   unfold UltrafilterTendstoAtTopRepData.M
   split
@@ -63,13 +63,13 @@ theorem depInProof_64 [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : NatAbsMinCondi
     exact ⟨⟨h0, Or.inl (valueNeZero_336 β')⟩, h0, Or.inr (valueNeZero_336 β')⟩
 
 theorem depInProof_57 [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : NatAbsMinCondition R τ 0) :
-    (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → uniformOnInProof)).ForAllDataInProof fun a => NatAbsMinCondition R τ a.y ∧ a.ElimInrCondition_2 := by
+    (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → IntSeq)).ForAllDataInProof fun a => NatAbsMinCondition R τ a.y ∧ a.ElimInrCondition_2 := by
   obtain ⟨l⟩ := ‹Nonempty ι›
   refine ⟨depInProof_64 s hd h0, (submoduleInProof_6.forAllData _ _ _).2 ⟨⟨h0, Or.inr ?_⟩, ?_⟩⟩
   · exact depNeZero (ω := 1) (l := l) hd one_ne_zero
   · exact List.forall_mem_map.2 fun β _ => ⟨h0, Or.inl (valueNeZero_336 β)⟩
 
-theorem depGt_7 [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : NatAbsMinCondition R τ 0) {V : Type} {Y : V → ι → uniformOnInProof}
+theorem depGt_7 [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : NatAbsMinCondition R τ 0) {V : Type} {Y : V → ι → IntSeq}
     (hY : ∀ v, NatAbsMinCondition R τ (Y v)) {k : ℕ} {a : IhCases ι V} (ha : a.SubringLamCondition k) :
     (UltrafilterTendstoAtTopRepData.S dep s (pointInProof Y a)).ForAllDataInProof fun a => NatAbsMinCondition R τ a.y ∧ a.ElimInrCondition_2 := by
   cases a with
@@ -128,12 +128,12 @@ theorem depIdentity_84 (s : UltrafilterTendstoAtTopRepData) {U V V' : Type} [Zer
   rw [e, ← depIdentity_55 s f hf]
   rfl
 
-theorem isLocalRingIffValuation_3 (i m : ℕ) : residueFieldValuationSubring i m (0 : ι → uniformOnInProof) = 0 := by
+theorem isLocalRingIffValuation_3 (i m : ℕ) : residueFieldValuationSubring i m (0 : ι → IntSeq) = 0 := by
   funext l
   simp [residueFieldValuationSubring]
 
 theorem relBound_88 {X : matrixInProof_7} {R : UltrafilterFilterAtTopUniformOnData} {τ : ι → ℝ≥0} (W : MatrixDepTightData dep X R τ) (s : UltrafilterTendstoAtTopRepData) [Nonempty ι]
-    (hd : ∀ l, 0 < dep l) (h0 : NatAbsMinCondition R τ 0) {V : Type} {Y : V → ι → uniformOnInProof} (hY : ∀ v, NatAbsMinCondition R τ (Y v)) {k : ℕ}
+    (hd : ∀ l, 0 < dep l) (h0 : NatAbsMinCondition R τ 0) {V : Type} {Y : V → ι → IntSeq} (hY : ∀ v, NatAbsMinCondition R τ (Y v)) {k : ℕ}
     {q : submoduleInProof_6 (IhCases ι V) × submoduleInProof_6 (IhCases ι V)} (hq : q.1.ForAllDataInProof (IhCases.SubringLamCondition k) ∧ q.2.ForAllDataInProof (IhCases.SubringLamCondition k)) {δ : ℝ}
     (hδ : 0 < δ) :
     ∀ᶠ p in R.filterPrimes, |RealValuedLattice.rel (W.eval s Y q.1) (W.eval s Y q.2) -

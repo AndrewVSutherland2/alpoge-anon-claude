@@ -21,8 +21,8 @@ def towerImpl : ℕ → ℕ
 
 def towerInProof_5 (b : ℕ) : ℕ := towerImpl (b + 16)
 
-def framesPlaceInjectiveAeval (zilberPinkHeightsIdentity : ℕ → ℕ) (b : ℕ) : ℕ :=
-  ∑ i ∈ Finset.range (b + 1), (zilberPinkHeightsIdentity (infinitePlaceInProof_3 i) + towerInProof_5 i + 100 * (i + 1) ^ 5)
+def framesPlaceInjectiveAeval (argumentInProof_168 : ℕ → ℕ) (b : ℕ) : ℕ :=
+  ∑ i ∈ Finset.range (b + 1), (argumentInProof_168 (infinitePlaceInProof_3 i) + towerInProof_5 i + 100 * (i + 1) ^ 5)
 
 def finrankBound_100 (G : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ
   | 0, b => G b
@@ -30,8 +30,8 @@ def finrankBound_100 (G : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : 
 
 def finrankBound_49 (G : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) (d n : ℕ) : ℕ := finrankBound_100 G finrankBound_3 d (d + 2 * n + 5)
 
-def finrankBoundArithmetic (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) (d n : ℕ) : ℕ :=
-  finrankBound_49 (framesPlaceInjectiveAeval zilberPinkHeightsIdentity) (fun b m => 2 * Arithmetic.WittVectorMethod.ArithmeticCondition_3.finrankBoundSize infinitePlaceInProof_3 finrankBound_3 b m) d n
+def finrankBoundArithmetic (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) (d n : ℕ) : ℕ :=
+  finrankBound_49 (framesPlaceInjectiveAeval argumentInProof_168) (fun b m => 2 * Arithmetic.WittVectorMethod.ArithmeticCondition_3.finrankBoundSize infinitePlaceInProof_3 finrankBound_3 b m) d n
 
 open Arithmetic.WittVectorMethod.NumberFieldSide in
 def FinrankBoundMonotoneCondition_2 : Prop :=

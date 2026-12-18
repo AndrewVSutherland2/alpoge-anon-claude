@@ -1,6 +1,6 @@
 module
 public import P.FaltingsHeightBounds.SmoothPlaceValuations.ArithmeticAbelianHeightsCondition
-import P.FaltingsHeightBounds.GaussValuationExtensions.ComapSubmodule
+import P.FaltingsHeightBounds.GaussValuationExtensions.ArithmeticCondition4Comap
 
 noncomputable section
 namespace Arithmetic.AbelianHeights.SmoothPlaces
@@ -120,14 +120,14 @@ public theorem weakConstLevel : ValuationConditionFilterCondition_3 := by
   subst v₁ v₂
   have inlInProof_8 : OrthonormalCondition w (Fin.append (a ∘ T₁) (b ∘ T₂)) :=
     (logHeightInProof_9 F F Φ a b s w weak g g T₁ T₂ hab hw c₁ c₂).1 transcendentalAlgebraMap_9
-  have hFilterEqComapSubmodule : ArithmeticCondition_4 s (filterInProof_3 w c) := hw.comapSubmodule c
+  have argumentInProof_285 : ArithmeticCondition_4 s (filterInProof_3 w c) := hw.comap c
   obtain ⟨T₃, c₃⟩ : ∃ T₃ : Fin g → F, ValuationPlaceFrameData s (filterInProof_3 w c) T₃ := by
     letI : Algebra F Φ := (c : F →+* Φ).toAlgebra
     haveI : IsScalarTower AlgebraicClosureCarrier F Φ := IsScalarTower.of_algebraMap_eq fun r => (c.commutes r).symm
     obtain ⟨T', hT', hG⟩ := K.dualInProof_44 F Φ s w g (g + g) x _ hx inlInProof_8.basis (K.dualInProof_23 Φ s w _ _ hw inlInProof_8)
-    exact (K.dualInProof_10 F s (filterInProof_3 w c) g).1 T' hFilterEqComapSubmodule hT' hG
+    exact (K.dualInProof_10 F s (filterInProof_3 w c) g).1 T' argumentInProof_285 hT' hG
   obtain ⟨hDualFrame, e₃, -⟩ := ((K.dualInProof_6 AlgebraicClosureCarrier F g T₃).2.2 c₃.frame.basis).1 (natDegreeIdentity AlgebraicClosureCarrier φ x)
-  refine ⟨filterInProof_3 w c hDualFrame, ⟨hFilterEqComapSubmodule, T₃, hDualFrame, c₃.frame, e₃, rfl⟩, ?_⟩
+  refine ⟨filterInProof_3 w c hDualFrame, ⟨argumentInProof_285, T₃, hDualFrame, c₃.frame, e₃, rfl⟩, ?_⟩
   have subalgebraUnits : arithmeticAbelianHeights_29 a b φ x = natDegreeIdentity AlgebraicClosureCarrier (a ψ₁ * b ψ₂) (Fin.append (a ∘ T₁) (b ∘ T₂)) :=
     appendIdentity_9 K.dualInProof_32 a b hx e₁ e₂
   have pV : arithmeticAbelianHeights_29 c b φ x = natDegreeIdentity AlgebraicClosureCarrier (c hDualFrame * b ψ₂) (Fin.append (c ∘ T₃) (b ∘ T₂)) :=

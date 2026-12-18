@@ -207,7 +207,7 @@ def T : subgroupInProof where
   kpos := S.isUnitIffEval.1
   d := S.linearIndependentMemSubmodule.choose
   ν := S.derivativeInProof_5.choose.1
-  hNeInProof_2 := ⟨fun z => X_ne_zero (S.derivativeInProof_5.choose_spec.2.symm.trans (by rw [z]; exact zero_mul _)), S.derivativeInProof_5.choose_spec.1⟩
+  nu_ne_zero_and_weight_one := ⟨fun z => X_ne_zero (S.derivativeInProof_5.choose_spec.2.symm.trans (by rw [z]; exact zero_mul _)), S.derivativeInProof_5.choose_spec.1⟩
   h := S.derivativeInProof_5.choose.2
 theorem integralIdentity (y : Fin a.n → S.F) : S.T.integralIdentity y = S.e (monomial 1 (S.vandermondeGtDet y ^ k)) := by
   show S.e S.derivativeInProof_5.choose.1.1 * S.e (C (S.derivativeInProof_5.choose.2.1 * (Matrix.of fun p b => S.linearIndependentMemSubmodule.choose p (y b)).det ^ k)) = _

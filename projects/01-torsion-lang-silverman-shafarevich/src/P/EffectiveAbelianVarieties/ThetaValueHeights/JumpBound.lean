@@ -2,7 +2,7 @@ import P.EffectiveAbelianVarieties.ThetaValueHeights.InstGenElimConditionFactori
 
 namespace ExplicitAbelianVarieties.ThetaHeights.PairFilterLogUpdateCommData
 
-open ExplicitAbelianVarieties.ClosedImpl
+open ExplicitAbelianVarieties.IterateBounds
 
 variable {H : ℕ → ℕ} {E C : ℕ → ℕ → ℕ} {s x y z u v i j k l m : ℕ} [GenElimCondition H s x i] [GenElimCondition H s y j]
   [GenElimCondition H s z k] [GenElimCondition H s u l] [GenElimCondition H s v m] [BoundCondition H E] [IterateClass H C]
@@ -16,7 +16,7 @@ theorem maxInProof_77 : GenElimCondition H s (hcoeffHnorm_2 E C x y (z, u, v)).1
     .maxInProof_43 x y z u v fun _ => .lamInProof_2 inferInstance (by decide)⟩
 
 omit [GenElimCondition H s x i] [GenElimCondition H s y j] [GenElimCondition H s z k] [GenElimCondition H s u l] [GenElimCondition H s v m] in
-theorem jumpBound (hH : ValuationCondition H) (a d : ℕ) : hcoeffHnorm_3 E C a d ≤ jump H (a + d) := by
+theorem jumpBound (hH : IsGrowthFunction H) (a d : ℕ) : hcoeffHnorm_3 E C a d ≤ jump H (a + d) := by
   have ⟨_, _⟩ : GenElimCondition H (a + d) a 0 ∧ GenElimCondition H (a + d) d 0 := ⟨.algebraMapIdentity le_self_add, .algebraMapIdentity le_add_self⟩
   unfold hcoeffHnorm_3 hcoeffHnorm
   have o : GenElimCondition H (a + d) (8 * a) 10 := .lamInProof_2 inferInstance (by decide)

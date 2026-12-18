@@ -3,7 +3,7 @@ import P.MilnorWoodMethod.HolomorphicFormNorms.BirationalData
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 
 open NormalForms (TopIntSmulSubData)
 open RootMonodromy (MonicNatDegreeCondition AnalyticAtSeparableCondition)
@@ -27,7 +27,7 @@ theorem arithmeticGenusEq_4 {R R' : Type} [CommRing R] [CommRing R'] {g N : ℕ}
   rfl
 
 theorem isForm_2 (cells : TopIntSmulSubData) {K R' : Type} [Field K] [CommRing R'] {g : ℕ} {S₀ : Finset ℕ}
-    (C : MvPolynomialPolynomialConstBallData K g) (hC : C.IsFormImpl S₀) (ρ : K →+* R') : (C.map ρ).IsFormImpl S₀ := by
+    (C : MvPolynomialPolynomialConstBallData K g) (hC : C.IsNormalForm S₀) (ρ : K →+* R') : (C.map ρ).IsNormalForm S₀ := by
   have hm := ((cells.rootIff.genusInProof K g C hC.1).2.2.2.2.2.1 R' ρ)
   refine ⟨hm.1, ?_, hm.2.2.1 hC.2.2.1, hC.2.2.2⟩
   intro j w hw
@@ -114,4 +114,4 @@ theorem cellsCell_4 : GroundValConditionCondition := by
     rw [cellsCell_4.homogeneousEqP] at hic
     exact hnot hic
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

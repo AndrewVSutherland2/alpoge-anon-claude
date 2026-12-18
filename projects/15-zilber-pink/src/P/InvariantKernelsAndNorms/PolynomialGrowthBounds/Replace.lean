@@ -14,7 +14,7 @@ variable [PureShimuraBounds.SizeBounds.Sc]
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SubmoduleSystem ModCastBetaReduceTheory
+open Matrix TraceFormEmbeddings ModCastBetaReduceTheory
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut DenMatrixCondition IsStarProjectionCondition PrimeMatrixCondition)
 open InvariantKernel (TrdegOverCondition submonoidInProof_4 KInProof isAlgebraicIff SubmoduleMvPolynomialCondition_2 MatrixSubringCondition_14)
 variable {m X Y B : ℕ} {D D₀ : Dt} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
@@ -33,12 +33,12 @@ theorem powBoundInProof_1403 (C : ℕ) : ∃ (u : ℕ → ℕ), PureShimuraBound
 theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSymm : MatrixSubringCondition_14) (evalIdentity_4 : MatrixPosDefCondition_3) (normLeC : MatrixDepGtCondition_3) (mvPolynomialEqT : MvPolynomialTopCondition_145) (pairPos : MatrixMvPolynomialCondition_17) (mulEqPow_2 : SubalgebraEndCondition_2) (uniformPoints_10 : MatrixSubringCondition_23) (mapMapEvalEq : MvPolynomialTopCondition_25) (mvPolynomialBound_2 : MulLeftRightNsmulMemTheory.CutOutInWeightMatrixCondition_2) :
     AddSubgroupMatrixCondition_7 := by
   intro D₀ y₀ t₀ cr
-  obtain ⟨m₀, ρ₀, matrixInProof_953, a₀, z₀, e₀, existsMvPolynomialIdeal, hValuePos_27, sub⟩ := PureShimuraBounds.SizeBounds.existsRelativeInequalityAt_6 cr
+  obtain ⟨m₀, ρ₀, matrixInProof_953, a₀, z₀, e₀, existsMvPolynomialIdeal, hValuePos_27, sub⟩ := PureShimuraBounds.SizeBounds.existsSizeBoundAt_6 cr
   choose H φ₀ c₀ y' s₀ h1 h2 hAevalEqDFunLike H₁ φ₁ c₁ e₁ h4 h5 h6Impl h7 hCardEqPolynomialIdentity using sub
   replace hValuePos_27 := hValuePos_27.le
   replace hAevalEqDFunLike := fun i => (hAevalEqDFunLike i).le
   replace hCardEqPolynomialIdentity := fun i j => (hCardEqPolynomialIdentity i j).le
-  refine .intro ⟨H, φ₀, c₀, y', s₀, fun i => ⟨h1 i, h2 i, fun j => ⟨_, _, _, h4 i j⟩⟩⟩ (b := PureShimuraBounds.SizeBounds.RelativeInequalityAt.mono (j := 0) ⟨fun R s i =>
+  refine .intro ⟨H, φ₀, c₀, y', s₀, fun i => ⟨h1 i, h2 i, fun j => ⟨_, _, _, h4 i j⟩⟩⟩ (b := PureShimuraBounds.SizeBounds.SizeBoundAt.mono (j := 0) ⟨fun R s i =>
     ⟨hAevalEqDFunLike i R s.2, fun j => ⟨R, le_rfl, _, _, _, h4 i j, (hCardEqPolynomialIdentity i j R s.2).1⟩⟩⟩ (Nat.zero_le _)) fun n => ?_
   have hValuePos_30 : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.Zd ρ₀ matrixInProof_953 a₀ y₀ z₀ t₀ e₀) 0 := ⟨fun R s => hValuePos_27 R s.1.2⟩
   have gcdInProof_2 : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.subringInProof_5 m₀) 0 := ⟨fun R s => (hValuePos_27 R s.1.2).2.1⟩
@@ -48,14 +48,14 @@ theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSym
   choose c3Impl hzInProof_3 mvPolynomialEqT using fun m => (mvPolynomialEqT n m).ex
   choose ofNatCond hImpIdentity uniformPoints_10 using fun m => (uniformPoints_10 m).ex
   choose ofNatCond_2 matrixSubring_41 subIsSymm using fun m => (matrixSubring_18 subIsSymm m).ex
-  choose dvdRflAlg hRelativeInequalityAtIdentity mvPolynomialBound_2 using fun i j => (mvPolynomialBound_2 _ _ _ _ _ _ _ _ _ i _ _ _ _ _ j _ _ _ _ existsMvPolynomialIdeal (h1 i) (h2 i) (h4 i j) (h5 i j) (h6Impl i j) (h7 i j) n).ex
-  replace hRelativeInequalityAtIdentity : ∀ i j, PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.subringInProof_5 (dvdRflAlg i j)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 72) := fun i j => ⟨fun R s => (hRelativeInequalityAtIdentity i j).le R
+  choose dvdRflAlg argumentInProof_314 mvPolynomialBound_2 using fun i j => (mvPolynomialBound_2 _ _ _ _ _ _ _ _ _ i _ _ _ _ _ j _ _ _ _ existsMvPolynomialIdeal (h1 i) (h2 i) (h4 i j) (h5 i j) (h6Impl i j) (h7 i j) n).ex
+  replace argumentInProof_314 : ∀ i j, PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.subringInProof_5 (dvdRflAlg i j)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 72) := fun i j => ⟨fun R s => (argumentInProof_314 i j).le R
     ⟨hValuePos_27 R s.1.2, (hAevalEqDFunLike i R s.1.2).1, (hAevalEqDFunLike i R s.1.2).2.2.1, (hCardEqPolynomialIdentity i j R s.1.2).1.1, (hCardEqPolynomialIdentity i j R s.1.2).1.2.1, (hCardEqPolynomialIdentity i j R s.1.2).2, s.2⟩⟩
   obtain ⟨C, hC⟩ := PureShimuraBounds.SizeBounds.NcardLeNcardElimNoneTheory.maxLeFinitePlace ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 73) (fun x : Fin (m₀ * n + 1) × Fin 2 × Fin 2 =>
     c1 + c2 + c3Impl x.1 + ofNatCond x.1 + ofNatCond_2 x.1 + dvdRflAlg x.2.1 x.2.2 + (2 * (x.1 * (1 + x.1) + x.1) + 6) + 8 * x.1) fun _ => inferInstance
   obtain ⟨u, c, Cc, finsuppAntidiagIffDegree, u1, primrecGtUnpair⟩ := powBoundInProof_1403 C
   refine ⟨c, q, η, hValuePos_3, fun D ι X t B s l toAffinePoint ex => ?_⟩
-  clear hValuePos_27 hAevalEqDFunLike hCardEqPolynomialIdentity hValuePos_30 gcdInProof_2 hzInProof_3 hImpIdentity matrixSubring_41 hRelativeInequalityAtIdentity
+  clear hValuePos_27 hAevalEqDFunLike hCardEqPolynomialIdentity hValuePos_30 gcdInProof_2 hzInProof_3 hImpIdentity matrixSubring_41 argumentInProof_314
   obtain ⟨m, ρ, ψ, a, z, e, R, prodEqZero⟩ := normLeC D ι X t s l toAffinePoint ex
   replace hC := fun i j => hC (⟨m, Nat.lt_succ_of_le ((Nat.le_mul_of_pos_right m (Nat.pos_of_ne_zero fun z => existsMvPolynomialIdeal.cut.existsMvPolynomialIdeal.1.1
     (funext fun i => (i.cast z).elim0))).trans (prodEqZero.elim fun _ k => k.2.le.trans (Nat.mul_le_mul_left _ l)))⟩, i, j)

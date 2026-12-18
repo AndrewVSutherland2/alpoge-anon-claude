@@ -1,11 +1,11 @@
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 
 set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds.SzProdZpowTheory
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties Filter Topology
 open MvPolynomial (aeval X rename)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast PrimrecConstCondition tendstoGtAtTop_2 derivLogDeriv)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
@@ -94,13 +94,13 @@ theorem addIdentity_794 {τ : Pt g} (h : τ ∈ pNeEval g) {c₀ c₁ : toLexInP
   field_simp
   ring
 theorem distBoundEqValueNonpos {Δ : Pt (g + r)} {S : Pt r} (h : Δ.IsSymm) (h0 : rankLeMinpoly Δ = 0) (hS : S.IsSymm) :
-    (Δ + distBound_6 g S).IsSymm ∧ rankLeMinpoly (Δ + distBound_6 g S) = 0 ∧ ∀ o, valueNonpos (Δ + distBound_6 g S) o = valueNonpos Δ o ∧
-      oneIdentity_25 (Δ + distBound_6 g S) o = oneIdentity_25 Δ o + atTopElim S o := by
-  have a2 : zzImpl (Δ + distBound_6 g S) = zzImpl Δ := by ext i j; simp [zzImpl, distBound_6]
-  have a3 : (Δ + distBound_6 g S).submatrix (Fin.natAdd g) (Fin.natAdd g) = Δ.submatrix (Fin.natAdd g) (Fin.natAdd g) + S := by
-    ext i j; simp [distBound_6]
+    (Δ + lowerRightBlock g S).IsSymm ∧ rankLeMinpoly (Δ + lowerRightBlock g S) = 0 ∧ ∀ o, valueNonpos (Δ + lowerRightBlock g S) o = valueNonpos Δ o ∧
+      oneIdentity_25 (Δ + lowerRightBlock g S) o = oneIdentity_25 Δ o + atTopElim S o := by
+  have a2 : zzImpl (Δ + lowerRightBlock g S) = zzImpl Δ := by ext i j; simp [zzImpl, lowerRightBlock]
+  have a3 : (Δ + lowerRightBlock g S).submatrix (Fin.natAdd g) (Fin.natAdd g) = Δ.submatrix (Fin.natAdd g) (Fin.natAdd g) + S := by
+    ext i j; simp [lowerRightBlock]
   refine ⟨h.add ((IsSymm.fromBlocks isSymm_zero transpose_zero hS).submatrix _), ?_, fun o => ⟨by rw [valueNonpos, a2, valueNonpos], ?_⟩⟩
-  · rw [← h0]; ext i j; simp [rankLeMinpoly, distBound_6]
+  · rw [← h0]; ext i j; simp [rankLeMinpoly, lowerRightBlock]
   · simp only [oneIdentity_25, a3, atTopElim, add_mulVec, dotProduct_add, add_div]
 
 theorem evalEqZero_19 (idealQuotientXBound : MvPolynomialElimCondition_3) : SubringMvPolynomialCondition_4 := by
@@ -127,7 +127,7 @@ theorem evalEqZero_19 (idealQuotientXBound : MvPolynomialElimCondition_3) : Subr
   have inlInr_2 : 65536 ≤ N := ok.factorialBound
   have isAdicCompleteSpan : Fintype.card (Ox r) ≤ N := (Fintype.card_le_of_injective (β := α ⊕ CanonicalHeightsSubMembership g r M 𝒳)
     (fun o => .inr (.inl (o, true, none))) fun a b e => by simpa using e).trans ((Nat.le_add_left _ _).trans ok.card)
-  have sz : (N + 2) * N + 1 ≤ iteratedTower 4 X' := (Le.add (Le.mul (Le.add (Le.subInProof_2 hN) Le.ackBound) (Le.subInProof_2 hN)) Le.ackBound : Le 4 X' _) st.factorialBound
+  have sz : (N + 2) * N + 1 ≤ iteratedTower 4 X' := (Le.add (Le.mul (Le.add (Le.subInProof_2 hN) Le.of_le_65536) (Le.subInProof_2 hN)) Le.of_le_65536 : Le 4 X' _) st.factorialBound
   have sz' : ∀ a ≤ N + 1, (a + 1) * N + 1 ≤ iteratedTower 4 X' := fun a h =>
     (Nat.succ_le_succ (Nat.mul_le_mul_right N (Nat.succ_le_succ h))).trans sz
   obtain ⟨n, s, b, n0, n1, n2Impl⟩ := ok.cons
@@ -192,7 +192,7 @@ theorem evalEqZero_19 (idealQuotientXBound : MvPolynomialElimCondition_3) : Subr
     change _ * comapIdentity v (c, .inl (o, p)) = _
     dsimp only at this ⊢
     linear_combination this + q
-  · have l : ∀ o, pImpl M D.T (Δ + distBound_6 g S) (c.1 o) o 0 0 = pImpl M D.T Δ (c.1 o) o 0 0 + 2 * Real.pi * I * atTopElim S o := fun o => by
+  · have l : ∀ o, pImpl M D.T (Δ + lowerRightBlock g S) (c.1 o) o 0 0 = pImpl M D.T Δ (c.1 o) o 0 0 + 2 * Real.pi * I * atTopElim S o := fun o => by
       rw [pImpl, pImpl, (e3Impl o).1, (e3Impl o).2]; ring
     refine (hf c χ).symm.trans ?_
     simp only [A c χ, l, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, F, hφ]

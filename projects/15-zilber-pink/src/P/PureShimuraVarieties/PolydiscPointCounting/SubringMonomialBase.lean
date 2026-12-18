@@ -59,7 +59,7 @@ theorem valInProof (F S) : isFractionRingIsAlgebraicIff F S := fun g nm D M R sd
     ⟨fun x => by simp, ⟨by rw [z, Matrix.mul_zero], cm.2⟩, fun x _ => by rw [z, zero_mulVec, zero_add]; exact cm.1⟩
   simp only [z, zero_mulVec, zero_add] at d
   have r := (nm.nm D M b sd l).r
-  have B : ContainsSpecialLinearImpl (F b) := sd.1.trans (J.idLeG g b)
+  have B : IsLarge (F b) := sd.1.trans (J.idLeG g b)
   have n := ((S.C D).base M l.1 l.2.1).1.model.ne y cm.1
   obtain ⟨i, i0⟩ := Function.ne_iff.1 n
   generalize (S.C D).θ M = θ at *
@@ -67,14 +67,14 @@ theorem valInProof (F S) : isFractionRingIsAlgebraicIff F S := fun g nm D M R sd
   have : mulIdentity (sAImpl B) ((S.C D).r M) 0 := ⟨r⟩
   have := (logDet.subringLinearMap (s := sAImpl B) d).comp
   have e : ElimCardValuationSubringCondition (A 9 (F b)) fun x : V _ => x i = 1 ∧ ∃ a, MatrixCardCondition D.X θ (fun _ => θ y) (a, x) := aMembership_2 (sAImpl B) 9
-  refine ⟨n, _, inv_ne_zero i0, fun j => AckLeAckLtAckRightTheory.subringMono (((SiegelSetBounds.ncardBound_3 (ValInvImpTheory.factorialBound B) (subgroupEquivEval (sAImpl B) _ 9) e (x := (θ y i)⁻¹ • θ y)
+  refine ⟨n, _, inv_ne_zero i0, fun j => AckLeAckLtAckRightTheory.subringMono (((SiegelSetBounds.ncardBound_3 (ValInvImpTheory.factorialBound B) (le_seq_of_le (sAImpl B) _ 9) e (x := (θ y i)⁻¹ • θ y)
     ⟨inv_mul_cancel₀ i0, _, y, cm.1, 1, _, one_ne_zero, inv_ne_zero i0, rfl⟩).2 ((Set.countable_singleton ((θ y i)⁻¹ • θ y)).mono ?_)).1 (j, ()))
     (ValInvImpTheory.addIdentity_4.trans_le (ValInvImpTheory.leRflSuccLe g (by decide)))⟩
   rintro _ ⟨u, _, _, -, _, t, -, -, ⟨⟩⟩
   exact congrArg (· • θ y) (eq_inv_of_mul_eq_one_left u)
 
 variable {D : Dt} {M k r : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → V r}
-theorem mvPolynomialSubmodule_6 (lv : PureShimura.F.CanonicalHeightsImpl) (h : GaloisActionOnPoints.BsImpl M k θ) : mvPolynomialInProof_2.submoduleInProof_3 D M θ k := ⟨h.2.1, fun j f => ⟨h.2.2.2.2 j f, fun ⟨P, p, e⟩ =>
+theorem mvPolynomialSubmodule_6 (lv : PureShimura.F.MemCongruenceSubgroupIff) (h : GaloisActionOnPoints.BsImpl M k θ) : mvPolynomialInProof_2.submoduleInProof_3 D M θ k := ⟨h.2.1, fun j f => ⟨h.2.2.2.2 j f, fun ⟨P, p, e⟩ =>
   ⟨((h.1.choose_spec.1.full.choose_spec.2 j f).2 ⟨P, p, e⟩).1, fun γ a y u => by
     rw [e _ ((((lv D M).1 γ).1 a).1.2.le ⟨y, u, rfl⟩), e y u, pow_mul, ← OptimalSubvarieties.mvPolynomialIdentity_2 p]
     exact congrArg (eval · P) (_root_.funext fun i => (h.2.2.1 i).2 γ a y u)⟩⟩⟩
@@ -88,7 +88,7 @@ theorem colEqFderiv (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D)
     Continuous.tendsto' (by fun_prop) _ _ (by simp)).eventually (c.op.1.mem_nhds a)).mono fun s v => congrArg f ?_)
   obtain ⟨x, w⟩ := c.bij.1 _ v
   rw [← i.leftInvOn_invFunOn x, ← (c.bij.2 _ x).2.2, w, mulVec_add, mulVec_smul, mulVec_single_one, e]
-theorem subringMonomialBase (lv : PureShimura.F.CanonicalHeightsImpl) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (F S) : SubmoduleCompletionExplicitCondition_9 F S := fun g nm wo subringMonomial va D M R sd l c k k1Impl bs => by
+theorem subringMonomialBase (lv : PureShimura.F.MemCongruenceSubgroupIff) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (F S) : SubmoduleCompletionExplicitCondition_9 F S := fun g nm wo subringMonomial va D M R sd l c k k1Impl bs => by
   have b := ((S.C D).base M l.1 l.2.1).1
   have e : c.N = W.existsFderivContDiff D := (wz D M _ _ _ l.1 l.2.1 b c _ AutomorphicForms.P.mvPolynomialEqSum).1.trans PureShimura.FixedLocusForms.ModCastBetaReduceTheory.minpolyIdentityIdentity_7
   have r := J.idLeG g

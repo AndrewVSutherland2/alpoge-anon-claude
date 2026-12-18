@@ -61,7 +61,7 @@ theorem primeConditionLeLog (hSqImpl : PrimeConditionCondition_11) (hP : NcardLo
         Nat.pos_of_ne_zero hb, isIntegralAdjoin_72, Nat.pos_of_ne_zero hd, hDLeN⟩)
   have hPrimeConditionBound : (({n : ℕ | 1 ≤ n ∧ n ≤ x ∧ PrimeCondition_6 n ∧ PrimeCondition_6 (n + 1)}.ncard : ℕ) : ℝ) ≤
       (N : ℝ) * N * ((Nat.log 2 x : ℕ) + 1) := by exact_mod_cast hcountImpl
-  have differentiableOnEqExp := logBound_324 δ hδ x hx
+  have argumentInProof_397 := logBound_324 δ hδ x hx
   have hENNRealIdentity : M = K ^ 2 * (2 ^ δ) ^ 2 * ((x : ℝ) ^ δ) ^ 2 := by
     rw [hM, Real.mul_rpow (by norm_num) (by positivity)]
     ring
@@ -69,7 +69,7 @@ theorem primeConditionLeLog (hSqImpl : PrimeConditionCondition_11) (hP : NcardLo
   have hL0Impl : (0 : ℝ) ≤ (Nat.log 2 x : ℕ) + 1 := by positivity
   calc _ ≤ (N : ℝ) * N * ((Nat.log 2 x : ℕ) + 1) := hPrimeConditionBound
     _ ≤ M * M * ((1 / (δ * Real.log 2) + 1) * (x : ℝ) ^ δ) := by
-      apply mul_le_mul (mul_le_mul hNM hNM inlInr hM0Impl) differentiableOnEqExp hL0Impl (mul_nonneg hM0Impl hM0Impl)
+      apply mul_le_mul (mul_le_mul hNM hNM inlInr hM0Impl) argumentInProof_397 hL0Impl (mul_nonneg hM0Impl hM0Impl)
     _ = K ^ 4 * (2 ^ δ) ^ 4 * (1 / (δ * Real.log 2) + 1) * ((x : ℝ) ^ δ) ^ 5 := by
       rw [hENNRealIdentity]; ring
 
@@ -85,19 +85,19 @@ theorem logBound_5 (j : ℕ) (K : ℝ) :
     calc (2 : ℝ) ^ (1 / (5 * ((j : ℝ) + 1))) ≤ (2 : ℝ) ^ (1 : ℝ) :=
           Real.rpow_le_rpow_of_exponent_le (by norm_num) hδ1
       _ = 2 := Real.rpow_one 2
-  have memComplSingletonIff : (0 : ℝ) ≤ (2 : ℝ) ^ (1 / (5 * ((j : ℝ) + 1))) := by positivity
+  have argumentInProof_436 : (0 : ℝ) ≤ (2 : ℝ) ^ (1 / (5 * ((j : ℝ) + 1))) := by positivity
   have zModCastHom_3 : ((2 : ℝ) ^ (1 / (5 * ((j : ℝ) + 1)))) ^ 4 ≤ 16 := by
-    calc ((2 : ℝ) ^ (1 / (5 * ((j : ℝ) + 1)))) ^ 4 ≤ 2 ^ 4 := pow_le_pow_left₀ memComplSingletonIff h2 4
+    calc ((2 : ℝ) ^ (1 / (5 * ((j : ℝ) + 1)))) ^ 4 ≤ 2 ^ 4 := pow_le_pow_left₀ argumentInProof_436 h2 4
       _ = 16 := by norm_num
   have hl2Impl : (1 / 2 : ℝ) < Real.log 2 := by
     have := Real.log_two_gt_d9
     linarith
   have hinv : 1 / (1 / (5 * ((j : ℝ) + 1)) * Real.log 2) + 1 ≤ 10 * j + 11 := by
-    have hAlgebraMapNeZero : 0 < Real.log 2 := by linarith
+    have argumentInProof_405 : 0 < Real.log 2 := by linarith
     have heq : 1 / (1 / (5 * ((j : ℝ) + 1)) * Real.log 2) = 5 * ((j : ℝ) + 1) / Real.log 2 := by
       field_simp
     have : 5 * ((j : ℝ) + 1) / Real.log 2 ≤ 10 * ((j : ℝ) + 1) := by
-      rw [div_le_iff₀ hAlgebraMapNeZero]
+      rw [div_le_iff₀ argumentInProof_405]
       nlinarith
     rw [heq]
     linarith

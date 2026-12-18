@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -20,7 +20,7 @@ theorem finCasesMapOfNatGt_3 {R S : Type} [CommRing R] [CommRing S] (f : R →+*
 
 end idxBasis
 
-theorem idxBasis : AbcRelativeFixedDegreeCondition := by
+theorem idxBasis : FiniteUnparametrizedOfParam := by
   intro regularCondition_11 birationalInProof_70 F _ _
   obtain ⟨d, hd0Impl, hd⟩ := birationalInProof_70
   let f : F →+* AlgebraicClosure F := algebraMap F (AlgebraicClosure F)

@@ -39,11 +39,11 @@ theorem ackBound (A : ℝ) (B e : ℕ) : ∃ c : ℕ, ∀ (d d' : ℕ) (l R : �
   refine ⟨(m + 1) * e + (m + 1) + 1, fun d d' l R A0Impl intermediateFieldFrame d0 h h' => ?_⟩
   have d1 : (1 : ℝ) ≤ d' := Nat.one_le_cast.2 d0
   have h1 : (d' : ℝ) ≤ d * B := by exact_mod_cast h
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   obtain ⟨Y, hY⟩ : ∃ Y : ℝ, Y = d + 2 := ⟨_, rfl⟩
   have hMap_6 : 2 ≤ Y := hY ▸ le_add_of_nonneg_left d.cast_nonneg
   have h2 := hm.le.trans (pow_le_pow_left₀ zero_le_two hMap_6 m)
-  have h3 : (d' : ℝ) ≤ Y ^ (m + 1) := h1.trans ((mul_le_mul (by linarith) (by linarith) constantZeroImpl (by linarith)).trans (pow_succ' Y m).ge)
+  have h3 : (d' : ℝ) ≤ Y ^ (m + 1) := h1.trans ((mul_le_mul (by linarith) (by linarith) argumentInProof_141 (by linarith)).trans (pow_succ' Y m).ge)
   have h4 : A + 1 ≤ Y ^ (m + 1) := by rw [pow_succ]; nlinarith
   have h5 := pow_le_pow_left₀ (by linarith) h3 e
   have h6Impl : 1 ≤ (Y ^ (m + 1)) ^ e := one_le_pow₀ (by linarith)

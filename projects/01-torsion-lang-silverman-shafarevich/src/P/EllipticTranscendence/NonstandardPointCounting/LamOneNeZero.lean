@@ -24,33 +24,33 @@ theorem normEqExp (w : ℂ) : ‖eeImpl w‖ = Real.exp (-(2 * Real.pi * w.im)) 
   simp [Complex.mul_re, Complex.mul_im]
 
 theorem analyticAtInProof_55 {r p N : ℕ} (L : (Fin N → ℂ) →ₗ[ℂ] ℂ)
-    (finsuppStrictBound : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
-    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => L w.2.2) finsuppStrictBound := by
+    (argumentInProof_399 : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
+    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => L w.2.2) argumentInProof_399 := by
   have h := ((LinearMap.toContinuousLinearMap L).comp
     ((ContinuousLinearMap.snd ℂ (Fin p → ℂ) (Fin N → ℂ)).comp
-      (ContinuousLinearMap.snd ℂ (Fin r → ℂ) ((Fin p → ℂ) × (Fin N → ℂ))))).analyticAt finsuppStrictBound
+      (ContinuousLinearMap.snd ℂ (Fin r → ℂ) ((Fin p → ℂ) × (Fin N → ℂ))))).analyticAt argumentInProof_399
   exact h
 
 theorem analyticAtInProof_38 {r p N : ℕ} (L : (Fin N → ℂ) →ₗ[ℂ] ℂ)
-    (finsuppStrictBound : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
-    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => eeImpl (L w.2.2)) finsuppStrictBound := by
+    (argumentInProof_399 : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
+    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => eeImpl (L w.2.2)) argumentInProof_399 := by
   show AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) =>
-    Complex.exp (2 * (Real.pi : ℂ) * Complex.I * L w.2.2)) finsuppStrictBound
-  exact (analyticAt_const.mul (analyticAtInProof_55 L finsuppStrictBound)).cexp'
+    Complex.exp (2 * (Real.pi : ℂ) * Complex.I * L w.2.2)) argumentInProof_399
+  exact (analyticAt_const.mul (analyticAtInProof_55 L argumentInProof_399)).cexp'
 
 theorem analyticAtInProof_29 {r p N : ℕ} (i : Fin r)
-    (finsuppStrictBound : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
-    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => w.1 i) finsuppStrictBound := by
+    (argumentInProof_399 : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
+    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => w.1 i) argumentInProof_399 := by
   have h := ((ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin r => ℂ) i).comp
-    (ContinuousLinearMap.fst ℂ (Fin r → ℂ) ((Fin p → ℂ) × (Fin N → ℂ)))).analyticAt finsuppStrictBound
+    (ContinuousLinearMap.fst ℂ (Fin r → ℂ) ((Fin p → ℂ) × (Fin N → ℂ)))).analyticAt argumentInProof_399
   exact h
 
 theorem analyticAtInProof_19 {r p N : ℕ} (i : Fin p)
-    (finsuppStrictBound : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
-    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => w.2.1 i) finsuppStrictBound := by
+    (argumentInProof_399 : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ)) :
+    AnalyticAt ℂ (fun w : (Fin r → ℂ) × (Fin p → ℂ) × (Fin N → ℂ) => w.2.1 i) argumentInProof_399 := by
   have h := ((ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin p => ℂ) i).comp
     ((ContinuousLinearMap.fst ℂ (Fin p → ℂ) (Fin N → ℂ)).comp
-      (ContinuousLinearMap.snd ℂ (Fin r → ℂ) ((Fin p → ℂ) × (Fin N → ℂ))))).analyticAt finsuppStrictBound
+      (ContinuousLinearMap.snd ℂ (Fin r → ℂ) ((Fin p → ℂ) × (Fin N → ℂ))))).analyticAt argumentInProof_399
   exact h
 
 theorem sumBound_76 (y a l b K C : ℝ) (hK : 0 ≤ K) (hl : l ≤ K)
@@ -95,10 +95,10 @@ theorem sumGt_74 {N ℓ : ℕ} (T : ℕ → ℝ) (hT : submoduleInProof_26 T) (S
     φ (w.2.1 0 * eeImpl (L w.2.2))), ?_, ?_⟩
   · intro C
     obtain ⟨η, hη, hToContinuousLinearMap⟩ := hB
-    have differentiableOnEqExp : Tendsto (fun m => Real.log (T m)) filterInProof_5 atTop :=
+    have argumentInProof_397 : Tendsto (fun m => Real.log (T m)) filterInProof_5 atTop :=
       Real.tendsto_log_atTop.comp hT.1
     filter_upwards [hToContinuousLinearMap, hI,
-      differentiableOnEqExp.eventually_ge_atTop (1 + |C| + 2 * Real.pi * ‖LinearMap.toContinuousLinearMap L‖)]
+      argumentInProof_397.eventually_ge_atTop (1 + |C| + 2 * Real.pi * ‖LinearMap.toContinuousLinearMap L‖)]
       with m hMatrixBound_2 hIm hLLeM
     intro x hx
     have coefficientNormInProof : 1 ≤ T m := hT.2 m

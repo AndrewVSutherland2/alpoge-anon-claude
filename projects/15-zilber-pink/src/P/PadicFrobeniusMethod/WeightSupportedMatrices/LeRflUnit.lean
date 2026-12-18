@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.IsSaturated
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubmoduleSystem
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.WeightProjectionMulSelf
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.MonotoneMapIsLocalHom
 
 set_option autoImplicit false

@@ -11,7 +11,7 @@ noncomputable section
 variable {γ : Type} {g : ℕ}
 
 theorem monoLeSucc {j R a : ℕ} (h : Le j R (a + 3)) : Le (j + 4) R (arithmeticInProof_13 a a) :=
-  (((h.add h).mono (Nat.le_succ _)).pow ((h.mul h).mul ((Le.ackBound (a := 4)).mul h))).lamInProof_2
+  (((h.add h).mono (Nat.le_succ _)).pow ((h.mul h).mul ((Le.of_le_65536 (a := 4)).mul h))).lamInProof_2
     ((Nat.pow_le_pow_left (show a + a + 3 ≤ a + 3 + (a + 3) by omega) _).trans (Nat.pow_le_pow_right (by omega)
       ((Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left (show a + 2 ≤ a + 3 by omega) 3)).trans_eq (by ring))))
 theorem xLePow {σ : Type} {a b : ℕ} {p : MvPolynomial σ ℤ} (h : Bounded a p) (l : a ≤ b) : Bounded b p :=
@@ -25,7 +25,7 @@ theorem gen {P : SubringMvPolynomialCarrier (Option γ)} (h : EqvAddSubmonoidCon
         (P Ω' (fun o => o.elim b fun j => algebraMap AlgebraicClosureCarrier Ω' (c j)) ↔ P Ω fun o => o.elim a fun j => algebraMap AlgebraicClosureCarrier Ω (c j)) := by
   obtain ⟨ι, κ, _, _, Y, y1Impl, y2, hRLeY⟩ := h
   have := charZeroInProof_2 Ω
-  obtain ⟨μ, R, r1, r2, addBound, zMod_4⟩ := EffectiveElimination.uNeFinrank _ ι κ Ω g g Y (fun o : Option γ => o.elim a fun j => algebraMap AlgebraicClosureCarrier Ω (c j)) y1Impl y2
+  obtain ⟨μ, R, r1, r2, addBound, zMod_4⟩ := EffectiveElimination.boundedElimination _ ι κ Ω g g Y (fun o : Option γ => o.elim a fun j => algebraMap AlgebraicClosureCarrier Ω (c j)) y1Impl y2
   refine ⟨μ, xLePow r1 (Nat.sub_le _ _), fun z => r2 ((polynomialEqAeval_11 a).symm.trans (by rw [z, map_zero])), fun Ω' _ _ _ b n => ?_⟩
   have := charZeroInProof_2 Ω'
   rw [hRLeY, hRLeY]
@@ -46,7 +46,7 @@ theorem existsCharZeroIsAlgClosed (d : MatrixDetCondition_4) {P : SubringMvPolyn
     ∃ N : SubringMvPolynomialCarrier γ, EqvAddSubmonoidCondition (2 * arithmeticInProof_13 g g + 2) N ∧ N F c ∧
       ∀ (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosed Ω] (c' : γ → Ω), N Ω c' → ¬P Ω c' := by
   obtain ⟨ι, κ, _, _, Y, y1Impl, y2, hRLeY⟩ := h
-  obtain ⟨μ, R, r1, r2, addBound, zMod_4⟩ := EffectiveElimination.uNeFinrank _ ι κ F g g Y c y1Impl y2
+  obtain ⟨μ, R, r1, r2, addBound, zMod_4⟩ := EffectiveElimination.boundedElimination _ ι κ F g g Y c y1Impl y2
   have a := d.and (aevalNeZero_72 d (xLePow r1 (Nat.sub_le _ _))) (dimIdentity fun r m => (addBound r m).1)
   rw [add_right_comm, ← two_mul] at a
   exact ⟨_, a, ⟨r2, fun r m => (addBound r m).2⟩, fun Ω _ _ _ c' u p => n ((hRLeY F c).2 ((zMod_4 Ω c' u.1 u.2).1 ((hRLeY Ω c').1 p)))⟩
@@ -75,10 +75,10 @@ theorem topEqAlg : ContainsSpecialLinearCardCondition_2 := fun γ _ g P c H l d 
   obtain ⟨μ, m1, prodEqMul, maxLeMaxRightMap⟩ := gen d c ht
   have e := monoLeSucc (Le.subInProof_2 (j := 0) (show g + 3 ≤ T 0 g from Nat.add_le_add_left (by norm_num) g))
   generalize arithmeticInProof_13 g g = n at m1 e
-  have b : 2 ^ n + n * (g + 1) ≤ T 6 g := cMFieldProperties 6 0 (Le.add (fun r => Nat.pow_le_pow_right two_pos (e r))
+  have b : 2 ^ n + n * (g + 1) ≤ T 6 g := le_T_of_tower_bound 6 0 (Le.add (fun r => Nat.pow_le_pow_right two_pos (e r))
     (e.mul (Le.subInProof_2 (Nat.add_le_add_left (by norm_num) g))))
   refine ⟨(isHomogeneousMemAlgebraMap c μ).roots.toFinset, (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans
-    (natDegreeLeTotalDegree_4.trans (m1.1.trans (cMFieldProperties 4 0 e)))), fun a m => ?_, fun a p => Multiset.mem_toFinset.2 ((Polynomial.mem_roots prodEqMul).2
+    (natDegreeLeTotalDegree_4.trans (m1.1.trans (le_T_of_tower_bound 4 0 e)))), fun a m => ?_, fun a p => Multiset.mem_toFinset.2 ((Polynomial.mem_roots prodEqMul).2
       (by_contra fun z => ht (al _ t ((maxLeMaxRightMap AlgebraicClosureCarrier a (by rwa [Polynomial.coe_aeval_eq_eval])).1 p))))⟩
   have s : ∑ j, affineHeightImpl ![1, c j] ≤ g * H := (Finset.sum_le_card_nsmul _ _ H fun j _ => hc j).trans (by
     rw [nsmul_eq_mul]; exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) (by linarith))

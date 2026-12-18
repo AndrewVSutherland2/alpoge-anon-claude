@@ -57,7 +57,7 @@ private lemma finsuppBound {x : ℕ} (hx : 1 ≤ x) :
   rw [show (1 : ℝ) / x - 1 / (x + 1) = 1 / (x * (x + 1)) by field_simp; ring]
   exact one_div_le_one_div_of_le hpos hmainImpl
 
-private lemma rangeLeExp (M : ℕ) :
+private lemma sum_range_inv_pow_four_le (M : ℕ) :
     ∑ x ∈ range (M + 1), (1 : ℝ) / (arithmeticInProof_339 x : ℝ) ^ 4 ≤ 2 - 1 / (M + 1) := by
   induction M with
   | zero => norm_num [arithmeticInProof_339]
@@ -71,7 +71,7 @@ private lemma rangeBound_76 (M : ℕ) :
     ∑ x ∈ range M, (1 : ℝ) / (arithmeticInProof_339 x : ℝ) ^ 4 ≤ 2 := by
   rcases M with _ | M
   · simp
-  · have := rangeLeExp M
+  · have := sum_range_inv_pow_four_le M
     have : (0 : ℝ) ≤ 1 / ((M : ℝ) + 1) := by positivity
     linarith
 

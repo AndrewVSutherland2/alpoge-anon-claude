@@ -108,12 +108,12 @@ private theorem eqOnStrictBound_2 {a : ℕ → ℤ} {G L : ℂ → ℂ} {σ : �
     Set.EqOn L G {s : ℂ | σ < s.re} := by
   have hU : IsOpen {s : ℂ | σ < s.re} := isOpen_lt continuous_const Complex.continuous_re
   have lamInProof_78 : AnalyticOnNhd ℂ L {s : ℂ | σ < s.re} := hL.analyticOnNhd hU
-  have hPolynomialEqZero_2 : AnalyticOnNhd ℂ G {s : ℂ | σ < s.re} :=
+  have argumentInProof_417 : AnalyticOnNhd ℂ G {s : ℂ | σ < s.re} :=
     (hG.1.differentiableOn).analyticOnNhd hU
   have h3 : (3 : ℂ) ∈ {s : ℂ | σ < s.re} := by
     change σ < (3 : ℂ).re
     norm_num; linarith
-  refine lamInProof_78.eqOn_of_preconnected_of_eventuallyEq hPolynomialEqZero_2 (convex_halfSpace_re_gt σ).isPreconnected
+  refine lamInProof_78.eqOn_of_preconnected_of_eventuallyEq argumentInProof_417 (convex_halfSpace_re_gt σ).isPreconnected
     h3 ?_
   have hV : IsOpen {s : ℂ | 2 < s.re} := isOpen_lt continuous_const Complex.continuous_re
   filter_upwards [hV.mem_nhds (by norm_num : (2 : ℝ) < (3 : ℂ).re)] with s hs
@@ -201,17 +201,17 @@ private theorem oneLeSizeRoot (hSA : NaturalInequalityAtWeierstrass) (hRP : Weie
     rw [← Real.rpow_add hS0]; norm_num
   have hpos : 0 < S ^ (1 / 12 : ℝ) := Real.rpow_pos_of_pos hS0 _
   have hlowImpl : (1 / 3) * S ^ (-(1 / 12 : ℝ)) ≤ Ω := by
-    rcases mvPowerSeriesPderiv with ⟨ω, hω, hValueNeZero_18, rfl⟩ | mvPowerSeriesPderiv
+    rcases mvPowerSeriesPderiv with ⟨ω, hω, argumentInProof_431, rfl⟩ | mvPowerSeriesPderiv
     · have hL : CorollariesCondition_2 (W.map (Int.castRingHom ℂ)) Λ := by
         refine ⟨?_, ?_⟩
         · rw [hg₂, WeierstrassCurve.map_c₄, eq_intCast]
         · rw [hg₃, WeierstrassCurve.map_c₆, eq_intCast]
-      have h1 := hSP _ Λ hL ω hω hValueNeZero_18
+      have h1 := hSP _ Λ hL ω hω argumentInProof_431
       have h2 : 0 ≤ S ^ (-(1 / 12 : ℝ)) := (Real.rpow_pos_of_pos hS0 _).le
       linarith
-    · have hValueNeZero_15 : (W.map (Int.castRingHom ℝ)).Δ ≠ 0 := by
+    · have argumentInProof_429 : (W.map (Int.castRingHom ℝ)).Δ ≠ 0 := by
         rw [WeierstrassCurve.map_Δ, eq_intCast]; exact_mod_cast hΔ
-      have h1 := hRP _ hValueNeZero_15
+      have h1 := hRP _ argumentInProof_429
       rw [← maxIdentity_12] at h1
       have h2 : twoCubicInProof (W.map (Int.castRingHom ℝ)) = Ω := by
         rw [mvPowerSeriesPderiv]
@@ -293,12 +293,12 @@ public theorem hderivLift_2 : CorollariesCondition_408 := by
     have hN1 : (1 : ℝ) ≤ (corollariesInProof_3 W : ℝ) := by exact_mod_cast oneBound_113 W
     have hX := hCV r M f _ G hM hf hR hG hLinearIndependentGt
     have hLogEqLogNonneg_32 : 0 ≤ 1 + Real.log M := by linarith [Real.log_nonneg hM1]
-    have differentiableOnEqExp := logBound_419 hM1 hN1 hMN
+    have argumentInProof_397 := logBound_419 hM1 hN1 hMN
     have hq := powBoundInProof_1565 (by positivity) (by positivity) hMN
     have h13 : 0 ≤ 13 + Real.log (corollariesInProof_3 W) := by linarith [Real.log_nonneg hN1]
     have e1 : (M : ℝ) ^ (1 / 4 : ℝ) * (1 + Real.log M) ^ (r + 1) ≤
         (19 * (corollariesInProof_3 W : ℝ) ^ (1 / 4 : ℝ)) * (13 + Real.log (corollariesInProof_3 W)) ^ (r + 1) :=
-      mul_le_mul hq (pow_le_pow_left₀ hLogEqLogNonneg_32 differentiableOnEqExp _) (pow_nonneg hLogEqLogNonneg_32 _) (by positivity)
+      mul_le_mul hq (pow_le_pow_left₀ hLogEqLogNonneg_32 argumentInProof_397 _) (pow_nonneg hLogEqLogNonneg_32 _) (by positivity)
     have hP : 0 ≤ (r.factorial : ℝ) * 4 ^ r * (13 + Real.log (corollariesInProof_3 W)) ^ (r + 1) *
         (corollariesInProof_3 W : ℝ) ^ (1 / 4 : ℝ) :=
       mul_nonneg (mul_nonneg (by positivity) (pow_nonneg h13 _)) (by positivity)

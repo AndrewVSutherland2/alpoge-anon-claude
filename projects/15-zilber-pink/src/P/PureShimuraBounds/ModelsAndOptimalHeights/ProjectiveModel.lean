@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.ModelsAndOptimalHeights.ElimCondition
+import P.PureShimuraBounds.ModelsAndOptimalHeights.CompatibleSeparatingForms
 
 set_option autoImplicit false
 noncomputable section
@@ -15,8 +15,8 @@ structure ProjectiveModel (R : ℕ) (ζ : ℂ) : Prop where
         ∀ J B, IsFrame L J₀ J B → f B * eval (θ · B) Q = eval (θ · B) P
   ne : 0 ∉ cone L J₀ θ (hermitianDomain L J₀)
   sep : ∀ J ∈ hermitianDomain L J₀, ∀ J' ∈ hermitianDomain L J₀, cone L J₀ θ {J} = cone L J₀ θ {J'} → ∃ γ ∈ Γ, J' = arithmeticAction γ J
-  alg : ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ TotalDegreeCondition R P ∧ aeval (fun _ => ζ) P = 0
-  eqn : ∃ 𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, TotalDegreeCondition R P) ∧ cone L J₀ θ (hermitianDomain L J₀) =
+  alg : ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost R P ∧ aeval (fun _ => ζ) P = 0
+  eqn : ∃ 𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, SizeAtMost R P) ∧ cone L J₀ θ (hermitianDomain L J₀) =
     {x | (∀ P ∈ 𝓔, aeval (fun o => o.elim ζ x) P = 0) ∧ ∃ P ∈ 𝓧, aeval (fun o => o.elim ζ x) P ≠ 0}
 
 def ModelBound (ζ : ℂ) (C : ℕ → ℕ → ℕ) (κ : ℕ) : Prop :=

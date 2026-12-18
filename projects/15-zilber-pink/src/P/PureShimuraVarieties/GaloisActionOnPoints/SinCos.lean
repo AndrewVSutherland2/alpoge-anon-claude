@@ -26,7 +26,7 @@ theorem mvPolynomialNeAeval {w w' : MatrixMvPolynomialCondition n ℝ} (h : ad L
     ad L ℂ (comapIdentity w) * ad L ℂ (comapIdentity w') = ad L ℂ (comapIdentity w') * ad L ℂ (comapIdentity w) := by
   rw [← sub_eq_zero, ← mulIdentity_3, comapIdentityEqOfRealHom w, ← comapIdentityEqOfReal, h]
   exact valueEqZero
-theorem isNonarchimedeanIff {y : MatrixMvPolynomialCondition n ℝ} (p : y ∈ pts L) {w : MatrixMvPolynomialCondition n ℂ} (h : ad L ℂ w ^ 3 = -ad L ℂ w) (c : ad L ℝ (re ∘ w) *ᵥ (im ∘ w) = 0)
+theorem isNonarchimedeanIff {y : MatrixMvPolynomialCondition n ℝ} (p : y ∈ periodPoints L) {w : MatrixMvPolynomialCondition n ℂ} (h : ad L ℂ w ^ 3 = -ad L ℂ w) (c : ad L ℝ (re ∘ w) *ᵥ (im ∘ w) = 0)
     (k : ad L ℝ y *ᵥ (im ∘ w) = 0) : w = comapIdentity (re ∘ w) := by
   have h' := expIdentity (starRingEnd ℂ) h
   have e : w = comapIdentity (re ∘ w) + I • comapIdentity (im ∘ w) := funext fun i => by simp [comapIdentity, mul_comm I]
@@ -38,7 +38,7 @@ theorem isNonarchimedeanIff {y : MatrixMvPolynomialCondition n ℝ} (p : y ∈ p
     have c := mulIdentity_3 (L := L) y q
     rw [k, valueEqZero] at c
     simp only [matrixInProof_17, matrixInProof_21, two_smul]
-    linear_combination (norm := noncomm_ring) 2 * (isKillingDistinct L ℝ * (c * ad L ℝ y + ad L ℝ y * c)) -
+    linear_combination (norm := noncomm_ring) 2 * (killingMatrix L ℝ * (c * ad L ℝ y + ad L ℝ y * c)) -
       mulIdentity_13 (L := L) q * (1 + 2 * ad L ℝ y ^ 2)
   have z : ∀ (r : ℝ) x, ad L ℝ q *ᵥ x = r • x → r • x = 0 := fun r x a => by_contra fun n => by
     have b := (matrixPosDef p).dotProduct_mulVec_pos (right_ne_zero_of_smul n)
@@ -69,7 +69,7 @@ theorem isNonarchimedeanIff {y : MatrixMvPolynomialCondition n ℝ} (p : y ∈ p
 theorem fieldIdentity (h : D.FiniteDimensionalStarCondition y) : ∃ (Y : Type) (_ : Fintype Y) (w : Y → MatrixMvPolynomialCondition D.n ℝ) (a₀ : Y) (π : ℂ ≃+* ℂ → Y ≃ Y), w a₀ = y ∧
     Function.Injective w ∧ (∀ a, w a ∈ submoduleInProof_2 (D.subDep y)) ∧ (∀ a, D.ofRealIdentity_2 (w a) ^ 3 = -D.ofRealIdentity_2 (w a) ∧
       ∀ b, D.ofRealIdentity_2 (w a) * D.ofRealIdentity_2 (w b) = D.ofRealIdentity_2 (w b) * D.ofRealIdentity_2 (w a)) ∧ ∀ (σ : ℂ ≃+* ℂ) a i, σ (w a i) = w (π σ a) i := by
-  have p : y ∈ pts D.L := connectedComponentIn_subset _ _ h.1
+  have p : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h.1
   have m := (subDep_2 h.1).2.2
   have ci : Function.Injective (comapIdentity : MatrixMvPolynomialCondition D.n ℝ → _) := fun a b e => funext fun i => ofReal_injective (congrFun e i)
   let Y := {w : MatrixMvPolynomialCondition D.n ℝ // w ∈ submoduleInProof_2 (D.subDep y) ∧ D.ofRealIdentity_2 w ^ 3 = -D.ofRealIdentity_2 w}
@@ -145,8 +145,8 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : D.
       ∃ (N : (Y → ℝ) →ₗ[ℝ] Y → ℝ) (U : Set (Y → ℝ)), IsOpen U ∧ Dense U ∧ (∀ t ∈ Λ, N t ∈ Λ) ∧ ∀ t ∈ U, ∀ α,
         matrixInProof_4 α = NormedSpace.exp (ad D.L ℝ (Z (N t))) → Algebra.adjoin ℚ {α} = Algebra.adjoin ℚ {ad D.L ℚ x} := by
   classical
-  obtain ⟨Y, _, w, a₀, π, finsuppStrictBound, wi, weightInProof, c, hπ⟩ := fieldIdentity h
-  refine ⟨fun i => algebraMapEqHahnSeries_5 a2 (Set.countable_range fun a => (w a i : ℂ)) fun σ => ⟨_, finsuppStrictBound ▸ (hπ σ a₀ i).symm⟩, ?_⟩
+  obtain ⟨Y, _, w, a₀, π, argumentInProof_399, wi, weightInProof, c, hπ⟩ := fieldIdentity h
+  refine ⟨fun i => algebraMapEqHahnSeries_5 a2 (Set.countable_range fun a => (w a i : ℂ)) fun σ => ⟨_, argumentInProof_399 ▸ (hπ σ a₀ i).symm⟩, ?_⟩
   let K : Subring (Y → ℝ) := ⨅ (σ : ℂ ≃+* ℂ) (a : Y), RingHom.eqLocus ((σ : ℂ →+* ℂ).comp (ofRealHom.comp
     (Pi.evalRingHom (fun _ => ℝ) a))) (ofRealHom.comp (Pi.evalRingHom (fun _ => ℝ) (π σ a)))
   have hK : ∀ b, b ∈ K ↔ ∀ (σ : ℂ ≃+* ℂ) a, σ (b a) = b (π σ a) := fun b => by
@@ -166,7 +166,7 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : D.
       simp [comapIdentity, Fintype.linearCombination_apply], sumIdentity_2, sum_mulVec, Finset.sum_smul]
     exact Finset.sum_congr rfl fun a _ => by rw [matrixMapSmulEq, smul_mulVec, ← smul_smul, ← hvImpl]; rfl
   have idealEqTop : ∀ t, Fintype.linearCombination ℝ w t ∈ submoduleInProof_2 (D.subDep y) := fun t => sum_mem fun a _ => Submodule.smul_mem _ _ (weightInProof a)
-  have z0 : Fintype.linearCombination ℝ w (Pi.single a₀ 1) = y := by simp [finsuppStrictBound]
+  have z0 : Fintype.linearCombination ℝ w (Pi.single a₀ 1) = y := by simp [argumentInProof_399]
   have r2 : ∀ b ∈ K, ∃ x, isAdicCompleteIdeal x = Fintype.linearCombination ℝ w b := fun b hb => by
     choose x hx using fun i => aIdentity_6 a2 (c := (Fintype.linearCombination ℝ w b i : ℝ)) fun σ => by
       simp only [Fintype.linearCombination_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, ofReal_sum, ofReal_mul,
@@ -281,11 +281,11 @@ theorem aevalNeElim (h : y ∈ D.X) {W : Submodule ℝ (MatrixMvPolynomialCondit
 theorem qMemIdealDep (h : y ∈ D.X) {U : CoeffConstantZeroCondition D.n} (s : D.Sub U) (p : D.pp y ≤ submoduleInProof_2 U) : y ∈ submoduleInProof_2 U := by
   refine (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff _ _).1 fun l hl => ?_
   have u := (detNeZero (R := ℝ) D.mem).isUnit
-  obtain ⟨z, hz⟩ : ∃ z, ∀ v, l v = v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z := ⟨(isKillingDistinct D.L ℝ)⁻¹ *ᵥ fun i => l (Pi.single i 1), fun v => by
+  obtain ⟨z, hz⟩ : ∃ z, ∀ v, l v = v ⬝ᵥ killingMatrix D.L ℝ *ᵥ z := ⟨(killingMatrix D.L ℝ)⁻¹ *ᵥ fun i => l (Pi.single i 1), fun v => by
     rw [mulVec_mulVec, mul_nonsing_inv _ u, one_mulVec]
     conv_lhs => rw [pi_eq_sum_univ' v, map_sum]
     exact Finset.sum_congr rfl fun i _ => map_smul l _ _⟩
-  have k : isKillingDistinct D.L ℝ * (ad D.L ℝ y * ad D.L ℝ z * ad D.L ℝ y) = isKillingDistinct D.L ℝ * 0 := mvPolynomialIdentity_4 fun a b => by
+  have k : killingMatrix D.L ℝ * (ad D.L ℝ y * ad D.L ℝ z * ad D.L ℝ y) = killingMatrix D.L ℝ * 0 := mvPolynomialIdentity_4 fun a b => by
     have := (Submodule.mem_dualAnnihilator l).1 hl _ (lieSub_2 s _ (p ⟨b, rfl⟩) _ (p ⟨a, rfl⟩))
     change l (ad D.L ℝ (ad D.L ℝ y *ᵥ b) *ᵥ ad D.L ℝ y *ᵥ a) = 0 at this
     rw [hz, vecMulTransposeDotProductMulVecEq, mulVecDotProductEq _ z, vecMulTransposeDotProductMulVecEq] at this
@@ -295,7 +295,7 @@ theorem qMemIdealDep (h : y ∈ D.X) {U : CoeffConstantZeroCondition D.n} (s : D
   rw [← mul_assoc, trace_mul_comm, ← mul_assoc, ← mul_assoc, ← pow_three', (yMemPts h).1, neg_mul, trace_neg, neg_eq_zero] at k
   rw [hz, traceIdentity, k]
 
-theorem torMulIdentity (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) : IsAlgebraicSubDepCondition := by
+theorem torMulIdentity (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) : IsAlgebraicSubDepCondition := by
   refine fun D => ⟨fun y h => ⟨(tor a2 h).1, subDepMemClosure a2 h⟩, fun g h => ⟨invEqRightInvMemPtsEq h, subsemiringDepIffMvPolynomial.1 h.1, fun _ => mulIdentity_35 h,
     fun _ _ _ => matrixInProof_516 h⟩, fun γ m => ?_, fun c h Z m => ?_, fun U t e c h => ?_⟩
   · have y0Impl : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
@@ -312,7 +312,7 @@ theorem torMulIdentity (a2 : SiegelModularVarieties.F.SubfieldCountableCondition
         rintro _ ⟨a, p, rfl⟩ _ ⟨b, q, rfl⟩
         exact ⟨_, mulIdentity_35 p q, mulIdentity_4 a b⟩)
     beta_reduce at this
-    rwa [(PosSemidefTraceSmulTheory.submoduleSystemMembership_4 ((iffMulVecLinApplyMulVecNeg (yMemPts h)).1 m) _).sNeMass (yMemPts h) rfl, ← Matrix.exp_add_of_commute _ _ (Commute.refl _), ← matrixMapNegEq,
+    rwa [(PosSemidefTraceSmulTheory.ppImpl_smul ((iffMulVecLinApplyMulVecNeg (yMemPts h)).1 m) _).sNeMass (yMemPts h) rfl, ← Matrix.exp_add_of_commute _ _ (Commute.refl _), ← matrixMapNegEq,
       ← addIdentity_2, ← neg_smul, ← add_smul, show (- -2⁻¹ + - -2⁻¹ : ℝ) = 1 by norm_num, one_smul] at this
   · have w : ∀ x ∈ D.X, x - D.y₀ ∈ submoduleInProof_2 U := fun x m => (e.ge m).2
     refine ⟨sInf_le ⟨t.1.2.1, qMemIdealDep h t.1.2.1 (aevalNeElim h (eventually_mem_nhdsWithin.mono fun x m =>

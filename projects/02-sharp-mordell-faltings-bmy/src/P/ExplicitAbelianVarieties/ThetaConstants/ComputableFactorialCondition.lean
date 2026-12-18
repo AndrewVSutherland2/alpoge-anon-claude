@@ -250,9 +250,9 @@ theorem baseEqFibre (hN : 2 * factorialInProof g ≤ N) (h₂ : Even N) :
     refine ⟨c' / c, d' / d, div_ne_zero hc' hc, div_ne_zero hd' hd, funext fun a => ?_,
       funext fun b => ?_,
       funext fun f => ?_⟩
-    · have e : c * _ = c' * _ := (h₁.valueImpl (.inl a) false).symm.trans (h₃.valueImpl (.inl a) false)
+    · have e : c * _ = c' * _ := (h₁.inlIsRight_inl_inl (.inl a) false).symm.trans (h₃.inlIsRight_inl_inl (.inl a) false)
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, ← e, mul_div_cancel_left₀ _ hc]
-    · have e : d * _ = d' * _ := (h₁.valueImpl (.inr b) true).symm.trans (h₃.valueImpl (.inr b) true)
+    · have e : d * _ = d' * _ := (h₁.inlIsRight_inl_inl (.inr b) true).symm.trans (h₃.inlIsRight_inl_inl (.inr b) true)
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, ← e, mul_div_cancel_left₀ _ hd]
     · rw [Pi.smul_apply, smul_eq_mul, mul_left_comm, div_pow, div_pow, div_mul_div_comm,
         div_mul_eq_mul_div,

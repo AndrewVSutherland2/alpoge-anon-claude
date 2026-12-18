@@ -42,12 +42,12 @@ theorem topSubmodule_5 : CardFiniteDimensionalCondition := by
   have M1Impl : (1 : ℝ) ≤ Fintype.card μ := by exact_mod_cast h0
   rw [← mul_pow, sq_lt_one_iff₀ (by positivity)] at hε
   have naturalInProof_38 : δ ≤ 1 := (le_mul_of_one_le_right δ0 (by nlinarith)).trans hε.le
-  have finsuppStrictBound : ∀ l, 0 < w l := fun l => one_pos.trans_le (hw l).1
+  have argumentInProof_399 : ∀ l, 0 < w l := fun l => one_pos.trans_le (hw l).1
   have e : (((Matrix.of Z).det : ℤ) : ℝ) = (∏ l, w l) * (Matrix.of fun l => y (σ l)).det := by
     rw [Int.cast_det, ← Matrix.det_mul_row]
     exact congrArg _ (Matrix.ext fun i j => ((mul_comm _ _).trans (hZImpl i j)).symm)
   have z1Impl : (1 : ℝ) ≤ |(((Matrix.of Z).det : ℤ) : ℝ)| := by
-    exact_mod_cast Int.one_le_abs (Int.cast_ne_zero.1 (e ▸ mul_ne_zero (prod_pos fun l _ => finsuppStrictBound l).ne' d0))
+    exact_mod_cast Int.one_le_abs (Int.cast_ne_zero.1 (e ▸ mul_ne_zero (prod_pos fun l _ => argumentInProof_399 l).ne' d0))
   have b : |(Matrix.of fun l => y (σ l)).det| ≤ 2 ^ Fintype.card μ * (Fintype.card μ ^ Fintype.card μ *
       (2 ^ Fintype.card μ * δ ^ Fintype.card μ)) := by
     have := (Matrix.detRowAlternating (n := μ) (R := ℝ)).map_add_univ v fun l => y (σ l) - v l
@@ -72,9 +72,9 @@ theorem topSubmodule_5 : CardFiniteDimensionalCondition := by
       rw [prod_piecewise, prod_const, prod_const, ← pow_mul, card_univ_diff]
       exact mul_le_mul (pow_le_pow_right₀ one_le_two (card_le_univ _)) (pow_le_pow_of_le_one δ0 naturalInProof_38 (by omega))
         (by positivity) (by positivity)
-  rw [e, abs_mul, abs_of_pos (prod_pos fun l _ => finsuppStrictBound l)] at z1Impl
+  rw [e, abs_mul, abs_of_pos (prod_pos fun l _ => argumentInProof_399 l)] at z1Impl
   refine (pow_lt_one₀ (by positivity) hε h0.ne').not_ge (z1Impl.trans ((mul_le_mul (b := ∏ _l : μ, U)
-    (by gcongr with l; exacts [fun l _ => (finsuppStrictBound l).le, (hw l).2]) b (abs_nonneg _) (by positivity)).trans_eq ?_))
+    (by gcongr with l; exacts [fun l _ => (argumentInProof_399 l).le, (hw l).2]) b (abs_nonneg _) (by positivity)).trans_eq ?_))
   rw [prod_const, card_univ, show (4 : ℝ) = 2 * 2 by norm_num]
   simp only [mul_pow]
   ring

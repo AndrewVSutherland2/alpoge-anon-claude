@@ -20,8 +20,8 @@ open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingMod
 open PureShimura.LT.A (B fderivIdentityEvalEq adjoinEqA matrixInProof_49 mulVecDotProductEq_8 mulIdentity_14 singleIdentity_12 mulVecDotProductEq_4 comapIdentityIffSubmodule)
 open PureShimura.matrixInProof_3.TopAdjoinIUnionTheory (integralBoundLeLinearMap integralBoundIff valueEqZero_49 aevalIff_2)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff castInProof injectiveMatrix existsElimInl existsElimInl_2 HdImpl ExpSymYData Pair subalgebraInProof_9 fromBlocksIdentity degreeOfEqMinpoly expSym_3)
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 castRingHomEq_3)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl idealEqFinrank)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 castRingHomEq_3)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank)
 open PureShimura.Top.U (mvPolynomialIdentity_22)
 
 variable {n m N p : ℕ} {L : LieLattice n}
@@ -170,8 +170,8 @@ end SubringAddSubgroupToAddSubgroupMem
 variable {D D₁ : Dt} {c : MatrixMvPolynomialCondition D.n ℝ} {𝔱 U : CoeffConstantZeroCondition D.n}
 def ValuationCondition (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) (W : Submodule ℤ (MatrixMvPolynomialCondition D.n ℤ)) : Prop := (∀ x ∈ W, ∀ y ∈ W, ad D.L ℤ x *ᵥ y ∈ W) ∧
   (∀ a, (∀ y ∈ D.X, HdImpl D y (zeroLocusGt a)) → a ∈ W) ∧ ∀ U h x, ValuationPrimesFinrankCondition c 𝔱 U → zeroLocusGt h ∈ 𝔱 → zeroLocusGt x ∈ U → ad D.L ℤ h *ᵥ x ∈ W
-def GeneralPositionImpl (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) (d : ℕ) : Prop := ∀ W, ValuationCondition c 𝔱 W → ∀ i, (d : ℤ) • (Pi.single i 1 : MatrixMvPolynomialCondition D.n ℤ) ∈ W
-theorem gen (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (b : ContainsSpecialLinearImpl D c 𝔱) : ∃ d, 0 < d ∧ GeneralPositionImpl c 𝔱 d := by
+def ContainsScaledLattice (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) (d : ℕ) : Prop := ∀ W, ValuationCondition c 𝔱 W → ∀ i, (d : ℤ) • (Pi.single i 1 : MatrixMvPolynomialCondition D.n ℤ) ∈ W
+theorem gen (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (b : IsAdaptedMaximalAbelian D c 𝔱) : ∃ d, 0 < d ∧ ContainsScaledLattice c 𝔱 d := by
   let W₀ := sInf {W | ValuationCondition c 𝔱 W}
   have g : ValuationCondition c 𝔱 W₀ := ⟨fun x u y v => Submodule.mem_sInf.2 fun W k => k.1 x (Submodule.mem_sInf.1 u W k) y
     (Submodule.mem_sInf.1 v W k), fun a u => Submodule.mem_sInf.2 fun W k => k.2.1 a u,
@@ -198,7 +198,7 @@ theorem gen (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (b : Contain
   exact W.smul_mem _ (w W k (u i))
 
 section
-variable (b : ContainsSpecialLinearImpl D c 𝔱) (s : ∀ a ∈ 𝔱, ∀ x ∈ U, ad D.L ℚ a *ᵥ x ∈ U)
+variable (b : IsAdaptedMaximalAbelian D c 𝔱) (s : ∀ a ∈ 𝔱, ∀ x ∈ U, ad D.L ℚ a *ᵥ x ∈ U)
 include b s
 theorem mulEqSubring {W : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ)} (h0 : integralBound 𝔱 ≤ W) (h1 : ∀ x ∈ integralBound U, x ≠ 0 →
     (∀ f : FlipCondition D.n ℂ, (∀ t ∈ integralBound 𝔱, f * ad D.L ℂ t = ad D.L ℂ t * f) → ∃ r : ℂ, r • x = f *ᵥ x) → x ∈ W) : integralBound U ≤ W := fun y u => by
@@ -226,7 +226,7 @@ theorem mvPolynomialIff {x} (u : x ∈ U) : α *ᵥ x ∈ U := by
   exact integralBoundIff.1 ((mvPolynomialIdentity_22 α x).subst (motive := (· ∈ integralBound U)) this)
 end
 
-theorem sumCongrDotProductSmulEq {v : valuationSubringInProof p} (pp : p.Prime) (p3Impl : Nat.Coprime 3 p) (b : ContainsSpecialLinearImpl D c 𝔱) {δ : FlipCondition D.n ℚ} (t : PrimrecPrimrecRelCondition v c 𝔱 δ) {a} (h : HdImpl D c a) :
+theorem sumCongrDotProductSmulEq {v : valuationSubringInProof p} (pp : p.Prime) (p3Impl : Nat.Coprime 3 p) (b : IsAdaptedMaximalAbelian D c 𝔱) {δ : FlipCondition D.n ℚ} (t : PrimrecPrimrecRelCondition v c 𝔱 δ) {a} (h : HdImpl D c a) :
     idealEqFinrank δ *ᵥ LT.A.idealEqFinrank a = LT.A.idealEqFinrank a := by
   obtain ⟨⟨j, -, hm, β, -, -, i, -⟩, f, ⟨k, A, e⟩, ty⟩ := t
   let H := aevalIff_2 (LinearMap.ker (B D.L (comapIdentity c)))
@@ -238,7 +238,7 @@ theorem sumCongrDotProductSmulEq {v : valuationSubringInProof p} (pp : p.Prime) 
   obtain ⟨P, hP⟩ := existsMatrix H
   have colIdentityMemValuationSubring : ∀ x, idealEqFinrank (isAlgebraicIff P) *ᵥ x ∈ integralBound H := LT.A.wMembership_3 fun j => by
     rw [← LT.A.singleIdentity_4]; exact (mvPolynomialIdentity_22 (isAlgebraicIff P) _).symm.subst (motive := (· ∈ integralBound H)) (integralBoundIff.2 (hP _).1)
-  have BinaryPolynomialImpl : ∀ x ∈ integralBound H, idealEqFinrank (isAlgebraicIff P) *ᵥ x = x := integralBoundLeLinearMap (V := LinearMap.eqLocus (idealEqFinrank (isAlgebraicIff P)).mulVecLin .id).2 fun a o =>
+  have argumentInProof_136 : ∀ x ∈ integralBound H, idealEqFinrank (isAlgebraicIff P) *ᵥ x = x := integralBoundLeLinearMap (V := LinearMap.eqLocus (idealEqFinrank (isAlgebraicIff P)).mulVecLin .id).2 fun a o =>
     (mvPolynomialIdentity_22 _ a).trans (congrArg _ ((hP a).2 o))
   have q : ∀ x, idealEqFinrank ((3 : ℚ)⁻¹ • ((δ - 1) * isAlgebraicIff P)) *ᵥ x = (3 : ℂ)⁻¹ • ((idealEqFinrank δ - 1) *ᵥ idealEqFinrank (isAlgebraicIff P) *ᵥ x) := fun x => by
     rw [mulVec_mulVec, ← smul_mulVec, ← singleIdentity_4, ← subIdentity_18, ← castEqMatrix]
@@ -251,7 +251,7 @@ theorem sumCongrDotProductSmulEq {v : valuationSubringInProof p} (pp : p.Prime) 
     rw [q] at w
     have u : x ∈ integralBound H := (Submodule.smul_mem_iff _ tendstoGtAtTop).1 (w ▸ Submodule.smul_mem _ _
       (mvPolynomialIffMatrix b s (fun t u => (F t u).2) (fun t u => (F t u).1) _ (colIdentityMemValuationSubring x)))
-    rw [BinaryPolynomialImpl x u, inv_smul_eq_iff₀ three_ne_zero, sub_mulVec, one_mulVec, sub_eq_iff_eq_add, smul_smul] at w
+    rw [argumentInProof_136 x u, inv_smul_eq_iff₀ three_ne_zero, sub_mulVec, one_mulVec, sub_eq_iff_eq_add, smul_smul] at w
     replace w : idealEqFinrank δ *ᵥ x = (3 * r + 1) • x := by rw [w, add_smul, one_smul]
     have n1 := ProdInductionNonemptyIsAlgebraicTheory.mvPolynomialIdentity (s := 0) b.1.1 hm.1 i x0 w ((logInProof_21 u).trans (zero_smul _ _).symm)
     have n2Impl := ty x 0 _ x0 (by rw [matrixMapSmulEq, smul_mulVec, show ad D.L ℂ (comapIdentity c) *ᵥ x = 0 from logInProof_21 u]; simp) w
@@ -262,7 +262,7 @@ theorem sumCongrDotProductSmulEq {v : valuationSubringInProof p} (pp : p.Prime) 
     exact ⟨(v.V.valuation_le_one_iff _).1 powBoundInProof_3, by linarith⟩
   have := mulEqSubring b s (W := LinearMap.ker (idealEqFinrank δ - 1).mulVecLin) (fun t u => (F t u).1) (fun x u x0 k => by
     obtain ⟨r, w⟩ := k _ fun t u => (F t u).2
-    have := z (b := 3⁻¹ * r) ⟨x, x0, by rw [q, BinaryPolynomialImpl x u, ← w, smul_smul]⟩
+    have := z (b := 3⁻¹ * r) ⟨x, x0, by rw [q, argumentInProof_136 x u, ← w, smul_smul]⟩
     exact w.symm.trans (by rw [(mul_eq_zero.1 this).resolve_left (by norm_num), zero_smul]))
       (integralBoundIff (u := a).2 ((LT.A.comapIdentityIdentity_3 c (isAdicCompleteIdeal a)).symm.trans ((congrArg comapIdentity h).trans (funext fun _ => Complex.ofReal_zero))))
   rwa [LinearMap.mem_ker, mulVecLin_apply, sub_mulVec, one_mulVec, sub_eq_zero] at this
@@ -286,7 +286,7 @@ theorem continuousLinearMapProj (D : Dt) : ∃ E, subalgebraMatrix D E ∧ (∀ 
   exact Submodule.span_le (p := LinearMap.ker (((B D.L x).restrictScalars ℝ) ∘ₗ (Algebra.linearMap ℝ ℂ).compLeft (Fin D.n))).2
     (fun y t => (mulVecDotProductEq _ _).trans (neg_eq_zero.2 (h y t))) (subIdentity_4.2 _).1
 
-theorem sMemEval (J : SubringAddSubgroupToAddSubgroupMem) (b : ContainsSpecialLinearImpl D c 𝔱) {d : ℕ} (G : GeneralPositionImpl c 𝔱 d) {u : FlipCondition D.n ℤ} (hN : (N : ℂ) ∈ J.I)
+theorem sMemEval (J : SubringAddSubgroupToAddSubgroupMem) (b : IsAdaptedMaximalAbelian D c 𝔱) {d : ℕ} (G : ContainsScaledLattice c 𝔱 d) {u : FlipCondition D.n ℤ} (hN : (N : ℂ) ∈ J.I)
     (wf : ∀ a, expSym N (u * ad D.L ℤ a) (ad D.L ℤ (u *ᵥ a) * u) ∧ ((∀ y ∈ D.X, HdImpl D y (zeroLocusGt a)) → ∀ i, (N : ℤ) ∣ (u *ᵥ a - a) i))
     {g E : FlipCondition D.n ℂ} (hg : MvPolynomialIsHomogeneousCondition D.L g) (ce : subalgebraMatrix D E) (zMod_11 : ∀ i j, E i j ∈ J.O)
     (fx : ∀ a, (∀ y ∈ D.X, HdImpl D y (zeroLocusGt a)) → E *ᵥ adjoinEqA a = adjoinEqA a ∧ g *ᵥ adjoinEqA a = adjoinEqA a)

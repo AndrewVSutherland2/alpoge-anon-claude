@@ -10,12 +10,12 @@ open PureShimura PureShimura.Dt PureShimura.L Matrix Filter Topology
 open SiegelModularVarieties (matrixInProof_33 submoduleInProof_3)
 variable {D : Dt} {P γ : memPts D.n} {c c' : ℝ} {y : MatrixMvPolynomialCondition D.n ℝ} {n a b k : ℕ} {F : ℕ → ℕ}
 
-theorem polynomialIdentityEqFinrankBound (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (h : D.KillingFormToSubmoduleCondition P c y) : D.KillingFormToSubmoduleCondition (γ * P) c (arithmeticAction γ y) := ⟨TorCondition.aevalMemO a h.1, h.2.imp fun χ w => by
+theorem polynomialIdentityEqFinrankBound (a : IsAut D.L D.y₀ γ) (h : D.KillingFormToSubmoduleCondition P c y) : D.KillingFormToSubmoduleCondition (γ * P) c (arithmeticAction γ y) := ⟨TorCondition.aevalMemO a h.1, h.2.imp fun χ w => by
   have i := (idealIdentityIdentity (R := ℝ) γ).1
   have k := (R.mapMatrixInProof a.1).isKillingDistinct i
   have t := (R.mapMatrixInProof a.1).matrixInProof_21 (y := y) i
   convert w using 1
-  change (idealIdentity ℝ (γ * P))ᵀ * -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L (matrixInProof_33 _ *ᵥ y)) * idealIdentity ℝ (γ * P) = (idealIdentity ℝ _)ᵀ * -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) * idealIdentity ℝ _
+  change (idealIdentity ℝ (γ * P))ᵀ * -(killingMatrix D.L ℝ * matrixInProof_21 D.L (matrixInProof_33 _ *ᵥ y)) * idealIdentity ℝ (γ * P) = (idealIdentity ℝ _)ᵀ * -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) * idealIdentity ℝ _
   rw [t, idealIdentityIdentity_2]
   nth_rewrite 2 [← k]
   simp only [transpose_mul, mul_neg, neg_mul, mul_assoc, matrixInProof_33]
@@ -63,7 +63,7 @@ theorem polynomialIdentity (g : submoduleCompletion F) (isSymmEqFromRows : LieSu
   have q3Impl : D.n * ((b * b) ^ (b + 1) * (b * b) ^ b) ≤ x :=
     (ValInvImpTheory.evalGtIdentity B (ValInvImpTheory.powIdentity_2 nb) (ValInvImpTheory.evalGtIdentity B (ValInvImpTheory.finrankEqSubmodule B q1Impl (ValInvImpTheory.ad B (j := 0) le_rfl b0Impl)) q2Impl)).trans logLeMul
   have q4Impl : (b * b) ^ b ≤ x := (ValInvImpTheory.up q2Impl).trans logLeMul
-  have auImpl : ∀ {M γ}, γ ∈ D.subMembership M → ArithmeticActionCondition_2 D.L D.y₀ γ := fun h => (((canonicalHeights D _).1 _).1 h).1
+  have auImpl : ∀ {M γ}, γ ∈ D.subMembership M → IsAut D.L D.y₀ γ := fun h => (((canonicalHeights D _).1 _).1 h).1
   have e1' := fun y m => (e1 y m).imp fun P u => relBound_49 (c' := 1 / r') u (by positivity) (by
     rw [mul_one_div, div_le_div_iff₀ r2 tendstoGtAtTop]; linarith)
   have e2' := mulBoundInProof_14 e2 (one_div_le_one_div_of_le tendstoGtAtTop (by linarith : (r : ℝ) ≤ r'))

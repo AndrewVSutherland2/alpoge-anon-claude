@@ -236,11 +236,11 @@ theorem finitePlaceLeInfinitePlace (ContainsSpecialLinearCharZero : BinaryPolyno
       field_simp
     rw [this, abs_div, abs_of_pos hs, div_lt_iff₀ hs]
     nlinarith
-  have hMvPolynomialEqZero_2 := hInvAntiIdentity _ hwa
-  rw [Real.dist_eq] at hMvPolynomialEqZero_2
+  have argumentInProof_415 := hInvAntiIdentity _ hwa
+  rw [Real.dist_eq] at argumentInProof_415
   have hEvalEqBy_6 : |P.eval a| / 2 ≤ |P.eval (u / v ^ (lam : ℝ))| := by
     have := abs_sub_abs_le_abs_sub (P.eval a) (P.eval (u / v ^ (lam : ℝ)))
-    rw [abs_sub_comm] at hMvPolynomialEqZero_2
+    rw [abs_sub_comm] at argumentInProof_415
     linarith
   have hFilterGtMvPolynomial : Polynomial.aeval (u / v ^ (lam : ℝ)) (cardGt_3 g lam ν) = P.eval (u / v ^ (lam : ℝ)) := by
     rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
@@ -260,9 +260,9 @@ theorem lamFinInf : ArithmeticDeductionCondition_7 := by
   have hE : (cardGt_3 f lam μ).map (algebraMap ℚ ℝ) ≠ 0 :=
     Polynomial.map_ne_zero (cardGtNeZero f lam μ hTop.2)
   obtain ⟨G, hG, hPrimeNatAbs⟩ := Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd _ hE a
-  have hPolynomialEqZero_2 : G.eval a ≠ 0 := fun h => hPrimeNatAbs (Polynomial.dvd_iff_isRoot.mpr h)
-  obtain ⟨EvalEvalCondition, hG0Impl, hLamLeRfl⟩ := pderivEqPolynomial_3 f lam μ a k G hG hPolynomialEqZero_2 k le_rfl
-  obtain ⟨submonoidInProof, hG1Impl, wInProof_3⟩ := cardGtEqPolynomial_4 f lam μ a hlam ha k G hG hPolynomialEqZero_2 k le_rfl
+  have argumentInProof_417 : G.eval a ≠ 0 := fun h => hPrimeNatAbs (Polynomial.dvd_iff_isRoot.mpr h)
+  obtain ⟨EvalEvalCondition, hG0Impl, hLamLeRfl⟩ := pderivEqPolynomial_3 f lam μ a k G hG argumentInProof_417 k le_rfl
+  obtain ⟨submonoidInProof, hG1Impl, wInProof_3⟩ := cardGtEqPolynomial_4 f lam μ a hlam ha k G hG argumentInProof_417 k le_rfl
   rw [Nat.sub_self, pow_zero, one_mul] at hG0Impl hG1Impl
   obtain ⟨padicAlgCl_21, c0, e0, hValueNonneg_22, hLam_62, hc0, he0, h0⟩ :=
     finitePlaceLeInfinitePlace ContainsSpecialLinearCharZero _ lam _ a ha (lamBound_63 f lam μ hTop.1 k) (by rw [hG0Impl]; exact hLamLeRfl)

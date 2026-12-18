@@ -53,13 +53,13 @@ structure BirationalData : Prop where
   mvPolynomialDvdAeval : ∀ G G', Lift G G' → GenusDegreeLeCondition Monic G → CorollariesCondition_256 G'
 
 theorem BirationalData.valuationSubringInProof_22 (s : BirationalData) (degreeLeGenus : CharZeroTranscendentalCondition_3) (branch : MonicEvalEvalCondition) (rangeMemNonunits : LaurentSeriesMonicCondition)
-    (crossProductInProof : SquarefreeNatDegreeCondition) (fraction : MonicDegreeLeCondition) (meet : NumberFieldAevalIdentityCondition) {G : ℕ → ℕ} (h : ValuationCondition G) (zero : MvPolynomialCardCondition_15 G)
-    (count : NumberFieldLogHeightCondition_10 G) (high : ChainLiftValidData G NumberFieldGenusCondition) : ChainLiftValidData (jump^[3] G) CorollariesCondition_256 := by
-  have up : ∀ i {G'}, (∀ b, jump^[i + 1] G b ≤ G' b) → Lift (jump^[i] G) G' := fun i _ hG => ClosedConditionDimCondition.lift (i := 0)
+    (crossProductInProof : SquarefreeNatDegreeCondition) (fraction : MonicDegreeLeCondition) (meet : NumberFieldAevalIdentityCondition) {G : ℕ → ℕ} (h : IsGrowthFunction G) (zero : MvPolynomialCardCondition_15 G)
+    (count : NumberFieldLogHeightCondition_10 G) (high : HoldsAbove G NumberFieldGenusCondition) : HoldsAbove (jump^[3] G) CorollariesCondition_256 := by
+  have up : ∀ i {G'}, (∀ b, jump^[i + 1] G b ≤ G' b) → Lift (jump^[i] G) G' := fun i _ hG => JumpLift.lift (i := 0)
     ⟨h.valuationConditionEffectiveForm i, fun b => by rw [Function.iterate_one, ← Function.iterate_succ_apply' jump]; exact hG b⟩
-  have u₁ := up 0 (h.jumpLeRoot 1 0)
+  have u₁ := up 0 (h.jump_iterate_le_add 1 0)
   exact fun _ hG => s.mvPolynomialDvdAeval _ _ (up 2 hG) (s.monic (s.model branch rangeMemNonunits crossProductInProof fraction (s.line degreeLeGenus))
-    s.common _ _ (up 1 (h.jumpLeRoot 2 0)) (high _ (h.jumpLeRoot 0 1)) (s.arithmeticEffectiveForm_3 _ _ u₁ zero)
+    s.common _ _ (up 1 (h.jump_iterate_le_add 2 0)) (high _ (h.jump_iterate_le_add 0 1)) (s.arithmeticEffectiveForm_3 _ _ u₁ zero)
       (s.natDegreeLtOfLeOfLt s.common meet _ _ u₁ count))
 
 end Corollaries.IntegralPointsOnCurves.AlgOfSizeQuotOfSizeCondition

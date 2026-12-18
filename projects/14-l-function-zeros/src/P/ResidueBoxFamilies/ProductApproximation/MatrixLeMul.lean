@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ArtinLSeries.BoxShearEstimates
 
@@ -350,4 +350,4 @@ theorem matrixLeMul_7 (n h₀ : ℕ) {P : σ → MatrixInProof} (hP : ∀ α, (P
           simp only [Finset.mem_filter, Finset.mem_range] at hj ⊢
           exact hj.2).trans (Finset.card_range m).le
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

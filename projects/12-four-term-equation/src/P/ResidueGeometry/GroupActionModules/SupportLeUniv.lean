@@ -15,7 +15,7 @@ variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFi
 
 namespace SubfieldActSubgroupZModModulesData
 open Classical in
-def maxLeRange (D : ℕ) : VectorModPow p m → List (VectorModPow p m × PrimeFieldClosure p) → (mvPolynomialMatrix Ω)ˣ
+def maxLeRange (D : ℕ) : VectorModPow p m → List (VectorModPow p m × PrimeFieldClosure p) → (systemEndAlgebra Ω)ˣ
   | _, [] => 1
   | v, l :: 𝔴 => if h : l.2 = 0 then maxLeRange D v 𝔴 else
       ((X.mvPolynomialInProof_3 v).tor p D (Units.mk0 _ h))⁻¹ * (X.mvPolynomialInProof_3 (v + l.1)).tor p D (Units.mk0 _ h) * maxLeRange D (v + l.1) 𝔴
@@ -138,7 +138,7 @@ theorem valuationBound_47 {𝔴 mulIdentity_1576 : submoduleSubfieldSubfield_2 p
   obtain ⟨z', e, rfl⟩ := permIdentity Prod.fst h z rfl
   obtain ⟨c, hc⟩ := X.valuationBoundSubfieldNodup (𝔞 := cardLeMul z) (hHaSingleIdentity := cardLeMul z') (mapMapGt z ▸ nd) (valueNeZero_313 fun q hq => (hz q hq).1)
     (e.map _)
-  exact ⟨c, hc.mono fun D hD i => MatrixZModCondition.ofForall_2 (valuationBoundSubfieldNodup_3 X hπ (fun q hq => (hz q hq).2) D i)
+  exact ⟨c, hc.mono fun D hD i => OppositeFiltrationPair.ofForall_2 (valuationBoundSubfieldNodup_3 X hπ (fun q hq => (hz q hq).2) D i)
     (valuationBoundSubfieldNodup_3 X hπ (fun q hq => (hz q (e.mem_iff.2 hq)).2) D i) (hD i)⟩
 
 theorem valuationBound_38 (𝔴 : submoduleSubfieldSubfield_2 p m ι) : AtTopOfForallCondition (X.nlImpl 0) p (X.valuationBound_13 𝔴) := by
@@ -148,7 +148,7 @@ theorem valuationBound_38 (𝔴 : submoduleSubfieldSubfield_2 p m ι) : AtTopOfF
   have hφ := X.mvPolynomialInProof_304 hπ 0 f
   rw [map_zero, X.mvPolynomialIdentity_33] at hφ
   have hx := valuationBoundSubfieldNodup_3 X hπ (fun q hq => (hz q hq).2) D i
-  exact MatrixZModCondition.tendstoGtOfForall hφ hx hx (hD i f hf hp)
+  exact OppositeFiltrationPair.tendstoGtOfForall hφ hx hx (hD i f hf hp)
 end SubfieldActSubgroupZModModulesData
 
 end ArithmeticProofFramework.PrimePowerModules

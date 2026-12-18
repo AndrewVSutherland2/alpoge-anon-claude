@@ -5,8 +5,8 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.CoeffSingleMulAddNonemptyOfNeEmptyTheory
-open Arithmetic.MilnorWood.GenusImpl MvPolynomial HahnSeries
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CoeffSingleMulAddNonemptyOfNeEmptyTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms MvPolynomial HahnSeries
 
 variable {R : Type} [CommRing R]
 
@@ -174,4 +174,4 @@ theorem qEqZero_2 {a b : ℕ} {y z : R⸨X⸩} (hy : CoeffCondition_2 a y) (hz :
   · intro m' hm' hNeInProof
     exact absurd (hinj (Finset.mem_filter.1 hm').1 hm ((Finset.mem_filter.1 hm').2.trans hmax)) hNeInProof
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.CoeffSingleMulAddNonemptyOfNeEmptyTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CoeffSingleMulAddNonemptyOfNeEmptyTheory

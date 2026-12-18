@@ -19,7 +19,7 @@ theorem mulIdentity_18 (a : SubmoduleFrameSubalgebraEmbGraphData) {γ γ' : Sieg
     valuationStrictBound (γ' * γ) (δ' * δ) x = valuationStrictBound γ' δ' (valuationStrictBound γ δ x) := Prod.ext (OptimalSubvarieties.arithmeticActionIdentity a.G a.l h h' hx.1) (arithmeticActionIdentity_89 _ _ _)
 theorem subringEqNorm (a : SubmoduleFrameSubalgebraEmbGraphData) {γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r)} (h : OptimalSubvarieties.baseVarInProof γ) (δ : memPts B.D.n) {x : B.P r} (hx : x ∈ B.X r) :
     valuationStrictBound γ⁻¹ δ⁻¹ (valuationStrictBound γ δ x) = x := by rw [← mulIdentity_18 a h (OptimalSubvarieties.baseVarInProof_3 a.l h) _ _ hx, inv_mul_cancel, inv_mul_cancel, nIdentity_2]
-theorem subMembershipLePow (lv : F.CanonicalHeightsImpl) (D : Dt) {M' : ℕ} (h : M' ∣ M) : D.subMembership M ≤ D.subMembership M' := fun γ u =>
+theorem subMembershipLePow (lv : F.MemCongruenceSubgroupIff) (D : Dt) {M' : ℕ} (h : M' ∣ M) : D.subMembership M ≤ D.subMembership M' := fun γ u =>
   ((lv D M').1 γ).2 ⟨(((lv D M).1 γ).1 u).1, fun i j => (Int.natCast_dvd_natCast.2 h).trans ((((lv D M).1 γ).1 u).2 i j)⟩
 theorem xMembership {W : Set (B.P r)} {x : B.P r} (h : x ∈ W) : x ∈ fixedFieldMemIcc M W := ⟨1, one_mem _, 1, one_mem _, x, h, (nIdentity_2 x).symm⟩
 theorem lieSubset {W W' : Set (B.P r)} (h : W ⊆ W') : fixedFieldMemIcc M W ⊆ fixedFieldMemIcc M W' := fun _ ⟨γ, a, δ, b, x, c, e⟩ => ⟨γ, a, δ, b, x, h c, e⟩

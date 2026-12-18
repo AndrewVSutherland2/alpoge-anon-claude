@@ -68,13 +68,13 @@ private theorem logLeJ {J t : ℝ} {k X : ℕ} (ht : 186 ≤ t) (hk1Impl : 1 ≤
       (by positivity)
     have a4Impl : w ^ 2 ≤ w ^ 10 := pow_le_pow_right₀ hw1 (by norm_num)
     nlinarith
-  have differentiableOnEqExp : Real.log (2 * k * X) ≤ t :=
+  have argumentInProof_397 : Real.log (2 * k * X) ≤ t :=
     (Real.log_le_log (by positivity) (hValuePos_35 ▸ hargImpl)).trans hLogIdentity_9
   have hLogNonneg : 0 ≤ Real.log (2 * k * X) := Real.log_nonneg (by nlinarith)
   have hPowEqPowLePowLeft_27 : (X : ℝ) ^ 2 ≤ w ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hX 2
   have hPowIdentity_11 : w ^ 3 ≤ w ^ 10 := pow_le_pow_right₀ hw1 (by norm_num)
   calc 186 * (X : ℝ) ^ 2 * Real.log (2 * k * X) ≤ t * w ^ 2 * t :=
-        mul_le_mul (mul_le_mul ht hPowEqPowLePowLeft_27 (by positivity) (by linarith)) differentiableOnEqExp hLogNonneg (by positivity)
+        mul_le_mul (mul_le_mul ht hPowEqPowLePowLeft_27 (by positivity) (by linarith)) argumentInProof_397 hLogNonneg (by positivity)
     _ = t ^ 2 * w ^ 2 := by ring
     _ ≤ w * w ^ 2 := mul_le_mul_of_nonneg_right ht2Impl (sq_nonneg w)
     _ = w ^ 3 := by ring

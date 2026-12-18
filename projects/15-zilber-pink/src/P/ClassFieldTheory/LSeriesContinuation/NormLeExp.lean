@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -278,4 +278,4 @@ theorem weakFEPairInProof.normLeExp_29 (P : WeakFEPair ℂ)
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

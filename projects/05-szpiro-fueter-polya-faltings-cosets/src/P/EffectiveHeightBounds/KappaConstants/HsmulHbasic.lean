@@ -72,9 +72,9 @@ theorem hsmulHbasic (hMN : LinearIndependentSubgroupCondition) (hPCImpl : Number
   have hXne : X ≠ 0 := by rw [hXIdentity_7]; exact smul_ne_zero hμ hξ
   have hSubmoduleSubfieldIdentity_2 : affineHeight X = affineHeight ξ := by rw [hXIdentity_7]; exact hsmulImpl F N ξ μ hμ
   obtain ⟨j₁, j₂, hj, hX1, hHLeAdd⟩ := hPCImpl N F hN X hXne
-  have hValueEqZero_25 : subgroupInProof_22 y j₁ ≠ 0 := fun h => hX1 (by simpa [h] using (hSubgroupIdentity_3 j₁).symm)
+  have argumentInProof_424 : subgroupInProof_22 y j₁ ≠ 0 := fun h => hX1 (by simpa [h] using (hSubgroupIdentity_3 j₁).symm)
   obtain ⟨a, cc, g, s₀, t₀, M₀, jjImpl, hjj, hM0Impl, hHnorm_2, hr1, hr2Impl, hrootsInProof_8, hcc, heightLeFinrank, hg, hnorm⟩ :=
-    hP d F hd (subgroupInProof_22 y j₁) (subgroupInProof_22 y j₂) hValueEqZero_25
+    hP d F hd (subgroupInProof_22 y j₁) (subgroupInProof_22 y j₂) argumentInProof_424
   have pairInProof_27 : (![((subgroupInProof_22 y j₁ : 𝓞 F) : F), ((subgroupInProof_22 y j₂ : 𝓞 F) : F)] : Fin 2 → F) = ![X j₁, X j₂] := by
     rw [hSubgroupIdentity_3, hSubgroupIdentity_3]
   obtain ⟨H, hH⟩ : ∃ H, H = affineHeight (![X j₁, X j₂] : Fin 2 → F) := ⟨_, rfl⟩
@@ -228,7 +228,7 @@ theorem hsmulHbasic (hMN : LinearIndependentSubgroupCondition) (hPCImpl : Number
   have hg0 : g ≠ 0 := by
     rintro rfl
     rw [zero_mul] at hr1
-    exact mul_ne_zero (Int.cast_ne_zero.2 hM0Impl) hValueEqZero_25 hr1
+    exact mul_ne_zero (Int.cast_ne_zero.2 hM0Impl) argumentInProof_424 hr1
   refine ⟨j₁, j₂, jjImpl, M₀, a, cc, g, s₀, t₀, H / J, ?_⟩
   exact
     { valueNeZero_11 := hj

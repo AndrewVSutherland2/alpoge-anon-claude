@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.PlaceShiftAndCarryDigits
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective

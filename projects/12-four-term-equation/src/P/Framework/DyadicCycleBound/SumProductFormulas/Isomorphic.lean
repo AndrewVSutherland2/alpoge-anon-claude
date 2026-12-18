@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules2
+public import P.Framework.DyadicCycleBound.SumProductFormulas.Pi2
 
 @[expose] public section
 
@@ -33,7 +33,7 @@ lemma MatrixPosCardBitsData.mono {ac : Bool → ValuationSubringValuationConditi
 
 variable {ac : X → Bool → ValuationSubringValuationCondition → Prop} {Pl : Fin (J + 1) → Type} [∀ j, Fintype (Pl j)]
 
-lemma MvPolynomialSubringCondition.isomorphicImpl {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
+lemma MvPolynomialSubringCondition.unique {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
   have k : ∀ i j, MvPolynomialSubringCondition γ ac i v → MvPolynomialSubringCondition γ ac j v → j ≤ i := fun i j a b => not_lt.1 fun l =>
     b.2.resolve_left (by omega) (a.1.mono (by omega))
   exact (k _ _ hj hi).antisymm (k _ _ hi hj)
@@ -71,7 +71,7 @@ lemma equivFinIdentity_2 (hγ : 1 ≤ γ) (h1 : card ValuationSubringValuationCo
   refine ⟨⟨j, (Fintype.equivFin _).symm ⟨_, (cardLtCardEquivFinLt hj).trans_le hcap⟩⟩, canonicalHeightsIff.2 ⟨hj, by simp⟩, ?_⟩
   rintro ⟨i, p⟩ h
   obtain ⟨hi, hp⟩ := canonicalHeightsIff.1 h
-  obtain rfl : i = j := Fin.ext (hi.isomorphicImpl hj)
+  obtain rfl : i = j := Fin.ext (hi.unique hj)
   exact congrArg _ ((Equiv.eq_symm_apply _).2 (Fin.ext hp.symm))
 
 lemma submoduleGtEquivFin {N q σ : ℕ} [Fact (2 ≤ q)] (ac : (R → F) → X → Bool → ValuationSubringValuationCondition → Prop) (polynomialMvPolynomial_3 : (R → F) → X → ValuationSubringValuationCondition → V → F)
@@ -88,7 +88,7 @@ lemma submoduleGtEquivFin {N q σ : ℕ} [Fact (2 ≤ q)] (ac : (R → F) → X 
     (fun b => adjoinEqTop (ac κ y.1 b y.2.1)) fun o => o.elim 1 (polynomialMvPolynomial_3 κ y.1 y.2.1)) (by
       rintro ⟨v, j, b | _ | k⟩
       exacts [ha .., (submoduleInProof_4.submoduleGt_11 Empty.elim fun _ => 1).le (by simp; omega) fun _ => rfl, hvImpl ..])
-  have g2 := g1.comp (submoduleInProof_4.productSubmodules fun y : X × Bool => submoduleInProof_4.submoduleGtAct (σ := σ) (n := 2 ^ J * γ + 1) (by omega)
+  have g2 := g1.comp (submoduleInProof_4.pi fun y : X × Bool => submoduleInProof_4.submoduleGtAct (σ := σ) (n := 2 ^ J * γ + 1) (by omega)
     (fun j => (y.1, j, .inl y.2)) fun j k => (y.1, j, .inr k))
   have continuousLinearMapInProof := g2.comp (submoduleInProof_4.submoduleCard_2 (s := 256) (g := fun x (y : X × (Fin (J + 1) ⊕ Bool × Fin (2 ^ J * γ + 1) × V)) =>
     y.2.elim (fun j : Fin (J + 1) => adjoinEqTop ((∀ b, x ((y.1, b), (Fin.mk _ (hc j (by omega) b)), none) = 0) ∧
@@ -99,7 +99,7 @@ lemma submoduleGtEquivFin {N q σ : ℕ} [Fact (2 ≤ q)] (ac : (R → F) → X 
         (Fin.mk _ (hc (j - 1) (by omega) z.2)), none)) fun x => adjoinEqTop ((∀ b, x (true, b) = 0) ∧
         (j.1 = 0 ∨ ¬ ∀ b, x (false, b) = 0))
     · exact (submoduleInProof_4.submoduleGt_11 (fun _ : Unit => _) fun x => x ()).le (by simp) fun _ => rfl))
-  have subgroupInProof_2 := continuousLinearMapInProof.comp (submoduleInProof_4.productSubmodules fun j : Fin (J + 1) => submoduleInProof_4.submoduleGtAct (σ := σ) (n := N) (by omega)
+  have subgroupInProof_2 := continuousLinearMapInProof.comp (submoduleInProof_4.pi fun j : Fin (J + 1) => submoduleInProof_4.submoduleGtAct (σ := σ) (n := N) (by omega)
     (fun v => (v, .inl j)) fun v k => (v, .inr k))
   have decayLog := subgroupInProof_2.comp (submoduleInProof_4.submoduleCard_2 fun y : (Σ j, Pl j) × Bool × Fin (2 ^ J * γ + 1) × V => submoduleInProof_4.submoduleGt_11
     (fun _ : Unit => (y.1.1, (Fintype.equivFin _ y.1.2).castLE (h2 _), y.2)) fun x => x ())

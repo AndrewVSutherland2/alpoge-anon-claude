@@ -120,7 +120,7 @@ theorem powEqMul_105 (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) K} 
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [MeasureTheory.integral_const_mul, MeasureTheory.integral_indicator_const _ measurableSet_Ici,
     L2Filtration.rankMeasure_Ici_eq_val_step, smul_eq_mul, mul_one, FiniteMassSubmoduleSystem.subCardEq]
-  have hstepImpl : x.step (κ * ((i : ℝ) - intermediateFieldFrame - θ)) = (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).supportMemIdeal g q :=
+  have hstepImpl : x.step (κ * ((i : ℝ) - intermediateFieldFrame - θ)) = (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).truncComap g q :=
     IsL2Filtration.stepEqApp _ _
   rw [hstepImpl, BinaryForms.SaturatedFamily.mulIdentity_17 _ hg]
   simp only [stepInProof_8]

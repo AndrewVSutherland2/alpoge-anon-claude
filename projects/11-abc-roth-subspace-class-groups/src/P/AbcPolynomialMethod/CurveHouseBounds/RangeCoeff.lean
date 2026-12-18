@@ -51,12 +51,12 @@ theorem gDvdRangeCoeff_2 {G u : K[X][X]} (hP : Prime G) (hg : ¬ G ∣ derivativ
   set g := derivative G
   have hu : G ∣ g * derivationMvPolynomial_2 G u - ((1 : ℕ) : K[X][X]) * u * derivationMvPolynomial_2 G g := by
     simpa using hD
-  have hEvalEqZero : G ∣ g * derivationMvPolynomial_2 G g - ((1 : ℕ) : K[X][X]) * g * derivationMvPolynomial_2 G g := by
+  have argumentInProof_411 : G ∣ g * derivationMvPolynomial_2 G g - ((1 : ℕ) : K[X][X]) * g * derivationMvPolynomial_2 G g := by
     simp
   have hy : ∀ i ∈ Finset.range (N + 1), G ∣ g * derivationMvPolynomial_2 G (u ^ i * g ^ (N - i)) -
       (N : K[X][X]) * (u ^ i * g ^ (N - i)) * derivationMvPolynomial_2 G g := by
     intro i hi
-    have h := gDvdDerivative_2 (gDvdDerivative_3 hu i) (gDvdDerivative_3 hEvalEqZero (N - i))
+    have h := gDvdDerivative_2 (gDvdDerivative_3 hu i) (gDvdDerivative_3 argumentInProof_411 (N - i))
     rwa [Nat.add_sub_cancel' (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))] at h
   have hδ : G ∣ derivationMvPolynomial_2 G (rangeCoeff_10 N u g Q) := by
     obtain ⟨k, hk⟩ := hQ

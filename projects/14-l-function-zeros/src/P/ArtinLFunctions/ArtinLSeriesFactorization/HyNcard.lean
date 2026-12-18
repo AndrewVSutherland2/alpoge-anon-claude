@@ -5,7 +5,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PowIffInertia
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+namespace ArtinLSeries.LogEulerProduct.GalIsPrimeTheory
 
 open NumberField IsDedekindDomain
 
@@ -67,4 +67,4 @@ theorem hyNcard [IsGalois K L] [IsGalois K M]
     · change (Q, g' * (ℓ Q)⁻¹ * ℓ Q) = (Q, g')
       rw [inv_mul_cancel_right]
 
-end ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+end ArtinLSeries.LogEulerProduct.GalIsPrimeTheory

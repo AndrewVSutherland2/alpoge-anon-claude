@@ -382,7 +382,7 @@ theorem hstrictPullbackRangeConst_3 {cr : ℕ → ℕ → ℕ → ℕ} (hrk : Nu
       ((Nat.sub_le _ _).trans (Nat.sub_le _ _)))
     hLogIdentity_119 (fun i m => by have := logLeAdd_14 hSubMemIdeal hstrictPullback.a1 hIsHomogeneousIdentity_4 hΛ rangeConst hValueEqZero_28 hSumIdentity_3 hclImpl i m; linarith)
   set l : ℝ := (cr a N d : ℝ) * (1 + L) with hl
-  have hAlgebraMapNeZero : 0 ≤ l := by positivity
+  have argumentInProof_405 : 0 ≤ l := by positivity
   have hentry : ∀ P : MvPolynomial (Fin 2) (𝓞 F), ∀ n, P.IsHomogeneous n →
       (∀ m, Real.log (max 1 (house ((P.coeff m : 𝓞 F) : F))) ≤ l) →
       ∀ k, Real.log (max 1 (house (((mvPolynomialPolynomial_5 P).coeff k : 𝓞 F) : F))) ≤ l := by
@@ -401,18 +401,18 @@ theorem hstrictPullbackRangeConst_3 {cr : ℕ → ℕ → ℕ → ℕ} (hrk : Nu
       split_ifs
       · exact hentry _ _ hDerivativeEqIsHomogeneous hDerivativeIdentity_10 _
       · rw [logEqZero_3]
-        exact hAlgebraMapNeZero
+        exact argumentInProof_405
     | right j =>
       simp only [hA, matrixInProof_245, Matrix.of_apply, addCasesInProof, Fin.addCases_right]
       rw [Polynomial.coeff_X_pow_mul']
       split_ifs
       · exact hentry _ _ hMvPolynomialIdentity_79 hMapMulDistinct _
       · rw [logEqZero_3]
-        exact hAlgebraMapNeZero
-  obtain ⟨E₁, hCoeffMemExpBound, hAddBound_38, hHouse_16⟩ := hrk d F hd (e + D) (e + D) A l hAlgebraMapNeZero hAb
+        exact argumentInProof_405
+  obtain ⟨E₁, hCoeffMemExpBound, hAddBound_38, hHouse_16⟩ := hrk d F hd (e + D) (e + D) A l argumentInProof_405 hAb
   set A₀ : Matrix (Fin 1) (Fin 1) (𝓞 F) := Matrix.of fun _ _ => (mvPolynomialPolynomial_5 (mvPolynomialInProof_112 matrixSubmoduleZMod (derivative matrixSubmoduleZMod))).coeff D
     with hA₀
-  obtain ⟨E₂, monicInProof_35, naturalInProof_80, hHentry_2⟩ := hrk d F hd 1 1 A₀ l hAlgebraMapNeZero (fun _ _ => hentry _ _ hDerivativeEqIsHomogeneous hDerivativeIdentity_10 D)
+  obtain ⟨E₂, monicInProof_35, naturalInProof_80, hHentry_2⟩ := hrk d F hd 1 1 A₀ l argumentInProof_405 (fun _ _ => hentry _ _ hDerivativeEqIsHomogeneous hDerivativeIdentity_10 D)
   refine ⟨E₁ * E₂, mul_ne_zero hCoeffMemExpBound monicInProof_35, ?_, ?_⟩
   ·
     have hw : (1 : ℝ) ≤ 1 + Λ := by linarith

@@ -51,7 +51,7 @@ theorem optionEquivLeftEqZero {u : ι → L} {a : L} (i : IsIntegral (Algebra.ad
 theorem isIntegralAdjoin {s : Set L} {a : L} (h : a ∈ s) : IsIntegral (Algebra.adjoin k s) a :=
   isIntegral_algebraMap (x := (⟨a, Algebra.subset_adjoin h⟩ : Algebra.adjoin k s))
 variable [CharZero k]
-theorem nonnegativeInProof (n : ℕ) : ∀ (σ : Type) [Fintype σ] (p : σ → MvPolynomial κ k), card σ ≤ n → (∀ i, (p i).totalDegree ≤ 1) →
+theorem exists_algebraicIndependent_linear (n : ℕ) : ∀ (σ : Type) [Fintype σ] (p : σ → MvPolynomial κ k), card σ ≤ n → (∀ i, (p i).totalDegree ≤ 1) →
     (∀ l, IsIntegral (Algebra.adjoin k (range fun i => aeval w (p i))) (w l)) → ∃ (σ : Type) (_ : Fintype σ) (p : σ → MvPolynomial κ k),
       card σ ≤ n ∧ (∀ i, (p i).totalDegree ≤ 1) ∧ (∀ l, IsIntegral (Algebra.adjoin k (range fun i => aeval w (p i))) (w l)) ∧
         AlgebraicIndependent k fun i => aeval w (p i) := by
@@ -72,8 +72,8 @@ theorem nonnegativeInProof (n : ℕ) : ∀ (σ : Type) [Fintype σ] (p : σ → 
         (isIntegralGtSub_2 _ j F e b q.1 q.2 t)) (i l)
   exact ⟨σ', _, p', c'.trans l.le, r⟩
 theorem valuationLePow : Bd (3 * T 0 g) ≤ T 8 g :=
-  have x : ∀ {j}, Le (j + 1) (T 0 g) (3 * T 0 g) := .mul .ackBound (.subInProof_2 le_rfl)
-  cMFieldProperties 7 0 (.mul x (.add (.pow (.pow x .ackBound) x) .ackBound))
+  have x : ∀ {j}, Le (j + 1) (T 0 g) (3 * T 0 g) := .mul .of_le_65536 (.subInProof_2 le_rfl)
+  le_T_of_tower_bound 7 0 (.mul x (.add (.pow (.pow x .of_le_65536) x) .of_le_65536))
 variable [Fintype σ] [Fintype τ] [Fintype κ] (F : AlgebraicIndependentCardCondition k g y w)
 include F
 omit [CharZero k] in
@@ -92,7 +92,7 @@ theorem mvPolynomialEqZero {p : σ → MvPolynomial κ k} (d : ∀ i, (p i).tota
   obtain ⟨S, i, n⟩ := algebraicIndependentLtCard F.1 h
   have := F.2.1
   have := xBound_2 0 g
-  have : 65536 ≤ T 0 g := containsSpecialLinear 0 g
+  have : 65536 ≤ T 0 g := isLarge_T 0 g
   have : card S ≤ card τ := Fintype.card_le_of_injective _ Subtype.val_injective
   obtain ⟨μ, o, b, e⟩ := lNeCard H hH (Sum.elim (fun t : S => X (.inl t)) fun i => rename .inr (p i)) (by
     rintro (t | i)
@@ -120,7 +120,7 @@ theorem vanishingIdealIff : CharZeroFamCondition := by
   refine ⟨fun P a n d o e => ?_, fun h => by simpa using mvPolynomialEqZero F (p := X) (by simp) (by omega) (by simpa using h)⟩
   obtain ⟨H, hH⟩ := polynomialNeEval F
   have := xBound_2 0 g
-  have : 65536 ≤ T 0 g := containsSpecialLinear 0 g
+  have : 65536 ≤ T 0 g := isLarge_T 0 g
   have c : ∀ {ι} (x : ι → L) (q : MvPolynomial ι k), aeval (Polynomial.C ∘ x) q = Polynomial.C (aeval x q) := fun x q =>
     (comp_aeval_apply x Polynomial.CAlgHom q).symm
   have c' : ∀ q : MvPolynomial τ k, aeval (fun o : Option τ => o.elim Polynomial.X (Polynomial.C ∘ y)) (rename some q) =
@@ -167,7 +167,7 @@ theorem qDvdA (F : AlgebraicIndependentCardCondition k g y w) {z : κ → Ω} (h
   rw [auxTerm, map_mul, ← comp_aeval_apply, s, zero_mul]
 theorem aevalEqZero_22 [IsAlgClosed Ω] (F : AlgebraicIndependentCardCondition k g y w) {z : κ → Ω} (h : ∀ P ∈ colLeSpan k w, P.totalDegree ≤ T 8 g → aeval z P = 0) : colLeSpan k w ≤ colLeSpan k z := by
   classical
-  obtain ⟨σ, _, p, c, d, i, a⟩ := nonnegativeInProof (w := w) _ κ X le_rfl (by simp) fun l => isIntegralAdjoin (k := k) ⟨l, aeval_X _ _⟩
+  obtain ⟨σ, _, p, c, d, i, a⟩ := exists_algebraicIndependent_linear (w := w) _ κ X le_rfl (by simp) fun l => isIntegralAdjoin (k := k) ⟨l, aeval_X _ _⟩
   choose M m e using fun l => optionEquivLeftEqZero (i l)
   obtain ⟨Z, hZImpl⟩ : ∃ Z : Finset (κ → Ω), ∀ x : κ → Ω, (∀ l, aeval (fun o : Option σ => o.elim (x l) fun i => aeval z (p i)) (M l) = 0) → x ∈ Z :=
     ⟨Fintype.piFinset fun l => ((optionEquivLeft k σ (M l)).map (aeval fun i => aeval z (p i) : _ →ₐ[k] Ω)).roots.toFinset, fun x o =>
@@ -192,16 +192,16 @@ theorem aevalEqZero_22 [IsAlgClosed Ω] (F : AlgebraicIndependentCardCondition k
 theorem aevalEqRange : SubringContainsSpecialLinear := fun k _ _ _ _ _ _ _ _ _ _ _ _ F Ω _ _ z h R n => (algebraMap Ω (AlgebraicClosure Ω)).injective
   (((comp_aeval_apply z (IsScalarTower.toAlgHom k Ω _) R).trans (aevalEqZero_22 F (fun P m d => (comp_aeval_apply z (IsScalarTower.toAlgHom k Ω _) P).symm.trans
     (by rw [h P m (boxInProof d), map_zero])) n)).trans (map_zero _).symm)
-theorem evalGt : CharZeroFamCondition_2 := by
+theorem exists_bounded_sum_mul_eq_one : CharZeroFamCondition_2 := by
   classical
   intro k L τ κ _ _ _ _ _ _ g y w F S h
   obtain ⟨s, a, b⟩ := (Submodule.fg_span_iff_fg_span_finset_subset (R := MvPolynomial κ k) {P ∈ colLeSpan k w | P.totalDegree ≤ T 8 g}).1
     (IsNoetherian.noetherian _)
-  obtain ⟨Q, d, e⟩ := open Arithmetic Arithmetic.V in PointsImpl.mvPolynomialEqD k κ (κ ⊕ s) (T 8 g) (Sum.elim (fun l => if l ∈ S then X l else 0) (·.1)) (by
+  obtain ⟨Q, d, e⟩ := open Arithmetic Arithmetic.V in ExplicitTowerBounds.mvPolynomialEqD k κ (κ ⊕ s) (T 8 g) (Sum.elim (fun l => if l ∈ S then X l else 0) (·.1)) (by
     rintro (l | P)
     · rw [Sum.elim_inl]
       split_ifs
-      exacts [(totalDegree_X _).trans_le (le_trans (by decide) (containsSpecialLinear 8 g)), Nat.zero_le _]
+      exacts [(totalDegree_X _).trans_le (le_trans (by decide) (isLarge_T 8 g)), Nat.zero_le _]
     · exact (a P.2).2) fun z => by
       by_contra! n
       obtain ⟨O, ξ, p, q⟩ := mvPolynomialIffValuation (aevalEqZero_22 F fun P m d => (Submodule.span_le (p := colLeSpan k z)).2 (fun P m => n (.inr ⟨P, m⟩))
@@ -210,11 +210,11 @@ theorem evalGt : CharZeroFamCondition_2 := by
       simpa [o] using (q _).1 ((p (X l)).2.trans (by simpa [m] using n (.inl l)))
   refine ⟨fun l => Q (.inl l), fun l => (d _).trans ?_, ?_⟩
   · unfold Arithmetic.PolynomialElimination.arithmeticInProof_41
-    have : card κ ≤ T 8 g := cardLeMinpoly 8 (by have := F.2.1; omega)
-    refine cMFieldProperties 22 8 ?_
+    have : card κ ≤ T 8 g := le_T_of_le 8 (by have := F.2.1; omega)
+    refine le_T_of_tower_bound 22 8 ?_
     rw [show ∀ M X : ℕ, (M + 2) * (X + 1) ^ (M + 2) = (M + 2) * ((X + 1) ^ M * (X + 1) * (X + 1)) from
       fun M X => by ring]
-    repeat' first | exact Le.subInProof_2 (by with_reducible first | assumption | rfl) | (apply Le.mvPolynomialOfNat; decide) | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow
+    repeat' first | exact Le.subInProof_2 (by with_reducible first | assumption | rfl) | (apply Le.of_le_65536'; decide) | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow
   · have := congrArg (aeval w) e
     rw [map_sum, Fintype.sum_sum_type, Finset.sum_eq_zero (s := (Finset.univ : Finset s)) fun P _ => by
       rw [map_mul, show aeval w (Sum.elim _ _ (.inr P)) = 0 from (a P.2).1, mul_zero]] at this

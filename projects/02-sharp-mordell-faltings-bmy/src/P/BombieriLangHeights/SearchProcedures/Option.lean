@@ -120,7 +120,7 @@ theorem lamGt_5 {J : β → Type} {f : α → β} (h : lamInProof f) (j : ∀ a,
 
 @[fun_prop] theorem computableGtNatAbs {f : α → ℤ} (hf : lamInProof f) : lamInProof fun a => (f a).natAbs := hf
 
-@[fun_prop] theorem primeLogbPrime {f : α → ℝ} (hf : lamInProof f) : lamInProof fun a => ⌈f a⌉₊ :=
+@[fun_prop] theorem natCeil {f : α → ℝ} (hf : lamInProof f) : lamInProof fun a => ⌈f a⌉₊ :=
   hf.lamInProof_14 fun a => Nat.ceil_mono (le_abs_self (f a))
 
 @[fun_prop] theorem mulIdentityNatAbs {f : α → ℝ} (hf : lamInProof f) : lamInProof fun a => |f a| := hf.lamInProof_14 fun _ => by simp [leCeilCeilLeEq_2]

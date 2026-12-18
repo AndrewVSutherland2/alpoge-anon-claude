@@ -36,7 +36,7 @@ theorem split (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData B.D) : �
       (fun p => congrFun (congrFun (symIdentity_2 m.1.1) p.1) p.2) (congrFun (c.bij.2 _ m.2).2.2))⟩⟩
 variable (a : SubmoduleFrameSubalgebraEmbGraphData)
 include a
-theorem denNeZero (h : OptimalSubvarieties.baseVarInProof γ) {T : Pt (g + r)} (m : T ∈ OptimalSubvarieties.detEqUniv g r) : (SiegelModularVarieties.den γ.1 T).det ≠ 0 := by
+theorem denNeZero (h : OptimalSubvarieties.baseVarInProof γ) {T : Pt (g + r)} (m : T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) : (SiegelModularVarieties.den γ.1 T).det ≠ 0 := by
   obtain ⟨-, γ₀, -, -, e, -⟩ := (a.l.extInProof_10 g r).2.2.1 γ h
   rw [(a.l.extInProof_8 g r).2.2.1 γ h, ← e]
   exact (((a.G.f.coeffX g).2.1 γ₀).2 _ m.2).1

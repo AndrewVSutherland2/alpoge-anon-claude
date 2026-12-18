@@ -102,7 +102,7 @@ theorem sMemEval : ∃ c : ℕ, ∀ (W : Submodule ℚ (Matrix n n ℚ)) U δ (l
       mul_mem' := by
         rintro _ _ ⟨b, i, hb, rfl⟩ ⟨b', i', hb', rfl⟩
         exact ⟨b * b', i + i', mul_ne_zero hb hb', by push_cast; ring⟩ }
-  obtain ⟨P, hP, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := Ideal.exists_le_prime_disjoint (Ideal.span {q}) S (Set.disjoint_left.2 (by
+  obtain ⟨P, hP, colIdentityMemValuationSubring, argumentInProof_136⟩ := Ideal.exists_le_prime_disjoint (Ideal.span {q}) S (Set.disjoint_left.2 (by
     rintro _ hs ⟨b, i, hb, rfl⟩
     obtain ⟨t, ht⟩ := Ideal.mem_span_singleton.1 hs
     refine hc (b + i) (hq _ ▸ Dvd.dvd.trans ⟨t _, congrFun ht _⟩ ?_)
@@ -125,7 +125,7 @@ theorem sMemEval : ∃ c : ℕ, ∀ (W : Submodule ℚ (Matrix n n ℚ)) U δ (l
   have tr : ∀ c v w, (v * w).trace c = (ev c v * ev c w).trace := fun c v w => by
     rw [← map_mul]
     exact AddMonoidHom.map_trace (Pi.evalRingHom (fun _ : ℕ => ℤ) c) _
-  have := mvPolynomialEqAdjoin P (fun b hb h => Set.disjoint_left.1 BinaryPolynomialImpl h ⟨b, 0, hb, by simp⟩)
+  have := mvPolynomialEqAdjoin P (fun b hb h => Set.disjoint_left.1 argumentInProof_136 h ⟨b, 0, hb, by simp⟩)
     (N := {w | ∀ c, isAdicCompleteIdeal (ev c w) ∈ W c}) (U := {u | ∀ c, ev c u ∈ U c})
     (fun a ha b hb c => by
       simp only [map_sub, map_mul]
@@ -151,7 +151,7 @@ theorem sMemEval : ∃ c : ℕ, ∀ (W : Submodule ℚ (Matrix n n ℚ)) U δ (l
       choose u hu hu' using fun c => (h c).ackMembership (hl c) (hU c) (hz c)
       exact (hP.mem_or_mem (key _ (H (existsCastSubmatrix u) hu) (δ * z i j) fun c => by
         rw [tr, hq]; exact hu' c i j)).resolve_left
-          fun h => Set.disjoint_left.1 BinaryPolynomialImpl h ⟨1, 1, one_ne_zero, by simp⟩)
+          fun h => Set.disjoint_left.1 argumentInProof_136 h ⟨1, 1, one_ne_zero, by simp⟩)
     (x := existsCastSubmatrix x) hx fun w hw => key0Impl _ fun c => tr c _ _ ▸ ht c _ (hw c)
   refine key1Impl (∑ r : n × n, (fun c => if p c = r then 1 else 0) * existsCastSubmatrix x r.1 r.2) (fun c => ?_)
     (sum_mem fun r _ => P.mul_mem_left _ (this _ _))

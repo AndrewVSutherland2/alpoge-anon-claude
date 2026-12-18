@@ -78,7 +78,7 @@ theorem mvPolynomialInProof_114 : ArithmeticValuationCondition_2 := by
   have hD := hB.2.degree L Ω t ht (J → Ω) (J → Ω) (J → Ω)
   let σ : Fin (Fintype.card J) ≃ J := (Fintype.equivFin J).symm
   choose c hc0 hcb using fun j b => (hl j).1 b
-  have hAlgebraMapNeZero : ∀ j b, l j b ≠ 0 := fun j b => by
+  have argumentInProof_405 : ∀ j b, l j b ≠ 0 := fun j b => by
     rw [← hcb j b]; exact (Valuation.ne_zero_iff _).mpr (hc0 j b)
   choose mvPolynomialCard_15 algebraicNumbersInr using fun j => (hl j).2.1
   have : ∀ j, FiniteDimensional L⟮t⟯ (mvPolynomialCard_15 j).1 := fun j => (mvPolynomialCard_15 j).2
@@ -92,10 +92,10 @@ theorem mvPolynomialInProof_114 : ArithmeticValuationCondition_2 := by
     have h := mvPolynomialInProof_114.mulIdentity_82 σ (fun _ : J => (1 : Ω)) a j
     rw [mul_one] at h; exact h
   have hValuationIff : ∀ j (b b' : FieldPointAbsoluteValueStrictData L t), FieldPointAbsoluteValueStrictData.ReadCondition N b b' → l j b = l j b' := fun j b b' h =>
-    mvPolynomialInProof_114.xEqY_22 (hAlgebraMapNeZero j b) (hAlgebraMapNeZero j b') (algebraicNumbersInr j b b' fun a ha => h a (hNle j ha))
+    mvPolynomialInProof_114.xEqY_22 (argumentInProof_405 j b) (argumentInProof_405 j b') (algebraicNumbersInr j b b' fun a ha => h a (hNle j ha))
   have gam_3 : SubmoduleSpanCondition_2 (wittVector_3 l) (⊤ : Submodule Ω (J → Ω)) := by
     refine ⟨fun b => ⟨_, _, mvPolynomialInProof_114.submoduleEqTop_2 σ (fun j => c j b) fun j => hc0 j b,
-      mvPolynomialInProof_114.univGt_12 σ b.1 (fun j => l j b) (fun j => c j b) (fun j => hAlgebraMapNeZero j b) fun j => hcb j b⟩,
+      mvPolynomialInProof_114.univGt_12 σ b.1 (fun j => l j b) (fun j => c j b) (fun j => argumentInProof_405 j b) fun j => hcb j b⟩,
       N, _, e₀, hSubmoduleEqTop, ?_, ?_⟩
     · intro γ b b' algebraMapInProof_147 a
       have hs : FieldPointAbsoluteValueStrictData.ReadCondition N b b' := fun x hx => by
@@ -109,8 +109,8 @@ theorem mvPolynomialInProof_114 : ArithmeticValuationCondition_2 := by
         fun j _ => (hl j).2.2
       refine ⟨a, ha, fun b hb => ?_⟩
       have h1 : ∀ j, l j b = 1 := fun j =>
-        mvPolynomialInProof_114.xEqY_22 (hAlgebraMapNeZero j b) one_ne_zero ((hab b hb j (Finset.mem_univ j)).trans valueEqZero_15.symm)
-      exact mvPolynomialInProof_114.univGt_12 σ b.1 (fun j => l j b) (fun _ => 1) (fun j => hAlgebraMapNeZero j b) fun j => by simp [h1]
+        mvPolynomialInProof_114.xEqY_22 (argumentInProof_405 j b) one_ne_zero ((hab b hb j (Finset.mem_univ j)).trans valueEqZero_15.symm)
+      exact mvPolynomialInProof_114.univGt_12 σ b.1 (fun j => l j b) (fun _ => 1) (fun j => argumentInProof_405 j b) fun j => by simp [h1]
   refine ⟨gam_3, ?_⟩
   have hli : LinearIndependent Ω e₀ := by
     have h : e₀ = fun i => Pi.basisFun Ω J (σ i) := by funext i; simp [e₀]
@@ -119,7 +119,7 @@ theorem mvPolynomialInProof_114 : ArithmeticValuationCondition_2 := by
   rw [hSubmoduleEqTop] at hdegImpl
   have hvol : ∀ b : FieldPointAbsoluteValueStrictData L t, logLeNatAbs (integralIdentity Ω (wittVector_3 l b) e₀) = -∑ j, logLeNatAbs (l j b) := by
     intro b
-    have appendInProof_8 := mvPolynomialInProof_114.univGt_12 σ b.1 (fun j => l j b) (fun j => c j b) (fun j => hAlgebraMapNeZero j b)
+    have appendInProof_8 := mvPolynomialInProof_114.univGt_12 σ b.1 (fun j => l j b) (fun j => c j b) (fun j => argumentInProof_405 j b)
       fun j => hcb j b
     have h := (hB.2.norm Ω (J → Ω) (J → Ω) b.1).integralIdentityEqProd _ _ _
       (Matrix.diagonal fun i => (c (σ i) b)⁻¹) appendInProof_8
@@ -130,7 +130,7 @@ theorem mvPolynomialInProof_114 : ArithmeticValuationCondition_2 := by
     rw [he] at h
     have h' : integralIdentity Ω (wittVector_3 l b) e₀ = b.1 (Matrix.diagonal fun i => (c (σ i) b)⁻¹).det := h
     rw [h', Matrix.det_diagonal, map_prod, prodEqSum _ _ fun i _ => by
-      rw [map_inv₀, hcb]; exact inv_ne_zero (hAlgebraMapNeZero _ b)]
+      rw [map_inv₀, hcb]; exact inv_ne_zero (argumentInProof_405 _ b)]
     simp only [map_inv₀, hcb, logInvEq, Finset.sum_neg_distrib]
     rw [Equiv.sum_comp σ (fun j => logLeNatAbs (l j b))]
   have hfunImpl : (fun b => logLeNatAbs (integralIdentity Ω (wittVector_3 l b) e₀)) = (-1 : ℝ) • ∑ j, fun b => logLeNatAbs (l j b) := by

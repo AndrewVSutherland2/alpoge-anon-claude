@@ -61,19 +61,19 @@ lemma submoduleEqInl {o : submoduleInProof_23} (h : ∃! p : X × Λ, st p.1 p.2
   · simp [submoduleInProof_242, submoduleInProof_250] at hq
 
 variable [Fintype D] [Fintype X] [Fintype Λ] [Fintype C]
-lemma equivPermLeSum : ∑ v, eighthPowerGapRatio (fun i : D × Bool × Fin z => i.2.2 < m i.1 (equivPerm_11 π i.1 i.2.1 v)) ≤ 2 * ∑ k, ∑ o, m k o := by
+lemma equivPermLeSum : ∑ v, countSatisfying (fun i : D × Bool × Fin z => i.2.2 < m i.1 (equivPerm_11 π i.1 i.2.1 v)) ≤ 2 * ∑ k, ∑ o, m k o := by
   simp only [sumIdentity_30]
   rw [sum_comm, mul_sum]
   refine sum_le_sum fun k _ => sum_comm.trans_le (sum_le_card_nsmul _ _ _ fun b _ => ?_)
   rw [← Equiv.sum_comp (equivPerm_11 π k b) fun o => m k o]
   exact sum_le_sum fun v _ => by rw [depIdentity_3, Fin.card_filter_val_lt]; exact min_le_right ..
 
-lemma finsuppLeCard : eighthPowerGapRatio (fun p : X × _ => submoduleInProof_242 (z := z) π m st p.1 p.2 ≠ none) +
-    eighthPowerGapRatio (fun p : X × _ => submoduleInProof_274 π cl m op p.1 p.2 ≠ 1) ≤
-      ∑ v, (eighthPowerGapRatio (st v · ≠ none) + eighthPowerGapRatio (op v · ≠ 1)) + 4 * ∑ k, ∑ o, m k o := by
+lemma finsuppLeCard : countSatisfying (fun p : X × _ => submoduleInProof_242 (z := z) π m st p.1 p.2 ≠ none) +
+    countSatisfying (fun p : X × _ => submoduleInProof_274 π cl m op p.1 p.2 ≠ 1) ≤
+      ∑ v, (countSatisfying (st v · ≠ none) + countSatisfying (op v · ≠ 1)) + 4 * ∑ k, ∑ o, m k o := by
   have := equivPermLeSum (z := z) π m
   refine le_trans ?_ ((Nat.add_le_add_left (add_le_add this this)
-    (∑ v, (eighthPowerGapRatio (st v · ≠ none) + eighthPowerGapRatio (op v · ≠ 1)))).trans (by omega))
+    (∑ v, (countSatisfying (st v · ≠ none) + countSatisfying (op v · ≠ 1)))).trans (by omega))
   simp only [sumIdentity_30 (α := X), inlIdentity_13, ← sum_add_distrib]
   refine sum_le_sum fun v _ => (add_add_add_comm ..).trans_le (add_le_add (add_le_add (candLe (by simp [submoduleInProof_242]))
     (candLe fun j => mt fun e => ?_)) (add_le_add (candLe (by simp [submoduleInProof_242, submoduleInProof_250])) (candLe fun i h =>
@@ -81,7 +81,7 @@ lemma finsuppLeCard : eighthPowerGapRatio (fun p : X × _ => submoduleInProof_24
   simp only [submoduleInProof_274, Sum.elim_inl, e]
   rfl
 
-lemma submoduleGt_26 : eighthPowerGapRatio (fun p : X × _ => ∃ t, submoduleInProof_242 (z := z) π m st p.1 p.2 = some (some (.inr t))) ≤
+lemma submoduleGt_26 : countSatisfying (fun p : X × _ => ∃ t, submoduleInProof_242 (z := z) π m st p.1 p.2 = some (some (.inr t))) ≤
     2 * ∑ k, ∑ o, m k o := by
   refine le_trans ?_ (equivPermLeSum (z := z) π m)
   simp only [sumIdentity_30 (α := X), inlIdentity_13]
@@ -90,12 +90,12 @@ lemma submoduleGt_26 : eighthPowerGapRatio (fun p : X × _ => ∃ t, submoduleIn
 
 variable [Fintype W] [Zero W]
 lemma iteratedPreimage (x : submoduleInProof_23 → W) (y : D × X × Fin z → W) (v : X) :
-    ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) * ∏ c, submoduleInProof_274 π cl m op v c w =
-      ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (w i)) * (∏ c, op v c w) *
+    ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) * ∏ c, submoduleInProof_274 π cl m op v c w =
+      ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (w i)) * (∏ c, op v c w) *
         adjoinEqTop (∀ k b (j : Fin z), j < m k (equivPerm_11 π k b v) → w (cl k b j) = y (k, equivPerm_11 π k b v, j)) := by
-  have e1 : ∀ s w, IsSaturatedImpl (Sum.elim x fun t : _ × Bool => y t.1) (Option.map (·.map .inl) s) w ↔ IsSaturatedImpl x s w := by
+  have e1 : ∀ s w, SatisfiesConstraint (Sum.elim x fun t : _ × Bool => y t.1) (Option.map (·.map .inl) s) w ↔ SatisfiesConstraint x s w := by
     rintro (_ | _ | t) w <;> rfl
-  have e2 : ∀ i t w, IsSaturatedImpl (Sum.elim x fun t : _ × Bool => y t.1) (submoduleInProof_250 π submoduleInProof_23 v i t) w ↔
+  have e2 : ∀ i t w, SatisfiesConstraint (Sum.elim x fun t : _ × Bool => y t.1) (submoduleInProof_250 π submoduleInProof_23 v i t) w ↔
       w = if i.2.2 < t then y (i.1, equivPerm_11 π i.1 i.2.1 v, i.2.2) else 0 := by
     intro i t w
     unfold submoduleInProof_250
@@ -130,11 +130,11 @@ lemma equivPermSubmodule (a : X → Λ → W) :
   · split_ifs with e
     exacts [(hy.2 t.2.1 t.1 false t.2.2 e).symm, hy.1 t e]
 
-lemma valueImpl (x : submoduleInProof_23 → W) :
-    ∑ a : X → Λ → W, (∏ v, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (a v i)) * ∏ j, op v j (a v)) *
+lemma sum_constraint_eq_sum_gadgets (x : submoduleInProof_23 → W) :
+    ∑ a : X → Λ → W, (∏ v, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (a v i)) * ∏ j, op v j (a v)) *
       adjoinEqTop (∀ k o (j : Fin z), j < m k o → a (valuationLtOne_3 π k false o) (cl k false j) = a (valuationLtOne_3 π k true o) (cl k true j)) =
     ∑ y : D × X × Fin z → W, adjoinEqTop (∀ t, (∀ b v i, submoduleInProof_242 π m st v i ≠ some (some (.inr (t, b)))) → y t = 0) *
-      ∏ v, ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
+      ∏ v, ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
         ∏ c, submoduleInProof_274 π cl m op v c w := by
   simp only [iteratedPreimage, submoduleIff_44, ← sumIdentity_8, mul_sum]
   rw [sum_comm]

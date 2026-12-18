@@ -129,7 +129,7 @@ structure EndAdjPsqKahlerData (D D' P P' : Module.End ℂ S) : Prop where
   hAddEqZero_8 : D * P' + P' * D = 0
   hAddEqZero_5 : D' * P + P * D' = 0
   hAddEqZero_7 : D' * P' + P' * D' = 0
-  relativeInequalityAtDet : P * P' + P' * P = D * D' + D' * D
+  laplacian_eq : P * P' + P' * P = D * D' + D' * D
 
 structure RenamingRangeImageCondition (D D' P P' x x' A A' : Module.End ℂ S) : Prop where
   adj : InrInlCondition_2 x x'
@@ -180,7 +180,7 @@ theorem EndKahlerShiftKahlerData.matrixGeneralLinearGroup {h h₁ : ConeFintypeD
     EndKahlerShiftKahlerData h.matrixGeneralLinearGroup h₁.matrixGeneralLinearGroup P' P (-x') (-x) A' A δ where
   kahler := ⟨N.kahler.adj.symm, N.kahler.sq', N.kahler.kahlerInProof_2.symm, N.kahler.hMulEqZero_5, N.kahler.sq, N.kahler.Psq,
     N.kahler.hAddEqZero_7, N.kahler.hAddEqZero_5, N.kahler.hAddEqZero_8, N.kahler.MvPolynomialDerivationCarrier, by
-      rw [add_comm, N.kahler.relativeInequalityAtDet, add_comm]; rfl⟩
+      rw [add_comm, N.kahler.laplacian_eq, add_comm]; rfl⟩
   shift := ⟨fun u v => by simp [N.shift.adj.symm u v], N.shift.normal.symm.neg_left.neg_right, N.shift.kahlerInProof_3.symm,
     N.shift.commuteInProof_51.neg_right, N.shift.rangeNatDegree_2.neg_right, N.shift.commuteInProof_48.neg_right, N.shift.MvPolynomialCarrier_2.neg_right,
     by rw [N.shift.hMulIdentity_8]; noncomm_ring, by rw [N.shift.singleIdentity_29]; noncomm_ring, N.shift.hMulEqZero_8, N.shift.hMulEqZero_6⟩

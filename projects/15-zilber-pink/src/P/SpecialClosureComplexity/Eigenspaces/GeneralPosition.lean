@@ -23,14 +23,14 @@ def isMaximalIffAlgebraMap (I : adjoinFiniteDimensional n K) (a : MatrixMvPolyno
 structure PlaceSubmoduleCondition (I minimalInProof_3 : adjoinFiniteDimensional n K) (a h : MatrixMvPolynomialCondition n K) (lieInProof_140 : adjoinFiniteDimensional n K) : Prop where
   grImpl : h ∈ I ∧ rangeIdentity_2 L h = ⊤ ∧ lieInProof_140 ≤ I ⊓ wt L h 0 ∧ lieInProof_140 ≠ I ∧ Lie.Sub L lieInProof_140
   le : minimalInProof_3 ≤ lieInProof_140 ⊔ ⨆ i > 0, wt L h i ∧ lieInProof_140 ≤ minimalInProof_3 ⊔ Submodule.span K (isMaximalIffAlgebraMap L I a) ⊔ ⨆ i > 0, wt L h i
-  red : ∀ b ∈ lieInProof_140, (∀ b' ∈ lieInProof_140, b ⬝ᵥ isKillingDistinct L K *ᵥ b' = 0) → b = 0
+  red : ∀ b ∈ lieInProof_140, (∀ b' ∈ lieInProof_140, b ⬝ᵥ killingMatrix L K *ᵥ b' = 0) → b = 0
   tor : (minpoly K (ad L K a)).Separable ∧ (∀ b, b ∈ isMaximalIffAlgebraMap L I a ↔ b ∈ lieInProof_140 ∧ colIdentity L K a b = 0) ∧
     isMaximalIffAlgebraMap L I a ⊆ Submodule.span K {s ∈ isMaximalIffAlgebraMap L I a | rangeIdentity_2 L s = ⊤}
 def Pair (I : adjoinFiniteDimensional n K) (a : MatrixMvPolynomialCondition n K) (lieInProof_140 : adjoinFiniteDimensional n K) : Prop := ∃ x ∈ isMaximalIffAlgebraMap L I a, ¬ I ≤ rangeIdentity_2 L x ∧ ∃ 𝔰 ≤ I ⊓ rangeIdentity_2 L x, lieInProof_140 ≤ inlEqMvPolynomial L 𝔰 ∧
   ∃ Z ∈ 𝔰, Z ≠ 0 ∧ IsNilpotent (ad L K Z)
 end
 def CharZeroCondition_5 (P : ∀ {n : ℕ} (_ : LieLattice n) (K : Type) [Field K], adjoinFiniteDimensional n K → Prop) : Prop := ∀ n (L : LieLattice n) (K : Type) [Field K]
-  [CharZero K] [IsAlgClosed K] I, (pts L).Nonempty → IsComplToBilinCondition L I → P L K I
+  [CharZero K] [IsAlgClosed K] I, (periodPoints L).Nonempty → IsComplToBilinCondition L I → P L K I
 def LieSubCondition_3 : Prop := CharZeroCondition_5 fun L K _ I => ∀ minimalInProof_3 < I, ∀ a ∈ minimalInProof_3, Lie.Sub L minimalInProof_3 → minimalInProof_3 ≠ ⊥ → (minpoly K (ad L K a)).Separable →
   (∀ b ∈ minimalInProof_3, (spectrum K (ad L K b)).ncard ≤ (spectrum K (ad L K a)).ncard) → ∃ h lieInProof_140, PlaceSubmoduleCondition L I minimalInProof_3 a h lieInProof_140
 def ColIdentityCharpolyCondition : Prop := CharZeroCondition_5 fun {n} L K _ I => ∀ minimalInProof_3 a h lieInProof_140, PlaceSubmoduleCondition L I minimalInProof_3 a h lieInProof_140 → ∀ b ∈ minimalInProof_3, ∃ x ∈ isMaximalIffAlgebraMap L I a, ∀ (m : ℕ)
@@ -56,7 +56,7 @@ def matrixInProof_40 (𝔥 : adjoinFiniteDimensional n ℚ_[l]) (m : ℕ) (g : F
 variable (D : Dt) (M : ℕ) (ε : FlipCondition D.n ℚ_[l])
 def subfieldCanonicalHeights : Set (FlipCondition D.n ℚ) := {α ∈ subfieldInProof_2 D l M | MvPolynomialCardCondition_2 1 (ε + (1 - ε) * canonicalHeights_3 α) ∧ MvPolynomialCardCondition_2 1 (ε + (1 - ε) * canonicalHeights_3 α⁻¹)}
 def lamInProof_5 (A : Set (FlipCondition n ℚ)) : Prop := ∃ j, ∀ α ∈ A, MvPolynomialIsHomogeneousCondition_2 (l ^ j) α
-def GeneralPositionImpl (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := y ∈ D.X ∧ lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | aevalIff_2 α y = y} ∧
+def BoundedStabilizers (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := y ∈ D.X ∧ lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | aevalIff_2 α y = y} ∧
   ∀ U, D.valuationPrimes U y → U ≠ ⊥ → U ≠ ⊤ → lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | U.map α.mulVecLin = U}
 def ProjectiveVarietiesCondition_3 (g : FlipCondition D.n ℚ_[l]) : Prop := ∀ ω ∈ W.TrdegOverCondition_2 D, g * canonicalHeights_3 ω = canonicalHeights_3 ω * g
 def valuationSubringInProof : Prop := SubgroupCondition D ε ∧ MvPolynomialCardCondition_2 1 ε
@@ -68,10 +68,10 @@ end
 def submoduleInProof_32 (D : Dt) (M : ℕ) (W : Set (MatrixMvPolynomialCondition D.n ℝ)) : Prop := SiegelModularVarieties.F.Subvariety D.X {f | ∃ k, D.subringInProof_4 M k f} W
 def ValuationSubringCondition_4 (P : ∀ (D : Dt) (l : ℕ) [Fact l.Prime], ℕ → FlipCondition D.n ℚ_[l] → Prop) : Prop := ∀ (D : Dt) (l : ℕ) [Fact l.Prime] M ε,
   IsStarProjectionCondition D → 3 ≤ M → M.Coprime l → 3 ∣ M * l → valuationSubringInProof D ε → P D l M ε
-def EncArrCondition : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime] (g : FlipCondition n ℚ_[l]), (pts L).Nonempty → adjugateMatrix L g → (∃ a, submoduleInProof_23 L g a) ∧
+def EncArrCondition : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime] (g : FlipCondition n ℚ_[l]), (periodPoints L).Nonempty → adjugateMatrix L g → (∃ a, submoduleInProof_23 L g a) ∧
   ∀ a, submoduleInProof_23 L g a → ad L ℚ_[l] a ∈ Algebra.adjoin ℚ_[l] {g} ∧ (∀ a', submoduleInProof_23 L g a' → ∃ q : ℚ, 0 < q ∧ a' = (q : ℚ_[l]) • a) ∧
     (subringInProof_13 (l : ℝ)⁻¹ g 1 → g ∈ Algebra.adjoin ℚ_[l] {ad L ℚ_[l] a})
-def BinaryPolynomialTopCondition : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime] (𝔥 : adjoinFiniteDimensional n ℚ_[l]) (T : FlipCondition n ℚ_[l]), (pts L).Nonempty → IsUnitCondition L T →
+def BinaryPolynomialTopCondition : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime] (𝔥 : adjoinFiniteDimensional n ℚ_[l]) (T : FlipCondition n ℚ_[l]), (periodPoints L).Nonempty → IsUnitCondition L T →
   IsOfFinOrder T → 𝔥.map T.mulVecLin = 𝔥 → (∃ a, T *ᵥ a - a ∉ inlEqMvPolynomial L 𝔥) → ∀ r > 0, ∃ d c : ℕ, ∀ m,
     (∃ s : Finset (FlipCondition n ℚ_[l]), l ^ (m * (d + 1)) ≤ c * s.card ∧ ∀ g ∈ s, adjugateMatrix L g ∧ subringInProof_13 r g 1 ∧ ∀ g' ∈ s, matrixInProof_40 𝔥 m (g⁻¹ * g') → g = g') ∧
     ∃ s : Finset (FlipCondition n ℚ_[l]), s.card ≤ c * l ^ (m * d) ∧ ∀ g, adjugateMatrix L g → g * T = T * g → ∃ g' ∈ s, adjugateMatrix L g' ∧ matrixInProof_40 𝔥 m (g'⁻¹ * g)
@@ -82,15 +82,15 @@ def ContainsSpecialLinearCardCondition : Prop := ∀ (D : Dt) M 𝒲 τ, IsStarP
   ¬ IsOfFinOrder τ → aevalIff_2 τ '' 𝒲 ⊆ 𝒲 → 𝒲 = D.X
 def SubgroupZModLamCondition : Prop := ValuationSubringCondition_4 fun D l _ M ε => ∀ j 𝒲, AdelicGaloisAction.submoduleResidueField D (M * l ^ (j + 1)) 𝒲 → 𝒲.Nonempty → 𝒲 ≠ D.X →
   lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | aevalIff_2 α '' 𝒲 ⊆ 𝒲}
-def NatAbsCondition_2 : Prop := ValuationSubringCondition_4 fun D l _ M ε => ∀ y j W, GeneralPositionImpl D M ε y → submoduleInProof_32 D (M * l ^ (j + 1)) W → y ∈ W → W ≠ D.X →
+def NatAbsCondition_2 : Prop := ValuationSubringCondition_4 fun D l _ M ε => ∀ y j W, BoundedStabilizers D M ε y → submoduleInProof_32 D (M * l ^ (j + 1)) W → y ∈ W → W ≠ D.X →
   lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | ∃ j' W', submoduleInProof_32 D (M * l ^ (j + 1 + j')) W' ∧ fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1))) W' = W ∧ aevalIff_2 α '' W' ⊆ W}
-def OneCardCondition : Prop := ValuationSubringCondition_4 fun D l _ M ε => NumberFieldSubringCondition D M ε → ∃ c : ℕ, ∀ y j j' W W' (A : Finset (FlipCondition D.n ℚ)), GeneralPositionImpl D M ε y →
+def OneCardCondition : Prop := ValuationSubringCondition_4 fun D l _ M ε => NumberFieldSubringCondition D M ε → ∃ c : ℕ, ∀ y j j' W W' (A : Finset (FlipCondition D.n ℚ)), BoundedStabilizers D M ε y →
   submoduleInProof_32 D (M * l ^ (j + 1)) W → submoduleInProof_32 D (M * l ^ (j + 1 + j')) W' → fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1))) W' = W → y ∈ W → W ≠ D.X →
   (∀ α ∈ A, α ∈ subfieldCanonicalHeights D M ε ∧ aevalIff_2 α '' W' ⊆ W ∧ ∀ β ∈ A, MvPolynomialIsHomogeneousCondition_2 1 (α * β⁻¹) → α = β) → ∃ k₀ > 0, ∃ C, ∀ k C',
     ∃ m, A.card * k ^ SiegelModularVarieties.F.dim D.X {f | ∃ k, D.subringInProof_4 (M * l ^ (j + 1)) k f} W ≤ c * m ∧
       (k₀ ∣ k + C' → C ≤ C' → hgeImpl (finiteDimensionalAdjoin D (D.subMembership (M * l ^ (j + 1))) (k + C')) W m)
 def latticeSubgroup : Prop := ValuationSubringCondition_4 fun D l _ M ε => ∀ (Z : MatrixMvPolynomialCondition D.n ℚ_[l]) w₀ r (z : _ → Fin r → ℂ) Δ, W.RankMatrixCondition D 3 w₀ z Δ → NumberFieldSubringCondition D M ε → ε *ᵥ Z = Z →
-  Z ≠ 0 → IsNilpotent (ad D.L ℚ_[l] Z) → ∃ c : ℕ, ∀ y w f (B : ℕ), GeneralPositionImpl D M ε y → D.subringInProof_4 3 w f → (∃ b ∈ D.X, f b ≠ 0) →
+  Z ≠ 0 → IsNilpotent (ad D.L ℚ_[l] Z) → ∃ c : ℕ, ∀ y w f (B : ℕ), BoundedStabilizers D M ε y → D.subringInProof_4 3 w f → (∃ b ∈ D.X, f b ≠ 0) →
     (∀ (s : ℚ_[l]), ∀ α ∈ subfieldInProof_2 D l M, ‖s‖ ≤ l ^ B → subringInProof_13 1 (canonicalHeights_3 α * IsNilpotent.exp (s • ad D.L ℚ_[l] Z)) 1 → f (aevalIff_2 α y) = 0) →
     l ^ B ≤ (w + 2) ^ c
 
@@ -124,7 +124,7 @@ def IsCompactSpanBoundCondition : Prop := DerivationSubringCondition S fun {D₀
   let I := LinearMap.range ε₀.mulVecLin
   a ∈ lieSub_15 ⊓ algebraMapMemV ε₀ (W.mulVec '' (submoduleMatrixProjectiveVarieties '' (𝔱 : Set _))) → lieSub_15 ≠ ⊥ → lieSub_15 ≠ I → lieSub_15 ≤ minimalInProof_3 → lieSub_15 ≤ inlEqMvPolynomial D₀.L lieSub_15 → PlaceSubmoduleCondition D₀.L I minimalInProof_3 a h₀ lieInProof_140 → Pair D₀.L I a lieInProof_140 →
   ∃ D ι ε t W' 𝔥 𝔰 h Z, IsSymmMatrixCondition (D := D) ι (lieSub l (S.C D₀) k y) 𝔱 W ε t W' 𝔥 𝔰 h Z ∧ InjInjectivePadicValNatData D ε ∧
-    ∀ M, 3 ≤ M → M.Coprime l → ∀ α ∈ subfieldCanonicalHeights D M ε, GeneralPositionImpl D M ε (aevalIff_2 (α * ι) y)
+    ∀ M, 3 ≤ M → M.Coprime l → ∀ α ∈ subfieldCanonicalHeights D M ε, BoundedStabilizers D M ε (aevalIff_2 (α * ι) y)
 section
 variable {D₀ D : Dt} (ι : submoduleInProof_31 D₀ D) (k : snocLast) (y x : MatrixMvPolynomialCondition D₀.n ℝ) (Γ : Subgroup (memPts D.n)) (N M : ℕ) (A : Finset (submoduleInProof_31 D₀ D))
 def LamMatrixCondition : Prop := ∀ u, DualCondition (S.C D) k (aevalIff_2 ι y) u → ∀ γ ∈ Γ, ∃ γ' ∈ Γ, expSym N (u N * γ.1) (γ'.1 * u N)

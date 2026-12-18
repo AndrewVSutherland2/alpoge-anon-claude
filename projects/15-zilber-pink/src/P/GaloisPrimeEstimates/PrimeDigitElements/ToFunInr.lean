@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.SmallBound
 public import P.GaloisPrimeEstimates.ModulusChanges.GaloisHuniq
 public import P.GaloisPrimeEstimates.ModulusChanges.ZModLeCard
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.TacticTraceDivisibilityY
 
@@ -20,7 +20,7 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData.ValMkPiSplitAtTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
 
 namespace elimInProof_2
 
@@ -169,13 +169,13 @@ theorem indepGtLoc (hn0Impl : 0 < G.n) :
     have h1 := congrArg Prod.fst h
     have h2 := congrArg (fun x => x.2.1) h
     exact Prod.ext h1 h2
-  exact ⟨hX, hI.mono (fun _ _ h => h) hf, Loc.rootSharpMordellConjecture hI.2.1 hf⟩
+  exact ⟨hX, hI.mono (fun _ _ h => h) hf, Loc.of_isDeterminedBy hI.2.1 hf⟩
 
 end elimInProof_2
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem zModGtFactorialBound (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof) {c : ℕ} {g : TendstoFinsetSumCondition}
+theorem zModGtFactorialBound (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof) {c : ℕ} {g : TendstoFinsetSumCondition}
     {p₀ : valuationSubringInProof L} {τ₀ τ₁ : L ≃ₐ[ℚ] L} {G₀ e₀ ε₀ : ℝ} (hF : G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀) (hn0Impl : 0 < G.n) :
     ∀ P ∈ sc.ω.S, ∃ E : Fin G.n × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
       w.ScCondition P sc.n (sc.τ / 4) E (fun α : Fin G.n => G.factorialBound α) := by

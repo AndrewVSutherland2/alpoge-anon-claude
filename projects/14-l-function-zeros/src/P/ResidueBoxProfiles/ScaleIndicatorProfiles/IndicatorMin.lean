@@ -100,7 +100,7 @@ theorem sqrtIdentity_6 (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ}
     (e' : ℕ) :
     MeasurableConditionCondition n (sqrtInProof_4 r L.a (depInProof_20 L.a B e) e' L.b) ∧ MeasurableConditionCondition n (indicatorMin_3 r L.a (depInProof_20 L.a B e) e' L.b L.c) ∧
       UnivFilterCondition_2 p (sqrtInProof_4 r L.a (depInProof_20 L.a B e) e' L.b) ∧ UnivFilterCondition_2 p (indicatorMin_3 r L.a (depInProof_20 L.a B e) e' L.b L.c) ∧
-      (sqrtInProof_4 r L.a (depInProof_20 L.a B e) e' L.b + indicatorMin_3 r L.a (depInProof_20 L.a B e) e' L.b L.c = L.a • artinLSeries_2 r L.b L.c) ∧
+      (sqrtInProof_4 r L.a (depInProof_20 L.a B e) e' L.b + indicatorMin_3 r L.a (depInProof_20 L.a B e) e' L.b L.c = L.a • affineProfile r L.b L.c) ∧
       (e' = 0 → sqrtInProof_4 r L.a (depInProof_20 L.a B e) e' L.b = 0) ∧
       (∀ (i : Fin r) (j : ℕ), ∀ μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p,
         sqrtInProof_4 r L.a (depInProof_20 L.a B e) e' L.b i.castSucc j μ ≤
@@ -119,7 +119,7 @@ theorem sqrtIdentity_6 (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ}
     simp [Fin.val_succ]
   · funext i j μ
     have h := add_tsub_cancel_of_le (APosCoeCastSuccTheory.indicatorMinLeA L.a (depInProof_20 L.a B e) e' μ)
-    simp only [sqrtInProof_4, indicatorMin_3, artinLSeries_2, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [sqrtInProof_4, indicatorMin_3, affineProfile, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     calc _ = ((r - (i : ℕ) : ℕ) : ℝ≥0) * (indicatorMin L.a (depInProof_20 L.a B e) e' μ + (L.a - indicatorMin L.a (depInProof_20 L.a B e) e' μ)) *
           L.b j μ + L.a * L.c j μ := by ring
       _ = _ := by rw [h]; ring
@@ -152,13 +152,13 @@ theorem sqrtIdentity_6 (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ}
           simp only [depIndicator, Set.indicator_apply, if_pos hμ, if_pos hj, if_pos hj1]
           apply Real.toNNReal_le_toNNReal
           have hB' : μ ∈ B := hμ.1.1
-          have hhi : μ ∉ artinLSeries_5 (L.a    : ℝ) := hμ.1.2
+          have hhi : μ ∉ tailSet (L.a    : ℝ) := hμ.1.2
           have hb1 : L.b j μ = 1 :=      by rw [hB.2 j μ hhi, if_pos ⟨hj, hB'⟩]
           have dirInProof_10 := L.hAddBound_12 j μ
           rw [hb1] at dirInProof_10
           have hc : (1 : ℝ) + (L.c (j    + 1) μ : ℝ) ≤ (L.c j μ : ℝ) := by exact_mod_cast dirInProof_10
           have hlt : μ < 0.76 * (L.a     : ℝ) := by
-            simp only [artinLSeries_5, Set.mem_setOf_eq, not_le] at hhi
+            simp only [tailSet, Set.mem_setOf_eq, not_le] at hhi
             exact hhi
           have ha : (0 : ℝ) < L.a :=     L.a_pos
           have hg : continuousLinearMapProj_3 (L.a : ℝ) e μ ≤ 3 * L.a := by

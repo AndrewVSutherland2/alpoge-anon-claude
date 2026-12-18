@@ -8,7 +8,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -16,24 +16,24 @@ namespace NeZeroAlgebraicNumbersCurData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
   {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p}
 
-def CondSuccCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) (u : 𝓞 L) (x : w.W.M.F) : Prop :=
+def CondSuccCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) (u : 𝓞 L) (x : w.W.M.F) : Prop :=
   ∃ V₀ : MixedSampleSpace → 𝓞 L, Loc V₀ ∧ eventProbability (fun o => V₀ o ≠ D.divisorsImage.V none o + u * D.divisorsImage.V (some (.inr ())) o) ≤ sc.τ / 4 ∧
     w.SubmoduleZModCondition sc D.divisorsImage.a (fun α => α.elim V₀ fun γ => w.submoduleInProof_5 1 (D.divisorsImage.U γ)) x
 
-def FinrankNatDegreeCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) (x : w.W.M.F) : Prop :=
+def FinrankNatDegreeCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) (x : w.W.M.F) : Prop :=
   w.SubmoduleZModCondition sc (D.divisorsImage.a ∘ @Equiv.swap _ (Classical.decEq _) (none, D.divisorsImage.τ) (some (.inr ()), D.divisorsImage.τ)) D.divisorsImage.V x
 
 end NeZeroAlgebraicNumbersCurData
 
 structure NeZeroAlgebraicNumbersToExtData (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
     (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] (N : ℕ) [NeZero N]
-    (AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (C : Type) [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt}
+    (argumentInProof_130 : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (C : Type) [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt}
     {p : valuationSubringInProof L} (S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p) where
-  D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S
-  E : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S
+  D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S
+  E : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S
   X_eq : E.divisorsImage.X = D.divisorsImage.X
   prodSingleGt : E.Y = D.Y
   hDivisorsImageIdentity : E.divisorsImage.T₀ = D.divisorsImage.T₀
@@ -64,10 +64,10 @@ structure NeZeroAlgebraicNumbersToExtData (w : PairMemDomUpperData L) (sc : Ultr
   hMatrixLeAdd : conePairing (S.polynomialIdentity (us v₁)) (E.repEqZero E.divisorsImage.X) ≤ E.divisorsImageInr + realInProof_3
   toExtInProof : w.W.M.F
   oneLeMulOfOneLeOfOneLe : w.W.M.F
-  quantitativeDivisorsImage : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData (entropyFiltration w.W D.divisorsImage.X)
-  quantitativeInProof_18 : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData toExtInProof
-  quantitativeInProof_21 : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData (entropyFiltration w.W D.Y)
-  quantitativeInProof_16 : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData oneLeMulOfOneLeOfOneLe
+  quantitativeDivisorsImage : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (entropyFiltration w.W D.divisorsImage.X)
+  quantitativeInProof_18 : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData toExtInProof
+  quantitativeInProof_21 : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (entropyFiltration w.W D.Y)
+  quantitativeInProof_16 : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData oneLeMulOfOneLeOfOneLe
   divisorsImage_3 : L2Filtration.IsOpposite (entropyFiltration w.W D.divisorsImage.X) toExtInProof
   toExtInProof_13 : L2Filtration.IsOpposite (entropyFiltration w.W D.Y) oneLeMulOfOneLeOfOneLe
   divisorsImage_4 : L2Filtration.PairingsCancelOnSteps (entropyFiltration w.W D.divisorsImage.X) toExtInProof (xs D.c₀)

@@ -17,7 +17,7 @@ scoped notation:max "𝐐[" D ", " y "]" => N.A.matrixInProof_56 (N.endInProof.m
 variable {n : ℕ} {D : Dt} {x y u v h : MatrixMvPolynomialCondition D.n ℝ} {g : FlipCondition D.n ℝ} {P : memPts D.n} {T : ℝ}
 
 theorem matrixIdentity_37 (y v : MatrixMvPolynomialCondition D.n ℝ) : instValuationSubringMax D y v = 𝐐[D, y] v v := (idealIdentity_4 y v v).symm
-theorem denProdPos (D : Dt) : DifferentiableAtMatrixCondition D := N.endInProof.zilberPinkConjectureEqToL specInProof_9 connectedComponentInSubsetMatrix logSym N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
+theorem denProdPos (D : Dt) : DifferentiableAtMatrixCondition D := N.endInProof.hermitianDomain_axioms specInProof_9 connectedComponentInSubsetMatrix logSym N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
   (N.HasStrictFDerivAtExpZeroMapExpTheory.valuationLtOne_13 continuousContinuous comapIdentityConnectedComponentIn (N.MatchScalarsInterMemTheory.fixedFieldMemIcc continuousContinuous comapIdentityConnectedComponentIn) N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity)
 theorem addBound_2 (h : y ∈ D.X) : AddSubgroupIsOpenDifferentiableOn (mvPolynomialIff D) (matrixGtEval D y) := detNeSingle (yMemPts h)
 
@@ -47,10 +47,10 @@ theorem sq1Impl {r : ℝ} (k : ∃ m : ℤ, r = m) (z : r ≠ 0) : 1 ≤ r ^ 2 :
 theorem cardIdentityCast {m : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (v : MatrixMvPolynomialCondition n ℤ) : cardIdentity_2 (A *ᵥ v) = A.map (Int.cast : ℤ → ℝ) *ᵥ cardIdentity_2 v :=
   funext fun i => by simp [mulVec, dotProduct]
 theorem injectiveCardIdentity : Function.Injective (cardIdentity_2 (n := n)) := fun a b e => funext fun i => by simpa using congrFun e i
-theorem castRingHomIdentity_8 : isKillingDistinct D.L ℝ = (isKillingDistinct D.L ℤ).map (Int.cast : ℤ → ℝ) := rfl
+theorem castRingHomIdentity_8 : killingMatrix D.L ℝ = (killingMatrix D.L ℤ).map (Int.cast : ℤ → ℝ) := rfl
 theorem cardIdentityIdentity_6 (a b : MatrixMvPolynomialCondition D.n ℤ) : ⁅cardIdentity_2 a, cardIdentity_2 b⁆ = cardIdentity_2 (ad D.L ℤ a *ᵥ b) := (congrArg (· *ᵥ cardIdentity_2 b) (N.endInProof.subringExtEqCastHom a)).trans (cardIdentityCast _ b).symm
-theorem cardIdentityIdentity_3 (a b : MatrixMvPolynomialCondition D.n ℤ) : mvPolynomialIff D (cardIdentity_2 a) (cardIdentity_2 b) = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ b : ℤ) := by
-  show cardIdentity_2 a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ cardIdentity_2 b = _
+theorem cardIdentityIdentity_3 (a b : MatrixMvPolynomialCondition D.n ℤ) : mvPolynomialIff D (cardIdentity_2 a) (cardIdentity_2 b) = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ b : ℤ) := by
+  show cardIdentity_2 a ⬝ᵥ killingMatrix D.L ℝ *ᵥ cardIdentity_2 b = _
   rw [castRingHomIdentity_8, ← cardIdentityCast]
   simp [dotProduct]
 def mkCardIdentity (n : ℕ) : MatrixMvPolynomialCondition n ℤ →+ MatrixMvPolynomialCondition n ℝ := .mk' cardIdentity_2 fun _ _ => funext fun _ => by simp
@@ -96,20 +96,20 @@ theorem cardInProof_67 (γ : memPts D.n) (i : Fin D.n) : elimInProof_5 (γ * P) 
 theorem boundedDegreeLeRfl (c : MatrixMvPolynomialCondition D.n ℝ) : idealIdentity ℝ P *ᵥ c = ∑ i, c i • elimInProof_5 P i := by
   rw [← (elimInProof_5 P).sum_repr (idealIdentity ℝ P *ᵥ c)]
   simp only [elimEqIdealIdentity, mulVec_mulVec, (idealIdentityIdentity P).2, one_mulVec]
-def totalDegreeEqElim (P : memPts D.n) (i : Fin D.n) : MatrixMvPolynomialCondition D.n ℝ := cardIdentity_2 ((isKillingDistinct D.L ℤ).adjugate *ᵥ P⁻¹.1 i)
-def matrixIdentity_10 (D : Dt) : ℝ := ((isKillingDistinct D.L ℤ).det : ℤ)
-theorem detIdentity_8 : matrixIdentity_10 D = (isKillingDistinct D.L ℝ).det := (Int.castRingHom ℝ).map_det _
+def totalDegreeEqElim (P : memPts D.n) (i : Fin D.n) : MatrixMvPolynomialCondition D.n ℝ := cardIdentity_2 ((killingMatrix D.L ℤ).adjugate *ᵥ P⁻¹.1 i)
+def matrixIdentity_10 (D : Dt) : ℝ := ((killingMatrix D.L ℤ).det : ℤ)
+theorem detIdentity_8 : matrixIdentity_10 D = (killingMatrix D.L ℝ).det := (Int.castRingHom ℝ).map_det _
 theorem matrixIdentityNeZero_2 : matrixIdentity_10 D ≠ 0 := detIdentity_8.trans_ne (detNeZero D.mem)
 theorem matrixIdentityIdentity_6 (x : MatrixMvPolynomialCondition D.n ℝ) (i : Fin D.n) : mvPolynomialIff D x (totalDegreeEqElim P i) = matrixIdentity_10 D * (elimInProof_5 P).repr x i := by
   rw [elimEqIdealIdentity]
-  show x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ cardIdentity_2 _ = _
+  show x ⬝ᵥ killingMatrix D.L ℝ *ᵥ cardIdentity_2 _ = _
   rw [castRingHomIdentity_8, ← cardIdentityCast, mulVec_mulVec, mul_adjugate, smul_mulVec, one_mulVec]
   simp only [dotProduct, mulVec, matrixIdentity_10, Finset.mul_sum, cardIdentityIdentity_2, Pi.smul_apply, smul_eq_mul, Int.cast_mul, map_apply]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
 theorem colIdentityVecMulTransposeEq (a : N.IsUnitCondition D g) (u v : MatrixMvPolynomialCondition D.n ℝ) : g *ᵥ ⁅u, v⁆ = ⁅g *ᵥ u, g *ᵥ v⁆ := MvPolynomialIsHomogeneousCondition.colIdentity a.2 u v
 theorem vecMulTransposeDotProductMulVecEq_3 (a : N.IsUnitCondition D g) (u v : MatrixMvPolynomialCondition D.n ℝ) : mvPolynomialIff D (g *ᵥ u) (g *ᵥ v) = mvPolynomialIff D u v := by
-  show (g *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ g *ᵥ v = u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v
+  show (g *ᵥ u) ⬝ᵥ killingMatrix D.L ℝ *ᵥ g *ᵥ v = u ⬝ᵥ killingMatrix D.L ℝ *ᵥ v
   rw [← vecMul_transpose _ u, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, MvPolynomialIsHomogeneousCondition.isKillingDistinct a.2 (mul_nonsing_inv _ a.1)]
 theorem mulVecAddMulVecSmulEq (a : N.IsUnitCondition D g) (y v : MatrixMvPolynomialCondition D.n ℝ) : matrixGtEval D (g *ᵥ y) (g *ᵥ v) = g *ᵥ matrixGtEval D y v := by
   rw [(denProdPos D).polynomialMvPolynomial, (denProdPos D).polynomialMvPolynomial, mulVec_add, mulVec_smul, colIdentityVecMulTransposeEq a, colIdentityVecMulTransposeEq a]
@@ -122,7 +122,7 @@ theorem subringIdealIdentity {M : ℕ} {γ : memPts D.n} (a : γ ∈ D.subMember
   have b := ((canonicalHeights D M).1 γ).1 a
   ⟨⟨isUnit_det_of_right_inverse (idealIdentityIdentity γ).1, idealIdentityIdentity_3 b.1⟩, fun _ => TorCondition.aevalMemO b.1⟩
 
-theorem negMulNegMulAssocLe (h : y ∈ pts D.L) : 𝐐[D, y] y y ≤ D.n := by
+theorem negMulNegMulAssocLe (h : y ∈ periodPoints D.L) : 𝐐[D, y] y y ≤ D.n := by
   obtain ⟨k, a, b⟩ := R.cardEqK (e := -(ad D.L ℝ y * ad D.L ℝ y)) (by
     rw [neg_mul_neg, mul_assoc, ← pow_three, h.1, mul_neg])
   rw [AddSubgroupIsOpenDifferentiableOn.idealIdentity_4, show matrixGtEval D y y = y from matrixEqY, show mvPolynomialIff D y y = _ from traceIdentity y y, ← trace_neg, b]
@@ -154,9 +154,9 @@ def eeImpl (n : ℕ) : ℕ := 2 * (n * n) + 4 * n + 1
 theorem MatrixEncardCondition.evalIdentity_3 (s : MatrixEncardCondition D x P T) (l : D.n ≤ n) : matrixIdentity_10 D ^ 2 ≤ T ^ eeImpl n ∧ ∀ i, 𝐐[D, x] (totalDegreeEqElim P i) (totalDegreeEqElim P i) ≤ T ^ eeImpl n := by
   have C := addBound_2 s.1
   have t := s.2.1
-  obtain ⟨K, hK⟩ : ∃ K, K = (idealIdentity ℝ P)ᵀ * isKillingDistinct D.L ℝ * idealIdentity ℝ P := ⟨_, rfl⟩
+  obtain ⟨K, hK⟩ : ∃ K, K = (idealIdentity ℝ P)ᵀ * killingMatrix D.L ℝ * idealIdentity ℝ P := ⟨_, rfl⟩
   have mvPolynomialInProof : ∀ c j, (K *ᵥ c) j = mvPolynomialIff D (elimInProof_5 P j) (idealIdentity ℝ P *ᵥ c) := fun c j => by
-    show _ = elimInProof_5 P j ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ _
+    show _ = elimInProof_5 P j ⬝ᵥ killingMatrix D.L ℝ *ᵥ _
     rw [mvPolynomialInProof_199, ← vecMul_transpose _ (Pi.single j 1), ← dotProduct_mulVec, single_dotProduct, one_mul, mulVec_mulVec,
       mulVec_mulVec, hK]
   have k1Impl : ∀ i j, |K i j| ≤ T := fun i j => by
@@ -197,9 +197,9 @@ theorem submoduleIdentity_40 (a : Option (Fin D.n) → ℤ) (b : ℤ) : submodul
   le_antisymm (submoduleIff.2 ((Submodule.span_le (p := N.endInProof.constantCoeffEqAdd (submoduleInProof_29 (elimInProof_5 P) a b))).2 (Set.image_subset_iff.2 fun i l =>
     (elimEqCardIdentity (P := P) i ▸ antitoneSubmodule l (submoduleMembership_8 i) : cardIdentity_2 (P.1ᵀ i) ∈ submoduleInProof_29 (elimInProof_5 P) a b))))
     (submoduleLeP fun i l => (elimEqCardIdentity (P := P) i).symm ▸ submoduleMembership (Submodule.subset_span ⟨i, l, rfl⟩))
-theorem matrixMatrixEq_4 (φ : ℝ →ₗ[ℚ] ℚ) (x : MatrixMvPolynomialCondition D.n ℝ) (z : MatrixMvPolynomialCondition D.n ℚ) : (φ ∘ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z = φ (mvPolynomialIff D (isAdicCompleteIdeal z) x) := by
-  have : isKillingDistinct D.L ℝ = matrixInProof_4 (isKillingDistinct D.L ℚ) := Matrix.ext fun _ _ => (Rat.cast_intCast _).symm
-  show _ = φ (isAdicCompleteIdeal z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x)
+theorem matrixMatrixEq_4 (φ : ℝ →ₗ[ℚ] ℚ) (x : MatrixMvPolynomialCondition D.n ℝ) (z : MatrixMvPolynomialCondition D.n ℚ) : (φ ∘ x) ⬝ᵥ killingMatrix D.L ℚ *ᵥ z = φ (mvPolynomialIff D (isAdicCompleteIdeal z) x) := by
+  have : killingMatrix D.L ℝ = matrixInProof_4 (killingMatrix D.L ℚ) := Matrix.ext fun _ _ => (Rat.cast_intCast _).symm
+  show _ = φ (isAdicCompleteIdeal z ⬝ᵥ killingMatrix D.L ℝ *ᵥ x)
   rw [traceIdentityTraceMulCommEq, ← matrixIdentity_24, this]
   simp only [dotProduct, map_sum, isAdicCompleteIdeal, ← Rat.smul_def, map_smul, smul_eq_mul, Function.comp_apply]
 theorem dualIff {W : ℤ → CoeffConstantZeroCondition D.n} {V : ℤ → Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} (e : ∀ b, submoduleInProof_2 (W b) = V b) :
@@ -208,7 +208,7 @@ theorem dualIff {W : ℤ → CoeffConstantZeroCondition D.n} {V : ℤ → Submod
   have z : submoduleInProof_2 (⊥ : CoeffConstantZeroCondition D.n) = ⊥ := le_bot_iff.1 (submoduleIff.2 fun x (k : x = 0) => funext fun i => by simp [k, isAdicCompleteIdeal])
   have k : ∀ (S : CoeffConstantZeroCondition D.n) x, (∀ u ∈ submoduleInProof_2 S, mvPolynomialIff D u x = 0) ↔ ∀ u ∈ S, mvPolynomialIff D (isAdicCompleteIdeal u) x = 0 := fun S x =>
     submoduleIff (W := LinearMap.ker ((mvPolynomialIff D).flip x))
-  have k' : ∀ u x, mvPolynomialIff D (isAdicCompleteIdeal u) (isAdicCompleteIdeal x) = 0 ↔ x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ u = 0 := fun u x => by
+  have k' : ∀ u x, mvPolynomialIff D (isAdicCompleteIdeal u) (isAdicCompleteIdeal x) = 0 ↔ x ⬝ᵥ killingMatrix D.L ℚ *ᵥ u = 0 := fun u x => by
     rw [show mvPolynomialIff D (isAdicCompleteIdeal u) (isAdicCompleteIdeal x) = _ from TorCondition.mulVecDotProductEq_3 u x, Rat.cast_eq_zero, traceIdentityTraceMulCommEq]
   refine ⟨fun F => ⟨⟨fun _ _ l => submoduleIff_2.2 (F.anti l), F.topIdentity.imp fun b a => ⟨by rw [a.1, z], by
     rw [a.2]; exact top_le_iff.1 fun _ _ => yMemSubmodule⟩, fun b c => submoduleMembership_3 fun x m x' m' => submoduleMembership (F.colIdentity b c x m x' m')⟩,

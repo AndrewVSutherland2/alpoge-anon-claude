@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.DiscFormComparison.AvoidsCenters2
+import P.PointedCurveHeights.DiscFormComparison.PolarFormBoundSteps
 import P.PointedCurveHeights.FamilyHeightBounds.RestrictAtlas
 import P.PointedCurveHeights.FamilyHeightBounds.PairDiscLe
 
@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.SmoothCurve.lamInProof
 open MilnorWood CategoryTheory AlgebraicGeometry Module NumberField KaehlerDifferential Height IntermediateField
 open NodalFamilyLemmas NodalFamily SmoothCurve.FamilyHeightBounds
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
 open DiscFormComparison (OrderEncardCondition SubalgebraAbsoluteValueCondition SubalgebraIsIntegralCondition)
 open LaurentSeries (derivative)
 open scoped LaurentSeries

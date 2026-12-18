@@ -217,13 +217,13 @@ theorem rangeEqIdeal (mNePolynomial : MvPolynomialTotalDegreeCondition_3) (coeff
     exact ⟨w ∘ .inr, ⟨⟨r1.1.1, r1.2⟩, ∑ v, C (w (.inl v)) * ∏ j, X j ^ (v j : ℕ), by simpa using r1.1.2,
       r2.subset fun x y => ⟨⟨y.1.1, by simpa using y.2⟩, y.1.2⟩⟩, w2Impl.symm⟩
   simp only [frameInProof, not_forall] at existsNumberFieldFinrank
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl, z, z1Impl, z2Impl⟩ := existsNumberFieldFinrank
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136, z, z1Impl, z2Impl⟩ := existsNumberFieldFinrank
   let φ : Option (σ ⊕ τ) → MvPolynomial (Option σ) AlgebraicClosureCarrier := (·.elim (X none) (Sum.elim (fun i => X (some i)) fun j => C (b j : AlgebraicClosureCarrier)))
   have ev : ∀ a : K, aeval (·.elim a κ) (bind₁ φ P) = aeval (·.elim a (Sum.elim κ fun l => (b l : K))) P := fun a => by
     rw [aeval_bind₁]
     exact congrArg (fun w => aeval w P) (_root_.funext (by rintro (_ | i | i) <;> simp [φ]))
   refine ⟨bind₁ φ P, ((mNePolynomial K (Option (σ ⊕ τ)) (Option σ) _ (by simp only [Fintype.card_sum, Fintype.card_option]; omega)).1 P (colIdentityMemValuationSubring.mono (by omega))).2.2.1 φ ?_,
-    (ev _).trans BinaryPolynomialImpl, z none, (ev _).trans_ne fun r => z2Impl ((congrArg (fun w => aeval w P) (_root_.funext ?_)).trans r)⟩
+    (ev _).trans argumentInProof_136, z none, (ev _).trans_ne fun r => z2Impl ((congrArg (fun w => aeval w P) (_root_.funext ?_)).trans r)⟩
   · rintro (_ | i | i)
     exacts [matrixMvPolynomial_2 (by omega) _, matrixMvPolynomial_2 (by omega) _, matrixMvPolynomial_4 (by omega) (by simpa using matrixInProof_176 (q := b i) (by have := b1Impl i; omega))]
   · rintro (_ | i)

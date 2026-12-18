@@ -52,7 +52,7 @@ theorem ackBound_52 (g : ℕ) : effectiveFormJump_7 g ≤ ack 18 (g + 5) := by
 
 open ExplicitHeights in
 theorem explicitInequalities_5 (s : BirationalData) : CharZeroIntermediateFieldCondition_4.ExplicitInequalitiesImpl ∧ ComputableCondition_79 :=
-  have l := linearIndependentIdentity HeightTransferImpl.liftCondition_24 HeightTransferImpl.liftCondition_19 V.BoundedDegreeImpl.ExplicitInequalitiesImpl.langCondition computableConst
+  have l := linearIndependentIdentity HeightTransferImpl.liftCondition_24 HeightTransferImpl.liftCondition_19 V.BoundedDegreeImpl.ExplicitInequalitiesImpl.heightBoundByFormValues computableConst
     leRflExistsMax algebraicIndependentSized hqAeval hgHgg hGGHmono hGGHcard_4 hcountDiscr
   have h := explicitInequalities locInProof_2 s (l.1 goodHGArithmeticVariants) (l.2 hconstJumpBaseHG) goodHGArithmeticVariants hconstJumpBaseHG
   ⟨h, computableCondition_87 goodHGArithmeticVariants hconstJumpBaseHG h⟩

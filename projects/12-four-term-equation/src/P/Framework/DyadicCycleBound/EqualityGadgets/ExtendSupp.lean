@@ -81,14 +81,14 @@ lemma extendGt {α β ι : Type} [Nonempty ι] (e : α → β) {f : (ι → F) �
     CompCondition fun z => Function.extend e (f z) 0 b := CompCondition.diteTrueDiteFalseGt (fun _ => hf _) fun _ => .const _
 
 theorem subalgebraInProof_73 (h : arithmeticAbelianHeights_3 D i p x w s) : Nonempty (subalgebraInProof_3 D i p x w s) := by
-  obtain ⟨A, G, hA, hG, maxCoordinateValuation, realInProof_41, -, supp, triImpl⟩ := h
+  obtain ⟨A, G, hA, hG, hAuxBnd, realInProof_41, -, supp, triImpl⟩ := h
   let A' := fun c v θ X (f t : addSubgroupInProof (x + 1) w → F) => A c v (Sum.elim θ (Sum.elim X fun q => cond q.1 t f q.2))
   have s0 : ∀ c v θ X f t, A' c v θ X f t ≠ 0 → ∀ q, (¬ ∃ a, lo c a = q) → f q = 0 := fun c v θ X f t h q hq =>
     supp c v _ h false q (by simpa using mt qIdentity_12 hq)
   have s1 : ∀ c v θ X f t, A' c v θ X f t ≠ 0 → ∀ q, (¬ ∃ a, differentiableAtGtIntegral c a = q) → t q = 0 := fun c v θ X f t h q hq =>
     supp c v _ h true q (by simpa using mt qIdentity_24 hq)
   refine ⟨fun c v θ X f t => A' c v θ X (Function.extend (lo c) f 0) (Function.extend (differentiableAtGtIntegral c) t 0),
-    fun b X => G b fun q => X q.1 q.2, fun c v _ _ _ _ h1 h2 h3 h4 => subgroupInProof_3.comp ⟨hA c v, maxCoordinateValuation c v⟩ ?_,
+    fun b X => G b fun q => X q.1 q.2, fun c v _ _ _ _ h1 h2 h3 h4 => subgroupInProof_3.comp ⟨hA c v, hAuxBnd c v⟩ ?_,
     fun b _ h => (hG b).comp fun q => h q.1 q.2, fun b X => realInProof_41 b _, fun X => ?_⟩
   · rintro (k | k | ⟨_ | _, k⟩)
     exacts [h1 k, h2 k, extendGt _ h3 k, extendGt _ h4 k]

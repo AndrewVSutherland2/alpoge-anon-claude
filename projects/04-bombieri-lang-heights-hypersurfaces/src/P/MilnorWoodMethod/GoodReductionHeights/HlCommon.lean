@@ -11,8 +11,8 @@ open Hyperbolic (Space)
 
 variable {X : Type} {n : ℕ}
 
-private lemma isomorphicGtPow (T : ValuationAlgebraMapNatTraceDualData X n) {φ φ' : X → ℝ} {l l' : Space n → ℂ} (e : ℤ) (h : T.IsomorphicImpl_2 φ l)
-    (h' : T.IsomorphicImpl_2 φ' l') : T.IsomorphicImpl_2 (φ + (e : ℝ) • φ') fun ζ => l ζ * l' ζ ^ e := by
+private lemma isomorphicGtPow (T : ValuationAlgebraMapNatTraceDualData X n) {φ φ' : X → ℝ} {l l' : Space n → ℂ} (e : ℤ) (h : T.BoundedDiffLogNormSq φ l)
+    (h' : T.BoundedDiffLogNormSq φ' l') : T.BoundedDiffLogNormSq (φ + (e : ℝ) • φ') fun ζ => l ζ * l' ζ ^ e := by
   obtain ⟨C, hC⟩ := h
   obtain ⟨C', hC'⟩ := h'
   refine ⟨C + |(e : ℝ)| * C', fun ζ hζ => ?_⟩
@@ -23,9 +23,9 @@ private lemma isomorphicGtPow (T : ValuationAlgebraMapNatTraceDualData X n) {φ 
   have hn' : ‖l' ζ‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.2 hl')
   have hpowImpl : (‖l' ζ‖ ^ e) ^ 2 = (‖l' ζ‖ ^ 2) ^ e := by
     rw [← zpow_natCast, ← zpow_natCast (‖l' ζ‖) 2, ← zpow_mul, ← zpow_mul, mul_comm]
-  have differentiableOnEqExp : Real.log (‖l ζ * l' ζ ^ e‖ ^ 2) = Real.log (‖l ζ‖ ^ 2) + e * Real.log (‖l' ζ‖ ^ 2) := by
+  have argumentInProof_397 : Real.log (‖l ζ * l' ζ ^ e‖ ^ 2) = Real.log (‖l ζ‖ ^ 2) + e * Real.log (‖l' ζ‖ ^ 2) := by
     rw [norm_mul, norm_zpow, mul_pow, hpowImpl, Real.log_mul hn (zpow_ne_zero e hn'), Real.log_zpow]
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, differentiableOnEqExp]
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, argumentInProof_397]
   calc |φ (T.ι ζ) + e * φ' (T.ι ζ) - (Real.log (‖l ζ‖ ^ 2) + e * Real.log (‖l' ζ‖ ^ 2))|
       = |(φ (T.ι ζ) - Real.log (‖l ζ‖ ^ 2)) + e * (φ' (T.ι ζ) - Real.log (‖l' ζ‖ ^ 2))| := by ring_nf
     _ ≤ |φ (T.ι ζ) - Real.log (‖l ζ‖ ^ 2)| + |(e : ℝ)| * |φ' (T.ι ζ) - Real.log (‖l' ζ‖ ^ 2)| := by
@@ -67,9 +67,9 @@ private lemma expMulNonnegIffOfPosRightSubset {U : SpaceMvPolynomialIsCoveringMa
     _ ≤ C * Real.exp (φ' x + D) := by gcongr; exact hD x hx
     _ = C * Real.exp D * Real.exp (φ' x) := by rw [Real.exp_add]; ring
 
-private lemma effectiveForm_12 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (hφ : U.EffectiveFormImpl φ) : U.EffectiveFormImpl φ' := by
-  obtain ⟨k, hk, f, hf, rEqZero⟩ := hφ
-  exact ⟨k, hk, f, expMulNonnegIffOfPosRightSubset (smulApplySmulEqMul_10 h k) hf, rEqZero⟩
+private lemma effectiveForm_12 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (hφ : U.IsEffective φ) : U.IsEffective φ' := by
+  obtain ⟨k, hk, f, hf, argumentInProof_438⟩ := hφ
+  exact ⟨k, hk, f, expMulNonnegIffOfPosRightSubset (smulApplySmulEqMul_10 h k) hf, argumentInProof_438⟩
 
 private lemma hDFilterUpwards {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (h' : U.Le φ' φ) {σ : ℂ → X}
     {a : ℝ} (hσ : U.PowerSeriesCoeffCondition σ) (ho : LogCondition_2 σ φ' a) : LogCondition_2 σ φ a := by
@@ -84,13 +84,13 @@ private lemma hDFilterUpwards {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ
   obtain ⟨hs1, hs2Impl⟩ := hs
   constructor <;> linarith [le_abs_self D, le_abs_self D', abs_nonneg D, abs_nonneg D']
 
-private lemma arithmeticCone_2 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (h' : U.Le φ' φ) {A : TowerConstantsImpl X}
+private lemma arithmeticCone_2 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (h' : U.Le φ' φ) {A : CoveringTower X}
     (hA : A.PlaceIsOfFinOrderCondition U φ) : A.PlaceIsOfFinOrderCondition U φ' :=
   fun σ a hσ ho => hA σ a hσ (hDFilterUpwards h h' hσ ho)
 
 private lemma hlHC (common : TopologicalSpaceCoeffCondition) {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} {N : ℕ} {T : Fin N → ValuationAlgebraMapNatTraceDualData X n}
     (hU : U.IsConnectedCondition) (hT : ElimCondition_2 U T) (hφ : ContinuousOn φ U.Ω) (hφ' : ContinuousOn φ' U.Ω)
-    (h : ∀ γ, ∃ l, (T γ).IsomorphicImpl_2 φ l ∧ (T γ).IsomorphicImpl_2 φ' l) : U.Le φ φ' := by
+    (h : ∀ γ, ∃ l, (T γ).BoundedDiffLogNormSq φ l ∧ (T γ).BoundedDiffLogNormSq φ' l) : U.Le φ φ' := by
   choose l hl hl' using h
   choose C hC using hl
   choose C' hC' using hl'

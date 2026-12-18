@@ -21,7 +21,7 @@ theorem existsLogLogPos (I : Finset BinaryIndex) (E : Finset ℝ) (J : ColumnFun
   have hw : ∀ ℓ : P, 0 < Real.log (ℓ : ℕ) := fun ℓ => Real.log_pos (by exact_mod_cast (hP ℓ ℓ.2).one_lt)
   have hW : ∑ ℓ : P, Real.log (ℓ : ℕ) = ∑ ℓ ∈ P, Real.log ℓ := sum_coe_sort P fun ℓ => Real.log ℓ
   have hmono : ∀ ℓ : P, MatrixIsAdmissibleCondition I E (q ℓ) := fun ℓ => (hq ℓ ℓ.2).1.mono
-  have torsionPoints : ∀ {ρ : Type} [Fintype ρ] [DecidableEq ρ] {x : ρ → PartitionPath BinaryIndex} (hx : ∀ j, LocalImpl I E (x j)) (β : ρ → ℝ),
+  have torsionPoints : ∀ {ρ : Type} [Fintype ρ] [DecidableEq ρ] {x : ρ → PartitionPath BinaryIndex} (hx : ∀ j, IsStepFiltration I E (x j)) (β : ρ → ℝ),
       (AddSubmonoidBddBelowTheory.idealInclusion (isAdmissibleInProof hx β), (∑ ℓ : P, Real.log (ℓ : ℕ)) * ∑ j, β j) ∈
         addSubmonoidInProof_7 haddImpl hdiag (∑ ℓ ∈ P, Real.log ℓ) ∧ ∀ ℓ : P, q ℓ (FilteredColumnSystem.identitySystem x β) ≤ ∑ j, β j := fun hx β =>
     ⟨⟨⟨isAdmissibleInProof hx β⟩, rfl, hW ▸ belowWittVector hdiag hx β⟩,

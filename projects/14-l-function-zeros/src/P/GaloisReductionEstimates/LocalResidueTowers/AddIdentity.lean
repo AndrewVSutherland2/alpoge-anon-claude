@@ -15,7 +15,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem addIdentity_461 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ δ : ℝ,
+theorem addIdentity_461 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ δ : ℝ,
     (∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r δ (E.coneAckMembershipNe F.v) →
       F.γ - E.g.β * (E.Z ^ (k + 1))⁻¹ ≤ E.S.b F.EffectiveFormInjectiveCondition (E.S.isUnitIffEval (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2))) →
     ∀ (m m' r q : ℕ) [NeZero q] (σ α : ℕ → ℝ) (τ : L ≃ₐ[ℚ] L) (i : ℕ) (v : PrimesResLargeErrData L) (X : MixedSampleSpace → expIdentity E.w.D q),
@@ -95,7 +95,7 @@ theorem addIdentity_461 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
           by_contra hc
           push_neg at hc
           apply ho
-          simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm]
+          simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm]
           exact Finset.sum_congr rfl fun j _ => by rw [hc j]
       _ ≤ Fintype.card E.w.D * ((S.Ω : ℝ) - q) / S.Ω := hBlockTriangularEqBy
       _ ≤ Fintype.card E.w.D * ((E.P : ℝ) ^ r) / S.Ω := by

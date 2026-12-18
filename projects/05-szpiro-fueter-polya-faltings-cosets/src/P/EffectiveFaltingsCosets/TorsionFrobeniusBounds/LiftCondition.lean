@@ -49,7 +49,7 @@ end LiftCondition_7
 theorem liftCondition_14 : LiftCondition_7 := by
   intro G G' hJImpl hT E g R x _ hR hdegImpl hcoefImpl hx
   classical
-  have hL : Lift G G' := ClosedConditionDimCondition.lift (i := 0) hJImpl
+  have hL : Lift G G' := JumpLift.lift (i := 0) hJImpl
   have valuationCondition_92 : SizeCalculus.MvPolynomialAlgOfSizeCondition G := hT.1.2.2.2.2.2.2.2.2.1
   let y' : Option E.τ → (RatFunc E.K) := fun o => o.elim RatFunc.X fun j => algebraMap E.K (RatFunc E.K) (E.y j)
   have hind : AlgebraicIndependent ℚ y' := by

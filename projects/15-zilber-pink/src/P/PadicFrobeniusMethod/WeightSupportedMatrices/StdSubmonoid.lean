@@ -31,7 +31,7 @@ theorem Std.mvPolynomialInProof_10 (σ : Std H) : ∃ c, 0 < c ∧ (∀ {i j m �
     ((H.L.c p.1 * H.L.c p.2 - H.L.c p.2 * H.L.c p.1) p.1 p.1).natAbs + (H.wt p.1 ⬝ᵥ μ - H.wt p.2 ⬝ᵥ μ).natAbs
   have h1 : ∀ {i j m ν}, EvalDistinctExpSymCondition H i j m ν → m.natAbs ≤ c := fun {i j _ _} d => by
     rw [d.mEqMul]; exact le_of_add_le_left (hc (i, j))
-  exact ⟨(PureShimura.isKillingDistinct H.L ℤ).det.natAbs + 3 + c, by omega, fun d => (h1 d).trans le_add_self, fun c' e R _ u =>
+  exact ⟨(PureShimura.killingMatrix H.L ℤ).det.natAbs + 3 + c, by omega, fun d => (h1 d).trans le_add_self, fun c' e R _ u =>
     ⟨σ.valuationLtOne (le_of_add_le_left e) u, σ, fun d => isUnitIdentity u d.ne ((h1 d).trans (le_of_add_le_right e)), μ, fun a b f =>
       isUnitIdentity u (by rw [← sub_dotProduct]; exact hμ ⟨(a, b), f⟩) ((le_of_add_le_right (hc (a, b))).trans (le_of_add_le_right e))⟩⟩
 theorem StdIsUnitSepData.map (γ : StdIsUnitSepData H R) {R' : Type} [CommRing R'] (φ : R →+* R') : StdIsUnitSepData H R' :=

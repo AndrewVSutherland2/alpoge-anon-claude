@@ -26,7 +26,7 @@ def submoduleResidueField (j : ℕ) : subalgebraInProof_9 N := fun a b => ∀ t 
 def subringInProof_13 (j n : ℕ) : subalgebraInProof_9 N := fun a b => (∃ a₀ b₀, w.Dg a₀ b₀ ∧ a = fixedFieldMemIcc w.f 0 a₀ j) ∧ SubringLamCondition w.f' j n b ∧
   computableGt_8 (fixedFieldMemIcc w.f' j b n) ≤ w.U + w.U ∧ ∀ i < n, w.submoduleResidueField cc ε (j + i) (fixedFieldMemIcc w.f j a i) (fixedFieldMemIcc w.f' j b i)
 def DenArithmeticActionCondition : Prop := ∀ j < L, ∀ a₀ b₀, w.Dg a₀ b₀ → ∀ y y', den (w.f' j) y ≠ 0 → den (w.f' j) y' ≠ 0 →
-  arithmeticActionImpl (w.f' j) y = arithmeticActionImpl (w.f' j) y' → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y' → y = y'
+  affineChartMap (w.f' j) y = affineChartMap (w.f' j) y' → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y' → y = y'
 structure BsImpl [Fintype I] (e : ℕ) : Prop where
   s : mvPowerSeries_3 w.f L W w.U
   s' : mvPowerSeries_3 w.f' L W w.U
@@ -41,7 +41,7 @@ theorem degPowMem (h : 2 ≤ W) {j : ℕ} (hj : j < L) (t) {e : ℕ} (he : c₀ 
   ⟨w.A j t, (k.2.2.2 t).1, pow_mem (S := subringMvPolynomial_6 w.E _) (bindExacts d.2.2.2 0) _, (k.2.2.2 t).2.trans (powBoundInProof_11 h (by omega)),
     (totalDegree_pow _ _).trans (ofIsomorphicEquiv h k.2.1 ((aevalLeP _ _).trans (d.2.2.1.trans_le d.2.1)) he),
     fun y _ => by rw [map_pow]; exact congrArg (_ / · ^ _) (evalIdentity_41 _ _ y).symm⟩
-theorem hU2Impl (h : 2 ≤ W) {e : ℕ} (he : c₀ + 1 ≤ e) : w.U + w.U ≤ w.θ * (W ^ e : ℕ) := by
+theorem U_add_U_le_mul_pow (h : 2 ≤ W) {e : ℕ} (he : c₀ + 1 ≤ e) : w.U + w.U ≤ w.θ * (W ^ e : ℕ) := by
   have t : 0 < w.θ := pos_of_mul_pos_left (one_pos.trans_le (w.hU.1.trans w.hU.2)) (by positivity)
   have : ((W ^ c₀ + W ^ c₀ : ℕ) : ℝ) ≤ (W ^ e : ℕ) := Nat.cast_le.2 (singleEqMul h le_rfl le_rfl ⟨he, he⟩)
   refine le_trans ?_ (mul_le_mul_of_nonneg_left this t.le)
@@ -49,7 +49,7 @@ theorem hU2Impl (h : 2 ≤ W) {e : ℕ} (he : c₀ + 1 ≤ e) : w.U + w.U ≤ w.
 theorem existsHaveIFin_2 (hq : NumberFieldCondition_11) (mulIdentity_5 : ExceptionalGeneralPositionCondition) (detMatrix : DistIdentityFiniteDimensional) (h : 2 ≤ W) (hp : W ^ c₀ ≤ p₀) :
     ∃ (I : Type) (_ : Fintype I) (cc : I → w.μ.X → AlgebraicClosureCarrier), w.BsImpl cc (8 * (c₀ + 2)) := by
   haveI := w.fin
-  have u := w.hU2Impl h (e := c₀ + 2) (by omega)
+  have u := w.U_add_U_le_mul_pow h (e := c₀ + 2) (by omega)
   have u1 := w.hU.1
   have ModelSpecCondition : 4 ≤ W ^ (c₀ + 2) := ofIsomorphicEquiv h (powBoundInProof_461 h le_rfl) (powBoundInProof_461 h le_rfl) (by omega)
   obtain ⟨cc, c1, c2⟩ := transcendentalEqDetLog mulIdentity_5 detMatrix w.μ w.hFinrankBound_2.2 N ModelSpecCondition (by linarith)
@@ -93,12 +93,12 @@ theorem subringInProof_13.le (s : mvPowerSeries_3 w.f' L W w.U) (h : w.subringIn
 theorem valuationBoundIdentity_39 (w : AddMonoidAlgebraCondition N L W c₀ p₀) (k : j + n ≤ L) : (valuationBound_10 w.f' j n).d = (valuationBound_10 w.f j n).d :=
   valuationBoundIdentity_34 fun i _ => (w.deg _ (by omega)).2.2.1
 end AddMonoidAlgebraCondition
-theorem addIdentity_752 {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} {j n : ℕ} {b b' : Fin N → AlgebraicClosureCarrier} (e : arithmeticActionImpl (f j) b = arithmeticActionImpl (f j) b')
+theorem addIdentity_752 {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} {j n : ℕ} {b b' : Fin N → AlgebraicClosureCarrier} (e : affineChartMap (f j) b = affineChartMap (f j) b')
     (d : den (f j) b' ≠ 0) (o : SubringLamCondition f j (n + 1) b) : SubringLamCondition f j (n + 1) b' ∧ fixedFieldMemIcc f j b' (n + 1) = fixedFieldMemIcc f j b (n + 1) := by
   have k : ∀ t, fixedFieldMemIcc f j b' (t + 1) = fixedFieldMemIcc f j b (t + 1) := fun t => by
     induction t with
     | zero => exact e.symm
-    | succ t ih => exact congrArg (arithmeticActionImpl _) ih
+    | succ t ih => exact congrArg (affineChartMap _) ih
   refine ⟨fun i hi => ?_, k n⟩
   cases i with
   | zero => exact d
@@ -154,7 +154,7 @@ theorem oneBound_274 (g1 : submonoidInProof) (int : MvPolynomialTopCondition_49)
     fun x y p => B.s.smImpl l1 (p.left l1).1 (p.left l1).2
   obtain ⟨q, q1Impl, q2Impl, q3Impl⟩ := evalInProof_2 _ _ _ _ w.μ _ _ Ω _ _ (W ^ e) _ (1 / (W ^ e : ℕ)) (Fin (w.n (j + s)) × I) (fun p => cc p.2)
     (fun p => w.aevalMemSubmodule_2 _ p.1) (powBoundInProof_461 h (by omega)) ((univIdentitySupIdentityEq h le_rfl (by omega)).trans d.1) (w.valuationBoundIdentity_39 l1)
-    (w.hFinrankBound_2.1.trans (Nat.le_self_pow (by omega) W)) (by linarith [w.hU.1]) (w.hU2Impl h (by omega)) i'
+    (w.hFinrankBound_2.1.trans (Nat.le_self_pow (by omega) W)) (by linarith [w.hU.1]) (w.U_add_U_le_mul_pow h (by omega)) i'
     (fun p => ⟨_, w.degPowMem h expLeNorm p.1 e1, by rw [map_pow, evalIdentity_41]; exact pow_ne_zero _ hPowBoundIdentity⟩)
     (g.mono (fun x y p => ⟨smImpl x y p, B.s'.smImpl l1 p.2.1 p.2.2.1, fun u => p.2.2.2 0 (by omega) u.1 u.2⟩)
       (d'.trans (powBoundInProof_11 h (by omega))))

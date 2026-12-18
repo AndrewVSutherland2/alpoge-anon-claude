@@ -16,12 +16,12 @@ variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {�
 theorem spanEqZero (u : σ → X) : boxSum ∅ u = 0 := by simp [boxSum]
 theorem spanIdentity {s : Finset σ} {u v : σ → X} (h : ∀ i ∈ s, u i = v i) : boxSum s u = boxSum s v := by
   rw [boxSum, boxSum, List.map_congr_left fun i hi => h i (Finset.mem_toList.1 hi)]
-theorem smulBox {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) : SmulBoxSpanDisjointUnionRightData 𝒦 := ⟨h.zero, h.smul, h.box⟩
-theorem elimBoxEq_2 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦) (hc : c ∈ 𝒦)
+theorem smulBox {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) : SmulBoxSpanDisjointUnionRightData 𝒦 := ⟨h.zero, h.smul, h.box⟩
+theorem elimBoxEq_2 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦) (hc : c ∈ 𝒦)
     (hd : d ∈ 𝒦) : (a ⊞₂ b) ⊞₂ (c ⊞₂ d) = (a ⊞₂ c) ⊞₂ (b ⊞₂ d) := by
   rw [h.elimInProof ha hb (h.box _ hc _ hd), h.elimInProof ha hc (h.box _ hb _ hd), ← h.elimInProof hb hc hd, ← h.elimInProof hc hb hd,
     boxMidIdentityEq b c]
-theorem spanIdentity_5 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
+theorem spanIdentity_5 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
     (hvImpl : ∀ i ∈ s, v i ∈ 𝒦) : boxSum s u ⊞₂ boxSum s v = boxSum s fun i => u i ⊞₂ v i := by
   classical
   induction s using Finset.induction_on with

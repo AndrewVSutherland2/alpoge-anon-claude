@@ -111,7 +111,7 @@ private theorem isCoprimeDistinct_2 {K : Type} [Field K] [IsAlgClosed K] {ι : T
 
 private theorem adjoinEqTop_23 {K B : Type} [Field K] [IsAlgClosed K]
     [CommRing B] [Algebra K B] {ι : Type} [Fintype ι] (e y : ι → B)
-    (h : ι → K[X]) (he : ∀ i, e i * e i = e i) (hMulEqZero_10 : ∀ i j, i ≠ j → e i * e j = 0)
+    (h : ι → K[X]) (he : ∀ i, e i * e i = e i) (argumentInProof_414 : ∀ i j, i ≠ j → e i * e j = 0)
     (hsum : ∑ i, e i = 1) (hh : ∀ i, (h i).Monic) (hhy : ∀ i, e i * aeval (y i) (h i) = 0)
     (hgen : ∀ i, ∀ z : B, ∃ R : K[X], e i * z = e i * aeval (y i) R) :
     ∃ x : B, Algebra.adjoin K {x} = ⊤ := by
@@ -126,7 +126,7 @@ private theorem adjoinEqTop_23 {K B : Type} [Field K] [IsAlgClosed K]
     rw [hx, Finset.mul_sum, Finset.sum_eq_single i]
     · rw [← mul_assoc, he]
     · intro j _ hji
-      rw [← mul_assoc, hMulEqZero_10 i j (Ne.symm hji), zero_mul]
+      rw [← mul_assoc, argumentInProof_414 i j (Ne.symm hji), zero_mul]
     · intro hi
       exact absurd (Finset.mem_univ i) hi
   have hH : ∀ i, e i * aeval (xiImpl i) (H i) = 0 := by
@@ -477,9 +477,9 @@ private theorem mulEqMonic (K : Type) [Field K] {q : ℕ} (hq : q.Prime)
 private theorem linearIndependentGtPow_12 {n : ℕ} (b : Basis (Fin n) ℤ (𝓞 L)) (q : ℕ)
     [Fact q.Prime] : ∃ x : AlgebraicClosure (ZMod q) ⊗[ℤ] 𝓞 L,
       LinearIndependent (AlgebraicClosure (ZMod q)) (fun j : Fin n => x ^ (j : ℕ)) := by
-  obtain ⟨ι, _, _, e, y, h, he, hMulEqZero_10, hsum, hh, hhy, hgen⟩ :=
+  obtain ⟨ι, _, _, e, y, h, he, argumentInProof_414, hsum, hh, hhy, hgen⟩ :=
     mulEqMonic (L := L) (AlgebraicClosure (ZMod q)) (Fact.out : q.Prime)
-  obtain ⟨x, hx⟩ := adjoinEqTop_23 e y h he hMulEqZero_10 hsum hh hhy hgen
+  obtain ⟨x, hx⟩ := adjoinEqTop_23 e y h he argumentInProof_414 hsum hh hhy hgen
   have hB : finrank (AlgebraicClosure (ZMod q)) (AlgebraicClosure (ZMod q) ⊗[ℤ] 𝓞 L) = n := by
     rw [finrank_eq_card_basis (Algebra.TensorProduct.basis (AlgebraicClosure (ZMod q)) b),
       Fintype.card_fin]

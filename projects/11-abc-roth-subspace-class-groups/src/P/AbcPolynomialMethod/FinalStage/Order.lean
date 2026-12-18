@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.FinalStage.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.FinalStage.SharpInequalityOfSteps
 
 section
 

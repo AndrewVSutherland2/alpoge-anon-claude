@@ -122,7 +122,7 @@ theorem evalDistinct (h : 1 ≤ H) (g : subringInProof_17 2) (G : SubfieldWittVe
     (p : ∀ y : SubmoduleSubringCarrier 2, (∀ i, S H e (y i)) → S H m (eval y A) ∧ ∀ i, S H m (g.eNNRealIdentity y i)) : ∃ V, intermediateFieldAlgebraicNumbers_2 (2 * k) V ∧
       homogeneousComponentEqBind V ≤ (((k + 1) * (k + 1) + (e + 1) ^ 3) ^ 2 * (2 * k * m + (m + e * e) + 1) : ℕ) * H ∧ A ∣ g.pull V := by
   classical
-  obtain ⟨ν, hNeInProof_2, hLeAddLeftIdentity⟩ : ∃ ν : Fin (k + 1) × Fin (k + 1) → Fin 3 →₀ ℕ, ν.Injective ∧ ∀ u, ∑ i, ν u i = 2 * k :=
+  obtain ⟨ν, argumentInProof_195, hLeAddLeftIdentity⟩ : ∃ ν : Fin (k + 1) × Fin (k + 1) → Fin 3 →₀ ℕ, ν.Injective ∧ ∀ u, ∑ i, ν u i = 2 * k :=
     ⟨fun u => Finsupp.equivFunOnFinite.symm ![u.1, u.2, 2 * k - u.1 - u.2],
       fun u u' z => Prod.ext (Fin.ext (DFunLike.congr_fun z 0)) (Fin.ext (DFunLike.congr_fun z 1)), fun u => by
         have := u.1.2
@@ -133,7 +133,7 @@ theorem evalDistinct (h : 1 ≤ H) (g : subringInProof_17 2) (G : SubfieldWittVe
   have hm : ∀ u, (monomial (ν u) (1 : AlgebraicClosureCarrier)).IsHomogeneous (2 * k) := fun u =>
     isHomogeneous_monomial _ ((Finsupp.degree_eq_sum _).trans (hLeAddLeftIdentity u))
   have cf : ∀ (c : _ → AlgebraicClosureCarrier) u, (∑ u, c u • monomial (ν u) (1 : AlgebraicClosureCarrier)).coeff (ν u) = c u := fun c u => by
-    simp [coeff_sum, coeff_monomial, hNeInProof_2.eq_iff]
+    simp [coeff_sum, coeff_monomial, argumentInProof_195.eq_iff]
   have isHomogeneousIdentity := fun (c : _ → AlgebraicClosureCarrier) u (n : c u ≠ 0) => SubfieldWittVectorCondition.totalDegreeEqM (A := ∑ u, c u • monomial (ν u) (1 : AlgebraicClosureCarrier))
     (.sum _ _ _ fun u _ => (homogeneousSubmodule _ AlgebraicClosureCarrier _).smul_mem _ (hm u)) fun z => n (by rw [← cf c u, z]; simp)
   have pl : ∀ c : _ → AlgebraicClosureCarrier, ∑ u, c u • g.pull (monomial (ν u) 1) = g.pull (∑ u, c u • monomial (ν u) 1) := fun c => by
@@ -147,7 +147,7 @@ theorem evalDistinct (h : 1 ≤ H) (g : subringInProof_17 2) (G : SubfieldWittVe
   have F := g.pullEqTotalDegree (isHomogeneousIdentity c o ho).1
   rw [(isHomogeneousIdentity c o ho).2, ← pl, q, he] at F
   have dq := (totalDegree_mul_of_isDomain G.1 (right_ne_zero_of_mul F.1.1)).symm.trans F.2
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := mvPolynomialNeIsHomogeneous_3 h (Sum.elim (fun u => g.pull (monomial (ν u) 1)) fun α : Q.support => A * monomial α.1 1)
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := mvPolynomialNeIsHomogeneous_3 h (Sum.elim (fun u => g.pull (monomial (ν u) 1)) fun α : Q.support => A * monomial α.1 1)
     (e := e) (m := 2 * k * m + (m + e * e)) (Sum.forall.2 ⟨fun u => he ▸ (g.pullIsHomogeneous (hm u)).totalDegree_le, fun α =>
       (totalDegree_mul _ _).trans ((Nat.add_le_add_left ((totalDegree_monomial_le _ _).trans (le_totalDegree α.2)) _).trans dq.le)⟩)
     (fun y s => Sum.forall.2 ⟨fun u => by
@@ -160,7 +160,7 @@ theorem evalDistinct (h : 1 ≤ H) (g : subringInProof_17 2) (G : SubfieldWittVe
       simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, q, neg_smul, ← mul_smul_comm, smul_monomial, smul_eq_mul, mul_one,
         Finset.sum_neg_distrib, ← Finset.mul_sum]
       rw [Finset.sum_coe_sort Q.support fun α => monomial α (Q.coeff α), support_sum_monomial_coeff, mul_neg, add_neg_cancel])
-  refine ⟨_, ⟨(isHomogeneousIdentity (w ∘ .inl) o finsuppStrictBound).1, (isHomogeneousIdentity _ o finsuppStrictBound).2.le⟩, le_trans ?_ (w2Impl.trans ?_), ?_⟩
+  refine ⟨_, ⟨(isHomogeneousIdentity (w ∘ .inl) o argumentInProof_399).1, (isHomogeneousIdentity _ o argumentInProof_399).2.le⟩, le_trans ?_ (w2Impl.trans ?_), ?_⟩
   · have : ∀ α : (∑ u, (w ∘ .inl) u • monomial (ν u) (1 : AlgebraicClosureCarrier)).support, ∃ u, ν u = α := fun α => by_contra fun z =>
       mem_support_iff.1 α.2 (by simp [coeff_sum, coeff_monomial, not_exists.1 z])
     choose u hu using this
@@ -201,11 +201,11 @@ theorem addLePull (s : subringInProof_5 f H) {L r : ℕ} (l : r ≤ L) : ∃ V, 
     rw [J.2, f.powIdentity_24]; exact Nat.mul_le_mul_right _ (by omega)) (congrArg (· * _) (f.powIdentity_24 r)) fun y p =>
       ⟨(evalInProof s p).mono s.2.1 (Nat.le_add_right _ _), fun i => by
         rw [f.powIdentity_22]; exact (valuationBound_10 s (by positivity) p r i).mono s.2.1 (Nat.le_add_left _ _)⟩
-  have hr : r ≤ T 0 (L + f.d) := cardLeMinpoly 0
-  have hd : f.d ≤ T 0 (L + f.d) := cardLeMinpoly 0
-  refine ⟨V, ⟨a.1, a.2.trans (cMFieldProperties 5 0 ?_)⟩,
-    b.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (cMFieldProperties 30 0 ?_)) (zero_le_one.trans s.2.1)), c⟩
+  have hr : r ≤ T 0 (L + f.d) := le_T_of_le 0
+  have hd : f.d ≤ T 0 (L + f.d) := le_T_of_le 0
+  refine ⟨V, ⟨a.1, a.2.trans (le_T_of_tower_bound 5 0 ?_)⟩,
+    b.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (le_T_of_tower_bound 30 0 ?_)) (zero_le_one.trans s.2.1)), c⟩
   all_goals
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow
 
 end EffectiveElimination.C.MaxSizeSynthInstanceTheory

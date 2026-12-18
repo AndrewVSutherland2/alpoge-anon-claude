@@ -65,12 +65,12 @@ private theorem sqrtBound_63 (E : LocalResolutionData L) : (E.υ : ℝ) ≤ 1 + 
     intro h0
     rw [h0, mul_zero] at hle
     linarith
-  have differentiableOnEqExp := Real.log_le_log hpos hle
-  rw [Real.log_pow, Real.log_mul hP0.ne' hLogEqBy_2, Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log hpos hle
+  rw [Real.log_pow, Real.log_mul hP0.ne' hLogEqBy_2, Real.log_pow] at argumentInProof_397
   have hs : 0 ≤ Real.sqrt E.Z := Real.sqrt_nonneg _
   have h1 : (E.υ : ℝ) * Real.log (E.P : ℝ) ≤ (1 + 2 * Real.sqrt E.Z) * Real.log (E.P : ℝ) := by
     have := E.hLogLeSqrt_2
-    push_cast at differentiableOnEqExp
+    push_cast at argumentInProof_397
     nlinarith
   exact le_of_mul_le_mul_right h1 (by linarith)
 

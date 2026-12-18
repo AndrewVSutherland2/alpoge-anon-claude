@@ -49,7 +49,7 @@ variable {E F : Type} [Field E] [Field F] [Algebra E F] {d : ℕ} {φ ζ : Type}
 def expBound (β : φ → F) (N : ℕ) : F := ∑ f, κ.ε f ^ N / β f
 def mvPolynomialNorm : F := d * κ.θ ^ (d - 1) + ∑ j, κ.g j • ((j : ℕ) * κ.θ ^ ((j : ℕ) - 1))
 def mvPolynomialInProof_4 (β : φ → F) (N M : ℕ) : E := (Algebra.norm E (κ.expBound β N) * Algebra.norm E κ.mvPolynomialNorm ^ M)⁻¹
-def towerImpl : Fin d ⊕ (φ × Option ζ) × Fin d → E := Sum.elim κ.g fun q => κ.a q.1 q.2
+def coeffs : Fin d ⊕ (φ × Option ζ) × Fin d → E := Sum.elim κ.g fun q => κ.a q.1 q.2
 end EtaleCoordinates
 
 def PrimeCharPCondition_193 : Prop := ∀ n d : ℕ, ∃ c : ℕ, ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (η S : Type)
@@ -92,7 +92,7 @@ def PrimeCharPCondition_75 : Prop := ∀ (γ σ ν ζ φ ψ : Type) [Fintype γ]
       (∀ α, ∃ q : Polynomial X.κ, q ≠ 0 ∧ (q.map X.κ.subtype).aeval (H.coeff α) = 0) →
       eval (fun l => t (.inl l)) H = 0 → H = 0) →
     ∀ κ : ψ → EtaleCoordinates X.K L d fun f i => evalDerivation c' t ϑ (𝒜.z f i) / derivationInProof_2 c' t 𝒜.D, (∀ j, (κ j).expBound β (n * k) ≠ 0) →
-      ∃ k', PrimeWittVectorCondition_13 X (fun j => (κ j).mvPolynomialInProof_4 β (n * k) (n ^ 3 * k)) (fun j => (κ j).towerImpl) n k'
+      ∃ k', PrimeWittVectorCondition_13 X (fun j => (κ j).mvPolynomialInProof_4 β (n * k) (n ^ 3 * k)) (fun j => (κ j).coeffs) n k'
 def TaylorExpansionCondition_8 : Prop :=
   WittTaylorExpansion.PrimeCharPCondition_8 → UniformlyEncardCondition.PrimeCharPCondition_36 → PrimeSubfieldCondition_40 → FiniteDimensionalIntermediateField → FiniteDimensionalPolynomialCondition → PrimeCharPCondition_75
 
@@ -114,7 +114,7 @@ def MatrixLinearIndependentCondition : Prop := ∀ (φ ζ : Type) [Fintype φ] [
     (∀ (w : InfinitePlace F) i, w (z (a w) i) ≤ 1) →
     ∃ (κ : Fin 3 → EtaleCoordinates E F (finrank E F) z) (b' : FinitePlace E → Fin 3),
       (∀ j, (κ j).expBound β N ≠ 0 ∧ ht (κ j).θ ≤ C' * J ∧ ∀ f, ht ((κ j).ε f) ≤ C' * J) ∧
-      (∀ (v : FinitePlace E) i, v ((κ (b' v)).towerImpl i) ≤ 1) ∧ (∀ (v : InfinitePlace E) i, v ((κ 0).towerImpl i) ≤ 1) ∧
+      (∀ (v : FinitePlace E) i, v ((κ (b' v)).coeffs i) ≤ 1) ∧ (∀ (v : InfinitePlace E) i, v ((κ 0).coeffs i) ≤ 1) ∧
       infinitePlaceMult_2 β a b - M * Real.log |(discr F : ℝ)| - C' ≤ infinitePlaceMult_2 (fun j => (κ j).mvPolynomialInProof_4 β N M) (fun _ => 0) b'
 def GermCondition : Prop := NumberFieldFinrankCondition_45 → NumberFieldIdealCondition_18 → MatrixLinearIndependentCondition
 

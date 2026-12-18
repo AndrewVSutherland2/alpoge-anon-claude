@@ -24,8 +24,8 @@ theorem choice : ∀ realInProof_101 : ℝ, 0 < realInProof_101 → ∀ PosLinMo
     ∃ N eq eq₁ : ℕ, 1 ≤ N ∧ (N : ℝ) ≤ x ^ a' ∧ eq₁ ≤ eq ∧
       (PosLinMonLinData + 2 * realInProof_101) * n * Real.log n ≤ eq₁ * Real.log 2 ∧ (eq : ℝ) * Real.log 2 ≤ C * n * Real.log n ∧
     ∀ (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h → n ≤ sc.n → sc.n ≤ 2000 * n →
-    ∃ (Θ : ℝ) (kl hMap subringInProof_13 R W : ℕ),
-      InjectiveMulVecCondition ce C₁ c₀ B x sc h η ((n : ℝ) ^ (-realInProof_101)) Θ n ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ kl hMap subringInProof_13 R ∧
+    ∃ (Θ : ℝ) (kl argumentInProof_413 subringInProof_13 R W : ℕ),
+      InjectiveMulVecCondition ce C₁ c₀ B x sc h η ((n : ℝ) ^ (-realInProof_101)) Θ n ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ kl argumentInProof_413 subringInProof_13 R ∧
       x ≤ Θ ∧ (R : ℝ) ≤ toNNRealInProof_12 h * Θ ^ (C₁ + 1) ∧ Real.log subringInProof_13 ≤ addSubgroupLam * n * Real.log n ∧
       ((C₁ : ℝ) / (n : ℝ) ^ (-realInProof_101)) ^ n * sc.T ^ c₀ ≤ ((2 ^ eq₁ : ℕ) : ℝ) ∧
       ((2 ^ eq₁ : ℕ) : ℝ) * sc.T ^ 10 ≤ ((2 ^ eq : ℕ) : ℝ) ∧
@@ -76,7 +76,7 @@ theorem choice : ∀ realInProof_101 : ℝ, 0 < realInProof_101 → ∀ PosLinMo
     ((by norm_num : (100 : ℝ) ≤ 10 ^ 2).trans (pow_le_pow_right₀ (by norm_num) (by norm_num))).trans e1
   have hbig : (10 : ℝ) ^ 5000 ≤ x ∨ False := Or.inl e1
   clear e1 hx₀
-  obtain ⟨hOneLeLog, hAevalEqZero⟩ := RpowAddOneRpowTwoTheory.oneLeLog_26 hLeTransIdentity_6 hPowEqPowLePowLeft_9 e5
+  obtain ⟨hOneLeLog, argumentInProof_403⟩ := RpowAddOneRpowTwoTheory.oneLeLog_26 hLeTransIdentity_6 hPowEqPowLePowLeft_9 e5
   have hx1 : 1 ≤ x := by linarith
   have hx0 : 0 < x := by linarith
   have hSubalgebraEqLeTrans_3 : (16 : ℝ) ≤ x := by linarith
@@ -265,7 +265,7 @@ theorem choice : ∀ realInProof_101 : ℝ, 0 < realInProof_101 → ∀ PosLinMo
       (pow_nonneg (by linarith) _) (by linarith) (le_mul_of_one_le_left hCoefficientNorm_11 hsn)
   have hLogInProof_2 : InjectiveMulVecCondition ce C₁ c₀ B x sc h η ε Θ n κ ⌈Real.log ε⁻¹ / η⌉₊ ⌈Real.log 2 / η⌉₊
       (2 ^ (k₁ * u + u + 2 * u)) R :=
-    { isDedekindDomainNeIsIntegral := ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx1 hCBound_8 hS
+    { scales := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 hCBound_8 hS
       hh := listHeightLog
       hη := hValueNonneg_21
       existsCongr := hLe_62

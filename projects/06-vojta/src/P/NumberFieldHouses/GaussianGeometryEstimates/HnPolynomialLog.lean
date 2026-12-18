@@ -14,21 +14,21 @@ theorem boundedDegreeMvPolynomial_7 (A : SubmoduleMaskElimMaskData) (q : Nat.Pri
 
 theorem polynomialLog_2 (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) (n n' : A.X q) (T : A.M.Sub Unit) :
     |A.polynomialInProof_2 q n T - A.polynomialInProof_2 q n' T| ≤ Real.log q * dist n n' := by
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_natCast_nonneg _
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_natCast_nonneg _
   have h := ClosedSubmoduleSystem.ClosedMatrixIdentityGrpOverCmpData.distCardUnit (T := (A.natDegreeNeEval_2 q).T) (A.B.hGrpOverIdentity q T).1 n n'
   rw [SubmoduleMaskElimMaskData.polynomialInProof_2, SubmoduleMaskElimMaskData.polynomialInProof_2, show A.asIdealEqP T + Real.log q * A.B.grpOverPrimes q T n - (A.asIdealEqP T + Real.log q * A.B.grpOverPrimes q T n') =
-      Real.log q * (A.B.grpOverPrimes q T n - A.B.grpOverPrimes q T n') by ring, abs_mul, abs_of_nonneg differentiableOnEqExp]
-  exact mul_le_mul_of_nonneg_left h differentiableOnEqExp
+      Real.log q * (A.B.grpOverPrimes q T n - A.B.grpOverPrimes q T n') by ring, abs_mul, abs_of_nonneg argumentInProof_397]
+  exact mul_le_mul_of_nonneg_left h argumentInProof_397
 
 theorem logDist (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) (n n' : A.X q) (hn : (A.natDegreeNeEval_2 q).integralIdentity n = 0)
     (hn' : (A.natDegreeNeEval_2 q).integralIdentity n' = 0) (y : A.M.F) :
     |A.logInProof_2 q n y - A.logInProof_2 q n' y| ≤ Real.log q * (radius y.shiftByNegFirstMoment * dist n n') := by
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_natCast_nonneg _
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_natCast_nonneg _
   have h := ((A.natDegreeNeEval_2 q).integralIdentityIdentity y 0).2.2.2.2 n n' hn hn'
   rw [boundedDegreeMvPolynomial_7, boundedDegreeMvPolynomial_7, sub_zero, sub_zero, L2Filtration.valueEqZero_42] at h
   rw [SubmoduleMaskElimMaskData.logInProof_2, SubmoduleMaskElimMaskData.logInProof_2, show A.D y - Real.log q * (A.natDegreeNeEval_2 q).b y n - (A.D y - Real.log q * (A.natDegreeNeEval_2 q).b y n') =
-      -(Real.log q * ((A.natDegreeNeEval_2 q).b y n - (A.natDegreeNeEval_2 q).b y n')) by ring, abs_neg, abs_mul, abs_of_nonneg differentiableOnEqExp]
-  exact mul_le_mul_of_nonneg_left h differentiableOnEqExp
+      -(Real.log q * ((A.natDegreeNeEval_2 q).b y n - (A.natDegreeNeEval_2 q).b y n')) by ring, abs_neg, abs_mul, abs_of_nonneg argumentInProof_397]
+  exact mul_le_mul_of_nonneg_left h argumentInProof_397
 
 theorem distSubZero_2 (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) (n : A.X q) (hn : (A.natDegreeNeEval_2 q).integralIdentity n = 0) (S T : A.M.Sub Unit) :
     |A.B.grpOverPrimes q S n - A.B.grpOverPrimes q T n| ≤ √(RealValuedLattice.rankDistance S T) * dist n L2Point.o := by

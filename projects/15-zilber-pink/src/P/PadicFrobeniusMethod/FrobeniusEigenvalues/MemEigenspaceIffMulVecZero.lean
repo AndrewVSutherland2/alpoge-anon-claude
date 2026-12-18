@@ -115,15 +115,15 @@ theorem logLeNatAbs {S : Set K} (fin : S.Finite) (h : ∀ μ ∈ S, ∀ m : ℕ,
   obtain ⟨ν, rfl⟩ := b.isUnit
   rw [← Units.val_mul, e, e, e, ofMul_mul, map_add, map_add, Rat.cast_add]
 
-variable (hk : (isKillingDistinct L ℚ).det ≠ 0) (i : π * π = π) (s : πᵀ * isKillingDistinct L K = isKillingDistinct L K * π)
+variable (hk : (killingMatrix L ℚ).det ≠ 0) (i : π * π = π) (s : πᵀ * killingMatrix L K = killingMatrix L K * π)
 include hk s
 theorem starIdentity_4 {x : MatrixMvPolynomialCondition n K} (h : π * (ad L K x * π) = ad L K x * π) : π * ad L K x = ad L K x * π := by
   refine ((isUnit_iff_isUnit_det _).2 (detNeZero_4 (K := K) hk).isUnit).mul_left_cancel ?_
   have t := congrArg transpose h
   have a := PureShimura.L.mulIdentity_13 (L := L) x
   simp only [transpose_mul] at t
-  linear_combination (norm := noncomm_ring) -s * ad L K x + πᵀ * a + t * isKillingDistinct L K - πᵀ * (ad L K x)ᵀ * s - πᵀ * a * π +
-    s * ad L K x * π + isKillingDistinct L K * h
+  linear_combination (norm := noncomm_ring) -s * ad L K x + πᵀ * a + t * killingMatrix L K - πᵀ * (ad L K x)ᵀ * s - πᵀ * a * π +
+    s * ad L K x * π + killingMatrix L K * h
 include i
 theorem cardBound_37 (sub : ∀ u, π * (ad L K (π *ᵥ u) * π) = ad L K (π *ᵥ u) * π) {a h : MatrixMvPolynomialCondition n K} (a1 : π *ᵥ a = a)
     (a2 : ∀ b, ad L K a *ᵥ b = 0 → π *ᵥ b = b) (t : matrixInProof_16 (ad L K h)) (h1 : π * (ad L K h * π) = ad L K h * π)

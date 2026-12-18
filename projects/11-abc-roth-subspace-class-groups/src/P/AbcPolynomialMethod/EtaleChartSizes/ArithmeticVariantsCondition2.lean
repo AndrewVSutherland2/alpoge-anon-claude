@@ -14,7 +14,7 @@ def ArithmeticVariantsCondition_3 : Prop := ∀ a g N s' W D l' : ℕ, N ≤ a �
         arithmeticVariants_6 a g ∧
     arithmeticVariants_6 a g ≤ arithmeticInProof a g
 
-def ArithmeticVariantsCondition_2 : Prop := RelativeInequalityAtBoundedDegree → MatrixSpanCondition → MatrixVecMulCondition → EtaleCoordinatesShiftCondition →
+def ArithmeticVariantsCondition_2 : Prop := EtalePointTangentFramesBoundedDegree → MatrixSpanCondition → MatrixVecMulCondition → EtaleCoordinatesShiftCondition →
   ModelIdealCondition_7 → ArithmeticVariantsCondition_3 → ArithmeticRelativeFormCondition
 
 end ExplicitBounds.NumberFieldAbc.ChartSizes

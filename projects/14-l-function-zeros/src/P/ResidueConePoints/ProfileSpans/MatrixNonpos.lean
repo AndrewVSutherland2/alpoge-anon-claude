@@ -17,7 +17,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.EmptyInterDisjointIffInterEqEmptyTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.BijectiveIffHasInverseBijectiveTheory ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.SumIteMemSumUnionTheory
 
 section EvenAevalIdentityValuationData
@@ -291,14 +291,14 @@ theorem matrixNonpos_6 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ 
     (hi : Indep (fun o i => E' i o) Z) (g : κ × (L ≃ₐ[ℚ] L) → Δ → ZMod ((P : ℕ) ^ n))
     (hJImpl : IsUniformLocal (fun o (i : κ × (L ≃ₐ[ℚ] L)) => E' ((), i.2) o + g i (Z o))) :
     conePairing (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) =>
-             w.derivationInProof.coneImpl P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ 0 := by
+             w.derivationInProof.localDigitFiltration P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ 0 := by
   by_cases h7 : 7 ≤ (P : ℕ)
   · rw [w.polynomialIdentityEqRes_2 hP hZImpl.1]
     erw [← (w.derivationInProof.core P).rangeStepEq hZImpl.1]
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
     rw [← ZeroFreeHalfPlane.spanIdentity_10, ((w.derivationInProof.core P).isometryDistEqEq_2 _ _).1]
     exact matrixNonpos_15 (w.derivationInProof.sys P h7) a ha hYIdentity_2 hZImpl E' hEImpl hi g hJImpl
-  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_neg h7, spanEqZero_9]
+  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_neg h7, spanEqZero_9]
     exact le_of_eq (matrixEqZero_2 _)
 
 end ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.EmptyInterDisjointIffInterEqEmptyTheory

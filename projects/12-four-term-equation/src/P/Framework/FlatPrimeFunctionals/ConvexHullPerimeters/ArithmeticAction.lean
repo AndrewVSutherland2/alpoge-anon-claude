@@ -75,7 +75,7 @@ def inrIdentity : ∀ p, (∀ v, X v) × ContinuousDifferentiableCondition t →
   | .inl v, h, x => adjoinEqTop (x = h.1 v)
   | .inr q, h, x => evalEqUniv t (ElimCondition_4 univ q) q (locInProof_2 t q h.2) x.1 x.2
 
-def arithmeticActionImpl : (∀ p, setoidMembership X (fun _ : Q D => PriorityBleLeOfBleEqTrueBleClass t × PostCarrier t) p) → ℚ := mvPowerSeriesDvdDiagonal (fun h => postInProof t T h.2.1 h.1) (inrIdentity t)
+def liftedTensor : (∀ p, setoidMembership X (fun _ : Q D => PriorityBleLeOfBleEqTrueBleClass t × PostCarrier t) p) → ℚ := mvPowerSeriesDvdDiagonal (fun h => postInProof t T h.2.1 h.1) (inrIdentity t)
 
 def inlInr_104 : ∀ p, setoidMembership X t.setoidMembership_3 p → setoidMembership X (fun _ : Q D => PriorityBleLeOfBleEqTrueBleClass t × PostCarrier t) p
   | .inl _, x => x
@@ -90,8 +90,8 @@ theorem univInl_3 (a : D.A) (l l' : t.FrameCondition) (m : t.TrdegOverCondition)
   | none => rw [iteEqRightEq t (by simp [ElimCondition_4, elimInProof_24, h])]; simp
   | some i => rw [postIdentity t ⟨i, mem_univ i, h⟩]; simp [post]
 
-theorem arithmeticActionIdentity_21 (x : ∀ p, setoidMembership X t.setoidMembership_3 p) : t.recInProof T x = arithmeticActionImpl t T fun p => inlInr_104 t p (x p) := by
-  rw [arithmeticActionImpl, mvPowerSeriesDvdDiagonal, Fintype.sum_prod_type, Fintype.sum_eq_single (fun v => x (.inl v)) fun ξ hξ => ?_,
+theorem arithmeticActionIdentity_21 (x : ∀ p, setoidMembership X t.setoidMembership_3 p) : t.recInProof T x = liftedTensor t T fun p => inlInr_104 t p (x p) := by
+  rw [liftedTensor, mvPowerSeriesDvdDiagonal, Fintype.sum_prod_type, Fintype.sum_eq_single (fun v => x (.inl v)) fun ξ hξ => ?_,
     Fintype.sum_prod_type, SignTypeValCondition.recInProof]
   · refine sum_congr rfl fun l _ => ?_
     rw [Fintype.sum_eq_single (fun j => x (.inr (.inr (.inr j)))) fun m hm => ?_]
@@ -108,6 +108,6 @@ theorem arithmeticActionIdentity_21 (x : ∀ p, setoidMembership X t.setoidMembe
   · obtain ⟨v, hvImpl⟩ := Function.ne_iff.1 hξ
     exact sum_eq_zero fun _ _ => mul_eq_zero_of_right _ (prod_eq_zero (mem_univ (Sum.inl v)) (valueEqZero_9 hvImpl.symm))
 
-theorem arithmeticActionInProof_7 : IsRationalTensorRestriction (t.recInProof T) (arithmeticActionImpl t T) := IsRationalTensorRestriction.sub' (inlInr_104 t) (arithmeticActionIdentity_21 t T)
+theorem arithmeticActionInProof_7 : IsRationalTensorRestriction (t.recInProof T) (liftedTensor t T) := IsRationalTensorRestriction.sub' (inlInr_104 t) (arithmeticActionIdentity_21 t T)
 
 end ArithmeticProofFramework.FlatRealization.IsLeftNodeTheory

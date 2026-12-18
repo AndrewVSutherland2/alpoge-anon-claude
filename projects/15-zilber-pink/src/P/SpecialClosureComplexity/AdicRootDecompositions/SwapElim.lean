@@ -19,7 +19,7 @@ theorem swapElim_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] [
   · exact ⟨0, 0, fun _ _ => ⟨0, fun _ _ s => (sD s.hy.1).elim⟩⟩
   obtain ⟨cbImpl, topInProof_19⟩ := topInProof_19 D sD f
   obtain ⟨c₁, hc⟩ : ∃ x, x = cbImpl + c + f + 2 := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_12 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hc.le
+  have argumentInProof_317 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hc.le
   obtain ⟨MatrixConditionCondition, pullIdentity⟩ := pullIdentity c₁
   obtain ⟨Cb, logBound_4⟩ := logBound_4 c₁
   obtain ⟨a₁, la⟩ := la c₁
@@ -30,9 +30,9 @@ theorem swapElim_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] [
   obtain ⟨x₂, lb⟩ := lb C (by omega)
   obtain ⟨x₃, factorizationInProof_4⟩ := factorizationInProof_4 C (by omega)
   obtain ⟨e₁, h₁⟩ : ∃ x, x = 1 + (2 * c₁).factorial + cbImpl := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_3 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval h₁.le
+  have argumentInProof_325 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval h₁.le
   obtain ⟨C', hC'⟩ : ∃ x, x = x₁ + x₂ + 4 * C + 1 + (e₁ + (e₁ + 1 + 1) * Cb) * (MatrixConditionCondition + Cb + 1) := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_4 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hC'.le
+  have argumentInProof_326 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hC'.le
   refine ⟨C', fun i q s τ hf => ?_⟩
   obtain ⟨hLamEqLamSubmodule, _, natStarIdentityGt⟩ := s.fl.2.2.2.2.2.2
   obtain ⟨D₁, rNeEval, n1, hqb, ⟨b₀⟩⟩ := topInProof_19 i.F s.ε s.fl.1 hf (fun x y => (s.fl.2.2.2.1 x y).2) s.detBound.1.fa.1 (fun z =>
@@ -132,9 +132,9 @@ theorem swapElim_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] [
     have h0 : q₀ ≤ (q + 2) ^ e₁     := by
       rw [hq₀, h₁, pow_add, pow_add]
       exact Nat.mul_le_mul (Nat.mul_le_mul (by rw [pow_one]; omega) (addBound_15 IsOpenConvexCondition _)) (hqb.trans (Nat.pow_le_pow_left (by omega) _))
-    refine hq₁ ▸ (derivIdealSheafIterate_pow_le (a :=     e₁ + (e₁ + 1 + 1) * Cb) ?_ _).trans (Nat.pow_le_pow_right (by omega) (by omega))
+    refine hq₁ ▸ (pow_le_pow_mul_of_le (a :=     e₁ + (e₁ + 1 + 1) * Cb) ?_ _).trans (Nat.pow_le_pow_right (by omega) (by omega))
     rw [pow_add]
-    exact Nat.mul_le_mul h0 (hm.trans (derivIdealSheafIterate_pow_le (addLePow_3 IsOpenConvexCondition h0 (IsOpenConvexCondition.trans_eq (pow_one _).symm)) _))
+    exact Nat.mul_le_mul h0 (hm.trans (pow_le_pow_mul_of_le (addLePow_3 IsOpenConvexCondition h0 (IsOpenConvexCondition.trans_eq (pow_one _).symm)) _))
   · rw [periodPair_4.N, ← prod_filter_not_mul_prod_filter τ.𝓛 fun l => τ.r l * l.1 ^ (τ.a l + 2 * C * q₁.factorization l) < l.1]
     exact Nat.mul_le_mul_right _ (Nat.le_of_dvd (pow_pos q1Impl _) (prodMemAsIdeal _ _ fun l m => pd l _ _
       ((om l (mem_filter.1 m).1 (mem_filter.1 m).2).trans (Nat.mul_le_mul_right _ (by omega)))))

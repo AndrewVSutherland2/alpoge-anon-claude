@@ -34,27 +34,27 @@ theorem arithmeticLe : PrimeSubfieldCondition_35 := by
     have e4 := arithmeticLe_2 h4 ha
     have e5 := arithmeticLe_2 h5 ha
     have hw : ∀ y : LtImpl r, (1 : LtImpl r → ℝ) y ≤
-        valuationLtOne_2 {LtImpl.aevalEqCoeff} y + valuationLtOne_2 {LtImpl.b0Impl} y + valuationLtOne_2 {LtImpl.coeffGt} y + valuationLtOne_2 {LtImpl.equivPerm_2} y +
-          valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.equivPerm_2}ᶜ) y := by
+        valuationLtOne_2 {LtImpl.aevalEqCoeff} y + valuationLtOne_2 {LtImpl.b0Impl} y + valuationLtOne_2 {LtImpl.aPowerBase} y + valuationLtOne_2 {LtImpl.bPowerBase} y +
+          valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ) y := by
       intro y
       have n1 := valueNonneg_392 ({LtImpl.aevalEqCoeff} : Finset (LtImpl r)) y
       have n2Impl := valueNonneg_392 ({LtImpl.b0Impl} : Finset (LtImpl r)) y
-      have toNNRealSubmodule := valueNonneg_392 ({LtImpl.coeffGt} : Finset (LtImpl r)) y
-      have powBoundInProof_3 := valueNonneg_392 ({LtImpl.equivPerm_2} : Finset (LtImpl r)) y
-      have addLePow := valueNonneg_392 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.equivPerm_2}ᶜ : Finset (LtImpl r)) y
+      have toNNRealSubmodule := valueNonneg_392 ({LtImpl.aPowerBase} : Finset (LtImpl r)) y
+      have powBoundInProof_3 := valueNonneg_392 ({LtImpl.bPowerBase} : Finset (LtImpl r)) y
+      have addLePow := valueNonneg_392 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ : Finset (LtImpl r)) y
       simp only [Pi.one_apply]
-      by_cases hy : y ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.equivPerm_2} : Finset (LtImpl r))
+      by_cases hy : y ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase} : Finset (LtImpl r))
       · simp only [Finset.mem_insert, Finset.mem_singleton] at hy
         rcases hy with rfl | rfl | rfl | rfl
         · have : valuationLtOne_2 ({LtImpl.aevalEqCoeff} : Finset (LtImpl r)) LtImpl.aevalEqCoeff = 1 := by simp [valuationLtOne_2]
           linarith
         · have : valuationLtOne_2 ({LtImpl.b0Impl} : Finset (LtImpl r)) LtImpl.b0Impl = 1 := by simp [valuationLtOne_2]
           linarith
-        · have : valuationLtOne_2 ({LtImpl.coeffGt} : Finset (LtImpl r)) LtImpl.coeffGt = 1 := by simp [valuationLtOne_2]
+        · have : valuationLtOne_2 ({LtImpl.aPowerBase} : Finset (LtImpl r)) LtImpl.aPowerBase = 1 := by simp [valuationLtOne_2]
           linarith
-        · have : valuationLtOne_2 ({LtImpl.equivPerm_2} : Finset (LtImpl r)) LtImpl.equivPerm_2 = 1 := by simp [valuationLtOne_2]
+        · have : valuationLtOne_2 ({LtImpl.bPowerBase} : Finset (LtImpl r)) LtImpl.bPowerBase = 1 := by simp [valuationLtOne_2]
           linarith
-      · have : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.equivPerm_2}ᶜ : Finset (LtImpl r)) y = 1 := by
+      · have : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ : Finset (LtImpl r)) y = 1 := by
           unfold valuationLtOne_2; rw [if_pos (Finset.mem_compl.2 hy)]
         linarith
     have hm := supportIdentitySumLeSumLe (p := p) hw a

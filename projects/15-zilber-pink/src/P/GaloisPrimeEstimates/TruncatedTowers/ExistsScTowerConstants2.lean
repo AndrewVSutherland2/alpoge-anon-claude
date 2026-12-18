@@ -11,7 +11,7 @@ public import P.GaloisReductionEstimates.PrimeDigitCones.LocLocGt
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.OfApply
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -33,7 +33,7 @@ theorem spanEqZero_9 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComple
 namespace PrimesSubmoduleZModTopData
 
 theorem existsScTowerConstants (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (Lp : ℕ)
-    (t : TowerConstantsImpl g Lp) (L : PrimesSubmoduleZModTopData) (G₀ e₀ ε₀ : ℝ), L.SignIdentityWittVectorCondition c sc' g t G₀ e₀ ε₀ →
+    (t : AntitoneWindowProfile g Lp) (L : PrimesSubmoduleZModTopData) (G₀ e₀ ε₀ : ℝ), L.SignIdentityWittVectorCondition c sc' g t G₀ e₀ ε₀ →
     sc'.T = sc.T ^ 20 → sc.T ^ 8 ≤ (L.N : ℝ) → (L.N : ℝ) ≤ 2 * sc.T ^ 8 → sc.T ^ 20 ≤ g.β → sc'.e ≤ (sc'.T ^ 2)⁻¹ → 0 < L.n →
     Real.log (((L.q₀ : ℕ) : ℝ) ^ (2 * L.b * L.n + L.b₀)) ≤ sc.T →
     ∀ (submoduleSubmoduleZMod : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc'.ω (L.submoduleInProof_18 k) sc'.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc'.τ ε₀)

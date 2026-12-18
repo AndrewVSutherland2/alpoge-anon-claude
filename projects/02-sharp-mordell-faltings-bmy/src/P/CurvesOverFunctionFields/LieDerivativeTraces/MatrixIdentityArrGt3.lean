@@ -58,8 +58,8 @@ theorem matrixIdentityArrGt_8 : DerivativeConditionCondition_3 := by
   obtain ⟨u0, ⟨w, hNMembership_2, hw⟩, -⟩ := mean.valuationIdentity_2 C.N b
   obtain ⟨N', -, cN, -⟩ := mean.level C.N (Finset.univ.image c)
   obtain ⟨m, u, ζ, γ, m0, hu, hζ, hγ, wittVector_126, -, metricStrictBound, -⟩ := mean.powDvdIdeal C.N N' b w hNMembership_2 hw
-  have finsuppStrictBound : w ≠ 0 := fun h => by simp [← hw, h, logLeNatAbs] at u0
-  have u0 : u ≠ 0 := fun h => finsuppStrictBound (by rw [← hu, h, zero_pow m0.ne'])
+  have argumentInProof_399 : w ≠ 0 := fun h => by simp [← hw, h, logLeNatAbs] at u0
+  have u0 : u ≠ 0 := fun h => argumentInProof_399 (by rw [← hu, h, zero_pow m0.ne'])
   have ex : ∀ j, ∃ a ∈ C.N.1, a ≠ 0 ∧ b.1 a = b.1 (c j) := fun j => by
     have c0 : b.1 (c j) ≠ 0 := (lt_of_le_of_lt (by simp) (one γ hγ j)).ne'
     obtain ⟨k, hk⟩ := metricStrictBound _ (cN (c j) (by simp))
@@ -76,9 +76,9 @@ theorem matrixIdentityArrGt_8 : DerivativeConditionCondition_3 := by
     have h1 := one γ hγ j
     rw [← e1, hε, map_mul, map_zpow₀ γ, wittVector_126, mul_zpow, ← map_zpow₀, mul_comm _ (u ^ k), mul_assoc, ← mul_sub,
       map_mul, mul_lt_iff_lt_one_right (pos_iff_ne_zero.2 bu)] at h1
-    have h2 : ζ ^ k * l - l = 0 := (((algebraMapInProof_17 _).mul hl').intermediateFieldGt hl).isomorphicImpl (by simpa [CondSuccCondition] using h1)
+    have h2 : ζ ^ k * l - l = 0 := (((algebraMapInProof_17 _).mul hl').intermediateFieldGt hl).unique (by simpa [CondSuccCondition] using h1)
     obtain ⟨s, rfl⟩ := (hζ.zpow_eq_one_iff_dvd k).1 (mul_left_cancel₀ analyticAtInProof (by linear_combination h2))
-    exact ⟨w ^ s, zpow_mem hNMembership_2 s, zpow_ne_zero _ finsuppStrictBound, by rw [← e1, zpow_mul, zpow_natCast, hu]⟩
+    exact ⟨w ^ s, zpow_mem hNMembership_2 s, zpow_ne_zero _ argumentInProof_399, by rw [← e1, zpow_mul, zpow_natCast, hu]⟩
   choose a matrixInProof_63 a0 ha using ex
   have c0 : ∀ j, c j ≠ 0 := fun j h => a0 j (by simpa [h] using ha j)
   have existsBoundOfContinuousOn : UnivSupCondition b.1 (C.ν 2 b) fun j => a j • p' j := fun x => by

@@ -21,7 +21,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.SmallBound
 
 noncomputable section
 open scoped NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -41,7 +41,7 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition L) (hR : PrimesCardC
   obtain ⟨isAdicCompleteIdeal_2, hCoeffMemL⟩ := ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData.existsScTowerConstants hR
   obtain ⟨cS, hS⟩ := powLeExp_7 hH isAdicCompleteIdeal_2
   refine ⟨max cS 8, ?_⟩
-  intro w sc g hAddLeFoldl p₀ hp₀ hMulLeMulOfNonnegLeftIdentity_3 R τ₀ τ₁ idealAbsNorm_16 C N₀ u hN₀ hcop hu hM differentiableOnEqExp _ J X hX
+  intro w sc g hAddLeFoldl p₀ hp₀ hMulLeMulOfNonnegLeftIdentity_3 R τ₀ τ₁ idealAbsNorm_16 C N₀ u hN₀ hcop hu hM argumentInProof_397 _ J X hX
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -63,13 +63,13 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition L) (hR : PrimesCardC
       Module.finrank_eq_card_basis (w.linearIndependentMemSubmodule 1)]
   have hd : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ≤ sc.T := by
     rw [hDBound]
-    exact le_trans (le_mul_of_one_le_right (by positivity) hMeasureLeAdd) differentiableOnEqExp
+    exact le_trans (le_mul_of_one_le_right (by positivity) hMeasureLeAdd) argumentInProof_397
   have hZImpl : Loc fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 X o) := by
     obtain ⟨I, hI⟩ := hX.1
     exact ⟨I, fun x y h => congrArg (fun t => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (lieLeNorm (w.linearIndependentMemSubmodule 1) t)) (hI h)⟩
   haveI : NeZero N₀ := ⟨by omega⟩
   have hLogBound_38 : (Fintype.card w.D : ℝ) * Real.log (N₀ : ℝ) ≤ sc.T := by
-    refine le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log (by linarith) ?_) (by positivity)) differentiableOnEqExp
+    refine le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log (by linarith) ?_) (by positivity)) argumentInProof_397
     have : (1 : ℝ) ≤ (u : ℝ) := by linarith
     push_cast; nlinarith
   have hcard : Real.log (Fintype.card (expIdentity w.D N₀)) ≤ sc.T := by
@@ -93,7 +93,7 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition L) (hR : PrimesCardC
         (Nat.mul_le_mul_right _ (le_max_left _ _))) (pow_nonneg hY0Impl _)) hM
     obtain ⟨sc', G, hPolynomialDvdG, G₀, e₀, ε₀, κ, submoduleSubmoduleZMod, Jm, hElimIdentity_2, hq, hM0Impl, hMulBound_28, hA, hT', hN1, hN2, hβ, heImpl, hValueNonneg_22, hκ,
       hLeTransIdentity_11, hnormHJ_2, hω, hn, hlo, hY, hTT, hee, liftInProof_38, hdiagInProof, prodMulDistribHprod, hnorm, hnormHJ, J', hJ'⟩ :=
-      hS w sc g hMonoIdentity_17 p₀ hp₀ hMulLeMulOfNonnegLeftIdentity_3 R τ₀ τ₁ idealAbsNorm_16 hIdealEqPosOfNeZero C N₀ u hN₀ hcop hPMemS submoduleFrame_2 differentiableOnEqExp
+      hS w sc g hMonoIdentity_17 p₀ hp₀ hMulLeMulOfNonnegLeftIdentity_3 R τ₀ τ₁ idealAbsNorm_16 hIdealEqPosOfNeZero C N₀ u hN₀ hcop hPMemS submoduleFrame_2 argumentInProof_397
     have hValuePos_4 : ((p₀.1.P : ℕ) : ℝ) * (1 - 1 / sc.T) ≤ ((G.q₀ : ℕ) : ℝ) * (1 - 1 / sc'.T) := by
       rw [hq]
       refine mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -113,7 +113,7 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition L) (hR : PrimesCardC
     have hPosOfNeZeroIdentity_6 : (0 : ℝ) < (G.M 0 : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _)
     have hMPos : (0 : ℝ) < ((N₀ * u : ℕ) : ℝ) := by linarith
     have hLogEqLogNonneg_32 : (Fintype.card w.D : ℝ) * Real.log (G.M 0 : ℝ) ≤ sc.T :=
-      le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log hPosOfNeZeroIdentity_6 (by exact_mod_cast hM0Impl)) (by positivity)) differentiableOnEqExp
+      le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log hPosOfNeZeroIdentity_6 (by exact_mod_cast hM0Impl)) (by positivity)) argumentInProof_397
     have hbig := G.factorialBoundIdentity_2 (Nat.zero_le G.n)
     have hClosedBallMembership : IsUniformLocal fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.M 0) (G.factorialBound 0 o) := G.factorialBoundGt (Nat.zero_le G.n)
     have hZ0 : Loc fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (G.factorialBound 0 o) := by
@@ -209,7 +209,7 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition L) (hR : PrimesCardC
       rw [hT']
       exact AbsLeOfSqLeSqScTheory.powBoundInProof_178 hTBound_2 (by positivity) (by linarith)
     have h3 : 2 * ZeroFreeHalfPlane.binEntropyBound (sc'.τ / 4) sc'.T * (radius (w.pderivIdentity J₁ X) + radius (w.pderivIdentity J' X')) ≤ 1 / (4 * sc.T) := by
-      have rEqZero : 0 ≤ ZeroFreeHalfPlane.binEntropyBound (sc'.τ / 4) sc'.T := Real.sqrt_nonneg _
+      have argumentInProof_438 : 0 ≤ ZeroFreeHalfPlane.binEntropyBound (sc'.τ / 4) sc'.T := Real.sqrt_nonneg _
       have hs0 : 0 ≤ radius (w.pderivIdentity J₁ X) + radius (w.pderivIdentity J' X') := add_nonneg (valueNonneg _) (valueNonneg _)
       have b1Impl : 2 * ZeroFreeHalfPlane.binEntropyBound (sc'.τ / 4) sc'.T * (radius (w.pderivIdentity J₁ X) + radius (w.pderivIdentity J' X')) ≤
           2 * (2 * (sc.T ^ 10)⁻¹) * (5 * sc.T ^ 2) :=
@@ -229,4 +229,4 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition L) (hR : PrimesCardC
           2 * ZeroFreeHalfPlane.binEntropyBound (sc'.τ / 4) sc'.T * (radius (w.pderivIdentity J₁ X) + radius (w.pderivIdentity J' X')) := htrImpl
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

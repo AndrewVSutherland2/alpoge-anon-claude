@@ -20,7 +20,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -86,7 +86,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
     have : (1 : ℝ) ≤ S ^ 50 := one_le_pow₀ hS1
     linarith
   have hG0Impl : 0 < G := by linarith
-  obtain ⟨y, f, hy, rEqZero, hSupportIdentity, hf⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hSupportIdentity, hf⟩ := h
   set ρ₀ : ℝ := 40 * σ * (1 + Real.log (σ * G ^ 2)) + 4 with lenInProof_14
   have hLogEqLogNonneg_68 : 0 ≤ Real.log (σ * G ^ 2) := Real.log_nonneg (by nlinarith)
   have hLe_95 : 4 ≤ ρ₀ := by nlinarith
@@ -213,7 +213,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
     intro P; simp only [hCEqAdd]; split_ifs
     · exact dist_nonneg
     · exact hK0
-  obtain ⟨hValueNonneg_98, hSmoothHypersurfacesEqIdx, finsuppSingle_53, nonnegativeInProof_9⟩ := ZeroFreeHalfPlane.RealToNNRealCoeNnrealRealTheory.powLeLam_4 (k := (resInProof_30.k : ℝ)) hSBound_3 hSLeSubmoduleCompletion ho ht₀ hLamBound_8 hk0Impl.le
+  obtain ⟨hValueNonneg_98, hSmoothHypersurfacesEqIdx, finsuppSingle_53, argumentInProof_388⟩ := ZeroFreeHalfPlane.RealToNNRealCoeNnrealRealTheory.powLeLam_4 (k := (resInProof_30.k : ℝ)) hSBound_3 hSLeSubmoduleCompletion ho ht₀ hLamBound_8 hk0Impl.le
     hKMembership_2 hLe_95 hPowIdentity_172
   have hENNRealGt : ArithmeticProofFramework.totalRank (w.W.M.Sub Unit) = 1 := by rw [FiniteMassSubmoduleSystem.matrixEqRange]; exact w.W.mass
   have hPolynomialIdentityIdentity_4 : ∀ P ∈ ω.S, radius (w.polynomialIdentity P w₂) ≤ S ^ 3 + ρ₀ + 5 := fun P hP => by
@@ -327,7 +327,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
         exact (dist_triangle _ 0 _).trans (le_of_eq (by congr 1; exact dist_comm _ _))
       have hcP : c P = K := by simp only [hCEqAdd, hgood, if_false]
       have := hPolynomialIdentityIdentity_4 P hP
-      have := rEqZero P
+      have := argumentInProof_438 P
       have : (0 : ℝ) ≤ S⁻¹ ^ 2 := by positivity
       rw [hcP, hLogIdentity_4]
       linarith
@@ -342,8 +342,8 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
   have hAddEqBy_21 : e' + 1 / S ≤ S + 1 := by
     have : 1 / S ≤ 1 := by rw [div_le_one hS0]; linarith
     linarith
-  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht' hw₂ nonnegativeInProof_9 IsAlgebraicSubringCondition_2 hMap_7 (fun P => add_nonneg (rEqZero P) (hc0 P)) hAddEqBy_21 hgeImpl aevalInProof_80
+  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht' hw₂ argumentInProof_388 IsAlgebraicSubringCondition_2 hMap_7 (fun P => add_nonneg (argumentInProof_438 P) (hc0 P)) hAddEqBy_21 hgeImpl aevalInProof_80
   convert hfin using 1
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -10,7 +10,7 @@ namespace PureShimuraBounds.B
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 open Matrix PureShimura
 open SiegelModularVarieties (Pt adjoinLeSubmodule CoreCondition)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le MvPolynomialEvalCondition_9 polynomialIdentity_2 integralBoundEqMin up cardLeMinpoly rBound)
+open SiegelOptimalBounds (IsLarge E Le MvPolynomialEvalCondition_9 polynomialIdentity_2 integralBoundEqMin up cardLeMinpoly rBound)
 open SiegelOptimalBounds.U (A)
 
 theorem SubgroupClosedCondition_2.mono {n : ℕ} {L : LieLattice n} {J Γ} {C C' : ℕ → ℕ} (h : OptimalBound L J Γ C) (l : ∀ δ, C δ ≤ C' δ) : OptimalBound L J Γ C' :=
@@ -26,16 +26,16 @@ theorem comapDistinct {n R R' : ℕ} {L : LieLattice n} {J Γ} (h : Index L J Γ
   ⟨h.1, h.2.imp fun _ a => ⟨a.1.trans l, a.2⟩⟩
 theorem isHomogeneousIdentity {κ : Type} {a b : ℕ} {P : MvPolynomial κ ℂ} (h : SiegelOptimalBounds.SubfieldWittVectorCondition Set.univ a P) (l : a ≤ b) : SiegelOptimalBounds.SubfieldWittVectorCondition Set.univ b P :=
   ⟨h.1.imp fun _ k => ⟨k.1.trans l, k.2⟩, h.2⟩
-theorem aE {m x k a : ℕ} (powBoundCastInjective : ContainsSpecialLinearImpl x) (h : A m x k a) (j : ℕ) : A m x (k + 2 * j) (E j a) := by
+theorem aE {m x k a : ℕ} (powBoundCastInjective : IsLarge x) (h : A m x k a) (j : ℕ) : A m x (k + 2 * j) (E j a) := by
   induction j with
   | zero => rwa [SiegelOptimalBounds.rIdentity_4]
   | succ j ih => rw [add_comm j, ← SiegelOptimalBounds.addIdentity_3, mul_add, add_comm (2 * 1), ← add_assoc]; exact ih.E1Impl powBoundCastInjective
-theorem computableGtPow_5 (M y : ℕ) (b : ContainsSpecialLinearImpl y) (l : M ≤ y) (n : ℕ) : A 3 y (3 * n) ((fun δ => ack 8 (δ + M + 3))^[n] y) := by
+theorem computableGtPow_5 (M y : ℕ) (b : IsLarge y) (l : M ≤ y) (n : ℕ) : A 3 y (3 * n) ((fun δ => ack 8 (δ + M + 3))^[n] y) := by
   induction n with
   | zero => exact A.subInProof_2 le_rfl
   | succ n ih =>
     rw [Function.iterate_succ_apply']
-    exact (A.analyticAtIdentity b (Le.add (Le.add (Le.subInProof_2 ih) (Le.subInProof_2 (A.subInProof_2 l))) Le.ackBound)).polynomialIdentityAckLeAck
+    exact (A.analyticAtIdentity b (Le.add (Le.add (Le.subInProof_2 ih) (Le.subInProof_2 (A.subInProof_2 l))) Le.of_le_65536)).polynomialIdentityAckLeAck
 theorem fin (x : ℕ) : ack 10 (x + 65536 + 400) ≤ ack 12 (x + 1) := by
   have a : x + 12 ≤ ack 12 x := (add_comm x 12).trans_le (add_lt_ack 12 x).le
   refine le_trans ?_ ((ack_le_ack (le_refl 11) a).trans_eq (ack_succ_succ 11 x).symm)
@@ -49,15 +49,15 @@ theorem ackBound {s g R M N q b Δ R' δ : ℕ} (g1 : g ≤ E 8 (s + 65536)) (r 
     E 1 (2 * q * b * ((fun δ => ack 8 (δ + M + 3))^[g ^ 2 + 2] (Δ * (2 * b * E 1 (δ + R')) + ack 8 (Δ + M + 3)) ^ (g ^ 2 + 2) + 4 ^ g) + R') ≤
       ack 12 (δ + s + 1) := by
   refine le_trans ?_ (fin (δ + s))
-  have powBoundCastInjective : ContainsSpecialLinearImpl (δ + s + 65536) := Nat.le_add_left _ _
+  have powBoundCastInjective : IsLarge (δ + s + 65536) := Nat.le_add_left _ _
   have a0 : A 4 (δ + s + 65536) 16 (E 8 (s + 65536)) := aE powBoundCastInjective (A.subInProof_2 (k := 0) (by omega)) 8
   have elimMono : A 4 (δ + s + 65536) 16 g := g1.trans a0
-  have a1 : A 4 (δ + s + 65536) 21 (SiegelOptimalBounds.subMembership g) := A.analyticAtIdentity powBoundCastInjective (Le.primrecGtFactorial (Le.subInProof_2 (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 elimMono) Le.ackBound)).polynomialIdentityAckLeAck))
+  have a1 : A 4 (δ + s + 65536) 21 (SiegelOptimalBounds.subMembership g) := A.analyticAtIdentity powBoundCastInjective (Le.factorial (Le.subInProof_2 (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 elimMono) Le.of_le_65536)).polynomialIdentityAckLeAck))
   have a2 : A 4 (δ + s + 65536) 63 R := r.trans_le (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 a0.mono) (Le.subInProof_2 (aE powBoundCastInjective a1 20))))
   have a3 : A 4 (δ + s + 65536) 183 (E 60 R) := aE powBoundCastInjective a2 60
   have am : A 4 (δ + s + 65536) 183 M := (up m).trans a3
   have differentiableOnIdentity : A 4 (δ + s + 65536) 185 b := b1Impl.trans (am.E1Impl powBoundCastInjective)
-  have a4Impl : A 4 (δ + s + 65536) 186 (ack 8 (Δ + M + 3)) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 (d.trans a3)) (Le.subInProof_2 am)) Le.ackBound)).polynomialIdentityAckLeAck
+  have a4Impl : A 4 (δ + s + 65536) 186 (ack 8 (Δ + M + 3)) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 (d.trans a3)) (Le.subInProof_2 am)) Le.of_le_65536)).polynomialIdentityAckLeAck
   have ackBound_2 : A 4 (δ + s + 65536) 187 (E 1 (δ + R')) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 (A.subInProof_2 (by omega))) (Le.subInProof_2 (r'.trans a3)))).E1Impl powBoundCastInjective
   have l : M + 65536 ≤ ack 8 (Δ + M + 3) := by
     refine le_trans ?_ (SiegelOptimalBounds.U.ackBound_19 7 (y := Δ + M + 2) (SiegelOptimalBounds.U.ackBound_19 7 (y := Δ + M + 1) (add_lt_ack _ _).le))
@@ -66,14 +66,14 @@ theorem ackBound {s g R M N q b Δ R' δ : ℕ} (g1 : g ≤ E 8 (s + 65536)) (r 
     rw [ack_three, show 7 + (7 + 1 + (Δ + M + 1)) + 3 = Δ + M + 19 by ring, pow_add _ _ 19]
     omega
   have ackBound_3 : A 4 (δ + s + 65536) 189 (Δ * (2 * b * E 1 (δ + R')) + ack 8 (Δ + M + 3)) := A.analyticAtIdentity powBoundCastInjective (Le.add (Le.mul (Le.subInProof_2
-    (d.trans a3.mono)) (Le.mul (Le.mul Le.ackBound (Le.subInProof_2 differentiableOnIdentity.mono)) (Le.subInProof_2 ackBound_2))) (Le.subInProof_2 a4Impl.mono))
+    (d.trans a3.mono)) (Le.mul (Le.mul Le.of_le_65536 (Le.subInProof_2 differentiableOnIdentity.mono)) (Le.subInProof_2 ackBound_2))) (Le.subInProof_2 a4Impl.mono))
   have i := computableGtPow_5 M (Δ * (2 * b * E 1 (δ + R')) + ack 8 (Δ + M + 3)) (le_trans (by omega) (l.trans (Nat.le_add_left _ _)))
     (le_trans (by omega) (l.trans (Nat.le_add_left _ _))) (g ^ 2 + 2)
   have gg : ∀ k j, Le (j + 3) (ack (4 + 6) (δ + s + 65536 + (16 + k))) (g ^ 2 + 2) := fun k j =>
-    Le.add (Le.pow (Le.subInProof_2 (elimMono.mono (Nat.le_add_right _ _))) Le.ackBound) Le.ackBound
-  have a7 := i.trans (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 ackBound_3) (Le.mul Le.ackBound (gg 173 _)))).polynomialIdentityAckLeAck
-  exact ((A.analyticAtIdentity powBoundCastInjective (Le.add (Le.mul (Le.mul (Le.mul Le.ackBound (Le.subInProof_2 (q1Impl.trans a2.mono))) (Le.subInProof_2 differentiableOnIdentity.mono)) (Le.add (Le.pow (Le.subInProof_2 a7)
-    (gg 176 _)) (Le.pow Le.ackBound (Le.subInProof_2 elimMono.mono)))) (Le.subInProof_2 (r'.trans a3.mono)))).E1Impl powBoundCastInjective).mono
+    Le.add (Le.pow (Le.subInProof_2 (elimMono.mono (Nat.le_add_right _ _))) Le.of_le_65536) Le.of_le_65536
+  have a7 := i.trans (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 ackBound_3) (Le.mul Le.of_le_65536 (gg 173 _)))).polynomialIdentityAckLeAck
+  exact ((A.analyticAtIdentity powBoundCastInjective (Le.add (Le.mul (Le.mul (Le.mul Le.of_le_65536 (Le.subInProof_2 (q1Impl.trans a2.mono))) (Le.subInProof_2 differentiableOnIdentity.mono)) (Le.add (Le.pow (Le.subInProof_2 a7)
+    (gg 176 _)) (Le.pow Le.of_le_65536 (Le.subInProof_2 elimMono.mono)))) (Le.subInProof_2 (r'.trans a3.mono)))).E1Impl powBoundCastInjective).mono
 
 theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) : HImageDisjointAckConditionCondition := fun commuteRefl bal convexOnIcc den sep colLeSpan evalEqAlgebraMap mul isAlgebraicInProof_9 evalIdentityDetDistinct fib algInProof_12 mvPolynomialLeFinrank traceIdentity_3 pullIdentity ixImpl good powBoundInProof_36
     n L J₀ Γ s g₀ m₀ c₀ h₀ h₁ h₂ h₃ h₄ => by
@@ -98,7 +98,7 @@ theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : S
   obtain ⟨N, inlInr_2, submoduleMatrix, sp⟩ := sep D g m c R n1 c1 (SiegelOptimalBounds.rIdentity_4 R ▸ fractionRingAlgebraMap 0) τ natDegreeEqQ
   obtain ⟨M, hM⟩ : ∃ M, M = 3 * N * SiegelOptimalBounds.subMembership g := ⟨_, rfl⟩
   have M0 : 0 < M := (Nat.mul_pos (Nat.mul_pos three_pos inlInr_2) (Nat.factorial_pos _)).trans_eq hM.symm
-  have M1Impl : M ≤ E 21 R := hM.trans_le (polynomialIdentity_2 b (.mul (.mul .ackBound (.subInProof_2 submoduleMatrix)) (.subInProof_2 (cardLeMinpoly _ ((rBound 20 _).trans r2)))))
+  have M1Impl : M ≤ E 21 R := hM.trans_le (polynomialIdentity_2 b (.mul (.mul .of_le_65536 (.subInProof_2 submoduleMatrix)) (.subInProof_2 (cardLeMinpoly _ ((rBound 20 _).trans r2)))))
   have M2 : ∀ k, E k M ≤ E (k + 21) R := fun k => (SiegelOptimalBounds.stepIffWIdentityLe k M1Impl).trans_eq (SiegelOptimalBounds.addIdentity_3 _ _ _)
   have minpolyIdentity : SiegelOptimalBounds.subMembership g ∣ M := by rw [hM]; exact dvd_mul_left _ _
   obtain ⟨bM, intermediateFieldInProof_7⟩ := SiegelOptimalBounds.U.containsSpecialLinearLeM M0 minpolyIdentity
@@ -119,15 +119,15 @@ theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : S
       rw [← dvd_neg, ← Matrix.neg_apply, neg_sub', neg_neg]; exact k i j)) x hx x' hx' (e.trans (valuationSubringInProof_2 x hx).symm)
     exact ⟨γ, t.1, fun x hx => (t.2 x hx).trans (valuationSubringInProof_2 x hx)⟩⟩
   have i1Impl := colLeSpan D g _ τ B q (2 * M ^ 2) (E 22 R) Λ (n1.mono (rBound _ _)) comapIffValuation (fractionRingAlgebraMap 22) (cardLeMinpoly _ c1.1) (up b1Impl) (cardLeMinpoly _ (q1Impl.trans r1))
-    (by positivity) (polynomialIdentity_2 b (.mul .ackBound (.pow (.subInProof_2 M1Impl) .ackBound))) (fun γ h => ((hΛ γ).1 h).elim fun _ k => InvariantKernel.R.subgroupEquiv_2 k.2.1)
+    (by positivity) (polynomialIdentity_2 b (.mul .of_le_65536 (.pow (.subInProof_2 M1Impl) .of_le_65536))) (fun γ h => ((hΛ γ).1 h).elim fun _ k => InvariantKernel.R.subgroupEquiv_2 k.2.1)
     fun γ δ k t => (hΛ γ).2 ⟨δ, cg δ k, t⟩
   have ad := SymplecticEmbeddingZilberPink.B.subIff_2 SiegelModularVarieties.submoduleIdentityLie (natDegreeEqQ _ AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨⟨Z, z1Impl, z2Impl⟩, up'⟩ := algInProof_12 g M _ _ _ lv ad (fib g M _ _ (E 44 R) N₀ _ _ (good g M M0 minpolyIdentity) algebraMapIdentity_3 (up (M2 20)) (M2 23)
     ((powBoundInProof_36 g _ R b c1.1 residueEqZero aevalIff_2).mono (SiegelOptimalBounds.castLeRBound le_rfl)) ad d2 (up d1))
   rw [SiegelOptimalBounds.addIdentity_3] at i1Impl z1Impl up'
   have b0Impl : 0 < 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial := by positivity
-  have b2Impl : 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial ≤ E 1 M := integralBoundEqMin bM (.mul (.mul .ackBound (.pow (.subInProof_2 le_rfl) .ackBound))
-    (.primrecGtFactorial (.lamInProof_2 (by simp) (.pow (.subInProof_2 le_rfl) (.add (.subInProof_2 intermediateFieldInProof_7) (.subInProof_2 intermediateFieldInProof_7))))))
+  have b2Impl : 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial ≤ E 1 M := integralBoundEqMin bM (.mul (.mul .of_le_65536 (.pow (.subInProof_2 le_rfl) .of_le_65536))
+    (.factorial (.lamInProof_2 (by simp) (.pow (.subInProof_2 le_rfl) (.add (.subInProof_2 intermediateFieldInProof_7) (.subInProof_2 intermediateFieldInProof_7))))))
   have ev : Even (8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial) := ((show Even 8 by decide).mul_right _).mul_right _
   generalize 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial = β at submoduleInProof_8 b0Impl b2Impl ev
   have cm : Monotone fun δ => ack 8 (δ + M + 3) := fun _ _ h => ack_le_ack le_rfl (by omega)

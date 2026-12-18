@@ -7,8 +7,8 @@ noncomputable section
 open scoped LaurentSeries
 open Classical Polynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
-open Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.SubModEqZeroOfModEqSingleZeroMulEqTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.SubModEqZeroOfModEqSingleZeroMulEqTheory
 
 variable {K : Type} [Field K]
 
@@ -240,4 +240,4 @@ theorem orderOrderNonpos : ArithmeticGenusCondition_14 := by
   refine ⟨hA, orderEqG hC hCA, fun a y hy ha => ?_⟩
   exact adjoinEqA_2 hA (fun k hk => kLeMul_3 hC hCA hk) y hy ha
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

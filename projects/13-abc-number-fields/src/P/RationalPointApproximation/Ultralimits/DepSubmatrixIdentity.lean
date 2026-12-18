@@ -16,7 +16,7 @@ def matrixDep_10 (R : UltrafilterFilterAtTopUniformOnData) (τ : ι → ℝ≥0)
   | (β, false) => fun i => τ (FamElimInrDepNilData.submatrixIdentity β) * R.J i
   | (_, true) => R.logInProof_17
 
-variable {dep} {R : UltrafilterFilterAtTopUniformOnData} {τ : ι → ℝ≥0} {Z : matrixInProof_2 dep → submoduleProjectiveVarieties} {y : ι → uniformOnInProof}
+variable {dep} {R : UltrafilterFilterAtTopUniformOnData} {τ : ι → ℝ≥0} {Z : matrixInProof_2 dep → IntVariableSeq} {y : ι → IntSeq}
 
 variable {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c)
 

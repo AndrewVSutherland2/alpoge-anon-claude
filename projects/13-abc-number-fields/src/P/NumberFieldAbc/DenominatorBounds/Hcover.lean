@@ -120,7 +120,7 @@ theorem cardBound_98 {G : ℕ → ℕ} (hQ : NumberFieldQuotOfSizeCondition G) {
     (ϑ : F) {L : ℝ}
     (hL : 0 ≤ L) (hc : ∀ i, ht (c i) ≤ L) (ht' : ∀ l, ht (t l) ≤ L) (hValuePos_4 : ht ϑ ≤ L) :
     ht (evalDerivation c t ϑ P) ≤ (g + 1) * (1 + G g * (1 + (card γ + card ι) * L) + g * L) := by
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)
     linarith
   have hG0Impl : (0 : ℝ) ≤ G g := Nat.cast_nonneg _

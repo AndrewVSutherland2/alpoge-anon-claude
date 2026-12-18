@@ -47,7 +47,7 @@ theorem arithmeticActionIdentity_2 (l2Impl : TendstoFilterCondition) (γ : submo
   rw [← arithmeticActionIdentity_12 l2Impl _ _ h, inv_mul_cancel, arithmeticActionEqLinearMap l2Impl]
 
 structure subgroupRingAut : Prop where
-  l1 : coefficientNormImpl
+  l1 : ComplexStructureFacts
   l2Impl : TendstoFilterCondition
   logLeMul : ModelSequenceOfBlowupsCondition
   dimInProof_5 : LieSubmoduleSubmoduleCondition_3
@@ -62,7 +62,7 @@ structure subgroupRingAut : Prop where
   zp : ∀ g, PrimesPminLogPminData fun M => ∃ 𝒯, MatrixZModCondition g M 𝒯 ∧ F.EmptyClosedUnionDimData (pNeEval g) (univSubgroup M) ∧
     F.ClosedConditionIsLeastCondition (pNeEval g) (univSubgroup M) (SiegelModularVarieties.ArithmeticActionCondition (adjoinLeSubmodule g M)) ∧ SiegelModularVarieties.ClosedConditionCondition_2 (univSubgroup M) (adjoinLeSubmodule g M)
 
-theorem isDedekindDomainNeIsIntegral (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (del : LieCoreConditionCondition) (d : BaseRedAlgebraMapOnFunData 𝔥 a j w) :
+theorem exists_levelSubgroup_of_dvd (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (del : LieCoreConditionCondition) (d : BaseRedAlgebraMapOnFunData 𝔥 a j w) :
     PrimesPminLogPminData fun M => ∀ 𝒯, MatrixZModCondition g M 𝒯 → ∃ G₀, mvPolynomialInProof_2 𝔥 a j w G₀ M 𝒯 := by
   obtain ⟨τ₀, h₀⟩ := d.ne
   obtain ⟨M₀, m0, hd⟩ := del g 𝔥 τ₀ (subIff_2 l1 d h₀)
@@ -107,7 +107,7 @@ theorem generalPositionDominates {𝔨 lieComap : Lie g} (h : 𝔨 ≤ lieComap)
 theorem adjoinEqTop_3 (o : subgroupRingAut) : HImageDisjointAckConditionCondition := by
   intro del matrixMatrix_4 idealEqLog cl dom res g 𝔥 G _ a j w d τ hτ Y hY
   have l2Impl := o.l2Impl
-  obtain ⟨M, m0, hM⟩ := (o.zp g).depGt (isDedekindDomainNeIsIntegral o.l1 l2Impl del d)
+  obtain ⟨M, m0, hM⟩ := (o.zp g).depGt (exists_levelSubgroup_of_dvd o.l1 l2Impl del d)
   obtain ⟨⟨𝒯, l, hN, hS, hO⟩, hs⟩ := hM M m0 dvd_rfl
   obtain ⟨G₀, st⟩ := hs 𝒯 l
   obtain ⟨-, inlEqMvPolynomial, -, -, mv, inv, -⟩ := o.a2 g M 𝒯 l
@@ -209,7 +209,7 @@ theorem adjoinEqTop_3 (o : subgroupRingAut) : HImageDisjointAckConditionConditio
     (fun S' => ⟨fun ⟨𝔨, k1Impl, k2Impl, e⟩ => ⟨_, ⟨𝔨, k1Impl, k2Impl, rfl⟩, e.trans (subsetAntisymmWInclusionEq d G₀ (generalPositionDominates k1Impl)).symm⟩, by
       rintro ⟨_, ⟨𝔨, k1Impl, k2Impl, rfl⟩, rfl⟩
       exact ⟨𝔨, k1Impl, k2Impl, subsetAntisymmWInclusionEq d G₀ (generalPositionDominates k1Impl)⟩⟩) primrecGtPair
-  have hu : ∀ W, isGaloisLeFinrank (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
+  have hu : ∀ W, hull (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
     ⟨fun ⟨x, u, γ, e⟩ => ⟨γ, trivial, x, u, e⟩, fun ⟨γ, _, x, u, e⟩ => ⟨x, u, γ, e⟩⟩
   have op := q5 (primrecGt (hboundaryEq hO))
   refine ⟨⟨fun x hx => ?_, fun W h => (hu W).trans ((cl ⊤ le_top W).1 h).2, q4Impl.1, ?_, q4Impl.2⟩, op, o.n2Impl _ _ _ _ q1Impl q4Impl op⟩

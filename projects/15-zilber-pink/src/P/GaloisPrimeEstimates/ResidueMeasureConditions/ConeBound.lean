@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -32,4 +32,4 @@ theorem coneBound {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L} {
       ≤ s * (rangeIoi sc.n b a - 1000 * √sc.T * (sc.e + binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T)) := by nlinarith
     _ ≤ s * conePairing (J.Y X) (lab_2.Y U₀ ⊞₂ entropyFiltration w.W Z) := mul_le_mul_of_nonneg_left key s.2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -9,7 +9,7 @@ open IsWeightedHomogeneousLogHeightTheory NumberField Height MvPolynomial Module
 
 namespace SystemHleadTheory
 
-private theorem oneBound_270 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 1 ≤ G b :=
+private theorem oneBound_270 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 1 ≤ G b :=
   (Nat.one_le_pow _ _ (by omega)).trans (hG.2 b)
 
 end SystemHleadTheory

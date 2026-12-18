@@ -15,7 +15,7 @@ theorem valuationBoundContainsSpecialLe (k R : ℕ) : A (9 * k) R ≤ F^[k] R :=
   | succ k ih => rw [Function.iterate_succ_apply', mul_add, add_comm, ← addIdentity_4]; exact (g.le _).trans (g.mono ih)
 omit g in
 theorem mulEqDiagonal (j : ℕ) : F (F^[j] R) ≤ F^[j + 1] R := (Function.iterate_succ_apply' F j R).ge
-variable (b : ContainsSpecialLinearImpl R)
+variable (b : IsLarge R)
 include b
 omit g in
 theorem polynomialXSubCNeZero {K : Type} [CommRing K] (l : c ≤ R) : IsAlgebraicSubringCondition R (c : K) := by
@@ -25,7 +25,7 @@ variable (j : ℕ) {K ι : Type} [CommRing K] {x y : K} {s : Finset ι} {u v : �
 theorem evalGtIdentity (h : a ≤ F^[j] R) (h' : c ≤ F^[j] R) : a * c ≤ F^[j + 1] R :=
   (mulLeMax h h').trans ((submoduleCompletionMonotoneIterate g (containsSpecialLinear_2 g b j) (k := 1)).trans (mulEqDiagonal j))
 theorem evalIdentity_4 (h : a ≤ F^[j] R) (h' : c ≤ F^[j] R) : a ^ c ≤ F^[j + 1] R :=
-  (derivIdealSheafIterate_pow_le (le_add_right h) (le_add_right h')).trans ((submoduleCompletionMonotoneIterate g (containsSpecialLinear_2 g b j) (k := 1)).trans (mulEqDiagonal j))
+  (pow_le_of_le_add_two (le_add_right h) (le_add_right h')).trans ((submoduleCompletionMonotoneIterate g (containsSpecialLinear_2 g b j) (k := 1)).trans (mulEqDiagonal j))
 theorem natDegreeNeEval_2 (h : a ≤ F^[j] R) (h' : c ≤ F^[j] R) : a + c ≤ F^[j + 1] R := (addBound_37 g (containsSpecialLinear_2 g b j) h h').trans (mulEqDiagonal j)
 theorem algGt (h : IsAlgebraicSubringCondition (F^[j] R) x) (h' : IsAlgebraicSubringCondition (F^[j] R) y) : IsAlgebraicSubringCondition (F^[j + 1] R) (x + y) := subringMono (subringMonoSubringCard_2 g (containsSpecialLinear_2 g b j) h h') (mulEqDiagonal j)
 theorem subringMonoSubmodule (h : IsAlgebraicSubringCondition (F^[j] R) x) (h' : IsAlgebraicSubringCondition (F^[j] R) y) : IsAlgebraicSubringCondition (F^[j + 1] R) (x - y) := subringMono (subringCardSubringMono g (containsSpecialLinear_2 g b j) h h') (mulEqDiagonal j)

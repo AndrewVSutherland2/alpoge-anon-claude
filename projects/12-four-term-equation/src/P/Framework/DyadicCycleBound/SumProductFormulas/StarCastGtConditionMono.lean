@@ -24,12 +24,12 @@ lemma MatrixOverCondition.filterLeB (f : MatrixOverCondition) (hV : V.SubringLam
   · simp only [MatrixOverCondition.ev, Sum.elim_inr]
     split_ifs
     exacts [monoBound ((hV _).2.2 _), by simp]
-lemma MatrixOverCondition.maxWronskianRatio (f : MatrixOverCondition) (hV : V.SubringLamCondition D lo hi) (v) : CoeffSupportCondition lo hi (f.ev v) := by
+lemma MatrixOverCondition.epImpl (f : MatrixOverCondition) (hV : V.SubringLamCondition D lo hi) (v) : CoeffSupportCondition lo hi (f.ev v) := by
   rcases f with f | c
-  · exact (SignTypeExactsCondition.coe _).maxWronskianRatio
+  · exact (SignTypeExactsCondition.coe _).epImpl
   · simp only [MatrixOverCondition.ev, Sum.elim_inr]
     split_ifs
-    exacts [monoInProof_3 _ (hV _).1 (hV _).2.1, SignTypeExactsCondition.ackMembership.maxWronskianRatio]
+    exacts [monoInProof_3 _ (hV _).1 (hV _).2.1, SignTypeExactsCondition.ackMembership.epImpl]
 
 lemma submoduleInProof_14.filterLeB {Φ : (ι → F) → submoduleInProof_3} (h : submoduleInProof_14 s Φ) (hV : V.SubringLamCondition D lo hi) (x) : idealEqLog D (Φ x) ≤ 2 ^ (2 * s) := by
   obtain ⟨A, C, _, _, arg, rel, h1, h2, h3⟩ := h
@@ -43,10 +43,10 @@ lemma submoduleInProof_14.filterLeB {Φ : (ι → F) → submoduleInProof_3} (h 
     _ = 2 ^ card A * 2 ^ s := by simp
     _ ≤ 2 ^ s * 2 ^ s := by gcongr; exact one_le_two
     _ = _ := by rw [← pow_add, two_mul]
-lemma submoduleInProof_14.maxWronskianRatio {Φ : (ι → F) → submoduleInProof_3} (h : submoduleInProof_14 s Φ) (hV : V.SubringLamCondition D lo hi) (x) : CoeffSupportCondition lo hi (Φ x) := by
+lemma submoduleInProof_14.epImpl {Φ : (ι → F) → submoduleInProof_3} (h : submoduleInProof_14 s Φ) (hV : V.SubringLamCondition D lo hi) (x) : CoeffSupportCondition lo hi (Φ x) := by
   obtain ⟨A, C, _, _, arg, rel, -, -, h3⟩ := h
   rw [h3]
-  exact CoeffSupportCondition.mprInProof fun a _ => CoeffSupportCondition.inlMemInr fun c _ => (rel c).maxWronskianRatio hV _
+  exact CoeffSupportCondition.mprInProof fun a _ => CoeffSupportCondition.inlMemInr fun c _ => (rel c).epImpl hV _
 omit V in
 lemma Val.valInProof_9 : Val.aevalEqZero_2.SubringLamCondition D lo hi := fun t => t.elim
 

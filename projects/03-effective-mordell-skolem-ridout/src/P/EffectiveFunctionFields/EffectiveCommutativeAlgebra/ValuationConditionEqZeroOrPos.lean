@@ -10,7 +10,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm Arithmetic.EffectiveAlgebra.Order
 theorem valuationConditionEqZeroOrPos : LiftCondition_132 := by
   intro hTR G G' hL hS hK E g z D O hz hD hD0 hO hint
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have phiInProof_4 := hS.1.1
   have hR := hS.1.2.1
   have hg : 0 < g := by
@@ -20,7 +20,7 @@ theorem valuationConditionEqZeroOrPos : LiftCondition_132 := by
     · exact h
   have hz0Impl := hz.2.2 ⟨0, hg⟩
   have hPowEqAeval : ∀ i, AlgOfSize (G g) E.y (E.y i) := (phiInProof_4 E g _ _ hz0Impl hz0Impl).2.2.2.2.1
-  have hle : ∀ i k, i ≤ k → G^[i] g ≤ G^[k] g := fun i k hik => hG.powLeSize hik le_rfl
+  have hle : ∀ i k, i ≤ k → G^[i] g ≤ G^[k] g := fun i k hik => hG.iterate_mono hik le_rfl
   obtain ⟨j, hjs, hJImpl⟩ := algOfSizeIffSubmodule E hTR hG hS hK hz hD hD0 hO hint
   have hd0Impl : aeval E.y D ≠ 0 := by
     intro h

@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 
 noncomputable section
 namespace Arithmetic.RelativeForm.PderivXSubstitutionTheory
@@ -122,11 +122,11 @@ abbrev AevalCarrier : Type := {i : Fin N // aeval a (ξ i) ≠ 0}
 
 instance : Fintype (AevalCarrier a ξ) := Fintype.ofFinite _
 
-abbrev VariantsImpl : Type := UnivCarrier 𝓛 ⊕ (Unit ⊕ AevalCarrier a ξ)
+abbrev AuxVarIndex : Type := UnivCarrier 𝓛 ⊕ (Unit ⊕ AevalCarrier a ξ)
 
-abbrev uNeFinrank : ℕ := Fintype.card (VariantsImpl 𝓛 a ξ)
+abbrev uNeFinrank : ℕ := Fintype.card (AuxVarIndex 𝓛 a ξ)
 
-def cardOnePoint_2 : Fin (uNeFinrank 𝓛 a ξ) ≃ VariantsImpl 𝓛 a ξ := (Fintype.equivFin _).symm
+def cardOnePoint_2 : Fin (uNeFinrank 𝓛 a ξ) ≃ AuxVarIndex 𝓛 a ξ := (Fintype.equivFin _).symm
 
 abbrev ArithmeticRelativeFormCarrier : Type := Fin 𝓛.s ⊕ Fin (uNeFinrank 𝓛 a ξ)
 
@@ -152,7 +152,7 @@ theorem shiftLeOne (l : Fin d) : (shift a l).natAbs ≤ 1 := by
   unfold shift
   split_ifs <;> simp
 
-def mvPolynomialInProof_197 (δ : VariantsImpl 𝓛 a ξ) : MvPolynomial (ArithmeticRelativeFormCarrier 𝓛 a ξ) ℤ := X (.inr ((cardOnePoint_2 𝓛 a ξ).symm δ))
+def mvPolynomialInProof_197 (δ : AuxVarIndex 𝓛 a ξ) : MvPolynomial (ArithmeticRelativeFormCarrier 𝓛 a ξ) ℤ := X (.inr ((cardOnePoint_2 𝓛 a ξ).symm δ))
 
 def coordImpl (l : Fin d) : MvPolynomial (ArithmeticRelativeFormCarrier 𝓛 a ξ) ℤ :=
   if h : l ∈ Finset.univ.map 𝓛.e then X (.inl (memMap h)) else mvPolynomialInProof_197 𝓛 a ξ
@@ -172,7 +172,7 @@ theorem coordEqMvPolynomial (u : UnivCarrier 𝓛) : coordImpl 𝓛 a ξ u.1 =
 def lift (P : MvPolynomial (𝓛.γ ⊕ Fin d) ℤ) : MvPolynomial (𝓛.γ ⊕ ArithmeticRelativeFormCarrier 𝓛 a ξ) ℤ :=
   aeval (Sum.elim (fun g => X (.inl g)) fun l => rename .inr (coordImpl 𝓛 a ξ l)) P
 
-def matrixCard : VariantsImpl 𝓛 a ξ → MvPolynomial (𝓛.γ ⊕ ArithmeticRelativeFormCarrier 𝓛 a ξ) ℤ
+def matrixCard : AuxVarIndex 𝓛 a ξ → MvPolynomial (𝓛.γ ⊕ ArithmeticRelativeFormCarrier 𝓛 a ξ) ℤ
   | .inl u => lift 𝓛 a ξ (𝓛.R u.1)
   | .inr (.inl _) => rename .inr (mvPolynomialInProof_197 𝓛 a ξ (.inr (.inl ()))) - 1
   | .inr (.inr z) => rename .inr (mvPolynomialInProof_197 𝓛 a ξ (.inr (.inr z))) - lift 𝓛 a ξ
@@ -186,14 +186,14 @@ def supportMatrix : IsAlgClosedCharZeroCondition_2 (Fin 𝓛.s) (uNeFinrank 𝓛
   R := fun _ => 0
   ρ := fun j => matrixCard 𝓛 a ξ (cardOnePoint_2 𝓛 a ξ j)
 
-def variantsInProof_2 : VariantsImpl 𝓛 a ξ → k
+def variantsInProof_2 : AuxVarIndex 𝓛 a ξ → k
   | .inl u => a u.1 + shift a u.1
   | .inr (.inl _) => 1
   | .inr (.inr z) => aeval a (ξ z.1)
 
 def valuationIdentity_4 : ArithmeticRelativeFormCarrier 𝓛 a ξ → k := Sum.elim (a ∘ 𝓛.e) fun j => variantsInProof_2 𝓛 a ξ (cardOnePoint_2 𝓛 a ξ j)
 
-def variantsInProof (v : Matrix (Fin 𝓛.s) (Fin d) k) (i : Fin 𝓛.s) : VariantsImpl 𝓛 a ξ → k
+def variantsInProof (v : Matrix (Fin 𝓛.s) (Fin d) k) (i : Fin 𝓛.s) : AuxVarIndex 𝓛 a ξ → k
   | .inl u => v i u.1
   | .inr (.inl _) => 0
   | .inr (.inr z) => ∑ l, aeval a (pderiv l (ξ z.1)) * v i l
@@ -201,7 +201,7 @@ def variantsInProof (v : Matrix (Fin 𝓛.s) (Fin d) k) (i : Fin 𝓛.s) : Varia
 def tangentImpl (v : Matrix (Fin 𝓛.s) (Fin d) k) : Matrix (Fin 𝓛.s) (ArithmeticRelativeFormCarrier 𝓛 a ξ) k :=
   fun i => Sum.elim (fun j => if i = j then 1 else 0) fun j => variantsInProof 𝓛 a ξ v i (cardOnePoint_2 𝓛 a ξ j)
 
-theorem aevalEqVariants (δ : VariantsImpl 𝓛 a ξ) : aeval (valuationIdentity_4 𝓛 a ξ) (mvPolynomialInProof_197 𝓛 a ξ δ) =
+theorem aevalEqVariants (δ : AuxVarIndex 𝓛 a ξ) : aeval (valuationIdentity_4 𝓛 a ξ) (mvPolynomialInProof_197 𝓛 a ξ δ) =
     variantsInProof_2 𝓛 a ξ δ := by
   simp [mvPolynomialInProof_197, valuationIdentity_4]
 
@@ -229,7 +229,7 @@ theorem derivationIdentity_8 (c : 𝓛.γ → k) (P : MvPolynomial (𝓛.γ ⊕ 
 
 variable {𝓛 a}
 
-theorem derivationEqZero_3 (c : 𝓛.γ → k) (hS : LamAevalCondition 𝓛 c a) (δ : VariantsImpl 𝓛 a ξ) :
+theorem derivationEqZero_3 (c : 𝓛.γ → k) (hS : LamAevalCondition 𝓛 c a) (δ : AuxVarIndex 𝓛 a ξ) :
     derivationInProof_2 c (valuationIdentity_4 𝓛 a ξ) (matrixCard 𝓛 a ξ δ) = 0 := by
   rcases δ with u | _ | z
   · rw [matrixCard, derivationIdentity_8, ← aevalIdentity_15]

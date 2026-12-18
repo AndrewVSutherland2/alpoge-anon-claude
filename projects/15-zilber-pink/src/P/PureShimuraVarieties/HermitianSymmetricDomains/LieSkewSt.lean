@@ -140,7 +140,7 @@ theorem continuousMatrixMem {θ : G →ₗ[ℝ] G} {p : ∀ r, (Fin r → G) →
 namespace SubmoduleMvPolynomialCondition
 variable (M : SubmoduleMvPolynomialCondition κ θ ex X p T) (hy : y ∈ X) (subringInProof_7 : ConstVarSaturationData (θ y) y E w)
 include M hy subringInProof_7
-theorem coneImpl (st : SubalgebraInsertCondition Z (ev w 2)) (h : N ∈ addSubgroupToAffine κ (θ y) y w 0) : ex Z N ∈ addSubgroupToAffine κ (θ y) y w 0 := by
+theorem ex_preserves_nonneg (st : SubalgebraInsertCondition Z (ev w 2)) (h : N ∈ addSubgroupToAffine κ (θ y) y w 0) : ex Z N ∈ addSubgroupToAffine κ (θ y) y w 0 := by
   have P := M.existsFiniteDimensionalFinrank y hy
   have st' : ∀ t : ℝ, ∀ v ∈ ev w 2, ex (t • Z) v ∈ ev w 2 := fun t => M.subgroupInProof_5 _ _ fun v m => by
     rw [smul_lie]
@@ -164,7 +164,7 @@ theorem algebIdentity (F : dualNumber W) (D : Dual κ W) (st : ∀ z ∈ W 0, Su
   refine ⟨2 * matrixInProof_56 κ (θ y) (y - θ y E) (y - θ y E) + 2 * matrixInProof_56 κ (θ y) E E, fun x hx =>
     (M.lt (W 0) fun y h => matrixEqSubmodule (M.existsFiniteDimensionalFinrank y h) F D).2 (fun x => ∀ N ∈ addSubgroupToAffine κ (θ y) y w 0, ∃ y', T N x y' ∧
       matrixInProof_56 κ (θ x) (y' + (2 : ℝ)⁻¹ • N) (y' + (2 : ℝ)⁻¹ • N) ≤ _) (fun x _ Z m h N k => ?_) y hy x hx fun N k => ?_⟩
-  · obtain ⟨y', a, b⟩ := h _ (M.coneImpl hy subringInProof_7 (st _ (neg_mem m)) k)
+  · obtain ⟨y', a, b⟩ := h _ (M.ex_preserves_nonneg hy subringInProof_7 (st _ (neg_mem m)) k)
     have := M.matrixEqExp Z _ _ _ a
     rw [← M.xMembership_11 Z, map_add (ex Z), map_smul (ex Z)] at b
     rw [M.inv] at this b

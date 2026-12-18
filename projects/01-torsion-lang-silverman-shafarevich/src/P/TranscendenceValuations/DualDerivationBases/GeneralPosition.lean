@@ -62,10 +62,10 @@ theorem trdegEqCardinal {y : T → Q} {W : Set Q} (b : AlgebraicIndependent E y)
   refine (i.map' (f := IntermediateField.val _) Subtype.val_injective).transcendental_adjoin (s := Set.range j) c ?_
   rw [← Set.range_comp, Function.comp_assoc, e]
   exact (IntermediateField.adjoin_le_iff (T := F)).2 a (w k).2
-def RelativeInequalityAt (I : Ideal (MvPolynomial ι Q)) (K : ℕ → IntermediateField E Q) (o : ι) (n : ℕ) (z : ι → Q) : Prop :=
+def NormalizedGenericZero (I : Ideal (MvPolynomial ι Q)) (K : ℕ → IntermediateField E Q) (o : ι) (n : ℕ) (z : ι → Q) : Prop :=
   GeneralPositionImpl I (K n) z ∧ (∀ P ∈ I, aeval z P = 0) ∧ z o = 1 ∧ ∀ j, z j ∈ K (n + 1)
 variable {K : ℕ → IntermediateField E Q} {τ : Λ → ℕ} {p : Λ → ι → Q} (finsuppAntidiagIffDegree : Monotone K) (i : Function.Injective τ)
-  (h : ∀ l, RelativeInequalityAt I K o (τ l) (p l))
+  (h : ∀ l, NormalizedGenericZero I K o (τ l) (p l))
 include finsuppAntidiagIffDegree i h
 theorem succLeOfLtLtOfNeMem {a l : Λ} {s : Finset Λ} (n : a ∉ s) (u : ∀ x ∈ s, τ x ≤ τ a) (m : l ∈ s) (j) : p l j ∈ K (τ a) :=
   finsuppAntidiagIffDegree (Nat.succ_le_of_lt ((u l m).lt_of_ne fun e => n (i e ▸ m))) ((h l).2.2.2 j)
@@ -99,11 +99,11 @@ theorem detEqInr [Fintype Λ] [DecidableEq Λ] {e : ℕ} {P : Λ → MvPolynomia
   have : ∀ s : Finset Λ, LinearIndepOn Q (fun l k => aeval (p l) (P k)) (s : Set Λ) := fun s => by
     refine Finset.induction_on_max_value τ s (by simp) fun a s n u ih => ?_
     · have l := finsuppAntidiagIffDegree (τ a).zero_le
-      obtain ⟨w, w1Impl, finsuppStrictBound⟩ := (Submodule.ne_bot_iff _).1 (LinearMap.ker_ne_bot_of_finrank_lt (f := mulVecLin (of fun (x : s) k =>
+      obtain ⟨w, w1Impl, argumentInProof_399⟩ := (Submodule.ne_bot_iff _).1 (LinearMap.ker_ne_bot_of_finrank_lt (f := mulVecLin (of fun (x : s) k =>
         (⟨_, aevalMemK (gMembership_25 l (c k).1) (succLeOfLtLtOfNeMem finsuppAntidiagIffDegree i h n u x.2)⟩ : K (τ a)))) (by
           simpa using Finset.card_lt_univ_of_notMem n))
       rw [Finset.coe_insert]
-      refine ih.insert fun q => finsuppStrictBound (funext fun k => Subtype.ext (congrFun (b (fun k => w k) ((h a).1 _
+      refine ih.insert fun q => argumentInProof_399 (funext fun k => Subtype.ext (congrFun (b (fun k => w k) ((h a).1 _
         (sum_mem fun k _ => mul_mem ⟨C (w k), map_C _ _⟩ (gMembership_25 l (c k).1)) e (IsHomogeneous.sum _ _ _ fun k _ => (c k).2.C_mul _) ?_)) k))
       have := Submodule.span_le (p := LinearMap.ker (dotProductBilin Q Q fun k => (w k : Q))).2 (by
         rintro _ ⟨x, m, rfl⟩

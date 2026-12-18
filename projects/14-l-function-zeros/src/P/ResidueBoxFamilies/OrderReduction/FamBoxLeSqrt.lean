@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxEvalAddMonoidHom
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanUniv
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
@@ -29,7 +29,7 @@ private theorem spanIdentity_88 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ 
     exact congrArg (fun t => (F a).Y X ⊞₂ t) ih
 
 private theorem spanMembership_9 {X' : Type} [MetricSpace X'] [RadialMetricAction X'] [IsCompleteCAT0 X'] {𝒦 : Set X'}
-    (h : SmulBoxMatrixInfixlData 𝒦) {ι : Type} (s : Finset ι) {u : ι → X'} (hu : ∀ i, u i ∈ 𝒦) : boxSum s u ∈ 𝒦 := by
+    (h : IsPairingAdditiveCone 𝒦) {ι : Type} (s : Finset ι) {u : ι → X'} (hu : ∀ i, u i ∈ 𝒦) : boxSum s u ∈ 𝒦 := by
   unfold boxSum
   generalize s.toList = l
   induction l with
@@ -39,7 +39,7 @@ private theorem spanMembership_9 {X' : Type} [MetricSpace X'] [RadialMetricActio
     exact h.box _ (hu a) _ ih
 
 private theorem matrixIdentity_1163 {X' : Type} [MetricSpace X'] [RadialMetricAction X'] [IsCompleteCAT0 X'] {𝒦 : Set X'}
-    (h : SmulBoxMatrixInfixlData 𝒦) {ι : Type} (s : Finset ι) {z : X'} (hz : z ∈ 𝒦) {u : ι → X'}
+    (h : IsPairingAdditiveCone 𝒦) {ι : Type} (s : Finset ι) {z : X'} (hz : z ∈ 𝒦) {u : ι → X'}
     (hu : ∀ i, u i ∈ 𝒦) : conePairing z (boxSum s u) = ∑ i ∈ s, conePairing z (u i) := by
   have e1 : boxSum ({()} : Finset Unit) (fun _ => z) = z := by simp [boxSum]
   have := h.matrixIdentity_76 (s := ({()} : Finset Unit)) (u := fun _ => z) (fun _ _ => hz)

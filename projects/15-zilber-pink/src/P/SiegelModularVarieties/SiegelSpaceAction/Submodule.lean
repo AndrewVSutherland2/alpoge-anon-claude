@@ -73,7 +73,7 @@ theorem degreeIdentity_2 {κ κ' : Type} (α : κ' → κ →₀ ℕ) (s : ℂ) 
     optionEquivLeftEqZero α (s • x) i = s ^ (α i).degree * optionEquivLeftEqZero α x i := by
   rw [evalIdentity_214, evalIdentity_214, mvPolynomialIdentity_13 (isHomogeneous_monomial _ rfl)]
 
-theorem differentiableAtEqZero (L : submoduleFrame) (B : MvPolynomialSubringCondition_2) {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem differentiableAtEqZero (L : submoduleFrame) (B : MvPolynomialSubringCondition_2) {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     {i₀ : Fin D.n} (h0 : D.θ T i₀ ≠ 0) (i : Fin D.n) :
     DifferentiableAt ℂ (fun T' : LieSubmoduleSubmoduleCondition_2 (g + r) => D.θ (Matrix.of T') i / D.θ (Matrix.of T') i₀) T ∧
     ∀ Δ : LieSubmoduleSubmoduleCondition_2 (g + r), Matrix.of Δ ∈ evalEqCoeff (detNeAlgebraMap g 𝔲) T →

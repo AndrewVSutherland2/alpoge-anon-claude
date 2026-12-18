@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -135,4 +135,4 @@ theorem normLeFinrank_6 {K : Type*} [Field K] [NumberField K]
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

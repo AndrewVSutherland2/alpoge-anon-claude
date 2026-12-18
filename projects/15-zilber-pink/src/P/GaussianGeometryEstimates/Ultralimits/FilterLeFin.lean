@@ -1,5 +1,5 @@
 module
-public import P.GaussianGeometryEstimates.Ultralimits.ProjectiveVarietiesRealConditionData
+public import P.GaussianGeometryEstimates.Ultralimits.ShearWitness
 public import P.GaussianGeometryEstimates.Ultralimits.FilterConditionGtFin
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.ValuationBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
@@ -33,8 +33,8 @@ theorem supportMonomialBound {A : ArithmeticGaussianGeometry} {d : ArakelovDegre
     neg_zero, NNReal.coe_natCast] at key hct hd ⊢
   nlinarith [mul_le_mul_of_nonneg_right hd (RadialMetricAction.valueNonneg (E.ringHomBound (0, 1)).shiftByNegFirstMoment)]
 
-variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties}
-  {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {N : Fin k → ℤ} {a : ℝ≥0} (F : S.ProjectiveVarietiesRealConditionData Z α γ w k N a)
+variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq}
+  {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {N : Fin k → ℤ} {a : ℝ≥0} (F : S.ShearWitness Z α γ w k N a)
 
 theorem dataInProof_3 {s : ℤ} (hs : ∀ v, s ≠ N v) (i : ℕ) : (F.E i).subalgebraMvPolynomial (atTopElim (s, 1)) := by
   refine ⟨by simp [atTopElim], fun v h => hs v ?_⟩

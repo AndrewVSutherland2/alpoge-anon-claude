@@ -8,16 +8,16 @@ open SiegelModularVarieties.GaloisOrbitLemmas Polynomial
 def CoeffConstantZeroCondition (f : ℤ[X]) (B : ℝ) : Prop := ∀ i, |(f.coeff i : ℝ)| ≤ B
 theorem constantZeroAbsNonneg {f : ℤ[X]} {B W : ℝ} (h : CoeffConstantZeroCondition f B) {a b : ℤ} (w : |(a : ℝ)| + |(b : ℝ)| ≤ W) :
     CoeffConstantZeroCondition (f * (C a + X * C b)) (B * W) := fun i => by
-  have constantZeroImpl : 0 ≤ B := (abs_nonneg _).trans (h 0)
+  have argumentInProof_141 : 0 ≤ B := (abs_nonneg _).trans (h 0)
   have k : |((f * X).coeff i : ℝ)| ≤ B := by
     cases i
-    · simpa using constantZeroImpl
+    · simpa using argumentInProof_141
     · rw [coeff_mul_X]; exact h _
   rw [mul_add, ← mul_assoc, coeff_add, coeff_mul_C, coeff_mul_C, Int.cast_add, Int.cast_mul, Int.cast_mul]
   refine (abs_add_le _ _).trans ?_
   rw [abs_mul, abs_mul]
   exact (add_le_add (mul_le_mul_of_nonneg_right (h i) (abs_nonneg _))
-    (mul_le_mul_of_nonneg_right k (abs_nonneg _))).trans (mul_add B _ _ ▸ mul_le_mul_of_nonneg_left w constantZeroImpl)
+    (mul_le_mul_of_nonneg_right k (abs_nonneg _))).trans (mul_add B _ _ ▸ mul_le_mul_of_nonneg_left w argumentInProof_141)
 theorem prodMemSum_17 {d : Type} {f : ℤ[X]} {B W : ℝ} (h : CoeffConstantZeroCondition f B) {a b : d → ℤ} (w : ∀ i, |(a i : ℝ)| + |(b i : ℝ)| ≤ W)
     (m : d → ℕ) (s : Finset d) : CoeffConstantZeroCondition (f * ∏ i ∈ s, (C (a i) + X * C (b i)) ^ m i) (B * W ^ ∑ i ∈ s, m i) := by
   classical
@@ -35,16 +35,16 @@ theorem expLeTrans : MvPolynomialExpCondition := by
   have E2 : 2 * (Real.exp Z * Real.exp Z) ≤ Real.exp (2 * Z + 1) := by
     rw [two_mul Z, Real.exp_add, Real.exp_add, mul_comm]
     exact mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (1 : ℝ)]) (by positivity)
-  have zilberPinkConjectureEqToL : ∀ m ∈ h.support, ∑ i ∈ m.support, m i ≤ h.totalDegree := fun m hm => MvPolynomial.le_totalDegree hm
+  have argumentInProof_167 : ∀ m ∈ h.support, ∑ i ∈ m.support, m i ≤ h.totalDegree := fun m hm => MvPolynomial.le_totalDegree hm
   refine ⟨∑ m ∈ h.support, C (h.coeff m * q ^ (h.totalDegree - ∑ i ∈ m.support, m i)) *
     ∏ i ∈ m.support, (C (a i) + X * C (q * o i)) ^ m i, le_trans (Nat.cast_le.2 ?_) s1, fun i => ?_, fun t => ?_⟩
   · refine natDegree_sum_le_of_forall_le _ _ fun m hm => (natDegree_C_mul_le _ _).trans
-      (((natDegree_prod_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)).trans (zilberPinkConjectureEqToL m hm))
+      (((natDegree_prod_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)).trans (argumentInProof_167 m hm))
     exact (natDegree_pow_le_of_le _ (by compute_degree)).trans (mul_one _).le
   · rw [finsetSum_coeff, Int.cast_sum]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum (g := fun m =>
       |(h.coeff m : ℝ)| * Real.exp (2 * Z + 1) ^ h.totalDegree) fun m hm => ?_).trans ?_)
-    · rw [← pow_sub_mul_pow _ (zilberPinkConjectureEqToL m hm), ← mul_assoc]
+    · rw [← pow_sub_mul_pow _ (argumentInProof_167 m hm), ← mul_assoc]
       refine prodMemSum_17 (fun j => ?_) (fun j => ?_) m _ i
       · rw [coeff_C]
         split_ifs
@@ -68,7 +68,7 @@ theorem expLeTrans : MvPolynomialExpCondition := by
       field_simp
     rw [map_mul, map_prod, aeval_C]
     simp only [map_pow, this, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
-    rw [← pow_sub_mul_pow (q : ℂ) (zilberPinkConjectureEqToL m hm)]
+    rw [← pow_sub_mul_pow (q : ℂ) (argumentInProof_167 m hm)]
     simp only [eq_intCast]
     push_cast
     ring

@@ -38,7 +38,7 @@ theorem mulApplyOfRealAdd (h : DenEqvCondition D D d α) (h' : DenEqvCondition D
     B' * B, by rw [mulIdentity_7, h5, decayLog, smul_mul_smul_comm, Nat.cast_mul, mul_comm (d : ℚ)]⟩
 theorem mulOneMatrix (h : 0 < d) : DenEqvCondition D D d 1 := ⟨h, mvPowerSeriesIdentity_3, 1, mvPowerSeriesIdentity_3, mul_one _, mul_one _, fun i j => by
   constructor <;> simp only [Matrix.one_apply] <;> split_ifs <;> simp⟩
-theorem subMembershipIff {γ : memPts D.n} : γ ∈ D.subMembership M ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1 := (L.canonicalHeights D M).1 γ
+theorem subMembershipIff {γ : memPts D.n} : γ ∈ D.subMembership M ↔ IsAut D.L D.y₀ γ ∧ expSym M γ.1 1 := (L.canonicalHeights D M).1 γ
 theorem mulIdentity_35 (γ δ : memPts n) : isAlgebraicIff (γ * δ).1 = isAlgebraicIff γ.1 * isAlgebraicIff δ.1 := idealIdentityIdentity_2 γ δ
 theorem invEqRightInvMemPtsEq (γ : memPts n) : (isAlgebraicIff γ.1)⁻¹ = isAlgebraicIff γ⁻¹.1 := inv_eq_right_inv (idealIdentityIdentity γ).1
 theorem arithmeticActionMulIdentity (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : algebraicIndependentEqZero (isAlgebraicIff γ.1) y = arithmeticAction γ y :=
@@ -54,7 +54,7 @@ theorem subMembershipLePow {M' : ℕ} (h : M ∣ M') : D.subMembership M' ≤ D.
   subMembershipIff.2 ⟨(subMembershipIff.1 u).1, fun i j => (Int.natCast_dvd_natCast.2 h).trans ((subMembershipIff.1 u).2 i j)⟩
 theorem injectiveInProof_5 : Function.Injective (isAlgebraicIff : FlipCondition n ℤ → _) := Matrix.map_injective Int.cast_injective
 theorem matrixEqOne_5 : isAlgebraicIff (1 : FlipCondition n ℤ) = 1 := map_one (Int.castRingHom ℚ).mapMatrix
-theorem invMemNonunitsIff (h : DenEqvCondition D D d α) {A B : FlipCondition D.n ℤ} (e : isAlgebraicIff A = α) (e' : isAlgebraicIff B = α⁻¹) : ∃ γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ γ.1 = A := by
+theorem invMemNonunitsIff (h : DenEqvCondition D D d α) {A B : FlipCondition D.n ℤ} (e : isAlgebraicIff A = α) (e' : isAlgebraicIff B = α⁻¹) : ∃ γ, IsAut D.L D.y₀ γ ∧ γ.1 = A := by
   obtain ⟨-, h1, h2, h3, -⟩ := addIff_2.1 h
   have i : A * B = 1 := injectiveInProof_5 (by rw [mulIdentity_7, e, e', h1, matrixEqOne_5])
   let γ : memPts D.n := ⟨A, B, i, mul_eq_one_comm.1 i⟩

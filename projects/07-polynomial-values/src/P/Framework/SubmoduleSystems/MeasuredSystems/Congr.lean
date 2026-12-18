@@ -134,9 +134,9 @@ theorem appEqRel (hφ : ∀ ι [Fintype ι] (B : N.toSubmoduleSystem.Sub ι), �
       app_comap {ι κ _ _} t X := by
         obtain ⟨A, hA⟩ := seq κ X
         refine bEqC_2 (hf ι _ (fun n => (A n).comap t)
-          (by simpa only [φ.app_comap] using tendstoGtComapSubmodule t hA)) ?_
+          (by simpa only [φ.app_comap] using tendstoGtComap t hA)) ?_
         simp only [ψ.app_comap]
-        exact tendstoGtComapSubmodule t (hf κ X A hA) }
+        exact tendstoGtComap t (hf κ X A hA) }
   refine ⟨χ, ⟨ext, fun ι _ X Y => ?_⟩, fun χ' ⟨ext', scale⟩ => SubmoduleSystem.Hom.ext fun ι _ X => ?_⟩
   · obtain ⟨A, hA⟩ := seq ι X
     obtain ⟨B, hB⟩ := seq ι Y

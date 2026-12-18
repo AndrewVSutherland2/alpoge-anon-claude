@@ -1,5 +1,5 @@
 import P.FaltingsHeightBounds.ThetaMapInjectivity.LtOfLeOfLtMulLeMulLeft
-import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition4
+import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFiberIsLatticeCosetTwo
 
 namespace Arithmetic.AbelianHeights.HomBindEvenIffTwoDvdTheory
 
@@ -17,7 +17,7 @@ theorem addEqArithmetic (τ : Matrix (Fin g) (Fin g) ℂ) (a : V (Fin g))
   simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
   ring_nf
 
-theorem hpropInlIdentity : MatrixSiegelCondition_9 := by
+theorem hpropInlIdentity : ThetaFiberIsLatticeCosetTwo := by
   intro g τ z z' hτ hprop
   have h : subringMvPolynomial τ := hτ
   obtain ⟨a, rfl⟩ := zIdentity_30 h z

@@ -123,7 +123,7 @@ theorem subringEqToSubring_2 [Finite σ] {i i' : σ} (ne : i ≠ i') (j : ℕ) :
       rw [mapSmulToAlgHomEq, e2, inv_smul_smul₀ hValuePos_3]
       exact mul_mem ho (iffIsFractionRingInjective.mpr ((pr i N).mul (pr i' _)).1)
   set u := X i ^ j * q with euImpl
-  have zilberPinkConjectureEqToL := u.divMonomial_add_modMonomial (Finsupp.single i N)
+  have argumentInProof_167 := u.divMonomial_add_modMonomial (Finsupp.single i N)
   have minpolyIdentity : u.modMonomial (Finsupp.single i N) = η • (r'.divMonomial (Finsupp.single i' N')).modMonomial (Finsupp.single i N) := by
     ext d
     by_cases h : Finsupp.single i N ≤ d
@@ -141,7 +141,7 @@ theorem subringEqToSubring_2 [Finite σ] {i i' : σ} (ne : i ≠ i') (j : ℕ) :
   · by_cases h : Finsupp.single i N ≤ d
     · simp [coeff_modMonomial_of_le _ h]
     · rw [coeff_modMonomial_of_not_le _ h, coeff_divMonomial]; exact hr' _
-  · rw [← smul_div_assoc, ← mapSmulToAlgHomEq, ← minpolyIdentity, eq_sub_of_add_eq' zilberPinkConjectureEqToL, ← X_pow_eq_monomial]
+  · rw [← smul_div_assoc, ← mapSmulToAlgHomEq, ← minpolyIdentity, eq_sub_of_add_eq' argumentInProof_167, ← X_pow_eq_monomial]
     show _ - ι _ * _ = _
     generalize u.divMonomial _ = y
     simp only [euImpl, map_sub, map_mul, map_pow]
@@ -149,7 +149,7 @@ theorem subringEqToSubring_2 [Finite σ] {i i' : σ} (ne : i ≠ i') (j : ℕ) :
     ring
 
 theorem isIntegralToSubring [Finite σ] [IsAlgClosed k] {L : Type*} [Field L] [Algebra F L] [FiniteDimensional F L] [Algebra.IsSeparable F L]
-    [Algebra k L] [IsScalarTower k F L] {i i' : σ} (ne : i ≠ i') {π : k} (hAlgebraMapNeZero_2 : π ≠ 0) (hVMembership_5 : π ∈ V)
+    [Algebra k L] [IsScalarTower k F L] {i i' : σ} (ne : i ≠ i') {π : k} (argumentInProof_406 : π ≠ 0) (hVMembership_5 : π ∈ V)
     (arch : ∀ ε, ε ≠ 0 → ∃ m : ℕ, V.valuation (π ^ m) < V.valuation ε) {e e' : L} (he : IsIntegral (subringInProof_26 V F i) e)
     (heImpl : IsIntegral (subringInProof_26 V F i') e') (h : IsIntegral (algebraicIndependentIdentity σ V F).toSubring (π⁻¹ • (e ^ 2 - e)))
     (h' : IsIntegral (algebraicIndependentIdentity σ V F).toSubring (π⁻¹ • (e - e'))) :
@@ -158,7 +158,7 @@ theorem isIntegralToSubring [Finite σ] [IsAlgClosed k] {L : Type*} [Field L] [A
   have := isFractionRingSubring (V := V) (F := F) i
   have : IsIntegrallyClosedIn (algebraicIndependentIdentity σ V F).toSubring F :=
     Subring.isIntegrallyClosedIn_iff.mpr fun f hf => fMemO hf _ fun a => a.2
-  refine isIntegralInProof_91 V _ (subringInProof_26 V F i) (subringInProof_26 V F i') (fun _ h => h.1.1) (fun _ h => h.1.1) (fun c hc => ?_) cDistinct_8 valuationBound_70 (fun b hb => ?_) hAlgebraMapNeZero_2 hVMembership_5 arch he heImpl h h'
+  refine isIntegralInProof_91 V _ (subringInProof_26 V F i) (subringInProof_26 V F i') (fun _ h => h.1.1) (fun _ h => h.1.1) (fun c hc => ?_) cDistinct_8 valuationBound_70 (fun b hb => ?_) argumentInProof_406 hVMembership_5 arch he heImpl h h'
   · rw [Algebra.algebraMap_eq_smul_one, ← map_one ι, ← mapSmulToAlgHomEq]; exact iffIsFractionRingInjective.mpr ((subgroupConditionMonomial 0).1.smul hc)
   obtain ⟨j, hj⟩ := existsIsIntegral (R' := subringInProof_26 V F i') (s := ι (X i) / ι (X i'))
     (subringIffMvPolynomial.mpr ⟨1, X i, (subgroupConditionMonomial _).1, (totalDegree_X i).le, by rw [pow_one]⟩) (fun a ha => by

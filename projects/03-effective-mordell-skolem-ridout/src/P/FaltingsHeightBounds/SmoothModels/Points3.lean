@@ -9,7 +9,7 @@ def PointsSpanCondition {O ι : Type} [CommRing O] {f : MvPolynomial ι O} (M : 
     ∀ e y, AlgebraMapHahnSeriesCondition M Q e y → y ≠ 0 ∧ eval₂ e y f = 0 ∧ Q ≫ M.space.hom = Spec.map (CommRingCat.ofHom e) ∧
       ∀ Q' y', AlgebraMapHahnSeriesCondition M Q' e y' → (Q' = Q ↔ ∃ t : F, y' = t • y)
 
-def PointsImpl : Prop := ∀ (O ι : Type) [CommRing O] (f : MvPolynomial ι O) (d₀ : ℕ) (M : IdealMvPolynomialSpaceProjData (Ideal.span {f})),
+def PointsHaveHomogeneousCoords : Prop := ∀ (O ι : Type) [CommRing O] (f : MvPolynomial ι O) (d₀ : ℕ) (M : IdealMvPolynomialSpaceProjData (Ideal.span {f})),
   f.IsHomogeneous d₀ → PointsSpanCondition M
 
 def IdealMvPolynomialBaseDenData : Prop := ∀ (O ι : Type) [CommRing O] (f : MvPolynomial ι O) (d₀ : ℕ) (M : IdealMvPolynomialSpaceProjData (Ideal.span {f})),
@@ -20,7 +20,7 @@ def IdealMvPolynomialBaseDenData : Prop := ∀ (O ι : Type) [CommRing O] (f : M
     ∃ g : M.space ⟶ M.space, ∀ (F : Type) [Field F] Q (e : O →+* F) y α, AlgebraMapHahnSeriesCondition M Q e y →
       (fun i => eval₂ e y (p α i)) ≠ 0 → AlgebraMapHahnSeriesCondition M (Q ≫ g.left) e fun i => eval₂ e y (p α i)
 
-theorem neron (hP : PointsImpl) (hM : IdealMvPolynomialBaseDenData) : MvPolynomialIdealCondition_5 := fun O ι _ f d₀ M hf =>
+theorem neron (hP : PointsHaveHomogeneousCoords) (hM : IdealMvPolynomialBaseDenData) : MvPolynomialIdealCondition_5 := fun O ι _ f d₀ M hf =>
   ⟨hP O ι f d₀ M hf, hM O ι f d₀ M hf (hP O ι f d₀ M hf)⟩
 
 end Arithmetic.AbelianHeights.SmoothPlaces.MvPolynomialIdealCondition_5

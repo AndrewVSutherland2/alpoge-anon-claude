@@ -50,7 +50,7 @@ def IsPullbackSpecCondition {E : Type} [Field E] [Algebra F E] {C' : SmoothCurve
 def CanonicalHeightWith (g n r : ℕ) (a b B : ℝ) : Prop := ∀ (F E : Type) [Field F] [NumberField F] [Field E]
   [NumberField E] [Algebra F E] (P : Pair F) (C' : SmoothCurve E) (p : C'.X ⟶ P.C.X) (x' : C'.Point) S,
   finrank ℚ F ≤ r → P.C.genus = g → P.Δ.card = n → P.degree = n → IsPullbackSpecCondition p → p x'.valuationLtOne_4 = P.x.valuationLtOne_4 →
-  P.PrimeIsDedekindDomainCondition S → ∀ m : ℕ, 0 < m → FieldInfinitePlaceCondition x' (p ⁻¹' P.Δ) m (m * finrank F E * bound S a b B)
+  P.IsGoodOutside S → ∀ m : ℕ, 0 < m → FieldInfinitePlaceCondition x' (p ⁻¹' P.Δ) m (m * finrank F E * bound S a b B)
 
 def NumberFieldSmoothCurveCondition_26 : Prop := ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F) (m : ℕ),
   (∀ x : C.Point, ∃ t, CoverXIdentityCondition x t ∧ Transcendental F t) ∧ ∀ t : C.field, Transcendental F t →

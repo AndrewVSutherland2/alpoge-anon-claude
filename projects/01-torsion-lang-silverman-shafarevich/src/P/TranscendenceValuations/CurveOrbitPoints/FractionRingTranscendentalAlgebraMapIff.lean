@@ -201,7 +201,7 @@ theorem cardLePow_31 {τ : Type} (t : Finset τ) (x : τ → Fin 3 → k) (hx : 
   obtain ⟨s, s1, s2⟩ := Finset.exists_subset_card_eq (not_le.1 n)
   choose v v' h1 h2 h3 using fun j : s => h j (s1 j.2)
   have u : ∀ {i j : s} {w : PlaceImpl k P.Φ}, w.AlgebraMapCondition_3 P.y (x i) → w.AlgebraMapCondition_3 P.y (x j) → i = j := fun a b =>
-    let ⟨c, e⟩ := b.isomorphicImpl a
+    let ⟨c, e⟩ := b.exists_eq_smul a
     Subtype.ext (hx _ _ c e)
   have c1 := Finset.card_image_of_injective Finset.univ (f := v) fun i j e => u (h2 i) (e ▸ h2 j)
   have c2 := Finset.card_image_of_injective Finset.univ (f := v') fun i j e => u (h3 i) (e ▸ h3 j)
@@ -247,7 +247,7 @@ theorem aevalEqZero_43 {τ : Type} {A : addSubmonoidInProof k 2} {r : ℕ} (hA :
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hw
     exact ((hvImpl j).aevalIff_9 hA).2 (h j j.2).1
   rw [Finset.card_image_of_injective (f := v) _ fun i j e => Subtype.ext
-    (((hvImpl j).isomorphicImpl (e ▸ hvImpl i)).elim (hx _ _)), ← P.fderivEqElim,
+    (((hvImpl j).exists_eq_smul (e ▸ hvImpl i)).elim (hx _ _)), ← P.fderivEqElim,
     Finset.card_univ, Fintype.card_coe] at h1
   exact ht.not_ge (by exact_mod_cast h1)
 

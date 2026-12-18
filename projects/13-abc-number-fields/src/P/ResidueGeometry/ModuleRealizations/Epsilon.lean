@@ -133,20 +133,20 @@ theorem powIdentity_17 (w : IsUnitRealZMODConditionCarrier p) (hw : w 0 = 0) : �
   revert hw
   refine Finsupp.induction w (fun _ => ⟨[], by simp, by rw [submoduleSubfieldEqZero]; exact realZMODCondition_4 _⟩) ?_
   intro l x f hl hx ih hw
-  have rEqZero : f 0 = 0 ∨ l = 0 := by
+  have argumentInProof_438 : f 0 = 0 ∨ l = 0 := by
     by_cases h : l = 0
     · exact .inr h
     · left
       simpa [Finsupp.single_apply, Ne.symm h] using hw
-  have hAlgebraMapNeZero : l ≠ 0 := by
+  have argumentInProof_405 : l ≠ 0 := by
     rintro rfl
     apply hx
     simpa [Finsupp.notMem_support_iff.1 hl] using hw
-  obtain ⟨u, hu, hc⟩ := ih (rEqZero.resolve_right hAlgebraMapNeZero)
+  obtain ⟨u, hu, hc⟩ := ih (argumentInProof_438.resolve_right argumentInProof_405)
   obtain ⟨L, hL⟩ := existsSubfield_3 (m := m) l x
   refine ⟨submoduleSubfieldSubfield_3 l L ++ u, fun y hy => ?_, ?_⟩
   · rcases List.mem_append.1 hy with h | h
-    · exact memMapMem hAlgebraMapNeZero L y h
+    · exact memMapMem argumentInProof_405 L y h
     · exact hu y h
   · rw [addIdentity_118]
     exact realZMODCondition_6 hL hc
@@ -385,7 +385,7 @@ def epsilonInProof_2 (w : IsUnitRealZMODConditionCarrier p) : Ω.F := @Classical
 
 omit [Fact p.Prime] in
 theorem hcAnd_2 {L : Type} [CompleteRankLattice L] {x x' : ℕ → L2Filtration L} {y : L2Filtration L}
-    (h : ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (x D) (x' D) (c / (p : ℝ) ^ D)) (h' : AtTopCondition_2 p x' y) :
+    (h : ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (x D) (x' D) (c / (p : ℝ) ^ D)) (h' : AtTopCondition_2 p x' y) :
         AtTopCondition_2 p x y := by
   obtain ⟨c, hc⟩ := h
   obtain ⟨c', hc'⟩ := h'
@@ -421,7 +421,7 @@ theorem epsilonIdentity (lim : PrimeSubfieldCondition_2) (hcg : SubmoduleSubfiel
     (realZMODConditionV (realZMODCondition (realZMODConditionGt g u)) (realZMODCondition_2 g hc)))
 
 theorem existsAtTopTor {a : ℕ} (ha : a ≠ 0) (t : (PrimeFieldClosure p)ˣ) (u : List (VectorModPow p m × PrimeFieldClosure p)) :
-    ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • atomSup_2 X u D)
+    ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • atomSup_2 X u D)
       (atomSup_2 X (submoduleSubfieldSubfield_5 a (t : PrimeFieldClosure p) u) D) (c / (p : ℝ) ^ D) := by
   have s₁ := (X.valuationBound_35 (subfieldInProof_42 u)).smul fun D i => subgroupSub ((X.nlImpl a).tor p D (adjoinRoot i t))
   rw [subfieldIdentity_16 a u] at s₁

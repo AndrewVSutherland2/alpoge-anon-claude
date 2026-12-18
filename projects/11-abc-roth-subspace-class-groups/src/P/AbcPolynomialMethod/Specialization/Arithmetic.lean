@@ -54,7 +54,7 @@ private theorem cardBound_98 (hQ : Arithmetic.V.EffectiveForm.NumberFieldQuotOfS
   have hS : 0 ≤ ∑ j, ht (c j) + ∑ l, ht (x l) :=
     add_nonneg (Finset.sum_nonneg fun j _ => valueNonneg_123 _)
         (Finset.sum_nonneg fun l _ => valueNonneg_123 _)
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hX : 0 ≤ Real.log 2 + G g * (1 + (∑ j, ht (c j) + ∑ l, ht (x l))) + g * ht ϑ := by
     positivity
   calc ∑ i ∈ Finset.range (P.natDegree + 1),
@@ -109,7 +109,7 @@ theorem derivationLeMul {F : Type} [Field F] [NumberField F] {G : ℕ → ℕ}
   have encodeInProof_10 := mul_le_mul_of_nonneg_left hA hG0Impl
   have hD' := derivationLeCard hQ hD c x
   have hR := cardBound_98 hQ hP c x ϑ
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
   have hMulEqMulLeMulOfNonnegLeft_7 : (g : ℝ) * ht ϑ ≤ g * (g * J) := mul_le_mul_of_nonneg_left hValuePos_4 hg0

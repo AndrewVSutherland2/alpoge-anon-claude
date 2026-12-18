@@ -23,7 +23,7 @@ structure GroundMvPolynomialMonicDownData (L : GroundImpl) (δ n : ℕ) (u₀ : 
     (Φ : (MvPolynomial (Fin G) AlgebraicClosureCarrier)[X]) : Prop where
   monic : Φ.Monic
   degree : Φ.natDegree ≤ δ
-  fueterPolyaConjectureStatement : CoeffIsIntegralCondition L l ∧ ∀ i, CoeffIsIntegralCondition L (Φ.coeff i)
+  integral : CoeffIsIntegralCondition L l ∧ ∀ i, CoeffIsIntegralCondition L (Φ.coeff i)
   leading : IsIntegralCondition_2 (derivationInProof_2 u₀ l) n
   simple : ∃ a b r, (∀ i, CoeffIsIntegralCondition L (coeff a i) ∧ CoeffIsIntegralCondition L (coeff b i)) ∧ a * Φ + b * derivative Φ = C r ∧
     IsIntegralCondition_2 (derivationInProof_2 u₀ r) n
@@ -44,7 +44,7 @@ def valueImpl {F : Type} [Field F] (φ : F) (x : Fin g → F) (χ : F →+* ℂ)
   χ φ * (Matrix.of fun k j => D k (χ (x j))).det
 
 structure GroundIsIntegralAlgebraMapDownData (L : GroundImpl) (m : ℕ) {J : Type} [Fintype J] (θ θ' : J → AlgebraicClosureCarrier) : Prop where
-  fueterPolyaConjectureStatement : ∀ j, θ j ∈ L ∧ IsIntegral ℤ (θ j) ∧ IsIntegral ℤ (m * θ' j)
+  integral : ∀ j, θ j ∈ L ∧ IsIntegral ℤ (θ j) ∧ IsIntegral ℤ (m * θ' j)
   one : ∑ j, θ j * θ' j = 1
   zero : ∀ σ : ℂ ≃+* ℂ, ¬ArithmeticAbelianHeightsCondition_2 σ L → ∑ j, σ (algebraMap AlgebraicClosureCarrier ℂ (θ j)) * algebraMap AlgebraicClosureCarrier ℂ (θ' j) = 0
 

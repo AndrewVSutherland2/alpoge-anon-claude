@@ -245,7 +245,7 @@ theorem icoPolynomialNeZero : CharZeroHahnSeriesCondition := by
   set M := derivationMvPolynomial_5 K N * Q - N * derivationMvPolynomial_5 K Q with hMdImpl
   set BallSigCondition := icoInProof_4 A p x
   set CardBallCondition := icoInProof_3 A B p x
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h
     have h3 : f.coeff 3 = 1 := by
       rw [hf]
@@ -259,7 +259,7 @@ theorem icoPolynomialNeZero : CharZeroHahnSeriesCondition := by
       ratFuncLaurentSeries K W / ratFuncLaurentSeries K Q ^ 2 := polynomialIdentity_118 N Q hAevalGtElim
   have hq := valueNeZero_446 hAevalGtElim
   have hw := valueNeZero_446 hPolynomialGtAlgebraMap
-  have hfq := valueNeZero_446 rEqZero
+  have hfq := valueNeZero_446 argumentInProof_438
   unfold RatFuncRatFuncCondition at H
   rw [← hI, ← frameInProof_4, ← hPowLeA_2, ← hPolynomialIdentity_6, hderImpl, ← polynomialEqRatFunc_2, ← polynomialEqRatFunc_2] at H
   have hP : f * W ^ 2 = Q * (N ^ 3 + Polynomial.C BallSigCondition * N * Q ^ 2 + Polynomial.C CardBallCondition * Q ^ 3) := by
@@ -289,7 +289,7 @@ theorem icoPolynomialNeZero : CharZeroHahnSeriesCondition := by
     exact valueNeZero_446 h2'
   rw [← hI]
   unfold ratFunc_33
-  rw [← hPolynomialIdentity_6, polynomialIdentity_118 M (f * W) (mul_ne_zero rEqZero hPolynomialGtAlgebraMap), ← hf']
+  rw [← hPolynomialIdentity_6, polynomialIdentity_118 M (f * W) (mul_ne_zero argumentInProof_438 hPolynomialGtAlgebraMap), ← hf']
   simp only [← polynomialEqRatFunc_2, ← polynomialEqRatFunc]
   simp only [map_mul, map_add, map_sub, map_pow, map_ofNat] at hT
   simp only [map_mul, map_add, map_pow] at hPi

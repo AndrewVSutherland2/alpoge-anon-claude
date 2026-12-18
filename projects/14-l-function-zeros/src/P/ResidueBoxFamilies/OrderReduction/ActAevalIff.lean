@@ -29,9 +29,9 @@ theorem toFunInvFunMap_3 {A B Y : Type} [Fintype A] [Fintype B] [Fintype Y] {f :
       right_inv := fun a => rfl }
   rw [Nat.card_congr e, Fintype.card_prod, Fintype.card_prod, ← mul_assoc, hf s]
 
-theorem actComapSubmodule {act : Γ → Δ → Γ} {act' : Γ' → Δ → Γ'} {ξ : FamImpl w Γ} {y : FamImpl w Δ} {δ : ℝ}
+theorem actComap {act : Γ → Δ → Γ} {act' : Γ' → Δ → Γ'} {ξ : FamImpl w Γ} {y : FamImpl w Δ} {δ : ℝ}
     (h : Le act ξ y δ) {f : Γ' → Γ} (hf : SubmoduleCondition_3 f) (hbij : ∀ d, Function.Bijective fun a => act' a d)
-    (hcomm : ∀ a d, f (act' a d) = act (f a) d) : Le act' (comapSubmodule f hf ξ) y δ := by
+    (hcomm : ∀ a d, f (act' a d) = act (f a) d) : Le act' (comap f hf ξ) y δ := by
   refine ⟨hbij, fun A X modInProof => ?_⟩
   have hU : IsUniformLocal fun o => (f (A o), X o) := IsUniformLocal.comp modInProof (toFunInvFunMap_3 (Y := Δ) hf)
   have h3 := h.2 (fun o => f (A o)) X hU

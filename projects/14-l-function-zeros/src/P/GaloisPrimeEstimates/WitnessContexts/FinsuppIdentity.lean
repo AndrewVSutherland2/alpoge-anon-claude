@@ -8,8 +8,8 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.PiCongrLeftPiEquivPiSubtypeProdTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.PiCongrLeftPiEquivPiSubtypeProdTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {c c₂ cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -45,4 +45,4 @@ theorem finsuppIdentity (U : NeZeroLeRflOfApplyCtxData w c c₂ cF sc g σ iA tA
   obtain ⟨E, hE, hI⟩ := ArithmeticProofFramework.ResidueGeometry.isRatLeSqrt (κ → expIdentity w.D ω) (letIInProof_12 U).1
   exact ⟨fun α o => E o α, indepIff.2 ⟨letIInProof_12 U, hE, hI.symm⟩⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.PiCongrLeftPiEquivPiSubtypeProdTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.PiCongrLeftPiEquivPiSubtypeProdTheory

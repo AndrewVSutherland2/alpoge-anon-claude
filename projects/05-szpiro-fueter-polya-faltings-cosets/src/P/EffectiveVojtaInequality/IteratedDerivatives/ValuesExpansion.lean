@@ -150,10 +150,10 @@ theorem matrixDetBound {𝒮 : UltrafilterTendstoTendstoCharZero} (X : FieldChar
   haveI : Finite {f : Fin r → X.K // ∀ k, f k ∈ Φ ∧ X.CharZeroCondition_4 i w (f k)} :=
     Finite.of_injective (fun f k => (⟨f.1 k, (f.2 k).1⟩ : Φ)) fun f g h =>
       Subtype.ext (funext fun k => congrArg Subtype.val (congrFun h k))
-  obtain ⟨pairIdentity, rEqZero, hj0⟩ := hex
-  haveI : Nonempty {f : Fin r → X.K // ∀ k, f k ∈ Φ ∧ X.CharZeroCondition_4 i w (f k)} := ⟨⟨pairIdentity, rEqZero⟩⟩
+  obtain ⟨pairIdentity, argumentInProof_438, hj0⟩ := hex
+  haveI : Nonempty {f : Fin r → X.K // ∀ k, f k ∈ Φ ∧ X.CharZeroCondition_4 i w (f k)} := ⟨⟨pairIdentity, argumentInProof_438⟩⟩
   have hle : ∀ f, m f ≤ ⨆ f, m f := fun f => le_ciSup (Set.finite_range m).bddAbove f
-  have hpos : 0 < ⨆ f, m f := (valuePos_44 w (hvalImpl pairIdentity (fun k => (rEqZero k).1) hj0)).trans_le (hle ⟨pairIdentity, rEqZero⟩)
+  have hpos : 0 < ⨆ f, m f := (valuePos_44 w (hvalImpl pairIdentity (fun k => (argumentInProof_438 k).1) hj0)).trans_le (hle ⟨pairIdentity, argumentInProof_438⟩)
   obtain ⟨f1, hf1⟩ := exists_eq_ciSup_of_finite (f := m)
   refine ⟨hpos, ⟨f1.1, f1.2, fun h => ?_, hf1.symm⟩, fun f hf => hle ⟨f, hf⟩⟩
   rw [← hf1] at hpos

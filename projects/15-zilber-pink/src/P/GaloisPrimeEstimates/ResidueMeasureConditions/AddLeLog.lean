@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -193,7 +193,7 @@ theorem addLeLog_3 {N R T β G k ε δ algebraMapInProof : ℝ} (hN : 1 ≤ N) (
     nlinarith
   have infinitePlaceInProof_41 : 2 * (N * (algebraMapInProof * R + 2)) / δ = 2 * (N * (algebraMapInProof * R + 2)) * (N * T ^ 5) := by
     rw [hδ]; field_simp
-  have differentiableOnEqExp : Real.log (2 * (N * (algebraMapInProof * R + 2)) / δ) ≤ 2 * (N * (algebraMapInProof * R + 2)) * (N * T ^ 5) := by
+  have argumentInProof_397 : Real.log (2 * (N * (algebraMapInProof * R + 2)) / δ) ≤ 2 * (N * (algebraMapInProof * R + 2)) * (N * T ^ 5) := by
     rw [infinitePlaceInProof_41]
     have hpos : 0 < 2 * (N * (algebraMapInProof * R + 2)) * (N * T ^ 5) := by positivity
     have := Real.log_le_sub_one_of_pos hpos
@@ -203,7 +203,7 @@ theorem addLeLog_3 {N R T β G k ε δ algebraMapInProof : ℝ} (hN : 1 ≤ N) (
     have hc : 0 ≤ 2 * N * algebraMapInProof * (N * (algebraMapInProof * R + 2)) := by positivity
     calc 2 * N * algebraMapInProof * (N * (algebraMapInProof * R + 2)) * Real.log (2 * (N * (algebraMapInProof * R + 2)) / δ)
         ≤ 2 * N * algebraMapInProof * (N * (algebraMapInProof * R + 2)) * (2 * (N * (algebraMapInProof * R + 2)) * (N * T ^ 5)) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp hc
+          mul_le_mul_of_nonneg_left argumentInProof_397 hc
       _ = 4 * N ^ 2 * T ^ 5 * algebraMapInProof * (N * (algebraMapInProof * R + 2)) ^ 2 := by ring
       _ ≤ 4 * N ^ 2 * T ^ 5 * T * (3 * (N * R * T)) ^ 2 := by gcongr
       _ = 36 * (N ^ 4 * R ^ 2 * T ^ 8) := by ring
@@ -259,4 +259,4 @@ theorem addLeLog_3 {N R T β G k ε δ algebraMapInProof : ℝ} (hN : 1 ≤ N) (
     _ ≤ 4 * algebraMapInProof * (ε * √(k * N)) + 4 * algebraMapInProof * (1 / T) * √(k * N) := by linarith
     _ = 4 * algebraMapInProof * (ε + 1 / T) * √(k * N) := by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

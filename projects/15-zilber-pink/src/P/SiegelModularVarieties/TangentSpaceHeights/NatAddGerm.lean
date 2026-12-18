@@ -56,26 +56,26 @@ theorem spanBoundIdentity {T : Pt (g + r)} (h : T.IsSymm) (c : toLexInProof g M)
   simp only [tendstoGtAtTop_2, inrInl_20, add_zero]
   rfl
 
-def constantCoeffEqAlgebraMap (T Δ : Pt (g + r)) (S : Pt r) (s : ℂ) : Pt (g + r) := T + s • Δ + s ^ 2 • distBound_6 g S
-theorem addIdentity_332 (T Δ : Pt (g + r)) (s : ℂ) : constantCoeffEqAlgebraMap T Δ 0 s = T + s • Δ := by simp [constantCoeffEqAlgebraMap, distBound_6]
-theorem distBoundIdentity_7 (T : Pt (g + r)) (S : Pt r) : constantCoeffEqAlgebraMap T 0 S 1 = T + distBound_6 g S := by simp [constantCoeffEqAlgebraMap]
+def constantCoeffEqAlgebraMap (T Δ : Pt (g + r)) (S : Pt r) (s : ℂ) : Pt (g + r) := T + s • Δ + s ^ 2 • lowerRightBlock g S
+theorem addIdentity_332 (T Δ : Pt (g + r)) (s : ℂ) : constantCoeffEqAlgebraMap T Δ 0 s = T + s • Δ := by simp [constantCoeffEqAlgebraMap, lowerRightBlock]
+theorem distBoundIdentity_7 (T : Pt (g + r)) (S : Pt r) : constantCoeffEqAlgebraMap T 0 S 1 = T + lowerRightBlock g S := by simp [constantCoeffEqAlgebraMap]
 theorem tIdentity (T Δ : Pt (g + r)) (S : Pt r) : constantCoeffEqAlgebraMap T Δ S 0 = T := by simp [constantCoeffEqAlgebraMap]
-theorem differentiableOnGtBall {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ detEqUniv g r) (hΔ : Δ.IsSymm) (h0 : rankLeMinpoly Δ = 0) (hS : S.IsSymm) (s : ℂ) :
-    constantCoeffEqAlgebraMap T Δ S s ∈ detEqUniv g r ∧ ∀ o (c : toLexInProof g M), OptimalSubvarieties.co M (constantCoeffEqAlgebraMap T Δ S s) (o, c) =
+theorem differentiableOnGtBall {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ upperLeftSiegelDomain g r) (hΔ : Δ.IsSymm) (h0 : rankLeMinpoly Δ = 0) (hS : S.IsSymm) (s : ℂ) :
+    constantCoeffEqAlgebraMap T Δ S s ∈ upperLeftSiegelDomain g r ∧ ∀ o (c : toLexInProof g M), OptimalSubvarieties.co M (constantCoeffEqAlgebraMap T Δ S s) (o, c) =
       tendstoGtAtTop_2 M (rankLeMinpoly T) c (valueNonpos T o + s • valueNonpos Δ o) * ex (oneIdentity_25 T o + s * oneIdentity_25 Δ o + s ^ 2 * atTopElim S o) := by
   have a0 : (constantCoeffEqAlgebraMap T Δ S s).IsSymm := (hT.1.add (hΔ.smul s)).add
     (((IsSymm.fromBlocks isSymm_zero transpose_zero hS).submatrix _).smul _)
   have a1 : rankLeMinpoly (constantCoeffEqAlgebraMap T Δ S s) = rankLeMinpoly T := by
     ext i j
     have : Δ (Fin.castAdd r i) (Fin.castAdd r j) = 0 := congrFun (congrFun h0 i) j
-    simp [rankLeMinpoly, constantCoeffEqAlgebraMap, distBound_6, this]
+    simp [rankLeMinpoly, constantCoeffEqAlgebraMap, lowerRightBlock, this]
   have a2 : zzImpl (constantCoeffEqAlgebraMap T Δ S s) = zzImpl T + s • zzImpl Δ := by
     ext i j
-    simp [zzImpl, constantCoeffEqAlgebraMap, distBound_6]
+    simp [zzImpl, constantCoeffEqAlgebraMap, lowerRightBlock]
   have a3 : (constantCoeffEqAlgebraMap T Δ S s).submatrix (Fin.natAdd g) (Fin.natAdd g) = T.submatrix (Fin.natAdd g) (Fin.natAdd g) +
       s • Δ.submatrix (Fin.natAdd g) (Fin.natAdd g) + s ^ 2 • S := by
     ext i j
-    simp [constantCoeffEqAlgebraMap, distBound_6]
+    simp [constantCoeffEqAlgebraMap, lowerRightBlock]
   refine ⟨⟨a0, (show rankLeMinpoly _ ∈ pNeEval g from a1.symm ▸ hT.2)⟩, fun o c => ?_⟩
   rw [addIdentity_11 a0, a1, valueNonpos, a2, oneIdentity_25, a3]
   simp only [valueNonpos, oneIdentity_25, atTopElim, add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul, add_div, mul_div_assoc]
@@ -192,7 +192,7 @@ def genIdentity {X : Type} (c₀ : Ox r → toLexInProof g M) (e : X → Ox r �
   Sum.elim (fun p => OptimalSubvarieties.co M T p / OptimalSubvarieties.co M T (p.1, c₀ p.1)) fun χ => ∏ o, OptimalSubvarieties.co M T (o, c₀ o) ^ e χ o
 def PpImpl (𝔲 : Sub r) (e : Ox r → ℤ) : Prop := ∑ o, e o = 0 ∧ ∀ S ∈ 𝔲, ∑ o, (e o : ℚ) * o.elim 0 (idealSpan_2 S) = 0
 def SubringContainsSpecialLinear_3 : Prop := ∀ g r M (𝔲 : Sub r) (D : distLeAdd g r M 𝔲) (E : snocLast) V (c₀ : Ox r → toLexInProof g M),
-  F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 D.θ E) V → ∃ (e : Fin D.n → Ox r → ℤ)
+  F.ClosedImpl (upperLeftSiegelDomain g r) (F.mvPolynomialIsHomogeneous_3 D.θ E) V → ∃ (e : Fin D.n → Ox r → ℤ)
     (𝒢 : Set (MvPolynomial (elimAddCases g r M ⊕ Fin D.n) E.toSubfield)), (∀ i, PpImpl 𝔲 (e i)) ∧ ∀ T ∈ V,
     (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → (∀ f ∈ 𝒢, aeval (genIdentity c₀ e T) f = 0) ∧ ∀ (Δ : Pt (g + r)) (S : Pt r), Δ.IsSymm →
       rankLeMinpoly Δ = 0 → S.IsSymm → MetricBallCondition_4 𝔲 V T → (∀ f ∈ 𝒢, ∀ᶠ s in 𝓝 (0 : ℂ), aeval (genIdentity c₀ e (constantCoeffEqAlgebraMap T Δ S s)) f = 0) →

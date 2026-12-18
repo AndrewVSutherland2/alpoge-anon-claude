@@ -11,7 +11,7 @@ open Polynomial.Bivariate (swap)
 
 abbrev AlgebraicNumbersImpl : Type := AlgebraicClosure ℚ
 
-section Curves
+section CurvesImpl
 variable {L : Type} [Field L]
 
 def ev (G : L[X][X]) (z : L × L) : L := evalEval z.1 z.2 G
@@ -47,7 +47,7 @@ theorem addIffSplits (G : L[X][X]) (n : ℕ) (v : L) : DisjointSubgroupEquivCond
 def polynomialMvPolynomial_2 {r : ℕ} (v : AbsoluteValue L ℝ) (M : Matrix (Fin r) (Fin r) L) : ℝ :=
   ∑ i, Real.log (⨆ l, v (M i l)) - Real.log (v M.det)
 
-end Curves
+end CurvesImpl
 
 section primeAlgebraicNumbers
 variable {K L : Type} [Field K] [Field L] [NumberField L]

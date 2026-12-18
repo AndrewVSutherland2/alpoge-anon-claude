@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.PowIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.NormBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -104,4 +104,4 @@ theorem integralEqMul_3 (x : ℝ) (hx : 2 ≤ x) (u : ℝ) (hu : 0 < u) :
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

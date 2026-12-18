@@ -173,7 +173,7 @@ theorem matrixLeB_2 (g : Matrix (Fin 2) (Fin 2) K) (A : ℕ → M.Sub Unit) (T :
     {B : M.Sub (Fin e')}
     (h : ∀ i < e, ∀ w, (fun _ => w) ∈ (A i).1 → inlIdentity e' (T (linearIndependentMemSubmodule g e i)) w ∈ B.1) :
     (maximalIdealMembership g A e).map (matrixInProof_279 T e e') ≤ B := by
-  rw [maximalIdealMembership, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  rw [maximalIdealMembership, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
   intro x hx
   rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity, arithmeticActionEqInlIdentity_2, map_sum]
   refine B.1.sum_mem fun i _ => ?_
@@ -223,7 +223,7 @@ theorem rangeNatDegreeLe {a : GradedFamily M} (h : a.FamIsSaturatedCondition) {u
     simp only [polyMulMatrix, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
     conv_lhs => rw [u.as_sum_range_C_mul_X_pow]
     simp only [Finset.sum_mul, finsetSum_coeff, mul_assoc, coeff_C_mul]
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
   intro x hx
   rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, hdec, arithmeticActionIdentity_44]
   refine (a e').1.sum_mem fun k hk => ?_

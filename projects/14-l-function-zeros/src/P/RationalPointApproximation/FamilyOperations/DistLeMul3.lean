@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.RationalPointApproximation.FamilyOperations.DistLeDisjoint
 public import P.GaloisGaussianGeometry.MassAdditivity.EEqMass
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero

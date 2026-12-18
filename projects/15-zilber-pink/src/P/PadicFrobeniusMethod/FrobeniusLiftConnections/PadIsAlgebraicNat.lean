@@ -23,7 +23,7 @@ structure CardSubMembershipCondition : Prop where
   sec : FrobeniusLifts.ValuationConditionSubCondition
   etaleLamExistsMatrix : IsUnitDetCondition
   sIdentity_11 : IdealSpanCondition_7
-  fixedFieldMemIcc : ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k → ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ artinLSeriesFilter D β ∧
+  fixedFieldMemIcc : ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k → ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ FixesCentralizer D β ∧
     addSubgroupLam a β x k (algebraicIndependentEqZero α e.c)
   weierstrassPIdentity : IsRegular e.G₀.det ∧ ∃ g, e.G₀ = derivationSubmodule p e.H e.μ _ * g
   one : ∀ a ∈ e.𝒜 3, ∀ i f, OverSpecOpensData a i f → ∃ r, ¬ (p : a.R) ∣ r ∧ ∀ x y E, a.subringInProof_3 x y E → IsUnit (x r) → U1Impl e y
@@ -141,7 +141,7 @@ theorem algIdentity (t : CardSubMembershipCondition e) (m : a ∈ e.𝒜 3) (co 
   obtain ⟨b, m', η, lc⟩ := e.F.loc 3 a m _ oneLeMulOfOneLeOfOneLe_3
   have un := lc.2.1
   rw [map_mul, map_mul, IsUnit.mul_iff, IsUnit.mul_iff] at un
-  have totalDegreeIffEval : ∀ x k, submoduleInProof_28 b x k → submoduleInProof_28 a (x.comp η) k := fun x k ⟨d, α, c, u, E, o, q⟩ => ⟨d, α, c, u, E, statement_eq_proof_type m' lc.1.2 o, q⟩
+  have totalDegreeIffEval : ∀ x k, submoduleInProof_28 b x k → submoduleInProof_28 a (x.comp η) k := fun x k ⟨d, α, c, u, E, o, q⟩ => ⟨d, α, c, u, E, point_comp_of_over_one m' lc.1.2 o, q⟩
   obtain ⟨s, F, s1, s2, s3Impl, s4Impl⟩ := sc _ η primrecEqAdd un.1 fun z n => (den m' z n).imp fun x u => ⟨⟨u.1.imp (totalDegreeIffEval x), un.2.2.map x⟩, u.2⟩
   have := b.tendstoGtCompletion
   have idealValuationSubring := Ideal.mem_span_singleton_self (p : b.R)
@@ -199,7 +199,7 @@ theorem algIdentity (t : CardSubMembershipCondition e) (m : a ∈ e.𝒜 3) (co 
     rwa [v2, smul_mulVec, L.matrixMapSmulEq, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_comm (p : b.R)] at this))
   have morSubalgebraEndGt : ∀ (d : KillKillData b.R) (j : ℕ) (M : FlipCondition e.s.N b.R), ((p : b.R) ^ j • M).map d = (p : b.R) ^ j • M.map d := fun d j M =>
     Matrix.ext fun _ _ => by simp
-  obtain ⟨-, zilberPinkConjectureEqToL, -, -, -, hInlIdentity_10⟩ := e.idealEqLog p _ _ _ hp (coeffIffRange m)
+  obtain ⟨-, argumentInProof_167, -, -, -, hInlIdentity_10⟩ := e.idealEqLog p _ _ _ hp (coeffIffRange m)
   have ijImpl := (hInlIdentity_10 _ η _ ⟨primrecEqAdd, lc.2.1, lc.2.2.2.1, fun z => let ⟨r, k, q⟩ := lc.2.2.1 z; ⟨k, r, q⟩⟩).2.1
   have autInProof := (e.idealEqLog p _ _ _ hp (coeffIffRange m')).2.1
   obtain ⟨x₁, ⟨k₁, o₁⟩, -⟩ := den m' 1 (adjoinMembership_2 m').not_dvd_one

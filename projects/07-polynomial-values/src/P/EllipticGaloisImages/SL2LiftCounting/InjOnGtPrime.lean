@@ -26,11 +26,11 @@ theorem zModIdentity_178 {p : ℕ} [Fact p.Prime] (c₀ : ZMod p) {l : ℕ} (hl 
 theorem coprimeInProof_6 {p : ℕ} (hp : p.Prime) {c₀ : ZMod p} (hc₀ : c₀ ≠ 0) {l : ℕ}
     (hl : l.Prime) (hplImpl : p < l) : p.Coprime (polynomialMvPolynomial_7 p c₀ l * l) := by
   have := Fact.mk hp
-  have hAlgebraMapNeZero : (l : ZMod p) ≠ 0 := by
+  have argumentInProof_405 : (l : ZMod p) ≠ 0 := by
     rw [Ne, ZMod.natCast_eq_zero_iff]
     intro h
     exact hplImpl.ne ((Nat.prime_dvd_prime_iff_eq hp hl).1 h)
-  rw [hp.coprime_iff_not_dvd, ← ZMod.natCast_eq_zero_iff, zModIdentity_178 c₀ hAlgebraMapNeZero]
+  rw [hp.coprime_iff_not_dvd, ← ZMod.natCast_eq_zero_iff, zModIdentity_178 c₀ argumentInProof_405]
   exact hc₀
 
 theorem injOnGtPrime {p : ℕ} [NeZero p] (c₀ : ZMod p) :

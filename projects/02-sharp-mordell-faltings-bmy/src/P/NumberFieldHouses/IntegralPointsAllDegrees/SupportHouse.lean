@@ -37,7 +37,7 @@ theorem logPos_12 (x : F) :
     rw [Ideal.absNorm_eq_zero_iff] at h
     rw [h, Ideal.mem_bot] at hbIImpl
     exact hb0Impl hbIImpl
-  have differentiableOnEqExp : Arithmetic.F.normFinrank b = Real.log (Ideal.absNorm I : ℝ) + Real.log (Ideal.absNorm B : ℝ) := by
+  have argumentInProof_397 : Arithmetic.F.normFinrank b = Real.log (Ideal.absNorm I : ℝ) + Real.log (Ideal.absNorm B : ℝ) := by
     rw [Arithmetic.F.normFinrank, ← Real.log_mul (by exact_mod_cast hI0) (by exact_mod_cast hB0)]
     congr 1
     rw [← Nat.cast_mul, ← map_mul, ← hB, Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs]

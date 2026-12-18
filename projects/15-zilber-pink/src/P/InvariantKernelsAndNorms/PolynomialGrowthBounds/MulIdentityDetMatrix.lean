@@ -17,20 +17,20 @@ open PureShimura.N.AddEqOfEqSubTransposePowTheory (subalgebraInProof_14)
 open MvPolynomial (eval aeval IsHomogeneous)
 open SiegelModularVarieties.IntegralClosureBounds
 variable {D : Dt} {M k w j : ℕ} {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} {Γ : Subgroup (memPts D.n)} {κ : Type}
-theorem mulIdentityDetMatrix (ch : N.EqvSymCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (bp : MvPolynomialTopCondition_35)
+theorem mulIdentityDetMatrix (ch : N.EqvSymCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (bp : MvPolynomialTopCondition_35)
     (fs : FixedLocusForms.SubringMatrixCondition_4) (mulIdentity_28 : MvPolynomialTopCondition_64) (valueEqZero_48 : ContainsSpecialLinearCondition_2) (detMatrix : MatrixSubringCondition_2) (pr : ClosureRangeCondition) : MvPolynomialSubringCondition_14 := by
   intro w₀ p₀ D₀ y₀ t₀ isUnitComap n
   obtain ⟨c₁, H₁⟩ := bp n
   obtain ⟨c₂, H₂⟩ := mulIdentity_28 n
   obtain ⟨c₃, H₃⟩ := detMatrix D₀ isUnitComap.existsMvPolynomialIdeal.1 n
   obtain ⟨j, hj⟩ := Nat.exists_eq_add_one_of_ne_zero (mul_pos p₀ c₂.succ_pos).ne'
-  have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval (j.le_succ.trans hj.ge)
+  have argumentInProof_314 := PureShimuraBounds.SizeBounds.SizeBoundAt.differentiableOnGtEval (j.le_succ.trans hj.ge)
   obtain ⟨e, he⟩ : PureShimuraBounds.SizeBounds.PbImpl fun W => W ^ c₁ * (j + 1) + W ^ c₃ * (W ^ n ^ 2 * (W ^ c₁ * (j + 1) + 1) ^ n) := .subringLinearMap <| show PbImpl _ from by pb
   refine ⟨e, (), trivial, fun D ι X t siImpl hn toAffinePoint _ M p d => ?_⟩
   obtain ⟨c, -⟩ := addBound_2 D
-  obtain ⟨w, r₁, finsuppStrictBound, w1Impl, z₁, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 M p d
-  obtain ⟨s, s1, -, -, s2⟩ := existsSubringUniv lv fs p d finsuppStrictBound f₁ b₁
-  replace H₂ := H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 M w s p d finsuppStrictBound s1 (fun k f => s2 M k f p) (w * (j + 1)) (by
+  obtain ⟨w, r₁, argumentInProof_399, w1Impl, z₁, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 M p d
+  obtain ⟨s, s1, -, -, s2⟩ := existsSubringUniv lv fs p d argumentInProof_399 f₁ b₁
+  replace H₂ := H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 M w s p d argumentInProof_399 s1 (fun k f => s2 M k f p) (w * (j + 1)) (by
     rw [← hj, mul_comm]; exact Nat.mul_le_mul_left _ (c₂.le_succ.trans (Nat.le_mul_of_pos_left _ p₀)))
   replace H₃ := fun M' k n f p (a : ∀ i, D.subringInProof_4 M' k (f i)) => H₃ D ι X _ _ k n f siImpl hn toAffinePoint (maxIdentity lv p) fun i => subMembership_6 (a i)
   replace he := he (X + M + 2) (by omega)

@@ -133,7 +133,7 @@ private lemma supportCoeffLeSize_3 (N : SizeSizeZeroSizeOneSizeZeroData R) (w : 
     (MvPolynomial.C r) ≤ N.size r * w 0 := by
   rw [MvPolynomial.C_apply]; exact supportCoeffLeSize_2 N w 0 r
 
-private def SizeSizeZeroSizeOneSizeZeroData.lift (N : SizeSizeZeroSizeOneSizeZeroData R) (w : (σ →₀ ℕ) → ℕ) (finsuppStrictBound : w 0 ≤ 1) (hw : ∀ a b, w (a +
+private def SizeSizeZeroSizeOneSizeZeroData.lift (N : SizeSizeZeroSizeOneSizeZeroData R) (w : (σ →₀ ℕ) → ℕ) (argumentInProof_399 : w 0 ≤ 1) (hw : ∀ a b, w (a +
     b) ≤ w a * w b) :
     SizeSizeZeroSizeOneSizeZeroData (MvPolynomial σ R) where
   size := supportCoeff_34 N.size w
@@ -143,7 +143,7 @@ private def SizeSizeZeroSizeOneSizeZeroData.lift (N : SizeSizeZeroSizeOneSizeZer
   sizeIdentity := supportCoeffBound_55 N w hw
   size_one := by
     rw [← MvPolynomial.C_1]
-    exact (supportCoeffLeSize_3 N w 1).trans (by simpa using Nat.mul_le_mul N.size_one finsuppStrictBound)
+    exact (supportCoeffLeSize_3 N w 1).trans (by simpa using Nat.mul_le_mul N.size_one argumentInProof_399)
 
 private def sumInProof_16 (t : ℕ) (a : σ →₀ ℕ) : ℕ := t ^ (a.sum fun _ e => e)
 

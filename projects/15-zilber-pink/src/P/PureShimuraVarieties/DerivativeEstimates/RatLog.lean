@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 import P.PureShimuraVarieties.AdelicGaloisAction.ProdGt
 import P.PureShimuraVarieties.DerivativeEstimates.ArithmeticActionIdentity
 
@@ -11,7 +11,7 @@ open W (IsStarProjectionCondition TrdegOverCondition_2)
 variable {D : Dt}
 
 theorem matrixIdentity_424 {X : FlipCondition D.n ℝ} (h : X ∈ prodGt D.L ℝ) : Xᵀ * matrixInProof_17 D.L D.y₀ = matrixInProof_17 D.L D.y₀ * X := by
-  have k : Xᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * X := mvPolynomialIdentity_4 fun u v => by
+  have k : Xᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * X := mvPolynomialIdentity_4 fun u v => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentityMulAssocEq h]
   have c : Commute X (ad D.L ℝ D.y₀) := mvPolynomialIff_2.1 h _
   have c' : X * matrixInProof_21 D.L D.y₀ = matrixInProof_21 D.L D.y₀ * X := (Commute.one_right X).add_right ((c.pow_right 2).smul_right (2 : ℝ))
@@ -25,7 +25,7 @@ theorem rIdentity_11 {Q T : FlipCondition D.n ℝ} (h : Q.PosDef) (s : Tᵀ * Q 
     det_one, one_mul, det_diagonal, Finset.prod_eq_zero_iff] at z
   obtain ⟨i, -, a⟩ := z
   exact ⟨_, sub_eq_zero.1 a⟩
-theorem finrankIff (s : IsStarProjectionCondition D) (b : ContainsSpecialLinearImpl D) : ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : IsTotallyReal K) (ρ : K →+* FlipCondition D.n ℚ),
+theorem finrankIff (s : IsStarProjectionCondition D) (b : HasNonscalarCommutant D) : ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : IsTotallyReal K) (ρ : K →+* FlipCondition D.n ℚ),
     1 < finrank ℚ K ∧ ∀ ω, ω ∈ TrdegOverCondition_2 D ↔ ∃ x, ρ x = ω := by
   have : Nonempty (Fin D.n) := (Function.ne_iff.1 s.1).nonempty
   have f : IsField (prodGt D.L ℚ) := ⟨exists_pair_ne _, fun x y => Subtype.ext (mulIdentity_40 D.mem x.2 y.2), fun {a} h =>

@@ -7,9 +7,9 @@ noncomputable section
 namespace PureShimura.HeckeFrobenius.Q
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.IntegralExpansions
 open PureShimura.HeckeFrobenius.P hiding mvPolynomialInProof_3
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff mapMatrixIdentity_8 expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym matrixEqZero_4 subMembershipLePow)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ContainsSpecialLinearImpl idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
 variable {D : Dt} {p d M N j e : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {g g' : T.G}
   {γ γ' : memPts D.n} {A : Subgroup T.G} {x x' : T.X} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ} {E : FlipCondition D.n ℂ} {c y y' : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n}
 
@@ -27,7 +27,7 @@ theorem existsMvPowerSeriesMatrix {I τ} (c : OverValuationCondition m V x I τ)
   rw [show T.ev (t • x) _ = _ from IntegralExpansions.P.matrixDegree_2 d I t x, map_mul, map_pow, u, one_pow, one_mul, n]
 theorem detMatrixInj_2 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) : CardConditionSubmonoidEndCondition := by
   intro _ detMatrix subtypeEqIdeal _ _ inj matrixMemSubgroup tor factorialBoundRec factorialBoundIdentity fkImpl traceEqZero pderivGt t1 rec tyInProof denseInProof_3 tyInProof_2 tyInProof_3 S al D c 𝔱 factorialBound m₀ m0'
-  obtain ⟨T, o, m, is⟩ := towerImpl detMatrix (S.C D)
+  obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix (S.C D)
   obtain ⟨b1Impl, b2Impl⟩ := factorialBoundIdentity D _ 3 T o m three_pos dvd_rfl is
   obtain ⟨x, rfl, r⟩ := b1Impl c (pderivGt D c 𝔱 factorialBound).1
   obtain ⟨E, P, idealSpan⟩ := continuousLinearMapProj epImpl e2 tendstoGtAtTop_2 D

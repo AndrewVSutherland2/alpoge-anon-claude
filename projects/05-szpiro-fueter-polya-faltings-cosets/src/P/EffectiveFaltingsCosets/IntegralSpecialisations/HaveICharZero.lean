@@ -230,7 +230,7 @@ theorem haveICharZero_5 : UnivConditionCondition := by
         exact logInProof_150 w _ _ hq0Impl hle
     by_cases hc : ∃ β, b w = some β ∧ z.val (Φ.D (i β) (u β) / u β) ≠ 0
     · obtain ⟨β, hβ, hNeInProof⟩ := hc
-      obtain ⟨f, b', β', rankOneInProof, -, differentiableOnEqExp⟩ := key _ _ _ (hLamIdentity_41 β) (hqA β) (fun _ _ => hUuImpl β) (hMemUnion_2 β) hNeInProof
+      obtain ⟨f, b', β', rankOneInProof, -, argumentInProof_397⟩ := key _ _ _ (hLamIdentity_41 β) (hqA β) (fun _ _ => hUuImpl β) (hMemUnion_2 β) hNeInProof
       refine ⟨f, ?_⟩
       have hp := hFinitePlace_15 w (∃ t, w (z.val (inlInr_6 f t)) ≠ 1) (∃ t : Unit, w (z.val (u β)) ≠ 1) (PbImpl w)
         (fun ⟨m, hm⟩ => (rankOneInProof m hm).imp (fun h => ⟨(), h⟩) id)
@@ -247,10 +247,10 @@ theorem haveICharZero_5 : UnivConditionCondition := by
             by_contra h
             exact hc ⟨β, hbw, h⟩
           simp [hjj, h0]
-      obtain ⟨f, b', β', rankOneInProof, hKeySucc, differentiableOnEqExp⟩ := key 1 iccSelf Fin.succ hLamIdentity_72 (one_mem _) (fun b β => hAlgebraMapBound_8 b β o) hMemUnion_3
+      obtain ⟨f, b', β', rankOneInProof, hKeySucc, argumentInProof_397⟩ := key 1 iccSelf Fin.succ hLamIdentity_72 (one_mem _) (fun b β => hAlgebraMapBound_8 b β o) hMemUnion_3
         (by rw [valuationEqOne]; exact one_ne_zero)
       refine ⟨f, ?_⟩
-      rw [valuationEqOne, map_one, Real.log_one] at differentiableOnEqExp
+      rw [valuationEqOne, map_one, Real.log_one] at argumentInProof_397
       have hp := hFinitePlace_15 w (∃ t, w (z.val (inlInr_6 f t)) ≠ 1) False (PbImpl w) (fun ⟨m, hm⟩ => by
         rcases rankOneInProof m hm with h | h
         · exact Or.inr (hKeySucc o h)

@@ -82,8 +82,8 @@ theorem memFilterMemUniv (hn : 0 < n) {T : Finset (Fin 7)} (h : T.Nonempty) :
   obtain ⟨β, rfl⟩ := subLeRexp hn l
   exact ⟨β, by simp [aevalEqZero_3, hl]⟩
 private theorem depIdentity_3 (T : Finset (Fin 7)) :
-    subgroupEquivEval n T = (aevalEqZero_3 (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n) T).card := by
-  unfold subgroupEquivEval aevalEqZero_3
+    coordIndexCountOver n T = (aevalEqZero_3 (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n) T).card := by
+  unfold coordIndexCountOver aevalEqZero_3
   refine Finset.card_equiv (comapAlgebraMap_2 n).symm fun β => ?_
   simp only [Finset.mem_filter, Finset.mem_univ, true_and]
   rw [← eqvInProof_18 ((comapAlgebraMap_2 n).symm β), Equiv.apply_symm_apply]

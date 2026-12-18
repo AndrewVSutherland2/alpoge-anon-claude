@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NumberField BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory
 open ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -77,4 +77,4 @@ theorem idealLePow (w : PairMemDomUpperData L) (p₀ : valuationSubringInProof L
       (fun 𝔯 h1 h2 h3 => hao 𝔯 h1 h2 h3)
       (fun k hk1Impl _ 𝔯 h1 h2 h3 => by rw [if_neg (by omega)]; exact hbo 𝔯 h1 h2 h3)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory

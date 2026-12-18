@@ -155,7 +155,7 @@ theorem existsAlgebraMapCategory {z : C.R →+* algebraicClosureInProof} (h : P.
     exact Over.w P
   exact ⟨⟨z, RingHom.congr_fun (fEqG_8 h1)⟩, h, fun _ => rfl⟩
 
-theorem IdealSpanCondition.isomorphicImpl (h : IdealSpanCondition C P w) (h' : IdealSpanCondition C P w') : w = w' :=
+theorem IdealSpanCondition.unique (h : IdealSpanCondition C P w) (h' : IdealSpanCondition C P w') : w = w' :=
   AlgHom.coe_ringHom_injective (wIdentity_13 C.ι (h.symm.trans h'))
 
 theorem IdealSpanCondition.belowEqIsLeft (h : IdealSpanCondition C P w) (h' : IdealSpanCondition C P' w') (e : ∀ l,
@@ -362,7 +362,7 @@ theorem depGtGenLe : AtTopPrimeCondition_3 fun _ _ e => ∀ r, 0 ≤ r → r < 1
         ?_
   obtain ⟨u, h4, h5⟩ := h.1 r tendstoGtAtTop r1 P P' w w' k1Impl k2Impl k3
   obtain ⟨u', h6Impl, h7⟩ := h.1 r tendstoGtAtTop r1 P P w w k1Impl k1Impl (k3.reflImpl tendstoGtAtTop)
-  obtain rfl := h1.isomorphicImpl (div_self' P ▸ h6Impl)
+  obtain rfl := h1.unique (div_self' P ▸ h6Impl)
   have h8Impl : ∀ l, ‖e (u (C₀.x l)) - e (o (C₀.x l))‖ ≤ r := fun l => by
     have k4 := (h.2.1 l r tendstoGtAtTop _ _ _ _ (k3.reflImpl tendstoGtAtTop) k3.symm).2.1
     have k5 : ‖e (productMap w w' (F l))‖ = 1 := by
@@ -389,10 +389,10 @@ theorem normLeMul_13 : AtTopPrimeCondition_3 fun _ _ e => ∀ r, 0 ≤ r → r <
   obtain ⟨_, b1Impl, b2Impl⟩ := h.1 r tendstoGtAtTop r1 P 1 w o k1Impl h1 k4
   obtain ⟨_, c1, c2⟩ := h.1 r tendstoGtAtTop r1 P' 1 w' o k2Impl h1 k5
   obtain ⟨_, d1, d2⟩ := h.1 r tendstoGtAtTop r1 P' P' w' w' k2Impl k2Impl (k5.reflImpl tendstoGtAtTop)
-  obtain rfl := k3.isomorphicImpl a1
-  obtain rfl := k1Impl.isomorphicImpl (div_one P ▸ b1Impl)
-  obtain rfl := k2Impl.isomorphicImpl (div_one P' ▸ c1)
-  obtain rfl := h1.isomorphicImpl (div_self' P' ▸ d1)
+  obtain rfl := k3.unique a1
+  obtain rfl := k1Impl.unique (div_one P ▸ b1Impl)
+  obtain rfl := k2Impl.unique (div_one P' ▸ c1)
+  obtain rfl := h1.unique (div_self' P' ▸ d1)
   have s1 := (h.2 l r tendstoGtAtTop _ _ _ _ k4 k5).2.2
   have s2 := (h.2 l r tendstoGtAtTop _ _ _ _ k5 k5).2.2
   convert PlaceImpl.normLeC_7 (PlaceImpl.normLeC_5 (PlaceImpl.normLeC_7
@@ -427,7 +427,7 @@ theorem qEqOne :
       ring
   obtain ⟨v, a1, -, a3⟩ := key N
   rw [inv_pow, hQ, inv_one] at a1
-  obtain rfl := h1.isomorphicImpl a1
+  obtain rfl := h1.unique a1
   have hN' : ‖(N : PadicAlgCl p)‖ = 1 := (IsUltrametricDist.norm_natCast_le_one _ _).antisymm
     (not_lt.1 fun k =>
       hp.out.coprime_iff_not_dvd.1 hN.symm (EmbeddingInProof.padicAlgClIff_2.1 k))

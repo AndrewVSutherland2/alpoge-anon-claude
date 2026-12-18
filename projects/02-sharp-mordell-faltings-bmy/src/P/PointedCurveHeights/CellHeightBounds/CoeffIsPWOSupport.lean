@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.SupportCompEqIsPWOSupportTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.SupportCompEqIsPWOSupportTheory
 open NormalForms
 
 def tagInProof {R S : Type} [CommRing R] [CommRing S] (ρ : R →+* S) : R⸨X⸩ →+* S⸨X⸩ where
@@ -166,4 +166,4 @@ theorem rangeIdentity_32 (cells : TopIntSmulSubData) {g : ℕ} (D : MvPolynomial
     rw [← he, tagEqCoeff_2] at this
     exact this
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.SupportCompEqIsPWOSupportTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.SupportCompEqIsPWOSupportTheory

@@ -230,10 +230,10 @@ public theorem hpreimageSub_3 : HspanFinrankMatrixCondition := by
   have hJumpIdentity_5 : ∀ b, G b ≤ jump G b := fun b => by
     have h := hDistIdentity_15 0 (by norm_num) b
     rwa [pow_zero, Function.iterate_one] at h
-  have hJumpEqBy_3 : ClosedConditionDimCondition 1 G (jump G) := by
+  have hJumpEqBy_3 : JumpLift 1 G (jump G) := by
     have h := hErr_9 1 0
     rwa [Nat.add_zero, Function.iterate_one] at h
-  have hJumpEqBy_4 : ClosedConditionDimCondition 1 (jump G) (jump (jump G)) := by
+  have hJumpEqBy_4 : JumpLift 1 (jump G) (jump (jump G)) := by
     have h := hJump_4 1 0
     rwa [Nat.add_zero, Function.iterate_one] at h
   have hJumpIdentity_34 : ∀ b, jump G b ≤ jump (jump G) b := fun b => by

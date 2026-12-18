@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -25,8 +25,8 @@ def matrixInProof_92 (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSum
 namespace NeZeroAlgebraicNumbersNoneData
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-  (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
+  (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
 
 def R₀ : ℕ := ⌈2 * divisorsImage.matrixInProof_19 * sc.T ^ 4⌉₊ + 4
 
@@ -44,8 +44,8 @@ end NeZeroAlgebraicNumbersNoneData
 
 structure NeZeroAlgebraicNumbersDivisorsData {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
     [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-    {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) (F : Finset (𝓞 L)) where
+    {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
+    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) (F : Finset (𝓞 L)) where
   k : ℕ
   hk : k = ⌈sc.T ^ 60⌉₊
   cN : Fin k → ℤ
@@ -63,8 +63,8 @@ structure NeZeroAlgebraicNumbersDivisorsData {w : PairMemDomUpperData L} {sc : U
   curBound : D.saturatedFiltration.ringHomEqSupport ≤ k * divisorsImage.D₁ + err
   cardBound_7 : 3 * radius (D.saturatedFiltration.fiber (0, 1)) ≤ err
   hSqrtLePow : Real.sqrt divisorsImage.rangeIoiDivisorsImage_2 ≤ g.β * sc.T ^ 3
-  neg : ∀ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * sc.T →
-    -(k * rangeIoi_3 sc.n divisorsImage.b) - err / (g.β * sc.T ^ 2) ≤ ∑ v, conePairing (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W)
+  neg : ∀ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * sc.T →
+    -(k * rangeIoi_3 sc.n divisorsImage.b) - err / (g.β * sc.T ^ 2) ≤ ∑ v, conePairing (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.W)
   hLogLePow_2 : ∀ u : 𝓞 L, (∀ v, divisorsImage.τ • u ≠ (cN v : 𝓞 L)) → Real.log (1 + NumberField.house (u : L)) ≤ sc.T ^ 2 →
     ∀ t : ℝ, 1 ≤ t → t ≤ g.β * sc.T ^ 2 →
     ∀ (Θ : Type) [Fintype Θ] [DecidableEq Θ], (Fintype.card Θ : ℝ) ≤ Real.exp (2 * sc.T) →
@@ -90,4 +90,4 @@ structure NeZeroAlgebraicNumbersDivisorsData {w : PairMemDomUpperData L} {sc : U
       dist (((k : ℝ≥0))⁻¹ • (D.saturatedFiltration.fiber (1, 0)).shiftByNegFirstMoment) (divisorsImage.matrixInProof_19.toNNReal • x) ≤ g.β / sc.T ^ 9
   mean : ∀ q : L × L, q ≠ 0 → |(D.saturatedFiltration.fiber q).firstMoment| ≤ k * g.β / sc.T ^ 100
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

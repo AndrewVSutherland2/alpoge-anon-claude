@@ -18,7 +18,7 @@ open RadialMetricAction
 
 theorem locInProof_9 (z : ℝ) : Loc (ResidueGeometry.submoduleInProof_60 z 0) := by
   exact ⟨_, ResidueGeometry.dependsOnSubmodule z 0⟩
-theorem measureNonpos {z : ℝ} (hz : 0 ≤ z) : fderivEqAdd (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)) (measureInProof_4 z) ≤ 0 := by
+theorem measureNonpos {z : ℝ} (hz : 0 ≤ z) : tvDist (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)) (measureInProof_4 z) ≤ 0 := by
   classical
   obtain ⟨I, hI, h⟩ := ResidueGeometry.submoduleInProof_83 (J := 0) le_rfl hz 0
   have hm := measurableInProof (locInProof_9 z)
@@ -47,7 +47,7 @@ theorem zModLeExp (z : ℝ) (q : ℕ) [NeZero q] : ∃ E : Unit → MixedSampleS
   have e : (productUniformMeasure.map fun ω (_ : Unit) => ResidueGeometry.submoduleInProof_60 z 0 ω) =
       (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)).map fun x (_ : Unit) => x :=
     (Measure.map_map (Measurable.of_eval fun _ => measurable_id) hm).symm
-  have law : fderivEqAdd (productUniformMeasure.map fun ω (_ : Unit) => ResidueGeometry.submoduleInProof_60 z 0 ω)
+  have law : tvDist (productUniformMeasure.map fun ω (_ : Unit) => ResidueGeometry.submoduleInProof_60 z 0 ω)
       (Measure.pi fun _ => measureInProof_4 z) ≤ 0 := by
     rw [e, ← ArithmeticAbelianHeightsCondition_6.measureIdentity_20]
     exact (ciSupLeMapMeasureRealApplyLe _ _ _).trans (measureNonpos hz)
@@ -82,7 +82,7 @@ def RedAlgebraMapMapAlgebraMapOnFunData (C : ℕ) (l : Λ) (j : Fin n) (z : ℝ)
           fun q => if q.2 = (l, j) then 1 else 0) ≤
         2 * (Real.log J)⁻¹ ^ 5
 
-abbrev zilberPinkHeightsIdentity (J : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership J) l ^ 2 * ResidueGeometry.windowMass (subringMembership J)
+abbrev windowSecondMoment (J : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership J) l ^ 2 * ResidueGeometry.windowMass (subringMembership J)
 abbrev subringMembership_3 (J : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership J) l * ResidueGeometry.windowMass (subringMembership J)
 
 structure PrimesResLargeErrData (b C : ℕ) (J : ℝ) (Λ : Finset ℝ)
@@ -157,7 +157,7 @@ theorem sqrtBound_4 {t : ℝ} (ht : 3 ≤ t) (b : ℕ) {N : ℕ} (hN : (N : ℝ)
 theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraMapCondition c) {b : ℕ} {ζ} (h : PrimesResLargeErrData d b C J Λ ζ)
     (j : Fin n)
     (hz : C * Real.log J ≤ z) (hz' : z ≤ 2 * J) (size : ResidueGeometry.MeasureUniformOnCondition J z L) : ∃ y supportLeLog err,
-      (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊Real.log J ^ (b + 5)⌋₊) ∧ PrimesResSubmoduleErrData d c b C J (zilberPinkHeightsIdentity J Λ) ζ j z L y
+      (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊Real.log J ^ (b + 5)⌋₊) ∧ PrimesResSubmoduleErrData d c b C J (windowSecondMoment J Λ) ζ j z L y
         supportLeLog err := by
   obtain ⟨𝒥, measurableSetInProof_35, lifts⟩ := h.matrixNeZero
   choose y supportLeLog hy using fun l : Λ => lifts l j z L hz hz' size
@@ -200,7 +200,7 @@ theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraM
     have s := Finset.sum_le_sum fun l (_ : l ∈ Finset.univ) => hD l
     rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.sum_mul, ← Finset.mul_sum,
       Finset.sum_coe_sort Λ fun l => ResidueGeometry.lo (subringMembership J) l ^ 2 * ResidueGeometry.windowMass (subringMembership J)] at s
-    rw [zilberPinkHeightsIdentity]
+    rw [windowSecondMoment]
     linarith [hY.height T, mul_le_mul_of_nonneg_right hcard
       (mul_nonneg (pow_nonneg t0.le b) (pow_nonneg t0.le C)),
       mul_le_mul hcard (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg _) hρ 2) c0)

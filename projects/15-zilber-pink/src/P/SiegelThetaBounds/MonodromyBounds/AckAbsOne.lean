@@ -24,7 +24,7 @@ theorem ackLtAckRightLe (k R : ℕ) : SiegelOptimalBounds.E k R ≤ A k R := by
     rw [SiegelOptimalBounds.addIdentity_47, addEqAck]
     refine (ackBound_15 _ _).trans ((ack_mono_right 4 (show _ ≤ ack 2 (A k R) by rw [ack_two]; omega)).trans
       (ack_ack_lt_ack_max_add_two 4 2 _).le)
-theorem langSilvermanConjectureCanonical (h : ∃ c, c ≤ SiegelOptimalBounds.E j R ∧ P c) : ∃ c ≤ A j R, P c := h.imp fun _ h => ⟨h.1.trans (ackLtAckRightLe j R), h.2⟩
+theorem exists_le_A_of_exists_le_E (h : ∃ c, c ≤ SiegelOptimalBounds.E j R ∧ P c) : ∃ c ≤ A j R, P c := h.imp fun _ h => ⟨h.1.trans (ackLtAckRightLe j R), h.2⟩
 theorem expLeY (h : ∃ c ≤ R, P c) (e : R ≤ R') : ∃ c ≤ R', P c := h.imp fun _ h => ⟨h.1.trans e, h.2⟩
 theorem starRingEndEqPadicAlgCl {K : ℝ} (h : K ≤ a) (k : ℕ) (B : ℝ) (b : 2 ≤ B) : K * B ^ k ≤ B ^ (a + k) := by
   rw [pow_add]

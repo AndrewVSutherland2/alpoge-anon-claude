@@ -123,17 +123,17 @@ private theorem algOfSizeLePow (E : FieldCharZeroCharZeroQuotData) (g : ℕ) (h�
         rw [Fintype.card_option]
         omega
 
-private theorem finsuppLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem finsuppLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     (2 * 2 ^ g + 1) ^ (g + 1) ^ (g + 1) * g ≤ G^[6] g := by
-  have l1 : g ≤ G^[1] g := hG.bLePow 1 g
-  have oneMemPow : 1 ≤ G^[1] g := by have := hG.addLeMax 1 g; omega
-  have t2 : 2 ≤ G^[2] g := by have := hG.addLeMax 2 g; omega
+  have l1 : g ≤ G^[1] g := hG.le_iterate 1 g
+  have oneMemPow : 1 ≤ G^[1] g := by have := hG.add_le_iterate 1 g; omega
+  have t2 : 2 ≤ G^[2] g := by have := hG.add_le_iterate 2 g; omega
   have p2 : 2 ^ g ≤ G^[2] g := hG.powLeExp l1
-  have maxLeMaxRightMap : 2 * 2 ^ g ≤ G^[3] g := hG.mulLeMax t2 p2
-  have a4Impl : 2 * 2 ^ g + 1 ≤ G^[4] g := hG.add_memInProof maxLeMaxRightMap (hG.up oneMemPow (by norm_num))
-  have s2 : g + 1 ≤ G^[2] g := hG.add_memInProof l1 oneMemPow
-  have q4Impl : (g + 1) ^ (g + 1) ≤ G^[4] g := hG.up (hG.derivIdealSheafIterate_pow_le s2 s2) (by norm_num)
-  exact hG.mulLeMax (hG.derivIdealSheafIterate_pow_le a4Impl q4Impl) (hG.bLePow 5 g)
+  have maxLeMaxRightMap : 2 * 2 ^ g ≤ G^[3] g := hG.mul_le_iterate_succ t2 p2
+  have a4Impl : 2 * 2 ^ g + 1 ≤ G^[4] g := hG.add_le_iterate_succ maxLeMaxRightMap (hG.up oneMemPow (by norm_num))
+  have s2 : g + 1 ≤ G^[2] g := hG.add_le_iterate_succ l1 oneMemPow
+  have q4Impl : (g + 1) ^ (g + 1) ≤ G^[4] g := hG.up (hG.pow_le_iterate_succ s2 s2) (by norm_num)
+  exact hG.mul_le_iterate_succ (hG.pow_le_iterate_succ a4Impl q4Impl) (hG.le_iterate 5 g)
 
 theorem liftCondition_24 : LiftCondition_25 := fun _ _ hL E g hτ =>
   ⟨(algOfSizeLePow E g hτ).1, (algOfSizeLePow E g hτ).2.trans (hL.le (finsuppLeCard hL.1 g) (by norm_num))⟩

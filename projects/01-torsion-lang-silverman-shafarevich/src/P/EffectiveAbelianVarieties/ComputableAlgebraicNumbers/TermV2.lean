@@ -24,7 +24,7 @@ theorem mulStrictBound (h : v a < 1) (hb : b ≠ 0) : v (a * b) < v b := by
   have := (valuationLtOne_16 (v := v) (a := a) (b := 1) hb).2 (by rwa [map_one])
   rwa [one_mul] at this
 
-theorem derivIdealSheafIterate_pow_le (h : v a ≤ v b) (n : ℕ) : v (a ^ n) ≤ v (b ^ n) := by
+theorem valuation_pow_le_valuation_pow (h : v a ≤ v b) (n : ℕ) : v (a ^ n) ≤ v (b ^ n) := by
   rw [map_pow, map_pow]; exact pow_le_pow_left' h n
 
 theorem lamBound_7 {n : ℕ} (hn : n ≠ 0) : v (a ^ n) < v (b ^ n) ↔ v a < v b := by
@@ -213,14 +213,14 @@ theorem powIff_30 : v a ≤ v b ↔ ∃ y, y ^ (p + 1) = b ^ (p + 1) + p * a ^ (
       (b := b ^ (p + 1)) (by
         rw [add_sub_cancel_left, map_mul _ (_ ^ 2), map_pow,
           valuationEqOne_31 h (by simpa using hp.out.ne_one), one_pow, one_mul]
-        exact (mulLeMax le_rfl (derivIdealSheafIterate_pow_le h1 _)).trans_lt (mulStrictBound_4 h (pow_ne_zero _ b0Impl)))
+        exact (mulLeMax le_rfl (valuation_pow_le_valuation_pow h1 _)).trans_lt (mulStrictBound_4 h (pow_ne_zero _ b0Impl)))
     exact ⟨b * y, by rw [hy, mul_pow]⟩
   · rintro ⟨y, hy⟩
     by_contra h1
     rw [not_le] at h1
     have a0 := pow_ne_zero (p + 1) (bNeZero h1)
     have key : ∀ {z : K}, v z < v a → v (z ^ (p + 1)) < v (p * a ^ (p + 1)) := fun h2 => by
-      refine (derivIdealSheafIterate_pow_le (metricStrictBound h h2) _).trans_lt ?_
+      refine (valuation_pow_le_valuation_pow (metricStrictBound h h2) _).trans_lt ?_
       rw [mul_pow, valuationLtOne_16 a0, pow_succ]
       exact mulStrictBound (by rw [map_pow]; exact pow_lt_one₀ zero_le (valuationLtOne_28 h) hp.out.ne_zero) (valueNeZero_53 h)
     have e := (v).map_add_eq_of_lt_right (key h1)
@@ -248,9 +248,9 @@ theorem existsIsIntegral (h' : ValuationSubringCharCharZeroData p O') {n : ℕ} 
   have h3 : v' ((b : K') ^ n - c) < v' ((n : K') ^ 2 * c) := by
     exact_mod_cast eqOrNeCharLt h h' (z := b ^ n - c) (w := n ^ (2 : ℕ) * c) (by exact_mod_cast h2)
   obtain ⟨w, hw⟩ := succPowSucc_7 h' h3
-  have finsuppStrictBound : w ^ n ≠ 0 := fun e => by
+  have argumentInProof_399 : w ^ n ≠ 0 := fun e => by
     rw [hw, e, mul_zero, zero_sub, Valuation.map_neg] at h3
     exact h3.not_ge (mulBoundInProof_55 (powLeOne_2 _ _ _) _)
-  exact ⟨b / w, by rw [div_pow, hw, mul_div_cancel_right₀ _ finsuppStrictBound]⟩
+  exact ⟨b / w, by rw [div_pow, hw, mul_div_cancel_right₀ _ argumentInProof_399]⟩
 
 end ComputableAlgebraicNumbers.NotationLinearOrderedCommGroupWithTheory

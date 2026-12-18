@@ -439,7 +439,7 @@ theorem letIInProof_6 (f : Fin s → MvPolynomial (Fin s) (WittVector p K))
     intro a
     rw [IsFractionRing.lift_algebraMap, logHeightLeFinrank]
     rfl
-  have hValueNeZero_15 : aeval (fun l => (periodPairWeierstrassP_2 l).coeff 0) (valuationLtOne_15 p f).det ≠ 0 := by
+  have argumentInProof_429 : aeval (fun l => (periodPairWeierstrassP_2 l).coeff 0) (valuationLtOne_15 p f).det ≠ 0 := by
     rw [← mvPolynomialInProof_1026]
     exact fun h => hΔ ((injective_iff_map_eq_zero
       (algebraMap _ (FractionRing (MvPolynomial (Fin s) K)))).1
@@ -453,7 +453,7 @@ theorem letIInProof_6 (f : Fin s → MvPolynomial (Fin s) (WittVector p K))
       U →+* L) (specCommRingCat p s l)) (f v.1)).coeff _
     rw [← wittVectorEqSubfield, WittVector.map_coeff]
     rfl
-  rw [hy, evalGtCoeff p f _ periodPairWeierstrassP_2 mvPolynomialInProof_1026 hValueNeZero_15 m k hk i]
+  rw [hy, evalGtCoeff p f _ periodPairWeierstrassP_2 mvPolynomialInProof_1026 argumentInProof_429 m k hk i]
   change (WittVector.map (algebraMap U L) (specCommRingCat p s i)).coeff (k + 1) = _
   rw [WittVector.map_coeff]
   rfl

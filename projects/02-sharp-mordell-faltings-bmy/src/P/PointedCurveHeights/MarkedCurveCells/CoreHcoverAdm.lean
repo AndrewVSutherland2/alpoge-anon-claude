@@ -8,7 +8,7 @@ open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
 
-open Arithmetic.MilnorWood Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.MarkedCurves
+open Arithmetic.MilnorWood Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.MarkedCurves
 open MulFinsumFinsumInductionTheory MulFinsumSumSmulIndexTheory
 
 theorem coreHcoverAdm : ArithmeticGeneratorsCondition_37 := by

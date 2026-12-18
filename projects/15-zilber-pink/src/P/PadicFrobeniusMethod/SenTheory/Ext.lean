@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.SenTheory.DerivIdealSheafIteratePowLe
+import P.PadicFrobeniusMethod.SenTheory.UltrametricCyclotomicNorms
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 

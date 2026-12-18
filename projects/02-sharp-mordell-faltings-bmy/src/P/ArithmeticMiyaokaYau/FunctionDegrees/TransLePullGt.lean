@@ -25,7 +25,7 @@ theorem addGt_69 (hC : submonoidEnd Γ C) {φ ψ : ∀ π x, (C π x).K} (hφ : 
   have wittVector_6 : ComapDistinctCondition (etaleCoordinates_8 Γ) (fun _ => B) fun _ x => x.1.2 := ComapDistinctCondition.pull (hD.var _) (Hom.ackBound_11 (recInl Γ) _)
   have colIdentityMemValuationSubring := submoduleConditionGt_6 hD hP hLamIdentity_56 v1 true
   have IsNoetherianRingIsAlgebraicCondition := submoduleConditionGt_6 hD hP hLamIdentity_56 v1 false
-  have BinaryPolynomialImpl := submoduleConditionGt_6 hD hP hLamIdentity_56 v2 true
+  have argumentInProof_136 := submoduleConditionGt_6 hD hP hLamIdentity_56 v2 true
   have valuationSubringInProof_4 := submoduleConditionGt_6 hD hP hLamIdentity_56 v2 false
   have Z := fun {r} (hr : SubmoduleCondition_6 (etaleCoordinates_8 Γ) r) => submoduleEqZero_15 hD hT hP hC3 hr
   refine submoduleInProof_43.congr (submoduleGt_35 hD (Γ := recInl Γ) (W := fun _ => Bool × B) (R := fun p x v => φ p.1 x.1 = (C p.1 x.1).analyticAtIdentity (D p.1) (fun w => v (true, w)) ∧
@@ -38,7 +38,7 @@ theorem addGt_69 (hC : submonoidEnd Γ C) {φ ψ : ∀ π x, (C π x).K} (hφ : 
         (C p.1 x.1).analyticAtIdentity p.2 x.2)
     (hD.and (submoduleIdentity_101 hD (hφ.pull (etaleCoordinates_5 Γ)) hLamIdentity_56 v1) (hD.and (submoduleIdentity_101 hD (hψ.pull (etaleCoordinates_5 Γ)) hLamIdentity_56 v2)
       (hD.and (hD.not (Z IsNoetherianRingIsAlgebraicCondition)) (hD.and (hD.not (Z valuationSubringInProof_4))
-        (submoduleEqAeval_4 hD hT hP hC3 (mapB_2 hT (submoduleConditionGtMul_2 hT colIdentityMemValuationSubring valuationSubringInProof_4) (submoduleConditionGtMul_2 hT BinaryPolynomialImpl IsNoetherianRingIsAlgebraicCondition)) (submoduleConditionGtMul_2 hT IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4)
+        (submoduleEqAeval_4 hD hT hP hC3 (mapB_2 hT (submoduleConditionGtMul_2 hT colIdentityMemValuationSubring valuationSubringInProof_4) (submoduleConditionGtMul_2 hT argumentInProof_136 IsNoetherianRingIsAlgebraicCondition)) (submoduleConditionGtMul_2 hT IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4)
           (submoduleConditionGt_6 hD hP (lamInProof.snd lamInProof.id') wittVector_6 true) (submoduleConditionGt_6 hD hP (lamInProof.snd lamInProof.id') wittVector_6 false))))))) fun p x => ?_
   show φ p.1 x.1 + ψ p.1 x.1 = _ ↔ _
   constructor
@@ -66,7 +66,7 @@ theorem mulGt_40 (hC : submonoidEnd Γ C) {φ ψ : ∀ π x, (C π x).K} (hφ : 
   have wittVector_6 : ComapDistinctCondition (etaleCoordinates_8 Γ) (fun _ => B) fun _ x => x.1.2 := ComapDistinctCondition.pull (hD.var _) (Hom.ackBound_11 (recInl Γ) _)
   have colIdentityMemValuationSubring := submoduleConditionGt_6 hD hP hLamIdentity_56 v1 true
   have IsNoetherianRingIsAlgebraicCondition := submoduleConditionGt_6 hD hP hLamIdentity_56 v1 false
-  have BinaryPolynomialImpl := submoduleConditionGt_6 hD hP hLamIdentity_56 v2 true
+  have argumentInProof_136 := submoduleConditionGt_6 hD hP hLamIdentity_56 v2 true
   have valuationSubringInProof_4 := submoduleConditionGt_6 hD hP hLamIdentity_56 v2 false
   refine submoduleInProof_43.congr (submoduleGt_35 hD (Γ := recInl Γ) (W := fun _ => Bool × B) (R := fun p x v => φ p.1 x.1 = (C p.1 x.1).analyticAtIdentity (D p.1) (fun w => v (true, w)) ∧
       ψ p.1 x.1 = (C p.1 x.1).analyticAtIdentity (D p.1) (fun w => v (false, w)) ∧
@@ -74,7 +74,7 @@ theorem mulGt_40 (hC : submonoidEnd Γ C) {φ ψ : ∀ π x, (C π x).K} (hφ : 
       aeval (C p.1 x.1).z (mNePolynomial (D p.1) (fun m => v (true, false, m)) * mNePolynomial (D p.1) (fun m => v (false, false, m))) =
         (C p.1 x.1).analyticAtIdentity p.2 x.2)
     (hD.and (submoduleIdentity_101 hD (hφ.pull (etaleCoordinates_5 Γ)) hLamIdentity_56 v1) (hD.and (submoduleIdentity_101 hD (hψ.pull (etaleCoordinates_5 Γ)) hLamIdentity_56 v2)
-        (submoduleEqAeval_4 hD hT hP hC3 (submoduleConditionGtMul_2 hT colIdentityMemValuationSubring BinaryPolynomialImpl) (submoduleConditionGtMul_2 hT IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4)
+        (submoduleEqAeval_4 hD hT hP hC3 (submoduleConditionGtMul_2 hT colIdentityMemValuationSubring argumentInProof_136) (submoduleConditionGtMul_2 hT IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4)
           (submoduleConditionGt_6 hD hP (lamInProof.snd lamInProof.id') wittVector_6 true) (submoduleConditionGt_6 hD hP (lamInProof.snd lamInProof.id') wittVector_6 false))))) fun p x => ?_
   show φ p.1 x.1 * ψ p.1 x.1 = _ ↔ _
   constructor

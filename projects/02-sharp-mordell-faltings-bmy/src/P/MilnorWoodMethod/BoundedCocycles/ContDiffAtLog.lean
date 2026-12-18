@@ -91,7 +91,7 @@ theorem contDiffAtLog : NormedAddCommGroupInnerProduct_24 := by
   refine ⟨hC, ?_⟩
   have h1 := fderivEqDeriv_3 hC 1
   have hI := fderivEqDeriv_3 hC I
-  rw [relativeInequalityAtDet, h1, hI, derivEqInner hΦ h0, derivEqInner hΦ h0]
+  rw [laplacian, h1, hI, derivEqInner hΦ h0, derivEqInner hΦ h0]
   set a := Φ t
   set b := deriv Φ t
   set c := deriv (deriv Φ) t

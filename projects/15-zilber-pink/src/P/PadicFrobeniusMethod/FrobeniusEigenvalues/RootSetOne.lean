@@ -19,7 +19,7 @@ def AevalCondition_10 (R : Set ℂ) (P : ℚ[X]) : Prop := ∀ a ∈ R, aeval a 
 
 def FiniteDimensionalSubmoduleMatrix : Prop := ∀ (k E : dualNumber) (τ : valuationSubringArithmeticAction) (r : ℕ), FiniteDimensional ℚ E → k ≤ E → submoduleMatrix_2 k τ → 0 < r →
   ∃ (p : ℕ) (v : MatrixSubmoduleArithmeticAction p), ¬ p ∣ r ∧ One v k ∧ ∀ a ∈ E, v.σ a = τ a
-def RootSetAevalCondition : Prop := E.EqvSymCondition → ToMonoidHomUnderTheory.ValuationSubringComapCondition → FiniteDimensionalSubmoduleMatrix
+def RootSetAevalCondition : Prop := E.ChebotarevBound → ToMonoidHomUnderTheory.ValuationSubringComapCondition → FiniteDimensionalSubmoduleMatrix
 def ElimMatrixCondition : Prop := ∀ (f : ℚ[X]) (F : ℂ → ℂ), (∀ σ : valuationSubringArithmeticAction, ∀ a ∈ f.rootSet ℂ, σ (F a) = F (σ a)) →
   ∃ P : ℚ[X], ∀ a ∈ f.rootSet ℂ, aeval a P = F a
 def BinaryPolynomialIsAlgClosedCondition : Prop := ∀ (K : dualNumber) [FiniteDimensional ℚ K] (θ : K) (m : ℕ), IsIntegral ℤ θ → 0 < m →

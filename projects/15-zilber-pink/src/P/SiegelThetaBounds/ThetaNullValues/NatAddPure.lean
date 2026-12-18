@@ -73,7 +73,7 @@ theorem mulGt_93 {F : Type} [Field F] {h : ℤ} {ζ : ℤ → F} {u : LtImpl (g 
       refine Eq.trans (by ring) (this.trans (Finset.sum_congr rfl fun i _ => by ring)),
     fun a => (S.nz a).imp fun _ he => mul_ne_zero c0 he⟩
 
-theorem matrixInProof_318 (subIsSymm : MatrixCoreConditionCondition) {L : ℕ} (hL : 0 < L) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem matrixInProof_318 (subIsSymm : MatrixCoreConditionCondition) {L : ℕ} (hL : 0 < L) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (n0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) : PureEvenAevalIdentityOddData (2 * (L : ℤ)) (matrixInProof_49 (2 * L)) (mulNotMemNonunits L c₀ T) := by
   have S := subIsSymm g r (2 * L) (by omega) T hT
   have e : mulNotMemNonunits L c₀ T = fun a => (OptimalSubvarieties.co M T (none, c₀))⁻¹ * linearIndependentEqInl T fun i => (a i : ℚ) / (2 * (2 * L : ℕ)) := by
@@ -107,7 +107,7 @@ theorem lowIdentity_3 (S : PureEvenAevalIdentityOddData h ζ u) (d : ℤ) (k : F
       mul_assoc d, ← mul_add]⟩
 end
 
-theorem addBound_74 (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedCondition) : ∃ e : ℕ, ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ detEqUniv g r,
+theorem addBound_74 (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedCondition) : ∃ e : ℕ, ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ upperLeftSiegelDomain g r,
     OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ L : ℕ, 0 < L → ∀ (Γ : Type) [LinearOrderedCommGroupWithZero Γ] (ν : ℂ → Γ)
     (A : Subring ℂ) (K B : Γ), 1 ≤ K → 1 ≤ B → (∀ a, mulNotMemNonunits (M * L) c₀ T a ∈ A) →
     (∀ k, matrixInProof_49 (2 * (M * L)) k ∈ A ∧ ν (matrixInProof_49 (2 * (M * L)) k) = 1) → (∀ x ∈ A, ∀ y ∈ A, ν (x * y) = ν x * ν y) →
@@ -151,7 +151,7 @@ theorem addBound_74 (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedC
     congr 1
     conv_lhs => rw [hltInProof, mul_smul, ← mapSmulElim, ← hltInProof]
     rfl
-  have finsuppStrictBound : (-(4 * l)) • up (g := g) (sigmaInProof (none : Ox r)) = 0 :=
+  have argumentInProof_399 : (-(4 * l)) • up (g := g) (sigmaInProof (none : Ox r)) = 0 :=
     aEqB_19 (by simp [up]) (by simp [up]) (by simp [up]) (by simp [up, sigmaInProof])
   obtain ⟨-, t2, t3Impl, univPiFinset⟩ := tr _ _ Γ (l • toFunMapAdd_5 r).toAddMonoidHom 2 K B φ ψ ⟨⟨hK, hB⟩, fun a => congrArg ν (S.even a),
     fun a b c d y h => by
@@ -161,11 +161,11 @@ theorem addBound_74 (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedC
             mul _ (powMemMem a) _ (powMemMem b)]⟩
       obtain ⟨i, hi⟩ := triImpl _ (modelInProof a b c d).1 _ (fun i => mul_mem (onePointSubfield _).1 (modelInProof _ _ _ _).1) (S.cardEqSum a b c d y h)
       rw [(modelInProof _ _ _ _).2, mul _ (onePointSubfield _).1 _ (modelInProof _ _ _ _).1, (onePointSubfield _).2, one_mul, (modelInProof _ _ _ _).2, mul_smul] at hi
-      exact ⟨relIndexIdentity i, hi⟩, le, fun a => ⟨_, rfl⟩, finsuppStrictBound ▸ pB none, fun m => by
+      exact ⟨relIndexIdentity i, hi⟩, le, fun a => ⟨_, rfl⟩, argumentInProof_399 ▸ pB none, fun m => by
       obtain ⟨c, hc, h⟩ := U1Impl.2 m
       choose k hk using h
       have := lo _ (U2Impl c hc)
-      rw [← co, finsuppStrictBound, zero_add] at this
+      rw [← co, argumentInProof_399, zero_add] at this
       refine ⟨k, this.trans_eq (congrArg (B * φ ·) ?_)⟩
       change _ = l • inrGtEqMatrix _
       rw [← mapSmulElim, ← mapSmulElim, ← hl']
@@ -239,7 +239,7 @@ theorem matrixEqM {l : ℕ} (hl : 0 < l) (k : ℤ) : matrixInProof_49 (2 * l) k 
   rw [OfAssociativeAlgebraOfAssociativeTheory.matrixEqPow_4, ← zpow_natCast, ← _root_.zpow_mul, mul_comm k, _root_.zpow_mul, zpow_natCast,
     (OfAssociativeAlgebraOfAssociativeTheory.isPrimitiveRoot (by positivity)).pow_eq_one, _root_.one_zpow]
 
-theorem inrLeValuation (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedCondition) : ∃ e : ℕ, ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ detEqUniv g r,
+theorem inrLeValuation (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedCondition) : ∃ e : ℕ, ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ upperLeftSiegelDomain g r,
     OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ L : ℕ, 0 < L → ∀ (O : ValuationSubring ℂ) (B : O.ValueGroup), 1 ≤ B →
     (∀ c, O.valuation (F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c) ≤ B) →
     (∃ U, ExpConditionInlCondition U ∧ ∀ c ∈ U, 1 ≤ B * O.valuation (F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c)) → ∀ (a : LtImpl (g + r)) (n : ℕ),

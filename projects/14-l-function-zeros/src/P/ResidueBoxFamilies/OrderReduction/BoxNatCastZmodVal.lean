@@ -88,7 +88,7 @@ theorem boxInProof_26 (P : σ → MatrixInProof) {q q₂ : σ → ℕ} [∀ α, 
 def famBox_13 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (P : σ → MatrixInProof) {q : σ → ℕ} (q₂ : σ → ℕ) [∀ α, NeZero (q α)]
     [∀ α, NeZero (q₂ α)] [∀ α, NeZero (aevalCondition_3 P q q₂ α)] (y : FamImpl w (Box q)) :
     FamImpl w (Box (aevalCondition_3 P q q₂)) :=
-  push (comapSubmodule (boxInProof_24 P) (boxInProof_26 P) y)
+  push (comap (boxInProof_24 P) (boxInProof_26 P) y)
 
 def boxInProof_19 {σ' σ'' : Type} (d : σ' ⊕ σ'' ≃ σ) {q : σ → ℕ}
     (V : Box (fun a : σ' => q (d (Sum.inl a))) × Box (fun b : σ'' => q (d (Sum.inr b)))) : Box q :=
@@ -120,7 +120,7 @@ theorem boxInProof_15 {σ' σ'' : Type} [Fintype σ'] [DecidableEq σ'] [Fintype
 def famZMod_12 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ' σ'' : Type} [Fintype σ'] [DecidableEq σ'] [Fintype σ''] [DecidableEq σ'']
     (d : σ' ⊕ σ'' ≃ σ) {q : σ → ℕ} [∀ α, NeZero (q α)] (y : FamImpl w (Box q)) :
     FamImpl w (Box fun a : σ' => q (d (Sum.inl a))) :=
-  push (comapSubmodule (boxInProof_19 d) (boxInProof_15 d) y)
+  push (comap (boxInProof_19 d) (boxInProof_15 d) y)
 
 def boxInProof_3 (N : ℕ) {q : σ → ℕ} (X : Box fun p : Fin N × σ => q p.2) : Fin N → Box q :=
   fun i α => X (i, α)
@@ -132,6 +132,6 @@ theorem boxInProof_12 (N : ℕ) {q : σ → ℕ} [∀ α, NeZero (q α)] : Submo
 
 def famBox_9 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (N : ℕ) {q : σ → ℕ} [∀ α, NeZero (q α)] (y : FamImpl w (Box q)) :
     FamImpl w (Box fun p : Fin N × σ => q p.2) :=
-  comapSubmodule (boxInProof_3 N) (boxInProof_12 N) (FamImpl.productSubmodules fun _ : Fin N => y)
+  comap (boxInProof_3 N) (boxInProof_12 N) (FamImpl.pi fun _ : Fin N => y)
 
 end ArtinLSeries.BoxShearEstimates

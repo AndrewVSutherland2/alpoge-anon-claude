@@ -81,11 +81,11 @@ theorem linearIndependentEqBijectiveKer_2 (h : ∀ o, ∃ G G', (X o).AlgebraMap
     exact ⟨G', hG'⟩
   obtain ⟨MatrixAevalIffCondition, -, -, hBaseMembership⟩ := existsSubringMonic hg he hla
   have hG := fun o => (hBaseMembership o).fieldIdentity_2
-  obtain ⟨hHeValuationBound, -, -, hArtinLSeriesIdentity_7⟩ := existsSubringMonic hg he hProdMemLa
+  obtain ⟨hHeValuationBound, -, -, argumentInProof_270⟩ := existsSubringMonic hg he hProdMemLa
   have hcov : ∀ o, (X o).ElimCondition_2 (e o) la la' (MatrixAevalIffCondition.map (mapRingHom (subringInProof_31.valueImpl o)))
       (hHeValuationBound.map (mapRingHom (subringInProof_31.valueImpl o))) := fun o => by
     obtain ⟨G, G', h1, h2, h3⟩ := h o
-    rwa [h1.fieldIdentity_2.isomorphicImpl (hBaseMembership o).fieldIdentity_2, h2.fieldIdentity_2.isomorphicImpl (hArtinLSeriesIdentity_7 o).fieldIdentity_2] at h3
+    rwa [h1.fieldIdentity_2.unique (hBaseMembership o).fieldIdentity_2, h2.fieldIdentity_2.unique (argumentInProof_270 o).fieldIdentity_2] at h3
   obtain ⟨hu', hv'⟩ := laGt hg he hla la'
   have hq := subringInProof_64.oneMemZeroMemMem hG (fun o => derivationRatFunc (X o).F (X o).x) hu'
   have hY := subringInProof_64.evalBoundInProof_2 (F := fun o => (X o).F) (H := J) (x := fun o => arithmeticInProof_6 (arithmeticInProof_11 (e o) la))
@@ -115,7 +115,7 @@ theorem linearIndependentEqBijectiveKer_2 (h : ∀ o, ∃ G G', (X o).AlgebraMap
       funext o
       simp [BaseRedAlgebraMapOnFunData.elimAevalAeval, subringEqAevalAeval, derivative_map]
   obtain ⟨z, hz⟩ := subringInProof_64.sumIffSubmodule hG (fun (_ : Unit) => _) fun _ => hf
-  have polynomialPadicAlgCl_2 := fun o => BaseRedAlgebraMapOnFunData.submoduleEqBijectiveKer hg (hBaseMembership o) (hArtinLSeriesIdentity_7 o) (hcov o) (by omega) (fun a i => (z a i).1 o)
+  have polynomialPadicAlgCl_2 := fun o => BaseRedAlgebraMapOnFunData.submoduleEqBijectiveKer hg (hBaseMembership o) (argumentInProof_270 o) (hcov o) (by omega) (fun a i => (z a i).1 o)
     fun c => by simpa using hz o c
   have hD : ∀ o, derivationRatFunc (X o).F (X o).x (arithmeticInProof_6 (arithmeticInProof_11 (e o) la)) ^ k ≠ 0 := fun o => pow_ne_zero _ (hBaseMembership o).lamNeZero.2.2
   have hinj : ∀ o, Function.Injective (LinearMap.mulRight (X o).F (derivationRatFunc (X o).F (X o).x (arithmeticInProof_6 (arithmeticInProof_11 (e o) la)) ^ k)) :=

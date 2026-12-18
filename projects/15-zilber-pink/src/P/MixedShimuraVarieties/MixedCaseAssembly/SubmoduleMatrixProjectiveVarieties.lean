@@ -12,7 +12,7 @@ open MvPolynomial
 theorem hasDerivAtGtFderiv_5 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : E → ℂ} {x : E} (h : DifferentiableAt ℂ f x)
     (y : E) : HasDerivAt (fun t : ℂ => f (x + t • y)) (fderiv ℂ f x y) 0 := h.hasFDerivAt.hasLineDerivAt y
 
-theorem isSymmInProof_18 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : ∀ᶠ T' : Pt (g + r) in 𝓝 T, T'.IsSymm → T' ∈ detEqUniv g r := by
+theorem isSymmInProof_18 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : ∀ᶠ T' : Pt (g + r) in 𝓝 T, T'.IsSymm → T' ∈ upperLeftSiegelDomain g r := by
   have hc : Continuous fun z : Pt (g + r) × (Fin g → ℝ) => z.2 ⬝ᵥ ((rankLeMinpoly z.1).map im) *ᵥ z.2 :=
     continuous_snd.dotProduct (((continuous_fst.matrix_submatrix _ _).matrix_map continuous_im).matrix_mulVec continuous_snd)
   have := (isCompact_sphere (0 : Fin g → ℝ) 1).eventually_forall_of_forall_eventually (x₀ := T)
@@ -27,8 +27,8 @@ theorem isSymmInProof_18 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : ∀ᶠ T'
     rw [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul] at this
     have i0 := inv_pos.2 n0
     exact (mul_pos_iff_of_pos_left i0).1 ((mul_pos_iff_of_pos_left i0).1 this)
-theorem tendstoGtAdd_3 {T Δ : Pt (g + r)} (hT : T ∈ detEqUniv g r) (hΔ : Δ.IsSymm) :
-    Tendsto (fun t : ℂ => T + t • Δ) (𝓝 0) (𝓝[detEqUniv g r] T) := by
+theorem tendstoGtAdd_3 {T Δ : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (hΔ : Δ.IsSymm) :
+    Tendsto (fun t : ℂ => T + t • Δ) (𝓝 0) (𝓝[upperLeftSiegelDomain g r] T) := by
   have c : Tendsto (fun t : ℂ => T + t • Δ) (𝓝 0) (𝓝 T) :=
     (continuous_const.add (continuous_id.smul continuous_const)).tendsto' 0 T (by simp)
   exact tendsto_nhdsWithin_iff.2 ⟨c, (c.eventually (isSymmInProof_18 hT)).mono fun t h => h (hT.1.add (hΔ.smul t))⟩
@@ -52,12 +52,12 @@ theorem isSymmInProof_15 (l : submoduleFrame) {𝔩 : Lie (g + r)} {T Δ : Pt (g
   obtain ⟨y, rfl⟩ := ((c.tan 0 oneBound).2 Δ).1 (by rwa [mulBoundInProof_4])
   exact matrixFderiv_2 (analyticAtInProof_27 fun i j => c.analyticAtGtPolynomial i j 0 oneBound).differentiableAt
     (Filter.mem_of_superset (oneMemPow.mem_nhds oneBound) fun s hs => (powBoundInProof_18 ▸ Set.mem_image_of_mem Φ hs : Φ s ∈ submoduleSubmodule 𝔩 T).1.1) y
-theorem analyticAtGtMatrix (b1Impl : B1Impl) (M : ℕ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (k : elimAddCases g r M) :
+theorem analyticAtGtMatrix (b1Impl : B1Impl) (M : ℕ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (k : elimAddCases g r M) :
     AnalyticAt ℂ (fun T' : normedAddCommGroupNormedSpace_2 (g + r) => co M (Matrix.of T') k) T := ((b1Impl g r).1 T hT).2.2.1 _
-theorem analyticAtGtMatrix_3 (b1Impl : B1Impl) {M : ℕ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {c₀ : elimAddCases g r M} (h0 : co M T c₀ ≠ 0) (k : elimAddCases g r M) :
+theorem analyticAtGtMatrix_3 (b1Impl : B1Impl) {M : ℕ} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {c₀ : elimAddCases g r M} (h0 : co M T c₀ ≠ 0) (k : elimAddCases g r M) :
     AnalyticAt ℂ (fun T' : normedAddCommGroupNormedSpace_2 (g + r) => F.totalDegreeEqAeval (co M) c₀ (Matrix.of T') k) T := (analyticAtGtMatrix b1Impl M hT k).div (analyticAtGtMatrix b1Impl M hT c₀) h0
 theorem valueEqZero_347 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)}
-    (hT : T ∈ detEqUniv g r) {c₀ : elimAddCases g r M} (h0 : co M T c₀ ≠ 0) : ∃ L : Pt (g + r) →ₗ[ℂ] elimAddCases g r M → ℂ,
+    (hT : T ∈ upperLeftSiegelDomain g r) {c₀ : elimAddCases g r M} (h0 : co M T c₀ ≠ 0) : ∃ L : Pt (g + r) →ₗ[ℂ] elimAddCases g r M → ℂ,
     (∀ Δ, differentiableOnGtFderiv (F.totalDegreeEqAeval (co M) c₀) T Δ = L Δ) ∧ ∀ Δ : Pt (g + r), Δ.IsSymm → L Δ = 0 → Δ = 0 := by
   refine ⟨LinearMap.pi fun k => (fderiv ℂ (fun T' : normedAddCommGroupNormedSpace_2 (g + r) => F.totalDegreeEqAeval (co M) c₀ (Matrix.of T') k) T).toLinearMap,
     fun Δ => funext fun k => (hasDerivAtGtFderiv_5 (analyticAtGtMatrix_3 b1Impl hT h0 k).differentiableAt Δ).deriv, fun Δ hs h => ?_⟩
@@ -73,36 +73,36 @@ theorem valueEqZero_347 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLe
   field_simp
   linear_combination this
 def toFunDistBound (g r : ℕ) : Pt r →ₗ[ℂ] Pt (g + r) where
-  toFun := distBound_6 g
+  toFun := lowerRightBlock g
   map_add' A B := by
     ext i j
     obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
     obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
-    rcases i with i | i <;> rcases j with j | j <;> simp [distBound_6]
+    rcases i with i | i <;> rcases j with j | j <;> simp [lowerRightBlock]
   map_smul' c A := by
     ext i j
     obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
     obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
-    rcases i with i | i <;> rcases j with j | j <;> simp [distBound_6]
-theorem aIdentity_23 {S : Pt r} (h : distBound_6 g S = 0) : S = 0 := by
+    rcases i with i | i <;> rcases j with j | j <;> simp [lowerRightBlock]
+theorem aIdentity_23 {S : Pt r} (h : lowerRightBlock g S = 0) : S = 0 := by
   ext i j
-  simpa [distBound_6] using congrFun (congrFun h (Fin.natAdd g i)) (Fin.natAdd g j)
+  simpa [lowerRightBlock] using congrFun (congrFun h (Fin.natAdd g i)) (Fin.natAdd g j)
 def submoduleMatrixProjectiveVarieties {M : ℕ} (S : subalgebraInProof_3 r ℚ) (k : elimAddCases g r M) : ℚ := inlIdentity k.1 ⬝ᵥ S *ᵥ inlIdentity k.1
-theorem distBoundEqMul_3 (l : submoduleFrame) (b1Impl : B1Impl) {M : ℕ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (c₀ : elimAddCases g r M) {S : subalgebraInProof_3 r ℚ}
-    (hS : S.IsSymm) (k : elimAddCases g r M) : differentiableOnGtFderiv (F.totalDegreeEqAeval (co M) c₀) T (distBound_6 g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S))) k =
+theorem distBoundEqMul_3 (l : submoduleFrame) (b1Impl : B1Impl) {M : ℕ} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (c₀ : elimAddCases g r M) {S : subalgebraInProof_3 r ℚ}
+    (hS : S.IsSymm) (k : elimAddCases g r M) : differentiableOnGtFderiv (F.totalDegreeEqAeval (co M) c₀) T (lowerRightBlock g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S))) k =
       ((submoduleMatrixProjectiveVarieties S k - submoduleMatrixProjectiveVarieties S c₀ : ℚ) : ℂ) * F.totalDegreeEqAeval (co M) c₀ T k := by
   have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  have e : ∀ (t : ℂ) k, co M (T + t • distBound_6 g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S))) k = co M T k * cexp (submoduleMatrixProjectiveVarieties S k * t) :=
+  have e : ∀ (t : ℂ) k, co M (T + t • lowerRightBlock g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S))) k = co M T k * cexp (submoduleMatrixProjectiveVarieties S k * t) :=
     fun t k => by
       obtain ⟨c1, c2, c3Impl, ofNatCond⟩ := distBoundEqMorGt l hT (S := t • (Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S)) ((((hS.map _).map _).smul _).smul _)
       have q : (fun j => (inlIdentity k.1 j : ℂ)) ⬝ᵥ matrixInProof_12 (matrixInProof_4 S) *ᵥ (fun j => (inlIdentity k.1 j : ℂ)) = submoduleMatrixProjectiveVarieties S k := by
         simp [submoduleMatrixProjectiveVarieties, matrixInProof_12, matrixInProof_4, dotProduct, mulVec]
-      rw [show t • distBound_6 g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S)) = distBound_6 g _ from ((toFunDistBound g r).map_smul t _).symm,
+      rw [show t • lowerRightBlock g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S)) = lowerRightBlock g _ from ((toFunDistBound g r).map_smul t _).symm,
         (((b1Impl g r).1 _ c1).2.2.2 M k).1, (((b1Impl g r).1 _ hT).2.2.2 M k).1, c2, c3Impl, ofNatCond, add_mulVec, dotProduct_add,
         add_div, addEqMul_22, mul_assoc, smul_mulVec, smul_mulVec, dotProduct_smul, dotProduct_smul, q]
       congr 2
       rw [ex]; congr 1; simp only [smul_eq_mul]; field_simp
-  have e2 : (fun t : ℂ => F.totalDegreeEqAeval (co M) c₀ (T + t • distBound_6 g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S))) k) =
+  have e2 : (fun t : ℂ => F.totalDegreeEqAeval (co M) c₀ (T + t • lowerRightBlock g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 S))) k) =
       fun t => F.totalDegreeEqAeval (co M) c₀ T k * cexp (((submoduleMatrixProjectiveVarieties S k - submoduleMatrixProjectiveVarieties S c₀ : ℚ) : ℂ) * t) := by
     ext t; simp only [F.totalDegreeEqAeval, e]; push_cast; rw [sub_mul, Complex.exp_sub, mul_div_mul_comm]
   rw [differentiableOnGtFderiv, e2, ((((hasDerivAt_id' (0 : ℂ)).const_mul _).cexp).const_mul _).deriv]

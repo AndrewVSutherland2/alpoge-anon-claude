@@ -54,36 +54,36 @@ theorem KillingFormToSubmoduleCondition.isOpenMemTarget (h : S.KillingFormToSubm
 theorem KillingFormToSubmoduleCondition.congr (h : S.KillingFormToSubmoduleCondition x w) (e : S.CondSuccCondition w w') : S.KillingFormToSubmoduleCondition x w' := by
   obtain ⟨y, hy, hn⟩ := h
   exact ⟨y, hy, CondSuccCondition.trans (w := fun p => S.A.reduceFiltration p.2 (y p.1)) hn e⟩
-theorem scalarColumnImageLeDist {y y' : ℕ → S.A.M.F} {ρ : ℕ → ℕ}
+theorem localBoxSumDefectLeDist {y y' : ℕ → S.A.M.F} {ρ : ℕ → ℕ}
     (h : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerated (y i) ∧ S.A.IsFiniteStepGenerated (y' i) ∧ BinaryForms.IsIntegerStepWithin (y i) (ρ i) ∧
       BinaryForms.IsIntegerStepWithin (y' i) (ρ i) ∧
       1 ≤ ρ i ∧ (ρ i : ℝ) ≤ R.J i ∧ S.d.D (y i) ≤ R.J i ^ 3 ∧ S.d.D (y' i) ≤ R.J i ^ 3) :
-    ∀ᶠ p in R.filterPrimes, S.A.scalarColumnImage p.2 (y p.1) (y' p.1) ≤ 1 / R.J p.1 ^ 2 ∧
+    ∀ᶠ p in R.filterPrimes, S.A.localBoxSumDefect p.2 (y p.1) (y' p.1) ≤ 1 / R.J p.1 ^ 2 ∧
       dist (S.A.reduceFiltration p.2 (y p.1 ⊞₂ y' p.1))
         (S.A.reduceFiltration p.2 (y p.1) ⊞₂ S.A.reduceFiltration p.2 (y' p.1)) ≤ 1 := by
   have hc := S.hA.nonneg
   have hTendstoFilterIdentity := (UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).eventually_ge_atTop (8 + 2 * S.c₀)
-  refine ((R.powBoundInProof_58 _ (.of_forall fun i P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P (y i) (y' i))
-    ((h.and hTendstoFilterIdentity).mono fun i ⟨⟨xEqZero, closeInProof, hy, hy', h1, hρ, hD, hD'⟩, hJImpl⟩ s => ?_)).and
+  refine ((R.powBoundInProof_58 _ (.of_forall fun i P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P (y i) (y' i))
+    ((h.and hTendstoFilterIdentity).mono fun i ⟨⟨argumentInProof_444, closeInProof, hy, hy', h1, hρ, hD, hD'⟩, hJImpl⟩ s => ?_)).and
     (R.tendstoFilterPrimes.eventually (h.and hTendstoFilterIdentity))).mono
-      fun p ⟨hp, ⟨xEqZero, closeInProof, hy, hy', _, hρ, _⟩, hJImpl⟩ => ⟨hp, ?_⟩
-  · have box := S.hA.box _ _ 1 _ one_pos (by exact_mod_cast h1) xEqZero closeInProof (supportMonomialIff.2 hy)
+      fun p ⟨hp, ⟨argumentInProof_444, closeInProof, hy, hy', _, hρ, _⟩, hJImpl⟩ => ⟨hp, ?_⟩
+  · have box := S.hA.box _ _ 1 _ one_pos (by exact_mod_cast h1) argumentInProof_444 closeInProof (supportMonomialIff.2 hy)
       (supportMonomialIff.2 hy')
-    have := (S.d.summableGtLog_2 one_pos xEqZero closeInProof (supportMonomialIff.2 hy)
+    have := (S.d.summableGtLog_2 one_pos argumentInProof_444 closeInProof (supportMonomialIff.2 hy)
       (supportMonomialIff.2 hy')).sum_le_tsum s fun P _ =>
-        mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg P _ _)
+        mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _)
     have := mul_le_mul_of_nonneg_left (Real.log_le_self (x := 2 * ρ i / 1) (by positivity))
       (mul_nonneg hc (Nat.cast_nonneg (ρ i)))
     have h3 := pow_nonneg (by linarith : 0 ≤ R.J i) 3
     simp only [ArakelovDegree.primesLog] at box
     beta_reduce
-    simp only [mul_comm (S.A.scalarColumnImage _ _ _)]
-    linarith [S.d.valueNonneg_4 (xEqZero.box closeInProof), mul_le_mul_of_nonneg_left (pow_le_pow_left₀
+    simp only [mul_comm (S.A.localBoxSumDefect _ _ _)]
+    linarith [S.d.valueNonneg_4 (argumentInProof_444.box closeInProof), mul_le_mul_of_nonneg_left (pow_le_pow_left₀
       (Nat.cast_nonneg _) hρ 2) hc, mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith :
       1 ≤ R.J i) (by norm_num : 2 ≤ 3)) hc, mul_le_mul_of_nonneg_right hJImpl h3]
-  · refine (sq_le_one_iff₀ dist_nonneg).1 ((S.d.distLeScalarColumnImage one_pos xEqZero closeInProof (supportMonomialIff.2 hy)
+  · refine (sq_le_one_iff₀ dist_nonneg).1 ((S.d.distLeLocalBoxSumDefect one_pos argumentInProof_444 closeInProof (supportMonomialIff.2 hy)
       (supportMonomialIff.2 hy') p.2).1.trans ?_)
-    have hcol := ArithmeticGaussianGeometry.scalarColumnImageNonneg p.2 (y p.1) (y' p.1)
+    have hcol := ArithmeticGaussianGeometry.localBoxSumDefectNonneg p.2 (y p.1) (y' p.1)
     beta_reduce at hp
     rw [le_div_iff₀ (by nlinarith)] at hp
     nlinarith [mul_nonneg hcol (by linarith : 0 ≤ R.J p.1)]
@@ -120,7 +120,7 @@ theorem KillingFormToSubmoduleCondition.box (h : S.KillingFormToSubmoduleConditi
     fun {u r r'} hu hr => ⟨hu.1, top_unique (hu.2.1 ▸ u.anti (by simpa using hr)),
       le_bot_iff.1 (hu.2.2 ▸ u.anti (by simpa using hr))⟩
   refine ⟨_, (InlCondition.box hy hy').1, tendstoGtDist_6 ((filterPrimesIdentity_3 1).add (hn.add hn'))
-    ((scalarColumnImageLeDist (ρ := fun i => ρ i + ρ' i + 1) ?_).mono fun p hp =>
+    ((localBoxSumDefectLeDist (ρ := fun i => ρ i + ρ' i + 1) ?_).mono fun p hp =>
       (dist_triangle _ _ _).trans (add_le_add hp.2 (RadialMetricAction.distBound _ _ _ _)))⟩
   filter_upwards [filterInProof_37 ((hρ.add hLamBound_4).add (TransIsBigOCeilLtAddOneTheory.filterIdentity_5 R 1)),
     IntegralIdentityLogCondition.exceptionalLeLogHeight hy.1, IntegralIdentityLogCondition.exceptionalLeLogHeight hy'.1] with i hi hD hD'
@@ -133,7 +133,7 @@ theorem KillingFormToSubmoduleCondition.smul (h : S.KillingFormToSubmoduleCondit
     (dist_triangle _ (S.A.reduceFiltration p.2 (t • y p.1)) _).trans (add_le_add
       (((ArithmeticGaussianGeometry.distBound_3 p.2).dist_le_mul _ _).trans (by simpa using isOpenMemTarget p.1))
       (le_of_eq (by rw [ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity]))))⟩
-theorem KillingFormToSubmoduleCondition.valuationStrictBound (h : S.KillingFormToSubmoduleCondition x w) (g : ProjectiveVarietiesImpl) : S.KillingFormToSubmoduleCondition (g • x) fun p => g p.1 • w p := by
+theorem KillingFormToSubmoduleCondition.valuationStrictBound (h : S.KillingFormToSubmoduleCondition x w) (g : RenamingSeq) : S.KillingFormToSubmoduleCondition (g • x) fun p => g p.1 • w p := by
   obtain ⟨y, hy, hn⟩ := h
   refine ⟨_, (InlCondition.valuationStrictBound hy g).1, hn.congr_left fun p => ?_⟩
   simp only [GaussianGeometry.arithmeticActionLeftMulMatrix, ArithmeticGaussianGeometry.resIdentity_5]
@@ -181,7 +181,7 @@ theorem KillingFormToSubmoduleCondition.tendstoGtLim (h : S.KillingFormToSubmodu
   refine lim.congr fun p => ?_
   simp only [RadialMetricAction.conePairing, div_pow]
   ring
-theorem KillingFormToSubmoduleCondition.isomorphicImpl (h : S.KillingFormToSubmoduleCondition x w) (h' : S.KillingFormToSubmoduleCondition z w) : x = z := by
+theorem KillingFormToSubmoduleCondition.unique (h : S.KillingFormToSubmoduleCondition x w) (h' : S.KillingFormToSubmoduleCondition z w) : x = z := by
   have lim := h.tendstoGtDist h'
   simp only [dist_self, zero_div] at lim
   exact dist_eq_zero.1 (tendsto_nhds_unique tendsto_const_nhds lim).symm

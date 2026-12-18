@@ -6,7 +6,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open Cone CoversAndRothBounds GenusImpl Arithmetic.Hyperbolic
+open Cone CoversAndRothBounds PointedCurveNormalForms Arithmetic.Hyperbolic
 
 section Points
 variable {K : Type} [Field K] [CharZero K]
@@ -72,8 +72,8 @@ private lemma countableInProof_4 {K : Type} [Field K] [CharZero K] {R : Subalgeb
   rw [Algebra.adjoin_eq_range]
   exact Set.Countable.to_subtype (Set.countable_range (MvPolynomial.aeval Subtype.val))
 
-private lemma effectiveForm_12 {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {β β' : X → ℝ} (h : U.EffectiveFormImpl β)
-    (hle : U.Le β β') : U.EffectiveFormImpl β' := by
+private lemma effectiveForm_12 {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {β β' : X → ℝ} (h : U.IsEffective β)
+    (hle : U.Le β β') : U.IsEffective β' := by
   obtain ⟨k, hk, f, ⟨t2SpaceInProof_4, hzeroImpl, C, hC⟩, hf⟩ := h
   obtain ⟨B, hB⟩ := hle
   refine ⟨k, hk, f, ⟨t2SpaceInProof_4, hzeroImpl, max C 0 * Real.exp (k * B), fun x hx => ?_⟩, hf⟩
@@ -102,7 +102,7 @@ private lemma evalIdentityIdentity_4 {R R' : Type} [CommRing R] [CommRing R'] {g
   rcases q with q | q <;> rfl
 
 private lemma isForm_2 (bGt : IsAdmissibleSubsemiringDepCondition) {R R' : Type} [CommRing R] [CommRing R'] {g n : ℕ} {M : CellData R g n}
-    {S : Finset ℕ} (hg : 0 < g) (h : M.IsFormImpl S) (ρ : R →+* R') : (M.map ρ).IsFormImpl S := by
+    {S : Finset ℕ} (hg : 0 < g) (h : M.IsNormalForm S) (ρ : R →+* R') : (M.map ρ).IsNormalForm S := by
   refine ⟨⟨BaseChange.isAdmissibleInProof_2 ρ h.1.1, fun j w hw => ?_, BaseChange.singleIdentityMapOne ρ h.1.2.2.1, h.1.2.2.2⟩,
     ((bGt R g n M hg h.2).2.2.2.2.2.2 R' ρ).1⟩
   show ρ (M.c j w) = 0
@@ -111,14 +111,14 @@ private lemma isForm_2 (bGt : IsAdmissibleSubsemiringDepCondition) {R R' : Type}
 private lemma isFormIdentity (bGt : IsAdmissibleSubsemiringDepCondition) (table : MatrixAddRightEmbeddingData) {g n : ℕ} {S₀ : Finset ℕ} {Q : System} {co : Fin Q.N → CardCarrier n}
     {cell : Fin Q.r → Finset ℕ} (hg : 0 < g) (hD : DenMinpolyCondition g n S₀ Q co cell) {K : Type} [Field K] [CharZero K]
     (x : Fin Q.N → K) (hx : Q.IsPointInProof x) (R : Subalgebra ℚ K) (x' : Fin Q.N → R) (hx' : ∀ p, (x' p : K) = x p) :
-    ∃ M : CellData R g n, M.IsFormImpl S₀ ∧ M.evalIdentity_2 ∘ co = x' := by
-  obtain ⟨M, hM, hAevalEqZero⟩ := (hD.point K x).1 hx.1
+    ∃ M : CellData R g n, M.IsNormalForm S₀ ∧ M.evalIdentity_2 ∘ co = x' := by
+  obtain ⟨M, hM, argumentInProof_403⟩ := (hD.point K x).1 hx.1
   have hu : IsUnit (small g : R.toSubring) := by
     obtain ⟨⟨a, b, hab, hba⟩, ha⟩ := isUnitGenus R g
     exact ⟨⟨⟨a.1, a.2⟩, ⟨b.1, b.2⟩, Subtype.ext (congrArg Subtype.val hab),
       Subtype.ext (congrArg Subtype.val hba)⟩, Subtype.ext (congrArg Subtype.val ha)⟩
   obtain ⟨M₀, hOneBound_23, hmapImpl⟩ := ((table g n S₀ Q co cell hg hD K).1 M hM).2.1 R.toSubring hu
-    fun p => by rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, hAevalEqZero, ← hx' p]; exact (x' p).2
+    fun p => by rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, argumentInProof_403, ← hx' p]; exact (x' p).2
   let e : R.toSubring →+* R :=
     { toFun := fun a => ⟨a.1, a.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
       map_add' := fun _ _ => rfl }
@@ -126,7 +126,7 @@ private lemma isFormIdentity (bGt : IsAdmissibleSubsemiringDepCondition) (table 
   · exact isForm_2 bGt hg hOneBound_23 e
   · have := congrArg (fun E : CellData K g n => E.evalIdentity_2 (co p)) hmapImpl
     simp only [evalIdentityIdentity_4] at this
-    rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, hAevalEqZero, ← hx' p] at this
+    rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, argumentInProof_403, ← hx' p] at this
     rw [Function.comp_apply, evalIdentityIdentity_4]
     exact this
 
@@ -175,7 +175,7 @@ private lemma valuationEqUnder {K : Type} [Field K] [CharZero K] {R : Subalgebra
 
 private lemma discrBase {g n : ℕ} {S₀ : Finset ℕ} {Q : System} {co : Fin Q.N → CardCarrier n}
     {cell : Fin Q.r → Finset ℕ} (hD : DenMinpolyCondition g n S₀ Q co cell) {R : Type} [CommRing R] {M : CellData R g n}
-    (hM : M.IsFormImpl S₀) (hu : IsUnit (small g : R)) {L : Type} [Field L] [IsAlgClosed L] (ρ : R →+* L)
+    (hM : M.IsNormalForm S₀) (hu : IsUnit (small g : R)) {L : Type} [Field L] [IsAlgClosed L] (ρ : R →+* L)
     (hptImpl : Q.IsPointInProof (ρ ∘ M.evalIdentity_2 ∘ co)) : (M.map ρ).OrderDualCondition := by
   have hd := hD.discr R M Q.base hu hM.2 hM.1.2.2.1 (hM.1.2.2.2.trans hD.cells.1.symm)
   refine (hd L ρ).1 ?_
@@ -242,7 +242,7 @@ private lemma logBound_266 {g n : ℕ} {S₀ : Finset ℕ} {Q : System} {co : Fi
   exact Real.log_le_log (lt_of_lt_of_le hpos hle1) hle2
 
 theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
-  intro coreInProof_3 bGt table coreBGt_3 zXConditionY existsSubalgebraDistCondition towerImpl valuationIdentityEqAlgebraMap_2 g n S₀ Q co cell hg hD K L _ _ _ _ c x hx
+  intro coreInProof_3 bGt table coreBGt_3 zXConditionY existsSubalgebraDistCondition argumentInProof_163 valuationIdentityEqAlgebraMap_2 g n S₀ Q co cell hg hD K L _ _ _ _ c x hx
     hgen hsplit hc
   have hQ : Q.ModelCondition := coreBGt_3 g n S₀ Q co cell hg hD
   obtain ⟨R, x', len, w, succAboveInProof_3, hx', hLenHx, hOneBound_37⟩ := zXConditionY Q K L c x hQ hx hsplit hc
@@ -273,7 +273,7 @@ theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
     let ρ : R →+* AlgebraicClosure K := (algebraMap K (AlgebraicClosure K)).comp R.val.toRingHom
     have hA := (discrBase hD hMf hu ρ (hEvalIdentityIdentity_10 _ ρ).1).2
     exact fun i j hij => hA (congrArg (fun v => ρ ∘ v) hij)
-  obtain ⟨h, listHeightLog, htow⟩ := towerImpl g n R M hg hMf.2 hsmooth hinj
+  obtain ⟨h, listHeightLog, htow⟩ := argumentInProof_163 g n R M hg hMf.2 hsmooth hinj
   obtain ⟨G, hG⟩ := succAboveInProof_3
   refine ⟨hm, hNeInProof, hdom, fun k ξ => ?_⟩
   have hξ : ∀ i, ∃ r s : MvPolynomial (Fin Q.N) ℚ,
@@ -311,7 +311,7 @@ theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
     (Submodule.sub_mem _ (Submodule.subset_span (transcendentalAlgebraMap_9 0)) (Submodule.subset_span (transcendentalAlgebraMap_9 1)))
   have hLen_7 : U.ContinuousOnClosedBallCondition P.θ :=
     Submodule.sub_mem _ (Submodule.subset_span (transcendentalAlgebraMap_9 2)) (Submodule.subset_span (transcendentalAlgebraMap_9 3))
-  have hform : ∀ φ, (M.map (restrictImpl hle φ)).IsFormImpl S₀ ∧ IsIntegrallyClosed (M.map (restrictImpl hle φ)).ring :=
+  have hform : ∀ φ, (M.map (restrictImpl hle φ)).IsNormalForm S₀ ∧ IsIntegrallyClosed (M.map (restrictImpl hle φ)).ring :=
     fun φ => ⟨isForm_2 bGt hg hMf _, (discrBase hD hMf hu _ (hEvalIdentityIdentity_10 ℂ (restrictImpl hle φ)).1).1⟩
   have hcoefImpl : ∀ q, U.MvPolynomialEvalCondition_3 fun φ => (M.map (restrictImpl hle φ)).evalIdentity_2 q := fun q => by
     simp only [evalIdentityIdentity_4]; exact hmodImpl (M.evalIdentity_2 q)

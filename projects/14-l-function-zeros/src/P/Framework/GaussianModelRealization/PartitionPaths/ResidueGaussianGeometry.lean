@@ -69,7 +69,7 @@ theorem cardIdentity_24 [W.IsDense] {Γ Δ : Type} [Fintype Γ] {T : MixedSample
     fibZMod p N (fun v => y v ⊞₂ c • entropyFiltration W T) s = fibZMod p N y s ⊞₂ ((N.card : ℝ≥0) * c) • entropyFiltration W T := by
   obtain ⟨B, hB, hoff⟩ := hT.rangeIdentity h
   rw [← hB.top (W := W)]
-  exact DupNamespaceIsDenseTheory.cardIdentity_18 N (FamElimInrDepNilData.topInProof B) (fun v hvImpl => FamElimInrDepNilData.lamInProof_4 ((hy v hvImpl).existsMvPolynomialAeval hoff)) c s
+  exact DupNamespaceIsDenseTheory.cardIdentity_18 N (RenamedBlock.topInProof B) (fun v hvImpl => RenamedBlock.lamInProof_4 ((hy v hvImpl).existsMvPolynomialAeval hoff)) c s
 
 theorem DupNamespaceIsDenseTheory.tendstoGtAtTop_15 (g : ℕ → mixedRenamingGroup) :
     SmulBoxClosedConeData {q : W.M.F × W.M.F | Tendsto (fun n => g n • q.1) atTop (𝓝 q.2)} := by

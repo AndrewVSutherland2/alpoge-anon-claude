@@ -4,7 +4,7 @@ import P.TranscendenceValuations.ValuationIntegrality.PowLePowRightMt
 set_option autoImplicit false
 namespace UniformPoints.MtCardLtOfInjectiveOfNotMemTheory
 open MvPolynomial Set Submodule
-theorem supIdentity (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (jac : UniformPoints.CharZeroMvPolynomialCondition_3) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) : UniformPoints.IsAlgClosedAlgCondition := by
+theorem supIdentity (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (jac : UniformPoints.CharZeroMvPolynomialCondition_3) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) : UniformPoints.IsAlgClosedAlgCondition := by
   obtain ⟨a, caImpl, ha⟩ := logLeFinrank
   obtain ⟨c', cc, hc⟩ := uniformPoints_12
   have c1 : Computable fun s : ℕ => 2 * s + 1 := Computable.succ.comp ((matrixInProof_23 _ id).2 (Computable.const 2) Computable.id).2.1
@@ -48,7 +48,7 @@ theorem supIdentity (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.Pr
     rw [mul_assoc]
     refine all (i := i) (subset_span x1) (fun i => evalMembership (subset_span x1) hy (pd i)) ?_
     rw [mul_assoc, mul_left_comm, div_mul_eq_mul_div]
-    exact hd _ fun O o => relativeInequalityAt_17 (uniformBounds_2 k K fg σ _ D' hUniformBoundsEqBy O o).1 (range_comp_subset_range J x) nonnegativeLtOne (idealSpan i O o.2)
+    exact hd _ fun O o => boundedByJacobianPow_of_le_ht_pow (uniformBounds_2 k K fg σ _ D' hUniformBoundsEqBy O o).1 (range_comp_subset_range J x) nonnegativeLtOne (idealSpan i O o.2)
   | zero => exact (mul_zero (_ : K)).symm ▸ zero_mem _
   | add w w' _ _ q q' => exact (mul_add (_ : K) w w').symm ▸ add_mem q q'
   | smul r w _ q => exact (mul_smul_comm r (_ : K) w).symm ▸ smul_mem _ r q

@@ -75,7 +75,7 @@ theorem tIdentity_3 (h : s * t = 1) : aevalEqPolynomial_2 s (aevalEqPolynomial_2
   have e : ∀ k : ℤ, s ^ k * t ^ k = 1 := fun k => by rw [← mul_zpow, h, _root_.one_zpow]
   simp only [aevalEqPolynomial_2, of_apply]
   linear_combination (T i j * (s ^ η g r j * t ^ η g r j)) * e (η g r i) + T i j * e (η g r j)
-theorem normLeBoundedContinuousFunction (m : T ∈ OptimalSubvarieties.detEqUniv g r) : aevalEqPolynomial_2 t T ∈ OptimalSubvarieties.detEqUniv g r := ⟨Matrix.ext fun i j => by
+theorem normLeBoundedContinuousFunction (m : T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) : aevalEqPolynomial_2 t T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r := ⟨Matrix.ext fun i j => by
   simp only [aevalEqPolynomial_2, transpose_apply, of_apply, m.1.apply i j]
   ring, by
   rw [show (aevalEqPolynomial_2 t T).submatrix (Fin.castAdd r) (Fin.castAdd r) = T.submatrix (Fin.castAdd r) (Fin.castAdd r) from

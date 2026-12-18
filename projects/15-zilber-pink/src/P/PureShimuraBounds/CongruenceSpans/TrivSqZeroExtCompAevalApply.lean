@@ -9,7 +9,7 @@ set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace PureShimuraBounds.M.CoeToMvPowerSeriesFiniteSetOfIsTheory
 open MvPolynomial Matrix K K.P AckLeAckLtAckRightTheory PureShimura PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions PureShimura.SubmoduleEqvCondition
-open scoped PureShimura.GradedRingModels.constantZeroImpl
+open scoped PureShimura.GradedRingModels.AlmostAllPrimes
 variable {T : subgroupInProof} {m : T.AlgebraicNumbersMatrixIntermediate} {ξ : T.X} {F : ℕ → ℕ}
 theorem aevalIdentity_104 (x : T.X) (P : MvPolynomial m.κ AlgebraicNumbersImpl) : aeval (inlEqPow m x) P = T.ev x (aeval m.z P) := (comp_aeval_apply _ _ _).symm
 theorem spec (h : GeneralPositionImpl ξ) (w) (u : w ∈ Set.range (inlEqPow m)) (P : MvPolynomial m.κ AlgebraicNumbersImpl) (z : aeval (inlEqPow m ξ) P = 0) : aeval w P = 0 := by
@@ -25,7 +25,7 @@ include g
 theorem val (id : ContainsSpecialLinearCardCondition) : FiniteDimensionalFinrankCondition_2 (casesZero F) := fun T m R h ξ x f d gen fx n r => by
   let s := monoMvPolynomial g h.1
   have : mulIdentity s (Fintype.card m.κ) 1 := ⟨h.2.1.trans (s.up (i := 0))⟩
-  have lc := detLog (s := s) (τ := Unit) (c := fun _ => T.ev ξ f / T.ev ξ d) g id (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen)
+  have lc := detLog (s := s) (τ := Unit) (c := fun _ => T.ev ξ f / T.ev ξ d) g id (le_seq_of_le s _ _) (le_seq_of_le s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen)
     fun _ => (r ()).imp fun _ q => ⟨matrixInProof_46 q.1 (s.up (i := 0)), q.2⟩
   have n' : T.ev ξ d ≠ 0 := fun z => n (by rw [(map_eq_zero_iff _ gen).1 z, map_zero])
   have := fun Q : {Q // matrixInProof_9 (s.mvPolynomialInProof_3 12) Q ∧ eval (Sum.elim (inlEqPow m ξ) fun _ : Unit => T.ev ξ f / T.ev ξ d) Q = 0} => (valuationSubringInProof.subringLinearMap (s := s) (evalGt_25 Q.2.1)).comp
@@ -51,7 +51,7 @@ theorem val (id : ContainsSpecialLinearCardCondition) : FiniteDimensionalFinrank
 omit g in
 theorem isAlgebraicAdjoin_26 {x I τ} (n : T.ev x (m.z (I 0) * m.J I) ≠ 0) (t : inrInl m x I τ) (f : T.R) :
     IsAlgebraic (Algebra.adjoin AlgebraicNumbersImpl (Set.range (m.z ∘ I))) f := by
-  obtain ⟨-, -, -, -, k⟩ := constantZeroImpl.chartImpl m I fun z => n (by rw [z, map_zero])
+  obtain ⟨-, -, -, -, k⟩ := AlmostAllPrimes.chartImpl m I fun z => n (by rw [z, map_zero])
   refine isAlgebraicAdjoin_2 T.ι injectiveInProof_4 (algebraicIndependent_iff.2 fun P z => map_injective _ (algebraMap AlgebraicNumbersImpl ℂ).injective
     (MvPolynomial.funext fun w => ?_)) fun D d z => ?_
   · have : ((coeToMvPowerSeries.algHom ℂ).restrictScalars AlgebraicNumbersImpl).comp (aeval fun b => C (inlEqPow m x (I b)) + X b) = τ.comp (aeval (m.z ∘ I)) :=
@@ -63,7 +63,7 @@ theorem isAlgebraicAdjoin_26 {x I τ} (n : T.ev x (m.z (I 0) * m.J I) ≠ 0) (t 
   · have d' : PolynomialIdentityCondition T.ι (D ∘ T.ι) := ⟨fun a b => (congrArg D (map_add _ a b)).trans (d.1 _ _), fun a b => (congrArg D (map_mul _ a b)).trans (d.2 _ _)⟩
     obtain ⟨ψ, e⟩ := d'.hom
     exact d'.vanishingIdealIff (A := m.A ⊤ ⊤) injectiveInProof_4 (fun a => (e _).2.symm.trans (congrArg TrivSqZeroExt.snd (m.powBoundInProof_5
-      (S := ψ.eqLocus ((TrivSqZeroExt.inlHom _ _).comp T.ι)) (fun c _ => TrivSqZeroExt.ext (e _).1 ((e _).2.trans (constantZeroImpl.algebraMapEqZero_7 d c)))
+      (S := ψ.eqLocus ((TrivSqZeroExt.inlHom _ _).comp T.ι)) (fun c _ => TrivSqZeroExt.ext (e _).1 ((e _).2.trans (AlmostAllPrimes.algebraMapEqZero_7 d c)))
       (fun i => TrivSqZeroExt.ext (e _).1 ((e _).2.trans (k D d z i))) a.2))) (m.isIntegralInProof_2 f).isAlgebraic
 theorem aevalIdentity_6 (mvPolynomialMemP : CardAlgebraicIndependentCondition F) (existsNeZeroInjective : GeneralPositionMatrixCondition F) (existsAddSubgroup : AddSubgroupMatrixCondition_2 F) : AlgebrCondition (casesZero F) := fun T m R h x I τ f b xs n t sf => by
   classical
@@ -72,14 +72,14 @@ theorem aevalIdentity_6 (mvPolynomialMemP : CardAlgebraicIndependentCondition F)
   have : mulIdentity s T.n 0 := ⟨h.2.2.2.1⟩
   have := coeffEqSign (s := s) g
   obtain ⟨ξ, gen⟩ := (mvPolynomialMemP T m R h).2.1
-  have := (logDet.subringLinearMap (s := s) (R := s.mvPolynomialInProof_3 1) (existsAddSubgroup T m R h Unit (fun _ => f) (subgroupEquivEval s _ 0) fun _ => sf)).comp
+  have := (logDet.subringLinearMap (s := s) (R := s.mvPolynomialInProof_3 1) (existsAddSubgroup T m R h Unit (fun _ => f) (le_seq_of_le s _ 0) fun _ => sf)).comp
   obtain ⟨P, p1, p2, y, p3Impl⟩ := elimBound (s := s) g (fun w : (Fin (T.n + 1) → ℂ) × ℂ => ∃ v : m.κ → ℂ,
     (v, fun _ : Unit => w.2) ∈ Set.range (fun x => (inlEqPow m x, fun _ : Unit => T.ev x f)) ∧ v ∘ I = w.1) 20 ⟨_, ⟨ξ, rfl⟩, rfl⟩
     ((ringHomBound (isAlgebraicAdjoin_26 n t f) gen).countable.mono (by
       rintro y ⟨v, ⟨x, e⟩, u⟩
       obtain rfl : inlEqPow m x = v := congrArg Prod.fst e
       exact ⟨T.ev x, fun a v => AlgHom.eqOn_adjoin_iff.2 (by rintro _ ⟨i, rfl⟩; exact congrFun u i) v, congrFun (congrArg Prod.snd e) ()⟩)) (by decide) ()
-  refine supportMemIdeal (s := s) g (subgroupEquivEval s _ _) (y := inlEqPow m x ∘ I) (fun i => subringMono (xs (I i.1, ())) (s.up (i := 0))) (t.1 f ▸ matrixIdentity_394 (s := s) (j := 1) g
+  refine supportMemIdeal (s := s) g (le_seq_of_le s _ _) (y := inlEqPow m x ∘ I) (fun i => subringMono (xs (I i.1, ())) (s.up (i := 0))) (t.1 f ▸ matrixIdentity_394 (s := s) (j := 1) g
     (fun i => subringMono (xs i) (s.up (i := 0))) (((existsNeZeroInjective T m R h f).2 sf).1 x)) p1 p3Impl ?_ (b, ())
   obtain ⟨P, rfl⟩ := lift p1
   have : aeval (Sum.elim (fun i => m.z (I i.1)) fun _ => f) P = 0 := (map_eq_zero_iff _ gen).1 ((comp_aeval_apply _ _ _).trans
@@ -105,7 +105,7 @@ theorem aevalEqPolynomial (id : ContainsSpecialLinearCardCondition) (rtImpl : Su
   have polynomialEqMvPolynomial : ∀ P : MvPolynomial _ AlgebraicNumbersImpl, eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) (map (algebraMap AlgebraicNumbersImpl ℂ) P) = E (aeval c P) := fun P =>
     (eval_map _ _ _).trans ((congrArg (aeval · P) (funext (Sum.rec (fun i => (he _).symm) fun _ => rfl))).trans
       (comp_aeval_apply _ E P).symm)
-  have lc := detLog (s := s) g id (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen) (r' 1)
+  have lc := detLog (s := s) g id (le_seq_of_le s _ _) (le_seq_of_le s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen) (r' 1)
   generalize hN : (of fun a b => T.d a (t b)) = N at d0
   have ex : ∀ a, ∃ D, PolynomialIdentityCondition (RingHom.id _) D ∧ ∀ y, D (T.φ y) = T.φ (N⁻¹ a ⬝ᵥ fun l => T.d l y) := fun a => by
     obtain ⟨ψ, p⟩ := PolynomialIdentityCondition.hom (i := T.φ) (δ := fun y => T.φ (N⁻¹ a ⬝ᵥ fun l => T.d l y))
@@ -118,25 +118,25 @@ theorem aevalEqPolynomial (id : ContainsSpecialLinearCardCondition) (rtImpl : Su
   have matrixInProof_26 : ∀ a (Q : {Q // matrixInProof_9 (s.mvPolynomialInProof_3 12) Q ∧ eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) Q = 0}),
       ∑ l, e (D a (c l)) * eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) (pderiv l Q.1) = 0 := fun a ⟨_, u, z⟩ => by
     obtain ⟨Q, rfl⟩ := lift u
-    have := congrArg e (differentialEqAevalAeval (d1 a) (constantZeroImpl.algebraMapEqZero_7 (d1 a)) c Q)
+    have := congrArg e (differentialEqAevalAeval (d1 a) (AlmostAllPrimes.algebraMapEqZero_7 (d1 a)) c Q)
     rw [(map_eq_zero E).1 ((polynomialEqMvPolynomial Q).symm.trans z), (d1 a).aevalIff, map_zero, map_sum] at this
     exact (Finset.sum_congr rfl fun l _ => by rw [pderiv_map, polynomialEqMvPolynomial, map_mul]; rfl).trans this.symm
   have t1 : ∀ a b, e (D a (c (.inr (.inl b)))) = (1 : Matrix _ _ ℂ) a b := fun a b => by
     have := congrFun₂ (nonsing_inv_mul N (Ne.isUnit d0)) a b
     rw [show c (.inr (.inl b)) = T.φ (t b) from rfl, d2, show (N⁻¹ a ⬝ᵥ fun l => T.d l (t b)) = (N⁻¹ * N) a b by rw [← hN]; rfl, this]
     simp [one_apply, apply_ite]
-  refine rtImpl _ _ (s.mvPolynomialInProof_3 98) (s.factorialBoundIdentity _) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) _ _ _ (r' 98) (elimBound (s := s) g
+  refine rtImpl _ _ (s.mvPolynomialInProof_3 98) (s.factorialBoundIdentity _) (le_seq_of_le s _ _) (le_seq_of_le s _ _) _ _ _ (r' 98) (elimBound (s := s) g
     (fun w : ((m.κ → ℂ) × (Fin T.n ⊕ Fin T.n → ℂ)) × ℂ => ∃ V : Fin T.n → m.κ ⊕ Fin T.n ⊕ Fin T.n → ℂ,
       (∀ a (Q : {Q // matrixInProof_9 (s.mvPolynomialInProof_3 12) Q ∧ eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) Q = 0}),
         ∑ l, V a l * eval (Sum.elim w.1.1 w.1.2) (pderiv l Q.1) = 0) ∧ (∀ a b, V a (.inr (.inl b)) = (1 : Matrix _ _ ℂ) a b) ∧
       w.2 = (of fun a b => V a (.inr (.inr b))).det ^ T.k) 98 ⟨fun a l => e (D a (c l)), matrixInProof_26, t1, ?_⟩
     ((Set.countable_singleton ((of fun a b => e (D a (c (.inr (.inr b))))).det ^ T.k)).mono ?_))
-  · rw [subgroupInProof.integralIdentity, subgroupInProof.integralIdentity, hN, mul_div_mul_left _ _ ((map_ne_zero_iff _ injectiveInProof_4).2 T.hNeInProof_2.1), ← map_div₀, mul_div_mul_left _ _ T.h.ne_zero,
+  · rw [subgroupInProof.integralIdentity, subgroupInProof.integralIdentity, hN, mul_div_mul_left _ _ ((map_ne_zero_iff _ injectiveInProof_4).2 T.nu_ne_zero_and_weight_one.1), ← map_div₀, mul_div_mul_left _ _ T.h.ne_zero,
       ← div_pow, div_eq_inv_mul, ← Ring.inverse_eq_inv, ← det_nonsing_inv, ← det_mul, map_pow, map_pow, RingHom.map_det, RingHom.map_det]
     exact congrArg (·.det ^ _) (Matrix.ext fun a b => congrArg e (d2 a (t' b)).symm)
   · rintro _ ⟨V, v1, v2, rfl⟩
     refine congrArg (·.det ^ _) (Matrix.ext fun a b => sub_eq_zero.1 (fderivEqZero_3 E c (fun l => V a l - e (D a (c l))) (fun P z => ?_) (.inr (.inr b))
-      fun D' d k => constantZeroImpl.aevalElim (hN ▸ d0 :) d (fun b => k (.inr (.inl b)) (sub_eq_zero.2 ((v2 a b).trans (t1 a b).symm))) _))
+      fun D' d k => AlmostAllPrimes.aevalElim (hN ▸ d0 :) d (fun b => k (.inr (.inl b)) (sub_eq_zero.2 ((v2 a b).trans (t1 a b).symm))) _))
     simp only [← polynomialEqMvPolynomial, ← pderiv_map]
     have := lc P ((eval_map _ _ _).symm.trans ((polynomialEqMvPolynomial P).trans (by rw [z, map_zero])))
     generalize map (algebraMap AlgebraicNumbersImpl ℂ) P = Q at this

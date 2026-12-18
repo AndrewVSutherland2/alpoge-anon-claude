@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 import P.BombieriLangHeights.DivisorialModels.AlgOfSize
 import P.BombieriLangHeights.DivisorialModels.KeyMatrixDet
 import P.BombieriLangHeights.DivisorialModels.HPdimTHcard
@@ -9,7 +9,7 @@ import P.BombieriLangHeights.DivisorialModels.HPdimTHcard
 noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Real
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize pointEq algebraMapInProof_2)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize pointEq algebraMapInProof_2)
 
 namespace LiftCondition_47
 

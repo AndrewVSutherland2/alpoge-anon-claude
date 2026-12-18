@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.SumProductFormulas.AddMonoidAlgebraSi
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -137,7 +137,7 @@ lemma addLePow_59 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ ide
     CoeffSupportCondition i (i + 1) (existsNumberFieldMvPolynomial A g g' m x) ∧ idealEqLog D (existsNumberFieldMvPolynomial A g g' m x) ≤ 2 ^ (2 * s) := by
   unfold existsNumberFieldMvPolynomial
   split_ifs
-  exacts [hA .., hA .., ⟨(SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio, (oneBound_3 _).trans (one_le_pow₀ one_le_two)⟩]
+  exacts [hA .., hA .., ⟨(SignTypeExactsCondition.adjoinEqTop _).epImpl, (oneBound_3 _).trans (one_le_pow₀ one_le_two)⟩]
 
 lemma sumLeCard_23 {B : Type} [Fintype B] {f : (B → F) → submoduleInProof_3} {n : ℕ} (h : ∀ b, idealEqLog D (f b) ≤ 2 ^ n) :
     idealEqLog D (∑ b, f b) ≤ 2 ^ (card B + n) :=
@@ -151,7 +151,7 @@ lemma mulBoundInProof_38 {p : Prop} {a : submoduleInProof_3} : idealEqLog D (adj
 
 lemma addLeCard_5 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ idealEqLog D (A b y) ≤ 2 ^ (2 * s)) (e x) :
     CoeffSupportCondition i (i + 1) (argInProof_2 e₁ e₂ e₃ A e x) ∧ idealEqLog D (argInProof_2 e₁ e₂ e₃ A e x) ≤ 2 ^ (card (submoduleInProof_66 R k w L) + 4 * s) := by
-  refine ⟨.mprInProof fun _ _ => .mprInProof fun _ _ => .mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul
+  refine ⟨.mprInProof fun _ _ => .mprInProof fun _ _ => .mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul
     (.inlMemInr fun _ _ => (addLePow_59 A hA ..).1), ?_⟩
   refine (sumLeCard_23 fun _ => sumLeCard_23 fun _ => sumLeCard_23 fun _ =>
     mulBoundInProof_38.trans (prodLeCard_2 fun _ => (addLePow_59 A hA ..).2)).trans_eq ?_
@@ -160,4 +160,4 @@ lemma addLeCard_5 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ ide
   omega
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

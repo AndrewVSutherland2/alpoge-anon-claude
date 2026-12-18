@@ -317,15 +317,15 @@ theorem valuePos_235 (D : Dt) (hS : IsStarProjectionCondition D) : 0 < D.n := by
   · exact h
 
 theorem posDefInProof_25 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) : (D.summableGtExp y).PosDef := by
-  have h1 : y ∈ pts D.L := connectedComponentIn_subset (pts D.L) D.y₀ hy
-  simp only [pts, Set.mem_ofPred_eq] at h1
+  have h1 : y ∈ periodPoints D.L := connectedComponentIn_subset (periodPoints D.L) D.y₀ hy
+  simp only [periodPoints, Set.mem_ofPred_eq] at h1
   exact h1.2
 
 theorem detIdentity_100 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) :
-    (D.summableGtExp y).det = |(((isKillingDistinct D.L ℤ).det : ℤ) : ℝ)| := by
+    (D.summableGtExp y).det = |(((killingMatrix D.L ℤ).det : ℤ) : ℝ)| := by
   have hpos := (posDefInProof_25 D hy).det_pos
-  have h1 : y ∈ pts D.L := connectedComponentIn_subset (pts D.L) D.y₀ hy
-  simp only [pts, Set.mem_ofPred_eq] at h1
+  have h1 : y ∈ periodPoints D.L := connectedComponentIn_subset (periodPoints D.L) D.y₀ hy
+  simp only [periodPoints, Set.mem_ofPred_eq] at h1
   obtain ⟨h3, -⟩ := h1
   set A := ad D.L ℝ y with hA
   have frameInProof_4 : A ^ 2 * A ^ 2 = -(A ^ 2) := by
@@ -344,11 +344,11 @@ theorem detIdentity_100 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy :
     · exact h'
     · have := abs_nonneg (1 + (2 : ℝ) • A ^ 2).det
       linarith
-  have hK : isKillingDistinct D.L ℝ = castInProof_63 (isKillingDistinct D.L ℤ) := by
+  have hK : killingMatrix D.L ℝ = castInProof_63 (killingMatrix D.L ℤ) := by
     ext i j
-    simp [isKillingDistinct, castInProof_63]
+    simp [killingMatrix, castInProof_63]
   rw [← abs_of_pos hpos]
-  show |(-(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • A ^ 2))).det| = _
+  show |(-(killingMatrix D.L ℝ * (1 + (2 : ℝ) • A ^ 2))).det| = _
   rw [Matrix.det_neg, Matrix.det_mul, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, hDetIdentity_30,
     mul_one, hK, castEqDet]
 
@@ -364,7 +364,7 @@ theorem castIdentity_42 {m : ℕ} (a : Fin m → ℤ) : isAdicCompleteIdeal (zer
   ext k
   simp [isAdicCompleteIdeal, zeroLocusGt, castInProof_60]
 
-theorem powBoundInProof_751 (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : IsStarProjectionCondition D) (hX : |(isKillingDistinct D.L ℤ).det| ≤ X)
+theorem powBoundInProof_751 (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : IsStarProjectionCondition D) (hX : |(killingMatrix D.L ℤ).det| ≤ X)
     (Z : ℕ) (y : MatrixMvPolynomialCondition D.n ℝ) (hT : SecNilIsNilpotentSecData D Z y) :
       ∃ P : memPts D.n, ∀ i, instValuationSubringMax D y (isAdicCompleteIdeal (zeroLocusGt (P.1ᵀ i))) ≤ (X + Z + 2) ^ (N * N + N + 1) := by
   obtain ⟨hy, intermediateFieldAdjoin_53⟩ := hT
@@ -410,7 +410,7 @@ theorem powBoundInProof_751 (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : 
     linarith
   have hdetImpl : (D.summableGtExp y).det ≤ X := by
     rw [detIdentity_100 D hy]
-    have : |(((isKillingDistinct D.L ℤ).det : ℤ) : ℝ)| = ((|(isKillingDistinct D.L ℤ).det| : ℤ) : ℝ) := by push_cast; rfl
+    have : |(((killingMatrix D.L ℤ).det : ℤ) : ℝ)| = ((|(killingMatrix D.L ℤ).det| : ℤ) : ℝ) := by push_cast; rfl
     rw [this]
     exact_mod_cast hX
   have hb := (powLeProd_4 _ (by positivity) hlowImpl i).trans
@@ -438,13 +438,13 @@ theorem powBoundInProof_751 (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : 
         have : n * n ≤ N * N := Nat.mul_le_mul hn hn
         omega
 
-theorem detLeMemPts (N : ℕ) : ∃ c : ℕ, ∀ (D : Dt) (X : ℕ), D.n ≤ N → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ X →
+theorem detLeMemPts (N : ℕ) : ∃ c : ℕ, ∀ (D : Dt) (X : ℕ), D.n ≤ N → IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ X →
     ∀ (Z : ℕ) (y : MatrixMvPolynomialCondition D.n ℝ), SecNilIsNilpotentSecData D Z y →
       ∃ P : memPts D.n, ∀ i, instValuationSubringMax D y (isAdicCompleteIdeal (zeroLocusGt (P.1ᵀ i))) ≤ (X + Z + 2) ^ c :=
   ⟨N * N + N + 1, fun D X hn hS hX Z y hT => powBoundInProof_751 N D X hn hS hX Z y hT⟩
 
 def castInProof_49 (D : Dt) (i : Fin D.n) : FlipCondition D.n ℝ := (D.L.c i).map (Int.cast : ℤ → ℝ)
-def nonsingInvUnitInProof (D : Dt) (a b : MatrixMvPolynomialCondition D.n ℝ) : ℝ := a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ b
+def nonsingInvUnitInProof (D : Dt) (a b : MatrixMvPolynomialCondition D.n ℝ) : ℝ := a ⬝ᵥ killingMatrix D.L ℝ *ᵥ b
 
 theorem castIdentity_53 (D : Dt) (x : MatrixMvPolynomialCondition D.n ℝ) : ad D.L ℝ x = ∑ i, x i • castInProof_49 D i := rfl
 
@@ -487,8 +487,8 @@ theorem traceIdentity_109 (D : Dt) (a b : MatrixMvPolynomialCondition D.n ℝ) :
   simp only [smul_mul_smul_comm, Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul]
   simp only [nonsingInvUnitInProof, dotProduct, Matrix.mulVec, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  have : (isKillingDistinct D.L ℝ) i j = (castInProof_49 D i * castInProof_49 D j).trace := by
-    simp only [isKillingDistinct, Matrix.of_apply, castInProof_49, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
+  have : (killingMatrix D.L ℝ) i j = (castInProof_49 D i * castInProof_49 D j).trace := by
+    simp only [killingMatrix, Matrix.of_apply, castInProof_49, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
     push_cast
     rfl
   rw [this]
@@ -533,8 +533,8 @@ theorem addIdentity_857 (D : Dt) (y u w : MatrixMvPolynomialCondition D.n ℝ) :
 def flipCondition_8 (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) : FlipCondition D.n ℝ := 1 + (2 : ℝ) • ad D.L ℝ y ^ 2
 
 theorem powIdentity_739 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) : ad D.L ℝ y ^ 3 = -ad D.L ℝ y := by
-  have h1 : y ∈ pts D.L := connectedComponentIn_subset (pts D.L) D.y₀ hy
-  simp only [pts, Set.mem_ofPred_eq] at h1
+  have h1 : y ∈ periodPoints D.L := connectedComponentIn_subset (periodPoints D.L) D.y₀ hy
+  simp only [periodPoints, Set.mem_ofPred_eq] at h1
   exact h1.1
 
 theorem mulEqOne_95 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) : flipCondition_8 D y * flipCondition_8 D y = 1 := by
@@ -547,7 +547,7 @@ theorem mulEqOne_95 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y �
         module
     _ = 1 := by rw [frameInProof_4, add_neg_cancel, smul_zero, add_zero]
 
-theorem flipConditionIdentity (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) : D.summableGtExp y = -(isKillingDistinct D.L ℝ * flipCondition_8 D y) := rfl
+theorem flipConditionIdentity (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) : D.summableGtExp y = -(killingMatrix D.L ℝ * flipCondition_8 D y) := rfl
 
 theorem matrixMulVecMulVecEq (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) (v : MatrixMvPolynomialCondition D.n ℝ) :
     ad D.L ℝ y *ᵥ (ad D.L ℝ y *ᵥ (ad D.L ℝ y *ᵥ v)) = -(ad D.L ℝ y *ᵥ v) := by
@@ -1097,7 +1097,7 @@ theorem castIdentity_43 {m : ℕ} (A : FlipCondition m ℤ) : castInProof_63 (A 
   ext i j
   simp [castInProof_63, Matrix.one_apply]
 
-theorem arithmeticActionBound (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : IsStarProjectionCondition D) (hX : |(isKillingDistinct D.L ℤ).det| ≤ X)
+theorem arithmeticActionBound (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : IsStarProjectionCondition D) (hX : |(killingMatrix D.L ℤ).det| ≤ X)
     (M Z : ℕ) (y : MatrixMvPolynomialCondition D.n ℝ) (hT : SecNilIsNilpotentSecData D Z y) (γ : memPts D.n) (hγ : γ ∈ D.subMembership M) (hNeInProof : γ ≠ 1) :
     (M : ℝ) ≤ (X + Z + 2) ^ (N * N + N + 8) * (1 + derivLogDeriv D y (arithmeticAction γ y)) ^ (N * N + N + 8) := by
   obtain ⟨P, hP⟩ := powBoundInProof_751 N D X hn hS hX Z y hT
@@ -1594,7 +1594,7 @@ theorem castIdentity_29 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (hy :
   · exact ⟨j2Impl - j1Impl, by omega, by omega, hfix j1Impl j2Impl h heq'⟩
   · exact ⟨j1Impl - j2Impl, by omega, by omega, hfix j2Impl j1Impl h heq'.symm⟩
 
-theorem oneLeArithmeticAction (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : IsStarProjectionCondition D) (hX : |(isKillingDistinct D.L ℤ).det| ≤ X)
+theorem oneLeArithmeticAction (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS : IsStarProjectionCondition D) (hX : |(killingMatrix D.L ℤ).det| ≤ X)
     (M Z : ℕ) (y : MatrixMvPolynomialCondition D.n ℝ) (hT : SecNilIsNilpotentSecData D Z y) (γ : memPts D.n) (hγ : γ ∈ D.subMembership M) (hNeInProof : γ ≠ 1) (h3 : 3 ∣ M) :
     1 ≤ (X + Z + 2) ^ (10 + ((N * N + N + 1 + 2) * N + 3) * (2 * N)) * derivLogDeriv D y (arithmeticAction γ y) := by
   obtain ⟨P, hP0⟩ := powBoundInProof_751 N D X hn hS hX Z y hT
@@ -1616,10 +1616,10 @@ theorem oneLeArithmeticAction (N : ℕ) (D : Dt) (X : ℕ) (hn : D.n ≤ N) (hS 
     rw [detIdentity_100 D hy]
     have hpos := (posDefInProof_25 D hy).det_pos
     rw [detIdentity_100 D hy] at hpos
-    have hne0 : (isKillingDistinct D.L ℤ).det ≠ 0 := by
+    have hne0 : (killingMatrix D.L ℤ).det ≠ 0 := by
       intro h0; rw [h0] at hpos; simp at hpos
     have := Int.one_le_abs hne0
-    have h' : ((1 : ℤ) : ℝ) ≤ ((|(isKillingDistinct D.L ℤ).det| : ℤ) : ℝ) := by exact_mod_cast this
+    have h' : ((1 : ℤ) : ℝ) ≤ ((|(killingMatrix D.L ℤ).det| : ℤ) : ℝ) := by exact_mod_cast this
     simpa using h'
   set A : ℝ := (4 * T) ^ D.n
   have hA0Impl : 0 ≤ A := by positivity

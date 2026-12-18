@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LiftLangConditionCondition
+namespace Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 
 private theorem sumEqInl_4 {α β : Type} (f : α ⊕ β → ℝ) (hf : f.support.Finite) :
@@ -52,4 +52,4 @@ theorem sumLeInl (hPL : NumberFieldPlaceCondition) {F B ι : Type} [Field F] [Nu
     _ = ∑ᶠ w, A w + ∑ᶠ w, Bd w := finsum_add_distrib hFinrankIdentity_6 hCardinalIdentity
     _ = _ := by rw [hframe, hsum N]
 
-end Arithmetic.CompleteVarieties.LiftLangConditionCondition
+end Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound

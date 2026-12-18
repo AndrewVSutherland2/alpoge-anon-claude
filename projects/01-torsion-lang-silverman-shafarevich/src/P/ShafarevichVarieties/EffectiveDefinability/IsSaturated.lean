@@ -8,20 +8,20 @@ inductive subringInProof_4 : Type
   | add | mul | one
   | not (φ : subringInProof_4) | and (φ ψ : subringInProof_4) | ex (φ : subringInProof_4) | all (φ : subringInProof_4)
   | supportEqAlgebraMap (f : ℕ → ℕ) (r : ℕ → ℕ → ℕ) (hf : Primrec f) (hr : Primrec₂ r) (φ : subringInProof_4)
-def subringInProof_4.IsSaturatedImpl (K : Type) [Field K] : subringInProof_4 → ℕ → (ℕ → K) → Prop
+def subringInProof_4.Realize (K : Type) [Field K] : subringInProof_4 → ℕ → (ℕ → K) → Prop
   | .add, _, e => e 0 + e 1 = e 2
   | .mul, _, e => e 0 * e 1 = e 2
   | .one, _, e => e 0 = 1
-  | .not φ, n, e => ¬ φ.IsSaturatedImpl K n e
-  | .and φ ψ, n, e => φ.IsSaturatedImpl K n e ∧ ψ.IsSaturatedImpl K n e
-  | .ex φ, n, e => ∃ e', φ.IsSaturatedImpl K n (ilImpl e e')
-  | .all φ, n, e => ∀ i < n.unpair.2, φ.IsSaturatedImpl K (Nat.pair n.unpair.1 i) e
-  | .supportEqAlgebraMap f r _ _ φ, n, e => φ.IsSaturatedImpl K (f n) fun i => e (r n i)
+  | .not φ, n, e => ¬ φ.Realize K n e
+  | .and φ ψ, n, e => φ.Realize K n e ∧ ψ.Realize K n e
+  | .ex φ, n, e => ∃ e', φ.Realize K n (ilImpl e e')
+  | .all φ, n, e => ∀ i < n.unpair.2, φ.Realize K (Nat.pair n.unpair.1 i) e
+  | .supportEqAlgebraMap f r _ _ φ, n, e => φ.Realize K (f n) fun i => e (r n i)
 abbrev E := ℕ → ℂ
-def ValuationCondition {α : Type} (enc : α → ℕ) (P : α → E → Prop) : Prop := ∃ φ : subringInProof_4, ∀ a e, P a e ↔ φ.IsSaturatedImpl ℂ (enc a) e
+def ValuationCondition {α : Type} (enc : α → ℕ) (P : α → E → Prop) : Prop := ∃ φ : subringInProof_4, ∀ a e, P a e ↔ φ.Realize ℂ (enc a) e
 def MvPolynomialIsAlgClosedCondition : Prop := ∀ (φ : subringInProof_4) (n : ℕ), ∃ T : Finset (Finset (MvPolynomial ℕ ℤ) × MvPolynomial ℕ ℤ), ∀ (K : Type) [Field K] [IsAlgClosed K] (e : ℕ → K),
-  φ.IsSaturatedImpl K n e ↔ ∃ t ∈ T, (∀ p ∈ t.1, aeval e p = 0) ∧ aeval e t.2 ≠ 0
-def UltrafilterFilterCondition : Prop := ∀ (φ : subringInProof_4) (n : ℕ → ℕ) (c : E), (∀ e, ∃ w, φ.IsSaturatedImpl ℂ (n w) (ilImpl c e)) → ∃ W, ∀ e, ∃ w ≤ W, φ.IsSaturatedImpl ℂ (n w) (ilImpl c e)
+  φ.Realize K n e ↔ ∃ t ∈ T, (∀ p ∈ t.1, aeval e p = 0) ∧ aeval e t.2 ≠ 0
+def UltrafilterFilterCondition : Prop := ∀ (φ : subringInProof_4) (n : ℕ → ℕ) (c : E), (∀ e, ∃ w, φ.Realize ℂ (n w) (ilImpl c e)) → ∃ W, ∀ e, ∃ w ≤ W, φ.Realize ℂ (n w) (ilImpl c e)
 def ValuationConditionPairCondition : Prop := ∀ P : ℕ × ℕ → E → Prop, ValuationCondition (fun a => Nat.pair a.1 a.2) P → (∀ k e, ∃ w, P (k, w) e) →
   ∃ G : ℕ → ℕ, Computable G ∧ ∀ k e, ∃ w ≤ G k, P (k, w) e
 inductive subInProof_46 | n | k | e
@@ -39,7 +39,7 @@ def PrimrecSubringCondition : Prop := (∀ f : ℕ → ℕ → ℕ, Primrec₂ f
 def ContainsSpecialLinearNcardCondition : Prop := NatPairUnpairPairTheory.subringInProof_10 fun M : AlgebraicNumbersMatrixIntermediate => (∃ F : Field (M.T .k), SignIdentityWittVectorCondition M F ∧ @IsAlgClosed _ F ∧ @CharZero _ F.toDivisionRing.toRing.toAddGroupWithOne.toAddMonoidWithOne) ∧
   ∀ (v : ℕ → M.T .k) (m : ℕ), ∃ e, ∀ i < m, polynomialMvPolynomial_3 M e i = v i
 def SubringPderivGtCondition : Prop := ∀ φ : subringInProof_4, NatPairUnpairPairTheory.subringInProof_10 fun M : AlgebraicNumbersMatrixIntermediate => ∀ F : Field (M.T .k), SignIdentityWittVectorCondition M F → ∀ a e,
-  M.pderivGt (a := .n) (b := .e) (φ.IsSaturatedImpl ℂ) (dNotMemAdjoin M a) e ↔ @subringInProof_4.IsSaturatedImpl _ F φ a (polynomialMvPolynomial_3 M e)
+  M.pderivGt (a := .n) (b := .e) (φ.Realize ℂ) (dNotMemAdjoin M a) e ↔ @subringInProof_4.Realize _ F φ a (polynomialMvPolynomial_3 M e)
 def EncCondition : Prop := PrimrecSubringCondition → ContainsSpecialLinearNcardCondition → SubringPderivGtCondition
 def EncCondition_2 : Prop := NatPairUnpairPairTheory.SubringPderivGtCondition_2 → MvPolynomialIsAlgClosedCondition → UltrafilterFilterCondition → PrimrecSubringCondition → ContainsSpecialLinearNcardCondition → SubringPderivGtCondition → ValuationConditionPairCondition
 end EffectiveDefinability

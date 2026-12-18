@@ -77,14 +77,14 @@ theorem subIdentity_26 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Stab f O) :
       rw [map_sub, sub_eq_zero]
       exact LinearMap.congr_fun hs _
     simpa only [map_sub, sub_eq_zero, LinearMap.comp_apply] using idealInclusionEqZero_4 hf h
-  refine ⟨⟨idealInclusion O ∘ₗ f.1 ∘ₗ s, (finrankBound ⊤ O le_top _ (evalDistinctEqComapSubmodule f)).1, (finrankBound ⊤ O le_top _ (evalDistinctEqComapSubmodule f)).2, fun y => ?_⟩, key⟩
+  refine ⟨⟨idealInclusion O ∘ₗ f.1 ∘ₗ s, (finrankBound ⊤ O le_top _ (endGraph f)).1, (finrankBound ⊤ O le_top _ (endGraph f)).2, fun y => ?_⟩, key⟩
   rw [finrankBoundIffIdealInclusion]
   constructor
   · rintro ⟨x, hx, rfl⟩
-    rw [key, ← comapSubmoduleIffInr.1 hx]
+    rw [key, ← mem_endGraph.1 hx]
   · intro hy
     obtain ⟨w, hw⟩ := surjectiveComap O (y (.inl ()))
-    refine ⟨Sum.elim (fun _ => w) fun _ => f.1 w, comapSubmoduleIffInr.2 rfl, funext fun | .inl () => hw | .inr () => ?_⟩
+    refine ⟨Sum.elim (fun _ => w) fun _ => f.1 w, mem_endGraph.2 rfl, funext fun | .inl () => hw | .inr () => ?_⟩
     rw [hy, ← hw, key]
     rfl
 

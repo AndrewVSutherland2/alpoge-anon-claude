@@ -28,12 +28,12 @@ private theorem transLeNatDegreeZero {G G' : ℕ → ℕ} (hG : Lift G G') (hrun
     SeparableSquareValuesBound G' := by
   intro r hr f hfsImpl hfd hsq
   have liftInProof_38 : G r ≤ G' r := hG.le (i := 1) (by simp) (by norm_num)
-  have hRLeJ_2 : r < G' r := (hG.1.valuationStrictBound_2 r).trans_le liftInProof_38
-  have rEqZero : f ≠ 0 := by
+  have hRLeJ_2 : r < G' r := (hG.1.lt_apply r).trans_le liftInProof_38
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     rw [natDegree_zero] at hfd
     omega
-  obtain ⟨c, s, g, hc, hs, hg, rfl⟩ := SubmoduleConditionDetCondition.isLocalizationIntegerNormalization f rEqZero
+  obtain ⟨c, s, g, hc, hs, hg, rfl⟩ := SubmoduleConditionDetCondition.isLocalizationIntegerNormalization f argumentInProof_438
   have hc0 : c ≠ 0 := hc.ne_zero
   have hu : (c : ℚ) * s ^ 2 ≠ 0 := mul_ne_zero (by exact_mod_cast hc0) (pow_ne_zero _ hs)
   have hgd : g.natDegree = r := by

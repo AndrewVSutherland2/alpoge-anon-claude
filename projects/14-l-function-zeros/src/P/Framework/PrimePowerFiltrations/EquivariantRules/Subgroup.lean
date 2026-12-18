@@ -97,13 +97,13 @@ end Hull
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {Γ Δ : Type} {I I' : Finset MixedAlphabetIndex}
 
-theorem distIdentity_112 {x y y' : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepIntegrableCondition W I y)
-    (hy' : StepIntegrableCondition W I y') : dist (x ⊞₂ y) (x ⊞₂ y') = dist y y' :=
-  (distIdentity_21 (B := ⟨1, I⟩) hN (by simpa [FamElimInrDepNilData.subringInProof_3] using hx) (by simpa [FamElimInrDepNilData.subalgebraMvPolynomial] using hy)
-    (by simpa [FamElimInrDepNilData.subalgebraMvPolynomial] using hy')).1
+theorem distIdentity_112 {x y y' : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepsMemDisjointStepClosure W I y)
+    (hy' : StepsMemDisjointStepClosure W I y') : dist (x ⊞₂ y) (x ⊞₂ y') = dist y y' :=
+  (distIdentity_21 (B := ⟨1, I⟩) hN (by simpa [RenamedBlock.subringInProof_3] using hx) (by simpa [RenamedBlock.InvSmulStepsMemDisjointStepClosure] using hy)
+    (by simpa [RenamedBlock.InvSmulStepsMemDisjointStepClosure] using hy')).1
 
-theorem matrixBound_166 {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepIntegrableCondition W I y)
-    (u : W.M.F) : IsClosedConvexNonempty {w | StepIntegrableCondition W I w ∧ conePairing (x ⊞₂ y) u ≤ conePairing (x ⊞₂ w) u} := by
+theorem matrixBound_166 {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepsMemDisjointStepClosure W I y)
+    (u : W.M.F) : IsClosedConvexNonempty {w | StepsMemDisjointStepClosure W I w ∧ conePairing (x ⊞₂ y) u ≤ conePairing (x ⊞₂ w) u} := by
   have hK := (isClosedInProof_5 (W := W) I).1.projIdentitySmul (isClosedInProof_5 I).2
   refine ⟨(isClosedInProof_5 I).2.inter (isClosed_le continuous_const (continuousGtMatrix.comp
     ((continuousGt.comp (continuous_const.prodMk continuous_id)).prodMk continuous_const))),
@@ -123,7 +123,7 @@ theorem matrixBound_100 (hd : Disjoint I I') {Z' : MixedSampleSpace → Δ} (hZ'
     (hu : ∀ (g : mixedRenamingGroup) (J : Finset MixedAlphabetIndex), moveVar g Z' = Z' → Renaming g.1 J → Disjoint J I →
       g • u = u) :
     conePairing (x ⊞₂ y) u ≤ conePairing (x ⊞₂ projFixedByStabilizer Z' y) u := by
-  have hy' : StepIntegrableCondition W I y := hy.existsMvPolynomialAeval hd
+  have hy' : StepsMemDisjointStepClosure W I y := hy.existsMvPolynomialAeval hd
   refine (aMembership_9 hd.symm hZ' hy (matrixBound_166 hN hx hy' u) fun g J hg hJImpl hJI =>
     ⟨hy'.g hJImpl hJI.symm, le_of_eq ?_⟩).2
   conv_rhs => rw [← hx g J hJImpl hJI.symm, ← hu g J hg hJImpl hJI, ← isometrySmulLipschitzWithEq, matrixIdentity_11]

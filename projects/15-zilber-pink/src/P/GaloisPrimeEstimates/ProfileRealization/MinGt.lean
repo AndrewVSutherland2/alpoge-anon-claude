@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -50,13 +50,13 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.minGt {w : PairMemDomUpperD
   · obtain ⟨α₀⟩ := hNeInProof
     have hd1Impl : 1 ≤ Fintype.card w.D := Fintype.card_pos_iff.mpr w.b.index_nonempty
     have hd : (1 : ℝ) ≤ (Fintype.card w.D : ℝ) := by exact_mod_cast hd1Impl
-    have differentiableOnEqExp : ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
+    have argumentInProof_397 : ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
       intro P hP
       obtain ⟨hlq, realInProof_31⟩ := elimSym_2 α₀
       have hq1Impl : (1 : ℝ) ≤ (q α₀ : ℝ) := by
         have := NeZero.ne (q α₀)
         exact_mod_cast Nat.one_le_iff_ne_zero.mpr this
-      have hAlgebraMapNeZero : 0 ≤ Real.log (q α₀ : ℝ) := Real.log_nonneg hq1Impl
+      have argumentInProof_405 : 0 ≤ Real.log (q α₀ : ℝ) := Real.log_nonneg hq1Impl
       have hLogIdentity_15 : Real.log (q α₀ : ℝ) ≤ S := by nlinarith
       have naturalInProof_35 : (7 : ℝ) ≤ ((P : ℕ) : ℝ) := by exact_mod_cast ω.naturalInProof P hP
       have hPosOfMulPosRightIdentity : (0 : ℝ) < ((P : ℕ) : ℝ) := by linarith
@@ -81,15 +81,15 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.minGt {w : PairMemDomUpperD
       simpa [Pi.add_apply] using hle P α m μ
     have hS₁ : MeasurableConditionCardCondition ω S n a₁ := ⟨fun P hP => ⟨hHle_3 P hP, fun α m μ => by
       have := hle' P α m μ; have := NNReal.coe_nonneg (a₂ P α m μ)
-      have := NNReal.coe_nonneg (a₃ P α m μ); linarith⟩, hcard, differentiableOnEqExp⟩
+      have := NNReal.coe_nonneg (a₃ P α m μ); linarith⟩, hcard, argumentInProof_397⟩
     have hS₂ : MeasurableConditionCardCondition ω S n a₂ := ⟨fun P hP => ⟨hHle P hP, fun α m μ => by
       have := hle' P α m μ; have := NNReal.coe_nonneg (a₁ P α m μ)
-      have := NNReal.coe_nonneg (a₃ P α m μ); linarith⟩, hcard, differentiableOnEqExp⟩
+      have := NNReal.coe_nonneg (a₃ P α m μ); linarith⟩, hcard, argumentInProof_397⟩
     have hMvPolynomialIdentity_13 : MeasurableConditionCardCondition ω S n a₃ := ⟨fun P hP => ⟨hHle_2 P hP, fun α m μ => by
       have := hle' P α m μ; have := NNReal.coe_nonneg (a₁ P α m μ)
-      have := NNReal.coe_nonneg (a₂ P α m μ); linarith⟩, hcard, differentiableOnEqExp⟩
+      have := NNReal.coe_nonneg (a₂ P α m μ); linarith⟩, hcard, argumentInProof_397⟩
     have hSMembership_2 : MeasurableConditionCardCondition ω S n (a₁ + a₂ + a₃) :=
-      ⟨fun P hP => ⟨fun α => measurableCondition_24 (hHle_3 P hP α) (hHle P hP α) (hHle_2 P hP α), hle P⟩, hcard, differentiableOnEqExp⟩
+      ⟨fun P hP => ⟨fun α => measurableCondition_24 (hHle_3 P hP α) (hHle P hP α) (hHle_2 P hP α), hle P⟩, hcard, argumentInProof_397⟩
     have hPolynomialIdentity_7 : ∑ i ∈ (Finset.univ : Finset (Fin 3)), ![a₁, a₂, a₃] i = a₁ + a₂ + a₃ := by
       simp [Fin.sum_univ_three]
     have hBEqDep : ∑ i ∈ (Finset.univ : Finset (Fin 3)), ![B₁, B₂, B₃] i = B₁ + B₂ + B₃ := by
@@ -125,8 +125,8 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.minGt {w : PairMemDomUpperD
     have primrecSuccNonneg_5 : ∀ {b : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {B e : ℝ},
         w.FamilyCondition ω S n b (fun α o => lieLeNorm (w.linearIndependentMemSubmodule β) (X α o)) B e → 0 ≤ e := by
       intro b B e hb
-      obtain ⟨y, f, -, rEqZero, hfe, -⟩ := hb
-      exact le_trans (Finset.sum_nonneg fun P _ => mul_nonneg (ω.nonneg P) (rEqZero P)) hfe
+      obtain ⟨y, f, -, argumentInProof_438, hfe, -⟩ := hb
+      exact le_trans (Finset.sum_nonneg fun P _ => mul_nonneg (ω.nonneg P) (argumentInProof_438 P)) hfe
     have h2 := primrecSuccNonneg_5 (h₂ X hX)
     have h3 := primrecSuccNonneg_5 (h₃ X hX)
     have hfunImpl : (fun P α m μ => min 1 (a₁ P α m μ + a₂ P α m μ + a₃ P α m μ)) = a₁ := by
@@ -137,4 +137,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.minGt {w : PairMemDomUpperD
     have h4 : (0 : ℝ) ≤ 4 / S := by positivity
     exact (h₁ X hX).mono (by linarith) (by linarith)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

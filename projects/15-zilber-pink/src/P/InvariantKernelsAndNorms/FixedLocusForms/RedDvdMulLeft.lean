@@ -101,7 +101,7 @@ theorem pull (sl : AutomorphicForms.MinpolyIdentitySliceCondition) (a : D.IsComp
     obtain ⟨y, m', rfl⟩ := (matrixIdentity_28 s' s b).2.le (k _ _ y ((matrixIdentity_28 s' s b).2.ge ⟨x, m, rfl⟩) t)
     exact ⟨y, (singleEqProdIdentity s' s b m').1 (by rw [z1Impl]; exact t)⟩
 theorem sMemEval (cn : BasisAevalIdentityCondition) (k : ModelClosedConditionCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) : ∃ u ∈ H.castGtDet, (fun y => (u y)⁻¹) ∈ H.castGtDet ∧ ∀ x ∈ H.X, u x ≠ 0 ∧
-    (∀ γ ∈ D.subMembership 3, ∀ γ', ArithmeticActionCondition_2 H.L H.y₀ γ' → isAlgebraicIff γ * φ = φ * isAlgebraicIff γ' → arithmeticAction γ (matrixInProof_4 φ *ᵥ x) = matrixInProof_4 φ *ᵥ arithmeticAction γ' x ∧
+    (∀ γ ∈ D.subMembership 3, ∀ γ', IsAut H.L H.y₀ γ' → isAlgebraicIff γ * φ = φ * isAlgebraicIff γ' → arithmeticAction γ (matrixInProof_4 φ *ᵥ x) = matrixInProof_4 φ *ᵥ arithmeticAction γ' x ∧
       u (arithmeticAction γ' x) * D.castGt (adjoinEqA D γ) (matrixInProof_4 φ *ᵥ x) = H.castGt (adjoinEqA H γ') x ^ (D.n / H.n) * u x) ∧ ∀ (a : D.IsCompactIndLinearIndependentYData) (a' : H.IsCompactIndLinearIndependentYData) z z' y,
       (matrixInProof_4 φ).map ofReal *ᵥ a'.subringExt z' = a.subringExt z → (∀ j, 0 ≤ (z' j).im) → H.subringInProof_7 (a'.subringExt z') x y →
         u y * D.castGt (D.e2 (a.subringExt z)) (matrixInProof_4 φ *ᵥ x) = H.castGt (H.e2 (a'.subringExt z')) x ^ (D.n / H.n) * u x := by
@@ -148,11 +148,11 @@ theorem univGtAevalIff (cn : BasisAevalIdentityCondition) (k : ModelClosedCondit
       H.subringInProof_4 M' (e * w) fun y => u y ^ w * f (aevalIff_2 φ y) := fun M M' w f d l a => ⟨AutomorphicForms.P.powGtMem ((AutomorphicForms.P.subalgebraInProof_6 H).mul_mem (pow_mem u1 w)
         (h.castGtDet k a.1)) fun y _ => by simp [aevalIff_2, matrixInProof_4], fun γ' g' y m => let ⟨γ, g, t⟩ := l γ' g'; law M w f d a γ g M' γ' g' t y m⟩
   refine ⟨u, fun y m => (wittVector y m).1, u1.1, isHomogeneousIdentity, fun M w r z Δ M' k f E M0 F => ?_⟩
-  obtain ⟨-, M1Impl, M3Impl, finsuppStrictBound, -⟩ := E.pos
+  obtain ⟨-, M1Impl, M3Impl, argumentInProof_399, -⟩ := E.pos
   obtain ⟨c, existsInjectiveIdealSpan⟩ := existsInjectiveIdealSpan D.n
-  obtain ⟨q, q0, -, existsInjectiveIdealSpan⟩ := existsInjectiveIdealSpan D H φ (N + X + (isKillingDistinct H.L ℤ).det.natAbs) le_rfl s s' ⟨Bc.impDenIdentity b.1 (by omega), b.2.1, b.2.2.1,
+  obtain ⟨q, q0, -, existsInjectiveIdealSpan⟩ := existsInjectiveIdealSpan D H φ (N + X + (killingMatrix H.L ℤ).det.natAbs) le_rfl s s' ⟨Bc.impDenIdentity b.1 (by omega), b.2.1, b.2.2.1,
     b.2.2.2.1, b.2.2.2.2.1.trans (by omega), b.2.2.2.2.2⟩ (by rw [Int.abs_eq_natAbs]; omega)
-  refine (fg H _ _ (e * w) _ _ s' (onePoint_31.maxIdentity (mul_pos M1Impl q0) (M3Impl.mul_right q)) (mul_pos e0 finsuppStrictBound) (fun i => ModCastBetaReduceTheory.arithmeticActionIff.2 (isHomogeneousIdentity M _ w _ M3Impl
+  refine (fg H _ _ (e * w) _ _ s' (onePoint_31.maxIdentity (mul_pos M1Impl q0) (M3Impl.mul_right q)) (mul_pos e0 argumentInProof_399) (fun i => ModCastBetaReduceTheory.arithmeticActionIff.2 (isHomogeneousIdentity M _ w _ M3Impl
     (fun γ' g => (existsInjectiveIdealSpan M γ' g).imp fun _ p => ⟨lm (dvd_mul_left _ _) p.1, p.2⟩) (E.isHomogeneousIdentity i))) fun k f F => ?_).2 _ _ k f
       (onePoint_31.maxIdentity (mul_pos three_pos M0) (dvd_mul_right _ _)) (ModCastBetaReduceTheory.arithmeticActionIff.2 (AlgebraicCoordinates.K.subringInProof_38 F (dvd_mul_left _ _)))
   obtain ⟨K, K0, hK⟩ := mulIdentity_44 s' b.2.1 b.2.2.1

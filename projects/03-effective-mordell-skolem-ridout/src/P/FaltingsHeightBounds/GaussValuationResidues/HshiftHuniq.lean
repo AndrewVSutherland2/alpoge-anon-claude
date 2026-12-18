@@ -239,7 +239,7 @@ theorem mulEqConjIdentity (hM : 0 < M) (hτ : SiegelImpl τ) (hx : x (arithmetic
     (ht : ∀ (q : Fin g ⊕ Fin g → ℚ) (z : Fin g → ℂ) (ev : E →ₐ[AlgebraicClosureCarrier] ℂ), ExpCondition_5 τ x z ev →
       ExpCondition_5 τ x (z + mapsToIdentity τ q) (ev.comp (t q : E →ₐ[AlgebraicClosureCarrier] E)))
     (hper : ∀ (z : Fin g → ℂ) (ev : E →ₐ[AlgebraicClosureCarrier] ℂ), ExpCondition_5 τ x z ev → ∀ w, ExpCondition_5 τ x w ev ↔ BijectiveCondition τ M (z - w))
-    (hshift : MatrixSiegelCondition_74) {z₀ : Fin g → ℂ} {hMap_304 : E →ₐ[AlgebraicClosureCarrier] ℂ} (h₀ : ExpCondition_5 τ x z₀ hMap_304)
+    (hshift : ThetaCharTranslateMul) {z₀ : Fin g → ℂ} {hMap_304 : E →ₐ[AlgebraicClosureCarrier] ℂ} (h₀ : ExpCondition_5 τ x z₀ hMap_304)
     (n n' : Fin g ⊕ Fin g → ℤ) : ∃ (q : ℚ) (ζ : AlgebraicClosureCarrier), algebraMap AlgebraicClosureCarrier ℂ ζ = exp (2 * Real.pi * I * q) ∧
       x (haveINeZero_5 hM n') * zMod_50 t (fun j => (n' j : ZMod (M ^ 2))) (x (haveINeZero_5 hM n)) =
         algebraMap AlgebraicClosureCarrier E ζ * x (haveINeZero_5 hM (n + n')) ∧
@@ -279,7 +279,7 @@ theorem zModIffConjIdentity (hM : 0 < M) (hτ : SiegelImpl τ) (hx : x (arithmet
     (ht : ∀ (q : Fin g ⊕ Fin g → ℚ) (z : Fin g → ℂ) (ev : E →ₐ[AlgebraicClosureCarrier] ℂ), ExpCondition_5 τ x z ev →
       ExpCondition_5 τ x (z + mapsToIdentity τ q) (ev.comp (t q : E →ₐ[AlgebraicClosureCarrier] E)))
     (hper : ∀ (z : Fin g → ℂ) (ev : E →ₐ[AlgebraicClosureCarrier] ℂ), ExpCondition_5 τ x z ev → ∀ w, ExpCondition_5 τ x w ev ↔ BijectiveCondition τ M (z - w))
-    (hshift : MatrixSiegelCondition_74) {z₀ : Fin g → ℂ} {hMap_304 : E →ₐ[AlgebraicClosureCarrier] ℂ} (h₀ : ExpCondition_5 τ x z₀ hMap_304)
+    (hshift : ThetaCharTranslateMul) {z₀ : Fin g → ℂ} {hMap_304 : E →ₐ[AlgebraicClosureCarrier] ℂ} (h₀ : ExpCondition_5 τ x z₀ hMap_304)
     (hNeInProof : ∀ c, x c ≠ 0) (n l : Fin g ⊕ Fin g → ℤ) :
     zMod_50 t (fun j => ((M * l j : ℤ) : ZMod (M ^ 2))) (x (haveINeZero_5 hM n)) = x (haveINeZero_5 hM n) ↔
       ∃ k : ℤ, conjIdentity (fun j => n j / M) (fun j => l j) = k := by
@@ -321,7 +321,7 @@ theorem existsHaveINeZero (hM : 0 < M) (hτ : SiegelImpl τ) (hx : x (arithmetic
     (hper : ∀ (z : Fin g → ℂ) (ev : E →ₐ[AlgebraicClosureCarrier] ℂ), ExpCondition_5 τ x z ev → ∀ w, ExpCondition_5 τ x w ev ↔ BijectiveCondition τ M (z - w))
     (ht : ∀ (q : Fin g ⊕ Fin g → ℚ) (z : Fin g → ℂ) (ev : E →ₐ[AlgebraicClosureCarrier] ℂ), ExpCondition_5 τ x z ev →
       ExpCondition_5 τ x (z + mapsToIdentity τ q) (ev.comp (t q : E →ₐ[AlgebraicClosureCarrier] E)))
-    (hshift : MatrixSiegelCondition_74) : ∃ Θ : AddSubgroupAddGtFaithfulRelIndexData E (GenElimCondition g M), MatrixValueZModIntCastData τ x Θ := by
+    (hshift : ThetaCharTranslateMul) : ∃ Θ : AddSubgroupAddGtFaithfulRelIndexData E (GenElimCondition g M), MatrixValueZModIntCastData τ x Θ := by
   haveI : NeZero (M ^ 2) := ⟨pow_ne_zero 2 hM.ne'⟩
   have hM' : (M : ℚ) ≠ 0 := by exact_mod_cast hM.ne'
   have hNeInProof := valueNeZero_151 t hM hx hθ hdenseImpl hcont hsupp ht h₀

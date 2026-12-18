@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -420,7 +420,7 @@ theorem rangeEqIdeal : ArithmeticCondition_280 := by
     have := abs_nonneg B2Impl
     constructor <;> linarith
   apply numberFieldFiniteSetOfPredLog _ (2 * B)
-  rintro P ⟨heq, hNeInProof, hAddSubgroupBound, hAddNeZero_2⟩ i j
+  rintro P ⟨heq, hNeInProof, hAddSubgroupBound, argumentInProof_400⟩ i j
   rw [logHeightInProof_5]
   set x := P.rep
   set a : Fin 4 → F := ![x 0 ^ 8, x 1 ^ 8, -x 2 ^ 8, -x 3 ^ 8] with hAEqAdd_2
@@ -440,8 +440,8 @@ theorem rangeEqIdeal : ArithmeticCondition_280 := by
            | exact hNeInProof (by linear_combination -h)
            | exact hAddSubgroupBound (by linear_combination h)
            | exact hAddSubgroupBound (by linear_combination -h)
-           | exact hAddNeZero_2 (by linear_combination h)
-           | exact hAddNeZero_2 (by linear_combination -h)
+           | exact argumentInProof_400 (by linear_combination h)
+           | exact argumentInProof_400 (by linear_combination -h)
            | exact hNeInProof (by linear_combination h + heq)
            | exact hNeInProof (by linear_combination -h + heq)
            | exact hNeInProof (by linear_combination h - heq)
@@ -450,8 +450,8 @@ theorem rangeEqIdeal : ArithmeticCondition_280 := by
            | exact hAddSubgroupBound (by linear_combination -h + heq)
            | exact hAddSubgroupBound (by linear_combination h - heq)
            | exact hAddSubgroupBound (by linear_combination -h - heq)
-           | exact hAddNeZero_2 (by linear_combination h + heq)
-           | exact hAddNeZero_2 (by linear_combination -h + heq)
+           | exact argumentInProof_400 (by linear_combination h + heq)
+           | exact argumentInProof_400 (by linear_combination -h + heq)
 )
   have hpowImpl : ∀ i, RevertCondition S (a i) := by
     intro i

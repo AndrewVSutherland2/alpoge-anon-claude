@@ -87,7 +87,7 @@ theorem genInProof (constantCoeffEqAdd : IdealInrBoundCondition) (aevalMemSubmod
   rw [natDegreeNeEval z1Impl] at this
   simpa [eval₂_sum] using this
 
-theorem subEqSubmoduleSystem [CharZero A] (coeffIffRange : CoeffEvalCondition) : ProjectiveVarietiesCondition_14 A fun _ _ φ => MvPolynomialIsHomogeneousCondition_13 (inrBound (gen (toAffinePoint φ G))) → MvPolynomialIsHomogeneousCondition_13 (inrBound (gen (toAffinePoint ψ G))) := by
+theorem generic_linearPatching_of_specialization [CharZero A] (coeffIffRange : CoeffEvalCondition) : ProjectiveVarietiesCondition_14 A fun _ _ φ => MvPolynomialIsHomogeneousCondition_13 (inrBound (gen (toAffinePoint φ G))) → MvPolynomialIsHomogeneousCondition_13 (inrBound (gen (toAffinePoint ψ G))) := by
   refine cases fun h => ?_
   simp only [MvPolynomialIsHomogeneousCondition_13, not_forall] at h
   obtain ⟨e, g, g1, g2, continuousLinearMapInProof⟩ := h
@@ -134,7 +134,7 @@ theorem topIdentityIsFractionRingMap : IdealInrBoundCondition → SubringGenCond
   intro constantCoeffEqAdd gb _ aevalMemSubmodule topIdentity_2 coeffIffRange subInProof_11 N n d a b A E J _ _ _ _ _ _ _ G hG
   have i := IsFractionRing.injective A E
   by_cases f : IsHomogeneousGenCondition n d a b (toAffinePoint (algebraMap A E) G)
-  · exact mono (both (genInProof gb topIdentity_2 hG i constantCoeffEqAdd aevalMemSubmodule f.2.1) (both (subEqSubmoduleSystem gb topIdentity_2 hG i coeffIffRange) (formsImpl gb topIdentity_2 hG i))) fun L _ φ h p =>
+  · exact mono (both (genInProof gb topIdentity_2 hG i constantCoeffEqAdd aevalMemSubmodule f.2.1) (both (generic_linearPatching_of_specialization gb topIdentity_2 hG i coeffIffRange) (formsImpl gb topIdentity_2 hG i))) fun L _ φ h p =>
       ⟨f, h.1 p.2.1, h.2.1 p.2.2.1, h.2.2 p.2.2.2⟩
   · exact mono (subInProof_11 N n d a b A E J G hG) fun L _ φ h p => (f (h p.1)).elim
 

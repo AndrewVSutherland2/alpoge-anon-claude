@@ -6,7 +6,7 @@ namespace Arithmetic.SmoothCurve
 
 open MilnorWood
 
-theorem valuationMemValuationSubringIff : NumberFieldIsDedekindDomainCondition_2 := by
+theorem valuationMemValuationSubringIff : MemValuationSubringIffFinitePlace := by
   intro F _ _ l a
   rw [Valuation.mem_valuationSubring_iff, NumberField.FinitePlace.mk_apply,
     NumberField.FinitePlace.norm_embedding]

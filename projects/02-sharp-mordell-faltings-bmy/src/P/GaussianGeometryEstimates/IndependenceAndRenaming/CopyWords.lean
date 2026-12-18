@@ -21,7 +21,7 @@ theorem SubmoduleSystemCondition.mono {A : GaussianGeometry K} {I J : Finset Mix
   SubmoduleSystem.GeneratedBy.mono (𝒰 := stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration A.F I) (𝒱 := stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration A.F J)
     (fun _ ⟨x, a, hx, on, e⟩ => .gen ⟨x, a, hx, on.elimConditionMonoFinite le, e⟩) h
 
-theorem atTopSubmoduleSystem {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) :
+theorem exists_finset_generatedBy {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) :
     ∃ I, SubmoduleSystemCondition A I S := by
   have both : ∀ {ι : Type} [Fintype ι] {S T : A.M.Sub ι}, (∃ I, SubmoduleSystemCondition A I S) → (∃ I, SubmoduleSystemCondition A I T) →
       ∃ I, SubmoduleSystemCondition A I S ∧ SubmoduleSystemCondition A I T := fun ⟨I, a⟩ ⟨J, b⟩ =>
@@ -37,13 +37,13 @@ theorem atTopSubmoduleSystem {A : GaussianGeometry K} {ι : Type} [Fintype ι] {
   | comap t _ a => exact a.imp fun _ a => .comap t a
 
 theorem disjointEqValuationBound (A : GaussianGeometry K) (prod : IndependentRanksMultiply PartitionPath.IsFinitelySupportedFiltration A.F) {y : A.M.F}
-    (fin : (Set.range y.step).Finite) (uniformMordellCountSharpEqRoot : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0) (N : Finset MixedAlphabetIndex) :
+    (fin : (Set.range y.step).Finite) (argumentInProof_166 : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0) (N : Finset MixedAlphabetIndex) :
     ∃ (g : ArithmeticProofFramework.renamingGroup MixedAlphabetIndex) (I I' : Finset MixedAlphabetIndex), N ⊆ I ∧ Disjoint I I' ∧ (coordinatePartition I).move g.1 = coordinatePartition I' ∧
       dist y (A.actFiltration g y) ^ 2 = 2 * RadialMetricAction.radius y ^ 2 := by
-  choose! J hJImpl using fun (S : A.M.Sub Unit) (hS : A.IsStepGenerated S) => atTopSubmoduleSystem hS
+  choose! J hJImpl using fun (S : A.M.Sub Unit) (hS : A.IsStepGenerated S) => exists_finset_generatedBy hS
   obtain ⟨I', g, hd, -, hSetoid_3, hSdiffSubsetIdentity⟩ := KerMkEqBijectiveOfFiniteTheory.disjointEqMove (fin.toFinset.biUnion J ∪ N)
   have on : ∀ a, SubmoduleSystemCondition A (fin.toFinset.biUnion J ∪ N) (y.step a) := fun a =>
-    (hJImpl _ (uniformMordellCountSharpEqRoot a)).mono ((Finset.subset_biUnion_of_mem J (fin.mem_toFinset.2 ⟨a, rfl⟩)).trans
+    (hJImpl _ (argumentInProof_166 a)).mono ((Finset.subset_biUnion_of_mem J (fin.mem_toFinset.2 ⟨a, rfl⟩)).trans
       Finset.subset_union_left)
   have hcovInProof : ∀ a, SubmoduleSystemCondition A I' ((A.actFiltration g y).step a) := fun a =>
     (A.act.hom g).matrixNeNatAbs (𝒰 := stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration A.F _) (fun _ ⟨x, b, hx, hI, e⟩ =>
@@ -59,7 +59,7 @@ theorem disjointEqValuationBound (A : GaussianGeometry K) (prod : IndependentRan
 
 end Copy
 
-theorem dependsOnInProof_5 {Γ : Type} {g : subgroupEquiv} {I I' N : Finset MixedAlphabetIndex} (hN : N ⊆ I)
+theorem dependsOnInProof_5 {Γ : Type} {g : mixedRenamingGroup} {I I' N : Finset MixedAlphabetIndex} (hN : N ⊆ I)
     (mv : (coordinatePartition I).move g.1 = coordinatePartition I') (E : MixedSampleSpace → Γ) (hE : DependsOn E (N : Set MixedAlphabetIndex)) :
     DependsOn (moveVar g E) (I' : Set MixedAlphabetIndex) := by
   intro ω ω' e

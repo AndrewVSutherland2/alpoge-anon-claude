@@ -86,7 +86,7 @@ theorem addEqSub (uniformBounds_19 : RangeAdjoinCondition) (h : μ ∈ hermitian
     exact Nat.le_sub_of_add_le' this
   have e : hermitianDomain D μ = hermitianDomain D μ₀ := (connectedComponentIn_eq h).symm
   exact ⟨e, le_antisymm (k _ _ (e ▸ mem_connectedComponentIn (connectedComponentIn_nonempty_iff.1 ⟨μ, h⟩))) (k _ _ h)⟩
-theorem ofRealIdentity (uniformBounds_19 : RangeAdjoinCondition) (aut : SubfieldCountableCondition) (h : μ₀ ∈ pts D) : EncArrTopEncData D μ₀ := by
+theorem ofRealIdentity (uniformBounds_19 : RangeAdjoinCondition) (aut : SubfieldCountableCondition) (h : μ₀ ∈ periodPoints D) : EncArrTopEncData D μ₀ := by
   obtain ⟨B₀, A, Ω, Φ, -, -, c, -, -, -, -, f, -⟩ := uniformBounds_19 n D μ₀ h
   refine ⟨(aut n D μ₀ h).1, fun μ u => ((aut n D μ₀ h).2.1 μ u).1, fun μ u => (c.surjOn u).elim fun w v => ⟨_, v.2 ▸ f w v.1⟩,
     fun μ B B' u u' => ?_⟩
@@ -98,15 +98,15 @@ theorem ofRealIdentity (uniformBounds_19 : RangeAdjoinCondition) (aut : Subfield
   rw [Module.finrank_fin_fun]
   exact u'.2.2.ge.trans (e' ▸ rank_mul_le_right _ _)
 theorem isIntegralInProof_9 (uniformBounds_19 : RangeAdjoinCondition) (aut : SubfieldCountableCondition) : ClosedFormsCondition_3 := fun _ _ _ h _ W A => (ofRealIdentity uniformBounds_19 aut h).isIntegralInProof_9 A W
-theorem maxLeMaxRightMap (h : SubRelCondition D J) (x) : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x := by
+theorem maxLeMaxRightMap (h : Pure D J) (x) : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x := by
   rw [← mulEqSubring (D := D) x]
   simp only [mulVec_add, comapIdentityPowThreeEq h (matrixEqZero_4 x), (mvPolynomialInProof_469 h (matrixEqOne_4 x)).1.2, mulIdentityMvPolynomialEq h (prodEqMul x), mulVec_neg, neg_neg]
-theorem MatrixInProof (h : SubRelCondition D J) (u : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = -x) (v : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ y = -y) : ad D.L ℂ x *ᵥ y = 0 := by
+theorem MatrixInProof (h : Pure D J) (u : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = -x) (v : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ y = -y) : ad D.L ℂ x *ᵥ y = 0 := by
   have e : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ ad D.L ℂ x *ᵥ y = (-2 : ℂ) • ad D.L ℂ x *ᵥ y := by rw [arithmeticEqMvPolynomial, u, v, matrixMapNegEq, neg_mulVec, mulVec_neg]; module
   have := maxLeMaxRightMap h (ad D.L ℂ x *ᵥ y)
   simp only [e, mulVec_smul] at this
   linear_combination (norm := module) -(6 : ℂ)⁻¹ • this
-theorem addIdentity_699 (h : SubRelCondition D J) (u : s ∈ G D ℂ 2) : isUnitIffEval D s *ᵥ comapIdentityMvPolynomial D J = comapIdentityMvPolynomial D J + s := by rw [isUnitIffEval, add_mulVec, one_mulVec, mulVecDotProductEq, mulIdentityMvPolynomialEq h u, neg_neg]
+theorem addIdentity_699 (h : Pure D J) (u : s ∈ G D ℂ 2) : isUnitIffEval D s *ᵥ comapIdentityMvPolynomial D J = comapIdentityMvPolynomial D J + s := by rw [isUnitIffEval, add_mulVec, one_mulVec, mulVecDotProductEq, mulIdentityMvPolynomialEq h u, neg_neg]
 theorem distBound_4 {χ : MatrixMvPolynomialCondition n ℝ} (P : addSubmonoidInProof D J χ) : ∃ c : ℝ, 0 < c ∧ ∀ x, transLeExpLeExpLe D J x → c * ‖x‖ ^ 2 ≤ -rangeInProof_4 D χ x := by
   refine (((isCompact_sphere (0 : MatrixMvPolynomialCondition n ℂ) 1).inter_right (t := {x | transLeExpLeExpLe D J x}) ((G D ℂ 1).closed_of_finiteDimensional.inter
     (isClosed_eq (by fun_prop) (by fun_prop)))).exists_forall_le' (f := fun x => -rangeInProof_4 D χ x) (Continuous.continuousOn (by
@@ -117,17 +117,17 @@ theorem distBound_4 {χ : MatrixMvPolynomialCondition n ℝ} (P : addSubmonoidIn
   have := q.2 (((‖x‖ : ℂ))⁻¹ • x) ⟨by simp [norm_smul, p.ne'], Submodule.smul_mem _ _ u.1, by rw [mulVec_smul, u.2, smul_neg]⟩
   rwa [rangeIdentity_118, norm_inv, norm_real, norm_norm, inv_pow, ← mul_neg, ← div_eq_inv_mul, le_div_iff₀ (by positivity)] at this
 structure MatrixFrameConeData (J : MatrixMvPolynomialCondition n ℝ) (A : Matrix (Fin n) (Fin (complexDimension D μ₀)) ℂ) (B₁ : FrameMatrix D μ₀) : Prop extends EncArrTopEncData D μ₀ where
-  pu : SubRelCondition D J
+  pu : Pure D J
   fr : IsFrame D μ₀ (comapIdentityMvPolynomial D J) B₁
   hA : ∀ c, ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ A *ᵥ c = -(A *ᵥ c)
   one : ∀ c, (of B₁)ᵀ *ᵥ A *ᵥ c = c
   surjectiveMulVec : ∀ x, ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = -x → ∃ c, A *ᵥ c = x
   tr : ∀ B ∈ submonoidAbsoluteValue D μ₀, ((of B)ᵀ * A).det ≠ 0
   pt : ∀ μ ∈ hermitianDomain D μ₀, ∃ J' ∈ affineHeightIdeal D J, subgroupEquiv_4 D ℂ *ᵥ μ = comapIdentityMvPolynomial D J'
-  size : ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ i j, |a i j| + |a⁻¹ i j| ≤ C * (1 + ‖matrixInProof_12 a *ᵥ comapIdentityMvPolynomial D J‖) ^ N
+  size : ∃ (C : ℝ) (N : ℕ), ∀ a, IsAut D μ₀ a → ∀ i j, |a i j| + |a⁻¹ i j| ≤ C * (1 + ‖matrixInProof_12 a *ᵥ comapIdentityMvPolynomial D J‖) ^ N
 def padicIntDistinct (J : MatrixMvPolynomialCondition n ℝ) (A : Matrix (Fin n) (Fin (complexDimension D μ₀)) ℂ) (B : FrameMatrix D μ₀) : MatrixMvPolynomialCondition (complexDimension D μ₀) ℂ := ((of B)ᵀ * A)⁻¹ *ᵥ (of B)ᵀ *ᵥ comapIdentityMvPolynomial D J
 def detMatrix (A : Matrix (Fin n) (Fin (complexDimension D μ₀)) ℂ) (B : FrameMatrix D μ₀) : ℂ := ((of B)ᵀ * A).det⁻¹
-def ex (J : MatrixMvPolynomialCondition n ℝ) (A : Matrix (Fin n) (Fin (complexDimension D μ₀)) ℂ) (χ : MatrixMvPolynomialCondition n ℚ) (B : FrameMatrix D μ₀) : ℂ := eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ BinaryPolynomialImpl D ℂ *ᵥ A *ᵥ padicIntDistinct J A B)
+def ex (J : MatrixMvPolynomialCondition n ℝ) (A : Matrix (Fin n) (Fin (complexDimension D μ₀)) ℂ) (χ : MatrixMvPolynomialCondition n ℚ) (B : FrameMatrix D μ₀) : ℂ := eeImpl (cast ℂ χ ⬝ᵥ weightTwoProjector D ℂ *ᵥ A *ᵥ padicIntDistinct J A B)
 theorem mulIdentity_1539 (h : FlipCondition n ℂ) : (of (valuationStrictBound h B))ᵀ = (of B)ᵀ * h := (transpose_mul hᵀ (of B)).trans (by rw [transpose_transpose])
 theorem mulIdentity_1269 (g) : (of (lamBinEntropy B g))ᵀ = gᵀ * (of B)ᵀ := transpose_mul (of B) g
 theorem fderivIdentityMulVecMulVecGt {ι : Type} {𝓡 : Subalgebra ℂ (ι → ℂ)} {β : ι → FrameMatrix D μ₀} (h : IdealInrInlCondition 𝓡 fun x => of (β x)) (d : (fun x => detMatrix A (β x)) ∈ 𝓡) :
@@ -152,12 +152,12 @@ theorem MatrixFrameConeData.analyticAtGtPolynomial (m : B ∈ submonoidAbsoluteV
   ⟨d, fderivIdentityMulVecMulVecGt h d⟩
 theorem MatrixFrameConeData.detMatrix_2 : mvPowerSeries_2 D μ₀ 1 0 (detMatrix A) := ⟨fun _ m => AnalyticAt.analyticWithinAt (K.analyticAtGtPolynomial m).1, fun B _ g d => by
   rw [detMatrix, mulIdentity_1269, Matrix.mul_assoc, det_mul, det_transpose, pow_one, mul_inv, mul_right_comm, inv_mul_cancel₀ d, one_mul, detMatrix], fun s u B _ => by
-  rw [detMatrix, mulIdentity_1539, Matrix.mul_assoc, K.equivPerm_6 u, detMatrix]; simp [eeImpl, ofRealIdentity_3, dotProduct]⟩
+  rw [detMatrix, mulIdentity_1539, Matrix.mul_assoc, K.equivPerm_6 u, detMatrix]; simp [eeImpl, cast, dotProduct]⟩
 theorem MatrixFrameConeData.analyticAtCexp (χ) : mvPowerSeries_2 D μ₀ 0 χ (ex J A χ) := ⟨fun _ m => (AnalyticAt.cexp' (analyticAt_const.mul (show _ ∈ SeparatingForms.analyticAtGtPolynomial _ from
   sumIdentity_5 fun i => mul_mem (coeffEqSupport _) ((IdealInrInlCondition.c _).valuationStrictBound ((IdealInrInlCondition.c A).valuationStrictBound (K.analyticAtGtPolynomial m).2) i)))).analyticWithinAt, fun B m g d => by
   rw [ex, K.mulIdentityMulVecMulVecEq_2 m d, pow_zero, mul_one, ex], fun s u B m => by
   rw [ex, K.addIdentity_642 m u, mulVec_add, (mulEqE u).2.2, dotProduct_add, singleIdentity_9, mul_comm, ex]⟩
-theorem MatrixFrameConeData.auImpl (u : ArithmeticActionCondition_2 D μ₀ a) : valuationSubringArithmeticAction D a := ⟨u.2.1, fun _ => matrixEqS_4 u, by
+theorem MatrixFrameConeData.auImpl (u : IsAut D μ₀ a) : valuationSubringArithmeticAction D a := ⟨u.2.1, fun _ => matrixEqS_4 u, by
   obtain ⟨J', -, e⟩ := K.pt _ (matrixMembership_23 u K.fr.1)
   have := congrArg star e
   rw [← matrixEqSubgroupEquiv.1, starEqMatrix_2, starEqMatrix_2, starEqSub_2, starEqSub_2, matrixEqSubgroupEquiv.1, mulVec_sub, mulVec_sub, e, mulVec_neg, mulVec_neg] at this
@@ -169,10 +169,10 @@ theorem MatrixFrameConeData.natDegreeEqEval (x) : A *ᵥ (of B₁)ᵀ *ᵥ x = (
     rw [mulVec_mulVec, ← transpose_transpose (ad _ _ _), ← transpose_mul, K.fr.2.1, transpose_neg, neg_mulVec]
   rw [← e, ← K.one c, e, mulVec_smul, mulVec_sub, z, z]
   congr 1; module
-theorem MatrixFrameConeData.evalMemMul (cone : AutomorphicForms.BasisAevalIdentityCondition) : ∃ C : ℝ, ∀ a b, ArithmeticActionCondition_2 D μ₀ a → ArithmeticActionCondition_2 D μ₀ b → a * b = 1 → ∃ J' η, SubRelCondition D J' ∧
+theorem MatrixFrameConeData.evalMemMul (cone : AutomorphicForms.BasisAevalIdentityCondition) : ∃ C : ℝ, ∀ a b, IsAut D μ₀ a → IsAut D μ₀ b → a * b = 1 → ∃ J' η, Pure D J' ∧
     subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 a *ᵥ comapIdentityMvPolynomial D J = comapIdentityMvPolynomial D J' ∧ ‖detMatrix A (valuationStrictBound (matrixInProof_12 b) B₁)‖ ≤ 1 ∧ ‖J'‖ ≤ C * ‖detMatrix A (valuationStrictBound (matrixInProof_12 b) B₁)‖⁻¹ ^ 2 ∧ transLeExpLeExpLe D J η ∧
-    (∀ χ, addSubmonoidInProof D J (ofRealIdentity_3 ℝ (-χ)) → ‖ex J A χ (valuationStrictBound (matrixInProof_12 b) B₁)‖ ≤ Real.exp (rangeInProof_4 D (ofRealIdentity_3 ℝ (-χ)) η)) ∧
-    ad D.L ℂ (comapIdentityMvPolynomial D J') *ᵥ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ ofRealIdentity_3 ℂ D.w + η) = 0 := by
+    (∀ χ, addSubmonoidInProof D J (cast ℝ (-χ)) → ‖ex J A χ (valuationStrictBound (matrixInProof_12 b) B₁)‖ ≤ Real.exp (rangeInProof_4 D (cast ℝ (-χ)) η)) ∧
+    ad D.L ℂ (comapIdentityMvPolynomial D J') *ᵥ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ cast ℂ D.w + η) = 0 := by
   obtain ⟨C, c⟩ := matrixNeZero_6 K.pu cone
   refine ⟨|C|, fun a b u v e => ?_⟩
   obtain ⟨J', p, q⟩ := K.pt _ (matrixMembership_23 u K.fr.1)
@@ -183,7 +183,7 @@ theorem MatrixFrameConeData.evalMemMul (cone : AutomorphicForms.BasisAevalIdenti
     rw [mulVec_mulVec _ _ (matrixInProof_12 b), ← mulIdentity_1539, mulVec_add (of _)ᵀ, mulVec_neg, (K.iffMulVecMulVecMulNonsingInv (matrixMembership_17 v ⟨_, K.fr⟩)).1 rfl, add_neg_cancel, mulVec_zero] at this
     linear_combination (norm := module) -(2 : ℂ) • this)
   have d : ‖detMatrix A (valuationStrictBound (matrixInProof_12 b) B₁)‖⁻¹ = ‖(1 + matrixEqZero_15 D J * (matrixInProof_12 b - 1)).det‖ * ‖(1 + q1Impl D J * (matrixInProof_12 b - 1)).det‖ := by
-    rw [detMatrix, norm_inv, inv_inv, ← norm_mul, ← binaryPolynomialEqMatrix K.pu (K.auImpl v), show matrixEqZero_15 D J + q1Impl D J + BinaryPolynomialImpl D ℂ = A * (of B₁)ᵀ from aEqB_2 fun x => by
+    rw [detMatrix, norm_inv, inv_inv, ← norm_mul, ← binaryPolynomialEqMatrix K.pu (K.auImpl v), show matrixEqZero_15 D J + q1Impl D J + weightTwoProjector D ℂ = A * (of B₁)ᵀ from aEqB_2 fun x => by
       rw [← mulVec_mulVec, K.natDegreeEqEval]
       conv_rhs => rw [← mulEqSubring (D := D) x]
       simp only [matrixEqZero_15, q1Impl, add_mulVec, ← mulVec_mulVec, smul_mulVec, sub_mulVec, neg_mulVec, one_mulVec, mulVec_add, (mvPolynomialInProof_469 K.pu (matrixEqOne_4 x)).1.2,
@@ -196,32 +196,32 @@ theorem MatrixFrameConeData.evalMemMul (cone : AutomorphicForms.BasisAevalIdenti
     exact mul_le_mul (le_abs_self C) (pow_le_pow_left₀ (norm_nonneg _) (le_mul_of_one_le_right (norm_nonneg _) c3Impl) 2) (by positivity)
       (abs_nonneg C)
   · have := g2 _ P
-    rw [show comapIdentity (ofRealIdentity_3 ℝ (-χ)) = -ofRealIdentity_3 ℂ χ from funext fun i => by simp [comapIdentity, ofRealIdentity_3], mulVec_neg _ (BinaryPolynomialImpl D ℂ), neg_dotProduct_neg] at this
+    rw [show comapIdentity (cast ℝ (-χ)) = -cast ℂ χ from funext fun i => by simp [comapIdentity, cast], mulVec_neg _ (weightTwoProjector D ℂ), neg_dotProduct_neg] at this
     rw [ex, normEqExp_7, Real.exp_le_exp]
     nlinarith [g1.le P, Real.pi_gt_three]
-theorem MatrixFrameConeData.coneGrp (cone : AutomorphicForms.BasisAevalIdentityCondition) (P : addSubmonoidInProof D J (ofRealIdentity_3 ℝ (-χ))) : AlgebraicNumbersMatrixIntermediate B₁ 0 χ (ex J A χ) := ⟨K.analyticAtCexp χ, 1, 0, fun b v => by
+theorem MatrixFrameConeData.coneGrp (cone : AutomorphicForms.BasisAevalIdentityCondition) (P : addSubmonoidInProof D J (cast ℝ (-χ))) : AlgebraicNumbersMatrixIntermediate B₁ 0 χ (ex J A χ) := ⟨K.analyticAtCexp χ, 1, 0, fun b v => by
   obtain ⟨_, c⟩ := K.evalMemMul cone
   obtain ⟨_, η, -, -, -, -, e1, e2, -⟩ := c _ b (K.grp b b v v).2 v (nonsing_inv_mul _ v.1.isUnit)
   simpa using (e2 χ P).trans (Real.exp_le_one_iff.2 (e1.le P))⟩
-theorem MatrixFrameConeData.binaryPolynomialGt_3 (cone : AutomorphicForms.BasisAevalIdentityCondition) (i) : AlgebraicNumbersMatrixIntermediate B₁ 0 0 fun B => ((1 - BinaryPolynomialImpl D ℂ) *ᵥ A *ᵥ padicIntDistinct J A B) i := by
+theorem MatrixFrameConeData.binaryPolynomialGt_3 (cone : AutomorphicForms.BasisAevalIdentityCondition) (i) : AlgebraicNumbersMatrixIntermediate B₁ 0 0 fun B => ((1 - weightTwoProjector D ℂ) *ᵥ A *ᵥ padicIntDistinct J A B) i := by
   refine ⟨⟨fun _ m => AnalyticAt.analyticWithinAt ((IdealInrInlCondition.c _).valuationStrictBound ((IdealInrInlCondition.c A).valuationStrictBound (K.analyticAtGtPolynomial m).2) i), fun B m g d => by
     rw [K.mulIdentityMulVecMulVecEq_2 m d, pow_zero, mul_one], fun s u B m => by
-    rw [K.addIdentity_642 m u, mulVec_add, sub_mulVec _ _ s, (mulEqE u).2.2]; simp [eeImpl, ofRealIdentity_3, dotProduct]⟩, ?_⟩
+    rw [K.addIdentity_642 m u, mulVec_add, sub_mulVec _ _ s, (mulEqE u).2.2]; simp [eeImpl, cast, dotProduct]⟩, ?_⟩
   obtain ⟨_, c⟩ := K.evalMemMul cone
-  obtain ⟨C, N, -, q⟩ := (IdealInrInlCondition.c (1 - BinaryPolynomialImpl D ℂ)).valuationStrictBound ((IdealInrInlCondition.c A).valuationStrictBound (fderivIdentityMulVecMulVecGt (J := J) (A := A) (𝓡 := subringInProof_22 {a | ArithmeticActionCondition_2 D μ₀ a} logHeightLeFinrank_2) (β := fun a => valuationStrictBound (matrixInProof_12 a) B₁)
+  obtain ⟨C, N, -, q⟩ := (IdealInrInlCondition.c (1 - weightTwoProjector D ℂ)).valuationStrictBound ((IdealInrInlCondition.c A).valuationStrictBound (fderivIdentityMulVecMulVecGt (J := J) (A := A) (𝓡 := subringInProof_22 {a | IsAut D μ₀ a} logHeightLeFinrank_2) (β := fun a => valuationStrictBound (matrixInProof_12 a) B₁)
     (IdealInrInlCondition.mul (IdealInrInlCondition.algebraicIndependentEqZero (M := matrixInProof_12) fun i j => rootMapDvd 1 1 zero_le_one fun a _ => by simpa [matrixInProof_12] using .inr (powBoundInProof_65 a i j)) (.c (of B₁)))
     ⟨1, 0, zero_le_one, fun b v => by
       obtain ⟨_, _, -, -, e, -⟩ := c _ b (K.grp b b v v).2 v (nonsing_inv_mul _ v.1.isUnit)
       simpa using e⟩)) i
   exact ⟨C, N, fun a v => max_eq_right (oneBound_94 a) ▸ q a v⟩
-theorem MatrixFrameConeData.mulEqSubring (cone : AutomorphicForms.BasisAevalIdentityCondition) (P : addSubmonoidInProof D J (ofRealIdentity_3 ℝ (-χ))) : ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∃ s ∈ G D ℝ 2,
+theorem MatrixFrameConeData.mulEqSubring (cone : AutomorphicForms.BasisAevalIdentityCondition) (P : addSubmonoidInProof D J (cast ℝ (-χ))) : ∃ (C : ℝ) (N : ℕ), ∀ a, IsAut D μ₀ a → ∃ s ∈ G D ℝ 2,
     logHeightLeFinrank_2 (a * isUnitIffEval D s) * ‖(detMatrix A * ex J A χ) (valuationStrictBound (matrixInProof_12 a) B₁)‖ ^ (N + 1) ≤ C ∧ logHeightLeFinrank_2 (a * isUnitIffEval D s)⁻¹ * ‖(detMatrix A * ex J A χ) (valuationStrictBound (matrixInProof_12 a) B₁)‖ ^ (N + 1) ≤ C := by
   obtain ⟨C, c⟩ := K.evalMemMul cone
   obtain ⟨κ, padicAlgCl_21, q⟩ := distBound_4 P
   obtain ⟨Z, N, z⟩ := K.size
-  choose! Y η c1 c2 c3Impl ofNatCond ofNatCond_2 dvdRflAlg dvdRflMk using fun b (v : ArithmeticActionCondition_2 D μ₀ b) => c _ b (K.grp b b v v).2 v (nonsing_inv_mul _ v.1.isUnit)
+  choose! Y η c1 c2 c3Impl ofNatCond ofNatCond_2 dvdRflAlg dvdRflMk using fun b (v : IsAut D μ₀ b) => c _ b (K.grp b b v v).2 v (nonsing_inv_mul _ v.1.isUnit)
   obtain ⟨ε, e⟩ : ∃ ε : FlipCondition n ℝ → ℝ, ∀ a, ‖(detMatrix A * ex J A χ) (valuationStrictBound (matrixInProof_12 a) B₁)‖ = ε a := ⟨_, fun _ => rfl⟩
-  have t : ∀ b, ArithmeticActionCondition_2 D μ₀ b → 0 < ε b ∧ ε b ≤ 1 ∧ ‖Y b‖ ≤ |C| * max 1 (ε b)⁻¹ ^ 2 ∧ ‖η b‖ ≤ (1 + κ⁻¹) * max 1 (ε b)⁻¹ ^ 1 := fun b v => by
+  have t : ∀ b, IsAut D μ₀ b → 0 < ε b ∧ ε b ≤ 1 ∧ ‖Y b‖ ≤ |C| * max 1 (ε b)⁻¹ ^ 2 ∧ ‖η b‖ ≤ (1 + κ⁻¹) * max 1 (ε b)⁻¹ ^ 1 := fun b v => by
     have d0 : 0 < ‖detMatrix A (valuationStrictBound (matrixInProof_12 b) B₁)‖ := norm_pos_iff.2 (inv_ne_zero (K.tr _ (matrixMembership_17 v ⟨_, K.fr⟩)))
     have x0 : 0 < ‖ex J A χ (valuationStrictBound (matrixInProof_12 b) B₁)‖ := norm_pos_iff.2 (inrNeZero _)
     have x1 := dvdRflAlg b v χ P
@@ -234,33 +234,33 @@ theorem MatrixFrameConeData.mulEqSubring (cone : AutomorphicForms.BasisAevalIden
       (le_max_of_le_right (inv_anti₀ (mul_pos d0 x0) (mul_le_of_le_one_right d0.le x2Impl))) 2) (sq_nonneg _) (abs_nonneg C)), by
       nlinarith [le_max_left 1 (‖detMatrix A (valuationStrictBound (matrixInProof_12 b) B₁)‖ * ‖ex J A χ (valuationStrictBound (matrixInProof_12 b) B₁)‖)⁻¹, sq_nonneg (‖η b‖ - 1), norm_nonneg (η b)]⟩
   simp only [e]
-  have v1 : mvPolynomialAeval_5 (subringInProof_22 {a | ArithmeticActionCondition_2 D μ₀ a} fun a => (ε a)⁻¹) fun b => comapIdentityMvPolynomial D (Y b) := (mvPolynomialAeval_5.smImpl (v := fun b => comapIdentity (Y b)) (fun i => rootMapDvd _ 2 (abs_nonneg C)
+  have v1 : mvPolynomialAeval_5 (subringInProof_22 {a | IsAut D μ₀ a} fun a => (ε a)⁻¹) fun b => comapIdentityMvPolynomial D (Y b) := (mvPolynomialAeval_5.smImpl (v := fun b => comapIdentity (Y b)) (fun i => rootMapDvd _ 2 (abs_nonneg C)
     fun b v => (norm_real _).trans_le ((norm_le_pi_norm _ i).trans (t b v).2.2.1)) _).intermediateFieldGt (.c _)
   have v2 := (v1.ad D.L).valuationStrictBound (u := η) fun i => ⟨_, 1, by positivity, fun b v => (norm_le_pi_norm _ i).trans (t b v).2.2.2⟩
-  have v3 : mvPolynomialAeval_5 (subringInProof_22 {a | ArithmeticActionCondition_2 D μ₀ a} fun a => (ε a)⁻¹) fun b => colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ ofRealIdentity_3 ℂ D.w := fun i => fMemSubring_2 (add_mem (v2 i)
+  have v3 : mvPolynomialAeval_5 (subringInProof_22 {a | IsAut D μ₀ a} fun a => (ε a)⁻¹) fun b => colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ cast ℂ D.w := fun i => fMemSubring_2 (add_mem (v2 i)
     (fMemSubring_2 (f := fun b => star (ad D.L ℂ (comapIdentityMvPolynomial D (Y b)) *ᵥ η b) i) (v2 i) fun _ _ => (norm_star _).le)) fun b v => le_of_eq (by
       have k := dvdRflMk b v
       rw [mulVec_add] at k
       have k' := congrArg star k
       rw [star_add, starIdentity_27, ← matrixEqSubgroupEquiv.2.1, starEqMatrix_2, starEqMatrix_2, ← comapIdentityIdentity_30, starEqComapIdentity_3, comapIdentityIdentity_30, matrixEqSubgroupEquiv.2.1, starEqSub_2, subIdentity, matrixMapNegEq, sub_mulVec, neg_mulVec, ← W,
         iffSubmoduleMemIInf.1 (matrixEqOne_4 _), star_zero] at k'
-      exact congrArg (‖· i‖) (show colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ ofRealIdentity_3 ℂ D.w = ad D.L ℂ (comapIdentityMvPolynomial D (Y b)) *ᵥ η b + star (ad D.L ℂ (comapIdentityMvPolynomial D (Y b)) *ᵥ η b) by
+      exact congrArg (‖· i‖) (show colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ cast ℂ D.w = ad D.L ℂ (comapIdentityMvPolynomial D (Y b)) *ᵥ η b + star (ad D.L ℂ (comapIdentityMvPolynomial D (Y b)) *ᵥ η b) by
         linear_combination (norm := module) -k - k'))
   obtain ⟨X, r, xNeZeroIsHomogeneousXNotMem, x⟩ := normMemSubring ((v1.add ((v1.ad D.L).valuationStrictBound v3)).intermediateFieldGt (((v3.ad D.L).valuationStrictBound ((v1.ad D.L).valuationStrictBound v3)).smImpl 2⁻¹)) Z N
   refine ⟨1 + n * (n * X), r, fun b v => ?_⟩
   have u := (K.grp b b v v).2
-  have m := (G D ℝ 2).smul_mem 2⁻¹ (prodEqMul (b⁻¹ *ᵥ ofRealIdentity_3 ℝ D.w))
+  have m := (G D ℝ 2).smul_mem 2⁻¹ (prodEqMul (b⁻¹ *ᵥ cast ℝ D.w))
   have u' := (K.grp _ _ u (K.subgroupEquiv_2 m)).1
-  have k := (K.auImpl u).colIdentity (ofRealIdentity_3 ℂ D.w) (comapIdentityMvPolynomial D J)
+  have k := (K.auImpl u).colIdentity (cast ℂ D.w) (comapIdentityMvPolynomial D J)
   rw [← W, iffSubmoduleMemIInf.1 (subMemSubmoduleMem_2 K.pu), Nat.cast_zero, zero_smul, mulVec_zero] at k
   have k1Impl := congrArg (colIdentityMemValuationSubring D ℂ *ᵥ ·) k
-  have k2Impl := congrArg (BinaryPolynomialImpl D ℂ *ᵥ ·) k
+  have k2Impl := congrArg (weightTwoProjector D ℂ *ᵥ ·) k
   simp only [(singleIdentity_5 (matrixInProof_12 b⁻¹ *ᵥ _) _).2, (K.auImpl u).w, ← W.eq_1, c2 b v, iffSubmoduleMemIInf.1 (matrixEqOne_4 _), iffSubmoduleMemIInf.1 (prodEqMul _), mulVec_zero, mulVecDotProductEq _ (comapIdentityMvPolynomial D (Y b)),
     mulIdentityMvPolynomialEq (c1 b v) (prodEqMul _), Nat.cast_one, one_smul] at k1Impl k2Impl
   have z1Impl := z _ u'
   rw [matrixIdentity_185, matrixEqComapIdentity_2, ← mulVec_mulVec, addIdentity_699 K.pu (comapIdentityMembership m), mulVec_add, matrixEqS_4 u (comapIdentityMembership m), ← S.mulEqSubring (D := D) (matrixInProof_12 b⁻¹ *ᵥ _), c2 b v, add_assoc,
-    show BinaryPolynomialImpl D ℂ *ᵥ _ + comapIdentity _ = -((2 : ℂ)⁻¹ • ad D.L ℂ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ ofRealIdentity_3 ℂ D.w) *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ comapIdentityMvPolynomial D J) by
-      rw [show comapIdentity _ = (2 : ℂ)⁻¹ • BinaryPolynomialImpl D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ ofRealIdentity_3 ℂ D.w by
+    show weightTwoProjector D ℂ *ᵥ _ + comapIdentity _ = -((2 : ℂ)⁻¹ • ad D.L ℂ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ cast ℂ D.w) *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ comapIdentityMvPolynomial D J) by
+      rw [show comapIdentity _ = (2 : ℂ)⁻¹ • weightTwoProjector D ℂ *ᵥ matrixInProof_12 b⁻¹ *ᵥ cast ℂ D.w by
         rw [← comapIdentityIdentity_30, ← matrixEqSubgroupEquiv.2.2, matrixInProof_12, matrixInProof_12, ← comapIdentityEqOfReal, ← comapIdentityEqOfReal]; exact funext fun i => by simp [comapIdentity, -mulVec_mulVec]]
       linear_combination (norm := module) -(2 : ℂ)⁻¹ • k2Impl, add_neg_eq_zero.1 k1Impl.symm, ← sub_eq_add_neg] at z1Impl
   obtain ⟨t1, t2, -⟩ := t b v
@@ -273,25 +273,25 @@ theorem MatrixFrameConeData.mulEqSubring (cone : AutomorphicForms.BasisAevalIden
     rw [logHeightLeFinrank_2, add_mul, one_mul]
     exact add_le_add (pow_le_one₀ t1.le t2) this
   refine ⟨_, neg_mem m, ?_⟩
-  generalize (2 : ℝ)⁻¹ • BinaryPolynomialImpl D ℝ *ᵥ b⁻¹ *ᵥ ofRealIdentity_3 ℝ D.w = σ at m u' z1Impl
+  generalize (2 : ℝ)⁻¹ • weightTwoProjector D ℝ *ᵥ b⁻¹ *ᵥ cast ℝ D.w = σ at m u' z1Impl
   rw [show b * isUnitIffEval D (-σ) = (b⁻¹ * isUnitIffEval D σ)⁻¹ from (inv_eq_right_inv (by
     rw [show b * isUnitIffEval D (-σ) = isUnitIffEval D (-σ) * b by rw [isUnitIffEval, mul_add, add_mul, v.2.1, v.2.2.1 _ (neg_mem m), mul_one, one_mul], mul_assoc,
       ← mul_assoc (isUnitIffEval D σ), normIdentityLeAntisymmEq m, one_mul, nonsing_inv_mul _ v.1.isUnit])).symm, nonsing_inv_nonsing_inv _ u'.1.isUnit]
   exact ⟨f _ fun i j => ((le_add_of_nonneg_left (abs_nonneg _)).trans (z1Impl i j)).trans x1,
     f _ fun i j => ((le_add_of_nonneg_right (abs_nonneg _)).trans (z1Impl i j)).trans x1⟩
 omit K
-theorem aevalEqAlgebraMap_10 {ψ : MatrixMvPolynomialCondition n ℚ} (P : addSubmonoidInProof D J (ofRealIdentity_3 ℝ (-ψ))) (χ : MatrixMvPolynomialCondition n ℚ) : ∀ᶠ m : ℕ in atTop, addSubmonoidInProof D J (ofRealIdentity_3 ℝ (-(χ + m • ψ))) := by
-  have := ((tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)).smul_const (ofRealIdentity_3 ℝ χ)).const_sub (ofRealIdentity_3 ℝ (-ψ))
+theorem aevalEqAlgebraMap_10 {ψ : MatrixMvPolynomialCondition n ℚ} (P : addSubmonoidInProof D J (cast ℝ (-ψ))) (χ : MatrixMvPolynomialCondition n ℚ) : ∀ᶠ m : ℕ in atTop, addSubmonoidInProof D J (cast ℝ (-(χ + m • ψ))) := by
+  have := ((tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)).smul_const (cast ℝ χ)).const_sub (cast ℝ (-ψ))
   rw [zero_smul, sub_zero] at this
   filter_upwards [this.eventually (addSubmonoidInProof_5 P), eventually_gt_atTop 0] with m u m0 v w z
   have p : (0 : ℝ) < m := Nat.cast_pos.2 m0
-  rw [show ofRealIdentity_3 ℝ (-(χ + m • ψ)) = (m : ℝ) • (ofRealIdentity_3 ℝ (-ψ) - (m : ℝ)⁻¹ • ofRealIdentity_3 ℝ χ) from funext fun i => by
-    simp [ofRealIdentity_3, p.ne', sub_eq_add_neg, mul_add], smul_dotProduct]
+  rw [show cast ℝ (-(χ + m • ψ)) = (m : ℝ) • (cast ℝ (-ψ) - (m : ℝ)⁻¹ • cast ℝ χ) from funext fun i => by
+    simp [cast, p.ne', sub_eq_add_neg, mul_add], smul_dotProduct]
   exact mul_pos p (u v w z)
 def HasDerivAtCondition (D : Datum n) (μ : MatrixMvPolynomialCondition n ℂ) (X : Set (MatrixMvPolynomialCondition n ℂ)) (m : ℕ) : Prop := ∃ (B₀ A : Matrix (Fin n) (Fin m) ℂ) (Ω : Set (MatrixMvPolynomialCondition m ℂ)) (Φ : _ → MatrixMvPolynomialCondition n ℂ),
   IsOpen Ω ∧ BijOn Φ Ω X ∧ ad D.L ℂ μ * A = -A ∧ Aᵀ * B₀ = 1 ∧ ∀ w ∈ Ω, ContinuousAt Φ w ∧
     (ad D.L ℂ (Φ w))ᵀ * ((e2 D (-(A *ᵥ w)))ᵀ * B₀) = -((e2 D (-(A *ᵥ w)))ᵀ * B₀) ∧ ((e2 D (-(A *ᵥ w)))ᵀ * B₀).rank = m
-theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (uniformBounds_19 : RangeAdjoinCondition) (aut : SubfieldCountableCondition) (h : μ₀ ∈ pts D) : ∃ B₀ : FrameMatrix D μ₀, ∃ k χ E, CenterInvariant B₀ k χ E := by
+theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (uniformBounds_19 : RangeAdjoinCondition) (aut : SubfieldCountableCondition) (h : μ₀ ∈ periodPoints D) : ∃ B₀ : FrameMatrix D μ₀, ∃ k χ E, CenterInvariant B₀ k χ E := by
   have c := ofRealIdentity uniformBounds_19 aut h
   obtain ⟨J, v₀, s₀, pu, hvImpl, hs, e0⟩ := id h
   have dq := fun μ => normLeExp (μ := μ) pu hvImpl hs
@@ -305,7 +305,7 @@ theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (u
     obtain ⟨B₀, A, Ω, Φ, a1, -, a2, a3, -, a4Impl, ackBound_2, ackBound_3, -⟩ := uniformBounds_19 n D _ (connectedComponentIn_subset _ _ m)
     exact ⟨B₀, A, Ω, Φ, a1, a2, a4Impl, ackBound_2, fun w v => ⟨(a3 w v).continuousAt, (ackBound_3 w v).2⟩⟩
   have tr := fun μ u => ((aut n D _ (connectedComponentIn_subset _ _ m)).2.1 μ u).2.1
-  simp only [show ∀ a, ArithmeticActionCondition_2 D (comapIdentityMvPolynomial D J) a ↔ ArithmeticActionCondition_2 D μ₀ a from fun a => by simp only [ArithmeticActionCondition_2, de], de] at tr
+  simp only [show ∀ a, IsAut D (comapIdentityMvPolynomial D J) a ↔ IsAut D μ₀ a from fun a => by simp only [IsAut, de], de] at tr
   have hA' : ∀ c, ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ A *ᵥ c = -(A *ᵥ c) := fun c => by rw [mulVec_mulVec, hA, neg_mulVec]
   have boundedDegreePolynomial : ∀ c, B₀ᵀ *ᵥ A *ᵥ c = c := fun c => by rw [mulVec_mulVec, ← transpose_transpose A, ← transpose_mul, differentiableOnIdentity, transpose_one, one_mulVec]
   obtain ⟨fb, afImpl, rangeIdentity_3, f1, f2⟩ : ∃ fb : _ → FrameMatrix D μ₀, (∀ x, AnalyticAt ℂ fb x) ∧ (∀ w ∈ Ω, IsFrame D μ₀ (Φ w) (fb w)) ∧
@@ -337,13 +337,13 @@ theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (u
       rw [v.2.2.2, K.mulIdentityMulVecMulVecEq_2 ⟨_, rangeIdentity_3 w v.1⟩ v.2.2.1, K.iffMulVecMulVecMulNonsingInv ⟨_, rangeIdentity_3 w v.1⟩, f1, f2], sub_sub_cancel]
   obtain ⟨ψ, P⟩ := (DenseRange.piMap fun _ : Fin n => Rat.denseRange_cast (𝕜 := ℝ)).mem_nhds
     (addSubmonoidInProof_5 (show addSubmonoidInProof D J _ from fun v m => (pu.2.2.1.choose_spec v m).2))
-  replace P : addSubmonoidInProof D J (ofRealIdentity_3 ℝ (- -ψ)) := (neg_neg ψ).symm ▸ P
+  replace P : addSubmonoidInProof D J (cast ℝ (- -ψ)) := (neg_neg ψ).symm ▸ P
   refine ⟨fb w₀, 1, -ψ, detMatrix A * ex J A (-ψ), c, ⟨_, K.fr⟩, ⟨Ω, fb, fun B => B₀ᵀ *ᵥ comapIdentityMvPolynomial D J - padicIntDistinct J A B, fun B => ((of B)ᵀ * A)ᵀ, op, afImpl,
     fun w v => ⟨_, rangeIdentity_3 w v⟩, fun B ⟨μ, u⟩ => ⟨AnalyticAt.pi ((mvPolynomialAeval_5.c _).intermediateFieldGt (K.analyticAtGtPolynomial ⟨μ, u⟩).2), ((IdealInrInlCondition.algebraicIndependentEqZero (𝓡 := analyticAtGtPolynomial B) (M := fun x => of x)
       (analyticAtGtMatrix B)).mul (.c A)).algebraicIndependentEqZero.det, (st μ B u).1, (st μ B u).2.2⟩, fun x u => ?_⟩, by simpa using K.detMatrix_2.mul (K.analyticAtCexp (-ψ)),
     fun B u => mul_ne_zero (inv_ne_zero (K.tr B u)) (inrNeZero _), K.mulEqSubring cone P, fun μ μ' B B' u u' ne => by_contra fun z => ?_, fun χ => ?_⟩
   · obtain ⟨Z, N, z⟩ := K.size
-    obtain ⟨X, r, xNeZeroIsHomogeneousXNotMem, q⟩ := (((IdealInrInlCondition.c (of (fb w₀))ᵀ).mul (N := fun a => matrixInProof_12 a⁻¹) (𝓡 := subringInProof_22 {a | ArithmeticActionCondition_2 D μ₀ a} fun a => 1 + ‖matrixInProof_12 a *ᵥ comapIdentityMvPolynomial D J‖)
+    obtain ⟨X, r, xNeZeroIsHomogeneousXNotMem, q⟩ := (((IdealInrInlCondition.c (of (fb w₀))ᵀ).mul (N := fun a => matrixInProof_12 a⁻¹) (𝓡 := subringInProof_22 {a | IsAut D μ₀ a} fun a => 1 + ‖matrixInProof_12 a *ᵥ comapIdentityMvPolynomial D J‖)
       fun i j => ⟨|Z|, N, abs_nonneg Z, fun a v => (norm_real _).trans_le (((le_add_of_nonneg_left (abs_nonneg _)).trans (z a v i j)).trans
         (mul_le_mul (le_abs_self Z) (pow_le_pow_left₀ (by positivity) (le_max_right _ _) N) (by positivity) (abs_nonneg Z)))⟩).mul (.c A)).det
     obtain ⟨R, -, w⟩ := cBound_23 (φ := fun μ : MatrixMvPolynomialCondition n ℂ => max ‖-((2 : ℂ)⁻¹ • ad D.L ℂ μ *ᵥ star μ)‖
@@ -372,9 +372,9 @@ theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (u
     rw [e', max_le_iff, e, ← mulVec_mulVec, addIdentity_699 pu s2, mulVec_add, matrixEqS_4 a2 s2, add_sub_cancel_right] at maxInProof
     exact ⟨_, _, g, ⟨(c.grp _ _ a2 a2).2, neg_mem s2, d, y2⟩, maxInProof.1, (inv_eq_of_mul_eq_one_right hRLeY).symm ▸ (q _ a2).trans maxInProof.2⟩
   · have s : A *ᵥ padicIntDistinct J A B' - A *ᵥ padicIntDistinct J A B ∈ G D ℂ 2 := by
-      have : (1 - BinaryPolynomialImpl D ℂ) *ᵥ A *ᵥ padicIntDistinct J A B = (1 - BinaryPolynomialImpl D ℂ) *ᵥ A *ᵥ padicIntDistinct J A B' := funext fun i => not_not.1 fun v => z ⟨_, K.binaryPolynomialGt_3 cone i, v⟩
+      have : (1 - weightTwoProjector D ℂ) *ᵥ A *ᵥ padicIntDistinct J A B = (1 - weightTwoProjector D ℂ) *ᵥ A *ᵥ padicIntDistinct J A B' := funext fun i => not_not.1 fun v => z ⟨_, K.binaryPolynomialGt_3 cone i, v⟩
       rw [sub_mulVec, sub_mulVec, one_mulVec, one_mulVec] at this
-      rw [show _ - _ = BinaryPolynomialImpl D ℂ *ᵥ (A *ᵥ padicIntDistinct J A B' - A *ᵥ padicIntDistinct J A B) by rw [mulVec_sub]; linear_combination (norm := module) -this]
+      rw [show _ - _ = weightTwoProjector D ℂ *ᵥ (A *ᵥ padicIntDistinct J A B' - A *ᵥ padicIntDistinct J A B) by rw [mulVec_sub]; linear_combination (norm := module) -this]
       exact prodEqMul _
     have := (st _ _ (c.negMemMulVecMulVec s u)).2.1
     rw [← boundedDegreePolynomial (padicIntDistinct _ _ _), K.addIdentity_642 ⟨_, u⟩ s, add_sub_cancel, boundedDegreePolynomial, (st _ _ u').2.1] at this

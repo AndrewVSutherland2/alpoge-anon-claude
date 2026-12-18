@@ -27,7 +27,7 @@ theorem resLeSum (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegreeR
     (hap : Pairwise fun v w => existsIsUnitFactorial v 0 0 * existsIsUnitFactorial w 0 1 - existsIsUnitFactorial v 0 1 * existsIsUnitFactorial w 0 0 ≠ 0) {Hn : ℕ}
     (hH : ∀ v, maxEntryNatAbs (existsIsUnitFactorial v) ≤ Hn) {p : ℤ × ℤ} (hp : IsCoprime p.1 p.2)
     (hoff : ∀ v, existsIsUnitFactorial v 0 0 * p.1 + existsIsUnitFactorial v 0 1 * p.2 ≠ 0)
-    (hHn : 1 ≤ Hn) (differentiableOnEqExp : Real.log Hn ≤ S) (hFinrankIdentity : ht p ≤ Real.log Hn) {y : Fin k → A.M.F} {R : ℝ} {B : Fin k → ℝ}
+    (hHn : 1 ≤ Hn) (argumentInProof_397 : Real.log Hn ≤ S) (hFinrankIdentity : ht p ≤ Real.log Hn) {y : Fin k → A.M.F} {R : ℝ} {B : Fin k → ℝ}
     (hy : ∀ v, IsRat d (y v) R (B v)) (hρ : (k : ℝ) * (R + 3) ≤ S) (hB : ∑ v, B v ≤ S) (hΛ : S ^ 20 ≤ ω.Λ) :
     ∃ w, IsRat d w (k * (R + 3) + 2 * k)
         (∑ v, B v + 4000 * (k * (R + 3)) ^ 2 * Real.log (2 * Hn * (k * (R + 3)))) ∧
@@ -168,7 +168,7 @@ theorem resLeSum (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegreeR
   set X : ℝ := 2 * E.sumR * (∑ v, d.D (E.z v) + 2000 * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR)) with hX
   have hBallMembership_5 : X ≤ 2 * S * (S + 6000 * S ^ 3) := by
     have hS0 : 0 < S := by linarith
-    have differentiableOnEqExp : Real.log (2 * E.H * E.sumR) ≤ 3 * S := by
+    have argumentInProof_397 : Real.log (2 * E.H * E.sumR) ≤ 3 * S := by
       rcases eq_or_lt_of_le dirInProof_9 with h0 | h0
       · rw [← h0]; simp; linarith
       · have h2 : Real.log (2 * E.H * E.sumR) = Real.log 2 + Real.log E.H + Real.log E.sumR := by
@@ -176,7 +176,7 @@ theorem resLeSum (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegreeR
           rw [Real.log_mul (by positivity) h0.ne', Real.log_mul (by norm_num) hH0.ne']
         have h3 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
         have h4 : Real.log E.sumR ≤ E.sumR - 1 := Real.log_le_sub_one_of_pos h0
-        have h5 : Real.log (E.H : ℝ) ≤ S := by rw [hMonoIdentity_2]; exact differentiableOnEqExp
+        have h5 : Real.log (E.H : ℝ) ≤ S := by rw [hMonoIdentity_2]; exact argumentInProof_397
         linarith
     have hLogNonneg : 0 ≤ Real.log (2 * E.H * E.sumR) := by
       rcases eq_or_lt_of_le dirInProof_9 with h0 | h0
@@ -190,7 +190,7 @@ theorem resLeSum (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegreeR
     have hinImpl : ∑ v, d.D (E.z v) + 2000 * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR) ≤ S + 6000 * S ^ 3 := by
       have h1 : (E.sumR : ℝ) ^ 2 ≤ S ^ 2 := pow_le_pow_left₀ dirInProof_9 hDist_2 2
       have h2 : (E.sumR : ℝ) ^ 2 * Real.log (2 * E.H * E.sumR) ≤ S ^ 2 * (3 * S) :=
-        mul_le_mul h1 differentiableOnEqExp hLogNonneg (sq_nonneg _)
+        mul_le_mul h1 argumentInProof_397 hLogNonneg (sq_nonneg _)
       have h3 : S ^ 2 * (3 * S) = 3 * S ^ 3 := by ring
       linarith only [hbal, hB, h2, h3]
     have hLogEqAddNonneg : 0 ≤ S + 6000 * S ^ 3 := by positivity
@@ -198,7 +198,7 @@ theorem resLeSum (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegreeR
       _ ≤ 2 * E.sumR * (S + 6000 * S ^ 3) := mul_le_mul_of_nonneg_left hinImpl (by positivity)
       _ ≤ 2 * S * (S + 6000 * S ^ 3) := by gcongr
   let f : Nat.Primes → ℝ := fun P => 16 * E.sumR * evalInProof_2 P / δ ^ 2
-  have rEqZero : ∀ P, 0 ≤ f P := fun P => by have := hEvalGoodReduction P; positivity
+  have argumentInProof_438 : ∀ P, 0 ≤ f P := fun P => by have := hEvalGoodReduction P; positivity
   have hSupportIdentity : ∑ P ∈ ω.S, f P * Real.log P ≤ 16 * E.sumR * X / δ ^ 2 := by
     calc ∑ P ∈ ω.S, f P * Real.log P = 16 * E.sumR / δ ^ 2 * ∑ P ∈ ω.S, evalInProof_2 P * Real.log P := by
           rw [Finset.mul_sum]
@@ -207,7 +207,7 @@ theorem resLeSum (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegreeR
           ring
       _ ≤ 16 * E.sumR / δ ^ 2 * X := mul_le_mul_of_nonneg_left (hEvalGoodReduction_3 ω.S) (by positivity)
       _ = 16 * E.sumR * X / δ ^ 2 := by ring
-  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f rEqZero (K := 1) one_pos hSupportIdentity)
+  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f argumentInProof_438 (K := 1) one_pos hSupportIdentity)
     (powBoundInProof_223 hS hδ dirInProof_9 hDist_2 hBallMembership_5 hΛ) ?_
   intro P _ hfP nd hinj hnd s hs hslImpl z
   have hCore : 4 * (E.sumR : ℝ) * evalInProof_2 P < (δ / 2) ^ 2 := by

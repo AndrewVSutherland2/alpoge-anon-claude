@@ -54,7 +54,7 @@ theorem subringMembership_11 (h : ‖u - 1‖ < 1) (e : u * v = 1) : ‖v - 1‖
   rw [norm_sub_rev, show 1 - w = (u - 1) * w by rw [sub_mul, p, one_mul]]
   exact ((norm_mul_le _ _).trans (mul_le_of_le_one_right (norm_nonneg _) q)).trans_lt h
 variable (o : SubringLamCondition D M ε) {A : FlipCondition D.n ℚ_[l]} (h : IsNilpotent A)
-def UniformBoundsImpl (b B : ℕ) : Subgroup (subgroupInProof_70 o) where
+def nearExpSubgroup (b B : ℕ) : Subgroup (subgroupInProof_70 o) where
   carrier := {g | ∃ s, (‖s‖ ≤ (l : ℝ) ^ b ∧ ‖s‖ ≤ (l : ℝ) ^ B) ∧ ∀ t, ‖t‖ ≤ (l : ℝ) ^ B → ‖ex A (-t) * Q o g * ex A (s + t) - 1‖ < 1}
   one_mem' := ⟨0, by simp, fun t _ => by rw [map_one, mul_one, unfoldExpNegEq h (by ring), sub_self, norm_zero]; exact one_pos⟩
   mul_mem' := fun {g g'} ⟨s, p, q⟩ ⟨s', p', q'⟩ => ⟨s' + s, ⟨(norm_add_le_max _ _).trans (max_le p'.1 p.1),
@@ -66,10 +66,10 @@ def UniformBoundsImpl (b B : ℕ) : Subgroup (subgroupInProof_70 o) where
     (max_le (by simpa using p.2) m))) (by
       rw [← mul_assoc, ← mul_assoc, mul_assoc _ (ex A (s + _)), unfoldExpNegEq h (by ring), mul_one, mul_assoc _ (Q o g), ← map_mul,
         mul_inv_cancel, map_one, mul_one, unfoldExpNegEq h (by ring)])⟩
-theorem normBoundInProof_144 {g : subgroupInProof_70 o} (m : g ∈ UniformBoundsImpl o h b B) : ∃ s, ‖s‖ ≤ (l : ℝ) ^ b ∧ ‖s‖ ≤ (l : ℝ) ^ B ∧ ‖Q o g * ex A s - 1‖ < 1 :=
+theorem normBoundInProof_144 {g : subgroupInProof_70 o} (m : g ∈ nearExpSubgroup o h b B) : ∃ s, ‖s‖ ≤ (l : ℝ) ^ b ∧ ‖s‖ ≤ (l : ℝ) ^ B ∧ ‖Q o g * ex A s - 1‖ < 1 :=
   m.imp fun s p => ⟨p.1.1, p.1.2, by simpa [oneIdentity] using p.2 0 (by simp)⟩
 theorem lNeCard (mulBoundInProof : DerivationCondition) (c : SubfieldExplicitInequalities D) (M0 : 0 < M) {Z : MatrixMvPolynomialCondition D.n ℚ_[l]} (z : ε *ᵥ Z = Z) (h : IsNilpotent (ad D.L ℚ_[l] Z)) (z0 : Z ≠ 0) :
-    ∃ c : ℕ, ∀ b B, b + c ≤ B → ∃ α : Fin (l ^ b) → subgroupInProof_70 o, (∀ j, α j ∈ UniformBoundsImpl o h (b + c) B) ∧
+    ∃ c : ℕ, ∀ b B, b + c ≤ B → ∃ α : Fin (l ^ b) → subgroupInProof_70 o, (∀ j, α j ∈ nearExpSubgroup o h (b + c) B) ∧
       ∀ j j', α j * (α j')⁻¹ ∈ subgroupInProof_12 o 1 → j = j' := by
   obtain ⟨c₀, e₀⟩ := sumLeCard h
   obtain ⟨c₁, e₁⟩ := normLePow_62 h fun e => z0 (injectiveLieAlgebra D.mem (e.trans (map_zero (matrixInProof_14 D.L ℚ_[l])).symm))
@@ -124,7 +124,7 @@ theorem lNeCard (mulBoundInProof : DerivationCondition) (c : SubfieldExplicitIne
   omega
 theorem towerImpl (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (n1 : submoduleMatrix) (kroneckerMapEqTrace : ModelClosedConditionCondition) (M0 : 0 < M) (M3Impl : 3 ∣ M * l) :
     ∃ T : subgroupInProof (subgroupInProof_70 o) (MatrixMvPolynomialCondition D.n ℝ), T.Ω = D.X ∧ T.addSubgroupInProof = addSubgroupInProof o ∧ ∀ a, T.Γ a = subgroupInProof_12 o (a + 1) ∧ T.F a = finiteDimensionalAdjoin D (D.subMembership (M * l ^ (a + 1))) ∧
-      T.submoduleInProof_32 a T.Ω ∧ T.zilberPinkConjectureEqToL a T.Ω = W.existsFderivContDiff D := by
+      T.submoduleInProof_32 a T.Ω ∧ T.algDim a T.Ω = W.existsFderivContDiff D := by
   obtain ⟨c, -⟩ := ch D
   have m0 : ∀ a, 0 < M * l ^ (a + 1) := fun a => Nat.mul_pos M0 (pow_pos mvPolynomialPolynomial _)
   have maxLeMaxRightMap : ∀ a, 3 ∣ M * l ^ (a + 1) := fun a => M3Impl.trans (mul_dvd_mul_left _ (dvd_pow_self _ a.succ_ne_zero))
@@ -170,8 +170,8 @@ theorem subringInProof_18 (cn : AutomorphicForms.BasisAevalIdentityCondition) (c
   obtain ⟨c₁, e₁⟩ := lNeCard o mulBoundInProof (notBallCountable sp siImpl) (by omega) z1Impl h z0
   have m0 : ∀ a, 0 < M * l ^ (a + 1) := fun a => by positivity
   have f3Impl : ∀ k f, D.subringInProof_4 3 k f → f ∈ T.F 0 k := fun k f p => (t3Impl 0).2.1 ▸ BallDifferentiableOnCondition.baseSubMembershipSubset (subMembershipLePow (by simpa using matrixIdentity_5)) p
-  have finsuppStrictBound := E.pos.2.2.2.1
-  have SubgroupIntSubmoduleMatrixToHData : SubgroupIntSubmoduleMatrixToHData T z w := ⟨finsuppStrictBound, fun i => f3Impl _ _ (E.isHomogeneousIdentity i), fun y n => Function.ne_iff.1 fun e : z y = 0 => (E.spanBoundLeK y (t1 ▸ n)).elim
+  have argumentInProof_399 := E.pos.2.2.2.1
+  have SubgroupIntSubmoduleMatrixToHData : SubgroupIntSubmoduleMatrixToHData T z w := ⟨argumentInProof_399, fun i => f3Impl _ _ (E.isHomogeneousIdentity i), fun y n => Function.ne_iff.1 fun e : z y = 0 => (E.spanBoundLeK y (t1 ▸ n)).elim
     fun a h => h.1 (by rw [e, dotProduct_zero]), fun a k f p => by
       rw [(t3Impl a).2.1] at p
       exact t1 ▸ (E.int _ k f (m0 a) p).imp fun P u => ⟨u.1, fun m => (u.2.1 m).1, u.2.2⟩,
@@ -197,7 +197,7 @@ theorem subringInProof_18 (cn : AutomorphicForms.BasisAevalIdentityCondition) (c
   have finsuppAntidiagIffDegree : Monotone fun i => m * C ^ i := fun _ _ e => Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) e)
   obtain ⟨j, j0Impl⟩ := SubgroupIntSubmoduleMatrixToHData.ne x (t1 ▸ x1)
   obtain ⟨i, id, H⟩ := jEqCard SubgroupIntSubmoduleMatrixToHData (t2 ▸ fx) hS elimInProof_5 (d := W.existsFderivContDiff D) (Δ := fun a => Δ * (M * l ^ (a + 1)) ^ D.n ^ 2) (ℓ := fun i => c₀ * (m * C ^ i + 1))
-    (U := fun i => UniformBoundsImpl o h (m * C ^ i) B) (y := y) (fun a R d C Y e δ => BallDifferentiableOnCondition.mulMembership addLtR (T.minpolyIdentity a) R)
+    (U := fun i => nearExpSubgroup o h (m * C ^ i) B) (y := y) (fun a R d C Y e δ => BallDifferentiableOnCondition.mulMembership addLtR (T.minpolyIdentity a) R)
     (fun a => ⟨(t3Impl a).2.2.1, (t3Impl a).2.2.2, fun k f p => by_contra fun n => by
       rw [(t3Impl a).2.1] at p
       rw [t1] at n
@@ -205,7 +205,7 @@ theorem subringInProof_18 (cn : AutomorphicForms.BasisAevalIdentityCondition) (c
         (Finset.sum_apply (⟨y, m⟩ : D.X) Finset.univ fun i => t i • fun y : D.X => f i y).symm.trans (congrFun e _)⟩))).not_gt
         (Nat.lt_succ_self _)⟩)
     (fun a b e g p => p.imp fun s q => ⟨⟨q.1.1.trans (pow_le_pow_right₀ expLeY.le (finsuppAntidiagIffDegree e)), q.1.2⟩, q.2⟩) (fun i g p => by
-      have k : ∀ g ∈ UniformBoundsImpl o h (m * C ^ i) B, ‖Q o g‖ ≤ (l : ℝ) ^ (c₀ * (m * C ^ i + 1)) := fun g p => by
+      have k : ∀ g ∈ nearExpSubgroup o h (m * C ^ i) B, ‖Q o g‖ ≤ (l : ℝ) ^ (c₀ * (m * C ^ i + 1)) := fun g p => by
         obtain ⟨s, u, -, t⟩ := normBoundInProof_144 o h p
         rw [← mul_one (Q o g), ← unfoldExpNegEq h (add_neg_cancel s), ← mul_assoc]
         exact (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) (normLeOneInProof_35 t)).trans (e₀ _ _ (by rwa [norm_neg])))

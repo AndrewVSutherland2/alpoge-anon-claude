@@ -71,7 +71,7 @@ theorem orderEmbOfFinLeAdd {n p : ℕ} (J : Finset (Fin n)) (hJImpl : J.card = p
   omega
 
 theorem orderEmbOfFinLeProd {n k p : ℕ} (hkp : k + p = n) (hk1Impl : 1 ≤ k) (hp : 1 ≤ p)
-    (f : Fin n → ℝ) (rEqZero : ∀ i, 0 ≤ f i) (hmono : Monotone f) (J : Finset (Fin n))
+    (f : Fin n → ℝ) (argumentInProof_438 : ∀ i, 0 ≤ f i) (hmono : Monotone f) (J : Finset (Fin n))
     (hJImpl : J.card = p) (rangeInProof_117 : ∃ i ∈ J, i.val < k) :
     (∏ a : Fin p, f (J.orderEmbOfFin hJImpl a)) * f ⟨k, by omega⟩ ≤
       f ⟨k - 1, by omega⟩ * ∏ a : Fin p, f ⟨k + a.val, by have := a.isLt; omega⟩ := by
@@ -89,20 +89,20 @@ theorem orderEmbOfFinLeProd {n k p : ℕ} (hkp : k + p = n) (hk1Impl : 1 ≤ k) 
     omega
   have hs : ∏ a : Fin q, f (J.orderEmbOfFin hJImpl a.succ) ≤
       ∏ a : Fin q, f ⟨k + (a.succ : Fin (q + 1)).val, by have := a.isLt; simp; omega⟩ := by
-    refine Finset.prod_le_prod₀ (fun a _ => rEqZero _) fun a _ => hmono ?_
+    refine Finset.prod_le_prod₀ (fun a _ => argumentInProof_438 _) fun a _ => hmono ?_
     rw [Fin.le_iff_val_le_val]
     have := orderEmbOfFinLeAdd J hJImpl a.succ
     simp only [Fin.val_succ] at this ⊢
     omega
   have hk : f ⟨k, by omega⟩ = f ⟨k + (0 : Fin (q + 1)).val, by simp; omega⟩ := by simp
-  have hA : 0 ≤ ∏ a : Fin q, f (J.orderEmbOfFin hJImpl a.succ) := prod_nonneg fun a _ => rEqZero _
+  have hA : 0 ≤ ∏ a : Fin q, f (J.orderEmbOfFin hJImpl a.succ) := prod_nonneg fun a _ => argumentInProof_438 _
   rw [← hk]
   calc f (J.orderEmbOfFin hJImpl 0) * (∏ a : Fin q, f (J.orderEmbOfFin hJImpl a.succ)) * f ⟨k, by omega⟩
       ≤ f ⟨k - 1, by omega⟩ * (∏ a : Fin q, f ⟨k + (a.succ : Fin (q + 1)).val, by
           have := a.isLt; simp; omega⟩) * f ⟨k, by omega⟩ := by
         gcongr
-        · exact rEqZero _
-        · exact rEqZero _
+        · exact argumentInProof_438 _
+        · exact argumentInProof_438 _
     _ = f ⟨k - 1, by omega⟩ * (f ⟨k, by omega⟩ * ∏ a : Fin q, f ⟨k + (a.succ : Fin (q + 1)).val, by
           have := a.isLt; simp; omega⟩) := by ring
 
@@ -132,7 +132,7 @@ theorem factorialBound_11 (n d C₃ finitePlace_24 : ℕ) (hn : 1 ≤ n) :
   have hc : (1 : ℝ) ≤ (C₃ : ℝ) + finitePlace_24 + 1 := by
     have := (Nat.cast_nonneg C₃ : (0 : ℝ) ≤ _); have := (Nat.cast_nonneg finitePlace_24 : (0 : ℝ) ≤ _); linarith
   have hb : (1 : ℝ) ≤ (d : ℝ) + 1 := by have := (Nat.cast_nonneg d : (0 : ℝ) ≤ _); linarith
-  have rEqZero : (0 : ℝ) ≤ n.factorial := Nat.cast_nonneg _
+  have argumentInProof_438 : (0 : ℝ) ≤ n.factorial := Nat.cast_nonneg _
   have hf : (1 : ℝ) ≤ (n.factorial : ℝ) + 1 := by linarith
   set cc : ℝ := (C₃ : ℝ) + finitePlace_24 + 1
   set bbImpl : ℝ := (d : ℝ) + 1

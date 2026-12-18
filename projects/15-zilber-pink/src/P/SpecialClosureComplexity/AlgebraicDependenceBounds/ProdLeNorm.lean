@@ -29,7 +29,7 @@ theorem rNeEval {τ : Type} [Fintype τ] {x : τ → ℂ} {a : ℂ} {B : ℝ} {Q
 
 theorem prodLeNorm (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (analyticAtGtPolynomial : SummableAnalyticAtCondition) (c : subalgebraInProof_5 D β cd) (E : RankMatrixCondition D M w z Δ) (singleMembership : AddSubgroupEncardCondition z A)
     {𝒰 : Set (Fin (existsFderivContDiff D + 1) → ℂ)} (evalEqFderiv : IsCoveringMapOn (fun p : D.X × ℂˣ => (p.2 : ℂ) • sAImpl z A p.1) 𝒰)
-    (finsuppStrictBound : ∀ y ∈ D.X, ∀ l : ℂ, l • sAImpl z A y ∈ 𝒰 → pderivDivisibility D β (sAImpl z A) y ≠ 0) {q : Fin (existsFderivContDiff D) → MvPolynomial (Fin (existsFderivContDiff D)) subringInProof_16} {C : ℝ}
+    (argumentInProof_399 : ∀ y ∈ D.X, ∀ l : ℂ, l • sAImpl z A y ∈ 𝒰 → pderivDivisibility D β (sAImpl z A) y ≠ 0) {q : Fin (existsFderivContDiff D) → MvPolynomial (Fin (existsFderivContDiff D)) subringInProof_16} {C : ℝ}
     (mapDomainEqDegree : ∀ x, (∀ j, ez x (q j) ≠ 0) → ∃ f, ∃ ψ : (Fin (existsFderivContDiff D) → ℂ) → Fin (existsFderivContDiff D) → ℂ, SingleSubmoduleCondition q x f ∧ ψ 0 = x ∧
       DifferentiableOn ℂ ψ (Metric.ball 0 1) ∧ (∀ v ∈ Metric.ball 0 1, Fin.cons 1 (ψ v) ∈ 𝒰) ∧
         ‖∏ j, f j‖ ≤ C * ‖(fderiv ℂ ψ 0).det‖)
@@ -39,14 +39,14 @@ theorem prodLeNorm (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPoly
       (∀ k, ez (v ∘ some ∘ some) (q k) ≠ 0) → ∃ f, SingleSubmoduleCondition q (v ∘ some ∘ some) f ∧
         ‖v (some none) / v none * (∏ k, f k) ^ w‖ ^ N * ‖∏ k, f k‖ ^ m ≤ K * ‖v none‖ ^ m' := by
   refine ⟨w * (existsFderivContDiff D + 1) + 1, existsFderivContDiff D + 1, fun N => ⟨N * (existsFderivContDiff D + 1), Nat.le_mul_of_pos_right N (Nat.succ_pos _), ?_⟩⟩
-  obtain ⟨K, K0, k⟩ := analyticAtGtPolynomial D M w β (sAImpl z A) (z · i) 𝒰 N E.pos.2.1 E.pos.2.2.1 c.bs (subringInProof_104 E A) (E.isHomogeneousIdentity i) evalEqFderiv finsuppStrictBound
+  obtain ⟨K, K0, k⟩ := analyticAtGtPolynomial D M w β (sAImpl z A) (z · i) 𝒰 N E.pos.2.1 E.pos.2.2.1 c.bs (subringInProof_104 E A) (E.isHomogeneousIdentity i) evalEqFderiv argumentInProof_399
   refine ⟨(‖d₁‖ / ‖d₂ * lam‖) ^ (N * (existsFderivContDiff D + 1)) * |C| ^ (w * (N + 1) * (existsFderivContDiff D + 1) + 1) * K / ‖d₂ * lam‖ ^ (existsFderivContDiff D + 1),
     div_nonneg (mul_nonneg (mul_nonneg (pow_nonneg (div_nonneg (norm_nonneg _) (norm_nonneg _)) _)
       (pow_nonneg (abs_nonneg _) _)) K0) (pow_nonneg (norm_nonneg _) _), fun v m v0 q0 => ?_⟩
   have id := c.adjoinEqTop (fun j => (subringInProof_104 E A j).1.1) h.1.1 ((pow_ne_zero_iff E.pos.2.2.2.1.ne').1
     (right_ne_zero_of_mul (right_ne_zero_of_mul (div_ne_zero_iff.1 g0Impl).1)))
   obtain ⟨x, a, s0, rfl⟩ := aevalMembershipDistinct_2 (lam := lam) (d₁ := d₁) (d₂ := d₂) (i := i) bs totalDegreeIffEval pr c E singleMembership (fun P k => valuationBound_4.1 (h.valuationLtOne_5 (some ∘ some)
-    (fun F k => evalNeZero_8 id F fun x a b => k x ⟨a, b⟩) (fun o => rNeEval (al o)) P fun x a => k x a.1 a.2) v m) v0
+    (fun F k => eq_zero_of_forall_eval_div_eq_zero id F fun x a b => k x ⟨a, b⟩) (fun o => rNeEval (al o)) P fun x a => k x a.1 a.2) v m) v0
   obtain ⟨f, ψ, r1, r2, addBound, zMod_4, hboundaryEq⟩ := mapDomainEqDegree _ q0
   have b := k x a ψ s0 r2 addBound zMod_4
   replace v0 : d₂ * lam * pderivDivisibility D β (sAImpl z A) x ^ w ≠ 0 := (mul_assoc d₂ lam _).trans_ne (div_ne_zero_iff.1 v0).1

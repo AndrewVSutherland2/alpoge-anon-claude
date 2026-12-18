@@ -41,33 +41,33 @@ def FrameElimCondition.τ (k : FrameElimCondition) : Fin 7 → ℝ≥0 := ![k.hZ
 
 section Points
 variable (a b c : ℕ → ℕ)
-def z₁ : Pt uniformOnInProof := ![coeffEqSupport a, coeffEqSupport b, 0, 0, 0, 0, 0]
-def z₂ : Pt uniformOnInProof := ![coeffEqSupport a, coeffEqSupport b, coeffEqSupport a, coeffEqSupport b, 0, 0, 0]
-def valuationSubringValuation (u u' : ℕ → ℕ) : Pt uniformOnInProof := ![coeffEqSupport a, coeffEqSupport b, 0, 0, coeffEqSupport u, coeffEqSupport u', coeffEqSupport u]
-def toSubmoduleInProof (u : ℕ → ℕ) : Pt uniformOnInProof := ![coeffEqSupport a, coeffEqSupport b, coeffEqSupport a, coeffEqSupport b, 0, 0, coeffEqSupport u]
+def z₁ : Pt IntSeq := ![castNatSeq a, castNatSeq b, 0, 0, 0, 0, 0]
+def z₂ : Pt IntSeq := ![castNatSeq a, castNatSeq b, castNatSeq a, castNatSeq b, 0, 0, 0]
+def valuationSubringValuation (u u' : ℕ → ℕ) : Pt IntSeq := ![castNatSeq a, castNatSeq b, 0, 0, castNatSeq u, castNatSeq u', castNatSeq u]
+def toSubmoduleInProof (u : ℕ → ℕ) : Pt IntSeq := ![castNatSeq a, castNatSeq b, castNatSeq a, castNatSeq b, 0, 0, castNatSeq u]
 end Points
 
 abbrev submoduleInProof_290 (V : Type) := submoduleInProof_6 (IhCases V) × submoduleInProof_6 (IhCases V)
 
 namespace FrameElimCondition
 variable (k : FrameElimCondition) {R : UltrafilterFilterAtTopUniformOnData} {a b c : ℕ → ℕ}
-def S₁ (a b : ℕ → ℕ) : submoduleInProof_6 (IhCases (Pt uniformOnInProof)) := .atom (.t (z₁ a b) ackMembership (3 * k.θ))
-def S₂ (a b : ℕ → ℕ) : submoduleInProof_6 (IhCases (Pt uniformOnInProof)) := .atom (.t (z₂ a b) Finset.univ k.θ)
-def submoduleInProof_289 (F : FinValuationSubringDepthAtomData R k.r₀ a b c) (f : F.ι) : List (submoduleInProof_290 (Pt uniformOnInProof)) :=
+def S₁ (a b : ℕ → ℕ) : submoduleInProof_6 (IhCases (Pt IntSeq)) := .atom (.t (z₁ a b) ackMembership (3 * k.θ))
+def S₂ (a b : ℕ → ℕ) : submoduleInProof_6 (IhCases (Pt IntSeq)) := .atom (.t (z₂ a b) Finset.univ k.θ)
+def submoduleInProof_289 (F : FinValuationSubringDepthAtomData R k.r₀ a b c) (f : F.ι) : List (submoduleInProof_290 (Pt IntSeq)) :=
   let z := valuationSubringValuation a b (F.u f) (F.u' f)
   [(k.S₁ a b, .atom (.t z ackMembership (3 * k.θ + k.θ)) ⊔ k.h),
     (.atom (.t z ackMembership (3 * k.θ + k.θ)), up _ (k.a (F.v f) (F.e f))),
     (.atom (.t z ackMembership (3 * k.θ + k.θ)), .atom (.t z {6} (3 * k.θ + k.θ)))]
-def submoduleInProof_316 (a b c : ℕ → ℕ) (v : Fin 3) : List (submoduleInProof_290 (Pt uniformOnInProof)) :=
+def submoduleInProof_316 (a b c : ℕ → ℕ) (v : Fin 3) : List (submoduleInProof_290 (Pt IntSeq)) :=
   let z := toSubmoduleInProof a b (![a, b, c] v)
   [(k.S₂ a b, .atom (.t z Finset.univ (k.θ + k.θ)) ⊔ k.h),
     (.atom (.t z Finset.univ (k.θ + k.θ)), .atom (.t (z₁ a b) ackMembership (k.θ + k.θ + k.θ)) ⊔ k.h),
     (.atom (.t z Finset.univ (k.θ + k.θ)), up _ (k.d v)),
     (.atom (.t z Finset.univ (k.θ + k.θ)), .atom (.t z {6} (k.θ + k.θ)))]
 open Classical in
-def mvPolynomialLeCard (F : FinValuationSubringDepthAtomData R k.r₀ a b c) : List (submoduleInProof_290 (Pt uniformOnInProof)) :=
+def mvPolynomialLeCard (F : FinValuationSubringDepthAtomData R k.r₀ a b c) : List (submoduleInProof_290 (Pt IntSeq)) :=
   ((Finset.univ.filter fun f => 0 < k.g (F.e f)).toList.flatMap (k.submoduleInProof_289 F)) ++ k.submoduleInProof_316 a b c 1 ++ k.submoduleInProof_316 a b c 2
-def algebraMapMemEval (a b : ℕ → ℕ) : submoduleInProof_290 (Pt uniformOnInProof) := (k.S₂ a b, up _ k.k₂)
+def algebraMapMemEval (a b : ℕ → ℕ) : submoduleInProof_290 (Pt IntSeq) := (k.S₂ a b, up _ k.k₂)
 structure SignTypeAtomData : Prop where
   θ : 0 < k.θ
   hZeroGe : 0 < k.hZeroGe ∧ k.hZeroGe ≤ 1
@@ -76,11 +76,11 @@ structure SignTypeAtomData : Prop where
   γ₂ : 0 ≤ k.γ₂ ∧ k.γ₂ < k.g₂
 end FrameElimCondition
 
-def IhCases.IntegralIdentityLogCondition (R : UltrafilterFilterAtTopUniformOnData) (τ : Fin 7 → ℝ≥0) : IhCases (Pt uniformOnInProof) → Prop
+def IhCases.IntegralIdentityLogCondition (R : UltrafilterFilterAtTopUniformOnData) (τ : Fin 7 → ℝ≥0) : IhCases (Pt IntSeq) → Prop
   | .t z _ _ => PrimePowerModules.IntegralIdentityLogCondition R τ z
   | .c _ _ => True
 
-def TightValInvCornerData.ev {X : matrixInProof_7} {R : UltrafilterFilterAtTopUniformOnData} {τ} (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData) (x : submoduleInProof_6 (IhCases (Pt uniformOnInProof))) : W.𝔏 :=
+def TightValInvCornerData.ev {X : matrixInProof_7} {R : UltrafilterFilterAtTopUniformOnData} {τ} (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData) (x : submoduleInProof_6 (IhCases (Pt IntSeq))) : W.𝔏 :=
   (x.accCard (s.S R.n)).eval W.val
 
 end ArithmeticProofFramework.PrimePowerModules

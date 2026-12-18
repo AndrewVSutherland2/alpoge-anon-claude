@@ -331,7 +331,7 @@ theorem algebraMapMemT_3 [IsAlgClosed E] [CharZero E] (s : E ≃+* E)
   rw [← hpB]
   exact aevalMemT _ T hTB p v hvImpl
 
-theorem mulLeLog_9 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (N : ℕ) : 2 * (N * N) ≤ G' N := by
+theorem mulLeLog_9 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (N : ℕ) : 2 * (N * N) ≤ G' N := by
   have hidImpl : ∀ m x, x ≤ G^[m] x := by
     intro m
     induction m with

@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.ResidueBoxFamilies.FamilyOperations.EquivArrowProdEquivProdArrow
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.DistBound2
@@ -45,18 +45,18 @@ theorem distBound_165 (hOneLeExp : θ ≤ 1) (hT : TendstoNhdsCondition sc) (hQ 
     fun V hV => IsUniformLocal.computableGt (IsUniformLocal.addGt (E := fun o => (V o).1) (E' := fun o => (V o).2) hV (fun d : ZMod q' => ((d.val : ℕ) : ZMod q)))
   have hf2 : ∀ V : MixedSampleSpace → ZMod q × ZMod q', IsUniformLocal V → IsUniformLocal fun o => (fun v : ZMod q × ZMod q' => v.1) (V o) :=
     fun V hV => IsUniformLocal.computableGt (E' := fun o => (V o).2) hV
-  let derivationGtGt_2 : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comapSubmodule (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hf1)
-  let y0Impl : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comapSubmodule (fun v : ZMod q × ZMod q' => v.1) hf2)
+  let derivationGtGt_2 : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comap (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hf1)
+  let y0Impl : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comap (fun v : ZMod q × ZMod q' => v.1) hf2)
   have valuationAlgebraMap_5 : CondSuccCondition derivationGtGt_2 y0Impl (oneInProof sc 2) := by
     intro V hV
     have extInProof : IsUniformLocal fun o => (V o).1 := hf2 V hV
-    have hU2Impl : IsUniformLocal fun o => (V o).2 := IsUniformLocal.snd (E := fun o => (V o).1) hV
+    have argumentInProof_197 : IsUniformLocal fun o => (V o).2 := IsUniformLocal.snd (E := fun o => (V o).1) hV
     have hH2 : H (fun o => (V o).2) ≤ sc.T ^ (1 / 1000 : ℝ) := by
-      rw [hU2Impl.H, ZMod.card]
+      rw [argumentInProof_197.H, ZMod.card]
       calc Real.log (q' : ℝ) ≤ Real.log Q := Real.log_le_log hPosOfNeZeroIdentity_2 (hqqImpl.trans hqQ)
         _ ≤ _ := hLogLePow_11
     have key := distBound_91 (a := fun m μ => min (a m μ) θ) (θ := θ) (fun m μ => min_le_right _ _) hOneLeExp hQ hLogLePow_11 hT hMinGt_4
-      hQ₂ hLogLePow_18 hMinGt_11 hPowEqOne (β := fun o => (V o).2) hU2Impl.1 hU2Impl hH2 extInProof (IsUniformLocal.pEqZero (E := fun o => (V o).1) (E' := fun o => (V o).2) hV)
+      hQ₂ hLogLePow_18 hMinGt_11 hPowEqOne (β := fun o => (V o).2) argumentInProof_197.1 argumentInProof_197 hH2 extInProof (IsUniformLocal.pEqZero (E := fun o => (V o).1) (E' := fun o => (V o).2) hV)
       (fun d : ZMod q' => ((d.val : ℕ) : ℤ)) (fun d => by
         have hvImpl : ((d.val : ℕ) : ℝ) ≤ q' := by exact_mod_cast (ZMod.val_lt d).le
         have : |(((d.val : ℕ) : ℤ) : ℝ)| = ((d.val : ℕ) : ℝ) := by push_cast; exact abs_of_nonneg (by positivity)

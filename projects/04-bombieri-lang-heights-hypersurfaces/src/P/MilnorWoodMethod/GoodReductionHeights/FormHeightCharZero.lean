@@ -129,7 +129,7 @@ private theorem effectiveFormInlIdentity [Algebra k ℂ] {n d : ℕ} {R : Subalg
     (y : Fin (d + 2) → K) {s : K} {e : ℕ} {C : ℝ} (hp : U.p = MvPolynomialAevalCondition.inlIdentity ξ) (hmodImpl : U.MvPolynomialEvalCondition_3 (MvPolynomialAevalCondition.val s))
     (hNeInProof : U.Ω.Nonempty) (hs : ∀ φ : MvPolynomialAevalCondition R, φ.val s ≠ 0) (hy : ∀ φ : MvPolynomialAevalCondition R, 1 ≤ detIdentity (φ.inlIdentity y))
     (hC : ∀ φ : MvPolynomialAevalCondition R, ‖φ.val s‖ ^ 2 * (1 + detIdentity (φ.inlIdentity ξ)) ≤ C * detIdentity (φ.inlIdentity y) ^ e) :
-    U.EffectiveFormImpl ((e : ℝ) • maxLeRange (MvPolynomialAevalCondition.inlIdentity y) - U.α) := by
+    U.IsEffective ((e : ℝ) • maxLeRange (MvPolynomialAevalCondition.inlIdentity y) - U.α) := by
   classical
   refine ⟨1, one_pos, U.Ω.indicator (MvPolynomialAevalCondition.val s), ⟨fun O σ hσ => ?_, fun x hx => indicator_of_notMem hx _, C,
     fun x hx => ?_⟩, ?_⟩
@@ -206,7 +206,7 @@ theorem formHeightCharZero_2 : SystemConditionCondition_4 := by
   have hContDiffEqContDiffId : ∀ φ : MvPolynomialAevalCondition R, 0 ≤ detIdentity (φ.inlIdentity (P.w 4)) := fun φ => Finset.sum_nonneg fun _ _ => by positivity
   have hContinuousEqBy : maxLeRange (MvPolynomialAevalCondition.inlIdentity (R := R) y) = P.factorialBound := funext fun φ => by
     exact congrArg Real.log (detIdentityIdentity_34 (P.w 4) φ)
-  have hbig : U.EffectiveFormImpl ((e' : ℝ) • P.factorialBound - U.α) := hContinuousEqBy ▸ effectiveFormInlIdentity U A.submonoidEndRes y hU.proj (hU.detIdentityZeroLeOne s hSMemR)
+  have hbig : U.IsEffective ((e' : ℝ) • P.factorialBound - U.α) := hContinuousEqBy ▸ effectiveFormInlIdentity U A.submonoidEndRes y hU.proj (hU.detIdentityZeroLeOne s hSMemR)
     hU.dimKer.2.nonempty (fun φ => valuationNeZero φ hSMemR hRMembership_3 hs)
     (fun φ => by rw [detIdentityIdentity_34 (P.w 4) φ]; linarith [hContDiffEqContDiffId φ]) hC
   have hLe : U.Le 0 P.factorialBound := ⟨0, fun φ _ => by
@@ -220,7 +220,7 @@ theorem formHeightCharZero_2 : SystemConditionCondition_4 := by
     push_cast
     field_simp
     ring
-  have hNInProof_4 : U.EffectiveFormImpl (target A P a U c M j e 1) := by
+  have hNInProof_4 : U.IsEffective (target A P a U c M j e 1) := by
     rw [htarget]; exact hclosedInProof n e' M e (MvPolynomialAevalCondition R) U _ _ _ hU.dimKer hIsTranscendenceBasisEqBy_3.1 hInlIdentityIdentity hLe hbig
   have hind := (hG.projection k K n R U A.submonoidEndRes (P.w 4 ∘ b4Impl) A.D hU (fun i => (hLogLeR 4 _).1) hjacImpl hjR).1
   obtain ⟨g, hg, hg0⟩ := depthInProof_20 n P.len (MvPolynomialAevalCondition R) U (fun i => MvPolynomialAevalCondition.val (P.w 4 i)) b4Impl _ hU.dimKer

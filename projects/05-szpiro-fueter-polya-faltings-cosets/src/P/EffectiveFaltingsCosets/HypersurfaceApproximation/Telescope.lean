@@ -257,7 +257,7 @@ theorem hderivLiftHaveI : CorollariesLogCotangentCondition_16 := by
         nlinarith [v.pos hIrredDistinct]
       have := CorollariesLogCotangentCondition_16.logBound_659 Φ σ hσ z v b (fun l => hbmax l (Finset.mem_univ l)) hb0Impl y (hIrredIdentity b y.1)
         hAy hy1
-      have differentiableOnEqExp : Real.log ((M b hValueNeZero_22 : ℝ) * μ) ≤ Real.log ((realInProof_167 : ℝ) * μ) :=
+      have argumentInProof_397 : Real.log ((M b hValueNeZero_22 : ℝ) * μ) ≤ Real.log ((realInProof_167 : ℝ) * μ) :=
         Real.log_le_log hpos (mul_le_mul_of_nonneg_right hMle (by linarith))
       linarith
     · intro hnon

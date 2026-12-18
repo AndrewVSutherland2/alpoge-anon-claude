@@ -19,7 +19,7 @@ theorem keyCharacter : FiniteDimensionalRepresentation_5 := by
   have key : ∀ g, ρ.character g =
       ∑ i ∈ Finset.univ, (a i : ℂ) * subtypeToMonoidHom (H i) (fun h => ρ.character (h : G)) g := by
     intro g
-    calc ρ.character g = ρ.character g * ∑ i, (a i : ℂ) * artinLSeries_3 (H i) 1 g := by
+    calc ρ.character g = ρ.character g * ∑ i, (a i : ℂ) * inducedLinearCharacter (H i) 1 g := by
           rw [h1 g, mul_one]
       _ = _ := by
           rw [Finset.mul_sum]

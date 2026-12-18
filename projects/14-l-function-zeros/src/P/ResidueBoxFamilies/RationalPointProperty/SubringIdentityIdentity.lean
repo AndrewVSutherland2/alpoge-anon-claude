@@ -68,7 +68,7 @@ theorem addBound_367 {η : ℝ} {m : ℕ} (hm : 1 ≤ m) (i j : ℕ) (k : ℤ) :
   · simp
 
 theorem unfoldExpLtExpLe {η : ℝ} (hη : 0 < η) (k₀ : ℤ) (m i j : ℕ) (k : ℤ) :
-    matrixInProof_128 η m i j k ≤ logbPrimeSmul m η k₀ i j k := by
+    matrixInProof_128 η m i j k ≤ rampMatrix m η k₀ i j k := by
   unfold matrixInProof_128
   split_ifs with hk
   · obtain ⟨h1, h2⟩ := hk
@@ -90,7 +90,7 @@ theorem unfoldExpLtExpLe {η : ℝ} (hη : 0 < η) (k₀ : ℤ) (m i j : ℕ) (k
         linarith
       have h7 : k + 1 < ⌈Real.log 2 / η⌉ := by exact_mod_cast h6Impl
       omega
-    unfold RampProfiles.logbPrimeSmul
+    unfold RampProfiles.rampMatrix
     rw [if_pos ⟨hk0Impl, hlt⟩]
   · exact zero_le
 

@@ -62,7 +62,7 @@ private lemma binEntropyLePow_5 {T x : ℝ} (hT : 100 ≤ T) (h0 : 0 ≤ x) (hx 
   linarith
 
 theorem sqrtLeMul_2 {T e' τ r o l : ℝ} (hT : 100 ≤ T) (he0 : 0 ≤ e') (he : e' ≤ (T ^ 6)⁻¹) (inlInProof_57 : 0 ≤ τ)
-    (hτ : τ ≤ (T ^ 12)⁻¹) (hr0 : 0 ≤ r) (hr : r ≤ (T ^ 10)⁻¹) (ho : o ≤ (T ^ 6)⁻¹) (hAlgebraMapNeZero : 0 ≤ l)
+    (hτ : τ ≤ (T ^ 12)⁻¹) (hr0 : 0 ≤ r) (hr : r ≤ (T ^ 10)⁻¹) (ho : o ≤ (T ^ 6)⁻¹) (argumentInProof_405 : 0 ≤ l)
     (hl : l ≤ 2 * T) :
     (70 * e' + 20 * binEntropyBound (2 * r + 2 * τ) (4 * T)) +
         Real.sqrt (2 * o + 2 * (70 * e' + 20 * binEntropyBound (2 * r + 2 * τ) (4 * T)) * Real.sqrt l) ≤
@@ -133,9 +133,9 @@ theorem sqrtLeMul_2 {T e' τ r o l : ℝ} (hT : 100 ≤ T) (he0 : 0 ≤ e') (he 
     linarith
   have hSideEqMulNonneg : 0 ≤ √l := Real.sqrt_nonneg _
   have hPresheafIdentity : ε * √l ≤ 335 * t ^ 4 := by
-    have h1 : (ε * √l) ^ 2 = ε ^ 2 * l := by rw [mul_pow, Real.sq_sqrt hAlgebraMapNeZero]
+    have h1 : (ε * √l) ^ 2 = ε ^ 2 * l := by rw [mul_pow, Real.sq_sqrt argumentInProof_405]
     have h2 : ε ^ 2 * l ≤ 56000 * t ^ 9 * (2 * T) :=
-      mul_le_mul hε2 hl hAlgebraMapNeZero (by positivity)
+      mul_le_mul hε2 hl argumentInProof_405 (by positivity)
     have h3 : 56000 * t ^ 9 * (2 * T) = 112000 * t ^ 8 * (t * T) := by ring
     rw [htT, mul_one] at h3
     have h : (ε * √l) ^ 2 ≤ (335 * t ^ 4) ^ 2 := by

@@ -55,7 +55,7 @@ theorem expCondition_4 {g D M : ℕ} {C : ℝ} (hD : 0 < D) (hd : expInProof_95 
   · have hY : ∀ i, 0 ≤ (τ i i).im := fun i => hc.le.trans (r1 i)
     have hOfRealEqDet_2 : ∀ i j, 1 / (D : ℝ) * |(τ i j).im| ≤ (τ i i).im := fun i j =>
       (mul_le_mul_of_nonneg_right hDrestrict (abs_nonneg _)).trans (r2 i j)
-    choose a p hk using fun j => SchemeSettingImpl.yEqAdd hM ⌊-(M * y (.inr j))⌋
+    choose a p hk using fun j => ThetaCharacteristicMaps.yEqAdd hM ⌊-(M * y (.inr j))⌋
     let u : Fin g → ℝ := fun j => -y (.inr j) - (⌊-(M * y (.inr j))⌋ : ℝ) / M
     have hu : ∀ j, |(M : ℝ) * u j| ≤ 1 := fun j => by
       have e : (M : ℝ) * u j = Int.fract (-(M * y (.inr j))) := by simp only [u, Int.fract]; field_simp

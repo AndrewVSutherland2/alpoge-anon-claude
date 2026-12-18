@@ -11,7 +11,7 @@ open SiegelModularVarieties SiegelOptimalBounds
 theorem ackBound_2 {x : ℕ} : ack 5 (x + 999) ≤ A 2 x ∨ x < 999 := (lt_or_ge x 999).symm.imp_left fun h => by
   have : x + 999 ≤ ack 6 x := le_trans (by nlinarith [Nat.pow_le_pow_right (show 0 < x by omega) (show 2 ≤ x by omega)]) (ValInvImpTheory.mulEqDiagonal x)
   exact ack_le_ack (by decide) this
-theorem submoduleSubfield_2 {x : ℕ} (B : ContainsSpecialLinearImpl x) {k : ℕ} (h : k ≤ 400 := by decide) : E k x ≤ A 2 x :=
+theorem submoduleSubfield_2 {x : ℕ} (B : IsLarge x) {k : ℕ} (h : k ≤ 400 := by decide) : E k x ≤ A 2 x :=
   ((ackBound_12 (lt_ack_right 5 x).le k).trans (ack_le_ack le_rfl (by omega))).trans (ackBound_2.resolve_right (not_lt.2 (le_trans (by decide) B)))
 theorem existsSubmoduleDual (iffSchemeSetting : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ SiegelModularVarieties.GaloisOrbitLemmas.CardSubalgebraCondition T) (good : SubMembershipValuationCondition) (evalMemMul : ValuationConditionSubringCondition_2) (eqn : ValuationConditionSubringCondition) (subIff_4 : SubringValuationConditionCondition) (keySubalgebra : ContainsSpecialLinearCondition_3)
     (colLeSpan : ContainsSpecialLinearLieCondition_2) (n1 : ContainsSpecialLinearCardCondition_16) (powBoundInProof_3 : ContainsSpecialLinearSubmodule_3) (addLePow : ContainsSpecialLinearCardCondition_14) : AnalyticAtFderivCondition := fun g R B h => by
@@ -42,7 +42,7 @@ theorem existsSubmoduleDual (iffSchemeSetting : ∀ g M, 0 < M → ∀ T, T ∈ 
   obtain ⟨C, p3Impl, cardGt⟩ := addLePow (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) _ (pow_pos c3Impl 2) _ (factorialBoundIdentity.E 4) (by
     rw [Fintype.card_prod]; exact polynomialIdentity_2 factorialBoundIdentity (.mul (.subInProof_2 (up io)) (.subInProof_2 (up io)))) (by
     rw [← inv_pow]
-    refine xLeAdd factorialBoundIdentity (.pow (.subInProof_2 (inv_pos.2 c3Impl).le ?_) .ackBound)
+    refine xLeAdd factorialBoundIdentity (.pow (.subInProof_2 (inv_pos.2 c3Impl).le ?_) .of_le_65536)
     rcases min_choice c₁ c₂ with e | e <;> rw [e]
     exacts [castLeRBound p1, p2])
   rw [addIdentity_3] at p3Impl

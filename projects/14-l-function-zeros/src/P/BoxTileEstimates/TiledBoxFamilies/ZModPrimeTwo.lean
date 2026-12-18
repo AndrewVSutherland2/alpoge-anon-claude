@@ -180,7 +180,7 @@ theorem zModGtIsRat (hH : NeZeroMeasurableConditionCondition) : ∃ c : ℕ, ∀
     rw [hMem_29 P hP, hreg]
     congr 1
     exact congrArg (boxSum Finset.univ) (funext hinImpl)
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) :=
+  have argumentInProof_266 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) :=
     spanIdentity_160 w hUkImpl.2 _ fun k => ⟨(J k.1).mean (X k) (hBoundedDegreeIdentity k), (J k.1).fix (X k) (hBoundedDegreeIdentity k)⟩
   have hBj : Eqv castAddInProof := by
     intro g' E hE
@@ -198,7 +198,7 @@ theorem zModGtIsRat (hH : NeZeroMeasurableConditionCondition) : ∃ c : ℕ, ∀
     (fun P hP E E' G hG => (hm P hP E E' G hG).1) (fun P hP E E' G hG => (hm P hP E E' G hG).2) hN1 elimInProof_4 submoduleInProof_680
     hUs ν hνs hnuImpl
   refine ⟨y, hy1, ?_, hy3Impl⟩
-  rw [hArtinLSeriesIdentity_3]
+  rw [argumentInProof_266]
   exact hy2
 
 end ArtinLSeries.MeanDisjointFilterTheory.PrimeTwoSuppTheory

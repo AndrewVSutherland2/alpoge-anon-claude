@@ -7,7 +7,7 @@ noncomputable section
 namespace Arithmetic.EffectiveAlgebra
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y b : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y b : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
     x * y ≤ G b ∧ x ^ y ≤ G b ∧ x + y + 1 ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ G b := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
   refine ⟨by nlinarith, ?_, by nlinarith⟩
@@ -15,10 +15,10 @@ private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y b 
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-private theorem bBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (bBound_4 hG) h b
 
@@ -145,7 +145,7 @@ private theorem cardGtSum_5 {F L A ι : Type} [Field F] [Field L] [Algebra F L] 
   rw [Polynomial.eval_prod]
   exact Finset.prod_eq_zero (Finset.mem_filter.2 ⟨Finset.mem_univ _, hNeInProof⟩) logHeightLeFinrank
 
-private theorem powBoundInProof_1129 {G : ℕ → ℕ} (hG : ValuationCondition G) {g k D : ℕ} (hk : k ≤ g)
+private theorem powBoundInProof_1129 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g k D : ℕ} (hk : k ≤ g)
     (hD : D ≤ G g ^ k) : (D ^ 2 * k + 1) ^ k ≤ G^[6] g := by
   have hi : ∀ i, k ≤ G^[i] g := fun i => hk.trans (powBoundInProof_6 hG (Nat.zero_le i) g)
   have h2 : D ≤ G^[2] g := hD.trans (mulLePow_3 hG le_rfl (hi 1)).2.1

@@ -42,7 +42,7 @@ theorem subringGtMvPolynomial_2 {ι : Type*} (p l : ℕ) [Fact p.Prime] (hl : l.
           ∑ i ∈ s, MvPolynomial.X (some i) ^ l * MvPolynomial.C (H i τ)) := by
   classical
   have hp : 0 < p := (Fact.out : p.Prime).pos
-  have hAlgebraMapNeZero : 0 < l := hl.pos
+  have argumentInProof_405 : 0 < l := hl.pos
   have hR : ∀ x ∈ subringInProof_6 p, ∀ y ∈ (subringInProof_6 p).toAddSubgroup,
       x * y ∈ (subringInProof_6 p).toAddSubgroup := fun x hx y hy => (subringInProof_6 p).mul_mem hx hy
   have hM : ∀ x ∈ subringInProof_6 p, ∀ y ∈ addSubgroupInProof_11 (subringInProof_6 p) l,
@@ -57,7 +57,7 @@ theorem subringGtMvPolynomial_2 {ι : Type*} (p l : ℕ) [Fact p.Prime] (hl : l.
     by_cases hi : i ∈ s
     · rw [hgs i hi]
       exact ⟨A, fun n => c i (l * n + r), fun n => hc i hi _,
-        periodicQParamGtAdd hp hAlgebraMapNeZero (hF i hi) r⟩
+        periodicQParamGtAdd hp argumentInProof_405 (hF i hi) r⟩
     · simp only [hg, hi, ↓reduceIte]
       exact CorollariesCondition_10.const (zero_mem _)
   obtain ⟨G, hG⟩ : ∃ G : ℍ → Fin l → MvPolynomial ι ℂ,
@@ -70,7 +70,7 @@ theorem subringGtMvPolynomial_2 {ι : Type*} (p l : ℕ) [Fact p.Prime] (hl : l.
       ∑ r : Fin l, Function.Periodic.qParam p τ ^ (r : ℕ) *
         (g i r τ ^ l - periodicQParam_2 p A l r (fun n => σ (c i n)) (ofComplexInProof l none τ)) :=
     ⟨_, fun _ _ => rfl⟩
-  have hEvalNeZero : ∀ r, CoeffCondition_8 p (subringInProof_6 p).toAddSubgroup fun τ => G τ r := by
+  have argumentInProof_412 : ∀ r, CoeffCondition_8 p (subringInProof_6 p).toAddSubgroup fun τ => G τ r := by
     intro r
     simp only [hG]
     exact CoeffCondition_8.mprInProof s fun i _ =>
@@ -89,7 +89,7 @@ theorem subringGtMvPolynomial_2 {ι : Type*} (p l : ℕ) [Fact p.Prime] (hl : l.
       (h := fun k τ => Option.elim k (MvPolynomial.C (Function.Periodic.qParam p τ)) (G τ)) ?_)
     rintro (_ | r)
     · exact evalDerivative_2
-    · exact hEvalNeZero r
+    · exact argumentInProof_412 r
   have hW2Impl : CoeffCondition_8 p (subringInProof_6 p).toAddSubgroup fun τ =>
       MvPolynomial.rename some (∑ r : Fin l,
         MvPolynomial.C (Function.Periodic.qParam p τ) ^ (r : ℕ) * Ψ τ r) := by
@@ -108,13 +108,13 @@ theorem subringGtMvPolynomial_2 {ι : Type*} (p l : ℕ) [Fact p.Prime] (hl : l.
       (CorollariesCondition_10.pow hp (toAddSubgroupGtPeriodic _) r) ?_
     rw [hgs i hi]
     exact CorollariesCondition_10.addSubgroupGtOfComplex p l hl hσ (fun n => hc i hi (l * n + r))
-      (periodicQParamGtAdd hp hAlgebraMapNeZero (hF i hi) r) (periodicQParamGtAdd hp hAlgebraMapNeZero (hH i hi) r)
+      (periodicQParamGtAdd hp argumentInProof_405 (hF i hi) r) (periodicQParamGtAdd hp argumentInProof_405 (hH i hi) r)
   have hfin := (((CoeffCondition_8.mvPolynomialGt_13 l (hW1Impl.intermediateFieldGt hW2Impl)).intermediateFieldGt (CoeffCondition_8.mprInProof s fun i hi =>
     CoeffCondition_8.mul hp hM (CoeffCondition_8.pow hp (toAddSubgroupGtMvPolynomial (some i)) l)
       (mvPolynomialGt_6 (hEx i hi)))))
   convert hfin using 1
   funext τ
-  have hprodImpl := mvPolynomialIdentity_106 hp hAlgebraMapNeZero s hF τ
+  have hprodImpl := mvPolynomialIdentity_106 hp argumentInProof_405 s hF τ
   have hEvalEqZero_4 : (fun r : Fin l => ∑ i ∈ s, MvPolynomial.X i *
       MvPolynomial.C (periodicQParam_2 p A l r (c i) τ)) = G τ := by
     funext r
@@ -129,21 +129,21 @@ theorem subringGtMvPolynomial_2 {ι : Type*} (p l : ℕ) [Fact p.Prime] (hl : l.
     simpa [hG, hΨ, map_sum, mul_pow] using this
   have hk : ((ofComplexInProof l none τ : ℍ) : ℂ) = l * τ := by
     have himImpl : 0 < ((l : ℂ) * τ).im := by
-      simpa [Complex.mul_im] using mul_pos (Nat.cast_pos.mpr hAlgebraMapNeZero : (0 : ℝ) < l) τ.im_pos
+      simpa [Complex.mul_im] using mul_pos (Nat.cast_pos.mpr argumentInProof_405 : (0 : ℝ) < l) τ.im_pos
     simp only [ofComplexInProof]
     rw [ofComplex_apply_of_im_pos himImpl]
   have hPeriodicIdentity_2 : ∀ i ∈ s, H i τ = ∑ r : Fin l, Function.Periodic.qParam p τ ^ (r : ℕ) *
       periodicQParam_2 p A l r (fun n => σ (c i n)) (ofComplexInProof l none τ) := by
     intro i hi
-    have h1 := (hH i hi).ofComplexEqExp hp hAlgebraMapNeZero (ofComplexInProof l none τ) 0
+    have h1 := (hH i hi).ofComplexEqExp hp argumentInProof_405 (ofComplexInProof l none τ) 0
     have h2 : ofComplex ((((ofComplexInProof l none τ : ℍ) : ℂ) + p * ((0 : ℕ) : ℂ)) / l) = τ := by
-      simp [hk, hAlgebraMapNeZero.ne', ofComplex_apply]
+      simp [hk, argumentInProof_405.ne', ofComplex_apply]
     have h3 : Function.Periodic.qParam ((l : ℝ) * p) (ofComplexInProof l none τ) =
         Function.Periodic.qParam p τ := by
       simp only [Function.Periodic.qParam, hk]
       congr 1
       push_cast
-      have hl' : (l : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hAlgebraMapNeZero.ne'
+      have hl' : (l : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr argumentInProof_405.ne'
       have hp' : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne'
       rw [div_eq_div_iff (mul_ne_zero hl' hp') hp']
       ring

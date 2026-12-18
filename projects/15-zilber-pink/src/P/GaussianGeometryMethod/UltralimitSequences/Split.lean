@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 namespace ArithmeticProofFramework.Ultralimits.AsymptoticsUpdateTheory
 
-variable {R : UltrafilterFilterAtTopUniformOnData} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {z : σ → ℕ → ℝ} {α γ : σ}
+variable {R : UltrafilterFilterAtTopUniformOnData} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq} {z : σ → ℕ → ℝ} {α γ : σ}
 
 abbrev TopGoodCutEqnData (α γ : σ) : Type := {δ // δ ≠ α ∧ δ ≠ γ}
 
@@ -48,7 +48,7 @@ theorem updateEqSum (hNeInProof : α ≠ γ) (s m : σ → ℝ) (d : ℝ) (hs : 
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 theorem isCMConditionGt (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof : α ≠ γ) {u : ℕ → ℕ} (hu : ∀ᶠ i in (R.U : Filter ℕ), 2 ≤ u i)
-    (hd : 0 < R.logHeightLeFinrank_2 fun i => Real.log (u i))
+    (hd : 0 < R.scaledUltralimit fun i => Real.log (u i))
     (h1 : ∀ᶠ i in (R.U : Filter ℕ), z α i = z γ i + 2 * Real.log (R.J i) ∧
       Real.log (u i) + Real.log (R.J i) ≤ z γ i)
     (h2 : R.FilterLogCondition fun i => z α i + Real.log (u i)) :
@@ -63,7 +63,7 @@ theorem filterUpwardsHw {w w' y : ℕ → ℝ} (hw : R.FilterLogCondition w) (hw
   · filter_upwards [hw'.1, h] with i h1 h2 using h1.trans h2.1
   · filter_upwards [hc, h] with i h1 h2 using h2.2.trans h1
 
-theorem updateInProof (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof : α ≠ γ) {χ : uniformOnInProof}
+theorem updateInProof (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof : α ≠ γ) {χ : IntSeq}
     (hχ : ∀ᶠ i in (R.U : Filter ℕ), R.J i * |(χ i : ℝ)| * Real.exp (z γ i) ≤ Real.exp (z α i)) :
     R.LocMeasureCondition_2 (Function.update Z α (Z α + χ • Z γ)) z := by
   refine (UltrafilterFilterAtTopUniformOnData.updateGt_3 hZImpl α (fun i v => χ i * v γ)

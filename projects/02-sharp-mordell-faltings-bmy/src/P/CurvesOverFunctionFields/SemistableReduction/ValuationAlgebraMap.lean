@@ -69,7 +69,7 @@ theorem valuationAlgebraMap_2 : ArithmeticCondition_303 := by
   have mvPolynomialInProof_1021 : ∀ i, ContinuousOnPtsCondition b (V.v i) f := fun i => (hf (V.v i)).2 ⟨i, rfl⟩
   have honeImpl : ∀ i, V.v i f = 1 := fun i => (hG2Impl _ _ (mvPolynomialInProof_1021 i)).1
   obtain ⟨i0⟩ := S.pos
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     have := (hG2Impl _ _ (mvPolynomialInProof_1021 i0)).2.2.1 0
     rwa [map_zero] at this
   have hlist : GroundBasisCondition b V.v f⁻¹ := by
@@ -87,7 +87,7 @@ theorem valuationAlgebraMap_2 : ArithmeticCondition_303 := by
       ∑ᶠ x : PlaceImpl Ω F, max 0 (-x.valuationIdentity f) := by
     refine finsum_congr fun x => ?_
     rw [finsum_eq_if]
-    exact valuationIdentityEqMax hC x rEqZero (fun c => b (c - algebraMap L Ω 0) < 1) (by simp)
+    exact valuationIdentityEqMax hC x argumentInProof_438 (fun c => b (c - algebraMap L Ω 0) < 1) (by simp)
   have hred : ∀ i, V.red i f⁻¹ = (V.red i f)⁻¹ := fun i => K.inv i f (honeImpl i)
   have hg0 : ∀ i, V.red i f ≠ 0 := fun i h => by
     have := (hV.polynomialIdentityEqZero i f (le_of_eq (honeImpl i))).1 h
@@ -100,7 +100,7 @@ theorem valuationAlgebraMap_2 : ArithmeticCondition_303 := by
     unfold ValuationRedRedData.CoeffEvalCondition ValuationRedRedData.ev
     rw [hred β.1]
     exact valuationIdentityEqMax hC β.2 (hg0 β.1) (fun c => c = 0) rfl
-  rw [placeIdentity_8 hC rEqZero, ← hL, key, hR,
+  rw [placeIdentity_8 hC argumentInProof_438, ← hL, key, hR,
     sumIdentity_748 _ fun i => supportGtMax_2 hC (hg0 i)]
   exact Finset.sum_congr rfl fun i _ => (placeIdentity_8 hC (hg0 i)).symm
 

@@ -279,8 +279,8 @@ theorem GenIndexLocRedData.valuationSubringEqS (h : σ.GenIndexLocRedData ξ υ 
     · intro hx1
       have hneg : P.valuationIdentity ξ < 0 := by have := (P.vAddIffValuation ξ).not.2 hx1; omega
       have h1 : P.valuationIdentity ξ = -1 := by have := h.formallyUnramifiedLocalization P; omega
-      have hValueNeZero_17 : ξ ≠ 0 := fun e0 => hx1 (by simp [e0])
-      have hd := (valuationIdentityDistinct_2 P hValueNeZero_17 (by rw [h1]; simp)).2
+      have argumentInProof_430 : ξ ≠ 0 := fun e0 => hx1 (by simp [e0])
+      have hd := (valuationIdentityDistinct_2 P argumentInProof_430 (by rw [h1]; simp)).2
       rw [max_eq_left (by omega)] at e
       have hW2Impl : W P = -2 := by rw [hW, valuationIdentity_12, hd, h1]; norm_num
       exact ⟨hW2Impl, by omega⟩

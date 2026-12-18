@@ -196,7 +196,7 @@ end FiniteDimensionalStarCondition
 def DifferentiableAtMatrixCondition (A : (Fin N → ℂ) → Matrix ι κ ℂ) (v : Fin N → ℂ) : Prop := ∀ i j, DifferentiableAt ℂ (A · i j) v
 def matrixInProof_35 (A : (Fin N → ℂ) → Matrix ι κ ℂ) (v d : Fin N → ℂ) : Matrix ι κ ℂ := .of fun i j => fderiv ℂ (A · i j) v d
 variable {A A' : (Fin N → ℂ) → Matrix ι κ ℂ} {v d : Fin N → ℂ}
-theorem FiniteDimensionalStarCondition.zilberPinkConjectureEqToL (a : FiniteDimensionalStarCondition s m e A) (h : v ∈ s.U) : DifferentiableAtMatrixCondition A v := fun i j => ((a i j).analyticAtGtPolynomial v h).differentiableAt
+theorem FiniteDimensionalStarCondition.differentiableAt (a : FiniteDimensionalStarCondition s m e A) (h : v ∈ s.U) : DifferentiableAtMatrixCondition A v := fun i j => ((a i j).analyticAtGtPolynomial v h).differentiableAt
 theorem DifferentiableAtMatrixCondition.const (M : Matrix ι κ ℂ) : DifferentiableAtMatrixCondition (fun _ => M) v := fun _ _ => differentiableAt_const _
 theorem matrixEqZero_21 (M : Matrix ι κ ℂ) : matrixInProof_35 (fun _ => M) v d = 0 := by ext i j; simp [matrixInProof_35]
 theorem matrixIdentity_84 (h : ∀ᶠ w in 𝓝 v, A w = A' w) : matrixInProof_35 A v d = matrixInProof_35 A' v d := by

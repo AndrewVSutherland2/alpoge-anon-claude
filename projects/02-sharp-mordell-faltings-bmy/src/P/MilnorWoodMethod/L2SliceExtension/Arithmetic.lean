@@ -18,12 +18,12 @@ theorem contDiffEqFderiv {n : ℕ} {K O : Set (Space n)} (hK : IsCompact K) (hO 
   obtain ⟨δ, hδ, hLe_84⟩ := hK.exists_cthickening_subset_open hO eReal_11
   have hint : K ⊆ interior (cthickening δ K) :=
     (self_subset_thickening hδ K).trans (thickening_subset_interior_cthickening δ K)
-  obtain ⟨f, hf1, rEqZero, -⟩ := exists_contMDiffMap_one_nhds_of_subset_interior 𝓘(ℝ, Space n)
+  obtain ⟨f, hf1, argumentInProof_438, -⟩ := exists_contMDiffMap_one_nhds_of_subset_interior 𝓘(ℝ, Space n)
     (n := ⊤) hK.isClosed hint
   have hsupp : tsupport f ⊆ cthickening δ K := by
     refine closure_minimal (fun x hx => ?_) isClosed_cthickening
     by_contra h
-    exact hx (rEqZero x h)
+    exact hx (argumentInProof_438 x h)
   refine ⟨f, contMDiff_iff_contDiff.mp f.contMDiff, ?_, hsupp.trans hLe_84, ?_⟩
   · exact (hK.cthickening (r := δ)).of_isClosed_subset (isClosed_tsupport _) hsupp
   · intro y hy

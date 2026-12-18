@@ -125,12 +125,12 @@ theorem ioiLeRange_3 (E : LocalResolutionData L) {a₀ : ℝ} (ha : 0 < a₀) {g
     push_cast at this; linarith
   have rangeConst : ∀ j ∈ G, (c F j : ℝ) ≤ n ∧ (c τ (j + k * E.m₁) : ℝ) ≤ n := by
     intro j hj
-    obtain ⟨hJLeM, constantHImpl, hLamBound_5⟩ := Finset.mem_filter.1 hj
+    obtain ⟨hJLeM, argumentInProof_140, hLamBound_5⟩ := Finset.mem_filter.1 hj
     obtain ⟨hj1, hj2⟩ := hJLeK j (Finset.mem_range.1 hJLeM)
     have hmem : ∀ i, E.expInProof_12 i * Real.exp E.localResolutionData_2 ∈ E.framePre_2 i := fun i => by
       rw [iocIdentity_19]
       exact ⟨by have := mul_lt_mul_of_pos_left hExpEqExpLog (hlowImpl i); linarith, le_rfl⟩
-    exact ⟨by rw [← hgood F j hj1 constantHImpl _ (hmem j)]; exact hgn _ _,
+    exact ⟨by rw [← hgood F j hj1 argumentInProof_140 _ (hmem j)]; exact hgn _ _,
       by rw [← hgood τ _ hj2 hLamBound_5 _ (hmem _)]; exact hgn _ _⟩
 
   have hind : ∀ a b C : ℝ, Integrable ((Set.Ioc a b).indicator (fun _ : ℝ => C)) := fun a b C =>
@@ -230,10 +230,10 @@ theorem ioiLeRange_3 (E : LocalResolutionData L) {a₀ : ℝ} (ha : 0 < a₀) {g
               (fun i _ => Set.indicator_nonneg (fun _ _ => by positivity) _) hRangeEqMemRange_2
       linarith [hfnImpl μ, hPowEqLeTrans_10 μ, hValueNonneg_28 μ]
 
-  have rEqZero : ∀ μ, 0 ≤ f μ := fun μ => mul_nonneg (hg0 _ _) (hg0 _ _)
+  have argumentInProof_438 : ∀ μ, 0 ≤ f μ := fun μ => mul_nonneg (hg0 _ _) (hg0 _ _)
   have isIntegralInProof_185 : Integrable (fun μ => S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) := (hIntegrableEqIntegrableFinsetSum.add hIntegrableEqIntegrableFinsetSum_3).add hIntegrableEqIntegrableFinsetSum_2
   have step1Impl : ∫ μ in Set.Ioi 0, f μ ≤ ∫ μ in Set.Ioi 0, (S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) :=
-    integral_mono_of_nonneg (Filter.Eventually.of_forall fun μ => rEqZero μ) isIntegralInProof_185.integrableOn
+    integral_mono_of_nonneg (Filter.Eventually.of_forall fun μ => argumentInProof_438 μ) isIntegralInProof_185.integrableOn
       (ae_restrict_of_forall_mem measurableSet_Ioi fun μ hμ => hptImpl μ hμ)
   have step2Impl : ∫ μ in Set.Ioi 0, (S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) ≤ ∫ μ, (S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) :=
     setIntegral_le_integral isIntegralInProof_185

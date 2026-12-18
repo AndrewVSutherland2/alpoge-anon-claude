@@ -140,13 +140,13 @@ private theorem derivLePow (hG : DepLamAllDepData) {y : Space N} (hy : y ≠ 0) 
   have hZIdentity : DifferentiableOn ℂ Z (ball 0 s) :=
     (hSumNeZero.inv fun z hz => (hb z hz).1).smul hX
   have hZ0 : DifferentiableAt ℂ Z 0 := hZIdentity.differentiableAt (isOpen_ball.mem_nhds h0s)
-  have hAlgebraMapNeZero : DifferentiableAt ℂ (fun z => l (X z)) 0 := hSumNeZero.differentiableAt (isOpen_ball.mem_nhds h0s)
+  have argumentInProof_405 : DifferentiableAt ℂ (fun z => l (X z)) 0 := hSumNeZero.differentiableAt (isOpen_ball.mem_nhds h0s)
   have heq : (fun z => l (X z) • Z z) =ᶠ[𝓝 0] X := by
     filter_upwards [isOpen_ball.mem_nhds h0s] with z hz
     simp only [Z]
     rw [smul_smul, mul_inv_cancel₀ (show l (X z) ≠ 0 from (hb z hz).1), one_smul]
   have hderImpl : deriv X 0 = l (X 0) • deriv Z 0 + deriv (fun z => l (X z)) 0 • Z 0 :=
-    ((hAlgebraMapNeZero.hasDerivAt.smul hZ0.hasDerivAt).congr_of_eventuallyEq heq.symm).deriv
+    ((argumentInProof_405.hasDerivAt.smul hZ0.hasDerivAt).congr_of_eventuallyEq heq.symm).deriv
   have hClosedBallMembership : X 0 = l (X 0) • Z 0 := heq.eq_of_nhds.symm
   obtain ⟨hl, hMatrixEqBy_14, hStar⟩ := hb 0 h0s
   have hAlgebraMapEqBy_3 : 0 < detIdentity (Z 0) := lt_of_lt_of_le (by positivity) hStar
@@ -444,7 +444,7 @@ theorem spaceMvPolynomial_3 : ArithmeticHyperbolicCondition_36 := by
     rw [hD0, hDa] at hch₂
     have hch := reflReflHc hch₁ hch₂
     have hlowImpl := hMvPolynomialIdentity_30 (X w) hPtsIdentity_5 hwt padicIntDistinct algebraMapInProof_149 _ hch
-    have differentiableOnEqExp := hHalfPos_6 ‖(2 : ℂ) * w‖ (norm_nonneg _) hw2Impl
+    have argumentInProof_397 := hHalfPos_6 ‖(2 : ℂ) * w‖ (norm_nonneg _) hw2Impl
     linarith
   have hXs : DifferentiableOn ℂ X (ball 0 (ε / 2)) := hX.1.mono (ball_subset_ball (by linarith))
   have := hK X (ε / 2) (by positivity) hXs hinImpl

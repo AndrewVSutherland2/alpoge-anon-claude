@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.SeventhPowerLevelAndComple
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable (K : Type) {F : Type} [NormedField K] [Field F] [Algebra K F] (t : F) [ValuationTacticClass K t]
 local notation "ι" => algebraMap K F
@@ -141,16 +141,16 @@ end KillingFormToSubmoduleCondition
 macro "valuationLtOne" o:term : tactic => `(tactic| ((apply KillingFormToSubmoduleCondition.ValuationCondition.up $o); (focus (repeat' with_reducible first | assumption | exact KillingFormToSubmoduleCondition.ValuationCondition.distBound_5 (by assumption) | apply KillingFormToSubmoduleCondition.ValuationCondition.add' $o | apply KillingFormToSubmoduleCondition.ValuationCondition.mul | apply KillingFormToSubmoduleCondition.ValuationCondition.pow)); decide))
 
 variable {D : Derivation K F F} (Φ : Frame D t)
-theorem Frame.le (x : Φ.V) (g : subringInProof_32 K t) : (Φ.S x).finsuppStrictBound g ≤ 1 := valuationIff_46.1 g.2 _ (Φ.algebraicIndependentIdentity x)
+theorem Frame.le (x : Φ.V) (g : subringInProof_32 K t) : (Φ.S x).baseValuation g ≤ 1 := valuationIff_46.1 g.2 _ (Φ.mem_gaussValuations x)
 omit [ValuationTacticClass K t] in
-theorem Frame.signIdentity (x : Φ.V) (c : K) : 1 ≤ (Φ.S x).finsuppStrictBound (t - ι c) := by
-  have := (Φ.algebraicIndependentIdentity x).2 (Polynomial.X - Polynomial.C c)
+theorem Frame.signIdentity (x : Φ.V) (c : K) : 1 ≤ (Φ.S x).baseValuation (t - ι c) := by
+  have := (Φ.mem_gaussValuations x).2 (Polynomial.X - Polynomial.C c)
   rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C] at this
   rw [this]
   refine le_trans ?_ (Finset.le_sup (b := 1) (by simp))
   simp
-theorem Frame.linearIndependentIff (x : Φ.V) : (Φ.S x).finsuppStrictBound t = 1 := le_antisymm (Φ.le x (sumIffAeval K t)) (by simpa using Φ.signIdentity x 0)
-theorem Frame.matrixEqOne_4 (x : Φ.V) {m : F} (h : m ∈ ({1, t} : Set F)) : (Φ.S x).finsuppStrictBound m = 1 := by
+theorem Frame.linearIndependentIff (x : Φ.V) : (Φ.S x).baseValuation t = 1 := le_antisymm (Φ.le x (sumIffAeval K t)) (by simpa using Φ.signIdentity x 0)
+theorem Frame.matrixEqOne_4 (x : Φ.V) {m : F} (h : m ∈ ({1, t} : Set F)) : (Φ.S x).baseValuation m = 1 := by
   rcases h with rfl | h
   · simp
   · rw [h]; exact Φ.linearIndependentIff x
@@ -165,7 +165,7 @@ def Frame.polynomialIdentity (o : Φ.ValuationCondition 1 fun _ => 1) : KillingF
            map_mul' a b := submoduleIdentity_6 (Φ.le x a) (Φ.le x b)
            map_zero' := submoduleEqZero_8 (by simp)
            map_add' a b := submoduleIdentity_15 (Φ.le x a) (Φ.le x b) }
-  ker g := ⟨fun h x => submoduleEqZero_8 (valuationIff_32.1 h _ (Φ.algebraicIndependentIdentity x)), fun h => valuationIff_32.2 fun w hw => by
+  ker g := ⟨fun h x => submoduleEqZero_8 (valuationIff_32.1 h _ (Φ.mem_gaussValuations x)), fun h => valuationIff_32.2 fun w hw => by
     obtain ⟨x, hx⟩ := Φ.gEqInl w hw
     exact hx.lt_one_iff_lt_one.1 ((submoduleEqZero (Φ.le x g)).1 (h x))⟩
   hOneStrictBound := by
@@ -173,8 +173,8 @@ def Frame.polynomialIdentity (o : Φ.ValuationCondition 1 fun _ => 1) : KillingF
     have := (submoduleEqZero (Φ.le x g)).1 h
     rw [hc] at this ⊢
     rw [ofRealEqComapIdentity]
-    exact lt_of_not_ge fun b => this.not_ge (by simpa using ((Φ.algebraicIndependentIdentity x).1 1 c).2 (by simpa using b))
-  algebraMapMemO x z := ⟨fun ⟨c, h, e⟩ => ⟨⟨ι c, (ofRealEqComapIdentity c).le.trans (by simpa using ((Φ.algebraicIndependentIdentity x).1 c 1).1 (by simpa using h))⟩,
+    exact lt_of_not_ge fun b => this.not_ge (by simpa using ((Φ.mem_gaussValuations x).1 1 c).2 (by simpa using b))
+  algebraMapMemO x z := ⟨fun ⟨c, h, e⟩ => ⟨⟨ι c, (ofRealEqComapIdentity c).le.trans (by simpa using ((Φ.mem_gaussValuations x).1 c 1).1 (by simpa using h))⟩,
     ⟨c, rfl⟩, e.symm⟩, fun ⟨g, ⟨c, hc⟩, e⟩ => ⟨c, hc ▸ Φ.le x g, by rw [e, ← hc]; rfl⟩⟩
   submoduleMembership_4 x := fun ⟨c, h, e⟩ => (Φ.signIdentity x c).not_gt ((submoduleIffToR (Φ.linearIndependentIff x).le h).1 e.symm)
   Adj m e e' := Φ.Adj e e' ∧ (m : F) ∈ ({1, t} : Set F) ∧ (Φ.S e.1).w e.2 m = max 1 ((Φ.S e.1).w e.2 t)
@@ -195,7 +195,7 @@ def Frame.polynomialIdentity (o : Φ.ValuationCondition 1 fun _ => 1) : KillingF
       · exact ⟨1, d, d', h, Or.inl rfl, (map_one ((Φ.S y).w d)).trans (max_eq_left a).symm⟩
       · exact ⟨sumIffAeval K t, d, d', h, Or.inr rfl, (max_eq_right a).symm⟩
 variable {Φ}
-theorem Frame.ValuationCondition.le {k : ℕ} {Y : Φ.V → F} (a : Φ.ValuationCondition k Y) (x : Φ.V) : (Φ.S x).finsuppStrictBound (Y x) ≤ 1 := by
+theorem Frame.ValuationCondition.le {k : ℕ} {Y : Φ.V → F} (a : Φ.ValuationCondition k Y) (x : Φ.V) : (Φ.S x).baseValuation (Y x) ≤ 1 := by
   by_cases h : Nonempty (Φ.S x).Dir
   · obtain ⟨d⟩ := h
     rcases le_total ((Φ.S x).w d t) 1 with b | b
@@ -209,12 +209,12 @@ theorem Frame.ValuationCondition.polynomialIdentity (o : Φ.ValuationCondition 1
   · exact ((morGtBound_2 (S := Φ.S x) d (a.le x)).trans (a.1 x d)).trans_eq
       (congrArg (fun z => max 1 z ^ k) (morGtIdentity_2 (S := Φ.S x) d (Φ.linearIndependentIff x)).symm)
   · obtain ⟨-, c, h1, h2⟩ := a.2 _ _ h.1 _ h.2.1 h.2.2
-    have q : ∀ x, (Φ.S x).finsuppStrictBound (Y x / (m : F) ^ k) ≤ 1 := fun x => by
+    have q : ∀ x, (Φ.S x).baseValuation (Y x / (m : F) ^ k) ≤ 1 := fun x => by
       rw [map_div₀, map_pow, Φ.matrixEqOne_4 x h.2.1, one_pow, div_one]; exact a.le x
-    have hc : (Φ.S e.1).finsuppStrictBound (ι c) ≤ 1 := by
+    have hc : (Φ.S e.1).baseValuation (ι c) ≤ 1 := by
       have b := (lamLeB (Φ.S e.1) (h := 1) e.2 (h1.le.trans (map_one _).ge)).trans (map_one _).le
-      exact (congrArg (Φ.S e.1).finsuppStrictBound (sub_sub_cancel _ _).symm).trans_le (Valuation.map_sub_le _ (q e.1) b)
-    let g : subringInProof_32 K t := ⟨ι c, (ofRealEqComapIdentity c).le.trans (by simpa using ((Φ.algebraicIndependentIdentity e.1).1 c 1).1 (by simpa using hc))⟩
+      exact (congrArg (Φ.S e.1).baseValuation (sub_sub_cancel _ _).symm).trans_le (Valuation.map_sub_le _ (q e.1) b)
+    let g : subringInProof_32 K t := ⟨ι c, (ofRealEqComapIdentity c).le.trans (by simpa using ((Φ.mem_gaussValuations e.1).1 c 1).1 (by simpa using hc))⟩
     refine ⟨g, ⟨c, rfl⟩, fun f hf => ?_⟩
     have m0 : (m : F) ^ k ≠ 0 := pow_ne_zero _ fun z => by simpa [z] using Φ.matrixEqOne_4 f.1 h.2.1
     have m1 : (Φ.polynomialIdentity o).ρ f.1 m ≠ 0 := fun z => ((submoduleEqZero (Φ.le f.1 m)).1 z).ne (Φ.matrixEqOne_4 f.1 h.2.1)
@@ -222,8 +222,8 @@ theorem Frame.ValuationCondition.polynomialIdentity (o : Φ.ValuationCondition 1
     have e1 : submoduleInProof_2 (Φ.S f.1) (Y f.1) / submoduleInProof_2 (Φ.S f.1) m ^ k - submoduleInProof_2 (Φ.S f.1) (ι c) =
         submoduleInProof_2 (Φ.S f.1) (Y f.1 / (m : F) ^ k - ι c) := by
       have prodEqMul : submoduleInProof_2 (Φ.S f.1) m ≠ 0 := m1
-      have hc' : (Φ.S f.1).finsuppStrictBound (ι c) ≤ 1 := Φ.le f.1 g
-      have hm : (Φ.S f.1).finsuppStrictBound ((m : F) ^ k) ≤ 1 := Φ.le f.1 (m ^ k)
+      have hc' : (Φ.S f.1).baseValuation (ι c) ≤ 1 := Φ.le f.1 g
+      have hm : (Φ.S f.1).baseValuation ((m : F) ^ k) ≤ 1 := Φ.le f.1 (m ^ k)
       rw [submoduleIdentity_22 (q f.1) hc', sub_left_inj, div_eq_iff (pow_ne_zero _ prodEqMul), ← e0, ← submoduleIdentity_6 (q f.1) hm,
         div_mul_cancel₀ _ m0]
     refine (congrArg (morGt (S := Φ.S f.1) f.2) e1).trans_lt ?_

@@ -6,7 +6,7 @@ open NumberField MvPolynomial Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.DerivativeIterateCoeffCrossProductTheory
-open GenusImpl
+open PointedCurveNormalForms
 
 section Map
 

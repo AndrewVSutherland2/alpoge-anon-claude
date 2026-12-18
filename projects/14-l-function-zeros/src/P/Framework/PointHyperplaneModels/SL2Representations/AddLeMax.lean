@@ -205,8 +205,8 @@ private theorem mulIdentity_577 (R : SpecialLinearGroupData u v) (β : F) (g : S
     ring
 private theorem mulIdentity_645 (R : SpecialLinearGroupData u v) (g : SpecialLinearGroup (Fin 2) F) :
     specialLinearGroup_5 u v (addLeMax_2 specialLinearGroup_3 specialLinearGroup 1 * g) = addLeMax_2 u v 1 * specialLinearGroup_5 u v g := by
-  obtain ⟨finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym⟩ := fieldSimpInProof_2 (F := F) one_ne_zero
-  have e0 (j) : (addLeMax_2 (specialLinearGroup_3 (A := F)) specialLinearGroup 1 * g) 0 j = -g 1 j := by simp [mulEqAdd_44, finsuppStrictBound, w1Impl]
+  obtain ⟨argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ := fieldSimpInProof_2 (F := F) one_ne_zero
+  have e0 (j) : (addLeMax_2 (specialLinearGroup_3 (A := F)) specialLinearGroup 1 * g) 0 j = -g 1 j := by simp [mulEqAdd_44, argumentInProof_399, w1Impl]
   have e1 (j) : (addLeMax_2 (specialLinearGroup_3 (A := F)) specialLinearGroup 1 * g) 1 j = g 0 j := by simp [mulEqAdd_44, w2Impl, submoduleExpSym]
   have hdetImpl := mulEqOne_86 g
   rcases eq_or_ne (g 1 0) 0 with hc | hc

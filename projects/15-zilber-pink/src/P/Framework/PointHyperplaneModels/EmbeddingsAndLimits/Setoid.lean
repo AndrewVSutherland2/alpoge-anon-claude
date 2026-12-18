@@ -79,7 +79,7 @@ theorem rankMeasure_entropyFiltration_eq_gaussian {Z : MixedSampleSpace → Γ} 
 theorem distEqSub_2 {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Loc Z) (h' : IsDeterminedBy Z' Z) :
     dist (entropyFiltration W Z) (entropyFiltration W Z') ^ 2 = H Z - H Z' := by
   have hip := conePairing_eq_entropy_of_isDeterminedBy (W := W) h h'
-  unfold RadialMetricAction.conePairing at hip; rw [radius_sq_entropyFiltration_eq_entropy h, radius_sq_entropyFiltration_eq_entropy (h.rootSharpMordellConjecture h')] at hip; linarith
+  unfold RadialMetricAction.conePairing at hip; rw [radius_sq_entropyFiltration_eq_entropy h, radius_sq_entropyFiltration_eq_entropy (h.of_isDeterminedBy h')] at hip; linarith
 
 theorem dist_entropyFiltration_le_sqrt_condEntropy_add {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Loc Z) (h' : Loc Z') :
     dist (entropyFiltration W Z) (entropyFiltration W Z') ≤ √(H (pairVariables Z Z') - H Z') + √(H (pairVariables Z Z') - H Z) := by

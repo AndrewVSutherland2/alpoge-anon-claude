@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace resolveLeft_2
@@ -27,7 +27,7 @@ lemma subringInclusion_4 {L : List F} {B B' : ℕ} (h : B ≤ B') : subringInPro
   rintro g ⟨e, hb, he, rfl⟩
   exact ⟨e, fun i => (hb i).trans (by exact_mod_cast h), he, rfl⟩
 
-lemma subringSubsetUnivImage {L : List F} {B : ℕ} (h : B ≤ 400) : subringInProof_17 L B ⊆ univImage 400 L := by
+lemma subringSubsetUnivImage {L : List F} {B : ℕ} (h : B ≤ 400) : subringInProof_17 L B ⊆ boundedLaurentMonomials 400 L := by
   rintro g ⟨e, hb, -, rfl⟩
   exact ⟨e, fun i => (hb i).trans (by exact_mod_cast h), rfl⟩
 
@@ -69,7 +69,7 @@ variable (L : List F) (w w' : Valuation F Γ)
 
 def R (B : ℕ) (x x' : Γ) : Prop := (x = 0 ∧ x' = 0) ∨ ∃ g ∈ subringInProof_17 L B, x = w g ∧ x' = w' g
 
-def UnivImageCondition : Prop := ∀ g ∈ univImage 400 L, (w g ≤ 1 ↔ w' g ≤ 1)
+def UnivImageCondition : Prop := ∀ g ∈ boundedLaurentMonomials 400 L, (w g ≤ 1 ↔ w' g ≤ 1)
 
 variable {L w w'}
 
@@ -192,14 +192,14 @@ variable {D : Derivation K F F} {δ q : F → F} {L : List F} {w w' : Valuation 
 lemma TwoFamGenSymData.comp {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (f : Fin 4 → Fin 4) : TwoFamGenSymData D δ L (v ∘ f) :=
   fun i j k => hvImpl (f i) (f j) (f k)
 
-lemma TwoFamGenSymData.toFunInvFun {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (i : Fin 3) : TwoFamGenSymData D δ L (toFunInvFun i v) :=
+lemma TwoFamGenSymData.toFunInvFun {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (i : Fin 3) : TwoFamGenSymData D δ L (pairSwapped i v) :=
   hvImpl.comp (Equiv.swap 1 i.succ)
 
 omit [Field F] in
-lemma equivIdentity_13 (v : Fin 4 → F) : existsFrameFlat v = v ∘ ![2, 3, 0, 1] := by
+lemma equivIdentity_13 (v : Fin 4 → F) : swapCoordinatePairs v = v ∘ ![2, 3, 0, 1] := by
   funext i; fin_cases i <;> rfl
 
-lemma TwoFamGenSymData.existsFrameFlat {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) : TwoFamGenSymData D δ L (existsFrameFlat v) := by
+lemma TwoFamGenSymData.existsFrameFlat {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) : TwoFamGenSymData D δ L (swapCoordinatePairs v) := by
   rw [equivIdentity_13]; exact hvImpl.comp _
 
 variable (hA : UnivImageCondition L w w') {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v)
@@ -216,7 +216,7 @@ lemma unfoldMapMul_5 (i j : Fin 4) : R L w w' 11 (pp D w v i j) (pp D w' v i j) 
 lemma unfoldIdealIdentity_3 : R L w w' 11 (maxWronskianRatio D w v) (maxWronskianRatio D w' v) := by
   unfold maxWronskianRatio; exact idealIdentity_64 hA (by norm_num) _ _ fun c => unfoldMapMul_5 hA hvImpl c.1 c.2
 
-lemma nonnegativeInProof_4 : R L w w' 11 (pairedWronskianRatio D w v) (pairedWronskianRatio D w' v) := by
+lemma R_pairedWronskianRatio : R L w w' 11 (pairedWronskianRatio D w v) (pairedWronskianRatio D w' v) := by
   unfold pairedWronskianRatio; exact maxInProof_100 hA (by norm_num) (unfoldMapMul_5 hA hvImpl 0 1) (unfoldMapMul_5 hA hvImpl 2 3)
 
 lemma unfoldMapMul_3 : R L w w' 15 (matrixIdentityEqToP D w δ v) (matrixIdentityEqToP D w' δ v) := by
@@ -232,7 +232,7 @@ lemma unfoldMin_2 : R L w w' 2 (smallerPairValuationRatio w v) (smallerPairValua
 
 lemma genIff : CondSuccCondition D w v ↔ CondSuccCondition D w' v := by
   unfold CondSuccCondition
-  rw [iffNotLe_4 hA (by norm_num) (nonnegativeInProof_4 hA hvImpl) (unfoldIdealIdentity_3 hA hvImpl),
+  rw [iffNotLe_4 hA (by norm_num) (R_pairedWronskianRatio hA hvImpl) (unfoldIdealIdentity_3 hA hvImpl),
     iffNotLe_4 hA (by norm_num) (inrInProof_36 (hvImpl 0 1 0).2.1) (inrInProof_36 (hvImpl 1 1 1).1),
     iffNotLe_4 hA (by norm_num) (inrInProof_36 (hvImpl 0 1 0).2.1) (inrInProof_36 (hvImpl 3 3 3).1)]
 
@@ -303,7 +303,7 @@ include hA
 lemma maxNonnegative_4 {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (hj : nonnegativeMaxNonnegative D δ v ∈ L) :
     R L w w' 322 (maxNonnegative_2 D w δ v) (maxNonnegative_2 D w' δ v) := by
   have hE := unfoldIdealIdentity_3 hA hvImpl
-  have hN := nonnegativeInProof_4 hA hvImpl
+  have hN := R_pairedWronskianRatio hA hvImpl
   have hS := unfoldMin_2 hA hvImpl
   have hJImpl := maxNonnegative_7 hA hvImpl hj
   have hT := divEqMulInv_3 (inrInProof_36 (w := w) (w' := w') (hvImpl 0 1 0).2.1) (unfoldIdealIdentity_2 hA hvImpl)
@@ -323,15 +323,15 @@ lemma maxNonnegative_4 {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (h
 
 lemma iffUnfoldExistsCongr {u : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L u) : NonnegativeMaxNonnegativeCondition D w u ↔ NonnegativeMaxNonnegativeCondition D w' u := by
   unfold NonnegativeMaxNonnegativeCondition
-  exact exists_congr fun i => iffNotLe_4 hA (by norm_num) (nonnegativeInProof_4 hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)
+  exact exists_congr fun i => iffNotLe_4 hA (by norm_num) (R_pairedWronskianRatio hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)
 
-lemma unfoldDifPos_2 {u : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L u) (hj : ∀ i, nonnegativeMaxNonnegative D δ (toFunInvFun i u) ∈ L) :
-    R L w w' 322 (dEqAdd D w δ u) (dEqAdd D w' δ u) := by
-  unfold dEqAdd
+lemma unfoldDifPos_2 {u : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L u) (hj : ∀ i, nonnegativeMaxNonnegative D δ (pairSwapped i u) ∈ L) :
+    R L w w' 322 (wronskianThreshold D w δ u) (wronskianThreshold D w' δ u) := by
+  unfold wronskianThreshold
   by_cases h : NonnegativeMaxNonnegativeCondition D w u
   · have h' := (iffUnfoldExistsCongr hA hvImpl).mp h
     rw [dif_pos h, dif_pos h',
-      propextEq (fun i => iffNotLe_4 hA (by norm_num) (nonnegativeInProof_4 hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)) h h']
+      propextEq (fun i => iffNotLe_4 hA (by norm_num) (R_pairedWronskianRatio hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)) h h']
     exact maxNonnegative_4 hA (hvImpl.toFunInvFun _) (hj _)
   · have h' : ¬ NonnegativeMaxNonnegativeCondition D w' u := fun h' => h ((iffUnfoldExistsCongr hA hvImpl).mpr h')
     rw [dif_neg h, dif_neg h']
@@ -341,7 +341,7 @@ lemma unfoldDifPos_2 {u : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L u) (hj 
 
 lemma iffGenIffUnfold {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (E : F) :
     GamEquivCondition D w δ q v E ↔ GamEquivCondition D w' δ q v E := by
-  have h2 : ∀ i, (CondSuccCondition D w (toFunInvFun i v) ↔ CondSuccCondition D w' (toFunInvFun i v)) :=
+  have h2 : ∀ i, (CondSuccCondition D w (pairSwapped i v) ↔ CondSuccCondition D w' (pairSwapped i v)) :=
     fun i => genIff hA (hvImpl.toFunInvFun i)
   unfold GamEquivCondition
   rw [genIff hA hvImpl, arrIdentityIdentity hA (by norm_num) (inrInProof_36 (hvImpl 0 0 0).1) (unfoldIdealIdentity_2 hA hvImpl),
@@ -395,24 +395,24 @@ lemma valueNeZero_266 (w : Valuation F Γ) {v : Fin 4 → F} (hv0Impl : ∀ i, v
   rw [← h]
   exact Finset.le_sup (f := fun c : Fin 4 × Fin 4 => pp D w v c.1 c.2) (Finset.mem_univ (i, j))
 
-lemma valueNeZero_392 (w : Valuation F Γ) {u : Fin 4 → F} (hu : SubMatrixRelEqCases D u) : dEqAdd D w δ u ≠ 0 := by
-  unfold dEqAdd
+lemma valueNeZero_392 (w : Valuation F Γ) {u : Fin 4 → F} (hu : FourTermSolution D u) : wronskianThreshold D w δ u ≠ 0 := by
+  unfold wronskianThreshold
   split_ifs with h
   · set s := Equiv.swap (1 : Fin 4) h.choose.succ
-    have hv0Impl : ∀ i, toFunInvFun h.choose u i ≠ 0 := fun i => hu.ne _
-    have hm : ∃ i j, D (toFunInvFun h.choose u i / toFunInvFun h.choose u j) ≠ 0 := by
+    have hv0Impl : ∀ i, pairSwapped h.choose u i ≠ 0 := fun i => hu.ne _
+    have hm : ∃ i j, D (pairSwapped h.choose u i / pairSwapped h.choose u j) ≠ 0 := by
       obtain ⟨i, j, hij⟩ := hu.atTopAlgebraMap
-      exact ⟨s i, s j, by simpa [toFunInvFun, s] using hij⟩
-    have h01Impl : toFunInvFun h.choose u 0 + toFunInvFun h.choose u 1 ≠ 0 :=
+      exact ⟨s i, s j, by simpa [pairSwapped, s] using hij⟩
+    have h01Impl : pairSwapped h.choose u 0 + pairSwapped h.choose u 1 ≠ 0 :=
       hu.off _ _ (s.injective.ne (by decide))
-    have p : ∀ i, 0 < w (toFunInvFun h.choose u i) :=
+    have p : ∀ i, 0 < w (pairSwapped h.choose u i) :=
       fun i => pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff w).mpr (hv0Impl i))
-    have hS : smallerPairValuationRatio w (toFunInvFun h.choose u) ≠ 0 := by
+    have hS : smallerPairValuationRatio w (pairSwapped h.choose u) ≠ 0 := by
       unfold smallerPairValuationRatio
       exact div_ne_zero (lt_min (lt_of_lt_of_le (p 0) (le_max_left _ _))
         (lt_of_lt_of_le (p 2) (le_max_left _ _))).ne' (valueNeZero_157 w hv0Impl)
-    have hX : ((w (toFunInvFun h.choose u 0 + toFunInvFun h.choose u 1) / maxCoordinateValuation w (toFunInvFun h.choose u)) ^ 7 *
-        maxWronskianRatio D w (toFunInvFun h.choose u) ^ 2 / smallerPairValuationRatio w (toFunInvFun h.choose u) ^ 5) ^ 7 ≠ 0 :=
+    have hX : ((w (pairSwapped h.choose u 0 + pairSwapped h.choose u 1) / maxCoordinateValuation w (pairSwapped h.choose u)) ^ 7 *
+        maxWronskianRatio D w (pairSwapped h.choose u) ^ 2 / smallerPairValuationRatio w (pairSwapped h.choose u) ^ 5) ^ 7 ≠ 0 :=
       pow_ne_zero _ (div_ne_zero (mul_ne_zero (pow_ne_zero _ (div_ne_zero
         ((Valuation.ne_zero_iff w).mpr h01Impl) (valueNeZero_157 w hv0Impl))) (pow_ne_zero _ (valueNeZero_266 w hv0Impl hm)))
         (pow_ne_zero _ hS))
@@ -426,9 +426,9 @@ omit [Field F] in
 lemma mem_ofFn' {n : ℕ} (f : Fin n → F) (i : Fin n) : f i ∈ List.ofFn f := by
   simp
 
-lemma unfoldMemAppendLeft (u : Fin 4 → F) : TwoFamGenSymData D δ (rangeEqTop D δ u) u := by
+lemma unfoldMemAppendLeft (u : Fin 4 → F) : TwoFamGenSymData D δ (testGenerators D δ u) u := by
   intro i j k
-  unfold rangeEqTop
+  unfold testGenerators
   refine ⟨List.mem_append_left _ (List.mem_append_left _
       (List.mem_cons_of_mem _ (mem_ofFn' u i))), ?_, ?_, ?_⟩ <;>
     refine List.mem_append_left _ (List.mem_append_right _
@@ -437,10 +437,10 @@ lemma unfoldMemAppendLeft (u : Fin 4 → F) : TwoFamGenSymData D δ (rangeEqTop 
   · exact List.mem_append_left _ (List.mem_append_right _ (mem_ofFn' _ j))
   · exact List.mem_append_right _ (List.mem_flatMap.mpr ⟨j, List.mem_finRange j, mem_ofFn' _ k⟩)
 
-lemma arithmeticMemR_3 (u : Fin 4 → F) (i : Fin 3) : nonnegativeMaxNonnegative D δ (toFunInvFun i u) ∈ rangeEqTop D δ u :=
-  List.mem_append_right _ (mem_ofFn' (fun i => nonnegativeMaxNonnegative D δ (toFunInvFun i u)) i)
+lemma arithmeticMemR_3 (u : Fin 4 → F) (i : Fin 3) : nonnegativeMaxNonnegative D δ (pairSwapped i u) ∈ testGenerators D δ u :=
+  List.mem_append_right _ (mem_ofFn' (fun i => nonnegativeMaxNonnegative D δ (pairSwapped i u)) i)
 
-lemma univImageInclusion_2 (L M : List F) : univImage 400 L ⊆ univImage 400 (L ++ M) := by
+lemma univImageInclusion_2 (L M : List F) : boundedLaurentMonomials 400 L ⊆ boundedLaurentMonomials 400 (L ++ M) := by
   rintro g ⟨e, hb, rfl⟩
   refine ⟨fun j => if h : j.1 < L.length then e ⟨j.1, h⟩ else 0, fun j => ?_, ?_⟩
   · dsimp only; split_ifs
@@ -465,24 +465,24 @@ section SubgroupCoreConditionCondition
 
 variable {K : Type} [Field K] [Algebra K F] {D : Derivation K F F} {δ q : F → F}
 
-abbrev ComputableLangCondition (D : Derivation K F F) (δ q : F → F) (u : Fin 4 → F) : List F :=
-  rangeEqTop D δ u ++ (Finset.univ : Finset (Equiv.Perm (Fin 4))).toList.flatMap
+abbrev comparisonGenerators (D : Derivation K F F) (δ q : F → F) (u : Fin 4 → F) : List F :=
+  testGenerators D δ u ++ (Finset.univ : Finset (Equiv.Perm (Fin 4))).toList.flatMap
     fun σ => gamEquiv D δ q (u ∘ σ)
 
-lemma memAppendLeftEquivMem {u : Fin 4 → F} {w w' : Valuation F Γ} (hA : UnivImageCondition (ComputableLangCondition D δ q u) w w') (k : Fin 4) :
+lemma memAppendLeftEquivMem {u : Fin 4 → F} {w w' : Valuation F Γ} (hA : UnivImageCondition (comparisonGenerators D δ q u) w w') (k : Fin 4) :
     (normedFieldEqNorm D w δ q u k = 0 ∧ normedFieldEqNorm D w' δ q u k = 0) ∨
       ∃ g ∈ univImageUniv D δ q u, normedFieldEqNorm D w δ q u k = w g ∧ normedFieldEqNorm D w' δ q u k = w' g := by
-  have hvImpl : TwoFamGenSymData D δ (ComputableLangCondition D δ q u) u := fun i j k =>
+  have hvImpl : TwoFamGenSymData D δ (comparisonGenerators D δ q u) u := fun i j k =>
     let h := unfoldMemAppendLeft (D := D) (δ := δ) u i j k
     ⟨List.mem_append_left _ h.1, List.mem_append_left _ h.2.1, List.mem_append_left _ h.2.2.1,
       List.mem_append_left _ h.2.2.2⟩
-  have hm : ∀ (σ : Equiv.Perm (Fin 4)), ∀ x ∈ gamEquiv D δ q (u ∘ σ), x ∈ ComputableLangCondition D δ q u :=
+  have hm : ∀ (σ : Equiv.Perm (Fin 4)), ∀ x ∈ gamEquiv D δ q (u ∘ σ), x ∈ comparisonGenerators D δ q u :=
     fun σ x hx => List.mem_append_right _
       (List.mem_flatMap.mpr ⟨⇑σ, by simp, hx⟩)
   have hP : ∀ c : Equiv.Perm (Fin 4) × F, (c.1 0 = k ∧ GamEquivCondition D w δ q (u ∘ c.1) c.2) ↔
       (c.1 0 = k ∧ GamEquivCondition D w' δ q (u ∘ c.1) c.2) :=
     fun c => and_congr_right' (iffGenIffUnfold hA (hvImpl.comp c.1) c.2)
-  have hR : R (ComputableLangCondition D δ q u) w w' 161 (normedFieldEqNorm D w δ q u k) (normedFieldEqNorm D w' δ q u k) := by
+  have hR : R (comparisonGenerators D δ q u) w w' 161 (normedFieldEqNorm D w δ q u k) (normedFieldEqNorm D w' δ q u k) := by
     unfold normedFieldEqNorm
     by_cases h : ∃ c : Equiv.Perm (Fin 4) × F, c.1 0 = k ∧ GamEquivCondition D w δ q (u ∘ c.1) c.2
     · have h' := (exists_congr hP).mp h
@@ -502,7 +502,7 @@ open resolveLeft_2 in
 theorem resolveLeft_2 : SubmonoidEndCondition_2 := by
   intro K F _ _ _ _ _ D u hu w w' δ q
   refine ⟨fun hA => ?_, univImageInclusion_2 _ _, fun hA k => memAppendLeftEquivMem hA k⟩
-  obtain ⟨g, hg, h1, h2⟩ := (unfoldDifPos_2 (L := rangeEqTop D δ u) hA (unfoldMemAppendLeft u) (arithmeticMemR_3 u)).resolve_left
+  obtain ⟨g, hg, h1, h2⟩ := (unfoldDifPos_2 (L := testGenerators D δ u) hA (unfoldMemAppendLeft u) (arithmeticMemR_3 u)).resolve_left
     fun h => valueNeZero_392 w hu h.1
   exact ⟨g, subringSubsetUnivImage (by norm_num) hg, h1, h2⟩
 

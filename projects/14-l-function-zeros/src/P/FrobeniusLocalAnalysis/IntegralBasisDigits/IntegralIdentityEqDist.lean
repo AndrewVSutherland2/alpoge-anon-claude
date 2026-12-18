@@ -228,7 +228,7 @@ theorem integralIdentityEqDist_3 : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalRes
     rw [← NNReal.coe_pos, normAddLe]
     exact mul_pos (mul_pos (lt_of_lt_of_le (mul_pos (pow_pos hP0 3) (pow_pos hZ0 30)) hPowBound_80) hP0)
       (mul_pos hP0 (pow_pos hZ0 7))
-  have hsecImpl := ArtinLSeries.LamDenseIsDenseLamData.sectorImpl E.S.surjectiveIffValuation hymImpl hzmImpl n hvol ht0Impl
+  have hsecImpl := ArtinLSeries.LamDenseIsDenseLamData.b_add_sub_le_b_box E.S.surjectiveIffValuation hymImpl hzmImpl n hvol ht0Impl
   have hD1 := mulLeMatrix_16 E hymImpl hzmImpl t
   have hD2Impl := mulLeMatrix_16 E hzmImpl hymImpl t
   rw [matrixIdentity (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap b q X)), matrixIdentity (E.ℛ.fractionRingAlgebraMap b q X)] at hD2Impl

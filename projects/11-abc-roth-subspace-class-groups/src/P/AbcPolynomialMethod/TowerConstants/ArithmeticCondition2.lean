@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.TowerConstants.ArithmeticCondition
-import P.AbcPolynomialMethod.TowerConstants.SubmoduleRelativeInequalityAt
+import P.AbcPolynomialMethod.TowerConstants.SubmoduleAtom
 import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.PowBound
 import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.DegLog3
 

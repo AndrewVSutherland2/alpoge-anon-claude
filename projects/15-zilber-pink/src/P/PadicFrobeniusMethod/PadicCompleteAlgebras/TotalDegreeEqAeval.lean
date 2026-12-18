@@ -26,7 +26,7 @@ theorem normLeMax_3 (h3 : 3 < p) (l : 3 ∣ L) {a b : MvPolynomialTotalDegreeCon
     rw [matrixIdentity_22]; exact k.2.1))))
 theorem isOpenMemTarget (h3 : 3 < p) (c : M.Coprime p) {a : MvPolynomialTotalDegreeCondition e (3 * M)} {ξ finiteIndexInProof E E'} (g : γ ∈ D.subMembership 3) (u : a.subringInProof_3 ξ y E)
     (u' : a.subringInProof_3 finiteIndexInProof (arithmeticAction γ y) E') (n : rangeIoiDivisorsImage_2 ξ finiteIndexInProof) : γ ∈ D.subMembership (3 * M) ∧ ξ = finiteIndexInProof ∧ E' * idealEqFinrank (algebraMapIffMul γ) = E := by
-  have g' := (((e.oneLtLog.towerImpl M 0 c).1 y y (matrixInProof_272 (subringMatrix_2 u))).2 γ g (matrixInProof_187 (aMemSpectrum u u' n))).1
+  have g' := (((e.oneLtLog.prime_to_p_levels M 0 c).1 y y (matrixInProof_272 (subringMatrix_2 u))).2 γ g (matrixInProof_187 (aMemSpectrum u u' n))).1
   have v := subringInProof_75 g' u'
   obtain rfl := ((a.metricStrictBound ξ y E u y).1 (matrixInProof_272 (subringMatrix_2 u))).unique ⟨⟨E, u⟩, rangeIoiDivisorsImage_2.reflImpl⟩ ⟨⟨_, v⟩, n⟩
   exact ⟨g', rfl, eIdentity_3 h3 (dvd_mul_right _ _) v u⟩
@@ -73,7 +73,7 @@ theorem detIdentityIsSeparable (epImpl : EtaleIsNoetherianRingCondition) (h3 : 3
   rw [this, sub_self]
   exact dvd_zero _
 
-theorem totalDegreeEqAeval_2 (epImpl : EtaleIsNoetherianRingCondition) : PolynomialNatDegreeCondition := langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 M c a m A _ j pa κ k => by
+theorem totalDegreeEqAeval_2 (epImpl : EtaleIsNoetherianRingCondition) : PolynomialNatDegreeCondition := largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 M c a m A _ j pa κ k => by
   have l : 3 ∣ 3 * M := dvd_mul_right _ _
   refine ⟨fun b _ x x' g i f i' f' P o o' r r' => sub_eq_zero.1 (isHausdorff pa fun n => ?_), ?_⟩
   · have := P n (X (.inl (f r)) * X (.inr (.inl (f' r'))) - X (.inl (f r')) * X (.inr (.inl (f' r)))) fun α y ξ finiteIndexInProof Γ _ t => by

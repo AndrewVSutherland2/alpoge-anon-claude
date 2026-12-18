@@ -153,10 +153,10 @@ theorem redMulBound (red : SubmoduleIsHomogeneousCondition) (j2Impl : SequenceOf
     have ok := submoduleSubalgebraSubring j2Impl hValuationSubringGtPowerSeries b1Impl δ
     have e1 : Eqv ((a.R + ‖(j : ℂ) / Q - a.c‖) / (a.R - ‖(j : ℂ) / Q - a.c‖)) (sym (submoduleInProof_13 δ (a.β a.c)))
       (sym (submoduleInProof_13 δ (a.β (j / Q)))) := ha2Impl _ _ ok _ hball
-    have finsuppStrictBound : sym (submoduleInProof_13 δ (a.β a.c)) ∈ pNeEval _ := ok.2.2 (mem_ball_self hR0Impl)
+    have argumentInProof_399 : sym (submoduleInProof_13 δ (a.β a.c)) ∈ pNeEval _ := ok.2.2 (mem_ball_self hR0Impl)
     have w1Impl : submoduleInProof_13 δ (a.β (j / Q)) ∈ submoduleInProof_11 _ := ok.2.2 hball
     rw [hnm] at e1
-    have e2 := ((hE _ finsuppStrictBound).2.2.2 _ w1Impl).2
+    have e2 := ((hE _ argumentInProof_399).2.2.2 _ w1Impl).2
     have e3Impl := (e2 2 one_le_two ((e2 _ (by rw [le_div_iff₀ (by linarith)]; linarith) e1).2.1 2 (by
       rw [div_le_iff₀ (by linarith)]; linarith))).2.2.2.2.1 _ (b2Impl ▸ hb)
     have hX2 : 2 * X ≤ X ^ 2 := by nlinarith

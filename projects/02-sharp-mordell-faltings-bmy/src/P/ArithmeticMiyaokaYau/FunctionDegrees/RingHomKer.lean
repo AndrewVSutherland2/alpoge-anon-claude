@@ -33,7 +33,7 @@ theorem ringHomKer_8 : InlConditionCondition_6 := by
     obtain ⟨r, rfl⟩ := gDvdH_2 C hG h0 hp
     rw [map_mul, h, zero_mul]
   · intro G hG
-    exact ⟨rootSharpMordellConjecture_4 G hG, aevalEqZero_79 G hG⟩
+    exact ⟨planeCurveFunctionField G hG, aevalEqZero_79 G hG⟩
   · intro Γ D y a hD hy ha
     exact evalGt_21 hT hD hy ha
   · intro Γ D y hD hy

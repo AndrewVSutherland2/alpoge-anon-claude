@@ -155,7 +155,7 @@ theorem isIntegralAdjoin_16 (h : s ∈ B k x j) : IsIntegral (Algebra.adjoin k (
 
 variable [CharZero k] (h : Top k x) (hh : Hom (colLeSpan k x)) {l : ι} (hl : x l ≠ 0)
 include h hh hl
-theorem Top.coneImpl : s ∈ B k x j ↔ ∃ a ∈ B k (totalDegreeIffEval k x l) j, s = x l ^ j * (adjoin k (totalDegreeEqAeval x)).val a := by
+theorem Top.mem_B_iff_eq_pow_mul : s ∈ B k x j ↔ ∃ a ∈ B k (totalDegreeIffEval k x l) j, s = x l ^ j * (adjoin k (totalDegreeEqAeval x)).val a := by
   have h0 : totalDegreeIffEval k x l ≠ 0 := Function.ne_iff.2 ⟨l, fun h => div_ne_zero hl hl (congrArg Subtype.val h)⟩
   constructor
   · intro hs
@@ -171,11 +171,11 @@ theorem Top.coneImpl : s ∈ B k x j ↔ ∃ a ∈ B k (totalDegreeIffEval k x l
     rwa [show (fun i => x l * (adjoin k (totalDegreeEqAeval x)).val.toRingHom (totalDegreeIffEval k x l i)) = x from adjoinEqX hl] at this
 theorem Top.powIdentity_70 (f : L →ₐ[k] L) {c : L} (hc : c ≠ 0) (hf : ∀ i, f (x i) = c * x i) (hs : s ∈ B k x j) :
     f s = c ^ j * s := by
-  obtain ⟨a, -, rfl⟩ := (h.coneImpl hh hl).1 hs
+  obtain ⟨a, -, rfl⟩ := (h.mem_B_iff_eq_pow_mul hh hl).1 hs
   rw [map_mul, map_pow, hf, show f ((adjoin k (totalDegreeEqAeval x)).val a) = _ from bIdentity_41 f hc hf _ a.2, mul_pow, mul_assoc]
 theorem Top.adjoinMembership_11 {s' : L} (hs : s ∈ B k x j) (hs' : s' ∈ B k x j) : s / s' ∈ adjoin k (totalDegreeEqAeval x) := by
-  obtain ⟨a, -, rfl⟩ := (h.coneImpl hh hl).1 hs
-  obtain ⟨a', -, rfl⟩ := (h.coneImpl hh hl).1 hs'
+  obtain ⟨a, -, rfl⟩ := (h.mem_B_iff_eq_pow_mul hh hl).1 hs
+  obtain ⟨a', -, rfl⟩ := (h.mem_B_iff_eq_pow_mul hh hl).1 hs'
   rw [mul_div_mul_left _ _ (pow_ne_zero _ hl)]
   exact div_mem a.2 a'.2
 theorem Top.gen : ∃ r₀, ∀ j, (B k x j).FG ∧ (r₀ ≤ j → ∀ n, B k x (j + n) ≤ B k x n * B k x j) := by
@@ -190,16 +190,16 @@ theorem Top.gen : ∃ r₀, ∀ j, (B k x j).FG ∧ (r₀ ≤ j → ∀ n, B k x
     fun b => ⟨⟨b, h4.ge trivial⟩, rfl⟩
   obtain ⟨r, hr⟩ := SubSubmoduleCondition.gen (k := k) h0
   have h1 : ∀ j, r ≤ j → B k x (j + 1) ≤ B k x 1 * B k x j := fun j hj s hs => by
-    obtain ⟨a, ha, rfl⟩ := (h.coneImpl hh hl).1 hs
+    obtain ⟨a, ha, rfl⟩ := (h.mem_B_iff_eq_pow_mul hh hl).1 hs
     refine Submodule.mul_induction_on (C := fun a => x l ^ (j + 1) * (adjoin k (totalDegreeEqAeval x)).val a ∈ B k x 1 * B k x j)
       ((hr j).2 hj ha) (fun m hm n hn => ?_) fun m n hm hn => ?_
-    · convert Submodule.mul_mem_mul ((h.coneImpl hh hl).2 ⟨m, submoduleBound_22 hm, rfl⟩) ((h.coneImpl hh hl).2 ⟨n, hn, rfl⟩) using 1
+    · convert Submodule.mul_mem_mul ((h.mem_B_iff_eq_pow_mul hh hl).2 ⟨m, submoduleBound_22 hm, rfl⟩) ((h.mem_B_iff_eq_pow_mul hh hl).2 ⟨n, hn, rfl⟩) using 1
       rw [map_mul]; ring
     · rw [map_add, mul_add]; exact add_mem hm hn
   refine ⟨r, fun j => ⟨?_, fun hj n => ?_⟩⟩
   · convert (hr j).1.map (LinearMap.mulLeft k (x l ^ j) ∘ₗ (adjoin k (totalDegreeEqAeval x)).val.toLinearMap)
     ext s
-    rw [h.coneImpl hh hl]
+    rw [h.mem_B_iff_eq_pow_mul hh hl]
     exact exists_congr fun a => and_congr_right fun _ => eq_comm
   · induction n with
     | zero => exact fun s hs => one_mul s ▸ Submodule.mul_mem_mul (fun O _ => by simp) hs

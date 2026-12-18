@@ -77,12 +77,12 @@ theorem subgroupZMod_15 (hm : n + 1 ≤ m) (h : ‖G * Gᵀ - 1‖ ≤ η) (e : 
   have a := (integralBound (G * Gᵀ - 1) 1).trans (mul_le_mul h (powBoundInProof_64 hm matrixEqN.le) (norm_nonneg _) ((norm_nonneg _).trans h))
   rwa [transpose_one, mul_one, show G * Gᵀ - 1 = A * Aᵀ + A + Aᵀ by rw [e, transpose_add, transpose_one]; noncomm_ring,
     trace_add, trace_add, trace_transpose, t, add_zero, add_zero, ← detIdentity] at a
-theorem sumBound_17 (h : ‖A‖ ≤ 1) {w : ℕ → ℝ} (finsuppStrictBound : w 0 = 0) (s : Finset ℕ) : ‖∑ k ∈ s, w k • A ^ k‖ ≤ (∑ k ∈ s, |w k|) * ‖A‖ := by
+theorem sumBound_17 (h : ‖A‖ ≤ 1) {w : ℕ → ℝ} (argumentInProof_399 : w 0 = 0) (s : Finset ℕ) : ‖∑ k ∈ s, w k • A ^ k‖ ≤ (∑ k ∈ s, |w k|) * ‖A‖ := by
   rw [sum_mul]
   refine norm_sum_le_of_le _ fun k _ => ?_
   rw [norm_smul, Real.norm_eq_abs]
   rcases k with _ | k
-  · simp [finsuppStrictBound]
+  · simp [argumentInProof_399]
   · exact mul_le_mul_of_nonneg_left ((norm_pow_le' _ k.succ_pos).trans (pow_le_of_le_one (norm_nonneg _) h k.succ_ne_zero)) (abs_nonneg _)
 theorem existsMatrixTrace (h : P.PosDef) : ∃ φ : Matrix (Fin n) (Fin n) ℝ →ₐ[ℝ] Matrix (Fin n) (Fin n) ℝ, (∀ A, (φ A).trace = A.trace) ∧
     (∀ A A', P * A' = Aᵀ * P → φ A' = (φ A)ᵀ) ∧ ∀ T : Matrix (Fin n) (Fin n) ℤ,
@@ -154,13 +154,13 @@ theorem contDiffAtEqDeriv (n : ℕ) : ∃ w : ℕ → ℤ, w 0 = 0 ∧ w 1 ≠ 0
       Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul] using this
   simpa only [sum_mul, sum_mulVec, smul_mulVec, map_sum, map_smul, mul_sum, smul_mul_assoc, mul_smul_comm, pow_zero, mul_one, one_mulVec,
     Matrix.sum_apply, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul] using this.symm
-theorem nEqRange {R : Type} [Ring R] [Algebra ℚ R] {N : R} {w : ℕ → ℚ} (z : N ^ n = 0) (finsuppStrictBound : w 0 = 0) (w1Impl : w 1 ≠ 0) :
+theorem nEqRange {R : Type} [Ring R] [Algebra ℚ R] {N : R} {w : ℕ → ℚ} (z : N ^ n = 0) (argumentInProof_399 : w 0 = 0) (w1Impl : w 1 ≠ 0) :
     IsNilpotent (∑ k ∈ range (n + 1), w k • N ^ k) ∧ (∑ k ∈ range (n + 1), w k • N ^ k = 0 → N = 0) ∧
       ∑ k ∈ range (n + 1), w k • N ^ k ∈ Submodule.span ℚ {A | ∃ j ≤ n, A = (1 + N) ^ j} := by
   refine ⟨Commute.isNilpotent_sum (fun k _ => ?_) fun i j _ _ => ((Commute.pow_pow_self N i j).smul_left _).smul_right _, fun e => ?_,
     Submodule.sum_mem _ fun k a => Submodule.smul_mem _ _ ?_⟩
   · rcases k with _ | k
-    · rw [finsuppStrictBound, zero_smul]; exact .zero
+    · rw [argumentInProof_399, zero_smul]; exact .zero
     · exact (IsNilpotent.pow_succ k ⟨n, z⟩).smul _
   · suffices ∀ j, N ^ (j + 1) = 0 → N = 0 from this n (pow_eq_zero_of_le n.le_succ z)
     intro j
@@ -173,7 +173,7 @@ theorem nEqRange {R : Type} [Ring R] [Algebra ℚ R] {N : R} {w : ℕ → ℚ} (
       rw [← this]
       refine (sum_eq_single (s := range (n + 1)) (f := fun x => w x • N ^ (j + x)) 1 (fun k _ b => ?_) fun b => by rw [pow_eq_zero_of_le (by simp at b; omega) z, smul_zero]).symm
       rcases k with _ | k
-      · rw [finsuppStrictBound, zero_smul]
+      · rw [argumentInProof_399, zero_smul]
       · rw [pow_eq_zero_of_le (by omega) a, smul_zero]
   · have : N ^ k = Polynomial.aeval (1 + N) ((Polynomial.X - Polynomial.C (1 : ℚ)) ^ k) := by simp
     rw [this, Polynomial.aeval_eq_sum_range' (n := n + 1) (by

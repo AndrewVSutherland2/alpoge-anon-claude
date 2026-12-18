@@ -154,7 +154,7 @@ theorem Le.add (h : Le Z a i) (h' : Le Z b j) : Le Z (a + b) (i + j + 1) := ⟨h
 theorem Le.subringLinearMap (h : Le Z a i) (h0 : 0 ≤ b) (e : b ≤ a) : Le Z b i := ⟨h.1, h0, e.trans h.2.2⟩
 theorem Le.c (h : 2 ≤ Z) (c : ℕ) : Le Z c c := ⟨h, c.cast_nonneg, (by exact_mod_cast Nat.lt_two_pow_self.le : (c : ℝ) ≤ 2 ^ c).trans
   (pow_le_pow_left₀ two_pos.le h c)⟩
-theorem Le.nonnegativeInProof {a b : ℕ} (h : Le Z a i) (e : b ≤ a) : Le Z b i := h.subringLinearMap b.cast_nonneg (Nat.cast_le.2 e)
+theorem Le.of_natCast_le {a b : ℕ} (h : Le Z a i) (e : b ≤ a) : Le Z b i := h.subringLinearMap b.cast_nonneg (Nat.cast_le.2 e)
 theorem Le.dNotMemAdjoin {a b : ℕ} (h : Le Z a i) (h' : Le Z b j) : Le Z (a * b : ℕ) (i + j) := Nat.cast_mul (α := ℝ) a b ▸ h.mul h'
 theorem Le.sumLeMul {a b : ℕ} (h : Le Z a i) (h' : Le Z b j) : Le Z (a + b : ℕ) (i + j + 1) := Nat.cast_add (R := ℝ) a b ▸ h.add h'
 theorem Le.valuationIdentity_7 {a : ℕ} (h : Le Z a i) (k : ℕ) : Le Z (a ^ k : ℕ) (i * k) := Nat.cast_pow (α := ℝ) a k ▸ h.pow k

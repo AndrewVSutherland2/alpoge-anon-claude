@@ -98,7 +98,7 @@ theorem intermediateFieldAdjoin_15 : CharZeroAlgebraicIndependent_8 := by
   set θ : K := algebraMap E K c * realInProof_3 with hθ
   set submoduleZMod := g.scaleRoots c with hfE
   have hSubmoduleZModEqMonicScaleRootsIff : submoduleZMod.Monic := (monic_scaleRoots_iff c).2 hgm
-  have hAevalEqScaleRootsAevalEqZero : aeval θ submoduleZMod = 0 := scaleRoots_aeval_eq_zero (minpoly.aeval E realInProof_3)
+  have argumentInProof_402 : aeval θ submoduleZMod = 0 := scaleRoots_aeval_eq_zero (minpoly.aeval E realInProof_3)
   have hSubmoduleZModEqBy_3 : ∀ i, submoduleZMod.coeff i ∈ Set.range ψ := by
     intro i
     rw [hfE, coeff_scaleRoots]
@@ -124,7 +124,7 @@ theorem intermediateFieldAdjoin_15 : CharZeroAlgebraicIndependent_8 := by
     exact mul_mem (IntermediateField.algebraMap_mem _ _) (IntermediateField.mem_adjoin_simple_self E θ)
   have hintInProof : IsIntegral E θ := .of_finite E θ
   have hminImpl : minpoly E θ = submoduleZMod := by
-    obtain ⟨r, hr⟩ := minpoly.dvd E θ hAevalEqScaleRootsAevalEqZero
+    obtain ⟨r, hr⟩ := minpoly.dvd E θ argumentInProof_402
     have hmm := minpoly.monic hintInProof
     have hrm : r.Monic := hmm.of_mul_monic_left (hr ▸ hSubmoduleZModEqMonicScaleRootsIff)
     have hdegImpl : (minpoly E θ).natDegree = submoduleZMod.natDegree := by
@@ -155,7 +155,7 @@ theorem intermediateFieldAdjoin_15 : CharZeroAlgebraicIndependent_8 := by
   refine ⟨θ, f, A, B, D, ?_, hfm, ?_, ?_, ?_⟩
   · rw [← IntermediateField.adjoin_adjoin_left, hIntermediateFieldEqTop_20, IntermediateField.restrictScalars_top]
   · rw [← hcomp, ← eval₂_map, hf, ← aeval_def]
-    exact hAevalEqScaleRootsAevalEqZero
+    exact argumentInProof_402
   · apply map_injective ψ hψ
     rw [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_mul, ← derivative_map, hA, hB, hf,
       Polynomial.map_C, mul_assoc, mul_assoc, ← mul_add, hab, mul_one]

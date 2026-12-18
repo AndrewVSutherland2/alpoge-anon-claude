@@ -94,7 +94,7 @@ private theorem powLeExp_6 {t σ a : ℝ} (ht : 2 ≤ t) (ha : 0 < a) (hσ : 0 �
 theorem distBound_23 (c : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ {L : Type} [CompleteRankLattice L] (x : L2Filtration L) (a : ℝ≥0), IntegrableDoubleFactorialCondition x →
     (a : ℝ) ≤ s.lam ^ c → 10 * √s.t * radius x ≤ a → dist x (x.truncate a) ≤ s.tiImpl c := by
   filter_upwards [lamBound_2, lamBound 1 (4 * c), antitoneStrictBound] with s ⟨ht, hl, hJImpl⟩ hJcImpl ⟨_, _, tiImpl, _⟩ L _ x a hx ha hσ
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
+  have argumentInProof_405 : 0 < s.lam := by linarith
   have hJ0Impl : 0 < s.J := by linarith
   rcases eq_or_lt_of_le (zero_le (a := a)) with rfl | pos
   · have root : 0 < 10 * √s.t := by positivity

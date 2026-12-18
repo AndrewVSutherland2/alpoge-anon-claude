@@ -35,7 +35,7 @@ theorem integralIdentity_21 {T : ℝ} (hT : 0 ≤ T) {g : ℝ → ℂ}
 
 theorem integrableEqCexp {T : ℝ} {f g : ℝ → ℝ} (hf : Measurable f)
     (hg : Measurable g) {subringMvPolynomial_2 expSym : ℝ} (hCf : ∀ u, |f u| ≤ subringMvPolynomial_2) (hExpSymNonneg : ∀ u, |g u| ≤ expSym)
-    (rEqZero : ∀ u, u ∉ Set.Icc 0 T → f u = 0) (hg0 : ∀ u, u ∉ Set.Icc 0 T → g u = 0) (z : ℂ) :
+    (argumentInProof_438 : ∀ u, u ∉ Set.Icc 0 T → f u = 0) (hg0 : ∀ u, u ∉ Set.Icc 0 T → g u = 0) (z : ℂ) :
     Integrable (fun y : ℝ => (∫ u, ((f (u - y) * g u : ℝ) : ℂ)) * cexp (z * y)) ∧
       ∫ y : ℝ, (∫ u, ((f (u - y) * g u : ℝ) : ℂ)) * cexp (z * y) =
         (∫ u, (g u : ℂ) * cexp (z * u)) * ∫ v, (f v : ℂ) * cexp (-z * v) := by
@@ -72,7 +72,7 @@ theorem integrableEqCexp {T : ℝ} {f g : ℝ → ℝ} (hf : Measurable f)
                 (abs_nonneg _) (norm_nonneg _)
         exact mul_le_mul (mul_le_mul (hCf _) (hExpSymNonneg _) (abs_nonneg _) hValueNonneg_105)
           (Real.exp_le_exp.mpr he) (Real.exp_pos _).le (mul_nonneg hValueNonneg_105 hExpSymEqAbsNonneg)
-      · rw [rEqZero _ hvImpl, zero_mul, Complex.ofReal_zero, zero_mul, norm_zero]
+      · rw [argumentInProof_438 _ hvImpl, zero_mul, Complex.ofReal_zero, zero_mul, norm_zero]
         exact Set.indicator_nonneg (fun _ _ => by positivity) _
     · rw [hg0 _ hu, mul_zero, Complex.ofReal_zero, zero_mul, norm_zero]
       exact Set.indicator_nonneg (fun _ _ => by positivity) _

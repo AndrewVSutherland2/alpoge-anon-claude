@@ -53,7 +53,7 @@ theorem isOpenCommMap : BijectiveInlIdentityCondition → GeneralPositionContinu
     obtain ⟨C, A, Y, c0, a1, y1Impl, d, f, g⟩ := h.frame s m
     have lieLeNorm : ∀ᶠ t in 𝓝 s, A t * (Y t)ᴴ = 1 := d.mono fun t p => mul_eq_one_comm.1 p.1
   · refine ⟨C, A, Y, c0, a1, y1Impl, d, f, fun x p => ?_⟩
-    change GeneralPositionImpl θ 𝓗 s x at p
+    change ThetaGenerated θ 𝓗 s x at p
     induction p with
     | base Ω p => exact g Ω p
     | field x v _ ih =>

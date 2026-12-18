@@ -147,7 +147,7 @@ theorem cardBound_162 : ArithmeticCondition_135 := by
     intro q hq x hx
     by_contra h
     exact hq (mem_insert_of_mem (mem_biUnion.mpr ⟨x, hx, (Set.Finite.mem_toFinset _).mpr h⟩))
-  obtain ⟨σ, hHstartHdisjLogBound, hσ⟩ := hstartHdisj suppIdentityRefin logBound_194 countImpl η (1 / 2 ^ (50 * s)) R₀ K P A B C N (valuationBound_14 K)
+  obtain ⟨σ, hHstartHdisjLogBound, hσ⟩ := hstartHdisj suppIdentityRefin logBound_194 false_of_terminal_partition η (1 / 2 ^ (50 * s)) R₀ K P A B C N (valuationBound_14 K)
     hValueNonneg_21 hOneBound_22 hValueNonneg_22 hCardBound_13 hR₀ hA hB hC hA0Impl hC0Impl hAN hBN hCNImpl hP absoluteValueInProof_13 hR hMulEqMulLeMulOfNonnegLeft_4 hstart hAB hAC
   have htrImpl := productCardPos (η / 70) (1 / 2 ^ (50 * s)) (1 / t) t (1 / 2 ^ 2 ^ (200 * t ^ 3)) R₀ K P A B C σ hValueNonneg_22 hCardBound_13 hR₀
     hB hC hA0Impl hC0Impl absoluteValueInProof_13 hHstartHdisjLogBound hσ fun q hq => by

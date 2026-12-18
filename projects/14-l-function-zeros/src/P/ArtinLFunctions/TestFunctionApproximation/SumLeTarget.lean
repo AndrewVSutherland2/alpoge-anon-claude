@@ -22,15 +22,15 @@ theorem sumLeTarget (hq : PowerSeriesCondition sh) (hsh : ZeroFreeHalfPlane.Prim
     (hψ : ∀ τ, ‖ψ τ‖ ≤ 1) :
     ∃ C0 : ℝ, 0 < C0 ∧ ∀ (m : ℕ) (β : ℝ), 4 ≤ m → 0 < β → β ≤ 1 / (4 * m) →
       ∃ (K0 : ℕ) (A C1 : ℝ), ∀ ε δ powerSeries : ℝ, 0 < ε → ε < 1 / 8 → 0 < δ →
-        ∃ T ≥ powerSeries, ∃ F colIdentityMemValuationSubring BinaryPolynomialImpl : G → ℝ → ℝ,
+        ∃ T ≥ powerSeries, ∃ F colIdentityMemValuationSubring argumentInProof_136 : G → ℝ → ℝ,
           ContDiffHasCompactSupportCondition T F ∧ (∀ τ u, 0 ≤ F τ u) ∧
           ∑ τ : G, ∫ u in (0 : ℝ)..T, F τ u ^ 2 ≤ C0 * (2 * ε * T) ∧
-          (∀ τ u, F τ u = target γ ψ (2 * ε * T) T τ u + colIdentityMemValuationSubring τ u + BinaryPolynomialImpl τ u) ∧
-          (∀ τ, IntervalIntegrable (colIdentityMemValuationSubring τ) volume 0 T ∧ IntervalIntegrable (BinaryPolynomialImpl τ) volume 0 T) ∧
+          (∀ τ u, F τ u = target γ ψ (2 * ε * T) T τ u + colIdentityMemValuationSubring τ u + argumentInProof_136 τ u) ∧
+          (∀ τ, IntervalIntegrable (colIdentityMemValuationSubring τ) volume 0 T ∧ IntervalIntegrable (argumentInProof_136 τ) volume 0 T) ∧
           (∀ τ t, ‖cexpInProof_4 T (colIdentityMemValuationSubring τ) t‖ ≤ C0 * m * logInProof_27 (2 * ε * T) T * β ∧
             (t ≠ 0 → ‖cexpInProof_4 T (colIdentityMemValuationSubring τ) t‖ ≤ C0 * m * logInProof_27 (2 * ε * T) T / |t|)) ∧
-          (∀ τ t, ‖cexpInProof_4 T (BinaryPolynomialImpl τ) t‖ ≤ C0 * (1 + |γ|) * logInProof_27 (2 * ε * T) T / m ∧
-            (t ≠ 0 → ‖cexpInProof_4 T (BinaryPolynomialImpl τ) t‖ ≤ C0 * (1 + |γ|) * logInProof_27 (2 * ε * T) T / |t|)) ∧
+          (∀ τ t, ‖cexpInProof_4 T (argumentInProof_136 τ) t‖ ≤ C0 * (1 + |γ|) * logInProof_27 (2 * ε * T) T / m ∧
+            (t ≠ 0 → ‖cexpInProof_4 T (argumentInProof_136 τ) t‖ ≤ C0 * (1 + |γ|) * logInProof_27 (2 * ε * T) T / |t|)) ∧
           iicRexp sh K0 T (expInProof_33 F) ≤
             rexpInProof T (expInProof_33 F) * eNNRealLeMetric T (expInProof_33 F) / Fintype.card G +
               A * ((2 * ε * T) ^ 2 * (|C1| * Real.log (1 + 1 / (2 * ε)) +

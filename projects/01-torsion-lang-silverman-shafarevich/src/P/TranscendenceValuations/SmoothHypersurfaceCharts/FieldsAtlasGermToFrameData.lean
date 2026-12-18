@@ -17,9 +17,9 @@ structure SmoothHypersurfacesProjectiveData : Prop extends LocLocalTensorTensorD
   projectiveVarieties_6 : ProjectiveVarieties.CharZeroIntermediateFieldCondition_4
   toFrameInProof : B.CharZeroAdjoinCondition_4
   vEqZero : UniformBounds.MatrixIsHomogeneousCondition
-  valuationIff : UniformBounds.RelativeInequalityAtValuation
+  valuationIff : UniformBounds.BoundedByJacobianPowValuation
   uniformBounds : UniformBounds.UpdateSubringCondition
-  uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition
+  uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition
   rel : UniformBounds.MvPolynomialCardCondition
   evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition
   pow : UniformBounds.NumberFieldSubfieldCondition
@@ -45,7 +45,7 @@ structure FieldsAtlasGermToFrameData : Prop where
   hMap_239 : SmoothHypersurfacesProjectiveData → MatrixUnivCondition_2
   matrixNeZero : SmoothHypersurfacesProjectiveData → ExpSymSubmoduleValuationSubringData
   hMap_25 : SmoothHypersurfacesProjectiveData → TrdegFinrankCondition
-  count : SmoothHypersurfacesProjectiveData → TrdegFinrankCondition → CountImpl
+  count : SmoothHypersurfacesProjectiveData → TrdegFinrankCondition → FlatOfMultiplicityBound
   constants : SmoothHypersurfacesProjectiveData → FlatIntermediateFieldCondition
   restrict : SmoothHypersurfacesProjectiveData → SubringMatrixCondition_2
   hMap_163 : SmoothHypersurfacesProjectiveData → IsAlgebraicAdjoinCondition_2
@@ -54,7 +54,7 @@ structure FieldsAtlasGermToFrameData : Prop where
   projectiveVarieties_13 : SmoothHypersurfacesProjectiveData → DerivationIsTranscendenceBasis
   diagonal : SmoothHypersurfacesProjectiveData → SubmoduleAckMembershipCondition → SubringUniformBoundsCondition → DerivationIsTranscendenceBasis → NormedAddCommGroupInnerProduct
   contra : SmoothHypersurfacesProjectiveData → DerivationIntermediateFieldCondition_2
-  fieldsArithmetic_2 : SmoothHypersurfacesProjectiveData → NumberFieldFinProdFinEquivCondition → MvPolynomialIsHomogeneousCondition_10 → MatrixUnivCondition_2 → ExpSymSubmoduleValuationSubringData → CountImpl → FlatIntermediateFieldCondition → SubringMatrixCondition_2 → IsAlgebraicAdjoinCondition_2 → NormedAddCommGroupInnerProduct → DerivationIntermediateFieldCondition_2 → AlgebraicClosureValuationSubring
+  fieldsArithmetic_2 : SmoothHypersurfacesProjectiveData → NumberFieldFinProdFinEquivCondition → MvPolynomialIsHomogeneousCondition_10 → MatrixUnivCondition_2 → ExpSymSubmoduleValuationSubringData → FlatOfMultiplicityBound → FlatIntermediateFieldCondition → SubringMatrixCondition_2 → IsAlgebraicAdjoinCondition_2 → NormedAddCommGroupInnerProduct → DerivationIntermediateFieldCondition_2 → AlgebraicClosureValuationSubring
   subringCondition_18 : SmoothHypersurfacesProjectiveData → SubringCondition → TrdegConditionValuationSubring → TrdegConditionValuationSubring_2
   hformHchart : SmoothHypersurfacesProjectiveData → SubringCondition → TrdegConditionValuationSubring → NumberFieldMvPolynomialCondition_5
   mvPolynomialCardCarrier_4 : SmoothHypersurfacesProjectiveData → SubringCondition → CharZeroAlgebraicIndependent_4

@@ -226,7 +226,7 @@ theorem cardFactorial_12 : NumberFieldMatrixCondition_30 := by
     rw [Multiset.card_map] at hle
     have hc' : (Multiset.card m : ℝ) ≤
         ((Fintype.card ι).factorial * (T + 2) ^ Fintype.card ι : ℕ) := by exact_mod_cast hc
-    have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+    have argumentInProof_397 : Real.log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
       linarith
     refine hle.trans ?_

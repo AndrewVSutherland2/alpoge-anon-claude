@@ -169,7 +169,7 @@ theorem powPosOut_3 : ArithmeticFixedDegreeCondition_43 := by
       push_cast
       field_simp
     rw [hdivImpl, show δ * ((θ + 1) * p ^ m) = δ * (θ + 1) * p ^ m by ring] at hP1
-    have hMvPolynomialEqZero_2 := (hS p K (m + 1) η S w).2.2.2.2.2.2.2 Unit (fun _ => u) c _ (fun _ => hu.1) hP1
+    have argumentInProof_415 := (hS p K (m + 1) η S w).2.2.2.2.2.2.2 Unit (fun _ => u) c _ (fun _ => hu.1) hP1
     obtain ⟨u₁', hRingHomNotMem, hIndex_7⟩ := hu.2
     have hIndex : u₁ = u₁' := by
       calc u₁ = u₁ * (u * u₁') := by rw [hRingHomNotMem, mul_one]
@@ -183,7 +183,7 @@ theorem powPosOut_3 : ArithmeticFixedDegreeCondition_43 := by
         u₁.coeff 0 ^ (δ * (θ + 1) * p ^ m) * (u.coeff 0 ^ (δ * (θ + 1) * p ^ m) *
           (ev K _ (aevalIdentityWittVector p m u₁ e δ ((θ + 1) * p ^ m + 1)) (monomial J 1)).coeff J') := by
       rw [← mul_assoc, ← mul_pow, mul_comm (u₁.coeff 0), hb0Impl, one_pow, one_mul]
-    have hAddIdentity_99 := (hS p K (m + 1) η S w).2.2.1 _ _ _ _ hb hMvPolynomialEqZero_2
+    have hAddIdentity_99 := (hS p K (m + 1) η S w).2.2.1 _ _ _ _ hb argumentInProof_415
     rw [← hM₁] at hAddIdentity_99
     have hFinsuppMembershipIdentity_2 := finsuppMembership_3 (m := m) (w := w) (C := c) hS Y
       (fun o a => by rw [hY]; exact hy _) I (ExpSpanBoundCondition J' I) fun b hb k => (hIndex_5 J' I b hb).2.1 k

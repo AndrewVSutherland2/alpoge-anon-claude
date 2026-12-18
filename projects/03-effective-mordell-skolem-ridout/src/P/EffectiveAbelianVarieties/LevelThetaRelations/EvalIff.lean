@@ -89,7 +89,7 @@ theorem existsFormProdNeZeroIff {L : Type} [Field L] [NumberField L] (z : Matrix
   have M₁ : (M : ℝ) ≠ 0 := Nat.cast_ne_zero.2 M₀
   obtain ⟨c, -, hc, -⟩ := z.pNeEval.cNePow h S.toLinearMap N hN hs fun l => by
     simpa only [nNeValuation, symEq, Int.cast_natCast, inv_smul_smul₀ M₁, LinearEquiv.coe_coe] using fix ((M : ℤ) • l)
-  have statement_eq_proof_type := (z.pNeEval.inlIdentityIffIntermediateField h M₀ κ).1 (funext fun b => by
+  have argumentInProof_159 := (z.pNeEval.inlIdentityIffIntermediateField h M₀ κ).1 (funext fun b => by
     simpa [ThetaCharacteristics.K.inlIdentity, algebraicIndependentEqZero, sym, oneIdentity, intermediateFieldInProof_3] using congrFun e b)
   have one (l) : κ * (c * ex (sym (S (nNeValuation M l)) (nNeValuation M l))) = 1 := by
     obtain ⟨b, hb⟩ := Function.ne_iff.1 (valuationIdentityNeZero z.pNeEval even_two two_ne_zero (nNeValuation M l))
@@ -111,7 +111,7 @@ theorem existsFormProdNeZeroIff {L : Type} [Field L] [NumberField L] (z : Matrix
     have e₂ := symIdentity_55 (S := S.toLinearMap) hs hm (wittVectorIdentity b) (v := (j : ℤ) • v) (by
       rw [LinearEquiv.coe_coe, evalIdentity, map_smul, hvImpl, symEq, Int.cast_natCast]
       module)
-    have e₃ : intermediateFieldInProof z.Ω (nNeValuation M _) = _ := statement_eq_proof_type (l + (2 * j : ℤ) • up b)
+    have e₃ : intermediateFieldInProof z.Ω (nNeValuation M _) = _ := argumentInProof_159 (l + (2 * j : ℤ) • up b)
     simp only [map_zero, algebraicIndependentEqZero, symEqZero, Complex.ofReal_zero, mul_zero, oneIdentity, one_mul, zero_add] at e₁
     rw [← nNeValuation, e₁, ← sum, e₂, ← mul_assoc] at e₃
     exact mul_right_cancel₀ hb (e₃.symm.trans (one_mul _).symm)
@@ -143,8 +143,8 @@ theorem evalIff_29 {L : Type} [Field L] [NumberField L] (i : L →+* ℂ) {y : C
     rw [← mul_div_assoc, ← e₁, intermediateFieldInProof_3, mul_div_cancel_left₀ _ (show phaseInProof_2 b ≠ 0 from valueNeZero _)]
   obtain ⟨κ, infinitePlaceInProof, e⟩ := hy
   obtain ⟨κ', hHy_4, e'⟩ := hy'
-  have statement_eq_proof_type : intermediateFieldInProof_3 M Ω = (κ / κ') • intermediateFieldInProof_3 M Ω' := by rw [null h e, null h' e', smul_smul, div_mul_cancel₀ _ hHy_4]
-  obtain ⟨T, hT⟩ := existsFormProdNeZeroIff ⟨Ω, i, _, h, ⟨ζ, hζ⟩, κ, infinitePlaceInProof, null h e⟩ M₀ h₄ hM h' statement_eq_proof_type
+  have argumentInProof_159 : intermediateFieldInProof_3 M Ω = (κ / κ') • intermediateFieldInProof_3 M Ω' := by rw [null h e, null h' e', smul_smul, div_mul_cancel₀ _ hHy_4]
+  obtain ⟨T, hT⟩ := existsFormProdNeZeroIff ⟨Ω, i, _, h, ⟨ζ, hζ⟩, κ, infinitePlaceInProof, null h e⟩ M₀ h₄ hM h' argumentInProof_159
   have key (a) : eval (expInProof_2 M Ω (mapsToIdentity Ω a)) G = 0 ↔ eval (expInProof_2 M Ω' (mapsToIdentity Ω' (T a))) G = 0 := by
     obtain ⟨d, d₀, hd⟩ := dNeValuationIdentity (M := M) h a
     obtain ⟨d', d₀', hd'⟩ := dNeValuationIdentity (M := M) h' (T a)

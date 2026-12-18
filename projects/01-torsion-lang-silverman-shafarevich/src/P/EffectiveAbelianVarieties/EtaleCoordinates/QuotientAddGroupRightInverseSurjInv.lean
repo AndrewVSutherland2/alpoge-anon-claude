@@ -121,7 +121,7 @@ theorem subringInProof_7.comapAlgebraMap_2 (h : subringInProof_7 A Ω j) (h' : s
     obtain ⟨y, y0Impl, e2⟩ := (em.inj _ _).2 w
     rw [← hP'] at e1
     exact ⟨x * y, mul_ne_zero x0 y0Impl, by rw [e1, e2, smul_smul]⟩
-  have z := subgroupRingAut.lEqZero sp em.finSuccEquivGtScalarColumnImage (L := N'.mulVecLin - (N * L⁻¹).mulVecLin) fun x w => by
+  have z := subgroupRingAut.lEqZero sp em.eventually_ne_zero (L := N'.mulVecLin - (N * L⁻¹).mulVecLin) fun x w => by
     rw [LinearMap.sub_apply, map_sub, mulVecLin_apply, mulVecLin_apply, ← hN _ x (qIdentity_6 k w),
       ← kf, AddMonoidHom.comp_apply, hμ, qIdentity_6 k (f.isOfFinAddOrder w), sub_self]
   obtain ⟨a, rfl⟩ := h.gEqInl Q

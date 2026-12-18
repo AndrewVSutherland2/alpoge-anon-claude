@@ -10,7 +10,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.WIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.AsIdealDvdDifferentIdeal
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField IsDedekindDomain IicPrimeCardCondition
 
@@ -19,7 +19,7 @@ noncomputable section
 private theorem heightOneSpectrumBound_6 (F : Type) [Field F] [NumberField F]
     (S : Set (HeightOneSpectrum (𝓞 F))) (x : ℝ) :
     {v ∈ S | (Ideal.absNorm v.asIdeal : ℝ) ≤ x}.Finite := by
-  apply (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
+  apply (DedekindZetaLogDeriv.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
   intro v hvImpl
   exact Nat.le_floor hvImpl.2
 
@@ -161,4 +161,4 @@ theorem hdWIdentity {C : ℝ} (hC : 0 ≤ C) (h : NumberFieldIsGaloisCondition_4
 
 end
 
-end DeductionImpl
+end ClassFieldTheory

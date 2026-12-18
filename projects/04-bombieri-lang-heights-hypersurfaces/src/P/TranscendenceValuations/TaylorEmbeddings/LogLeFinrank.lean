@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TaylorEmbeddings.Count
 import P.TranscendenceValuations.TaylorEmbeddings.FgTopIffAlgebraicClosure
 set_option autoImplicit false

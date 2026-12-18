@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.MatrixGt2
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 
 @[expose] public section
 
@@ -44,7 +44,7 @@ theorem existsNeZeroMatrix_10 (hH : NeZeroMeasurableConditionCondition) : ∃ (n
   obtain ⟨c, hc'⟩ := hc ce hce
   refine ⟨c, ?_⟩
   intro Θ B x w sc h η n m r σ₀ _ _ N' eq eq₂ q₃ _ k₀ a b D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em
-    h01Impl hAddSubgroupBound hAddNeZero_2 hBijectiveKerEqBy hLogEqBy_73 hHcases_3 sqrtInProof_31 hPowEqBy_34 hPowEqRpowNonneg_6 h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 memComplSingletonIff
+    h01Impl hAddSubgroupBound argumentInProof_400 hBijectiveKerEqBy hLogEqBy_73 hHcases_3 sqrtInProof_31 hPowEqBy_34 hPowEqRpowNonneg_6 h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 argumentInProof_436
     h21 memComplSingletonIff_2 h23 zModCastHom_3 memComplSingletonIff_5 memComplSingletonIff_7 memComplSingletonIff_3 pointsInProof_14 pointsInProof_17 hPowBound_74 h31 h32 famCondition_2 ltTransPolynomialIdentityLt dualCondition_5 pointsInProof_13 pointsInProof_16 coreCondition_54 s
   have hcard : (Fintype.card ((σ₀ × Fin N') × Fin (r + 1)) : ℝ) =
       Fintype.card ((σ₀ × Fin (r + 1)) × Fin N') := by
@@ -53,7 +53,7 @@ theorem existsNeZeroMatrix_10 (hH : NeZeroMeasurableConditionCondition) : ∃ (n
     ring
   rw [hcard]
   exact hc' Θ B x w sc h η n m r (σ₀ × Fin (r + 1)) N' eq eq₂ q₃ k₀ a b D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em
-    ⟨h01Impl, hAddSubgroupBound, hAddNeZero_2, hBijectiveKerEqBy, hLogEqBy_73, hHcases_3, sqrtInProof_31, hPowEqBy_34, hPowEqRpowNonneg_6, h10Impl, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, memComplSingletonIff, h21, memComplSingletonIff_2,
+    ⟨h01Impl, hAddSubgroupBound, argumentInProof_400, hBijectiveKerEqBy, hLogEqBy_73, hHcases_3, sqrtInProof_31, hPowEqBy_34, hPowEqRpowNonneg_6, h10Impl, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, argumentInProof_436, h21, memComplSingletonIff_2,
       ⟨(h23.some, 0)⟩, zModCastHom_3, memComplSingletonIff_5, memComplSingletonIff_7, memComplSingletonIff_3, pointsInProof_14, pointsInProof_17, hPowBound_74, h31, h32, famCondition_2, ltTransPolynomialIdentityLt, dualCondition_5, pointsInProof_13, pointsInProof_16, coreCondition_54⟩ s
 
 end ArtinLSeries.RampProfiles.NEqSqrtTheory

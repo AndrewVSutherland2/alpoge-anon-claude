@@ -38,7 +38,7 @@ private theorem natDegreeEqOne {A B : F[X]} {n : ℕ} (hA : A.natDegree ≤ n)
     have h₀ := congr_arg (coeff · 0) huv
     simp only [Polynomial.coeff_add, Polynomial.coeff_mul_C, Polynomial.coeff_one_zero] at h₀
     rw [← Polynomial.C_mul, ← Polynomial.C_mul, ← Polynomial.C_add, h₀, Polynomial.C_1]
-  · obtain ⟨u, v, huv, hu, hvImpl⟩ := Corollaries.HeightOneSpectrumIsDedekindDomainTheory.natDegreeLeMaxLeft F A B _ h hn rfl
+  · obtain ⟨u, v, huv, hu, hvImpl⟩ := Corollaries.RationalDistanceHeights.natDegreeLeMaxLeft F A B _ h hn rfl
     have := max_le hA hB
     exact ⟨u, v, hu.trans (by omega), hvImpl.trans (by omega), huv⟩
 
@@ -66,7 +66,7 @@ private theorem homogenizeInProof {b n : ℕ} {u : Polynomial F} (hn : n ≤ b)
   · rw [valueEqZero_19]
     exact Nat.cast_nonneg b
 
-private theorem mvPolynomialEqPow_24 {G : ℕ → ℕ} (hG : ValuationCondition G) (hD : NumberFieldMvPolynomialCondition_87)
+private theorem mvPolynomialEqPow_24 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hD : NumberFieldMvPolynomialCondition_87)
     (hC : NumberFieldOpensConditionCondition G) {g d : ℕ} (f : FormMvPolynomialHomogeneousFormData F d) (hf : FormCondition_2 g f) :
     ∃ q : Fin 2 → MvPolynomial (Fin 2) F,
       (∀ j, (q j).IsHomogeneous (d - 1) ∧ TotalDegreeCoeffCondition_2 (G g) (q j)) ∧
@@ -78,7 +78,7 @@ private theorem mvPolynomialEqPow_24 {G : ℕ → ℕ} (hG : ValuationCondition 
     (isCoprimeAeval f (c := ![Polynomial.X, 1]) (k := 1) rfl)
   obtain ⟨u, v, hu, hvImpl, hubImpl, hvb, huv⟩ :=
     hC g (d - 1) F _ _ 1 (by have := hf.1; omega) hA hB (opensConditionPolynomial g) ⟨u₀, v₀, minimalPeriodInProof, hv₀, h₀⟩
-  have hn : d - 1 ≤ G g := by have := hf.1; have := hG.valuationStrictBound_2 g; omega
+  have hn : d - 1 ≤ G g := by have := hf.1; have := hG.lt_apply g; omega
   refine ⟨![u.homogenize (d - 1), v.homogenize (d - 1)], fun j => ?_, ?_⟩
   · fin_cases j
     · exact ⟨Polynomial.isHomogeneous_homogenize u, homogenizeInProof hn hubImpl⟩

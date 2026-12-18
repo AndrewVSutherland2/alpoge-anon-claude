@@ -1,5 +1,5 @@
 import Statements.FourTermMixedExponents
-import P.DiophantineApplications.PlaneOcticHeights.MixedExponentBounds
+import P.DiophantineApplications.PlaneOcticHeights.DoubleJumpBound
 
 namespace FourTermMixedExponentsProof
 
@@ -9,6 +9,6 @@ theorem isNondegenerateZeroSum_agree :
 theorem theoremProved : FourTermMixedExponents.Statement := by
   unfold FourTermMixedExponents.Statement
   rw [isNondegenerateZeroSum_agree]
-  exact @Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le
+  exact @Arithmetic.FourTermHeightBounds.fourTermMixedExponents_natAbs_le
 
 end FourTermMixedExponentsProof

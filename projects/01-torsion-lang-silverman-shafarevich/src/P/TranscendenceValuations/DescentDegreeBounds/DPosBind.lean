@@ -44,9 +44,9 @@ theorem ht : matrixInProof_38 (k := AlgebraicClosureCarrier) @affineHeightImpl w
     obtain ⟨L, _, _, j, A, v, u, rfl⟩ := ProjectiveDynamics.X.existsNumberField_6 (fun p : β × κ => R (s p.1) p.2) v
     have r : ∀ b, R (s b) = j ∘ fun c => A (b, c) := fun b => funext fun c => congrFun u (b, c)
     have d : ∀ b w, R (s b) ⬝ᵥ j ∘ w = j ((fun c => A (b, c)) ⬝ᵥ w) := fun b w => by rw [r, j.map_dotProduct]
-    obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ProjectiveDynamics.small (fun b c => A (b, c)) J0Impl (fun b => (affineHeightEqLogHeight_2 j _).ge.trans (r b ▸ a (s b))) LinearMap.id
+    obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ProjectiveDynamics.small (fun b c => A (b, c)) J0Impl (fun b => (affineHeightEqLogHeight_2 j _).ge.trans (r b ▸ a (s b))) LinearMap.id
       ⟨v, fun x => v0 (funext fun c => (map_eq_zero j).2 (congrFun x c)), fun b => (map_eq_zero j).1 ((d b v).symm.trans (z _))⟩
-    refine ⟨j ∘ w, fun x => finsuppStrictBound (funext fun c => (map_eq_zero j).1 (congrFun x c)), fun l => ?_, (affineHeightEqLogHeight_2 j w).trans_le w2Impl⟩
+    refine ⟨j ∘ w, fun x => argumentInProof_399 (funext fun c => (map_eq_zero j).1 (congrFun x c)), fun l => ?_, (affineHeightEqLogHeight_2 j w).trans_le w2Impl⟩
     have : R l ∈ Submodule.span AlgebraicClosureCarrier (Set.range (R ∘ s)) := e ▸ Submodule.subset_span ⟨l, rfl⟩
     generalize R l = y at this
     induction this using Submodule.span_induction with

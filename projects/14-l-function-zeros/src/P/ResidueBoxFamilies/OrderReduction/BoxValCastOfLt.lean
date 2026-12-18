@@ -33,14 +33,14 @@ structure mvPolynomialInProof_2 (sc : UltrafilterTendstoAtTopRepData) (h η : �
   good : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)
   y : FamImpl w (Box q)
   rat : RationalPointInProof y R D o
-  isOpenMemTarget : CondSuccCondition y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (ε * Real.sqrt (Fintype.card σ))
+  isOpenMemTarget : CondSuccCondition y (FamImpl.pi fun α => (ζ α).toFamImpl) (ε * Real.sqrt (Fintype.card σ))
 
 variable {w}
 
 def BGtIsAdmissibleSubData (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) {q : σ → ℕ} [∀ α, NeZero (q α)] (y : FamImpl w (Box q)) (P₁ : σ → MatrixInProof)
     (q₁ : σ → ℕ) [∀ α, NeZero (q₁ α)] (δ₁ : ℝ) : Prop :=
   ∀ J : ∀ α, w.AtTopMeasureCondition sc (q₁ α) ((P₁ α).of_applyInProof h η),
-    Le zMod_2 y (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))
+    Le zMod_2 y (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))
 
 namespace InjectiveElimCondition
 
@@ -168,14 +168,14 @@ def boxInProof_4 {q' : σ → ℕ} (X : Box q') : Box q' := fun α => if e.BoxCo
 def mvPowerSeries_5 {q' : σ → ℕ} (X : Box q') : Box q' := fun α => if e.BoxCondition_3 α then X α else 0
 
 def famBox_2 [∀ α, NeZero (q α)] (v : ℤ) (y : FamImpl w (Box q)) : FamImpl w (Box q) :=
-  distDistBound 1 (e.boxInProof_7 v) (comapSubmodule (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y)
+  distDistBound 1 (e.boxInProof_7 v) (comap (e.boxShearEquiv v) (e.submoduleCondition_3 v) y)
 
 def famBox_7 [∀ α, NeZero (q α)] {k : ℕ} {ν : Fin k → ℤ} (hν : Function.Injective ν) (wi : ℤ) (t : ℝ≥0)
     (R : ℕ) {a : ℕ} (ha : e.SignIdentityWittVectorCondition a q) [∀ α, NeZero (e.matrixInProof_10 a q α)] (y : FamImpl w (Box q)) :
     FamImpl w (Box (e.matrixInProof_10 a q)) :=
   toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5
     (distDistBound 1 (e.boxInProof_6 a wi)
-      (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
+      (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
         (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v => e.famBox_2 (ν v) y)))
 
 def existsMatrixTrace (h η lam : ℝ) (k : ℤ) : ℝ≥0 := Real.toNNReal (h * Real.exp ((k + 1) * η) / lam)

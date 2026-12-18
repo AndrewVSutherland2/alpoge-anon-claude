@@ -115,17 +115,17 @@ theorem leAntisymmHgEq (hg : g.det ≠ 0) (hg' : g'.det ≠ 0) (h : g' 0 0 * g 0
     existsIdealMvPolynomial g' z R e = existsIdealMvPolynomial g z R e :=
   le_antisymm (zModBound_2 hg h) (zModBound_2 hg' (by linear_combination -h))
 
-theorem comapSubmoduleIdentity_80 (hγ : γ.det ≠ 0) : (existsIdealMvPolynomial (g * γ) z R e).comap (symPowMatrix γ e) = existsIdealMvPolynomial g z R e := by
+theorem comapIdentity_80 (hγ : γ.det ≠ 0) : (existsIdealMvPolynomial (g * γ) z R e).comap (symPowMatrix γ e) = existsIdealMvPolynomial g z R e := by
   have hu : IsUnit (symPowMatrix γ e).det := isUnit_iff_ne_zero.2 (matrixNeZero_2 hγ e)
   unfold existsIdealMvPolynomial
   rw [matrixIdentity_16, ← SubmoduleSystem.Sub.hIdentity,
-    SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ hu) (Matrix.nonsing_inv_mul _ hu),
+    SubmoduleSystem.Sub.comapIdentity (Matrix.mul_nonsing_inv _ hu) (Matrix.nonsing_inv_mul _ hu),
     SubmoduleSystem.Sub.comapEqV, Matrix.nonsing_inv_mul _ hu, SubmoduleSystem.Sub.comapIffValuation_4]
 
-theorem comapSubmoduleIdentity_54 (hz : IsIntegerStepWithin z R) (he : 2 * R ≤ e) :
+theorem comapIdentity_54 (hz : IsIntegerStepWithin z R) (he : 2 * R ≤ e) :
     aevalEqZero_4 z R e = (mulEqPrime z R).comap (trunc K (2 * R) e) := by
   ext x
-  rw [truncEqSel he, SubmoduleSystem.Sub.comapSubmoduleIff_2, mulEqPrime, iffEquivIdentity, aevalEqZero_4, iffEquivIdentity]
+  rw [truncEqSel he, SubmoduleSystem.Sub.comapIff_2, mulEqPrime, iffEquivIdentity, aevalEqZero_4, iffEquivIdentity]
   refine ⟨fun hx i => by simpa using hx (i.castLE he), fun hx j => ?_⟩
   by_cases hj : (j : ℕ) < 2 * R
   · simpa using hx ⟨j, hj⟩
@@ -135,7 +135,7 @@ theorem comapSubmoduleIdentity_54 (hz : IsIntegerStepWithin z R) (he : 2 * R ≤
     rw [htop]
     trivial
 
-theorem comapSubmoduleIdentity_38 {a c : K} (hc : c ≠ 0) (hg : g.det ≠ 0) (h : g 0 = ![c, -a])
+theorem comapIdentity_38 {a c : K} (hc : c ≠ 0) (hg : g.det ≠ 0) (h : g 0 = ![c, -a])
     (hz : IsIntegerStepWithin z R) (he : 2 * R ≤ e) :
     existsIdealMvPolynomial g z R e = (mulEqPrime z R).comap (aevalIdentity_10 a c (2 * R) e) := by
   have hγ : (!![1, a; 0, c] : Matrix (Fin 2) (Fin 2) K).det ≠ 0 := by
@@ -143,8 +143,8 @@ theorem comapSubmoduleIdentity_38 {a c : K} (hc : c ≠ 0) (hg : g.det ≠ 0) (h
   have h0 : (g * !![1, a; 0, c]) 0 1 = 0 := by
     simp [Matrix.mul_apply, Fin.sum_univ_two, h, mul_comm]
   have hdetImpl : (g * !![1, a; 0, c]).det ≠ 0 := by simpa [Matrix.det_mul] using mul_ne_zero hg hγ
-  rw [aevalIdentity_10, ← comapSubmoduleIdentity_80 (g := g) hγ, leAntisymmHgEq (g := 1) (by simp) hdetImpl (by rw [h0]; simp),
-    submoduleSystemSubEq_2, comapSubmoduleIdentity_54 hz he, SubmoduleSystem.Sub.comapEqV]
+  rw [aevalIdentity_10, ← comapIdentity_80 (g := g) hγ, leAntisymmHgEq (g := 1) (by simp) hdetImpl (by rw [h0]; simp),
+    submoduleSystemSubEq_2, comapIdentity_54 hz he, SubmoduleSystem.Sub.comapEqV]
 
 variable {k : ℕ} {D D' : Data M k}
 

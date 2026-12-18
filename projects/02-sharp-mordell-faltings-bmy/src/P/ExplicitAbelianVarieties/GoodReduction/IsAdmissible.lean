@@ -1,5 +1,5 @@
 import P.ExplicitAbelianVarieties.GoodReduction.DimCondition
-import P.ExplicitAbelianVarieties.GoodReduction.ComapSubmodule2
+import P.ExplicitAbelianVarieties.GoodReduction.Comap2
 import P.ExplicitAbelianVarieties.SearchProcedure.Below
 import P.ExplicitAbelianVarieties.GoodReduction.ExistsEtaleChart
 import P.ExplicitAbelianVarieties.GoodReduction.SymCondition
@@ -19,7 +19,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D]
     {G : D → E ⧸ Λ} (periodic : ∀ z, ∀ v ∈ Δ, G (z + v) = G z)
     (lift : ∀ w, ∃ P : D → E, AnalyticAt ℂ P w ∧ ∀ᶠ z in 𝓝 w, G z = P z) :
     ∃ T : D →L[ℂ] E, ∀ z, G z = G 0 + T z := by
-  have statement_eq_proof_type {P Q : D → E} {w} (countablePolynomial : ContinuousAt P w) (countableAlgebraicNumbers : ContinuousAt Q w) (hP : ∀ᶠ z in 𝓝 w,
+  have argumentInProof_159 {P Q : D → E} {w} (countablePolynomial : ContinuousAt P w) (countableAlgebraicNumbers : ContinuousAt Q w) (hP : ∀ᶠ z in 𝓝 w,
     G z = P z)
       (hQ : ∀ᶠ z in 𝓝 w, G z = Q z) : fderiv ℂ P w = fderiv ℂ Q w := by
     have m : ∀ᶠ z in 𝓝 w, P z - Q z ∈ Λ :=
@@ -32,7 +32,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D]
   choose P depInProof_5 hP using lift
   have isOpenMemTarget (w) : (fun z => fderiv ℂ (P z) z) =ᶠ[𝓝 w] fderiv ℂ (P w) := by
     filter_upwards [(depInProof_5 w).eventually_analyticAt, (hP w).eventually_nhds] with z z₁ z₂
-    exact statement_eq_proof_type (depInProof_5 z).continuousAt z₁.continuousAt (hP z) z₂
+    exact argumentInProof_159 (depInProof_5 z).continuousAt z₁.continuousAt (hP z) z₂
   have d : Differentiable ℂ fun z => fderiv ℂ (P z) z := fun w =>
     (depInProof_5 w).fderiv.differentiableAt.congr_of_eventuallyEq (isOpenMemTarget w)
   obtain ⟨T, hT⟩ :=
@@ -41,7 +41,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D]
     obtain ⟨w, hw, m⟩ := cover z
     obtain ⟨v, rfl⟩ : ∃ v, z = w + v := ⟨z - w, by abel⟩
     have c : ContinuousAt (fun x => x + v) w := by fun_prop
-    refine ⟨w, hw, (statement_eq_proof_type (depInProof_5 w).continuousAt ((depInProof_5 _).continuousAt.comp c) (hP w) ?_).trans
+    refine ⟨w, hw, (argumentInProof_159 (depInProof_5 w).continuousAt ((depInProof_5 _).continuousAt.comp c) (hP w) ?_).trans
       (fderiv_comp_add_right v)⟩
     exact (c.eventually (hP (w + v))).mono fun x e => (periodic x v (by
       simpa using m)).symm.trans e))
@@ -64,7 +64,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D]
 variable {g : ℕ} {ι : Type} [Fintype ι] {e : algebraicClosureInProof →+* ℂ} {Λ : AddSubgroup (Fin g → ℂ)}
   {f : (Fin g → ℂ) → ι → ℂ} {σ : RingAut ℂ}
 
-private theorem subIff_65 (h : SiegelAlgebraMapCondition e Λ f) {z z' w : Fin g →
+private theorem subIff_65 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {z z' w : Fin g →
     ℂ} (a : ExplicitBoundsCondition_8 f σ z w) : ExplicitBoundsCondition_8 f σ z' w ↔ z' - z ∈ Λ := by
   obtain ⟨c, a⟩ := a
   have c₀ := cNeZero_3 h a
@@ -74,7 +74,7 @@ private theorem subIff_65 (h : SiegelAlgebraMapCondition e Λ f) {z z' w : Fin g
     fun ⟨b, k⟩ => ⟨σ b * c, funext fun i => by simp [k, a', mul_assoc]⟩⟩
   simp [a', ← mul_assoc, c₀]
 
-theorem analyticAtIdentity_14 (h : SiegelAlgebraMapCondition e Λ f) {Z W : (Fin g → ℂ) → Fin g →
+theorem analyticAtIdentity_14 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {Z W : (Fin g → ℂ) → Fin g →
     ℂ} (hZImpl : ∀ w, ExplicitBoundsCondition_8 f σ (Z w) w)
     (hW : ∀ z, ExplicitBoundsCondition_8 f σ z (W z)) (y : Fin 2 → Fin g → ℂ) :
       ∃ P : _ → Fin g → ℂ, AnalyticAt ℂ P y ∧
@@ -118,7 +118,7 @@ theorem analyticAtIdentity_14 (h : SiegelAlgebraMapCondition e Λ f) {Z W : (Fin
   rw [mul_smul, Function.comp_apply, ← k ⟨_, b, hb⟩, hb,
     inv_smul_smul₀ (left_ne_zero_of_smul (hb.symm.trans_ne x₀))]
 
-theorem existsFinrankBoundLaw (h : SiegelAlgebraMapCondition e Λ f) (finrankBound_4 : ∀ z, ∃ w,
+theorem existsFinrankBoundLaw (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) (finrankBound_4 : ∀ z, ∃ w,
     ExplicitBoundsCondition_8 f σ z w) (gEqInl : ∀ w, ∃ z, ExplicitBoundsCondition_8 f σ z w)
     (origin : ExplicitBoundsCondition_8 f σ 0 0) : ∃ φ : _ ⧸ Λ →+ _ ⧸ Λ, ExplicitBoundsCondition_6 f σ φ := by
   refine existsAddMonoidHomMk_3 h finrankBound_4 (fun z w z' w' a a' => ?_) fun _ _ => id
@@ -172,7 +172,7 @@ theorem algebraicNumbersIff_3 (K : intermediateFieldInProof_5) [NumberField K] {
         ∀ (P : AlgebraMapCarrier_2 A) (y : Fin m → AlgebraicClosureCarrier) (s : explicitBoundsDimCondition K),
           c.AevalIdentityCondition P.specInProof_2 y →
           (s • P = P ↔ ∀ i j, s.1 (y i / y j) = y i / y j) := by
-  have tor : SiegelAlgebraMapCondition e Λ f := ⟨h.1, h.2, h.4, h.3, h.5, fun z n n₀ k =>
+  have tor : IsProjectiveEmbeddingWithAlgTorsion e Λ f := ⟨h.1, h.2, h.4, h.3, h.5, fun z n n₀ k =>
     (alg n z n₀ k).elim fun y ⟨c, _, q⟩ => ⟨c, y, q⟩⟩
   obtain ⟨B, c, u, hu⟩ := tor.existsAlgebraMapAlgebraicNumbers K fun σ hσ => by
     let τ : subgroupRingAut_2 (e '' K) := ⟨σ, by rintro _ ⟨x, hx, rfl⟩; exact hσ x hx⟩

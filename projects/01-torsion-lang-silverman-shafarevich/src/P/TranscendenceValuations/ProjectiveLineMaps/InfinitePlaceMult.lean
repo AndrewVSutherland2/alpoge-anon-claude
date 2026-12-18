@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ProjectiveLineMaps.ExpBound
 set_option autoImplicit false
 
 noncomputable section
-namespace ProjectiveLineDynamics.SchemeSettingImpl
+namespace ProjectiveLineDynamics.PairedDifferenceHeights
 open Finset Real NumberField Height Module Filter
 
 variable {F : Type} [Field F] [NumberField F] {r m : ℕ}
@@ -157,4 +157,4 @@ theorem logHeightBound_27 (hr : 2 ≤ r) (τ₁ : Fin r ⊕ Fin r ≃ Fin (m + 3
   rw [← hq, logHeight₁_eq_logHeight, h, logHeight_smul_eq_logHeight _ (inv_ne_zero (inlInrNeZero_2 hy τ'))]
   exact logHeight_comp_le _ _
 
-end ProjectiveLineDynamics.SchemeSettingImpl
+end ProjectiveLineDynamics.PairedDifferenceHeights

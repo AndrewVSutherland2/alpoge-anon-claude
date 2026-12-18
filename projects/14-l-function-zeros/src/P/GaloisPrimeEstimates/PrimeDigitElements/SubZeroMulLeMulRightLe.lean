@@ -5,13 +5,13 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.Small
 
 open scoped BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory
 open ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] {D : Type} [Fintype D] [DecidableEq D]
 
 theorem logLePow_41 {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (G : BasisPrimesNeZeroData b c) {M : ℕ} {T d : ℝ} (hTBound_2 : 100 ≤ T)
-    (hn : (G.n : ℝ) ≤ T + 1) (hd : 0 ≤ d) (hM : G.M 0 ≤ M) (hQR : G.MatrixTraceCondition ≤ G.B₀) (differentiableOnEqExp : d * Real.log M ≤ T) :
+    (hn : (G.n : ℝ) ≤ T + 1) (hd : 0 ≤ d) (hM : G.M 0 ≤ M) (hQR : G.MatrixTraceCondition ≤ G.B₀) (argumentInProof_397 : d * Real.log M ≤ T) :
     ((G.n : ℝ) + 2) * d * Real.log ((G.S * G.u * G.B₀ * G.MatrixTraceCondition : ℕ) : ℝ) ≤ T ^ 20 := by
   have coefficientNormInProof : 1 ≤ T := by linarith
   have hMBound_8 : G.B₀ ≤ M := (Nat.le_mul_of_pos_left _ (pow_pos G.q₀.2.pos _)).trans hM
@@ -32,7 +32,7 @@ theorem logLePow_41 {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (G : BasisPrimes
     rw [Real.log_pow]
     norm_num
   have h6Impl := mul_le_mul_of_nonneg_left hl hd
-  have h7 : d * (3 * Real.log (M : ℝ)) ≤ 3 * T := by linarith only [differentiableOnEqExp]
+  have h7 : d * (3 * Real.log (M : ℝ)) ≤ 3 * T := by linarith only [argumentInProof_397]
   have h8Impl : (G.n : ℝ) + 2 ≤ 2 * T := by linarith only [hn, hTBound_2]
   have h9Impl : 0 ≤ d * Real.log ((G.S * G.u * G.B₀ * G.MatrixTraceCondition : ℕ) : ℝ) := by
     have : (1 : ℝ) ≤ ((G.S * G.u * G.B₀ * G.MatrixTraceCondition : ℕ) : ℝ) := by exact_mod_cast hx0
@@ -62,4 +62,4 @@ theorem subZeroMulLeMulRightLe {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (G : 
   simp only [BasisPrimesNeZeroData.M, Nat.sub_zero]
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right G.q₀.2.pos (Nat.mul_le_mul_left _ (Nat.sub_le _ _)))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory

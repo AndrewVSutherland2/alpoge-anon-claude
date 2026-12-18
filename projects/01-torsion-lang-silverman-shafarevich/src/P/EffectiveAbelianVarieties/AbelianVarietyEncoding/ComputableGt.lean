@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.BoundedDegree
+import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.AbelianSearchBounds
 
 namespace ExplicitAbelianVarieties.AckCondition
 
@@ -113,7 +113,7 @@ include hn
 @[fun_prop] theorem computableGt_113 (hk : Computable k) :
     Computable fun a => factorialTowerConst_2 (b a) (n a) (S a) (k a) := by
   have u : Computable fun B => B * 2 ^ B + 2 + (B * B + (B * 2 ^ B + 2)) + 1 + ackCondition B := by fun_prop
-  have v : Computable fun x : ℕ × ℕ => x.2 + 3 ^ (towerConstImpl x.2 * (x.1 * x.1.factorial + x.1 + 1)) := by fun_prop
+  have v : Computable fun x : ℕ × ℕ => x.2 + 3 ^ (discrBoundConst x.2 * (x.1 * x.1.factorial + x.1 + 1)) := by fun_prop
   have d : Computable fun a => (((16 * k a) ^ 2) ^ (2 * b a)).factorial * b a + (16 * k a) ^ 2 := by fun_prop
   have w : Computable fun a => factorialInProof_44 (b a) (S a) (k a) + (b a + b a + 1 + k a) := by fun_prop
   simpa only [factorialTowerConst_2] using u.comp (AlgebraicNumberSetting.affineHeightIdeal.add (AlgebraicNumberSetting.affineHeightIdeal.add (v.comp (hn.pair d))

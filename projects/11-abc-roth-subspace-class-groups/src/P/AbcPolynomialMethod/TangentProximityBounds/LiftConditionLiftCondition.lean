@@ -21,12 +21,12 @@ def MvPolynomialCardCondition_54 (G : ℕ → ℕ) : Prop :=
             S'.ArithmeticEffectiveFormCondition_9 c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card
 
 def ArithmeticEffectiveFormCondition_37 : Prop :=
-  ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' → Arithmetic.V.EffectiveForm.NumberFieldCardCondition_2 G → PrimeSubmoduleCondition_4 G → MvPolynomialCardCondition_54 G'
+  ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' → Arithmetic.V.EffectiveForm.NumberFieldCardCondition_2 G → PrimeSubmoduleCondition_4 G → MvPolynomialCardCondition_54 G'
 
 def LiftConditionLiftCondition : Prop :=
-  ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' → MvPolynomialCardCondition_54 G → MvPolynomialCardCondition_49 G'
+  ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' → MvPolynomialCardCondition_54 G → MvPolynomialCardCondition_49 G'
 
-theorem stepFinal (bGt : Arithmetic.V.EffectiveForm.ValuationConditionJumpCondition) (level : ArithmeticEffectiveFormCondition_37)
+theorem stepFinal (bGt : Arithmetic.V.EffectiveForm.GrowthIterationLaws) (level : ArithmeticEffectiveFormCondition_37)
     (final : LiftConditionLiftCondition) :
     ArithmeticEffectiveFormCondition_20 :=
   fun G _ h next step => final _ _ ((bGt G h.1).2.2.2.2.2.2.2.2.2.2 1 _ h).2

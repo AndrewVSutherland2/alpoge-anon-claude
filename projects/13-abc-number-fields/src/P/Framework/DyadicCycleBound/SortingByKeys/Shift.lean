@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.Sorted
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -39,10 +39,10 @@ def shift (e : J ≃ Fin n) (m : ℕ) (ι : ℕ → zMod T) : J ⊕ J' → zMod 
 lemma distBoundLeRange (e : J ≃ Fin n) {m : ℕ} (hm : 0 < m) (ι : ℕ → zMod T) (c : zMod T × J → Option (Fin b) → F)
     (k : zMod T → J → Option (Fin b) → F) (φ : zMod T → J → Option (J ⊕ J'))
     (hφ : ∀ g, MatrixAlgCondition (k g) (fun a => c (g, a)) (φ g)) (hk : ∀ g, SCondition e (k g)) (γ : Fin b → F) (g : zMod T) :
-    m * distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = arithmeticActionImpl γ) ≤
-      ∑ j ∈ range m, distBound_5 (k (g - ι j) · = arithmeticActionImpl γ) + m * m := by
-  have h1 : distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = arithmeticActionImpl γ) ≤
-      ∑ j ∈ range m, distBound_5 fun s => k (g - ι j) s = arithmeticActionImpl γ ∧ (e s : ℕ) % m = j := by
+    m * distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = optionElimOne γ) ≤
+      ∑ j ∈ range m, distBound_5 (k (g - ι j) · = optionElimOne γ) + m * m := by
+  have h1 : distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = optionElimOne γ) ≤
+      ∑ j ∈ range m, distBound_5 fun s => k (g - ι j) s = optionElimOne γ ∧ (e s : ℕ) % m = j := by
     simp only [← distBoundIdentity_9]
     refine (card_le_card fun s hs => ?_).trans card_biUnion_le
     have hs := (mem_filter.1 hs).2
@@ -53,7 +53,7 @@ lemma distBoundLeRange (e : J ≃ Fin n) {m : ℕ} (hm : 0 < m) (ι : ℕ → zM
     rw [show g - ι (e s % m) = o.1 from (eq_sub_of_add_eq e2).symm, ← ((hφ o.1).key _ _ e1).1, hs]
   refine (Nat.mul_le_mul_left m h1).trans ?_
   rw [mul_sum]
-  refine (sum_le_sum fun j _ => (hk (g - ι j)).injectiveGt (arithmeticActionImpl γ) m j).trans (by simp [sum_add_distrib])
+  refine (sum_le_sum fun j _ => (hk (g - ι j)).injectiveGt (optionElimOne γ) m j).trans (by simp [sum_add_distrib])
 
 lemma addBound_162 {G : Type} [Fintype G] [AddCommGroup G] {m₁ m₂ p : ℕ} (h₁ : 0 < m₁) (h₂ : 0 < m₂) (ι₁ ι₂ : ℕ → G)
     (hι : ∀ i < m₁, ∀ j < m₂, ∀ i' < m₁, ∀ j' < m₂, ι₁ i + ι₂ j = ι₁ i' + ι₂ j' → i = i' ∧ j = j')
@@ -81,4 +81,4 @@ lemma iIdentity_2 {T₁ T₂ : ℕ} (h : T₁ + T₂ = T) : ∃ ι₁ ι₂ : �
     exact congrArg normedFieldEqNorm (funext fun t => by simpa using congrFun e (t.natAdd T₁))
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

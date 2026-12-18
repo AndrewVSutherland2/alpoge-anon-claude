@@ -1,7 +1,7 @@
 module
 
 public import P.LogMeasureWeights.ConePointApproximation.CardLeMatrix4
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 
 @[expose] public section
@@ -70,7 +70,7 @@ variable {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ
 
 open Classical in
 theorem rangeIoiLeMatrix_4 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0) (n : ℕ)
-    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ArtinLSeriesCondition_5 e st) (hle : ∀ α j μ, st α j μ ≤ 1)
+    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ProfilesInterlace e st) (hle : ∀ α j μ, st α j μ ≤ 1)
     {lo hi Lp : ℝ} (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) (hlo : 1 ≤ lo) (hlh : lo ≤ hi)
     (hhi : hi ≤ 19 / 10 * lo) (hs1 : ∀ α j μ, st α j μ ≠ 0 → 1 < μ ∧ μ < Lp)
     (P : Nat.Primes) [Fact (P : ℕ).Prime] (naturalInProof_35 : 7 ≤ (P : ℕ)) (hLp : Lp ≤ P)
@@ -127,7 +127,7 @@ theorem rangeIoiLeMatrix_4 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : Inje
       simp [f, InjectiveElimCondition.up, InjectiveElimCondition.lo]
   have hMap_3 : IsUniformLocal fun o => ((fun π => E (e.up π) o), (fun π => E (e.lo π) o), (fun i => E (e (Sum.inr i)) o)) :=
     hE.comp (uniqueApplySymmApply (Equiv.ofBijective f hfb))
-  have key := cardLeMatrix_12 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement (n := n) (a := fun π => st (e.up π))
+  have key := cardLeMatrix_12 (w.sys P naturalInProof_35) w.window_spec (n := n) (a := fun π => st (e.up π))
     (c := fun π => st (e.lo π)) (d := fun i => st (e (Sum.inr i))) (fun π => hst _) (fun π => hst _)
     (fun i => hst _) (fun π m μ _ => ⟨(onePoint_33 π m μ).1, (onePoint_33 π m μ).2.1⟩) (fun π m μ => (onePoint_33 π m μ).2.2.1)
     (lo := lo.toNNReal) (hi := hi.toNNReal) (by rw [← NNReal.coe_le_coe, hSubringMembershipIdentity]; simpa using hlo)
@@ -140,17 +140,17 @@ theorem rangeIoiLeMatrix_4 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : Inje
       obtain ⟨u, -, rfl⟩ := hvImpl
       exact hz u) _ hhs
   have hg : ∀ α, cardEqT (P : ℕ) n (st α) (st α) = rangeIoi n (st α) (st α) :=
-    fun α => coneIdentity_8 w.fueterPolyaConjectureStatement hLp (hs1 α) (hs1 α)
-  have transvectionInProof_6 : ∑ π, artinLSeries_11 (P : ℕ) n (st (e.up π)) (st (e.lo π)) +
+    fun α => coneIdentity_8 w.window_spec hLp (hs1 α) (hs1 α)
+  have transvectionInProof_6 : ∑ π, weightNormSqSum (P : ℕ) n (st (e.up π)) (st (e.lo π)) +
       ∑ i, cardEqT (P : ℕ) n (st (e (Sum.inr i))) (st (e (Sum.inr i))) = rangeIoi_4 n st := by
-    unfold rangeIoi_4 artinLSeries_11
+    unfold rangeIoi_4 weightNormSqSum
     simp only [hg]
     rw [← e.sum_comp, Fintype.sum_sum_type, Fintype.sum_prod_type]
     simp [Fin.sum_univ_two, InjectiveElimCondition.up, InjectiveElimCondition.lo]
   have torsionPoints : ∑ π, rangeMeasure_2 (P : ℕ) n (st (e.up π)) (st (e.lo π)) = rangeIoi_10 e n st := by
     unfold rangeIoi_10
     refine Finset.sum_congr rfl fun π _ => ?_
-    exact subIdentity_87 w.fueterPolyaConjectureStatement hLp (hst _).1 (hst _).1 (hle _) (hle _) (hs1 _) (hs1 _)
+    exact subIdentity_87 w.window_spec hLp (hst _).1 (hst _).1 (hle _) (hle _) (hs1 _) (hs1 _)
   rw [hcard, transvectionInProof_6, torsionPoints] at key
   exact key
 

@@ -227,9 +227,9 @@ theorem hfactPrime : ArithmeticVariantsCondition_93 := by
   have hLatticeEqBy_4 : IsPrimitiveRoot (⟨ζ, hIsPrimitiveRootEqMapOfInjective⟩ : L) p :=
     (IsPrimitiveRoot.map_iff_of_injective (f := L.val) Subtype.val_injective).mp hζ
   have := w.isMaximal
-  obtain ⟨⟨P, hP, hMvPolynomialEqZero_2⟩⟩ := (inferInstance : Nonempty (w.asIdeal.primesOver (𝓞 L)))
+  obtain ⟨⟨P, hP, argumentInProof_415⟩⟩ := (inferInstance : Nonempty (w.asIdeal.primesOver (𝓞 L)))
   let w' : HeightOneSpectrum (𝓞 L) := ⟨P, hP, Ideal.ne_bot_of_liesOver_of_ne_bot w.ne_bot P⟩
-  have hunder : w'.asIdeal.under (𝓞 F) = w.asIdeal := hMvPolynomialEqZero_2.over.symm
+  have hunder : w'.asIdeal.under (𝓞 F) = w.asIdeal := argumentInProof_415.over.symm
   have hpP : ((p : ℕ) : 𝓞 L) ∉ w'.asIdeal := fun hmem =>
     asIdealNotMem_9 w p hw (hunder ▸ Ideal.mem_comap.mpr (by simpa using hmem))
   let G := L ≃ₐ[F] L
@@ -281,7 +281,7 @@ theorem hfactPrime : ArithmeticVariantsCondition_93 := by
     rw [← IntermediateField.restrictNormalHom_ker, MonoidHom.mem_ker, hσ] at hMatrixZModEqAdd
     rw [hMatrixZModEqAdd, orderOf_one] at hx3
     exact absurd hx3 (by norm_num)
-  have hIsLocalRingEqBy : w'.asIdeal.LiesOver w.asIdeal := hMvPolynomialEqZero_2
+  have hIsLocalRingEqBy : w'.asIdeal.LiesOver w.asIdeal := argumentInProof_415
   have hBaseChangeEqAlgebraMap : (W.baseChange L).Δ = algebraMap F L W.Δ := by simp [WeierstrassCurve.baseChange]
   have hjL : jInv (W.baseChange L) = algebraMap F L (jInv W) := by
     simp [jInv, WeierstrassCurve.baseChange, map_div₀]

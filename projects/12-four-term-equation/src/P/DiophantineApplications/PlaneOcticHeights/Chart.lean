@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -307,7 +307,7 @@ theorem algebraMapIdentity_565 {k L : Type} [Field k] [Field L] [Algebra k L] (�
 theorem resultantIffRoots {k L : Type} [Field k] [CharZero k] [IsAlgClosed k] [Field L] [Algebra k L]
     {δ β γ σ : k} (hδ2 : δ ^ 2 = -2) (hβ : β ≠ 0) (hγ : γ ≠ 0) (hs : δ * σ ^ 2 = γ ^ 2)
     {a : Fin 4 → L} (hm : IsNonconstantTuple k a) (ha : IsOnQuadricPair δ β γ a) {n : ℕ}
-    {G : MvPolynomial (Fin 4) k} (hG : G.IsHomogeneous n) (hPolynomialEqZero_2 : MvPolynomial.aeval a G = 0)
+    {G : MvPolynomial (Fin 4) k} (hG : G.IsHomogeneous n) (argumentInProof_417 : MvPolynomial.aeval a G = 0)
     {x : Fin 4 → k} (hx : IsOnQuadricPair δ β γ x) (hx0 : x 0 - σ * x 1 ≠ 0) :
     MvPolynomial.eval x G = 0 := by
   have hδ : δ ≠ 0 := by
@@ -339,9 +339,9 @@ theorem resultantIffRoots {k L : Type} [Field k] [CharZero k] [IsAlgClosed k] [F
     linear_combination inv_mul_cancel₀ hc
   obtain ⟨hya, hra⟩ := chartImpl hδ hβ hσ h2 hs hκ ha' h1a
   have hHaIdentity : MvPolynomial.aeval ((a 0 - algebraMap k L σ * a 1)⁻¹ • a) G = 0 := by
-    rw [mvPolynomialIdentity_14 hG, hPolynomialEqZero_2, mul_zero]
-  have hMulEqZero_10 := hred L _ _ hra
-  rw [hya, hHaIdentity, mul_zero] at hMulEqZero_10
+    rw [mvPolynomialIdentity_14 hG, argumentInProof_417, mul_zero]
+  have argumentInProof_414 := hred L _ _ hra
+  rw [hya, hHaIdentity, mul_zero] at argumentInProof_414
   have hZImpl : Polynomial.aeval (algebraMap k L β * ((a 0 - algebraMap k L σ * a 1)⁻¹ • a) 2)
       (e ^ 2 * A β κ + B δ β κ * o ^ 2) = 0 := by
     simp only [map_add, map_mul, map_pow]
@@ -350,7 +350,7 @@ theorem resultantIffRoots {k L : Type} [Field k] [CharZero k] [IsAlgClosed k] [F
         ((a 0 - algebraMap k L σ * a 1)⁻¹ • a) 3 *
         Polynomial.aeval (algebraMap k L β * ((a 0 - algebraMap k L σ * a 1)⁻¹ • a) 2) o) *
         Polynomial.aeval (algebraMap k L β * ((a 0 - algebraMap k L σ * a 1)⁻¹ • a) 2) (A β κ) *
-        hMulEqZero_10 +
+        argumentInProof_414 +
       Polynomial.aeval (algebraMap k L β * ((a 0 - algebraMap k L σ * a 1)⁻¹ • a) 2) o ^ 2 *
         hra
   by_cases hz : e ^ 2 * A β κ + B δ β κ * o ^ 2 = 0
@@ -412,7 +412,7 @@ theorem resultantIffRoots {k L : Type} [Field k] [CharZero k] [IsAlgClosed k] [F
 theorem mvPolynomialEqZero_2 {k L : Type} [Field k] [CharZero k] [Field L] [Algebra k L] {δ β γ σ : k}
     (hδ : δ ≠ 0) (hβ : β ≠ 0) (hσ : σ ≠ 0) {x : Fin 4 → k} (hx : IsOnQuadricPair δ β γ x)
     (h0 : x 0 - σ * x 1 = 0) (h0Impl : x 0 - -σ * x 1 = 0) {a : Fin 4 → L} {n : ℕ}
-    {G : MvPolynomial (Fin 4) k} (hG : G.IsHomogeneous n) (hPolynomialEqZero_2 : MvPolynomial.aeval a G = 0) :
+    {G : MvPolynomial (Fin 4) k} (hG : G.IsHomogeneous n) (argumentInProof_417 : MvPolynomial.aeval a G = 0) :
     MvPolynomial.eval x G = 0 := by
   have hx1 : x 1 = 0 := by
     have h3 : (2 * σ) * x 1 = 0 := by linear_combination h0Impl - h0
@@ -436,7 +436,7 @@ theorem mvPolynomialEqZero_2 {k L : Type} [Field k] [CharZero k] [Field L] [Alge
     fin_cases i
     exacts [hx0, hx1, hz.1, hz.2]
   have hNormNonnegIdentity := mvPolynomialIdentity_14 hG (0 : L) a
-  rw [hPolynomialEqZero_2, mul_zero] at hNormNonnegIdentity
+  rw [argumentInProof_417, mul_zero] at hNormNonnegIdentity
   have hsmImpl : (0 : L) • a = algebraMap k L ∘ (fun _ : Fin 4 => (0 : k)) := by
     funext i
     simp
@@ -491,7 +491,7 @@ theorem hANe : CharZeroIsAlgClosedCondition_71 := by
     exact hANe.smulDefMapMul ha hx
   · intro hx
     simp only [homogeneousZeroLocus, Set.mem_ofPred_eq]
-    intro n G hG hPolynomialEqZero_2
+    intro n G hG argumentInProof_417
     obtain ⟨σ, hσ⟩ := IsAlgClosed.exists_pow_nat_eq (γ ^ 2 / δ) (n := 2) (by norm_num)
     have hs : δ * σ ^ 2 = γ ^ 2 := by rw [hσ, mul_div_cancel₀ _ hδ]
     have hs' : δ * (-σ) ^ 2 = γ ^ 2 := by rw [neg_sq]; exact hs
@@ -502,8 +502,8 @@ theorem hANe : CharZeroIsAlgClosedCondition_71 := by
       exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this
     by_cases h0 : x 0 - σ * x 1 = 0
     · by_cases h0Impl : x 0 - -σ * x 1 = 0
-      · exact hANe.mvPolynomialEqZero_2 hδ hβ algebraMapInProof_146 hx h0 h0Impl hG hPolynomialEqZero_2
-      · exact hANe.resultantIffRoots hδ2 hβ hγ hs' hm ha hG hPolynomialEqZero_2 hx h0Impl
-    · exact hANe.resultantIffRoots hδ2 hβ hγ hs hm ha hG hPolynomialEqZero_2 hx h0
+      · exact hANe.mvPolynomialEqZero_2 hδ hβ algebraMapInProof_146 hx h0 h0Impl hG argumentInProof_417
+      · exact hANe.resultantIffRoots hδ2 hβ hγ hs' hm ha hG argumentInProof_417 hx h0Impl
+    · exact hANe.resultantIffRoots hδ2 hβ hγ hs hm ha hG argumentInProof_417 hx h0
 
 end Arithmetic.PlaneOctic

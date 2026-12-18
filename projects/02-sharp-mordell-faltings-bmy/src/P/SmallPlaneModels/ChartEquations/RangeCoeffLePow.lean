@@ -12,7 +12,7 @@ open scoped Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 section Sets
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {α β : Type*} {Z W : Set α}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {α β : Type*} {Z W : Set α}
 
 private theorem encardBound_20 (s : Finset β) (U : β → Set α) :
     (⋃ l ∈ s, U l).encard ≤ ∑ l ∈ s, (U l).encard := by
@@ -25,27 +25,27 @@ private theorem encardBound_20 (s : Finset β) (U : β → Set α) :
 
 include hG
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLePow_2 {j : ℕ} (hZImpl : Z.encard ≤ (G^[i] b : ℕ)) (hij : i ≤ j) :
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.encardLePow_2 {j : ℕ} (hZImpl : Z.encard ≤ (G^[i] b : ℕ)) (hij : i ≤ j) :
     Z.encard ≤ (G^[j] b : ℕ) :=
-  hZImpl.trans (by exact_mod_cast hG.powLeSize hij le_rfl)
+  hZImpl.trans (by exact_mod_cast hG.iterate_mono hij le_rfl)
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLePow (hZImpl : Z.encard ≤ (G^[i] b : ℕ)) (hW : W.encard ≤ (G^[i] b : ℕ)) :
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.encardLePow (hZImpl : Z.encard ≤ (G^[i] b : ℕ)) (hW : W.encard ≤ (G^[i] b : ℕ)) :
     (Z ∪ W).encard ≤ (G^[i + 1] b : ℕ) := by
   calc (Z ∪ W).encard ≤ Z.encard + W.encard := Set.encard_union_le Z W
     _ ≤ ((G^[i] b + G^[i] b : ℕ) : ℕ∞) := by push_cast; exact add_le_add hZImpl hW
-    _ ≤ (G^[i + 1] b : ℕ) := by exact_mod_cast hG.add_memInProof le_rfl le_rfl
+    _ ≤ (G^[i + 1] b : ℕ) := by exact_mod_cast hG.add_le_iterate_succ le_rfl le_rfl
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.insertLePow (a : α) (hZImpl : Z.encard ≤ (G^[i] b : ℕ)) :
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.insertLePow (a : α) (hZImpl : Z.encard ≤ (G^[i] b : ℕ)) :
     (insert a Z).encard ≤ (G^[i + 1] b : ℕ) := by
   calc (insert a Z).encard ≤ Z.encard + 1 := Set.encard_insert_le Z a
     _ ≤ ((G^[i] b + 1 : ℕ) : ℕ∞) := by push_cast; exact add_le_add hZImpl le_rfl
     _ ≤ (G^[i + 1] b : ℕ) := by exact_mod_cast hG.succLeCastSucc le_rfl
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLePow_4 (a : α) : ({a} : Set α).encard ≤ (G^[i + 1] b : ℕ) := by
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.encardLePow_4 (a : α) : ({a} : Set α).encard ≤ (G^[i + 1] b : ℕ) := by
   rw [Set.encard_singleton]
   exact_mod_cast hG.logBound_2
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLePow_5 [Finite β] (hβ : Nat.card β ≤ G^[i] b) (u : β → α)
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.encardLePow_5 [Finite β] (hβ : Nat.card β ≤ G^[i] b) (u : β → α)
     (T : Set β) :
     (u '' T).encard ≤ (G^[i] b : ℕ) := by
   calc (u '' T).encard ≤ T.encard := Set.encard_image_le u T
@@ -53,12 +53,12 @@ theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLePow_5 [Fini
     _ = (Nat.card β : ℕ∞) := ENat.card_eq_coe_natCard β
     _ ≤ (G^[i] b : ℕ) := by exact_mod_cast hG.up hβ le_rfl
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.rangeLeG [Finite β] (hβ : Nat.card β ≤ G^[i] b) (u : β → α) :
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.rangeLeG [Finite β] (hβ : Nat.card β ≤ G^[i] b) (u : β → α) :
     (Set.range u).encard ≤ (G^[i] b : ℕ) := by
   rw [← Set.image_univ]
   exact hG.encardLePow_5 hβ u Set.univ
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLeCard [Finite β] (hβ : Nat.card β ≤ G^[i] b) {U : β → Set α}
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.encardLeCard [Finite β] (hβ : Nat.card β ≤ G^[i] b) {U : β → Set α}
     (hU : ∀ l, (U l).encard ≤ (G^[i] b : ℕ)) : (⋃ l, U l).encard ≤ (G^[i + 1] b : ℕ) := by
   have := Fintype.ofFinite β
   have hsub : (⋃ l, U l) ⊆ ⋃ l ∈ (Finset.univ : Finset β), U l := by simp
@@ -68,16 +68,16 @@ theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLeCard [Finit
         Finset.sum_le_card_nsmul _ _ _ fun l _ => hU l
     _ = ((Nat.card β * G^[i] b : ℕ) : ℕ∞) := by
         rw [Finset.card_univ, Fintype.card_eq_nat_card, nsmul_eq_mul]; push_cast; rfl
-    _ ≤ (G^[i + 1] b : ℕ) := by exact_mod_cast hG.mulLeMax hβ le_rfl
+    _ ≤ (G^[i + 1] b : ℕ) := by exact_mod_cast hG.mul_le_iterate_succ hβ le_rfl
 
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.encardLeCard_2 [Finite β] (hβ : Nat.card β ≤ G^[i] b) (T : Set β)
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.encardLeCard_2 [Finite β] (hβ : Nat.card β ≤ G^[i] b) (T : Set β)
     {U : β → Set α}
     (hU : ∀ l, (U l).encard ≤ (G^[i] b : ℕ)) : (⋃ l ∈ T, U l).encard ≤ (G^[i + 1] b : ℕ) :=
   (Set.encard_le_encard (Set.iUnion₂_subset fun l _ => Set.subset_iUnion U l)).trans (hG.encardLeCard hβ hU)
 
 end Sets
 
-variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 theorem ProjectiveVarietiesCondition_2.encardLePow_3 {q : R[X]} (hq : ν.starRingEndEqPadicAlgCl.size q ≤ G^[i] b) :

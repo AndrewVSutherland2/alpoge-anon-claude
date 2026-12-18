@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 public import P.ResidueBoxFamilies.CoefficientNets.DistLeMul
 public import P.ResidueBoxFamilies.CoefficientNets.IcoPiSplitAt
 public import P.ResidueBoxFamilies.CoefficientNets.ReduceDIteSim
@@ -69,7 +69,7 @@ theorem matrixSubmoduleSubmodule_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
     (hB : ∀ x α, |(matrixInProof_47 matrixInProof_962 submoduleInProof_18 x α : ℝ)| ≤ B) (hBN : B * sc.T ^ 4 ≤ N)
     (hN : Real.log N ≤ sc.T ^ (1 / 1000 : ℝ)) (hκ : ((κ : ℝ) * (m + 1)) ≤ sc.T ^ (1 / 1000 : ℝ)) (v : SpecAlgebraicClosureCarrier) :
     Le (matrixSubmodule_5 𝓔 N matrixInProof_962 submoduleInProof_18) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))
-      (FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) := by
+      (FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have inlInr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have hcoordEach_2 : (1 : ℝ) ≤ sc.T ^ 4 := one_le_pow₀ coefficientNormInProof
@@ -108,12 +108,12 @@ theorem matrixSubmoduleSubmodule_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
   have hsum := RpowAddOneRpowIntCastTheory_2.rangeBound_37 hT inlInr hMulNonneg_3 hPowEqBy_333 hκ
   have htermImpl : ∀ (v : SpecAlgebraicClosureCarrier) (i : ℕ) {carrierInProof : Type} (ψ : CoeffEvalCondition matrixInProof_962 submoduleInProof_18 → carrierInProof)
       (c : carrierInProof → (Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ i} → ℤ)),
-      (∀ γ, artinLSeriesFilter_3 v i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ)) = c (ψ γ)) →
-      Le (matrixSubmodule_5 𝓔 N matrixInProof_962 submoduleInProof_18) (famInProof_11 (w := w) 1 fun a => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N a)) (famInProof_11 1 ψ)
+      (∀ γ, truncatedShift v i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ)) = c (ψ γ)) →
+      Le (matrixSubmodule_5 𝓔 N matrixInProof_962 submoduleInProof_18) (famInProof_11 (w := w) 1 fun a => truncatedShift v i (matrixInProof_47 𝓔 N a)) (famInProof_11 1 ψ)
         (2 * toFunToLex ((κ : ℝ) * (m + 1) * B' / N) ((κ : ℝ) * (m + 1) * Real.log 3)) := by
     intro v i carrierInProof ψ c hc
-    refine CardPiFinsetOneLtPowTheory.actInProof_22 hact (fun a => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N a)) ψ (PiSplitAtSymmApplyToNatAddToNatNegTheory_2.depInProof_6 𝓔 N matrixInProof_962 submoduleInProof_18) c
-      (fun u => artinLSeriesFilter_3 v i ((N : ℤ) • u)) (fun a d => ?_) 0 _ ht isSymmInProof_32 hτ hh
+    refine CardPiFinsetOneLtPowTheory.actInProof_22 hact (fun a => truncatedShift v i (matrixInProof_47 𝓔 N a)) ψ (PiSplitAtSymmApplyToNatAddToNatNegTheory_2.depInProof_6 𝓔 N matrixInProof_962 submoduleInProof_18) c
+      (fun u => truncatedShift v i ((N : ℤ) • u)) (fun a d => ?_) 0 _ ht isSymmInProof_32 hτ hh
     beta_reduce
     rw [PiSplitAtSymmApplyToNatAddToNatNegTheory_2.submoduleIdentity_171, ValRevRangeMonoTheory.subIdentity_96, ValRevRangeMonoTheory.addIdentity_275, hc]
   cases v with
@@ -129,11 +129,11 @@ theorem matrixSubmoduleSubmodule_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
         (fun γ => ValRevRangeMonoTheory.zeroApplyReduceDIte hik _)
       exact CardPiFinsetOneLtPowTheory.actInProof_32 h0 (fun X _ => by simp) CardPiFinsetOneLtPowTheory.aevalIffGt_6
     · rw [if_neg hik]
-      refine htermImpl none i (fun γ => artinLSeriesFilter_3 none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ))
-        (fun e => if hx : ∃ γ, artinLSeriesFilter_3 none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) = e then
-          artinLSeriesFilter_3 none i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 hx.choose)) else 0) ?_
+      refine htermImpl none i (fun γ => truncatedShift none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ))
+        (fun e => if hx : ∃ γ, truncatedShift none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) = e then
+          truncatedShift none i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 hx.choose)) else 0) ?_
       intro γ
-      have hx : ∃ γ', artinLSeriesFilter_3 none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ') = artinLSeriesFilter_3 none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) :=
+      have hx : ∃ γ', truncatedShift none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ') = truncatedShift none (i + k - m) (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) :=
         ⟨γ, rfl⟩
       beta_reduce
       rw [dif_pos hx]
@@ -146,16 +146,16 @@ theorem matrixSubmoduleSubmodule_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
     beta_reduce
     by_cases hik : i < k
     · rw [if_pos hik]
-      refine htermImpl (some s) i (fun γ => artinLSeriesFilter_3 (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ))
-        (fun e => if hx : ∃ γ, artinLSeriesFilter_3 (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) = e then
-          artinLSeriesFilter_3 (some s) i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 hx.choose)) else 0) ?_
+      refine htermImpl (some s) i (fun γ => truncatedShift (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ))
+        (fun e => if hx : ∃ γ, truncatedShift (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) = e then
+          truncatedShift (some s) i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 hx.choose)) else 0) ?_
       intro γ
-      have hx : ∃ γ', artinLSeriesFilter_3 (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ') = artinLSeriesFilter_3 (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) := ⟨γ, rfl⟩
+      have hx : ∃ γ', truncatedShift (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ') = truncatedShift (some s) i (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ) := ⟨γ, rfl⟩
       beta_reduce
       rw [dif_pos hx]
       exact ValRevRangeMonoTheory.leTransLtSuccOfLe s hik.le injRingHom.le hx.choose_spec.symm
     · rw [if_neg hik]
-      exact htermImpl (some s) i id (fun γ => artinLSeriesFilter_3 (some s) i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ)))
+      exact htermImpl (some s) i id (fun γ => truncatedShift (some s) i (matrixInProof_206 (m := m) k (matrixInProof_47 matrixInProof_962 submoduleInProof_18 γ)))
         (fun _ => rfl)
 
 end ArtinLSeries.CoefficientNets

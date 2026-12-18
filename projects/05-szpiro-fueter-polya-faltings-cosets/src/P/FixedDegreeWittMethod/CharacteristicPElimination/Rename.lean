@@ -225,7 +225,7 @@ end TotalDegreeMonomialLeInlInjectiveTheory
 open TotalDegreeMonomialLeInlInjectiveTheory HomSuccSubOneTheory
 
 theorem mulIdentityDen : MulIdentityCardCondition := by
-  intro hT h3 hB containsSpecialLinearLog hVal α β σ φ _ _ _ _ _ n k t κ E k' m J₁ C₁ mulIdentity_70 mulIdentity_1577 AevalIdentitySubmoduleSystem _ _ hn hk hm hAlg hCompInProof_8 placeCarrier_2 hDetNeZero
+  intro hT h3 hB containsSpecialLinearLog hVal α β σ φ _ _ _ _ _ n k t κ E k' m J₁ C₁ mulIdentity_70 mulIdentity_1577 argumentInProof_169 _ _ hn hk hm hAlg hCompInProof_8 placeCarrier_2 hDetNeZero
     J z den num e u τ γ M hJImpl he hz hden hnum hd0Impl hrel hu hcop hγ hsum hM hMJ hP
   by_contra hno
   obtain ⟨c1, c2, c3Impl, ofNatCond, ofNatCond_2, dvdRflAlg⟩ := powLeMulIdentity hk hDetNeZero
@@ -235,9 +235,9 @@ theorem mulIdentityDen : MulIdentityCardCondition := by
   have p1 : (0 : ℝ) ≤ mulIdentity_1577 := Nat.cast_nonneg _
   have p2 : (0 : ℝ) ≤ J₁ := Nat.cast_nonneg _
   have p3Impl : (0 : ℝ) ≤ k * Fintype.card α := by positivity
-  have primrecGtPair : (0 : ℝ) ≤ AevalIdentitySubmoduleSystem := Nat.cast_nonneg _
+  have primrecGtPair : (0 : ℝ) ≤ argumentInProof_169 := Nat.cast_nonneg _
   have LamAlgebraicNumbersCondition : 1 ≤ J := by linarith only [hJImpl, p1, p2, p3Impl, primrecGtPair]
-  have hjj_2 : 4 * AevalIdentitySubmoduleSystem ≤ J := by linarith only [hJImpl, p1, p2, p3Impl, primrecGtPair]
+  have hjj_2 : 4 * argumentInProof_169 ≤ J := by linarith only [hJImpl, p1, p2, p3Impl, primrecGtPair]
   have J0Impl : 0 < J := one_pos.trans_le LamAlgebraicNumbersCondition
   have mvPolynomialInProof : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hk.ne'
   have m1 : (1 : ℝ) ≤ m := Nat.one_le_cast.2 hm

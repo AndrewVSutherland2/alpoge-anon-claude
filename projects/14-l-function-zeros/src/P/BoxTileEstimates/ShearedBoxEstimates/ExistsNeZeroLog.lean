@@ -30,7 +30,7 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
     ∀ {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ] [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ)
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
-    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → ArtinLSeriesCondition_2 e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (∀ α, Real.log (Q α) ≤ Θ) →
+    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → SideRatioBound e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (∀ α, Real.log (Q α) ≤ Θ) →
     ∀ (B' : MixedSampleSpace → Box Q) (Z : MixedSampleSpace → Box N), IsUniformLocal (pairVariables B' Z) → ∀ v : ℤ, (v = 0 ∨ v = 1) →
       sc.ω.EvalGtNcardCondition (sc.T ^ c₁)⁻¹ fun P => ∀ (naturalInProof_35 : 7 ≤ (P : ℕ)) [Fact (P : ℕ).Prime],
         ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), SubmoduleCondition_2 sc.τ E (fun α => lieLeNorm fun o => zMod_2 (B' o) (Z o) α) →
@@ -69,11 +69,11 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
       (fun z => Equiv.addRight (fun α => (((z α).val : ℕ) : ZMod (Q α))))).trans (Equiv.prodComm _ _))
   have hBZ : IsUniformLocal (pairVariables (fun o => zMod_2 (B' o) (Z o)) Z) := hU.comp (uniqueApplySymmApply Φ)
   have conjInProof_6 : IsUniformLocal (pairVariables (submoduleZMod_36 e v fun o => zMod_2 (B' o) (Z o)) (submoduleZMod_36 e v Z)) := by
-    have h2 := hBZ.comp (uniqueApplySymmApply ((e.mvPolynomialDvdAeval (q := Q) v).prodCongr (e.mvPolynomialDvdAeval (q := N) v)))
+    have h2 := hBZ.comp (uniqueApplySymmApply ((e.boxShearEquiv (q := Q) v).prodCongr (e.boxShearEquiv (q := N) v)))
     exact h2.comp (boxGtZMod_2 e (Q := Q) (N := N))
   have hZY : IsUniformLocal (pairVariables (submoduleZMod_36 e v Z) (submoduleZMod_36 e v B')) := by
     have h1 := hU.comp (uniqueApplySymmApply (Equiv.prodComm (Box Q) (Box N)))
-    have h2 := h1.comp (uniqueApplySymmApply ((e.mvPolynomialDvdAeval (q := N) v).prodCongr (e.mvPolynomialDvdAeval (q := Q) v)))
+    have h2 := h1.comp (uniqueApplySymmApply ((e.boxShearEquiv (q := N) v).prodCongr (e.boxShearEquiv (q := Q) v)))
     exact h2.comp (boxGtZMod_2 e (Q := N) (N := Q))
   have filterInProof_54 : 0 < g.β := lt_of_lt_of_le (pow_pos hT0Impl c) hβ
   have hValuePos_35 : (0 : ℝ) < (g.β * sc.T) ^ c := pow_pos (mul_pos filterInProof_54 hT0Impl) c
@@ -83,7 +83,7 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
   have hLHS : w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v Z) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v B')) =
       entropyFiltration (w.A.res P) (pairVariables (submoduleZMod_36 e v Z) (submoduleZMod_36 e v B')) := by
     rw [← (entropyFiltration_pair_and_orthogonal_of_indep (W := w.A.toGaussianGeometry) hZY.pEqZero).1, resIdentity_4 (A := w.A) P hZY.1]
-  have hInr : ArtinLSeriesCondition_2 e N (|v| * CoprimeSupportSupMatrixToEData) 1 := by
+  have hInr : SideRatioBound e N (|v| * CoprimeSupportSupMatrixToEData) 1 := by
     intro π
     have h1 := hMatrixBound π
     rcases hvImpl with rfl | rfl
@@ -135,7 +135,7 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
     nlinarith
   obtain ⟨k, ConstAlgebraMapMemCondition, hValueEqZero_16, d2⟩ := ArtinLSeries.BoxTileEstimates.LtMulDivSuccMulDivLeTheory.locLeMul_3 (w.A.res P) ((P : ℕ) ^ sc.n)
     (submoduleZMod_36 e v fun o => zMod_2 (B' o) (Z o)) (submoduleZMod_36 e v Z) conjInProof_6 hBBound_12 hBox_39 hcard
-  have boxInProof_31 : ArtinLSeriesCondition_2 e Q (|v| * (g.β * sc.T) ^ c) 1 := by
+  have boxInProof_31 : SideRatioBound e Q (|v| * (g.β * sc.T) ^ c) 1 := by
     intro π
     have h1 := hC.tilesInProof π
     have hH := hC.oneBound_4
@@ -171,10 +171,10 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
     rw [Fintype.card_fun, ZMod.card]
     push_cast
     rw [Real.log_pow, Real.log_pow]
-    have differentiableOnEqExp : Real.log ((P : ℕ) : ℝ) ≤ Real.log sc.Y := Real.log_le_log hP0 hPY
+    have argumentInProof_397 : Real.log ((P : ℕ) : ℝ) ≤ Real.log sc.Y := Real.log_le_log hP0 hPY
     have hnl := sc.hLogLeT
     have hn0Impl : (0 : ℝ) ≤ sc.n := Nat.cast_nonneg _
-    have hnPImpl : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T := le_trans (mul_le_mul_of_nonneg_left differentiableOnEqExp hn0Impl) hnl
+    have hnPImpl : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T := le_trans (mul_le_mul_of_nonneg_left argumentInProof_397 hn0Impl) hnl
     have hValueNonneg_30 : 0 ≤ Real.log ((P : ℕ) : ℝ) :=
       Real.log_nonneg (by exact_mod_cast (Fact.out : (P : ℕ).Prime).one_lt.le)
     have hLogEqMulNonneg_21 : 0 ≤ (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) := mul_nonneg hn0Impl hValueNonneg_30
@@ -183,7 +183,7 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
       _ = sc.T ^ 2 := by ring
   have hLocGt_4 : Loc (fun o π => (((submoduleZMod_36 e v (fun o => zMod_2 (B' o) (Z o)) o π).val : ℕ) :
       ZMod ((P : ℕ) ^ sc.n))) :=
-    hloc (fun p π => (((e.mvPolynomialDvdAeval v (zMod_2 p.1 p.2) (e.up π)).val : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
+    hloc (fun p π => (((e.boxShearEquiv v (zMod_2 p.1 p.2) (e.up π)).val : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
   have hLocIdentity_19 : Loc (fun o π => E (e.up π) o + (v : ZMod ((P : ℕ) ^ sc.n)) * E (e.lo π) o) :=
     hE.1.1.comp (fun subringInProof_10 π => subringInProof_10 (e.up π) + (v : ZMod ((P : ℕ) ^ sc.n)) * subringInProof_10 (e.lo π))
   have d3 := ZeroFreeHalfPlane.distLeMul_3 (w.A.res P) hLocGt_4 hLocIdentity_19 hpr hValuePos_61 hZModEqBy_3

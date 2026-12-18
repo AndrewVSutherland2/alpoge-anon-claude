@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ProjectiveLineMaps.PowBound
 set_option autoImplicit false
 
 noncomputable section
-namespace ProjectiveLineDynamics.SchemeSettingImpl
+namespace ProjectiveLineDynamics.PairedDifferenceHeights
 open Finset Real
 
 variable {K : Type} [Field K] {r m : ℕ}
@@ -234,4 +234,4 @@ theorem logBound_442 (hr : 5 ≤ r) (τ₁ : Fin r ⊕ Fin r ≃ Fin (m + 3)) (v
   simp only [hL] at main
   linarith
 
-end ProjectiveLineDynamics.SchemeSettingImpl
+end ProjectiveLineDynamics.PairedDifferenceHeights

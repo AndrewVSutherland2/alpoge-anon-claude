@@ -14,10 +14,10 @@ theorem binEntropyLeLog {J : ℝ} (hJImpl : 1 < J) : Real.binEntropy (1 / J) ≤
   have hJ0Impl : 0 < J := one_pos.trans hJImpl
   have hp1 : 1 / J < 1 := (div_lt_one hJ0Impl).2 hJImpl
   have hq : 0 < 1 - 1 / J := sub_pos.2 hp1
-  have differentiableOnEqExp : Real.log (1 - 1 / J)⁻¹ ≤ (1 - 1 / J)⁻¹ - 1 := Real.log_le_sub_one_of_pos (inv_pos.2 hq)
+  have argumentInProof_397 : Real.log (1 - 1 / J)⁻¹ ≤ (1 - 1 / J)⁻¹ - 1 := Real.log_le_sub_one_of_pos (inv_pos.2 hq)
   have h2 : (1 - 1 / J) * Real.log (1 - 1 / J)⁻¹ ≤ 1 / J := by
     calc (1 - 1 / J) * Real.log (1 - 1 / J)⁻¹ ≤ (1 - 1 / J) * ((1 - 1 / J)⁻¹ - 1) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp hq.le
+          mul_le_mul_of_nonneg_left argumentInProof_397 hq.le
       _ = 1 / J := by rw [mul_sub, mul_inv_cancel₀ hq.ne', mul_one]; ring
   have e : Real.binEntropy (1 / J) = Real.log J / J + (1 - 1 / J) * Real.log (1 - 1 / J)⁻¹ := by
     simp only [Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub, Real.negMulLog_def, Real.log_inv, one_div]

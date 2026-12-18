@@ -21,7 +21,7 @@ private theorem algOfSizeDet_2 {G G' : ℕ → ℕ} (hG : Lift G G') (hL : SizeC
   have hS : SizedImpl g X.toFieldCharZeroCharZeroContractionData X.y X.c X.w := hX
   let E : FieldCharZeroCharZeroQuotData := { K := X.K, τ := Fin X.m ⊕ Fin X.s, y := X.y, indep := hS.indep }
   have h : AlgOfSize (G g) E.y M.det := (hL.2.1 E g ι).2 M hcard hM
-  have hle : G g ≤ G' g := (hG.1.powLeSize (i := 1) (j := 99) (by norm_num) le_rfl).trans (hG.2 g)
+  have hle : G g ≤ G' g := (hG.1.iterate_mono (i := 1) (j := 99) (by norm_num) le_rfl).trans (hG.2 g)
   exact algOfSize hle h
 
 theorem verticalDual_2 : LiftHeightTransferCondition_2 := by

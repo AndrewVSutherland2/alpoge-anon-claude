@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.NumberFieldMvPolynomialCondition
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open NumberField Module
-open Arithmetic.E.ConstantHAbcStatementCondition (traceEqMul mvPolynomialSupport_2 mvPolynomialSupport_3)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (traceEqMul mvPolynomialSupport_2 mvPolynomialSupport_3)
 
 namespace LogDivLogPosTheory
 
@@ -58,7 +58,7 @@ theorem logBound_141 (F : Type) [Field F] [NumberField F] (h0 : 0 ≤ cfInProof 
   have h5 : Real.log 5 ≤ 4 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 5 by norm_num)
     linarith
-  have differentiableOnEqExp : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
+  have argumentInProof_397 : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
   calc Real.log (3 + finrankExp_2 F)
         ≤ Real.log (5 * (finrank ℚ F : ℝ) ^ 2 * Real.exp (cfInProof F)) :=
         Real.log_le_log (by unfold finrankExp_2; positivity) hle
@@ -86,7 +86,7 @@ theorem logBound_183 : NumberFieldPrimeCondition_22 := by
   have hscImpl : ((mvPolynomialSupport_2 k : ℕ) : ℝ) = 4 * k := by simp [mvPolynomialSupport_2]
   have hkH : ((traceEqMul k : ℕ) : ℝ) = 1000 * (k : ℝ) ^ 8 := by simp [traceEqMul]
   have hBoundedDegreeIdentity : (mvPolynomialSupport_2 k : ℝ) * J = 4 * k * J := by rw [hscImpl]
-  have hLogLeAbcStatement : J ≤ (mvPolynomialSupport_2 k : ℝ) * J := by rw [hBoundedDegreeIdentity]; nlinarith
+  have argumentInProof_292 : J ≤ (mvPolynomialSupport_2 k : ℝ) * J := by rw [hBoundedDegreeIdentity]; nlinarith
   have hMulLeMulLeftIdentity : 4 * a ^ 2 ≤ (mvPolynomialSupport_2 k : ℝ) * J := by rw [hBoundedDegreeIdentity]; nlinarith
   have hq1Impl : 0 < Real.log q := Real.log_pos (by exact_mod_cast hq.one_lt)
   have hmainImpl := logLeX_2 a ((mvPolynomialSupport_2 k : ℝ) * J) q (by nlinarith) hMulLeMulLeftIdentity hq realInProof_60
@@ -114,7 +114,7 @@ theorem logBound_183 : NumberFieldPrimeCondition_22 := by
     have hc := hBc ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2) 1 (Nat.one_le_iff_ne_zero.mpr (by positivity))
     rw [hOneLePow, pow_one] at hc
     have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
-    have differentiableOnEqExp : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
+    have argumentInProof_397 : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
     have hprodImpl : 1 + Real.log (finrank ℚ F) + cfInProof F ≤
         (1 + Real.log (finrank ℚ F) + cfInProof F) := by nlinarith
     have matrixInProof_965 : 4 * (Q' : ℝ) ≤ a ^ 2 := by nlinarith
@@ -127,6 +127,6 @@ theorem logBound_183 : NumberFieldPrimeCondition_22 := by
           mul_le_mul matrixInProof_965 hprodImpl hS (by positivity)
       _ ≤ sizeMvPolynomial ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2) F := hc
       _ ≤ J := hJImpl
-      _ ≤ (mvPolynomialSupport_2 k : ℝ) * J := hLogLeAbcStatement
+      _ ≤ (mvPolynomialSupport_2 k : ℝ) * J := argumentInProof_292
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization

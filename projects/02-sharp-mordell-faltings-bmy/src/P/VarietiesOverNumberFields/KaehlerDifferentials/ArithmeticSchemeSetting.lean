@@ -2,7 +2,7 @@ module
 public import P.VarietiesOverNumberFields.KaehlerDifferentials.ComputableCondition2
 public import P.BombieriLangHeights.ExplicitHeights.ComputableCondition
 public import P.EffectiveVojtaInequality.FunctionFieldDerivations.GateEtale
-public import P.EffectiveLogDerivatives.AckermannBounds.ValuationConditionJumpAckCondition
+public import P.EffectiveLogDerivatives.AckermannBounds.HeightBoundSteps
 
 @[expose] public section
 
@@ -10,11 +10,11 @@ noncomputable section
 namespace Arithmetic.V.SchemeSetting
 open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives SchemeToBaseSpecToBaseData
 
-theorem liftJump_2 {G : ℕ → ℕ} (hG : ValuationCondition G) : Lift G (jump G) :=
+theorem liftJump_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : Lift G (jump G) :=
   ⟨hG, fun b => by simpa using hG.powLeJump (i := 1) (by norm_num) b⟩
 
 theorem jumpInProof_25 (generator : LiftCondition_164)
-    (comparison : LiftCondition_161) {G : ℕ → ℕ} (hG : ValuationCondition G) :
+    (comparison : LiftCondition_161) {G : ℕ → ℕ} (hG : IsGrowthFunction G) :
     NumberFieldIntermediateField_3 (jump G) ∧ NumberFieldIdealSheafDataCondition_6 (jump G) := by
   have gb := hG.liftInProof_3 0 fun _ h => generator _ _ h
   have padicIntDistinct := hG.liftInProof_3 1 fun _ h => comparison _ _ h (gb.at hG 1)
@@ -34,8 +34,8 @@ theorem jumpGenerator (generator : LiftCondition_164) (comparison : LiftConditio
   have hs := valuationLtIsAlgebraic.jumpImpl
   obtain ⟨hJumpGenerator_2, hJumpGenerator_4⟩ := jumpInProof_25 generator comparison subInProof_6
   obtain ⟨hJumpGenerator_3, hJumpGenerator⟩ := jumpInProof_25 generator comparison valuationLtIsAlgebraic
-  have lw : SizeCalculus.ModelCondition ExplicitHeights.jumpVojtaConst := (mapDomainEqDegree _ fun b => by
-    simpa [ExplicitHeights.jumpVojtaConst] using subInProof_6.powLeJump (i := 0) (by norm_num) b).existsLift.1
+  have lw : SizeCalculus.ModelCondition ExplicitHeights.jumpAckBound13 := (mapDomainEqDegree _ fun b => by
+    simpa [ExplicitHeights.jumpAckBound13] using subInProof_6.powLeJump (i := 0) (by norm_num) b).existsLift.1
   have leCiSupBddAboveRangeLe : SizeCalculus.ModelCondition ExplicitHeights.effectiveFormJump_3 := (existsSubalgebraIsAlgebraic _ fun b => by
     simpa [ExplicitHeights.effectiveFormJump_3] using valuationLtIsAlgebraic.powLeJump (i := 0) (by norm_num) b).weak.existsLift.1
   have f := tagInProof_2 valuationConditionIff wedge

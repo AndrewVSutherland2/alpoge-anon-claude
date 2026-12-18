@@ -22,7 +22,7 @@ def Optimal (V W : Set A) : Prop := Subvariety X 𝓕 W ∧ W ⊆ V ∧
 def Atypical (S V W : Set A) : Prop :=
   ∃ T, subMembershipSubalgebra T ∧ T ⊆ S ∧ Maximal (fun Y => Subvariety X 𝓕 Y ∧ Y ⊆ V ∩ T) W ∧
     dim X 𝓕 V + dim X 𝓕 T < dim X 𝓕 W + dim X 𝓕 S
-def ClosedConditionCondition_2 : Prop := ∀ V, Subvariety X 𝓕 V → {W | Optimal X 𝓕 subMembershipSubalgebra V W}.Finite
+def OptFinite : Prop := ∀ V, Subvariety X 𝓕 V → {W | Optimal X 𝓕 subMembershipSubalgebra V W}.Finite
 def AtypFinite : Prop :=
   ∀ S V, subMembershipSubalgebra S → Subvariety X 𝓕 V → V ⊆ S → ∃ 𝒬 : Set (Set A), 𝒬.Finite ∧
     (∀ Q ∈ 𝒬, Atypical X 𝓕 subMembershipSubalgebra S V Q) ∧ ∀ W, Atypical X 𝓕 subMembershipSubalgebra S V W → ∃ Q ∈ 𝒬, W ⊆ Q
@@ -95,7 +95,7 @@ theorem closedConditionIdentity_6 (𝓕 : Set (Pt g → ℂ)) : SiegelModularVar
 theorem monotoneIdentity_3 (𝓕 : Set (Pt g → ℂ)) : SiegelModularVarieties.monotoneInProof_2 𝓕 = chains (pNeEval g) 𝓕 := rfl
 theorem trdegEqAlgebraicIndependent (𝓕 : Set (Pt g → ℂ)) : SiegelModularVarieties.dim 𝓕 = dim (pNeEval g) 𝓕 := rfl
 theorem subgroupSpanBoundEq (𝓕 : Set (Pt g → ℂ)) (Γ : Subgroup (submoduleAddSubmonoid g)) :
-    SiegelModularVarieties.ClosedConditionCondition_2 𝓕 Γ = ClosedConditionCondition_2 (pNeEval g) 𝓕 (ArithmeticActionCondition Γ) := rfl
+    SiegelModularVarieties.ClosedConditionCondition_2 𝓕 Γ = OptFinite (pNeEval g) 𝓕 (ArithmeticActionCondition Γ) := rfl
 theorem spanBoundSubgroupEq (𝓕 : Set (Pt g → ℂ)) (Γ : Subgroup (submoduleAddSubmonoid g)) :
     SiegelModularVarieties.ClosedConditionCondition_3 𝓕 Γ = AtypFinite (pNeEval g) 𝓕 (ArithmeticActionCondition Γ) := rfl
 theorem spanBoundIdentity_9 (M : ℕ) : (univSubgroup M : Set (Pt g → ℂ)) = isHomogeneousIdentity (spanBound M) := rfl
@@ -140,7 +140,7 @@ def submoduleMatrix : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A → ℂ)
   ∀ W, Subvariety X 𝓕 W → IsGreatest (chains X 𝓕 W) (dim X 𝓕 W) ∧
     ∀ W', Subvariety X 𝓕 W' → W ⊂ W' → dim X 𝓕 W < dim X 𝓕 W'
 def submoduleMatrix_16 : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A → ℂ)) (subMembershipSubalgebra : Set A → Prop),
-  EmptyClosedUnionDimData X 𝓕 → ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra → ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra → AtypFinite X 𝓕 subMembershipSubalgebra
+  EmptyClosedUnionDimData X 𝓕 → ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra → OptFinite X 𝓕 subMembershipSubalgebra → AtypFinite X 𝓕 subMembershipSubalgebra
 def FlipClosedCondition : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A → ℂ)) (R : A → A → Prop), SubInfinitePlaceBasicTagCases X 𝓕 R →
   SubInfinitePlaceBasicTagCases X 𝓕 (flip R) ∧ ∀ W, ClosedImpl X 𝓕 W → ClosedImpl X 𝓕 (evalDistinct R W) ∧ (∀ τ τ', R τ τ' → (τ ∈ W ↔ τ' ∈ evalDistinct R W)) ∧
     evalDistinct (flip R) (evalDistinct R W) = W ∧ (Subvariety X 𝓕 W → Subvariety X 𝓕 (evalDistinct R W)) ∧
@@ -152,7 +152,7 @@ def SubgroupClosedCondition : Prop := ∀ (A G : Type) [Group G] (a : G → A �
   (∀ W, ClosedImpl X 𝓕' W ↔ ClosedImpl X 𝓕 W ∧ inrBound a Γ W = W) →
   (∀ S, subMembershipSubalgebra S → ∀ γ ∈ Γ, subMembershipSubalgebra (a γ '' S)) → (∀ S', setInProof_3 S' ↔ ∃ S, subMembershipSubalgebra S ∧ S' = inrBound a Γ S) → ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra →
   EmptyClosedUnionDimData X 𝓕' ∧ (∀ W, Subvariety X 𝓕 W → Subvariety X 𝓕' (inrBound a Γ W)) ∧ chains X 𝓕' X = chains X 𝓕 X ∧
-    ClosedConditionIsLeastCondition X 𝓕' setInProof_3 ∧ (ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra → ClosedConditionCondition_2 X 𝓕' setInProof_3)
+    ClosedConditionIsLeastCondition X 𝓕' setInProof_3 ∧ (OptFinite X 𝓕 subMembershipSubalgebra → OptFinite X 𝓕' setInProof_3)
 
 def ModelClosedConditionCondition_2 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯, ModelInProof X θ 𝒯 →
   (∀ Y ⊆ X, Y.Nonempty → (∀ f ∈ isHomogeneousIdentity θ, ∀ f' ∈ isHomogeneousIdentity θ, (∀ τ ∈ Y, f τ * f' τ = 0) →
@@ -172,7 +172,7 @@ def subgroupInProof_7 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ :
     ∀ E : Finset A, (∀ τ ∈ E, τ ∈ X ∧ τ ∉ W) → ∃ f ∈ isHomogeneousIdentity θ, (∀ τ ∈ W, f τ = 0) ∧ ∀ τ ∈ E, f τ ≠ 0) ∧
   ∀ (K : Subfield ℂ) (W Y : Set A), Y ⊆ W → (∀ τ ∈ Y, θ τ ≠ 0 ∧ ∀ c₀ c, totalDegreeEqAeval θ c₀ τ c ∈ K) →
     (∀ f ∈ isHomogeneousIdentity θ, (∀ τ ∈ Y, f τ = 0) → ∀ τ ∈ W, f τ = 0) → MvPolynomialIsHomogeneousCondition_9 θ K W
-def BinaryPolynomialImpl : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯, ModelInProof X θ 𝒯 →
+def GenericPointDimEqTrdeg : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯, ModelInProof X θ 𝒯 →
   (∀ (W : Set A) (K : Set ℂ), Subvariety X (isHomogeneousIdentity θ) W → K.Countable → ∃ p ∈ W, W ⊆ detLog X θ K p) ∧
   (MvPolynomialIsHomogeneousCondition_9 θ AlgebraicNumbersImpl X → ∀ K : Subfield ℂ, IsAlgClosed K → ∀ p ∈ X, Subvariety X (isHomogeneousIdentity θ) (detLog X θ K p) ∧
     ∀ c₀, θ p c₀ ≠ 0 → existsDifferentiableOnMetric θ c₀ (detLog X θ K p) = idealMvPolynomial_5 K (totalDegreeEqAeval θ c₀ p) ∧
@@ -198,7 +198,7 @@ def AlgebraicNumbersSubgroupCondition : Prop := ∀ (A κ : Type) [Fintype κ] (
   ∀ (c₀ : κ) (j : Fin (dim X (isHomogeneousIdentity θ) (detLog X θ K p)) → κ), θ p c₀ ≠ 0 → AlgebraicIndependent K (totalDegreeEqAeval θ c₀ p ∘ j) →
     ¬ ClosedConditionDimCondition X θ sp {τ ∈ V | ∀ i, θ τ (j i) = totalDegreeEqAeval θ c₀ p (j i) * θ τ c₀} p
 def ModelSpecCondition_4 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ,
-  ModelInProof X θ 𝒯 → Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ → ClosedDimCondition_3 X θ sp EncArrTopEncData ⊥ → ClosedDimCondition X θ sp EncArrTopEncData → ClosedConditionCondition_2 X (isHomogeneousIdentity θ) subMembershipSubalgebra
+  ModelInProof X θ 𝒯 → Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ → ClosedDimCondition_3 X θ sp EncArrTopEncData ⊥ → ClosedDimCondition X θ sp EncArrTopEncData → OptFinite X (isHomogeneousIdentity θ) subMembershipSubalgebra
 end F
 
 end SiegelModularVarieties

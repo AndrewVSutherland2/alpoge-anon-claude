@@ -82,7 +82,7 @@ theorem indicatorIdentity_19 (I : Set ℝ) :
   · by_cases hμ : μ ∈ I <;> simp [Set.indicator_apply, hμ]
   · simp
 
-theorem coneIdentity_47 {I : Set ℝ} {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 Iᶜ t) :
+theorem coneIdentity_47 {I : Set ℝ} {t : FinSignTypeAttributeData r} (ht : SupportedIn Iᶜ t) :
     coneInProof_3 p n (fun _ => coneInProof_2 n 1) t = coneInProof_3 p n (fun _ => coneInProof_2 n (Iᶜ.indicator fun _ => 1)) t := by
   unfold coneInProof_3 cardEqT
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun m hm => ?_
@@ -142,7 +142,7 @@ theorem matrixNonpos_12 (hW : IooCondition) (hZImpl : IsUniformLocal Z) {I : Set
   exact matrixNonpos_5 hF (key hY).2
 
 theorem matrixNonpos_14 (hW : IooCondition) (hZImpl : IsUniformLocal Z) {I : Set ℝ} (hI : MeasurableSet I)
-    {t : FinSignTypeAttributeData r} (ht : MeasurableConditionCondition n t) (indicatorInProof_20 : ArtinLSeriesCondition_9 I t) (u : SpecAlgebraicClosureCarrier) {q : W.M.F} (hq : IsRenamingInvariant q) {Y : W.M.F}
+    {t : FinSignTypeAttributeData r} (ht : MeasurableConditionCondition n t) (indicatorInProof_20 : SupportedIn I t) (u : SpecAlgebraicClosureCarrier) {q : W.M.F} (hq : IsRenamingInvariant q) {Y : W.M.F}
     (hY : BoxAPosCases (coneRev_4 S n Z Iᶜ ∪ {q}) Y) :
     conePairing (coneRev S n t Z u) Y ≤ 0 := by
   choose B hB using fun i => (ht i).2.1
@@ -231,7 +231,7 @@ theorem matrixCondition_34 (hW : IooCondition) (hZImpl : IsUniformLocal Z) {I : 
   rw [hassoc] at e1
   linarith
 
-theorem measurableSetInProof_7 (a : ℝ) : MeasurableSet (artinLSeries_5 a) := measurableSet_Ici
+theorem measurableSetInProof_7 (a : ℝ) : MeasurableSet (tailSet a) := measurableSet_Ici
 
 theorem measurableSetDep (a : ℝ) {B : Set ℝ} (hB : MeasurableSet B) (e : ℕ) :
     MeasurableSet (depInProof_20 a B e) :=
@@ -258,24 +258,24 @@ theorem disjointDep (a : ℝ) (B : Set ℝ) {e e' : ℕ} (h : e ≠ e') :
   · have h'' : (e' : ℝ) + 1 ≤ e := by exact_mod_cast h'
     nlinarith [mul_le_mul_of_nonneg_right h'' hμ.le]
 
-theorem artinLSeries_41 {I I' : Set ℝ} (h : I ⊆ I') {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 I t) : ArtinLSeriesCondition_9 I' t :=
+theorem supportedIn_mono {I I' : Set ℝ} (h : I ⊆ I') {t : FinSignTypeAttributeData r} (ht : SupportedIn I t) : SupportedIn I' t :=
   fun i j μ hμ => ht i j μ fun hMvPolynomialIdentity_16 => hμ (h hMvPolynomialIdentity_16)
 
-theorem indicatorInProof_11 (a : ℝ) (b c : ℕ → ℝ → ℝ≥0) : ArtinLSeriesCondition_9 (artinLSeries_5 a) (indicatorMatrixZMod r a b c) := by
+theorem indicatorInProof_11 (a : ℝ) (b c : ℕ → ℝ → ℝ≥0) : SupportedIn (tailSet a) (indicatorMatrixZMod r a b c) := by
   intro i j μ hμ
   simp [indicatorMatrixZMod, Set.indicator, hμ]
 
 theorem depDepIndicator (a : ℝ) (c : ℕ → ℝ → ℝ≥0) (polynomialInProof_4 : ℕ) (B : Set ℝ) (e : ℕ) :
-    ArtinLSeriesCondition_9 (depInProof_20 a B e) (depIndicator r a c polynomialInProof_4 B e) := by
+    SupportedIn (depInProof_20 a B e) (depIndicator r a c polynomialInProof_4 B e) := by
   intro i j μ hμ
   simp [depIndicator, Set.indicator, hμ]
 
-theorem indicatorInProof_17 (a lo : ℝ) (b c : ℕ → ℝ → ℝ≥0) (B : Set ℝ) : ArtinLSeriesCondition_9 (rangeFilterDep a lo B) (indicatorToNNReal_2 r a lo b c B) := by
+theorem indicatorInProof_17 (a lo : ℝ) (b c : ℕ → ℝ → ℝ≥0) (B : Set ℝ) : SupportedIn (rangeFilterDep a lo B) (indicatorToNNReal_2 r a lo b c B) := by
   intro i j μ hμ
   simp [indicatorToNNReal_2, Set.indicator, hμ]
 
 theorem coneRevIdentity {ι : Type} (t : ι → FinSignTypeAttributeData r) (ht : ∀ k, MeasurableConditionCondition n (t k)) (u : ι → SpecAlgebraicClosureCarrier) (J : Set ℝ)
-    (l : List ι) (hl : ∀ k ∈ l, ArtinLSeriesCondition_9 J (t k)) :
+    (l : List ι) (hl : ∀ k ∈ l, SupportedIn J (t k)) :
     (l.map fun k => coneRev S n (t k) Z (u k)).foldr (· ⊞₂ ·) 0 = 0 ∨
       BoxAPosCases (coneRev_4 S n Z J) ((l.map fun k => coneRev S n (t k) Z (u k)).foldr (· ⊞₂ ·) 0) := by
   induction l with

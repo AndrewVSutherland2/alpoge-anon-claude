@@ -12,7 +12,7 @@ noncomputable section
 
 namespace ArtinLSeries.RampProfiles.ToEmbeddingMeanTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.CoreApproximation
 
 variable {h η : ℝ}
 
@@ -39,10 +39,10 @@ theorem valueEqZero_7 (hη : 0 < η) {k : ℤ} (h1 : 1.33 ≤ Real.exp (k * η))
       linarith
     exact_mod_cast this
 
-variable (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) (kl hMap : ℕ)
+variable (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) (kl argumentInProof_413 : ℕ)
 
 theorem baseIffLog {i : ℕ} {μ : ℝ} :
-    μ ∈ (Base.expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i ↔ 0 < μ ∧ ⌈Real.log (μ / h) / η⌉ - 1 + kl = i := by
+    μ ∈ (Base.expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i ↔ 0 < μ ∧ ⌈Real.log (μ / h) / η⌉ - 1 + kl = i := by
   have e1 : h * Real.exp (-(kl * η)) * Real.exp (i * η) = h * Real.exp (((i : ℝ) - kl) * η) := by
     rw [mul_assoc, ← Real.exp_add]
     congr 2
@@ -87,23 +87,23 @@ theorem baseIffLog {i : ℕ} {μ : ℝ} :
     constructor <;> linarith
 
 theorem baseEqZero (S : Finset ℕ) (F : ℕ → ℝ≥0) {μ : ℝ}
-    (h0 : ∀ i ∈ S, μ ∉ (Base.expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i) :
-    ∑ i ∈ S, F i * ((Base.expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ = 0 := by
+    (h0 : ∀ i ∈ S, μ ∉ (Base.expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i) :
+    ∑ i ∈ S, F i * ((Base.expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ = 0 := by
   classical
   refine Finset.sum_eq_zero fun i hi => ?_
   rw [Set.indicator_apply, if_neg (h0 i hi), mul_zero]
 
 theorem baseIdentity_6 (S : Finset ℕ) (F : ℕ → ℝ≥0) {μ : ℝ} (hμ : 0 < μ) (n : ℕ)
     (hn : ⌈Real.log (μ / h) / η⌉ - 1 + kl = n) :
-    ∑ i ∈ S, F i * ((Base.expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ = if n ∈ S then F n else 0 := by
+    ∑ i ∈ S, F i * ((Base.expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ = if n ∈ S then F n else 0 := by
   classical
   by_cases hnS : n ∈ S
   · rw [if_pos hnS, Finset.sum_eq_single n]
-    · rw [Set.indicator_apply, if_pos ((baseIffLog hh hη existsCongr kl hMap).2 ⟨hμ, hn⟩), Pi.one_apply, mul_one]
+    · rw [Set.indicator_apply, if_pos ((baseIffLog hh hη existsCongr kl argumentInProof_413).2 ⟨hμ, hn⟩), Pi.one_apply, mul_one]
     · intro i _ hinImpl
       rw [Set.indicator_apply, if_neg, mul_zero]
       intro hm
-      have := ((baseIffLog hh hη existsCongr kl hMap).1 hm).2
+      have := ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).2
       exact hinImpl (by omega)
     · intro h
       exact absurd hnS h
@@ -111,7 +111,7 @@ theorem baseIdentity_6 (S : Finset ℕ) (F : ℕ → ℝ≥0) {μ : ℝ} (hμ : 
     refine Finset.sum_eq_zero fun i hi => ?_
     rw [Set.indicator_apply, if_neg, mul_zero]
     intro hm
-    have := ((baseIffLog hh hη existsCongr kl hMap).1 hm).2
+    have := ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).2
     have hinImpl : i = n := by omega
     exact hnS (hinImpl ▸ hi)
 

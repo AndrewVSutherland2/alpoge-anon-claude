@@ -10,7 +10,7 @@ open scoped LaurentSeries
 open PowerSeries Finset
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 open SumIcoIcoCommCoeffZeroXMulTheory PowMulIterateSuccApplyTheory CoeffSingleMulSinglePowTheory CharZeroIntermediateFieldCondition_9
 
@@ -128,4 +128,4 @@ theorem hWposCoeffCondition : ArithmeticGenusCondition_8 := by
       _ = _ := by rw [hLogIdentity_4]; ring
   · exact pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul_left _ (by omega))
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

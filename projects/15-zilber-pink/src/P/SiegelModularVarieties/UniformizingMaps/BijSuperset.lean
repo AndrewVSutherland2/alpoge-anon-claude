@@ -1,7 +1,7 @@
 import P.PureShimuraVarieties.GeneralPosition.ForAllDataOverCondition
 import P.IntegralShimuraModels.MaximalSpecialFiniteness.CountableToSetAnalyticAtPiIff
 import P.PureShimuraVarieties.ShimuraDatumOperations.MulIdentityAndCongrRight
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules2
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.AnalyticAt
 
 set_option autoImplicit false
 noncomputable section
@@ -184,11 +184,11 @@ theorem aMemIntermediateField (k1Impl : SiegelModularVarieties.F.submoduleMatrix
         rw [intermediateFieldIdentity_7, hom g1]; exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero x0)) u.2)
     · exact r i
   replace F := F.ext (ρ := Fin m ⊕ Fin D.n × Fin D.n)
-  have valueEqZero_27 : ∃ y ∈ V, θ y c₀ ≠ 0 := hh.exists.elim fun n u => (not_subset.1 u).elim fun y v =>
+  have argumentInProof_442 : ∃ y ∈ V, θ y c₀ ≠ 0 := hh.exists.elim fun n u => (not_subset.1 u).elim fun y v =>
     ⟨y, (op n).2.1 v.1, h0 y (mvPolynomialBound_2 (op n).1.1 v.1) fun x => v.2 ⟨mvPolynomialBound_2 (op n).1.1 v.1, x⟩⟩
   replace k2Impl := (k2Impl _ _ _ _ _ bs.model).2 c₀
   have rangeIff_2 : ∀ y ∈ D.X, θ y c₀ ≠ 0 → totalDegreeEqAeval θ c₀ y ∈ zeroLocus ℂ (existsDifferentiableOnMetric θ c₀ V) → y ∈ V := fun y u v x =>
-    (k2Impl.1 V hV valueEqZero_27).2.1.subset ⟨u, fun Q q k e => (mul_eq_zero.1 ((hom e _ _).symm.trans ((congrArg (eval · Q)
+    (k2Impl.1 V hV argumentInProof_442).2.1.subset ⟨u, fun Q q k e => (mul_eq_zero.1 ((hom e _ _).symm.trans ((congrArg (eval · Q)
       (intermediateFieldIdentity_7 θ c₀ y).symm).trans (x Q q)))).resolve_left (pow_ne_zero _ (inv_ne_zero v))⟩
   have zc : ∀ l (v : Fin c.N ⊕ Fin m ⊕ Fin D.n × Fin D.n → ℂ), v ∘ Sum.inl ∈ c.Ω → eval (θ (c.pt (v ∘ Sum.inl))) h ≠ 0 →
       Sum.elim (φ l (v ∘ Sum.inl)) (v ∘ Sum.inr) ∈ addSubgroupInProof_5 m (existsDifferentiableOnMetric θ c₀ V) (D.natDegreeNeEval_2 D.y₀) →

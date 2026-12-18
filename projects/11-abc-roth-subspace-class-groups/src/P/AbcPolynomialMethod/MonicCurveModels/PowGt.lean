@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.MonicCurveModels.ChartSupport
 import P.AbcPolynomialMethod.MonicCurveModels.IrreducibleLift
 import P.AbcPolynomialMethod.MonicCurveModels.JLeSubring
 import P.AbcPolynomialMethod.MonicCurveModels.SupportCoeffLePow
-import P.AbcPolynomialMethod.MonicCurveModels.AbcStatementIdentity
+import P.AbcPolynomialMethod.MonicCurveModels.HtDivLeOrExistsChartRoot
 import P.AbcPolynomialMethod.CurveHouseBounds.LogLeAdd
 
 noncomputable section
@@ -87,7 +87,7 @@ theorem powGt_11 : NumberFieldMvPolynomialCondition_58 (fun N => 100 * (N + 1) ^
     nlinarith
   · intro P _ hPG i k hi
     push_cast
-    rcases SmoothEtaleChart.abcStatementIdentity_4 hS.1 hu hvImpl hc hPG hi with h | ⟨s, t, hst, h⟩
+    rcases SmoothEtaleChart.ht_div_le_or_exists_chart_root hS.1 hu hvImpl hc hPG hi with h | ⟨s, t, hst, h⟩
     · left
       nlinarith
     · right

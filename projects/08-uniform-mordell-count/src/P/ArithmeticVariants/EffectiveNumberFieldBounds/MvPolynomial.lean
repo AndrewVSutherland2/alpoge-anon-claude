@@ -157,7 +157,7 @@ theorem prodNeZeroIffMvPolynomial : MvPolynomialTotalDegreeCondition_45 := by
     simp
   rw [hvalImpl, logHeight_smul_eq_logHeight _ conjInProof_2] at key
   have hB := maxLeFinrank (F := F) h hA hsum
-  have differentiableOnEqExp : Real.log (max (mulHeightBound fun j => map (Int.castRingHom F) (h j)) 1) ≤
+  have argumentInProof_397 : Real.log (max (mulHeightBound fun j => map (Int.castRingHom F) (h j)) 1) ≤
       Real.log A * finrank ℚ F := by
     calc _ ≤ Real.log (A ^ finrank ℚ F) := Real.log_le_log (by positivity) hB
       _ = Real.log A * finrank ℚ F := by rw [Real.log_pow, mul_comm]

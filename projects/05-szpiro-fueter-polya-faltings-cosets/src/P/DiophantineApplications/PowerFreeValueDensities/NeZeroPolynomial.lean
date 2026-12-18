@@ -140,10 +140,10 @@ private theorem addBound_595 (d : ℕ) {H : ℕ} (hH : 1 ≤ H) : 2 * d + 1 ≤ 
 theorem neZeroPolynomial_2 : CorollariesUpdateConditionCondition_22 := by
   intro hB hR f hf H hH k hk hallImpl
   obtain ⟨u, v, D, hD, hDle, hUV⟩ := hB f hf H hH
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hf.ne_zero (Polynomial.map_zero _)
-  have expInProof_149 : 1 ≤ H := oneLeH_2 rEqZero hH
+  have expInProof_149 : 1 ≤ H := oneLeH_2 argumentInProof_438 hH
   set r := f.natDegree
   set N := corollariesUpdateCondition_9 r H with hN
   have hrootsInProof_8 := addBound_595 r expInProof_149

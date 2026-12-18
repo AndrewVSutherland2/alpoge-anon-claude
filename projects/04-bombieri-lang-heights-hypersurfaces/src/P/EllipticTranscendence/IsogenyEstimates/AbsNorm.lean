@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.AddValuationWithTop
@@ -43,7 +43,7 @@ theorem h1SubNeZero : G.NumberFieldLogFinrankCondition_3 := by
       by_contra hn
       apply (Function.mem_mulSupport.1 hw)
       rw [if_neg (fun h => hn (Finset.mem_coe.2 ((hS w).2 h)))]
-  have differentiableOnEqExp : Real.log (heightOneSpectrumValuation_16 F t) = ∑ w ∈ hfin.toFinset, Real.log (Ideal.absNorm w.asIdeal : ℝ) := by
+  have argumentInProof_397 : Real.log (heightOneSpectrumValuation_16 F t) = ∑ w ∈ hfin.toFinset, Real.log (Ideal.absNorm w.asIdeal : ℝ) := by
     rw [hradImpl, Real.log_prod]
     intro w _
     have := idealBound_16 w
@@ -51,10 +51,10 @@ theorem h1SubNeZero : G.NumberFieldLogFinrankCondition_3 := by
   have hd : (0 : ℝ) < (Module.finrank ℚ F : ℝ) := by exact_mod_cast Module.finrank_pos
   refine ⟨?_, hfin.toFinset, hS, ?_⟩
   · unfold logFinrank_8
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     exact div_nonneg (Finset.sum_nonneg fun w _ => Real.log_nonneg (idealBound_16 w)) hd.le
   · unfold logFinrank_8
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
 
 theorem asIdealIdeal_3 : G.NumberFieldHeightOneSpectrum_41 := by
   intro F _ _ m hm S hS
@@ -86,9 +86,9 @@ theorem asIdealIdeal_3 : G.NumberFieldHeightOneSpectrum_41 := by
 
 
 theorem neCore_2 : G.NumberFieldHeightOneSpectrum_91 := by
-  intro E F _ _ _ _ φ w finsuppStrictBound c hc hφ y q T ⟨hy, hq, ht, hT⟩
+  intro E F _ _ _ _ φ w argumentInProof_399 c hc hφ y q T ⟨hy, hq, ht, hT⟩
   have hc0 : c ≠ 0 := hc.ne'
-  have le1Impl : ∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) ≤ 1 → Core.numberFieldHeightOneSpectrum finsuppStrictBound x ≤ 1 := by
+  have le1Impl : ∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) ≤ 1 → Core.numberFieldHeightOneSpectrum argumentInProof_399 x ≤ 1 := by
     intro x hx
     rw [hφ] at hx
     exact (pow_le_one_iff_of_nonneg (AbsoluteValue.nonneg _ _) hc0).1 hx

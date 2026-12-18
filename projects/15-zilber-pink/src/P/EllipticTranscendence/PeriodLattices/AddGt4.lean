@@ -37,14 +37,14 @@ theorem submonoidEndIdentity_14 (x : ℂ) : ∃ l : ℂ, l ≠ 0 ∧ l ≠ 1 ∧
     have := hl.eq_zero
     simp at this
     linear_combination this
-  have hAlgebraMapNeZero : l ≠ 0 := by
+  have argumentInProof_405 : l ≠ 0 := by
     rintro rfl
     norm_num at he
   have hl1Impl : l ≠ 1 := by
     rintro rfl
     norm_num at he
-  refine ⟨l, hAlgebraMapNeZero, hl1Impl, ?_⟩
-  rw [powIdentity_330, he, mul_div_assoc, div_self (mul_ne_zero (pow_ne_zero _ hAlgebraMapNeZero)
+  refine ⟨l, argumentInProof_405, hl1Impl, ?_⟩
+  rw [powIdentity_330, he, mul_div_assoc, div_self (mul_ne_zero (pow_ne_zero _ argumentInProof_405)
     (pow_ne_zero _ (sub_ne_zero.mpr hl1Impl))), mul_one]
 
 theorem powIdentity_561 (σ : ℂ →+* ℂ) (l : ℂ) :
@@ -186,8 +186,8 @@ theorem eqZeroOrPosExfalso (hTR : JInvariantUnlikelyIntersections.G.PeriodPairLa
       simp at h1
     · exact h
   have hNBound_5 : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
-  obtain ⟨l, hAlgebraMapNeZero, hl1Impl, hlj⟩ := submonoidEndIdentity_14 (discriminantInProof τ)
-  obtain ⟨L, -, hc⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l hAlgebraMapNeZero hl1Impl
+  obtain ⟨l, argumentInProof_405, hl1Impl, hlj⟩ := submonoidEndIdentity_14 (discriminantInProof τ)
+  obtain ⟨L, -, hc⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l argumentInProof_405 hl1Impl
   have hτ : 0 < ((τ : ℂ) / 1).im := by simpa using τ.im_pos
   have hj0 : JInvariantUnlikelyIntersections.P.germInProof (IsogenyEstimates.TranscendenceMethod.Bernoulli'OneBernoulli'ThreeTheory.periodPair_15 1 τ hτ) = discriminantInProof τ := by
     rw [periodPairIdentity_5, div_one, JInvariantUnlikelyIntersections.unfoldUpperHalfPlaneEq]
@@ -252,7 +252,7 @@ theorem eqZeroOrPosExfalso (hTR : JInvariantUnlikelyIntersections.G.PeriodPairLa
       linear_combination e + (m : ℂ) * hsN
   have hDiscriminantIdentity_2 : JInvariantUnlikelyIntersections.P.germInProof L' = discriminantInProof τ' := by
     rw [← unfoldEqInProof_11 _ _ hLogLeJ, periodPairIdentity_5, hq, JInvariantUnlikelyIntersections.unfoldUpperHalfPlaneEq]
-  have algebraMapInProof_146 : σ l ≠ 0 := (map_ne_zero σ).mpr hAlgebraMapNeZero
+  have algebraMapInProof_146 : σ l ≠ 0 := (map_ne_zero σ).mpr argumentInProof_405
   have hσ1 : σ l ≠ 1 := fun h => hl1Impl (σ.injective (h.trans σ.map_one.symm))
   obtain ⟨Ls, hPeriodPair_3, hcs⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 (σ l) algebraMapInProof_146 hσ1
   obtain ⟨-, -, hsurj⟩ := IsogenyEstimates.TranscendenceMethod.MemLatticePeriodPairTheory.arrIdentityIffLattice (σ l) Ls hcs

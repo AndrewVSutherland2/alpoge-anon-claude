@@ -16,7 +16,7 @@ private theorem sMemPow {F L : Type} [Field F] [NumberField F] [Field L]
   have : (P.under (𝓞 F)).IsMaximal :=
     Ideal.IsPrime.isMaximal (Ideal.IsPrime.under (𝓞 F) P) hw0
   have hPmax : P.IsMaximal := Ideal.IsPrime.isMaximal inferInstance hP
-  obtain ⟨T, hIsDedekindDomainIff⟩ : ∃ T : Finset (Ideal (𝓞 L)),
+  obtain ⟨T, argumentInProof_289⟩ : ∃ T : Finset (Ideal (𝓞 L)),
       ∀ Q, Q ∈ T ↔ Q ∈ Ideal.primesOver (P.under (𝓞 F)) (𝓞 L) ∧ Q ≠ P :=
     ⟨(IsDedekindDomain.primesOver_finite (P.under (𝓞 F)) (𝓞 L)).toFinset.erase P,
       fun Q => by rw [Finset.mem_erase, Set.Finite.mem_toFinset, and_comm]⟩
@@ -27,7 +27,7 @@ private theorem sMemPow {F L : Type} [Field F] [NumberField F] [Field L]
     · exact hIP h
     · rw [hK] at h
       obtain ⟨Q, hLogLePow_11, hQP⟩ := (Ideal.IsPrime.prod_le inferInstance).mp h
-      obtain ⟨hQ, hQne⟩ := (hIsDedekindDomainIff Q).mp hLogLePow_11
+      obtain ⟨hQ, hQne⟩ := (argumentInProof_289 Q).mp hLogLePow_11
       have : Q.IsPrime := hQ.1
       have hAevalGtElim : Q ≠ ⊥ := by
         rintro rfl
@@ -48,7 +48,7 @@ private theorem sMemPow {F L : Type} [Field F] [NumberField F] [Field L]
     rw [hz1Impl]
     exact neg_mem hy
   · intro Q hQ hAevalEqZero_2 hQP
-    have hLogLePow_11 : Q ∈ T := (hIsDedekindDomainIff Q).mpr ⟨⟨hQ, ⟨hAevalEqZero_2.symm⟩⟩, hQP⟩
+    have hLogLePow_11 : Q ∈ T := (argumentInProof_289 Q).mpr ⟨⟨hQ, ⟨hAevalEqZero_2.symm⟩⟩, hQP⟩
     rw [hK] at hz
     exact Ideal.le_of_dvd (Finset.dvd_prod_of_mem _ hLogLePow_11)
       (Ideal.mul_le_right (I := I) (J := ∏ Q ∈ T, Q ^ m) hz)

@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisReductionEstimates.EquivariantFamilies.ComapSubmodule
+public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 
 @[expose] public section
 

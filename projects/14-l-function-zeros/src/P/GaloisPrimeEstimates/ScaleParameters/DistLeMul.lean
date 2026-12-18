@@ -226,18 +226,18 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
       (w.coneIdentity_20 J.of_applyInProof J.le_one P locInProof_65 squarefreeInProof_10 hEi
         fun v => ((Ω * (v : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))).symm
     have t1 := (distBound (w.A.reduceFiltration P (MatrixSuccCondition.Y c)) (entropyFiltration (w.A.res P) V)
-      (w.coneImpl P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
+      (w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
       (entropyFiltration (w.A.res P) V))
-    have t3Impl := (distBound (w.coneImpl P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
+    have t3Impl := (distBound (w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
       (entropyFiltration (w.A.res P) V) (w.A.reduceFiltration P (J.Y L)) (entropyFiltration (w.A.res P) V))
     rw [dist_self] at t1 t3Impl
     rw [dist_comm] at d2
     have tr := dist_triangle4 (w.A.reduceFiltration P (MatrixSuccCondition.Y c) ⊞₂ entropyFiltration (w.A.res P) V)
-      ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
-      ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
+      ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
+      ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
       (w.A.reduceFiltration P (J.Y L) ⊞₂ entropyFiltration (w.A.res P) V)
-    have t2 : dist ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
-        entropyFiltration (w.A.res P) V) ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
+    have t2 : dist ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
+        entropyFiltration (w.A.res P) V) ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
         entropyFiltration (w.A.res P) V) = 0 := by rw [hValuationIff, dist_self]
     have hmid : dist (w.A.reduceFiltration P (MatrixSuccCondition.Y c) ⊞₂ w.A.reduceFiltration P F) (w.A.reduceFiltration P (J.Y L) ⊞₂ w.A.reduceFiltration P F) ≤
         2 * sc.e := by
@@ -282,14 +282,14 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
     linarith
   set S' := 40 * X ^ 2 with vecMulVecInProof_3
   have hHSIdentity : 0 < S' := by positivity
-  set K' := sc.e ^ 2 / (800 * S') with maxSzpiroIndex_5
+  set K' := sc.e ^ 2 / (800 * S') with argumentInProof_386
   have hAddNonnegIdentity : 0 < K' := by positivity
   have hMulIdentity_172 : √(8 * S' * K') = sc.e / 10 := by
-    rw [maxSzpiroIndex_5, show 8 * S' * (sc.e ^ 2 / (800 * S')) = (sc.e / 10) ^ 2 by field_simp; ring]
+    rw [argumentInProof_386, show 8 * S' * (sc.e ^ 2 / (800 * S')) = (sc.e / 10) ^ 2 by field_simp; ring]
     exact Real.sqrt_sq (by positivity)
   have hAddIdentity_147 : 2 * S₁ + 2 * δ ≤ S' := by linarith
   have logInProof_152 : 1 ≤ 2 * S₁ / δ := by rw [le_div_iff₀ hValueNonneg]; linarith
-  have differentiableOnEqExp : Real.log (2 * S₁ / δ) ≤ 2 * S₁ / δ :=
+  have argumentInProof_397 : Real.log (2 * S₁ / δ) ≤ 2 * S₁ / δ :=
     (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hLogNonneg : 0 ≤ Real.log (2 * S₁ / δ) := Real.log_nonneg logInProof_152
   have hPowEqBy_261 : 2 * S₁ / δ ≤ 300 * X ^ 3 := by
@@ -298,7 +298,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
       _ = 300 * X ^ 3 := by ring
   have hB₁ : sc.G + 2000 * (√sc.T + 1) + 2000 * S₁ * Real.log (2 * S₁ / δ) ≤ 10 ^ 7 * X ^ 5 := by
     have : 2000 * S₁ * Real.log (2 * S₁ / δ) ≤ 2000 * (15 * X ^ 2) * (300 * X ^ 3) :=
-      mul_le_mul (mul_le_mul_of_nonneg_left hPowIdentity_264 (by norm_num)) (differentiableOnEqExp.trans hPowEqBy_261) hLogNonneg (by positivity)
+      mul_le_mul (mul_le_mul_of_nonneg_left hPowIdentity_264 (by norm_num)) (argumentInProof_397.trans hPowEqBy_261) hLogNonneg (by positivity)
     have h9Impl : 2000 * (15 * X ^ 2) * (300 * X ^ 3) = 9 * 10 ^ 6 * X ^ 5 := by ring
     linarith
   have hPowEqBy_171 : 2 * S' / δ ≤ 800 * X ^ 3 := by
@@ -317,7 +317,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
         calc 2000 * S' * (2 * S' / δ) ≤ 2000 * (40 * X ^ 2) * (800 * X ^ 3) := by rw [vecMulVecInProof_3]; gcongr
           _ = 64 * 10 ^ 6 * X ^ 5 := by ring
       linarith
-    rw [maxSzpiroIndex_5, div_div_eq_mul_div]
+    rw [argumentInProof_386, div_div_eq_mul_div]
     calc _ ≤ 10 ^ 8 * X ^ 5 * (800 * S') / sc.e ^ 2 := by gcongr
       _ = 10 ^ 8 * X ^ 5 * (800 * S') * (1 / sc.e ^ 2) := by ring
       _ ≤ 10 ^ 8 * X ^ 5 * (800 * S') * X ^ 2 := by gcongr

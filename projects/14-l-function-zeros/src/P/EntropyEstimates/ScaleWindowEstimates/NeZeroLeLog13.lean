@@ -69,20 +69,20 @@ private theorem scIdentity_7 (sc sc' : UltrafilterTendstoAtTopRepData) (h : sc'.
   norm_num
 
 theorem neZeroLeLog_15 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N), IsUniformLocal (pairVariables B' X) →
       dist ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-        ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
+        ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
         ResidueFamilyEstimates.oneInProof sc 2 := by
   obtain ⟨C₁, c₁, hS⟩ := neZeroLeLog_3 hH
   refine ⟨C₁, 27 * c₁ + 600, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hLogLeZ 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J B' X hBX
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hLogLeZ 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J B' X hBX
   set c := 27 * c₁ + 600 with hCEqAdd
   clear_value c
   obtain ⟨⟨he, hArithmeticActionMemSubmodule⟩, hK, expInProof_150, hPowBound_72, hLoBound_3, hLatticeEqBy_2, hlo, consValFinOne, hY⟩ := hE.logBound
@@ -151,7 +151,7 @@ theorem neZeroLeLog_15 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
       · show sc.e * sc.T ^ 26 ≤ (sc.T ^ 27) ^ (-20 : ℝ)
         rw [Real.rpow_neg (by positivity), show ((20 : ℝ)) = ((20 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
         exact hEBound 20 (by omega)
-  have hEvalDistinct_2 : PairFilterLogUpdateCommData C₁ c₁ sc' g ε Θ r κ m N ϖ i₀ kl hMap := by
+  have hEvalDistinct_2 : PairFilterLogUpdateCommData C₁ c₁ sc' g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 := by
     refine { hLogLeZ with hPowBound_7 := ?_, posCardLe := ?_ }
     · show Θ ^ c₁ ≤ sc.T ^ 27
       have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hLogLeZ.leTransLe]
@@ -174,7 +174,7 @@ theorem neZeroLeLog_15 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     have h := Real.rpow_le_rpow hT0Impl.le (le_self_pow₀ coefficientNormInProof (by norm_num) : sc.T ≤ sc.T ^ 27)
       (by norm_num : (0 : ℝ) ≤ 1 / 1000)
     linarith [hLogLePow_11 i]
-  have hJImpl : ∀ α : matrixInProof_2 κ m, ∃ J' : w.AtTopMeasureCondition sc' (Q α.2) (icoIndicator_2 g i₀ kl hMap α), J'.Y = (J α).Y := by
+  have hJImpl : ∀ α : matrixInProof_2 κ m, ∃ J' : w.AtTopMeasureCondition sc' (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α), J'.Y = (J α).Y := by
     intro α
     refine ZeroFreeHalfPlane.PairMemDomUpperData.AtTopMeasureCondition.tendstoDistinct w (J α) rfl rfl rfl rfl ?_ ?_ le_rfl le_rfl (J α).hat
     · show sc.T ≤ sc.T ^ 27
@@ -184,7 +184,7 @@ theorem neZeroLeLog_15 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
   choose J' hJ' using hJImpl
   have hfam : (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) = (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) :=
     funext fun α => unfoldEqInProof_19 (J α) (J' α) (hJ' α)
-  have key := hS w sc' g hScEqBy_9 ε Θ r κ m N ϖ i₀ kl hMap hEvalDistinct_2 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q hQ' hLogLePow_19 J' B' X hBX
+  have key := hS w sc' g hScEqBy_9 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hEvalDistinct_2 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q hQ' hLogLePow_19 J' B' X hBX
   rw [hfam, scIdentity_7 sc sc' hT'] at key
   exact key
 

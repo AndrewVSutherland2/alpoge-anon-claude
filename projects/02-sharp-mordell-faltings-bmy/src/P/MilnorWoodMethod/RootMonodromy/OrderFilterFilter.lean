@@ -54,7 +54,7 @@ private theorem periodicInProof_3 {u : ℂ → ComputableIrreducibleCondition k 
 
 private theorem circleMapIdentity_6 (orderFilter : CarryLiftFlatNormalFormData) (nestedInProof_5 : TopologicalSpaceContinuousCondition) (filterInProof_8 : AnalyticAtSeparableCondition)
     (nested : AnalyticAtInjectiveCondition_3) (nestedInProof_3 : TopologicalSpaceTowerConstants) (nestedInProof_6 : ValuationConditionColCondition) (Q : SchemeBranchSmoothCurveIntegralData k (d + 2))
-    (A : TowerConstantsImpl (ValuationCondition k (d + 2))) (Ω : Set (ValuationCondition k (d + 2))) (v : Fin k) (hQ : Q.ProdCoeSortCondition_2 A Ω v)
+    (A : CoveringTower (ValuationCondition k (d + 2))) (Ω : Set (ValuationCondition k (d + 2))) (v : Fin k) (hQ : Q.ProdCoeSortCondition_2 A Ω v)
     (u : ℂ → ComputableIrreducibleCondition k (d + 2)) (hu : AnalyticAt ℂ u 0) (hn : ¬(u 0).SubMatrixLowRelEqCases)
     (hg : ∀ᶠ s in 𝓝[≠] (0 : ℂ), (u s).ValuationCondition) {L : ℕ} {a : ℕ → ℝ} {β : ℕ → ℂ} (hCutEqMin : SubalgebraEndTopIntIdemData (u 0) L a β) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ x : ℝ → ValuationCondition k (d + 2), x 0 ∈ Ω → (∀ θ, (x θ).1 = u (circleMap 0 r θ)) →

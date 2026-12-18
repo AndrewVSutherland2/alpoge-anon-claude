@@ -1,4 +1,4 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 
 noncomputable section
 
@@ -186,7 +186,7 @@ private lemma expBound_182 {c : ℕ} (hc : A.ValuationSubringAlgebraMapCondition
     rfl
 
 private lemma isomorphicInProof_4 (hR : A.SignIdentityWittVectorCondition R) (hU : DerivationDimKerIsClopenFormallyData U A.submonoidEndRes A.D) {b : Fin A.N} {T : ValuationAlgebraMapNatTraceDualData (MvPolynomialAevalCondition R) n}
-    (hT : A.DifferentiableOnBallCondition b T) : T.IsomorphicImpl_2 U.α (MvPolynomialAevalCondition.val (A.σ b) ∘ T.ι) := by
+    (hT : A.DifferentiableOnBallCondition b T) : T.BoundedDiffLogNormSq U.α (MvPolynomialAevalCondition.val (A.σ b) ∘ T.ι) := by
   have hMatrixZModEqMapSub : A.σ b ∈ R := hR.1 (A.s b)
   have algebraMapInProof_146 : A.σ b ≠ 0 := A.ne b
   choose C hC using fun i : Fin (n + 1) => DifferentiableOnBallCondition.addSubgroupInProof_10 A hT (A.subsetAdjoinMem_4 b (A.o i))
@@ -275,7 +275,7 @@ private lemma inlIdentity_103 (hy : Function.Injective y) (hR : A.SignIdentityWi
 
 private lemma isomorphicGt {c : ℕ} (hc : A.ValuationSubringAlgebraMapCondition_4 c) (hR : A.SignIdentityWittVectorCondition R) (hU : DerivationDimKerIsClopenFormallyData U A.submonoidEndRes A.D) {b : Fin A.N}
     {T : ValuationAlgebraMapNatTraceDualData (MvPolynomialAevalCondition R) n} (hT : A.DifferentiableOnBallCondition b T) (hon : T.MonoMonotoneFiniteSetoidData U) :
-    T.IsomorphicImpl_2 (A.expBound U c) fun ζ => T.J (T.ι ζ) / divNatInProof (A.a b) ζ := by
+    T.BoundedDiffLogNormSq (A.expBound U c) fun ζ => T.J (T.ι ζ) / divNatInProof (A.a b) ζ := by
   have hσ : ∀ b, A.σ b ∈ R := fun b => hR.1 _
   have hF : ∀ b, A.σ b ^ c * A.integralIdentity_3 b ∈ R := fun b => R.mul_mem (R.pow_mem (hσ b) c) (A.integralIdentityMemR hR b)
   have hg : ∀ b', (A.σ b' / A.σ b) ^ c * (A.integralIdentity_3 b' / A.integralIdentity_3 b) ∈ A.ring b := fun b' => ((hc.2 b').2.2.2 b).2.2

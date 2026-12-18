@@ -109,14 +109,14 @@ theorem eNNRealBound_14 (D : MatrixInProof_3 sh) (γ : ℝ) {ψ : G → ℂ} (h�
   have submoduleMatrix_8 : 0 ≤ K * (60 * n * MvPolynomialTotalDegreeCondition) := by positivity
   refine ⟨A * (72 * n * M + 24 * n * MvPolynomialTotalDegreeCondition / r ^ 2) + 1 + K * (60 * n * MvPolynomialTotalDegreeCondition), by linarith,
     fun T u0 hu0 hT => ?_⟩
-  have hValueEqZero_27 : 0 < u0 := by linarith
+  have argumentInProof_426 : 0 < u0 := by linarith
   have hT0Impl : 0 ≤ T := by linarith
   set B : ℝ := logInProof_27 u0 T with maxInProof_117
   have hbasisInl : Real.log 2 ≤ B := logBound_388 hu0 hT
   have hLeTransIdentity_57 : 2 / 3 ≤ B := by linarith [Real.log_two_gt_d9]
   have hB0 : 0 ≤ B := by linarith
   set F : G → ℝ → ℝ := target γ ψ u0 T with spaceCircleMap
-  have hFc : ∀ τ, Continuous (cexpInProof_4 T (F τ)) := continuousCexp_2 γ ψ hValueEqZero_27 hT0Impl
+  have hFc : ∀ τ, Continuous (cexpInProof_4 T (F τ)) := continuousCexp_2 γ ψ argumentInProof_426 hT0Impl
   set N : ℝ → ℝ := fun t => ∑ τ : G, ‖cexpInProof_4 T (F τ) t‖ ^ 2 with denInProof_14
   have hNBound_5 : Continuous N := continuous_finset_sum _ fun τ _ => ((hFc τ).norm).pow 2
   have inlInr : ∀ t, 0 ≤ N t := fun t => Finset.sum_nonneg fun τ _ => sq_nonneg _
@@ -124,10 +124,10 @@ theorem eNNRealBound_14 (D : MatrixInProof_3 sh) (γ : ℝ) {ψ : G → ℂ} (h�
     with finitePlaceLog_9
   have hUnivGtGood_2 : ∀ t, N t ≤ 3 * n * (2 * (B ^ 2 + 4)) * g t := by
     intro t
-    refine (cexpLeCard hψ hValueEqZero_27 hT0Impl t).trans ?_
-    have h1 := cexpLeLog_2 hValueEqZero_27 hT0Impl t
-    have h2 := cexpLeLog_2 hValueEqZero_27 hT0Impl (t + γ)
-    have h3 := cexpLeLog_2 hValueEqZero_27 hT0Impl (t - γ)
+    refine (cexpLeCard hψ argumentInProof_426 hT0Impl t).trans ?_
+    have h1 := cexpLeLog_2 argumentInProof_426 hT0Impl t
+    have h2 := cexpLeLog_2 argumentInProof_426 hT0Impl (t + γ)
+    have h3 := cexpLeLog_2 argumentInProof_426 hT0Impl (t - γ)
     have valuationIdentity_252 : 0 ≤ 3 * n := by positivity
     calc 3 * n * (‖cexpInProof_9 u0 T t‖ ^ 2 + ‖cexpInProof_9 u0 T (t + γ)‖ ^ 2 +
           ‖cexpInProof_9 u0 T (t - γ)‖ ^ 2) ≤ 3 * n * (2 * (B ^ 2 + 4) / (1 + t ^ 2) +
@@ -141,10 +141,10 @@ theorem eNNRealBound_14 (D : MatrixInProof_3 sh) (γ : ℝ) {ψ : G → ℂ} (h�
     have h2 := ht γ (by rw [hS]; simp)
     rw [sub_zero] at h0
     rw [sub_neg_eq_add] at h1
-    refine (cexpLeCard hψ hValueEqZero_27 hT0Impl t).trans ?_
-    have e1 := cexpLePow hValueEqZero_27 hT0Impl hr0 hr1 h0.le
-    have e2 := cexpLePow hValueEqZero_27 hT0Impl hr0 hr1 h1.le
-    have e3Impl := cexpLePow hValueEqZero_27 hT0Impl hr0 hr1 h2.le
+    refine (cexpLeCard hψ argumentInProof_426 hT0Impl t).trans ?_
+    have e1 := cexpLePow argumentInProof_426 hT0Impl hr0 hr1 h0.le
+    have e2 := cexpLePow argumentInProof_426 hT0Impl hr0 hr1 h1.le
+    have e3Impl := cexpLePow argumentInProof_426 hT0Impl hr0 hr1 h2.le
     have valuationIdentity_252 : 0 ≤ 3 * n := by positivity
     calc 3 * n * (‖cexpInProof_9 u0 T t‖ ^ 2 + ‖cexpInProof_9 u0 T (t + γ)‖ ^ 2 +
           ‖cexpInProof_9 u0 T (t - γ)‖ ^ 2) ≤ 3 * n * (8 / r ^ 2 / (1 + t ^ 2) +
@@ -152,7 +152,7 @@ theorem eNNRealBound_14 (D : MatrixInProof_3 sh) (γ : ℝ) {ψ : G → ℂ} (h�
           gcongr
       _ = _ := by simp only [finitePlaceLog_9]; ring
   have hbmImpl : Measurable fun t : ℝ => ENNReal.ofReal (‖cexpInProof_9 u0 T t‖ ^ 2) :=
-    ((continuousCexp hValueEqZero_27 hT0Impl).norm.pow 2).measurable.ennreal_ofReal
+    ((continuousCexp argumentInProof_426 hT0Impl).norm.pow 2).measurable.ennreal_ofReal
   have hENNRealEqBy_2 : ∫⁻ t, ENNReal.ofReal (N t) ≤ ENNReal.ofReal (72 * n * B) := by
     have hENNRealIdentity_15 : ∫⁻ t, ENNReal.ofReal (‖cexpInProof_9 u0 T (t + γ)‖ ^ 2) =
         ∫⁻ t, ENNReal.ofReal (‖cexpInProof_9 u0 T t‖ ^ 2) :=
@@ -160,7 +160,7 @@ theorem eNNRealBound_14 (D : MatrixInProof_3 sh) (γ : ℝ) {ψ : G → ℂ} (h�
     have hENNRealIdentity_13 : ∫⁻ t, ENNReal.ofReal (‖cexpInProof_9 u0 T (t - γ)‖ ^ 2) =
         ∫⁻ t, ENNReal.ofReal (‖cexpInProof_9 u0 T t‖ ^ 2) :=
       lintegral_sub_right_eq_self (fun t => ENNReal.ofReal (‖cexpInProof_9 u0 T t‖ ^ 2)) γ
-    have hPowIdentity_15 := eNNRealBound_32 hValueEqZero_27 hT0Impl
+    have hPowIdentity_15 := eNNRealBound_32 argumentInProof_426 hT0Impl
     calc ∫⁻ t, ENNReal.ofReal (N t) ≤ ∫⁻ t, ENNReal.ofReal (3 * n) *
           (ENNReal.ofReal (‖cexpInProof_9 u0 T t‖ ^ 2) + ENNReal.ofReal (‖cexpInProof_9 u0 T (t + γ)‖ ^ 2) +
             ENNReal.ofReal (‖cexpInProof_9 u0 T (t - γ)‖ ^ 2)) := by
@@ -168,7 +168,7 @@ theorem eNNRealBound_14 (D : MatrixInProof_3 sh) (γ : ℝ) {ψ : G → ℂ} (h�
           rw [← ENNReal.ofReal_add (by positivity) (by positivity),
             ← ENNReal.ofReal_add (by positivity) (by positivity),
             ← ENNReal.ofReal_mul (by positivity)]
-          exact ENNReal.ofReal_le_ofReal (cexpLeCard hψ hValueEqZero_27 hT0Impl t)
+          exact ENNReal.ofReal_le_ofReal (cexpLeCard hψ argumentInProof_426 hT0Impl t)
       _ = ENNReal.ofReal (3 * n) * ((∫⁻ t, ENNReal.ofReal (‖cexpInProof_9 u0 T t‖ ^ 2)) +
           (∫⁻ t, ENNReal.ofReal (‖cexpInProof_9 u0 T (t + γ)‖ ^ 2)) +
           ∫⁻ t, ENNReal.ofReal (‖cexpInProof_9 u0 T (t - γ)‖ ^ 2)) := by

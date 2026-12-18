@@ -31,15 +31,15 @@ theorem selGrp_12 (grp : MvPolynomialTopCondition_7) (subringEqMul_4 : MvPolynom
   have h3 : 3 < p := by omega
   have n := subringCover MvPolynomialIdealCondition
   refine ⟨fun P o => ?_, fun P Q => ⟨mulIdentityAdjoinIff, fun r => ⟨powBoundCoprimeMatrix h3 r, fun T t => t.elim (powBoundInProof_82 h3 r) fun t => ?_,
-    fun η => coprimeMatrix_3 h3 n r⟩⟩, fun P c x h u => ⟨fun η g => ?_, fun Q c' x' h' r v => ?_, fun x' t => existsRelativeInequalityAt_2 h3 u (subIff_9.1 t),
+    fun η => coprimeMatrix_3 h3 n r⟩⟩, fun P c x h u => ⟨fun η g => ?_, fun Q c' x' h' r v => ?_, fun x' t => existsPresentedInChart_2 h3 u (subIff_9.1 t),
       fun Q => coprimeMatrix_2 h3 u, fun η g c' x' h' v => ?_⟩⟩
   · obtain ⟨y, a, u, k⟩ := n _ o.2 P.y
     obtain ⟨c, m, x, E, w⟩ := evalEqFderiv (u.integrableGt o.1)
     obtain ⟨F, v⟩ := existsCoprimeOneLeftAdjoinIff (P := (⟨y, a, (1 : FlipCondition e.s.N ℂ) * E⟩ : Pt e)) u
-    have t := relativeInequalityAt m v k w
+    have t := presentedInChart_of_eq m v k w
     refine ⟨polynomialIdentityEqIdeal u u k (intermediateFieldFrame.reflImpl (u.integrableGt o.1)), ⟨F, c, x, t⟩, ?_, fun η => oneIdentity_163 h3 n o⟩
     obtain ⟨x', casesZero⟩ := existsValuationBoundElimBound elimBound valuationEqMinpoly e.toLoc c.t ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ c.etaleLam x
-    obtain ⟨Q, ⟨_, _, s, s', j, r⟩, t'⟩ := existsRelativeInequalityAt_2 h3 t casesZero ((1 : FlipCondition e.s.N e.K).map e.K.subtype)
+    obtain ⟨Q, ⟨_, _, s, s', j, r⟩, t'⟩ := existsPresentedInChart_2 h3 t casesZero ((1 : FlipCondition e.s.N e.K).map e.K.subtype)
     obtain ⟨⟨φ, l⟩, ok⟩ := subfieldNat 3 c m
     obtain ⟨-, finrankEqSubmodule, -, natDegreeEqQ, -⟩ := elimBound.2 p e.toLoc
     obtain ⟨⟨G, f, -⟩, wn⟩ := fb ⊤ p e.μ mvPolynomialIsHomogeneous (by omega) (eNNRealLeMul _) _ _ _ (ok φ l).1 _ e.toRingHomSubtype x' finrankEqSubmodule natDegreeEqQ
@@ -54,7 +54,7 @@ theorem selGrp_12 (grp : MvPolynomialTopCondition_7) (subringEqMul_4 : MvPolynom
   · obtain ⟨_, _, s, s', j, r⟩ := r
     exact ⟨_, _, s, mulLeftMulIdentity (mulIdentityAdjoinIff t) s', j, r⟩
   · obtain ⟨y, a, E, w, k, o⟩ := mulMemExistsSingle_2 u
-    exact existsRelativeInequalityAt_3 h3 n u.1 (mulAssocFinrankIdentity w η) (mulMemSubgroupZMod k.1 (G2 g)) o
+    exact existsPresentedInChart_3 h3 n u.1 (mulAssocFinrankIdentity w η) (mulMemSubgroupZMod k.1 (G2 g)) o
   · obtain ⟨x'', h'', s, t⟩ := existsXH h3 u r v
     exact ⟨x'', h'', s, subIff_9.2 t⟩
   obtain ⟨y, a, E, w, k, o⟩ := mulMemExistsSingle_2 u

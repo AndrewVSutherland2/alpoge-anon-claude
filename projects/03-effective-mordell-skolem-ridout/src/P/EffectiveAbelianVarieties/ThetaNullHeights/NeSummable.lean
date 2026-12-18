@@ -3,7 +3,7 @@ import P.EffectiveAbelianVarieties.ThetaNullHeights.SummableMulOfSummableNormSum
 
 noncomputable section
 namespace Arithmetic.AbelianHeights.ThetaNullHeight.MvPolynomialTotalDegreeCondition_20
-open MvPolynomial Complex MatrixSiegelCondition_96
+open MvPolynomial Complex ThetaProductDerivativeExpansion
 
 variable {g M : ℕ}
 

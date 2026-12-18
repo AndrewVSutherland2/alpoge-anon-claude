@@ -4,7 +4,7 @@ public import P.BoxTileEstimates.RationalApproximation.LogBound
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeSqrtNegAbsLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeSqrtNegAbsLeTheory
 
 theorem exceptionalLeLogHeight {G e N c : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e ≤ 1 / 100) (hN : 1 ≤ N)
     (hMulBound_25 : 10 * N ≤ G) (hc0 : 0 ≤ c) (hc : c ≤ G) :
@@ -17,13 +17,13 @@ theorem exceptionalLeLogHeight {G e N c : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he
   have hM1 : 1 ≤ M := by nlinarith
   have hMle : M ≤ 2 * G ^ 2 := by nlinarith
   have hq : 1 ≤ 2 * M / e := by rw [le_div_iff₀ he]; linarith
-  have differentiableOnEqExp : Real.log (2 * M / e) ≤ 2 * M / e :=
+  have argumentInProof_397 : Real.log (2 * M / e) ≤ 2 * M / e :=
     (Real.log_le_sub_one_of_pos (div_pos (by linarith) he)).trans (by linarith)
   have h1 : e * (N * G) ≤ G ^ 2 := by nlinarith
   have hk : 0 ≤ c * N * M := by positivity
   have h2 : e * (c * N * M * Real.log (2 * M / e)) ≤ 2 * c * N * M ^ 2 := by
     have : e * (c * N * M * Real.log (2 * M / e)) ≤ e * (c * N * M * (2 * M / e)) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left differentiableOnEqExp hk) he.le
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left argumentInProof_397 hk) he.le
     have heq : e * (c * N * M * (2 * M / e)) = 2 * c * N * M ^ 2 := by field_simp
     linarith
   have hM2 : M ^ 2 ≤ 4 * G ^ 4 := by nlinarith
@@ -173,4 +173,4 @@ theorem powBoundInProof_421 {G e N Λ B d c I : ℝ} (hG : 100 ≤ G) (he : 0 < 
   rw [hreImpl, le_div_iff₀ (by linarith)]
   linarith [hmainImpl]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeSqrtNegAbsLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeSqrtNegAbsLeTheory

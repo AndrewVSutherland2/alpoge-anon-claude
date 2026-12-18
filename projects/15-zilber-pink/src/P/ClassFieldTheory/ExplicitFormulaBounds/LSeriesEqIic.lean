@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.PowIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.NormBound
 import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralEqMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -142,4 +142,4 @@ theorem lSeriesEqIic (c : ℕ → ℂ) (K : ℝ)
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

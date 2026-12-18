@@ -39,7 +39,7 @@ theorem dependsOnSubmoduleSize (I : Finset MixedAlphabetIndex) : DependsOn (subm
 variable [W.IsDense]
 
 theorem depDependsOn {g : stableGLModPow p j} {i : ℕ} {σ : Type} [Fintype σ] (ι : σ → ℕ) (hι : ∀ α, ι α ≠ i) {y : W.M.F}
-    (hy : IsFixedByStabilizer (fun ω α => evenForm (column g (ι α)) ω) y) : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y := by
+    (hy : IsFixedByStabilizer (fun ω α => evenForm (column g (ι α)) ω) y) : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y := by
   have dep : DependsOn (moveVar (stableGLToRenaming _ evenEmbedding g)⁻¹ fun ω α => evenForm (column g (ι α)) ω)
       (((Finset.univ.image ι).image fun l => coordIndex (p ^ (j + 1)) (evenEmbedding l) : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) := fun ω ω' e => by
     funext α
@@ -51,11 +51,11 @@ theorem depDependsOn {g : stableGLModPow p j} {i : ℕ} {σ : Type} [Fintype σ]
   simpa using hι
 
 theorem monoInProof_12 {g : stableGLModPow p j} {i l : ℕ} (hl : l ≠ i) {y : W.M.F} (hy : IsFixedByStabilizer (evenForm (column g l)) y) :
-    (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y :=
+    (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y :=
   depDependsOn (fun _ : Unit => l) (fun _ => hl) (hy.mono fun _ _ e => congrFun e ())
 
 theorem monoSetoid {g : stableGLModPow p j} {i : ℕ} (hg : ∀ l < i, column g l = basisVec l) {y : W.M.F}
-    (hy : IsFixedByStabilizer (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding i)) y) : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y := by
+    (hy : IsFixedByStabilizer (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding i)) y) : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y := by
   refine depDependsOn (fun l : Fin i => l) (fun l => l.2.ne) (hy.mono fun ω ω' e => ?_)
   have : Setoid.ker (fun ω (l : Fin i) => coordVar (p ^ (j + 1)) (evenEmbedding l) ω) ω ω' := funext fun l => by
     have := congrFun e l
@@ -64,12 +64,12 @@ theorem monoSetoid {g : stableGLModPow p j} {i : ℕ} (hg : ∀ l < i, column g 
   exact this
 
 theorem fixMatrixZMod {g : stableGLModPow p j} {i n : ℕ} (hg : stableGL.ActsBelow g n) (hi : i < n) {I : Finset MixedAlphabetIndex}
-    (hI : Disjoint (coordIndices (p ^ (j + 1)) evenEmbedding n) I) {y : W.M.F} (hy : RenamingDisjointCondition I y) : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y := by
+    (hI : Disjoint (coordIndices (p ^ (j + 1)) evenEmbedding n) I) {y : W.M.F} (hy : RenamingDisjointCondition I y) : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y := by
   have fix : (stableGLToRenaming _ evenEmbedding g)⁻¹ • y = y := inv_smul_eq_iff.2 (hy _ _ (renamingMatrixZMod evenEmbedding powBoundInProof_21 hg) hI.symm).symm
-  rw [FamElimInrDepNilData.subalgebraMvPolynomial, matrixZModSubgroupZMod, fix]
+  rw [RenamedBlock.InvSmulStepsMemDisjointStepClosure, matrixZModSubgroupZMod, fix]
   exact hy.existsMvPolynomialAeval (hI.mono_left (Finset.singleton_subset_iff.2 (iffDisjointDisjointRight.2 hi)))
 
-theorem matrixIdentity_362 {B : FamElimInrDepNilData} {x y u : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.subalgebraMvPolynomial W y) (hu : B.subalgebraMvPolynomial W u) :
+theorem matrixIdentity_362 {B : RenamedBlock} {x y u : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.InvSmulStepsMemDisjointStepClosure W y) (hu : B.InvSmulStepsMemDisjointStepClosure W u) :
     conePairing (x ⊞₂ y) u = conePairing y u := by
   have cone : SmulBoxSpanDisjointUnionRightData (Set.range fun c : ℝ≥0 => c • x) :=
     ⟨⟨0, RadialMetricAction.valueEqZero_3 x⟩, by rintro c _ ⟨a, rfl⟩; exact ⟨c * a, mul_smul c a x⟩,
@@ -79,7 +79,7 @@ theorem matrixIdentity_362 {B : FamElimInrDepNilData} {x y u : W.M.F} (hN : IsPo
   simpa using this.2.1
 
 theorem isFiniteMeasureGtIndicatorIdentity (g : stableGLModPow p j) (s : Finset ℕ) {x : ℕ → W.M.F} (hx : ∀ l, IsPolarToInvariants (x l) ∧ IsFixedByStabilizer (evenForm (column g l)) (x l)) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ l ∈ s, x l ∈ 𝒦 :=
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ l ∈ s, x l ∈ 𝒦 :=
   let ⟨𝒦, h, h', _⟩ := matrixConditionMembership (iffCardSubmoduleIndep.1 (submoduleZModGt g (Function.Embedding.subtype (· ∈ s)))).2
     (x := fun l : s => x l) fun l => hx l
   ⟨𝒦, h, fun l hl => h' ⟨l, hl⟩⟩
@@ -125,7 +125,7 @@ theorem matrixConditionSubmoduleZMod_3 {a : VectorModPow p j} (ha : reduceModP a
 theorem powEqMul_5 {a : VectorModPow p j} (ha : reduceModP a ≠ 0) : radius (G.up (j + 1) (evenForm a)) ^ 2 = j * windowMass η :=
   hG.powEqFinrank h ((submoduleZMod_15 ha).comp (polynomialIdentityZMod j.le_succ))
 
-theorem eraseInProof (g : stableGLModPow p j) (i : ℕ) (s : Finset ℕ) : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W (columnBoxSum G g (s.erase i)) :=
+theorem eraseInProof (g : stableGLModPow p j) (i : ℕ) (s : Finset ℕ) : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W (columnBoxSum G g (s.erase i)) :=
   (matrixZModSubgroupZMod evenEmbedding g i).isClosedInProof_4.1.spanInProof fun k hk =>
     monoInProof_12 (Finset.ne_of_mem_erase hk) (matrixConditionSubmoduleZMod h hG (zModNeZero g k)).2
 
@@ -144,7 +144,7 @@ theorem onePointEqSubmoduleZMod (g : stableGLModPow p j) (i : ℕ) : ∀ᶠ n in
   · split_ifs
     exacts [matrixConditionSubmoduleZMod_2 h hG (zModNeZero g k), matrixConditionSubmoduleZMod h hG (zModNeZero g k)]
 
-theorem matrixIdentity_132 {g : stableGLModPow p j} {i : ℕ} {u : W.M.F} (hu : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W u) : ∀ᶠ n in atTop,
+theorem matrixIdentity_132 {g : stableGLModPow p j} {i : ℕ} {u : W.M.F} (hu : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W u) : ∀ᶠ n in atTop,
     conePairing (subspaceFiltration G (Submodule.span (ZMod p) {reduceModP (column g i)}) n) u = conePairing (coordBoxSum G n) u ∧
     conePairing (columnBoxSum G g ((Finset.range n).erase i)) u = conePairing (coordBoxSum G n) u := by
   filter_upwards [rangeRenamingEqSubmoduleZMod h hG g i, onePointEqSubmoduleZMod h hG g i] with n hV hz

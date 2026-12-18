@@ -7,12 +7,12 @@ namespace Arithmetic.V.SchemeSetting
 
 open NumberField IsDedekindDomain MvPolynomial Module SchemeToBaseSpecToBaseData Height
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : EffectiveForm.ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : EffectiveForm.IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := Nat.le_add_right b 2
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : EffectiveForm.ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : EffectiveForm.IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   induction n with
   | zero => exact le_rfl
   | succ n ih =>
@@ -493,11 +493,11 @@ theorem hGGMulBound : LiftCondition_161 := by
   obtain ⟨L, injectiveAlgebraMap_25⟩ := existsHcoefMvPolynomial d hNsmulMemIdentity
   constructor
   · have h1 := finrankBound_44 d hR0Impl injectiveAlgebraMap_25 y hH hy
-    have differentiableOnEqExp : Real.log R ≤ G g :=
+    have argumentInProof_397 : Real.log R ≤ G g :=
       (Real.log_le_self (Nat.cast_nonneg _)).trans (by exact_mod_cast factorialInProof_189)
     have hLogNonneg : 0 ≤ Real.log R := Real.log_natCast_nonneg R
     have h2 : (finrank ℚ k : ℝ) * Real.log R ≤ g * G g :=
-      mul_le_mul coeffInProof_54 differentiableOnEqExp hLogNonneg (Nat.cast_nonneg _)
+      mul_le_mul coeffInProof_54 argumentInProof_397 hLogNonneg (Nat.cast_nonneg _)
     linarith
   · have h1 := logHeightBound_55 d.θ V.M y hy
     have hs0 : 0 ≤ ∑ v : InfinitePlace k, Real.posLog (v (d.θ : k)) :=

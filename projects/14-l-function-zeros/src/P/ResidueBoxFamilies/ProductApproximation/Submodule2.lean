@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.ProductApproximation.FamZMod3
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 
 @[expose] public section
 
@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.NeZeroZModTheory
+namespace ArtinLSeries.ProductFamilyEstimates.NeZeroZModTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -21,7 +21,7 @@ theorem submoduleInProof_456 {w : PairMemDomUpperData} (N : ℕ) {σ : Type} [Fi
   classical
   have hcomap : ∀ {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] (ξ : FamImpl w Γ) (f : Γ' → Γ)
       (hf : ∀ X : MixedSampleSpace → Γ', IsUniformLocal X → IsUniformLocal fun o => f (X o)) {Λ' e' : ℝ},
-      distLeAdd ξ S Λ' e' → distLeAdd (ξ.comapSubmodule f hf) S Λ' e' := by
+      distLeAdd ξ S Λ' e' → distLeAdd (ξ.comap f hf) S Λ' e' := by
     intro Γ Γ' _ _ ξ f hf Λ' e' hξ X X' hX hX' τ h0 h1 hτ
     refine hξ _ _ (hf X hX) (hf X' hX') τ h0 h1 (le_trans ?_ hτ)
     unfold eventProbability
@@ -42,10 +42,10 @@ theorem submoduleInProof_456 {w : PairMemDomUpperData} (N : ℕ) {σ : Type} [Fi
     have hP : IsUniformLocal (pairVariables (fun o => (V o).2) (fun o => zModCarrier_2 N ch q q' (V o).1)) :=
       indepIff.mpr ⟨h2, hK, hI⟩
     exact zModGt_28 N ch q q' submoduleInProof_35 _ hP
-  have hG : distLeAdd (FamilyOperations.push (FamilyOperations.distDistBound ρ Prod.snd (y.comapSubmodule F hF))) S (Λ + 2 * ρ) e :=
+  have hG : distLeAdd (FamilyOperations.push (FamilyOperations.distDistBound ρ Prod.snd (y.comap F hF))) S (Λ + 2 * ρ) e :=
     FamilyOperations.pushInProof_5 (FamilyOperations.hXDist ρ Prod.snd hS (hcomap y F hF h))
   have key : ∀ Z : MixedSampleSpace → ∀ k : σ × Fin N, ZMod (isClosedLe N ch q q' k), IsUniformLocal Z →
-      (famZMod_13 N ch q q' submoduleInProof_35 y ρ).Y Z = (FamilyOperations.push (FamilyOperations.distDistBound ρ Prod.snd (y.comapSubmodule F hF))).Y Z := by
+      (famZMod_13 N ch q q' submoduleInProof_35 y ρ).Y Z = (FamilyOperations.push (FamilyOperations.distDistBound ρ Prod.snd (y.comap F hF))).Y Z := by
     intro Z hZImpl
     obtain ⟨U, hU, hCardEqCardLeUniv_2⟩ := isRatLeSqrt (ZModSubmoduleCarrier N ch q submoduleInProof_35) hZImpl.1
     have hZU : IsUniformLocal (pairVariables Z U) := indepIff.mpr ⟨hZImpl, hU, hCardEqCardLeUniv_2.symm⟩
@@ -56,4 +56,4 @@ theorem submoduleInProof_456 {w : PairMemDomUpperData} (N : ℕ) {σ : Type} [Fi
   rw [key X hX, key X' hX']
   exact hG X X' hX hX' τ h0 h1 hτ
 
-end ArtinLSeries.CutOutInWeightImpl.NeZeroZModTheory
+end ArtinLSeries.ProductFamilyEstimates.NeZeroZModTheory

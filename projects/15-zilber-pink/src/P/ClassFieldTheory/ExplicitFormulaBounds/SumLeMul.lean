@@ -7,7 +7,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.LogNonneg
 import P.ClassFieldTheory.ExplicitFormulaBounds.NormBound
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -40,4 +40,4 @@ theorem sumLeMul_19 (x : ℝ) (hx : 2 ≤ x) :
   exact IsCompactContDiffCondition.sumLeMul_12 x hx
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

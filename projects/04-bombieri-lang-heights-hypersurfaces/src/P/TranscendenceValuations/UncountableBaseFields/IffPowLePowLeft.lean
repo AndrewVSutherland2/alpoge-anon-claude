@@ -1,17 +1,17 @@
 import P.TranscendenceValuations.UncountableBaseFields.UncountableOver
-import P.TranscendenceValuations.TrdegIntermediateFields.ScalarColumnImage
+import P.TranscendenceValuations.TrdegIntermediateFields.ProdMulDetMem
 set_option autoImplicit false
 
 noncomputable section
 namespace UniformPoints.RelCutTheory.W
 open MvPolynomial Set
-open UniformBounds (RelativeInequalityAt TwoFamGenSymData ratFuncSubmodule ht)
+open UniformBounds (BoundedByJacobianPow TwoFamGenSymData ratFuncSubmodule ht)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 open UniformPoints.W (Bd E)
 theorem monoSucc {q s a : ℕ} (h : a ≤ E q s) : Bd 7 (q + 1 + 1 + 1 + 1) s (s * a * (2 * s + 1)) :=
   Bd.mul (Bd.mul Bd.subInProof_2 (Bd.mono h (by omega))) (Bd.succImpl (Bd.mul Bd.ackBound Bd.subInProof_2))
-theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (pts_3 : UniformPoints.SubringCharZeroCondition_5) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : UniformPoints.W.CardValuationCondition := by
+theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (pts_3 : UniformPoints.SubringCharZeroCondition_5) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : UniformPoints.W.CardValuationCondition := by
   obtain ⟨c, cc, hc⟩ := logLeFinrank
   refine ⟨fun s => s * c s * (2 * s + 1), fun s => Bd.mono (monoSucc (cc s)) (by norm_num), ?_⟩
   intro s k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ _ _ M ModelElimCondition x l u x1 top _ rel existsAnalyticAtMulPos normedFieldEqNorm m m0 matrixIdentity_5 O b J π ⟨pd, go⟩ un
@@ -30,15 +30,15 @@ theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixed
   have ⟨b0Impl, submoduleInProof_41, v, i, natDegreeBound, _⟩ := pd
   have comapInProof := (uniformBounds k K fg σ O v i natDegreeBound).1
   have pos : ∀ {a : K}, a ≠ 0 → 0 < O.valuation a := fun h => zero_lt_iff.2 ((map_ne_zero _).2 h)
-  have valuationBound : ∀ {w}, (∀ m g γ, RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → ∀ (q : K) n (u : σ → K), (∀ j, u j ∈ O) → O.valuation (q * evalInProof D u ^ n) ≤ O.valuation (q * w ^ n) :=
+  have valuationBound : ∀ {w}, (∀ m g γ, BoundedByJacobianPow D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → ∀ (q : K) n (u : σ → K), (∀ j, u j ∈ O) → O.valuation (q * evalInProof D u ^ n) ≤ O.valuation (q * w ^ n) :=
     fun iff q n u hu => by
       have := (iff 1 (evalInProof D u) 1).1 ⟨u, hu, by simp⟩
       rw [one_mul, pow_one] at this
       rw [map_mul, map_mul, map_pow, map_pow]
       exact mul_le_mul_right (pow_le_pow_left' this n) _
-  have key : ∀ w ≠ (0 : K), (∀ m g γ, RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → (∀ i, x (J i) / x b ∈ O) → AlgebraicIndependent k (fun i => x (J i) / x b) →
+  have key : ∀ w ≠ (0 : K), (∀ m g γ, BoundedByJacobianPow D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → (∀ i, x (J i) / x b ∈ O) → AlgebraicIndependent k (fun i => x (J i) / x b) →
       (∀ p ≠ (0 : MvPolynomial σ k), O.valuation π ^ (s * p.totalDegree) ≤ O.valuation (aeval (fun i => x (J i) / x b) p)) →
-      singleIdentityLeD D ((m + m') * (2 * s + 1)) O π ∨ O.valuation (π ^ (s * a * (2 * s + 1)) * x b ^ s * w ^ m) ≤ O.valuation g := fun w finsuppStrictBound iff derivationGtGt algebraicIndependentElim low => by
+      singleIdentityLeD D ((m + m') * (2 * s + 1)) O π ∨ O.valuation (π ^ (s * a * (2 * s + 1)) * x b ^ s * w ^ m) ≤ O.valuation g := fun w argumentInProof_399 iff derivationGtGt algebraicIndependentElim low => by
     refine (lt_or_ge (O.valuation g) _).imp_left fun lt j t' ht' => ?_
     rcases Nat.eq_zero_or_pos j with rfl | j0Impl
     · rw [pow_zero]
@@ -60,7 +60,7 @@ theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixed
     rw [show ht (fun i => x (J i) / x b) O = 1 from max_eq_left (Finset.sup_le fun i _ => (O.valuation_le_one_iff _).2 (derivationGtGt i)), one_pow, ← mul_div_assoc,
       map_div₀, div_le_one₀ (pos (pow_ne_zero _ (mul_ne_zero (mul_ne_zero g0Impl mInProof_2) (pow_ne_zero _ existsAnalyticAtMulPos.2.1)))), map_mul] at hp
     have a1 := ((pow_le_pow_right_of_le_one' un.2.1.le (Nat.mul_le_mul_left s dp)).trans (low p p0))
-    have n := mul_ne_zero (mul_ne_zero (pow_ne_zero (s * a * (2 * s + 1)) un.1) (pow_ne_zero s b0Impl)) (pow_ne_zero m finsuppStrictBound)
+    have n := mul_ne_zero (mul_ne_zero (pow_ne_zero (s * a * (2 * s + 1)) un.1) (pow_ne_zero s b0Impl)) (pow_ne_zero m argumentInProof_399)
     have a2 := un.2.2 (g / _) (by rwa [map_div₀, div_lt_one₀ (pos n)])
     rw [map_div₀, div_le_iff₀ (pos n)] at a2
     have a3 := (iff _ _ _).1 (pfInProof O comapInProof)
@@ -75,7 +75,7 @@ theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixed
     ring
   generalize s * a * (2 * s + 1) = e at key ⊢
   by_cases efImpl : SubringUnivCondition k O fun a => x (J a) / x b
-  · obtain ⟨finsuppStrictBound, iff, low⟩ := uniformPoints_11 k K fg σ z D isHomogeneousIdentity O _ comapInProof.2 efImpl
+  · obtain ⟨argumentInProof_399, iff, low⟩ := uniformPoints_11 k K fg σ z D isHomogeneousIdentity O _ comapInProof.2 efImpl
     have st : ∀ e m c g, TwoFamGenSymData D m (fun O => ht x O ^ c) g → O.valuation (π ^ e * x b ^ c * (evalInProof D fun a => x (J a) / x b) ^ m) ≤ O.valuation g →
         ∃ g', TwoFamGenSymData D (m + 2 * e) (fun O => ht x O ^ (c + 4 * card σ * e)) g' ∧
           O.valuation (x b ^ (c + 4 * card σ * e) * (evalInProof D fun a => x (J a) / x b) ^ (m + 2 * e)) ≤ O.valuation g' := fun e => by
@@ -86,7 +86,7 @@ theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixed
         obtain ⟨g', p', q'⟩ := pts_3 k K fg σ z D isHomogeneousIdentity _ x O b J π m c e g x1 pd efImpl un p q
         rw [show m + 2 * (e + 1) = m + 2 + 2 * e by ring, show c + 4 * card σ * (e + 1) = c + 4 * card σ + 4 * card σ * e by ring]
         exact ih _ _ g' p' q'
-    refine (key _ finsuppStrictBound iff efImpl.1 (let ⟨_, f, _⟩ := efImpl.2; f.tb.1) fun p p0 =>
+    refine (key _ argumentInProof_399 iff efImpl.1 (let ⟨_, f, _⟩ := efImpl.2; f.tb.1) fun p p0 =>
       (pow_le_pow_right_of_le_one' un.2.1.le (Nat.le_mul_of_pos_left _ (b.pos.trans_le ModelElimCondition))).trans (low π un p p0)).imp_right fun h => ?_
     obtain ⟨G, p, q⟩ := st e m s g subringInProof_22 h
     exact ⟨0, Nat.zero_le _, fun _ => rfl, G, p, fun u hu => by rw [pow_zero, one_mul]; exact (valuationBound iff _ _ u hu).trans q⟩
@@ -96,11 +96,11 @@ theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixed
   have iff := fun m g γ => (uniformBounds_2 k K fg σ z D isHomogeneousIdentity O comapInProof).2.1 _ i m g γ du (by rwa [Function.update_self])
   replace up := up _ (uniformBounds k K fg σ O _ i du).2.1
   generalize evalInProof D (Function.update v i π) = w at iff up
-  have finsuppStrictBound : w ≠ 0 := by
+  have argumentInProof_399 : w ≠ 0 := by
     rintro rfl
     simpa using (iff _ _ _).1 (uniformBounds_2 k K fg σ z D isHomogeneousIdentity O comapInProof).1
-  have y0Impl : (evalInProof D fun a => x (J a) / x b) ≠ 0 := (map_ne_zero O.valuation).1 ((pos (mul_ne_zero (pow_ne_zero s un.1) finsuppStrictBound)).trans_le up).ne'
-  refine (key w finsuppStrictBound iff (uniformBounds k K fg σ O _ i' valueEqZero_14).2.1 valueEqZero_14.1.1 low).imp_right fun h => ⟨_, le_rfl, fun q => (efImpl q).elim,
+  have y0Impl : (evalInProof D fun a => x (J a) / x b) ≠ 0 := (map_ne_zero O.valuation).1 ((pos (mul_ne_zero (pow_ne_zero s un.1) argumentInProof_399)).trans_le up).ne'
+  refine (key w argumentInProof_399 iff (uniformBounds k K fg σ O _ i' valueEqZero_14).2.1 valueEqZero_14.1.1 low).imp_right fun h => ⟨_, le_rfl, fun q => (efImpl q).elim,
     g * ((x b ^ (2 * card σ) * evalInProof D fun a => x (J a) / x b) ^ 2) ^ e, ?_, fun u hu => (valuationBound iff _ _ u hu).trans ?_⟩
   · clear h key
     induction e with

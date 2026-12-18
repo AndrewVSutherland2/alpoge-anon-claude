@@ -16,9 +16,9 @@ namespace ForAllDataTranscendentalCondition
 open DyadicCycleBound GridTensorNetworks
 
 private theorem logLePolynomial {P : Type} (F : TensorValuation P) {κ : ℕ} {Q : Type} [Fintype Q] [DecidableEq Q] [Nonempty Q]
-    (y : mvPolynomialMatrix κ → P) {l : ℝ} (hy : ∀ i j, F.d (y (i, true, j)) (y (i, false, j)) = l) :
+    (y : BoundaryEdge κ → P) {l : ℝ} (hy : ∀ i j, F.d (y (i, true, j)) (y (i, false, j)) = l) :
     2 * κ * (l * Real.log (Fintype.card Q)) ≤ F.val (labelledTensor (evalIdentity_9 κ Q) y) := by
-  have h : MaxCondition (logIdentity (E := Fin 2 × Fin κ) (fun w b => ((w.1, !b, w.2) : mvPolynomialMatrix κ)) fun _ => Q) (evalIdentity_9 κ Q) :=
+  have h : MaxCondition (logIdentity (E := Fin 2 × Fin κ) (fun w b => ((w.1, !b, w.2) : BoundaryEdge κ)) fun _ => Q) (evalIdentity_9 κ Q) :=
     MaxCondition.sub' (fun e z => z (e.1, e.2.2)) fun z => by simp [logIdentity, evalIdentity_9]
   refine le_trans (le_of_eq ?_) (F.finrankBound h.finrankBound y)
   simp [F.logIdentity, hy]
@@ -35,8 +35,8 @@ theorem notPosHdiam (h : ¬ DyadicCycleLowerBound) : ¬ FlatCondition_2 memConst
     have := hlen 0 ⟨0, by omega⟩
     rw [e, dist_self, hκ'] at this
     norm_num at this
-  let G := F.toTensorValuation.comapSubmodule pos
-  have hG : ∀ p q, G.d p q = dist (pos p) (pos q) := fun p q => by rw [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist]
+  let G := F.toTensorValuation.comap pos
+  have hG : ∀ p q, G.d p q = dist (pos p) (pos q) := fun p q => by rw [TensorValuation.comapIdentity_4, F.d_eq_dist]
   set c : ℝ := 4 * κ + 8 + G.g (id : Λ → Λ) * Real.log #(univ : Finset Λ).offDiag with hc
   obtain ⟨u, ⟨L, J, hJ0Impl, hJImpl, hEqInProof_42, hL⟩, hu, huc⟩ := ((subLeRexp h (δ := 1 / 100) (by norm_num) 1100).and
     ((eventually_ge_atTop 300).and (eventually_ge_atTop ⌈10 * c⌉₊))).exists
@@ -47,7 +47,7 @@ theorem notPosHdiam (h : ¬ DyadicCycleLowerBound) : ¬ FlatCondition_2 memConst
   have hOutIdentity := Real.log_two_lt_d9
   have hle := OffDiagOneLtTwoTheory.pushEvalIdentity (β := β) hpos (by omega) hcoImpl hu hJ0Impl hJImpl expInProof_149 hH hL (by rw [hκ', hβ']; linarith)
   obtain ⟨p, q, hpq⟩ := exists_pair_ne Λ
-  have hvalImpl := TensorValuation.distLeAdd.le' (F := G) (TensorValuation.distLeAdd.comapSubmodule hF pos) (integralExpLen.finrankEqSubmodule β)
+  have hvalImpl := TensorValuation.distLeAdd.le' (F := G) (TensorValuation.distLeAdd.comap hF pos) (integralExpLen.finrankEqSubmodule β)
     (valueNeZero_8 (expLenNeZero ⟨(p, q), by simp [hpq]⟩) β) hle id
   have hS := logLePolynomial G (Q := Fin (2 ^ u)) hm fun i j => (hG _ _).trans (hlen i j)
   have hT := G.polynomialExpLen (E := (univ : Finset Λ).offDiag) (len := fun e => dist (pos e.1) (pos e.2)) u.cast_nonneg

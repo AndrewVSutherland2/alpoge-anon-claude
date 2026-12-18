@@ -12,7 +12,7 @@ theorem pIdentityContainsSpecialLinear (eisensteinSeriesUpperHalfPlane : Algebra
   obtain ⟨c₁, rfl⟩ := pIdentity_30 d₁
   obtain ⟨c₂, rfl⟩ := pIdentity_30 d₂
   have y := eisensteinSeriesUpperHalfPlane s κ η I R b n pr
-  have factorialBoundIdentity : ∀ k, ContainsSpecialLinearImpl (A k R) := fun k => le_trans b (rBound_3 k R)
+  have factorialBoundIdentity : ∀ k, IsLarge (A k R) := fun k => le_trans b (rBound_3 k R)
   have l : 2 ≤ A 11 R := le_trans (by omega) (show 65536 ≤ _ from factorialBoundIdentity 11)
   have l1 := one_le_two.trans l
   have r := rBound_3 11 R
@@ -25,7 +25,7 @@ theorem pIdentityContainsSpecialLinear (eisensteinSeriesUpperHalfPlane : Algebra
   have e3Impl : contDiffAtEqFderiv ℂ (α × (Option S → ℂ)) = contDiffAtEqFderiv ℂ α + contDiffAtEqFderiv ℂ (Option S → ℂ) := Fintype.card_sum
   have e4 : contDiffAtEqFderiv ℂ ((α × (Option S → ℂ)) × (κ → ℂ)) = contDiffAtEqFderiv ℂ (α × (Option S → ℂ)) + contDiffAtEqFderiv ℂ (κ → ℂ) := Fintype.card_sum
   have n0 : contDiffAtEqFderiv ℂ ((α × (Option S → ℂ)) × (κ → ℂ)) ≤ A 11 R := by
-    have := derivIdealSheafIterate_pow_le (a := R + 1) (b := Fintype.card κ) (x := R) (by omega) (by omega)
+    have := pow_le_of_le_add_two (a := R + 1) (b := Fintype.card κ) (x := R) (by omega) (by omega)
     have := bLePow_2 R
     have := idealLeValuationBound (finrankEqSubmodule R)
     rw [e4, e3Impl, e2, e1, e0]

@@ -4,7 +4,7 @@ public import P.VojtaSharpForm.JacobianHeightDescent.ArithmeticCutOutInWeightCon
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.SharpForm.CutOutInWeightImpl.MatrixLinearIndependentCondition_4
+namespace Arithmetic.V.SharpForm.BlockDeterminants.MatrixLinearIndependentCondition_4
 open Matrix Module
 
 namespace AbsoluteValueMatrixCondition_9
@@ -60,4 +60,4 @@ theorem existsMaxSubmatrix_2 : AbsoluteValueMatrixCondition_9 := by
   change A = A * (A.submatrix f id)⁻¹ * A.submatrix f id
   rw [Matrix.mul_assoc, nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hNeInProof), Matrix.mul_one]
 
-end Arithmetic.V.SharpForm.CutOutInWeightImpl.MatrixLinearIndependentCondition_4
+end Arithmetic.V.SharpForm.BlockDeterminants.MatrixLinearIndependentCondition_4

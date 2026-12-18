@@ -11,20 +11,20 @@ private theorem aevalIff_71 (hI : PlaceCondition_2) (hM : PlaceValuationIdentity
     P.oneLeFinrank 0 (f * P.aevalIff_4 ^ (A P + 1)) := by
   have h := (hI k F _ f).mp hf P
   simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same] at h
-  by_cases rEqZero : f = 0
-  · exact Or.inl (by simp [rEqZero])
+  by_cases argumentInProof_438 : f = 0
+  · exact Or.inl (by simp [argumentInProof_438])
   have ht := P.aevalIffNeZero hP
   right
-  rw [hM k F P _ _ rEqZero (zpow_ne_zero _ ht), P.valuationIdentityIdentity hM ht, P.evalIdentity_6 hP]
+  rw [hM k F P _ _ argumentInProof_438 (zpow_ne_zero _ ht), P.valuationIdentityIdentity hM ht, P.evalIdentity_6 hP]
   rcases h with h | h
-  · exact absurd h rEqZero
+  · exact absurd h argumentInProof_438
   · linarith
 
 private theorem fMembership_51 (hI : PlaceCondition_2) (hM : PlaceValuationIdentityCondition_2) (hP : PlaceValuationIdentityCondition_5)
     {A : EqnLocallyOpensToBaseData k F} {P : PlaceImpl k F} {f : F} (hf : f ∈ pImpl k (A + Finsupp.single P 1))
     (honeImpl : P.oneLeFinrank 1 (f * P.aevalIff_4 ^ (A P + 1))) : f ∈ pImpl k A := by
-  by_cases rEqZero : f = 0
-  · rw [rEqZero]
+  by_cases argumentInProof_438 : f = 0
+  · rw [argumentInProof_438]
     exact Submodule.zero_mem _
   rw [hI k F]
   intro Q
@@ -33,8 +33,8 @@ private theorem fMembership_51 (hI : PlaceCondition_2) (hM : PlaceValuationIdent
     have ht := Q.aevalIffNeZero hP
     right
     rcases honeImpl with h | h
-    · exact absurd h (mul_ne_zero rEqZero (zpow_ne_zero _ ht))
-    rw [hM k F Q _ _ rEqZero (zpow_ne_zero _ ht), Q.valuationIdentityIdentity hM ht, Q.evalIdentity_6 hP] at h
+    · exact absurd h (mul_ne_zero argumentInProof_438 (zpow_ne_zero _ ht))
+    rw [hM k F Q _ _ argumentInProof_438 (zpow_ne_zero _ ht), Q.valuationIdentityIdentity hM ht, Q.evalIdentity_6 hP] at h
     linarith
   · have h := (hI k F _ f).mp hf Q
     simpa only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_of_ne' (Ne.symm hQ),

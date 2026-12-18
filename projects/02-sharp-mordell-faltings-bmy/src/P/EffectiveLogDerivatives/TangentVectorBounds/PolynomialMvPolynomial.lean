@@ -30,7 +30,7 @@ lemma cEqCoeff_2 (c : MvPolynomial Empty ℤ) : c = C (c.coeff 0) := by
   ext m
   rw [Subsingleton.elim m 0, coeff_C, if_pos rfl]
 
-lemma boundedDegreeEmptyLe {G : ℕ → ℕ} (hR : LangImpl.NumberFieldPolynomialCondition G) [NumberField F] (g : ℕ) (x : F)
+lemma boundedDegreeEmptyLe {G : ℕ → ℕ} (hR : PairHeightBounds.NumberFieldPolynomialCondition G) [NumberField F] (g : ℕ) (x : F)
     (h : Exceptional g fun _ : Fin 1 => x) : ht x ≤ G g := by
   obtain ⟨H, hH0, boundedDegree_138, hAevalIdentity_5⟩ := h
   obtain ⟨-, -, -, -, -, -, -, -, -, hAevalIdentity_4, -⟩ := boundedDegree_2 (Fin 1) (Option Empty) g g H H
@@ -61,15 +61,15 @@ lemma boundedDegreeEmptyLe {G : ℕ → ℕ} (hR : LangImpl.NumberFieldPolynomia
 
 lemma cardLePow {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) : 2 * (2 * (g * (g + 1) * (g + 2))) + 1 ≤ G' g := by
   have hG := hL.1
-  have a2 : g + 2 ≤ G^[2] g := hG.addLeMax 2 g
+  have a2 : g + 2 ≤ G^[2] g := hG.add_le_iterate 2 g
   have a0 : g ≤ G^[2] g := by omega
   have a1 : g + 1 ≤ G^[2] g := by omega
-  have m1 : g * (g + 1) ≤ G^[3] g := hG.mulLeMax a0 a1
-  have prodEqMul : g * (g + 1) * (g + 2) ≤ G^[4] g := hG.mulLeMax m1 (hG.up a2 (by norm_num))
-  have h4 : 4 ≤ G^[4] g := by have := hG.addLeMax 4 g; omega
-  have maxLeMaxRightMap : 4 * (g * (g + 1) * (g + 2)) ≤ G^[5] g := hG.mulLeMax h4 prodEqMul
-  have h1 : 1 ≤ G^[5] g := by have := hG.addLeMax 5 g; omega
-  have modelInProof : 4 * (g * (g + 1) * (g + 2)) + 1 ≤ G^[6] g := hG.add_memInProof maxLeMaxRightMap h1
+  have m1 : g * (g + 1) ≤ G^[3] g := hG.mul_le_iterate_succ a0 a1
+  have prodEqMul : g * (g + 1) * (g + 2) ≤ G^[4] g := hG.mul_le_iterate_succ m1 (hG.up a2 (by norm_num))
+  have h4 : 4 ≤ G^[4] g := by have := hG.add_le_iterate 4 g; omega
+  have maxLeMaxRightMap : 4 * (g * (g + 1) * (g + 2)) ≤ G^[5] g := hG.mul_le_iterate_succ h4 prodEqMul
+  have h1 : 1 ≤ G^[5] g := by have := hG.add_le_iterate 5 g; omega
+  have modelInProof : 4 * (g * (g + 1) * (g + 2)) + 1 ≤ G^[6] g := hG.add_le_iterate_succ maxLeMaxRightMap h1
   have := hL.le modelInProof (by norm_num)
   omega
 
@@ -209,7 +209,7 @@ lemma exceptionalGtX_3 {G G' : ℕ → ℕ} (hL : Lift G G') (hM : EffectiveLogD
 
 end NumberFieldFinrankCondition_286
 
-theorem iterateOne : LiftLangCondition_6 := by
+theorem iterateOne : LiftSizeHeightComparison := by
   intro hM G G' hL hR g F _ _ x
   refine ⟨fun hd hx => NumberFieldFinrankCondition_286.exceptionalGtX_3 hL hM g x hd hx, fun h => ?_⟩
   have h1 := NumberFieldFinrankCondition_286.boundedDegreeEmptyLe hR g x h

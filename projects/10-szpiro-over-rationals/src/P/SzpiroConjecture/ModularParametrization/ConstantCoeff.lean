@@ -68,11 +68,11 @@ private theorem derivativeEqZero_13 {A : Type} [CommRing A] : derivative (3 : A�
 
 theorem constantCoeffInProof_2 : WeierstrassCurveCondition_3 := by
   intro A _ W P Q S φ ψ hP hQ hS hcol hφ hψ
-  obtain ⟨l, n, hAlgebraMapNeZero, hPl, hQl, toBlocksInProof_2, hV₂, hV₁, locInl⟩ := hcol
+  obtain ⟨l, n, argumentInProof_405, hPl, hQl, toBlocksInProof_2, hV₂, hV₁, locInl⟩ := hcol
   refine ⟨by simp [hφ.1, hψ.1], ?_⟩
   have hn0Impl : constantCoeff n = 0 := by
     have h := congrArg constantCoeff hPl
-    simpa [hP.2.1, hP.1, hAlgebraMapNeZero] using h.symm
+    simpa [hP.2.1, hP.1, argumentInProof_405] using h.symm
   obtain ⟨u₀, minimalPeriodInProof⟩ : ∃ u : A⟦X⟧, u = 1 - 2 * C W.a₃ * n - 3 * C W.a₆ * n ^ 2 := ⟨_, rfl⟩
   obtain ⟨u₁, hu₁⟩ : ∃ u : A⟦X⟧,
       u = -C W.a₁ - 2 * C W.a₃ * l - 2 * C W.a₄ * n - 6 * C W.a₆ * l * n := ⟨_, rfl⟩
@@ -88,7 +88,7 @@ theorem constantCoeffInProof_2 : WeierstrassCurveCondition_3 := by
     simp [corollariesInProof_45, hR.1, hR.2.1]
   have hcu : IsUnit c := by
     rw [isUnit_iff_constantCoeff, hc]
-    simp [hAlgebraMapNeZero]
+    simp [argumentInProof_405]
   have hdetImpl : IsUnit (lamSubmodule_6 (-(P.1 * Q.1 * S.1)) (P.1 * Q.1 + P.1 * S.1 + Q.1 * S.1)
       (-(P.1 + Q.1 + S.1)) u₀ u₁ lamSubmodule) := by
     rw [isUnit_iff_constantCoeff, lamSubmoduleIdentity_4]

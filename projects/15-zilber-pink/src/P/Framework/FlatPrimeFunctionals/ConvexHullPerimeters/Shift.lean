@@ -100,9 +100,9 @@ theorem valueNonneg_65 (hγ : 0 < γ₀) {ψ : FamNodeData R B G} (hψ : ψ.Stri
     (t : D.J → Set.Icc (0 : ℝ) 1) (b : B) : 0 ≤ integralIdentityCoeffIdentity hD hc hR ψ t b := by
   obtain ⟨h, hh⟩ := surjectiveElimNode hD hγ b
   have : Nonempty {h // elimNode D h = b} := ⟨⟨h, hh⟩⟩
-  have h1 := ψ.posBound_3 (F := F.toTensorValuation.comapSubmodule Subtype.val) (fun T y => hψ T y) b
+  have h1 := ψ.posBound_3 (F := F.toTensorValuation.comap Subtype.val) (fun T y => hψ T y) b
     (fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h)
-  rw [TensorValuation.comapSubmoduleIdentity_18, Flat.vleftIdentity] at h1
+  rw [TensorValuation.comapIdentity_18, Flat.vleftIdentity] at h1
   rw [integralIdentityCoeffIdentity, posNodeEqFlat]
   exact sub_nonneg.2 h1
 
@@ -111,9 +111,9 @@ theorem elimNodeBound (hG : 0 < G) {ψ : FamNodeData R B G} (hψ : ψ.StrictDeri
     (ψ.I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t' h) ≤
       (ψ.I b fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h) +
         shift D (fun j => t j) fun j => t' j := by
-  have hm := ψ.posBound_2 hG (F := F.toTensorValuation.comapSubmodule Subtype.val) (fun T y => hψ T y) b
+  have hm := ψ.posBound_2 hG (F := F.toTensorValuation.comap Subtype.val) (fun T y => hψ T y) b
     (fun h : {h // elimNode D h = b} => elimPos_5 hD hc hR t h) (fun h => elimPos_5 hD hc hR t' h)
-  simp only [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist] at hm
+  simp only [TensorValuation.comapIdentity_4, F.d_eq_dist] at hm
   exact hm.trans (add_le_add le_rfl ((sum_subtype (univ.filter fun h => elimNode D h = b)
     (by simp) fun h => dist (elimPos D (fun j => t j) h) (elimPos D (fun j => t' j) h)).symm.trans_le
     (sum_le_univ_sum_of_nonneg fun _ => dist_nonneg)))

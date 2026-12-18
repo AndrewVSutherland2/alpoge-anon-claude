@@ -91,8 +91,8 @@ theorem contNeZero (hr : 2 ≤ r) : NumberFieldAlgebraicNumbersCondition_12 r :=
   have pos := norm_pos_iff.2 z₁
   have ratio (a) : (intermediateFieldInProof X.Ω (existsEncArr a₁))⁻¹ * intermediateFieldInProof X.Ω (existsEncArr a) = e (θ a / θ a₁) := by
     rw [value a, value a₁, inv_mul_eq_div, mul_div_mul_left _ _ c₀, map_div₀]
-  refine ⟨(intermediateFieldInProof X.Ω (existsEncArr a₁))⁻¹, ⟨(r : AlgebraicNumbers)⁻¹, abcAndLogarithmicRadicalBoundIffIs.2 (by simp [subgroupInProof_3.padicAlgClEqOne nd]), by simp⟩,
-    fun t => ⟨E t, abcAndLogarithmicRadicalBoundIffIs.2 (ExistsMemIcoZpowMemISupOfDirectedTheory.normEqOne_12 matrixInProof_21 t).le, hE t⟩, fun a => ⟨one_ne_zero, fun b => ⟨_, abcAndLogarithmicRadicalBoundIffIs.2 ?_,
+  refine ⟨(intermediateFieldInProof X.Ω (existsEncArr a₁))⁻¹, ⟨(r : AlgebraicNumbers)⁻¹, mem_padicEmbeddingValuationSubring_iff.2 (by simp [subgroupInProof_3.padicAlgClEqOne nd]), by simp⟩,
+    fun t => ⟨E t, mem_padicEmbeddingValuationSubring_iff.2 (ExistsMemIcoZpowMemISupOfDirectedTheory.normEqOne_12 matrixInProof_21 t).le, hE t⟩, fun a => ⟨one_ne_zero, fun b => ⟨_, mem_padicEmbeddingValuationSubring_iff.2 ?_,
       ((div_one _).trans (ratio _)).symm⟩, ?_⟩⟩
   · rw [map_div₀, norm_div]
     exact div_le_one_of_le₀ (top _).1 pos.le
@@ -101,7 +101,7 @@ theorem contNeZero (hr : 2 ≤ r) : NumberFieldAlgebraicNumbersCondition_12 r :=
   have := congrArg norm (matrixInProof_21.mapsToIdentity (a + natDegreeEqEval c) _ hc)
   rw [add_add_sub_cancel, norm_mul, ExistsMemIcoZpowMemISupOfDirectedTheory.normEqOne_12 matrixInProof_21, one_mul, eq] at this
   have one : ‖ι (θ (a + natDegreeEqEval c) / θ a₁)‖ = 1 := by rw [map_div₀, norm_div, ← this, div_self pos.ne']
-  refine ⟨c, fun z => ?_, (θ (a + natDegreeEqEval c) / θ a₁)⁻¹, abcAndLogarithmicRadicalBoundIffIs.2 ?_, by simp only [ratio, map_inv₀, one_div]⟩
+  refine ⟨c, fun z => ?_, (θ (a + natDegreeEqEval c) / θ a₁)⁻¹, mem_padicEmbeddingValuationSubring_iff.2 ?_, by simp only [ratio, map_inv₀, one_div]⟩
   · simp [(map_eq_zero e).1 ((ratio _).symm.trans z)] at one
   · rw [map_inv₀, norm_inv, one, inv_one]
 

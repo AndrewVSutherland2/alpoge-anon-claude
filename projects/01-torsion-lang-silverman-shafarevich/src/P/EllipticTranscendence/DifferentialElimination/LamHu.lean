@@ -12,7 +12,7 @@ namespace AdjugateFinThreeAtLeastTwoTheory
 
 open MvPolynomial IsogenyEstimates IsogenyEstimates.E
 
-section TotalDegreeTopCondition
+section CoordinateDegreeAtMost
 
 variable {σ τ R : Type*} [CommRing R]
 
@@ -70,7 +70,7 @@ theorem mvPolynomialNonpos_7 : (1 : MvPolynomial σ R).totalDegree ≤ 0 := by
 theorem mvPolynomialNonpos_2 : (0 : MvPolynomial σ R).totalDegree ≤ 0 := by
   rw [totalDegree_zero]
 
-end TotalDegreeTopCondition
+end CoordinateDegreeAtMost
 
 theorem totalDegreeBound_57 (i : Fin 5) : (e ℤ (X i)).totalDegree ≤ 2 := by
   rw [AddChooseMulFactorialMulFactorialTheory.powIdentity_123]

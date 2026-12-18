@@ -13,7 +13,7 @@ import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
@@ -141,19 +141,19 @@ theorem idealInclusionHrowsGt (hW : ZeroFreeHalfPlane.IooCondition) (hpr : r < p
     (hf : OfSupportFiniteCoeCondition p n ϖ f) (hmkImpl : m + k = r) {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) :
     existsDetNatAbs S n ϖ m k f (fun ω => intermediateFieldGt r k m (Z ω)) =
       ϖ⁻¹ • fibZMod p (onePointZMod_3 p)
-        (onePointZMod_8 S n (centerInvariantNeNoneIffExists r k (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) f))
-          (centerInvariantNeNoneIffExists r k (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) f))
-          (ϖ • artinLSeriesIsSaturated (m := r) (fun i => if (i : ℕ) ≤ m then 4 * (r - i) else 0) f) Z) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) := by
+        (onePointZMod_8 S n (centerInvariantNeNoneIffExists r k (ϖ • scaledStepProfile (m := m) (fun i => 3 * (m - i)) f))
+          (centerInvariantNeNoneIffExists r k (ϖ • scaledStepProfile (m := m) (fun i => 3 * (m - i)) f))
+          (ϖ • scaledStepProfile (m := r) (fun i => if (i : ℕ) ≤ m then 4 * (r - i) else 0) f) Z) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) := by
   subst hmkImpl
   classical
-  have hrows : MeasurableConditionCondition n (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) f) := fun i => measurableCondition_62 hf _
-  have hinf : coneRev_2 S n (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 4 * (m - i + k)) f) (fun ω => intermediateFieldGt (m + k) k m (Z ω)) =
-      coneRev_2 S n (ϖ • artinLSeriesIsSaturated (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f) Z := by
+  have hrows : MeasurableConditionCondition n (ϖ • scaledStepProfile (m := m) (fun i => 3 * (m - i)) f) := fun i => measurableCondition_62 hf _
+  have hinf : coneRev_2 S n (ϖ • scaledStepProfile (m := m) (fun i => 4 * (m - i + k)) f) (fun ω => intermediateFieldGt (m + k) k m (Z ω)) =
+      coneRev_2 S n (ϖ • scaledStepProfile (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f) Z := by
     obtain ⟨ℒ, coneInProof_45, hmem, -, -⟩ := S.matrixEqZero_5 (E := fun α ω => Z ω α) hZImpl
     let i : Fin (m + 1) ↪ Fin (m + k + 1) :=
       ⟨fun l => ⟨k + (l : ℕ), by omega⟩, fun a b h => by simpa [Fin.ext_iff] using h⟩
     have hi : ∀ l, ((i l : Fin (m + k + 1)) : ℕ) = k + l := fun l => rfl
-    have hu : ∀ α, ZeroFreeHalfPlane.spanRange S n ((ϖ • artinLSeriesIsSaturated (m := m + k)
+    have hu : ∀ α, ZeroFreeHalfPlane.spanRange S n ((ϖ • scaledStepProfile (m := m + k)
         (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f) (Fin.rev α)) (fun ω => Z ω α) ∈ ℒ :=
       fun α => hmem α _ (ZeroFreeHalfPlane.Cone.coneSpanRange S (measurableCondition_62 hf _))
     simp only [coneRev_2, ZeroFreeHalfPlane.Cone.lNeCard, Function.comp_apply]
@@ -163,8 +163,8 @@ theorem idealInclusionHrowsGt (hW : ZeroFreeHalfPlane.IooCondition) (hpr : r < p
       have hl := l.isLt
       have hAevalIdentity_8 : ((Fin.rev (i l) : Fin (m + k + 1)) : ℕ) = m - l := by rw [Fin.val_rev, hi]; omega
       have hRevEqValRev : ((Fin.rev l : Fin (m + 1)) : ℕ) = m - l := by rw [Fin.val_rev]; omega
-      have mulLeAdd : (ϖ • artinLSeriesIsSaturated (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f)
-          (Fin.rev (i l)) = (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 4 * (m - i + k)) f) (Fin.rev l) := by
+      have mulLeAdd : (ϖ • scaledStepProfile (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f)
+          (Fin.rev (i l)) = (ϖ • scaledStepProfile (m := m) (fun i => 4 * (m - i + k)) f) (Fin.rev l) := by
         show ϖ • ((if ((Fin.rev (i l) : Fin (m + k + 1)) : ℕ) ≤ m then 4 * (m + k - (Fin.rev (i l) : ℕ)) else 0) •
           adjoinEqTop f) = ϖ • ((4 * (m - (Fin.rev l : ℕ) + k)) • adjoinEqTop f)
         have e : 4 * (m + k - (m - (l : ℕ))) = 4 * (m - (m - (l : ℕ)) + k) := by omega
@@ -188,14 +188,14 @@ theorem idealInclusionHrowsGt (hW : ZeroFreeHalfPlane.IooCondition) (hpr : r < p
           (congrArg (Z ω) (Fin.ext (by rw [hi]; show (l : ℕ) + k = k + l; omega)))
       rw [mulLeAdd, htsImpl]
       exact ZeroFreeHalfPlane.Cone.spanRangeIdentity_8 S (measurableCondition_62 hf _ :
-        ZeroFreeHalfPlane.MeasurableCondition n ((ϖ • artinLSeriesIsSaturated (m := m) (fun i => 4 * (m - i + k)) f) (Fin.rev l))) _
+        ZeroFreeHalfPlane.MeasurableCondition n ((ϖ • scaledStepProfile (m := m) (fun i => 4 * (m - i + k)) f) (Fin.rev l))) _
         (ProjectiveLineCones.PrimeCharPCondition_5.coordGt hZImpl (i l))
     · intro α hα
       have := α.isLt
       have hlt : (α : ℕ) < k := by
         by_contra hgeImpl
         exact hα ⟨⟨(α : ℕ) - k, by omega⟩, Fin.ext (by rw [hi]; show k + ((α : ℕ) - k) = α; omega)⟩
-      have hz : (ϖ • artinLSeriesIsSaturated (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f)
+      have hz : (ϖ • scaledStepProfile (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f)
           (Fin.rev α) = 0 := by
         show ϖ • ((if ((Fin.rev α : Fin (m + k + 1)) : ℕ) ≤ m then 4 * (m + k - (Fin.rev α : ℕ)) else 0) •
           adjoinEqTop f) = 0
@@ -203,11 +203,11 @@ theorem idealInclusionHrowsGt (hW : ZeroFreeHalfPlane.IooCondition) (hpr : r < p
       show ZeroFreeHalfPlane.spanRange S n _ (fun ω => Z ω α) = 0
       rw [hz]
       exact ZeroFreeHalfPlane.Cone.valueEqZero_37 S (ProjectiveLineCones.PrimeCharPCondition_5.coordGt hZImpl α)
-  have hlab : onePointZMod_8 S n (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) f) (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) f)
-      (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 4 * (m - i + k)) f) (fun ω => intermediateFieldGt (m + k) k m (Z ω)) =
-      onePointZMod_8 S n (centerInvariantNeNoneIffExists (m + k) k (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) f))
-        (centerInvariantNeNoneIffExists (m + k) k (ϖ • artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) f))
-        (ϖ • artinLSeriesIsSaturated (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f) Z := by
+  have hlab : onePointZMod_8 S n (ϖ • scaledStepProfile (m := m) (fun i => 3 * (m - i)) f) (ϖ • scaledStepProfile (m := m) (fun i => 3 * (m - i)) f)
+      (ϖ • scaledStepProfile (m := m) (fun i => 4 * (m - i + k)) f) (fun ω => intermediateFieldGt (m + k) k m (Z ω)) =
+      onePointZMod_8 S n (centerInvariantNeNoneIffExists (m + k) k (ϖ • scaledStepProfile (m := m) (fun i => 3 * (m - i)) f))
+        (centerInvariantNeNoneIffExists (m + k) k (ϖ • scaledStepProfile (m := m) (fun i => 3 * (m - i)) f))
+        (ϖ • scaledStepProfile (m := m + k) (fun i => if (i : ℕ) ≤ m then 4 * (m + k - i) else 0) f) Z := by
     funext w
     unfold onePointZMod_8
     split_ifs
@@ -217,4 +217,4 @@ theorem idealInclusionHrowsGt (hW : ZeroFreeHalfPlane.IooCondition) (hpr : r < p
   unfold existsDetNatAbs
   rw [hlab]
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

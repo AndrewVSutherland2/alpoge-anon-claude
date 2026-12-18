@@ -81,7 +81,7 @@ theorem TotalDegreeCondition.val (h : TotalDegreeCondition k y e b a) (ψ : A �
 
 variable {D : Derivation k A A} {c : ℕ} {B : ℝ}
 
-theorem TotalDegreeCondition.aevalEqPolynomial (constantZeroImpl : 0 ≤ B) (d : ∀ i, TotalDegreeCondition k y c B (D (y i))) (h : TotalDegreeCondition k y e b a) : TotalDegreeCondition k y (e + c) (b * (B * e)) (D a) := by
+theorem TotalDegreeCondition.aevalEqPolynomial (argumentInProof_141 : 0 ≤ B) (d : ∀ i, TotalDegreeCondition k y c B (D (y i))) (h : TotalDegreeCondition k y e b a) : TotalDegreeCondition k y (e + c) (b * (B * e)) (D a) := by
   induction h with
   | coeffEqSupport c =>
     rw [D.map_algebraMap, ← map_zero (algebraMap k A)]
@@ -90,16 +90,16 @@ theorem TotalDegreeCondition.aevalEqPolynomial (constantZeroImpl : 0 ≤ B) (d :
     rw [D.leibniz, smul_eq_mul, smul_eq_mul, add_right_comm, Nat.cast_succ, mul_add_one, mul_add]
     exact (p.var i).add ((h.mul (d i)).mono (Nat.le_succ _) le_rfl)
   | add _ _ p q => rw [map_add, add_mul]; exact p.add q
-  | mono h l m p => exact p.mono (Nat.add_le_add_right l _) (mul_le_mul m (mul_le_mul_of_nonneg_left (Nat.cast_le.2 l) constantZeroImpl) (by positivity) (h.nonnegativeInProof.trans m))
+  | mono h l m p => exact p.mono (Nat.add_le_add_right l _) (mul_le_mul m (mul_le_mul_of_nonneg_left (Nat.cast_le.2 l) argumentInProof_141) (by positivity) (h.nonnegativeInProof.trans m))
 
-theorem TotalDegreeCondition.mprInProof (constantZeroImpl : 0 < B) (d : ∀ i, TotalDegreeCondition k y c B (D (y i))) (h : TotalDegreeCondition k y e b a) (ψ : A →ₐ[k] ℂ) {R : ℝ} (r : 1 ≤ R) (l : ∀ i, ‖ψ (y i)‖ ≤ R) :
+theorem TotalDegreeCondition.mprInProof (argumentInProof_141 : 0 < B) (d : ∀ i, TotalDegreeCondition k y c B (D (y i))) (h : TotalDegreeCondition k y e b a) (ψ : A →ₐ[k] ℂ) {R : ℝ} (r : 1 ≤ R) (l : ∀ i, ‖ψ (y i)‖ ≤ R) :
     Summable fun n => (2 * B * (c + 1) * R ^ c)⁻¹ ^ n / n ! * ‖ψ ((D.toLinearMap ^ n) a)‖ := by
   have it : ∀ n, TotalDegreeCondition k y (e + n * c) (b * ∏ j ∈ Finset.range n, B * (e + j * c : ℕ)) ((D.toLinearMap ^ n) a) := fun n => by
     induction n with
     | zero => simpa using h
     | succ n ih =>
       rw [pow_succ', Finset.prod_range_succ, ← mul_assoc, Nat.succ_mul, ← add_assoc]
-      exact ih.aevalEqPolynomial constantZeroImpl.le d
+      exact ih.aevalEqPolynomial argumentInProof_141.le d
   have intermediateFieldFrame := one_pos.trans_le r
   refine .of_nonneg_of_le (fun n => by positivity) (fun n => mul_le_mul_of_nonneg_left ((it n).val ψ r l) (by positivity))
     (summable_of_ratio_norm_eventually_le one_half_lt_one ((eventually_ge_atTop e).mono fun n hn => ?_))

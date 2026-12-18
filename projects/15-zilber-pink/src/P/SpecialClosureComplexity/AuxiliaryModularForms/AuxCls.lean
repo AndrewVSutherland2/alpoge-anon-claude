@@ -125,7 +125,7 @@ theorem auxCls_2 (S : EvenAevalIdentityValuationData) : AuxiliaryModularForms.Su
     rw [Matrix.mul_one] at this
     exact cardCondition_3 (hs _ (hUnionEqMemUnion (i0 m)) _ (this (supIdentityEqNone em (hUnionEqMemUnion (i0 m))) (cardCondition_12 pxImpl.1.1 pxImpl.2.1)))
       (by nlinarith [mul_le_mul hLeAddSelfIdentity_2 ratFunc_23 (by linarith) (by linarith)])
-  obtain ⟨K, K0, F, submoduleZMod_2, starIdentitySubEqAddNeg, signIdentity, aevalEqPolynomial, -⟩ := aux D Γ M w Ξ (4 * U ^ 2) s 𝔇 β h totalDegreeIffEval ⟨⟨r, _, z, (instIsUltrametricDistMatrix _ le_rfl).trans UY, em, logDetEqMax,
+  obtain ⟨K, K0, F, argumentInProof_439, starIdentitySubEqAddNeg, signIdentity, aevalEqPolynomial, -⟩ := aux D Γ M w Ξ (4 * U ^ 2) s 𝔇 β h totalDegreeIffEval ⟨⟨r, _, z, (instIsUltrametricDistMatrix _ le_rfl).trans UY, em, logDetEqMax,
     etaleCoordinates_3 addBound_2 UY⟩, wr, lv, by linarith, by linarith, hUnionEqMemUnion, _, i0 (Finset.mem_image_of_mem _ a₀),
       hp _ (Finset.mem_image_of_mem _ a₀)⟩ _ i0 (pts A s₁ s₂ x') d Z R (ptsImage w (⌊mvPolynomialPowerSeries c₂ U⌋₊ + 1)) 0 hp
     (differentiableOnIdentity.imp fun _ => .imp fun _ => .imp fun _ => .imp fun _ o => ⟨o.1, o.2.1, fun b m => o.2.2 b
@@ -139,7 +139,7 @@ theorem auxCls_2 (S : EvenAevalIdentityValuationData) : AuxiliaryModularForms.Su
   have matrixInProof_30 : ∀ α ∈ A, ∀ δ ∈ D₀.subMembership (M ^ 3), ∃ γ ∈ Γ, ∀ (g : FlipCondition D₀.n ℚ) u, aevalIff_2 (α * (isAlgebraicIff δ.1 * g)) u = arithmeticAction γ (aevalIff_2 (α * g) u) :=
     fun α i δ q => ((addIdentityMatrix D₀ D n X Γ M A hAuxInProof_5 s0 α i).1 δ q).imp fun γ o => ⟨lv.2.2.1 o.1, fun g u => by
       rw [← Matrix.mul_assoc, o.2, Matrix.mul_assoc, aevalIffIdentity, aevalIffEqArithmeticAction_2]⟩
-  have bindInProof := (compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ F submoduleZMod_2
+  have bindInProof := (compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ F argumentInProof_439
   have specialisesElim : ∀ {q} (u : MatrixSubmoduleArithmeticAction q) (t₀ t₁ : Finset (FlipCondition D₀.n ℚ)) u₀ u₁ (j : ℕ), subringInProof q (M ^ 3) → SubfieldIntermediateFieldCondition S M 𝒢 k X u₀ → SubfieldIntermediateFieldCondition S M 𝒢 k X u₁ →
       MatrixTranslateIsSymmPhaseCases (S.C D₀) u E (M ^ 3) u₀ u₁ → ↑t₀ ⊆ submoduleResidueField D₀ p E (M ^ 3) → t₀.card ≤ E ^ a → (∀ g ∈ t₀, ∀ γ ∈ D₀.subMembership 3,
         ∃ δ ∈ D₀.subMembership (M ^ 3), ∃ g' ∈ t₀, isAlgebraicIff γ.1 * g * isAlgebraicIff γ⁻¹.1 = isAlgebraicIff δ.1 * g') →

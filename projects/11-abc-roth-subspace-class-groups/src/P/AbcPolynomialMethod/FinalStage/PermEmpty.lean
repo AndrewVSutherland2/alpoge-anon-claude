@@ -40,7 +40,7 @@ def PermEquivPermData.algebraMapIdentity (b : PermEquivPermData d) : L :=
       ζ ^ (j * (b.algebraMapIdentity_17 : ℕ)) * arithmeticSubmoduleMatrix_2 b.coord (x ((b.perm ^ j) b.start))) +
     if b.shift then 1 else 0
 
-def PermEquivPermData.valueImpl (b : PermEquivPermData d) : L := b.algebraMapIdentity ζ x ^ d.factorial
+def PermEquivPermData.resolventPow (b : PermEquivPermData d) : L := b.algebraMapIdentity ζ x ^ d.factorial
 
 def PermEquivPermData.evalLeUniv (b : PermEquivPermData d) : Fin s → L :=
   ∑ j ∈ Finset.range d.factorial,
@@ -91,7 +91,7 @@ def NumberFieldIsGaloisCondition_2 : Prop :=
 def NumberFieldIsPrimitiveRootCondition : Prop :=
   ∀ (L : Type) [Field L] [NumberField L] {d : ℕ} (ζ : L) (x : Fin d → L) (γ : L ≃ₐ[ℚ] L)
       (b : PermEquivPermData d),
-    IsPrimitiveRoot ζ d.factorial → b.ShiftCondition → SubmoduleCondition_5 ζ x γ b.perm → γ (b.valueImpl ζ x) = b.valueImpl ζ x
+    IsPrimitiveRoot ζ d.factorial → b.ShiftCondition → SubmoduleCondition_5 ζ x γ b.perm → γ (b.resolventPow ζ x) = b.resolventPow ζ x
 
 abbrev Frame (d s : ℕ) := Fin s → Option (PermEquivPermData d)
 
@@ -100,7 +100,7 @@ abbrev ArithmeticSubmoduleMatrixCarrier_2 (d s : ℕ) (S : Finset (Frame d s)) :
 
 structure ModelEmptyNumberFieldPermData {s : ℕ} {Φ B : Type} (𝓜 : MvPolynomialPolynomialRootClsData Empty s Φ B) (b : ℕ) (t : Fin s → ℚ)
     (L : Type) [Field L] [NumberField L] (ϑ : L) : Prop where
-  theoremProved : 𝓜.ValuationConditionConjCondition Empty.elim
+  relations : 𝓜.ValuationConditionConjCondition Empty.elim
   ne : mvPolynomialInProof_665 Empty.elim t 𝓜.dl ≠ 0
   sep : ∀ f, ((𝓜.mp f).map (mvPolynomialInProof_665 Empty.elim t)).Separable
   card : Nat.card (L ≃ₐ[ℚ] L) ≤ b
@@ -108,7 +108,7 @@ structure ModelEmptyNumberFieldPermData {s : ℕ} {Φ B : Type} (𝓜 : MvPolyno
     ∀ f, ((𝓜.mp f).map (mvPolynomialInProof_665 Empty.elim fun i => (t i : L))).Splits
   root : evalMvPolynomial_7 Empty.elim (fun i => (t i : L)) ϑ 𝓜.W = 0
 
-def MvPolynomialCardCondition_4 (d : ℕ) (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
+def MvPolynomialCardCondition_4 (d : ℕ) (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
   ∀ (s : ℕ) (S : Finset (Frame d s)) (𝓜 : MvPolynomialPolynomialRootClsData Empty s (ArithmeticSubmoduleMatrixCarrier_2 d s S) S) (X b m : ℕ)
     (J : ℝ) (t : Fin s → ℚ) (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (ϑ : L)
     (w : Nat.Primes → heightOneSpectrum_3 L) (β : Nat.Primes → S) (τ : L →+* ℂ) (βi : S),
@@ -120,7 +120,7 @@ def MvPolynomialCardCondition_4 (d : ℕ) (zilberPinkHeightsIdentity : ℕ → �
     J / b ≤ (∑ᶠ q : Nat.Primes, (clsInProof_2 (w q) q (𝓜.valueImpl Empty.elim t ϑ (𝓜.primrecGtUnpair_2 (β q))) -
         𝓜.valuationValue Empty.elim t ϑ (w q) (β q)) * Real.log (q : ℕ)) -
       Real.log ‖τ (𝓜.valueImpl Empty.elim t ϑ (𝓜.primrecGtUnpair_2 βi))‖ →
-    SharpInequalityReduction.MvPolynomialTotalDegreeCondition_4 (zilberPinkHeightsIdentity b) m J t
+    SharpInequalityReduction.MvPolynomialTotalDegreeCondition_4 (argumentInProof_168 b) m J t
 
 def lmulCharpoly {F : Type} [Field F] [NumberField F] (d : ℕ) (x₀ : F) : Fin d → ℚ :=
   fun i => (Algebra.lmul ℚ F x₀).charpoly.coeff i
@@ -173,7 +173,7 @@ def NumberFieldLmulCharpolyCondition_3 (G : ℕ → ℕ) : Prop :=
       (Matrix.of fun a => g (A a)).det ≠ 0 ∧
       ∀ H : Fin s → PermEquivPermData d, matrixDependent ζ (fun i => σ i x₀) g H ≠ 0 →
         ∃ (β : S) (π : Equiv.Perm (Fin s)),
-          (∀ a, 𝓜.valueImpl Empty.elim S₀.imLmEqReLm ϑ (𝓜.fr β a) = (H (π a)).valueImpl ζ fun i => σ i x₀) ∧
+          (∀ a, 𝓜.valueImpl Empty.elim S₀.imLmEqReLm ϑ (𝓜.fr β a) = (H (π a)).resolventPow ζ fun i => σ i x₀) ∧
           (𝓜.valueImpl Empty.elim S₀.imLmEqReLm ϑ (𝓜.primrecGtUnpair_2 β) * matrixDependent ζ (fun i => σ i x₀) g H) ^ 2 = 1
 
 def ArithmeticSubmoduleMatrixCondition_4 : Prop :=

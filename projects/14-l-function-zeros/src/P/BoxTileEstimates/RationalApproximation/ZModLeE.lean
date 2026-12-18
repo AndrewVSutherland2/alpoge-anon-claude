@@ -3,15 +3,15 @@ public import P.BoxTileEstimates.RationalApproximation.FilterIndicator
 public import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ICondition
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.DistSmulCoreTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.DistSmulCoreTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.CoreApproximation
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
 
@@ -30,7 +30,7 @@ theorem zModLeE {sc : UltrafilterTendstoAtTopRepData} {τ' e : ℝ} {y : FamImpl
   have inlInProof_57 : ∀ α, eventProbability (fun o => moveVar g⁻¹ E o α ≠ submoduleInProof_2 _ (fun o' => ((xNeZeroIsHomogeneousXNotMem o' α).val : ℤ)) o) ≤ τ' := by
     intro α
     have hA : Loc fun o => E o α ≠ submoduleInProof_2 ((P : ℕ) ^ sc.n) (fun o' => ((moveVar g xNeZeroIsHomogeneousXNotMem o' α).val : ℤ)) o := by
-      refine Loc.rootSharpMordellConjecture (Loc.evalEqZero squarefreeInProof_10.1 hX.1) fun o o' ho => ?_
+      refine Loc.of_isDeterminedBy (Loc.evalEqZero squarefreeInProof_10.1 hX.1) fun o o' ho => ?_
       simp only [Prod.mk.injEq] at ho
       simp only [submoduleInProof_2, ho.1, ho.2]
     have e : (fun o => moveVar g⁻¹ E o α ≠ submoduleInProof_2 ((P : ℕ) ^ sc.n) (fun o' => ((xNeZeroIsHomogeneousXNotMem o' α).val : ℤ)) o) =
@@ -46,4 +46,4 @@ theorem zModLeE {sc : UltrafilterTendstoAtTopRepData} {τ' e : ℝ} {y : FamImpl
   rw [hy, hyp, Core.submoduleLocEq, resIdentity_7, _root_.dist_smul]
   exact key
 
-end ArtinLSeries.FullImpl.DistSmulCoreTheory
+end ArtinLSeries.CoreApproximation.DistSmulCoreTheory

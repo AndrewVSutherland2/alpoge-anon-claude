@@ -6,7 +6,7 @@ public import Mathlib.GroupTheory.OrderOfElement
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+namespace ArtinLSeries.LogEulerProduct.GalIsPrimeTheory
 
 
 variable {S G : Type*} [CommRing S] [Group G] [Finite G] [MulSemiringAction G S]
@@ -45,4 +45,4 @@ theorem powIffInertia {Q : Ideal S} [Q.IsPrime] {n : ℕ} {g₀ g : G}
     have h1 := Q.add_mem (keyImpl _ (hi y)) (h₀ y)
     rwa [smul_sub, mul_smul, smul_inv_smul, sub_add_sub_cancel] at h1
 
-end ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+end ArtinLSeries.LogEulerProduct.GalIsPrimeTheory

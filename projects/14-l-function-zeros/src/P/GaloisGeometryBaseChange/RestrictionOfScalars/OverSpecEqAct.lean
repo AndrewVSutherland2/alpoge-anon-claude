@@ -79,14 +79,14 @@ section IntermediateFieldAlgebraicClosure
 variable {L : Type} [Field L] [Algebra ℚ L] {D : Type} [Fintype D] [DecidableEq D] (b : Module.Basis D ℚ L)
   {κ : Type} [Fintype κ] [DecidableEq κ]
 
-theorem matrixEqComapSubmodule_5 {M : SubmoduleSystem.{0} ℚ} (σ : L ≃ₐ[ℚ] L) (X : M.Sub (κ × D)) :
+theorem matrixEqComap_5 {M : SubmoduleSystem.{0} ℚ} (σ : L ≃ₐ[ℚ] L) (X : M.Sub (κ × D)) :
     X.map ((1 : Matrix κ κ ℚ) ⊗ₖ matrixInProof_214 b σ) = X.comap ((1 : Matrix κ κ ℚ) ⊗ₖ matrixInProof_214 b σ⁻¹) :=
-  SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_72 b σ) (matrixEqOne_71 b σ) X
+  SubmoduleSystem.Sub.comapIdentity (matrixEqOne_72 b σ) (matrixEqOne_71 b σ) X
 
 theorem matrixIdentity_559 {M : FiniteMassSubmoduleSystem.{0} ℚ} (σ : L ≃ₐ[ℚ] L) (X : M.Sub (κ × D)) :
     FiniteMassSubmoduleSystem.rank (X.map ((1 : Matrix κ κ ℚ) ⊗ₖ matrixInProof_214 b σ)) = FiniteMassSubmoduleSystem.rank X := by
   have h0 : (⊥ : M.Sub (κ × D)).comap ((1 : Matrix κ κ ℚ) ⊗ₖ matrixInProof_214 b σ) = ⊥ := by
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_71 b σ) (matrixEqOne_72 b σ), SubmoduleSystem.Sub.subEqBot_2]
+    rw [← SubmoduleSystem.Sub.comapIdentity (matrixEqOne_71 b σ) (matrixEqOne_72 b σ), SubmoduleSystem.Sub.subEqBot_2]
   rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker ((1 : Matrix κ κ ℚ) ⊗ₖ matrixInProof_214 b σ) X, h0, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
 
 end IntermediateFieldAlgebraicClosure
@@ -113,10 +113,10 @@ theorem overSpecIdentity_3 (σ τ : L ≃ₐ[ℚ] L) (S : h.W.M.Sub κ) : h.over
   h.e_inj κ (by simp only [h.subInProof_71, matrixIdentity_718, SubmoduleSystem.Sub.hIdentity])
 
 theorem overSpecIdentity_4 (σ : L ≃ₐ[ℚ] L) (S S' : h.W.M.Sub κ) : h.overSpec σ κ (S ⊔ S') = h.overSpec σ κ S ⊔ h.overSpec σ κ S' :=
-  h.e_inj κ (by simp only [h.subInProof_71, map_sup, SubmoduleSystem.Sub.subDirectSumSubmodules])
+  h.e_inj κ (by simp only [h.subInProof_71, map_sup, SubmoduleSystem.Sub.map_sup])
 
 theorem overSpecIdentity_2 (σ : L ≃ₐ[ℚ] L) (S S' : h.W.M.Sub κ) : h.overSpec σ κ (S ⊓ S') = h.overSpec σ κ S ⊓ h.overSpec σ κ S' :=
-  h.e_inj κ (by simp only [h.subInProof_71, map_inf, matrixEqComapSubmodule_5, SubmoduleSystem.Sub.comapSubmoduleIdentity_3])
+  h.e_inj κ (by simp only [h.subInProof_71, map_inf, matrixEqComap_5, SubmoduleSystem.Sub.comapIdentity_3])
 
 theorem overSpecBound (σ : L ≃ₐ[ℚ] L) {S S' : h.W.M.Sub κ} (hS : S ≤ S') : h.overSpec σ κ S ≤ h.overSpec σ κ S' := by
   have hsup := h.overSpecIdentity_4 σ S S'

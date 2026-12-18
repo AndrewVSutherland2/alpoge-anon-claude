@@ -58,7 +58,7 @@ theorem matrixConditionSubmoduleMatrix_3 {Γ : Type} (Z : MixedSampleSpace → �
 
 theorem matrixConditionMembership_2 {Γ Δ : Type} {T : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (hT : Loc T) (hZImpl : IsDeterminedBy Z T) (c : ℝ≥0) :
     c • entropyFiltration A.toGaussianGeometry Z ∈ {y : A.M.F | y.firstMoment = 0 ∧ ResidueGeometry.IsFixedByStabilizer T y} :=
-  (matrixConditionSubmoduleMatrix_3 T).smul c _ ⟨(matrixCondition (hT.rootSharpMordellConjecture hZImpl)).eNNRealLeBall, (submoduleMatrix_3 (hT.rootSharpMordellConjecture hZImpl)).mono hZImpl⟩
+  (matrixConditionSubmoduleMatrix_3 T).smul c _ ⟨(matrixCondition (hT.of_isDeterminedBy hZImpl)).eNNRealLeBall, (submoduleMatrix_3 (hT.of_isDeterminedBy hZImpl)).mono hZImpl⟩
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} {T : ∀ α, MixedSampleSpace → Γ α} {Θ : Type} {G : MixedSampleSpace → Θ}
 
@@ -173,13 +173,13 @@ theorem spanBound_10 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) (
     have h := matrixBound_13 hI ℓ hZImpl hp hu hP.2 hP.1 hy
     rwa [hF, matrixIdentity_2] at h
 
-theorem distIdentity_81 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) {carrierInProof_28 : Type} {B : FamElimInrDepNilData} {Y : MixedSampleSpace → carrierInProof_28} (hB : B.Is Y) (c t : ℝ≥0) :
-    dist ((A.pl ℓ).isUnitIffEval (t • c • B.existsCharZeroIsAlgClosed A.toGaussianGeometry)) ((A.pl ℓ).isUnitIffEval (t • c • B.top A.toGaussianGeometry)) =
-      t * dist (c • B.existsCharZeroIsAlgClosed A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) := by
+theorem distIdentity_81 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) {carrierInProof_28 : Type} {B : RenamedBlock} {Y : MixedSampleSpace → carrierInProof_28} (hB : B.Is Y) (c t : ℝ≥0) :
+    dist ((A.pl ℓ).isUnitIffEval (t • c • B.smulNegCoordinateFiltration A.toGaussianGeometry)) ((A.pl ℓ).isUnitIffEval (t • c • B.top A.toGaussianGeometry)) =
+      t * dist (c • B.smulNegCoordinateFiltration A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) := by
   have hL : Loc Y := hB.detLog
   have hn : (PartitionPath.move (↑B.g) (PartitionPath.negativeStep ⊤ B.I)).IsFinitelySupportedFiltration :=
     PartitionPath.IsFinitelySupportedFiltration.move (⟨B.I, PartitionPath.submoduleCondition_2 le_top⟩ : (PartitionPath.negativeStep ⊤ B.I).IsFinitelySupportedFiltration) B.g.2
-  have hMoveIdentity_2 : B.existsCharZeroIsAlgClosed A.toGaussianGeometry = A.F (PartitionPath.move (↑B.g) (PartitionPath.negativeStep ⊤ B.I)) :=
+  have hMoveIdentity_2 : B.smulNegCoordinateFiltration A.toGaussianGeometry = A.F (PartitionPath.move (↑B.g) (PartitionPath.negativeStep ⊤ B.I)) :=
     moveIdentity_2 B.g ⟨B.I, PartitionPath.submoduleCondition_2 le_top⟩
   have etop : B.top A.toGaussianGeometry = A.F (PartitionPath.F (Setoid.ker Y)) := hB.top
   rw [smul_smul, smul_smul, RadialMetricAction.distIdentity]
@@ -211,36 +211,36 @@ theorem spanBound_11 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) (
   set P := boxSum Finset.univ (Function.update x α v) ⊞₂ r
   obtain ⟨B, hB, hByIdentity_3⟩ := hYLePow.rangeIdentity hY
   have etop : B.top A.toGaussianGeometry = entropyFiltration A.toGaussianGeometry Y := hB.top
-  have hsum : c • B.existsCharZeroIsAlgClosed A.toGaussianGeometry ⊞₂ c • B.top A.toGaussianGeometry = 0 := valueEqZero_12 (LevelLift.topEqZero B) c
+  have hsum : c • B.smulNegCoordinateFiltration A.toGaussianGeometry ⊞₂ c • B.top A.toGaussianGeometry = 0 := valueEqZero_12 (LevelLift.topEqZero B) c
   have hSubmoduleMatrixGt : ∀ z : A.M.F, ResidueGeometry.IsFixedByStabilizer (pairVariables V (pairVariables (fun ω (β : {β // β ≠ α}) => T β ω) G)) z →
-      RadialMetricAction.IdealIndRenameBindData (c • B.existsCharZeroIsAlgClosed A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) z := fun z hz => by
-    have h := LevelLift.evalIffSmul_2 B.topInProof (FamElimInrDepNilData.lamInProof_4 (hz.existsMvPolynomialAeval hByIdentity_3))
-    unfold RadialMetricAction.IdealIndRenameBindData at h ⊢
+      RadialMetricAction.ConePairingsCancelAt (c • B.smulNegCoordinateFiltration A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) z := fun z hz => by
+    have h := LevelLift.evalIffSmul_2 B.topInProof (RenamedBlock.lamInProof_4 (hz.existsMvPolynomialAeval hByIdentity_3))
+    unfold RadialMetricAction.ConePairingsCancelAt at h ⊢
     rw [matrixIdentity_2, matrixIdentity_2]
     linear_combination (c : ℝ) * h
   have hScale := hSubmoduleMatrixGt P hP.2
   have hon : B.subringInProof_3 (B.top A.toGaussianGeometry) := by
     rw [etop]; exact (submoduleMatrix_3 hYLePow.1).on hB.ge
-  have hTopEqBy_4 : RadialMetricAction.IdealIndRenameBindData (c • B.existsCharZeroIsAlgClosed A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) := by
+  have hTopEqBy_4 : RadialMetricAction.ConePairingsCancelAt (c • B.smulNegCoordinateFiltration A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) (c • B.top A.toGaussianGeometry) := by
     have h := LevelLift.topInProof_4 hon
-    unfold RadialMetricAction.IdealIndRenameBindData at h ⊢
+    unfold RadialMetricAction.ConePairingsCancelAt at h ⊢
     rw [matrixIdentity_9, matrixIdentity_9]
     linear_combination (c : ℝ) * c * h
   have hTendstoIdentity_6 : (B.top A.toGaussianGeometry).firstMoment = 0 := by rw [etop]; exact (matrixCondition hYLePow.1).eNNRealLeBall
-  have hMeasurableIdentity_3 : (B.existsCharZeroIsAlgClosed A.toGaussianGeometry).firstMoment = 0 := by
+  have hMeasurableIdentity_3 : (B.smulNegCoordinateFiltration A.toGaussianGeometry).firstMoment = 0 := by
     have h := congrArg L2Filtration.firstMoment (LevelLift.topEqZero (W := A.toGaussianGeometry) B)
     rw [L2Filtration.addIdentity, hTendstoIdentity_6, L2Filtration.valueEqZero_6, add_zero] at h
     exact h
   have hTopIdentity_7 : (P ⊞₂ c • B.top A.toGaussianGeometry).firstMoment = 0 := by
     rw [L2Filtration.addIdentity, L2Filtration.mulIdentity_2, hP.1, hTendstoIdentity_6, mul_zero, add_zero]
   have kroneckerMapEqTrace := matrixBound_7 (A.pl ℓ) hTopIdentity_7 (by rw [L2Filtration.mulIdentity_2, hMeasurableIdentity_3, mul_zero]) (by rw [L2Filtration.mulIdentity_2, hTendstoIdentity_6, mul_zero])
-    hy hsum (distIdentity_81 hI ℓ hB c) (IdealIndRenameBindData.box hsum hScale hTopEqBy_4)
-  have e : P ⊞₂ c • B.top A.toGaussianGeometry ⊞₂ c • B.existsCharZeroIsAlgClosed A.toGaussianGeometry = P := by
-    rw [IdealIndRenameBindData.elimInProof hsum hScale hTopEqBy_4, boxMidIdentityEq (c • B.top A.toGaussianGeometry), hsum, boxEqTop]
-  have hynImpl : conePairing y (c • B.existsCharZeroIsAlgClosed A.toGaussianGeometry) = 0 := by
-    have h := LevelLift.evalIffSmul_2 B.topInProof (FamElimInrDepNilData.lamInProof_4 (hyV.existsMvPolynomialAeval hByIdentity_3))
+    hy hsum (distIdentity_81 hI ℓ hB c) (ConePairingsCancelAt.box hsum hScale hTopEqBy_4)
+  have e : P ⊞₂ c • B.top A.toGaussianGeometry ⊞₂ c • B.smulNegCoordinateFiltration A.toGaussianGeometry = P := by
+    rw [ConePairingsCancelAt.elimInProof hsum hScale hTopEqBy_4, boxMidIdentityEq (c • B.top A.toGaussianGeometry), hsum, boxEqTop]
+  have hynImpl : conePairing y (c • B.smulNegCoordinateFiltration A.toGaussianGeometry) = 0 := by
+    have h := LevelLift.evalIffSmul_2 B.topInProof (RenamedBlock.lamInProof_4 (hyV.existsMvPolynomialAeval hByIdentity_3))
     have h0 : conePairing y (entropyFiltration A.toGaussianGeometry Y) = 0 := (matrixIdentity_19 hY.symm hyV).2
-    unfold RadialMetricAction.IdealIndRenameBindData at h
+    unfold RadialMetricAction.ConePairingsCancelAt at h
     rw [etop, h0, zero_add] at h
     rw [matrixIdentity_2, h, mul_zero]
   rw [e, hynImpl, add_zero, etop] at kroneckerMapEqTrace

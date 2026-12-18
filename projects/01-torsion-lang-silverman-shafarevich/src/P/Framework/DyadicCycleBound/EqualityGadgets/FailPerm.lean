@@ -21,13 +21,13 @@ def evalEqZero_2 (fl : G → Equiv.Perm H) (v : H) (p : Bool × G) : H × G := (
 
 structure MatrixSubmoduleGoodFailData (H G matrixInProof_2 L Y : Type) where
   TotalDegreeValuationSubringCondition_2 : ((dualNumber ⊕ matrixInProof_2) ⊕ H × L → F) → submoduleInProof_3
-  artinLSeriesFilter : H → ((dualNumber ⊕ matrixInProof_2) ⊕ L ⊕ (Bool × G) × Y → F) → submoduleInProof_3
+  factorAt : H → ((dualNumber ⊕ matrixInProof_2) ⊕ L ⊕ (Bool × G) × Y → F) → submoduleInProof_3
   good : ∀ c y, c fail ≠ 1 → TotalDegreeValuationSubringCondition_2 (Sum.elim c y) = 1
 
 variable (T : MatrixSubmoduleGoodFailData H G matrixInProof_2 L Y) (fl : G → Equiv.Perm H)
 
 def MatrixSubmoduleGoodFailData.detEqFromCols (c : dualNumber ⊕ matrixInProof_2 → F) (x : H × L → F) (u : (H × G) × Y → F) : submoduleInProof_3 :=
-  T.TotalDegreeValuationSubringCondition_2 (Sum.elim c x) * ∏ v, T.artinLSeriesFilter v (Sum.elim c (Sum.elim (fun l => x (v, l)) fun p => u (evalEqZero_2 fl v p.1, p.2)))
+  T.TotalDegreeValuationSubringCondition_2 (Sum.elim c x) * ∏ v, T.factorAt v (Sum.elim c (Sum.elim (fun l => x (v, l)) fun p => u (evalEqZero_2 fl v p.1, p.2)))
 def MatrixSubmoduleGoodFailData.inlGt (κ : ℕ) (s : addMonoidAlgebra) (X : Bl → H × L → F) : submoduleInProof_3 :=
   ∑ c : Bl → dualNumber ⊕ matrixInProof_2 → F, adjoinEqTop (ElimCondCardCondition κ s c) * ∏ b, ∑ u, T.detEqFromCols fl (c b) (X b) u
 
@@ -70,7 +70,7 @@ def MatrixSubmoduleGoodFailData.pNeNatDegree (Θ : P → F) : submoduleInProof_3
     T.zMod_3 (fun b k => Θ (e (.inl (b, k)))) fun i p => Θ (e (.inr (i, p))))
 def MatrixSubmoduleGoodFailData.existsIdealMvPolynomial (v : H) (Θ : P → F) (x : Bl → L → F) (w : Bl → (Bool × G) × Y → F) : submoduleInProof_3 :=
   adjoinEqTop (∀ i : Fin (2 * κ), (fun l => Θ (e (.inr (i, v, l)))) = submoduleGtAct (fun b => Θ (e (.inl (b, fail))) = 1) x i) *
-    ∏ b, T.artinLSeriesFilter v (Sum.elim (fun k => Θ (e (.inl (b, k)))) (Sum.elim (x b) (w b)))
+    ∏ b, T.factorAt v (Sum.elim (fun k => Θ (e (.inl (b, k)))) (Sum.elim (x b) (w b)))
 
 lemma MatrixSubmoduleGoodFailData.ring (X : Bl → H × L → F) :
     ∑ u : Bl → (H × G) × Y → F, ∑ Θ : P → F, T.pNeNatDegree e Θ *
@@ -79,7 +79,7 @@ lemma MatrixSubmoduleGoodFailData.ring (X : Bl → H × L → F) :
   let Φ : (Bl × (dualNumber ⊕ matrixInProof_2) ⊕ Fin (2 * κ) × H × L → F) → submoduleInProof_3 := fun a =>
     adjoinEqTop (∀ i : Fin (2 * κ), (fun p => a (.inr (i, p))) = submoduleGtAct (fun b => a (.inl (b, fail)) = 1) X i) *
       (adjoinEqTop (ElimCondCardCondition κ none fun b k => a (.inl (b, k))) * T.zMod_3 (fun b k => a (.inl (b, k))) (fun i p => a (.inr (i, p))) *
-        ∑ u : Bl → (H × G) × Y → F, ∏ b, ∏ v, T.artinLSeriesFilter v (Sum.elim (fun k => a (.inl (b, k)))
+        ∑ u : Bl → (H × G) × Y → F, ∏ b, ∏ v, T.factorAt v (Sum.elim (fun k => a (.inl (b, k)))
           (Sum.elim (fun l => X b (v, l)) fun p => u b (evalEqZero_2 fl v p.1, p.2))))
   have h1 : ∀ Θ : P → F, ∑ u : Bl → (H × G) × Y → F, T.pNeNatDegree e Θ *
       ∏ v, T.existsIdealMvPolynomial e v Θ (fun b l => X b (v, l)) (fun b p => u b (evalEqZero_2 fl v p.1, p.2)) =
@@ -101,7 +101,7 @@ lemma MatrixSubmoduleGoodFailData.ring (X : Bl → H × L → F) :
     submoduleGtAct (fun b => c (b, fail) = 1) X i) * (adjoinEqTop (ElimCondCardCondition κ none fun b k => c (b, k)) * T.zMod_3 (fun b k => c (b, k)) sl * _)]
   simp only [← funext_iff (g := fun i : Fin (2 * κ) => submoduleGtAct (fun b => c (b, fail) = 1) X i), sumIdentity_4]
   by_cases hc : ElimCondCardCondition κ none fun b k => c (b, k)
-  · rw [T.zMod_171 hc, mul_assoc, sumIdentity_8 fun b (u : (H × G) × Y → F) => ∏ v, T.artinLSeriesFilter v
+  · rw [T.zMod_171 hc, mul_assoc, sumIdentity_8 fun b (u : (H × G) × Y → F) => ∏ v, T.factorAt v
       (Sum.elim (fun k => c (b, k)) (Sum.elim (fun l => X b (v, l)) fun p => u (evalEqZero_2 fl v p.1, p.2))),
       ← prod_mul_distrib]
     simp only [MatrixSubmoduleGoodFailData.detEqFromCols, mul_sum]

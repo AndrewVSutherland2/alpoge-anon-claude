@@ -1,6 +1,6 @@
 module
 public import P.EllipticGaloisImages.WithoutComplexMultiplication.Count
-public import P.EllipticGaloisImages.WithoutComplexMultiplication.StatementEqProofType
+public import P.EllipticGaloisImages.WithoutComplexMultiplication.MulAdjugateEqZeroOfMulEqZero
 
 @[expose] public section
 
@@ -152,7 +152,7 @@ theorem matrixInProof_620 (n : φ ≠ 0) (t : φ.trace = 0) {τ s s' : ℍ} (c :
           simp only [existsNeZeroInjective, mul_apply, Fin.sum_univ_two, Matrix.zero_apply]
           grind
         rw [← mul_nonsing_inv_cancel_left M (polynomialIdentity p X) hM, e, Matrix.mul_assoc, Matrix.smul_mul, this]; simp
-      obtain ⟨W, w1Impl, -, w2Impl⟩ := D.adjoinRootMaximalIdeal (l := p) cm (by rw [polynomialIdentityIdentity, polynomialIdentityIdentity_9]; exact D.statement_eq_proof_type n (z hM' a') (z hM a))
+      obtain ⟨W, w1Impl, -, w2Impl⟩ := D.adjoinRootMaximalIdeal (l := p) cm (by rw [polynomialIdentityIdentity, polynomialIdentityIdentity_9]; exact D.mul_adjugate_eq_zero_of_mul_eq_zero n (z hM' a') (z hM a))
       refine ⟨W, 1, w1Impl, mul_left_cancel₀ (pow_ne_zero 2 p0) ?_, by simpa using a.2.1, by simpa using a'.2.1⟩
       rw [← w2Impl, det_mul, D.adjugateEqDet_2, a.2.1, a'.2.1]; ring
     · exact ⟨_, 0, cm, by rw [det_mul, D.adjugateEqDet_2, a.2.1, a'.2.1, sq], by simpa using a.2.1, by simpa using a'.2.1⟩

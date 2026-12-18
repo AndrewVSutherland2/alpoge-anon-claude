@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds
 open Arithmetic.AllDegreesForm
 open Arithmetic.AllDegreesForm.UniformVojtaSteps
@@ -196,4 +196,4 @@ theorem gluePointsHqHpq : MonotoneConditionExplicitCondition := by
   have hdt := mul_le_mul_of_nonneg_left hFieldTermLeMul hd
   nlinarith
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

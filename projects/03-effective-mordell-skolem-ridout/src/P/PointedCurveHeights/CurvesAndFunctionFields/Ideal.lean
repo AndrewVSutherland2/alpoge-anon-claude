@@ -27,16 +27,16 @@ theorem valuationLtOne_186 {L : Type} [Field L] (W : ValuationSubring L) {x y : 
 theorem aDistinct_10 (hG : FilterCondition) (hA : ValuationSubringAbsoluteValueData Γ Q A) (f : M.K) (hf : f ∈ A)
     (h0 : Γ.V.valuation f < 1) :
     ∃ a ∈ IsLocalRing.maximalIdeal M.O, a ≠ 0 ∧ ∃ g ∈ A, f = a • g := by
-  by_cases rEqZero : f = 0
+  by_cases argumentInProof_438 : f = 0
   · obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible M.O
     exact ⟨π, (IsLocalRing.mem_maximalIdeal _).2 hπ.not_isUnit, hπ.ne_zero, 0, A.zero_mem,
-      by simp [rEqZero]⟩
+      by simp [argumentInProof_438]⟩
   obtain ⟨b, hb⟩ := (hG M Γ).2.2.1 f
   have hbV : algebraMap M.F M.K b ∈ Γ.V := by
     rw [← Γ.V.valuation_le_one_iff, ← hb]; exact h0.le
   obtain ⟨a, rfl⟩ := ((hG M Γ).2.2.2.1 b).1 hbV
   rw [← IsScalarTower.algebraMap_apply M.O M.F M.K a] at hb
-  have hv0Impl : Γ.V.valuation f ≠ 0 := (Valuation.ne_zero_iff _).2 rEqZero
+  have hv0Impl : Γ.V.valuation f ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_438
   have ha0 : algebraMap M.O M.K a ≠ 0 := by
     intro h; rw [h, map_zero] at hb; exact hv0Impl hb
   have hva : Γ.V.valuation (algebraMap M.O M.K a) < 1 := hb ▸ h0
@@ -262,20 +262,20 @@ theorem isAlgebraicZeroTranscendental : FilterConditionGenerateCondition := by
       lt_of_le_of_ne ((Q.valuation_le_one_iff _).2 hxQ) hNeInProof
     obtain ⟨k, b, hb, hk⟩ : ∃ k : ℕ, ∃ b, ∃ hb : b ∈ A,
         Γ.ρ ⟨f, hA.le hf⟩ ^ k = Γ.ρ ⟨t, hA.le ht.1⟩ * Γ.ρ ⟨b, hA.le hb⟩ := by
-      by_cases rEqZero : Γ.ρ ⟨f, hA.le hf⟩ = 0
+      by_cases argumentInProof_438 : Γ.ρ ⟨f, hA.le hf⟩ = 0
       · refine ⟨1, 0, A.zero_mem, ?_⟩
-        rw [pow_one, rEqZero, show (⟨0, hA.le A.zero_mem⟩ : Γ.V) = 0 from rfl, map_zero, mul_zero]
+        rw [pow_one, argumentInProof_438, show (⟨0, hA.le A.zero_mem⟩ : Γ.V) = 0 from rfl, map_zero, mul_zero]
       have hQ : Q ≠ ⊤ := by
         intro htop
         have hinv : (Γ.ρ ⟨f, hA.le hf⟩)⁻¹ ∈ Q := by subst htop; exact ValuationSubring.mem_top _
         have h3 := valuationLtOne_186 Q hlt hinv
-        rw [mul_inv_cancel₀ rEqZero, map_one] at h3
+        rw [mul_inv_cancel₀ argumentInProof_438, map_one] at h3
         exact lt_irrefl _ h3
       have : IsDiscreteValuationRing Q :=
         (((hP M.AlgebraicClosureMvPolynomialCarrier Γ.L (hG M Γ).2.1).2.2.2 Q hA.base).1 hQ).1
       set x : Q := ⟨_, hxQ⟩ with hx
       set y : Q := ⟨_, hyQ⟩ with hy
-      have hx0 : x ≠ 0 := fun h => rEqZero (congrArg Subtype.val h)
+      have hx0 : x ≠ 0 := fun h => argumentInProof_438 (congrArg Subtype.val h)
       have hy0 : y ≠ 0 := fun h => hMaximalIdealEqIdeal (congrArg Subtype.val h)
       obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible Q
       obtain ⟨n, hn⟩ := IsDiscreteValuationRing.associated_pow_irreducible hx0 hϖ

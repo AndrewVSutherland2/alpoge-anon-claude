@@ -208,7 +208,7 @@ theorem EvenAevalIdentityValuationData.mDistinct_4 {ι : Type} [Fintype ι] (K :
   have hpos : (0 : ℝ) < Module.finrank ℚ K.F := by
     have := K.fin
     exact_mod_cast Module.finrank_pos
-  have differentiableOnEqExp : ∀ n, logHeight (y' n) ≤ B * Module.finrank ℚ K.F := by
+  have argumentInProof_397 : ∀ n, logHeight (y' n) ≤ B * Module.finrank ℚ K.F := by
     intro n
     have h := affineHeightEqLogHeight_2 K (y' n)
     have h' : affineHeightImpl (fun i => ((y' n i : K.F) : AlgebraicClosureCarrier)) = affineHeightImpl (y n) := rfl
@@ -226,7 +226,7 @@ theorem EvenAevalIdentityValuationData.mDistinct_4 {ι : Type} [Fintype ι] (K :
       funext k
       fin_cases k <;> rfl
     rw [hc]
-    exact (logHeight_comp_le _ _).trans (differentiableOnEqExp n)
+    exact (logHeight_comp_le _ _).trans (argumentInProof_397 n)
   have hfin := Set.Finite.pi (t := fun (_ : ι) => {a : K.F | logHeight₁ a ≤ B * Module.finrank ℚ K.F})
     fun _ => NumberField.finite_setOfPred_logHeight₁_le K.F _
   obtain ⟨m, n, hmn, he⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem hzt hfin
@@ -724,7 +724,7 @@ theorem gamNeTop (x : ι → σ.Q) (h : ∀ j, σ.gam ![1, x j] ≠ ⊤) :
 theorem finrankEqLog_2 (x : ι → σ.Q) (h : ∀ j, σ.MatrixDerivationCondition (x j)) : (∃ d, ∀ᶠ i in σ.U,
     Module.finrank ℚ (modularFormCard.gen fun j => σ.rep (x j) i).F = d) ∧ (σ.mvPolynomialIffHyperfilter fun i => ∑ j, subfieldToReal (σ.rep (x j) i)) = 0 ∧
     (σ.mvPolynomialIffHyperfilter fun i => Real.log |(NumberField.discr (modularFormCard.gen fun j => σ.rep (x j) i).F : ℝ)|) = 0 ∧ σ.gam x ≠ ⊤ := by
-  have isDedekindDomainHeightOneSpectrum_8 : (σ.mvPolynomialIffHyperfilter fun i => ∑ j, subfieldToReal (σ.rep (x j) i)) = 0 :=
+  have argumentInProof_385 : (σ.mvPolynomialIffHyperfilter fun i => ∑ j, subfieldToReal (σ.rep (x j) i)) = 0 :=
     σ.sumEqZero_32 (fun j i => subfieldToReal (σ.rep (x j) i)) fun j => (h j).2.1
   obtain ⟨d, hd⟩ : ∃ d, ∀ᶠ i in σ.U, Module.finrank ℚ (modularFormCard.gen fun j => σ.rep (x j) i).F = d := by
     choose D hD using fun j => (h j).1
@@ -735,7 +735,7 @@ theorem finrankEqLog_2 (x : ι → σ.Q) (h : ∀ j, σ.MatrixDerivationConditio
       exact Finset.prod_le_prod fun j _ => hi j
     obtain ⟨a, ha⟩ := Ultrafilter.eventually_exists_iff.1 hB
     exact ⟨a, ha⟩
-  refine ⟨⟨d, hd⟩, isDedekindDomainHeightOneSpectrum_8, ?_, ?_⟩
+  refine ⟨⟨d, hd⟩, argumentInProof_385, ?_, ?_⟩
   · have key := σ.eNNRealBound_3 (f := fun i => Real.log |(NumberField.discr (modularFormCard.gen fun j => σ.rep (x j) i).F : ℝ)|)
       (g := fun i => ∑ j, subfieldToReal (σ.rep (x j) i)) (p := 1) (q := (d : ℝ) ^ 3) (C := 0) zero_le_one
       (by positivity) (by
@@ -743,7 +743,7 @@ theorem finrankEqLog_2 (x : ι → σ.Q) (h : ∀ j, σ.MatrixDerivationConditio
         have hle := logLeFinrank_3 fun j => σ.rep (x j) i
         rw [hi] at hle
         linarith)
-    rw [isDedekindDomainHeightOneSpectrum_8, mul_zero, ENNReal.ofReal_one, one_mul] at key
+    rw [argumentInProof_385, mul_zero, ENNReal.ofReal_one, one_mul] at key
     exact le_antisymm key (by simp)
   · by_cases hx : x = 0
     · rw [hx, show (0 : ι → σ.Q) = fun _ => 0 from rfl, σ.gamEqZero]

@@ -100,8 +100,8 @@ theorem addBound_155 : 4 + 4 * d * N ≤ kappa12 N q d t := by
   unfold kappa12 kappa11
   nlinarith [Nat.zero_le ((4 * kappa10 N q t + 4) * (kappa10 N q t + 1) * (kappa5 N t + 1))]
 
-theorem addBound_144 : kappa12 N q d t * (kappa13 N q d t + 1) + kappa14 N q d t + 1 ≤ arithmeticRoth_15 N q d t := by
-  unfold arithmeticRoth_15
+theorem addBound_144 : kappa12 N q d t * (kappa13 N q d t + 1) + kappa14 N q d t + 1 ≤ auxDegreeBound N q d t := by
+  unfold auxDegreeBound
   set S := kappa12 N q d t * (kappa13 N q d t + 1) + kappa14 N q d t + kappa15 N q t + kappa20 N q t + 4
   calc kappa12 N q d t * (kappa13 N q d t + 1) + kappa14 N q d t + 1 ≤ S := by omega
     _ ≤ S ^ 4 := Nat.le_self_pow (by norm_num) S
@@ -120,9 +120,9 @@ theorem oneBound_88 : 1 ≤ kappa22 N q d t u := by
   exact Nat.one_le_pow _ _ (by omega)
 
 theorem addIdentity_209 {d : ℕ} (hd : 1 ≤ d) (h' : ℝ) :
-    arithmeticRoth_5 N q d t u h' 0 / d = (2 * kappa11 N q d t * kappa13 N q d t + kappa11 N q d t + 1) * kappa12 N q d t := by
+    weightedDegreeBounds N q d t u h' 0 / d = (2 * kappa11 N q d t * kappa13 N q d t + kappa11 N q d t + 1) * kappa12 N q d t := by
   have : (d : ℝ) ≠ 0 := by exact_mod_cast (show d ≠ 0 by omega)
-  simp only [arithmeticRoth_5]
+  simp only [weightedDegreeBounds]
   field_simp
 end addLtCard
 

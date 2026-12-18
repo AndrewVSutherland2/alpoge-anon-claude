@@ -4,8 +4,8 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {K : Type} [Field K]
@@ -221,4 +221,4 @@ theorem hdiscGenus : ArithmeticGenusCondition_23 := by
     fun _ _ _ hI hUnivGtGood => notInPrime_4 hI hUnivGtGood,
     fun _ _ ρ hUnivGtGood => notInPrime_2 hS.genusInProof hC ρ hUnivGtGood⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

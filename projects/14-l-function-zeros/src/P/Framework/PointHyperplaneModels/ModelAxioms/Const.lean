@@ -38,7 +38,7 @@ theorem existsSubGtCls (𝒰 : Ultrafilter I) (N : I → FiniteMassSubmoduleSyst
     ∃ Ω, Nonempty (LieFinrankCondition 𝒰 N Ω) := by
   obtain ⟨Ω, ⟨V⟩⟩ := FiniteMassSubmoduleSystem.subGt 𝒰 N 1 fun i => (h i).le
   exact ⟨Ω, ⟨⟨fun ι _ => V.idealInclusion, fun ι _ => V.surjectiveComap, fun ι _ => V.idealInclusionIdentity_2,
-    fun ι _ => V.idealInclusionIdentity, V.idealInclusionIdentity_4, V.idealInclusionIdentity_6, fun ι _ => V.idealInclusionEqTop, fun ι _ => V.idealInclusionIdentity_3, V.mvPolynomialIffHyperfilter,
+    fun ι _ => V.idealInclusionIdentity, V.idealInclusionIdentity_4, V.idealInclusionIdentity_6, fun ι _ => V.idealInclusionEqTop, fun ι _ => V.idealInclusionIdentity_3, V.ultralimitFiltration,
     fun _ hx => (V.subInProof_35 Unit).stepEqIio hx⟩⟩⟩
 namespace LieFinrankCondition
 variable (U : LieFinrankCondition 𝒰 N Ω) (h : ∀ i, (N i).mass = 1)
@@ -58,10 +58,10 @@ private theorem appEqCls_2 : ∃ φ : (SubmoduleSystem.productSubmodules fun i =
   · show U.cls _ (SubmoduleSystem.subInProof_52 _) = (U.cls _ (SubmoduleSystem.subInProof_52 _)).map t
     simpa only [← SubmoduleSystem.subTheoreGt, SubmoduleSystem.sIdentity_10] using U.idealInclusionIdentity_4 t S
   · show U.cls _ (SubmoduleSystem.subInProof_52 _) = (U.cls _ (SubmoduleSystem.subInProof_52 _)).comap t
-    simpa only [← SubmoduleSystem.comapSubmoduleIdentity_9, SubmoduleSystem.sIdentity_10] using U.idealInclusionIdentity_6 t S
+    simpa only [← SubmoduleSystem.comapIdentity_9, SubmoduleSystem.sIdentity_10] using U.idealInclusionIdentity_6 t S
 include h in
 theorem limIdentity_8 : ∃ V : FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct 𝒰 N Ω, (∀ ι [Fintype ι] S, V.idealInclusion S = U.cls ι S) ∧
-    ∀ x, valuationPrimes 𝒰 x → V.mvPolynomialIffHyperfilter x = U.lim x := by
+    ∀ x, valuationPrimes 𝒰 x → V.ultralimitFiltration x = U.lim x := by
   obtain ⟨φ, hφ⟩ := U.appEqCls_2
   refine ⟨⟨φ, fun ι _ B => ?_, fun ι _ S A hA => ?_, 1, .of_forall fun i => (h i).le⟩, hφ,
     fun x hx => ?_⟩
@@ -70,7 +70,7 @@ theorem limIdentity_8 : ∃ V : FiniteMassSubmoduleSystem.UltrafilterSubmoduleSy
   · obtain rfl : A = SubmoduleSystem.productSubmodulesSub S := SubmoduleSystem.Sub.ext fun x => (hA x).trans SubmoduleSystem.iffSubmoduleMemIInf_2.symm
     rw [hφ]; exact U.idealInclusionIdentity_3 ι S
   · refine L2Filtration.ext (funext fun t => ?_)
-    rw [CompleteRankLattice.UltrafilterSubmoduleSystemProduct.stepEqIio _ hx, U.stepEqIio x hx]
+    rw [CompleteRankLattice.Ultraproduct.stepEqIio _ hx, U.stepEqIio x hx]
     simp only [FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.clsEqIdealInclusion, FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.idealInclusion, hφ]
 include U h
 theorem eNNRealLeMetric : Ω.mass = 1 :=
@@ -79,14 +79,14 @@ theorem eNNRealLeMetric : Ω.mass = 1 :=
 theorem tendstoGtLim {x y} (hx : valuationPrimes 𝒰 x) (hy : valuationPrimes 𝒰 y) :
     Tendsto (fun i => conePairing (x i) (y i)) 𝒰 (𝓝 (conePairing (U.lim x) (U.lim y))) := by
   obtain ⟨V, -, hV⟩ := U.limIdentity_8 h
-  rw [← hV x hx, ← hV y hy]; exact CompleteRankLattice.UltrafilterSubmoduleSystemProduct.tendstoGtLim _ hx hy
+  rw [← hV x hx, ← hV y hy]; exact CompleteRankLattice.Ultraproduct.tendstoGtLim _ hx hy
 theorem tendstoGtDist {x y} (hx : valuationPrimes 𝒰 x) (hy : valuationPrimes 𝒰 y) :
     Tendsto (fun i => dist (x i) (y i)) 𝒰 (𝓝 (dist (U.lim x) (U.lim y))) := by
   obtain ⟨V, -, hV⟩ := U.limIdentity_8 h
-  rw [← hV x hx, ← hV y hy]; exact CompleteRankLattice.UltrafilterSubmoduleSystemProduct.tendstoGtDist _ hx hy
+  rw [← hV x hx, ← hV y hy]; exact CompleteRankLattice.Ultraproduct.tendstoGtDist _ hx hy
 theorem tendstoGtLim_2 {x} (hx : valuationPrimes 𝒰 x) : Tendsto (fun i => (x i).firstMoment) 𝒰 (𝓝 (U.lim x).firstMoment) := by
   obtain ⟨V, -, hV⟩ := U.limIdentity_8 h
-  rw [← hV x hx]; exact CompleteRankLattice.UltrafilterSubmoduleSystemProduct.tendstoGtLim_2 _ hx
+  rw [← hV x hx]; exact CompleteRankLattice.Ultraproduct.tendstoGtLim_2 _ hx
 theorem limIdentity {x y} (hx : valuationPrimes 𝒰 x) (hy : valuationPrimes 𝒰 y) :
     U.lim (fun i => x i ⊞₂ y i) = U.lim x ⊞₂ U.lim y := by
   obtain ⟨V, -, hV⟩ := U.limIdentity_8 h
@@ -101,7 +101,7 @@ theorem limIdentity_7 (A : ℝ≥0) {x} (hx : valuationPrimes 𝒰 x) :
   obtain ⟨V, -, hV⟩ := U.limIdentity_8 h
   have hc : valuationPrimes 𝒰 fun i => (x i).truncate A :=
     AemeasurableMeasurableFstTheory.FilterDistCondition.lowLeRfl (.of_forall fun i => L2Filtration.lowIteEqLeft _ A)
-  rw [← hV x hx, ← hV _ hc]; exact CompleteRankLattice.UltrafilterSubmoduleSystemProduct.limIdentity_7 _ hx A
+  rw [← hV x hx, ← hV _ hc]; exact CompleteRankLattice.Ultraproduct.limIdentity_7 _ hx A
 private theorem valuationPrimesEqLim_4 {x : ℕ → ∀ i, (N i).F} (hx : ∀ n, valuationPrimes 𝒰 (x n)) (n : ℕ) :
     valuationPrimes 𝒰 (fun i => distLimUnder (fun k => x k i) n) ∧
       U.lim (fun i => distLimUnder (fun k => x k i) n) = distLimUnder (fun k => U.lim (x k)) n := by
@@ -201,7 +201,7 @@ theorem clsIdentity_2 (s : Set I) (hs : s ∈ 𝒰) (d : ∀ i ∈ s, FiniteMass
   refine ⟨ht, ?_⟩
   rw [← hl y ht]
   refine L2Filtration.ext (funext fun a => ?_)
-  rw [CompleteRankLattice.UltrafilterSubmoduleSystemProduct.stepEqIio _ ht, (D.mapFiltration x).left]
+  rw [CompleteRankLattice.Ultraproduct.stepEqIio _ ht, (D.mapFiltration x).left]
   exact iInf_congr fun b => iInf_congr fun _ => ev fun i hi => by rw [hF _ _ _ _ hi, hy i hi]; rfl
 theorem toRingHomEqAlgebraMap (s : Set I) (hs : s ∈ 𝒰) (φ : ∀ i ∈ s, M.toSubmoduleSystem.Hom (N i).toSubmoduleSystem)
     (hφ : ∀ i hi ι [Fintype ι] (S : M.Sub ι), FiniteMassSubmoduleSystem.rank (M := N i) ((φ i hi).app ι S) = FiniteMassSubmoduleSystem.rank S) :

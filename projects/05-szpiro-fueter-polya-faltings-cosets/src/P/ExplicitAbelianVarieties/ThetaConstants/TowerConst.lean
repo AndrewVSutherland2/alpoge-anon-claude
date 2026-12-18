@@ -194,7 +194,7 @@ namespace ExplicitBounds.BotLtDvdMulTheory
 
 open Module Real Finset
 
-def towerConstImpl (n : ℕ) : ℕ := ((n ^ n + 1) * (2 * (n ^ n) ^ 2) + n) * (n ^ n + 1)
+def discrBoundConst (n : ℕ) : ℕ := ((n ^ n + 1) * (2 * (n ^ n) ^ 2) + n) * (n ^ n + 1)
 
 end ExplicitBounds.BotLtDvdMulTheory
 

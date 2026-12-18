@@ -25,7 +25,7 @@ def MvPolynomialSubgroupCondition_25 : Prop := SubmoduleSubalgebraSubringConditi
 def MvPolynomialSubgroupCondition_9 : Prop := ∀ (G : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule G d e))
   (Γ : Subgroup (submoduleAddSubmonoid G)), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → ∀ φ : inrIdentitySubmodule G d e → ℝ, (∀ p ∈ S, AnalyticAt ℝ φ p) →
     (∀ γ ∈ Γ, ∀ p ∈ S, φ (p.1, inrIdentity γ p.2) = φ p) →
-    (∀ (β : ℂ → inrIdentitySubmodule G d e) (u : ℂ), AnalyticAt ℂ β u → (∀ᶠ t in 𝓝 u, β t ∈ S) → 0 ≤ relativeInequalityAtDet (fun t => φ (β t)) u) →
+    (∀ (β : ℂ → inrIdentitySubmodule G d e) (u : ℂ), AnalyticAt ℂ β u → (∀ᶠ t in 𝓝 u, β t ∈ S) → 0 ≤ laplacian (fun t => φ (β t)) u) →
     (∀ β, Lift h S β → ExpCondition_15 fun u => φ (β u)) → ∀ p ∈ S, ∀ q ∈ S, φ p = φ q
 def MvPolynomialAnalyticOnNhdCondition_2 : Prop := MatrixIntermediateFieldCondition_3 → AddSubgroupCardCondition → ModelClosedConditionCondition_2 → MvPolynomialSubgroupCondition_12 → MvPolynomialSubgroupCondition_9
 def MvPolynomialAnalyticOnNhdCondition : Prop := ∀ (d : Type) [Fintype d] (h : MvPolynomial d ℂ) (f : (d → ℂ) → ℂ), h ≠ 0 →
@@ -45,14 +45,14 @@ def DifferentiableOnExpCondition : Prop := ∀ k : ℂ → ℂ, DifferentiableOn
   ExpCondition_15 fun u => |(k u).re|
 def AnalyticOnNhdMapsToCondition_6 : Prop := DifferentiableOnMapsToCondition → DifferentiableOnExpCondition
 def AnalyticOnNhdMapsToCondition_2 : Prop := ∀ (g : ℕ) (β : ℂ → submoduleInProof_9 g), AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof (submoduleInProof_11 g) →
-  ∃ C : ℝ, ∀ u ∈ HsInProof, (∀ p, ‖β u p‖ ≤ C * zilberPinkHeightsIdentity u) ∧ ∀ i j, |castAddNatAdd (β u) i j| ≤ C * zilberPinkHeightsIdentity u
+  ∃ C : ℝ, ∀ u ∈ HsInProof, (∀ p, ‖β u p‖ ≤ C * halfPlaneWeight u) ∧ ∀ i j, |castAddNatAdd (β u) i j| ≤ C * halfPlaneWeight u
 def IdealConditionMatrixCondition_2 : Prop := LamAlgebraicNumbersCondition → NumberFieldIsCMCondition → IdealCondition → DifferentiableOnMapsToCondition → AnalyticOnNhdMapsToCondition_2
 def MatrixPosDefCondition_4 : Prop := ∀ (p r : Type) [Fintype p] [DecidableEq p] [Fintype r] (H K : ℂ → Matrix p p ℝ)
   (y q : ℂ → Matrix p r ℝ) (u0 : ℂ), AnalyticOnNhdMatrixCondition ℝ H {u0} → AnalyticOnNhdMatrixCondition ℝ K {u0} → AnalyticOnNhdMatrixCondition ℝ y {u0} → AnalyticOnNhdMatrixCondition ℝ q {u0} →
     (∀ᶠ u in 𝓝 u0, (H u).PosDef ∧ ∀ w : ℂ, matrixInProof_35 ℝ H u w = H u * matrixInProof_35 ℝ K u (I * w) ∧
       H u * matrixInProof_35 ℝ y u w = matrixInProof_35 ℝ q u (I * w)) →
-    0 ≤ relativeInequalityAtDet (fun u => Real.sqrt (1 + ((y u)ᵀ * H u * y u).trace)) u0 ∧
-    (relativeInequalityAtDet (fun u => Real.sqrt (1 + ((y u)ᵀ * H u * y u).trace)) u0 = 0 → matrixInProof_35 ℝ y u0 1 = 0)
+    0 ≤ laplacian (fun u => Real.sqrt (1 + ((y u)ᵀ * H u * y u).trace)) u0 ∧
+    (laplacian (fun u => Real.sqrt (1 + ((y u)ᵀ * H u * y u).trace)) u0 = 0 → matrixInProof_35 ℝ y u0 1 = 0)
 def AnalyticOnNhdCondition : Prop := U1Impl → MatrixPosDefCondition_4
 
 end OptimalSubvarieties.UniformizingMaps

@@ -24,6 +24,6 @@ theorem towerLeAck_2 (g : ℕ) : SharpForm.towerInProof_2 g ≤ (ack 4)^[5] g :=
 theorem ackGt_14 (e : TupleHeightInequality.BirationalData) (p : Cone.BirationalData) (frames : SharpForm.TowerCondition) :
     SystemCondition fun s => ack 18 (s + 5) :=
   jumpInProof_12 e p valuationConditionAck_2 towerLeAck_2 frames.1 _ fun g =>
-    ((valuationConditionAck_2.jumpLeRoot 10 1 g).trans (jumpLeAck_5 g)).trans (ack_mono_left _ (by norm_num))
+    ((valuationConditionAck_2.jump_iterate_le_add 10 1 g).trans (jumpLeAck_5 g)).trans (ack_mono_left _ (by norm_num))
 
 end Arithmetic.MilnorWood.Cone

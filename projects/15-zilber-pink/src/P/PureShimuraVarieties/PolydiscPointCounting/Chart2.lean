@@ -64,14 +64,14 @@ theorem oneLeValuation (c : MatrixDimDimData ζ R 1000 φ) (mp : Set.MapsTo φ (
       ∀ x ∈ subalgebraInProof a, ∃ w ∈ O, 𝔉 w ∧ subringInProof_35 (A 8 (F^[2] R)) w ∧ ψ w = φ x := by
   obtain ⟨K, -⟩ := addBound_2 D
   have analyticAtGtPolynomial := c.1.analyticAtGtPolynomial
-  have submoduleInProof_70 : ContainsSpecialLinearImpl R := le_trans g.smImpl.1 l
+  have submoduleInProof_70 : IsLarge R := le_trans g.smImpl.1 l
   have gp : ∀ k, ∀ x ∈ RangeIsAlgClosedCondition 900 a, ‖φ x k‖ * ∏ j, ‖x j‖ ^ R ≤ (F^[2] R : ℕ) := fun k =>
     subInProof_6 s ζ F R o submoduleInProof_70 a c.1.1 (φ · k) (fun x u => analyticAt_pi_iff.1 (analyticAtGtPolynomial x u) k) (c.1.elimMono k)
   have MvPolynomialTotalDegreeCondition_18 : R ≤ F^[2] R := ackBound_7 o (j := 0) zero_le_two R
   generalize F^[2] R = S at gp MvPolynomialTotalDegreeCondition_18
   obtain ⟨⟨constantSizeCInProof, -, m, matrixInProof_60, f, oneLtValuation, elimMono, hk⟩, im⟩ := c
   choose ι hι using hk
-  have B : ContainsSpecialLinearImpl S := le_trans submoduleInProof_70 MvPolynomialTotalDegreeCondition_18
+  have B : IsLarge S := le_trans submoduleInProof_70 MvPolynomialTotalDegreeCondition_18
   have matrixOfApply := l.trans MvPolynomialTotalDegreeCondition_18
   have boxSubmoduleZMod := g.smImpl.2.1.trans matrixOfApply
   have oneMemPow : (1 : V a) ∈ subalgebraInProof a := fun j => ⟨one_ne_zero, norm_one.le⟩
@@ -99,7 +99,7 @@ theorem oneLeValuation (c : MatrixDimDimData ζ R 1000 φ) (mp : Set.MapsTo φ (
   obtain ⟨psImpl, ho⟩ := no D M _ _ a q y T N _ _ S₀ S₁ (leTransCastLe_2 g (ValInvImpTheory.powIdentity_2 matrixOfApply)) p (n0.trans (Nat.cast_le.2 (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide)))) nlImpl
     (fun j => (hT j).1) minpolyIdentity fl
   obtain ⟨Γ, hHasStrictFDerivAtGt, hΓ⟩ := fr.idealIdentity
-  have cl := algebraMapIdentity_3 s ζ (A 9 S) a D.n q m f _ _ _ (isKillingDistinct D.L ℂ) (ValInvImpTheory.factorialBound B) (ValInvImpTheory.powIdentity_2 (matrixInProof_60.trans MvPolynomialTotalDegreeCondition_18)) (oneLtValuation.mono (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18) subset_rfl)
+  have cl := algebraMapIdentity_3 s ζ (A 9 S) a D.n q m f _ _ _ (killingMatrix D.L ℂ) (ValInvImpTheory.factorialBound B) (ValInvImpTheory.powIdentity_2 (matrixInProof_60.trans MvPolynomialTotalDegreeCondition_18)) (oneLtValuation.mono (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18) subset_rfl)
     (fun i => (elimMono i).mono (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18) subset_rfl fun _ _ => rfl) minpolyIdentity
     (appendGt K p (fun z u => (e z u).1) fr oneLtValuation hψ (ValInvImpTheory.ad B (ValInvImpTheory.ad B (ValInvImpTheory.coeffEqSupport B (by decide)) (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18)) (ValInvImpTheory.powIdentity_2 matrixOfApply))) (PureShimura.L.detNeZero D.mem)
     fun i k => ((valuationSubringInProof.aevalEqEval (u := fun z => ψ (y z)) (hHasStrictFDerivAtGt i k) fun t => valuationSubringInProof.totalDegreeEqC ⟨ι t, fun z u => hψ z u t⟩).mono

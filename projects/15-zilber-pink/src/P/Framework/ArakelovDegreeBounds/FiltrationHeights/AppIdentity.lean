@@ -30,7 +30,7 @@ section Lattice
 variable {L L' : Type*} [Lattice L] [RealValuedLattice L] [Lattice L'] [RealValuedLattice L'] {P : L → L' → Prop}
 
 theorem existsDenseOneDivPosOfNat (iso : ∀ {a a' b b'}, P a a' → P b b' → rankDistance a' b' = rankDistance a b)
-    (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'}) (a : L) :
+    (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'}) (a : L) :
     ∃ c : L', ∀ x x', P x x' → rankDistance c x' ≤ rankDistance a x := by
   choose b hb hd using fun n : ℕ => dense a (1 / ((n : ℝ) + 1)) (by positivity)
   choose b' hP using hb
@@ -49,7 +49,7 @@ theorem existsDenseOneDivPosOfNat (iso : ∀ {a a' b b'}, P a a' → P b b' → 
 
 theorem existsLatticeHom (val_eq : ∀ {a a'}, P a a' → val a' = val a)
     (sup : ∀ {a a' b b'}, P a a' → P b b' → P (a ⊔ b) (a' ⊔ b'))
-    (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'}) :
+    (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'}) :
     ∃ f : LatticeHom L L', (∀ a a', P a a' → f a = a') ∧ ∀ a, val (f a) = val a := by
   let _ := ofDualNegAdd L
   let _ := ofDualNegAdd L'
@@ -70,12 +70,12 @@ end Lattice
 
 variable {R : Type} [CommRing R] {N N' : FiniteMassSubmoduleSystem.{u} R}
 
-theorem comapSubmoduleEqSub_2 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ) :
+theorem comapEqSub_2 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ) :
     rank (B.comap t : N.Sub ι) =
       rank (⊤ : N.Sub ι) + rank B - rank ((⊤ : N.Sub ι).map t ⊔ B : N.Sub κ) := by
   have h1 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t (B.comap t : N.Sub ι)
   have h2 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t (⊤ : N.Sub ι)
-  rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_of_le_right (SubmoduleSystem.Sub.monotoneSetoid t bot_le)] at h1
+  rw [SubmoduleSystem.Sub.comapEqSub, inf_of_le_right (SubmoduleSystem.Sub.monotoneSetoid t bot_le)] at h1
   rw [top_inf_eq] at h2
   linarith [FiniteMassSubmoduleSystem.rank_sup_add_rank_inf ((⊤ : N.Sub ι).map t) B]
 
@@ -84,7 +84,7 @@ theorem appIdentity_31 {P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι
     (sup : ∀ {ι} [Fintype ι] {A A' B B'}, P ι A A' → P ι B B' → P ι (A ⊔ B) (A' ⊔ B'))
     (map : ∀ {ι κ} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) {A A'},
       P ι A A' → P κ (A.map t) (A'.map t))
-    (dense : ∀ ι [Fintype ι] (A : N.Sub ι), A ∈ isAlgClosedIsLocalRing {B | ∃ B', P ι B B'}) :
+    (dense : ∀ ι [Fintype ι] (A : N.Sub ι), A ∈ rankClosure {B | ∃ B', P ι B B'}) :
     ∃ χ : N.toSubmoduleSystem.Hom N'.toSubmoduleSystem, SubAppCondition χ ∧ ∀ ι [Fintype ι] A A', P ι A A' → χ.app ι A = A' := by
   have key : ∀ (ι : Type) [Fintype ι], ∃ f : BoundedLatticeHom (N.Sub ι) (N'.Sub ι),
       (∀ A A', P ι A A' → f A = A') ∧ ∀ A, val (f A) = val A := fun ι _ =>
@@ -102,9 +102,9 @@ theorem appIdentity_31 {P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι
     fun A ⟨A', h⟩ => by rw [hP _ A A' h, hP _ _ _ (map t h)]
   have hcomap : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ),
       F ι (B.comap t) = (F κ B).comap t := fun t B => by
-    refine FiniteMassSubmoduleSystem.aEqB_4 ((SubmoduleSystem.Sub.aLeComapSubmodule t _).trans ?_) (le_of_eq ?_)
-    · rw [← hmapImpl]; exact SubmoduleSystem.Sub.monotoneSetoid t (OrderHomClass.mono _ (SubmoduleSystem.Sub.comapSubmoduleLeB t B))
-    · rw [hlg, comapSubmoduleEqSub_2, comapSubmoduleEqSub_2, ← hlg _ B, ← hlg _ ⊤, ← hlg _ (_ ⊔ B), SupHomClass.map_sup, hmapImpl,
+    refine FiniteMassSubmoduleSystem.aEqB_4 ((SubmoduleSystem.Sub.aLeComap t _).trans ?_) (le_of_eq ?_)
+    · rw [← hmapImpl]; exact SubmoduleSystem.Sub.monotoneSetoid t (OrderHomClass.mono _ (SubmoduleSystem.Sub.comapLeB t B))
+    · rw [hlg, comapEqSub_2, comapEqSub_2, ← hlg _ B, ← hlg _ ⊤, ← hlg _ (_ ⊔ B), SupHomClass.map_sup, hmapImpl,
       TopHomClass.map_top]
   exact ⟨⟨F, hmapImpl, hcomap⟩, hlg, hP⟩
 

@@ -129,9 +129,9 @@ theorem integralIdentityIdentity_16 (d : ArakelovDegree A) {X : κ ⊕ κ' → s
         fromBlocks (subInProof φ v (fun i => t (.inl i)) J) (fromCols (evalEqZero_3 w (fun i => t (.inr i)) J) 0) 0
           (subInProof φ v' (fun i => t (.inr i)) J)) J := by
   classical
-  refine submoduleSystemSubEq d ((Equiv.sumSumSumComm _ _ _ _).trans
+  refine rationalMapDegreeDefect_reindex d ((Equiv.sumSumSumComm _ _ _ _).trans
     ((Equiv.sumSigmaDistrib fun i => (X i).ι J).symm.sumCongr (Equiv.refl _))) (submoduleAddSubmonoid.word _ J) (fun x => ?_) ?_
-  · refine inlIff_6.trans (Sum.forall.trans (directSumSubmodulesIffInl.trans ?_).symm)
+  · refine inlIff_6.trans (Sum.forall.trans (directSumIffInl.trans ?_).symm)
     exact and_congr (inlIff_6 (X := fun i => X (.inl i))) (inlIff_6 (X := fun i => X (.inr i)))
   · rintro (k | k) ((⟨i, b⟩ | j) | (⟨i, b⟩ | j)) <;>
       simp [subInProof, evalEqZero_3, detNeZero_2, singleIdentity_2, matrixIdentity_384]

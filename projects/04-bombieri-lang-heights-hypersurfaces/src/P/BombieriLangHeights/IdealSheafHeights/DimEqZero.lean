@@ -22,16 +22,16 @@ private theorem quotOfSize {τ K : Type} [CommRing K] {g g' : ℕ} {w : τ → K
   obtain ⟨a, b, ha, hb, h0, he⟩ := hx
   exact ⟨a, b, boundedDegree h ha, boundedDegree h hb, h0, he⟩
 
-private theorem iocNonneg {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem iocNonneg {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem bBound_52 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_52 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   le_trans (by nlinarith : b ≤ (b + 2) ^ 2) (iocNonneg hG b)
 
-private theorem mulBoundInProof_416 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b :=
+private theorem mulBoundInProof_416 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b :=
   le_trans (by nlinarith : 2 * b ≤ (b + 2) ^ 2) (iocNonneg hG b)
 
-private theorem powBoundInProof_940 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (h : i ≤ j) : G^[i] b ≤ G^[j] b := by
+private theorem powBoundInProof_940 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (h : i ≤ j) : G^[i] b ≤ G^[j] b := by
   induction j, h using Nat.le_induction with
   | base => exact le_rfl
   | succ j _ ih => rw [Function.iterate_succ_apply']; exact ih.trans (bBound_52 hG _)

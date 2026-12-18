@@ -66,8 +66,8 @@ theorem mvPolynomialDistinct_30 (family : WittVectorMonotoneTheory.SizedFibreCon
             (∀ f, ht (v f) ≤ C * J) → (∀ j, ht (u j : F) ≤ C' * J) →
             mvPolynomialInProof_13 c t 𝓜.dl ≠ 0 → evalMvPolynomial c t ϑ 𝓜.W = 0 →
             (∀ f, mvPolynomialInProof_13 c t 𝓜.dl * v f = evalMvPolynomial c t ϑ (𝓜.el f)) →
-            (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).towerImpl 𝓜 v u i) ≤ 1) →
-            (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).towerImpl 𝓜 v u i) ≤ 1) →
+            (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).evalPoint 𝓜 v u i) ≤ 1) →
+            (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).evalPoint 𝓜 v u i) ≤ 1) →
             d * J ≤ infinitePlaceMult_2 (fun κ : icc_4 Φ B s ↦ κ.mvPolynomialInProof_4 𝓜 l D v u) a b →
             MvPolynomialTotalDegreeCondition_4 e (r * J) t := by
   have := Fintype.ofFinite γ
@@ -94,7 +94,7 @@ theorem mvPolynomialDistinct_30 (family : WittVectorMonotoneTheory.SizedFibreCon
       fun f ↦ ⟨DepFactTheory.qMemDep (hEvalGt i f) ?_,
         formHeightImpl p n c f (Q i) (R i f) (hSubalgebraEndMembership i f)⟩⟩⟩ <;>
       exact Nat.cast_le.2 (le_max_left _ _)
-  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (TowerConstantsImpl Φ s) 𝒞 𝒜 I n (max e p₀) e d trivial hn
+  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (FrameCoordIndex Φ s) 𝒞 𝒜 I n (max e p₀) e d trivial hn
     (hEt I hI) unitInProof_2 1 one_pos (max (max C C') 0) r hr
   refine ⟨ρ, hρ, ?_⟩
   intro F _ _ hd J c t ϑ v u a b hdisc hc hcg hValuePos_4 hvImpl hu hdl hW hOneIdentity_13 ha hb horder

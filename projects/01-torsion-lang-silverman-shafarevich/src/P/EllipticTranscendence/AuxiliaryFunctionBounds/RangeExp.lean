@@ -37,7 +37,7 @@ theorem submoduleKerIdentity {r : ℝ} (hr : 0 < r) {n : ℕ} (hn : 0 < n) {j k 
     submoduleKer r n j (expInProof_132 r n k) = if j = k then 1 else 0 := by
   have hr' : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   have hω := isPrimitiveRoot_7 hn
-  have hValueNeZero_18 : mvPolynomialEqAdjoin n ≠ 0 := hω.ne_zero hn.ne'
+  have argumentInProof_431 : mvPolynomialEqAdjoin n ≠ 0 := hω.ne_zero hn.ne'
   have hn' : (n : ℂ) ≠ 0 := by exact_mod_cast hn.ne'
   rw [submoduleKer, expEqPow_10, expEqPow_10]
   have hq : (r : ℂ) * mvPolynomialEqAdjoin n ^ k / ((r : ℂ) * mvPolynomialEqAdjoin n ^ j) = mvPolynomialEqAdjoin n ^ k / mvPolynomialEqAdjoin n ^ j := by
@@ -45,12 +45,12 @@ theorem submoduleKerIdentity {r : ℝ} (hr : 0 < r) {n : ℕ} (hn : 0 < n) {j k 
   rw [hq]
   split_ifs with hjk
   · subst hjk
-    have : mvPolynomialEqAdjoin n ^ j / mvPolynomialEqAdjoin n ^ j = 1 := div_self (pow_ne_zero _ hValueNeZero_18)
+    have : mvPolynomialEqAdjoin n ^ j / mvPolynomialEqAdjoin n ^ j = 1 := div_self (pow_ne_zero _ argumentInProof_431)
     rw [this]; simp only [one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
     field_simp
   · have hNeInProof : mvPolynomialEqAdjoin n ^ k / mvPolynomialEqAdjoin n ^ j ≠ 1 := by
       intro h
-      rw [div_eq_one_iff_eq (pow_ne_zero _ hValueNeZero_18)] at h
+      rw [div_eq_one_iff_eq (pow_ne_zero _ argumentInProof_431)] at h
       exact hjk (hω.pow_inj hk hj h).symm
     rw [geom_sum_eq hNeInProof]
     have hpowImpl : (mvPolynomialEqAdjoin n ^ k / mvPolynomialEqAdjoin n ^ j) ^ n = 1 := by

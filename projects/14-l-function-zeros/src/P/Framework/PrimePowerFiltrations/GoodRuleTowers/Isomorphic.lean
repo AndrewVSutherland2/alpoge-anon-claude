@@ -29,7 +29,7 @@ theorem distEqSubmodule (hx : Φ.Rep f x) (hy : Φ.Rep g y) : dist x y ^ 2 = ∫
     ((integralEqLog hx).add (integralEqLog hy)) ((integrableGtMeasure hx hy).const_mul 2)]
   congr 1; funext ω; ring
 
-theorem isomorphicImpl (hx : Φ.Rep f x) (hy : Φ.Rep f y) : x = y := by
+theorem rep_unique (hx : Φ.Rep f x) (hy : Φ.Rep f y) : x = y := by
   simpa using distEqSubmodule hx hy
 
 theorem aevalIff (Φ : Flat L ν) : Φ.Rep (fun _ => 0) 0 := by

@@ -10,14 +10,14 @@ lemma idealMembership_2 : IsOpen HsInProof := isOpen_lt continuous_const continu
 lemma iMembership_7 : I ∈ HsInProof := by simp [HsInProof]
 lemma detIdentity (u : ℂ) : ‖u + I‖ ^ 2 = u.re ^ 2 + (u.im + 1) ^ 2 := by
   rw [Complex.sq_norm, normSq_apply]; simp; ring
-lemma logBound_2 {u : ℂ} (h : u ∈ HsInProof) : 1 ≤ zilberPinkHeightsIdentity u := by
+lemma logBound_2 {u : ℂ} (h : u ∈ HsInProof) : 1 ≤ halfPlaneWeight u := by
   have : 0 < u.im := h
-  rw [zilberPinkHeightsIdentity, le_div_iff₀ this, detIdentity]; nlinarith [sq_nonneg u.re]
-lemma powLePowRightLeTransLe {u : ℂ} (a : |u.re| ≤ 1) (b : 1 / 2 ≤ u.im) : zilberPinkHeightsIdentity u ≤ 13 * u.im := by
-  rw [zilberPinkHeightsIdentity, div_le_iff₀ (by linarith), detIdentity]; nlinarith [abs_le.1 a]
+  rw [halfPlaneWeight, le_div_iff₀ this, detIdentity]; nlinarith [sq_nonneg u.re]
+lemma powLePowRightLeTransLe {u : ℂ} (a : |u.re| ≤ 1) (b : 1 / 2 ≤ u.im) : halfPlaneWeight u ≤ 13 * u.im := by
+  rw [halfPlaneWeight, div_le_iff₀ (by linarith), detIdentity]; nlinarith [abs_le.1 a]
 
 theorem normLeExp_50 (k3 : DifferentiableOnMapsToCondition) : ∀ F : ℂ → ℂ, DifferentiableOn ℂ F HsInProof → (∀ u ∈ HsInProof, F u ≠ 0) →
-    (∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖F u‖ ≤ C * zilberPinkHeightsIdentity u ^ c) →
+    (∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖F u‖ ≤ C * halfPlaneWeight u ^ c) →
       ∃ C : ℝ, ∀ u : ℂ, |u.re| ≤ 1 → 1 ≤ u.im → ‖F u‖⁻¹ ≤ C * Real.exp (C * u.im) := by
   rintro F hF h0 ⟨C, c, hC⟩
   have sh : ∀ w ∈ HsInProof, w + I / 2 ∈ HsInProof := fun w (h : 0 < w.im) => by
@@ -34,9 +34,9 @@ theorem normLeExp_50 (k3 : DifferentiableOnMapsToCondition) : ∀ F : ℂ → �
   let G : ℂ → ℂ := fun w => F (w + I / 2) / (A * ((w + I / 2 + I) ^ 2) ^ c)
   have instLogDetMax : DifferentiableOn ℂ G HsInProof := (hF.comp (by fun_prop) sh).div (by fun_prop) fun w h => d0 _ (sh w h)
   have submonoidInProof : ∀ w ∈ HsInProof, ‖G w‖ < 1 := fun w h => by
-    have k : zilberPinkHeightsIdentity (w + I / 2) ≤ 2 * ‖w + I / 2 + I‖ ^ 2 := by
+    have k : halfPlaneWeight (w + I / 2) ≤ 2 * ‖w + I / 2 + I‖ ^ 2 := by
       have : 0 < w.im := h
-      rw [zilberPinkHeightsIdentity, div_le_iff₀ (sh w h), show (w + I / 2).im = w.im + 1 / 2 by simp]
+      rw [halfPlaneWeight, div_le_iff₀ (sh w h), show (w + I / 2).im = w.im + 1 / 2 by simp]
       nlinarith [sq_nonneg ‖w + I / 2 + I‖]
     have p := pow_le_pow_left₀ (zero_le_one.trans (logBound_2 (sh w h))) k c
     rw [norm_div, div_lt_one (one_pos.trans_le (d1 _ (sh w h))), nd, hA, add_mul, mul_assoc, ← mul_pow]
@@ -72,7 +72,7 @@ theorem normLeExp_50 (k3 : DifferentiableOnMapsToCondition) : ∀ F : ℂ → �
         rw [← Real.exp_neg]; exact Real.exp_le_exp.2 (by nlinarith)
     _ ≤ _ := le_mul_of_one_le_left (Real.exp_pos _).le (by linarith)
 
-lemma eeInProof {F : ℂ → ℂ} (h : ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖F u‖ ≤ C * zilberPinkHeightsIdentity u ^ c) : ExpCondition_11 F := by
+lemma eeInProof {F : ℂ → ℂ} (h : ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖F u‖ ≤ C * halfPlaneWeight u ^ c) : ExpCondition_11 F := by
   obtain ⟨C, c, h⟩ := h
   refine ⟨|C| + 13 * c, fun u a b => (h u (one_pos.trans_le b)).trans ?_⟩
   have mvPolynomialInProof := zero_le_one.trans (logBound_2 (u := u) (one_pos.trans_le b))
@@ -100,14 +100,14 @@ lemma expConditionGt_3 {F G : ℂ → ℂ} (h : ExpCondition_11 F)
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {Ω : Set E}
 
 theorem completionEqZero (k3 : DifferentiableOnMapsToCondition) (comapIffValuation : Convex ℝ Ω) (o : IsOpen Ω) {β : ℂ → E} (hβ : DifferentiableOn ℂ β HsInProof) (m : MapsTo β HsInProof Ω)
-    {r : ℝ} (h : ball (β I) r ⊆ Ω) {u : ℂ} (hu : u ∈ HsInProof) : ball (β u) (r / zilberPinkHeightsIdentity u) ⊆ Ω := fun x hx => by_contra fun n => by
+    {r : ℝ} (h : ball (β I) r ⊆ Ω) {u : ℂ} (hu : u ∈ HsInProof) : ball (β u) (r / halfPlaneWeight u) ⊆ Ω := fun x hx => by_contra fun n => by
   obtain ⟨f, hf⟩ := RCLike.geometric_hahn_banach_open_point (𝕜 := ℂ) comapIffValuation o n
   have hf : ∀ a ∈ Ω, (f a).re < (f x).re := hf
   have mvPolynomialInProof := one_pos.trans_le (logBound_2 hu)
   have im : ∀ a, (I * (f x - f a)).im = (f x).re - (f a).re := fun a => by simp
   have k := (k3 (fun w => I * (f x - f (β w))) (((f.differentiable.comp_differentiableOn hβ).const_sub _).const_mul _)
     (fun w h => by change 0 < (I * _).im; rw [im]; exact sub_pos.2 (hf _ (m h))) u hu).1
-  have := hf (β I + (zilberPinkHeightsIdentity u : ℂ) • (x - β u)) (h (by
+  have := hf (β I + (halfPlaneWeight u : ℂ) • (x - β u)) (h (by
     rw [mem_ball_iff_norm, add_sub_cancel_left, norm_smul, norm_real, Real.norm_of_nonneg mvPolynomialInProof.le, ← lt_div_iff₀' mvPolynomialInProof]
     exact mem_ball_iff_norm.1 hx))
   rw [map_add, map_smul, map_sub, add_re, smul_eq_mul, re_ofReal_mul, sub_re] at this
@@ -145,7 +145,7 @@ lemma subringInProof_17.pow (h : subringInProof_17 Ω φ) (z : ∀ v, 0 ≤ φ v
 end
 
 theorem subringInProof_17.filterInProof_3 (k3 : DifferentiableOnMapsToCondition) (comapIffValuation : Convex ℝ Ω) (o : IsOpen Ω) {β : ℂ → E} (hβ : DifferentiableOn ℂ β HsInProof)
-    (m : MapsTo β HsInProof Ω) {φ : E → ℝ} (h : subringInProof_17 Ω φ) : ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, φ (β u) ≤ C * zilberPinkHeightsIdentity u ^ c := by
+    (m : MapsTo β HsInProof Ω) {φ : E → ℝ} (h : subringInProof_17 Ω φ) : ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, φ (β u) ≤ C * halfPlaneWeight u ^ c := by
   obtain ⟨C, k, -, h⟩ := h
   obtain ⟨r, tendstoGtAtTop, s⟩ := Metric.isOpen_iff.1 o _ (m iMembership_7)
   have p := lt_min tendstoGtAtTop one_pos
@@ -153,7 +153,7 @@ theorem subringInProof_17.filterInProof_3 (k3 : DifferentiableOnMapsToCondition)
   have k1Impl := logBound_2 hu
   have := h _ _ (div_pos p (one_pos.trans_le k1Impl)) ((div_le_self p.le k1Impl).trans (min_le_right _ _))
     (completionEqZero k3 comapIffValuation o hβ m ((ball_subset_ball (min_le_left _ _)).trans s) hu)
-  rwa [inv_div, div_eq_mul_inv, mul_comm (zilberPinkHeightsIdentity u), mul_pow, ← mul_assoc] at this
+  rwa [inv_div, div_eq_mul_inv, mul_comm (halfPlaneWeight u), mul_pow, ← mul_assoc] at this
 
 theorem subringInProof_17.tendstoBound {F : E → ℂ} (o : IsOpen Ω) (d : DifferentiableOn ℂ F Ω) (h : subringInProof_17 Ω fun v => ‖F v‖) (z : E) :
     subringInProof_17 Ω fun v => ‖fderiv ℂ F v z‖ := by

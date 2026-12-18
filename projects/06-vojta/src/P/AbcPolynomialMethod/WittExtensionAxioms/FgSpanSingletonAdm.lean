@@ -110,7 +110,7 @@ private theorem subgroupRingAut.shift (h : ModulesCondition N) (hN : N ≤ hyp 1
 theorem subgroupRingAut.add (h : ModulesCondition N) (hN : N ≤ hyp 1 0) (hx : X.subgroupRingAut N x) (hy : X.subgroupRingAut N y) : X.subgroupRingAut N (x + y) :=
   (hy.shift h hN x).trans hx
 
-theorem subgroupRingAut.existsCharZeroIsAlgClosed (h : ModulesCondition N) (hN : N ≤ hyp 1 0) (hx : X.subgroupRingAut N x) : X.subgroupRingAut N (-x) := by
+theorem subgroupRingAut.neg (h : ModulesCondition N) (hN : N ≤ hyp 1 0) (hx : X.subgroupRingAut N x) : X.subgroupRingAut N (-x) := by
   have e := hx.shift h hN (-x)
   rw [neg_add_cancel] at e
   exact e.symm.trans subgroupRingAut.aevalIff
@@ -170,7 +170,7 @@ private theorem matrixSubmoduleSubfield_2 (ha : a ≠ 0) (hb : b ≠ 0) (hab : a
     refine (AtTopCondition.of_eqImpl fun D x => (subgroupInProof_17.boxIdentity _ _ _).symm).trans ((AtTopCondition.smul _ hχ).trans ?_)
     refine (AtTopCondition.of_eqImpl fun D x => ?_).trans ((AtTopCondition.reflImpl _).box rel)
     rw [subgroupInProof_17.boxIdentity, X.gamSubmoduleSubfieldEq s t D x (.inl (Submodule.fg_span_singleton _)) hZImpl]
-  simpa using hχ.add h hN (existsMatrixFull.existsCharZeroIsAlgClosed h hN)
+  simpa using hχ.add h hN (existsMatrixFull.neg h hN)
 
 private theorem subringGt_17 {i : ℕ} (hi : i ≤ m) (hst : ∀ x, s x + t x ≠ 0) :
     AtTopCondition p (fun D x => X.castGtDistinct (dNotMemAdjoin m i) (dNotMemAdjoin m (i + 1)) s t D x • X.ζ (subringInProof_57 p m)) fun _ _ => X.ζ (subringInProof_57 p m) := by
@@ -225,7 +225,7 @@ theorem submoduleSubfield_15 {χ χ' : monoidAlgebraColIdentity (ι → PrimeFie
     · intro ψ ψ' _ _ hψ hψ'
       rw [addIdentity_37]; exact hψ.add adm bot_le hψ'
     · intro ψ _ hψ
-      rw [submoduleSubfieldSubfieldEq]; exact hψ.existsCharZeroIsAlgClosed adm bot_le
+      rw [submoduleSubfieldSubfieldEq]; exact hψ.neg adm bot_le
   have e := fx.shift adm bot_le (smImpl χ' (basisVec 1))
   rw [← addIdentity_37, add_sub_cancel, X.bGt.bot] at e
   simpa only [boxEqTop] using e

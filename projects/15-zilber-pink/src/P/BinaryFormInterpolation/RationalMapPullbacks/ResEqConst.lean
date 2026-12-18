@@ -3,7 +3,7 @@ public import P.BinaryFormInterpolation.RationalMapPullbacks.IsDomainPrimes
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SatTendstoAtTopCiSup
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IntegralFinsetSumMeasureBotUnique
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.DirectedE
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TruncComapEq
 public import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.AppSub
 
@@ -27,7 +27,7 @@ theorem matrixIdentity_1283 {K : Type} [Field K] (α β : K) (n : ℕ) :
   simp only [polyMulMatrix, linearMulMatrix, add_mul, mul_assoc, ← pow_succ', coeff_add, coeff_C_mul, coeff_X_pow,
     mul_ite, mul_one, mul_zero]
 
-theorem IsSaturatedImpl.comapSubmoduleIdentity_109 {K : Type} [Field K] {N : FiniteMassSubmoduleSystem.{0} K} {a : GradedFamily N} (h : a.IsSaturated) :
+theorem IsSaturatedImpl.comapIdentity_109 {K : Type} [Field K] {N : FiniteMassSubmoduleSystem.{0} K} {a : GradedFamily N} (h : a.IsSaturated) :
     ∀ (m : ℕ) (l : Fin m → K × K), (∀ i, l i ≠ 0) → ∀ e : ℕ,
       (a (e + m)).comap (polyMulMatrix (∏ i, (C (l i).1 * X + C (l i).2)) e (e + m)) = a e := by
   intro m
@@ -50,7 +50,7 @@ theorem IsSaturatedImpl.comapSubmoduleIdentity_109 {K : Type} [Field K] {N : Fin
 theorem IsSaturatedImpl.famEqA {K : Type} [Field K] {N : FiniteMassSubmoduleSystem.{0} K} {a : GradedFamily N} (h : a.IsSaturated) : a.famInProof_9 = a := by
   funext e
   refine le_antisymm ?_ (ValCastSuccValSuccTheory.famBound_2 a e)
-  exact iSup_le fun m => iSup_le fun l => iSup_le fun hl => (IsSaturatedImpl.comapSubmoduleIdentity_109 h m l hl e).le
+  exact iSup_le fun m => iSup_le fun l => iSup_le fun hl => (IsSaturatedImpl.comapIdentity_109 h m l hl e).le
 
 
 theorem matrixStep_3 {K : Type} [Field K] {N : FiniteMassSubmoduleSystem.{0} K} {a : GradedFamily N} (h : a.FamIsSaturatedCondition) {ρ : ℝ}
@@ -59,9 +59,9 @@ theorem matrixStep_3 {K : Type} [Field K] {N : FiniteMassSubmoduleSystem.{0} K} 
   set L := FiniteMassSubmoduleSystem.rank (M := N) ((a e).map (monomialRow p e))
   have step : ∀ j : ℕ, FiniteMassSubmoduleSystem.rank (a (e + j)) + L ≤ FiniteMassSubmoduleSystem.rank (a (e + j + 1)) := by
     intro j
-    have h1 := ValCastSuccValSuccTheory.comapSubmoduleEq (M := N) hp (a (e + j + 1))
+    have h1 := ValCastSuccValSuccTheory.comapEq (M := N) hp (a (e + j + 1))
     have h2 : a (e + j) ≤ (a (e + j + 1)).comap (linearMulMatrix p.2 (-p.1) (e + j)) :=
-      SubmoduleSystem.Sub.comapSubmoduleIff.1 (h _ _ _)
+      SubmoduleSystem.Sub.comapIff.1 (h _ _ _)
     have h3 : (a e).map (monomialRow p e) ≤ (a (e + j + 1)).map (monomialRow p (e + j + 1)) :=
       ValCastSuccValSuccTheory.depMemFinsupp_2 h hp (by omega)
     have h4 := FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe h2
@@ -107,7 +107,7 @@ theorem redEqBot {κ : Type} [Fintype κ] : Z.red (⊥ : M.Sub κ) = ⊥ := by
 
 theorem redBound_9 {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ O) (S : M.Sub κ') :
     Z.red (S.comap (toF t)) ≤ (Z.red S).comap (t.map ι) :=
-  SubmoduleSystem.Sub.comapSubmoduleIff.1 ((Z.polynomialIdentityBound t _).trans (Z.red.monotone (SubmoduleSystem.Sub.comapSubmoduleIff.2 le_rfl)))
+  SubmoduleSystem.Sub.comapIff.1 ((Z.polynomialIdentityBound t _).trans (Z.red.monotone (SubmoduleSystem.Sub.comapIff.2 le_rfl)))
 
 theorem redIdentity_23 {J : Type} [Fintype J] (U : J → M.Sub Unit) :
     Z.red (piSubspace U) = piSubspace fun j => Z.red (U j) := by

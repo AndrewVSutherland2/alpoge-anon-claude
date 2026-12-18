@@ -28,10 +28,10 @@ theorem appEqRel {k K : Type} [Field k] [Field K] [Algebra k K] [Algebra k ℂ]
     simp only [Subalgebra.coe_mul]
     rw [← e1, ← e2, huv]
     ring
-  let finsuppStrictBound : L →ₐ[k] ℂ := IsLocalization.Away.liftAlgHom h (f := z) (IsUnit.mk0 _ hz)
+  let argumentInProof_399 : L →ₐ[k] ℂ := IsLocalization.Away.liftAlgHom h (f := z) (IsUnit.mk0 _ hz)
   let e := AlgEquiv.ofInjective ι hι
   have supportCoeff_37 : A ≤ ι.range := fun a ha => ⟨algebraMap A L ⟨a, ha⟩, hIsLocalizationIdentity ⟨a, ha⟩⟩
-  refine ⟨ι.range, supportCoeff_37, finsuppStrictBound.comp e.symm.toAlgHom, ?_, ?_⟩
+  refine ⟨ι.range, supportCoeff_37, argumentInProof_399.comp e.symm.toAlgHom, ?_, ?_⟩
   · intro x hx
     refine ⟨IsLocalization.mk' L (⟨_, hx⟩ : A)
       (⟨h, Submonoid.mem_powers h⟩ : Submonoid.powers h), ?_⟩
@@ -42,6 +42,6 @@ theorem appEqRel {k K : Type} [Field k] [Field K] [Algebra k K] [Algebra k ℂ]
   · intro a
     have hSingleIdentityDivisibility : Subalgebra.inclusion supportCoeff_37 a = e (algebraMap A L a) := Subtype.ext (hIsLocalizationIdentity a).symm
     rw [AlgHom.comp_apply, hSingleIdentityDivisibility]
-    simp [finsuppStrictBound]
+    simp [argumentInProof_399]
 
 end Arithmetic.Hyperbolic.IsReducedFiniteTypeTheory

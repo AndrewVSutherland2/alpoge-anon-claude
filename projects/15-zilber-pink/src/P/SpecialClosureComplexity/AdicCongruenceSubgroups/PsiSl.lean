@@ -78,8 +78,8 @@ theorem natAbsDvdNatCastDvdNatCastLe (pl : MatrixSubalgebraCondition) (v : Val �
   rw [← Int.cast_natCast, e, Int.cast_mul, map_mul]
   exact mul_le_of_le_one_right (v.ν.nonneg _) ((pl 2).2.1 v _ (isIntegral_intCast k))
 theorem factorialDet (pl : MatrixSubalgebraCondition) (v : Val ℂ) (D : Dt) {c q : ℕ} (q0 : 0 < q) (h : D.n + 2 ≤ c)
-    (d : (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs ∣ q) : SubringLamCondition D.L v c (v.ν q)⁻¹ := ⟨h, by
-  have := natAbsDvdNatCastDvdNatCastLe pl v (a := (2 * c).factorial * (isKillingDistinct D.L ℤ).det) (q := q) (by rwa [Int.natAbs_mul, Int.natAbs_natCast])
+    (d : (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs ∣ q) : SubringLamCondition D.L v c (v.ν q)⁻¹ := ⟨h, by
+  have := natAbsDvdNatCastDvdNatCastLe pl v (a := (2 * c).factorial * (killingMatrix D.L ℤ).det) (q := q) (by rwa [Int.natAbs_mul, Int.natAbs_natCast])
   rwa [le_inv_mul_iff₀ (v.ν.pos (Nat.cast_ne_zero.2 q0.ne')), mul_one, ← WeilRestrictionEmbeddings.aevalMatrixEq (Int.castRingHom ℂ), ← RingHom.mapMatrix_apply,
     ← RingHom.map_det, ← Int.cast_natCast (Nat.factorial _), eq_intCast, ← Int.cast_mul]⟩
 theorem valuationLtOne (pl : MatrixSubalgebraCondition) (v : Val ℂ) {n n' g m p j q : ℕ} {ψ : Matrix (Fin n') (Fin n) ℂ} {e : FlipCondition n' ℂ} {π : FlipCondition n ℂ} (q0 : 0 < q)
@@ -123,8 +123,8 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
   have := adjoin.finiteDimensional (K := ℚ) isIntegralInProof_73.tower_top
   obtain ⟨H, hH⟩ := gen (ℚ⟮Complex.I⟯ ⊔ (F₀ ⊔ F'))
   obtain ⟨diagonalInProof_6, valuationBound_5⟩ := valuationBound_5 (d' * finrank ℚ F')
-  obtain ⟨k, hk⟩ : ∃ x, x = (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := ⟨_, rfl⟩
-  obtain ⟨k', hk'⟩ : ∃ x, x = (2 * c).factorial * (isKillingDistinct D'.L ℤ).det.natAbs := ⟨_, rfl⟩
+  obtain ⟨k, hk⟩ : ∃ x, x = (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs := ⟨_, rfl⟩
+  obtain ⟨k', hk'⟩ : ∃ x, x = (2 * c).factorial * (killingMatrix D'.L ℤ).det.natAbs := ⟨_, rfl⟩
   obtain ⟨a₁, h₁⟩ : ∃ x, x = (c₁ + (H + 2) + 1) * diagonalInProof_6 := ⟨_, rfl⟩
   obtain ⟨a₂, h₂⟩ : ∃ x, x = c₁ + (c₁ + 1 + 1) * c₂ + (c₃ + 3) + k + k' + 5 + (a₁ + a₁ + 1) := ⟨_, rfl⟩
   refine ⟨(d' + 1) * finrank ℚ F', a₂ * 11, fun P => ?_⟩
@@ -158,7 +158,7 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
         (subset_adjoin _ _ m)), (hχ χ m).1, fun σ => ?_⟩)
       rw [map_mul, map_natCast, norm_mul, (hχ (σ χ) (rootSet_mapsTo σ.toRingHom.toRatAlgHom m)).2, mul_one, Complex.norm_natCast]
       exact Nat.cast_le.2 (by omega)) (adjoin_le_iff.2 fun z m => m.1)) l fun z m => m.2).trans
-        (h₁ ▸ derivIdealSheafIterate_pow_le ((add_assoc q₁ H 2).trans_le (addLePow_3 (W := E + 2) (by omega) b₁ (addBound_15 (by omega) (H + 2)))) _)
+        (h₁ ▸ pow_le_pow_mul_of_le ((add_assoc q₁ H 2).trans_le (addLePow_3 (W := E + 2) (by omega) b₁ (addBound_15 (by omega) (H + 2)))) _)
   refine ⟨(addSubmonoidInProof_2 _ hSupLeSupRightIdentity).trans (Nat.pow_le_pow_right (by omega) (by omega)), fun y' U' B β e e' ψ p p' x' divisorsInProof_3 δ' N gp ex ⟨M', m', hAddEqCastLe⟩
     mapDomainEqDegree pp hMulEqSubEqZero c3Impl ⟨g, g1, g0Impl, j, grImpl⟩ lamGt_3 ⟨g', subalgebraCoreCondition, mInProof_2, j', hClsIdentity⟩ ir hN => ?_⟩
   obtain ⟨R', q₂, b₂, valuePosCastPosEq, kLeFinrank, -⟩ := cardEqNatDegree y U t E x' divisorsInProof_3 δ' lamGt_3
@@ -169,7 +169,7 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
   obtain ⟨c0, subringInProof_18, hSubring_10⟩ := primrecGtEncode _ R sl
   obtain ⟨l, hl⟩ : ∃ l, l = [q₁, q₂, q₃, c₃ * M ^ 2, c₃ * M' ^ 2 * g, c₃ * M' ^ 2 * g', k, k', 5, p * p',
     (discr ↥(L ⊓ existsEncArr ⊔ F')).natAbs + (discr ↥(L ⊔ (L ⊓ existsEncArr ⊔ F'))).natAbs] := ⟨_, rfl⟩
-  have mvPolynomialIff : ∀ D : Dt, 0 < (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := fun D => mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2
+  have mvPolynomialIff : ∀ D : Dt, 0 < (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs := fun D => mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2
     fun z => PureShimura.L.detNeZero (R := ℚ) D.mem (by rw [← WeilRestrictionEmbeddings.aevalMatrixEq (Int.castRingHom ℚ), ← RingHom.mapMatrix_apply, ← RingHom.map_det, z, map_zero]))
   have q0 : 0 < l.prod := List.prod_pos (by
     have := totalDegreeIffEval.1
@@ -180,7 +180,7 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
   have natDegreeBound : ∀ a ∈ l, a ∣ l.prod := fun a => List.dvd_prod
   generalize hq : l.prod = q at q0 natDegreeBound
   simp only [hl, List.forall_mem_cons] at natDegreeBound
-  obtain ⟨v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin, hAlgebraMapIdentity_21, hResidue, v10, coreInProof_22, -⟩ := natDegreeBound
+  obtain ⟨v1, v2, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin, hAlgebraMapIdentity_21, hResidue, v10, coreInProof_22, -⟩ := natDegreeBound
   have algebraMapInProof : Lie.FiniteDimensionalStarCondition L := hL ▸ lieInProof_20 (lieInProof_62 rtImpl.pt.2.2) ⟨f₀, t₀⟩
   have eK : IntegralBoundLieCondition (L ⊓ existsEncArr) e := fun a b => ⟨memOfValuationLeOne (eL a b), congrFun₂ mvPolynomialSubring a b⟩
   have iK : ∀ {a b : Type} (A : Matrix a b ℂ), (∀ σ : ℂ ≃+* ℂ, ValuationAlgebraMapCondition F₀ σ (.refl ℂ) → e.map σ = e → A.map σ = A) →
@@ -214,7 +214,7 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
     have wittVector : ∀ {x y}, x ≤ W → y ≤ W → c₃ * x ^ 2 * y ≤ W ^ a₂ := fun h o => up (a := c₃ + 2 + 1) (by
       rw [pow_succ W, pow_add W]; exact Nat.mul_le_mul (Nat.mul_le_mul (addBound_15 IsOpenConvexCondition _) (Nat.pow_le_pow_left h 2)) o) (by omega)
     simp only [hl, List.forall_mem_cons, ← hW]
-    exact ⟨up (subInProof_14 b₁) (by omega), up (subInProof_14 b₂) (by omega), up (b₃.trans (derivIdealSheafIterate_pow_le ((by omega : B + q₁ + 2 ≤ q₁ + W).trans
+    exact ⟨up (subInProof_14 b₁) (by omega), up (subInProof_14 b₂) (by omega), up (b₃.trans (pow_le_pow_mul_of_le ((by omega : B + q₁ + 2 ≤ q₁ + W).trans
       (addLePow_3 IsOpenConvexCondition (subInProof_14 b₁) (pow_one W).ge)) _)) (by omega), mul_one (c₃ * _) ▸ wittVector (by omega) (by omega), wittVector (by omega) (by omega),
       wittVector (by omega) (by omega), up (addBound_15 IsOpenConvexCondition _) (by omega), up (addBound_15 IsOpenConvexCondition _) (by omega), up (addBound_15 IsOpenConvexCondition _) (by omega),
       up (a := 2) ((Nat.mul_le_mul (by omega) (by omega)).trans_eq (sq W).symm) (by omega), up (addLePow_3 IsOpenConvexCondition (subInProof_14 (addSubmonoidInProof_2 _ hSupLeSupRightIdentity))
@@ -222,9 +222,9 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
   · have n1 : ∀ a : ℕ, v.ν a ≤ 1 := fun a => (pl 2).2.1 v _ (isIntegral_natCast a)
     replace o : v.ν p * v.ν p' = 1 := (map_mul _ _ _).symm.trans o
     exact ⟨⟨factorialDet pl v D q0 (by omega) (hk ▸ hCardEqCardFin), factorialDet pl v D' q0 (by omega) (hk' ▸ hAlgebraMapIdentity_21)⟩, ⟨psImpl, sl, sl'⟩,
-      matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples subringInProof_18 gLePow), matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples hSubring_10 ((dvd_mul_right _ _).trans isDedekindDomainHeightOneSpectrum)),
+      matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples subringInProof_18 gLePow), matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples hSubring_10 ((dvd_mul_right _ _).trans argumentInProof_181)),
       fun i => matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples (rtImpl.pr i).2.1 v1), fun i => matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples (valuePosCastPosEq.pr i).2.1 v2),
-      fun i => valuationLtOne pl v q0 isDedekindDomainHeightOneSpectrum ((n1 p).antisymm (o.ge.trans (mul_le_of_le_one_right (v.ν.nonneg _) (n1 p')))) psImpl.2.1.1 psImpl.2.2.2.1 hSubring_10
+      fun i => valuationLtOne pl v q0 argumentInProof_181 ((n1 p).antisymm (o.ge.trans (mul_le_of_le_one_right (v.ν.nonneg _) (n1 p')))) psImpl.2.1.1 psImpl.2.2.2.1 hSubring_10
         (grImpl _ (rtImpl.pr i).1 (pi _ R i)), fun i => valuationLtOne pl v q0 v6 ((n1 p').antisymm (o.ge.trans (mul_le_of_le_one_left (v.ν.nonneg _)
           (n1 p)))) psImpl.2.1.1 psImpl.2.2.2.1 hSubring_10 (hClsIdentity _ (valuePosCastPosEq.pr i).1 (pi _ R' i))⟩
   · have := congrArg (·.map σ) (hMulIdentity_169 σ.symm (ext fun a b => σ.symm_apply_eq.2 (congrFun₂ o a b).symm))

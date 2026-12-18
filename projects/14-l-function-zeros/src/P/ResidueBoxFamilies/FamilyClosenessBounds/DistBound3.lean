@@ -224,11 +224,11 @@ theorem distBound_240 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have addLePow := tmInProof.powEqFinrank X' hXLeExp
   have mulLePow_4 := tmInProof_3.powEqFinrank Z hZu
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by positivity) H.subfieldIdentity_2.1
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ lam := lam.2
+  have argumentInProof_405 : (0 : ℝ) ≤ lam := lam.2
   have hl1Impl : (lam : ℝ) ≤ 1 := by exact_mod_cast H.lamLeExp
   have hscImpl : ∀ x y : ℝ, |x - y| ≤ 1 / sc.T → |(lam : ℝ) * x - lam * y| ≤ 1 / sc.T := by
     intro x y h
-    rw [← mul_sub, abs_mul, abs_of_nonneg hAlgebraMapNeZero]
+    rw [← mul_sub, abs_mul, abs_of_nonneg argumentInProof_405]
     calc (lam : ℝ) * |x - y| ≤ 1 * (1 / sc.T) := mul_le_mul hl1Impl h (abs_nonneg _) zero_le_one
       _ = 1 / sc.T := one_mul _
   have p1 := hscImpl _ _ (tmInProof.submoduleZMod_73 X' hXLeExp)

@@ -15,7 +15,7 @@ theorem arithmeticPos_4 {d : ℤ} (E : ℕ) {X : ℝ} (hd : d ≠ 0) (hX : 0 ≤
     rcases abs_choice (d ^ E) with h | h
     · exact ⟨n, by rw [h], Nat.abs_cast n⟩
     · exact ⟨-n, by rw [h]; ring, by rw [abs_neg, Nat.abs_cast]⟩
-  have differentiableOnEqExp : E * Arithmetic.intLogHeight d = Real.log ((|d ^ E| : ℤ) : ℝ) := by
+  have argumentInProof_397 : E * Arithmetic.intLogHeight d = Real.log ((|d ^ E| : ℤ) : ℝ) := by
     rw [logIdentity_20 hd, ← Real.log_pow, Int.cast_abs, Real.log_abs, Int.cast_pow]
   set m := |d ^ E|
   have hm : (1 : ℝ) ≤ m := by exact_mod_cast Int.one_le_abs hSubmoduleIdentity_3
@@ -28,7 +28,7 @@ theorem arithmeticPos_4 {d : ℤ} (E : ℕ) {X : ℝ} (hd : d ≠ 0) (hX : 0 ≤
   · rw [ha, logIdentity_20 hv', Real.le_log_iff_exp_le (by exact_mod_cast hvImpl)]
     push_cast
     nlinarith
-  · rw [ha, differentiableOnEqExp, logIdentity_20 hv', Real.log_le_iff_le_exp (by exact_mod_cast hvImpl), Real.exp_add,
+  · rw [ha, argumentInProof_397, logIdentity_20 hv', Real.log_le_iff_le_exp (by exact_mod_cast hvImpl), Real.exp_add,
       Real.exp_add, Real.exp_log (by positivity)]
     push_cast
     have h2 : Real.exp X + 2 ≤ Real.exp X * Real.exp 2 := by

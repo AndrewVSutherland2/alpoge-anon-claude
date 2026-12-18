@@ -30,14 +30,14 @@ theorem rankIdentity_11 (c0 : 0 < c₀) (t : ∀ i, τ * E i = (q : ℚ_[q]) ^ (
     (∀ m, 0 < m → ∀ a b, (τ * κ) ^ m *ᵥ a = a → (τ * κ) ^ m *ᵥ b = b → ad L _ a *ᵥ b = 0) ∧
       (τ * κ - 1).rank ≤ (minpoly ℚ_[q] (τ * κ)).natDegree - 1 := by
   have z' : κ * E 0 = E 0 := u.mul_left_cancel (by rw [← mul_assoc, z, t, mul_zero, zpow_zero, one_smul])
-  obtain ⟨w, finsuppStrictBound, hw⟩ := H.mvPolynomialIdentity _ ((a h).trans (by rw [show κ *ᵥ h = h by
+  obtain ⟨w, argumentInProof_399, hw⟩ := H.mvPolynomialIdentity _ ((a h).trans (by rw [show κ *ᵥ h = h by
     simpa only [← mulVec_mulVec, H.self] using congrArg    (· *ᵥ h) z'])) e i i' z'
   have N : ∀ k : ℤ, ‖w k * (q : ℚ_[q]) ^ ((c₀ : ℤ) * k)‖ = ‖(q : ℚ_[q])‖ ^ ((c₀ : ℤ) * k) := fun k => by
     rw [norm_mul, norm_zpow, show ‖w k‖ = 1 from congrArg NNReal.toReal (hw k).1, one_mul]
   have J := zpow_right_injective₀ (norm_pos_iff.2 (matrixEqZero_15 (q := q))) Padic.norm_p_lt_one.ne
   have c1 : (c₀ : ℤ) ≠ 0 := by omega
   refine H.singleEqDiagonal (s := fun k => w k * (q : ℚ_[q]) ^ ((c₀ : ℤ) * k)) (fun k => by
-    rw [mul_assoc, (hw k).2, mul_smul_comm, t, smul_smul]) (by simp [finsuppStrictBound]) (fun k l e => mul_left_cancel₀ c1
+    rw [mul_assoc, (hw k).2, mul_smul_comm, t, smul_smul]) (by simp [argumentInProof_399]) (fun k l e => mul_left_cancel₀ c1
       (J ((N k).symm.trans ((congrArg norm e).trans (N l))))) fun k mvPolynomialInProof m m0 e => mul_ne_zero c1 mvPolynomialInProof (J ?_)
   have := congrArg norm e
   rw [norm_pow, norm_one, pow_eq_one_iff_of_nonneg (norm_nonneg _) m0.ne', N] at this
@@ -116,7 +116,7 @@ theorem rankLeMinpoly (h3 : 3 < p) {G : Set (FlipCondition D.n (expAevalIdentity
   exact this.2
 omit [Fact p.Prime] in
 theorem small (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (logPos_2 : CardNcardCondition_2) (rat : MvPolynomialAnalyticOnNhdCondition) (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition)
-    (valuationBound_5 : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (ch : NumberFieldDifferentiableOnCondition → E.EqvSymCondition) : CoprimeMatrixCondition_5 := fun valuationSubringValuation D C g selImpl => by
+    (valuationBound_5 : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (ch : UniformZeroFreeStrip → E.ChebotarevBound) : CoprimeMatrixCondition_5 := fun valuationSubringValuation D C g selImpl => by
   obtain ⟨c₀, c0, grp⟩ := grp D C g selImpl
   obtain ⟨c1, -, withLpEqStar⟩ := withLpEqStar D C g selImpl
   obtain ⟨c2, -, logPos_2⟩ := logPos_2 D C g selImpl

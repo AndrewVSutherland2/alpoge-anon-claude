@@ -7,7 +7,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ}
 
@@ -72,7 +72,7 @@ def MatrixAlgCondition (ξ : SubmoduleZModCarrier W n) {B : Type} [Fintype B] [D
     ∃ E : B → MixedSampleSpace → ZMod (p ^ n), IsUniformLocal (fun ω α => E α ω) ∧ ∀ ε > 0,
       ∃ (Φ Ψ : W.M.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ) (hΨ : FiniteMassSubmoduleSystem.SubAppCondition Ψ),
         (∀ y, isHomogeneousInProof hΦ (isHomogeneousInProof hΨ y) = y) ∧ ∀ i,
-            CondSuccCondition (isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * g) (a i)) ε
+            ShiftClose (isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * g) (a i)) ε
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 
@@ -87,7 +87,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 def MatrixCondition_24 : Prop := PrimeNeZeroCondition_5 fun _ ξ _ => ∀ {B : Type} [Fintype B] [DecidableEq B],
   MatrixAlgCondition ξ (1 : Matrix B B (WittVectorSubfieldCarrier _)) ∧ ∀ g h : Matrix B B (WittVectorSubfieldCarrier _), MatrixAlgCondition ξ g → MatrixAlgCondition ξ h →
@@ -123,7 +123,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 def ArithmeticAllDegreesFormCondition_11 : Prop := PrimeSubfieldCondition_2 → PrimeNeZeroCondition_5 fun _ ξ _ => SubmoduleZModCondition_4 ξ → SubmoduleZModCondition_11 ξ ∧ SubmoduleZModCondition_12 ξ
 
@@ -178,11 +178,11 @@ open Arithmetic.AllDegreesForm
 theorem frameRule (mul : MatrixCondition_24) (congr : MatrixCondition_21) (fderivEqAdd : MatrixTransvectionCondition)
     (sc : SubfieldMatrixCondition)
     (fin : MatrixDetCondition_9) : LamCondition_3 := by
-  intro uniformMordellCountSharpEqRoot frame p _ _ W n ζ ξ κ hn hp ex rule
+  intro argumentInProof_166 frame p _ _ W n ζ ξ κ hn hp ex rule
   refine fin frame p W n ζ ξ κ hn hp ex rule ?_
   intro B _ _ g hg
   have hm := mul p W n ζ ξ κ hn hp ex rule (B := B)
-  exact (uniformMordellCountSharpEqRoot p n B (fun g => MatrixAlgCondition ξ g) (fun a b c hab => fderivEqAdd p W n ζ ξ κ hn hp ex rule a b c hab)
+  exact (argumentInProof_166 p n B (fun g => MatrixAlgCondition ξ g) (fun a b c hab => fderivEqAdd p W n ζ ξ κ hn hp ex rule a b c hab)
     (fun a t => sc p W n ζ ξ κ hn hp ex rule a t) hm.1 hm.2
     (fun g h hgh hg => congr p W n ζ ξ κ hn hp ex rule g h hgh hg)).2 g hg
 
@@ -208,7 +208,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace MatrixCondition_24
 
@@ -237,11 +237,11 @@ theorem isHomogeneousIdentity_2 {φ ψ : W.M.toSubmoduleSystem.Hom W.M.toSubmodu
     (x : W.M.F) :
     isHomogeneousInProof (hφ.comp hψ) x = isHomogeneousInProof hψ (isHomogeneousInProof hφ x) := L2Filtration.ext (funext fun _ => rfl)
 
-theorem antiSubLeSelf (x : W.M.F) {c : ℝ} (hc : 0 ≤ c) : CondSuccCondition x x c :=
+theorem antiSubLeSelf (x : W.M.F) {c : ℝ} (hc : 0 ≤ c) : ShiftClose x x c :=
   ⟨fun _ => x.anti (sub_le_self _ hc), fun _ => x.anti (sub_le_self _ hc)⟩
 
-theorem valuationStrictBound_3 {x y z : W.M.F} {c c' : ℝ} (h : CondSuccCondition x y c) (h' : CondSuccCondition y z c') :
-    CondSuccCondition x z (c + c') :=
+theorem valuationStrictBound_3 {x y z : W.M.F} {c c' : ℝ} (h : ShiftClose x y c) (h' : ShiftClose y z c') :
+    ShiftClose x z (c + c') :=
   ⟨fun a => (h.1 a).trans ((h'.1 (a - c)).trans_eq (congrArg z.step (by ring))),
     fun a => (h'.2 a).trans ((h.2 (a - c')).trans_eq (congrArg x.step (by ring)))⟩
 
@@ -288,7 +288,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace MatrixCondition_21
 
@@ -354,7 +354,7 @@ theorem wittVectorIsUnitOfCoeffZeroNeZero : MatrixCondition_21 := by
     refine ⟨Φ, Ψ, hΦ, hΨ, hinv, fun i => ?_⟩
     have hc := hξ.congr Z (L i * g) (L i * h) (a i) hZImpl (wittVectorConstantCoeff_2 (hL i) hdetImpl)
         (powDvdMul_3 (L i) hgh)
-    have hi : CondSuccCondition (isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * g) (a i)) ε := hpts i
+    have hi : ShiftClose (isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * g) (a i)) ε := hpts i
     rw [hc] at hi
     exact hi
 
@@ -414,7 +414,7 @@ theorem matrixDetTransvectionOfNe : MatrixTransvectionCondition := by
   have hp := hξ.pull Z _ (L i) (x i) hZImpl hE (hL i)
   rw [matrixIdentity_504] at hp
   rw [hidImpl]
-  convert PrimePowerModules.CondSuccCondition.reflImpl (ξ Z (L i * Matrix.transvection a b (c : WittVectorSubfieldCarrier p)) (x i)) hε.le using 2
+  convert PrimePowerModules.ShiftClose.reflImpl (ξ Z (L i * Matrix.transvection a b (c : WittVectorSubfieldCarrier p)) (x i)) hε.le using 2
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 

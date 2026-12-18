@@ -56,7 +56,7 @@ theorem schemeSettingAlg : SymCondition_7 := by
     have h3 := (monotoneNatOfLeSuccAddBoundLe (show 2 ≤ 3 by norm_num) (g + 8)).trans (valuationLtOne.low.trans valuationLtOne.le.1)
     rw [pow_add, pow_add] at h2
     nlinarith
-  have b3Impl : ∀ {a}, a ≤ b * 9 → a ≤ E 2 b := fun h => up (integralBoundEqMin factorialBoundIdentity (((Le.subInProof_2 le_rfl).mul Le.ackBound).lamInProof_2 h))
+  have b3Impl : ∀ {a}, a ≤ b * 9 → a ≤ E 2 b := fun h => up (integralBoundEqMin factorialBoundIdentity (((Le.subInProof_2 le_rfl).mul Le.of_le_65536).lamInProof_2 h))
   have b0Impl : 65536 ≤ b := factorialBoundIdentity
   let φ : Option (inlInr_2 g M) → submoduleInProof_9 g → ℂ := fun o => o.elim (fun v => (matrixInProof_32 M v).det⁻¹) (primrecGtUnpair_2 M)
   have finrankIdentity_2 : ∀ {k f}, valuationSubringInProof (primrecGtUnpair_2 M) k f → valuationSubringInProof φ k f := fun h => h.rename some fun _ => rfl
@@ -77,7 +77,7 @@ theorem schemeSettingAlg : SymCondition_7 := by
   · have hm : M ^ (g + g) ≤ b := by rw [← two_mul]; exact valuationLtOne.le.2
     simp only [Fintype.card_option, Fintype.card_sum, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin]
     refine up (integralBoundEqMin factorialBoundIdentity ?_)
-    repeat' first | exact Le.subInProof_2 hm | exact Le.subInProof_2 gb | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul
+    repeat' first | exact Le.subInProof_2 hm | exact Le.subInProof_2 gb | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul
   · rintro (_ | a)
     exacts [fun v hvImpl => (ad v hvImpl).fun_inv (toExtInProof v hvImpl), analyticAtGtPolynomial a]
   · funext k'

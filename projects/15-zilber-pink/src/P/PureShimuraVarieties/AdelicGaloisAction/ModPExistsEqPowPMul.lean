@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.AdelicGaloisAction.ProveClosedDistanceConstraints
+import P.PureShimuraVarieties.AdelicGaloisAction.ExistsAlgClosedEmbeddingLeContinuum
 import P.PureShimuraVarieties.AdelicGaloisAction.ExistsIso
 
 set_option autoImplicit false

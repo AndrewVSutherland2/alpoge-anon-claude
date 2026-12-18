@@ -96,7 +96,7 @@ theorem coneBound_4 (hij : i ≠ j) (hT : 1 ≤ T) (hn : n * Real.log p ≤ T) (
   set ε := 8 * (Fintype.card I : ℝ) * τ with hε
   set φ := binEntropyBound ε (3 * T ^ 2) with hφ
   have hε0 : 0 ≤ ε := by positivity
-  have hConstantCoeffEqZero : 0 ≤ φ := Real.sqrt_nonneg _
+  have argumentInProof_407 : 0 ≤ φ := Real.sqrt_nonneg _
   have hT0Impl : 0 ≤ T := by linarith
   have hLamBound_3 : ∀ α, ∀ μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p, b α 0 μ ≤ matrixInProof_20.toNNReal := fun α μ _ => by
     rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hMatrixNonneg_2]; exact hMatrixBound_2 α 0 μ

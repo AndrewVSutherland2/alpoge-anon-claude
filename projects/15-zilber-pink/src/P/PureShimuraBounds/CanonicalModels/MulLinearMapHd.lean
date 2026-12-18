@@ -88,7 +88,7 @@ theorem updateEqAdd_2 (j t) : polynomialMvPolynomial_6 ι (update x j t) = matri
   exact congrArg _ (Finset.sum_congr rfl fun i m => by rw [update_of_ne (Finset.ne_of_mem_erase m)])
 theorem endInProof_4 (h : ∀ j, x j ∈ (E j).X) : polynomialMvPolynomial_6 ι x ∈ D.X := adjoinEqTop (P := fun u => polynomialMvPolynomial_6 ι u ∈ D.X) (x₀ := fun j => matrixInProof_4 (π j) *ᵥ D.y₀)
   ((congrArg (· ∈ D.X) (c.p _ mvPolynomialEqSum)).mpr mvPolynomialEqSum) fun y j m => (congrArg (· ∈ D.X) (c.updateEqAdd_2 j _)).mpr ((c.auxData m j).mem _ (h j))
-theorem arithmeticActionIdentity_52 (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (r : ∀ j, isAlgebraicIff (g j) * π j = π j * isAlgebraicIff γ) (hy : y ∈ D.X) :
+theorem arithmeticActionIdentity_52 (a : IsAut D.L D.y₀ γ) (r : ∀ j, isAlgebraicIff (g j) * π j = π j * isAlgebraicIff γ) (hy : y ∈ D.X) :
     arithmeticAction γ y = polynomialMvPolynomial_6 ι fun j => arithmeticAction (g j) (matrixInProof_4 (π j) *ᵥ y) :=
   (c.p _ (arithmeticActionMembership a hy)).symm.trans (Finset.sum_congr rfl fun j _ => congrArg _ (arithmeticActionEqMatrix (r j) y).symm)
 theorem castGtIdentity_7 (r : ∀ j, isAlgebraicIff (g j) * π j = π j * isAlgebraicIff γ) (hy : y ∈ D.X) :
@@ -170,7 +170,7 @@ theorem submoduleGtCoeff (d0 : 0 < d) {Γ B} (l : MatrixZModCondition D Γ B) (j
   exact ⟨_, maxIdentitySubgroup (fun _ m => (normIff_5.1 m).1) ⟨u.1, u.2.trans l.2.2⟩ (mul_pos three_pos (mul_pos d0 d0)) (dvd_mul_right _ _),
     fun a m => by simpa only [s] using (normIff_5.1 m).2⟩
 omit hd hd' in
-theorem updateEqArithmeticAction (cn : BasisAevalIdentityCondition) (hx : ∀ i, x i ∈ (E i).X) {j a t} (ht : t ∈ (E j).X) (u : ArithmeticActionCondition_2 D.L D.y₀ γ)
+theorem updateEqArithmeticAction (cn : BasisAevalIdentityCondition) (hx : ∀ i, x i ∈ (E i).X) {j a t} (ht : t ∈ (E j).X) (u : IsAut D.L D.y₀ γ)
     (r : ∀ i, isAlgebraicIff (update (fun i => (1 : memPts (E i).n)) j a i) * π i = π i * isAlgebraicIff γ) :
     polynomialMvPolynomial_6 ι (update x j (arithmeticAction a t)) = arithmeticAction γ (polynomialMvPolynomial_6 ι (update x j t)) ∧
       (E j).castGt (adjoinEqA (E j) a) t = D.castGt (adjoinEqA D γ) (polynomialMvPolynomial_6 ι (update x j t)) := by

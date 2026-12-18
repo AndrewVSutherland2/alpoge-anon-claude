@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 def multiplicativeInProof_7 : Multiplicative (ℝ ×ₗ ℤ) →* Multiplicative ℝ :=
   AddMonoidHom.toMultiplicative
@@ -70,12 +70,12 @@ lemma maxInProof_69 {x y : Γ} (hx : Z x) (hy : Z y) : Z (max x y) := by
 lemma supInProof_3 {β : Type*} (s : Finset β) (f : β → Γ) (h : ∀ b, Z (f b)) : Z (s.sup f) :=
   Finset.sup_induction inlMapZero_3 (fun _ h1 _ h2 => maxInProof_69 h1 h2) (fun b _ => h b)
 
-lemma withZeroRecZeroCoe {x : Γ} (h : primrecSucc x = 0) : Z x := by
+lemma withZeroRecZeroCoe {x : Γ} (h : ord x = 0) : Z x := by
   induction x using WithZero.recZeroCoe with
   | zero => exact inlMapZero_3
   | coe u =>
     right
-    simp only [primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_eq_zero] at h
+    simp only [ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_eq_zero] at h
     simp only [withZeroMultiplicative_9, WithZero.map'_coe]
     congr 1
 
@@ -109,14 +109,14 @@ lemma xLtY_7 {x y : Γ} (h : L x < L y) : x < y := by
   by_contra h'
   exact absurd (monotoneInProof_35 (not_lt.mp h')) (not_le.mpr h)
 
-lemma withZeroRecZeroCoeEq {x y : Γ} (h0 : x = 0 ↔ y = 0) (h : logLeNatAbs x = logLeNatAbs y) : L x = L y := by
+lemma withZeroRecZeroCoeEq {x y : Γ} (h0 : x = 0 ↔ y = 0) (h : logSize x = logSize y) : L x = L y := by
   induction x using WithZero.recZeroCoe with
   | zero => rw [h0.mp rfl]
   | coe u =>
     induction y using WithZero.recZeroCoe with
     | zero => exact absurd (h0.mpr rfl) (WithZero.coe_ne_zero)
     | coe v =>
-      simp only [logLeNatAbs, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at h
+      simp only [logSize, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at h
       simp only [withZeroMultiplicative_3, WithZero.map'_coe]
       congr 1
 
@@ -163,7 +163,7 @@ include hw
 lemma supNonnegative_2 (a : Fin 4 → F) : Z (maxCoordinateValuation w a) := supInProof_3 _ _ fun _ => hw _
 lemma supSupNonnegative (a : Fin 4 → F) : Z (maxWronskianRatio D w a) :=
   divEqMulInvSucc (supInProof_3 _ _ fun _ => hw _) (succPowSucc_15 (supNonnegative_2 w hw a) _)
-lemma nonnegativeInProof_8 (a : Fin 4 → F) : Z (pairedWronskianRatio D w a) := divEqMulInvSucc (maxInProof_69 (hw _) (hw _)) (succPowSucc_15 (supNonnegative_2 w hw a) _)
+lemma Z_pairedWronskianRatio (a : Fin 4 → F) : Z (pairedWronskianRatio D w a) := divEqMulInvSucc (maxInProof_69 (hw _) (hw _)) (succPowSucc_15 (supNonnegative_2 w hw a) _)
 lemma maxSupNonnegative (a : Fin 4 → F) : Z (firstPairValuationRatio w a) := divEqMulInvSucc (maxInProof_69 (hw _) (hw _)) (supNonnegative_2 w hw a)
 lemma supNonnegative (a : Fin 4 → F) : Z (eighthPowerGapRatio w a) := divEqMulInvSucc (hw _) (succPowSucc_15 (supNonnegative_2 w hw a) _)
 lemma supNonnegativeSup (a : Fin 4 → F) : Z (firstWronskianRatio D w a) := divEqMulInvSucc (hw _) (succPowSucc_15 (supNonnegative_2 w hw a) _)
@@ -192,27 +192,27 @@ lemma supIdentityEq (w w' : Valuation F Γ) (H : ∀ g, L (w' g) = L (w g)) (δ 
 
 def σ : Fin 4 → Fin 4 := ![2, 3, 0, 1]
 
-lemma finCasesEq_10 (b : Fin 4 → F) (i : Fin 4) : existsFrameFlat b i = b (σ i) := by
+lemma finCasesEq_10 (b : Fin 4 → F) (i : Fin 4) : swapCoordinatePairs b i = b (σ i) := by
   fin_cases i <;> rfl
 
 lemma iIdentity_6 (i : Fin 4) : σ (σ i) = i := by fin_cases i <;> rfl
 
-lemma aIdentity_28 (b : Fin 4 → F) : existsFrameFlat (existsFrameFlat b) = b := by
+lemma aIdentity_28 (b : Fin 4 → F) : swapCoordinatePairs (swapCoordinatePairs b) = b := by
   funext i; rw [finCasesEq_10, finCasesEq_10, iIdentity_6]
 
-lemma unfoldLeAntisymmEq (w : Valuation F Γ) (b : Fin 4 → F) : maxCoordinateValuation w (existsFrameFlat b) = maxCoordinateValuation w b := by
+lemma unfoldLeAntisymmEq (w : Valuation F Γ) (b : Fin 4 → F) : maxCoordinateValuation w (swapCoordinatePairs b) = maxCoordinateValuation w b := by
   unfold maxCoordinateValuation
   apply le_antisymm
   · exact Finset.sup_le fun i _ => by
       rw [finCasesEq_10]; exact Finset.le_sup (f := fun i => w (b i)) (Finset.mem_univ _)
   · exact Finset.sup_le fun i _ => by
-      have : b i = existsFrameFlat b (σ i) := by rw [finCasesEq_10, iIdentity_6]
-      rw [this]; exact Finset.le_sup (f := fun i => w (existsFrameFlat b i)) (Finset.mem_univ _)
+      have : b i = swapCoordinatePairs b (σ i) := by rw [finCasesEq_10, iIdentity_6]
+      rw [this]; exact Finset.le_sup (f := fun i => w (swapCoordinatePairs b i)) (Finset.mem_univ _)
 
-lemma equivPermIdentity_10 (b : Fin 4 → F) (i j : Fin 4) : coordinateWronskian D (existsFrameFlat b) i j = coordinateWronskian D b (σ i) (σ j) := by
+lemma equivPermIdentity_10 (b : Fin 4 → F) (i j : Fin 4) : coordinateWronskian D (swapCoordinatePairs b) i j = coordinateWronskian D b (σ i) (σ j) := by
   simp only [coordinateWronskian, finCasesEq_10]
 
-lemma unfoldLeAntisymmEq_2 (w : Valuation F Γ) (b : Fin 4 → F) : maxWronskianRatio D w (existsFrameFlat b) = maxWronskianRatio D w b := by
+lemma unfoldLeAntisymmEq_2 (w : Valuation F Γ) (b : Fin 4 → F) : maxWronskianRatio D w (swapCoordinatePairs b) = maxWronskianRatio D w b := by
   unfold maxWronskianRatio
   rw [unfoldLeAntisymmEq]
   congr 1
@@ -222,13 +222,13 @@ lemma unfoldLeAntisymmEq_2 (w : Valuation F Γ) (b : Fin 4 → F) : maxWronskian
       exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2))
         (Finset.mem_univ (σ q.1, σ q.2))
   · exact Finset.sup_le fun q _ => by
-      have : coordinateWronskian D b q.1 q.2 = coordinateWronskian D (existsFrameFlat b) (σ q.1) (σ q.2) := by rw [equivPermIdentity_10, iIdentity_6, iIdentity_6]
+      have : coordinateWronskian D b q.1 q.2 = coordinateWronskian D (swapCoordinatePairs b) (σ q.1) (σ q.2) := by rw [equivPermIdentity_10, iIdentity_6, iIdentity_6]
       rw [this]
-      exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D (existsFrameFlat b) q.1 q.2))
+      exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D (swapCoordinatePairs b) q.1 q.2))
         (Finset.mem_univ (σ q.1, σ q.2))
 
-lemma matrixDetFinThreeEq (δ : F → F) (b : Fin 4 → F) : scaledDifferentialMinor D δ (existsFrameFlat b) 2 = scaledDifferentialMinor D δ b 0 := by
-  simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, existsFrameFlat, Fin.succAbove]
+lemma matrixDetFinThreeEq (δ : F → F) (b : Fin 4 → F) : scaledDifferentialMinor D δ (swapCoordinatePairs b) 2 = scaledDifferentialMinor D δ b 0 := by
+  simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, swapCoordinatePairs, Fin.succAbove]
   ring_nf
   try simp
 
@@ -282,7 +282,7 @@ lemma divEqMulInvMulLeMulLeftLe_4 {x y n : Γ} (h : x ≤ y) : x / n ≤ y / n :
 lemma nonnegativeBound_14 (w : Valuation F Γ) (a : Fin 4 → F) : firstWronskianRatio D w a ≤ pairedWronskianRatio D w a :=
   divEqMulInvMulLeMulLeftLe_4 (le_max_left _ _)
 
-lemma nonnegativeBound_17 (w : Valuation F Γ) (b : Fin 4 → F) : firstWronskianRatio D w (existsFrameFlat b) ≤ pairedWronskianRatio D w b := by
+lemma nonnegativeBound_17 (w : Valuation F Γ) (b : Fin 4 → F) : firstWronskianRatio D w (swapCoordinatePairs b) ≤ pairedWronskianRatio D w b := by
   unfold firstWronskianRatio pairedWronskianRatio
   rw [unfoldLeAntisymmEq, equivPermIdentity_10]
   exact divEqMulInvMulLeMulLeftLe_4 (le_max_right _ _)
@@ -292,7 +292,7 @@ lemma leSupMemUnivLe_7 (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (k 
   Finset.le_sup (f := scaledMinorValuationRatio D w δ a) (Finset.mem_univ k)
 
 lemma unfoldEqInProof_66 (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) :
-    scaledMinorValuationRatio D w δ (existsFrameFlat b) 2 = scaledMinorValuationRatio D w δ b 0 := by
+    scaledMinorValuationRatio D w δ (swapCoordinatePairs b) 2 = scaledMinorValuationRatio D w δ b 0 := by
   unfold scaledMinorValuationRatio; rw [matrixDetFinThreeEq, unfoldLeAntisymmEq]
 
 lemma maxBound_89 {x y c n : Γ} (hn : n ≠ 0) (h : x ≤ max y (c * n)) : x / n ≤ max (y / n) c := by
@@ -397,61 +397,61 @@ lemma oneStrictBound_43 (w : Valuation F Γ) (h2 : w 2 < 1) : w 8 < 1 := by
   have : (8 : F) = 2 ^ 3 := by norm_num
   rw [this, map_pow]; exact pow_lt_one₀ zero_le h2 (by norm_num)
 
-lemma aevalMembership_14 (finsuppStrictBound w' : Valuation F Γ) (δ0 δ' : F → F) (φ : F) (hZImpl : ∀ g, Z (finsuppStrictBound g))
-    (H : ∀ g, L (w' g) = L (finsuppStrictBound g)) (hc : ∀ g, finsuppStrictBound (δ' g - δ0 g - φ * D g) ≤ finsuppStrictBound 2 * finsuppStrictBound g)
-    (h2 : finsuppStrictBound 2 < 1) (b : Fin 4 → F) (hb : ∀ i, b i ≠ 0) (R : ToMultisetCondition D finsuppStrictBound δ0 b) :
-    ToMultisetCondition D w' δ' b ∨ (¬ firstPairValuationRatio finsuppStrictBound b < 1 ∧ ToMultisetCondition D w' δ' (existsFrameFlat b)) := by
-  have hn : maxCoordinateValuation finsuppStrictBound b ≠ 0 := valueNeZero_157 finsuppStrictBound b hb
-  have h8Impl := oneStrictBound_43 finsuppStrictBound h2
-  unfold ToMultisetCondition at R
+lemma aevalMembership_14 (argumentInProof_399 w' : Valuation F Γ) (δ0 δ' : F → F) (φ : F) (hZImpl : ∀ g, Z (argumentInProof_399 g))
+    (H : ∀ g, L (w' g) = L (argumentInProof_399 g)) (hc : ∀ g, argumentInProof_399 (δ' g - δ0 g - φ * D g) ≤ argumentInProof_399 2 * argumentInProof_399 g)
+    (h2 : argumentInProof_399 2 < 1) (b : Fin 4 → F) (hb : ∀ i, b i ≠ 0) (R : WronskianValuationBounds D argumentInProof_399 δ0 b) :
+    WronskianValuationBounds D w' δ' b ∨ (¬ firstPairValuationRatio argumentInProof_399 b < 1 ∧ WronskianValuationBounds D w' δ' (swapCoordinatePairs b)) := by
+  have hn : maxCoordinateValuation argumentInProof_399 b ≠ 0 := valueNeZero_157 argumentInProof_399 b hb
+  have h8Impl := oneStrictBound_43 argumentInProof_399 h2
+  unfold WronskianValuationBounds at R
   split_ifs at R with hem
   · obtain ⟨r1, r2⟩ := R
-    left; unfold ToMultisetCondition
+    left; unfold WronskianValuationBounds
     have symbolInProof_4 : firstPairValuationRatio w' b < 1 := by
       apply xLtY_7
-      rw [mapDivMaxIdentityEq finsuppStrictBound w' H, map_one]
-      simpa using withZeroRecZeroCoeLt (maxSupNonnegative finsuppStrictBound hZImpl b) inrMapOne hem
+      rw [mapDivMaxIdentityEq argumentInProof_399 w' H, map_one]
+      simpa using withZeroRecZeroCoeLt (maxSupNonnegative argumentInProof_399 hZImpl b) inrMapOne hem
     rw [if_pos symbolInProof_4]
-    have hpos : 0 < firstPairValuationRatio finsuppStrictBound b * maxWronskianRatio D finsuppStrictBound b := lt_of_le_of_lt zero_le r1
+    have hpos : 0 < firstPairValuationRatio argumentInProof_399 b * maxWronskianRatio D argumentInProof_399 b := lt_of_le_of_lt zero_le r1
     refine ⟨?_, ?_⟩
     · apply xLtY_7
-      rw [mapDivMapPowEq_2 finsuppStrictBound w' H, map_mul, mapDivMaxIdentityEq finsuppStrictBound w' H, mapDivMapPowEq finsuppStrictBound w' H, ← map_mul]
-      exact withZeroRecZeroCoeLt (supNonnegativeSup finsuppStrictBound hZImpl b) (unfoldMapMul_2 (maxSupNonnegative finsuppStrictBound hZImpl b) (supSupNonnegative finsuppStrictBound hZImpl b)) r1
-    · have hm : scaledMinorValuationRatio D finsuppStrictBound δ' b 2 < firstPairValuationRatio finsuppStrictBound b * maxWronskianRatio D finsuppStrictBound b := by
-        refine lt_of_le_of_lt (maxBound_68 finsuppStrictBound δ0 δ' φ hc b hn) (max_lt r2 ?_)
+      rw [mapDivMapPowEq_2 argumentInProof_399 w' H, map_mul, mapDivMaxIdentityEq argumentInProof_399 w' H, mapDivMapPowEq argumentInProof_399 w' H, ← map_mul]
+      exact withZeroRecZeroCoeLt (supNonnegativeSup argumentInProof_399 hZImpl b) (unfoldMapMul_2 (maxSupNonnegative argumentInProof_399 hZImpl b) (supSupNonnegative argumentInProof_399 hZImpl b)) r1
+    · have hm : scaledMinorValuationRatio D argumentInProof_399 δ' b 2 < firstPairValuationRatio argumentInProof_399 b * maxWronskianRatio D argumentInProof_399 b := by
+        refine lt_of_le_of_lt (maxBound_68 argumentInProof_399 δ0 δ' φ hc b hn) (max_lt r2 ?_)
         rw [max_eq_left r1.le]
         exact mul_lt_of_lt_one_left hpos h8Impl
       apply xLtY_7
-      rw [mapDivMapPowEq_3 finsuppStrictBound w' H, map_mul, mapDivMaxIdentityEq finsuppStrictBound w' H, mapDivMapPowEq finsuppStrictBound w' H, ← map_mul]
-      exact withZeroRecZeroCoeLt (supNonnegativeSup_2 finsuppStrictBound hZImpl δ' b 2) (unfoldMapMul_2 (maxSupNonnegative finsuppStrictBound hZImpl b) (supSupNonnegative finsuppStrictBound hZImpl b)) hm
+      rw [mapDivMapPowEq_3 argumentInProof_399 w' H, map_mul, mapDivMaxIdentityEq argumentInProof_399 w' H, mapDivMapPowEq argumentInProof_399 w' H, ← map_mul]
+      exact withZeroRecZeroCoeLt (supNonnegativeSup_2 argumentInProof_399 hZImpl δ' b 2) (unfoldMapMul_2 (maxSupNonnegative argumentInProof_399 hZImpl b) (supSupNonnegative argumentInProof_399 hZImpl b)) hm
   · obtain ⟨tendstoGtAtTop, r1, r2, addBound⟩ := R
-    have e1 : firstPairValuationRatio finsuppStrictBound b = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp hem)
-    have hep : 0 < maxWronskianRatio D finsuppStrictBound b := lt_of_le_of_lt zero_le r2
-    have hjm : maxScaledMinorRatio D finsuppStrictBound δ' b < maxWronskianRatio D finsuppStrictBound b :=
-      lt_of_le_of_lt (maxBound_173 finsuppStrictBound δ0 δ' φ hc b hn) (max_lt addBound (mul_lt_of_lt_one_left hep h8Impl))
-    have hMapOneIdentity_3 : L (firstPairValuationRatio w' b) = 1 := by rw [mapDivMaxIdentityEq finsuppStrictBound w' H, e1, map_one]
-    have hMapOneIdentity_4 : L (firstPairValuationRatio w' (existsFrameFlat b)) = 1 := by rw [mapDivMaxIdentityEq finsuppStrictBound w' H, tendstoGtAtTop, map_one]
+    have e1 : firstPairValuationRatio argumentInProof_399 b = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp hem)
+    have hep : 0 < maxWronskianRatio D argumentInProof_399 b := lt_of_le_of_lt zero_le r2
+    have hjm : maxScaledMinorRatio D argumentInProof_399 δ' b < maxWronskianRatio D argumentInProof_399 b :=
+      lt_of_le_of_lt (maxBound_173 argumentInProof_399 δ0 δ' φ hc b hn) (max_lt addBound (mul_lt_of_lt_one_left hep h8Impl))
+    have hMapOneIdentity_3 : L (firstPairValuationRatio w' b) = 1 := by rw [mapDivMaxIdentityEq argumentInProof_399 w' H, e1, map_one]
+    have hMapOneIdentity_4 : L (firstPairValuationRatio w' (swapCoordinatePairs b)) = 1 := by rw [mapDivMaxIdentityEq argumentInProof_399 w' H, tendstoGtAtTop, map_one]
     have hNonnegativeEqBy_10 : L (pairedWronskianRatio D w' b) < L (maxWronskianRatio D w' b) := by
-      rw [nonnegativeIdentity_28 finsuppStrictBound w' H, mapDivMapPowEq finsuppStrictBound w' H]; exact withZeroRecZeroCoeLt (nonnegativeInProof_8 finsuppStrictBound hZImpl b) (supSupNonnegative finsuppStrictBound hZImpl b) r2
+      rw [nonnegativeIdentity_28 argumentInProof_399 w' H, mapDivMapPowEq argumentInProof_399 w' H]; exact withZeroRecZeroCoeLt (Z_pairedWronskianRatio argumentInProof_399 hZImpl b) (supSupNonnegative argumentInProof_399 hZImpl b) r2
     have hByIdentity_394 : L (maxScaledMinorRatio D w' δ' b) < L (maxWronskianRatio D w' b) := by
-      rw [supIdentityEq finsuppStrictBound w' H, mapDivMapPowEq finsuppStrictBound w' H]; exact withZeroRecZeroCoeLt (supInProof_4 finsuppStrictBound hZImpl δ' b) (supSupNonnegative finsuppStrictBound hZImpl b) hjm
+      rw [supIdentityEq argumentInProof_399 w' H, mapDivMapPowEq argumentInProof_399 w' H]; exact withZeroRecZeroCoeLt (supInProof_4 argumentInProof_399 hZImpl δ' b) (supSupNonnegative argumentInProof_399 hZImpl b) hjm
     have hNonnegativeEqMonotone : L (firstWronskianRatio D w' b) ≤ L (pairedWronskianRatio D w' b) := monotoneInProof_35 (nonnegativeBound_14 w' b)
     have hMonotoneIdentity_6 : L (scaledMinorValuationRatio D w' δ' b 2) ≤ L (maxScaledMinorRatio D w' δ' b) := monotoneInProof_35 (leSupMemUnivLe_7 w' δ' b 2)
     by_cases hb1 : firstPairValuationRatio w' b < 1
-    · left; unfold ToMultisetCondition; rw [if_pos hb1]
+    · left; unfold WronskianValuationBounds; rw [if_pos hb1]
       constructor
       · apply xLtY_7; rw [map_mul, hMapOneIdentity_3, one_mul]; exact lt_of_le_of_lt hNonnegativeEqMonotone hNonnegativeEqBy_10
       · apply xLtY_7; rw [map_mul, hMapOneIdentity_3, one_mul]; exact lt_of_le_of_lt hMonotoneIdentity_6 hByIdentity_394
-    · by_cases hx1 : firstPairValuationRatio w' (existsFrameFlat b) = 1
-      · left; unfold ToMultisetCondition; rw [if_neg hb1]
+    · by_cases hx1 : firstPairValuationRatio w' (swapCoordinatePairs b) = 1
+      · left; unfold WronskianValuationBounds; rw [if_neg hb1]
         refine ⟨hx1, ?_, xLtY_7 hNonnegativeEqBy_10, xLtY_7 hByIdentity_394⟩
         apply xLtY_7
-        rw [mapDivMapPowEq_4 finsuppStrictBound w' H, map_one]
-        simpa using withZeroRecZeroCoeLt (supNonnegative finsuppStrictBound hZImpl b) inrMapOne r1
+        rw [mapDivMapPowEq_4 argumentInProof_399 w' H, map_one]
+        simpa using withZeroRecZeroCoeLt (supNonnegative argumentInProof_399 hZImpl b) inrMapOne r1
       · right
         refine ⟨hem, ?_⟩
-        have hx : firstPairValuationRatio w' (existsFrameFlat b) < 1 := lt_of_le_of_ne (oneBound_480 _ _) hx1
-        unfold ToMultisetCondition; rw [if_pos hx, unfoldLeAntisymmEq_2]
+        have hx : firstPairValuationRatio w' (swapCoordinatePairs b) < 1 := lt_of_le_of_ne (oneBound_480 _ _) hx1
+        unfold WronskianValuationBounds; rw [if_pos hx, unfoldLeAntisymmEq_2]
         constructor
         · apply xLtY_7; rw [map_mul, hMapOneIdentity_4, one_mul]
           exact lt_of_le_of_lt (monotoneInProof_35 (nonnegativeBound_17 w' b)) hNonnegativeEqBy_10
@@ -466,7 +466,7 @@ namespace arithmeticCarrier_2
 
 local notation "L" => withZeroMultiplicative_3
 
-lemma withZeroRecZeroCoeEq_3 {x y : Γ} (h : L x = L y) : logLeNatAbs x = logLeNatAbs y := by
+lemma withZeroRecZeroCoeEq_3 {x y : Γ} (h : L x = L y) : logSize x = logSize y := by
   induction x using WithZero.recZeroCoe with
   | zero =>
     induction y using WithZero.recZeroCoe with
@@ -477,39 +477,39 @@ lemma withZeroRecZeroCoeEq_3 {x y : Γ} (h : L x = L y) : logLeNatAbs x = logLeN
     | zero => exact absurd (iffWithZeroRecZeroCoe_3.mp (by rw [h, map_zero])) WithZero.coe_ne_zero
     | coe v =>
       simp only [withZeroMultiplicative_3, WithZero.map'_coe, WithZero.coe_inj] at h
-      simp only [logLeNatAbs, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe]
+      simp only [logSize, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe]
       exact congrArg Multiplicative.toAdd h
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
 lemma notTrueFalseEqTrueEq (a : Fin 4 → F) (ζ : F) (i : Fin 3) (s : Bool) :
-    subMemSubmodule a ζ (i, !s) = existsFrameFlat (subMemSubmodule a ζ (i, s)) := by
+    orientedPairingTuple a ζ (i, !s) = swapCoordinatePairs (orientedPairingTuple a ζ (i, s)) := by
   cases s
   · rfl
-  · simp only [subMemSubmodule, resultantIffRoots, Bool.not_true, Bool.false_eq_true, ite_false, ite_true]
+  · simp only [orientedPairingTuple, swapPairsIf, Bool.not_true, Bool.false_eq_true, ite_false, ite_true]
     rw [aIdentity_28]
 
 lemma finCasesMatrixEq (δ : F → F) (b : Fin 4 → F) (k : Fin 4) :
-    scaledDifferentialMinor D δ (existsFrameFlat b) k = scaledDifferentialMinor D δ b (σ k) := by
-  fin_cases k <;> simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, existsFrameFlat, Fin.succAbove, σ] <;> ring_nf <;>
+    scaledDifferentialMinor D δ (swapCoordinatePairs b) k = scaledDifferentialMinor D δ b (σ k) := by
+  fin_cases k <;> simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, swapCoordinatePairs, Fin.succAbove, σ] <;> ring_nf <;>
     try simp
 
 lemma unfoldLeAntisymmEq_56 (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) :
-    maxScaledMinorRatio D w δ (existsFrameFlat b) = maxScaledMinorRatio D w δ b := by
-  have e : ∀ k, scaledMinorValuationRatio D w δ (existsFrameFlat b) k = scaledMinorValuationRatio D w δ b (σ k) := by
+    maxScaledMinorRatio D w δ (swapCoordinatePairs b) = maxScaledMinorRatio D w δ b := by
+  have e : ∀ k, scaledMinorValuationRatio D w δ (swapCoordinatePairs b) k = scaledMinorValuationRatio D w δ b (σ k) := by
     intro k; unfold scaledMinorValuationRatio; rw [finCasesMatrixEq, unfoldLeAntisymmEq]
   unfold maxScaledMinorRatio
   apply le_antisymm
   · exact Finset.sup_le fun k _ => by rw [e]; exact leSupMemUnivLe_7 w δ b _
   · exact Finset.sup_le fun k _ => by
-      rw [← iIdentity_6 k, ← e]; exact leSupMemUnivLe_7 w δ (existsFrameFlat b) _
+      rw [← iIdentity_6 k, ← e]; exact leSupMemUnivLe_7 w δ (swapCoordinatePairs b) _
 
-lemma nonnegativeIdentity_5 (w : Valuation F Γ) (b : Fin 4 → F) : pairedWronskianRatio D w (existsFrameFlat b) = pairedWronskianRatio D w b := by
+lemma nonnegativeIdentity_5 (w : Valuation F Γ) (b : Fin 4 → F) : pairedWronskianRatio D w (swapCoordinatePairs b) = pairedWronskianRatio D w b := by
   unfold pairedWronskianRatio; rw [unfoldLeAntisymmEq, equivPermIdentity_10, equivPermIdentity_10, max_comm]; rfl
 
 lemma unfoldEqInProof_12 (w : Valuation F Γ) (b : Fin 4 → F) (hb : b 0 ^ 8 + b 3 ^ 8 = b 1 ^ 8 + b 2 ^ 8) :
-    eighthPowerGapRatio w (existsFrameFlat b) = eighthPowerGapRatio w b := by
+    eighthPowerGapRatio w (swapCoordinatePairs b) = eighthPowerGapRatio w b := by
   unfold eighthPowerGapRatio; rw [unfoldLeAntisymmEq]
   congr 2
   unfold eighthPowerDifference
@@ -518,35 +518,35 @@ lemma unfoldEqInProof_12 (w : Valuation F Γ) (b : Fin 4 → F) (hb : b 0 ^ 8 + 
   linear_combination -hb
 
 lemma unfoldIfNeg_2 (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F)
-    (hb : b 0 ^ 8 + b 3 ^ 8 = b 1 ^ 8 + b 2 ^ 8) (R : ToMultisetCondition D w δ b) (hem : ¬ firstPairValuationRatio w b < 1) :
-    ToMultisetCondition D w δ (existsFrameFlat b) := by
-  unfold ToMultisetCondition at R ⊢
+    (hb : b 0 ^ 8 + b 3 ^ 8 = b 1 ^ 8 + b 2 ^ 8) (R : WronskianValuationBounds D w δ b) (hem : ¬ firstPairValuationRatio w b < 1) :
+    WronskianValuationBounds D w δ (swapCoordinatePairs b) := by
+  unfold WronskianValuationBounds at R ⊢
   rw [if_neg hem] at R
   obtain ⟨tendstoGtAtTop, r1, r2, addBound⟩ := R
   rw [if_neg (by rw [tendstoGtAtTop]; exact lt_irrefl 1), aIdentity_28, unfoldEqInProof_12 w b hb, nonnegativeIdentity_5,
     unfoldLeAntisymmEq_2, unfoldLeAntisymmEq_56]
   exact ⟨le_antisymm (oneBound_480 _ _) (not_lt.mp hem), r1, r2, addBound⟩
 
-lemma nonnegativeNeZero (w : Valuation F Γ) (b : Fin 4 → F) (hs : SubMatrixRelEqCases D b) : pairedWronskianRatio D w b ≠ 0 := by
+lemma nonnegativeNeZero (w : Valuation F Γ) (b : Fin 4 → F) (hs : EighthPowerSolution D b) : pairedWronskianRatio D w b ≠ 0 := by
   unfold pairedWronskianRatio
   refine div_ne_zero ?_ (pow_ne_zero _ (valueNeZero_157 w b hs.ne))
   intro h
   have := le_max_left (w (coordinateWronskian D b 0 1)) (w (coordinateWronskian D b 2 3))
   rw [h, le_zero_iff, Valuation.zero_iff] at this
-  exact hs.atTopAlgebraMap 0 1 (by decide) this
+  exact hs.coordinateWronskian_ne_zero 0 1 (by decide) this
 
-lemma valueNeZero_346 (w : Valuation F Γ) (b : Fin 4 → F) (hs : SubMatrixRelEqCases D b) : firstWronskianRatio D w b ≠ 0 := by
+lemma valueNeZero_346 (w : Valuation F Γ) (b : Fin 4 → F) (hs : EighthPowerSolution D b) : firstWronskianRatio D w b ≠ 0 := by
   unfold firstWronskianRatio
   refine div_ne_zero ?_ (pow_ne_zero _ (valueNeZero_157 w b hs.ne))
-  rw [Ne, Valuation.zero_iff]; exact hs.atTopAlgebraMap 0 1 (by decide)
+  rw [Ne, Valuation.zero_iff]; exact hs.coordinateWronskian_ne_zero 0 1 (by decide)
 
-lemma valueNeZero_266 (w : Valuation F Γ) (b : Fin 4 → F) (hs : SubMatrixRelEqCases D b) : maxWronskianRatio D w b ≠ 0 := by
+lemma valueNeZero_266 (w : Valuation F Γ) (b : Fin 4 → F) (hs : EighthPowerSolution D b) : maxWronskianRatio D w b ≠ 0 := by
   intro h
   have := powBoundInProof_53 (D := D) w b (valueNeZero_157 w b hs.ne) 0 1
   rw [h, zero_mul, le_zero_iff, Valuation.zero_iff] at this
-  exact hs.atTopAlgebraMap 0 1 (by decide) this
+  exact hs.coordinateWronskian_ne_zero 0 1 (by decide) this
 
-lemma valueNeZero_600 (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) (hs : SubMatrixRelEqCases D b) :
+lemma valueNeZero_600 (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) (hs : EighthPowerSolution D b) :
     maxNonnegative_3 D w δ b ≠ 0 := by
   have h : (pairedWronskianRatio D w b * maxWronskianRatio D w b) ^ 2 ≠ 0 :=
     pow_ne_zero _ (mul_ne_zero (nonnegativeNeZero w b hs) (valueNeZero_266 w b hs))
@@ -556,8 +556,8 @@ lemma valueNeZero_600 (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) (hs 
   rw [h0, le_zero_iff] at hle
   exact h hle
 
-lemma valueNeZero_387 (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (ha : SubMatrixRelEqCases D a)
-    (hs : ∀ q, SubMatrixRelEqCases D (subMemSubmodule a ζ q)) : xi2 D w δ a ζ ≠ 0 := by
+lemma valueNeZero_387 (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (ha : EighthPowerSolution D a)
+    (hs : ∀ q, EighthPowerSolution D (orientedPairingTuple a ζ q)) : xi2 D w δ a ζ ≠ 0 := by
   unfold xi2
   split_ifs with h1 h2
   · exact valueNeZero_600 w δ _ (hs _)
@@ -575,49 +575,49 @@ namespace arithmeticCarrier_2
 local notation "L" => withZeroMultiplicative_3
 
 def RealRangeCondition : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-  (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool),
-  z ^ 8 = -1 → SubMatrixRelEqCases D a → ValuationSubmonoidCondition → Choice →
-  ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q) → ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) →
-  eighthPowerGapRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) ^ 8 →
-  logLeNatAbs (maxNonnegative_3 D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) =
-    logLeNatAbs (maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
+  (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool),
+  z ^ 8 = -1 → EighthPowerSolution D a → ValuationSubmonoidCondition → Choice →
+  WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q) → WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) →
+  eighthPowerGapRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) ^ 8 →
+  logSize (maxNonnegative_3 D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) =
+    logSize (maxNonnegative_3 D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
 
 def SearchProcedureCondition_2 : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-  (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
-  z ^ 8 = -1 → SubMatrixRelEqCases D a → ValuationSubmonoidCondition → Choice →
-  (¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q)) →
-  logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z))
+  (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
+  z ^ 8 = -1 → EighthPowerSolution D a → ValuationSubmonoidCondition → Choice →
+  (¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q)) →
+  logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z))
 
 theorem reduce (hI : RealRangeCondition) (hO : SearchProcedureCondition_2) : AlgPlaceMaxCondition := by
   intro arithmeticAllDegreesForm hC K F _ _ _ _ _ D S a z X hz ha
   show _ ∧ _
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ d g, L (S.w d g) = L (S.finsuppStrictBound g) := fun d g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ d g, L (S.w d g) = L (S.baseValuation g) := fun d g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : ∀ d, S.w d 2 < 1 := fun d => xLtY_7 (by
     rw [H d, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
-  have hC0Impl := hC K F D S.finsuppStrictBound S.δ0 a (algebraMap K F z) h2 S.subgroupEquivIdentity hζ ha
+  have hC0Impl := hC K F D S.baseValuation S.δ0 a (algebraMap K F z) h2 S.base_isApproximateDerivation hζ ha
   have carrierInProof_16 := fun d => hC K F D (S.w d) (S.δ d) a (algebraMap K F z) (h2InProof_3 d) (S.ap d) hζ ha
-  have hs : ∀ q, SubMatrixRelEqCases D (subMemSubmodule a (algebraMap K F z) q) := fun q => (hC0Impl q).1
-  have hcomp : ∀ d, ∃ φ : F, ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := by
+  have hs : ∀ q, EighthPowerSolution D (orientedPairingTuple a (algebraMap K F z) q) := fun q => (hC0Impl q).1
+  have hcomp : ∀ d, ∃ φ : F, ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := by
     intro d
     obtain ⟨φ, hφ⟩ := S.compat d
     exact ⟨φ, fun g => by have := hφ g; rwa [Nat.cast_ofNat] at this⟩
   refine ⟨valueNeZero_387 _ _ a _ ha hs, fun d => ⟨valueNeZero_387 _ _ a _ ha hs, ?_, ?_⟩⟩
   · obtain ⟨φ, hc⟩ := hcomp d
-    have key : ∀ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q) →
-        ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) →
-        logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) =
-          logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    have key : ∀ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q) →
+        WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) →
+        logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) =
+          logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
       intro q tendstoGtAtTop fractionRingAlgebraMap
       rw [((carrierInProof_16 d) q).2 fractionRingAlgebraMap |>.1, (hC0Impl q).2 tendstoGtAtTop |>.1]
       by_cases hnb :
-          eighthPowerGapRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) ^ 8
+          eighthPowerGapRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) ^ 8
       · exact hI K F D S a z d q hz ha arithmeticAllDegreesForm hC tendstoGtAtTop fractionRingAlgebraMap hnb
       · have hNbNonneg :
-            ¬ eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 8 := by
+            ¬ eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 8 := by
           intro h
           apply hnb
           apply xLtY_7
@@ -628,19 +628,19 @@ theorem reduce (hI : RealRangeCondition) (hO : SearchProcedureCondition_2) : Alg
         rw [if_neg hnb, if_neg hNbNonneg]
         simp only [maxIdentity_118, map_pow, map_mul, map_zero, nonnegativeIdentity_28 _ _ (H d), mapDivMapPowEq _ _ (H d),
           mapDivMapMulEq _ _ (H d)]
-    by_cases hR : ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q)
+    by_cases hR : ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q)
     · obtain ⟨⟨i, s⟩, hq⟩ := hR
-      rcases aevalMembership_14 S.finsuppStrictBound (S.w d) S.δ0 (S.δ d) φ hZImpl (H d) hc h2 _ (hs _).ne hq with h1 | ⟨hem, h1⟩
+      rcases aevalMembership_14 S.baseValuation (S.w d) S.δ0 (S.δ d) φ hZImpl (H d) hc h2 _ (hs _).ne hq with h1 | ⟨hem, h1⟩
       · exact key _ hq h1
-      · have hq' : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, !s)) := by
+      · have hq' : WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) (i, !s)) := by
           rw [notTrueFalseEqTrueEq]; exact unfoldIfNeg_2 _ _ _ (hs _).eq hq hem
-        have h1Impl : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) (i, !s)) := by
+        have h1Impl : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) (i, !s)) := by
           rw [notTrueFalseEqTrueEq]; exact h1
         exact key _ hq' h1Impl
     · exact hO K F D S a z d hz ha arithmeticAllDegreesForm hC hR
   · rintro i ⟨s, hs0⟩
     obtain ⟨φ, hc⟩ := hcomp d
-    rcases aevalMembership_14 S.finsuppStrictBound (S.w d) S.δ0 (S.δ d) φ hZImpl (H d) hc h2 _ (hs _).ne hs0 with h1 | ⟨_, h1⟩
+    rcases aevalMembership_14 S.baseValuation (S.w d) S.δ0 (S.δ d) φ hZImpl (H d) hc h2 _ (hs _).ne hs0 with h1 | ⟨_, h1⟩
     · exact ⟨s, h1⟩
     · exact ⟨!s, by rw [notTrueFalseEqTrueEq]; exact h1⟩
 
@@ -651,19 +651,19 @@ namespace arithmeticCarrier_2
 local notation "L" => withZeroMultiplicative_3
 
 def IsAlgClosedCharZeroCondition_11 : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-  (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
-  z ^ 8 = -1 → SubMatrixRelEqCases D a → ValuationSubmonoidCondition → Choice →
-  (¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q)) →
-  (∃ q, ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) →
-  logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z))
+  (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
+  z ^ 8 = -1 → EighthPowerSolution D a → ValuationSubmonoidCondition → Choice →
+  (¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q)) →
+  (∃ q, WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) →
+  logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z))
 
 def DepDistCondition : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-  (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
-  z ^ 8 = -1 → SubMatrixRelEqCases D a → ValuationSubmonoidCondition → Choice →
-  (¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q)) →
-  (¬ ∃ q, ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) →
-  (∃ q, firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1) →
-  logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z))
+  (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
+  z ^ 8 = -1 → EighthPowerSolution D a → ValuationSubmonoidCondition → Choice →
+  (¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q)) →
+  (¬ ∃ q, WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) →
+  (∃ q, firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1) →
+  logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z))
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
@@ -686,28 +686,28 @@ end
 
 theorem algebraMapInProof_90 (hR : IsAlgClosedCharZeroCondition_11) (hC : DepDistCondition) : SearchProcedureCondition_2 := by
   intro K F _ _ _ _ _ D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl
-  by_cases hInsertNotMem : ∃ q, ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q)
+  by_cases hInsertNotMem : ∃ q, WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)
   · exact hR K F D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem
-  by_cases detFinThree_13 : ∃ q, firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1
+  by_cases detFinThree_13 : ∃ q, firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1
   · exact hC K F D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem detFinThree_13
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have hE0 : ¬ ∃ q, firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1 := by
+  have hE0 : ¬ ∃ q, firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1 := by
     rintro ⟨q, hq⟩
     apply detFinThree_13
     refine ⟨q, xLtY_7 ?_⟩
     rw [mapDivMaxIdentityEq _ _ H, map_one]
     simpa using withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne hq
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
   unfold xi2
   rw [dif_neg hInsertNotMem, dif_neg detFinThree_13, dif_neg hR0Impl, dif_neg hE0]
   apply withZeroRecZeroCoeEq_3
   rw [map_pow, map_pow, maxIdentity_118, maxIdentity_118, mapDivMapPowEq _ _ H, supIdentityEq _ _ H, ← maxIdentity_118, ← maxIdentity_118,
-    maxIdentity_251 S.finsuppStrictBound S.δ0 (S.δ d) φ hc h2 a (valueNeZero_157 _ a ha.ne)]
+    maxIdentity_251 S.baseValuation S.δ0 (S.δ d) φ hc h2 a (valueNeZero_157 _ a ha.ne)]
 
 theorem reduceAlgebraMap (hI : RealRangeCondition) (hR : IsAlgClosedCharZeroCondition_11) (hC : DepDistCondition) : AlgPlaceMaxCondition := reduce hI (algebraMapInProof_90 hR hC)
 
@@ -743,21 +743,21 @@ def P : Fin 3 × Bool → Fin 4 × Fin 4
   | (2, false) => (0, 3) | (2, true) => (2, 1)
 
 lemma oneIdentityMaxIdentityEq (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (q : Fin 3 × Bool) :
-    maxCoordinateValuation w (subMemSubmodule a ζ q) = maxCoordinateValuation w a := by
+    maxCoordinateValuation w (orientedPairingTuple a ζ q) = maxCoordinateValuation w a := by
   have h1 := oneIdentity_122 w ζ hζ
   obtain ⟨i, s⟩ := q
   rw [maxIdentity_208, maxIdentity_208]
   fin_cases i <;> cases s <;>
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, map_mul, h1, max_comm, max_left_comm]
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, map_mul, h1, max_comm, max_left_comm]
 
 lemma iffOneIdentityUnfold (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hn : maxCoordinateValuation w a ≠ 0)
     (q : Fin 3 × Bool) :
-    firstPairValuationRatio w (subMemSubmodule a ζ q) < 1 ↔ w (a (P q).1) < maxCoordinateValuation w a ∧ w (a (P q).2) < maxCoordinateValuation w a := by
+    firstPairValuationRatio w (orientedPairingTuple a ζ q) < 1 ↔ w (a (P q).1) < maxCoordinateValuation w a ∧ w (a (P q).2) < maxCoordinateValuation w a := by
   have h1 := oneIdentity_122 w ζ hζ
   unfold firstPairValuationRatio
   rw [oneIdentityMaxIdentityEq w a ζ hζ, div_lt_one₀ (zero_lt_iff.mpr hn), max_lt_iff]
   obtain ⟨i, s⟩ := q
-  fin_cases i <;> cases s <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, map_mul, h1, P]
+  fin_cases i <;> cases s <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, map_mul, h1, P]
 
 lemma mIdentity_62 (i j k l m : Fin 4) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (hli : l ≠ i)
     (hlj : l ≠ j) (hlk : l ≠ k) (hm : m ≠ l) : m = i ∨ m = j ∨ m = k := by
@@ -804,7 +804,7 @@ lemma aevalIdentity_8 (w : Valuation F Γ) (a : Fin 4 → F) (ha : a 0 ^ 8 + a 3
 
 lemma qIdentity_41 (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1)
     (ha : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8) (hn : maxCoordinateValuation w a ≠ 0) (q q' : Fin 3 × Bool)
-    (h : firstPairValuationRatio w (subMemSubmodule a ζ q) < 1) (h' : firstPairValuationRatio w (subMemSubmodule a ζ q') < 1) : q = q' := by
+    (h : firstPairValuationRatio w (orientedPairingTuple a ζ q) < 1) (h' : firstPairValuationRatio w (orientedPairingTuple a ζ q') < 1) : q = q' := by
   rw [iffOneIdentityUnfold w a ζ hζ hn] at h h'
   obtain ⟨i, s⟩ := q
   obtain ⟨i', s'⟩ := q'
@@ -830,28 +830,28 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
 lemma derivationLeibnizEq_2 (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) :
-    w (coordinateWronskian D (subMemSubmodule a ζ (2, false)) 0 1) = w (coordinateWronskian D a 0 3) := by
-  have e : coordinateWronskian D (subMemSubmodule a ζ (2, false)) 0 1 = ζ * coordinateWronskian D a 0 3 := by
-    simp [coordinateWronskian, subMemSubmodule, resultantIffRoots, evalEqZero_3, Derivation.leibniz, hD]; ring
+    w (coordinateWronskian D (orientedPairingTuple a ζ (2, false)) 0 1) = w (coordinateWronskian D a 0 3) := by
+  have e : coordinateWronskian D (orientedPairingTuple a ζ (2, false)) 0 1 = ζ * coordinateWronskian D a 0 3 := by
+    simp [coordinateWronskian, orientedPairingTuple, swapPairsIf, pairingTuple, Derivation.leibniz, hD]; ring
   rw [e, map_mul, oneIdentity_122 w ζ hζ, one_mul]
 
 lemma derivationLeibnizEq_4 (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) :
-    w (coordinateWronskian D (subMemSubmodule a ζ (2, true)) 0 1) = w (coordinateWronskian D a 2 1) := by
-  have e : coordinateWronskian D (subMemSubmodule a ζ (2, true)) 0 1 = ζ * coordinateWronskian D a 2 1 := by
-    simp [coordinateWronskian, subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, Derivation.leibniz, hD]; ring
+    w (coordinateWronskian D (orientedPairingTuple a ζ (2, true)) 0 1) = w (coordinateWronskian D a 2 1) := by
+  have e : coordinateWronskian D (orientedPairingTuple a ζ (2, true)) 0 1 = ζ * coordinateWronskian D a 2 1 := by
+    simp [coordinateWronskian, orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, Derivation.leibniz, hD]; ring
   rw [e, map_mul, oneIdentity_122 w ζ hζ, one_mul]
 
 lemma finCasesDoneEq_2 (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q : Fin 3 × Bool) : w (coordinateWronskian D (subMemSubmodule a ζ q) 0 1) = w (coordinateWronskian D a (P q).1 (P q).2) := by
+    (q : Fin 3 × Bool) : w (coordinateWronskian D (orientedPairingTuple a ζ q) 0 1) = w (coordinateWronskian D a (P q).1 (P q).2) := by
   obtain ⟨i, s⟩ := q
   fin_cases i <;> cases s
   all_goals first
-    | (simp [coordinateWronskian, subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, P]; done)
+    | (simp [coordinateWronskian, orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, P]; done)
     | exact derivationLeibnizEq_2 w a ζ hζ hD
     | exact derivationLeibnizEq_4 w a ζ hζ hD
 
 lemma unfoldDivLeIffLe_2 (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (hn : maxCoordinateValuation w a ≠ 0) (q : Fin 3 × Bool) : firstWronskianRatio D w (subMemSubmodule a ζ q) ≤ maxWronskianRatio D w a := by
+    (hn : maxCoordinateValuation w a ≠ 0) (q : Fin 3 × Bool) : firstWronskianRatio D w (orientedPairingTuple a ζ q) ≤ maxWronskianRatio D w a := by
   unfold firstWronskianRatio
   rw [oneIdentityMaxIdentityEq w a ζ hζ, finCasesDoneEq_2 w a ζ hζ hD, div_le_iff₀ (zero_lt_iff.mpr (pow_ne_zero _ hn))]
   exact powBoundInProof_53 w a hn _ _
@@ -869,10 +869,10 @@ lemma maxIdentity_22 {X m m' E : Γ} (h1 : m' ≤ max m E) (h2 : m ≤ max m' E)
 lemma maxIdentity_219 (w : Valuation F Γ) (δ δ' : F → F) (φ : F)
     (hc : ∀ g, w (δ' g - δ g - φ * D g) ≤ w 2 * w g) (h2 : w 2 < 1) (a : Fin 4 → F) (ζ : F)
     (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (hn : maxCoordinateValuation w a ≠ 0) (q : Fin 3 × Bool)
-    (hs : SubMatrixRelEqCases D (subMemSubmodule a ζ q)) (he : firstPairValuationRatio w (subMemSubmodule a ζ q) < 1) (hR : ¬ ToMultisetCondition D w δ (subMemSubmodule a ζ q)) :
-    max (firstWronskianRatio D w (subMemSubmodule a ζ q) * maxWronskianRatio D w a) (scaledMinorValuationRatio D w δ' (subMemSubmodule a ζ q) 2 ^ 2) =
-      max (firstWronskianRatio D w (subMemSubmodule a ζ q) * maxWronskianRatio D w a) (scaledMinorValuationRatio D w δ (subMemSubmodule a ζ q) 2 ^ 2) := by
-  set c := subMemSubmodule a ζ q
+    (hs : EighthPowerSolution D (orientedPairingTuple a ζ q)) (he : firstPairValuationRatio w (orientedPairingTuple a ζ q) < 1) (hR : ¬ WronskianValuationBounds D w δ (orientedPairingTuple a ζ q)) :
+    max (firstWronskianRatio D w (orientedPairingTuple a ζ q) * maxWronskianRatio D w a) (scaledMinorValuationRatio D w δ' (orientedPairingTuple a ζ q) 2 ^ 2) =
+      max (firstWronskianRatio D w (orientedPairingTuple a ζ q) * maxWronskianRatio D w a) (scaledMinorValuationRatio D w δ (orientedPairingTuple a ζ q) 2 ^ 2) := by
+  set c := orientedPairingTuple a ζ q
   have hnc : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hs.ne
   have hc' : ∀ g, w (δ g - δ' g - (-φ) * D g) ≤ w 2 * w g := by
     intro g
@@ -881,7 +881,7 @@ lemma maxIdentity_219 (w : Valuation F Γ) (δ δ' : F → F) (φ : F)
   have e1 := maxBound_68 w δ δ' φ hc c hnc
   have e2 := maxBound_68 w δ' δ (-φ) hc' c hnc
   have h8Impl := oneStrictBound_43 w h2
-  unfold ToMultisetCondition at hR
+  unfold WronskianValuationBounds at hR
   rw [if_pos he, not_and_or, not_lt, not_lt] at hR
   rcases le_or_gt (firstPairValuationRatio w c * maxWronskianRatio D w c) (firstWronskianRatio D w c) with hA | hB
   · rw [max_eq_right hA] at e1 e2
@@ -914,35 +914,35 @@ lemma maxIdentity_233 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Deriva
   simp only [map_pow, maxIdentity_118, map_mul, mapDivMapPowEq_2 w w' H, mapDivMapPowEq w w' H, mapDivMapPowEq_3 w w' H]
 
 def ArithmeticCarrier_5 : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-  (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
-  z ^ 8 = -1 → SubMatrixRelEqCases D a → ValuationSubmonoidCondition → Choice →
-  (¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q)) →
-  (¬ ∃ q, ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) →
-  (¬ ∃ q, firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1) →
-  (∃ q, firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1) →
-  logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z))
+  (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir),
+  z ^ 8 = -1 → EighthPowerSolution D a → ValuationSubmonoidCondition → Choice →
+  (¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q)) →
+  (¬ ∃ q, WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) →
+  (¬ ∃ q, firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1) →
+  (∃ q, firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1) →
+  logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z))
 
 theorem algebraMapSwap (hV : ArithmeticCarrier_5) : DepDistCondition := by
   intro K F _ _ _ _ _ D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem detFinThree_13
-  by_cases hE0 : ∃ q, firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1
+  by_cases hE0 : ∃ q, firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1
   swap
   · exact hV K F D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem hE0 detFinThree_13
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
   have hD : D (algebraMap K F z) = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
-  have hs : ∀ q, SubMatrixRelEqCases D (subMemSubmodule a (algebraMap K F z) q) := fun q =>
-    (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a _ h2 S.subgroupEquivIdentity hζ ha q).1
+  have hs : ∀ q, EighthPowerSolution D (orientedPairingTuple a (algebraMap K F z) q) := fun q =>
+    (pderivInProof_11 K F D S.baseValuation S.δ0 a _ h2 S.base_isApproximateDerivation hζ ha q).1
   have hq0Impl := hE0.choose_spec
   have hNatDegreeStrictBound := detFinThree_13.choose_spec
-  have hAlgebraMapEqBy_64 : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) hE0.choose) < 1 := by
+  have hAlgebraMapEqBy_64 : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) hE0.choose) < 1 := by
     apply xLtY_7
     rw [mapDivMaxIdentityEq _ _ H, map_one]
     simpa using withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne hq0Impl
@@ -951,8 +951,8 @@ theorem algebraMapSwap (hV : ArithmeticCarrier_5) : DepDistCondition := by
   unfold xi2
   rw [dif_neg hInsertNotMem, dif_pos detFinThree_13, dif_neg hR0Impl, dif_pos hE0, heq]
   apply withZeroRecZeroCoeEq_3
-  rw [maxIdentity_233 S.finsuppStrictBound (S.w d) H,
-    maxIdentity_219 S.finsuppStrictBound S.δ0 (S.δ d) φ hc h2 a _ hζ hD (valueNeZero_157 _ a ha.ne) _ (hs _) hq0Impl
+  rw [maxIdentity_233 S.baseValuation (S.w d) H,
+    maxIdentity_219 S.baseValuation S.δ0 (S.δ d) φ hc h2 a _ hζ hD (valueNeZero_157 _ a ha.ne) _ (hs _) hq0Impl
     (fun h => hR0Impl ⟨_, h⟩)]
 
 theorem detFinThree_9 (hI : RealRangeCondition) (hR : IsAlgClosedCharZeroCondition_11) (hV : ArithmeticCarrier_5) : AlgPlaceMaxCondition := reduceAlgebraMap hI hR (algebraMapSwap hV)
@@ -964,7 +964,7 @@ namespace arithmeticCarrier_2
 local notation "L" => withZeroMultiplicative_3
 
 lemma zeroLtIffPowNeZeroEq {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) (hr : ToMultisetCondition D w δ c)
+    (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F) (hs : EighthPowerSolution D c) (hr : WronskianValuationBounds D w δ c)
     (hnb : eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8) : w (c 0) = w (c 1) ∧ w (c 3) = maxCoordinateValuation w c := by
   have hN := valueNeZero_157 w c hs.ne
   have hNLeP : 0 < maxCoordinateValuation w c ^ 8 := zero_lt_iff.mpr (pow_ne_zero _ hN)
@@ -985,7 +985,7 @@ lemma zeroLtIffPowNeZeroEq {K F : Type} [Field K] [Field F] [Algebra K F] (D : D
     have : eighthPowerGapRatio w c = firstPairValuationRatio w c ^ 8 := by unfold eighthPowerGapRatio firstPairValuationRatio; rw [key, div_pow]
     exact absurd this (ne_of_lt hnb)
   have hm : max (w (c 2)) (w (c 3)) = maxCoordinateValuation w c := by
-    unfold ToMultisetCondition at hr
+    unfold WronskianValuationBounds at hr
     split_ifs at hr with hem
     · have h4 := maxIdentity_208 w c
       have hlt : max (w (c 0)) (w (c 1)) < maxCoordinateValuation w c := by
@@ -998,7 +998,7 @@ lemma zeroLtIffPowNeZeroEq {K F : Type} [Field K] [Field F] [Algebra K F] (D : D
     · have h1 := hr.1
       unfold firstPairValuationRatio at h1
       rw [unfoldLeAntisymmEq, div_eq_one_iff_eq hN] at h1
-      simpa [existsFrameFlat] using h1
+      simpa [swapCoordinatePairs] using h1
   have h23 : w (c 2) = w (c 3) := by
     by_contra hNeInProof
     have e : eighthPowerDifference c = c 2 ^ 8 - c 3 ^ 8 := by unfold eighthPowerDifference; linear_combination hs.eq
@@ -1018,7 +1018,7 @@ lemma zeroLtIffPowNeZeroEq {K F : Type} [Field K] [Field F] [Algebra K F] (D : D
 lemma subEqEquivPerm_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (δ δ' : F → F) (φ : F) (c : Fin 4 → F) (p r : F) (hc : ∀ i, c i ≠ 0)
     (hbe : eighthPowerDifference c ≠ 0) (h2 : (2 : F) ≠ 0) (hp : p ≠ 0) (hr : r ≠ 0) :
-    equivPermLam_2 D δ' c - equivPermLam_2 D δ c =
+    scaledEighthPowerSymbol D δ' c - scaledEighthPowerSymbol D δ c =
       eighthPowerDifference c / c 3 ^ 8 * (p / c 3 ^ 2) ^ 2 / (c 1 / c 3) ^ 6 * (coordinateWronskian D c 3 1 / p) ^ 2 *
         ((δ' (eighthPowerDifference c / c 3 ^ 8) - δ (eighthPowerDifference c / c 3 ^ 8) - φ * D (eighthPowerDifference c / c 3 ^ 8)) /
           (2 * (eighthPowerDifference c / c 3 ^ 8))) -
@@ -1043,7 +1043,7 @@ lemma subEqEquivPerm_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriv
     simp only [Derivation.leibniz_div, smul_eq_mul]
     rw [hEquivPermEqPow_5, h8Impl]
     field_simp
-  unfold equivPermLam_2 symbol lam
+  unfold scaledEighthPowerSymbol symbol lam
   rw [hcompG, realInProof_52]
   generalize δ' (eighthPowerDifference c / c 3 ^ 8) = x1
   generalize δ (eighthPowerDifference c / c 3 ^ 8) = x2Impl
@@ -1056,11 +1056,11 @@ lemma subEqEquivPerm_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriv
 
 theorem powLeMax_20 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ δ' : F → F) (φ : F) (c : Fin 4 → F) (h2 : w 2 < 1)
-    (hc : ∀ g, w (δ' g - δ g - φ * D g) ≤ w 2 * w g) (hs : SubMatrixRelEqCases D c) (hr : ToMultisetCondition D w δ c)
+    (hc : ∀ g, w (δ' g - δ g - φ * D g) ≤ w 2 * w g) (hs : EighthPowerSolution D c) (hr : WronskianValuationBounds D w δ c)
     (hnb : eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8) :
-    w (equivPermLam_2 D δ' c - equivPermLam_2 D δ c) ^ 2 ≤ max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c) := by
-  by_cases memComplSingletonIff : (2 : F) = 0
-  · have e : ∀ d : F → F, equivPermLam_2 D d c = 0 := fun d => by simp [equivPermLam_2, memComplSingletonIff]
+    w (scaledEighthPowerSymbol D δ' c - scaledEighthPowerSymbol D δ c) ^ 2 ≤ max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c) := by
+  by_cases argumentInProof_436 : (2 : F) = 0
+  · have e : ∀ d : F → F, scaledEighthPowerSymbol D d c = 0 := fun d => by simp [scaledEighthPowerSymbol, argumentInProof_436]
     rw [e δ', e δ, sub_zero, map_zero, zero_pow two_ne_zero]; exact zero_le
   have hNeInProof := hs.ne
   have hbe : eighthPowerDifference c ≠ 0 := sub_ne_zero.mpr hs.off.1
@@ -1073,7 +1073,7 @@ theorem powLeMax_20 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
     rw [← hq]
     exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D c q.1 q.2)) (Finset.mem_univ (i, j))
   set p := coordinateWronskian D c q.1 q.2 with hSpanIdentity
-  have hAddNeOff_2 : w (coordinateWronskian D c 0 1) ≠ 0 := hw0 (hs.atTopAlgebraMap 0 1 (by decide))
+  have hAddNeOff_2 : w (coordinateWronskian D c 0 1) ≠ 0 := hw0 (hs.coordinateWronskian_ne_zero 0 1 (by decide))
   have hp0 : p ≠ 0 := by
     intro h
     have := hIsMaximalEqIdeal 0 1
@@ -1107,9 +1107,9 @@ theorem powLeMax_20 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
   have hH : c 1 / c 3 ≠ 0 := div_ne_zero (hNeInProof 1) (hNeInProof 3)
   have hu1 : w ((δ' (eighthPowerDifference c / c 3 ^ 8) - δ (eighthPowerDifference c / c 3 ^ 8) - φ * D (eighthPowerDifference c / c 3 ^ 8)) /
       (2 * (eighthPowerDifference c / c 3 ^ 8))) ≤ 1 := by
-    rw [map_div₀, div_le_one₀ (hpos (mul_ne_zero memComplSingletonIff hG)), map_mul]; exact hc _
+    rw [map_div₀, div_le_one₀ (hpos (mul_ne_zero argumentInProof_436 hG)), map_mul]; exact hc _
   have hu2 : w ((δ' (c 1 / c 3) - δ (c 1 / c 3) - φ * D (c 1 / c 3)) / (2 * (c 1 / c 3))) ≤ 1 := by
-    rw [map_div₀, div_le_one₀ (hpos (mul_ne_zero memComplSingletonIff hH)), map_mul]; exact hc _
+    rw [map_div₀, div_le_one₀ (hpos (mul_ne_zero argumentInProof_436 hH)), map_mul]; exact hc _
   have hBs : w (B * (coordinateWronskian D c 3 1 / p) ^ 2) ≤ w B := by
     rw [map_mul, map_pow]
     calc _ ≤ w B * 1 := mul_le_mul' le_rfl (pow_le_one₀ zero_le hs1)
@@ -1118,8 +1118,8 @@ theorem powLeMax_20 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
     rw [map_mul, map_mul]
     calc _ ≤ 1 * 1 * w A := mul_le_mul' (mul_le_mul' hs1 ht1Impl) le_rfl
       _ = w A := by rw [one_mul, one_mul]
-  have hX : w (equivPermLam_2 D δ' c - equivPermLam_2 D δ c) ≤ max (w A) (w B) := by
-    rw [subEqEquivPerm_5 D δ δ' φ c p r hNeInProof hbe memComplSingletonIff hp0 hr0, ← hBdefImpl, ← hAEqAdd]
+  have hX : w (scaledEighthPowerSymbol D δ' c - scaledEighthPowerSymbol D δ c) ≤ max (w A) (w B) := by
+    rw [subEqEquivPerm_5 D δ δ' φ c p r hNeInProof hbe argumentInProof_436 hp0 hr0, ← hBdefImpl, ← hAEqAdd]
     refine le_trans (Valuation.map_sub _ _ _) (max_le ?_ ?_)
     · refine le_trans ?_ (le_max_right _ _)
       rw [map_mul]
@@ -1159,12 +1159,12 @@ theorem powLeMax_20 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
   · rw [max_eq_left h, hMvPolynomialIdentity_6] at hsq
     exact le_trans hsq (le_max_left _ _)
 
-lemma mulBoundInProof_294 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma mulBoundInProof_294 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (g h : F) : w (δ (g * h) - g * δ h - h * δ g) ≤ w 2 * (w g * w h) := by
   have := hap.mul g h
   rwa [Nat.cast_ofNat] at this
 
-lemma powBoundInProof_1388 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma powBoundInProof_1388 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (h2 : w 2 < 1) (y t : F) (hy : w (δ y - t) ≤ w 2 * w y) :
     w (δ (y ^ 2) - 2 * y * t) ≤ w 2 * w y ^ 2 := by
   have e : δ (y ^ 2) - 2 * y * t = (δ (y * y) - y * δ y - y * δ y) + 2 * y * (δ y - t) := by
@@ -1178,7 +1178,7 @@ lemma powBoundInProof_1388 {F : Type} [Field F] (w : Valuation F Γ) (δ : F →
       _ ≤ 1 * w y * (w 2 * w y) := mul_le_mul' (mul_le_mul' h2.le le_rfl) le_rfl
       _ = w 2 * w y ^ 2 := by rw [one_mul, sq, mul_left_comm]
 
-lemma powBoundInProof_1133 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma powBoundInProof_1133 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (h2 : w 2 < 1) (x : F) : w (δ (x ^ 8) - 8 * x ^ 7 * δ x) ≤ w 2 * w x ^ 8 := by
   have s1 := powBoundInProof_1388 w δ hap h2 x (δ x) (by simp)
   have s2 := powBoundInProof_1388 w δ hap h2 (x ^ 2) (2 * x * δ x) (by rw [map_pow]; exact s1)
@@ -1211,7 +1211,7 @@ lemma subLtOne_45 {F : Type} [Field F] (w : Valuation F Γ) (h2 : w 2 < 1) (A : 
   exact lt_irrefl _ h8Impl
 
 lemma powBoundInProof_1894 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h2 : w 2 < 1) (memComplSingletonIff : (2 : F) ≠ 0)
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (h2 : w 2 < 1) (argumentInProof_436 : (2 : F) ≠ 0)
     (hR : ∀ B : F, w (B - 1) < 1 → w (δ (B ^ 8 - 1) / 2 - 4 * B ^ 7 * δ B - (B ^ 4 - 1)) ≤
       max (w (2 * (B ^ 2 - 1))) (max (w 4) (w (B ^ 8 - 1))))
     (h A : F) (hh : h ≠ 0) (hA : w A = 1) (tailInProof_5 : w (A ^ 8 - 1) < 1) (T : Γ)
@@ -1265,7 +1265,7 @@ lemma powBoundInProof_1894 {K F : Type} [Field K] [Field F] [Algebra K F] (D : D
       exact mul_le_one' hw2Impl (le_trans (Valuation.map_sub _ _ _) (by rw [hAn, map_one, max_self]))
   have addBound : w ((G * e2 + e1) / (2 * h ^ 8)) ≤ 1 := by
     have hd : 0 < w (2 * h ^ 8) := by
-      rw [zero_lt_iff]; exact (Valuation.ne_zero_iff w).mpr (mul_ne_zero memComplSingletonIff (pow_ne_zero _ hh))
+      rw [zero_lt_iff]; exact (Valuation.ne_zero_iff w).mpr (mul_ne_zero argumentInProof_436 (pow_ne_zero _ hh))
     rw [map_div₀, div_le_one₀ hd, map_mul w 2, map_pow]
     apply Valuation.map_add_le
     · rw [map_mul]
@@ -1286,12 +1286,12 @@ lemma powBoundInProof_1894 {K F : Type} [Field K] [Field F] [Algebra K F] (D : D
 
 theorem powLeMax_17 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F) (arithmeticAllDegreesForm : ValuationSubmonoidCondition)
-    (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hs : SubMatrixRelEqCases D c) (hr : ToMultisetCondition D w δ c) (hem : firstPairValuationRatio w c < 1)
+    (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hs : EighthPowerSolution D c) (hr : WronskianValuationBounds D w δ c) (hem : firstPairValuationRatio w c < 1)
     (hnb : eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8) :
-    w (equivPermLam_2 D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4) := by
+    w (scaledEighthPowerSymbol D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4) := by
   have hn : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hs.ne
   have hnp : 0 < maxCoordinateValuation w c := zero_lt_iff.mpr hn
-  have memComplSingletonIff : (2 : F) ≠ 0 := by
+  have argumentInProof_436 : (2 : F) ≠ 0 := by
     have e : algebraMap K F 2 = 2 := map_ofNat _ 2
     rw [← e]; exact (map_ne_zero _).mpr two_ne_zero
   have hmxImpl : max (w (c 0)) (w (c 1)) < maxCoordinateValuation w c := by
@@ -1354,12 +1354,12 @@ theorem powLeMax_17 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F
     rw [hbeqImpl, map_div₀, map_pow, div_lt_one₀ (zero_lt_iff.mpr (pow_ne_zero _
       ((Valuation.ne_zero_iff w).mpr (mul_ne_zero hc3 hAevalDistinct_3)))), ← hh1Impl]
     rwa [h01Impl, max_self] at hbe
-  have symbolInProof_6 : equivPermLam_2 D δ c =
+  have symbolInProof_6 : scaledEighthPowerSymbol D δ c =
       D h * (δ (h ^ 8 * (A ^ 8 - 1)) * D h - δ h * D (h ^ 8 * (A ^ 8 - 1))) / (2 * h ^ 6) := by
     have hg : eighthPowerDifference c / c 3 ^ 8 = h ^ 8 * (A ^ 8 - 1) := by
       unfold eighthPowerDifference; rw [hA0Impl, hh1Impl]; field_simp
     have hq : c 1 / c 3 = h := by rw [hh1Impl]; field_simp
-    unfold equivPermLam_2 symbol lam coordinateWronskian
+    unfold scaledEighthPowerSymbol symbol lam coordinateWronskian
     rw [hg, hq]
     unfold eighthPowerDifference
     rw [hA0Impl, hh1Impl, Derivation.leibniz D (c 3) h]
@@ -1367,7 +1367,7 @@ theorem powLeMax_17 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F
     field_simp
     ring
   have hradImpl := hr
-  unfold ToMultisetCondition at hradImpl
+  unfold WronskianValuationBounds at hradImpl
   rw [if_pos hem] at hradImpl
   have hmn := hradImpl.2
   have hT : w (D h) ≤ maxWronskianRatio D w c := by
@@ -1425,10 +1425,10 @@ theorem powLeMax_17 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F
       exact Valuation.map_sub_le _ (by rw [Valuation.map_neg]; exact hmi) hrestImpl
     rw [map_mul, map_pow] at hallImpl
     exact (mul_le_mul_iff_right₀ (zero_lt_iff.mpr (pow_ne_zero 3 hN))).mp hallImpl
-  have hbound := powBoundInProof_1894 D w δ hap h2 memComplSingletonIff ((arithmeticAllDegreesForm K F w δ h2 hap).2) h A hAevalDistinct_3 hA tailInProof_5
+  have hbound := powBoundInProof_1894 D w δ hap h2 argumentInProof_436 ((arithmeticAllDegreesForm K F w δ h2 hap).2) h A hAevalDistinct_3 hA tailInProof_5
     (maxWronskianRatio D w c) hT hY
   rw [← symbolInProof_6, ← symbolInProof_4] at hbound
-  calc w (equivPermLam_2 D δ c) ^ 2 ≤ ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 2) ^ 2 := pow_le_pow_left' hbound 2
+  calc w (scaledEighthPowerSymbol D δ c) ^ 2 ≤ ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 2) ^ 2 := pow_le_pow_left' hbound 2
     _ = (firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4 := by rw [← pow_mul]
     _ ≤ _ := le_max_right _ _
 
@@ -1467,10 +1467,10 @@ lemma mulIdentity_1173 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Deriv
 
 lemma oneIdentityKeyEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q : Fin 3 × Bool) : maxWronskianRatio D w (subMemSubmodule a ζ q) = maxWronskianRatio D w a := by
+    (q : Fin 3 × Bool) : maxWronskianRatio D w (orientedPairingTuple a ζ q) = maxWronskianRatio D w a := by
   have h1 := oneIdentity_122 w ζ hζ
   have key : ∃ (u : Fin 4 → F) (π : Fin 4 → Fin 4), (∀ k, ∃ i, π i = k) ∧
-      (∀ i, w (u i) = 1) ∧ (∀ i, D (u i) = 0) ∧ subMemSubmodule a ζ q = fun k => u k * a (π k) := by
+      (∀ i, w (u i) = 1) ∧ (∀ i, D (u i) = 0) ∧ orientedPairingTuple a ζ q = fun k => u k * a (π k) := by
     have oneMemPow : ∀ i : Fin 4, w ((fun _ => (1 : F)) i) = 1 := fun _ => map_one w
     have powBoundInProof : ∀ i : Fin 4, D ((fun _ => (1 : F)) i) = 0 := fun _ => D.map_one_eq_zero
     have z1Impl : ∀ i : Fin 4, w (![1, ζ, 1, ζ] i) = 1 := fun i => by
@@ -1480,17 +1480,17 @@ lemma oneIdentityKeyEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Deriv
     obtain ⟨i, s⟩ := q
     fin_cases i <;> cases s
     · exact ⟨_, ![0, 1, 2, 3], by decide, oneMemPow, powBoundInProof, by
-        funext k; fin_cases k <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+        funext k; fin_cases k <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
     · exact ⟨_, ![2, 3, 0, 1], by decide, oneMemPow, powBoundInProof, by
-        funext k; fin_cases k <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+        funext k; fin_cases k <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
     · exact ⟨_, ![0, 2, 1, 3], by decide, oneMemPow, powBoundInProof, by
-        funext k; fin_cases k <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+        funext k; fin_cases k <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
     · exact ⟨_, ![1, 3, 0, 2], by decide, oneMemPow, powBoundInProof, by
-        funext k; fin_cases k <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+        funext k; fin_cases k <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
     · exact ⟨_, ![0, 3, 2, 1], by decide, z1Impl, z2Impl, by
-        funext k; fin_cases k <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+        funext k; fin_cases k <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
     · exact ⟨_, ![2, 1, 0, 3], by decide, z1Impl, z2Impl, by
-        funext k; fin_cases k <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+        funext k; fin_cases k <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
   obtain ⟨u, π, hπ, hu, hValuationEqOne, hc⟩ := key
   refine unfoldLeAntisymmEq_38 w a _ π hπ (oneIdentityMaxIdentityEq w a ζ hζ q) fun i j => ?_
   rw [hc]
@@ -1512,7 +1512,7 @@ lemma powEqEquivPerm_4 {K F : Type} [Field K] [Field F] [Algebra K F] [CharZero 
   · unfold coordinateWronskian eighthPowerDifference; linear_combination (b 1 * b 2) * R - (b 1 * D (b 2)) * hb
 
 lemma nonnegativeLeMax_2 {K F : Type} [Field K] [Field F] [Algebra K F] [CharZero F]
-    {D : Derivation K F F} (w : Valuation F Γ) (b : Fin 4 → F) (hs : SubMatrixRelEqCases D b)
+    {D : Derivation K F F} (w : Valuation F Γ) (b : Fin 4 → F) (hs : EighthPowerSolution D b)
     (he : firstPairValuationRatio w b < 1) : pairedWronskianRatio D w b ≤ max (firstWronskianRatio D w b) (firstPairValuationRatio w b * maxWronskianRatio D w b) := by
   have hn : maxCoordinateValuation w b ≠ 0 := valueNeZero_157 w b hs.ne
   have hn0Impl : 0 < maxCoordinateValuation w b := zero_lt_iff.mpr hn
@@ -1627,25 +1627,25 @@ lemma powBoundInProof_1469 {K F : Type} [Field K] [Field F] [Algebra K F] {D : D
       simp only [mul_assoc, mul_comm, mul_left_comm]
 
 theorem algebraMapIdentity_263 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsHomogeneousSubalgebraCondition 2 w δ → SubMatrixRelEqCases D c →
-      ToMultisetCondition D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
-      w (equivPermLam_2 D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4))
-    (hE0 : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (hp : ¬ firstWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsApproximateDerivation 2 w δ → EighthPowerSolution D c →
+      WronskianValuationBounds D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
+      w (scaledEighthPowerSymbol D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4))
+    (hE0 : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (hp : ¬ firstWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
   have hD : D (algebraMap K F z) = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g
     rw [Nat.cast_ofNat] at this
     rw [show S.δ0 g - S.δ d g - (-φ) * D g = -(S.δ d g - S.δ0 g - φ * D g) by ring,
@@ -1653,60 +1653,60 @@ theorem algebraMapIdentity_263 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
     exact this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
-  have hs : SubMatrixRelEqCases D (subMemSubmodule a (algebraMap K F z) q) := (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a _ h2 S.subgroupEquivIdentity hζ ha q).1
-  have hn : maxCoordinateValuation S.finsuppStrictBound a ≠ 0 := valueNeZero_157 _ a ha.ne
-  have hnc : maxCoordinateValuation S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ≠ 0 := valueNeZero_157 _ _ hs.ne
+  have hs : EighthPowerSolution D (orientedPairingTuple a (algebraMap K F z) q) := (pderivInProof_11 K F D S.baseValuation S.δ0 a _ h2 S.base_isApproximateDerivation hζ ha q).1
+  have hn : maxCoordinateValuation S.baseValuation a ≠ 0 := valueNeZero_157 _ a ha.ne
+  have hnc : maxCoordinateValuation S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ≠ 0 := valueNeZero_157 _ _ hs.ne
   have hxd : xi2 D (S.w d) (S.δ d) a (algebraMap K F z) =
-      maxNonnegative_3 D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) :=
+      maxNonnegative_3 D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) :=
     ((pderivInProof_11 K F D (S.w d) (S.δ d) a _ h2InProof_3 (S.ap d) hζ ha q).2 hInsertNotMem).1
-  have hAlgebraMapNeRatFunc : ∃ q, firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1 := ⟨q, hE0⟩
-  have hch : hAlgebraMapNeRatFunc.choose = q := qIdentity_41 S.finsuppStrictBound a _ hζ ha.eq hn _ _ hAlgebraMapNeRatFunc.choose_spec hE0
-  have hx0 : xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z) =
-      max (firstWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D S.finsuppStrictBound a)
-        (scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q) 2 ^ 2) ^ 2 := by
+  have hAlgebraMapNeRatFunc : ∃ q, firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1 := ⟨q, hE0⟩
+  have hch : hAlgebraMapNeRatFunc.choose = q := qIdentity_41 S.baseValuation a _ hζ ha.eq hn _ _ hAlgebraMapNeRatFunc.choose_spec hE0
+  have hx0 : xi2 D S.baseValuation S.δ0 a (algebraMap K F z) =
+      max (firstWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D S.baseValuation a)
+        (scaledMinorValuationRatio D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q) 2 ^ 2) ^ 2 := by
     unfold xi2; rw [dif_neg hR0Impl, dif_pos hAlgebraMapNeRatFunc, hch]
-  have detFinThree_13 : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1 := xLtY_7 (by
+  have detFinThree_13 : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1 := xLtY_7 (by
     rw [mapDivMaxIdentityEq _ _ H, map_one]; simpa using withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne hE0)
   have hPowIdentity_132 := hInsertNotMem
-  unfold ToMultisetCondition at hPowIdentity_132
+  unfold WronskianValuationBounds at hPowIdentity_132
   rw [if_pos detFinThree_13] at hPowIdentity_132
   obtain ⟨r1, r2⟩ := hPowIdentity_132
-  set c := subMemSubmodule a (algebraMap K F z) q with hCEqAdd
-  set E := firstPairValuationRatio S.finsuppStrictBound c with hBallIdentity_2
-  set P := maxWronskianRatio D S.finsuppStrictBound c with hPdef
+  set c := orientedPairingTuple a (algebraMap K F z) q with hCEqAdd
+  set E := firstPairValuationRatio S.baseValuation c with hBallIdentity_2
+  set P := maxWronskianRatio D S.baseValuation c with hPdef
   have hMulIdentity_505 : Z (E * P) := unfoldMapMul_2 (maxSupNonnegative _ hZImpl _) (supSupNonnegative _ hZImpl _)
-  have hP : maxWronskianRatio D S.finsuppStrictBound a = P := (oneIdentityKeyEq S.finsuppStrictBound a _ hζ hD q).symm
-  have hpn : firstWronskianRatio D S.finsuppStrictBound c = E * P := by
+  have hP : maxWronskianRatio D S.baseValuation a = P := (oneIdentityKeyEq S.baseValuation a _ hζ hD q).symm
+  have hpn : firstWronskianRatio D S.baseValuation c = E * P := by
     refine le_antisymm (xLeY_31 (supNonnegativeSup _ hZImpl _) hMulIdentity_505 ?_) (not_lt.mp hp)
     have := monotoneInProof_35 r1.le
     rwa [mapDivMapPowEq_2 _ _ H, map_mul, mapDivMaxIdentityEq _ _ H, mapDivMapPowEq _ _ H, ← map_mul] at this
-  have hm : scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 c 2 ≤ E * P := by
-    have hmdImpl : scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2 ≤ E * P := by
+  have hm : scaledMinorValuationRatio D S.baseValuation S.δ0 c 2 ≤ E * P := by
+    have hmdImpl : scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2 ≤ E * P := by
       refine xLeY_31 (supNonnegativeSup_2 _ hZImpl _ _ _) hMulIdentity_505 ?_
       have := monotoneInProof_35 r2.le
       rwa [mapDivMapPowEq_3 _ _ H, map_mul, mapDivMaxIdentityEq _ _ H, mapDivMapPowEq _ _ H, ← map_mul] at this
-    have := maxBound_68 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc c hnc
+    have := maxBound_68 S.baseValuation (S.δ d) S.δ0 (-φ) hc c hnc
     rw [hpn, max_self] at this
     exact le_trans this (max_le hmdImpl (mul_le_of_le_one_left zero_le (oneStrictBound_43 _ h2).le))
-  have hN : pairedWronskianRatio D S.finsuppStrictBound c = E * P := by
+  have hN : pairedWronskianRatio D S.baseValuation c = E * P := by
     refine le_antisymm ?_ (hpn ▸ nonnegativeBound_14 _ _)
-    have := nonnegativeLeMax_2 S.finsuppStrictBound c hs hE0
+    have := nonnegativeLeMax_2 S.baseValuation c hs hE0
     rwa [hpn, max_self] at this
   have hE1 : E ≤ 1 := oneBound_480 _ _
   have numInProof_6 : E * P ≤ P := mul_le_of_le_one_left zero_le hE1
-  set T := (pairedWronskianRatio D S.finsuppStrictBound c * P) ^ 2 with hT
-  have hClosedBallMembership : xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z) = T := by
+  set T := (pairedWronskianRatio D S.baseValuation c * P) ^ 2 with hT
+  have hClosedBallMembership : xi2 D S.baseValuation S.δ0 a (algebraMap K F z) = T := by
     rw [hx0, hP, hpn, hT, hN]
     congr 1
     apply max_eq_left
-    calc scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 c 2 ^ 2 ≤ (E * P) ^ 2 := pow_le_pow_left₀ zero_le hm 2
+    calc scaledMinorValuationRatio D S.baseValuation S.δ0 c 2 ^ 2 ≤ (E * P) ^ 2 := pow_le_pow_left₀ zero_le hm 2
       _ = (E * P) * (E * P) := sq _
       _ ≤ E * P * P := mul_le_mul' le_rfl numInProof_6
   have hPowEqBy_391 : (E * P) ^ 4 ≤ T := by
     rw [hT, hN]
     calc (E * P) ^ 4 = ((E * P) * (E * P)) ^ 2 := by rw [← sq, ← pow_mul]
       _ ≤ (E * P * P) ^ 2 := pow_le_pow_left₀ zero_le (mul_le_mul' le_rfl numInProof_6) 2
-  have hpos : weightedWronskianRatio D S.finsuppStrictBound c ≤ T := le_trans (powBoundInProof_1469 S.finsuppStrictBound c hnc) hPowEqBy_391
+  have hpos : weightedWronskianRatio D S.baseValuation c ≤ T := le_trans (powBoundInProof_1469 S.baseValuation c hnc) hPowEqBy_391
   have hA : L (max ((pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2) (weightedWronskianRatio D (S.w d) c)) = L T := by
     rw [maxIdentity_118, map_pow, map_mul, nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, mapDivMapMulEq _ _ H, ← map_mul, ← map_pow,
       ← maxIdentity_118, max_eq_left hpos]
@@ -1715,7 +1715,7 @@ theorem algebraMapIdentity_263 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
   unfold maxNonnegative_3
   split_ifs with hPowIdentity_156
   · have hb := hB (S.w d) (S.δ d) c h2InProof_3 (S.ap d) hs hInsertNotMem detFinThree_13 hPowIdentity_156
-    have hb' : L (S.w d (equivPermLam_2 D (S.δ d) c) ^ 2) ≤ L T := by
+    have hb' : L (S.w d (scaledEighthPowerSymbol D (S.δ d) c) ^ 2) ≤ L T := by
       have := monotoneInProof_35 hb
       have e4 : L ((firstPairValuationRatio (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 4) = L ((E * P) ^ 4) := by
         rw [map_pow, map_pow, map_mul, map_mul, mapDivMaxIdentityEq _ _ H, mapDivMapPowEq _ _ H]
@@ -1911,10 +1911,10 @@ lemma powIdentity_729 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriva
     (δ : F → F) (a : Fin 4 → F) (b G : F) (hb : b = a 1 / a 3) (h1 : a 1 ≠ 0) (h3 : a 3 ≠ 0)
     (hg : eighthPowerDifference a / a 3 ^ 8 = b ^ 8 * G) (hG0Impl : G ≠ 0) (hDb0 : D b ≠ 0)
     (hplImpl : coordinateWronskian D a 3 1 = D b * a 3 ^ 2) (ofMulPow_2 : (2 : F) ≠ 0) :
-    equivPermLam_2 D δ a * (2 * a 1 ^ 6) =
+    scaledEighthPowerSymbol D δ a * (2 * a 1 ^ 6) =
       a 3 ^ 6 * D b ^ 2 * (δ (b ^ 8 * G) - δ b * D (b ^ 8 * G) / D b) := by
   have hSubEqMvPolynomial : eighthPowerDifference a = b ^ 8 * G * a 3 ^ 8 := by rw [← hg]; field_simp
-  unfold equivPermLam_2 lam symbol
+  unfold scaledEighthPowerSymbol lam symbol
   rw [hg, ← hb, hSubEqMvPolynomial, hplImpl]
   generalize δ (b ^ 8 * G) = u
   generalize δ b = v
@@ -1930,17 +1930,17 @@ lemma valueNeZero_349 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F
 
 lemma powBoundInProof_1142 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F)
-    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hs : SubMatrixRelEqCases D a) (hem : firstPairValuationRatio w a < 1)
+    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hs : EighthPowerSolution D a) (hem : firstPairValuationRatio w a < 1)
     (hpn : firstWronskianRatio D w a < firstPairValuationRatio w a * maxWronskianRatio D w a) (hmn : firstPairValuationRatio w a * maxWronskianRatio D w a ≤ scaledMinorValuationRatio D w δ a 2)
     (hnb : eighthPowerGapRatio w a < firstPairValuationRatio w a ^ 8) :
-    (firstPairValuationRatio w a * maxWronskianRatio D w a) ^ 2 ≤ w (equivPermLam_2 D δ a) := by
+    (firstPairValuationRatio w a * maxWronskianRatio D w a) ^ 2 ≤ w (scaledEighthPowerSymbol D δ a) := by
   have hn : maxCoordinateValuation w a ≠ 0 := valueNeZero_157 w a hs.ne
   obtain ⟨-, h1l, hN2, hPowBound_4⟩ := maxUnfoldLt w a hs.eq hn hem
   have h01Impl := neOfLtUnfoldEq w a hnb
   have hNeInProof : ∀ i, a i ≠ 0 := hs.ne
   have hm0 : 0 < w (a 1) := zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr (hNeInProof 1))
-  have memComplSingletonIff : w 2 ≠ 0 := (Valuation.ne_zero_iff _).mpr (valueNeZero_349 (K := K))
-  have h2p : 0 < w 2 := zero_lt_iff.mpr memComplSingletonIff
+  have argumentInProof_436 : w 2 ≠ 0 := (Valuation.ne_zero_iff _).mpr (valueNeZero_349 (K := K))
+  have h2p : 0 < w 2 := zero_lt_iff.mpr argumentInProof_436
   have hm : ∀ g h, w (δ (g * h) - g * δ h - h * δ g) ≤ w 2 * (w g * w h) := fun g h => by
     have := hap.mul g h; rwa [Nat.cast_ofNat] at this
   obtain ⟨N, hNdImpl⟩ : ∃ N, N = maxCoordinateValuation w a := ⟨_, rfl⟩
@@ -1963,9 +1963,9 @@ lemma powBoundInProof_1142 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [
     subst hNdImpl hmdImpl; exact powIdentity_450 D w a hs.eq hn h01Impl h1l hm0 hN2 hPowBound_4 hp
   obtain ⟨P, hNatDegreeLeN⟩ : ∃ P, P = maxWronskianRatio D w a * N ^ 2 := ⟨_, rfl⟩
   rw [← hNatDegreeLeN] at hp hPowIdentity_267
-  have hValueNeZero_27 : maxWronskianRatio D w a ≠ 0 := valueNeZero_266 w a hs
+  have argumentInProof_433 : maxWronskianRatio D w a ≠ 0 := valueNeZero_266 w a hs
   have hPp : 0 < P := by
-    rw [hNatDegreeLeN]; exact zero_lt_iff.mpr (mul_ne_zero hValueNeZero_27 (pow_ne_zero _ hn))
+    rw [hNatDegreeLeN]; exact zero_lt_iff.mpr (mul_ne_zero argumentInProof_433 (pow_ne_zero _ hn))
 
   have hmi : m * P ≤ w 4 * w (deletedCoordinateMinor D a (δ ∘ a) 2) := by
     have := mul_le_mul_left hmn (N ^ 3)
@@ -2011,7 +2011,7 @@ lemma powBoundInProof_1142 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [
   have hAddEqSubringIdentity : w (D b) = maxWronskianRatio D w a := by
     rw [hDb, Valuation.map_div, map_pow, hPowBound_4, hPowIdentity_267, hNatDegreeLeN,
       mul_div_cancel_right₀ _ (pow_ne_zero _ hn)]
-  have hDb0 : D b ≠ 0 := fun h => hValueNeZero_27 (by rw [← hAddEqSubringIdentity, h, map_zero])
+  have hDb0 : D b ≠ 0 := fun h => argumentInProof_433 (by rw [← hAddEqSubringIdentity, h, map_zero])
 
   have he : w (δ (a 0) - A * δ (a 1) - a 1 * δ A) ≤ w 2 * m := by
     have := hm A (a 1)
@@ -2067,7 +2067,7 @@ lemma powBoundInProof_1142 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [
       _ = _ := (mul_assoc _ _ _).symm
   have hPowEqBy_743 : w 2 ≤ w (8 * A ^ 7 * (δ A * D b - δ b * D A) / D b) := by
     rw [Valuation.map_div, map_mul, map_mul, map_pow, hMem_22, one_pow, mul_one, hAddEqSubringIdentity,
-      le_div_iff₀ (zero_lt_iff.mpr hValueNeZero_27)]
+      le_div_iff₀ (zero_lt_iff.mpr argumentInProof_433)]
     exact hk
   have hQ : w 2 ≤ w (δ (A ^ 8 - 1) - δ b * D (A ^ 8 - 1) / D b) := by
     rw [hPowIdentity_317, Valuation.map_add_eq_of_lt_left]
@@ -2110,7 +2110,7 @@ lemma powBoundInProof_1142 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [
   simp only [map_mul, map_pow] at hw
   rw [hPowBound_4, hAddEqSubringIdentity, ← hmdImpl] at hw
   rw [hembImpl]
-  refine xLeY_22 (mul_ne_zero memComplSingletonIff (pow_ne_zero 6 hm0.ne')) ?_
+  refine xLeY_22 (mul_ne_zero argumentInProof_436 (pow_ne_zero 6 hm0.ne')) ?_
   rw [hw]
   calc (w b * maxWronskianRatio D w a) ^ 2 * (w 2 * m ^ 6) = N ^ 6 * maxWronskianRatio D w a ^ 2 * (w b ^ 8 * w 2) := by
         rw [← isIntegralAdjoin_72, mul_pow, mul_pow, show w b ^ 8 = w b ^ 2 * w b ^ 6 by rw [← pow_add]]
@@ -2118,7 +2118,7 @@ lemma powBoundInProof_1142 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [
     _ ≤ _ := mul_le_mul_right hY _
 
 lemma nonnegativeLeMax_3 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (w : Valuation F Γ) (a : Fin 4 → F) (hs : SubMatrixRelEqCases D a)
+    (D : Derivation K F F) (w : Valuation F Γ) (a : Fin 4 → F) (hs : EighthPowerSolution D a)
     (hem : firstPairValuationRatio w a < 1) : pairedWronskianRatio D w a ≤ max (firstWronskianRatio D w a) (firstPairValuationRatio w a ^ 7 * maxWronskianRatio D w a) := by
   have hn := valueNeZero_157 w a hs.ne
   obtain ⟨-, -, hN2, -⟩ := maxUnfoldLt w a hs.eq hn hem
@@ -2175,25 +2175,25 @@ lemma powIdentity_881 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriva
 
 lemma mulIdentity_1006 {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) (q : Fin 3 × Bool) :
     ∃ π : Fin 4 → Fin 4, Function.Surjective π ∧ ∃ u : Fin 4 → F, (∀ i, u i = 1 ∨ u i = ζ) ∧
-      ∀ i, subMemSubmodule a ζ q i = u i * a (π i) := by
+      ∀ i, orientedPairingTuple a ζ q i = u i * a (π i) := by
   obtain ⟨i, s⟩ := q
   fin_cases i <;> cases s
   · exact ⟨![0, 1, 2, 3], by decide, ![1, 1, 1, 1], fun i => by fin_cases i <;> simp,
-      fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+      fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
   · exact ⟨![2, 3, 0, 1], by decide, ![1, 1, 1, 1], fun i => by fin_cases i <;> simp,
-      fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+      fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨![0, 2, 1, 3], by decide, ![1, 1, 1, 1], fun i => by fin_cases i <;> simp,
-      fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+      fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
   · exact ⟨![1, 3, 0, 2], by decide, ![1, 1, 1, 1], fun i => by fin_cases i <;> simp,
-      fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+      fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨![0, 3, 2, 1], by decide, ![1, ζ, 1, ζ], fun i => by fin_cases i <;> simp,
-      fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+      fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
   · exact ⟨![2, 1, 0, 3], by decide, ![1, ζ, 1, ζ], fun i => by fin_cases i <;> simp,
-      fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+      fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
 
 lemma mulIdentityMapOneEq_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q : Fin 3 × Bool) : maxWronskianRatio D w (subMemSubmodule a ζ q) = maxWronskianRatio D w a := by
+    (q : Fin 3 × Bool) : maxWronskianRatio D w (orientedPairingTuple a ζ q) = maxWronskianRatio D w a := by
   obtain ⟨π, hπ, u, hu, hc⟩ := mulIdentity_1006 a ζ q
   have hw : ∀ i, w (u i) = 1 := fun i => by
     rcases hu i with h | h
@@ -2203,9 +2203,9 @@ lemma mulIdentityMapOneEq_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : 
     rcases hu i with h | h
     · rw [h]; exact D.map_one_eq_zero
     · rw [h]; exact hD
-  have hplImpl : ∀ i j, w (coordinateWronskian D (subMemSubmodule a ζ q) i j) = w (coordinateWronskian D a (π i) (π j)) := by
+  have hplImpl : ∀ i j, w (coordinateWronskian D (orientedPairingTuple a ζ q) i j) = w (coordinateWronskian D a (π i) (π j)) := by
     intro i j
-    have e : coordinateWronskian D (subMemSubmodule a ζ q) i j = u i * u j * coordinateWronskian D a (π i) (π j) := by
+    have e : coordinateWronskian D (orientedPairingTuple a ζ q) i j = u i * u j * coordinateWronskian D a (π i) (π j) := by
       unfold coordinateWronskian; rw [hc i, hc j, Derivation.leibniz, Derivation.leibniz, hValuationEqOne i, hValuationEqOne j]
       simp only [smul_eq_mul]; ring
     rw [e, map_mul, map_mul, hw, hw, one_mul, one_mul]
@@ -2219,17 +2219,17 @@ lemma mulIdentityMapOneEq_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : 
   · exact Finset.sup_le fun r _ => by
       obtain ⟨i, hi⟩ := hπ r.1
       obtain ⟨j, hj⟩ := hπ r.2
-      have : w (coordinateWronskian D a r.1 r.2) = w (coordinateWronskian D (subMemSubmodule a ζ q) i j) := by rw [hplImpl, hi, hj]
+      have : w (coordinateWronskian D a r.1 r.2) = w (coordinateWronskian D (orientedPairingTuple a ζ q) i j) := by rw [hplImpl, hi, hj]
       rw [this]
-      exact Finset.le_sup (f := fun r : Fin 4 × Fin 4 => w (coordinateWronskian D (subMemSubmodule a ζ q) r.1 r.2))
+      exact Finset.le_sup (f := fun r : Fin 4 × Fin 4 => w (coordinateWronskian D (orientedPairingTuple a ζ q) r.1 r.2))
         (Finset.mem_univ (i, j))
 
 lemma xLeY_20 {x y : Γ} (hx : Z x) (hy : Z y) (h : L x ≤ L y) : x ≤ y := by
   by_contra h'
   exact absurd h (not_le.mpr (withZeroRecZeroCoeLt hy hx (not_le.mp h')))
 
-lemma maxMonotone {F : Type} [Field F] (finsuppStrictBound w' : Valuation F Γ) (hZImpl : ∀ g, Z (finsuppStrictBound g))
-    (H : ∀ g, L (w' g) = L (finsuppStrictBound g)) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w' δ) : IsHomogeneousSubalgebraCondition 2 finsuppStrictBound δ where
+lemma maxMonotone {F : Type} [Field F] (argumentInProof_399 w' : Valuation F Γ) (hZImpl : ∀ g, Z (argumentInProof_399 g))
+    (H : ∀ g, L (w' g) = L (argumentInProof_399 g)) (δ : F → F) (hap : IsApproximateDerivation 2 w' δ) : IsApproximateDerivation 2 argumentInProof_399 δ where
   add g h := xLeY_20 (hZImpl _) (unfoldMapMul_2 (hZImpl _) (maxInProof_69 (hZImpl _) (hZImpl _))) (by
     have := monotoneInProof_35 (hap.add g h); simp only [map_mul, maxIdentity_118, H] at this
     simpa only [map_mul, maxIdentity_118] using this)
@@ -2241,71 +2241,71 @@ lemma maxMonotone {F : Type} [Field F] (finsuppStrictBound w' : Valuation F Γ) 
     simpa only [map_mul] using this)
 
 theorem algebraMapIdentity_292 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsHomogeneousSubalgebraCondition 2 w δ → SubMatrixRelEqCases D c →
-      ToMultisetCondition D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
-      w (equivPermLam_2 D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4))
-    (hE0 : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (hp : firstWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsApproximateDerivation 2 w δ → EighthPowerSolution D c →
+      WronskianValuationBounds D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
+      w (scaledEighthPowerSymbol D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4))
+    (hE0 : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (hp : firstWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   obtain ⟨ζ, tgInProof⟩ : ∃ ζ, ζ = algebraMap K F z := ⟨_, rfl⟩
   rw [← tgInProof] at hR0Impl hInsertNotMem hE0 hp ⊢
   have hζ : ζ ^ 8 = -1 := by rw [tgInProof, ← map_pow, hz, map_neg, map_one]
   have hD : D ζ = 0 := by rw [tgInProof]; exact D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
-  have hc' : ∀ g, S.finsuppStrictBound (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := by
+  have hc' : ∀ g, S.baseValuation (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.baseValuation 2 * S.baseValuation g := by
     intro g
     rw [show S.δ0 g - S.δ d g - (-φ) * D g = -(S.δ d g - S.δ0 g - φ * D g) by ring,
       Valuation.map_neg]
     exact hc g
-  have hscImpl : SubMatrixRelEqCases D (subMemSubmodule a ζ q) := (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a ζ h2 S.subgroupEquivIdentity hζ ha q).1
-  have hxd : xi2 D (S.w d) (S.δ d) a ζ = maxNonnegative_3 D (S.w d) (S.δ d) (subMemSubmodule a ζ q) :=
+  have hscImpl : EighthPowerSolution D (orientedPairingTuple a ζ q) := (pderivInProof_11 K F D S.baseValuation S.δ0 a ζ h2 S.base_isApproximateDerivation hζ ha q).1
+  have hxd : xi2 D (S.w d) (S.δ d) a ζ = maxNonnegative_3 D (S.w d) (S.δ d) (orientedPairingTuple a ζ q) :=
     ((pderivInProof_11 K F D (S.w d) (S.δ d) a ζ h2InProof_3 (S.ap d) hζ ha q).2 hInsertNotMem).1
-  have hAlgebraMapNeRatFunc : ∃ q', firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a ζ q') < 1 := ⟨q, hE0⟩
-  have hx0 : xi2 D S.finsuppStrictBound S.δ0 a ζ =
-      max (firstWronskianRatio D S.finsuppStrictBound (subMemSubmodule a ζ q) * maxWronskianRatio D S.finsuppStrictBound a) (scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 (subMemSubmodule a ζ q) 2 ^ 2) ^ 2 := by
+  have hAlgebraMapNeRatFunc : ∃ q', firstPairValuationRatio S.baseValuation (orientedPairingTuple a ζ q') < 1 := ⟨q, hE0⟩
+  have hx0 : xi2 D S.baseValuation S.δ0 a ζ =
+      max (firstWronskianRatio D S.baseValuation (orientedPairingTuple a ζ q) * maxWronskianRatio D S.baseValuation a) (scaledMinorValuationRatio D S.baseValuation S.δ0 (orientedPairingTuple a ζ q) 2 ^ 2) ^ 2 := by
     unfold xi2
     rw [dif_neg hR0Impl, dif_pos hAlgebraMapNeRatFunc,
-      qIdentity_41 S.finsuppStrictBound a ζ hζ ha.eq (valueNeZero_157 _ a ha.ne) _ _ hAlgebraMapNeRatFunc.choose_spec hE0]
-  have hDetFinThree_39 : ¬ ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a ζ q) := fun h => hR0Impl ⟨q, h⟩
-  rw [hxd, hx0, ← mulIdentityMapOneEq_2 D S.finsuppStrictBound a ζ hζ hD q]
-  generalize subMemSubmodule a ζ q = c at hscImpl hInsertNotMem hE0 hp hDetFinThree_39 ⊢
-  have hn0Impl : maxCoordinateValuation S.finsuppStrictBound c ≠ 0 := valueNeZero_157 _ c hscImpl.ne
+      qIdentity_41 S.baseValuation a ζ hζ ha.eq (valueNeZero_157 _ a ha.ne) _ _ hAlgebraMapNeRatFunc.choose_spec hE0]
+  have hDetFinThree_39 : ¬ WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a ζ q) := fun h => hR0Impl ⟨q, h⟩
+  rw [hxd, hx0, ← mulIdentityMapOneEq_2 D S.baseValuation a ζ hζ hD q]
+  generalize orientedPairingTuple a ζ q = c at hscImpl hInsertNotMem hE0 hp hDetFinThree_39 ⊢
+  have hn0Impl : maxCoordinateValuation S.baseValuation c ≠ 0 := valueNeZero_157 _ c hscImpl.ne
   have hLeAntisymmIdentity_6 : firstPairValuationRatio (S.w d) c < 1 := xLtY_7 (by
     rw [mapDivMaxIdentityEq _ _ H, map_one]; simpa using withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne hE0)
-  have hEmNeZero : firstPairValuationRatio S.finsuppStrictBound c ≠ 0 := by
+  have hEmNeZero : firstPairValuationRatio S.baseValuation c ≠ 0 := by
     unfold firstPairValuationRatio
     refine div_ne_zero (ne_of_gt (lt_of_lt_of_le ?_ (le_max_left _ _))) hn0Impl
     exact zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr (hscImpl.ne 0))
-  have hValueNeZero_27 : maxWronskianRatio D S.finsuppStrictBound c ≠ 0 := valueNeZero_266 _ c hscImpl
-  have hee : 0 < firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c := zero_lt_iff.mpr (mul_ne_zero hEmNeZero hValueNeZero_27)
-  have h8Impl := oneStrictBound_43 S.finsuppStrictBound h2
-  have hmn0 : firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c ≤ scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 c 2 := by
-    have := hDetFinThree_39; unfold ToMultisetCondition at this; rw [if_pos hE0, not_and_or, not_lt, not_lt] at this
+  have argumentInProof_433 : maxWronskianRatio D S.baseValuation c ≠ 0 := valueNeZero_266 _ c hscImpl
+  have hee : 0 < firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c := zero_lt_iff.mpr (mul_ne_zero hEmNeZero argumentInProof_433)
+  have h8Impl := oneStrictBound_43 S.baseValuation h2
+  have hmn0 : firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c ≤ scaledMinorValuationRatio D S.baseValuation S.δ0 c 2 := by
+    have := hDetFinThree_39; unfold WronskianValuationBounds at this; rw [if_pos hE0, not_and_or, not_lt, not_lt] at this
     rcases this with h | h
     · exact absurd hp (not_lt.mpr h)
     · exact h
-  have e1 := maxBound_68 S.finsuppStrictBound S.δ0 (S.δ d) φ hc c hn0Impl
-  have e2 := maxBound_68 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc' c hn0Impl
+  have e1 := maxBound_68 S.baseValuation S.δ0 (S.δ d) φ hc c hn0Impl
+  have e2 := maxBound_68 S.baseValuation (S.δ d) S.δ0 (-φ) hc' c hn0Impl
   rw [max_eq_left hp.le] at e1 e2
-  have hMulEqBy_105 : scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2 ≤ firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c := by
-    have hr := hInsertNotMem; unfold ToMultisetCondition at hr; rw [if_pos hLeAntisymmIdentity_6] at hr
+  have hMulEqBy_105 : scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2 ≤ firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c := by
+    have hr := hInsertNotMem; unfold WronskianValuationBounds at hr; rw [if_pos hLeAntisymmIdentity_6] at hr
     apply xLeY_20 (supNonnegativeSup_2 _ hZImpl _ _ _) (unfoldMapMul_2 (maxSupNonnegative _ hZImpl _) (supSupNonnegative _ hZImpl _))
     have := monotoneInProof_35 hr.2.le
     rwa [mapDivMapPowEq_3 _ _ H, map_mul, mapDivMaxIdentityEq _ _ H, mapDivMapPowEq _ _ H, ← map_mul] at this
-  have hMulIdentity_384 : scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 c 2 = firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c :=
+  have hMulIdentity_384 : scaledMinorValuationRatio D S.baseValuation S.δ0 c 2 = firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c :=
     le_antisymm (le_trans e2 (max_le hMulEqBy_105 (mul_le_of_le_one_left zero_le h8Impl.le))) hmn0
-  have hmn' : firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c ≤ scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2 := by
+  have hmn' : firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c ≤ scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2 := by
     rcases le_max_iff.mp (le_trans hmn0 e2) with h | h
     · exact h
     · exact absurd (lt_of_le_of_lt h (mul_lt_of_lt_one_left hee h8Impl)) (lt_irrefl _)
@@ -2313,58 +2313,58 @@ theorem algebraMapIdentity_292 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
   apply withZeroRecZeroCoeEq_3
   have hsq : ∀ x y : Γ, max x y ^ 2 = max (x ^ 2) (y ^ 2) := fun x y =>
     (show Monotone (fun t : Γ => t ^ 2) from fun s t h => pow_le_pow_left₀ zero_le h 2).map_max
-  have h4 : S.finsuppStrictBound 4 ≤ 1 := by
+  have h4 : S.baseValuation 4 ≤ 1 := by
     rw [show (4 : F) = 2 * 2 by norm_num, map_mul]; exact mul_le_one' h2.le h2.le
-  have hnn := nonnegativeLeMax_3 D S.finsuppStrictBound c hscImpl hE0
-  have hpos := powBoundInProof_1265 D S.finsuppStrictBound c
-  have hAlgebraMapEqBy_3 : Z (weightedWronskianRatio D S.finsuppStrictBound c) :=
+  have hnn := nonnegativeLeMax_3 D S.baseValuation c hscImpl hE0
+  have hpos := powBoundInProof_1265 D S.baseValuation c
+  have hAlgebraMapEqBy_3 : Z (weightedWronskianRatio D S.baseValuation c) :=
     divEqMulInvSucc (unfoldMapMul_2 (succPowSucc_15 (supSupNonnegative _ hZImpl _) 4) (succPowSucc_15 (supNonnegative _ hZImpl _) 2))
       (unfoldMapMul_2 (succPowSucc_15 (maxSupNonnegative _ hZImpl _) 4) (maxInProof_69 (supNonnegative _ hZImpl _) (unfoldMapMul_2 (hZImpl 4) (succPowSucc_15 (maxSupNonnegative _ hZImpl _) 8))))
-  obtain ⟨X, hX⟩ : ∃ X, X = max (firstWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ((firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2) :=
+  obtain ⟨X, hX⟩ : ∃ X, X = max (firstWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ((firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2) :=
     ⟨_, rfl⟩
   rw [← hX]
-  have hNonnegativeEqBy_2 : (pairedWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2 ≤ X ^ 2 := by
+  have hNonnegativeEqBy_2 : (pairedWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2 ≤ X ^ 2 := by
     apply pow_le_pow_left₀ zero_le
     rw [hX]
     rcases le_max_iff.mp hnn with h | h
     · exact le_max_of_le_left (mul_le_mul_left h _)
     · refine le_max_of_le_right (le_trans (mul_le_mul_left h _) ?_)
-      calc firstPairValuationRatio S.finsuppStrictBound c ^ 7 * maxWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c
-          = firstPairValuationRatio S.finsuppStrictBound c ^ 5 * (firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2 := by
-            rw [mul_pow, show firstPairValuationRatio S.finsuppStrictBound c ^ 7 = firstPairValuationRatio S.finsuppStrictBound c ^ 5 * firstPairValuationRatio S.finsuppStrictBound c ^ 2 by rw [← pow_add],
-              sq (maxWronskianRatio D S.finsuppStrictBound c)]
+      calc firstPairValuationRatio S.baseValuation c ^ 7 * maxWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c
+          = firstPairValuationRatio S.baseValuation c ^ 5 * (firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2 := by
+            rw [mul_pow, show firstPairValuationRatio S.baseValuation c ^ 7 = firstPairValuationRatio S.baseValuation c ^ 5 * firstPairValuationRatio S.baseValuation c ^ 2 by rw [← pow_add],
+              sq (maxWronskianRatio D S.baseValuation c)]
             simp only [mul_assoc]
-        _ ≤ 1 * (firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2 :=
+        _ ≤ 1 * (firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2 :=
             mul_le_mul_left (pow_le_one₀ zero_le (oneBound_480 _ _)) _
         _ = _ := one_mul _
-  have hPowEqBy_388 : (firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 4 ≤ X ^ 2 := by
+  have hPowEqBy_388 : (firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 4 ≤ X ^ 2 := by
     rw [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul]
     exact pow_le_pow_left₀ zero_le (by rw [hX]; exact le_max_right _ _) 2
-  have hMulEqBy_97 : (firstWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2 ≤ (pairedWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2 :=
+  have hMulEqBy_97 : (firstWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2 ≤ (pairedWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2 :=
     pow_le_pow_left₀ zero_le (mul_le_mul_left (nonnegativeBound_14 _ _) _) 2
-  have hX2 : X ^ 2 = max ((firstWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2) ((firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 4) := by
+  have hX2 : X ^ 2 = max ((firstWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2) ((firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 4) := by
     rw [hX, hsq, ← pow_mul]
-  have hPowIdentity_883 : eighthPowerGapRatio S.finsuppStrictBound c < firstPairValuationRatio S.finsuppStrictBound c ^ 8 → eighthPowerGapRatio (S.w d) c < firstPairValuationRatio (S.w d) c ^ 8 := fun h =>
+  have hPowIdentity_883 : eighthPowerGapRatio S.baseValuation c < firstPairValuationRatio S.baseValuation c ^ 8 → eighthPowerGapRatio (S.w d) c < firstPairValuationRatio (S.w d) c ^ 8 := fun h =>
     xLtY_7 (by
       rw [mapDivMapPowEq_4 _ _ H, map_pow, mapDivMaxIdentityEq _ _ H, ← map_pow]
       exact withZeroRecZeroCoeLt (supNonnegative _ hZImpl _) (succPowSucc_15 (maxSupNonnegative _ hZImpl _) 8) h)
-  have hPowIdentity_786 : ¬ eighthPowerGapRatio S.finsuppStrictBound c < firstPairValuationRatio S.finsuppStrictBound c ^ 8 → weightedWronskianRatio D S.finsuppStrictBound c = (firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 4 :=
-    fun h => powIdentity_881 D S.finsuppStrictBound c h4 hEmNeZero
+  have hPowIdentity_786 : ¬ eighthPowerGapRatio S.baseValuation c < firstPairValuationRatio S.baseValuation c ^ 8 → weightedWronskianRatio D S.baseValuation c = (firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 4 :=
+    fun h => powIdentity_881 D S.baseValuation c h4 hEmNeZero
       (le_antisymm (powBoundInProof_956 _ _) (not_lt.mp h))
   unfold maxNonnegative_3
   by_cases hPowIdentity_156 : eighthPowerGapRatio (S.w d) c < firstPairValuationRatio (S.w d) c ^ 8
   · rw [if_pos hPowIdentity_156]
     have hL : L (max (max ((pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2) (weightedWronskianRatio D (S.w d) c))
-        (S.w d (equivPermLam_2 D (S.δ d) c) ^ 2)) = L (max (max ((pairedWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2)
-          (weightedWronskianRatio D S.finsuppStrictBound c)) (S.finsuppStrictBound (equivPermLam_2 D (S.δ d) c) ^ 2)) := by
+        (S.w d (scaledEighthPowerSymbol D (S.δ d) c) ^ 2)) = L (max (max ((pairedWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2)
+          (weightedWronskianRatio D S.baseValuation c)) (S.baseValuation (scaledEighthPowerSymbol D (S.δ d) c) ^ 2)) := by
       simp only [maxIdentity_118, map_pow, map_mul, nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, mapDivMapMulEq _ _ H, H]
     rw [hL]
     congr 1
-    have hupImpl : S.finsuppStrictBound (equivPermLam_2 D (S.δ d) c) ^ 2 ≤
-        max (max ((pairedWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2) (weightedWronskianRatio D S.finsuppStrictBound c))
-          ((firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 4) := by
+    have hupImpl : S.baseValuation (scaledEighthPowerSymbol D (S.δ d) c) ^ 2 ≤
+        max (max ((pairedWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2) (weightedWronskianRatio D S.baseValuation c))
+          ((firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 4) := by
       have hb := hB (S.w d) (S.δ d) c h2InProof_3 (S.ap d) hscImpl hInsertNotMem hLeAntisymmIdentity_6 hPowIdentity_156
-      apply xLeY_20 (succPowSucc_15 (hZImpl _) 2) (maxInProof_69 (maxInProof_69 (succPowSucc_15 (unfoldMapMul_2 (nonnegativeInProof_8 _ hZImpl _)
+      apply xLeY_20 (succPowSucc_15 (hZImpl _) 2) (maxInProof_69 (maxInProof_69 (succPowSucc_15 (unfoldMapMul_2 (Z_pairedWronskianRatio _ hZImpl _)
         (supSupNonnegative _ hZImpl _)) 2) hAlgebraMapEqBy_3) (succPowSucc_15 (unfoldMapMul_2 (maxSupNonnegative _ hZImpl _) (supSupNonnegative _ hZImpl _)) 4))
       have := monotoneInProof_35 hb
       simp only [maxIdentity_118, map_pow, map_mul, nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, mapDivMapMulEq _ _ H, mapDivMaxIdentityEq _ _ H,
@@ -2375,17 +2375,17 @@ theorem algebraMapIdentity_292 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
         (hupImpl.trans (max_le (max_le hNonnegativeEqBy_2 (hpos.trans hPowEqBy_388)) hPowEqBy_388))
     · rw [hX2]
       refine max_le (hMulEqBy_97.trans (le_trans (le_max_left _ _) (le_max_left _ _))) ?_
-      by_cases hNbNonneg : eighthPowerGapRatio S.finsuppStrictBound c < firstPairValuationRatio S.finsuppStrictBound c ^ 8
-      · have hlowImpl := powBoundInProof_1142 D S.finsuppStrictBound (S.δ d) c arithmeticAllDegreesForm h2
-          (maxMonotone S.finsuppStrictBound (S.w d) hZImpl H (S.δ d) (S.ap d)) hscImpl hE0 hp hmn' hNbNonneg
+      by_cases hNbNonneg : eighthPowerGapRatio S.baseValuation c < firstPairValuationRatio S.baseValuation c ^ 8
+      · have hlowImpl := powBoundInProof_1142 D S.baseValuation (S.δ d) c arithmeticAllDegreesForm h2
+          (maxMonotone S.baseValuation (S.w d) hZImpl H (S.δ d) (S.ap d)) hscImpl hE0 hp hmn' hNbNonneg
         refine le_trans ?_ (le_max_right _ _)
         rw [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul]
         exact pow_le_pow_left₀ zero_le hlowImpl 2
       · rw [← hPowIdentity_786 hNbNonneg]; exact le_trans (le_max_right _ _) (le_max_left _ _)
   · rw [if_neg hPowIdentity_156]
-    have hNbNonneg : ¬ eighthPowerGapRatio S.finsuppStrictBound c < firstPairValuationRatio S.finsuppStrictBound c ^ 8 := fun h => hPowIdentity_156 (hPowIdentity_883 h)
+    have hNbNonneg : ¬ eighthPowerGapRatio S.baseValuation c < firstPairValuationRatio S.baseValuation c ^ 8 := fun h => hPowIdentity_156 (hPowIdentity_883 h)
     have hL : L (max (max ((pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2) (weightedWronskianRatio D (S.w d) c)) 0) =
-        L (max (max ((pairedWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2) (weightedWronskianRatio D S.finsuppStrictBound c)) 0) := by
+        L (max (max ((pairedWronskianRatio D S.baseValuation c * maxWronskianRatio D S.baseValuation c) ^ 2) (weightedWronskianRatio D S.baseValuation c)) 0) := by
       simp only [maxIdentity_118, map_pow, map_mul, nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, mapDivMapMulEq _ _ H, map_zero]
     rw [hL]
     congr 1
@@ -2435,7 +2435,7 @@ lemma mulIdentity_997 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Deriva
 lemma surjectiveEqMul_2 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
     (q : Fin 3 × Bool) : ∃ (s : Fin 4 → F) (π : Fin 4 → Fin 4), Function.Surjective π ∧
-      (∀ i, w (s i) = 1) ∧ (∀ i, D (s i) = 0) ∧ subMemSubmodule a ζ q = fun i => s i * a (π i) := by
+      (∀ i, w (s i) = 1) ∧ (∀ i, D (s i) = 0) ∧ orientedPairingTuple a ζ q = fun i => s i * a (π i) := by
   have h1 := oneIdentity_122 w ζ hζ
   have hu : ∀ i, w (![1, ζ, 1, ζ] i) = 1 := by intro i; fin_cases i <;> simp [h1]
   have hd : ∀ i, D (![1, ζ, 1, ζ] i) = 0 := by intro i; fin_cases i <;> simp [hD]
@@ -2444,25 +2444,25 @@ lemma surjectiveEqMul_2 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Deri
   obtain ⟨i, s⟩ := q
   fin_cases i <;> cases s
   · exact ⟨_, ![0, 1, 2, 3], by decide, hu1, hd1Impl, by
-      funext j; fin_cases j <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+      funext j; fin_cases j <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
   · exact ⟨_, ![2, 3, 0, 1], by decide, hu1, hd1Impl, by
-      funext j; fin_cases j <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+      funext j; fin_cases j <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨_, ![0, 2, 1, 3], by decide, hu1, hd1Impl, by
-      funext j; fin_cases j <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+      funext j; fin_cases j <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
   · exact ⟨_, ![1, 3, 0, 2], by decide, hu1, hd1Impl, by
-      funext j; fin_cases j <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+      funext j; fin_cases j <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨_, ![0, 3, 2, 1], by decide, hu, hd, by
-      funext j; fin_cases j <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+      funext j; fin_cases j <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
   · exact ⟨_, ![2, 1, 0, 3], by decide, hu, hd, by
-      funext j; fin_cases j <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+      funext j; fin_cases j <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
 
 lemma mulIdentityEq_7 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q : Fin 3 × Bool) : maxWronskianRatio D w (subMemSubmodule a ζ q) = maxWronskianRatio D w a := by
+    (q : Fin 3 × Bool) : maxWronskianRatio D w (orientedPairingTuple a ζ q) = maxWronskianRatio D w a := by
   obtain ⟨s, π, hπ, hs, hDs, e⟩ := surjectiveEqMul_2 (D := D) w a ζ hζ hD q
   rw [e]; exact mulIdentity_997 w a s π hπ hs hDs
 
-lemma mulLeOne_33 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma mulLeOne_33 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (ζ : F) (hζ : ζ ^ 8 = -1) : w (4 * δ ζ) ≤ 1 := by
   have h1 := oneIdentity_122 w ζ hζ
   have haddImpl := hap.add
@@ -2506,16 +2506,16 @@ lemma mulLeOne_33 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap 
     rw [e]
     exact le_trans (Valuation.map_add _ _ _) (max_le matrixInProof_243 (by rw [Valuation.map_neg]; exact h7))
   rw [map_mul, map_mul, map_pow, h1, one_pow, mul_one, mulIdentity_213] at h8Impl
-  by_cases memComplSingletonIff : w 2 = 0
+  by_cases argumentInProof_436 : w 2 = 0
   · have : w 4 = 0 := by
-      rw [show (4 : F) = 2 * 2 by norm_num, map_mul, memComplSingletonIff, zero_mul]
+      rw [show (4 : F) = 2 * 2 by norm_num, map_mul, argumentInProof_436, zero_mul]
     rw [map_mul, this, zero_mul]; exact zero_le
-  · rw [map_mul, ← div_self memComplSingletonIff, le_div_iff₀ (zero_lt_iff.mpr memComplSingletonIff)]
+  · rw [map_mul, ← div_self argumentInProof_436, le_div_iff₀ (zero_lt_iff.mpr argumentInProof_436)]
     calc w 4 * w (δ ζ) * w 2 = w 4 * w 2 * w (δ ζ) := by ac_rfl
       _ ≤ w 2 := h8Impl
 
 lemma mulBoundInProof_409 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) (ζ : F) (hζ : ζ ^ 8 = -1) (x : F) :
+    (hap : IsApproximateDerivation 2 w δ) (ζ : F) (hζ : ζ ^ 8 = -1) (x : F) :
     w (4 * (δ (ζ * x) - ζ * δ x)) ≤ w x := by
   have h1 := oneIdentity_122 w ζ hζ
   have hm := hap.mul ζ x
@@ -2534,63 +2534,63 @@ lemma mulBoundInProof_409 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → 
 
 lemma finCasesMatrixEq_4 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (δ : F → F) (a : Fin 4 → F) (ζ : F) (k : Fin 4) :
-    scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) k = scaledDifferentialMinor D δ a (![0, 2, 1, 3] k) ∨
-      scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) k = -scaledDifferentialMinor D δ a (![0, 2, 1, 3] k) := by
+    scaledDifferentialMinor D δ (pairingTuple ζ 1 a) k = scaledDifferentialMinor D δ a (![0, 2, 1, 3] k) ∨
+      scaledDifferentialMinor D δ (pairingTuple ζ 1 a) k = -scaledDifferentialMinor D δ a (![0, 2, 1, 3] k) := by
   fin_cases k
-  · right; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]; ring
-  · left; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]
-  · left; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]
-  · right; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]; ring
+  · right; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]; ring
+  · left; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]
+  · left; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]
+  · right; simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]; ring
 
 lemma powIdentity_1080 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (δ : F → F) (a : Fin 4 → F) (ζ : F) (hD : D ζ = 0) (k : Fin 4) :
-    scaledDifferentialMinor D δ (evalEqZero_3 ζ 2 a) k = ![-ζ ^ 2, -ζ, -ζ ^ 2, -ζ] k * scaledDifferentialMinor D δ a (![0, 3, 2, 1] k) +
-      4 * deletedCoordinateMinor D (evalEqZero_3 ζ 2 a) (fun j => δ (evalEqZero_3 ζ 2 a j) -
+    scaledDifferentialMinor D δ (pairingTuple ζ 2 a) k = ![-ζ ^ 2, -ζ, -ζ ^ 2, -ζ] k * scaledDifferentialMinor D δ a (![0, 3, 2, 1] k) +
+      4 * deletedCoordinateMinor D (pairingTuple ζ 2 a) (fun j => δ (pairingTuple ζ 2 a j) -
         ![δ (a 0), ζ * δ (a 3), δ (a 2), ζ * δ (a 1)] j) k := by
   fin_cases k <;>
-    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove, Derivation.leibniz, hD] <;> ring
+    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove, Derivation.leibniz, hD] <;> ring
 
 lemma maxBound_148 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (a : Fin 4 → F)
+    (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (a : Fin 4 → F)
     (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (hn : maxCoordinateValuation w a ≠ 0) :
-    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (evalEqZero_3 ζ 2 a)) (maxWronskianRatio D w a) := by
+    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (pairingTuple ζ 2 a)) (maxWronskianRatio D w a) := by
   have h1 := oneIdentity_122 w ζ hζ
-  have hch : evalEqZero_3 ζ 2 a = subMemSubmodule a ζ (2, false) := by simp [subMemSubmodule, resultantIffRoots]
-  have hnc : maxCoordinateValuation w (evalEqZero_3 ζ 2 a) = maxCoordinateValuation w a := by rw [hch]; exact oneIdentityMaxIdentityEq w a ζ hζ _
-  have hep : maxWronskianRatio D w (evalEqZero_3 ζ 2 a) = maxWronskianRatio D w a := by rw [hch]; exact mulIdentityEq_7 w a ζ hζ hD _
-  have hX0NeAlgebraMap : maxCoordinateValuation w (evalEqZero_3 ζ 2 a) ≠ 0 := by rw [hnc]; exact hn
-  have hE : ∀ j, w (4 * (δ (evalEqZero_3 ζ 2 a j) -
+  have hch : pairingTuple ζ 2 a = orientedPairingTuple a ζ (2, false) := by simp [orientedPairingTuple, swapPairsIf]
+  have hnc : maxCoordinateValuation w (pairingTuple ζ 2 a) = maxCoordinateValuation w a := by rw [hch]; exact oneIdentityMaxIdentityEq w a ζ hζ _
+  have hep : maxWronskianRatio D w (pairingTuple ζ 2 a) = maxWronskianRatio D w a := by rw [hch]; exact mulIdentityEq_7 w a ζ hζ hD _
+  have hX0NeAlgebraMap : maxCoordinateValuation w (pairingTuple ζ 2 a) ≠ 0 := by rw [hnc]; exact hn
+  have hE : ∀ j, w (4 * (δ (pairingTuple ζ 2 a j) -
       ![δ (a 0), ζ * δ (a 3), δ (a 2), ζ * δ (a 1)] j)) ≤ maxCoordinateValuation w a := by
     intro j
     fin_cases j
-    · simp [evalEqZero_3]
-    · simp only [evalEqZero_3]
+    · simp [pairingTuple]
+    · simp only [pairingTuple]
       simp only [Fin.isValue, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
       exact le_trans (mulBoundInProof_409 w δ h2 hap ζ hζ _) (leSupMemUnivLe w a 3)
-    · simp [evalEqZero_3]
-    · simp only [evalEqZero_3]
+    · simp [pairingTuple]
+    · simp only [pairingTuple]
       simp only [Fin.isValue, Matrix.tail_cons, Matrix.head_cons, Matrix.cons_val_two]
       exact le_trans (mulBoundInProof_409 w δ h2 hap ζ hζ _) (leSupMemUnivLe w a 1)
-  have hM : ∀ k, w (4 * deletedCoordinateMinor D (evalEqZero_3 ζ 2 a) (fun j => δ (evalEqZero_3 ζ 2 a j) -
+  have hM : ∀ k, w (4 * deletedCoordinateMinor D (pairingTuple ζ 2 a) (fun j => δ (pairingTuple ζ 2 a j) -
       ![δ (a 0), ζ * δ (a 3), δ (a 2), ζ * δ (a 1)] j) k) ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by
     intro k
-    set E := fun j => δ (evalEqZero_3 ζ 2 a j) - ![δ (a 0), ζ * δ (a 3), δ (a 2), ζ * δ (a 1)] j
-    have hb : ∀ j i l, w ((4 * E j) * coordinateWronskian D (evalEqZero_3 ζ 2 a) i l) ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by
+    set E := fun j => δ (pairingTuple ζ 2 a j) - ![δ (a 0), ζ * δ (a 3), δ (a 2), ζ * δ (a 1)] j
+    have hb : ∀ j i l, w ((4 * E j) * coordinateWronskian D (pairingTuple ζ 2 a) i l) ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by
       intro j i l
       rw [map_mul]
-      calc _ ≤ maxCoordinateValuation w a * (maxWronskianRatio D w (evalEqZero_3 ζ 2 a) * maxCoordinateValuation w (evalEqZero_3 ζ 2 a) ^ 2) :=
+      calc _ ≤ maxCoordinateValuation w a * (maxWronskianRatio D w (pairingTuple ζ 2 a) * maxCoordinateValuation w (pairingTuple ζ 2 a) ^ 2) :=
             mul_le_mul' (hE j) (powBoundInProof_53 w _ hX0NeAlgebraMap i l)
         _ = maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by rw [hep, hnc, pow_succ' _ 2]; ac_rfl
     rw [succAboveIdentity_3]
-    have e : 4 * (E (k.succAbove 0) * coordinateWronskian D (evalEqZero_3 ζ 2 a) (k.succAbove 1) (k.succAbove 2) -
-        E (k.succAbove 1) * coordinateWronskian D (evalEqZero_3 ζ 2 a) (k.succAbove 0) (k.succAbove 2) +
-        E (k.succAbove 2) * coordinateWronskian D (evalEqZero_3 ζ 2 a) (k.succAbove 0) (k.succAbove 1)) =
-        (4 * E (k.succAbove 0)) * coordinateWronskian D (evalEqZero_3 ζ 2 a) (k.succAbove 1) (k.succAbove 2) -
-        (4 * E (k.succAbove 1)) * coordinateWronskian D (evalEqZero_3 ζ 2 a) (k.succAbove 0) (k.succAbove 2) +
-        (4 * E (k.succAbove 2)) * coordinateWronskian D (evalEqZero_3 ζ 2 a) (k.succAbove 0) (k.succAbove 1) := by ring
+    have e : 4 * (E (k.succAbove 0) * coordinateWronskian D (pairingTuple ζ 2 a) (k.succAbove 1) (k.succAbove 2) -
+        E (k.succAbove 1) * coordinateWronskian D (pairingTuple ζ 2 a) (k.succAbove 0) (k.succAbove 2) +
+        E (k.succAbove 2) * coordinateWronskian D (pairingTuple ζ 2 a) (k.succAbove 0) (k.succAbove 1)) =
+        (4 * E (k.succAbove 0)) * coordinateWronskian D (pairingTuple ζ 2 a) (k.succAbove 1) (k.succAbove 2) -
+        (4 * E (k.succAbove 1)) * coordinateWronskian D (pairingTuple ζ 2 a) (k.succAbove 0) (k.succAbove 2) +
+        (4 * E (k.succAbove 2)) * coordinateWronskian D (pairingTuple ζ 2 a) (k.succAbove 0) (k.succAbove 1) := by ring
     rw [e]
     exact Valuation.map_add_le _ (Valuation.map_sub_le _ (hb _ _ _) (hb _ _ _)) (hb _ _ _)
-  have hk : ∀ k, scaledMinorValuationRatio D w δ a (![0, 3, 2, 1] k) ≤ max (scaledMinorValuationRatio D w δ (evalEqZero_3 ζ 2 a) k) (maxWronskianRatio D w a) := by
+  have hk : ∀ k, scaledMinorValuationRatio D w δ a (![0, 3, 2, 1] k) ≤ max (scaledMinorValuationRatio D w δ (pairingTuple ζ 2 a) k) (maxWronskianRatio D w a) := by
     intro k
     unfold scaledMinorValuationRatio
     rw [hnc]
@@ -2599,7 +2599,7 @@ lemma maxBound_148 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
     have hu : w (![-ζ ^ 2, -ζ, -ζ ^ 2, -ζ] k) = 1 := by
       fin_cases k <;> simp [h1]
     have e' : ![-ζ ^ 2, -ζ, -ζ ^ 2, -ζ] k * scaledDifferentialMinor D δ a (![0, 3, 2, 1] k) =
-        scaledDifferentialMinor D δ (evalEqZero_3 ζ 2 a) k - 4 * deletedCoordinateMinor D (evalEqZero_3 ζ 2 a) (fun j => δ (evalEqZero_3 ζ 2 a j) -
+        scaledDifferentialMinor D δ (pairingTuple ζ 2 a) k - 4 * deletedCoordinateMinor D (pairingTuple ζ 2 a) (fun j => δ (pairingTuple ζ 2 a j) -
           ![δ (a 0), ζ * δ (a 3), δ (a 2), ζ * δ (a 1)] j) k := by rw [e]; ring
     calc w (scaledDifferentialMinor D δ a (![0, 3, 2, 1] k))
         = w (![-ζ ^ 2, -ζ, -ζ ^ 2, -ζ] k * scaledDifferentialMinor D δ a (![0, 3, 2, 1] k)) := by
@@ -2611,23 +2611,23 @@ lemma maxBound_148 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
   exact le_trans (hk _) (max_le_max (leSupMemUnivLe_7 w δ _ _) le_rfl)
 
 lemma maxBound_179 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (a : Fin 4 → F)
+    (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (a : Fin 4 → F)
     (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (hn : maxCoordinateValuation w a ≠ 0) (q : Fin 3 × Bool) :
-    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (subMemSubmodule a ζ q)) (maxWronskianRatio D w a) := by
+    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (orientedPairingTuple a ζ q)) (maxWronskianRatio D w a) := by
   obtain ⟨i, s⟩ := q
-  have hs : maxScaledMinorRatio D w δ (subMemSubmodule a ζ (i, s)) = maxScaledMinorRatio D w δ (evalEqZero_3 ζ i a) := by
+  have hs : maxScaledMinorRatio D w δ (orientedPairingTuple a ζ (i, s)) = maxScaledMinorRatio D w δ (pairingTuple ζ i a) := by
     cases s
-    · simp [subMemSubmodule, resultantIffRoots]
-    · simp only [subMemSubmodule, resultantIffRoots, if_true]; exact unfoldLeAntisymmEq_56 w δ _
+    · simp [orientedPairingTuple, swapPairsIf]
+    · simp only [orientedPairingTuple, swapPairsIf, if_true]; exact unfoldLeAntisymmEq_56 w δ _
   rw [hs]
   fin_cases i
-  · exact le_max_of_le_left (le_of_eq (by simp [evalEqZero_3]))
-  · change maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (evalEqZero_3 ζ 1 a)) (maxWronskianRatio D w a)
+  · exact le_max_of_le_left (le_of_eq (by simp [pairingTuple]))
+  · change maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (pairingTuple ζ 1 a)) (maxWronskianRatio D w a)
     refine le_max_of_le_left (le_of_eq ?_)
-    have hnc : maxCoordinateValuation w (evalEqZero_3 ζ 1 a) = maxCoordinateValuation w a := by
-      have : evalEqZero_3 ζ 1 a = subMemSubmodule a ζ (1, false) := by simp [subMemSubmodule, resultantIffRoots]
+    have hnc : maxCoordinateValuation w (pairingTuple ζ 1 a) = maxCoordinateValuation w a := by
+      have : pairingTuple ζ 1 a = orientedPairingTuple a ζ (1, false) := by simp [orientedPairingTuple, swapPairsIf]
       rw [this]; exact oneIdentityMaxIdentityEq w a ζ hζ _
-    have hk : ∀ k, scaledMinorValuationRatio D w δ (evalEqZero_3 ζ 1 a) k = scaledMinorValuationRatio D w δ a (![0, 2, 1, 3] k) := by
+    have hk : ∀ k, scaledMinorValuationRatio D w δ (pairingTuple ζ 1 a) k = scaledMinorValuationRatio D w δ a (![0, 2, 1, 3] k) := by
       intro k
       unfold scaledMinorValuationRatio
       rw [hnc]
@@ -2682,7 +2682,7 @@ lemma powStrictBound_83 {F : Type} [Field F] (w : Valuation F Γ) (h2 : w 2 < 1)
 
 lemma powBoundInProof_1431 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) (c : Fin 4 → F) (hc : c 0 ^ 8 + c 3 ^ 8 = c 1 ^ 8 + c 2 ^ 8)
+    (hap : IsApproximateDerivation 2 w δ) (c : Fin 4 → F) (hc : c 0 ^ 8 + c 3 ^ 8 = c 1 ^ 8 + c 2 ^ 8)
     (hn : maxCoordinateValuation w c ≠ 0) :
     w (4 * (c 0 ^ 7 * δ (c 0) + c 3 ^ 7 * δ (c 3) - c 1 ^ 7 * δ (c 1) - c 2 ^ 7 * δ (c 2)))
         ≤ maxCoordinateValuation w c ^ 8 ∧
@@ -2742,7 +2742,7 @@ lemma maxBound_162 {F : Type} [Field F] (w : Valuation F Γ) (A B C : F)
 
 lemma charZeroCharZeroOfInjectiveAlgebraLe {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (w : Valuation F Γ) (δ : F → F)
-    (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c)
+    (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (c : Fin 4 → F) (hs : EighthPowerSolution D c)
     (hc2Impl : w (c 2) = maxCoordinateValuation w c)
     (hlt : maxWronskianRatio D w c < maxScaledMinorRatio D w δ c ∨ (eighthPowerGapRatio w c < 1 ∧ maxWronskianRatio D w c ≤ maxScaledMinorRatio D w δ c)) :
     maxScaledMinorRatio D w δ c ≤ scaledMinorValuationRatio D w δ c 2 := by
@@ -2750,7 +2750,7 @@ lemma charZeroCharZeroOfInjectiveAlgebraLe {K F : Type} [Field K] [IsAlgClosed K
   have hn : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hs.ne
   have extInProof : c 0 ^ 7 * c 0 - c 1 ^ 7 * c 1 - c 2 ^ 7 * c 2 + c 3 ^ 7 * c 3 = 0 := by
     linear_combination hs.eq
-  have hU2Impl : c 0 ^ 7 * D (c 0) - c 1 ^ 7 * D (c 1) - c 2 ^ 7 * D (c 2) +
+  have argumentInProof_197 : c 0 ^ 7 * D (c 0) - c 1 ^ 7 * D (c 1) - c 2 ^ 7 * D (c 2) +
       c 3 ^ 7 * D (c 3) = 0 := by
     have e := congrArg D hs.eq
     simp only [map_add, Derivation.leibniz_pow, nsmul_eq_mul, smul_eq_mul] at e
@@ -2758,7 +2758,7 @@ lemma charZeroCharZeroOfInjectiveAlgebraLe {K F : Type} [Field K] [IsAlgClosed K
     have h8Impl : (8 : F) ≠ 0 := by norm_num
     apply mul_left_cancel₀ h8Impl
     linear_combination e
-  have hI := powIdentity_536 (D := D) c (δ ∘ c) extInProof hU2Impl
+  have hI := powIdentity_536 (D := D) c (δ ∘ c) extInProof argumentInProof_197
   simp only [Function.comp_apply] at hI
   set T := 4 * (c 0 ^ 7 * δ (c 0) + c 3 ^ 7 * δ (c 3) - c 1 ^ 7 * δ (c 1) - c 2 ^ 7 * δ (c 2))
     with hTdef
@@ -2844,86 +2844,86 @@ lemma oneBound_453 {F : Type} [Field F] (w : Valuation F Γ) (c : Fin 4 → F)
         (pow_le_pow_left₀ zero_le (leSupMemUnivLe w c 1) 8)
 
 def IsAlgClosedCharZeroCondition_28 : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
-  [Algebra K F] (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir)
-  (q : Fin 3 × Bool), z ^ 8 = -1 → SubMatrixRelEqCases D a → ValuationSubmonoidCondition → Choice →
-  (¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q)) →
-  ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) →
-  firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) = 1 → firstPairValuationRatio S.finsuppStrictBound (existsFrameFlat (subMemSubmodule a (algebraMap K F z) q)) = 1 →
-  firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1 →
-  eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1 →
-  pairedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) →
-  scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q) 2 = maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) →
-  maxScaledMinorRatio D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q) = maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) →
-  withZeroMultiplicative_3 (maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 4) ≤
-    withZeroMultiplicative_3 (S.w d (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) ^ 2)
+  [Algebra K F] (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir)
+  (q : Fin 3 × Bool), z ^ 8 = -1 → EighthPowerSolution D a → ValuationSubmonoidCondition → Choice →
+  (¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q)) →
+  WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) →
+  firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) = 1 → firstPairValuationRatio S.baseValuation (swapCoordinatePairs (orientedPairingTuple a (algebraMap K F z) q)) = 1 →
+  firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1 →
+  eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1 →
+  pairedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) →
+  scaledMinorValuationRatio D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q) 2 = maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) →
+  maxScaledMinorRatio D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q) = maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) →
+  withZeroMultiplicative_3 (maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 4) ≤
+    withZeroMultiplicative_3 (S.w d (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) ^ 2)
 
 theorem algebraMapIdentity_459 (hTypeInProof_9 : IsAlgClosedCharZeroCondition_28) (K F : Type) [Field K] [IsAlgClosed K]
-    [CharZero K] [Field F] [Algebra K F] (D : Derivation K F F) (S : DualNumberInProof 2 K F D)
+    [CharZero K] [Field F] [Algebra K F] (D : Derivation K F F) (S : DirectionalSystem 2 K F D)
     (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsHomogeneousSubalgebraCondition 2 w δ → SubMatrixRelEqCases D c →
-      ToMultisetCondition D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
-      w (equivPermLam_2 D δ c) ^ 2 ≤
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsApproximateDerivation 2 w δ → EighthPowerSolution D c →
+      WronskianValuationBounds D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
+      w (scaledEighthPowerSymbol D δ c) ^ 2 ≤
         max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4))
-    (hE0 : ¬ firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (detFinThree_13 : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) =
-      logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (hE0 : ¬ firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (detFinThree_13 : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) =
+      logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
   have hD : D (algebraMap K F z) = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
-  have hc' : ∀ g, S.finsuppStrictBound (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := by
+  have hc' : ∀ g, S.baseValuation (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.baseValuation 2 * S.baseValuation g := by
     intro g
     rw [show S.δ0 g - S.δ d g - (-φ) * D g = -(S.δ d g - S.δ0 g - φ * D g) by ring,
       Valuation.map_neg]
     exact hc g
-  have hs : ∀ q, SubMatrixRelEqCases D (subMemSubmodule a (algebraMap K F z) q) := fun q =>
-    (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a _ h2 S.subgroupEquivIdentity hζ ha q).1
-  have hna : maxCoordinateValuation S.finsuppStrictBound a ≠ 0 := valueNeZero_157 _ a ha.ne
-  have matrixInProof_660 : ∀ q', firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q') < 1 →
-      firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q') < 1 := fun q' h =>
+  have hs : ∀ q, EighthPowerSolution D (orientedPairingTuple a (algebraMap K F z) q) := fun q =>
+    (pderivInProof_11 K F D S.baseValuation S.δ0 a _ h2 S.base_isApproximateDerivation hζ ha q).1
+  have hna : maxCoordinateValuation S.baseValuation a ≠ 0 := valueNeZero_157 _ a ha.ne
+  have matrixInProof_660 : ∀ q', firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q') < 1 →
+      firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q') < 1 := fun q' h =>
     xLtY_7 (by rw [mapDivMaxIdentityEq _ _ H, map_one]; simpa using withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne h)
-  have hAlgebraMapNeRatFunc : ¬ ∃ q', firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q') < 1 := by
+  have hAlgebraMapNeRatFunc : ¬ ∃ q', firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q') < 1 := by
     rintro ⟨q', h'⟩
     have e := qIdentity_41 (S.w d) a _ hζ ha.eq (valueNeZero_157 _ a ha.ne) q' q (matrixInProof_660 q' h') detFinThree_13
     subst e; exact hE0 h'
   have hxd : xi2 D (S.w d) (S.δ d) a (algebraMap K F z) =
-      maxNonnegative_3 D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) :=
+      maxNonnegative_3 D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) :=
     (((pderivInProof_11 K F D (S.w d) (S.δ d) a _ h2InProof_3 (S.ap d) hζ ha) q).2 hInsertNotMem).1
-  have hx0 : xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z) =
-      max (maxWronskianRatio D S.finsuppStrictBound a) (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) ^ 4 := by
+  have hx0 : xi2 D S.baseValuation S.δ0 a (algebraMap K F z) =
+      max (maxWronskianRatio D S.baseValuation a) (maxScaledMinorRatio D S.baseValuation S.δ0 a) ^ 4 := by
     unfold xi2; rw [dif_neg hR0Impl, dif_neg hAlgebraMapNeRatFunc]
-  have hAlgebraMapIdentity_291 : firstPairValuationRatio S.finsuppStrictBound (existsFrameFlat (subMemSubmodule a (algebraMap K F z) q)) = 1 := by
+  have hAlgebraMapIdentity_291 : firstPairValuationRatio S.baseValuation (swapCoordinatePairs (orientedPairingTuple a (algebraMap K F z) q)) = 1 := by
     by_contra hx
-    have hx' : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) (q.1, !q.2)) < 1 := by
+    have hx' : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) (q.1, !q.2)) < 1 := by
       rw [notTrueFalseEqTrueEq]; exact lt_of_le_of_ne (oneBound_480 _ _) hx
     have e := qIdentity_41 (S.w d) a _ hζ ha.eq (valueNeZero_157 _ a ha.ne) _ q (matrixInProof_660 _ hx') detFinThree_13
     have e2 := congrArg Prod.snd e
     simp at e2
-  set c := subMemSubmodule a (algebraMap K F z) q with hCEqAdd
-  have detFinThree_17 : firstPairValuationRatio S.finsuppStrictBound (existsFrameFlat c) = 1 := hAlgebraMapIdentity_291
-  have hscImpl : SubMatrixRelEqCases D c := hs q
-  have hnc : maxCoordinateValuation S.finsuppStrictBound c ≠ 0 := valueNeZero_157 _ c hscImpl.ne
+  set c := orientedPairingTuple a (algebraMap K F z) q with hCEqAdd
+  have detFinThree_17 : firstPairValuationRatio S.baseValuation (swapCoordinatePairs c) = 1 := hAlgebraMapIdentity_291
+  have hscImpl : EighthPowerSolution D c := hs q
+  have hnc : maxCoordinateValuation S.baseValuation c ≠ 0 := valueNeZero_157 _ c hscImpl.ne
   have hDetFinThree_4 : maxCoordinateValuation (S.w d) c ≠ 0 := valueNeZero_157 _ c hscImpl.ne
-  have hUnfoldIdentity_7 : firstPairValuationRatio S.finsuppStrictBound c = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp hE0)
-  have hConstL : ¬ (eighthPowerGapRatio S.finsuppStrictBound c < 1 ∧ pairedWronskianRatio D S.finsuppStrictBound c < maxWronskianRatio D S.finsuppStrictBound c ∧ maxScaledMinorRatio D S.finsuppStrictBound S.δ0 c < maxWronskianRatio D S.finsuppStrictBound c) := by
+  have hUnfoldIdentity_7 : firstPairValuationRatio S.baseValuation c = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp hE0)
+  have hConstL : ¬ (eighthPowerGapRatio S.baseValuation c < 1 ∧ pairedWronskianRatio D S.baseValuation c < maxWronskianRatio D S.baseValuation c ∧ maxScaledMinorRatio D S.baseValuation S.δ0 c < maxWronskianRatio D S.baseValuation c) := by
     rintro ⟨r1, r2, addBound⟩
     apply hR0Impl
     refine ⟨q, ?_⟩
-    unfold ToMultisetCondition; rw [if_neg hE0]; exact ⟨detFinThree_17, r1, r2, addBound⟩
+    unfold WronskianValuationBounds; rw [if_neg hE0]; exact ⟨detFinThree_17, r1, r2, addBound⟩
   have hPowIdentity_132 : scaledMinorValuationRatio D (S.w d) (S.δ d) c 2 < firstPairValuationRatio (S.w d) c * maxWronskianRatio D (S.w d) c := by
-    have := hInsertNotMem; unfold ToMultisetCondition at this; rw [if_pos detFinThree_13] at this; exact this.2
-  have hc2Impl : S.finsuppStrictBound (c 2) = maxCoordinateValuation S.finsuppStrictBound c := by
+    have := hInsertNotMem; unfold WronskianValuationBounds at this; rw [if_pos detFinThree_13] at this; exact this.2
+  have hc2Impl : S.baseValuation (c 2) = maxCoordinateValuation S.baseValuation c := by
     have hd : S.w d (c 2) = maxCoordinateValuation (S.w d) c := by
       have hlt := detFinThree_13
       unfold firstPairValuationRatio at hlt
@@ -2935,49 +2935,49 @@ theorem algebraMapIdentity_459 (hTypeInProof_9 : IsAlgClosedCharZeroCondition_28
     rw [← H, hd]; exact supIdentityEq_2 _ _ H c
   have hValuation_5 : ∀ w : Valuation F Γ, maxWronskianRatio D w c = maxWronskianRatio D w a := fun w =>
     mulIdentityEq_7 w a _ hζ hD q
-  have h8Impl := oneStrictBound_43 S.finsuppStrictBound h2
-  have hZeroLtIffIdentity_12 : 0 < maxWronskianRatio D S.finsuppStrictBound c := zero_lt_iff.mpr (valueNeZero_266 _ c hscImpl)
-  have finsuppSingle_53 : S.finsuppStrictBound 8 * max (firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) (firstWronskianRatio D S.finsuppStrictBound c) < maxWronskianRatio D S.finsuppStrictBound c := by
+  have h8Impl := oneStrictBound_43 S.baseValuation h2
+  have hZeroLtIffIdentity_12 : 0 < maxWronskianRatio D S.baseValuation c := zero_lt_iff.mpr (valueNeZero_266 _ c hscImpl)
+  have finsuppSingle_53 : S.baseValuation 8 * max (firstPairValuationRatio S.baseValuation c * maxWronskianRatio D S.baseValuation c) (firstWronskianRatio D S.baseValuation c) < maxWronskianRatio D S.baseValuation c := by
     refine lt_of_le_of_lt (mul_le_mul_right (max_le
       (mul_le_of_le_one_left zero_le (oneBound_480 _ _))
       (le_trans (nonnegativeBound_14 _ c) (nonnegativeBound_19 _ c))) _) (mul_lt_of_lt_one_left hZeroLtIffIdentity_12 h8Impl)
-  have hmn : ∀ x, x ≤ scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 c 2 → maxWronskianRatio D S.finsuppStrictBound c ≤ x → x ≤ scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2 := by
+  have hmn : ∀ x, x ≤ scaledMinorValuationRatio D S.baseValuation S.δ0 c 2 → maxWronskianRatio D S.baseValuation c ≤ x → x ≤ scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2 := by
     intro x hx hex
-    have e := maxBound_68 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc' c hnc
+    have e := maxBound_68 S.baseValuation (S.δ d) S.δ0 (-φ) hc' c hnc
     rcases le_max_iff.mp (le_trans hx e) with h | h
     · exact h
     · exact absurd (lt_of_le_of_lt (le_trans hex h) finsuppSingle_53) (lt_irrefl _)
-  have hByIdentity_649 : L (scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2) ≤ L (maxWronskianRatio D S.finsuppStrictBound c) := by
-    rw [← mapDivMapPowEq_3 S.finsuppStrictBound (S.w d) H, ← mapDivMapPowEq S.finsuppStrictBound (S.w d) H]
+  have hByIdentity_649 : L (scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2) ≤ L (maxWronskianRatio D S.baseValuation c) := by
+    rw [← mapDivMapPowEq_3 S.baseValuation (S.w d) H, ← mapDivMapPowEq S.baseValuation (S.w d) H]
     exact monotoneInProof_35 (le_trans hPowIdentity_132.le (mul_le_of_le_one_left zero_le (oneBound_480 _ _)))
-  have hJcImpl : maxScaledMinorRatio D S.finsuppStrictBound S.δ0 c ≤ maxWronskianRatio D S.finsuppStrictBound c := by
+  have hJcImpl : maxScaledMinorRatio D S.baseValuation S.δ0 c ≤ maxWronskianRatio D S.baseValuation c := by
     by_contra hlt
     push_neg at hlt
-    have hm := charZeroCharZeroOfInjectiveAlgebraLe arithmeticAllDegreesForm S.finsuppStrictBound S.δ0 h2 S.subgroupEquivIdentity c hscImpl hc2Impl (Or.inl hlt)
+    have hm := charZeroCharZeroOfInjectiveAlgebraLe arithmeticAllDegreesForm S.baseValuation S.δ0 h2 S.base_isApproximateDerivation c hscImpl hc2Impl (Or.inl hlt)
     have h1 := hmn _ hm hlt.le
-    have h3 : L (maxWronskianRatio D S.finsuppStrictBound c) < L (scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2) :=
+    have h3 : L (maxWronskianRatio D S.baseValuation c) < L (scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2) :=
       withZeroRecZeroCoeLt (supSupNonnegative _ hZImpl c) (supNonnegativeSup_2 _ hZImpl _ c 2) (lt_of_lt_of_le hlt h1)
     exact absurd hByIdentity_649 (not_le.mpr h3)
-  have hInrEqEval : maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a ≤ maxWronskianRatio D S.finsuppStrictBound a := by
-    have := maxBound_179 S.finsuppStrictBound S.δ0 h2 S.subgroupEquivIdentity a _ hζ hD hna q
+  have hInrEqEval : maxScaledMinorRatio D S.baseValuation S.δ0 a ≤ maxWronskianRatio D S.baseValuation a := by
+    have := maxBound_179 S.baseValuation S.δ0 h2 S.base_isApproximateDerivation a _ hζ hD hna q
     refine le_trans this (max_le ?_ le_rfl)
-    rw [← hValuation_5 S.finsuppStrictBound]; exact hJcImpl
-  have hPowEqOnePow_2 : eighthPowerGapRatio S.finsuppStrictBound c ≤ 1 := oneBound_453 _ c hnc
-  have hNbNonneg : eighthPowerGapRatio S.finsuppStrictBound c ≠ 0 := by
+    rw [← hValuation_5 S.baseValuation]; exact hJcImpl
+  have hPowEqOnePow_2 : eighthPowerGapRatio S.baseValuation c ≤ 1 := oneBound_453 _ c hnc
+  have hNbNonneg : eighthPowerGapRatio S.baseValuation c ≠ 0 := by
     unfold eighthPowerGapRatio eighthPowerDifference
     exact div_ne_zero ((Valuation.ne_zero_iff _).mpr (sub_ne_zero.mpr hscImpl.off.1))
       (pow_ne_zero _ hnc)
-  have h4 : S.finsuppStrictBound 4 ≤ 1 := by
+  have h4 : S.baseValuation 4 ≤ 1 := by
     have e4 : (4 : F) = 2 * 2 := by norm_num
     rw [e4, map_mul]; exact mul_le_one' h2.le h2.le
-  have hPosDefEqSelfOfNhds : weightedWronskianRatio D S.finsuppStrictBound c ≤ maxWronskianRatio D S.finsuppStrictBound c ^ 4 := by
+  have hPosDefEqSelfOfNhds : weightedWronskianRatio D S.baseValuation c ≤ maxWronskianRatio D S.baseValuation c ^ 4 := by
     unfold weightedWronskianRatio
     rw [hUnfoldIdentity_7, one_pow, one_pow, one_mul, mul_one,
       div_le_iff₀ (lt_of_lt_of_le (zero_lt_iff.mpr hNbNonneg) (le_max_left _ _))]
-    calc maxWronskianRatio D S.finsuppStrictBound c ^ 4 * eighthPowerGapRatio S.finsuppStrictBound c ^ 2 ≤ maxWronskianRatio D S.finsuppStrictBound c ^ 4 * eighthPowerGapRatio S.finsuppStrictBound c :=
+    calc maxWronskianRatio D S.baseValuation c ^ 4 * eighthPowerGapRatio S.baseValuation c ^ 2 ≤ maxWronskianRatio D S.baseValuation c ^ 4 * eighthPowerGapRatio S.baseValuation c :=
           mul_le_mul_right (by rw [sq]; exact mul_le_of_le_one_left zero_le hPowEqOnePow_2) _
-      _ ≤ maxWronskianRatio D S.finsuppStrictBound c ^ 4 * max (eighthPowerGapRatio S.finsuppStrictBound c) (S.finsuppStrictBound 4) := mul_le_mul_right (le_max_left _ _) _
-  have hT : L (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) = L (maxWronskianRatio D S.finsuppStrictBound c ^ 4) := by
+      _ ≤ maxWronskianRatio D S.baseValuation c ^ 4 * max (eighthPowerGapRatio S.baseValuation c) (S.baseValuation 4) := mul_le_mul_right (le_max_left _ _) _
+  have hT : L (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) = L (maxWronskianRatio D S.baseValuation c ^ 4) := by
     rw [hx0, max_eq_left hInrEqEval, hValuation_5]
   apply withZeroRecZeroCoeEq_3
   rw [hxd, hT]
@@ -2985,17 +2985,17 @@ theorem algebraMapIdentity_459 (hTypeInProof_9 : IsAlgClosedCharZeroCondition_28
     monotoneInProof_35 (le_trans (le_max_left _ _) (le_max_left _ _))
   have hz2 : L (weightedWronskianRatio D (S.w d) c) ≤ L (maxNonnegative_3 D (S.w d) (S.δ d) c) :=
     monotoneInProof_35 (le_trans (le_max_right _ _) (le_max_left _ _))
-  have frameInProof_5 : L (maxWronskianRatio D S.finsuppStrictBound c ^ 4) = L (maxWronskianRatio D (S.w d) c ^ 4) := by
-    rw [map_pow, map_pow, mapDivMapPowEq S.finsuppStrictBound (S.w d) H]
+  have frameInProof_5 : L (maxWronskianRatio D S.baseValuation c ^ 4) = L (maxWronskianRatio D (S.w d) c ^ 4) := by
+    rw [map_pow, map_pow, mapDivMapPowEq S.baseValuation (S.w d) H]
   apply le_antisymm
-  · have e1 : L ((pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2) ≤ L (maxWronskianRatio D S.finsuppStrictBound c ^ 4) := by
+  · have e1 : L ((pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2) ≤ L (maxWronskianRatio D S.baseValuation c ^ 4) := by
       rw [frameInProof_5]; apply monotoneInProof_35
       calc (pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2 ≤ (maxWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2 :=
             pow_le_pow_left₀ zero_le (mul_le_mul_left (nonnegativeBound_19 _ c) _) 2
         _ = maxWronskianRatio D (S.w d) c ^ 4 := by rw [← sq, ← pow_mul]
-    have e2 : L (weightedWronskianRatio D (S.w d) c) ≤ L (maxWronskianRatio D S.finsuppStrictBound c ^ 4) := by
-      rw [mapDivMapMulEq S.finsuppStrictBound (S.w d) H]; exact monotoneInProof_35 hPosDefEqSelfOfNhds
-    have e3Impl : L ((firstPairValuationRatio (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 4) ≤ L (maxWronskianRatio D S.finsuppStrictBound c ^ 4) := by
+    have e2 : L (weightedWronskianRatio D (S.w d) c) ≤ L (maxWronskianRatio D S.baseValuation c ^ 4) := by
+      rw [mapDivMapMulEq S.baseValuation (S.w d) H]; exact monotoneInProof_35 hPosDefEqSelfOfNhds
+    have e3Impl : L ((firstPairValuationRatio (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 4) ≤ L (maxWronskianRatio D S.baseValuation c ^ 4) := by
       rw [frameInProof_5]; apply monotoneInProof_35
       exact pow_le_pow_left₀ zero_le (mul_le_of_le_one_left zero_le (oneBound_480 _ _)) 4
     unfold maxNonnegative_3
@@ -3006,30 +3006,30 @@ theorem algebraMapIdentity_459 (hTypeInProof_9 : IsAlgClosedCharZeroCondition_28
       refine le_trans (monotoneInProof_35 hb) ?_
       rw [maxIdentity_118, maxIdentity_118]; exact max_le (max_le e1 e2) e3Impl
     · rw [map_zero]; exact zero_le
-  · by_cases hnb : eighthPowerGapRatio S.finsuppStrictBound c < 1
-    · by_cases hnn : pairedWronskianRatio D S.finsuppStrictBound c < maxWronskianRatio D S.finsuppStrictBound c
-      · have hj : maxWronskianRatio D S.finsuppStrictBound c ≤ maxScaledMinorRatio D S.finsuppStrictBound S.δ0 c := by
+  · by_cases hnb : eighthPowerGapRatio S.baseValuation c < 1
+    · by_cases hnn : pairedWronskianRatio D S.baseValuation c < maxWronskianRatio D S.baseValuation c
+      · have hj : maxWronskianRatio D S.baseValuation c ≤ maxScaledMinorRatio D S.baseValuation S.δ0 c := by
           by_contra h; exact hConstL ⟨hnb, hnn, not_le.mp h⟩
-        have hjeqImpl : maxScaledMinorRatio D S.finsuppStrictBound S.δ0 c = maxWronskianRatio D S.finsuppStrictBound c := le_antisymm hJcImpl hj
-        have hm := charZeroCharZeroOfInjectiveAlgebraLe arithmeticAllDegreesForm S.finsuppStrictBound S.δ0 h2 S.subgroupEquivIdentity c hscImpl hc2Impl (Or.inr ⟨hnb, hj⟩)
-        have hmeq : scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 c 2 = maxWronskianRatio D S.finsuppStrictBound c :=
+        have hjeqImpl : maxScaledMinorRatio D S.baseValuation S.δ0 c = maxWronskianRatio D S.baseValuation c := le_antisymm hJcImpl hj
+        have hm := charZeroCharZeroOfInjectiveAlgebraLe arithmeticAllDegreesForm S.baseValuation S.δ0 h2 S.base_isApproximateDerivation c hscImpl hc2Impl (Or.inr ⟨hnb, hj⟩)
+        have hmeq : scaledMinorValuationRatio D S.baseValuation S.δ0 c 2 = maxWronskianRatio D S.baseValuation c :=
           le_antisymm (le_trans (leSupMemUnivLe_7 _ _ c 2) hJcImpl) (le_trans hj hm)
         have algebraMapInProof_156 := hTypeInProof_9 K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem hUnfoldIdentity_7 detFinThree_17 detFinThree_13 hnb hnn hmeq hjeqImpl
         have hPowIdentity_156 : eighthPowerGapRatio (S.w d) c < firstPairValuationRatio (S.w d) c ^ 8 := xLtY_7 (by
-          rw [mapDivMapPowEq_4 S.finsuppStrictBound (S.w d) H, map_pow, mapDivMaxIdentityEq S.finsuppStrictBound (S.w d) H, hUnfoldIdentity_7, map_one, one_pow]
+          rw [mapDivMapPowEq_4 S.baseValuation (S.w d) H, map_pow, mapDivMaxIdentityEq S.baseValuation (S.w d) H, hUnfoldIdentity_7, map_one, one_pow]
           simpa using withZeroRecZeroCoeLt (supNonnegative _ hZImpl c) inrMapOne hnb)
         refine le_trans algebraMapInProof_156 (monotoneInProof_35 ?_)
         unfold maxNonnegative_3; rw [if_pos hPowIdentity_156]; exact le_max_right _ _
-      · have hArithmeticEqBy_4 : pairedWronskianRatio D S.finsuppStrictBound c = maxWronskianRatio D S.finsuppStrictBound c :=
+      · have hArithmeticEqBy_4 : pairedWronskianRatio D S.baseValuation c = maxWronskianRatio D S.baseValuation c :=
           le_antisymm (nonnegativeBound_19 _ c) (not_lt.mp hnn)
         refine le_trans (le_of_eq ?_) hz1Impl
-        rw [map_pow, map_pow, map_mul, nonnegativeIdentity_28 S.finsuppStrictBound (S.w d) H, mapDivMapPowEq S.finsuppStrictBound (S.w d) H, hArithmeticEqBy_4, ← sq,
+        rw [map_pow, map_pow, map_mul, nonnegativeIdentity_28 S.baseValuation (S.w d) H, mapDivMapPowEq S.baseValuation (S.w d) H, hArithmeticEqBy_4, ← sq,
           ← pow_mul]
-    · have hLeAntisymmIdentity_13 : eighthPowerGapRatio S.finsuppStrictBound c = 1 := le_antisymm hPowEqOnePow_2 (not_lt.mp hnb)
-      have hp : weightedWronskianRatio D S.finsuppStrictBound c = maxWronskianRatio D S.finsuppStrictBound c ^ 4 := by
+    · have hLeAntisymmIdentity_13 : eighthPowerGapRatio S.baseValuation c = 1 := le_antisymm hPowEqOnePow_2 (not_lt.mp hnb)
+      have hp : weightedWronskianRatio D S.baseValuation c = maxWronskianRatio D S.baseValuation c ^ 4 := by
         unfold weightedWronskianRatio; rw [hUnfoldIdentity_7, hLeAntisymmIdentity_13]; simp [max_eq_left h4]
       refine le_trans (le_of_eq ?_) hz2
-      rw [mapDivMapMulEq S.finsuppStrictBound (S.w d) H, hp]
+      rw [mapDivMapMulEq S.baseValuation (S.w d) H, hp]
 
 namespace MaxLeftCommMap'MonoTheory_2
 
@@ -3057,29 +3057,29 @@ theorem leMaxLeftLeMaxRightEq_5 {F : Type} [Field F] (w : Valuation F Γ) (x y :
     · exact hy'
 
 theorem unfoldLeAntisymmEq_11 {F : Type} [Field F] (w : Valuation F Γ) (c : Fin 4 → F) :
-    maxCoordinateValuation w (existsFrameFlat c) = maxCoordinateValuation w c := by
+    maxCoordinateValuation w (swapCoordinatePairs c) = maxCoordinateValuation w c := by
   unfold maxCoordinateValuation
   apply le_antisymm
   · refine Finset.sup_le fun i _ => ?_
-    fin_cases i <;> simp only [existsFrameFlat] <;>
+    fin_cases i <;> simp only [swapCoordinatePairs] <;>
       exact Finset.le_sup (f := fun i => w (c i)) (Finset.mem_univ _)
   · refine Finset.sup_le fun i _ => ?_
     fin_cases i
-    · exact Finset.le_sup (f := fun i => w (existsFrameFlat c i)) (Finset.mem_univ 2)
-    · exact Finset.le_sup (f := fun i => w (existsFrameFlat c i)) (Finset.mem_univ 3)
-    · exact Finset.le_sup (f := fun i => w (existsFrameFlat c i)) (Finset.mem_univ 0)
-    · exact Finset.le_sup (f := fun i => w (existsFrameFlat c i)) (Finset.mem_univ 1)
+    · exact Finset.le_sup (f := fun i => w (swapCoordinatePairs c i)) (Finset.mem_univ 2)
+    · exact Finset.le_sup (f := fun i => w (swapCoordinatePairs c i)) (Finset.mem_univ 3)
+    · exact Finset.le_sup (f := fun i => w (swapCoordinatePairs c i)) (Finset.mem_univ 0)
+    · exact Finset.le_sup (f := fun i => w (swapCoordinatePairs c i)) (Finset.mem_univ 1)
 
 theorem divEqOneIffEqDivLtOneEq {F : Type} [Field F] (w : Valuation F Γ) (c : Fin 4 → F)
     (heq : c 0 ^ 8 + c 3 ^ 8 = c 1 ^ 8 + c 2 ^ 8) (hn : maxCoordinateValuation w c ≠ 0)
-    (hem : firstPairValuationRatio w c = 1) (detFinThree_17 : firstPairValuationRatio w (existsFrameFlat c) = 1) (hnb : eighthPowerGapRatio w c < 1) :
+    (hem : firstPairValuationRatio w c = 1) (detFinThree_17 : firstPairValuationRatio w (swapCoordinatePairs c) = 1) (hnb : eighthPowerGapRatio w c < 1) :
     ∀ i, w (c i) = maxCoordinateValuation w c := by
   have hp := leMaxLeftLeMaxRightEq_5 w (c 0) (c 1) (maxCoordinateValuation w c) ((div_eq_one_iff_eq hn).1 hem)
     ((div_lt_one₀ (pow_pos (zero_lt_iff.2 hn) 8)).1 hnb)
   have hmxImpl : max (w (c 2)) (w (c 3)) = maxCoordinateValuation w c := by
     have h := (div_eq_one_iff_eq (by rwa [unfoldLeAntisymmEq_11])).1 detFinThree_17
     rw [unfoldLeAntisymmEq_11] at h
-    simpa [existsFrameFlat] using h
+    simpa [swapCoordinatePairs] using h
   have hb2 : w (c 2 ^ 8 - c 3 ^ 8) < maxCoordinateValuation w c ^ 8 := by
     have h8Impl : c 2 ^ 8 - c 3 ^ 8 = c 0 ^ 8 - c 1 ^ 8 := by linear_combination (-1 : F) * heq
     rw [h8Impl]; exact (div_lt_one₀ (pow_pos (zero_lt_iff.2 hn) 8)).1 hnb
@@ -3145,14 +3145,14 @@ theorem lamIdentity_144 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
       exact hM0Impl
     have triImpl := mStrictBound_7 D w c hallImpl hn M
     have h13 := hsym _ _ h
-    have hAddNeZero_2 := triImpl 0 3 1 h01Impl h13
+    have argumentInProof_400 := triImpl 0 3 1 h01Impl h13
     have h21 := triImpl 2 1 3 h23 h
-    have hAddSubgroupBound := triImpl 0 2 3 hAddNeZero_2 (hsym _ _ h23)
+    have hAddSubgroupBound := triImpl 0 2 3 argumentInProof_400 (hsym _ _ h23)
     have h10Impl := hsym _ _ h01Impl
     have h32 := hsym _ _ h23
-    have hPowBound_74 := hsym _ _ hAddNeZero_2
+    have hPowBound_74 := hsym _ _ argumentInProof_400
     have h12 := hsym _ _ h21
-    have memComplSingletonIff := hsym _ _ hAddSubgroupBound
+    have argumentInProof_436 := hsym _ _ hAddSubgroupBound
     have finsuppSingle_53 : ∀ q : Fin 4 × Fin 4, w (coordinateWronskian D c q.1 q.2) < M := by
       rintro ⟨i, j⟩
       fin_cases i <;> fin_cases j <;> first | exact hdiag _ | assumption
@@ -3183,7 +3183,7 @@ theorem symbolEqMul_4 {K F : Type} [Field K] [Field F] [Algebra K F]
   ring
 
 theorem symbolLePow_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (c : Fin 4 → F) (hNeInProof : ∀ i, c i ≠ 0) :
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (c : Fin 4 → F) (hNeInProof : ∀ i, c i ≠ 0) :
     w (scaledDifferentialMinor D δ c 2 + 4 * (c 0 * c 1 * c 3) * symbol D δ (c 0 / c 1) (c 1 / c 3)) ≤
       w 8 * maxWronskianRatio D w c * maxCoordinateValuation w c ^ 3 := by
   have hN : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hNeInProof
@@ -3216,10 +3216,10 @@ theorem symbolLePow_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriva
       _ = w 8 * maxWronskianRatio D w c * maxCoordinateValuation w c ^ 3 := by rw [h8Impl, hn3]; ac_rfl
 
 theorem lamEqEquivPerm {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (δ : F → F) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) :
+    (δ : F → F) (c : Fin 4 → F) (hs : EighthPowerSolution D c) :
     lam D c = D (c 1 / c 3) / (c 1 / c 3) ∧
     eighthPowerDifference c / c 3 ^ 8 = (c 1 / c 3) ^ 8 * ((c 0 / c 1) ^ 8 - 1) ∧
-    equivPermLam_2 D δ c = c 3 ^ 4 / (2 * c 1 ^ 4) * lam D c *
+    scaledEighthPowerSymbol D δ c = c 3 ^ 4 / (2 * c 1 ^ 4) * lam D c *
       (lam D c * δ (eighthPowerDifference c / c 3 ^ 8) - δ (c 1 / c 3) / (c 1 / c 3) * D (eighthPowerDifference c / c 3 ^ 8)) := by
   have hNeInProof := hs.ne
   have h1 := hNeInProof 1
@@ -3235,7 +3235,7 @@ theorem lamEqEquivPerm {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriv
     field_simp
   · have hG : eighthPowerDifference c / c 3 ^ 8 ≠ 0 := div_ne_zero hb (pow_ne_zero 8 h3)
     have hh : c 1 / c 3 ≠ 0 := div_ne_zero h1 h3
-    unfold equivPermLam_2 symbol
+    unfold scaledEighthPowerSymbol symbol
     rw [hl]
     generalize hX : δ (eighthPowerDifference c / c 3 ^ 8) = X
     generalize hY : δ (c 1 / c 3) = Y
@@ -3252,7 +3252,7 @@ theorem lamEqEquivPerm {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriv
     · field_simp
 
 theorem powBoundInProof_1796 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h : F) (n : ℕ) :
+    (hap : IsApproximateDerivation 2 w δ) (h : F) (n : ℕ) :
     w (δ (h ^ (n + 1)) - ((n : F) + 1) * h ^ n * δ h) ≤ w 2 * w h ^ (n + 1) := by
   induction n with
   | zero => simp
@@ -3276,7 +3276,7 @@ theorem powBoundInProof_1796 {F : Type} [Field F] (w : Valuation F Γ) (δ : F �
         _ = w 2 * w h ^ (n + 1 + 1) := by rw [pow_succ' (w h) (n + 1), mul_left_comm]
 
 theorem powBoundInProof_1802 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h G : F) :
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (h G : F) :
     w (D h / h * δ (h ^ 8 * G) - δ h / h * D (h ^ 8 * G) -
       h ^ 8 * (D h / h * δ G - δ h / h * D G)) ≤ w 2 * (w (D h / h) * (w h ^ 8 * w G)) := by
   by_cases hh : h = 0
@@ -3311,7 +3311,7 @@ theorem powBoundInProof_1802 {K F : Type} [Field K] [Field F] [Algebra K F] (D :
 
 theorem symbolLeMax_9 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
     (D : Derivation K F F) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) (A h : F) (hA : A ≠ 0) (hh : h ≠ 0) (hA1 : w (A - 1) < 1) :
+    (hap : IsApproximateDerivation 2 w δ) (A h : F) (hA : A ≠ 0) (hh : h ≠ 0) (hA1 : w (A - 1) < 1) :
     w (D h / h * δ (A ^ 8 - 1) - δ h / h * D (A ^ 8 - 1) - 8 * A ^ 8 * symbol D δ A h) ≤
       w 2 * w (D h / h) *
         max (w (A ^ 4 - 1)) (max (w (2 * (A ^ 2 - 1))) (max (w 4) (w (A ^ 8 - 1)))) := by
@@ -3376,11 +3376,11 @@ theorem subLtMax_2 {F : Type} [Field F] (w : Valuation F Γ) (h2 : w 2 < 1) (A :
 
 theorem subEqEquivPerm_4 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ δ' : F → F) (φ : F) (c : Fin 4 → F) :
-    equivPermLam_2 D δ' c - equivPermLam_2 D δ c = eighthPowerDifference c * lam D c *
+    scaledEighthPowerSymbol D δ' c - scaledEighthPowerSymbol D δ c = eighthPowerDifference c * lam D c *
       ((δ' (eighthPowerDifference c / c 3 ^ 8) - δ (eighthPowerDifference c / c 3 ^ 8) - φ * D (eighthPowerDifference c / c 3 ^ 8)) * D (c 1 / c 3) -
         (δ' (c 1 / c 3) - δ (c 1 / c 3) - φ * D (c 1 / c 3)) * D (eighthPowerDifference c / c 3 ^ 8)) /
       (eighthPowerDifference c / c 3 ^ 8 * (c 1 / c 3) * 2 * c 1 ^ 4 * c 3 ^ 4) := by
-  unfold equivPermLam_2 symbol
+  unfold scaledEighthPowerSymbol symbol
   ring
 
 theorem powIdentity_629 {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -3402,9 +3402,9 @@ theorem equivPermEqPow_4 {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem subLtPow_4 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ δ' : F → F) (φ : F) (h2 : w 2 < 1)
-    (hc : ∀ g, w (δ' g - δ g - φ * D g) ≤ w 2 * w g) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c)
+    (hc : ∀ g, w (δ' g - δ g - φ * D g) ≤ w 2 * w g) (c : Fin 4 → F) (hs : EighthPowerSolution D c)
     (hallImpl : ∀ i, w (c i) = maxCoordinateValuation w c) (hnb : eighthPowerGapRatio w c < 1) :
-    w (equivPermLam_2 D δ' c - equivPermLam_2 D δ c) < maxWronskianRatio D w c ^ 2 := by
+    w (scaledEighthPowerSymbol D δ' c - scaledEighthPowerSymbol D δ c) < maxWronskianRatio D w c ^ 2 := by
   have hNeInProof := hs.ne
   have hN : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hNeInProof
   have hN2 : 0 < maxCoordinateValuation w c ^ 2 := zero_lt_iff.mpr (pow_ne_zero 2 hN)
@@ -3481,10 +3481,10 @@ theorem subLtPow_4 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivatio
 
 theorem powBoundInProof_970 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (D : Derivation K F F) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (w : Valuation F Γ) (δ : F → F)
-    (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c)
+    (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (c : Fin 4 → F) (hs : EighthPowerSolution D c)
     (hallImpl : ∀ i, w (c i) = maxCoordinateValuation w c) (hnb : eighthPowerGapRatio w c < 1) (hnn : pairedWronskianRatio D w c < maxWronskianRatio D w c)
     (hmn : scaledMinorValuationRatio D w δ c 2 = maxWronskianRatio D w c) :
-    maxWronskianRatio D w c ^ 2 ≤ w (equivPermLam_2 D δ c) := by
+    maxWronskianRatio D w c ^ 2 ≤ w (scaledEighthPowerSymbol D δ c) := by
   have hNeInProof := hs.ne
   have hN : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hNeInProof
   have hT0Impl : 0 < maxWronskianRatio D w c := zero_lt_iff.mpr (valueNeZero_266 w c hs)
@@ -3539,7 +3539,7 @@ theorem powBoundInProof_970 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] 
   rw [← hl, hlam] at hF
   have hP : c 3 ^ 4 / (2 * c 1 ^ 4) * (c 1 / c 3) ^ 8 * 8 = 4 * (c 1 / c 3) ^ 4 := by
     field_simp [hNeInProof 1, hNeInProof 3]; ring
-  have key : equivPermLam_2 D δ c - (c 1 / c 3) ^ 4 * lam D c * (4 * (c 0 / c 1) ^ 8 *
+  have key : scaledEighthPowerSymbol D δ c - (c 1 / c 3) ^ 4 * lam D c * (4 * (c 0 / c 1) ^ 8 *
       symbol D δ (c 0 / c 1) (c 1 / c 3)) = c 3 ^ 4 / (2 * c 1 ^ 4) * lam D c *
       ((lam D c * δ ((c 1 / c 3) ^ 8 * ((c 0 / c 1) ^ 8 - 1)) -
           δ (c 1 / c 3) / (c 1 / c 3) * D ((c 1 / c 3) ^ 8 * ((c 0 / c 1) ^ 8 - 1)) -
@@ -3557,7 +3557,7 @@ theorem powBoundInProof_970 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] 
       max (w ((c 0 / c 1) ^ 4 - 1)) (max (w (2 * ((c 0 / c 1) ^ 2 - 1)))
         (max (w 4) (w ((c 0 / c 1) ^ 8 - 1)))) :=
     le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))
-  have hdiff : w (equivPermLam_2 D δ c - (c 1 / c 3) ^ 4 * lam D c * (4 * (c 0 / c 1) ^ 8 *
+  have hdiff : w (scaledEighthPowerSymbol D δ c - (c 1 / c 3) ^ 4 * lam D c * (4 * (c 0 / c 1) ^ 8 *
       symbol D δ (c 0 / c 1) (c 1 / c 3))) < maxWronskianRatio D w c ^ 2 := by
     rw [key, map_mul, map_mul, hlam]
     refine lt_of_le_of_lt (mul_le_mul_right (Valuation.map_add_le w
@@ -3572,49 +3572,49 @@ theorem powBoundInProof_970 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] 
       rw [sq (maxWronskianRatio D w c)]; ac_rfl
     rw [e, hwP, one_mul]
     exact mul_lt_of_lt_one_right (pow_pos hT0Impl 2) hm
-  have e : equivPermLam_2 D δ c = (c 1 / c 3) ^ 4 * lam D c * (4 * (c 0 / c 1) ^ 8 *
-      symbol D δ (c 0 / c 1) (c 1 / c 3)) + (equivPermLam_2 D δ c - (c 1 / c 3) ^ 4 * lam D c *
+  have e : scaledEighthPowerSymbol D δ c = (c 1 / c 3) ^ 4 * lam D c * (4 * (c 0 / c 1) ^ 8 *
+      symbol D δ (c 0 / c 1) (c 1 / c 3)) + (scaledEighthPowerSymbol D δ c - (c 1 / c 3) ^ 4 * lam D c *
       (4 * (c 0 / c 1) ^ 8 * symbol D δ (c 0 / c 1) (c 1 / c 3))) := by ring
   rw [e, Valuation.map_add_eq_of_lt_left _ (by rw [hWMemM]; exact hdiff), hWMemM]
 
 theorem algebraMapMapPow : IsAlgClosedCharZeroCondition_28 := by
   intro K F _ _ _ _ _ D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 _ _ hem detFinThree_17 _ hnb hnn hmn _
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
-  have hscImpl : SubMatrixRelEqCases D (subMemSubmodule a (algebraMap K F z) q) := (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a _ h2 S.subgroupEquivIdentity hζ ha q).1
-  have hnc : maxCoordinateValuation S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ≠ 0 := valueNeZero_157 _ _ hscImpl.ne
-  have hallImpl := divEqOneIffEqDivLtOneEq S.finsuppStrictBound _ hscImpl.eq hnc hem detFinThree_17 hnb
-  have hlowImpl := powBoundInProof_970 D arithmeticAllDegreesForm S.finsuppStrictBound S.δ0 h2 S.subgroupEquivIdentity _ hscImpl hallImpl hnb hnn hmn
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have hscImpl : EighthPowerSolution D (orientedPairingTuple a (algebraMap K F z) q) := (pderivInProof_11 K F D S.baseValuation S.δ0 a _ h2 S.base_isApproximateDerivation hζ ha q).1
+  have hnc : maxCoordinateValuation S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ≠ 0 := valueNeZero_157 _ _ hscImpl.ne
+  have hallImpl := divEqOneIffEqDivLtOneEq S.baseValuation _ hscImpl.eq hnc hem detFinThree_17 hnb
+  have hlowImpl := powBoundInProof_970 D arithmeticAllDegreesForm S.baseValuation S.δ0 h2 S.base_isApproximateDerivation _ hscImpl hallImpl hnb hnn hmn
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
-  have hch := subLtPow_4 D S.finsuppStrictBound S.δ0 (S.δ d) φ h2 hc _ hscImpl hallImpl hnb
-  have heq : S.finsuppStrictBound (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) =
-      S.finsuppStrictBound (equivPermLam_2 D S.δ0 (subMemSubmodule a (algebraMap K F z) q)) := by
-    have e : equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q) = equivPermLam_2 D S.δ0 (subMemSubmodule a (algebraMap K F z) q) +
-        (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q) - equivPermLam_2 D S.δ0 (subMemSubmodule a (algebraMap K F z) q)) := by
+  have hch := subLtPow_4 D S.baseValuation S.δ0 (S.δ d) φ h2 hc _ hscImpl hallImpl hnb
+  have heq : S.baseValuation (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) =
+      S.baseValuation (scaledEighthPowerSymbol D S.δ0 (orientedPairingTuple a (algebraMap K F z) q)) := by
+    have e : scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) = scaledEighthPowerSymbol D S.δ0 (orientedPairingTuple a (algebraMap K F z) q) +
+        (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) - scaledEighthPowerSymbol D S.δ0 (orientedPairingTuple a (algebraMap K F z) q)) := by
       ring
     rw [e, Valuation.map_add_eq_of_lt_left _ (lt_of_lt_of_le hch hlowImpl)]
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
   rw [map_pow withZeroMultiplicative_3 (S.w d _), H, ← map_pow, heq]
   apply monotoneInProof_35
-  rw [show maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 4 =
-    (maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 2) ^ 2 by rw [← pow_mul]]
+  rw [show maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 4 =
+    (maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 2) ^ 2 by rw [← pow_mul]]
   exact pow_le_pow_left₀ zero_le hlowImpl 2
 
 end MaxLeftCommMap'MonoTheory_2
 
 theorem algebraMapIdentity_272 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsHomogeneousSubalgebraCondition 2 w δ → SubMatrixRelEqCases D c →
-      ToMultisetCondition D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
-      w (equivPermLam_2 D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4))
-    (hE0 : ¬ firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1) (detFinThree_13 : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (hB : ∀ (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F), w 2 < 1 → IsApproximateDerivation 2 w δ → EighthPowerSolution D c →
+      WronskianValuationBounds D w δ c → firstPairValuationRatio w c < 1 → eighthPowerGapRatio w c < firstPairValuationRatio w c ^ 8 →
+      w (scaledEighthPowerSymbol D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) ((firstPairValuationRatio w c * maxWronskianRatio D w c) ^ 4))
+    (hE0 : ¬ firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1) (detFinThree_13 : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   exact algebraMapIdentity_459 MaxLeftCommMap'MonoTheory_2.algebraMapMapPow K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem hB hE0 detFinThree_13
 
 
@@ -3695,7 +3695,7 @@ lemma valuationMapNegEq_11 {K F : Type} [Field K] [Field F] [Algebra K F] {D : D
 
 lemma powBoundInProof_1500 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (b : Fin 4 → F) (Y : Γ) (h01Impl : w (coordinateWronskian D b 0 1) ≤ Y)
-    (hAddSubgroupBound : w (coordinateWronskian D b 0 2) ≤ Y) (hAddNeZero_2 : w (coordinateWronskian D b 0 3) ≤ Y) (h12 : w (coordinateWronskian D b 1 2) ≤ Y)
+    (hAddSubgroupBound : w (coordinateWronskian D b 0 2) ≤ Y) (argumentInProof_400 : w (coordinateWronskian D b 0 3) ≤ Y) (h12 : w (coordinateWronskian D b 1 2) ≤ Y)
     (h13 : w (coordinateWronskian D b 1 3) ≤ Y) (h23 : w (coordinateWronskian D b 2 3) ≤ Y) : maxWronskianRatio D w b ≤ Y / maxCoordinateValuation w b ^ 2 := by
   unfold maxWronskianRatio
   refine divEqMulInvMulLeMulLeftLe_4 (Finset.sup_le fun q _ => ?_)
@@ -3708,7 +3708,7 @@ lemma powBoundInProof_1500 {K F : Type} [Field K] [Field F] [Algebra K F] {D : D
     | rwa [valuationMapNegEq_11]
 
 lemma nonnegativeBound_12 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (b : Fin 4 → F) (hs : SubMatrixRelEqCases D b) (h8Impl : (8 : F) ≠ 0)
+    (w : Valuation F Γ) (b : Fin 4 → F) (hs : EighthPowerSolution D b) (h8Impl : (8 : F) ≠ 0)
     (h01Impl : max (w (b 0)) (w (b 1)) = maxCoordinateValuation w b) (h23 : max (w (b 2)) (w (b 3)) = maxCoordinateValuation w b)
     (i j : Fin 4) (hij : i ≠ j) (hi : w (b i) < maxCoordinateValuation w b) (hj : w (b j) < maxCoordinateValuation w b) :
     maxWronskianRatio D w b ≤ pairedWronskianRatio D w b := by
@@ -3770,34 +3770,34 @@ lemma nonnegativeBound_12 {K F : Type} [Field K] [Field F] [Algebra K F] {D : De
 
 lemma nonnegativeBound_16 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (h8Impl : (8 : F) ≠ 0)
-    (hn : maxCoordinateValuation w a ≠ 0) (q q' : Fin 3 × Bool) (hs : SubMatrixRelEqCases D (subMemSubmodule a ζ q))
-    (h01Impl : firstPairValuationRatio w (subMemSubmodule a ζ q) = 1) (h23 : firstPairValuationRatio w (existsFrameFlat (subMemSubmodule a ζ q)) = 1)
-    (h' : firstPairValuationRatio w (subMemSubmodule a ζ q') < 1) : maxWronskianRatio D w (subMemSubmodule a ζ q) ≤ pairedWronskianRatio D w (subMemSubmodule a ζ q) := by
+    (hn : maxCoordinateValuation w a ≠ 0) (q q' : Fin 3 × Bool) (hs : EighthPowerSolution D (orientedPairingTuple a ζ q))
+    (h01Impl : firstPairValuationRatio w (orientedPairingTuple a ζ q) = 1) (h23 : firstPairValuationRatio w (swapCoordinatePairs (orientedPairingTuple a ζ q)) = 1)
+    (h' : firstPairValuationRatio w (orientedPairingTuple a ζ q') < 1) : maxWronskianRatio D w (orientedPairingTuple a ζ q) ≤ pairedWronskianRatio D w (orientedPairingTuple a ζ q) := by
   have h1 := oneIdentity_122 w ζ hζ
-  have hnc : maxCoordinateValuation w (subMemSubmodule a ζ q) = maxCoordinateValuation w a := oneIdentityMaxIdentityEq w a ζ hζ q
-  have hnz : maxCoordinateValuation w (subMemSubmodule a ζ q) ≠ 0 := by rw [hnc]; exact hn
+  have hnc : maxCoordinateValuation w (orientedPairingTuple a ζ q) = maxCoordinateValuation w a := oneIdentityMaxIdentityEq w a ζ hζ q
+  have hnz : maxCoordinateValuation w (orientedPairingTuple a ζ q) ≠ 0 := by rw [hnc]; exact hn
   rw [iffOneIdentityUnfold w a ζ hζ hn] at h'
   obtain ⟨hi, hj⟩ := h'
   have hP : (P q').1 ≠ (P q').2 := by
     obtain ⟨i, s⟩ := q'; fin_cases i <;> cases s <;> decide
   have key : ∃ π' : Fin 4 → Fin 4, Function.Injective π' ∧
-      ∀ m, w (subMemSubmodule a ζ q (π' m)) = w (a m) := by
+      ∀ m, w (orientedPairingTuple a ζ q (π' m)) = w (a m) := by
     obtain ⟨i, s⟩ := q
     fin_cases i <;> cases s
-    · exact ⟨id, Function.injective_id, fun m => by simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+    · exact ⟨id, Function.injective_id, fun m => by simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
     · exact ⟨![2, 3, 0, 1], by decide,
-        fun m => by fin_cases m <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
-    · exact ⟨![0, 2, 1, 3], by decide, fun m => by fin_cases m <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]⟩
+        fun m => by fin_cases m <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
+    · exact ⟨![0, 2, 1, 3], by decide, fun m => by fin_cases m <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]⟩
     · exact ⟨![2, 0, 3, 1], by decide,
-        fun m => by fin_cases m <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]⟩
+        fun m => by fin_cases m <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]⟩
     · exact ⟨![0, 3, 2, 1], by decide,
-        fun m => by fin_cases m <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, map_mul, h1]⟩
+        fun m => by fin_cases m <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, map_mul, h1]⟩
     · exact ⟨![2, 1, 0, 3], by decide,
-        fun m => by fin_cases m <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, map_mul, h1]⟩
+        fun m => by fin_cases m <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, map_mul, h1]⟩
   obtain ⟨π', hinj, hπ⟩ := key
-  have hPermIdentity : max (w (subMemSubmodule a ζ q 0)) (w (subMemSubmodule a ζ q 1)) = maxCoordinateValuation w (subMemSubmodule a ζ q) :=
+  have hPermIdentity : max (w (orientedPairingTuple a ζ q 0)) (w (orientedPairingTuple a ζ q 1)) = maxCoordinateValuation w (orientedPairingTuple a ζ q) :=
     (div_eq_one_iff_eq hnz).mp h01Impl
-  have epsInProof_12 : max (w (subMemSubmodule a ζ q 2)) (w (subMemSubmodule a ζ q 3)) = maxCoordinateValuation w (subMemSubmodule a ζ q) := by
+  have epsInProof_12 : max (w (orientedPairingTuple a ζ q 2)) (w (orientedPairingTuple a ζ q 3)) = maxCoordinateValuation w (orientedPairingTuple a ζ q) := by
     unfold firstPairValuationRatio at h23
     rw [unfoldLeAntisymmEq] at h23
     exact (div_eq_one_iff_eq hnz).mp h23
@@ -3836,37 +3836,37 @@ lemma derivationLeibnizEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : De
 
 lemma oneIdentityFinCasesEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q : Fin 3 × Bool) : maxWronskianRatio D w (subMemSubmodule a ζ q) = maxWronskianRatio D w a := by
+    (q : Fin 3 × Bool) : maxWronskianRatio D w (orientedPairingTuple a ζ q) = maxWronskianRatio D w a := by
   have h1 := oneIdentity_122 w ζ hζ
   obtain ⟨i, s⟩ := q
   fin_cases i <;> cases s
   · exact derivationLeibnizEq w a _ 1 id id (fun _ => rfl)
-      (fun i => by simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]) (fun _ => by simp) (fun _ => by simp)
+      (fun i => by simp [orientedPairingTuple, swapPairsIf, pairingTuple]) (fun _ => by simp) (fun _ => by simp)
   · exact derivationLeibnizEq w a _ 1 σ σ iIdentity_6
-      (fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, σ]) (fun _ => by simp)
+      (fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, σ]) (fun _ => by simp)
       (fun _ => by simp)
   · exact derivationLeibnizEq w a _ 1 ![0, 2, 1, 3] ![0, 2, 1, 3]
       (fun i => by fin_cases i <;> rfl)
-      (fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]) (fun _ => by simp) (fun _ => by simp)
+      (fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]) (fun _ => by simp) (fun _ => by simp)
   · exact derivationLeibnizEq w a _ 1 ![1, 3, 0, 2] ![2, 0, 3, 1]
       (fun i => by fin_cases i <;> rfl)
-      (fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]) (fun _ => by simp)
+      (fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]) (fun _ => by simp)
       (fun _ => by simp)
   · exact derivationLeibnizEq w a _ ![1, ζ, 1, ζ] ![0, 3, 2, 1] ![0, 3, 2, 1]
       (fun i => by fin_cases i <;> rfl)
-      (fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3])
+      (fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple])
       (fun i => by fin_cases i <;> simp [h1]) (fun i => by fin_cases i <;> simp [hD])
   · exact derivationLeibnizEq w a _ ![1, ζ, 1, ζ] ![2, 1, 0, 3] ![2, 1, 0, 3]
       (fun i => by fin_cases i <;> rfl)
-      (fun i => by fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat])
+      (fun i => by fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs])
       (fun i => by fin_cases i <;> simp [h1]) (fun i => by fin_cases i <;> simp [hD])
 
-lemma mulBoundInProof_508 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma mulBoundInProof_508 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (g h : F) : w (δ (g * h) - g * δ h - h * δ g) ≤ w 2 * (w g * w h) := by
   have := hap.mul g h
   rwa [Nat.cast_ofNat] at this
 
-lemma powBoundInProof_1947 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma powBoundInProof_1947 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (h2 : w 2 < 1) (y t : F) (hy : w (δ y - t) ≤ w 2 * w y) :
     w (δ (y ^ 2) - 2 * y * t) ≤ w 2 * w y ^ 2 := by
   have e : δ (y ^ 2) - 2 * y * t = (δ (y * y) - y * δ y - y * δ y) + 2 * y * (δ y - t) := by
@@ -3880,7 +3880,7 @@ lemma powBoundInProof_1947 {F : Type} [Field F] (w : Valuation F Γ) (δ : F →
       _ ≤ 1 * w y * (w 2 * w y) := mul_le_mul' (mul_le_mul' h2.le le_rfl) le_rfl
       _ = w 2 * w y ^ 2 := by rw [one_mul, sq, mul_left_comm]
 
-lemma powBoundInProof_1256 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma powBoundInProof_1256 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (h2 : w 2 < 1) (x : F) : w (δ (x ^ 8) - 8 * x ^ 7 * δ x) ≤ w 2 * w x ^ 8 := by
   have s1 := powBoundInProof_1947 w δ hap h2 x (δ x) (by simp)
   have s2 := powBoundInProof_1947 w δ hap h2 (x ^ 2) (2 * x * δ x) (by rw [map_pow]; exact s1)
@@ -3913,7 +3913,7 @@ lemma subLtOne_15 {F : Type} [Field F] (w : Valuation F Γ) (h2 : w 2 < 1) (A : 
   exact lt_irrefl _ h8Impl
 
 lemma powBoundInProof_960 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h2 : w 2 < 1) (memComplSingletonIff : (2 : F) ≠ 0)
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (h2 : w 2 < 1) (argumentInProof_436 : (2 : F) ≠ 0)
     (hR : ∀ B : F, w (B - 1) < 1 → w (δ (B ^ 8 - 1) / 2 - 4 * B ^ 7 * δ B - (B ^ 4 - 1)) ≤
       max (w (2 * (B ^ 2 - 1))) (max (w 4) (w (B ^ 8 - 1))))
     (h A : F) (hh : h ≠ 0) (hA : w A = 1) (tailInProof_5 : w (A ^ 8 - 1) < 1) (T : Γ)
@@ -3967,7 +3967,7 @@ lemma powBoundInProof_960 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
       exact mul_le_one' hw2Impl (le_trans (Valuation.map_sub _ _ _) (by rw [hAn, map_one, max_self]))
   have addBound : w ((G * e2 + e1) / (2 * h ^ 8)) ≤ 1 := by
     have hd : 0 < w (2 * h ^ 8) := by
-      rw [zero_lt_iff]; exact (Valuation.ne_zero_iff w).mpr (mul_ne_zero memComplSingletonIff (pow_ne_zero _ hh))
+      rw [zero_lt_iff]; exact (Valuation.ne_zero_iff w).mpr (mul_ne_zero argumentInProof_436 (pow_ne_zero _ hh))
     rw [map_div₀, div_le_one₀ hd, map_mul w 2, map_pow]
     apply Valuation.map_add_le
     · rw [map_mul]
@@ -3991,11 +3991,11 @@ namespace MaxLeftCommMap'MonoTheory
 
 theorem mulLeOne_25 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (w : Valuation F Γ) (δ : F → F) (ζ : F) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hζ : ζ ^ 8 = -1) : w (4 * δ ζ) ≤ 1 := by
-  have memComplSingletonIff : (2 : F) ≠ 0 := by
+    (hap : IsApproximateDerivation 2 w δ) (hζ : ζ ^ 8 = -1) : w (4 * δ ζ) ≤ 1 := by
+  have argumentInProof_436 : (2 : F) ≠ 0 := by
     have h := (map_ne_zero (algebraMap K F)).mpr (two_ne_zero : (2 : K) ≠ 0)
     rwa [map_ofNat] at h
-  have hZeroLtIffIdentity_4 : 0 < w 2 := by rw [zero_lt_iff]; exact (Valuation.ne_zero_iff w).mpr memComplSingletonIff
+  have hZeroLtIffIdentity_4 : 0 < w 2 := by rw [zero_lt_iff]; exact (Valuation.ne_zero_iff w).mpr argumentInProof_436
   have hw2Impl : w 2 ≤ 1 := h2.le
   have hOneBound_37 : w 4 ≤ 1 := by
     rw [show (4 : F) = 2 * 2 by norm_num, map_mul]; exact mul_le_one' hw2Impl hw2Impl
@@ -4058,41 +4058,41 @@ theorem mulLeOne_25 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F
 
 theorem finCasesMatrixEq_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) :
-    maxScaledMinorRatio D w δ (evalEqZero_3 ζ 1 a) = maxScaledMinorRatio D w δ a := by
-  have hmi : ∀ k, w (scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) k) = w (scaledDifferentialMinor D δ a (![0, 2, 1, 3] k)) := by
+    maxScaledMinorRatio D w δ (pairingTuple ζ 1 a) = maxScaledMinorRatio D w δ a := by
+  have hmi : ∀ k, w (scaledDifferentialMinor D δ (pairingTuple ζ 1 a) k) = w (scaledDifferentialMinor D δ a (![0, 2, 1, 3] k)) := by
     intro k
     fin_cases k
-    · have : scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) 0 = -scaledDifferentialMinor D δ a 0 := by
-        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]; ring
-      show w (scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) 0) = w (scaledDifferentialMinor D δ a 0)
+    · have : scaledDifferentialMinor D δ (pairingTuple ζ 1 a) 0 = -scaledDifferentialMinor D δ a 0 := by
+        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]; ring
+      show w (scaledDifferentialMinor D δ (pairingTuple ζ 1 a) 0) = w (scaledDifferentialMinor D δ a 0)
       rw [this, Valuation.map_neg]
-    · have : scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) 1 = scaledDifferentialMinor D δ a 2 := by
-        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]
+    · have : scaledDifferentialMinor D δ (pairingTuple ζ 1 a) 1 = scaledDifferentialMinor D δ a 2 := by
+        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]
       simp only [this]; rfl
-    · have : scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) 2 = scaledDifferentialMinor D δ a 1 := by
-        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]
+    · have : scaledDifferentialMinor D δ (pairingTuple ζ 1 a) 2 = scaledDifferentialMinor D δ a 1 := by
+        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]
       simp only [this]; rfl
-    · have : scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) 3 = -scaledDifferentialMinor D δ a 3 := by
-        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove]; ring
-      show w (scaledDifferentialMinor D δ (evalEqZero_3 ζ 1 a) 3) = w (scaledDifferentialMinor D δ a 3)
+    · have : scaledDifferentialMinor D δ (pairingTuple ζ 1 a) 3 = -scaledDifferentialMinor D δ a 3 := by
+        simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove]; ring
+      show w (scaledDifferentialMinor D δ (pairingTuple ζ 1 a) 3) = w (scaledDifferentialMinor D δ a 3)
       rw [this, Valuation.map_neg]
-  have hn : maxCoordinateValuation w (evalEqZero_3 ζ 1 a) = maxCoordinateValuation w a := by
+  have hn : maxCoordinateValuation w (pairingTuple ζ 1 a) = maxCoordinateValuation w a := by
     rw [maxIdentity_208, maxIdentity_208]
-    simp only [evalEqZero_3, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero,
+    simp only [pairingTuple, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero,
       Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three]
     rw [max_assoc, max_left_comm (w (a 2)) (w (a 1)), ← max_assoc]
-  have e : ∀ k, scaledMinorValuationRatio D w δ (evalEqZero_3 ζ 1 a) k = scaledMinorValuationRatio D w δ a (![0, 2, 1, 3] k) := by
+  have e : ∀ k, scaledMinorValuationRatio D w δ (pairingTuple ζ 1 a) k = scaledMinorValuationRatio D w δ a (![0, 2, 1, 3] k) := by
     intro k; unfold scaledMinorValuationRatio; rw [hmi, hn]
   unfold maxScaledMinorRatio
   apply le_antisymm
   · exact Finset.sup_le fun k _ => by rw [e]; exact leSupMemUnivLe_7 w δ a _
   · refine Finset.sup_le fun k _ => ?_
-    have : scaledMinorValuationRatio D w δ a k = scaledMinorValuationRatio D w δ (evalEqZero_3 ζ 1 a) (![0, 2, 1, 3] k) := by
+    have : scaledMinorValuationRatio D w δ a k = scaledMinorValuationRatio D w δ (pairingTuple ζ 1 a) (![0, 2, 1, 3] k) := by
       rw [e]; fin_cases k <;> rfl
-    rw [this]; exact leSupMemUnivLe_7 w δ (evalEqZero_3 ζ 1 a) _
+    rw [this]; exact leSupMemUnivLe_7 w δ (pairingTuple ζ 1 a) _
 
 theorem mulBoundInProof_326 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (ζ x : F)
-    (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hζ : ζ ^ 8 = -1) (h4 : w (4 * δ ζ) ≤ 1) :
+    (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hζ : ζ ^ 8 = -1) (h4 : w (4 * δ ζ) ≤ 1) :
     w (4 * (δ (ζ * x) - ζ * δ x)) ≤ w x := by
   have h1 := oneIdentity_122 w ζ hζ
   have hm := hap.mul ζ x
@@ -4113,26 +4113,26 @@ theorem mulBoundInProof_326 {F : Type} [Field F] (w : Valuation F Γ) (δ : F �
 
 theorem mulIdentity_1433 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ : F → F) (a : Fin 4 → F) (ζ : F) (hD : D ζ = 0) (k : Fin 4) :
-    scaledDifferentialMinor D δ (evalEqZero_3 ζ 2 a) k + ζ ^ ((![2, 1, 2, 1] : Fin 4 → ℕ) k) *
+    scaledDifferentialMinor D δ (pairingTuple ζ 2 a) k + ζ ^ ((![2, 1, 2, 1] : Fin 4 → ℕ) k) *
         scaledDifferentialMinor D δ a ((![0, 3, 2, 1] : Fin 4 → Fin 4) k) =
-      4 * deletedCoordinateMinor D (evalEqZero_3 ζ 2 a)
+      4 * deletedCoordinateMinor D (pairingTuple ζ 2 a)
         ![0, δ (ζ * a 3) - ζ * δ (a 3), 0, δ (ζ * a 1) - ζ * δ (a 1)] k := by
   fin_cases k <;>
-    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, evalEqZero_3, Fin.succAbove, Derivation.leibniz, hD] <;> ring
+    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, pairingTuple, Fin.succAbove, Derivation.leibniz, hD] <;> ring
 
 theorem powBoundInProof_1429 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1)
     (hD : D ζ = 0) (hn : maxCoordinateValuation w a ≠ 0) (i j : Fin 4) :
-    w (coordinateWronskian D (evalEqZero_3 ζ 2 a) i j) ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 2 := by
+    w (coordinateWronskian D (pairingTuple ζ 2 a) i j) ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 2 := by
   have h1 := oneIdentity_122 w ζ hζ
-  have hb : ∀ i, evalEqZero_3 ζ 2 a i =
+  have hb : ∀ i, pairingTuple ζ 2 a i =
       (![1, ζ, 1, ζ] : Fin 4 → F) i * a ((![0, 3, 2, 1] : Fin 4 → Fin 4) i) := by
-    intro i; fin_cases i <;> simp [evalEqZero_3]
+    intro i; fin_cases i <;> simp [pairingTuple]
   have hc : ∀ i, D ((![1, ζ, 1, ζ] : Fin 4 → F) i) = 0 := by
     intro i; fin_cases i <;> simp [hD]
   have hw : ∀ i, w ((![1, ζ, 1, ζ] : Fin 4 → F) i) = 1 := by
     intro i; fin_cases i <;> simp [h1]
-  have e : coordinateWronskian D (evalEqZero_3 ζ 2 a) i j = (![1, ζ, 1, ζ] : Fin 4 → F) i * (![1, ζ, 1, ζ] : Fin 4 → F) j *
+  have e : coordinateWronskian D (pairingTuple ζ 2 a) i j = (![1, ζ, 1, ζ] : Fin 4 → F) i * (![1, ζ, 1, ζ] : Fin 4 → F) j *
       coordinateWronskian D a ((![0, 3, 2, 1] : Fin 4 → Fin 4) i) ((![0, 3, 2, 1] : Fin 4 → Fin 4) j) := by
     simp only [coordinateWronskian, hb, Derivation.leibniz, hc, smul_eq_mul, mul_zero, add_zero]; ring
   rw [e, map_mul, map_mul, hw, hw, one_mul, one_mul]
@@ -4140,9 +4140,9 @@ theorem powBoundInProof_1429 {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem mulLePow_149 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F)
-    (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
+    (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
     (h4 : w (4 * δ ζ) ≤ 1) (hn : maxCoordinateValuation w a ≠ 0) (k : Fin 4) :
-    w (4 * deletedCoordinateMinor D (evalEqZero_3 ζ 2 a)
+    w (4 * deletedCoordinateMinor D (pairingTuple ζ 2 a)
         ![0, δ (ζ * a 3) - ζ * δ (a 3), 0, δ (ζ * a 1) - ζ * δ (a 1)] k) ≤
       maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by
   set e : Fin 4 → F := ![0, δ (ζ * a 3) - ζ * δ (a 3), 0, δ (ζ * a 1) - ζ * δ (a 1)] with he
@@ -4153,7 +4153,7 @@ theorem mulLePow_149 {K F : Type} [Field K] [Field F] [Algebra K F]
     · exact le_trans (mulBoundInProof_326 w δ ζ (a 3) h2 hap hζ h4) (leSupMemUnivLe w a 3)
     · simp [he]
     · exact le_trans (mulBoundInProof_326 w δ ζ (a 1) h2 hap hζ h4) (leSupMemUnivLe w a 1)
-  have hb : ∀ i j l, w (4 * (e i * coordinateWronskian D (evalEqZero_3 ζ 2 a) j l)) ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by
+  have hb : ∀ i j l, w (4 * (e i * coordinateWronskian D (pairingTuple ζ 2 a) j l)) ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by
     intro i j l
     rw [← mul_assoc, map_mul]
     calc _ ≤ maxCoordinateValuation w a * (maxWronskianRatio D w a * maxCoordinateValuation w a ^ 2) :=
@@ -4164,29 +4164,29 @@ theorem mulLePow_149 {K F : Type} [Field K] [Field F] [Algebra K F]
   exact Valuation.map_add_le _ (Valuation.map_sub_le _ (hb _ _ _) (hb _ _ _)) (hb _ _ _)
 
 theorem maxBound_56 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+    (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ)
     (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (h4 : w (4 * δ ζ) ≤ 1) (hn : maxCoordinateValuation w a ≠ 0) :
-    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (evalEqZero_3 ζ 2 a)) (maxWronskianRatio D w a) := by
+    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (pairingTuple ζ 2 a)) (maxWronskianRatio D w a) := by
   have h1 := oneIdentity_122 w ζ hζ
-  have hnb : maxCoordinateValuation w (evalEqZero_3 ζ 2 a) = maxCoordinateValuation w a := by
-    simpa [subMemSubmodule, resultantIffRoots] using oneIdentityMaxIdentityEq w a ζ hζ (2, false)
+  have hnb : maxCoordinateValuation w (pairingTuple ζ 2 a) = maxCoordinateValuation w a := by
+    simpa [orientedPairingTuple, swapPairsIf] using oneIdentityMaxIdentityEq w a ζ hζ (2, false)
   have hk : ∀ k, scaledMinorValuationRatio D w δ a ((![0, 3, 2, 1] : Fin 4 → Fin 4) k) ≤
-      max (maxScaledMinorRatio D w δ (evalEqZero_3 ζ 2 a)) (maxWronskianRatio D w a) := by
+      max (maxScaledMinorRatio D w δ (pairingTuple ζ 2 a)) (maxWronskianRatio D w a) := by
     intro k
     unfold scaledMinorValuationRatio
-    refine le_trans (maxBound_89 (y := w (scaledDifferentialMinor D δ (evalEqZero_3 ζ 2 a) k)) (pow_ne_zero _ hn) ?_)
+    refine le_trans (maxBound_89 (y := w (scaledDifferentialMinor D δ (pairingTuple ζ 2 a) k)) (pow_ne_zero _ hn) ?_)
       (max_le_max ?_ le_rfl)
     · have id := mulIdentity_1433 D δ a ζ hD k
       have hw : w (scaledDifferentialMinor D δ a ((![0, 3, 2, 1] : Fin 4 → Fin 4) k)) =
-          w (4 * deletedCoordinateMinor D (evalEqZero_3 ζ 2 a)
+          w (4 * deletedCoordinateMinor D (pairingTuple ζ 2 a)
             ![0, δ (ζ * a 3) - ζ * δ (a 3), 0, δ (ζ * a 1) - ζ * δ (a 1)] k -
-            scaledDifferentialMinor D δ (evalEqZero_3 ζ 2 a) k) := by
+            scaledDifferentialMinor D δ (pairingTuple ζ 2 a) k) := by
         rw [← id, add_sub_cancel_left, map_mul, map_pow, h1, one_pow, one_mul]
       rw [hw]
       refine le_trans (Valuation.map_sub _ _ _) ?_
       rw [max_comm]
       exact max_le_max le_rfl (mulLePow_149 D w δ a ζ h2 hap hζ hD h4 hn k)
-    · rw [← hnb]; exact leSupMemUnivLe_7 w δ (evalEqZero_3 ζ 2 a) k
+    · rw [← hnb]; exact leSupMemUnivLe_7 w δ (pairingTuple ζ 2 a) k
   show Finset.univ.sup (scaledMinorValuationRatio D w δ a) ≤ _
   refine Finset.sup_le fun k _ => ?_
   have hkkImpl : k = (![0, 3, 2, 1] : Fin 4 → Fin 4) ((![0, 3, 2, 1] : Fin 4 → Fin 4) k) := by
@@ -4216,11 +4216,11 @@ lemma leMaxLeftLeMaxRightEq_2 {F : Type} [Field F] (w : Valuation F Γ) (u v : F
     · exact hv'
 
 theorem unfoldIfNegEq_3 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) (hr : ToMultisetCondition D w δ c)
+    (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F) (hs : EighthPowerSolution D c) (hr : WronskianValuationBounds D w δ c)
     (hem : ¬ firstPairValuationRatio w c < 1) : ∀ i, w (c i) = maxCoordinateValuation w c := by
   have hn : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hs.ne
   have hradImpl := hr
-  unfold ToMultisetCondition at hradImpl
+  unfold WronskianValuationBounds at hradImpl
   rw [if_neg hem] at hradImpl
   obtain ⟨valuationCondition_95, hnb, _, _⟩ := hradImpl
   have hUnfoldIdentity_7 : firstPairValuationRatio w c = 1 := le_antisymm (oneBound_480 w c) (not_lt.mp hem)
@@ -4248,12 +4248,12 @@ theorem unfoldIfNegEq_3 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
 
 theorem powBoundInProof_1466 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F)
-    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hs : SubMatrixRelEqCases D c)
+    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hs : EighthPowerSolution D c)
     (heightLeFinrank : ∀ i, w (c i) = maxCoordinateValuation w c) (hnb : eighthPowerGapRatio w c < 1) (hmn : scaledMinorValuationRatio D w δ c 2 < maxWronskianRatio D w c) :
-    w (equivPermLam_2 D δ c) ≤ maxWronskianRatio D w c ^ 2 := by
+    w (scaledEighthPowerSymbol D δ c) ≤ maxWronskianRatio D w c ^ 2 := by
   have hn : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hs.ne
   have hnp : 0 < maxCoordinateValuation w c := zero_lt_iff.mpr hn
-  have memComplSingletonIff : (2 : F) ≠ 0 := by
+  have argumentInProof_436 : (2 : F) ≠ 0 := by
     have e : algebraMap K F 2 = 2 := map_ofNat _ 2
     rw [← e]; exact (map_ne_zero _).mpr two_ne_zero
   have h3 : w (c 3) = maxCoordinateValuation w c := heightLeFinrank 3
@@ -4282,12 +4282,12 @@ theorem powBoundInProof_1466 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K]
     unfold eighthPowerGapRatio at hSpanGtDerivation
     rw [hbeqImpl, map_div₀, map_pow, ← hh1Impl, heightLeFinrank 1]
     exact hSpanGtDerivation
-  have symbolInProof_6 : equivPermLam_2 D δ c =
+  have symbolInProof_6 : scaledEighthPowerSymbol D δ c =
       D h * (δ (h ^ 8 * (A ^ 8 - 1)) * D h - δ h * D (h ^ 8 * (A ^ 8 - 1))) / (2 * h ^ 6) := by
     have hg : eighthPowerDifference c / c 3 ^ 8 = h ^ 8 * (A ^ 8 - 1) := by
       unfold eighthPowerDifference; rw [hA0Impl, hh1Impl]; field_simp
     have hq : c 1 / c 3 = h := by rw [hh1Impl]; field_simp
-    unfold equivPermLam_2 symbol lam coordinateWronskian
+    unfold scaledEighthPowerSymbol symbol lam coordinateWronskian
     rw [hg, hq]
     unfold eighthPowerDifference
     rw [hA0Impl, hh1Impl, Derivation.leibniz D (c 3) h]
@@ -4350,21 +4350,21 @@ theorem powBoundInProof_1466 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K]
       exact Valuation.map_sub_le _ (by rw [Valuation.map_neg]; exact hmi) hrestImpl
     rw [map_mul, map_pow] at hallImpl
     exact (mul_le_mul_iff_right₀ (zero_lt_iff.mpr (pow_ne_zero 3 hN))).mp hallImpl
-  have hbound := powBoundInProof_960 D w δ hap h2 memComplSingletonIff ((arithmeticAllDegreesForm K F w δ h2 hap).2) h A hAevalDistinct_3 hA tailInProof_5
+  have hbound := powBoundInProof_960 D w δ hap h2 argumentInProof_436 ((arithmeticAllDegreesForm K F w δ h2 hap).2) h A hAevalDistinct_3 hA tailInProof_5
     (maxWronskianRatio D w c) hT hY
   rw [← symbolInProof_6, hDetFinThree_27, one_mul] at hbound
   exact hbound
 
 lemma maxBound_132 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F)
-    (ζ : F) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
+    (ζ : F) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
     (hn : maxCoordinateValuation w a ≠ 0) (q : Fin 3 × Bool) :
-    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (subMemSubmodule a ζ q)) (maxWronskianRatio D w a) := by
+    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (orientedPairingTuple a ζ q)) (maxWronskianRatio D w a) := by
   obtain ⟨i, s⟩ := q
-  have hCardBound_12 : maxScaledMinorRatio D w δ (subMemSubmodule a ζ (i, s)) = maxScaledMinorRatio D w δ (evalEqZero_3 ζ i a) := by
+  have hCardBound_12 : maxScaledMinorRatio D w δ (orientedPairingTuple a ζ (i, s)) = maxScaledMinorRatio D w δ (pairingTuple ζ i a) := by
     cases s
-    · simp only [subMemSubmodule, resultantIffRoots, Bool.false_eq_true, ite_false]
-    · simp only [subMemSubmodule, resultantIffRoots, ite_true]
+    · simp only [orientedPairingTuple, swapPairsIf, Bool.false_eq_true, ite_false]
+    · simp only [orientedPairingTuple, swapPairsIf, ite_true]
       exact unfoldLeAntisymmEq_56 w δ _
   rw [hCardBound_12]
   fin_cases i
@@ -4375,17 +4375,17 @@ lemma maxBound_132 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
 
 lemma powLeMax_53 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F)
-    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hs : SubMatrixRelEqCases D c) (hr : ToMultisetCondition D w δ c)
+    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hs : EighthPowerSolution D c) (hr : WronskianValuationBounds D w δ c)
     (hem : ¬ firstPairValuationRatio w c < 1) :
-    w (equivPermLam_2 D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) (maxWronskianRatio D w c ^ 4) := by
+    w (scaledEighthPowerSymbol D δ c) ^ 2 ≤ max (max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c)) (maxWronskianRatio D w c ^ 4) := by
   have heightLeFinrank := unfoldIfNegEq_3 D w δ c hs hr hem
   have hradImpl := hr
-  unfold ToMultisetCondition at hradImpl
+  unfold WronskianValuationBounds at hradImpl
   rw [if_neg hem] at hradImpl
   obtain ⟨_, hnb, _, hjm⟩ := hradImpl
   have hmn : scaledMinorValuationRatio D w δ c 2 < maxWronskianRatio D w c := lt_of_le_of_lt (leSupMemUnivLe_7 w δ c 2) hjm
   have hE := powBoundInProof_1466 K F D w δ c arithmeticAllDegreesForm h2 hap hs heightLeFinrank hnb hmn
-  calc w (equivPermLam_2 D δ c) ^ 2 ≤ (maxWronskianRatio D w c ^ 2) ^ 2 := pow_le_pow_left' hE 2
+  calc w (scaledEighthPowerSymbol D δ c) ^ 2 ≤ (maxWronskianRatio D w c ^ 2) ^ 2 := pow_le_pow_left' hE 2
     _ = maxWronskianRatio D w c ^ 4 := by rw [← pow_mul]
     _ ≤ _ := le_max_right _ _
 
@@ -4393,22 +4393,22 @@ end MaxLeftCommMap'MonoTheory
 
 
 theorem algebraMapIdentity_202 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (detFinThree_13 : ¬ firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1) (hn : ¬ eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (detFinThree_13 : ¬ firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1) (hn : ¬ eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
   have hD : D (algebraMap K F z) = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc' : ∀ g, S.finsuppStrictBound (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc' : ∀ g, S.baseValuation (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g
     rw [Nat.cast_ofNat] at this
     rw [show S.δ0 g - S.δ d g - (-φ) * D g = -(S.δ d g - S.δ0 g - φ * D g) by ring,
@@ -4417,65 +4417,65 @@ theorem algebraMapIdentity_202 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
   have h8Impl : (8 : F) ≠ 0 := by
     have e : (8 : F) = algebraMap K F 8 := (map_ofNat (algebraMap K F) 8).symm
     rw [e, Ne, map_eq_zero_iff _ (algebraMap K F).injective]; norm_num
-  set c := subMemSubmodule a (algebraMap K F z) q with hCEqAdd
-  have hs : SubMatrixRelEqCases D c := (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a _ h2 S.subgroupEquivIdentity hζ ha q).1
-  have hnA : maxCoordinateValuation S.finsuppStrictBound a ≠ 0 := valueNeZero_157 _ a ha.ne
-  have hnc : maxCoordinateValuation S.finsuppStrictBound c ≠ 0 := valueNeZero_157 _ _ hs.ne
+  set c := orientedPairingTuple a (algebraMap K F z) q with hCEqAdd
+  have hs : EighthPowerSolution D c := (pderivInProof_11 K F D S.baseValuation S.δ0 a _ h2 S.base_isApproximateDerivation hζ ha q).1
+  have hnA : maxCoordinateValuation S.baseValuation a ≠ 0 := valueNeZero_157 _ a ha.ne
+  have hnc : maxCoordinateValuation S.baseValuation c ≠ 0 := valueNeZero_157 _ _ hs.ne
   have hxd : xi2 D (S.w d) (S.δ d) a (algebraMap K F z) = maxNonnegative_3 D (S.w d) (S.δ d) c :=
     ((pderivInProof_11 K F D (S.w d) (S.δ d) a _ h2InProof_3 (S.ap d) hζ ha q).2 hInsertNotMem).1
   have hLeAntisymmIdentity_6 : firstPairValuationRatio (S.w d) c = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp detFinThree_13)
   have hPowIdentity_132 := hInsertNotMem
-  unfold ToMultisetCondition at hPowIdentity_132
+  unfold WronskianValuationBounds at hPowIdentity_132
   rw [if_neg detFinThree_13] at hPowIdentity_132
   obtain ⟨hDetFinThree_47, hPowIdentity_156, hSymbol_6, hDetFinThree_46⟩ := hPowIdentity_132
-  have hE0 : ¬ ∃ q', firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q') < 1 := by
+  have hE0 : ¬ ∃ q', firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q') < 1 := by
     rintro ⟨q', hq'⟩
-    have hAlgebraMapIdentity_89 : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q') < 1 := xLtY_7 (by
+    have hAlgebraMapIdentity_89 : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q') < 1 := xLtY_7 (by
       rw [mapDivMaxIdentityEq _ _ H, map_one]; simpa using withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne hq')
     exact absurd (nonnegativeBound_16 (S.w d) a _ hζ h8Impl (valueNeZero_157 _ a ha.ne) q q' hs hLeAntisymmIdentity_6 hDetFinThree_47 hAlgebraMapIdentity_89)
       (not_le.mpr hSymbol_6)
-  have hEmNeZero : firstPairValuationRatio S.finsuppStrictBound c = 1 := by
+  have hEmNeZero : firstPairValuationRatio S.baseValuation c = 1 := by
     refine le_antisymm (oneBound_480 _ _) (not_lt.mp fun h => ?_)
     have := withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne h
     rw [← mapDivMaxIdentityEq _ _ H, hLeAntisymmIdentity_6] at this; exact lt_irrefl _ this
-  have hNbNonneg : eighthPowerGapRatio S.finsuppStrictBound c = 1 := by
+  have hNbNonneg : eighthPowerGapRatio S.baseValuation c = 1 := by
     refine le_antisymm (not_lt.mp fun h => ?_) (not_lt.mp hn)
     have h1 := withZeroRecZeroCoeLt inrMapOne (supNonnegative _ hZImpl _) h
     have h3 := monotoneInProof_35 hPowIdentity_156.le
     rw [mapDivMapPowEq_4 _ _ H] at h3
     exact absurd h3 (not_le.mpr h1)
-  have h4 : S.finsuppStrictBound 4 ≤ 1 := by
+  have h4 : S.baseValuation 4 ≤ 1 := by
     have e4 : (4 : F) = 2 * 2 := by norm_num
     rw [e4, map_mul]; exact mul_le_one' h2.le h2.le
-  have hPosDefEqSelfOfNhds : weightedWronskianRatio D S.finsuppStrictBound c = maxWronskianRatio D S.finsuppStrictBound c ^ 4 := by
+  have hPosDefEqSelfOfNhds : weightedWronskianRatio D S.baseValuation c = maxWronskianRatio D S.baseValuation c ^ 4 := by
     unfold weightedWronskianRatio
     rw [hNbNonneg, hEmNeZero]
     simp only [one_pow, mul_one, max_eq_left h4, div_one]
-  have hep := oneIdentityFinCasesEq (D := D) S.finsuppStrictBound a _ hζ hD q
-  have hByIdentity_590 : L (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) ≤ L (maxWronskianRatio D S.finsuppStrictBound a) := by
-    have e1 := MaxLeftCommMap'MonoTheory.maxBound_132 K F D S.finsuppStrictBound S.δ0 a _ arithmeticAllDegreesForm h2 S.subgroupEquivIdentity hζ hD hnA q
-    have e2 := maxBound_173 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc' c hnc
-    have e3Impl : L (maxScaledMinorRatio D S.finsuppStrictBound (S.δ d) c) ≤ L (maxWronskianRatio D S.finsuppStrictBound c) := by
+  have hep := oneIdentityFinCasesEq (D := D) S.baseValuation a _ hζ hD q
+  have hByIdentity_590 : L (maxScaledMinorRatio D S.baseValuation S.δ0 a) ≤ L (maxWronskianRatio D S.baseValuation a) := by
+    have e1 := MaxLeftCommMap'MonoTheory.maxBound_132 K F D S.baseValuation S.δ0 a _ arithmeticAllDegreesForm h2 S.base_isApproximateDerivation hζ hD hnA q
+    have e2 := maxBound_173 S.baseValuation (S.δ d) S.δ0 (-φ) hc' c hnc
+    have e3Impl : L (maxScaledMinorRatio D S.baseValuation (S.δ d) c) ≤ L (maxWronskianRatio D S.baseValuation c) := by
       rw [← supIdentityEq _ _ H, ← mapDivMapPowEq _ _ H]; exact monotoneInProof_35 hDetFinThree_46.le
     rw [hep] at e2 e3Impl
-    have hPowEqOnePow : S.finsuppStrictBound 8 ≤ 1 := (oneStrictBound_43 _ h2).le
+    have hPowEqOnePow : S.baseValuation 8 ≤ 1 := (oneStrictBound_43 _ h2).le
     refine le_trans (monotoneInProof_35 e1) ?_
     rw [maxIdentity_118]; refine max_le ?_ le_rfl
     refine le_trans (monotoneInProof_35 e2) ?_
     rw [maxIdentity_118]; exact max_le e3Impl (monotoneInProof_35 (mul_le_of_le_one_left zero_le hPowEqOnePow))
   have hmapSpan := MaxLeftCommMap'MonoTheory.powLeMax_53 K F D (S.w d) (S.δ d) c arithmeticAllDegreesForm h2InProof_3 (S.ap d) hs hInsertNotMem detFinThree_13
-  have hMap_7 : L (maxWronskianRatio D (S.w d) c ^ 4) = L (maxWronskianRatio D S.finsuppStrictBound a) ^ 4 := by
+  have hMap_7 : L (maxWronskianRatio D (S.w d) c ^ 4) = L (maxWronskianRatio D S.baseValuation a) ^ 4 := by
     rw [map_pow, mapDivMapPowEq _ _ H, hep]
-  have hB : L (weightedWronskianRatio D (S.w d) c) = L (maxWronskianRatio D S.finsuppStrictBound a) ^ 4 := by
+  have hB : L (weightedWronskianRatio D (S.w d) c) = L (maxWronskianRatio D S.baseValuation a) ^ 4 := by
     rw [mapDivMapMulEq _ _ H, hPosDefEqSelfOfNhds, map_pow, hep]
-  have hA : L ((pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2) ≤ L (maxWronskianRatio D S.finsuppStrictBound a) ^ 4 := by
+  have hA : L ((pairedWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c) ^ 2) ≤ L (maxWronskianRatio D S.baseValuation a) ^ 4 := by
     have e := monotoneInProof_35 hSymbol_6.le
     rw [nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, hep] at e
     rw [map_pow, map_mul, nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, hep]
-    calc (L (pairedWronskianRatio D S.finsuppStrictBound c) * L (maxWronskianRatio D S.finsuppStrictBound a)) ^ 2 ≤ (L (maxWronskianRatio D S.finsuppStrictBound a) * L (maxWronskianRatio D S.finsuppStrictBound a)) ^ 2 :=
+    calc (L (pairedWronskianRatio D S.baseValuation c) * L (maxWronskianRatio D S.baseValuation a)) ^ 2 ≤ (L (maxWronskianRatio D S.baseValuation a) * L (maxWronskianRatio D S.baseValuation a)) ^ 2 :=
           pow_le_pow_left₀ zero_le (mul_le_mul_left e _) 2
-      _ = L (maxWronskianRatio D S.finsuppStrictBound a) ^ 4 := by rw [← sq, ← pow_mul]
-  have hC : L (S.w d (equivPermLam_2 D (S.δ d) c) ^ 2) ≤ L (maxWronskianRatio D S.finsuppStrictBound a) ^ 4 := by
+      _ = L (maxWronskianRatio D S.baseValuation a) ^ 4 := by rw [← sq, ← pow_mul]
+  have hC : L (S.w d (scaledEighthPowerSymbol D (S.δ d) c) ^ 2) ≤ L (maxWronskianRatio D S.baseValuation a) ^ 4 := by
     refine le_trans (monotoneInProof_35 hmapSpan) ?_
     rw [maxIdentity_118, maxIdentity_118, hB, hMap_7]
     exact max_le (max_le hA le_rfl) le_rfl
@@ -4488,19 +4488,19 @@ theorem algebraMapIdentity_202 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
   rw [if_pos (by rw [hLeAntisymmIdentity_6, one_pow]; exact hPowIdentity_156), maxIdentity_118, maxIdentity_118, hB]
   exact le_antisymm (max_le (max_le hA le_rfl) hC) (le_trans (le_max_right _ _) (le_max_left _ _))
 
-lemma valueEqZero_868 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) :
+lemma valueEqZero_868 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) :
     δ 0 = 0 := by
   have := hap.mul 0 0
   simpa using this
 
-lemma oneMulMapOneLe_3 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) :
+lemma oneMulMapOneLe_3 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) :
     w (δ 1) ≤ w 2 := by
   have := hap.mul 1 1
   simp only [one_mul, map_one, mul_one, Nat.cast_ofNat] at this
   rwa [show δ 1 - δ 1 - δ 1 = -δ 1 by ring, Valuation.map_neg] at this
 
 lemma addNegCancelValuationLe_4 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) : w (δ (-1)) ≤ w 2 := by
+    (hap : IsApproximateDerivation 2 w δ) : w (δ (-1)) ≤ w 2 := by
   have h := hap.add 1 (-1)
   simp only [add_neg_cancel, valueEqZero_868 w δ hap, Valuation.map_neg, map_one, max_self,
     mul_one, Nat.cast_ofNat] at h
@@ -4509,7 +4509,7 @@ lemma addNegCancelValuationLe_4 {F : Type} [Field F] (w : Valuation F Γ) (δ : 
   refine le_trans (Valuation.map_sub _ _ _) (max_le ?_ (oneMulMapOneLe_3 w δ hap))
   rw [Valuation.map_neg]; exact h
 
-lemma addLeMax_20 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma addLeMax_20 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (g h : F) : w (δ (g - h) - δ g + δ h) ≤ w 2 * max (w g) (w h) := by
   have h1 := hap.add g (-h)
   have h2 := hap.mul (-1) h
@@ -4524,7 +4524,7 @@ lemma addLeMax_20 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap 
   · rw [map_mul, mul_comm]
     exact mul_le_mul' (addNegCancelValuationLe_4 w δ hap) (le_max_right _ _)
 
-lemma powBoundInProof_965 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma powBoundInProof_965 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (x : F) (n : ℕ) : w (δ (x ^ (n + 1)) - ((n : F) + 1) * x ^ n * δ x) ≤ w 2 * w x ^ (n + 1) := by
   induction n with
   | zero => simp
@@ -4542,8 +4542,8 @@ lemma powBoundInProof_965 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → 
       calc w x * _ ≤ w x * (w 2 * w x ^ (n + 1)) := mul_le_mul_right ih _
         _ = _ := by rw [pow_succ' (w x) (n + 1)]; exact mul_left_comm _ _ _
 
-lemma mulLeOne_24 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
-    (ζ : F) (hζ : ζ ^ 8 = -1) (memComplSingletonIff : w 2 ≠ 0) : w 4 * w (δ ζ) ≤ 1 := by
+lemma mulLeOne_24 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
+    (ζ : F) (hζ : ζ ^ 8 = -1) (argumentInProof_436 : w 2 ≠ 0) : w 4 * w (δ ζ) ≤ 1 := by
   have hp := powBoundInProof_965 w δ hap ζ 7
   rw [show (7 + 1 : ℕ) = 8 from rfl, hζ, oneIdentity_122 w ζ hζ, one_pow, mul_one] at hp
   have h8Impl : w (8 * ζ ^ 7 * δ ζ) ≤ w 2 := by
@@ -4556,9 +4556,9 @@ lemma mulLeOne_24 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap 
     rw [mul_one]
     calc w 2 * (w 4 * w (δ ζ)) = w 4 * w 2 * w (δ ζ) := by rw [mul_comm (w 4) (w 2), mul_assoc]
       _ ≤ _ := h8Impl
-  exact le_of_mul_le_mul_left this (zero_lt_iff.mpr memComplSingletonIff)
+  exact le_of_mul_le_mul_left this (zero_lt_iff.mpr argumentInProof_436)
 
-lemma powLeMul_74 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma powLeMul_74 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (u v : F) (hvImpl : v ≠ 0) :
     w (δ (u / v) - (v * δ u - u * δ v) / v ^ 2) ≤ w 2 * w (u / v) := by
   have hm := hap.mul (u / v) v
@@ -4578,16 +4578,16 @@ lemma powBoundInProof_1012 {K F : Type} [Field K] [Field F] [Algebra K F] {D : D
   exact powBoundInProof_53 w c hN i j
 
 lemma maxBound_72 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h2 : w 2 ≤ 1) (memComplSingletonIff : w 2 ≠ 0)
-    (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) (hu : ∀ i, w (c i) = maxCoordinateValuation w c) :
-    w (equivPermLam_2 D δ c) ≤ maxWronskianRatio D w c * max (scaledMinorValuationRatio D w δ c 2) (maxWronskianRatio D w c) := by
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (h2 : w 2 ≤ 1) (argumentInProof_436 : w 2 ≠ 0)
+    (c : Fin 4 → F) (hs : EighthPowerSolution D c) (hu : ∀ i, w (c i) = maxCoordinateValuation w c) :
+    w (scaledEighthPowerSymbol D δ c) ≤ maxWronskianRatio D w c * max (scaledMinorValuationRatio D w δ c 2) (maxWronskianRatio D w c) := by
   have hNeInProof := hs.ne
   have hN : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hNeInProof
   have hbe : eighthPowerDifference c ≠ 0 := sub_ne_zero.mpr hs.off.1
   have h0 := hNeInProof 0
   have h1 := hNeInProof 1
   have h3 := hNeInProof 3
-  have two : (2 : F) ≠ 0 := fun h => memComplSingletonIff (by rw [h, map_zero])
+  have two : (2 : F) ≠ 0 := fun h => argumentInProof_436 (by rw [h, map_zero])
   have hG : eighthPowerDifference c / c 3 ^ 8 = (c 0 / c 3) ^ 8 - (c 1 / c 3) ^ 8 := by
     rw [eighthPowerDifference]; field_simp
   have hDy : D (c 1 / c 3) = coordinateWronskian D c 3 1 / c 3 ^ 2 := by
@@ -4600,9 +4600,9 @@ lemma maxBound_72 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation
     simp only [smul_eq_mul, nsmul_eq_mul]
     norm_num
     ring
-  have hE : equivPermLam_2 D δ c = lam D c * c 3 ^ 5 / (2 * c 1 ^ 5) *
+  have hE : scaledEighthPowerSymbol D δ c = lam D c * c 3 ^ 5 / (2 * c 1 ^ 5) *
       (δ (eighthPowerDifference c / c 3 ^ 8) * D (c 1 / c 3) - δ (c 1 / c 3) * D (eighthPowerDifference c / c 3 ^ 8)) := by
-    unfold equivPermLam_2 symbol
+    unfold scaledEighthPowerSymbol symbol
     generalize δ (eighthPowerDifference c / c 3 ^ 8) = instLogDetMax
     generalize D (eighthPowerDifference c / c 3 ^ 8) = SubalgebraFinrankCondition
     generalize δ (c 1 / c 3) = valueEqZero_14
@@ -4677,7 +4677,7 @@ lemma maxBound_72 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation
     exact powBoundInProof_53 w c hN 3 1
   have hq : w (δ (eighthPowerDifference c / c 3 ^ 8) * D (c 1 / c 3) - δ (c 1 / c 3) * D (eighthPowerDifference c / c 3 ^ 8)) / w 2
       ≤ M := by
-    rw [div_le_iff₀ (zero_lt_iff.mpr memComplSingletonIff), mul_comm M]; exact hQb
+    rw [div_le_iff₀ (zero_lt_iff.mpr argumentInProof_436), mul_comm M]; exact hQb
   exact mul_le_mul' hlam hq
 
 lemma mapMulOneMulEq_2 {F : Type} [Field F] (w : Valuation F Γ) (X Y u : F) (hu : w u = 1)
@@ -4715,35 +4715,35 @@ lemma mulIdentityMapMulEq_3 {K F : Type} [Field K] [Field F] [Algebra K F] {D : 
 lemma mulIdentity_1130 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (a : Fin 4 → F) (i : Fin 3) :
     ∃ (t : Fin 4 → F) (π : Fin 4 → Fin 4), (∀ j, π (π j) = j) ∧ (∀ j, D (t j) = 0) ∧
-      (∀ j, w (t j) = 1) ∧ ∀ j, evalEqZero_3 ζ i a j = t j * a (π j) := by
+      (∀ j, w (t j) = 1) ∧ ∀ j, pairingTuple ζ i a j = t j * a (π j) := by
   have h1 := oneIdentity_122 w ζ hζ
   fin_cases i
   · refine ⟨![1, 1, 1, 1], ![0, 1, 2, 3], ?_, ?_, ?_, ?_⟩ <;> intro j <;> fin_cases j <;>
-      simp [evalEqZero_3]
+      simp [pairingTuple]
   · refine ⟨![1, 1, 1, 1], ![0, 2, 1, 3], ?_, ?_, ?_, ?_⟩ <;> intro j <;> fin_cases j <;>
-      simp [evalEqZero_3]
+      simp [pairingTuple]
   · refine ⟨![1, ζ, 1, ζ], ![0, 3, 2, 1], ?_, ?_, ?_, ?_⟩ <;> intro j <;> fin_cases j <;>
-      simp [evalEqZero_3, hD, h1]
+      simp [pairingTuple, hD, h1]
 
 lemma mulIdentityEq_6 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q : Fin 3 × Bool) : maxWronskianRatio D w (subMemSubmodule a ζ q) = maxWronskianRatio D w a := by
-  have hf : maxWronskianRatio D w (evalEqZero_3 ζ q.1 a) = maxWronskianRatio D w a := by
+    (q : Fin 3 × Bool) : maxWronskianRatio D w (orientedPairingTuple a ζ q) = maxWronskianRatio D w a := by
+  have hf : maxWronskianRatio D w (pairingTuple ζ q.1 a) = maxWronskianRatio D w a := by
     obtain ⟨t, π, hπ, hDt, hwt, hb⟩ := mulIdentity_1130 D w ζ hζ hD a q.1
     refine mulIdentityMapMulEq_3 w a _ t π hπ hDt hwt hb ?_
     have := oneIdentityMaxIdentityEq w a ζ hζ (q.1, false)
-    simpa [subMemSubmodule, resultantIffRoots] using this
+    simpa [orientedPairingTuple, swapPairsIf] using this
   obtain ⟨i, s⟩ := q
   cases s
-  · simpa [subMemSubmodule, resultantIffRoots] using hf
-  · simp only [subMemSubmodule, resultantIffRoots, ite_true]; rw [unfoldLeAntisymmEq_2]; exact hf
+  · simpa [orientedPairingTuple, swapPairsIf] using hf
+  · simp only [orientedPairingTuple, swapPairsIf, ite_true]; rw [unfoldLeAntisymmEq_2]; exact hf
 
 lemma addIdentity_710 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (a e f : Fin 4 → F) (k : Fin 4) :
     deletedCoordinateMinor D a (fun j => e j + f j) k = deletedCoordinateMinor D a e k + deletedCoordinateMinor D a f k := by
   rw [succAboveIdentity_3, succAboveIdentity_3, succAboveIdentity_3]; ring
 
-lemma mulBoundInProof_369 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
+lemma mulBoundInProof_369 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ)
     (h8Impl : w 8 ≤ 1) (t x : F) (hwt : w t = 1) (ht : w 4 * w (δ t) ≤ 1) :
     w (4 * (δ (t * x) - t * δ x)) ≤ w x := by
   have hm := hap.mul t x
@@ -4791,7 +4791,7 @@ lemma maxBound_176 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
   exact maxBound_89 (pow_ne_zero _ hN) ha
 
 lemma maxBound_83 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h8Impl : w 8 ≤ 1) (a b t : Fin 4 → F)
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (h8Impl : w 8 ≤ 1) (a b t : Fin 4 → F)
     (π : Fin 4 → Fin 4) (hb : ∀ j, b j = t j * a (π j)) (hwt : ∀ j, w (t j) = 1)
     (hOneIdentity_18 : ∀ j, w 4 * w (δ (t j)) ≤ 1) (hN : maxCoordinateValuation w b ≠ 0) (hnA : maxCoordinateValuation w b = maxCoordinateValuation w a)
     (hep : maxWronskianRatio D w b = maxWronskianRatio D w a)
@@ -4805,28 +4805,28 @@ lemma maxBound_83 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation
   rw [hnA]; exact leSupMemUnivLe w a _
 
 lemma maxBound_147 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h2 : w 2 ≤ 1) (memComplSingletonIff : w 2 ≠ 0)
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (h2 : w 2 ≤ 1) (argumentInProof_436 : w 2 ≠ 0)
     (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (hN : maxCoordinateValuation w a ≠ 0)
-    (q : Fin 3 × Bool) : maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (subMemSubmodule a ζ q)) (maxWronskianRatio D w a) := by
+    (q : Fin 3 × Bool) : maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (orientedPairingTuple a ζ q)) (maxWronskianRatio D w a) := by
   have h1 := oneIdentity_122 w ζ hζ
   have h8Impl : w (8 : F) ≤ 1 := by
     rw [show (8 : F) = 2 ^ 3 by norm_num, map_pow]; exact pow_le_one₀ zero_le h2
   have hδ1 : w 4 * w (δ 1) ≤ 1 :=
     le_trans (mul_le_mul_right (oneMulMapOneLe_3 w δ hap) _) (by rw [← mulIdentity_213]; exact h8Impl)
-  have detFinThree_18 := mulLeOne_24 w δ hap ζ hζ memComplSingletonIff
+  have detFinThree_18 := mulLeOne_24 w δ hap ζ hζ argumentInProof_436
   obtain ⟨i, s⟩ := q
-  have hnA : maxCoordinateValuation w (evalEqZero_3 ζ i a) = maxCoordinateValuation w a := by
+  have hnA : maxCoordinateValuation w (pairingTuple ζ i a) = maxCoordinateValuation w a := by
     have := oneIdentityMaxIdentityEq w a ζ hζ (i, false)
-    simpa [subMemSubmodule, resultantIffRoots] using this
-  have hep : maxWronskianRatio D w (evalEqZero_3 ζ i a) = maxWronskianRatio D w a := by
+    simpa [orientedPairingTuple, swapPairsIf] using this
+  have hep : maxWronskianRatio D w (pairingTuple ζ i a) = maxWronskianRatio D w a := by
     have := mulIdentityEq_6 (D := D) w a ζ hζ hD (i, false)
-    simpa [subMemSubmodule, resultantIffRoots] using this
-  have hN' : maxCoordinateValuation w (evalEqZero_3 ζ i a) ≠ 0 := by rw [hnA]; exact hN
-  have hf : maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (evalEqZero_3 ζ i a)) (maxWronskianRatio D w a) := by
+    simpa [orientedPairingTuple, swapPairsIf] using this
+  have hN' : maxCoordinateValuation w (pairingTuple ζ i a) ≠ 0 := by rw [hnA]; exact hN
+  have hf : maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (pairingTuple ζ i a)) (maxWronskianRatio D w a) := by
     fin_cases i
     · exact le_max_left _ _
     · refine maxBound_83 w δ hap h8Impl a _ ![1, 1, 1, 1] ![0, 2, 1, 3] ?_ ?_ ?_ hN' hnA hep ?_
-      · intro j; fin_cases j <;> simp [evalEqZero_3]
+      · intro j; fin_cases j <;> simp [pairingTuple]
       · intro j; fin_cases j <;> simp
       · intro j; fin_cases j <;> simpa using hδ1
       · intro k
@@ -4834,19 +4834,19 @@ lemma maxBound_147 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
         all_goals
         first
         | (apply mapMulOneMulEq_2 w _ _ (1) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (-1) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (ζ) (by simp [h1])
-           simp [minor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [minor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (-ζ) (by simp [h1])
-           simp [minor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [minor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (ζ ^ 2) (by simp [h1])
-           simp [minor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [minor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (-ζ ^ 2) (by simp [h1])
-           simp [minor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [minor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
     · refine maxBound_83 w δ hap h8Impl a _ ![1, ζ, 1, ζ] ![0, 3, 2, 1] ?_ ?_ ?_ hN' hnA hep ?_
-      · intro j; fin_cases j <;> simp [evalEqZero_3]
+      · intro j; fin_cases j <;> simp [pairingTuple]
       · intro j; fin_cases j <;> simp [h1]
       · intro j; fin_cases j <;> simpa using (by assumption : _)
       · intro k
@@ -4854,20 +4854,20 @@ lemma maxBound_147 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
         all_goals
         first
         | (apply mapMulOneMulEq_2 w _ _ (1) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (-1) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (ζ) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (-ζ) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (ζ ^ 2) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
         | (apply mapMulOneMulEq_2 w _ _ (-ζ ^ 2) (by simp [h1])
-           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, evalEqZero_3, hD, Derivation.leibniz] <;> ring1)
+           simp [deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, pairingTuple, hD, Derivation.leibniz] <;> ring1)
   cases s
-  · simpa [subMemSubmodule, resultantIffRoots] using hf
-  · simp only [subMemSubmodule, resultantIffRoots, ite_true]; rw [unfoldLeAntisymmEq_56]; exact hf
+  · simpa [orientedPairingTuple, swapPairsIf] using hf
+  · simp only [orientedPairingTuple, swapPairsIf, ite_true]; rw [unfoldLeAntisymmEq_56]; exact hf
 
 lemma xEqY_75 {x y : Γ} (hx : Z x) (hy : Z y) (h : L x = L y) : x = y := by
   rcases lt_trichotomy x y with h1 | h1 | h1
@@ -4898,43 +4898,43 @@ lemma unfoldEquivPermEq {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 →
     exact lt_irrefl _ hn
 
 theorem algebraMapIdentity_175 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (detFinThree_13 : ¬ firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1) (hn : eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (ht : ¬ pairedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (detFinThree_13 : ¬ firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1) (hn : eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (ht : ¬ pairedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
   have hD : D (algebraMap K F z) = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
   haveI : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
   have hValuationDistinct_34 : S.w d 2 ≠ 0 := (Valuation.ne_zero_iff _).mpr two_ne_zero
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc' : ∀ g, S.finsuppStrictBound (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc' : ∀ g, S.baseValuation (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g
     rw [Nat.cast_ofNat] at this
     rw [show S.δ0 g - S.δ d g - (-φ) * D g = -(S.δ d g - S.δ0 g - φ * D g) by ring,
       Valuation.map_neg]
     exact this
-  have hs : SubMatrixRelEqCases D (subMemSubmodule a (algebraMap K F z) q) := (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a _ h2 S.subgroupEquivIdentity hζ ha q).1
+  have hs : EighthPowerSolution D (orientedPairingTuple a (algebraMap K F z) q) := (pderivInProof_11 K F D S.baseValuation S.δ0 a _ h2 S.base_isApproximateDerivation hζ ha q).1
   have hxd : xi2 D (S.w d) (S.δ d) a (algebraMap K F z) =
-      maxNonnegative_3 D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) :=
+      maxNonnegative_3 D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) :=
     ((pderivInProof_11 K F D (S.w d) (S.δ d) a _ h2InProof_3 (S.ap d) hζ ha q).2 hInsertNotMem).1
-  set c := subMemSubmodule a (algebraMap K F z) q with hCEqAdd
+  set c := orientedPairingTuple a (algebraMap K F z) q with hCEqAdd
   have hNdImpl := valueNeZero_157 (S.w d) c hs.ne
   have hPowIdentity_132 := hInsertNotMem
-  unfold ToMultisetCondition at hPowIdentity_132
+  unfold WronskianValuationBounds at hPowIdentity_132
   rw [if_neg detFinThree_13] at hPowIdentity_132
   obtain ⟨tendstoGtAtTop, r1, r2, addBound⟩ := hPowIdentity_132
   have e1 : firstPairValuationRatio (S.w d) c = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp detFinThree_13)
   have u1 := unfoldEquivPermEq (S.w d) c hNdImpl e1 r1
-  have primrecGtUnpair := unfoldEquivPermEq (S.w d) (existsFrameFlat c) (by rw [unfoldLeAntisymmEq]; exact hNdImpl) tendstoGtAtTop
+  have primrecGtUnpair := unfoldEquivPermEq (S.w d) (swapCoordinatePairs c) (by rw [unfoldLeAntisymmEq]; exact hNdImpl) tendstoGtAtTop
     (by rw [unfoldEqInProof_12 _ _ hs.eq]; exact r1)
   rw [unfoldLeAntisymmEq] at primrecGtUnpair
   have hud : ∀ i, S.w d (c i) = maxCoordinateValuation (S.w d) c := by
@@ -4944,34 +4944,34 @@ theorem algebraMapIdentity_175 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
     · exact u1.2
     · exact primrecGtUnpair.1
     · exact primrecGtUnpair.2
-  have hu0 : ∀ i, S.finsuppStrictBound (c i) = maxCoordinateValuation S.finsuppStrictBound c := fun i =>
+  have hu0 : ∀ i, S.baseValuation (c i) = maxCoordinateValuation S.baseValuation c := fun i =>
     xEqY_75 (hZImpl _) (supNonnegative_2 _ hZImpl c) (by rw [← H, hud, supIdentityEq_2 _ _ H])
-  have hua : ∀ i, S.finsuppStrictBound (a i) = maxCoordinateValuation S.finsuppStrictBound a := by
-    obtain ⟨t, π, hπ, hDt, hwt, hb⟩ := mulIdentity_1130 D S.finsuppStrictBound _ hζ hD a q.1
-    have hf : ∀ j, S.finsuppStrictBound (evalEqZero_3 (algebraMap K F z) q.1 a j) = maxCoordinateValuation S.finsuppStrictBound a := by
-      rw [← oneIdentityMaxIdentityEq S.finsuppStrictBound a _ hζ q]
+  have hua : ∀ i, S.baseValuation (a i) = maxCoordinateValuation S.baseValuation a := by
+    obtain ⟨t, π, hπ, hDt, hwt, hb⟩ := mulIdentity_1130 D S.baseValuation _ hζ hD a q.1
+    have hf : ∀ j, S.baseValuation (pairingTuple (algebraMap K F z) q.1 a j) = maxCoordinateValuation S.baseValuation a := by
+      rw [← oneIdentityMaxIdentityEq S.baseValuation a _ hζ q]
       obtain ⟨i', s⟩ := q
       cases s
       · intro j; exact hu0 j
       · intro j
         have := hu0 (σ j)
-        simp only [hCEqAdd, subMemSubmodule, resultantIffRoots, ite_true, finCasesEq_10, iIdentity_6] at this
+        simp only [hCEqAdd, orientedPairingTuple, swapPairsIf, ite_true, finCasesEq_10, iIdentity_6] at this
         exact this
     intro i
     have := hf (π i)
     rwa [hb, hπ, map_mul, hwt, one_mul] at this
-  have hDetFinThree_38 := valueNeZero_157 S.finsuppStrictBound a ha.ne
-  have hE0 : ¬ ∃ q', firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q') < 1 := by
+  have hDetFinThree_38 := valueNeZero_157 S.baseValuation a ha.ne
+  have hE0 : ¬ ∃ q', firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q') < 1 := by
     rintro ⟨q', hq'⟩
-    rw [iffOneIdentityUnfold S.finsuppStrictBound a _ hζ hDetFinThree_38] at hq'
+    rw [iffOneIdentityUnfold S.baseValuation a _ hζ hDetFinThree_38] at hq'
     exact lt_irrefl _ (hua _ ▸ hq'.1)
-  have hx0 : xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z) = max (maxWronskianRatio D S.finsuppStrictBound a) (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) ^ 4 := by
+  have hx0 : xi2 D S.baseValuation S.δ0 a (algebraMap K F z) = max (maxWronskianRatio D S.baseValuation a) (maxScaledMinorRatio D S.baseValuation S.δ0 a) ^ 4 := by
     unfold xi2
     rw [dif_neg hR0Impl, dif_neg hE0]
-  have hZeroLtIffIdentity_12 : maxWronskianRatio D S.finsuppStrictBound c = maxWronskianRatio D S.finsuppStrictBound a := mulIdentityEq_6 S.finsuppStrictBound a _ hζ hD q
+  have hZeroLtIffIdentity_12 : maxWronskianRatio D S.baseValuation c = maxWronskianRatio D S.baseValuation a := mulIdentityEq_6 S.baseValuation a _ hζ hD q
   have hDetFinThree_42 : maxWronskianRatio D (S.w d) c = maxWronskianRatio D (S.w d) a := mulIdentityEq_6 (S.w d) a _ hζ hD q
-  have hDetFinThree_17 : L (maxWronskianRatio D (S.w d) c) = L (maxWronskianRatio D S.finsuppStrictBound a) := by rw [mapDivMapPowEq _ _ H, hZeroLtIffIdentity_12]
-  have hNonnegativeEqBy_10 : L (pairedWronskianRatio D (S.w d) c) = L (maxWronskianRatio D S.finsuppStrictBound a) := by
+  have hDetFinThree_17 : L (maxWronskianRatio D (S.w d) c) = L (maxWronskianRatio D S.baseValuation a) := by rw [mapDivMapPowEq _ _ H, hZeroLtIffIdentity_12]
+  have hNonnegativeEqBy_10 : L (pairedWronskianRatio D (S.w d) c) = L (maxWronskianRatio D S.baseValuation a) := by
     apply le_antisymm
     · rw [← hDetFinThree_17]; exact monotoneInProof_35 r2.le
     · rw [nonnegativeIdentity_28 _ _ H, ← hZeroLtIffIdentity_12]; exact monotoneInProof_35 (not_lt.mp ht)
@@ -4979,15 +4979,15 @@ theorem algebraMapIdentity_175 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
     refine le_trans (maxBound_147 (S.w d) (S.δ d) (S.ap d) h2InProof_3.le hValuationDistinct_34 a _ hζ hD
       (valueNeZero_157 _ a ha.ne) q) (max_le ?_ le_rfl)
     rw [← hDetFinThree_42]; exact addBound.le
-  have hByIdentity_394 : L (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) ≤ L (maxWronskianRatio D S.finsuppStrictBound a) := by
-    have e := maxBound_173 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc' a hDetFinThree_38
-    have h8Impl : S.finsuppStrictBound 8 ≤ 1 := (oneStrictBound_43 S.finsuppStrictBound h2).le
+  have hByIdentity_394 : L (maxScaledMinorRatio D S.baseValuation S.δ0 a) ≤ L (maxWronskianRatio D S.baseValuation a) := by
+    have e := maxBound_173 S.baseValuation (S.δ d) S.δ0 (-φ) hc' a hDetFinThree_38
+    have h8Impl : S.baseValuation 8 ≤ 1 := (oneStrictBound_43 S.baseValuation h2).le
     refine le_trans (monotoneInProof_35 e) ?_
     rw [maxIdentity_118]
     refine max_le ?_ (monotoneInProof_35 (mul_le_of_le_one_left zero_le h8Impl))
     rw [← supIdentityEq _ _ H, ← mapDivMapPowEq _ _ H]
     exact monotoneInProof_35 hjd
-  have hPowEqSqLe : S.w d (equivPermLam_2 D (S.δ d) c) ≤ maxWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c := by
+  have hPowEqSqLe : S.w d (scaledEighthPowerSymbol D (S.δ d) c) ≤ maxWronskianRatio D (S.w d) c * maxWronskianRatio D (S.w d) c := by
     refine le_trans (maxBound_72 (S.w d) (S.δ d) (S.ap d) h2InProof_3.le hValuationDistinct_34 c hs hud) ?_
     exact mul_le_mul_right (max_le (le_trans (leSupMemUnivLe_7 _ _ _ 2) addBound.le) le_rfl) _
   have hzu : maxNonnegative_3 D (S.w d) (S.δ d) c ≤ maxWronskianRatio D (S.w d) c ^ 4 := by
@@ -5021,8 +5021,8 @@ theorem algebraMapIdentity_175 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
     rw [map_pow, map_pow, maxIdentity_118, max_eq_left hByIdentity_394, map_mul, hNonnegativeEqBy_10, hDetFinThree_17, ← sq, ← pow_mul]
 
 theorem primeCastOfNat {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ δ' : F → F) (φ : F) (hap : IsHomogeneousSubalgebraCondition 2 w δ)
-    (hc : ∀ g, w (δ' g - δ g - φ * D g) ≤ w 2 * w g) : IsHomogeneousSubalgebraCondition 2 w δ' := by
+    (w : Valuation F Γ) (δ δ' : F → F) (φ : F) (hap : IsApproximateDerivation 2 w δ)
+    (hc : ∀ g, w (δ' g - δ g - φ * D g) ≤ w 2 * w g) : IsApproximateDerivation 2 w δ' := by
   have a1 := hap.add
   have a2 := hap.mul
   have a3 := hap.prime
@@ -5065,7 +5065,7 @@ theorem mulIdentity_1204 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Der
   unfold coordinateWronskian; field_simp [hc i, hc j]
 
 theorem powIdentity_967 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) (hallImpl : ∀ i, w (c i) = maxCoordinateValuation w c)
+    (w : Valuation F Γ) (c : Fin 4 → F) (hs : EighthPowerSolution D c) (hallImpl : ∀ i, w (c i) = maxCoordinateValuation w c)
     (ht : pairedWronskianRatio D w c < maxWronskianRatio D w c) : w (coordinateWronskian D c 1 3) = maxWronskianRatio D w c * maxCoordinateValuation w c ^ 2 := by
   set N := maxCoordinateValuation w c with hXIdentity_2
   have hN : N ≠ 0 := valueNeZero_157 w c hs.ne
@@ -5125,7 +5125,7 @@ theorem powIdentity_967 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
   exact lt_irrefl _ (hOneLeMul_5 ▸ hPowEqBy_344 p.1 p.2)
 
 theorem equivPermEqPow_15 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) : eighthPowerDifference c / c 3 ^ 8 = (c 2 / c 3) ^ 8 - 1 := by
+    (c : Fin 4 → F) (hs : EighthPowerSolution D c) : eighthPowerDifference c / c 3 ^ 8 = (c 2 / c 3) ^ 8 - 1 := by
   have h3 := hs.ne 3
   unfold eighthPowerDifference
   field_simp
@@ -5156,8 +5156,8 @@ theorem subLtPow {F : Type} [Field F] (w : Valuation F Γ) (h2 : w 2 < 1) (B : F
   exact ⟨s1, s4Impl⟩
 
 theorem symbolIdentity_12 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (δ : F → F) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) (ofMulPow_2 : (2 : F) ≠ 0) :
-    equivPermLam_2 D δ c = D (c 1 / c 3) / (c 1 / c 3) * (c 2 / c 3) ^ 8 *
+    (δ : F → F) (c : Fin 4 → F) (hs : EighthPowerSolution D c) (ofMulPow_2 : (2 : F) ≠ 0) :
+    scaledEighthPowerSymbol D δ c = D (c 1 / c 3) / (c 1 / c 3) * (c 2 / c 3) ^ 8 *
             (4 * symbol D δ (c 2 / c 3) (c 1 / c 3)) / (c 1 / c 3) ^ 4 +
       (D (c 1 / c 3) / (c 1 / c 3)) ^ 2 * ((c 2 / c 3) ^ 4 - 1 +
         (δ ((c 2 / c 3) ^ 8 - 1) / 2 - 4 * (c 2 / c 3) ^ 7 * δ (c 2 / c 3) -
@@ -5186,7 +5186,7 @@ theorem symbolIdentity_12 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     ring
   have hbe : eighthPowerDifference c = (B ^ 8 - 1) * c 3 ^ 8 := by
     rw [← equivPermEqPow_15 D c hs]; field_simp
-  unfold equivPermLam_2
+  unfold scaledEighthPowerSymbol
   rw [equivPermEqPow_15 D c hs, ← hBd, ← hNatDegreeEqPolynomial, hlam, hbe, hc1]
   unfold symbol
   rw [hCastSuccIdentity]
@@ -5208,7 +5208,7 @@ theorem addIdentity_1234 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Der
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (unfold scaledDifferentialMinor; rw [succAboveIdentity_3]; rfl)
 
 theorem symbolEqMul_3 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (δ : F → F) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) :
+    (δ : F → F) (c : Fin 4 → F) (hs : EighthPowerSolution D c) :
     4 * symbol D δ (c 2 / c 3) (c 1 / c 3) = scaledDifferentialMinor D δ c 0 / (c 1 * c 2 * c 3) +
       4 * (-((δ (c 2) - c 2 / c 3 * δ (c 3) - c 3 * δ (c 2 / c 3)) / c 2) *
           (D (c 1 / c 3) / (c 1 / c 3)) +
@@ -5281,7 +5281,7 @@ theorem powIdentity_746 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
     (4 * (c 1 * δ (c 2) - c 2 * δ (c 1))) * hY
 
 theorem mulIdentity_1215 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) (i : Fin 4) :
+    (c : Fin 4 → F) (hs : EighthPowerSolution D c) (i : Fin 4) :
     D (c i / c 3) / (c i / c 3) = coordinateWronskian D c 3 i / (c i * c 3) := by
   have hi := hs.ne i
   have h3 := hs.ne 3
@@ -5296,7 +5296,7 @@ theorem mulIdentity_1215 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Der
   ring
 
 theorem powIdentity_608 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c)
+    (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F) (hs : EighthPowerSolution D c)
     (hallImpl : ∀ i, w (c i) = maxCoordinateValuation w c)
     (hσ : w (4 * (c 0 ^ 7 * δ (c 0) + c 3 ^ 7 * δ (c 3) - c 1 ^ 7 * δ (c 1) - c 2 ^ 7 * δ (c 2)))
       < maxCoordinateValuation w c ^ 8)
@@ -5357,10 +5357,10 @@ theorem powIdentity_608 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
 
 theorem powIdentity_636 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (c : Fin 4 → F)
-    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hs : SubMatrixRelEqCases D c)
+    (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hs : EighthPowerSolution D c)
     (hallImpl : ∀ i, w (c i) = maxCoordinateValuation w c) (hnb : eighthPowerGapRatio w c < 1) (ht : pairedWronskianRatio D w c < maxWronskianRatio D w c)
     (hj1 : maxScaledMinorRatio D w δ c ≤ maxWronskianRatio D w c) (hj2 : maxWronskianRatio D w c ≤ maxScaledMinorRatio D w δ c) :
-    w (equivPermLam_2 D δ c) = maxWronskianRatio D w c ^ 2 := by
+    w (scaledEighthPowerSymbol D δ c) = maxWronskianRatio D w c ^ 2 := by
   obtain ⟨R1Impl, R2Impl⟩ := arithmeticAllDegreesForm K F w δ h2 hap
   have ofMulPow_2 : (2 : F) ≠ 0 := by
     have : algebraMap K F 2 ≠ 0 := (map_ne_zero _).mpr two_ne_zero
@@ -5545,21 +5545,21 @@ theorem mulIdentityMapMulEq {K F : Type} [Field K] [Field F] [Algebra K F] (D : 
       (Finset.mem_univ (π p.1, π p.2))
 
 theorem mulIdentity_909 {F : Type} [Field F] (ζ : F) (a : Fin 4 → F) (i : Fin 4) :
-    evalEqZero_3 ζ 1 a i = (fun _ => (1 : F)) i * a (![0, 2, 1, 3] i) := by
-  fin_cases i <;> simp [evalEqZero_3]
+    pairingTuple ζ 1 a i = (fun _ => (1 : F)) i * a (![0, 2, 1, 3] i) := by
+  fin_cases i <;> simp [pairingTuple]
 
 theorem mulIdentity_1389 {F : Type} [Field F] (ζ : F) (a : Fin 4 → F) (i : Fin 4) :
-    evalEqZero_3 ζ 2 a i = ![1, ζ, 1, ζ] i * a (![0, 3, 2, 1] i) := by
-  fin_cases i <;> simp [evalEqZero_3]
+    pairingTuple ζ 2 a i = ![1, ζ, 1, ζ] i * a (![0, 3, 2, 1] i) := by
+  fin_cases i <;> simp [pairingTuple]
 
 theorem oneIdentityFinCasesEq_3 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q : Fin 3 × Bool) : maxWronskianRatio D w (subMemSubmodule a ζ q) = maxWronskianRatio D w a := by
+    (q : Fin 3 × Bool) : maxWronskianRatio D w (orientedPairingTuple a ζ q) = maxWronskianRatio D w a := by
   have h1 := oneIdentity_122 w ζ hζ
-  have hn : ∀ i, maxCoordinateValuation w (evalEqZero_3 ζ i a) = maxCoordinateValuation w a := fun i => by
+  have hn : ∀ i, maxCoordinateValuation w (pairingTuple ζ i a) = maxCoordinateValuation w a := fun i => by
     have := oneIdentityMaxIdentityEq w a ζ hζ (i, false)
-    simpa [subMemSubmodule, resultantIffRoots] using this
-  have hf : ∀ i, maxWronskianRatio D w (evalEqZero_3 ζ i a) = maxWronskianRatio D w a := by
+    simpa [orientedPairingTuple, swapPairsIf] using this
+  have hf : ∀ i, maxWronskianRatio D w (pairingTuple ζ i a) = maxWronskianRatio D w a := by
     intro i
     fin_cases i
     · rfl
@@ -5571,7 +5571,7 @@ theorem oneIdentityFinCasesEq_3 {K F : Type} [Field K] [Field F] [Algebra K F] (
   obtain ⟨i, s⟩ := q
   cases s
   · exact hf i
-  · simp only [subMemSubmodule, resultantIffRoots, ite_true]
+  · simp only [orientedPairingTuple, swapPairsIf, ite_true]
     rw [unfoldLeAntisymmEq_2]; exact hf i
 
 theorem mapMulOneMulEq_7 {F : Type} [Field F] (w : Valuation F Γ) (x y s : F) (hs : w s = 1)
@@ -5580,11 +5580,11 @@ theorem mapMulOneMulEq_7 {F : Type} [Field F] (w : Valuation F Γ) (x y s : F) (
 
 theorem detFinThreeLe {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) :
-    maxScaledMinorRatio D w δ a ≤ maxScaledMinorRatio D w δ (evalEqZero_3 ζ 1 a) := by
-  have hn : maxCoordinateValuation w (evalEqZero_3 ζ 1 a) = maxCoordinateValuation w a := by
+    maxScaledMinorRatio D w δ a ≤ maxScaledMinorRatio D w δ (pairingTuple ζ 1 a) := by
+  have hn : maxCoordinateValuation w (pairingTuple ζ 1 a) = maxCoordinateValuation w a := by
     have := oneIdentityMaxIdentityEq w a ζ hζ (1, false)
-    simpa [subMemSubmodule, resultantIffRoots] using this
-  obtain ⟨c, hcd⟩ : ∃ c, c = evalEqZero_3 ζ 1 a := ⟨_, rfl⟩
+    simpa [orientedPairingTuple, swapPairsIf] using this
+  obtain ⟨c, hcd⟩ : ∃ c, c = pairingTuple ζ 1 a := ⟨_, rfl⟩
   rw [← hcd] at hn ⊢
   have c0 : c 0 = a 0 := by rw [hcd]; rfl
   have c1 : c 1 = a 2 := by rw [hcd]; rfl
@@ -5626,18 +5626,18 @@ theorem addBoundLePow {F : Type} [Field F] (w : Valuation F Γ) (r1 addBound X Y
 
 theorem maxBound_204 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hz4Impl : w (4 * δ ζ) ≤ 1) :
-    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (evalEqZero_3 ζ 2 a)) (maxWronskianRatio D w a) := by
+    (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hz4Impl : w (4 * δ ζ) ≤ 1) :
+    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (pairingTuple ζ 2 a)) (maxWronskianRatio D w a) := by
   have hw1 := oneIdentity_122 w ζ hζ
   have am := hap.mul
   simp only [Nat.cast_ofNat] at am
-  have hn : maxCoordinateValuation w (evalEqZero_3 ζ 2 a) = maxCoordinateValuation w a := by
+  have hn : maxCoordinateValuation w (pairingTuple ζ 2 a) = maxCoordinateValuation w a := by
     have := oneIdentityMaxIdentityEq w a ζ hζ (2, false)
-    simpa [subMemSubmodule, resultantIffRoots] using this
-  have hep : maxWronskianRatio D w (evalEqZero_3 ζ 2 a) = maxWronskianRatio D w a := by
+    simpa [orientedPairingTuple, swapPairsIf] using this
+  have hep : maxWronskianRatio D w (pairingTuple ζ 2 a) = maxWronskianRatio D w a := by
     have := oneIdentityFinCasesEq_3 D w a ζ hζ hD (2, false)
-    simpa [subMemSubmodule, resultantIffRoots] using this
-  obtain ⟨c, hcd⟩ : ∃ c, c = evalEqZero_3 ζ 2 a := ⟨_, rfl⟩
+    simpa [orientedPairingTuple, swapPairsIf] using this
+  obtain ⟨c, hcd⟩ : ∃ c, c = pairingTuple ζ 2 a := ⟨_, rfl⟩
   rw [← hcd] at hn hep ⊢
   set N := maxCoordinateValuation w a with hNdImpl
   by_cases hN : N = 0
@@ -5703,7 +5703,7 @@ theorem maxBound_204 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
 
 theorem mulLeOne_39 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (w : Valuation F Γ) (δ : F → F) (ζ : F) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (h2 : w 2 < 1)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hζ : ζ ^ 8 = -1) : w (4 * δ ζ) ≤ 1 := by
+    (hap : IsApproximateDerivation 2 w δ) (hζ : ζ ^ 8 = -1) : w (4 * δ ζ) ≤ 1 := by
   have ofMulPow_2 : (2 : F) ≠ 0 := by
     have : algebraMap K F 2 ≠ 0 := (map_ne_zero _).mpr two_ne_zero
     rwa [map_ofNat] at this
@@ -5740,21 +5740,21 @@ theorem mulLeOne_39 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F
 
 theorem maxBound_124 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (h2 : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (hz4Impl : w (4 * δ ζ) ≤ 1) (q : Fin 3 × Bool) :
-    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (subMemSubmodule a ζ q)) (maxWronskianRatio D w a) := by
+    (h2 : w 2 < 1) (hap : IsApproximateDerivation 2 w δ) (hz4Impl : w (4 * δ ζ) ≤ 1) (q : Fin 3 × Bool) :
+    maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (orientedPairingTuple a ζ q)) (maxWronskianRatio D w a) := by
   obtain ⟨i, s⟩ := q
-  have hf : maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (evalEqZero_3 ζ i a)) (maxWronskianRatio D w a) := by
+  have hf : maxScaledMinorRatio D w δ a ≤ max (maxScaledMinorRatio D w δ (pairingTuple ζ i a)) (maxWronskianRatio D w a) := by
     fin_cases i
     · exact le_max_of_le_left le_rfl
     · exact le_max_of_le_left (detFinThreeLe D w δ a ζ hζ)
     · exact maxBound_204 D w δ a ζ hζ hD h2 hap hz4Impl
   cases s
-  · simpa [subMemSubmodule, resultantIffRoots] using hf
-  · simp only [subMemSubmodule, resultantIffRoots, ite_true]
+  · simpa [orientedPairingTuple, swapPairsIf] using hf
+  · simp only [orientedPairingTuple, swapPairsIf, ite_true]
     rw [unfoldLeAntisymmEq_56]; exact hf
 
 theorem oneIdentityFinCasesEq_2 {F : Type} [Field F] (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F)
-    (hζ : ζ ^ 8 = -1) (q : Fin 3 × Bool) (h : ∀ i, w (subMemSubmodule a ζ q i) = maxCoordinateValuation w a) :
+    (hζ : ζ ^ 8 = -1) (q : Fin 3 × Bool) (h : ∀ i, w (orientedPairingTuple a ζ q i) = maxCoordinateValuation w a) :
     ∀ j, w (a j) = maxCoordinateValuation w a := by
   have hw1 := oneIdentity_122 w ζ hζ
   have h0 := h 0
@@ -5764,7 +5764,7 @@ theorem oneIdentityFinCasesEq_2 {F : Type} [Field F] (w : Valuation F Γ) (a : F
   obtain ⟨i, s⟩ := q
   intro j
   fin_cases i <;> cases s <;> fin_cases j <;>
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, map_mul, hw1] at h0 h1 h2 h3 ⊢ <;> assumption
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, map_mul, hw1] at h0 h1 h2 h3 ⊢ <;> assumption
 
 theorem ltOrEqOfLeLeMaxLeftEq {F : Type} [Field F] (w : Valuation F Γ) (x y : F) (N : Γ)
     (hm : max (w x) (w y) = N) (hb : w (x ^ 8 - y ^ 8) < N ^ 8) : w x = N ∧ w y = N := by
@@ -5786,7 +5786,7 @@ theorem ltOrEqOfLeLeMaxLeftEq {F : Type} [Field F] (w : Valuation F Γ) (x y : F
   · rw [hm] at hx hy; exact ⟨hx, hy⟩
 
 theorem maxLePow_22 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (c : Fin 4 → F) (hs : SubMatrixRelEqCases D c) (he : firstPairValuationRatio w c = 1) (hnb : eighthPowerGapRatio w c ≤ 1) :
+    (w : Valuation F Γ) (c : Fin 4 → F) (hs : EighthPowerSolution D c) (he : firstPairValuationRatio w c = 1) (hnb : eighthPowerGapRatio w c ≤ 1) :
     max ((pairedWronskianRatio D w c * maxWronskianRatio D w c) ^ 2) (weightedWronskianRatio D w c) ≤ maxWronskianRatio D w c ^ 4 := by
   have hN : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hs.ne
   have hnn : pairedWronskianRatio D w c ≤ maxWronskianRatio D w c := by
@@ -5806,110 +5806,110 @@ theorem maxLePow_22 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
       exact le_trans (mul_le_of_le_one_right zero_le hnb) (le_max_left _ _)
 
 theorem algebraMapIdentity_191 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (detFinThree_13 : ¬ firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1) (hn : eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (ht : pairedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir) (q : Fin 3 × Bool)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (detFinThree_13 : ¬ firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1) (hn : eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (ht : pairedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   set ζ := algebraMap K F z with tgInProof
   have hζ : ζ ^ 8 = -1 := by rw [tgInProof, ← map_pow, hz, map_neg, map_one]
   have hD : D ζ = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
-  have hc' : ∀ g, S.finsuppStrictBound (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := by
+  have hc' : ∀ g, S.baseValuation (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.baseValuation 2 * S.baseValuation g := by
     intro g
     rw [show S.δ0 g - S.δ d g - (-φ) * D g = -(S.δ d g - S.δ0 g - φ * D g) by ring,
       Valuation.map_neg]
     exact hc g
-  have hs : SubMatrixRelEqCases D (subMemSubmodule a ζ q) := (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a ζ h2 S.subgroupEquivIdentity hζ ha q).1
-  have hxd : xi2 D (S.w d) (S.δ d) a ζ = maxNonnegative_3 D (S.w d) (S.δ d) (subMemSubmodule a ζ q) :=
+  have hs : EighthPowerSolution D (orientedPairingTuple a ζ q) := (pderivInProof_11 K F D S.baseValuation S.δ0 a ζ h2 S.base_isApproximateDerivation hζ ha q).1
+  have hxd : xi2 D (S.w d) (S.δ d) a ζ = maxNonnegative_3 D (S.w d) (S.δ d) (orientedPairingTuple a ζ q) :=
     ((pderivInProof_11 K F D (S.w d) (S.δ d) a ζ h2InProof_3 (S.ap d) hζ ha q).2 hInsertNotMem).1
-  set c := subMemSubmodule a ζ q with hcd
+  set c := orientedPairingTuple a ζ q with hcd
   have hDetFinThree_31 : ∀ {x y : Γ}, Z x → Z y → L x ≤ L y → x ≤ y := fun hx hy h =>
     not_lt.mp fun h' => absurd (withZeroRecZeroCoeLt hy hx h') (not_lt.mpr h)
   have hLeAntisymmIdentity_7 : firstPairValuationRatio (S.w d) c = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp detFinThree_13)
   have mvPowerSeries := hInsertNotMem
-  unfold ToMultisetCondition at mvPowerSeries
+  unfold WronskianValuationBounds at mvPowerSeries
   rw [if_neg detFinThree_13] at mvPowerSeries
   obtain ⟨submatrixInProof, hSubmatrix_3, -, hSubmatrix_5⟩ := mvPowerSeries
-  have matrixInj_2 : firstPairValuationRatio S.finsuppStrictBound c = 1 := le_antisymm (oneBound_480 _ _)
-    (hDetFinThree_31 inrMapOne (maxSupNonnegative _ hZImpl _) (by rw [map_one, ← mapDivMaxIdentityEq S.finsuppStrictBound (S.w d) H c, hLeAntisymmIdentity_7, map_one]))
-  have hLeAntisymmIdentity_14 : firstPairValuationRatio S.finsuppStrictBound (existsFrameFlat c) = 1 := le_antisymm (oneBound_480 _ _)
-    (hDetFinThree_31 inrMapOne (maxSupNonnegative _ hZImpl _) (by rw [map_one, ← mapDivMaxIdentityEq S.finsuppStrictBound (S.w d) H (existsFrameFlat c), submatrixInProof, map_one]))
-  have hj0 : maxWronskianRatio D S.finsuppStrictBound c ≤ maxScaledMinorRatio D S.finsuppStrictBound S.δ0 c := by
+  have matrixInj_2 : firstPairValuationRatio S.baseValuation c = 1 := le_antisymm (oneBound_480 _ _)
+    (hDetFinThree_31 inrMapOne (maxSupNonnegative _ hZImpl _) (by rw [map_one, ← mapDivMaxIdentityEq S.baseValuation (S.w d) H c, hLeAntisymmIdentity_7, map_one]))
+  have hLeAntisymmIdentity_14 : firstPairValuationRatio S.baseValuation (swapCoordinatePairs c) = 1 := le_antisymm (oneBound_480 _ _)
+    (hDetFinThree_31 inrMapOne (maxSupNonnegative _ hZImpl _) (by rw [map_one, ← mapDivMaxIdentityEq S.baseValuation (S.w d) H (swapCoordinatePairs c), submatrixInProof, map_one]))
+  have hj0 : maxWronskianRatio D S.baseValuation c ≤ maxScaledMinorRatio D S.baseValuation S.δ0 c := by
     by_contra h
     apply hR0Impl
     refine ⟨q, ?_⟩
-    unfold ToMultisetCondition
+    unfold WronskianValuationBounds
     rw [if_neg (by rw [matrixInj_2]; exact lt_irrefl 1)]
     exact ⟨hLeAntisymmIdentity_14, hn, ht, not_le.mp h⟩
-  have inlInr : maxCoordinateValuation S.finsuppStrictBound c ≠ 0 := valueNeZero_157 _ c hs.ne
-  have hValueNeZero_27 : 0 < maxWronskianRatio D S.finsuppStrictBound c := zero_lt_iff.mpr (valueNeZero_266 _ c hs)
-  have hjd1 : maxScaledMinorRatio D S.finsuppStrictBound (S.δ d) c ≤ maxWronskianRatio D S.finsuppStrictBound c :=
+  have inlInr : maxCoordinateValuation S.baseValuation c ≠ 0 := valueNeZero_157 _ c hs.ne
+  have argumentInProof_433 : 0 < maxWronskianRatio D S.baseValuation c := zero_lt_iff.mpr (valueNeZero_266 _ c hs)
+  have hjd1 : maxScaledMinorRatio D S.baseValuation (S.δ d) c ≤ maxWronskianRatio D S.baseValuation c :=
     hDetFinThree_31 (supInProof_4 _ hZImpl _ _) (supSupNonnegative _ hZImpl _)
-      (by rw [← supIdentityEq S.finsuppStrictBound (S.w d) H, ← mapDivMapPowEq S.finsuppStrictBound (S.w d) H]; exact monotoneInProof_35 hSubmatrix_5.le)
-  have hByIdentity_845 : maxWronskianRatio D S.finsuppStrictBound c ≤ maxScaledMinorRatio D S.finsuppStrictBound (S.δ d) c := by
+      (by rw [← supIdentityEq S.baseValuation (S.w d) H, ← mapDivMapPowEq S.baseValuation (S.w d) H]; exact monotoneInProof_35 hSubmatrix_5.le)
+  have hByIdentity_845 : maxWronskianRatio D S.baseValuation c ≤ maxScaledMinorRatio D S.baseValuation (S.δ d) c := by
     by_contra h
     rw [not_le] at h
-    have := maxBound_173 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc' c inlInr
+    have := maxBound_173 S.baseValuation (S.δ d) S.δ0 (-φ) hc' c inlInr
     exact absurd hj0 (not_le.mpr (lt_of_le_of_lt this
-      (max_lt h (mul_lt_of_lt_one_left hValueNeZero_27 (oneStrictBound_43 _ h2)))))
-  have hallImpl : ∀ i, S.finsuppStrictBound (c i) = maxCoordinateValuation S.finsuppStrictBound c := by
-    have hMaxEqLeAntisymm : max (S.finsuppStrictBound (c 0)) (S.finsuppStrictBound (c 1)) = maxCoordinateValuation S.finsuppStrictBound c := by
+      (max_lt h (mul_lt_of_lt_one_left argumentInProof_433 (oneStrictBound_43 _ h2)))))
+  have hallImpl : ∀ i, S.baseValuation (c i) = maxCoordinateValuation S.baseValuation c := by
+    have hMaxEqLeAntisymm : max (S.baseValuation (c 0)) (S.baseValuation (c 1)) = maxCoordinateValuation S.baseValuation c := by
       have := matrixInj_2; unfold firstPairValuationRatio at this; exact (div_eq_one_iff_eq inlInr).mp this
-    have hMaxEqLeAntisymm_2 : max (S.finsuppStrictBound (c 2)) (S.finsuppStrictBound (c 3)) = maxCoordinateValuation S.finsuppStrictBound c := by
+    have hMaxEqLeAntisymm_2 : max (S.baseValuation (c 2)) (S.baseValuation (c 3)) = maxCoordinateValuation S.baseValuation c := by
       have := hLeAntisymmIdentity_14; unfold firstPairValuationRatio at this
       rw [unfoldLeAntisymmEq] at this
       exact (div_eq_one_iff_eq inlInr).mp this
-    have matrixInProof_123 : S.finsuppStrictBound (c 0 ^ 8 - c 1 ^ 8) < maxCoordinateValuation S.finsuppStrictBound c ^ 8 := by
+    have matrixInProof_123 : S.baseValuation (c 0 ^ 8 - c 1 ^ 8) < maxCoordinateValuation S.baseValuation c ^ 8 := by
       have := hn; unfold eighthPowerGapRatio eighthPowerDifference at this
       rwa [div_lt_one₀ (zero_lt_iff.mpr (pow_ne_zero _ inlInr))] at this
-    have matrixInProof_157 : S.finsuppStrictBound (c 2 ^ 8 - c 3 ^ 8) < maxCoordinateValuation S.finsuppStrictBound c ^ 8 := by
+    have matrixInProof_157 : S.baseValuation (c 2 ^ 8 - c 3 ^ 8) < maxCoordinateValuation S.baseValuation c ^ 8 := by
       rw [show c 2 ^ 8 - c 3 ^ 8 = c 0 ^ 8 - c 1 ^ 8 by linear_combination -hs.eq]; exact matrixInProof_123
-    obtain ⟨p0, p1⟩ := ltOrEqOfLeLeMaxLeftEq S.finsuppStrictBound _ _ _ hMaxEqLeAntisymm matrixInProof_123
-    obtain ⟨p2, p3Impl⟩ := ltOrEqOfLeLeMaxLeftEq S.finsuppStrictBound _ _ _ hMaxEqLeAntisymm_2 matrixInProof_157
+    obtain ⟨p0, p1⟩ := ltOrEqOfLeLeMaxLeftEq S.baseValuation _ _ _ hMaxEqLeAntisymm matrixInProof_123
+    obtain ⟨p2, p3Impl⟩ := ltOrEqOfLeLeMaxLeftEq S.baseValuation _ _ _ hMaxEqLeAntisymm_2 matrixInProof_157
     intro i
     fin_cases i
     · exact p0
     · exact p1
     · exact p2
     · exact p3Impl
-  have hDetFinThree_3 : IsHomogeneousSubalgebraCondition 2 S.finsuppStrictBound (S.δ d) := primeCastOfNat D S.finsuppStrictBound S.δ0 (S.δ d) φ S.subgroupEquivIdentity hc
-  have core := powIdentity_636 K F D S.finsuppStrictBound (S.δ d) c arithmeticAllDegreesForm h2 hDetFinThree_3 hs hallImpl hn ht hjd1 hByIdentity_845
-  have hnc : maxCoordinateValuation S.finsuppStrictBound c = maxCoordinateValuation S.finsuppStrictBound a := oneIdentityMaxIdentityEq S.finsuppStrictBound a ζ hζ q
-  have hDetFinThree_36 := oneIdentityFinCasesEq_2 S.finsuppStrictBound a ζ hζ q (fun i => by rw [← hnc]; exact hallImpl i)
-  have hNa : maxCoordinateValuation S.finsuppStrictBound a ≠ 0 := valueNeZero_157 _ a ha.ne
-  have hE0 : ¬ ∃ q', firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a ζ q') < 1 := by
+  have hDetFinThree_3 : IsApproximateDerivation 2 S.baseValuation (S.δ d) := primeCastOfNat D S.baseValuation S.δ0 (S.δ d) φ S.base_isApproximateDerivation hc
+  have core := powIdentity_636 K F D S.baseValuation (S.δ d) c arithmeticAllDegreesForm h2 hDetFinThree_3 hs hallImpl hn ht hjd1 hByIdentity_845
+  have hnc : maxCoordinateValuation S.baseValuation c = maxCoordinateValuation S.baseValuation a := oneIdentityMaxIdentityEq S.baseValuation a ζ hζ q
+  have hDetFinThree_36 := oneIdentityFinCasesEq_2 S.baseValuation a ζ hζ q (fun i => by rw [← hnc]; exact hallImpl i)
+  have hNa : maxCoordinateValuation S.baseValuation a ≠ 0 := valueNeZero_157 _ a ha.ne
+  have hE0 : ¬ ∃ q', firstPairValuationRatio S.baseValuation (orientedPairingTuple a ζ q') < 1 := by
     rintro ⟨q', h⟩
-    rw [iffOneIdentityUnfold S.finsuppStrictBound a ζ hζ hNa] at h
+    rw [iffOneIdentityUnfold S.baseValuation a ζ hζ hNa] at h
     exact absurd h.1 (by rw [hDetFinThree_36]; exact lt_irrefl _)
-  have hx0 : xi2 D S.finsuppStrictBound S.δ0 a ζ = max (maxWronskianRatio D S.finsuppStrictBound a) (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) ^ 4 := by
+  have hx0 : xi2 D S.baseValuation S.δ0 a ζ = max (maxWronskianRatio D S.baseValuation a) (maxScaledMinorRatio D S.baseValuation S.δ0 a) ^ 4 := by
     unfold xi2; rw [dif_neg hR0Impl, dif_neg hE0]
-  have hValuation_5 : maxWronskianRatio D S.finsuppStrictBound c = maxWronskianRatio D S.finsuppStrictBound a := oneIdentityFinCasesEq_3 D S.finsuppStrictBound a ζ hζ hD q
-  have hjc : maxScaledMinorRatio D S.finsuppStrictBound S.δ0 c ≤ maxWronskianRatio D S.finsuppStrictBound c :=
-    le_trans (maxBound_173 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc' c inlInr)
+  have hValuation_5 : maxWronskianRatio D S.baseValuation c = maxWronskianRatio D S.baseValuation a := oneIdentityFinCasesEq_3 D S.baseValuation a ζ hζ hD q
+  have hjc : maxScaledMinorRatio D S.baseValuation S.δ0 c ≤ maxWronskianRatio D S.baseValuation c :=
+    le_trans (maxBound_173 S.baseValuation (S.δ d) S.δ0 (-φ) hc' c inlInr)
       (max_le hjd1 (mul_le_of_le_one_left zero_le (oneStrictBound_43 _ h2).le))
-  have hz4Impl := mulLeOne_39 K F S.finsuppStrictBound S.δ0 ζ arithmeticAllDegreesForm h2 S.subgroupEquivIdentity hζ
-  have hjaImpl : maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a ≤ maxWronskianRatio D S.finsuppStrictBound a := by
-    refine le_trans (maxBound_124 D S.finsuppStrictBound S.δ0 a ζ hζ hD h2 S.subgroupEquivIdentity hz4Impl q) (max_le ?_ le_rfl)
+  have hz4Impl := mulLeOne_39 K F S.baseValuation S.δ0 ζ arithmeticAllDegreesForm h2 S.base_isApproximateDerivation hζ
+  have hjaImpl : maxScaledMinorRatio D S.baseValuation S.δ0 a ≤ maxWronskianRatio D S.baseValuation a := by
+    refine le_trans (maxBound_124 D S.baseValuation S.δ0 a ζ hζ hD h2 S.base_isApproximateDerivation hz4Impl q) (max_le ?_ le_rfl)
     rw [← hValuation_5]; exact hjc
   apply withZeroRecZeroCoeEq_3
   rw [hxd, hx0, max_eq_left hjaImpl]
   unfold maxNonnegative_3
   rw [if_pos (by rw [hLeAntisymmIdentity_7, one_pow]; exact hSubmatrix_3)]
   have hle := maxLePow_22 D (S.w d) c hs hLeAntisymmIdentity_7 hSubmatrix_3.le
-  have residueEqZero_2 : L (S.w d (equivPermLam_2 D (S.δ d) c) ^ 2) = L (maxWronskianRatio D (S.w d) c ^ 4) := by
-    rw [map_pow, H, core, map_pow, map_pow, mapDivMapPowEq S.finsuppStrictBound (S.w d) H, ← pow_mul]
-  rw [maxIdentity_118, residueEqZero_2, max_eq_right (monotoneInProof_35 hle), map_pow, map_pow, mapDivMapPowEq S.finsuppStrictBound (S.w d) H, hValuation_5]
+  have residueEqZero_2 : L (S.w d (scaledEighthPowerSymbol D (S.δ d) c) ^ 2) = L (maxWronskianRatio D (S.w d) c ^ 4) := by
+    rw [map_pow, H, core, map_pow, map_pow, mapDivMapPowEq S.baseValuation (S.w d) H, ← pow_mul]
+  rw [maxIdentity_118, residueEqZero_2, max_eq_right (monotoneInProof_35 hle), map_pow, map_pow, mapDivMapPowEq S.baseValuation (S.w d) H, hValuation_5]
 
 
 lemma xLeY_15 {x y : Γ} (hx : Z x) (hy : Z y) (h : L x ≤ L y) : x ≤ y :=
@@ -5917,23 +5917,23 @@ lemma xLeY_15 {x y : Γ} (hx : Z x) (hy : Z y) (h : L x ≤ L y) : x ≤ y :=
 
 lemma mulIdentity_1265 {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) (q : Fin 3 × Bool) :
     ∃ π ρ : Fin 4 → Fin 4, ∃ u : Fin 4 → F, (∀ i, π (ρ i) = i) ∧ (∀ i, u i = 1 ∨ u i = ζ) ∧
-      ∀ i, subMemSubmodule a ζ q i = u i * a (π i) := by
+      ∀ i, orientedPairingTuple a ζ q i = u i * a (π i) := by
   obtain ⟨k, s⟩ := q
   fin_cases k <;> cases s
   · refine ⟨![0, 1, 2, 3], ![0, 1, 2, 3], fun _ => 1, by decide, fun _ => Or.inl rfl, ?_⟩
-    intro i; fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]
+    intro i; fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple]
   · refine ⟨![2, 3, 0, 1], ![2, 3, 0, 1], fun _ => 1, by decide, fun _ => Or.inl rfl, ?_⟩
-    intro i; fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]
+    intro i; fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]
   · refine ⟨![0, 2, 1, 3], ![0, 2, 1, 3], fun _ => 1, by decide, fun _ => Or.inl rfl, ?_⟩
-    intro i; fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]
+    intro i; fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]
   · refine ⟨![1, 3, 0, 2], ![2, 0, 3, 1], fun _ => 1, by decide, fun _ => Or.inl rfl, ?_⟩
-    intro i; fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]
+    intro i; fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]
   · refine ⟨![0, 3, 2, 1], ![0, 3, 2, 1], ![1, ζ, 1, ζ], by decide, ?_, ?_⟩
     · intro i; fin_cases i <;> simp
-    · intro i; fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]
+    · intro i; fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]
   · refine ⟨![2, 1, 0, 3], ![2, 1, 0, 3], ![1, ζ, 1, ζ], by decide, ?_, ?_⟩
     · intro i; fin_cases i <;> simp
-    · intro i; fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]
+    · intro i; fin_cases i <;> simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs]
 
 lemma mulIdentity_1201 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (a b u : Fin 4 → F) (π : Fin 4 → Fin 4) (hb : ∀ i, b i = u i * a (π i))
@@ -5943,7 +5943,7 @@ lemma mulIdentity_1201 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Deriv
 
 lemma mulIdentityMapOneEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (w : Valuation F Γ) (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0)
-    (q0 : Fin 3 × Bool) : maxWronskianRatio D w (subMemSubmodule a ζ q0) = maxWronskianRatio D w a := by
+    (q0 : Fin 3 × Bool) : maxWronskianRatio D w (orientedPairingTuple a ζ q0) = maxWronskianRatio D w a := by
   obtain ⟨π, ρ, u, hπ, hu, hc⟩ := mulIdentity_1265 a ζ q0
   have hw : ∀ i, w (u i) = 1 := fun i => by
     rcases hu i with h | h
@@ -5953,7 +5953,7 @@ lemma mulIdentityMapOneEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : De
     rcases hu i with h | h
     · rw [h, Derivation.map_one_eq_zero]
     · rw [h, hD]
-  have hp : ∀ i j, w (coordinateWronskian D (subMemSubmodule a ζ q0) i j) = w (coordinateWronskian D a (π i) (π j)) := fun i j => by
+  have hp : ∀ i j, w (coordinateWronskian D (orientedPairingTuple a ζ q0) i j) = w (coordinateWronskian D a (π i) (π j)) := fun i j => by
     rw [mulIdentity_1201 a _ u π hc hValuationEqOne, map_mul, map_mul, hw, hw, one_mul, one_mul]
   unfold maxWronskianRatio
   rw [oneIdentityMaxIdentityEq w a ζ hζ]
@@ -5964,14 +5964,14 @@ lemma mulIdentityMapOneEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : De
       exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D a q.1 q.2))
         (Finset.mem_univ (π q.1, π q.2))
   · exact Finset.sup_le fun q _ => by
-      have e : w (coordinateWronskian D a q.1 q.2) = w (coordinateWronskian D (subMemSubmodule a ζ q0) (ρ q.1) (ρ q.2)) := by
+      have e : w (coordinateWronskian D a q.1 q.2) = w (coordinateWronskian D (orientedPairingTuple a ζ q0) (ρ q.1) (ρ q.2)) := by
         rw [hp, hπ, hπ]
       rw [e]
-      exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D (subMemSubmodule a ζ q0) q.1 q.2))
+      exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D (orientedPairingTuple a ζ q0) q.1 q.2))
         (Finset.mem_univ (ρ q.1, ρ q.2))
 
 lemma mulLeOne_29 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F)
-    (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h2 : w 2 < 1) (memComplSingletonIff : w 2 ≠ 0) (ζ : F) (hζ : ζ ^ 8 = -1) :
+    (hap : IsApproximateDerivation 2 w δ) (h2 : w 2 < 1) (argumentInProof_436 : w 2 ≠ 0) (ζ : F) (hζ : ζ ^ 8 = -1) :
     w (4 * δ ζ) ≤ 1 := by
   have hm : ∀ g h, w (δ (g * h) - g * δ h - h * δ g) ≤ w 2 * (w g * w h) := fun g h => by
     have := hap.mul g h; rwa [Nat.cast_ofNat] at this
@@ -6017,15 +6017,15 @@ lemma mulLeOne_29 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F)
   rw [show (2 : F) * ζ ^ 7 * (4 * δ ζ) = 2 * (ζ ^ 7 * (4 * δ ζ)) by ring, map_mul, map_mul,
     map_pow, h1, one_pow, one_mul] at hw2Impl
   calc w (4 * δ ζ) = (w 2)⁻¹ * (w 2 * w (4 * δ ζ)) := by
-        rw [← mul_assoc, inv_mul_cancel₀ memComplSingletonIff, one_mul]
+        rw [← mul_assoc, inv_mul_cancel₀ argumentInProof_436, one_mul]
     _ ≤ (w 2)⁻¹ * w 2 := mul_le_mul_right hw2Impl _
-    _ = 1 := inv_mul_cancel₀ memComplSingletonIff
+    _ = 1 := inv_mul_cancel₀ argumentInProof_436
 
 lemma maxBound_181 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (δ : F → F) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (h2 : w 2 < 1) (memComplSingletonIff : w 2 ≠ 0)
+    (w : Valuation F Γ) (δ : F → F) (hap : IsApproximateDerivation 2 w δ) (h2 : w 2 < 1) (argumentInProof_436 : w 2 ≠ 0)
     (a : Fin 4 → F) (ζ : F) (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (hn : maxCoordinateValuation w a ≠ 0)
     (q0 : Fin 3 × Bool) :
-    w (scaledDifferentialMinor D δ (subMemSubmodule a ζ q0) 2) ≤ max (maxScaledMinorRatio D w δ a) (maxWronskianRatio D w a) * maxCoordinateValuation w a ^ 3 := by
+    w (scaledDifferentialMinor D δ (orientedPairingTuple a ζ q0) 2) ≤ max (maxScaledMinorRatio D w δ a) (maxWronskianRatio D w a) * maxCoordinateValuation w a ^ 3 := by
   set M := max (maxScaledMinorRatio D w δ a) (maxWronskianRatio D w a) * maxCoordinateValuation w a ^ 3 with hM
   have h1 := oneIdentity_122 w ζ hζ
   have hk : ∀ k, w (scaledDifferentialMinor D δ a k) ≤ M := fun k => by
@@ -6040,7 +6040,7 @@ lemma maxBound_181 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
     calc w x * w (coordinateWronskian D a j l) ≤ maxCoordinateValuation w a * (maxWronskianRatio D w a * maxCoordinateValuation w a ^ 2) :=
           mul_le_mul' hx (powBoundInProof_53 w a hn j l)
       _ = maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 := by rw [pow_succ' _ 2]; ac_rfl
-  have h4 := mulLeOne_29 w δ hap h2 memComplSingletonIff ζ hζ
+  have h4 := mulLeOne_29 w δ hap h2 argumentInProof_436 ζ hζ
   have hB : ∀ i j l, w (4 * δ ζ * (ζ * (a i * coordinateWronskian D a j l))) ≤ M := fun i j l => by
     rw [map_mul, Valuation.map_mul w ζ, h1, one_mul]
     exact le_trans (mul_le_of_le_one_left zero_le h4) (hp _ j l (leSupMemUnivLe w a i))
@@ -6064,90 +6064,90 @@ lemma maxBound_181 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
   obtain ⟨k, s⟩ := q0
   fin_cases k <;> cases s
   · convert hk 2 using 3
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple]
   · convert hk 0 using 2
     exact matrixDetFinThreeEq δ a
   · convert hk 1 using 2
-    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, subMemSubmodule, resultantIffRoots, evalEqZero_3, Fin.succAbove]
+    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, orientedPairingTuple, swapPairsIf, pairingTuple, Fin.succAbove]
   · convert hk 0 using 1
     rw [← Valuation.map_neg]
     congr 1
-    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, Fin.succAbove]
+    simp [scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, Fin.succAbove]
     ring
-  · calc w (scaledDifferentialMinor D δ (subMemSubmodule a ζ _) 2) = w (-(ζ ^ 2 * scaledDifferentialMinor D δ a 2) + 4 * δ ζ * (ζ * (a 0 * coordinateWronskian D a 1 3)) +
+  · calc w (scaledDifferentialMinor D δ (orientedPairingTuple a ζ _) 2) = w (-(ζ ^ 2 * scaledDifferentialMinor D δ a 2) + 4 * δ ζ * (ζ * (a 0 * coordinateWronskian D a 1 3)) +
           (4 * (ζ * ((δ (ζ * a 1) - ζ * δ (a 1) - a 1 * δ ζ) * coordinateWronskian D a 0 3)) -
             4 * (ζ * ((δ (ζ * a 3) - ζ * δ (a 3) - a 3 * δ ζ) * coordinateWronskian D a 0 1)))) := by
           congr 1
           simp only [scaledDifferentialMinor, addIdentity_717]
-          simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, coordinateWronskian, Derivation.leibniz, hD]
+          simp [orientedPairingTuple, swapPairsIf, pairingTuple, coordinateWronskian, Derivation.leibniz, hD]
           ring
       _ ≤ M := Valuation.map_add_le _ (Valuation.map_add_le _ (hneg 2) (hB 0 1 3))
           (Valuation.map_sub_le _ (hE 1 0 3) (hE 3 0 1))
-  · calc w (scaledDifferentialMinor D δ (subMemSubmodule a ζ _) 2) = w (-(ζ ^ 2 * scaledDifferentialMinor D δ a 0) + 4 * δ ζ * (ζ * (a 2 * coordinateWronskian D a 3 1)) +
+  · calc w (scaledDifferentialMinor D δ (orientedPairingTuple a ζ _) 2) = w (-(ζ ^ 2 * scaledDifferentialMinor D δ a 0) + 4 * δ ζ * (ζ * (a 2 * coordinateWronskian D a 3 1)) +
           (4 * (ζ * ((δ (ζ * a 3) - ζ * δ (a 3) - a 3 * δ ζ) * coordinateWronskian D a 2 1)) -
             4 * (ζ * ((δ (ζ * a 1) - ζ * δ (a 1) - a 1 * δ ζ) * coordinateWronskian D a 2 3)))) := by
           congr 1
           simp only [scaledDifferentialMinor, addIdentity_717]
-          simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, coordinateWronskian, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove,
+          simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, coordinateWronskian, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove,
             Derivation.leibniz, hD]
           ring
       _ ≤ M := Valuation.map_add_le _ (Valuation.map_add_le _ (hneg 0) (hB 2 3 1))
           (Valuation.map_sub_le _ (hE 3 2 1) (hE 1 2 3))
 
 theorem algebraMapIdentity_186 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ¬ ∃ q, ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (hE0 : ¬ ∃ q, firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (detFinThree_13 : ∃ q, firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (hJImpl : maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a ≤ maxWronskianRatio D S.finsuppStrictBound a) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : ¬ ∃ q, WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (hE0 : ¬ ∃ q, firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (detFinThree_13 : ∃ q, firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (hJImpl : maxScaledMinorRatio D S.baseValuation S.δ0 a ≤ maxWronskianRatio D S.baseValuation a) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
   have hD : D (algebraMap K F z) = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
-  have memComplSingletonIff : S.finsuppStrictBound 2 ≠ 0 := by
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have argumentInProof_436 : S.baseValuation 2 ≠ 0 := by
     have ofMulPow_2 : (2 : F) ≠ 0 := by
       have := (algebraMap K F).injective.ne (two_ne_zero (α := K))
       rwa [map_ofNat, map_zero] at this
     exact (Valuation.ne_zero_iff _).mpr ofMulPow_2
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
-  have hn : maxCoordinateValuation S.finsuppStrictBound a ≠ 0 := valueNeZero_157 _ a ha.ne
+  have hn : maxCoordinateValuation S.baseValuation a ≠ 0 := valueNeZero_157 _ a ha.ne
   have hNatDegreeStrictBound := detFinThree_13.choose_spec
-  have he1 : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) detFinThree_13.choose) = 1 :=
+  have he1 : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) detFinThree_13.choose) = 1 :=
     le_antisymm (oneBound_480 _ _) (not_lt.mp fun h => hE0 ⟨_, h⟩)
-  have hep := mulIdentityMapOneEq S.finsuppStrictBound a _ hζ hD detFinThree_13.choose
-  have houseCoeff : ¬ ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) detFinThree_13.choose) := fun h => hInsertNotMem ⟨_, h⟩
-  unfold ToMultisetCondition at houseCoeff
+  have hep := mulIdentityMapOneEq S.baseValuation a _ hζ hD detFinThree_13.choose
+  have houseCoeff : ¬ WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) detFinThree_13.choose) := fun h => hInsertNotMem ⟨_, h⟩
+  unfold WronskianValuationBounds at houseCoeff
   rw [if_pos hNatDegreeStrictBound, not_and_or, not_lt, not_lt] at houseCoeff
   unfold xi2
   rw [dif_neg hInsertNotMem, dif_pos detFinThree_13, dif_neg hR0Impl, dif_neg hE0]
   apply withZeroRecZeroCoeEq_3
-  rw [maxIdentity_233 S.finsuppStrictBound (S.w d) H]
+  rw [maxIdentity_233 S.baseValuation (S.w d) H]
   congr 1
   rw [max_eq_left hJImpl]
-  set c := subMemSubmodule a (algebraMap K F z) detFinThree_13.choose with hCEqAdd
-  set e := maxWronskianRatio D S.finsuppStrictBound a with hedef
-  have hnc : maxCoordinateValuation S.finsuppStrictBound c ≠ 0 := by rw [hCEqAdd, oneIdentityMaxIdentityEq S.finsuppStrictBound a _ hζ]; exact hn
-  have hmn0 : scaledMinorValuationRatio D S.finsuppStrictBound S.δ0 c 2 ≤ e := by
+  set c := orientedPairingTuple a (algebraMap K F z) detFinThree_13.choose with hCEqAdd
+  set e := maxWronskianRatio D S.baseValuation a with hedef
+  have hnc : maxCoordinateValuation S.baseValuation c ≠ 0 := by rw [hCEqAdd, oneIdentityMaxIdentityEq S.baseValuation a _ hζ]; exact hn
+  have hmn0 : scaledMinorValuationRatio D S.baseValuation S.δ0 c 2 ≤ e := by
     unfold scaledMinorValuationRatio
-    rw [hCEqAdd, oneIdentityMaxIdentityEq S.finsuppStrictBound a _ hζ, div_le_iff₀ (zero_lt_iff.mpr (pow_ne_zero _ hn))]
-    refine le_trans (maxBound_181 S.finsuppStrictBound S.δ0 S.subgroupEquivIdentity h2 memComplSingletonIff a _ hζ hD hn _) ?_
+    rw [hCEqAdd, oneIdentityMaxIdentityEq S.baseValuation a _ hζ, div_le_iff₀ (zero_lt_iff.mpr (pow_ne_zero _ hn))]
+    refine le_trans (maxBound_181 S.baseValuation S.δ0 S.base_isApproximateDerivation h2 argumentInProof_436 a _ hζ hD hn _) ?_
     rw [max_eq_right hJImpl]
-  have hMulEqBy_105 : scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2 ≤ e := by
-    refine le_trans (maxBound_110 S.finsuppStrictBound S.δ0 (S.δ d) φ hc c hnc 2) (max_le hmn0 ?_)
+  have hMulEqBy_105 : scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2 ≤ e := by
+    refine le_trans (maxBound_110 S.baseValuation S.δ0 (S.δ d) φ hc c hnc 2) (max_le hmn0 ?_)
     rw [hCEqAdd, hep]
-    exact mul_le_of_le_one_left zero_le (oneStrictBound_43 S.finsuppStrictBound h2).le
-  have hupImpl : max (firstWronskianRatio D S.finsuppStrictBound c * e) (scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2 ^ 2) ≤ e ^ 2 := by
+    exact mul_le_of_le_one_left zero_le (oneStrictBound_43 S.baseValuation h2).le
+  have hupImpl : max (firstWronskianRatio D S.baseValuation c * e) (scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2 ^ 2) ≤ e ^ 2 := by
     refine max_le ?_ (pow_le_pow_left₀ zero_le hMulEqBy_105 2)
     rw [sq]
-    exact mul_le_mul_left (unfoldDivLeIffLe_2 S.finsuppStrictBound a _ hζ hD hn _) _
-  have hlowImpl : e ^ 2 ≤ max (firstWronskianRatio D S.finsuppStrictBound c * e) (scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) c 2 ^ 2) := by
+    exact mul_le_mul_left (unfoldDivLeIffLe_2 S.baseValuation a _ hζ hD hn _) _
+  have hlowImpl : e ^ 2 ≤ max (firstWronskianRatio D S.baseValuation c * e) (scaledMinorValuationRatio D S.baseValuation (S.δ d) c 2 ^ 2) := by
     rcases houseCoeff with h | h
     · have hL := monotoneInProof_35 h
       rw [map_mul, mapDivMaxIdentityEq _ _ H, mapDivMapPowEq _ _ H, mapDivMapPowEq_2 _ _ H, he1, map_one, one_mul] at hL
@@ -6239,7 +6239,7 @@ lemma powIdentity_559 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Deriva
 
 lemma powBoundInProof_1540 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1)
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) (a : Fin 4 → F) (h1 : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8) :
+    (hA : IsApproximateDerivation 2 w δ) (a : Fin 4 → F) (h1 : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8) :
     w (4 * (a 0 ^ 7 * δ (a 0) + a 3 ^ 7 * δ (a 3) - a 1 ^ 7 * δ (a 1) - a 2 ^ 7 * δ (a 2))) ≤
       maxCoordinateValuation w a ^ 8 := by
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
@@ -6267,7 +6267,7 @@ lemma powBoundInProof_1540 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [
 
 lemma mulLeOne_15 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1)
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) (ζ : F) (hζ : ζ ^ 8 = -1) : w (4 * δ ζ) ≤ 1 := by
+    (hA : IsApproximateDerivation 2 w δ) (ζ : F) (hζ : ζ ^ 8 = -1) : w (4 * δ ζ) ≤ 1 := by
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
   set v : Fin 4 → F := ![1, 0, 0, ζ] with hvImpl
   have v0 : v 0 = 1 := rfl
@@ -6301,7 +6301,7 @@ lemma mulLeOne_15 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
   rwa [map_mul, map_pow, hz1Impl, one_pow, one_mul] at hb
 
 lemma mulBoundInProof_269 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1)
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) (ζ : F) (hζ : ζ ^ 8 = -1) (h4 : w (4 * δ ζ) ≤ 1) (x : F) :
+    (hA : IsApproximateDerivation 2 w δ) (ζ : F) (hζ : ζ ^ 8 = -1) (h4 : w (4 * δ ζ) ≤ 1) (x : F) :
     w (4 * (δ (ζ * x) - ζ * δ x)) ≤ w x := by
   have hm := hA.mul ζ x
   rw [Nat.cast_ofNat, oneIdentity_122 w ζ hζ, one_mul] at hm
@@ -6329,10 +6329,10 @@ lemma mulLePow_137 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivatio
   · rw [map_mul, ← e]; exact mul_le_mul' hy (powBoundInProof_53 w a hn k l)
 
 lemma powDistinct_23 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (a : Fin 4 → F) (ζ : F)
+    (w : Valuation F Γ) (δ : F → F) (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (a : Fin 4 → F) (ζ : F)
     (hζ : ζ ^ 8 = -1) (hD : D ζ = 0) (h4 : w (4 * δ ζ) ≤ 1) (hn : maxCoordinateValuation w a ≠ 0)
     (q : Fin 3 × Bool) : ∃ k : Fin 4, (P q).1 ≠ k ∧ (P q).2 ≠ k ∧ ∃ u E : F, w u = 1 ∧
-      w E ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 ∧ scaledDifferentialMinor D δ (subMemSubmodule a ζ q) 2 = u * scaledDifferentialMinor D δ a k + E := by
+      w E ≤ maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 ∧ scaledDifferentialMinor D δ (orientedPairingTuple a ζ q) 2 = u * scaledDifferentialMinor D δ a k + E := by
   have hz1Impl := oneIdentity_122 w ζ hζ
   have ht : ∀ i, w (4 * (δ (ζ * a i) - ζ * δ (a i))) ≤ maxCoordinateValuation w a := fun i =>
     le_trans (mulBoundInProof_269 w δ h2 hA ζ hζ h4 (a i)) (leSupMemUnivLe w a i)
@@ -6342,29 +6342,29 @@ lemma powDistinct_23 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivat
   obtain ⟨i, s⟩ := q
   fin_cases i <;> cases s
   · refine ⟨2, by decide, by decide, 1, 0, map_one w, h0, ?_⟩
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3]
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple]
   · refine ⟨0, by decide, by decide, 1, 0, map_one w, h0, ?_⟩
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, matrixDetFinThreeEq]
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple, matrixDetFinThreeEq]
   · refine ⟨1, by decide, by decide, 1, 0, map_one w, h0, ?_⟩
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove] <;> ring
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove] <;> ring
   · refine ⟨0, by decide, by decide, -1, 0, hm1, h0, ?_⟩
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove] <;> ring
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove] <;> ring
   · refine ⟨2, by decide, by decide, -ζ ^ 2,
       ζ * (4 * (δ (ζ * a 1) - ζ * δ (a 1)) * coordinateWronskian D a 0 3 -
         4 * (δ (ζ * a 3) - ζ * δ (a 3)) * coordinateWronskian D a 0 1), hu,
       mulLePow_137 w a hn ζ hζ _ _ 0 3 0 1 (ht 1) (ht 3), ?_⟩
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, coordinateWronskian,
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, coordinateWronskian,
       Derivation.leibniz, hD] <;> ring
   · refine ⟨0, by decide, by decide, -ζ ^ 2,
       ζ * (4 * (δ (ζ * a 3) - ζ * δ (a 3)) * coordinateWronskian D a 2 1 -
         4 * (δ (ζ * a 1) - ζ * δ (a 1)) * coordinateWronskian D a 2 3), hu,
       mulLePow_137 w a hn ζ hζ _ _ 2 1 2 3 (ht 3) (ht 1), ?_⟩
-    simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, coordinateWronskian,
+    simp [orientedPairingTuple, swapPairsIf, pairingTuple, swapCoordinatePairs, scaledDifferentialMinor, deletedCoordinateMinor, Matrix.det_fin_three, Fin.succAbove, coordinateWronskian,
       Derivation.leibniz, hD] <;> ring
 
 lemma charZeroCharZeroOfInjectiveAlgebraEq {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (w : Valuation F Γ) (δ : F → F)
-    (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (a : Fin 4 → F) (ha : SubMatrixRelEqCases D a) (k : Fin 4)
+    (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (a : Fin 4 → F) (ha : EighthPowerSolution D a) (k : Fin 4)
     (hk : w (a k) = maxCoordinateValuation w a) (hJImpl : maxWronskianRatio D w a < maxScaledMinorRatio D w δ a) : scaledMinorValuationRatio D w δ a k = maxScaledMinorRatio D w δ a := by
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
   have hn : maxCoordinateValuation w a ≠ 0 := valueNeZero_157 w a ha.ne
@@ -6375,7 +6375,7 @@ lemma charZeroCharZeroOfInjectiveAlgebraEq {K F : Type} [Field K] [IsAlgClosed K
     linear_combination (1 / 8 : F) * e
   have hh := powBoundInProof_1540 (K := K) arithmeticAllDegreesForm w δ h2 hA a ha.eq
   have hPowEqPowLtOne_3 : w (a k ^ 7) = maxCoordinateValuation w a ^ 7 := by rw [map_pow, hk]
-  have subNeZero : maxCoordinateValuation w a ^ 8 * (maxWronskianRatio D w a * maxCoordinateValuation w a ^ 2) = maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 * maxCoordinateValuation w a ^ 7 := by
+  have argumentInProof_440 : maxCoordinateValuation w a ^ 8 * (maxWronskianRatio D w a * maxCoordinateValuation w a ^ 2) = maxWronskianRatio D w a * maxCoordinateValuation w a ^ 3 * maxCoordinateValuation w a ^ 7 := by
     rw [mul_left_comm, ← pow_add, mul_assoc, ← pow_add]
   have key : ∀ j, scaledMinorValuationRatio D w δ a j ≤ max (scaledMinorValuationRatio D w δ a k) (maxWronskianRatio D w a) := by
     intro j
@@ -6394,7 +6394,7 @@ lemma charZeroCharZeroOfInjectiveAlgebraEq {K F : Type} [Field K] [IsAlgClosed K
         exact mul_le_mul' (le_max_left _ _) (pow_le_pow_left₀ zero_le (leSupMemUnivLe w a j) 7)
       · rw [map_mul, hPowEqPowLtOne_3]
         refine le_trans (mul_le_mul' hh (powBoundInProof_53 w a hn k' l')) ?_
-        rw [subNeZero]; exact mul_le_mul' (le_max_right _ _) le_rfl
+        rw [argumentInProof_440]; exact mul_le_mul' (le_max_right _ _) le_rfl
     exact maxBound_89 (pow_ne_zero 3 hn) (xLeY_27 (pow_ne_zero 7 hn) hm)
   refine le_antisymm (leSupMemUnivLe_7 w δ a k) ?_
   have hj : maxScaledMinorRatio D w δ a ≤ max (scaledMinorValuationRatio D w δ a k) (maxWronskianRatio D w a) := Finset.sup_le fun j _ => key j
@@ -6403,58 +6403,58 @@ lemma charZeroCharZeroOfInjectiveAlgebraEq {K F : Type} [Field K] [IsAlgClosed K
   · exact absurd h (not_le.mpr hJImpl)
 
 theorem algebraMapIdentity_254 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir)
-    (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
-    (hR0Impl : ¬ ∃ q, ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-    (hInsertNotMem : ¬ ∃ q, ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-    (hE0 : ¬ ∃ q, firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (detFinThree_13 : ∃ q, firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1)
-    (hJImpl : maxWronskianRatio D S.finsuppStrictBound a < maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) :
-    logLeNatAbs (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logLeNatAbs (xi2 D S.finsuppStrictBound S.δ0 a (algebraMap K F z)) := by
+    (D : Derivation K F F) (S : DirectionalSystem 2 K F D) (a : Fin 4 → F) (z : K) (d : S.Dir)
+    (hz : z ^ 8 = -1) (ha : EighthPowerSolution D a) (arithmeticAllDegreesForm : ValuationSubmonoidCondition) (pderivInProof_11 : Choice)
+    (hR0Impl : ¬ ∃ q, WronskianValuationBounds D S.baseValuation S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+    (hInsertNotMem : ¬ ∃ q, WronskianValuationBounds D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+    (hE0 : ¬ ∃ q, firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (detFinThree_13 : ∃ q, firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1)
+    (hJImpl : maxWronskianRatio D S.baseValuation a < maxScaledMinorRatio D S.baseValuation S.δ0 a) :
+    logSize (xi2 D (S.w d) (S.δ d) a (algebraMap K F z)) = logSize (xi2 D S.baseValuation S.δ0 a (algebraMap K F z)) := by
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
   have hD : D (algebraMap K F z) = 0 := D.map_algebraMap z
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
-  have hc' : ∀ g, S.finsuppStrictBound (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := by
+  have hc' : ∀ g, S.baseValuation (S.δ0 g - S.δ d g - (-φ) * D g) ≤ S.baseValuation 2 * S.baseValuation g := by
     intro g
     rw [show S.δ0 g - S.δ d g - (-φ) * D g = -(S.δ d g - S.δ0 g - φ * D g) by ring,
       Valuation.map_neg]
     exact hc g
-  have hn : maxCoordinateValuation S.finsuppStrictBound a ≠ 0 := valueNeZero_157 _ a ha.ne
+  have hn : maxCoordinateValuation S.baseValuation a ≠ 0 := valueNeZero_157 _ a ha.ne
   have hnd : maxCoordinateValuation (S.w d) a ≠ 0 := valueNeZero_157 _ a ha.ne
   unfold xi2
   rw [dif_neg hInsertNotMem, dif_pos detFinThree_13, dif_neg hR0Impl, dif_neg hE0]
   set q := detFinThree_13.choose with rangePolynomial_2
-  have hNatDegreeStrictBound : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1 := detFinThree_13.choose_spec
+  have hNatDegreeStrictBound : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1 := detFinThree_13.choose_spec
   have hCardEqBy_9 := mulLeOne_15 (K := K) arithmeticAllDegreesForm (S.w d) (S.δ d) h2InProof_3 (S.ap d) (algebraMap K F z) hζ
   obtain ⟨k, hk1Impl, hk2Impl, u, E, hu, hE, hmi⟩ :=
     powDistinct_23 (S.w d) (S.δ d) h2InProof_3 (S.ap d) a (algebraMap K F z) hζ hD hCardEqBy_9 hnd q
   have hq := (iffOneIdentityUnfold (S.w d) a (algebraMap K F z) hζ hnd q).mp hNatDegreeStrictBound
   have factorialInProof_2 : S.w d (a k) = maxCoordinateValuation (S.w d) a := le_antisymm (leSupMemUnivLe _ a k) (not_lt.mp fun h =>
     aevalIdentity_8 (S.w d) a ha.eq hnd _ _ _ (finCasesNe q) hk1Impl hk2Impl hq.1 hq.2 h)
-  have hk0Impl : S.finsuppStrictBound (a k) = maxCoordinateValuation S.finsuppStrictBound a :=
-    xEqY_113 (hZImpl _) (supNonnegative_2 _ hZImpl a) (by rw [← H, factorialInProof_2, supIdentityEq_2 S.finsuppStrictBound (S.w d) H])
-  have polynomialPadicAlgCl_2 := charZeroCharZeroOfInjectiveAlgebraEq arithmeticAllDegreesForm S.finsuppStrictBound S.δ0 h2 S.subgroupEquivIdentity a ha k hk0Impl hJImpl
-  have hPowEqU : S.finsuppStrictBound 8 * maxWronskianRatio D S.finsuppStrictBound a < maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a :=
-    lt_of_le_of_lt (mul_le_of_le_one_left zero_le (oneStrictBound_43 S.finsuppStrictBound h2).le) hJImpl
-  have e1 := maxBound_110 S.finsuppStrictBound S.δ0 (S.δ d) φ hc a hn k
-  have e2 := maxBound_110 S.finsuppStrictBound (S.δ d) S.δ0 (-φ) hc' a hn k
+  have hk0Impl : S.baseValuation (a k) = maxCoordinateValuation S.baseValuation a :=
+    xEqY_113 (hZImpl _) (supNonnegative_2 _ hZImpl a) (by rw [← H, factorialInProof_2, supIdentityEq_2 S.baseValuation (S.w d) H])
+  have polynomialPadicAlgCl_2 := charZeroCharZeroOfInjectiveAlgebraEq arithmeticAllDegreesForm S.baseValuation S.δ0 h2 S.base_isApproximateDerivation a ha k hk0Impl hJImpl
+  have hPowEqU : S.baseValuation 8 * maxWronskianRatio D S.baseValuation a < maxScaledMinorRatio D S.baseValuation S.δ0 a :=
+    lt_of_le_of_lt (mul_le_of_le_one_left zero_le (oneStrictBound_43 S.baseValuation h2).le) hJImpl
+  have e1 := maxBound_110 S.baseValuation S.δ0 (S.δ d) φ hc a hn k
+  have e2 := maxBound_110 S.baseValuation (S.δ d) S.δ0 (-φ) hc' a hn k
   rw [polynomialPadicAlgCl_2] at e1 e2
-  have hmdImpl : scaledMinorValuationRatio D S.finsuppStrictBound (S.δ d) a k = maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a := by
+  have hmdImpl : scaledMinorValuationRatio D S.baseValuation (S.δ d) a k = maxScaledMinorRatio D S.baseValuation S.δ0 a := by
     refine le_antisymm (le_trans e1 (max_le le_rfl hPowEqU.le)) ?_
     rcases le_max_iff.mp e2 with h | h
     · exact h
     · exact absurd h (not_le.mpr hPowEqU)
-  have hnc : maxCoordinateValuation (S.w d) (subMemSubmodule a (algebraMap K F z) q) = maxCoordinateValuation (S.w d) a :=
+  have hnc : maxCoordinateValuation (S.w d) (orientedPairingTuple a (algebraMap K F z) q) = maxCoordinateValuation (S.w d) a :=
     oneIdentityMaxIdentityEq _ a (algebraMap K F z) hζ q
-  have b1Impl : scaledMinorValuationRatio D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) 2 ≤
+  have b1Impl : scaledMinorValuationRatio D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) 2 ≤
       max (scaledMinorValuationRatio D (S.w d) (S.δ d) a k) (maxWronskianRatio D (S.w d) a) := by
     unfold scaledMinorValuationRatio
     rw [hnc]
@@ -6463,20 +6463,20 @@ theorem algebraMapIdentity_254 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
     refine le_trans (Valuation.map_add _ _ _) (max_le_max ?_ hE)
     rw [map_mul, hu, one_mul]
   have b2Impl : scaledMinorValuationRatio D (S.w d) (S.δ d) a k ≤
-      max (scaledMinorValuationRatio D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) 2) (maxWronskianRatio D (S.w d) a) := by
+      max (scaledMinorValuationRatio D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) 2) (maxWronskianRatio D (S.w d) a) := by
     unfold scaledMinorValuationRatio
     rw [hnc]
     apply maxBound_89 (pow_ne_zero 3 hnd)
-    have e : scaledDifferentialMinor D (S.δ d) a k = u⁻¹ * (scaledDifferentialMinor D (S.δ d) (subMemSubmodule a (algebraMap K F z) q) 2 - E) := by
+    have e : scaledDifferentialMinor D (S.δ d) a k = u⁻¹ * (scaledDifferentialMinor D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) 2 - E) := by
       have hu0 : u ≠ 0 := fun h0 => by rw [h0, map_zero] at hu; exact zero_ne_one hu
       rw [hmi]; field_simp; ring
     rw [e, map_mul, map_inv₀, hu, inv_one, one_mul]
     exact le_trans (Valuation.map_sub _ _ _) (max_le_max le_rfl hE)
-  have LT : L (maxWronskianRatio D (S.w d) a) < L (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) := by
-    rw [mapDivMapPowEq S.finsuppStrictBound (S.w d) H]; exact withZeroRecZeroCoeLt (supSupNonnegative _ hZImpl a) (supInProof_4 _ hZImpl _ a) hJImpl
-  have CardDetCondition : L (scaledMinorValuationRatio D (S.w d) (S.δ d) a k) = L (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) := by
-    rw [mapDivMapPowEq_3 S.finsuppStrictBound (S.w d) H, hmdImpl]
-  have submoduleInProof_33 : L (scaledMinorValuationRatio D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) 2) = L (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) := by
+  have LT : L (maxWronskianRatio D (S.w d) a) < L (maxScaledMinorRatio D S.baseValuation S.δ0 a) := by
+    rw [mapDivMapPowEq S.baseValuation (S.w d) H]; exact withZeroRecZeroCoeLt (supSupNonnegative _ hZImpl a) (supInProof_4 _ hZImpl _ a) hJImpl
+  have CardDetCondition : L (scaledMinorValuationRatio D (S.w d) (S.δ d) a k) = L (maxScaledMinorRatio D S.baseValuation S.δ0 a) := by
+    rw [mapDivMapPowEq_3 S.baseValuation (S.w d) H, hmdImpl]
+  have submoduleInProof_33 : L (scaledMinorValuationRatio D (S.w d) (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) 2) = L (maxScaledMinorRatio D S.baseValuation S.δ0 a) := by
     apply le_antisymm
     · have := monotoneInProof_35 b1Impl
       rw [maxIdentity_118, CardDetCondition] at this
@@ -6486,13 +6486,13 @@ theorem algebraMapIdentity_254 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
       rcases le_max_iff.mp this with h | h
       · exact h
       · exact absurd h (not_le.mpr LT)
-  have SubMembershipMemPtsCondition : L (firstWronskianRatio D (S.w d) (subMemSubmodule a (algebraMap K F z) q)) ≤ L (maxWronskianRatio D (S.w d) a) :=
+  have SubMembershipMemPtsCondition : L (firstWronskianRatio D (S.w d) (orientedPairingTuple a (algebraMap K F z) q)) ≤ L (maxWronskianRatio D (S.w d) a) :=
     monotoneInProof_35 (unfoldDivLeIffLe_2 _ a (algebraMap K F z) hζ hD hnd q)
   apply withZeroRecZeroCoeEq_3
   rw [max_eq_right hJImpl.le]
   simp only [map_pow, maxIdentity_118, map_mul, submoduleInProof_33]
-  have hle : L (firstWronskianRatio D (S.w d) (subMemSubmodule a (algebraMap K F z) q)) * L (maxWronskianRatio D (S.w d) a) ≤
-      L (maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a) ^ 2 := by
+  have hle : L (firstWronskianRatio D (S.w d) (orientedPairingTuple a (algebraMap K F z) q)) * L (maxWronskianRatio D (S.w d) a) ≤
+      L (maxScaledMinorRatio D S.baseValuation S.δ0 a) ^ 2 := by
     rw [sq]; exact mul_le_mul' (le_trans SubMembershipMemPtsCondition LT.le) LT.le
   rw [max_eq_right hle, ← pow_mul]
 
@@ -6500,76 +6500,76 @@ theorem algebraMapIdentity_254 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
 theorem zMembershipEqOrNe : RealRangeCondition := by
   intro K F _ _ _ _ _ D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 tendstoGtAtTop fractionRingAlgebraMap hPowIdentity_156
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
-  have hZImpl : ∀ g, Z (S.finsuppStrictBound g) := fun g => withZeroRecZeroCoe (S.hPrimrecSuccEqZero g)
-  have H : ∀ g, L (S.w d g) = L (S.finsuppStrictBound g) := fun g =>
+  have hZImpl : ∀ g, Z (S.baseValuation g) := fun g => withZeroRecZeroCoe (S.ord_baseValuation_eq_zero g)
+  have H : ∀ g, L (S.w d g) = L (S.baseValuation g) := fun g =>
     withZeroRecZeroCoeEq (by simp only [Valuation.zero_iff]) (S.size d g)
-  have h2 : S.finsuppStrictBound 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
+  have h2 : S.baseValuation 2 < 1 := by have := S.small; rwa [Nat.cast_ofNat] at this
   have h2InProof_3 : S.w d 2 < 1 := xLtY_7 (by
     rw [H, map_one]; simpa using withZeroRecZeroCoeLt (hZImpl 2) inrMapOne h2)
   obtain ⟨φ, hφ⟩ := S.compat d
-  have hc : ∀ g, S.finsuppStrictBound (S.δ d g - S.δ0 g - φ * D g) ≤ S.finsuppStrictBound 2 * S.finsuppStrictBound g := fun g => by
+  have hc : ∀ g, S.baseValuation (S.δ d g - S.δ0 g - φ * D g) ≤ S.baseValuation 2 * S.baseValuation g := fun g => by
     have := hφ g; rwa [Nat.cast_ofNat] at this
-  have hs : SubMatrixRelEqCases D (subMemSubmodule a (algebraMap K F z) q) := (pderivInProof_11 K F D S.finsuppStrictBound S.δ0 a _ h2 S.subgroupEquivIdentity hζ ha q).1
-  have gam_3 : L (max ((pairedWronskianRatio D (S.w d) (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D (S.w d) (subMemSubmodule a (algebraMap K F z) q)) ^ 2) (weightedWronskianRatio D (S.w d) (subMemSubmodule a (algebraMap K F z) q))) =
-      L (max ((pairedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) ^ 2) (weightedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q))) := by
+  have hs : EighthPowerSolution D (orientedPairingTuple a (algebraMap K F z) q) := (pderivInProof_11 K F D S.baseValuation S.δ0 a _ h2 S.base_isApproximateDerivation hζ ha q).1
+  have gam_3 : L (max ((pairedWronskianRatio D (S.w d) (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D (S.w d) (orientedPairingTuple a (algebraMap K F z) q)) ^ 2) (weightedWronskianRatio D (S.w d) (orientedPairingTuple a (algebraMap K F z) q))) =
+      L (max ((pairedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) ^ 2) (weightedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q))) := by
     simp only [maxIdentity_118, map_pow, map_mul, nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, mapDivMapMulEq _ _ H]
   unfold maxNonnegative_3
   rw [if_pos hPowIdentity_156]
-  by_cases hNbNonneg : eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 8
+  by_cases hNbNonneg : eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 8
   · rw [if_pos hNbNonneg]
-    have hA := powLeMax_20 D S.finsuppStrictBound S.δ0 (S.δ d) φ _ h2 hc hs tendstoGtAtTop hNbNonneg
+    have hA := powLeMax_20 D S.baseValuation S.δ0 (S.δ d) φ _ h2 hc hs tendstoGtAtTop hNbNonneg
     apply withZeroRecZeroCoeEq_3
-    have e : L (S.w d (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) ^ 2) = L (S.finsuppStrictBound (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) ^ 2) := by
+    have e : L (S.w d (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) ^ 2) = L (S.baseValuation (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) ^ 2) := by
       rw [map_pow, map_pow, H]
     rw [maxIdentity_118, gam_3, e, ← maxIdentity_118]
     congr 1
     apply maxIdentity_22 _ _ hA
-    · calc S.finsuppStrictBound (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q))
-          = S.finsuppStrictBound (equivPermLam_2 D S.δ0 (subMemSubmodule a (algebraMap K F z) q) + (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q) - equivPermLam_2 D S.δ0 (subMemSubmodule a (algebraMap K F z) q))) := by
+    · calc S.baseValuation (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q))
+          = S.baseValuation (scaledEighthPowerSymbol D S.δ0 (orientedPairingTuple a (algebraMap K F z) q) + (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) - scaledEighthPowerSymbol D S.δ0 (orientedPairingTuple a (algebraMap K F z) q))) := by
             rw [add_sub_cancel]
-        _ ≤ _ := S.finsuppStrictBound.map_add _ _
-    · calc S.finsuppStrictBound (equivPermLam_2 D S.δ0 (subMemSubmodule a (algebraMap K F z) q))
-          = S.finsuppStrictBound (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q) - (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q) - equivPermLam_2 D S.δ0 (subMemSubmodule a (algebraMap K F z) q))) := by
+        _ ≤ _ := S.baseValuation.map_add _ _
+    · calc S.baseValuation (scaledEighthPowerSymbol D S.δ0 (orientedPairingTuple a (algebraMap K F z) q))
+          = S.baseValuation (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) - (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q) - scaledEighthPowerSymbol D S.δ0 (orientedPairingTuple a (algebraMap K F z) q))) := by
             rw [sub_sub_cancel]
-        _ ≤ _ := S.finsuppStrictBound.map_sub _ _
+        _ ≤ _ := S.baseValuation.map_sub _ _
   · rw [if_neg hNbNonneg, max_eq_left (zero_le' : (0 : Γ) ≤ _)]
-    have hEmNeZero : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1 := by
+    have hEmNeZero : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1 := by
       by_contra h
-      have he : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp h)
+      have he : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) = 1 := le_antisymm (oneBound_480 _ _) (not_lt.mp h)
       have submoduleSubsetSpan := tendstoGtAtTop
-      unfold ToMultisetCondition at submoduleSubsetSpan
+      unfold WronskianValuationBounds at submoduleSubsetSpan
       rw [if_neg h] at submoduleSubsetSpan
       exact hNbNonneg (by rw [he, one_pow]; exact submoduleSubsetSpan.2.1)
-    have hLeAntisymmIdentity_6 : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1 := xLtY_7 (by
+    have hLeAntisymmIdentity_6 : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1 := xLtY_7 (by
       rw [mapDivMaxIdentityEq _ _ H, map_one]; simpa using withZeroRecZeroCoeLt (maxSupNonnegative _ hZImpl _) inrMapOne hEmNeZero)
     have hBd := powLeMax_17 K F D (S.w d) (S.δ d) _ arithmeticAllDegreesForm h2InProof_3 (S.ap d) hs fractionRingAlgebraMap hLeAntisymmIdentity_6 hPowIdentity_156
-    have valuationInProof_93 : eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) = firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 8 := by
+    have valuationInProof_93 : eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) = firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 8 := by
       refine le_antisymm ?_ (not_lt.mp hNbNonneg)
       by_contra hlt
       have h1 := withZeroRecZeroCoeLt (succPowSucc_15 (maxSupNonnegative _ hZImpl _) 8) (supNonnegative _ hZImpl _) (not_le.mp hlt)
-      have h3 : L (eighthPowerGapRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q)) ≤ L (firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) ^ 8) := monotoneInProof_35 hPowIdentity_156.le
+      have h3 : L (eighthPowerGapRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q)) ≤ L (firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) ^ 8) := monotoneInProof_35 hPowIdentity_156.le
       rw [mapDivMapPowEq_4 _ _ H, map_pow, mapDivMaxIdentityEq _ _ H, ← map_pow] at h3
       exact absurd h3 (not_le.mpr h1)
-    have hm : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ≠ 0 := by
+    have hm : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ≠ 0 := by
       intro h0; rw [h0] at valuationInProof_93
       exact (Valuation.ne_zero_iff _).mpr (sub_ne_zero.mpr hs.off.1) (by
-        have := congrArg (· * maxCoordinateValuation S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 8) valuationInProof_93
+        have := congrArg (· * maxCoordinateValuation S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 8) valuationInProof_93
         simp only [eighthPowerGapRatio, zero_pow (by norm_num : 8 ≠ 0), zero_mul] at this
         rwa [div_mul_cancel₀ _ (pow_ne_zero _ (valueNeZero_157 _ _ hs.ne))] at this)
-    have h4 : S.finsuppStrictBound 4 ≤ 1 := by
+    have h4 : S.baseValuation 4 ≤ 1 := by
       have e4 : (4 : F) = 2 * 2 := by norm_num
       rw [e4, map_mul]; exact mul_le_one' h2.le h2.le
-    have hpos : weightedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) = (firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) ^ 4 := by
+    have hpos : weightedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) = (firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) ^ 4 := by
       unfold weightedWronskianRatio
       rw [valuationInProof_93, max_eq_left (mul_le_of_le_one_left zero_le' h4),
         div_eq_iff (mul_ne_zero (pow_ne_zero _ hm) (pow_ne_zero _ hm))]
       simp only [mul_pow, ← pow_mul, ← pow_add]
-      rw [mul_comm (firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) ^ 4), mul_assoc, ← pow_add]
+      rw [mul_comm (firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) ^ 4), mul_assoc, ← pow_add]
     apply withZeroRecZeroCoeEq_3
-    have hle : L (S.w d (equivPermLam_2 D (S.δ d) (subMemSubmodule a (algebraMap K F z) q)) ^ 2) ≤
-        L (max ((pairedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) ^ 2) (weightedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q))) := by
+    have hle : L (S.w d (scaledEighthPowerSymbol D (S.δ d) (orientedPairingTuple a (algebraMap K F z) q)) ^ 2) ≤
+        L (max ((pairedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) ^ 2) (weightedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q))) := by
       have := monotoneInProof_35 hBd
-      have e2 : L ((firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D (S.w d) (subMemSubmodule a (algebraMap K F z) q)) ^ 4) = L (weightedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)) := by
+      have e2 : L ((firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D (S.w d) (orientedPairingTuple a (algebraMap K F z) q)) ^ 4) = L (weightedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)) := by
         rw [hpos]; simp only [map_pow, map_mul, mapDivMaxIdentityEq _ _ H, mapDivMapPowEq _ _ H]
       rw [maxIdentity_118, gam_3, e2] at this
       exact le_trans this (max_le le_rfl (monotoneInProof_35 (le_max_right _ _)))
@@ -6579,21 +6579,21 @@ theorem algebraMapAlgebr : IsAlgClosedCharZeroCondition_11 := by
   intro K F _ _ _ _ _ D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem
   obtain ⟨q, hq⟩ := hInsertNotMem
   have hB := fun w δ c h2 hap hs hr hem hnb => powLeMax_17 K F D w δ c arithmeticAllDegreesForm h2 hap hs hr hem hnb
-  by_cases hE0 : firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1
-  · by_cases hp : firstWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < firstPairValuationRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) * maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)
+  by_cases hE0 : firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1
+  · by_cases hp : firstWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < firstPairValuationRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) * maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)
     · exact algebraMapIdentity_292 K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hq hB hE0 hp
     · exact algebraMapIdentity_263 K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hq hB hE0 hp
-  · by_cases detFinThree_13 : firstPairValuationRatio (S.w d) (subMemSubmodule a (algebraMap K F z) q) < 1
+  · by_cases detFinThree_13 : firstPairValuationRatio (S.w d) (orientedPairingTuple a (algebraMap K F z) q) < 1
     · exact algebraMapIdentity_272 K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hq hB hE0 detFinThree_13
-    · by_cases hn : eighthPowerGapRatio S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < 1
-      · by_cases ht : pairedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q) < maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a (algebraMap K F z) q)
+    · by_cases hn : eighthPowerGapRatio S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < 1
+      · by_cases ht : pairedWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q) < maxWronskianRatio D S.baseValuation (orientedPairingTuple a (algebraMap K F z) q)
         · exact algebraMapIdentity_191 K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hq detFinThree_13 hn ht
         · exact algebraMapIdentity_175 K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hq detFinThree_13 hn ht
       · exact algebraMapIdentity_202 K F D S a z d q hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hq detFinThree_13 hn
 
 theorem arithmeticCarrier_3 : ArithmeticCarrier_5 := by
   intro K F _ _ _ _ _ D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem hE0 detFinThree_13
-  by_cases hJImpl : maxScaledMinorRatio D S.finsuppStrictBound S.δ0 a ≤ maxWronskianRatio D S.finsuppStrictBound a
+  by_cases hJImpl : maxScaledMinorRatio D S.baseValuation S.δ0 a ≤ maxWronskianRatio D S.baseValuation a
   · exact algebraMapIdentity_186 K F D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem hE0 detFinThree_13 hJImpl
   · exact algebraMapIdentity_254 K F D S a z d hz ha arithmeticAllDegreesForm pderivInProof_11 hR0Impl hInsertNotMem hE0 detFinThree_13 (not_le.mp hJImpl)
 

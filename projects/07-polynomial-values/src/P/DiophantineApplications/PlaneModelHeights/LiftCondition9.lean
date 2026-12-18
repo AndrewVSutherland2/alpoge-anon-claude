@@ -7,12 +7,12 @@ noncomputable section
 namespace Corollaries.Curves
 open NumberField Module Polynomial Arithmetic.V.EffectiveForm
 
-private lemma mulBoundInProof_35 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 2 * x ≤ G x :=
+private lemma mulBoundInProof_35 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 2 * x ≤ G x :=
   calc 2 * x ≤ (x + 2) ^ 2 := by nlinarith
     _ ≤ (x + 2) ^ (x + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G x := hG.2 x
 
-private lemma idLeG_2 {G : ℕ → ℕ} (hG : ValuationCondition G) : id ≤ G := fun x =>
+private lemma idLeG_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : id ≤ G := fun x =>
   (Nat.le_mul_of_pos_left x two_pos).trans (mulBoundInProof_35 hG x)
 
 private lemma addBound_618 {G G' : ℕ → ℕ} (hL : Lift G G') {n d g : ℕ} (hg : g ≤ G n) :

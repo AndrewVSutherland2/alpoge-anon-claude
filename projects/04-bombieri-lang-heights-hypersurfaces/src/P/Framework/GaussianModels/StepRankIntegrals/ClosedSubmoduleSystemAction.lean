@@ -2,7 +2,7 @@ module
 
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas3
 import P.Framework.GaussianModels.StepRankIntegrals.DirectSumSubmodules3
-import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 
 @[expose] public section
 
@@ -120,7 +120,7 @@ theorem existsToFunInvFun : ∃ mv : Γ →* (T.X ≃ᵢ T.X), ∀ g n, mv g n =
   exact ⟨MonoidHom.mk' e fun g h => IsometryEquiv.ext (a.mulIdentity_475 g h), fun _ _ => rfl⟩
 end Action
 
-theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (gen : T.toLatticeSystem.GeneralPositionImpl U)
+theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (gen : T.toLatticeSystem.DenselyGenerates U)
     {Γ : Type} [Group Γ] (ψ : Γ → A → A) (one : ∀ α, U (ψ 1 α) = U α)
     (mul : ∀ g h α, U (ψ (g * h) α) = U (ψ g (ψ h α)))
     (integralIdentity : ∀ g {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ ℤ) (α : κ → A), ValuationSubringFintyCondition v →
@@ -148,7 +148,7 @@ theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (
     have h₂ := (c g).diteEqLeft h₁.right
     have h := hSSub g g⁻¹ h₁ h₂
     rw [mul_inv_cancel] at h
-    exact ⟨_, (c 1).isomorphicImpl h (hSubInProof_4 hS') ▸ h₂⟩
+    exact ⟨_, (c 1).right_unique h (hSubInProof_4 hS') ▸ h₂⟩
   exact ⟨{
     app := fun g => (c g).eNNRealIdentity
     mem := fun g _ _ _ hS => ((c g).diteEqLeft hS).right

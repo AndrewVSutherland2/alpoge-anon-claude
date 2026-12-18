@@ -11,7 +11,7 @@ import P.ClassFieldTheory.ArtinReciprocity.EmbeddingOfIsRealPos2
 import P.ClassFieldTheory.ArtinReciprocity.IsMaximalEqQ
 import P.ClassFieldTheory.ArtinReciprocity.AsIdealDvdFractionalIdeal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -348,4 +348,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -78,8 +78,8 @@ theorem aevalIdentity_3 {g : ℕ} (prodLeSum : ∀ D D' : PlaceImpl k E →₀ �
   have h0 (w) (n : w ≠ P) : w.WithTopCondition (1 + ψ) 0 := w.nonunitsIff.add ((h w).mono (by simp [Finsupp.single_apply, n.symm]; positivity))
   have h1 : P.WithTopCondition (1 + ψ) (-((g + Z.card : ℕ) : ℤ)) := (P.nonunitsIff.mono (by omega)).add ((h P).mono (by rw [Finsupp.single_eq_same]; omega))
   have u1 (w) (hw : w ∈ Z) : w.val (1 + ψ) = 1 := w.val.map_one_add_of_lt (hZImpl w hw)
-  obtain ⟨finsuppStrictBound, hw0⟩ := ne
-  have u0 : 1 + ψ ≠ 0 := fun e => by simpa [e] using u1 finsuppStrictBound hw0
+  obtain ⟨argumentInProof_399, hw0⟩ := ne
+  have u0 : 1 + ψ ≠ 0 := fun e => by simpa [e] using u1 argumentInProof_399 hw0
   have e1 : (1 + ψ)⁻¹ - algebraMap k E 1 = -ψ * (1 + ψ)⁻¹ := by rw [map_one]; field_simp; ring
   have f1 (w) (hw : w ∈ Z) : w.WithTopCondition ((1 + ψ)⁻¹ - algebraMap k E 1) 1 := by
     rw [e1, w.algebraMapIff_3, map_mul, map_inv₀, u1 w hw, Valuation.map_neg]; simpa using hZImpl w hw
@@ -89,7 +89,7 @@ theorem aevalIdentity_3 {g : ℕ} (prodLeSum : ∀ D D' : PlaceImpl k E →₀ �
     rw [mul_inv_cancel₀ u0, zero_add, w.algebraMapIff_3] at this
     simp at this
   refine ⟨(1 + ψ)⁻¹, FunctionFieldHeights.transcendentalIffAlgebraMap.2 fun c e => ?_, ?_, fun w hw => pairIdentity w (by simpa using hw), f1⟩
-  · have c1 : c = 1 := xEqY_43 (v := finsuppStrictBound) (a := (1 + ψ)⁻¹) (by simp [e]) (f1 finsuppStrictBound hw0)
+  · have c1 : c = 1 := xEqY_43 (v := argumentInProof_399) (a := (1 + ψ)⁻¹) (by simp [e]) (f1 argumentInProof_399 hw0)
     subst c1
     exact mul_ne_zero (neg_ne_zero.2 castAddEqEval) (inv_ne_zero u0) (e1.symm.trans (by simp [e]))
   · obtain ⟨T, t1, t2⟩ := xMemZ (k := k) (1 + ψ)⁻¹

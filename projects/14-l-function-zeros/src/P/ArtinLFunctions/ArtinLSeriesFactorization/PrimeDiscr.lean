@@ -1,7 +1,7 @@
 module
 
 public import P.ArtinLFunctions.GaloisRepresentations.IsFrobeniusAt
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 public import P.ArtinLFunctions.ArtinHolomorphy.Coeff
 public import P.ArtinLFunctions.ArtinHolomorphy.NumberFieldIsGaloisCondition
 public import P.ArtinLFunctions.ExplicitFormula.Matrix
@@ -31,7 +31,7 @@ def idealAbsNorm_4 (φ : Gal(L/K) → ℂ) (s : ℂ) (vj : HeightOneSpectrum (�
   idealGalNcard φ vj.1 (vj.2 + 1) * (Ideal.absNorm vj.1.asIdeal : ℂ) ^ (-(((vj.2 : ℂ) + 1) * s)) /
     ((vj.2 : ℂ) + 1)
 
-def artinLSeries_6 (φ : Gal(L/K) → ℂ) (s : ℂ) : ℂ :=
+def logArtinLSeries (φ : Gal(L/K) → ℂ) (s : ℂ) : ℂ :=
   ∑' vj, idealAbsNorm_4 φ s vj
 
 def isCyclotomicExtensionGalEquivZMod {V : Type} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ Gal(L/K) V)

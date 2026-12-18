@@ -36,7 +36,7 @@ include hN in
 theorem signIdentityFinrankBound (hX : d.NullCondition X X') (hK : Φ.AtTopCondition_3 X 0) (B : SpectralRepresentation X') (i : ℕ) :
     NegZeroBoxCondition B (i + 1) (d.linearMapIff Φ.b) := by
   intro δ
-  have step := fun t => (B.finrankBound hN succSuccInjective).comapBound hN ((d.linearMapIff Φ.b).step t) (fun v φ hφ hvImpl => by
+  have step := fun t => (B.reindex hN succSuccInjective).comapBound hN ((d.linearMapIff Φ.b).step t) (fun v φ hφ hvImpl => by
     have hv' : zMod_14 succSuccInjective v ≠ 0 := fun h => hvImpl (by rw [← zModIdentity_18 succSuccInjective, h, map_zero])
     have topInProof := X'.valueEqZero_32 (hφ.finsuppLcomapDomain succSuccInjective) (d := zMod_14 succSuccInjective v) (by rwa [zModIdentity_18])
     change L2Filtration.PairingsCancelAt (X'.F (zMod_14 succSuccInjective v)) (X'.H (finsuppLcomapDomain succSuccInjective φ)) _
@@ -66,31 +66,31 @@ theorem powEqMatrix_10 {P : N.F} (h0 : conePairing (d.linearMapIff Φ.b) P = 0) 
   exact ⟨by linarith, eq, by linarith⟩
 omit [IsAlgClosed K] in
 theorem zMod_8 {u : N.F} (h₁ : NegZeroBoxCondition B 1 u) :
-    u ⊞₂ (B.ofWeight γ.primeLogbPrime).f 1 ⊞₂ (((p : ℝ≥0) + 1) / 2) • (B.ofWeight γ).V' =
-      u ⊞₂ (((p : ℝ≥0) + 1) / 2) • (B.ofWeight γ).h 0 ⊞₂ B.subMembership γ.logbPrimeSmul γ.smulLogbPrime 1 := by
+    u ⊞₂ (B.ofWeight γ.roundUp).f 1 ⊞₂ (((p : ℝ≥0) + 1) / 2) • (B.ofWeight γ).V' =
+      u ⊞₂ (((p : ℝ≥0) + 1) / 2) • (B.ofWeight γ).h 0 ⊞₂ B.pointHyperplaneBoxSum γ.roundingExcess γ.roundingDeficit 1 := by
   rw [← icoSmul B γ 1, V', boxIdentity]
   generalize ((p : ℝ≥0) + 1) / 2 = t
   have o := eqOrNeElim (B.ofWeight γ) 1
   have o' := o.symm.smul t
   have k := fun {x} (hx : (B.ofWeight γ).IsBalancedAt 1 x) => o.symm.smulStepCondition hx.symm t
-  have c := eqOrNeExacts (B.topBoxCondition γ.primeLogbPrime γ) 1 1
+  have c := eqOrNeExacts (B.topBoxCondition γ.roundUp γ) 1 1
   have l := o.smulStep (eqOrNeExacts_2 (B.topBoxCondition γ γ) 1 0) t
   rw [← o'.elimShiftEq (k (o.stepInProof (h₁ γ).1 c)) (k l),
     ← o'.elimShiftEq (k (o.stepInProof (h₁ γ).1 l)) (k c)]
   congr 1
   rw [boxMidIdentityEq, ← (eqOrNeElim _ 1).elimShiftEq
-    ((eqOrNeElim _ 1).smulStep (eqOrNeExacts_2 (B.topBoxCondition γ γ.primeLogbPrime) 1 0) t) (h₁ γ.primeLogbPrime).1, boxMidIdentityEq _ u]
+    ((eqOrNeElim _ 1).smulStep (eqOrNeExacts_2 (B.topBoxCondition γ γ.roundUp) 1 0) t) (h₁ γ.roundUp).1, boxMidIdentityEq _ u]
 include hM hN in
 theorem evalRingHomIdentity (hX : d.NullCondition X X') (hK : Φ.AtTopCondition_3 X 0) (hγ : d.NullCondition Y (B.ofWeight γ))
-    (h₁ : radius ((B.ofWeight γ.primeLogbPrime).f 1) ^ 2 ≤ conePairing (d.linearMapIff Φ.H₀) ((B.ofWeight γ.primeLogbPrime).f 1))
-    (h₂ : radius ((B.ofWeight γ.primeLogbPrime).f 1) ^ 2 =
+    (h₁ : radius ((B.ofWeight γ.roundUp).f 1) ^ 2 ≤ conePairing (d.linearMapIff Φ.H₀) ((B.ofWeight γ.roundUp).f 1))
+    (h₂ : radius ((B.ofWeight γ.roundUp).f 1) ^ 2 =
       (p + 1) ^ 2 * radius (Y.f 0) ^ 2 / 4 + Y.S ^ 2 / 2 - (p + 1) * Φ.g) :
-    radius Φ.fromBlocksIdentity ^ 2 = Y.S ^ 2 / 2 ∧ d.linearMapIff Φ.H₀ = d.linearMapIff Φ.b ⊞₂ (B.ofWeight γ.primeLogbPrime).f 1 ∧
+    radius Φ.fromBlocksIdentity ^ 2 = Y.S ^ 2 / 2 ∧ d.linearMapIff Φ.H₀ = d.linearMapIff Φ.b ⊞₂ (B.ofWeight γ.roundUp).f 1 ∧
       conePairing (d.linearMapIff Φ.H₀) (d.linearMapIff Φ.b) = conePairing Φ.H₀ Φ.b ∧
-      d.linearMapIff Φ.sig = d.linearMapIff Φ.fromBlocksIdentity ⊞₂ B.subMembership γ.logbPrimeSmul γ.smulLogbPrime 1 ∧
+      d.linearMapIff Φ.sig = d.linearMapIff Φ.fromBlocksIdentity ⊞₂ B.pointHyperplaneBoxSum γ.roundingExcess γ.roundingDeficit 1 ∧
       ∀ δ i, 1 ≤ i → (B.ofWeight δ).IsBalancedAt i (d.linearMapIff Φ.fromBlocksIdentity) ∧ conePairing (d.linearMapIff Φ.fromBlocksIdentity) ((B.ofWeight δ).f i) = 0 := by
   have hb := signIdentityFinrankBound Φ hN hX hK B
-  obtain ⟨e₁, e₂, e₃⟩ := powEqMatrix_10 Φ hM ((hb 0 γ.primeLogbPrime).2) h₁ h₂
+  obtain ⟨e₁, e₂, e₃⟩ := powEqMatrix_10 Φ hM ((hb 0 γ.roundUp).2) h₁ h₂
   refine ⟨e₁, e₂, e₃, by rw [sigEqAdd Φ hγ, e₂, zMod_8 (hb 0), ← addIdentity_419 Φ hγ], fun δ i hi => ?_⟩
   rcases i with _ | j; · omega
   rw [addIdentity_419 Φ hγ]

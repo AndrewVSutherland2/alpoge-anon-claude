@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Matrix2
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.subgroupInProof_12
-open Matrix BinaryPolynomialImpl
+open Matrix MatrixLieAlgebras
 open SiegelModularVarieties (matrixSymplecticGroup idealMvPowerSeries_2 SubringIsHomogeneousOneData)
 variable {g l : ℕ} [Fact l.Prime]
 
@@ -36,7 +36,7 @@ theorem xIdentity_116 {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] 
   refine ⟨a, ⟨⟨a', m, m', i (by rw [map_mul, map_one, e]), fun z c => ?_⟩, toLinearMapExistsLeftInverseOf Ψ i p⟩, rfl⟩
   simpa only [← map_mul, i.mem_set_image] using n _ ⟨z, c, rfl⟩
 
-theorem cardFactorial_17 (l1 : SiegelModularVarieties.coefficientNormImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) : SubfieldCardCondition_2 := fun D g =>
+theorem cardFactorial_17 (l1 : SiegelModularVarieties.ComplexStructureFacts) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) : SubfieldCardCondition_2 := fun D g =>
   ⟨(Fintype.card (idealMvPowerSeries_2 g)).factorial, fun y U ρ τ i u M M0 => by
   obtain ⟨_, z⟩ := r1 D g
   replace z := z y U ρ τ i u

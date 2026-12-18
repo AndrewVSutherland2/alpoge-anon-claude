@@ -13,17 +13,17 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 
 structure DataImpl (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
     (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] (N : ℕ) [NeZero N]
-    (AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (C : Type) [Fintype C] [DecidableEq C] (p : valuationSubringInProof L) where
-  divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ Unit carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl
+    (argumentInProof_130 : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (C : Type) [Fintype C] [DecidableEq C] (p : valuationSubringInProof L) where
+  divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ Unit carrierInProof_13 carrierInProof_14 N argumentInProof_130
   logBound : w.RpowNonnegCondition c sc g
   hPowLeC : 1000 ≤ c
   F : Finset (𝓞 L)
@@ -50,10 +50,10 @@ namespace DataImpl
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
-abbrev Y : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl (.inr ())) := D.divisorsImage.U (.inr ())
+abbrev Y : MixedSampleSpace → expIdentity w.D (argumentInProof_130 (.inr ())) := D.divisorsImage.U (.inr ())
 
 def submonoidEndRes : submonoidEnd (haveIPrime_2 p.1.P) (w.A.res p.1.P).M := (w.res p).zModGtSub D.cur.D.saturatedFiltration D.cur.k D.divisorsImage.matrixInProof_19.toNNReal
 
@@ -67,15 +67,15 @@ def rangeIoiDivisorsImage : ℝ := ∑ τ', rangeIoi_2 sc.n (D.divisorsImage.a (
 
 def gMemIdeal : ℝ := D.rangeIoiDivisorsImage + ∑ γ : σ₀, ∑ τ', rangeIoi_2 sc.n (D.divisorsImage.a (some (.inl γ), τ'))
 
-def o (dataInProof_11 : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) : ℝ := 20 * g.β * sc.T ^ (-20 : ℤ)
+def o (dataInProof_11 : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) : ℝ := 20 * g.β * sc.T ^ (-20 : ℤ)
 
-def curInProof (dataInProof_11 : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) : ℝ := 4 * sc.T ^ (-9 : ℤ)
+def curInProof (dataInProof_11 : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) : ℝ := 4 * sc.T ^ (-9 : ℤ)
 
 variable {D}
 
-abbrev repEqZero {Γ : Type} (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) (Z : MixedSampleSpace → Γ) : (w.A.res p.1.P).M.F :=
+abbrev repEqZero {Γ : Type} (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) (Z : MixedSampleSpace → Γ) : (w.A.res p.1.P).M.F :=
   entropyFiltration (w.A.res p.1.P) Z
 
 end DataImpl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory

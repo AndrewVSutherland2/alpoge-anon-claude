@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.MulMem
-import P.SiegelModularVarieties.ThetaSeriesAnalysis.ProductSubmodules
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.LinComb
 
 set_option autoImplicit false
 noncomputable section
@@ -63,9 +63,9 @@ theorem ExpCondition_3.intermediateFieldGt (hP : ExpCondition_3 a P) (hQ : ExpCo
 omit [DecidableEq n] in
 theorem ExpCondition_3.trace (hP : ExpCondition_3 a P) : tendstoGtAtTop_2 (Fintype.card n) (a + 1) P.trace := tendstoGtAtTop_2.mprInProof (pow_one _).ge fun k => hP k k
 theorem ExpCondition_3.aevalEqU {e : n × n → Matrix n n (MvPolynomial σ ℤ)} (he : ∀ p, ExpCondition_3 1 (e p)) (hP : ExpCondition_3 a P) :
-    ExpCondition_3 (a + 4) (P - productSubmodules e P) := fun i j => by
+    ExpCondition_3 (a + 4) (P - linComb e P) := fun i j => by
   refine ((hP i j).mono (by omega : a ≤ a + 1 + 2)).intermediateFieldGt ?_
-  rw [productSubmodules, Matrix.sum_apply]
+  rw [linComb, Matrix.sum_apply]
   exact tendstoGtAtTop_2.mprInProof (by simp [sq]) fun p => (hP p.1 p.2).mul (he p i j)
 theorem ExpCondition_3.pow (hP : ExpCondition_3 1 P) (k : ℕ) : ExpCondition_3 (2 * k) (P ^ k) := by
   induction k with
@@ -87,8 +87,8 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 def kkImpl (N : ℕ) : ℕ := valuationLePow ((N * N + (N * N + 3)) * (N * N) + 1) ((N + 4) * (2 * N + 9))
 
 theorem spec {e b : n × n → Matrix n n ℤ} {u x a : Matrix n n ℤ} {q : ℤ} (hu : IsCoprime u.det q)
-    (hl : ∀ p p', e p * e p' - e p' * e p = productSubmodules e (e p * e p' - e p' * e p)) (hb : ∀ p, b p = productSubmodules e (b p))
-    (hn : ∀ p i j, q ∣ (u * e p - b p * u) i j) (hx : x = productSubmodules e x) (ha : a = productSubmodules e a) :
+    (hl : ∀ p p', e p * e p' - e p' * e p = linComb e (e p * e p' - e p' * e p)) (hb : ∀ p, b p = linComb e (b p))
+    (hn : ∀ p i j, q ∣ (u * e p - b p * u) i j) (hx : x = linComb e x) (ha : a = linComb e a) :
     ((∀ p, q ∣ (e p * x).trace) →
       q ∣ (2 ^ kkImpl (Fintype.card n)).factorial * (u * (a * x - x * a)).trace ^ kkImpl (Fintype.card n)) ∧
     ((∀ p i j, q ∣ (e p * x - x * e p) i j) → (∀ i j, q ∣ (x ^ Fintype.card n) i j) →
@@ -119,12 +119,12 @@ theorem spec {e b : n × n → Matrix n n ℤ} {u x a : Matrix n n ℤ} {q : ℤ
         fun E k h1 h2 h3 => hz E ⟨h1.small h2, h3⟩
       have t2 : ∀ P k, ExpCondition_3 k P → k ≤ 2 * Fintype.card n + 9 → (∀ i j, q ∣ φ.mapMatrix P i j) → ψ.mapMatrix P = 0 :=
         fun P k h1 h2 h3 => Matrix.ext fun i j => t1 _ k (h1 i j) h2 (h3 i j)
-      have t3Impl : ∀ P k, ExpCondition_3 k P → k ≤ 4 → φ.mapMatrix P = productSubmodules e (φ.mapMatrix P) →
+      have t3Impl : ∀ P k, ExpCondition_3 k P → k ≤ 4 → φ.mapMatrix P = linComb e (φ.mapMatrix P) →
           ψ.mapMatrix P ∈ submoduleMatrix_2 fun p => ψ.mapMatrix (V (.inl p)) := fun P k h1 h2 h3 => by
         have := t2 _ _ (ExpCondition_3.aevalEqU (fun p => hV (.inl p)) h1) (by omega) fun i j => by
-          rw [map_sub, mapMatrixEqProductSubmodules, show (fun p => φ.mapMatrix (V (.inl p))) = e from funext fun p => hφ _, ← h3, sub_self]
+          rw [map_sub, mapMatrixEqLinComb, show (fun p => φ.mapMatrix (V (.inl p))) = e from funext fun p => hφ _, ← h3, sub_self]
           exact dvd_zero q
-        rwa [map_sub, mapMatrixEqProductSubmodules, sub_eq_zero] at this
+        rwa [map_sub, mapMatrixEqLinComb, sub_eq_zero] at this
       refine H ψ _ t1 t2 (fun w => wMemSubmodule) (fun a ha b hb => mulMemW ?_ (wMemSubmodule ha) (wMemSubmodule hb)) ?_
         (fun a ha => mulIdentity_589 _ ?_ (wMemSubmodule ha)) (t3Impl _ 1 (hV _) (by omega) (by rw [hφ]; exact hx))
         (t3Impl _ 1 (hV _) (by omega) (by rw [hφ]; exact ha))

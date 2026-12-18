@@ -110,7 +110,7 @@ theorem singleIdentity_11 : natDegreeNeEval (matrixZMod_13 p j 1) ![evenForm (co
   rw [hg.submoduleZModIdentity_5]
   funext ω
   simp [natDegreeNeEval, matrixZMod_13, Fin.sum_univ_two]
-theorem rootSharpMordellConjecture : IsDeterminedBy (pairVariables (evenForm (column g 0)) (evenForm (column g 1))) (submoduleZMod_9 p j 0 1) := by
+theorem evenForm_columns_isDeterminedBy : IsDeterminedBy (pairVariables (evenForm (column g 0)) (evenForm (column g 1))) (submoduleZMod_9 p j 0 1) := by
   have m : ∀ l ∈ ({0, 1} : Finset ℕ), column g l ∈ submoduleAddSubmonoid (1 : stableGLModPow p j) {0, 1} := fun l hl =>
     hg.sp ▸ aevalIdentityIffValuationBound g hl
   intro ω ω' e
@@ -205,10 +205,10 @@ theorem aevalEqAlgebraMap {primeInProof_36 primeInProof_37 : ℝ → ℝ≥0} (h
   have hE := submoduleZModFinrankIdentity g zero_ne_one
   have hy := O.liftGtAdd h hG l.toNNReal
   obtain ⟨hUNotMemP, inlInr_6, hInlInrIndepIff⟩ := indepIff.1 (submoduleZMod_19 (p := p) (j := j))
-  have ind := hInlInrIndepIff.mono hg.rootSharpMordellConjecture fun _ _ e => e
+  have ind := hInlInrIndepIff.mono hg.evenForm_columns_isDeterminedBy fun _ _ e => e
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   ·
-    refine IsFixedByStabilizer.mono (fun σ hσ => ?_) hg.rootSharpMordellConjecture
+    refine IsFixedByStabilizer.mono (fun σ hσ => ?_) hg.evenForm_columns_isDeterminedBy
     rw [actSubmoduleGt]
     exact congrArg (fibZMod p (onePointZMod_5 p) · _) (funext fun v =>
       (submoduleMatrix_18 hx.isCenteredEquivariant.eqv hy.isCenteredEquivariant.eqv (zModInfty hE v).1).mono (zModInfty hE v).2.1 σ hσ)

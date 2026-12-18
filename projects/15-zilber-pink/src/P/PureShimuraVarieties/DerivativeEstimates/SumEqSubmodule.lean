@@ -59,16 +59,16 @@ theorem sumEqSubmodule [IsTotallyReal K] (h : 1 < finrank ℚ K) {q P : ℕ} (q0
     rw [map_sum]
     exact Finset.sum_congr rfl fun v _ => by
       rw [map_rat_smul, Rat.smul_def, map_pow, map_pow, ← sq_abs, ← Real.norm_eq_abs, norm_embedding_of_isReal]
-  have zilberPinkConjectureEqToL := fun (a : InfinitePlace K → ℚ) (b : ℝ) => mvPolynomialEqAdjoin (E := fun w v : InfinitePlace K => (w (ε v) ^ 2) ^ P) (R := R) (b := b)
+  have argumentInProof_167 := fun (a : InfinitePlace K → ℚ) (b : ℝ) => mvPolynomialEqAdjoin (E := fun w v : InfinitePlace K => (w (ε v) ^ 2) ^ P) (R := R) (b := b)
     (a := fun v => (a v : ℝ)) (by linarith) (fun w => (e2 w).trans (by
       rw [← pow_mul]; exact le_self_pow₀ (by linarith [e2 w]) (by omega))) fun w v n => (abs_of_nonneg (by positivity)).trans_le
         (pow_le_one₀ (sq_nonneg _) (pow_le_one₀ (apply_nonneg _ _) (e3Impl v w n.symm)))
   have sp := (Fintype.linearIndependent_iff.2 fun a z v => by
-    have := (zilberPinkConjectureEqToL a 0 le_rfl fun w => (ev a w).symm.trans (by rw [z, map_zero])).1
+    have := (argumentInProof_167 a 0 le_rfl fun w => (ev a w).symm.trans (by rw [z, map_zero])).1
     exact Rat.cast_eq_zero.1 (congrFun (norm_le_zero_iff.1 (nonpos_of_mul_nonpos_left this (by linarith))) v) :
       LinearIndependent ℚ fun w => ((ε w : K) ^ 2) ^ P).span_eq_top_of_card_eq_finrank' cd
   obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun ℚ).1 (sp.ge (Submodule.mem_top : (1 : K) ∈ _))
-  obtain ⟨k1Impl, k2Impl⟩ := zilberPinkConjectureEqToL a 1 zero_le_one fun w => (ev a w).symm.trans (by rw [ha, map_one])
+  obtain ⟨k1Impl, k2Impl⟩ := argumentInProof_167 a 1 zero_le_one fun w => (ev a w).symm.trans (by rw [ha, map_one])
   have n0 := norm_nonneg fun v => (a v : ℝ)
   rw [hR, mul_add] at k1Impl
   refine ⟨ε, a, fun w => ⟨e1 w, Rat.cast_nonneg.1 (nonneg_of_mul_nonneg_left (le_trans (by linarith [mul_nonneg n0 tendstoGtAtTop.le]) (k2Impl w))

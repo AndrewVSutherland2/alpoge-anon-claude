@@ -119,14 +119,14 @@ theorem distLeLog_10 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
   have hX2 : conePairing (boxSum Finset.univ submoduleExpIdentity_31) (boxSum Finset.univ submoduleExpIdentity_31) =
       κ * ((r + 1) * (n * (((r : ℝ) * subMembership) ^ 2 * I))) := by
     rw [(coneInProof_45 (mulEqZero 0)).matrixIdentity_76 (fun k _ => hAevalEqMvPolynomial_2 k _) (fun k _ => hAevalEqMvPolynomial_2 k _),
-      sumIdentity_659 _ fun k l existsDenCast => by rw [algebraicClosureInProof_18 k (mulEqZero 0), algebraicClosureInProof_18 l (mulEqZero 0)]; exact hYIdentity_2 _ c c hcTImpl hcTImpl k l existsDenCast]
+      sumIdentity_659 _ fun k l argumentInProof_398 => by rw [algebraicClosureInProof_18 k (mulEqZero 0), algebraicClosureInProof_18 l (mulEqZero 0)]; exact hYIdentity_2 _ c c hcTImpl hcTImpl k l argumentInProof_398]
     simp only [hBoundedDegreeIdentity, hc, matrixEqSubMembership_2 S hJImpl (hPowEqPowAdd _) subMembership, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, hI]
   have hMatrixIdentity_19 : ∀ x, conePairing (boxSum Finset.univ fun k => L k x) (boxSum Finset.univ submoduleExpIdentity_31) =
       κ * (n * (subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal : ℝ≥0) * subMembership * r * I * (r * (r + 1) / 2)) := fun x => by
     rw [(coneInProof_45 (mulEqZero (idealInclusion_2 p x))).matrixIdentity_76 (fun k _ => hStarProjectionApplyMemIdentity k x) (fun k _ => hAevalEqMvPolynomial_2 k _),
-      sumIdentity_659 _ fun k l existsDenCast => by
-        rw [algebraicClosureInProof_18 l (mulEqZero (idealInclusion_2 p x))]; exact hYIdentity_2 _ _ c (indicatorGt hJImpl _) hcTImpl k l existsDenCast]
+      sumIdentity_659 _ fun k l argumentInProof_398 => by
+        rw [algebraicClosureInProof_18 l (mulEqZero (idealInclusion_2 p x))]; exact hYIdentity_2 _ _ c (indicatorGt hJImpl _) hcTImpl k l argumentInProof_398]
     simp only [hL, hBoundedDegreeIdentity, hc, matrixEqSubMembership S hJImpl (hPowEqPowAdd _), Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, hI]
   have h3 : κ * (n * subMembership ^ 2 * r * I * 2 * (r * (r + 1) / 2)) ≤

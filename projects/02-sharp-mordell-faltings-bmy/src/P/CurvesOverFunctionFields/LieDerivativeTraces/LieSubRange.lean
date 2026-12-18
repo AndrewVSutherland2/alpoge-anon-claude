@@ -105,7 +105,7 @@ theorem aEqAdd (hC : CardInjectiveSupportMonomialPrimes) (hAnalyticAtLeMax : Pla
     have hlowImpl := ((hLP P (z P) hz).1 N coprimeCard (-(n * X.K P)) h (hh P)).2 n
     rw [show -(n * X.K P) - (N : ℤ) = -(N : ℤ) - n * X.K P by ring, hgeImpl] at hlowImpl
     rw [show -(n * X.K P) = 0 - n * X.K P by ring, hgeImpl]
-    intro l hAlgebraMapNeZero
+    intro l argumentInProof_405
     obtain ⟨j', rfl⟩ : ∃ j' : ℕ, l = valuationSubringInProof_2 j' := ⟨(-l - 1).toNat, by unfold valuationSubringInProof_2; omega⟩
     obtain ⟨φ, hφ⟩ := prodGtIdentity_5 X n (z P) P (valuationSubringInProof_2 j') h1 h2
     change prodGt X n (z P) P (valuationSubringInProof_2 j') _ = 0

@@ -56,9 +56,9 @@ theorem meanInfinite : ArithmeticCondition_203 := by
     rw [Finset.sum_apply]
     exact (Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_left (differentiableOnInProof_13 y b μ q1Impl) (by exact_mod_cast pos y)).trans q2Impl
   rw [s2, Finset.sum_congr rfl fun y _ => aevalEqZero.vInProof.smul _ _ (hψ y)] at le
-  have e : 3 * ∑ y ∈ A.support, (A y : ℝ) * eNNRealLeBall (ψ y) = 3 * A.sum (fun y c => c * affineHeightImpl L (fun i : d => i.1.s) t y) +
-      A.sum (fun y c => c * affineHeightImpl L (fun q : E.l => q.1) t y) - E.k * A.sum (fun _ c => (c : ℝ)) -
-        3 * A.sum fun y c => c * affineHeightImpl L (fun i : d => i.1.g.2) t y := by
+  have e : 3 * ∑ y ∈ A.support, (A y : ℝ) * eNNRealLeBall (ψ y) = 3 * A.sum (fun y c => c * heightAt L (fun i : d => i.1.s) t y) +
+      A.sum (fun y c => c * heightAt L (fun q : E.l => q.1) t y) - E.k * A.sum (fun _ c => (c : ℝ)) -
+        3 * A.sum fun y c => c * heightAt L (fun i : d => i.1.g.2) t y := by
     simp only [Finsupp.sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun y _ => by linear_combination (A y : ℝ) * measurableInProof_45 y
   rw [u1, EqnLocallyOpensToBaseData.minpolyLeNatDegree] at p1

@@ -6,7 +6,7 @@ open Arithmetic Arithmetic.Roth Arithmetic.Roth.Subspace
 open _root_.NumberField Arithmetic MvPolynomial OneLeExpHouseTheory SubspaceTheorem.OneLeExpHouseTheory
 
 theorem countablePolynomialHNsubH_2 : CountablePolynomialCondition_2 := by
-  intro spanBoundSubmodule cN countablePolynomial haveILimUnder onePointData sigmaInProof_5 countablePolynomialHNsubH_4 countablePolynomialHNsubH_3 hNsubH N q d t u hN F _ _ hd B hdetImpl T infinitePlaceInProof_42 submoduleZMod_2 y hli c a
+  intro spanBoundSubmodule cN countablePolynomial haveILimUnder onePointData sigmaInProof_5 countablePolynomialHNsubH_4 countablePolynomialHNsubH_3 hNsubH N q d t u hN F _ _ hd B hdetImpl T infinitePlaceInProof_42 argumentInProof_439 y hli c a
       J hc1 hc2Impl
     mulLeAdd hT2Impl hLogBound_63 hordImpl hinf hfin hvol hJImpl hcTImpl ξ hξ hGt_13 hOrderEmbOfFin_3
   have hd1Impl : 1 ≤ d := hd ▸ Module.finrank_pos
@@ -29,7 +29,7 @@ theorem countablePolynomialHNsubH_2 : CountablePolynomialCondition_2 := by
   obtain ⟨num, ε, θ, hI⟩ := haveILimUnder N q d t u hN F hd B hdetImpl infinitePlaceInProof_42 y hli c J hc1 hc2Impl hinf
       (hcF _ (by omega))
   obtain ⟨mvPolynomialEqDet, y', A, M, hF⟩ :=
-    onePointData N q d t u hN F hd B hdetImpl T submoduleZMod_2 y hli a J mulLeAdd hT2Impl hLogBound_63 hordImpl hfin hI.hAddBound_8
+    onePointData N q d t u hN F hd B hdetImpl T argumentInProof_439 y hli a J mulLeAdd hT2Impl hLogBound_63 hordImpl hfin hI.hAddBound_8
         (hcF _ (by omega)) hcTImpl
   obtain ⟨j₁, j₂, jjImpl, M₀, a', cc, gg, s₀, t₀, h', hP⟩ :=
     sigmaInProof_5 N q d t u hN F hd B y hli J hI.hAddBound_8 (hcF _ (by omega)) ξ hξ hGt_13 hOrderEmbOfFin_3

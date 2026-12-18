@@ -25,7 +25,7 @@ structure TruncCarrier : Prop where
   extInProof_81 : MvPolynomialSubgroupCondition_46
   extInProof_85 : SubmoduleConditionMvPolynomial
   extInProof_89 : SubmoduleConditionTorsionPoints
-  torsionPoints_3 : TorsionPointsImpl
+  torsionPoints_3 : MatrixCoeffAlgebraHopf
   extInProof_66 : TorsionPointsSubmoduleCondition_2
   extInProof_87 : IdealConditionCondition_3
   extInProof_16 : SubmoduleMatrixCondition_4
@@ -95,7 +95,7 @@ structure Ext : Prop where
   idealCondition : IdealCondition
   extInProof : U1Impl
   extInProof_18 : SubmoduleIdealConditionCondition
-  hU2Impl : U2Impl
+  fderiv_inv_and_det : U2Impl
   extInProof_95 : NormedAddCommGroupNormedSpace_3
   extInProof_14 : IntermediateFieldSubgroupEquiv
   extInProof_94 : MatrixIdealConditionCondition
@@ -117,7 +117,7 @@ structure Ext : Prop where
   extInProof_92 : SiegelModularVarieties.C2Impl
   inlInr : inlInr_2
   frameInProof_10 : LieSubmoduleCondition
-  hL1Impl : coefficientNormImpl
+  hL1Impl : ComplexStructureFacts
   extInProof_63 : OptimalSubvarieties.B1Impl
   extInProof_3 : LieIntegralBoundCondition
   extInProof_2 : MBImpl
@@ -172,7 +172,7 @@ theorem idealCondition_7 (r : TruncCarrier) (e : Ext) : (ValuationConditionDiffe
   have extInProof_47 : SubmoduleAnalyticOnNhdCondition_2 := r.extInProof_47
   have symCondition : MatrixIsPreconnectedCondition := r.symCondition e.extInProof_30 e.extInProof_31 e.hMap_2
   have conjInProof_22 : ValuationConditionDifferentiableOn := pairIdentityValuationBound_2 e.extInProof_2 e.inlInr extInProof_76 extInProof_40 extInProof_17 extInProof_24 extInProof_50 extInProof_47 symCondition
-  have extInProof_77 : SubmoduleSymCondition_2 := r.extInProof_77 e.extInProof e.hU2Impl
+  have extInProof_77 : SubmoduleSymCondition_2 := r.extInProof_77 e.extInProof e.fderiv_inv_and_det
   have extInProof_74 : LieMvPolynomialCondition_2 := r.extInProof_74 e.idealCondition e.frameInProof_28 e.extInProof_9 extInProof_77
   have extInProof_37 : SubmoduleSpanBoundCondition := r.extInProof_37 e.submoduleMatrix_88 e.hJ2 e.extInProof_86
   have extInProof_41 : AnalyticOnNhdMapsToCondition_2 := r.extInProof_41 e.hJ1 e.hJ2 e.idealCondition e.extInProof_62
@@ -193,7 +193,7 @@ theorem idealCondition_7 (r : TruncCarrier) (e : Ext) : (ValuationConditionDiffe
   have extInProof_56 : MvPolynomialCondition_12 := r.extInProof_56 e.hL2 e.extInProof_10 e.extInProof_8 e.extInProof_86 extInProof_41 extInProof_77 extInProof_88
   have extInProof_58 : PrimrecSubringCondition := r.extInProof_58 hHV hHT
   have extInProof_22 : MvPolynomialSubgroupCondition_6 := r.extInProof_22 e.frameInProof_28
-  have extInProof_4 : SSImpl := r.extInProof_4 e.extInProof e.hU2Impl e.idealCondition e.extInProof_95 e.extInProof_14 extInProof_22
+  have extInProof_4 : SSImpl := r.extInProof_4 e.extInProof e.fderiv_inv_and_det e.idealCondition e.extInProof_95 e.extInProof_14 extInProof_22
   have extInProof_81 : MvPolynomialSubgroupCondition_30 := r.extInProof_81 hHT extInProof_58 extInProof_4
   have extInProof_16 : SubmoduleMatrixCondition_4 := r.extInProof_16
   have extInProof_75 : SubringSubmoduleCondition_5 := r.extInProof_75
@@ -202,7 +202,7 @@ theorem idealCondition_7 (r : TruncCarrier) (e : Ext) : (ValuationConditionDiffe
   have extInProof_25 : MatrixPosDefCondition_4 := r.extInProof_25 e.extInProof
   have extInProof_54 : StabSubringCondition_3 := r.extInProof_54 hHV hHT extInProof_4
   have extInProof_80 : StabSubringCondition_4 := r.extInProof_80 e.extInProof e.hJ1 e.idealCondition e.extInProof_18 extInProof_53 extInProof_25 extInProof_22 extInProof_54
-  have torsionPoints_3 : TorsionPointsImpl := r.torsionPoints_3
+  have torsionPoints_3 : MatrixCoeffAlgebraHopf := r.torsionPoints_3
   have hD0 : D0Impl := r.hD0 torsionPoints_3 extInProof_81 extInProof_75 extInProof_64 extInProof_80
   have extInProof_60 : SubmoduleSpanCondition_21 := r.extInProof_60 extInProof_22 extInProof_89
   have hW1Impl : uniformPointsIffValuationSubring := r.hW1Impl extInProof_81 extInProof_16 extInProof_75 extInProof_64 extInProof_80 hD0 extInProof_60
@@ -217,7 +217,7 @@ theorem idealCondition_7 (r : TruncCarrier) (e : Ext) : (ValuationConditionDiffe
   have extInProof_65 : CharZeroIsAlgClosedCondition := r.extInProof_65 e.hL2 e.frameInProof_13 e.frameInProof_20 e.extInProof_92 e.extInProof_10 e.extInProof_8
   have extInProof_84 : MvPolynomialSubgroupCondition_40 := r.extInProof_84 e.extInProof e.inlInr e.frameInProof_28 extInProof_45
   have extInProof_61 : SubgroupLieCondition := r.extInProof_61 e.hL3 e.frameInProof_10 e.extInProof_10
-  have extInProof_69 : LieSubmoduleCondition_2 := r.extInProof_69 e.extInProof e.hU2Impl e.extInProof_7
+  have extInProof_69 : LieSubmoduleCondition_2 := r.extInProof_69 e.extInProof e.fderiv_inv_and_det e.extInProof_7
   have extInProof_70 : MvPolynomialSubgroupCondition := r.extInProof_70 e.hL1Impl e.frameInProof_10
   have extInProof_78 : LieToCCondition := r.extInProof_78 e.hL3 e.frameInProof_10
   have extInProof_72 : LieSubmoduleCondition_4 := r.extInProof_72 e.extInProof_7 e.extInProof_9 e.extInProof_23 extInProof_70 extInProof_78
@@ -235,10 +235,10 @@ theorem idealCondition_7 (r : TruncCarrier) (e : Ext) : (ValuationConditionDiffe
   have extInProof_113 : SubfieldMatrixCondition_5 := r.extInProof_113 extInProof_15
   have extInProof_6 : subringWittVector_2 := r.extInProof_6 extInProof_15
   have extInProof_114 : SubmoduleMeasureCondition := r.extInProof_114 e.extInProof extInProof_15 extInProof_6
-  have extInProof_119 : MvPowerSeriesHasSumCondition := r.extInProof_119 e.extInProof e.hU2Impl e.inlInr e.extInProof_102
+  have extInProof_119 : MvPowerSeriesHasSumCondition := r.extInProof_119 e.extInProof e.fderiv_inv_and_det e.inlInr e.extInProof_102
   have extInProof_117 : InrLinearIndependentCondition := r.extInProof_117
   have extInProof_105 : MatrixInjectiveCondition_4 := r.extInProof_105 e.extInProof_86 e.extInProof_31
-  have extInProof_115 : SubmonoidMatrixSubfieldCondition := r.extInProof_115 e.extInProof e.hU2Impl e.extInProof_122 e.extInProof_11 e.extInProof_97 indepCondition_7 extInProof_15 extInProof_105
+  have extInProof_115 : SubmonoidMatrixSubfieldCondition := r.extInProof_115 e.extInProof e.fderiv_inv_and_det e.extInProof_122 e.extInProof_11 e.extInProof_97 indepCondition_7 extInProof_15 extInProof_105
   have clsCondition : ClsCondition_2 := goodGerm e.hL2 e.frameInProof_20 e.extInProof_10 e.extInProof_3 e.extInProof_20 e.extInProof_12 e.extInProof_28 e.extInProof_83 e.extInProof_13 e.extInProof_2 e.inlInr extInProof_74 extInProof_112 extInProof_93 hInfinitePlaceIdentity_7 hRootFixIdentity extInProof_15 extInProof_116 extInProof_121 extInProof_113 extInProof_114 extInProof_119 extInProof_117 extInProof_115
   ⟨⟨conjInProof_22, conjInProof_26, conjInProof_36, clsCondition⟩, hFrameIdentity_9, extInProof_93, intCard_3⟩
 

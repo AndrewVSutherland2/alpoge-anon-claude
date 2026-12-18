@@ -7,7 +7,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory
 
 theorem univLeV (n v : ℕ) [NeZero n] :
     (Finset.univ.filter fun x : ZMod n => n ≤ x.val + v).card ≤ v := by
@@ -64,4 +64,4 @@ theorem zModIdentity_153 {n₁ N : ℕ} [NeZero n₁] (x : ZMod n₁) (v : ℕ) 
   push_cast
   rfl
 
-end ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+end ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory

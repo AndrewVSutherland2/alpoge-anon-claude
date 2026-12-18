@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 private theorem coeffConditionCoeff_2 {M : Type} [AddCommGroup M] [Module ℂ M] (ι : M →ₗ[ℂ] ℂ⸨X⸩) {y : M} {m : ℕ}
     (hy : AbsoluteValueMvPolynomialCondition m (ι y)) (hc : (ι y).coeff (-m) ≠ 0) : CoeffCondition_2 m (ι (((ι y).coeff (-m))⁻¹ • y)) := by

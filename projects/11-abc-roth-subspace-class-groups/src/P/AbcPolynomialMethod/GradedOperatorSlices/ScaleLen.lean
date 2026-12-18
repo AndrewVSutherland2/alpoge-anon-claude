@@ -165,7 +165,7 @@ theorem scaleLen : LiftConditionCondition_6 := by
     exact_mod_cast (by omega : β.1.2 + 1 ≤ n)
   have hn1 : (1 : ℝ) ≤ n := by linarith [Nat.cast_nonneg (α := ℝ) β.1.2]
   set q := p ^ β.1.2
-  obtain ⟨f, rEqZero, hf⟩ := S.Z.last β
+  obtain ⟨f, argumentInProof_438, hf⟩ := S.Z.last β
   set g := S.Z.ν β ^ q with hg
   set F := Polynomial.aeval g f
   set H : Set (elimInr dep → ℕ) := {t | ∀ β', elimInrDep_5 p t β' - (if β' ∈ I then (h : ℝ) else 0) ∈
@@ -205,7 +205,7 @@ theorem scaleLen : LiftConditionCondition_6 := by
       · exact Or.inr ⟨fun β' hNeInProof => (other β' hNeInProof).symm ▸ ht.1 β' hNeInProof, by linarith [ht.2]⟩
     rwa [pow_one] at this
   have step₁ : rank V = rank ((V.subInProof_3 F).subInProof_3 (S.Z.G.degreeOfEqMinpoly H)) :=
-    polynomialIdentity_96 hdisj hAddGt hHUImpl rEqZero hInfLeLeftIdentity hkerImpl
+    polynomialIdentity_96 hdisj hAddGt hHUImpl argumentInProof_438 hInfLeLeftIdentity hkerImpl
   set a' := P.A - P.Δ - 9 with ha'
   set a₀ := P.A - P.Δ - h - 6 with ha₀
   set Yb := S.X.Y (Pi.single β (p ^ β.1.2)) (Pi.single β 1) 0 a'

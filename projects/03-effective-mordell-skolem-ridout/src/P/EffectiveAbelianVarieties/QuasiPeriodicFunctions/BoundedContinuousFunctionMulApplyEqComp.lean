@@ -119,12 +119,12 @@ theorem polynomialIdentity_2 {ω : (Fin g → ℂ) → ℝ} (hω : Continuous ω
     ENNReal.toReal_pos (measure_ball_pos _ _ b0Impl).ne' measure_ball_lt_top.ne
   have := h.pos
   refine ⟨volume.real (ball (0 : Fin g → ℂ) b) * (ρ 0 / 2 * (η / 2)), by positivity,
-    fun w analyticAtEqDet finsuppStrictBound weightInProof x a ha hx => not_le.1 fun k => hx.not_ge ?_⟩
+    fun w analyticAtEqDet argumentInProof_399 weightInProof x a ha hx => not_le.1 fun k => hx.not_ge ?_⟩
   rw [Measure.real, ← Measure.addHaar_ball_center volume (-a), ← Measure.real, ← smul_eq_mul,
     ← integral_indicator_const _ measurableSet_ball]
   refine integral_mono ((integrableOn_const measure_ball_lt_top.ne).integrable_indicator
     measurableSet_ball) (h.int (by fun_prop)) (Set.indicator_le' (fun t ht => ?_)
-      fun t _ => mul_nonneg (h.nn _) (finsuppStrictBound _))
+      fun t _ => mul_nonneg (h.nn _) (argumentInProof_399 _))
   rw [mem_ball, dist_eq_norm, sub_neg_eq_add] at ht
   simp only [b, lt_min_iff] at ht
   have e1 := weightInProof (x + a) (-(t + a)) (by rw [norm_neg]; exact ht.1.2.le)

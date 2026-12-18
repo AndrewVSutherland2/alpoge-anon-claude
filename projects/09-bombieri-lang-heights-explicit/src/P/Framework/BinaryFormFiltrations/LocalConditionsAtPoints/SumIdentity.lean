@@ -91,7 +91,7 @@ theorem stepDistinct (D : Data M k) (f : M.toSubmoduleSystem.subalgebraEnd) (hf 
     (∀ e, (D.sections e).subInProof_3 f ≤ D.sections e) ∧ (∀ e e', (D.saturatedHullFamily e e').subInProof_3 f ≤ D.saturatedHullFamily e e') ∧
       ∀ p ≠ 0, ∀ a, ((D.saturatedFiltration.fiber p).step a).subInProof_3 f ≤ (D.saturatedFiltration.fiber p).step a :=
   ⟨SubSatTheory.labLe rfl rfl hf, SubSatTheory.lLeSubSatLe rfl rfl hf, fun p _ a => SubSatTheory.iSupMonoTransLeLe (SubSatTheory.stepBoundInProof_27 rfl hf a) p⟩
-theorem wordSubmoduleSystem (n n' : M.F) (hn : L2Filtration.IsOpposite n n') (D : Data M k) (hk : ∀ v, L2Filtration.PairingsCancelOnSteps n n' (D.z v))
+theorem pairingsCancelOnSteps_saturatedFiltration (n n' : M.F) (hn : L2Filtration.IsOpposite n n') (D : Data M k) (hk : ∀ v, L2Filtration.PairingsCancelOnSteps n n' (D.z v))
     (p : K × K) (hp : p ≠ 0) : L2Filtration.PairingsCancelOnSteps n n' (D.saturatedFiltration.fiber p) := fun a => by
   have word : SubmoduleSystem.GeneratedBy {U | L2Filtration.PairingsCancelAt n n' U} Unit ((D.saturatedFiltration.fiber p).step a) := by
     rw [D.stepIdentity_4, D.isSaturatedIdentity _ hp]

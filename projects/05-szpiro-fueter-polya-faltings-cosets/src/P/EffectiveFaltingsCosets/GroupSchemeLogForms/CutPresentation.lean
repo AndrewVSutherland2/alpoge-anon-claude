@@ -17,11 +17,11 @@ end SubgroupOfCondition_2
 
 open SubgroupOfCondition_2 AbelianSetting.SubgroupOfCondition_2 in
 theorem cutPresentation : SubgroupOfCondition_2 := by
-  intro embedsHchartIff effectiveFaltingsIffRoot K _ G
+  intro embedsHchartIff argumentInProof_143 K _ G
   obtain ⟨r, n, c, ρ, ω, H, e, hρ, span, closed, hΛ, he, hCutEqMin⟩ := embedsHchartIff K G
   refine ⟨r + 1, c, fun X hX => ?_⟩
   obtain ⟨n', σ, hEqInvOfMulEqOneLeftIdentity, hσ⟩ := hCutEqMin X hX
-  obtain ⟨A₀, B₀, h⟩ := effectiveFaltingsIffRoot K r (Fin n) (Fin n') ρ hρ ω H span closed σ hEqInvOfMulEqOneLeftIdentity
+  obtain ⟨A₀, B₀, h⟩ := argumentInProof_143 K r (Fin n) (Fin n') ρ hρ ω H span closed σ hEqInvOfMulEqOneLeftIdentity
   refine ⟨A₀, B₀, fun F _ hKLeF P z hz hP => ?_⟩
   letI : Algebra K F := (IntermediateField.inclusion hKLeF).toRingHom.toAlgebra
   haveI : IsScalarTower K F Algebraic := IsScalarTower.of_algebraMap_eq fun _ => rfl

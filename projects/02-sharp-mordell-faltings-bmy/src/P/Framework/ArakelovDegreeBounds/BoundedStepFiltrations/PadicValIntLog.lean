@@ -35,7 +35,7 @@ theorem grpOverLePadicValInt {z : A.M.F} (hz : A.IsFiniteStepGenerated z) {u : �
   refine arithmeticActionMembership (i := ()) fun j => mulMembership_7 (a := u ^ (j : ℕ)) (grpOverLeMul_2 ℓ hz _ R j ?_) _
   rw [grpOverEqUniv] at hx
   have coord : (fun _ : Unit => x j) ∈ (A.realize ℓ (z.step (R - j))).1 :=
-    comapSubmoduleIff_4.1 (infIff.1 hx j (Finset.mem_univ j))
+    comapIff_4.1 (infIff.1 hx j (Finset.mem_univ j))
   have val : ((j : ℕ) : ℝ) * padicValInt ℓ u = padicValInt ℓ (u ^ (j : ℕ)) := by
     rw [padicValInt, padicValInt, Int.natAbs_pow, padicValNat.pow, Nat.cast_mul]
   rw [val, ← A.map_smul_eq_scale_padicValInt ℓ _ (A.isPure_and_localRank_eq_rank ℓ _).1.1 _ (pow_ne_zero _ hu)]

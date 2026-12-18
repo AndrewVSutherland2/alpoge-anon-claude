@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.DirRatFunc
 
 noncomputable section
 namespace Arithmetic.LevelSeven
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial IntermediateField
 
 section SectionsConesFramesSeparatesData
 def naturalRadical (m : ℕ) : ℕ := ∏ p ∈ m.primeFactors, p

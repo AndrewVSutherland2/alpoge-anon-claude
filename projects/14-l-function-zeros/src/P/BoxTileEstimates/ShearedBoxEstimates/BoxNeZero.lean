@@ -1,5 +1,5 @@
 module
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -35,9 +35,9 @@ theorem boxGt_2 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
           ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ (sc.T ^ c₁)⁻¹) ∧
       (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z →
         |radius ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) ^ 2 - rangeIoi_4 sc.n st| ≤ (sc.T ^ c₁)⁻¹) ∧
-      (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z → ∀ B : FamElimInrDepNilData, B.Is Z → radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 →
+      (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z → ∀ B : RenamedBlock, B.Is Z → radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 →
         -(∑ α, rangeIoi_2 sc.n (st α)) - (sc.T ^ c₁)⁻¹ ≤
-          conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) ∧
+          conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry)) ∧
       (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z →
         w.IsHomogeneousSubalgebraCondition ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (sc.G ^ 5) (sc.G ^ 5) (sc.T ^ c₁)⁻¹) ∧
       (∀ (Q' : σ → ℕ) [∀ α, NeZero (Q' α)], PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q' H →
@@ -84,7 +84,7 @@ theorem neZeroLeMul (hS : NeZeroMeasurableConditionCondition) :
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ), (|u| : ℝ) ≤ H →
     ∀ (ζ : ∀ α, NeZeroFamZModCellData w sc (N α) (st α)) (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData →
-      ArtinLSeriesCondition_2 e N (|u| * CoprimeSupportSupMatrixToEData) 1 →
+      SideRatioBound e N (|u| * CoprimeSupportSupMatrixToEData) 1 →
       FamilyOperations.CondSuccCondition (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N) (famBox e (fun α => (ζ α).toFamImpl) u)
         (√(Fintype.card σ) * (5 * √(10 * Real.log CoprimeSupportSupMatrixToEData / CoprimeSupportSupMatrixToEData) + 10 / sc.T)) := by
   obtain ⟨c₀, h₀⟩ := BoxMeasureTheoryTheory.neZeroLeTow hS

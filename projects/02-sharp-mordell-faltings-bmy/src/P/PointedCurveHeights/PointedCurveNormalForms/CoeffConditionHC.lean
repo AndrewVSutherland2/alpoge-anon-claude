@@ -3,7 +3,7 @@ import P.PointedCurveHeights.PointedCurveNormalForms.AdjoinIdentity
 import P.PointedCurveHeights.PointedCurveNormalForms.Preimage
 import P.PointedCurveHeights.PointedCurveNormalForms.InjectiveEqAlgebraMap
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 theorem coeffConditionHC : ArithmeticGenusCondition_10 := by
   intro extInProof_5 R _ g C hC
@@ -16,4 +16,4 @@ theorem coeffConditionHC : ArithmeticGenusCondition_10 := by
   obtain ⟨C', h1, h2, h3, h4, h5, h6Impl⟩ := ModelRedGradeData.wittVectorIdentity_14 hC hΦ hcoImpl
   exact ⟨C', Φ, h1, h2, h3, hcoImpl, h4, h5, h6Impl⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

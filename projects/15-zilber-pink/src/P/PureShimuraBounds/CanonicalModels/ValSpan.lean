@@ -62,7 +62,7 @@ def EvalMvPolynomialCondition_2 : Prop := ∀ (e Δ : ℕ) (Y κ : Type) [Fintyp
   (∀ j n (P : Fin n → MvPolynomial κ ℂ), (∀ i, (P i).IsHomogeneous j) → LinearIndependent ℂ (fun i (y : X) => eval (z y) (P i)) →
     n ≤ Δ * (j + 1) ^ e) → (∃ L : Matrix (Fin (e + 1)) κ ℂ, W.AlgebraicIndependentIntermediate X fun y => L *ᵥ z y) → ∀ x,
   (∀ j ≤ Δ * (e + 1) ^ e, ∀ P, P.IsHomogeneous j → V P → eval x P = 0) → ∀ j P, P.IsHomogeneous j → V P → eval x P = 0
-def ContainsSpecialLinearCardCondition_2 : Prop := ∀ (σ : Type) [Fintype σ] R (S : (σ → ℂ) → Prop) x, ContainsSpecialLinearImpl R → Fintype.card σ ≤ R → ElimCardValuationSubringCondition R S → S x →
+def ContainsSpecialLinearCardCondition_2 : Prop := ∀ (σ : Type) [Fintype σ] R (S : (σ → ℂ) → Prop) x, IsLarge R → Fintype.card σ ≤ R → ElimCardValuationSubringCondition R S → S x →
   (∀ᶠ x' in 𝓝[≠] x, ¬ S x') → MvPolynomialMatrixCondition ℂ (A 15 R) x
 def CardCondition_2 : Prop := ∀ (n : ℕ) (l : Fin n → ℂ) (f : (Fin n → ℂ) → ℂ) (O : ValuationSubring ℂ) (π a : ℂ), π ≠ 0 → O.valuation π < 1 →
   (∀ i, O.valuation (l i) = O.valuation π) → AnalyticAt ℂ f 0 → (∀ᶠ v in 𝓝 0, f (l * v) = a * f v) →
@@ -102,7 +102,7 @@ def ProConditionSubmoduleCondition_2 {D : Dt} {κ : Type} (σ : ℂ ≃+* ℂ) (
   ∀ y ∈ D.X, (∃ x ∈ D.X, IdealIndRenameBindData (σ ∘ η y) (η x)) ∧ ∃ x ∈ D.X, IdealIndRenameBindData (σ ∘ η x) (η y)
 def ProConditionSubmoduleCondition_3 : Prop := GaloisActionOnPoints.ProCondition fun {D} K k {_} θ => ∀ (c : numberFieldHeight D) θ' S, GaloisActionOnPoints.submoduleInProof_28 D S → IsPreconnected S → c.y' ∈ S → K.idealInProof_4 c k θ θ' → ProConditionSubmoduleCondition_2 c.σ θ →
   (∀ x ∈ S, (∀ i, GaloisActionOnPoints.AnalyticAtCondition_2 D (θ' · i) x) ∧ (∃ y ∈ D.X, IdealIndRenameBindData (θ' x) (θ y)) ∧ ∃ I : _ → _, AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData (fun i y => θ' y (I i)) x ≠ 0) →
-  ∀ x ∈ S, ∀ y ∈ D.X, IdealIndRenameBindData (θ' x) (c.σ ∘ θ y) → ∃ d : numberFieldHeight D, d.y = y ∧ GaloisActionOnPoints.RelativeInequalityAt K k θ θ' c.σ x d
+  ∀ x ∈ S, ∀ y ∈ D.X, IdealIndRenameBindData (θ' x) (c.σ ∘ θ y) → ∃ d : numberFieldHeight D, d.y = y ∧ GaloisActionOnPoints.ConjugatesJetsAt K k θ θ' c.σ x d
 def SubringPullCondition_2 : Prop := GaloisActionOnPoints.ProCondition fun {D} K k {_} θ => ∀ (σ : ℂ ≃+* ℂ) e α N a r (η : _ → Fin r → ℂ), D.FiniteDimensionalStarCondition D.y₀ → subringInProof_13 D D.y₀ α → SubmoduleSpanCondition_4 D e → 0 < N →
   3 ∣ N → BsImpl N (k * a) η → σ Complex.I = Complex.I → (∀ i, σ (D.y₀ i) = D.y₀ i ∧ ∀ j, σ (e i j) = e i j) → IdealIndRenameBindData (σ ∘ η D.y₀) (η D.y₀) →
   ProConditionSubmoduleCondition_2 σ η → TotalDegreeMatrixCondition D (fun z => σ z = z) 1 η (aevalIdentity_18 D a θ) →
@@ -119,7 +119,7 @@ def subgroupRingAut (b : ℕ) (σ : ℂ ≃+* ℂ) : Prop := ∀ z, IsAlgebraicS
 def SubringCondition_30 : Prop := CharPPerfectFieldCondition F fun D R => D.FiniteDimensionalStarCondition D.y₀ → SrcCompatAevalIffTgtData F D BsImpl R → ∀ K Y, subringInProof_5 F Y R → ∀ B ≥ R, ∀ N, subringInProof N B → ∀ σ, subgroupRingAut (casesZero (casesZero F) B) σ → inrIdentitySubmodule σ (TwoFamGenSymData (D := D) K Y N)
 def HeightCanonCondition : Prop := CharPPerfectFieldCondition F fun D R => ∀ K Y, (∀ B ≥ R, ∀ N, subringInProof N B → ∀ σ, subgroupRingAut (F B) σ → inrIdentitySubmodule σ (TwoFamGenSymData (D := D) K Y N)) → ∃ C : D.BaseBaseIsAlgebraicYData,
   C.r = Y.r ∧ C.θ ≍ Y.η ∧ ∀ B ≥ R, ∀ M, subringInProof M B → IsAlgebraicSubringCondition (casesZero F B) (C.ζ M) ∧ ∀ T ∈ C.𝒯 M, T.card = 1
-def PtsCastCondition : Prop := ∀ (D : Dt) c (h : c ∈ pts D.L) (C : BaseBaseIsAlgebraicYData ⟨D.n, D.L, c, h⟩), c ∈ D.X → ∃ (C' : D.BaseBaseIsAlgebraicYData) (e : C'.r = C.r), C'.ζ = C.ζ ∧ C'.𝒯 ≍ C.𝒯 ∧
+def PtsCastCondition : Prop := ∀ (D : Dt) c (h : c ∈ periodPoints D.L) (C : BaseBaseIsAlgebraicYData ⟨D.n, D.L, c, h⟩), c ∈ D.X → ∃ (C' : D.BaseBaseIsAlgebraicYData) (e : C'.r = C.r), C'.ζ = C.ζ ∧ C'.𝒯 ≍ C.𝒯 ∧
   ∀ M, 0 < M → 3 ∣ M → ‖C'.θ M D.y₀‖ = 1 ∧ (∀ y ∈ D.X, IdealIndRenameBindData (C'.θ M y) (C.θ M y ∘ Fin.cast (congrFun e M))) ∧
     ∀ k, BsImpl M k (C.θ M) → BsImpl M k (C'.θ M)
 def HImageDisjointAckConditionCondition : Prop := submoduleCompletion F → SubalgebraAddSubgroupCondition_2 F → SubMembershipSubgroupEquivCondition_2 F → SubMembershipSubgroupEquivCondition F → MatrixSubalgebraCondition_2 F → SubmoduleIsHomogeneousCondition F → SubringMatrixCondition_13 F → (∀ G, submoduleCompletion G → F ≤ G → ColIdentityCardCondition G ∧ IsAlgClosedCondition_2 G ∧ UpdateFielCondition G ∧ MatrixPullCondition G ∧ CasesZeroCondition_5 G ∧ AddSubgroupMatrixCondition_2 G ∧

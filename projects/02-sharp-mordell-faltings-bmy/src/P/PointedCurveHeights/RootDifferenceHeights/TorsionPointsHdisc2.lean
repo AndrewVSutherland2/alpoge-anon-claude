@@ -31,22 +31,22 @@ open CoversAndRothBounds
 
 namespace torsionPointsHdisc_2
 
-theorem bBound_14 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem bBound_14 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-theorem mulBoundInProof_293 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b * b ≤ G b :=
+theorem mulBoundInProof_293 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b * b ≤ G b :=
   calc b * b ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem powBoundInProof_981 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 ^ b ≤ G b :=
+theorem powBoundInProof_981 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 ^ b ≤ G b :=
   calc 2 ^ b ≤ (b + 2) ^ b := Nat.pow_le_pow_left (by omega) b
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem powLeMul_15 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
+theorem powLeMul_15 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
   Monotone.monotone_iterate_of_le_map hG.1 (bBound_14 hG b) h
 
 theorem powBoundInProof_1484 (d : ℕ) :
@@ -63,7 +63,7 @@ theorem powBoundInProof_1484 (d : ℕ) :
   gcongr
   norm_num
 
-theorem logBound_5 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
+theorem logBound_5 {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
     (torsionPoints : d ≤ g) :
     2 * G ((3 * d + 1) * (g + 1)) * ((2 ^ (d + 2) ^ 3) ^ 2 * (3 * 2 ^ (d + 2) ^ 3) ^ d) ≤
       G' g := by
@@ -113,7 +113,7 @@ theorem logBound_5 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hL : ∀ b,
     _ ≤ G^[99] g := powLeMul_15 hG (by norm_num) g
     _ ≤ G' g := hL g
 
-theorem expIdentityBound_10 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
+theorem expIdentityBound_10 {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
     (torsionPoints : d ≤ g) :
     2 * (G ((3 * d + 1) * (g + 1)) : ℝ) * (expIdentity d ^ 2 * (3 * expIdentity d) ^ d) ≤ (G' g : ℝ) := by
   have h := logBound_5 hG hL d g torsionPoints
@@ -147,11 +147,11 @@ theorem torsionPointsHdisc_2 : LiftConditionProCondition := by
     rw [measurableEquivPiFinSuccAbove, hpdegInProof, mul_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
     push_cast
     nlinarith
-  set constantZeroImpl : ℝ := (G g' : ℝ) with constantZeroInProof_9
-  have hB0 : 1 ≤ constantZeroImpl := by
+  set argumentInProof_141 : ℝ := (G g' : ℝ) with constantZeroInProof_9
+  have hB0 : 1 ≤ argumentInProof_141 := by
     rw [constantZeroInProof_9]
     exact_mod_cast (Nat.one_le_pow _ _ (by omega)).trans (hL.1.2 g')
-  have hConstantZeroIdentity_3 : 0 < constantZeroImpl := by linarith
+  have hConstantZeroIdentity_3 : 0 < argumentInProof_141 := by linarith
   set K : ℝ := c0 ^ 2 * (3 * c0) ^ n with hK
   have hK1 : 1 ≤ K := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hc0) (one_le_pow₀ (by linarith))
   have hCoefficientNormEqMulPos : 0 < K := by linarith
@@ -254,16 +254,16 @@ theorem torsionPointsHdisc_2 : LiftConditionProCondition := by
     exact lt_min hD0 (mul_pos (lt_of_lt_of_le one_pos (oneLeIdealMembership f.discr))
       (Real.rpow_pos_of_pos hD0 _))
   have hTe : 0 < T ^ (1 / ((g : ℝ) + 1)) := Real.rpow_pos_of_pos (by linarith) _
-  have hP : ‖β' a - β' b‖ ≤ constantZeroImpl * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) := by
-    calc ‖β' a - β' b‖ ≤ constantZeroImpl * minDiscr f * idealMembership (V * f.discr) ^ e := hupImpl
-      _ ≤ constantZeroImpl * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) :=
+  have hP : ‖β' a - β' b‖ ≤ argumentInProof_141 * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) := by
+    calc ‖β' a - β' b‖ ≤ argumentInProof_141 * minDiscr f * idealMembership (V * f.discr) ^ e := hupImpl
+      _ ≤ argumentInProof_141 * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) :=
           mul_le_mul_of_nonneg_left hpowImpl (mul_pos hConstantZeroIdentity_3 hMinDiscrEqBy).le
   have h2 := hlowImpl.trans hP
   rw [div_le_iff₀ (mul_pos (mul_pos two_pos (pow_pos hy0 2)) hm)] at h2
-  have hC : 2 * constantZeroImpl * K ≤ (G' g : ℝ) := torsionPointsHdisc_2.expIdentityBound_10 hL.1 hL.2 n g torsionPoints
-  have hCPos : 0 < 2 * constantZeroImpl * K := by positivity
+  have hC : 2 * argumentInProof_141 * K ≤ (G' g : ℝ) := torsionPointsHdisc_2.expIdentityBound_10 hL.1 hL.2 n g torsionPoints
+  have hCPos : 0 < 2 * argumentInProof_141 * K := by positivity
   rw [div_le_iff₀ (mul_pos (mul_pos hMinDiscrEqBy (pow_pos hy0 2)) hTe)]
-  calc (G' g : ℝ)⁻¹ ≤ (2 * constantZeroImpl * K)⁻¹ := inv_anti₀ hCPos hC
+  calc (G' g : ℝ)⁻¹ ≤ (2 * argumentInProof_141 * K)⁻¹ := inv_anti₀ hCPos hC
     _ ≤ ‖α - q‖ * (minDiscr f * (q.den : ℝ) ^ 2 * T ^ (1 / ((g : ℝ) + 1))) := by
       rw [inv_eq_one_div, div_le_iff₀ hCPos]
       exact h2.trans_eq (by ring)

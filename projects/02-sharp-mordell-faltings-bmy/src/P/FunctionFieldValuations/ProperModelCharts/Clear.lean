@@ -96,7 +96,7 @@ theorem clear (Δ : BaseRedAlgebraMapOnFunData K L m) {R : Subring K} {b : Bool}
     convert mul_mem (hn b') (hn' b') using 1
     ring
 
-variable (S : SpaceImpl A) {l : L} {g : S.X.X → S.X.X.functionField} (hg : S.OriginValueCondition l g fun c => c.valuationBound_8 Q d)
+variable (S : ProperChartModel A) {l : L} {g : S.X.X → S.X.X.functionField} (hg : S.OriginValueCondition l g fun c => c.valuationBound_8 Q d)
   {j : Fin A.n} (hj : j ∈ A.J)
 
 include hj in

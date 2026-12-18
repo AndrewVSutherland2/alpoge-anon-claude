@@ -7,7 +7,7 @@ namespace Arithmetic.FixedDegree
 open NumberField Module Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.AllDegreesForm Arithmetic.RelativeForm
 open AbcStatement (ht)
 
-namespace NumberFieldRelativeInequalityAt_2
+namespace NumberFieldEtalePointTangentFrames_2
 
 theorem monotoneInProof_53 : Monotone (arithmeticInProof 0) := fun a b h => by
   unfold arithmeticInProof
@@ -76,10 +76,10 @@ theorem valueNonneg_2 {F : Type} [Field F] [NumberField F] (a : F) : 0 ≤ ht a 
   unfold AbcStatement.ht
   exact div_nonneg (Height.zero_le_logHeight₁ a) (Nat.cast_nonneg _)
 
-end NumberFieldRelativeInequalityAt_2
+end NumberFieldEtalePointTangentFrames_2
 
-open NumberFieldRelativeInequalityAt_2 in
-theorem notExistsNotLe : NumberFieldRelativeInequalityAt_2 := by
+open NumberFieldEtalePointTangentFrames_2 in
+theorem notExistsNotLe : NumberFieldEtalePointTangentFrames_2 := by
   intro _ finitePlace_29 quotInProof_4 F _ _ k s r g 𝓛 c x V A J hk hs hKLeG hsr _ hV hJImpl finsuppSingle_53
   by_contra hcon
   simp only [not_exists, not_le] at hcon

@@ -45,25 +45,25 @@ theorem powMemBox {p q : ℕ} {G : L[X][X]} (hG : G ∈ box p q) (n : ℕ) :
     rw [pow_succ, add_mul, one_mul, add_mul, one_mul]
     exact ProjectiveLineDynamics.C.mulMemBox ih hG
 
-noncomputable def evalDistinct_2 (m : ℕ) (constantZeroImpl B1Impl q : L[X]) : L[X] :=
-  ∑ i ∈ Finset.range (m + 1), C (q.coeff i) * constantZeroImpl ^ i * B1Impl ^ (m - i)
+noncomputable def evalDistinct_2 (m : ℕ) (argumentInProof_141 B1Impl q : L[X]) : L[X] :=
+  ∑ i ∈ Finset.range (m + 1), C (q.coeff i) * argumentInProof_141 ^ i * B1Impl ^ (m - i)
 
-theorem evalDistinctLeMul {m E : ℕ} {constantZeroImpl B1Impl : L[X]} (h0 : constantZeroImpl.natDegree ≤ E)
-    (h1 : B1Impl.natDegree ≤ E) (q : L[X]) : (evalDistinct_2 m constantZeroImpl B1Impl q).natDegree ≤ m * E := by
+theorem evalDistinctLeMul {m E : ℕ} {argumentInProof_141 B1Impl : L[X]} (h0 : argumentInProof_141.natDegree ≤ E)
+    (h1 : B1Impl.natDegree ≤ E) (q : L[X]) : (evalDistinct_2 m argumentInProof_141 B1Impl q).natDegree ≤ m * E := by
   unfold evalDistinct_2
   refine natDegree_sum_le_of_forall_le _ _ (fun i hi => ?_)
   have hi' : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-  calc (C (q.coeff i) * constantZeroImpl ^ i * B1Impl ^ (m - i)).natDegree
-      ≤ (C (q.coeff i) * constantZeroImpl ^ i).natDegree + (B1Impl ^ (m - i)).natDegree := natDegree_mul_le
+  calc (C (q.coeff i) * argumentInProof_141 ^ i * B1Impl ^ (m - i)).natDegree
+      ≤ (C (q.coeff i) * argumentInProof_141 ^ i).natDegree + (B1Impl ^ (m - i)).natDegree := natDegree_mul_le
     _ ≤ (0 + i * E) + (m - i) * E :=
         add_le_add (natDegree_mul_le.trans
           (add_le_add (natDegree_C _).le (natDegree_pow_le_of_le i h0)))
           (natDegree_pow_le_of_le _ h1)
     _ = m * E := by rw [zero_add, ← add_mul, Nat.add_sub_cancel' hi']
 
-theorem evalDistinctEqEval_2 {m : ℕ} {constantZeroImpl B1Impl q : L[X]} (hq : q.natDegree ≤ m) (x : L)
+theorem evalDistinctEqEval_2 {m : ℕ} {argumentInProof_141 B1Impl q : L[X]} (hq : q.natDegree ≤ m) (x : L)
     (hx : B1Impl.eval x ≠ 0) :
-    (evalDistinct_2 m constantZeroImpl B1Impl q).eval x = B1Impl.eval x ^ m * q.eval (constantZeroImpl.eval x / B1Impl.eval x) := by
+    (evalDistinct_2 m argumentInProof_141 B1Impl q).eval x = B1Impl.eval x ^ m * q.eval (argumentInProof_141.eval x / B1Impl.eval x) := by
   unfold evalDistinct_2
   rw [eval_eq_sum_range' (Nat.lt_succ_of_le hq), Finset.mul_sum, eval_finsetSum]
   refine Finset.sum_congr rfl (fun i hi => ?_)
@@ -74,18 +74,18 @@ theorem evalDistinctEqEval_2 {m : ℕ} {constantZeroImpl B1Impl q : L[X]} (hq : 
   rw [hpowImpl, div_pow]
   field_simp
 
-noncomputable def subst (m : ℕ) (constantZeroImpl B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]) (G : L[X][X]) : L[X][X] :=
+noncomputable def subst (m : ℕ) (argumentInProof_141 B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]) (G : L[X][X]) : L[X][X] :=
   ∑ j ∈ Finset.range (m + 1),
-    C (evalDistinct_2 m constantZeroImpl B1Impl (G.coeff j)) * (hElimIdentity_12.map C) ^ j * (hLieEqLeSupLeft.map C) ^ (m - j)
+    C (evalDistinct_2 m argumentInProof_141 B1Impl (G.coeff j)) * (hElimIdentity_12.map C) ^ j * (hLieEqLeSupLeft.map C) ^ (m - j)
 
-theorem constantZeroMemBox {m E : ℕ} {constantZeroImpl B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]} (h0 : constantZeroImpl.natDegree ≤ E)
+theorem constantZeroMemBox {m E : ℕ} {argumentInProof_141 B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]} (h0 : argumentInProof_141.natDegree ≤ E)
     (h1 : B1Impl.natDegree ≤ E) (h0Impl : hElimIdentity_12.natDegree ≤ E) (h1Impl : hLieEqLeSupLeft.natDegree ≤ E)
-    (G : L[X][X]) : subst m constantZeroImpl B1Impl hElimIdentity_12 hLieEqLeSupLeft G ∈ box (m * E) (m * E) := by
+    (G : L[X][X]) : subst m argumentInProof_141 B1Impl hElimIdentity_12 hLieEqLeSupLeft G ∈ box (m * E) (m * E) := by
   rw [← ProjectiveLineDynamics.C.submoduleIffBox]
   refine Submodule.sum_mem _ (fun j hj => ?_)
   rw [ProjectiveLineDynamics.C.submoduleIffBox]
   have hj' : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  have a1 : (C (evalDistinct_2 m constantZeroImpl B1Impl (G.coeff j)) : L[X][X]) ∈ box (m * E) 0 :=
+  have a1 : (C (evalDistinct_2 m argumentInProof_141 B1Impl (G.coeff j)) : L[X][X]) ∈ box (m * E) 0 :=
     ProjectiveLineDynamics.C.boxInclusion (evalDistinctLeMul h0 h1 _) le_rfl (boxMembership_3 _)
   have a2 : (hElimIdentity_12.map C) ^ j ∈ box 0 (j * E) :=
     ProjectiveLineDynamics.C.boxInclusion (by simp) (Nat.mul_le_mul_left _ h0Impl) (powMemBox (boxMembership_7 hElimIdentity_12) j)
@@ -97,10 +97,10 @@ theorem constantZeroMemBox {m E : ℕ} {constantZeroImpl B1Impl hElimIdentity_12
   have : 0 + j * E + (m - j) * E = (j + (m - j)) * E := by ring
   rw [this, Nat.add_sub_cancel' hj']
 
-theorem evalEvalEqEval_2 {m : ℕ} {constantZeroImpl B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]} {G : L[X][X]} (hG : G ∈ box m m)
+theorem evalEvalEqEval_2 {m : ℕ} {argumentInProof_141 B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]} {G : L[X][X]} (hG : G ∈ box m m)
     (x y : L) (hx : B1Impl.eval x ≠ 0) (hy : hLieEqLeSupLeft.eval y ≠ 0) :
-    evalEval x y (subst m constantZeroImpl B1Impl hElimIdentity_12 hLieEqLeSupLeft G) = B1Impl.eval x ^ m * hLieEqLeSupLeft.eval y ^ m *
-      evalEval (constantZeroImpl.eval x / B1Impl.eval x) (hElimIdentity_12.eval y / hLieEqLeSupLeft.eval y) G := by
+    evalEval x y (subst m argumentInProof_141 B1Impl hElimIdentity_12 hLieEqLeSupLeft G) = B1Impl.eval x ^ m * hLieEqLeSupLeft.eval y ^ m *
+      evalEval (argumentInProof_141.eval x / B1Impl.eval x) (hElimIdentity_12.eval y / hLieEqLeSupLeft.eval y) G := by
   have evalAlgebraMapInProof_5 : G.natDegree < m + 1 := Nat.lt_succ_of_le hG.2
   have hcoImpl : ∀ j, (G.coeff j).natDegree ≤ m := fun j => (ProjectiveLineDynamics.C.coeffIff_6.mp hG.1) j
   unfold subst
@@ -241,12 +241,12 @@ theorem evalEqBivariate_2 (G : L[X][X]) (y : L) (i : ℕ) :
 end C.ComputableMatrixCondition
 
 theorem evalNeEvalEval {L : Type} [Field L] {m E : ℕ} {G : L[X][X]} (hG : G ∈ box m m)
-    (constantZeroImpl B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]) (h0 : constantZeroImpl.natDegree ≤ E) (h1 : B1Impl.natDegree ≤ E)
+    (argumentInProof_141 B1Impl hElimIdentity_12 hLieEqLeSupLeft : L[X]) (h0 : argumentInProof_141.natDegree ≤ E) (h1 : B1Impl.natDegree ≤ E)
     (h0Impl : hElimIdentity_12.natDegree ≤ E) (h1Impl : hLieEqLeSupLeft.natDegree ≤ E) :
     ∃ subgroupInProof_15 ∈ box (m * E) (m * E), ∀ x y : L, B1Impl.eval x ≠ 0 → hLieEqLeSupLeft.eval y ≠ 0 →
       evalEval x y subgroupInProof_15 = B1Impl.eval x ^ m * hLieEqLeSupLeft.eval y ^ m *
-        evalEval (constantZeroImpl.eval x / B1Impl.eval x) (hElimIdentity_12.eval y / hLieEqLeSupLeft.eval y) G :=
-  ⟨C.ComputableMatrixCondition.subst m constantZeroImpl B1Impl hElimIdentity_12 hLieEqLeSupLeft G, C.ComputableMatrixCondition.constantZeroMemBox h0 h1 h0Impl h1Impl G,
+        evalEval (argumentInProof_141.eval x / B1Impl.eval x) (hElimIdentity_12.eval y / hLieEqLeSupLeft.eval y) G :=
+  ⟨C.ComputableMatrixCondition.subst m argumentInProof_141 B1Impl hElimIdentity_12 hLieEqLeSupLeft G, C.ComputableMatrixCondition.constantZeroMemBox h0 h1 h0Impl h1Impl G,
     fun x y hx hy => C.ComputableMatrixCondition.evalEvalEqEval_2 hG x y hx hy⟩
 
 theorem xMemCard {L : Type} [Field L] {m : ℕ} {intermediateFieldInProof : L[X][X]} (intermediateFieldInProof_131 : intermediateFieldInProof ≠ 0) (prodMulDistribHprod : intermediateFieldInProof ∈ box m m) :

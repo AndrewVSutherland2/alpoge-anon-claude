@@ -53,8 +53,8 @@ structure IndepCondition (R : UltrafilterFilterAtTopUniformOnData) where
   rangeInProof_3 : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (α γ : σ) (a : σ × Fin R.n → ℝ≥0) (k : ℕ) (ε : ℝ), α ≠ γ →
     SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) → 0 < ε →
     ∀ᶠ p in R.filterPrimes, ArithmeticCondition_5 (ζ p) (mvPolynomialIff p.1) α γ a k (ε * (lam p.1 : ℝ) ^ 2)
-  lift : ∀ z, R.FilterLogCondition z → ∀ j : Fin R.n, ∃ (L : submoduleProjectiveVarieties) (y : ℕ → A.M.F) (E : _), R.MeasureUniformOnCondition L z ∧ IntegralIdentityLogCondition d R lam y ∧
-    ultralimit R.U (fun i => d.D (y i) / ((lam i : ℝ) ^ 2 * R.J i)) ≤ (j + 1) * κ * R.logHeightLeFinrank_2 z ∧ R.FilterPrimesPrimesCondition (fun _ : Unit => L) E ∧
+  lift : ∀ z, R.FilterLogCondition z → ∀ j : Fin R.n, ∃ (L : IntVariableSeq) (y : ℕ → A.M.F) (E : _), R.MeasureUniformOnCondition L z ∧ IntegralIdentityLogCondition d R lam y ∧
+    ultralimit R.U (fun i => d.D (y i) / ((lam i : ℝ) ^ 2 * R.J i)) ≤ (j + 1) * κ * R.scaledUltralimit z ∧ R.FilterPrimesPrimesCondition (fun _ : Unit => L) E ∧
     (fun p => dist (A.reduceFiltration p.2 (y p.1)) (ζ p (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes] fun p => (lam p.1 : ℝ)
 
 end ArithmeticProofFramework.Ultralimits

@@ -19,7 +19,7 @@ open RadialMetricAction ENNRealIsDenseTheory
 private theorem addIdentity_187 {n j : ℕ} (hj : j < n) : ex n j = ex n (j + 1) + 1 + 1 := by unfold ex; omega
 private theorem valuePos_29 (n j : ℕ) : ex n j = (ex n j - 1) + 1 := by unfold ex; omega
 private theorem sumLeCard (n j : ℕ) : ex n j + 1 ≤ 2 * n + 51 := by unfold ex; omega
-private theorem addBound_181 (s : Sc) (n C₀ k : ℕ) : s.algebraMapIdentity n C₀ ≤ s.logHeightLeFinrank_2 n C₀ (k + 1) :=
+private theorem addBound_181 (s : Sc) (n C₀ k : ℕ) : s.algebraMapIdentity n C₀ ≤ s.powAddTwo n C₀ (k + 1) :=
   (Nat.le_self_pow k.succ_ne_zero _).trans (Nat.le_add_right _ _)
 private theorem lamIdentity_22 {s : Sc} {n C₀ p : ℕ} (h : Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData s n C₀ p) (a : ℕ) :
     √(s.lam ^ 2 / (Arithmetic.ScaleRegime.matrixZMod s) (2 * a)) = (Arithmetic.ScaleRegime.erImpl s) a * s.lam := by
@@ -31,18 +31,18 @@ private theorem lamIdentity_22 {s : Sc} {n C₀ p : ℕ} (h : Arithmetic.ScaleRe
 variable (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
 include h₀
 theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_13
-    [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s))
-    (j : ℕ), j < n → ∀ (δ : ℝ) (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F), submoduleInProof_7 T j δ yo →
-    PderivGtCondition T s j δ (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo → SubmoduleZModIndepLamData T j (10 * δ + 1) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo := by
+    [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s))
+    (j : ℕ), j < n → ∀ (δ : ℝ) (yo : (MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) → W.M.F), submoduleInProof_7 T j δ yo →
+    PderivGtCondition T s j δ (s.powAddTwo n C₀ (ex n j)) yo → SubmoduleZModIndepLamData T j (10 * δ + 1) (2 * s.powAddTwo n C₀ (ex n (j + 1) + 1)) yo := by
   filter_upwards [Arithmetic.ScaleRegime.subIff_12 n h₀,
     Arithmetic.ScaleRegime.arithmeticSubIff n (by omega : 1 ≤ C₀)] with s num mulEqCard p W _ T j hj δ yo hS hP
   have h := num p
   have hq := h.logBound_75 (sumLeCard n j)
-  have subMemQ := fun (Y : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j))) hY =>
+  have subMemQ := fun (Y : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j))) hY =>
     (mulEqCard _ Y (by rw [valuePos_29 n j]; exact addBound_181 s n C₀ _) hY).2 p
   have hδ : 0 ≤ δ := by
-    obtain ⟨E, subInProof_14, -⟩ := isRatLeSqrt (ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (Z := fun _ => ()) ⟨∅, fun _ _ _ => rfl⟩
-    obtain ⟨E', eInProof, hElim_2⟩ := isRatLeSqrt (ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) subInProof_14.1
+    obtain ⟨E, subInProof_14, -⟩ := isRatLeSqrt (ZMod (s.powAddTwo n C₀ (ex n j + 1))) (Z := fun _ => ()) ⟨∅, fun _ _ _ => rfl⟩
+    obtain ⟨E', eInProof, hElim_2⟩ := isRatLeSqrt (ZMod (s.powAddTwo n C₀ (ex n j + 1))) subInProof_14.1
     exact dist_nonneg.trans (hS.up E' E (finTwoArrowEquivLinearIndependent eInProof subInProof_14 hElim_2))
   refine ⟨fun X V hX hi hV => (Arithmetic.ScaleRegime.distLeAdd_7 h hj hq hS hP subMemQ ?_ hX hi hV).trans (by linarith),
     fun X E hu => (Arithmetic.ScaleRegime.distLeAdd_10 h hj hq hS hP subMemQ ?_ hu).trans (by linarith)⟩
@@ -51,9 +51,9 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_13
     exact_mod_cast h.powBoundInProof_144 _
 theorem _root_.Arithmetic.ScaleRegime.existsSubIffIsDense (a' : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 6 * a' + 9 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∃ r a : ℕ, r = 2 * a' + 2 ∧ a = 6 * a' + 8 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F)
-    (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))),
-    submoduleInProof_7 T j ((Arithmetic.ScaleRegime.erImpl s) a * s.lam) yo → SubmoduleZModIndepLamData T j ((Arithmetic.ScaleRegime.erImpl s) a * s.lam) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo →
+    (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) → W.M.F)
+    (X : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) (X' : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n (j + 1) + 1))),
+    submoduleInProof_7 T j ((Arithmetic.ScaleRegime.erImpl s) a * s.lam) yo → SubmoduleZModIndepLamData T j ((Arithmetic.ScaleRegime.erImpl s) a * s.lam) (2 * s.powAddTwo n C₀ (ex n (j + 1) + 1)) yo →
     IsUniformLocal (pairVariables X X') →
     let v := projFixedByStabilizer X' ((Arithmetic.ScaleRegime.matrixZMod s) r • yo X ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X (lieLeNorm X')))
     radius (polynomialIff v) ≤ (Arithmetic.ScaleRegime.erImpl s) a * s.lam →
@@ -93,8 +93,8 @@ theorem _root_.Arithmetic.ScaleRegime.existsSubIffIsDense (a' : ℕ)
   exact ⟨yh, hM.mono fin, fun E hE => (hd E hE).trans fin⟩
 theorem _root_.Arithmetic.ScaleRegime.distLeLam_4 (a' : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 2 * a' + 3 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∃ r : ℕ, r = 2 * a' + 2 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
-    IsUniformLocal X' → Indep X' V → MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1))) →
+    (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
+    IsUniformLocal X' → Indep X' V → MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n C₀ (ex n (j + 1))) →
     ∃ E₀, FilterPrimesPrimesCondition s E₀ (lieLeNorm X') ∧ ∀ E, FilterPrimesPrimesCondition s E V →
       dist (projFixedByStabilizer V ((Arithmetic.ScaleRegime.matrixZMod s) r • T.q j E₀ ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X' V))) (s.lamIdentity • T.G (j + 1) E) ≤ (Arithmetic.ScaleRegime.erImpl s) a' * s.lam) := by
   refine ⟨2 * (a' + 1), by omega, ?_⟩
@@ -109,14 +109,14 @@ theorem _root_.Arithmetic.ScaleRegime.distLeLam_4 (a' : ℕ)
   obtain ⟨L₀, eInProof_2, hSubmoduleDistinct_3⟩ := hV.2 p
   obtain ⟨ρ₁, ρ₂⟩ := h.matrixZModEqPow (2 * (a' + 1))
   have hP0 : (0 : ℝ) ≤ ((p.1 : ℕ) : ℝ) ^ n := by positivity
-  have hle : (p.1 : ℕ) ^ n ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1) := by
+  have hle : (p.1 : ℕ) ^ n ≤ s.powAddTwo n C₀ (ex n (j + 1) + 1) := by
     exact_mod_cast (by linarith [h.powLeAdd_5 (ex n (j + 1)), h.powBoundInProof_87] :
-      ((p.1 : ℕ) : ℝ) ^ n ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))
-  have hmqImpl : (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1)) : ℝ) / s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1) ≤ s.J⁻¹ ^ 5 := by
+      ((p.1 : ℕ) : ℝ) ^ n ≤ s.powAddTwo n C₀ (ex n (j + 1) + 1))
+  have hmqImpl : (s.powAddTwo n C₀ (ex n (j + 1)) : ℝ) / s.powAddTwo n C₀ (ex n (j + 1) + 1) ≤ s.J⁻¹ ^ 5 := by
     refine h.addBound_22 (by exact_mod_cast NeZero.pos _) (le_trans ?_ (h.ratio _))
     have : 0 < s.J := by linarith [h.powBoundInProof_9]
     gcongr
-    linarith [Nat.cast_nonneg (α := ℝ) (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1)))]
+    linarith [Nat.cast_nonneg (α := ℝ) (s.powAddTwo n C₀ (ex n (j + 1)))]
   obtain ⟨E₀, distInProof_12, hd⟩ := Arithmetic.ScaleRegime.distLeLam_10 h (T := T) hj (h.hLogBound_14 _ (sumLeCard n (j + 1))) (h.powBoundInProof_144 _) hle ρ₁
     (by rw [ρ₂]; linarith) hX hi hm hmqImpl eInProof_3 hSubmoduleDistinct_5 eInProof_2 hSubmoduleDistinct_3
   refine ⟨E₀, distInProof_12, fun E hE => (hd E hE).trans ?_⟩

@@ -8,7 +8,7 @@ noncomputable section
 namespace MixedShimura.T
 open Matrix Complex PureShimura PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition OptimalSubvarieties.LT.ReindexApplyFromBlocksTheory SubmoduleFinAttributeCandData
 open SiegelModularVarieties (matrixSymplecticGroup Pt)
-open OptimalSubvarieties (boundedDegreeMembership detEqUniv detNeAlgebraMap submoduleMatrix_6 distBound_6)
+open OptimalSubvarieties (boundedDegreeMembership upperLeftSiegelDomain detNeAlgebraMap submoduleMatrix_6 lowerRightBlock)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r}
 
@@ -23,20 +23,20 @@ theorem submoduleMatrixIff_9 {S : Pt (r + r)} : S ∈ submoduleMatrix_6 ℂ (pri
   exact ⟨_, u.1, _, u.2, rfl⟩, by
   rintro ⟨P, u, Q, v, rfl⟩
   exact OptimalSubvarieties.ModelSequenceOfBlowupsCondition.aevalIdentityIffValuationBound.2 fun f => ⟨(_, _), ⟨OptimalSubvarieties.ModelSequenceOfBlowupsCondition.aevalIdentityIffValuationBound.1 u f, OptimalSubvarieties.ModelSequenceOfBlowupsCondition.aevalIdentityIffValuationBound.1 v f⟩, (matrixMapSubEq (P, Q) _ f.map_zero).symm⟩⟩
-theorem distBoundIdentity_23 (P Q : Pt r) : distBound_6 (g + g) (bkImpl ℂ finSumFinEquiv (P, Q)) = boundedDegreeMembership (distBound_6 g P) (distBound_6 g Q) := by
+theorem distBoundIdentity_23 (P Q : Pt r) : lowerRightBlock (g + g) (bkImpl ℂ finSumFinEquiv (P, Q)) = boundedDegreeMembership (lowerRightBlock g P) (lowerRightBlock g Q) := by
   ext a b
   obtain ⟨a, rfl⟩ := (OptimalSubvarieties.elimBoxEq g r g r).surjective a
   obtain ⟨b, rfl⟩ := (OptimalSubvarieties.elimBoxEq g r g r).surjective b
   rw [boundedDegreeMembership, reindex_apply, submatrix_apply, Equiv.symm_apply_apply, Equiv.symm_apply_apply]
   rcases a with a | a <;> rcases b with b | b <;> obtain ⟨a | a, rfl⟩ := finSumFinEquiv.surjective a <;>
     obtain ⟨b | b, rfl⟩ := finSumFinEquiv.surjective b <;>
-    simp only [finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, inlEqCastAdd, inlEqNatAdd, inrEqCastAdd, inrEqNatAdd, distBound_6, reindexIdentity, reindex_apply, submatrix_apply,
+    simp only [finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, inlEqCastAdd, inlEqNatAdd, inrEqCastAdd, inrEqNatAdd, lowerRightBlock, reindexIdentity, reindex_apply, submatrix_apply,
       finSumFinEquiv_symm_apply_castAdd, finSumFinEquiv_symm_apply_natAdd, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
       fromBlocks_apply₂₂, Matrix.zero_apply]
 section
-variable (l : OptimalSubvarieties.submoduleFrame) (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) {T T' : Pt (g + r)} (h : T ∈ detEqUniv g r)
+variable (l : OptimalSubvarieties.submoduleFrame) (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) {T T' : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r)
 include l subIsSymm h
-theorem submoduleSubmoduleIff_2 (h' : T' ∈ detEqUniv g r) {Y} : Y ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲)) (boundedDegreeMembership T T') ↔
+theorem submoduleSubmoduleIff_2 (h' : T' ∈ upperLeftSiegelDomain g r) {Y} : Y ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲)) (boundedDegreeMembership T T') ↔
     ∃ Z ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T, ∃ Z' ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T', Y = boundedDegreeMembership Z Z' := by
   rw [OptimalSubvarieties.C.submoduleSubmoduleEqSubmodule l (isSymmInProof_12 subIsSymm) ((addIff_5 _ _).2 ⟨h, h'⟩), OptimalSubvarieties.C.submoduleSubmoduleEqSubmodule l subIsSymm h, OptimalSubvarieties.C.submoduleSubmoduleEqSubmodule l subIsSymm h']
   constructor
@@ -51,7 +51,7 @@ theorem subfieldInProof_56 {𝔨 : SiegelModularVarieties.Lie (g + r)} (s : Opti
   obtain ⟨-, b, -, c⟩ := (l.extInProof_8 g r).1 T h
   obtain ⟨-, c1, c2, c3Impl, -⟩ := (l.extInProof_8 g r).2.1 (OptimalSubvarieties.rankLeMinpoly T) h.2 (OptimalSubvarieties.morGt T) _ (b.add ((subIsSymm S u).map (Rat.cast : ℚ → ℂ)))
   rw [← c] at c1 c2 c3Impl
-  have e : OptimalSubvarieties.grImpl (T + distBound_6 g (S.map Rat.cast)) = OptimalSubvarieties.grImpl T + (2 * I) • OptimalSubvarieties.toC (OptimalSubvarieties.analyticAtIdentity 0 0 0 S) := by
+  have e : OptimalSubvarieties.grImpl (T + lowerRightBlock g (S.map Rat.cast)) = OptimalSubvarieties.grImpl T + (2 * I) • OptimalSubvarieties.toC (OptimalSubvarieties.analyticAtIdentity 0 0 0 S) := by
     rw [(l.extInProof_9 g r _ m).2.2.1, (l.extInProof_9 g r _ h).2.2.1, c1, c2, c3Impl, show OptimalSubvarieties.toC _ = _ from OptimalSubvarieties.subringConditionYPairCondition.mulIdentitySurjectiveEq (Rat.castHom ℂ) _ _ _ _,
       ((l.extInProof_7 g r).1 ℂ _ _ _ _ _ _ _ _ _).1, map_zero, Matrix.map_zero _ (map_zero _), Matrix.map_zero _ (map_zero _), mul_zero, smul_zero,
       smul_zero, add_zero, add_zero, add_zero, smul_add, add_sub_right_comm]
@@ -79,7 +79,7 @@ theorem vIdentity_2 {E₂ : Dt} {e₂} (p₂ : SubgroupZModCondition_2 (E := E�
     (and_congr (iff_of_true s fun v c w d => Submodule.mem_comap.2 (by rw [mulVecLin_apply, h.colIdentity]; exact s _ c _ d)) ?_)
   rw [h.filterInProof_4 a.l m1 prodEqMul, ← matrixCast_4]
   exact submoduleIffMatrix.symm
-theorem baseVarIdentity_2 (lv : F.CanonicalHeightsImpl) (m : p ∈ B.X r) {γ} (u : OptimalSubvarieties.baseVarInProof γ) {δ} (v : δ ∈ B.D.subMembership 3) :
+theorem baseVarIdentity_2 (lv : F.MemCongruenceSubgroupIff) (m : p ∈ B.X r) {γ} (u : OptimalSubvarieties.baseVarInProof γ) {δ} (v : δ ∈ B.D.subMembership 3) :
     ∃ γ', OptimalSubvarieties.baseVarInProof γ' ∧ ∃ δ' ∈ B₂.D.subMembership 3, ∀ w ∈ B.X r, jjImpl e p (valuationStrictBound γ δ w) = valuationStrictBound γ' δ' (jjImpl e p w) := by
   obtain ⟨γ', i, -, j⟩ := (a.l.lieCondition g r g r).2.1 1 γ (fun _ => one_mulVec _) u
   refine ⟨γ', i, _, (subMembershipIff_2 valuationLtOne_3 lv dvd_rfl _).2 ⟨1, one_mem _, δ, v, rfl⟩, fun w k => Prod.ext ?_ ?_⟩

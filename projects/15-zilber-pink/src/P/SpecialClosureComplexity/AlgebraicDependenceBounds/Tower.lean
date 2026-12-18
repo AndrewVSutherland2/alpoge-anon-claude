@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AlgebraicDependenceBounds.ScalarColumnImage
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.CoeffRow
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.PolynomialMvPolynomial
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.SignIsIntegralOne
 
@@ -167,8 +167,8 @@ theorem HsInProof.supportEqAlgebraMap {τ : Type} (h : HsInProof p B N) {f : σ 
   ⟨(totalDegree_rename_le f p).trans h.1, fun μ => (em ((rename f p).coeff μ = 0)).elim (fun z => by rw [z]; exact ConsInjectiveIffLinearIndependentTheory.aevalIff) fun z => by
     obtain ⟨u, rfl, -⟩ := coeff_rename_ne_zero f p μ z
     rw [coeff_rename_mapDomain f i]; exact h.2 u⟩
-theorem HsInProof.finSuccEquivGtScalarColumnImage {f : MvPolynomial (Fin (n + 1)) ℂ} (h : HsInProof f B N) (n2Impl : 2 ≤ N) (b : N ≤ B) {m : ℕ} (d : m ≤ N) (I : Fin m ⊕ Fin m → ℕ) :
-    HsInProof ((finSuccEquiv ℂ n f).leadingCoeff * (of fun p => scalarColumnImage (finSuccEquiv ℂ n f) m (I p)).det) (B ^ 7) (N ^ 7) := by
+theorem HsInProof.finSuccEquivGtCoeffRow {f : MvPolynomial (Fin (n + 1)) ℂ} (h : HsInProof f B N) (n2Impl : 2 ≤ N) (b : N ≤ B) {m : ℕ} (d : m ≤ N) (I : Fin m ⊕ Fin m → ℕ) :
+    HsInProof ((finSuccEquiv ℂ n f).leadingCoeff * (of fun p => coeffRow (finSuccEquiv ℂ n f) m (I p)).det) (B ^ 7) (N ^ 7) := by
   have finrankEqProd : (2 : ℝ) ≤ N := by exact_mod_cast n2Impl
   have matrixInProof_6 : (m : ℝ) ≤ N := by exact_mod_cast d
   have z : HsInProof (0 : MvPolynomial (Fin n) ℂ) (N + B) N := ⟨by simp, fun _ => ConsInjectiveIffLinearIndependentTheory.aevalIff⟩
@@ -182,7 +182,7 @@ theorem HsInProof.finSuccEquivGtScalarColumnImage {f : MvPolynomial (Fin (n + 1)
         exact le_trans (by exact_mod_cast k.trans N.le_succ) (Real.add_one_le_exp N))
     · rwa [Polynomial.coeff_eq_zero_of_natDegree_lt (((finSuccEquivLeTotalDegree f).trans h.1).trans_lt k), zero_mul]
   refine ((c _).mul (HsInProof.det (B := N + B) (N := N) (r := m + m) _ (fun p q => ?_) (by simp))).mono ?_ ?_
-  · cases q <;> simp only [scalarColumnImage, of_apply, Sum.elim_inl, Sum.elim_inr, Polynomial.coeff_X_pow_mul'] <;> split_ifs
+  · cases q <;> simp only [coeffRow, of_apply, Sum.elim_inl, Sum.elim_inr, Polynomial.coeff_X_pow_mul'] <;> split_ifs
     exacts [(c _).mono (by linarith) le_rfl, z, c' _, z]
   · push_cast
     have b0Impl : 0 ≤ B := by linarith
@@ -212,7 +212,7 @@ theorem tow {c₀ : ℕ} (L : ∀ Z : ℕ, c₀ ≤ Z → submoduleInProof_19 Z)
     have z : ∀ y, eval (Fin.cons 0 y) (X 0 * p) = 0 := fun y => by simp
     obtain ⟨m, m1, I, prodEqMul, maxLeMaxRightMap⟩ := vanishingIdealIff ((map_ne_zero_iff _ (finSuccEquiv ℂ n).injective).2 pairIdentity) fun y => (eval_eq_eval_mv_eval' _ _ _).symm.trans (z y)
     have b2Impl : ∀ k, (N ^ k : ℕ) ≤ B ^ k := fun k => (Nat.cast_pow N k).trans_le (pow_le_pow_left₀ (Nat.cast_nonneg N) b k)
-    have hd := hf.finSuccEquivGtScalarColumnImage (by nlinarith) (b2Impl 2) (m1.trans ((finSuccEquivLeTotalDegree _).trans hf.1)) I
+    have hd := hf.finSuccEquivGtCoeffRow (by nlinarith) (b2Impl 2) (m1.trans ((finSuccEquivLeTotalDegree _).trans hf.1)) I
     rw [← pow_mul, ← pow_mul] at hd
     obtain ⟨q, q1Impl, q2Impl⟩ := ih _ _ _ prodEqMul (n2Impl.trans (Nat.le_self_pow (by omega) N)) (b2Impl _) hd
     simp only [← pow_mul] at q1Impl q2Impl
@@ -228,7 +228,7 @@ theorem tow {c₀ : ℕ} (L : ∀ Z : ℕ, c₀ ≤ Z → submoduleInProof_19 Z)
     refine ⟨_, φ, Fin.cases (by rwa [Fin.update_cons_zero]) fun j => ?_, t2.mono (pow_mul _ _ _).ge⟩
     rw [← Fin.cons_update]; exact (eval_rename _ _ _).trans (r1 j)
 
-theorem towerImpl (l : DifferentiableOnMetricCondition_2) : TendstoFilterCondition_2 := fun e => by
+theorem zero_free_polydisc_of_logDeriv_bound (l : DifferentiableOnMetricCondition_2) : TendstoFilterCondition_2 := fun e => by
   obtain ⟨c₀, l⟩ := l
   obtain ⟨c, h⟩ := tow (c₀ := ⌈c₀⌉₊) (fun Z a g r n b d z v => (l g r n b d z v).trans
     (mul_le_mul_of_nonneg_right (Nat.ceil_le.1 a) n.cast_nonneg)) e

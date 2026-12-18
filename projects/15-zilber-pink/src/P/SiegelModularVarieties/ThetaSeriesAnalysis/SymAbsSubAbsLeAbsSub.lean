@@ -9,7 +9,7 @@ noncomputable section
 namespace MixedSiegelBounds.C.EqvSymCondition
 open SiegelModularVarieties SiegelOptimalBounds SiegelOptimalBounds.DeprecatedContDiffTheory Matrix Complex Finset
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 matrixInProof_34 sym isTranscendenceBasisEqTrdeg)
-open OptimalSubvarieties (detEqUniv rankLeMinpoly zzImpl morGt ssImpl)
+open OptimalSubvarieties (upperLeftSiegelDomain rankLeMinpoly zzImpl morGt ssImpl)
 open CardAlgOfSizeCondition (symIdentity_2)
 variable {g r : ℕ}
 
@@ -44,7 +44,7 @@ theorem spanLeCard_2 {A : Matrix (Fin g) (Fin g) ℝ} {B : Matrix (Fin g) (Fin r
     (abs_mul _ _).trans_le ((mul_le_of_le_one_right (abs_nonneg _) (hB k j)).trans (hA i k))
 
 theorem bindEqAdd {v : submoduleInProof_9 g} (hvImpl : v ∈ mvPowerSeries g) {A : Matrix (Fin g) (Fin r) ℝ} {ε : ℝ} (h : ∀ i j, |((sym v).map im * A) i j| ≤ ε)
-    (i : Fin g) (j : Fin r) : |A i j| ≤ (nonnegativeInProof g : ℝ) ^ 2 * (g * ε) :=
+    (i : Fin g) (j : Fin r) : |A i j| ≤ (siegelSetConst g : ℝ) ^ 2 * (g * ε) :=
   powBoundInProof_606 (Y := (sym v).map im) (m := fun i => A i j) (by linarith [(powLeNonnegative g).2.2.2]) hvImpl.1 hvImpl.2.2.1 (fun i => h i j) i
 
 abbrev submoduleInl_3 (g r : ℕ) := DeprecatedContDiffTheory.EncArrTopEncData g ⊕ ((Fin g × Fin r) ⊕ Fin g × Fin r) ⊕ DeprecatedContDiffTheory.EncArrTopEncData r
@@ -139,20 +139,20 @@ theorem surjectiveMvPolynomial {b : ℕ} (hb : iteratedTower 3 (g + 8) ≤ b) {T
   obtain ⟨r1, r2⟩ := addBound_583 hS
   obtain ⟨-, ⟨s1', s2, ν, d, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7⟩, s3Impl, -⟩ := hS
   obtain ⟨-, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ := powLeNonnegative g
-  have inlInr_2 : (0 : ℝ) < nonnegativeInProof g := by linarith
+  have inlInr_2 : (0 : ℝ) < siegelSetConst g := by linarith
   have c1 : (1 : ℝ) ≤ 4 ^ g := one_le_pow₀ (by norm_num)
   have g0Impl : (0 : ℝ) ≤ g := g.cast_nonneg
-  have cN : 4 * (4 : ℝ) ^ g ≤ nonnegativeInProof g := by nlinarith
-  have constInProof : 4 * (g + 1 : ℝ) ≤ nonnegativeInProof g := by nlinarith
-  have e0 : 0 < 1 / (nonnegativeInProof g : ℝ) ^ 4 := by positivity
-  have e2 : (nonnegativeInProof g : ℝ) ^ 2 * ((nonnegativeInProof g : ℝ) ^ 2 * (1 / (nonnegativeInProof g : ℝ) ^ 4)) = 1 := by field_simp
-  have e3Impl : 1 / (nonnegativeInProof g : ℝ) ^ 4 < 1 / 4 := one_div_lt_one_div_of_lt four_pos
+  have cN : 4 * (4 : ℝ) ^ g ≤ siegelSetConst g := by nlinarith
+  have constInProof : 4 * (g + 1 : ℝ) ≤ siegelSetConst g := by nlinarith
+  have e0 : 0 < 1 / (siegelSetConst g : ℝ) ^ 4 := by positivity
+  have e2 : (siegelSetConst g : ℝ) ^ 2 * ((siegelSetConst g : ℝ) ^ 2 * (1 / (siegelSetConst g : ℝ) ^ 4)) = 1 := by field_simp
+  have e3Impl : 1 / (siegelSetConst g : ℝ) ^ 4 < 1 / 4 := one_div_lt_one_div_of_lt four_pos
     (lt_of_lt_of_le (by linarith) (le_self_pow₀ (by linarith) four_ne_zero))
-  have e4 : nonnegativeInProof g ^ 4 ≤ b := (Nat.pow_le_pow_right (Nat.two_pow_pos _) (by norm_num)).trans
+  have e4 : siegelSetConst g ^ 4 ≤ b := (Nat.pow_le_pow_right (Nat.two_pow_pos _) (by norm_num)).trans
     ((E.nonnegativeBound_6 g).2.2.2.trans ((monotoneNatOfLeSuccAddBoundLe (by norm_num) _).trans hb))
   replace h := fun i j => (h i j).trans (one_div_le_one_div_of_le (pow_pos inlInr_2 4) (by exact_mod_cast e4))
-  generalize 1 / (nonnegativeInProof g : ℝ) ^ 4 = ε at h e0 e2 e3Impl
-  have mvPolynomialInProof : 0 < (nonnegativeInProof g : ℝ) ^ 2 * ε := by positivity
+  generalize 1 / (siegelSetConst g : ℝ) ^ 4 = ε at h e0 e2 e3Impl
+  have mvPolynomialInProof : 0 < (siegelSetConst g : ℝ) ^ 2 * ε := by positivity
   have hr : ∀ i j, |(T i j).re| ≤ |(S i j).re| + ε := fun i j => by
     linarith [abs_sub_abs_le_abs_sub (T i j).re (S i j).re, show |(T i j).re - (S i j).re| ≤ ε from (abs_re_le_norm _).trans (h i j)]
   have hi : ∀ i j, |(T i j).im - (S i j).im| ≤ ε := fun i j => (abs_im_le_norm (T i j - S i j)).trans (h i j)
@@ -162,11 +162,11 @@ theorem surjectiveMvPolynomial {b : ℕ} (hb : iteratedTower 3 (g + 8) ≤ b) {T
   have analyticAtInProof := mulIdentity_201 u a4Impl fun i j _ => rfl
   obtain ⟨t0, -, b2Impl, -⟩ := pointSubmoduleIdentity_2 (Y := iioInProof ν d) (η := 0) 0 (fun _ => by simp) a1 a3 a4Impl ackBound_2 ackBound_3 (fun i => by linarith [a4Impl i])
     fun i j h => by simp [analyticAtInProof i j h]
-  have dl : ∀ i, 8 * (nonnegativeInProof g * ε) ≤ d i := fun i => by
+  have dl : ∀ i, 8 * (siegelSetConst g * ε) ≤ d i := fun i => by
     have := (ptsLeDetIdentity t0).one i
     simp only [b2Impl, analyticAtInProof i i le_rfl, a1, mul_one] at this
     refine le_of_mul_le_mul_left ?_ inlInr_2
-    nlinarith [mul_le_mul_of_nonneg_right cN (a4Impl i).le, mul_le_mul_of_nonneg_right (show 2 ≤ (nonnegativeInProof g : ℝ) ^ 2 by nlinarith) mvPolynomialInProof.le]
+    nlinarith [mul_le_mul_of_nonneg_right cN (a4Impl i).le, mul_le_mul_of_nonneg_right (show 2 ≤ (siegelSetConst g : ℝ) ^ 2 by nlinarith) mvPolynomialInProof.le]
   have η := mul_le_mul_of_nonneg_right n2Impl e0.le
   have sp : sym (isTranscendenceBasisEqTrdeg (rankLeMinpoly T)) = rankLeMinpoly T := symIdentity_2 t2.1
   obtain ⟨x1, c1, c3Impl⟩ := pointSubmoduleIdentity_7 (Y := matrixInProof_43 (isTranscendenceBasisEqTrdeg (rankLeMinpoly T))) (fun q => (isTranscendenceBasisEqTrdeg (rankLeMinpoly T) q).re)
@@ -186,7 +186,7 @@ theorem surjectiveMvPolynomial {b : ℕ} (hb : iteratedTower 3 (g + 8) ≤ b) {T
   choose x2Impl h2 using fun p : Fin g × Fin r => mulEqU (c := (g + 2) ^ 2) (u := (zzImpl T p.1 p.2).re)
     ((hr _ _).trans_lt (lt_of_le_of_lt (add_le_add (r1 p.1 p.2) e3Impl.le) (by nlinarith)))
   choose powBoundInProof_2 h3 using fun p : Fin g × Fin r => mulEqU (c := 3 / 2) (u := α p.1 p.2) (by
-    have q := mul_le_mul_of_nonneg_right (show 16 * (g * (g + 1)) ≤ (nonnegativeInProof g : ℝ) ^ 2 by nlinarith) mvPolynomialInProof.le
+    have q := mul_le_mul_of_nonneg_right (show 16 * (g * (g + 1)) ≤ (siegelSetConst g : ℝ) ^ 2 by nlinarith) mvPolynomialInProof.le
     linarith [abs_sub_abs_le_abs_sub (α p.1 p.2) (β p.1 p.2), prodEqMul p.1 p.2, show |α p.1 p.2 - β p.1 p.2| ≤ _ from maxLeMaxRightMap p.1 p.2])
   choose powBoundInProof_8 h4 using fun p : ConstVarSaturationData r => mulEqU (c := (g + 2) ^ 2) (u := (wbImpl T p.1.1 p.1.2).re)
     ((hr _ _).trans_lt (lt_of_le_of_lt (add_le_add (r2 p.1.1 p.1.2) e3Impl.le) (by nlinarith)))

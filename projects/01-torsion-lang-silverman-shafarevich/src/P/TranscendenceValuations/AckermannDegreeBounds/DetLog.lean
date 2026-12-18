@@ -8,16 +8,16 @@ attribute [local irreducible] EffectiveElimination.iteratedTower
 
 theorem expBound_10 (n g : ℕ) : valuationLePow (T 8) n g ≤ T (31 * n) g := by
   induction n generalizing g with
-  | zero => exact le_trans (by decide : 1 ≤ 65536) (containsSpecialLinear _ _)
+  | zero => exact le_trans (by decide : 1 ≤ 65536) (isLarge_T _ _)
   | succ n ih =>
     have x : ∀ {j}, Le j (T 0 g) g := .subInProof_2 (xBound_2 _ _)
-    have a1 : Le 4 (T 0 g) (matrixEqN g) := .add (.mul (.pow x x) x) .ackBound
-    have a2 : Le 18 (T 0 g) (n2Impl (T 8) g) := .add (Le.T 8 (j := 8) (.add (.mul x (.pow a1 x)) x)) .ackBound
-    have a3 : Le 21 (T 0 g) (toNNRealSubmodule (T 8) g) := .add (.mul (.mul a1.mono a2) a2.mono) .ackBound
-    have a : constantCoeffEqAdd (T 8) g ≤ T 28 g := cMFieldProperties 28 0 (.add (Le.T 8 a2) (.add x (.add (.mul a1.mono a2.mono) (.mul a3.mono a3.mono))))
+    have a1 : Le 4 (T 0 g) (matrixEqN g) := .add (.mul (.pow x x) x) .of_le_65536
+    have a2 : Le 18 (T 0 g) (n2Impl (T 8) g) := .add (Le.T 8 (j := 8) (.add (.mul x (.pow a1 x)) x)) .of_le_65536
+    have a3 : Le 21 (T 0 g) (toNNRealSubmodule (T 8) g) := .add (.mul (.mul a1.mono a2) a2.mono) .of_le_65536
+    have a : constantCoeffEqAdd (T 8) g ≤ T 28 g := le_T_of_tower_bound 28 0 (.add (Le.T 8 a2) (.add x (.add (.mul a1.mono a2.mono) (.mul a3.mono a3.mono))))
     have b : Le 0 (T (31 * n + 28 + 1) g) _ := .subInProof_2 ((ih _).trans (addBound_16 a))
-    have a' : Le 0 (T (31 * n + 28 + 1) g) _ := .subInProof_2 (a.trans (unfoldContainsSpecialLinearLe (by omega) le_rfl))
-    exact cMFieldProperties 2 _ (.add (.mul a' b) (.add a' b)) (by omega)
+    have a' : Le 0 (T (31 * n + 28 + 1) g) _ := .subInProof_2 (a.trans (T_mono (by omega) le_rfl))
+    exact le_T_of_tower_bound 2 _ (.add (.mul a' b) (.add a' b)) (by omega)
 
 theorem iffAlgCharZero {k L τ : Type} [Field k] [Field L] [Algebra k L] {g : ℕ} {y : τ → L} {a : L} : AdImpl k g y a ↔ MvPolynomialTotalDegreeCondition_5 k g y a := .rfl
 theorem xBoundAlg (alg : CharZeroFamCondition) (k L : Type) [Field k] [CharZero k] [Field L] [Algebra k L] : IsAlgebraicSubringCondition k L (T 8) := by
@@ -31,7 +31,7 @@ theorem xBoundAlg (alg : CharZeroFamCondition) (k L : Type) [Field k] [CharZero 
   rw [Polynomial.eval₂_sub, Polynomial.eval₂_X, Polynomial.eval₂_C]
   exact sub_self _
 theorem ackBound {n g B z : ℕ} (b : B ≤ T (31 * n) g) (h : n ≤ g) (o : 0 < n) (l : z ≤ B) : z * B ^ n ≤ T (50 * g) g ∧ B ≤ T (50 * g) g :=
-  ⟨cMFieldProperties 3 (31 * n) (.mul (.subInProof_2 (l.trans b)) (.pow (.subInProof_2 b) (.subInProof_2 (h.trans (xBound_2 _ g))))) (by omega), b.trans (unfoldContainsSpecialLinearLe (by omega) le_rfl)⟩
+  ⟨le_T_of_tower_bound 3 (31 * n) (.mul (.subInProof_2 (l.trans b)) (.pow (.subInProof_2 b) (.subInProof_2 (h.trans (xBound_2 _ g))))) (by omega), b.trans (T_mono (by omega) le_rfl)⟩
 attribute [local irreducible] T valuationLePow
 theorem detLog (alg : CharZeroFamCondition) (iioElim : FrameCardCondition) : SmallPointsDescent.IsCompactSpanBoundCondition := fun k L _ _ _ _ _ n D y c g A f => by
   classical

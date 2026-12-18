@@ -138,7 +138,7 @@ theorem addOrderOfIdentity {K : Type} [Field K]
     rw [h, variableChange_c₆, Units.val_inv_eq_inv_val, hCuImpl]
     field_simp
     ring
-  have hValueNeZero_15 : (C • W).Δ = 6 ^ 12 := by
+  have argumentInProof_429 : (C • W).Δ = 6 ^ 12 := by
     rw [variableChange_Δ, Units.val_inv_eq_inv_val, hCuImpl, ← hu]
     field_simp
   refine ⟨C • W, e, ⟨ha₁, ha₂, ha₃, ?_, ?_, ?_, h2, h3⟩, fun T hT => ?_,
@@ -147,7 +147,7 @@ theorem addOrderOfIdentity {K : Type} [Field K]
     exact hc4Impl
   · rw [hHahnSeriesIdentity_4, map_mul, hVariableChangeB_2, one_mul]
     exact hc6Impl
-  · rw [hValueNeZero_15, show (6 : K) = 2 * 3 by norm_num, map_pow, map_mul, h2, h3, one_mul, one_pow]
+  · rw [argumentInProof_429, show (6 : K) = 2 * 3 by norm_num, map_pow, map_mul, h2, h3, one_mul, one_pow]
   · have hP : e.symm T ≠ 0 := fun h => hT (by simpa using congrArg e h)
     have h := he _ hP
     rw [AddEquiv.apply_symm_apply, hCuImpl, hCr] at h

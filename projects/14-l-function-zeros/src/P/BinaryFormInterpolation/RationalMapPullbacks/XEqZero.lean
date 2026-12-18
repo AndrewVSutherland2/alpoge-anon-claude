@@ -48,7 +48,7 @@ theorem supportMonomialEqTop {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (
     rw [SubmoduleSystem.Sub.subEqTop_6]
     exact Submodule.mem_top
   show (BinaryForms.DetFinTwoValSuccTheory.maximalIdealMembership _ e).map (BinaryForms.symPowMatrix g e) = ⊤
-  rw [hf, BinaryForms.SubSatTheory.matrixEqComapSubmodule hg, SubmoduleSystem.Sub.subEqTop_2]
+  rw [hf, BinaryForms.SubSatTheory.matrixEqComap hg, SubmoduleSystem.Sub.subEqTop_2]
 
 theorem supportMonomialEqBot_2 {U : ℕ → M.Sub Unit} {q : ℕ} (hU : ∀ j < q, U j = ⊥) :
     BinaryForms.DetFinTwoValSuccTheory.maximalIdealMembership U q = ⊥ := by
@@ -68,7 +68,7 @@ theorem subLeSupportMonomial_3 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0)
     (⊤ : M.Sub (Fin e)).map (BinaryForms.polyMulMatrix (BinaryForms.rowPolynomial g 0 ^ m * Q) e e'') ≤ BinaryForms.DetFinTwoValSuccTheory.existsIdealMvPolynomial g U e'' := by
   rw [← BinaryForms.ComapEqTruncTheory.eIdentity_2 (BinaryForms.rowPolynomial g 0 ^ m) hQ e'', ← SubmoduleSystem.Sub.hIdentity]
   refine (SubmoduleSystem.Sub.monoIdentity _ le_top).trans ?_
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff, ZeroFreeHalfPlane.subEqE hg m U e' e'' he]
+  rw [SubmoduleSystem.Sub.comapIff, ZeroFreeHalfPlane.subEqE hg m U e' e'' he]
   have : (fun j => U (j + m)) = fun _ => ⊤ := funext hU
   rw [this, supportMonomialEqTop hg]
 

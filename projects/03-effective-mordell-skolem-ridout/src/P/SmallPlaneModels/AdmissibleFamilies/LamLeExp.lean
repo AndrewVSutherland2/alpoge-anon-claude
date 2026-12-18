@@ -18,7 +18,7 @@ theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.lamLeExp (hΓ : 
     {V : LamLogCardBoundAdmissibleData hT s d Unit} (hV : V.SizePolyCentreClassesData b) {m : ℕ} (hm : 0 < m) (hmb : m ≤ b)
     (hJImpl : (jump^[8] Γ b : ℕ) * (V.X ()).size ≤ V.J ()) (a : Fin (branchInProof s.σ.g 4)) :
     V.lam () ⟨ValuationSubringNeZeroUnitGermData.castAddEqV s.σ.g s.σ.two_le, a⟩ ≤ Real.exp ((m : ℝ)⁻¹ * V.J ()) := by
-  have hG : ValuationCondition Γ := hΓ.1
+  have hG : IsGrowthFunction Γ := hΓ.1
   have hBDvdH : b ≤ jump^[7] Γ b := hG.xLeEffectiveForm_5 7 le_rfl
   by_contra hlt
   rw [not_le] at hlt

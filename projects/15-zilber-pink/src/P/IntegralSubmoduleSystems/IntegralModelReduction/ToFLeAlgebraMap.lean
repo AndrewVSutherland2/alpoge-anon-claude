@@ -6,7 +6,7 @@ public import P.IntegralSubmoduleSystems.IntegralModelReduction.ConstEqZero
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.PadicValIntBound
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.MulBound2
 public import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.GaussianModels.StepRankIntegrals.GrpOverStep
 public import P.Framework.GaussianModels.StepRankIntegrals.StepGt
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist

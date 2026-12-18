@@ -36,7 +36,7 @@ private theorem injectiveMulVec_9 {Ω N : Matrix (Fin g) (Fin g) ℂ} {C : Matri
 
 private theorem existsIsForm {Ω N : Matrix (Fin g) (Fin g) ℂ} {C : Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ}
     (hP : N * (matrixInProof_84 Ω * C.map ((↑) : ℤ → ℂ)) = F.period) :
-    ∃ T, F.IsFormImpl Ω N T (Cᵀ * -J (Fin g) ℤ * C) := by
+    ∃ T, F.IsSymplecticBasisChange Ω N T (Cᵀ * -J (Fin g) ℤ * C) := by
   let T : (ComplexCarrier g → ℝ) ≃ₗ[ℝ] V (Fin g) := (LinearEquiv.ofInjectiveEndo (C.map ((↑) : ℤ → ℝ)).mulVecLin
     (injectiveMulVec_9 F hP)).trans (LinearEquiv.sumArrowLequivProdArrow _ _ ℝ ℝ)
   have hT (x) : T x = ((C.map ((↑) : ℤ → ℝ) *ᵥ x) ∘ Sum.inl, (C.map ((↑) : ℤ → ℝ) *ᵥ x) ∘ Sum.inr) := rfl
@@ -56,7 +56,7 @@ private theorem elimIdentity_122 (Ω : Matrix (Fin g) (Fin g) ℂ) (l : (Fin g �
 
 theorem AlgebraicNumbersChartOpensComplex.mulIdentity_200 {Γ} (X : UniformlyEncardCondition g q (Pt A (e.comp (algebraMap K AlgebraicNumbers))) Γ) {N : Matrix (Fin g) (Fin g) ℂ}
     (hN : N.det ≠ 0) (map : ∀ a, X.map a = F.exp (N *ᵥ mapsToIdentity X.Ω a)) :
-    ∃ T E, F.IsFormImpl X.Ω N T E ∧ MatrixAlternatingPosDefComplexData F.complex E (q * q).factorial := by
+    ∃ T E, F.IsSymplecticBasisChange X.Ω N T E ∧ MatrixAlternatingPosDefComplexData F.complex E (q * q).factorial := by
   obtain ⟨P, hper⟩ := X.pNeEval.algebraMapEqAeval
   obtain ⟨j, hj, qDvdA⟩ := existsMatrixOfReal X.pNeEval
   have first (u : ComplexCarrier g) : ∃ c : ComplexCarrier g → ℤ, N *ᵥ (matrixInProof_84 X.Ω *ᵥ fun i => (c i : ℂ)) = F.period.col u := by
@@ -112,7 +112,7 @@ theorem AlgebraicNumbersChartOpensComplex.mulIdentity_200 {Γ} (X : UniformlyEnc
       smul_smul, smul_smul, hm, mul_assoc, mul_comm]
 
 theorem AlgebraicNumbersChartOpensComplex.detNeIsForm {E : Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ} (alt : Eᵀ = -E)
-    (pos : (F.complexᵀ * E.map ((↑) : ℤ → ℝ)).PosDef) : ∃ Ω N T, subringMvPolynomial Ω ∧ N.det ≠ 0 ∧ F.IsFormImpl Ω N T E := by
+    (pos : (F.complexᵀ * E.map ((↑) : ℤ → ℝ)).PosDef) : ∃ Ω N T, subringMvPolynomial Ω ∧ N.det ≠ 0 ∧ F.IsSymplecticBasisChange Ω N T E := by
   obtain ⟨Ω, N, C, mvPowerSeriesPderiv, hN, hP, rfl⟩ := mulIdentity_43 F.periodComplex alt pos
   obtain ⟨T, hT⟩ := existsIsForm F hP
   exact ⟨Ω, N, T, mvPowerSeriesPderiv, hN, hT⟩

@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.NullSpaceVanishing.MvPolynomialPrimeCondition
 
 open scoped NNReal
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open Arithmetic.ConstantTuple
 
 theorem constantSizeCUnfold : SubgroupElimCondition := by
@@ -22,4 +22,4 @@ theorem constantSizeCUnfold : SubgroupElimCondition := by
   · exact hM m
   · exact le_rfl
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

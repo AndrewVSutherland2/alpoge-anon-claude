@@ -71,12 +71,12 @@ theorem famZModNonpos (V : MixedSampleSpace → (∀ α, ZMod (q α)) × (∀ α
   simp only [NNReal.coe_zero, zero_mul, zero_add]
   exact this
 
-theorem submoduleBound_58 (y : FamImpl w (∀ α, ZMod (q α))) : submoduleInProof_46 (ResidueFamilyEstimates.famZMod_4 (1 / 2) q' y) ≤ submoduleInProof_46 y := by
+theorem submoduleBound_58 (y : FamImpl w (∀ α, ZMod (q α))) : uniformRadius (ResidueFamilyEstimates.famZMod_4 (1 / 2) q' y) ≤ uniformRadius y := by
   by_cases hex : ∃ V : MixedSampleSpace → (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α)), IsUniformLocal V
   · obtain ⟨V, hV⟩ := hex
-    have hN : CondSuccCondition y (aevalIff : FamImpl w (∀ α, ZMod (q α))) (submoduleInProof_46 y) := by
+    have hN : CondSuccCondition y (aevalIff : FamImpl w (∀ α, ZMod (q α))) (uniformRadius y) := by
       intro X hX
-      change dist (y.Y X) 0 ≤ submoduleInProof_46 y
+      change dist (y.Y X) 0 ≤ uniformRadius y
       rw [ResidueFamilyEstimates.NeZeroMeasureTheoryTheory.distIdentity_91, submoduleIdentity_5 y X hX]
     have hS := ResidueFamilyEstimates.CondSuccCondition.famZMod_4 (1 / 2) (q' := q') hN V hV
     rw [submoduleIdentity_5 _ V hV]
@@ -84,11 +84,11 @@ theorem submoduleBound_58 (y : FamImpl w (∀ α, ZMod (q α))) : submoduleInPro
       ((ResidueFamilyEstimates.famZMod_4 (1 / 2) q' (aevalIff : FamImpl w (∀ α, ZMod (q α)))).Y V)
     have h2 := famZModNonpos (w := w) (q := q) (q' := q') V hV
     linarith
-  · have h0 : submoduleInProof_46 (ResidueFamilyEstimates.famZMod_4 (1 / 2) q' y) = 0 := by
-      unfold submoduleInProof_46
+  · have h0 : uniformRadius (ResidueFamilyEstimates.famZMod_4 (1 / 2) q' y) = 0 := by
+      unfold uniformRadius
       rw [dif_neg hex]
-    have h1 : 0 ≤ submoduleInProof_46 y := by
-      unfold submoduleInProof_46
+    have h1 : 0 ≤ uniformRadius y := by
+      unfold uniformRadius
       split_ifs
       · exact valueNonneg _
       · exact le_rfl

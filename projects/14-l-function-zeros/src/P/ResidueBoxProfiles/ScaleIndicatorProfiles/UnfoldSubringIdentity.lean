@@ -8,21 +8,21 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
 variable {h η β : ℝ} {r : ℕ} {k₀ : ℤ}
 
 theorem unfoldSubringIdentity (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω : MatrixInProof} {i : ℕ}
-    (hst : ∀ j k, (ω j k : ℝ) ≤ r * ((ω j k : ℝ) - ω (j + 1) k)) (hle : ∀ j k, ω j k ≤ RampProfiles.logbPrimeSmul r η k₀ i j k)
+    (hst : ∀ j k, (ω j k : ℝ) ≤ r * ((ω j k : ℝ) - ω (j + 1) k)) (hle : ∀ j k, ω j k ≤ RampProfiles.rampMatrix r η k₀ i j k)
     (hoff : ∀ j k, ¬ RampProfiles.ExpCondition_6 η k → ω j k = 0) : ω.SubringLamCondition r k₀ (logInProof_13 η) := by
   have hr : (0 : ℝ) < r := by exact_mod_cast hN.hOneLeR
   have hη := hN.hValuePos_2
   have hle1 : ∀ j k, ω j k ≤ 1 := by
     intro j k
     refine (hle j k).trans ?_
-    unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
     have hx : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
     split_ifs
     · exact Real.toNNReal_le_one.mpr (by linarith)
@@ -42,7 +42,7 @@ theorem unfoldSubringIdentity (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
       have : (0 : ℝ) ≤ i := Nat.cast_nonneg i
       linarith
     have hJNeR : ¬ j < r := by omega
-    unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
     split_ifs <;> simp_all
   · have hb : RampProfiles.ExpCondition_6 η k := by
       by_contra hh
@@ -66,4 +66,4 @@ theorem unfoldSubringIdentity (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
     unfold logInProof_13
     exact Int.lt_ceil.mpr h4
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

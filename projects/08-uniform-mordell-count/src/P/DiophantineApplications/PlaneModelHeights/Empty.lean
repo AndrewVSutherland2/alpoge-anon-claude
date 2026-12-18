@@ -19,16 +19,16 @@ theorem xLeAdd_3 {x : ℝ} (hx : 0 ≤ x) {c : ℕ} (hc : 1 ≤ c) : x ≤ c * (
   have : (1 : ℝ) ≤ c := by exact_mod_cast hc
   nlinarith
 
-theorem addBound_114 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b + 1 ≤ G b := by
+theorem addBound_114 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b + 1 ≤ G b := by
   calc 2 * b + 1 ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+theorem addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have := addBound_114 hG b
   omega
 
-theorem oneBound_190 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 1 ≤ G b := by
+theorem oneBound_190 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 1 ≤ G b := by
   have := addBound_114 hG b
   omega
 
@@ -396,7 +396,7 @@ theorem liftCondition_123 {M H e c₁ c₂ c₃ c₄ mvPolynomialInProof_61 exis
   have hPosLog_6 : X₂ ≤ A := hAddIdentity_259.trans ((hle _ (by positivity)).trans (hMatrixNonneg ▸ hle _ (by positivity)))
   have hPosLog_9 : X₄ ≤ A := hAddIdentity_251.trans hMatrixNonneg.le
   have hCoeffEqMulPos : M ≤ A := hAddIdentity_402.trans (hMatrixNonneg ▸ hle _ (by positivity))
-  have differentiableOnEqExp : Real.log (c₂ + 1) ≤ M := by
+  have argumentInProof_397 : Real.log (c₂ + 1) ≤ M := by
     have := Real.log_le_sub_one_of_pos (show 0 < c₂ + 1 by linarith)
     linarith [hc₂.2]
   have hMulEqBy_132 : c₂ * modularFormEta ≤ M * (M * A) := by
@@ -483,16 +483,16 @@ theorem liftCondition_123 {M H e c₁ c₂ c₃ c₄ mvPolynomialInProof_61 exis
 section relationsInProof_3
 variable {G : ℕ → ℕ}
 
-theorem powBoundInProof_230 (hG : ValuationCondition G) (n b : ℕ) : G^[n] b ≤ G^[n + 1] b := by
+theorem powBoundInProof_230 (hG : IsGrowthFunction G) (n b : ℕ) : G^[n] b ≤ G^[n + 1] b := by
   rw [Function.iterate_succ_apply']
   exact addBound_9 hG _
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) {m n : ℕ} (b : ℕ) (hmn : m ≤ n) : G^[m] b ≤ G^[n] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) {m n : ℕ} (b : ℕ) (hmn : m ≤ n) : G^[m] b ≤ G^[n] b := by
   induction n, hmn using Nat.le_induction with
   | base => exact le_rfl
   | succ n _ ih => exact ih.trans (powBoundInProof_230 hG n b)
 
-theorem powLePowLeftPowLePowRightLe (hG : ValuationCondition G) {b : ℕ} (hb : 1 ≤ b) : 27 ≤ G b := by
+theorem powLePowLeftPowLePowRightLe (hG : IsGrowthFunction G) {b : ℕ} (hb : 1 ≤ b) : 27 ≤ G b := by
   have h1 : 3 ^ 3 ≤ (b + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
   have h2 : (b + 2) ^ 3 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have := hG.2 b

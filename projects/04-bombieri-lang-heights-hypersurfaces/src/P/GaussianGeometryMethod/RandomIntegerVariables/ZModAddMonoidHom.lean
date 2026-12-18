@@ -24,7 +24,7 @@ theorem zModAddBound : NeZeroSubmoduleCondition_4 := by
 theorem locZMod_2 : NeZeroSubmoduleCondition_7 := by
   intro σ _ _ q _ Z E p h hl g
   have hA : Loc fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q) :=
-    (h.1.1.evalEqZero (ResidueGeometry.Loc.productSubmodules hl)).comp
+    (h.1.1.evalEqZero (ResidueGeometry.Loc.pi hl)).comp
       (fun x : (σ → ZMod q) × (σ → ℤ) => ∃ α, x.1 α ≠ (x.2 α : ZMod q))
   exact ⟨h.1.locInProof g, (ResidueGeometry.locIdentity_2 g hA).le.trans h.2⟩
 

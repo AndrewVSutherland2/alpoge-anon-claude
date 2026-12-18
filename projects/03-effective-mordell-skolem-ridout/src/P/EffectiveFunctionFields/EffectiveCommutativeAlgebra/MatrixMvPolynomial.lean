@@ -52,7 +52,7 @@ open KerSquareLiftMkPderivTheory in
 theorem hGGValuationCondition : LiftCondition_126 := by
   intro G G' hGG' hlinImpl hrel E g ι κ _ _ w z hw hz hs N hN hdvd
   classical
-  have filterInProof_55 : ValuationCondition G := hGG'.1
+  have filterInProof_55 : IsGrowthFunction G := hGG'.1
   have hUnivIdentity_2 : MatrixMvPolynomialCondition_5 G := hlinImpl.2.2.1
   obtain ⟨h, hh, hPowMemIdeal⟩ := hrel E g ι w hw
   have hvImpl : E.FamImpl (2 * g) (Sum.elim z w) := by
@@ -66,15 +66,15 @@ theorem hGGValuationCondition : LiftCondition_126 := by
   obtain ⟨e, c, d, hq⟩ := mvPolynomialEqPderiv_3 w z F h (G (2 * g))! (G g)! (Nat.factorial_ne_zero _)
     (Nat.factorial_ne_zero _) (fun j => (hF j).1) hElimMembership_2 hPowMemIdeal hs
   have h2g : 2 * g ≤ G^[1] g := by
-    have := filterInProof_55.add_memInProof (i := 0) (b := g) (x := g) (y := g) le_rfl le_rfl
+    have := filterInProof_55.add_le_iterate_succ (i := 0) (b := g) (x := g) (y := g) le_rfl le_rfl
     simpa [two_mul] using this
   have hm2Impl : G (2 * g) ≤ G^[2] g := filterInProof_55.powBoundInProof_4 h2g
-  have hgm : 2 * g < G (2 * g) := filterInProof_55.valuationStrictBound_2 _
+  have hgm : 2 * g < G (2 * g) := filterInProof_55.lt_apply _
   have hMulIdentity_495 : G g ≤ G (2 * g) := filterInProof_55.1 (by omega)
   have hNeInProof_9 : 3 ≤ G^[2] g := le_trans (by norm_num) (filterInProof_55.powBoundInProof_7 g)
   have hPowEqLeTrans_39 : 5 ≤ G^[3] g := filterInProof_55.up (le_trans (by norm_num) (filterInProof_55.powBoundInProof_7 g)) (by norm_num)
-  have hMBound : G (2 * g) ^ 3 ≤ G^[3] g := filterInProof_55.derivIdealSheafIterate_pow_le hm2Impl hNeInProof_9
-  have hsize : 5 * G (2 * g) ^ 3 ≤ G^[4] g := filterInProof_55.mulLeMax hPowEqLeTrans_39 hMBound
+  have hMBound : G (2 * g) ^ 3 ≤ G^[3] g := filterInProof_55.pow_le_iterate_succ hm2Impl hNeInProof_9
+  have hsize : 5 * G (2 * g) ^ 3 ≤ G^[4] g := filterInProof_55.mul_le_iterate_succ hPowEqLeTrans_39 hMBound
   have mvPolynomialInProof_45 : G (5 * G (2 * g) ^ 3) ≤ G^[5] g := filterInProof_55.powBoundInProof_4 hsize
   have hmpos : 1 ≤ G (2 * g) := by omega
   have hmM : G (2 * g) ≤ G (2 * g) ^ 3 := Nat.le_self_pow (by norm_num) (G (2 * g))

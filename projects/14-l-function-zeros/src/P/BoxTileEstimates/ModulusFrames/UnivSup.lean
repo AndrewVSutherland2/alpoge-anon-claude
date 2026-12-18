@@ -120,8 +120,8 @@ theorem helpersGt (Z : MixedSampleSpace → ZModSubmoduleCarrier N ch q submodul
   IsUniformLocal.comp hZImpl SqrtFrameTheory.toFunInvFunMap_4
 
 def univSup_9 {w : PairMemDomUpperData} (y : FamImpl w (∀ k : σ × Fin N, ZMod (q k.1))) (ρ : ℝ≥0) : FamImpl w (ZModCarrier_4 N ch q q') :=
-  FamImpl.proj (FamImpl.famInProof_4 (y.comapSubmodule (zMod_74 N ch q q' submoduleInProof_35) (zModGt_28 N ch q q' submoduleInProof_35))
-    ((FamImpl.filterLocal (Γ := ZModSubmoduleCarrier N ch q submoduleInProof_35) ρ).comapSubmodule Prod.fst (helpersGt N ch q q' submoduleInProof_35)))
+  FamImpl.proj (FamImpl.famInProof_4 (y.comap (zMod_74 N ch q q' submoduleInProof_35) (zModGt_28 N ch q q' submoduleInProof_35))
+    ((FamImpl.filterLocal (Γ := ZModSubmoduleCarrier N ch q submoduleInProof_35) ρ).comap Prod.fst (helpersGt N ch q q' submoduleInProof_35)))
 
 end RedData
 
@@ -147,8 +147,8 @@ theorem existsNeZeroFrame_3 (hH : NeZeroMeasurableConditionCondition) : ∃ c : 
       (∀ α ∈ ch, Real.log (q α) - Real.log (q' α) - (2 * c + 1) * Real.log (g.β * sc.T) ≤ Real.log (submoduleInProof_35 α)) ∧
       ∀ Z : MixedSampleSpace → ZModCarrier_4 N ch q q', IsUniformLocal Z →
         dist ((univSup_9 N ch q q' submoduleInProof_35 y (S ^ 10).toNNReal).Y Z)
-            ((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
-              (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z) ≤
+            ((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
+              (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z) ≤
           (ε + S ^ 10 * sc.T ^ (-(1 / 4 : ℝ))) * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ) ∧
         w.IsHomogeneousSubalgebraCondition ((univSup_9 N ch q q' submoduleInProof_35 y (S ^ 10).toNNReal).Y Z)
           (2 * R + S ^ 11 * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ) * Real.log sc.T)

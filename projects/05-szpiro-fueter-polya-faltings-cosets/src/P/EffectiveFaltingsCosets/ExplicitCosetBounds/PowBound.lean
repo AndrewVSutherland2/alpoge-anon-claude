@@ -7,7 +7,7 @@ noncomputable section
 namespace Corollaries.LogCotangent.GCondition_9
 open Arithmetic.V.EffectiveForm
 
-private theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {c b b' : ℕ} (hc : c ≤ 99) (hb : b ≤ b') :
+private theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {c b b' : ℕ} (hc : c ≤ 99) (hb : b ≤ b') :
     G^[c] b ≤ G' b' := by
   obtain ⟨filterInProof_55, hj⟩ := hJImpl
   obtain ⟨-, -, -, hmono, -, -, -, -, hHmonoArithmetic_2, -⟩ := Arithmetic.V.EffectiveForm.iterateSuccPos G filterInProof_55
@@ -15,25 +15,25 @@ private theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : ClosedConditio
     _ ≤ jump G b' := hHmonoArithmetic_2 1 (by norm_num) b'
     _ ≤ G' b' := by simpa using hj b'
 
-theorem gBound_3 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') {g m g₁ d : ℕ}
+theorem gBound_3 {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') {g m g₁ d : ℕ}
     (hg₁ : g₁ ≤ (g + 2) ^ (g + 6)) (hm : G^[30] m ≤ G' g₁) : G m ≤ G'' g ∧ G (m + d) ≤ G'' (g + d) := by
   have hG := hJImpl.1
   have hG' := hJ'.1
   have hpowImpl : (g + 2) ^ (g + 6) ≤ G^[4] g := by
-    have a3 : g + 6 ≤ G^[3] g := hG.add_memInProof (hG.bLePow 2 g) (le_trans (by norm_num) (hG.powBoundInProof_7 g))
-    exact hG.derivIdealSheafIterate_pow_le (le_trans (by omega) a3) a3
+    have a3 : g + 6 ≤ G^[3] g := hG.add_le_iterate_succ (hG.le_iterate 2 g) (le_trans (by norm_num) (hG.powBoundInProof_7 g))
+    exact hG.pow_le_iterate_succ (le_trans (by omega) a3) a3
   have hFderivIdentity_6 : G' g₁ ≤ G'^[2] g :=
     hG'.1 (hg₁.trans (hpowImpl.trans (powBoundInProof_38 hJImpl (by norm_num) le_rfl)))
-  have monicInProof_33 : G m ≤ G^[30] m := hG.powLeSize (i := 1) (by norm_num) le_rfl
+  have monicInProof_33 : G m ≤ G^[30] m := hG.iterate_mono (i := 1) (by norm_num) le_rfl
   constructor
   · calc G m ≤ G^[30] m := monicInProof_33
       _ ≤ G' g₁ := hm
       _ ≤ G'^[2] g := hFderivIdentity_6
       _ ≤ G'' g := powBoundInProof_38 hJ' (by norm_num) le_rfl
   · have hm' : m ≤ G'^[2] (g + d) :=
-      ((hG.bLePow 30 m).trans (hm.trans hFderivIdentity_6)).trans (hG'.powLeSize le_rfl (by omega))
-    have hd : d ≤ G'^[2] (g + d) := le_trans (by omega) (hG'.bLePow 2 (g + d))
-    have hs : m + d ≤ G'^[3] (g + d) := hG'.add_memInProof hm' hd
+      ((hG.le_iterate 30 m).trans (hm.trans hFderivIdentity_6)).trans (hG'.iterate_mono le_rfl (by omega))
+    have hd : d ≤ G'^[2] (g + d) := le_trans (by omega) (hG'.le_iterate 2 (g + d))
+    have hs : m + d ≤ G'^[3] (g + d) := hG'.add_le_iterate_succ hm' hd
     calc G (m + d) ≤ G' (m + d) := powBoundInProof_38 (c := 1) hJImpl (by norm_num) le_rfl
       _ ≤ G' (G'^[3] (g + d)) := hG'.1 hs
       _ = G'^[4] (g + d) := (Function.iterate_succ_apply' G' 3 _).symm

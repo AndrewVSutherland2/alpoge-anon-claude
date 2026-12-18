@@ -1,17 +1,22 @@
 # Bridges to Formal Conjectures statements
 
 Short Lean files that prove statements of [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures)
-(commit `dafc97c4`) from further theorems of this repository, taken as hypotheses. Each file imports only Mathlib
+(commit `dafc97c4`) from statements of this repository, taken as hypotheses: further theorems and, in
+`ABCBridge.lean` and `ERHBridge.lean`, two of the 41 published statements. Each file imports only Mathlib
 (Lean v4.34.1 and the Mathlib the proofs use), contains a copy of the Formal Conjectures declarations concerned
-under the namespace `FC` (a theorem stated there with `sorry` becomes a `def … : Prop`), a copy of the standalone
-statement from [`../statements/`](../statements/) with its SHA-256, and theorems of the form
+under the namespace `FC` (a theorem stated there with `sorry` becomes a `def … : Prop`), a copy of its hypothesis
+with the SHA-256 of the file copied (the standalone statement from [`../statements/`](../statements/), or the
+published statement from [`../../statements/`](../../statements/) without the placeholder theorem that ends that
+file), and theorems of the form
 `(h : X.Statement) : <the Formal Conjectures statement>`. No file contains `sorry`, and each ends with
 `#print axioms`, which reports only `propext`, `Classical.choice` and `Quot.sound` (see the `.log` next to each
 file; hashes in `bridges.sha256`).
 
 A bridge relates statements. It is not a check of any proof: it says that whoever holds a checked proof of the
-hypothesis also has the conclusion. The hypotheses are the standalone statements of the further theorems;
-[`VERIFICATION.md`](../../VERIFICATION.md#the-further-theorems) says what was checked for those. The Formal
+hypothesis also has the conclusion. The hypotheses are the standalone statements of the further theorems and two
+published statements; [`VERIFICATION.md`](../../VERIFICATION.md) says what was checked for the
+[further theorems](../../VERIFICATION.md#the-further-theorems) and for the proofs of the
+[published statements](../../VERIFICATION.md#results). The Formal
 Conjectures statements were compiled against the proofs' Mathlib, not against the Mathlib that Formal Conjectures
 pins; where a copied declaration needed an adjustment for that, the file's header says so.
 
@@ -28,6 +33,8 @@ pins; where a copied declaration needed an adjustment for that, the file's heade
 | `FactorialBridge.lean` | `ExplicitAbcConsequences` (parts 6 and 9) | `Erdos393.erdos_393`; the negation of `erdos_393.variants.infinitely_often_one`; `Erdos977.erdos_977.variants.factorial` |
 | `PowerFreeBridge.lean` | `PowerFreeValuesDyadic` | `Erdos978.erdos_978.parts.ii`, `.parts.iii` and `.variants.sub_two` |
 | `ManyTermAbcBridge.lean` | `ManyTermAbc` (used for three terms over ℚ) | `ABC.abc`, `abc.variants.lt_constant_mul`, `abc.variants.quality` |
+| `ABCBridge.lean` | the published statement `AbcInequalityRationals` | `ABC.abc`, `abc.variants.lt_constant_mul`, `abc.variants.quality` |
+| `ERHBridge.lean` | the published statement `ExtendedRiemannHypothesis` | `ERH.extended_riemann_hypothesis`, for number fields in every universe (the hypothesis speaks of number fields in `Type`) |
 
 **Partial results: a bound or a restricted range, not the Formal Conjectures statement**
 

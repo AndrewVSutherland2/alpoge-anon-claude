@@ -98,10 +98,10 @@ theorem finFinrankPos : FamIndepCondition_2 := by
   obtain ⟨R, s1, s2⟩ := zMod_4 (D + (N : ℚ) • -MatrixPderivGtNotAndCases - -MatrixPderivGtNotAndCases - D₁)
   obtain ⟨H, hH⟩ := hS K _ H' G (D₁ + R) D₁ (D + (N : ℚ) • -MatrixPderivGtNotAndCases - -MatrixPderivGtNotAndCases) (by simpa using s1)
     (by convert s2 using 1; abel)
-  have key : ∀ b V, Parshin.ValuationConditionConjCondition b.1 V → ∃ θ x p, ∃ l : submoduleAddSubmonoid K r, GeneralPositionImpl IsOpenIsConnectedCondition V θ ∧ GeneralPositionImpl (-MatrixPderivGtNotAndCases) V x ∧ x ∈ V ∧ ν b p ≤ 1 ∧
+  have key : ∀ b V, Parshin.ValuationConditionConjCondition b.1 V → ∃ θ x p, ∃ l : submoduleAddSubmonoid K r, IsLocalEquation IsOpenIsConnectedCondition V θ ∧ IsLocalEquation (-MatrixPderivGtNotAndCases) V x ∧ x ∈ V ∧ ν b p ≤ 1 ∧
       (∃ c : Ω, ∃ p₀ ∈ P, p = c • p₀) ∧ l.2 = 1 ∧
-      (∀ a, GeneralPositionImpl D₁ V a → weierstrassPIdentity H' V = aevalIdentity_2 V a (insert (x⁻¹ • up K p) (up K '' {v | ν b v ≤ 1}))) ∧
-      ∀ a, GeneralPositionImpl (D₁ + R) V a → weierstrassPIdentity H V = aevalIdentity_2 V a (insert ((θ * x) • l) (insert (x⁻¹ • up K p) (up K '' {v | ν b v ≤ 1}))) ∧
+      (∀ a, IsLocalEquation D₁ V a → weierstrassPIdentity H' V = aevalIdentity_2 V a (insert (x⁻¹ • up K p) (up K '' {v | ν b v ≤ 1}))) ∧
+      ∀ a, IsLocalEquation (D₁ + R) V a → weierstrassPIdentity H V = aevalIdentity_2 V a (insert ((θ * x) • l) (insert (x⁻¹ • up K p) (up K '' {v | ν b v ≤ 1}))) ∧
         ∀ g ∈ H, matrixZMod κ g ∈ aevalIdentity_2 V a (matrixIdentity_10 A A' '' ↑(Ψ ∪ Z.image fun c => algebraMap Ω K (t - algebraMap L Ω c))) := by
     intro b V hV
     obtain ⟨u, θ, x, z, m, p, l, isUnitDet_2, toNNRealAlgebraMap, mvPolynomialInProof_10, hp, hp', top, hl⟩ := h.loc b V hV
@@ -110,7 +110,7 @@ theorem finFinrankPos : FamIndepCondition_2 := by
     have u0 := uNeZero isUnitDet_2
     have x0 := uNeZero mvPolynomialInProof_10
     have xV := aMemV_2 h.pos hl.xiImpl
-    have low : ∀ a, GeneralPositionImpl D₁ V a → weierstrassPIdentity H' V = aevalIdentity_2 V a (insert (x⁻¹ • up K p) (up K '' {v | ν b v ≤ 1})) := fun a ga => by
+    have low : ∀ a, IsLocalEquation D₁ V a → weierstrassPIdentity H' V = aevalIdentity_2 V a (insert (x⁻¹ • up K p) (up K '' {v | ν b v ≤ 1})) := fun a ga => by
       rw [hHImpl V a _ _ ga ((g2 _ _ k).1 hDivMulCancelIdentity_3) (existsMemNeZeroOfNeBotTopUnique isUnitDet_2 mvPolynomialInProof_10), ← hl.low h.pos u0 x0 (uNeZero ga), Finset.coe_image]
       congr 1
       refine le_antisymm (submoduleLeW ?_) (submoduleLeW ?_)

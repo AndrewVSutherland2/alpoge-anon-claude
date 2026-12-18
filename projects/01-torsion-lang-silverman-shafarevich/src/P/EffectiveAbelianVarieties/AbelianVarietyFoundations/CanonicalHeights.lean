@@ -34,13 +34,13 @@ theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescent
   have oneBound : ∀ z, I ≤ colLeSpan Q z → ∃ a, ∃ c : Q, z = c • A (x a) := fun z h => powBoundInProof z fun P a _ => h a
   have li : ∀ P ∈ I, P.IsHomogeneous 1 → P = 0 := fun P a => p2 P ((v P).1 a)
   have pr : I.IsPrime := ⟨fun t => X_ne_zero 0 (li _ (t.ge trivial) (isHomogeneous_X _ _)), fun a => by simp only [v] at a ⊢; exact p1 _ _ a⟩
-  obtain ⟨d, d0, zilberPinkConjectureEqToL⟩ := submoduleMatrixEqFinrank hI n1 li fun P a => (v P).2 fun z c => a _ (oneMemPow z c)
+  obtain ⟨d, d0, argumentInProof_167⟩ := submoduleMatrixEqFinrank hI n1 li fun P a => (v P).2 fun z c => a _ (oneMemPow z c)
   have nd : ∀ z : SmallPointsDescent.SubmoduleSubringCarrier M, I ≤ colLeSpan Q z → eNNRealIdentity F' z = 0 → z = 0 := fun z h u => by
     obtain ⟨a, c, rfl⟩ := oneBound z h
     obtain ⟨c', c0, e⟩ := f2 a
     rw [e, smul_eq_zero, mul_eq_zero] at u
     rw [(pow_eq_zero_iff four_ne_zero).1 ((u.resolve_right (y0Impl _)).resolve_right c0), zero_smul]
-  obtain ⟨S, rfl, rfl⟩ : ∃ S : SmallPointsDescentNumberField.IsSymmSubCondition M d 4, S.I = I ∧ S.F = F' := ⟨⟨by decide, d0, I, pr, hI, zilberPinkConjectureEqToL, F', f1, fun P a => (v _).2 fun z c => by
+  obtain ⟨S, rfl, rfl⟩ : ∃ S : SmallPointsDescentNumberField.IsSymmSubCondition M d 4, S.I = I ∧ S.F = F' := ⟨⟨by decide, d0, I, pr, hI, argumentInProof_167, F', f1, fun P a => (v _).2 fun z c => by
     obtain ⟨c', -, e⟩ := f2 z
     exact (aeval_bind₁ (c • A (x z)) F' P).trans ((congrArg (aeval · P) (e c)).trans (oneMemPow _ _ a)), nd⟩, rfl, rfl⟩
   have valuationBound : S.PrimrecConstCondition := ⟨li, fun L _ _ x φ V hx t _ b _ a m => by

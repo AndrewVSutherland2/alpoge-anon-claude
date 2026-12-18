@@ -13,14 +13,14 @@ open PureShimura.AutomorphicForms.Y (starRingEndEqPadicAlgCl mono subringExt_2 m
 variable {D : Dt}
 
 def NormedAddCommGroupNormedSpace_2 (g : FlipCondition D.n ℂ) (C : ℝ) (c : ℕ) : Prop := ∀ y ∈ D.X,
-  (∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (g * adjoinEqA D γ) y‖) ∧ ∀ T : ℝ, 1 ≤ T → ∀ s : Finset (D.X → ℂ),
-    (∀ φ ∈ s, ∃ γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ (φ = fun x => D.castGt (g * adjoinEqA D γ) x.1) ∧ ‖D.castGt (g * adjoinEqA D γ) y‖ ≤ T) →
+  (∀ γ, IsAut D.L D.y₀ γ → 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (g * adjoinEqA D γ) y‖) ∧ ∀ T : ℝ, 1 ≤ T → ∀ s : Finset (D.X → ℂ),
+    (∀ φ ∈ s, ∃ γ, IsAut D.L D.y₀ γ ∧ (φ = fun x => D.castGt (g * adjoinEqA D γ) x.1) ∧ ‖D.castGt (g * adjoinEqA D γ) y‖ ≤ T) →
       (s.card : ℝ) ≤ C * ((1 + ‖y‖) * T) ^ c
 abbrev toLexInProof (M : ℕ) (g : FlipCondition D.n ℂ) : Type := {φ : D.X → ℂ // ∃ γ ∈ D.subMembership M, φ = fun x => D.castGt (g * adjoinEqA D γ) x.1}
 theorem castMatrix_2 (γ δ : memPts D.n) : adjoinEqA D (γ * δ) = adjoinEqA D γ * adjoinEqA D δ := SymplecticEmbeddingZilberPink.B.idealIdentityIdentity_2 γ δ
 theorem maxNonnegative_2 : adjoinEqA D 1 = 1 := SymplecticEmbeddingZilberPink.B.idealIdentityEqOne
 
-theorem powerSeriesEqTeichmuller (cn : BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (smImpl : CastGtCardCondition) (M : ℕ) {g : FlipCondition D.n ℂ} {C : ℝ} {c : ℕ} (h : NormedAddCommGroupNormedSpace_2 g C c) :
+theorem powerSeriesEqTeichmuller (cn : BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (smImpl : CastGtCardCondition) (M : ℕ) {g : FlipCondition D.n ℂ} {C : ℝ} {c : ℕ} (h : NormedAddCommGroupNormedSpace_2 g C c) :
     ∃ (ι : Type) (G : ι → FlipCondition D.n ℂ) (i₁ : ι), (∀ y ∈ D.X, D.castGt (G i₁) y = D.castGt g y ∧ ∀ i, D.castGt (G i) y ≠ 0) ∧
       ∀ k, 2 * c + 2 ≤ k → D.subringInProof_4 M k (fun y => ∑' i, 1 / D.castGt (G i) y ^ k) ∧
         ∀ y ∈ D.X, Summable fun i => ‖1 / D.castGt (G i) y ^ k‖ := by
@@ -62,7 +62,7 @@ theorem powerSeriesEqTeichmuller (cn : BasisAevalIdentityCondition) (lv : F.Cano
   rw [Equiv.coe_fn_mk, zMod_7 _ _ _ _ hy, castMatrix_2, ← mul_assoc, (co δ hδ y hy).2.1, mul_pow, one_div, one_div, mul_inv,
     mul_left_comm, mul_inv_cancel₀ (pow_ne_zero _ (co δ hδ y hy).1), mul_one]
 
-theorem val (auImpl : SubfieldCountableCondition) (cn : BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (smImpl : CastGtCardCondition) (M : ℕ) {g : FlipCondition D.n ℂ} {C : ℝ} {c : ℕ} (h : NormedAddCommGroupNormedSpace_2 g C c)
+theorem val (auImpl : SubfieldCountableCondition) (cn : BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (smImpl : CastGtCardCondition) (M : ℕ) {g : FlipCondition D.n ℂ} {C : ℝ} {c : ℕ} (h : NormedAddCommGroupNormedSpace_2 g C c)
     (a : D.IsCompactIndLinearIndependentYData) (hg : ∀ z, D.natDegreeNeEval_2 D.y₀ * g * D.e2 (a.subringExt z) = D.natDegreeNeEval_2 D.y₀ * g) {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) :
     ∃ k f l, 0 < k ∧ D.subringInProof_4 M k f ∧ l ≠ 0 ∧ ∀ y : ℝ → MatrixMvPolynomialCondition D.n ℝ, (∀ t : ℝ, 0 ≤ t → D.subringInProof_7 (a.subringExt fun _ => I * t) x (y t)) →
       Tendsto (fun t : ℝ => f (y t) / D.castGt (D.e2 (a.subringExt fun _ => I * t)) x ^ k) atTop (𝓝 l) := by
@@ -184,7 +184,7 @@ def shift (hc : IsClosed D.X) (auImpl : SubfieldCountableCondition) (a : D.IsCom
     simp only [add_div, add_smul, Finset.sum_add_distrib]
     abel
 
-theorem mvPolynomialCondInr (hc : Lie.PtsBijOnCondition) (ch : EqvSymCondition) (auImpl : SubfieldCountableCondition) (lv : F.CanonicalHeightsImpl) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (smImpl : CastGtCardCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (sq : UltrafilterFilterCondition_2)
+theorem mvPolynomialCondInr (hc : Lie.PtsBijOnCondition) (ch : EqvSymCondition) (auImpl : SubfieldCountableCondition) (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (smImpl : CastGtCardCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (sq : UltrafilterFilterCondition_2)
     (subringInProof_84 : MinpolyIdentitySliceCondition) (powEqRange : SubringExtCastGtCondition) : SubmoduleSubmoduleSubringCondition := by
   intro D M P c U y₁ M0 c0 hU
   refine (filterEqOne {y | y ∈ D.submoduleSubmodule U y₁ ∧ D.KillingFormToSubmoduleCondition P c y} {a : D.IsCompactIndLinearIndependentYData | a.K ⊆ D.submoduleSubmodule U y₁ ∧ (∀ j, zeroLocusGt (a.N j) ∈ U) ∧

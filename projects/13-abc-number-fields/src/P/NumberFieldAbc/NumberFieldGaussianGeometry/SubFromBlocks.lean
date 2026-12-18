@@ -13,7 +13,7 @@ private theorem comapSubmoduleEqSubmoduleSystem_2 {R : Type} [CommRing R] {M : S
         (X' : M.Sub κ') :
     (X.comap a).directSum (X'.comap a') = SubmoduleSystem.Sub.comap (Matrix.fromBlocks a 0 0 a') (X.directSum X') :=
   SubmoduleSystem.Sub.ext fun x => by
-    simp only [SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionEqElim_2, arithmeticActionEqZero, add_zero, zero_add]
+    simp only [SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionEqElim_2, arithmeticActionEqZero, add_zero, zero_add]
     rfl
 
 variable {A : ArithmeticGaussianGeometry} {F : Type} [Field F] [NumberField F] {ω : Basis (Fin (finrank ℚ F)) ℤ (𝓞 F)}
@@ -28,21 +28,21 @@ omit [Fintype κ] in
 private theorem submoduleSystemEqBot_3 :
     SubmoduleSystem.Sub.comap (intMatrixCast ℚ (matrixFinrank_3 ω e ι)) (⊥ : A.M.Sub (ι × ComputableIrreducibleCondition F)) = ⊥ := by
   classical
-  exact SubmoduleSystem.Sub.comapSubmoduleEqBot (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne, MatrixDegreeCalculus.oneIdentity_8])
+  exact SubmoduleSystem.Sub.comapEqBot (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne, MatrixDegreeCalculus.oneIdentity_8])
 
 omit [Fintype κ] in
 private theorem submoduleSystemIdentity_30 (Z : A.M.Sub ((ι × Fin (finrank ℚ F)) ⊕ (ι × Fin (finrank ℚ F)))) :
     SubmoduleSystem.Sub.map (intMatrixCast ℚ (matrixFinrank_3 ω e ι)) Z =
         SubmoduleSystem.Sub.comap (intMatrixCast ℚ (matrixFinrank_4 ω e ι)) Z := by
   classical
-  exact SubmoduleSystem.Sub.comapSubmoduleIdentity (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne_2, MatrixDegreeCalculus.oneIdentity_8])
+  exact SubmoduleSystem.Sub.comapIdentity (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne_2, MatrixDegreeCalculus.oneIdentity_8])
     (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne, MatrixDegreeCalculus.oneIdentity_8]) Z
 
 private theorem evalDistinctIdentity_13 {n : Type} [Fintype n] (t : Matrix κ (ι × n) ℤ) (X : A.M.Sub (ι × n)) :
     ArithmeticGaussianGeometry.directSumSubspace (ArithmeticGaussianGeometry.rationalImage t X) (ArithmeticGaussianGeometry.rationalImage t X) =
         ArithmeticGaussianGeometry.rationalImage (Matrix.fromBlocks t 0 0 t) (ArithmeticGaussianGeometry.directSumSubspace X X) := by
   dsimp only [ArithmeticGaussianGeometry.directSumSubspace, ArithmeticGaussianGeometry.rationalImage]
-  rw [MatrixDegreeCalculus.matrixIdentity_140, SubmoduleSystem.Sub.directSumSubmodulesIdentity_6]
+  rw [MatrixDegreeCalculus.matrixIdentity_140, SubmoduleSystem.Sub.directSumIdentity_6]
 
 theorem subEqEvalDistinct (t : Matrix κ ι (𝓞 F)) (S : B.M.Sub ι) :
     subInProof_51 parInProof_2 e (S.map (mvPolynomialFractionRing t) : B.M.Sub κ) =
@@ -99,7 +99,7 @@ theorem submoduleSystemEqMatrix (t : Matrix κ ι (𝓞 F)) (S : B.M.Sub ι) :
         (ArithmeticGaussianGeometry.directSumSubspace (parInProof_2.st.e ι S) (parInProof_2.st.e ι S)) := by
     dsimp only [ArithmeticGaussianGeometry.directSumSubspace, ArithmeticGaussianGeometry.restrictedKernel]
     rw [MatrixDegreeCalculus.castIdentity_3, ← SubmoduleSystem.Sub.comapEqV, submoduleSystemEqBot_3,
-      MatrixDegreeCalculus.matrixIdentity_140, MatrixDegreeCalculus.directSumSubmodulesEqComap_2]
+      MatrixDegreeCalculus.matrixIdentity_140, MatrixDegreeCalculus.directSumEqComap_2]
   unfold subInProof_51
   rw [hX, hZImpl, matrixFinrankEqMatrix, MatrixDegreeCalculus.evalDistinctIdentity_4]
 

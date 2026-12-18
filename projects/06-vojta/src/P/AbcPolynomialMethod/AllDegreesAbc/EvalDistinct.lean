@@ -18,10 +18,10 @@ import P.AbcPolynomialMethod.AllDegreesAbc.PowNeZeroCastNeZero
 import P.AbcPolynomialMethod.AllDegreesAbc.WittVectorTeichmuller
 import P.AbcPolynomialMethod.AllDegreesAbc.HzeroZMODHkill
 
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
-theorem evalDistinct_2 : Arithmetic.E.ConstantHAbcStatementCondition :=
+theorem evalDistinct_2 : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget :=
   arithmeticInProof_218 cardCondition logNonneg_4 hVa leMulOfPosLeftLeSucc exa castPosOut leRflSupportIff hsuppWittVector_2 wittVectorSubfield_8 keyDep
     phiInProof_3 haveICharP_2 transLeCeilLe haveICharP_3 valueNonnegMulNonneg powNeZeroCastNeZero_2 hzeroZMOD hzeroZMODHkill
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

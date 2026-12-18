@@ -1,6 +1,6 @@
 import P.ShafarevichVarieties.GeneralTypeCase.CharZeroIdealCondition
 import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
-import P.TranscendenceValuations.CurvePlaces.Points
+import P.TranscendenceValuations.CurvePlaces.PluricanonicalBirational2
 
 noncomputable section
 
@@ -9,7 +9,7 @@ open Filter hiding map
 
 namespace ProjectiveVarieties.C
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {N p : ℕ} {L J ι : Type} [Field L] [Fintype J] [Fintype ι]
 
 def TotalDegreeEvalCondition (k : ℕ) (G : J → AddSubmonoidSubmoduleCarrier N L) : Prop := (∃ x, Pt G x) ∧ ∀ a b : AddSubmonoidSubmoduleCarrier N L, a.totalDegree ≤ k → b.totalDegree ≤ k →
@@ -58,7 +58,7 @@ def NumberFieldFinrankCondition_147 (n c : ℕ) (B : ℝ) [NumberField L] (I : I
     adjoin L' (Set.range t) = ⊤ ∧ χ ≠ 0 ∧ aeval t (map (algebraMap L L') χ) = 0 ∧ χ.totalDegree ≤ c ∧
       ∀ α, Height.logHeight₁ (χ.coeff α) ≤ B
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 def IsHomogeneousCondition_4 (D : CardSubMembershipCondition) (k E : ℕ) : Prop := 0 < D.a ∧ D.n + 1 ≤ D.N → (∀ j, (D.G j).IsHomogeneous D.d) →
   (∀ e ≤ k, EvalSubalgebraConditionCondition (D.N - (D.n + 1)) D.d e D.G) → TotalDegreeEvalCondition k D.G → IsHomogeneousEvalCondition_6 D.n D.d D.a D.e D.G →

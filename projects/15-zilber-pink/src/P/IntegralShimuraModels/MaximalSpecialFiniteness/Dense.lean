@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.HeckeFrobenius.hInlGt
 open Matrix MvPowerSeries PureShimura.GradedRingModels PureShimura.IntegralExpansions
 open PureShimura.GradedRingModels.subgroupInProof hiding X ext
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {p j j' : ℕ} {A Δ : Subgroup T.G} {x : T.X} {v : valuationSubringInProof p} {y : MatrixMvPolynomialCondition D.n ℝ}
   {f f' : T.R}
 
@@ -42,11 +42,11 @@ theorem valuationBound_4 (K : intermediateFieldAlgebraicClosure m v.V Δ) (pxImp
   exact l.eq_or_lt.elim (fun a => mul_lt_one_of_nonneg_of_lt_one_right l zero_le (l'.lt_of_ne (k η e a)))
     fun a => mul_lt_one_of_nonneg_of_lt_one_left zero_le a l'
 
-theorem denseInProof_3 (lv : F.CanonicalHeightsImpl) : SubalgebraPrimeCondition_4 := by
+theorem denseInProof_3 (lv : F.MemCongruenceSubgroupIff) : SubalgebraPrimeCondition_4 := by
   intro detMatrix subtypeEqIdeal injSubringIdentity leAntisymmFderivIdentity valuationCen adjoinIffDetMatrix pderivGt iffNeZero colIdentityIntegrableGt detMatrixInj tyInProof valuationEqMinpoly S al D c 𝔱 factorialBoundIdentity n n0
   have M0 : 0 < 3 * n := by omega
   have M3Impl := dvd_mul_right 3 n
-  obtain ⟨T, o, m, is⟩ := towerImpl detMatrix (S.C D) M0 M3Impl
+  obtain ⟨T, o, m, is⟩ := exists_level_model detMatrix (S.C D) M0 M3Impl
   obtain ⟨x, rfl, submatrixInProof⟩ := (adjoinIffDetMatrix _ _ _ _ o m M0 M3Impl is).1 _ (pderivGt D c 𝔱 factorialBoundIdentity).1
   obtain ⟨I, -⟩ := m.imm x
   have := (pderivGt D _ 𝔱 factorialBoundIdentity).2.1.to_subtype

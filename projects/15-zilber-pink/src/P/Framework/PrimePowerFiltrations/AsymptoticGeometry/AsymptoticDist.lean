@@ -139,7 +139,7 @@ theorem distIdentity_39 {𝒦 setInProof_5 : Set M.F} (spanInProof_19 : SmulBoxS
   ⟨CastLEProdNonnegTheory.distIdentity_69 spanInProof_19 midInProof_3 h hx hx' hy hy', CastLEProdNonnegTheory.matrixIdentity_301 spanInProof_19 midInProof_3 h hx hx' hy hy',
     CastLEProdNonnegTheory.boxHxEq spanInProof_19 midInProof_3 h hx hx' hy hy'⟩
 
-theorem smulBoxIdentityGe (x x' : M.F) : SmulBoxMatrixInfixlData {y | ∃ a b : ℝ≥0, y = a • x ⊞₂ b • x'} := by
+theorem smulBoxIdentityGe (x x' : M.F) : IsPairingAdditiveCone {y | ∃ a b : ℝ≥0, y = a • x ⊞₂ b • x'} := by
   refine ⟨⟨0, 0, by simp [boxEqTop]⟩,
     fun c _ ⟨a, b, h⟩ => ⟨c * a, c * b, by rw [h, boxIdentity, mul_smul, mul_smul]⟩,
     fun _ ⟨a, b, h⟩ _ ⟨c, d, h'⟩ => ⟨a + c, b + d, by rw [h, h', smulSubmoduleMatrixEq]⟩, ?_⟩

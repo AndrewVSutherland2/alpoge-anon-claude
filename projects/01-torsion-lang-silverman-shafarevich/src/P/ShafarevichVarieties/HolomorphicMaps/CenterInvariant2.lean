@@ -39,7 +39,7 @@ theorem fderivIdentity_116 {τ : E n → E n} {y : E n} (hτ : ContDiffAt ℝ �
   have b : HasFDerivAt (fun z => I • fderiv ℝ τ z w) _ y :=
     ((ContinuousLinearMap.apply ℝ (E n) w).hasFDerivAt.comp y h2).const_smul I
   have e : (fun z => fderiv ℝ τ z (I • w)) =ᶠ[𝓝 y] fun z => I • fderiv ℝ τ z w :=
-    Eventually.mono (p := fun t => DifferentiableAt ℂ τ t) h fun z hz => coefficientNormImpl.natDegreeNeEval hz w
+    Eventually.mono (p := fun t => DifferentiableAt ℂ τ t) h fun z hz => FormPullback.natDegreeNeEval hz w
   exact congrArg (· v) (a.unique (b.congr_of_eventuallyEq e))
 
 theorem fderivEqStarRingEnd_4 (φ : E n → ℂ) (y w : E n) :
@@ -70,7 +70,7 @@ theorem both {θ : E n → Fin n → ℂ} {τ : E n → E n} {y : E n} (hτ : Co
     rw [fderivEqStarRingEnd_4, Finset.mul_sum, add_assoc, ← Finset.sum_add_distrib]
     exact congrArg _ (Finset.sum_congr rfl fun l _ => by ring)
   · rw [centerInvariant hτ hθ, ← Finset.sum_add_distrib, ← mul_sub, ← Finset.sum_sub_distrib, Finset.mul_sum, e, fderivIdentity_116 hτ h,
-      coefficientNormImpl.natDegreeNeEval d]
+      FormPullback.natDegreeNeEval d]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [fderivEqStarRingEnd_4, Finset.mul_sum, add_sub_assoc, ← Finset.sum_sub_distrib, mul_add, Finset.mul_sum]
     refine congrArg₂ _ ?_ (Finset.sum_congr rfl fun l _ => ?_)
@@ -82,10 +82,10 @@ theorem both {θ : E n → Fin n → ℂ} {τ : E n → E n} {y : E n} (hτ : Co
 end matrixCondition_7
 
 theorem continuousAtCoefficientNormMap : MatrixConditionSubmonoidSingleData → PullFderivCondition := fun L n g θ τ y₀ h p => by
-  have c : ContinuousAt τ y₀ := (coefficientNormImpl.algebraMapLocalization L.A0Impl h).continuousAt
+  have c : ContinuousAt τ y₀ := (FormPullback.algebraMapLocalization L.A0Impl h).continuousAt
   filter_upwards [eventually_eventually_nhds.2 (show ∀ᶠ t in 𝓝 y₀, DifferentiableAt ℂ τ t from h), c.eventually p]
     with y hy q
-  have s : ContDiffAt ℝ ∞ τ y := coefficientNormImpl.algebraMapLocalization L.A0Impl hy
+  have s : ContDiffAt ℝ ∞ τ y := FormPullback.algebraMapLocalization L.A0Impl hy
   refine ⟨contDiffAt_pi.2 fun j => ?_, fun j k => ⟨?_, ?_⟩⟩
   · refine ContDiffAt.sum (s := Finset.univ) (f := fun i z => θ (τ z) i * fderiv ℝ τ z (Pi.single j 1) i) fun i _ => ?_
     exact (contDiffAt_pi.1 (q.1.comp y s) i).mul

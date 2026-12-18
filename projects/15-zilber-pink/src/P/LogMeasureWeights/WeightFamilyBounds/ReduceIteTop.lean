@@ -123,7 +123,7 @@ theorem spanRangeIdentity_18 (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0}
       (spanRange IsSymmSubCondition (n + 1) a F₁ ⊞₂ spanRange IsSymmSubCondition (n + 1) c F₂) ⊞₂ entropyFiltration W Q := by
   set top : MixedSampleSpace → ZMod p := fun o => zMod_60 p n (F₁ o) with htop
   obtain ⟨hLE, hZu, overIndep_2⟩ := indepIff.1 hU
-  obtain ⟨hValueNonneg_33, hArtinLSeries, hIndepIff_46⟩ := indepIff.1 hLE
+  obtain ⟨hValueNonneg_33, argumentInProof_237, hIndepIff_46⟩ := indepIff.1 hLE
   obtain ⟨hTuImpl, hAevalEqZero_3, hLogLePow_16⟩ := indepIff.1 (show IsUniformLocal (pairVariables top Q) from hZu)
   have fL : IsDeterminedBy ConstantCoeffRingHomCondition (pairVariables ConstantCoeffRingHomCondition submoduleZMod_144) := fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h
@@ -183,7 +183,7 @@ theorem spanRangeIdentity_18 (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0}
   have hZImpl : entropyFiltration W (fun o => (zMod_60 p n (F₁ o), Q o)) = entropyFiltration W top ⊞₂ entropyFiltration W Q := (entropyFiltration_pair_and_orthogonal_of_indep hLogLePow_16).1
   have hReduceIte_3 := (IsSymmSubCondition.coneMatrixCondition hValueNonneg_33).2 _ (coneSpanRange IsSymmSubCondition hb (E := ConstantCoeffRingHomCondition))
   have hReduceIte := (IsSymmSubCondition.coneMatrixCondition hValueNonneg_33).2 _ (coneSpanRange IsSymmSubCondition (measurableConditionGt_8 ha) (E := ConstantCoeffRingHomCondition))
-  have isCartanSubalgebraEqC := (IsSymmSubCondition.coneMatrixCondition hArtinLSeries).2 _ (coneSpanRange IsSymmSubCondition hc (E := submoduleZMod_144))
+  have isCartanSubalgebraEqC := (IsSymmSubCondition.coneMatrixCondition argumentInProof_237).2 _ (coneSpanRange IsSymmSubCondition hc (E := submoduleZMod_144))
   set X := spanRange IsSymmSubCondition n (fun i μ => if i < n then a i μ else 0) ConstantCoeffRingHomCondition with hAlgebraMapEqEval
   set B := spanRange IsSymmSubCondition n b ConstantCoeffRingHomCondition with hBdefImpl
   set C := spanRange IsSymmSubCondition n c submoduleZMod_144 with hCdef

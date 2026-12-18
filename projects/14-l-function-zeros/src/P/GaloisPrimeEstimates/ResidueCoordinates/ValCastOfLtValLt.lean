@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ResidueCoordinates.BasisRepr
 
 noncomputable section
 open scoped NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 namespace CardFilterValLtMeasureRealBiUnionTheory
@@ -119,4 +119,4 @@ theorem expIdentityLeCard_7 (b : Module.Basis D ℤ (𝓞 L)) {M M₀ : ℕ} [Ne
         simp only [hcoord, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

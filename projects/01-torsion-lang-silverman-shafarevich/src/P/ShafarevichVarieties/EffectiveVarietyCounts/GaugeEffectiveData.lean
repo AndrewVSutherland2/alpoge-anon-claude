@@ -18,7 +18,7 @@ def ProjectiveVarietiesCondition_27 : Prop := ValuationSubringIsTranscendenc fun
 structure ConductorGenConditionEffectiveData : Prop extends RingsProductRootAdaptData, SizedSizedTransferSearchData where
   effectiveInProof_7 : InfiniteIdealCondition
   conductor : IntermediateFieldAdjoinCondition_5
-  shafarevichVarietiesIffRoot : ProjectiveVarietiesCondition_6
+  local_jacobian_gen_iff_truncated : ProjectiveVarietiesCondition_6
   genCondition : GenCondition
   effectiveInProof_13 : IsHomogeneousSubringCondition
   effectiveInProof_12 : NumberFieldMatrixCondition_23
@@ -34,8 +34,8 @@ structure ConductorGenConditionEffectiveData : Prop extends RingsProductRootAdap
   effectiveInProof_8 : GenValuationSubringCondition
   traceDual : SmoothHypersurfaces.NumberFieldIsIntegralCondition
   hull : SmoothHypersurfaces.PlaceSubmoduleCondition
-  level : UniformPoints.GeneralPositionImpl.BoundedDegreeImpl
-  maps : UniformPoints.GeneralPositionImpl.IdealMvPolynomialBaseDenData
+  level : UniformPoints.PointBoundStatements.PluricanonicalBirational
+  maps : UniformPoints.PointBoundStatements.IdealMvPolynomialBaseDenData
 
 structure EffectiveData : Prop extends LogPairUnpairMoreSearchData where
   effectiveInProof_4 : MvPolynomialCoeffCondition

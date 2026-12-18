@@ -140,17 +140,17 @@ def PolynomialIdentityCondition : Prop := ValuationCondition_24 fun L Ω F _ _ _
 
 def GenConditionCondition : Prop := ValuationConditionValuationCondition_3 → ValuationConditionValuationCondition_6 → IsHomogeneousSubalgebraCondition → ValuationConditionTranscendental → ValuationConditionValuationCondition_8 → ValuationConditionValuationCondition_7 → ValuationConditionValuationCondition_10 → PolynomialIdentityCondition
 
-def BoundedDegreeImpl : Prop := ValuationCondition_24 fun L Ω F _ _ _ _ _ b =>
+def CoeffBoundOfLinearIndependent : Prop := ValuationCondition_24 fun L Ω F _ _ _ _ _ b =>
   ∀ [IrreducibleSubmoduleCondition Ω F] (w : Valuation F ℝ≥0) (z : F), ContinuousOnPtsCondition b w z →
   ∀ (r : ℕ) (e : Fin r → F), LinearIndependent Ω e → ∃ C : ℝ≥0, ∀ (a : Fin r → Ω) j, b (a j) ≤ C * w (∑ k, a k • e k)
 
-def BoundedDegreeCondition_4 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionValuationCondition_2 → PolynomialIdentityCondition → BoundedDegreeImpl
+def BoundedDegreeCondition_4 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionValuationCondition_2 → PolynomialIdentityCondition → CoeffBoundOfLinearIndependent
 
 def ValuationConditionValuationCondition_4 : Prop := ValuationCondition_24 fun L Ω F _ _ _ _ _ b =>
   ∀ [IrreducibleSubmoduleCondition Ω F] (w : Valuation F ℝ≥0) (z : F), ContinuousOnPtsCondition b w z →
   ∀ W : Submodule Ω F, Module.Finite Ω W → PeriodPairMatrixPrimData b w W
 
-def BoundedDegreeCondition_10 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionValuationCondition_2 → ValuationConditionValuationCondition_3 → ValuationConditionValuationCondition_6 → IsHomogeneousSubalgebraCondition → ValuationConditionTranscendental → ValuationConditionValuationCondition_5 → BoundedDegreeImpl →
+def BoundedDegreeCondition_10 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionValuationCondition_2 → ValuationConditionValuationCondition_3 → ValuationConditionValuationCondition_6 → IsHomogeneousSubalgebraCondition → ValuationConditionTranscendental → ValuationConditionValuationCondition_5 → CoeffBoundOfLinearIndependent →
   ValuationConditionValuationCondition_4
 
 def ArithmeticCondition_130 : Prop :=

@@ -99,7 +99,7 @@ theorem matrixDistinct_5 (hb : ∀ j, b j = (ω j : L)) (deg : ArakelovDegree A)
       rw [Nat.cast_natAbs, Int.cast_abs]
       exact hNormLeX p.1 p.2
     exact (Nat.cast_le.2 this).trans (Nat.floor_le (by linarith))
-  have differentiableOnEqExp : Real.log (maxEntryNatAbs g) ≤ Real.log M + Real.log (house (a : L)) := by
+  have argumentInProof_397 : Real.log (maxEntryNatAbs g) ≤ Real.log M + Real.log (house (a : L)) := by
     have hM0Impl : M ≠ 0 := by
       rintro h
       rw [h, zero_mul] at hMLtA
@@ -117,7 +117,7 @@ theorem matrixDistinct_5 (hb : ∀ j, b j = (ω j : L)) (deg : ArakelovDegree A)
       ≤ (Fintype.card D * FiniteMassSubmoduleSystem.rank S) * Real.log (maxEntryNatAbs g) + logRowSupportCost g := hUnfoldIdentity
     _ ≤ (Fintype.card D * FiniteMassSubmoduleSystem.rank S) * (Real.log M + Real.log (house (a : L))) +
           Fintype.card (κ × D) * Real.log (1 + Fintype.card (κ × D)) :=
-        add_le_add (mul_le_mul_of_nonneg_left differentiableOnEqExp hlg) hmgImpl
+        add_le_add (mul_le_mul_of_nonneg_left argumentInProof_397 hlg) hmgImpl
     _ = _ := by ring
 
 end NumberFieldBasisFinrankActData

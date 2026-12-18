@@ -12,18 +12,18 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.SysDifNegTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L}
 
 open Classical in
 theorem spanIdentity_111 (P : Nat.Primes) {n : ℕ} {a a' : MeasurableBddAboveCarrier L} (ha : ∀ τ, MeasurableCondition n (a τ))
     (ha' : ∀ τ, MeasurableCondition n (a' τ)) (E : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hE : IsUniformLocal fun o i => E i o) :
-    (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P n ((a + a') p.2) (E p)) =
-      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P n (a p.2) (E p)) ⊞₂
-        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P n (a' p.2) (E p)) := by
+    (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P n ((a + a') p.2) (E p)) =
+      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P n (a p.2) (E p)) ⊞₂
+        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P n (a' p.2) (E p)) := by
   have hu : ∀ p, IsUniformLocal (E p) := ((iffCardSubmoduleIndep (E := E)).1 hE).1
   simp only [Pi.add_apply]
-  unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+  unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
   by_cases h7 : 7 ≤ (P : ℕ)
   · simp only [dif_pos h7]
     obtain ⟨ℒ, hfl, hmem, -, -⟩ := (w.derivationInProof.sys P h7).matrixEqZero_5 (n := n) (E := E) hE

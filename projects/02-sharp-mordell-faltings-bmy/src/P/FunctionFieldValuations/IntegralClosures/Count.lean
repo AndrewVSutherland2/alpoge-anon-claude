@@ -5,7 +5,7 @@ namespace Arithmetic.FunctionFieldValuations.ResidueFieldIsLocalRingTheory
 open Module IsLocalRing
 open scoped Classical
 
-theorem countImpl {k M V : Type} [Field k] [AddCommGroup M] [Module k M] [FiniteDimensional k M]
+theorem finrank_comap_add_finrank {k M V : Type} [Field k] [AddCommGroup M] [Module k M] [FiniteDimensional k M]
     [AddCommGroup V] [Module k V] [FiniteDimensional k V] (e : M →ₗ[k] V) (C : Submodule k V)
     (hC : LinearMap.range e ⊔ C = ⊤) :
     finrank k (C.comap e) + finrank k V = finrank k M + finrank k C := by

@@ -24,7 +24,7 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
   natAbsEqMul_2 := S.natAbsEqMul_2
   antisymmInvSmulSmulEq := S.antisymmInvSmulSmulEq
   lowerSemicontinuousInProof := S.lowerSemicontinuousInProof
-  bdd := S.isBoundedAtImInftyGtModularForm
+  bdd := S.integerStepWithin
   clip := S.inlConditionLeDist
   hClipMemBdd a x := S.filterMemLam a x.1 x.2
   repLeastLe := S.repLeastLe

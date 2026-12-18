@@ -83,7 +83,7 @@ theorem distLeCard_10 (s : ZMod p) :
   have on := smulMeasurableRealToNNReal hγ (onePointZMod_26 p).card
   have off := indicatorMeasurableSetSingleton hγ
   have size : 0 ≤ η * l := mul_nonneg h.eta_pos.le (by linarith [h.two_le_l])
-  have finsuppStrictBound : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
+  have argumentInProof_399 : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
   have isOpenMemTarget : ∀ μ, |(μ - lo η l) * windowIndicator η l μ| ≤ η * l * windowIndicator η l μ := fun μ => by
     by_cases hw : μ ∈ window η l
     · rw [indicatorBaseEqOne hw, NNReal.coe_one, mul_one, mul_one, abs_of_nonneg (sub_nonneg.2 hw.1.le)]
@@ -105,7 +105,7 @@ theorem distLeCard_10 (s : ZMod p) :
   rw [aevalIdentityEqCard hγ 1 _ (fun μ _ => (coneAckMembershipNe μ).1)]
   refine (distIdentity_33 O.Z ind on off (hγ.add hγ) hγ).trans_le
     ((add_le_add (pow_le_pow_left₀ dist_nonneg b₀ 2) (pow_le_pow_left₀ dist_nonneg b₁ 2)).trans_eq ?_)
-  rw [mul_pow, Real.sq_sqrt finsuppStrictBound]
+  rw [mul_pow, Real.sq_sqrt argumentInProof_399]
   ring
 
 theorem toNNRealDist_2 (hq : O.Lift (lo η l).toNNReal ((lo η l).toNNReal • windowIndicator η l) q) (s : ZMod p) :

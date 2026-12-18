@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ArithmeticDegree.MonotoneLePow
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.NegLeNegIffLeInvMulIffTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NegLeNegIffLeInvMulIffTheory
 
 theorem powBoundInProof_477 {T : ℝ} (coefficientNormInProof : 1 ≤ T) {hDepthLe_9 matrixIdentityToLieHom realInProof_150 : ℕ} (hd : 1 ≤ matrixIdentityToLieHom) (h : hDepthLe_9 * (3 * matrixIdentityToLieHom) ≤ realInProof_150) :
     T ^ (-((realInProof_150 : ℝ) / (3 * (matrixIdentityToLieHom : ℝ)))) ≤ (T ^ hDepthLe_9)⁻¹ := by
@@ -75,7 +75,7 @@ theorem logBound_586 {m0 v q T r ℓ : ℝ} {k a : ℕ} (hm0 : 1 ≤ m0) (hv0Imp
     rw [Real.log_mul (mul_ne_zero hPowEqOnePow (pow_pos hT0Impl _).ne') hrp.ne', Real.log_mul hPowEqOnePow (pow_pos hT0Impl _).ne',
       Real.log_pow, Real.log_rpow hq]
     push_cast; ring
-  have differentiableOnEqExp := (Real.log_le_log hpos hle).trans_eq hR
+  have argumentInProof_397 := (Real.log_le_log hpos hle).trans_eq hR
   have hValueNonneg_25 : 0 ≤ ℓ := (Real.log_nonneg (by linarith)).trans h8Impl
   have hcTImpl : (2 * a : ℝ) * Real.log T ≤ (2 * a) * ℓ := mul_le_mul_of_nonneg_left hT (by positivity)
   linarith
@@ -209,4 +209,4 @@ theorem logLePow_42 {N A Z X ℓ m d lq M : ℝ} {a : ℕ} (hN : 0 < N) (hA : 0 
     (div_le_self (mul_nonneg (by linarith) hLqNonneg) hd).trans (mul_le_mul_of_nonneg_left hlq (by linarith))
   exact logLePow_4 hN hA hZImpl hX hNX h2 hLogLeAdd_6 (by linarith) hℓ hm
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.NegLeNegIffLeInvMulIffTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NegLeNegIffLeInvMulIffTheory

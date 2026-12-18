@@ -82,16 +82,16 @@ theorem analyticAtEqPow_2 (g : ℂ → ℂ) (hg : AnalyticAt ℂ g 0) (h0 : g 0 
   · refine ⟨fun _ => 0, analyticAt_const, rfl, ?_⟩
     filter_upwards [hT.eventually hz] with s hs
     rw [hs, zero_pow hk]
-  · obtain ⟨j, w, hw, hw0, hEvalEqZero⟩ := hg.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hz
+  · obtain ⟨j, w, hw, hw0, argumentInProof_411⟩ := hg.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hz
     have hj : j ≠ 0 := by
       rintro rfl
-      have h1 := hEvalEqZero.self_of_nhds
+      have h1 := argumentInProof_411.self_of_nhds
       rw [h0, sub_zero, pow_zero, one_smul] at h1
       exact hw0 h1.symm
     obtain ⟨r, hr, -, hrk⟩ := sIdentity_4 _ (analyticAtGtPow_4 w hw k hk)
       (by simpa [zero_pow hk] using hw0) k hk
     refine ⟨fun s => s ^ j * r s, (analyticAt_id.pow j).mul hr, by simp [hj], ?_⟩
-    filter_upwards [hT.eventually hEvalEqZero] with s hs
+    filter_upwards [hT.eventually argumentInProof_411] with s hs
     rw [hs, mul_pow, hrk s]
     simp only [sub_zero, smul_eq_mul]
     ring

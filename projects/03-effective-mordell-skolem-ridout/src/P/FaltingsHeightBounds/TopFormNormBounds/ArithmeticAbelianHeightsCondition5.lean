@@ -60,7 +60,7 @@ private theorem valuationLtOne_196 (O : ValuationSubring K) {x : K} (hx : x ≠ 
 
 private theorem oMembership_41 (O : ValuationSubring K) {l k : ℕ} (hl : l.Prime)
     (relfinrankInProof_2 : (l : K)⁻¹ ∉ O) (hk : ¬ l ∣ k) : (k : K)⁻¹ ∈ O := by
-  have hAlgebraMapNeZero : (l : K) ≠ 0 := by
+  have argumentInProof_405 : (l : K) ≠ 0 := by
     rintro h
     rw [h, inv_zero] at relfinrankInProof_2
     exact relfinrankInProof_2 O.zero_mem
@@ -69,7 +69,7 @@ private theorem oMembership_41 (O : ValuationSubring K) {l k : ℕ} (hl : l.Prim
     rintro h
     rw [h, inv_zero] at hValuationIdentity_9
     exact hValuationIdentity_9 O.zero_mem
-  have hvl := valuationLtOne_196 O hAlgebraMapNeZero relfinrankInProof_2
+  have hvl := valuationLtOne_196 O argumentInProof_405 relfinrankInProof_2
   have zMod_270 := valuationLtOne_196 O hk0Impl hValuationIdentity_9
   have hcop : IsCoprime (k : ℤ) (l : ℤ) := by
     rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_natCast_natCast]
@@ -175,7 +175,7 @@ end Helpers
 
 theorem hOMembership_2 : ArithmeticAbelianHeightsCondition_429 := by
   intro hP L' K _ _ _ _ l c hl F M O hFLeM_2 isDiscreteValuationRingComap_4 henselianLocalRingComap hdegImpl hValuationEqBy_7 relfinrankInProof_2 D hDF hclosedInProof_2 hF u huM hUMemO _
-  obtain ⟨h, ω, ϖ, w, π, e, _, hh, hAddIdentity_23, oneLeExpExp, hd0Impl, aevalDerivative_7, hOMembership, hValueNeZero, hWithZeroIdentity_5, he, hϖ, hwO, hw, hM⟩ :=
+  obtain ⟨h, ω, ϖ, w, π, e, _, hh, hAddIdentity_23, oneLeExpExp, hd0Impl, aevalDerivative_7, hOMembership, argumentInProof_428, hWithZeroIdentity_5, he, hϖ, hwO, hw, hM⟩ :=
     hP L' K l hl F M O hFLeM_2 isDiscreteValuationRingComap_4 henselianLocalRingComap hdegImpl hValuationEqBy_7 relfinrankInProof_2
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap L' K).injective
   set t : K := (l : K) ^ c
@@ -195,7 +195,7 @@ theorem hOMembership_2 : ArithmeticAbelianHeightsCondition_429 := by
     have he0 : e ≠ 0 := by
       rintro rfl
       exact he (dvd_zero l)
-    have hK0Membership : (π : K) ≠ 0 := fun h0 => hValueNeZero (Subtype.val_injective h0)
+    have hK0Membership : (π : K) ≠ 0 := fun h0 => argumentInProof_428 (Subtype.val_injective h0)
     have hw0 : w ≠ 0 := by
       rintro rfl
       rw [mul_zero] at hϖ

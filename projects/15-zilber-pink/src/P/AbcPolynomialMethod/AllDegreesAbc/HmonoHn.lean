@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 theorem arithmeticAllDegreesForm_29 (h : NumberFieldInfinitePlaceCondition) : NumberFieldInfinitePlaceCondition_31 :=
   fun F _ _ a u hu => h F a u hu
@@ -19,7 +19,7 @@ theorem hmonoHn (hT : NumberFieldLogCondition) (hR : NumberFieldInfinitePlaceCon
   classical
   obtain ⟨-, hmono, hgeImpl, -, -⟩ := hT F
   obtain ⟨hι', hκ', -, hn', hs', hkkImpl, hk1Impl⟩ :=
-    Arithmetic.E.ConstantHAbcStatementCondition.cardCondition ι κ Unit n s k hι hκ (by simp only [Fintype.card_unit]; omega) hn hnk hs
+    Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.cardCondition ι κ Unit n s k hι hκ (by simp only [Fintype.card_unit]; omega) hn hnk hs
   have hBle : B (traceEqMul k) + 1 ≤ E.constantH B k := by
     unfold E.constantH traceEqMul
     have hA1 : 1 ≤ 10 ^ 4 * k ^ 8 := Nat.one_le_iff_ne_zero.2 (by positivity)
@@ -51,7 +51,7 @@ theorem hmonoHn (hT : NumberFieldLogCondition) (hR : NumberFieldInfinitePlaceCon
   have hInjectiveEqRingHom : ∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4 := fun l => ⟨inlInProof_57 l, (hz l).2⟩
   obtain ⟨hrel, hConstantHHJ⟩ := lastInProof_6 F ι κ n s k hι hκ hn hnk hs (E.constantH B k) (B (traceEqMul k)) J z ρ u τ q c hIdealEqBy hBle hInjectiveEqRingHom hρ hq
   obtain ⟨p, hp, σ, hpq, hunit, hkp, hkill⟩ := hallImpl (inlInr_19 n k q J z u c) (inlInr_20 n k q J τ z u)
-    (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) ρ u) hadm hrel hConstantHHJ
+    (homogenizedSystem n k τ (supportSup_2 n k τ ρ) ρ u) hadm hrel hConstantHHJ
   obtain ⟨aLePow, hLogBound_46⟩ := hU p q ((Nat.coprime_primes hq hp.out).2 (Ne.symm hpq))
   let z' : ArithmeticCarrier ι Unit s → WittVectorSubfieldCarrier p := fun l => (↑aLePow⁻¹ : WittVectorSubfieldCarrier p) ^ inlInr_20 n k q J τ z u l * σ (inlInr_19 n k q J z u c l)
   have hz' : ∀ l, ((q : ℕ) : WittVectorSubfieldCarrier p) ^ inlInr_20 n k q J τ z u l * z' l = σ (inlInr_19 n k q J z u c l) := by
@@ -59,16 +59,16 @@ theorem hmonoHn (hT : NumberFieldLogCondition) (hR : NumberFieldInfinitePlaceCon
     simp only [z']
     rw [← hLogBound_46, ← mul_assoc, ← mul_pow, Units.mul_inv, one_pow, one_mul]
   have hmapImpl := hzInProof_2 F ι κ n s k τ ρ u (WittVectorSubfieldCarrier p) σ hInjectiveEqRingHom (fun i => (hρ i).1.1)
-  have hK2 : SubmoduleSubfieldSubfieldCondition p n s (traceEqMul k) z' (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) (fun i => MvPolynomial.map σ (ρ i)) u)
+  have hK2 : SubmoduleSubfieldSubfieldCondition p n s (traceEqMul k) z' (homogenizedSystem n k τ (supportSup_2 n k τ ρ) (fun i => MvPolynomial.map σ (ρ i)) u)
       (arithmeticAllDegreesForm_6 s) g (mvPolynomialInProof_70 n k τ u) (inrAevalIff_2 k γ) := by
-    have e : (fun i => MvPolynomial.map σ (relativeLogHeightImpl (s := s) n k τ (supportSup_2 n k τ ρ) ρ u i)) =
-        relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) (fun i => MvPolynomial.map σ (ρ i)) u := funext hmapImpl.1
+    have e : (fun i => MvPolynomial.map σ (homogenizedSystem (s := s) n k τ (supportSup_2 n k τ ρ) ρ u i)) =
+        homogenizedSystem n k τ (supportSup_2 n k τ ρ) (fun i => MvPolynomial.map σ (ρ i)) u := funext hmapImpl.1
     rw [← e]
     exact hkill z' hz'
   have hmt : ((q : ℕ) : WittVectorSubfieldCarrier p) ^ logMvPolynomial n k q J * z' aevalIff_5 = 1 := (hz' aevalIff_5).trans (map_one σ)
   have subgroupInProof_124 := hK ι κ n s k hι hκ hn hnk hs τ γ u g p (fun i => MvPolynomial.map σ (ρ i)) (supportSup_2 n k τ ρ) hInjectiveEqRingHom
     (fun j hj => ⟨(hu j hj).1, (hu j hj).2.2.1, (hplImpl j hj).2.2.2.2.2.2⟩) hmapImpl.2 _ z' hmt hK2
-  have hptImpl : (fun l => (((q : ℕ) : WittVectorSubfieldCarrier p) ^ logMvPolynomial n k q J) ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) = fun l => σ (z l) := by
+  have hptImpl : (fun l => (((q : ℕ) : WittVectorSubfieldCarrier p) ^ logMvPolynomial n k q J) ^ varWeight n k τ l * z' (Sum.inl l)) = fun l => σ (z l) := by
     funext l
     rw [← pow_mul]
     exact hz' (Sum.inl l)

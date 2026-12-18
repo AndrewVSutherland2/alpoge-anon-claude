@@ -60,7 +60,7 @@ theorem nLeB (hQ : Q.PosDef) (h : cᴴ * Q = Q * c') (e : c' *ᵥ c *ᵥ v = 0) 
   have := hQ.dotProduct_mulVec_pos z
   rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec _ cᴴ, h, ← mulVec_mulVec, e] at this
   simp at this
-theorem subEqSubmoduleSystem (hQ : Q.PosDef) (h : cᴴ * Q = Q * c') (k : c * c' = c' * c) :
+theorem eigen_star_and_eigenspan_of_posDef (hQ : Q.PosDef) (h : cᴴ * Q = Q * c') (k : c * c' = c' * c) :
     (∀ (a : ℂ) v, c *ᵥ v = a • v → c' *ᵥ v = star a • v) ∧ matrixInProof_16 c := by
   have h1 : ∀ a : ℂ, (c - a • 1)ᴴ * Q = Q * (c' - star a • 1) := fun a => by simp [sub_mul, mul_sub, h]
   have h2 : ∀ (a : ℂ) v, (c - a • 1) *ᵥ v = 0 → (c' - star a • 1) *ᵥ v = 0 := fun a v e => nLeB hQ (c' := c - a • 1) (by

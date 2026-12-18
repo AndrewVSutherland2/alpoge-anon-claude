@@ -9,37 +9,37 @@ open Arithmetic.V.EffectiveForm
 
 variable {G : ℕ → ℕ} {g i : ℕ} {x y : ℚ}
 
-private theorem monoLeRfl_10 (hG : ValuationCondition G) (hx : NaiveHeightLE (G^[i] g) x) {j : ℕ} (hij : i ≤ j) :
+private theorem monoLeRfl_10 (hG : IsGrowthFunction G) (hx : NaiveHeightLE (G^[i] g) x) {j : ℕ} (hij : i ≤ j) :
     NaiveHeightLE (G^[j] g) x :=
-  hx.mono (hG.powLeSize hij le_rfl)
+  hx.mono (hG.iterate_mono hij le_rfl)
 
-private theorem monoLeRfl_14 (hG : ValuationCondition G) (hx : NaiveHeightLE (G^[i] g) x)
+private theorem monoLeRfl_14 (hG : IsGrowthFunction G) (hx : NaiveHeightLE (G^[i] g) x)
     (hy : NaiveHeightLE (G^[i] g) y) : NaiveHeightLE (G^[i + 1] g) (x * y) :=
-  (hx.mul hy).mono (hG.mulLeMax le_rfl le_rfl)
+  (hx.mul hy).mono (hG.mul_le_iterate_succ le_rfl le_rfl)
 
-private theorem corollariesInProof_373 (hG : ValuationCondition G) (hx : NaiveHeightLE (G^[i] g) x) :
+private theorem corollariesInProof_373 (hG : IsGrowthFunction G) (hx : NaiveHeightLE (G^[i] g) x) :
     NaiveHeightLE (G^[i + 1] g) (x ^ 2) := by
   rw [sq]
   exact monoLeRfl_14 hG hx hx
 
-private theorem monoLeRfl_11 (hG : ValuationCondition G) (hx : NaiveHeightLE (G^[i] g) x)
+private theorem monoLeRfl_11 (hG : IsGrowthFunction G) (hx : NaiveHeightLE (G^[i] g) x)
     (hy : NaiveHeightLE (G^[i] g) y) : NaiveHeightLE (G^[i + 1] g) (x / y) :=
-  (hx.evalLePow hy).mono (hG.mulLeMax le_rfl le_rfl)
+  (hx.evalLePow hy).mono (hG.mul_le_iterate_succ le_rfl le_rfl)
 
-private theorem monoAddMem (hG : ValuationCondition G) (hx : NaiveHeightLE (G^[i] g) x)
+private theorem monoAddMem (hG : IsGrowthFunction G) (hx : NaiveHeightLE (G^[i] g) x)
     (hy : NaiveHeightLE (G^[i] g) y) : NaiveHeightLE (G^[i + 2] g) (x + y) := by
   refine (hx.add hy).mono ?_
-  have h := hG.add_memInProof (hG.mulLeMax (i := i) (b := g) (x := G^[i] g) (y := G^[i] g) le_rfl le_rfl)
-    (hG.mulLeMax (i := i) (b := g) (x := G^[i] g) (y := G^[i] g) le_rfl le_rfl)
+  have h := hG.add_le_iterate_succ (hG.mul_le_iterate_succ (i := i) (b := g) (x := G^[i] g) (y := G^[i] g) le_rfl le_rfl)
+    (hG.mul_le_iterate_succ (i := i) (b := g) (x := G^[i] g) (y := G^[i] g) le_rfl le_rfl)
   rw [mul_assoc, two_mul]
   exact h
 
-private theorem subEqAddNeg_6 (hG : ValuationCondition G) (hx : NaiveHeightLE (G^[i] g) x)
+private theorem subEqAddNeg_6 (hG : IsGrowthFunction G) (hx : NaiveHeightLE (G^[i] g) x)
     (hy : NaiveHeightLE (G^[i] g) y) : NaiveHeightLE (G^[i + 2] g) (x - y) := by
   rw [sub_eq_add_neg]
   exact monoAddMem hG hx hy.existsCharZeroIsAlgClosed
 
-private theorem natCastMono_2 (hG : ValuationCondition G) {n : ℕ} (hn : n ≤ 999) :
+private theorem natCastMono_2 (hG : IsGrowthFunction G) {n : ℕ} (hn : n ≤ 999) :
     NaiveHeightLE (G^[2] g) n :=
   (NaiveHeightLE.natCast n).mono ((by omega : n + 1 ≤ 1000).trans (hG.powBoundInProof_7 g))
 

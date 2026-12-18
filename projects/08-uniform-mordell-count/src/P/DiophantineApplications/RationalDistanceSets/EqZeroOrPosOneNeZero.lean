@@ -220,7 +220,7 @@ theorem eqZeroOrPosOneNeZero : CorollariesCondition_486 := by
   refine ⟨P, hP0, hdegImpl, hvan, fun z => ?_⟩
   have h := hph K P a L z (σ z) hL1Impl hdegImpl hCoeffEqBy_12
   rw [corollariesEq] at h
-  have differentiableOnEqExp : log (((a : ℝ) + 1) ^ 2 * L) = 4 * log ((a : ℝ) + 1) + log 2 + (8 * a + 4) * J := by
+  have argumentInProof_397 : log (((a : ℝ) + 1) ^ 2 * L) = 4 * log ((a : ℝ) + 1) + log 2 + (8 * a + 4) * J := by
     have hUnderIdentity : X ^ (4 * a + 2) = exp (((4 * a + 2 : ℕ) : ℝ) * (2 * J)) := by
       rw [exp_nat_mul, hAlgebraMapEqEval]
     rw [hLdef, hUnderIdentity, log_mul, log_mul, log_mul, log_pow, log_exp]

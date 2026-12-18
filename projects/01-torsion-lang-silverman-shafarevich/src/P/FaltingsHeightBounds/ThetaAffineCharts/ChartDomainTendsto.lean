@@ -20,7 +20,7 @@ private theorem isNoetherianRingInProof_5 (M : ℕ) (τ : Matrix (Fin g) (Fin g)
   refine isNoetherianRing_of_fg ⟨Finset.univ.image (chartDomain_2 M τ b), ?_⟩
   simp [subalgebraChartDomain]
 
-private theorem continuousChartDomain (hθ : MatrixSiegelCondition) {M : ℕ}
+private theorem continuousChartDomain (hθ : ThetaEntireInZ) {M : ℕ}
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) {b : CharZeroDerivationRankGermData g M}
     (a : subalgebraChartDomain M τ b) : Continuous (a : chartDomain M τ b → ℂ) := by
   have hcont : ∀ c : CharZeroDerivationRankGermData g M, Continuous fun z : Fin g → ℂ => expInProof_2 M τ z c :=
@@ -72,7 +72,7 @@ private theorem mulIdentity_1085 {A : Type*} [CommRing A] (p : Ideal A)
   · exact u.2 hu
   · exact w.2 hw'
 
-theorem chartDomainTendsto : MatrixSiegelCondition_79 := by
+theorem chartDomainTendsto : AnalyticDivisibilityDescendsToChart := by
   intro hθ g M τ hτ b z₀ matrixInProof_954 s t ⟨H, hH, hEqImpl⟩
   have := isNoetherianRingInProof_5 M τ b
   have hOMembership_3 : (fun z : chartDomain M τ b => (t : chartDomain M τ b → ℂ) z) =O[𝓝 z₀]

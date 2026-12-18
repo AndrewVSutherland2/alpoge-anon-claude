@@ -168,7 +168,7 @@ theorem submoduleSystemEqTop_2 : subInProof_151 b M (⊤ : (submoduleSystem_9 b 
 theorem subtypeSubmoduleIdentityEq_6 (t : Matrix κ ι 𝔽) (A : (submoduleSystem_9 b M).Sub ι) :
     subInProof_151 b M (A.map t) = (subInProof_151 b M A).map (funcGtCardIdentity b t) := Subtype.ext (submoduleIdentity_43 b M t A.1)
 
-theorem comapSubmoduleIdentity_73 (t : Matrix κ ι 𝔽) (B : (submoduleSystem_9 b M).Sub κ) :
+theorem comapIdentity_73 (t : Matrix κ ι 𝔽) (B : (submoduleSystem_9 b M).Sub κ) :
     subInProof_151 b M (B.comap t) = (subInProof_151 b M B).comap (funcGtCardIdentity b t) := Subtype.ext (submoduleIdentity_38 b M t B.1)
 
 theorem submoduleBound_55 [DecidableEq ι] (A : Submodule 𝔽 (ι → LeftMulMatrixCarrier b M)) (a : 𝔽) :
@@ -225,7 +225,7 @@ theorem towGt : SubmoduleSystemRelSubRelMapData_2 (submoduleSystem_9 b M) fun A 
   rel_add h h' := by
     rw [cardRel, cardRel, cardRel, M.rel_add ((iffSubmoduleIff_2 b M).2 h) ((iffSubmoduleIff_2 b M).2 h'),
       mul_add]
-  rel_map t A B := by rw [cardRel, cardRel, subtypeSubmoduleIdentityEq_7, subtypeSubmoduleIdentityEq_6, comapSubmoduleIdentity_73, M.rel_map]
+  rel_map t A B := by rw [cardRel, cardRel, subtypeSubmoduleIdentityEq_7, subtypeSubmoduleIdentityEq_6, comapIdentity_73, M.rel_map]
 
 def submoduleSystemCardRel : MeasuredSubmoduleSystem.{0} 𝔽 := MeasuredSubmoduleSystem.subringLinearMap (submoduleSystem_9 b M) (fun A B => cardRel b M A B) (towGt b M)
 
@@ -270,7 +270,7 @@ def toFunMapSup : BasisBoundedLatticeHomSubActData b M (leftMulMatrixInProof_2 b
       map_bot' := submoduleSystemEqBot_4 b M }
   logLeNatAbs S := cardIdentity_110 b M S
   map t S := subtypeSubmoduleIdentityEq_6 b M t S
-  comap t S := comapSubmoduleIdentity_73 b M t S
+  comap t S := comapIdentity_73 b M t S
   gEqInl S hS := sIdentity_52 b M S hS
 
 end ToRealInvInvNeTopTheory

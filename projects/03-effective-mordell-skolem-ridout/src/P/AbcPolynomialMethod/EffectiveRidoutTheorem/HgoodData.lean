@@ -23,14 +23,14 @@ theorem dataInProof_10 {d : ℕ} {F : MvPolynomial (Fin 2) ℤ} (hF : IsHomogene
   squarefreePull := hF.2
   adjoinMembership_2 := Or.inl ⟨rfl, rfl⟩
 
-theorem oneIdentity_230 : arithmeticRoth_51 1 1 = 1 := by
+theorem oneIdentity_230 : wtReal 1 1 = 1 := by
   funext i
-  fin_cases i <;> simp [arithmeticRoth_51]
+  fin_cases i <;> simp [wtReal]
 
 theorem algMemSubmoduleDep (p : ℕ) [Fact p.Prime] (a b E : ℕ) (Q : WittDerivationOperator.submoduleBinaryPolynomial p) (hQ : WittDerivationOperator.CoeffIsWeightedHomogeneousCondition p a b E Q) :
-    WittDerivationOperator.supIdentity p a b Q ∈ submoduleDep_2 p notAlgebraicIndependent (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_51 a b) ((E : ℝ) / p) := by
+    WittDerivationOperator.supIdentity p a b Q ∈ submoduleDep_2 p notAlgebraicIndependent (ResidueGeometry.PrimeFieldClosure p) (wtReal a b) ((E : ℝ) / p) := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  have hh : (WittDerivationOperator.supIdentity p a b Q).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => arithmeticRoth_51 a b v.1.1 * natDegreeBound p v)
+  have hh : (WittDerivationOperator.supIdentity p a b Q).IsWeightedHomogeneous (fun v : elimInr notAlgebraicIndependent => wtReal a b v.1.1 * natDegreeBound p v)
       ((E : ℝ) / p) := by
     rw [WittDerivationOperator.supIdentity, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_eq_sum_range]
     refine WittDerivationOperator.sumMemIsWeightedHomogeneous_2 _ _ fun j _ => ?_
@@ -47,17 +47,17 @@ theorem algMemSubmoduleDep (p : ℕ) [Fact p.Prime] (a b E : ℕ) (Q : WittDeriv
   exact depIffSupport_2.2 fun m hm => hh (mem_support_iff.1 hm)
 
 theorem grpOverEqAlg (p : ℕ) [Fact p.Prime] :
-    grpOver p (arithmeticRoth_2 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) = X (WittDerivationOperator.comapIffValuation 1 0) ^ p := by
+    grpOver p (pairDep 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) = X (WittDerivationOperator.comapIffValuation 1 0) ^ p := by
   rw [grpOver, aeval_X]
   simp only [aevalIdentity, WittVector.coeff_mk]
-  rw [dif_pos (by norm_num), show arithmeticRoth_2 2 1 - 1 = 1 from rfl, pow_one]
+  rw [dif_pos (by norm_num), show pairDep 2 1 - 1 = 1 from rfl, pow_one]
   rfl
 
 theorem grpOverMemSubmoduleDep_21 (p : ℕ) [Fact p.Prime] (K : ℕ) :
-    grpOver p (arithmeticRoth_2 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K ∈ submoduleDep_2 p (arithmeticRoth_2 2) (ResidueGeometry.PrimeFieldClosure p) 1 (K : ℝ) := by
+    grpOver p (pairDep 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K ∈ submoduleDep_2 p (pairDep 2) (ResidueGeometry.PrimeFieldClosure p) 1 (K : ℝ) := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have h := ((isWeightedHomogeneous_X (ResidueGeometry.PrimeFieldClosure p)
-    (fun v : elimInr (arithmeticRoth_2 2) => (1 : Fin 2 → ℝ) v.1.1 * natDegreeBound p v) (WittDerivationOperator.comapIffValuation 1 0)).pow p).pow K
+    (fun v : elimInr (pairDep 2) => (1 : Fin 2 → ℝ) v.1.1 * natDegreeBound p v) (WittDerivationOperator.comapIffValuation 1 0)).pow p).pow K
   have e : K • (p • ((1 : Fin 2 → ℝ) (WittDerivationOperator.comapIffValuation 1 0).1.1 * natDegreeBound p (WittDerivationOperator.comapIffValuation 1 0))) = (K : ℝ) := by
     have hd : natDegreeBound p (WittDerivationOperator.comapIffValuation 1 0) = (p : ℝ) ^ (0 + 1) / (p : ℝ) ^ 2 := rfl
     rw [hd, nsmul_eq_mul, nsmul_eq_mul, Pi.one_apply, one_mul, zero_add, pow_one]
@@ -117,13 +117,13 @@ theorem hgoodData (h2 : WittDerivationOperator.PrimeZModCondition_18) (hS : Witt
     rw [oneIdentity_230] at hq
     exact mulMemDep_3 (grpOverMemSubmoduleDep_21 p ((d + ν + 2) ^ 3)) hq
   · rw [← Nat.sub_add_cancel hK', pow_add, mul_assoc]
-    have hs : grpOver p (arithmeticRoth_2 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K' * WittDerivationOperator.supIdentity p 1 1 Q =
+    have hs : grpOver p (pairDep 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K' * WittDerivationOperator.supIdentity p 1 1 Q =
         ∑ j ∈ Finset.range (ν + 1), (wittVectorSubfield_2 p 2 F).coeff 0 ^ (p * (ν - j)) * (wittVectorSubfield_2 p 2 F).coeff 1 ^ j * A j :=
       hsum
     rw [hs]
     refine Ideal.mul_mem_left _ _ (Ideal.sum_mem _ fun j hj => Ideal.mul_mem_right _ _ ?_)
     exact coeffMemDep_10 p (wittVectorSubfield_2 p 2 F) (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj))
-  · have hEqInProof_34 : grpOver p (arithmeticRoth_2 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) = WittDerivationOperator.supIdentity p 1 1 (Polynomial.C (X 1 ^ p)) := by
+  · have hEqInProof_34 : grpOver p (pairDep 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) = WittDerivationOperator.supIdentity p 1 1 (Polynomial.C (X 1 ^ p)) := by
       rw [grpOverEqAlg, WittDerivationOperator.supIdentity, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C]
       show X (WittDerivationOperator.comapIffValuation 1 0) ^ p = WittDerivationOperator.lo p (X 1 ^ p)
       rw [map_pow, WittDerivationOperator.lo, rename_X]

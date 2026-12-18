@@ -200,7 +200,7 @@ theorem submoduleMatrixLeLam (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2
       dist w (projFixedByStabilizer B.X w) ≤ s.tiImpl c ∧
       radius w ≤ 3 * radius z + 2 * s.lam * √(Real.log q + Real.log q') + 20 ∧ EvalGtNcardCondition (s.tiImpl c) fun p =>
         let e := 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20
-        let u := countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
+        let u := boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
         dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e ∧ radius (polynomialIff u) ≤ e ∧
           radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e := by
   obtain ⟨C₁, powEqDet⟩ := Lift.existsSubIffIsRat hA h₀ (c + 4)
@@ -234,10 +234,10 @@ theorem submoduleMatrixLeLam (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2
     (fun v => B.g (toNNRealSubmodule v) • valueNonpos p) 6 ⊞₂ toNNRealSubmodule_3 s.subringMembership s.lam • negCoordinateFiltration (𝒮 p).W B.I) (submoduleSize_4 B.I).1 r₀
     (by linarith) (by linarith)
   obtain ⟨w, r, d, m₃⟩ := proj 𝒮 B.X ((B.g 6)⁻¹ • w₂) _ _
-    (fun p => (B.g 6)⁻¹ • countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))
+    (fun p => (B.g 6)⁻¹ • boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))
     ⟨_, dependsOnCoord _ _⟩ (r₂.g hA _) (by linarith) (by linarith)
-  have m₄ := co 𝒮 w₂ _ _ (fun p => countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) r₂ (by linarith) (by linarith)
-  have hMaxEqLeTrans := co 𝒮 (B.g 6 • w) _ _ (fun p => projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))) (r.g hA _)
+  have m₄ := co 𝒮 w₂ _ _ (fun p => boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) r₂ (by linarith) (by linarith)
+  have hMaxEqLeTrans := co 𝒮 (B.g 6 • w) _ _ (fun p => projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))) (r.g hA _)
     (by linarith) (by linarith)
   have valuationSubringInProof_2 : ∀ (g : mixedRenamingGroup) (u : A.M.F), radius (g • u) = radius u := fun g u => by
     rw [radius, radius, ← _root_.dist_smul g u 0, valueEqZero_4]

@@ -28,24 +28,24 @@ theorem IsAlgebraicCondition_2.mul (h : IsAlgebraicCondition_2 D N α) (h' : IsA
     rw [mulIdentity_4, ← mulVec_mulVec]
     exact h.hom.2 _ (h'.hom.2 y hy)
   · rw [mulIdentity_7, e, e', smul_mul_smul_comm, Nat.cast_mul]
-theorem IsAlgebraicCondition_2.algebraMapIffMul {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : IsAlgebraicCondition_2 D 1 (algebraMapIffMul γ) :=
+theorem IsAlgebraicCondition_2.algebraMapIffMul {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) : IsAlgebraicCondition_2 D 1 (algebraMapIffMul γ) :=
   ⟨⟨idealIdentityIdentity_3 h, fun y hy => (congrFun (TorCondition.matrixEqArithmeticAction γ) y).symm ▸ TorCondition.aevalMemO h hy⟩, (isUnit_det_of_right_inverse (idealIdentityIdentity (R := ℚ) γ).1).ne_zero,
     one_pos, γ.1, by rw [Nat.cast_one, one_smul]; rfl⟩
-theorem IsAlgebraicCondition_2.totalDegreeIffEval (h : IsAlgebraicCondition_2 D N α) : MvPolynomialIsHomogeneousCondition_2 ((isKillingDistinct D.L ℤ).det.natAbs ^ 2 * N) α := by
+theorem IsAlgebraicCondition_2.totalDegreeIffEval (h : IsAlgebraicCondition_2 D N α) : MvPolynomialIsHomogeneousCondition_2 ((killingMatrix D.L ℤ).det.natAbs ^ 2 * N) α := by
   obtain ⟨a, A, e⟩ := h.int
-  have mvPolynomialInProof : ((isKillingDistinct D.L ℤ).det : ℚ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℚ) D.mem)
+  have mvPolynomialInProof : ((killingMatrix D.L ℤ).det : ℚ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℚ) D.mem)
   have logDetEqMax : ∀ (k : ℤ) (M : FlipCondition D.n ℤ), isAlgebraicIff (k • M) = (k : ℚ) • isAlgebraicIff M := fun k M => Matrix.ext fun i j => Int.cast_mul _ _
   have u := mul_nonsing_inv α h.det.isUnit
-  have k1Impl : αᵀ * isAlgebraicIff (isKillingDistinct D.L ℤ) = isAlgebraicIff (isKillingDistinct D.L ℤ) * α⁻¹ := by
-    have : αᵀ * isAlgebraicIff (isKillingDistinct D.L ℤ) * α = isAlgebraicIff (isKillingDistinct D.L ℤ) := MvPolynomialIsHomogeneousCondition.isKillingDistinct h.hom.1 u
+  have k1Impl : αᵀ * isAlgebraicIff (killingMatrix D.L ℤ) = isAlgebraicIff (killingMatrix D.L ℤ) * α⁻¹ := by
+    have : αᵀ * isAlgebraicIff (killingMatrix D.L ℤ) * α = isAlgebraicIff (killingMatrix D.L ℤ) := MvPolynomialIsHomogeneousCondition.isKillingDistinct h.hom.1 u
     rw [← mul_one (αᵀ * _), ← u, ← mul_assoc, this]
-  have k2Impl : isAlgebraicIff (isKillingDistinct D.L ℤ).adjugate * isAlgebraicIff (isKillingDistinct D.L ℤ) = ((isKillingDistinct D.L ℤ).det : ℚ) • 1 := by
+  have k2Impl : isAlgebraicIff (killingMatrix D.L ℤ).adjugate * isAlgebraicIff (killingMatrix D.L ℤ) = ((killingMatrix D.L ℤ).det : ℚ) • 1 := by
     rw [← mulIdentity_7, adjugate_mul, logDetEqMax]; exact congrArg _ (Matrix.map_one _ Int.cast_zero Int.cast_one)
   have k3 : isAlgebraicIff Aᵀ = (N : ℚ) • αᵀ := congrArg transpose e
-  have c : (((isKillingDistinct D.L ℤ).det.natAbs ^ 2 * N : ℕ) : ℚ) = (isKillingDistinct D.L ℤ).det * ((isKillingDistinct D.L ℤ).det * N) := by
+  have c : (((killingMatrix D.L ℤ).det.natAbs ^ 2 * N : ℕ) : ℚ) = (killingMatrix D.L ℤ).det * ((killingMatrix D.L ℤ).det * N) := by
     rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_natAbs, Int.cast_abs, sq_abs, sq, mul_assoc]
-  refine ⟨mul_pos (pow_pos (Int.natAbs_pos.2 (Int.cast_ne_zero.1 mvPolynomialInProof)) 2) a, h.det, (isKillingDistinct D.L ℤ).det • (isKillingDistinct D.L ℤ).det • A,
-    (isKillingDistinct D.L ℤ).det • ((isKillingDistinct D.L ℤ).adjugate * (Aᵀ * isKillingDistinct D.L ℤ)), ?_, ?_⟩
+  refine ⟨mul_pos (pow_pos (Int.natAbs_pos.2 (Int.cast_ne_zero.1 mvPolynomialInProof)) 2) a, h.det, (killingMatrix D.L ℤ).det • (killingMatrix D.L ℤ).det • A,
+    (killingMatrix D.L ℤ).det • ((killingMatrix D.L ℤ).adjugate * (Aᵀ * killingMatrix D.L ℤ)), ?_, ?_⟩
   · rw [logDetEqMax, logDetEqMax, e, c, mul_smul, mul_smul]
   · rw [logDetEqMax, mulIdentity_7, mulIdentity_7, k3, smul_mul_assoc, k1Impl, mul_smul_comm, ← mul_assoc, k2Impl, smul_mul_assoc, one_mul, c, mul_smul, mul_smul,
       smul_comm (N : ℚ)]

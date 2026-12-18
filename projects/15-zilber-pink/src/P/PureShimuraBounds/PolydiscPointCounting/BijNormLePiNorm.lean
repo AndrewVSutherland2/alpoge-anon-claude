@@ -13,7 +13,7 @@ variable {D : Dt} (K : GaloisActionOnPoints.HasDerivAtCondition D) {M b r : ℕ}
 def Wf : MatrixMvPolynomialCondition D.n ℝ → ℂ := AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData fun i x => θ x (J i)
 def psImpl (y : MatrixMvPolynomialCondition D.n ℝ) : V (r + 1) := Fin.cons (θ y (J 0) ^ (k * (K.N + 1) + 1) / Wf K θ J y ^ k) fun i => θ y i / θ y (J 0)
 def relIndexIdentity (y : MatrixMvPolynomialCondition D.n ℝ) : ℂ := θ y (J 0) * Wf K θ J y ^ k
-def sumIffAeval (i : Fin K.N) (v : Fin K.N → ℂ) : ℂ := θ (K.pt v) (J i.succ) / θ (K.pt v) (J 0)
+def affineCoord (i : Fin K.N) (v : Fin K.N → ℂ) : ℂ := θ (K.pt v) (J i.succ) / θ (K.pt v) (J 0)
 def matrixLog (b : ℕ) (y : MatrixMvPolynomialCondition D.n ℝ) : ℝ := b * (1 + (‖y‖ + ‖psImpl K k θ J y‖))
 theorem submoduleResidueField.pow {N m e : ℕ} {s : mvPolynomialInProof_2 N} {F : (Fin N → ℂ) → ℂ} (a : submoduleResidueField s m e F) (j : ℕ) : submoduleResidueField s m (e + j) fun v => F v ^ j := by
   simpa using submoduleResidueField.inlMemInr (Finset.range j) a.1 fun _ => a
@@ -31,12 +31,12 @@ theorem expBound_3 : K.N ≤ D.n := by
   rw [K.differentiableOnIdentity.1, rank_one, Fintype.card_fin] at this
   exact this.trans (rank_le_width _)
 variable {k θ}
-theorem isDedekindDomainNeIsIntegral (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (hb : 16 ≤ b) (n : D.n ≤ b) (matrixValuationSubring : matrixInProof_61 D K b) (cardFactorial : k + 1 ≤ b) (isHomogeneousIdentity : ∀ i, (θ · i) ∈ D.castGtDet)
+theorem exists_polydiscCountingData (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (hb : 16 ≤ b) (n : D.n ≤ b) (matrixValuationSubring : matrixInProof_61 D K b) (cardFactorial : k + 1 ≤ b) (isHomogeneousIdentity : ∀ i, (θ · i) ∈ D.castGtDet)
     (weightInProof : Wf K θ J ∈ D.castGtDet) (nu : ∀ y ∈ D.X, ‖θ y‖ ≤ finrankEqSubmodule b ‖y‖ ∧ 1 ≤ finrankEqSubmodule b ‖y‖ * ‖θ y‖) : ∃ s : mvPolynomialInProof_2 K.N, s.b = b + 1 ∧
       (∀ F, F ∈ s.𝓗 ↔ (fun y => F (K.cd y)) ∈ D.castGtDet) ∧ s.U = {v ∈ K.Ω | relIndexIdentity K (k + 1) θ J (K.pt v) ≠ 0} ∧ s.Z = s.U ∧
       (∀ v, s.h v = relIndexIdentity K (k + 1) θ J (K.pt v) ∧ s.X v = (matrixLog K (k + 1) θ J b (K.pt v) ^ (b + 1)) ^ 2 ^ (3 * b + 3)) ∧
-      (∀ p, submoduleResidueField s 3 0 (· p)) ∧ (∀ i, submoduleResidueField s 3 2 (sumIffAeval K θ J i)) ∧ (∀ v ∈ s.U, (arithmeticEqMvPolynomial (sumIffAeval K θ J) v).det ≠ 0) ∧
-        submoduleResidueField s 3 (4 * s.b) fun v => (arithmeticEqMvPolynomial (sumIffAeval K θ J) v).det⁻¹ := by
+      (∀ p, submoduleResidueField s 3 0 (· p)) ∧ (∀ i, submoduleResidueField s 3 2 (affineCoord K θ J i)) ∧ (∀ v ∈ s.U, (arithmeticEqMvPolynomial (affineCoord K θ J) v).det ≠ 0) ∧
+        submoduleResidueField s 3 (4 * s.b) fun v => (arithmeticEqMvPolynomial (affineCoord K θ J) v).det⁻¹ := by
   obtain ⟨𝓗, h1, h2, h3, h4⟩ := minpolyIdentity D K.toMatrixIsOpenConvexIsConnectedData
   have N := (expBound_3 K).trans n
   have mem : ∀ f ∈ D.castGtDet, (fun v => f (K.pt v)) ∈ 𝓗 := fun f m => (h1 _).2 (powGtMem m fun y hy => by rw [(K.bij.2 y hy).2.1])
@@ -107,7 +107,7 @@ theorem isDedekindDomainNeIsIntegral (minpolyIdentity : MonodromyFramework.CharZ
   have IsOpenConvexCondition := locInProof_21 hF a lo (mem _ weightInProof) (W.mono le_rfl (by omega))
   have InlIdentityReprCondition := locInProof_21 hF a lo (pow_mem (mem _ weightInProof) (k + 1)) ((W.pow (k + 1)).mono le_rfl (by omega))
   have hi := submoduleEqZ_2 hF a lo
-  have disjointCen : ∀ v ∈ (detLog hF a lo).U, Wf K θ J (K.pt v) = θ (K.pt v) (J 0) ^ (K.N + 1) * (arithmeticEqMvPolynomial (sumIffAeval K θ J) v).det := fun v hvImpl =>
+  have disjointCen : ∀ v ∈ (detLog hF a lo).U, Wf K θ J (K.pt v) = θ (K.pt v) (J 0) ^ (K.N + 1) * (arithmeticEqMvPolynomial (affineCoord K θ J) v).det := fun v hvImpl =>
     (mvPolynomialAddBound v hvImpl.1).trans (MonodromyFramework.fderivIdentity_15 (analyticAtGtPolynomial _ (mem _ (isHomogeneousIdentity (J 0))) v hvImpl.1) (fun i => analyticAtGtPolynomial _ (mem _ (isHomogeneousIdentity (J i.succ))) v hvImpl.1)
       (left_ne_zero_of_mul hvImpl.2) rfl fun _ => rfl)
   have nz : ∀ v ∈ (detLog hF a lo).U, θ (K.pt v) (J 0) ≠ 0 ∧ Wf K θ J (K.pt v) ≠ 0 := fun v hvImpl =>
@@ -116,7 +116,7 @@ theorem isDedekindDomainNeIsIntegral (minpolyIdentity : MonodromyFramework.CharZ
     fun i => (((T2Impl (J i.succ)).mul InlIdentityReprCondition).mul hi).congr fun v hvImpl => ?_, fun v hvImpl => right_ne_zero_of_mul (disjointCen v hvImpl ▸ (nz v hvImpl).2),
     (((((T2Impl (J 0)).pow (K.N + 2)).mul (IsOpenConvexCondition.pow k)).mul hi).mono le_rfl (by show _ ≤ 4 * (b + 1); omega)).congr fun v hvImpl => ?_⟩
   · obtain ⟨n0, n1⟩ := nz v hvImpl
-    simp only [sumIffAeval, relIndexIdentity, Pi.pow_apply]; field_simp
+    simp only [affineCoord, relIndexIdentity, Pi.pow_apply]; field_simp
   · obtain ⟨n0, n1⟩ := nz v hvImpl
     have := disjointCen v hvImpl
     refine inv_eq_of_mul_eq_one_right ?_

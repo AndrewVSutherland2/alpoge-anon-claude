@@ -1,9 +1,9 @@
 module
-public import P.Framework.DyadicCycleBound.SortingByKeys.PostCarrier
+public import P.Framework.DyadicCycleBound.SortingByKeys.ShiftedSortRouting
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -61,7 +61,7 @@ lemma ValuationConditionInlCondition.rename [Fintype P'] [Fintype C] [Fintype Kv
 
 private def renameEqCoeff (ε : tupleInProof_2 ↪ I × Kv) (i : I) (y : (J × Fin b ⊕ (J ⊕ P) × tupleInProof_2) ⊕ P × Option (Fin b) → F) :
     (J ⊕ P) × (Option (Fin b) ⊕ Kv) → F
-  | (.inl j, .inl t) => arithmeticActionImpl (fun k => y (.inl (.inl (j, k)))) t
+  | (.inl j, .inl t) => optionElimOne (fun k => y (.inl (.inl (j, k)))) t
   | (.inr p, .inl t) => y (.inr (p, t))
   | (a, .inr v) => Function.extend ε (fun w => y (.inl (.inr (a, w)))) 0 (i, v)
 
@@ -78,11 +78,11 @@ private lemma compGt [Nonempty P] (ε : tupleInProof_2 ↪ I × Kv) (i : I) (c :
 lemma ValuationConditionInlCondition.valuationConditionGt_2 [Fintype P] [Nonempty P] [Fintype I] [Nonempty I] {ValuationCondition : (zMod T × J → Option (Fin b) → F) → Prop}
     {Ψ : (zMod T × J → Option (Fin b) → F) → zMod T × J → Option (zMod T × P)} (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ)
     (ε : tupleInProof_2 ↪ I × Kv) : subalgebraInProof_7 (card P * (b + 1) + card I * s) fun x : zMod T → J × Fin b ⊕ (J ⊕ P) × tupleInProof_2 → F =>
-      adjoinEqTop (ValuationCondition (fun o => arithmeticActionImpl fun t => x o.1 (.inl (o.2, t))) ∧ ∀ g p v, x g (.inr (.inr p, v)) =
-        valuationStrictBound (Ψ fun o => arithmeticActionImpl fun t => x o.1 (.inl (o.2, t))) (fun o => x o.1 (.inr (.inl o.2, v))) (g, p)) := by
+      adjoinEqTop (ValuationCondition (fun o => optionElimOne fun t => x o.1 (.inl (o.2, t))) ∧ ∀ g p v, x g (.inr (.inr p, v)) =
+        valuationStrictBound (Ψ fun o => optionElimOne fun t => x o.1 (.inl (o.2, t))) (fun o => x o.1 (.inr (.inl o.2, v))) (g, p)) := by
   have hallImpl := cardGt_8 (I := I) fun i => matrixInProof_12.comp (f := renameEqCoeff ε i) h (compGt ε i)
-  refine submoduleArg (cardGt_7 hallImpl (fun x g pt => valuationStrictBound (Ψ fun o => arithmeticActionImpl fun t => x o.1 (.inl (o.2, t)))
-    (fun o => arithmeticActionImpl (fun t => x o.1 (.inl (o.2, t))) pt.2) (g, pt.1)) fun x bbImpl => ?_) (by simp) fun _ => rfl
+  refine submoduleArg (cardGt_7 hallImpl (fun x g pt => valuationStrictBound (Ψ fun o => optionElimOne fun t => x o.1 (.inl (o.2, t)))
+    (fun o => optionElimOne (fun t => x o.1 (.inl (o.2, t))) pt.2) (g, pt.1)) fun x bbImpl => ?_) (by simp) fun _ => rfl
   simp only [renameEqCoeff, Sum.elim_inl, Sum.elim_inr]
   constructor
   · intro H
@@ -100,7 +100,7 @@ lemma ValuationConditionInlCondition.valuationConditionGt_2 [Fintype P] [Nonempt
       · simp [Function.extend_apply' _ _ _ hu, existsMatrixFull]
 
 lemma pEqInl {J' : Type} [Fintype J'] {R : ℕ} (h : 3 * card J' ≤ R) :
-    ∃ ρ : PostCarrier J J' ↪ J ⊕ Fin R, ∀ p s, ρ p = .inl s → p = .inl (.inl (.inl s)) := by
+    ∃ ρ : SumThreeCopies J J' ↪ J ⊕ Fin R, ∀ p s, ρ p = .inl s → p = .inl (.inl (.inl s)) := by
   have e : (J' ⊕ J') ⊕ J' ↪ Fin R :=
     (Fintype.equivFin _).toEmbedding.trans (Fin.castLEEmb (by simp [Fintype.card_sum]; omega))
   refine ⟨(((Equiv.sumAssoc J J' J').sumCongr (Equiv.refl J')).trans (Equiv.sumAssoc _ _ _)).toEmbedding.trans
@@ -154,9 +154,9 @@ theorem existsLogInjective {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ 
   obtain ⟨ρ, hρ⟩ := pEqInl (J := Fin B × Fin π) hR3
   let d : zMod T × (Fin B × Fin π ⊕ Fin R) := (0, .inr ⟨0, hR⟩)
   let ψ : (zMod T × Fin B × Fin π → Fin b → F) → zMod T × Fin B × Fin π → zMod T × (Fin B × Fin π ⊕ Fin R) :=
-    fun k o => (rename ρ (Ψ fun o => arithmeticActionImpl (k o)) o).getD d
+    fun k o => (rename ρ (Ψ fun o => optionElimOne (k o)) o).getD d
   have hsome : ∀ k : zMod T × Fin B × Fin π → Fin b → F, (∀ γ : Fin B, #{o | normedFieldEqNorm (k o) = γ} ≤ (π + 1) * 2 ^ T) →
-      (∀ o, normedFieldEqNorm (k o) < B) → ∀ o, rename ρ (Ψ fun o => arithmeticActionImpl (k o)) o = some (ψ k o) := by
+      (∀ o, normedFieldEqNorm (k o) < B) → ∀ o, rename ρ (Ψ fun o => optionElimOne (k o)) o = some (ψ k o) := by
     intro k h1 h2 o
     obtain ⟨a, ha⟩ := Option.ne_none_iff_exists'.mp ((hk k h1 h2).2.2.1 o)
     simp [ψ, rename, ha]
@@ -181,11 +181,11 @@ theorem existsLogInjective {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ 
       simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_option]
       exact cardLePow h8Impl hbw hq2Impl hLe_49
     · have hk' := hk (fun o t => x o.1 (.inl (o.2, t))) h1 h2
-      have algebraMapInProof_147 : ∀ (u : zMod T × Fin B × Fin π → F) gp, valuationStrictBound (rename ρ (Ψ fun o => arithmeticActionImpl fun t => x o.1 (.inl (o.2, t)))) u gp
+      have algebraMapInProof_147 : ∀ (u : zMod T × Fin B × Fin π → F) gp, valuationStrictBound (rename ρ (Ψ fun o => optionElimOne fun t => x o.1 (.inl (o.2, t)))) u gp
           = existsMatrixFull (fun _ => 1) (ψ fun o t => x o.1 (.inl (o.2, t))) u gp := fun u gp =>
         getDIdentity_7 (fun o => by rw [hsome _ h1 h2 o]; simp) d u gp
       simp only [algebraMapInProof_147]
       exact congrArg adjoinEqTop (propext (and_iff_right hk'.1))
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

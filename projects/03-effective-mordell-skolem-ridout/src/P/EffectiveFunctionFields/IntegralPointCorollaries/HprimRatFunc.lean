@@ -23,8 +23,8 @@ private theorem irreducibleIsPrimitive {k : Type*} [Field k] {n : ℕ} {φ : k[X
   have hprim : (C (C m) * X ^ n - C φ : k[X][X]).IsPrimitive := by
     intro r hr
     exact isUnit_of_dvd_unit (hlead ▸ (C_dvd_iff_dvd_coeff _ _).1 hr _) hunit
-  have hConstantCoeffEqZero : φ ≠ 0 := ne_zero_of_natDegree_gt hd
-  obtain ⟨p, hp, hHomogeneousIdentity_2⟩ := WfDvdMonoid.exists_irreducible_factor (not_isUnit_of_natDegree_pos φ hd) hConstantCoeffEqZero
+  have argumentInProof_407 : φ ≠ 0 := ne_zero_of_natDegree_gt hd
+  obtain ⟨p, hp, hHomogeneousIdentity_2⟩ := WfDvdMonoid.exists_irreducible_factor (not_isUnit_of_natDegree_pos φ hd) argumentInProof_407
   have hP : (Ideal.span {p}).IsPrime := (Ideal.span_singleton_prime hp.ne_zero).2 hp.prime
   refine ⟨IsEisensteinAt.irreducible ⟨?_, ?_, ?_⟩ hP hprim (by rw [hdegImpl]; exact hn), hprim⟩
   · rw [hlead, Ideal.mem_span_singleton]

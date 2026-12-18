@@ -11,7 +11,7 @@ def canonicalHeightsCanonicalHeights_19 := valuationLePow fun h : MixedShimura.S
 def submonoidSubgroupSubalgebra_2 (c₀ : ℕ) (d : Type) [Fintype d] := valuationLePow fun h : MixedShimura.R.IdealMvPolynomialCondition_8 => h D c₀ d
 def ValuationConditionCondition_3 := valuationLePow fun h : MixedShimura.NumberFieldSubalgebraCondition_4 S => h D
 variable {D} (C : D.BaseBaseIsAlgebraicYData) (ζ : ℂ)
-def canonicalHeights_34 (m n : ℕ) := valuationLePow fun h : MixedShimura.R.CanonicalHeightsImpl ∧ IsIntegralSubgroupCondition C ζ ∧ H.SubalgebraSubIffCondition C => h.1 D C ζ h.2.1 m n h.2.2
+def canonicalHeights_34 (m n : ℕ) := valuationLePow fun h : MixedShimura.R.SpecialOrFewDegenerateConjugates ∧ IsIntegralSubgroupCondition C ζ ∧ H.SubalgebraSubIffCondition C => h.1 D C ζ h.2.1 m n h.2.2
 def eqnInProof_3 (m₀ m c₁ : ℕ) := valuationLePow fun h : MixedShimura.R.SubringNumberFieldCondition ∧ IsIntegralSubgroupCondition C ζ ∧ H.SubalgebraSubIffCondition C ∧ H.CanonicalHeightsCondition_2 C ζ m₀ ∧ ExpSymCharZeroCondition C =>
   h.1 D C ζ h.2.1 m₀ m c₁ h.2.2.1 h.2.2.2.1 h.2.2.2.2
 def evalGtCanonicalHeights (t : Bool) (m₀ : ℕ) := evalGt_3 fun h : MixedShimura.R.arithmeticActionSubring t ∧ IsIntegralSubgroupCondition C ζ => h.1 D C ζ h.2 m₀

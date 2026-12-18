@@ -86,11 +86,11 @@ theorem orderNonneg_2 {F E : Type} [Field F] [Field E] [Algebra F E] (O : Valuat
     rintro x (⟨c, rfl⟩ | hx)
     · have hc : algebraMap O E c ∈ P := (hP _).2 (by
         rw [show algebraMap O E c = algebraMap F E c from rfl, j.commutes,
-          GenusImpl.algebraMapEqHahnSeries]
+          PointedCurveNormalForms.algebraMapEqHahnSeries]
         exact HahnSeries.order_C.ge)
       refine Subring.mem_map.2 ⟨⟨_, hc⟩, ?_, rfl⟩
       show (j (algebraMap F E c)).coeff 0 ∈ O
-      rw [j.commutes, GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_single_same]
+      rw [j.commutes, PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_single_same]
       exact c.2
     · rw [Set.mem_singleton_iff] at hx
       subst hx
@@ -215,7 +215,7 @@ theorem toSubringMem : ArithmeticSmoothCurveCondition_72 := by
                 simp)
               commutes' := fun c => Subtype.ext (by
                 show (j (algebraMap F K c)).coeff 0 = c
-                rw [j.commutes, GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_single_same]) },
+                rw [j.commutes, PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_single_same]) },
       fun b => ⟨(orderNonneg_2 O j hψ b.2).1, rfl⟩⟩
 
 end Arithmetic.SmoothCurve

@@ -115,14 +115,14 @@ theorem meanFinite : ArithmeticConditionCondition_20 := by
   have hNeInProof : pImpl L D ≠ ⊥ := fun hb => by
     rw [hb, finrank_bot] at hpos
     exact lt_irrefl _ hpos
-  obtain ⟨f, hf, rEqZero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
+  obtain ⟨f, hf, argumentInProof_438⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
   have hlength := (k.aevalEqAlgebraMap.placeCondition L N.1 D f).1 hf
-  have hFaithfulSMulIdentity : (f : Ω) ≠ 0 := by exact_mod_cast rEqZero
+  have hFaithfulSMulIdentity : (f : Ω) ≠ 0 := by exact_mod_cast argumentInProof_438
   refine meanFinite.pNeNatDegree hm0 h.closed ψ (f : Ω) hFaithfulSMulIdentity fun b => ?_
   rw [hValuationIdentityIdentity_5 b f, finsuppSingle_55 b]
   have hu := (hM.valuationIdentity_2 N b).1
   rcases hlength (π b) with h0 | hle
-  · exact absurd h0 rEqZero
+  · exact absurd h0 argumentInProof_438
   · have hD : D (π b) = if π b ∈ S then ⌊(m : ℝ) * c (π b)⌋ else 0 := rfl
     rw [hD] at hle
     have e : (m : ℝ) * (c (π b) * b.mvPolynomialIdentity N) + ((π b).valuationIdentity f : ℝ) * b.mvPolynomialIdentity N =

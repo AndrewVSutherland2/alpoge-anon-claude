@@ -237,7 +237,7 @@ end ProjectiveVarietiesCondition_5
 theorem expIdentityLePow_2 {Z : MixedSampleSpace → (α : σ) → expIdentity D (q α)} (hZImpl : IsUniformLocal Z) {S : ℝ} (hS : 0 ≤ S)
     (hq : ∀ α, (Fintype.card D : ℝ) * Real.log (q α) ≤ S) (hσ : (Fintype.card σ : ℝ) ≤ S) :
     H Z ≤ S ^ 2 ∧ Real.log (Fintype.card ((α : σ) → expIdentity D (q α))) ≤ S ^ 2 := by
-  have differentiableOnEqExp : Real.log (Fintype.card ((α : σ) → expIdentity D (q α))) ≤ S ^ 2 := by
+  have argumentInProof_397 : Real.log (Fintype.card ((α : σ) → expIdentity D (q α))) ≤ S ^ 2 := by
     rw [Fintype.card_pi, Nat.cast_prod, Real.log_prod fun α _ => Nat.cast_ne_zero.2 Fintype.card_ne_zero]
     calc ∑ α, Real.log ((Fintype.card (expIdentity D (q α)) : ℕ) : ℝ) ≤ ∑ _α : σ, S :=
           Finset.sum_le_sum fun α _ => by
@@ -247,7 +247,7 @@ theorem expIdentityLePow_2 {Z : MixedSampleSpace → (α : σ) → expIdentity D
       _ = Fintype.card σ * S := by simp [Finset.sum_const, nsmul_eq_mul]
       _ ≤ S * S := mul_le_mul_of_nonneg_right hσ hS
       _ = S ^ 2 := (sq S).symm
-  exact ⟨hZImpl.H ▸ differentiableOnEqExp, differentiableOnEqExp⟩
+  exact ⟨hZImpl.H ▸ argumentInProof_397, argumentInProof_397⟩
 
 end ArithmeticCondition
 end ZeroFreeHalfPlane.Field

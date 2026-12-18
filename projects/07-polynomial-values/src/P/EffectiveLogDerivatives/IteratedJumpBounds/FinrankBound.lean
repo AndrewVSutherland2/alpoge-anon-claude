@@ -51,7 +51,7 @@ theorem monoHGHsize : MonoValuesLiftExpansionData where
   dichotomy := PlaceDeterminants.CardSubmoduleCondition_3.shortPrimes
   commuting := IteratedDerivatives.CardSubmoduleCondition_3.expansionVertical
   wronskian := IteratedDerivatives.CardSubmoduleCondition_3.liftCondition_77
-  uniformMordellCountSharpEqRoot := IteratedDerivatives.CardSubmoduleCondition_3.liftCondition_69
+  algOfSize_derivation_prod := IteratedDerivatives.CardSubmoduleCondition_3.liftCondition_69
   liftCondition_79 := IteratedDerivatives.CardSubmoduleCondition_3.liftCondition_73
   degree := IteratedDerivatives.CardSubmoduleCondition_3.liftCondition_67
   pNeEval := IteratedDerivatives.CardSubmoduleCondition_3.liftCondition_51
@@ -65,7 +65,7 @@ theorem monoHGHsize : MonoValuesLiftExpansionData where
   gate := IteratedDerivatives.CardSubmoduleCondition_3.arithmeticInProof_94
   quotient := IteratedDerivatives.CardSubmoduleCondition_3.valuesPoints
   space := IteratedDerivatives.CardSubmoduleCondition_3.liftCondition_47
-  towerImpl := mvPolynomialMatrix.dualLiftInProof
+  lift_simple_roots := mvPolynomialMatrix.dualLiftInProof
   expansionInProof_2 := mvPolynomialMatrix.dualConstants
   sum := mvPolynomialMatrix.liftCondition_66
 
@@ -80,7 +80,7 @@ theorem levelAdjoin : LevelAdjoinHeightExpansionData where
   free := monoExpansion
   lLeSubring := closedInProof_5
   pole := mvPolynomialMatrix.liftCondition_65
-  towerImpl := mvPolynomialMatrix.sizeHeight
+  log_deriv_det_bound_of_lift := mvPolynomialMatrix.sizeHeight
   base := TopologicalSpaceENNRealCondition.chartSize
   minpoly := mvPolynomialMatrix.isIntegralIsIntegral
   liftCondition_34 := mvPolynomialMatrix.liftCondition_54

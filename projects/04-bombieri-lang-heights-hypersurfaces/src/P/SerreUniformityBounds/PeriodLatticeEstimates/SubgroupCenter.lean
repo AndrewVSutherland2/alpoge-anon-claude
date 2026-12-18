@@ -225,7 +225,7 @@ private lemma subgroupMemIcc (hp : p ≠ 2) (hG : ¬ p ∣ Nat.card G) (h0 : G)
   have hrel : (Subgroup.center (GL (Fin 2) (ZMod p))).relIndex G = (subgroupInProof_112 G).index := rfl
   have hCardIdentity_92 := cardIdentity_203 hp hG
   have hsum := cardEqOrbitRel (G := G)
-  have hMulEqZero_10 : ∀ J : ArithmeticCardConditionCarrier G, (subgroupInProof_112 G).relIndex (stabilizer G J) * (stabilizer G J).index =
+  have argumentInProof_414 : ∀ J : ArithmeticCardConditionCarrier G, (subgroupInProof_112 G).relIndex (stabilizer G J) * (stabilizer G J).index =
       (subgroupInProof_112 G).index := fun J => Subgroup.relIndex_mul_index (subgroupLeStabilizer J)
   obtain ⟨c, _, valuationWithZero_4, _⟩ := matrixIff_29 hp hG h0 finiteIndexInProof_38
   set J0Impl : ArithmeticCardConditionCarrier G := ⟨_, valuationWithZero_4⟩
@@ -238,7 +238,7 @@ private lemma subgroupMemIcc (hp : p ≠ 2) (hG : ¬ p ∣ Nat.card G) (h0 : G)
       Fintype.card (orbitRel.Quotient G (ArithmeticCardConditionCarrier G)) * (subgroupInProof_112 G).index := by
     rw [hsum, Finset.mul_sum, ← Finset.card_univ, ← smul_eq_mul, ← Finset.sum_const]
     refine Finset.sum_le_sum fun ω _ => ?_
-    have h1 := hMulEqZero_10 ω.out
+    have h1 := argumentInProof_414 ω.out
     have h2 := subgroupBound_6 ω.out
     nlinarith
   set k := Fintype.card (orbitRel.Quotient G (ArithmeticCardConditionCarrier G)) with hk
@@ -257,7 +257,7 @@ private lemma subgroupMemIcc (hp : p ≠ 2) (hG : ¬ p ∣ Nat.card G) (h0 : G)
     rw [hsum, huniv, Finset.sum_insert (by simp [hxy, hxz]), Finset.sum_insert (by simp [hyz]),
       Finset.sum_singleton, add_assoc]
   rw [hk3] at hCardIdentity_92
-  have hnum := corollariesLeLe (by omega) (hMulEqZero_10 x.out) (hMulEqZero_10 y.out) (hMulEqZero_10 z.out)
+  have hnum := corollariesLeLe (by omega) (argumentInProof_414 x.out) (argumentInProof_414 y.out) (argumentInProof_414 z.out)
     (subgroupBound_6 x.out) (subgroupBound_6 y.out) (subgroupBound_6 z.out)
     (expInProof_151 x.out) (expInProof_151 y.out) (expInProof_151 z.out)
   have hExpIdentity_6 : ∀ J : ArithmeticCardConditionCarrier G, (subgroupInProof_112 G).relIndex (stabilizer G J) ≤ 5 := by
@@ -265,16 +265,16 @@ private lemma subgroupMemIcc (hp : p ≠ 2) (hG : ¬ p ∣ Nat.card G) (h0 : G)
     have hmem : Quotient.mk _ J ∈ (Finset.univ : Finset (orbitRel.Quotient G (ArithmeticCardConditionCarrier G))) :=
       Finset.mem_univ _
     rw [huniv] at hmem
-    have hJImpl := hMulEqZero_10 J
+    have hJImpl := argumentInProof_414 J
     have hUnfoldIdentity_15 := expInProof_151 J
     rw [← stabilizerIdentity J] at hJImpl hUnfoldIdentity_15
     simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
     rcases hmem with e | e | e <;> rw [e] at hJImpl hUnfoldIdentity_15
-    · have := Nat.eq_of_mul_eq_mul_right (by omega) (hJImpl.trans (hMulEqZero_10 x.out).symm)
+    · have := Nat.eq_of_mul_eq_mul_right (by omega) (hJImpl.trans (argumentInProof_414 x.out).symm)
       omega
-    · have := Nat.eq_of_mul_eq_mul_right (by omega) (hJImpl.trans (hMulEqZero_10 y.out).symm)
+    · have := Nat.eq_of_mul_eq_mul_right (by omega) (hJImpl.trans (argumentInProof_414 y.out).symm)
       omega
-    · have := Nat.eq_of_mul_eq_mul_right (by omega) (hJImpl.trans (hMulEqZero_10 z.out).symm)
+    · have := Nat.eq_of_mul_eq_mul_right (by omega) (hJImpl.trans (argumentInProof_414 z.out).symm)
       omega
   refine ⟨?_, fun g hg => ?_⟩
   · rw [hrel]

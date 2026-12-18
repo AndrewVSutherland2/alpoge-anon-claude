@@ -28,22 +28,22 @@ def subringInProof_13 (r : ℕ) : ℕ := (r + 2).choose 3
 
 def mulEqZero : Fin 3 → Option ℤ := ![some (-1), some (-2), none]
 
-def artinLSeriesFilter_5 : ℝ := 14 / 25
+def formConstCoeff : ℝ := 14 / 25
 
 def matrixInProof_123 : ℝ := 6 / 25
 
-def artinLSeriesFilter_4 : ℝ := 4 / 25
+def formCrossCoeff : ℝ := 4 / 25
 
-def FInProof (σ τ : ℝ) : ℝ := artinLSeriesFilter_5 + matrixInProof_123 * (σ + τ) + artinLSeriesFilter_4 * σ * τ
+def FInProof (σ τ : ℝ) : ℝ := formConstCoeff + matrixInProof_123 * (σ + τ) + formCrossCoeff * σ * τ
 
-def det : ℝ := artinLSeriesFilter_5 * artinLSeriesFilter_4 - matrixInProof_123 ^ 2
+def det : ℝ := formConstCoeff * formCrossCoeff - matrixInProof_123 ^ 2
 
 def la (v : Fin 3) : ℝ := Real.sqrt (coeffGt v * A v)
 
 def succPos (v : Fin 3) : ℝ[X] :=
   match mulEqZero v with
-  | some t => Polynomial.C ((artinLSeriesFilter_5 + matrixInProof_123 * t) / la v) + Polynomial.C ((matrixInProof_123 + artinLSeriesFilter_4 * t) / la v) * X
-  | none => Polynomial.C (matrixInProof_123 / la v) + Polynomial.C (artinLSeriesFilter_4 / la v) * X
+  | some t => Polynomial.C ((formConstCoeff + matrixInProof_123 * t) / la v) + Polynomial.C ((matrixInProof_123 + formCrossCoeff * t) / la v) * X
+  | none => Polynomial.C (matrixInProof_123 / la v) + Polynomial.C (formCrossCoeff / la v) * X
 
 def primrecGtUnpair_3 (v : Fin 3) : ℝ[X] :=
   match mulEqZero v with
@@ -51,8 +51,8 @@ def primrecGtUnpair_3 (v : Fin 3) : ℝ[X] :=
   | none => Polynomial.C (Real.sqrt det / la v)
 
 def polynomialInProof_45 : Polynomial (Polynomial ℝ) :=
-  Polynomial.C (Polynomial.C artinLSeriesFilter_5 + Polynomial.C matrixInProof_123 * (X : ℝ[X])) +
-    Polynomial.C (Polynomial.C matrixInProof_123 + Polynomial.C artinLSeriesFilter_4 * (X : ℝ[X])) * (X : Polynomial (Polynomial ℝ))
+  Polynomial.C (Polynomial.C formConstCoeff + Polynomial.C matrixInProof_123 * (X : ℝ[X])) +
+    Polynomial.C (Polynomial.C matrixInProof_123 + Polynomial.C formCrossCoeff * (X : ℝ[X])) * (X : Polynomial (Polynomial ℝ))
 
 def matrixInProof_322 (r : ℕ) : Matrix (Fin (r + 1)) (Fin (r + 1)) ℝ :=
   fun i j => ((polynomialInProof_45 ^ r).coeff j).coeff i
@@ -77,7 +77,7 @@ def matrixInProof_317 {R : Type*} [CommRing R] (r : ℕ) (v : Fin 3) : Matrix (F
 def toSubmoduleAlg {R : Type*} [CommRing R] {r : ℕ} (v : Fin 3) (Z : Fin (r + 1) → R) : Fin (r + 1) → R :=
   matrixInProof_317 r v *ᵥ Z
 
-def artinLSeriesFilter {κ r N : ℕ} (Y : Fin κ → Fin (r + 1) → ℤ) (Ξ : Fin κ → Fin (r + 1) → ZMod N) :
+def residueEncoding {κ r N : ℕ} (Y : Fin κ → Fin (r + 1) → ℤ) (Ξ : Fin κ → Fin (r + 1) → ZMod N) :
     Fin κ → Fin (r + 1) → ℤ :=
   fun k l => (N : ℤ) * Y k l + ((Ξ k l).val : ℤ)
 

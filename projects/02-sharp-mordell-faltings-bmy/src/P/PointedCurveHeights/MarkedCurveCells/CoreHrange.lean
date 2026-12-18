@@ -6,7 +6,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl
+open PointedCurveNormalForms
 
 private theorem monotoneGenus : Monotone ex := fun a b h =>
   (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
@@ -138,7 +138,7 @@ private theorem extendIff_2 {α β γ : Type} [Zero γ] (e : α ↪ β) (f : α 
 theorem coreHrange : ArithmeticGeneratorsCondition_15 := by
   intro coreInProof_3 freeRingFilterCondition g n N S co hg hS hcoImpl hrange
   classical
-  set B := GenusImpl.rangeIccInProof g
+  set B := PointedCurveNormalForms.rangeIccInProof g
   let cardEquivFin_10 : Fin B.card → ℕ × ℤ := fun k => (B.equivFin.symm k : ℕ × ℤ)
   have hInjectiveEqSubtype_7 : Function.Injective cardEquivFin_10 := Subtype.val_injective.comp B.equivFin.symm.injective
   have hRangeIdentity_53 : Set.range cardEquivFin_10 = B := by

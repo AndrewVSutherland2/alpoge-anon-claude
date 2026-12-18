@@ -62,7 +62,7 @@ theorem mapZeroZeroNeOne {n : ℕ} {z : Fin n → K}
   have hle : O.valuation (z i) ≤ O.valuation π := (hπ.2 _).1 hz
   have heq : O.valuation (z i) = O.valuation π := by
     refine le_antisymm hle (not_lt.1 fun hlt => ?_)
-    have hValueNeZero := hπ.1
+    have argumentInProof_428 := hπ.1
     obtain ⟨h, houseInProof_9⟩ : ∃ h, z i = π * h := ⟨z i / π, by field_simp⟩
     have hh : O.valuation h < 1 := by
       refine lt_of_not_ge fun hc => ?_

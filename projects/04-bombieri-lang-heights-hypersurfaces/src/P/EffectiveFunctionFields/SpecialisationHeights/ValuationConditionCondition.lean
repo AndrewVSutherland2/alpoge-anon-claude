@@ -97,9 +97,9 @@ def SystemSubmoduleCondition_4 : Prop := ∀ s : ℕ, ∃ s₁, s ≤ s₁ ∧ s
   (p : Fin Q.N), Q.ModelCondition → Q.IntermediateFieldValMaskMaskData X s x → Q.WittVectorMvPolynomialCondition X x s₁ m j L f → s₁ + j + L ≤ s₂ → f ≠ 0 → AlgOfSize s₂ X.τ f →
   X.FilterCondition z (G s₂) → Q.formsImpl (z.val ∘ x) = (fun w => (w.1, z.val ∘ w.2)) '' Q.formsImpl x → Q.pow x p ≠ 0 →
     (∀ v : InfinitePlace E, ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
-      X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ ∀ v : FinitePlace E,
+      X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ ∀ v : FinitePlace E,
     (∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
-      X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ (Q.MvPolynomialSubtypeCondition F (z.val ∘ x) v →
+      X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ (Q.MvPolynomialSubtypeCondition F (z.val ∘ x) v →
     ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧ X.ElimIntDegreeCondition z F v (G s₂) m (Q.pow x p ^ L * a ^ j * f))
 
 def SystemSubmoduleCondition_6 : Prop := ∀ (s n : ℕ) (Q : System) (X : submoduleInProof_4 n) (F E : Type) [Field F] [NumberField F] [Field E]
@@ -111,7 +111,7 @@ def SystemSubmoduleCondition_6 : Prop := ∀ (s n : ℕ) (Q : System) (X : submo
 
 def ValuationConditionJumpCondition_5 : Prop := NumberFieldFinitePlaceCondition → ScaleAlgebraMapCondition → SubringMatrixCondition_2 → NumberFieldFinitePlaceCondition_41 → SystemNumberFieldCondition
 def ValuationConditionJumpCondition_6 : Prop := NumberFieldPlaceCondition → NumberFieldFinitePlaceCondition → ScaleAlgebraMapCondition → SubringMatrixCondition_2 → SystemNumberFieldCondition_3
-def ValuationConditionJumpCondition_4 : Prop := ∀ G, ValuationCondition G → CharZeroIntermediateFieldCondition_8 G (jump G)
+def ValuationConditionJumpCondition_4 : Prop := ∀ G, IsGrowthFunction G → CharZeroIntermediateFieldCondition_8 G (jump G)
 def LiftCondition_192 : Prop := V.DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → V.DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → CharZeroIsAlgClosedCondition_7 → ∀ G G', Lift G G' →
   SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → DerivationValuationCondition G → AlgebraicClosureFractionRingCarrier G'
 def LiftCondition_155 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → SystemCharZeroCondition_3 G'
@@ -124,7 +124,7 @@ def LiftCondition_147 : Prop := SubmoduleENNRealCondition → ScaleAlgebraMapCon
 def LiftValuationConditionCondition : Prop := SubmoduleENNRealCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → SystemSubmoduleCondition_3 G → SystemSubmoduleCondition_4 G'
 def LiftValuationConditionCondition_2 : Prop := NumberFieldPlaceCondition → NumberFieldFinitePlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → DerivationValuationCondition G →
   SystemSubmoduleCondition_2 G → SystemSubmoduleCondition_4 G → FactorialSubmoduleCondition G → SystemSubmoduleCondition_6 G'
-def ValuationConditionCondition_27 : Prop := NumberFieldFinitePlaceCondition → SystemNumberFieldCondition → SystemNumberFieldCondition_3 → ∀ G G', ValuationCondition G → CharZeroIntermediateFieldCondition_8 G G' →
+def ValuationConditionCondition_27 : Prop := NumberFieldFinitePlaceCondition → SystemNumberFieldCondition → SystemNumberFieldCondition_3 → ∀ G G', IsGrowthFunction G → CharZeroIntermediateFieldCondition_8 G G' →
   NormedAddCommGroupInnerProduct_3 G → SystemSubmoduleCondition_6 G → SystemCondition G'
 
 end Arithmetic.MilnorWood.Cone

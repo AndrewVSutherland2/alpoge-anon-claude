@@ -101,10 +101,10 @@ theorem xRepEqWeierstrassP (hU : WeierstrassCurvePeriodPairCondition) (pointInPr
   have : NeZero p := ⟨hp⟩
   have hPowLeJ_6 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp
   obtain ⟨Λ, hΛ, himImpl⟩ := existsPeriodPair_2 hU hW
-  obtain ⟨φ, hasCompactSupportInProof_6, hConstantCoeffEqZero, sumSubtypeAddSumSubtype_2⟩ := pointInProof_17 W Λ hΛ
+  obtain ⟨φ, hasCompactSupportInProof_6, argumentInProof_407, sumSubtypeAddSumSubtype_2⟩ := pointInProof_17 W Λ hΛ
   have hCompDerIdentity : ∀ a b, a - b ∈ Λ.lattice → φ a = φ b := fun a b h => by
     rw [← sub_eq_zero, ← map_sub]
-    exact (hConstantCoeffEqZero _).mpr h
+    exact (argumentInProof_407 _).mpr h
   let e : (Fin 2 → ZMod p) →+ W.toAffine.Point :=
     { toFun := fun v => φ (corollariesInProof_59 p Λ v)
       map_zero' := by simp [corollariesInProof_59]
@@ -122,7 +122,7 @@ theorem xRepEqWeierstrassP (hU : WeierstrassCurvePeriodPairCondition) (pointInPr
         rw [hsum]
         exact key }
   have hkerImpl : ∀ v, φ (corollariesInProof_59 p Λ v) = 0 → v = 0 := fun v h => by
-    have hvImpl := (latticeIff_18 Λ v 0 0).mp (by simpa using (hConstantCoeffEqZero _).mp h)
+    have hvImpl := (latticeIff_18 Λ v 0 0).mp (by simpa using (argumentInProof_407 _).mp h)
     funext i
     fin_cases i
     · simpa using hvImpl.1
@@ -131,7 +131,7 @@ theorem xRepEqWeierstrassP (hU : WeierstrassCurvePeriodPairCondition) (pointInPr
     intro T hT
     obtain ⟨z, rfl⟩ := hasCompactSupportInProof_6 T
     have hz : (p : ℂ) * z ∈ Λ.lattice := by
-      rw [← hConstantCoeffEqZero, ← nsmul_eq_mul, map_nsmul]
+      rw [← argumentInProof_407, ← nsmul_eq_mul, map_nsmul]
       exact hT
     obtain ⟨m, n, hmn⟩ := PeriodPair.mem_lattice.mp hz
     rw [AddMonoidHom.mem_range]
@@ -145,6 +145,6 @@ theorem xRepEqWeierstrassP (hU : WeierstrassCurvePeriodPairCondition) (pointInPr
     rw [hz']
     exact (latticeIff_18 Λ _ n (-m)).mpr ⟨rfl, rfl⟩
   exact ⟨Λ, e, hΛ, himImpl, (injective_iff_map_eq_zero e).mpr hkerImpl, hsurj,
-    fun v hvImpl => sumSubtypeAddSumSubtype_2 _ fun h => hvImpl (hkerImpl v ((hConstantCoeffEqZero _).mpr h))⟩
+    fun v hvImpl => sumSubtypeAddSumSubtype_2 _ fun h => hvImpl (hkerImpl v ((argumentInProof_407 _).mpr h))⟩
 
 end Corollaries

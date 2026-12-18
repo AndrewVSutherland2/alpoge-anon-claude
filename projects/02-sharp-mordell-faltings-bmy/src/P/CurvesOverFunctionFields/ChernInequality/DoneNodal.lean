@@ -7,7 +7,7 @@ namespace Arithmetic.Parshin.SectionsConesFramesSeparatesData
 open FunctionFieldCurves
 
 theorem ad : NormValuationMeanVData := commonInterRuleZeta arithmeticInProof_166
-theorem grImpl : GroundImpl := ⟨arithmeticInProof_166, ad, (NodalReduction.done arithmeticInProof_166 ad).2.2⟩
+theorem grImpl : ReductionFoundations := ⟨arithmeticInProof_166, ad, (NodalReduction.done arithmeticInProof_166 ad).2.2⟩
 theorem lo : ValuationSubringOverCondition_2 := LocalImpl.done grImpl
 theorem arrGt : SpaceContinuousOnCondition := (VertexZpowNeZeroTheory.done grImpl lo).1
 theorem algebraicIndependentEqZero : FrameDerivationCondition ∧ DerivativeCondition ∧ GenusConditionDerivationCondition ∧ GenusConditionDeltaCondition :=
@@ -54,7 +54,7 @@ theorem valuationConditionBoundedDegree_3 : NodalReduction.ValuationConditionCon
   NodalReduction.logBoundRed_2 arithmeticInProof_166 valuationCondition_60 valuationConditionUnfoldCoeff valuationCondition_61
 theorem valuationConditionBoundedDegree : NodalReduction.ValuationConditionValuationCondition_5 :=
   NodalReduction.gamHspan ad valuationCondition_60 valuationCondition_80 valuationConditionFinComap
-theorem boundedDegree_108 : NodalReduction.BoundedDegreeImpl :=
+theorem boundedDegree_108 : NodalReduction.CoeffBoundOfLinearIndependent :=
   NodalReduction.conRestrictScalars arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_2
 theorem valuationConditionBoundedDegree_4 : NodalReduction.ValuationConditionValuationCondition_4 :=
   NodalReduction.finSumMax arithmeticInProof_166 valuationConditionUnfoldCoeff valuationCondition_80 valuationCondition_61 valuationCondition_49 valuationCondition_51 valuationConditionBoundedDegree boundedDegree_108
@@ -140,7 +140,7 @@ theorem valuationConditionHeightTransfer_2 : NodalReduction.OffDiagCondition_3 :
   NodalReduction.hKHa arithmeticInProof_166 valuationConditionBoundedDegree_3
 theorem valuationConditionHeightTransfer_3 : NodalReduction.FrameOffDiagCondition_2 :=
   NodalReduction.algebraMapList arithmeticInProof_166 valuationConditionUnfoldCoeff valuationCondition_80 valuationCondition_51 valuationConditionValuation_3 valuationConditionBoundedDegree_3 valuationCondition_78 valuationCondition_87 valuationCondition_74 valuationConditionHeightTransfer valuationConditionHeightTransfer_2
-theorem heightTransfer_8 : NodalReduction.HeightTransferImpl :=
+theorem heightTransfer_8 : NodalReduction.VanishingTransfer :=
   NodalReduction.fullPole arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition
 theorem heightTransferHuniqFull : NodalReduction.FrameIdealCondition :=
   NodalReduction.fullAddIdentity arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_3 selfFibValuationCondition heightTransfer_8
@@ -254,7 +254,7 @@ theorem evalEqPow : SchemeBranchSmoothCurveIntegralData where
   intermediateFieldAlgebraicNumbers := factorialConditionMonicCondition.intermediateFieldAlgebraicNumbers
   insert := groundConditionNewGenus_2
   refined := newGenusSkel
-  family := (VariantsImpl.done detGtFromBlocks).1
+  family := (DifferentialDegreeFormula.done detGtFromBlocks).1
   toLexInProof_2 := factorialConditionMonicCondition.toLexInProof_2
   pairing := factorialConditionMonicCondition.pairing
   bundleInProof_2 := algebraicIndependentEqZero.2.2.1

@@ -8,8 +8,8 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.SumMapToListSqrtMulTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SumMapToListSqrtMulTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -73,4 +73,4 @@ theorem matrixBound_88 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTop
     _ ≤ sc.T * (1 / sc.T ^ 2) := mul_le_mul_of_nonneg_left hs hLtOfLtOfLeIdentity.le
     _ = 1 / sc.T := by field_simp
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.SumMapToListSqrtMulTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SumMapToListSqrtMulTheory

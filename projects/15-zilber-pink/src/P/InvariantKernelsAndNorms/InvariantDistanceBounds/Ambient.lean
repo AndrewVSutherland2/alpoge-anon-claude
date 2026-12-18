@@ -23,7 +23,7 @@ theorem ambientImpl_2 : IsAlgClosedSubmoduleCondition := fun _ _ _ _ _ _ _ T b h
   exact Matrix.map_zero _ Rat.cast_zero⟩
 
 theorem algebraicIndependentEqZero {D₀ D : Dt} {b y y' t t' P P'} {π : Matrix (Fin D.n) (Fin D₀.n) ℝ} {s : Matrix (Fin D₀.n) (Fin D.n) ℝ}
-    (h1 : ∀ x, P' *ᵥ x = x → π *ᵥ s *ᵥ x = x ∧ P *ᵥ s *ᵥ x = s *ᵥ x ∧ (x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 → (s *ᵥ x) ⬝ᵥ isKillingDistinct D₀.L ℝ *ᵥ s *ᵥ x = 0))
+    (h1 : ∀ x, P' *ᵥ x = x → π *ᵥ s *ᵥ x = x ∧ P *ᵥ s *ᵥ x = s *ᵥ x ∧ (x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 → (s *ᵥ x) ⬝ᵥ killingMatrix D₀.L ℝ *ᵥ s *ᵥ x = 0))
     (h2 : ∀ v, ad D.L ℝ (π *ᵥ v) = π * ad D₀.L ℝ v * s) (h3 : ad D.L ℝ y' * π = π * ad D₀.L ℝ y) (h4 : t' * π = π * t)
     (h5 : ∀ u, instValuationSubringMax D y' (π *ᵥ u) ≤ instValuationSubringMax D₀ y u) (h6Impl : ∀ v x z, instValuationSubringMax D y' (π *ᵥ (ad D₀.L ℝ v *ᵥ s *ᵥ x - s *ᵥ z)) = instValuationSubringMax D₀ y (ad D₀.L ℝ v *ᵥ s *ᵥ x - s *ᵥ z))
     (h : idealAddSubmonoid b D₀ y t P) : idealAddSubmonoid b D y' t' P' := fun W n w => by

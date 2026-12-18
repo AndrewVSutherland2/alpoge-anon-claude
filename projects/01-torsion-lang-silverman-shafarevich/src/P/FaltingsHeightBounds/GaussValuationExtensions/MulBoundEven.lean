@@ -43,9 +43,9 @@ public theorem mulBoundEven : ValuationConditionCondition_7 := by
   intro hN hA hF hD hf hb hp hC hE hG hL hν hΛ hV hΨ ⟨M₀, hDual_33, hω⟩ hS _ g m R hR K _ _ A a τ u W T hg hm eRImpl hτ hW hu hT
   have hM : 0 < 2 * m * M₀ g := by have := hDual_33 g; positivity
   have mulBoundInProof_3 : Even (2 * m * M₀ g) := ((even_two.mul_right m).mul_right _)
-  have zilberPinkConjectureEqToL : m ∣ 2 * m * M₀ g := (dvd_mul_left m 2).mul_right _
+  have argumentInProof_167 : m ∣ 2 * m * M₀ g := (dvd_mul_left m 2).mul_right _
   have matrixInProof_35 : M₀ g ∣ 2 * m * M₀ g := dvd_mul_left _ _
-  generalize 2 * m * M₀ g = M at hM mulBoundInProof_3 zilberPinkConjectureEqToL matrixInProof_35
+  generalize 2 * m * M₀ g = M at hM mulBoundInProof_3 argumentInProof_167 matrixInProof_35
   have : NeZero (M ^ 2) := ⟨by positivity⟩
   obtain ⟨E, _, _, x, hx⟩ := hE g M hM τ mulBoundInProof_3 hτ
   obtain ⟨Ψ, _, _, x', hx'⟩ := hE _ R hR W eRImpl hW
@@ -53,7 +53,7 @@ public theorem mulBoundEven : ValuationConditionCondition_7 := by
   obtain ⟨ν, naturalInProof_76⟩ := hν g M hM τ mulBoundInProof_3 hτ E x hx Θ hΘ
   obtain ⟨φ₀, x₀, sp⟩ := hω g M hM τ mulBoundInProof_3 hτ E x hx hg matrixInProof_35
   obtain ⟨G, G', p, hSubmoduleIff, hMulBoundKer⟩ := hΛ g M hM τ mulBoundInProof_3 hτ E x hx Θ u.ker hΘ hu.low fun z ⟨n, hn⟩ => hu.high z (by
-    obtain ⟨k, rfl⟩ := zilberPinkConjectureEqToL
+    obtain ⟨k, rfl⟩ := argumentInProof_167
     exact ⟨fun j => k * n j, by simp [hn, mul_assoc]⟩)
   obtain ⟨fix, deg⟩ := hF E _ Θ
   obtain ⟨le, card⟩ := (hA E _ Θ).2.2.1 G G' p
@@ -77,7 +77,7 @@ public theorem mulBoundEven : ValuationConditionCondition_7 := by
     (k true φ₀) (k true ∘ x₀) p (f false) (f true) hi
   have arch := (hf (F true) (F false) g _ _ fin (s true).1.1 (s true).1.2.1).2
   rw [ikImpl, hAlgebraMapIdentity_169] at loc arch
-  obtain ⟨ψ, hψ⟩ := hV g M hM τ mulBoundInProof_3 hτ E x hx Θ K A a m u G (F false) (F false).val hΘ hu zilberPinkConjectureEqToL hSubmoduleIff (f false)
+  obtain ⟨ψ, hψ⟩ := hV g M hM τ mulBoundInProof_3 hτ E x hx Θ K A a m u G (F false) (F false).val hΘ hu argumentInProof_167 hSubmoduleIff (f false)
   obtain ⟨ι, ind, top⟩ := hΨ g M hM τ mulBoundInProof_3 hτ E x hx Θ (Bool × Fin 4)
     (fun j => bif j.1 then DetIdentityCondition τ u.ker else (· ∈ u.ker)) (fun j => Γ j.1) (fun j => F j.1) _ R hR W T Ψ x' hΘ
     (by rintro ⟨_ | _, _⟩; exacts [hSubmoduleIff, hMulBoundKer]) (fun j => f j.1) eRImpl hW hx' fun z => (hT z).trans

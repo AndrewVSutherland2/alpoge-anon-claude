@@ -57,7 +57,7 @@ theorem normBoundInProof_28 {g M : ℕ} {c : ℝ} (hM : 0 < M) (hA : FactorialCo
     _ ≤ 1 * ‖expInProof M τ c₀‖ := mul_le_mul_of_nonneg_right hl (norm_nonneg _)
     _ = ‖expInProof M τ c₀‖ := one_mul _
 
-theorem siegelConditionLeNorm (g : ℕ) {c : ℝ} (hc : 0 < c) : ∃ (M₀ : ℕ) (c₀ : ℝ), 0 < c₀ ∧
+theorem exists_le_norm_thetaConst (g : ℕ) {c : ℝ} (hc : 0 < c) : ∃ (M₀ : ℕ) (c₀ : ℝ), 0 < c₀ ∧
     ∀ M : ℕ, M₀ ≤ M → 0 < M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelCondition c τ →
       ∃ a : CharZeroDerivationRankGermData g M, c₀ ≤ ‖expInProof M τ a‖ := by
   obtain ⟨M₀, hOneBound_23⟩ := existsFactorialCondition g hc

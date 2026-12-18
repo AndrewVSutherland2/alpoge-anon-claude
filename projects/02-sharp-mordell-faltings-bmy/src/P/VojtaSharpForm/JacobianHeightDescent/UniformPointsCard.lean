@@ -255,7 +255,7 @@ private theorem logLePow_114 (m n : ℕ) (hm : m ≤ n) :
   have hLogEqLogNatCastNonneg_19 : 0 ≤ Real.log n := Real.log_natCast_nonneg _
   have hl2Impl : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
   have hLogEqLogPos_13 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have differentiableOnEqExp : Real.log ((2 ^ (3 * n ^ 2) : ℕ) : ℝ) = 3 * (n : ℝ) ^ 2 * Real.log 2 := by
+  have argumentInProof_397 : Real.log ((2 ^ (3 * n ^ 2) : ℕ) : ℝ) = 3 * (n : ℝ) ^ 2 * Real.log 2 := by
     push_cast
     rw [Real.log_pow]
     push_cast
@@ -268,7 +268,7 @@ private theorem logLePow_114 (m n : ℕ) (hm : m ≤ n) :
   have t₁ : (m : ℝ) * Real.log n ≤ n * n := mul_le_mul hMLeR_2 hLogLeAdd_2 hLogEqLogNatCastNonneg_19 (Nat.cast_nonneg _)
   have t₂ : (m : ℝ) * (3 * (n : ℝ) ^ 2 * Real.log 2) ≤ n * (3 * (n : ℝ) ^ 2 * 1) :=
     mul_le_mul hMLeR_2 (by gcongr) (by positivity) (Nat.cast_nonneg _)
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   nlinarith
 
 theorem uniformPointsCard : GermCondition := by
@@ -279,15 +279,15 @@ theorem uniformPointsCard : GermCondition := by
     simpa [Module.finrank_fintype_fun_eq_card] using this
   choose I primesInProof_29 hIle using fun w : Option Nat.Primes =>
     uniformPoints_4 ℚ ν (Fin m) (PlaceDeterminants.surjectiveIffValuation w) (fun _ => 1) B (fun _ => one_ne_zero) hB
-  have differentiableOnEqExp : ∀ w, matrixInProof_80 (fun _ : ν => (1 : ℚ)) B (I w) = B.submatrix id (I w) := by
+  have argumentInProof_397 : ∀ w, matrixInProof_80 (fun _ : ν => (1 : ℚ)) B (I w) = B.submatrix id (I w) := by
     intro w
     ext a b
     simp [matrixInProof_80]
-  have hOnePointDistinct : ∀ w, (B.submatrix id (I w)).det ≠ 0 := fun w => by simpa [differentiableOnEqExp] using primesInProof_29 w
+  have hOnePointDistinct : ∀ w, (B.submatrix id (I w)).det ≠ 0 := fun w => by simpa [argumentInProof_397] using primesInProof_29 w
   have hSubmatrixEqBy : ∀ w a l, elimPadicNorm w (((B.submatrix id (I w))⁻¹ * B) a l) ≤ 1 := by
     intro w a l
     have := hIle w a l
-    simp only [differentiableOnEqExp, div_one] at this
+    simp only [argumentInProof_397, div_one] at this
     rwa [hPL.1] at this
   let e : ν ≃ Fin (card ν) := Fintype.equivFin ν
   let primesPrime_2 : ℕ → Option Nat.Primes := fun k => if h : k.Prime then some ⟨k, h⟩ else none

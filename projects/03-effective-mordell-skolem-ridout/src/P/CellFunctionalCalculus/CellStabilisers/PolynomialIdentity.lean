@@ -1,6 +1,6 @@
 module
 
-public import P.CellFunctionalCalculus.CellStabilisers.CellStab
+public import P.CellFunctionalCalculus.CellStabilisers.OppositeFiltrationPair
 
 @[expose] public section
 
@@ -84,7 +84,7 @@ theorem measurableGenerateFrom {X : Type} {S : Set (X → K)} {r : X → Y}
     (h : ∀ T, MeasurableSet T → (r ⁻¹' T).indicator 1 ∈ S) : Measurable[.generateFrom (indicatorSubmodule S)] r :=
   fun T hT => MeasurableSpace.measurableSet_generateFrom (Submodule.subset_span (h T hT))
 
-theorem unitsInvEqOfMulEqOneRightGt {f : X → Kˣ} (hf : MeasurableSetRangeCountableCellData f) {u : (mvPolynomialMatrix M)ˣ} (hu : u.1 = addIdentity_57 C fun a => f a) :
+theorem unitsInvEqOfMulEqOneRightGt {f : X → Kˣ} (hf : MeasurableSetRangeCountableCellData f) {u : (systemEndAlgebra M)ˣ} (hu : u.1 = addIdentity_57 C fun a => f a) :
     u⁻¹.1 = addIdentity_57 C fun a => ((f a)⁻¹ : Kˣ) := by
   refine Units.inv_eq_of_mul_eq_one_right ?_
   rw [hu, ← addIdentityIdentity (hf.map Units.val) (hf.map fun t => ((t⁻¹ : Kˣ) : K)), ← addIdentityEqOne (C := C)]

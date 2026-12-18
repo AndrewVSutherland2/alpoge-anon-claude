@@ -63,14 +63,14 @@ include ha hb
 theorem tendstoGtCofinite :
     Tendsto (fun s => rankDistance ((𝔞.degreeOfLeN 𝔟).at Λ f s) (𝔞.at Λ f s ⊓ 𝔟.at Λ f s)) cofinite (𝓝 0) := by
   have le : ∀ s, (𝔞.degreeOfLeN 𝔟).at Λ f s ≤ 𝔞.at Λ f s ⊓ 𝔟.at Λ f s := fun s =>
-    le_inf (SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun _ => inf_le_left) _) (SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun _ => inf_le_right) _)
+    le_inf (SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun _ => inf_le_left) _) (SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun _ => inf_le_right) _)
   simpa only [subIdentity_3 (le _), cofiniteEq, sub_self] using
     (tendstoGtCofinite_4 (Λ := Λ) ha hb f).sub_const (𝔞.degreeOfLeN 𝔟).rank
 
 theorem tendstoGtCofinite_3 :
     Tendsto (fun s => rankDistance ((𝔞.algebraicIndependentAlgebraic 𝔟).at Λ f s) (𝔞.at Λ f s ⊔ 𝔟.at Λ f s)) cofinite (𝓝 0) := by
   have le : ∀ s, 𝔞.at Λ f s ⊔ 𝔟.at Λ f s ≤ (𝔞.algebraicIndependentAlgebraic 𝔟).at Λ f s := fun s =>
-    sup_le (SaturatedFamily.iSupMonoSubmoduleSystemLe SaturatedFamily.leSupLeftLeSupRightLe _) (SaturatedFamily.iSupMonoSubmoduleSystemLe SaturatedFamily.leSupRightLe_2 _)
+    sup_le (SaturatedFamily.fiber_mono SaturatedFamily.leSupLeftLeSupRightLe _) (SaturatedFamily.fiber_mono SaturatedFamily.leSupRightLe_2 _)
   have e : ∀ s, rankDistance ((𝔞.algebraicIndependentAlgebraic 𝔟).at Λ f s) (𝔞.at Λ f s ⊔ 𝔟.at Λ f s) =
       val (𝔞.at Λ f s ⊓ 𝔟.at Λ f s) - (𝔞.degreeOfLeN 𝔟).rank := fun s => by
     have := val_sup_add_val_inf (𝔞.at Λ f s) (𝔟.at Λ f s)

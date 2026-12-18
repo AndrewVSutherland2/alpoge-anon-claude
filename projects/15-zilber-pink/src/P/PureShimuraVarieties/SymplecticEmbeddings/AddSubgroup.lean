@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IsKillingLieAlgebra
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.submoduleZMod_5
+namespace PureShimura.MatrixLieAlgebras.submoduleZMod_5
 open Matrix LieAlgebra LieModule Module
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -762,4 +762,4 @@ theorem iMemS {ι K M N : Type} [Fintype ι] [Field K] [CharZero K] [AddCommGrou
   exact haddImpl k hkS j (hl j hjl) i (by rw [hk]; abel)
 end lieSubmodule_9
 
-end PureShimura.BinaryPolynomialImpl.submoduleZMod_5
+end PureShimura.MatrixLieAlgebras.submoduleZMod_5

@@ -36,7 +36,7 @@ theorem towerCondition_4 : (TowerCondition_2 → TowerCondition_9) ∧ (AbcState
       (hxUHDU (presheafStalk_3 smoothOfRelativeDimensionExistsIs_3
         smoothOfRelativeDimensionExistsIs matrixDet_11)))
     (fun _ _ _ => logFormsAreDivisorial) hsizeSubalgebra
-    (hspecInjective compactnessRegSpecialise.sizes (langCondition_12 compactnessRegSpecialise.sized)) mvPolynomialUniqueAlgEquiv_2
+    (hspecInjective compactnessRegSpecialise.sizes (basisSizeRulesOfSizedTransfer compactnessRegSpecialise.sized)) mvPolynomialUniqueAlgEquiv_2
     (betaReduceFinrank _ mvPolynomialUniqueAlgEquiv_2)
 
 theorem towerCondition_9 : TowerCondition_9 := towerCondition_4.1 computableCurvesFilter

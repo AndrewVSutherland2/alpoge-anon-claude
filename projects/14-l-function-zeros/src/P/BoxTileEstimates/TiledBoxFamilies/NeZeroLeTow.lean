@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -11,8 +11,8 @@ public import P.ResidueBoxFamilies.FamilyClosenessBounds.XIdentity
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
-public import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.ResidueGeometry.ScaleRegimes.ScaleInequalitiesAndSampling
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -113,7 +113,7 @@ theorem neZeroLeTow (hS : NeZeroMeasurableConditionCondition) :
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ), (|u| : ℝ) ≤ H →
     ∀ (ζ : ∀ α, NeZeroFamZModCellData w sc (N α) (st α)) (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData →
-      ArtinLSeriesCondition_2 e N (|u| * CoprimeSupportSupMatrixToEData) 1 →
+      SideRatioBound e N (|u| * CoprimeSupportSupMatrixToEData) 1 →
       FamilyOperations.CondSuccCondition (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N) (famBox e (fun α => (ζ α).toFamImpl) u)
         (√(Fintype.card σ) * (5 * √(10 * Real.log CoprimeSupportSupMatrixToEData / CoprimeSupportSupMatrixToEData) + 10 / sc.T)) := by
   refine ⟨10, ?_⟩
@@ -130,24 +130,24 @@ theorem neZeroLeTow (hS : NeZeroMeasurableConditionCondition) :
   obtain ⟨B, hBMemW, hrel, finiteDimensionalInProof_43⟩ := ProdShearSubRightTheory.boxLeCard_2 w e u hMulIdentity_10 hT hMatrixBound hPowEqPowBound_6 B' Z hBZ
   have hB : IsUniformLocal B := (indepIff.1 hBMemW).1
   have disjointSupport : Indep Z B :=
-    ((indepIff.1 hBMemW).2.2.mono (fun o o' h => h) (fun o o' h => (e.mvPolynomialDvdAeval u).injective h)).symm
+    ((indepIff.1 hBMemW).2.2.mono (fun o o' h => h) (fun o o' h => (e.boxShearEquiv u).injective h)).symm
   have hcell : (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z =
-      projFixedByStabilizer Z (FamImpl.spanUniv_5 (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun o => zMod_2 (B o) (e.mvPolynomialDvdAeval u (Z o))) ⊞₂
+      projFixedByStabilizer Z (FamImpl.spanUniv_5 (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun o => zMod_2 (B o) (e.boxShearEquiv u (Z o))) ⊞₂
         (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry B') := by
     rw [subInProof_30, FamImpl.projIdentity_3 _ B' Z hBZ]
-    have hptImpl : (fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o))) = fun o => zMod_2 (B o) (e.mvPolynomialDvdAeval u (Z o)) :=
+    have hptImpl : (fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o))) = fun o => zMod_2 (B o) (e.boxShearEquiv u (Z o)) :=
       funext hrel
-    show projFixedByStabilizer Z (FamImpl.spanUniv_5 (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o))) ⊞₂
+    show projFixedByStabilizer Z (FamImpl.spanUniv_5 (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o))) ⊞₂
       (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => B' o) = _
     rw [hptImpl]
   have hMatrixConditionIdentity_29 : IsPolarToInvariants ((famBox e (fun α => (ζ α).toFamImpl) u).Y Z) :=
     matrixCondition_2 ((famBox e (fun α => (ζ α).toFamImpl) u).mean Z hZImpl)
-  have hcancelImpl : projFixedByStabilizer Z (FamImpl.spanUniv_5 (fun α => (ζ α).toFamImpl) (fun o => e.mvPolynomialDvdAeval u (Z o)) ⊞₂
-      (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry B) = FamImpl.spanUniv_5 (fun α => (ζ α).toFamImpl) (fun o => e.mvPolynomialDvdAeval u (Z o)) :=
+  have hcancelImpl : projFixedByStabilizer Z (FamImpl.spanUniv_5 (fun α => (ζ α).toFamImpl) (fun o => e.boxShearEquiv u (Z o)) ⊞₂
+      (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry B) = FamImpl.spanUniv_5 (fun α => (ζ α).toFamImpl) (fun o => e.boxShearEquiv u (Z o)) :=
     ArtinLSeries.MatrixDimDimData.xIdentity_27 w.A.toGaussianGeometry hZImpl.1 hB.1 disjointSupport hMatrixConditionIdentity_29 ((famBox e (fun α => (ζ α).toFamImpl) u).fix Z hZImpl) 1
   show dist ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) ((famBox e (fun α => (ζ α).toFamImpl) u).Y Z) ≤ _
   rw [hcell]
-  change dist _ (FamImpl.spanUniv_5 (fun α => (ζ α).toFamImpl) (fun o => e.mvPolynomialDvdAeval u (Z o))) ≤ _
+  change dist _ (FamImpl.spanUniv_5 (fun α => (ζ α).toFamImpl) (fun o => e.boxShearEquiv u (Z o))) ≤ _
   rw [← hcancelImpl]
   refine (MatrixTranslateIsSymmPhaseCases.distBound_34 Z _ _).trans ?_
   have h1 : ∀ P : w.A.M.F, dist (P ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry B') (P ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry B) ≤
@@ -155,7 +155,7 @@ theorem neZeroLeTow (hS : NeZeroMeasurableConditionCondition) :
     rw [one_smul, one_smul]
     exact (distBound _ _ _ _).trans (by rw [dist_self, zero_add])
   have h2 := distLeCard_37 hAevalNeZero_4 hLogLePow_11 J ζ hBMemW
-  refine (dist_triangle _ (FamImpl.spanUniv_5 (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun o => zMod_2 (B o) (e.mvPolynomialDvdAeval u (Z o))) ⊞₂
+  refine (dist_triangle _ (FamImpl.spanUniv_5 (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun o => zMod_2 (B o) (e.boxShearEquiv u (Z o))) ⊞₂
     (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry B) _).trans ?_
   refine (add_le_add (h1 _) h2).trans ?_
   have hM := Real.sqrt_nonneg (Fintype.card σ : ℝ)

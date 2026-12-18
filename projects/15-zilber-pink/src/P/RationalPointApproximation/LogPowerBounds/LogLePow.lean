@@ -14,7 +14,7 @@ theorem logLePow_19 {S L l a lq k R : ℝ} (hS : 100 ≤ S) (hL : 2 ≤ L) (hBal
   have hS1 : (1 : ℝ) ≤ S := by linarith
   have hS0 : 0 < S := by linarith
   have toBlocksInProof_2 : S ≤ l := le_trans (le_self_pow₀ hS1 (by norm_num)) hl
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hL0Impl : 0 < L := by linarith
   have hk0Impl : 0 < k := by linarith
   have hR0Impl : 0 < R := by linarith
@@ -64,10 +64,10 @@ theorem logLePow_19 {S L l a lq k R : ℝ} (hS : 100 ≤ S) (hL : 2 ≤ L) (hBal
       _ ≤ L ^ 9 * (l * L ^ 6) := mul_le_mul_of_nonneg_right frameInProof_13 (by positivity)
       _ = l * L ^ 15 := by ring
   have hXPos : 0 < 4 * k ^ 2 * R := by positivity
-  have differentiableOnEqExp : Real.log (4 * k ^ 2 * R) ≤ 16 * L := by
+  have argumentInProof_397 : Real.log (4 * k ^ 2 * R) ≤ 16 * L := by
     calc Real.log (4 * k ^ 2 * R) ≤ Real.log (l * L ^ 15) := Real.log_le_log hXPos hX
       _ = Real.log l + 15 * Real.log L := by
-          rw [Real.log_mul hAlgebraMapNeZero.ne' (by positivity), Real.log_pow]
+          rw [Real.log_mul argumentInProof_405.ne' (by positivity), Real.log_pow]
           push_cast
           ring
       _ ≤ L + 15 * L := by

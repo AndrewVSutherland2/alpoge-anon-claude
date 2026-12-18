@@ -7,7 +7,7 @@ open Matrix Complex SiegelModularVarieties OptimalSubvarieties.PolynomialBounds 
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 variable {𝔩 : Lie (g + r)} {𝔥 : Lie g} {B : Submodule ℚ (subringInProof_9 g r ℚ)} {L : Sub r} {T T' : Pt (g + r)}
-variable (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ detEqUniv g r)
+variable (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ upperLeftSiegelDomain g r)
 include l1 m1 modelInProof hT
 
 theorem minpolyIdentityIdentity (powerSeriesCardLe : IsSymmMatrixCondition) (hd : TwoFamGenSymData 𝔩 𝔥 B L) (hn : SubSubmoduleCondition 𝔩 T) :

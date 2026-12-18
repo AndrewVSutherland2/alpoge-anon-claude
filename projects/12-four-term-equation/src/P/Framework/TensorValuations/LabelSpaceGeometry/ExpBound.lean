@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.DyadicCycleApproximation.OrderDualIntegral
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ValuationIdentity
+public import P.Framework.TensorValuations.LabelSpaceGeometry.RestrictionsSpecializeTo
 
 @[expose] public section
 
@@ -66,13 +66,13 @@ theorem polynomialInProof_44 {D : P → Type} [∀ p, Fintype (D p)] {U : (∀ p
     have := Real.log_nonneg one_le_two
     have := sum_nonneg fun j (_ : j ∈ univ) => hm j
     positivity
-  have differentiableOnEqExp : Real.log N ≤ Real.log 2 + (L * Real.log Λ - (∑ j, b j * m j) / G) := by
+  have argumentInProof_397 : Real.log N ≤ Real.log 2 + (L * Real.log Λ - (∑ j, b j * m j) / G) := by
     refine (Real.log_le_log (by exact_mod_cast hpos) (hN ▸ Nat.floor_le (by positivity))).trans_eq ?_
     rw [Real.log_mul two_ne_zero (by positivity), Real.log_div (by positivity) (by positivity), Real.log_pow,
       Real.log_prod fun j _ => by positivity, sum_div]
     simp only [Real.log_pow, Real.log_exp, mul_div_assoc]
   have hG' := (mul_le_mul_of_nonneg_right hG (Real.log_natCast_nonneg N)).trans
-    (mul_le_mul_of_nonneg_left differentiableOnEqExp h0.le)
+    (mul_le_mul_of_nonneg_left argumentInProof_397 h0.le)
   rw [mul_add, mul_sub, mul_div_cancel₀ _ h0.ne'] at hG'
   refine (F.mulLeMax _ _ _).trans ?_
   rw [F.mvPolynomialIdentity, Fintype.card_fin]

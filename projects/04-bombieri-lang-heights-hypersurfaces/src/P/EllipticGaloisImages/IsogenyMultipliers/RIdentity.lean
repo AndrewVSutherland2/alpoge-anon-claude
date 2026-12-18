@@ -21,8 +21,8 @@ theorem rEqAdd {N R : Matrix (Fin 2) (Fin 2) (ZMod p)}
   have e : ∀ i j, (R * N) i j = (N * R) i j := fun i j => by rw [h.eq]
   have mulIdentity_22 := e 0 0
   have hPermIdentity := e 0 1
-  have subNeZero := e 1 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at mulIdentity_22 hPermIdentity subNeZero
+  have argumentInProof_440 := e 1 0
+  simp only [Matrix.mul_apply, Fin.sum_univ_two] at mulIdentity_22 hPermIdentity argumentInProof_440
   by_cases h01Impl : N 0 1 = 0
   · by_cases h10Impl : N 1 0 = 0
     · have hd : N 0 0 - N 1 1 ≠ 0 := by
@@ -34,7 +34,7 @@ theorem rEqAdd {N R : Matrix (Fin 2) (Fin 2) (ZMod p)}
       have hFinCasesIdentity : R 0 1 * (N 0 0 - N 1 1) = 0 := by
         linear_combination -hPermIdentity + (R 0 0 - R 1 1) * h01Impl
       have hENNRealIdentity_11 : R 1 0 * (N 0 0 - N 1 1) = 0 := by
-        linear_combination subNeZero - (R 1 1 - R 0 0) * h10Impl
+        linear_combination argumentInProof_440 - (R 1 1 - R 0 0) * h10Impl
       refine ⟨R 0 0 - (R 0 0 - R 1 1) / (N 0 0 - N 1 1) * N 0 0,
         (R 0 0 - R 1 1) / (N 0 0 - N 1 1), addIff_36.2 ⟨by ring, ?_, ?_, ?_⟩⟩
       · rw [h01Impl, mul_zero]
@@ -48,7 +48,7 @@ theorem rEqAdd {N R : Matrix (Fin 2) (Fin 2) (ZMod p)}
       · field_simp
         linear_combination mulIdentity_22
       · field_simp
-        linear_combination subNeZero
+        linear_combination argumentInProof_440
   · refine ⟨R 0 0 - R 0 1 / N 0 1 * N 0 0, R 0 1 / N 0 1,
       addIff_36.2 ⟨by ring, by field_simp, ?_, ?_⟩⟩
     · field_simp

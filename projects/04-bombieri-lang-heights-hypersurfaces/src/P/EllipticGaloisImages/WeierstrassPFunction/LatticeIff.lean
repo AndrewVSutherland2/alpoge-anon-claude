@@ -46,7 +46,7 @@ private theorem weierstrassPIdentity_22 (M : PeriodPair) {z : ℂ} (hz : z ∉ M
     ((continuous_const.add continuous_id).tendsto' z (z + z) rfl).mono_left nhdsWithin_le_nhds
   have hPz : Tendsto M.weierstrassP (𝓝[≠] z) (𝓝 (M.weierstrassP z)) :=
     hP.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
-  have hMvPolynomialEqZero_2 : Tendsto (fun w ↦ M.weierstrassP (z + w)) (𝓝[≠] z) (𝓝 (M.weierstrassP (z + z))) :=
+  have argumentInProof_415 : Tendsto (fun w ↦ M.weierstrassP (z + w)) (𝓝[≠] z) (𝓝 (M.weierstrassP (z + z))) :=
     hQ.continuousAt.tendsto.comp haddImpl
   have hAevalEqZero_2 : Tendsto (fun w ↦ M.derivWeierstrassP (z + w)) (𝓝[≠] z)
       (𝓝 (M.derivWeierstrassP (z + z))) :=
@@ -59,13 +59,13 @@ private theorem weierstrassPIdentity_22 (M : PeriodPair) {z : ℂ} (hz : z ∉ M
   have hx : M.weierstrassP (z + z) = ((6 * M.weierstrassP z ^ 2 - M.g₂ / 2) /
       M.derivWeierstrassP z) ^ 2 / 4 - 2 * M.weierstrassP z := by
     have hlim := (((hl.pow 2).div_const 4).sub (tendsto_const_nhds (x := M.weierstrassP z))).sub hPz
-    refine (tendsto_nhds_unique (hMvPolynomialEqZero_2.congr' ?_) hlim).trans (by ring)
+    refine (tendsto_nhds_unique (argumentInProof_415.congr' ?_) hlim).trans (by ring)
     filter_upwards [hgood] with w hg
     exact latticePeriodPair derivWeierstrassPDerivWeierstrass differentiableOnDerivWeierstrass
       latticeZeroMem M z w hz hg.1 hg.2.2
   refine ⟨hx, ?_⟩
   have hlim := ((tendsto_const_nhds (x := M.derivWeierstrassP z)).add
-    (hl.mul (hMvPolynomialEqZero_2.sub (tendsto_const_nhds (x := M.weierstrassP z))))).neg
+    (hl.mul (argumentInProof_415.sub (tendsto_const_nhds (x := M.weierstrassP z))))).neg
   refine tendsto_nhds_unique (hAevalEqZero_2.congr' ?_) hlim
   filter_upwards [hgood] with w hg
   exact hderivHP_2 differentiableOnDerivWeierstrass

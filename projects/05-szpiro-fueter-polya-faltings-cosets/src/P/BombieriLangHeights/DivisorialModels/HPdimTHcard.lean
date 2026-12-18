@@ -9,7 +9,7 @@ import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize pointEq algebraMapInProof_2)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize pointEq algebraMapInProof_2)
 
 namespace LiftCondition_108
 
@@ -46,7 +46,7 @@ theorem hPdimTHcard : LiftCondition_108 := by
   intro G G' liftInProof_39 hL hC hPdimT E g F _ _ z w hcard hz hw
   have hG := liftInProof_39.1
   set g₀ := G g
-  have hAevalIff : g ≤ g₀ := hG.bLePow 1 g
+  have hAevalIff : g ≤ g₀ := hG.le_iterate 1 g
   have hLeRflIdentity_47 : g₀ ≤ G' g := liftInProof_39.le (i := 1) le_rfl (by norm_num)
   have hτ : Fintype.card E.τ ≤ g₀ := hcard.trans hAevalIff
   obtain ⟨hSfLeMul, hSc⟩ := hC E g₀ hτ
@@ -57,7 +57,7 @@ theorem hPdimTHcard : LiftCondition_108 := by
     exact hSc
   set g₁ := G^[2] g
   have hLeRflIdentity_5 : G g₀ ≤ g₁ := le_rfl
-  have hBoundInProof_12 : g₀ ≤ g₁ := hG.bLePow 1 g₀
+  have hBoundInProof_12 : g₀ ≤ g₁ := hG.le_iterate 1 g₀
   have hLeRflIdentity_29 : g₁ ≤ G' g := liftInProof_39.le (i := 2) le_rfl (by norm_num)
   have hPowEqIterateSuccApply : G g₁ ≤ G' g := liftInProof_39.le (i := 3) (Function.iterate_succ_apply' G 2 g).ge (by norm_num)
   let α := {f : S // w (z.val f) ≤ 1}

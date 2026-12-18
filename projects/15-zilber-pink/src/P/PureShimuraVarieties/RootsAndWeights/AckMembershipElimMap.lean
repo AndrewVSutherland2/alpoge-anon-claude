@@ -28,9 +28,9 @@ theorem matrixMemRangeBound : LieRingLieAlgebraCondition fun {_ _ _ H r} b => Is
     exact ⟨κ, _, R, _, _, this.1, .inl ⟨this.2, rfl, rfl⟩, tNotMem⟩
   have := is q (by decide) matrixIdentity_288.1 (.inr ⟨rfl, rfl, by rw [matrixIdentity_288.2]⟩)
   exact ⟨κ, _, R, _, _, this.1, .inr ⟨this.2, rfl, rfl⟩, tNotMem⟩
-theorem binaryPolynomial_7 : BinaryPolynomialImpl.SubSubalgebraCondition_2 := fun 𝔤 _ _ _ _ H r b ty _ a _ c =>
+theorem binaryPolynomial_7 : MatrixLieAlgebras.SubSubalgebraCondition_2 := fun 𝔤 _ _ _ _ H r b ty _ a _ c =>
   let ⟨_, _, _, _, _, E, _⟩ := matrixMemRangeBound 𝔤 H r b ty; killingFormEqZero E a c
-theorem ackMembershipElimMap : BinaryPolynomialImpl.IsOfFinAddOrderLinearIndependent := fun 𝔤 _ _ _ _ H r b 𝔲 ty red _ ⟨μ, m, m0⟩ nm => by
+theorem ackMembershipElimMap : MatrixLieAlgebras.IsOfFinAddOrderLinearIndependent := fun 𝔤 _ _ _ _ H r b 𝔲 ty red _ ⟨μ, m, m0⟩ nm => by
   obtain ⟨κ, _, R, g, d, E, num, tNotMem⟩ := matrixMemRangeBound 𝔤 H r b ty
   have sc : ∀ z ∈ 𝔲, (∀ x ∈ 𝔲 ⊓ H, ⁅x, z⁆ = 0) → z ∈ H := fun z a c => red.2.1 z a fun y k => by rw [← lie_skew, c y k, neg_zero]
   obtain ⟨n, ⟨b'⟩⟩ := linearIndependentMemSubmodule (R := R) red.1 sc

@@ -88,7 +88,7 @@ end hGGValuationCondition_5
 
 theorem hGGValuationCondition_5 : LogConditionLiftCondition_5 := by
   intro hzInProof_2 hPow G G' hGG' logHeightInProof_12 relativeFormAvoidsCenters extInProof_4 univInvFun s n P f hPs hf aevalElim_16
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   obtain ⟨phiInProof_4, toSInProof, -⟩ := logHeightInProof_12
   have hf1 : P.SmoothMatrixMembershipCondition 1 f := by
     obtain ⟨i, hi⟩ := P.one
@@ -99,16 +99,16 @@ theorem hGGValuationCondition_5 : LogConditionLiftCondition_5 := by
   have hms : P.m ≤ s := hPs.2.2.1
   obtain ⟨s1, hs1⟩ : ∃ s1, s1 = G (G s) := ⟨_, rfl⟩
   have hByIdentity_53 : s ≤ s1 := by
-    have := hG.bLePow 2 s
+    have := hG.le_iterate 2 s
     simpa [hs1] using this
-  have hHGG_5 : G s ≤ s1 := by rw [hs1]; exact (hG.valuationStrictBound_2 (G s)).le
+  have hHGG_5 : G s ≤ s1 := by rw [hs1]; exact (hG.lt_apply (G s)).le
   obtain ⟨H, hH0, boundedDegree_138, -, hHp⟩ := relativeFormAvoidsCenters s1 n (hns.trans hByIdentity_53)
   have hSizeSumEqHsize : ∀ C ∈ P.log, AlgOfSize s1 C.Y.τ 1 ∧ ∀ j, AlgOfSize s1 C.Y.τ (C.a * C.ι (e j)) := by
     intro C hC
     have ha : AlgOfSize s C.Y.τ C.a := (hPs.2.2.2 C hC).2.2
     have hmapImpl := ((hzInProof_2 n C.Y).1 P.B C.ι C.map).2.2.1
     have hSingleIdentityDivisibility : ∀ j, AlgOfSize (G s) C.Y.τ (C.ι (e j)) := fun j => (hmapImpl (G s) (e j)).mpr (hSubIdentity_3.2 j)
-    have ha' : AlgOfSize (G s) C.Y.τ C.a := hGGValuationCondition_5.algOfSize (hG.valuationStrictBound_2 s).le ha
+    have ha' : AlgOfSize (G s) C.Y.τ C.a := hGGValuationCondition_5.algOfSize (hG.lt_apply s).le ha
     refine ⟨?_, fun j => ?_⟩
     · have := (phiInProof_4 (hGGValuationCondition_5.indepInProof_4 C.Y) s C.a C.a ha ha).2.2.2.2.2 1
         (by simpa using Nat.one_le_two_pow)
@@ -155,7 +155,7 @@ theorem hGGValuationCondition_5 : LogConditionLiftCondition_5 := by
       exact this
   obtain ⟨s2, hs2Impl⟩ : ∃ s2, s2 = L + G s := ⟨_, rfl⟩
   obtain ⟨b, hbspanImpl, hb0Impl, hAlgOfSizeEqBy_2, hHbspan_2⟩ :=
-    univInvFun s2 n L N P e (hGGValuationCondition_5.sizeBound_2 P (by have := (hG.valuationStrictBound_2 s).le; omega) hPs)
+    univInvFun s2 n L N P e (hGGValuationCondition_5.sizeBound_2 P (by have := (hG.lt_apply s).le; omega) hPs)
       (hGGValuationCondition_5.famInProof_5 _ (by omega) hSubIdentity_3) (by omega) f hfspan hf aevalElim_16
   have hres : P.SmoothMatrixMembershipCondition L (b ^ L * Δ) := by
     have := hPow n (G s1) P b Δ (hL ▸ hHbspan_2) (detIdentity_104 b hbspanImpl)
@@ -169,7 +169,7 @@ theorem hGGValuationCondition_5 : LogConditionLiftCondition_5 := by
       (phiInProof_4 (hGGValuationCondition_5.indepInProof_4 P.B) s (P.y i0) (P.y i0) hy0 hy0).2.2.2.2.1
     have hHGG_13 : G s ≤ s2 := by omega
     have hHGG_4 : G s2 ≤ s3Impl := by omega
-    have hHGG_11 : s2 ≤ G s2 := (hG.valuationStrictBound_2 s2).le
+    have hHGG_11 : s2 ≤ G s2 := (hG.lt_apply s2).le
     let w : Option (Fin n) → P.B.K := fun o => o.elim b P.B.τ
     have hw : ∀ l, AlgOfSize s3Impl (hGGValuationCondition_5.indepInProof_4 P.B).y (w l) := by
       intro l
@@ -192,18 +192,18 @@ theorem hGGValuationCondition_5 : LogConditionLiftCondition_5 := by
   have hG1Impl : G s ≤ G^[1] s := by simp
   have hs1' : s1 ≤ G^[2] s := hs1 ▸ hG.powBoundInProof_4 hG1Impl
   have hPowEqPowBound_37 : G s1 ≤ G^[3] s := hG.powBoundInProof_4 hs1'
-  have hn3 : n ≤ G^[3] s := hns.trans (hG.bLePow 3 s)
-  have hMBound : P.m ≤ G^[3] s := hms.trans (hG.bLePow 3 s)
+  have hn3 : n ≤ G^[3] s := hns.trans (hG.le_iterate 3 s)
+  have hMBound : P.m ≤ G^[3] s := hms.trans (hG.le_iterate 3 s)
   have h23 : 2 ≤ G^[3] s := le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 s) (by norm_num))
-  have h4 : 2 * n ≤ G^[4] s := hG.mulLeMax h23 hn3
-  have h5 : 2 * n * P.m ≤ G^[5] s := hG.mulLeMax h4 (hG.up hMBound (by norm_num))
-  have h6Impl : G s1 + 2 * n * P.m ≤ G^[6] s := hG.add_memInProof (hG.up hPowEqPowBound_37 (by norm_num)) h5
+  have h4 : 2 * n ≤ G^[4] s := hG.mul_le_iterate_succ h23 hn3
+  have h5 : 2 * n * P.m ≤ G^[5] s := hG.mul_le_iterate_succ h4 (hG.up hMBound (by norm_num))
+  have h6Impl : G s1 + 2 * n * P.m ≤ G^[6] s := hG.add_le_iterate_succ (hG.up hPowEqPowBound_37 (by norm_num)) h5
   have honeImpl : 1 ≤ G^[6] s := le_trans (by norm_num) (hG.up h23 (by norm_num))
-  have frameInProof_24 : L ≤ G^[7] s := hL ▸ hG.add_memInProof h6Impl honeImpl
-  have hs2' : s2 ≤ G^[8] s := hs2Impl ▸ hG.add_memInProof frameInProof_24 (hG.up hG1Impl (by norm_num))
+  have frameInProof_24 : L ≤ G^[7] s := hL ▸ hG.add_le_iterate_succ h6Impl honeImpl
+  have hs2' : s2 ≤ G^[8] s := hs2Impl ▸ hG.add_le_iterate_succ frameInProof_24 (hG.up hG1Impl (by norm_num))
   have hPowEqPowBound_32 : G s2 ≤ G^[9] s := hG.powBoundInProof_4 hs2'
-  have h10Impl : G s2 + L ≤ G^[10] s := hG.add_memInProof hPowEqPowBound_32 (hG.up frameInProof_24 (by norm_num))
-  have hPowEqCeilLtAddOne : s3Impl ≤ G^[11] s := hEquivIdentity ▸ hG.add_memInProof h10Impl (hG.up hPowEqPowBound_37 (by norm_num))
+  have h10Impl : G s2 + L ≤ G^[10] s := hG.add_le_iterate_succ hPowEqPowBound_32 (hG.up frameInProof_24 (by norm_num))
+  have hPowEqCeilLtAddOne : s3Impl ≤ G^[11] s := hEquivIdentity ▸ hG.add_le_iterate_succ h10Impl (hG.up hPowEqPowBound_37 (by norm_num))
   have hHGGIdentity : G s3Impl ≤ G' s := hGG'.le (hG.powBoundInProof_4 hPowEqCeilLtAddOne) (by norm_num)
   have monicInProof_37 : L ≤ G' s := hGG'.le frameInProof_24 (by norm_num)
   exact ⟨L, b ^ L * Δ, by omega, monicInProof_37, mul_ne_zero (pow_ne_zero _ hb0Impl) hValueNonneg_26,

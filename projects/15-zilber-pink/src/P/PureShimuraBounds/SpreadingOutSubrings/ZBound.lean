@@ -24,7 +24,7 @@ theorem mvPolynomialMulIdentity (i : a.subalgebraInProof ξ) {f : T.F} {Φ : T.R
   have : mulIdentity (monoMvPolynomial g ms.1.1) e 1 := ⟨l⟩
   have u : ∀ {x}, submoduleAddSubmonoid m R x → SubmoduleMatrixCondition ℂ ((monoMvPolynomial g ms.1.1).mvPolynomialInProof_3 k) (inlEqPow m ξ) (T.ev ξ x) := fun h =>
     mvPolynomialRec (i := 1) (impAevalIff (mvPolynomialAlgebraMap_8 ms.1 h ξ) (leSupMemUnivLe g 1 (by omega) R))
-  have : mulIdentity (monoMvPolynomial g ms.1.1) (contDiffAtEqFderiv ℂ (m.κ → ℂ)) 1 := ⟨subgroupEquivEval _ _ _⟩
+  have : mulIdentity (monoMvPolynomial g ms.1.1) (contDiffAtEqFderiv ℂ (m.κ → ℂ)) 1 := ⟨le_seq_of_le _ _ _⟩
   have o := pMemIdeal p q
   have i' : T.ev ξ (m.z (a.I 0) * m.J a.I) ≠ 0 := i
   rw [map_mul] at o i'
@@ -36,7 +36,7 @@ theorem mvPolynomialInProof_955 (kl : TraceCondition) (fractionRingAlgebraMap : 
     (∀ u e i, u.length ≤ 3 → SubmoduleMatrixCondition ℂ ((monoMvPolynomial g ms.1.1).mvPolynomialInProof_3 32) (inlEqPow m ξ) (ε (P.supportMemIdeal u e i))) ∧
       (∀ i j k, SubmoduleMatrixCondition ℂ ((monoMvPolynomial g ms.1.1).mvPolynomialInProof_3 32) (inlEqPow m ξ) (ε (P.Γ i j k))) ∧ ∀ j i k, SubmoduleMatrixCondition ℂ ((monoMvPolynomial g ms.1.1).mvPolynomialInProof_3 37) (inlEqPow m ξ) (ε (P.c j i k)) := by
   have : mulIdentity (monoMvPolynomial g ms.1.1) (Fintype.card m.κ) 0 := ⟨ms.1.2.1⟩
-  have : mulIdentity (monoMvPolynomial g ms.1.1) (contDiffAtEqFderiv ℂ (m.κ → ℂ)) 1 := ⟨subgroupEquivEval _ _ _⟩
+  have : mulIdentity (monoMvPolynomial g ms.1.1) (contDiffAtEqFderiv ℂ (m.κ → ℂ)) 1 := ⟨le_seq_of_le _ _ _⟩
   have : mulIdentity (monoMvPolynomial g ms.1.1) N 0 := ⟨l⟩
   have : mulIdentity (monoMvPolynomial g ms.1.1) n 0 := ⟨a.hn.trans_le ms.1.2.2.2.1⟩
   have := ForAllDataInProof.intermediateFieldInProof_11.monoMvPolynomial g ms.1.1
@@ -87,8 +87,8 @@ theorem zBound_2 (fr : SubringAddSubgroupCondition) (gb : SubtypeRowCondition) (
   replace lieLeNorm := fun g => (lieLeNorm ℂ ⟨_, trivial, inv_mul_cancel₀ (Nat.cast_ne_zero.2 c₀.factorial_ne_zero)⟩ g).1
   have ev : ∀ (w : Fin s.N → List (Fin s.m)) (b : Fin s.N → Fin s.m), SubringMatrixCondition_7 μ (o.pr ξ) (of fun i => c.row (w i) (b i))
     ((of fun i => c.row (w i) (b i)).map (μ.val (o.pr ξ))) := fun w b i j => ⟨monomialMemK r _ _ _, rfl⟩
-  have algebraMapIdentity_6 : SubringMatrixCondition_7 μ (o.pr ξ) (isKillingDistinct D.L μ.M)⁻¹ (isKillingDistinct D.L ℂ)⁻¹ := by
-    rw [show isKillingDistinct D.L μ.M = (isKillingDistinct D.L ℂ).map (algebraMap ℂ μ.M) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℂ μ.M) _).symm, evalIff_3]
+  have algebraMapIdentity_6 : SubringMatrixCondition_7 μ (o.pr ξ) (killingMatrix D.L μ.M)⁻¹ (killingMatrix D.L ℂ)⁻¹ := by
+    rw [show killingMatrix D.L μ.M = (killingMatrix D.L ℂ).map (algebraMap ℂ μ.M) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℂ μ.M) _).symm, evalIff_3]
     exact .const r.1 _
   have etaleLam : SubringMatrixCondition_7 μ (o.pr ξ) (of fun i => c.row (w i) (b i))ᵀ ((of fun i => c.row (w i) (b i)).map (μ.val (o.pr ξ)))ᵀ := fun i j => ev w b j i
   have e1 := ringHomEqCoeff_2 r.1 (((SubringMatrixCondition_7.const r.1 E₀).mul r.1 algebraMapIdentity_6).mul r.1 etaleLam) Q e
@@ -96,7 +96,7 @@ theorem zBound_2 (fr : SubringAddSubgroupCondition) (gb : SubtypeRowCondition) (
   rw [← hf, (polynomialMvPolynomial_3 f).2, ← mvPolynomialIdentity_43, ← ((lieLeNorm k).1 mk).2 Q hQ, ← mulIdentity_71, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← matrixValuationSubring, Matrix.mul_assoc g₀,
     Matrix.mul_assoc g₀] at e1
   have : mulIdentity (monoMvPolynomial g ms.1.1) (Fintype.card m.κ) 0 := ⟨ms.1.2.1⟩
-  have : mulIdentity (monoMvPolynomial g ms.1.1) (contDiffAtEqFderiv ℂ (m.κ → ℂ)) 1 := ⟨subgroupEquivEval _ _ _⟩
+  have : mulIdentity (monoMvPolynomial g ms.1.1) (contDiffAtEqFderiv ℂ (m.κ → ℂ)) 1 := ⟨le_seq_of_le _ _ _⟩
   have : mulIdentity (monoMvPolynomial g ms.1.1) s.N 0 := ⟨sh.sz.1.1⟩
   have : submoduleInProof_25 (monoMvPolynomial g ms.1.1) s.L 0 := ⟨sh.sz.1⟩
   have : mulIdentity (monoMvPolynomial g ms.1.1) e' 1 := ⟨he⟩
@@ -110,6 +110,6 @@ theorem zBound_2 (fr : SubringAddSubgroupCondition) (gb : SubtypeRowCondition) (
       exact (((polynomialMvPolynomial_3 f).2.symm.trans (congrArg _ (h.trans (ofApplyEqRange c w₀ w b₀ b i j).symm))).trans (e2 i j).2) ▸ mvPolynomialRec t) e
   rw [← e1] at z
   have z1Impl := (en T m _ (up 63) Φ).1 ξ genIdentity ((mvPolynomialMulIdentity g r1 ms p i he q).2 z)
-  have z2Impl := ((en T m _ (up 64) Φ).2 (by rw [Sc.succImpl]; exact z1Impl)).2.2.1 _ (subgroupEquivEval _ _ _) dg fx
+  have z2Impl := ((en T m _ (up 64) Φ).2 (by rw [Sc.succImpl]; exact z1Impl)).2.2.1 _ (le_seq_of_le _ _ _) dg fx
   exact impMatrix z2Impl (((monoMvPolynomial g ms.1.1).succImpl 64).ge.trans ((monoMvPolynomial g ms.1.1).up (j := 99)))
 end PureShimuraBounds.C.IsJacobsonRingMaxSizeTheory

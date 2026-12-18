@@ -33,7 +33,7 @@ theorem evalIdentity_21 {O : ValuationSubring K} {π : K} (hπ : ValuationCondit
     (hValuationBound_2 : g ∈ O) : ∃ n : ℕ, O.valuation g = O.valuation π ^ n := by
   obtain ⟨j, hj⟩ := hπ.2 g hg
   have primrecSuccPolynomial : O.valuation π < 1 := hπ.1.valuationLtOne_8
-  have hValueNeZero : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hπ.1.1
+  have argumentInProof_428 : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hπ.1.1
   have hg1 : O.valuation g ≤ 1 := (O.valuation_le_one_iff _).2 hValuationBound_2
   have hj0 : 0 ≤ j := by
     by_contra hneg
@@ -43,7 +43,7 @@ theorem evalIdentity_21 {O : ValuationSubring K} {π : K} (hπ : ValuationCondit
     have hlt : O.valuation π ^ (m + 1) < 1 := pow_lt_one' primrecSuccPolynomial (Nat.succ_ne_zero m)
     rw [this] at hg1
     have hmul := mul_le_mul' hg1 (le_refl (O.valuation π ^ (m + 1)))
-    rw [inv_mul_cancel₀ (pow_ne_zero _ hValueNeZero), one_mul] at hmul
+    rw [inv_mul_cancel₀ (pow_ne_zero _ argumentInProof_428), one_mul] at hmul
     exact absurd hmul (not_le.2 hlt)
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hj0
   exact ⟨n, by rw [hj, zpow_natCast]⟩

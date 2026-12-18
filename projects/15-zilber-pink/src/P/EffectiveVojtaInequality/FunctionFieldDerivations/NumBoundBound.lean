@@ -57,21 +57,21 @@ theorem numBoundBound : EffectiveFormLiftCondition_3 := by
     have hn1 : n ≤ G^[0] g := by simp; omega
     have hk1Impl : k ≤ G^[0] g := by simp; omega
     have hOneStrictBound_3 : κ ≤ G^[0] g := by simp; omega
-    have hng : n + g ≤ G^[1] g := hG.1.add_memInProof hn1 h0
+    have hng : n + g ≤ G^[1] g := hG.1.add_le_iterate_succ hn1 h0
     have ht2Impl : t ≤ G^[2] g := ht.trans (hG.1.powBoundInProof_4 hng)
-    have zeroLeCardDistinct : k * t ≤ G^[3] g := hG.1.mulLeMax (hG.1.up hk1Impl (by norm_num)) ht2Impl
+    have zeroLeCardDistinct : k * t ≤ G^[3] g := hG.1.mul_le_iterate_succ (hG.1.up hk1Impl (by norm_num)) ht2Impl
     have honeImpl : 1 ≤ G^[3] g := hG.1.up (i := 0) (show 1 ≤ g by omega) (by norm_num)
-    have hMulEqOneLeMulOfOneLeOfOneLe_4 : k * t + 1 ≤ G^[4] g := hG.1.add_memInProof zeroLeCardDistinct honeImpl
-    have hPowIdentity_35 : a ≤ G^[5] g := hG.1.mulLeMax (hG.1.up hk1Impl (by norm_num)) hMulEqOneLeMulOfOneLeOfOneLe_4
-    have hInrMembership : n + g + k ≤ G^[2] g := hG.1.add_memInProof (hG.1.up hng (by norm_num)) (hG.1.up hk1Impl (by norm_num))
-    have hsum2 : n + g + k + κ ≤ G^[3] g := hG.1.add_memInProof hInrMembership (hG.1.up hOneStrictBound_3 (by norm_num))
-    have hCardEqStabilizer : n + g + k + κ + a ≤ G^[6] g := hG.1.add_memInProof (hG.1.up hsum2 (by norm_num)) hPowIdentity_35
+    have hMulEqOneLeMulOfOneLeOfOneLe_4 : k * t + 1 ≤ G^[4] g := hG.1.add_le_iterate_succ zeroLeCardDistinct honeImpl
+    have hPowIdentity_35 : a ≤ G^[5] g := hG.1.mul_le_iterate_succ (hG.1.up hk1Impl (by norm_num)) hMulEqOneLeMulOfOneLeOfOneLe_4
+    have hInrMembership : n + g + k ≤ G^[2] g := hG.1.add_le_iterate_succ (hG.1.up hng (by norm_num)) (hG.1.up hk1Impl (by norm_num))
+    have hsum2 : n + g + k + κ ≤ G^[3] g := hG.1.add_le_iterate_succ hInrMembership (hG.1.up hOneStrictBound_3 (by norm_num))
+    have hCardEqStabilizer : n + g + k + κ + a ≤ G^[6] g := hG.1.add_le_iterate_succ (hG.1.up hsum2 (by norm_num)) hPowIdentity_35
     have hMvPolynomialEqZero : G (n + g + k + κ + a) ≤ G^[7] g := hG.1.powBoundInProof_4 hCardEqStabilizer
     have htwo : 2 ≤ G^[5] g :=
       hG.1.up (i := 1) (show 2 ≤ G g by have := hG.1.addBound_4 g; omega) (by norm_num)
-    have h2aImpl : 2 * a ≤ G^[6] g := hG.1.mulLeMax htwo hPowIdentity_35
-    have hPowEqAddMem_5 : g + 2 * a ≤ G^[7] g := hG.1.add_memInProof (hG.1.up h0 (by norm_num)) h2aImpl
-    have hPowEqAddMem_2 : g' ≤ G^[8] g := hG.1.add_memInProof hPowEqAddMem_5 hMvPolynomialEqZero
+    have h2aImpl : 2 * a ≤ G^[6] g := hG.1.mul_le_iterate_succ htwo hPowIdentity_35
+    have hPowEqAddMem_5 : g + 2 * a ≤ G^[7] g := hG.1.add_le_iterate_succ (hG.1.up h0 (by norm_num)) h2aImpl
+    have hPowEqAddMem_2 : g' ≤ G^[8] g := hG.1.add_le_iterate_succ hPowEqAddMem_5 hMvPolynomialEqZero
     exact hG.le (hG.1.powBoundInProof_4 hPowEqAddMem_2) (by norm_num)
   refine ⟨ρ, hρ.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hFInProof) kInProof.le),
     fun F _ _ J γ' c z τ M hP hγ hnorm hfam => ?_⟩

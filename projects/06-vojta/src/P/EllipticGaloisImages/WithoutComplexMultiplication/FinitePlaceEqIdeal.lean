@@ -47,7 +47,7 @@ theorem oneLeVAdd {n : ℕ} (hn0Impl : n ≠ 0) (hn : (n : 𝓞 F) ∈ v.asIdeal
   have hCoeffNeMapZero : (n : 𝓞 F) ≠ 0 := Nat.cast_ne_zero.2 hn0Impl
   have hlt : v.intValuation (n : 𝓞 F) < 1 := (v.intValuation_lt_one_iff_mem _).2 hn
   have hNeInProof : v.intValuation (n : 𝓞 F) ≠ 0 := v.intValuation_ne_zero _ hCoeffNeMapZero
-  have differentiableOnEqExp : WithZero.log (v.intValuation (n : 𝓞 F)) < 0 :=
+  have argumentInProof_397 : WithZero.log (v.intValuation (n : 𝓞 F)) < 0 :=
     (WithZero.log_lt_iff_lt_exp hNeInProof).2 (by rwa [WithZero.exp_zero])
   unfold vAdd
   rw [← map_natCast (algebraMap (𝓞 F) F) n, HeightOneSpectrum.valuation_of_algebraMap]

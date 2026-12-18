@@ -75,7 +75,7 @@ theorem subIdentity_26 (gen : ∀ (ι : Type) [Fintype ι], M.genClosure (Set.ra
       (∀ (ι : Type) [Fintype ι] (S S' : M.Sub ι), f ι (S ⊓ S') = f ι S ⊓ f ι S') ∧
       ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (t : Matrix κ ι ℤ) (S : M.Sub ι),
         f κ (S.map (intMatrixCast ℚ t)) = subCarrier t (f ι S) := by
-  have dense (ι : Type) [Fintype ι] (S : M.Sub ι) : S ∈ RealValuedLattice.isAlgClosedIsLocalRing {S | ∃ d : PosSubmoduleEquivTendstoLocallyData A ι, d.eval U = S} :=
+  have dense (ι : Type) [Fintype ι] (S : M.Sub ι) : S ∈ RealValuedLattice.rankClosure {S | ∃ d : PosSubmoduleEquivTendstoLocallyData A ι, d.eval U = S} :=
     fun ε hε => ((gen ι).ge trivial ε hε).imp fun _ ⟨hB, isOpenMemTarget⟩ => ⟨PosSubmoduleEquivTendstoLocallyData.evalEqX top hB, isOpenMemTarget⟩
   have key (ι : Type) [Fintype ι] : ∃ f : M.Sub ι → SubCarrier T ι, (∀ d : PosSubmoduleEquivTendstoLocallyData A ι, f (d.eval U) = evalEvalBound pure d) ∧
       (∀ S, RealValuedLattice.val (f S) = RealValuedLattice.val S) ∧ ∀ S S', f (S ⊓ S') = f S ⊓ f S' := by

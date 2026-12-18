@@ -43,8 +43,8 @@ theorem genIdentityBaseMap : RingsProductRootAdaptData → AddSubmonoidCondition
   choose T₂ f₂ existsIsUnitFactorial_2 using fun h => existsIsUnitFactorial_2 AlgebraicNumbersImpl E L J n r m p κ τ δ y A₀ η D ω base r₀ arrGt N d N' d' q e q' l S (G h) (x h) (x h) G' (P h) (P h) z (pMemIdeal h) (polynomialInProof h) (polynomialInProof h)
   obtain ⟨T₃, f₃, pu⟩ := pu AlgebraicNumbersImpl E L J n r m p κ τ δ y A₀ η D ω base r₀ arrGt N d N' d' q e q' l S _ _ _ G' _ _ z (pMemIdeal none) (polynomialInProof none) (polynomialInProof none)
   obtain ⟨filterEmb, f₄, pm⟩ := pm AlgebraicNumbersImpl E L J n r m p κ τ δ y A₀ η D ω base r₀ arrGt N d N' d' q e q' l S _ _ _ G' _ _ z (pMemIdeal none) (polynomialInProof none) (polynomialInProof none)
-  obtain ⟨c, θ, ϑ, ν, chartAtIdentity, iter, statement_eq_proof_type⟩ := hvImpl ⟨N, n, d, N', d', r, q, e, l, S⟩ J (Fin q') rfl rfl rfl
-  refine ⟨N', d', r, q, e, q', u, u', l, S, c, θ, ϑ, ν, G', chartAtIdentity, (polynomialInProof none).evalEqZero_3, statement_eq_proof_type, fun T submoduleInProof_51 => ?_⟩
+  obtain ⟨c, θ, ϑ, ν, chartAtIdentity, iter, argumentInProof_159⟩ := hvImpl ⟨N, n, d, N', d', r, q, e, l, S⟩ J (Fin q') rfl rfl rfl
+  refine ⟨N', d', r, q, e, q', u, u', l, S, c, θ, ϑ, ν, G', chartAtIdentity, (polynomialInProof none).evalEqZero_3, argumentInProof_159, fun T submoduleInProof_51 => ?_⟩
   obtain ⟨Δ, A, hAevalGt, r₁, hT⟩ := (o.rings AlgebraicNumbersImpl E p τ δ ((T ∪ (((⋃ h, ⋃ h', T₁ h h') ∪ ⋃ h, T₂ h) ∪ (T₃ ∪ filterEmb))) ∪ (((⋃ j, range (G' j).coeff) ∪ ⋃ h, ⋃ β, range ((P h).h β).coeff) ∪
     ((⋃ h, ⋃ β, range ((P h).u β).coeff) ∪ ⋃ h, ⋃ β, ⋃ i, ⋃ j, range ((P h).ψ β i j).coeff))) base ((submoduleInProof_51.union (((finite_iUnion fun h => finite_iUnion (f₁ h)).union (finite_iUnion f₂)).union
       (f₃.union f₄))).union (((finite_iUnion fun _ => fin _).union (finite_iUnion fun _ => finite_iUnion fun _ => fin _)).union ((finite_iUnion fun _ => finite_iUnion fun _ => fin _).union

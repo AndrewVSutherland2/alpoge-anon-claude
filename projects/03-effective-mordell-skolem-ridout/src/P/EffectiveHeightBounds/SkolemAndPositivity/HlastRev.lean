@@ -17,7 +17,7 @@ private theorem revEqN (N : ℕ) (c : Fin N → ℤ) :
   unfold revInProof_2
   rw [natDegree_eq_of_degree_eq (degree_sub_eq_left_of_degree_lt h), natDegree_X_pow]
 
-theorem hlastRev : ArithmeticRothCondition_45 := by
+theorem hlastRev : ZerosPeriodicFromOfSteps := by
   classical
   intro A C hCF hClosureMembership N M c u0 hlast hc hu
   obtain ⟨hmonImpl, hdegImpl⟩ := revEqN (N + 1) c

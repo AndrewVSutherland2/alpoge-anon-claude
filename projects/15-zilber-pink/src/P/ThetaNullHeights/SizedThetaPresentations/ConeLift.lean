@@ -20,7 +20,7 @@ def FrameMatrixCondition_2 (s M k : ℕ) (u : Matrix (Fin g) (Fin g) ℂ → ℂ
   SubringMulVecCondition s {d : ℂ × Matrix (Fin g) (Fin g) ℂ | SiegelImpl d.2} fun (o : Option (Option (arithmeticAbelianHeights g))) d =>
     o.elim (d.1 ^ k * u d.2) fun i => d.1 * expInProof M d.2 (f i)
 
-def MatrixSiegelCondition_26 (g M s : ℕ) : Prop := (∀ a : CharZeroDerivationRankGermData g M, FrameMatrixCondition_2 s M 1 fun τ => expInProof M τ a) ∧
+def BoundedThetaRelations (g M s : ℕ) : Prop := (∀ a : CharZeroDerivationRankGermData g M, FrameMatrixCondition_2 s M 1 fun τ => expInProof M τ a) ∧
   (∀ f : Frame g M, FrameMatrixCondition_2 s M (arithmeticAbelianHeights_2 g) fun τ => genFinsuppMembership M τ f) ∧
   (∀ E : Fin g → CharZeroDerivationRankGermData g M, FrameMatrixCondition_2 s M (g + 2) fun τ => matrixDet_5 M τ E) ∧
   ∀ (f : Frame g M) (c : Fin (g + 2) → CharZeroDerivationRankGermData g M),
@@ -28,7 +28,7 @@ def MatrixSiegelCondition_26 (g M s : ℕ) : Prop := (∀ a : CharZeroDerivation
       (Sum.elim (fun i d => d.1.1 * expInProof M d.2.1 (f i)) fun j d => d.1.2 * expInProof_2 M d.2.1 d.2.2 (c j))
 
 def ArithmeticAbelianHeightsCondition_68 (M₀ G : ℕ → ℕ) : Prop :=
-  ∀ g, 0 < M₀ g ∧ ∀ M, 0 < M → M₀ g ∣ M → MatrixSiegelCondition_26 g M (G (g + M))
+  ∀ g, 0 < M₀ g ∧ ∀ M, 0 < M → M₀ g ∣ M → BoundedThetaRelations g M (G (g + M))
 
 def ExpAlgebraMapCondition (P : GenRootAlgebraMapWeightedData g M) (σ₀ : CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M)
     (n₂ : (CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M) → ℤ) : Prop :=
@@ -85,7 +85,7 @@ variable (G : ℕ → ℕ)
 
 def ArithmeticAbelianHeightsCondition_8 : Prop := PairFilterLogUpdateCommData G ∧ CharZeroIntermediateFieldCondition_2 G ∧ CharZeroDerivationCondition G
 
-def IsAlgClosedAlgebraMapCondition : Prop := ∀ g M s, ArithmeticAbelianHeightsCondition_13 g M → g + M ≤ s → MatrixSiegelCondition_26 g M s → AlgebraicIndependentFamCondition (G s) (submoduleField_2 g M)
+def IsAlgClosedAlgebraMapCondition : Prop := ∀ g M s, ArithmeticAbelianHeightsCondition_13 g M → g + M ≤ s → BoundedThetaRelations g M s → AlgebraicIndependentFamCondition (G s) (submoduleField_2 g M)
 
 def SubfieldClosureCondition : Prop := ∀ g M, ArithmeticAbelianHeightsCondition_13 g M → ∀ x ∈ subfieldInProof_29 g M,
   fractionRingSubalgebraOpens g x ∈ Subfield.closure (Set.range fun o => submoduleField_2 g M (.inl o))
@@ -127,7 +127,7 @@ def LiftPairCondition_2 : Prop := ∀ G G', Lift G G' → IsAlgClosedAlgebraMapC
 def LiftPairCondition : Prop := SubfieldClosureCondition → ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → DependentEqnMvPolynomialDependent G'
 def LiftPairCondition_4 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → Pair G'
 def LiftPairCondition_5 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → Pair G → ArithmeticAbelianHeightsCondition_55 G'
-def LiftCondition_156 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ArithmeticAbelianHeightsCondition_8 G → LinearOrderFamCondition G'
+def LiftCondition_156 : Prop := ∀ G G', JumpLift 1 G G' → ArithmeticAbelianHeightsCondition_8 G → LinearOrderFamCondition G'
 def LiftConeConditionCondition_3 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → LinearOrderFamCondition G → MvPolynomialDenCondition G'
 def LiftConeConditionCondition_2 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → MvPolynomialDenCondition G → PrimeSubfieldCondition_3 G'
 def LiftConeConditionCondition_4 : Prop := ConeConeCondition → ∀ M₁ M₂ G G', Lift G G' → ArithmeticAbelianHeightsCondition_469 M₁ → ArithmeticAbelianHeightsCondition_68 M₂ G → IsAlgClosedAlgebraMapCondition G →

@@ -20,10 +20,10 @@ end PrimesIntegralIdentityCondition_2
 
 theorem hyLeMaxLeft (merge : SubPrimesCondition) (sup : SummableNeTopOfTsumNeTopTheory.PrimesSubCondition_7) : PrimesIntegralIdentityCondition_2 := by
   classical
-  intro A y z δ R hδ xEqZero subringInProof_8 hy hz ℓ n hn
+  intro A y z δ R hδ argumentInProof_444 subringInProof_8 hy hz ℓ n hn
   have hy' := (hy.lowNegLeNeg (le_max_left R δ)).leOrGtNegDiv hδ
   have hz' := (hz.lowNegLeNeg (le_max_left R δ)).leOrGtNegDiv hδ
-  have h := merge A hδ (le_max_right R δ) xEqZero subringInProof_8 (hy.lowNegLeNeg (le_max_left R δ))
+  have h := merge A hδ (le_max_right R δ) argumentInProof_444 subringInProof_8 (hy.lowNegLeNeg (le_max_left R δ))
     (hz.lowNegLeNeg (le_max_left R δ)) (fun S => A.B.grpOverPrimes ℓ S n) (CardIocSumNonposTheory.subEqZero_5 A ℓ n)
     (fun hMap_8 => if hMap_8 = ℓ then -1 else 0) (Real.log ℓ)⁻¹ (PrimesIntegralIdentityCondition_2.logLogPos_7 ℓ) 0 le_rfl
     fun S S' hS hS' => by
@@ -31,8 +31,8 @@ theorem hyLeMaxLeft (merge : SubPrimesCondition) (sup : SummableNeTopOfTsumNeTop
       linarith [sup A ℓ S S' n hS hS']
   simp only [ite_mul, neg_one_mul, zero_mul, tsum_ite_eq, mul_zero, sub_zero] at h
   have top := CardIocSumNonposTheory.subEqZero_4 A ℓ hn
-  rw [CardIocSumNonposTheory.stepIdentity_5 A ℓ xEqZero.1 hn, CardIocSumNonposTheory.stepIdentity_5 A ℓ subringInProof_8.1 hn,
-    CardIocSumNonposTheory.stepIdentity_5 A ℓ (xEqZero.box subringInProof_8).1 hn,
+  rw [CardIocSumNonposTheory.stepIdentity_5 A ℓ argumentInProof_444.1 hn, CardIocSumNonposTheory.stepIdentity_5 A ℓ subringInProof_8.1 hn,
+    CardIocSumNonposTheory.stepIdentity_5 A ℓ (argumentInProof_444.box subringInProof_8).1 hn,
     hy'.stepEqIoc hδ (fun S => A.B.grpOverPrimes ℓ S n) (CardIocSumNonposTheory.subEqZero_5 A ℓ n) top le_rfl,
     hz'.stepEqIoc hδ (fun S => A.B.grpOverPrimes ℓ S n) (CardIocSumNonposTheory.subEqZero_5 A ℓ n) top le_rfl,
     (hy'.box hδ hz').stepEqIoc hδ (fun S => A.B.grpOverPrimes ℓ S n) (CardIocSumNonposTheory.subEqZero_5 A ℓ n) top

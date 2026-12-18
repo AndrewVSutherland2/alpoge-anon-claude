@@ -135,7 +135,7 @@ theorem primeMultipliersDistinct (hU : WeierstrassCurvePeriodPairCondition) (hF 
   have hc0 : c ≠ 0 := by
     rintro rfl
     exact hu0 (by rw [hc, zero_smul])
-  have memComplSingletonIff : (2 : ZMod p) ≠ 0 := by
+  have argumentInProof_436 : (2 : ZMod p) ≠ 0 := by
     intro h
     have hd := (ZMod.natCast_eq_zero_iff 2 p).1 (by exact_mod_cast h)
     have := Nat.le_of_dvd two_pos hd
@@ -148,11 +148,11 @@ theorem primeMultipliersDistinct (hU : WeierstrassCurvePeriodPairCondition) (hF 
     have h2 := (hrel τ hτ).2 h
     set R := matrixZMod_9 e₁ e₁ (toAffinePoint_11 (τ : ℂ →+* ℂ) (hfix W₁ τ hτ))
     rw [hc, neg_mul, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one] at h2
-    have hAddNeZero_3 : (2 * c) • R = 0 := by
+    have argumentInProof_401 : (2 * c) • R = 0 := by
       rw [mul_smul, two_smul]
       nth_rw 1 [← h2]
       exact neg_add_cancel _
-    have hR0Impl : R = 0 := (smul_eq_zero.1 hAddNeZero_3).resolve_left (mul_ne_zero memComplSingletonIff hc0)
+    have hR0Impl : R = 0 := (smul_eq_zero.1 argumentInProof_401).resolve_left (mul_ne_zero argumentInProof_436 hc0)
     have hkerImpl := (matrixZModIff he₁ _).1 hR0Impl (Pi.single 0 1)
     have hptImpl : e₁ (Pi.single 0 1) = e₁ 0 := by
       rw [map_zero]

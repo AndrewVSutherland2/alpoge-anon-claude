@@ -14,11 +14,11 @@ def subalgebraInProof (a : ℕ) : Set (V a) := {x | ∀ j, x j ≠ 0 ∧ ‖x j�
 section
 variable {s a m r : ℕ} (ζ : V s) (R : ℕ)
 def MvPolynomialAevalCondition_8 {κ : Type} (Q : MvPolynomial κ ℂ) : Prop :=
-  ∃ P : MvPolynomial (Fin s ⊕ κ) ℤ, TotalDegreeCondition R P ∧ Q = aeval (Sum.elim (fun i => C (ζ i)) X) P
+  ∃ P : MvPolynomial (Fin s ⊕ κ) ℤ, SizeAtMost R P ∧ Q = aeval (Sum.elim (fun i => C (ζ i)) X) P
 structure SubmoduleCompletionMvPolynomialData (F : ℕ → ℕ) : Prop where
   grImpl : submoduleCompletion F
   up : s ≤ F 0 ∧ ∀ i, ‖ζ i‖ ≤ F 0
-  lo : ∀ R (P : MvPolynomial (Fin s) ℤ), TotalDegreeCondition R P → aeval ζ P ≠ 0 → 1 ≤ F R * ‖aeval ζ P‖
+  lo : ∀ R (P : MvPolynomial (Fin s) ℤ), SizeAtMost R P → aeval ζ P ≠ 0 → 1 ≤ F R * ‖aeval ζ P‖
 def ValuationAlgebraMapCondition (S : Set (V a)) (f : V a → ℂ) : Prop :=
   ∃ Q : MvPolynomial (Option (Fin a)) ℂ, MvPolynomialAevalCondition_8 ζ R Q ∧ Q ≠ 0 ∧ ∀ x ∈ S, eval (fun o => o.elim (f x) x) Q = 0
 def valuationSubringInProof (S : Set (V a)) (f : V a → V m) (g : V a → ℂ) : Prop :=
@@ -36,7 +36,7 @@ def mono (M : Matrix (Fin a) (Fin a) ℕ) (w : V a) : V a := fun j => ∏ i, w i
 def ringHomBound (Q : MvPolynomial (Option (Fin r)) ℂ) (p : V r) : Polynomial ℂ :=
   aeval (fun o => o.elim Polynomial.X fun i => Polynomial.C (p i)) Q
 end
-def subringInProof_3 (k : ℕ) (P : ∀ {s : ℕ}, V s → ℕ → ℕ → Prop) : Prop := ∀ s (ζ : V s) F R, SubmoduleCompletionMvPolynomialData ζ F → ContainsSpecialLinearImpl R → P ζ R (F^[k] R)
+def subringInProof_3 (k : ℕ) (P : ∀ {s : ℕ}, V s → ℕ → ℕ → Prop) : Prop := ∀ s (ζ : V s) F R, SubmoduleCompletionMvPolynomialData ζ F → IsLarge R → P ζ R (F^[k] R)
 
 def SubringComapIdentityCondition : Prop := subringInProof_3 2 fun ζ R R' => ∀ a m ρ (g : V a → V m) (h : V a → ℂ) (Q : MvPolynomial (Option (Fin m)) ℂ), a ≤ R → m ≤ R →
   AnalyticOnNhd ℂ g (RangeIsAlgClosedCondition ρ a) → AnalyticOnNhd ℂ h (RangeIsAlgClosedCondition ρ a) → (∀ i, ValuationAlgebraMapCondition ζ R (RangeIsAlgClosedCondition ρ a) (g · i)) → MvPolynomialAevalCondition_8 ζ R Q →
@@ -71,11 +71,11 @@ def PolynomialSubringCondition : Prop := ∀ (a d k : ℕ) (ρ : ℝ) (P : V a �
 def IdealMvPolynomialCondition_3 : Prop := subringInProof_3 60 fun ζ R R' => ∀ a k (r : V a → V k), Lst ζ R 1000 r → (∀ x ∈ RangeIsAlgClosedCondition 1000 a, Function.Injective (r x)) →
   MvPolynomialSubmoduleSubgroupData ζ R' {p : V (a + 1) | Fin.tail p ∈ subalgebraInProof a ∧ p 0 ∉ Set.range (r (Fin.tail p))} fun a' ψ =>
     ∀ w ∈ RangeIsAlgClosedCondition 1000 a', Fin.tail (ψ w) ∈ RangeIsAlgClosedCondition 1000 a ∧ ψ w 0 ∉ Set.range (r (Fin.tail (ψ w)))
-def SubmoduleIsSaturatedCondition : Prop := ∀ s (ζ : V s) F R R₁ r, SubmoduleCompletionMvPolynomialData ζ F → ContainsSpecialLinearImpl R → r ≤ R → F^[5] R ≤ R₁ →
+def SubmoduleIsSaturatedCondition : Prop := ∀ s (ζ : V s) F R R₁ r, SubmoduleCompletionMvPolynomialData ζ F → IsLarge R → r ≤ R → F^[5] R ≤ R₁ →
   MvPolynomialSubmoduleSubgroupData ζ R₁ (Set.univ : Set (V r)) (DifferentiableExpCondition_2 ζ (F^[5] R)) → MvPolynomialSubmoduleSubgroupData ζ (F^[110] R₁) (Set.univ : Set (V (r + 1))) (DifferentiableExpCondition_2 ζ R)
-def ContainsSpecialLinearUnivCondition : Prop := ∀ s (ζ : V s) F R r, SubmoduleCompletionMvPolynomialData ζ F → ContainsSpecialLinearImpl R → r ≤ R → MvPolynomialSubmoduleSubgroupData ζ (F^[115 * r] R) (Set.univ : Set (V r)) (DifferentiableExpCondition_2 ζ R)
+def ContainsSpecialLinearUnivCondition : Prop := ∀ s (ζ : V s) F R r, SubmoduleCompletionMvPolynomialData ζ F → IsLarge R → r ≤ R → MvPolynomialSubmoduleSubgroupData ζ (F^[115 * r] R) (Set.univ : Set (V r)) (DifferentiableExpCondition_2 ζ R)
 def ContainsSpecialLinearCondition_9 : Prop := ∀ s (ζ : V s), ∃ F, SubmoduleCompletionMvPolynomialData ζ F
-def ContainsSpecialLinearCondition_7 : Prop := ∀ s (ζ : V s) R, ContainsSpecialLinearImpl R → s ≤ R → (∀ i, IsAlgebraicSubringCondition R (ζ i)) → SubmoduleCompletionMvPolynomialData ζ fun t => A 10 (t + R)
+def ContainsSpecialLinearCondition_7 : Prop := ∀ s (ζ : V s) R, IsLarge R → s ≤ R → (∀ i, IsAlgebraicSubringCondition R (ζ i)) → SubmoduleCompletionMvPolynomialData ζ fun t => A 10 (t + R)
 
 def matrixInProof_55 (η : ℝ) (a : ℕ) : Set (V a) := {z | ∀ j, -η < (z j).im}
 def submoduleInProof_39 (a : ℕ) : Set (V a) := {z | ∀ j, |(z j).re| < 1 ∧ -(1 / 4) < (z j).im}
@@ -101,7 +101,7 @@ structure distLeAdd (R : ℕ) {a n q : ℕ} (G : V a → matrixDim n q) (G' : V 
     ‖G z i k‖ ≤ R * Real.exp (R * ∑ j, ((z j).im + 1)) ∧ ‖G' z k i‖ ≤ R * Real.exp (R * ∑ j, ((z j).im + 1))
 def EvenAevalIdentityValuationData (R : ℕ) {a n q m : ℕ} (f : V a → V m) (G : V a → matrixDim n q) : Prop := ∀ j, ∃ Ω : V a → PrimrecConstCondition q,
   (∀ i k, valuationSubringInProof R (matrixInProof_55 (3 / 4) a) f (Ω · i k)) ∧ ∀ z ∈ matrixInProof_55 (3 / 4) a, ∀ i k, fderiv ℂ (G · i k) z (Pi.single j 1) = (G z * Ω z : matrixDim n q) i k
-def IsAlgClosedMvPolynomialCondition : Prop := ∀ R a n q m (f : V a → V m) (G : V a → matrixDim n q) G' T, ContainsSpecialLinearImpl R → distLeAdd R G G' T → PrimrecPredEncCondition R (matrixInProof_55 (3 / 4) a) f → EvenAevalIdentityValuationData R f G →
+def IsAlgClosedMvPolynomialCondition : Prop := ∀ R a n q m (f : V a → V m) (G : V a → matrixDim n q) G' T, IsLarge R → distLeAdd R G G' T → PrimrecPredEncCondition R (matrixInProof_55 (3 / 4) a) f → EvenAevalIdentityValuationData R f G →
   (∀ j, valuationSubringInProof R (matrixInProof_55 (3 / 4) a) f (· j) ∧ valuationSubringInProof R (matrixInProof_55 (3 / 4) a) f (eeImpl · j) ∧ valuationSubringInProof R (matrixInProof_55 (3 / 4) a) f fun z => (eeImpl z j)⁻¹) →
   ∃ B : V a → matrixDim q n, (∀ i k, valuationSubringInProof (A 1 R) (matrixInProof_55 (3 / 4) a) f (B · i k)) ∧ ∀ z ∈ submoduleInProof_39 a, ∀ i k, ‖(G z * B z - 1 : PrimrecConstCondition n) i k‖ ≤ 1 / (2 * n) ∧
     ∀ j, ‖fderiv ℂ (fun w => (G w * B w : PrimrecConstCondition n) i k) z (Pi.single j 1)‖ ≤ A 1 R * Real.exp (-π * (z j).im)

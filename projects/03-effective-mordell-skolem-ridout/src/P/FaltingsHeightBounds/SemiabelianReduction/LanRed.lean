@@ -34,7 +34,7 @@ theorem xIdentity_199 {s : Set (ValuationSubringIdealCondition_2 k)} (σ : subgr
     (hx : x ∈ insert (existsArithmeticAbelianHeights k) s ∪ {x | IsAlgebraic k x}) : σ.1 x = x :=
   (mem_fixingSubgroup_iff _).1 σ.2 x hx
 
-theorem xMemAbcAndLogarithmicRadicalBound_2 {x : ValuationSubringIdealCondition_2 k} (hx : IsAlgebraic k x) : x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := by
+theorem xMemIntegralClosureAdjoin_2 {x : ValuationSubringIdealCondition_2 k} (hx : IsAlgebraic k x) : x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k) := by
   show x ∈ integralClosure _ _
   rw [mem_integralClosure_iff]
   exact hx.isIntegral.tower_top
@@ -152,7 +152,7 @@ theorem hrangeAlgHom (mvPolynomialLeFinrank : PrimeCharPCondition_135) (traceEqS
       exact (hN2 m (χ σ) hm (hFrobeniusAlgHom _ (hgs σ))).1 hmem
   have hFrobeniusAlgHom_2 := hr _ χ hPowIdentity_146 hunImpl
   have hAlgebraMapIdentity_112 : ∀ i, ∀ y, IsAlgebraic k y → y ∈ O i := fun i y hy =>
-    (hφ i).2.1 y (xMemAbcAndLogarithmicRadicalBound_2 hy)
+    (hφ i).2.1 y (xMemIntegralClosureAdjoin_2 hy)
   have hφc : ∀ i, ∀ x, IsAlgebraic k x → φ i x = x ^ (Fintype.card k ^ m) := fun i x hx =>
     powIdentity_674 (hAlgebraMapIdentity_112 i) (φ i) _ (hφ i).2.2.2.2 hx
   have hSubgroupIdentity_9 : ∀ i, (φ 0)⁻¹ * φ i ∈ subgroupInProof_28 s := fun i => by
@@ -222,7 +222,7 @@ theorem hrangeAlgHom (mvPolynomialLeFinrank : PrimeCharPCondition_135) (traceEqS
 
 end PrimeCharPCondition_185
 
-theorem lanRed : EtaleCoordinatesLangCondition := by
+theorem lanRed : PTorsionFiniteCharP := by
   intro mvPolynomialLeFinrank traceEqSum toOverInProof_4 sIdentity_11 lan red k _ _ p _ _ B
   rcases toOverInProof_4 k (.mk B.toOver) p ⟨inferInstance, inferInstance⟩ with
     h | ⟨R, _, _, j, f, hj, hjpImpl, hf⟩

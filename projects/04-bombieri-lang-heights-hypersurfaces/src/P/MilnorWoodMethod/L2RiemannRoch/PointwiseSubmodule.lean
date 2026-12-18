@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -63,4 +63,4 @@ theorem pointwiseSubmodule : ModelConditionCondition_56 := by
   · intro x hx hxneImpl
     simp only [Pi.smul_apply, smul_eq_mul, isLocalInProof, hF1Impl x hx hxneImpl, mul_zero]
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

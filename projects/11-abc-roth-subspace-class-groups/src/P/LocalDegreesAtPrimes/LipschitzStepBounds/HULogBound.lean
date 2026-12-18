@@ -1,6 +1,6 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.StepConditionEvalIdentityLipschitz
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SIdentity2
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.RelGrpOver
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.ENNRealLeRel

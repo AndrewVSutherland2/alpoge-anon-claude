@@ -33,7 +33,7 @@ private theorem natDegreeEqOne_3 {A B : K[X]} {n : ℕ} (hAB : IsCoprime A B) (h
     (∃ r s : K[X], r.natDegree ≤ n - 1 ∧ s.natDegree ≤ n - 1 ∧
       r * A + s * B = X ^ (n - 1 + n)) ∧
       ∃ u v : K[X], u.natDegree ≤ n - 1 ∧ v.natDegree ≤ n - 1 ∧ u * A + v * B = 1 := by
-  have hDerivativeIdentity_7 := Corollaries.HeightOneSpectrumIsDedekindDomainTheory.natDegreeLeMaxLeft
+  have hDerivativeIdentity_7 := Corollaries.RationalDistanceHeights.natDegreeLeMaxLeft
   have hA : A.natDegree ≤ n := hmax ▸ le_max_left _ _
   have hB : B.natDegree ≤ n := hmax ▸ le_max_right _ _
   obtain ⟨u, v, huv, hu, hvImpl⟩ := hDerivativeIdentity_7 K A B n hAB hn hmax
@@ -110,7 +110,7 @@ private theorem logHeightBound_16 (hF : NumberFieldMvPolynomialCondition_37) {A 
       · simpa [q, Fin.sum_univ_two, eval_homogenize hu, eval_homogenize hvImpl] using
           congrArg (eval w) huv
   simp only [MvPolynomial.eval_C] at key
-  have differentiableOnEqExp : Real.log (Nat.card (Fin 2) ^ totalWeight F * max (mulHeightBound q) 1) =
+  have argumentInProof_397 : Real.log (Nat.card (Fin 2) ^ totalWeight F * max (mulHeightBound q) 1) =
       finrank ℚ F * Real.log 2 + Real.log (max (mulHeightBound q) 1) := by
     rw [Real.log_mul (by simp) (one_pos.trans_le (le_max_right _ _)).ne', Real.log_pow,
       totalWeight_eq_finrank]
@@ -141,16 +141,16 @@ theorem liftCondition_136 : LiftCondition_80 := by
   have hnatImpl : 1 + (g + 1) ^ 2 * (1 + 4 * G (2 * g + 1)) ≤ G' g := by
     have h := hL.1
     have hc {k : ℕ} (hk : 2 ≤ k) : 1000 ≤ G^[k] g := h.up (h.powBoundInProof_7 g) hk
-    have hg2 : g ≤ G^[2] g := h.bLePow 2 g
+    have hg2 : g ≤ G^[2] g := h.le_iterate 2 g
     have h2g : 2 * g + 1 ≤ G^[4] g :=
-      h.add_memInProof (h.mulLeMax (by linarith [hc le_rfl]) hg2) (by linarith [hc (k := 3) (by norm_num)])
+      h.add_le_iterate_succ (h.mul_le_iterate_succ (by linarith [hc le_rfl]) hg2) (by linarith [hc (k := 3) (by norm_num)])
     have hG : 1 + 4 * G (2 * g + 1) ≤ G^[7] g :=
-      h.add_memInProof (by linarith [hc (k := 6) (by norm_num)])
-        (h.mulLeMax (by linarith [hc (k := 5) (by norm_num)]) (h.powBoundInProof_4 h2g))
+      h.add_le_iterate_succ (by linarith [hc (k := 6) (by norm_num)])
+        (h.mul_le_iterate_succ (by linarith [hc (k := 5) (by norm_num)]) (h.powBoundInProof_4 h2g))
     have hsq : (g + 1) ^ 2 ≤ G^[7] g :=
-      h.up (h.derivIdealSheafIterate_pow_le (h.add_memInProof hg2 (by linarith [hc le_rfl]))
+      h.up (h.pow_le_iterate_succ (h.add_le_iterate_succ hg2 (by linarith [hc le_rfl]))
         (by linarith [hc (k := 3) (by norm_num)])) (by norm_num)
-    exact hL.le (h.add_memInProof (by linarith [hc (k := 8) (by norm_num)]) (h.mulLeMax hsq hG)) (by norm_num)
+    exact hL.le (h.add_le_iterate_succ (by linarith [hc (k := 8) (by norm_num)]) (h.mul_le_iterate_succ hsq hG)) (by norm_num)
   have hK : Real.log 2 + ((n : ℝ) + 1) ^ 2 * (1 + 4 * (G (2 * g + 1) : ℝ)) ≤ G' g := by
     have hLogIdentity_3 : Real.log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)

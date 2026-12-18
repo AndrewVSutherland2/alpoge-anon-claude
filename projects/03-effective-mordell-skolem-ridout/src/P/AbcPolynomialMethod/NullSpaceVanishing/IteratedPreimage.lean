@@ -10,7 +10,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 finrankInPro
 
 namespace ContainsSpecialLinearNumberField
 
-section TotalDegreeTopCondition
+section CoordinateDegreeAtMost
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {L : Type} {dep : L → ℕ} {ω : L → ℝ} {x y : ℝ}
   {S S' S'' Z : Submodule K (idealMvPowerSeries K dep)}
 
@@ -51,7 +51,7 @@ theorem powerSeriesExpand {E b c : ℕ} (h : S ≤ submoduleDep p dep K ω y) (h
   refine (mul_le_mul' (powBoundInProof_246 (w h) (w h') _ _) le_rfl).trans ?_
   rw [Submodule.sup_mul, mul_assoc, mul_assoc, ← pow_add, ← pow_add]
   exact sup_le ((iteratedPreimage _ _).trans z₁) ((iteratedPreimage _ _).trans z₂)
-end TotalDegreeTopCondition
+end CoordinateDegreeAtMost
 
 section CompletionCondition
 variable {ι κ φ : Type} {p : ℕ} [Fact p.Prime] {n k : ℕ}
@@ -90,7 +90,7 @@ theorem nullLeZ (m : ℕ → ℕ) {Z : Submodule (ResidueGeometry.PrimeFieldClos
       linarith
 end CompletionCondition
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {L V : Type} [Fintype L] [DecidableEq L] (p : ℕ) [Fact p.Prime] (dep : L → ℕ) (N : ℝ) (y : V → L → ℤ)
 
 def submoduleSubfield (w : submoduleInProof_6 (IhCases L V)) : Submodule (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) dep) :=
@@ -109,7 +109,7 @@ theorem qMemSubmoduleSubfield_2 {w : submoduleInProof_6 (IhCases L V)} {l : List
     obtain ⟨h1, h2⟩ := submoduleSubfieldIffDep.1 (hl x List.mem_cons_self)
     obtain ⟨h0, h3⟩ := submoduleSubfieldIffDep.1 (ih fun x hx => hl x (List.mem_cons_of_mem _ hx))
     exact submoduleSubfieldIffDep.2 ⟨h1, h2, h3⟩
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section depInProof_151
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ} {p : ℕ} [Fact p.Prime]

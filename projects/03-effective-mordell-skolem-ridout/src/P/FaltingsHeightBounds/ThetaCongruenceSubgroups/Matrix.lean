@@ -1,7 +1,7 @@
 module
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HuHcard
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.AddIdentity
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 
 @[expose] public section
 
@@ -165,7 +165,7 @@ private lemma matrixIdentity_1067 {A B C D : Matrix (Fin g) (Fin g) ℤ}
   · have := hc _ _ h₅; rwa [hmul, hmul, htrImpl, htrImpl] at this
   · have := hc _ _ h₆; rwa [hsub, hmul, hmul, htrImpl, htrImpl, honeImpl] at this
 
-theorem siegelEqMatrix (hact : MatrixSymplecticGroupCondition)
+theorem siegel_action_and_invTranspose_eq (hact : MatrixSymplecticGroupCondition)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) :
     SiegelImpl (matrixInProof_70 γ τ) ∧ IsUnit ((matrixInProof_79 γ τ)⁻¹ᵀ).det ∧
@@ -310,7 +310,7 @@ private lemma expToBlocks_2 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ
   congr 1
   linear_combination (↑Real.pi * I) * hc
 
-theorem expIdentity_211 (hact : MatrixSymplecticGroupCondition) (hspanImpl : MatrixSiegelCondition_43)
+theorem expIdentity_211 (hact : MatrixSymplecticGroupCondition) (hspanImpl : ThetaFunctionsSpannedByBasis)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) :
     ∃ s : ℂ, ∀ z : Fin g → ℂ,
@@ -321,7 +321,7 @@ theorem expIdentity_211 (hact : MatrixSymplecticGroupCondition) (hspanImpl : Mat
         exp (-(Real.pi * I * (z ⬝ᵥ ((matrixInProof_244 γ.toBlocks₂₁)ᵀ *
           (matrixInProof_79 γ τ)⁻¹ᵀ) *ᵥ z))) =
       s * expInProof_18 τ 0 0 z := by
-  obtain ⟨dvdTrans_4, -, hP₁, hP₂, hQ, hN⟩ := siegelEqMatrix hact hγ hτ
+  obtain ⟨dvdTrans_4, -, hP₁, hP₂, hQ, hN⟩ := siegel_action_and_invTranspose_eq hact hγ hτ
   refine expIdentity_62 hspanImpl hτ 0 0 ?_
     (fun n z => expIdentity_161 dvdTrans_4.1 hP₁ hN _ _ 0
       (expToBlocks hγ) n z)
@@ -337,7 +337,7 @@ theorem expIdentity_211 (hact : MatrixSymplecticGroupCondition) (hspanImpl : Mat
     ((hq.const_mul _).neg.cexp)
 
 theorem expIdentity_34 (hact : MatrixSymplecticGroupCondition)
-    (hspanImpl : MatrixSiegelCondition_43) (hnz : MatrixSiegelCondition_11)
+    (hspanImpl : ThetaFunctionsSpannedByBasis) (hnz : ThetaNotIdenticallyZero)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) :
     ∃ s : ℂ, s ≠ 0 ∧ ∀ z : Fin g → ℂ,
@@ -350,7 +350,7 @@ theorem expIdentity_34 (hact : MatrixSymplecticGroupCondition)
       s * expInProof_18 τ 0 0 z := by
   obtain ⟨s, hs⟩ := expIdentity_211 hact hspanImpl hγ hτ
   refine ⟨s, fun h0 => ?_, hs⟩
-  obtain ⟨dvdTrans_4, hAsIdealIff, -⟩ := siegelEqMatrix hact hγ hτ
+  obtain ⟨dvdTrans_4, hAsIdealIff, -⟩ := siegel_action_and_invTranspose_eq hact hγ hτ
   set P := (matrixInProof_79 γ τ)⁻¹ᵀ
   obtain ⟨z₀, hz₀⟩ := hnz g 2 _ dvdTrans_4
     (huHcard 2 two_pos fun i => (γ.toBlocks₂₁ * γ.toBlocks₂₂ᵀ) i i,

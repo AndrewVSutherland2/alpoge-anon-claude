@@ -58,14 +58,14 @@ structure CramerGeneratesSolutionsGlobalData : Prop extends InrGtFlowData where
 
 structure UniformBoundsValuationIffUniformData : Prop where
   vEqZero : UniformBounds.MatrixIsHomogeneousCondition
-  valuationIff : UniformBounds.RelativeInequalityAtValuation
+  valuationIff : UniformBounds.BoundedByJacobianPowValuation
   uniformBounds : UniformBounds.UpdateSubringCondition
-  uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition
+  uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition
   rel : UniformBounds.MvPolynomialCardCondition
   factorialBound : UniformBounds.NumberFieldFinrankCondition_2
   evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition
   pow : UniformBounds.NumberFieldSubfieldCondition
-  coeffMembership : UniformBounds.OverRelativeInequalityAtCondition
+  coeffMembership : UniformBounds.OverBoundedByJacobianPowCondition
   valuationInProof_5 : UniformBounds.ColIdentityCardCondition
   colIdentity : UniformBounds.submoduleInProof_70
 
@@ -112,14 +112,14 @@ structure RingsPatchesGlobalData : Prop where
   hMap_193 : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → FderivMvPolynomialCondition → ArithmeticAbelianHeightsCondition_5 → ProjectiveVarietiesCondition_20
   hMap_70 : CramerGeneratesSolutionsGlobalData → ArithmeticAbelianHeightsCondition_5 → SubalgebraDerivationCondition_2
   connected : CramerGeneratesSolutionsGlobalData → MvPolynomialIsPreconnectedCondition
-  bounded : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → FderivMvPolynomialCondition → ArithmeticAbelianHeightsCondition_5 → MvPolynomialIsPreconnectedCondition → MvPolynomialEvalCondition_21 → BoundedDegreeImpl
+  bounded : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → FderivMvPolynomialCondition → ArithmeticAbelianHeightsCondition_5 → MvPolynomialIsPreconnectedCondition → MvPolynomialEvalCondition_21 → UniformBoundOfDerivGrowth
   isLocallyConstantInProof_2 : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → ProjectiveVarietiesCondition_12 → ContinuousAtCondition → ProjectiveVarietiesCondition_25
   line : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → FderivMvPolynomialCondition → ProjectiveVarietiesCondition_12 → ArithmeticAbelianHeightsCondition_5 → ContinuousAtCondition → IsAlgClosedCharZeroCondition
   derivationCondition_9 : CramerGeneratesSolutionsGlobalData → ArithmeticAbelianHeightsCondition_5 → DerivationCondition_10
   matrixCondition_26 : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → FderivMvPolynomialCondition → ArithmeticAbelianHeightsCondition_5 → MatrixCondition_18
   birationalInProof_38 : CramerGeneratesSolutionsGlobalData → ProjectiveVarietiesCondition_20 → SpacePtsConditionCondition_3
   derivationCondition_5 : CramerGeneratesSolutionsGlobalData → DerivationCondition_8
-  boundedDegree_78 : CramerGeneratesSolutionsGlobalData → ArithmeticUnivCondition → ComputableFactorialCondition → CharZeroDerivationCondition → ProjectiveVarietiesCondition_31 → ProjectiveVarietiesCondition_37 → ProjectiveVarietiesCondition_29 → ProjectiveVarietiesCondition_26 → ProjectiveVarietiesCondition_38 → FderivMvPolynomialCondition → ProjectiveVarietiesCondition_20 → BoundedDegreeImpl → AlgebraicNumbersSubalgebraCondition
+  boundedDegree_78 : CramerGeneratesSolutionsGlobalData → ArithmeticUnivCondition → ComputableFactorialCondition → CharZeroDerivationCondition → ProjectiveVarietiesCondition_31 → ProjectiveVarietiesCondition_37 → ProjectiveVarietiesCondition_29 → ProjectiveVarietiesCondition_26 → ProjectiveVarietiesCondition_38 → FderivMvPolynomialCondition → ProjectiveVarietiesCondition_20 → UniformBoundOfDerivGrowth → AlgebraicNumbersSubalgebraCondition
   derivationCondition_8 : CramerGeneratesSolutionsGlobalData → CharZeroDerivationCondition → ArithmeticAbelianHeightsCondition_5 → ProjectiveVarietiesCondition_25 → IsAlgClosedCharZeroCondition → DerivationCondition_10 → DerivationCondition_8 → MatrixConditionCondition_7
   polynomialMvPolynomial_8 : CramerGeneratesSolutionsGlobalData → IsAlgClosedDerivationCondition
   derivationCondition_3 : CramerGeneratesSolutionsGlobalData → IsAlgClosedDerivationCondition → DerivationCondition_8 → MatrixConditionCondition_7 → IsAlgClosedMatrixConditionCondition
@@ -242,7 +242,7 @@ theorem reduceInProof_2 (o : CramerGeneratesSolutionsGlobalData) (q : RingsPatch
   have interInProof_5 := q.reduce o hGlobal_23 hGlobal_24 hGlobal_29
   have hRationalPointIdentity_6 := q.rationalPoint_5 o hGlobal_20 interInProof_5
   fun a b ha hb =>
-    have h := t.szpiroConjectureSharpOverField o.toInrGtFlowData o.smoothHypersurfaces_3 o.globalInProof o.stabInProof_4 o.global a b ha (hRationalPointIdentity_6 a b ha hb)
+    have h := t.szpiro o.toInrGtFlowData o.smoothHypersurfaces_3 o.globalInProof o.stabInProof_4 o.global a b ha (hRationalPointIdentity_6 a b ha hb)
     ⟨t.smoothHypersurfacesQuantitative a b h, h⟩
 
 end ProjectiveVarieties

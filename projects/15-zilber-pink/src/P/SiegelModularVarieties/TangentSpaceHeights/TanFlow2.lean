@@ -55,7 +55,7 @@ theorem hbmImpl (good : SubMembershipValuationCondition) (submoduleInProof_8 : M
   obtain ⟨e₁, he₁⟩ := aevalIdentity_3 r 𝔲 s (p 0).bij
   obtain ⟨e₂, 𝒢, he₂, h𝒢⟩ := par g r M 𝔲 D E V c₀ hV
   have pp : ∀ χ, PpImpl 𝔲 (Sum.elim e₁ e₂ χ) := Sum.forall.2 ⟨fun μ => (he₁ μ).1, he₂⟩
-  have hT : ∀ m, (p m).T ∈ detEqUniv g r := fun m => (p m).pts.1
+  have hT : ∀ m, (p m).T ∈ upperLeftSiegelDomain g r := fun m => (p m).pts.1
   have ikImpl := fun m c => genIdentityMemK (fun e => (redInProof_8 r 𝔲 D).1 _ (hT m) _ e (p m).ζ (p m).rat) c pp
   have cn := fun m => spanBoundIdentity (M := M) (hT m).1
   obtain ⟨z, hz⟩ : ∃ z : elimAddCases g r M ⊕ (PrimrecConstCondition r ⊕ Fin D.n) → ∀ m, (p m).k,

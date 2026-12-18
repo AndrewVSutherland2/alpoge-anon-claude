@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -32,7 +32,7 @@ theorem arithmeticEqMvPolynomial {𝔫 K : Lie g} {x : matrixSymplecticGroup g �
     convert this using 1
     simp only [Ring.lie_def]; noncomm_ring) (pf y hy)
 
-theorem sMemEval (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) {G : Type} [Group G] {ρ : Bool → G →* submoduleAddSubmonoid g} {𝒯}
+theorem sMemEval (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) {G : Type} [Group G] {ρ : Bool → G →* submoduleAddSubmonoid g} {𝒯}
     (F : FamImpl ρ 𝒯) (𝔪 : Lie g) {s} (hs : s ∈ 𝒯) (hm : ofRealIdentity (s false) ∈ submoduleInProof_2 𝔪) : ∃ 𝔫 : Lie g,
     (∀ Y, Y ∈ submoduleInProof_2 𝔫 ↔ SubringIsHomogeneousOneData Y ∧ ∀ γ, castMatrixMatrix ℝ (ρ false γ) Y ∈ submoduleInProof_2 𝔪) ∧ ∀ t ∈ 𝒯, SubSubmoduleCondition 𝔫 (t false) := by
   have ex : ∀ γ, ∃ 𝔩 : Lie g, ∀ Y, Y ∈ submoduleInProof_2 𝔩 ↔ castMatrixMatrix ℝ (ρ false γ) Y ∈ submoduleInProof_2 𝔪 := fun γ => by
@@ -65,7 +65,7 @@ theorem sMemEval (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (e
   convert add_mem hZImpl (z2Impl _ st t ht _ hx) using 1
   noncomm_ring
 
-theorem haMem_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition) :
+theorem haMem_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition) :
     SubfieldAddSubmonoidCondition := fun g => by
   obtain ⟨c, colLeSpan⟩ := colLeSpan g
   refine ⟨c, fun G _ ρ 𝒯 𝔥 lieInProof_140 N F s hs τ hτ ha ⟨x, x1, x2Impl, powBoundInProof_2⟩ ha' hd hn => ?_⟩

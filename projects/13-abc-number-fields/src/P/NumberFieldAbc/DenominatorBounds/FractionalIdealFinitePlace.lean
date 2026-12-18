@@ -300,9 +300,9 @@ theorem valuationDistinctOneIdentity : ArithmeticAllDegreesFormCondition_61 := b
     rw [oneIdentity_188 hvImpl, Real.log_one, sub_zero] at h
     have hpos : 0 < finrankExp F * Real.exp (ν - Real.log (3 * finrankExp F)) :=
         mul_pos hμ0 (Real.exp_pos _)
-    have differentiableOnEqExp := Real.log_le_log hpos h
+    have argumentInProof_397 := Real.log_le_log hpos h
     rw [Real.log_mul hμ0.ne' (Real.exp_pos _).ne', Real.log_exp,
-        Real.log_mul (by norm_num) hμ0.ne'] at differentiableOnEqExp
+        Real.log_mul (by norm_num) hμ0.ne'] at argumentInProof_397
     have h3 : Real.log 3 ≤ 2 := (Real.log_le_log (by norm_num) (by norm_num : (3 : ℝ) ≤ 6)).trans
         logBound_241
     linarith

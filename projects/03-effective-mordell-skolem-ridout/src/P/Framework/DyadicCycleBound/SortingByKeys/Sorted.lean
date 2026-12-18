@@ -5,7 +5,7 @@ import P.Framework.DyadicCycleBound.SortingByKeys.Submodule
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -68,4 +68,4 @@ lemma SubmoduleValuationConditionCondition_2.sorted (h : SubmoduleValuationCondi
   rfl
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

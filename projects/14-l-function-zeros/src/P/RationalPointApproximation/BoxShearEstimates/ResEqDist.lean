@@ -10,7 +10,7 @@ import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SatTendstoAtTopCiSup
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.RBound
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.InjectiveGtMatrix
 import P.ResidueGeometry.UnipotentAveraging.DistBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel

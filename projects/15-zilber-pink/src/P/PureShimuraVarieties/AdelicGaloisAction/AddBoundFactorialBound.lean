@@ -55,7 +55,7 @@ theorem existsIsIntegralStar {D : Dt} {E} (p : Top.submoduleInProof_22 D E) (q :
       (g _ _ ⟨j, σ.trans τ, x, a, congrArg τ b, congrArg (S τ) s⟩).symm))
   choose w hw using fun i j => mem_bot.1 (aIdentity_16 ⊥ fun τ _ => congrFun₂ (r τ) i j)
   obtain rfl : (of w).map (algebraMap ℚ ℂ) = ω := Matrix.ext hw
-  have h := (scalarColumnImageEqToReal _ _ _).2 fun i => g _ _ (f i)
+  have h := (mul_eq_mul_diagonal_iff _ _ _).2 fun i => g _ _ (f i)
   have u := @Matrix.map_injective (Fin D.n) (Fin D.n) _ _ _ (algebraMap ℚ ℂ).injective
   refine ⟨of w, fun x => u (Matrix.map_mul.trans (Eq.trans ?_ Matrix.map_mul.symm)), u ((aevalIdentity_47 _ _ _).trans
     (((aevalIffEval_3 e h).2 fun i => ?_).trans (Matrix.map_zero _ (map_zero _)).symm)), fun μ v a b => ?_⟩
@@ -76,7 +76,7 @@ theorem absoluteValueEqNorm (r : ℕ) [Fact r.Prime] : ∃ j : PadicAlgCl r →+
   rw [← map_natCast (algebraMap ℚ_[r] _), norm_algebraMap']
   exact Padic.norm_p_lt_one
 theorem factorialBound {D : Dt} {U E} (q : StarIdentityConstantCoeffCondition D.L.c) (f : Top.SubfieldWittVectorCondition D U) (p : Top.submoduleInProof_22 D E) (r : ℕ) [Fact r.Prime]
-    (oneLtLog : Top.InjInjectivePadicValNatData r (Module.finrank ℚ U) E) : MulFinTwoEtaFinTwoTheory.ContainsSpecialLinearImpl D r U := by
+    (oneLtLog : Top.InjInjectivePadicValNatData r (Module.finrank ℚ U) E) : MulFinTwoEtaFinTwoTheory.IntegralEigenvalueWitnesses D r U := by
   obtain ⟨θ, it, t1, ω, w1Impl, w2Impl, submoduleExpSym⟩ := existsIsIntegralStar p q
   obtain ⟨j, hj⟩ := absoluteValueEqNorm r
   refine q.factorialBound (k := PadicAlgCl r) f.2 f.1 w1Impl (minpoly.irreducible it).separable w2Impl fun μ v v0 e g g1 g2 α z => ?_

@@ -32,7 +32,7 @@ theorem closedMean_2 : ReadConditionCondition := by
       rw [e, max_eq_right this]
   have logDetEqMax : ∀ (p : ℤ) (E : IsPrimeTrdegCondition K) V, LatticeChernInequality.logHeightLeFinrank_2 ((p : ℚ) • E) V = LatticeChernInequality.logHeightLeFinrank_2 E V ^ p := fun p E V => by
     obtain ⟨n, rfl | rfl⟩ := p.eq_nat_or_neg <;> simp [LatticeChernInequality.eqInvOfMulEqOneLeftAddBoundEq, LatticeChernInequality.powIdentity_25]
-  have effectiveForm_2 : ∀ p q : ℤ, 0 < p * eNNRealLeBall ψ + q → EffectiveFormImpl L Ω ((p : ℚ) • N + (q : ℚ) • ringHomBound K t) := fun p q hpq => by
+  have effectiveForm_2 : ∀ p q : ℤ, 0 < p * eNNRealLeBall ψ + q → IsEffective L Ω ((p : ℚ) • N + (q : ℚ) • ringHomBound K t) := fun p q hpq => by
     have s1 := h.map₂ (fun a _ => p * a) _ _ (by simp) hψ hψ
     have s2 := h.map₂ (fun a _ => -q * a) _ _ (by simp) g1 g1
     obtain ⟨a, ha, h1⟩ := hS L Ω t ht _ (h.map₂ (· + ·) _ _ (by simp) s1 s2) (by

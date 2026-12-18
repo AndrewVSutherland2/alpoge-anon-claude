@@ -140,7 +140,7 @@ theorem hderivLiftHcard_2 : GConditionCondition_4 := by
   intro G G' hJImpl hT hP hderivLift hUBound_4 g γ k _ _ _ c r ι ρ hρ ω K _ _ _ o ξ Φ U T hΦ b hΛ hb ι' _ τ hcard tendstoAtTop_25 hcodim
     F _ _ z hz V hV
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   let E : FieldCharZeroCharZeroQuotData := AlgebraMapCondition_3.depIndep hΦ
   have phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G := hT.1.1
   have toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G := hT.1.2.1

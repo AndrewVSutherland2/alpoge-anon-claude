@@ -254,8 +254,8 @@ theorem rangeIoiLeMatrix_3 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have L2 := ResidueFamilyEstimates.zMod_52 (fun _ _ => le_rfl) Jb Jb hLeTransIdentity_31 hLogIdentity_26 hLamIdentity_37 tmInProof realInProof_98 hLogIdentity_16 H.subfieldIdentity_2
   have hFamGt := actGt L1 (TgHEposTheory.zModGt_99 (q := q) (q' := q'))
   have hZModIdentity_31 := actGt L2 (toFunInvFunMap (Φ := ZMod q) (Γ := ZMod q'))
-  set u := comapSubmodule _ (TgHEposTheory.zModGt_99 (q := q) (q' := q')) lamInProof_95.toFamImpl with hu
-  set v := comapSubmodule _ (toFunInvFunMap (Φ := ZMod q) (Γ := ZMod q')) lamInProof_89.toFamImpl with hvImpl
+  set u := comap _ (TgHEposTheory.zModGt_99 (q := q) (q' := q')) lamInProof_95.toFamImpl with hu
+  set v := comap _ (toFunInvFunMap (Φ := ZMod q) (Γ := ZMod q')) lamInProof_89.toFamImpl with hvImpl
   have M1Impl := actInProof_6 hFamGt v
   have M2 := actInProof_2 (actInProof_6 hZModIdentity_31 u) (y' := add u v) (e := 0) (fun X _ => by
     rw [dist_le_zero]; exact boxMidIdentityEq _ _)

@@ -159,9 +159,9 @@ theorem subalgebraLeI {k σ' Y Yb Xb realInProof_139 xNeZeroIsHomogeneousXNotMem
     calc 2 * T ^ 2 ≤ T ^ 8 * T ^ 2 := mul_le_mul_of_nonneg_right hderivPowAt (sq_nonneg T)
       _ = T ^ 10 := by ring
   have extInProof := mul_le_mul_of_nonneg_left hPowEqBy_622 hU
-  have hU2Impl := mul_le_mul_of_nonneg_left hExpBound_10 hU
+  have argumentInProof_197 := mul_le_mul_of_nonneg_left hExpBound_10 hU
   have hNormLeExp : k * σ' * (o * T ^ 10) ≤ k * σ' * ε := mul_le_mul_of_nonneg_left hPowBound_115 hK0
   have hUT : 0 ≤ k * σ' * o * T := by positivity
-  linarith [hI', hI, hbig, hS1, hS2, frameInProof_2, hAddIdentity_420, hAddIdentity_174, frameInProof_12, hPowBound_77, hsnInProof, hMulEqMulLeMulOfNonnegLeft_11, hMulEqMulLeMul_7, hAddEqMulLeMulOfNonnegLeft_2, extInProof, hU2Impl, hNormLeExp]
+  linarith [hI', hI, hbig, hS1, hS2, frameInProof_2, hAddIdentity_420, hAddIdentity_174, frameInProof_12, hPowBound_77, hsnInProof, hMulEqMulLeMulOfNonnegLeft_11, hMulEqMulLeMul_7, hAddEqMulLeMulOfNonnegLeft_2, extInProof, argumentInProof_197, hNormLeExp]
 
 end ArtinLSeries.BoxTileEstimates.OneLeSqrtHITheory

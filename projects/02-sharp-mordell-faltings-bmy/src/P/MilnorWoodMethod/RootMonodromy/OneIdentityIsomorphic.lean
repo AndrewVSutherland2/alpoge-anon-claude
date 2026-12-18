@@ -50,25 +50,25 @@ private lemma ArithmeticCondition_116.oneIdentity_235 [TopologicalSpace B] [Simp
   have h2 : (F p').2 = K (F p).1 x' • (F p).2 := by rw [← hx']
   rw [h2, h1, hfst p, smul_eq_mul]
 
-private lemma OpensDifferentiableAtToMulData.isomorphicImpl {x : ℝ → B} {g g' : G} (h : OpensDifferentiableAtToMulData K x g) (h' : OpensDifferentiableAtToMulData K x g') : g = g' := by
-  obtain ⟨f, hf, rEqZero, rfl⟩ := h
-  obtain ⟨f', hf', hValueEqZero_26, rfl⟩ := h'
-  rw [hf.fIdentity_40 hf' (p₀ := 0) (rEqZero.trans hValueEqZero_26.symm)]
+private lemma OpensDifferentiableAtToMulData.unique {x : ℝ → B} {g g' : G} (h : OpensDifferentiableAtToMulData K x g) (h' : OpensDifferentiableAtToMulData K x g') : g = g' := by
+  obtain ⟨f, hf, argumentInProof_438, rfl⟩ := h
+  obtain ⟨f', hf', argumentInProof_425, rfl⟩ := h'
+  rw [hf.fIdentity_40 hf' (p₀ := 0) (argumentInProof_438.trans argumentInProof_425.symm)]
 
 private lemma ArithmeticCondition_116.addEqMul_85 {x : ℝ → B} (hx : Function.Periodic x (2 * Real.pi)) {f : ℝ → G}
-    (hf : ArithmeticCondition_116 K x f) (rEqZero : f 0 = 1) (θ : ℝ) :
+    (hf : ArithmeticCondition_116 K x f) (argumentInProof_438 : f 0 = 1) (θ : ℝ) :
     f (θ + 2 * Real.pi) = f θ * f (2 * Real.pi) := by
   have h := hf.comp (continuous_add_const (2 * Real.pi))
   rw [show (x ∘ fun θ => θ + 2 * Real.pi) = x from funext hx] at h
-  have := h.fIdentity_40 (hf.mulGt_21 (f (2 * Real.pi))) (p₀ := 0) (by simp [rEqZero])
+  have := h.fIdentity_40 (hf.mulGt_21 (f (2 * Real.pi))) (p₀ := 0) (by simp [argumentInProof_438])
   exact congrFun this θ
 
 private lemma ArithmeticCondition_116.mulEqPow_67 {x : ℝ → B} (hx : Function.Periodic x (2 * Real.pi))
-    {f : ℝ → G} (hf : ArithmeticCondition_116 K x f) (rEqZero : f 0 = 1) (n : ℤ) :
+    {f : ℝ → G} (hf : ArithmeticCondition_116 K x f) (argumentInProof_438 : f 0 = 1) (n : ℤ) :
     f (n * (2 * Real.pi)) = f (2 * Real.pi) ^ n := by
-  refine Int.induction_on n (by simp [rEqZero]) (fun i ih => ?_) (fun i ih => ?_)
-  · rw [Int.cast_add, Int.cast_one, add_mul, one_mul, hf.addEqMul_85 hx rEqZero, ih, zpow_add_one]
-  · have h := hf.addEqMul_85 hx rEqZero (((-(i : ℤ) - 1 : ℤ) : ℝ) * (2 * Real.pi))
+  refine Int.induction_on n (by simp [argumentInProof_438]) (fun i ih => ?_) (fun i ih => ?_)
+  · rw [Int.cast_add, Int.cast_one, add_mul, one_mul, hf.addEqMul_85 hx argumentInProof_438, ih, zpow_add_one]
+  · have h := hf.addEqMul_85 hx argumentInProof_438 (((-(i : ℤ) - 1 : ℤ) : ℝ) * (2 * Real.pi))
     have e : ((-(i : ℤ) - 1 : ℤ) : ℝ) * (2 * Real.pi) + 2 * Real.pi =
         ((-(i : ℤ) : ℤ) : ℝ) * (2 * Real.pi) := by push_cast; ring
     rw [e, ih] at h
@@ -77,24 +77,24 @@ private lemma ArithmeticCondition_116.mulEqPow_67 {x : ℝ → B} (hx : Function
 theorem oneIdentityIsomorphic : ArithmeticCondition_434 := by
   intro hcov B G _ _ K hK
   refine ⟨fun x hx => ⟨?_, ?_⟩, ?_⟩
-  · obtain ⟨f, hf, rEqZero⟩ := ArithmeticCondition_116.oneIdentity_235 hcov hK hx (0 : ℝ)
-    exact ⟨f (2 * Real.pi), ⟨f, hf, rEqZero, rfl⟩, fun g' h' => h'.isomorphicImpl ⟨f, hf, rEqZero, rfl⟩⟩
-  · rintro g hper ⟨f, hf, rEqZero, rfl⟩ n
-    exact ⟨fun θ => f (n * θ), hf.comp (continuous_const_mul _), by simp [rEqZero],
-      hf.mulEqPow_67 hper rEqZero n⟩
+  · obtain ⟨f, hf, argumentInProof_438⟩ := ArithmeticCondition_116.oneIdentity_235 hcov hK hx (0 : ℝ)
+    exact ⟨f (2 * Real.pi), ⟨f, hf, argumentInProof_438, rfl⟩, fun g' h' => h'.unique ⟨f, hf, argumentInProof_438, rfl⟩⟩
+  · rintro g hper ⟨f, hf, argumentInProof_438, rfl⟩ n
+    exact ⟨fun θ => f (n * θ), hf.comp (continuous_const_mul _), by simp [argumentInProof_438],
+      hf.mulEqPow_67 hper argumentInProof_438 n⟩
   · rintro x g g' hx hp1 hp2 ⟨f1, hf1, hValuationBoundIdentity_5, rfl⟩ ⟨f2, hf2, hFderivIdentity_7, rfl⟩
-    obtain ⟨φ, hφ, hConstantCoeffEqZero⟩ := ArithmeticCondition_116.oneIdentity_235 hcov hK hx ((0, 0) : ℝ × ℝ)
+    obtain ⟨φ, hφ, argumentInProof_407⟩ := ArithmeticCondition_116.oneIdentity_235 hcov hK hx ((0, 0) : ℝ × ℝ)
     have r1 : φ (2 * Real.pi, 0) = f1 (2 * Real.pi) := congrFun
       ((hφ.comp (continuous_id.prodMk continuous_const : Continuous fun θ : ℝ => (θ, (0 : ℝ)))).fIdentity_40
-        hf1 (p₀ := 0) (by simp [hConstantCoeffEqZero, hValuationBoundIdentity_5])) _
+        hf1 (p₀ := 0) (by simp [argumentInProof_407, hValuationBoundIdentity_5])) _
     have r2 : φ (0, 2 * Real.pi) = f2 (2 * Real.pi) := congrFun
       ((hφ.comp (continuous_const.prodMk continuous_id : Continuous fun θ : ℝ => ((0 : ℝ), θ))).fIdentity_40
-        hf2 (p₀ := 0) (by simp [hConstantCoeffEqZero, hFderivIdentity_7])) _
+        hf2 (p₀ := 0) (by simp [argumentInProof_407, hFderivIdentity_7])) _
     have shift : ∀ c : ℝ × ℝ, Function.Periodic x c → ∀ q, φ (q + c) = φ q * φ c := by
       intro c hc q
       have h := hφ.comp (continuous_add_const c)
       rw [show (x ∘ fun q => q + c) = x from funext hc] at h
-      exact congrFun (h.fIdentity_40 (hφ.mulGt_21 (φ c)) (p₀ := 0) (by simp; exact hConstantCoeffEqZero)) q
+      exact congrFun (h.fIdentity_40 (hφ.mulGt_21 (φ c)) (p₀ := 0) (by simp; exact argumentInProof_407)) q
     have d1 : φ (2 * Real.pi, 2 * Real.pi) = f2 (2 * Real.pi) * f1 (2 * Real.pi) := by
       have := shift _ hp1 (0, 2 * Real.pi)
       rw [Prod.mk_add_mk, zero_add, add_zero] at this
@@ -105,6 +105,6 @@ theorem oneIdentityIsomorphic : ArithmeticCondition_434 := by
       rw [this, r1, r2]
     refine ⟨d2.symm.trans d1, fun θ => φ (θ, θ),
       hφ.comp (continuous_id.prodMk continuous_id : Continuous fun θ : ℝ => (θ, θ)), ?_, d1⟩
-    exact hConstantCoeffEqZero
+    exact argumentInProof_407
 
 end Arithmetic.MilnorWood.RootMonodromy

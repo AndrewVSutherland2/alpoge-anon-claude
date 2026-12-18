@@ -66,7 +66,7 @@ theorem matrixEqMul_16 (ζ : E) (β β' : ℝ) :
       expMax ‖ζ‖ β β' := by
   rw [← h.matrixGeneralLinearGroup.matrixEqMul_13 ζ β β', PreorderMatrixColTagData.matrixInProof_112, PreorderMatrixColTagData.matrixInProof_112]
   erw [PreorderMatrixColTagData.tagIdentity]
-  congr 2 <;> funext o <;> first | rfl | (cases o <;> simp [Tag.existsCharZeroIsAlgClosed])
+  congr 2 <;> funext o <;> first | rfl | (cases o <;> simp [Tag.neg])
 
 end TagMatrixIccData
 end ArithmeticProofFramework.FlatRealization

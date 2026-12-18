@@ -11,13 +11,13 @@ namespace ArithmeticProofFramework.ResidueGeometry.IsFiniteMeasureLogbTheory
 open BoundedWeight
 variable {p : ℕ} [Fact p.Prime]
 
-theorem powInclusion_2 {l : ℝ} (hl : 0 < l) : {μ | logbPrime_2 p l μ = l} ⊆ ⋃ n : ℤ, {l * (p : ℝ) ^ n} := fun μ hμ => by
+theorem powInclusion_2 {l : ℝ} (hl : 0 < l) : {μ | roundUpToScaledPow p l μ = l} ⊆ ⋃ n : ℤ, {l * (p : ℝ) ^ n} := fun μ hμ => by
   have hp : (p : ℝ) ≠ 0 := (one_pos.trans pStrictBound).ne'
   rw [mem_ofPred, logbPrimeEqLogb hl] at hμ
   refine mem_iUnion.2 ⟨-⌈Real.logb p (l / μ)⌉, ?_⟩
   rw [mem_singleton_iff, zpow_neg, eq_mul_inv_iff_mul_eq₀ (zpow_ne_zero _ hp), hμ]
 
-theorem countableGe (m : Measure ℝ) [IsFiniteMeasure m] : {l : ℝ≥0 | ¬LogbPrimePrimeCondition p m l}.Countable := by
+theorem countableGe (m : Measure ℝ) [IsFiniteMeasure m] : {l : ℝ≥0 | ¬IsRoundingGeneric p m l}.Countable := by
   have hp : (p : ℝ) ≠ 0 := (one_pos.trans pStrictBound).ne'
   have hA : {x : ℝ | 0 < m {y | id y = x}}.Countable := Measure.countable_meas_level_set_pos measurable_id
   have hn : ∀ n : ℤ, ((fun l : ℝ≥0 => (l : ℝ) * (p : ℝ) ^ n) ⁻¹' {x : ℝ | 0 < m {y | id y = x}}).Countable :=
@@ -32,7 +32,7 @@ theorem countableGe (m : Measure ℝ) [IsFiniteMeasure m] : {l : ℝ≥0 | ¬Log
 def memOfPred (p : ℕ) (l g ε : ℝ≥0) (μ : ℝ) : ℝ :=
   (2 * stepBoundOnePoint p (l + ε * g : ℝ≥0) μ ^ 2 + 2 * stepBoundOnePoint p (l - ε * g : ℝ≥0) μ ^ 2 - 2 * (2 * stepBoundOnePoint p l μ ^ 2)) / ε
 
-theorem tendstoGt_35 {l : ℝ≥0} (hl : 0 < l) (g : ℝ≥0) {μ : ℝ} (hμ : 0 < μ) (h : logbPrime_2 p l μ ≠ l) :
+theorem tendstoGt_35 {l : ℝ≥0} (hl : 0 < l) (g : ℝ≥0) {μ : ℝ} (hμ : 0 < μ) (h : roundUpToScaledPow p l μ ≠ l) :
     Tendsto (fun ε => memOfPred p l g ε μ) (𝓝[>] 0) (𝓝 0) := by
   have hc := logbPrimeIdentity_7 (p := p) (NNReal.coe_pos.2 hl) hμ h
   have t₀ : Tendsto (fun ε : ℝ≥0 => ε * g) (𝓝 0) (𝓝 0) := Continuous.tendsto' (by fun_prop) _ _ (zero_mul g)
@@ -71,20 +71,20 @@ theorem mulLeMulRightMulLeOfLeOneLeft (l : ℝ≥0) {g C ε : ℝ≥0} (hg : g �
   exact abs_le.2 ⟨by linarith [h₁.1, h₂.1], by linarith [h₁.2, h₂.2]⟩
 
 theorem tendstoConst (m : Measure ℝ) [IsFiniteMeasure m] (h : m (Ico 1 (p : ℝ))ᶜ = 0) {l : ℝ≥0}
-    (hl : LogbPrimePrimeCondition p m l) (γ : BoundedWeight (p := p)) :
-    Tendsto (fun ε : ℝ≥0 => (((const l).add (γ.smul ε)).measureLogbPrime m + ((const l).logbPrime (γ.smul ε)).measureLogbPrime m -
-      2 * (const (p := p) l).measureLogbPrime m) / ε) (𝓝[>] 0) (𝓝 0) := by
+    (hl : IsRoundingGeneric p m l) (γ : BoundedWeight (p := p)) :
+    Tendsto (fun ε : ℝ≥0 => (((const l).add (γ.smul ε)).roundingDeviationSq m + ((const l).sub (γ.smul ε)).roundingDeviationSq m -
+      2 * (const (p := p) l).roundingDeviationSq m) / ε) (𝓝[>] 0) (𝓝 0) := by
   obtain ⟨C, hC⟩ := γ.2.2
   have hae : ∀ᵐ μ ∂m, μ ∈ Ico (1 : ℝ) p := h
   have revInProof : ∀ ε : ℝ≥0, Integrable (fun μ => 2 * stepBoundOnePoint p (l + ε * γ.1 μ : ℝ≥0) μ ^ 2) m :=
     fun ε => integrableMeasurable h ((const l).add (γ.smul ε))
   have hIntegrableEqInt : ∀ ε : ℝ≥0, Integrable (fun μ => 2 * stepBoundOnePoint p (l - ε * γ.1 μ : ℝ≥0) μ ^ 2) m :=
-    fun ε => integrableMeasurable h ((const l).logbPrime (γ.smul ε))
+    fun ε => integrableMeasurable h ((const l).sub (γ.smul ε))
   have int : ∀ ε : ℝ≥0, Integrable (fun μ => 2 * stepBoundOnePoint p (l + ε * γ.1 μ : ℝ≥0) μ ^ 2 +
       2 * stepBoundOnePoint p (l - ε * γ.1 μ : ℝ≥0) μ ^ 2) m := fun ε => (revInProof ε).add (hIntegrableEqInt ε)
   have revInProof_3 : Integrable (fun μ => 2 * (2 * stepBoundOnePoint p l μ ^ 2)) m := (integrableMeasurable h (const l)).const_mul 2
-  have e : ∀ ε : ℝ≥0, (((const l).add (γ.smul ε)).measureLogbPrime m + ((const l).logbPrime (γ.smul ε)).measureLogbPrime m -
-      2 * (const (p := p) l).measureLogbPrime m) / ε = ∫ μ, memOfPred p l (γ.1 μ) ε μ ∂m := fun ε => by
+  have e : ∀ ε : ℝ≥0, (((const l).add (γ.smul ε)).roundingDeviationSq m + ((const l).sub (γ.smul ε)).roundingDeviationSq m -
+      2 * (const (p := p) l).roundingDeviationSq m) / ε = ∫ μ, memOfPred p l (γ.1 μ) ε μ ∂m := fun ε => by
     simp only [memOfPred]
     rw [integral_div, integral_sub (int ε) revInProof_3, integral_add (revInProof ε) (hIntegrableEqInt ε), integral_const_mul 2 fun μ =>
       2 * stepBoundOnePoint p l μ ^ 2, primeMeasurable, primeMeasurable, primeMeasurable]

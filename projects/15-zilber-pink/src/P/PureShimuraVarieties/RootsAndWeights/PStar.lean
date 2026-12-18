@@ -40,8 +40,8 @@ theorem adjoinLeSubmodule {α : Type} {S : ℕ → Set α} (B : Finset α) (m : 
   omega
 
 variable {s : K.Sc} {j n r : ℕ} {L : LieLattice n} {E : dualNumber} {A : ElimZeroCondition r} {J : MatrixMvPolynomialCondition n ℝ} {θ : ℂ} {F G : Sc}
-theorem nonnegativeStarIdentity (c : MatrixDerivationCondition L (s.mvPolynomialInProof_3 0)) {w v : MatrixMvPolynomialCondition n ℂ} (a : submoduleInProof_32 (s.mvPolynomialInProof_3 j) w) (b : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) : submoduleInProof_32 (s.mvPolynomialInProof_3 (j + 10)) (X L w v) := fun k =>
-  natDegreeNeEval_2 (up (natDegreeNeEval_2 (up (b k)) (CastSmulEqQsmulStarSmulTheory.sBImpl c a b k))) (evalGtIdentity (subringFderivIdentity (nonnegativeInProof (c := 2) (starIdentity (s.factorialBoundIdentity _)))) (CastSmulEqQsmulStarSmulTheory.sBImpl c (fun i => up (a i)) (CastSmulEqQsmulStarSmulTheory.sBImpl c a b) k))
+theorem nonnegativeStarIdentity (c : Small L (s.mvPolynomialInProof_3 0)) {w v : MatrixMvPolynomialCondition n ℂ} (a : submoduleInProof_32 (s.mvPolynomialInProof_3 j) w) (b : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) : submoduleInProof_32 (s.mvPolynomialInProof_3 (j + 10)) (X L w v) := fun k =>
+  natDegreeNeEval_2 (up (natDegreeNeEval_2 (up (b k)) (CastSmulEqQsmulStarSmulTheory.sBImpl c a b k))) (evalGtIdentity (subringFderivIdentity (natCast_of_le (c := 2) (starIdentity (s.factorialBoundIdentity _)))) (CastSmulEqQsmulStarSmulTheory.sBImpl c (fun i => up (a i)) (CastSmulEqQsmulStarSmulTheory.sBImpl c a b) k))
 section
 variable (cm : FiniteDimensionalStarCondition E) (hEMembership_2 : θ ∈ E) (hStarIdentity : star θ = θ) (valueNeZero_6 : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 0) θ)
 include cm hEMembership_2 hStarIdentity valueNeZero_6
@@ -56,7 +56,7 @@ theorem singleInProof (σ : valuationSubringArithmeticAction) {c : ℂ} (subalge
   have N2 : 4 ≤ s.mvPolynomialInProof_3 (j + 2) := starIdentity (s.factorialBoundIdentity _)
   have q : 2 * N ^ 3 * N + 1 ≤ s.mvPolynomialInProof_3 (j + 3) := le_trans (by
     nlinarith [N.zero_le, (N ^ 2).zero_le, (N ^ 3).zero_le, (N ^ 4).zero_le, (N ^ 5).zero_le])
-    ((derivIdealSheafIterate_pow_le (a := N + 1) (b := 5) (by omega) (by omega)).trans (s.mulEqDiagonal (j + 2) 1))
+    ((pow_le_of_le_add_two (a := N + 1) (b := 5) (by omega) (by omega)).trans (s.mulEqDiagonal (j + 2) 1))
   obtain ⟨M, hM⟩ : ∃ M, M = 2 * N ^ 3 := ⟨_, rfl⟩
   have hMatrixIdentity_17 := fun ρ => starRingEndIdentity_3 cm ρ hEMembership_2 hStarIdentity
   have rc := fun ρ : valuationSubringArithmeticAction => finrankEqProd _ _ (starRingEndIdentity_3 cm ρ subalgebraMatrixOfReal cr) (up (algebraMapIff_2 ρ.toRingHom c0))
@@ -66,7 +66,7 @@ theorem singleInProof (σ : valuationSubringArithmeticAction) {c : ℂ} (subalge
   have k : ∀ ρ : valuationSubringArithmeticAction, (ρ (N / (M * θ - a))).re = N / (M * (ρ θ).re - a) := fun ρ => by
     rw [map_div₀, map_sub, map_mul, map_natCast, map_natCast, map_intCast, ← hMatrixIdentity_17]; norm_cast
   refine ⟨N / (M * θ - a), div_mem (natCast_mem E N) (sub_mem (mul_mem (natCast_mem E M) hEMembership_2) (intCast_mem E a)), by simp [hStarIdentity],
-    evalGtIdentity (up (nonnegativeInProof (j := j + 3) (by nlinarith))) (subringFderivIdentity (constantCoeffEqAdd (evalGtIdentity (nonnegativeInProof (j := j + 3) (by nlinarith)) (up valueNeZero_6)) (up (zzImpl (j := j + 3) ?_)))),
+    evalGtIdentity (up (natCast_of_le (j := j + 3) (by nlinarith))) (subringFderivIdentity (constantCoeffEqAdd (evalGtIdentity (natCast_of_le (j := j + 3) (by nlinarith)) (up valueNeZero_6)) (up (zzImpl (j := j + 3) ?_)))),
     fun p => ?_, fun ρ d => ?_⟩
   · have := a1.trans (add_le_add_left (mul_le_mul_of_nonneg_left (finrankEqProd _ _ (hMatrixIdentity_17 σ) (up (algebraMapIff_2 σ.toRingHom valueNeZero_6))).1 M.cast_nonneg) 1)
     exact le_trans (by exact_mod_cast this) (Int.ofNat_le.2 q)
@@ -74,8 +74,8 @@ theorem singleInProof (σ : valuationSubringArithmeticAction) {c : ℂ} (subalge
   · rw [k]
     exact a3 _ _ (rc ρ).1 ((finrankEqProd (ρ θ - σ θ) _ (by rw [Complex.ofReal_sub, hMatrixIdentity_17, hMatrixIdentity_17]) (constantCoeffEqAdd (up (algebraMapIff_2 ρ.toRingHom valueNeZero_6))
       (up (algebraMapIff_2 σ.toRingHom valueNeZero_6)))).2 (sub_ne_zero.2 d))
-theorem polynomialIdentity_2 (valuationSubringInProof_117 : ∀ σ ρ : valuationSubringArithmeticAction, σ θ = ρ θ → LT.A.valuationSubringInProof E σ ρ) (c : MatrixDerivationCondition L (s.mvPolynomialInProof_3 0)) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (f : P.FullImpl)
-    (h : ∀ i, submoduleInProof_32 (s.mvPolynomialInProof_3 j) (P.e i) ∧ submoduleInProof_32 (s.mvPolynomialInProof_3 j) (P.f i)) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) : ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧
+theorem polynomialIdentity_2 (valuationSubringInProof_117 : ∀ σ ρ : valuationSubringArithmeticAction, σ θ = ρ θ → LT.A.valuationSubringInProof E σ ρ) (c : Small L (s.mvPolynomialInProof_3 0)) (hJImpl : J ∈ periodPoints L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (f : P.ConjugatesCommute)
+    (h : ∀ i, submoduleInProof_32 (s.mvPolynomialInProof_3 j) (P.e i) ∧ submoduleInProof_32 (s.mvPolynomialInProof_3 j) (P.f i)) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) : ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧
       (∀ k, submoduleInProof_32 (s.mvPolynomialInProof_3 (j + 34)) (P'.e k) ∧ submoduleInProof_32 (s.mvPolynomialInProof_3 (j + 34)) (P'.f k)) ∧ (∀ k, P'.μ σ₀ k = P.μ σ₀ k - A k i * P.μ σ₀ i) ∧
       ∀ σ, ¬ LT.A.valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
   have t := triImpl P
@@ -96,7 +96,7 @@ theorem move (h : WithTopCondition F G) (evalEqPow : ProConditionCharPCondition 
   let s := starIdentity_4 0 (g.factorialBoundIdentity 1)
   have sl : ∀ j, submoduleInProof_25 (g.mvPolynomialInProof_3 j) D.L := fun j => ⟨g.factorialBoundIdentity j, c.1.trans (g.up j.zero_le), fun p q t =>
     (c.2 p q t).trans (Int.ofNat_le.2 (g.up j.zero_le))⟩
-  let Q := fun k ν => ∃ y ∈ hermitianDomain D.L D.y₀, ∃ P' : IntermediateFieldMatrixSubmoduleData D.L y E A ⊤, P'.FullImpl ∧
+  let Q := fun k ν => ∃ y ∈ hermitianDomain D.L D.y₀, ∃ P' : IntermediateFieldMatrixSubmoduleData D.L y E A ⊤, P'.ConjugatesCommute ∧
     (∀ i, submoduleInProof_32 (s.mvPolynomialInProof_3 (34 * k)) (P'.e i) ∧ submoduleInProof_32 (s.mvPolynomialInProof_3 (34 * k)) (P'.f i)) ∧ P'.μ = ν
   have ex : ∀ {y} (P' : IntermediateFieldMatrixSubmoduleData D.L y E A ⊤) (ν : valuationSubringArithmeticAction → Fin r → ℤ), (∀ σ σ', (∀ a ∈ E, σ' a = star (σ a)) → ν σ' = -ν σ) →
       (∀ σ ∈ T, P'.μ σ = ν σ) → P'.μ = ν := fun P' ν u v => funext fun ρ => by
@@ -141,7 +141,7 @@ theorem move (h : WithTopCondition F G) (evalEqPow : ProConditionCharPCondition 
   have l : s.mvPolynomialInProof_3 (34 * k) ≤ g.mvPolynomialInProof_3 3 := by
     have r1 : r ≤ g.mvPolynomialInProof_3 1 := (pj D R _ E r A ⊤ P ⟨b, c⟩ (mem_connectedComponentIn D.mem) cm sp).1.trans (sl 1).2.1
     have b1Impl : 65536 ≤ finrankEqSubmodule (g.mvPolynomialInProof_3 1) := (g.factorialBoundIdentity 1).trans (bLePow_2 _)
-    have k3 : k ≤ finrankEqSubmodule (finrankEqSubmodule (g.mvPolynomialInProof_3 1)) := k1Impl.trans (le_trans (by simp) (derivIdealSheafIterate_pow_le (a := 3) (by omega)
+    have k3 : k ≤ finrankEqSubmodule (finrankEqSubmodule (g.mvPolynomialInProof_3 1)) := k1Impl.trans (le_trans (by simp) (pow_le_of_le_add_two (a := 3) (by omega)
       ((mulLeMax (x := g.mvPolynomialInProof_3 1) powerSeries r1).trans (Nat.le_add_right _ _))))
     have z1Impl := (bLePow_2 (g.mvPolynomialInProof_3 1)).trans (bLePow_2 _)
     have z2Impl := mulLeMax (a := 35) (le_trans (by omega) (bLePow_2 (finrankEqSubmodule (g.mvPolynomialInProof_3 1)))) le_rfl

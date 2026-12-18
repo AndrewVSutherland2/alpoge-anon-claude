@@ -23,9 +23,9 @@ theorem matrixEqMatrixIdentityEq {M N : FiniteMassSubmoduleSystem.{0} K} {a : Ac
 
 variable [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K] [IsAlgClosed K]
 structure SrcSubMembershipConstSrcData (σ : SubringGenEvalCanData K p) (l : ℝ≥0) (Φ : ZModTailDistSigData (l • σ.X) 0) (u : σ.S.src.M.F) : Prop where
-  srcInProof_2 : LogbPrimePrimeCondition p σ.B.m l
-  fromBlocksIdentity : σ.S.d.linearMapIff Φ.fromBlocksIdentity = σ.B.subMembership (BoundedWeight.const l).smulLogbPrime (BoundedWeight.const l).logbPrimeSmul 0
-  mulSumProdUnivTwo : σ.S.d.linearMapIff u = σ.B.subMembership (BoundedWeight.const l).logbPrimeSmul (BoundedWeight.const l).smulLogbPrime 0
+  srcInProof_2 : IsRoundingGeneric p σ.B.m l
+  fromBlocksIdentity : σ.S.d.linearMapIff Φ.fromBlocksIdentity = σ.B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingDeficit (BoundedWeight.const l).roundingExcess 0
+  mulSumProdUnivTwo : σ.S.d.linearMapIff u = σ.B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingExcess (BoundedWeight.const l).roundingDeficit 0
   fixed : ∀ g, σ.S.src.a.smul (valuationEqOne_7 p succSuccInjective g) u = u
   comapBoundZeroLeOneLe : σ.X.IsBalancedAt 0 u
 def srcInProof {σ : SubringGenEvalCanData K p} (l : ℝ≥0) (u : σ.S.src.M.F) : σ.S.src.M.F := u ⊞₂ (((p : ℝ≥0) + 1) / 2) • (l • σ.X).h 0
@@ -54,12 +54,12 @@ theorem srcInProof_7 (δ : BoundedWeight) : L2Filtration.PairingsCancelOnSteps (
   have aevalIff_3 := (σ.constInProof_3 l).aevalIff_3
   have kf : ∀ γ, (σ.B.ofWeight δ).IsBalancedAt 1 ((σ.B.ofWeight γ).f 0) := fun γ =>
     (σ.B.topBoxCondition γ δ).impTopSmulEq (eventuallyGtAtTopMono 1) (by simp) (valueNeZero_3 0) (.inl (by simp))
-  have hMap : ∀ γ, (σ.B.ofWeight δ).IsBalancedAt 1 ((σ.B.ofWeight γ).h 0) := fun γ => (σ.B.topBoxCondition γ δ).inlInProof_21 _ zero_ne_one
+  have argumentInProof_413 : ∀ γ, (σ.B.ofWeight δ).IsBalancedAt 1 ((σ.B.ofWeight γ).h 0) := fun γ => (σ.B.topBoxCondition γ δ).inlInProof_21 _ zero_ne_one
   refine (matrixNonposMatrixIdentity h.srcInProof_3 o ?_ ?_).1
   · rw [← Φ.addIdentity_308, matrixEqMatrixIdentityEq _ aevalIff_3.comapBound (srcFixed Φ), h.fromBlocksIdentity, ← aevalIff_3.1]
-    exact o.stepInProof (o.stepInProof (kf _) (hMap _)) (o.smulStep (kf _) _)
+    exact o.stepInProof (o.stepInProof (kf _) (argumentInProof_413 _)) (o.smulStep (kf _) _)
   · rw [srcInProof, matrixEqMatrixIdentityEq _ aevalIff_3.comapBound.symm h.srcInProof_4.symm, h.mulSumProdUnivTwo, ← aevalIff_3.2]
-    exact o.stepInProof (o.stepInProof (kf _) (hMap _)) (o.smulStep (hMap _) _)
+    exact o.stepInProof (o.stepInProof (kf _) (argumentInProof_413 _)) (o.smulStep (argumentInProof_413 _) _)
 theorem srcInProof_5 {G : PointHyperplaneModel σ.S.src.a} (hc : Compatible σ.X G) (hG : Φ.AtTopCondition_3 G 0) (hu : G.IsBalancedAt 1 u) :
     L2Filtration.PairingsCancelOnSteps Φ.b (srcInProof l u) (G.f 1) ∧ L2Filtration.PairingsCancelOnSteps Φ.b (srcInProof l u) (G.h 1) := by
   have hc' : Compatible (l • σ.X) G := by simpa only [PointHyperplaneModel.xIdentity_5] using hc.smul l 1
@@ -78,10 +78,10 @@ theorem srcEqConst {T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL 
     {c : ZModSubAppLeComapData (σ.S.src.a.comp (valuationEqOne_7 p succSuccInjective)) T.src.a} (hc : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe c.toLaxHom Φ.b (E.i.linearMapIff (srcInProof l u)))
     (hd : ∀ x, conePairing (σ.S.d.linearMapIff x) (σ.S.d.linearMapIff Φ.b) ≤ conePairing x Φ.b →
       L2Filtration.PairingsCancelOnSteps (σ.S.d.linearMapIff Φ.b) (σ.S.d.linearMapIff (srcInProof l u)) (σ.S.d.linearMapIff x) → T.d.linearMapIff (c.linearMapIff x) = E.i'.linearMapIff (σ.S.d.linearMapIff x)) :
-    T.d.linearMapIff (c.linearMapIff Φ.H₀ ⊞₂ E.i.linearMapIff (srcInProof l u)) = E.i'.linearMapIff ((σ.B.ofWeight (BoundedWeight.const l).primeLogbPrime).f 1) := by
+    T.d.linearMapIff (c.linearMapIff Φ.H₀ ⊞₂ E.i.linearMapIff (srcInProof l u)) = E.i'.linearMapIff ((σ.B.ofWeight (BoundedWeight.const l).roundUp).f 1) := by
   obtain ⟨-, split, prod, -⟩ := σ.evalRingHomIdentity h.srcInProof_2 Φ
   have o := h.srcInProof_3
-  have primeWittVector_2 := h.srcInProof_7 (BoundedWeight.const l).primeLogbPrime
+  have primeWittVector_2 := h.srcInProof_7 (BoundedWeight.const l).roundUp
   have traceEqMul : L2Filtration.PairingsCancelOnSteps (σ.S.d.linearMapIff Φ.b) (σ.S.d.linearMapIff (srcInProof l u)) (σ.S.d.linearMapIff Φ.H₀) :=
     split ▸ o.stepInProof o.constSmul primeWittVector_2
   have e₁ := hd _ prod.le traceEqMul
@@ -95,12 +95,12 @@ theorem srcEqConst {T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL 
   rfl
 
 theorem appBound : ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext (σ.S.finrankBound (valuationEqOne_7 p succSuccInjective)) T) (Q : SubDegLowFlagData T.src.a),
-    (∀ v ≠ 0, T.d.linearMapIff (Q.F v) = E.i'.linearMapIff ((σ.B.ofWeight (BoundedWeight.const l).primeLogbPrime).F (zMod_14 succSuccInjective v))) ∧
+    (∀ v ≠ 0, T.d.linearMapIff (Q.F v) = E.i'.linearMapIff ((σ.B.ofWeight (BoundedWeight.const l).roundUp).F (zMod_14 succSuccInjective v))) ∧
     (p ^ 2 + 1) * radius (Q.F (e p 0)) ^ 2 ≤ matrixInProof_54 (fun s => Q.F (pointVector s)) ^ 2 ∧
-    (∀ G, Compatible σ.X G → Φ.AtTopCondition_3 G 0 → G.IsBalancedAt 1 u → Q.AtTopCondition_3 ((G.finrankBound succSuccInjective).topNullCondition E.i)) ∧
+    (∀ G, Compatible σ.X G → Φ.AtTopCondition_3 G 0 → G.IsBalancedAt 1 u → Q.AtTopCondition_3 ((G.reindex succSuccInjective).topNullCondition E.i)) ∧
     ∀ z, conePairing z ((l • σ.X).f 0) = 0 → conePairing z ((l • σ.X).h 0) = 0 → 0 ≤ conePairing z Φ.H₀ → 0 ≤ conePairing z Φ.fromBlocksIdentity → 0 ≤ conePairing z u →
       0 ≤ conePairing (E.i.linearMapIff z) (Q.F (e p 0)) := by
-  obtain ⟨T, E, c, hc, statement_eq_proof_type, hd⟩ :=
+  obtain ⟨T, E, c, hc, argumentInProof_159, hd⟩ :=
     existsExtSrc (σ.S.finrankBound (valuationEqOne_7 p succSuccInjective)) Φ.b (srcInProof l u) h.srcInProof_3 Φ.filterUpwardsIsAlgClosedEq h.srcIdentity
   obtain ⟨Q, hQ, -, star, -, hG⟩ := Φ.appBound σ.S.src.one (σ.evalRingHomIdentity h.srcInProof_2 Φ).1.le c hc fun g => by
     rw [← E.i.zModEq, Action.subAppEq, h.srcIdentity]
@@ -108,14 +108,14 @@ theorem appBound : ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixin
   · obtain ⟨g, rfl⟩ := zModIdentity_3 hvImpl
     rw [← Q.subgroupZMod_4 g _ (valueNeZero_3 0), T.d.zModEq, hQ, h.srcEqConst E hc hd, ← E.i'.zModEq, Action.subAppEq, addEqZMod_2 _ g 0]
   · obtain ⟨G', aevalIff_3, comapBoundZeroLeOneLe⟩ := hG G hK
-    obtain ⟨kf, hMap⟩ := h.srcInProof_5 hc' hK hu
-    have efImpl : c.linearMapIff ((G.finrankBound succSuccInjective).f 0) = E.i.linearMapIff ((G.finrankBound succSuccInjective).f 0) := statement_eq_proof_type _ (by rwa [coeffIdentity_10])
-    have submoduleGt_4 : c.linearMapIff ((G.finrankBound succSuccInjective).h 0) = E.i.linearMapIff ((G.finrankBound succSuccInjective).h 0) := statement_eq_proof_type _ (by rwa [finrankBoundIdentity_2])
+    obtain ⟨kf, argumentInProof_413⟩ := h.srcInProof_5 hc' hK hu
+    have efImpl : c.linearMapIff ((G.reindex succSuccInjective).f 0) = E.i.linearMapIff ((G.reindex succSuccInjective).f 0) := argumentInProof_159 _ (by rwa [coeffIdentity_10])
+    have submoduleGt_4 : c.linearMapIff ((G.reindex succSuccInjective).h 0) = E.i.linearMapIff ((G.reindex succSuccInjective).h 0) := argumentInProof_159 _ (by rwa [finrankBoundIdentity_2])
     rwa [SubDegLowFlagData.AtTopCondition_3, IsBalancedAt, IsBalancedAt, aevalIff_3.1, aevalIff_3.2, efImpl, submoduleGt_4] at comapBoundZeroLeOneLe
   · obtain ⟨mulLeCast, h₃⟩ := h.srcBound hf hh h₁ h₂
     rw [hQ]
     refine le_trans (add_nonneg ?_ ?_) (matrixBound _ _ _)
-    · rw [← statement_eq_proof_type z mulLeCast]
+    · rw [← argumentInProof_159 z mulLeCast]
       exact h₀.trans (matrixBound_10 c.toLaxHom _ _)
     · rwa [SubAppZModLeComapData.linearMapIff, SubAppZModLeComapData.linearMapIff, matrixIdentity_20]
 end SrcSubMembershipConstSrcData

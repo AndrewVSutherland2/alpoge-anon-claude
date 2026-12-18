@@ -108,7 +108,7 @@ theorem isUnitIffIsUnitDetMulVecMulVec (a2 : SiegelModularVarieties.F.SubfieldCo
   have inj : Function.Injective P.mulVecLin := mulVec_injective_iff_isUnit.2 M.un
   have colIdentity : ∀ x y, B D.L (P *ᵥ x) (P *ᵥ y) = P *ᵥ B H.L x y := fun x y => by rw [fderivIdentityEvalEq, fderivIdentityEvalEq, mulVec_mulVec, mulVec_mulVec, M.hm]
   have sg : ∀ (σ : valuationSubringArithmeticAction) a, (P⁻¹ * P.map σ) a finiteIndexInProof_14 ≠ 0 → S σ (P *ᵥ evalIdentity finiteIndexInProof_14) = (P⁻¹ * P.map σ) a finiteIndexInProof_14 • P *ᵥ evalIdentity a := fun σ a e => by
-    rw [← mulVec_smul, ← (M.sj σ).scalarColumnImage e ((M.sj σ).valueNeZero_45 e w), ← mulVec_mulVec, pi, mulVecDotProductEq_5, evalIdentityIdentity_42]
+    rw [← mulVec_smul, ← (M.sj σ).mulVec_single_eq_smul_single e ((M.sj σ).valueNeZero_45 e w), ← mulVec_mulVec, pi, mulVecDotProductEq_5, evalIdentityIdentity_42]
   obtain ⟨V, hV⟩ : ∃ V, V = (span ℂ (Set.range (evalEqZero_3 s op h))).map P.mulVecLin := ⟨_, rfl⟩
   have sub : Lie.Sub D.L V := by
     rw [hV]

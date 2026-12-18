@@ -7,7 +7,7 @@ open Matrix Complex Finset Topology
 open NormedSpace (exp)
 variable {n : ℕ} {D : Dt} {y b : MatrixMvPolynomialCondition D.n ℝ} {w : MatrixMvPolynomialCondition D.n ℂ}
 
-theorem mulEqOne_114 (h : y ∈ pts D.L) (e : D.ofRealIdentity_2 y *ᵥ w = -I • w) : MvPolynomialIsHomogeneousCondition D.L (D.e2 w) ∧ D.e2 w * toFunInvFun_2 (-ad D.L ℂ w) = 1 := by
+theorem mulEqOne_114 (h : y ∈ periodPoints D.L) (e : D.ofRealIdentity_2 y *ᵥ w = -I • w) : MvPolynomialIsHomogeneousCondition D.L (D.e2 w) ∧ D.e2 w * toFunInvFun_2 (-ad D.L ℂ w) = 1 := by
   have k := mulIdentity_152 (L := D.L) (comapIdentity y) w
   rw [show homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ w = w by rw [homogeneousComponentEqBind, smul_mulVec, show ad D.L ℂ (comapIdentity y) *ᵥ w = _ from e, smul_smul]; simp] at k
   have c := comapIdentity_5 h
@@ -15,7 +15,7 @@ theorem mulEqOne_114 (h : y ∈ pts D.L) (e : D.ofRealIdentity_2 y *ᵥ w = -I �
   have := (finitePlaceLeInfinitePlace (H := -homogeneousComponentEqBind D.L (comapIdentity y)) (W := ad D.L ℂ w) (by linear_combination (norm := noncomm_ring) -c)
     (by linear_combination (norm := noncomm_ring) k)).2.2
   exact ⟨powThreeMulVecMulVec this, mulEqOne_20 this⟩
-theorem subIff_25 (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) {U : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} (s : Lie.Sub D.L U)
+theorem subIff_25 (h : y ∈ periodPoints D.L) (m : b ∈ fromBlocksIdentity D.L y) {U : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} (s : Lie.Sub D.L U)
     (t : ∀ x ∈ U, ad D.L ℝ y *ᵥ x ∈ U) : primrecGtUnpair_2 D.L y b - y ∈ U ↔ b ∈ U := by
   refine ⟨fun d => ?_, fun d => ?_⟩
   · let V := Submodule.span ℂ (comapIdentity '' (U : Set (MatrixMvPolynomialCondition D.n ℝ)))
@@ -75,7 +75,7 @@ theorem lieInProof_3 : Lie.PtsBijOnCondition := fun n L J h => by
   have u : mvPolynomialInProof_6 L (comapIdentity J) fun k => B k j := (comapIdentityIdentity_2 D J ▸ (iffMvPolynomialComapIdentity (D := D) h).2 (funext fun k => by
     rw [Dt.ofRealIdentity_2, comapIdentityEqOfRealHom]; exact congrFun₂ f.2.1 k j) :)
   have := (iffMvPolynomialComapIdentity (yMemPts t1)).1 ((congrArg (· *ᵥ _) (comapIdentityIdentity_2 D _)).trans
-    ((mvPolynomialInProof_6.statement_eq_proof_type (comapIdentity_5 (yMemPts t1)) (a.cbImpl i (comapIdentity_5 h)) (comapIdentityIdentity_2 D _ ▸ t2 :) _).2 (a.up i u)))
+    ((mvPolynomialInProof_6.iff_of_sub_mem (comapIdentity_5 (yMemPts t1)) (a.cbImpl i (comapIdentity_5 h)) (comapIdentityIdentity_2 D _ ▸ t2 :) _).2 (a.up i u)))
   rw [Dt.ofRealIdentity_2, comapIdentityEqOfRealHom] at this
   exact congrFun this k
 

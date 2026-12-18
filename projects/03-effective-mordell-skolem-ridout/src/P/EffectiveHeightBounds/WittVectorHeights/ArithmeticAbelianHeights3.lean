@@ -20,7 +20,7 @@ private lemma finitePlaceEqSum {K : Type} [Field K] [NumberField K] {S : Finset 
 
 private lemma keyToFinsetEq {K : Type} [Field K] [NumberField K] {S : Finset ℕ}
     (hS : ∀ q ∈ S, q.Prime) {ι : Type} [Finite ι] {l : K} {x : ι → K} (hl : l ≠ 0)
-    (hprim : ∀ q ∈ S, IsDedekindDomainHeightOneSpectrum q (fun i => l * x i)) :
+    (hprim : ∀ q ∈ S, IsPrimitiveAbove q (fun i => l * x i)) :
     finitePlaceFinitePlace_2 S l = -finitePlaceFinitePlace S x := by
   have key : ∀ w ∈ (finitePlace_10 (K := K) hS).toFinset,
       Real.log (w l) = -Real.log (⨆ i, w (x i)) := by
@@ -38,7 +38,7 @@ private lemma keyToFinsetEq {K : Type} [Field K] [NumberField K] {S : Finset ℕ
 
 private lemma addIdentity_288 {K : Type} [Field K] [NumberField K] {S : Finset ℕ}
     (hS : ∀ q ∈ S, q.Prime) {ι : Type} [Finite ι] {l G : K} {W : ι → K} (hl : l ≠ 0)
-    (hG : G ≠ 0) (k : ℕ) (hprim : ∀ q ∈ S, IsDedekindDomainHeightOneSpectrum q (fun i => l ^ k * W i / G)) :
+    (hG : G ≠ 0) (k : ℕ) (hprim : ∀ q ∈ S, IsPrimitiveAbove q (fun i => l ^ k * W i / G)) :
     finitePlaceFinitePlace_2 S G = k * finitePlaceFinitePlace_2 S l + finitePlaceFinitePlace S W := by
   have key : ∀ w ∈ (finitePlace_10 (K := K) hS).toFinset,
       Real.log (w G) = k * Real.log (w l) + Real.log (⨆ i, w (W i)) := by
@@ -127,12 +127,12 @@ private lemma powEqAdd_5 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) {A A' P Q 
     mulEqAdd_15 hS hP' hQ']
 
 private lemma addLeX_3
-    {a a' g e k m B ℓ d d₀ d' r ln hW hT δ MonotoneCharZeroCondition ProjectiveVarietiesImpl natDenominatorInProof_2 submoduleInProof_72 submoduleInProof_66 subgroupRingAut projectiveVarietiesSubmodule projectiveVarietiesSubmodule_2 X : ℝ}
+    {a a' g e k m B ℓ d d₀ d' r ln hW hT δ MonotoneCharZeroCondition argumentInProof_153 natDenominatorInProof_2 submoduleInProof_72 submoduleInProof_66 subgroupRingAut projectiveVarietiesSubmodule projectiveVarietiesSubmodule_2 X : ℝ}
     (ha : 0 ≤ a) (ha' : 0 ≤ a') (hg : 0 ≤ g) (he : 0 ≤ e) (hB : 0 ≤ B) (hℓ : 0 ≤ ℓ)
     (hd₀ : 0 < d₀) (hr : 1 ≤ r) (hdr : d' = d₀ * r) (hDBound_6 : d' ≤ d) (hDBound_5 : d₀ ≤ d) (hrd : r ≤ d)
-    (hX : X = a' * ln + g * a * (MonotoneCharZeroCondition + ProjectiveVarietiesImpl) + (m - (a * (e - g * k) + 1)) * -(-subgroupRingAut) -
+    (hX : X = a' * ln + g * a * (MonotoneCharZeroCondition + argumentInProof_153) + (m - (a * (e - g * k) + 1)) * -(-subgroupRingAut) -
       (a' * projectiveVarietiesSubmodule + g * a * (projectiveVarietiesSubmodule_2 + -(k * -subgroupRingAut + submoduleInProof_72)) + m * -(-subgroupRingAut)))
-    (hSC : -d₀ * B * d' ≤ MonotoneCharZeroCondition) (hProjectiveVarietiesBound : natDenominatorInProof_2 ≤ ProjectiveVarietiesImpl + B * d') (hHWEqSubmodule : hW = natDenominatorInProof_2 + submoduleInProof_72)
+    (hSC : -d₀ * B * d' ≤ MonotoneCharZeroCondition) (hProjectiveVarietiesBound : natDenominatorInProof_2 ≤ argumentInProof_153 + B * d') (hHWEqSubmodule : hW = natDenominatorInProof_2 + submoduleInProof_72)
     (hMulEqSubmodule : r * hT = submoduleInProof_66 + subgroupRingAut) (hAx : -B * d' ≤ submoduleInProof_66) (hLe_123 : projectiveVarietiesSubmodule ≤ ℓ)
     (hAddBound_37 : projectiveVarietiesSubmodule_2 ≤ r * (δ + 2 * ℓ)) :
     a' * ln + a * d' * (g * (hW / d') - e * (hT / d₀) - g * (δ / d₀)) - d' * (hT / d₀) -
@@ -147,7 +147,7 @@ private lemma addLeX_3
   have hga : 0 ≤ g * a := by positivity
   have hae : 0 ≤ a * e + 1 := by positivity
   have colIdentityMemValuationSubring := mul_le_mul_of_nonneg_left hSC hga
-  have BinaryPolynomialImpl : g * a * (hW - B * d') ≤ g * a * (ProjectiveVarietiesImpl + submoduleInProof_72) := mul_le_mul_of_nonneg_left (by linarith) hga
+  have argumentInProof_136 : g * a * (hW - B * d') ≤ g * a * (argumentInProof_153 + submoduleInProof_72) := mul_le_mul_of_nonneg_left (by linarith) hga
   have subIff : (a * e + 1) * subgroupRingAut ≤ (a * e + 1) * (r * hT + B * d') :=
     mul_le_mul_of_nonneg_left (by linarith) hae
   have ModelSpecCondition := mul_le_mul_of_nonneg_left hLe_123 ha'
@@ -166,14 +166,14 @@ private lemma addLeX_3
   have AlgebraicNumbersIsCMCondition_2 : 0 ≤ 2 * g * d * ℓ * (a' + 1) := by positivity
   have SubmoduleSubmonoidMatrixCondition : 0 ≤ ℓ * (a + 1) := by positivity
   rw [hX]
-  linarith [colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, ModelSpecCondition, ModelSpecCondition_2, IsNoetherianRingIsAlgebraicCondition, hMulEqGcongr_2, valuationSubringInProof_4, MatrixIntermediateFieldCondition_4, submoduleMatrix, N2, onePoint_2, AlgebraicNumbersIsCMCondition_2, SubmoduleSubmonoidMatrixCondition, hL]
+  linarith [colIdentityMemValuationSubring, argumentInProof_136, subIff, ModelSpecCondition, ModelSpecCondition_2, IsNoetherianRingIsAlgebraicCondition, hMulEqGcongr_2, valuationSubringInProof_4, MatrixIntermediateFieldCondition_4, submoduleMatrix, N2, onePoint_2, AlgebraicNumbersIsCMCondition_2, SubmoduleSubmonoidMatrixCondition, hL]
 
 private theorem logBound_369 (𝒞 : Cone) (g e d : ℕ) (K C₀ : ℝ) (c₀ : ℕ) (a₀ : 𝒞.θ)
     (α : 𝒞.A) (a a' : ℕ)
     (L L' : Type) [Field L] [NumberField L] [Field L'] [NumberField L'] [Algebra L L']
     (t : 𝒞.θ → L) (y : 𝒞.η → L') (D subringMvPowerSeries : PadicValNatData 𝒞 L L') (n boxSubmoduleZMod : ℤ) (S : Finset ℕ)
     (hgood : 𝒞.FinrankIntermediateFieldCondition d K a₀ α t y) (hD : D.IntermediateFieldAdjoinCondition_7 g t y)
-    (hDb : D.ExpValuationIdentityCondition C₀ t y) (hS : ∀ q ∈ S, q.Prime) (hout : D.PrimeIsDedekindDomainCondition S n t y)
+    (hDb : D.ExpValuationIdentityCondition C₀ t y) (hS : ∀ q ∈ S, q.Prime) (hout : D.UnitsIntegralOutside S n t y)
     (hn : 0 < n) (hDS : subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y) (hprim : subringMvPowerSeries.PadicValNatAdjoinCondition S c₀ t y) (hnS : 0 < boxSubmoduleZMod)
     (hvalImpl : ∀ q ∈ S, padicValInt q boxSubmoduleZMod ≤ padicValNat q c₀) :
     (a' : ℝ) * Real.log n + a * finrank ℚ L' * (g * (logHeight
@@ -389,7 +389,7 @@ private lemma logBound_515 {N g e d C₀ c₀ : ℕ} (hg : g ≤ N) (he : e ≤ 
     (hd : d ≤ N) (hC₀ : C₀ ≤ N) :
     ((g * d * (d + 1) + e * d + d : ℕ) : ℝ) * |(C₀ : ℝ)| +
         ((2 * g * d + 1 : ℕ) : ℝ) * Real.log (c₀ + 1) ≤ arithmeticAbelianHeights_295 N c₀ := by
-  have differentiableOnEqExp : Real.log ((c₀ : ℝ) + 1) ≤ c₀ := by
+  have argumentInProof_397 : Real.log ((c₀ : ℝ) + 1) ≤ c₀ := by
     have := Real.log_le_sub_one_of_pos (x := (c₀ : ℝ) + 1) (by positivity)
     linarith
   have hLogNonneg : 0 ≤ Real.log ((c₀ : ℝ) + 1) :=
@@ -404,7 +404,7 @@ private lemma logBound_515 {N g e d C₀ c₀ : ℕ} (hg : g ≤ N) (he : e ≤ 
   unfold arithmeticAbelianHeights_295
   push_cast at hA' hB' ⊢
   have h1 := mul_le_mul hA' hC' (Nat.cast_nonneg _) (by positivity)
-  have h2 := mul_le_mul hB' differentiableOnEqExp hLogNonneg (by positivity)
+  have h2 := mul_le_mul hB' argumentInProof_397 hLogNonneg (by positivity)
   linarith
 
 theorem computableCondition_62 : ComputableCondition_108 := by

@@ -12,7 +12,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.WIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.FinrankBound
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogBound3
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open NumberField IsDedekindDomain
@@ -20,7 +20,7 @@ open NumberField IsDedekindDomain
 private theorem idealBound_37 (F : Type) [Field F] [NumberField F]
     (S : Set (HeightOneSpectrum (𝓞 F))) (x : ℝ) :
     {v ∈ S | (Ideal.absNorm v.asIdeal : ℝ) ≤ x}.Finite := by
-  apply (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
+  apply (DedekindZetaLogDeriv.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
   intro v hvImpl
   exact Nat.le_floor hvImpl.2
 
@@ -156,7 +156,7 @@ private theorem hwExp {C : ℝ} (hC : 3 / 2 ≤ C) (K L : Type) [Field K] [Numbe
   have hcd : 0 ≤ isConjNcard σ := by unfold isConjNcard; positivity
   have hN1 : (1 : ℝ) ≤ Module.finrank ℚ L :=
     Nat.one_le_cast.mpr (Module.finrank_pos (R := ℚ) (M := L))
-  have differentiableOnEqExp : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
   have hsq : 0 ≤ √x := Real.sqrt_nonneg x
   have hℓ : 0 ≤ cfInProof_3 L := valueNonneg_94 L
   have hP := iicLeLog x hx (by linarith)
@@ -204,5 +204,5 @@ theorem leOrGtFinrankLog {C : ℝ} (hC : 3 / 2 ≤ C) (h : NumberFieldIsGaloisCo
   · exact hwExp hC K L σ x hx h1.le
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory
 

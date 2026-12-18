@@ -1,7 +1,7 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
-public import P.GaloisReductionEstimates.RationalPointHeights.SubmoduleZMod
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
+public import P.GaloisReductionEstimates.RationalPointHeights.ValLift
 public import P.GaloisPrimeEstimates.GaloisConjugateShifts.Matrix
 
 @[expose] public section
@@ -13,7 +13,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.IsGaloisNatCastZmodValTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -63,7 +63,7 @@ def zMod_239 (J : Type) (q₁ m : ℕ) [NeZero q₁] [NeZero m] :
     · exact congrArg Prod.snd ((submoduleZMod_83 q₁ m).symm_apply_apply (p.1 j, p.2 j))
   right_inv z := funext fun j => (submoduleZMod_83 q₁ m).apply_symm_apply (z j)
 
-theorem artinLSeriesEqT {J : Type} (q₁ m : ℕ) [NeZero q₁] [NeZero m] (a : J → ZMod q₁) (t : J → ZMod m) :
+theorem highDigits_combine {J : Type} (q₁ m : ℕ) [NeZero q₁] [NeZero m] (a : J → ZMod q₁) (t : J → ZMod m) :
     ArtinLSeries.GaloisConjugateShifts.submoduleZMod_39 q₁ m (fun j => algebraicIndependentAlgebraic q₁ m (a j) (t j)) = t := by
   funext j
   have hq : 0 < q₁ := Nat.pos_of_ne_zero (NeZero.ne q₁)
@@ -141,18 +141,18 @@ theorem filterLeFrame {D : Type} [Fintype D] [DecidableEq D] (b : Module.Basis D
   intro hgood
   obtain ⟨x, hx⟩ := ho
   apply hx
-  have hAddBound_17 : ArtinLSeries.GaloisConjugateShifts.submoduleZMod_39 q₁ m (Y o) = fun j => T o j.1 j.2 := artinLSeriesEqT q₁ m _ _
+  have hAddBound_17 : ArtinLSeries.GaloisConjugateShifts.submoduleZMod_39 q₁ m (Y o) = fun j => T o j.1 j.2 := highDigits_combine q₁ m _ _
   rw [hAddBound_17] at hgood
   have hlift := ArtinLSeries.GaloisConjugateShifts.zModEqMulVec_2 (q₁ * m) g' (Y o)
-  have periodPair : g.mulVec (ArtinLSeries.GaloisConjugateShifts.artinLSeries_25 (submoduleZMod_13 o)) =
-      ArtinLSeries.GaloisConjugateShifts.artinLSeries_25 (Y o) - ((q₁ * m : ℕ) : ℤ) • g.mulVec (addBound_2 fun j => T o j.1 j.2) := by
-    change g.mulVec (ArtinLSeries.GaloisConjugateShifts.artinLSeries_25 ((g'.map (Int.cast : ℤ → ZMod (q₁ * m))).mulVec (Y o))) = _
+  have periodPair : g.mulVec (ArtinLSeries.GaloisConjugateShifts.valLift (submoduleZMod_13 o)) =
+      ArtinLSeries.GaloisConjugateShifts.valLift (Y o) - ((q₁ * m : ℕ) : ℤ) • g.mulVec (addBound_2 fun j => T o j.1 j.2) := by
+    change g.mulVec (ArtinLSeries.GaloisConjugateShifts.valLift ((g'.map (Int.cast : ℤ → ZMod (q₁ * m))).mulVec (Y o))) = _
     rw [hlift, Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_mulVec, hgg, Matrix.one_mulVec, hgood]
-  have hsum := matrixEqSum_22 b ϖ r ν (ArtinLSeries.GaloisConjugateShifts.artinLSeries_25 (submoduleZMod_13 o)) x
+  have hsum := matrixEqSum_22 b ϖ r ν (ArtinLSeries.GaloisConjugateShifts.valLift (submoduleZMod_13 o)) x
   have hL : ∑ l : Fin (r + 1), (((l : ℕ).choose (x.1 : ℕ) : ℕ) : 𝓞 L) * ϖ ^ ((l : ℕ) - (x.1 : ℕ)) *
-      lieLeNorm b (Z (x.2, l) o) = ∑ d, (g.mulVec (ArtinLSeries.GaloisConjugateShifts.artinLSeries_25 (submoduleZMod_13 o))) (x, d) • b d := hsum.symm
+      lieLeNorm b (Z (x.2, l) o) = ∑ d, (g.mulVec (ArtinLSeries.GaloisConjugateShifts.valLift (submoduleZMod_13 o))) (x, d) • b d := hsum.symm
   rw [hL, periodPair]
-  simp only [Pi.sub_apply, Pi.smul_apply, sub_smul, Finset.sum_sub_distrib, ArtinLSeries.GaloisConjugateShifts.artinLSeries_25, Y, addIdentity_297]
+  simp only [Pi.sub_apply, Pi.smul_apply, sub_smul, Finset.sum_sub_distrib, ArtinLSeries.GaloisConjugateShifts.valLift, Y, addIdentity_297]
   congr 1
   · simp only [ZeroFreeHalfPlane.Field.lieLeNorm, Nat.cast_add, Nat.cast_mul, add_smul, Finset.sum_add_distrib, Finset.mul_sum]
     congr 1

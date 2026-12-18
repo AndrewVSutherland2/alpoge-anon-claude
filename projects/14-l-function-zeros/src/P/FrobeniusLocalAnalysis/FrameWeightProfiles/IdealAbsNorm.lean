@@ -66,8 +66,8 @@ def idealAbsNorm_10 {ι κ : Type} (detEqFromCols : κ → ι) (Γ : Type) : (�
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem topEqv (w : QuantitativeImpl.PairMemDomUpperData L) {x y : w.W.M.F} (hx : IsPolarToInvariants x) (hy : IsPolarToInvariants y) : IsPolarToInvariants (x ⊞₂ y) := by
-  have := QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan w Finset.univ ![x, y] (fun i => by fin_cases i <;> simpa)
+theorem topEqv (w : GaloisPrimeEstimates.PairMemDomUpperData L) {x y : w.W.M.F} (hx : IsPolarToInvariants x) (hy : IsPolarToInvariants y) : IsPolarToInvariants (x ⊞₂ y) := by
+  have := GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan w Finset.univ ![x, y] (fun i => by fin_cases i <;> simpa)
   simpa [spanIdentity_23] using this
 
 variable (E : LocalResolutionData L)
@@ -145,14 +145,14 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem toRingHomEqFinrank (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
     ∀ f : κ → LocalResolutionData.MvPolynomialSubringCondition L, (∀ k τ j, f k τ j ≤ m) →
       (∀ k k', k ≠ k' → detEqFromCols k = detEqFromCols k' → ∀ τ j, f k τ j ≠ 0 → f k' τ j = 0) →
-      dist (boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)
-        (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ (E.Z ^ k)⁻¹ := by
+      dist (boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb)
+        (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ (E.Z ^ k)⁻¹ := by
   intro infinitePlaceInProof k
   refine ⟨4 * infinitePlaceInProof + k + 4, ?_⟩
   intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF f hf hd
@@ -201,8 +201,8 @@ theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondi
   have eqnsInProof_3 : ∀ b, IsUniformLocal (Xb b) := fun b => ExportDependsOnTheory.submoduleSubmoduleHA (hUbImpl b)
   have hSumFiberwise_2 := fun b => E.ℛ.toRingHomEqFinrank (κ := {k // detEqFromCols k = b}) (m := m) (q := q) (q' := q')
     (fun k => E.idealInclusion (f k.1)) (by omega) (by omega) (fun k => primeFactorsInProof_6 _ (hf k.1)) (hFactorialIdentity_2 b)
-    (fun k l existsDenCast => idealInclusionEqZero_8 E m fun τ j hNeInProof =>
-      hd k.1 l.1 (fun h => existsDenCast (Subtype.ext h)) (k.2.trans l.2.symm) τ j hNeInProof)
+    (fun k l argumentInProof_398 => idealInclusionEqZero_8 E m fun τ j hNeInProof =>
+      hd k.1 l.1 (fun h => argumentInProof_398 (Subtype.ext h)) (k.2.trans l.2.symm) τ j hNeInProof)
     (fun k τ j μ => idealInclusionIdentity_34 E (f k.1) τ j μ) (hcard b) hq hq' hCardEqBy_140 (Xb b) (fun k => X k.1) (hUbImpl b)
   set u : ι → E.w.W.M.F := fun b =>
     boxSum Finset.univ fun k : {k // detEqFromCols k = b} => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k.1)) q (X k.1) with hu
@@ -233,8 +233,8 @@ theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondi
     · simp [funext_iff]
     · obtain ⟨k₁, rfl⟩ := k₁
       rfl
-  have analyticAtInProof_74 : E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb = boxSum Finset.univ v := by
-    have h0 : E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb = boxSum Finset.univ fun k₁ => entropyFiltration E.w.W (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) :=
+  have analyticAtInProof_74 : E.shiftedEntropyFiltration detEqFromCols X Xb = boxSum Finset.univ v := by
+    have h0 : E.shiftedEntropyFiltration detEqFromCols X Xb = boxSum Finset.univ fun k₁ => entropyFiltration E.w.W (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) :=
       spanIdentity_18 hSubmoduleDepEqBy Finset.univ fun o o' => by simp [funext_iff]
     rw [h0]
     refine hK₂.spanIdentity_28 (fun k₁ _ => hCoordMemMaxContactIdeal_2 k₁) (fun b _ => ?_) fun z hz => ?_
@@ -252,7 +252,7 @@ theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondi
     rw [← Fintype.sum_fiberwise detEqFromCols]
     exact Finset.sum_congr rfl fun b _ => (hK.matrixBound_2 hz fun k₁ _ => hmem k₁.1).symm
   have isUnitSubmoduleSubfield : ∀ b, IsPolarToInvariants (u b) ∧ IsFixedByStabilizer (fun o => (Xb b o, fun k : {k // detEqFromCols k = b} => X k.1 o)) (u b) := fun b =>
-    ⟨QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w _ _ fun k₁ => (hMatrixConditionIdentity_33 k₁.1).1,
+    ⟨GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w _ _ fun k₁ => (hMatrixConditionIdentity_33 k₁.1).1,
       submoduleMatrixGtSpan _ fun k₁ => (hMatrixConditionIdentity_33 k₁.1).2.mono fun o o' h => congrFun (congrArg Prod.snd h) k₁⟩
   have hNMembership : ∀ b, IsPolarToInvariants (v b) ∧ IsFixedByStabilizer (fun o => (Xb b o, fun k : {k // detEqFromCols k = b} => X k.1 o)) (v b) := by
     intro b
@@ -260,11 +260,11 @@ theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondi
     have h1 : Xb b o = Xb b o' := congrArg Prod.fst h
     have h2 : ∀ k₁ : {k // detEqFromCols k = b}, X k₁.1 o = X k₁.1 o' := fun k₁ => congrFun (congrArg Prod.snd h) k₁
     funext k₁
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleSubfieldZMod, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, h1, h2 k₁]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleSubfieldZMod, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, h1, h2 k₁]
   have hrN : ∀ b, IsPolarToInvariants (r b) ∧ IsFixedByStabilizer (fun o => (Xb b o, fun k : {k // detEqFromCols k = b} => X k.1 o)) (r b) := fun b =>
     ⟨E.ℛ.topInProof_2 (Xb b) (hFactorialIdentity_2 b) hq' (eqnsInProof_3 b),
       (E.ℛ.fix (Xb b) (hFactorialIdentity_2 b) hq' (eqnsInProof_3 b)).mono fun o o' h => congrArg Prod.fst h⟩
-  have hL : boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb =
+  have hL : boxSum Finset.univ (fun k₁ => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k₁)) q (X k₁)) ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb =
       boxSum Finset.univ fun b => u b ⊞₂ v b := by
     rw [hreg, analyticAtInProof_74]
     have := spanIdentity_41 hBallMembership_6 isUnitSubmoduleSubfield hNMembership (fun b => topEqv E.w (isUnitSubmoduleSubfield b).1 (hNMembership b).1) 1
@@ -272,7 +272,7 @@ theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondi
   have hYbEqLam : E.spanUniv_21 detEqFromCols f q' Xb = boxSum Finset.univ r := by
     unfold LocalResolutionData.spanUniv_21
     exact spanIdentity fun b _ => (congrArg (fun a => E.ℛ.fractionRingAlgebraMap a q' (Xb b)) (hsum b)).symm
-  have hR : E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb = boxSum Finset.univ fun b => r b ⊞₂ v b := by
+  have hR : E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb = boxSum Finset.univ fun b => r b ⊞₂ v b := by
     rw [hYbEqLam, analyticAtInProof_74]
     have := spanIdentity_41 hBallMembership_6 hrN hNMembership (fun b => topEqv E.w (hrN b).1 (hNMembership b).1) 1
     simpa only [one_smul] using this

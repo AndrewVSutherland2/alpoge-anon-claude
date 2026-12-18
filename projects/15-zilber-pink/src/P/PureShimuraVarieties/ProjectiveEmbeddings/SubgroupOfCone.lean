@@ -76,7 +76,7 @@ theorem ValuationCondition.fin {f : MatrixMvPolynomialCondition D.n ℝ → ι �
   have e := (Fintype.equivFin ι).symm
   ⟨_, fun y i => f y (e i), fun i => G.isHomogeneousIdentity (e i), fun y v z => G.ne y v (funext (e.surjective.forall.2 (congrFun z))),
     fun x u y v ⟨s, s0, r⟩ => G.sep x u y v ⟨s, s0, funext (e.surjective.forall.2 (congrFun r))⟩, fun y h => (G.alg y h).imp fun _ u i => u (e i)⟩
-theorem subgroupEquivArithmeticAction (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (lieClosure : F.LieClosureCondition) {γ} (g : γ ∈ D.subMembership 1) (h : D.FiniteDimensionalStarCondition y) : D.FiniteDimensionalStarCondition (arithmeticAction γ y) := by
+theorem subgroupEquivArithmeticAction (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (lieClosure : F.LieClosureCondition) {γ} (g : γ ∈ D.subMembership 1) (h : D.FiniteDimensionalStarCondition y) : D.FiniteDimensionalStarCondition (arithmeticAction γ y) := by
   obtain ⟨-, -, a, b, -⟩ := mulVecLinArithmeticAction D D _ _ y ((lv D 1).2 γ (subgroupEquiv_2 lv g)) (TorCondition.submoduleSpanInduction (addBound_3 D ⊥ y (TorCondition.submoduleMemBot h.1)).2.2.2.2.1)
   rw [TorCondition.matrixEqArithmeticAction] at a b
   rw [(lieClosure D).2.1 _ (arithmeticActionMembership lv g h.1), Dt.sd, b, a]
@@ -91,7 +91,7 @@ theorem addBoundLieClosure (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
   obtain ⟨y', u, m, c⟩ := a y h.1
   obtain ⟨s, s0, e⟩ := (b y y' u m c).2.2
   exact ⟨y', (mkHu D C σ y y' u m h).1, by simp only [e, Pi.smul_apply, smul_eq_mul, mul_div_mul_left _ _ s0, map_div₀]⟩
-variable (lv : F.CanonicalHeightsImpl) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2)
+variable (lv : F.MemCongruenceSubgroupIff) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2)
 include lv ho nu
 theorem ValuationCondition.norm {f : MatrixMvPolynomialCondition D.n ℝ → ι → ℂ} (G : ValuationCondition D Λ Γ w f) (le : Γ ≤ D.subMembership 1) [(Λ.subgroupOf Γ).FiniteIndex]
     (cm : ∀ γ ∈ Γ, ∀ y, D.FiniteDimensionalStarCondition y → D.FiniteDimensionalStarCondition (arithmeticAction γ y)) : ∃ (N : ℕ) (u : MatrixMvPolynomialCondition D.n ℝ → (ι → Fin (N + 1)) → ℂ), ValuationCondition D Γ Γ (w * N) u := by

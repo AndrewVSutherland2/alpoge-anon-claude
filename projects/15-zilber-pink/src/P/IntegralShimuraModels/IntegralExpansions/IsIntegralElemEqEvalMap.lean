@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.IntegralExpansions.SubgroupSubmoduleCondition
-import P.IntegralShimuraModels.IntegralExpansions.ComapSubmodule
+import P.IntegralShimuraModels.IntegralExpansions.Comap
 
 set_option autoImplicit false
 noncomputable section
@@ -264,6 +264,6 @@ theorem valuationConditionSwap : SubgroupSubmoduleCondition_5 := by
   · exact ringHomBound x (fun i => sum_mem fun j _ => mul_mem (intCast_mem _ (π i j)) (m.lamMembership V j))
       ⟨_, sum_mem fun i _ => zsmul_mem (m.lamMembership V i) (s i)⟩ algebraicIndependentElim _ (le V K') g.mvPolynomialMemP.2.1 (isIntegralInProof_191 _ g.mvPolynomialMemP.2.1) g.mvPolynomialMemP.2.2 r hr
 
-theorem condImpl : SubgroupSubmoduleCondition_3 := hKKHK valuationConditionSwap
+theorem exists_universal_denominator : SubgroupSubmoduleCondition_3 := hKKHK valuationConditionSwap
 
 end PureShimura.IntegralExpansions.Cc

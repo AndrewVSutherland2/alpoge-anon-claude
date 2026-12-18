@@ -19,15 +19,15 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem expIdentityBound_4 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem expIdentityBound_4 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ v : R.supp → Fin subalgebraInProof.I → LocalResolutionData.PrimesResLargeErrData L, (∀ p b, (R.L' p).SubringLocalResolutionDataCondition subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.bMembership p.1) (v p b)) →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       ∀ p ∈ R.suppInProof_2, subalgebraInProof.spanInsert_2 * R.cardSubalgebra - subalgebraInProof.spanInsert_2 * subalgebraInProof.x ^ (-8 : ℝ) ≤
         (R.valuationSubringSubalgebra p.1).b (R.subalgebraInProof_13 X Xb) ((R.valuationSubringSubalgebra p.1).isUnitIffEval (R.subalgebraInProof_21 X Xb)) := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ⟨1, fun subalgebraInProof R hx v _ X Xb hU p _ => ?_⟩⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ⟨1, fun subalgebraInProof R hx v _ X Xb hU p _ => ?_⟩⟩
   haveI := subalgebraInProof.neZeroInProof
   have hZ0 : (0 : ℝ) < R.Z := by linarith [R.hZBound]
   have hh : 0 < subalgebraInProof.h := lt_of_lt_of_le (by positivity) R.hGamLeSubalgebra
@@ -49,7 +49,7 @@ theorem expIdentityBound_4 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZero
     obtain ⟨h1, h2⟩ := Prod.mk.inj (hI hω)
     have hX : ∀ k, X k ω = X k ω' := fun k => congrFun h1 k
     have eqnsInProof_3 : ∀ b, Xb b ω = Xb b ω' := fun b => congrFun h2 b
-    simp only [SubalgebraGamPrimitiveElementData.submoduleExpIdentity_16, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleSubfieldZMod, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, hX, eqnsInProof_3]
+    simp only [SubalgebraGamPrimitiveElementData.submoduleExpIdentity_16, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleSubfieldZMod, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, hX, eqnsInProof_3]
   have hSubalgebraEqMatrixCondition : (R.subalgebraInProof_13 X Xb).firstMoment = 0 := (matrixCondition hSuppLogBound.1).eNNRealLeBall
   have hSubalgebraIdentity_38 : (subalgebraInProof.spanInsert_2.toNNReal • R.NumberFieldLamCondition X Xb).firstMoment = 0 := by
     rw [L2Filtration.mulIdentity_2]

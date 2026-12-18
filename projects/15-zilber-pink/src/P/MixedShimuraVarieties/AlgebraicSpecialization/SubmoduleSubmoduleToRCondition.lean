@@ -6,7 +6,7 @@ set_option linter.deprecated false
 noncomputable section
 namespace OptimalSubvarieties.PolynomialBounds
 open Matrix Complex SiegelModularVarieties Filter Topology
-open SiegelOptimalBounds (E ContainsSpecialLinearImpl Le)
+open SiegelOptimalBounds (E IsLarge Le)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
@@ -19,7 +19,7 @@ theorem IBImpl.totalDegreeEqTrace [Fintype n] {A : Matrix n n ℚ} (h : IBImpl X
   exact ⟨B.trace, (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ (X : ℤ) fun i _ => b i i).trans
     (le_of_eq (by rw [Finset.card_univ, nsmul_eq_mul, Nat.cast_mul]))), by simp [trace]⟩
 theorem orthogonalInProof [DecidableEq m] [DecidableEq n] {U : Submodule ℚ (Matrix m n ℚ)} (h : SubmoduleSpanCondition U X)
-    (β : LinearMap.BilinForm ℚ (Matrix m n ℚ)) (hβ : ∀ x, IBImpl X x → SmoothHypersurfacesImpl Y (β x)) : MvPolynomialTotalDegreeCondition_2 (β.orthogonal U) Y :=
+    (β : LinearMap.BilinForm ℚ (Matrix m n ℚ)) (hβ : ∀ x, IBImpl X x → IntCoeffBounded Y (β x)) : MvPolynomialTotalDegreeCondition_2 (β.orthogonal U) Y :=
   ⟨β '' {x ∈ U | IBImpl X x}, by rintro _ ⟨x, hx, rfl⟩; exact hβ x hx.2, fun y => ⟨by
     rintro hy _ ⟨x, hx, rfl⟩; exact hy x hx.1, fun hy x hx => by
     have := push (s := {0}) h (LinearMap.flip β y) (fun B b m => hy _ ⟨_, ⟨m, B, b, rfl⟩, rfl⟩) x hx
@@ -112,7 +112,7 @@ theorem existsValuationSubringLie_3 (addBound_3 : LieSubmoduleCondition) (t1 : M
       rw [z, sub_zero]; exact sub_add_cancel ((N : ℚ) • derivationInProof (J (Fin g) ℤ)) (derivationInProof t) ▸ W.add_mem h4 h5))
     have h8Impl : ∀ A ∈ 𝔫, A * 0 = 0 * A → ofRealIdentity τ' * toR A = toR A * ofRealIdentity τ' := fun A hA h => h7.2 A hA (by rwa [z])
     exact ⟨τ', h6Impl, h8Impl _ (zero_mem _) rfl, h8Impl⟩
-theorem valuationBoundIff_6 (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) {𝔮 𝔟 : Lie (g + r)}
+theorem valuationBoundIff_6 (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) {𝔮 𝔟 : Lie (g + r)}
     {T : Pt (g + r)} (hA : IntegralIdentityLogCondition 𝔮 T) (hw : submatrixIdentity_2 g r ∈ 𝔮) (h1 : 𝔟 ≤ 𝔮) (h2 : 𝔮 ≤ 𝔟.normalizer)
     {t : matrixSymplecticGroup g ℚ} (ht : SubmoduleSubmoduleToRCondition (valuationBound_7 𝔟) t) (L : Sub r) (hL : L = subInProof_7 𝔮) : ∃ 𝔷 : Lie g, (∀ A, A ∈ 𝔷 ↔ A * t = t * A) ∧
       ConstVarSaturationData (valuationBound_7 𝔮 ⊓ 𝔷) (valuationEqOne_3 𝔮 ⊓ (subringIdentity g r ℚ).orthogonal (valuationEqOne_3 𝔟)) L ∧
@@ -203,7 +203,7 @@ theorem pqMvPolynomial (l2Impl : TendstoFilterCondition) (modelInProof : DetMatr
   rw [nonsing_inv_nonsing_inv _ hu] at ackBound_2
   exact ⟨T', a1, ackBound_2 ▸ a4Impl, ((h6Impl _ _ ci).2.2 T' a1.1).2.2.2.symm.trans a3⟩
 
-theorem huFactorialBound (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (t1 : MumfordTateBounds.LieCastCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
+theorem huFactorialBound (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (t1 : MumfordTateBounds.LieCastCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
     (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) (fractionRingAlgebraMap : EffectiveLieBounds.submoduleInProof_154) (idealIdentity : MixedSiegelBounds.SubringSubCondition_2) (mu : MixedSiegelBounds.ValuationConditionSubCondition_2) :
     MixedSiegelBounds.SubringSubCondition_6 := by
   intro g M lv r R₀ finiteTypeEqSpec 𝔲 𝔫 T hN hu' hS
@@ -213,23 +213,23 @@ theorem huFactorialBound (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondi
     (E 10 R₀) (SiegelOptimalBounds.addIdentity_3 9 1 R₀).le
   have hd : subalgebraInProof_5 g r (E 10 R₀) := subalgebraInProof_51 hB hg hr (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _)
   have d0 : Fintype.card (Fin r) ≤ E 10 R₀ := (Fintype.card_fin r).trans_le (SiegelOptimalBounds.cardLeMinpoly 10 hr)
-  have mvPolynomialBound_3 : Le 57 (E 10 R₀) ((R₀ + 2) ^ e) := ((Le.subInProof_2 (SiegelOptimalBounds.rBound 10 R₀)).add Le.ackBound).pow heImpl
+  have mvPolynomialBound_3 : Le 57 (E 10 R₀) ((R₀ + 2) ^ e) := ((Le.subInProof_2 (SiegelOptimalBounds.rBound 10 R₀)).add Le.of_le_65536).pow heImpl
   have fin : ∀ {a}, Le 99 (E 10 R₀) a → a ≤ E 11 R₀ := SiegelOptimalBounds.polynomialIdentity_2 hB
   generalize E 10 R₀ = R at hd d0 mvPolynomialBound_3 fin
-  obtain ⟨d1, d2, d3, mulLePow, valuationIdentity_8, valueEqZero_18⟩ := id hd
+  obtain ⟨d1, d2, d3, mulLePow, valuationIdentity_8, argumentInProof_441⟩ := id hd
   obtain ⟨𝔭, hp1, -⟩ := (sizeInProof g r).2.1
   obtain ⟨f, pf, hf⟩ := existsValuationSubringLie m1 prodEqMul g r R d1
-  obtain ⟨fn, existsIsUnitFactorial_2, hn⟩ := existsValuationSubringLieSubalgebra (idealMvPowerSeries_2 (g + r)) R valuationIdentity_8 valueEqZero_18
+  obtain ⟨fn, existsIsUnitFactorial_2, hn⟩ := existsValuationSubringLieSubalgebra (idealMvPowerSeries_2 (g + r)) R valuationIdentity_8 argumentInProof_441
   obtain ⟨singleMembership, pi, hi⟩ := existsValuationSubring_2 m1 R hd (𝔭 := 𝔭.toSubmodule) hp1
   obtain ⟨subringInProof_8, primrecGtEncode, hz⟩ := existsValuationSubringLie_3 addBound_3 t1 g R d1 d2
   have n := valuationSubringInProof.const R (Fintype.card (idealMvPowerSeries_2 g))
   have o := valuationSubringInProof.const R 1
-  have BinaryPolynomialImpl := pi.comp (existsIsUnitFactorial_2.comp pf)
-  have subIff := (valuationSubringCardFactorial R (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)).comp (((valuationSubringCardFactorial R (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)).comp BinaryPolynomialImpl).add
+  have argumentInProof_136 := pi.comp (existsIsUnitFactorial_2.comp pf)
+  have subIff := (valuationSubringCardFactorial R (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)).comp (((valuationSubringCardFactorial R (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)).comp argumentInProof_136).add
     ((n.mul (o.mul primrecGtEncode)).add (n.mul (primrecGtEncode.mul o))))
-  have ModelSpecCondition := (valuationSubringCardFactorial R (idealMvPowerSeries_2 g × Fin r)).comp (((valuationSubringCardFactorial R (idealMvPowerSeries_2 g × Fin r)).comp BinaryPolynomialImpl).add
+  have ModelSpecCondition := (valuationSubringCardFactorial R (idealMvPowerSeries_2 g × Fin r)).comp (((valuationSubringCardFactorial R (idealMvPowerSeries_2 g × Fin r)).comp argumentInProof_136).add
     ((valuationSubringInProof.const R (Fintype.card (Fin r))).mul (n.mul ((valuationSubringInProof.idImpl R).mul (n.mul (o.mul o))))))
-  have toNNRealInProof_4 := fin ((valuationSubringInProof.mono (j := 57) (pf.comp ((((valuationSubringInProof.idImpl R).add BinaryPolynomialImpl).add subIff).add ModelSpecCondition))).val mvPolynomialBound_3).mono
+  have toNNRealInProof_4 := fin ((valuationSubringInProof.mono (j := 57) (pf.comp ((((valuationSubringInProof.idImpl R).add argumentInProof_136).add subIff).add ModelSpecCondition))).val mvPolynomialBound_3).mono
   replace mvPolynomialBound_3 := fin mvPolynomialBound_3.mono
   obtain ⟨γ, hγ, hT⟩ := (maxLeMaxRightMap g r).2.2.2.2.2.2 c c2 T hN.1
   have hQDistinct := ((prodEqMul g r).2.2.1 γ hγ).1

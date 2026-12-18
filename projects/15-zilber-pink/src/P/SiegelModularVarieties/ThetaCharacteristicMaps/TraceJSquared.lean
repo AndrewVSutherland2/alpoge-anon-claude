@@ -19,7 +19,7 @@ theorem row {R : Type} [CommRing R] (A : matrixSymplecticGroup g ℤ) (x : ideal
 theorem castTrace {R : Type} [CommRing R] (A : matrixSymplecticGroup g ℤ) (x : idealMvPowerSeries_2 g × idealMvPowerSeries_2 g → R) :
     ∑ k : idealMvPowerSeries_2 g × idealMvPowerSeries_2 g, ((A k.2 k.1 : ℤ) : R) * x k = (A.map (Int.cast : ℤ → R) * GaloisOrbitLemmas.G.detNeAlgebraMap x).trace := by
   rw [Fintype.sum_prod_type, Finset.sum_comm]; rfl
-theorem traceLeCard_5 (l1 : coefficientNormImpl) {τ : Pt g} (hτ : τ ∈ pNeEval g) {ε φ : matrixSymplecticGroup g ℝ} {b : ℝ} (e1 : ε * ε = ε)
+theorem traceLeCard_5 (l1 : ComplexStructureFacts) {τ : Pt g} (hτ : τ ∈ pNeEval g) {ε φ : matrixSymplecticGroup g ℝ} {b : ℝ} (e1 : ε * ε = ε)
     (e2 : εᵀ * J (Fin g) ℝ = J (Fin g) ℝ * ε) (c1 : ε * ofRealIdentity τ = ofRealIdentity τ * ε) (c2 : φ * ofRealIdentity τ = ofRealIdentity τ * φ) (hb : Bd b φ) :
     2 * |(φ * ε).trace| ≤ Fintype.card (idealMvPowerSeries_2 g) + Fintype.card (idealMvPowerSeries_2 g) * (Fintype.card (idealMvPowerSeries_2 g) * (b * b)) := by
   have t1 : ∀ y, (εᵀ * J (Fin g) ℝ * y * J (Fin g) ℝ).trace = -(y * ε).trace := fun y => by
@@ -36,7 +36,7 @@ theorem traceLeCard_5 (l1 : coefficientNormImpl) {τ : Pt g} (hτ : τ ∈ pNeEv
   rw [← mul_assoc _ φ] at d
   cases abs_cases (φ * ε).trace <;> linarith [d.1]
 
-theorem derivationIdentity_67 (l1 : coefficientNormImpl) (cardFactorial_4 : SubmoduleSpanCondition_6) (g : ℕ) : ∃ c : ℕ, ∀ (𝔥 : Lie g) τ (N : ℕ) (ε : matrixSymplecticGroup g ℚ), SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 τ →
+theorem derivationIdentity_67 (l1 : ComplexStructureFacts) (cardFactorial_4 : SubmoduleSpanCondition_6) (g : ℕ) : ∃ c : ℕ, ∀ (𝔥 : Lie g) τ (N : ℕ) (ε : matrixSymplecticGroup g ℚ), SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 τ →
     SubmoduleSpanCondition 𝔥.toSubmodule N → ε * ε = ε → εᵀ * J (Fin g) ℚ = J (Fin g) ℚ * ε → (∀ A ∈ 𝔥, A * ε = ε * A) →
     (∀ φ : matrixSymplecticGroup g ℚ, (∀ A ∈ 𝔥, A * φ = φ * A) → φ * ε = ε * φ) → ∃ (q : ℕ) (e : matrixSymplecticGroup g ℤ), 0 < q ∧ q ≤ (N + 2) ^ c ∧
       Bd ((N + 2) ^ c : ℕ) e ∧ derivationInProof e = (q : ℚ) • ε := by

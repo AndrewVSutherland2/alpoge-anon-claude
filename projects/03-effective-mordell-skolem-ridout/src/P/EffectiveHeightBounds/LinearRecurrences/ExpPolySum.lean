@@ -27,10 +27,10 @@ def skolemPeriod (N : ℕ) : ℕ := (torsionBound N.factorial).factorial
 
 def factorialInProof_57 (N M : ℕ) : ℕ := N.factorial * (N ^ N * (M + 1) ^ N) ^ N
 
-def arithmeticRoth_31 (N M L R : ℕ) : ℕ := N ^ 2 * (M + 1) ^ L * (2 * L) ^ N * R
+def classCoeffBound (N M L R : ℕ) : ℕ := N ^ 2 * (M + 1) ^ L * (2 * L) ^ N * R
 
-def skolemPeriodFactorial (N M : ℕ) : ℕ :=
-  arithmeticRoth_31 N M (skolemPeriod N) (factorialInProof_57 N M)
+def skolemClassCoeffBound (N M : ℕ) : ℕ :=
+  classCoeffBound N M (skolemPeriod N) (factorialInProof_57 N M)
 
 def rangeFactorial_12 (A : ℕ → ℕ → ℕ → ℕ) (N : ℕ) : ℕ :=
   ∑ n ∈ Finset.range (N + 1), ∑ d ∈ Finset.range (N.factorial + 1), A n N d
@@ -39,13 +39,13 @@ def rangeFactorial_13 (C : ℕ → ℕ → ℕ) (N : ℕ) : ℕ :=
   ∑ n ∈ Finset.range (N + 1), ∑ d ∈ Finset.range (N.factorial + 1), C n d
 
 def rangeFactorialSkolemPeriod (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) (N M : ℕ) : ℕ :=
-  rangeFactorial_12 A N * (1 + skolemPeriod N * (M + 1) + N * skolemPeriodFactorial N M +
-    rangeFactorial_13 C N * (M + 2)) + skolemPeriodFactorial N M + 1
+  rangeFactorial_12 A N * (1 + skolemPeriod N * (M + 1) + N * skolemClassCoeffBound N M +
+    rangeFactorial_13 C N * (M + 2)) + skolemClassCoeffBound N M + 1
 
 def rangeSkolemPeriod (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) (N M : ℕ) : ℕ :=
   ∑ N' ∈ Finset.range (N + 1), skolemPeriod N' * (rangeFactorialSkolemPeriod A C N' M + 1) + N
 
-def skolemPeriodInProof (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) (N M : ℕ) : ℕ :=
+def skolemBoundWithConstants (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) (N M : ℕ) : ℕ :=
   rangeSkolemPeriod A C N M + skolemPeriod N
 
 end Arithmetic.Roth.Subspace

@@ -67,7 +67,7 @@ theorem isometryContinuousEq (g : renamingGroup MixedAlphabetIndex) (y : h.W.M.F
   show h.W.actFiltration g (y.shift (-y.firstMoment)) = (h.W.actFiltration g y).shift (-(h.W.actFiltration g y).firstMoment)
   rw [h.W.natAbsIdentity_3, h.W.subgroupEquivMatrixEq]
 
-theorem artinLSeriesEq (g : renamingGroup MixedAlphabetIndex) (y : h.W.M.F) : S.isUnitIffEval (g • y) = g • S.isUnitIffEval y :=
+theorem realizeCentered_equivariant (g : renamingGroup MixedAlphabetIndex) (y : h.W.M.F) : S.isUnitIffEval (g • y) = g • S.isUnitIffEval y :=
   (isometryContinuousEq S g y L2Point.o).1
 
 theorem sumCongrEq (g : renamingGroup MixedAlphabetIndex) (y : h.W.M.F) (n : S.X) : S.b (g • y) (g • n) = S.b y n :=

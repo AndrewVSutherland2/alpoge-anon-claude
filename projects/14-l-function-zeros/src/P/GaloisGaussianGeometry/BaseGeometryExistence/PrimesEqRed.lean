@@ -48,8 +48,8 @@ private theorem GaussianGeometry.valuationIdentity_51 (A : GaussianGeometry K) {
 
 end baseChangeInProof_8
 
-theorem NumberFieldFinrankCondition.existsMatrixSub_4 (P : Nat.Primes) [Fact P.1.Prime] {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T}
-    (r : NumberFieldFinrankCondition A b (ZMod P.1)) : ∃ r' : NumberFieldFinrankCondition A b (AlgebraicClosureZMod P), ∀ {κ κ' : Type} [Fintype κ] [Fintype κ']
+theorem GaussianGeometryReduction.existsMatrixSub_4 (P : Nat.Primes) [Fact P.1.Prime] {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T}
+    (r : GaussianGeometryReduction A b (ZMod P.1)) : ∃ r' : GaussianGeometryReduction A b (AlgebraicClosureZMod P), ∀ {κ κ' : Type} [Fintype κ] [Fintype κ']
       (t : Matrix κ' κ (AlgebraicClosureZMod P)) (S : A.M.Sub κ),
       FiniteMassSubmoduleSystem.rank (M := r'.res.M) ((r'.red S).map (t.map (· ^ P.1))) = FiniteMassSubmoduleSystem.rank (M := r'.res.M) ((r'.red S).map t) := by
   obtain ⟨N, ⟨B⟩⟩ := r.res.M.existsBaseChange (K' := AlgebraicClosureZMod P)
@@ -72,10 +72,10 @@ theorem PowerInvariantGaussianModel.primesEqRed (Z : PowerInvariantGaussianModel
     ∀ (P : Nat.Primes) {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ (AlgebraicClosureZMod P)) (S : A.M.Sub κ),
       FiniteMassSubmoduleSystem.rank ((A.red P S).map (t.map (· ^ (P : ℕ)))) = FiniteMassSubmoduleSystem.rank ((A.red P S).map t) := by
   have D : ∀ ℓ : Nat.Primes, Z.LocalImpl ℓ := fun ℓ => (Z.powerSeriesEqMvPolynomial ℓ.2).some
-  have ex : ∀ P : Nat.Primes, ∃ r' : NumberFieldFinrankCondition Z.massRep (D P).grpOverPrimes_2 (AlgebraicClosureZMod P), ∀ {κ κ' : Type} [Fintype κ] [Fintype κ']
+  have ex : ∀ P : Nat.Primes, ∃ r' : GaussianGeometryReduction Z.massRep (D P).grpOverPrimes_2 (AlgebraicClosureZMod P), ∀ {κ κ' : Type} [Fintype κ] [Fintype κ']
       (t : Matrix κ' κ (AlgebraicClosureZMod P)) (S : Z.massRep.M.Sub κ),
       FiniteMassSubmoduleSystem.rank (M := r'.res.M) ((r'.red S).map (t.map (· ^ P.1))) = FiniteMassSubmoduleSystem.rank (M := r'.res.M) ((r'.red S).map t) :=
-    fun P => haveI : Fact P.1.Prime := ⟨P.2⟩; NumberFieldFinrankCondition.existsMatrixSub_4 P (D P).zMod_81.some
+    fun P => haveI : Fact P.1.Prime := ⟨P.2⟩; GaussianGeometryReduction.existsMatrixSub_4 P (D P).zMod_81.some
   choose r hr using ex
   refine ⟨{
     toGaussianGeometry := Z.massRep

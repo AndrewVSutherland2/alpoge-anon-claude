@@ -131,7 +131,7 @@ theorem hRFinitePlace : NumberFieldFinitePlaceCondition_27 := by
       one_lt_pow₀ (by exact_mod_cast hN w) (Nat.succ_ne_zero _)
     have hlt : w ((q * n * P : ℕ) : F) < 1 := hwUImpl.trans_lt (inv_lt_one_of_one_lt₀ integerInProof_15)
     refine ⟨hlt, fun m ↦ ?_⟩
-    have differentiableOnEqExp : k w * log (N w) ≤ |log (w ((q * n * P : ℕ) : F))| := by
+    have argumentInProof_397 : k w * log (N w) ≤ |log (w ((q * n * P : ℕ) : F))| := by
       rw [abs_of_neg (log_neg hpos hlt), ← log_pow, le_neg, ← log_inv]
       exact log_le_log hpos hwUImpl
     have hm : |log (w (x m))| ≤ a w := Finset.single_le_sum (f := fun m ↦ |log (w (x m))|)

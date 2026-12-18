@@ -140,7 +140,7 @@ theorem cardEqAlgebraMap (w : MemPtsSubMembershipCondition) (z : ContainsSpecial
   have up : ∀ {W a b : ℕ}, a ≤ b → (W + 2) ^ a ≤ (W + 2) ^ b := Nat.pow_le_pow_right (by omega)
   have u1 : ∀ W a : ℕ, W + 2 ≤ (W + 2) ^ (a + 1) := fun W a => Nat.le_self_pow (by omega) _
   have primrecGtUnpair : ∀ W : ℕ, (W + 2) ^ ((n + 1) * n + 1) ≤ (W + 2) ^ (((n + 1) * n + 1) * (c + 1)) := fun W => up (Nat.le_mul_of_pos_right _ c.succ_pos)
-  refine ⟨(Finset.univ.filter fun j => (E j).n = D.n).image fun j => ⟨E j, ι j⟩, (isKillingDistinct D.L ℤ).det.natAbs, D.n / D'.n,
+  refine ⟨(Finset.univ.filter fun j => (E j).n = D.n).image fun j => ⟨E j, ι j⟩, (killingMatrix D.L ℤ).det.natAbs, D.n / D'.n,
     Finset.card_image_le.trans ((Finset.card_le_univ _).trans (cd.trans (k5.trans (l'.trans l)))), Int.natAbs_pos.2 k3,
     (casesZero b₀.2.2.2.2.1).trans ((u1 _ _).trans (primrecGtUnpair X)), Nat.div_pos l' (valuationIdentity_7 s'), (Nat.div_le_self _ _).trans l, fun α N b d => ?_, fun p m => ?_⟩
   · obtain ⟨j, hj⟩ := adjoinEqTrdeg_2 s' r' r b
@@ -148,14 +148,14 @@ theorem cardEqAlgebraMap (w : MemPtsSubMembershipCondition) (z : ContainsSpecial
     refine ⟨_, Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨Finset.mem_univ j, i.2.1⟩), η, i, rfl, weierstrassPIdentity (fun x => (e6 j).le ⟨x, rfl⟩) ?_⟩
     rintro _ ⟨a, x, rfl⟩
     obtain ⟨y, e⟩ := natDegreeBound d x
-    obtain ⟨A, f⟩ := k4 _ ((isKillingDistinct D.L ℤ).det.sign • a).isIntegral_coe
+    obtain ⟨A, f⟩ := k4 _ ((killingMatrix D.L ℤ).det.sign • a).isIntegral_coe
     refine ⟨A *ᵥ y, (mapMatrixIdentity_7 (Int.castRingHom ℚ) A y).trans ((congrArg₂ _ f e).trans ?_)⟩
     rw [mulVec_mulVec _ η, t, ← mulVec_mulVec _ (ρ _) η, mulVec_mulVec _ η, map_zsmul (algebraMap _ K), smul_smul, Int.mul_sign_self, map_zsmul,
       smul_mulVec, mulVec_smul, Nat.cast_mul, mul_smul, natCast_zsmul, Nat.cast_smul_eq_nsmul ℚ (Int.natAbs _)]
     rfl
   obtain ⟨j, m', rfl⟩ := Finset.mem_image.1 m
   replace m := (Finset.mem_filter.1 m').2
-  have y1Impl : ∀ B, |(isKillingDistinct (E j).L ℤ).det| ≤ ((X + B + 2) ^ ((n + 1) * n + 1) : ℕ) := fun B => (e2 j).2.2.2.2.1.trans (Nat.cast_le.2 ((e3Impl j).trans
+  have y1Impl : ∀ B, |(killingMatrix (E j).L ℤ).det| ≤ ((X + B + 2) ^ ((n + 1) * n + 1) : ℕ) := fun B => (e2 j).2.2.2.2.1.trans (Nat.cast_le.2 ((e3Impl j).trans
     ((Nat.pow_le_pow_left (Nat.mul_le_mul (k2Impl.trans ((Nat.pow_le_pow_left (casesZero b₀.2.2.2.2.1) _).trans (up (k1Impl.trans l)))) (casesZero k')) _).trans
       ((pow_mul (X + 2) (n + 1) _).ge.trans ((up ((Nat.mul_le_mul_left _ (m.trans_le l)).trans (Nat.le_succ _))).trans
         (Nat.pow_le_pow_left (by omega) _))))))

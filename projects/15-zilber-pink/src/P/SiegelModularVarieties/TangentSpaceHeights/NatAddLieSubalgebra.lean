@@ -108,8 +108,8 @@ lemma logHeightLeU {T : Pt (g + r)} (h : (vEqZero T).det ≠ 0) (j : Fin r) : gr
   rw [← e, mulVec_mulVec, grImpl, nonsing_inv_mul_cancel_right _ _ (Ne.isUnit h), ← mulVec_mulVec, e', mulVec_smul, e] at c
   simpa [low] using congrFun c (.inl (Fin.natAdd g j))
 
-theorem zilberPinkHeightsIdentity (sys : MatrixCoreConditionCondition) (mvPolynomialMvPolynomial_2 : NumberFieldValuationSubringCondition_5) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) : NumberFieldValuationSubringCondition_2 := by
-  intro g M lw r T k _ y O π c κ a pts valuationInProof_88 genIdentity hValuationLtOne_5 hAlgebraMapNeZero_2 sym valuationBound hvImpl
+theorem unipotentBlock_mem_of_valuation (sys : MatrixCoreConditionCondition) (mvPolynomialMvPolynomial_2 : NumberFieldValuationSubringCondition_5) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) : NumberFieldValuationSubringCondition_2 := by
+  intro g M lw r T k _ y O π c κ a pts valuationInProof_88 genIdentity hValuationLtOne_5 argumentInProof_406 sym valuationBound hvImpl
   obtain ⟨d, d0, S, hS⟩ := cardIdentityEqSingle κ
   have matrixLog_2 : (d : ℚ) ≠ 0 := by exact_mod_cast d0
   rw [← inv_smul_smul₀ matrixLog_2 (analyticAtIdentity 0 0 0 κ), ← derivationIdentity_89 hS]
@@ -117,7 +117,7 @@ theorem zilberPinkHeightsIdentity (sys : MatrixCoreConditionCondition) (mvPolyno
   rcases isEmpty_or_nonempty (Fin r) with hr | ⟨⟨j₀⟩⟩
   · rw [derivationIdentity_89 (κ := κ) (d := 0) fun i => hr.elim i, Int.cast_zero, zero_smul]; exact zero_mem _
   have hT := pts.1
-  have mvPolynomialLocalization : (π : ℂ) ≠ 0 := by exact_mod_cast hAlgebraMapNeZero_2
+  have mvPolynomialLocalization : (π : ℂ) ≠ 0 := by exact_mod_cast argumentInProof_406
   have hValuationIdentity_111 := (Valuation.ne_zero_iff O.valuation).2 mvPolynomialLocalization
   have n0 : OptimalSubvarieties.co M T (none, c none) ≠ 0 := fun e => by
     have := (hvImpl ⟨(j₀, j₀), le_rfl⟩).2
@@ -150,7 +150,7 @@ theorem zilberPinkHeightsIdentity (sys : MatrixCoreConditionCondition) (mvPolyno
   have lt : ∀ x : k, O.valuation (x : ℂ) < 1 ↔ u.valuation k x < 1 := fun x =>
     (comapIffValuation_6 O (algebraMap k ℂ) x).symm.trans E.lt_one_iff_lt_one
   obtain ⟨a₁, a0, ha⟩ : ∃ a₁ : ℕ, 0 < a₁ ∧ u.valuation k π = u.valuation k (ϖ ^ a₁) := by
-    have z := (Valuation.ne_zero_iff (u.valuation k)).2 hAlgebraMapNeZero_2
+    have z := (Valuation.ne_zero_iff (u.valuation k)).2 argumentInProof_406
     have := (lt π).1 hValuationLtOne_5
     rw [← WithZero.exp_log z, ← WithZero.exp_zero, WithZero.exp_lt_exp] at this
     refine ⟨(-WithZero.log (u.valuation k π)).toNat, by omega, ?_⟩

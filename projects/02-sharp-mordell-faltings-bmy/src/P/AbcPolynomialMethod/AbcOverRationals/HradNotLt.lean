@@ -17,10 +17,10 @@ private theorem wittVectorEqAeval_2 {ι : Type} (p : ℕ) [Fact p.Prime] (K : Ty
     exact (depEqCoeff (wittVector_2 p K z) _).trans (wittVectorIdentity_8 z l)
   exact DFunLike.congr_fun h f
 
-private theorem logLeTrans_2 (hS : ArithmeticCondition_62) (hT : SmallRadicalEncoding) (hIooIdentity : PrimePlaceCarrierCondition_3)
+private theorem logLeTrans_2 (hS : ArithmeticCondition_62) (hT : SmallRadicalEncoding) (hIooIdentity : BcPowMemNull)
     {j r m D N κ k B a b c : ℕ} (hj : 0 < j) (hr : 0 < r) (hm : 1 ≤ m) (hDN : 2 * D ≤ N) (hG : IsFirstStageAdmissible j r m D N)
     (hk : minSize r N κ ≤ k) (hB : 2 ≤ B) (hC : SpacePtsConditionCondition r m D N κ)
-    (placeCarrier_2 : IntegerPrimeVanishingCriterion (EncodingVar r) (Fin 3) (Place r) (m + 1) 2 k B B)
+    (placeCarrier_2 : IntegerPrimeVanishingCriterion (EncodingVar r) (Fin 3) (StageFactorIndex r) (m + 1) 2 k B B)
     (ha : 0 < a) (hab : a ≤ b) (hcoImpl : a.Coprime b) (hc : a + b = c) (hBc : (B : ℝ) ≤ Real.log c)
     (hradImpl : Real.log (AbcStatement.naturalRadical (a * b * c)) ≤ (1 - 1 / j) * Real.log c) : False := by
   have hL : 2 ≤ Real.log c := le_trans (by exact_mod_cast hB) hBc
@@ -67,12 +67,12 @@ private theorem logLeTrans_2 (hS : ArithmeticCondition_62) (hT : SmallRadicalEnc
   simp only [map_pow, map_mul, map_add, aeval_X, hza, hzb] at h0
   have hpb : ¬ (p : ℤ) ∣ b := fun h => hPDvdM (dvd_mul_of_dvd_left h _)
   have hpc : ¬ (p : ℤ) ∣ c := fun h => hPDvdM (dvd_mul_of_dvd_right h _)
-  have hValueEqZero_18 : ((b : ℤ) : ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) ≠ 0 := mt (CharP.intCast_eq_zero_iff (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) p _).1 hpb
+  have argumentInProof_421 : ((b : ℤ) : ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) ≠ 0 := mt (CharP.intCast_eq_zero_iff (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) p _).1 hpb
   have hcKImpl : ((a : ℤ) : ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) ^ p ^ m + ((b : ℤ) : ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) ^ p ^ m ≠ 0 := by
     have e : (a : ℤ) + b = c := by exact_mod_cast hc
     rw [← add_pow_char_pow, ← Int.cast_add, e]
     exact pow_ne_zero _ (mt (CharP.intCast_eq_zero_iff (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) p _).1 hpc)
-  exact pow_ne_zero _ (mul_ne_zero (pow_ne_zero _ hValueEqZero_18) hcKImpl) h0
+  exact pow_ne_zero _ (mul_ne_zero (pow_ne_zero _ argumentInProof_421) hcKImpl) h0
 
 theorem logRadicalBound_of_vanishing_and_certificate : ArithmeticConditionCondition_8 := by
   intro hS hT hIooIdentity j r m D N κ k B hj hr hm hDN hG hk hB hC placeCarrier_2 a b c ha hb hcoImpl hc hBc

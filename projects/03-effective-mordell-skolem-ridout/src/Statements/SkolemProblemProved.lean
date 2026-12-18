@@ -1,5 +1,5 @@
 import Statements.SkolemProblem
-import P.EffectiveHeightBounds.FormHeights.SkolemPeriodAlgebraMap
+import P.EffectiveHeightBounds.FormHeights.SpecializedSkolemBound
 import P.EffectiveHeightBounds.FormHeights.Tower
 import P.EffectiveHeightBounds.FormHeights.SkolemZerosPeriodicExplicit
 import P.EffectiveHeightBounds.FormHeights.RangeFactorial

@@ -10,7 +10,7 @@ open Polynomial
 section maxGenEigenspaceInProof
 variable {n : ℕ} (L : LieLattice n) {K : Type} [Field K] [CharZero K]
 
-theorem xEqZero_61 (hk : (isKillingDistinct L K).det ≠ 0) {x : MatrixMvPolynomialCondition n K} (e : ad L K x = 0) : x = 0 :=
+theorem xEqZero_61 (hk : (killingMatrix L K).det ≠ 0) {x : MatrixMvPolynomialCondition n K} (e : ad L K x = 0) : x = 0 :=
   eq_zero_of_mulVec_eq_zero hk (funext fun i => by
     have := PureShimura.L.traceIdentity (L := L) (Pi.single i 1) x
     rwa [e, mul_zero, trace_zero, single_dotProduct, one_mul] at this)

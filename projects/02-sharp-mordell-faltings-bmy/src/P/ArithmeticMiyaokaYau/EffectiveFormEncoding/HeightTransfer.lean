@@ -42,16 +42,16 @@ def AvoidsCenters : Prop := ArithmeticEffectiveFormCondition_44 fun P _ V _ _ a 
 def HeightTransferImpl : Prop := ArithmeticEffectiveFormCondition_44 fun P _ V _ _ a R => ∀ f (ε : P → ℝ), EvenEvenData V f → (lamInProof fun π => (ε π)⁻¹) →
   ∃ C : P → ℝ, lamInProof C ∧ ∀ π, 0 < ε π → (∀ (L : Subfield ℂ) (τ : ℂ), ElimInrCondition L τ → ∀ x, R π x →
     0 ≤ eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L τ => f π ⟨ℂ, x, avImpl b.1⟩) → ∀ (σ : AlgebraicClosureCarrier →+* ℂ) (y : V π → AlgebraicClosureCarrier), R π (σ ∘ y) →
-      PluricanonicalDegree.NumberFieldCondition_2 fun E _ _ _ => ∀ T : Ext E, (∀ v, subalgebraInProof E (y v)) → DataImpl.submonoidAbsoluteValue T (fun v => f π ⟨AlgebraicClosureCarrier, y, v⟩) ∧
+      PluricanonicalDegree.NumberFieldCondition_2 fun E _ _ _ => ∀ T : Ext E, (∀ v, subalgebraInProof E (y v)) → BranchFrames.submonoidAbsoluteValue T (fun v => f π ⟨AlgebraicClosureCarrier, y, v⟩) ∧
         -(finrank ℚ E * (ε π * ht (y ∘ a π) + C π)) ≤ T.disjointUnionImpl fun v => f π ⟨AlgebraicClosureCarrier, y, v⟩
 
 def IntegralDataCondition : Prop := SpecialisationHeights.PrimeSubfieldCondition_3 → SpecialisationHeights.Integral → MonoMonicConditionCharZeroProjData → ReadConditionValGtCondition
-def DataLamConditionCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → DataImpl.ExtIsNonarchimedeanCondition → MonoMonicConditionCharZeroProjData → HeightFactorialCondition
+def DataLamConditionCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → BranchFrames.ExtIsNonarchimedeanCondition → MonoMonicConditionCharZeroProjData → HeightFactorialCondition
 def LamConditionHeightLeCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → LamCondition_26 → PureEtaleCoordinatesSubmoduleData → GraphEtaleCoordinatesSubmoduleData → LamSearchProcedureCondition → MonoMonicConditionCharZeroProjData → HeightFactorialCondition → HeightLeImpl
-def LangCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → DataImpl.ExtIsNonarchimedeanCondition → NumberFieldPolynomialCondition
-def AlgebraicDualCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → DataImpl.SubTranscendentalCondition → PureEtaleCoordinatesSubmoduleData → GraphEtaleCoordinatesSubmoduleData → LamCountableCondition → NumberFieldPolynomialCondition → ArithmeticCondition_177
+def RootHeightLeParamHeight : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → BranchFrames.ExtIsNonarchimedeanCondition → NumberFieldPolynomialCondition
+def AlgebraicDualCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → BranchFrames.SubTranscendentalCondition → PureEtaleCoordinatesSubmoduleData → GraphEtaleCoordinatesSubmoduleData → LamCountableCondition → NumberFieldPolynomialCondition → ArithmeticCondition_177
 def AvoidsCentersCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → SpecialisationHeights.PolynomialAevalCondition_2 → PullAlgLamProjData → ArithmeticCondition_177 → AvoidsCenters
-def HeightTransferCondition : Prop := NormValuationMeanVData → PluricanonicalDegree.NumberFieldPlaceCondition → DataImpl.ExtIsNonarchimedeanCondition → PureEtaleCoordinatesSubmoduleData → GraphEtaleCoordinatesSubmoduleData → PullAlgLamProjData → HeightLeImpl →
+def HeightTransferCondition : Prop := NormValuationMeanVData → PluricanonicalDegree.NumberFieldPlaceCondition → BranchFrames.ExtIsNonarchimedeanCondition → PureEtaleCoordinatesSubmoduleData → GraphEtaleCoordinatesSubmoduleData → PullAlgLamProjData → HeightLeImpl →
   ArithmeticCondition_177 → HeightTransferImpl
 
 end Arithmetic.EffectiveFormImpl

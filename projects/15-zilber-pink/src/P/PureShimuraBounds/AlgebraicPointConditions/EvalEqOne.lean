@@ -6,7 +6,7 @@ noncomputable section
 namespace PureShimuraBounds.B.OptMemAlgebraicClosureIffTheory
 open PureShimura PureShimura.mvPolynomialInProof_2
 
-theorem evalEqOne (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition)
+theorem evalEqOne (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition)
     (al : PureShimura.CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (sp : SubringCharZeroCondition_3) (boundedDegreePolynomial : PureShimura.SubringBaseCondition) : GaussianRealDistCondition := fun D Γ ar => by
   have s := (mulEqDiagonal n1 n2Impl aLePow kroneckerMapEqTrace p2 lv addBound_3 mulVecLinArithmeticAction al subringInProof_18 ixImpl ho psImpl isHomogeneousIdentity sp).1 boundedDegreePolynomial D.n D.L D.y₀ Γ D.mem ar
   obtain ⟨_, θ, _, B⟩ := boundedDegreePolynomial D 3 three_pos dvd_rfl

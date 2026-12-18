@@ -81,7 +81,7 @@ theorem submoduleZMod_98 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subri
       coneInProof_3 p (m + 1) (gam_2 a U) (gam_2 a' U) := by
   have hunif := LinearIndependentRowsOfIsUnitNegTheory.indepIffMonoGt (p := p) (m := m) (r := r) ι
   have hZ' : IsUniformLocal fun ω α => (fun (α : Fin (r + 1)) ω => Z ω α) α ω := hZImpl
-  have hU2Impl : ∀ v : ℤ, IsUniformLocal fun ω α => ∑ β, ((matrixInProof_53 r v α β : ℤ) : ZMod (p ^ (m + 1))) *
+  have argumentInProof_197 : ∀ v : ℤ, IsUniformLocal fun ω α => ∑ β, ((matrixInProof_53 r v α β : ℤ) : ZMod (p ^ (m + 1))) *
       (fun (α : Fin (r + 1)) ω => Z ω α) β ω := by
     intro v
     have e : (fun ω α => ∑ β, ((matrixInProof_53 r v α β : ℤ) : ZMod (p ^ (m + 1))) *
@@ -110,7 +110,7 @@ theorem submoduleZMod_98 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subri
     change k • ξ (encodeBound ι r) (matrixInProof_53 r (WittVector.teichmuller p (t + -(v : PrimeFieldClosure p)))) (evalEqZero_2 (m + 1) b) = _
     rw [hξ.2.zMod_5 _ _ _ _ hunif (LinearIndependentRowsOfIsUnitNegTheory.matrixInProof_691 _), hL,
       hξ.2.pull (fun (α : Fin (r + 1)) ω => Z ω α) (matrixInProof_53 r v)
-        (matrixInProof_53 r (WittVector.teichmuller p (t + -(v : PrimeFieldClosure p)))) _ hZ' (hU2Impl v) (LinearIndependentRowsOfIsUnitNegTheory.matrixInProof_691 _),
+        (matrixInProof_53 r (WittVector.teichmuller p (t + -(v : PrimeFieldClosure p)))) _ hZ' (argumentInProof_197 v) (LinearIndependentRowsOfIsUnitNegTheory.matrixInProof_691 _),
       LinearIndependentRowsOfIsUnitNegTheory.matrixIdentity_673, matrixIdentity_46]
   haveI : Infinite (OnePoint (PrimeFieldClosure p)) := Infinite.of_injective _ OnePoint.coe_injective
   have logHeightLeFinrank : ∀ᶠ s in Filter.cofinite,

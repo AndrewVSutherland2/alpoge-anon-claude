@@ -27,7 +27,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -40,16 +40,16 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
     ∀ {n N k M r : ℕ} (f : Fin N → ℤ → ℕ) (h η : ℝ) {c₀ : ℝ≥0}, 0 < c₀ → c₀ ≤ 1 →
     (Fintype.card (((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S →
     (∀ P ∈ ω.S, r < (P : ℕ)) → ∀ {β₀ : ℝ}, AddMonoidAlgebraCondition ω n k f β₀ h η →
-    ∀ {q₁ q₂ m : ℕ} [NeZero q₁] [NeZero q₂], q₂ = q₁ * m → C ^ r * S ^ 30 ≤ m → ContainsSpecialLinearImpl ω S n q₁ →
+    ∀ {q₁ q₂ m : ℕ} [NeZero q₁] [NeZero q₂], q₂ = q₁ * m → C ^ r * S ^ 30 ≤ m → PrimePowersLe ω S n q₁ →
     w.MatrixPosCardBitsData ω S n (fun _ : (Fin N × Fin k × Fin M) × Fin (r + 1) => q₁) →
     w.MatrixPosCardBitsData ω S n (fun _ : (Fin N × Fin k × Fin M) × Fin (r + 1) => q₂) →
     MeasurableConditionCardCondition ω S n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-      c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 ν.1.2) →
+      c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 ν.1.2) →
     ∀ {R B e δ : ℝ}, R ≤ S ^ 6 → B + S ^ 40 ≤ G → 0 ≤ e → e ≤ 1 → δ ≤ S⁻¹ ^ 10 →
     ∀ τ : L ≃ₐ[ℚ] L,
-    CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • artinLSeries_7 (n := k) f h η r h β i) (fun P _ => w.fractionRingAlgebraMap P n (τ • ϖ)) R B e δ →
+    CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • tiltedStepProfile (n := k) f h η r h β i) (fun P _ => w.fractionRingAlgebraMap P n (τ • ϖ)) R B e δ →
     SubmoduleExpIdentityCondition w ω S n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-        c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
+        c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
       (fun _ => q₁) (B + S ^ 40) (e + 1 / S) := by
   letI : DecidableEq (L ≃ₐ[ℚ] L) := fun a b => Classical.propDecidable (a = b)
   obtain ⟨C₁, hC₁, hfr⟩ := IsGaloisNatCastZmodValTheory.derivationIdentity w₀ ϖ
@@ -120,7 +120,7 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
   obtain ⟨X₀, T, evalFinrankIdentity, J, -, -, hU, -, hRangeIdentity_58, hoff⟩ :=
     disjointGt_2 (r := r) (ν := (Fin N × Fin k × Fin M)) (Θ := Fin (r + 1) × (Fin N × Fin k × Fin M) → expIdentity w.D m) (Γ := expIdentity w.D q₁) ∅
   set a'' : Nat.Primes → (Fin (r + 1) × (Fin N × Fin k × Fin M)) × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0 :=
-    fun _ x => c₀ • artinLSeries_7 (n := k) f h η r h x.1.2 (if x.2 = τ then x.1.1 else Fin.rev x.1.1) with ha''
+    fun _ x => c₀ • tiltedStepProfile (n := k) f h η r h x.1.2 (if x.2 = τ then x.1.1 else Fin.rev x.1.1) with ha''
   have hPrimesEqBy_2 : MeasurableConditionCardCondition ω S n a'' := by
     refine ⟨fun P hP => ⟨fun x => ?_, fun x j μ => ?_⟩, hMultisetIdentity_2, hst.2.2⟩
     · exact (hst.1 P hP).1 ((x.1.2, if x.2 = τ then x.1.1 else Fin.rev x.1.1), x.2)
@@ -131,7 +131,7 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
         simp only [Prod.mk.injEq] at hyyImpl
         exact Prod.ext hyyImpl.2 hyyImpl.1)
   have hstT : MeasurableConditionCardCondition ω S n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-      c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2)) := by
+      c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2)) := by
     refine ⟨fun P hP => ⟨fun x => ?_, fun x j μ => ?_⟩, hcard, hst.2.2⟩
     · exact (hst.1 P hP).1 ((x.1.1, if x.2 = τ then x.1.2 else Fin.rev x.1.2), x.2)
     · exact (hst.1 P hP).2 ((x.1.1, if x.2 = τ then x.1.2 else Fin.rev x.1.2), x.2) j μ
@@ -160,10 +160,10 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
     · obtain ⟨x₀⟩ : Nonempty (Fin (r + 1) × (Fin N × Fin k × Fin M)) := Fintype.card_pos_iff.1 hpos
       have hf : (Fintype.card w.D : ℝ) * Real.log ((q₁ * m : ℕ) : ℝ) ≤ S := (hcardInProof_11 (x₀.2, 0)).1
       rw [Nat.cast_mul] at hf
-      have hAlgebraMapNeZero : 0 ≤ (Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m) :=
+      have argumentInProof_405 : 0 ≤ (Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m) :=
         mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hqm)
       calc (Fintype.card (Fin (r + 1) × (Fin N × Fin k × Fin M)) : ℝ) *
-            ((Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m)) ≤ S * S := mul_le_mul hCardEqCardLeOfInjective hf hAlgebraMapNeZero hS0.le
+            ((Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m)) ≤ S * S := mul_le_mul hCardEqCardLeOfInjective hf argumentInProof_405 hS0.le
         _ = S ^ 2 := by ring
   have nhdsInProof : ∀ P : Nat.Primes, ∃ F : (Fin (r + 1) × (Fin N × Fin k × Fin M)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n),
       P ∈ ω.S →
@@ -256,14 +256,14 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
         ((Fin (r + 1) × (Fin N × Fin k × Fin M)) × (L ≃ₐ[ℚ] L) → ZMod ((P : ℕ) ^ n)) → ZMod ((P : ℕ) ^ n)),
       (∀ i t (Y Y' : (Fin (r + 1) × (Fin N × Fin k × Fin M)) × (L ≃ₐ[ℚ] L) → ZMod ((P : ℕ) ^ n)),
         (∀ j, j.1.1 < i.1.1 → Y j = Y' j) → φ i t Y = φ i t Y') ∧
-      resInProof_7 w P n (fun β i => c₀ • artinLSeries_7 (n := k) f h η r h β i) (fun _ => w.fractionRingAlgebraMap P n (τ • ϖ)) (subalgebraInProof_4 P) =
+      resInProof_7 w P n (fun β i => c₀ • tiltedStepProfile (n := k) f h η r h β i) (fun _ => w.fractionRingAlgebraMap P n (τ • ϖ)) (subalgebraInProof_4 P) =
         w.derivationInProof.lNeCard P n (a'' P) (fun x o => (u x : ZMod ((P : ℕ) ^ n)) * F P x o + φ x (T o) fun j => F P j o) := by
     intro P hP
     haveI : NeZero ((P : ℕ) ^ n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
     have hF1Impl : IsUniformLocal (fun o i => F P i o) := by convert (hF P hP).1.1
     have onePointZMod_41 := indepIff.2 ⟨hF1Impl, hU.snd, (hF P hP).2.1⟩
     rw [hE0 P]
-    exact IsGaloisNatCastZmodValTheory.aevalIdentityIdentity_92 w (ω.naturalInProof P hP) (fun β i => c₀ • artinLSeries_7 (n := k) f h η r h β i)
+    exact IsGaloisNatCastZmodValTheory.aevalIdentityIdentity_92 w (ω.naturalInProof P hP) (fun β i => c₀ • tiltedStepProfile (n := k) f h η r h β i)
       (fun κ i => (hst.1 P hP).1 ((κ, i), τ)) (fun κ => IsGaloisNatCastZmodValTheory.smulApplySmulEqMul_3 hIcoInclusion c₀ r κ P)
       (fun τ' => w.fractionRingAlgebraMap P n (τ' • ϖ)) τ
       (fun τ' hNeInProof => hunImpl w P (hω hP) (submoduleMatrix_8.trans (hPCImpl P hP)) n τ τ' (Ne.symm hNeInProof)) (F P) T
@@ -322,7 +322,7 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
           exact (hPrimesEqBy_2.1 P hP).2 i 0 μ
       have hDistGtToNNReal : ∀ P ∈ ω.S, dist (((List.finRange (r + 1)).map fun j => (evalFinrankIdentity j, S.toNNReal)).foldr
             (fun b z => ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix (w.A.res P) b.1 b.2 z)
-            (resInProof_7 w P n (fun β i => c₀ • artinLSeries_7 (n := k) f h η r h β i) (fun _ => w.fractionRingAlgebraMap P n (τ • ϖ)) (subalgebraInProof_4 P)))
+            (resInProof_7 w P n (fun β i => c₀ • tiltedStepProfile (n := k) f h η r h β i) (fun _ => w.fractionRingAlgebraMap P n (τ • ϖ)) (subalgebraInProof_4 P)))
           (w.derivationInProof.lNeCard P n (a'' P) (F P)) ≤ 6 * ((r : ℝ) + 1) * S⁻¹ ^ 13 := by
         intro P hP
         obtain ⟨u, φ, hφ, heq⟩ := hptImpl P hP
@@ -352,7 +352,7 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
   obtain ⟨g, hg0, hgeImpl, hm⟩ := hc₂
   have hε : ∀ P ∈ ω.S, (Fintype.card w.D : ℝ) * (((P : ℕ) ^ n : ℕ) : ℝ) / q₁ ≤ ZeroFreeHalfPlane.rankLeMinpoly S := fun P hP => by
     unfold ZeroFreeHalfPlane.rankLeMinpoly; exact (hε₁ P hP).trans (hpowImpl 20 30 (by norm_num))
-  have hLoc : ∀ α, Loc (eqvInProof_8 w X₀ α) := fun α => (hU.computableGt).1.rootSharpMordellConjecture (fun o o' hIsOpenIdentity => by
+  have hLoc : ∀ α, Loc (eqvInProof_8 w X₀ α) := fun α => (hU.computableGt).1.of_isDeterminedBy (fun o o' hIsOpenIdentity => by
     have h' : X₀ α.1 o = X₀ α.1 o' := congrFun hIsOpenIdentity α.1
     simp only [eqvInProof_8, PairMemDomUpperData.submoduleInProof_5, h'])
   have zeroRe : ∀ P ∈ ω.S, ∃ E : (Fin (r + 1) × (Fin N × Fin k × Fin M)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n),

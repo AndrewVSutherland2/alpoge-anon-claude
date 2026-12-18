@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SemiabelianReduction.AbcAndLogarithmicRadicalBound
+import P.FaltingsHeightBounds.SemiabelianReduction.IntegralClosureAdjoin
 import P.FaltingsHeightBounds.SemiabelianReduction.GroupScheme
 
 noncomputable section
@@ -21,7 +21,7 @@ def PointCondition {k : Type} [CommRing k] (G : GroupScheme k) (n : ℕ) : Prop 
 def LocallyOfFiniteTypeQuasiCompact {S : Scheme.{0}} (X : Over S) : Prop := LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom
 
 def FiniteTypeRangeCondition {k R : Type} [Field k] [CommRing R] [Algebra k R] (f : R →ₐ[k] ValuationSubringIdealCondition_2 k) : Prop :=
-  Algebra.FiniteType k R ∧ existsArithmeticAbelianHeights k ∈ f.range ∧ ∀ y, f y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)
+  Algebra.FiniteType k R ∧ existsArithmeticAbelianHeights k ∈ f.range ∧ ∀ y, f y ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)
 
 def TangentImpl : Prop := ∀ (k K : Type) [CommRing k] [Field K] [Algebra k K] (G : GroupScheme k) (n : ℕ)
   (v : spec k (DualNumber K) ⟶ G.X), (n : K) ≠ 0 → specMapImpl (TrivSqZeroExt.fstHom k K K) ≫ v = 1 → v ^ n = 1 → v = 1
@@ -87,7 +87,7 @@ def TangentLiftCondition : Prop := EssFiniteTypeDualNumberCondition → TangentI
 def LiftLangCondition_5 : Prop := EssFiniteTypeDualNumberCondition → IsFractionRingEssFiniteTypeCondition → AbelianVarietySpecCondition
 def LiftLangCondition_2 : Prop := NumberFieldIsAlgClosureCondition → Lift → AbelianVarietySpecCondition → LangImpl
 def DepConditionLiouvilleCondition : Prop := Lift → NumberFieldFinrankCondition
-def EtaleCoordinatesLangCondition : Prop :=
+def PTorsionFiniteCharP : Prop :=
   PrimeCharPCondition_135 → ValuationSubringInjectiveCondition_2 → PointConditionSpecCondition → EtaleCoordinates_2 → LangImpl → NumberFieldFinrankCondition → PrimeCharPCondition_185
 def ArithmeticAbelianHeightsCondition_138 : Prop := SchemeSpecCondition → PointConditionCondition_9
 def ArithmeticAbelianHeightsCondition_157 : Prop := IsCommMonObjPointConditionCondition → PrimeCharPCondition_185 → PointConditionCondition_9 → IsCommMonObjIsOpenImmersionCondition → IsCommMonObjPointConditionCondition_2

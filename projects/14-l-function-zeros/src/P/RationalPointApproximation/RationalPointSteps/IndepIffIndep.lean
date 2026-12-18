@@ -20,7 +20,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 set_option maxHeartbeats 800000 in
 theorem indepIffIndep (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s : UltrafilterTendstoAtTopRepData) {a : ℕ → ℝ → ℝ≥0} {Q₀ q : ℕ} [NeZero Q₀] [NeZero q]
-    (hG : s.T ^ 20 ≤ s.G) (he : s.e ≤ (s.T ^ 2)⁻¹) (differentiableOnEqExp : Real.log Q₀ ≤ s.T / 2)
+    (hG : s.T ^ 20 ≤ s.G) (he : s.e ≤ (s.T ^ 2)⁻¹) (argumentInProof_397 : Real.log Q₀ ≤ s.T / 2)
     (J₀ : w.AtTopMeasureCondition s Q₀ a) (B₀ : MixedSampleSpace → ZMod Q₀) (X : MixedSampleSpace → ZMod q) (hBX : IsUniformLocal (pairVariables B₀ X)) :
     w.IsHomogeneousSubalgebraCondition (projFixedByStabilizer X (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B₀)) (s.G ^ 10) (s.G ^ 10) (1 / s.T) := by
   obtain ⟨hB, hX, hi⟩ := indepIff.1 hBX
@@ -50,7 +50,7 @@ theorem indepIffIndep (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s : Ultrafilt
     rw [IsUniformLocal.H hB, ZMod.card]
     have h := mul_le_mul_of_nonneg_right coefficientNormInProof hT0Impl.le
     have e : T ^ 2 = T * T := by ring
-    linarith only [differentiableOnEqExp, h, e, hT0Impl]
+    linarith only [argumentInProof_397, h, e, hT0Impl]
   have hValueNonneg : (0 : ℝ) < 1 / (10 * T) := by positivity
   have hδ1 : 1 / (10 * T) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
   obtain ⟨s₀, hs₀, hBGtCoefficientNorm, -⟩ := isRatLePrimes w.bGt hB.1 (σ := T) (δ := 1 / (10 * T)) coefficientNormInProof hValueNonneg hδ1 independentInProof_2
@@ -109,9 +109,9 @@ theorem indepIffIndep (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s : Ultrafilt
   have hMulIdentity_277 : R₂ ≤ 3 * G := by rw [hR₂]; linarith
   have hPowEqBy_497 : B₂ ≤ G ^ 3 := by
     have hl : Real.log (G ^ 2) ≤ 2 * G := by rw [Real.log_pow]; push_cast; linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (G ^ 2) := by rw [Real.log_pow]; positivity
+    have argumentInProof_405 : 0 ≤ Real.log (G ^ 2) := by rw [Real.log_pow]; positivity
     have h1 : 10 ^ 4 * (G + R₁ + 1) * Real.log (G ^ 2) ≤ 10 ^ 4 * (3 * G) * (2 * G) :=
-      mul_le_mul (mul_le_mul_of_nonneg_left (by linarith) (by norm_num)) hl hAlgebraMapNeZero (by positivity)
+      mul_le_mul (mul_le_mul_of_nonneg_left (by linarith) (by norm_num)) hl argumentInProof_405 (by positivity)
     have h2 : (10 : ℝ) ^ 36 * G ^ 2 ≤ G ^ 3 := by
       have : G ^ 3 = G * G ^ 2 := by ring
       rw [this]; exact mul_le_mul_of_nonneg_right hPowEqMulPow (by positivity)

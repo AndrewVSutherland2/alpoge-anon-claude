@@ -3,7 +3,7 @@ set_option autoImplicit false
 
 noncomputable section
 open MvPolynomial NumberField Height
-namespace ProjectiveVarieties.D.BinaryPolynomialImpl
+namespace ProjectiveVarieties.D.Places
 
 section subringInProof_10
 variable {E K F ι : Type} [Field E] [CharZero E] [Field K] [CharZero K] [Field F] {B : Subalgebra ℚ K} {ev : K → F}
@@ -140,4 +140,4 @@ theorem normStrictBound_2 {c d r b D S U : ℝ} (c0 : 0 ≤ c) (tendstoGtAtTop :
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (by nlinarith [mul_nonneg tendstoGtAtTop D0Impl, mul_nonneg tendstoGtAtTop S0]) c0
 
-end ProjectiveVarieties.D.BinaryPolynomialImpl
+end ProjectiveVarieties.D.Places

@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.PortSrc
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 section NumberFieldFinitePlaceCondition_24
@@ -150,9 +150,9 @@ theorem TendstoFinsetSumCondition.low : ∃ x : Q.V, x.1.1 = 0 ∧ Q.IdealSpanCa
     (not_lt.1 fun h => hn.2 _ y.2.2.1 ⟨hy.1, h⟩))
 end NumberFieldFinitePlaceCondition_24
 
-theorem primrecSuccBound_3 {F : Type} [Field F] (u : Valuation F Γ) (hu : ∀ g, logLeNatAbs (u g) = 0) (g h : F)
-    (h0 : 0 < primrecSucc (u (g / h))) : ¬ u (h / g) ≤ 1 ∧ (primrecSucc (u g) ≠ 0 ∨ primrecSucc (u h) ≠ 0) := by
-  have hNeInProof : u (g / h) ≠ 0 := fun e => by simp [e, primrecSucc] at h0
+theorem primrecSuccBound_3 {F : Type} [Field F] (u : Valuation F Γ) (hu : ∀ g, logSize (u g) = 0) (g h : F)
+    (h0 : 0 < ord (u (g / h))) : ¬ u (h / g) ≤ 1 ∧ (ord (u g) ≠ 0 ∨ ord (u h) ≠ 0) := by
+  have hNeInProof : u (g / h) ≠ 0 := fun e => by simp [e, ord] at h0
   have hg : u g ≠ 0 := fun e => hNeInProof (by simp [e])
   have hh : u h ≠ 0 := fun e => hNeInProof (by simp [e])
   have l1 := hu g
@@ -163,7 +163,7 @@ theorem primrecSuccBound_3 {F : Type} [Field F] (u : Valuation F Γ) (hu : ∀ g
   rw [← hx] at l1 h0 ⊢
   rw [← hy] at l2Impl h0 ⊢
   rw [← WithZero.coe_div] at h0 ⊢
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at l1 l2Impl h0 ⊢
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at l1 l2Impl h0 ⊢
   have e : (ofLex (Multiplicative.toAdd (x / y))).2 =
       (ofLex (Multiplicative.toAdd x)).2 - (ofLex (Multiplicative.toAdd y)).2 := rfl
   refine ⟨fun hle => ?_, by omega⟩

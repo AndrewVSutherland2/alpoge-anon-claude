@@ -41,11 +41,11 @@ theorem powStrictBound_107 (a : ℕ) :
       2 ^ (10 ^ 4 * (a + 1) ^ 3) := by
   have hx : a + 1 < 2 ^ (a + 1) := Nat.lt_two_pow_self
   have e5 : 2 ^ (a + 5) = 2 ^ (a + 1) * 16 := by ring
-  have subNeZero : 2 ^ (2 * a + 10) = 2 ^ (a + 1) * 2 ^ (a + 1) * 256 := by ring
+  have argumentInProof_440 : 2 ^ (2 * a + 10) = 2 ^ (a + 1) * 2 ^ (a + 1) * 256 := by ring
   have e3Impl : 2 ^ (2 * a + 3) = 2 ^ (a + 1) * 2 ^ (a + 1) * 2 := by ring
   have h1 : a + 11 ≤ 2 ^ (a + 5) := by rw [e5]; omega
   have h2 : 100 * (a ^ 2 + 2) ≤ 2 ^ (2 * a + 10) := by
-    rw [subNeZero]
+    rw [argumentInProof_440]
     generalize 2 ^ (a + 1) = x at hx ⊢
     nlinarith [Nat.mul_le_mul hx.le hx.le]
   have h3 : 2 * a ^ 2 + 2 ≤ 2 ^ (2 * a + 3) := by

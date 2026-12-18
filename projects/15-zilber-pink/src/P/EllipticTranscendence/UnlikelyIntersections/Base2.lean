@@ -63,7 +63,7 @@ def SubmoduleSubringIdentityCondition {ι : Type} [Fintype ι] (P : ι → submo
   ∀ e : ι → dEqAdd E, TotalDegreeCondition e S → (∀ a ∈ submoduleRatFunc P, a ⬝ᵥ e = 0) → e = 0
 def subringIdentitySubmodule {ι : Type} (P : ℕ → ι → submoduleInProof_26 E) : ℕ := aevalLeMul ℚ (mulEqDiagonal fun m => co (P m))
 def subringIdentity (δ : ℂ → ℂ) (P : submoduleInProof_26 E) : ℂ := δ (sqrtInProof_3 P) / sqrtInProof_4 P
-def idealEqLog (P : submoduleInProof_26 E) : ℝ := Real.sqrt (limUnder atTop fun k : ℕ => affineHeightImpl (sqrtInProof_3 ((2 ^ k : ℕ) • P)) / 4 ^ k)
+def idealEqLog (P : submoduleInProof_26 E) : ℝ := Real.sqrt (limUnder atTop fun k : ℕ => absoluteLogHeight (sqrtInProof_3 ((2 ^ k : ℕ) • P)) / 4 ^ k)
 def computableGt_20 {ι : Type} [Fintype ι] (P : ι → submoduleInProof_26 E) : ℝ := ∑ i, idealEqLog (P i)
 
 def ZetaCarrier (E : PeriodPairAlgIsAlgebraicLatticeData) {s : ℕ} (κ : Fin s → ℂ) : Prop :=
@@ -162,7 +162,7 @@ def IntermediateFieldAlgebraicNumbers : Prop :=
 def AffineHeightInlIdentityCondition {s : ℕ} (κ : Fin s → ℂ) : Prop :=
   ∃ c : ℝ, 1 ≤ c ∧ (∀ P Q : submoduleInProof_26 E, AlgImpl P → AlgImpl Q → idealEqLog (P + Q) ≤ idealEqLog P + idealEqLog Q ∧
     (∀ k : ℤ, idealEqLog (k • P) = |(k : ℝ)| * idealEqLog P) ∧ (∀ α : dEqAdd E, idealEqLog (α • P) ≤ c * ‖(α : ℂ)‖ * idealEqLog P) ∧
-    |idealEqLog P ^ 2 - affineHeightImpl (sqrtInProof_3 P)| ≤ c ∧ affineHeightImpl (sqrtInProof_4 P) ≤ 2 * affineHeightImpl (sqrtInProof_3 P) + c ∧ ∀ σ : EvalEvalCondition κ, idealEqLog (arithmeticActionImpl σ P) = idealEqLog P) ∧
+    |idealEqLog P ^ 2 - absoluteLogHeight (sqrtInProof_3 P)| ≤ c ∧ absoluteLogHeight (sqrtInProof_4 P) ≤ 2 * absoluteLogHeight (sqrtInProof_3 P) + c ∧ ∀ σ : EvalEvalCondition κ, idealEqLog (arithmeticActionImpl σ P) = idealEqLog P) ∧
     ∀ (n Q : ℕ) (y : Fin n → submoduleInProof_26 E) (a : Fin n → dEqAdd E), (∀ i, AlgImpl (y i)) → 1 ≤ Q → a ≠ 0 → inlIdentity_2 a y = 0 →
       ∃ b : Fin n → dEqAdd E, b ≠ 0 ∧ (∀ j, a j = 0 → b j = 0) ∧ TotalDegreeCondition b (c * (Q : ℝ) ^ (2 * n)) ∧
         idealEqLog (inlIdentity_2 b y) ≤ c * computableGt_20 y / Q
@@ -200,7 +200,7 @@ def B2Impl : Prop :=
     (finrankIntermediateField L < n → ∃ e : Fin n → dEqAdd E, e ≠ 0 ∧ TotalDegreeCondition e (S ^ n) ∧ ∀ a ∈ L, a ⬝ᵥ e = 0)
 
 structure Base {s : ℕ} (κ : Fin s → ℂ) : Prop where
-  zilberPinkHeightsIdentity : ZetaCarrier E κ
+  endo : ZetaCarrier E κ
   q0 : LatticeSubmoduleCondition E
   q1Impl : IsNoetherianRingIsAlgebraicCondition E
   aut : SubfieldCountableCondition
@@ -352,7 +352,7 @@ def MvPolynomialAevalCondition_50 : Prop :=
     ∃ η : ℕ → ι → ℂ, ∀ j : ℕ, ∃ j' : ℕ, ∀ᶠ m in hyp, ∀ G G' : MvPolynomial ι ℤ, IsogenyEstimates.G.EncArrTopEncData G (X m ^ j) →
       IsogenyEstimates.G.EncArrTopEncData G' (X m ^ j) → (MvPolynomial.aeval (η m) G = 0 ↔ MvPolynomial.aeval (y m) G = 0) ∧
       (IsAlgebraic ℚ (MvPolynomial.aeval (η m) G / MvPolynomial.aeval (η m) G') →
-        affineHeightImpl (MvPolynomial.aeval (y m) G / MvPolynomial.aeval (y m) G') ≤ (X m : ℝ) ^ j')
+        absoluteLogHeight (MvPolynomial.aeval (y m) G / MvPolynomial.aeval (y m) G') ≤ (X m : ℝ) ^ j')
 
 def AlgebraicNumbersSubgroupCondition_2 {s : ℕ} (κ : Fin s → ℂ) : Prop :=
   ∀ (ι : Type) [Fintype ι] (P : ℕ → ι → submoduleInProof_26 E) (X : ℕ → ℕ), (∀ m, 2 ≤ X m) → (∀ m i, AlgImpl (P m i)) →
@@ -396,7 +396,7 @@ def MvPolynomialAlgebraicIndependent_4 {n : ℕ} (P : ℕ → Fin n → submodul
     AlgebraicIndependent ℚ (mulEqDiagonal fun m (i : σ) => sqrtInProof_3 (inlIdentity_2 (b (some i)) (P m))) →
     (∀ᶠ m in hyp, MvPolynomial.aeval (fun i => sqrtInProof_3 (inlIdentity_2 (b i) (P m))) F = 0 ∧ sqrtInProof_4 (inlIdentity_2 (b none) (P m)) *
       MvPolynomial.aeval (fun i => sqrtInProof_3 (inlIdentity_2 (b i) (P m))) (MvPolynomial.pderiv none F) ≠ 0) →
-      ∃ C : ℝ, ∀ᶠ m in hyp, ∀ i, affineHeightImpl (aevalPderiv_2 F (fun i => sqrtInProof_3 (inlIdentity_2 (b i) (P m))) (fun i => sqrtInProof_4 (inlIdentity_2 (b i) (P m))) i) ≤
+      ∃ C : ℝ, ∀ᶠ m in hyp, ∀ i, absoluteLogHeight (aevalPderiv_2 F (fun i => sqrtInProof_3 (inlIdentity_2 (b i) (P m))) (fun i => sqrtInProof_4 (inlIdentity_2 (b i) (P m))) i) ≤
         ε * evalIdentity_7 (fun i => sqrtInProof_3 (inlIdentity_2 (b i) (P m))) + C * PadEtaleLamMvPolynomialMvPowerData m
 
 variable (E)
@@ -413,7 +413,7 @@ def uniformPointsIffValuationSubring {s : ℕ} (κ : Fin s → ℂ) : Prop :=
 def submoduleInProof_24 : Prop :=
   ∀ (ι : Type) [Fintype ι] (g : ℕ → ι → ℂ) (u : ℕ → ℂ), (∀ m i, IsAlgebraic ℚ (g m i)) →
     IsAlgebraic (IntermediateField.adjoin ℚ (Set.range (mulEqDiagonal g))) (Germ.ofFun u : UnlikelyIntersections.Z.DualNumberInProof ℂ) →
-      ∃ C : ℝ, ∀ᶠ m in hyp, affineHeightImpl (u m) ≤ C * (1 + evalIdentity_7 (g m))
+      ∃ C : ℝ, ∀ᶠ m in hyp, absoluteLogHeight (u m) ≤ C * (1 + evalIdentity_7 (g m))
 
 def MvPolynomialSubmoduleCondition_11 : Prop :=
   ∀ (σ τ : Type) [Fintype σ] [Fintype τ] (F : MvPolynomial (Option σ) ℤ) (U : Option σ → submoduleInProof_26 E)

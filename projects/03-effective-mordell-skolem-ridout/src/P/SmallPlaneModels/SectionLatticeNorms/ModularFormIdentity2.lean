@@ -13,7 +13,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-theorem Frame.modularFormIdentity_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {F K : Type} [Field F] [NumberField F]
+theorem Frame.modularFormIdentity_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {F K : Type} [Field F] [NumberField F]
     [Field K] [Algebra F K] {J : ℝ} {η : Frame F K} {k m n D : ℕ} {u : Fin m → K} (hm : m ≤ G^[i] b)
     (hn : η.transcendentalEqFinrank ≤ n) (hu : LinearIndependent F u) (hbdImpl : ∀ a, η.AddSubmonoidTotalDegreeCondition D (η.triv k (u a)))
     (htrImpl : ∀ γ : Fin m → ℕ, ∑ a, γ a ≤ n → ∀ j,

@@ -25,7 +25,7 @@ theorem idealMemSpanSingletonSelf (psImpl : PrimeLiftCondition) : MvPolynomialTo
   obtain ⟨⟨a1, oneMemPow⟩, ⟨a2, powBoundInProof⟩, ⟨a3, oneBound⟩, a4Impl, mulBoundInProof_4⟩ := h
   obtain ⟨⟨g, b, e⟩, g', b', rfl⟩ := a.wn
   obtain rfl := gIdentity_3 P.1 e
-  have o : ∀ M : FlipCondition n A, (M.map MvPowerSeries.C).map (MvPowerSeries.constantCoeff : SubmoduleSystemMatrixCondition m A →+* A) = M := fun M => rfl
+  have o : ∀ M : FlipCondition n A, (M.map MvPowerSeries.C).map (MvPowerSeries.constantCoeff : FinMvPowerSeries m A →+* A) = M := fun M => rfl
   have e4 := mvPolynomialInProof_41 a.mvPolynomialNeAeval MvPowerSeries.C (RingHom.ext w.2.2.2)
   have e5 := congrArg (·.map ψ) e2
   have e6 := congrArg (·.map MvPowerSeries.constantCoeff) e3Impl

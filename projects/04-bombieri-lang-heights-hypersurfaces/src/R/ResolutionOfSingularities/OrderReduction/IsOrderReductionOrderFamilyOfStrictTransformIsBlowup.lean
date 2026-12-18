@@ -34,7 +34,7 @@ import R.ResolutionOfSingularities.OrderReduction.FiniteKrullDim
 import R.ResolutionOfSingularities.MarkedBlowupSequences.DimensionRecursion
 import R.ResolutionOfSingularities.MarkedBlowupSequences.CanonicalPrincipalization
 import R.ResolutionOfSingularities.MonomialPrincipalization.CenterInvariant
-import R.ResolutionOfSingularities.MonomialPrincipalization.ComapSubmodule
+import R.ResolutionOfSingularities.MonomialPrincipalization.Comap
 import R.ResolutionOfSingularities.MonomialPrincipalization.BoundaryRelabeling
 import R.ResolutionOfSingularities.EtaleCoordinates.MaxContactHypersurfaceFieldBaseChange
 import R.ResolutionOfSingularities.OrderReduction.SmoothDivisorSmoothPullback
@@ -592,7 +592,7 @@ theorem isStrictPullbackBlowupSeq_maxContact_baseChange
           ((FunctorialResolution.MaxContactReduction.dropTrivialBoundary T).baseChangeImpl K
             (FunctorialResolution.OrderReductionFieldBaseChange.dropTrivialBoundaryBaseFieldHom T K f)) hHAIdentity_2) := by
       constructor
-      intro U hU hU2Impl
+      intro U hU argumentInProof_197
       have hns : TopologicalSpace.NoetherianSpace
           ↥(FunctorialResolution.MaxContactCoverData.coverTriple
             ((FunctorialResolution.MaxContactReduction.dropTrivialBoundary T).baseChangeImpl K
@@ -603,7 +603,7 @@ theorem isStrictPullbackBlowupSeq_maxContact_baseChange
           (FunctorialResolution.OrderReductionFieldBaseChange.coverBaseFieldHom (FunctorialResolution.MaxContactReduction.dropTrivialBoundary T) htrimv K
             (FunctorialResolution.OrderReductionFieldBaseChange.dropTrivialBoundaryBaseFieldHom T K f))).objSpec := by
       constructor
-      intro U hU hU2Impl
+      intro U hU argumentInProof_197
       have hns : TopologicalSpace.NoetherianSpace
           ↥((FunctorialResolution.MaxContactCoverData.coverTriple (FunctorialResolution.MaxContactReduction.dropTrivialBoundary T)
               htrimv).baseChangeImpl K
@@ -857,7 +857,7 @@ theorem maxContact_isPullback_of_smooth_of_orderAt_le_mult
           (FunctorialResolution.MaxContactCoverData.coverTriple
             (FunctorialResolution.MaxContactReduction.dropTrivialBoundary T) htrimv).objSpec := by
         constructor
-        intro U hU hU2Impl
+        intro U hU argumentInProof_197
         have hns : TopologicalSpace.NoetherianSpace
             ↥(FunctorialResolution.MaxContactCoverData.coverTriple
               (FunctorialResolution.MaxContactReduction.dropTrivialBoundary T) htrimv).scheme := inferInstance
@@ -867,7 +867,7 @@ theorem maxContact_isPullback_of_smooth_of_orderAt_le_mult
             (FunctorialResolution.MaxContactCoverData.coverMapImpl
               (FunctorialResolution.MaxContactFunctoriality.dropTrivialBoundaryPullback T q h E') hpbv) h) := by
         constructor
-        intro U hU hU2Impl
+        intro U hU argumentInProof_197
         have hns : TopologicalSpace.NoetherianSpace
             ↥(FunctorialResolution.MaxContactCoverData.coverTriple
               (FunctorialResolution.MaxContactFunctoriality.dropTrivialBoundaryPullback T q h E') hpbv).scheme :=

@@ -115,7 +115,7 @@ theorem sMemEval {V₀ : ValuationSubring ℚ} {ϖ : ℚˣ} (hϖ : ϖ.1 = p) (U 
     smul_mul_assoc, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_assoc, mul_assoc]
   exact congrArg (fun x => _ • (_ * (_ * x))) (diagonalIdentity_11 (mapMatrixMemSubmodule f (mapMatrixMemSubmodule _ (Decompositions.gMemSubmodule hK))) fun z => ((p : F) ^ (1 - z).toNat) ^ N)
 
-theorem isDedekindDomainNeIsIntegral (elimBound : PadicFrobenius.SubringCountableCondition) (s : PadicFrobenius.submoduleInProof_7) (c₁ : ℕ) : ∃ c, 0 < c ∧ ∀ p (e : PadicFrobenius.Loc p), e.tosubmoduleInProof_7 = s → c < p → c₁ < p ∧ p.Prime ∧ IsRegularIsAdicCompleteCondition p e.W ∧
+theorem exists_bound_localData_good (elimBound : PadicFrobenius.SubringCountableCondition) (s : PadicFrobenius.submoduleInProof_7) (c₁ : ℕ) : ∃ c, 0 < c ∧ ∀ p (e : PadicFrobenius.Loc p), e.tosubmoduleInProof_7 = s → c < p → c₁ < p ∧ p.Prime ∧ IsRegularIsAdicCompleteCondition p e.W ∧
     (idealValuationSubring p e.W).IsMaximal ∧ Lift p e.toRingHomSubtype ∧ (∀ i, |e.H.wt i ⬝ᵥ e.μ| ≤ 1) ∧ Core p e.H e.μ e.toRingHomSubtype ∧ ∃ c₀, valuationSubringArithmeticAction e.H c₀ ∧
     ∀ (R : Type) [CommRing R] [IsLocalRing R], ¬ IsUnit (p : R) → StdIsUnitSepData e.H R ∧ StdIsUnitSepKaData e.H R ∧ IsUnit (c₀.factorial : R) := by
   obtain ⟨a, a0, ha⟩ := s.hH.1.existsIsUnitFactorial

@@ -23,13 +23,13 @@ theorem subringMembership_112 (ijImpl : ValuationSubringAevalCondition) (G : Two
   obtain ⟨I, τ, addBound_2⟩ := (ijImpl T m V p G y).1 h
   obtain ⟨c, d, u⟩ := addBound_2.2.1
   have u' := (V.valuation.map_eq_of_sub_lt (((Valuation.map_sub_swap _ _ _).trans_lt (e _ (arithmeticMemR G c I))).trans_eq u.symm)).trans u
-  obtain ⟨Θ, t⟩ := polynomialMvPolynomial T m V p G c d I (hNeInProof u).2
-  obtain ⟨τ', k, k'⟩ := t.ev y' (hNeInProof u').1
+  obtain ⟨Θ, t⟩ := polynomialMvPolynomial T m V p G c d I (prodMemF_ne_zero_of_valuation_eq_one u).2
+  obtain ⟨τ', k, k'⟩ := t.ev y' (prodMemF_ne_zero_of_valuation_eq_one u').1
   have hIns : OverValuationCondition m V y' I τ' := ⟨h', ⟨c, d, u'⟩, k⟩
   refine ⟨I, τ, τ', addBound_2, hIns, fun a q μ => ?_⟩
   obtain ⟨N, g, r, s⟩ := t.reg a μ
   have := V.valuation.map_sub_lt (e g (s q)) (valuationLtOne_16 (e _ (pow_mem (arithmeticMemR G c I) N)) (((ijImpl T m V p G y').2 I τ' hIns ⟨a, q⟩).1 μ))
-  rwa [← coeffIdentity_91 G d (hNeInProof u).1 t addBound_2.2.2 a μ _ g r, ← k' a μ _ g r, sub_mul, sub_sub_sub_cancel_right, ← mul_sub, map_mul, map_pow, map_pow,
+  rwa [← coeffIdentity_91 G d (prodMemF_ne_zero_of_valuation_eq_one u).1 t addBound_2.2.2 a μ _ g r, ← k' a μ _ g r, sub_mul, sub_sub_sub_cancel_right, ← mul_sub, map_mul, map_pow, map_pow,
     u, one_pow, one_mul, ← map_sub] at this
 theorem mulDistinct_16 {κ ι : Type} [Field κ] [Fintype ι] {r : m.A V ⊤ →+* κ} (h : mvPowerSeries r) (b : ι → κ) :
     ∃ d, r d ≠ 0 ∧ ∀ i, ∃ a, b i * r d = r a := by
@@ -73,7 +73,7 @@ theorem derivMemW (ijImpl : ValuationSubringAevalCondition) (etaleLam : SubringI
   obtain ⟨K, π, t, differentiableOnGtEval, valuationLtOne⟩ := G.2
   obtain ⟨w, w1Impl, w2Impl⟩ := gp T m V p G y I τ c1
   have st : ∀ f ∈ m.B V A, subringInProof_5 V (τ f) → ∀ γ ∈ m.Γ, subringInProof_5 V (τ (T.ρ γ f)) := fun f q o γ a => (w2Impl _ (e1 _ _ _ c1 _ (l'.adjoinLeSubmodule V a q))).2.1
-    (isFractionRingRingEquivOfRingEquivEq (T.ρ γ).toRingEquiv f ▸ (distLeAdd.T.comapIffValuation_8 w _ _).1 (cn T m V K π t p G.1 differentiableOnGtEval valuationLtOne cp A l.1 l.2.1 e w _ w1Impl (w1Impl.comapSubmodule a) f q
+    (isFractionRingRingEquivOfRingEquivEq (T.ρ γ).toRingEquiv f ▸ (distLeAdd.T.comapIffValuation_8 w _ _).1 (cn T m V K π t p G.1 differentiableOnGtEval valuationLtOne cp A l.1 l.2.1 e w _ w1Impl (w1Impl.comap a) f q
       ((w2Impl f (e1 _ _ _ c1 f q)).2.2 o)))
   have := m.haveISubgroupOf l.1
   have := Fintype.ofFinite (m.SubringAlgebraMapCondition A)

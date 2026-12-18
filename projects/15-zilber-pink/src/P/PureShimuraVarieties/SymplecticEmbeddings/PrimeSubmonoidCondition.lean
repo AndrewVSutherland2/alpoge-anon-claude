@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IsKillingLieAlgebra
 
 set_option autoImplicit false
 
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Filter Topology
 
 theorem normLeN_3 (l : ℕ) [Fact l.Prime] (n : ℕ) (hn : 0 < n) :
@@ -524,4 +524,4 @@ theorem tendstoGtProd {l : ℕ} [Fact l.Prime] {ι : Type} [Fintype ι] [Decidab
     refine hlim.congr fun k => ?_
     rw [hidImpl k]
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

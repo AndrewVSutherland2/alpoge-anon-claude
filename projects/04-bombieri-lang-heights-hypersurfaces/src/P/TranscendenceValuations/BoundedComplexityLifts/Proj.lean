@@ -89,7 +89,7 @@ theorem continuousLinearMapProj (minimalPrimesInProof : UncountableLogDetConditi
   have cs : card σ ≤ g := le_self_add.trans c
   obtain ⟨N, n, b⟩ : ∃ N, card (σ → Fin (g + 1)) ≤ N ∧ N * N + N + ((g + 1) * (g + 1) + (g + 1)) ≤ U 1 g := by
     have a0 : ∀ j, EffectiveElimination.Le j (EffectiveElimination.T 0 (U 0 g)) g := fun _ => EffectiveElimination.Le.subInProof_2 ((xBound_3 0 g).trans (EffectiveElimination.xBound_2 0 _))
-    have a1 : EffectiveElimination.Le 1 (EffectiveElimination.T 0 (U 0 g)) (g + 1) := (a0 0).add (EffectiveElimination.Le.mvPolynomialOfNat (by omega))
+    have a1 : EffectiveElimination.Le 1 (EffectiveElimination.T 0 (U 0 g)) (g + 1) := (a0 0).add (EffectiveElimination.Le.of_le_65536' (by omega))
     have a3 : EffectiveElimination.Le 3 (EffectiveElimination.T 0 (U 0 g)) ((g + 1) ^ g) := a1.pow (a0 1)
     exact ⟨(g + 1) ^ g, by rw [Fintype.card_fun, Fintype.card_fin]; exact Nat.pow_le_pow_right g.succ_pos cs,
       mulLeAdd_6 0 6 (((a3.mul a3).add (a3.mono (by omega))).add (((a1.mul a1).add (a1.mono (by omega))).mono (by omega)))⟩

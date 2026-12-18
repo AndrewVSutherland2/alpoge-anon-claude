@@ -153,7 +153,7 @@ theorem unfoldLift (hK : PrimeFinrankCondition_2) (hW : UpdateConditionValuation
     have hep : e ^ (s.p - 1) = s.v s.p := ((hC s).2.2.2 s.p ζ hl hζ).1
     have hHcpos : s.v s.p < 1 := s.lt
     have he0 : 0 < e := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 (sub_ne_zero.2 (hζ.ne_one hl.one_lt)))
-    have hValueNeZero_27 : 0 < e ^ (s.p - 1) := pow_pos he0 _
+    have argumentInProof_433 : 0 < e ^ (s.p - 1) := pow_pos he0 _
     have he1 : e < 1 := by
       by_contra h
       exact absurd hHcpos (not_lt.2 (hep ▸ one_le_pow₀ (not_lt.1 h)))
@@ -162,7 +162,7 @@ theorem unfoldLift (hK : PrimeFinrankCondition_2) (hW : UpdateConditionValuation
     have hcpos : 0 < s.v c := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hc0)
     set R := min (e ^ s.p / s.v c) (e ^ (s.p - 1))
     have hR : e ^ s.p < R := lt_min ((lt_div_iff₀ hcpos).2 (mul_lt_of_lt_one_right (pow_pos he0 _) hc1))
-      (by rw [hpp]; exact mul_lt_of_lt_one_right hValueNeZero_27 he1)
+      (by rw [hpp]; exact mul_lt_of_lt_one_right argumentInProof_433 he1)
     have hR1 : R < 1 := lt_of_le_of_lt (min_le_right _ _) (hep ▸ hHcpos)
     have houseCoeff : R * s.v c ≤ e ^ s.p := (le_div_iff₀ hcpos).1 (min_le_left _ _)
     obtain ⟨h, hh1Impl, hcaseImpl⟩ := hD E s v g T f ζ R hvImpl hT.mvPolynomialInProof_17 hf1 hζ hR

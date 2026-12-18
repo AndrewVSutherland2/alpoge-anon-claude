@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 import P.BombieriLangHeights.DivisorialModels.TprodPiTensorProduct
 
 @[expose] public section
@@ -13,30 +13,30 @@ section Value
 variable {K F : Type} [Field K] [Field F] (z : PointImpl K F)
 
 private theorem valueEqZero_2 : z.val 0 = 0 := by
-  rw [LiftLangCondition.pointEq z z.A.zero_mem]
+  rw [LiftFormValueInequality.pointEq z z.A.zero_mem]
   exact map_zero z.φ
 
 private theorem valuationEqOne : z.val 1 = 1 := by
-  rw [LiftLangCondition.pointEq z z.A.one_mem]
+  rw [LiftFormValueInequality.pointEq z z.A.one_mem]
   exact map_one z.φ
 
 private theorem addNePadicValRat {a c : K} (ha : a ∈ z.A) (hc : c ∈ z.A) : z.val (a + c) = z.val a + z.val c := by
-  rw [LiftLangCondition.pointEq z ha, LiftLangCondition.pointEq z hc, LiftLangCondition.pointEq z (z.A.add_mem ha hc)]
+  rw [LiftFormValueInequality.pointEq z ha, LiftFormValueInequality.pointEq z hc, LiftFormValueInequality.pointEq z (z.A.add_mem ha hc)]
   exact map_add z.φ ⟨a, ha⟩ ⟨c, hc⟩
 
 private theorem mapNegNegMemEq {a : K} (ha : a ∈ z.A) : z.val (-a) = -z.val a := by
-  rw [LiftLangCondition.pointEq z ha, LiftLangCondition.pointEq z (z.A.neg_mem ha)]
+  rw [LiftFormValueInequality.pointEq z ha, LiftFormValueInequality.pointEq z (z.A.neg_mem ha)]
   exact map_neg z.φ ⟨a, ha⟩
 
 private theorem prodIdentity_4 {ι : Type} [Fintype ι] (f : ι → K) (hf : ∀ i, f i ∈ z.A) :
     z.val (∏ i, f i) = ∏ i, z.val (f i) := by
   have h1 : ((∏ i, (⟨f i, hf i⟩ : z.A) : z.A) : K) = ∏ i, f i := by simp
-  rw [← h1, LiftLangCondition.pointEq z (SetLike.coe_mem _), Subtype.coe_eta, map_prod]
-  exact Finset.prod_congr rfl fun i _ => (LiftLangCondition.pointEq z (hf i)).symm
+  rw [← h1, LiftFormValueInequality.pointEq z (SetLike.coe_mem _), Subtype.coe_eta, map_prod]
+  exact Finset.prod_congr rfl fun i _ => (LiftFormValueInequality.pointEq z (hf i)).symm
 
 private theorem mulEqOne_48 {a : K} (ha : a ∈ z.A) (hai : a⁻¹ ∈ z.A) (h0 : a ≠ 0) :
     z.val a * z.val a⁻¹ = 1 := by
-  rw [← LiftLangCondition.algebraMapInProof_2 z ha hai, mul_inv_cancel₀ h0, valuationEqOne]
+  rw [← LiftFormValueInequality.algebraMapInProof_2 z ha hai, mul_inv_cancel₀ h0, valuationEqOne]
 
 end Value
 
@@ -77,9 +77,9 @@ private theorem algOfSize_38 {a : ℕ} {G : ℕ → ℕ} (hT : lamInProof a G) {
     exact h
   have hDerivativeIdentity_2 : g ≤ G g := hT.bLePow 1 g
   have hu : AlgOfSize (G^[2] g) E.y (MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) c) := by
-    have ha := (hT.algOfSizeNatAbs E (G g) _ _ h1 (LiftLangCondition.algOfSize hDerivativeIdentity_2 hτ)).1
+    have ha := (hT.algOfSizeNatAbs E (G g) _ _ h1 (LiftFormValueInequality.algOfSize hDerivativeIdentity_2 hτ)).1
     have hb := (hT.algOfSizeNatAbs E (G g) _ _ h1 hinv).1
-    have hc := LiftLangCondition.algOfSize (hT.bLePow 2 g) hτ
+    have hc := LiftFormValueInequality.algOfSize (hT.bLePow 2 g) hτ
     change AlgOfSize (G (G g)) E.y _
     fin_cases c
     · exact hc
@@ -110,7 +110,7 @@ private theorem normIdentity_42 {K F : Type} [Field K] [Field F] [NumberField F]
     have hilImpl : v (z.val x⁻¹) < 1 := by rw [hi]; exact inv_lt_one_of_one_lt₀ h
     have hf : arithmeticInProof_245 x 2 = -(x⁻¹ * x⁻¹) := by simp [arithmeticInProof_245, sq]
     have hfnImpl : v (z.val (arithmeticInProof_245 x 2)) = (v (z.val x))⁻¹ * (v (z.val x))⁻¹ := by
-      rw [hf, mapNegNegMemEq z (z.A.mul_mem hxi hxi), map_neg_eq_map, LiftLangCondition.algebraMapInProof_2 z hxi hxi, map_mul, hi]
+      rw [hf, mapNegNegMemEq z (z.A.mul_mem hxi hxi), map_neg_eq_map, LiftFormValueInequality.algebraMapInProof_2 z hxi hxi, map_mul, hi]
     refine ⟨2, ?_, by rw [hf]; exact z.A.neg_mem (z.A.mul_mem hxi hxi), by rw [hfnImpl]; positivity, ?_⟩
     · change v (z.val (1 + x⁻¹)) = 1
       rw [addNePadicValRat z z.A.one_mem hxi, valuationEqOne]
@@ -141,13 +141,13 @@ private theorem normStrictBound_11 {a : ℕ} {G : ℕ → ℕ} (hT : lamInProof 
   have hPowIdentity_283 : g ≤ G^[3] g := hT.bLePow 3 g
   have hPowEqLeRfl_8 : G g ≤ G^[3] g := hT.powBoundInProof_6 (i := 1) (by norm_num) le_rfl
   have hPowEqLeRfl_7 : G^[2] g ≤ G^[3] g := hT.powBoundInProof_6 (by norm_num) le_rfl
-  have hMulEqMapMul : ∀ l, P.x (T l) ∈ z.A := fun l => hz _ (LiftLangCondition.algOfSize hPowIdentity_283 (hP.2.2.1 (T l)))
+  have hMulEqMapMul : ∀ l, P.x (T l) ∈ z.A := fun l => hz _ (LiftFormValueInequality.algOfSize hPowIdentity_283 (hP.2.2.1 (T l)))
   have hBoundInProof_10 : ∀ l, (P.x (T l))⁻¹ ∈ z.A := fun l =>
-    hz _ (LiftLangCondition.algOfSize hPowEqLeRfl_8 (algOfSize_38 hT hF hP l 0).1)
+    hz _ (LiftFormValueInequality.algOfSize hPowEqLeRfl_8 (algOfSize_38 hT hF hP l 0).1)
   choose c hc using fun l => normIdentity_42 z v (hMulEqMapMul l) (hBoundInProof_10 l) (P.x_ne (T l))
   have heightLeFinrank := fun l => algOfSize_38 hT hF hP l (c l)
   have hMem_23 : ∀ l, MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) (c l) ∈ z.A := fun l =>
-    hz _ (LiftLangCondition.algOfSize hPowEqLeRfl_7 (heightLeFinrank l).2.1)
+    hz _ (LiftFormValueInequality.algOfSize hPowEqLeRfl_7 (heightLeFinrank l).2.1)
   have extraInProof_2 : ∀ l, (MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) (c l))⁻¹ ∈ z.A := fun l => hz _ (heightLeFinrank l).2.2
   have hu0 : ∀ l, MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) (c l) ≠ 0 := fun l h0 => by
     have h := (hc l).1
@@ -159,7 +159,7 @@ private theorem normStrictBound_11 {a : ℕ} {G : ℕ → ℕ} (hT : lamInProof 
       ∏ l, v (z.val (arithmeticInProof_245 (P.x (T l)) (c l))) := by
     rw [matrixDetEqProd_2 hD c, prodIdentity_4 z _ hfA, map_prod]
     refine Finset.prod_congr rfl fun l _ => ?_
-    rw [LiftLangCondition.algebraMapInProof_2 z (hc l).2.1 (extraInProof_2 l), map_mul]
+    rw [LiftFormValueInequality.algebraMapInProof_2 z (hc l).2.1 (extraInProof_2 l), map_mul]
     have hinv : v (z.val (MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) (c l))) *
         v (z.val (MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) (c l))⁻¹) = 1 := by
       rw [← map_mul, mulEqOne_48 z (hMem_23 l) (extraInProof_2 l) (hu0 l), map_one]
@@ -242,10 +242,10 @@ theorem hgoodProper : LiftCondition_36 := by
     by_cases hN : Place.bound (.inr v) N = 1
     ·
       obtain ⟨u₀, hF₀, hU₀, hJ₀, hMatrixDistinct_3⟩ := normStrictBound_11 hT hF hP hD z
-        (fun f hf => hz.specIdentity f (LiftLangCondition.algOfSize h3 hf)) v
+        (fun f hf => hz.specIdentity f (LiftFormValueInequality.algOfSize h3 hf)) v
       have hg₁ : g ≤ G^[2] g := hT.bLePow 2 g
-      have hSequenceIdentity : AlgOfSizeValuationSubringCondition (G^[2] g) P T e t b := ⟨LiftLangCondition.boundedDegree_9 hg₁ hP, hD, hr.trans hg₁,
-        he.trans hg₁, fun i => LiftLangCondition.algOfSize hg₁ (htS i), LiftLangCondition.algOfSize hg₁ hbSImpl, hb0Impl, hdivImpl⟩
+      have hSequenceIdentity : AlgOfSizeValuationSubringCondition (G^[2] g) P T e t b := ⟨LiftFormValueInequality.boundedDegree_9 hg₁ hP, hD, hr.trans hg₁,
+        he.trans hg₁, fun i => LiftFormValueInequality.algOfSize hg₁ (htS i), LiftFormValueInequality.algOfSize hg₁ hbSImpl, hb0Impl, hdivImpl⟩
       obtain ⟨u', hF', hU', aMemB⟩ := hR (G^[2] g) (j + 1) s N E P T e r t b u₀ hF hSequenceIdentity hF₀ hPowEqIterateAddApply_2 F z v hz hN
         (fun i => ht i) hU₀
       have hc' : normNormFinrank (Sum.inr v : Place F) (z.val ∘ u') = 0 := by
@@ -272,8 +272,8 @@ theorem hgoodProper : LiftCondition_36 := by
           linarith
     ·
       apply hfin
-      have differentiableOnEqExp := ((hL F).2.1 (.inr v) N 1).2.2.2 hN
-      have qIdentity := mul_le_mul_of_nonneg_left (hΛ.2.trans differentiableOnEqExp) he0
+      have argumentInProof_397 := ((hL F).2.1 (.inr v) N 1).2.2.2 hN
+      have qIdentity := mul_le_mul_of_nonneg_left (hΛ.2.trans argumentInProof_397) he0
       linarith
 
 end Arithmetic.TowerFactorials

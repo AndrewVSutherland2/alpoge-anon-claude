@@ -98,7 +98,7 @@ theorem yMemCone (n : ℕ) : ∀ c C : ℝ, 0 < c → ∃ B : ℝ, ∀ (I : Fins
       nlinarith [hb i hi a]
     have hlAImpl : ∀ a, Y i a = A * l a := fun a => by simp only [l]; field_simp
     have hli : l i = 1 := div_self hA0Impl.ne'
-    have hAlgebraMapNeZero : ∀ a, a ∉ I → l a = 0 := fun a ha => by simp [l, hs i a, h0 a i ha]
+    have argumentInProof_405 : ∀ a, a ∉ I → l a = 0 := fun a ha => by simp [l, hs i a, h0 a i ha]
     let z : Fin g → ℤ := fun a => ⌊ν * l a⌋
     let e : Fin g → ℝ := fun a => l a - z a / ν
     have hz : ∀ a, (z a : ℝ) = ν * (l a - e a) := fun a => by simp only [e]; field_simp; ring
@@ -117,7 +117,7 @@ theorem yMemCone (n : ℕ) : ∀ c C : ℝ, 0 < c → ∃ B : ℝ, ∀ (I : Fins
       · subst h
         simp [e, z, hli, realInProof_32.ne']
       · have : a ∉ I := fun h' => ha (Finset.mem_erase.2 ⟨h, h'⟩)
-        simp [e, z, hAlgebraMapNeZero a this]
+        simp [e, z, argumentInProof_405 a this]
     have uniformPoints : ∑ a, e a ≤ 1 := by
       have h1 : ν * ∑ a, e a ≤ g := by
         rw [Finset.mul_sum]
@@ -154,7 +154,7 @@ theorem yMemCone (n : ℕ) : ∀ c C : ℝ, 0 < c → ∃ B : ℝ, ∀ (I : Fins
         · subst h
           simp [hlAImpl b, hli]
         · have : a ∉ I := fun h' => ha (Finset.mem_erase.2 ⟨h, h'⟩)
-          simp [h0 a b this, hAlgebraMapNeZero a this]
+          simp [h0 a b this, argumentInProof_405 a this]
       · intro a ha b
         have haI := Finset.mem_of_mem_erase ha
         have h1 : A ≤ C * y a := hA2.trans (mul_le_mul_of_nonneg_left (hminImpl a haI) hC.le)

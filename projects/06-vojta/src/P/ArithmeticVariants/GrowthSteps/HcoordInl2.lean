@@ -11,7 +11,7 @@ open MvPolynomial NumberField AbcStatement Arithmetic.V.EffectiveForm
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open TrivSqZeroExt
 
-namespace NumberFieldRelativeInequalityAt_5
+namespace DualNumberEval
 
 theorem evalIdentity_257 {κ : Type} (y : κ → TrivSqZeroExt ℚ ℚ) (p : MvPolynomial κ ℤ) :
     (eval₂ (Int.castRingHom _) y p).fst = eval₂ (Int.castRingHom ℚ) (fun k => (y k).fst) p := by
@@ -94,12 +94,12 @@ theorem aevalIdentity_44 {γ ι : Type} (c : γ → ℚ) (y : ι → ℚ) (P : M
   rw [← FinsetProdPowSubTheory.pderivIdentity_5, ← FinsetProdPowSubTheory.derivationEqAeval_2]
   rfl
 
-end NumberFieldRelativeInequalityAt_5
+end DualNumberEval
 
 namespace InverseInverseMulCancelRightTheory
-open NumberFieldRelativeInequalityAt_5
+open DualNumberEval
 
-theorem hcoordInl_2 : NumberFieldRelativeInequalityAt_5 := by
+theorem hcoordInl_2 : NumberFieldEtalePointTangentFrames_5 := by
   intro σ _ _ r 𝓛 x V A γ _ 𝒮 c j ϑ hcj isIntegralInProof_181 hreg hcoord hyp i l
   classical
   set t : Fin 𝓛.s → ℚ := fun i => x (.inl (𝓛.e i))

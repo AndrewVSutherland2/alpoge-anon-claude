@@ -136,7 +136,7 @@ theorem algebraMapBound_2 {T N k z ε β ζ valuationSubringInProof_6 δ : ℝ} 
     field_simp <;> ring
   have hrhs : N * k * (β / T + 100 * ε * valuationSubringInProof_6 * √z) = N * k * β / T + 100 * N * k * ε * valuationSubringInProof_6 * √z := by
     ring
-  have memComplSingletonIff : 0 ≤ 10 * N * k * ε * valuationSubringInProof_6 * √z := by positivity
+  have argumentInProof_436 : 0 ≤ 10 * N * k * ε * valuationSubringInProof_6 * √z := by positivity
   rw [hrhs]
   linarith
 
@@ -159,7 +159,7 @@ theorem addLeLog_3 {N R T β G k ε δ : ℝ} (hN : 1 ≤ N) (hR : 1 ≤ R) (hT 
   have hValuationEqPowLtOne : N * R * T ≤ (N * R * T) ^ 12 := le_self_pow₀ hx1 (by norm_num)
   have infinitePlaceInProof_41 : 2 * (N * (R + 2)) / δ = 2 * (N * (R + 2)) * (N * T ^ 5) := by
     rw [hδ]; field_simp
-  have differentiableOnEqExp : Real.log (2 * (N * (R + 2)) / δ) ≤ 2 * (N * (R + 2)) * (N * T ^ 5) := by
+  have argumentInProof_397 : Real.log (2 * (N * (R + 2)) / δ) ≤ 2 * (N * (R + 2)) * (N * T ^ 5) := by
     rw [infinitePlaceInProof_41]
     have hpos : 0 < 2 * (N * (R + 2)) * (N * T ^ 5) := by positivity
     have := Real.log_le_sub_one_of_pos hpos
@@ -169,7 +169,7 @@ theorem addLeLog_3 {N R T β G k ε δ : ℝ} (hN : 1 ≤ N) (hR : 1 ≤ R) (hT 
     have hc : 0 ≤ N * 2000 * (N * (R + 2)) := by positivity
     calc N * 2000 * (N * (R + 2)) * Real.log (2 * (N * (R + 2)) / δ)
         ≤ N * 2000 * (N * (R + 2)) * (2 * (N * (R + 2)) * (N * T ^ 5)) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp hc
+          mul_le_mul_of_nonneg_left argumentInProof_397 hc
       _ = 4000 * N ^ 2 * T ^ 5 * (N * (R + 2)) ^ 2 := by ring
       _ ≤ 4000 * N ^ 2 * T ^ 5 * (3 * (N * R)) ^ 2 := by gcongr
       _ = 36000 * (N ^ 4 * R ^ 2 * T ^ 5) := by ring

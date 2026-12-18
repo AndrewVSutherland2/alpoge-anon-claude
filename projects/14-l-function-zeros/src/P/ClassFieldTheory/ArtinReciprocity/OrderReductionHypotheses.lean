@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -79,10 +79,10 @@ def NumberFieldIsGaloisCondition : Prop :=
 
 structure OrderReductionHypotheses : Prop where
   cardStrictBound_5 : NeZeroDirichletCharacterCondition
-  isDedekindDomainInProof : NumberFieldDifferentiableCondition_3
+  extendedRiemannHypothesis : NumberFieldDifferentiableCondition_3
   discrIdentity : NumberFieldDifferentiableCondition_2
   subringEqOver : NumberFieldDifferentiableCondition
   order : NumberFieldDifferentiableCondition_4
   modulusInProof_2 : NumberFieldIsGaloisCondition
 
-end DeductionImpl
+end ClassFieldTheory

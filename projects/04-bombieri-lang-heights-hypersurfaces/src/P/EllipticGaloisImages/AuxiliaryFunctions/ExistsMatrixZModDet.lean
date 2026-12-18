@@ -142,10 +142,10 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
     exact Int.toNat_le.mpr (by exact_mod_cast h)
   have valuationWithZero_4 : A ≤ 10 ^ 8 * p * (N₀ / 50) := by
     have hLamEqZeroLe : N₀ ≤ 50 * (N₀ / 50) + 49 := by omega
-    have memComplSingletonIff : 20 ≤ N₀ / 50 := by omega
+    have argumentInProof_436 : 20 ≤ N₀ / 50 := by omega
     calc A ≤ 4 * p * N₀ := frameInProof_4
       _ ≤ 4 * p * (50 * (N₀ / 50) + 49) := by gcongr
-      _ ≤ 10 ^ 8 * p * (N₀ / 50) := by nlinarith [Nat.mul_le_mul_left p memComplSingletonIff]
+      _ ≤ 10 ^ 8 * p * (N₀ / 50) := by nlinarith [Nat.mul_le_mul_left p argumentInProof_436]
   obtain ⟨ratFuncEqTop, S, K, r, e, n, m, R, hn, hT⟩ := H.zModIdentity_32 hF hp ht hA
   obtain ⟨G, hG, -⟩ := H.detEqMvPowerSeries ht hA
   have hPowEqMatrix : ∀ ψ : matrixZMod_2 p, ψ.det = t → ∀ (g : SL(2, ℤ)) (k : ℕ) τ,
@@ -286,7 +286,7 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
   ·
     intro ψ s hψ hs
     obtain ⟨G₂, hG₂⟩ := H.mvPowerSeriesIdentity_5 hψ s hs
-    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ)
+    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ)
     refine ⟨subringInProof_48 p, G ψ * G₂, rfl, fun x => ?_⟩
     rw [hm ψ hψ, finsuppEqE, hSLeSubmoduleCompletion, hG₂]
     congr 2

@@ -54,7 +54,7 @@ theorem matrixEqToRows (τ : Pt g) (v : subringInProof_9 g r ℝ) : (matrixInPro
 theorem matrixEqToRows_3 (τ : Pt g) (v : subringInProof_9 g r ℝ) : (matrixInProof_36 τ * matrixInProof_12 v).map im = -(τ.map im * v.toRows₂) := by
   rw [matrixEqToRows_4, ← matrixEqMul_65]; ext i j; exact zero_sub _
 
-theorem matrixIdentity_1110 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : matrixInProof_36 (rankLeMinpoly T) * matrixInProof_12 (morGt T) = zzImpl T := by
+theorem matrixIdentity_1110 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : matrixInProof_36 (rankLeMinpoly T) * matrixInProof_12 (morGt T) = zzImpl T := by
   have hu : IsUnit ((rankLeMinpoly T).map im).det := hT.2.2.det_pos.ne'.isUnit
   have h1 := matrixEqToRows (rankLeMinpoly T) (morGt T)
   have h2 := matrixEqToRows_3 (rankLeMinpoly T) (morGt T)
@@ -62,10 +62,10 @@ theorem matrixIdentity_1110 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : matrix
   conv_rhs at h2 => rw [morGt, toRows₂_fromRows, Matrix.mul_neg, neg_neg, mul_nonsing_inv_cancel_left _ _ hu]
   exact Matrix.ext fun i j => Complex.ext (congrFun (congrFun h1 i) j) (congrFun (congrFun h2 i) j)
 
-theorem addIdentity_49 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (S : Pt r) : T + distBound_6 g S = mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T + S) := by
+theorem addIdentity_49 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (S : Pt r) : T + lowerRightBlock g S = mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T + S) := by
   rw [mvPolynomialEqAeval, matrixIdentity_1110 hT, ssImpl, add_right_comm, add_sub_cancel_right]
   refine aEqB_88 fun x y => ?_
-  rw [Matrix.add_apply, show distBound_6 g S = submatrixInProof _ from rfl, submatrixIdentity_49, ← submatrixInProof, submatrixIdentity_49]
+  rw [Matrix.add_apply, show lowerRightBlock g S = submatrixInProof _ from rfl, submatrixIdentity_49, ← submatrixInProof, submatrixIdentity_49]
   rcases x with i | i <;> rcases y with j | j
   exacts [add_zero _, add_zero _, (add_zero _).trans (hT.1.apply _ _), rfl]
 
@@ -74,7 +74,7 @@ theorem isSymmInProof_28 (V Z : Matrix (Fin g) (Fin r) ℂ) : ((2 : ℂ)⁻¹ �
     add_comm]) _
 
 theorem morGtIdentity_20 {τ : Pt g} (hτ : τ ∈ pNeEval g) (v : subringInProof_9 g r ℝ) {s : Pt r} (hs : s.IsSymm) :
-    mvPolynomialEqAeval τ v s ∈ detEqUniv g r ∧ rankLeMinpoly (mvPolynomialEqAeval τ v s) = τ ∧ morGt (mvPolynomialEqAeval τ v s) = v ∧ ssImpl (mvPolynomialEqAeval τ v s) = s := by
+    mvPolynomialEqAeval τ v s ∈ upperLeftSiegelDomain g r ∧ rankLeMinpoly (mvPolynomialEqAeval τ v s) = τ ∧ morGt (mvPolynomialEqAeval τ v s) = v ∧ ssImpl (mvPolynomialEqAeval τ v s) = s := by
   have h1 : rankLeMinpoly (mvPolynomialEqAeval τ v s) = τ := (submatrixIdentity_53 _ _ _ _).1
   have h2 : zzImpl (mvPolynomialEqAeval τ v s) = matrixInProof_36 τ * matrixInProof_12 v := (submatrixIdentity_53 _ _ _ _).2.1
   have h3 : morGt (mvPolynomialEqAeval τ v s) = v := by
@@ -83,7 +83,7 @@ theorem morGtIdentity_20 {τ : Pt g} (hτ : τ ∈ pNeEval g) (v : subringInProo
   refine ⟨⟨(hτ.1.fromBlocks rfl (hs.sub (isSymmInProof_28 _ _))).submatrix _, (congrArg (· ∈ pNeEval g) h1).mpr hτ⟩, h1, h3, ?_⟩
   rw [ssImpl, h2, h3, ← submatrixIdentity_2, show submatrixIdentity_2 (mvPolynomialEqAeval τ v s) = _ from (submatrixIdentity_53 _ _ _ _).2.2, sub_add_cancel]
 
-theorem addIffPosDef {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : T ∈ pNeEval (g + r) ↔ ((ssImpl T).map im).PosDef := by
+theorem addIffPosDef {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : T ∈ pNeEval (g + r) ↔ ((ssImpl T).map im).PosDef := by
   have hY : ((rankLeMinpoly T).map im).PosDef := hT.2.2
   have e1 : T.map im = (fromBlocks ((rankLeMinpoly T).map im) ((zzImpl T).map im) ((zzImpl T).map im)ᴴ ((submatrixIdentity_2 T).map im)).submatrix
       finSumFinEquiv.symm finSumFinEquiv.symm := by
@@ -239,23 +239,23 @@ theorem denIdentity_18 (prodEqMul : CharZeroSymplecticGroupCondition) (γ : subm
     · simp [den, toBlocks₂₁, toBlocks₂₂, Matrix.mul_apply, Fin.sum_univ_add, h2, h3, h5, one_apply]
   rw [e1, submatrixInProof, det_reindex_self, det_fromBlocks_zero₂₁, det_one, mul_one]
 
-theorem mvPolynomialEqSubtype : ContinuousOn morGt (detEqUniv g r) ∧ ContinuousOn ssImpl (detEqUniv g r) := by
-  have t : Continuous fun T : detEqUniv g r => rankLeMinpoly T.1 := continuous_subtype_val.matrix_submatrix _ _
-  have z : Continuous fun T : detEqUniv g r => zzImpl T.1 := continuous_subtype_val.matrix_submatrix _ _
-  have w : Continuous fun T : detEqUniv g r => submatrixIdentity_2 T.1 := continuous_subtype_val.matrix_submatrix _ _
+theorem mvPolynomialEqSubtype : ContinuousOn morGt (upperLeftSiegelDomain g r) ∧ ContinuousOn ssImpl (upperLeftSiegelDomain g r) := by
+  have t : Continuous fun T : upperLeftSiegelDomain g r => rankLeMinpoly T.1 := continuous_subtype_val.matrix_submatrix _ _
+  have z : Continuous fun T : upperLeftSiegelDomain g r => zzImpl T.1 := continuous_subtype_val.matrix_submatrix _ _
+  have w : Continuous fun T : upperLeftSiegelDomain g r => submatrixIdentity_2 T.1 := continuous_subtype_val.matrix_submatrix _ _
   have y := t.matrix_map continuous_im
-  have y' : Continuous fun T : detEqUniv g r => ((rankLeMinpoly T.1).map im)⁻¹ := by
+  have y' : Continuous fun T : upperLeftSiegelDomain g r => ((rankLeMinpoly T.1).map im)⁻¹ := by
     simp only [Matrix.inv_def, Ring.inverse_eq_inv']
     exact (y.matrix_det.inv₀ fun T => T.2.2.2.det_pos.ne').smul y.matrix_adjugate
   have u := y'.matrix_mul (z.matrix_map continuous_im)
-  have v : Continuous fun T : detEqUniv g r => morGt T.1 := continuous_matrix fun i j => by
+  have v : Continuous fun T : upperLeftSiegelDomain g r => morGt T.1 := continuous_matrix fun i j => by
     rcases i with i | i
     · exact ((z.matrix_map continuous_re).matrix_elem i j).sub
         (((t.matrix_map continuous_re).matrix_mul u).matrix_elem i j)
     · exact (u.matrix_elem i j).neg
-  have v2 : Continuous fun T : detEqUniv g r => matrixInProof_12 (morGt T.1).toRows₂ :=
+  have v2 : Continuous fun T : upperLeftSiegelDomain g r => matrixInProof_12 (morGt T.1).toRows₂ :=
     continuous_matrix fun i j => continuous_ofReal.comp (v.matrix_elem (.inr i) j)
-  have s1 : Continuous fun T : detEqUniv g r => (matrixInProof_12 (morGt T.1).toRows₂)ᵀ * zzImpl T.1 + (zzImpl T.1)ᵀ * matrixInProof_12 (morGt T.1).toRows₂ :=
+  have s1 : Continuous fun T : upperLeftSiegelDomain g r => (matrixInProof_12 (morGt T.1).toRows₂)ᵀ * zzImpl T.1 + (zzImpl T.1)ᵀ * matrixInProof_12 (morGt T.1).toRows₂ :=
     (v2.matrix_transpose.matrix_mul z).add (z.matrix_transpose.matrix_mul v2)
   exact ⟨continuousOn_iff_continuous_restrict.2 v,
     continuousOn_iff_continuous_restrict.2 (w.add (s1.const_smul (2 : ℂ)⁻¹))⟩
@@ -279,11 +279,11 @@ theorem continuousGt_41 : Continuous fun p : Pt g × subringInProof_9 g r ℝ ×
 
 theorem morGtAddIdentity (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) : MorGtIsSymmCondition := by
   intro g r
-  have h0 : ∀ T ∈ detEqUniv g r, mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T) = T := fun T hT => by
+  have h0 : ∀ T ∈ upperLeftSiegelDomain g r, mvPolynomialEqAeval (rankLeMinpoly T) (morGt T) (ssImpl T) = T := fun T hT => by
     have := addIdentity_49 hT 0
-    rw [add_zero, distBound_6, fromBlocks_zero, reindex_apply, submatrix_zero, Pi.zero_apply, Pi.zero_apply, add_zero] at this
+    rw [add_zero, lowerRightBlock, fromBlocks_zero, reindex_apply, submatrix_zero, Pi.zero_apply, Pi.zero_apply, add_zero] at this
     exact this.symm
-  have h1 : ∀ T ∈ detEqUniv g r, (ssImpl T).IsSymm := fun T hT => (hT.1.submatrix _).add (isSymmInProof_28 _ _)
+  have h1 : ∀ T ∈ upperLeftSiegelDomain g r, (ssImpl T).IsSymm := fun T hT => (hT.1.submatrix _).add (isSymmInProof_28 _ _)
   refine ⟨fun T hT => ⟨h0 T hT, h1 T hT, addIffPosDef hT, addIdentity_49 hT⟩, fun τ hτ v s hs => ?_, denIdentity_18 prodEqMul, mvPolynomialEqSubtype.1, mvPolynomialEqSubtype.2,
     continuousGt_41, fun c hc T hT => ?_⟩
   · obtain ⟨a1, a2, a3, a4Impl⟩ := morGtIdentity_20 hτ v hs

@@ -13,12 +13,12 @@ open RadialMetricAction
 
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F}
 
-theorem supportMonomialLeDist (xEqZero : A.IsFiniteStepGenerated y) {r : ℝ} (hy : y.LowStepFtopData r) (t : ℝ≥0) :
+theorem supportMonomialLeDist (argumentInProof_444 : A.IsFiniteStepGenerated y) {r : ℝ} (hy : y.LowStepFtopData r) (t : ℝ≥0) :
     ∃ y', A.IsFiniteStepGenerated y' ∧ BinaryForms.IsIntegerStepWithin y' (⌈(t : ℝ) * r⌉₊ + 1) ∧ d.D y' ≤ t * d.D y ∧
       dist y' (t • y) ≤ 2 := by
-  obtain ⟨θ, hθ, hD⟩ := d.mulIdentity_24 (xEqZero.smul t) one_pos
+  obtain ⟨θ, hθ, hD⟩ := d.mulIdentity_24 (argumentInProof_444.smul t) one_pos
   set w := (t • y).discretize 1 θ one_pos
-  refine ⟨w.shift (-θ), ((xEqZero.smul t).inlBound θ one_pos).natAbsInProof _,
+  refine ⟨w.shift (-θ), ((argumentInProof_444.smul t).inlBound θ one_pos).natAbsInProof _,
     TransIsBigOCeilLtAddOneTheory.inlBoundOnePos (hy.smul t) hθ, ?_, ?_⟩
   · rw [TransIsBigOCeilLtAddOneTheory.natAbsIdentity_5, ← d.natAbsEqMul_2 t 0 y, L2Filtration.natAbsEqX]
     exact hD
@@ -30,22 +30,22 @@ theorem supportMonomialLeDist (xEqZero : A.IsFiniteStepGenerated y) {r : ℝ} (h
       simpa [hm, dist_comm] using L2Filtration.distLeMul (θ := θ) one_pos (t • y)
     linarith [dist_triangle (w.shift (-θ)) w (t • y)]
 
-theorem scalarColumnImageLePow {C : ℝ} (hA : d.NumberFieldAlgebraMapCondition C) {r : ℕ} (hr : 1 ≤ r) (xEqZero : A.IsFiniteStepGenerated y)
+theorem localBoxSumDefectLePow {C : ℝ} (hA : d.NumberFieldAlgebraMapCondition C) {r : ℕ} (hr : 1 ≤ r) (argumentInProof_444 : A.IsFiniteStepGenerated y)
     (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : BinaryForms.IsIntegerStepWithin y r) (hz : BinaryForms.IsIntegerStepWithin z r) (T : Finset Nat.Primes) :
-    d.D (y ⊞₂ z) + ∑ P ∈ T, A.scalarColumnImage P y z * Real.log P ≤
+    d.D (y ⊞₂ z) + ∑ P ∈ T, A.localBoxSumDefect P y z * Real.log P ≤
       d.D y + d.D z + 2 * C * (r : ℝ) ^ 2 := by
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have my := supportMonomialIff.2 hy
   have idealMvPolynomial := supportMonomialIff.2 hz
-  have box := hA.box y z 1 r one_pos hr' xEqZero subringInProof_8 my idealMvPolynomial
-  have part := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 my idealMvPolynomial).sum_le_tsum T fun P _ =>
-    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg P y z)
-  have differentiableOnEqExp : Real.log (2 * r / 1) ≤ 2 * r := by
+  have box := hA.box y z 1 r one_pos hr' argumentInProof_444 subringInProof_8 my idealMvPolynomial
+  have part := (d.summableGtLog_2 one_pos argumentInProof_444 subringInProof_8 my idealMvPolynomial).sum_le_tsum T fun P _ =>
+    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y z)
+  have argumentInProof_397 : Real.log (2 * r / 1) ≤ 2 * r := by
     rw [div_one]
     exact (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
-  have hC := mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg hA.nonneg (by linarith : (0 : ℝ) ≤ r))
+  have hC := mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg hA.nonneg (by linarith : (0 : ℝ) ≤ r))
   simp only [ArakelovDegree.primesLog] at box
-  simp only [mul_comm (A.scalarColumnImage _ y z)]
+  simp only [mul_comm (A.localBoxSumDefect _ y z)]
   linarith
 
 variable {ι : Type} (y : ι → A.M.F)
@@ -81,13 +81,13 @@ theorem existsErrSupportMonomial {C : ℝ} (hA : d.NumberFieldAlgebraMapConditio
     obtain ⟨Y, err, naturalInProof_2, hY⟩ := ih hs'
     have ly : BinaryForms.IsIntegerStepWithin (y l) ρ := (lab l).mono (le_trans (by nlinarith) hs)
     have hSupportMonomialEqMono : BinaryForms.IsIntegerStepWithin Y ρ := naturalInProof_2.mono hs'
-    refine ⟨y l ⊞₂ Y, fun P => A.scalarColumnImage P (y l) Y + err P, ?_,
-      ⟨(fin l).box hY.fin, ?_, fun P => add_nonneg (ArithmeticGaussianGeometry.scalarColumnImageNonneg P _ _) (hY.valueNonneg_13 P),
+    refine ⟨y l ⊞₂ Y, fun P => A.localBoxSumDefect P (y l) Y + err P, ?_,
+      ⟨(fin l).box hY.fin, ?_, fun P => add_nonneg (ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _) (hY.valueNonneg_13 P),
         ?_, ?_⟩⟩
     · simpa [add_mul, add_comm] using (lab l).box naturalInProof_2
     · rw [L2Filtration.addIdentity, hY.mean, Finset.sum_insert hl]
     · intro T
-      have k := scalarColumnImageLePow d hA hρ (fin l) hY.fin ly hSupportMonomialEqMono T
+      have k := localBoxSumDefectLePow d hA hρ (fin l) hY.fin ly hSupportMonomialEqMono T
       have h := hY.height T
       rw [Finset.sum_insert hl, Finset.card_insert_of_notMem hl]
       push_cast
@@ -96,14 +96,14 @@ theorem existsErrSupportMonomial {C : ℝ} (hA : d.NumberFieldAlgebraMapConditio
     · intro P W _ f a h0 hf
       simp only [Finset.sum_insert hl, Finset.card_insert_of_notMem hl]
       rw [hf]
-      have c0 := ArithmeticGaussianGeometry.scalarColumnImageNonneg P (y l) Y
+      have c0 := ArithmeticGaussianGeometry.localBoxSumDefectNonneg P (y l) Y
       have e0 := hY.valueNonneg_13 P
-      have s1 := Real.abs_le_sqrt ((d.distLeScalarColumnImage one_pos (fin l) hY.fin (supportMonomialIff.2 ly)
+      have s1 := Real.abs_le_sqrt ((d.distLeLocalBoxSumDefect one_pos (fin l) hY.fin (supportMonomialIff.2 ly)
         (supportMonomialIff.2 hSupportMonomialEqMono) P).1.trans
           (mul_le_mul_of_nonneg_left (by linarith) (by positivity) :
-            _ ≤ 8 * (ρ : ℝ) * (A.scalarColumnImage P (y l) Y + err P)))
+            _ ≤ 8 * (ρ : ℝ) * (A.localBoxSumDefect P (y l) Y + err P)))
       have s2 := Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left (by linarith) (by positivity) :
-        8 * (ρ : ℝ) * err P ≤ 8 * ρ * (A.scalarColumnImage P (y l) Y + err P))
+        8 * (ρ : ℝ) * err P ≤ 8 * ρ * (A.localBoxSumDefect P (y l) Y + err P))
       rw [abs_of_nonneg dist_nonneg] at s1
       have := mul_le_mul_of_nonneg_left s2 s.card.cast_nonneg
       push_cast

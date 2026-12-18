@@ -9,8 +9,8 @@ public import P.GaloisReductionEstimates.PrimeDigitCones.LocLocGt
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ToAlgEquivApplyToLinearEquivApplyTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ToAlgEquivApplyToLinearEquivApplyTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 theorem setoidExtIffGt {K : Type} [Field K] (W : GaussianGeometry K) {A Γ Γ' Δ : Type} (f : A → Γ) (g : A → Δ)
     (hfg : Setoid.ker f = Setoid.ker g) (φ : Γ → Γ') (hφ : Function.Injective φ) (Y : MixedSampleSpace → A) :
@@ -96,4 +96,4 @@ theorem spanIdentity_81 (hX : IsUniformLocal fun o i => X i o) {p : valuationSub
     rw [e2 i]
     simp only [AdjoinMembershipNeZeroScData.toNNRealInProof, if_neg hPs, if_pos hP2, Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ToAlgEquivApplyToLinearEquivApplyTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ToAlgEquivApplyToLinearEquivApplyTheory

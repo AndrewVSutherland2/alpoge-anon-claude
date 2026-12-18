@@ -294,8 +294,8 @@ theorem summableMvPowerSeries_2 (h1a : MvPowerSeriesCondition_2) (h1b : MvPowerS
       exact mvPowerSeriesIdentity_31 _ (u j) (sQ j) β
     have sqrtCard_3 : MvPowerSeries.coeff β (mvPowerSeries_4 (fun i => mvPowerSeries α (valuationBound_10 α u f i))) = ∑' i, R i := by
       rw [hR, mvPowerSeriesIdentity_39]
-    have rEqZero : MvPowerSeries.coeff β f = c 0 := by simp only [hc, valuationBoundEqF]
-    rw [map_add, map_sum, rEqZero, sqrtCard_3]
+    have argumentInProof_438 : MvPowerSeries.coeff β f = c 0 := by simp only [hc, valuationBoundEqF]
+    rw [map_add, map_sum, argumentInProof_438, sqrtCard_3]
     simp only [mul_add, map_add, hJNotMemA, hBj]
     have hRangeEqInfinitePlace_2 : ∑ j, ∑' i, A i j = ∑' i, ∑ j, A i j :=
       (Summable.tsum_finsetSum fun j _ => sAImpl j).symm
@@ -456,7 +456,7 @@ theorem mvPowerSeriesCoeff_7 (h1a : MvPowerSeriesCondition_2) (lamInProof_88 : M
   have hg1 : MvPowerSeries.coeff α₀ g = 1 := by
     rw [hg, map_smul, smul_eq_mul, hα₀, ← hp]
     exact inv_mul_cancel₀ hp0
-  have hValueNeZero_18 : ω none = 1 := by rw [hElim_3]; rfl
+  have argumentInProof_431 : ω none = 1 := by rw [hElim_3]; rfl
   have hOneDistinct_2 : ∀ y, ω (some y) = μ + 1 := by intro y; rw [hElim_3]; rfl
   have hordImpl : ∀ α, α ≠ α₀ → MvPowerSeries.coeff α g ≠ 0 →
       ∑ i, ω i * α₀ i < ∑ i, ω i * α i := by
@@ -465,7 +465,7 @@ theorem mvPowerSeriesCoeff_7 (h1a : MvPowerSeriesCondition_2) (lamInProof_88 : M
       intro h
       apply hα
       rw [hg, map_smul, h, smul_zero]
-    rw [Fintype.sum_option, Fintype.sum_option, hValueNeZero_18]
+    rw [Fintype.sum_option, Fintype.sum_option, argumentInProof_431]
     simp only [hOneDistinct_2, hα₀, Finsupp.single_eq_same, Finsupp.single_apply, reduceCtorEq, if_false,
       mul_zero, Finset.sum_const_zero, add_zero, one_mul]
     by_contra hle

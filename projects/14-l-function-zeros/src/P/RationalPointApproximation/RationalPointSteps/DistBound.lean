@@ -10,7 +10,7 @@ import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -76,4 +76,4 @@ theorem distBound_45 (w : PairMemDomUpperData L) {y : w.W.M.F} {R B : ℝ} (h : 
     rw [hstepImpl a]
     exact ⟨y.anti (by linarith [hhi a]), y.anti (by linarith [hlo a])⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

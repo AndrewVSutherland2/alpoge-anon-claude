@@ -2,9 +2,9 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -20,12 +20,12 @@ noncomputable def heightOneSpectrumAsIdeal_2 (N : ℕ) (K : Type*) [Field K] [Nu
     if (N : 𝓞 K) ∈ v.asIdeal then 1 - (Ideal.absNorm v.asIdeal : ℂ) ^ (-s) else 1
 
 noncomputable def mvPolynomialDiscr (hFE : NumberFieldDifferentiableCondition_2) (K : Type) [Field K] [NumberField K] (s : ℂ) : ℂ :=
-  InfinitePlaceIsDedekindDomainTheory.mvPolynomialInProof_38 hFE K s * ((|(discr K : ℝ)| : ℝ) : ℂ) ^ (-s / 2) *
+  DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE K s * ((|(discr K : ℝ)| : ℝ) : ℂ) ^ (-s / 2) *
     (Gammaℝ s)⁻¹ ^ nrRealPlaces K * (Gammaℂ s)⁻¹ ^ nrComplexPlaces K
 
 noncomputable def dslopeInProof (hFE : NumberFieldDifferentiableCondition_2) (K : Type) [Field K] [NumberField K] : ℂ → ℂ :=
   dslope (mvPolynomialDiscr hFE K) 0
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

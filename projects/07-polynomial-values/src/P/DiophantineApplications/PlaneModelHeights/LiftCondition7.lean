@@ -37,39 +37,39 @@ private theorem encardStrictBound_2 {α : Type} {T A : Set α} {c d e : ℕ} (hA
 section Growth
 variable {G : ℕ → ℕ}
 
-private theorem bStrictBound_2 (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+private theorem bStrictBound_2 (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-private theorem sLePow_3 (hG : ValuationCondition G) (i b : ℕ) : b ≤ G^[i] b := by
+private theorem sLePow_3 (hG : IsGrowthFunction G) (i b : ℕ) : b ≤ G^[i] b := by
   induction i with
   | zero => simp
   | succ i ih => rw [Function.iterate_succ_apply']; exact ih.trans (bStrictBound_2 hG _).le
 
-private theorem powBoundInProof_723 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_723 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
   calc G^[i] b ≤ G^[i] b' := (hG.1.iterate i) hb
     _ ≤ G^[d] (G^[i] b') := sLePow_3 hG d _
     _ = G^[i + d] b' := by rw [add_comm, Function.iterate_add_apply]
 
-private theorem iLePow (hG : ValuationCondition G) (i b : ℕ) : i ≤ G^[i] b := by
+private theorem iLePow (hG : IsGrowthFunction G) (i b : ℕ) : i ≤ G^[i] b := by
   induction i with
   | zero => simp
   | succ i ih =>
     rw [Function.iterate_succ_apply']
     exact Nat.succ_le_of_lt (ih.trans_lt (bStrictBound_2 hG _))
 
-private theorem subringToVal (hG : ValuationCondition G) {x i j b b' : ℕ} (h : x ≤ G^[i] b) (hij : i ≤ j)
+private theorem subringToVal (hG : IsGrowthFunction G) {x i j b b' : ℕ} (h : x ≤ G^[i] b) (hij : i ≤ j)
     (hb : b ≤ b') : x ≤ G^[j] b' :=
   h.trans (powBoundInProof_723 hG hij hb)
 
-private theorem powBoundInProof_1073 (hG : ValuationCondition G) (i b : ℕ) :
+private theorem powBoundInProof_1073 (hG : IsGrowthFunction G) (i b : ℕ) :
     (G^[i] b + 2) ^ (G^[i] b + 2) ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']; exact hG.2 _
 
-private theorem addLeMax_19 (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem addLeMax_19 (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x + y ≤ G^[max i j + 1] b := by
   have hx' := subringToVal hG hx (le_max_left i j) le_rfl
   have hy' := subringToVal hG hy (le_max_right i j) le_rfl
@@ -78,7 +78,7 @@ private theorem addLeMax_19 (hG : ValuationCondition G) {x y i j b : ℕ} (hx : 
   have : (m + 2) ^ 2 ≤ (m + 2) ^ (m + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith
 
-private theorem mulLeMax_3 (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem mulLeMax_3 (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x * y ≤ G^[max i j + 1] b := by
   have hx' := subringToVal hG hx (le_max_left i j) le_rfl
   have hy' := subringToVal hG hy (le_max_right i j) le_rfl
@@ -88,7 +88,7 @@ private theorem mulLeMax_3 (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x
   have : x * y ≤ m * m := Nat.mul_le_mul hx' hy'
   nlinarith
 
-private theorem powBoundInProof_1415 (hG : ValuationCondition G) {x i b : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
+private theorem powBoundInProof_1415 (hG : IsGrowthFunction G) {x i b : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']; exact hG.1 hx
 
 end Growth
@@ -133,7 +133,7 @@ private theorem valueNonnegValue {F K : Type} [Field F] [NumberField F] [Field K
   set u := 1 + H
   have hu : 1 ≤ u := by linarith
   have hValueNonnegIdentity_7 := valueNonneg_18 (valueImpl O 𝓑.t)
-  have hPrimrecSuccEqZero_9 := valueNonneg_18 (valueImpl O y)
+  have argumentInProof_419 := valueNonneg_18 (valueImpl O y)
   have injectiveNeSubmatrix : ht (valueImpl O 𝓑.t) ≤ a * (b + 2) * u := by
     have : 1 + H₁ + ht (valueImpl O t₀) ≤ (b + 2) * u := by nlinarith
     nlinarith
@@ -153,25 +153,25 @@ private theorem valueNonnegValue {F K : Type} [Field F] [NumberField F] [Field K
 end Arith
 
 private theorem powBoundInProof_1348 {G G' N : ℕ → ℕ} {g k g' b g₂ a γ C₂ hComputableGt_3 c₆ k₂ K₂ gb diagonalInProof_6 β : ℕ}
-    (hG : ValuationCondition G)
+    (hG : IsGrowthFunction G)
     (hL' : ∀ b, G^[99] b ≤ G' b) (hg' : G' (g + k) ≤ g') (hb : b = G g)
     (hg₂ : g₂ = 2 * b + 2 * hspanFinrank b ^ 2 + 3) (ha : a = G g₂) (hγ : γ = G b)
     (hC₂ : C₂ = a * (1 + b + a * (b + 2) + a * (1 + b + a * (b + 2)))) (hAddIdentity_58 : hComputableGt_3 = 2 * a * (1 + a))
-    (hValueNeZero_19 : c₆ = γ * a + hComputableGt_3 * a) (hk₂ : k₂ = 2 * (k + 1) * c₆ * C₂) (hK₂ : K₂ = G (g₂ + k₂))
+    (argumentInProof_432 : c₆ = γ * a + hComputableGt_3 * a) (hk₂ : k₂ = 2 * (k + 1) * c₆ * C₂) (hK₂ : K₂ = G (g₂ + k₂))
     (hgb : gb = g₂ + K₂) (hAddIdentity_14 : diagonalInProof_6 = G gb * (1 + K₂ + K₂ * C₂ + 2 * g₂ * C₂))
     (hβ : β = (8 * g₂ ^ 3 + 8) * a) :
     c₆ ≤ G' g ∧ hComputableGt_3 * (1 + a) * b ≤ G' g ∧ 2 * (k + 1) * c₆ * diagonalInProof_6 ≤ g' ∧
       1 + γ * (1 + K₂) ≤ G' (g + k) ∧
       1 + hComputableGt_3 * (1 + a + K₂) + hComputableGt_3 * (1 + a) * b ≤ G' (g + k) ∧ G gb ≤ g' ∧
       β + a + 2 * g₂ * G ((g₂ + 2) ^ 2) + G (gb + N g') ≤ G' (g + k + N g') := by
-  subst hb hg₂ ha hγ hC₂ hAddIdentity_58 hValueNeZero_19 hk₂ hK₂ hgb hAddIdentity_14 hβ
+  subst hb hg₂ ha hγ hC₂ hAddIdentity_58 argumentInProof_432 hk₂ hK₂ hgb hAddIdentity_14 hβ
   set b := G g with hb
   set g₂ := 2 * b + 2 * hspanFinrank b ^ 2 + 3 with hg₂
   set a := G g₂ with ha
   set γ := G b with hγ
   set C₂ := a * (1 + b + a * (b + 2) + a * (1 + b + a * (b + 2))) with hC₂
   set hComputableGt_3 := 2 * a * (1 + a) with hAddIdentity_58
-  set c₆ := γ * a + hComputableGt_3 * a with hValueNeZero_19
+  set c₆ := γ * a + hComputableGt_3 * a with argumentInProof_432
   set k₂ := 2 * (k + 1) * c₆ * C₂ with hk₂
   set K₂ := G (g₂ + k₂) with hK₂
   set gb := g₂ + K₂ with hgb
@@ -335,7 +335,7 @@ private theorem hPLeMatrix
     have e6 : hComputableGt_3 * a * (EsImpl + H₂ / (k₂ + 1)) ≤ c₆ * (EsImpl + H₂ / (k₂ + 1)) :=
       mul_le_mul_of_nonneg_right      hMulBound_67 hPolynomialGtAlgebraMap
     have intermediateFieldIndepConditionMap : hComputableGt_3 * (1 + a) * b * hgt ≤ hPInProof_15 * hgt := mul_le_mul_of_nonneg_right heightLe_2 hp0
-    have subNeZero : hComputableGt_3 * (1 + H₁ + (a * (1 + H₁ + EsImpl + H₂ / (k₂ + 1)) + K₂)) =
+    have argumentInProof_440 : hComputableGt_3 * (1 + H₁ + (a * (1 + H₁ + EsImpl + H₂ / (k₂ + 1)) + K₂)) =
         hComputableGt_3 * (1 + a + K₂) + hComputableGt_3 * (1 + a) * b + hComputableGt_3 * (1 + a) * b * hgt +
           hComputableGt_3 * a * (EsImpl + H₂ / (k₂ + 1)) := by rw [hAddIdentity_421]; ring
     linarith
@@ -344,7 +344,7 @@ theorem liftCondition_147 : LiftCondition_86 := by
   intro hVMemL flatAlgebraMap hpreimageSub G G' hL hunitInProof_4 dataLam argumentInProof_19 hSV hNM N Q err distCone F K _ _ _ _ P t y g k g' H E T
     hC hgen hM hdegImpl coeffInProof_61 hTsubH hg' hQ hcard hE
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hL' : ∀ b, G^[99] b ≤ G' b := hL.2
   obtain ⟨𝓑, P₁, y₁, hS₁, ht₀, hy₀⟩ := dataLam F K P t y g (height P) hC hM hdegImpl le_rfl
   have hP0 : 0 ≤ height P := heightNonneg_4 P
@@ -357,7 +357,7 @@ theorem liftCondition_147 : LiftCondition_86 := by
   set γ := G b with hγ
   set C₂ := a * (1 + b + a * (b + 2) + a * (1 + b + a * (b + 2))) with hC₂
   set hComputableGt_3 := 2 * a * (1 + a) with hAddIdentity_58
-  set c₆ := γ * a + hComputableGt_3 * a with hValueNeZero_19
+  set c₆ := γ * a + hComputableGt_3 * a with argumentInProof_432
   set k₂ := 2 * (k + 1) * c₆ * C₂ with hk₂
   set K₂ := G (g₂ + k₂) with hK₂
   set gb := g₂ + K₂ with hgb
@@ -369,7 +369,7 @@ theorem liftCondition_147 : LiftCondition_86 := by
   have hAddEqBy_31 : b ≤ g₂ := by omega
   obtain ⟨A1, heightLe_2, A2, BallEncardCondition, heightLe, BallSigCondition, BallDifferentiableOnCondition⟩ := powBoundInProof_1348 (N := N) (g' := g') hG hL' hg' hb hg₂ ha hγ
     hC₂ hAddIdentity_58
-    hValueNeZero_19 hk₂ hK₂ hgb hAddIdentity_14 hβ
+    argumentInProof_432 hk₂ hK₂ hgb hAddIdentity_14 hβ
   have hS₂ : SizedImpl 𝓑 P₁ y₁ g₂ ((b : ℝ) * (1 + height P)) := sizedInProof hS₁ hAddEqBy_31
   obtain ⟨notInPrime, hBad, primeFactorsInProof_6⟩ := notInPrimeBound hVMemL hunitInProof_4 hC hS₂ (inlCondition ht₀ hAddEqBy_31 le_rfl)
     (inlCondition hy₀ hAddEqBy_31 le_rfl) hM.transcendental ha1Impl

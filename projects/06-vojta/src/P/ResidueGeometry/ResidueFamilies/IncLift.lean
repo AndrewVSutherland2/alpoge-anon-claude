@@ -191,7 +191,7 @@ theorem submoduleMatrixLeLam (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2
     ∃ w, IsRat d w (3 * R + 3 * s.lam * s.t ^ 2) (3 * D + s.lam ^ C') ∧ dist w (projFixedByStabilizer B.X w) ≤ s.tiImpl c ∧
       radius w ≤ 3 * radius z + 2 * s.lam * √(Real.log q + Real.log q') + 20 ∧ EvalGtNcardCondition (s.tiImpl c) fun p =>
         let e := 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20
-        let u := countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
+        let u := boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
         dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e ∧ radius (polynomialIff u) ≤ e ∧ radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e := by
   obtain ⟨C₁, pre⟩ := Lift.existsSubIffIsRat hA h₀ (c + 3)
   obtain ⟨C₂, proj⟩ := bLeIsRat (n := n) hA h₀ (c + 3)
@@ -223,10 +223,10 @@ theorem submoduleMatrixLeLam (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2
     (fun i => B.g (toNNRealSubmodule i) • valueNonpos p) 6 ⊞₂ toNNRealSubmodule_3 s.subringMembership s.lam • negCoordinateFiltration (𝒮 p).W B.I) (submoduleSize_4 _).1 hPreArithmetic_2 (by linarith)
     (by linarith)
   have hLocIdentity_3 : Loc B.submoduleZMod_5 := Loc.locInProof ⟨_, dependsOnCoord q B.naturalInProof_3⟩ _
-  obtain ⟨w, submoduleCondition_67, hBoxRat_2, hBoxRat⟩ := proj 𝒮 B.submoduleZMod_5 u _ _ (fun p => countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) hLocIdentity_3 hProjSubmoduleSize
+  obtain ⟨w, submoduleCondition_67, hBoxRat_2, hBoxRat⟩ := proj 𝒮 B.submoduleZMod_5 u _ _ (fun p => boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) hLocIdentity_3 hProjSubmoduleSize
     (by linarith) (by linarith)
-  have hArithmeticIdentity_3 := isRelPrimeBind 𝒮 u _ _ (fun p => countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) hProjSubmoduleSize (by linarith) (by linarith)
-  have hSubmoduleZModIdentity_4 := isRelPrimeBind 𝒮 w _ _ (fun p => projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))) submoduleCondition_67 (by linarith) (by linarith)
+  have hArithmeticIdentity_3 := isRelPrimeBind 𝒮 u _ _ (fun p => boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) hProjSubmoduleSize (by linarith) (by linarith)
+  have hSubmoduleZModIdentity_4 := isRelPrimeBind 𝒮 w _ _ (fun p => projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))) submoduleCondition_67 (by linarith) (by linarith)
   refine ⟨(B.g 6)⁻¹ • w, (submoduleCondition_67.g hA _).mono (by linarith) (by linarith [step m]), ?_, ?_,
     ((((hPreArithmetic.depGt hProjSubmoduleSize_2).depGt hBoxRat).depGt hArithmeticIdentity_3).depGt hSubmoduleZModIdentity_4).mono (by linarith) ?_⟩
   ·

@@ -30,13 +30,13 @@ theorem StepCondition_5.mvPolynomialPolynomial_2 (C : M.SubAntiAntitoneCastSuccL
 theorem StepCondition_5.stepCondition_4 (C : M.SubAntiAntitoneCastSuccLeSuccData) {y : M.F} (hy : StepCondition_5 𝒲 y) : StepCondition_5 (C.subInProof_118 𝒲) (C.stepCondition_4 y) :=
   fun _ => ⟨_, hy _, rfl⟩
 
-def SubAntiAntitoneCastSuccLeSuccData.StepSubmoduleSystemCondition (C : M.SubAntiAntitoneCastSuccLeSuccData) (z : M.F) : Prop := ∀ j, C.c j = ⊤ ∨ C.c j = ⊥ ∨ ∃ a, C.c j = z.step a
-theorem SubAntiAntitoneCastSuccLeSuccData.StepSubmoduleSystemCondition.zModIff {C : M.SubAntiAntitoneCastSuccLeSuccData} {z : M.F} (hC : C.StepSubmoduleSystemCondition z) (c : SubmoduleSystem.ClosedImpl 𝒲) (hz : StepCondition_5 𝒲 z) (j) :
+def SubAntiAntitoneCastSuccLeSuccData.ConsistsOfSteps (C : M.SubAntiAntitoneCastSuccLeSuccData) (z : M.F) : Prop := ∀ j, C.c j = ⊤ ∨ C.c j = ⊥ ∨ ∃ a, C.c j = z.step a
+theorem SubAntiAntitoneCastSuccLeSuccData.ConsistsOfSteps.zModIff {C : M.SubAntiAntitoneCastSuccLeSuccData} {z : M.F} (hC : C.ConsistsOfSteps z) (c : SubmoduleSystem.ClosedImpl 𝒲) (hz : StepCondition_5 𝒲 z) (j) :
     C.c j ∈ 𝒲 Unit := by
   rcases hC j with e | e | ⟨a, e⟩ <;> rw [e]
   exacts [c.coneInProof_10 Unit, c.bot Unit, hz a]
 theorem existsExactsInl (T : M.F) (ϱ : ℝ≥0) {η : ℝ} (hη : 0 < η) :
-    ∃ (C : M.SubAntiAntitoneCastSuccLeSuccData) (c : Fin C.n → ℝ), C.StepSubmoduleSystemCondition T ∧ radius (C.mvPolynomialPolynomial_2 c (ϱ • T)) ≤ η := by
+    ∃ (C : M.SubAntiAntitoneCastSuccLeSuccData) (c : Fin C.n → ℝ), C.ConsistsOfSteps T ∧ radius (C.mvPolynomialPolynomial_2 c (ϱ • T)) ≤ η := by
   obtain ⟨C, c, hC, hc⟩ := stepBoundInProof_23 (ϱ • T) hη
   refine ⟨C, c, fun j => ?_, hc⟩
   rcases hC j with e | e | ⟨a, e⟩
@@ -100,7 +100,7 @@ theorem SubAntiAntitoneCastSuccLeSuccData.cardBound_206 (y : κ → M.F) (β : �
   have h₂ := mul_le_mul_of_nonneg_left (abs_le.1 hη).1 (Nat.cast_nonneg (α := ℝ) (Fintype.card ρ))
   rw [C.stepConditionIdentity_8 hm hvImpl]
   linarith
-theorem SubAntiAntitoneCastSuccLeSuccData.cardBound_218 {T : M.F} (hT : T.firstMoment = 0) (sumLeMul : ∀ a, T.rankMeasure {a} = 0) (hC : C.StepSubmoduleSystemCondition T) (y : κ → M.F)
+theorem SubAntiAntitoneCastSuccLeSuccData.cardBound_218 {T : M.F} (hT : T.firstMoment = 0) (sumLeMul : ∀ a, T.rankMeasure {a} = 0) (hC : C.ConsistsOfSteps T) (y : κ → M.F)
     (β : κ → ℝ) {L : ℝ} (hL : ∀ τ : ℝ≥0, L ≤ jd v (fun i => τ • T ⊞₂ y i) β) :
     L - Fintype.card ρ * η ≤ jd v (fun i => C.mvPolynomialPolynomial_2 l (y i)) β := by
   have h₁ : L ≤ jd v (fun i => C.stepCondition_4 (y i)) β := le_of_forall_pos_le_add fun ε hε => by

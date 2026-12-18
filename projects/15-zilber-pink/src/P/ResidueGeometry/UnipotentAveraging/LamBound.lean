@@ -136,7 +136,7 @@ theorem logDetIdentity {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (hq : 
   have hMatrixEqMul_2 : conePairing y G ≤ κ * radius G := by
     linarith [matrixLeDist G y (projFixedByStabilizer B.X y), matrixIdentity G y, matrixIdentity G (projFixedByStabilizer B.X y),
       mul_le_mul_of_nonneg_left distInProof_15 (valueNonneg G)]
-  have finsuppLeN : radius (y ⊞₂ ϱ • G) ≤ radius y + ϱ * radius G := (spanLeCard y _).trans_eq (by rw [valuationIdentity_3])
+  have finsuppLeN : radius (y ⊞₂ ϱ • G) ≤ radius y + ϱ * radius G := (radius_box_le_add y _).trans_eq (by rw [valuationIdentity_3])
   have powBoundInProof_46 := pow_le_pow_left₀ (valueNonneg _)
     (show radius z₀ ≤ radius (y ⊞₂ ϱ • G) + κ by linarith [distBound_15 z₀ (y ⊞₂ ϱ • G)]) 2
   have genBound_6 : (ϱ : ℝ) * radius g ≤ ϱ * radius G := mul_le_mul_of_nonneg_left (projBound ratFunc_6.1 ratFunc_6.2 G) realInProof_75

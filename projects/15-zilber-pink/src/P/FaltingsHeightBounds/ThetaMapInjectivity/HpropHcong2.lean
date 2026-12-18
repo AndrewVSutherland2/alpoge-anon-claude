@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition6
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFunctionDifferentiable
 
 @[expose] public section
 
@@ -41,7 +41,7 @@ private lemma mulEqOne_40 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)
     fromBlocks T (-Q) (-S) P ∈ symplecticGroup (Fin g) ℤ ∧
       τ' = matrixInProof_64 (fromBlocks T (-Q) (-S) P) τ := by
   set idealInProof_3 := P.map (Int.cast : ℤ → ℂ) with hPc
-  set AevalIdentitySubmoduleSystem := Q.map (Int.cast : ℤ → ℂ) with hQc
+  set argumentInProof_169 := Q.map (Int.cast : ℤ → ℂ) with hQc
   set Sc := S.map (Int.cast : ℤ → ℂ) with hSc
   set inrInl := T.map (Int.cast : ℤ → ℂ) with isPreconnectedInProof_12
   have hValuationEqBy : Rᵀ = Scᵀ * τ' + inrInlᵀ := by rw [hR, transpose_add, transpose_mul, hτ'.eq]
@@ -55,23 +55,23 @@ private lemma mulEqOne_40 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)
   have h2 : Rᵀ * (idealInProof_3 - Sc * τ) = 1 := by
     rw [hBS, neg_mul, neg_eq_iff_eq_neg, neg_sub] at castInProof_95
     rw [mul_sub, ← Matrix.mul_assoc, castInProof_95, sub_sub_cancel]
-  have h3 : τ' * (idealInProof_3 - Sc * τ) = inrInl * τ - AevalIdentitySubmoduleSystem := by
+  have h3 : τ' * (idealInProof_3 - Sc * τ) = inrInl * τ - argumentInProof_169 := by
     rw [mul_sub, ← Matrix.mul_assoc, eq_sub_of_add_eq castInProof_96.symm, eq_sub_of_add_eq hR.symm, sub_mul]
     abel
-  have h4 : inrInlᵀ * idealInProof_3 - Scᵀ * AevalIdentitySubmoduleSystem = 1 := by
-    calc inrInlᵀ * idealInProof_3 - Scᵀ * AevalIdentitySubmoduleSystem = Scᵀ * (inrInl * τ - AevalIdentitySubmoduleSystem) + inrInlᵀ * (idealInProof_3 - Sc * τ) := by
+  have h4 : inrInlᵀ * idealInProof_3 - Scᵀ * argumentInProof_169 = 1 := by
+    calc inrInlᵀ * idealInProof_3 - Scᵀ * argumentInProof_169 = Scᵀ * (inrInl * τ - argumentInProof_169) + inrInlᵀ * (idealInProof_3 - Sc * τ) := by
           rw [mul_sub, mul_sub, ← Matrix.mul_assoc inrInlᵀ Sc τ, h1, ← Matrix.mul_assoc]
           abel
       _ = Rᵀ * (idealInProof_3 - Sc * τ) := by rw [← h3, hValuationEqBy, add_mul, Matrix.mul_assoc]
       _ = 1 := h2
-  have h4Impl : idealInProof_3ᵀ * inrInl - AevalIdentitySubmoduleSystemᵀ * Sc = 1 := by
+  have h4Impl : idealInProof_3ᵀ * inrInl - argumentInProof_169ᵀ * Sc = 1 := by
     have := congrArg transpose h4
     rwa [transpose_sub, transpose_mul, transpose_mul, transpose_transpose, transpose_transpose,
       transpose_one] at this
-  have hsym : (idealInProof_3 - Sc * τ)ᵀ * (inrInl * τ - AevalIdentitySubmoduleSystem) = (inrInl * τ - AevalIdentitySubmoduleSystem)ᵀ * (idealInProof_3 - Sc * τ) := by
+  have hsym : (idealInProof_3 - Sc * τ)ᵀ * (inrInl * τ - argumentInProof_169) = (inrInl * τ - argumentInProof_169)ᵀ * (idealInProof_3 - Sc * τ) := by
     rw [← h3, transpose_mul, hτ'.eq, Matrix.mul_assoc]
-  have hexpImpl : (idealInProof_3 - Sc * τ)ᵀ * (inrInl * τ - AevalIdentitySubmoduleSystem) - (inrInl * τ - AevalIdentitySubmoduleSystem)ᵀ * (idealInProof_3 - Sc * τ) =
-      (AevalIdentitySubmoduleSystemᵀ * idealInProof_3 - idealInProof_3ᵀ * AevalIdentitySubmoduleSystem) + (idealInProof_3ᵀ * inrInl - AevalIdentitySubmoduleSystemᵀ * Sc - 1) * τ - τ * (inrInlᵀ * idealInProof_3 - Scᵀ * AevalIdentitySubmoduleSystem - 1) -
+  have hexpImpl : (idealInProof_3 - Sc * τ)ᵀ * (inrInl * τ - argumentInProof_169) - (inrInl * τ - argumentInProof_169)ᵀ * (idealInProof_3 - Sc * τ) =
+      (argumentInProof_169ᵀ * idealInProof_3 - idealInProof_3ᵀ * argumentInProof_169) + (idealInProof_3ᵀ * inrInl - argumentInProof_169ᵀ * Sc - 1) * τ - τ * (inrInlᵀ * idealInProof_3 - Scᵀ * argumentInProof_169 - 1) -
         τ * (Scᵀ * inrInl - inrInlᵀ * Sc) * τ := by
     rw [transpose_sub, transpose_sub, transpose_mul, transpose_mul, hτ.eq]
     noncomm_ring
@@ -237,7 +237,7 @@ private lemma aEqZero_9 {a C : ℂ} (h : ∀ t : ℂ, exp (t * a + C) = 1) : a =
   rw [exp_add, h0, mul_one, div_mul_cancel₀ _ ha, exp_pi_mul_I] at h1
   norm_num at h1
 
-private lemma addEqSub_3 (hq : MatrixIsSymmCondition) (hnz : MatrixSiegelCondition_12) {N : ℕ}
+private lemma addEqSub_3 (hq : MatrixIsSymmCondition) (hnz : ThetaVectorNeZero) {N : ℕ}
     (hN : 2 ≤ N) {τ τ' R A : Matrix (Fin g) (Fin g) ℂ} {b l : Fin g → ℂ} {c0 : ℂ}
     (hτ : SiegelImpl τ) (hτ' : SiegelImpl τ')
     (hF : ∀ z, expInProof_9 N τ' (R *ᵥ z + b) =

@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleMatrixCoreCondition
 import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleIdentity
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps
 
 namespace MvPolynomialValuationIdentity
@@ -54,4 +54,4 @@ end MvPolynomialValuationIdentity
 theorem algebraMapInProof_48 : MvPolynomialValuationIdentity := fun _ _ _ _ _ _ _ _ _ _ _ _ _ 𝒮 ρ π c t ϑ =>
   ⟨fun w l => MvPolynomialValuationIdentity.valuationIdentityIdentity_23 𝒮 π c t ϑ w l, fun w h => MvPolynomialValuationIdentity.mapZeroMapSum 𝒮 π ρ w h⟩
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

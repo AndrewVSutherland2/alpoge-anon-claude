@@ -27,7 +27,7 @@ private theorem supportLeTotalDegree {E n : Type} [CommSemiring E] [Fintype n] (
     _ = (d + 1) ^ Fintype.card n := by simp
     _ ≤ (d + 1) ^ g := Nat.pow_le_pow_right (by omega) hn
 
-theorem algOfSizeAeval {G : ℕ → ℕ} (hG : ValuationCondition G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) {E K τ : Type} [Field E] [Field K]
+theorem algOfSizeAeval {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) {E K τ : Type} [Field E] [Field K]
     [CharZero K] [Algebra E K] [Fintype τ] {y : τ → K} (hy : AlgebraicIndependent ℚ y) {d m : ℕ} (hm : m ≤ d)
     {V : Finset E} (hV : CardExceptionalCondition d V) (c : MvPolynomial (Fin m) E) (hc : c.totalDegree ≤ d)
     (hcVImpl : ∀ α, c.coeff α ∈ V) (x : Fin m → K) (hx : ∀ l, AlgOfSize d y (x l)) :
@@ -50,20 +50,20 @@ theorem algOfSizeAeval {G : ℕ → ℕ} (hG : ValuationCondition G) (hR : SizeC
   have hsupp : c.support.card ≤ (d + 1) ^ m := by
     have := supportLeTotalDegree c (g := m) (by simp) hc
     rwa [Fintype.card_coe] at this
-  have h1 : d + 1 ≤ G^[1] d := by simpa using hG.valuationStrictBound_2 d
-  have h2 : m ≤ G^[1] d := hm.trans (hG.bLePow 1 d)
-  have h3 : (d + 1) ^ m ≤ G^[2] d := hG.derivIdealSheafIterate_pow_le h1 h2
-  have h4 : m * d ≤ G^[2] d := hG.mulLeMax h2 (hG.bLePow 1 d)
-  have h5 : (d + 1) ^ m + m * d ≤ G^[3] d := hG.add_memInProof h3 h4
-  have h6Impl : 1 ≤ G^[3] d := by have := hG.addLeMax 3 d; omega
-  have h8Impl : (d + 1) ^ m + m * d + 1 ≤ G^[4] d := hG.add_memInProof h5 h6Impl
+  have h1 : d + 1 ≤ G^[1] d := by simpa using hG.lt_apply d
+  have h2 : m ≤ G^[1] d := hm.trans (hG.le_iterate 1 d)
+  have h3 : (d + 1) ^ m ≤ G^[2] d := hG.pow_le_iterate_succ h1 h2
+  have h4 : m * d ≤ G^[2] d := hG.mul_le_iterate_succ h2 (hG.le_iterate 1 d)
+  have h5 : (d + 1) ^ m + m * d ≤ G^[3] d := hG.add_le_iterate_succ h3 h4
+  have h6Impl : 1 ≤ G^[3] d := by have := hG.add_le_iterate 3 d; omega
+  have h8Impl : (d + 1) ^ m + m * d + 1 ≤ G^[4] d := hG.add_le_iterate_succ h5 h6Impl
   have h7 : 1 + m * d + c.support.card ≤ G^[4] d := by omega
   have hu : ∀ i, AlgOfSize (G^[4] d) y (u i) := by
     rintro (l | ⟨t, ht⟩)
-    · exact (hx l).mono (hG.bLePow 4 d)
+    · exact (hx l).mono (hG.le_iterate 4 d)
     · obtain ⟨H, hH, hb, hz⟩ := hV.2 t ht
       refine ⟨rename (fun _ : Unit => (none : Option τ)) H, fun h => hH ?_,
-        (hb.rename _).mono (hG.bLePow 4 d), ?_⟩
+        (hb.rename _).mono (hG.le_iterate 4 d), ?_⟩
       · exact rename_injective _ (fun a b _ => Subsingleton.elim a b) (by rw [h, map_zero])
       · rw [aeval_rename]
         have : ((fun o : Option τ => o.elim (u (Sum.inr ⟨t, ht⟩)) y) ∘ fun _ : Unit => (none : Option τ)) =
@@ -80,7 +80,7 @@ open PointCondition_3 in
 theorem valuationConditionHaveI : PointConditionCondition_12 := by
   intro G G' hJImpl hT hC S g K _ _ _ _ Ω _ _ _ _ P o ξ T hr hP ι _ W T' w hι hind hgen η y q b hMulEqLtOfLtOfLe_2 hyqImpl polynomialCondition_13 hbs hSupportMatrixEqBy_2
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G := hT.1.2.1
   haveI : CharZero S.E := charZero_of_injective_algebraMap (algebraMap S.k S.E).injective
   haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap S.E K).injective
@@ -93,31 +93,31 @@ theorem valuationConditionHaveI : PointConditionCondition_12 := by
     push_neg at h
     exact hyqImpl.lamNeZero (by ext l; simpa using h l)
   have hqW : aeval W (q b0Impl) ≠ 0 := fun h => hb0Impl (hgen.1 _ h)
-  have hValueNeZero_17 : ξ b0Impl ≠ 0 := LogForms.Point.Specialises.lamNeZero (E := S.E) hSupportMatrixEqBy_2 hP.2.1 hyqImpl hb0Impl
+  have argumentInProof_430 : ξ b0Impl ≠ 0 := LogForms.Point.Specialises.lamNeZero (E := S.E) hSupportMatrixEqBy_2 hP.2.1 hyqImpl hb0Impl
   obtain ⟨finiteIndexInProof, hAevalIffEval⟩ : ∃ finiteIndexInProof : Fin (S.r + 1) → K, finiteIndexInProof = (ξ b0Impl)⁻¹ • ξ := ⟨_, rfl⟩
   obtain ⟨η', existsCongr⟩ : ∃ η' : Fin (S.r + 1) → Ω, η' = fun l => (aeval W (q b0Impl))⁻¹ * aeval W (q l) := ⟨_, rfl⟩
   obtain ⟨y', hy'⟩ : ∃ y' : Fin (S.r + 1) → S.E, y' = fun l => (aeval w (q b0Impl))⁻¹ * aeval w (q l) := ⟨_, rfl⟩
-  have hSmulIdentity_4 : P.SrcCompatAevalIffTgtData finiteIndexInProof := hAevalIffEval ▸ hP.2.1.smul (inv_ne_zero hValueNeZero_17)
+  have hSmulIdentity_4 : P.SrcCompatAevalIffTgtData finiteIndexInProof := hAevalIffEval ▸ hP.2.1.smul (inv_ne_zero argumentInProof_430)
   have hByIdentity_492 : η.SrcCompatAevalIffTgtData η' := by
     rw [existsCongr]
     exact hMulEqLtOfLtOfLe_2.smul (inv_ne_zero hqW)
   have hyy' : y.SrcCompatAevalIffTgtData y' := by
     rw [hy']
     exact hyqImpl.smul (inv_ne_zero hb0Impl)
-  have hSmulApplyIdentity : finiteIndexInProof b0Impl = 1 := by rw [hAevalIffEval, Pi.smul_apply, smul_eq_mul, inv_mul_cancel₀ hValueNeZero_17]
+  have hSmulApplyIdentity : finiteIndexInProof b0Impl = 1 := by rw [hAevalIffEval, Pi.smul_apply, smul_eq_mul, inv_mul_cancel₀ argumentInProof_430]
   have hInvMulCancelIdentity : η' b0Impl = 1 := by rw [existsCongr]; exact inv_mul_cancel₀ hqW
   have hHyIdentity_2 : y' b0Impl = 1 := by rw [hy']; exact inv_mul_cancel₀ hb0Impl
   have hyT : AlgebraicIndependent ℚ fun t : T => ξ t := (S.algebraicIndependentIff _).1 hP.2.2.1
   have hAlgOfSizeEqBy_16 : ∀ l, AlgOfSize (G g) (fun t : T => ξ t) (finiteIndexInProof l) := by
     intro l
     have := UltrafilterTendstoTendstoCharZero.algOfSizeAeval_2 hR hyT ξ hP.2.2.2 (a := X l) (b := X b0Impl) ((boundedDegreeMvPolynomial l).mono hg1)
-      ((boundedDegreeMvPolynomial b0Impl).mono hg1) (by simpa using hValueNeZero_17)
+      ((boundedDegreeMvPolynomial b0Impl).mono hg1) (by simpa using argumentInProof_430)
     simpa [hAevalIffEval, div_eq_inv_mul] using this
   have isPreconnectedInProof_12 : Fintype.card T ≤ g := by
     rw [Fintype.card_coe]
     exact (Finset.card_le_univ T).trans (by simpa using hr)
   have hcard : Fintype.card (Fin (S.r + 1)) + Fintype.card T ≤ G g := by
-    have := hG.add_memInProof (i := 0) (b := g) (x := Fintype.card (Fin (S.r + 1))) (y := Fintype.card T)
+    have := hG.add_le_iterate_succ (i := 0) (b := g) (x := Fintype.card (Fin (S.r + 1))) (y := Fintype.card T)
       (by simpa using hr) (by simpa using isPreconnectedInProof_12)
     simpa using this
   obtain ⟨V, s, hV, -, hDegreeIdentity, hCutEqMin⟩ :=
@@ -137,12 +137,12 @@ theorem valuationConditionHaveI : PointConditionCondition_12 := by
     have := UltrafilterTendstoTendstoCharZero.algOfSizeAeval_2 hR hWT b hbs (a := X l) (b := X b0Impl) ((boundedDegreeMvPolynomial l).mono hg1)
       ((boundedDegreeMvPolynomial b0Impl).mono hg1) (by simpa using hDivNeZeroDistinct_3)
     rw [congrFun hubImpl l, Pi.smul_apply, smul_eq_mul, eq_inv_of_mul_eq_one_left hMulIdentity_276, ← div_eq_inv_mul]
-    simpa using this.mono (hG.bLePow 1 (G g))
-  have hsize := algOfSizeAeval hG hR hWT (d := G^[2] g) (hr.trans (hG.bLePow 2 g))
+    simpa using this.mono (hG.le_iterate 1 (G g))
+  have hsize := algOfSizeAeval hG hR hWT (d := G^[2] g) (hr.trans (hG.le_iterate 2 g))
     (V := V) hV c (hDegreeIdentity c hc).1 (hDegreeIdentity c hc).2 η' hAlgOfSizeEqBy_45
   have hle : G^[5] (G^[2] g) ≤ G' g := by
     rw [← Function.iterate_add_apply]
-    exact (hG.powLeJump_2 (by have := hG.addLeMax 99 g; omega)).trans (by simpa using hJImpl.2 g)
+    exact (hG.powLeJump_2 (by have := hG.add_le_iterate 99 g; omega)).trans (by simpa using hJImpl.2 g)
   have logHeightLeFinrank : ∀ {F : Type} [Field F] [Algebra S.E F] (v : ι → F) (u : F),
       aeval (fun o : Option ι => o.elim u v) (bind₁ (fun l => X none * rename some (q l)) c) =
         aeval (fun l => u * aeval v (q l)) c := by

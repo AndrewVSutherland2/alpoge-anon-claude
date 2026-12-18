@@ -7,7 +7,7 @@ public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ArtinLSeries.LocalImpl.MetricSpaceDivPowTheory
+namespace ArtinLSeries.ResidueTowers.MetricSpaceDivPowTheory
 open ArithmeticProofFramework ArithmeticProofFramework.IsCompleteCAT0
 
 variable {X : Type*} [MetricSpace X] [IsCompleteCAT0 X] [Nonempty X] {ι : Type*}
@@ -71,6 +71,6 @@ theorem distLePow_38 {𝔏 : Type} [CompleteRankLattice 𝔏] (v : GeometryPlace
   have h2 : dist (c k).shiftByNegFirstMoment cm.shiftByNegFirstMoment ≤ Real.sqrt (ρ + δ) := (L2Filtration.distBound_2 v.totalRank_eq_one _ _).trans (hc k hk)
   exact h.trans (mul_le_mul_of_nonneg_right h2 dist_nonneg)
 
-end ArtinLSeries.LocalImpl.MetricSpaceDivPowTheory
+end ArtinLSeries.ResidueTowers.MetricSpaceDivPowTheory
 
 end

@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelledTensors.RecGt
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 import P.Framework.TensorValuations.LabelledTensors.SubUnivNonempty
 import P.Framework.TensorValuations.LabelledTensors.IteEqRightSumUnivThree
 
@@ -44,8 +44,8 @@ private theorem insertBound (y : V → P) {S A : Finset V} (hS : S.Nonempty) (hS
       (forall_mem_insert ..).2 ⟨rfl, fun u hu => (hz.2 u hu o (hSA ho)).trans (hz.1 o ho)⟩
     exact fun u hu v hvImpl => (hq u hu).trans (hq v hvImpl).symm) y) h1
   rw [F.logCard_2, F.logCard_2] at h2
-  have differentiableOnEqExp : 0 < Real.log (Fintype.card Bool) := Real.log_pos (by simp)
-  refine le_of_mul_le_mul_right ?_ differentiableOnEqExp
+  have argumentInProof_397 : 0 < Real.log (Fintype.card Bool) := Real.log_pos (by simp)
+  refine le_of_mul_le_mul_right ?_ argumentInProof_397
   unfold L2Point.subInProof_111
   linarith
 
@@ -74,10 +74,10 @@ theorem mulLeAdd_17 (a b c : P) : 2 * F.g ![a, b, c] ≤ F.d a b + F.d b c + F.d
     ⟨2 ^ t - 1, by exact_mod_cast Nat.sub_add_cancel Nat.one_le_two_pow⟩
   have h : F.g ![a, b, c] * (2 * Real.log (k + 1)) ≤ (F.d a b + F.d b c + F.d c a) * Real.log (2 * k + 1) :=
     L2Point.logBound_155 F ![a, b, c] k
-  have differentiableOnEqExp : Real.log (2 * k + 1) ≤ (t + 1) * Real.log 2 := by
+  have argumentInProof_397 : Real.log (2 * k + 1) ≤ (t + 1) * Real.log 2 := by
     have := Real.log_le_log (by positivity) (show (2 * k + 1 : ℝ) ≤ 2 ^ (t + 1) by rw [pow_succ, ← hk]; linarith)
     rwa [Real.log_pow, Nat.cast_succ] at this
-  have h' := h.trans (mul_le_mul_of_nonneg_left differentiableOnEqExp hper)
+  have h' := h.trans (mul_le_mul_of_nonneg_left argumentInProof_397 hper)
   rw [hk, Real.log_pow] at h'
   refine le_of_mul_le_mul_right ?_ (Real.log_pos one_lt_two)
   linarith

@@ -73,7 +73,7 @@ theorem evalIdentity_23 (d d' : MatrixAttributeFromColsData R A ι) : (d.submodu
 
 theorem directSumSubmodulesEqEval (d : MatrixAttributeFromColsData R A ι) (d' : MatrixAttributeFromColsData R A κ) : (d.directSumSubmodules d').eval U = (d.eval U).directSum (d'.eval U) :=
   Sub.ext fun y => by
-    simp only [directSumSubmodulesIffInl, evalIffArithmeticAction, directSumSubmodules, arithmeticActionEqElim_2, arithmeticActionEqZero, zero_add, add_zero, elimIff_2]
+    simp only [directSumIffInl, evalIffArithmeticAction, directSumSubmodules, arithmeticActionEqElim_2, arithmeticActionEqZero, zero_add, add_zero, elimIff_2]
     constructor
     · rintro ⟨x, hx, ⟨hk, hk'⟩, rfl⟩
       exact ⟨⟨_, fun j => hx (.inl j), hk, rfl⟩, _, fun j => hx (.inr j), hk', rfl⟩

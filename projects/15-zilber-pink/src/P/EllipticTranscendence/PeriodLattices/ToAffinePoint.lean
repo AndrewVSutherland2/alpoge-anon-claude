@@ -11,7 +11,7 @@ open Polynomial WeierstrassCurve.Affine IsogenyEstimates.TranscendenceMethod.U
 
 noncomputable section
 
-theorem isAlgebraicPointSubmodule_2 (l : ℂ) (hl : IsAlgebraic ℚ l) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1)
+theorem isAlgebraicPointSubmodule_2 (l : ℂ) (hl : IsAlgebraic ℚ l) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1)
     (T : (weierstrassCurveSubmodule l).toAffine.Point) (n : ℕ) (hn : 0 < n) (hT : n • T = 0) (hT0Impl : T ≠ 0) :
     IsAlgebraic ℚ (pointSubmodule T) := by
   by_contra hx
@@ -30,7 +30,7 @@ theorem isAlgebraicPointSubmodule_2 (l : ℂ) (hl : IsAlgebraic ℚ l) (hAlgebra
   let u : Vˣ := ⟨⟨n, hnR⟩, ⟨_, hValuationIdentityEqInvAnti⟩, by ext; simp [hn0Impl], by ext; simp [hn0Impl]⟩
   have submoduleZMod_125 : V.valuation (n : ℂ) = 1 := V.valuation_unit u
   have hvl : V.valuation l ≤ 1 := (V.valuation_le_one_iff l).mpr hDepEqAlgebraMap
-  have h := IsogenyEstimates.C.submodulePointSubmodule ℂ V.ValueGroup V.valuation l hAlgebraMapNeZero hl1Impl T n hn hT hT0Impl
+  have h := IsogenyEstimates.C.submodulePointSubmodule ℂ V.ValueGroup V.valuation l argumentInProof_405 hl1Impl T n hn hT hT0Impl
   rw [submoduleZMod_125, one_pow, mul_one, max_eq_left hvl] at h
   exact hxV ((V.valuation_le_one_iff _).mp h)
 
@@ -150,7 +150,7 @@ theorem powIdentity_859 (P : (weierstrassCurveSubmodule l).toAffine.Point) (n : 
   | succ k ih => rw [succ_nsmul, mulEqSubringIdentity l r s m hf3Impl hd hm, ih, pow_succ]
 
 include hf3Impl hd hm in
-theorem isAlgebraicInProof_110 (hm0 : m ≠ 0) (charZeroSubEqZero : IsAlgebraic ℚ m) (hsa : IsAlgebraic ℚ s)
+theorem isAlgebraicInProof_110 (hm0 : m ≠ 0) (argumentInProof_395 : IsAlgebraic ℚ m) (hsa : IsAlgebraic ℚ s)
     (isAlgebraicInProof_152 : IsAlgebraic ℚ r)
     (x y : ℂ) (h : (weierstrassCurveSubmodule l).toAffine.Nonsingular x y)
     (hT : addOrderOf (Point.some x y h : (weierstrassCurveSubmodule l).toAffine.Point) ≠ 0) :
@@ -202,7 +202,7 @@ theorem isAlgebraicInProof_110 (hm0 : m ≠ 0) (charZeroSubEqZero : IsAlgebraic 
   have addBoundCls : t ∈ algebraicClosure ℚ ℂ := by
     rw [htu]
     have hu' := (mem u).mp hua
-    have hm' := (mem m).mp charZeroSubEqZero
+    have hm' := (mem m).mp argumentInProof_395
     exact div_mem (mul_mem hm' (add_mem (one_mem _) hu')) (sub_mem (one_mem _) hu')
   have hxa : x ∈ algebraicClosure ℚ ℂ := by
     rw [hxt]; exact add_mem (pow_mem addBoundCls 2) ((mem s).mp hsa)
@@ -226,8 +226,8 @@ theorem memIsAlgebraic : IsogenyEstimates.TranscendenceMethod.U.IsAlgebraicToAff
     (mem_algebraicClosure_iff).symm
   have detIdentity_6 : IsAlgebraic ℚ (1 : ℂ) := isAlgebraic_one
   have aevalEqZero_6 : IsAlgebraic ℚ (0 : ℂ) := isAlgebraic_zero
-  by_cases hAlgebraMapNeZero : l = 0
-  · subst hAlgebraMapNeZero
+  by_cases argumentInProof_405 : l = 0
+  · subst argumentInProof_405
     have hI : IsAlgebraic ℚ Complex.I :=
       ⟨X ^ 2 + C 1, X_pow_add_C_ne_zero (by norm_num) 1, by simp [Complex.I_sq]⟩
     exact isAlgebraicInProof_110 0 0 1 Complex.I (fun z => by simp only [arrIdentity]; ring) (by simp [arrIdentity])
@@ -237,7 +237,7 @@ theorem memIsAlgebraic : IsogenyEstimates.TranscendenceMethod.U.IsAlgebraicToAff
     exact isAlgebraicInProof_110 1 1 0 1 (fun z => by simp only [arrIdentity]; ring) (by simp only [arrIdentity]; norm_num)
       (by norm_num) one_ne_zero detIdentity_6 aevalEqZero_6 detIdentity_6 x y h hT
   have hn : 0 < addOrderOf (Point.some x y h : (weierstrassCurveSubmodule l).toAffine.Point) := Nat.pos_of_ne_zero hT
-  have hx := isAlgebraicPointSubmodule_2 l hl hAlgebraMapNeZero hl1Impl (Point.some x y h) _ hn
+  have hx := isAlgebraicPointSubmodule_2 l hl argumentInProof_405 hl1Impl (Point.some x y h) _ hn
     (addOrderOf_nsmul_eq_zero _) (by simp)
   change IsAlgebraic ℚ x at hx
   refine ⟨hx, ?_⟩

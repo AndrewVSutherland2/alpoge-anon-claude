@@ -19,7 +19,7 @@ theorem evalDistinct (dimInProof_2 : F.LieValuationPrimesCondition) {α : submod
   rw [← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq b, mulVecDotProductEq (matrixInProof_8 α *ᵥ b), mulVec_neg, matrixIdentity_62, algebraMapIdentity_14, algebraMapIdentity_14, mulVec_mulVec, mulVec_mulVec]
   exact congrArg (fun A => -(A *ᵥ b)) ((ofRealIdentity_7 _ _).symm.trans ((congrArg matrixInProof_8 (h.1 c)).trans (ofRealIdentity_7 _ _)))
 theorem cardInProof_95 (dimInProof_2 : F.LieValuationPrimesCondition) {ι : Type} [Fintype ι] {E : ι → Dt} {α : ∀ j, submoduleInProof_31 D (E j)} {β : ∀ j, submoduleInProof_31 (E j) D} {B : ℕ} (t : D.valuationPrimes U y)
-    (h : ∀ j, D.Hom (E j) (α j) ∧ IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (β j)) ∧ IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (isKillingDistinct (E j).L ℚ)⁻¹)) {n : ℕ} (hn : ∀ j, (E j).n ≤ n) (b : 0 < B)
+    (h : ∀ j, D.Hom (E j) (α j) ∧ IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (β j)) ∧ IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (killingMatrix (E j).L ℚ)⁻¹)) {n : ℕ} (hn : ∀ j, (E j).n ≤ n) (b : 0 < B)
     (l : ∀ a ∈ U, ∑ j, β j *ᵥ α j *ᵥ a = a) (H : ∀ j j' e e' (ψ : PrimrecConstCondition (E j').n (E j).n ℂ),
       (¬ ∀ a ∈ U, α j *ᵥ a = 0) → (¬ ∀ a ∈ U, α j' *ᵥ a = 0) →
       subalgebraValuationSubring (E j).L (integralBound (aevalIdentity_2 _ (U.map (α j).mulVecLin))) e → subalgebraValuationSubring (E j').L (integralBound (aevalIdentity_2 _ (U.map (α j').mulVecLin))) e' → ψ * e = ψ →
@@ -50,9 +50,9 @@ theorem cardInProof_95 (dimInProof_2 : F.LieValuationPrimesCondition) {ι : Type
     refine H j j' e e' _ (n0 j e d) (n0 j' e' d') ((t1 j e).1 u) ((t1 j' e').1 u') (by rw [Matrix.mul_assoc, g1]) fun a w => ?_
     rw [Matrix.mul_assoc _ P, g2, ← mulVec_mulVec _ _ g, ← g1, ← mulVec_mulVec _ g, mulVec_mulVec a e, v1 a w,
       mulVec_mulVec a _ P, mulVec_mulVec a g, continuousLinearMapInProof, ← (v j' e' ((t1 j' e').1 u') d').1 a w]
-  exact (((subgroupInProof_2.mul (h j).2.2).mul (subgroupInProof_2.algebraicIndependentEqZero.mul (castInProof_24 (isKillingDistinct D.L ℤ)))).evalLePow m1 maxLeMaxRightMap).le (Nat.mul_le_mul_left _ prodEqMul)
+  exact (((subgroupInProof_2.mul (h j).2.2).mul (subgroupInProof_2.algebraicIndependentEqZero.mul (castInProof_24 (killingMatrix D.L ℤ)))).evalLePow m1 maxLeMaxRightMap).le (Nat.mul_le_mul_left _ prodEqMul)
 
-theorem polynomialIdentityEqIdeal (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fd : F.RelBoundSubmoduleSubmoduleCondition_2) (f3Impl : hscalarImpl)
+theorem polynomialIdentityEqIdeal (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fd : F.RelBoundSubmoduleSubmoduleCondition_2) (f3Impl : hscalarImpl)
     (m0 : modelInProof_2) (k : K) (addBound_2 : TorsionValuationSubringCondition) (canonicalHeights_4 : TypCondition) (pc : submoduleInProof_14) (sp : MvPolynomialSubgroupCondition) (smImpl : MatrixCondition_3) (p0 : SubmoduleSubmoduleCondition_2) (t1 : LieCastCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (S : EvenAevalIdentityValuationData) :
     ExtSubalgebraCondition S := fun X ty polynomialMvPolynomial r1 pa D => by
   obtain ⟨ι, _, E, α, β, a1, a2⟩ := supIdentity X addBound_3 dimInProof_3 dimInProof_2 sp on D
@@ -60,7 +60,7 @@ theorem polynomialIdentityEqIdeal (fractionRingAlgebraMap : SubmoduleIsHomogeneo
     (a1 j).2.1 u.2
   choose c₂ u4 using fun p : ι × ι => starIdentity (D := D) pa f3Impl addBound_3 m0 k addBound_2 canonicalHeights_4 pc (a1 p.1).2.1 (u1 p.1) (u1 p.2) (primrecGtUnpair p.1) (primrecGtUnpair p.2)
   choose c₃ hNLeT_2 using fun j => existsMatrix_22 (β j)
-  choose c₄ hSupportEqSumLeCardNsmul using fun j => existsMatrix_22 (isKillingDistinct (E j).L ℚ)⁻¹
+  choose c₄ hSupportEqSumLeCardNsmul using fun j => existsMatrix_22 (killingMatrix (E j).L ℚ)⁻¹
   obtain ⟨n, hn⟩ := Finite.exists_le fun p : ι × ι => c₁ p.1 + c₂ p + c₃ p.1 + c₄ p.1 + (E p.1).n
   replace hn : ∀ j j', c₁ j + c₂ (j, j') + c₃ j + c₄ j + (E j).n ≤ n := fun j j' => hn (j, j')
   obtain ⟨e, b1Impl⟩ : PbImpl fun Z => (Z ^ (n + 1)) ^ n + n := by pb
@@ -91,10 +91,10 @@ theorem polynomialIdentityEqIdeal (fractionRingAlgebraMap : SubmoduleIsHomogeneo
     by_cases d : U = ⊥
     · exact ⟨1, Nat.one_le_pow _ _ (by positivity), one_pos, fun a => ⟨0, aevalIff_16 ▸ zero_mem U, fun x u => by
         rw [show x = 0 from d.le u, mulVec_zero, dotProduct_zero]⟩⟩
-    obtain ⟨V, V', v1, v2, v3, rfl, isDedekindDomainHeightOneSpectrum⟩ := split addBound_3 dimInProof_3 dimInProof_2 ex.1 ex.2.1 d
+    obtain ⟨V, V', v1, v2, v3, rfl, argumentInProof_181⟩ := split addBound_3 dimInProof_3 dimInProof_2 ex.1 ex.2.1 d
     obtain ⟨N, n1, n2Impl⟩ := aevalEqZero V (evalLeRange ex v1.1.1 le_sup_left) v1
-    obtain ⟨N', toNNRealSubmodule, powBoundInProof_3⟩ := ih V' isDedekindDomainHeightOneSpectrum (evalLeRange ex v2 isDedekindDomainHeightOneSpectrum.le)
-    exact ⟨N' * N, (Nat.mul_le_mul toNNRealSubmodule n1).trans (Nat.pow_le_pow_right (i := _ + 1) (by positivity) (Submodule.finrank_lt_finrank_of_lt isDedekindDomainHeightOneSpectrum)),
+    obtain ⟨N', toNNRealSubmodule, powBoundInProof_3⟩ := ih V' argumentInProof_181 (evalLeRange ex v2 argumentInProof_181.le)
+    exact ⟨N' * N, (Nat.mul_le_mul toNNRealSubmodule n1).trans (Nat.pow_le_pow_right (i := _ + 1) (by positivity) (Submodule.finrank_lt_finrank_of_lt argumentInProof_181)),
       supLeLeSupLeft (denIdentity n2Impl powBoundInProof_3.1) (mul_comm N N' ▸ denIdentity powBoundInProof_3 n2Impl.1) ((dimInProof_2 D V y).2 v1.1.1).2.1 v3⟩
   refine ⟨N, n2Impl, le_trans ?_ ((pow_le_pow_left₀ Z.cast_nonneg powMemAddSubmonoid _).trans_eq (pow_mul _ _ _).symm)⟩
   exact_mod_cast n1.trans ((Nat.pow_le_pow_right (by positivity) (U.finrank_le.trans_eq (finrank_fin_fun ℚ))).trans_eq

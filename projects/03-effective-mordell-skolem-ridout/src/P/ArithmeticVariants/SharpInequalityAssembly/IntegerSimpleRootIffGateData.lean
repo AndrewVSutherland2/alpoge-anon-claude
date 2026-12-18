@@ -8,11 +8,11 @@ open Arithmetic.V.EffectiveForm
 structure BGtHeightRootFramesData : Prop where
   bGt : MonotoneConditionCondition
   height : IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition
-  root : IntermediateFieldSubmoduleMatrixData LangImpl.NumberFieldPolynomialCondition
+  root : IntermediateFieldSubmoduleMatrixData PairHeightBounds.NumberFieldPolynomialCondition
   kernel : IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10
   inverse : IntermediateFieldSubmoduleMatrixData PolynomialMvPolynomialCondition_3
-  parameters : LangCondition_4
-  factor : LangCondition_5
+  parameters : BoundedAlgebraicRelation
+  factor : FactorHeightBound
   generator : ArithmeticCondition_10
   model : ArithmeticCondition_21
 
@@ -32,8 +32,8 @@ structure LinearRelationZerosFramesData : Prop where
 
 structure IntegerSimpleRootIffGateData : Prop where
   tangent : IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_9
-  next : CutOutInWeightLangCondition
-  framesInProof_3 : LangRelativeFormCondition
+  next : EliminationStepOfExchange
+  framesInProof_3 : ZeroDimHeightBound
   liftCondition_34 : VariantsCondition
   mvPolynomialInProof_4 : TowerConditionCondition
   submoduleLeSum : NumberFieldMvPolynomialCondition_61
@@ -55,7 +55,7 @@ theorem generatorBGt : IsHomogeneousGenCondition_2 a (existsLogCard a 3) :=
     (s.factor a _ _ (bGtPowLePowRight (i := 1) s.bGt) (bGtSuccPos s a s.root 0) (bGtSuccPos s a s.height 0))
 
 theorem arithmeticInProof_32 (lift : EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.CharZeroPointCondition) (free : MvPolynomialPolynomialRootClsData.CharZeroIntermediateFieldCondition_8)
-    (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition) : ChainLiftValidData (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a) := fun _ h =>
+    (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition) : HoldsAbove (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a) := fun _ h =>
   s.model lift free covers a _ _ (stepEqTop_2 s.bGt h) (bGtSuccPos s a s.height 2) (parametersBGt s a 1)
     (generatorBGt s a) (bGtSuccPos s a s.inverse 2)
 
@@ -70,7 +70,7 @@ theorem powGt_62 (t : LinearRelationZerosFramesData) (lift : EffectiveLogDerivat
     (t.witness place mulIdentity_31 ext a _ _ (bGtPowLePowRight (i := 1) s.bGt)
       (t.degree t.linear minpoly a _ _ (bGtPowLePowRight (i := 0) s.bGt))) explicitConstantsForm.1 explicitConstantsForm.2
 
-theorem framesBGt (u : IntegerSimpleRootIffGateData) (cut : PrimeCharPCondition.CutOutInWeightImpl) (idealNeZero : UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition.FinitePlacePrimesCondition)
+theorem framesBGt (u : IntegerSimpleRootIffGateData) (cut : PrimeCharPCondition.JacobianExchange) (idealNeZero : UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition.FinitePlacePrimesCondition)
     (rankOne : UltrafilterLogDerivatives.mvPolynomialMatrix.AbsoluteValueMatrixCondition_2) (le : CharZeroCondition.NumberFieldInfinitePlaceCondition_2) (gate : ∀ a, NumberFieldCardCondition a (existsLogCard a 9))
     (normal : ∀ a, NumberFieldCardCondition_3 a (existsLogCard a 9) fun g => 2 ^ existsLogCard a 9 g) : TowerCondition_6 ∧ TowerCondition_8 :=
   have frames := u.frames s.bGt le s.height u.tangent (u.mvPolynomialInProof_4 idealNeZero rankOne) u.submoduleLeSum u.addLtCard fun a =>

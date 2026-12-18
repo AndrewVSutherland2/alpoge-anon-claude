@@ -90,7 +90,7 @@ theorem powEqMax {l μ : ℝ} (hl : l ∈ Icc (1 : ℝ) p) (hμ : μ ∈ Ico (1 
   · rw [← logbPrimeIdentity_2 (one_pos.trans_le hμ.1) hl₀.le,
       logbPrimeIdentity hl₀ (by nlinarith [hμ.1, hl.2]) (by nlinarith), max_eq_right (sub_nonpos.2 hlt.le)]
     ring
-theorem constInProof_14 {l : ℝ≥0} (hl : (l : ℝ) ∈ Icc (1 : ℝ) p) : (const (p := p) l).measureLogbPrime m =
+theorem constInProof_14 {l : ℝ≥0} (hl : (l : ℝ) ∈ Icc (1 : ℝ) p) : (const (p := p) l).roundingDeviationSq m =
     (p + 1) ^ 2 / 2 * m.real univ * l ^ 2 - 2 * (p + 1) * p * (wt m).real univ * l + 2 * p ^ 2 * ∫ a, a ∂wt m -
       2 * (p + 1) * (p - 1) * ∫ a, max (a - l) 0 ∂wt m := by
   have := isFiniteMeasureInProof_3 h
@@ -99,7 +99,7 @@ theorem constInProof_14 {l : ℝ≥0} (hl : (l : ℝ) ∈ Icc (1 : ℝ) p) : (co
   have i₃ : Integrable (fun a : ℝ => max (a - l) 0) (wt m) :=
     (i₂.sub (integrable_const _)).sup (integrable_const 0)
   have e : ∫ a, ((p + 1) ^ 2 / 2 * l ^ 2 * a⁻¹ - 2 * (p + 1) * p * l + 2 * p ^ 2 * a -
-      2 * (p + 1) * (p - 1) * max (a - l) 0 : ℝ) ∂wt m = (const (p := p) l).measureLogbPrime m := by
+      2 * (p + 1) * (p - 1) * max (a - l) 0 : ℝ) ∂wt m = (const (p := p) l).roundingDeviationSq m := by
     rw [integralIdentity_25 h, primeMeasurable]
     refine integral_congr_ae ((show ∀ᵐ a ∂m, a ∈ Ico (1 : ℝ) p from h).mono fun a ha => ?_)
     have ha₀ : a ≠ 0 := (one_pos.trans_le ha.1).ne'
@@ -114,7 +114,7 @@ theorem constInProof_14 {l : ℝ≥0} (hl : (l : ℝ) ∈ Icc (1 : ℝ) p) : (co
     ((i₁.const_mul _).sub (integrable_const _)).add (i₂.const_mul _), i₃.const_mul _]
 
 include h'
-variable (e : ∀ l : ℝ≥0, 0 < l → (const (p := p) l).measureLogbPrime m = (const (p := p) l).measureLogbPrime m')
+variable (e : ∀ l : ℝ≥0, 0 < l → (const (p := p) l).roundingDeviationSq m = (const (p := p) l).roundingDeviationSq m')
 include e
 theorem realIdentity_9 {b : ℝ} (hb : b ∈ Icc (1 : ℝ) p) : (wt m).real (Ici b) =
     (wt m').real (Ici b) + (p + 1) * (m.real univ - m'.real univ) / (2 * (p - 1)) * (p - b) := by
@@ -153,14 +153,14 @@ theorem mIdentity_31 (hle : m'.real univ ≤ m.real univ) : m = m' := by
   have hν := volumeIdentity_9 (pStrictBound (p := p)).le (icoEqZero_2 h) (icoEqZero_2 h') c fun b hb => hc ▸ realIdentity_9 h h' e hb
   have hL : volume.restrict (Ico (1 : ℝ) p) (Ico 1 (p : ℝ))ᶜ = 0 := by
     rw [Measure.restrict_apply measurableSet_Ico.compl, compl_inter_self, measure_empty]
-  have differentiableOnEqExp : ∫ a in Ico (1 : ℝ) p, a⁻¹ = Real.log p := by
+  have argumentInProof_397 : ∫ a in Ico (1 : ℝ) p, a⁻¹ = Real.log p := by
     rw [integral_Ico_eq_integral_Ioc, ← intervalIntegral.integral_of_le pStrictBound.le, integral_inv, div_one]
     rw [uIcc_of_le pStrictBound.le]
     exact fun h₀ => zero_lt_one.not_ge h₀.1
   have hΔ : m.real univ = m'.real univ + c * Real.log p := by
     rw [← integralEqReal h, hν,
       integral_add_measure (integrableGt_10 (icoEqZero_2 h')) (integrableGt_10 hL).smul_measure_nnreal, integralEqReal h',
-      integral_smul_nnreal_measure, differentiableOnEqExp, NNReal.smul_def, smul_eq_mul]
+      integral_smul_nnreal_measure, argumentInProof_397, NNReal.smul_def, smul_eq_mul]
   have hlt := Real.lt_log_one_add_of_pos hp
   rw [add_sub_cancel, div_lt_iff₀ (by linarith)] at hlt
   have hc₀ : c = 0 := by

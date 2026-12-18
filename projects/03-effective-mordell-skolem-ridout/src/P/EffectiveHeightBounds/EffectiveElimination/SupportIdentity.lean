@@ -34,8 +34,8 @@ private theorem idealEqFoldr (hcompleteInProof : AevalIdentityCondition_4) {n : 
       f ∈ Ideal.ofList (l.map (othersInProof_2.aevalIdentity_20 n)) →
       ∃ cs : List othersInProof_2, cs.length = l.length ∧ (othersInProof_2.foldrInProof (cs.zip l)).aevalIdentity_20 n = f
   | [], f, hf => by
-    have rEqZero : f = 0 := by simpa [Ideal.ofList] using hf
-    exact ⟨[], rfl, by simp [rEqZero, othersInProof_2.foldrInProof, othersInProof_2.aevalIdentity_20]⟩
+    have argumentInProof_438 : f = 0 := by simpa [Ideal.ofList] using hf
+    exact ⟨[], rfl, by simp [argumentInProof_438, othersInProof_2.foldrInProof, othersInProof_2.aevalIdentity_20]⟩
   | a :: l, f, hf => by
     have hsetImpl : {x | x ∈ (a :: l).map (othersInProof_2.aevalIdentity_20 n)} =
         insert (a.aevalIdentity_20 n) {x | x ∈ l.map (othersInProof_2.aevalIdentity_20 n)} := by

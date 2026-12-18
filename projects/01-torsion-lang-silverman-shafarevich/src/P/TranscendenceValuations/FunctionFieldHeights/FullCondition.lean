@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.FunctionFieldHeights.RelfinrankIdentity
-import P.TranscendenceValuations.FunctionFieldHeights.TowerConstants
+import P.TranscendenceValuations.FunctionFieldHeights.BackwardOrbitReduction
 import P.TranscendenceValuations.FunctionFieldHeights.ValuationSubringSubalgebraCondition
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -11,10 +11,10 @@ noncomputable section
 def IsAlgClosedTowerConstantsCondition_2 : Prop := ∀ (S : EvenAevalIdentityValuationData AlgebraicClosureCarrier) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω] (T : SubringAppAlgCoeMkData S Ω),
   (∀ β, CompletionCondition {u | ¬ T.SubmoduleLiftCondition u β}) ∨ ∃ s E m β, T.IntermediateFieldLargePosCoeMkData s E m β
 def IsAlgClosedTowerConstantsCondition : Prop := ∀ t, ∃ C : ℕ, ∀ (S : EvenAevalIdentityValuationData AlgebraicClosureCarrier) (x) (σ : UltrafilterTendstoAtTopRepData) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω]
-  (T : TowerConstantsImpl S x σ Ω), S.OverValuationCondition_2 x → T.t = t → ∀ (u n : ℕ) (ι : Type) [Fintype ι] (a : ι → Ω), (∀ i, a i ∈ T.A u n) →
+  (T : BackwardOrbitReduction S x σ Ω), S.OverValuationCondition_2 x → T.t = t → ∀ (u n : ℕ) (ι : Type) [Fintype ι] (a : ι → Ω), (∀ i, a i ∈ T.A u n) →
     σ.gam (T.e.val ∘ a) ≤ C * n * σ.gam (T.e.val ∘ T.w u)
 def ValuationAlgebraMapNatTraceDualData : Prop := ∀ (S : EvenAevalIdentityValuationData AlgebraicClosureCarrier) (x) (σ : UltrafilterTendstoAtTopRepData) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω]
-  (T : TowerConstantsImpl S x σ Ω), S.OverValuationCondition_2 x → (∀ β, CompletionCondition {u | ¬ T.SubmoduleLiftCondition u β}) → ∀ (l : ℕ) (ε : ℝ≥0∞), ε ≠ 0 →
+  (T : BackwardOrbitReduction S x σ Ω), S.OverValuationCondition_2 x → (∀ β, CompletionCondition {u | ¬ T.SubmoduleLiftCondition u β}) → ∀ (l : ℕ) (ε : ℝ≥0∞), ε ≠ 0 →
     CompletionCondition {u | ¬ σ.finiteDimensionalNeIsIntegral.mass {q | ∃ τ : Ω ≃ₐ[AlgebraicClosureCarrier] Ω, (∀ a ∈ T.polynomialMvPolynomial_6 u, τ a = a) ∧ ∃ a ∈ totalDegreeEqAeval (τ ∘ T.w (u + l)),
       T.e.val a ∉ σ.finiteDimensionalNeIsIntegral.subfieldInProof_2 q} ≤ ε * σ.gam (T.e.val ∘ T.w u)}
 def IsHomogeneousAevalCondition_3 : Prop := ∀ (S : EvenAevalIdentityValuationData AlgebraicClosureCarrier) (x) (D), S.OverValuationCondition_2 x → S.IsPrimeTrdegCondition D → Hom D → ¬ S.PushLamCondition D → ∃ (i₁ : ℕ) (c : ℝ≥0∞), c ≠ 0 ∧
@@ -48,10 +48,10 @@ def FullCondition_8 : Prop := ArithmeticUnivCondition → IsHomogeneousAevalCond
 def FullCondition_9 : Prop := ArithmeticUnivCondition → IsAlgClosedTowerConstantsCondition_2 → ValuationAlgebraMapNatTraceDualData → IsHomogeneousAevalCondition_3 → IsAlgClosedToNatCondition
 def FullCondition_7 : Prop := IsAlgClosedLamCondition_3 → KillingFormToSubmoduleCondition
 def FullCondition_10 : Prop := IsAlgClosedTowerConstantsCondition_2 → ValuationAlgebraMapNatTraceDualData → IsAlgClosedToNatCondition → KillingFormToSubmoduleCondition → IntermediateFieldFiniteDimensional_16 → ∀ S : EvenAevalIdentityValuationData AlgebraicClosureCarrier, S.IsHomogeneousEvalCondition_2
-def FullCondition_4 : Prop := (∀ S : EvenAevalIdentityValuationData AlgebraicClosureCarrier, S.IsHomogeneousEvalCondition_2) → FullImpl
+def FullCondition_4 : Prop := (∀ S : EvenAevalIdentityValuationData AlgebraicClosureCarrier, S.IsHomogeneousEvalCondition_2) → DynamicalMordellLang
 
 theorem fullInProof_2 (hV : ArithmeticUnivCondition) (c : IsAlgClosedTowerConstantsCondition_2) (s : ValuationSubringSubalgebraCondition) (a : FullConditionCondition_6) (p : FullConditionCondition_7) (w : FullCondition_8) (x : FullCondition_9) (z : IsAlgClosedLamCondition_3)
-    (r : FullCondition_7) (l : IntermediateFieldFiniteDimensional_16) (t : FullCondition_10) (f : FullCondition_4) : FullImpl :=
+    (r : FullCondition_7) (l : IntermediateFieldFiniteDimensional_16) (t : FullCondition_10) (f : FullCondition_4) : DynamicalMordellLang :=
   f (t c (p hV (a hV) s) (x hV c (p hV (a hV) s) (w hV)) (r z) l)
 
 end

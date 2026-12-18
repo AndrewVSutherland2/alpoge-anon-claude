@@ -122,7 +122,7 @@ theorem ncardLeLog_2 (hD : NcardLogCondition_2) (θ : ℝ) (hθ : 0 < θ) (hIcoM
     lt_of_lt_of_le (by positivity) (powLeFilterEmbedding hAN hCNImpl y hy)
   have hMap_2 := finiteToSetBiUnion _ _ hθ hx2 hExpIdentity_7
   have hF1Impl := finiteToSetBiUnion _ _ hθ hx1 hNormEqLtOfLeOfLt_3
-  have differentiableOnEqExp : 0 ≤ Real.log N := Real.log_natCast_nonneg N
+  have argumentInProof_397 : 0 ≤ Real.log N := Real.log_natCast_nonneg N
   refine ⟨hMap_2.image2 _ hF1Impl, ?_⟩
   have hcard : (imageEmbeddingFilterEmbedding θ A B C w a b c).ncard ≤
       (sizesInProof (imageEmbedding w A C) (filterEmbedding w A C) θ (w.embedding (a * c))).ncard *

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.BinaryFormValueBounds.LogCondition
+import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamE
 
 section
 

@@ -3,13 +3,13 @@ import P.CurvesOverFunctionFields.PluriformReduction.Done
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module
 open scoped NNReal Classical
 
 open VertexZpowNeZeroTheory in
-theorem groundVariants : GroundImpl → ValuationSubringOverCondition_2 → GenusConditionEtaleCoordinates_2 → VariantsImpl.GenusConditionCondition_8 := by
+theorem groundVariants : ReductionFoundations → ValuationSubringOverCondition_2 → GenusConditionEtaleCoordinates_2 → DifferentialDegreeFormula.GenusConditionCondition_8 := by
   intro G K N L Ω F _ _ _ _ _ _ t ht hg C
   have W := (VertexZpowNeZeroTheory.done G K).1
   have isHomogeneousIdentity := fun γ : Ω ≃ₐ[C.N.1] Ω => (W.redInProof_7 Ω F C.X ⟨C.ρ γ, γ.toRingEquiv, C.heightConjectureIffRoot γ⟩ (C.fix γ)).2
@@ -21,4 +21,4 @@ theorem groundVariants : GroundImpl → ValuationSubringOverCondition_2 → Genu
       fun j => he ▸ Submodule.subset_span ⟨j, rfl⟩⟩
   simp only [map_sum, Algebra.smul_def, map_mul, C.heightConjectureIffRoot, inv]
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

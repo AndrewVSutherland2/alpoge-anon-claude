@@ -224,7 +224,7 @@ theorem powLeLog_36 {e : ℕ} (he : 1 ≤ e) (r : Fin e → ℂ) (f : ℤ[X]) (h
 theorem minpolyNeZero {α β : ℂ} (hα0 : α ≠ 0) (hnr : ∀ m : ℕ, 0 < m → α ^ m ≠ 1)
     (hint : IsIntegral ℚ α) (hβ : minpoly ℚ β = minpoly ℚ α) {q : ℕ} (hq : 2 ≤ q)
     (aevalInProof_94 : aeval (β ^ q) (minpoly ℚ α) = 0) : False := by
-  have rEqZero : minpoly ℚ α ≠ 0 := minpoly.ne_zero hint
+  have argumentInProof_438 : minpoly ℚ α ≠ 0 := minpoly.ne_zero hint
   have hdvd : minpoly ℚ α ∣ expand ℚ q (minpoly ℚ α) := by
     have h := minpoly.dvd ℚ β (p := expand ℚ q (minpoly ℚ α)) (by rw [expand_aeval]; exact aevalInProof_94)
     rwa [hβ] at h
@@ -239,7 +239,7 @@ theorem minpolyNeZero {α β : ℂ} (hα0 : α ≠ 0) (hnr : ∀ m : ℕ, 0 < m 
     | succ k ih => rw [pow_succ, pow_mul]; exact hstepImpl _ ih
   have := ((minpoly ℚ α).rootSet_finite ℂ).to_subtype
   obtain ⟨a, b, hab, heq⟩ := Finite.exists_ne_map_eq_of_infinite
-    (fun m : ℕ => (⟨α ^ (q ^ m), mem_rootSet.mpr ⟨rEqZero, hallImpl m⟩⟩ : (minpoly ℚ α).rootSet ℂ))
+    (fun m : ℕ => (⟨α ^ (q ^ m), mem_rootSet.mpr ⟨argumentInProof_438, hallImpl m⟩⟩ : (minpoly ℚ α).rootSet ℂ))
   have heq' : α ^ (q ^ a) = α ^ (q ^ b) := congrArg Subtype.val heq
   have key : ∀ a b : ℕ, a < b → α ^ (q ^ a) = α ^ (q ^ b) → False := by
     intro a b hlt he
@@ -306,13 +306,13 @@ theorem heightBound_16 (K : Type*) [Field K] [NumberField K] (x : K) :
   linarith
 
 theorem minpolyLeAffineHeight (α : ℂ) (hα0 : α ≠ 0) (hα : IsAlgebraic ℚ α) (hnr : ∀ m : ℕ, 0 < m → α ^ m ≠ 1) :
-    1 / (50 * ((minpoly ℚ α).natDegree : ℝ) ^ 3) ≤ IsogenyEstimates.affineHeightImpl α := by
+    1 / (50 * ((minpoly ℚ α).natDegree : ℝ) ^ 3) ≤ IsogenyEstimates.absoluteLogHeight α := by
   have hint : IsIntegral ℚ α := hα.isIntegral
   have hfd : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional hint
   have hnfImpl : NumberField ℚ⟮α⟯ := {}
   have he : 1 ≤ (minpoly ℚ α).natDegree := minpoly.natDegree_pos hint
   have hfin : Module.finrank ℚ ℚ⟮α⟯ = (minpoly ℚ α).natDegree := IntermediateField.adjoin.finrank hint
-  have hh : IsogenyEstimates.affineHeightImpl α = Height.logHeight₁ (AdjoinSimple.gen ℚ α) /
+  have hh : IsogenyEstimates.absoluteLogHeight α = Height.logHeight₁ (AdjoinSimple.gen ℚ α) /
       ((minpoly ℚ α).natDegree : ℝ) := by
     show NumberField.absLogHeight₁ α = _
     unfold NumberField.absLogHeight₁ NumberField.absMulHeight₁
@@ -335,13 +335,13 @@ theorem minpolyLeAffineHeight (α : ℂ) (hα0 : α ≠ 0) (hα : IsAlgebraic �
       apply hIsIntegral
       rw [← hIsIntegralIff]
       simpa [hn1] using hIsIntegralEqBy_2
-    have differentiableOnEqExp : Real.log 2 ≤ Height.logHeight₁ (AdjoinSimple.gen ℚ α) := by
+    have argumentInProof_397 : Real.log 2 ≤ Height.logHeight₁ (AdjoinSimple.gen ℚ α) := by
       rw [Height.logHeight₁_eq_log_mulHeight₁]
       exact Real.log_le_log (by norm_num) (le_trans (by exact_mod_cast hn2) hnle)
     rw [hh, div_le_div_iff₀ (by positivity) hEPos]
     have h3 : ((minpoly ℚ α).natDegree : ℝ) ≤ ((minpoly ℚ α).natDegree : ℝ) ^ 3 :=
       le_self_pow₀ heImpl (by norm_num)
-    have h4 := mul_le_mul_of_nonneg_right differentiableOnEqExp (by positivity :
+    have h4 := mul_le_mul_of_nonneg_right argumentInProof_397 (by positivity :
       (0 : ℝ) ≤ 50 * ((minpoly ℚ α).natDegree : ℝ) ^   3)
     nlinarith [Real.log_two_gt_d9]
   set e := (minpoly ℚ α).natDegree with measurableEquivPiFinSuccAbove
@@ -415,7 +415,7 @@ theorem minpolyLeAffineHeight (α : ℂ) (hα0 : α ≠ 0) (hα : IsAlgebraic �
         (by rw [hMinpolyIdentity_37]) (hr0 j) hab
       rw [hinj hij]
   have hkeyImpl := powLeLog_36 he r (minpoly ℤ α) hMinpolyIdentity_35 hMinpolyIdentity_11 hinj oneLeExpExp hpowImpl hdist
-  have differentiableOnEqExp : ∑ i, Real.log (max 1 ‖r i‖) ≤ Height.logHeight₁ (AdjoinSimple.gen ℚ α) := by
+  have argumentInProof_397 : ∑ i, Real.log (max 1 ‖r i‖) ≤ Height.logHeight₁ (AdjoinSimple.gen ℚ α) := by
     have h := heightBound_16 ℚ⟮α⟯ (AdjoinSimple.gen ℚ α)
     rw [← Equiv.sum_comp τ (fun σ => Real.log (max 1 ‖σ (AdjoinSimple.gen ℚ α)‖))] at h
     exact h
@@ -423,12 +423,12 @@ theorem minpolyLeAffineHeight (α : ℂ) (hα0 : α ≠ 0) (hα : IsAlgebraic �
   have h5 : 1 / (50 * (e : ℝ) ^ 3) * (e : ℝ) = 1 / (50 * (e : ℝ) ^ 2) := by
     field_simp
   rw [h5]
-  exact hkeyImpl.trans differentiableOnEqExp
+  exact hkeyImpl.trans argumentInProof_397
 
 end UnlikelyIntersections.HeightInequalities.FilterLtEqIoiVandermondeTransposeTheory
 
 namespace UnlikelyIntersections.HeightInequalities
 
-theorem coefficientNormInProof_2 : UnlikelyIntersections.HeightInequalities.coefficientNormImpl := fun α hα0 hα hnr => FilterLtEqIoiVandermondeTransposeTheory.minpolyLeAffineHeight α hα0 hα hnr
+theorem coefficientNormInProof_2 : UnlikelyIntersections.HeightInequalities.NonTorsionHeightLowerBound := fun α hα0 hα hnr => FilterLtEqIoiVandermondeTransposeTheory.minpolyLeAffineHeight α hα0 hα hnr
 
 end UnlikelyIntersections.HeightInequalities

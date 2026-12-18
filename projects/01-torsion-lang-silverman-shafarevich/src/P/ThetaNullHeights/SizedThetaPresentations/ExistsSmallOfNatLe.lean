@@ -84,39 +84,39 @@ theorem keyMvPolynomial_10 (hN : N ≠ 0) : MvPolynomialAevalCondition_41 N (sub
 
 end Away
 
-theorem addLePow_148 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b g : ℕ} (h : g ≤ G^[i] b) :
+theorem addLePow_148 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b g : ℕ} (h : g ≤ G^[i] b) :
     2 * g * (g + 1) ≤ G^[i + 2] b := by
   have h₁ : g + 1 ≤ G^[i + 1] b := by
     rw [Function.iterate_succ_apply']
-    exact (hG.valuationStrictBound_2 g).trans_le (hG.1 h)
-  exact hG.mulLeMax (two_mul g ▸ hG.add_memInProof h h) h₁
+    exact (hG.lt_apply g).trans_le (hG.1 h)
+  exact hG.mul_le_iterate_succ (two_mul g ▸ hG.add_le_iterate_succ h h) h₁
 
 theorem hmonoLeRfl (hkerImpl : MvPolynomialMatrixCondition_14) (hrel : MvPolynomialIsUnitCondition_3)
     (hcomp : MatrixMvPolynomialCondition_27) (hgen : SubmoduleMvPolynomialCondition_8) (existsSmall : MatrixMvPolynomialCondition_24)
-    {G G' : ℕ → ℕ} (lamTop : ClosedConditionDimCondition 1 G G') (existsSmall_2 : MatrixMvPolynomialCondition_14 G) (hR : SpecialLinearGroupData G) :
+    {G G' : ℕ → ℕ} (lamTop : JumpLift 1 G G') (existsSmall_2 : MatrixMvPolynomialCondition_14 G) (hR : SpecialLinearGroupData G) :
     LinearOrderFamCondition_2 G' := by
   intro E s ι c _ _ _ w y N hw hy hN hdvd 𝔞 hhom hloc B' ν _ _ q m hm
   have hG := lamTop.1
   set x : ℕ → ℕ := fun j => G^[3 * j + 5] s with hx
-  have hmono : ∀ {i j}, i ≤ j → x i ≤ x j := fun h => hG.powLeSize (by omega) le_rfl
+  have hmono : ∀ {i j}, i ≤ j → x i ≤ x j := fun h => hG.iterate_mono (by omega) le_rfl
   have htop : G^[99] (x (Fintype.card c)) ≤ G' s :=
-    (hG.powLeEffectiveForm (x := x) (hy.2.1.trans (hG.bLePow _ _))
-      (hG.powLeSize (i := 3 * 0 + 5) (by omega) le_rfl) fun j _ => by
+    (hG.powLeEffectiveForm (x := x) (hy.2.1.trans (hG.le_iterate _ _))
+      (hG.iterate_mono (i := 3 * 0 + 5) (by omega) le_rfl) fun j _ => by
         simp only [hx, ← Function.iterate_add_apply]
-        exact hG.powLeSize (by omega) le_rfl).trans (lamTop.2 s)
+        exact hG.iterate_mono (by omega) le_rfl).trans (lamTop.2 s)
   have hunit : ∀ {n}, n ≤ G (x (Fintype.card c)) → IsUnit ((n ! : ℕ) : subringInProof_59 N w) := fun h =>
     isUnitInProof_76 w hN ((Nat.factorial_dvd_factorial
-      (h.trans ((hG.powLeSize (i := 1) (by omega) le_rfl).trans htop))).trans hdvd)
+      (h.trans ((hG.iterate_mono (i := 1) (by omega) le_rfl).trans htop))).trans hdvd)
   have hle : ∀ {n i j}, n ≤ G^[i] s → i ≤ 5 → n ≤ x j := fun h hi => hG.up h (by omega)
   have hNu := isUnitInProof_76 w hN dvd_rfl
   have hB := keyMvPolynomial_10 w hN
-  have hs₂ : G (s + s) ≤ G^[2] s := hG.powBoundInProof_4 (hG.add_memInProof (i := 0) le_rfl le_rfl)
+  have hs₂ : G (s + s) ≤ G^[2] s := hG.powBoundInProof_4 (hG.add_le_iterate_succ (i := 0) le_rfl le_rfl)
   have hs₁ : G s ≤ G^[1] s := le_rfl
   obtain ⟨f, hf, hFamElim⟩ := hR E (s + s) _ _ (famElim_2 hy hw)
   obtain ⟨h, hh, hPowMemIdeal⟩ := hR E s _ w hw
   have hValuationSubringBound : 𝔞 = Ideal.span (Set.range fun j => specialiseImpl c (subringSubsetClosure w N) (f j)) :=
     hrel c ι _ _ E.K N (G (s + s))! (subringSubsetClosure w N) y f hB hNu
-      (hunit ((hle hs₂ (by omega)).trans (hG.valuationStrictBound_2 _).le)) (fun j => (hf j).1) hFamElim
+      (hunit ((hle hs₂ (by omega)).trans (hG.lt_apply _).le)) (fun j => (hf j).1) hFamElim
   obtain ⟨n, algebraMapIdentity_3, D, hD, germInProof_18⟩ := hgen c ι _ (subringSubsetClosure w N) (G^[3] s) 1 (G (s + s))
     (fun _ => 0) (Submodule.pi Set.univ fun _ => 𝔞) (Matrix.of fun _ j => f j) (by simp)
     (fun v hvImpl d l _ => by
@@ -124,7 +124,7 @@ theorem hmonoLeRfl (hkerImpl : MvPolynomialMatrixCondition_14) (hrel : MvPolynom
       split_ifs
       exacts [hhom _ (hvImpl l trivial) _, zero_mem _])
     ⟨by
-      have h₁ : s + s + 1 + G (s + s) ≤ G^[3] s := hG.add_memInProof (hs₂.trans' (hG.valuationStrictBound_2 (s + s))) hs₂
+      have h₁ : s + s + 1 + G (s + s) ≤ G^[3] s := hG.add_le_iterate_succ (hs₂.trans' (hG.lt_apply (s + s))) hs₂
       have := hy.2.1
       have := hw.2.1
       simp only [Fintype.card_sum, Fintype.card_fin]
@@ -138,7 +138,7 @@ theorem hmonoLeRfl (hkerImpl : MvPolynomialMatrixCondition_14) (hrel : MvPolynom
     (fun _ _ _ _ _ _ h => h.homogeneous) (fun j hj a b ta tb D hD => by
       obtain ⟨A, hA, rfl⟩ := hD.exists_small
       obtain ⟨m, A', hA', hiff⟩ := hkerImpl G existsSmall_2 c ι _ _ N (G s)! (x j) a b (subringSubsetClosure w N) h A
-        hB hNu (hunit ((hle hs₁ (by omega)).trans (hG.valuationStrictBound_2 _).le)) (hunit (hG.1 (hmono hj.le)))
+        hB hNu (hunit ((hle hs₁ (by omega)).trans (hG.lt_apply _).le)) (hunit (hG.1 (hmono hj.le)))
         (by simpa using hle hs₁ (by omega))
         (fun i => ⟨Subtype.ext (by rw [aevalIdentity_573]; exact (hh i).1),
           boundedDegree (hle hs₁ (by omega)) (hh i).2⟩)
@@ -147,14 +147,14 @@ theorem hmonoLeRfl (hkerImpl : MvPolynomialMatrixCondition_14) (hrel : MvPolynom
       obtain ⟨n, algebraMapIdentity_3, D', hD', hHDInProof⟩ := hgen c ι _ (subringSubsetClosure w N) (G (x j)) b m tb
         (LinearMap.ker (A.map (specialiseImpl c (subringSubsetClosure w N))).mulVecLin) A'
         (fun l => ⟨(hD.hValueNonneg_20 l).1,
-          (hD.hValueNonneg_20 l).2.trans (Int.ofNat_le.mpr (hG.valuationStrictBound_2 _).le)⟩)
+          (hD.hValueNonneg_20 l).2.trans (Int.ofNat_le.mpr (hG.lt_apply _).le)⟩)
         (fun v hvImpl d => hcomp c _ _ _ ta tb _ hD.homogeneous v hvImpl d) hA' hiff
       exact ⟨n, algebraMapIdentity_3, D', hD'.mono (addLePow_148 hG (hG.powBoundInProof_4 le_rfl)), hHDInProof⟩)
     1 n _ algebraMapIdentity_3 D (hD.mono (addLePow_148 hG le_rfl))
   refine addGt_92 _ c C 𝔞 (x (Fintype.card c)) 0 ⟨h₀, htwImpl, fun v => ?_⟩
     (fun j hj => explicitInequalities_10 (hex j (by omega)) 0)
     (fun j hj l => ((hP j hj).monomialMemK l).2.trans (Int.ofNat_le.mpr (hmono hj))) hloc B' ν q m
-    ((hG.valuationStrictBound_2 _).trans_le ((hG.powLeSize (i := 1) (by omega) le_rfl).trans (htop.trans hm)))
+    ((hG.lt_apply _).trans_le ((hG.iterate_mono (i := 1) (by omega) le_rfl).trans (htop.trans hm)))
   have hmul : ∀ (u : Fin n → _) k, (C.diff 0 *ᵥ (u ∘ Fin.cast h₁)) k = (D *ᵥ u) (Fin.cast h₀ k) :=
     fun u k => Fintype.sum_equiv (finCongr h₁) _ _ fun l => by simp [hdiff]
   constructor

@@ -183,7 +183,7 @@ theorem addEqLog (c : ℕ) (q₀ : Nat.Primes) {n n₁ k : ℕ} {T τ Y β : ℝ
         _ = 2 * k * (n₁ + 2) := by ring
     have realInProof_33 : ((n : ℝ) + 2) * (2 * (b : ℝ) * n + b + b₀ + b₁) ≤ 2 * (k : ℝ) * ((n₁ : ℝ) + 2) := by
       exact_mod_cast hN
-    have differentiableOnEqExp : 2 * (k : ℝ) * ((n₁ : ℝ) + 2) * Real.log q ≤ T := by
+    have argumentInProof_397 : 2 * (k : ℝ) * ((n₁ : ℝ) + 2) * Real.log q ≤ T := by
       have h := Real.log_le_log (pow_pos hq0Impl _) hupImpl
       rw [Real.log_pow, Real.log_exp] at h
       push_cast at h
@@ -191,6 +191,6 @@ theorem addEqLog (c : ℕ) (q₀ : Nat.Primes) {n n₁ k : ℕ} {T τ Y β : ℝ
     calc ((n : ℝ) + 2) * (2 * (b : ℝ) * n + b + b₀ + b₁) * Real.log q
         ≤ 2 * (k : ℝ) * ((n₁ : ℝ) + 2) * Real.log q :=
           mul_le_mul_of_nonneg_right realInProof_33 (Real.log_nonneg hq1Impl.le)
-      _ ≤ T := differentiableOnEqExp
+      _ ≤ T := argumentInProof_397
 
 end ZeroFreeHalfPlane

@@ -499,8 +499,8 @@ private lemma finrankNatAbs (hInt : WeierstrassCurveIntegrableCondition) : Weier
     rw [logMinDiscLog, faltingsHeightInt, algebraMapInProof_159, hfin, div_one,
       Fintype.sum_subsingleton _ (Rat.castHom ℂ), hmapImpl, baseChangeIdentity_11]
     have hn : ‖Rat.castHom ℂ (W.Δ : ℚ)‖ = |(W.Δ : ℝ)| := by simp [Complex.norm_intCast]
-    have hValueNeZero_15 : |(W.Δ : ℝ)| ≠ 0 := abs_ne_zero.2 (Int.cast_ne_zero.2 hΔ)
-    rw [hn, Real.log_mul hValueNeZero_15 (pow_ne_zero _ hA.ne'), Real.log_pow]
+    have argumentInProof_429 : |(W.Δ : ℝ)| ≠ 0 := abs_ne_zero.2 (Int.cast_ne_zero.2 hΔ)
+    rw [hn, Real.log_mul argumentInProof_429 (pow_ne_zero _ hA.ne'), Real.log_pow]
     ring
 
 theorem corollariesInProof_479 : WeierstrassCurveIsGloballyMinimal_26 :=

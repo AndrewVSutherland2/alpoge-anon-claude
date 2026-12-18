@@ -24,17 +24,17 @@ theorem logMemIco {F K : Type} [Field F] [Field K] [Algebra F K] {O : ValuationS
   have := S.fin
   have := S.mvPolynomialEqEval
   have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing O B
-  have hAlgebraMapNeZero_2 : algebraMap O K π ≠ 0 := fun h => hπ.ne_zero (Subtype.ext ((_root_.map_eq_zero (algebraMap F K)).1 h))
+  have argumentInProof_406 : algebraMap O K π ≠ 0 := fun h => hπ.ne_zero (Subtype.ext ((_root_.map_eq_zero (algebraMap F K)).1 h))
   induction n with
   | zero => simpa using h3
   | succ n ih =>
   refine ih (by_contra fun h => ?_)
   obtain ⟨K', W, k, -, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := IsUltrametricDistOfForallNormNatTheory.ring closedCondition_7 B.val.toRingHom Subtype.val_injective
-    (ϖ := algebraMap O B π) (h := ⟨_, h3⟩) (fun h => hAlgebraMapNeZero_2 (congrArg Subtype.val h))
+    (ϖ := algebraMap O B π) (h := ⟨_, h3⟩) (fun h => argumentInProof_406 (congrArg Subtype.val h))
     (by simpa [hπ.maximalIdeal_eq, Ideal.map_span] using closedCondition_8.isLocalRingMaximalIdeal O B S.red)
     (fun h4 => by
       obtain ⟨b, hb⟩ := Ideal.mem_span_singleton.1 h4
-      refine h ((congrArg (· ∈ B) (mul_left_cancel₀ hAlgebraMapNeZero_2 ?_)).mp b.2)
+      refine h ((congrArg (· ∈ B) (mul_left_cancel₀ argumentInProof_406 ?_)).mp b.2)
       rw [← mul_assoc, ← pow_succ']
       exact (congrArg Subtype.val hb).symm)
     (θ⁻¹ • d) (fun b => ⟨⟨_, S.intermediateFieldAlgebraicNumbers _ b.2⟩, (div_eq_inv_mul _ _).symm⟩)
@@ -46,7 +46,7 @@ theorem logMemIco {F K : Type} [Field F] [Field K] [Algebra F K] {O : ValuationS
     ⟨W.comap ((RingHom.id K).codRestrict K' top), fun _ => .rfl⟩
   have v1 : ∀ a : O, algebraMap O K a ∈ V := fun a => (hV _).2 (w1Impl (algebraMap O B a))
   have v2 : algebraMap O K π ∈ V.nonunits := V.mem_nonunits_iff_or.2 (.inr fun h =>
-    (W.mem_nonunits_iff_or.1 w2Impl).resolve_left (fun h => hAlgebraMapNeZero_2 (congrArg Subtype.val h)) ((hV _).1 h))
+    (W.mem_nonunits_iff_or.1 w2Impl).resolve_left (fun h => argumentInProof_406 (congrArg Subtype.val h)) ((hV _).1 h))
   obtain ⟨c, c1, u, rfl⟩ := h2 V fun a => ⟨fun ha => by_contra fun h => by
     obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 (hπ.maximalIdeal_eq.le ((O.coe_mem_nonunits_iff
       (a := ⟨a⁻¹, (O.mem_or_inv_mem a).resolve_left h⟩)).1 (O.inv_mem_nonunits_iff.2 (.inr h))))
@@ -62,7 +62,7 @@ theorem logMemIco {F K : Type} [Field F] [Field K] [Algebra F K] {O : ValuationS
   have h5 := mulMemNonunits (mul_mem (pow_mem (v1 π) n) h4) v2
   rw [mul_right_comm, ← pow_succ] at h5
   refine (V.mem_nonunits_iff_or.1 h5).elim (fun e => h ?_) fun e => e ((hV _).2 submoduleExpSym)
-  rw [(mul_eq_zero.1 e).resolve_left (pow_ne_zero _ hAlgebraMapNeZero_2), mul_zero]
+  rw [(mul_eq_zero.1 e).resolve_left (pow_ne_zero _ argumentInProof_406), mul_zero]
   exact zero_mem _
 
 theorem hpropClosedCondition (hK : CMFieldPropertiesCentreSmoothCurve) : NumberFieldSmoothCurveCondition_34 := by

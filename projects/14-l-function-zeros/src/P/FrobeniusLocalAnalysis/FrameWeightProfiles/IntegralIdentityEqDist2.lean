@@ -26,8 +26,8 @@ theorem integralIdentityEqDist_2 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E
   refine ⟨0, fun E _ m r q _ t X _ hr ht hSubEqBy _ hX => ⟨(E.S.surjectiveIffValuation.integralIdentityIdentity _ 0).2.1, ?_⟩⟩
   haveI : NeZero (E.P ^ r) := ⟨pow_ne_zero _ E.p.1.P.prop.ne_zero⟩
   have hZImpl : (1 : ℝ) ≤ E.Z := by linarith [E.hZBound]
-  have hloc : Loc (E.finrankBound r X) := hX.1.rootSharpMordellConjecture fun ω ω' h => by
-    simp only [LocalResolutionData.finrankBound, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, h]
+  have hloc : Loc (E.finrankBound r X) := hX.1.of_isDeterminedBy fun ω ω' h => by
+    simp only [LocalResolutionData.finrankBound, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, h]
   have hH : H (E.finrankBound r X) ≤ Real.log (Fintype.card (expIdentity E.w.D (E.P ^ r))) :=
     ArithmeticProofFramework.Ultralimits.NatCastModDivLtOfLtMulTheory.logBound_28 hloc
   have hP : (0 : ℝ) < (E.P : ℝ) := by exact_mod_cast E.p.1.P.prop.pos
@@ -41,7 +41,7 @@ theorem integralIdentityEqDist_2 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E
   have hLogEqLogNonneg_36 : 0 ≤ Real.log E.Z := Real.log_nonneg hZImpl
   have hLogEqLogLeSubOneOfPos_2 : Real.log E.Z ≤ E.Z := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-  have differentiableOnEqExp : Real.log (Fintype.card (expIdentity E.w.D (E.P ^ r))) ≤ E.Z ^ 2 := by
+  have argumentInProof_397 : Real.log (Fintype.card (expIdentity E.w.D (E.P ^ r))) ≤ E.Z ^ 2 := by
     rw [hcard, Real.log_pow]
     calc (r : ℝ) * Real.log ((E.P : ℝ) ^ Fintype.card E.w.D) ≤ E.Z * Real.log E.Z :=
           mul_le_mul hr hCardEqBy_3 (Real.log_nonneg (one_le_pow₀ (by exact_mod_cast E.p.1.P.prop.one_lt.le)))
@@ -50,7 +50,7 @@ theorem integralIdentityEqDist_2 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E
       _ = E.Z ^ 2 := by ring
   have h1 : radius (entropyFiltration E.w.W (E.finrankBound r X)) ^ 2 ≤ E.Z ^ 2 := by
     rw [radius_sq_entropyFiltration_eq_entropy hloc]
-    exact hH.trans differentiableOnEqExp
+    exact hH.trans argumentInProof_397
   have h0 := valueNonneg (entropyFiltration E.w.W (E.finrankBound r X))
   have hn : radius (entropyFiltration E.w.W (E.finrankBound r X)) ≤ E.Z := by nlinarith
   have hc' : radius (entropyFiltration E.w.W (E.finrankBound r X)).shiftByNegFirstMoment ≤ radius (entropyFiltration E.w.W (E.finrankBound r X)) := by

@@ -6,7 +6,7 @@ open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable.MulFinsumSumSmulIndexTheory
 
-open Arithmetic.MilnorWood Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.MarkedCurves
+open Arithmetic.MilnorWood Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.MarkedCurves
 
 private theorem supportGtCoeff_2 {R : Type} [CommRing R] (p : ℕ → R) (y : R⸨X⸩) :
     (Function.support fun l : ℕ => y.coeff (-(l : ℤ)) * p l).Finite := by
@@ -60,12 +60,12 @@ private theorem algebraMapEqHahnSeries_7 {F E : Type} [Field F] [Field E] [Algeb
 private theorem algebraMapIdentity_252 {F E : Type} [Field F] [Field E] [Algebra F E] (a : F) :
     toFunAlgebraMap F E (algebraMap F F⸨X⸩ a) = algebraMap F E⸨X⸩ a := by
   ext n
-  rw [coeffEqAlgebraMap, GenusImpl.algebraMapEqHahnSeries, algebraMapEqHahnSeries_7]
+  rw [coeffEqAlgebraMap, PointedCurveNormalForms.algebraMapEqHahnSeries, algebraMapEqHahnSeries_7]
   by_cases h : n = 0 <;> simp [h]
 
 private theorem algebraMapIdentity_206 {F E : Type} [Field F] [Field E] [Algebra F E] (a : F) :
     algebraMap F E⸨X⸩ a = algebraMap E E⸨X⸩ (algebraMap F E a) := by
-  rw [algebraMapEqHahnSeries_7, GenusImpl.algebraMapEqHahnSeries]
+  rw [algebraMapEqHahnSeries_7, PointedCurveNormalForms.algebraMapEqHahnSeries]
 
 theorem existsCoreCells_2 (coreInProof_3 : DegreeMvPolynomialCondition) (freeRingFilterCondition : MetricDistPData) {F E : Type} [Field F] [Field E]
     [Algebra F E] {g n : ℕ} {A : Subalgebra F F⸨X⸩} (χ : Fin n → A →ₐ[F] F) (C : MvPolynomialPolynomialConstBallData F g)
@@ -117,7 +117,7 @@ theorem existsCoreCells_2 (coreInProof_3 : DegreeMvPolynomialCondition) (freeRin
     | smul e z _ hz =>
       obtain ⟨c, hc, hci⟩ := hz
       refine ⟨e • c, ?_, fun i => ?_⟩
-      · rw [Finsupp.sum_smul_index (fun _ => by simp), GenusImpl.mapMulAlgEquivEq, GenusImpl.mapMulAlgEquivEq, hc,
+      · rw [Finsupp.sum_smul_index (fun _ => by simp), PointedCurveNormalForms.mapMulAlgEquivEq, PointedCurveNormalForms.mapMulAlgEquivEq, hc,
           Finsupp.smul_sum]
         simp only [mul_smul]
       · rw [Finsupp.sum_smul_index (fun _ => by simp), valueIdentity_3, ← hci, Finsupp.mul_sum]

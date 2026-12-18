@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties.IntegralClosureBounds MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 variable {ι σ τ γ ν F A : Type} [Field F] [CommRing A]
 
 abbrev subringInProof_5 (Y : ℕ) (f : MvPolynomial ι ℤ) : Prop := submoduleInProof_10 f Y (2 ^ Y)
@@ -26,7 +26,7 @@ theorem submoduleMembership_22 [Fintype γ] [Fintype ν] {Y : ℕ} {κ : γ → 
     v ∈ submoduleInProof_86 Y κ x ↔ Sum.elim (0 : γ → F) v ∈ submoduleInProof_186 Y (Sum.elim κ x) := Iff.rfl
 def Stab (X Z : ℕ) (z : ι → F) : Prop := ∀ (σ : Type) (I : σ → ι), Indep (z ∘ I) X → Indep (z ∘ I) Z
 structure mvPolynomialInProof_2 [Fintype ι] (X Y : ℕ) (z : ι → F) : Prop where
-  factorialBound : ContainsSpecialLinearImpl X
+  factorialBound : IsLarge X
   card : Fintype.card ι ≤ X
   le : iteratedTower 4 X ≤ Y
   adjoinLeSubmodule : Stab X (iteratedTower 40 Y) z
@@ -127,7 +127,7 @@ theorem adjoinLeSubmodule [Fintype ι] (z : ι → F) (a : ℕ) {P : ℕ} (hP : 
   have := key _ le_rfl
   omega
 
-theorem mulEqDiagonal [Fintype ι] (z : ι → F) (a : ℕ) {P : ℕ} (hP : ContainsSpecialLinearImpl P) (l : Fintype.card ι ≤ P) :
+theorem mulEqDiagonal [Fintype ι] (z : ι → F) (a : ℕ) {P : ℕ} (hP : IsLarge P) (l : Fintype.card ι ≤ P) :
     ∃ X, P ≤ X ∧ X ≤ iteratedTower ((44 + a) * 2 ^ Fintype.card ι) P ∧ mvPolynomialInProof_2 X (iteratedTower (4 + a) X) z := by
   obtain ⟨X, h1, h2, h3⟩ := adjoinLeSubmodule z (44 + a) (le_trans (by norm_num) hP)
   exact ⟨X, h1, h2, hP.mono h1, l.trans h1, SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (Nat.le_add_right 4 a) X, by

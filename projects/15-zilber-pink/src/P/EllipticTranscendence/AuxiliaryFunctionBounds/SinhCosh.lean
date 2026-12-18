@@ -33,7 +33,7 @@ theorem addIdentity_477 (φ : ℂ → ℂ) (p n : ℕ) (t : ℂ) : rangeRangeExp
 theorem rangeExpIdentity_2 {p n : ℕ} (hn : 0 < n) (e : ℤ) :
     rangeExp_3 p n ((e : ℂ) / (n : ℂ)) = if (n : ℤ) ∣ e then (n : ℂ) else 0 := by
   have hω := isPrimitiveRoot_7 hn
-  have hValueNeZero_18 : mvPolynomialEqAdjoin n ≠ 0 := hω.ne_zero hn.ne'
+  have argumentInProof_431 : mvPolynomialEqAdjoin n ≠ 0 := hω.ne_zero hn.ne'
   have htermImpl : ∀ i : ℕ, Complex.exp (2 * (Real.pi : ℂ) * I * (((i : ℤ) - p : ℤ) : ℂ) *
       ((e : ℂ) / (n : ℂ))) = mvPolynomialEqAdjoin n ^ (-(p : ℤ) * e) * (mvPolynomialEqAdjoin n ^ e) ^ i := by
     intro i
@@ -41,7 +41,7 @@ theorem rangeExpIdentity_2 {p n : ℕ} (hn : 0 < n) (e : ℤ) :
         ((((i : ℤ) - p) * e : ℤ) : ℂ) * (2 * (Real.pi : ℂ) * I / (n : ℂ)) := by push_cast; ring
     rw [h1, Complex.exp_int_mul]
     change mvPolynomialEqAdjoin n ^ (((i : ℤ) - p) * e) = _
-    rw [← zpow_natCast, ← zpow_mul, ← zpow_add₀ hValueNeZero_18]
+    rw [← zpow_natCast, ← zpow_mul, ← zpow_add₀ argumentInProof_431]
     congr 1; ring
   unfold rangeExp_3
   rw [Finset.sum_congr rfl (fun i _ => htermImpl i), ← Finset.mul_sum]

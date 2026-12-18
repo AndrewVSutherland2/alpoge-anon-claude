@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 open ZeroFreeHalfPlane.PiCongrLeftMGeTheory
 
@@ -39,7 +39,7 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
           (∑ x, g.β * Real.exp (tA (hEquiv x).1 * g.η) * Real.log (q x) +
             Fintype.card σ * (4 * ((m : ℝ) ^ 2 * wd)) * (200 * ℓ) ^ (κ + 3))
           ((m : ℝ) ^ 2)⁻¹ := by
-  obtain ⟨infinitePlaceInProof, hInfinitePlaceNonneg, hArtinLSeriesIdentity_3⟩ := expBound_11 L hP
+  obtain ⟨infinitePlaceInProof, hInfinitePlaceNonneg, argumentInProof_266⟩ := expBound_11 L hP
   refine ⟨max infinitePlaceInProof 31, le_max_of_le_right (by norm_num), ?_⟩
   intro w ω β g Lp m h k Y ℓ S G wd sc iA tA σ _ _ hEquiv q _ hR hE hω hn hlo hY hT hτ he containsSpecialLinearLog hq hNatDegreeStrictBound J
   subst hω
@@ -65,11 +65,11 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
     intro a
     have hb : LogCondition infinitePlaceInProof sc.ω m ℓ S wd 1 (q (hEquiv.symm (a₀, a))) :=
       logCondition hS1 hw1 hm1 hInfinitePlaceEqLeMaxLeft (containsSpecialLinearLog _)
-    have := hArtinLSeriesIdentity_3 w sc.ω β g Lp m h k Y (q (hEquiv.symm (a₀, a))) ℓ S G wd _ _ hR₀ hb hj₁ hj₁₂ htop
+    have := argumentInProof_266 w sc.ω β g Lp m h k Y (q (hEquiv.symm (a₀, a))) ℓ S G wd _ _ hR₀ hb hj₁ hj₁₂ htop
     rw [hI, ht]
-    exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PiCongrLeftMGeTheory.mGe_2 (funext fun α => (hqa a α).symm) this
-  have hConstantCoeffEqZero : ∀ μ, 0 ≤ logExp_4 g Lp m ℓ wd μ := valueNonneg_83 g Lp m hLogEqLeTrans wd
-  have hI0 : 0 ≤ I := by rw [hI]; exact integral_nonneg hConstantCoeffEqZero
+    exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PiCongrLeftMGeTheory.mGe_2 (funext fun α => (hqa a α).symm) this
+  have argumentInProof_407 : ∀ μ, 0 ≤ logExp_4 g Lp m ℓ wd μ := valueNonneg_83 g Lp m hLogEqLeTrans wd
+  have hI0 : 0 ≤ I := by rw [hI]; exact integral_nonneg argumentInProof_407
   have hAI : ((2 ^ h : ℕ) : ℝ) * I ≤
       ∑ α ∈ Finset.range (2 ^ h), g.β * Real.exp (tA α * g.η) + 2 * ((m : ℝ) ^ 2 * wd) := by
     rw [hI, ← setIntegral_eq_integral_of_forall_compl_eq_zero (f := logExp_4 g Lp m ℓ wd) (s := Set.Ioi (0 : ℝ))
@@ -89,10 +89,10 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
       (m : ℝ) * ℓ ^ 2 * (∑ α ∈ Finset.range (2 ^ h), g.β * Real.exp (tA α * g.η) + 2 * ((m : ℝ) ^ 2 * wd)) +
         ((2 ^ h : ℕ) : ℝ) * (4 * ((m : ℝ) ^ 2 * wd)) * (200 * ℓ) ^ infinitePlaceInProof := by
     intro a
-    obtain ⟨hl, hAlgebraMapNeZero, -, -⟩ := hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))
+    obtain ⟨hl, argumentInProof_405, -, -⟩ := hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))
     have h1 : Real.log (q (hEquiv.symm (a₀, a))) * (((2 ^ h : ℕ) : ℝ) * I) ≤
         (m : ℝ) * ℓ ^ 2 * (∑ α ∈ Finset.range (2 ^ h), g.β * Real.exp (tA α * g.η) + 2 * ((m : ℝ) ^ 2 * wd)) :=
-      mul_le_mul hl hAI (by positivity) (hAlgebraMapNeZero.trans hl)
+      mul_le_mul hl hAI (by positivity) (argumentInProof_405.trans hl)
     have h2 : ((2 ^ h : ℕ) : ℝ) * (t * (200 * ℓ) ^ infinitePlaceInProof) ≤
         ((2 ^ h : ℕ) : ℝ) * (4 * ((m : ℝ) ^ 2 * wd)) * (200 * ℓ) ^ infinitePlaceInProof := by
       rw [mul_assoc]
@@ -132,7 +132,7 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
       have hMulLeMulIdentity_2 : ℓ ≤ S := by linarith [hR.1.hPowLeM, hR.1.hPowLeS, hR.1.hLe_8]
       simp only [Nat.cast_one, one_mul]
       exact (hR.1.hLogLePow P hP).trans hMulLeMulIdentity_2
-  have hσ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PiCongrLeftMGeTheory.hXEquivGt hEquiv hPrimesGt_6 (q := q) hprodImpl
+  have hσ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PiCongrLeftMGeTheory.hXEquivGt hEquiv hPrimesGt_6 (q := q) hprodImpl
   intro X hX
   have : Nonempty σ := ⟨hEquiv.symm (a₀, a₀)⟩
   have hcard : (Fintype.card σ : ℝ) = ((2 ^ h : ℕ) : ℝ) * ((2 ^ h : ℕ) : ℝ) := by
@@ -179,7 +179,7 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
   · have hj0 : 0 < g.expInProof_8 Lp := mul_pos g.hValuePos (Real.exp_pos _)
     have ht0Impl : 0 ≤ t := by rw [ht]; positivity
     refine hB2 _ (Finset.sum_nonneg fun a _ => ?_) hBs
-    have hAlgebraMapNeZero := (hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))).2.1
+    have argumentInProof_405 := (hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))).2.1
     positivity
   · simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using cardInProof_134
   · rw [hcard]; exact hN.trans hT
@@ -221,4 +221,4 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
   rw [hcard, Real.sq_sqrt (by positivity), Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   exact sqrtBound_9 hR.1 hκ he
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

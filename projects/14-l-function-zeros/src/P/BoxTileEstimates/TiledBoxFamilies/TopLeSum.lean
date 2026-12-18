@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -25,9 +25,9 @@ theorem topLeSum (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ), (|u| : ℝ) ≤ H →
-      ∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z → ∀ B : FamElimInrDepNilData, B.Is Z → radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 →
+      ∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z → ∀ B : RenamedBlock, B.Is Z → radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 →
         -(∑ α, rangeIoi_2 sc.n (st α)) - (sc.T ^ c₁)⁻¹ ≤
-          conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+          conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
   obtain ⟨cbImpl, hb⟩ := logBound_67 hS (c₁ + 2)
   refine ⟨max cbImpl (c₁ + 6), ?_⟩
   intro c hc w sc g hR hG Pl rInProof_4 σ _ _ _ _ e st m l L q₀ N Q _ _ H hC J u hu Z hZImpl B hBZ _hB

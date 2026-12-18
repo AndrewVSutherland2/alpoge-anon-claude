@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses2
 public import P.ResidueBoxFamilies.RampProfiles.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix2
@@ -64,15 +64,15 @@ theorem logInProof_127 {r : ℕ} {η : ℝ} (hη : 0 < η) (g : ℤ → ℕ)
       rw [Real.exp_zero] at this
       linarith
     refine ⟨hk0Impl, ?_⟩
-    have differentiableOnEqExp : ((k : ℝ) + 1) * η ≤ Real.log 1.47 := by
+    have argumentInProof_397 : ((k : ℝ) + 1) * η ≤ Real.log 1.47 := by
       have := Real.log_le_log (Real.exp_pos _) hhi
       rwa [Real.log_exp] at this
     have hLogEqLogLtLog : Real.log 1.47 < Real.log 1.8 := Real.log_lt_log (by norm_num) (by norm_num)
-    have existsDenCast : (k : ℝ) < Real.log 1.8 / η := by
+    have argumentInProof_398 : (k : ℝ) < Real.log 1.8 / η := by
       rw [lt_div_iff₀ hη]
       linarith
     unfold FilterExpCondition.logInProof_3
-    exact Int.cast_lt.mp (lt_of_lt_of_le existsDenCast (Int.le_ceil _))
+    exact Int.cast_lt.mp (lt_of_lt_of_le argumentInProof_398 (Int.le_ceil _))
 
 theorem existsNeZeroMatrix_5 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProof_34 : ℕ) (C : ℝ), ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η β : ℝ) (m r : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
@@ -80,7 +80,7 @@ theorem existsNeZeroMatrix_5 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     OrderReductionHypotheses ce c Θ B x sc h η β m r σ₀ g q q₁ k₀ D R o e U δ δ₁ subringInProof_5 neZeroSubring em →
     ∀ Y : NeZeroMatrixSubringBoxData w sc h η (σ₀ × Fin (r + 1)) q q₁ (fun α => matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2))
       (fun α => matrixInProof_139 r η k₀ α.2) 0 (1 / 2) D R o ν e (3 * sc.n * Real.log sc.Y) U δ δ₁ subringInProof_5 neZeroSubring em,
-    submoduleInProof_46 (famBox_8 q₁ Y.y) ≤ C * Real.sqrt ((r + 1) * Fintype.card (σ₀ × Fin (r + 1))) := by
+    uniformRadius (famBox_8 q₁ Y.y) ≤ C * Real.sqrt ((r + 1) * Fintype.card (σ₀ × Fin (r + 1))) := by
   obtain ⟨naturalInProof_34, hce⟩ := existsNeZeroMatrix_2 hH
   refine ⟨naturalInProof_34, 12, fun ce hLeOfMaxLeLeftIdentity => ?_⟩
   obtain ⟨c₀, hc⟩ := hce ce hLeOfMaxLeLeftIdentity
@@ -89,14 +89,14 @@ theorem existsNeZeroMatrix_5 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   obtain ⟨ζ, hζ, hN⟩ := hc c hc₀ Θ B x w sc h η β m r σ₀ g q q₁ k₀ D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em H Y
   have hΘ : (1 : ℝ) ≤ Θ := le_trans (by norm_num) H.step.ge
   have hT : 1 ≤ sc.T := le_trans (one_le_pow₀ hΘ) H.step.pow_le
-  have hh : 0 < h := lt_of_lt_of_le (lt_of_lt_of_le zero_lt_one (one_le_pow₀ hT)) H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 0 < h := lt_of_lt_of_le (lt_of_lt_of_le zero_lt_one (one_le_pow₀ hT)) H.scales.hPowLeH
   have hOneBound_22 : η ≤ 1 / 50 := le_trans H.hLe_3 (by norm_num)
   have hrn : r ≤ sc.n := by exact_mod_cast H.r_le
   have hs0 : 0 ≤ Real.sqrt (((r : ℝ) + 1) * Fintype.card (σ₀ × Fin (r + 1))) := Real.sqrt_nonneg _
   by_cases hex : ∃ X : MixedSampleSpace → Box fun _ : σ₀ × Fin (r + 1) => q, IsUniformLocal X
   · obtain ⟨X, hX⟩ := hex
     rw [submoduleIdentity_5 _ X hX]
-    have h1 := TsubSelfDifNegTheory.distBound_86 ((famBox_8 q₁ Y.y).Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X)
+    have h1 := TsubSelfDifNegTheory.distBound_86 ((famBox_8 q₁ Y.y).Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X)
     have h2 := hN X hX
     have h3 := CeilToNatSelfLeToNatTheory.famLeCard hT hh H.hValuePos_2 hOneBound_22 hrn
       (fun α => logInProof_127 H.hValuePos_2 (g α.1) (H.depth.2 α.1) α.2) ζ hζ X hX
@@ -117,8 +117,8 @@ theorem existsNeZeroMatrix_5 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
           ≤ 11 * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))) := mul_le_mul_of_nonneg_right h6Impl hSqrtEqSqrtNonneg_2
         _ ≤ 11 * Real.sqrt (((r : ℝ) + 1) * Fintype.card (σ₀ × Fin (r + 1))) := by linarith
     linarith
-  · have h0 : submoduleInProof_46 (famBox_8 q₁ Y.y) = 0 := by
-      unfold submoduleInProof_46
+  · have h0 : uniformRadius (famBox_8 q₁ Y.y) = 0 := by
+      unfold uniformRadius
       rw [dif_neg hex]
     rw [h0]
     positivity

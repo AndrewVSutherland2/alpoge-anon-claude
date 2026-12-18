@@ -12,8 +12,8 @@ public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToB
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -69,22 +69,22 @@ theorem cardLeOne (sc : UltrafilterTendstoAtTopRepData) (g : ℝ) (hg : 1 ≤ g)
 end IhSumMapToListTheory
 
 open Classical in
-theorem matrixInr_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem matrixInr_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * sc.e * sc.T ^ 2 ≤ o) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) :
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) :
     |conePairing (w.spanUniv_11 inrInProof_2 J γ X) (entropyFiltration w.W X) - PairMemDomUpperData.rangeIoi_11 sc a γ| ≤ o := by
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hX (AbsSubLeExpectEqSumDivCardTheory.indepGt hX.1)
-  have hB' : Setoid.ker X = B.existsArithmeticAbelianHeights := hB
+  have hB' : Setoid.ker X = B.movedCoordinatePartition := hB
   have logHeightInProof_10 : entropyFiltration w.W X = B.top w.W := by
-    unfold entropyFiltration FamElimInrDepNilData.top; rw [hB']
+    unfold entropyFiltration RenamedBlock.top; rw [hB']
   have ihInProof_2 := FrobeniusPrimeWitnesses.topInProof_6 w.toSubmoduleMaskElimMaskData B
   obtain ⟨y, hy⟩ : ∃ y : (L ≃ₐ[ℚ] L) → w.W.M.F,
       y = fun τ' => if h : (γ, τ') ∈ inrInProof_2 then (J ⟨(γ, τ'), h⟩).Y X else 0 := ⟨_, rfl⟩
   have hlpImpl : w.spanUniv_11 inrInProof_2 J γ X = boxSum Finset.univ y := by rw [hy]; rfl
   have hg : (1 : ℝ) ≤ Fintype.card (L ≃ₐ[ℚ] L) := by exact_mod_cast Fintype.card_pos
-  have hk : ∀ τ' ∈ (Finset.univ : Finset (L ≃ₐ[ℚ] L)), L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (y τ') := by
+  have hk : ∀ τ' ∈ (Finset.univ : Finset (L ≃ₐ[ℚ] L)), L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (y τ') := by
     intro τ' _
     by_cases h : (γ, τ') ∈ inrInProof_2
     · rw [hy]; simp only [dif_pos h]
@@ -106,18 +106,18 @@ theorem matrixInr_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {Algebraic
   exact (IhSumMapToListTheory.cardLeOne sc _ hg).1.trans ho
 
 open Classical in
-theorem subLeMatrix_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem subLeMatrix_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * sc.e * sc.T ^ 2 ≤ o) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) (B : FamElimInrDepNilData) (hB : radius (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
-    -PairMemDomUpperData.rangeIoi_11 sc a γ - o ≤ conePairing (w.spanUniv_11 inrInProof_2 J γ X) (B.existsCharZeroIsAlgClosed w.W) := by
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) (B : RenamedBlock) (hB : radius (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
+    -PairMemDomUpperData.rangeIoi_11 sc a γ - o ≤ conePairing (w.spanUniv_11 inrInProof_2 J γ X) (B.smulNegCoordinateFiltration w.W) := by
   obtain ⟨y, hy⟩ : ∃ y : (L ≃ₐ[ℚ] L) → w.W.M.F,
       y = fun τ' => if h : (γ, τ') ∈ inrInProof_2 then (J ⟨(γ, τ'), h⟩).Y X else 0 := ⟨_, rfl⟩
   have hlpImpl : w.spanUniv_11 inrInProof_2 J γ X = boxSum Finset.univ y := by rw [hy]; rfl
   have hg : (1 : ℝ) ≤ Fintype.card (L ≃ₐ[ℚ] L) := by exact_mod_cast Fintype.card_pos
   have htermImpl : ∀ τ' ∈ (Finset.univ : Finset (L ≃ₐ[ℚ] L)),
-      -rangeIoi_2 sc.n (a (γ, τ')) - 100 * sc.e * sc.T ^ 2 ≤ conePairing (B.existsCharZeroIsAlgClosed w.W) (y τ') := by
+      -rangeIoi_2 sc.n (a (γ, τ')) - 100 * sc.e * sc.T ^ 2 ≤ conePairing (B.smulNegCoordinateFiltration w.W) (y τ') := by
     intro τ' _
     by_cases h : (γ, τ') ∈ inrInProof_2
     · rw [hy]; simp only [dif_pos h]
@@ -126,11 +126,11 @@ theorem subLeMatrix_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {Algebra
     · rw [hy]; simp only [dif_neg h, matrixEqZero, ha0 _ h, IhSumMapToListTheory.valueEqZero_295]
       have := sc.valuePos
       nlinarith [sq_nonneg sc.T]
-  have hs := (Finset.sum_le_sum htermImpl).trans (IhSumMapToListTheory.matrixBound_117 w (B.existsCharZeroIsAlgClosed w.W) Finset.univ y)
+  have hs := (Finset.sum_le_sum htermImpl).trans (IhSumMapToListTheory.matrixBound_117 w (B.smulNegCoordinateFiltration w.W) Finset.univ y)
   rw [Finset.sum_sub_distrib, Finset.sum_neg_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hs
   have hb := (IhSumMapToListTheory.cardLeOne sc _ hg).2
   rw [hlpImpl, matrixIdentity]
   unfold PairMemDomUpperData.rangeIoi_11
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory

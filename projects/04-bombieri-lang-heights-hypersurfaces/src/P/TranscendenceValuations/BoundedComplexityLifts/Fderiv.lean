@@ -38,7 +38,7 @@ theorem differentiableOnGtEval (coeffEqSign : SubringEqvCondition) {a : σ → K
   exact (e c' z).symm.trans ((u _ p).2 ((e c w).trans (v m)))
 theorem ackBound (g : ℕ) : (g + 1) ^ g + (g + g + 9) ≤ U 1 g :=
   have x : ∀ j, EffectiveElimination.Le j (EffectiveElimination.T 0 (U 0 g)) g := fun _ => .subInProof_2 ((xBound_3 0 g).trans (EffectiveElimination.xBound_2 0 _))
-  mulLeAdd_6 0 4 ((((x 0).add .ackBound).pow (x 1)).add (((x 1).add (x 1)).add .ackBound))
+  mulLeAdd_6 0 4 ((((x 0).add .of_le_65536).pow (x 1)).add (((x 1).add (x 1)).add .of_le_65536))
 theorem valueEqZero_7 {P : MvPolynomial σ AlgebraicClosureCarrier} (h : P.totalDegree ≤ g) (l : card σ ≤ g) : card P.support ≤ (g + 1) ^ g :=
   (Fintype.card_le_of_injective (fun (m : P.support) (i : σ) => (⟨m.1 i, Nat.lt_succ_of_le ((monomial_le_degreeOf i m.2).trans
     ((degreeOf_le_totalDegree P i).trans h))⟩ : Fin (g + 1))) fun _ _ e => Subtype.ext (Finsupp.ext fun i => congrArg Fin.val (congrFun e i))).trans

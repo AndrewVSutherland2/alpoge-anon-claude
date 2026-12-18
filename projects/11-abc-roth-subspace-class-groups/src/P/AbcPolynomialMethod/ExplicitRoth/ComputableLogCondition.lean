@@ -1,6 +1,6 @@
-import P.AbcPolynomialMethod.BinaryFormValueBounds.LogCondition
+import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamE
 import P.AbcPolynomialMethod.BinaryFormValueBounds.AbcStatementComputableRelativeAbc
-import P.AbcPolynomialMethod.ExplicitRoth.AdmCondition
+import P.AbcPolynomialMethod.ExplicitRoth.EliminationDegreeBound
 
 section
 
@@ -9,8 +9,8 @@ namespace ExplicitBounds.RothTheorem
 open Arithmetic Arithmetic.Roth
 
 def ComputableLogCondition : Prop := ∀ B : ℕ → ℕ, Computable B →
-  Computable (fun a : ℕ × ℕ × ℕ => arithmeticRoth_62 B a.1 a.2.1 a.2.2) ∧
-    Computable (fun a : ℕ × ℕ => logInProof_40 (arithmeticRoth_62 B) a.1 a.2)
+  Computable (fun a : ℕ × ℕ × ℕ => binaryFormCutoff B a.1 a.2.1 a.2.2) ∧
+    Computable (fun a : ℕ × ℕ => logInProof_40 (binaryFormCutoff B) a.1 a.2)
 
 theorem logIdentity_57 (m : ℕ) : Nat.log 2 (m + 1) =
     if 2 ^ (Nat.log 2 m + 1) ≤ m + 1 then Nat.log 2 m + 1 else Nat.log 2 m := by
@@ -45,25 +45,25 @@ theorem computableGtSearchProcedure {α : Type} [Primcodable α] {f g : α → �
   Primrec.nat_sub.to_comp.comp hf hg
 
 theorem computableGt_211 {α : Type} [Primcodable α] {n d t : α → ℕ} (hn : Computable n)
-    (hd : Computable d) (ht : Computable t) : Computable fun a => arithmeticRoth_30 (n a) (d a) (t a) := by
-  have he : Computable fun a => arithmeticRoth_13 (n a) (d a) (t a) :=
+    (hd : Computable d) (ht : Computable t) : Computable fun a => sizeParam (n a) (d a) (t a) := by
+  have he : Computable fun a => auxParamE (n a) (d a) (t a) :=
     coeffMemW (coeffMemW (coeffMemW (computableGtC 32) hn) (computableGtPow hd (computableGtC 2))) (coeffIdentity ht (computableGtC 1))
-  have hK : Computable fun a => arithmeticRoth_12 (n a) (d a) (t a) :=
+  have hK : Computable fun a => auxParamK (n a) (d a) (t a) :=
     coeffMemW (coeffMemW (computableGtSearchProcedure hd (computableGtC 1)) (coeffIdentity hn (computableGtC 2))) (coeffIdentity he (computableGtC 1))
-  have hE : Computable fun a => explicitBoundsRothTheorem (2 * (n a - 1)) (arithmeticRoth_13 (n a) (d a) (t a)) :=
+  have hE : Computable fun a => eliminationDegreeBound (2 * (n a - 1)) (auxParamE (n a) (d a) (t a)) :=
     have hS := coeffMemW (computableGtC 2) (computableGtSearchProcedure hn (computableGtC 1))
     computableGtPow (coeffIdentity (coeffIdentity he hS) (computableGtC 4)) (coeffIdentity (coeffMemW (computableGtC 2) hS) (computableGtC 2))
-  have hh : Computable fun a => arithmeticRoth_53 (n a) (d a) (t a) :=
+  have hh : Computable fun a => paramH (n a) (d a) (t a) :=
     coeffIdentity (coeffIdentity hE hK) (coeffMemW (computableGtC 4) hn)
   exact coeffIdentity (coeffIdentity (coeffMemW (computableGtC 6) hh) he) (coeffMemW (computableGtC 8) (coeffIdentity hd (computableGtC 2)))
 
 theorem computableGt_251 {α : Type} [Primcodable α] {B : ℕ → ℕ} (cBImpl : Computable B)
     {n d t : α → ℕ} (hn : Computable n) (hd : Computable d) (ht : Computable t) :
-    Computable fun a => arithmeticRoth_62 B (n a) (d a) (t a) := by
+    Computable fun a => binaryFormCutoff B (n a) (d a) (t a) := by
   have hk := computableGt_211 hn hd ht
-  have hB : Computable fun a => B (arithmeticRoth_30 (n a) (d a) (t a)) := cBImpl.comp hk
+  have hB : Computable fun a => B (sizeParam (n a) (d a) (t a)) := cBImpl.comp hk
   have hL : Computable fun a =>
-      arithmeticRoth_10 (B (arithmeticRoth_30 (n a) (d a) (t a))) (B (arithmeticRoth_30 (n a) (d a) (t a))) (arithmeticRoth_30 (n a) (d a)
+      vanishingThreshold (B (sizeParam (n a) (d a) (t a))) (B (sizeParam (n a) (d a) (t a))) (sizeParam (n a) (d a)
           (t a)) :=
     coeffMemW (coeffIdentity (coeffIdentity hB hB) (computableGtC 1)) (computableGtPow (coeffIdentity hk (computableGtC 1)) (computableGtC 2))
   exact coeffMemW (coeffIdentity hL (computableGtC 1)) (computableGtPow (coeffIdentity hd (computableGtC 2)) (computableGtC 2))
@@ -79,7 +79,7 @@ theorem computableComputableGt_5 : ComputableLogCondition := by
   have hN : Computable fun a : ℕ × ℕ => logInProof_29 a.1 a.2 :=
     coeffIdentity (coeffMemW (coeffMemW (computableGtC 12) (coeffIdentity (primrecLog.to_comp.comp hd) (computableGtC 1)))
       (computableGtPow (coeffIdentity ht (computableGtC 1)) (computableGtC 2))) (computableGtC 2)
-  have hT : Computable fun a : ℕ × ℕ => arithmeticRoth_9 a.2 := coeffIdentity (coeffMemW (computableGtC 12) ht) (computableGtC 11)
+  have hT : Computable fun a : ℕ × ℕ => twelveFoldIndex a.2 := coeffIdentity (coeffMemW (computableGtC 12) ht) (computableGtC 11)
   exact coeffMemW (coeffIdentity hd (computableGtC 4)) (coeffIdentity (computableGt_251 cBImpl hN hd hT)
     (coeffMemW (coeffMemW (computableGtC 8) (coeffIdentity hd (computableGtC 2))) (coeffIdentity ht (computableGtC 1))))
 

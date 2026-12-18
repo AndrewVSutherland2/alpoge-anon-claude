@@ -93,7 +93,7 @@ theorem submoduleSystemSubLe_9 {P : Nat.Primes} (hT : T.SubmoduleSystemSubCondit
       T.scale (N : ℝ) (T.o.pow (κ × D)) := by
   have hsup : subInProof_36 T ω a (subInProof_36 T ω b (T.o.pow (κ × D)) ⊔ T.scale (N : ℝ) (T.o.pow (κ × D))) =
       subInProof_36 T ω a (subInProof_36 T ω b (T.o.pow (κ × D))) ⊔ subInProof_36 T ω a (T.scale (N : ℝ) (T.o.pow (κ × D))) :=
-    SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _
+    SubmoduleSystem.Sub.map_sup _ _ _
   rw [hsup, mulIdentity_1529]
   exact sup_le (idealMemSpanSingletonLe_4 T ω P.prop hT N hab) (closedSubmoduleSystemLe_2 T ω a _)
 

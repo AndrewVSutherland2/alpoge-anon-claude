@@ -30,13 +30,13 @@ attribute [instance] GroupMapIdProjData.group
 
 def MvPolynomialHomogeneousCondition_4 : Prop :=
   ∀ (k : Type) [Field k] (r : ℕ) (ι : Type) (ρ : ι → MvPolynomial (Fin (r + 1)) k), Homogeneous ρ →
-    ∀ (T : MvPolynomialGroupMapIdDualNumberData ρ) (o : Fin (r + 1)) (e : Fin (r + 1) → k), T.RelativeInequalityAt (0 : T.Pt k) o e →
+    ∀ (T : MvPolynomialGroupMapIdDualNumberData ρ) (o : Fin (r + 1)) (e : Fin (r + 1) → k), T.HasChartCoords (0 : T.Pt k) o e →
     ∀ (ω : LogForms ρ) (h : ω.g = r + 1), (∀ b, ω.Λ b = ∅ ↔ T.CommGroupTopologicalSpaceOpenData b) →
-      T.DualNumberRelativeInequalityAt o e (fun a => ω.c (a.cast h.symm)) →
+      T.DualNumberSubCoords o e (fun a => ω.c (a.cast h.symm)) →
       ∃ G : ω.GroupLaw, ω.ValuationIdentityElimCondition ∧ ω.Closed ∧ ∀ (L : Type) [Field L] [Algebra k L],
         ∃ e : T.Pt L ≃+ G.Point L, ∀ P x, (e P).SrcCompatAevalIffTgtData x ↔ T.SrcCompatAevalIffTgtData P x
 
-def CorollariesLogCotangentCondition_31 : Prop := PrimeCharPCondition_21 → MvPolynomialRelativeInequalityAt → MvPolynomialLawCondition → MvPolynomialHomogeneousCondition_4
+def CorollariesLogCotangentCondition_31 : Prop := PrimeCharPCondition_21 → InvariantFormsClosed → MvPolynomialLawCondition → MvPolynomialHomogeneousCondition_4
 
 def MvPolynomialHomogeneousCondition_6 : Prop :=
   ∀ (k : Type) [Field k] (r : ℕ) (ι : Type) (ρ : ι → MvPolynomial (Fin (r + 1)) k), Homogeneous ρ →
@@ -46,7 +46,7 @@ def MvPolynomialHomogeneousCondition_6 : Prop :=
       (ω : LogForms ρ') (h : ω.g = r' + 1), Homogeneous ρ' ∧
       (∀ (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (f : R →ₐ[k] S) (P : X.Pt R),
         φ S (X.map f P) = T'.map f (φ R P)) ∧
-      T'.RelativeInequalityAt (0 : T'.Pt k) o e ∧ (∀ b, ω.Λ b = ∅ ↔ T'.CommGroupTopologicalSpaceOpenData b) ∧ T'.DualNumberRelativeInequalityAt o e fun a => ω.c (a.cast h.symm)
+      T'.HasChartCoords (0 : T'.Pt k) o e ∧ (∀ b, ω.Λ b = ∅ ↔ T'.CommGroupTopologicalSpaceOpenData b) ∧ T'.DualNumberSubCoords o e fun a => ω.c (a.cast h.symm)
 
 def CorollariesLogCotangentCondition_27 : Prop := PrimeCharPCondition_21 → MvPolynomialHomogeneousCondition_6
 

@@ -113,7 +113,7 @@ theorem ex {R : A → ∀ (l : ℕ) [Fact l.Prime], (ℕ → PadicAlgCl l) → p
     (h : logDet e fun a l _ V => R a l (V 0) fun s => V (s + 1)) :
     logDet e fun a l _ V => ∃ w, R a l w V := by
   obtain ⟨_, ⟨φ, hφ, h0⟩, h⟩ := h
-  have h1 : ComputableEncodeBoundCondition fun a p _ v => (φ a).IsSaturatedImpl p v := ⟨φ, hφ, fun _ _ _ _ => Iff.rfl⟩
+  have h1 : ComputableEncodeBoundCondition fun a p _ v => (φ a).Realize p v := ⟨φ, hφ, fun _ _ _ _ => Iff.rfl⟩
   let r : A → ℕ → ℕ := fun a i => if i.unpair.1 = 1 then i.unpair.2 else (φ a).encodeBound_2 + 1 +
     if i.unpair.1 = 0 then i else Nat.pair (i.unpair.1 - 1) i.unpair.2
   have hr : Computable fun x : A × ℕ => r x.1 x.2 :=
@@ -122,7 +122,7 @@ theorem ex {R : A → ∀ (l : ℕ) [Fact l.Prime], (ℕ → PadicAlgCl l) → p
   refine ⟨_, (isSaturatedIffGt h1 hr).padicAlgClIdentity_2 (affineHeightIdeal.succImpl hφ), fun a l _ V => ?_⟩
   have key : ∀ (w : ℕ → PadicAlgCl l) (wl : List (PadicAlgCl l)), wl.length = (φ a).encodeBound_2 + 1 →
       (∀ i ≤ (φ a).encodeBound_2, wl.getD i 0 = w i) →
-      (R a l w V ↔ (φ a).IsSaturatedImpl l fun i => eNNRealIdentity wl (normLeBoundedContinuousFunction (e l) V) (r a i)) := by
+      (R a l w V ↔ (φ a).Realize l fun i => eNNRealIdentity wl (normLeBoundedContinuousFunction (e l) V) (r a i)) := by
     intro w wl h2 h3
     refine ((h a l fun s => Nat.casesOn s w V).trans (h0 _ _ _)).trans (isSaturatedIff _ fun i hi => ?_)
     have h4 := (Nat.unpair_right_le i).trans hi
@@ -151,7 +151,7 @@ theorem all {R : A → ∀ (l : ℕ) [Fact l.Prime], (ℕ → PadicAlgCl l) → 
 theorem computablePredGtPrime (he : ComputableAlgebraicNumbersSatData e) (h : logDet e P) :
     ComputablePred fun x : A × ℕ => ∃ _ : Fact x.2.Prime, P x.1 x.2 fun _ _ => 0 := by
   obtain ⟨_, ⟨φ, hφ, h0⟩, h⟩ := h
-  have h1 : ComputableEncodeBoundCondition fun a p _ v => (φ a).IsSaturatedImpl p v := ⟨φ, hφ, fun _ _ _ _ => Iff.rfl⟩
+  have h1 : ComputableEncodeBoundCondition fun a p _ v => (φ a).Realize p v := ⟨φ, hφ, fun _ _ _ _ => Iff.rfl⟩
   refine (affineHeightIdeal.computablePredGt (h1.computablePredGtPrime_4 he) (g := fun x : A × ℕ => (x.1, x.2,
     (List.range ((φ x.1).encodeBound_2 + 1)).map fun i => if i.unpair.1 = 0 then encodableDecode AlgebraicNumbers i.unpair.2 else 0))
     (Computable.fst.pair (Computable.snd.pair (affineHeightIdeal.map (affineHeightIdeal.computableGtRange (affineHeightIdeal.succImpl (hφ.comp Computable.fst)))

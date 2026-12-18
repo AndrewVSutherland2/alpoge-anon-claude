@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IMemRules
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.hMap_21
-open Matrix Complex BinaryPolynomialImpl PureShimura.L
+open Matrix Complex MatrixLieAlgebras PureShimura.L
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 open Lie (colIdentity)
 
@@ -16,7 +16,7 @@ theorem adjoinMembership_22 (addBound_3 : F.LieSubmoduleCondition) (h : subfield
   · exact matrixMemAdjoin_3 a a1
   · exact Algebra.subset_adjoin ⟨_, .inl rfl, rfl⟩
 
-theorem rulesMatrix (l1 : SiegelModularVarieties.coefficientNormImpl) (addBound_3 : F.LieSubmoduleCondition) : SubfieldSubringCondition_2 := fun D g => ⟨0, fun y U ρ τ i h => by
+theorem rulesMatrix (l1 : SiegelModularVarieties.ComplexStructureFacts) (addBound_3 : F.LieSubmoduleCondition) : SubfieldSubringCondition_2 := fun D g => ⟨0, fun y U ρ τ i h => by
   have t := h.re.2.1
   have p := ((l1 g).1 _ t).2.2.1
   have cBImpl : ∀ b ∈ rulesImpl U ρ i, matrixInProof_10 ℝ b * ofRealIdentity τ = ofRealIdentity τ * matrixInProof_10 ℝ b ∧ ringHomEqSupport b ∈ rulesImpl U ρ i := fun b m =>

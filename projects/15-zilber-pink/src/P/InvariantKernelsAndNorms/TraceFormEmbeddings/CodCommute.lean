@@ -5,7 +5,7 @@ import P.SiegelModularVarieties.LieNormalizers.Term
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.sourceInProof
-open Matrix Finset SubmoduleSystem PureShimura.L PureShimura.Top.U Polynomial NumberField Filter
+open Matrix Finset TraceFormEmbeddings PureShimura.L PureShimura.Top.U Polynomial NumberField Filter
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition PrimeMatrixCondition Pair DenMatrixCondition)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition IsFieldAdjoinCondition)
 open E.TraceCompCommExtIffMulVecTheory (prodGt mvPolynomialIff_2 LtImpl elimSubmodule)
@@ -56,7 +56,7 @@ theorem normLeC (existsMemPtsSubMembership : IsFieldAdjoinCondition) (mapMapEval
   obtain ⟨B, hB⟩ := natDegreeEqPolynomial p pos existsMvPolynomialIdeal.hcAnd s₀.1
   obtain ⟨Z₀, hZImpl⟩ := Algebra.adjoin_mem_exists_aeval _ _ p.cm.2.2.2.2.2.1
   obtain ⟨N, ⟨⟨n1, n2Impl⟩, toNNRealSubmodule, powBoundInProof_3⟩, addLePow, mulLePow_4, coreInProof_4⟩ := ((((eventually_all.2 fun k => evalEqDivX (ρ₀ k)).and (eventually_all.2 fun k => evalEqDivX (B k))).and
-    ((eventually_all.2 fun k => evalEqDivX (e₀ k)).and (evalEqDivX matrixInProof_953))).and ((evalEqDivX matrixInProof_953⁻¹).and ((evalEqDivX a₀).and (evalEqDivX (isKillingDistinct D₀.L ℚ)⁻¹)))).exists
+    ((eventually_all.2 fun k => evalEqDivX (e₀ k)).and (evalEqDivX matrixInProof_953))).and ((evalEqDivX matrixInProof_953⁻¹).and ((evalEqDivX a₀).and (evalEqDivX (killingMatrix D₀.L ℚ)⁻¹)))).exists
   have inlInr_2 := N.factorial_pos
   generalize N.factorial = N at *
   obtain ⟨C₁, c1⟩ := singleIdentity_8 (SiegelModularVarieties.ThetaGaloisAction.sumBound_22 (TorCondition.posDefInProof h₀)) (of fun k l => (matrixInProof_6 (ρ₀ k) * matrixInProof_6 (ρ₀ l)).trace)
@@ -78,9 +78,9 @@ theorem normLeC (existsMemPtsSubMembership : IsFieldAdjoinCondition) (mapMapEval
     fun φ x => (ComplexEmbedding.IsReal.coe_embedding_apply _ x).symm⟩
   have hτ : ∀ x, (AddSubmonoidTotalDegreeCondition_2 F x : ℝ) = ∑ φ, τ φ x := fun x => Complex.ofReal_injective (by
     simp only [Complex.ofReal_sum, ← hTraceIdentity_2, Complex.ofReal_ratCast]; exact trace_eq_sum_embeddings ℂ (K := ℚ) (L := F) (x := x))
-  obtain ⟨dimInProof_29, finsuppStrictBound, w1Impl, w2Impl⟩ := hat (R := F) p
+  obtain ⟨dimInProof_29, argumentInProof_399, w1Impl, w2Impl⟩ := hat (R := F) p
   obtain ⟨η, a2, hη⟩ := w2Impl ε g.c
-  obtain ⟨j, -, hj⟩ := g.matrixDep b s₀ finsuppStrictBound
+  obtain ⟨j, -, hj⟩ := g.matrixDep b s₀ argumentInProof_399
   have j2Impl : mvPolynomialInProof_5 F a₀ * mvPolynomialInProof_5 F a₀ * η = j • η := (mulIdentity_34 rfl a2).trans (completeSpaceCoeMemConnected hB fun u =>
     (forallFinTwoSignIdentityMap hη w1Impl u).symm.trans ((congrArg (matrixZModEqEval_2 F ρ₀ <| · *ᵥ u) hj).trans (rangeMemSubring hη j u)))
   have hPowEqMulLeMulOfNonnegRight_3 : η * η = η := completeSpaceCoeMemConnected hB fun u => (forallFinTwoSignIdentityMap hη hη u).symm.trans ((congrArg (matrixZModEqEval_2 F ρ₀ <| · *ᵥ u) g.g.idImpl).trans (hη u))
@@ -153,8 +153,8 @@ theorem normLeC (existsMemPtsSubMembership : IsFieldAdjoinCondition) (mapMapEval
     rw [← hQ]; push_cast; ring
   have cl : ∀ {b c} {ψ : FlipCondition b ℚ} (A : Matrix (Fin b) (Fin c) F), ψ.det ≠ 0 → mvPolynomialInProof_5 F ψ⁻¹ * (mvPolynomialInProof_5 F ψ * A) = A := fun A h => by
     rw [← Matrix.mul_assoc, ← mvPolynomialIdentity_15, nonsing_inv_mul _ h.isUnit, mvPolynomialEqOne, Matrix.one_mul]
-  have hProdMemIdentity := (iN coreInProof_4).mul (frameFrame (A := mvPolynomialInProof_5 F (isKillingDistinct D₀.L ℚ) * G) fun w Z _ e u v => by
-    have k : mvPolynomialInProof_5 F (isKillingDistinct D₀.L ℚ) = isKillingDistinct D₀.L F := Matrix.ext fun _ _ => Rat.cast_intCast _
+  have hProdMemIdentity := (iN coreInProof_4).mul (frameFrame (A := mvPolynomialInProof_5 F (killingMatrix D₀.L ℚ) * G) fun w Z _ e u v => by
+    have k : mvPolynomialInProof_5 F (killingMatrix D₀.L ℚ) = killingMatrix D₀.L F := Matrix.ext fun _ _ => Rat.cast_intCast _
     rw [g.g.evalIdentity_3 (k ▸ GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory.subalgebraMatrix.isKillingDistinct fun x => (mvPolynomialIff_2.1 g.c x).symm) (C := ω w * ι) (by
       rw [mvPolynomialIdentity_15, ← Matrix.mul_assoc, g.o, Matrix.smul_mul, g.i]), ← g.isKillingDistinct, ← e]
     simp only [mul_apply, transpose_apply, mul_sum, sum_mul, ← mul_assoc, mul_right_comm (r : ℚ)]

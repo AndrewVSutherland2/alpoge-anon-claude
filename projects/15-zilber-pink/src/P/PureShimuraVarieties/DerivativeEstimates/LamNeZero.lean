@@ -40,8 +40,8 @@ end
 
 variable {D : Dt}
 variable (D) in
-def lamNeZero_2 : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] ℂ := toBilin' (isKillingDistinct D.L ℂ)
-lemma mulIdentity_136 (S T : FlipCondition D.n ℂ) (x y : MatrixMvPolynomialCondition D.n ℂ) : lamNeZero_2 D (S *ᵥ x) (T *ᵥ y) = x ⬝ᵥ (Sᵀ * isKillingDistinct D.L ℂ * T) *ᵥ y := by
+def lamNeZero_2 : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] ℂ := toBilin' (killingMatrix D.L ℂ)
+lemma mulIdentity_136 (S T : FlipCondition D.n ℂ) (x y : MatrixMvPolynomialCondition D.n ℂ) : lamNeZero_2 D (S *ᵥ x) (T *ᵥ y) = x ⬝ᵥ (Sᵀ * killingMatrix D.L ℂ * T) *ᵥ y := by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec x, vecMul_transpose]
   exact toBilin'_apply' _ _ _
 lemma mulIdentityOneMulVecEq (a x y : MatrixMvPolynomialCondition D.n ℂ) : lamNeZero_2 D x (ad D.L ℂ a *ᵥ y) = -lamNeZero_2 D (ad D.L ℂ a *ᵥ x) y := by
@@ -106,7 +106,7 @@ lemma fieldIdentity {η : MatrixMvPolynomialCondition D.n ℂ} (e : D.ofRealIden
   simp only [← matrixIdentity_13, Dt.e2, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, mulVec_add, mulVec_smul, s, e, z]
   module
 
-theorem arithmeticEqMvPolynomial {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ) : D.castGt (idealIdentity ℂ γ) (c.pt v) *
+theorem arithmeticEqMvPolynomial {γ : memPts D.n} (g : IsAut D.L D.y₀ γ) : D.castGt (idealIdentity ℂ γ) (c.pt v) *
     (LinearMap.toMatrix' (fderiv ℂ (fun v => c.cd (arithmeticAction γ (c.pt v))) v).toLinearMap).det = 1 := by
   obtain ⟨m1, prodEqMul, -⟩ := c.bij.2 _ (arithmeticActionMembership g (c.bij.1 v h).1)
   have e1 := (HasFDerivAt.comp (g := c.pt) (f := fun v => c.cd (arithmeticAction γ (c.pt v))) v
@@ -141,8 +141,8 @@ theorem arithmeticEqMvPolynomial {γ : memPts D.n} (g : ArithmeticActionConditio
     rw [hG, Matrix.mul_assoc, c.op.2.2.2.2, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec, hF, one_mulVec]
   have d : (1 + c.B * ((A - 1) * G)).det = A.det := by
     rw [det_one_add_mul_comm, Matrix.mul_assoc, g2, mul_one, add_sub_cancel]
-  have k : (D.natDegreeNeEval_2 D.y₀ * idealIdentity ℂ γ * D.e2 (c.B *ᵥ v) * D.natDegreeNeEval_2 D.y₀ + (1 - D.natDegreeNeEval_2 D.y₀))ᵀ * isKillingDistinct D.L ℂ *
-      (1 + c.B * ((A - 1) * G)) = isKillingDistinct D.L ℂ := mvPolynomialIdentity_4 fun u x => by
+  have k : (D.natDegreeNeEval_2 D.y₀ * idealIdentity ℂ γ * D.e2 (c.B *ᵥ v) * D.natDegreeNeEval_2 D.y₀ + (1 - D.natDegreeNeEval_2 D.y₀))ᵀ * killingMatrix D.L ℂ *
+      (1 + c.B * ((A - 1) * G)) = killingMatrix D.L ℂ := mvPolynomialIdentity_4 fun u x => by
     have b : ∀ s w, lamNeZero_2 D (D.natDegreeNeEval_2 D.y₀ *ᵥ s) (c.B *ᵥ w) = lamNeZero_2 D s (c.B *ᵥ w) := fun s w => by
       rw [← mapSmulMapSubEq, xIdentity_16 (mulVecMulVecMemEq c w)]
     have a := e3Impl _ (G *ᵥ x) (addIdentityMulVecNegEq D.mem u)

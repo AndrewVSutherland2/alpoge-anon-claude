@@ -2,21 +2,21 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.TwoFourNeZero
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.mvPowerSeries_2
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 variable {K : Type} {F : Type} [NormedField K] [IsAlgClosed K] [Field F] [Algebra K F] {t : F} [ValuationTacticClass K t]
 local notation "T" => sumIffAeval K t
 variable {C : RealDepData K t} {μ π a δ s w b c r n Q : subringInProof_32 K t} (N : mvPowerSeries_2 C μ π a δ s w b c r n Q)
 include N
 
-theorem rangeEqIdeal {j₀ : subringInProof_32 K t} (c₀ : addSubgroupLam j₀) (h₀ : pairedWronskianRatio (C.p - j₀ * C.x * C.z) ≤ pairedWronskianRatio (μ ^ 2)) : ∃ e k l g L : subringInProof_32 K t,
+theorem rangeEqIdeal {j₀ : subringInProof_32 K t} (c₀ : addSubgroupLam j₀) (h₀ : subringNorm (C.p - j₀ * C.x * C.z) ≤ subringNorm (μ ^ 2)) : ∃ e k l g L : subringInProof_32 K t,
     addSubgroupLam e ∧ addSubgroupLam k ∧ addSubgroupLam l ∧
-    s ^ 2 + T + π ^ 2 * s - (e * Q + k * T ^ 2 + l * 1) = g ∧ pairedWronskianRatio L ≤ max (pairedWronskianRatio (μ ^ 2)) (pairedWronskianRatio ((π ^ 2) ^ 2 * μ)) ∧
-    pairedWronskianRatio (g ^ 2) ≤ pairedWronskianRatio L ∧ pairedWronskianRatio (e ^ 2 + μ) ≤ pairedWronskianRatio L ∧ pairedWronskianRatio (μ * π ^ 2 + e ^ 3) ≤ pairedWronskianRatio L := by
+    s ^ 2 + T + π ^ 2 * s - (e * Q + k * T ^ 2 + l * 1) = g ∧ subringNorm L ≤ max (subringNorm (μ ^ 2)) (subringNorm ((π ^ 2) ^ 2 * μ)) ∧
+    subringNorm (g ^ 2) ≤ subringNorm L ∧ subringNorm (e ^ 2 + μ) ≤ subringNorm L ∧ subringNorm (μ * π ^ 2 + e ^ 3) ≤ subringNorm L := by
   have := N.valuationLtIsAlgebraic; have := N.grImpl; have := N.twoInProof_3; have := N.padicIntDistinct; have := N.cc; have := N.cbImpl; have := N.twoInProof; have matrixGeneralLinearGroup_3 := N.matrixGeneralLinearGroup_3
   have := N.ga; have := N.subgroupEquiv_13; have := C.mvPolynomialInProof_10; have := C.existsIsUnitFactorial; have := C.gp
   have hμ := N.hμ
-  have hE : pairedWronskianRatio (s ^ 2 + T + π ^ 2 * s) < 1 := (congrArg pairedWronskianRatio (by ring)).trans_lt (nonnegativeLtR (nonnegativeLtR N.hs
+  have hE : subringNorm (s ^ 2 + T + π ^ 2 * s) < 1 := (congrArg subringNorm (by ring)).trans_lt (nonnegativeLtR (nonnegativeLtR N.hs
     ((nonnegativeBound 2 T).trans_lt (by rw [C.n2Impl]; norm_num))) ((nonnegativeBound π (π * s)).trans_lt N.hπ))
   obtain ⟨e, k, l, ce, matrixInProof_23, cl, ne, mulIdentity_16, nlImpl, ho⟩ := C.nonnegativeLtOne_3 (k := 2) (f' := T ^ 2) (f'' := 1) (g := s ^ 2 + T + π ^ 2 * s) matrixGeneralLinearGroup_3
     (by gg) (by gg) (fun R v x hx y hy z hz h => by
@@ -30,10 +30,10 @@ theorem rangeEqIdeal {j₀ : subringInProof_32 K t} (c₀ : addSubgroupLam j₀)
   replace nlImpl := nlImpl.trans_lt hE
   obtain ⟨g, hg⟩ : ∃ g, s ^ 2 + T + π ^ 2 * s - (e * Q + k * T ^ 2 + l * 1) = g := ⟨_, rfl⟩
   have subgroupNormSq : subgroupEquiv 2 g := by rw [← hg]; gg
-  have valuationSubringInProof_2 : pairedWronskianRatio g < 1 := hg ▸ nonnegativeLtR_2 hE (nonnegativeLtR (nonnegativeLtR ((nonnegativeBound _ _).trans_lt ne) ((nonnegativeBound _ _).trans_lt mulIdentity_16))
+  have valuationSubringInProof_2 : subringNorm g < 1 := hg ▸ nonnegativeLtR_2 hE (nonnegativeLtR (nonnegativeLtR ((nonnegativeBound _ _).trans_lt ne) ((nonnegativeBound _ _).trans_lt mulIdentity_16))
     ((nonnegativeBound _ _).trans_lt nlImpl))
-  have sp : ∀ {x : subringInProof_32 K t} (m : ℕ), pairedWronskianRatio x < 1 → pairedWronskianRatio (x ^ (m + 1)) < 1 := fun m h =>
-    (congrArg pairedWronskianRatio (pow_succ _ m)).trans_lt ((nonnegativeBound_3 _ _).trans_lt h)
+  have sp : ∀ {x : subringInProof_32 K t} (m : ℕ), subringNorm x < 1 → subringNorm (x ^ (m + 1)) < 1 := fun m h =>
+    (congrArg subringNorm (pow_succ _ m)).trans_lt ((nonnegativeBound_3 _ _).trans_lt h)
   obtain ⟨L1, -, e1⟩ := primrecSuccNonneg_4 (g ^ 2) (e ^ 2 + μ)
   obtain ⟨L2, -, e2⟩ := primrecSuccNonneg_4 (k ^ 2 + l ^ 2 + (w + c) ^ 4 + μ * (k + l)) (μ * π ^ 2 + e ^ 3)
   obtain ⟨L, algebraMapInProof, eL⟩ := primrecSuccNonneg_4 L1 L2
@@ -43,7 +43,7 @@ theorem rangeEqIdeal {j₀ : subringInProof_32 K t} (c₀ : addSubgroupLam j₀)
   have b3Impl := ((le_max_left _ _).trans (le_max_right _ _)).trans eL.ge
   have b4Impl := ((le_max_right _ _).trans (le_max_right _ _)).trans eL.ge
   refine ⟨e, k, l, g, L, ce, matrixInProof_23, cl, hg, le_of_not_gt fun hL => ?_, b1Impl, b2Impl, b4Impl⟩
-  have idealInProof_5 : pairedWronskianRatio L < 1 := eL.trans_lt (max_lt (max_lt (sp 1 valuationSubringInProof_2) (nonnegativeLtR (sp 1 ne) hμ)) (max_lt
+  have idealInProof_5 : subringNorm L < 1 := eL.trans_lt (max_lt (max_lt (sp 1 valuationSubringInProof_2) (nonnegativeLtR (sp 1 ne) hμ)) (max_lt
     (nonnegativeLtR (nonnegativeLtR (nonnegativeLtR (sp 1 mulIdentity_16) (sp 1 nlImpl)) (sp 3 N.small)) ((nonnegativeBound _ _).trans_lt hμ))
     (nonnegativeLtR ((nonnegativeBound _ _).trans_lt hμ) (sp 2 ne))))
   obtain ⟨y, subIffAsIdeal, rfl⟩ := algebraMapInProof.pNeNatDegree two_pos
@@ -51,7 +51,7 @@ theorem rangeEqIdeal {j₀ : subringInProof_32 K t} (c₀ : addSubgroupLam j₀)
   obtain ⟨m1, prodEqMul⟩ := max_lt_iff.1 hL
   have p0 := (isOfFinOrderLeSpan _).trans_lt m1
   have y0Impl := nonnegativeNeZero p0
-  have ny : pairedWronskianRatio y < 1 := (nonnegativeEqDet (g := 1) (by rwa [one_pow, nonnegativeEqOne])).trans_eq nonnegativeEqOne
+  have ny : subringNorm y < 1 := (nonnegativeEqDet (g := 1) (by rwa [one_pow, nonnegativeEqOne])).trans_eq nonnegativeEqOne
   obtain ⟨G, rfl, -, hMulIdentityNonnegativeBound⟩ := subIffAsIdeal.mulIdentity_10 (nonnegativeBound_2 two_ne_zero b1Impl)
   replace subgroupNormSq := hMulIdentityNonnegativeBound 2 subgroupNormSq
   obtain ⟨i, h4, ci, -⟩ := algebraMapInProof.mulIdentity_10 b2Impl
@@ -63,9 +63,9 @@ theorem rangeEqIdeal {j₀ : subringInProof_32 K t} (c₀ : addSubgroupLam j₀)
   obtain ⟨S, hS⟩ : ∃ S, S = i * T ^ 4 * (1 + T) ^ 2 + j * T ^ 5 + x * s * T ^ 3 * (1 + T) ^ 3 + (1 + T) ^ 4 * G ^ 2 * T :=
     ⟨_, rfl⟩
   obtain ⟨y₀, y₁, g₀, g₁, hW, he⟩ : ∃ y₀ y₁, subgroupEquiv 3 y₀ ∧ subgroupEquiv 3 y₁ ∧
-      pairedWronskianRatio (Q ^ 4 * C.p - y ^ 2 * (j₀ * S) - T ^ 7 * y₀ - y₁) < pairedWronskianRatio (y ^ 2) ∧ pairedWronskianRatio (e ^ 4) < pairedWronskianRatio (y ^ 2) := by
+      subringNorm (Q ^ 4 * C.p - y ^ 2 * (j₀ * S) - T ^ 7 * y₀ - y₁) < subringNorm (y ^ 2) ∧ subringNorm (e ^ 4) < subringNorm (y ^ 2) := by
     obtain ⟨B, _, ψ, hψ⟩ := tailGt (K := K) (t := t) p0
-    have f := fun {z : subringInProof_32 K t} (h : pairedWronskianRatio z < 1) => (hψ _).2 (algebraMapInProof.valuationStrictBound_2 y0Impl h)
+    have f := fun {z : subringInProof_32 K t} (h : subringNorm z < 1) => (hψ _).2 (algebraMapInProof.valuationStrictBound_2 y0Impl h)
     have g1 := f N.hπ
     have g2 := f ne
     have continuousLinearMapInProof := f mulIdentity_16

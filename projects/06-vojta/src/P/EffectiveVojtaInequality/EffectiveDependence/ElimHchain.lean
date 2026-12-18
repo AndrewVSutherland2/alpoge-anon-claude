@@ -112,7 +112,7 @@ private lemma algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {a b :
   obtain ⟨H, hH, hb, he⟩ := hx
   exact ⟨H, hH, boundedDegree hab hb, he⟩
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 3 * b + 1 ≤ G b := by
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 3 * b + 1 ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith [hG.2 b]
 

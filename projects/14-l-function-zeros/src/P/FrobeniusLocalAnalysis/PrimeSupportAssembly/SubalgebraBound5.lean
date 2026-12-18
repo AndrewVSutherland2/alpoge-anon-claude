@@ -15,8 +15,8 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem subalgebraBound_9 {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (p : R.supp) {κ : Type} [Fintype κ]
+theorem subalgebraBound_9 {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (p : R.supp) {κ : Type} [Fintype κ]
     {S : κ → (L ≃ₐ[ℚ] L) → ℝ → ℝ} {n J : ℕ} (h : (R.L' p).LocalResolutionDataNatSumLeFlatData subalgebraInProof.a₀ S n J) (k : κ) (τ : L ≃ₐ[ℚ] L) (j : ℕ)
     (hf : (R.L' p).flat subalgebraInProof.a₀ (S k) τ j ≠ 0) : (R.L' p).expInProof_12 j ≤ subalgebraInProof.a₀ := by
   set E := R.L' p with hE

@@ -123,7 +123,7 @@ lemma mvPolynomialGt_48 (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCond
       (b.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (oneBound_139 τ) (by omega)) c')))
   | mul_X p i hp => simp only [map_mul, MvPolynomial.eval_X, norm_mul]; exact hp.mul (normGt_4 j2Impl m0 _)
 
-theorem matrixMatrix_4 (ac : SubringCoreConditionCondition) (l1 : coefficientNormImpl) (a2 : submoduleMatrix_4) (st : SubgroupOverCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (m0 : SequenceOfBlowupsCondition.SubmoduleSymCondition) : SubdomainZilberPink.LieMvPolynomialCondition_3 := by
+theorem matrixMatrix_4 (ac : SubringCoreConditionCondition) (l1 : ComplexStructureFacts) (a2 : submoduleMatrix_4) (st : SubgroupOverCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (m0 : SequenceOfBlowupsCondition.SubmoduleSymCondition) : SubdomainZilberPink.LieMvPolynomialCondition_3 := by
   intro g 𝔥 G _ a j w G₀ M 𝒯 S
   have D := S.existsMvPolynomialIdeal
   obtain ⟨c1, c2, c3Impl, ofNatCond⟩ := ac g

@@ -140,13 +140,13 @@ theorem mulVecIdentity {I ν J : Type} [Fintype I] [Fintype ν] [Finite J] (L : 
     have e₂ : (fun s : ℂ => L a + s • w) ⁻¹' {b ∈ U | ∀ j, Φ j (a, b) = 0} ∈ 𝓝 0 := by
       filter_upwards [t₃.eventually u, t₂.eventually (eventually_all.2 e)] with s h₁ h₂
       exact ⟨h₁, fun j => finiteIndexInProof_6 s ▸ h₂ j⟩
-    have finsuppStrictBound : w = 0 := by
-      by_contra finsuppStrictBound
+    have argumentInProof_399 : w = 0 := by
+      by_contra argumentInProof_399
       have c := n.preimage_of_injOn (f := fun s : ℂ => L a + s • w)
-        ((add_right_injective _).comp (smul_left_injective ℂ finsuppStrictBound)).injOn
+        ((add_right_injective _).comp (smul_left_injective ℂ argumentInProof_399)).injOn
       obtain ⟨s, h₁, h₂⟩ := (c.dense_compl ℝ).inter_nhds_nonempty e₂
       exact h₁ h₂
-    have := congrArg (Complex.I • ·) finsuppStrictBound
+    have := congrArg (Complex.I • ·) argumentInProof_399
     simp only [w, smul_add, smul_smul, Complex.I_mul_I, neg_one_smul, smul_zero] at this
     exact (add_neg_eq_zero.1 this).symm
   have k : ∀ {κ : Type} (c : ℂ) (z : κ → ℂ), c • z = c.re • z + c.im • Complex.I • z := fun c z => by

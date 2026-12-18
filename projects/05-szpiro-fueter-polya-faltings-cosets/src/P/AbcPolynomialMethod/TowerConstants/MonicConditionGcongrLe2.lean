@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.TowerConstants.DegreeBelow
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
-open Arithmetic.BinaryForms Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.BinaryForms Arithmetic.E.ConstantTowerBounds
 
 private theorem gcongrLe (s q t : ℕ) (hq : 3 ≤ q) : 24 ≤ cardMaxCandidateOrder s q t :=
   calc 24 = 6 * 1 * 4 * 1 := rfl

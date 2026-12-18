@@ -14,7 +14,7 @@ theorem replaceSucc : ArithmeticCondition_30 := by
   set W : PluriForm k K p m := PiTensorProduct.tprod K fun _ => wedgeD k p τ with hW
   have hpowImpl : ∀ y, existsSubalgebraAlgebraicIndependent k m τ y = y • W := fun _ => rfl
   have hPolynomialGtAlgebraMap : W ≠ 0 := fun h => h0 (by rw [hpowImpl, h, smul_zero])
-  have rEqZero : f 0 ≠ 0 := fun h => h0 (by rw [hpowImpl, h, zero_smul])
+  have argumentInProof_438 : f 0 ≠ 0 := fun h => h0 (by rw [hpowImpl, h, zero_smul])
   have hfsImpl : ∀ i : Fin p, f i.succ = g i * f 0 := by
     intro i
     have h := hgf i
@@ -22,11 +22,11 @@ theorem replaceSucc : ArithmeticCondition_30 := by
     exact sub_eq_zero.mp ((smul_eq_zero.mp h).resolve_right hPolynomialGtAlgebraMap)
   have hfne : ∀ i, f i ≠ 0 := by
     intro i
-    refine Fin.cases rEqZero (fun j => ?_) i
+    refine Fin.cases argumentInProof_438 (fun j => ?_) i
     rw [hfsImpl j]
-    exact mul_ne_zero (hg.ne_zero j) rEqZero
+    exact mul_ne_zero (hg.ne_zero j) argumentInProof_438
   have hSuccIdentity_4 : ∀ i : Fin p, g i = f i.succ / f 0 := fun i => by
-    rw [hfsImpl i, mul_div_cancel_right₀ _ rEqZero]
+    rw [hfsImpl i, mul_div_cancel_right₀ _ argumentInProof_438]
   rcases Nat.eq_zero_or_pos m with hm | hm
   · exfalso
     subst hm

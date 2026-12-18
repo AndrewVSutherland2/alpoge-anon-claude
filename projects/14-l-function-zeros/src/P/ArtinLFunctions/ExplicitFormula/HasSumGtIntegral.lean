@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ExplicitFormula.CardCoef
+public import P.ArtinLFunctions.ExplicitFormula.RampWeightMellin
 public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.FrobeniusWeight
 import P.ArtinLFunctions.ExplicitFormula.AddIdentity
 import P.ArtinLFunctions.ExplicitFormula.IntegralIdentity
@@ -51,7 +51,7 @@ theorem measurableGtAdd (σ : G) (pj : ℕ × ℕ) :
     (by fun_prop : Continuous fun t : ℝ => -((pj.2 : ℂ) * (2 + (t : ℂ) * I))).measurable)
 
 theorem normLePow_55 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) (t : ℝ) :
-    ‖artinLSeries_17 ξ h (2 + t * I)‖ ≤ 2 * (ξ + h) ^ ((2 : ℝ) + 1) / h * (1 + t ^ 2)⁻¹ := by
+    ‖rampWeightMellin ξ h (2 + t * I)‖ ≤ 2 * (ξ + h) ^ ((2 : ℝ) + 1) / h * (1 + t ^ 2)⁻¹ := by
   have hreImpl : (2 + t * I : ℂ).re = 2 := by simp
   have hle := normBoundInProof_19 hξ hh (s := 2 + t * I) (by rw [hreImpl]; norm_num)
   rw [hreImpl] at hle
@@ -66,7 +66,7 @@ theorem normLePow_55 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) (t : ℝ) :
     nlinarith [mul_le_mul_of_nonneg_left hab ha0]
   have hpos : 0 < 1 + t ^ 2 := by positivity
   have hX : 0 ≤ 2 * (ξ + h) ^ ((2 : ℝ) + 1) / h := by positivity
-  calc ‖artinLSeries_17 ξ h (2 + t * I)‖
+  calc ‖rampWeightMellin ξ h (2 + t * I)‖
       ≤ 2 * (ξ + h) ^ ((2 : ℝ) + 1) / (h * ‖(2 + t * I : ℂ)‖ * ‖(2 + t * I + 1 : ℂ)‖) := hle
     _ = 2 * (ξ + h) ^ ((2 : ℝ) + 1) / h / (‖(2 + t * I : ℂ)‖ * ‖(2 + t * I + 1 : ℂ)‖) := by
       rw [mul_assoc, div_mul_eq_div_div]
@@ -74,26 +74,26 @@ theorem normLePow_55 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) (t : ℝ) :
     _ = _ := div_eq_mul_inv _ _
 
 theorem continuousGtAdd_2 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
-    Continuous fun t : ℝ => artinLSeries_17 ξ h (2 + t * I) := by
+    Continuous fun t : ℝ => rampWeightMellin ξ h (2 + t * I) := by
   rw [continuous_iff_continuousAt]
   intro t
   have hd := differentiableAtInProof_4 hξ hh (s := 2 + t * I) (by norm_num)
   exact hd.continuousAt.comp (f := fun t : ℝ => (2 : ℂ) + t * I) (by fun_prop)
 
 theorem integrableGtAdd_4 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
-    Integrable fun t : ℝ => artinLSeries_17 ξ h (2 + t * I) :=
+    Integrable fun t : ℝ => rampWeightMellin ξ h (2 + t * I) :=
   Integrable.mono' (integrable_inv_one_add_sq.const_mul (2 * (ξ + h) ^ ((2 : ℝ) + 1) / h))
     (continuousGtAdd_2 hξ hh).aestronglyMeasurable
     (ae_of_all _ fun t => normLePow_55 hξ hh t)
 
 theorem integralEqPow_4 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) (σ : G) (pj : ℕ × ℕ) :
-    1 / (2 * Real.pi) * ∫ t : ℝ, primeLog sh σ (2 + t * I) pj * artinLSeries_17 ξ h (2 + t * I) =
+    1 / (2 * Real.pi) * ∫ t : ℝ, primeLog sh σ (2 + t * I) pj * rampWeightMellin ξ h (2 + t * I) =
       ((primeLog_2 sh σ pj * maxMin_10 ξ h ((pj.1 : ℝ) ^ pj.2) : ℝ) : ℂ) := by
   by_cases hp : pj.1.Prime ∧ 1 ≤ pj.2
   · have hx : 0 < (pj.1 : ℝ) ^ pj.2 := pow_pos (Nat.cast_pos.2 hp.1.pos) _
-    have e : ∀ t : ℝ, primeLog sh σ (2 + t * I) pj * artinLSeries_17 ξ h (2 + t * I) =
+    have e : ∀ t : ℝ, primeLog sh σ (2 + t * I) pj * rampWeightMellin ξ h (2 + t * I) =
         (primeLog_2 sh σ pj : ℂ) *
-          (artinLSeries_17 ξ h (2 + t * I) * (((pj.1 : ℝ) ^ pj.2 : ℝ) : ℂ) ^ (-(2 + t * I))) := by
+          (rampWeightMellin ξ h (2 + t * I) * (((pj.1 : ℝ) ^ pj.2 : ℝ) : ℂ) ^ (-(2 + t * I))) := by
       intro t
       rw [powIdentity_1157, powIdentity_901]
       ring
@@ -115,28 +115,28 @@ theorem MatrixInProof_3.hasSumGtIntegral (D : MatrixInProof_3 sh) (hsh : ZeroFre
       (1 / (2 * Real.pi) * ∫ t : ℝ, D.cardCoef σ ξ h (2 + t * I)) := by
   have hW := HasSumIntegralOfSummableIntegralTheory.integrableGtAdd_4 hξ hh
   have hnorm : ∀ (pj : ℕ × ℕ) (t : ℝ),
-      ‖primeLog sh σ (2 + t * I) pj * artinLSeries_17 ξ h (2 + t * I)‖ =
-        ‖primeLog sh σ 2 pj‖ * ‖artinLSeries_17 ξ h (2 + t * I)‖ := by
+      ‖primeLog sh σ (2 + t * I) pj * rampWeightMellin ξ h (2 + t * I)‖ =
+        ‖primeLog sh σ 2 pj‖ * ‖rampWeightMellin ξ h (2 + t * I)‖ := by
     intro pj t
     rw [norm_mul, HasSumIntegralOfSummableIntegralTheory.normIdentity_115]
   have hint : ∀ pj : ℕ × ℕ,
-      Integrable fun t : ℝ => primeLog sh σ (2 + t * I) pj * artinLSeries_17 ξ h (2 + t * I) := by
+      Integrable fun t : ℝ => primeLog sh σ (2 + t * I) pj * rampWeightMellin ξ h (2 + t * I) := by
     intro pj
     refine Integrable.mono' (hW.norm.const_mul ‖primeLog sh σ 2 pj‖) ?_
       (ae_of_all _ fun t => (hnorm pj t).le)
     exact (HasSumIntegralOfSummableIntegralTheory.measurableGtAdd σ pj).aestronglyMeasurable.mul hW.aestronglyMeasurable
   have hsum : Summable fun pj : ℕ × ℕ =>
-      ∫ t : ℝ, ‖primeLog sh σ (2 + t * I) pj * artinLSeries_17 ξ h (2 + t * I)‖ := by
+      ∫ t : ℝ, ‖primeLog sh σ (2 + t * I) pj * rampWeightMellin ξ h (2 + t * I)‖ := by
     have e : (fun pj : ℕ × ℕ =>
-        ∫ t : ℝ, ‖primeLog sh σ (2 + t * I) pj * artinLSeries_17 ξ h (2 + t * I)‖) =
-          fun pj => ‖primeLog sh σ 2 pj‖ * ∫ t : ℝ, ‖artinLSeries_17 ξ h (2 + t * I)‖ := by
+        ∫ t : ℝ, ‖primeLog sh σ (2 + t * I) pj * rampWeightMellin ξ h (2 + t * I)‖) =
+          fun pj => ‖primeLog sh σ 2 pj‖ * ∫ t : ℝ, ‖rampWeightMellin ξ h (2 + t * I)‖ := by
       funext pj
       simp_rw [hnorm]
       exact integral_const_mul _ _
     rw [e]
     exact (HasSumIntegralOfSummableIntegralTheory.summableGtNorm_8 D σ).mul_right _
   have hS := hasSum_integral_of_summable_integral_norm hint hsum
-  have hptImpl : ∀ t : ℝ, ∑' pj : ℕ × ℕ, primeLog sh σ (2 + t * I) pj * artinLSeries_17 ξ h (2 + t * I) =
+  have hptImpl : ∀ t : ℝ, ∑' pj : ℕ × ℕ, primeLog sh σ (2 + t * I) pj * rampWeightMellin ξ h (2 + t * I) =
       D.cardCoef σ ξ h (2 + t * I) := by
     intro t
     have hs := D.rootIff σ (2 + t * I) (by norm_num)

@@ -167,7 +167,7 @@ theorem isDomainIsDomain : ArithmeticCondition_542 := by
       algebraMap (k' ⊗[k] F) (FractionRing (k' ⊗[k] F)) (c ⊗ₜ 1) := fun c => by
     rw [IsScalarTower.algebraMap_apply k' (k' ⊗[k] F), Algebra.TensorProduct.algebraMap_apply,
       Algebra.algebraMap_self, RingHom.id_apply]
-  have towerImpl : IsScalarTower k F (FractionRing (k' ⊗[k] F)) := by
+  have argumentInProof_163 : IsScalarTower k F (FractionRing (k' ⊗[k] F)) := by
     refine IsScalarTower.of_algebraMap_eq fun c => ?_
     rw [hF', IsScalarTower.algebraMap_apply k (k' ⊗[k] F), Algebra.TensorProduct.algebraMap_apply]
     congr 1
@@ -201,7 +201,7 @@ theorem isDomainIsDomain : ArithmeticCondition_542 := by
     | tmul c f => rw [Algebra.TensorProduct.productMap_apply_tmul, hmul]; rfl
     | add a b ha hb => rw [map_add, map_add, ha, hb]
   refine ⟨FractionRing (k' ⊗[k] F), inferInstance, inferInstance, inferInstance, isAlgebraicInProof_14,
-    inferInstance, towerImpl, ⟨inferInstance, charZero_of_injective_algebraMap
+    inferInstance, argumentInProof_163, ⟨inferInstance, charZero_of_injective_algebraMap
       (algebraMap k k').injective, ⟨algebraMap F _ x, ?_, finiteDimensionalIntermediateField_9 htop hxf⟩⟩,
     htop, ?_⟩
   · rw [hF']

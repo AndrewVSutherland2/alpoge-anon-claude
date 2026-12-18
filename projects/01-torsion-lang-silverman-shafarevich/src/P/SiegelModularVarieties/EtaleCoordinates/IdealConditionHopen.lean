@@ -116,8 +116,8 @@ theorem idealConditionHopen_2 : existsBoundOfContinuousOnMap := by
         (R.Hp i j)
       exact h
   have key : ∀ (τ : ℂ → submoduleInProof_9 g) (u : ℂ), AnalyticAt ℂ τ u → τ u ∈ submoduleInProof_11 g →
-      0 ≤ relativeInequalityAtDet (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u ∧
-      (relativeInequalityAtDet (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u = 0 →
+      0 ≤ laplacian (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u ∧
+      (laplacian (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u = 0 →
         ∃ C : Matrix r r ℝ, R.matrixInProof_114 (matrixInProof_35 ℝ (fun z => castAddNatAdd (τ z)) u 1) * B = B * C) := by
     intro τ u hτ hu
     have logHeightLeFinrank : ∀ᶠ z in 𝓝 u, AnalyticAt ℂ τ z ∧ τ z ∈ submoduleInProof_11 g :=

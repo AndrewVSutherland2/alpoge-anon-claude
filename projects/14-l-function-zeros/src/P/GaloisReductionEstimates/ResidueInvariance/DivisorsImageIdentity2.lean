@@ -12,7 +12,7 @@ open scoped NNReal BigOperators NumberField
 
 namespace ArtinLSeries.ResidueInvariance.HfMeasHuIntTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.ResidueInvariance
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.ResidueInvariance
 
 theorem integrableOnGtIoi_5 {g : TendstoFinsetSumCondition} {a : ℕ → ℝ → ℝ≥0} (ht : g.LamCondition a)
     (h1 : ∀ m μ, a m μ ≤ 1) (hm : ∀ m, Measurable (a m)) (m : ℕ) :
@@ -56,9 +56,9 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C]
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C]
   {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
-  {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S)
+  {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S)
 
 theorem divisorsImageIdentity (t : ℝ) (ht0Impl : 0 ≤ t) (ht : t ≤ D.lo) : D.divisorsImage.singleIdentityLeD t ∅ = t * D.divisorsImage.matrixInProof_19 * D.rangeIoiDivisorsImage := by
   have isCoprimeAlgebraMap_2 : 0 ≤ D.divisorsImage.matrixInProof_19 := le_trans g.hValuePos.le D.divisorsImage.hMatrixBound_3

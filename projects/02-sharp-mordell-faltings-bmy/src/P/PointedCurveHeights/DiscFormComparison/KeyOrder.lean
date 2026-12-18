@@ -9,7 +9,7 @@ open NumberField Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.DiscFormComparison
-open GenusImpl GenusImpl.BaseChange LinearIndepOnIffMemSpanImageIffTheory
+open PointedCurveNormalForms PointedCurveNormalForms.BaseChange LinearIndepOnIffMemSpanImageIffTheory
 
 variable {F : Type} [Field F]
 
@@ -110,20 +110,20 @@ private theorem existsAlgebraMap_7 {g : ℕ} {A : Subalgebra F F⸨X⸩} (hA : �
   obtain ⟨ι', hι'⟩ := algebraMapIdentity_108 hA (E := E) κ
   obtain ⟨P, e, he, hspanImpl⟩ := coeffConditionMemSubmodule E hA
   refine ⟨ι', (map_ne_zero _).2 hι.1, fun f => ?_, fun k hk => ?_⟩
-  · by_cases rEqZero : f = 0
-    · subst rEqZero
+  · by_cases argumentInProof_438 : f = 0
+    · subst argumentInProof_438
       simp
     obtain ⟨l, hValueNonneg_30, hl⟩ := (Finsupp.mem_span_image_iff_linearCombination E).1 (hspanImpl f.1 f.2)
     have hsupp : ∀ k ∈ l.support, k ∈ P := fun k hk => hValueNonneg_30 hk
-    have hAlgebraMapNeZero : l.support.Nonempty := by
+    have argumentInProof_405 : l.support.Nonempty := by
       rw [Finsupp.support_nonempty_iff]
       rintro rfl
-      apply rEqZero
+      apply argumentInProof_438
       ext1
       rw [← hl]
       simp
-    set k₀ := l.support.max' hAlgebraMapNeZero
-    have hk₀ : k₀ ∈ l.support := l.support.max'_mem hAlgebraMapNeZero
+    set k₀ := l.support.max' argumentInProof_405
+    have hk₀ : k₀ ∈ l.support := l.support.max'_mem argumentInProof_405
     have hmax : ∀ k ∈ l.support, k ≤ k₀ := fun k hk => l.support.le_max' k hk
     let b' : ℕ → L⸨X⸩ := fun k => if h : e k ∈ A then κ ⟨e k, h⟩ else 0
     have hb' : ∀ k ∈ l.support, b' k ≠ 0 ∧ (b' k).order = -(k : ℤ) ∧
@@ -175,9 +175,9 @@ private theorem existsAlgebraMap_7 {g : ℕ} {A : Subalgebra F F⸨X⸩} (hA : �
     rw [hCoeffIdentity_7, hSupportIdentity]
     refine ⟨hPrimrecSuccIdentity_2.trans hPrimrecSuccIdentity.symm, ?_⟩
     rw [hContDiffAtIdentity_9, hLeadingCoeffEqMapOne, hPrimrecSuccIdentity, (hb' k₀ hk₀).2.2, (hb k₀ hk₀).2.2, mul_one, mul_comm]
-  · obtain ⟨pairIdentity, rEqZero, ho, hlc, hvImpl⟩ := hι.2.2 k hk
+  · obtain ⟨pairIdentity, argumentInProof_438, ho, hlc, hvImpl⟩ := hι.2.2 k hk
     obtain ⟨hm1, hm2Impl⟩ := orderIdentity_8 (algebraMap E' L) pairIdentity
-    refine ⟨pairIdentity.map (algebraMap E' L), Submodule.span_mono ?_ (algebraMapMemSubmodule (algebraMap E' L) rEqZero),
+    refine ⟨pairIdentity.map (algebraMap E' L), Submodule.span_mono ?_ (algebraMapMemSubmodule (algebraMap E' L) argumentInProof_438),
       hm1.trans ho, by rw [hm2Impl, hlc, map_one], fun n => ?_⟩
     · rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
       exact ⟨⟨a.1.map (algebraMap F E), algebraMapMembership_15 E a.2⟩, hι' a⟩

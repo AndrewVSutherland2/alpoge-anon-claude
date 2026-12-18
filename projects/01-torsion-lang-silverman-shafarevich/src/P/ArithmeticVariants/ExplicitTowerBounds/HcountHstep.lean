@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.CardBound
 import P.ArithmeticVariants.ExplicitTowerBounds.ValueNonneg
 import P.ArithmeticVariants.ExplicitTowerBounds.ExceptionalLeLogHeight
 
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open Arithmetic.V Arithmetic.V.GrowthSteps IterateZeroApplyLogHeightZeroTheory
 
 theorem hcountHstep : MonotoneConditionExplicitCondition_3 := by
@@ -20,4 +20,4 @@ theorem hcountHstep : MonotoneConditionExplicitCondition_3 := by
     (hcountInProof_9 (g + 1) _ _ h23 hPCImpl) (hcountInProof_6 _ (g + 1) _ _ h23 hPCImpl (hcountInProof_5 hSLImpl _ hcountInProof_12)) hSpanGtWithLp logHeightInProof_8 h𝒞 hps F hy
     (by have := logHeightInProof_8.1; omega) hDerivativeIdentity_2 liftInProof_38 hECImpl (valueNonneg_154 hSLImpl F _) fun R hR => addBound_245 hSLImpl F (hC R hR)
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

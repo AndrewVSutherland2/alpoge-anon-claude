@@ -17,7 +17,7 @@ theorem aIdentity_10 : IsAlgebraicValuationCondition_4 := fun ζ hζ => by
   exact ⟨N, inlInr_2, fun O σ a => (((O.valuation_le_one_iff _).2 (natCast_mem O N)).lt_or_eq).imp_right fun e =>
     h O σ e a _ (mem_adjoin_simple_self _ _)⟩
 
-theorem matrixDetMatrix (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) : SubgroupZModModelCondition_7 := by
+theorem matrixDetMatrix (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) : SubgroupZModModelCondition_7 := by
   intro re leCiSupBddAboveRangeLe cjImpl m0 hK pt t1 t2 t3Impl univPiFinset _ _ matrixInProof_26 detMatrix S idealMembership sz D
   obtain ⟨κ, R, hR, existsIsUnitFactorial_2⟩ := fullEqSingle re leCiSupBddAboveRangeLe m0 pt t1 t2 t3Impl (S.C D)
   obtain ⟨c₁, idealMembership⟩ := idealMembership D

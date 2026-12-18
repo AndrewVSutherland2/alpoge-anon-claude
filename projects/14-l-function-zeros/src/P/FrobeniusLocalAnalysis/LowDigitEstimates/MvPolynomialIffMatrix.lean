@@ -82,16 +82,16 @@ theorem mvPolynomialIffMatrix : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolu
     fun hf => E.ℛ.topInProof_2 (E.coeffIdentity V X) (initInProof_2 hf) hf.2.2.2.2 hZModEqBy_8
   have hHo_4 : ∀ {c : ν → MeasurableBddAboveCarrier L}, (∀ z, E.MatrixPosCardBitsData m (c z) (E.P ^ e)) →
       ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables V submoduleZMod_30) (E.spanUniv c (fun _ => E.P ^ e) T) :=
-    fun hc => ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun z _ =>
+    fun hc => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun z _ =>
       (E.ℛ.fix (T z) (initInProof_2 (hc z)) (hc z).2.2.2.2 (hTi z)).mono (fun o o' h => congrFun (congrArg Prod.snd h) z)
   have hHo_3 : ∀ {c : ν → MeasurableBddAboveCarrier L}, (∀ z, E.MatrixPosCardBitsData m (c z) (E.P ^ e)) →
       ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables (E.coeffIdentity V X) submoduleZMod_30) (E.spanUniv c (fun _ => E.P ^ e) T) :=
-    fun hc => ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun z _ =>
+    fun hc => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun z _ =>
       (E.ℛ.fix (T z) (initInProof_2 (hc z)) (hc z).2.2.2.2 (hTi z)).mono (fun o o' h => congrFun (congrArg Prod.snd h) z)
   have hMatrixConditionIdentity_5 : ∀ {c : ν → MeasurableBddAboveCarrier L}, (∀ z, E.MatrixPosCardBitsData m (c z) (E.P ^ e)) → IsPolarToInvariants (E.spanUniv c (fun _ => E.P ^ e) T) :=
-    fun hc => ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun z _ =>
+    fun hc => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun z _ =>
       E.ℛ.topInProof_2 (T z) (initInProof_2 (hc z)) (hc z).2.2.2.2 (hTi z)
-  have hQuantitativeIdentity : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W X) := ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 hXLeExp.1
+  have hQuantitativeIdentity : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W X) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 hXLeExp.1
   obtain ⟨u', hu', ho', hHuHo_2, hHuHo⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hPowLeQ_3 (1 : ℝ≥0)
   obtain ⟨u'', hu'', hPowEqHo, hUHu_3, hUHu⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hUbImpl (1 : ℝ≥0)
   simp only [one_smul] at ho' hHuHo_2 hHuHo hPowEqHo hUHu_3 hUHu

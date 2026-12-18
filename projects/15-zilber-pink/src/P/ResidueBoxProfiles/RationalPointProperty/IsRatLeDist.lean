@@ -20,7 +20,7 @@ theorem sLeLog {S T n BsImpl : ℝ} (hS : 100 ≤ S) (hT0Impl : 0 ≤ T) (hT : T
     S ≤ S ^ 7 ∧ T + 1 ≤ S ^ 7 ∧ BsImpl + n * (7 * 10 ^ 4 * (T + 2) * Real.log S) ≤ S ^ 7 := by
   have hS0 : 0 < S := by linarith
   have hLogNonneg : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp : Real.log S ≤ S := by
+  have argumentInProof_397 : Real.log S ≤ S := by
     have := Real.log_le_sub_one_of_pos hS0
     linarith
   have h2 : (10 : ℝ) ^ 4 ≤ S ^ 2 := by
@@ -40,7 +40,7 @@ theorem sLeLog {S T n BsImpl : ℝ} (hS : 100 ≤ S) (hT0Impl : 0 ≤ T) (hT : T
     exact mul_le_mul_of_nonneg_right h3 (by positivity)
   have hstepImpl : n * (7 * 10 ^ 4 * (T + 2) * Real.log S) ≤ S * (7 * 10 ^ 4 * (S ^ 2 + 2) * S) := by
     apply mul_le_mul hn _ (mul_nonneg (mul_nonneg (by norm_num) (by linarith)) hLogNonneg) hS0.le
-    exact mul_le_mul (by linarith) differentiableOnEqExp hLogNonneg (by positivity)
+    exact mul_le_mul (by linarith) argumentInProof_397 hLogNonneg (by positivity)
   have hValueNonneg_70 : BsImpl ≤ S ^ 2 := by
     calc BsImpl ≤ n * S := hBs
       _ ≤ S * S := mul_le_mul_of_nonneg_right hn hS0.le
@@ -59,8 +59,8 @@ theorem isRatLeDist_5 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     (hB : ∀ i < N, B i ≤ S) (hT : ∑ i ∈ Finset.range N, R i ≤ T) (hT2Impl : T ≤ S ^ 2) (hΛ : S ^ 70 ≤ ω.Λ) :
     ∀ j ≤ N, ∃ w, IsRat d w (∑ i ∈ Finset.range j, R i + j * δ)
         (∑ i ∈ Finset.range j, B i + j * (7 * 10 ^ 4 * (T + 2) * Real.log S)) ∧
-      dist w (ResidueGeometry.succBoxMem u j) ≤ j * δ ∧
-      ω.EvalGtNcardCondition (j * δ) fun P => dist (A.reduceFiltration P w) (ResidueGeometry.succBoxMem (fun i => A.reduceFiltration P (u i)) j) ≤ j * δ := by
+      dist w (ResidueGeometry.partialBoxSum u j) ≤ j * δ ∧
+      ω.EvalGtNcardCondition (j * δ) fun P => dist (A.reduceFiltration P w) (ResidueGeometry.partialBoxSum (fun i => A.reduceFiltration P (u i)) j) ≤ j * δ := by
   have hS0 : 0 < S := by linarith
   have hValueNonneg : 0 ≤ δ := le_trans (by positivity) hδ
   have hR0Impl : ∀ i < N, 0 ≤ R i := fun i hi => (hu i hi).range.sizeLePow (subEqOne A)
@@ -71,8 +71,8 @@ theorem isRatLeDist_5 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     intro _
     refine ⟨0, ?_, ?_, ?_⟩
     · simpa using IsRat.aevalIff hA
-    · simp [ResidueGeometry.succBoxMem]
-    · simpa [ResidueGeometry.succBoxMem] using
+    · simp [ResidueGeometry.partialBoxSum]
+    · simpa [ResidueGeometry.partialBoxSum] using
         TotalDegreeRegularCondition.arithmeticInProof_4 ω (Q := fun P => dist (A.reduceFiltration P 0) 0 ≤ 0) fun P _ => distNonpos P
   | succ j ih =>
     intro hj
@@ -106,17 +106,17 @@ theorem isRatLeDist_5 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
       have : 10 ^ 4 * (∑ i ∈ Finset.range j, R i + j * δ + R j + 1) * (7 * Real.log S) ≤
           7 * 10 ^ 4 * (T + 2) * Real.log S := by nlinarith
       linarith
-    · calc dist w' (ResidueGeometry.succBoxMem u (j + 1)) ≤ dist w' (w ⊞₂ u j) + dist (w ⊞₂ u j) (ResidueGeometry.succBoxMem u j ⊞₂ u j) :=
+    · calc dist w' (ResidueGeometry.partialBoxSum u (j + 1)) ≤ dist w' (w ⊞₂ u j) + dist (w ⊞₂ u j) (ResidueGeometry.partialBoxSum u j ⊞₂ u j) :=
             dist_triangle _ _ _
-        _ ≤ δ + (dist w (ResidueGeometry.succBoxMem u j) + dist (u j) (u j)) := add_le_add hd' (distBound _ _ _ _)
+        _ ≤ δ + (dist w (ResidueGeometry.partialBoxSum u j) + dist (u j) (u j)) := add_le_add hd' (distBound _ _ _ _)
         _ ≤ ((j + 1 : ℕ) : ℝ) * δ := by push_cast; simp only [dist_self]; linarith
     · refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hm hm') (by push_cast; linarith) ?_
       intro P _ hP
-      calc dist (A.reduceFiltration P w') (ResidueGeometry.succBoxMem (fun i => A.reduceFiltration P (u i)) (j + 1))
+      calc dist (A.reduceFiltration P w') (ResidueGeometry.partialBoxSum (fun i => A.reduceFiltration P (u i)) (j + 1))
           ≤ dist (A.reduceFiltration P w') (A.reduceFiltration P w ⊞₂ A.reduceFiltration P (u j)) +
-            dist (A.reduceFiltration P w ⊞₂ A.reduceFiltration P (u j)) (ResidueGeometry.succBoxMem (fun i => A.reduceFiltration P (u i)) j ⊞₂ A.reduceFiltration P (u j)) :=
+            dist (A.reduceFiltration P w ⊞₂ A.reduceFiltration P (u j)) (ResidueGeometry.partialBoxSum (fun i => A.reduceFiltration P (u i)) j ⊞₂ A.reduceFiltration P (u j)) :=
             dist_triangle _ _ _
-        _ ≤ δ + (dist (A.reduceFiltration P w) (ResidueGeometry.succBoxMem (fun i => A.reduceFiltration P (u i)) j) +
+        _ ≤ δ + (dist (A.reduceFiltration P w) (ResidueGeometry.partialBoxSum (fun i => A.reduceFiltration P (u i)) j) +
             dist (A.reduceFiltration P (u j)) (A.reduceFiltration P (u j))) := add_le_add hP.2.1 (distBound _ _ _ _)
         _ ≤ ((j + 1 : ℕ) : ℝ) * δ := by push_cast; simp only [dist_self]; linarith [hP.1]
 
@@ -196,8 +196,8 @@ theorem isRatLeDist_6 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     (hB : ∀ i < N, B i ≤ S) (hΛ : S ^ 70 ≤ ω.Λ) :
     ∃ w, IsRat d w (∑ i ∈ Finset.range N, R i + δ)
         (∑ i ∈ Finset.range N, B i + 2 * 10 ^ 5 * N * (∑ i ∈ Finset.range N, R i + 1) * Real.log S) ∧
-      dist w (ResidueGeometry.succBoxMem u N) ≤ δ ∧
-      ω.EvalGtNcardCondition δ fun P => dist (A.reduceFiltration P w) (ResidueGeometry.succBoxMem (fun i => A.reduceFiltration P (u i)) N) ≤ δ := by
+      dist w (ResidueGeometry.partialBoxSum u N) ≤ δ ∧
+      ω.EvalGtNcardCondition δ fun P => dist (A.reduceFiltration P w) (ResidueGeometry.partialBoxSum (fun i => A.reduceFiltration P (u i)) N) ≤ δ := by
   have hS0 : 0 < S := by linarith
   have hValueNonneg : 0 < δ := lt_of_lt_of_le (by positivity) hδ
   have hR0Impl : ∀ i < N, 0 ≤ R i := fun i hi => (hu i hi).range.sizeLePow (subEqOne A)
@@ -212,7 +212,7 @@ theorem isRatLeDist_6 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ (by linarith) (by norm_num))
   rcases Nat.eq_zero_or_pos N with inlInr | inlInr
   · subst inlInr
-    refine ⟨0, (IsRat.aevalIff hA).mono (by simp; linarith) (by simp), by simp [ResidueGeometry.succBoxMem]; linarith, ?_⟩
+    refine ⟨0, (IsRat.aevalIff hA).mono (by simp; linarith) (by simp), by simp [ResidueGeometry.partialBoxSum]; linarith, ?_⟩
     exact TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω
       (TotalDegreeRegularCondition.arithmeticInProof_4 ω (Q := fun P => dist (A.reduceFiltration P 0) 0 ≤ 0) fun P _ => distNonpos P) hValueNonneg.le
       fun P _ h => show dist (A.reduceFiltration P 0) 0 ≤ δ by linarith
@@ -309,12 +309,12 @@ theorem isRatLeDist_4 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     have h1 : (N : ℝ) * R + 1 ≤ N * (R + 1) := by nlinarith
     have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 2 * 10 ^ 5 * Real.log S)
     nlinarith
-  · show dist (c • w) (c • ResidueGeometry.succBoxMem u N) ≤ δ
+  · show dist (c • w) (c • ResidueGeometry.partialBoxSum u N) ≤ δ
     rw [RadialMetricAction.distIdentity]
-    nlinarith [dist_nonneg (x := w) (y := ResidueGeometry.succBoxMem u N)]
+    nlinarith [dist_nonneg (x := w) (y := ResidueGeometry.partialBoxSum u N)]
   · refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hm le_rfl fun P _ hP => ?_
-    show dist (A.reduceFiltration P (c • w)) (c • ResidueGeometry.succBoxMem (fun i => A.reduceFiltration P (u i)) N) ≤ δ
+    show dist (A.reduceFiltration P (c • w)) (c • ResidueGeometry.partialBoxSum (fun i => A.reduceFiltration P (u i)) N) ≤ δ
     rw [ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity]
-    nlinarith [dist_nonneg (x := A.reduceFiltration P w) (y := ResidueGeometry.succBoxMem (fun i => A.reduceFiltration P (u i)) N)]
+    nlinarith [dist_nonneg (x := A.reduceFiltration P w) (y := ResidueGeometry.partialBoxSum (fun i => A.reduceFiltration P (u i)) N)]
 
 end ZeroFreeHalfPlane

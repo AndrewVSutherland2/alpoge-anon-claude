@@ -484,17 +484,17 @@ theorem evalAlgebraMapInProof_4 [CharZero k] (tm : TM k) [Fintype τ] [Decidable
       p3Impl _ fun d => i.not_isUnit (r (dvd_mul_right _ _) d)]
   obtain ⟨O, e⟩ := valuationIffTotalDegree (τ := τ) (Ω := Ω) (algebraMap K L)
   simp only [← IsScalarTower.algebraMap_apply] at e
-  obtain ⟨W, finsuppStrictBound, w1Impl, w2Impl⟩ : ∃ W : MvPolynomial τ Ω, W ≠ 0 ∧ W.totalDegree ≤ 1 ∧ ∀ _ : τ, 1 ≤ W.totalDegree := by
+  obtain ⟨W, argumentInProof_399, w1Impl, w2Impl⟩ : ∃ W : MvPolynomial τ Ω, W ≠ 0 ∧ W.totalDegree ≤ 1 ∧ ∀ _ : τ, 1 ≤ W.totalDegree := by
     rcases isEmpty_or_nonempty τ with _ | ⟨⟨i⟩⟩
     exacts [⟨1, one_ne_zero, by simp, isEmptyElim⟩, ⟨.X i, MvPolynomial.X_ne_zero i, by simp, by simp⟩]
   have o : ∀ c, O.valuation (algebraMap Ω L c) ≤ 1 := fun c => by simpa [ofRealIdentity_2] using (e (.C c) 1 one_ne_zero).2 (by simp)
-  have g : 1 ≤ O.valuation (algebraMap _ L W) := by simpa using (e 1 W finsuppStrictBound).2 (by simp)
+  have g : 1 ≤ O.valuation (algebraMap _ L W) := by simpa using (e 1 W argumentInProof_399).2 (by simp)
   have : O.valuation _ * _ ≤ 1 := H O _ _ (evalMulOneLe fun b => small K (A := MvPolynomial τ Ω) tm (fun c => idealInProof_2 c ▸ o _) fun Q => by
     by_cases z : Q = 0
     · simp [z]
-    exact (ofNatCond b Q).elim fun _ h => h.2 ▸ (e _ _ z).2 h.1) o _ g fun i => mvPolynomialInr i ▸ (e _ _ finsuppStrictBound).2 (by simpa using w2Impl i)
+    exact (ofNatCond b Q).elim fun _ h => h.2 ▸ (e _ _ z).2 h.1) o _ g fun i => mvPolynomialInr i ▸ (e _ _ argumentInProof_399).2 (by simpa using w2Impl i)
   rw [mul_one, mul_one, mul_inv_le_iff₀ (pow_pos (zero_lt_one.trans_le g) _), one_mul, ← map_pow, ← map_pow,
-    ← IsScalarTower.algebraMap_apply, e _ _ (pow_ne_zero _ finsuppStrictBound)] at this
+    ← IsScalarTower.algebraMap_apply, e _ _ (pow_ne_zero _ argumentInProof_399)] at this
   exact ⟨Q, (this.trans (totalDegree_pow _ _)).trans (mul_le_of_le_one_right' w1Impl), rfl⟩
 theorem bound [CharZero k] (tm : TM k) [Fintype τ] [DecidableEq τ] [Algebra k Ω] [IsScalarTower k Ω K] {t : σ → Ω}
     {D₁ : σ → Derivation k Ω Ω} (d1 : ∀ a b, D₁ a (t b) = if a = b then 1 else 0) [Algebra.IsSeparable (adjoin k (Set.range t)) Ω]

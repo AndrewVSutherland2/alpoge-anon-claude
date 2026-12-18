@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.ExistsNeZeroLog3
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.RationalPointProperty.LogBound
 
@@ -238,7 +238,7 @@ theorem powLeLog_38 {T h Θ m σ R' D o : ℝ} (ω : TotalDegreeRegularCondition
 end MPosCoeOfNatTheory
 
 theorem existsNeZeroMatrix_8 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl cs : ℕ, ∃ C c : ℕ, ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData)
-    (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), InjectiveMatrixCondition CsImpl 𝓔 N →
     ∀ (U δ e₁ S Λ e R' D o : ℝ),
       (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ Real.exp (3 * sc.n * Real.log sc.Y) → sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
@@ -247,17 +247,17 @@ theorem existsNeZeroMatrix_8 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
       0 ≤ δ → 0 ≤ e₁ → 0 ≤ e → 0 ≤ o →
       (∀ (Q : ℕ) [NeZero Q], (∃ k : ℕ, Q = 2 ^ k) → (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ Q → (3 * sc.n * Real.log sc.Y) ≤ Real.log Q → Real.log Q ≤ U →
         ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc Q ((matrixInProof_128 η m α.2).of_applyInProof h η),
-          Le (matrixZMod_14 𝓔 N Q) (FamImpl.smul (m : ℝ≥0) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R)
+          Le (matrixZMod_14 𝓔 N Q) (FamImpl.smul (m : ℝ≥0) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R)
             (δ * Real.sqrt (Fintype.card (matrixInProof_2 κ m)))) →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-          Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) e₁) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) e₁) →
       distLeAdd (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) S Λ e → RationalPointInProof (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) R' D o →
       distLeAdd (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) S (Λ + 2) (e + ResidueFamilyEstimates.oneInProof sc 9) ∧
         RationalPointInProof (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (R' + Θ ^ C) ((5 * m : ℝ)⁻¹ * D + sc.T ^ c) (o + sc.T ^ (-(49 / 50 : ℝ))) := by
   refine ⟨0, fun ce _ CsImpl cs => ⟨CsImpl + 20, 1300, ?_⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 toNatInProof_18 U δ e₁ S Λ e R' D o _ _ _ _ hSc hValueNonneg_23 _ hD0 isHomogeneousTotalDegree_4 hR1 hRT _ _ he ho _ _
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS 𝓔 toNatInProof_18 U δ e₁ S Λ e R' D o _ _ _ _ hSc hValueNonneg_23 _ hD0 isHomogeneousTotalDegree_4 hR1 hRT _ _ he ho _ _
     hMod toSInProof
   have hC : ((CsImpl + 20 : ℕ) : ℝ) = (CsImpl : ℝ) + 20 := by push_cast; ring
   have realInProof_72 := hS.realInProof_20
@@ -278,7 +278,7 @@ theorem existsNeZeroMatrix_8 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
   have hcard : Real.log (Fintype.card (CoeffEvalCondition 𝓔 N)) ≤ σ ^ 2 :=
     (FloorNonnegCardPiFinsetTheory.logBound_35 CsImpl 𝓔 N hS.m_pos hByIdentity_301 toNatInProof_18).trans algebraMapInProof_167
   obtain ⟨hAddLeFoldl, hc1, algebraMapInProof_148, hR2Impl, hPowEqLeSelfPow_27, hd1Impl, hr2Impl, hd2Impl, hr3Impl, hD3EqAdd, hCardLeR, hDD, hCoeOfNat⟩ :=
-    MPosCoeOfNatTheory.powLeLog_38 sc.ω sc.tEqLeSelfPowLe hS.leTransLe hS.hPowBound_11 hS.isDedekindDomainNeIsIntegral.hPowLeH hS.hLogBound_11 hS.isDedekindDomainNeIsIntegral.hPowBound hm1 hS.realInProof_9 hσ1 hPowBound_104
+    MPosCoeOfNatTheory.powLeLog_38 sc.ω sc.tEqLeSelfPowLe hS.leTransLe hS.hPowBound_11 hS.scales.hPowLeH hS.hLogBound_11 hS.scales.hPowBound hm1 hS.realInProof_9 hσ1 hPowBound_104
       hR1 hRT hD0 isHomogeneousTotalDegree_4 ho
   have hPowEqPowLePowRight_142 : Θ ^ 5 ≤ Θ ^ (CsImpl + 20) := pow_le_pow_right₀ hOneStrictBound_2 (by omega)
   have hCardEqFinrank : Real.log (Fintype.card ↥𝓔) ≤ S := by
@@ -291,14 +291,14 @@ theorem existsNeZeroMatrix_8 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
   refine ⟨?_, ?_⟩
   ·
     unfold famMatrix
-    refine hXValueNonneg (smulInProof ((5 * m : ℝ≥0)⁻¹) (pushInProof_5 (comapSubmodule_4 (FamilyOperations.uniqueApplySymmApply _)
+    refine hXValueNonneg (smulInProof ((5 * m : ℝ≥0)⁻¹) (pushInProof_5 (distLeAdd_comap (FamilyOperations.uniqueApplySymmApply _)
       (hXDist (5 * m : ℝ≥0) Prod.fst hCardEqFinrank hMod)))) ?_ ?_
     · simpa only [NNReal.coe_inv, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat] using hmodImpl.1
     · simpa only [NNReal.coe_inv, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat] using hmodImpl.2
   ·
     unfold famMatrix
     refine rationalPoint (rationalPointSmul hAddLeFoldl ((5 * m : ℝ≥0)⁻¹) ?c1 ?addBound hD3EqAdd
-      (rationalPointPush hAddLeFoldl ?r2 hd2Impl (rationalPointComapSubmodule (FamilyOperations.uniqueApplySymmApply _)
+      (rationalPointPush hAddLeFoldl ?r2 hd2Impl (rationalPointComap (FamilyOperations.uniqueApplySymmApply _)
         (rationalPointLog hAddLeFoldl (5 * m : ℝ≥0) ?realInProof_37 Prod.fst hσ1 hPowEqLeSelfPow_27 ?hH hR2Impl hd1Impl toSInProof)))) ?R ?D ?O
     case hH =>
       intro X hX

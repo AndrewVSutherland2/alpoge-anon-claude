@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -159,16 +159,16 @@ theorem mulLeDist (w : PairMemDomUpperData L) (p : valuationSubringInProof L) (n
     simpa using this
   have hAlgebraMapLeT : 0 ≤ w.algebraMapInProof := le_trans (by positivity) w.cardLeAlgebraMap
   have hPowIdentity_131 : 0 < ε ^ 2 := by positivity
-  have differentiableOnEqExp : 0 ≤ Real.log (100 * N * (T + 1) / ε ^ 2) := by
+  have argumentInProof_397 : 0 ≤ Real.log (100 * N * (T + 1) / ε ^ 2) := by
     apply Real.log_nonneg
     rw [le_div_iff₀ hPowIdentity_131]
     nlinarith
   have hAlgebraMapIdentity_79 : 0 ≤ 10 ^ 6 * w.algebraMapInProof * (N : ℝ) ^ 2 * (T + 1) / ε * Real.log (100 * N * (T + 1) / ε ^ 2) :=
     mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hAlgebraMapLeT) (by positivity))
-      (by linarith)) hε.le) differentiableOnEqExp
+      (by linarith)) hε.le) argumentInProof_397
   have hε0 : 0 ≤ 10 * N * ε * dist n L2Point.o := by positivity
   have hexpImpl : (√(N * T) + 10 * N * ε) * dist n L2Point.o = √(N * T) * dist n L2Point.o + 10 * N * ε * dist n L2Point.o := by
     ring
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

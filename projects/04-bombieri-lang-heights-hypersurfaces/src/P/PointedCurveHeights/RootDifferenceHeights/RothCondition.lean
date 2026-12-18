@@ -84,15 +84,15 @@ def ValuationFilterCondition : Prop := ∀ d : ℕ, ∃ c ≥ (1 : ℝ), ∀ (G 
 
 def AbelianHeightsPointsCondition : Prop := AbelianHeights.NumberFieldIsGaloisCondition_28 → NumberFieldFinitePlaceCondition → NumberFieldIsGaloisCondition_22
 def PointsCondition_6 : Prop := CharZeroFaithfulSMulCondition → NumberFieldFinitePlaceCondition → NumberFieldInjectiveCondition_9
-def PointsCondition_5 : Prop := NumberFieldLogHeightCondition_7 → NumberFieldFinitePlaceCondition → NumberFieldIsGaloisCondition_22 → NumberFieldInjectiveCondition_9 → NumberFieldIsGaloisCondition_40 → PointsImpl →
+def PointsCondition_5 : Prop := NumberFieldLogHeightCondition_7 → NumberFieldFinitePlaceCondition → NumberFieldIsGaloisCondition_22 → NumberFieldInjectiveCondition_9 → NumberFieldIsGaloisCondition_40 → DiffHeightBound →
   NumberFieldFinrankCondition_112
-def SubmoduleMatrixCoreCondition_3 : Prop := NumberFieldFinitePlaceCondition → PointsImpl → InjectiveUnivCondition
-def RothConditionCondition : Prop := CharZeroFaithfulSMulCondition → CharZeroAbsoluteValueCondition_10
-def RothCondition_3 : Prop := CharZeroFaithfulSMulCondition → NumberFieldFinitePlaceCondition → NumberFieldFinrankCondition_112 → NatDegreeDiscrCondition_10
-def RothCondition_2 : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition
-def RothUniformConditionCondition : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition → CharZeroAbsoluteValueCondition_10 → NatDegreeDiscrCondition_10 → NatDegreeDiscrCondition_4
-def RothUniformConditionCondition_4 : Prop := AddSubmonoidCoeffCondition → NatDegreeDiscrCondition_4 → MonicNatDegreeCondition_6
-def RothUniformConditionCondition_3 : Prop := CharZeroFaithfulSMulCondition → NatDegreeIsCoprimeCondition
+def SubmoduleMatrixCoreCondition_3 : Prop := NumberFieldFinitePlaceCondition → DiffHeightBound → InjectiveUnivCondition
+def LocalDiscrBoundsOfDiscr : Prop := CharZeroFaithfulSMulCondition → CharZeroAbsoluteValueCondition_10
+def RootDiffRadBoundOfDiffHeight : Prop := CharZeroFaithfulSMulCondition → NumberFieldFinitePlaceCondition → NumberFieldFinrankCondition_112 → NatDegreeDiscrCondition_10
+def SizeBoundsOfDiscr : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition
+def RootDiffMinDiscrBoundOfRadBound : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition → CharZeroAbsoluteValueCondition_10 → NatDegreeDiscrCondition_10 → NatDegreeDiscrCondition_4
+def MonicRootDiffBoundOfMinDiscr : Prop := AddSubmonoidCoeffCondition → NatDegreeDiscrCondition_4 → MonicNatDegreeCondition_6
+def BinaryFormRootTransformOfDiscr : Prop := CharZeroFaithfulSMulCondition → NatDegreeIsCoprimeCondition
 def RothUniformConditionCondition_2 : Prop := AddSubmonoidCoeffCondition → NatDegreeIsCoprimeCondition → NatDegreeDiscrCondition_4 → RothImpl
 def UniformConditionCondition_2 : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition → NatDegreeIsCoprimeCondition → MaxIoiCondition_2 → NatDegreeDiscrCondition_4 → NatDegreeDiscrCondition_2
 def ArithmeticAllDegreesFormCondition_4 : Prop := CharZeroFaithfulSMulCondition → ValuationFilterCondition
@@ -101,14 +101,14 @@ def UniformCondition_2 : Prop := AddSubmonoidCoeffCondition → ValuationFilterC
 def RothCondition : Prop := NumberFieldFinrankCondition_112 ∧ InjectiveUnivCondition ∧ NatDegreeDiscrCondition_4 ∧ MonicNatDegreeCondition_6 ∧ RothImpl ∧ NatDegreeDiscrCondition_2 ∧ NatDegreeCoeffCondition_6
 
 theorem rothCondition_4 (mvPolynomialNorm : AbelianHeights.NumberFieldIsGaloisCondition_28) (discr : CharZeroFaithfulSMulCondition) (ext : NumberFieldLogHeightCondition_7)
-    (sumsImpl : NumberFieldFinitePlaceCondition) (elimInProof_3 : AbelianHeightsPointsCondition) (good : PointsCondition_6) (valuationIdentity_20 : NumberFieldIsGaloisCondition_40)
-    (divisors : PointsCondition_5) (integers : SubmoduleMatrixCoreCondition_3) (loc : RothConditionCondition) (complex : RothCondition_3) (size : RothCondition_2)
-    (generatorInProof_3 : RothUniformConditionCondition) (monic : RothUniformConditionCondition_4) (transform : RothUniformConditionCondition_3) (arithmeticInProof_148 : RothUniformConditionCondition_2) (generatorInProof_4 : MaxIoiCondition_2)
-    (generatorInProof_5 : UniformConditionCondition_2) (mvPolynomialDvdAeval : ArithmeticAllDegreesFormCondition_4) (integralInProof_7 : UniformCondition_2) (points : PointsImpl) : RothCondition :=
-  have hd := divisors ext sumsImpl (elimInProof_3 mvPolynomialNorm sumsImpl) (good discr sumsImpl) valuationIdentity_20 points
+    (argumentInProof_160 : NumberFieldFinitePlaceCondition) (elimInProof_3 : AbelianHeightsPointsCondition) (good : PointsCondition_6) (valuationIdentity_20 : NumberFieldIsGaloisCondition_40)
+    (divisors : PointsCondition_5) (integers : SubmoduleMatrixCoreCondition_3) (loc : LocalDiscrBoundsOfDiscr) (complex : RootDiffRadBoundOfDiffHeight) (size : SizeBoundsOfDiscr)
+    (generatorInProof_3 : RootDiffMinDiscrBoundOfRadBound) (monic : MonicRootDiffBoundOfMinDiscr) (transform : BinaryFormRootTransformOfDiscr) (arithmeticInProof_148 : RothUniformConditionCondition_2) (generatorInProof_4 : MaxIoiCondition_2)
+    (generatorInProof_5 : UniformConditionCondition_2) (mvPolynomialDvdAeval : ArithmeticAllDegreesFormCondition_4) (integralInProof_7 : UniformCondition_2) (points : DiffHeightBound) : RothCondition :=
+  have hd := divisors ext argumentInProof_160 (elimInProof_3 mvPolynomialNorm argumentInProof_160) (good discr argumentInProof_160) valuationIdentity_20 points
   have hs := size discr
-  have hw := generatorInProof_3 discr hs (loc discr) (complex discr sumsImpl hd)
+  have hw := generatorInProof_3 discr hs (loc discr) (complex discr argumentInProof_160 hd)
   have ht := generatorInProof_5 discr hs (transform discr) generatorInProof_4 hw
-  ⟨hd, integers sumsImpl points, hw, monic hs hw, arithmeticInProof_148 hs (transform discr) hw, ht, integralInProof_7 hs (mvPolynomialDvdAeval discr) ht⟩
+  ⟨hd, integers argumentInProof_160 points, hw, monic hs hw, arithmeticInProof_148 hs (transform discr) hw, ht, integralInProof_7 hs (mvPolynomialDvdAeval discr) ht⟩
 
 end Arithmetic.MilnorWood.CoversAndRothBounds

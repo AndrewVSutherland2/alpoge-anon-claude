@@ -6,7 +6,7 @@ namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
 
 def HeightTransferCondition_5 : Prop := NumberFieldCondition_3 → ArithmeticAllDegreesFormCondition_12 → TypCondition_2 → SubmoduleDecCondition → SubmoduleSubgroupEquivCondition
 def HeightTransferCondition_21 : Prop := NumberFieldCondition_3 → TypCondition_2 → SubmoduleDecCondition → SubmoduleFamCondition → SubmoduleSubgroupEquivCondition → BaseLiftCondition
-def HeightTransferCondition_25 : Prop := NumberFieldCondition_3 → HeightTransferImpl → SubmoduleFamCondition → SubmoduleCondition_15 → SubmoduleSubgroupEquivCondition → BoundedDegreeCondition
+def HeightTransferCondition_25 : Prop := NumberFieldCondition_3 → ReductionTransfer → SubmoduleFamCondition → SubmoduleCondition_15 → SubmoduleSubgroupEquivCondition → BoundedDegreeCondition
 def TypConditionCardConditionCondition : Prop := NumberFieldCondition_3 → NumberFieldExpCondition_2 → TypCondition_2 → SubmoduleDecCondition → SubmoduleFamCondition → PminInjectiveCondition → MetricSpaceDistCondition → SubmoduleSubgroupEquivCondition →
   ElimLogCondition
 def TypConditionCardConditionCondition_3 : Prop := NumberFieldCondition_3 → ArithmeticAllDegreesFormCondition_12 → TypCondition_2 → SubmoduleDecCondition → SubmoduleFamCondition → SubmoduleCardCondition_7 → SubmoduleSubgroupEquivCondition → CardCondition_9
@@ -38,8 +38,8 @@ def CardConditionHeightTransferCondition_2 : Prop := CardSubmoduleIdentityCondit
 def CardConditionHeightTransferCondition_5 : Prop := BaseCardCondition → MatrixConditionCondition_2 → CardCondition_58
 def CardConditionHeightTransferCondition : Prop := ArithmeticAllDegreesFormCondition_7 → NumberFieldExpCondition_2 → RankInjOnCondition → TopBotCondition_3 → BoundedDegreeCondition_5 → BaseCardCondition → SubmoduleIdentityPhaseCondition → CardCondition_58 →
   MatrixConditionCondition_2 → CardCondition_17
-def HeightTransferDepConditionCondition_4 : Prop := HeightTransferImpl → ArithmeticCondition_8
-def HeightTransferDepConditionCondition_3 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleDecCondition → SubmoduleLocCondition_2 → ArithmeticCondition_8 → ArithmeticCondition_7
+def HeightTransferDepConditionCondition_4 : Prop := ReductionTransfer → ArithmeticCondition_8
+def HeightTransferDepConditionCondition_3 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleDecCondition → SubmoduleLocCondition_2 → ArithmeticCondition_8 → ArithmeticCondition_7
 def DepConditionCondition_25 : Prop := DepMatrixDepCondition
 def DepConditionCondition_27 : Prop := NumberFieldCondition_3 → TypCondition_2 → ArithmeticCondition_7 → DepMatrixDepCondition → SubmoduleLocCondition
 def DepConditionCondition_11 : Prop := ArithmeticCondition_7 → DepMatrixDepCondition → DepCondition_10
@@ -49,7 +49,7 @@ def HeightTransferCondition_6 : Prop := PrimesLocCondition
 def HeightTransferCondition_7 : Prop := NumberFieldCondition_3 → TypCondition_2 → SubmoduleDecCondition → SubmoduleCardCondition_7 → DepMatrixDepCondition → StdSubmoduleCondition
 def HeightTransferCondition_24 : Prop := NumberFieldCondition_3 → NumberFieldExpCondition_2 → SubmoduleDecCondition → SubmoduleTopCondition → SubmoduleSubgroupEquivCondition_3
 def HeightTransferDepConditionCondition_2 : Prop := NumberFieldCondition_3 → NumberFieldExpCondition_2 → ArithmeticCondition_7 → DepMatrixDepCondition → SubmoduleCardCondition_5 → FamDistCondition → SubmoduleSubgroupEquivCondition_3 → StdLogCondition
-def HeightTransferDepConditionCondition_6 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleDecCondition → ArithmeticCondition_8 → SubmoduleSubgroupEquivCondition_2
+def HeightTransferDepConditionCondition_6 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleDecCondition → ArithmeticCondition_8 → SubmoduleSubgroupEquivCondition_2
 def DepConditionCondition : Prop := ArithmeticCondition_8 → ArithmeticCondition_7 → SubmoduleCardCondition_5 → FamDistCondition → SubmoduleSubgroupEquivCondition_2 → SubmoduleCardCondition
 def DepConditionHeightTransferCondition : Prop := PrimesSubCondition_2
 def DepConditionHeightTransferCondition_7 : Prop := PrimesSubgroupEquivCondition
@@ -58,7 +58,7 @@ def DepConditionHeightTransferCondition_6 : Prop := DepCondition_3 → DepCondit
 def DepConditionHeightTransferCondition_5 : Prop := ArithmeticAllDegreesFormCondition_12 → DepCondition_3 → DepCondition_5
 def DepConditionHeightTransferCondition_4 : Prop := ArithmeticAllDegreesFormCondition_12 → DepCondition_3 → DepCondition_5 → DepCondition_8
 def DepConditionHeightTransferCondition_2 : Prop := DepCondition_3 → StdSubmoduleCondition → SubmoduleLocCondition → SubmoduleCardCondition → DepStdCondition_4
-def HeightTransferDepConditionCondition : Prop := NumberFieldCondition_3 → HeightTransferImpl → DepCondition_3 → ArithmeticCondition_8 → StdLogCondition → DepStdCondition
+def HeightTransferDepConditionCondition : Prop := NumberFieldCondition_3 → ReductionTransfer → DepCondition_3 → ArithmeticCondition_8 → StdLogCondition → DepStdCondition
 def DepConditionCondition_10 : Prop := DepCondition_3 → PrimesLocCondition → DepPrimesCondition
 def DepConditionCondition_9 : Prop := DepCondition_3 → DepCondition_5 → ArithmeticCondition_7 → SubmoduleCardCondition_5 → FamDistCondition → PrimesLocCondition → DepPrimesCondition → DepPrimesCondition_4
 def DepConditionCondition_6 : Prop := NumberFieldCondition_3 → NeZeroSubmoduleCondition_13 → DepCondition_3 → DepCondition_4 → SubmoduleCardCondition_5 → DepPrimesCondition_2

@@ -14,7 +14,7 @@ variable {p : ℕ} [Fact p.Prime]
 
 theorem tIdentity_40 {T : Matrix (Fin 2) (Fin 2) (ZMod p)}
     (h : ∀ v, T.mulVec v = v ∨ T.mulVec v = -v) : T = 1 ∨ T = -1 := by
-  have subNeZero : T 1 0 = 0 := by
+  have argumentInProof_440 : T 1 0 = 0 := by
     rcases h ![1, 0] with h0 | h0 <;>
       simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun h0 1
   have hPermIdentity : T 0 1 = 0 := by
@@ -24,15 +24,15 @@ theorem tIdentity_40 {T : Matrix (Fin 2) (Fin 2) (ZMod p)}
   · left
     have a := congrFun h2 0
     have b := congrFun h2 1
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, subNeZero, hPermIdentity] at a b
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, argumentInProof_440, hPermIdentity] at a b
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [a, b, subNeZero, hPermIdentity]
+    fin_cases i <;> fin_cases j <;> simp [a, b, argumentInProof_440, hPermIdentity]
   · right
     have a := congrFun h2 0
     have b := congrFun h2 1
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, subNeZero, hPermIdentity] at a b
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, argumentInProof_440, hPermIdentity] at a b
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [a, b, subNeZero, hPermIdentity]
+    fin_cases i <;> fin_cases j <;> simp [a, b, argumentInProof_440, hPermIdentity]
 
 theorem MulVecCondition.divEqIffEq {σ : ℂ ≃+* ℂ} {τ₁ τ₂ : ℍ} {S S' : Matrix (Fin 2) (Fin 2) (ZMod p)}
     (hj : modularFormDiscriminant τ₂ ≠ 0 ∧ modularFormDiscriminant τ₂ ≠ 1728) (hS : MulVecCondition σ τ₁ τ₂ S)
@@ -44,7 +44,7 @@ theorem MulVecCondition.divEqIffEq {σ : ℂ ≃+* ℂ} {τ₁ τ₂ : ℍ} {S S
     apply hj.1
     rw [← hJImpl, periodPair_7, h]
     simp
-  have hValueNeZero_19 : periodPair_8 τ₂ ≠ 0 := by
+  have argumentInProof_432 : periodPair_8 τ₂ ≠ 0 := by
     intro h
     apply hj.2
     rw [← hJImpl, periodPair_7, div_eq_iff hΔ, periodPair_5, h]
@@ -54,7 +54,7 @@ theorem MulVecCondition.divEqIffEq {σ : ℂ ≃+* ℂ} {τ₁ τ₂ : ℍ} {S S
     have h := (hS' 0 v).symm.trans (hS 0 v)
     simp only [periodPair_2] at h
     rw [div_left_inj' hΔ] at h
-    exact mul_left_cancel₀ (mul_ne_zero hc₄ hValueNeZero_19) h
+    exact mul_left_cancel₀ (mul_ne_zero hc₄ argumentInProof_432) h
   have hpmImpl : ∀ v, S'.mulVec v = S.mulVec v ∨ S'.mulVec v = -S.mulVec v := by
     intro v
     by_cases hvImpl : v = 0

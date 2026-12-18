@@ -5,7 +5,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.RationalAbc
 open E ArithmeticProofFramework MvPolynomial
-open E.ConstantHAbcStatementCondition
+open E.IntegerCriterionBudgetOfCoprimeBudget
 
 theorem cardBound_51 {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {s a k : ℕ} (hι : Fintype.card ι ≤ a)
     (hκ : Fintype.card κ ≤ a) (hφ : Fintype.card φ ≤ a) (ha : 0 < a) (hak : a ≤ k) (hs : s ≤ k) :

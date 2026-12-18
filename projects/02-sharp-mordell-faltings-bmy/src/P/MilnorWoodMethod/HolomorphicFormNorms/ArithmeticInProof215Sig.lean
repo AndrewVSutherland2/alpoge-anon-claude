@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace arithmeticInProof_215
@@ -253,7 +253,7 @@ lemma wEqZero {A : Subalgebra ℂ ℂ⸨X⸩} {γ k : ℕ} (existsCastSubmatrix 
 lemma rangeEqIdeal : ArithmeticAbelianHeightsCondition_75 := by
   intro e tr A γ k φ f ω hA hk hφ hf
   classical
-  obtain ⟨hConstantCoeffEqZero, hahnSeries_11⟩ := yNeOrder_4 hφ
+  obtain ⟨argumentInProof_407, hahnSeries_11⟩ := yNeOrder_4 hφ
   have logHeightLeFinrank := ptsEqK_3 e.leadingInProof_2 hA hk hφ hf
   have hφA : φ.1 ∈ A := φ.2
   refine ⟨fun hω => ⟨?_, ?_⟩, ?_⟩
@@ -281,7 +281,7 @@ lemma rangeEqIdeal : ArithmeticAbelianHeightsCondition_75 := by
       rw [← hPowEqOneLeRpow_3 _ T hT.2]
       simp_rw [map_mul])
     have hvImpl : ∀ i, ∃ V : ℂ[X], idealEqFinrank V = sig φ.1 ((b i).1 * ω) := fun i => by
-      obtain ⟨N, hN⟩ := sigEqZero_4 hConstantCoeffEqZero hk hahnSeries_11 ((b i).1 * ω)
+      obtain ⟨N, hN⟩ := sigEqZero_4 argumentInProof_407 hk hahnSeries_11 ((b i).1 * ω)
       exact rIdentity_16 _ N (fun n hn => sigEqZero_2 hφA hω (b i).2 hn) hN
     choose v hvImpl using hvImpl
     let p : Fin k → ℂ[X] := C c⁻¹ • Matrix.vecMul v G.adjugate
@@ -313,10 +313,10 @@ lemma rangeEqIdeal : ArithmeticAbelianHeightsCondition_75 := by
       have e2 : ∀ i', sig φ.1 (aeval φ.1 (p i') * ((b i' * b i).1 * aevalEqPolynomial φ.1)) =
           idealEqFinrank (p i' * G i' i) := by
         intro i'
-        rw [sigEqConv hConstantCoeffEqZero, subringTrace, convEqMul]
+        rw [sigEqConv argumentInProof_407, subringTrace, convEqMul]
         try rfl
       rw [e1, sigIdentity_10, iccLeLog_4, Finset.sum_congr rfl fun i' _ => e2 i', ← sumIdentity_610, resInProof_17,
-        sigEqConv hConstantCoeffEqZero, ← hvImpl i, convEqMul, sub_self]
+        sigEqConv argumentInProof_407, ← hvImpl i, convEqMul, sub_self]
     apply wEqZero e.arithmeticCondition_3 hA hk hφ
     intro y hy m
     obtain ⟨q, hq, -⟩ := hb ⟨y, hy⟩
@@ -331,19 +331,19 @@ lemma rangeEqIdeal : ArithmeticAbelianHeightsCondition_75 := by
       apply Finset.sum_eq_zero
       intro j _
       rw [show w * (aeval φ.1 (q j) * (b j).1) = aeval φ.1 (q j) * (w * (b j).1) by ring,
-        sigEqConv hConstantCoeffEqZero, hwb j, convEqZero]
+        sigEqConv argumentInProof_407, hwb j, convEqZero]
     have h2 := congrFun hs (-m - 1)
     simp only [sig, Pi.zero_apply, neg_eq_zero] at h2
     rwa [show -(-m - 1) - 1 = m by ring] at h2
   · rintro a D y ⟨hD0, hrep⟩
     rw [Polynomial.aeval_subalgebra_coe] at hrep
     obtain ⟨P, hP1, hP2⟩ := trace tr hA hk hφ hf (y * a)
-    obtain ⟨N, hN⟩ := sigEqZero_4 hConstantCoeffEqZero hk hahnSeries_11 (y.1 * ω)
+    obtain ⟨N, hN⟩ := sigEqZero_4 argumentInProof_407 hk hahnSeries_11 (y.1 * ω)
     obtain ⟨Q, hQ⟩ := rIdentity_16 (sig φ.1 (y.1 * ω)) N (fun n hn => sigEqZero_2 hφA hω y.2 hn) hN
     have e1 : (y * a).1 * aevalEqPolynomial φ.1 = aeval φ.1 D * (y.1 * ω) := by
       rw [Subalgebra.coe_mul, mul_assoc, hrep]
       ring
-    have hPEqAnd : P = D * Q := injectiveInProof_12 (by rw [← hP2, e1, sigEqConv hConstantCoeffEqZero, ← hQ, convEqMul])
+    have hPEqAnd : P = D * Q := injectiveInProof_12 (by rw [← hP2, e1, sigEqConv argumentInProof_407, ← hQ, convEqMul])
     refine ⟨Q, ?_, ?_⟩
     · have h0 := congrFun hQ 0
       simp only [idealEqFinrank, le_refl, if_true, sig] at h0
@@ -363,13 +363,13 @@ lemma rangeEqIdeal : ArithmeticAbelianHeightsCondition_75 := by
       show y * a.1 * aevalEqPolynomial φ.1 = _
       rw [mul_assoc, hrep]
       ring
-    obtain ⟨N, hN⟩ := sigEqZero_4 hConstantCoeffEqZero hk hahnSeries_11 (y * ω)
+    obtain ⟨N, hN⟩ := sigEqZero_4 argumentInProof_407 hk hahnSeries_11 (y * ω)
     have hz : sig φ.1 (y * ω) - idealEqFinrank Q = 0 := by
       apply sEqZero_10 hD0 (max (N : ℤ) ((Q.natDegree : ℤ) + 1))
       · intro n hn
         simp only [Pi.sub_apply]
         rw [hN n (by omega), valueEqZero_935 Q (by omega), sub_zero]
-      · rw [convIdentity_5, ← sigEqConv hConstantCoeffEqZero, ← e1, hP2, convEqMul, hPEqAnd, sub_self]
+      · rw [convIdentity_5, ← sigEqConv argumentInProof_407, ← e1, hP2, convEqMul, hPEqAnd, sub_self]
     have h1 := congrFun hz (-1)
     simp only [Pi.sub_apply, Pi.zero_apply, valueEqZero_1403 Q (show (-1 : ℤ) < 0 by norm_num), sub_zero,
       sig] at h1

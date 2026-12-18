@@ -171,9 +171,9 @@ theorem valuationIdentity_6 {κ : Type} [Fintype κ] {B : κ → Matrix ι ι �
     have := congrArg Complex.re (hs (K.s t) δ d1).2
     rw [d2, map_neg, neg_re, star_def, conj_re] at this
     simp; linarith) (by simp)⟩
-  have finsuppStrictBound : ∀ t, w t ≠ 0 := fun t q => d3 ((K.s t).map_eq_zero_iff.1 (by simp [mulLePow, q]))
+  have argumentInProof_399 : ∀ t, w t ≠ 0 := fun t q => d3 ((K.s t).map_eq_zero_iff.1 (by simp [mulLePow, q]))
   choose a η ε n1 n2Impl toNNRealSubmodule using fun t => hd (K.s t)
-  obtain ⟨γ, g1, g2⟩ := K.mulEqSubmonoid re (fun t => η t * w t) fun t => mul_ne_zero (n1 t) (finsuppStrictBound t)
+  obtain ⟨γ, g1, g2⟩ := K.mulEqSubmonoid re (fun t => η t * w t) fun t => mul_ne_zero (n1 t) (argumentInProof_399 t)
   obtain ⟨t₀, t0⟩ := K.evalEqFderiv (RingEquiv.refl ℂ)
   obtain ⟨g, β, b1Impl, b2Impl, b3Impl⟩ := castEqDiagonal K hF hs (D := fun p => δ * γ * h p) fun p => ⟨mul_mem (mul_mem d1 ((hF _).1 g1).1)
     ((hF _).1 (heightLeExp p)).1, by simp only [star_mul', d2, ((hF _).1 g1).2, ((hF _).1 (heightLeExp p)).2, neg_mul], mul_ne_zero (mul_ne_zero d3
@@ -223,7 +223,7 @@ theorem valuationIdentity_6 {κ : Type} [Fintype κ] {B : κ → Matrix ι ι �
     convert ((subringInProof_27.mprInProof r1 y).smul 2).add (subringInProof_27.mprInProof z1Impl t) using 1
     swap; exact q
     funext u
-    have : (w u : ℂ) ≠ 0 := ofReal_ne_zero.2 (finsuppStrictBound u)
+    have : (w u : ℂ) ≠ 0 := ofReal_ne_zero.2 (argumentInProof_399 u)
     have v : ∑ k, (t k : ℂ) • (diagonal fun _ : ι => K.s u (δ * K.a k)) = diagonal fun _ => -(I * a u) := by
       ext p q
       simp only [Matrix.sum_apply, Matrix.smul_apply, diagonal_apply, map_mul, mulLePow, smul_eq_mul]

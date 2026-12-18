@@ -59,7 +59,7 @@ def LogResLogCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : Arake
   10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ Real.log J → Real.log J ^ (b * c) ≤ J →
   resLog_2 d (fun p _ _ _ 𝒥 => PrimePowerModules.LamSubmoduleCondition (p := p) 𝒥) n C₀ C₁ b (max (b * c) (10 * ((n + 4) * C₀ + 21))) J
 
-def ContainsSpecialLinearLogCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (c₀ : ℝ) (n b C : ℕ) (J : ℝ), d.NumberFieldAlgebraMapCondition c₀ → ContainsSpecialLinearImpl n b C c₀ J (Real.log J) →
+def ContainsSpecialLinearLogCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (c₀ : ℝ) (n b C : ℕ) (J : ℝ), d.NumberFieldAlgebraMapCondition c₀ → IsAdmissibleScale n b C c₀ J (Real.log J) →
   resLog_2 d (fun p _ _ _ 𝒥 => PrimePowerModules.LamSubmoduleCondition (p := p) 𝒥) n 10 2 b C J →
   ∃ W : PairMemDomUpperData d n, W.J = J ∧ W.b = b ∧ W.C = C ∧ W.c₀ = c₀
 
@@ -74,7 +74,7 @@ def submoduleInProof_72 (M n : ℕ) : ℕ := 3 ^ SubmoduleCondition_16 M n
 
 def SubmodulePowerSeriesCondition : Prop := ∀ (M n : ℕ) (J : ℝ), (submoduleInProof_72 M n : ℝ) ≤ J → powerSeries ≤ Real.log J ∧
   10 ^ 6 * ((maxInProof_2 M n : ℝ) + 1) ^ 3 ≤ Real.log J ∧ Real.log J ^ (rootsInProof_2 M n * cW n) ≤ J ∧
-  ∀ c₀ : ℝ, c₀ ≤ M → ContainsSpecialLinearImpl n (rootsInProof_2 M n) (maxInProof_13 M n) c₀ J (Real.log J)
+  ∀ c₀ : ℝ, c₀ ≤ M → IsAdmissibleScale n (rootsInProof_2 M n) (maxInProof_13 M n) c₀ J (Real.log J)
 
 def SubmoduleMaxCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (c₀ : ℝ) (M : ℕ), d.NumberFieldAlgebraMapCondition c₀ → c₀ ≤ M →
   ∀ (n : ℕ) (J : ℝ), (submoduleInProof_72 M n : ℝ) ≤ J →
@@ -82,7 +82,7 @@ def SubmoduleMaxCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : Ar
 
 def ErrPrimesCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : PairMemDomUpperData d n) (j : Fin n) (z : ℝ),
   W.t ^ 2 ≤ z → z ≤ 2 * W.J → ∃ (y : A.M.F) (supportLeLog : Finset ℕ) (err : Nat.Primes → ℝ),
-    (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊W.t ^ (W.b + 5)⌋₊) ∧ PrimesResSubmoduleErrData d W.c₀ W.b W.C W.J (zilberPinkHeightsIdentity W.J W.Λ) W.ζ j z (ResidueGeometry.submoduleInProof_60 z 0) y supportLeLog err
+    (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊W.t ^ (W.b + 5)⌋₊) ∧ PrimesResSubmoduleErrData d W.c₀ W.b W.C W.J (windowSecondMoment W.J W.Λ) W.ζ j z (ResidueGeometry.submoduleInProof_60 z 0) y supportLeLog err
 
 def PrimeNeZeroCondition_40 : Prop := ∀ {n : ℕ} {σ : Type} [Fintype σ] [DecidableEq σ] {α γ : σ}, α ≠ γ → ∀ (a : σ × Fin n → ℝ≥0),
   SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) → ∀ (k p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGeometry.ResidueGaussianGeometry p)
@@ -95,8 +95,8 @@ def PrimeNeZeroCondition_40 : Prop := ∀ {n : ℕ} {σ : Type} [Fintype σ] [De
 def PrimesCondition_4 : Prop := ∀ J : ℝ, (361 : ℝ) ^ 2 ≤ J → J ^ 9 ≤ (idealNeZero J : ℝ)
 
 def SubringMembershipCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : PairMemDomUpperData d n),
-  ((leCeilPrimes W.b W.J : ℕ) : ℝ) ^ 2 / 3 ≤ zilberPinkHeightsIdentity W.J W.Λ ∧ zilberPinkHeightsIdentity W.J W.Λ ≤ PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ∧
-  PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ≤ (1 + 3 / W.t ^ 2) * zilberPinkHeightsIdentity W.J W.Λ ∧
+  ((leCeilPrimes W.b W.J : ℕ) : ℝ) ^ 2 / 3 ≤ windowSecondMoment W.J W.Λ ∧ windowSecondMoment W.J W.Λ ≤ PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ∧
+  PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ≤ (1 + 3 / W.t ^ 2) * windowSecondMoment W.J W.Λ ∧
   PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ≤ 2 / 5 * ((leCeilPrimes W.b W.J : ℕ) : ℝ) ^ 2
 
 def primesInProof (J : ℝ) : Finset Nat.Primes := ((Finset.Icc ⌈J ^ 10⌉₊ ⌊2 * J ^ 10⌋₊).filter Nat.Prime).subtype Nat.Prime
@@ -108,7 +108,7 @@ def subringMembership_2 : ℝ := 3 / √W.t
 def subringMembershipCard_2 : ℝ := 2 * W.t ^ 2 * (W.t ^ (W.b + W.C) + 2 * W.c₀ * W.t ^ (2 * W.b + 10))
 def subringMembershipCard : ℝ := 2 * W.t ^ 2 * (3 + 2 * W.t ^ (W.b - 5))
 def subringMembershipCard_3 : ℝ := √(2 * n) * subringMembership W.J * (leCeilPrimes W.b W.J : ℝ)
-def subringMembershipCard_4 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.J * (n * zilberPinkHeightsIdentity W.J W.Λ) +
+def subringMembershipCard_4 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.J * (n * windowSecondMoment W.J W.Λ) +
   2 * n * k * (2 + 2 * n + n * s) * (W.Λ.card + 1) ^ 2 * (leCeilPrimes W.b W.J : ℝ) ^ 2 / ⌈W.J ^ 10⌉₊
 end PairMemDomUpperData
 
@@ -119,7 +119,7 @@ def PrimesConditionCondition_3 : Prop := PrimesCondition_4 → PrimesCardConditi
 
 def PrimesSupportMonomialCondition_6 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : PairMemDomUpperData d n) (j : Fin n) (z : ℝ),
   W.t ^ 2 ≤ z → z ≤ 2 * W.J → ∃ (y : A.M.F) (B : Finset Nat.Primes),
-    A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y W.subringMembership_7 ∧ d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * zilberPinkHeightsIdentity W.J W.Λ * z + W.subringMembershipCard_2 ∧
+    A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y W.subringMembership_7 ∧ d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * windowSecondMoment W.J W.Λ * z + W.subringMembershipCard_2 ∧
     (B.card : ℝ) ≤ 2 * W.t⁻¹ ^ 3 * idealNeZero W.J + 2 * W.J ^ 4 ∧
     ∀ P ∈ primesInProof W.J, P ∉ B → ∃ E, ZModCondition ((P : ℕ) ^ n) (fun _ : Unit => ResidueGeometry.submoduleInProof_60 z 0) E (W.J⁻¹ ^ 4) ∧
       dist (A.reduceFiltration P y) (W.ζ P E (Pi.single ((), j) 1)) ≤ W.subringMembershipCard
@@ -128,13 +128,13 @@ def ErrCondition : Prop := ErrPrimesCondition → PrimesSupportMonomialCondition
 def PrimesCondition_3 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : PairMemDomUpperData d n),
   (∀ P ∈ primesInProof W.J, ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (α γ : σ) (a : σ × Fin n → ℝ≥0) (k : ℕ), α ≠ γ →
     SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) → 2 * k + 8 ≤ ⌈W.J ^ 10⌉₊ →
-    ArithmeticCondition_5 (W.ζ P) (zilberPinkHeightsIdentity W.J W.Λ) α γ a k (W.subringMembershipCard_4 k (∑ q, (a q : ℝ)))) ∧
+    ArithmeticCondition_5 (W.ζ P) (windowSecondMoment W.J W.Λ) α γ a k (W.subringMembershipCard_4 k (∑ q, (a q : ℝ)))) ∧
   ∀ (k : ℕ) (s : ℝ), (k : ℝ) ≤ W.J → 0 ≤ s → s ≤ W.J →
     0 ≤ W.subringMembershipCard_4 k s ∧ W.subringMembershipCard_4 k s ≤ n * ((leCeilPrimes W.b W.J : ℕ) : ℝ) ^ 2 / (2 * W.t ^ 2)
 def PrimesConditionCondition : Prop := PrimeNeZeroCondition_40 → PrimesCondition_3
 
 def SubringMembershipSubmoduleCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : PairMemDomUpperData d n), ∀ P ∈ primesInProof W.J,
-  SubmoduleZModSmulOnePointData (W.ζ P) (zilberPinkHeightsIdentity W.J W.Λ) (subringMembership_3 W.J W.Λ) (leCeilPrimes W.b W.J) ∧
+  SubmoduleZModSmulOnePointData (W.ζ P) (windowSecondMoment W.J W.Λ) (subringMembership_3 W.J W.Λ) (leCeilPrimes W.b W.J) ∧
   PrimePowerModules.ValuationSubringMvPolynomial (W.ζ' P) (PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ) ∧
   (∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
     IsUniformLocal (fun ω α => E α ω) → dist (W.ζ' P E a) (W.ζ P E a) ≤ W.subringMembershipCard_3 * ∑ q, (a q : ℝ)) ∧
@@ -148,7 +148,7 @@ def CardSizesCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Arake
 def PrimesConditionCondition_2 : Prop := PrimesCardCondition_4 → PrimesSupportMonomialCondition_6 → PrimesCondition_3 → SubringMembershipSubmoduleCondition → SubringMembershipCondition → CardSizesCondition
 
 def ContainsSpecialLinearLamCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) (b C : ℕ) (J t : ℝ), PowBoundAddBoundLamSqLeData S b J t →
-  ContainsSpecialLinearImpl n b C S.c₀ J t → S.lamBinEntropy_2 ≤ 5 * J ^ 5 ∧ S.algebraicIndependentEqZero ≤ 3 * J ^ (-7 / 8 : ℝ) ∧
+  IsAdmissibleScale n b C S.c₀ J t → S.lamBinEntropy_2 ≤ 5 * J ^ 5 ∧ S.algebraicIndependentEqZero ≤ 3 * J ^ (-7 / 8 : ℝ) ∧
     ∀ p : ℝ, 0 ≤ p → p ≤ 2 * J ^ (-1 / 3 : ℝ) → S.binEntropyBound p ≤ S.lam / t ^ 6
 
 def MaxConditionCardConditionCondition : Prop :=

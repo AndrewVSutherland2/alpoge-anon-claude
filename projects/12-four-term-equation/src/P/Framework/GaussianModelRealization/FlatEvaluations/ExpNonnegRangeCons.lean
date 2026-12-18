@@ -94,7 +94,7 @@ variable (F : Flat) {q : ℕ} {n : Fin q → ℕ} {ι κ : Type} [Fintype ι] [F
 def axImpl (x : Fin q → ℝ) (r : Fin q) : EuclideanPlane := !₂[x r, 0]
 
 abbrev adjoinIdentity_12 (n : Fin q → ℕ) (m : Matrix κ ι ℚ) (p₀ : EuclideanPlane) (z : κ → Fin q → ℝ) (d : κ → ℝ) (x : ι → Fin q → ℝ)
-    (c : ι → ℝ) : kroneckerMapTraceEnd :=
+    (c : ι → ℝ) : WeightedLabelledTensor :=
   adjoinIdentity 1 (fun k => recElim n p₀ (axImpl (z k)) (d k)) (fun i => recElim n p₀ (axImpl (x i)) (c i)) m
 
 abbrev adjoinIdentity_14 (n : Fin q → ℕ) (m : Matrix κ ι ℚ) (p₀ : EuclideanPlane) (z : κ → Fin q → ℝ) (d : κ → ℝ) (x : ι → Fin q → ℝ)
@@ -106,15 +106,15 @@ variable (z : κ → Fin q → ℝ) (d : κ → ℝ) (x : ι → Fin q → ℝ) 
 theorem adjoinIdentityGt_3 (p₀ : EuclideanPlane) : HaveIPropDecidableCondition (adjoinIdentity_12 n m p₀ z d x c) (fun σ => m σ.1.1 σ.1.2) (adjoinIdentity_14 n m p₀ z d x c) :=
   adjoinIdentityGt 1 m (fun _ => recElim_2 _ _ _) fun _ => recElim_2 _ _ _
 
-theorem adjoinIdentityEqLog (p₀ : EuclideanPlane) (σ) : (adjoinIdentity_12 n m p₀ z d x c).supportLeUniv (adjoinIdentity_14 n m p₀ z d x c σ) =
+theorem adjoinIdentityEqLog (p₀ : EuclideanPlane) (σ) : (adjoinIdentity_12 n m p₀ z d x c).totalWeight (adjoinIdentity_14 n m p₀ z d x c σ) =
     d σ.1.1 + c σ.1.2 - 1 * Real.log (Fintype.card (CMFieldPropertiesLogCastSuccFinSum n)) := by
   rw [adjoinIdentityEqInl, recElimEqC, recElimEqC]
 
-private theorem recIdentity_4 {A : Type} {a : ι → mvPolynomialMatrix A} (ψ : ∀ i, A → ∀ l, (a i).X l) {i i' : ι} {ω ω' : A}
+private theorem recIdentity_4 {A : Type} {a : ι → PlanarTensorFamily A} (ψ : ∀ i, A → ∀ l, (a i).X l) {i i' : ι} {ω ω' : A}
     (hi : i = i') (hω : ω = ω') (l) : recInProof_7 a ψ (i, ω) l = recInProof_7 a ψ (i', ω') l := by rw [hi, hω]
 
 abbrev adjoinIdentity_23 (n : Fin q → ℕ) (m : Matrix κ ι ℚ) (δ : ℝ) (z : κ → Fin q → ℝ) (d : κ → ℝ) (x : ι → Fin q → ℝ)
-    (c : ι → ℝ) : kroneckerMapTraceEnd :=
+    (c : ι → ℝ) : WeightedLabelledTensor :=
   ext (adjoinIdentity_12 n m 0 z d x c) (fun σ => m σ.1.1 σ.1.2) (adjoinIdentity_14 n m 0 z d x c) Prod.snd (expNonneg_7 δ)
 
 instance : MulAction.IsPretransitive (∀ r, Equiv.Perm (Fin (n r))) (CMFieldPropertiesLogCastSuccFinSum n) :=
@@ -127,7 +127,7 @@ theorem adjoinIdentityBound_10 {δ : ℝ} (hδ : 0 ≤ δ) (hz : ∀ k r, 0 ≤ 
     (adjoinIdentityGt_3 (n := n) m z d x c 0) ?_ ?_ (.inr none)
     ((labConditionGtLab 1 m (lab := id) fun _ => ⟨none, rfl, fun _ _ h => h⟩).mono fun _ _ h => (Prod.ext_iff.1 h).2)
     (expNonneg_7 δ) hG
-  · refine le_trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (kroneckerMapTraceEnd.valueNonneg_16 F G _)) hC
+  · refine le_trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (WeightedLabelledTensor.valueNonneg_16 F G _)) hC
     refine div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (Real.log_natCast_nonneg _)) hG.le
     refine vleftBound_7 hδ _ (u := .inr none) (v := .inl none) rfl rfl ?_
     have top : ∀ p : EuclideanPlane, 0 ≤ p 0 → p 1 = 0 → let p' : EuclideanPlane := p + !₂[0, 1]; 0 ≤ p' 0 ∧ 0 ≤ p' 1 ∧ p' 1 ≤ 1 :=
@@ -164,7 +164,7 @@ theorem adjoinIdentityBound_11 [Nonempty (CMFieldPropertiesLogCastSuccFinSum n)]
     · exact (labConditionGtLab 1 m (lab := id) fun _ => ⟨none, rfl, fun _ _ h => h⟩).mono fun _ _ h => (Prod.ext_iff.1 h).2
     · exact (labConditionGtLab_2 1 m (lab := id) fun _ => ⟨none, rfl, fun _ _ h => h⟩).mono fun _ _ h => (Prod.ext_iff.1 h).2
 
-abbrev recElim_5 (n : Fin q → ℕ) (δ : ℝ) (x : Fin q → ℝ) (c : ℝ) : mvPolynomialMatrix (CMFieldPropertiesLogCastSuccFinSum n) :=
+abbrev recElim_5 (n : Fin q → ℕ) (δ : ℝ) (x : Fin q → ℝ) (c : ℝ) : PlanarTensorFamily (CMFieldPropertiesLogCastSuccFinSum n) :=
   (recElim n (mvPolynomialPolynomial δ) (axImpl x) c).labGtRec (fun r => Fin (n r)) (fun r ω => ω r) fun _ => 0
 
 abbrev recElim_4 (n : Fin q → ℕ) (δ : ℝ) (x : Fin q → ℝ) (c : ℝ) : CMFieldPropertiesLogCastSuccFinSum n → ∀ l, (recElim_5 n δ x c).X l :=
@@ -173,7 +173,7 @@ abbrev recElim_4 (n : Fin q → ℕ) (δ : ℝ) (x : Fin q → ℝ) (c : ℝ) : 
 theorem zXConditionRefl [Nonempty (CMFieldPropertiesLogCastSuccFinSum n)] {δ : ℝ} (hδ : 0 < δ) {x : Fin q → ℝ} (hx : ∀ r, 0 ≤ x r) (c : ℝ) :
     (recElim_5 n δ x c).LabConvexHullCondition (recElim n (mvPolynomialPolynomial δ) (axImpl x) c) := by
   obtain ⟨dimInProof_29⟩ := ‹Nonempty (CMFieldPropertiesLogCastSuccFinSum n)›
-  refine ⟨Fin q, inferInstance, _, inferInstance, _, _, mvPolynomialMatrix.ZXCondition.reflImpl _, fun r => ⟨{none, some r},
+  refine ⟨Fin q, inferInstance, _, inferInstance, _, _, PlanarTensorFamily.ZXCondition.reflImpl _, fun r => ⟨{none, some r},
     Option.rec (fun ω => ω r) fun r' v => Function.update dimInProof_29 r' v r, ?_, fun ω y hy => ?_⟩⟩
   · refine segment_subset_convexHull ?_ ?_ (segmentMembership_2 hδ (hx r))
     exacts [⟨none, .inl rfl, rfl⟩, ⟨some r, .inr rfl, rfl⟩]

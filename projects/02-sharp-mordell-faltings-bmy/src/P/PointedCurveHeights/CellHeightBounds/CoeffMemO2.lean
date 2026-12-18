@@ -13,7 +13,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.HxvalCoeffSingleSameTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.HxvalCoeffSingleSameTheory
 open NormalForms
 
 variable {L : Type} [Field L] (O : ValuationSubring L) {g : ℕ} (D : MvPolynomialPolynomialConstBallData O g) (Y : ℕ → L⸨X⸩)
@@ -496,7 +496,7 @@ theorem coeffMemO_9 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubri
     rw [← hPQ, ← hRedIdentity_5, hr]
     rfl
   obtain ⟨colIdentityMemValuationSubring, IsNoetherianRingIsAlgebraicCondition, hQ1Impl, h1⟩ := hFEqMvPolynomial (2 * g) h2g
-  obtain ⟨BinaryPolynomialImpl, valuationSubringInProof_4, hQ2Impl, h2⟩ := hFEqMvPolynomial (2 * g + 1) hIccIdentity_2
+  obtain ⟨argumentInProof_136, valuationSubringInProof_4, hQ2Impl, h2⟩ := hFEqMvPolynomial (2 * g + 1) hIccIdentity_2
   have hResidueIdentity_6 : (D.map (residue O)).IsAdmissibleImpl :=
     ((cells.rootIff.genusInProof O g D hD).2.2.2.2.2.1 _ (residue O)).1
   have hmonImpl := (cells.rootIff.genusInProof _ g _ hResidueIdentity_6).2.1
@@ -505,7 +505,7 @@ theorem coeffMemO_9 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubri
   have hOrderDistinct := ((cells.rootIff.extensionsInProof (ResidueField O) g (D.map (residue O)).ring).2
     (D.map (residue O)) hResidueIdentity_6 rfl).2.1
   exact OrderTopAddEqRightOrderTopSingleTheory.polynomialAeval_7 hg _ hOrderDistinct (red z₀) hzmemImpl hVAddEqCard _ _ hm1.1 hm2Impl.1 hm1.2.1 hm2Impl.2.1
-    ⟨colIdentityMemValuationSubring, IsNoetherianRingIsAlgebraicCondition, hQ1Impl, h1⟩ ⟨BinaryPolynomialImpl, valuationSubringInProof_4, hQ2Impl, h2⟩
+    ⟨colIdentityMemValuationSubring, IsNoetherianRingIsAlgebraicCondition, hQ1Impl, h1⟩ ⟨argumentInProof_136, valuationSubringInProof_4, hQ2Impl, h2⟩
 
 theorem coeffMemO_5 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubringPolynomialCondition_3) (algebraicIndependentIdentity : valuationInProof) (hg : 0 < g)
     (hs : IsUnit (small g : O)) (hD : D.IsAdmissibleImpl)
@@ -517,4 +517,4 @@ theorem coeffMemO_5 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubri
   CoeffSingleSameCMulEqSmulTheory.coeffMemO_2 O D Y F cells algebraicIndependentIdentity hg hD hY hF
     (coeffMemO_9 O D Y F cells maximalInProof algebraicIndependentIdentity hg hs hD hY hF)
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.HxvalCoeffSingleSameTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.HxvalCoeffSingleSameTheory

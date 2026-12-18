@@ -18,7 +18,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 set_option maxHeartbeats 800000 in
 theorem powLeExp_7 (hH : NeZeroMeasurableConditionCondition) (c₁ : ℕ) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c sc g →
-    ∀ (q₀ : Nat.Primes), ((q₀ : ℕ) : ℝ) ≤ sc.T → ∀ (Lp : ℕ) (t : TowerConstantsImpl g Lp), t.n ≤ sc.n → 0 < t.n →
+    ∀ (q₀ : Nat.Primes), ((q₀ : ℕ) : ℝ) ≤ sc.T → ∀ (Lp : ℕ) (t : AntitoneWindowProfile g Lp), t.n ≤ sc.n → 0 < t.n →
     Real.exp (Lp * g.η) ≤ ((q₀ : ℕ) : ℝ) * (1 - 1 / sc.T) → ∀ k : ℕ,
     sc.Y ^ sc.n * (g.β * sc.T) ^ (c * (sc.n + 1)) ≤ ((q₀ : ℕ) : ℝ) ^ k → ((q₀ : ℕ) : ℝ) ^ k ≤ Real.exp sc.T →
     ∃ (sc' : UltrafilterTendstoAtTopRepData) (L : PrimesSubmoduleZModTopData) (G₀ e₀ ε₀ κ : ℝ)

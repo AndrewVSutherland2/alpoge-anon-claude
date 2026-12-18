@@ -15,7 +15,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.MulNegOfNegOfPosSubLeIffLeAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.MulNegOfNegOfPosSubLeIffLeAddTheory
 
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Cone ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
@@ -31,7 +31,7 @@ theorem matrixLeSqrt_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafi
     (hQMembership_3 : (elimInProof_9 : ℝ) * sc.T ^ 10 ≤ Q) (hLogLePow_12 : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ))
     (hQ : 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q) {ξ : FamImpl w (∀ _ : σ, ZMod Q)}
     {yp : ∀ P : Nat.Primes, (MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n)) → (w.core P).W'.M.F} {ε : ℝ}
-    (hsh : FullImpl.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) ξ yp ε) (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 4) {A δ : ℝ} (hA : 0 ≤ A)
+    (hsh : CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) ξ yp ε) (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 4) {A δ : ℝ} (hA : 0 ≤ A)
     (hδ : 0 ≤ δ) {B : MixedSampleSpace → σ → ZMod Q} {Z : MixedSampleSpace → σ → ZMod elimInProof_9} (hBZ : IsUniformLocal fun o => (B o, Z o))
     (hP : ∀ P ∈ sc.ω.S, ∀ h7 : 7 ≤ (P : ℕ), ∀ E : MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       conePairing (yp P E) (entropyFiltration (w.core P).W' B) ≤
@@ -114,13 +114,13 @@ theorem matrixLeSqrt_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafi
       have h1 : radius (entropyFiltration (w.core P).W' B) ^ 2 = H B := radius_sq_entropyFiltration_eq_entropy hbasisInl
       have h2 : radius (entropyFiltration w.A.toGaussianGeometry B) ^ 2 = H B := radius_sq_entropyFiltration_eq_entropy hbasisInl
       rw [← Real.sqrt_sq (valueNonneg (entropyFiltration (w.core P).W' B)), ← Real.sqrt_sq hn0Impl, h1, h2]
-    have hcSImpl : (boxSum Finset.univ fun α => w.coneImpl P sc.n s (E α)) =
+    have hcSImpl : (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (E α)) =
         (w.core P).evalEqZero_2 (lNeCard (w.sys P h7) sc.n (fun _ => s) fun ω β => E β ω) := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7, lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7, lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
     have hi1 : conePairing ((w.core P).evalEqZero_2 (yp P fun o α => E α o)) (entropyFiltration (w.A.res P) B) =
         conePairing (yp P fun o α => E α o) (entropyFiltration (w.core P).W' B) := by
       rw [← (w.core P).rangeStepEq hbasisInl, ((w.core P).isometryDistEqEq_2 _ _).1]
-    have hi2Impl : conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n s (E α)) (entropyFiltration (w.A.res P) B) =
+    have hi2Impl : conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (E α)) (entropyFiltration (w.A.res P) B) =
         conePairing (lNeCard (w.sys P h7) sc.n (fun _ => s) fun ω β => E β ω) (entropyFiltration (w.core P).W' B) := by
       rw [hcSImpl, ← (w.core P).rangeStepEq hbasisInl, ((w.core P).isometryDistEqEq_2 _ _).1]
     have L := RadialMetricAction.matrixLeDist (entropyFiltration (w.A.res P) B) (w.A.reduceFiltration P (ξ.Y fun o => zMod_2 (B o) (Z o)))
@@ -130,19 +130,19 @@ theorem matrixLeSqrt_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafi
     rw [hnPImpl] at L'
     have m := mul_le_mul_of_nonneg_left hd hn0Impl
     show conePairing (w.A.reduceFiltration P (ξ.Y fun o => zMod_2 (B o) (Z o))) (entropyFiltration (w.A.res P) B) ≤
-      A * conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n s (E α)) (entropyFiltration (w.A.res P) B) +
+      A * conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (E α)) (entropyFiltration (w.A.res P) B) +
         (ε + δ) * radius (entropyFiltration w.A.toGaussianGeometry B)
     rw [hi2Impl]
     rw [hi1] at L'
     rw [hnW] at hyp
     nlinarith [L', hyp, m]
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 J' X = w.spanUniv_2 (q := fun _ => Q) (a := fun _ => s) J
+  have argumentInProof_266 : w.spanUniv_2 J' X = w.spanUniv_2 (q := fun _ => Q) (a := fun _ => s) J
       (fun α o => B o α + ((Z o α).val : ZMod Q)) := by
     simp only [PairMemDomUpperData.spanUniv_2, hJ', hX]
     rfl
   have multinomialInProof_2 : Real.log Q ≤ sc.T / 2 := by linarith
   have hpp := EnvBoxTheory.matrixSpanUniv hQMembership_3 multinomialInProof_2 J ζ hBZ
-  rw [hArtinLSeriesIdentity_3] at key
+  rw [argumentInProof_266] at key
   have hm := mul_le_mul_of_nonneg_left hpp hA
   have he : (valuePosDivPos sc).e = sc.e := rfl
   have hTT : (valuePosDivPos sc).T = sc.T := rfl
@@ -152,4 +152,4 @@ theorem matrixLeSqrt_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafi
       A * Real.sqrt (Fintype.card σ) / sc.T * Real.sqrt (Fintype.card σ * Real.log Q) := by ring
   nlinarith [key, hm, hdivImpl]
 
-end ArtinLSeries.CutOutInWeightImpl.MulNegOfNegOfPosSubLeIffLeAddTheory
+end ArtinLSeries.ProductFamilyEstimates.MulNegOfNegOfPosSubLeIffLeAddTheory

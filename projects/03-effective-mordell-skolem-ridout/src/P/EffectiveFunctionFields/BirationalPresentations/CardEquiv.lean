@@ -37,7 +37,7 @@ private theorem boundedDegreeMvPolynomial_15 {σ : Type} {g : ℕ} {a b : σ} (h
     _ = 2 := by simp [Finset.sum_pair hNeInProof, coeff_X, hNeInProof, hNeInProof.symm]
     _ ≤ 2 ^ g := by simpa using Nat.pow_le_pow_right two_pos hg
 
-private theorem mulStrictBound_39 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b < G b := by
+private theorem mulStrictBound_39 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b < G b := by
   have h₁ := hG.2 b
   have h₂ : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith
@@ -105,7 +105,7 @@ private theorem maxInProof_105 {c : ℕ} {B : ℕ → ℕ} {μ ι : Type} (e : �
   · simpa [aeval_rename] using hx1
   · exact (sub_eq_zero.1 (by simpa using hx0 _ (Or.inr ⟨m, rfl⟩))).symm
 
-private theorem cardInl_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hE : LiftCondition_109 G) (n : ℕ)
+private theorem cardInl_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hE : LiftCondition_109 G) (n : ℕ)
     (μ : Type) [Fintype μ] :
     CharZeroMvPolynomialCondition_74 (2 * (card μ + n)) G^[n] (Sum.inl : μ → μ ⊕ Fin n) := by
   induction n with

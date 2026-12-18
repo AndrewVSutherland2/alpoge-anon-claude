@@ -126,7 +126,7 @@ theorem singleIdentity_161 (F : BaseSubmoduleZModBotData ζ ξ κ) {A : Type} [F
 theorem torSingle (F : BaseSubmoduleZModBotData ζ ξ κ) {A : Type} [Fintype A] [DecidableEq A] {Z : A → MixedSampleSpace → ZMod (p ^ n)}
     (hZImpl : IsUniformLocal fun ω α => Z α ω) {a b : A} (hab : a ≠ b) {c : ℕ} (u : (PrimeFieldClosure p)ˣ) (w : Matrix Unit A (WittVectorSubfieldCarrier p))
     (ha : w () a = 1) (hb : w () b = (p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p (u : PrimeFieldClosure p))
-    (h0 : ∀ k, k ≠ a → k ≠ b → w () k = 0) {N : MatrixZModCondition W.M} (hN : MatrixSubfieldCondition ζ ξ Z b N) (d : Unit × Fin n → ℝ≥0) :
+    (h0 : ∀ k, k ≠ a → k ≠ b → w () k = 0) {N : OppositeFiltrationPair W.M} (hN : MatrixSubfieldCondition ζ ξ Z b N) (d : Unit × Fin n → ℝ≥0) :
     AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D u)) •
         ζ (fun _ : Unit => fun ω => ∑ β, ((Pi.single a 1 + p ^ c • Pi.single b 1 : A → ℤ) β : ZMod (p ^ n)) * Z β ω) d)
       (ξ Z w d) := by
@@ -155,7 +155,7 @@ end Rule
 
 theorem yIdentity_6 (lim : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {x x' : ℕ → M.F} {y y' : M.F}
     (hx : AtTopCondition_2 p x y) (hx' : AtTopCondition_2 p x' y')
-    (isOpenMemTarget : ∃ C : ℝ, ∀ᶠ D in atTop, CondSuccCondition (x D) (x' D) (C / (p : ℝ) ^ D)) : y = y' := by
+    (isOpenMemTarget : ∃ C : ℝ, ∀ᶠ D in atTop, ShiftClose (x D) (x' D) (C / (p : ℝ) ^ D)) : y = y' := by
   obtain ⟨C, hC⟩ := isOpenMemTarget
   obtain ⟨c', hc'⟩ := hx'
   have hy' : AtTopCondition_2 p x y' := ⟨C + c', (hC.and hc').mono fun D h => by

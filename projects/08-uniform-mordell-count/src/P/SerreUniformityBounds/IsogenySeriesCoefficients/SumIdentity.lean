@@ -234,7 +234,7 @@ theorem addBound_532 (k a b n y : ℤ) (hk : k = 2 ∨ k = 10) (t s c : ℤ)
     omega
 
 theorem logLeFinrank_4 (c₄ c₆ D y J : K) (k p : ℕ) (hp : p.Prime) (hk : k = 2 ∨ k = 10)
-    (hD : D ≠ 0) (hc₄ : c₄ ≠ 0) (hValueNeZero_19 : c₆ ≠ 0) (hy : y ≠ 0) (hJImpl : J = c₄ ^ 3 / D)
+    (hD : D ≠ 0) (hc₄ : c₄ ≠ 0) (argumentInProof_432 : c₆ ≠ 0) (hy : y ≠ 0) (hJImpl : J = c₄ ^ 3 / D)
     (hJ1 : J - 1728 = c₆ ^ 2 / D)
     (hfin : ∀ w : HeightOneSpectrum (𝓞 K),
       3 * min 0 (vAdd w J) - 144 * vAdd w (p : K) ≤ vAdd w (y ^ 24 / D ^ (2 * k)))
@@ -246,7 +246,7 @@ theorem logLeFinrank_4 (c₄ c₆ D y J : K) (k p : ℕ) (hp : p.Prime) (hk : k 
       finrank ℚ K * (23 * ht J + 12 * (log 1728 + log 2) + 444 * log p) := by
   classical
   have hJ0Impl : J ≠ 0 := by rw [hJImpl]; exact div_ne_zero (pow_ne_zero 3 hc₄) hD
-  have hValueNeZero_34 : J - 1728 ≠ 0 := by rw [hJ1]; exact div_ne_zero (pow_ne_zero 2 hValueNeZero_19) hD
+  have hValueNeZero_34 : J - 1728 ≠ 0 := by rw [hJ1]; exact div_ne_zero (pow_ne_zero 2 argumentInProof_432) hD
   have hz : y ^ 24 / D ^ (2 * k) ≠ 0 := div_ne_zero (pow_ne_zero _ hy) (pow_ne_zero _ hD)
   have hp0 : (p : K) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
   have h1728 : (1728 : K) ≠ 0 := by norm_num
@@ -261,13 +261,13 @@ theorem logLeFinrank_4 (c₄ c₆ D y J : K) (k p : ℕ) (hp : p.Prime) (hk : k 
       redIff_2 w hJ0Impl, redIff_2 w hValueNeZero_34, redIff_2 w hp0]
     tauto
   set l : HeightOneSpectrum (𝓞 K) → ℝ := fun w => log (Ideal.absNorm w.asIdeal : ℝ) with hl
-  have hAlgebraMapNeZero : ∀ w, 0 ≤ l w := fun w => (logPos_4 w).le
+  have argumentInProof_405 : ∀ w, 0 ≤ l w := fun w => (logPos_4 w).le
   have key : ∀ w ∈ T, 24 * (if w ∈ S then l w else 0) ≤
       8 * (max 0 (vAdd w J : ℝ) * l w) + 12 * (max 0 (vAdd w (J - 1728) : ℝ) * l w) +
       (vAdd w z : ℝ) * l w + 3 * (max 0 (-(vAdd w J : ℝ)) * l w) +
       144 * ((vAdd w (p : K) : ℝ) * l w) := by
     intro w _
-    have hl' := hAlgebraMapNeZero w
+    have hl' := argumentInProof_405 w
     have hf := hfin w
     have hpn := vAddNonneg w (K := K) hp.ne_zero
     have hminImpl : (3 * min 0 (vAdd w J) : ℤ) = -3 * max 0 (-vAdd w J) := by
@@ -289,7 +289,7 @@ theorem logLeFinrank_4 (c₄ c₆ D y J : K) (k p : ℕ) (hp : p.Prime) (hk : k 
       have resInProof_5 : vAdd w J = 3 * vAdd w c₄ - vAdd w D := by
         rw [hJImpl, vAddIdentity_18 w (pow_ne_zero 3 hc₄) hD, vAddIdentity_3 w hc₄]; push_cast; ring
       have hVAddIdentity_10 : vAdd w (J - 1728) = 2 * vAdd w c₆ - vAdd w D := by
-        rw [hJ1, vAddIdentity_18 w (pow_ne_zero 2 hValueNeZero_19) hD, vAddIdentity_3 w hValueNeZero_19]; push_cast; ring
+        rw [hJ1, vAddIdentity_18 w (pow_ne_zero 2 argumentInProof_432) hD, vAddIdentity_3 w argumentInProof_432]; push_cast; ring
       have aevalMembership : vAdd w z = 24 * vAdd w y - 2 * (k : ℤ) * vAdd w D := by
         rw [ratFunc_83, vAddIdentity_18 w (pow_ne_zero _ hy) (pow_ne_zero _ hD), vAddIdentity_3 w hy,
           vAddIdentity_3 w hD]

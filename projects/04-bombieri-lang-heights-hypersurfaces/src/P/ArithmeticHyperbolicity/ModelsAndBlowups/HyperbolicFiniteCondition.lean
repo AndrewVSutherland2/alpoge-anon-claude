@@ -21,7 +21,7 @@ def SubmonoidConditionCondition_3 : Prop := DepLamAllDepData → PolynomialMvPol
 
 def ArithmeticHyperbolicCondition_16 : Prop := MvPolynomialPolynomialCondition_2 → ConeMvPolynomialCondition → ModelPairCondition_2
 
-def AbcRelativeFixedDegreeCondition : Prop := MvPolynomialPolynomialCondition_3 → PrimeCharPCondition
+def DominatedElementsOfGrowthDomination : Prop := MvPolynomialPolynomialCondition_3 → PrimeCharPCondition
 
 def ArithmeticHyperbolicCondition_30 : Prop := CharZeroModelCondition_22 → CharZeroModelCondition_9 → CharZeroModelCondition_4 → ModelPairCondition →
     ModelPairCondition_2 → PrimeCharPCondition → ConePtsCondition → PolynomialMvPolynomialCondition_9 → ModelConeCondition

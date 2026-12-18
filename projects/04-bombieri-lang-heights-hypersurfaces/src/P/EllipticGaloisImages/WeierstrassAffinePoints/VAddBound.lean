@@ -117,10 +117,10 @@ theorem vAddBound_9 (hD : NumberFieldPrimeHeightOneSpectrum p v P u W e ρ)
   have hprodImpl := Finset.prod_le_prod fun m hm => pow_le_pow_left' (hexpImpl m hm) 6
   rw [← icoIdentity_6 hD.good hallImpl, Finset.prod_const, Nat.card_Ico, ← pow_mul,
     ← WithZero.exp_nsmul] at hprodImpl
-  have differentiableOnEqExp := WithZero.le_log_of_exp_le hprodImpl
+  have argumentInProof_397 := WithZero.le_log_of_exp_le hprodImpl
   have hp1 : 1 ≤ p := (Fact.out : p.Prime).one_lt.le
-  rw [nsmul_eq_mul, Nat.cast_mul, Nat.cast_sub hp1] at differentiableOnEqExp
-  push_cast at differentiableOnEqExp
+  rw [nsmul_eq_mul, Nat.cast_mul, Nat.cast_sub hp1] at argumentInProof_397
+  push_cast at argumentInProof_397
   have hordImpl : vAdd P (icoTwoCubic W p (e g)) ≤ -(6 * ((p : ℤ) - 1) * Nat.card H) := by
     unfold vAdd
     linarith

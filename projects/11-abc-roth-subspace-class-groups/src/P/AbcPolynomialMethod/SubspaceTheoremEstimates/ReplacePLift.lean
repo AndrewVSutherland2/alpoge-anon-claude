@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.Factorial
-import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ExplicitBoundsCondition
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ShiftedThresholdCoeff
 
 noncomputable section
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
@@ -16,7 +16,7 @@ private theorem relativeLogHeightEqHeight {n : ℕ} (x : Fin n → F) (hx : x �
 theorem affineHeightLeLog_2 {q N : ℕ} (hN : 2 ≤ N) (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F))
     (hB : ∀ f, (B f).det ≠ 0) (y : Fin (N - 1) → Fin N → 𝓞 F)
     (hy : LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F))) (f : Fin q) (i : Fin N)
-    (hfi : ∀ b, arithmeticRoth_3 B f i (fun j => ((y b j : 𝓞 F) : F)) = 0) (ξ : Fin N → F) (hξ : ξ ≠ 0)
+    (hfi : ∀ b, matrixFormValue B f i (fun j => ((y b j : 𝓞 F) : F)) = 0) (ξ : Fin N → F) (hξ : ξ ≠ 0)
     (hGt_13 : ∀ b, ξ ⬝ᵥ (fun i => ((y b i : 𝓞 F) : F)) = 0) : affineHeight ξ ≤ Real.log (maxHouse B) := by
   classical
   haveI : Nonempty (Fin N) := ⟨⟨0, by omega⟩⟩
@@ -113,7 +113,7 @@ theorem updateEqSum_3 {κ : Type*} [DecidableEq κ] [Fintype κ] (e : κ → ℕ
 
 theorem replacePLift_2 : ExplicitBoundsCondition_17 := by
   classical
-  intro IsUnitSubmonoidCondition hR N q d t u hN K _ _ hd B hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc1 hw hvImpl hvol hJImpl hcTImpl ξ hξ hGt_13
+  intro IsUnitSubmonoidCondition hR N q d t u hN K _ _ hd B hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc1 hw hvImpl hvol hJImpl hcTImpl ξ hξ hGt_13
   replace hcTImpl := PLift.up hcTImpl
   have hd1Impl : 1 ≤ d := by rw [← hd]; exact Module.finrank_pos
   have hAInProof_4 : (1 : ℝ) ≤ d := by exact_mod_cast hd1Impl
@@ -142,7 +142,7 @@ theorem replacePLift_2 : ExplicitBoundsCondition_17 := by
   have hu1 : (1 : ℝ) ≤ (u : ℝ) + 1 := by linarith [(Nat.cast_nonneg u : (0 : ℝ) ≤ u)]
   have hIdealEqBy : 0 < J := by
     nlinarith [mul_le_mul hu1 (by linarith : (1 : ℝ) ≤ logDiscr_3 B) zero_le_one (by linarith)]
-  by_cases hdegImpl : ∃ f i, ∀ b, arithmeticRoth_3 B f i (fun j => ((y b j : 𝓞 K) : K)) = 0
+  by_cases hdegImpl : ∃ f i, ∀ b, matrixFormValue B f i (fun j => ((y b j : 𝓞 K) : K)) = 0
   · obtain ⟨f, i, hfi⟩ := hdegImpl
     have key := affineHeightLeLog_2 hN B hB y hy f i hfi ξ hξ hGt_13
     rw [le_div_iff₀ (by positivity)]
@@ -158,7 +158,7 @@ theorem replacePLift_2 : ExplicitBoundsCondition_17 := by
     linarith [mul_le_mul_of_nonneg_left listHeightLog (by
         positivity : (0 : ℝ) ≤ 6 * (d : ℝ) ^ 2 * (N : ℝ) ^ 2)]
   have hconj : ∀ (w : InfinitePlace K) (g : Fin q) (i : Fin N) (b : Fin (N - 1)),
-      w (arithmeticRoth_3 B g i (fun j => ((y b j : 𝓞 K) : K))) ≤ Q * Real.exp J := by
+      w (matrixFormValue B g i (fun j => ((y b j : 𝓞 K) : K))) ≤ Q * Real.exp J := by
     intro w g i b
     rw [hQ]
     exact factorialBound_14 B (infinitePlaceInProof_42 w) (hB (infinitePlaceInProof_42 w)) hd w _ (Real.exp_pos J).le
@@ -276,8 +276,8 @@ theorem replacePLift_2 : ExplicitBoundsCondition_17 := by
       by_contra h
       push_neg at h
       simp [h] at h2
-    obtain ⟨b, hb⟩ := hdegImpl (submoduleZMod_2 v) i
-    obtain ⟨sigInProof, hxo⟩ := existsRingOfIntegersCoeEqAlgebraMap B (submoduleZMod_2 v) i (y b)
+    obtain ⟨b, hb⟩ := hdegImpl (argumentInProof_439 v) i
+    obtain ⟨sigInProof, hxo⟩ := existsRingOfIntegersCoeEqAlgebraMap B (argumentInProof_439 v) i (y b)
     have hHo : sigInProof ≠ 0 := by
       rintro rfl
       exact hb (by rw [← hxo]; simp)
@@ -287,7 +287,7 @@ theorem replacePLift_2 : ExplicitBoundsCondition_17 := by
       rw [hxo]
       exact (hvImpl v hvT i b).trans (inv_anti₀ hNpos (le_self_pow₀ (aevalInProof_81 v) hai))
     have h1 := oneLePow_8 sigInProof hHo hd (by linarith : (0 : ℝ) ≤ Q * Real.exp J)
-      (fun w' => by rw [hxo]; exact hconj w' (submoduleZMod_2 v) i b) v
+      (fun w' => by rw [hxo]; exact hconj w' (argumentInProof_439 v) i b) v
     have h3 : 1 ≤ Real.exp (((d : ℝ) + 1) * J) * (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ)⁻¹ :=
       h1.trans (mul_le_mul hInsertNotMem hvx (apply_nonneg _ _) (Real.exp_pos _).le)
     have h4 : (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ≤ Real.exp (((d : ℝ) + 1) * J) := by
@@ -344,7 +344,7 @@ theorem replacePLift_2 : ExplicitBoundsCondition_17 := by
       rw [hInrIdentity_11]
       simp only [logIdeal_7, Finset.sum_empty]
       exact mul_nonneg (by positivity) hIdealEqBy.le
-  have hv' : ∀ v ∈ T', ∀ i b, v (arithmeticRoth_3 B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 K) : K)) ≤
+  have hv' : ∀ v ∈ T', ∀ i b, v (matrixFormValue B (argumentInProof_439 v) i fun j => ((y b j : 𝓞 K) : K)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a' v i)⁻¹ := by
     intro v hvm i b
     have hvT := ((hHTIff v).1 hvm).1
@@ -358,7 +358,7 @@ theorem replacePLift_2 : ExplicitBoundsCondition_17 := by
     rw [e, e]
     exact Finset.sum_le_sum_of_subset_of_nonneg (fun v hvImpl => ((hHTIff v).1 hvImpl).1) fun v _ _ =>
         Real.log_nonneg (aevalInProof_81 v)
-  exact hR N q d t u hN K hd B hB T' infinitePlaceInProof_42 submoduleZMod_2 y hy c a' J hc1 hc2Impl hdegImpl
+  exact hR N q d t u hN K hd B hB T' infinitePlaceInProof_42 argumentInProof_439 y hy c a' J hc1 hc2Impl hdegImpl
     (fun v hvImpl => ((hHTIff v).1 hvImpl).2) hLogBound_38 horder hw hv' hInfinitePlaceBound_3 hLogDiscrEqBy_6
     (le_trans (mul_le_mul_of_nonneg_left hsub (Nat.cast_nonneg _)) hcTImpl.down) ξ hξ hGt_13
 

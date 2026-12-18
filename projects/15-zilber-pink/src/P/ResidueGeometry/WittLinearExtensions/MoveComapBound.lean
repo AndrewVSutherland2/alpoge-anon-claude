@@ -140,15 +140,15 @@ theorem moveComapBound : LamZModCondition := by
     rw [SubfieldActSubgroupZModModulesData.aevalIdentityIdentity_2, R.X.zModSubfieldEq g (.inl (Submodule.fg_span_singleton _)), aevalIdentity_2, spanIdentity_21, Set.image_singleton,
       uIdentity_15 hv', R.val _ (.inl (Submodule.fg_span_singleton _)), lamEqAdd S ok.pf lam _ (isUnitOneDFunLike hv'),
       lamEqAdd S ok.pf lam _ (isUnitOneDFunLike hvImpl), (S.eqvReflSubmoduleMatrix ok.pf le_rfl).eqv h _ (lowDependsOn (isUnitOneDFunLike hv')), hform]
-  · change h • isHomogeneousInProof R.hφ (R.X.a g • (R.X.nlImpl (matrixInProof_57 A l)).totalDegreeIffEval) = _
+  · change h • isHomogeneousInProof R.hφ (R.X.a g • (R.X.nlImpl (matrixInProof_57 A l)).down) = _
     have hneg : h • ResidueGeometry.negCoordinateFiltration W {elimBind p m (Function.Embedding.refl ℕ) (matrixInProof_57 A l)} =
         ResidueGeometry.negCoordinateFiltration W {elimBind p m ι (i l)} := by
-      have e := ResidueGeometry.FamElimInrDepNilData.subIdentityBackEq (W := W) (B := ⟨h, {elimBind p m (Function.Embedding.refl ℕ) (matrixInProof_57 A l)}⟩)
-        (B' := ResidueGeometry.FamElimInrDepNilData.cardLeMul {elimBind p m ι (i l)}) (by
+      have e := ResidueGeometry.RenamedBlock.subIdentityBackEq (W := W) (B := ⟨h, {elimBind p m (Function.Embedding.refl ℕ) (matrixInProof_57 A l)}⟩)
+        (B' := ResidueGeometry.RenamedBlock.ofFinset {elimBind p m ι (i l)}) (by
           show SamplePartition.move h₀ (outsidePartition _) = SamplePartition.move (1 : Equiv.Perm MixedSampleSpace) (outsidePartition _)
           rw [(homogeneousComponentMemMove _).2, Finset.image_singleton, SamplePartition.tagIdentity_3]
           exact congrArg (fun n => outsidePartition ({n} : Finset MixedAlphabetIndex)) (hMatrixEqPow l))
-      simpa [ResidueGeometry.FamElimInrDepNilData.existsCharZeroIsAlgClosed, ResidueGeometry.FamElimInrDepNilData.cardLeMul] using e
+      simpa [ResidueGeometry.RenamedBlock.smulNegCoordinateFiltration, ResidueGeometry.RenamedBlock.ofFinset] using e
     rw [SubfieldActSubgroupZModModulesData.submoduleIdentityPowBoundEq, R.X.zModSubfieldEq g (.inr (filterUpwardsEventuallyNeAtTop 1 _)), submoduleMemMapEq_2, R.val _ (.inr (filterUpwardsEventuallyNeAtTop 1 _)),
       (hz p W D S U lam m (Function.Embedding.refl ℕ) (matrixInProof_57 A l) hU hI ok).1,
       (hz p W D S U lam m ι (i l) hU hI ok).1, ResidueGeometry.isometrySmulLipschitzWithEq, smul_comm h lam,

@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.QExpansionSystems.DomainGtForm2
 import P.EffectiveAbelianVarieties.SiegelThetaSeriesBounds.AddIdentity
-import P.EffectiveAbelianVarieties.SiegelThetaSeriesBounds.IsRightDetFromBlocksZero
+import P.EffectiveAbelianVarieties.SiegelThetaSeriesBounds.InlIsRightInlInl
 import P.EffectiveAbelianVarieties.SiegelThetaSeriesBounds.Factorial
 import P.EffectiveAbelianVarieties.SiegelThetaSeriesBounds.QEqZero
 import P.EffectiveAbelianVarieties.SiegelThetaSeriesBounds.CardGtUniv
@@ -45,7 +45,7 @@ theorem detGt_5 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {ι : Type} [Fi
     (law : ∀ (s : PhaseSurjectiveRelBoundPhaseData g M) c d P Q, s.IsRightCondition c d P Q →
       (of fun i j => inlIsRight M P (f i) (u j)).det ^ 4 =
         c ^ (4 * k) * d ^ (4 * m) * (of fun i j => s.mvPolynomialIffEval Q (f i) (u j)).det ^ 4) :
-    MatrixCarrierSiegelCondition M k m fun P => (of fun i j => inlIsRight M P (f i) (u j)).det := by
+    IsIntegralOverThetaValues M k m fun P => (of fun i j => inlIsRight M P (f i) (u j)).det := by
   have hM : M ≠ 0 := (lt_of_lt_of_le (by unfold factorialInProof; positivity) hL).ne'
   have h₂ : Even M := even_iff_two_dvd.2 ((show 2 ∣ 4 by norm_num).trans h₄)
   have := ofInjectivePolynomial (g := g) hM
@@ -65,9 +65,9 @@ theorem detGt_5 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {ι : Type} [Fi
         c ^ (4 * k) * d ^ (4 * m) * (n * (of fun i j => t.mvPolynomialIffEval Z (f i) (u j)).det ^ 4) := by
     rintro s t P Q Z ⟨c, d, hc, hd, h₁⟩ ⟨c', d', hc', hd', h₃⟩
     refine ⟨c' / c, d' / d, div_ne_zero hc' hc, div_ne_zero hd' hd, funext fun a => ?_, funext fun b => ?_, ?_⟩
-    · have e : c * _ = c' * _ := (h₁.valueImpl (.inl a) false).symm.trans (h₃.valueImpl (.inl a) false)
+    · have e : c * _ = c' * _ := (h₁.inlIsRight_inl_inl (.inl a) false).symm.trans (h₃.inlIsRight_inl_inl (.inl a) false)
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, ← e, mul_div_cancel_left₀ _ hc]
-    · have e : d * _ = d' * _ := (h₁.valueImpl (.inr b) true).symm.trans (h₃.valueImpl (.inr b) true)
+    · have e : d * _ = d' * _ := (h₁.inlIsRight_inl_inl (.inr b) true).symm.trans (h₃.inlIsRight_inl_inl (.inr b) true)
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, ← e, mul_div_cancel_left₀ _ hd]
     · rw [mul_left_comm, div_pow, div_pow, div_mul_div_comm, div_mul_eq_mul_div, ← law _ _ _ _ _ h₃, law _ _ _ _ _ h₁,
         mul_div_cancel_left₀ _ (mul_ne_zero (pow_ne_zero _ hc) (pow_ne_zero _ hd))]

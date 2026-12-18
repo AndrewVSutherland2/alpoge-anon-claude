@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.IntegrableEqNrComplexPlaces
 import P.ClassFieldTheory.LSeriesContinuation.LogSpaceEqENNReal
 import P.ClassFieldTheory.LSeriesContinuation.LogSpaceLeR
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -167,4 +167,4 @@ theorem integrableEqFinrank (A : Finset {v : InfinitePlace K // v.IsReal}) (s : 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

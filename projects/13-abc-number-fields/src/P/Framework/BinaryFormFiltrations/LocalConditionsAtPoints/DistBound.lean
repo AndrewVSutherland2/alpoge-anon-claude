@@ -52,10 +52,10 @@ theorem mulIdentity_640 (c : SaturatedFiltration M) {p : K × K} (hp : p ≠ 0) 
   rfl
 
 include hg in
-theorem addMembership_31 (𝔟 : SaturatedFamily M) {m n : ℕ} {y : Fin (m + n) → M.W} (hy : y ∈ (𝔟.supportMemIdeal g (m + n)).1)
+theorem addMembership_31 (𝔟 : SaturatedFamily M) {m n : ℕ} {y : Fin (m + n) → M.W} (hy : y ∈ (𝔟.truncComap g (m + n)).1)
     (h : ∀ i : Fin (m + n), (i : ℕ) < n → y i = 0) :
-    (fun j : Fin m => y ⟨n + j, by omega⟩) ∈ (𝔟.supportMemIdeal g m).1 := by
-  rw [← 𝔟.comapSubmoduleIdentity_12 hg m n, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
+    (fun j : Fin m => y ⟨n + j, by omega⟩) ∈ (𝔟.truncComap g m).1 := by
+  rw [← 𝔟.comapIdentity_12 hg m n, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
   convert hy using 1
   funext r
   simp only [arithmeticActionEqSum, polyMulMatrix, ← pow_add, coeff_X_pow]
@@ -66,11 +66,11 @@ theorem addMembership_31 (𝔟 : SaturatedFamily M) {m n : ℕ} {y : Fin (m + n)
     · simp [Nat.add_sub_cancel' hr]
     · rw [ite_eq_right fun h' => hj (Fin.ext (by simp only; omega)), zero_smul]
 
-variable [Infinite K] (D : Data M k) (hk : 2 ≤ k) (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) {ξ : ℝ≥0} (hξ : (k : ℝ) - 2 ≤ ξ)
+variable [Infinite K] (D : Data M k) (hk : 2 ≤ k) (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) {ξ : ℝ≥0} (hξ : (k : ℝ) - 2 ≤ ξ)
   (h0 : ξ ≠ 0)
 include hk hoff hξ h0
 
-theorem invNeZeroLowEq (q : ℕ) : subInProof_25 (0 : M.F) q ⊞₂ ξ⁻¹ • D.saturatedFiltration.supportMemIdeal g hg q = subInProof_25 (ξ⁻¹ • D.saturatedFiltration.fiber (onePointMatrix g)) q := by
+theorem invNeZeroLowEq (q : ℕ) : subInProof_25 (0 : M.F) q ⊞₂ ξ⁻¹ • D.saturatedFiltration.supportMemIdeal g hg q = subInProof_25 (ξ⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector g)) q := by
   refine L2Filtration.zIdentity_6 (fun a b y hy => ?_) ?_
   · obtain ⟨h₁, h₂⟩ := hy
     rw [L2Filtration.stepBoundInProof (inv_ne_zero h0)] at h₂
@@ -78,7 +78,7 @@ theorem invNeZeroLowEq (q : ℕ) : subInProof_25 (0 : M.F) q ⊞₂ ξ⁻¹ • 
       have := (iffEquivIdentity (fun i : Fin q => (0 : M.F).step (a - (i : ℕ))) y).1 h₁ i
       rw [L2Filtration.stepEqBot, ite_eq_right (by linarith)] at this
       exact congrFun this ()
-    refine (iffEquivIdentity (fun i : Fin q => (ξ⁻¹ • D.saturatedFiltration.fiber (onePointMatrix g)).step (a + b - (i : ℕ))) y).2 fun i => ?_
+    refine (iffEquivIdentity (fun i : Fin q => (ξ⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector g)).step (a + b - (i : ℕ))) y).2 fun i => ?_
     rcases lt_or_ge (i : ℕ) ⌈a⌉₊ with hi | hi
     · rw [low i (Nat.lt_ceil.1 hi)]
       exact zero_mem _
@@ -88,34 +88,34 @@ theorem invNeZeroLowEq (q : ℕ) : subInProof_25 (0 : M.F) q ⊞₂ ξ⁻¹ • 
     have := (iffEquivIdentity _ _).1 tail ⟨j, by omega⟩
     simp only [← hj, Fin.eta] at this
     rw [L2Filtration.stepBoundInProof (inv_ne_zero h0)]
-    refine (D.saturatedFiltration.fiber (onePointMatrix g)).anti ?_ this
+    refine (D.saturatedFiltration.fiber (firstRowKernelVector g)).anti ?_ this
     rw [NNReal.coe_inv, div_inv_eq_mul, div_inv_eq_mul, hj, Nat.cast_add]
     nlinarith [Nat.le_ceil a, ξ.coe_nonneg, mul_le_mul_of_nonneg_left hξ (Nat.cast_nonneg j)]
   · rw [addIdentity_422, L2Filtration.mulIdentity_2, L2Filtration.mulIdentity_2, mulIdentity_640 hg _ hoff.1, mul_left_comm]
 
 theorem matrixBound_224 (q : ℕ) (y : L2Filtration (M.Sub (Fin q))) : conePairing (D.saturatedFiltration.supportMemIdeal g hg q) y / ξ ≤
-    conePairing (subInProof_25 (ξ⁻¹ • D.saturatedFiltration.fiber (onePointMatrix g)) q) y - conePairing (subInProof_25 (0 : M.F) q) y := by
+    conePairing (subInProof_25 (ξ⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector g)) q) y - conePairing (subInProof_25 (0 : M.F) q) y := by
   have := matrixBound y (subInProof_25 (0 : M.F) q) (ξ⁻¹ • D.saturatedFiltration.supportMemIdeal g hg q)
   rw [invNeZeroLowEq hg D hk hoff hξ h0, matrixIdentity_2, NNReal.coe_inv, ← div_eq_inv_mul] at this
   simp only [matrixIdentity _ y]
   linarith
 
 include hg in
-theorem geOfTendstoEventuallyGtAtTopLe (c : SaturatedFiltration M) : D.saturatedFiltration.limUnderCofinite c / ξ ≤ c.isIntegralToSubring g (ξ⁻¹ • D.saturatedFiltration.fiber (onePointMatrix g)) := by
+theorem geOfTendstoEventuallyGtAtTopLe (c : SaturatedFiltration M) : D.saturatedFiltration.limUnderCofinite c / ξ ≤ c.isIntegralToSubring g (ξ⁻¹ • D.saturatedFiltration.fiber (firstRowKernelVector g)) := by
   refine ge_of_tendsto (c.tendstoGtMatrix_2 hg _) ((eventually_gt_atTop 0).mono fun q hq => ?_)
   rw [le_div_iff₀ (Nat.cast_pos.2 hq), div_mul_eq_mul_div, mul_comm]
   exact (div_le_div_of_nonneg_right (D.saturatedFiltration.mulLeMatrix_7 hg c q) ξ.coe_nonneg).trans (matrixBound_224 hg D hk hoff hξ h0 q _)
 
 include hg in
 theorem distBound_149 (hM : M.mass = 1) (z : M.F) :
-    radius (D.saturatedFiltration.fiber (onePointMatrix g)).shiftByNegFirstMoment ^ 2 / ξ - dist z.shiftByNegFirstMoment (ξ⁻¹ • (D.saturatedFiltration.fiber (onePointMatrix g)).shiftByNegFirstMoment) * radius (D.saturatedFiltration.fiber (onePointMatrix g)).shiftByNegFirstMoment
-      + z.firstMoment * (D.saturatedFiltration.fiber (onePointMatrix g)).firstMoment ≤ D.saturatedFiltration.isIntegralToSubring g z := by
+    radius (D.saturatedFiltration.fiber (firstRowKernelVector g)).shiftByNegFirstMoment ^ 2 / ξ - dist z.shiftByNegFirstMoment (ξ⁻¹ • (D.saturatedFiltration.fiber (firstRowKernelVector g)).shiftByNegFirstMoment) * radius (D.saturatedFiltration.fiber (firstRowKernelVector g)).shiftByNegFirstMoment
+      + z.firstMoment * (D.saturatedFiltration.fiber (firstRowKernelVector g)).firstMoment ≤ D.saturatedFiltration.isIntegralToSubring g z := by
   refine ge_of_tendsto (D.saturatedFiltration.tendstoGtMatrix_2 hg _) ((eventually_gt_atTop 0).mono fun q hq => ?_)
-  have key := matrixBound_224 hg D hk hoff hξ h0 q ((D.saturatedFiltration.supportMemIdeal g hg q).shift (-(D.saturatedFiltration.fiber (onePointMatrix g)).firstMoment))
+  have key := matrixBound_224 hg D hk hoff hξ h0 q ((D.saturatedFiltration.supportMemIdeal g hg q).shift (-(D.saturatedFiltration.fiber (firstRowKernelVector g)).firstMoment))
   have logInProof_21 := mulIdentity_640 hg D.saturatedFiltration hoff.1 q
   have oneLeMulOfOneLeOfOneLe_3 := D.saturatedFiltration.powEqMul_10 hg q
   rw [D.saturatedFiltration.powIdentity_8 hoff.1] at oneLeMulOfOneLeOfOneLe_3
-  set h := D.saturatedFiltration.fiber (onePointMatrix g)
+  set h := D.saturatedFiltration.fiber (firstRowKernelVector g)
   set H := D.saturatedFiltration.supportMemIdeal g hg q
   have m0 : (H.shift (-h.firstMoment)).firstMoment = 0 := by rw [L2Filtration.natAbsEqAdd, logInProof_21, subEqMul_6, hM]; ring
   have hMatrixEqPow_5 : conePairing H (H.shift (-h.firstMoment)) = q * radius h.shiftByNegFirstMoment ^ 2 := by

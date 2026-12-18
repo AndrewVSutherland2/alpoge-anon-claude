@@ -4,7 +4,7 @@ import P.CurvesOverFunctionFields.LieDerivativeTraces.FinrankEqGenus
 import P.CurvesOverFunctionFields.PluriformReduction.Isomorphic
 import P.CurvesOverFunctionFields.PluriformReduction.OneSigmaMkInjective
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module LieDerivativeTraces
 open scoped Classical NNReal
@@ -216,7 +216,7 @@ theorem sSupGt_2 (arrGt : SubgroupCoreConditionCondition) (pderivGt : PairSubCon
   have comb : ∀ (c : Fin r → Ω) (l : Fin r → L), (∀ j, CondSuccCondition b.1 (c j) (l j)) → ∀ i, _ := fun c l h i =>
     sumIdentity_92 hM (n := n) (i := i) Finset.univ fun j _ => etaleCoordinatesSmulDivAssocLe hM (h j) (submoduleMatrix_20 j i)
   refine ⟨Fintype.linearIndependent_iff.2 fun l hl j => ?_, le_antisymm (Submodule.span_le.2 ?_) fun y hy => ?_⟩
-  · refine (algebraMapInProof_17 (b := b) (l j)).isomorphicImpl ?_
+  · refine (algebraMapInProof_17 (b := b) (l j)).unique ?_
     rw [CondSuccCondition, map_zero, sub_zero]
     refine ((sumBound_8 hon).2 (fun j => algebraMap L Ω (l j)) j).trans_lt ?_
     rw [(arrGt L Ω F t ht hg X b S M hM).2.2.2.1 n (by omega) _
@@ -232,4 +232,4 @@ theorem sSupGt_2 (arrGt : SubgroupCoreConditionCondition) (pderivGt : PairSubCon
     exact (Submodule.mem_span_range_iff_exists_fun L).2 ⟨l, funext fun i => by
       simpa [Finset.sum_apply] using (comb c l hl i).2.symm⟩
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

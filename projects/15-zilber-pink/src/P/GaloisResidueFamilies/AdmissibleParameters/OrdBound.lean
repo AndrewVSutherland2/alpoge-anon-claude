@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MeasurableSetNNRealTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MeasurableSetNNRealTheory
 
 theorem ordBound {β T R₀ Ord : ℝ} {k q : ℕ} (hT : 100 ≤ T) (hβ : T ^ 200 ≤ β) (hk : T ^ 60 ≤ k)
     (hq : β / T ^ 10 ≤ q) (hq' : (q : ℝ) ≤ β / T ^ 10 + 1) (hR₀ : 0 ≤ R₀) (hPowBound_89 : R₀ ≤ 3 * β * T ^ 6)
@@ -71,4 +71,4 @@ theorem ordBound {β T R₀ Ord : ℝ} {k q : ℕ} (hT : 100 ≤ T) (hβ : T ^ 2
   rw [hr, hPowEqMul_7]
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MeasurableSetNNRealTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MeasurableSetNNRealTheory

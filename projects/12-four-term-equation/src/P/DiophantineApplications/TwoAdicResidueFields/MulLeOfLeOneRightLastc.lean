@@ -1,9 +1,9 @@
-import P.DiophantineApplications.TwoAdicResidueFields.MaxWronskianRatio
+import P.DiophantineApplications.TwoAdicResidueFields.DeltaLogDeriv
 import P.DiophantineApplications.TwoAdicResidueFields.TacticOfNat
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.LastcLtIffLtOfLeIffLeTheory
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 variable {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F)
 
@@ -11,7 +11,7 @@ def endInProof_3 (f f' : F) (r : Γ) : Prop := w (δ f - f') ≤ r
 
 variable {w δ}
 
-theorem matrixEqZero_19 (ap : IsHomogeneousSubalgebraCondition 2 w δ) : δ 0 = 0 := by
+theorem matrixEqZero_19 (ap : IsApproximateDerivation 2 w δ) : δ 0 = 0 := by
   have a := ap.mul 0 0
   simp only [mul_zero, zero_mul, sub_zero, Valuation.map_zero] at a
   exact (Valuation.zero_iff w).1 (le_antisymm a zero_le')
@@ -21,7 +21,7 @@ theorem subSelfValuation (f : F) (r : Γ) : endInProof_3 w δ f (δ f) r := by
 
 theorem arithmeticInProof_99 {f f' : F} {r r' : Γ} (h : endInProof_3 w δ f f' r) (hr : r ≤ r') : endInProof_3 w δ f f' r' := h.trans hr
 
-theorem toDegLexIdentity (ap : IsHomogeneousSubalgebraCondition 2 w δ) {f g f' g' : F} {r : Γ} (h1 : endInProof_3 w δ f f' r) (h2 : endInProof_3 w δ g g' r)
+theorem toDegLexIdentity (ap : IsApproximateDerivation 2 w δ) {f g f' g' : F} {r : Γ} (h1 : endInProof_3 w δ f f' r) (h2 : endInProof_3 w δ g g' r)
     (hf : w 2 * w f ≤ r) (hg : w 2 * w g ≤ r) : endInProof_3 w δ (f + g) (f' + g') r := by
   have a := ap.add f g
   rw [Nat.cast_ofNat] at a
@@ -32,7 +32,7 @@ theorem toDegLexIdentity (ap : IsHomogeneousSubalgebraCondition 2 w δ) {f g f' 
   · rw [max_eq_right h]; exact hg
   · rw [max_eq_left h]; exact hf
 
-theorem matrixIdentityEqAeval (ap : IsHomogeneousSubalgebraCondition 2 w δ) {f g f' g' : F} {r1 r2 r : Γ} (h1 : endInProof_3 w δ f f' r1) (h2 : endInProof_3 w δ g g' r2)
+theorem matrixIdentityEqAeval (ap : IsApproximateDerivation 2 w δ) {f g f' g' : F} {r1 r2 r : Γ} (h1 : endInProof_3 w δ f f' r1) (h2 : endInProof_3 w δ g g' r2)
     (h : w 2 * (w f * w g) ≤ r) (hf : w f * r2 ≤ r) (hg : w g * r1 ≤ r) :
     endInProof_3 w δ (f * g) (f * g' + g * f') r := by
   have a := ap.mul f g
@@ -44,7 +44,7 @@ theorem matrixIdentityEqAeval (ap : IsHomogeneousSubalgebraCondition 2 w δ) {f 
   · rw [w.map_mul]; exact (mul_le_mul_right h2 _).trans hf
   · rw [w.map_mul]; exact (mul_le_mul_right h1 _).trans hg
 
-theorem castOfNatAddNegCancel (ap : IsHomogeneousSubalgebraCondition 2 w δ) {f f' : F} {r : Γ} (h1 : endInProof_3 w δ f f' r) (hf : w 2 * w f ≤ r) :
+theorem castOfNatAddNegCancel (ap : IsApproximateDerivation 2 w δ) {f f' : F} {r : Γ} (h1 : endInProof_3 w δ f f' r) (hf : w 2 * w f ≤ r) :
     endInProof_3 w δ (-f) (-f') r := by
   have a := ap.add f (-f)
   rw [Nat.cast_ofNat, add_neg_cancel, matrixEqZero_19 ap, Valuation.map_neg, max_self] at a
@@ -53,7 +53,7 @@ theorem castOfNatAddNegCancel (ap : IsHomogeneousSubalgebraCondition 2 w δ) {f 
   refine (w.map_sub _ _).trans (max_le ?_ h1)
   rw [Valuation.map_neg]; exact a.trans hf
 
-theorem matrixIdentityIdentity_12 (ap : IsHomogeneousSubalgebraCondition 2 w δ) {f g f' g' : F} {r : Γ} (h1 : endInProof_3 w δ f f' r) (h2 : endInProof_3 w δ g g' r)
+theorem matrixIdentityIdentity_12 (ap : IsApproximateDerivation 2 w δ) {f g f' g' : F} {r : Γ} (h1 : endInProof_3 w δ f f' r) (h2 : endInProof_3 w δ g g' r)
     (hf : w 2 * w f ≤ r) (hg : w 2 * w g ≤ r) : endInProof_3 w δ (f - g) (f' - g') r := by
   rw [sub_eq_add_neg, sub_eq_add_neg]
   exact toDegLexIdentity ap h1 (castOfNatAddNegCancel ap h2 hg) hf (by rwa [Valuation.map_neg])
@@ -69,7 +69,7 @@ theorem powBoundInProof_1912 : μ ^ 2 ≤ μ := by rw [sq]; exact mul_le_of_le_o
 theorem powLeOne_18 : μ ^ 2 ≤ 1 := (powBoundInProof_1912 hε hμ).trans hμ
 theorem overLtTranscendental : w 2 ≤ μ := hε.trans (powBoundInProof_1912 hε hμ)
 
-theorem powBoundInProof_1048 (ap : IsHomogeneousSubalgebraCondition 2 w δ) {x b : F} (hx : w x ≤ 1) (hb : w b ≤ 1) (hxb : w (x - b) ≤ μ) :
+theorem powBoundInProof_1048 (ap : IsApproximateDerivation 2 w δ) {x b : F} (hx : w x ≤ 1) (hb : w b ≤ 1) (hxb : w (x - b) ≤ μ) :
     w (x ^ 4 - b ^ 4) ≤ μ ^ 2 ∧
       endInProof_3 w δ (x ^ 4 - b ^ 4) (4 * x ^ 3 * δ x - 4 * b ^ 3 * δ b) (w 2 * μ ^ 2) := by
   have f1 := overLtTranscendental hε hμ
@@ -104,14 +104,14 @@ theorem powBoundInProof_1048 (ap : IsHomogeneousSubalgebraCondition 2 w δ) {x b
     (mul_le_mul_right ((mul_le_mul' hAddEqBy_102 (hPowEqBy_591.trans (powLeOne_18 hε hμ))).trans (mul_one μ).le) _)
     (by rw [mul_comm]; exact mul_le_mul_right hAddEqBy_102 _)
     (by rw [mul_comm]; exact mul_le_mul_right (hPowEqBy_591.trans f2) _)
-  have valueEqZero_18 := matrixIdentityEqAeval ap d1 valuationIdentity_8 (r := w 2 * μ ^ 2)
+  have argumentInProof_441 := matrixIdentityEqAeval ap d1 valuationIdentity_8 (r := w 2 * μ ^ 2)
     (mul_le_mul_right (by rw [← w.map_mul]; exact matrixInProof_86) _)
     ((mul_le_mul_left hxb _).trans (by rw [sq, mul_left_comm]))
     (by rw [mul_comm]; exact mul_le_mul_right bQ _)
-  exact detIdentity_8 valueEqZero_18 ex.symm (by ring)
+  exact detIdentity_8 argumentInProof_441 ex.symm (by ring)
 end normLeEval
 
-theorem matrixIdentityEqZero_3 (ap : IsHomogeneousSubalgebraCondition 2 w δ) : w (δ 1) ≤ w 2 := by
+theorem matrixIdentityEqZero_3 (ap : IsApproximateDerivation 2 w δ) : w (δ 1) ≤ w 2 := by
   have a := ap.mul 1 1
   simp only [Nat.cast_ofNat, one_mul, mul_one, Valuation.map_one] at a
   rwa [show δ 1 - δ 1 - δ 1 = -δ 1 by ring, Valuation.map_neg] at a
@@ -120,7 +120,7 @@ section core
 variable {μ : Γ} (hε : w 2 ≤ μ ^ 2) (hμ : μ ≤ 1)
 include hε hμ
 
-theorem derivationSubmoduleLePow (ap : IsHomogeneousSubalgebraCondition 2 w δ) (memComplSingletonIff : (2 : F) ≠ 0) {b P P' derivationSubmodule derivationSubmodule_6 : F} (hb : w b ≤ 1)
+theorem derivationSubmoduleLePow (ap : IsApproximateDerivation 2 w δ) (argumentInProof_436 : (2 : F) ≠ 0) {b P P' derivationSubmodule derivationSubmodule_6 : F} (hb : w b ≤ 1)
     (matrixInProof_86 : w P ≤ μ ^ 2) (hPowBound_133 : w P' ≤ μ ^ 2) (hP : endInProof_3 w δ P derivationSubmodule (w 2 * μ ^ 2))
     (hP' : endInProof_3 w δ P' derivationSubmodule_6 (w 2 * μ ^ 2)) (key : (P - P') * (P - P') + 2 * ((P - P' - 1) * P' + P * b ^ 4) = 0) :
     w ((P - P') * (derivationSubmodule - derivationSubmodule_6) + ((P - P' - 1) * derivationSubmodule_6 + P' * ((derivationSubmodule - derivationSubmodule_6) - δ 1) + (P * (4 * b ^ 3 * δ b) + b ^ 4 * derivationSubmodule)) +
@@ -168,7 +168,7 @@ theorem derivationSubmoduleLePow (ap : IsHomogeneousSubalgebraCondition 2 w δ) 
   have zMod_16 := toDegLexIdentity ap hMulLeOfLeOneRight hPowIdentity_894 (le_of_eq (by rw [hMulEqPow_10])) (le_of_eq (by rw [w.map_mul]))
   unfold endInProof_3 at zMod_16
   rw [key, matrixEqZero_19 ap, zero_sub, Valuation.map_neg] at zMod_16
-  have hc : w 2 ≠ 0 := (Valuation.ne_zero_iff w).2 memComplSingletonIff
+  have hc : w 2 ≠ 0 := (Valuation.ne_zero_iff w).2 argumentInProof_436
   have hY : w ((P - P') * δ (P - P') + δ ((P - P' - 1) * P' + P * b ^ 4) + ((P - P' - 1) * P' + P * b ^ 4)) ≤
       w 2 * μ ^ 2 := by
     have e : (P - P') * δ (P - P') + (P - P') * δ (P - P') +
@@ -190,28 +190,28 @@ theorem derivationSubmoduleLePow (ap : IsHomogeneousSubalgebraCondition 2 w δ) 
   rw [w.map_mul]; exact (mul_le_of_le_one_left' (cardFactorial_2.trans one)).trans contDiffAtInProof
 end core
 
-theorem arithmeticEqPow (q : ℝ) (n m : ℕ) (h : q * n = m) : Arithmetic.TwoAdicEighthPowers.mvPolynomialInProof_3 q ^ n = (1 / 2) ^ m := by
-  rw [Arithmetic.TwoAdicEighthPowers.mvPolynomialInProof_3, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), neg_mul, h, Real.rpow_neg (by norm_num),
+theorem arithmeticEqPow (q : ℝ) (n m : ℕ) (h : q * n = m) : Arithmetic.TwoAdicEighthPowers.twoPowNeg q ^ n = (1 / 2) ^ m := by
+  rw [Arithmetic.TwoAdicEighthPowers.twoPowNeg, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), neg_mul, h, Real.rpow_neg (by norm_num),
     Real.rpow_natCast, one_div, inv_pow]
-theorem arithmeticPos_6 (q : ℝ) : 0 < Arithmetic.TwoAdicEighthPowers.mvPolynomialInProof_3 q := Real.rpow_pos_of_pos two_pos _
+theorem arithmeticPos_6 (q : ℝ) : 0 < Arithmetic.TwoAdicEighthPowers.twoPowNeg q := Real.rpow_pos_of_pos two_pos _
 
 section star
 open Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.SubgroupMemPtsMulActionEquivMapOf
 variable {K : Type} [NormedField K] [Algebra K F]
 local notation "ι" => algebraMap K F
 
-theorem powBoundInProof_1835 (ap : IsHomogeneousSubalgebraCondition 2 w δ) (memComplSingletonIff : (2 : F) ≠ 0) {μ : Γ} (hε : w 2 ≤ μ ^ 2) (hμ : μ ≤ 1) {a : Fin 4 → F}
+theorem powBoundInProof_1835 (ap : IsApproximateDerivation 2 w δ) (argumentInProof_436 : (2 : F) ≠ 0) {μ : Γ} (hε : w 2 ≤ μ ^ 2) (hμ : μ ≤ 1) {a : Fin 4 → F}
     (eq : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8) (one : a 3 = 1) (ne : ∀ i, a i ≠ 0) (le : ∀ i, w (a i) ≤ 1)
     (h1 : w (siImpl a) ≤ μ) (h1Impl : w (indepConditionFlow a) ≤ μ) : w (eeImpl a ^ 2 / 2 - prodMemF δ a) ≤ w 2 * μ ^ 2 := by
   have e8 : a 0 ^ 8 + 1 = a 1 ^ 8 + a 2 ^ 8 := by rw [one] at eq; simpa using eq
   obtain ⟨matrixInProof_86, derivationSubmodule⟩ := powBoundInProof_1048 hε hμ ap (le 0) (le 1) h1Impl
   obtain ⟨hPowBound_133, derivationSubmodule_6⟩ := powBoundInProof_1048 hε hμ ap (le 2) w.map_one.le h1
-  have core := derivationSubmoduleLePow hε hμ ap memComplSingletonIff (le 1) matrixInProof_86 hPowBound_133 derivationSubmodule derivationSubmodule_6 (by linear_combination e8)
+  have core := derivationSubmoduleLePow hε hμ ap argumentInProof_436 (le 1) matrixInProof_86 hPowBound_133 derivationSubmodule derivationSubmodule_6 (by linear_combination e8)
   have hh' : prodMemF δ a = 4 * (a 0 ^ 7 * δ (a 0) + 1 ^ 7 * δ 1 - a 1 ^ 7 * δ (a 1) - a 2 ^ 7 * δ (a 2)) := by
     have n0 := ne 0; have n1 := ne 1; have n2Impl := ne 2
-    simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, one]
+    simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, one]
     field_simp
-  have hMulEqMulInvCancel_3 : (2 : F) * 2⁻¹ = 1 := mul_inv_cancel₀ memComplSingletonIff
+  have hMulEqMulInvCancel_3 : (2 : F) * 2⁻¹ = 1 := mul_inv_cancel₀ argumentInProof_436
   set P := a 0 ^ 4 - a 1 ^ 4
   set P' := a 2 ^ 4 - 1 ^ 4
   have e : eeImpl a ^ 2 / 2 - prodMemF δ a = -(((P - P') * ((4 * a 0 ^ 3 * δ (a 0) - 4 * a 1 ^ 3 * δ (a 1)) -
@@ -232,16 +232,16 @@ theorem powBoundInProof_1835 (ap : IsHomogeneousSubalgebraCondition 2 w δ) (mem
   calc w 3 * w (δ 1) * w P' ≤ 1 * w 2 * μ ^ 2 := mul_le_mul' (mul_le_mul' submoduleExpSym (matrixIdentityEqZero_3 ap)) hPowBound_133
     _ = w 2 * μ ^ 2 := by rw [one_mul]
 
-theorem powBoundInProof_1327 {D : Derivation K F F} {a : Fin 4 → F} {la : K} (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound ∈ valuationInProof K (a 1))
+theorem powBoundInProof_1327 {D : Derivation K F F} {a : Fin 4 → F} {la : K} (S : DirectionalSystem 2 K F D) (hw : S.baseValuation ∈ valuationInProof K (a 1))
     (hs : IndepCondition D a la) (h2 : ‖(2 : K)‖ = 1 / 2)
-    {μ : ℝ} (hμ : mvPolynomialInProof_3 (1 / 4) ≤ μ) (hμ1 : μ ≤ 1) (h1 : Le K (a 1) (siImpl a) μ) (h1Impl : Le K (a 1) (indepConditionFlow a) μ)
+    {μ : ℝ} (hμ : twoPowNeg (1 / 4) ≤ μ) (hμ1 : μ ≤ 1) (h1 : Le K (a 1) (siImpl a) μ) (h1Impl : Le K (a 1) (indepConditionFlow a) μ)
     (c : K) (hc : μ ≤ ‖c‖) :
-    S.finsuppStrictBound (eeImpl a ^ 2 / 2 - prodMemF S.δ0 a) ≤ S.finsuppStrictBound (ι (2 * c ^ 2)) := by
+    S.baseValuation (eeImpl a ^ 2 / 2 - prodMemF S.δ0 a) ≤ S.baseValuation (ι (2 * c ^ 2)) := by
   have nm := hw.1
   have i2Impl : ι 2 = (2 : F) := map_ofNat ι 2
-  have memComplSingletonIff : (2 : F) ≠ 0 := by
+  have argumentInProof_436 : (2 : F) ≠ 0 := by
     rw [← i2Impl]; exact (map_ne_zero ι).2 (fun h => by rw [h, norm_zero] at h2; norm_num at h2)
-  have le : ∀ i, S.finsuppStrictBound (a i) ≤ 1 := fun i => by
+  have le : ∀ i, S.baseValuation (a i) ≤ 1 := fun i => by
     have := (hs.le i i).1 _ hw 1 (by rw [norm_one])
     rwa [map_one, Valuation.map_one] at this
   have logLeMul : (1 / 2 : ℝ) ≤ μ ^ 4 := by
@@ -250,25 +250,25 @@ theorem powBoundInProof_1327 {D : Derivation K F F} {a : Fin 4 → F} {la : K} (
   have m0 : 0 ≤ μ := (arithmeticPos_6 _).le.trans hμ
   rcases le_or_gt ‖c‖ 1 with c1 | c1
   ·
-    have hByIdentity_814 : S.finsuppStrictBound (ι c) ≤ 1 := by
+    have hByIdentity_814 : S.baseValuation (ι c) ≤ 1 := by
       have := (nm c 1).2 (by rw [norm_one]; exact c1); rwa [map_one, Valuation.map_one] at this
-    have hPowEqBy_699 : S.finsuppStrictBound 2 ≤ S.finsuppStrictBound (ι c) ^ 2 := by
+    have hPowEqBy_699 : S.baseValuation 2 ≤ S.baseValuation (ι c) ^ 2 := by
       rw [← i2Impl, ← Valuation.map_pow, ← map_pow]
       refine (nm 2 (c ^ 2)).2 ?_
       rw [h2, norm_pow]
       have : ‖c‖ ^ 4 ≤ ‖c‖ ^ 2 := pow_le_pow_of_le_one (norm_nonneg _) c1 (by norm_num)
       have : μ ^ 4 ≤ ‖c‖ ^ 4 := pow_le_pow_left₀ m0 hc 4
       linarith
-    have := powBoundInProof_1835 S.subgroupEquivIdentity memComplSingletonIff hPowEqBy_699 hByIdentity_814 hs.bindEqAdd.eq hs.one hs.bindEqAdd.ne le (h1 _ hw c hc) (h1Impl _ hw c hc)
+    have := powBoundInProof_1835 S.base_isApproximateDerivation argumentInProof_436 hPowEqBy_699 hByIdentity_814 hs.eighthPowerSolution.eq hs.one hs.eighthPowerSolution.ne le (h1 _ hw c hc) (h1Impl _ hw c hc)
     rwa [map_mul, map_pow, Valuation.map_mul, Valuation.map_pow, i2Impl]
   ·
-    have hCardIdentity_87 : S.finsuppStrictBound 2 ≤ 1 ^ 2 := by
+    have hCardIdentity_87 : S.baseValuation 2 ≤ 1 ^ 2 := by
       rw [one_pow, ← i2Impl]
       have := (nm 2 1).2 (by rw [h2, norm_one]; norm_num)
       rwa [map_one, Valuation.map_one] at this
-    have s1 : S.finsuppStrictBound (siImpl a) ≤ 1 := (S.finsuppStrictBound.map_sub _ _).trans (max_le (le 2) S.finsuppStrictBound.map_one.le)
-    have s1' : S.finsuppStrictBound (indepConditionFlow a) ≤ 1 := (S.finsuppStrictBound.map_sub _ _).trans (max_le (le 0) (le 1))
-    have := powBoundInProof_1835 S.subgroupEquivIdentity memComplSingletonIff hCardIdentity_87 le_rfl hs.bindEqAdd.eq hs.one hs.bindEqAdd.ne le s1 s1'
+    have s1 : S.baseValuation (siImpl a) ≤ 1 := (S.baseValuation.map_sub _ _).trans (max_le (le 2) S.baseValuation.map_one.le)
+    have s1' : S.baseValuation (indepConditionFlow a) ≤ 1 := (S.baseValuation.map_sub _ _).trans (max_le (le 0) (le 1))
+    have := powBoundInProof_1835 S.base_isApproximateDerivation argumentInProof_436 hCardIdentity_87 le_rfl hs.eighthPowerSolution.eq hs.one hs.eighthPowerSolution.ne le s1 s1'
     refine this.trans ?_
     rw [one_pow, mul_one, map_mul, Valuation.map_mul, i2Impl]
     refine le_mul_of_one_le_right' ?_
@@ -287,7 +287,7 @@ theorem addIdentity_1073 (D : Derivation K F F) (δ : F → F) {a : Fin 4 → F}
       D (a 1) * δ (a 2) * a 0 - D (a 2) * δ (a 0) * a 1 + D (a 2) * δ (a 1) * a 0) := by
   have h0 := n 0; have h1 := n 1; have h2 := n 2
   show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 0 2 1 2) = _
-  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
+  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
   field_simp
   ring
 
@@ -296,17 +296,17 @@ theorem addIdentity_1221 (D : Derivation K F F) (δ : F → F) {a : Fin 4 → F}
       D (a 2) * δ (a 3) * a 0 - D (a 3) * δ (a 0) * a 2 + D (a 3) * δ (a 2) * a 0) := by
   have h0 := n 0; have h2 := n 2; have h3 := n 3
   show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 2 3 0 3) = _
-  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
+  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
   field_simp
   ring
 
 theorem subgroupEquivIdentity_2 (δ : F → F) {a : Fin 4 → F} (n : ∀ i, a i ≠ 0) :
     SubgroupMemPtsMulActionEquivMapOf.prodMemF δ a = 4 * (a 0 ^ 7 * δ (a 0) + a 3 ^ 7 * δ (a 3) - a 1 ^ 7 * δ (a 1) - a 2 ^ 7 * δ (a 2)) := by
   have h0 := n 0; have h1 := n 1; have h2 := n 2; have h3 := n 3
-  simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio]
+  simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv]
   field_simp
 
-theorem mulEqPow_77 {D : Derivation K F F} {a : Fin 4 → F} (hs : FourTermEighthPowers.SubMatrixRelEqCases D a) (δ : F → F) :
+theorem mulEqPow_77 {D : Derivation K F F} {a : Fin 4 → F} (hs : FourTermEighthPowers.EighthPowerSolution D a) (δ : F → F) :
     SubgroupMemPtsMulActionEquivMapOf.prodMemF δ a * coordinateWronskian D a 2 0 = a 1 ^ 7 * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3 / a 3 - a 3 ^ 7 * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1 / a 1 := by
   have n := hs.ne
   have h1 := n 1; have h3 := n 3
@@ -339,13 +339,13 @@ theorem addIdentity_1127 (D : Derivation K F F) (δ : F → F) {a : Fin 4 → F}
   have h0 := n 0; have h1 := n 1; have h2 := n 2; have h3 := n 3
   fin_cases i
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 2 3 1 3) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 2 3 0 3) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 0 1 1 3) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 0 2 1 2) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
 
 theorem addLeMul_20 {x e1 e2 e3Impl p1 p2 p3Impl : F} {r s : Γ} (hx : w x ≤ 1) (h1 : w e1 ≤ r) (h2 : w e2 ≤ r) (h3 : w e3Impl ≤ r)
     (q1Impl : w p1 ≤ s) (q2Impl : w p2 ≤ s) (q3Impl : w p3Impl ≤ s) :
@@ -367,30 +367,30 @@ theorem sumMemSubmodule {D : Derivation K F F} {a : Fin 4 → F} (eq : a 0 ^ 8 +
 
 variable {D : Derivation K F F} {a : Fin 4 → F} {la : K}
 
-theorem oneBound_170 (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (i : Fin 4) :
-    S.finsuppStrictBound (a i) ≤ 1 := by
+theorem oneBound_170 (S : DirectionalSystem 2 K F D) (hw : S.baseValuation ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (i : Fin 4) :
+    S.baseValuation (a i) ≤ 1 := by
   have := (hs.le i i).1 _ hw 1 (by rw [norm_one]); rwa [map_one, Valuation.map_one] at this
 
-theorem mulIdentity_99 (hs : IndepCondition D a la) (i j : Fin 4) : coordinateWronskian D a i j = ι la * natDegreeEqEval D a la j i := by
+theorem mulIdentity_99 (hs : IndepCondition D a la) (i j : Fin 4) : coordinateWronskian D a i j = ι la * scaledWronskian D a la j i := by
   have : ι la ≠ 0 := (map_ne_zero _).2 hs.ne
-  rw [natDegreeEqEval]; field_simp
+  rw [scaledWronskian]; field_simp
 
-theorem mulIdentityMapMulLe (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (i j : Fin 4) :
-    S.finsuppStrictBound (coordinateWronskian D a i j) ≤ S.finsuppStrictBound (ι la) := by
-  rw [mulIdentity_99 hs, S.finsuppStrictBound.map_mul]
+theorem mulIdentityMapMulLe (S : DirectionalSystem 2 K F D) (hw : S.baseValuation ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (i j : Fin 4) :
+    S.baseValuation (coordinateWronskian D a i j) ≤ S.baseValuation (ι la) := by
+  rw [mulIdentity_99 hs, S.baseValuation.map_mul]
   refine mul_le_of_le_one_right' ?_
   have := (hs.le j i).2 _ hw 1 (by rw [norm_one]); rwa [map_one, Valuation.map_one] at this
 
-theorem subBound_73 (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (d : S.Dir) :
-    S.finsuppStrictBound (SubgroupMemPtsMulActionEquivMapOf.prodMemF (S.δ d) a - SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a) ≤ S.finsuppStrictBound (ι 8) := by
-  have n := hs.bindEqAdd.ne
+theorem subBound_73 (S : DirectionalSystem 2 K F D) (hw : S.baseValuation ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (d : S.Dir) :
+    S.baseValuation (SubgroupMemPtsMulActionEquivMapOf.prodMemF (S.δ d) a - SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a) ≤ S.baseValuation (ι 8) := by
+  have n := hs.eighthPowerSolution.ne
   rw [subgroupEquivIdentity_2 _ n, subgroupEquivIdentity_2 _ n, map_ofNat]
   by_cases c2 : (2 : F) = 0
   · have ofNatCond : (4 : F) = 0 := by rw [show (4 : F) = 2 * 2 by norm_num, c2, mul_zero]
     rw [ofNatCond]; simp
   obtain ⟨φ, hφ⟩ := S.compat d
   simp only [Nat.cast_ofNat] at hφ
-  have mvPowerSeries_3 := sumMemSubmodule (D := D) hs.bindEqAdd.eq c2
+  have mvPowerSeries_3 := sumMemSubmodule (D := D) hs.eighthPowerSolution.eq c2
   set E : Fin 4 → F := fun k => S.δ d (a k) - S.δ0 (a k) - φ * D (a k)
   have e : 4 * (a 0 ^ 7 * S.δ d (a 0) + a 3 ^ 7 * S.δ d (a 3) - a 1 ^ 7 * S.δ d (a 1) - a 2 ^ 7 * S.δ d (a 2)) -
       4 * (a 0 ^ 7 * S.δ0 (a 0) + a 3 ^ 7 * S.δ0 (a 3) - a 1 ^ 7 * S.δ0 (a 1) - a 2 ^ 7 * S.δ0 (a 2)) =
@@ -398,27 +398,27 @@ theorem subBound_73 (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound �
     simp only [E]; linear_combination (4 * φ) * mvPowerSeries_3
   rw [e]
   have le := oneBound_170 S hw hs
-  have t : ∀ k, S.finsuppStrictBound (a k ^ 7 * E k) ≤ S.finsuppStrictBound 2 := fun k => by
-    rw [S.finsuppStrictBound.map_mul, Valuation.map_pow]
-    calc S.finsuppStrictBound (a k) ^ 7 * S.finsuppStrictBound (E k) ≤ 1 * S.finsuppStrictBound 2 :=
+  have t : ∀ k, S.baseValuation (a k ^ 7 * E k) ≤ S.baseValuation 2 := fun k => by
+    rw [S.baseValuation.map_mul, Valuation.map_pow]
+    calc S.baseValuation (a k) ^ 7 * S.baseValuation (E k) ≤ 1 * S.baseValuation 2 :=
           mul_le_mul' (pow_le_one' (le k) 7) ((hφ _).trans (mul_le_of_le_one_right' (le k)))
-      _ = S.finsuppStrictBound 2 := one_mul _
-  rw [show (8 : F) = 4 * 2 by norm_num, S.finsuppStrictBound.map_mul, S.finsuppStrictBound.map_mul]
+      _ = S.baseValuation 2 := one_mul _
+  rw [show (8 : F) = 4 * 2 by norm_num, S.baseValuation.map_mul, S.baseValuation.map_mul]
   refine mul_le_mul_right ?_ _
-  exact (S.finsuppStrictBound.map_sub _ _).trans (max_le ((S.finsuppStrictBound.map_sub _ _).trans (max_le ((S.finsuppStrictBound.map_add _ _).trans
+  exact (S.baseValuation.map_sub _ _).trans (max_le ((S.baseValuation.map_sub _ _).trans (max_le ((S.baseValuation.map_add _ _).trans
     (max_le (t 0) (t 3))) (t 1))) (t 2))
 
-theorem subLeMul_9 (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (d : S.Dir) (i : Fin 4) :
-    S.finsuppStrictBound (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D (S.δ d) a i - SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a i) ≤ S.finsuppStrictBound (ι (8 * la)) := by
-  have n := hs.bindEqAdd.ne
+theorem subLeMul_9 (S : DirectionalSystem 2 K F D) (hw : S.baseValuation ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la) (d : S.Dir) (i : Fin 4) :
+    S.baseValuation (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D (S.δ d) a i - SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a i) ≤ S.baseValuation (ι (8 * la)) := by
+  have n := hs.eighthPowerSolution.ne
   obtain ⟨φ, hφ⟩ := S.compat d
   simp only [Nat.cast_ofNat] at hφ
   have le := oneBound_170 S hw hs
-  have hE : ∀ k, S.finsuppStrictBound (S.δ d (a k) - S.δ0 (a k) - φ * D (a k)) ≤ S.finsuppStrictBound 2 := fun k =>
+  have hE : ∀ k, S.baseValuation (S.δ d (a k) - S.δ0 (a k) - φ * D (a k)) ≤ S.baseValuation 2 := fun k =>
     (hφ _).trans (mul_le_of_le_one_right' (le k))
   have P := mulIdentityMapMulLe S hw hs
-  rw [addIdentity_1127 D _ n, addIdentity_1127 D _ n, map_mul, map_ofNat, show (8 : F) = 4 * 2 by norm_num, S.finsuppStrictBound.map_mul,
-    S.finsuppStrictBound.map_mul]
+  rw [addIdentity_1127 D _ n, addIdentity_1127 D _ n, map_mul, map_ofNat, show (8 : F) = 4 * 2 by norm_num, S.baseValuation.map_mul,
+    S.baseValuation.map_mul]
   fin_cases i
   · have e : 4 * a 0 * (S.δ d (a 1) * coordinateWronskian D a 2 3 + S.δ d (a 2) * coordinateWronskian D a 3 1 + S.δ d (a 3) * coordinateWronskian D a 1 2) -
         4 * a 0 * (S.δ0 (a 1) * coordinateWronskian D a 2 3 + S.δ0 (a 2) * coordinateWronskian D a 3 1 + S.δ0 (a 3) * coordinateWronskian D a 1 2) =
@@ -458,8 +458,8 @@ variable {D : Derivation K F F} {a : Fin 4 → F} {la : K}
 
 theorem divEqMulInvMulMemMem (R : Subalgebra K F) (δ : F → F) (hR : ∀ g ∈ R, D g ∈ R ∧ δ g ∈ R)
     (ha : ∀ i, a i ∈ R ∧ (a i)⁻¹ ∈ R) (i : Fin 4) : SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a i ∈ R ∧ SubgroupMemPtsMulActionEquivMapOf.prodMemF δ a ∈ R := by
-  have hep : ∀ i, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio δ a i ∈ R := fun i => by
-    rw [SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, div_eq_mul_inv]; exact R.mul_mem (hR _ (ha i).1).2 (ha i).2
+  have hep : ∀ i, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv δ a i ∈ R := fun i => by
+    rw [SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, div_eq_mul_inv]; exact R.mul_mem (hR _ (ha i).1).2 (ha i).2
   have hdl : ∀ i, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10 D a i ∈ R := fun i => by
     rw [SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, div_eq_mul_inv]; exact R.mul_mem (hR _ (ha i).1).1 (ha i).2
   have hb : ∀ i j k l, SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a i j k l ∈ R := fun i j k l =>
@@ -474,7 +474,7 @@ theorem divEqMulInvMulMemMem (R : Subalgebra K F) (δ : F → F) (hR : ∀ g ∈
     · exact hb 2 3 0 3
     · exact hb 0 1 1 3
     · exact hb 0 2 1 2
-  · have t : ∀ k, a k ^ 8 * SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio δ a k ∈ R := fun k => R.mul_mem (R.pow_mem (ha k).1 8) (hep k)
+  · have t : ∀ k, a k ^ 8 * SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv δ a k ∈ R := fun k => R.mul_mem (R.pow_mem (ha k).1 8) (hep k)
     exact R.mul_mem h4 (R.sub_mem (R.sub_mem (R.add_mem (t 0) (t 3)) (t 1)) (t 2))
 
 theorem placeMaxMembership (h : IndepCondition D a la) (i : Fin 4) : a i ∈ placeMax K (a 1) 1 := fun u hu => by
@@ -482,11 +482,11 @@ theorem placeMaxMembership (h : IndepCondition D a la) (i : Fin 4) : a i ∈ pla
   rw [h.one, Valuation.map_one] at this
   rw [pow_one, this]; exact Finset.le_sup (f := fun i => u (a i)) (Finset.mem_univ i)
 
-theorem maxLeTotalMem (h : IndepCondition D a la) (i j : Fin 4) : natDegreeEqEval D a la i j ∈ placeMax K (a 1) 2 := placeMax.evalLePow (fun u hu => by
+theorem maxLeTotalMem (h : IndepCondition D a la) (i j : Fin 4) : scaledWronskian D a la i j ∈ placeMax K (a 1) 2 := placeMax.evalLePow (fun u hu => by
   obtain ⟨m, m0, hm⟩ : ∃ m, m ≠ 0 ∧ u m = max 1 (u (a 1)) := by
     rcases le_total (u (a 1)) 1 with b | b
     · exact ⟨1, one_ne_zero, by simp [max_eq_left b]⟩
-    · exact ⟨a 1, h.bindEqAdd.ne 1, (max_eq_right b).symm⟩
+    · exact ⟨a 1, h.eighthPowerSolution.ne 1, (max_eq_right b).symm⟩
   have b : ∀ i, u (a i / m) ≤ 1 := fun i => by
     rw [map_div₀, div_le_one₀ (zero_lt_iff.2 (u.ne_zero_iff.2 m0)), hm]; simpa using placeMaxMembership h i u hu
   have e : coordinateWronskian D a j i = m ^ 2 * (a j / m * D (a i / m) - a i / m * D (a j / m)) := by
@@ -501,7 +501,7 @@ theorem maxLeTotalMem (h : IndepCondition D a la) (i j : Fin 4) : natDegreeEqEva
 theorem maxBound_51 (hs : IndepCondition D a la) (δ : F → F) (u : Valuation F Γ) (hu : PlaceImpl K u) (hδ : ∀ g, u (δ g) ≤ u g) :
     u (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3) ≤ u (ι la) * max 1 (u (a 1)) ^ 3 ∧
       u (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1 / a 1) ≤ u (ι la) * max 1 (u (a 1)) ^ 3 := by
-  have n := hs.bindEqAdd.ne
+  have n := hs.eighthPowerSolution.ne
   have arithmeticActionDistBound : ∀ k, u (a k) ≤ max 1 (u (a 1)) := fun k => by simpa using placeMaxMembership hs k u hu
   have isUnitDet : ∀ k, u (δ (a k)) ≤ max 1 (u (a 1)) := fun k => (hδ _).trans (arithmeticActionDistBound k)
   have up : ∀ i j, u (coordinateWronskian D a i j) ≤ u (ι la) * max 1 (u (a 1)) ^ 2 := fun i j => by
@@ -530,11 +530,11 @@ variable {K : Type} [NormedField K] [Algebra K F]
 local notation "ι" => algebraMap K F
 variable {D : Derivation K F F} {a : Fin 4 → F} {la : K}
 
-theorem ltIffLtOfLeIffLeLt {w : Valuation F Γ} (nm : InfDetFinDimData K w) {c c' : K} (h : ‖c‖ < ‖c'‖) : w (ι c) < w (ι c') :=
+theorem ltIffLtOfLeIffLeLt {w : Valuation F Γ} (nm : IsNormCompatible K w) {c c' : K} (h : ‖c‖ < ‖c'‖) : w (ι c) < w (ι c') :=
   (lt_iff_lt_of_le_iff_le (nm c' c)).2 h
 
-theorem addLePow_5 [IsAlgClosed K] (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound ∈ valuationInProof K (a 1)) (h2 : ‖(2 : K)‖ = 1 / 2)
-    {μ : ℝ} (m0 : 0 ≤ μ) {g : F} (hg : Le K (a 1) g μ) : ∃ c : K, S.finsuppStrictBound g ≤ S.finsuppStrictBound (ι c) ∧ ‖c‖ ≤ μ := by
+theorem addLePow_5 [IsAlgClosed K] (S : DirectionalSystem 2 K F D) (hw : S.baseValuation ∈ valuationInProof K (a 1)) (h2 : ‖(2 : K)‖ = 1 / 2)
+    {μ : ℝ} (m0 : 0 ≤ μ) {g : F} (hg : Le K (a 1) g μ) : ∃ c : K, S.baseValuation g ≤ S.baseValuation (ι c) ∧ ‖c‖ ≤ μ := by
   obtain ⟨c, hc⟩ := S.scale g
   refine ⟨c, hc.le, ?_⟩
   by_contra b
@@ -552,27 +552,27 @@ theorem comapEqValuation (c1 c2 : K) : ∃ c : K, ‖c1‖ ≤ ‖c‖ ∧ ‖c2
   · exact ⟨c2, h, le_rfl, Or.inr rfl⟩
   · exact ⟨c1, le_rfl, h, Or.inl rfl⟩
 
-theorem algebraMapMemEval [IsAlgClosed K] (S : DualNumberInProof 2 K F D) (hw : S.finsuppStrictBound ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la)
-    (h2 : ‖(2 : K)‖ = 1 / 2) {μ : ℝ} (hμ : mvPolynomialInProof_3 (1 / 4) ≤ μ) (hμ1 : μ ≤ 1) (h1 : Le K (a 1) (siImpl a) μ)
+theorem algebraMapMemEval [IsAlgClosed K] (S : DirectionalSystem 2 K F D) (hw : S.baseValuation ∈ valuationInProof K (a 1)) (hs : IndepCondition D a la)
+    (h2 : ‖(2 : K)‖ = 1 / 2) {μ : ℝ} (hμ : twoPowNeg (1 / 4) ≤ μ) (hμ1 : μ ≤ 1) (h1 : Le K (a 1) (siImpl a) μ)
     (h1Impl : Le K (a 1) (indepConditionFlow a) μ) {κ π : K} (hκ : ‖2 * κ‖ * μ ^ 2 < ‖π‖) (hπ : π ≠ 0) (y0Impl y1Impl : F) :
-    S.finsuppStrictBound ((ι κ * eeImpl a ^ 2 * natDegreeEqEval D a la 0 2 / 2 - a 1 ^ 7 * y0Impl - y1Impl) / ι π -
+    S.baseValuation ((ι κ * eeImpl a ^ 2 * scaledWronskian D a la 0 2 / 2 - a 1 ^ 7 * y0Impl - y1Impl) / ι π -
       a 1 ^ 7 * ((ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 3 / ι la - y0Impl) / ι π) -
       (-(ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 1) / (a 1 * ι la) - y1Impl) / ι π) < 1 := by
   have nm := hw.1
-  have n := hs.bindEqAdd.ne
+  have n := hs.eighthPowerSolution.ne
   have hla : ι la ≠ 0 := (map_ne_zero _).2 hs.ne
   have hpi : ι π ≠ 0 := (map_ne_zero _).2 hπ
   have m0 : 0 ≤ μ := (arithmeticPos_6 _).le.trans hμ
-  have hidImpl := mulEqPow_77 hs.bindEqAdd S.δ0
-  have hMulIdentity_187 : SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a * natDegreeEqEval D a la 0 2 =
+  have hidImpl := mulEqPow_77 hs.eighthPowerSolution S.δ0
+  have hMulIdentity_187 : SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a * scaledWronskian D a la 0 2 =
       a 1 ^ 7 * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 3 / ι la - SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 1 / (a 1 * ι la) := by
-    calc SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a * natDegreeEqEval D a la 0 2 = SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a * coordinateWronskian D a 2 0 / ι la := by rw [natDegreeEqEval, mul_div_assoc]
+    calc SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a * scaledWronskian D a la 0 2 = SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a * coordinateWronskian D a 2 0 / ι la := by rw [scaledWronskian, mul_div_assoc]
       _ = (a 1 ^ 7 * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 3 / a 3 - a 3 ^ 7 * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 1 / a 1)           / ι la := by rw [hidImpl]
       _ = _ := by rw [hs.one]; ring
-  have e : (ι κ * eeImpl a ^ 2 * natDegreeEqEval D a la 0 2 / 2 - a 1 ^ 7 * y0Impl - y1Impl) / ι π -
+  have e : (ι κ * eeImpl a ^ 2 * scaledWronskian D a la 0 2 / 2 - a 1 ^ 7 * y0Impl - y1Impl) / ι π -
       a 1 ^ 7 * ((ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 3 / ι la - y0Impl) / ι π) -
       (-(ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 1) / (a 1 * ι la) - y1Impl) / ι π =
-      ι κ * natDegreeEqEval D a la 0 2 * (eeImpl a ^ 2 / 2 - SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a) / ι π := by
+      ι κ * scaledWronskian D a la 0 2 * (eeImpl a ^ 2 / 2 - SubgroupMemPtsMulActionEquivMapOf.prodMemF S.δ0 a) / ι π := by
     linear_combination (ι κ / ι π) * hMulIdentity_187
   rw [e]
   obtain ⟨c1, s1, n1⟩ := addLePow_5 S hw h2 m0 h1
@@ -584,36 +584,36 @@ theorem algebraMapMemEval [IsAlgClosed K] (S : DualNumberInProof 2 K F D) (hw : 
   have twoInProof : ‖c‖ ≤ μ := by
     rcases o with rfl | rfl
     · rcases mulBoundInProof_4 with rfl | rfl <;> assumption
-    · have : mvPolynomialInProof_3 (1 / 4) = ‖c‖ := by
+    · have : twoPowNeg (1 / 4) = ‖c‖ := by
         refine (pow_left_inj₀ (arithmeticPos_6 _).le (norm_nonneg _) (by norm_num : (4 : ℕ) ≠ 0)).1 ?_
         rw [arithmeticEqPow _ 4 1 (by norm_num), toNNRealSubmodule, pow_one]
       exact this ▸ hμ
   have hCardEqGcongr : ‖c‖ ≤ 1 := twoInProof.trans hμ1
-  have w1Impl : S.finsuppStrictBound (ι c) ≤ 1 := by
+  have w1Impl : S.baseValuation (ι c) ≤ 1 := by
     have := (nm c 1).2 (by rw [norm_one]; exact hCardEqGcongr); rwa [map_one, Valuation.map_one] at this
   have i2Impl : ι 2 = (2 : F) := map_ofNat ι 2
-  have memComplSingletonIff : (2 : F) ≠ 0 := by
+  have argumentInProof_436 : (2 : F) ≠ 0 := by
     rw [← i2Impl]; exact (map_ne_zero ι).2 (fun h => by rw [h, norm_zero] at h2; norm_num at h2)
-  have hPowEqBy_699 : S.finsuppStrictBound 2 ≤ S.finsuppStrictBound (ι c) ^ 2 := by
+  have hPowEqBy_699 : S.baseValuation 2 ≤ S.baseValuation (ι c) ^ 2 := by
     rw [← i2Impl, ← Valuation.map_pow, ← map_pow]
     refine (nm 2 (c ^ 2)).2 ?_
     rw [h2, norm_pow, ← toNNRealSubmodule]
     have a1 : ‖c3Impl‖ ^ 4 ≤ ‖c‖ ^ 4 := pow_le_pow_left₀ (norm_nonneg _) logLeMul 4
     have a2 : ‖c‖ ^ 4 ≤ ‖c‖ ^ 2 := pow_le_pow_of_le_one (norm_nonneg _) hCardEqGcongr (by norm_num)
     linarith
-  have mulBoundInProof : S.finsuppStrictBound (siImpl a) ≤ S.finsuppStrictBound (ι c) := s1.trans ((nm _ _).2 (l1.trans expLeNorm))
-  have constantCoeffEqAdd : S.finsuppStrictBound (indepConditionFlow a) ≤ S.finsuppStrictBound (ι c) := s2.trans ((nm _ _).2 (l2Impl.trans expLeNorm))
-  have H := powBoundInProof_1835 S.subgroupEquivIdentity memComplSingletonIff hPowEqBy_699 w1Impl hs.bindEqAdd.eq hs.one n (oneBound_170 S hw hs) mulBoundInProof constantCoeffEqAdd
-  have q1Impl : S.finsuppStrictBound (natDegreeEqEval D a la 0 2) ≤ 1 := by
+  have mulBoundInProof : S.baseValuation (siImpl a) ≤ S.baseValuation (ι c) := s1.trans ((nm _ _).2 (l1.trans expLeNorm))
+  have constantCoeffEqAdd : S.baseValuation (indepConditionFlow a) ≤ S.baseValuation (ι c) := s2.trans ((nm _ _).2 (l2Impl.trans expLeNorm))
+  have H := powBoundInProof_1835 S.base_isApproximateDerivation argumentInProof_436 hPowEqBy_699 w1Impl hs.eighthPowerSolution.eq hs.one n (oneBound_170 S hw hs) mulBoundInProof constantCoeffEqAdd
+  have q1Impl : S.baseValuation (scaledWronskian D a la 0 2) ≤ 1 := by
     have := (hs.le 0 2).2 _ hw 1 (by rw [norm_one]); rwa [map_one, Valuation.map_one] at this
-  have lt : S.finsuppStrictBound (ι (κ * (2 * c ^ 2))) < S.finsuppStrictBound (ι π) := by
+  have lt : S.baseValuation (ι (κ * (2 * c ^ 2))) < S.baseValuation (ι π) := by
     refine ltIffLtOfLeIffLeLt nm (lt_of_le_of_lt ?_ hκ)
     rw [norm_mul, norm_mul, norm_mul, norm_pow, ← mul_assoc, mul_comm ‖κ‖]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) twoInProof 2)
       (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  rw [map_div₀, div_lt_one₀ (zero_lt_iff.2 ((S.finsuppStrictBound.ne_zero_iff).2 hpi))]
+  rw [map_div₀, div_lt_one₀ (zero_lt_iff.2 ((S.baseValuation.ne_zero_iff).2 hpi))]
   refine lt_of_le_of_lt ?_ lt
-  rw [S.finsuppStrictBound.map_mul, S.finsuppStrictBound.map_mul, map_mul, S.finsuppStrictBound.map_mul, map_mul, map_pow, S.finsuppStrictBound.map_mul, S.finsuppStrictBound.map_pow, i2Impl]
+  rw [S.baseValuation.map_mul, S.baseValuation.map_mul, map_mul, S.baseValuation.map_mul, map_mul, map_pow, S.baseValuation.map_mul, S.baseValuation.map_pow, i2Impl]
   exact mul_le_mul' (mul_le_of_le_one_right' q1Impl) H
 end lastc
 
@@ -623,19 +623,19 @@ variable {K : Type} [NormedField K] [Algebra K F]
 local notation "ι" => algebraMap K F
 variable {D : Derivation K F F} {a : Fin 4 → F} {la : K}
 
-theorem subLePow_3 (S : DualNumberInProof 2 K F D) (hs : IndepCondition D a la) (W : Γ) (hW : 1 ≤ W) (ha : ∀ i, S.finsuppStrictBound (a i) ≤ W)
-    (hp : ∀ i j, S.finsuppStrictBound (natDegreeEqEval D a la i j) ≤ W ^ 2) (d : S.Dir) :
-    S.finsuppStrictBound (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D (S.δ d) a 3 - SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 3) ≤ S.finsuppStrictBound (ι (8 * la)) * W ^ 3 ∧
-      S.finsuppStrictBound (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D (S.δ d) a 1 / a 1 - SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 1 / a 1) ≤ S.finsuppStrictBound (ι (8 * la)) * W ^ 3 := by
-  have n := hs.bindEqAdd.ne
+theorem subLePow_3 (S : DirectionalSystem 2 K F D) (hs : IndepCondition D a la) (W : Γ) (hW : 1 ≤ W) (ha : ∀ i, S.baseValuation (a i) ≤ W)
+    (hp : ∀ i j, S.baseValuation (scaledWronskian D a la i j) ≤ W ^ 2) (d : S.Dir) :
+    S.baseValuation (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D (S.δ d) a 3 - SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 3) ≤ S.baseValuation (ι (8 * la)) * W ^ 3 ∧
+      S.baseValuation (SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D (S.δ d) a 1 / a 1 - SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D S.δ0 a 1 / a 1) ≤ S.baseValuation (ι (8 * la)) * W ^ 3 := by
+  have n := hs.eighthPowerSolution.ne
   obtain ⟨φ, hφ⟩ := S.compat d
   simp only [Nat.cast_ofNat] at hφ
-  have hE : ∀ k, S.finsuppStrictBound (S.δ d (a k) - S.δ0 (a k) - φ * D (a k)) ≤ S.finsuppStrictBound 2 * W := fun k =>
+  have hE : ∀ k, S.baseValuation (S.δ d (a k) - S.δ0 (a k) - φ * D (a k)) ≤ S.baseValuation 2 * W := fun k =>
     (hφ _).trans (mul_le_mul_right (ha k) _)
-  have P : ∀ i j, S.finsuppStrictBound (coordinateWronskian D a i j) ≤ S.finsuppStrictBound (ι la) * W ^ 2 := fun i j => by
-    rw [mulIdentity_99 hs, S.finsuppStrictBound.map_mul]; exact mul_le_mul_right (hp j i) _
-  have fin : S.finsuppStrictBound 4 * (S.finsuppStrictBound 2 * W * (S.finsuppStrictBound (ι la) * W ^ 2)) = S.finsuppStrictBound (ι (8 * la)) * W ^ 3 := by
-    rw [map_mul ι, map_ofNat ι 8, show (8 : F) = 4 * 2 by norm_num, S.finsuppStrictBound.map_mul, S.finsuppStrictBound.map_mul, pow_succ' W 2]
+  have P : ∀ i j, S.baseValuation (coordinateWronskian D a i j) ≤ S.baseValuation (ι la) * W ^ 2 := fun i j => by
+    rw [mulIdentity_99 hs, S.baseValuation.map_mul]; exact mul_le_mul_right (hp j i) _
+  have fin : S.baseValuation 4 * (S.baseValuation 2 * W * (S.baseValuation (ι la) * W ^ 2)) = S.baseValuation (ι (8 * la)) * W ^ 3 := by
+    rw [map_mul ι, map_ofNat ι 8, show (8 : F) = 4 * 2 by norm_num, S.baseValuation.map_mul, S.baseValuation.map_mul, pow_succ' W 2]
     ac_rfl
   constructor
   · have hAddIdentity_238 : SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D (S.δ d) a 3 = 4 * a 3 * (S.δ d (a 0) * coordinateWronskian D a 2 1 + S.δ d (a 1) * coordinateWronskian D a 0 2 +
@@ -655,7 +655,7 @@ theorem subLePow_3 (S : DualNumberInProof 2 K F D) (hs : IndepCondition D a la) 
         (S.δ d (a 2) - S.δ0 (a 2) - φ * D (a 2)) * coordinateWronskian D a 3 0 + (S.δ d (a 3) - S.δ0 (a 3) - φ * D (a 3)) * coordinateWronskian D a 0 2) := by
       rw [coreInProof_54, modelInProof_8, ← sub_div, div_eq_iff (n 1)]; simp only [coordinateWronskian]; ring
     rw [e, ← fin]
-    exact addLeMul_20 S.finsuppStrictBound.map_one.le (hE 0) (hE 2) (hE 3) (P 2 3) (P 3 0) (P 0 2)
+    exact addLeMul_20 S.baseValuation.map_one.le (hE 0) (hE 2) (hE 3) (P 2 3) (P 3 0) (P 0 2)
 end mulLeOfLeOneRight
 
 end Arithmetic.TwoAdicEighthPowers.LastcLtIffLtOfLeIffLeTheory

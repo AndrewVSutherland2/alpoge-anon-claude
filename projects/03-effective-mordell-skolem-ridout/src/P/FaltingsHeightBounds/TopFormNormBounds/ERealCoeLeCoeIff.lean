@@ -5,9 +5,9 @@ public import P.FaltingsHeightBounds.TopFormNormBounds.ArithmeticAbelianHeightsC
 public import P.FaltingsHeightBounds.TopFormNormBounds.ArithmeticAbelianHeightsCondition4
 public import P.FaltingsHeightBounds.TopFormNormBounds.ArithmeticAbelianHeightsCondition
 public import P.FaltingsHeightBounds.TopFormNormBounds.ArithmeticAbelianHeightsCondition5
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 public import P.FaltingsHeightBounds.HeightBaseChange.ArithmeticAbelianHeightsCondition
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 
 @[expose] public section
 
@@ -17,14 +17,14 @@ namespace Arithmetic.AbelianHeights
 
 open MvPolynomial IsDedekindDomain NumberField MeasureTheory Module
 
-theorem topFormModelDistinct (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : MatrixSiegelCondition_11)
+theorem topFormModelDistinct (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : ThetaNotIdenticallyZero)
     (hclosedInProof_2 : NumberFieldMvPolynomialCondition_76) (hclosedInProof_10 : NumberFieldMvPolynomialCondition_63)
     (hclosedInProof_8 : ArithmeticAbelianHeightsCondition_83) (hGE : NumberFieldHeightOneSpectrum_9) (hclosedInProof_7 : NumberFieldHeightOneSpectrum_10)
     (eReal_14 : NumberFieldHeightOneSpectrum_17) (hclosedInProof_4 : NumberFieldTopFormModelCondition_3) (hclosedInProof_12 : NumberFieldTopFormModelCondition_4)
     (hclosedInProof_13 : ArithmeticAbelianHeightsCondition_85) (logSc : NumberFieldTopFormModelCondition_8) (hclosedInProof_9 : NumberFieldMvPolynomialCondition_74)
     (injectiveAlgebraMap_27 : MvPolynomialMatrixCondition_5) (hclosedInProof_5 : MatrixENNRealCondition) (g : ℕ) :
     ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ∃ (N : ℕ) (b : ℝ) (N₁ : ℕ), 0 < N ∧ 0 < b ∧
-      MatrixSiegelCondition_86 g M hM N₁ ∧
+      ExistsNormalizedThetaModelOverDegreeLeFourExtension g M hM N₁ ∧
       ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
       ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
         ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
@@ -123,14 +123,14 @@ theorem hrankHcase (eReal_20 : CharZeroIntermediateFieldCondition_43)
     (charZeroCharZeroOfInjectiveAlgebra_11 (eReal_17 hU)
       (hOMembership_2 (eReal_36 hU eReal_24 (eReal_31 hU)))) (hrankValuation (hrankHcase_2 eReal_23 hU)))
 
-theorem arithmeticAbelianHeights_207 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : MatrixSiegelCondition_11)
+theorem arithmeticAbelianHeights_207 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : ThetaNotIdenticallyZero)
     (hclosedInProof_2 : NumberFieldMvPolynomialCondition_76) (extInProof_25 : DifferentiableIsCompactCondition)
     (hclosedInProof_14 : NumberFieldMvPolynomialCondition_77) (hclosedInProof_10 : ArithmeticAbelianHeightsCondition_79)
     (hclosedInProof_8 : ArithmeticAbelianHeightsCondition_83) (hGE : NumberFieldHeightOneSpectrum_9) (hclosedInProof_7 : NumberFieldHeightOneSpectrum_10)
     (hLF : NumberFieldHeightOneSpectrum_17) (hclosedInProof_4 : NumberFieldTopFormModelCondition_3)
     (hclosedInProof_12 : NumberFieldTopFormModelCondition_4) (hclosedInProof_13 : ArithmeticAbelianHeightsCondition_85) (logSc : NumberFieldTopFormModelCondition_8)
     (hclosedInProof_9 : NumberFieldMvPolynomialCondition_74) (injectiveAlgebraMap_27 : MvPolynomialMatrixCondition_5) (hclosedInProof_5 : MatrixENNRealCondition) :
-    MatrixSiegelCondition_119 := by
+    ThetaModelLocalLowerBoundsOfNormalized := by
   intro g
   obtain ⟨M₀, hOneBound_23, h⟩ := topFormModelDistinct hIn hNZ hclosedInProof_2 (hclosedInProof_10 extInProof_25 hclosedInProof_14) hclosedInProof_8 hGE hclosedInProof_7
     hLF hclosedInProof_4 hclosedInProof_12 hclosedInProof_13 logSc hclosedInProof_9 injectiveAlgebraMap_27 hclosedInProof_5 g
@@ -151,7 +151,7 @@ theorem xLeEReal {c r : ℝ} {x : EReal} (hc : 0 < c)
     rw [← EReal.coe_mul, EReal.coe_le_coe_iff] at h
     exact EReal.coe_le_coe_iff.mpr (le_of_mul_le_mul_left h hc)
 
-theorem logInProof_99 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : MatrixSiegelCondition_11)
+theorem logInProof_99 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : ThetaNotIdenticallyZero)
     (hclosedInProof_2 : NumberFieldMvPolynomialCondition_76) (extInProof_25 : DifferentiableIsCompactCondition)
     (hclosedInProof_14 : NumberFieldMvPolynomialCondition_77) (hclosedInProof_10 : ArithmeticAbelianHeightsCondition_79)
     (hclosedInProof_8 : ArithmeticAbelianHeightsCondition_83) (hGE : NumberFieldHeightOneSpectrum_9) (hclosedInProof_7 : NumberFieldHeightOneSpectrum_10)
@@ -159,8 +159,8 @@ theorem logInProof_99 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : Matrix
     (hclosedInProof_12 : NumberFieldTopFormModelCondition_4) (hclosedInProof_13 : ArithmeticAbelianHeightsCondition_85) (logSc : NumberFieldTopFormModelCondition_8)
     (hclosedInProof_9 : NumberFieldMvPolynomialCondition_74) (injectiveAlgebraMap_27 : MvPolynomialMatrixCondition_5) (hclosedInProof_5 : MatrixENNRealCondition)
     (hclosedInProof : NumberFieldTopFormModelCondition_13) (hclosedInProof_3 : MatrixNumberFieldCondition_2) (logDiscr_22 : NumberFieldHeightCondition_3)
-    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), MatrixSiegelCondition_14 g M hM)
-    (hBC : NumberFieldIsCompositumCondition_2) : MatrixSiegelCondition_87 := by
+    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), BaseAlgClosedInThetaField g M hM)
+    (hBC : NumberFieldIsCompositumCondition_2) : ThetaModelHeightLeThetaNullHeight := by
   intro g
   obtain ⟨M₁, hM₁, h₁⟩ := topFormModelDistinct hIn hNZ hclosedInProof_2 (hclosedInProof_10 extInProof_25 hclosedInProof_14) hclosedInProof_8 hGE hclosedInProof_7
     hLF hclosedInProof_4 hclosedInProof_12 hclosedInProof_13 logSc hclosedInProof_9 injectiveAlgebraMap_27 hclosedInProof_5 g

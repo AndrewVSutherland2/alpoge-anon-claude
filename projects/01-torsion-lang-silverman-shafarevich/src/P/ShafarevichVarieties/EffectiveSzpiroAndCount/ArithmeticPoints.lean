@@ -7,11 +7,11 @@ open MvPolynomial NumberField Module
 namespace SmoothHypersurfaces.EffectiveFormImpl
 open arithmeticPoints_4
 
-theorem arithmeticPoints_2 : PrimrecFactorialCondition → MvPolynomialTotalDegreeCondition_9 → NumberFieldPolynomialCondition → NumberFieldCondition_38 → Arithmetic.PointsImpl.TowerCondition → PrimrecNumberFieldCondition := by
+theorem arithmeticPoints_2 : PrimrecFactorialCondition → MvPolynomialTotalDegreeCondition_9 → NumberFieldPolynomialCondition → NumberFieldCondition_38 → Arithmetic.ExplicitTowerBounds.TowerCondition → PrimrecNumberFieldCondition := by
   intro cp wd comapInProof_2 fl finiteTypeEqSpec
   have ad : ∀ f g : ℕ → ℕ, Primrec f → Primrec g → Primrec fun σ => f σ ^ g σ := fun f g a b => ((cp f g).1 a b).2.2.1
   have mapDomainEqDegree : ∀ k : ℕ, (Primrec fun g : ℕ => AbcStatement.tower 3 (k * (g + 1) ^ 5)) ∧ Monotone fun g : ℕ => AbcStatement.tower 3 (k * (g + 1) ^ 5) := finiteDimensionalEqFinrank ad
-  obtain ⟨T, ⟨idealMvPolynomial_4, addMembership⟩, submoduleInProof_37⟩ : ∃ T, (Primrec T ∧ Monotone T) ∧ Arithmetic.PointsImpl.MvPolynomialCardCondition_4 T := ⟨_, mapDomainEqDegree _, finiteTypeEqSpec⟩
+  obtain ⟨T, ⟨idealMvPolynomial_4, addMembership⟩, submoduleInProof_37⟩ : ∃ T, (Primrec T ∧ Monotone T) ∧ Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_4 T := ⟨_, mapDomainEqDegree _, finiteTypeEqSpec⟩
   obtain ⟨pE, C, mvPolynomialBound, hC⟩ := coeffEqSupport ad idealMvPolynomial_4 addMembership
   refine ⟨_, pE, C, mvPolynomialBound, fun σ b p N ι K _ _ _ y τ inlInrSubmodule_2 pb inlInr_2 ⟨c, cbImpl, m, submoduleInProof_8, u, v, ξ, f, fr, pairIdentity, _, mvPowerSeriesConstantCoeff_5, hj, c1, c2⟩ int i => (arithmeticPoints_4.ackMembership τ i).trans ?_⟩
   choose R hR using fun k : Fin c × Fin p => ((hj k.1).2.2.2 k.2).2

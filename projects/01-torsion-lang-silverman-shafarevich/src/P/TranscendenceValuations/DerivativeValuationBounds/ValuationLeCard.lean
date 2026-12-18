@@ -1,11 +1,11 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DerivativeValuationBounds.TrivSqZeroExtLiftKaehlerDifferential
 
 set_option autoImplicit false
 namespace UniformBounds.algebraMapInProof_160
 open IntermediateField UniformBoundedness.ReductionModP.J
 
-theorem valuationLeCard (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) : UniformBounds.IdealValuationSubringCondition_3 := by
+theorem valuationLeCard (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) : UniformBounds.IdealValuationSubringCondition_3 := by
   intro k F L _ _ _ _ _ _ _ _ K _ _ j σ τ _ _ _ _ z D y D' hz hy halg
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
   have : CharZero L := charZero_of_injective_algebraMap (algebraMap k L).injective

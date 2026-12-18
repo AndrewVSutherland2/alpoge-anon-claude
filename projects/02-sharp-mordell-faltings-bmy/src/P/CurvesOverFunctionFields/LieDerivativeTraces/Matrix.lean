@@ -9,7 +9,7 @@ open scoped NNReal Classical
 
 set_option linter.unusedVariables false
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {L Ω F : Type} [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F]
 
 def ringHomBound_2 {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) (X : Frame Ω F) (b : Valuation Ω ℝ≥0) (x : PlaceImpl Ω F) : ℝ≥0 :=
@@ -25,7 +25,7 @@ def ArithmeticHeightCondition {t : Ω} (C : MvPolynomialDenCondition L F t) (x :
 
 def ringHomEqSupport {t : Ω} (C : MvPolynomialDenCondition L F t) (n : ℤ) (E : EqnLocallyOpensToBaseData Ω F) : ℝ := integralIdentity_2 (C.ν n) (C.X.R n (-E))
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 def MatrixCoeffCarrier : Prop := GenusFrameCondition fun L Ω F _ _ _ _ _ _ X b S M => ∀ x : PlaceImpl Ω F, ∀ n ≥ (1 : ℤ), ∀ j : ℕ,
   ∀ q ∈ X.R n 0, x.oneLeFinrank (j - n * X.K x) q → b (prodGt X n x.aevalIff_4 x j q) * ringHomBound_2 M X b x ^ (n + j) ≤ sSupInProof X n b q
@@ -93,7 +93,7 @@ def MatrixConditionCondition_17 : Prop := NormValuationMeanVData → SubmoduleIn
 def MatrixConditionCondition_16 : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionEtaleCoordinates → GenusConditionSubmoduleCondition → PlaceValuationIdentityCondition_4 → MatrixCoeffCarrier → PlaceSSupCondition →
   EvalIdentityNeBotCondition → GenusConditionCondition_4
 def MatrixCondition_44 : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → PlaceValuationIdentityCondition_4 → EvalIdentityNeBotCondition → GenusConditionFinsuppCondition
-def AbcRelativeFixedDegreeCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → PlaceValuationIdentityCondition_4 → EvalIdentityNeBotCondition → NumberFieldFinrankCondition_24
+def VolumeDropAtPointOfSteps : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → PlaceValuationIdentityCondition_4 → EvalIdentityNeBotCondition → NumberFieldFinrankCondition_24
 def MatrixSchemeConditionCondition : Prop := CardInjectiveSupportMonomialPrimes → GenusConditionSubmoduleCondition → GenusConditionDeltaCondition → SubmoduleIntegralIdentityCondition → GenusConditionFinsuppCondition → GenusConditionGenusCondition_3
 def MatrixBaseCondition : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → SubmoduleIntegralIdentityCondition → GenusConditionCondition_4 → NumberFieldFinrankCondition_24 → MatrixInProof_2
 def SchemeConditionMatrixCondition : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → SubmoduleIntegralIdentityCondition → GenusConditionGenusCondition_2

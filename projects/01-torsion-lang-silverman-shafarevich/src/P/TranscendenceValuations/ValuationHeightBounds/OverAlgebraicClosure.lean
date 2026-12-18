@@ -11,7 +11,7 @@ open SmoothHypersurfaces.EffectiveFormImpl (affineHeightIdeal)
 open ValuationHeightToolkit (colLeSpan Over valueGroupInProof)
 open FunctionFieldHeights (PlaceImpl IrreducibleSubmoduleCondition asIdealEqP)
 open Fintype (card)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {k K ι ν τ τ' : Type} [Field k] [Field K] [Algebra k K] [Fintype ι]
 def genIdentity (O : ValuationSubring K) (F : MvPolynomial τ K) : O.ValueGroup := F.support.sup fun α => O.valuation (F.coeff α)
 def IsPrimitiveRootCondition (δ : ℕ) (P : MvPolynomial τ (MvPolynomial ι k)) : Prop := (∀ q, (∀ α, q ∣ P.coeff α) → IsUnit q) ∧ (P.support.sup fun α => (P.coeff α).totalDegree) = δ
@@ -26,7 +26,7 @@ def dNotMemAdjoin (F : MvPolynomial τ K) : MvPolynomial τ (AlgebraicClosure K)
 def matrixInProof_16 (δ : ℕ) (F : MvPolynomial τ K) : Prop := ∃ c ≠ (0 : AlgebraicClosure K), ∃ P : MvPolynomial τ (MvPolynomial ι k), IsPrimitiveRootCondition δ P ∧ dNotMemAdjoin k y F = C c * eyImpl (algebraMap K _ ∘ y) P
 def Le (g : ℕ) (F : MvPolynomial τ K) (G : MvPolynomial τ' K) : Prop := ∃ φ ≠ (0 : K), ∀ O, OverMvPolynomialCondition k y O → O.valuation φ * genIdentity O F ≤ genIdentity O G * ht y O ^ g
 def RangeIsAlgClosedCondition (σ : Type) [Fintype σ] [DecidableEq σ] (O : ValuationSubring K) (b : ι) : Prop := y b ≠ 0 ∧ (∀ l, y l / y b ∈ O) ∧ ∃ (u : σ → K) (i : σ), IsTranscendenceBasisValuation k O u i ∧ ∀ j ≠ i, u j ∈ range fun l => y l / y b
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def IsAlgClosedIsTranscendenceBasis (p : ∀ (k K ι τ : Type) [Field k] [Field K] [Algebra k K] [Fintype ι], (ι → K) → Prop) : Prop :=
   DerivationSubringCondition fun k K ι _ _ _ _ _ => IsAlgClosed k → Nonempty ι → ∀ (τ : Type) (y : ι → K), IsTranscendenceBasis k y → p k K ι τ y
 

@@ -43,7 +43,7 @@ theorem addLeMul_9 :
   have hLtOfLtOfLeIdentity_4 : 0 < Λ := by
     have : 0 < ζ / 2 * x / 20 := div_pos (mul_pos (half_pos hValueNonneg_2) (by linarith)) (by norm_num)
     linarith
-  have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log ((P : ℕ) : ℝ) := fun P => Real.log_natCast_nonneg _
+  have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log ((P : ℕ) : ℝ) := fun P => Real.log_natCast_nonneg _
   have hmemS : ∀ P ∈ S, ⌈Y⌉₊ ≤ (P : ℕ) ∧ (P : ℕ) ≤ ⌊Y * (1 + ζ / 2)⌋₊ := by
     intro P hP
     rw [hS] at hP
@@ -71,7 +71,7 @@ theorem addLeMul_9 :
         intro P
         by_cases hP : P ∈ S
         · simp only [hP, if_true]
-          exact div_nonneg (differentiableOnEqExp P) hLtOfLtOfLeIdentity_4.le
+          exact div_nonneg (argumentInProof_397 P) hLtOfLtOfLeIdentity_4.le
         · simp only [hP, if_false, le_refl]
       supp := by
         intro P hP

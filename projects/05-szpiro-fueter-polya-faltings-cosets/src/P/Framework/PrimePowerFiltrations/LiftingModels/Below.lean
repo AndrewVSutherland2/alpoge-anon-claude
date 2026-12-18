@@ -139,11 +139,11 @@ theorem spanGtFinsuppSingle : SubfieldMatrixConditionElimTagData (fun d => lowOn
   have m₀ : e p 0 ∈ coordSubspace p 2 := finsuppSingleMemSupportedMem (by omega)
   have m₁ : e p 1 ∈ coordSubspace p 2 := finsuppSingleMemSupportedMem (by omega)
   have line : ∀ {v}, v ∈ coordSubspace p 2 → span (ZMod p) {v} ≤ coordSubspace p 2 := (span_singleton_le_iff_mem _ _).2
-  have finSuccEquivGtScalarColumnImage : ∀ {v : FpSpace p}, coordFunctional p 0 v ≠ 0 → span (ZMod p) {v} ⊓ span (ZMod p) {e p 1} = ⊥ := fun {v} hvImpl => by
+  have argumentInProof_177 : ∀ {v : FpSpace p}, coordFunctional p 0 v ≠ 0 → span (ZMod p) {v} ⊓ span (ZMod p) {e p 1} = ⊥ := fun {v} hvImpl => by
     refine ((disjoint_span_singleton' (by rintro rfl; simp at hvImpl)).2 fun hm => hvImpl ?_).symm.eq_bot
     obtain ⟨c, rfl⟩ := mem_span_singleton.1 hm
     simp [coordFunctional, e]
-  have hFinsuppLapplyIdentity_3 := finSuccEquivGtScalarColumnImage (v := e p 0) (by simp [coordFunctional, e])
+  have hFinsuppLapplyIdentity_3 := argumentInProof_177 (v := e p 0) (by simp [coordFunctional, e])
   have sup : ∀ {φ : FpDual p}, φ (e p 0) ≠ 0 →
       LinearMap.ker φ ⊓ coordSubspace p 2 ⊔ LinearMap.ker (coordFunctional p 1) ⊓ coordSubspace p 2 = coordSubspace p 2 := fun hφ => by
     rw [sup_comm]
@@ -163,7 +163,7 @@ theorem spanGtFinsuppSingle : SubfieldMatrixConditionElimTagData (fun d => lowOn
     exact matrixNonneg_7 T h hG ((span_singleton_le_iff_mem _ _).2 ⟨by simp [coordFunctional, e], m₀⟩) inf_le_right
   · rw [linearMapIdentity_3 T h hG e₀ s₀, linearMapIdentity_3 T h hG e₁ s₁]
     exact matrixIdentity_156 T h hG inf_le_right inf_le_right hSupIdentity_5
-  · rw [hBSupLeEq T h hG (line (add_mem m₀ m₁)) (line m₁) (finSuccEquivGtScalarColumnImage (by simp [coordFunctional, e])),
+  · rw [hBSupLeEq T h hG (line (add_mem m₀ m₁)) (line m₁) (argumentInProof_177 (by simp [coordFunctional, e])),
       hBSupLeEq T h hG (line m₀) (line m₁) hFinsuppLapplyIdentity_3, spanIdentity_32]
   · rw [linearMapIdentity_3 T h hG e₀ s₀, linearMapIdentity_3 T h hG e₁ s₁, linearMapIdentity_3 T h hG addIdentityZMod (d₀ := 2) fun i hi => by
       rw [LinearMap.add_apply, s₀ i hi, s₁ i hi, add_zero], onePointIdentity_11 T h hG inf_le_right inf_le_right,

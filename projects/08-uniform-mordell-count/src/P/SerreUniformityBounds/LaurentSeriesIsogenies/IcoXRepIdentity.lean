@@ -251,9 +251,9 @@ theorem icoXRepIdentity_3 {F : Type} [Field F] (W : WeierstrassCurve F) {p : ℕ
     rw [icoIffAddSubgroup hp hQ, icoIffAddSubgroup hp hP, hzmImpl]
   have hinj : ∀ R : W.toAffine.Point, addOrderOf R = p →
       Set.InjOn (· • R) (Finset.Ico 1 p : Set ℕ) := by
-    intro R hR k hk l hl existsDenCast
+    intro R hR k hk l hl argumentInProof_398
     rw [Finset.coe_Ico, Set.mem_Ico] at hk hl
-    exact nsmul_injOn_Iio_addOrderOf (x := R) (by rw [hR]; exact hk.2) (by rw [hR]; exact hl.2) existsDenCast
+    exact nsmul_injOn_Iio_addOrderOf (x := R) (by rw [hR]; exact hk.2) (by rw [hR]; exact hl.2) argumentInProof_398
   have hsum : ∀ g : W.toAffine.Point → F,
       ∑ k ∈ Finset.Ico 1 p, g (k • Q) = ∑ k ∈ Finset.Ico 1 p, g (k • P) := by
     intro g

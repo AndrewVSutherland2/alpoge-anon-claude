@@ -4,7 +4,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 tendstoAtTop)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 tendstoAtTop)
 
 private theorem finsuppEqProd_4 {ι : Type} {s n : ℕ} (hn : 0 < n) {p : ℕ} [Fact p.Prime]
     (x : ArithmeticCarrier ι Unit s → WittVectorSubfieldCarrier p) (hx : (x aevalIff_5).coeff 0 = 1) (b : ProjectiveVarietiesCondition (fun _ : ArithmeticCarrier ι Unit s => n)) (e : ℕ) :

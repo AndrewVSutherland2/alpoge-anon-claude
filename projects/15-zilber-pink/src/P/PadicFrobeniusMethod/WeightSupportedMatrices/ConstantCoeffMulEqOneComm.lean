@@ -19,7 +19,7 @@ theorem valueEqZero_836 {O R : Type} [CommRing O] [IsDomain O] [CharZero O] [Com
     (minpoly.IsIntegrallyClosed.degree_le_of_ne_zero (mt derivative_eq_zero.1 (minpoly.natDegree_pos h).ne') (i _ z))
 
 variable {D : Dt} {addSubgroupLam : D.BaseBaseIsAlgebraicYData} {s : submoduleInProof_7} {K : IntermediateField ℚ ℂ} {N : ℕ} {g : matrixInProof_3.DomIsDomainIsUnitSubringData addSubgroupLam s.s K N} {σ τ : Type} [Fintype σ]
-  [Fintype τ] {ψ : g.R →+* SubmoduleSystemMatrixCondition σ} {Y G : FlipCondition s.s.N (SubmoduleSystemMatrixCondition σ)} {W : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition σ)} {x : g.R →+* ℂ} {η : SubmoduleSystemMatrixCondition σ →+* SubmoduleSystemMatrixCondition τ} {Λ : ChevalleyGroups.LtImpl s.l}
+  [Fintype τ] {ψ : g.R →+* ComplexMvPowerSeries σ} {Y G : FlipCondition s.s.N (ComplexMvPowerSeries σ)} {W : MatrixMvPolynomialCondition s.s.N (ComplexMvPowerSeries σ)} {x : g.R →+* ℂ} {η : ComplexMvPowerSeries σ →+* ComplexMvPowerSeries τ} {Λ : ChevalleyGroups.LtImpl s.l}
 section
 variable {B B' : Type} [CommRing B] [CommRing B'] (j : ℂ →+* B) {q q' Y : FlipCondition s.s.N B} {Z W : MatrixMvPolynomialCondition s.s.N B}
 theorem toFunMapOne_6 (a : SubmoduleCondition s.H s.μ Λ Z) (f : B →+* B') : SubmoduleCondition s.H s.μ Λ (f ∘ Z) := fun i e => a i fun z => e ((congrArg f z).trans (map_zero f))
@@ -54,10 +54,10 @@ theorem oneLeValuation (a : DerivationSubmoduleDiagonalCondition s.H ⊤ G) (f :
   refine ⟨W, ⟨l, congrFun (zEqZero_11 (Z := constantCoeff ∘ W) (.id ℂ) (aevalIdentity_7 a _) f (toFunMapOne_6 l _) ?_)⟩, h⟩
   rw [← (valuationLtOne (s := s) C).expIdentity_6, ← Matrix.map_mul]; exact kerRange h _
 omit [Fintype σ] in
-theorem matrixSumIdentityEq_2 (δ : Derivation ℂ (SubmoduleSystemMatrixCondition σ) (SubmoduleSystemMatrixCondition σ)) (v : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition σ)) : (ad s.H.L _ v).map δ = ad s.H.L _ (δ ∘ v) :=
+theorem matrixSumIdentityEq_2 (δ : Derivation ℂ (ComplexMvPowerSeries σ) (ComplexMvPowerSeries σ)) (v : MatrixMvPolynomialCondition s.s.N (ComplexMvPowerSeries σ)) : (ad s.H.L _ v).map δ = ad s.H.L _ (δ ∘ v) :=
   Matrix.ext fun i j => by simp [sumIdentity_18, mul_comm]
 theorem isUnitIsUnitOne (y : Y.map constantCoeff = 1) (e : submoduleMvPowerSeries g (evalEqCons σ) ψ Y) : DerivationSubmoduleDiagonalCondition s.H ⊤ Y := by
-  refine ⟨⟨isUnitInProof_112 (y ▸ isUnit_one), LinearMap.congr_fun ((Pi.basisFun (SubmoduleSystemMatrixCondition σ) _).ext (f₁ := .mulLeft _ Y ∘ₗ matrixInProof_14 s.H.L _)
+  refine ⟨⟨isUnitInProof_112 (y ▸ isUnit_one), LinearMap.congr_fun ((Pi.basisFun (ComplexMvPowerSeries σ) _).ext (f₁ := .mulLeft _ Y ∘ₗ matrixInProof_14 s.H.L _)
     (f₂ := .mulRight _ Y ∘ₗ matrixInProof_14 s.H.L _ ∘ₗ Y.mulVecLin) fun i => ?_)⟩, fun _ _ _ => trivial⟩
   unfold submoduleMvPowerSeries at e
   generalize hω : (∑ j, evalEqCons σ (ψ (g.t j)) • fun c => ψ (g.A j c)) = ω at e
@@ -72,7 +72,7 @@ theorem isUnitIsUnitOne (y : Y.map constantCoeff = 1) (e : submoduleMvPowerSerie
     noncomm_ring
 variable (x ψ W) in
 def MatrixPderivGtNotAndCases : Prop := ((∀ r, constantCoeff (ψ r) = x r) ∧ ∀ a, ψ (g.o a) = C (x (g.o a))) ∧ (SubmoduleCondition s.H s.μ ⊤ W ∧ ∀ i, constantCoeff (W i) = 0) ∧
-  ∃ Y : FlipCondition s.s.N (SubmoduleSystemMatrixCondition σ), Y.map constantCoeff = 1 ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ (Y * ex s.H W) ∧ ∀ δ, submoduleMvPowerSeries g δ ψ Y
+  ∃ Y : FlipCondition s.s.N (ComplexMvPowerSeries σ), Y.map constantCoeff = 1 ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ (Y * ex s.H W) ∧ ∀ δ, submoduleMvPowerSeries g δ ψ Y
 theorem MatrixPderivGtNotAndCases.map (h : MatrixPderivGtNotAndCases ψ W x) (l : ConstantCoeffRingHomCondition η) : MatrixPderivGtNotAndCases (η.comp ψ) (η ∘ W) x := by
   obtain ⟨a, b, Y, y, f, e⟩ := h
   refine ⟨⟨fun r => (l.2 _).trans (a.1 r), fun c => (congrArg η (a.2 c)).trans (l.1 _)⟩, ⟨toFunMapOne_6 b.1 η, fun i => (l.2 _).trans (b.2 i)⟩,
@@ -128,7 +128,7 @@ theorem aevalIdentity_23 (h : ∀ a, x (g.o a) = (a : K)) (w : SubmoduleConditio
   exact n ((congrArg η (q k)).trans (r k))
 
 variable {y : MatrixMvPolynomialCondition D.n ℝ} {E : frameInProof s D} {w : ℂ → MatrixMvPolynomialCondition D.n ℝ} {Z : MatrixMvPolynomialCondition s.s.N ℂ} {q : FlipCondition s.s.N ℂ}
-theorem constantCoeffEqAlgebraMap (memConnectedComponentInMem : MatrixLieCondition_2) (h : g.subringInProof_3 x y E) (a : DerivationSubmoduleDiagonalCondition s.H ⊤ q) (f : AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q) {ψ : g.R →+* SubmoduleSystemMatrixCondition Unit} {W} (F : MatrixPderivGtNotAndCases ψ W x)
+theorem constantCoeffEqAlgebraMap (memConnectedComponentInMem : MatrixLieCondition_2) (h : g.subringInProof_3 x y E) (a : DerivationSubmoduleDiagonalCondition s.H ⊤ q) (f : AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q) {ψ : g.R →+* ComplexMvPowerSeries Unit} {W} (F : MatrixPderivGtNotAndCases ψ W x)
     (l : SubmoduleCondition s.H s.μ Λ Z) (k : AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ (ex s.H (-fun i => X () * C (Z i)) * q.map C * ex s.H W)) (n : addSubgroupInProof s (q * E) Z w) (j) :
     SubringDerivationMvPowerSeriesData (fun z => SiegelModularVarieties.F.totalDegreeEqAeval (addSubgroupLam.θ 3) g.i (w z) j) (ψ (g.f j)) := by
   have e := nonsing_inv_mul _ (analyticAtGtDet a)
@@ -141,7 +141,7 @@ theorem constantCoeffEqAlgebraMap (memConnectedComponentInMem : MatrixLieConditi
     exact this⟩
   obtain ⟨b, c, Y, y, u, v⟩ := F
   have := mapDomainEqDegree C (aevalIdentity_7 a C) (kerRange f C) (fun i e => l i fun z => e (by rw [z, map_zero, mul_zero])) c.1 u k
-  rw [← evalIff_3 (analyticAtGtDet a), show (fun i => X () * C (Z i)) = (X () : SubmoduleSystemMatrixCondition Unit) • C ∘ Z from rfl, mulVec_smul, ringHomMapMulVecEq] at this
+  rw [← evalIff_3 (analyticAtGtDet a), show (fun i => X () * C (Z i)) = (X () : ComplexMvPowerSeries Unit) • C ∘ Z from rfl, mulVec_smul, ringHomMapMulVecEq] at this
   rw [toPIdentityMapMul D addSubgroupLam s K N g ψ ψ' _ (fun r => (b.1 r).trans (a1 r).symm) (fun r => (b.2 r).trans (a2 r).symm) ⟨Y, y, this, v (pderiv ())⟩ a3]
   exact a4Impl j
 theorem replaceMatrix_2 (memConnectedComponentInMem : MatrixLieCondition_2) : SubmoduleMatrixCondition_7 := fun D addSubgroupLam s K N g x y E Λ q c n δ h a f hk valueEqZero_14 e => by
@@ -159,13 +159,13 @@ theorem replaceMatrix_2 (memConnectedComponentInMem : MatrixLieCondition_2) : Su
       rw [← mul_one (c' * c), ← r, ← Matrix.mul_assoc, Matrix.mul_assoc c', ← e, ← Matrix.mul_assoc c']
       exact congrArg (· * S) ((congrArg (fun F : frameInProof s D => (F * matrixInProof_3.idealEqFinrank δ : frameInProof s D)) e'.symm).trans k)⟩
   let ε : _ ≃ Fin (matrixIdentity_10 s Λ) := Finite.equivFin {i // s.H.wt i ⬝ᵥ s.μ = -1 ∧ s.H.wt i ∈ Λ}
-  obtain ⟨Z, z, z0, z1Impl, z2Impl⟩ : ∃ Z : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition (Fin (matrixIdentity_10 s Λ))), SubmoduleCondition s.H s.μ Λ Z ∧ (∀ i, constantCoeff (Z i) = 0) ∧
+  obtain ⟨Z, z, z0, z1Impl, z2Impl⟩ : ∃ Z : MatrixMvPolynomialCondition s.s.N (ComplexMvPowerSeries (Fin (matrixIdentity_10 s Λ))), SubmoduleCondition s.H s.μ Λ Z ∧ (∀ i, constantCoeff (Z i) = 0) ∧
       (∀ k, Z (ε.symm k).1 = X k) ∧ ∀ v η, StarIdentityConstantCoeffCondition v η → ∃ V, SubmoduleCondition s.H s.μ Λ V ∧ η ∘ Z = fun i => X () * C (V i) :=
     ⟨fun i => if m : _ then X (ε ⟨i, m⟩) else 0, fun i n => by_contra fun m => n (dite_eq_right m), fun i => by
       dsimp only; split_ifs <;> simp, fun k => (dite_eq_left (ε.symm k).2).trans (congrArg X (ε.apply_symm_apply k)), fun v η l =>
       ⟨fun i => if m : _ then v (ε ⟨i, m⟩) else 0, fun i n => by_contra fun m => n (dite_eq_right m), funext fun i => by
         dsimp only [Function.comp_apply]; split_ifs <;> simp [l.2]⟩⟩
-  have cl := fun {Z : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition (Fin (matrixIdentity_10 s Λ)))} {q : FlipCondition s.s.N ℂ} (l : SubmoduleCondition s.H s.μ ⊤ (-Z)) (z : ∀ i, constantCoeff (Z i) = 0)
+  have cl := fun {Z : MatrixMvPolynomialCondition s.s.N (ComplexMvPowerSeries (Fin (matrixIdentity_10 s Λ)))} {q : FlipCondition s.s.N ℂ} (l : SubmoduleCondition s.H s.μ ⊤ (-Z)) (z : ∀ i, constantCoeff (Z i) = 0)
     (a : DerivationSubmoduleDiagonalCondition s.H ⊤ q) (f : AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q) => oneLeValuation (addMemIsUnitNonsingInvIff ((valuationLtOne C).submoduleIsUnitIffIsUnitDet l) (aevalIdentity_7 a C)) (by
       rwa [Matrix.map_mul, constantCoeffEqOne_4 fun i => by simp [z], one_mul])
   obtain ⟨W, w, k⟩ := cl (negNeZeroPowIdentity z) z0 a f

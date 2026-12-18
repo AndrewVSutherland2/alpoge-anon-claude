@@ -6,7 +6,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.Submodule
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -111,7 +111,7 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) y / 2 ∧
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) x % 2 ≠
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) y % 2 ↔ y = ν c x) :
-    SubmoduleSystem (fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
+    SumProductDefinableOn (fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
       (5 * 10 ^ 6 * card J * (card submoduleSubmonoidEnd + card Kg + σ + 1) ^ 3) fun x => (fun j => x (.inr j)) = fun j =>
       resultantIffRoots (inlCond_3 (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i))) (ν fun i => x (.inl i)) (j, false) +
         x (.inl (j, .inl (.inl false))) := by
@@ -128,7 +128,7 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
       fun o a r => o = if a = 1 then r else cond z.2 1 0
   have f2 := cardGtAIdentity hX condCardInjective hd (k := fun x z => centerInvariant (c x) z.1) (p := fun x z i => u x z (.inr i))
     (fun _ _ => .existsArithmeticAbelianHeights _) fun _ _ => .existsArithmeticAbelianHeights _
-  have f3Impl := submoduleSystemIdentity_17 hX (T := fun x => elimInr_60 (σ + 2) (d x)) (S := fun x z (i : Fin (σ + 1)) => u x z (.inr i.succ))
+  have f3Impl := sumProductDefinableOn_cycleOrientation hX (T := fun x => elimInr_60 (σ + 2) (d x)) (S := fun x z (i : Fin (σ + 1)) => u x z (.inr i.succ))
     (r := fun x z => u x z (.inl false)) (r' := fun x z => u x z (.inr 0)) (o := fun x z => u x z (.inl true))
     (by
       rintro z (k | i)
@@ -137,8 +137,8 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
     (fun x => inlCond_3 (d x) (π (c x))) fun x => ν (c x)
   have f4 : SubmoduleValCondition _ fun x : ι → F => adjoinEqTop (∀ j, x (.inl (.inr j)) = u x (j, false) (.inl true) + d x j (.inl false)) :=
     submoduleGt fun j => submoduleGt_2 (.existsArithmeticAbelianHeights _) (.existsArithmeticAbelianHeights _) (.existsArithmeticAbelianHeights _) fun o a r => o = a + r
-  refine (SubmoduleSystem.elim ((SubmoduleSystem.subringLinearMap (submoduleGt_3 f1 f2) fun _ _ => .rfl).depGt ((f3Impl.mono le_rfl (fun x h => ⟨?_, ?_⟩)
-    fun _ _ => .rfl).depGt (SubmoduleSystem.subringLinearMap f4 fun _ _ => .rfl)))
+  refine (SumProductDefinableOn.elim ((SumProductDefinableOn.subringLinearMap (submoduleGt_3 f1 f2) fun _ _ => .rfl).depGt ((f3Impl.mono le_rfl (fun x h => ⟨?_, ?_⟩)
+    fun _ _ => .rfl).depGt (SumProductDefinableOn.subringLinearMap f4 fun _ _ => .rfl)))
     (fun x t => t.2.elim (fun b => cond b (resultantIffRoots (inlCond_3 (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
       (ν fun i => x (.inl i)) t.1) (inlCond_2 (fun j k => x (.inl (j, .inl k))) t.1))
       (valuationLeOne (σ + 2) (aIdentity (fun z => normedFieldEqNorm (centerInvariant (fun i => x (.inl i)) z.1) * 2 ^ (σ + 2) + condCard z) t.1)))
@@ -171,15 +171,15 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
   rcases isEmpty_or_nonempty J with _ | _
   · exact ⟨0, submoduleInProof_40 oneGt fun x => by simp [funext_iff], fun c _ => ⟨fun i => isEmptyElim i, by simp⟩⟩
   choose π hπ using fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => fderivIdentity fun j k => c (j, .inl k)
-  choose ν hNeInProof_2 hLeAddLeftIdentity hPowIdentity_77 using fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => algebraMapIdentity_69 (fun j => normedFieldEqNorm (centerInvariant c j)) condCardInjective
+  choose ν argumentInProof_195 hLeAddLeftIdentity hPowIdentity_77 using fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => algebraMapIdentity_69 (fun j => normedFieldEqNorm (centerInvariant c j)) condCardInjective
     (W := 2 ^ (σ + 2)) (fun z => (condCardLtCard z).trans (logBound hJImpl).1) fun i j => by
       have := cardStrictBound_3 i
       simp only [condCard, cond]; omega
   have vandermondeEqProd : SubmoduleValCondition _ fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => adjoinEqTop (rangeRenaming fun j k => c (j, .inl k)) :=
     submoduleInProof_40 (submoduleGt_5 (submoduleInProof_126 (Kv := Empty) le_rfl hJImpl le_rfl) fun p => (p.1, p.2.map id Empty.elim)) fun c => by
       simp [PrImpl]
-  have inlGt := SubmoduleSystem.disjointUnionImpl (g := fun c j => resultantIffRoots (inlCond_3 (fun j k => c (j, .inl k)) (π c)) (ν c) (j, false) +
-    c (j, .inl (.inl false))) vandermondeEqProd ((inlEqInlCond hJImpl π ν hNeInProof_2).mono le_rfl (fun _ h => hπ _ h) fun _ _ => .rfl)
+  have inlGt := SumProductDefinableOn.disjointUnionImpl (g := fun c j => resultantIffRoots (inlCond_3 (fun j k => c (j, .inl k)) (π c)) (ν c) (j, false) +
+    c (j, .inl (.inl false))) vandermondeEqProd ((inlEqInlCond hJImpl π ν argumentInProof_195).mono le_rfl (fun _ h => hπ _ h) fun _ _ => .rfl)
   refine ⟨_, submoduleInProof_198 inlGt ?_, fun c hc => ?_⟩
   · have := Fintype.card_pos (α := J)
     simp only [Fintype.card_empty]
@@ -191,7 +191,7 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
     nlinarith
   have m1 := elimInrInlCond (logBound hJImpl).2 (hπ c hc)
   have prodEqMul := succGt_3 (w := σ + 1) (fun z => kIdentity ((aIdentityLeCard _ z).trans_lt
-    (by simpa [mul_comm] using (logBound hJImpl).1))) (hNeInProof_2 c)
+    (by simpa [mul_comm] using (logBound hJImpl).1))) (argumentInProof_195 c)
   have fl := addIdentity_253 m1.xIdentity_14 m1.evalIffFilter prodEqMul.xIdentity_14 prodEqMul.evalIffFilter
   simp only [ite_eq_left hc]
   refine ⟨fun i j m => ?_, fun γ ρ v => ?_⟩
@@ -212,4 +212,4 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
     · exact ⟨h.1, by rw [← h.2, h.1.2.1, add_sub_cancel_right]⟩
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

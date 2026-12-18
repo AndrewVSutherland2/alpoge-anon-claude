@@ -20,14 +20,14 @@ structure DenEqvCondition (β : Fin (existsFderivContDiff D) → MatrixMvPolynom
   isHomogeneousIdentity : ∀ M k f, D.subringInProof_4 M k f → D.subringInProof_4 (M * q) k fun y => δ y ^ k * f (aevalIff_2 α y)
 variable {α : FlipCondition D.n ℚ} {q : ℕ} {δ : MatrixMvPolynomialCondition D.n ℝ → ℂ}
 theorem existsDetNatAbs (ja : AlgebraicCoordinates.CharZeroMvPolynomialCondition_3) (a : D.subsemiringDep D α) {N : ℕ} (n : ∀ i k, (α i k).den ∣ N) (p : 0 < N) :
-    ∃ δ, DenEqvCondition β α (N ^ 2 * (isKillingDistinct D.L ℤ).det.natAbs) δ := by
+    ∃ δ, DenEqvCondition β α (N ^ 2 * (killingMatrix D.L ℤ).det.natAbs) δ := by
   obtain ⟨-, h, J, j1Impl, j2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := ja D D α N β β a n p c.bs c.bs
   exact ⟨_, ⟨fun y m => ⟨j1Impl y m, a.2.2.2 y m⟩, j2Impl, fun f h => (hValuationSubringGtPowerSeries f h).1⟩, fun s h y m => Eq.trans (congrArg (derivMemW _)
     (funext fun j => funext ((hValuationSubringGtPowerSeries _ (h j)).2 y m))) (consDet (J y) (s (aevalIff_2 α y)) fun j k => pderivEqTotalDegree D (β k) (s · j) (aevalIff_2 α y)),
       fun M k f h => mul_assoc M _ _ ▸ hPowerSeriesGt M k f h⟩
 omit c in
-theorem detPos_2 : 0 < (isKillingDistinct D.L ℤ).det.natAbs := Int.natAbs_pos.2 fun e => L.detNeZero (R := ℝ) D.mem
-  ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [e, Int.cast_zero]))
+theorem detPos_2 : 0 < (killingMatrix D.L ℤ).det.natAbs := Int.natAbs_pos.2 fun e => L.detNeZero (R := ℝ) D.mem
+  ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [e, Int.cast_zero]))
 theorem aevalIffGt_3 (ja : AlgebraicCoordinates.CharZeroMvPolynomialCondition_3) (a : D.subsemiringDep D α) (h : DenEqvCondition β α q δ) (p : 0 < w) (ho : ∀ i, D.OpensDifferentiableAtToMulData (η · i))
     (im : ∀ y ∈ D.X, ∃ I, W.pderivDivisibility D β (fun x => η x ∘ I) y ≠ 0)
     (b : ∀ M j f, 0 < M → D.subringInProof_4 M (w * j) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖η y‖ ^ j) :

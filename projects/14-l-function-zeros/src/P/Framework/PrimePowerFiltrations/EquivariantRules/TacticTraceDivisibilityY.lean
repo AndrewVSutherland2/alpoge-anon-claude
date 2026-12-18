@@ -73,7 +73,7 @@ theorem bothInProof [Fintype Γ] {E E' : MixedSampleSpace → Γ} (h : IsUniform
     SameLaw E E' := fun c => (h.2 c).trans (h'.2 c).symm
 theorem eqOrNeIndep {A : MixedSampleSpace → Γ} {B : MixedSampleSpace → Δ} {E : MixedSampleSpace → Θ} (h : Indep B A)
     (hE : IsDeterminedBy E A) : ConditionallyIndependent A (pairVariables B E) E := by
-  have hNormLeMul : Loc E := h.2.1.rootSharpMordellConjecture hE
+  have hNormLeMul : Loc E := h.2.1.of_isDeterminedBy hE
   refine ⟨h.2.1, h.1.evalEqZero hNormLeMul, hNormLeMul, fun c ⟨b, e'⟩ e => ?_⟩
   by_cases he : e' = e
   · rw [he]
@@ -101,7 +101,7 @@ theorem existsSubmoduleZMod [Fintype Γ] {A : MixedSampleSpace → Δ} {B : Mixe
   obtain ⟨I₀, hI₀⟩ := h₀.1
   have hc : Indep E₀ fun _ : MixedSampleSpace => () :=
     indepInProof hI₀ (I' := ∅) (fun _ _ _ => rfl) (Finset.disjoint_empty_right _)
-  obtain ⟨E, U, hU, hE, -, hle, hf⟩ := disjointBound (h.1.rootSharpMordellConjecture hV) h₀ hc I
+  obtain ⟨E, U, hU, hE, -, hle, hf⟩ := disjointBound (h.1.of_isDeterminedBy hV) h₀ hc I
   have hAB : Indep (submoduleSize U) (pairVariables A B) :=
     indepInProof (ExportDependsOnTheory.dependsOnSubmoduleSize U) hI hU.symm
   refine ⟨E, hE, (hAB.elimInProof h).1.mono (fun ω ω' e => ?_) (submoduleInjectiveSubmodule B), hle⟩

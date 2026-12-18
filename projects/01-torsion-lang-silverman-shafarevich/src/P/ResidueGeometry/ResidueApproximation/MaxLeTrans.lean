@@ -61,7 +61,7 @@ end CoeffCondition
 
 theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : ℝ} (h : d.NumberFieldAlgebraMapCondition C) {n m b c : ℕ} {C₁ J t : ℝ} (hn : 1 ≤ n)
     (aevalEqZero : n ≤ m) (modelInProof_8 : 10 ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : (108 * n + 72) * (n + 1) + m + 10 ≤ b) (hc : 530 + 224 * n ≤ c)
-    (hT : 10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ t) (finsuppSingle_53 : t ^ (b * c) ≤ J) (differentiableOnEqExp : Real.log J ≤ t) :
+    (hT : 10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ t) (finsuppSingle_53 : t ^ (b * c) ≤ J) (argumentInProof_397 : Real.log J ≤ t) :
     Arithmetic.ScaleRegime.resLog d (fun p _ _ _ 𝒥 => PrimePowerModules.LamSubmoduleCondition (p := p) 𝒥) n 10 C₁ b
       (max (b * c) (10 * ((n + 4) * 10 + 21))) J t := by
   let K : subringInProof := ⟨m, b - 1, c, t, by omega, by omega⟩
@@ -81,7 +81,7 @@ theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : �
         _ ≤ t ^ (b - 1) * t / 2 := by gcongr; linarith
         _ = t ^ b / 2 := by rw [← pow_succ, Nat.sub_add_cancel (by omega)]
         _ ≤ l := hl
-    refine ⟨hT, hpowImpl, ?_, differentiableOnEqExp⟩
+    refine ⟨hT, hpowImpl, ?_, argumentInProof_397⟩
     calc l ^ c ≤ (t ^ b) ^ c := pow_le_pow_left₀ (le_trans (by positivity) hpowImpl) hl' c
       _ ≤ J := by rwa [← pow_mul]
   have H := fun l hl hl' => all ⟨J, l⟩ (ok l hl hl')
@@ -126,11 +126,11 @@ theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : �
     exact this.trans (by simp only [Arithmetic.ScaleRegime.erImpl, e_t]; linarith)
 
 theorem maxLeTrans_3 : MaxLogCondition_2 := by
-  intro A d h n J t hn hT hJImpl differentiableOnEqExp
+  intro A d h n J t hn hT hJImpl argumentInProof_397
   have m₁ : n ≤ maxInProof_2 2000 n := le_trans (le_max_left n 10) (le_max_left _ _)
   have m₂ : 2000 ≤ maxInProof_2 2000 n := le_max_right _ _
   have H := resLogGt num zero succ small d h (C₁ := 2) (b := maxInProof_24 n) (c := maxInProof_23 n) hn m₁ (by omega)
-    (by exact_mod_cast (show 2 ≤ maxInProof_2 2000 n by omega)) (by exact_mod_cast m₂) le_rfl le_rfl hT hJImpl differentiableOnEqExp
+    (by exact_mod_cast (show 2 ≤ maxInProof_2 2000 n by omega)) (by exact_mod_cast m₂) le_rfl le_rfl hT hJImpl argumentInProof_397
   have e : 10 * ((n + 4) * 10 + 21) ≤ maxInProof_24 n * maxInProof_23 n :=
     le_trans (by unfold maxInProof_23; omega) (Nat.mul_le_mul_right _ (show 2 ≤ maxInProof_24 n by unfold maxInProof_24; omega))
   rwa [max_eq_left e] at H

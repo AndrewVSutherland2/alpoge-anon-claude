@@ -40,7 +40,7 @@ private theorem tendstoGtLog_30 {u : ℕ → ℕ} {p q : ℕ → ℝ} {d p₀ q�
 private theorem lamNonneg_5 : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ (S.lam i : ℝ) ^ 2 * R.J i :=
   S.lamBound_22.mono fun _ h => mul_nonneg (sq_nonneg _) (zero_le_one.trans h.2)
 
-private theorem tendstoBound_26 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v)) {x z x' z' : S.X} {y w y' w'}
+private theorem tendstoBound_26 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (castNatSeq v)) {x z x' z' : S.X} {y w y' w'}
     (hy : S.InlCondition y x.1) (hw : S.InlCondition w z.1) (hy' : S.InlCondition y' x'.1) (hw' : S.InlCondition w' z'.1) :
     ∃ f : ℕ → ℝ, Tendsto f (R.U : Filter ℕ) (𝓝 ((valuationSubringInProof.fin v).depth R * (dist x x' * idealEqLog z + idealEqLog x' * dist z z'))) ∧
       ∀ᶠ i in (R.U : Filter ℕ), S.A.mvPolynomialInProof_4 (v i) (y i) (w i) / ((S.lam i : ℝ) ^ 2 * R.J i) -
@@ -52,7 +52,7 @@ private theorem tendstoBound_26 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition
   rw [← sub_div, ← add_div, ← mul_add]
   exact div_le_div_of_nonneg_right (ArithmeticGaussianGeometry.mvPolynomialLeLog_2 _ _ _ _ _) hi
 
-private theorem tendstoBound_29 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v)) {x z : S.X} {y w}
+private theorem tendstoBound_29 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (castNatSeq v)) {x z : S.X} {y w}
     (hy : S.InlCondition y x.1) (hw : S.InlCondition w z.1) :
     ∃ f : ℕ → ℝ, Tendsto f (R.U : Filter ℕ) (𝓝 ((valuationSubringInProof.fin v).depth R * (idealEqLog x * idealEqLog z))) ∧
       ∀ᶠ i in (R.U : Filter ℕ), |S.A.mvPolynomialInProof_4 (v i) (y i) (w i) / ((S.lam i : ℝ) ^ 2 * R.J i)| ≤ f i := by
@@ -61,7 +61,7 @@ private theorem tendstoBound_29 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition
   rw [abs_div, abs_of_nonneg hi]
   exact div_le_div_of_nonneg_right (ArithmeticGaussianGeometry.mvPolynomialLeLog_4 _ _ _) hi
 
-private theorem tendstoGtMvPolynomial_4 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v)) {x z : S.X} {y w}
+private theorem tendstoGtMvPolynomial_4 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (castNatSeq v)) {x z : S.X} {y w}
     (hy : S.InlCondition y x.1) (hw : S.InlCondition w z.1) :
     Tendsto (fun i => S.A.mvPolynomialInProof_4 (v i) (y i) (w i) / ((S.lam i : ℝ) ^ 2 * R.J i)) (R.U : Filter ℕ)
       (𝓝 (ultralimit R.U fun i => S.A.mvPolynomialInProof_4 (v i) (y i) (w i) / ((S.lam i : ℝ) ^ 2 * R.J i))) := by
@@ -69,7 +69,7 @@ private theorem tendstoGtMvPolynomial_4 {v : ℕ → ℕ} (hvImpl : R.FilterExpC
   refine tendstoTendstoGt R.U (C := (valuationSubringInProof.fin v).depth R * (idealEqLog x * idealEqLog z) + 1) ?_
   filter_upwards [le, lim.eventually_lt_const (lt_add_one _)] with i h₁ h₂ using h₁.trans h₂.le
 
-theorem tendstoGtMvPolynomial_2 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v)) {x z : S.X} {y y'} (h : S.InlCondition y x.1) (h' : S.InlCondition y' z.1) :
+theorem tendstoGtMvPolynomial_2 {v : ℕ → ℕ} (hvImpl : R.FilterExpCondition_2 (castNatSeq v)) {x z : S.X} {y y'} (h : S.InlCondition y x.1) (h' : S.InlCondition y' z.1) :
     Tendsto (fun i => S.A.mvPolynomialInProof_4 (v i) (y i) (y' i) / ((S.lam i : ℝ) ^ 2 * R.J i)) (R.U : Filter ℕ)
       (𝓝 (S.tendstoGtMvPolynomial v x z)) := by
   have lim := S.tendstoGtMvPolynomial_4 hvImpl h h'
@@ -94,7 +94,7 @@ private theorem valuationSubringIdentity_32 {u : ℕ → ℕ} (hu : (valuationSu
   rw [ArithmeticGaussianGeometry.logPadicValInt, padicValInt.of_nat, Nat.factorization_def _ ℓ.2]
 
 theorem valuationSubringIdentity_4 (v v' u : ℕ → ℕ) (r : ℕ) (y z : S.X) (e : ∀ i, v i = v' i * u i ^ r) (hu : (valuationSubringInProof.fin u).SubringLamCondition R)
-    (hd : (valuationSubringInProof.fin v').depth R = 0) (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v')) (h0 : ∀ᶠ i in (R.U : Filter ℕ), v' i ≠ 0) :
+    (hd : (valuationSubringInProof.fin v').depth R = 0) (hvImpl : R.FilterExpCondition_2 (castNatSeq v')) (h0 : ∀ᶠ i in (R.U : Filter ℕ), v' i ≠ 0) :
     S.tendstoGtMvPolynomial v y z = (valuationSubringInProof.fin u).depth R * (S.surjectiveIffValuation _).limUnderAtTop y ((S.surjectiveIffValuation (.fin u)).ν ((r : ℝ≥0) • z)) := by
   obtain ⟨w, hw, -, isOpenMemTarget, -⟩ := (S.inlConditionRep z).smul (r : ℝ≥0)
   have lim := S.tendstoGtMvPolynomial_2 hu.2.1 (z := (r : ℝ≥0) • z) (S.inlConditionRep y) hw
@@ -112,11 +112,11 @@ theorem valuationSubringIdentity_4 (v v' u : ℕ → ℕ) (r : ℕ) (y z : S.X) 
   rw [dist_comm, Real.dist_eq, ← sub_div, ← add_div, abs_div, abs_of_nonneg hi, e, Nat.cast_mul, Nat.cast_pow]
   exact div_le_div_of_nonneg_right
     (ArithmeticGaussianGeometry.mvPolynomialLog_2 (Int.natCast_ne_zero.2 hv') (Int.natCast_ne_zero.2 hu0) r _ _ _) hi
-theorem valueEqZero_252 (v) (y z : S.X) (hd : (valuationSubringInProof.fin v).depth R = 0) (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v)) : S.tendstoGtMvPolynomial v y z = 0 := by
+theorem valueEqZero_252 (v) (y z : S.X) (hd : (valuationSubringInProof.fin v).depth R = 0) (hvImpl : R.FilterExpCondition_2 (castNatSeq v)) : S.tendstoGtMvPolynomial v y z = 0 := by
   obtain ⟨f, lim, le⟩ := S.tendstoBound_29 hvImpl (S.inlConditionRep y) (S.inlConditionRep z)
   rw [hd, zero_mul] at lim
   exact subEqZeroAbsNonposIffGt (squeeze_zero_norm' le lim)
-theorem subLeValuationSubring (v) (y z y' z' : S.X) (hvImpl : R.FilterExpCondition_2 (coeffEqSupport v)) : S.tendstoGtMvPolynomial v y z - S.tendstoGtMvPolynomial v y' z' ≤
+theorem subLeValuationSubring (v) (y z y' z' : S.X) (hvImpl : R.FilterExpCondition_2 (castNatSeq v)) : S.tendstoGtMvPolynomial v y z - S.tendstoGtMvPolynomial v y' z' ≤
     (valuationSubringInProof.fin v).depth R * (dist y y' * idealEqLog z + idealEqLog y' * dist z z') := by
   obtain ⟨f, lim, le⟩ := S.tendstoBound_26 hvImpl (S.inlConditionRep y) (S.inlConditionRep z) (S.inlConditionRep y') (S.inlConditionRep z')
   exact le_of_tendsto_of_tendsto ((S.tendstoGtMvPolynomial_2 hvImpl (S.inlConditionRep y) (S.inlConditionRep z)).sub
@@ -145,17 +145,17 @@ theorem valuationSubringEqOne : (valuationSubringInProof.inf (u₀ R)).SubringLa
       exact div_le_div_of_nonneg_right
         ((Real.log_le_iff_le_exp (by exact_mod_cast two_pos.trans_le two)).2 le) (by linarith)
   refine ⟨⟨ev.mono fun i hi => (logBound_481 hi).1, ⟨2, ev.mono fun i hi => ?_⟩, fun _ _ => depth ▸ one_pos⟩, depth⟩
-  rw [valuationSubringInProof.u, coeffEqSupport, Int.cast_natCast, Nat.abs_cast]
+  rw [valuationSubringInProof.u, castNatSeq, Int.cast_natCast, Nat.abs_cast]
   exact (logBound_481 hi).2.2.trans (Real.exp_le_exp.2 (by linarith))
 
-variable {a c : ℕ → ℕ} (hac : ∀ i, 0 < a i ∧ a i ≤ c i) (hc : R.FilterExpCondition_2 (coeffEqSupport c))
+variable {a c : ℕ → ℕ} (hac : ∀ i, 0 < a i ∧ a i ≤ c i) (hc : R.FilterExpCondition_2 (castNatSeq c))
 include hac hc
 omit hc in
 private theorem oneLeDivLe (i : ℕ) : (1 : ℚ) ≤ c i / a i :=
   (one_le_div (by exact_mod_cast (hac i).1)).2 (by exact_mod_cast (hac i).2)
 
 private theorem tendstoLeLog : Tendsto (fun i => Real.log (c i / a i) / R.J i) (R.U : Filter ℕ)
-    (𝓝 (R.logHeightLeFinrank_2 fun i => Real.log (c i / a i))) ∧ 0 ≤ R.logHeightLeFinrank_2 fun i => Real.log (c i / a i) := by
+    (𝓝 (R.scaledUltralimit fun i => Real.log (c i / a i))) ∧ 0 ≤ R.scaledUltralimit fun i => Real.log (c i / a i) := by
   have ev : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ Real.log (c i / a i) / R.J i ∧
       Real.log (c i / a i) / R.J i ≤ Real.log (c i) / R.J i := by
     filter_upwards [R.tendstoFilter.eventually_ge_atTop 0] with i hi
@@ -164,15 +164,15 @@ private theorem tendstoLeLog : Tendsto (fun i => Real.log (c i / a i) / R.J i) (
     exact ⟨div_nonneg (Real.log_nonneg one) hi, div_le_div_of_nonneg_right (Real.log_le_log (by linarith)
       (div_le_self (Nat.cast_nonneg _) (by exact_mod_cast (hac i).1))) hi⟩
   have lim : Tendsto (fun i => Real.log (c i / a i) / R.J i) (R.U : Filter ℕ)
-      (𝓝 (R.logHeightLeFinrank_2 fun i => Real.log (c i / a i))) := by
-    refine UltrafilterFilterAtTopUniformOnData.tendstoFilter_2 (C := R.logHeightLeFinrank_2 (fun i => Real.log (c i)) + 1) ?_
+      (𝓝 (R.scaledUltralimit fun i => Real.log (c i / a i))) := by
+    refine UltrafilterFilterAtTopUniformOnData.tendstoFilter_2 (C := R.scaledUltralimit (fun i => Real.log (c i)) + 1) ?_
     filter_upwards [ev, hc.filterGtLog.1.eventually_lt_const (lt_add_one _)] with i hi lt
     rw [abs_of_nonneg hi.1]
     exact hi.2.trans lt.le
   exact ⟨lim, ge_of_tendsto lim (ev.mono fun _ h => h.1)⟩
 
 private theorem tendstoGtLam_13 {u : ℕ → ℕ} {ξ : ℝ≥0} (hu : (valuationSubringInProof.inf u).SubringLamCondition R)
-    (hξ : R.logHeightLeFinrank_2 (fun i => Real.log (c i / a i)) = ξ * (valuationSubringInProof.inf u).depth R)
+    (hξ : R.scaledUltralimit (fun i => Real.log (c i / a i)) = ξ * (valuationSubringInProof.inf u).depth R)
     {x z : S.X} {y y'} {ρ ρ' : ℕ → ℕ} {e : ℝ} (h : S.InlCondition y x.1) (h' : S.InlCondition y' z.1)
     (hρ : ∀ᶠ i in (R.U : Filter ℕ), BinaryForms.IsIntegerStepWithin (y i) (ρ i) ∧ BinaryForms.IsIntegerStepWithin (y' i) (ρ' i) ∧ (ρ i : ℝ) ≤ e * S.lam i ∧
       (ρ' i : ℝ) ≤ e * S.lam i) :
@@ -194,11 +194,11 @@ theorem tendstoGtLam_15 {x z : S.X} {y y'} {ρ ρ' : ℕ → ℕ} {e : ℝ} (h :
       (ρ' i : ℝ) ≤ e * S.lam i) :
     Tendsto (fun i => S.d.logBound_16 (y i) (y' i) (ρ i) (ρ' i) (c i / a i) / ((S.lam i : ℝ) ^ 2 * R.J i))
       (R.U : Filter ℕ) (𝓝 (S.infLog a c x z)) := by
-  have lim := S.tendstoGtLam_13 hac hc (ξ := (R.logHeightLeFinrank_2 fun i => Real.log (c i / a i)).toNNReal) valuationSubringEqOne.1
+  have lim := S.tendstoGtLam_13 hac hc (ξ := (R.scaledUltralimit fun i => Real.log (c i / a i)).toNNReal) valuationSubringEqOne.1
     (by rw [valuationSubringEqOne.2, mul_one, Real.coe_toNNReal _ (tendstoLeLog hac hc).2]) h h' hρ
   rwa [valuationSubringEqOne.2, one_mul] at lim
 theorem valuationSubringIdentity_3 (u : ℕ → ℕ) (ξ : ℝ≥0) (y z : S.X) (hu : (valuationSubringInProof.inf u).SubringLamCondition R)
-    (hξ : R.logHeightLeFinrank_2 (fun i => Real.log (c i / a i)) = ξ * (valuationSubringInProof.inf u).depth R) :
+    (hξ : R.scaledUltralimit (fun i => Real.log (c i / a i)) = ξ * (valuationSubringInProof.inf u).depth R) :
     S.infLog a c y z = (valuationSubringInProof.inf u).depth R * (S.surjectiveIffValuation _).limUnderAtTop y ((S.surjectiveIffValuation (.inf u)).ν (ξ • z)) := by
   refine tendsto_nhds_unique ((S.bGt valuationSubringEqOne.1).tendstoGtAtTop_24 _ y z)
     ((((S.bGt hu).tendstoGtAtTop_24 ξ y z).const_mul _).congr fun A => ?_)

@@ -89,7 +89,7 @@ theorem polynomialMvPolynomial_5 : AlgebraicNumbersGenusCondition := by
     rfl
   have hfin : ∀ Q : valuationSubringInProof AlgebraicNumbers Ω, 0 ≤ Q.valuationIdentity t → 0 < Q.valuationIdentity (t - algebraMap AlgebraicNumbers Ω (Q.ev t)) := fun Q hQ =>
     (Q.valuationIdentityPos (htne _)).2 (Q.specMapIdentity ((Q.vAddIffValuation t).1 hQ))
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ (Q : valuationSubringInProof AlgebraicNumbers Ω) (b : AlgebraicNumbers), 2 ≤ Q.valuationIdentity (t - algebraMap AlgebraicNumbers Ω b) →
+  have argumentInProof_385 : ∀ (Q : valuationSubringInProof AlgebraicNumbers Ω) (b : AlgebraicNumbers), 2 ≤ Q.valuationIdentity (t - algebraMap AlgebraicNumbers Ω b) →
       b ∈ S ∧ Q.1 (isUnitComap.d s) = exp (Q.valuationIdentity (t - algebraMap AlgebraicNumbers Ω b) - 1) := by
     intro Q b hQ
     have hoverImpl : isUnitComap.Over Q b (Q.valuationIdentity (t - algebraMap AlgebraicNumbers Ω b)).toNat := by
@@ -150,7 +150,7 @@ theorem polynomialMvPolynomial_5 : AlgebraicNumbersGenusCondition := by
   have hValuationIdentityBound : ∀ (Q : valuationSubringInProof AlgebraicNumbers Ω) (b : AlgebraicNumbers), 2 ≤ Q.valuationIdentity (t - algebraMap AlgebraicNumbers Ω b) →
       b ∈ S ∧ x ≠ 0 ∧ Q.valuationIdentity x = -(Q.valuationIdentity (t - algebraMap AlgebraicNumbers Ω b) - 1) := by
     intro Q b hQ
-    obtain ⟨hb, hvImpl⟩ := isDedekindDomainHeightOneSpectrum_8 Q b hQ
+    obtain ⟨hb, hvImpl⟩ := argumentInProof_385 Q b hQ
     have hv1 : 1 < Q.1 (isUnitComap.d s) := by
       rw [hvImpl, ← WithZero.exp_zero, WithZero.exp_lt_exp]
       omega

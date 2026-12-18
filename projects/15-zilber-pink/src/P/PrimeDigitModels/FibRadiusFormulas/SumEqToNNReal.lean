@@ -33,14 +33,14 @@ theorem powEqSum_7 {γ : ℝ → ℝ≥0} (hγ : IsBoundedWeight p γ) {I : Set 
   obtain ⟨hDetIdentity_4, hByIdentity_65, -, -⟩ := OnePointConeTheory_2.matrixIdentity_330 B hγ hy s t
   have hAevalIdentity_19 : conePairing Y (setoidInProof B γ u) = 0 := OnePointConeTheory_2.matrixEqZero_12 B hγ ht logInProof_161 hLogHeightIdentity_2 hDetIdentity_4 hByIdentity_65
   obtain ⟨hBoundaryEqCanonicalHeights, hLocIdentity_10⟩ := OnePointConeTheory_2.matrixEqZero_28 B hγ u
-  have hSetoidIdentity_3 : RadialMetricAction.IdealIndRenameBindData (V B γ) (V' B γ) (δ • setoidInProof B γ u ⊞₂ Y) :=
+  have hSetoidIdentity_3 : RadialMetricAction.ConePairingsCancelAt (V B γ) (V' B γ) (δ • setoidInProof B γ u ⊞₂ Y) :=
     OnePointConeTheory_2.unfoldMatrixBound hV (OnePointConeTheory_2.monoFderiv (setoidInProof_7 B hγ hγ u).1 _) (invFunCard N s hV fun v hvImpl => ElimInrCondition_2.setoidInProof_7 hγ (hy v hvImpl))
   have hWV : conePairing (δ • setoidInProof B γ u ⊞₂ Y) (V B γ) = 0 := by
     have h1 := matrixBound (V B γ) (δ • setoidInProof B γ u) Y
     have h2 := matrixBound (V' B γ) (δ • setoidInProof B γ u) Y
     rw [matrixIdentity (V B γ) (δ • setoidInProof B γ u), matrixIdentity (V B γ) Y, matrixIdentity (V B γ) (_ ⊞₂ _), matrixIdentity_4, hBoundaryEqCanonicalHeights, hPowIdentity_50] at h1
     rw [matrixIdentity (V' B γ) (δ • setoidInProof B γ u), matrixIdentity (V' B γ) Y, matrixIdentity (V' B γ) (_ ⊞₂ _), matrixIdentity_4, hLocIdentity_10, hMatrixIdentity_249] at h2
-    unfold RadialMetricAction.IdealIndRenameBindData at hSetoidIdentity_3
+    unfold RadialMetricAction.ConePairingsCancelAt at hSetoidIdentity_3
     linarith
   have hNeInProof : ((0 : ZMod p) : OnePoint (ZMod p)) ≠ OnePoint.infty := OnePoint.coe_ne_infty 0
   have hVV : radius (V B γ) ^ 2 = 2 * ∫ μ, (γ μ * γ μ : ℝ) ∂B.m := by

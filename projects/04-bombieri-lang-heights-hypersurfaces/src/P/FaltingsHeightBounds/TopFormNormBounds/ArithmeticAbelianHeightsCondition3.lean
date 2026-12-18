@@ -72,7 +72,7 @@ def ArithmeticAbelianHeightsCondition_456 : Prop :=
 private theorem algebraMapInProof_120
     (hT : CharZeroPrimeCondition_11) (hm : CharZeroPrimeCondition_8)
     (hw : CharZeroPrimeCondition_7) : CharZeroPrimeCondition_13 := by
-  intro L' K' _ _ _ _ δ l hl F O isDiscreteValuationRingComap_4 henselianLocalRingComap hfin hδ hValuationEqBy_7 relfinrankInProof_2 D hDF differentiableOnEqExp x hx
+  intro L' K' _ _ _ _ δ l hl F O isDiscreteValuationRingComap_4 henselianLocalRingComap hfin hδ hValuationEqBy_7 relfinrankInProof_2 D hDF argumentInProof_397 x hx
   obtain ⟨N, _, _, _, _, valuationSubringInProof_120, SubmoduleNontrivialCondition, T, k, M, appendInProof_8, hDN, onePointZMod_41, hHenselianLocalRing_4, hM0Impl, hHenselianLocalRing_3, hMk, hk, hDE, hE⟩ :=
     hT L' K' δ l hl F O isDiscreteValuationRingComap_4 henselianLocalRingComap hfin hδ D hDF
   have hmem : ∀ z : K', algebraMap K' N z ∈ valuationSubringInProof_120 ↔ z ∈ O := by
@@ -87,7 +87,7 @@ private theorem algebraMapInProof_120
     rw [IsScalarTower.toAlgHom_apply] at hy0 ⊢
     have hz0Impl : z ≠ 0 := by rintro rfl; exact hy0 (map_zero _)
     rw [pow_zero, one_mul, hDN, ← map_inv₀, ← map_mul, hmem]
-    exact differentiableOnEqExp z hz hz0Impl
+    exact argumentInProof_397 z hz hz0Impl
   have hF := hE _ le_rfl
   have primeFactorsInProof_6 := hm L' N l 0 hl _ T valuationSubringInProof_120 onePointZMod_41 hF.1 hF.2 hHenselianLocalRing_4 hGLeLamIdentity hByIdentity_821 SubmoduleNontrivialCondition (hDE _ le_rfl) (hDE T onePointZMod_41)
     hbase

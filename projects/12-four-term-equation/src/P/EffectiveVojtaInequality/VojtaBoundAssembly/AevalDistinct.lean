@@ -192,7 +192,7 @@ theorem hcardAeval : LiftCardConditionCondition_3 := by
   intro G G' hG g σ ν F _ _ _ _ _ ρ x v hcard hρ hT
   have hD : aeval x (matrixDependent ρ).det ≠ 0 := by rw [aevalEqMatrix_2]; exact hT.2.1
   rw [Fintype.card_sum] at hcard
-  have h1 : G g ≤ G^[99] g := by simpa using hG.1.powLeSize (i := 1) (j := 99) (b := g) (by norm_num) le_rfl
+  have h1 : G g ≤ G^[99] g := by simpa using hG.1.iterate_mono (i := 1) (j := 99) (b := g) (by norm_num) le_rfl
   have hB : 4 * g ^ 3 + 4 * g ^ 2 + 4 * g ≤ G' g := ((powBoundInProof_503 g).trans (hG.1.2 g)).trans (h1.trans (hG.2 g))
   have hh : Fintype.card ν * (2 * g + Fintype.card ν) ≤ 3 * g ^ 2 := by
     calc Fintype.card ν * (2 * g + Fintype.card ν) ≤ g * (3 * g) := Nat.mul_le_mul (by omega) (by omega)

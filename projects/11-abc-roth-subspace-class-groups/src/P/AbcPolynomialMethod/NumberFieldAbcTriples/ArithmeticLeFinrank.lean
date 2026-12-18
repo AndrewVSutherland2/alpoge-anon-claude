@@ -130,8 +130,8 @@ private theorem arithmeticLeLogFinrank_3 (hr : 2 ≤ r) (hR : R.PosMatrixSubData
   linarith [arithmeticBound_4 R.M₀ R.mulBoundInProof_121]
 
 private theorem arithmeticLeAbcStatement_2 (hr : 2 ≤ r) (hR : R.PosMatrixSubData X) :
-    Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.coeffGt) ≤ AbcStatement.ht X / r + 4 * logFinrank_3 F r ∧
-      Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.equivPerm_2) ≤ AbcStatement.ht X / r + 4 * logFinrank_3 F r := by
+    Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.aPowerBase) ≤ AbcStatement.ht X / r + 4 * logFinrank_3 F r ∧
+      Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.bPowerBase) ≤ AbcStatement.ht X / r + 4 * logFinrank_3 F r := by
   obtain ⟨hla, hlb, -⟩ := arithmeticLeAbcStatement_3 hr hR
   obtain ⟨hEvalEqBy, hFinrankEqTof_3, -⟩ := arithmeticLeLogFinrank_2 (F := F) hr
   have hr2Impl : (2 : ℝ) ≤ r := by exact_mod_cast hr
@@ -314,8 +314,8 @@ private theorem arithmeticLeFinrank_3 (hr : 2 ≤ r) (hR : R.PosMatrixSubData X)
   have isIntegralInProof_187 : AbcStatement.ht X ≤ finrank ℚ F * AbcStatement.ht X := le_mul_of_one_le_left hH hd
   have hFinrankEqBy_41 : 100 * (finrank ℚ F * logFinrank_3 F r) ≤ finrank ℚ F * AbcStatement.ht X := by
     linarith [mul_le_mul_of_nonneg_left hbig (by linarith : (0 : ℝ) ≤ finrank ℚ F)]
-  obtain ⟨lα, hCardIdentity_47⟩ : Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.coeffGt) ≤ AbcStatement.ht X + 4 * logFinrank_3 F r ∧
-      Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.equivPerm_2) ≤ AbcStatement.ht X + 4 * logFinrank_3 F r := by
+  obtain ⟨lα, hCardIdentity_47⟩ : Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.aPowerBase) ≤ AbcStatement.ht X + 4 * logFinrank_3 F r ∧
+      Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.bPowerBase) ≤ AbcStatement.ht X + 4 * logFinrank_3 F r := by
     have coeffCondition_100 : AbcStatement.ht X / r ≤ AbcStatement.ht X :=
       div_le_self hH (by exact_mod_cast (by omega : 1 ≤ r))
     obtain ⟨lα, hCardIdentity_47⟩ := arithmeticLeAbcStatement_2 hr hR
@@ -370,9 +370,9 @@ theorem arithmeticLeFinrank_2 {F : Type} [Field F] [NumberField F] (r : ℕ) (hr
       (∀ x ∈ ({Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl, Arithmetic.modularFormCard.LtImpl.a, Arithmetic.modularFormCard.LtImpl.b, Arithmetic.modularFormCard.LtImpl.c} :
           Set (Arithmetic.modularFormCard.LtImpl r)),
         Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R x) ≤ AbcStatement.ht X + arithmeticInProof_8 (finrank ℚ F) r * Arithmetic.modularFormCard.logDiscr F) ∧
-      (Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.coeffGt) ≤
+      (Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.aPowerBase) ≤
           AbcStatement.ht X / r + arithmeticInProof_8 (finrank ℚ F) r * Arithmetic.modularFormCard.logDiscr F ∧
-        Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.equivPerm_2) ≤
+        Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.bPowerBase) ≤
           AbcStatement.ht X / r + arithmeticInProof_8 (finrank ℚ F) r * Arithmetic.modularFormCard.logDiscr F) ∧
       Arithmetic.modularFormCard.varLocalHeight (totalDegreeMul R Arithmetic.modularFormCard.LtImpl.m) ≤ arithmeticInProof_8 (finrank ℚ F) r * Arithmetic.modularFormCard.logDiscr F := by
   rw [finrankEqLogFinrank] at hbig ⊢

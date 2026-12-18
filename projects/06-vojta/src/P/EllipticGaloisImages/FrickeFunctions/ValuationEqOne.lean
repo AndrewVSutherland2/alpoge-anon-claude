@@ -81,11 +81,11 @@ private lemma valuationIdentity_21 {p : ℕ} [Fact p.Prime] {w : HeightOneSpectr
   rw [hValuationEqOne_2, mul_zero] at h
   have hNeInProof : w.valuation L (algebraMap F L (6 * p : F)) ≠ 0 :=
     (Valuation.ne_zero_iff _).2 ((map_ne_zero _).2 hp0)
-  have differentiableOnEqExp : WithZero.log (w.valuation L (algebraMap F L (6 * p : F))) = 0 := by
+  have argumentInProof_397 : WithZero.log (w.valuation L (algebraMap F L (6 * p : F))) = 0 := by
     unfold vAdd at h
     omega
   have h1 : w.valuation L (algebraMap F L (6 * p : F)) = 1 := by
-    rw [← WithZero.exp_log hNeInProof, differentiableOnEqExp]
+    rw [← WithZero.exp_log hNeInProof, argumentInProof_397]
     rfl
   rw [map_mul, map_ofNat, map_natCast, map_mul] at h1
   have hn : ∀ n : ℕ, w.valuation L (n : L) ≤ 1 := fun n => by
@@ -132,7 +132,7 @@ private lemma xRepEqPeriodPair {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) {p : 
   have hrel := congrArg (fun t => ι (algebraMap F L t)) W.c_relation
   simp only [map_mul, map_sub, map_pow, map_ofNat] at hrel
   have hD : ι (algebraMap F L W.Δ) ≠ 0 := (map_ne_zero ι).2 ((map_ne_zero _).2 hΔ)
-  have hValueNeZero_15 : periodPair_5 P.τ = Λ.ω₂ ^ 12 * ι (algebraMap F L W.Δ) := by
+  have argumentInProof_429 : periodPair_5 P.τ = Λ.ω₂ ^ 12 * ι (algebraMap F L W.Δ) := by
     rw [periodPair_5, periodPair_6, periodPair_8, hG₂, hOneBound_47, hg₂, hg₃]
     linear_combination (-Λ.ω₂ ^ 12 / 1728) * hrel
   have hX : ∀ c : Fin 2 → ZMod p, c ≠ 0 →
@@ -144,7 +144,7 @@ private lemma xRepEqPeriodPair {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) {p : 
     congr 1
     rw [hτ]
     field_simp
-  rw [periodPair_9, hX a ha, hX b hb, hValueNeZero_15, map_div₀, map_pow, map_pow, map_sub]
+  rw [periodPair_9, hX a ha, hX b hb, argumentInProof_429, map_div₀, map_pow, map_pow, map_sub]
   field_simp
   ring
 

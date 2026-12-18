@@ -192,8 +192,8 @@ theorem hspanEqZeroOrPos : ArithmeticAbelianHeightsCondition_73 := by
   set D := γ.toBlocks₂₂.map (Int.cast : ℤ → ℂ) with hD
   set d₁ : Fin g → ℂ := fun i => (((γ.toBlocks₂₁ * γ.toBlocks₂₂ᵀ) i i : ℤ) : ℂ) / 2 with hd₁
   set d₂ : Fin g → ℂ := fun i => (((γ.toBlocks₁₁ * γ.toBlocks₁₂ᵀ) i i : ℤ) : ℂ) / 2 with hd₂
-  choose k l existsDenCast using fun c => toBlocksGt γ hMPos hM c
-  simp only [← hA, ← hB, ← hC, ← hD, ← hd₁, ← hd₂] at existsDenCast
+  choose k l argumentInProof_398 using fun c => toBlocksGt γ hMPos hM c
+  simp only [← hA, ← hB, ← hC, ← hD, ← hd₁, ← hd₂] at argumentInProof_398
   let π := equivOfBijective_7 hγ hMPos
   let K : CharZeroDerivationRankGermData g M → ℂ := fun c =>
     (D *ᵥ arithmeticAbelianHeights_12 M c.1 - C *ᵥ arithmeticAbelianHeights_12 M c.2) ⬝ᵥ
@@ -214,7 +214,7 @@ theorem hspanEqZeroOrPos : ArithmeticAbelianHeightsCondition_73 := by
     simp only [K]
     rw [hX, hY, arithmeticAbelianHeightsGt_2 c.1, arithmeticAbelianHeightsGt_2 c.2, arithmeticAbelianHeightsGt_2 (π c).1, hd₂]
     exact expEqOne_42 hMPos _ _ _ _ _ _ _
-  obtain ⟨hT, hAlgebraMapEqBy_10, absoluteValueInProof_13, hPMemSubmoduleDep, hPQ, hNsImpl⟩ := siegelEqMatrix hact hγ hτ
+  obtain ⟨hT, hAlgebraMapEqBy_10, absoluteValueInProof_13, hPMemSubmoduleDep, hPQ, hNsImpl⟩ := siegel_action_and_invTranspose_eq hact hγ hτ
   obtain ⟨s, hs0, hs⟩ := expIdentity_34 hact hspanImpl hnz hγ hτ
   simp only [matrixInProof_244, ← hA, ← hB, ← hC, ← hD, ← hd₁, ← hd₂] at absoluteValueInProof_13 hPMemSubmoduleDep hPQ hNsImpl hs hAlgebraMapEqBy_10
   set P := (matrixInProof_79 γ τ)⁻¹ᵀ with hP
@@ -244,7 +244,7 @@ theorem hspanEqZeroOrPos : ArithmeticAbelianHeightsCondition_73 := by
     intro w; rw [mul_comm]; exact hs w
   have hgen := addEqExp hτ.1 hT.1 hNsImpl d₁ d₂ s hs'
     (arithmeticAbelianHeights_12 M c.1) (arithmeticAbelianHeights_12 M c.2) _ _ z hx hy
-  obtain ⟨h1, h2⟩ := existsDenCast c
+  obtain ⟨h1, h2⟩ := argumentInProof_398 c
   rw [← h1, ← h2, expIdentity_28, expIdentity_30] at hgen
   rw [expIdentity_22, expIdentity_22,
     show π c = inlInrMatrix γ hMPos c from rfl]

@@ -5,7 +5,7 @@ public import P.GaloisReductionEstimates.CoordinateRenamings.ResidueGaussianGeom
 import P.Framework.GaussianModelRealization.PartitionPaths.ElimInr
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
-export _root_.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData (cardLeMul subIdentityBackEq)
+export _root_.ArithmeticProofFramework.ResidueGeometry.RenamedBlock (ofFinset subIdentityBackEq)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry
 export _root_.ArithmeticProofFramework.ResidueGeometry (leAntisymmSetoidBoundEq entropyFiltration_pair_and_orthogonal_of_indep FpDual IsSupportedBelow IsPolarToInvariants RenamingDisjointCondition)
@@ -59,7 +59,7 @@ theorem submoduleSizeIdentity_11 [W.IsDense] {Γ : Type} {Z : MixedSampleSpace �
     (submoduleMatrixRenamingZIdentity (hIdealIdentity.mono (Finset.coe_subset.2 Finset.subset_union_right))).comapBound.symm
 
 theorem oneSmulEq {g : mixedRenamingGroup} {I : Finset MixedAlphabetIndex} (hg : Renaming g.1 I) : g • negCoordinateFiltration W I = negCoordinateFiltration W I :=
-  (FamElimInrDepNilData.subIdentityBackEq (B := ⟨g, I⟩) (B' := FamElimInrDepNilData.cardLeMul I) hg.valuationBoundIdentity.2).trans (one_smul _ _)
+  (RenamedBlock.subIdentityBackEq (B := ⟨g, I⟩) (B' := RenamedBlock.ofFinset I) hg.valuationBoundIdentity.2).trans (one_smul _ _)
 
 variable (ι : ℕ ↪ ℕ)
 

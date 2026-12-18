@@ -20,7 +20,7 @@ def expInl (M : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ) (e : ℕ) (m : Fin g ⊕ 
       Ω *ᵥ fun j => (M : ℂ) * m (Sum.inl j))) -
     2 * Real.pi * I * ((fun j => (M : ℂ) * m (Sum.inl j)) ⬝ᵥ z)))
 
-def MatrixSiegelCondition_183 : Prop :=
+def PeriodicRatioLinearFactor : Prop :=
   ∀ (g M : ℕ), 0 < M → 8 ∣ M → ∀ Ω : Matrix (Fin g) (Fin g) ℂ, SiegelImpl Ω →
     ∀ G H : (Fin g → ℂ) → ℂ, Differentiable ℂ G → Differentiable ℂ H → (∃ z, H z ≠ 0) →
     (∀ (m : Fin g ⊕ Fin g → ℤ) (z : Fin g → ℂ),
@@ -31,7 +31,7 @@ def MatrixSiegelCondition_183 : Prop :=
       (∀ m z, B (z + matrixFromCols_5 M Ω m) = exp (α m + β m ⬝ᵥ z) * B z) ∧
       ∀ z, G z * B z = H z * A z
 
-def MatrixSiegelCondition_165 : Prop :=
+def LinearFactorToThetaFactor : Prop :=
   ∀ (g M : ℕ), 0 < M → 8 ∣ M → ∀ Ω : Matrix (Fin g) (Fin g) ℂ, SiegelImpl Ω →
     ∀ (α : (Fin g ⊕ Fin g → ℤ) → ℂ) (β : (Fin g ⊕ Fin g → ℤ) → Fin g → ℂ)
       (B : (Fin g → ℂ) → ℂ), Differentiable ℂ B → (∃ z, B z ≠ 0) →
@@ -39,7 +39,7 @@ def MatrixSiegelCondition_165 : Prop :=
     ∃ (e : ℕ) (S : (Fin g → ℂ) → ℂ), Differentiable ℂ S ∧ (∃ z, S z ≠ 0) ∧
       ∀ m z, S (z + matrixFromCols_5 M Ω m) * exp (α m + β m ⬝ᵥ z) = expInl M Ω e m z * S z
 
-def MatrixSiegelCondition_164 : Prop :=
+def ThetaOfOrderIsPolynomial : Prop :=
   ∀ (g M : ℕ), 0 < M → 8 ∣ M → ∀ Ω : Matrix (Fin g) (Fin g) ℂ, SiegelImpl Ω →
     ∀ (e : ℕ) (F : (Fin g → ℂ) → ℂ), Differentiable ℂ F →
     (∀ m z, F (z + matrixFromCols_5 M Ω m) = expInl M Ω e m z * F z) →
@@ -47,6 +47,6 @@ def MatrixSiegelCondition_164 : Prop :=
       ∀ z, F z = eval (fun c => expInProof_2 M Ω z c) P
 
 def ArithmeticAbelianHeightsCondition_304 : Prop :=
-  MatrixSiegelCondition_183 → MatrixSiegelCondition_165 → MatrixSiegelCondition_164 → MatrixSiegelCondition_161
+  PeriodicRatioLinearFactor → LinearFactorToThetaFactor → ThetaOfOrderIsPolynomial → PeriodicRatioIsThetaRatio
 
 end Arithmetic.AbelianHeights

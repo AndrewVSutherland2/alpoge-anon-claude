@@ -17,7 +17,7 @@ theorem valuePos_90 (v : Fin 3) : 0 < la v := Real.sqrt_pos.2 (coeffGtPos v)
 
 theorem powEqCoeffGt (v : Fin 3) : la v ^ 2 = coeffGt v * A v := Real.sq_sqrt (coeffGtPos v).le
 
-theorem detIdentity_18 : det = 4 / 125 := by norm_num [det, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]
+theorem detIdentity_18 : det = 4 / 125 := by norm_num [det, formConstCoeff, matrixInProof_123, formCrossCoeff]
 
 theorem detPos : 0 < det := by rw [detIdentity_18]; norm_num
 
@@ -27,17 +27,17 @@ theorem intermediateFieldIdentity_4 : det = ∏ v, A v := by
   rw [Fin.prod_univ_three, detIdentity_18]; norm_num [A]
 
 theorem coeffGtIdentity_8 {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) : FInProof t t = coeffGt v * A v := by
-  fin_cases v <;> simp [mulEqZero] at h <;> subst h <;> norm_num [FInProof, coeffGt, A, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]
+  fin_cases v <;> simp [mulEqZero] at h <;> subst h <;> norm_num [FInProof, coeffGt, A, formConstCoeff, matrixInProof_123, formCrossCoeff]
 
-theorem coeffGtIdentity_7 : artinLSeriesFilter_4 = coeffGt 2 * A 2 := by norm_num [artinLSeriesFilter_4, coeffGt, A]
+theorem coeffGtIdentity_7 : formCrossCoeff = coeffGt 2 * A 2 := by norm_num [formCrossCoeff, coeffGt, A]
 
-theorem succPosEqMatrix : succPos 0 = C ((artinLSeriesFilter_5 + matrixInProof_123 * (-1)) / la 0) + C ((matrixInProof_123 + artinLSeriesFilter_4 * (-1)) / la 0) * X := by
+theorem succPosEqMatrix : succPos 0 = C ((formConstCoeff + matrixInProof_123 * (-1)) / la 0) + C ((matrixInProof_123 + formCrossCoeff * (-1)) / la 0) * X := by
   simp [succPos, mulEqZero]
 
-theorem succPosEqMatrix_2 : succPos 1 = C ((artinLSeriesFilter_5 + matrixInProof_123 * (-2)) / la 1) + C ((matrixInProof_123 + artinLSeriesFilter_4 * (-2)) / la 1) * X := by
+theorem succPosEqMatrix_2 : succPos 1 = C ((formConstCoeff + matrixInProof_123 * (-2)) / la 1) + C ((matrixInProof_123 + formCrossCoeff * (-2)) / la 1) * X := by
   simp [succPos, mulEqZero]
 
-theorem succPosEqAdd : succPos 2 = C (matrixInProof_123 / la 2) + C (artinLSeriesFilter_4 / la 2) * X := by
+theorem succPosEqAdd : succPos 2 = C (matrixInProof_123 / la 2) + C (formCrossCoeff / la 2) * X := by
   simp [succPos, mulEqZero]
 
 theorem sqrtIdentity_24 : primrecGtUnpair_3 0 = C (Real.sqrt det / la 0) * (X - C (-1)) := by
@@ -74,17 +74,17 @@ theorem succPosIdentity (v : Fin 3) (σ τ : ℝ) :
     rw [succPosEqMatrix, sqrtIdentity_24]
     simp only [eval_add, eval_mul, eval_C, eval_X, eval_sub]
     refine bEqAdd_2 (valuePos_90 0).ne' (powEqCoeffGt 0) sqrtEqDet ?_
-    rw [detIdentity_18]; norm_num [FInProof, coeffGt, A, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]; ring
+    rw [detIdentity_18]; norm_num [FInProof, coeffGt, A, formConstCoeff, matrixInProof_123, formCrossCoeff]; ring
   · show FInProof σ τ = (succPos 1).eval σ * (succPos 1).eval τ + (primrecGtUnpair_3 1).eval σ * (primrecGtUnpair_3 1).eval τ
     rw [succPosEqMatrix_2, sqrtIdentity_18]
     simp only [eval_add, eval_mul, eval_C, eval_X, eval_sub]
     refine bEqAdd_2 (valuePos_90 1).ne' (powEqCoeffGt 1) sqrtEqDet ?_
-    rw [detIdentity_18]; norm_num [FInProof, coeffGt, A, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]; ring
+    rw [detIdentity_18]; norm_num [FInProof, coeffGt, A, formConstCoeff, matrixInProof_123, formCrossCoeff]; ring
   · show FInProof σ τ = (succPos 2).eval σ * (succPos 2).eval τ + (primrecGtUnpair_3 2).eval σ * (primrecGtUnpair_3 2).eval τ
     rw [succPosEqAdd, sqrtIdentity_7]
     simp only [eval_add, eval_mul, eval_C, eval_X]
     refine supCommSupInfAssocOfLeEq (valuePos_90 2).ne' (powEqCoeffGt 2) sqrtEqDet ?_
-    rw [detIdentity_18]; norm_num [FInProof, coeffGt, A, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]; ring
+    rw [detIdentity_18]; norm_num [FInProof, coeffGt, A, formConstCoeff, matrixInProof_123, formCrossCoeff]; ring
 
 theorem evalIdentity_269 {ℓ q α a b σ τ : ℝ} (hℓ : ℓ ≠ 0) (hq : ℓ ^ 2 = q) :
     α * ((a / ℓ + b / ℓ * σ) * (a / ℓ + b / ℓ * τ)) = α / q * ((a + b * σ) * (a + b * τ)) := by
@@ -96,7 +96,7 @@ theorem coeffGtIdentity_3 (σ τ : ℝ) : ∑ v, coeffGt v * ((succPos v).eval �
   simp only [eval_add, eval_mul, eval_C, eval_X]
   rw [evalIdentity_269 (valuePos_90 0).ne' (powEqCoeffGt 0), evalIdentity_269 (valuePos_90 1).ne' (powEqCoeffGt 1),
     evalIdentity_269 (valuePos_90 2).ne' (powEqCoeffGt 2)]
-  norm_num [FInProof, coeffGt, A, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]
+  norm_num [FInProof, coeffGt, A, formConstCoeff, matrixInProof_123, formCrossCoeff]
   ring
 
 end ArtinLSeries.Filter.ProdUnivThreeSumUnivThreeTheory

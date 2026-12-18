@@ -98,7 +98,7 @@ private theorem fieldIdentityEqFderiv (h : subringMvPolynomial Ω) (a : V (Fin g
     have e₂ := symIdentity_19 h.1 a (mvPolynomialEqAeval b)
     simp only [periodPair, aevalIdentity_4, id, mul_smul, e₁, ← tsum_mul_left, ← addEqMul_2]
     refine tsum_congr fun l => congrArg ex ?_
-    rw [szpiroConjectureEqRoot h.1 (a + mvPolynomialEqAeval b) fun i => l i, symIdentity_17 a (mvPolynomialEqAeval b)]
+    rw [dotProduct_mulVec_shift_eq h.1 (a + mvPolynomialEqAeval b) fun i => l i, symIdentity_17 a (mvPolynomialEqAeval b)]
     simp only [addIdentity_23, Prod.fst_add, addIdentity_68, two_smul, dotProduct_add, add_dotProduct, dotProduct_single,
       Pi.add_apply, e₂, ofRealIdentity]
     push_cast

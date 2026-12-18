@@ -15,7 +15,7 @@ theorem detLeCard {K L : Type} [Field K] [Field L] [Algebra K L] {E : Intermedia
     {a : L} (ha : a ∈ E) : (minpoly K a).natDegree ≤ Module.finrank K E := by
   have := minpoly.natDegree_le (A := K) (⟨a, ha⟩ : E)
   rwa [IntermediateField.minpoly_eq] at this
-theorem addBound_122 (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) : (X + 1) * X ≤ E 1 X := expIdentity_5 hX
+theorem addBound_122 (hX : SiegelOptimalBounds.IsLarge X) : (X + 1) * X ≤ E 1 X := expIdentity_5 hX
 theorem mulLeFinrank_2 (hT : IsTranscendenceBasis ℚ T) (i : Fin m) :
     asIdealEqP T (N * ξ i) ≤ Module.finrank (submoduleMatrix_5 T) (IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range ξ)) := by
   have := hT.isAlgebraic_field
@@ -23,7 +23,7 @@ theorem mulLeFinrank_2 (hT : IsTranscendenceBasis ℚ T) (i : Fin m) :
   have q := IntermediateField.subset_adjoin (submoduleMatrix_5 T) _ (Set.mem_range_self (f := ξ) i)
   generalize IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range ξ) = F at *
   exact detLeCard (K := submoduleMatrix_5 T) (E := F) (F.mul_mem (F.natCast_mem N) q)
-theorem subringInProof_399 (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (M : ModelInProof S X Z T ξ ev N) (i : Fin m) : subringInProof_5 T (N * ξ i) (E 1 X) :=
+theorem subringInProof_399 (hX : SiegelOptimalBounds.IsLarge X) (M : ModelInProof S X Z T ξ ev N) (i : Fin m) : subringInProof_5 T (N * ξ i) (E 1 X) :=
   subringInProof_5.mono (subringTotalDegree (T := T) (a := N * ξ i) (Y := X) M.basis (M.hs i) (le_trans (mulLeFinrank_2 M.basis i) M.rank)) (addBound_122 hX)
 theorem matrixIdentity_948 (M : ModelInProof S X Z T ξ ev N) (e : κ ≃ Fin m) (i : Fin r) : ∃ f : MvPolynomial κ ℤ, hMap_9.matrixInProof_9 f X ∧ aeval (fun i => ξ (e i)) f = T i :=
   let ⟨f, a, b⟩ := M.poly i
@@ -33,10 +33,10 @@ theorem addBound_669 {k c R : ℕ} (l : c ≤ R) (h : X ≤ E ((k + 7 + c + 2) *
   have := Nat.mul_le_mul (show k + 7 + c + 2 ≤ k + R + 9 by omega) l
   refine (stepIffWIdentityLe 1 h).trans ((addIdentity_3 _ _ _).trans_le (monotoneNatOfLeSuccXBoundLe ?_ _))
   rw [mul_add_one]; omega
-theorem aEqZero_34 {k : ℕ} (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (M : ModelInProof S X (E (k + 7) X) T ξ ev N) {i : ℕ} (l : i ≤ k + 5) (a : L)
+theorem aEqZero_34 {k : ℕ} (hX : SiegelOptimalBounds.IsLarge X) (M : ModelInProof S X (E (k + 7) X) T ξ ev N) {i : ℕ} (l : i ≤ k + 5) (a : L)
     (h : subringInProof_5 T a (E i (E 1 X))) : val ev a = 0 → a = 0 :=
   existsInjectiveTrdeg ((hX.E 1).E i) (indepInProof_23 M.indep (by rw [addIdentity_3, addIdentity_3]; exact monotoneNatOfLeSuccXBoundLe (by omega) _)) a h
-theorem existsMatrixMembershipMvPolynomial {s : κ → ℂ} {ξ : κ → L} (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (hT : IsTranscendenceBasis ℚ T) (inlInr_2 : 0 < N) (submoduleMatrix : N ≤ X) (r1 : r ≤ X)
+theorem existsMatrixMembershipMvPolynomial {s : κ → ℂ} {ξ : κ → L} (hX : SiegelOptimalBounds.IsLarge X) (hT : IsTranscendenceBasis ℚ T) (inlInr_2 : 0 < N) (submoduleMatrix : N ≤ X) (r1 : r ≤ X)
     (c : Fintype.card κ ≤ X) (int : ∀ i, subringInProof_5 T (N * ξ i) X) (mNePolynomial : ∀ i, ∃ f : MvPolynomial κ ℤ, hMap_9.matrixInProof_9 f X ∧ aeval ξ f = T i)
     (v : (fun i => val ev (ξ i)) = s) (g : ∀ a, subringInProof_5 T a Z → val ev a = 0 → a = 0)
     (g' : ∀ a, subringInProof_5 T a (E 1 (E 1 (E 1 (E 1 X)))) → val ev a = 0 → a = 0) : ∃ G pt, G.n = r ∧ FilterExpCondition_3 s G pt X Z := by
@@ -54,11 +54,11 @@ theorem existsMatrixMembershipMvPolynomial {s : κ → ℂ} {ξ : κ → L} (hX 
 
 theorem completionIdentity : OrderIntermediateFieldCondition := by
   intro κ _ s k R hR c
-  replace hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R := hR
+  replace hR : SiegelOptimalBounds.IsLarge R := hR
   obtain ⟨e⟩ : Nonempty (κ ≃ Fin (Fintype.card κ)) := ⟨Fintype.equivFin κ⟩
   obtain ⟨r, X, L, _, _, _, T, ξ, ev, N, zMod_10, hCompletionIdentityElim, IsAlgClosedIntegralCondition, M⟩ := subringLeModel _ (k + 7) (s ∘ e.symm) R hR
   have h₀ := hR.mono hCompletionIdentityElim
-  have b : 2 ^ X ≤ E 1 X := integralBoundEqMin h₀ (Le.pow (j := 97) .ackBound (.subInProof_2 le_rfl))
+  have b : 2 ^ X ≤ E 1 X := integralBoundEqMin h₀ (Le.pow (j := 97) .of_le_65536 (.subInProof_2 le_rfl))
   have l := hCompletionIdentityElim.trans (rBound 1 X)
   have SubPairwiseCondition : E 1 (E 1 (E 1 (E 1 (E 1 X)))) = E 4 (E 1 X) := by simp only [addIdentity_3]
   obtain ⟨G, pt, q, g⟩ := existsMatrixMembershipMvPolynomial (s := s) (ξ := fun i => ξ (e i)) (ev := ev) (h₀.E 1) M.basis M.pos (M.le.trans b) (zMod_10.trans (c.trans l))

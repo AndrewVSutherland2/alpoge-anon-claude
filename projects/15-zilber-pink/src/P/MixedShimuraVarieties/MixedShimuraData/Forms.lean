@@ -73,7 +73,7 @@ variable {n : ℕ} {D : Datum n} {μ₀ μ μ' : MatrixMvPolynomialCondition n �
 theorem singleIdentity_9 (x y : ℂ) : eeImpl (x + y) = eeImpl x * eeImpl y := by rw [eeImpl, mul_add, exp_add]; rfl
 theorem inrNeZero (x : ℂ) : eeImpl x ≠ 0 := exp_ne_zero _
 theorem normEqExp_7 (x : ℂ) : ‖eeImpl x‖ = Real.exp (-(2 * Real.pi * x.im)) := by simp [eeImpl, norm_exp]
-theorem addIdentity_387 (χ χ' : MatrixMvPolynomialCondition n ℚ) : ofRealIdentity_3 ℂ (χ + χ') = ofRealIdentity_3 ℂ χ + ofRealIdentity_3 ℂ χ' := funext fun _ => Rat.cast_add _ _
+theorem addIdentity_387 (χ χ' : MatrixMvPolynomialCondition n ℚ) : cast ℂ (χ + χ') = cast ℂ χ + cast ℂ χ' := funext fun _ => Rat.cast_add _ _
 section
 variable {R : Type} [Field R] [CharZero R] {s s' : MatrixMvPolynomialCondition n R}
 def isUnitIffEval (D : Datum n) (s : MatrixMvPolynomialCondition n R) : FlipCondition n R := 1 + ad D.L R s
@@ -102,13 +102,13 @@ theorem ofRealHomInProof {m : ℕ} {L : LieLattice m} {a : FlipCondition m ℝ} 
   rw [existsComapIdentityOfReal x, mulVec_add, mulVec_smul, addIdentity_2, addIdentity_2, matrixMapSmulEq, matrixMapSmulEq, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, e, e]
 theorem comapIdentityMembership {k : ℕ} {v : MatrixMvPolynomialCondition n ℝ} (h : v ∈ G D ℝ k) : comapIdentity v ∈ G D ℂ k := generalLinearGroupMembership ofRealHom h
 variable {a b : FlipCondition n ℝ} {s : MatrixMvPolynomialCondition n ℂ} {B B₀ : FrameMatrix D μ₀} {g : FlipCondition (complexDimension D μ₀) ℂ}
-theorem matrixEqS_4 (h : ArithmeticActionCondition_2 D μ₀ a) (u : s ∈ G D ℂ 2) : matrixInProof_12 a *ᵥ s = s := by
+theorem matrixEqS_4 (h : IsAut D μ₀ a) (u : s ∈ G D ℂ 2) : matrixInProof_12 a *ᵥ s = s := by
   rw [← (mulEqE u).2.2, mulVec_mulVec, ← binaryPolynomialIdentity ofRealHom]
   exact congrArg (· *ᵥ s) ((matrixIdentity_185 _ _).symm.trans (congrArg matrixInProof_12 (aEqB_2 fun v => by rw [← mulVec_mulVec, h.2.2.1 _ (prodEqMul v)])))
-theorem matrixIdentity_359 (h : ArithmeticActionCondition_2 D μ₀ a) (u : s ∈ G D ℂ 2) : matrixInProof_12 a * isUnitIffEval D s = isUnitIffEval D s * matrixInProof_12 a := by
+theorem matrixIdentity_359 (h : IsAut D μ₀ a) (u : s ∈ G D ℂ 2) : matrixInProof_12 a * isUnitIffEval D s = isUnitIffEval D s * matrixInProof_12 a := by
   rw [isUnitIffEval, mul_add, add_mul, ofRealHomInProof h.2.1, matrixEqS_4 h u, mul_one, one_mul]
-theorem matrixNeZero_32 (h : ArithmeticActionCondition_2 D μ₀ a) : (matrixInProof_12 a).det ≠ 0 := (ofRealHom.map_det a).symm.trans_ne (ofReal_ne_zero.2 h.1)
-theorem matrixMembership_23 (h : ArithmeticActionCondition_2 D μ₀ a) (u : μ ∈ hermitianDomain D μ₀) : matrixInProof_12 a *ᵥ μ ∈ hermitianDomain D μ₀ := h.2.2.2.le ⟨μ, u, rfl⟩
+theorem matrixNeZero_32 (h : IsAut D μ₀ a) : (matrixInProof_12 a).det ≠ 0 := (ofRealHom.map_det a).symm.trans_ne (ofReal_ne_zero.2 h.1)
+theorem matrixMembership_23 (h : IsAut D μ₀ a) (u : μ ∈ hermitianDomain D μ₀) : matrixInProof_12 a *ᵥ μ ∈ hermitianDomain D μ₀ := h.2.2.2.le ⟨μ, u, rfl⟩
 def valuationStrictBound (h : FlipCondition n ℂ) (B : FrameMatrix D μ₀) : FrameMatrix D μ₀ := (hᵀ * of B :)
 def lamBinEntropy (B : FrameMatrix D μ₀) (g : FlipCondition (complexDimension D μ₀) ℂ) : FrameMatrix D μ₀ := (of B * g :)
 def submonoidAbsoluteValue (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) : Set (FrameMatrix D μ₀) := {B | ∃ μ, IsFrame D μ₀ μ B}
@@ -124,10 +124,10 @@ theorem matrixMulAssoc_2 {h : FlipCondition n ℂ} (m : MvPolynomialIsHomogeneou
 theorem matrixMulAssoc_5 (d : g.det ≠ 0) (f : IsFrame D μ₀ μ B) : IsFrame D μ₀ μ (lamBinEntropy B g) :=
   ⟨f.1, show _ * (of B * g) = -(of B * g) by rw [← Matrix.mul_assoc, f.2.1, Matrix.neg_mul],
     (rank_mul_eq_left_of_isUnit_det g (of B) d.isUnit).trans f.2.2⟩
-theorem castInProof_14 (h : ArithmeticActionCondition_2 D μ₀ a) (f : IsFrame D μ₀ μ B) : ∃ μ', μ = matrixInProof_12 a *ᵥ μ' ∧ IsFrame D μ₀ μ' (valuationStrictBound (matrixInProof_12 a) B) := by
+theorem castInProof_14 (h : IsAut D μ₀ a) (f : IsFrame D μ₀ μ B) : ∃ μ', μ = matrixInProof_12 a *ᵥ μ' ∧ IsFrame D μ₀ μ' (valuationStrictBound (matrixInProof_12 a) B) := by
   obtain ⟨μ', u, rfl⟩ := h.2.2.2.ge f.1
   exact ⟨μ', rfl, matrixMulAssoc_2 (ofRealHomInProof h.2.1) (matrixNeZero_32 h) u f⟩
-theorem matrixMembership_17 (h : ArithmeticActionCondition_2 D μ₀ a) (f : B ∈ submonoidAbsoluteValue D μ₀) : valuationStrictBound (matrixInProof_12 a) B ∈ submonoidAbsoluteValue D μ₀ := let ⟨_, f⟩ := f; (castInProof_14 h f).imp fun _ u => u.2
+theorem matrixMembership_17 (h : IsAut D μ₀ a) (f : B ∈ submonoidAbsoluteValue D μ₀) : valuationStrictBound (matrixInProof_12 a) B ∈ submonoidAbsoluteValue D μ₀ := let ⟨_, f⟩ := f; (castInProof_14 h f).imp fun _ u => u.2
 theorem analyticAtGtMatrix (B : FrameMatrix D μ₀) (i j) : AnalyticAt ℂ (fun x : FrameMatrix D μ₀ => x i j) B :=
   analyticAt_pi_iff.1 (analyticAt_pi_iff.1 (analyticAt_id (𝕜 := ℂ) (z := B)) i) j
 theorem analyticAtGt_8 (h : FlipCondition n ℂ) (B : FrameMatrix D μ₀) : AnalyticAt ℂ (valuationStrictBound h) B := AnalyticAt.pi fun i => AnalyticAt.pi fun j =>
@@ -154,12 +154,12 @@ theorem mulLeAdd_9 (a b : FlipCondition n ℝ) : logHeightLeFinrank_2 (a * b) �
 structure mvPowerSeries_2 (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (k : ℕ) (χ : MatrixMvPolynomialCondition n ℚ) (f : FrameMatrix D μ₀ → ℂ) : Prop where
   holo : AnalyticOn ℂ f (submonoidAbsoluteValue D μ₀)
   wt : ∀ B ∈ submonoidAbsoluteValue D μ₀, ∀ g, g.det ≠ 0 → f (lamBinEntropy B g) * g.det ^ k = f B
-  index : ∀ s ∈ G D ℂ 2, ∀ B ∈ submonoidAbsoluteValue D μ₀, f (valuationStrictBound (isUnitIffEval D s) B) = eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s) * f B
+  index : ∀ s ∈ G D ℂ 2, ∀ B ∈ submonoidAbsoluteValue D μ₀, f (valuationStrictBound (isUnitIffEval D s) B) = eeImpl (cast ℂ χ ⬝ᵥ s) * f B
 variable {k k' : ℕ} {χ χ' : MatrixMvPolynomialCondition n ℚ} {f f' : FrameMatrix D μ₀ → ℂ} {Γ : Subgroup (memPts n)}
 theorem indexIsForm (h : FrameAnalyticOnDetBijOnData D μ₀ k χ f) : mvPowerSeries_2 D μ₀ k χ f := ⟨h.holo, fun B ⟨μ, u⟩ => h.wt μ B u, fun s v B ⟨μ, u⟩ => h.index s v μ B u⟩
 theorem indexBdd (h : IsForm D μ₀ Γ k χ f) : FrameAnalyticOnDetBijOnData D μ₀ k χ f :=
   ⟨h.holo, h.wt, h.index, fun μ B u => (h.bdd μ B u).imp fun _ v => ⟨0, fun a w => by simpa using v a w⟩⟩
-theorem mvPowerSeries_2.c (z : ℂ) : mvPowerSeries_2 D μ₀ 0 0 fun _ => z := ⟨analyticOn_const, fun _ _ _ _ => by simp, fun _ _ _ _ => by simp [ofRealIdentity_3, eeImpl, dotProduct]⟩
+theorem mvPowerSeries_2.c (z : ℂ) : mvPowerSeries_2 D μ₀ 0 0 fun _ => z := ⟨analyticOn_const, fun _ _ _ _ => by simp, fun _ _ _ _ => by simp [cast, eeImpl, dotProduct]⟩
 theorem mvPowerSeries_2.mul (h : mvPowerSeries_2 D μ₀ k χ f) (h' : mvPowerSeries_2 D μ₀ k' χ' f') : mvPowerSeries_2 D μ₀ (k + k') (χ + χ') (f * f') :=
   ⟨h.holo.mul h'.holo, fun B u g v => by rw [Pi.mul_apply, Pi.mul_apply, ← h.wt B u g v, ← h'.wt B u g v]; ring, fun s v B u => by
     rw [Pi.mul_apply, Pi.mul_apply, h.index s v B u, h'.index s v B u, addIdentity_387, add_dotProduct, singleIdentity_9]; ring⟩
@@ -179,14 +179,14 @@ theorem isForm_8 (h : IsForm D μ₀ Γ k χ f) (h' : IsForm D μ₀ Γ k χ f')
 def ValuationAlgebraMapCondition (D : Datum n) (χ χ' : MatrixMvPolynomialCondition n ℚ) : Prop := ∀ x ∈ D.u, χ ⬝ᵥ x = χ' ⬝ᵥ x
 theorem sMembership_4 (u : s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ))) : s ∈ G D ℂ 2 :=
   Submodule.span_le.2 (forall_mem_image.2 fun _ v => generalLinearGroupMembership (Rat.castHom ℂ) (D.low v)) u
-theorem dotProductSubmoduleEq (χ x : MatrixMvPolynomialCondition n ℚ) : ofRealIdentity_3 ℂ χ ⬝ᵥ ofRealIdentity_3 ℂ x = ((χ ⬝ᵥ x : ℚ) : ℂ) := by simp [ofRealIdentity_3, dotProduct]
-theorem ValuationAlgebraMapCondition.c (h : ValuationAlgebraMapCondition D χ χ') (u : s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ))) : ofRealIdentity_3 ℂ χ ⬝ᵥ s = ofRealIdentity_3 ℂ χ' ⬝ᵥ s :=
-  LinearMap.eqOn_span' (f := dotProductBilin ℂ ℂ (ofRealIdentity_3 ℂ χ)) (g := dotProductBilin ℂ ℂ (ofRealIdentity_3 ℂ χ'))
+theorem dotProductSubmoduleEq (χ x : MatrixMvPolynomialCondition n ℚ) : cast ℂ χ ⬝ᵥ cast ℂ x = ((χ ⬝ᵥ x : ℚ) : ℂ) := by simp [cast, dotProduct]
+theorem ValuationAlgebraMapCondition.c (h : ValuationAlgebraMapCondition D χ χ') (u : s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ))) : cast ℂ χ ⬝ᵥ s = cast ℂ χ' ⬝ᵥ s :=
+  LinearMap.eqOn_span' (f := dotProductBilin ℂ ℂ (cast ℂ χ)) (g := dotProductBilin ℂ ℂ (cast ℂ χ'))
     (forall_mem_image.2 fun x v => (dotProductSubmoduleEq χ x).trans ((congrArg _ (h x v)).trans (dotProductSubmoduleEq χ' x).symm)) u
 def toAffinePoint_9 (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (Γ : Subgroup (memPts n)) (k : ℕ) (χ : MatrixMvPolynomialCondition n ℚ) : Submodule ℂ (FrameMatrix D μ₀ → ℂ) :=
   Submodule.span ℂ {F | ∃ χ', IsForm D μ₀ Γ k χ' F ∧ ValuationAlgebraMapCondition D χ' χ}
 structure EncArrTopEncData (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) : Prop where
-  grp : ∀ a b, ArithmeticActionCondition_2 D μ₀ a → ArithmeticActionCondition_2 D μ₀ b → ArithmeticActionCondition_2 D μ₀ (a * b) ∧ ArithmeticActionCondition_2 D μ₀ a⁻¹
+  grp : ∀ a b, IsAut D μ₀ a → IsAut D μ₀ b → IsAut D μ₀ (a * b) ∧ IsAut D μ₀ a⁻¹
   complexInProof_5 : ∀ μ ∈ hermitianDomain D μ₀, ∀ s ∈ G D ℂ 2, isUnitIffEval D s *ᵥ μ ∈ hermitianDomain D μ₀
   ex : ∀ μ ∈ hermitianDomain D μ₀, ∃ B, IsFrame D μ₀ μ B
   two : ∀ μ B B', IsFrame D μ₀ μ B → IsFrame D μ₀ μ B' → ∃ g, g.det ≠ 0 ∧ B' = lamBinEntropy B g
@@ -194,7 +194,7 @@ variable (c : EncArrTopEncData D μ₀)
 include c
 theorem EncArrTopEncData.negMemMulVecMulVec (u : s ∈ G D ℂ 2) (f : IsFrame D μ₀ μ B) : IsFrame D μ₀ (isUnitIffEval D (-s) *ᵥ μ) (valuationStrictBound (isUnitIffEval D s) B) :=
   matrixMulAssoc_2 (addMulVecOneMulVec u) (detNeZero_10 u) (c.complexInProof_5 μ f.1 _ (neg_mem u)) (by rwa [mulVec_mulVec, normIdentityLeAntisymmEq u, one_mulVec])
-theorem EncArrTopEncData.subgroupEquiv_2 {s : MatrixMvPolynomialCondition n ℝ} (u : s ∈ G D ℝ 2) : ArithmeticActionCondition_2 D μ₀ (isUnitIffEval D s) := by
+theorem EncArrTopEncData.subgroupEquiv_2 {s : MatrixMvPolynomialCondition n ℝ} (u : s ∈ G D ℝ 2) : IsAut D μ₀ (isUnitIffEval D s) := by
   refine ⟨detNeZero_10 u, addMulVecOneMulVec u, fun t v => by rw [isUnitIffEval, add_mulVec, one_mulVec, valueEqZero_90 u v, add_zero], ?_⟩
   rw [show (isUnitIffEval D s).map ofReal = _ from matrixEqComapIdentity_2 s]
   exact Subset.antisymm (image_subset_iff.2 fun μ m => c.complexInProof_5 μ m _ (comapIdentityMembership u)) fun μ m =>
@@ -226,12 +226,12 @@ theorem EncArrTopEncData.formsImpl {F} (h : F ∈ toAffinePoint_9 D μ₀ Γ k �
       exact mul_eq_zero_of_left e _⟩
   exact ⟨_, ⟨k, s, f, fun χ u => ⟨(p χ u).1, fun χ' u' x v => ((p χ u).2 x v).trans ((p χ' u').2 x v).symm⟩, q⟩,
     fun μ B u => (q μ B u).trans (by rw [Finset.sum_apply])⟩
-theorem EncArrTopEncData.isGaloisLeFinrank (A : DimCondition D μ₀ Γ) {W} (h : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) W) : OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = W := by
+theorem EncArrTopEncData.isGaloisLeFinrank (A : Arithmetic D μ₀ Γ) {W} (h : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) W) : OptimalSubvarieties.hull (Eqv D Γ) W = W := by
   obtain ⟨T, t, rfl⟩ := h
   refine Subset.antisymm ?_ fun μ u => ⟨μ, u, 1, one_mem _, 0, zero_mem _, by
     rw [show (1 : memPts n).1.map _ = _ from idealIdentityEqOne, valueEqZero, add_zero, one_mul, one_mulVec]⟩
   rintro _ ⟨μ, u, γ, v, s, w, rfl⟩
-  have a : ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ γ) := A.1 γ v
+  have a : IsAut D μ₀ (idealIdentity ℝ γ) := A.1 γ v
   have m := c.complexInProof_5 μ u.1 s (sMembership_4 w)
   have m' := matrixMembership_23 a m
   rw [← mulVec_mulVec, show γ.1.map _ = _ from (idealIdentityIdentity_8 γ).symm]
@@ -243,24 +243,24 @@ theorem EncArrTopEncData.isGaloisLeFinrank (A : DimCondition D μ₀ Γ) {W} (h 
   refine (q _ B z).2 ?_
   obtain rfl | ⟨χ₁, o⟩ := σ.eq_empty_or_nonempty
   · rfl
-  rw [Finset.sum_congr rfl (g := fun χ => eeImpl (ofRealIdentity_3 ℂ χ₁ ⬝ᵥ s) * f χ B) fun χ o' => by
+  rw [Finset.sum_congr rfl (g := fun χ => eeImpl (cast ℂ χ₁ ⬝ᵥ s) * f χ B) fun χ o' => by
     rw [(indexIsForm (indexBdd (p χ o').1)).index s (sMembership_4 w) _ ⟨_, z1Impl⟩, ValuationAlgebraMapCondition.c ((p χ o').2 χ₁ o) w, idealIdentityIdentity_8]
     exact congrArg _ ((p χ o').1.inv γ v _ B z), ← Finset.mul_sum] at this
   exact (mul_eq_zero.1 this).resolve_left (inrNeZero _)
 omit c in
-theorem subNeZeroCastInjective (h : ∀ s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ)), eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s) = eeImpl (ofRealIdentity_3 ℂ χ' ⬝ᵥ s)) : ValuationAlgebraMapCondition D χ χ' :=
+theorem subNeZeroCastInjective (h : ∀ s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ)), eeImpl (cast ℂ χ ⬝ᵥ s) = eeImpl (cast ℂ χ' ⬝ᵥ s)) : ValuationAlgebraMapCondition D χ χ' :=
   fun x w => by_contra fun ne => by
     have d : ((χ ⬝ᵥ x : ℚ) : ℂ) - (χ' ⬝ᵥ x : ℚ) ≠ 0 := sub_ne_zero.2 (Rat.cast_injective.ne ne)
-    have := h ((2 * (((χ ⬝ᵥ x : ℚ) : ℂ) - (χ' ⬝ᵥ x : ℚ)))⁻¹ • ofRealIdentity_3 ℂ x) (Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, w, rfl⟩))
+    have := h ((2 * (((χ ⬝ᵥ x : ℚ) : ℂ) - (χ' ⬝ᵥ x : ℚ)))⁻¹ • cast ℂ x) (Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, w, rfl⟩))
     rw [dotProduct_smul, dotProduct_smul, dotProductSubmoduleEq, dotProductSubmoduleEq, eeImpl, eeImpl, ← div_eq_one_iff_eq (exp_ne_zero _), ← exp_sub, ← mul_sub,
       ← smul_sub, smul_eq_mul, mul_inv, inv_mul_cancel_right₀ d, show 2 * Real.pi * I * 2⁻¹ = Real.pi * I by ring, exp_pi_mul_I] at this
     norm_num at this
-theorem EncArrTopEncData.split {W : Set (MatrixMvPolynomialCondition n ℂ)} (w : W ⊆ hermitianDomain D μ₀) (e : OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = W) {σ : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ}
+theorem EncArrTopEncData.split {W : Set (MatrixMvPolynomialCondition n ℂ)} (w : W ⊆ hermitianDomain D μ₀) (e : OptimalSubvarieties.hull (Eqv D Γ) W = W) {σ : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ}
     (p : ∀ χ ∈ σ, IsForm D μ₀ Γ k χ (f χ)) (y : IsFrame D μ₀ μ B) (b2Impl : ∑ χ ∈ σ, f χ B ≠ 0)
     (b3Impl : ∀ μ ∈ W, ∀ B, IsFrame D μ₀ μ B → ∑ χ ∈ σ, f χ B = 0) : ∃ Φ ∈ MixedShimura.forms D μ₀ Γ, Φ μ ≠ 0 ∧ ∀ μ ∈ W, Φ μ = 0 := by
   classical
-  obtain ⟨ψ, hψ⟩ : ∃ ψ : MatrixMvPolynomialCondition n ℚ → Multiplicative (OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ))) →* ℂ, ∀ χ s, ψ χ s = eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s.toAdd.1) :=
-    ⟨fun χ => ⟨⟨fun s => eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s.toAdd.1), by simp [eeImpl]⟩, fun s t => by simp [singleIdentity_9]⟩, fun _ _ => rfl⟩
+  obtain ⟨ψ, hψ⟩ : ∃ ψ : MatrixMvPolynomialCondition n ℚ → Multiplicative (OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ))) →* ℂ, ∀ χ s, ψ χ s = eeImpl (cast ℂ χ ⬝ᵥ s.toAdd.1) :=
+    ⟨fun χ => ⟨⟨fun s => eeImpl (cast ℂ χ ⬝ᵥ s.toAdd.1), by simp [eeImpl]⟩, fun s t => by simp [singleIdentity_9]⟩, fun _ _ => rfl⟩
   have smImpl := fun φ : MatrixMvPolynomialCondition n ℚ → ℂ => Finset.sum_fiberwise_of_maps_to (fun χ o => Finset.mem_image_of_mem ψ o : ∀ χ ∈ σ, ψ χ ∈ σ.image ψ) φ
   rw [← smImpl] at b2Impl
   obtain ⟨j, o, ne⟩ := Finset.exists_ne_zero_of_sum_ne_zero b2Impl
@@ -281,8 +281,8 @@ theorem EncArrTopEncData.split {W : Set (MatrixMvPolynomialCondition n ℂ)} (w 
   refine Finset.sum_congr rfl fun χ v => ?_
   rw [← (Finset.mem_filter.1 v).2, mul_comm, hψ]
   exact ((p χ (Finset.mem_filter.1 v).1).index _ (sMembership_4 s.toAdd.2) _ _ y').symm
-theorem EncArrTopEncData.isIntegralInProof_9 (A : DimCondition D μ₀ Γ) (W) : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) W ↔
-    SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (MixedShimura.forms D.numberFieldEqOne μ₀ Γ) W ∧ OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = W := by
+theorem EncArrTopEncData.isIntegralInProof_9 (A : Arithmetic D μ₀ Γ) (W) : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) W ↔
+    SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (MixedShimura.forms D.numberFieldEqOne μ₀ Γ) W ∧ OptimalSubvarieties.hull (Eqv D Γ) W = W := by
   refine ⟨fun h => ⟨h.imp fun T t => ⟨fun F y => ?_, t.2⟩, c.isGaloisLeFinrank A h⟩, fun ⟨h, e⟩ => SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.closedIffMvPolynomial.2 ⟨(SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.closedIffMvPolynomial.1 h).1, fun μ u z => ?_⟩⟩
   · obtain ⟨k, σ, f, p, q⟩ := t.1 y
     exact ⟨k, σ, f, fun χ o => ⟨⟨(p χ o).1.1, (p χ o).1.2, (p χ o).1.3, (p χ o).1.4, (p χ o).1.5⟩, fun _ _ x v => by

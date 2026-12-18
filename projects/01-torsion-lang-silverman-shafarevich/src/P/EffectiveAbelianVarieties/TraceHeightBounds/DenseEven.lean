@@ -118,7 +118,7 @@ theorem denseEven : NumberFieldRingHomCondition := by
   intro K _ A σ g k N m X P N₀ expInProof_148 dense
   have hN : Even N := even_iff_two_dvd.2 (.trans (by decide) expInProof_148)
   choose z hz using fun j : ℕ => show ∃ z, X.valuationConditionIff.AevalIdentityCondition (j • P).xIdentity_2 z from
-    ChartsAndUniformization.OverSpecOpensData.existsRelativeInequalityAt ⟨X.valuationConditionIff.1, X.valuationConditionIff.2, X.valuationConditionIff.3, X.valuationConditionIff.4, X.valuationConditionIff.5, X.valuationConditionIff.6, X.valuationConditionIff.7,
+    ChartsAndUniformization.OverSpecOpensData.existsHasHomogeneousCoords ⟨X.valuationConditionIff.1, X.valuationConditionIff.2, X.valuationConditionIff.3, X.valuationConditionIff.4, X.valuationConditionIff.5, X.valuationConditionIff.6, X.valuationConditionIff.7,
       X.valuationConditionIff.8⟩ (j • P).xIdentity_2
   obtain ⟨L, _, _, _, _, Y, -, -, -, rfl⟩ := X.finrankEqForm N₀ (.trans (by decide) expInProof_148) le_rfl dense hz
   obtain ⟨o, -, -, -, hy, -⟩ := Y.evalEqZero_58 N₀ hN
@@ -132,12 +132,12 @@ theorem denseEven : NumberFieldRingHomCondition := by
   refine ⟨Y.z, hz, η + |C|, fun ε hε => ((hη ε hε).and (Filter.eventually_ge_atTop 1)).mono fun j ⟨bound, hj⟩ => ?_⟩
   have d : (0 : ℝ) < finrank ℚ K := Nat.cast_pos.2 finrank_pos
   have d' : (1 : ℝ) ≤ finrank K L := Nat.one_le_cast.2 finrank_pos
-  have towerImpl : logHeight (algebraMap K L ∘ Y.z j) = finrank K L * logHeight (Y.z j) := by
+  have argumentInProof_163 : logHeight (algebraMap K L ∘ Y.z j) = finrank K L * logHeight (Y.z j) := by
     have := ComputableAlgebraicNumbers.matrixInProof_38.logHeightIdentity (algebraMap K L) (Y.z j)
     rw [← finrank_mul_finrank ℚ K L, Nat.cast_mul, div_eq_div_iff (by positivity) d.ne'] at this
     exact mul_right_cancel₀ d.ne' (this.trans (by ring))
   have key := hC _ ⟨j, rfl⟩
-  rw [← hy, towerImpl] at key
+  rw [← hy, argumentInProof_163] at key
   have j₁ : (1 : ℝ) ≤ j ^ 2 := one_le_pow₀ (Nat.one_le_cast.2 hj)
   nlinarith [le_abs_self C, mul_le_mul_of_nonneg_left j₁ (abs_nonneg C),
     mul_le_mul_of_nonneg_right d' (logHeight_nonneg (Y.z j))]

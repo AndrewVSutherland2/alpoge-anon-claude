@@ -14,7 +14,7 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {s : BasisBranchData} {b : ℕ}
 
-theorem InfiniteGoodLinesPivotData.finrankLeNcard (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (Λ : Set (InfiniteGoodLinesPivotData s)) : Nat.card Λ ≤ jump G b := by
+theorem InfiniteGoodLinesPivotData.finrankLeNcard (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (Λ : Set (InfiniteGoodLinesPivotData s)) : Nat.card Λ ≤ jump G b := by
   have hs₀ : s.SizePolyCentreClassesData (G^[0] b) := hs
   have hD : Nat.card (Fin (branchInProof s.σ.g 4)) ≤ G^[6] b :=
     hG.cardLePow_4 (powBoundInProof_100 hG (i := 2) (hG.lamInProof_2 2 hs.model.genusImpl) (hG.subalgebraBound (i := 0) (by norm_num)))
@@ -42,7 +42,7 @@ theorem InfiniteGoodLinesPivotData.finrankLeNcard (hG : ValuationCondition G) (h
     exact InfiniteGoodLinesPivotData.ext h₁ h₂ h₃ h₄ h₅ h₆ h₇
   exact hG.xLeEffectiveForm (n := 28) (by norm_num) (hG.cardLePow_19 (· ∈ Λ) (hG.cardLePow_27 hinj hFieldsIdentity))
 
-theorem InfiniteGoodLinesPivotData.pivotJump (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (Λ : Set (InfiniteGoodLinesPivotData s)) {A : ℕ} (hA : A ≤ b)
+theorem InfiniteGoodLinesPivotData.pivotJump (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (Λ : Set (InfiniteGoodLinesPivotData s)) {A : ℕ} (hA : A ≤ b)
     (pivot : Fin (branchInProof s.σ.g 4)) : (InfiniteGoodLinesPivotData.cNePolynomial Λ A pivot).SizePolyCentreClassesData (jump G b) := by
   have hs₀ : s.SizePolyCentreClassesData (G^[0] b) := hs
   exact ⟨hG.xLeEffectiveForm (n := 0) (by norm_num) hA, fun f l =>
@@ -50,11 +50,11 @@ theorem InfiniteGoodLinesPivotData.pivotJump (hG : ValuationCondition G) (hs : s
 
 variable {R : ℕ}
 
-theorem ArithmeticCarrierCarrier_2.cardLeJump (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (τ : ArithmeticCarrierCarrier_2 s R) : Nat.card τ.2.1 ≤ jump G b :=
+theorem ArithmeticCarrierCarrier_2.cardLeJump (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (τ : ArithmeticCarrierCarrier_2 s R) : Nat.card τ.2.1 ≤ jump G b :=
   hG.xLeEffectiveForm (n := 1) (by norm_num)
     (hG.cardLePow_19 (· ∈ τ.2.1) (hG.cardBound_20 (i := 0) hs.model.valuationConditionIff hs.model.valuationConditionIff))
 
-theorem ArithmeticCarrierCarrier_2.imageLeCard (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hR : R ≤ b) (τ : ArithmeticCarrierCarrier_2 s R) :
+theorem ArithmeticCarrierCarrier_2.imageLeCard (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hR : R ≤ b) (τ : ArithmeticCarrierCarrier_2 s R) :
     Nat.card τ.2.2 ≤ jump G b := by
   have hs₀ : s.SizePolyCentreClassesData (G^[0] b) := hs
   have hr : Nat.card (Fin s.β.r) ≤ G^[0] b := hG.cardLePow_4 hs.branch.values
@@ -67,7 +67,7 @@ theorem ArithmeticCarrierCarrier_2.imageLeCard (hG : ValuationCondition G) (hs :
       hG.cardBound_20 (hG.cardLePow_43 (hs₀.cardLePow_35 hG)) (hG.cardBound_20 hPowIdentity_942 hPowIdentity_942)
   exact hG.xLeEffectiveForm (n := 6) (by norm_num) (hG.cardLePow_19 (· ∈ τ.2.2) hCardIdentity_161)
 
-theorem ArithmeticCarrierCarrier_2.pivotJump (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hR : R ≤ b) (τ : ArithmeticCarrierCarrier_2 s R) {A : ℕ} (hA : A ≤ b)
+theorem ArithmeticCarrierCarrier_2.pivotJump (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hR : R ≤ b) (τ : ArithmeticCarrierCarrier_2 s R) {A : ℕ} (hA : A ≤ b)
     {root : Fin s.β.r} (hτ : τ.ContinuousOnClosedBallCondition root) : (τ.cNePolynomial A root hτ).SizePolyCentreClassesData (jump G b) := by
   have hs₀ : s.SizePolyCentreClassesData (G^[0] b) := hs
   have onePointData : ∀ x : Fin (R + 1), (x : ℕ) ≤ jump G b := fun x =>

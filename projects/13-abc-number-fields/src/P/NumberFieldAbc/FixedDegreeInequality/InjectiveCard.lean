@@ -160,9 +160,9 @@ private theorem fEqZero_25 (key : V → ℕ) (hinj : Function.Injective key) (N 
   induction n with
   | zero =>
     intro f τ hf hb hσ
-    by_cases rEqZero : f = 0
-    · exact rEqZero
-    obtain ⟨b, hb0Impl⟩ := ne_zero_iff.mp rEqZero
+    by_cases argumentInProof_438 : f = 0
+    · exact argumentInProof_438
+    obtain ⟨b, hb0Impl⟩ := ne_zero_iff.mp argumentInProof_438
     have hAlgebraMapNeMapNeZero : b ∈ f.support := mem_support_iff.mpr hb0Impl
     exact base f τ (by simpa using hf) (by have := (hb b hAlgebraMapNeMapNeZero).1; omega) (fun b h => (hb b h).2) hσ
   | succ n ih =>
@@ -175,7 +175,7 @@ private theorem fEqZero_25 (key : V → ℕ) (hinj : Function.Injective key) (N 
       have := hex w
       omega
     obtain ⟨v, hvImpl⟩ := hex
-    by_contra rEqZero
+    by_contra argumentInProof_438
     set s : Set V := {w | key w < N + n} with hs
     have hvs : v ∉ s := by simp [hs, hvImpl]
     set k := f.support.sup (fun b => b v) with hLogHeight_12
@@ -209,7 +209,7 @@ private theorem fEqZero_25 (key : V → ℕ) (hinj : Function.Injective key) (N 
       exact (mem_support_iff.mp hb') (coeffEqZero_58 hP hvs h)
     have hNeInProof : lead f v k ≠ 0 := by
       have hsupp : f.support.Nonempty := by
-        rw [Finset.nonempty_iff_ne_empty, Ne, support_eq_empty]; exact rEqZero
+        rw [Finset.nonempty_iff_ne_empty, Ne, support_eq_empty]; exact argumentInProof_438
       obtain ⟨b0Impl, hb0Impl, hExistsMemEqSupHsupp⟩ := Finset.exists_mem_eq_sup _ hsupp (fun b => b v)
       intro h0
       have h1 := hidImpl (b0Impl.erase v) (Finsupp.erase_same)

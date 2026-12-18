@@ -84,7 +84,7 @@ theorem arithmeticInProof_94 : LiftHeightTransferCondition_4 := by
   obtain ⟨D', isLeftInProof_7, hSpanGtWithLp⟩ := dualCondition A κ' b t' hbasis
   have hres : ∀ a (x : A), ((D' a x : A) : X.K) = D a (x : X.K) :=
     expansionInProof_4 A X.K (A.val : A →+* X.K) κ' X.κ b t' D' D hbasis (fun _ hx => hx) ⟨isLeftInProof_7, hSpanGtWithLp⟩ hD
-  have differentiableOnEqExp : ∀ u : Fin b → A, ((matrixDet_2 D' u : A) : X.K) = matrixDet_2 D fun k => (u k : X.K) := by
+  have argumentInProof_397 : ∀ u : Fin b → A, ((matrixDet_2 D' u : A) : X.K) = matrixDet_2 D fun k => (u k : X.K) := by
     intro u
     unfold matrixDet_2
     rw [show ((Matrix.det (Matrix.of fun a i => D' a (u i) / u i) : A) : X.K) =
@@ -108,14 +108,14 @@ theorem arithmeticInProof_94 : LiftHeightTransferCondition_4 := by
     have h' : ((matrixDet_2 D' (ξ β) : A) : X.K) = 0 := by
       rw [show matrixDet_2 D' (ξ β) = 0 from h]
       rfl
-    rw [differentiableOnEqExp] at h'
+    rw [argumentInProof_397] at h'
     exact (Finset.mem_filter.1 β.2).2 h'
   filter_upwards [gate 𝒮 X' B ξ hξ ε hε] with i hi
   intro τ hτ
   let c : Option Nat.Primes → B := fun w => ⟨τ w, Finset.mem_filter.2 (hτ w)⟩
   have e1 : ∀ w, X'.ι (matrixDet_2 X'.D (ξ (c w))) = X.ι (matrixDet_2 D (τ w)) := fun w => by
     show X.ι ((matrixDet_2 D' (ξ (c w)) : A) : X.K) = _
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
   have e2 : ∀ w k, X'.ι (ξ (c w) k) = X.ι (τ w k) := fun _ _ => rfl
   have := hi c
   simp only [e1, e2] at this

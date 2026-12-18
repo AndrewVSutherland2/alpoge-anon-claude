@@ -261,7 +261,7 @@ theorem yMemR {K : Subfield ℂ} (R : Subalgebra K ℂ) {S : Set ℂ}
 theorem spec (enumInProof_2 : IsDomainFiniteTypeCondition) {r : ℕ} {b : Fin r → ℂ} (hb : AlgebraicIndependent ℚ b) {κ : Type} [Fintype κ] (x : κ → ℂ)
     (N : ℕ) (G : MvPolynomial κ ℂ) (hfin : FiniteDimensional (subfieldInProof b) (IntermediateField.adjoin (subfieldInProof b) (Set.range x)))
     (hN : Module.finrank (subfieldInProof b) (IntermediateField.adjoin (subfieldInProof b) (Set.range x)) ≤ N) (hG : ∀ m, G.coeff m ∈ AlgebraicNumbersImpl)
-    (hEvalNeZero : eval x G ≠ 0) : ∃ x' ∈ zeroLocus ℂ (idealMvPolynomial_5 AlgebraicNumbersImpl x), eval x' G ≠ 0 ∧ IntermediateFieldFiniteDimensional ⊥ N x' := by
+    (argumentInProof_412 : eval x G ≠ 0) : ∃ x' ∈ zeroLocus ℂ (idealMvPolynomial_5 AlgebraicNumbersImpl x), eval x' G ≠ 0 ∧ IntermediateFieldFiniteDimensional ⊥ N x' := by
   obtain ⟨n, w, Q, P, U, hn, hw, hQ, hAevalGtElim, hP, hU, hrel, honeImpl⟩ :=
     adjoinDistinct b x N hfin hN
   let R : Subalgebra AlgebraicNumbersImpl ℂ := Algebra.adjoin AlgebraicNumbersImpl (Set.range b ∪ Set.range x)
@@ -299,7 +299,7 @@ theorem spec (enumInProof_2 : IsDomainFiniteTypeCondition) {r : ℕ} {b : Fin r 
     intro h0
     have h1 := congrArg (fun y : R => (y : ℂ)) h0
     simp only [Subalgebra.coe_mul, ZeroMemClass.coe_zero, hvalImpl] at h1
-    exact mul_ne_zero hEvalNeZero hAevalGtElim h1
+    exact mul_ne_zero argumentInProof_412 hAevalGtElim h1
   obtain ⟨D, hD0, hD⟩ := enumInProof_2 (MvPolynomial (Fin r) AlgebraicNumbersImpl) R hinj _ hh
   obtain ⟨q, hq⟩ := evalNeZero_19 (map (algebraMap AlgebraicNumbersImpl ℂ) D)
     (by simpa using (MvPolynomial.map_injective _ (algebraMap AlgebraicNumbersImpl ℂ).injective).ne hD0)

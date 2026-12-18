@@ -173,12 +173,12 @@ theorem gcdIdealMembership : FinrankCondition_9 := by
     rw [add_div]
     have : s / r ≤ s / 2 := div_le_div_of_nonneg_left hs (by norm_num) hr2Impl
     linarith
-  have hCoeffGtEqBy : varLocalHeight (totalDegreeMul R LtImpl.coeffGt) ≤ H / r + 4 * T := by
+  have hCoeffGtEqBy : varLocalHeight (totalDegreeMul R LtImpl.aPowerBase) ≤ H / r + 4 * T := by
     show varLocalHeight R.α ≤ _
     have h1 : varLocalHeight R.a / r ≤ (H + 6 * T) / r := div_le_div_of_nonneg_right hla hr0
     have := xMemDetLog_2 (6 * T) (by linarith)
     linarith
-  have hEquivPermEqBy_4 : varLocalHeight (totalDegreeMul R LtImpl.equivPerm_2) ≤ H / r + 4 * T := by
+  have hEquivPermEqBy_4 : varLocalHeight (totalDegreeMul R LtImpl.bPowerBase) ≤ H / r + 4 * T := by
     show varLocalHeight R.β ≤ _
     have h1 : varLocalHeight (R.c - R.a) / r ≤ (H + 6 * T) / r := div_le_div_of_nonneg_right hlb hr0
     have := xMemDetLog_2 (6 * T) (by linarith)

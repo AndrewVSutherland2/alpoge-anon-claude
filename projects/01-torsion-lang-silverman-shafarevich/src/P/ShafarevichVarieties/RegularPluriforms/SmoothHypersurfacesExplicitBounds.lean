@@ -1,7 +1,7 @@
 import P.ShafarevichVarieties.RegularPluriforms.TopAdjoinMap
 import P.ShafarevichVarieties.RegularPluriforms.ComapApplyDual
 import P.ShafarevichVarieties.RegularPluriforms.InfinitePlaceCharZeroMap
-import P.ShafarevichVarieties.RegularPluriforms.StatementEqProofType
+import P.ShafarevichVarieties.RegularPluriforms.AgreeOfAgreeAtGeneric
 import P.ShafarevichVarieties.RegularPluriforms.CharZeroAlgebraMapMap
 import P.ShafarevichVarieties.RegularPluriforms.ValuationBoundClearMap
 import P.ShafarevichVarieties.RegularPluriforms.ProjectiveVarietiesMap
@@ -34,7 +34,7 @@ import P.ShafarevichVarieties.RegularPluriforms.TopMvPolynomialMap2
 import P.ShafarevichVarieties.RegularPluriforms.OneLeMulNeZeroIff
 import P.ShafarevichVarieties.RegularPluriforms.CardSubringMap
 import P.ShafarevichVarieties.FlatIntegralModels.TlMove
-import P.ShafarevichVarieties.RegularPluriforms.SmoothHypersurfacesSzpiro
+import P.ShafarevichVarieties.RegularPluriforms.BirationalSzpiroOfModelBound
 import P.ShafarevichVarieties.RegularPluriforms.GenHaveIMap
 import P.ShafarevichVarieties.RegularPluriforms.CardValuationSubringMap
 import P.ShafarevichVarieties.RegularPluriforms.ConeCondition2
@@ -45,7 +45,7 @@ import P.ShafarevichVarieties.RegularPluriforms.ConeCondition
 import P.ShafarevichVarieties.RegularPluriforms.BirationalCase
 import P.ShafarevichVarieties.HormanderL2Estimates.LogSmoothHypersurfaces
 import P.ShafarevichVarieties.RegularPluriforms.ResolveProjectiveVarieties
-import P.ShafarevichVarieties.RegularPluriforms.StatementEqProofType2
+import P.ShafarevichVarieties.RegularPluriforms.NormEqOfCompatibleCharts
 
 namespace ProjectiveVarieties.B
 
@@ -86,7 +86,7 @@ theorem domProjectiveVarieties : TangentTangentSmoothHypersurfaces where
   hMap_204 := aevalIdentityOneLeMap
   hMap_182 := cardSubringMap
   hMap_227 := logDetDerivationMap
-  szpiroConjectureSharpOverField := smoothHypersurfacesSzpiro
+  szpiro := birationalSzpiro_of_modelBound
   subgroupInProof_28 := genHaveIMap
   summandInProof_2 := cardValuationSubringMap
   dualInProof_9 := coneCondition_5

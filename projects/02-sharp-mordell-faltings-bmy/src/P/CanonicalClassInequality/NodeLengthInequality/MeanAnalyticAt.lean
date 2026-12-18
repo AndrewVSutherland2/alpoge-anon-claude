@@ -31,7 +31,7 @@ theorem meanAnalyticAt : PrimeConditionCondition_20 := by
     le_antisymm (hI.symm _ _ ▸ nonpos_of_mul_nonpos_right d2 hn) (hIdealInclusionIdentity_11 _ _ s0 _ hInlIdentityIdentity)
   have lF : B (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) (polynomialInProof_5 t K E d) = 0 :=
     le_antisymm (hI.symm _ _ ▸ nonpos_of_mul_nonpos_right d3 hn) (hIdealInclusionIdentity_11 _ _ analyticAtInProof _ hInlIdentityIdentity)
-  have submoduleZMod_2 : B (ringHomBound K t) (polynomialInProof_5 t K E d) = 0 := by
+  have argumentInProof_439 : B (ringHomBound K t) (polynomialInProof_5 t K E d) = 0 := by
     have f1 := (hI.aevalEqAlgebraMap F _ rfl _ _ s0).fibre
     have f2 := (hI.aevalEqAlgebraMap F _ rfl _ _ g0Impl).fibre
     rw [s1, EqnLocallyOpensToBaseData.minpolyLeNatDegree, k.aevalEqAlgebraMap.ratFunc_7] at f1
@@ -41,18 +41,18 @@ theorem meanAnalyticAt : PrimeConditionCondition_20 := by
     push_cast
     ring
   have SubSubalgebraCondition : B (algebraMapInProof t K E) (polynomialInProof_5 t K E d) = 0 := by
-    rw [algebraMapInProof, LinearMap.map_smul₂, LinearMap.map_sub₂, LinearMap.map_smul₂, lF, submoduleZMod_2]
+    rw [algebraMapInProof, LinearMap.map_smul₂, LinearMap.map_sub₂, LinearMap.map_smul₂, lF, argumentInProof_439]
     simp
   have hχ : (0 : ℝ) < 2 * genusImpl Ω F - 2 := by
     have : (2 : ℝ) ≤ genusImpl Ω F := by exact_mod_cast hg
     linarith
   obtain ⟨C, hC'⟩ := k.family L Ω F t hb E.X
-  refine ⟨fun N hN' => ?_, c1, c2, (mul_pos_iff_of_pos_left hn).1 (c3Impl ▸ hχ), ?_, submoduleZMod_2, ?_, SubSubalgebraCondition, ?_⟩
+  refine ⟨fun N hN' => ?_, c1, c2, (mul_pos_iff_of_pos_left hn).1 (c3Impl ▸ hχ), ?_, argumentInProof_439, ?_, SubSubalgebraCondition, ?_⟩
   · rw [LinearMap.map_add₂, LinearMap.map_smul₂]
     exact add_nonneg (hIdealInclusionIdentity_11 _ _ s0 _ hN') (smul_nonneg (Nat.cast_nonneg e) (hf _ hN'))
   · exact nonneg_of_mul_nonneg_right
       ((k.positivity L Ω F t hb hg C).1.trans (hV L Ω F t hb hg ρ r E η ξ hE K hK B hI C hC')) hn
-  · rw [LinearMap.map_add₂, LinearMap.map_smul₂, MatrixDetCondition_4, submoduleZMod_2]
+  · rw [LinearMap.map_add₂, LinearMap.map_smul₂, MatrixDetCondition_4, argumentInProof_439]
     simp
   · have : B (polynomialInProof_5 t K E d) (polynomialInProof_5 t K E d) = -B (polynomialInProof_5 t K E d) (idealInclusion (algebraMap F K ∘ fun i : d => i.1.g.2)) := by
       nth_rewrite 2 [polynomialInProof_5]

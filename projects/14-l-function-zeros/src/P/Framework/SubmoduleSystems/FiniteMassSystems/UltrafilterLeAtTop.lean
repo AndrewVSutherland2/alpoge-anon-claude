@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.StepStrictBound
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.SubmoduleSystemSub
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.UltralimitFiltration
 
 @[expose] public section
 
@@ -31,15 +31,15 @@ theorem L2Filtration.FilterDistCondition.rootFilterEventuallyLeConst (hx : L2Fil
   L2Filtration.FilterDistCondition.rootFilter fun _ hε =>
     ⟨x, hx, (h.eventually (ge_mem_nhds hε)).mono fun _ hi => by rwa [dist_comm]⟩
 
-namespace CompleteRankLattice.UltrafilterSubmoduleSystemProduct
-variable (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N)
+namespace CompleteRankLattice.Ultraproduct
+variable (U : CompleteRankLattice.Ultraproduct 𝒰 L N)
 
 theorem distEqZeroTendstoNhdsUniqueEq (hx : L2Filtration.FilterDistCondition 𝒰 x)
-    (h : Tendsto (fun i => dist (x i) (x' i)) 𝒰 (𝓝 0)) : U.mvPolynomialIffHyperfilter x = U.mvPolynomialIffHyperfilter x' :=
+    (h : Tendsto (fun i => dist (x i) (x' i)) 𝒰 (𝓝 0)) : U.ultralimitFiltration x = U.ultralimitFiltration x' :=
   dist_eq_zero.1 (tendsto_nhds_unique (U.tendstoGtDist hx (hx.rootFilterEventuallyLeConst h)) h)
 
 theorem limIdentityConstIdentity (hx : L2Filtration.FilterDistCondition 𝒰 x) (h : ∀ i, L2Filtration.IsOpposite (x i) (x' i)) :
-    L2Filtration.IsOpposite (U.mvPolynomialIffHyperfilter x) (U.mvPolynomialIffHyperfilter x') := by
+    L2Filtration.IsOpposite (U.ultralimitFiltration x) (U.ultralimitFiltration x') := by
   have e := (U.limIdentity hx (hx.topInProof h)).2
   rw [show (fun i => x i ⊞₂ x' i) = fun i => (L2Filtration.const 0 : L2Filtration (L i)) from
     funext fun i => (h i).trans L2Filtration.constIdentity_2, (U.constIdentity_4 0).2, ← L2Filtration.constIdentity_2] at e
@@ -47,12 +47,12 @@ theorem limIdentityConstIdentity (hx : L2Filtration.FilterDistCondition 𝒰 x) 
 
 theorem clsInProof_6 (hx : L2Filtration.FilterDistCondition 𝒰 x) (hx' : L2Filtration.FilterDistCondition 𝒰 x') {S : ∀ i, L i}
     (h : ∀ i, L2Filtration.PairingsCancelAt (x i) (x' i) (S i)) :
-    L2Filtration.PairingsCancelAt (U.mvPolynomialIffHyperfilter x) (U.mvPolynomialIffHyperfilter x') (U.cls S) := by
+    L2Filtration.PairingsCancelAt (U.ultralimitFiltration x) (U.ultralimitFiltration x') (U.cls S) := by
   obtain ⟨hS, hS'⟩ := U.clsIdentity_3 S
   have t := (U.tendstoGtLim hS hx).add (U.tendstoGtLim hS hx')
   rw [hS'] at t
   exact tendsto_nhds_unique t (tendsto_const_nhds.congr fun i => Eq.symm (h i))
-end CompleteRankLattice.UltrafilterSubmoduleSystemProduct
+end CompleteRankLattice.Ultraproduct
 end Lattice
 
 namespace FiniteMassSubmoduleSystem
@@ -82,9 +82,9 @@ theorem posCardGt (hx : L2Filtration.FilterDistCondition 𝒰 x) : L2Filtration.
   nlinarith [dist_nonneg (x := x i) (y := (x i).truncate A)]
 
 theorem UltrafilterSubmoduleSystemProduct.subIdentityPowGt (U : UltrafilterSubmoduleSystemProduct 𝒰 P N) (hx : L2Filtration.FilterDistCondition 𝒰 x) :
-    subInProof_49 ι (U.mvPolynomialIffHyperfilter x) = (U.subInProof_35 ι).mvPolynomialIffHyperfilter fun i => subInProof_49 ι (x i) :=
+    subInProof_49 ι (U.ultralimitFiltration x) = (U.subInProof_35 ι).ultralimitFiltration fun i => subInProof_49 ι (x i) :=
   L2Filtration.xEqY_3 dense_univ fun a _ => by
-    simp only [FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.mvPolynomialIffHyperfilter, stepIdentity_9, (U.subInProof_35 Unit).stepEqIio hx,
+    simp only [FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.ultralimitFiltration, stepIdentity_9, (U.subInProof_35 Unit).stepEqIio hx,
       (U.subInProof_35 ι).stepEqIio (posCardGt hx), subIdentity_177, UltrafilterSubmoduleSystemProduct.clsEqIdealInclusion, ← U.idealInclusionIdentity_9]
 end Pow
 
@@ -123,13 +123,13 @@ theorem topGt_4 : L2Filtration.FilterDistCondition 𝒰 fun i => (C i).univTopId
   (powGt_52 isOpenMemTarget).topInProof fun i => (C i).matrixFiniteRangeGt (v i)
 
 theorem UltrafilterSubmoduleSystemProduct.appGtGt_2 :
-    (U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V = U.mvPolynomialIffHyperfilter fun i => (C i).univTopIdentity (v i) := by
+    (U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V = U.ultralimitFiltration fun i => (C i).univTopIdentity (v i) := by
   simpa only [U.appGt, SubAntiAntitoneCastSuccLeSuccData.appGt] using
     (U.subInProof_35 Unit).distEqZeroTendstoNhdsUniqueEq (stepConditionGt C V) isOpenMemTarget
 
 theorem UltrafilterSubmoduleSystemProduct.topGtClsGt (S : M.Sub ι) :
     L2Filtration.PairingsCancelAt (subInProof_49 ι ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V))
-      (subInProof_49 ι (U.mvPolynomialIffHyperfilter fun i => (C i).univTopIdentity fun j => -v i j))
+      (subInProof_49 ι (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j))
       ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).app ι S) := by
   have h1 := powGt_52 isOpenMemTarget
   have h2 := topGt_4 isOpenMemTarget
@@ -138,15 +138,15 @@ theorem UltrafilterSubmoduleSystemProduct.topGtClsGt (S : M.Sub ι) :
     (C i).stepIdentityLeTotalGt_2 (v i) S
 
 theorem UltrafilterSubmoduleSystemProduct.lamGtTopGt (hC : ∀ i j, (C i).c j = ⊤ ∨ (C i).c j = ⊥ ∨ ∃ t, (C i).c j = V.step t) :
-    TopComapBoundLowIdentityCastSuccLe (U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe) V (U.mvPolynomialIffHyperfilter fun i => (C i).univTopIdentity fun j => -v i j) := by
+    TopComapBoundLowIdentityCastSuccLe (U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe) V (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j) := by
   have h1 := powGt_52 isOpenMemTarget
   have h2 := topGt_4 isOpenMemTarget
   have topInProof : L2Filtration.IsOpposite ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V)
-      (U.mvPolynomialIffHyperfilter fun i => (C i).univTopIdentity fun j => -v i j) := by
+      (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j) := by
     rw [U.appGtGt_2 isOpenMemTarget]
     exact (U.subInProof_35 Unit).limIdentityConstIdentity h1 fun i => (C i).matrixFiniteRangeGt (v i)
   have comapBound : ∀ x, L2Filtration.PairingsCancelOnSteps ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V)
-      (U.mvPolynomialIffHyperfilter fun i => (C i).univTopIdentity fun j => -v i j) ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration x) :=
+      (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j) ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration x) :=
     fun x a => by
       rw [U.appGtGt_2 isOpenMemTarget, LaxHom.stepEqApp, U.idealInclusionIdentity_8]
       exact (U.subInProof_35 Unit).clsInProof_6 h1 h2 fun i => (C i).stepIdentityLeTotalGt (v i) (x.step a)
@@ -184,10 +184,10 @@ theorem ultrafilterLeAtTop_2 (M : FiniteMassSubmoduleSystem.{u} R) (V : M.F) {G 
     exacts [map_top _, map_bot _, by simpa using congrArg (fun z : M.F => z.step t) (hV g)]
   choose bbImpl hbe hbl using fun i => (C i).subEqApp a (isCartanSubalgebraEqC i)
   obtain ⟨B, hB⟩ := U.appEqIdealInclusion bbImpl
-  refine ⟨C, 𝒰, N, U, U.mvPolynomialIffHyperfilter fun i => (C i).univTopIdentity fun j => -v i j, B, hC, hle,
-    U.lamGtTopGt isOpenMemTarget hC, U.idealInclusionSubmoduleSystem _ hbe hB, fun g => ?_, fun ι _ S => U.topGtClsGt isOpenMemTarget S⟩
+  refine ⟨C, 𝒰, N, U, U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j, B, hC, hle,
+    U.lamGtTopGt isOpenMemTarget hC, U.ultraproductLaxHom_equivariant _ hbe hB, fun g => ?_, fun ι _ S => U.topGtClsGt isOpenMemTarget S⟩
   rw [U.srcEqLim (fun i => (bbImpl i).coneStep g) (fun S => hB g Unit S) (topGt_4 isOpenMemTarget)]
-  exact congrArg U.mvPolynomialIffHyperfilter (funext fun i => (C i).injectiveSubAppEq (isCartanSubalgebraEqC i) (hbl i) g _)
+  exact congrArg U.ultralimitFiltration (funext fun i => (C i).injectiveSubAppEq (isCartanSubalgebraEqC i) (hbl i) g _)
 end FiniteMassSubmoduleSystem
 
 end ArithmeticProofFramework

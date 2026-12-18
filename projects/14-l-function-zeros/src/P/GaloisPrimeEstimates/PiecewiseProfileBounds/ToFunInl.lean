@@ -1,7 +1,7 @@
 module
 public import P.GaloisPrimeEstimates.PiecewiseProfileBounds.HFFinCases
 public import P.GaloisPrimeEstimates.PrimeFamilies.FamilyConditionDrop
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 

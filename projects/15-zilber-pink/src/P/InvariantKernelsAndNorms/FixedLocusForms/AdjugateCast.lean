@@ -31,44 +31,44 @@ theorem ColDetAbsoluteValueColData.mul {l m o : Type} [Fintype m] {A : Matrix l 
   fun i j => sum_mem fun a _ => mul_mem (h i a) (k a j)
 theorem castInProof_12 {l m : Type} (A : Matrix l m ℤ) : ColDetAbsoluteValueColData (A.map (Int.cast : ℤ → ℝ)) := fun _ _ => intCast_mem _ _
 variable {D D' : Dt} {p : Matrix (Fin D.n) (Fin D'.n) ℚ} {N X M : ℕ} {e : FlipCondition D.n ℝ}
-theorem intCastMemDet (a : matrixInProof_40 D e) : ColDetAbsoluteValueColData (isKillingDistinct D.L ℝ * e) := fun i j => by
+theorem intCastMemDet (a : matrixInProof_40 D e) : ColDetAbsoluteValueColData (killingMatrix D.L ℝ * e) := fun i j => by
   have z : ∀ i, ad D.L ℝ (Pi.single i 1) = (D.L.c i).map (Int.castRingHom ℝ) := fun i => by simp [ad, Pi.single_apply]
-  rw [show (isKillingDistinct D.L ℝ * e) i j = Pi.single i 1 ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ e *ᵥ Pi.single j 1 by simp [mul_apply, mulVec, dotProduct, Pi.single_apply],
+  rw [show (killingMatrix D.L ℝ * e) i j = Pi.single i 1 ⬝ᵥ killingMatrix D.L ℝ *ᵥ e *ᵥ Pi.single j 1 by simp [mul_apply, mulVec, dotProduct, Pi.single_apply],
     traceIdentity, a.1.ad, ← mul_assoc, a.1, mul_assoc]
   refine traceIdentity_4 (isIntegralInProof_120 a.2.1 (Commute.mul_right (a.1 _).symm (a.1 _).symm) ?_)
   rw [z, z, ← Matrix.map_mul]
   exact map_isIntegral_int (Int.castRingHom ℝ).mapMatrix (Matrix.isIntegral _)
-theorem countableLeIntermediateField (D : Dt) : (isKillingDistinct D.L ℤ).adjugate.map (Int.cast : ℤ → ℝ) * isKillingDistinct D.L ℝ = ((isKillingDistinct D.L ℤ).det : ℝ) • 1 := by
-  have := congrArg (Int.castRingHom ℝ).mapMatrix (adjugate_mul (isKillingDistinct D.L ℤ))
+theorem countableLeIntermediateField (D : Dt) : (killingMatrix D.L ℤ).adjugate.map (Int.cast : ℤ → ℝ) * killingMatrix D.L ℝ = ((killingMatrix D.L ℤ).det : ℝ) • 1 := by
+  have := congrArg (Int.castRingHom ℝ).mapMatrix (adjugate_mul (killingMatrix D.L ℤ))
   rw [map_mul, map_zsmul, map_one, ← Int.cast_smul_eq_zsmul ℝ] at this
   exact this
-theorem mulIdentity_1543 {π s} (a : matrixInProof_40 D e) (S : Sc D' D π e s) : isKillingDistinct D'.L ℝ * s = πᵀ * isKillingDistinct D.L ℝ := by
-  have k : isKillingDistinct D'.L ℝ * (s * π) = πᵀ * isKillingDistinct D.L ℝ * π := mvPolynomialIdentity_4 fun u v => by
-    rw [← mulVec_mulVec, ← mulVec_mulVec v (_ * isKillingDistinct D.L ℝ), ← mulVec_mulVec _ πᵀ, dotProduct_mulVec u πᵀ, vecMul_transpose, traceIdentity, traceIdentity, S.ad, S.ad,
+theorem mulIdentity_1543 {π s} (a : matrixInProof_40 D e) (S : Sc D' D π e s) : killingMatrix D'.L ℝ * s = πᵀ * killingMatrix D.L ℝ := by
+  have k : killingMatrix D'.L ℝ * (s * π) = πᵀ * killingMatrix D.L ℝ * π := mvPolynomialIdentity_4 fun u v => by
+    rw [← mulVec_mulVec, ← mulVec_mulVec v (_ * killingMatrix D.L ℝ), ← mulVec_mulVec _ πᵀ, dotProduct_mulVec u πᵀ, vecMul_transpose, traceIdentity, traceIdentity, S.ad, S.ad,
       S.pm.1.ad, ← Matrix.mul_assoc _ _ s, trace_mul_comm _ s]
     simp only [← Matrix.mul_assoc]
     rw [← S.pm.1 u, Matrix.mul_assoc _ s π, Matrix.mul_assoc _ s π, mul_assoc _ (s * π) (s * π), S.pm.2.1]
   rw [← S.starIdentity_2, ← S.psImpl, ← Matrix.mul_assoc s, ← Matrix.mul_assoc, k, Matrix.mul_assoc, S.psImpl, Matrix.mul_assoc, ← a.1.isKillingDistinct, ← Matrix.mul_assoc,
     ← transpose_mul, S.epImpl]
 theorem den (s : IsStarProjectionCondition D) (s' : IsStarProjectionCondition D') (b : PrimeMatrixCondition D' D p N X) {q : ℕ} {P : Matrix _ _ ℤ} (ePImpl : P.map (Int.cast : ℤ → ℝ) = (q : ℝ) • matrixInProof_4 p) {T : FlipCondition D.n ℚ} {Z : FlipCondition D'.n ℤ}
-    (h : T * p = p * AdelicGaloisAction.isAlgebraicIff Z) (c : ∀ ω ∈ TrdegOverCondition_2 D, ω * T = T * ω) : ∃ B, AdelicGaloisAction.isAlgebraicIff B = ((isKillingDistinct D.L ℤ).det * (isKillingDistinct D'.L ℤ).det * q ^ 2 : ℤ) • T := by
+    (h : T * p = p * AdelicGaloisAction.isAlgebraicIff Z) (c : ∀ ω ∈ TrdegOverCondition_2 D, ω * T = T * ω) : ∃ B, AdelicGaloisAction.isAlgebraicIff B = ((killingMatrix D.L ℤ).det * (killingMatrix D'.L ℤ).det * q ^ 2 : ℤ) • T := by
   obtain ⟨r, e, σ, a, e1, -, S, -⟩ := cardIdentity s' s b
   have h' : matrixInProof_4 T * matrixInProof_4 p = matrixInProof_4 p * Z.map (Int.cast : ℤ → ℝ) := by
     rw [← mulIdentity_4, h, mulIdentity_4]; exact congrArg _ (Matrix.ext fun _ _ => Rat.cast_intCast _)
-  have k : (((isKillingDistinct D.L ℤ).det : ℝ) * (isKillingDistinct D'.L ℤ).det * q ^ 2) • matrixInProof_4 T = ∑ i, (isKillingDistinct D.L ℤ).adjugate.map (Int.cast : ℤ → ℝ) * (isKillingDistinct D.L ℝ * e i) *
-      P.map (Int.cast : ℤ → ℝ) * Z.map (Int.cast : ℤ → ℝ) * (isKillingDistinct D'.L ℤ).adjugate.map (Int.cast : ℤ → ℝ) * (P.map (Int.cast : ℤ → ℝ))ᵀ * (isKillingDistinct D.L ℝ * e i) := by
+  have k : (((killingMatrix D.L ℤ).det : ℝ) * (killingMatrix D'.L ℤ).det * q ^ 2) • matrixInProof_4 T = ∑ i, (killingMatrix D.L ℤ).adjugate.map (Int.cast : ℤ → ℝ) * (killingMatrix D.L ℝ * e i) *
+      P.map (Int.cast : ℤ → ℝ) * Z.map (Int.cast : ℤ → ℝ) * (killingMatrix D'.L ℤ).adjugate.map (Int.cast : ℤ → ℝ) * (P.map (Int.cast : ℤ → ℝ))ᵀ * (killingMatrix D.L ℝ * e i) := by
     rw [← mul_one (matrixInProof_4 T), ← e1, Finset.mul_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← mul_assoc (map _ _) (isKillingDistinct D.L ℝ), countableLeIntermediateField, ePImpl, transpose_smul, Matrix.mul_assoc _ _ (isKillingDistinct D.L ℝ * e i), Matrix.smul_mul _ (matrixInProof_4 p)ᵀ, ← (a i).1.isKillingDistinct,
+    rw [← mul_assoc (map _ _) (killingMatrix D.L ℝ), countableLeIntermediateField, ePImpl, transpose_smul, Matrix.mul_assoc _ _ (killingMatrix D.L ℝ * e i), Matrix.smul_mul _ (matrixInProof_4 p)ᵀ, ← (a i).1.isKillingDistinct,
       ← Matrix.mul_assoc (matrixInProof_4 p)ᵀ, ← transpose_mul, ← mulIdentity_1543 (a i) (S i)]
     simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc, one_mul]
-    rw [← Matrix.mul_assoc _ (isKillingDistinct D'.L ℝ), countableLeIntermediateField, ← Matrix.mul_assoc (matrixInProof_4 p), ← h', Matrix.mul_assoc, ← Matrix.mul_assoc (e i), commuteSpanInsert c (a i).1]
+    rw [← Matrix.mul_assoc _ (killingMatrix D'.L ℝ), countableLeIntermediateField, ← Matrix.mul_assoc (matrixInProof_4 p), ← h', Matrix.mul_assoc, ← Matrix.mul_assoc (e i), commuteSpanInsert c (a i).1]
     simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.one_mul, smul_smul, Matrix.mul_assoc (matrixInProof_4 T), ← Matrix.mul_assoc (e i), (S i).psImpl]
     exact congrArg (· • _) (by ring)
   choose B hB using fun i j => IsIntegrallyClosed.isIntegral_iff.1 ((isIntegral_algebraMap_iff (R := ℤ) (B := ℝ)
-    (x := (((isKillingDistinct D.L ℤ).det * (isKillingDistinct D'.L ℤ).det * q ^ 2 : ℤ) • T) i j)).1 (by
-      have := sum_mem (t := Finset.univ) fun l _ => ((((((castInProof_12 (isKillingDistinct D.L ℤ).adjugate).mul (intCastMemDet (a l))).mul (castInProof_12 P)).mul (castInProof_12 Z)).mul
-        (castInProof_12 (isKillingDistinct D'.L ℤ).adjugate)).mul (castInProof_12 Pᵀ)).mul (intCastMemDet (a l)) i j
+    (x := (((killingMatrix D.L ℤ).det * (killingMatrix D'.L ℤ).det * q ^ 2 : ℤ) • T) i j)).1 (by
+      have := sum_mem (t := Finset.univ) fun l _ => ((((((castInProof_12 (killingMatrix D.L ℤ).adjugate).mul (intCastMemDet (a l))).mul (castInProof_12 P)).mul (castInProof_12 Z)).mul
+        (castInProof_12 (killingMatrix D'.L ℤ).adjugate)).mul (castInProof_12 Pᵀ)).mul (intCastMemDet (a l)) i j
       rw [← Matrix.sum_apply, transpose_map, ← k] at this
       convert (mem_integralClosure_iff ..).1 this using 1
       simp [matrixInProof_4, -zsmul_eq_mul]; simp))
@@ -93,8 +93,8 @@ theorem mulIdentity_85 {γ : memPts D.n} (d : 3 ∣ M) (h : γ ∈ D.subMembersh
 theorem existsInjectiveIdealSpan : DetSubMembershipCondition := fun n => ⟨5, fun D D' p N _ s s' b k' => by
   obtain ⟨q, q0, q1Impl, hq⟩ := denIffCastRingHom.1 b.1
   choose P ePImpl using fun i j => Subring.mem_bot.1 (hq i j)
-  have d0 : ∀ D : Dt, (isKillingDistinct D.L ℤ).det ≠ 0 := fun D z => detNeZero (R := ℚ) D.mem (((Int.castRingHom ℚ).map_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, map_zero]))
-  obtain ⟨d, mvPolynomialInProof_20⟩ : ∃ d, d = (isKillingDistinct D.L ℤ).det * (isKillingDistinct D'.L ℤ).det * q ^ 2 := ⟨_, rfl⟩
+  have d0 : ∀ D : Dt, (killingMatrix D.L ℤ).det ≠ 0 := fun D z => detNeZero (R := ℚ) D.mem (((Int.castRingHom ℚ).map_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, map_zero]))
+  obtain ⟨d, mvPolynomialInProof_20⟩ : ∃ d, d = (killingMatrix D.L ℤ).det * (killingMatrix D'.L ℤ).det * q ^ 2 := ⟨_, rfl⟩
   refine ⟨3 * d.natAbs, mul_pos three_pos (Int.natAbs_pos.2 (mvPolynomialInProof_20 ▸ mul_ne_zero (mul_ne_zero (d0 D) (d0 D')) (by positivity))), ?_, fun M => ?_⟩
   · have a : ∀ x : ℤ, |x| ≤ N → x.natAbs ≤ N + 2 := fun x h => by rw [Int.abs_eq_natAbs] at h; omega
     rw [mvPolynomialInProof_20, Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast, show (N + 2) ^ 5 = (N + 2) * ((N + 2) * (N + 2) * (N + 2) ^ 2) by ring]
@@ -149,7 +149,7 @@ theorem existsInjectiveIdealSpan : DetSubMembershipCondition := fun n => ⟨5, f
     have u : arithmeticAction g (aevalIff_2 p D'.y₀) = aevalIff_2 p (arithmeticAction g' D'.y₀) := (mulVec_mulVec ..).trans (Eq.trans (congrArg (· *ᵥ _) (show idealIdentity ℝ g * matrixInProof_4 p = matrixInProof_4 p * idealIdentity ℝ g' by
       simpa only [mulIdentity_4, r] using congrArg matrixInProof_4 e)) (mulVec_mulVec ..).symm)
     refine ((isPreconnected_connectedComponentIn.image (idealIdentity ℝ g *ᵥ ·) (by fun_prop)).subset_connectedComponentIn
-      ⟨_, b.2.2.2.1 _ y0Impl, u⟩ (Set.forall_mem_image.2 fun _ c => L.MvPolynomialIsHomogeneousCondition.pts (fun x => ?_) (idealIdentityIdentity g).1 (yMemPts c))).trans_eq
+      ⟨_, b.2.2.2.1 _ y0Impl, u⟩ (Set.forall_mem_image.2 fun _ c => L.MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (fun x => ?_) (idealIdentityIdentity g).1 (yMemPts c))).trans_eq
         (connectedComponentIn_eq (b.2.2.2.1 _ ((((canonicalHeights D' _).1 g').1 m).1.2.le ⟨_, y0Impl, rfl⟩))).symm
     rw [matrixIdentity_13, matrixIdentity_13, pi_eq_sum_univ' x]
     simp only [map_sum, map_smul, mulVec_sum, mulVec_smul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul]

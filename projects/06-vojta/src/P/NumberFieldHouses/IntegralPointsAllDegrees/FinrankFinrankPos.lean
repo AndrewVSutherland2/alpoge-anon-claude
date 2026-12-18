@@ -128,8 +128,8 @@ theorem finrankFinrankPos_17 : RedData := by
     have := hx1 (Classical.arbitrary _)
     rw [h0, RingOfIntegers.coe_eq_algebraMap, map_zero, map_zero] at this
     linarith
-  have subNeZero : 10 * (m : ℝ) * Y = 10 * (m * Y) := mul_assoc _ _ _
-  rw [subNeZero]
+  have argumentInProof_440 : 10 * (m : ℝ) * Y = 10 * (m * Y) := mul_assoc _ _ _
+  rw [argumentInProof_440]
   clear hw hupImpl hMinpolyIdentity_5
   generalize (m : ℝ) * Y = Z at hMBound_7 infinitePlaceInProof_46 hnorm ⊢
   generalize AbcStatement.ht t = h at hh infinitePlaceInProof_46 hnorm hlowerImpl ⊢

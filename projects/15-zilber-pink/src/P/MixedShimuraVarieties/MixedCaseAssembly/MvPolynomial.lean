@@ -59,7 +59,7 @@ theorem finiteDimensionalLeN (boundedDegreePolynomial : SubringBaseCondition) (t
     (mvPolynomialInProof : 0 < k) {κ : Type} {b : κ → ℕ} {u : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ}
     (h : ∀ i, (fun y => u y i) ∈ D.castGtDet ∧ matrixInProof_18 D Λ (k * b i) fun y => u y i) : CardMonoCondition (distBound_5 b u D.X) (D.minpolyIdentity ⊤ D.y₀ + 1) := by
   obtain ⟨r, Θ, 𝒯, B⟩ := boundedDegreePolynomial D M m0 maxLeMaxRightMap
-  obtain ⟨w, finsuppStrictBound, primeInProof⟩ := B.full
+  obtain ⟨w, argumentInProof_399, primeInProof⟩ := B.full
   have p := isPrimeIffEval b (fun i => (h i).1.1) ir ⟨_, algebraMapIdentity D⟩
   have mulNotMemNonunits := fun i => (minpolyIdentity D).pow_mem (h i).1 w
   have a := tendstoGtAtTop D M _ Θ 𝒯 m0 maxLeMaxRightMap B ⊤ _ (submoduleInfEqRight (algebraMapIdentity D))
@@ -67,7 +67,7 @@ theorem finiteDimensionalLeN (boundedDegreePolynomial : SubringBaseCondition) (t
   generalize D.minpolyIdentity ⊤ D.y₀ + 1 = m at a ⊢
   replace a : CardMonoCondition (distBound_5 (Sum.elim (fun _ => 1) fun i => k * b i) (fun y => Sum.elim (Θ y) fun i => u y i ^ w) D.X) m :=
     inlAeval_3 (isPrimeIffEval _ (Sum.rec (fun i => (B.differentiableAtGtTop i).1) fun i => (mulNotMemNonunits i).1) ir ⟨_, algebraMapIdentity D⟩) (fun i =>
-      (it D M _ Θ 𝒯 m0 maxLeMaxRightMap B w (k * b i) Λ _ (mulNotMemNonunits i) ⟨finsuppStrictBound, primeInProof⟩ f (matrixInProof_263 (h i).2 w)).imp fun P c => ⟨c.1,
+      (it D M _ Θ 𝒯 m0 maxLeMaxRightMap B w (k * b i) Λ _ (mulNotMemNonunits i) ⟨argumentInProof_399, primeInProof⟩ f (matrixInProof_263 (h i).2 w)).imp fun P c => ⟨c.1,
         fun z ⟨s, _, q, v, e⟩ => by
           rw [show z ∘ Sum.inl = s • Θ q from _root_.funext fun i => by simpa using e (.inl i), e]
           exact c.2 s q v⟩) fun q => (a q).imp fun R c => ⟨c.1, fun _ ⟨z, ⟨s, s0, q, v, e⟩, t⟩ =>
@@ -75,7 +75,7 @@ theorem finiteDimensionalLeN (boundedDegreePolynomial : SubringBaseCondition) (t
   refine rangeAlgebraMap p (fun i => i) (fun i => isIntegralAdjoin_28 (fun i => Ideal.Quotient.mkₐ ℂ _ (X i)) i) fun j => ?_
   obtain ⟨R, r1, r2⟩ := a fun i => X (.inr (j i))
   refine ⟨aeval (fun i => X i ^ w) R, fun z => r1 (MvPolynomial.funext fun x => ?_), fun x ⟨s, s0, y, v, e⟩ => ?_⟩
-  · choose t ht using fun i => IsAlgClosed.exists_pow_nat_eq (x i) finsuppStrictBound
+  · choose t ht using fun i => IsAlgClosed.exists_pow_nat_eq (x i) argumentInProof_399
     have := evalIdentity_19 (fun i => X i ^ w) t R
     simp only [z, map_pow, eval_X, ht, map_zero] at this ⊢
     exact this.symm
@@ -149,7 +149,7 @@ theorem inlMemCone (fl : SiegelModularVarieties.IdealMvPolynomialCondition_4) (h
   · exact ((norm_le_pi_norm z 0).trans_lt ((mem_ball_zero_iff.1 t).trans_le (min_le_right _ _))).ne
       (by rw [eq_neg_of_add_eq_zero_right c, norm_neg])
 
-theorem mvPolynomialInProof_113 (fl : SiegelModularVarieties.IdealMvPolynomialCondition_4) (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (fr : SubringAddSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition)
+theorem mvPolynomialInProof_113 (fl : SiegelModularVarieties.IdealMvPolynomialCondition_4) (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (fr : SubringAddSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition)
     (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (boundedDegreePolynomial : SubringBaseCondition) (tendstoGtAtTop : BaseConditionDistBoundCondition) (it : MvPolynomialTopCondition) : SubgroupSubmoduleCondition_2 := fun D M Λ k κ _ θ B W w => by
   obtain ⟨s, c, -⟩ := psImpl D (D.subMembership M) fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
   have w1Impl := (closedIffMvPolynomial.1 w.1).1

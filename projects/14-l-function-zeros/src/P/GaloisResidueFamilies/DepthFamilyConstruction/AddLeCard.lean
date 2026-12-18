@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.MulSemiringActionRightInvTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -30,7 +30,7 @@ theorem addLeCard_13 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.
   have hIndepIdentity_76 : Indep A Y :=
     (overIndep_2.mono (ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleInjectiveSubmodule Y) (fun o o' h => congrFun h k)).symm
   have hMatrixEqRhs : IsUniformLocal (pairVariables A Y) := ArithmeticProofFramework.ResidueGeometry.indepIff.2 ⟨hCoefEqSumNonneg, hY, hIndepIdentity_76⟩
-  have hw := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.NcardUnivNcardImageLeTheory.addLeCard_4 w hMatrixEqRhs 1
+  have hw := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.NcardUnivNcardImageLeTheory.addLeCard_4 w hMatrixEqRhs 1
   have hback : w.submoduleSubfieldZMod 1 A (fun o => ((1 : ℤ) : 𝓞 L) * w.submoduleInProof_5 1 Y o) = X k := by
     funext o j
     show (X k o + expIdentity_2 (w.linearIndependentMemSubmodule 1) q (-lieLeNorm (w.linearIndependentMemSubmodule 1) (Y o))) j +

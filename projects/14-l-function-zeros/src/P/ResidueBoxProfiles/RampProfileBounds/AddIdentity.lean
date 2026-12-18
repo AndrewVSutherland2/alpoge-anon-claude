@@ -10,16 +10,16 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.IndicatorProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.IndicatorProfiles
 
 theorem valueEqZero_1108 {r : ℕ} {η : ℝ} {k₀ : ℤ} (hr : 1 ≤ r) {ω : MatrixInProof} {i : ℕ}
-    (hle : ∀ j k, ω j k ≤ RampProfiles.logbPrimeSmul r η k₀ i j k) : (∀ j k, ω j k ≤ 1) ∧ ∀ j k, r ≤ j → ω j k = 0 := by
+    (hle : ∀ j k, ω j k ≤ RampProfiles.rampMatrix r η k₀ i j k) : (∀ j k, ω j k ≤ 1) ∧ ∀ j k, r ≤ j → ω j k = 0 := by
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   refine ⟨fun j k => ?_, fun j k hj => ?_⟩
   · refine (hle j k).trans ?_
-    unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
     have hx : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
     split_ifs
     · exact Real.toNNReal_le_one.mpr (by linarith)
@@ -33,7 +33,7 @@ theorem valueEqZero_1108 {r : ℕ} {η : ℝ} {k₀ : ℤ} (hr : 1 ≤ r) {ω : 
       have : (0 : ℝ) ≤ i := Nat.cast_nonneg i
       linarith
     have hJNeR : ¬ j < r := by omega
-    unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
     split_ifs <;> simp_all
 
 theorem ofApplyEqZero_7 {h η : ℝ} (hh : 0 < h) (hη : 0 < η) {T : MatrixInProof}
@@ -61,10 +61,10 @@ theorem addIdentity_580 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
-    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
-    ∀ P ∈ sc.ω.S, ∀ α : Φ × Fin (r + 1), ∃ L : PolynomialAPosMeasurableCondition (P : ℕ) sc.n, (L.a : ℝ) = artinLSeriesCutOutInWeight_3 h ∧
+    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
+    ∀ P ∈ sc.ω.S, ∀ α : Φ × Fin (r + 1), ∃ L : PolynomialAPosMeasurableCondition (P : ℕ) sc.n, (L.a : ℝ) = centerScale h ∧
       L.b = (finiteIndexInProof_18 α).of_applyInProof h η ∧ L.c = MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η ∧
-      ∀ j μ, μ ∉ artinLSeries_5 (L.a : ℝ) → L.b j μ = 0 ∧ L.c j μ = 0 := by
+      ∀ j μ, μ ∉ tailSet (L.a : ℝ) → L.b j μ = 0 ∧ L.c j μ = 0 := by
   obtain ⟨c, hc⟩ := expLeLog
   refine ⟨c, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc finiteIndexInProof_18 hN hR hst hle hb P hP α
@@ -79,9 +79,9 @@ theorem addIdentity_580 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
     (by linarith) (fun μ h1 h3 => hIooIdentity μ (by linarith) (by linarith)) (hst α) hOneDistinct_2 hInrNonneg (hb α)
   refine ⟨L, ha, hbL, hAlgebraMapLeT, fun j μ hμ => ?_⟩
   have hμ' : μ < 6 / 5 * h := by
-    simp only [artinLSeries_5, Set.mem_setOf_eq, not_le] at hμ
+    simp only [tailSet, Set.mem_setOf_eq, not_le] at hμ
     rw [ha] at hμ
-    unfold artinLSeriesCutOutInWeight_3 at hμ
+    unfold centerScale at hμ
     norm_num at hμ
     linarith
   refine ⟨?_, ?_⟩
@@ -90,4 +90,4 @@ theorem addIdentity_580 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
   · rw [hAlgebraMapLeT]
     exact ofApplyEqZero_7 hh hη (fun j k hk => by simp [hb α j k hk]) hμ' j
 
-end ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

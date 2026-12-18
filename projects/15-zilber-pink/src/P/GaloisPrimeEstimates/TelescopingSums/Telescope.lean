@@ -8,7 +8,7 @@ open ArithmeticProofFramework.ZerosVariant
 @[expose] public section
 
 open scoped BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ZeroFreeHalfPlane
 
 namespace IcoEqEmptyOfLeTelescopeTheory
@@ -93,4 +93,4 @@ theorem expLeMvPolynomial (g : TendstoFinsetSumCondition) {iA tA : ℕ} (htA : t
       exact mul_nonpos_of_nonneg_of_nonpos h1 (by linarith)
   · exact mul_nonneg g.hValuePos_2.le (mul_nonneg g.hValuePos.le (Real.exp_pos _).le)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

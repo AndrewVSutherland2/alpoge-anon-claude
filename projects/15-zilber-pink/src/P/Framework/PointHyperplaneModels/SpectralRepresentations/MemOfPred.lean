@@ -12,15 +12,15 @@ open BoundedWeight
 variable {p : ℕ} [Fact p.Prime]
 
 theorem powInclusion_2 {l : ℝ} (hl : 0 < l) :
-    {μ | logbPrime_2 p l μ = l} ⊆ ⋃ n : ℤ, {l * (p : ℝ) ^ n} := by
-  intro μ (hμ : logbPrime_2 p l μ = l)
+    {μ | roundUpToScaledPow p l μ = l} ⊆ ⋃ n : ℤ, {l * (p : ℝ) ^ n} := by
+  intro μ (hμ : roundUpToScaledPow p l μ = l)
   rw [logbPrimeEqLogb hl] at hμ
   refine mem_iUnion.2 ⟨-⌈Real.logb p (l / μ)⌉, ?_⟩
   rwa [mem_singleton_iff, zpow_neg,
     eq_mul_inv_iff_mul_eq₀ (zpow_ne_zero _ (one_pos.trans pStrictBound).ne')]
 
 theorem countableGe (m : Measure ℝ) [IsFiniteMeasure m] :
-    {l : ℝ≥0 | ¬LogbPrimePrimeCondition p m l}.Countable := by
+    {l : ℝ≥0 | ¬IsRoundingGeneric p m l}.Countable := by
   have hS := Measure.countable_meas_level_set_pos (μ := m) measurable_id
   refine ((countable_singleton 0).union (countable_iUnion fun n : ℤ =>
     hS.preimage (f := fun l : ℝ≥0 => (l : ℝ) * (p : ℝ) ^ n) fun a b h =>
@@ -37,10 +37,10 @@ def memOfPred (p : ℕ) (l g ε : ℝ≥0) (μ : ℝ) : ℝ :=
     2 * (2 * stepBoundOnePoint p l μ ^ 2)) / ε
 
 theorem tendstoGt_35 {l : ℝ≥0} (hl : 0 < l) (g : ℝ≥0) {μ : ℝ} (hμ : 0 < μ)
-    (h : logbPrime_2 p l μ ≠ l) :
+    (h : roundUpToScaledPow p l μ ≠ l) :
     Tendsto (fun ε => memOfPred p l g ε μ) (𝓝[>] 0) (𝓝 0) := by
   have isOpenMemTarget : ∀ f : ℝ≥0 → ℝ≥0, Continuous f → f 0 = l →
-      ∀ᶠ ε in 𝓝[>] 0, logbPrime_2 p (f ε) μ = logbPrime_2 p l μ := fun f hf h0 => by
+      ∀ᶠ ε in 𝓝[>] 0, roundUpToScaledPow p (f ε) μ = roundUpToScaledPow p l μ := fun f hf h0 => by
     have := (NNReal.continuous_coe.comp hf).tendsto 0
     rw [Function.comp_apply, h0] at this
     exact (this.mono_left nhdsWithin_le_nhds).eventually
@@ -51,9 +51,9 @@ theorem tendstoGt_35 {l : ℝ≥0} (hl : 0 < l) (g : ℝ≥0) {μ : ℝ} (hμ : 
     ((continuous_const.mul NNReal.continuous_coe).tendsto' 0 0 (by simp)).mono_left
       nhdsWithin_le_nhds
   refine hq.congr' ?_
-  have hupImpl : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, logbPrime_2 p (l + ε * g : ℝ≥0) μ = logbPrime_2 p l μ :=
+  have hupImpl : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, roundUpToScaledPow p (l + ε * g : ℝ≥0) μ = roundUpToScaledPow p l μ :=
     isOpenMemTarget _ (by fun_prop) (by simp)
-  have hdn : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, logbPrime_2 p (l - ε * g : ℝ≥0) μ = logbPrime_2 p l μ :=
+  have hdn : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, roundUpToScaledPow p (l - ε * g : ℝ≥0) μ = roundUpToScaledPow p l μ :=
     isOpenMemTarget _ (by fun_prop) (by simp)
   filter_upwards [hupImpl, hdn, hs, self_mem_nhdsWithin] with ε hupImpl hdn hs hε
   simp only [memOfPred, powEqLogbPrime]
@@ -87,14 +87,14 @@ theorem mulLeMulRightMulLeOfLeOneLeft (l : ℝ≥0) {g C ε : ℝ≥0} (hg : g �
   constructor <;> linarith [hupImpl.1, hupImpl.2, hdn.1, hdn.2]
 
 theorem tendstoConst (m : Measure ℝ) [IsFiniteMeasure m] (h : m (Ico 1 (p : ℝ))ᶜ = 0)
-    {l : ℝ≥0} (hl : LogbPrimePrimeCondition p m l) (γ : BoundedWeight (p := p)) :
-    Tendsto (fun ε : ℝ≥0 => (((const l).add (γ.smul ε)).measureLogbPrime m +
-      ((const l).logbPrime (γ.smul ε)).measureLogbPrime m - 2 * (const (p := p) l).measureLogbPrime m) / ε)
+    {l : ℝ≥0} (hl : IsRoundingGeneric p m l) (γ : BoundedWeight (p := p)) :
+    Tendsto (fun ε : ℝ≥0 => (((const l).add (γ.smul ε)).roundingDeviationSq m +
+      ((const l).sub (γ.smul ε)).roundingDeviationSq m - 2 * (const (p := p) l).roundingDeviationSq m) / ε)
       (𝓝[>] 0) (𝓝 0) := by
   obtain ⟨C, hC⟩ := γ.2.2
   have hint (ε : ℝ≥0) : Integrable (fun μ => memOfPred p l (γ.1 μ) ε μ) m :=
     (((integrableMeasurable h ((const l).add (γ.smul ε))).add
-      (integrableMeasurable h ((const l).logbPrime (γ.smul ε)))).sub
+      (integrableMeasurable h ((const l).sub (γ.smul ε)))).sub
         ((integrableMeasurable h (const l)).const_mul 2)).div_const _
   have hlim := tendsto_integral_filter_of_dominated_convergence (μ := m)
     (l := 𝓝[>] (0 : ℝ≥0))
@@ -106,13 +106,13 @@ theorem tendstoConst (m : Measure ℝ) [IsFiniteMeasure m] (h : m (Ico 1 (p : �
       (show ∀ᵐ μ ∂m, μ ∈ Ico (1 : ℝ) p from h).mono fun μ hμ =>
         mulLeMulRightMulLeOfLeOneLeft l (hC ⟨μ, hμ, rfl⟩) hε.1 hε.2.le (one_pos.trans_le hμ.1))
     (integrable_const _) (by
-      filter_upwards [ae_iff.2 (by simpa using hl.2 : m {μ | ¬logbPrime_2 p l μ ≠ l} = 0),
+      filter_upwards [ae_iff.2 (by simpa using hl.2 : m {μ | ¬roundUpToScaledPow p l μ ≠ l} = 0),
         (show ∀ᵐ μ ∂m, μ ∈ Ico (1 : ℝ) p from h)] with μ hk hμ
       exact tendstoGt_35 hl.1 _ (one_pos.trans_le hμ.1) hk)
   rw [integral_zero] at hlim
   refine hlim.congr fun ε => ?_
   have hConstIdentity_6 := integrableMeasurable h ((const l).add (γ.smul ε))
-  have starRingEndEqNorm := integrableMeasurable h ((const l).logbPrime (γ.smul ε))
+  have starRingEndEqNorm := integrableMeasurable h ((const l).sub (γ.smul ε))
   have i₀ := integrableMeasurable h (const (p := p) l)
   simp only [memOfPred]
   rw [integral_div, integral_sub, integral_add]

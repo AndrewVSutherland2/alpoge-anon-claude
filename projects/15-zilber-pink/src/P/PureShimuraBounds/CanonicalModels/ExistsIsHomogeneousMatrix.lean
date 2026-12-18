@@ -6,7 +6,7 @@ set_option synthInstance.maxSize 9999
 set_option synthInstance.maxHeartbeats 400000
 namespace PureShimuraBounds.CanonicalModels.IsHomogeneousMaxSizeTheory
 open PureShimura PureShimuraBounds.K Matrix MvPolynomial
-variable {σ κ ι β : Type} [Fintype σ] [Fintype κ] {Z j n w : ℕ} (z : ContainsSpecialLinearImpl Z) {P : MvPolynomial σ ℂ}
+variable {σ κ ι β : Type} [Fintype σ] [Fintype κ] {Z j n w : ℕ} (z : IsLarge Z) {P : MvPolynomial σ ℂ}
 theorem isHomogeneousInProof_70 [DecidableEq σ] {c : subringInProof_17 σ j → ℂ} (h : ∀ μ : {μ : subringInProof_17 σ j // Finsupp.weight 1 (finsuppAntidiagIffDegree μ) ≠ j}, c μ.1 = 0) :
     (valuationLtOne_3 c).IsHomogeneous j := fun μ n => by
   obtain ⟨μ, rfl⟩ : μ ∈ Set.range finsuppAntidiagIffDegree := by_contra fun q => n (coeffEqZero_5 _ q)

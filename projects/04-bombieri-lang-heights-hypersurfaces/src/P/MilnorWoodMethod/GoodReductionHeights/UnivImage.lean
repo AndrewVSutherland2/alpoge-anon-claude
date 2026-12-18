@@ -248,7 +248,7 @@ theorem univImage_9 : ArithmeticConeCondition_3 := by
       field_simp [hNeDistinct 3]
     rw [key]
     exact S.mul_mem hNormIdentity hu
-  obtain ⟨l2Impl, hw2Impl, hBack_2, hD2Impl, hU2Impl⟩ : ∃ l2Impl, P.w 2 l2Impl ≠ 0 ∧ (∀ j, P.w 2 j / P.w 2 l2Impl ∈ S) ∧
+  obtain ⟨l2Impl, hw2Impl, hBack_2, hD2Impl, argumentInProof_197⟩ : ∃ l2Impl, P.w 2 l2Impl ≠ 0 ∧ (∀ j, P.w 2 j / P.w 2 l2Impl ∈ S) ∧
       P.w 3 expLeNorm / P.w 2 l2Impl / m ∈ S ∧ m / (P.w 3 expLeNorm / P.w 2 l2Impl) ∈ S := by
     by_cases hB : ∃ j0Impl, P.w 3 j0Impl = β 3
     · obtain ⟨j0Impl, hj0⟩ := hB
@@ -304,7 +304,7 @@ theorem univImage_9 : ArithmeticConeCondition_3 := by
     · show _ ∈ S
       rw [hMatrixBound]
       simp
-  · refine ⟨fun i => ?_, ?_, hD2Impl, hU2Impl⟩
+  · refine ⟨fun i => ?_, ?_, hD2Impl, argumentInProof_197⟩
     · fin_cases i
       · exact ⟨hj1 ▸ hNeDistinct 1, hfam 0 1 (by simp) _ hj1⟩
       · exact ⟨hj2 ▸ hNeDistinct 2, hfam 1 2 (by simp) _ hj2⟩

@@ -36,7 +36,7 @@ private theorem mapRingHomIff {S : Type} [CommRing S] (f : R →+* S) (E : σ.Γ
   rw [DepTauCardDepData.mapRingHomIdentity_3, DepTauCardDepData.mapRingHomIdentity_8, DepTauCardDepData.mapRingHomIdentity_10, derivative_map]
   simp only [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow]
 
-variable (hG : ValuationCondition G)
+variable (hG : IsGrowthFunction G)
 include hG
 
 private theorem arithmeticGt_16 (h : UnivSupCondition_2 ν (G^[i + 10] b) π ρ) {x : σ.EqnNumUnitIrredCases → R} {P E : ClosedCarrier σ.EqnNumUnitIrredCases}
@@ -73,23 +73,23 @@ theorem UnivSupCondition_2.mapRingHomGt (h : UnivSupCondition_2 ν (G^[i + 40] b
   have hwr : ν.finsuppEqAdd.size (σ.arithmeticGtChartSize E N c) ≤ G^[i + 20] b := DepTauCardDepData.sizeLePow_36 hG hE hN c
   have hA : ν.finsuppEqAdd.size (N (σ.s c 0) ^ (σ.irredInProof + 2) * σ.derivativeInProof_3 E N c ^ σ.irredInProof) ≤ G^[i + 16] b :=
     ν.finsuppEqAdd.mulLeMax hG
-      (hG.up (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hG.up (hN _) (by omega)) (hG.succLeCastSucc (hG.succLeCastSucc hp))) (by omega))
-      (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG fMembership (hG.up hp (by omega)))
+      (hG.up (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hG.up (hN _) (by omega)) (hG.succLeCastSucc (hG.succLeCastSucc hp))) (by omega))
+      (ν.finsuppEqAdd.size_pow_le_iterate_succ hG fMembership (hG.up hp (by omega)))
   have hB : ν.finsuppEqAdd.size (u * (N (σ.s c 0) ^ (σ.irredInProof + 2) * σ.derivativeInProof_3 E N c ^ σ.irredInProof) ^ k) ≤
       G^[i + 18] b :=
-    ν.finsuppEqAdd.mulLeMax hG (hG.up hu (by omega)) (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG hA (hG.up hk (by omega)))
+    ν.finsuppEqAdd.mulLeMax hG (hG.up hu (by omega)) (ν.finsuppEqAdd.size_pow_le_iterate_succ hG hA (hG.up hk (by omega)))
   have hd : k * σ.irredInProof ^ 2 ≤ G^[i + 5] b :=
-    hG.mulLeMax (hG.up hk (by omega)) (hG.derivIdealSheafIterate_pow_le hp (hG.subalgebraBound (by norm_num)))
+    hG.mul_le_iterate_succ (hG.up hk (by omega)) (hG.pow_le_iterate_succ hp (hG.subalgebraBound (by norm_num)))
   have hC : ν.finsuppEqAdd.size (σ.irredInProof_2 N c (k * σ.irredInProof ^ 2) u') ≤ G^[i + 13] b :=
     DepTauCardDepData.sizeLePow_31 hG (i := i + 5) (fun t => hG.up (hN t) (by omega)) c hd (hG.up hu' (by omega))
   have hD : ν.finsuppEqAdd.size (σ.arithmeticGtChartSize E N c * derivative (E σ.chartSize) ^ (σ.irredInProof - 1)) ≤ G^[i + 21] b :=
-    ν.finsuppEqAdd.mulLeMax hG hwr (hG.up (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG (hE _))
+    ν.finsuppEqAdd.mulLeMax hG hwr (hG.up (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG (hE _))
       (hG.up (hG.coordLeWithZero hp) (by omega))) (by omega))
   have hF : ν.finsuppEqAdd.size (u * (N (σ.s c 0) ^ (σ.irredInProof + 2) * σ.derivativeInProof_3 E N c ^ σ.irredInProof) ^ k -
       σ.irredInProof_2 N c (k * σ.irredInProof ^ 2) u' *
         (σ.arithmeticGtChartSize E N c * derivative (E σ.chartSize) ^ (σ.irredInProof - 1)) ^ k) ≤ G^[i + 30] b :=
     hG.up (ν.finsuppEqAdd.coordLeWithZero hG (hG.up hB (by omega))
-      (ν.finsuppEqAdd.mulLeMax hG (hG.up hC (by omega)) (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG hD (hG.up hk (by omega))))) (by omega)
+      (ν.finsuppEqAdd.mulLeMax hG (hG.up hC (by omega)) (ν.finsuppEqAdd.size_pow_le_iterate_succ hG hD (hG.up hk (by omega))))) (by omega)
   exact (mapRingHomIff π E N c k u u').2
     (h.mapRingHomDivisibility hG (i := i + 30) hm (hG.up (hE _) (by omega)) hF ((mapRingHomIff ρ E N c k u u').1 H))
 
@@ -108,7 +108,7 @@ private theorem irredGtArithmeticGt (c : σ.Γ) :
   refine mapRingHomGt_5 hG (i := i + 42) (h.transitionMapImpl hG (by omega)) (l := fun a q => .irred c a q)
     (fun a => ((arithmeticInProof_284 c).arithmeticGt (arithmeticInProof_284 c).derivPowerSeries (NumberFieldIdealCondition_2.arithmeticPolynomial _ a)).divModByMonicUnique
       (arithmeticInProof_284 c) fun _ _ y => DepTauCardDepData.monicInProof y c)
-    (hG.up (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) hp) (by omega)) (fun w => hG.up (hx w) (by omega))
+    (hG.up (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) hp) (by omega)) (fun w => hG.up (hx w) (by omega))
     (fun a => ?_) (H.irred c)
   exact ν.starRingEndEqPadicAlgCl.sizeLePow_7 hG (i := i + 34)
     (ν.sizeLePow_15 hG (hG.up hE (by omega)) (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG hE)
@@ -127,8 +127,8 @@ private theorem derivativeDivisibility_4 (c : σ.Γ) :
     (H.unit c)
   exact ν.finsuppEqAdd.coordLeWithZero hG
     (hG.up (ν.finsuppEqAdd.mulLeMax hG (hσ.sizeLePow_9 hG hx c _) (hσ.sizeLePow_37 hG hx c)) (by omega))
-    (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hG.up (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG hE) (by omega))
-      (hG.up (hG.succLeCastSucc (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)) (by omega)))
+    (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hG.up (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG hE) (by omega))
+      (hG.up (hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)) (by omega)))
 
 private theorem sizePowBoundGt (c : σ.Γ) :
     CoeffCondition_9 (fun (_ : Unit) q => π (x (.nonzero c q))) fun _ =>
@@ -139,11 +139,11 @@ private theorem sizePowBoundGt (c : σ.Γ) :
   have hN : ∀ t, ν.finsuppEqAdd.size (DepTauCardDepData.chartSize_2 x t) ≤ G^[i + 10] b := hσ.sizeLePow_9 hG hx σ.chartSize
   have hp : σ.irredInProof ≤ G^[i + 3] b := hσ.powBoundInProof_39 hG
   have fMembership : ν.finsuppEqAdd.size (σ.derivativeInProof_3 (DepTauCardDepData.kerEqIdeal x) (DepTauCardDepData.chartSize_2 x) c) ≤ G^[i + 24] b :=
-    (hσ.mono (hG.powLeSize (by omega) le_rfl)).sizeLePow_25 hG hE hN c
+    (hσ.mono (hG.iterate_mono (by omega) le_rfl)).sizeLePow_25 hG hE hN c
   refine mapRingHomGt_5 hG (i := i + 33) (h.transitionMapImpl hG (by omega)) (α := Unit) (l := fun _ q => .nonzero c q)
     (fun _ => ((arithmeticInProof_363 σ.chartSize (σ.s c 0)).mul (derivativeChartSize c)).divModByMonicUnique
       (arithmeticInProof_284 σ.chartSize) fun _ _ y => DepTauCardDepData.monicInProof y σ.chartSize)
-    (hG.up (hG.mulLeMax (hG.subalgebraBound (i := i + 2) (by norm_num)) (hG.derivIdealSheafIterate_pow_le hp (hG.subalgebraBound (i := i + 1) (by norm_num))))
+    (hG.up (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 2) (by norm_num)) (hG.pow_le_iterate_succ hp (hG.subalgebraBound (i := i + 1) (by norm_num))))
       (by omega))
     (fun w => hG.up (hx w) (by omega)) (fun _ => ?_) (H.nonzero c)
   exact ν.starRingEndEqPadicAlgCl.sizeLePow_7 hG (i := i + 25)
@@ -193,7 +193,7 @@ private theorem mapRingHomGt_4 (c : σ.Γ) (t : σ.mvPowerSeries_2) :
   have H' := H.transition c t
   rw [hElimIdentity_5, hNormEqNormOfNonneg, DepTauCardDepData.mapRingHomIdentity_6] at H'
   rw [hMapRingHomIdentity_2, hDvd_3, DepTauCardDepData.mapRingHomIdentity_6]
-  exact (h.transitionMapImpl hG (i := i + 50) (by omega)).mapRingHomGt hG (i := i + 10) (hσ.mono (hG.powLeSize (by omega) le_rfl))
+  exact (h.transitionMapImpl hG (i := i + 50) (by omega)).mapRingHomGt hG (i := i + 10) (hσ.mono (hG.iterate_mono (by omega) le_rfl))
     (DepTauCardDepData.monicInProof x _) (hσ.sizeLePow_8 hG hx) (hσ.sizeLePow_9 hG hx _) (hG.up (hσ.weight t) (by omega))
     (hσ.sizeLePow_9 hG hx _ t) (hσ.sizeLePow_9 hG hx c t) H'
 
@@ -208,9 +208,9 @@ private theorem baseDivisibility (k : Fin 2) (j : Fin 3) :
   have hN : ∀ t, ν.finsuppEqAdd.size (DepTauCardDepData.chartSize_2 x t) ≤ G^[i + 10] b := hσ.sizeLePow_9 hG hx σ.chartSize
   have hp : σ.irredInProof ≤ G^[i + 3] b := hσ.powBoundInProof_39 hG
   have fMembership : ∀ c, ν.finsuppEqAdd.size (σ.derivativeInProof_3 (DepTauCardDepData.kerEqIdeal x) (DepTauCardDepData.chartSize_2 x) c) ≤ G^[i + 24] b :=
-    (hσ.mono (hG.powLeSize (by omega) le_rfl)).sizeLePow_25 hG hE hN
+    (hσ.mono (hG.iterate_mono (by omega) le_rfl)).sizeLePow_25 hG hE hN
   have h3 : 3 * σ.irredInProof + 1 ≤ G^[i + 10] b :=
-    hG.up (hG.succLeCastSucc (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)) (by omega)
+    hG.up (hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)) (by omega)
   refine arithmeticGt_16 hG (i := i + 28) (h.transitionMapImpl hG (by omega)) (arithmeticInProof_284 σ.chartSize)
     (((arithmeticInProof_363 _ (σ.s (σ.base k) j)).pow (4 * σ.irredInProof + 1)).intermediateFieldGt (NumberFieldIdealCondition_2.mprInProof Finset.univ fun k' _ =>
       (DepTauCardDepData.forallGt (fun t => arithmeticInProof_363 σ.chartSize t) (NumberFieldIdealCondition_2.arithmeticGt_3 fun q => .cover k j k' q)
@@ -219,8 +219,8 @@ private theorem baseDivisibility (k : Fin 2) (j : Fin 3) :
   have hcard : (Finset.univ : Finset (Fin 2)).card ≤ G^[i + 26] b := by
     rw [Finset.card_univ, Fintype.card_fin]
     exact hG.subalgebraBound (by norm_num)
-  refine ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN _)
-    (hG.up (hG.succLeCastSucc (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)) (by omega))) (by omega))
+  refine ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN _)
+    (hG.up (hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)) (by omega))) (by omega))
     (ν.finsuppEqAdd.infinitePlaceLeLogHeight hG hcard fun k' _ => ?_)
   exact ν.finsuppEqAdd.mulLeMax hG
     (hG.up (DepTauCardDepData.sizeLePow_31 hG hN (σ.base k') h3 (hσ.sizeLePow_34 hG hx k j k')) (by omega))
@@ -237,14 +237,14 @@ private theorem sizePowBoundGt_2 : σ.ChartSizeBaseCondition (DepTauCardDepData.
         ((arithmeticInProof_363 _ (σ.inf 1)).mul (((arithmeticInProof_363 _ (σ.s σ.chartSize 0)).pow 8).mul
           ((arithmeticInProof_284 σ.chartSize).derivPowerSeries.pow (4 * σ.irredInProof))))))
     (DepTauCardDepData.monicInProof x _) (hG.up hE (by omega)) ?_ H.inf
-  exact ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN _) (hn (by norm_num))) (by omega))
+  exact ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN _) (hn (by norm_num))) (by omega))
     (hG.up (ν.finsuppEqAdd.add_memInProof hG
-      (hG.up (ν.finsuppEqAdd.mulLeMax hG (hG.up (hN _) (by omega)) (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN _) (hn (by norm_num))))
+      (hG.up (ν.finsuppEqAdd.mulLeMax hG (hG.up (hN _) (by omega)) (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN _) (hn (by norm_num))))
         (by omega))
       (ν.finsuppEqAdd.mulLeMax hG (hG.up (hN _) (by omega)) (ν.finsuppEqAdd.mulLeMax hG
-        (hG.up (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN _) (hn (by norm_num))) (by omega))
-        (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG hE)
-          (hG.up (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) hp) (by omega))))))
+        (hG.up (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN _) (hn (by norm_num))) (by omega))
+        (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG hE)
+          (hG.up (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) hp) (by omega))))))
       (by omega))
 
 end Core

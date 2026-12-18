@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules2
+public import P.Framework.DyadicCycleBound.SumProductFormulas.Pi2
 public import P.Framework.DyadicCycleBound.SumProductFormulas.StarCastGtConditionMono
 import P.Framework.DyadicCycleBound.SumProductFormulas.SubmoduleGt
 
@@ -57,7 +57,7 @@ private lemma submoduleGtToExt_2 [Val] {ι : Type} {s : ℕ} (h : ∀ k, submodu
     fun x =>
       toExtInProof_2 e cd (fun k => x (cardFactorial_24 k)) (fun k => x (sh k)) fun r p => x (u r p) := by
   have hCardIdentity_88 := submoduleInProof_4.submoduleCard_2 fun k => submoduleGt_33 cardFactorial_24 (cd k)
-  have args := submoduleInProof_4.productSubmodules fun r => submoduleGtAdd_2 (ι := ι ⊕ 𝓜.intermediateFieldInProof_6)
+  have args := submoduleInProof_4.pi fun r => submoduleGtAdd_2 (ι := ι ⊕ 𝓜.intermediateFieldInProof_6)
     (fun i => .inl (sh (r, i))) fun p => .inl (u r p)
   have ops := submoduleGtProd fun k => actOutMatrix _ _ _
     (fun z : (ι ⊕ 𝓜.intermediateFieldInProof_6) ⊕ Fin a × zMod l → F => z (.inl (.inr k))) (CompCondition.existsArithmeticAbelianHeights _)

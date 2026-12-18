@@ -4,11 +4,11 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix4
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix10
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix9
-public import P.ResidueBoxFamilies.RampProfiles.MatrixGt3
+public import P.ResidueBoxFamilies.RampProfiles.ProductApproxMono
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix5
 public import P.ResidueBoxFamilies.RampProfiles.MatrixIdentity
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
@@ -40,11 +40,11 @@ theorem powBoundInProof_542 (hH : NeZeroMeasurableConditionCondition) : ∃ (nat
       (C * δ₁ + C * em + ResidueFamilyEstimates.oneInProof sc 9) subringInProof_5 (neZeroSubring + 20) em) := by
   obtain ⟨hScIdentity_24, C₁, h₁⟩ := PowLeNamesTheory.existsNeZeroMatrix_4 hH
   obtain ⟨hPowBound_159, C₂, h₂⟩ := PowLeNamesTheory.existsNeZeroMatrix_5 hH
-  obtain ⟨hArtinLSeriesLog, h₃⟩ := PowLeNamesTheory.existsNeZeroMatrix_2 hH
+  obtain ⟨argumentInProof_273, h₃⟩ := PowLeNamesTheory.existsNeZeroMatrix_2 hH
   obtain ⟨hSide_5, h₄⟩ := PowLeNamesTheory.matrixGt_26 hH
   obtain ⟨hPowBoundMatrix, C₅, h₅⟩ := PowLeNamesTheory.existsNeZeroMatrix_3 hH
   obtain ⟨hMatrixIdentity_240, h₆⟩ := PowLeNamesTheory.matrixIdentity_262 hH
-  refine ⟨hScIdentity_24 + hPowBound_159 + hArtinLSeriesLog + hSide_5 + hPowBoundMatrix + hMatrixIdentity_240, max (max C₁ C₅) (max C₂ 1), (le_max_right C₂ 1).trans (le_max_right _ _), fun ce hce => ?_⟩
+  refine ⟨hScIdentity_24 + hPowBound_159 + argumentInProof_273 + hSide_5 + hPowBoundMatrix + hMatrixIdentity_240, max (max C₁ C₅) (max C₂ 1), (le_max_right C₂ 1).trans (le_max_right _ _), fun ce hce => ?_⟩
   obtain ⟨c₁, k₁⟩ := h₁ ce (by omega)
   obtain ⟨c₂, k₂⟩ := h₂ ce (by omega)
   obtain ⟨c₃, k₃⟩ := h₃ ce (by omega)

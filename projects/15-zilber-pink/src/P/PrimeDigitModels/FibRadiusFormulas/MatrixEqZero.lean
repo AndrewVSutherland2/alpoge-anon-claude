@@ -17,13 +17,13 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
 
-theorem matrixEqZero_105 {n n' z : M.F} (h : RadialMetricAction.IdealIndRenameBindData n n' z) (h₁ : 0 ≤ conePairing z n) (h₂ : 0 ≤ conePairing z n') :
+theorem matrixEqZero_105 {n n' z : M.F} (h : RadialMetricAction.ConePairingsCancelAt n n' z) (h₁ : 0 ≤ conePairing z n) (h₂ : 0 ≤ conePairing z n') :
     conePairing z n = 0 := by
-  unfold RadialMetricAction.IdealIndRenameBindData at h; linarith
+  unfold RadialMetricAction.ConePairingsCancelAt at h; linarith
 
-theorem unfoldMatrixBound {n n' x y : M.F} (hn : L2Filtration.IsOpposite n n') (hx : RadialMetricAction.IdealIndRenameBindData n n' x) (hy : RadialMetricAction.IdealIndRenameBindData n n' y) :
-    RadialMetricAction.IdealIndRenameBindData n n' (x ⊞₂ y) := by
-  unfold RadialMetricAction.IdealIndRenameBindData at *
+theorem unfoldMatrixBound {n n' x y : M.F} (hn : L2Filtration.IsOpposite n n') (hx : RadialMetricAction.ConePairingsCancelAt n n' x) (hy : RadialMetricAction.ConePairingsCancelAt n n' y) :
+    RadialMetricAction.ConePairingsCancelAt n n' (x ⊞₂ y) := by
+  unfold RadialMetricAction.ConePairingsCancelAt at *
   have h0 : n ⊞₂ n' = 0 := hn
   have h1 := matrixBound (x ⊞₂ y) n n'
   rw [h0, matrixEqZero] at h1
@@ -33,8 +33,8 @@ theorem unfoldMatrixBound {n n' x y : M.F} (hn : L2Filtration.IsOpposite n n') (
   rw [matrixIdentity n' x, matrixIdentity n' y, matrixIdentity n' (x ⊞₂ y)] at h3
   linarith
 
-theorem monoFderiv {n n' x : M.F} (hx : RadialMetricAction.IdealIndRenameBindData n n' x) (a : ℝ≥0) : RadialMetricAction.IdealIndRenameBindData n n' (a • x) := by
-  unfold RadialMetricAction.IdealIndRenameBindData at *
+theorem monoFderiv {n n' x : M.F} (hx : RadialMetricAction.ConePairingsCancelAt n n' x) (a : ℝ≥0) : RadialMetricAction.ConePairingsCancelAt n n' (a • x) := by
+  unfold RadialMetricAction.ConePairingsCancelAt at *
   rw [matrixIdentity_4, matrixIdentity_4, ← mul_add, hx, mul_zero]
 
 
@@ -55,7 +55,7 @@ theorem ElimInrCondition_2.matrixEqStar (hy : ElimInrCondition_2 B γ y) (s : On
   have h1 := ElimInrCondition_2.topSetoid hγ hy ht
   have h2 := ElimInrCondition_2.topSetoid hγ hy (Ne.symm ht)
   exact ⟨matrixEqZero_105 h1 (hy s).1 (hy t).2,
-    by have := matrixEqZero_105 h2 (hy t).1 (hy s).2; unfold RadialMetricAction.IdealIndRenameBindData at h2; linarith⟩
+    by have := matrixEqZero_105 h2 (hy t).1 (hy s).2; unfold RadialMetricAction.ConePairingsCancelAt at h2; linarith⟩
 
 theorem ElimInrCondition_2.topSetoidMembershipEq (hy : ElimInrCondition_2 B γ y) : conePairing y (V B γ) = 0 ∧ conePairing y (V' B γ) = 0 := by
   have hNeInProof : ((0 : ZMod p) : OnePoint (ZMod p)) ≠ OnePoint.infty := OnePoint.coe_ne_infty 0
@@ -64,7 +64,7 @@ theorem ElimInrCondition_2.topSetoidMembershipEq (hy : ElimInrCondition_2 B γ y
   have h2 := matrixBound y (hyp B γ ((0 : ZMod p) : OnePoint (ZMod p))) (hyp B γ OnePoint.infty)
   rw [← hV] at h1; rw [← hV'] at h2
   have hp := ElimInrCondition_2.setoidInProof_7 hγ hy
-  unfold RadialMetricAction.IdealIndRenameBindData at hp
+  unfold RadialMetricAction.ConePairingsCancelAt at hp
   have a0 := hy ((0 : ZMod p) : OnePoint (ZMod p)); have a1 := hy OnePoint.infty
   constructor <;> linarith [a0.1, a0.2, a1.1, a1.2]
 
@@ -87,7 +87,7 @@ end Plane
 
 
 theorem sumIdentity_83 {n n' : M.F} (hn : L2Filtration.IsOpposite n n') {N : Finset (OnePoint (ZMod p))} {z : OnePoint (ZMod p) → M.F}
-    (hk : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData n n' (z v)) (c : OnePoint (ZMod p) → ℝ≥0) (s : OnePoint (ZMod p)) :
+    (hk : ∀ v ∈ N, RadialMetricAction.ConePairingsCancelAt n n' (z v)) (c : OnePoint (ZMod p) → ℝ≥0) (s : OnePoint (ZMod p)) :
     fibZMod p N (fun v => z v ⊞₂ c v • n) s = fibZMod p N z s ⊞₂ (∑ v ∈ N, c v) • n := by
   unfold fibZMod
   have h := PrimePowerModules.InftyIsDenseTheory.toNatIdentity (p := p) (N := N.map (onePointEmbedding p)) (z := fun u => z (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) u)) hn
@@ -117,7 +117,7 @@ theorem matrixEqZero_28 (u : OnePoint (ZMod p)) : conePairing (setoidInProof B �
   obtain ⟨t, ht⟩ := fieldNeZero hγ u
   obtain ⟨hV, hV'⟩ := setoidMembershipSetoidEq B hγ (Ne.symm ht)
   have hparImpl := (setoidInProof_7 B hγ hγ u).1
-  unfold RadialMetricAction.IdealIndRenameBindData at hparImpl
+  unfold RadialMetricAction.ConePairingsCancelAt at hparImpl
   have hOnePoint_4 := matrixEqIntegral_4 B hγ hγ u u
   have hOnePoint_2 := matrixEqIntegral_6 B hγ hγ t u
   have hByIdentity_47 := matrixEqIntegral_6 B hγ hγ u u

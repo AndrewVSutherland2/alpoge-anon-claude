@@ -5,7 +5,7 @@ import P.EffectiveAbelianVarieties.TraceHeightBounds.ValuationLeMul
 
 namespace ExplicitAbelianVarieties.ThetaHeights
 
-namespace AbelianSettingSiegelCondition
+namespace ThetaConstantsDegreeHeightBound
 
 open ThetaCharacteristics.K NumberField Height Module IntermediateField
 
@@ -65,11 +65,11 @@ theorem logHeightBound_83 {K ι : Type} [Field K] [NumberField K] [Fintype ι] (
   have := mul_le_mul_of_nonneg_right hK' h₀
   linarith
 
-end AbelianSettingSiegelCondition
+end ThetaConstantsDegreeHeightBound
 
-open AbelianSettingSiegelCondition Module Height
+open ThetaConstantsDegreeHeightBound Module Height
 
-theorem infinitePlaceHy : AbelianSettingSiegelCondition := by
+theorem infinitePlaceHy : ThetaConstantsDegreeHeightBound := by
   intro g Ω L _ _ i y hy
   obtain ⟨K, _, _, j, f, ζ, hf, hζ, hK⟩ := aevalEqIntermediateField_2 i
   obtain ⟨κ, infinitePlaceInProof, e⟩ := hy

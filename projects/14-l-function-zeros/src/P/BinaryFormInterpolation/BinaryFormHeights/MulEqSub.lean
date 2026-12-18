@@ -90,7 +90,7 @@ theorem mulEqSub_8 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (h₀ : 
     have hJImpl : ∀ v, arithmeticAction h.W.M.W (BinaryForms.matrixInProof_66 (E.g v) b (k * b)) (arithmeticAction h.W.M.W MatrixDetCondition y) = 0 := fun v => by
       have h1 := H v
       rw [supportMonomialIdentity_16 E hk, arithmeticActionIdentity, ← SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, submoduleSystemEqSupportMonomial E h₀ b v complexInProof_15,
-        BinaryForms.DetFinTwoValSuccTheory.comapSubmoduleIdentity_28 (E.det v) complexInProof_15 (q := b) (by simp [Z]) (k * b),
+        BinaryForms.DetFinTwoValSuccTheory.comapIdentity_28 (E.det v) complexInProof_15 (q := b) (by simp [Z]) (k * b),
         supportMonomialEqBot_2 (U := Z) (q := b) (fun j hj => by simp [Z, hj]), SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subEqBot_3,
         Submodule.mem_bot] at h1
       exact h1
@@ -108,7 +108,7 @@ theorem mulEqSub_8 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (h₀ : 
       y ∈ ((⊤ : h.W.M.Sub (Fin (k * b))).directSum ((SubmoduleSystem.Sub.comap (toF (bbImpl E b))
         (⨅ v, subInProof_90 E u v (b : ℤ) (evalIdentity k b))).directSum (⊥ : h.W.M.Sub (Fin (k * b))))).1 := by
     intro y
-    rw [arithmeticActionIdentity_106, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subEqTop_6, SubmoduleSystem.Sub.subEqBot_3, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction,
+    rw [arithmeticActionIdentity_106, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subEqTop_6, SubmoduleSystem.Sub.subEqBot_3, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction,
       BinaryForms.ComapEqTruncTheory.iffKeyInf, Submodule.mem_bot]
     simp only [Submodule.mem_top, true_and]
     constructor

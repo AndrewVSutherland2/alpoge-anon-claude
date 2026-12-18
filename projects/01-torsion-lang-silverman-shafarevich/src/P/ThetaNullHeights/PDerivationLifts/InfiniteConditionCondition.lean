@@ -54,7 +54,7 @@ def PrimeCharPCondition : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [Infinite k] (𝒮 : UltrafilterTendstoTendstoCharZero k)
     (𝒜 : GenIndexLocRedData 𝒮), ∃ P, 𝒜.GenCoordCondition p P
 
-def AbcRelativeFixedDegreeCondition : Prop := PrimeCharPCondition_213 → PrimeCharPCondition_136 → PrimeCharPCondition_17 → PrimeCharPCondition
+def GlobalPDerivationPolynomialsOfSteps : Prop := PrimeCharPCondition_213 → PrimeCharPCondition_136 → PrimeCharPCondition_17 → PrimeCharPCondition
 
 def PrimeCharPCondition_125 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [Infinite k] (𝒮 : UltrafilterTendstoTendstoCharZero k)

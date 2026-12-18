@@ -77,19 +77,19 @@ theorem lamEven : ThetaGaloisOrbits.LinearOrderedCommGroupWithZeroLam_2 := by
     linear_combination (norm := (apply le_of_eq; module)) Q.existsCharZeroIsAlgClosed.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
   · rw [← logLePow (h0 _) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (by simp [h0]), subEqCard_2 c0, subEqCard_2 (h0 _)]
     linear_combination (norm := (apply le_of_eq; module)) Q.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
-  · have constantZeroImpl : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
-    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero constantZeroImpl).2 B1Impl
+  · have argumentInProof_141 : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
+    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero argumentInProof_141).2 B1Impl
     have t : ∀ a, ψ a ≤ B ∧ 1 ≤ B * ψ a → logLeNatAbs (ψ a) ≤ logLeNatAbs B ∧ -logLeNatAbs (ψ a) ≤ logLeNatAbs B := fun a h => by
-      have := (logLePow one_ne_zero (mul_ne_zero constantZeroImpl (h0 a))).2 h.2
-      rw [valueEqZero_15, mulBoundInProof_5 constantZeroImpl (h0 a)] at this
-      exact ⟨(logLePow (h0 a) constantZeroImpl).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
-    have toAffinePoint := mul_ne_zero constantZeroImpl c0
+      have := (logLePow one_ne_zero (mul_ne_zero argumentInProof_141 (h0 a))).2 h.2
+      rw [valueEqZero_15, mulBoundInProof_5 argumentInProof_141 (h0 a)] at this
+      exact ⟨(logLePow (h0 a) argumentInProof_141).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
+    have toAffinePoint := mul_ne_zero argumentInProof_141 c0
     constructor
-    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       linear_combination (norm := (apply le_of_eq; module)) Q.mprInProof p bp (fun i => t _ (h1 i)) (fun i i' c => t _ (h2 i i' c)) n m hm +
         nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))
     · rw [← logLePow one_ne_zero (mul_ne_zero (pow_ne_zero _ toAffinePoint) (h0 _)), valueEqZero_15, mulBoundInProof_5 (pow_ne_zero _ toAffinePoint) (h0 _),
-        subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+        subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       have := Q.existsCharZeroIsAlgClosed.mprInProof p bp (fun i => by simpa using (t _ (h1 i)).symm)
         (fun i i' c => by simpa using (t _ (h2 i i' c)).symm) n m hm
       linear_combination (norm := (apply le_of_eq; module)) this + nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))
@@ -100,7 +100,7 @@ namespace OptimalSubvarieties.ThetaGaloisOrbits.K
 open Matrix Complex SiegelModularVarieties
 open SiegelModularVarieties.GaloisOrbitLemmas (LtImpl aevalIdentity_2 mvPolynomialPolynomial_3 relIndexIdentity matrixInProof_49 CardSubalgebraCondition)
 variable {g r M : ℕ}
-theorem addBound_526 (subIsSymm : MatrixCoreConditionCondition) : ∃ e : ℕ, e = 144 ∧ ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ detEqUniv g r,
+theorem addBound_526 (subIsSymm : MatrixCoreConditionCondition) : ∃ e : ℕ, e = 144 ∧ ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ upperLeftSiegelDomain g r,
     OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ L : ℕ, 0 < L → ∀ (Γ : Type) [LinearOrderedCommGroupWithZero Γ] (ν : ℂ → Γ)
     (A : Subring ℂ) (K B : Γ), 1 ≤ K → 1 ≤ B → (∀ a, mulNotMemNonunits (M * L) c₀ T a ∈ A) →
     (∀ k, matrixInProof_49 (2 * (M * L)) k ∈ A ∧ ν (matrixInProof_49 (2 * (M * L)) k) = 1) → (∀ x ∈ A, ∀ y ∈ A, ν (x * y) = ν x * ν y) →
@@ -145,7 +145,7 @@ theorem addBound_526 (subIsSymm : MatrixCoreConditionCondition) : ∃ e : ℕ, e
     congr 1
     conv_lhs => rw [hltInProof, mul_smul, ← mapSmulElim, ← hltInProof]
     rfl
-  have finsuppStrictBound : (-(4 * l)) • up (g := g) (sigmaInProof (none : Ox r)) = 0 :=
+  have argumentInProof_399 : (-(4 * l)) • up (g := g) (sigmaInProof (none : Ox r)) = 0 :=
     aEqB_19 (by simp [up]) (by simp [up]) (by simp [up]) (by simp [up, sigmaInProof])
   obtain ⟨-, t2, t3Impl, univPiFinset⟩ := tr _ _ Γ (l • toFunMapAdd_5 r).toAddMonoidHom 2 K B φ ψ ⟨⟨hK, hB⟩, fun a => congrArg ν (S.even a),
     fun a b c d y h => by
@@ -155,11 +155,11 @@ theorem addBound_526 (subIsSymm : MatrixCoreConditionCondition) : ∃ e : ℕ, e
             mul _ (powMemMem a) _ (powMemMem b)]⟩
       obtain ⟨i, hi⟩ := triImpl _ (modelInProof a b c d).1 _ (fun i => mul_mem (onePointSubfield _).1 (modelInProof _ _ _ _).1) (S.cardEqSum a b c d y h)
       rw [(modelInProof _ _ _ _).2, mul _ (onePointSubfield _).1 _ (modelInProof _ _ _ _).1, (onePointSubfield _).2, one_mul, (modelInProof _ _ _ _).2, mul_smul] at hi
-      exact ⟨relIndexIdentity i, hi⟩, le, fun a => ⟨_, rfl⟩, finsuppStrictBound ▸ pB none, fun m => by
+      exact ⟨relIndexIdentity i, hi⟩, le, fun a => ⟨_, rfl⟩, argumentInProof_399 ▸ pB none, fun m => by
       obtain ⟨c, hc, h⟩ := U1Impl.2 m
       choose k hk using h
       have := lo _ (U2Impl c hc)
-      rw [← co, finsuppStrictBound, zero_add] at this
+      rw [← co, argumentInProof_399, zero_add] at this
       refine ⟨k, this.trans_eq (congrArg (B * φ ·) ?_)⟩
       change _ = l • inrGtEqMatrix _
       rw [← mapSmulElim, ← mapSmulElim, ← hl']
@@ -228,7 +228,7 @@ theorem addBound_526 (subIsSymm : MatrixCoreConditionCondition) : ∃ e : ℕ, e
     fun i => ((cm a i : ℕ) : ℤ), (one_le_pow_iff_of_nonneg zero_le' inlInr_2).1 (s2.trans ((mul_le_mul' le_rfl s4Impl).trans ?_))⟩
   rw [mul_pow _ (ν _), ← mul_assoc, mul_comm (_ ^ (e * ((N * n) ^ 2 + 1)))]
   exact mul_le_mul' b le_rfl
-theorem inrLeValuation_2 (subIsSymm : MatrixCoreConditionCondition) : ∃ e : ℕ, e = 144 ∧ ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ detEqUniv g r,
+theorem inrLeValuation_2 (subIsSymm : MatrixCoreConditionCondition) : ∃ e : ℕ, e = 144 ∧ ∀ g r M (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T ∈ upperLeftSiegelDomain g r,
     OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ L : ℕ, 0 < L → ∀ (O : ValuationSubring ℂ) (B : O.ValueGroup), 1 ≤ B →
     (∀ c, O.valuation (F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c) ≤ B) →
     (∃ U, ExpConditionInlCondition U ∧ ∀ c ∈ U, 1 ≤ B * O.valuation (F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c)) → ∀ (a : LtImpl (g + r)) (n : ℕ),
@@ -258,7 +258,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (LtImpl aevalIdentity_2 mvPolynomi
 open SiegelModularVarieties.IntegralClosureBounds (subringInProof_15 subringInProof_12 submoduleMatrix_5 val mvPolynomialInProof_8 ModelInProof HsImpl submoduleInProof_10 Bd PbImpl powBoundInProof)
 open MvPolynomial (aeval)
 variable {g r M m : ℕ}
-theorem existsCharZeroSubmodule_2 (subIsSymm : MatrixCoreConditionCondition) (r : ℕ) : ∃ E : ℕ, E = 288 * (r ^ 2 + 1) ∧ ∀ g M m (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T₁ ∈ detEqUniv g r,
+theorem existsCharZeroSubmodule_2 (subIsSymm : MatrixCoreConditionCondition) (r : ℕ) : ∃ E : ℕ, E = 288 * (r ^ 2 + 1) ∧ ∀ g M m (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T₁ ∈ upperLeftSiegelDomain g r,
     OptimalSubvarieties.co M T₁ (none, c₀) ≠ 0 → ∀ (σ 𝕃 : Type) [Field 𝕃] [CharZero 𝕃] (T : σ → 𝕃) (ξ : Fin m → 𝕃) (j : 𝕃 →+* ℂ)
     (x : elimAddCases g r M → Fin m) (w : 𝕃) (N X D Y : ℕ), (∀ c, j (ξ (x c)) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T₁ c) → 0 < N →
     N ≤ 2 ^ X → (∀ i, HsImpl T (N * ξ i) X (2 ^ X)) → w ≠ 0 → HsImpl T w 1 1 → 0 < D →
@@ -269,8 +269,8 @@ theorem existsCharZeroSubmodule_2 (subIsSymm : MatrixCoreConditionCondition) (r 
   obtain ⟨e', hAddBound_60, gb⟩ := addBound_526 subIsSymm
   refine ⟨(e + e') * (r ^ 2 + 1), by rw [hAddSubgroupConst, hAddBound_60], ?_⟩
   clear hAddSubgroupConst hAddBound_60
-  rintro g M m c₀ h4 hM T₁ hT n0 σ 𝕃 _ _ T ξ j x w N X D Y hx inlInr_2 hEqInProof_56 hξ finsuppStrictBound hw D0Impl ⟨U, hU, inv⟩ hY L a y hL ha hy
-  have mvPowerSeriesDegree : j w ≠ 0 := (map_ne_zero j).2 finsuppStrictBound
+  rintro g M m c₀ h4 hM T₁ hT n0 σ 𝕃 _ _ T ξ j x w N X D Y hx inlInr_2 hEqInProof_56 hξ argumentInProof_399 hw D0Impl ⟨U, hU, inv⟩ hY L a y hL ha hy
+  have mvPowerSeriesDegree : j w ≠ 0 := (map_ne_zero j).2 argumentInProof_399
   have ja : ∀ f : MvPolynomial (Fin m) ℤ, j (aeval ξ f) = mvPolynomialInProof_8 (fun i => j (ξ i)) f := fun f =>
     MvPolynomial.comp_aeval_apply ξ j.toIntAlgHom f
   have pos : ∀ (O : ValuationSubring ℂ) {z : ℂ}, z ≠ 0 → 0 < O.valuation z := fun O z h =>
@@ -401,7 +401,7 @@ theorem mPosSubmoduleZMod (subIsSymm : MatrixCoreConditionCondition) (uniformPoi
       ((((SiegelOptimalBounds.addSubgroupInProof_6.const 4).mul SiegelOptimalBounds.addSubgroupInProof_6.idImpl).pow (g + g)).mul ((((SiegelOptimalBounds.addSubgroupInProof_6.const 8).mul SiegelOptimalBounds.addSubgroupInProof_6.idImpl).add (SiegelOptimalBounds.addSubgroupInProof_6.const 1)).pow r))))
   have hCardBoundIdentity := MixedSiegelBounds.R.cardBound_29 hB₀ hg₀ hr₀ hOneBound_23
   have hCardBoundIdentity_2 : q ≤ SiegelOptimalBounds.E 2 R₀ := MixedSiegelBounds.R.cardBound_105 (hB₀.E 1) (MixedSiegelBounds.R.addBound_37 hB₀ hg₀ hr₀)
-  refine ⟨c, (by refine SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hB₀ ?_) (by norm_num); rw [hCard_10, hAddSubgroupConst]; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.max) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)), ?_⟩
+  refine ⟨c, (by refine SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hB₀ ?_) (by norm_num); rw [hCard_10, hAddSubgroupConst]; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.max) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)), ?_⟩
   clear hCard_10 hAddSubgroupConst hCardBoundIdentity hCardBoundIdentity_2
   rintro L _ _ _ I c₀ C t S X Z T ξ ev N G l ⟨logLeSubmodule, finsuppAntidiagIffDegree, ⟨Q, sQ, eQImpl⟩, ty, -⟩ odd ⟨⟨s1, s2, n1, n2Impl, ez, euImpl⟩, ok⟩
   have c1 := hc X logLeSubmodule
@@ -410,17 +410,17 @@ theorem mPosSubmoduleZMod (subIsSymm : MatrixCoreConditionCondition) (uniformPoi
   have analyticAtInProof := odd.pos
   obtain ⟨rtImpl, sU⟩ := ok l odd
   let w : L := cond t.isLeft 1 (T 0)
-  have finsuppStrictBound : w ≠ 0 ∧ HsImpl T w 1 1 := by
+  have argumentInProof_399 : w ≠ 0 ∧ HsImpl T w 1 1 := by
     simp only [w]; cases t.isLeft
     exacts [⟨finsuppAntidiagIffDegree.basis.1.ne_zero 0, HsImpl.existsArithmeticAbelianHeights 0⟩, ⟨one_ne_zero, HsImpl.ackMembership.mono zero_le_one le_rfl⟩]
   let U : Bool → LtImpl (g + r) → L := fun b => cond b (G.U' l) (G.U l)
-  have constantCoeffEqAdd : ∀ b, cond b G.T' G.T ∈ detEqUniv g r ∧ OptimalSubvarieties.co M (cond b G.T' G.T) (none, c₀) ≠ 0 ∧
+  have constantCoeffEqAdd : ∀ b, cond b G.T' G.T ∈ upperLeftSiegelDomain g r ∧ OptimalSubvarieties.co M (cond b G.T' G.T) (none, c₀) ≠ 0 ∧
       (∀ c, G.j (ξ (cond b I.u' I.u c)) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (cond b G.T' G.T) c) ∧
       ∀ a, G.j (U b a) = mulNotMemNonunits l c₀ (cond b G.T' G.T) a := fun b => by
     cases b
     exacts [⟨s1, n1, fun c => (euImpl c).1, fun a => (sU a).1⟩, ⟨s2, n2Impl, fun c => (euImpl c).2, fun a => (sU a).2⟩]
   have hU := fun b a (ha : submoduleInProof_39 l a) => hE g M m c₀ (Dvd.dvd.trans ⟨16, rfl⟩ lv.1) M0 _ (constantCoeffEqAdd b).1 (constantCoeffEqAdd b).2.1 _ L T ξ G.j
-    _ w N X _ (submoduleZMod_11 X) (constantCoeffEqAdd b).2.2.1 finsuppAntidiagIffDegree.pos finsuppAntidiagIffDegree.le finsuppAntidiagIffDegree.hs finsuppStrictBound.1 finsuppStrictBound.2 (by omega)
+    _ w N X _ (submoduleZMod_11 X) (constantCoeffEqAdd b).2.2.1 finsuppAntidiagIffDegree.pos finsuppAntidiagIffDegree.le finsuppAntidiagIffDegree.hs argumentInProof_399.1 argumentInProof_399.2 (by omega)
     (by simpa only [← eQImpl] using submoduleEqCond ty sQ le_rfl b) le_rfl l a _ analyticAtInProof (inrLeMul_2 ha) ((constantCoeffEqAdd b).2.2.2 a)
   generalize submoduleZMod_11 X = Y at hU c1
   have subringInProof_80 : ∀ k, G.ζ l k ∈ subringInProof_15 T := fun k => IntegralClosureBounds.aMemO.2 fun O _ => by
@@ -464,8 +464,8 @@ theorem mPosSubmoduleZMod (subIsSymm : MatrixCoreConditionCondition) (uniformPoi
         have := hx (.inr (b, p))
         simp only [x, Sum.elim_inr, if_pos h1, ← mul_assoc w] at this
         rw [G.j.injective h2]
-        exact mul_mem (a1 k) (d _ _ (mul_ne_zero (mul_ne_zero finsuppStrictBound.1 (pow_ne_zero _ (mul_ne_zero two_ne_zero inlInr_2)))
-          (pow_ne_zero _ finsuppStrictBound.1)) (mul_assoc w _ _ ▸ toXInProof E) this)
+        exact mul_mem (a1 k) (d _ _ (mul_ne_zero (mul_ne_zero argumentInProof_399.1 (pow_ne_zero _ (mul_ne_zero two_ne_zero inlInr_2)))
+          (pow_ne_zero _ argumentInProof_399.1)) (mul_assoc w _ _ ▸ toXInProof E) this)
       refine IntermediateField.adjoin_le_iff.2 ?_
       rintro _ (((⟨i, rfl⟩ | ⟨k, rfl⟩) | ⟨a, ha, rfl⟩) | ⟨a, ha, rfl⟩)
       exacts [d N _ inlInr_2 (natCast_mem E N) (hx (.inl (.inl i))), a1 k, a2 false a ha, a2 true a ha]

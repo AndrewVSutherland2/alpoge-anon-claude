@@ -31,9 +31,9 @@ theorem aevalNeIdeal [NeZero (ringHomEqSupport a)] {C : Matrix (Fin (ringHomEqSu
   obtain ⟨σ, σ', s1, s2, s3Impl, -, s4Impl⟩ := subIsSymm ψ π g T k u subRightInProof commuteInProof_60 x.d x.i x.s (by omega)
   obtain ⟨U, u1, primrecGtUnpair, -⟩ := x.finrankBound s1 s2
   have : Nonempty (Fin g ⊕ Fin g) := ⟨.inl ⟨0, by omega⟩⟩
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ := (h.pull (R1Impl s1)).castRingHomIdentity (by
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ := (h.pull (R1Impl s1)).castRingHomIdentity (by
     rw [primrecGtUnpair, s3Impl, mapJCastHomEq, det_mul, mul_pow, sq, sq, ← det_mul, ← det_mul, J_squared, u1, ← det_mul]; simp)
-  obtain ⟨Y, y1Impl, -, y2⟩ := mulIdentity_41 ir x.i x.c (v := σ' *ᵥ fun i => w i) (fun z => finsuppStrictBound (funext fun i => by
+  obtain ⟨Y, y1Impl, -, y2⟩ := mulIdentity_41 ir x.i x.c (v := σ' *ᵥ fun i => w i) (fun z => argumentInProof_399 (funext fun i => by
     simpa [s1] using congrFun (congrArg (σ *ᵥ ·) z) i)) (by rw [mulVec_mulVec, ← s2, Matrix.mul_assoc, s1, Matrix.mul_one])
   have derivationMvPolynomial : TrdegOverCondition ((T + 2) ^ c) (matrixInProof_383 a (σ' *ᵥ fun i => w i)) := valuationIffMul.2 ((valuationIffMul.1 s4Impl).imp fun q z => ⟨z.1, z.2.1, fun i l => by
     simp only [matrixInProof_383, of_apply, mulVec, dotProduct, Finset.mul_sum]

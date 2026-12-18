@@ -8,7 +8,7 @@ open scoped Nat
 
 theorem locInProof_2 : DualDualConditionExpansionData := by
   have existsMemOfMeasureNeZeroOfAe := evalNeEq lamLamBound arithmeticAbelianHeights_11
-  have reflInProof_13 : MatrixSiegelCondition_27 := arithmeticAbelianHeights_131 HomBindEvenIffTwoDvdTheory.differentiableDifferentiableOnUniv
+  have reflInProof_13 : ExistsThetaRatioJacobianNeZero := arithmeticAbelianHeights_131 HomBindEvenIffTwoDvdTheory.differentiableDifferentiableOnUniv
   have hU := leAntisymmInProof nonnegativeGtIsIntegral
   have hT := intermediateFieldInclusion hU
   exact ⟨valuationMembershipValuation, algebraicClosureIntermediateField, topFormModelSmulAssoc,
@@ -53,30 +53,30 @@ theorem logBound_281 (g M : ℕ) : Real.log (factorialInProof_61 g M * (factoria
   rw [Real.log_mul (by positivity) (by positivity), Real.log_sqrt (by positivity), Real.log_inv]
   linarith [Real.log_le_self (Nat.cast_nonneg (factorialInProof_61 g M * (factorialInProof_66 g M)! ^ (6 * g)))]
 
-theorem locLogBound_2 (S : Neron.BirationalData) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeight.MatrixSiegelCondition_20 M₁ C₁)
+theorem locLogBound_2 (S : Neron.BirationalData) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeight.HalfDimBoundWith M₁ C₁)
     {C : ℕ → ℕ → ℕ → ℕ}
     (le : ∀ g n d, rootAck M₁ (fun g => expSubringMinFactorial g * expSubringMinFactorial g) C₁ factorialInProof_161 g n d ≤ C g n d) :
     IsNeronIsProperCondition ∧ EventuallyFunctionFieldCondition C ∧ NumberFieldAbelianVarietyCondition_7 C :=
   hyperbolicGtAck locInProof_2 S hθ ackBoundValuePos (fun g M hM hd =>
     coneDifferentiableRingHom g M hM ((ackBoundValuePos g).2 M hM hd).2.2.2.2.1) logBound_281 le
 
-theorem rootAckLePow {H : ℕ → ℕ} (h : ValuationCondition H) {M₁ N δ : ℕ → ℕ → ℕ} {L₁ L₂ L₃ C₁ : ℕ → ℕ}
+theorem rootAckLePow {H : ℕ → ℕ} (h : IsGrowthFunction H) {M₁ N δ : ℕ → ℕ → ℕ} {L₁ L₂ L₃ C₁ : ℕ → ℕ}
     (hM : ∀ g n, M₁ g n ≤ H (g + n)) (hN : ∀ g M, N g M ≤ H (g + M)) (hδ : ∀ g M, δ g M ≤ H (g + M))
     (h₁ : ∀ g, L₁ g ≤ H g) (h₂ : ∀ g, L₂ g ≤ H g) (h₃ : ∀ g, L₃ g ≤ H g) (hC : ∀ t, C₁ t ≤ H t) (g n d : ℕ) :
     rootAck M₁ (fun g => L₁ g * L₂ g * L₃ g * (L₁ g * L₂ g * L₃ g)) (fun g n M d => C₁ (g + n + M + d))
       (fun g M => N g M * (δ g M)! ^ (6 * g) + 16 * (2 * (g + 1)!) ^ g) g n d ≤ H^[200] (g + n + d) := by
   have two : ∀ {F : ℕ → ℕ → ℕ}, (∀ x y, F x y ≤ H (x + y)) → ∀ {k x y : ℕ}, x ≤ H^[k] (g + n + d) →
       y ≤ H^[k] (g + n + d) → F x y ≤ H^[k + 1 + 1] (g + n + d) := fun hF _ _ _ hx hy =>
-    (hF _ _).trans (h.powBoundInProof_4 (h.add_memInProof hx hy))
+    (hF _ _).trans (h.powBoundInProof_4 (h.add_le_iterate_succ hx hy))
   have hg : g ≤ H^[0] (g + n + d) := show g ≤ g + n + d by omega
   have hn : n ≤ H^[0] (g + n + d) := show n ≤ g + n + d by omega
   have hd : d ≤ H^[0] (g + n + d) := show d ≤ g + n + d by omega
   unfold rootAck factorialInProof_49
-  refine h.add_memInProof (i := 199) (h.add_memInProof (i := 198) ?_ (infinitePlaceLeLogHeight h (n := 100) 97 ?_ fun _ _ => ?_)) ?_
+  refine h.add_le_iterate_succ (i := 199) (h.add_le_iterate_succ (i := 198) ?_ (infinitePlaceLeLogHeight h (n := 100) 97 ?_ fun _ _ => ?_)) ?_
   repeat' with_reducible first
     | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply two hM | apply two hN
     | apply two hδ | apply arithmeticCondition_14 h h₁ | apply arithmeticCondition_14 h h₂ | apply arithmeticCondition_14 h h₃ | apply arithmeticCondition_14 h hC
-    | apply h.add_memInProof | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le | apply h.factorialLeExp | beta_reduce
+    | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ | apply h.factorial_le_iterate_succ | beta_reduce
 
 theorem ackGt_22 (S : ThetaNullHeight.BirationalData) (S' : Neron.BirationalData) {M₃ : ℕ → ℕ → ℕ} (hA : ThetaNullHeight.LiftPositivityCondition_3 M₃)
     (hM : ∀ g n, M₃ g n ≤ ack 6 (g + n + 5)) :

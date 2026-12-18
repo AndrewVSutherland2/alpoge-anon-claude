@@ -117,13 +117,13 @@ variable {K : Type} [Field K] [CharZero K] (κ : IntermediateField ℚ K) {s : �
 theorem algebraMapIdentity_63 (ext : CharZeroIntermediateFieldCondition_3) (hξ : IsTranscendenceBasis κ ξ) (hD : ArithmeticCondition_45 κ D ξ) {L : Type}
     [Field L] [CharZero L] [Algebra K L] (d : Derivation ℚ K L) (hd : ∀ x ∈ κ, d x = 0) (y : K) :
     d y = ∑ j, d (ξ j) / algebraMap K L (ξ j) * algebraMap K L (D j y) := by
-  have hValueNeZero_17 : ∀ j, ξ j ≠ 0 := hξ.1.ne_zero
+  have argumentInProof_430 : ∀ j, ξ j ≠ 0 := hξ.1.ne_zero
   have aevalInProof_89 : ∀ j k, D j (ξ k) = if j = k then ξ k else 0 := by
     intro j k
     have h := hD.2 j k
     split_ifs at h ⊢ with hjk
-    · exact (div_eq_one_iff_eq (hValueNeZero_17 k)).1 h
-    · exact (div_eq_zero_iff.1 h).resolve_right (hValueNeZero_17 k)
+    · exact (div_eq_one_iff_eq (argumentInProof_430 k)).1 h
+    · exact (div_eq_zero_iff.1 h).resolve_right (argumentInProof_430 k)
   have hDerivationEqSum : ∀ (f : Fin s → Derivation ℚ K L) (y : K), (∑ j, f j) y = ∑ j, f j y := fun f y => by
     rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]
     rfl
@@ -142,7 +142,7 @@ theorem algebraMapIdentity_63 (ext : CharZeroIntermediateFieldCondition_3) (hξ 
   · intro k
     rw [happ]
     simp only [aevalInProof_89, apply_ite, map_zero, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-    rw [div_mul_cancel₀ _ ((map_ne_zero _).2 (hValueNeZero_17 k)), sub_self]
+    rw [div_mul_cancel₀ _ ((map_ne_zero _).2 (argumentInProof_430 k)), sub_self]
 
 theorem matrixAlgebraMap_2 (ext : CharZeroIntermediateFieldCondition_3) (hξ : IsTranscendenceBasis κ ξ) (hD : ArithmeticCondition_45 κ D ξ) {L : Type}
     [Field L] [CharZero L] [Algebra K L] {b : ℕ} (Δ : Fin b → Derivation ℚ K L) (hΔ : ∀ a, ∀ x ∈ κ, Δ a x = 0)

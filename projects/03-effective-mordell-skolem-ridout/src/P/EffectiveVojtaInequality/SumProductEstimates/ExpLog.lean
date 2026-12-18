@@ -369,14 +369,14 @@ theorem expLogLeFilter (hE : MatrixLogCondition) (hC' : MatrixExpCondition_4) {�
         have fx : σ.F.r (x.1.1, x.1.2.2) (x.2.1, x.2.2.2) := by
           simp only [MvPolynomialSmallAevalIsLeftData.wxImpl, Prod.mk.injEq, Quotient.eq] at hxw
           exact iooCarrier_4 _ (hsupp _ hx1).1 _ (hsupp _ hx2).1 _ (hsupp _ hx1).2.2 _ (hsupp _ hx2).2.2 hxw.1 hxw.2.2
-        have xEqZero : σ.F.r (y.1.1, y.1.2.2) (y.2.1, y.2.2.2) := by
+        have argumentInProof_444 : σ.F.r (y.1.1, y.1.2.2) (y.2.1, y.2.2.2) := by
           simp only [MvPolynomialSmallAevalIsLeftData.wxImpl, Prod.mk.injEq, Quotient.eq] at hyw
           exact iooCarrier_4 _ (hsupp _ hy1).1 _ (hsupp _ hy2).1 _ (hsupp _ hy1).2.2 _ (hsupp _ hy2).2.2 hyw.1 hyw.2.2
         have hc' : x.1.2.2 = y.1.2.2 := hc
         have fxy : σ.F.r (x.1.1, x.1.2.2) (y.1.1, y.1.2.2) := by
           rw [← hc']
           exact hMu_4 _ (hsupp _ hx1).1 _ (hsupp _ hy1).1 _ (hsupp _ hx1).2.2 hr
-        exact Quotient.sound (σ.F.iseqv.trans (σ.F.iseqv.symm fx) (σ.F.iseqv.trans fxy xEqZero)))
+        exact Quotient.sound (σ.F.iseqv.trans (σ.F.iseqv.symm fx) (σ.F.iseqv.trans fxy argumentInProof_444)))
     have h2 : ν.suppInProof (fun x => AddSubgroupMatrixWIdentityData x.2) (fun x => Quotient.mk σ.F (x.2.1, x.2.2.2)) =
         μ.suppInProof AddSubgroupMatrixWIdentityData (fun ω => Quotient.mk σ.F (ω.1, ω.2.2)) :=
       SndSwapFstSwapTheory.unfoldMatrixEq ν μ _ _ _ _ fun E =>

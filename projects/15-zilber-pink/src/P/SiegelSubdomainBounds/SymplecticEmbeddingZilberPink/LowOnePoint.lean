@@ -4,8 +4,8 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.B
 open Matrix Complex SubdomainZilberPink Finset
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
@@ -47,17 +47,17 @@ theorem mulVecDotProductEq (x y : Fin n → R) : ad L R x *ᵥ y = -(ad L R y *�
   rw [sum_comm]
   exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by rw [L.alt i j k]; push_cast; ring
 
-theorem traceIdentity (x y : Fin n → R) : x ⬝ᵥ isKillingDistinct L R *ᵥ y = (ad L R x * ad L R y).trace := by
-  have e : ∀ i j, isKillingDistinct L R i j = ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map (Int.cast : ℤ → R)).trace := fun i j => by
-    simp [isKillingDistinct, trace, mul_apply]
+theorem traceIdentity (x y : Fin n → R) : x ⬝ᵥ killingMatrix L R *ᵥ y = (ad L R x * ad L R y).trace := by
+  have e : ∀ i j, killingMatrix L R i j = ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map (Int.cast : ℤ → R)).trace := fun i j => by
+    simp [killingMatrix, trace, mul_apply]
   rw [ad, ad, sum_mul_sum]
   simp only [smul_mul_smul_comm, trace_sum, trace_smul]
   simp only [mulVec, dotProduct, mul_sum, e, smul_eq_mul]
   exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
 
-theorem matrixCastEq : (isKillingDistinct L R)ᵀ = isKillingDistinct L R := Matrix.ext fun i j => congrArg Int.cast (trace_mul_comm _ _)
+theorem matrixCastEq : (killingMatrix L R)ᵀ = killingMatrix L R := Matrix.ext fun i j => congrArg Int.cast (trace_mul_comm _ _)
 
-theorem addEqZero (x : Fin n → R) : (ad L R x)ᵀ * isKillingDistinct L R + isKillingDistinct L R * ad L R x = 0 := mvPolynomialIdentity_4 fun u v => by
+theorem addEqZero (x : Fin n → R) : (ad L R x)ᵀ * killingMatrix L R + killingMatrix L R * ad L R x = 0 := mvPolynomialIdentity_4 fun u v => by
   rw [add_mulVec, dotProduct_add, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity,
     mulIdentity_3, mulIdentity_3, zero_mulVec, dotProduct_zero, sub_mul, mul_sub, trace_sub, trace_sub, mul_assoc, trace_mul_comm (ad L R x),
     mul_assoc, mul_assoc]
@@ -70,7 +70,7 @@ theorem idealIdentityEqOne : idealIdentity R (1 : GL (Fin n) ℤ) = 1 := Matrix.
 theorem idealIdentityIdentity (γ : GL (Fin n) ℤ) : idealIdentity R γ * idealIdentity R γ⁻¹ = 1 ∧ idealIdentity R γ⁻¹ * idealIdentity R γ = 1 :=
   ⟨by rw [← idealIdentityIdentity_2, mul_inv_cancel, idealIdentityEqOne], by rw [← idealIdentityIdentity_2, inv_mul_cancel, idealIdentityEqOne]⟩
 
-theorem idealIdentityIdentity_3 {γ : GL (Fin n) ℤ} (h : ArithmeticActionCondition_2 L J₀ γ) (x : Fin n → R) :
+theorem idealIdentityIdentity_3 {γ : GL (Fin n) ℤ} (h : IsAut L J₀ γ) (x : Fin n → R) :
     idealIdentity R γ * ad L R x = ad L R (idealIdentity R γ *ᵥ x) * idealIdentity R γ := by
   have mp : ∀ y : Fin n → ℤ, (ad L ℤ y).map (Int.cast : ℤ → R) = ad L R fun i => y i := fun y => by
     ext p q
@@ -85,10 +85,10 @@ theorem idealIdentityIdentity_3 {γ : GL (Fin n) ℤ} (h : ArithmeticActionCondi
   rw [matrixIdentity_13, matrixIdentity_13, pi_eq_sum_univ' x]
   simp only [map_sum, map_smul, mulVec_sum, mulVec_smul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul, e]
 
-theorem idealIdentityIdentity_5 {γ : GL (Fin n) ℤ} (h : ArithmeticActionCondition_2 L J₀ γ) (x : Fin n → R) :
+theorem idealIdentityIdentity_5 {γ : GL (Fin n) ℤ} (h : IsAut L J₀ γ) (x : Fin n → R) :
     ad L R (idealIdentity R γ *ᵥ x) = idealIdentity R γ * ad L R x * idealIdentity R γ⁻¹ := by rw [idealIdentityIdentity_3 h, mul_assoc, (idealIdentityIdentity γ).1, mul_one]
 
-theorem idealIdentityIdentity_4 {γ : GL (Fin n) ℤ} (h : ArithmeticActionCondition_2 L J₀ γ) : (idealIdentity R γ)ᵀ * isKillingDistinct L R * idealIdentity R γ = isKillingDistinct L R := mvPolynomialIdentity_4 fun u v => by
+theorem idealIdentityIdentity_4 {γ : GL (Fin n) ℤ} (h : IsAut L J₀ γ) : (idealIdentity R γ)ᵀ * killingMatrix L R * idealIdentity R γ = killingMatrix L R := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity, idealIdentityIdentity_5 h u, mul_assoc,
     idealIdentityIdentity_5 h v, ← mul_assoc (idealIdentity R γ⁻¹), ← mul_assoc (idealIdentity R γ⁻¹), (idealIdentityIdentity γ).2, one_mul, ← mul_assoc, trace_mul_comm,
     ← mul_assoc, ← mul_assoc, (idealIdentityIdentity γ).2, one_mul]
@@ -96,14 +96,14 @@ end
 
 variable {R : Type} [Field R] [CharZero R]
 
-theorem detNeZero (h : J₀ ∈ pts L) : (isKillingDistinct L R).det ≠ 0 := by
-  have e : ∀ (S : Type) [CommRing S], (isKillingDistinct L S).det = ((isKillingDistinct L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct L ℤ)).symm
+theorem detNeZero (h : J₀ ∈ periodPoints L) : (killingMatrix L R).det ≠ 0 := by
+  have e : ∀ (S : Type) [CommRing S], (killingMatrix L S).det = ((killingMatrix L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix L ℤ)).symm
   have := h.2.det_pos.ne'
   rw [det_neg, det_mul, e] at this
   rw [e]
   exact Int.cast_ne_zero.2 (Int.cast_ne_zero.1 (left_ne_zero_of_mul (right_ne_zero_of_mul this)))
 
-theorem xEqZero_2 (h : J₀ ∈ pts L) {x : Fin n → R} (e : ad L R x = 0) : x = 0 :=
+theorem xEqZero_2 (h : J₀ ∈ periodPoints L) {x : Fin n → R} (e : ad L R x = 0) : x = 0 :=
   eq_zero_of_mulVec_eq_zero (detNeZero h) (funext fun i => by
     have := traceIdentity (L := L) (Pi.single i 1) x
     rwa [e, mul_zero, trace_zero, single_dotProduct, one_mul] at this)
@@ -147,7 +147,7 @@ theorem addIdentity_90 (x y : Fin n → R) (w w' : Fin m → R) : (continuousLin
   simp only [mulIdentity_146, add_mul, mul_add, (commuteInProof_5 c w y).eq, (commuteInProof_5 c w' x).eq, (commuteInProof_14 c w w').eq]
   abel
 
-theorem xEqY_11 (h : J₀ ∈ pts L) {x y : Fin n → R} {A B : matrixSymplecticGroup g R} (a : ∀ u, Commute A (continuousLinearMapProj_2 R c u))
+theorem xEqY_11 (h : J₀ ∈ periodPoints L) {x y : Fin n → R} {A B : matrixSymplecticGroup g R} (a : ∀ u, Commute A (continuousLinearMapProj_2 R c u))
     (b : ∀ u, Commute B (continuousLinearMapProj_2 R c u)) (e : continuousLinearMapProj_2 R c x + A = continuousLinearMapProj_2 R c y + B) : x = y := by
   refine sub_eq_zero.1 (xEqZero_2 h (mvPolynomialIdentity_4 fun u v => congrArg _ (injectiveInProof_30 c ?_)))
   rw [mulIdentity_146, zero_mulVec, map_zero, map_sub, show continuousLinearMapProj_2 R c x - continuousLinearMapProj_2 R c y = B - A from sub_eq_sub_iff_add_eq_add.2
@@ -206,14 +206,14 @@ theorem toSubringInProof_3 (logLeMul : ModelSequenceOfBlowupsCondition) : Siegel
     rintro _ (⟨i, rfl⟩ | ⟨i, rfl⟩)
     exacts [(h1 _).2 (c.hAddEqZero_3 i), (h1 _).2 (c.evalEqZero_14 i)]) h)
 
-theorem memMatrixMembership (l1 : coefficientNormImpl) : c.subringMvPolynomial_3 c.τ₀ J₀ :=
+theorem memMatrixMembership (l1 : ComplexStructureFacts) : c.subringMvPolynomial_3 c.τ₀ J₀ :=
   ⟨⟨c.mem, _, matrixMembership_8 c J₀, c.ofRealIdentity⟩, ((((l1 g).1 _ c.mem).2.2.2.2 _).1 c.ofRealIdentity).symm⟩
-theorem matrixMembershipSubIff (l1 : coefficientNormImpl) {τ : Pt g} {x : Fin n → ℝ} (h : τ ∈ pNeEval g) (e : ofRealIdentity τ = c.matrixInProof_73 x) : c.subringMvPolynomial_3 τ x :=
+theorem matrixMembershipSubIff (l1 : ComplexStructureFacts) {τ : Pt g} {x : Fin n → ℝ} (h : τ ∈ pNeEval g) (e : ofRealIdentity τ = c.matrixInProof_73 x) : c.subringMvPolynomial_3 τ x :=
   ⟨⟨h, _, matrixMembership_8 c x, (((l1 g).1 _ h).2.2.2.2 _).2 e.symm⟩, e⟩
 variable {c}
 theorem subIff_2 (logLeMul : ModelSequenceOfBlowupsCondition) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : IntegralIdentityLogCondition c.prodMemF τ := ⟨h.1.1, toSubringInProof_3 c logLeMul, h.2 ▸ matrixMembership_8 c x⟩
 
-theorem submoduleEqMulVecLin (l1 : coefficientNormImpl) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) :
+theorem submoduleEqMulVecLin (l1 : ComplexStructureFacts) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) :
     submoduleInProof_2 c.prodMemF ⊓ normLeSingle τ = (ad L ℝ x).mulVecLin.range.map (continuousLinearMapProj_2 ℝ c) := by
   have s := ((l1 g).1 τ h.1.1).1
   have analyticAtGtPolynomial : ∀ A, A ∈ normLeSingle τ ↔ ofRealIdentity τ * A + A * ofRealIdentity τ = 0 := fun A => Iff.rfl
@@ -234,7 +234,7 @@ theorem submoduleEqMulVecLin (l1 : coefficientNormImpl) {τ : Pt g} {x : Fin n �
       neg_one_mul, mul_neg_one]
     abel
 
-theorem linearIndependentMemSubmodule (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) : NumberFieldMulVecCondition := fun g n m L J₀ c h => ⟨subIff_2 logLeMul (memMatrixMembership c l1), memMatrixMembership c l1, by
+theorem linearIndependentMemSubmodule (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) : NumberFieldMulVecCondition := fun g n m L J₀ c h => ⟨subIff_2 logLeMul (memMatrixMembership c l1), memMatrixMembership c l1, by
   rw [minpolyIdentity, submoduleEqMulVecLin l1 (memMatrixMembership c l1), ← (Submodule.equivMapOfInjective _ (injectiveInProof_30 c) _).finrank_eq]; rfl, detNeZero h, addIff_7 c,
   fun R _ _ => ⟨injectiveInProof_30 c, (injective_iff_map_eq_zero (matrixInProof_14 L R)).2 fun _ => xEqZero_2 h,
     fun x y => ⟨mulIdentity_146 c x y, mulIdentity_3 x y, traceIdentity x y, addEqZero x⟩⟩⟩

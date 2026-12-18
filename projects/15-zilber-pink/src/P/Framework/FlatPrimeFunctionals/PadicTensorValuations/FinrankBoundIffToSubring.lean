@@ -118,8 +118,8 @@ theorem logIdentity_40 (φ : GNonnegMonoGNonnegData V) (h0 : T ≠ 0) (hb : ∀ 
       rw [iteEqLeftEq _ _ fun v => (hy v).1, prodMulDistribProdEqOneNotMem,
         iteEqLeftEq (fun _ a => a) T (z := fun v i => (y v i).1)
           fun v => keySumIdentityEq Prod.fst ((hy v).1.trans (hzt v).symm)]
-      refine mul_eq_mul_left_iff.2 (or_iff_not_imp_right.2 fun hPrimrecSuccEqZero_9 => ?_)
-      have hm := filterCongrProdNeZeroIffEq hb hPrimrecSuccEqZero_9
+      refine mul_eq_mul_left_iff.2 (or_iff_not_imp_right.2 fun argumentInProof_419 => ?_)
+      have hm := filterCongrProdNeZeroIffEq hb argumentInProof_419
       have hc := hcode _ (unfoldGt_3 Prod.fst (b o) ((hy o).1.trans (hzt o).symm))
       unfold equalityTensor; beta_reduce
       refine hqEq ⟨fun h u hu v hvImpl => ?_, fun h => ⟨fun u hu v hvImpl => ?_,
@@ -129,10 +129,10 @@ theorem logIdentity_40 (φ : GNonnegMonoGNonnegData V) (h0 : T ≠ 0) (hb : ∀ 
     case hR0Impl =>
       by_cases ht : ∀ v, logLeFinrank (fun a => a) (y v) = σ v
       · rw [iteEqLeftEq _ _ ht, prodMulDistribProdEqOneNotMem]
-        by_cases hPrimrecSuccEqZero_9 : tensorPower n T (fun v i => (y v i).1) = 0
-        · rw [hPrimrecSuccEqZero_9, zero_mul]
+        by_cases argumentInProof_419 : tensorPower n T (fun v i => (y v i).1) = 0
+        · rw [argumentInProof_419, zero_mul]
         refine mul_eq_zero_of_right _ (ite_eq_right fun h => hy fun v => ⟨ht v, fun i hi => ?_⟩)
-        exact h.2 v i (by rwa [← filterCongrProdNeZeroIffEq hb hPrimrecSuccEqZero_9 v])
+        exact h.2 v i (by rwa [← filterCongrProdNeZeroIffEq hb argumentInProof_419 v])
       · exact valueEqZero_70 _ _ ht
     refine le_trans ?_ (φ.addLeSSup (fun _ a => a) _ T n _ hK)
     rw [isUnitAeval_2 φ hK] at this

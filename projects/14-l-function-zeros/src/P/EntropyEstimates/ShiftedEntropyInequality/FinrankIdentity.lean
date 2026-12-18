@@ -101,12 +101,12 @@ theorem castLELeMatrix {Ω : Type*} [Fintype Ω] [Nonempty Ω] {r κ : ℕ}
           (Finset.prod_univ_sum _ _).symm
       _ ≤ ∏ _k : Fin κ, B :=
           Finset.prod_le_prod₀ (fun k _ => Finset.sum_nonneg fun b _ => (Real.exp_pos _).le)
-            fun k _ => sumLeSqrt (finrankIdentity r v h) (fun k l existsDenCast => finrankIdentityEqZero_3 r v h existsDenCast) hdiag hs _
+            fun k _ => sumLeSqrt (finrankIdentity r v h) (fun k l argumentInProof_398 => finrankIdentityEqZero_3 r v h argumentInProof_398) hdiag hs _
       _ = B ^ κ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   have hpos : 0 < ∑ a ∈ S, Real.exp (-finrankIdentity_132 r v h κ s a) := by
     obtain ⟨ω⟩ := ‹Nonempty Ω›
     exact Finset.sum_pos (fun a _ => Real.exp_pos _) ⟨Y ω, hS ω⟩
-  have differentiableOnEqExp : Real.log (∑ a ∈ S, Real.exp (-finrankIdentity_132 r v h κ s a)) ≤
+  have argumentInProof_397 : Real.log (∑ a ∈ S, Real.exp (-finrankIdentity_132 r v h κ s a)) ≤
       κ * ∑ m : Fin (i + 1),
         Real.log (s * sd r v (Fin.castLE h m) * Real.sqrt (2 * Real.pi) + 1) := by
     calc Real.log (∑ a ∈ S, Real.exp (-finrankIdentity_132 r v h κ s a)) ≤ Real.log (B ^ κ) :=

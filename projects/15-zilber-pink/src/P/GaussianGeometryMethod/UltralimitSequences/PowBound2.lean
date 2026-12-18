@@ -11,7 +11,7 @@ namespace ArithmeticProofFramework.Ultralimits.DepthAsymptoticsTheory
 open AsymptoticsMeasureRealNonnegTheory
 variable {R : UltrafilterFilterAtTopUniformOnData} {σ : Type} [Fintype σ]
 
-theorem distBound_82 (W : ConeActMulActionDepthData R) {Z : σ → submoduleProjectiveVarieties} (h : ConeActMulActionDepthData.FamImpl R Z) :
+theorem distBound_82 (W : ConeActMulActionDepthData R) {Z : σ → IntVariableSeq} (h : ConeActMulActionDepthData.FamImpl R Z) :
     ∃ C : ℝ, ∀ a a' : σ × Fin R.n → ℝ≥0, (∀ p, |(a p : ℝ) - a' p| ≤ 1) →
       dist (W.K Z a) (W.K Z a') ≤ C := by
   refine ⟨1 + ∑ α : σ, ∑ j : Fin R.n, ∑ j' : Fin R.n, ((min (j : ℕ) j' + 1) * W.κ : ℝ),
@@ -32,7 +32,7 @@ theorem elimSmulApply (o : σ → Fin R.n) (t : σ → ℝ≥0) (r : ℕ) (p : �
     rw [abs_le]; constructor <;> linarith
   · simp
 
-theorem distStrictBound (W : ConeActMulActionDepthData R) {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n)
+theorem distStrictBound (W : ConeActMulActionDepthData R) {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (o : σ → Fin R.n)
     {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α) {e : ℝ} (he : 0 < e) :
     ∃ (r : ℕ) (k : σ → ℕ), 0 < r ∧ (∀ α, 0 < k α ∧ (k α : ℝ) ≤ r * t α) ∧
       DerivationIntermediateFieldCondition W Z z k (elimInProof_19 o fun α => k α) (e * r) ∧
@@ -54,8 +54,8 @@ theorem distStrictBound (W : ConeActMulActionDepthData R) {Z : σ → submoduleP
   rw [← W.combIdentityFamEq hF]
   exact (hC _ _ (elimSmulApply o t r)).trans hr2Impl
 
-theorem tNeZMod {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c) {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z)
-    (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ t α ≤ R.logHeightLeFinrank_2 (z α)) {e v : ℝ} (he : 0 < e)
+theorem tNeZMod {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c) {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z)
+    (o : σ → Fin R.n) {t : σ → ℝ≥0} (ht : ∀ α, 0 < t α ∧ t α ≤ R.scaledUltralimit (z α)) {e v : ℝ} (he : 0 < e)
     (hvImpl : 0 < v) :
     ∃ τ : W.toConeActMulActionDepthData.CharZeroInjectiveCondition, τ.m * v ≤ 1 ∧ τ.𝔞 = v * (idealEqLog (W.K Z (elimInProof_19 o t)) + 2 * e) ∧
       ∀ x, matrixInProof x (W.K Z (elimInProof_19 o t)) - (v * idealEqLog (W.K Z (elimInProof_19 o t)) + 2 * e) * idealEqLog x ≤ τ.mvPolynomialInProof_4 x := by

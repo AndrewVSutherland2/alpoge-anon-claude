@@ -8,7 +8,7 @@ namespace Arithmetic.FunctionFieldCurves
 open Module
 open scoped NNReal Classical
 
-structure GroundImpl : Prop where
+structure ReductionFoundations : Prop where
   aevalEqAlgebraMap : CardInjectiveSupportMonomialPrimes
   spanRange_3 : NormValuationMeanVData
   algebraicIndependentIdentity : ValuationDerivationCondition
@@ -65,24 +65,24 @@ def FlatComapBoundMemSpanData : Prop := FrameConditionEtaleCoordinates fun _ _ _
 def GroundRedConditionCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → GenusRangeBoundCondition_4
 def GroundRedConditionCondition_3 : Prop := CardInjectiveSupportMonomialPrimes → GenusRangeBoundCondition_4 → GenusRangeBoundCondition_2
 def GroundRedConditionCondition_4 : Prop := FrameConditionValuationCondition
-def GroundRedConditionCondition_5 : Prop := GroundImpl → RedAlgebraMapCondition
-def GroundRedConditionCondition : Prop := GroundImpl → RedAlgebraMapCondition → RedCondition_2 ∧ ArithmeticCarrier_5
-def GroundAvoidsCentersCondition : Prop := GroundImpl → RedAlgebraMapCondition → IdealIsPrimeCondition
-def GroundAvoidsCentersCondition_8 : Prop := GroundImpl → OverSpecOpensData
-def AvoidsCentersCondition : Prop := GroundImpl → OverSpecOpensData → AvoidsCenters
-def ArithmeticAllDegreesFormCondition_3 : Prop := GroundImpl → RedAlgebraMapCondition → OverSpecOpensData → AvoidsCenters → OverValuationIdentityCondition
-def GroundAvoidsCentersCondition_3 : Prop := GroundImpl → RedAlgebraMapCondition → OverSpecOpensData → AvoidsCenters → OverValuationIdentityCondition → MonomialOrderBasisCondition
-def GroundAvoidsCentersCondition_9 : Prop := GroundImpl → FrameConditionValuationCondition → RedAlgebraMapCondition → OverSpecOpensData → MonomialOrderBasisCondition → TranscendentalSubfieldCondition
-def GroundAvoidsCentersCondition_6 : Prop := GroundImpl → OverSpecOpensData → TranscendentalSubfieldCondition → OverRedCondition
-def LiftConeConditionCondition : Prop := GroundImpl → OverSpecOpensData → AvoidsCenters → MonomialOrderBasisCondition → Lift
-def ArithmeticConditionCondition_4 : Prop := GroundImpl → OverSpecOpensData → TranscendentalSubfieldCondition → OverRedCondition → ArithmeticCondition
-def GroundAvoidsCentersCondition_2 : Prop := GroundImpl → OverSpecOpensData → AvoidsCenters → MonomialOrderBasisCondition → RealRangeCondition
-def ProConditionAvoidsCentersCondition : Prop := GroundImpl → OverSpecOpensData → MonomialOrderBasisCondition → CountableCardCondition
-def GroundAvoidsCentersCondition_7 : Prop := GroundImpl → OverSpecOpensData → MonomialOrderBasisCondition → OverRedCondition → CountableCardCondition → NumberFieldSmoothCurveCondition_29
-def GroundAvoidsCentersCondition_5 : Prop := GroundImpl → OverSpecOpensData → AvoidsCenters → MonomialOrderBasisCondition → RangeBoundOverCondition
-def GroundAvoidsCentersCondition_4 : Prop := GroundImpl → GenusRangeBoundCondition_2 → OverSpecOpensData → AvoidsCenters → RedCondition_2 → ArithmeticCarrier_5 → FlatComapBoundMemSpanData ∧ RangeBoundGenCondition_2
-def GroundLiftCondition : Prop := GroundImpl → GenusRangeBoundCondition_2 → RedAlgebraMapCondition → FlatComapBoundMemSpanData → RangeBoundGenCondition_2 → DegSubSummableDegData
-def GroundLiftCondition_2 : Prop := GroundImpl → GenusRangeBoundCondition_2 → RedAlgebraMapCondition → IdealIsPrimeCondition → OverRedCondition → Lift → DegSubSummableDegData → EtaleCoordinatesCondition_11
+def GroundRedConditionCondition_5 : Prop := ReductionFoundations → RedAlgebraMapCondition
+def GroundRedConditionCondition : Prop := ReductionFoundations → RedAlgebraMapCondition → RedCondition_2 ∧ ArithmeticCarrier_5
+def GroundAvoidsCentersCondition : Prop := ReductionFoundations → RedAlgebraMapCondition → IdealIsPrimeCondition
+def GroundAvoidsCentersCondition_8 : Prop := ReductionFoundations → OverSpecOpensData
+def AvoidsCentersCondition : Prop := ReductionFoundations → OverSpecOpensData → AvoidsCenters
+def ArithmeticAllDegreesFormCondition_3 : Prop := ReductionFoundations → RedAlgebraMapCondition → OverSpecOpensData → AvoidsCenters → OverValuationIdentityCondition
+def GroundAvoidsCentersCondition_3 : Prop := ReductionFoundations → RedAlgebraMapCondition → OverSpecOpensData → AvoidsCenters → OverValuationIdentityCondition → MonomialOrderBasisCondition
+def GroundAvoidsCentersCondition_9 : Prop := ReductionFoundations → FrameConditionValuationCondition → RedAlgebraMapCondition → OverSpecOpensData → MonomialOrderBasisCondition → TranscendentalSubfieldCondition
+def GroundAvoidsCentersCondition_6 : Prop := ReductionFoundations → OverSpecOpensData → TranscendentalSubfieldCondition → OverRedCondition
+def LiftConeConditionCondition : Prop := ReductionFoundations → OverSpecOpensData → AvoidsCenters → MonomialOrderBasisCondition → Lift
+def ArithmeticConditionCondition_4 : Prop := ReductionFoundations → OverSpecOpensData → TranscendentalSubfieldCondition → OverRedCondition → ArithmeticCondition
+def GroundAvoidsCentersCondition_2 : Prop := ReductionFoundations → OverSpecOpensData → AvoidsCenters → MonomialOrderBasisCondition → RealRangeCondition
+def ProConditionAvoidsCentersCondition : Prop := ReductionFoundations → OverSpecOpensData → MonomialOrderBasisCondition → CountableCardCondition
+def GroundAvoidsCentersCondition_7 : Prop := ReductionFoundations → OverSpecOpensData → MonomialOrderBasisCondition → OverRedCondition → CountableCardCondition → NumberFieldSmoothCurveCondition_29
+def GroundAvoidsCentersCondition_5 : Prop := ReductionFoundations → OverSpecOpensData → AvoidsCenters → MonomialOrderBasisCondition → RangeBoundOverCondition
+def GroundAvoidsCentersCondition_4 : Prop := ReductionFoundations → GenusRangeBoundCondition_2 → OverSpecOpensData → AvoidsCenters → RedCondition_2 → ArithmeticCarrier_5 → FlatComapBoundMemSpanData ∧ RangeBoundGenCondition_2
+def GroundLiftCondition : Prop := ReductionFoundations → GenusRangeBoundCondition_2 → RedAlgebraMapCondition → FlatComapBoundMemSpanData → RangeBoundGenCondition_2 → DegSubSummableDegData
+def GroundLiftCondition_2 : Prop := ReductionFoundations → GenusRangeBoundCondition_2 → RedAlgebraMapCondition → IdealIsPrimeCondition → OverRedCondition → Lift → DegSubSummableDegData → EtaleCoordinatesCondition_11
 def LocalCondition : Prop := CardInjectiveSupportMonomialPrimes → PhaseMapZeroEvenPhaseData
 
 end LocalImpl

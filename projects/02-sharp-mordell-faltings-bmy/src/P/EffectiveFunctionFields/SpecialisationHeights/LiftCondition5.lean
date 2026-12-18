@@ -19,7 +19,7 @@ private theorem filterCondition_2 {n : ℕ} {X : submoduleInProof_4 n} {E : Type
     (hz : X.FilterCondition z e') : X.FilterCondition z e :=
   fun f hf => hz f (algOfSize h hf)
 
-private theorem addLeMul_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + b + 2 ≤ G b ∧ b * b ≤ G b := by
+private theorem addLeMul_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + b + 2 ≤ G b ∧ b * b ≤ G b := by
   have h1 : (b + 2) ^ 2 ≤ G b := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
   constructor <;> nlinarith
 

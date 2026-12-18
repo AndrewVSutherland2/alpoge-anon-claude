@@ -147,7 +147,7 @@ theorem dominantDegreeNeDominantModulus {s : ℕ} {β : Fin s → ℂ} {Q : Fin 
   rw [hpowImpl]
   nlinarith [hreImpl, hw, hprodImpl]
 
-theorem hform_2 (hcan : IsRecurrenceSkolemPeriodCondition) : IsRecurrenceSkolemPeriodCondition_3 := by
+theorem hform_2 (hcan : ClassFormNondegenerate) : DominantRootOfNotStable := by
   intro k H a u hu r hr s β Q hform hs hS hL
   exact dominantDegreeNeDominantModulus hform.1 hform.2.1 hform.2.2.1 hs
     (hcan k H a u hu r hr s β Q hform).2.2 hS hL

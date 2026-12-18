@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.FlatEvaluations.MatrixGeneralLinearGroup
 public import P.Framework.GaussianModelRealization.FlatEvaluations.TendstoBound
-import P.Framework.GaussianModelRealization.FlatEvaluations.StatementEqProofType
+import P.Framework.GaussianModelRealization.FlatEvaluations.DyadicSampleProductCoordinates
 import P.Framework.GaussianModelRealization.FlatEvaluations.HrWithLp
 
 @[expose] public section
@@ -30,11 +30,11 @@ theorem TagMatrixCondition_4.differentialEqAevalAeval (I : Finset BinaryIndex) (
   refine (h I _ _ m (fun _ => (hP _).aevalIffEvalIff _) fun _ => (hP _).aevalIffEvalIff _).congr' ?_
   filter_upwards [Nat.hyperfilter_le_atTop (eventually_ge_atTop #I)] with j hj
   obtain ⟨R⟩ := hR j hj
-  have hS : ∀ (p : Bool × ℝ≥0 × ℝ) s, ReadCondition ((cMFieldProperties_2 I j (aevalIffEvalIff (x p.1) p.2.1)).up s)
-      (((hend (n j) j ((p.2.1 : ℝ) • ξ p.1)).up s).comapSubmodule R.e) :=
-    fun p => (R.statement_eq_proof_type ((hL p.1).aevalIffEvalIff p.2.1.2) ((hP p.1).aevalIffEvalIff _).1.1).up
+  have hS : ∀ (p : Bool × ℝ≥0 × ℝ) s, ReadCondition ((sampleFamily I j (aevalIffEvalIff (x p.1) p.2.1)).up s)
+      (((hend (n j) j ((p.2.1 : ℝ) • ξ p.1)).up s).comap R.e) :=
+    fun p => (R.path_equiv_comap_product ((hL p.1).aevalIffEvalIff p.2.1.2) ((hP p.1).aevalIffEvalIff _).1.1).up
   exact (adjoinIdentityIdentity_4 F one_pos (fun k => hS (b k) _) (fun i => hS (a i) _) m).trans
-    (comapSubmoduleIdentity_15 F R.e 1 1 _ _ m)
+    (comapIdentity_15 F R.e 1 1 _ _ m)
 
 theorem TagMatrixCondition_4.add (I I' : Finset BinaryIndex) (x x' : PartitionPath BinaryIndex) (hx : TagCondition I x) (hx' : TagCondition I' x')
     (hd : Disjoint I I') :
@@ -78,19 +78,19 @@ theorem TagMatrixCondition_4.add (I I' : Finset BinaryIndex) (x x' : PartitionPa
     Nat.hyperfilter_le_atTop (eventually_ge_atTop (#I + #I'))] with j hj hj'
   obtain ⟨R⟩ := hR j (by omega)
   obtain ⟨R'⟩ := hR' j (by omega)
-  have hS : ∀ (p : Fin 3 × ℝ≥0 × ℝ) s, ∃ e, ReadCondition (((cMFieldProperties_2 I j (aevalIffEvalIff x (p.2.1 * α p.1))).mul
-      (cMFieldProperties_2 I' j (aevalIffEvalIff x' (p.2.1 * α' p.1)))).up s) e ∧ ReadCondition e (((hend (linearIndependentIdentity (n j) (n' j)) j
-      ((p.2.1 : ℝ) • linearIndependentIdentity (α p.1 • ξ) (α' p.1 • finiteIndexInProof))).up s).comapSubmodule
+  have hS : ∀ (p : Fin 3 × ℝ≥0 × ℝ) s, ∃ e, ReadCondition (((sampleFamily I j (aevalIffEvalIff x (p.2.1 * α p.1))).mul
+      (sampleFamily I' j (aevalIffEvalIff x' (p.2.1 * α' p.1)))).up s) e ∧ ReadCondition e (((hend (linearIndependentIdentity (n j) (n' j)) j
+      ((p.2.1 : ℝ) • linearIndependentIdentity (α p.1 • ξ) (α' p.1 • finiteIndexInProof))).up s).comap
       ((R.e.prodCongr R'.e).trans (equivSumPiEquivProdPi (n j) (n' j)))) := fun p s => by
     rw [finSumFinEquivSurjectiveEq, smul_smul, smul_smul]
-    obtain ⟨e, h₁, h₂⟩ := R.existsComapSubmoduleProdCongr R' (hξ.aevalIffEvalIff (mul_nonneg p.2.1.2 (hα p.1).1))
+    obtain ⟨e, h₁, h₂⟩ := R.existsComapProdCongr R' (hξ.aevalIffEvalIff (mul_nonneg p.2.1.2 (hα p.1).1))
       (hAevalIffEval.aevalIffEvalIff (mul_nonneg p.2.1.2 (hα p.1).2)) (hx.aevalIffEvalIff _).1.1 (hx'.aevalIffEvalIff _).1.1
     exact ⟨e.up s, h₁.up s, h₂.up s⟩
   choose E hE hEImpl using hS
   have hQ := (adjoinIdentityIdentity_4 F one_pos (fun k => hE (b k) (-(b k).2.2))
     (fun i => hE (a i) (a i).2.2) m).trans
     ((adjoinIdentityIdentity_4 F one_pos (fun k => hEImpl (b k) _) (fun i => hEImpl (a i) _) m).trans
-      (comapSubmoduleIdentity_15 F _ 1 1 _ _ m))
+      (comapIdentity_15 F _ 1 1 _ _ m))
   exact ⟨hj.1.trans_eq (congrArg (η * ·) hQ), hQ.symm.trans_le hj.2⟩
 
 end ArithmeticProofFramework.FlatRealization

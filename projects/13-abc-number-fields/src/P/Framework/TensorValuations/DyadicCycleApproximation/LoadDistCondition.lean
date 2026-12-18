@@ -15,27 +15,27 @@ variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {κ h k n u : ℕ}
 noncomputable abbrev expLenUniv (pos : Λ → EuclideanPlane) (u : ℕ) :=
   expLen (univ : Finset Λ).offDiag (fun e => dist (pos e.1) (pos e.2)) u
 
-def LoadDistCondition (pos : Λ → EuclideanPlane) (hm : mvPolynomialMatrix κ → Λ) (h : ℕ) : Prop :=
-  ∀ load : LamDenseIsDenseLamData (κ * h) → Fin 4 → ℝ, (∀ s i, 0 ≤ load s i) → ∃ π : MeasureProdCondition (κ * h) → Λ,
+def LoadDistCondition (pos : Λ → EuclideanPlane) (hm : BoundaryEdge κ → Λ) (h : ℕ) : Prop :=
+  ∀ load : GridCell (κ * h) → Fin 4 → ℝ, (∀ s i, 0 ≤ load s i) → ∃ π : GridEdge (κ * h) → Λ,
     ∑ s, ∑ i, load s i * dist (pos (π (succCastSucc s (loadInProof i false)))) (pos (π (succCastSucc s (loadInProof i true)))) ≤
       √2 / (2 * h) * ∑ s, ∑ i, load s i ∧
     ∀ e, dist (pos (π (lastInProof e))) (pos (hm (existsTop e))) ≤ 3
 
-theorem pushExistsTop_2 [Nontrivial Λ] {pos : Λ → EuclideanPlane} (hpos : Function.Injective pos) {hm : mvPolynomialMatrix κ → Λ}
+theorem pushExistsTop_2 [Nontrivial Λ] {pos : Λ → EuclideanPlane} (hpos : Function.Injective pos) {hm : BoundaryEdge κ → Λ}
     (hcoImpl : LoadDistCondition pos hm h) {Q : Type} [Fintype Q] [DecidableEq Q] [Nonempty Q]
-    (R : LamDenseIsDenseLamData (κ * h) → (weierstrassCurveSubmodule → Q) → ℚ) (sz : LamDenseIsDenseLamData (κ * h) → Fin 4 → ℕ) (heightLeFinrank : ∀ s i, 0 < sz s i) {H : ℝ}
+    (R : GridCell (κ * h) → (CellLeg → Q) → ℚ) (sz : GridCell (κ * h) → Fin 4 → ℕ) (heightLeFinrank : ∀ s i, 0 < sz s i) {H : ℝ}
     (hR : ∀ s, MaxConditionCondition H (R s) (logIdentity loadInProof fun i => Fin (sz s i))) (hu : 0 < u) {m : ℕ}
     (hlen : √2 / (2 * h) * ∑ s, ∑ i, Real.log (sz s i) + 4 * (κ * h) * (3 * Real.log (Fintype.card Q)) +
       u * #(univ : Finset Λ).offDiag ≤ u * m) :
-    MaxConditionCondition (H ^ (κ * h) ^ 2) (push (hm ∘ existsTop) (algebraMapIdentity_15 R)) (tensorPower m (expLenUniv pos u)) := by
+    MaxConditionCondition (H ^ (κ * h) ^ 2) (push (hm ∘ existsTop) (gridContraction R)) (tensorPower m (expLenUniv pos u)) := by
   obtain ⟨π, hinImpl, hend⟩ := hcoImpl (fun s i => Real.log (sz s i)) fun s i => Real.log_natCast_nonneg _
   refine (pushLogIdentity R sz heightLeFinrank hR π (hm ∘ existsTop)).leRfl_5 ?_
-  have hNeInProof : ∀ w : LamDenseIsDenseLamData (κ * h) × Fin 4 ⊕ mvPolynomialMatrix (κ * h),
+  have hNeInProof : ∀ w : GridCell (κ * h) × Fin 4 ⊕ BoundaryEdge (κ * h),
       Nonempty (Fin (Sum.elim (fun w => sz w.1 w.2) (fun _ => Fintype.card Q) w)) := by
     rintro (w | w)
     · exact ⟨⟨0, heightLeFinrank _ _⟩⟩
     · exact ⟨⟨0, Fintype.card_pos⟩⟩
-  set en : LamDenseIsDenseLamData (κ * h) × Fin 4 ⊕ mvPolynomialMatrix (κ * h) → Bool → Λ :=
+  set en : GridCell (κ * h) × Fin 4 ⊕ BoundaryEdge (κ * h) → Bool → Λ :=
     Sum.elim (fun w b => π (succCastSucc w.1 (loadInProof w.2 b))) fun e b => cond b ((hm ∘ existsTop) e) (π (lastInProof e)) with residueEqZero_2
   obtain ⟨p, q, hpq⟩ := exists_pair_ne Λ
   refine logIdentityExpLen en _ (fun w => dist (pos (en w false)) (pos (en w true)))
@@ -50,22 +50,22 @@ theorem pushExistsTop_2 [Nontrivial Λ] {pos : Λ → EuclideanPlane} (hpos : Fu
     gcongr
     · simpa only [mul_comm] using hinImpl
     · have hQ : 0 ≤ Real.log (Fintype.card Q) := Real.log_natCast_nonneg _
-      calc _ ≤ ∑ _e : mvPolynomialMatrix (κ * h), 3 * Real.log (Fintype.card Q) :=
+      calc _ ≤ ∑ _e : BoundaryEdge (κ * h), 3 * Real.log (Fintype.card Q) :=
             sum_le_sum fun e _ => mul_le_mul_of_nonneg_right (hend e) hQ
         _ = 4 * (κ * h) * (3 * Real.log (Fintype.card Q)) := by
-            have hc : (Fintype.card (mvPolynomialMatrix (κ * h)) : ℝ) = 4 * (κ * h) := by simp; ring
+            have hc : (Fintype.card (BoundaryEdge (κ * h)) : ℝ) = 4 * (κ * h) := by simp; ring
             rw [sum_const, card_univ, nsmul_eq_mul, hc]
 
 theorem cardInlLeCard {g J : ℕ} (hu : 300 ≤ u) (hJ0Impl : 0 < J) (hJImpl : (J : ℝ) ≤ 2 ^ (1 / 100 * (u : ℝ)))
     {τ : Fin 1 → GeneratorsCondition g k} (hτ : τ ∈ comapBoundZeroLeOneLe g k 1 (k * g ^ 2 / 100 + 1) (k * g ^ 2 / 100 + 1))
-    (x : LamDenseIsDenseLamData g → ℝ) (hx : ∀ s, x s ≤ (2 * u * k + 2 * u * (k - (τ 0 s 0 : ℕ)) + 3 * k) * Real.log 2 +
+    (x : GridCell g → ℝ) (hx : ∀ s, x s ≤ (2 * u * k + 2 * u * (k - (τ 0 s 0 : ℕ)) + 3 * k) * Real.log 2 +
       3 * k * Real.log J) : ∑ s, x s ≤ 208 / 100 * u * (k * g ^ 2) * Real.log 2 := by
   have l2Impl : 0 < Real.log 2 := Real.log_pos one_lt_two
   have hu' : (300 : ℝ) ≤ u := by exact_mod_cast hu
   simp only [comapBoundZeroLeOneLe, mem_filter, mem_univ, true_and, Fin.sum_univ_three, univ_unique, sum_singleton,
     Fin.default_eq_zero] at hτ
   obtain ⟨hsum, h2, h1⟩ := hτ
-  have differentiableOnEqExp : Real.log J ≤ 1 / 100 * u * Real.log 2 := by
+  have argumentInProof_397 : Real.log J ≤ 1 / 100 * u * Real.log 2 := by
     rw [← Real.log_rpow two_pos]; exact Real.log_le_log (by exact_mod_cast hJ0Impl) hJImpl
   have hrestImpl : 100 * ∑ s, ((k : ℝ) - (τ 0 s 0 : ℕ)) ≤ 2 * (k * g ^ 2) := by
     have e : ∀ s, (k : ℝ) - (τ 0 s 0 : ℕ) = (τ 0 s 1 : ℕ) + (τ 0 s 2 : ℕ) := fun s => by
@@ -78,7 +78,7 @@ theorem cardInlLeCard {g J : ℕ} (hu : 300 ≤ u) (hJ0Impl : 0 < J) (hJImpl : (
   calc ∑ s, x s ≤ ∑ s, (((2 * u * k + 3 * k + 3 / 100 * u * k) * Real.log 2) +
         2 * u * Real.log 2 * ((k : ℝ) - (τ 0 s 0 : ℕ))) := by
         refine sum_le_sum fun s _ => (hx s).trans ?_
-        have := mul_le_mul_of_nonneg_left differentiableOnEqExp (show (0 : ℝ) ≤ 3 * k by positivity)
+        have := mul_le_mul_of_nonneg_left argumentInProof_397 (show (0 : ℝ) ≤ 3 * k by positivity)
         linarith
     _ = (2 * u + 3 + 3 / 100 * u) * (k * g ^ 2) * Real.log 2 +
         2 * u * Real.log 2 * ∑ s, ((k : ℝ) - (τ 0 s 0 : ℕ)) := by

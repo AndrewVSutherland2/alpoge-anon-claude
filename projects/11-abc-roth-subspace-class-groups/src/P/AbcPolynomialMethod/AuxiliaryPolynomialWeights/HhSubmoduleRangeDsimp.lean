@@ -186,7 +186,7 @@ theorem grpOverMemSubmodule_8 (hL : PrimeWittVectorCondition_8) (hS : PrimeCharP
     try push_cast
     try ring
   have hValuedStrictBound := addBound_419 N q d t
-  have hArithmeticRothIdentity : (explicitBounds_8 N q d t : ℝ) * (eD N q d t + 1) + explicitBounds_27 N q d t + 1 ≤ explicitBounds_35 N q d t := by
+  have argumentInProof_230 : (explicitBounds_8 N q d t : ℝ) * (eD N q d t + 1) + explicitBounds_27 N q d t + 1 ≤ explicitBounds_35 N q d t := by
     exact_mod_cast hValuedStrictBound
   have coefficientNormInProof : (1 : ℝ) ≤ explicitBounds_8 N q d t := by
     have := addBound_299 N q d t
@@ -234,13 +234,13 @@ theorem grpOverMemSubmodule_8 (hL : PrimeWittVectorCondition_8) (hS : PrimeCharP
     have h := mulMemSubmoduleDep_2 (powMemSubmoduleDep_2 (by norm_num) hx hy hEImpl hrel
         (explicitBounds_8 N q d t)) logNonneg_4
     refine pMemDep ?_ h
-    nlinarith [hIndepGt_2, hArithmeticRothIdentity, hγ, coefficientNormInProof]
+    nlinarith [hIndepGt_2, argumentInProof_230, hγ, coefficientNormInProof]
   · have hSubfieldIdentity_19 := powMemDep (grpOverMemSubmoduleDep_6 (p := p) (K := ResidueGeometry.PrimeFieldClosure p)
         (ι := InrCarrier N q d × Fin d) (explicitBounds_10 N q t) 1 (InrCarrier.n' ρ₀, i)) (explicitBounds_8 N q d t)
     have h := mulMemSubmoduleDep_2 hZModIdentity_7 (mulMemDep logNonneg_4 hSubfieldIdentity_19)
     refine pMemDep ?_ h
     simp only [Pi.one_apply, mul_one, one_mul]
-    nlinarith [hIndepGt_2, hArithmeticRothIdentity, hγ, coefficientNormInProof]
+    nlinarith [hIndepGt_2, argumentInProof_230, hγ, coefficientNormInProof]
 end eqZeroOrEqSucc_4
 
 section main
@@ -299,7 +299,7 @@ theorem hhSubmodule (hL : PrimeWittVectorCondition_8) (hS : PrimeCharPCondition_
   have heR : (0 : ℝ) < eD N q d t := by exact_mod_cast he1
   have hcoordEach_2 : (4 : ℝ) + 4 * d * N ≤ explicitBounds_8 N q d t := by exact_mod_cast addBound_299 N q d t
   have hValuedStrictBound := addBound_419 N q d t
-  have hArithmeticRothIdentity : (explicitBounds_8 N q d t : ℝ) * (eD N q d t + 1) + explicitBounds_27 N q d t + 1 ≤ explicitBounds_35 N q d t := by
+  have argumentInProof_230 : (explicitBounds_8 N q d t : ℝ) * (eD N q d t + 1) + explicitBounds_27 N q d t + 1 ≤ explicitBounds_35 N q d t := by
     exact_mod_cast hValuedStrictBound
   have hCardIdentity_18 : γ ≤ explicitBounds_27 N q d t := hγ
   have hAddIdentity_84 : (explicitBounds_27 N q d t : ℝ) = N * (kappa9 N q t + kappa8 N q) * explicitBounds_8 N q d t := by
@@ -337,7 +337,7 @@ theorem hhSubmodule (hL : PrimeWittVectorCondition_8) (hS : PrimeCharPCondition_
           ((explicitBounds_10 N q t : ℝ) + 1) * γ := by rw [mul_one_div, hk1Impl]
     rw [e1]
     push_cast
-    nlinarith [hArithmeticRothIdentity, hCardIdentity_18, hValueNonneg_24]
+    nlinarith [argumentInProof_230, hCardIdentity_18, hValueNonneg_24]
   · refine Submodule.sum_mem _ fun f _ => ?_
     set A : ℝ := ((kappa11 N q d t : ℕ) : ℝ) with hA
     set t0 : ℝ := 1 / (2 * (eD N q d t : ℝ)) with ht0Impl
@@ -465,7 +465,7 @@ theorem hhSubmodule (hL : PrimeWittVectorCondition_8) (hS : PrimeCharPCondition_
         (subfieldMemSubmoduleDep_7 N q d t hL i a (pMemSubmoduleDep hP))
       (grpOverMemSubmodule_2 N q d t u σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ i) (explicitBounds_8 N q d t)
     refine pMemDep ?_ h
-    nlinarith [hArithmeticRothIdentity, hCardIdentity_18, hValueNonneg_24]
+    nlinarith [argumentInProof_230, hCardIdentity_18, hValueNonneg_24]
 end main
 
 theorem hhSubmoduleRangeDsimp_2 : PrimeWittVectorCondition_38 :=

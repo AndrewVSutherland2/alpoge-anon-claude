@@ -29,14 +29,14 @@ theorem inlNotForall : TopConditionCondition_5 := by
   have hg : φ ∘ (fun i => g (.inr (.inl i))) = fun i => algebraMap L Ω (γ i) :=
     funext fun i => congrFun hφ (.inr (.inl i))
   have ht : φ (g (.inr (.inr true))) = τ := congrFun hφ (.inr (.inr true))
-  have rEqZero : φ (g (.inr (.inr false))) = f := congrFun hφ (.inr (.inr false))
+  have argumentInProof_438 : φ (g (.inr (.inr false))) = f := congrFun hφ (.inr (.inr false))
   have hB0 : srcInProof r n N (fun i => g (.inl i)) (fun i => g (.inr (.inl i))) (g (.inr (.inr true)))
       (g (.inr (.inr false))) := by
-    rw [← srcIff IsDomainHenselianLocalRingCondition φ, ha, hg, ht, rEqZero]
+    rw [← srcIff IsDomainHenselianLocalRingCondition φ, ha, hg, ht, argumentInProof_438]
     exact hneg
   have argumentInProof_41 : MonicConditionCondition r (ψ ∘ fun i => g (.inl i)) n N (ψ ∘ fun i => g (.inr (.inl i))) (ψ (g (.inr (.inr true)))) := by
     refine ⟨ψ (g (.inr (.inr false))), fun h => hf ?_, (srcIff IsDomainHenselianLocalRingCondition ψ _ _ _ _ _ _ _).2 hB0⟩
-    rw [← rEqZero, (map_eq_zero ψ).1 h, map_zero]
+    rw [← argumentInProof_438, (map_eq_zero ψ).1 h, map_zero]
   have hz : ∀ j, (ψ ∘ fun i => g (.inl i)) j = 0 ↔ x' j = 0 := fun j => by
     rw [← ha]
     simp only [Function.comp_apply, map_eq_zero]

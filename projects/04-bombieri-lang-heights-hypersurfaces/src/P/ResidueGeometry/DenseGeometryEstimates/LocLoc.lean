@@ -1,5 +1,5 @@
 import P.ResidueGeometry.DenseGeometryEstimates.PrimeNeZeroCondition
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 open scoped NNReal BigOperators
 noncomputable section
@@ -54,7 +54,7 @@ private theorem zMod_8 {j : ℕ} {Δ Γ : Type} {q : PrimePowerFiltrationRule W 
   obtain ⟨powMemMem, hComapEqHB, hHBIdentity⟩ := indepIff.1 hAB
   obtain ⟨uS, algebraMapIdeal⟩ := ENNRealIsDenseTheory.shift powMemMem hHBIdentity (ENNRealIsDenseTheory.submoduleInjectiveSubmodule B)
   have hK' : Indep (pairVariables (fun ω => A ω + B ω) B) K := hK.mono (by traceDivisibilityY) (ENNRealIsDenseTheory.submoduleInjectiveSubmodule K)
-  have locFinrankCondition : Loc V := hK.2.1.rootSharpMordellConjecture hV
+  have locFinrankCondition : Loc V := hK.2.1.of_isDeterminedBy hV
   rw [boxMidIdentityEq (q B) (l • entropyFiltration W _), boxMidIdentityEq a (l • entropyFiltration W V),
     indepIndepGtEq algebraMapIdeal hK' ((matrixCondition uS.1).smul l) (submoduleMatrix_7 (submoduleMatrix_3 uS.1) l) (hq.isCentered B hComapEqHB) (hq.eqv.aevalEqU hComapEqHB)
       (submoduleMatrix_7 ((submoduleMatrix_3 locFinrankCondition).mono hV) l) ha, ← boxIdentity, ← (entropyFiltration_pair_and_orthogonal_of_indep (hK'.mono (ENNRealIsDenseTheory.submoduleInjective _ _) hV)).1]
@@ -87,7 +87,7 @@ theorem locLoc_2 : PrimeNeZeroCondition_46 := by
     have h₁ := hqnImpl B hComapEqHB
     have h₂ := sqrtBound_7 (W := W) hN hj submoduleInProof_74
     have hl : (0 : ℝ) ≤ l := l.coe_nonneg
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3]
     nlinarith [mul_le_mul_of_nonneg_left h₂ hl, mul_le_mul_of_nonneg_right hLamBound_4 (mul_nonneg hl ht)]
   have toSubmoduleInProof_2 : shiftProj W l q A = projFixedByStabilizer A matrixLog := addIdentity_17 hq.eqv l spanUniv_9
@@ -97,7 +97,7 @@ theorem locLoc_2 : PrimeNeZeroCondition_46 := by
     intro E' u' i' h'
     have fVImpl : IsDeterminedBy (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E')) (pairVariables Z E') := by traceDivisibilityY
     have hy : IsFixedByStabilizer (pairVariables Z E') (a ⊞₂ l • entropyFiltration W (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E'))) :=
-      submoduleMatrixGt (hS.fix.mono (ENNRealIsDenseTheory.submoduleInjective _ _)) (submoduleMatrix_7 ((submoduleMatrix_3 ((hZImpl.evalEqZero u'.1).rootSharpMordellConjecture fVImpl)).mono fVImpl) l)
+      submoduleMatrixGt (hS.fix.mono (ENNRealIsDenseTheory.submoduleInjective _ _)) (submoduleMatrix_7 ((submoduleMatrix_3 ((hZImpl.evalEqZero u'.1).of_isDeterminedBy fVImpl)).mono fVImpl) l)
     have ye : Y E' = projFixedByStabilizer E' (a ⊞₂ l • entropyFiltration W (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E'))) := by
       rw [hY.2 E' u' i', eqvIndep, projMonoEq (fun ω ω' e => by simp [lieLeNorm, e]) (ENNRealIsDenseTheory.zModValInjective E')]
     have := ENNRealIsDenseTheory.distLeMul_17 h' (ENNRealIsDenseTheory.submoduleInjective A B) (ENNRealIsDenseTheory.submoduleInjective_2 Z E') fx hy casesZero (D := 3 * ρ * l * t) (ν := ν)

@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.Framework.SubmoduleSystems.L2Filtrations.IsClosedMembership
 
 @[expose] public section

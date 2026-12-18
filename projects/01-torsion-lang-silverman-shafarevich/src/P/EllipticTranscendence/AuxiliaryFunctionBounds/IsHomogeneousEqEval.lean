@@ -59,7 +59,7 @@ theorem differentiableOnInProof_10 {g s : ℂ → ℂ} {U : Set ℂ} (hU : IsOpe
 
 theorem continuousOnInProof_16 {g s : ℂ → ℂ} {U F : Set ℂ} (hU : IsOpen U)
     (hg : DifferentiableOn ℂ g U) (hs : DifferentiableOn ℂ s U)
-    (constantHImpl : ContinuousOn g F) (hscImpl : Continuous s)
+    (argumentInProof_140 : ContinuousOn g F) (hscImpl : Continuous s)
     (hzeroImpl : ∀ z ∈ U, s z = 0 → g z = 0 ∧ deriv s z ≠ 0)
     (hout : ∀ z ∈ F, z ∉ U → s z ≠ 0) : ContinuousOn (isHomogeneousEqEval g s) F := by
   intro z hz
@@ -69,15 +69,15 @@ theorem continuousOnInProof_16 {g s : ℂ → ℂ} {U F : Set ℂ} (hU : IsOpen 
     have logHeightLeFinrank : ∀ᶠ w in 𝓝 z, s w ≠ 0 := hscImpl.continuousAt.eventually_ne h0
     have heq : isHomogeneousEqEval g s =ᶠ[𝓝[F] z] fun w => g w / s w := by
       filter_upwards [nhdsWithin_le_nhds logHeightLeFinrank] with w hw; rw [dslopeEq hw]
-    exact ((constantHImpl z hz).div hscImpl.continuousAt.continuousWithinAt h0).congr_of_eventuallyEq heq
+    exact ((argumentInProof_140 z hz).div hscImpl.continuousAt.continuousWithinAt h0).congr_of_eventuallyEq heq
       (dslopeEq h0)
 
 theorem diffContOnClInProof_2 {g s : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hg : DifferentiableOn ℂ g U) (hs : Differentiable ℂ s)
-    (constantHImpl : ContinuousOn g (closure U))
+    (argumentInProof_140 : ContinuousOn g (closure U))
     (hzeroImpl : ∀ z ∈ U, s z = 0 → g z = 0 ∧ deriv s z ≠ 0)
     (hout : ∀ z ∈ closure U, z ∉ U → s z ≠ 0) : DiffContOnCl ℂ (isHomogeneousEqEval g s) U :=
   ⟨differentiableOnInProof_10 hU hg hs.differentiableOn hzeroImpl,
-    continuousOnInProof_16 hU hg hs.differentiableOn constantHImpl hs.continuous hzeroImpl hout⟩
+    continuousOnInProof_16 hU hg hs.differentiableOn argumentInProof_140 hs.continuous hzeroImpl hout⟩
 
 end IsogenyEstimates.TranscendenceMethod.DerivSinhTheory

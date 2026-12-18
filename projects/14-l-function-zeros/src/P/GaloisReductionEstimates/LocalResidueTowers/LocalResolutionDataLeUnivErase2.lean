@@ -17,7 +17,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem localResolutionDataLeUnivErase_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLeUnivErase_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval F.spanUniv_14) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.B (E.S.isUnitIffEval F.univErase_2) := by
   intro k
@@ -32,7 +32,7 @@ theorem localResolutionDataLeUnivErase_3 (hH : QuantitativeImpl.NeZeroMeasurable
     exact (h q q' X X' e1 e2 e3Impl e4 e5).trans hδ
   have adjoinEqZero : ∀ {a b : ℕ}, a ≤ b → (E.Z ^ b)⁻¹ ≤ (E.Z ^ a)⁻¹ := fun hab =>
     inv_anti₀ (by positivity) (pow_le_pow_right₀ (by linarith) hab)
-  obtain ⟨m, C, hC, hCf, hExpSymNonneg⟩ := LocalImpl.ZeroEmodSubEmodTheory.NatCastDivCoeCastSuccTheory.injectiveGt_6 F.X
+  obtain ⟨m, C, hC, hCf, hExpSymNonneg⟩ := ResidueTowers.ZeroEmodSubEmodTheory.NatCastDivCoeCastSuccTheory.injectiveGt_6 F.X
   have e1 := h1 E (hE.mono (le_max_left _ _)) F (hByIdentity_50 (adjoinEqZero (le_max_left _ _)) hF)
   have e2 := h2 E (hE.mono (le_max_of_le_right (le_max_left _ _))) F
     (hByIdentity_50 (adjoinEqZero (le_max_of_le_right (le_max_left _ _))) hF) C hC hCf hExpSymNonneg

@@ -6,7 +6,7 @@ public import P.Framework.DyadicCycleBound.SumProductFormulas.FibreNofun
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -25,7 +25,7 @@ structure SubmoduleMaskElimMaskData (D i : ℕ) (p : AddMonoidAlgebraData) (γ :
   rowCond : ∀ b a θ y, A b (Sum.elim (Sum.elim a θ) y) ≠ 0 → hvImpl a ≤ 1
   triImpl : ∀ y : Bool × Bool × L → F, ConstVarSaturationData D i p (∀ b k, y (b, false, k) = y (!b, true, k)) fun t =>
     ∑ a, adjoinEqTop (InlCondition_2 a t) * ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))
-  cut : ∀ a, CutOutInWeightImpl (fun q : Bool × Bool × L => q.2.1) (2 * card L + 4 * w - wt a * w + 2 * γ * hvImpl a)
+  cut : ∀ a, SplitRankLeTwoPow (fun q : Bool × Bool × L => q.2.1) (2 * card L + 4 * w - wt a * w + 2 * γ * hvImpl a)
     fun y => ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))
 
 def logLeFinrank {T : Type} (y : (J × submoduleInProof_25 (Bool ⊕ R)) × ((Bool ⊕ T) ⊕ Fin w) → F) (b : Bool) : ℕ :=
@@ -70,7 +70,7 @@ lemma condNeInl (h : SubmoduleMaskElimMaskData D i p γ A) (C : submoduleMatrix_
     (fun X μ => C.mvPolynomialEqAeval A X r μ) fun _ μ b => if C.fderivIdentityInl r ≠ r ∧ μ (.inl (.inl b)) = 1 then 1 else 0 := by
   by_cases n : C.fderivIdentityInl r = r
   · refine ((FilterExpCondition_2.const (m := 0) (f := fun X : J × Bool → Bool × L → F => adjoinEqTop (∀ k, X r (false, k) = X r (true, k)))
-      (fun _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio) fun _ => oneBound_3 _ |>.trans_eq (pow_zero _).symm).mono zero_le_one le_rfl).congr
+      (fun _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl) fun _ => oneBound_3 _ |>.trans_eq (pow_zero _).symm).mono zero_le_one le_rfl).congr
       (fun X => by simp [n]) fun X k => ?_
     simp [submoduleMatrix_23.mvPolynomialEqAeval, n, ← mul_sum, submoduleEqMul]
   · refine (flatGt h.exp fun X q => X (cond q.1 (C.fderivIdentityInl r) r) q.2).congr (fun _ => rfl) fun X k => ?_
@@ -110,7 +110,7 @@ theorem inlGtGt (hk : card J ≤ 2 ^ k) (h : SubmoduleMaskElimMaskData D i p γ 
       (fun x y => inlGt e₁ e₂ e₃ A c x y * PrImpl y) fun _ y => logLeFinrank y := by
   obtain ⟨C⟩ := submoduleMatrix_67 π
   refine (((FilterExpCondition_2.inlMemInr fun r : C.InlCondition => condNeInl h C r).comapAlgebraMap (m' := card J * card L) (fun _ _ => 1) matrixInProof_73
-    (fun _ _ => SignTypeExactsCondition.ackMembership.maxWronskianRatio) fun _ => by simp).mono ?_ (by simp)).congr (fun x => ?_) fun x n => ?_
+    (fun _ _ => SignTypeExactsCondition.ackMembership.epImpl) fun _ => by simp).mono ?_ (by simp)).congr (fun x => ?_) fun x n => ?_
   · exact (mul_one _).trans_le ((Fintype.card_subtype_le _).trans_eq (by simp [mul_comm]))
   · simp only [one_mul, prodIdentity, inlConditionIff_2, submoduleEqMatrix_4 C]
   · simp only [idealGtRep e₁ e₂ e₃ hk h.mask hc C, Fintype.sum_prod_type, one_mul, funext (idealEqInlCondition e₁ e₂ e₃ hk C _)]
@@ -139,4 +139,4 @@ theorem inrIdentity_11 (hk : card J ≤ 2 ^ k) (h : ElimCondition_5 A) (hc : Nam
   exact inrIdentity_15 e₁ e₂ e₃ hk C ..
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

@@ -30,8 +30,8 @@ theorem distLeAdd_16 [Fintype Γ] [AddCommGroup Γ] {x : (MixedSampleSpace → �
   rw [integrableOnEqIoi, matrixIdentity]
   nlinarith [mul_le_mul_of_nonneg_left hQ (by linarith : 0 ≤ γ), mul_le_mul_of_nonneg_right (by linarith : β ≤ γ) x0]
 
-section OnePointZModCondition
-variable {lam η τ κ ℓ δ π : ℝ} {T : TowerConstantsImpl W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n)
+section SampleClassTuple
+variable {lam η τ κ ℓ δ π : ℝ} {T : DigitLevelRules W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n)
   {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh) {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
   {spanUniv_3 : W.M.F} (hysImpl : spanUniv_3 = isDenseSubmodule (toNNRealSubmodule_3 η lam) fun v => yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ lam.toNNReal • T.G j E₂)
   (hπ : radius (polynomialIff spanUniv_3) ≤ π)
@@ -86,9 +86,9 @@ theorem lamLoc :
   obtain ⟨eqv, base⟩ := eqvEqY (hIndepIffIdentity_5 6) (submoduleMatrix_11 (isHomogeneousMemAlgebraMap E₁ E₂ 6) spanUniv_3)
   refine sumInProof_3 eqv hq.eqv (hMonoIdentity_10 6) ?_
   rwa [← hLocEqVIdentity_2, locIdentity_6 (submoduleMatrix_11 _ spanUniv_3), base, boxMidIdentityEq, boxMidIdentityEq _ (T.q j _)]
-end OnePointZModCondition
+end SampleClassTuple
 
-variable {s : Sc} {T : TowerConstantsImpl W n s.lam s.subringMembership} {κ ℓ δ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam s.subringMembership (2 * s.J⁻¹ ^ 4) κ ℓ)
+variable {s : Sc} {T : DigitLevelRules W n s.lam s.subringMembership} {κ ℓ δ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam s.subringMembership (2 * s.J⁻¹ ^ 4) κ ℓ)
   (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (sz : PairFilterLogUpdateCommData s (p ^ n) q q')
   {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh)
 include ok hj mid
@@ -116,11 +116,11 @@ include hp sz
 theorem lamLeSubmoduleZMod : ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
     (∀ E₁ E₂, FilterPrimesPrimesCondition s E₁ (lieLeNorm B.X) → FilterPrimesPrimesCondition s E₂ (lieLeNorm B.Y) →
       dist z (yh E₁ ⊞₂ s.lamIdentity • T.G j E₂) ≤ 4 * δ + 4 * (s.lam * κ)) ∧
-    ∀ π e γ Q, 4 * δ + 4 * (s.lam * κ) ≤ e → radius (polynomialIff (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ π →
-      radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z))) ≤ π →
+    ∀ π e γ Q, 4 * δ + 4 * (s.lam * κ) ≤ e → radius (polynomialIff (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ π →
+      radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z))) ≤ π →
       π + 3 * e + (3 * δ + 2 * √(20 * s.lam * ℓ * (π + 3 * e)) + 2 * s.lam * κ) ≤ γ → 2 * s.lam * √(n + 1) ≤ Q →
       ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.submoduleZMod_5) →
-        dist (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) (T.q j E) ≤ 3 * e + √(γ * (4 * Q + γ)) + 2 * s.lam * κ := by
+        dist (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) (T.q j E) ≤ 3 * e + √(γ * (4 * Q + γ)) + 2 * s.lam * κ := by
   have uXY := B.valuationIdentity_2 sz.two sz.vIdentity_2
   obtain ⟨hSubmoduleZModIdentity_3, setoidInProof_20, powDivisibility⟩ := indepIff.1 (sz.submoduleZMod_18 B 6)
   have sh := sz.share
@@ -141,19 +141,19 @@ theorem lamLeSubmoduleZMod : ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B
     ⟨(indepIff.1 (shiftZMod hE _)).1, by linarith [sz.submoduleLePow_3 B p₁ p₂ (revertNeZeroLe v)]⟩
   obtain ⟨z, subringInProof_8, isOpenMemTarget⟩ := distLeLam_5 ok hj B sz mid ⟨(indepIff.1 hE).1, by linarith⟩ hLamSubmoduleIdentity
   refine ⟨z, subringInProof_8, isOpenMemTarget, fun π e γ Q he hπ hπ' hγ hQ E hat => ?_⟩
-  set u := countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z
+  set u := boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z
   have primeInProof : IsFixedByStabilizer (pairVariables B.X B.Y) u := submoduleLoc hp uXY.1 (fun v => smulMono B subringInProof_8 _) _
   set spanUniv_3 := isDenseSubmodule (toNNRealSubmodule_3 s.subringMembership s.lam) fun v => yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E₂ with hysImpl
-  have xEqZero : ∀ v : Fin 3, IsFixedByStabilizer (pairVariables E₁ E₂) (yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E₂) := fun v =>
+  have argumentInProof_444 : ∀ v : Fin 3, IsFixedByStabilizer (pairVariables E₁ E₂) (yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E₂) := fun v =>
     submoduleMatrixGt (submoduleMatrix_92 mid hE _) (submoduleMatrix_7 (((T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU lamSubmodule).mono (submoduleInjective_2 _ _)) _)
   have close : dist spanUniv_3 u ≤ 3 * e := by
-    refine (distBound_42 hp hE.1 uXY.1 xEqZero (fun v => smulMono B subringInProof_8 _) _).trans
+    refine (distBound_42 hp hE.1 uXY.1 argumentInProof_444 (fun v => smulMono B subringInProof_8 _) _).trans
       ((Finset.sum_le_card_nsmul _ _ e fun v _ => ?_).trans_eq (by simp))
     have := (isOpenMemTarget _ _ (sz.submoduleZModLoc B (hSubmoduleZModIdentity_16 v)) (sz.locBox B hLamSubmoduleIdentity (toNNRealSubmodule v))).trans he
     rwa [← _root_.dist_smul (B.g (toNNRealSubmodule v)), isometrySmulLipschitzWithEq, smul_comm (B.g _), mid.eqv _ _ ((hSubmoduleZModIdentity_16 v).1.locInProof _),
       (T.eqvReflSubmoduleMatrix j hj.le).eqv _ _ (lamSubmodule.locInProof _), zIdentity_7, zIdentity_7, dist_comm] at this
   have close' : dist (projFixedByStabilizer EsImpl spanUniv_3) (projFixedByStabilizer (submoduleZMod_4 B 6) u) ≤ 3 * e := by
-    rw [← eqvEq hIndepIdentity_5 (submoduleInjective _ _) ((submoduleLoc hp hE.1 xEqZero _).mono
+    rw [← eqvEq hIndepIdentity_5 (submoduleInjective _ _) ((submoduleLoc hp hE.1 argumentInProof_444 _).mono
         (zInProof (shiftZMod_2 (submoduleInjective_2 _ _) (submoduleInjective _ _) _) (submoduleInjective _ _))),
       ← eqvEq is.symm (submoduleInjective_2 _ _) (primeInProof.mono (submoduleZMod_47 B 6))]
     exact (distBound_12 _ _ _).trans close

@@ -35,7 +35,7 @@ theorem iccLeMax (qInProof : ℝ) :
     have := le_max_right qInProof 0
     linarith
 
-theorem logLePow_119 (qInProof Θ : ℝ) (differentiableOnEqExp : Real.log qInProof ≤ Θ ^ 2) :
+theorem logLePow_119 (qInProof Θ : ℝ) (argumentInProof_397 : Real.log qInProof ≤ Θ ^ 2) :
     Real.log (2 * max qInProof 0 + 1) ≤ Θ ^ 2 + 2 := by
   have hΘ := sq_nonneg Θ
   rcases le_or_gt qInProof 1 with h1 | h1
@@ -78,14 +78,14 @@ theorem cardLeIcc {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m
         rw [Fintype.card_fun, Fintype.card_coe, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
 
 theorem existsNeZeroInjective : ∃ c : ℕ, ∀ (C : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0)
-    (i₀ kl hMap : ℕ), PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    (i₀ kl argumentInProof_413 : ℕ), PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
       (∀ Z : MixedSampleSpace → CoeffEvalCondition 𝓔 N, Loc Z → H Z ≤ sc.T ^ (1 / 900 : ℝ)) ∧
       (∀ Z : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q, Loc Z → H Z ≤ sc.T ^ (1 / 900 : ℝ)) := by
   refine ⟨18000, ?_⟩
-  intro C sc g ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof hR differentiableOnEqExp Q _ hQ
+  intro C sc g ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof hR argumentInProof_397 Q _ hQ
   have hΘ : (100 : ℝ) ≤ Θ := hS.leTransLe
   have hT : Θ ^ 18000 ≤ sc.T := hS.hPowBound_7
   have hT0Impl : 0 ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
@@ -116,7 +116,7 @@ theorem existsNeZeroInjective : ∃ c : ℕ, ∀ (C : ℕ) (sc : UltrafilterTend
     rw [hPowIdentity_87]
     have hB := iccLeMax qInProof
     have hc := cardLeIcc 𝓔 hinj qInProof hR
-    have hlB := logLePow_119 qInProof Θ differentiableOnEqExp
+    have hlB := logLePow_119 qInProof Θ argumentInProof_397
     have hLogEqBy_333 : Real.log (Fintype.card (CoeffEvalCondition 𝓔 N)) ≤ ((κ * (m + 1) : ℕ) : ℝ) * (Θ ^ 2 + 2) := by
       rcases Nat.eq_zero_or_pos (Fintype.card (CoeffEvalCondition 𝓔 N)) with h0 | h0
       · rw [h0, Nat.cast_zero, Real.log_zero]; positivity

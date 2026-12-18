@@ -29,8 +29,8 @@ theorem SaturatedFiltration.stepHpEq {p p' : K × K} (hp : p ≠ 0) (hp' : p' �
   rw [SaturatedFamily.tendstoNhdsUniqueEq _ hp', SaturatedFamily.tendstoNhdsUniqueEq _ hp]
 theorem SaturatedFiltration.valueNonneg_33 : 0 ≤ c.ringHomEqSupport := integral_nonneg fun a => (c.step a).valueNonneg_33
 include hg
-theorem SaturatedFamily.tendstoGtMatrix_2 (z : M.F) : Tendsto (fun q : ℕ => (conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) -
-    conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q))) / q) atTop (𝓝 (𝔟.isIntegralToSubring g z)) := 𝔟.tendstoGtMatrix_3 hg z
+theorem SaturatedFamily.tendstoGtMatrix_2 (z : M.F) : Tendsto (fun q : ℕ => (conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) -
+    conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q))) / q) atTop (𝓝 (𝔟.isIntegralToSubring g z)) := 𝔟.tendstoGtMatrix_3 hg z
 theorem SaturatedFiltration.tendstoGtMatrix_2 (z : M.F) : Tendsto (fun q : ℕ => (conePairing (subInProof_25 z q) (c.supportMemIdeal g hg q) -
     conePairing (subInProof_25 (0 : M.F) q) (c.supportMemIdeal g hg q)) / q) atTop (𝓝 (c.isIntegralToSubring g z)) :=
   (c.tendstoGtStep_8 hg z).congr fun q => by rw [integral_div, ← (c.integrableEqStep_2 hg z q).2]
@@ -56,15 +56,15 @@ theorem SaturatedFamily.addIdentityHgEq {g' : Matrix (Fin 2) (Fin 2) K} (hg' : g
     𝔟.isIntegralToSubring g' z = 𝔟.isIntegralToSubring g z := by
   simpa using 𝔟.addIdentity_260 hg hg' (m := 0) fun q => by simp [𝔟.matrixIdentity_298 hg hg' h z q]
 theorem SaturatedFamily.matrixIdentity_154 {z : M.F} {a : ℝ} (h₀ : z.step a = ⊤) (h₁ : ∀ b > a + 1, z.step b = ⊥) :
-    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (onePointMatrix g))) z := by
-  have hp : onePointMatrix g ≠ 0 := fun h => hg (by
-    simp only [onePointMatrix, Prod.mk_eq_zero, neg_eq_zero] at h; rw [Matrix.det_fin_two, h.1, h.2]; ring)
+    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (firstRowKernelVector g))) z := by
+  have hp : firstRowKernelVector g ≠ 0 := fun h => hg (by
+    simp only [firstRowKernelVector, Prod.mk_eq_zero, neg_eq_zero] at h; rw [Matrix.det_fin_two, h.1, h.2]; ring)
   obtain ⟨y, rfl⟩ : ∃ y : M.F, z = y.shift a :=
     ⟨z.shift (-a), by rw [L2Filtration.natAbsIdentity, neg_add_cancel, L2Filtration.natAbsEqX]⟩
   simp only [L2Filtration.natAbsEqStep, sub_self] at h₀ h₁
   rw [SaturatedFamily.natAbsEqAdd_2 hg 𝔟, 𝔟.matrixIdentity_317 hg (fun b hb => top_unique (h₀.symm.le.trans (y.anti hb)))
     (fun b hb => by simpa using h₁ (b + a) (by linarith)), L2Filtration.matrixIdentity_26, L2Filtration.matrixIdentityEq]
-  show _ = _ + a * FiniteMassSubmoduleSystem.rank (𝔟.fiber (onePointMatrix g)); rw [SaturatedFamily.tendstoNhdsUniqueEq _ hp]
+  show _ = _ + a * FiniteMassSubmoduleSystem.rank (𝔟.fiber (firstRowKernelVector g)); rw [SaturatedFamily.tendstoNhdsUniqueEq _ hp]
 set_option linter.unusedSectionVars false in
 theorem SaturatedFamily.algebraMapIdentity_34 (γ : GL (Fin 2) K) (z : M.F) : (𝔟.algebraMapInProof_7 γ).isIntegralToSubring (g * γ) z = 𝔟.isIntegralToSubring g z := by
   simp only [SaturatedFamily.isIntegralToSubring, SaturatedFamily.algebraMapIdentity_41]

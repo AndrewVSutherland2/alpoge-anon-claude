@@ -15,7 +15,7 @@ structure MatrixSectionsModelGateData : Prop where
 
 theorem gateBGt (s : MatrixSectionsModelGateData) (span : UniformlyEncardCondition.PrimeCharPCondition_2) (bounded : MvPolynomialBoundedDegreeCondition) (bGt : MonotoneConditionCondition)
     (aux : PrimeCharPCondition_24) (gateInProof : PrimeCharPCondition_9) (tensor : PrimeCharPCondition_7) {a : ℕ}
-    (point : NumberFieldMvPolynomialCondition_7 a (existsLogCard a 6)) (formula : ModelIsAdmissibleCondition_2 a (existsLogCard a 7)) : ChainLiftValidData (existsLogCard a 8) (NumberFieldCardCondition a) :=
+    (point : NumberFieldMvPolynomialCondition_7 a (existsLogCard a 6)) (formula : ModelIsAdmissibleCondition_2 a (existsLogCard a 7)) : HoldsAbove (existsLogCard a 8) (NumberFieldCardCondition a) :=
   fun _ h => s.gate bGt (s.choice s.aEqEmpty s.matrixInProof_75) (s.sections span s.matrixInProof_75 aux gateInProof tensor) a _ _
     (stepEqTop_2 bGt h) (s.model bounded bGt a _ _ (stepEqTop_2 bGt fun _ => le_rfl) point) formula
 
@@ -30,12 +30,12 @@ structure IntegerSimpleRootIffGateData : Prop where
   iooNeHasDerivAt : ArithmeticRelativeFormCondition_6
   matrixCard : NumberFieldMatrixCondition_6
   step : LiftCondition
-  algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
-  bound : AbcStatementTowerCondition_4
+  algebraicIndependentGtIdeal : SharpInequalityOfSteps
+  bound : IteratedSizeConstantLeTower
 
 theorem computableCurves (s : IntegerSimpleRootIffGateData) (bGt : MonotoneConditionCondition) (gate : ∀ a, NumberFieldCardCondition a (existsLogCard a 8)) (symbols : MvPolynomialEffectiveFormCondition)
     (hD : ArithmeticSubmoduleMatrixCondition_2 PrimeCharPCondition.arithmeticSubmoduleMatrix_3) (hZImpl : NumberFieldFinrankCondition_28 arithmeticSubmoduleMatrix_4) (hM : ArithmeticSubmoduleMatrixCondition_4) :
-    (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (abcStatementSharpInequalityAll d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
+    (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (iteratedSizeConstant d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
   have main := s.algebraicIndependentGtIdeal hD hZImpl hM (s.step s.simple (s.iooNeHasDerivAt s.rootIff s.relation) s.matrixCard s.height s.mono symbols
     (s.submoduleLeSum bGt s.integer gate))
   ⟨main, fun d n F _ _ hF x h0 h1 => (main d n F hF x h0 h1).trans (add_le_add le_rfl (Nat.cast_le.2 (s.bound d n)))⟩

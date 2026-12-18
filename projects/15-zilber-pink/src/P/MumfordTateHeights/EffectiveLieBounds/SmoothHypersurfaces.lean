@@ -115,9 +115,9 @@ theorem inlBound (hU : SubmoduleSpanCondition U N) {y : Matrix m n ℝ} (hy : y 
       abs_of_nonneg (Int.fract_nonneg _)]
     exact (mul_le_of_le_one_left (abs_nonneg _) (Int.fract_lt_one _).le).trans (by exact_mod_cast (h2 k i j).1)
 
-def SmoothHypersurfacesImpl (X : ℕ) (l : Matrix m n ℚ →ₗ[ℚ] ℚ) : Prop := IBImpl X (of fun i j => l (single i j 1))
+def IntCoeffBounded (X : ℕ) (l : Matrix m n ℚ →ₗ[ℚ] ℚ) : Prop := IBImpl X (of fun i j => l (single i j 1))
 def MvPolynomialTotalDegreeCondition_2 (U : Submodule ℚ (Matrix m n ℚ)) (X : ℕ) : Prop :=
-  ∃ Λ : Set (Matrix m n ℚ →ₗ[ℚ] ℚ), (∀ l ∈ Λ, SmoothHypersurfacesImpl X l) ∧ ∀ x, x ∈ U ↔ ∀ l ∈ Λ, l x = 0
+  ∃ Λ : Set (Matrix m n ℚ →ₗ[ℚ] ℚ), (∀ l ∈ Λ, IntCoeffBounded X l) ∧ ∀ x, x ∈ U ↔ ∀ l ∈ Λ, l x = 0
 theorem matrixIdentity_1052 {K : Type} [Field K] (l : Matrix m n K →ₗ[K] K) (x : Matrix m n K) :
     l x = matrixInProof_208 K (of fun i j => l (single i j 1)) ⬝ᵥ matrixInProof_208 K x := by
   conv_lhs => rw [matrix_eq_sum_single x]
@@ -126,7 +126,7 @@ theorem matrixIdentity_1052 {K : Type} [Field K] (l : Matrix m n K →ₗ[K] K) 
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   show _ = l (single i j 1) * x i j
   rw [mul_comm, ← smul_eq_mul, ← map_smul, smul_single, smul_eq_mul, mul_one]
-theorem SmoothHypersurfacesImpl.val {l : Matrix m n ℚ →ₗ[ℚ] ℚ} {A : Matrix m n ℚ} : SmoothHypersurfacesImpl X l → IBImpl N A →
+theorem IntCoeffBounded.val {l : Matrix m n ℚ →ₗ[ℚ] ℚ} {A : Matrix m n ℚ} : IntCoeffBounded X l → IBImpl N A →
     ∃ z : ℤ, |z| ≤ (Fintype.card (m × n) * (X * N) : ℕ) ∧ (z : ℚ) = l A := by
   rintro ⟨B, h, e⟩ ⟨A, h', rfl⟩
   refine ⟨matrixInProof_208 ℤ B ⬝ᵥ matrixInProof_208 ℤ A, normBoundInProof_4 (fun k => h _ _) fun k => h' _ _, ?_⟩

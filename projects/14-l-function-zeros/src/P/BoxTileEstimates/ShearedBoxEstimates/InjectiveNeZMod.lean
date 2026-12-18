@@ -53,7 +53,7 @@ theorem injectiveNeZMod_3 (ω : TotalDegreeRegularCondition) (c₁ : ℕ) {T H :
   set f : Nat.Primes → ℝ := fun P =>
     (∑ p ∈ mvPolynomialLeCard, if ((P : ℕ) : ℤ) ∣ ν p.1 - ν p.2 then (1 : ℝ) else 0) +
       ∑ u : Fin k, if ((P : ℕ) : ℤ) ∣ s - ν u then (1 : ℝ) else 0 with hf
-  have rEqZero : ∀ P, 0 ≤ f P := fun P => by
+  have argumentInProof_438 : ∀ P, 0 ≤ f P := fun P => by
     simp only [hf]
     exact add_nonneg (Finset.sum_nonneg fun _ _ => by split_ifs <;> norm_num)
       (Finset.sum_nonneg fun _ _ => by split_ifs <;> norm_num)
@@ -95,7 +95,7 @@ theorem injectiveNeZMod_3 (ω : TotalDegreeRegularCondition) (c₁ : ℕ) {T H :
             Finset.sum_le_sum fun u _ => hdiff _ (sub_ne_zero.mpr (hs u)) (zMod_271 u)
         _ = _ := by simp
     linarith
-  have hM := ω.mulGt f rEqZero one_pos hB
+  have hM := ω.mulGt f argumentInProof_438 one_pos hB
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hM ?_ ?_
   ·
     set t : ℝ := T ^ ((1 : ℝ) / 100) with ht

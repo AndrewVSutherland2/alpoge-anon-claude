@@ -9,12 +9,12 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-def artinLSeries_12 (h : Ext L) (r' : ℝ) : Set h.W.M.F :=
+def centeredStepBall (h : Ext L) (r' : ℝ) : Set h.W.M.F :=
   {z | CardFilterCondition z ∧ StepConditionCondition z ∧ radius z ≤ r' ∧ ∃ I : Finset MixedAlphabetIndex, AtTopHQCondition I ∧ RenamingDisjointCondition I z}
 
 structure IndepCondition (h : SubmoduleMaskElimMaskData L) (p : valuationSubringInProof L) {ι : Type} (ℓ : ι → h.W.M.F × h.W.M.F) (A : ℝ≥0) (ρ o : ℝ) where
@@ -38,8 +38,8 @@ structure IndepCondition (h : SubmoduleMaskElimMaskData L) (p : valuationSubring
   r' : ℝ
   t : ℝ≥0
   polynomialMvPolynomial_10 : ComputableMultisetCondition Y PrImpl r
-  adm : MatrixCondition_29 Y r' κ (artinLSeries_12 h.toExt r')
-  intermediateFieldAlgebraicNumbers : (PairCondition.subInProof_54 (h.detEqFromCols p)).DerivationIntermediateFieldCondition (artinLSeries_12 h.toExt r') Y PrImpl e ε s.mvPolynomialEqAeval
+  adm : MatrixCondition_29 Y r' κ (centeredStepBall h.toExt r')
+  intermediateFieldAlgebraicNumbers : (PairCondition.subInProof_54 (h.detEqFromCols p)).DerivationIntermediateFieldCondition (centeredStepBall h.toExt r') Y PrImpl e ε s.mvPolynomialEqAeval
   hValueNonneg_3 : 0 ≤ κ
   addLeLog : e + 2 * κ ≤ 1
   valuePos_5 : 0 < t

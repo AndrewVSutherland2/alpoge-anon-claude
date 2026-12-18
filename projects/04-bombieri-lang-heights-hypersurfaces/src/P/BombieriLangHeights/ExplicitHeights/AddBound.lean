@@ -4,7 +4,7 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.ExplicitHeights.LiftLangCondition
+namespace Arithmetic.ExplicitHeights.LiftFormValueInequality
 open Arithmetic.V.EffectiveForm
 
 theorem sqrtBound_3 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 ≤ d) (hH : 0 ≤ H)
@@ -22,7 +22,7 @@ theorem sqrtBound_3 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 �
     apply mul_le_mul_of_nonneg_right _ hH
     rw [mul_one_div, div_le_div_iff₀ hg₁ hg, one_mul]
     exact hm'
-  have differentiableOnEqExp : Real.log R ≤ R :=
+  have argumentInProof_397 : Real.log R ≤ R :=
     (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
   have hm0 : (0 : ℝ) ≤ m := by positivity
   have h2 : (m : ℝ) * (E * (1 + L)) + (m + 2) * d * Real.log R ≤ C * (1 + L) * d := by
@@ -32,7 +32,7 @@ theorem sqrtBound_3 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 �
     have hB : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * R * (1 + L) * d := by
       have hR0Impl : (0 : ℝ) ≤ R := by positivity
       have : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * d * R :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       nlinarith [mul_nonneg (mul_nonneg (by positivity : (0 : ℝ) ≤ m + 2) hR0Impl)
         (mul_nonneg hL hd0Impl.le)]
     have hC' : ((m : ℝ) * E + (m + 2) * R) * (1 + L) * d ≤ C * (1 + L) * d := by
@@ -62,7 +62,7 @@ theorem addBound_418 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 �
     apply mul_le_mul_of_nonneg_right _ hH
     rw [mul_one_div, div_le_div_iff₀ hg₁ hg, one_mul]
     exact hm'
-  have differentiableOnEqExp : Real.log R ≤ R :=
+  have argumentInProof_397 : Real.log R ≤ R :=
     (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
   have hm0 : (0 : ℝ) ≤ m := by positivity
   have h2 : (m : ℝ) * E + (m + 2) * d * Real.log R ≤ C * d := by
@@ -71,7 +71,7 @@ theorem addBound_418 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 �
       nlinarith
     have hB : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * R * d := by
       have : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * d * R :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       linarith
     have hC' : ((m : ℝ) * E + (m + 2) * R) * d ≤ C * d := mul_le_mul_of_nonneg_right hC hd0Impl.le
     nlinarith
@@ -142,4 +142,4 @@ theorem addBound_348 (hL : Lift G G') (g d : ℕ) :
 
 end Bounds
 
-end Arithmetic.ExplicitHeights.LiftLangCondition
+end Arithmetic.ExplicitHeights.LiftFormValueInequality

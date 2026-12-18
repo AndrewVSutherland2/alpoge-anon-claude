@@ -43,8 +43,8 @@ private theorem jumpLeAck_11 (b : ℕ) : jump^[1] jumpArithmetic_2 b ≤ (ack 13
   (Eq.le (congrArg (fun F : ℕ → ℕ => jump^[1] F b) jumpIdentity_5)).trans
     (jumpLeAck_12 (baseBound E.constantZero blockSize) baseBoundLeAck b)
 
-theorem ackInProof_6 : ClosedConditionDimCondition 1 jumpArithmetic_2 ackBound14 := by
-  have hG : ValuationCondition jumpArithmetic_2 := by
+theorem ackInProof_6 : JumpLift 1 jumpArithmetic_2 ackBound14 := by
+  have hG : IsGrowthFunction jumpArithmetic_2 := by
     rw [jumpArithmetic_2]
     exact valuationConditionVojtaConst.jumpImpl
   refine ⟨hG, fun b => ?_⟩
@@ -53,13 +53,13 @@ theorem ackInProof_6 : ClosedConditionDimCondition 1 jumpArithmetic_2 ackBound14
   rw [ackBound14]
   exact (jumpLeAck_11 b).trans hA
 
-theorem valuationConditionFinrankBound : ValuationCondition finrankBound_6 := by
-  have h : ValuationCondition fun b => ack (4 * b + 21) (b + 5) := ⟨fun _ _ h => ack_le_ack (by omega) (by omega), fun b =>
+theorem valuationConditionFinrankBound : IsGrowthFunction finrankBound_6 := by
+  have h : IsGrowthFunction fun b => ack (4 * b + 21) (b + 5) := ⟨fun _ _ h => ack_le_ack (by omega) (by omega), fun b =>
     ((valuationConditionVojtaConst.2 b).trans (vojtaBoundLeAck b)).trans (ack_le_ack (by omega) le_rfl)⟩
   rw [finrankBound_6]
   exact h.valuationConditionEffectiveForm 9
 
-theorem jumpInProof_22 {G : ℕ → ℕ} (h : ValuationCondition G) : ClosedConditionDimCondition 1 G (jump G) := ⟨h, fun _ => le_rfl⟩
+theorem jumpInProof_22 {G : ℕ → ℕ} (h : IsGrowthFunction G) : JumpLift 1 G (jump G) := ⟨h, fun _ => le_rfl⟩
 
 theorem jumpFinrankBound : CorollariesCondition_5 (jump finrankBound_6) :=
   (aevalElimGt (jumpInProof_22 valuationConditionFinrankBound)).2 jumpInProof_45.arithmeticFinrankBound.1

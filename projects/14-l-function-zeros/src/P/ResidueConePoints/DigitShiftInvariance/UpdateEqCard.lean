@@ -1,6 +1,6 @@
 module
 public import P.LogMeasureWeights.ConePointAverages.DistLeCard
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.LogMeasureWeights.WeightFamilyBounds.SubmoduleZMod
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.Trans
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.SubmoduleMatrix

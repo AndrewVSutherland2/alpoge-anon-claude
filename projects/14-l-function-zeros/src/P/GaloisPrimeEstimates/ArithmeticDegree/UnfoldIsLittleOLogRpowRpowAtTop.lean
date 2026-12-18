@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.CardIdealEqFinrank
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 open Real Filter
 
@@ -27,12 +27,12 @@ theorem unfoldIsLittleOLogRpowRpowAtTop (L : Type) [Field L] [NumberField L] [Is
   obtain ⟨D, hD⟩ := hP ⌈B⌉₊
   obtain ⟨m₀, hm₀⟩ := Filter.eventually_atTop.1 hD
   have hb : 0 < 1 / 2 - δ := by linarith
-  have differentiableOnEqExp := (isLittleO_log_rpow_rpow_atTop ((2 * c + 8 : ℕ) : ℝ) hb).bound one_pos
+  have argumentInProof_397 := (isLittleO_log_rpow_rpow_atTop ((2 * c + 8 : ℕ) : ℝ) hb).bound one_pos
   have h12 := (tendsto_rpow_atTop hb).eventually_ge_atTop 12
   have hExpIdentity_9 := (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 2)).eventually_ge_atTop
     ((2 : ℝ) ^ (2 * A - 1))
   refine ⟨|C| * |D| ^ (2 * c + 8) + 24 * (8 * ⌈B⌉₊ + 10), ?_⟩
-  filter_upwards [differentiableOnEqExp, h12, hExpIdentity_9, eventually_ge_atTop (max (Real.exp 1) ((m₀ : ℝ) ^ 2)),
+  filter_upwards [argumentInProof_397, h12, hExpIdentity_9, eventually_ge_atTop (max (Real.exp 1) ((m₀ : ℝ) ^ 2)),
     eventually_ge_atTop (4 : ℝ)] with x hxl hx12 hPowEqFrame hx hPowLeX_3
   intro q hq hqA coeffInProof_55 σ
   have he1 : Real.exp 1 ≤ x := le_trans (le_max_left _ _) hx
@@ -177,4 +177,4 @@ theorem unfoldIsLittleOLogRpowRpowAtTop (L : Type) [Field L] [NumberField L] [Is
       _ = 24 * (8 * ⌈B⌉₊ + 10) * x ^ (-δ) := hsplit _
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

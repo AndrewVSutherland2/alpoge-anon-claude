@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -27,8 +27,8 @@ theorem topIdentityLeRfl : ModelConditionCondition_52 := by
   have hz := valueEqZero_1028 l X C hC
   have hα : (0 : X → ℝ) + ((1 : ℕ) : ℝ) • C.α = C.α := by simp
   rw [hα, hz] at h0
-  simp only [SpaceMvPolynomialIsCoveringMapOnData.genusImpl]
+  simp only [SpaceMvPolynomialIsCoveringMapOnData.l2DimSubDegree]
   push_cast at h0 ⊢
   linarith
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

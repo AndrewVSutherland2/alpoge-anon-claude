@@ -13,7 +13,7 @@ structure LowMidMonoBotData {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealD
   mid : ∀ c y, K.SubmoduleCondition_8 c y → c ≤ K.Q ^ 10 → K.SubmoduleSubmoduleConditionCondition y
   submoduleCondition_6 : ∀ y, K.SubmoduleSubmoduleConditionCondition y → K.S.SubmoduleCondition y
   mono : ∀ c c' y, K.SubmoduleCondition_8 c y → c ≤ c' → K.SubmoduleCondition_8 c' y
-  mv : ∀ (g : subgroupEquiv) y, A.RangeStepCondition y → A.D (g • y) = A.D y ∧ radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment ∧
+  mv : ∀ (g : mixedRenamingGroup) y, A.RangeStepCondition y → A.D (g • y) = A.D y ∧ radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment ∧
       (∀ c, K.SubmoduleCondition_8 c y → K.SubmoduleCondition_8 c (g • y)) ∧
     (K.SubmoduleSubmoduleConditionCondition_2 y → K.SubmoduleSubmoduleConditionCondition_2 (g • y)) ∧ (K.SubmoduleSubmoduleConditionCondition y → K.SubmoduleSubmoduleConditionCondition (g • y))
   box : ∀ c c' y y', K.SubmoduleCondition_8 c y → K.SubmoduleCondition_8 c' y' → c + c' ≤ K.Q ^ 60 → K.SubmoduleCondition_8 (c + c' + 1) (y ⊞₂ y')
@@ -30,11 +30,11 @@ structure MonoSubgroupEquivLocBotData {A : SubmoduleMaskElimMaskData} {n : ℕ} 
     (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) : Prop where
   mono : ∀ a y e e' i i' c c', K.subsemiringMvPolynomial Z w a y e i c → e ≤ e' → i' ≤ i → c ≤ c' → K.subsemiringMvPolynomial Z w a y e' i' c'
   carry : ∀ {𝒜' : Type} [Fintype 𝒜'] [DecidableEq 𝒜'] (Z' : 𝒜' → submoduleInProof_16) φ (w' : σ → 𝒜' → A.idealMvPowerSeries)
-      (g : subgroupEquiv) a y e (i i' : ℕ) c,
+      (g : mixedRenamingGroup) a y e (i i' : ℕ) c,
     (∀ α, Loc (Z α)) → subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z') (i' * K.π) → TopBotCondition φ w w' →
         K.subsemiringMvPolynomial Z w a y e (i + i') c →
     K.subsemiringMvPolynomial Z' w' a (g • y) e i c
-  back : ∀ φ ψ (w' : σ → 𝒜 → A.idealMvPowerSeries) (g : subgroupEquiv) a y e i c, (∀ α, Loc (Z α)) →
+  back : ∀ φ ψ (w' : σ → 𝒜 → A.idealMvPowerSeries) (g : mixedRenamingGroup) a y e i c, (∀ α, Loc (Z α)) →
       subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) K.π →
     (∀ v, ψ (φ v) = v) → TopBotCondition ψ w w' → K.subsemiringMvPolynomial Z w a y e (i + 1) c → K.subsemiringMvPolynomial Z w' a (g⁻¹ • y) e i c
   box : ∀ a b y y' e e' i c c', K.subsemiringMvPolynomial Z w a y e i c → K.subsemiringMvPolynomial Z w b y' e' i c' → c + c' ≤ K.Q ^ 60 →
@@ -95,10 +95,10 @@ def SubmoduleCardCondition_5 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : 
       Fintype.card σ ≤ K.Q ^ 15 →
     ((∀ α, K.realInProof_2 ≤ z α) → ∀ i : ℕ, 1 ≤ i → K.S.FamImpl Z (i * K.π)) ∧
     (∀ (α γ : σ) (u : ℤ), α ≠ γ → |(u : ℝ)| * Real.exp (z γ + K.realInProof_2) ≤ Real.exp (z α) →
-      ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (powNeZero (updateTop α γ u)) Z) (K.π / (K.Q : ℝ) ^ 20)) ∧
+      ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (powNeZero (updateTop α γ u)) Z) (K.π / (K.Q : ℝ) ^ 20)) ∧
     ∀ {B : Type} [Fintype B] (top bot : B → σ) (c : B → K.C → ℤ), SubmoduleLiftCondition top bot →
       (∀ β I, |(c β I : ℝ)| * Real.exp (z (bot β) + 2 * K.x * K.r + K.realInProof_2) ≤ Real.exp (z (top β))) →
-      ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot_2 top bot c) Z) (K.π / 4)
+      ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot_2 top bot c) Z) (K.π / 4)
 def FamDistCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealDepData A n), K.LamLowDepData →
     ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] (Z : 𝒜 → submoduleInProof_16)
   (w : σ → 𝒜 → A.idealMvPowerSeries) (a b : σ × Fin n → ℝ≥0) (y y' : A.M.F) (e e' : ℝ) (i i' c c' : ℕ),
@@ -108,7 +108,7 @@ def FamDistCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (K 
   |conePairing y.shiftByNegFirstMoment y'.shiftByNegFirstMoment - singleIdentityLeD K.S (fun x => (a x : ℝ)) fun x => (b x : ℝ)| ≤
            e * valuationLtOne K.S b 0 + e' * (valuationLtOne K.S a 0 + 2 * e) + 1 ∧
   |radius y.shiftByNegFirstMoment - valuationLtOne K.S a 0| ≤ e ∧ |y.firstMoment| ≤ e ∧ valuationLtOne K.S a a = 0
-def PrimesLocCondition : Prop := ∀ {X : Type} [MetricSpace X] [MulAction subgroupEquiv X] [IsIsometricSMul subgroupEquiv X] {σ : Type}
+def PrimesLocCondition : Prop := ∀ {X : Type} [MetricSpace X] [MulAction mixedRenamingGroup X] [IsIsometricSMul mixedRenamingGroup X] {σ : Type}
     [Fintype σ] (Z : σ → submoduleInProof_16)
   (pt : X), (∀ α, Loc (Z α)) → SubgroupEquivSubmoduleCondition Z pt id 0 0 ∧
       (∀ φ p δ p' δ', SubgroupEquivSubmoduleCondition Z pt φ p δ → p ≤ p' → δ ≤ δ' → SubgroupEquivSubmoduleCondition Z pt φ p' δ') ∧
@@ -118,11 +118,11 @@ def StdSubmoduleCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ
     [DecidableEq σ] [IntMetricSpaceMulActionDepClass σ] (Z : σ × K.C → submoduleInProof_16) (z : σ → ℝ) (a : σ × Fin n → ℝ≥0),
   LocMeasureCondition Z (K.filterInProof_4 z) 0 → (∀ α, K.CardNatAbsCondition (IntMetricSpaceMulActionDepClass.int α) (z α)) → Fintype.card σ ≤ K.Q ^ 15 → ∑ x,
       (a x : ℝ) ≤ (K.Q : ℝ) ^ 28 →
-  ∃ y, K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial Z (K.mvPolynomialIffEval σ) a y (K.erImpl 60) 100 1 ∧ A.D y ≤ K.affineHeightImpl z a + K.erImpl 60 * K.lam * K.J
+  ∃ y, K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial Z (K.mvPolynomialIffEval σ) a y (K.erImpl 60) 100 1 ∧ A.D y ≤ K.depthWeightedSum z a + K.erImpl 60 * K.lam * K.J
 def SubmoduleSubgroupEquivCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealDepData A n), K.LamLowDepData →
     ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] (Z : 𝒜 → submoduleInProof_16)
   (w w' : σ → 𝒜 → A.idealMvPowerSeries) (α γ : σ) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (N : Fin K.k → ℤ)
-  (g : Fin K.k → subgroupEquiv)
+  (g : Fin K.k → mixedRenamingGroup)
   (φ : Fin K.k → (𝒜 → ℤ) → 𝒜 → ℤ), (∀ l, Loc (Z l)) → α ≠ γ →
       SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) →
   Function.Injective N → (∀ v, |N v| ≤ K.k) → K.SubmoduleSubmoduleConditionCondition_2 y → K.subsemiringMvPolynomial Z w a y (K.erImpl 60) 100 1 →
@@ -149,14 +149,14 @@ def SubmoduleSubgroupEquivCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskDa
     [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] (Z : 𝒜 → submoduleInProof_16) (z : 𝒜 → ℝ)
   (w : σ → 𝒜 → A.idealMvPowerSeries) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (e : ℝ) (i c : ℕ), LocMeasureCondition Z z 0 →
       K.subsemiringMvPolynomial Z w a y e i c → 2 * c ≤ K.Q ^ 60 →
-  ∃ (h : subgroupEquiv) (Z' : 𝒜 → submoduleInProof_16), LocMeasureCondition (Sum.elim Z Z') (Sum.elim z z) 0 ∧
+  ∃ (h : mixedRenamingGroup) (Z' : 𝒜 → submoduleInProof_16), LocMeasureCondition (Sum.elim Z Z') (Sum.elim z z) 0 ∧
     K.subsemiringMvPolynomial (Sum.elim Z Z') (inlInr_4 w w) (inlInr_5 a a) (y ⊞₂ h • y) (2 * e + 1) i (2 * c + 1) ∧
     valuationLtOne K.S (inlInr_5 a a) 0 = √2 * valuationLtOne K.S a 0
 def SubmoduleCardCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealDepData A n), K.LamLowDepData → ∀ {𝒜 σ : Type} [Fintype 𝒜]
     [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] (Z : 𝒜 → submoduleInProof_16) (z : 𝒜 → ℝ)
   (w : σ → 𝒜 → A.idealMvPowerSeries) (a : σ × Fin n → ℝ≥0) (y : A.M.F), LocMeasureCondition Z z 0 → (∀ α, K.realInProof_2 ≤ z α) →
       Fintype.card 𝒜 ≤ K.Q ^ 15 * 2 ^ K.r →
-  K.subsemiringMvPolynomial Z w a y (K.erImpl 60) 100 1 → ∃ (U : ℕ → A.M.F) (h : ℕ → subgroupEquiv), U 0 = y ∧
+  K.subsemiringMvPolynomial Z w a y (K.erImpl 60) 100 1 → ∃ (U : ℕ → A.M.F) (h : ℕ → mixedRenamingGroup), U 0 = y ∧
       (∀ l, U (l + 1) = U l ⊞₂ h l • U l) ∧
     ∀ l ≤ K.j₀, K.SubmoduleCondition_8 (K.Q ^ 43) (U l) ∧ radius (U l).shiftByNegFirstMoment ≤
         √2 ^ l * valuationLtOne K.S a 0 + 2 ^ l * (2 * K.erImpl 60)
@@ -170,7 +170,7 @@ def PrimesSubCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} (C J δ X
   -A.logInProof_2 q Λ (x ⊞₂ (k : ℝ≥0) • L2Filtration.ofLatticeElement T) ≤ X → A.logInProof_2 q Λ x ≤ Y →
   k * A.polynomialInProof_2 q p T ≤ X + Y + C * R * Real.log (2 * R) +
     J * (k * conePairing (L2Filtration.ofLatticeElement T).shiftByNegFirstMoment x.shiftByNegFirstMoment + (k : ℝ) ^ 2 / 2 + δ * (2 * radius x.shiftByNegFirstMoment + k))
-def PrimesSubgroupEquivCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} (C J c toFunFinsupp eL eg : ℝ) (q : Nat.Primes) (Λ p : A.X q) (g : subgroupEquiv)
+def PrimesSubgroupEquivCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} (C J c toFunFinsupp eL eg : ℝ) (q : Nat.Primes) (Λ p : A.X q) (g : mixedRenamingGroup)
   (x x' : A.M.F) (S K : A.M.Sub Unit), PrimesSubgroupEquivPolynomialData A C → A.SubGenBotBotMemCases S → A.SubGenBotBotMemCases K → (A.natDegreeNeEval_2 q).integralIdentity p =
       0 → 0 ≤ J →
   (S ⊔ K) ⊓ x.step c ≤ K → S ≤ x'.step 0 →

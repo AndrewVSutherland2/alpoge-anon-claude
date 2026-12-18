@@ -289,7 +289,7 @@ theorem MatrixIsSymmHermiteHermiteData.vEqZero_2 (h : MatrixIsSymmHermiteHermite
     (k : ∀ b : FactorialCarrier (Fin g) M, HasDerivAt (fun t : ℂ =>
       expInProof_6 (Ω + t • D) (explicitBounds_4 b)) (c * expInProof_6 Ω (explicitBounds_4 b)) 0) :
         D = 0 := by
-  have hAlgebraMapNeZero_2 : (Real.pi : ℂ) * I ≠ 0 := mul_ne_zero (ofReal_ne_zero.2 Real.pi_ne_zero) I_ne_zero
+  have argumentInProof_406 : (Real.pi : ℂ) * I ≠ 0 := mul_ne_zero (ofReal_ne_zero.2 Real.pi_ne_zero) I_ne_zero
   refine h.dEqZero_18 hM hD (c := (Real.pi * I)⁻¹ * c) fun b => ?_
   have d := hasDerivAtGtElim_2 h.pNeEval.2 D (explicitBounds_4 b)
   simp only [fun t : ℂ => elimIdentity_6 (h.symm.add (hD.smul t)) (explicitBounds_4 b)] at d
@@ -298,7 +298,7 @@ theorem MatrixIsSymmHermiteHermiteData.vEqZero_2 (h : MatrixIsSymmHermiteHermite
     (explicitBounds_4 b) l := by
     funext i
     simp [explicitBounds_5, mvPolynomialPolynomial_4]
-  rw [intermediateFieldIdentity_21 h.symm, mul_assoc, ← d.unique (k b), inv_mul_cancel_left₀ hAlgebraMapNeZero_2, termGt]
+  rw [intermediateFieldIdentity_21 h.symm, mul_assoc, ← d.unique (k b), inv_mul_cancel_left₀ argumentInProof_406, termGt]
   simp only [e]
 
 end ExplicitAbelianVarieties

@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.IntegralExpansions.RIsIntegralElem
-import P.IntegralShimuraModels.IntegralExpansions.ComapSubmodule
+import P.IntegralShimuraModels.IntegralExpansions.Comap
 
 set_option autoImplicit false
 noncomputable section

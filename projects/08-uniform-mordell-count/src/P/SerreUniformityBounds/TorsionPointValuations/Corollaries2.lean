@@ -60,7 +60,7 @@ private theorem weierstrassCurvePre (hB : FInProof_2) (hR : WeierstrassCurveToAf
   have hPreEqConstantCoeff : f = (W.preΨ p).map (algebraMap ℚ subfieldInProof) := map_preΨ _ _ _
   have hp0 : ((p : ℤ) : subfieldInProof) ≠ 0 := by exact_mod_cast hp.ne_zero
   have hodd : Odd p := hp.odd_of_ne_two (by omega)
-  have rEqZero : f ≠ 0 := preΨ_ne_zero _ hp0
+  have argumentInProof_438 : f ≠ 0 := preΨ_ne_zero _ hp0
   have hdegImpl : f.natDegree = (p ^ 2 - 1) / 2 := by
     rw [hf, natDegree_preΨ _ hp0]
     have : ¬ Even (p : ℤ) := by
@@ -75,7 +75,7 @@ private theorem weierstrassCurvePre (hB : FInProof_2) (hR : WeierstrassCurveToAf
     have hNeInProof : e v ≠ 0 := fun h => hvImpl (hinj (h.trans (map_zero e).symm))
     have hkill : p • e v = 0 := by rw [← map_nsmul, valueEqZero_1069, map_zero]
     have := (hR subfieldInProof (W.baseChange subfieldInProof) (e v) p hΔ hodd (by exact_mod_cast hp0) hNeInProof).1 hkill
-    rw [Multiset.mem_toFinset, mem_roots rEqZero]
+    rw [Multiset.mem_toFinset, mem_roots argumentInProof_438]
     exact this
   set s := (Finset.univ : Finset (Fin 2 → ZMod p)).erase 0
   have hs : s.card = p ^ 2 - 1 := by
@@ -106,7 +106,7 @@ private theorem weierstrassCurvePre (hB : FInProof_2) (hR : WeierstrassCurveToAf
   have h2 := card_roots' f
   have heq : f.roots.toFinset.card = f.roots.card := by omega
   have hRootEqBy := Multiset.toFinset_card_eq_card_iff_nodup.1 heq
-  have hsep := (nodup_roots_iff_of_splits rEqZero (IsAlgClosed.splits f)).1 hRootEqBy
+  have hsep := (nodup_roots_iff_of_splits argumentInProof_438 (IsAlgClosed.splits f)).1 hRootEqBy
   rw [hPreEqConstantCoeff] at hsep
   exact (separable_map (algebraMap ℚ subfieldInProof)).1 hsep
 

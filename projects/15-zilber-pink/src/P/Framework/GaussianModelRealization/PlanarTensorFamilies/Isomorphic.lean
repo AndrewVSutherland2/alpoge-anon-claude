@@ -22,33 +22,33 @@ structure PostCarrier_2 : Type 1 where
 
 attribute [instance] PostCarrier_2.blankInProof_4 PostCarrier_2.blankInProof_3 PostCarrier_2.hFinitePlaceIdentity
 
-inductive weierstrassCurveSubmodule (L : Type) : Type
+inductive ExtendedLeg (L : Type) : Type
   | o | z | t
   | hidImpl (l : L)
   deriving DecidableEq
 
-namespace weierstrassCurveSubmodule
+namespace ExtendedLeg
 variable {L : Type}
 
-def isomorphicImpl_2 (L : Type) : Option (Option (Option L)) ≃ weierstrassCurveSubmodule L where
+def optionOptionOptionEquiv (L : Type) : Option (Option (Option L)) ≃ ExtendedLeg L where
   toFun | none => o | some none => z | some (some none) => t | some (some (some l)) => hidImpl l
   invFun | o => none | z => some none | t => some (some none) | hidImpl l => some (some (some l))
   left_inv := by rintro (_ | _ | _ | _) <;> rfl
   right_inv := by rintro (_ | _ | _ | _) <;> rfl
 
-instance [Fintype L] : Fintype (weierstrassCurveSubmodule L) := Fintype.ofEquiv _ (isomorphicImpl_2 L)
+instance [Fintype L] : Fintype (ExtendedLeg L) := Fintype.ofEquiv _ (optionOptionOptionEquiv L)
 
 @[to_additive]
-theorem prod_eq [Fintype L] {M : Type} [CommMonoid M] (f : weierstrassCurveSubmodule L → M) :
+theorem prod_eq [Fintype L] {M : Type} [CommMonoid M] (f : ExtendedLeg L → M) :
     ∏ v, f v = f o * f z * f t * ∏ l, f (hidImpl l) := by
-  rw [← (isomorphicImpl_2 L).prod_comp]
-  simp [Fintype.prod_option, isomorphicImpl_2, mul_assoc]
+  rw [← (optionOptionOptionEquiv L).prod_comp]
+  simp [Fintype.prod_option, optionOptionOptionEquiv, mul_assoc]
 
-@[reducible] def evalEqZero_3 (O Z K : Type) (X : L → Type) : weierstrassCurveSubmodule L → Type := weierstrassCurveSubmodule.rec O Z K X
+@[reducible] def evalEqZero_3 (O Z K : Type) (X : L → Type) : ExtendedLeg L → Type := ExtendedLeg.rec O Z K X
 
 def recInProof_4 {O Z K : Type} {X : L → Type} (a : O) (b : Z) (k : K) (x : ∀ l, X l) :
     ∀ v, evalEqZero_3 O Z K X v :=
-  weierstrassCurveSubmodule.rec a b k x
+  ExtendedLeg.rec a b k x
 
 def encodeBound (O Z K : Type) (X : L → Type) : O × Z × K × (∀ l, X l) ≃ ∀ v, evalEqZero_3 O Z K X v where
   toFun p := recInProof_4 p.1 p.2.1 p.2.2.1 p.2.2.2
@@ -60,9 +60,9 @@ theorem pointsNeMvPolynomial {O Z K : Type} {X : L → Type} (x : ∀ v, evalEqZ
     ∃ a b k y, x = recInProof_4 a b k y :=
   ⟨_, _, _, _, ((encodeBound O Z K X).right_inv x).symm⟩
 
-end weierstrassCurveSubmodule
+end ExtendedLeg
 
-def PostCarrier_2.surjectiveIffValuation (H : PostCarrier_2) (h s : ℝ) : weierstrassCurveSubmodule H.L → EuclideanPlane := weierstrassCurveSubmodule.rec 0 !₂[0, h] !₂[0, s] H.d
+def PostCarrier_2.surjectiveIffValuation (H : PostCarrier_2) (h s : ℝ) : ExtendedLeg H.L → EuclideanPlane := ExtendedLeg.rec 0 !₂[0, h] !₂[0, s] H.d
 
 structure subringInProof_5 (H : PostCarrier_2) (K : Type) : Type 1 where
   O : Type
@@ -77,23 +77,23 @@ attribute [instance] subringInProof_5.blankInProof_5 subringInProof_5.zMod_35
 namespace subringInProof_5
 variable {H : PostCarrier_2} {K : Type} [Fintype K]
 
-@[reducible] def recZMod (A : subringInProof_5 H K) (h s : ℝ) : kroneckerMapTraceEnd where
-  V := weierstrassCurveSubmodule H.L
-  X := weierstrassCurveSubmodule.evalEqZero_3 A.O A.Z K H.X
-  hFinitePlaceIdentity := weierstrassCurveSubmodule.rec A.blankInProof_5 A.zMod_35 inferInstance H.hFinitePlaceIdentity
+@[reducible] def recZMod (A : subringInProof_5 H K) (h s : ℝ) : WeightedLabelledTensor where
+  V := ExtendedLeg H.L
+  X := ExtendedLeg.evalEqZero_3 A.O A.Z K H.X
+  fintypeX := ExtendedLeg.rec A.blankInProof_5 A.zMod_35 inferInstance H.hFinitePlaceIdentity
   T x := A.T (x .o) (x .z) (x .t) fun l => x (.hidImpl l)
   y := H.surjectiveIffValuation h s
-  wt := weierstrassCurveSubmodule.rec A.w (fun _ => 0) (fun _ => 0) H.wt
-  finsuppStrictBound := 0
+  wt := ExtendedLeg.rec A.w (fun _ => 0) (fun _ => 0) H.wt
+  weightOffset := 0
 
 variable {A B C : subringInProof_5 H K} {h s G : ℝ}
 
 theorem recZModEqSum (A : subringInProof_5 H K) (h s : ℝ) (a b k x) :
-    (A.recZMod h s).supportLeUniv (weierstrassCurveSubmodule.recInProof_4 a b k x) = A.w a + ∑ l, H.wt l (x l) := by
-  simp [kroneckerMapTraceEnd.supportLeUniv, weierstrassCurveSubmodule.sum_eq, weierstrassCurveSubmodule.recInProof_4]
+    (A.recZMod h s).totalWeight (ExtendedLeg.recInProof_4 a b k x) = A.w a + ∑ l, H.wt l (x l) := by
+  simp [WeightedLabelledTensor.totalWeight, ExtendedLeg.sum_eq, ExtendedLeg.recInProof_4]
 
 theorem recZModIdentity (A : subringInProof_5 H K) (h s : ℝ) (a b k) :
-    (A.recZMod h s).supportLeUniv (weierstrassCurveSubmodule.recInProof_4 a b k H.blank) = A.w a := by
+    (A.recZMod h s).totalWeight (ExtendedLeg.recInProof_4 a b k H.blank) = A.w a := by
   simp [recZModEqSum, H.hBlankEqZero]
 
 def MeasureSubgroupEquivCondition (A B : subringInProof_5 H K) : Prop :=
@@ -104,16 +104,16 @@ def MeasureSubgroupEquivCondition (A B : subringInProof_5 H K) : Prop :=
 theorem MeasureSubgroupEquivCondition.evalDistinct (hr : A.MeasureSubgroupEquivCondition B) (h s : ℝ) : (A.recZMod h s).ZXCondition (B.recZMod h s) := by
   classical
   obtain ⟨P, Q, hT, hw⟩ := hr
-  let M (j : weierstrassCurveSubmodule H.L) (x : ∀ v, weierstrassCurveSubmodule.evalEqZero_3 A.O A.Z K H.X v) (x' : ∀ v, weierstrassCurveSubmodule.evalEqZero_3 B.O B.Z K H.X v) : ℚ :=
+  let M (j : ExtendedLeg H.L) (x : ∀ v, ExtendedLeg.evalEqZero_3 A.O A.Z K H.X v) (x' : ∀ v, ExtendedLeg.evalEqZero_3 B.O B.Z K H.X v) : ℚ :=
     match j with
     | .o => P (x .o) (x' .o)
     | .z => Q (x .z) (x' .z)
     | .t => if x .t = x' .t then 1 else 0
     | .hidImpl l => if x (.hidImpl l) = x' (.hidImpl l) then 1 else 0
-  have hM : ∀ a b k y a' b' k' y', ∏ j, M j (weierstrassCurveSubmodule.recInProof_4 a b k y) (weierstrassCurveSubmodule.recInProof_4 a' b' k' y') =
+  have hM : ∀ a b k y a' b' k' y', ∏ j, M j (ExtendedLeg.recInProof_4 a b k y) (ExtendedLeg.recInProof_4 a' b' k' y') =
       if k = k' ∧ y = y' then P a a' * Q b b' else 0 := by
     intro a b k y a' b' k' y'
-    rw [weierstrassCurveSubmodule.prod_eq]
+    rw [ExtendedLeg.prod_eq]
     show P a a' * Q b b' * (if k = k' then 1 else 0) * ∏ l, (if y l = y' l then 1 else 0) = _
     by_cases hy : y = y'
     · subst hy
@@ -127,15 +127,15 @@ theorem MeasureSubgroupEquivCondition.evalDistinct (hr : A.MeasureSubgroupEquivC
     have e₂ := e' j rfl
     cases j <;> simp only [M, e₁, e₂]
   · intro x
-    obtain ⟨a, b, k, y, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
-    let _ : ∀ v, Fintype (weierstrassCurveSubmodule.evalEqZero_3 B.O B.Z K H.X v) := (B.recZMod h s).hFinitePlaceIdentity
-    have hl : ∀ p, weierstrassCurveSubmodule.encodeBound B.O B.Z K H.X p = weierstrassCurveSubmodule.recInProof_4 p.1 p.2.1 p.2.2.1 p.2.2.2 := fun _ => rfl
-    rw [← (weierstrassCurveSubmodule.encodeBound B.O B.Z K H.X).sum_comp]
+    obtain ⟨a, b, k, y, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
+    let _ : ∀ v, Fintype (ExtendedLeg.evalEqZero_3 B.O B.Z K H.X v) := (B.recZMod h s).fintypeX
+    have hl : ∀ p, ExtendedLeg.encodeBound B.O B.Z K H.X p = ExtendedLeg.recInProof_4 p.1 p.2.1 p.2.2.1 p.2.2.2 := fun _ => rfl
+    rw [← (ExtendedLeg.encodeBound B.O B.Z K H.X).sum_comp]
     simp only [hl, hM]
-    simp [Fintype.sum_prod_type, hT, ite_and, ite_mul, weierstrassCurveSubmodule.recInProof_4]
+    simp [Fintype.sum_prod_type, hT, ite_and, ite_mul, ExtendedLeg.recInProof_4]
   · intro x x' _ hNeInProof
-    obtain ⟨a, b, k, y, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
-    obtain ⟨a', b', k', y', rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x'
+    obtain ⟨a, b, k, y, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
+    obtain ⟨a', b', k', y', rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x'
     rw [hM] at hNeInProof
     obtain ⟨⟨rfl, rfl⟩, hPQ⟩ : (k = k' ∧ y = y') ∧ P a a' * Q b b' ≠ 0 := by
       split_ifs at hNeInProof with hk

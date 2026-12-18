@@ -7,7 +7,7 @@ public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.ExistsLogHeightM
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.EffectiveForm.LangImpl
+namespace Arithmetic.V.EffectiveForm.PairHeightBounds
 open AbcStatement NumberField Height MvPolynomial Module Filter
 
 private theorem atTopBoundedDegree {σ : Type} (H : MvPolynomial σ ℤ) :
@@ -244,4 +244,4 @@ theorem hquotAtTop : ArithmeticEffectiveFormCondition_16 := by
   rw [← Polynomial.aeval_algHom_apply]
   exact minpoly.aeval ℚ _
 
-end Arithmetic.V.EffectiveForm.LangImpl
+end Arithmetic.V.EffectiveForm.PairHeightBounds

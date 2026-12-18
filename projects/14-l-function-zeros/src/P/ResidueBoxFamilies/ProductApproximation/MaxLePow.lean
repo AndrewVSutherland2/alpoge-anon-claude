@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.OneLeLog
 
 @[expose] public section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory
 
 theorem powLeLog_4 {h T : ℝ} (hh : 1 ≤ h) (hT : 100 ≤ T) : 1 ≤ Real.log (h * T) := by
   rw [Real.le_log_iff_exp_le (mul_pos (by linarith) (by linarith))]
@@ -173,7 +173,7 @@ theorem existsMatrixDiagonal {Θ T N s : ℝ} (hΘ : 100 ≤ Θ) (hT : 1 ≤ T) 
     rw [e]
     exact mul_le_mul_of_nonneg_right (k1Impl.trans (k2Impl.trans k3)) (inv_nonneg.mpr hT0Impl.le)
 
-theorem mulLeAdd_22 {U t Θ : ℝ} (hΘ : 100 ≤ Θ) (ht : Θ ^ 9 ≤ t) (extInProof : t / 8 ≤ U) (hU2Impl : U ≤ t / 4) :
+theorem mulLeAdd_22 {U t Θ : ℝ} (hΘ : 100 ≤ Θ) (ht : Θ ^ 9 ≤ t) (extInProof : t / 8 ≤ U) (argumentInProof_197 : U ≤ t / 4) :
     t / 32 ≤ U ∧ U ≤ t / 2 ∧ t / 32 ≤ U - 3 * Θ ∧ U - 3 * Θ ≤ t / 2 ∧ t / 32 ≤ U - 3 * Θ - Θ ^ 6 ∧
       U - 3 * Θ - Θ ^ 6 ≤ t / 2 ∧ U ≤ t := by
   have hOneStrictBound_2 : 1 ≤ Θ := by linarith
@@ -199,4 +199,4 @@ theorem maxLePow_11 {D h T₁ Q C E n : ℝ} (hh : 0 ≤ h) (hT₁ : 0 ≤ T₁)
   · rw [max_eq_right hD]; nlinarith
   · rw [max_eq_left hD]; nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory

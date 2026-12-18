@@ -1,4 +1,4 @@
-import P.ExplicitAbelianVarieties.Polarizations.MatrixSiegelCondition
+import P.ExplicitAbelianVarieties.Polarizations.ThetaHeightDiscriminantBound
 import P.ExplicitAbelianVarieties.Polarizations.ComputableFactorial
 import P.ExplicitAbelianVarieties.Polarizations.DegLin
 
@@ -101,7 +101,7 @@ theorem MatrixRootIntermediateFieldData.logHeightIdentity_4 (z : MatrixRootInter
   push_cast
   field_simp
 
-theorem numberFieldLeLog (h : MatrixSiegelCondition_4) (g : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ M ≠ 0, 8 ∣ M ∧ ∃ C : ℕ → ℕ,
+theorem numberFieldLeLog (h : ThetaNullHeightBound) (g : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ M ≠ 0, 8 ∣ M ∧ ∃ C : ℕ → ℕ,
     ∀ (L : Type) [Field L] [NumberField L] (z : MatrixRootIntermediateFieldData g M L),
       2 * logHeight z.y ≤ (g + ε) * Real.log |(discr L : ℝ)| + C (finrank ℚ L) := by
   obtain ⟨M, hM, h⟩ := h g ε hε
@@ -110,7 +110,7 @@ theorem numberFieldLeLog (h : MatrixSiegelCondition_4) (g : ℕ) {ε : ℝ} (hε
   obtain ⟨y, hy, e⟩ := z.logHeightIdentity_4 (by omega)
   exact e ▸ (hC _ _ z.pNeEval L _ y rfl hy).trans (add_le_add_right (Nat.le_ceil _) _)
 
-theorem existsOnePosLogHeightNonneg (h : MatrixSiegelCondition_4) : ∃ M C, ComputableCondition_2 M C := by
+theorem existsOnePosLogHeightNonneg (h : ThetaNullHeightBound) : ∃ M C, ComputableCondition_2 M C := by
   choose M hM h8Impl C hC using fun g => numberFieldLeLog h g one_pos
   refine ⟨M, fun g d => g + 1 + C g d, fun g => ⟨hM g, h8Impl g, fun L _ _ z => ?_⟩⟩
   push_cast
@@ -118,7 +118,7 @@ theorem existsOnePosLogHeightNonneg (h : MatrixSiegelCondition_4) : ∃ M C, Com
     mul_nonneg (C g (finrank ℚ L)).cast_nonneg (logNonneg L),
     g.cast_nonneg (α := ℝ)]
 
-theorem leSupMemRangeSuccIffNe (h : MatrixSiegelCondition_4) :
+theorem leSupMemRangeSuccIffNe (h : ThetaNullHeightBound) :
     DimCondition_3 ∧ ∀ g, ∃ M ≠ 0, 8 ∣ M ∧ ∀ d, ∀ k ≠ 0, ∃ D A, NumberFieldDimCondition_3 g M d k D A := by
   obtain ⟨M, C, h⟩ := existsOnePosLogHeightNonneg h
   obtain ⟨D, -, p⟩ := computableCondition_3

@@ -1,4 +1,4 @@
-import P.ShafarevichVarieties.ModuliHyperbolicity.StatementEqProofType
+import P.ShafarevichVarieties.ModuliHyperbolicity.AnticommutatorSumEqZero
 set_option autoImplicit false
 
 namespace SmoothHypersurfaces.Hodge

@@ -36,9 +36,9 @@ theorem pMemIdeal (cn : AutomorphicForms.BasisAevalIdentityCondition) {u : T.R} 
     exact v.symm.trans (mul_comm _ _)⟩
   obtain ⟨l, c, g, hg, e⟩ := (o.isHomogeneousIdentity 3 j G three_pos).1 isHomogeneousIdentity
   obtain ⟨j', A, B, dA, dBImpl, q⟩ := (T.rangeIff _).1 ⟨f, rfl⟩
-  by_cases constantZeroImpl : B = 0
-  · exact ⟨0, fun _ _ => map_zero _, matrixInProof_537 j, by rw [q, constantZeroImpl, map_zero, div_zero, zero_mul]⟩
-  have b0Impl : T.ι B ≠ 0 := (map_ne_zero_iff _ injectiveInProof_4).2 constantZeroImpl
+  by_cases argumentInProof_141 : B = 0
+  · exact ⟨0, fun _ _ => map_zero _, matrixInProof_537 j, by rw [q, argumentInProof_141, map_zero, div_zero, zero_mul]⟩
+  have b0Impl : T.ι B ≠ 0 := (map_ne_zero_iff _ injectiveInProof_4).2 argumentInProof_141
   have q' : T.φ f * T.ι B = T.ι A := by rw [q]; exact div_mul_cancel₀ _ b0Impl
   obtain ⟨A', hA⟩ := KInProof.ex μ (idealMembershipHMMem o (j := j') dA)
   obtain ⟨B', hB⟩ := KInProof.ex μ (idealMembershipHMMem o (j := j') dBImpl)
@@ -80,11 +80,11 @@ theorem mvPolynomialIffEval (minpolyIdentity : MonodromyFramework.CharZeroCardCo
   have t1 : ∀ b, submoduleInProof_12 (subringInProof_17 μ) (Z 0 * J) 1 (c.t b) := fun b => by
     rw [submoduleInProof_12, pow_one, mul_comm, ← mul_assoc, ← logDetEqMax]; exact mul_mem (idealEqTop _) matrixMvPolynomial
   have t2 := fun x b => (t1 b).aevalEqPolynomial (μ.ξ x) mulNotMemNonunits (subringMembership_51 minpolyIdentity x)
-  have finsuppStrictBound := (isUnit_det_of_left_inverse (mulEqOne_69 c)).ne_zero
+  have argumentInProof_399 := (isUnit_det_of_left_inverse (mulEqOne_69 c)).ne_zero
   have d1 : submoduleInProof_12 (subringInProof_17 μ) (Z 0 * J) 1 (of fun p j => μ.ξ (K.Bᵀ p) (c.t j)).det⁻¹ := by
     obtain ⟨k, hk⟩ := Nat.exists_eq_add_one_of_ne_zero T.kpos.ne'
     have w : submoduleInProof_53 Z * (of fun p j => μ.ξ (K.Bᵀ p) (c.t j)).det⁻¹ = Z 0 ^ (K.N + 1) := by
-      rw [submoduleInProof_53, elimEqCard (fun p => μ.ξ (K.Bᵀ p)) Z _ logDetEqMax, mul_inv_cancel_right₀ finsuppStrictBound]
+      rw [submoduleInProof_53, elimEqCard (fun p => μ.ξ (K.Bᵀ p)) Z _ logDetEqMax, mul_inv_cancel_right₀ argumentInProof_399]
     rw [hk, pow_succ] at e
     rw [submoduleInProof_12, pow_one, e, ← mul_assoc (elimInProof_8 t), ← mul_assoc (Z 0), mul_assoc _ (submoduleInProof_53 Z), w]
     exact mul_mem (mul_mem (idealEqTop 0) (mul_mem (subringMembership_40 t) (pow_mem (submoduleMemSubring_2 minpolyIdentity idealEqTop) k))) (pow_mem (idealEqTop 0) _)
@@ -107,7 +107,7 @@ omit hm prodEqZero
 theorem detLeVecCons (cn : AutomorphicForms.BasisAevalIdentityCondition) (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (ge : PureShimura.IntegralLieConnections.SubfieldSubringCondition) (ta : ContinuousUncurryCondition) (cjImpl : SecSubgroupZModCondition) (condInrFilterGt : TraceCondition) (F : ℕ → ℕ) (grImpl : submoduleCompletion F) : OneCoreCondition F := by
   have mvPolynomialNeAeval : UniformBoundsCondition_2 fun {T D} o m R s E₀ _ μ ψ a c => ∃ (S : Subfield μ.M) (U : μ.M) (n : ℕ) (L : Subring T.F) (P : RangeIsAlgClosedCondition L s.N s.m)
       (𝓔 : Matrix (Fin s.N) (Fin D.n) μ.M), U ∈ subringInProof_17 μ ∧ (n * R ≤ F R ∧ n + n ≤ F R) ∧ Real c P (ψ.comp L.subtype) 𝓔 ∧
-      (∀ f, ψ.comp L.subtype f ∈ S) ∧ (∀ i j, (𝓔 * (isKillingDistinct D.L μ.M)⁻¹ * 𝓔ᵀ) i j ∈ S) ∧ (∀ i j, (isKillingDistinct D.L μ.M)⁻¹ i j ∈ subringInProof_17 μ) ∧
+      (∀ f, ψ.comp L.subtype f ∈ S) ∧ (∀ i j, (𝓔 * (killingMatrix D.L μ.M)⁻¹ * 𝓔ᵀ) i j ∈ S) ∧ (∀ i j, (killingMatrix D.L μ.M)⁻¹ i j ∈ subringInProof_17 μ) ∧
       (∀ w b k, w.length ≤ 3 → submoduleInProof_12 (subringInProof_17 μ) U n (c.row w b k)) ∧
       (∀ l (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) ν 𝒬, submoduleInProof_7 s H ν 𝒬 → ∃ τ, EvalIdentityCastNeZeroCondition τ (ψ.comp L.subtype) 𝓔 𝒬 E₀) ∧
       ∀ z ∈ S, ∀ e ≤ F R, submoduleInProof_12 (subringInProof_17 μ) U e z → ∃ f, ψ f = z ∧ subringMvPolynomial_3 (F R) m a (fun _ => True) f := by
@@ -122,7 +122,7 @@ theorem detLeVecCons (cn : AutomorphicForms.BasisAevalIdentityCondition) (minpol
       fun l H ν 𝒬 sh => ta D s l H ν 𝒬 E₀ sh coeffEqSign T o m K μ ψ a c x L P 𝓔 prodEqZero coeffIffRange axImpl hL ok re, fun z hz e le p => ?_⟩
     · rw [← inv_eq_left_inv (condInrFilterGt D K μ _ c _ L P _ 𝓔 re).1]
       exact inv_mem' _ (fun i j => hφ (P.c i * P.c j).trace) i j
-    · obtain ⟨z, hz⟩ := inv_mem' (algebraMap ℂ μ.M).fieldRange (A := isKillingDistinct D.L μ.M) (fun i j => intCast_mem _ (D.L.c i * D.L.c j).trace) i j
+    · obtain ⟨z, hz⟩ := inv_mem' (algebraMap ℂ μ.M).fieldRange (A := killingMatrix D.L μ.M) (fun i j => intCast_mem _ (D.L.c i * D.L.c j).trace) i j
       rw [← hz]; exact subringMembership_40 z
     obtain ⟨f, rfl⟩ : z ∈ ψ.fieldRange := Subfield.closure_le.2 (by rintro _ ⟨f, rfl⟩; exact ⟨f.1, rfl⟩) hz
     have d := matrixInProof_483 (IntegralExpansions.P.matrixInProof_181 (m := m) a.I) (m.z1Impl (a.I 0))

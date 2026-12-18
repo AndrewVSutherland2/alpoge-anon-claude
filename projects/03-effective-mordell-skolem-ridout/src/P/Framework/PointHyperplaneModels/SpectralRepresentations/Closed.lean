@@ -44,9 +44,9 @@ structure ClosedImpl [Fact p.Prime] : Prop where
   add : ∀ γ γ' δ δ', R γ γ' → R δ δ' → R (γ.add δ) (γ'.add δ')
   smul : ∀ c γ γ', R γ γ' → R (γ.smul c) (γ'.smul c)
   neg : ∀ γ γ', R γ γ' → R γ' γ
-  pos : ∀ γ γ', R γ γ' → R (γ.logbPrime γ') (.const 0)
+  pos : ∀ γ γ', R γ γ' → R (γ.sub γ') (.const 0)
   one : R (.const 1) (.const 0)
-  star : ∀ l, 0 < l → R ((const l).logbPrimeSmul.add (const l).smulLogbPrime) (.const 0)
+  star : ∀ l, 0 < l → R ((const l).roundingExcess.add (const l).roundingDeficit) (.const 0)
 variable {R} [Fact p.Prime] (H : ClosedImpl R) {θ θ' : ℝ → ℝ}
 omit [Fact p.Prime] in
 theorem InlCondition.congr (h : InlCondition R θ) (e : ∀ μ ∈ Ico (1 : ℝ) p, θ' μ = θ μ) : InlCondition R θ' :=
@@ -88,9 +88,9 @@ theorem repEqC (c : ℝ) : InlCondition R fun _ => c :=
 theorem inlCondition_17 {l : ℝ} (hl : 0 < l) : InlCondition R (stepBoundOnePoint p l) := by
   lift l to ℝ≥0 using hl.le
   refine ⟨_, _, H.star l hl, fun μ hμ => ?_⟩
-  have hc : 0 ≤ logbPrime_2 p l μ := hl.le.trans (tLeLogbPrime hl (one_pos.trans_le hμ.1)).1
-  change stepBoundOnePoint p l μ = (((logbPrime_2 p l μ).toNNReal - (p + 1) / 2 * l : ℝ≥0) : ℝ) +
-    (((p + 1) / 2 * l - (logbPrime_2 p l μ).toNNReal : ℝ≥0) : ℝ) - 0
+  have hc : 0 ≤ roundUpToScaledPow p l μ := hl.le.trans (tLeLogbPrime hl (one_pos.trans_le hμ.1)).1
+  change stepBoundOnePoint p l μ = (((roundUpToScaledPow p l μ).toNNReal - (p + 1) / 2 * l : ℝ≥0) : ℝ) +
+    (((p + 1) / 2 * l - (roundUpToScaledPow p l μ).toNNReal : ℝ≥0) : ℝ) - 0
   rw [NNReal.coe_sub_def, NNReal.coe_sub_def, Real.coe_toNNReal _ hc, sub_zero, stepBoundOnePoint]
   push_cast
   rw [mul_div_right_comm, ← max_zero_add_max_neg_zero_eq_abs_self, neg_sub, add_comm]
@@ -112,7 +112,7 @@ theorem addIff_32 {μ ν : ℝ} (hμ : μ ∈ Ico (1 : ℝ) p) (hν : ν ∈ Ico
   constructor
   · intro e
     rw [logbPrimeEqLogb hl] at e
-    have h₀ := RpowLtRpowOfExponentLtRpowLogbTheory.isomorphicImpl hp (one_pos.trans_le hν.1) (t := 1) (m := ⌈Real.logb p (2 * μ / (p + 1) / ν)⌉)
+    have h₀ := RpowLtRpowOfExponentLtRpowLogbTheory.zpow_exponent_unique hp (one_pos.trans_le hν.1) (t := 1) (m := ⌈Real.logb p (2 * μ / (p + 1) / ν)⌉)
       (n := 0) (by rw [← e, mul_one]; exact hμ) ⟨by simpa using hν.1, by simpa using hν.2⟩
     rw [e, h₀, zpow_zero, mul_one]
   · rintro rfl

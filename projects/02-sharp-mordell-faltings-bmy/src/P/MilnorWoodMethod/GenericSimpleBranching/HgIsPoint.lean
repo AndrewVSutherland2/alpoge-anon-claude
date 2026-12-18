@@ -7,7 +7,7 @@ open Set Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData CoeffCondition_2)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData CoeffCondition_2)
 open PointedCurveAlgebra (existsMvPolynomialAeval_2 OrderEncardCondition CoeffConditionCondition pts shift monicInProof_2 natDegreeEqD)
 
 private lemma smulDefHahnSeriesEq {R : Type} [CommRing R] (S : Subalgebra R R⸨X⸩) (r : R) (y : S) :

@@ -34,7 +34,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
   intro A T K a Q' M equivFinInProof_2 y e hK hQ hEquivFinIff hι hV
   have hN := hK.num
   have hq0Impl : (0 : ℝ) < ((a.q : ℕ) : ℝ) := by exact_mod_cast a.q.2.pos
-  have differentiableOnEqExp : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos (by exact_mod_cast a.q.2.one_lt)
+  have argumentInProof_397 : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos (by exact_mod_cast a.q.2.one_lt)
   obtain ⟨m, c', hm0, hm, hc'⟩ :=
     hK.hCIdentity (Fin equivFinInProof_2.length × T.ι) (fun p => y (equivFinInProof_2.get p.1) p.2) (by
     rw [Fintype.card_prod, Fintype.card_fin, sq]
@@ -64,7 +64,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
     have hk : 0 ≤ 1 / (T.k : ℝ) * K.J := mul_nonneg (by positivity) hN.valuePos_3.le
     have h3 : (e v l : ℝ) * Real.log ((a.q : ℕ) : ℝ) ≤ (a.PrimrecConstCondition l : ℝ) * Real.log ((a.q : ℕ) : ℝ) := by
       nlinarith
-    exact_mod_cast le_of_mul_le_mul_right h3 differentiableOnEqExp
+    exact_mod_cast le_of_mul_le_mul_right h3 argumentInProof_397
   refine ⟨m, fun v l I => ((a.q : ℕ) : ℤ) ^ (a.PrimrecConstCondition l - e v l) * d v l I,
     ⟨⟨hm0, hm⟩, he, fun v l I => ?_, fun v l hy => ?_, fun v hvImpl => ?_, fun v hvImpl l => ?_⟩⟩
   ·

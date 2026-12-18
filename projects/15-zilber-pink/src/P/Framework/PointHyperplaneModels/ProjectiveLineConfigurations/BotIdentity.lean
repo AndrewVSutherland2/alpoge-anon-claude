@@ -20,7 +20,7 @@ theorem tendstoGt_17 {c : α → ℝ≥0} {c' : ℝ≥0} {x : α → X} {x' : X}
   rw [tendsto_iff_dist_tendsto_zero] at hx ⊢
   have hc' := NNReal.tendsto_coe.2 hc
   refine squeeze_zero (fun _ => dist_nonneg) (fun i => (dist_triangle _ (c i • x') _).trans_eq
-    (by rw [dist_smul_eq_mul, dist_smul_smul_eq_abs_sub])) ?_
+    (by rw [dist_smul_eq_mul, dist_smul_smul_eq_abs_sub_mul])) ?_
   simpa using (hc'.mul hx).add ((hc'.sub_const (c' : ℝ)).abs.mul_const (dist x' 0))
 
 theorem tendstoGeDist [IsCompleteCAT0 X] {x y : α → X} {x' y' : X} (hx : Tendsto x l (𝓝 x')) (hy : Tendsto y l (𝓝 y')) :

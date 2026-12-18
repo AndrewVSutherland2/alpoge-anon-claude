@@ -12,11 +12,11 @@ namespace MvPolynomialMvPolynomialCondition_9
 theorem natDegreeEqMax {f g : Polynomial ℚ} (hf : 0 ≤ f.leadingCoeff)
     (hg : 0 ≤ g.leadingCoeff) :
     (f + g).natDegree = max f.natDegree g.natDegree ∧ 0 ≤ (f + g).leadingCoeff := by
-  rcases eq_or_ne f 0 with rfl | rEqZero
+  rcases eq_or_ne f 0 with rfl | argumentInProof_438
   · simpa using hg
   rcases eq_or_ne g 0 with rfl | hg0
   · simpa using hf
-  have hf' : 0 < f.leadingCoeff := lt_of_le_of_ne hf (Ne.symm (Polynomial.leadingCoeff_ne_zero.2 rEqZero))
+  have hf' : 0 < f.leadingCoeff := lt_of_le_of_ne hf (Ne.symm (Polynomial.leadingCoeff_ne_zero.2 argumentInProof_438))
   have hg' : 0 < g.leadingCoeff := lt_of_le_of_ne hg (Ne.symm (Polynomial.leadingCoeff_ne_zero.2 hg0))
   rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
   · refine ⟨by rw [Polynomial.natDegree_add_eq_right_of_natDegree_lt h, max_eq_right h.le], ?_⟩
@@ -24,7 +24,7 @@ theorem natDegreeEqMax {f g : Polynomial ℚ} (hf : 0 ≤ f.leadingCoeff)
     exact hg
   · have hNeInProof : f.leadingCoeff + g.leadingCoeff ≠ 0 := (add_pos hf' hg').ne'
     have hdegImpl : f.degree = g.degree := by
-      rw [Polynomial.degree_eq_natDegree rEqZero, Polynomial.degree_eq_natDegree hg0, h]
+      rw [Polynomial.degree_eq_natDegree argumentInProof_438, Polynomial.degree_eq_natDegree hg0, h]
     refine ⟨?_, ?_⟩
     · have hsum := Polynomial.degree_add_eq_of_leadingCoeff_add_ne_zero hNeInProof
       rw [hdegImpl, max_self] at hsum

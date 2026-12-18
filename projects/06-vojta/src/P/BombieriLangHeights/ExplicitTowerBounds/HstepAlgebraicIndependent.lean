@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.IdealSheafHeights.IsIntegral
 public import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 
@@ -7,7 +7,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftLangCondition Arithmetic.CharZeroIntermediateFieldCondition_4.AlgebraicImpl
+open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftFormValueInequality Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality
 open Fintype (card)
 
 namespace ArithmeticCondition_78
@@ -161,7 +161,7 @@ theorem hstepAlgebraicIndependent : ArithmeticCondition_78 := by
     rcases O.mem_or_inv_mem c with h | h
     · exact Or.inl (hR.2.2.1 c hq h)
     · exact Or.inr (hR.2.2.1 c⁻¹ hDegreeOfNeZero h)
-  have differentiableOnEqExp : ∀ D : Derivation ℚ M M, (∀ j, ∃ q : ℚ, D (ξ j) = q • ξ j) → ∀ x : M, AlgOfSize g y x →
+  have argumentInProof_397 : ∀ D : Derivation ℚ M M, (∀ j, ∃ q : ℚ, D (ξ j) = q • ξ j) → ∀ x : M, AlgOfSize g y x →
       IsIntegral R (D x / x) := by
     intro D hD x hx
     by_cases hx0 : x = 0
@@ -249,27 +249,27 @@ theorem hstepAlgebraicIndependent : ArithmeticCondition_78 := by
     · exact coef D hD hs2Impl (Polynomial.mem_support_iff.1 hk) (quotOfSizeAeval_4 (fun n => hQb 0 n) hQl k)
   have hfin : {x | AlgOfSize g y x ∧ x ∈ O}.Finite := (hcardToFinset M γ g y hy).1.subset fun x hx => hx.1
   set T := hfin.toFinset
-  have hIsDedekindDomainIff : ∀ x, x ∈ (T : Set M) ↔ AlgOfSize g y x ∧ x ∈ O := fun x => by simp [T]
+  have argumentInProof_289 : ∀ x, x ∈ (T : Set M) ↔ AlgOfSize g y x ∧ x ∈ O := fun x => by simp [T]
   let O' : Subalgebra ℚ M := { O.toSubring with algebraMap_mem' := hO }
   have hsup : R ⊔ Algebra.adjoin ℚ (T : Set M) = Algebra.adjoin ℚ ((R : Set M) ∪ T) := by
     rw [Algebra.adjoin_union, Algebra.adjoin_eq]
   refine ⟨R ⊔ Algebra.adjoin ℚ (T : Set M), hR.1.sup (Subalgebra.fg_adjoin_finset T), fun r hr => ?_,
-    fun s hs hSMemO => le_sup_right (a := R) (Algebra.subset_adjoin ((hIsDedekindDomainIff s).2 ⟨hs, hSMemO⟩)),
-    fun D hD => ⟨fun r hr => ?_, fun s hs => isIntegralInProof_12 le_sup_left (differentiableOnEqExp D hD s hs)⟩⟩
-  · exact (sup_le (fun r hr => hR.2.1 r hr) (Algebra.adjoin_le fun z hz => ((hIsDedekindDomainIff z).1 hz).2) :
+    fun s hs hSMemO => le_sup_right (a := R) (Algebra.subset_adjoin ((argumentInProof_289 s).2 ⟨hs, hSMemO⟩)),
+    fun D hD => ⟨fun r hr => ?_, fun s hs => isIntegralInProof_12 le_sup_left (argumentInProof_397 D hD s hs)⟩⟩
+  · exact (sup_le (fun r hr => hR.2.1 r hr) (Algebra.adjoin_le fun z hz => ((argumentInProof_289 z).1 hz).2) :
       R ⊔ Algebra.adjoin ℚ (T : Set M) ≤ O') hr
   · rw [hsup] at hr
     induction hr using Algebra.adjoin_induction with
     | mem r hr =>
       rcases hr with hr | hr
       · exact isIntegralInProof_12 le_sup_left ((hR.2.2.2 D hD).1 r hr)
-      · obtain ⟨hrs, -⟩ := (hIsDedekindDomainIff r).1 hr
+      · obtain ⟨hrs, -⟩ := (argumentInProof_289 r).1 hr
         by_cases h0 : r = 0
         · rw [h0, map_zero]
           exact isIntegral_zero
         rw [show D r = r * (D r / r) by field_simp]
         exact (isIntegralInProof_3 (le_sup_right (a := R) (Algebra.subset_adjoin hr))).mul
-          (isIntegralInProof_12 le_sup_left (differentiableOnEqExp D hD r hrs))
+          (isIntegralInProof_12 le_sup_left (argumentInProof_397 D hD r hrs))
     | algebraMap q =>
       rw [Derivation.map_algebraMap]
       exact isIntegral_zero

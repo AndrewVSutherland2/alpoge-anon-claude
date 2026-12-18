@@ -4,11 +4,11 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.CoeffEqOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 theorem mvPolynomialLeExp (hFE : NumberFieldDifferentiableCondition_2) (hO : NumberFieldDifferentiableCondition_4) (K : Type) [Field K] [NumberField K] :
     ∃ C : ℝ, ∀ s : ℂ, ‖mvPolynomialInProof_38 hFE K s‖ ≤ C * Real.exp (C * ‖s‖ ^ (3 / 2 : ℝ)) := by
@@ -35,7 +35,7 @@ theorem mvPolynomialLeExp (hFE : NumberFieldDifferentiableCondition_2) (hO : Num
       mvPolynomialInProof_1018 s = s * (s - 1) * (NumberFieldToFunIdealModulusData.ackMembership K).gammaNrRealPlaces s * (NumberFieldToFunIdealModulusData.ackMembership K).lSeriesCoeff s := by
     intro s hs
     simp only [stepCondition_30]
-    rw [mvPolynomialEqDiscr hFE K hs, NumberFieldToFunIdealModulusData.ackMembershipEqGamma, NumberFieldToFunIdealModulusData.ackMembershipEqDedekindZeta]
+    rw [mvPolynomialEqDiscr hFE K hs, NumberFieldToFunIdealModulusData.ackMembershipEqGamma, NumberFieldToFunIdealModulusData.lSeries_trivial_eq_dedekindZeta]
     have h1 := hmul s
     calc ((D : ℝ) : ℂ) ^ (-(s / 2)) * (s * (s - 1) * ((D : ℝ) : ℂ) ^ (s / 2) *
           Gammaℝ s ^ nrRealPlaces K * Gammaℂ s ^ nrComplexPlaces K * dedekindZeta K s)
@@ -91,6 +91,6 @@ theorem mvPolynomialLeExp (hFE : NumberFieldDifferentiableCondition_2) (hO : Num
         refine mul_le_mul (by linarith) ?_ (Real.exp_pos _).le (by linarith)
         exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by linarith) ht)
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
-end DeductionImpl
+end ClassFieldTheory

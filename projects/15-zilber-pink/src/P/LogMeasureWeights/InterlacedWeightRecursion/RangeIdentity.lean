@@ -84,20 +84,20 @@ theorem valueEqZero_1137 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω
   rw [max_eq_left (by linarith)] at hT
   exact le_antisymm hT (valueNonneg_105 h _)
 
-theorem valueNonneg_23 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) : 0 ≤ zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i := by
-  unfold zilberPinkHeightsIdentity
+theorem valueNonneg_23 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) : 0 ≤ cappedT e al primrecGtUnpair_2 ω i := by
+  unfold cappedT
   split_ifs
   · exact valueNonneg_105 h i
   · exact le_min (valueNonneg_105 h i) h.hValuePos_14.le
 
-theorem unfoldLeRflLe_6 (i : ℕ) : zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i ≤ T e al primrecGtUnpair_2 ω i := by
-  unfold zilberPinkHeightsIdentity
+theorem unfoldLeRflLe_6 (i : ℕ) : cappedT e al primrecGtUnpair_2 ω i ≤ T e al primrecGtUnpair_2 ω i := by
+  unfold cappedT
   split_ifs
   · exact le_rfl
   · exact min_le_left _ _
 
 theorem addIdentity_1160 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) :
-    q e al primrecGtUnpair_2 ω n i = zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i + T e al primrecGtUnpair_2 ω (i + 1) + q e al primrecGtUnpair_2 ω n (i + 1) := by
+    q e al primrecGtUnpair_2 ω n i = cappedT e al primrecGtUnpair_2 ω i + T e al primrecGtUnpair_2 ω (i + 1) + q e al primrecGtUnpair_2 ω n (i + 1) := by
   unfold q
   by_cases hi : i + 1 < n
   · have hs : Finset.Ioo i n = insert (i + 1) (Finset.Ioo (i + 1) n) := by
@@ -106,8 +106,8 @@ theorem addIdentity_1160 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω
   · have h1 : Finset.Ioo i n = ∅ := by ext l; simp only [Finset.mem_Ioo]; simp; omega
     have h2 : Finset.Ioo (i + 1) n = ∅ := by ext l; simp only [Finset.mem_Ioo]; simp; omega
     have hT : T e al primrecGtUnpair_2 ω (i + 1) = 0 := valueEqZero_1137 h _ (by omega)
-    have hk1Impl : zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω (i + 1) ≤ T e al primrecGtUnpair_2 ω (i + 1) := unfoldLeRflLe_6 _
-    have hk : zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω (i + 1) = 0 := le_antisymm (by linarith) (valueNonneg_23 h _)
+    have hk1Impl : cappedT e al primrecGtUnpair_2 ω (i + 1) ≤ T e al primrecGtUnpair_2 ω (i + 1) := unfoldLeRflLe_6 _
+    have hk : cappedT e al primrecGtUnpair_2 ω (i + 1) = 0 := le_antisymm (by linarith) (valueNonneg_23 h _)
     rw [h1, h2, Finset.sum_empty, hT, hk]; ring
 
 theorem addLePrev_2 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) :
@@ -149,7 +149,7 @@ theorem cardLePow_2 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i�
   have hT := minIdentityMinLeLeftLe h i
   have hs : minInProof_5 al primrecGtUnpair_2 ≤ 1 - al + primrecGtUnpair_2 := min_le_right _ _
   have halImpl := h.coeffGtLePow
-  unfold rankLeMinpoly zilberPinkHeightsIdentity
+  unfold rankLeMinpoly cappedT
   split_ifs with hc
   · linarith
   · rcases le_total (T e al primrecGtUnpair_2 ω i) primrecGtUnpair_2 with ht | ht
@@ -176,8 +176,8 @@ theorem subLeMax_2 (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i�
 theorem addNonneg (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) :
     0 ≤ q e al primrecGtUnpair_2 ω n i ∧ q e al primrecGtUnpair_2 ω n i ≤ p e al primrecGtUnpair_2 ω n i ∧ p e al primrecGtUnpair_2 ω n i ≤ n ∧
       p e al primrecGtUnpair_2 ω n (i + 1) ≤ q e al primrecGtUnpair_2 ω n i := by
-  have realInProof_51 : ∀ l, 0 ≤ zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l := valueNonneg_23 h
-  have hkT : ∀ l, zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l ≤ T e al primrecGtUnpair_2 ω l := fun l => unfoldLeRflLe_6 l
+  have realInProof_51 : ∀ l, 0 ≤ cappedT e al primrecGtUnpair_2 ω l := valueNonneg_23 h
+  have hkT : ∀ l, cappedT e al primrecGtUnpair_2 ω l ≤ T e al primrecGtUnpair_2 ω l := fun l => unfoldLeRflLe_6 l
   have hUnfoldIdentity : ∀ l, 0 ≤ rankLeMinpoly e al primrecGtUnpair_2 ω l := fun l => by unfold rankLeMinpoly; linarith [hkT l]
   have htT : ∀ l, rankLeMinpoly e al primrecGtUnpair_2 ω l ≤ T e al primrecGtUnpair_2 ω l := fun l => by unfold rankLeMinpoly; linarith [realInProof_51 l]
   have hq : ∀ l, 0 ≤ q e al primrecGtUnpair_2 ω n l := fun l =>
@@ -185,15 +185,15 @@ theorem addNonneg (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀
   have hExpBound_9 : ∀ l, T e al primrecGtUnpair_2 ω l ≤ 1 / 2 := fun l => (minIdentityMinLeLeftLe h l).trans minLeLeftLe
   refine ⟨hq i, ?_, ?_, ?_⟩
   · unfold p; linarith [hUnfoldIdentity i]
-  · have hsum : ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l) ≤ ((Finset.Ioo i n).card : ℝ) := by
-      have := Finset.sum_le_card_nsmul (Finset.Ioo i n) (fun l => T e al primrecGtUnpair_2 ω l + zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l) 1
+  · have hsum : ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + cappedT e al primrecGtUnpair_2 ω l) ≤ ((Finset.Ioo i n).card : ℝ) := by
+      have := Finset.sum_le_card_nsmul (Finset.Ioo i n) (fun l => T e al primrecGtUnpair_2 ω l + cappedT e al primrecGtUnpair_2 ω l) 1
         (fun l _ => by linarith [hExpBound_9 l, hkT l])
       simpa using this
     have hn3 := addLeN_3 h
     have hcard : ((Finset.Ioo i n).card : ℝ) + 1 ≤ n := by
       have : (Finset.Ioo i n).card + 1 ≤ n := by rw [Nat.card_Ioo]; omega
       exact_mod_cast this
-    have hp : p e al primrecGtUnpair_2 ω n i = T e al primrecGtUnpair_2 ω i + ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l) := by
+    have hp : p e al primrecGtUnpair_2 ω n i = T e al primrecGtUnpair_2 ω i + ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + cappedT e al primrecGtUnpair_2 ω l) := by
       unfold p q rankLeMinpoly; ring
     rw [hp]; linarith [hExpBound_9 i]
   · show q e al primrecGtUnpair_2 ω n (i + 1) + rankLeMinpoly e al primrecGtUnpair_2 ω (i + 1) ≤ q e al primrecGtUnpair_2 ω n i

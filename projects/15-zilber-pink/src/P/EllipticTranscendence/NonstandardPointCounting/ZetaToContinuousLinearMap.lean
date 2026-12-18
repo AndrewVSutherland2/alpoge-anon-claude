@@ -62,10 +62,10 @@ theorem canonicalHeightsGt {N ℓ K : ℕ} {T : ℕ → ℝ} (hT : UnlikelyInter
   refine ⟨π, fun w => φ (G w), ?_, ?_, fun _ => 1, fun _ => one_ne_zero, ?_⟩
   · intro C
     obtain ⟨η, hη, hToContinuousLinearMap⟩ := hB
-    have differentiableOnEqExp : Tendsto (fun m => Real.log (T m)) filterInProof_5 atTop :=
+    have argumentInProof_397 : Tendsto (fun m => Real.log (T m)) filterInProof_5 atTop :=
       Real.tendsto_log_atTop.comp hT.1
     filter_upwards [hToContinuousLinearMap, Filter.eventually_all.2 (fun j : {j // P j} => (h2 j.1 j.2).2),
-      differentiableOnEqExp.eventually_ge_atTop (1 + |C| + 2 * Real.pi * ‖LinearMap.toContinuousLinearMap L‖)]
+      argumentInProof_397.eventually_ge_atTop (1 + |C| + 2 * Real.pi * ‖LinearMap.toContinuousLinearMap L‖)]
       with m hMatrixBound_2 hIm hLLeM
     intro x hx
     have coefficientNormInProof : 1 ≤ T m := hT.2 m
@@ -346,9 +346,9 @@ theorem zetaGt (hTT : UnlikelyIntersections.GL.submoduleInProof_26 cd.T) (hdec :
     show eeImpl ((x0 m).1 j) = eeImpl (canonicalHeights_3 cd.κ (canonicalHeights_3 cd.μ (x0 m).1) j)
     rw [this]
   · refine tendsto_nhds_unique (tendsto_pi_nhds.1 hqs j) ?_
-    have differentiableOnEqExp : Tendsto (fun m => submoduleInProof_23 cd.T m) filterInProof_5 atTop :=
+    have argumentInProof_397 : Tendsto (fun m => submoduleInProof_23 cd.T m) filterInProof_5 atTop :=
       (tendsto_pow_atTop two_ne_zero).comp (Real.tendsto_log_atTop.comp hTT.1)
-    refine squeeze_zero_norm' ?_ (Real.tendsto_exp_neg_atTop_nhds_zero.comp differentiableOnEqExp)
+    refine squeeze_zero_norm' ?_ (Real.tendsto_exp_neg_atTop_nhds_zero.comp argumentInProof_397)
     filter_upwards [(h2 j hj).1] with m h3
     show ‖eeImpl ((x0 m).1 j)‖ ≤ Real.exp (-submoduleInProof_23 cd.T m)
     rw [normEqExp, Real.exp_le_exp]
@@ -389,9 +389,9 @@ theorem filterLePow_6 {K : ℕ} {T : ℕ → ℝ} (coefficientNormInProof : ∀ 
         have hB : 0 ≤ ∑ j, |((μ j : ℚ) : ℝ)| * |c| := Finset.sum_nonneg fun _ _ => by positivity
         nlinarith
 
-theorem locNotMem {K : ℕ} {T : ℕ → ℝ} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) {S : SequenceOfBlowups_2 K 0} (containsSpecialLinearLog : ContainsSpecialLinearImpl T S)
+theorem locNotMem {K : ℕ} {T : ℕ → ℝ} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) {S : SequenceOfBlowups_2 K 0} (containsSpecialLinearLog : PolynomiallyLarge T S)
     (hMax : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S) (himImpl : subringInProof_3 S (fun _ x => ∀ j, 0 ≤ (x.1 j).im)) :
-    ∃ S' : SequenceOfBlowups_2 K 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ∀ j : Fin K,
+    ∃ S' : SequenceOfBlowups_2 K 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ j : Fin K,
       (Pi.single j (1 : ℚ) : Fin K → ℚ) ∉ UnlikelyIntersections.GL.Loc T S →
         subringInProof_3 S' (fun m x => submoduleInProof_23 T m < (x.1 j).im) := by
   classical
@@ -437,7 +437,7 @@ def RealZMODConditionCondition {K : ℕ} {ι L : Type} (T : ℕ → ℝ) (S : Se
       (Q → r = ℓ → ∃ C : ℝ, ∀ᶠ m in filterInProof_5, ∀ E, ‖E‖ ≤ T m ^ C * ‖B m E‖)
 
 theorem filterLeFrame (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (hTT : UnlikelyIntersections.GL.submoduleInProof_26 T)
-    (containsSpecialLinearLog : ContainsSpecialLinearImpl T S) (hMax : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S) {α β L : Type} [Fintype α] [Fintype β] [Fintype L]
+    (containsSpecialLinearLog : PolynomiallyLarge T S) (hMax : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S) {α β L : Type} [Fintype α] [Fintype β] [Fintype L]
     (F : α → (Fin M.K → ℂ) → ℂ) (a : ℕ → β → α → ℂ) (𝔉 : Set (Fin M.K → ℂ)) (c : ℝ)
     (subsemiringMvPolynomial : ℕ → L → MvPolynomial (M.ι ⊕ Fin M.K) ℂ) (derivationAddSubmonoid_2 : ℕ)
     (monotoneInProof_94 : ∀ ζ ∈ 𝔉, ∀ j, 0 ≤ (ζ j).im ∧ |(ζ j).re| ≤ c)
@@ -448,7 +448,7 @@ theorem filterLeFrame (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowup
     (Q : Prop) (zetaInProof_5 : RealZMODConditionCondition T S subsemiringMvPolynomial Q)
     (Pm : M.ι → ℕ → MvPolynomial M.ι ℂ) (δ : ℕ) (hdegImpl : ∀ e m, (Pm e m).totalDegree ≤ δ)
     (hSubringGtMvPolynomial : ∀ e, subringInProof_3 S (fun m x => MvPolynomial.eval (matrixInProof_81 (g m x)) (Pm e m) = 0)) :
-    ∃ (S' : SequenceOfBlowups_2 M.K 0) (frameInProof : ModelEmbZetaZetaData M), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧
+    ∃ (S' : SequenceOfBlowups_2 M.K 0) (frameInProof : ModelEmbZetaZetaData M), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧
       D.ModelFrameSequenceOfBlowupsEmbData frameInProof T S' g (UnlikelyIntersections.GL.Loc T S) Pm ∧
       (Q → frameInProof.naturalInProof_11 = frameInProof.ℓ → ∃ C : ℝ, ∀ᶠ m in filterInProof_5, ∀ x x' : X frameInProof.PrimrecPredEncCondition frameInProof.ℓ,
         ‖x.2 - x'.2‖ ≤ T m ^ C * (‖x.1 - x'.1‖ + ‖frameInProof.h m x - frameInProof.h m x'‖)) := by

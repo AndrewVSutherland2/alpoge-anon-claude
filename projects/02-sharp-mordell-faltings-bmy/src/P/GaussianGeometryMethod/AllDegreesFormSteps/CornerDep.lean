@@ -101,7 +101,7 @@ theorem cornerDep : DepConditionLiouvilleCondition_4 := by
       (V.x 0 ω').step ((V.subMembership 0 ω' γ : ℤ) : ℝ) ≤ x'.eval V.val := by
     have e : V.val ⟨0, 0, ω', γ⟩ = (V.x 0 ω').step ((V.subMembership 0 ω' γ : ℤ) : ℝ) := by
       simp only [DepPrimesMatrixDepData.DepSubMembershipFinDepData.val, a.existsFilter]
-      exact A.arithmeticActionImpl.one Unit _
+      exact A.act.one Unit _
     rw [← e]
     exact hCutEqMin
   have hIB := linearIndependentFintypeCardLe K.S.c₀ K.J ((V.subMembership 0 ω' γ : ℤ) : ℝ) (K.erImpl 3 * K.J) (K.erImpl 10 * K.J)

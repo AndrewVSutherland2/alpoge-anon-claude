@@ -9,37 +9,37 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.BlankFlatTheory
 
 section tot
-variable (a : kroneckerMapTraceEnd) {M : Type} [Fintype M] (v₀ : a.V)
+variable (a : WeightedLabelledTensor) {M : Type} [Fintype M] (v₀ : a.V)
 
 theorem inlIdentity_6 {Q : Type} [Fintype Q] [DecidableEq Q] (c : a.X v₀ → M) (q : Q → EuclideanPlane) (z) :
-    (a.recGt v₀ c q).supportLeUniv z = a.supportLeUniv fun v => z (.inl v) := by
-  have : (a.recGt v₀ c q).supportLeUniv z = (∑ v, a.wt v (z (.inl v)) + ∑ _p : Q, 0) + a.finsuppStrictBound :=
-    congrArg (· + a.finsuppStrictBound) (Fintype.sum_sum_type _)
-  simpa [kroneckerMapTraceEnd.supportLeUniv] using this
+    (a.recGt v₀ c q).totalWeight z = a.totalWeight fun v => z (.inl v) := by
+  have : (a.recGt v₀ c q).totalWeight z = (∑ v, a.wt v (z (.inl v)) + ∑ _p : Q, 0) + a.weightOffset :=
+    congrArg (· + a.weightOffset) (Fintype.sum_sum_type _)
+  simpa [WeightedLabelledTensor.totalWeight] using this
 
-theorem addIdentity_138 (g : a.X v₀ → ℝ) (x) : (a.recInProof_3 v₀ g).supportLeUniv x = a.supportLeUniv x + g (x v₀) := by
-  have : (a.recInProof_3 v₀ g).supportLeUniv x = ∑ v : a.V, (a.wt v (x v) + if h : v = v₀ then g (h ▸ x v) else 0) + a.finsuppStrictBound := by
+theorem addIdentity_138 (g : a.X v₀ → ℝ) (x) : (a.recInProof_3 v₀ g).totalWeight x = a.totalWeight x + g (x v₀) := by
+  have : (a.recInProof_3 v₀ g).totalWeight x = ∑ v : a.V, (a.wt v (x v) + if h : v = v₀ then g (h ▸ x v) else 0) + a.weightOffset := by
     congr!
   rw [this, sum_add_distrib, Finset.sum_dite_eq']
-  simp only [mem_univ, ite_true, kroneckerMapTraceEnd.supportLeUniv]
+  simp only [mem_univ, ite_true, WeightedLabelledTensor.totalWeight]
   ring
 
-theorem inlIdentity_14 (c : a.X v₀ → M) (Y : M → kroneckerMapTraceEnd) (z) : (a.recInl_2 v₀ c Y).supportLeUniv z =
-    a.supportLeUniv (fun v => z (.inl v)) + (Y (c (z (.inl v₀)))).finsuppStrictBound +
+theorem inlIdentity_14 (c : a.X v₀ → M) (Y : M → WeightedLabelledTensor) (z) : (a.recInl_2 v₀ c Y).totalWeight z =
+    a.totalWeight (fun v => z (.inl v)) + (Y (c (z (.inl v₀)))).weightOffset +
       ∑ m, ∑ v, Option.elim (z (.inr ⟨m, v⟩)) 0 ((Y m).wt v) := by
-  have : (a.recInl_2 v₀ c Y).supportLeUniv z =
-      (∑ v : a.V, (a.wt v (z (.inl v)) + if h : v = v₀ then (Y (c (h ▸ z (.inl v)))).finsuppStrictBound else 0) +
-        ∑ p : Σ m, (Y m).V, Option.elim (z (.inr p)) 0 ((Y p.1).wt p.2)) + a.finsuppStrictBound := by
-    refine (congrArg (· + a.finsuppStrictBound) (Fintype.sum_sum_type _)).trans ?_
+  have : (a.recInl_2 v₀ c Y).totalWeight z =
+      (∑ v : a.V, (a.wt v (z (.inl v)) + if h : v = v₀ then (Y (c (h ▸ z (.inl v)))).weightOffset else 0) +
+        ∑ p : Σ m, (Y m).V, Option.elim (z (.inr p)) 0 ((Y p.1).wt p.2)) + a.weightOffset := by
+    refine (congrArg (· + a.weightOffset) (Fintype.sum_sum_type _)).trans ?_
     congr!
   rw [this, sum_add_distrib, Finset.sum_dite_eq', Fintype.sum_sigma]
-  simp only [mem_univ, ite_true, kroneckerMapTraceEnd.supportLeUniv]
+  simp only [mem_univ, ite_true, WeightedLabelledTensor.totalWeight]
   ring
 end tot
 
-def triv : kroneckerMapTraceEnd := kroneckerMapTraceEnd.mvPolynomialIdentity (V := Empty) Unit Empty.elim
+def triv : WeightedLabelledTensor := WeightedLabelledTensor.mvPolynomialIdentity (V := Empty) Unit Empty.elim
 
-theorem trivEqOne (x) : triv.T x = 1 := by simp [triv, kroneckerMapTraceEnd.mvPolynomialIdentity]
+theorem trivEqOne (x) : triv.T x = 1 := by simp [triv, WeightedLabelledTensor.mvPolynomialIdentity]
 
 theorem trivNeZero : triv.T ≠ 0 := fun h => one_ne_zero ((trivEqOne fun u : Empty => u.elim).symm.trans (congrFun h _))
 
@@ -55,18 +55,18 @@ open Classical in
 
 variable (P : subringInProof_5 H K') (Z : subringInProof_5 H K) (h s : ℝ)
 
-def cardEqAlgebraMap : Bool → kroneckerMapTraceEnd := Bool.rec triv (P.recZMod h h)
+def cardEqAlgebraMap : Bool → WeightedLabelledTensor := Bool.rec triv (P.recZMod h h)
 
-def comapIdentity_2 : kroneckerMapTraceEnd := ((cutOutInWeightGt H K ⊞ Z).recZMod h s).recInl_2 .o (lab (cutOutInWeightGt H K) Z h s .o) (cardEqAlgebraMap P h)
+def comapIdentity_2 : WeightedLabelledTensor := ((cutOutInWeightGt H K ⊞ Z).recZMod h s).recInl_2 .o (lab (cutOutInWeightGt H K) Z h s .o) (cardEqAlgebraMap P h)
 
-def symDistinctRecZMod : kroneckerMapTraceEnd := ((P.symDistinct K ⊞ Z).recZMod h s).recGt .o (lab (P.symDistinct K) Z h s .o) H.d
+def symDistinctRecZMod : WeightedLabelledTensor := ((P.symDistinct K ⊞ Z).recZMod h s).recGt .o (lab (P.symDistinct K) Z h s .o) H.d
 
 def recInProof_10 (a : P.O ⊕ Z.O) (b : ((P.Z × K') × K) ⊕ Z.Z) (k : K) (x : ∀ l, H.X l) (β : H.L → Bool) :
-    ∀ v, (symDistinctRecZMod P Z h s).X v := Sum.rec (weierstrassCurveSubmodule.recInProof_4 a b k x) β
+    ∀ v, (symDistinctRecZMod P Z h s).X v := Sum.rec (ExtendedLeg.recInProof_4 a b k x) β
 
 def comapIdentity_18 (a : Unit ⊕ Z.O) (b : K ⊕ Z.Z) (k : K) (x : ∀ l, H.X l) (y : ∀ v, Option ((P.recZMod h h).X v)) :
     ∀ v, (comapIdentity_2 P Z h s).X v :=
-  Sum.rec (weierstrassCurveSubmodule.recInProof_4 a b k x) fun p => match p with
+  Sum.rec (ExtendedLeg.recInProof_4 a b k x) fun p => match p with
     | ⟨false, e⟩ => e.elim
     | ⟨true, v⟩ => y v
 
@@ -82,7 +82,7 @@ theorem xEqComapIdentity_2 (x : ∀ v, (comapIdentity_2 P Z h s).X v) : ∃ a b 
 
 def recZMod_2 (a : P.O ⊕ Z.O) (b : ((P.Z × K') × K) ⊕ Z.Z) (x : ∀ l, H.X l) (β : H.L → Bool) :
     ∀ v, Option ((P.recZMod h h).X v) :=
-  weierstrassCurveSubmodule.rec a.getLeft? (b.getLeft?.map (·.1.1)) (b.getLeft?.map (·.1.2)) fun l => if β l then some (x l) else none
+  ExtendedLeg.rec a.getLeft? (b.getLeft?.map (·.1.1)) (b.getLeft?.map (·.1.2)) fun l => if β l then some (x l) else none
 
 def blankInProof (x : ∀ l, H.X l) (β : H.L → Bool) : ∀ l, H.X l := fun l => if β l then H.blank l else x l
 
@@ -136,23 +136,23 @@ theorem recEqIsLeft (a b k x β) : (symDistinctRecZMod P Z h s).T (recInProof_10
     if ∀ l, β l = a.isLeft then (P.symDistinct K ⊞ Z).T a b k x else 0 := by
   exact ite_congr rfl (fun _ => rfl) fun _ => rfl
 
-theorem comapIdentityInr {a b k x y a' b' k' x'} (hy : ∀ v, y v = some (weierstrassCurveSubmodule.recInProof_4 a' b' k' x' v)) :
-    kroneckerMapTraceEnd.recInProof (X := fun m => (cardEqAlgebraMap P h m).X) true (cardEqAlgebraMap P h true).T (fun p => comapIdentity_18 P Z h s a b k x y (.inr p)) =
+theorem comapIdentityInr {a b k x y a' b' k' x'} (hy : ∀ v, y v = some (ExtendedLeg.recInProof_4 a' b' k' x' v)) :
+    WeightedLabelledTensor.recInProof (X := fun m => (cardEqAlgebraMap P h m).X) true (cardEqAlgebraMap P h true).T (fun p => comapIdentity_18 P Z h s a b k x y (.inr p)) =
       P.T a' b' k' x' :=
-  arithmeticActionIdentity_21 (X := fun m => (cardEqAlgebraMap P h m).X) (i := true) (x := weierstrassCurveSubmodule.recInProof_4 a' b' k' x')
+  arithmeticActionIdentity_21 (X := fun m => (cardEqAlgebraMap P h m).X) (i := true) (x := ExtendedLeg.recInProof_4 a' b' k' x')
     (by rintro (_ | _) l hj; exacts [l.elim, absurd rfl hj]) hy
 
 theorem comapIdentityInr_2 {a b k x y} (hy : ∀ v, y v = none) :
-    kroneckerMapTraceEnd.recInProof (X := fun m => (cardEqAlgebraMap P h m).X) false (cardEqAlgebraMap P h false).T (fun p => comapIdentity_18 P Z h s a b k x y (.inr p)) = 1 :=
+    WeightedLabelledTensor.recInProof (X := fun m => (cardEqAlgebraMap P h m).X) false (cardEqAlgebraMap P h false).T (fun p => comapIdentity_18 P Z h s a b k x y (.inr p)) = 1 :=
   (arithmeticActionIdentity_21 (x := fun e : Empty => e.elim) (by rintro (_ | _) l hj; exacts [absurd rfl hj, hy l])
     fun e : Empty => e.elim).trans (trivEqOne _)
 
 theorem comapIdentityIdentity_37 (a b k x y) : (comapIdentity_2 P Z h s).T (comapIdentity_18 P Z h s a b k x y) = (cutOutInWeightGt H K ⊞ Z).T a b k x *
-    kroneckerMapTraceEnd.recInProof (X := fun m => (cardEqAlgebraMap P h m).X) a.isLeft (cardEqAlgebraMap P h a.isLeft).T fun p => comapIdentity_18 P Z h s a b k x y (.inr p) :=
+    WeightedLabelledTensor.recInProof (X := fun m => (cardEqAlgebraMap P h m).X) a.isLeft (cardEqAlgebraMap P h a.isLeft).T fun p => comapIdentity_18 P Z h s a b k x y (.inr p) :=
   rfl
 
 theorem inlIdentity_64 {a b k x y} (hx : (comapIdentity_2 P Z h s).T (comapIdentity_18 P Z h s a b k x y) ≠ 0) :
-    (a = .inl () ∧ b = .inl k ∧ x = H.blank ∧ ∃ a' b' k' x', ∀ v, y v = some (weierstrassCurveSubmodule.recInProof_4 a' b' k' x' v)) ∨
+    (a = .inl () ∧ b = .inl k ∧ x = H.blank ∧ ∃ a' b' k' x', ∀ v, y v = some (ExtendedLeg.recInProof_4 a' b' k' x' v)) ∨
       (∃ a' b', a = .inr a' ∧ b = .inr b' ∧ ∀ v, y v = none) := by
   classical
   rw [comapIdentityIdentity_37] at hx
@@ -161,14 +161,14 @@ theorem inlIdentity_64 {a b k x y} (hx : (comapIdentity_2 P Z h s).T (comapIdent
   rcases a with a | a <;> rcases b with b | b
   · obtain ⟨rfl, rfl⟩ := (ite_ne_right_iff.1 h1).1
     obtain ⟨-, y', hy, -⟩ := h2
-    obtain ⟨a', b', k', x', rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial y'
+    obtain ⟨a', b', k', x', rfl⟩ := ExtendedLeg.pointsNeMvPolynomial y'
     exact .inl ⟨rfl, rfl, rfl, a', b', k', x', hy⟩
   · exact absurd rfl h1
   · exact absurd rfl h1
   · exact .inr ⟨a, b, rfl, rfl, fun v => h2.1 true v (by simp)⟩
 
 theorem recEqComapIdentity_2 (a b k' k x) : split P Z h s (recInProof_10 P Z h s (.inl a) (.inl ((b, k'), k)) k x fun _ => true) =
-    comapIdentity_18 P Z h s (.inl ()) (.inl k) k H.blank fun v => some (weierstrassCurveSubmodule.recInProof_4 a b k' x v) := by
+    comapIdentity_18 P Z h s (.inl ()) (.inl k) k H.blank fun v => some (ExtendedLeg.recInProof_4 a b k' x v) := by
   rw [recEqComapIdentity_4]
   congr 1
   funext v
@@ -223,21 +223,21 @@ theorem comapIdentityIdentity_28 (x) : (symDistinctRecZMod P Z h s).T x = (comap
   · rcases recIdentity_2 P Z h s x h1 with ⟨a, b, k', k, y, rfl⟩ | ⟨a, b, k, y, rfl⟩
     exacts [recEqComapIdentity_5 P Z h s a b k' k y, recEqComapIdentity_3 P Z h s a b k y]
 
-theorem comapIdentityEqElim (a b k x y) : (comapIdentity_2 P Z h s).supportLeUniv (comapIdentity_18 P Z h s a b k x y) =
+theorem comapIdentityEqElim (a b k x y) : (comapIdentity_2 P Z h s).totalWeight (comapIdentity_18 P Z h s a b k x y) =
     (cutOutInWeightGt H K ⊞ Z).w a + ∑ l, H.wt l (x l) + ∑ v, (y v).elim 0 ((P.recZMod h h).wt v) := by
-  have h0 : ∀ m, (cardEqAlgebraMap P h m).finsuppStrictBound = 0 := by rintro (_ | _) <;> rfl
+  have h0 : ∀ m, (cardEqAlgebraMap P h m).weightOffset = 0 := by rintro (_ | _) <;> rfl
   refine (inlIdentity_14 _ _ _ _ _).trans ?_
   rw [h0, add_zero, Fintype.sum_bool, ← recZModEqSum (cutOutInWeightGt H K ⊞ Z) h s a b k x]
   congr 1
   exact add_eq_left.2 (Fintype.sum_empty (ι := Empty) _)
 
-theorem comapIdentityIdentity_32 (x) (hx : (symDistinctRecZMod P Z h s).T x ≠ 0) : (symDistinctRecZMod P Z h s).supportLeUniv x = (comapIdentity_2 P Z h s).supportLeUniv (split P Z h s x) := by
+theorem comapIdentityIdentity_32 (x) (hx : (symDistinctRecZMod P Z h s).T x ≠ 0) : (symDistinctRecZMod P Z h s).totalWeight x = (comapIdentity_2 P Z h s).totalWeight (split P Z h s x) := by
   refine (inlIdentity_6 _ _ _ _ _).trans ?_
   rcases recIdentity_2 P Z h s x hx with ⟨a, b, k', k, y, rfl⟩ | ⟨a, b, k, y, rfl⟩
   · rw [recEqComapIdentity_2, comapIdentityEqElim]
     refine (recZModEqSum (P.symDistinct K ⊞ Z) h s _ _ _ _).trans ?_
     have := recZModEqSum P h h a b k' y
-    simp only [kroneckerMapTraceEnd.supportLeUniv, add_zero] at this
+    simp only [WeightedLabelledTensor.totalWeight, add_zero] at this
     simp [H.hBlankEqZero, this]
   · rw [recEqComapIdentity, comapIdentityEqElim]
     refine (recZModEqSum (P.symDistinct K ⊞ Z) h s _ _ _ _).trans ?_

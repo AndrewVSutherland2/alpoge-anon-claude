@@ -84,7 +84,7 @@ theorem hasDerivAtInProof_3 {M c 𝒯} (B : SiegelModularVarieties.Base g M c �
   exact d1
 
 theorem coefficientNormReplace (maxIdentity : SiegelModularVarieties.EtaleCoordinatesIsOpenCondition) (a2 : SiegelModularVarieties.submoduleMatrix_4) (st : SiegelModularVarieties.SubgroupOverCondition) (lc : SiegelModularVarieties.IsCompactSpanBoundCondition) (t0 : SiegelModularVarieties.InlInrCondition_2) (c0 : SiegelModularVarieties.addSubgroupToAffine) (decayLog : SiegelModularVarieties.InlInrCondition_3) (j2Impl : SiegelModularVarieties.SequenceOfBlowupsCondition.NumberFieldIsCMCondition)
-    (matrixInProof_8 : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleSymCondition) (isHomogeneousIdentity : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (lv : F.CanonicalHeightsImpl) : SubgroupMemPtsCondition_2 := fun g D _ π s T is M m0 maxLeMaxRightMap => by
+    (matrixInProof_8 : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleSymCondition) (isHomogeneousIdentity : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (lv : F.MemCongruenceSubgroupIff) : SubgroupMemPtsCondition_2 := fun g D _ π s T is M m0 maxLeMaxRightMap => by
   classical
   obtain ⟨b, rfl, h⟩ := rangeInclusionIdentity s
   have l1 := SiegelModularVarieties.coefficientNormInProof_2
@@ -101,7 +101,7 @@ theorem coefficientNormReplace (maxIdentity : SiegelModularVarieties.EtaleCoordi
     let ⟨τ, u, q⟩ := h.bij.2.2 m; q ▸ a τ u
   obtain ⟨im, H, h1, p, q, p0, q0, h2⟩ := h.wt ht fr isHomogeneousIdentity
   obtain ⟨r, hr⟩ : ∃ r, r + 1 = 2 * e * q := ⟨_, Nat.succ_pred_eq_of_pos (by positivity)⟩
-  obtain ⟨Φ, f1, f2⟩ : ∃ Φ : submoduleAddSubmonoid g →* memPts D.n, (∀ β, ArithmeticActionCondition_2 D.L D.y₀ (Φ β)) ∧ ∀ β, subgroupInProof b β.1 (Φ β).1 := by
+  obtain ⟨Φ, f1, f2⟩ : ∃ Φ : submoduleAddSubmonoid g →* memPts D.n, (∀ β, IsAut D.L D.y₀ (Φ β)) ∧ ∀ β, subgroupInProof b β.1 (Φ β).1 := by
     choose Φ f1 f2 using h.existsIsAlgebraic l2Impl
     exact ⟨.mk' Φ fun β δ => Units.ext ((f2 _).toPIdentity h.inj (mulEqOne_16 _) ((f2 β).mul (f2 δ))), f1, f2⟩
   have le : (adjoinLeSubmodule g N).map Φ ≤ D.subMembership M := by

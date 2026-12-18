@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -49,7 +49,7 @@ theorem distLeMatrix_11 (w : PairMemDomUpperData L) (P : Nat.Primes) (hP : P ∈
   have hOnePointNotMemN : OnePoint.infty ∉ N := by
     simp [hN]
   have hMatrixNonneg_2 : 0 < matrixInProof_20 := by linarith
-  have hw := zMODCard (w.sys P h7) b N w.fueterPolyaConjectureStatement hT hn hij hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN (hNcard ▸ hk)
+  have hw := zMODCard (w.sys P h7) b N w.window_spec hT hn hij hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN (hNcard ▸ hk)
     (fun m μ hd => ⟨(hMatrixBound m μ hd).1, by rw [hNcard]; exact (hMatrixBound m μ hd).2.1, (hMatrixBound m μ hd).2.2⟩) hMatrixNonneg_2 E hE
   dsimp only at hw
   obtain ⟨hcong, -, -, hHcong⟩ := hw
@@ -103,4 +103,4 @@ theorem distLeMatrix_11 (w : PairMemDomUpperData L) (P : Nat.Primes) (hP : P ∈
         dist ((w.core P).evalEqZero_2 ((k : ℝ≥0) • x' s)) (w.polynomialIdentity P ((k : ℝ≥0) • x)) := dist_triangle4 _ _ _ _
     _ ≤ k * e₁ + 2 * matrixInProof_20 * T + k * e := by linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

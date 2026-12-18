@@ -129,14 +129,14 @@ theorem algOfSizeOfDigitsFin_2 (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G
     exact boundedDegreeMvPolynomial_4 1 Nat.one_le_two_pow
   exact (hR M.dimOfDigitsFin (2 * g + 1) Unit).1 (fun _ => M.aevalPrim) _ (fun _ => M.algOfSizeOfDigitsFin_3) hq
 
-theorem algOfSizeOfDigitsFin (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hG : ValuationCondition G) (l : ι) :
+theorem algOfSizeOfDigitsFin (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hG : IsGrowthFunction G) (l : ι) :
     AlgOfSize (G (G (G (2 * g + 1)))) M.ofDigitsFin (w l) := by
   have h1 := M.algOfSizeOfDigitsFin_4 l
   have hlead : AlgOfSize (G (2 * g + 1)) M.ofDigitsFin ((M.lead : ℤ) : E.K) :=
     (hA M.dimOfDigitsFin (2 * g + 1) _ _ h1 h1).2.2.2.2.2 M.lead (by
       rw [Int.natAbs_natCast]; exact (M.size.2.1.trans (by omega)).trans Nat.lt_two_pow_self.le)
   have hinv := (hA M.dimOfDigitsFin (G (2 * g + 1)) _ _ hlead hlead).2.2.2.1
-  have h1Impl := algOfSize_4 ((hG.valuationStrictBound_2 _).le.trans (hG.valuationStrictBound_2 _).le) h1
+  have h1Impl := algOfSize_4 ((hG.lt_apply _).le.trans (hG.lt_apply _).le) h1
   have hprodImpl := (hA M.dimOfDigitsFin (G (G (2 * g + 1))) _ _ hinv h1Impl).2.1
   have hNeInProof : ((M.lead : ℤ) : E.K) ≠ 0 := by exact_mod_cast M.hLeadPos.ne'
   have heq : ((M.lead : ℤ) : E.K)⁻¹ * ((M.lead : E.K) * w l) = w l := by

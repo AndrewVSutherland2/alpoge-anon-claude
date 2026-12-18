@@ -186,7 +186,7 @@ private lemma cexpEqExp_25 {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
   push_cast
   linear_combination (π * I) * hq + (2 * π * I) * hl
 
-public theorem tsumMulTsumOfSummableNormToFun : MatrixSiegelCondition_73 := by
+public theorem tsumMulTsumOfSummableNormToFun : ThetaBasisMulExpansion := by
   intro g a b τ ha hb hτ u v z
   have hf := summableGtCexp_2 ha hτ u z
   have hg := summableGtCexp_2 hb hτ v z

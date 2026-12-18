@@ -25,14 +25,14 @@ def addBound_20 (g : ℕ) (s : ℝ) : ℝ := if 6 * s ≤ 2 * g - 2 then 3 * s e
 def NumberFieldSmoothCurveCondition_30 : Prop := ∀ (g d : ℕ) (ε : ℝ), 2 ≤ g → 0 < ε → ∃ m₀ : ℕ, ∀ m ≥ m₀, ∃ A : ℝ, ∀ (F E : Type)
   [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (C : SmoothCurve F) (C' : SmoothCurve E)
   (p : C'.X ⟶ C.X) (S : Finset (HeightOneSpectrum (𝓞 F))) (r : HeightOneSpectrum (𝓞 F) → ℝ), finrank ℚ F ≤ d →
-  C.genus = g → IsPullbackSpecCondition p → C.PrimeIsDedekindDomainCondition S →
+  C.genus = g → IsPullbackSpecCondition p → C.IsGoodOutside S →
   (∀ l ∈ S, 2 * g - 2 ≤ r l ∨ ∃ s, SchemeIsIntegralCondition C (l.valuation F).valuationSubring s ∧ addBound_20 g s ≤ r l) →
     EtaleCoordinatesPrimesCondition_2 C' m (finrank F E * (m ^ 2 / 2 * (∑ l ∈ S, (r l + ε) * Real.log (Ideal.absNorm l.asIdeal) +
       (2 * g - 2 + ε) * Real.log |(discr F : ℝ)|) + A))
 
 def NumberFieldSmoothCurveCondition_14 : Prop := ∀ (g d m : ℕ) (ε : ℝ), 2 ≤ g → 2 ≤ m → 0 < ε → ∃ A : ℝ, ∀ (F : Type) [Field F]
   [NumberField F] (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))) (r : HeightOneSpectrum (𝓞 F) → ℝ),
-  finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S →
+  finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S →
   (∀ l ∈ S, 2 * g - 2 ≤ r l ∨ ∃ s, SchemeIsIntegralCondition C (l.valuation F).valuationSubring s ∧ addBound_20 g s ≤ r l) →
     transcendentalEqFinrank C m - transcendentalEqFinrank C 1 ≤ m * (m - 1) / 2 * (∑ l ∈ S, (r l + ε) * Real.log (Ideal.absNorm l.asIdeal) +
       (2 * g - 2 + ε) * Real.log |(discr F : ℝ)|) + A

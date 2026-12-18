@@ -18,13 +18,13 @@ theorem gen {K : Ground} {A : Arithmetic.AbelianHeights.AbelianVariety K} {S : S
     refine ⟨_, ?_, w⟩
     rw [one_nsmul]
     exact zsmul_mem k j⟩
-theorem completionIdentity (hk : YPairCondition) (proveClosedDistanceConstraints : ValuationSubringCondition_2) (mod : CharZeroCardCondition) (matrixIdentity_63 : ElimInrGroundCondition) (can : HeightCanonCondition) (overSpec : FiniteDimensionalFinrankCondition) (fin : MvPolynomialEvalCondition_4) (var : NumberFieldSubalgebraCondition_5) (canonicalHeights_29 : DimGeneratesCondition) :
+theorem completionIdentity (hk : YPairCondition) (argumentInProof_154 : ValuationSubringCondition_2) (mod : CharZeroCardCondition) (matrixIdentity_63 : ElimInrGroundCondition) (can : HeightCanonCondition) (overSpec : FiniteDimensionalFinrankCondition) (fin : MvPolynomialEvalCondition_4) (var : NumberFieldSubalgebraCondition_5) (canonicalHeights_29 : DimGeneratesCondition) :
     IsTranscendenceBasisSubringCondition fun {_ T _} _ _ _ k _ _ x _ => ∀ (h : ℕ) (a : T), {b : T | 2 • b = 0}.encard = (4 ^ h : ℕ) → a ≠ 0 → (∀ m : ℤ, subringMvPolynomial_3 k (x (m • a))) →
       (∀ p q, AevalNormCondition (fun m : ℤ => x (m • a)) (p * q) → AevalNormCondition (fun m : ℤ => x (m • a)) p ∨ AevalNormCondition (fun m : ℤ => x (m • a)) q) →
       ∃ g ≤ h, 1 ≤ (2 * Module.finrank ℚ k : ℝ) ^ ack 11 g * subringMonomial (ht ∘ x) a := by
   intro ι T D _ _ _ k R β x ξ τ M h a two a0 pMemIdeal ir
   obtain ⟨L, G, eq, -⟩ := mod ι T D k R β x ξ τ M
-  obtain ⟨Γ, hΓ⟩ := (proveClosedDistanceConstraints ι T x L eq.expIdentity).1 (AddSubgroup.zmultiples a)
+  obtain ⟨Γ, hΓ⟩ := (argumentInProof_154 ι T x L eq.expIdentity).1 (AddSubgroup.zmultiples a)
   have := Fintype.card_pos_iff.1 (two_pos.trans_le M.le.2.2)
   obtain ⟨m0, s1, s2, s3Impl⟩ := intermediateFieldGt (fun e R h => (SubmoduleCondition.aevalEqProd_2 Q (Equiv.refl ι) h).imp fun _ o => o.2) M.cut (overSpec ι T D k R β x ξ τ M) pMemIdeal ir hΓ
   have := M.fd
@@ -54,7 +54,7 @@ theorem completionIdentity (hk : YPairCondition) (proveClosedDistanceConstraints
 end CanonicalHeights.P.ZmultiplesZsmulMemTheory
 
 open CanonicalHeights.P.ZmultiplesZsmulMemTheory in
-theorem CanonicalHeights.P.canonicalHeights_41 (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (proveClosedDistanceConstraints : CanonicalHeights.ValuationSubringCondition_2) (mod : CanonicalHeights.CharZeroCardCondition) (pts : CanonicalHeights.FamIsAlgClosedCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (matrixIdentity_63 : CanonicalHeights.ElimInrGroundCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition)
+theorem CanonicalHeights.P.canonicalHeights_41 (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (argumentInProof_154 : CanonicalHeights.ValuationSubringCondition_2) (mod : CanonicalHeights.CharZeroCardCondition) (pts : CanonicalHeights.FamIsAlgClosedCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (matrixIdentity_63 : CanonicalHeights.ElimInrGroundCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition)
     (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition) (can : CanonicalHeights.HeightCanonCondition) (rat : CanonicalHeights.MvPolynomialAnalyticOnNhdCondition) (overSpec : CanonicalHeights.FiniteDimensionalFinrankCondition) (canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition) (fin : CanonicalHeights.MvPolynomialEvalCondition_4) (var : CanonicalHeights.NumberFieldSubalgebraCondition_5) (canonicalHeights_29 : CanonicalHeights.DimGeneratesCondition)
     (tor : CanonicalHeights.TorsionPointsIsOfFinAddOrder) (canonicalHeights_39 : CanonicalHeights.TorsionPointsDimCondition) (canonicalHeights_23 : CanonicalHeights.AckCondition_3) : CanonicalHeights.TorsionPointsElimInrCondition := by
   intro cg K _ A m c
@@ -78,7 +78,7 @@ theorem CanonicalHeights.P.canonicalHeights_41 (hk : CanonicalHeights.YPairCondi
     (tor cg _ T _ s.k _ _ x _ τ M (singleMembership _ (ackBound_2 _)))).trans (Nat.cast_le.2 n)
   refine ⟨(r P).1, by_contra fun oneLtValuation => ?_⟩
   obtain ⟨n, n0, hn, ir⟩ := canonicalHeights_39 cg K A m c s T x τ ρ p z _ (h1 4).1 _ 1 f1 (h1 4).2 P
-  obtain ⟨g, le, o⟩ := completionIdentity hk proveClosedDistanceConstraints mod matrixIdentity_63 can overSpec fin var canonicalHeights_29 _ T _ s.k _ _ x _ τ M _ _ two
+  obtain ⟨g, le, o⟩ := completionIdentity hk argumentInProof_154 mod matrixIdentity_63 can overSpec fin var canonicalHeights_29 _ T _ s.k _ _ x _ τ M _ _ two
     (fun o => oneLtValuation (isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨n, n0, o⟩)) (fun j => by
       have o := (r (j • n • P)).1
       rwa [map_zsmul, map_nsmul, map_zsmul, map_nsmul] at o) ir

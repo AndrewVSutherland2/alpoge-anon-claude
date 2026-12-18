@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 
 section
@@ -80,18 +80,18 @@ theorem intermediateFieldBoundCondition : DetConditionSubIffCondition := by
   have matrixInProof_20 : ∀ j f, B j f → B (j + 1) f := fun j f ⟨γ, h⟩ => ⟨γ, h.mvPolynomialIdentity_6 (by omega) (NumberFieldFinrankCondition_4 _)⟩
   have valuationSubringTotalDegree : ∀ j (γ : G) f, B j (γ • f) ↔ B j f := fun j γ f =>
     ⟨fun ⟨δ, h⟩ => ⟨δ * γ, by rwa [mul_smul]⟩, fun ⟨δ, h⟩ => ⟨δ * γ⁻¹, by rwa [mul_smul, inv_smul_smul]⟩⟩
-  have constantZeroImpl : ∀ j, B j f₀ := fun j => ⟨1, by rw [one_smul]; exact boundCondition_7 (NumberFieldFinrankCondition_4 _)⟩
+  have argumentInProof_141 : ∀ j, B j f₀ := fun j => ⟨1, by rw [one_smul]; exact boundCondition_7 (NumberFieldFinrankCondition_4 _)⟩
   have matrixEqFinitePlace : ∀ j, (∀ f ∈ F, B j f) ∨ j + 1 ≤ (T.filter (B j)).card := by
     intro j
     induction j with
     | zero =>
       obtain ⟨γ, hγ⟩ := hT _ h0
-      exact Or.inr (Finset.card_pos.2 ⟨_, Finset.mem_filter.2 ⟨hγ, (valuationSubringTotalDegree _ _ _).2 (constantZeroImpl _)⟩⟩)
+      exact Or.inr (Finset.card_pos.2 ⟨_, Finset.mem_filter.2 ⟨hγ, (valuationSubringTotalDegree _ _ _).2 (argumentInProof_141 _)⟩⟩)
     | succ j ih =>
       rcases ih with ih | ih
       · exact Or.inl fun f hf => matrixInProof_20 _ _ (ih f hf)
       by_cases hc : ∀ f ∈ F, B (j + 1) f → B j f
-      · refine Or.inl fun f hf => matrixInProof_20 _ _ (ind (B j) (constantZeroImpl _) ?_ f hf)
+      · refine Or.inl fun f hf => matrixInProof_20 _ _ (ind (B j) (argumentInProof_141 _) ?_ f hf)
         rintro f _ f' hf' ⟨γ, h⟩ ha
         exact hc _ hf' ⟨γ, boundConditionIff_2.2 ⟨_, h, AnalyticOnNhdPolynomialCondition γ _ _ ha⟩⟩
       · push Not at hc

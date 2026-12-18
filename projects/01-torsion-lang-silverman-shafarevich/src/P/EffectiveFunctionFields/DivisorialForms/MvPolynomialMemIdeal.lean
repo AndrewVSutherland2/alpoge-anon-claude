@@ -80,7 +80,7 @@ private theorem boundedDegreeEval_2 {P : GenRootAlgebraMapWeightedData g M} {s :
   have := hq.1
   omega
 
-theorem mvPolynomialMemIdeal_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
+theorem mvPolynomialMemIdeal_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
     {s : ℕ} (hP : LevelSizedElimConeData P s) :
     ∃ f : Fin (G^[2] s) → MvPolynomial P.CardCarrier ℤ,
       (∀ j, f j ∈ P.idealIdentity_3 ∧ Bounded (G^[2] s) (f j) ∧ ∃ e, (f j).IsWeightedHomogeneous P.expBound e) ∧

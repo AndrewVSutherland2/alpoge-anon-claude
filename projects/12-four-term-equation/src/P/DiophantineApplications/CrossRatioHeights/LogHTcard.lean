@@ -37,7 +37,7 @@ theorem logHeightLeFinrank_27 (F : Type) [Field F] [NumberField F] (T : Finset F
       _ ≤ (finrank ℚ F : ℝ) * (finrank ℚ F : ℝ) ^ 2 + J := by gcongr
   have hsum := logHeight₁_sum_le (K := F) T (fun t => (c t : F) * t)
   rw [totalWeight_eq_finrank] at hsum
-  have differentiableOnEqExp : log (T.card : ℝ) ≤ finrank ℚ F := (log_le_self (Nat.cast_nonneg _)).trans hUnivEqHcard
+  have argumentInProof_397 : log (T.card : ℝ) ≤ finrank ℚ F := (log_le_self (Nat.cast_nonneg _)).trans hUnivEqHcard
   have hsum2 : ∑ t ∈ T, logHeight₁ ((c t : F) * t) ≤
       (finrank ℚ F : ℝ) * ((finrank ℚ F : ℝ) * (finrank ℚ F : ℝ) ^ 2 + J) := by
     calc ∑ t ∈ T, logHeight₁ ((c t : F) * t)
@@ -46,7 +46,7 @@ theorem logHeightLeFinrank_27 (F : Type) [Field F] [NumberField F] (T : Finset F
         rw [Finset.sum_const, nsmul_eq_mul]
       _ ≤ _ := by gcongr
   have hmul : (finrank ℚ F : ℝ) * log (T.card : ℝ) ≤ (finrank ℚ F : ℝ) * finrank ℚ F :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp hd0Impl
+    mul_le_mul_of_nonneg_left argumentInProof_397 hd0Impl
   have hkeyImpl : 0 ≤ ((finrank ℚ F : ℝ) ^ 2 + (finrank ℚ F : ℝ) ^ 4) * (J - 1) :=
     mul_nonneg (by positivity) (sub_nonneg.2 hJImpl)
   nlinarith
@@ -54,7 +54,7 @@ theorem logHeightLeFinrank_27 (F : Type) [Field F] [NumberField F] (T : Finset F
 theorem logHeightLeFinrank_26 (F : Type) [Field F] [NumberField F] (θ : F) (n : ℕ) (hn : n ≠ 0)
     (hle : (n : ℝ) ≤ mulHeight₁ θ) :
     logHeight₁ ((n : F) * θ) ≤ ((finrank ℚ F : ℝ) + 1) * logHeight₁ θ := by
-  have differentiableOnEqExp : log (n : ℝ) ≤ logHeight₁ θ :=
+  have argumentInProof_397 : log (n : ℝ) ≤ logHeight₁ θ :=
     log_le_log (by exact_mod_cast Nat.pos_of_ne_zero hn) hle
   calc logHeight₁ ((n : F) * θ) ≤ logHeight₁ (n : F) + logHeight₁ θ := logHeight₁_mul_le _ _
     _ ≤ finrank ℚ F * log n + logHeight₁ θ := by gcongr; exact heightLeFinrank_2 F n
@@ -85,7 +85,7 @@ theorem logHTcard : ArithmeticCondition_83 := by
   have h1 := hDL F _ hIsIntegralEqBy_2 (intermediateFieldEqTop_16 F _ n hn hSubfieldEqTop)
   have h2 := polynomialInProof_117 F ((n : F) * ∑ t ∈ T, (c t : F) * t)
   have hdisc : 0 < |(discr F : ℝ)| := abs_pos.2 (Int.cast_ne_zero.2 (discr_ne_zero F))
-  have differentiableOnEqExp := (log_le_log hdisc h1).trans h2
+  have argumentInProof_397 := (log_le_log hdisc h1).trans h2
   subst hd
   have hd1Impl : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hJ0Impl : (0 : ℝ) ≤ J := zero_le_one.trans hJImpl

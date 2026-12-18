@@ -61,23 +61,23 @@ def ExtFrameCondition : Prop := ∀ n u R₀ : ℕ, tower 3 (3 * 10 ^ 8 * (n + 1
 def ArithmeticCondition_135 : Prop := MatrixConditionCondition_25 → UnivFilterCondition → OrderTacticData → NumberFieldHeightOneSpectrum_84 → MatrixConditionNumberFieldCondition_2 → ExtFrameCondition
 
 def NumberFieldFinrankCondition_176 : Prop := ∀ (r H : ℕ) (K : Type) [Field K] [NumberField K] (U : Finset K),
-  finrank ℚ K ≤ r → (∀ x ∈ U, affineHeightImpl x ≤ H) → #U ≤ 2 ^ (10 * (r + 1) ^ 3 * (H + 1))
+  finrank ℚ K ≤ r → (∀ x ∈ U, absoluteLogHeight x ≤ H) → #U ≤ 2 ^ (10 * (r + 1) ^ 3 * (H + 1))
 
 def CharZeroPiFinsetCondition_2 : Prop := ∀ (e m : ℕ) (K : Type) [Field K] [CharZero K] (U : Fin m → Finset K) (R : ℕ),
   1 ≤ R → (∀ j, R ≤ #(U j)) → (#((Fintype.piFinset U).filter fun u => Exceptional e u) : ℝ) * R ≤
     (2 ^ (e + 2) ^ (m + 2) : ℕ) * #(Fintype.piFinset U)
 
 def NumberFieldFinrankCondition_234 : Prop := ∀ (r : ℕ) (K : Type) [Field K] [NumberField K] (k : ℕ) (u : Fin k → K) (T : ℝ),
-  finrank ℚ K ≤ r → 0 ≤ T → IntermediateField.adjoin ℚ (Set.range u) = ⊤ → (∀ j, affineHeightImpl (u j) ≤ T) →
+  finrank ℚ K ≤ r → 0 ≤ T → IntermediateField.adjoin ℚ (Set.range u) = ⊤ → (∀ j, absoluteLogHeight (u j) ≤ T) →
     Real.log |(discr K : ℝ)| ≤ finrank ℚ K * (4 * r ^ 2 * T + 2 * r ^ 2)
 
 def FieldIdentitySubmatrixCondition (G : ℕ → ℕ) : Prop := ∀ (r k g : ℕ) (ε : ℝ), 3 * k + 2 ≤ g → r ≤ g → 3 ≤ ε * g →
   ∀ (K : Type) [Field K] [NumberField K], finrank ℚ K ≤ r → ∀ (S : Finset (HeightOneSpectrum (𝓞 K)))
     (s : K) (u : Fin k → K) (T : ℝ), 0 ≤ T → s ≠ 0 → (∀ j, u j ≠ 0 ∧ u j ≠ 1) →
-    (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → affineHeightImpl s ≤ T → (∀ j, affineHeightImpl (u j) ≤ T) →
+    (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → absoluteLogHeight s ≤ T → (∀ j, absoluteLogHeight (u j) ≤ T) →
     ¬ Exceptional (G g) (fun o : Option (Fin k) => o.elim s u) →
       (∑ q ∈ S, ∑ j, (max 0 (valuationIdentity q (u j - 1)) : ℝ) * normFinrank q) / finrank ℚ K ≤
-        ∑ q ∈ S, normFinrank q + (4 * r ^ 2 + 1) * T + ε * ∑ j, affineHeightImpl (u j) + (2 * r ^ 2 + 2 * k + G g)
+        ∑ q ∈ S, normFinrank q + (4 * r ^ 2 + 1) * T + ε * ∑ j, absoluteLogHeight (u j) + (2 * r ^ 2 + 2 * k + G g)
 
 def CorollariesSumProductCondition_2 : Prop := NumberFieldFinrankCondition_234 → ∀ G : ℕ → ℕ, NumberFieldFinrankCondition_195 G → FieldIdentitySubmatrixCondition G
 

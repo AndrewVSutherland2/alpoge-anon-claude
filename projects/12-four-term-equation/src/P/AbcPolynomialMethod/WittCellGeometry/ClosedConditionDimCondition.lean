@@ -1,7 +1,7 @@
 module
 
 public import P.AbcPolynomialMethod.WittCellGeometry.RealThin
-import P.AbcPolynomialMethod.WittCellGeometry.ScalarColumnImage
+import P.AbcPolynomialMethod.WittCellGeometry.InvMulShiftExpansion
 
 @[expose] public section
 
@@ -81,16 +81,16 @@ private def matrixInProof_44 (x : submoduleInProof_39 p j b → M.toSubmoduleSys
 variable (b) in
 open Classical in
 private def rankLeMinpoly : WittCoordinatePolynomials.ProjectiveVarietiesCondition (elimInrDep j) →₀ Matrix (submoduleInProof_39 p j b) (submoduleInProof_39 p j b) M.toSubmoduleSystem.subalgebraEnd :=
-  Finsupp.onFinset (Finset.univ.biUnion fun I : submoduleInProof_39 p j b => (scalarColumnImage w I.1).support)
-    (fun J => Matrix.of fun I' I => scalarColumnImage w I.1 J I'.1) fun J h => by
+  Finsupp.onFinset (Finset.univ.biUnion fun I : submoduleInProof_39 p j b => (invMulShiftExpansion w I.1).support)
+    (fun J => Matrix.of fun I' I => invMulShiftExpansion w I.1 J I'.1) fun J h => by
       by_contra hJImpl
       refine h (Matrix.ext fun I' I => ?_)
-      have : scalarColumnImage w I.1 J = 0 := by
+      have : invMulShiftExpansion w I.1 J = 0 := by
         by_contra hNeInProof
         exact hJImpl (Finset.mem_biUnion.2 ⟨I, Finset.mem_univ I, Finsupp.mem_support_iff.2 hNeInProof⟩)
       rw [Matrix.of_apply, this]
       rfl
-private theorem scalarColumnImageIdentity_9 (J : WittCoordinatePolynomials.ProjectiveVarietiesCondition (elimInrDep j)) (I' I : submoduleInProof_39 p j b) : rankLeMinpoly w b J I' I = scalarColumnImage w I.1 J I'.1 := rfl
+private theorem invMulShiftExpansionIdentity_9 (J : WittCoordinatePolynomials.ProjectiveVarietiesCondition (elimInrDep j)) (I' I : submoduleInProof_39 p j b) : rankLeMinpoly w b J I' I = invMulShiftExpansion w I.1 J I'.1 := rfl
 
 private def sumIffAeval (ε : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)) : Module.End (intermediateFieldAlgebraicClosure p) (submoduleInProof_39 p j b → M.toSubmoduleSystem.W) := linearMapProj (polynomialMvPolynomial_3 ε (rankLeMinpoly w b))
 
@@ -105,16 +105,16 @@ private def subalgebraEnd_10 (v : M.toSubmoduleSystem.W) : M.toSubmoduleSystem.s
   LinearMap.applyₗ v ∘ₗ M.toSubmoduleSystem.subalgebraEnd.val.toLinearMap
 
 private def submoduleMembership_2 (ε : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)) (y : submoduleInProof_39 p j b → M.toSubmoduleSystem.W) : WittCoordinatePolynomials.ProjectiveVarietiesCondition (elimInrDep j) →₀ M.toSubmoduleSystem.W :=
-  ∑ I, Finsupp.mapRange (subalgebraEnd_10 (y I)) (map_zero _) (polynomialMvPolynomial_3 ε (scalarColumnImage w I.1))
+  ∑ I, Finsupp.mapRange (subalgebraEnd_10 (y I)) (map_zero _) (polynomialMvPolynomial_3 ε (invMulShiftExpansion w I.1))
 
 private theorem submoduleMembershipEqScalarColumn (ε : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)) (y : submoduleInProof_39 p j b → M.toSubmoduleSystem.W) (I' : WittCoordinatePolynomials.ProjectiveVarietiesCondition (elimInrDep j)) :
-    submoduleMembership_2 w ε y I' = ∑ I, (polynomialMvPolynomial_3 ε (scalarColumnImage w I.1) I').1 (y I) := by
+    submoduleMembership_2 w ε y I' = ∑ I, (polynomialMvPolynomial_3 ε (invMulShiftExpansion w I.1) I').1 (y I) := by
   rw [submoduleMembership_2, Finsupp.finsetSum_apply]
   rfl
 
 private theorem submoduleMembershipEqAdd (ξ ε : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)) (y : submoduleInProof_39 p j b → M.toSubmoduleSystem.W) :
     polynomialMvPolynomial_3 ξ (submoduleMembership_2 w ε y) = ((w.U ξ)⁻¹ * w.U (ξ + ε)).1.1 (mvPolynomialMonomial (ξ + ε) y) := by
-  simp only [submoduleMembership_2, mvPolynomialMonomial, map_sum, ← finsuppIdentity_28, scalarColumnImageEqAdd, map_smul]
+  simp only [submoduleMembership_2, mvPolynomialMonomial, map_sum, ← finsuppIdentity_28, invMulShiftExpansionEqAdd, map_smul]
   rfl
 
 private theorem submoduleMembershipIdentity_2 (ε : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)) (y : submoduleInProof_39 p j b → M.toSubmoduleSystem.W) (I' : submoduleInProof_39 p j b) :
@@ -122,9 +122,9 @@ private theorem submoduleMembershipIdentity_2 (ε : WittCoordinatePolynomials.Pt
   rw [submoduleMembershipEqScalarColumn, sumIffAeval, sumIdentity_15]
   refine Finset.sum_congr rfl fun I _ => ?_
   have e : Matrix.entryLinearMap (intermediateFieldAlgebraicClosure p) M.toSubmoduleSystem.subalgebraEnd I' I (polynomialMvPolynomial_3 ε (rankLeMinpoly w b)) =
-      Finsupp.lapply (R := intermediateFieldAlgebraicClosure p) I'.1 (polynomialMvPolynomial_3 ε (scalarColumnImage w I.1)) := by
+      Finsupp.lapply (R := intermediateFieldAlgebraicClosure p) I'.1 (polynomialMvPolynomial_3 ε (invMulShiftExpansion w I.1)) := by
     rw [finsuppIdentity_28, finsuppIdentity_28]
-    exact congrArg (polynomialMvPolynomial_3 ε) (Finsupp.ext fun J => scalarColumnImageIdentity_9 w J I' I)
+    exact congrArg (polynomialMvPolynomial_3 ε) (Finsupp.ext fun J => invMulShiftExpansionIdentity_9 w J I' I)
   exact congrArg (fun a : M.toSubmoduleSystem.subalgebraEnd => a.1 (y I)) e
 
 private theorem zIdentity_39 {ε : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)} {y z : submoduleInProof_39 p j b → M.toSubmoduleSystem.W}
@@ -182,8 +182,8 @@ private theorem yMembership_12 {s : B → ℕ} (hb : ∀ β, s β + c * p ^ j β
   by_cases hI : ∀ β, WittCoordinatePolynomials.mapDomainEqDegree p I.1 β ≤ s β
   · obtain ⟨β, hβ⟩ := not_forall.1 hI'
     have hlt : WittCoordinatePolynomials.mapDomainEqDegree p I.1 β + c * p ^ j β < WittCoordinatePolynomials.mapDomainEqDegree p I' β := by have := hI β; have := hb β; omega
-    have h0 : polynomialMvPolynomial_3 ε (scalarColumnImage w I.1) I' = 0 :=
-      nMembership_3 (N := ⊥) (Finsupp.lapply (R := intermediateFieldAlgebraicClosure p) I') (fun J => scalarColumnImageEqZero w hlt J) ε
+    have h0 : polynomialMvPolynomial_3 ε (invMulShiftExpansion w I.1) I' = 0 :=
+      nMembership_3 (N := ⊥) (Finsupp.lapply (R := intermediateFieldAlgebraicClosure p) I') (fun J => invMulShiftExpansionEqZero w hlt J) ε
     rw [h0]
     rfl
   · rw [hy I hI, map_zero]
@@ -195,7 +195,7 @@ private theorem powIdentity_370 (J : WittCoordinatePolynomials.ProjectiveVarieti
   funext I'
   rw [powIdentity_638, sumIdentity_15, sumIdentity_15, map_sum]
   refine Finset.sum_congr rfl fun I _ => ?_
-  rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← MulMemClass.coe_mul, ← MulMemClass.coe_mul, scalarColumnImageIdentity_9]
+  rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← MulMemClass.coe_mul, ← MulMemClass.coe_mul, invMulShiftExpansionIdentity_9]
   refine congrArg (fun a : M.toSubmoduleSystem.subalgebraEnd => a.1 (x I)) (mulIdentity_182 w.G fun h' h hNeInProof => forall_congr' fun β => ?_).symm
   have := powIdentity_104 w hNeInProof β
   omega

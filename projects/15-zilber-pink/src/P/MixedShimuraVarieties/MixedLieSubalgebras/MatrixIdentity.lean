@@ -35,30 +35,30 @@ theorem sumMemSubmodule_7 (ι κ : Type) [Fintype ι] [Fintype κ] (μ : ℕ) : 
     ((Set.range x).finrank ℂ = μ → ∀ y : ι → κ → ℂ,
       (∀ l, ∑ e, eval (fun e => x e.1 e.2) (pderiv e (P l)) * y e.1 e.2 = 0) →
         ∀ a : ι → ℂ, ∑ i, a i • x i = 0 → ∑ i, a i • y i ∈ Submodule.span ℂ (Set.range x)) := by
-  refine ⟨(Fin (μ + 1) → ι → ℂ) × ((κ → ℂ) →ₗ[ℂ] Fin (μ + 1) → ℂ), fun p => (nonnegativeInProof p.1 p.2).det, fun p => addSubmonoidInProof.asIdealEqP ?_,
+  refine ⟨(Fin (μ + 1) → ι → ℂ) × ((κ → ℂ) →ₗ[ℂ] Fin (μ + 1) → ℂ), fun p => (linearPolyMatrix p.1 p.2).det, fun p => addSubmonoidInProof.asIdealEqP ?_,
     fun x => ⟨⟨fun h => by_contra fun c => ?_, fun h p => evalEqZero_25 p.1 p.2 x h⟩, fun e y h a ha => by_contra fun c => ?_⟩⟩
   · simp only [det_apply', map_sum, map_mul, map_prod, map_intCast]
-    exact addSubmonoidInProof.mprInProof fun s => ((addSubmonoidInProof.const (a := 0) _).mul (addSubmonoidInProof.inlMemInr (a := 1) fun i => ⟨nonnegativeInProof p.1 p.2 (s i) i,
+    exact addSubmonoidInProof.mprInProof fun s => ((addSubmonoidInProof.const (a := 0) _).mul (addSubmonoidInProof.inlMemInr (a := 1) fun i => ⟨linearPolyMatrix p.1 p.2 (s i) i,
       totalDegree_finsetSum_le fun e _ => (isHomogeneous_C_mul_X _ _).totalDegree_le, fun _ => rfl⟩)).mono (by omega)
   · obtain ⟨A, hA⟩ := linearIndependentGtSum x (not_le.1 c)
     obtain ⟨L, hL⟩ := lamIdentity_16 hA
-    have : eval (fun e => x e.1 e.2) (nonnegativeInProof A L).det = 0 := h (A, L)
-    rw [RingHom.map_det, show (eval fun e => x e.1 e.2).mapMatrix (nonnegativeInProof A L) = 1 from Matrix.ext fun k l =>
+    have : eval (fun e => x e.1 e.2) (linearPolyMatrix A L).det = 0 := h (A, L)
+    rw [RingHom.map_det, show (eval fun e => x e.1 e.2).mapMatrix (linearPolyMatrix A L) = 1 from Matrix.ext fun k l =>
       (evalEqSum_9 A L x k l).trans (by rw [hL, one_apply, Pi.single_apply]; simp only [eq_comm]), det_one] at this
     exact one_ne_zero this
   · obtain ⟨A, hA⟩ := linearIndependentGtSum x e.ge
     obtain ⟨L, hL⟩ := lamIdentity_16 (hA.finCons fun m => c (Submodule.span_le.2 (by
       rintro _ ⟨k, rfl⟩
       exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)) m))
-    have e1 : ∀ l, eval (fun e => x e.1 e.2) (nonnegativeInProof (Fin.cons a A) L 0 l) = 0 := fun l => by
+    have e1 : ∀ l, eval (fun e => x e.1 e.2) (linearPolyMatrix (Fin.cons a A) L 0 l) = 0 := fun l => by
       rw [evalEqSum_9, Fin.cons_zero, ha, map_zero]; rfl
-    have e2 : ∀ l, natDegreeBound (fun e => x e.1 e.2) (fun e => y e.1 e.2) (nonnegativeInProof (Fin.cons a A) L 0 l) = if l = 0 then 1 else 0 :=
+    have e2 : ∀ l, natDegreeBound (fun e => x e.1 e.2) (fun e => y e.1 e.2) (linearPolyMatrix (Fin.cons a A) L 0 l) = if l = 0 then 1 else 0 :=
       fun l => (sumEqEval _ _ _).trans ((evalEqSum_9 (Fin.cons a A) L y 0 l).trans
         ((congrFun (hL 0) l).trans (Pi.single_apply _ _ _)))
-    have e3Impl : (eval fun e => x e.1 e.2).mapMatrix ((nonnegativeInProof (Fin.cons a A) L).submatrix Fin.succ Fin.succ) = 1 :=
+    have e3Impl : (eval fun e => x e.1 e.2).mapMatrix ((linearPolyMatrix (Fin.cons a A) L).submatrix Fin.succ Fin.succ) = 1 :=
       Matrix.ext fun k l => (evalEqSum_9 (Fin.cons a A) L x k.succ l.succ).trans ((congrFun (hL k.succ) l.succ).trans (by
         rw [one_apply, Pi.single_apply]; simp only [Fin.succ_inj, eq_comm]))
-    have : natDegreeBound (fun e => x e.1 e.2) (fun e => y e.1 e.2) (nonnegativeInProof (Fin.cons a A) L).det = 0 := h (Fin.cons a A, L)
+    have : natDegreeBound (fun e => x e.1 e.2) (fun e => y e.1 e.2) (linearPolyMatrix (Fin.cons a A) L).det = 0 := h (Fin.cons a A, L)
     simp only [det_succ_row_zero, map_sum, mulEqEval, map_mul, e1, e2, mul_zero, zero_mul,
       add_zero, zero_add, mul_ite, ite_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true, Fin.succAbove_zero,
       RingHom.map_det, e3Impl] at this

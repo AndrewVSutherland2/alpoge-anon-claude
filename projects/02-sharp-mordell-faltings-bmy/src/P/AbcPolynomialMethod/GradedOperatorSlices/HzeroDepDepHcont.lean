@@ -40,7 +40,7 @@ private theorem submoduleSubmoduleLeSubmoduleDep [DecidableEq ι] (N N' : ℝ) :
   | .inf x y => sup_le (submoduleSubmoduleLeSubmoduleDep N N' x) (submoduleSubmoduleLeSubmoduleDep N N' y)
 end Spaces
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {ι : Type}
 
 private theorem pointEqMul {V V' : Type} (e : ℝ) (g : V → V') (w : V) (ws : List V)
@@ -61,7 +61,7 @@ private theorem pointForAllData {V : Type} (e : ℝ) (g : V → ι → ℤ) {k :
       | t z T θ => exact ha.1
       | c ω γ => exact ha.1) hK
   exact submoduleInProof_6.ForAllDataInProof.accCard (fun _ ha => ha) h
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section Prime
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} {p : ℕ} [Fact p.Prime] [NeZero p]

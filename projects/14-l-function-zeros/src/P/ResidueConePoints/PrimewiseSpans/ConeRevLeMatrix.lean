@@ -35,12 +35,12 @@ private theorem measurableCondition_13 {polynomialInProof_4 : ℕ} {b : ℕ → 
 
 private theorem revEqMul (a : ℝ≥0) (lo : ℝ) (b c : ℕ → ℝ → ℝ≥0) (B : Set ℝ)
     (i : Fin (r + 1)) (j : ℕ) (μ : ℝ) :
-    (((a • artinLSeries_2 r b c) i j μ + (a • artinLSeries_2 r b c) (Fin.rev i) j μ : ℝ≥0) : ℝ) *
+    (((a • affineProfile r b c) i j μ + (a • affineProfile r b c) (Fin.rev i) j μ : ℝ≥0) : ℝ) *
         (indicatorToNNReal_2 r (a : ℝ) lo b c B i j μ : ℝ) =
       2 / 3 * ((indicatorToNNReal_2 r (a : ℝ) lo b c B i j μ : ℝ) * (indicatorToNNReal_2 r (a : ℝ) lo b c B i j μ : ℝ)) := by
   have hi : (i : ℕ) ≤ r := Nat.lt_succ_iff.mp i.isLt
   have hvImpl : r - ((Fin.rev i : Fin (r + 1)) : ℕ) = i := by rw [Fin.val_rev]; omega
-  simp only [indicatorToNNReal_2, artinLSeries_2, Pi.smul_apply, smul_eq_mul, hvImpl]
+  simp only [indicatorToNNReal_2, affineProfile, Pi.smul_apply, smul_eq_mul, hvImpl]
   by_cases h : μ ∈ rangeFilterDep (a : ℝ) lo B
   · rw [Set.indicator_of_mem h, Real.coe_toNNReal _ (by positivity)]
     simp only [NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast, Nat.cast_sub hi]
@@ -48,9 +48,9 @@ private theorem revEqMul (a : ℝ≥0) (lo : ℝ) (b c : ℕ → ℝ → ℝ≥0
   · simp [Set.indicator_of_notMem h]
 
 private theorem coneIdentity_100 {a : ℝ≥0} {lo : ℝ} {b c : ℕ → ℝ → ℝ≥0} {B : Set ℝ}
-    (hA : MeasurableConditionCondition n (a • artinLSeries_2 r b c)) (hK : MeasurableConditionCondition n (indicatorToNNReal_2 r (a : ℝ) lo b c B)) (i : Fin (r + 1)) :
-    ZeroFreeHalfPlane.Cone.cardEqT p n ((a • artinLSeries_2 r b c) i) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) +
-        ZeroFreeHalfPlane.Cone.cardEqT p n ((a • artinLSeries_2 r b c) (Fin.rev i)) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) =
+    (hA : MeasurableConditionCondition n (a • affineProfile r b c)) (hK : MeasurableConditionCondition n (indicatorToNNReal_2 r (a : ℝ) lo b c B)) (i : Fin (r + 1)) :
+    ZeroFreeHalfPlane.Cone.cardEqT p n ((a • affineProfile r b c) i) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) +
+        ZeroFreeHalfPlane.Cone.cardEqT p n ((a • affineProfile r b c) (Fin.rev i)) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) =
       2 / 3 * ZeroFreeHalfPlane.Cone.cardEqT p n (indicatorToNNReal_2 r (a : ℝ) lo b c B i) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) := by
   rw [← ZeroFreeHalfPlane.addIdentity_166 (hA i) (hA (Fin.rev i)) (hK i)]
   unfold ZeroFreeHalfPlane.Cone.cardEqT
@@ -67,13 +67,13 @@ private theorem coneIdentity_100 {a : ℝ≥0} {lo : ℝ} {b c : ℕ → ℝ →
   · simp [Set.indicator_of_notMem hμ]
 
 private theorem coneIdentity_87 {a : ℝ≥0} {lo : ℝ} {b c : ℕ → ℝ → ℝ≥0} {B : Set ℝ}
-    (hA : MeasurableConditionCondition n (a • artinLSeries_2 r b c)) (hK : MeasurableConditionCondition n (indicatorToNNReal_2 r (a : ℝ) lo b c B)) :
-    3 * coneInProof_3 p n (a • artinLSeries_2 r b c) (indicatorToNNReal_2 r (a : ℝ) lo b c B) =
+    (hA : MeasurableConditionCondition n (a • affineProfile r b c)) (hK : MeasurableConditionCondition n (indicatorToNNReal_2 r (a : ℝ) lo b c B)) :
+    3 * coneInProof_3 p n (a • affineProfile r b c) (indicatorToNNReal_2 r (a : ℝ) lo b c B) =
       coneInProof_3 p n (indicatorToNNReal_2 r (a : ℝ) lo b c B) (indicatorToNNReal_2 r (a : ℝ) lo b c B) := by
   unfold coneInProof_3
-  have hAevalIdentity_8 : ∑ i, ZeroFreeHalfPlane.Cone.cardEqT p n ((a • artinLSeries_2 r b c) (Fin.rev i)) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) =
-      ∑ i, ZeroFreeHalfPlane.Cone.cardEqT p n ((a • artinLSeries_2 r b c) i) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) :=
-    Equiv.sum_comp Fin.revPerm fun i => ZeroFreeHalfPlane.Cone.cardEqT p n ((a • artinLSeries_2 r b c) i) (indicatorToNNReal_2 r (a : ℝ) lo b c B i)
+  have hAevalIdentity_8 : ∑ i, ZeroFreeHalfPlane.Cone.cardEqT p n ((a • affineProfile r b c) (Fin.rev i)) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) =
+      ∑ i, ZeroFreeHalfPlane.Cone.cardEqT p n ((a • affineProfile r b c) i) (indicatorToNNReal_2 r (a : ℝ) lo b c B i) :=
+    Equiv.sum_comp Fin.revPerm fun i => ZeroFreeHalfPlane.Cone.cardEqT p n ((a • affineProfile r b c) i) (indicatorToNNReal_2 r (a : ℝ) lo b c B i)
   have hsum := Finset.sum_congr rfl fun i (_ : i ∈ Finset.univ) => coneIdentity_100 (p := p) hA hK i
   rw [Finset.sum_add_distrib, hAevalIdentity_8, ← Finset.mul_sum] at hsum
   linarith
@@ -85,23 +85,23 @@ theorem coneRevLeMatrix_2 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (
     radius (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) ^ 2 ≤
       conePairing (coneRevIdealInclusion S L r N ℓ y Z s) (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) := by
   have hK : MeasurableConditionCondition n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) := nNRealCoeNonneg L hB.1
-  have hA : MeasurableConditionCondition n (L.a • artinLSeries_2 r L.b L.c) :=
+  have hA : MeasurableConditionCondition n (L.a • affineProfile r L.b L.c) :=
     UnivProductUnivToNNRealLeToNNRealTheory.measurableInProof_8 L.a (measurableCondition_13 L.measurableConditionPolynomial_2 L.hPolynomialLeN) (measurableCondition_13 L.measurableConditionPolynomial L.hPolynomialLeN)
   have hu : ∀ v, coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s = coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z (ℓ v) :=
     fun v => (coneIdentity_7 S hK (fun _ => rfl) hZImpl s).trans (coneIdentity_7 S hK (fun _ => rfl) hZImpl (ℓ v)).symm
-  have htermImpl : ∀ v ∈ N, coneInProof_3 p n (L.a • artinLSeries_2 r L.b L.c) (indicatorToNNReal_2 r L.a L.lo L.b L.c B) ≤
-      conePairing (coneRev S n (L.a • artinLSeries_2 r L.b L.c) Z (ℓ v) ⊞₂ y v) (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) := by
+  have htermImpl : ∀ v ∈ N, coneInProof_3 p n (L.a • affineProfile r L.b L.c) (indicatorToNNReal_2 r L.a L.lo L.b L.c B) ≤
+      conePairing (coneRev S n (L.a • affineProfile r L.b L.c) Z (ℓ v) ⊞₂ y v) (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) := by
     intro v hvImpl
     have h0 : conePairing (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) (y v) = 0 :=
       matrixEqZero_3 indepInProof_43 (matrixCondition_10 S hK hZImpl s) (submoduleMatrix_22 S hK hZImpl s) (hy v hvImpl)
-    have hg : conePairing (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) (coneRev S n (L.a • artinLSeries_2 r L.b L.c) Z (ℓ v)) =
-        coneInProof_3 p n (L.a • artinLSeries_2 r L.b L.c) (indicatorToNNReal_2 r L.a L.lo L.b L.c B) := by
+    have hg : conePairing (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) (coneRev S n (L.a • affineProfile r L.b L.c) Z (ℓ v)) =
+        coneInProof_3 p n (L.a • affineProfile r L.b L.c) (indicatorToNNReal_2 r L.a L.lo L.b L.c B) := by
       rw [matrixIdentity, hu v]
       exact matrixIdentity_32 S hA hK hZImpl (ℓ v)
-    have hb := matrixBound (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) (coneRev S n (L.a • artinLSeries_2 r L.b L.c) Z (ℓ v)) (y v)
+    have hb := matrixBound (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) (coneRev S n (L.a • affineProfile r L.b L.c) Z (ℓ v)) (y v)
     rw [matrixIdentity]
     linarith
-  have hsum := matrixBound_248 N (fun v => coneRev S n (L.a • artinLSeries_2 r L.b L.c) Z (ℓ v) ⊞₂ y v) (s.idealInclusion p)
+  have hsum := matrixBound_248 N (fun v => coneRev S n (L.a • affineProfile r L.b L.c) Z (ℓ v) ⊞₂ y v) (s.idealInclusion p)
     (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s)
   have hle := Finset.sum_le_sum htermImpl
   rw [Finset.sum_const, hN, nsmul_eq_mul] at hle
@@ -111,7 +111,7 @@ theorem coneRevLeMatrix_2 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (
     exact matrixIdentity_32 S hK hK hZImpl s
   have h3 := coneIdentity_87 (p := p) hA hK
   have hL : coneRevIdealInclusion S L r N ℓ y Z s =
-      fibZMod p N (fun v => coneRev S n (L.a • artinLSeries_2 r L.b L.c) Z (ℓ v) ⊞₂ y v) (s.idealInclusion p) := rfl
+      fibZMod p N (fun v => coneRev S n (L.a • affineProfile r L.b L.c) Z (ℓ v) ⊞₂ y v) (s.idealInclusion p) := rfl
   rw [hL, sqrtLog_7]
   push_cast at hle
   linarith

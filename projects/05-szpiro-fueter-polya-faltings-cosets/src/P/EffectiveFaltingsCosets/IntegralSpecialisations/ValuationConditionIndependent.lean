@@ -20,7 +20,7 @@ variable {G : ℕ → ℕ} {g : ℕ} {γ k : Type} [Fintype γ] [Field k] [CharZ
   {ρ : ι → MvPolynomial (Fin (r + 1)) k} {ω : LogForms ρ} {K : Type} [Field K] [CharZero K] [Algebra k K]
   {o : Fin (r + 1)} {ξ : Fin (r + 1) → K} {Φ : ω.DerivDerivationVolumeMinorData o ξ} {U : Finset γ} {T : Finset (Fin (r + 1))}
 
-private theorem algOfSizeDep_6 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (hΦ : Φ.GenCardCondition g c U T) {b : Fin (r + 1)}
+private theorem algOfSizeDep_6 (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (hΦ : Φ.GenCardCondition g c U T) {b : Fin (r + 1)}
     (hb : ξ b ≠ 0) (β : Fin (r + 1) → Bool) {u₀ : K} (minimalPeriodInProof : AlgOfSize (G^[2] g) (depInProof_14 c U ξ T) u₀)
     (t : Fin (r + 2)) : AlgOfSize (G^[2] g) (depInProof_14 c U ξ T) (encodeBound ξ b β u₀ t) := by
   refine Fin.cases ?_ (fun l => ?_) t
@@ -42,7 +42,7 @@ set_option maxHeartbeats 1000000 in
 theorem valuationConditionIndependent : GCondition_4 := by
   intro G G' hJImpl hT g γ k _ _ _ c r ι ρ hρ ω K _ _ _ o ξ Φ U T hΦ F _ _ z hz a b
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hL : SizeCalculus.ModelCondition G := hT.1
   obtain ⟨s, hs⟩ := hΦ.2.2.2.1
   have hlam := sumIdentity_243 s Φ.e hs
@@ -175,13 +175,13 @@ theorem valuationConditionIndependent : GCondition_4 := by
       intro q p J hq hValuationEqLtOfNotGe hq0Impl
       obtain ⟨b', β', τ, hb', hle, hunit⟩ := matrixLeadLeInl hρ Φ s c g hΦ.2.2.1 z hCNotMemAdjoin hAMembership_2 hABound_2 q _ J hq
         hValuationEqLtOfNotGe (hJA _ fun b β hb => hAlgOfSizeEqBy_27 b β p hb) w
-      have hConstantCoeffEqZero_2 : 0 < w (z.val q) := FinitePlace.pos_iff.2 hq0Impl
+      have argumentInProof_408 : 0 < w (z.val q) := FinitePlace.pos_iff.2 hq0Impl
       have hJ0Impl : matrixDet_9 Φ (fun m => encodeBound ξ b' β' (src b' β' p) (τ m)) ≠ 0 := by
         intro h
         rw [h, UnivConditionCondition.valueEqZero_2, map_zero, mul_zero] at hle
         linarith
       refine ⟨⟨(b', β', τ, p), hb', hJ0Impl⟩, b', β', fun m hm => ?_, hunit,
-        logBound_542 hConstantCoeffEqZero_2 (apply_nonneg w _) hle hK⟩
+        logBound_542 argumentInProof_408 (apply_nonneg w _) hle hK⟩
       rcases Fin.eq_zero_or_eq_succ (τ m) with h | ⟨l, h⟩
       · refine Or.inl ?_
         have hm' : w (z.val (encodeBound ξ b' β' (src b' β' p) (τ m))) ≠ 1 := hm
@@ -193,7 +193,7 @@ theorem valuationConditionIndependent : GCondition_4 := by
         simpa [encodeBound] using hm'
     by_cases hc : ∃ β, b w = some β ∧ z.val (Φ.D β.1.2 β.1.1 / β.1.1) ≠ 0
     · obtain ⟨β, hβ, hNeInProof⟩ := hc
-      obtain ⟨f, b', β', rankOneInProof, -, differentiableOnEqExp⟩ :=
+      obtain ⟨f, b', β', rankOneInProof, -, argumentInProof_397⟩ :=
         key _ (some β) _ (lamEqSucc hρ Φ (comapEqValuation s) hlam β.1.1 β.1.2) (hqA β) hNeInProof
       refine ⟨f, ?_⟩
       have hp := hFinitePlace_15 w (∃ t, w (z.val (finSumFinEquivInProof_3 f.1 t)) ≠ 1) (∃ t : Unit, w (z.val β.1.1) ≠ 1) (PbImpl w)
@@ -208,10 +208,10 @@ theorem valuationConditionIndependent : GCondition_4 := by
             by_contra h
             exact hc ⟨β, hbw, h⟩
           simp [h0]
-      obtain ⟨f, b', β', rankOneInProof, hKeySucc, differentiableOnEqExp⟩ := key 1 none Fin.succ (lamSucc hρ Φ (comapEqValuation s) hlam _)
+      obtain ⟨f, b', β', rankOneInProof, hKeySucc, argumentInProof_397⟩ := key 1 none Fin.succ (lamSucc hρ Φ (comapEqValuation s) hlam _)
         (one_mem _) (by rw [UnivConditionCondition.valuationEqOne]; exact one_ne_zero)
       refine ⟨f, ?_⟩
-      rw [UnivConditionCondition.valuationEqOne, map_one, Real.log_one] at differentiableOnEqExp
+      rw [UnivConditionCondition.valuationEqOne, map_one, Real.log_one] at argumentInProof_397
       have hp := hFinitePlace_15 w (∃ t, w (z.val (finSumFinEquivInProof_3 f.1 t)) ≠ 1) False (PbImpl w) (fun ⟨m, hm⟩ => by
         rcases rankOneInProof m hm with h | h
         · exact Or.inr (hKeySucc o h)

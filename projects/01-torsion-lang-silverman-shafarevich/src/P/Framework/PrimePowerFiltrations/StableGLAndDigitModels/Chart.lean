@@ -18,9 +18,9 @@ theorem spanUnivIdentity {n : ℕ} {E : σ → MixedSampleSpace → ZMod (p ^ n)
     (g : Matrix σ σ (ZMod (p ^ n))) (hg : IsUnit g) : spanUniv_4 W n (fun α => natDegreeNeEval (g α) E) = spanUniv_4 W n E ∧
       spanUniv_4 W n E = boxSum (Finset.range n) fun i => entropyFiltration W fun ω α => lowDigits p i (E α ω) :=
   ⟨(mapSumMapMulGt E hg).subgroupInProof_22 hE, spanUnivEqSpan hE⟩
-theorem existsSpanUnivMatrixCondition_2 {n : ℕ} {E : σ → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) {B : FamElimInrDepNilData}
+theorem existsSpanUnivMatrixCondition_2 {n : ℕ} {E : σ → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) {B : RenamedBlock}
     (hB : B.Is fun ω α => E α ω) : ∃ hyInProof_2, L2Filtration.IsOpposite (spanUniv_4 W n E) hyInProof_2 ∧ (IsPolarToInvariants (spanUniv_4 W n E) ∧ B.subringInProof_3 (spanUniv_4 W n E)) ∧
-      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.subalgebraMvPolynomial W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
+      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.InvSmulStepsMemDisjointStepClosure W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
       ∀ i < n, ∀ y, IsFixedByStabilizer (fun ω α => digitAt p i (E α ω)) y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y :=
   existsSpanUnivMatrixCondition hE hB
 theorem chartImpl {n : ℕ} {E : σ → MixedSampleSpace → ZMod (p ^ (n + 1))} (hE : IsUniformLocal fun ω α => E α ω)

@@ -116,14 +116,14 @@ theorem relFilter : RelCardCondition := by
       _ ≤ c * n := by rw [sum_const, smul_eq_mul]; exact Nat.mul_le_mul_right _ hIc
   have a₃ := card_filter_add_card_filter_not (s := Y) fun a => 8 * c * d a < n
   rw [← finrankLog_3] at a₃
-  set HasLargeHeightImpl := Y.filter fun a => ¬ 8 * c * d a < n with hasLargeHeightMvPolynomial
-  have a₄ : HasLargeHeightImpl.card * n ≤ 8 * c * (2 * PrImpl.card) :=
-    calc HasLargeHeightImpl.card * n = ∑ _a ∈ HasLargeHeightImpl, n := by rw [sum_const, smul_eq_mul]
-      _ ≤ ∑ a ∈ HasLargeHeightImpl, 8 * c * d a := sum_le_sum fun a ha => not_lt.1 (mem_filter.1 ha).2
+  set argumentInProof_145 := Y.filter fun a => ¬ 8 * c * d a < n with hasLargeHeightMvPolynomial
+  have a₄ : argumentInProof_145.card * n ≤ 8 * c * (2 * PrImpl.card) :=
+    calc argumentInProof_145.card * n = ∑ _a ∈ argumentInProof_145, n := by rw [sum_const, smul_eq_mul]
+      _ ≤ ∑ a ∈ argumentInProof_145, 8 * c * d a := sum_le_sum fun a ha => not_lt.1 (mem_filter.1 ha).2
       _ ≤ ∑ a ∈ Y, 8 * c * d a := sum_le_sum_of_subset (filter_subset _ _)
       _ = _ := by rw [← mul_sum, tot]
   calc n ^ 2 = n * n := sq n
-    _ ≤ 4 * HasLargeHeightImpl.card * n := Nat.mul_le_mul_right _ (by omega)
+    _ ≤ 4 * argumentInProof_145.card * n := Nat.mul_le_mul_right _ (by omega)
     _ ≤ 4 * (8 * c * (2 * PrImpl.card)) := by rw [mul_assoc]; exact Nat.mul_le_mul_left _ a₄
     _ = _ := by ring
 

@@ -6,8 +6,8 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ZModEvalIdentity
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroLog
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries3
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
+public import P.ResidueBoxFamilies.OrderReduction.ShearCarryBounds
 
 @[expose] public section
 
@@ -16,9 +16,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.FamilyOperations ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.FamilyOperations ArtinLSeries.ProductFamilyEstimates
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ]
 
@@ -62,7 +62,7 @@ theorem powBoundInProof_1078 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondit
   exact mul_le_mul_of_nonneg_right h2 (Real.rpow_nonneg hT0Impl.le _)
 
 theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hr : 1 ≤ r)
-    (realInProof_71 : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (realInProof_71 : (interpDenominator β r : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hM : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     {a : SubringOrderExponentTestData Φ β r → ℕ → ℝ → ℝ≥0} {realInProof_114 Q₃ Q₂ Q q₁ elimInProof_9 : ℕ} [NeZero realInProof_114] [NeZero Q₃] [NeZero Q₂] [NeZero Q]
     [NeZero q₁] [NeZero elimInProof_9]
@@ -71,23 +71,23 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (h23 : (realInProof_114 : ℝ) * sc.T ^ 10 ≤ Q₃) (hLogLePow_24 : Real.log Q₃ ≤ sc.T ^ (1 / 1000 : ℝ))
     (h12 : (q₁ : ℝ) * sc.T ^ 10 ≤ realInProof_114) (hLogLePow_25 : Real.log realInProof_114 ≤ sc.T ^ (1 / 1000 : ℝ))
     (hLogLePow_20 : Real.log Q₂ ≤ sc.T ^ (1 / 1000 : ℝ))
-    (hQMembership_3 : 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁) (hQ₂ : (Q : ℝ) * sc.T ^ 4 ≤ Q₂)
+    (hQMembership_3 : 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁) (hQ₂ : (Q : ℝ) * sc.T ^ 4 ≤ Q₂)
     (elimInProof_174 : (elimInProof_9 : ℝ) ≤ Q) (hqQ : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * elimInProof_9 ≤ Q) (v : Fin 3)
     (A : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q₂) (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)
     (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9) (hU : IsUniformLocal fun o => (A o, (B' o, Z o))) :
-    dist ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A ⊞₂
-        ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B'))
-      ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
+    dist ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A ⊞₂
+        ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B'))
+      ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
           (fun o => zMod_2 (A o) (zMod_2 (B' o) (Z o))) ⊞₂
-        ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B')) ≤
+        ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B')) ≤
       2 * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) +
         8 * toFunToLex (sc.T ^ (-3 : ℝ)) ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * Real.log realInProof_114) +
-        2 * ResidueFamilyEstimates.oneInProof sc 5 / (artinLSeriesCutOutInWeight_2 β r : ℝ) +
+        2 * ResidueFamilyEstimates.oneInProof sc 5 / (interpDenominator β r : ℝ) +
         2 * toFunToLex ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * elimInProof_9 / Q)
           ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * Real.log realInProof_114) := by
   classical
   set M : ℝ := (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) with hMdefImpl
-  set ρ : ℝ≥0 := (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) with hMaxSqrtEqMax
+  set ρ : ℝ≥0 := (interpDenominator β r : ℝ≥0) with hMaxSqrtEqMax
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
   have submoduleZMod_127 : ∀ x, Le (ResidueFamilyEstimates.zMod_29 realInProof_114 q₁) (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl (ζ x).toFamImpl (ResidueFamilyEstimates.oneInProof sc 1) := fun x =>
@@ -99,7 +99,7 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (Nat.cast_nonneg _),
       Real.sqrt_sq he1, mul_comm]
   rw [hsq] at hpi
-  have hbase : Le zMod_2 (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)
+  have hbase : Le zMod_2 (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun x => (ζ x).toFamImpl)
       (ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt M) := hpi
   set S : ℝ := M * Real.log realInProof_114 with hSdef
   have hS : ∑ _x : SubringOrderExponentTestData Φ β r, Real.log (realInProof_114 : ℝ) ≤ S := by
@@ -113,9 +113,9 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     rw [Option.some_inj] at hu
     subst hu
     fin_cases v <;> simp [onePointZMod_3]
-  have hTr : (artinLSeriesCutOutInWeight β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T := by
-    have h1 : (artinLSeriesCutOutInWeight β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) = artinLSeriesCutOutInWeight_2 β r := by
-      push_cast [artinLSeriesCutOutInWeight_2]; ring
+  have hTr : (stepCount β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T := by
+    have h1 : (stepCount β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) = interpDenominator β r := by
+      push_cast [interpDenominator]; ring
     rw [h1]
     exact realInProof_71.trans (Real.rpow_le_self_of_one_le coefficientNormInProof (by norm_num))
   have hcoordEach_2 : (1 : ℝ) ≤ sc.T ^ 4 := one_le_pow₀ coefficientNormInProof
@@ -123,16 +123,16 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
   have hElimEqCastPos : (0 : ℝ) ≤ elimInProof_9 := Nat.cast_nonneg _
   have hAevalDistinct_6 : ∀ _α : SubringOrderExponentTestData Φ β r, (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ Q₂ := fun _ =>
     (mul_le_mul_of_nonneg_right elimInProof_174 (by positivity)).trans hQ₂
-  have hq'' : ∀ _α _β : SubringOrderExponentTestData Φ β r, 3 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q₁ := by
+  have hq'' : ∀ _α _β : SubringOrderExponentTestData Φ β r, 3 ^ stepCount β r * (stepCount β r + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q₁ := by
     intro _ _
     refine le_trans ?_ hQMembership_3
-    have ltTransPolynomialIdentityLt : (3 : ℝ) ^ artinLSeriesCutOutInWeight β r ≤ 4 ^ artinLSeriesCutOutInWeight β r := pow_le_pow_left₀ (by norm_num) (by norm_num) _
-    have hr0 : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r + 1 := by positivity
-    calc 3 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4
-        = 3 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (sc.T ^ 4 * elimInProof_9) := by ring
-      _ ≤ 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (sc.T ^ 10 * elimInProof_9) := by
+    have ltTransPolynomialIdentityLt : (3 : ℝ) ^ stepCount β r ≤ 4 ^ stepCount β r := pow_le_pow_left₀ (by norm_num) (by norm_num) _
+    have hr0 : (0 : ℝ) ≤ stepCount β r + 1 := by positivity
+    calc 3 ^ stepCount β r * (stepCount β r + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4
+        = 3 ^ stepCount β r * (stepCount β r + 1) * (sc.T ^ 4 * elimInProof_9) := by ring
+      _ ≤ 4 ^ stepCount β r * (stepCount β r + 1) * (sc.T ^ 10 * elimInProof_9) := by
           gcongr
-      _ = 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * elimInProof_9 := by ring
+      _ = 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 := by ring
   have hM0Impl : 0 ≤ M := Nat.cast_nonneg _
   have hLogBound_82 : Real.log (∏ _α : SubringOrderExponentTestData Φ β r, (Q₂ : ℝ)) + Real.log (∏ _α : SubringOrderExponentTestData Φ β r, (realInProof_114 : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ) := by
@@ -142,11 +142,11 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     calc ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℕ) : ℝ) * Real.log Q₂ + ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℕ) : ℝ) * Real.log realInProof_114
         = M * (Real.log Q₂ + Real.log realInProof_114) := by rw [hMdefImpl]; ring
       _ ≤ sc.T ^ (1 / 1000 : ℝ) * (2 * sc.T ^ (1 / 1000 : ℝ)) := by
-          have hAlgebraMapNeZero : 0 ≤ Real.log Q₂ + Real.log realInProof_114 := by
+          have argumentInProof_405 : 0 ≤ Real.log Q₂ + Real.log realInProof_114 := by
             have a1 : (1 : ℝ) ≤ Q₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
             have a2 : (1 : ℝ) ≤ realInProof_114 := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
             have := Real.log_nonneg a1; have := Real.log_nonneg a2; linarith
-          exact mul_le_mul hM hl hAlgebraMapNeZero hT'
+          exact mul_le_mul hM hl argumentInProof_405 hT'
       _ ≤ sc.T ^ (1 / 100 : ℝ) := powBoundInProof_1078 hscImpl
   have hMap_3 := ShiftedCoefficientFamilies.zModEvalIdentity (Q' := fun _ => Q₂) (q' := fun _ => elimInProof_9) hscImpl (some (onePointZMod_3 v)) hvImpl
     (2 * r : ℝ≥0) hTr _ _ hActSmulIdentity_2 hmodImpl hLogBound_86 hAevalDistinct_6 hq'' hLogBound_82 hM
@@ -176,27 +176,27 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
           mul_le_mul hM (by linarith) h0 hT'
       _ ≤ sc.T ^ (1 / 100 : ℝ) := powBoundInProof_1078 hscImpl
   have hE2Impl := ShiftedCoefficientFamilies.zModGt_26 (q' := fun _ => Q₂) hscImpl (some (onePointZMod_3 v)) (2 * r : ℝ≥0) hTr
-    (FamImpl.smul ρ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (fun γ => ShiftedCoefficientFamilies.lift γ) hBox_13 hq2Impl hΓ hM
+    (FamImpl.smul ρ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (fun γ => ShiftedCoefficientFamilies.lift γ) hBox_13 hq2Impl hΓ hM
   have hd2Impl := actSmul hE2Impl (ρ⁻¹)
-  set x₂ := setoidInProof (β := β) (some (onePointZMod_3 v)) Q₂ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) with hx₂
-  set sigInProof := setoidInProof (β := β) (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl) with hxo
+  set x₂ := setoidInProof (β := β) (some (onePointZMod_3 v)) Q₂ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) with hx₂
+  set sigInProof := setoidInProof (β := β) (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl) with hxo
   set pa : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) :=
-    FamImpl.smul ρ⁻¹ (ShiftedCoefficientFamilies.famInProof_14 ((artinLSeriesCutOutInWeight β r : ℝ≥0) + (2 * r : ℝ≥0)) fun γ => ShiftedCoefficientFamilies.lift γ) with hpa
+    FamImpl.smul ρ⁻¹ (ShiftedCoefficientFamilies.famInProof_14 ((stepCount β r : ℝ≥0) + (2 * r : ℝ≥0)) fun γ => ShiftedCoefficientFamilies.lift γ) with hpa
   have hFinrankEqFinrankPos : Le zMod_2 x₂ sigInProof _ := hd1Impl
   have hAevalNeRightNeZeroOfMul : Le (fun Z γ => ShiftedCoefficientFamilies.zMod_23 Z (ShiftedCoefficientFamilies.lift γ)) x₂ pa _ := hd2Impl
   have hc1 := actInProof_6
     (actGt hFinrankEqFinrankPos (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)))
-    (comapSubmodule Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)
-  have valuationAlgebraMap_5 : CondSuccCondition (add (comapSubmodule Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)
-      (comapSubmodule Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof))
-      (add (comapSubmodule Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof)
-      (comapSubmodule Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)) 0 := by
+    (comap Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)
+  have valuationAlgebraMap_5 : CondSuccCondition (add (comap Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)
+      (comap Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof))
+      (add (comap Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof)
+      (comap Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)) 0 := by
     intro X _
     show dist (_ ⊞₂ _) (_ ⊞₂ _) ≤ 0
     rw [boxMidIdentityEq, dist_self]
   have hc2Impl := actInProof_2 (actInProof_6
     (actGt hAevalNeRightNeZeroOfMul (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)))
-    (comapSubmodule Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof)) valuationAlgebraMap_5
+    (comap Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof)) valuationAlgebraMap_5
   have hcomp := actGt_4 hc1 hc2Impl
   have logHeightLeFinrank := hcomp.2 A (fun o => (B' o, Z o)) hU
   have hlift : entropyFiltration w.A.toGaussianGeometry (fun o => ShiftedCoefficientFamilies.lift (B' o)) = entropyFiltration w.A.toGaussianGeometry B' := by
@@ -206,14 +206,14 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     simp only [ShiftedCoefficientFamilies.lift, Nat.cast_inj] at h1
     exact ZMod.val_injective _ h1
   have kInProof : (ρ : ℝ≥0) ≠ 0 := by
-    rw [hMaxSqrtEqMax]; unfold artinLSeriesCutOutInWeight_2; positivity
-  have hptImpl : (add (comapSubmodule Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof)
-      (comapSubmodule Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)).Y
+    rw [hMaxSqrtEqMax]; unfold interpDenominator; positivity
+  have hptImpl : (add (comap Prod.snd (toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)) sigInProof)
+      (comap Prod.fst (toFunInvFunMap_2 (Φ := BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)) pa)).Y
         (fun o => (B' o, Z o)) = sigInProof.Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B' := by
     show sigInProof.Y (fun o => Z o) ⊞₂ pa.Y (fun o => B' o) = _
     congr 1
-    show ρ⁻¹ • (((artinLSeriesCutOutInWeight β r : ℝ≥0) + (2 * r : ℝ≥0)) • entropyFiltration w.A.toGaussianGeometry fun o => ShiftedCoefficientFamilies.lift (B' o)) = _
-    have hsum : (artinLSeriesCutOutInWeight β r : ℝ≥0) + (2 * r : ℝ≥0) = ρ := by rw [hMaxSqrtEqMax]; push_cast [artinLSeriesCutOutInWeight_2]; ring
+    show ρ⁻¹ • (((stepCount β r : ℝ≥0) + (2 * r : ℝ≥0)) • entropyFiltration w.A.toGaussianGeometry fun o => ShiftedCoefficientFamilies.lift (B' o)) = _
+    have hsum : (stepCount β r : ℝ≥0) + (2 * r : ℝ≥0) = ρ := by rw [hMaxSqrtEqMax]; push_cast [interpDenominator]; ring
     rw [hsum, smul_smul, inv_mul_cancel₀ kInProof, one_smul, hlift]
   rw [hptImpl] at logHeightLeFinrank
   set V : MixedSampleSpace → (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) × (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9) :=
@@ -264,18 +264,18 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
           Finset.sum_le_sum fun α _ => BoxShearEstimates.InjectiveElimCondition.addBound_128 _ _ (hcoord α)
       _ = M * elimInProof_9 / Q := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
   have hSmulIdentity_13 := smulInProof ρ⁻¹ (ShiftedCoefficientFamilies.evalIdentity_53 (q' := fun _ => Q₂) (some (onePointZMod_3 v)) (2 * r : ℝ≥0)
-    (FamImpl.smul ρ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) hLogBound_86)
+    (FamImpl.smul ρ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) hLogBound_86)
   have hAevalGtElim : (0 : ℝ) < Q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Q)
   have inlInProof_57 : 0 ≤ M * elimInProof_9 / Q := by positivity
   have hτ1 : M * elimInProof_9 / Q ≤ 1 := (div_le_one hAevalGtElim).2 hqQ
   have hm := hSmulIdentity_13 X₁ X₂ hSubmoduleConditionIdentity_5 hSubmoduleConditionIdentity_6 _ inlInProof_57 hτ1 hInrGt_2
-  have hRStrictBound : ((ρ : ℝ≥0) : ℝ) = (artinLSeriesCutOutInWeight_2 β r : ℝ) := by rw [hMaxSqrtEqMax]; rfl
-  have hIdealEqPosOfNeZero : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
+  have hRStrictBound : ((ρ : ℝ≥0) : ℝ) = (interpDenominator β r : ℝ) := by rw [hMaxSqrtEqMax]; rfl
+  have hIdealEqPosOfNeZero : (0 : ℝ) < (interpDenominator β r : ℝ) := by
     have : (0 : ℝ) < ((ρ : ℝ≥0) : ℝ) := by positivity
     rwa [hRStrictBound] at this
-  have hinv : ((ρ⁻¹ : ℝ≥0) : ℝ) = (artinLSeriesCutOutInWeight_2 β r : ℝ)⁻¹ := by rw [NNReal.coe_inv, hRStrictBound]
-  have hsum : ((artinLSeriesCutOutInWeight β r : ℝ) + ((2 * (r : ℝ≥0) : ℝ≥0) : ℝ)) = (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    push_cast [artinLSeriesCutOutInWeight_2]; ring
+  have hinv : ((ρ⁻¹ : ℝ≥0) : ℝ) = (interpDenominator β r : ℝ)⁻¹ := by rw [NNReal.coe_inv, hRStrictBound]
+  have hsum : ((stepCount β r : ℝ) + ((2 * (r : ℝ≥0) : ℝ≥0) : ℝ)) = (interpDenominator β r : ℝ) := by
+    push_cast [interpDenominator]; ring
   rw [← hMdefImpl] at logHeightLeFinrank
   have hm' : dist (x₂.Y X₁) (x₂.Y X₂) ≤ 2 * toFunToLex (M * elimInProof_9 / Q) S := by
     refine hm.trans (le_of_eq ?_)
@@ -284,7 +284,7 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     ring
   have hMvPolynomialIdentity_3 : dist (x₂.Y A ⊞₂ (sigInProof.Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B'))
       (x₂.Y X₁ ⊞₂ (sigInProof.Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B')) ≤
-      2 * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt M + 8 * toFunToLex (sc.T ^ (-3 : ℝ)) S + 2 * ResidueFamilyEstimates.oneInProof sc 5 / (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
+      2 * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt M + 8 * toFunToLex (sc.T ^ (-3 : ℝ)) S + 2 * ResidueFamilyEstimates.oneInProof sc 5 / (interpDenominator β r : ℝ) := by
     refine logHeightLeFinrank.trans (le_of_eq ?_)
     rw [hinv, hRStrictBound]
     field_simp
@@ -296,4 +296,4 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (x₂.Y X₁ ⊞₂ (sigInProof.Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B')) (x₂.Y X₂ ⊞₂ (sigInProof.Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B'))
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2

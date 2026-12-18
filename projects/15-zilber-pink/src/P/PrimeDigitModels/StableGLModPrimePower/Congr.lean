@@ -13,7 +13,7 @@ namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Residue
 export _root_.ArithmeticProofFramework.ResidueGeometry.DirectionalUltralimit (distIdentity_27)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.SubfieldMassUltrafilterLowData
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.SmulBoxSpanDisjointUnionRightData
-export _root_.ArithmeticProofFramework.ResidueGeometry.SmulBoxSpanDisjointUnionRightData (existsCharZeroIsAlgClosed_2)
+export _root_.ArithmeticProofFramework.ResidueGeometry.SmulBoxSpanDisjointUnionRightData (closure)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.SmulBoxSpanDisjointUnionRightData
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -207,7 +207,7 @@ theorem onesFinsuppEq (g g' : stableGLModPow p j) (s s' : Finset ℕ)
   rw [hind s β hβ, hind s' β' hβ', sumGtIsomorphicEq, sumGtIsomorphicEq, finsuppIdentity_22, finsuppIdentity_22, leAntisymmSetoidBoundEq (arrGt e) (arrGt e.symm)]
 
 theorem isClosedInProof_3 (g : stableGLModPow p j) : SmulBoxSpanDisjointUnionRightData (subInProof_15 G g) ∧ IsClosed (subInProof_15 G g) := by
-  refine ⟨SmulBoxSpanDisjointUnionRightData.existsCharZeroIsAlgClosed_2 ⟨⟨0, ?_⟩, fun c u ⟨β, hu⟩ => ⟨_, AtTopMatrixCondition.smul h hG hu c⟩,
+  refine ⟨SmulBoxSpanDisjointUnionRightData.closure ⟨⟨0, ?_⟩, fun c u ⟨β, hu⟩ => ⟨_, AtTopMatrixCondition.smul h hG hu c⟩,
     fun u ⟨β, hu⟩ u' ⟨β', hu'⟩ => ⟨_, AtTopMatrixCondition.box h hG hu hu'⟩⟩, isClosed_closure⟩
   simpa [valueEqZero_109] using monoOffPar h hG g 0
 

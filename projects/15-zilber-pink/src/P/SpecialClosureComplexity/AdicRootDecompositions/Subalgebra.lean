@@ -28,16 +28,16 @@ theorem subalgebraInProof_167 [PureShimuraBounds.T.Sc] (hG : PureShimura.AdicInd
   have hAdjoinMembership_4 := inclInProof_2 n L K v b hok h hz hh
   obtain ⟨hIdealIdentityNotMem, -, -⟩ := hCE n L K v b hok
   have hNegMemIdentity : ∀ x ∈ V, ad L K h *ᵥ x ∈ V := fun x hx => hV h hDistLeMul x hx
-  obtain ⟨hAlgebraMapNeZero_2, hIic_7, hIic_3, hIic_5⟩ := hAdjoinMembership_4 (Set.Iic 0)
+  obtain ⟨argumentInProof_406, hIic_7, hIic_3, hIic_5⟩ := hAdjoinMembership_4 (Set.Iic 0)
   obtain ⟨hFinj, -, hFinj_2, hFrameIdentity_5⟩ := hQ 0 finjInProof
   let f : Q 0 →ₗ[K] (V ⊓ lo L h 0 : Submodule K (MatrixMvPolynomialCondition n K)) :=
-    { toFun := fun x => ⟨hAlgebraMapNeZero_2 *ᵥ x.1, vMembership_10 hNegMemIdentity hIic_7 (hFinj x.2), keySubmoduleMem L hIic_5 hz _⟩
+    { toFun := fun x => ⟨argumentInProof_406 *ᵥ x.1, vMembership_10 hNegMemIdentity hIic_7 (hFinj x.2), keySubmoduleMem L hIic_5 hz _⟩
       map_add' := fun x y => by ext1; simp [mulVec_add]
       map_smul' := fun a x => by ext1; simp [mulVec_smul] }
   have finj : Function.Injective f := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
-    have hx' : hAlgebraMapNeZero_2 *ᵥ x.1 = 0 := congrArg Subtype.val hx
+    have hx' : argumentInProof_406 *ᵥ x.1 = 0 := congrArg Subtype.val hx
     have : x.1 = 0 := zEqZero_6 L v hIic_5 hIic_3 (hp RangeStepCondition_2) hx' h0 (hle RangeStepCondition_2 (by omega))
       (fun s s0 hs => by obtain ⟨y, hy, -, hy2⟩ := hFinj_2 x.1 x.2 s s0 hs; exact ⟨y, hy, hy2⟩)
     exact Subtype.ext this
@@ -46,16 +46,16 @@ theorem subalgebraInProof_167 [PureShimuraBounds.T.Sc] (hG : PureShimura.AdicInd
       (le_antisymm (LinearMap.finrank_le_finrank_of_injective finj) hFrameIdentity_5)).1 finj
   have listHeightLog : h ∈ V ⊓ lo L h 0 := ⟨hDistLeMul, leISupOfLeLe_3 L h 0 ((iffEndMemEigenspaceIff_2 L).2 (by rw [PureShimura.L.valueEqZero_5]; simp))⟩
   obtain ⟨q0, hq0Impl⟩ := hInjectiveIffSurjectiveIdentity ⟨h, listHeightLog⟩
-  have hConstantCoeffEqZero_2 : hAlgebraMapNeZero_2 *ᵥ q0.1 = h := congrArg Subtype.val hq0Impl
+  have argumentInProof_408 : argumentInProof_406 *ᵥ q0.1 = h := congrArg Subtype.val hq0Impl
   set m := q0.1 - h with hm
   have hSupportSubsetV : m ∈ V := V.sub_mem (hFinj q0.2) hDistLeMul
   have hmpos : m ∈ lo L (-h) (-1) := by
-    have := subMembership_28 L hIic_5 hz q0.1; rw [hConstantCoeffEqZero_2] at this; simpa using this
+    have := subMembership_28 L hIic_5 hz q0.1; rw [argumentInProof_408] at this; simpa using this
   have hmb : subringInProof v (b ^ (RangeStepCondition_2 + 1) * r) m := by
     obtain ⟨s, s0, hs, hminImpl⟩ := sLeT_4 v q0.1
     obtain ⟨y, hy, -, hy2⟩ := hFinj_2 q0.1 q0.2 s s0 hs
-    have subringIdentity_57 : m = (1 - hAlgebraMapNeZero_2) *ᵥ (q0.1 - y) := by
-      rw [sub_mulVec, one_mulVec, mulVec_sub, hConstantCoeffEqZero_2, yIdentity_36 L hIic_5 hy, hm]; abel
+    have subringIdentity_57 : m = (1 - argumentInProof_406) *ᵥ (q0.1 - y) := by
+      rw [sub_mulVec, one_mulVec, mulVec_sub, argumentInProof_408, yIdentity_36 L hIic_5 hy, hm]; abel
     have hm1 : subringInProof v (b ^ RangeStepCondition_2 * (r * s)) m := by
       rw [subringIdentity_57]; exact (matrixInProof_607 v hIic_3 (hp RangeStepCondition_2)).inlIdentity hy2 (hp0 _) (mul_nonneg h0 s0)
     have hsbImpl : s ≤ b := by

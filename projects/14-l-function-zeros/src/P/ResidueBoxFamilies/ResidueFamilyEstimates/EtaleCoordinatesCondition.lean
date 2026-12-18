@@ -29,7 +29,7 @@ def TendstoNhdsCondition (sc : UltrafilterTendstoAtTopRepData) : Prop :=
 
 def oneInProof (sc : UltrafilterTendstoAtTopRepData) (k : ℕ) : ℝ := sc.T ^ (-((1 / 3 : ℝ) ^ k))
 
-def artinLSeries_4 (sc : UltrafilterTendstoAtTopRepData) : ℝ := oneInProof sc 3
+def tRpowNegInv27 (sc : UltrafilterTendstoAtTopRepData) : ℝ := oneInProof sc 3
 
 structure NeZeroSubmoduleZModData {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (ζ : NeZeroFamZModCellData w sc q a) : Prop where
   powEqFinrank : ∀ X : MixedSampleSpace → ZMod q, IsUniformLocal X → |radius (ζ.Y X) ^ 2 - rangeIoi sc.n a a| ≤ 1 / sc.T

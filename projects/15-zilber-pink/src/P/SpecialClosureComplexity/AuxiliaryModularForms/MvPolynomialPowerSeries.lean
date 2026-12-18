@@ -46,7 +46,7 @@ theorem ringHomBound (cn : BasisAevalIdentityCondition) (D : Dt) : ∃ Z : ℕ, 
   classical
   refine (oneIdentity_214 D).imp fun Z h Γ N l => ?_
   have y0Impl : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
-  obtain ⟨Q, _, r, r1, r2, addBound⟩ := effectiveFaltingsIffRoot l.1 l.2.2.1 (le_refl (D.subMembership 3))
+  obtain ⟨Q, _, r, r1, r2, addBound⟩ := exists_finite_cosetReps l.1 l.2.2.1 (le_refl (D.subMembership 3))
   refine ⟨Finset.univ.image fun q => arithmeticAction (r q) D.y₀, ?_, fun y m => ?_⟩
   · rw [Finset.card_image_of_injective _ fun q q' e => addBound q q' (by
       rw [invMulEqOneSubtypeEq (r1 q) (r1 q') y0Impl e, mul_inv_cancel]; exact one_mem _), Finset.card_univ, ← Nat.card_eq_fintype_card]
@@ -149,7 +149,7 @@ theorem auxCls (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramewo
   have vIdentity_4 : (Module.finrank ℚ k + E : ℝ) ≤ X := (le_add_of_nonneg_right p.cast_nonneg).trans hX
   have SubmonoidSubmoduleCondition : (E : ℝ) ≤ X := (le_add_of_nonneg_left (Nat.cast_nonneg _)).trans vIdentity_4
   obtain ⟨-, s₁, n₁, m₁, e₁⟩ := cls D₀ p E _ v.hp.1 iffSubringSubMembership.2.2
-  obtain ⟨Q, _, r, r1, r2, addBound⟩ := effectiveFaltingsIffRoot iffSubringSubMembership.1 (le_refl (D₀.subMembership (M ^ 3))) (le_refl (D₀.subMembership 3))
+  obtain ⟨Q, _, r, r1, r2, addBound⟩ := exists_finite_cosetReps iffSubringSubMembership.1 (le_refl (D₀.subMembership (M ^ 3))) (le_refl (D₀.subMembership 3))
   have countableAlgebraicNumbers : Fintype.card Q ≤ M ^ b := by
     haveI : NeZero (M ^ 3) := ⟨iffSubringSubMembership.1.ne'⟩
     refine (Fintype.card_le_of_injective (fun q => (r q).1.map (Int.cast : ℤ → ZMod (M ^ 3))) fun q q' o => addBound q q'
@@ -208,7 +208,7 @@ theorem auxCls (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramewo
   obtain ⟨hyInProof_2, l', fr⟩ := fb Γ N lamIdentity
   have b0Impl := (hP _).2 ⟨ι, i0, (r2 1 (one_mem _)).choose, rfl⟩
   have hLogEqLogLeLog_38 : Real.log N ≤ X := (Real.log_le_log (Nat.cast_pos.2 lamIdentity.1) (Nat.cast_le.2 (Nat.le_of_dvd lv.1 ‹_›))).trans valueEqZero_22
-  obtain ⟨K, K0, F, submoduleZMod_2, starIdentitySubEqAddNeg, signIdentity, aevalEqPolynomial, zMod_10⟩ := aux D Γ N w _ (4 * U ^ 2) s 𝔇 β h totalDegreeIffEval ⟨⟨ρ, _, z, (instIsUltrametricDistMatrix _ le_rfl).trans UY, em, logDetEqMax,
+  obtain ⟨K, K0, F, argumentInProof_439, starIdentitySubEqAddNeg, signIdentity, aevalEqPolynomial, zMod_10⟩ := aux D Γ N w _ (4 * U ^ 2) s 𝔇 β h totalDegreeIffEval ⟨⟨ρ, _, z, (instIsUltrametricDistMatrix _ le_rfl).trans UY, em, logDetEqMax,
     etaleCoordinates_3 cs UY⟩, wr, lamIdentity, by linarith, by linarith, hUnionEqMemUnion, _, Finset.mem_union_left _ b0Impl, hp _ b0Impl⟩
     (P₀.filter (· ∈ EncArrTopEncData S k y x M A)) ((Finset.filter_subset _ _).trans Finset.subset_union_left) hyInProof_2 d Z _
     (2 * (⌊mvPolynomialPowerSeries c₂ U⌋₊ + 1) + 1) 0 (fun b m => hp b (Finset.mem_filter.1 m).1)
@@ -234,7 +234,7 @@ theorem auxCls (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramewo
         refine ⟨0, (h3 _ gMemIdeal).2 _ (hSubGt_2 _ ((pb α (sub i)).1.2 _ gMemIdeal) _ ?_)⟩
         change ValuationLamCondition D F (aevalIff_2 α _) _
         rw [← inv_mul_cancel_right γ (r q), arithmeticActionIdentity, e1]
-        exact ((compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ F submoduleZMod_2 γ' c' _ ((pb α (sub i)).1.2 _ (addSubgroupMembership (r1 q) pxImpl.1)) _).2 ((congrArg _ (by ring)).mp
+        exact ((compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ F argumentInProof_439 γ' c' _ ((pb α (sub i)).1.2 _ (addSubgroupMembership (r1 q) pxImpl.1)) _).2 ((congrArg _ (by ring)).mp
           (starIdentitySubEqAddNeg _ (Finset.mem_filter.2 ⟨(hP _).2 ⟨α, sub i, q, rfl⟩, α, i, r q, r1 q, t, t', g1, g2,
             AdelicGaloisAction.expSym_2 (AdelicGaloisAction.expSym_5 AdelicGaloisAction.expSym_3 (AdelicGaloisAction.isSymmInProof ((subMembershipIff c (r1 q)).1 a))) cg, rfl⟩)))) (by
         have := logBound_20 (c := c₂) U2Impl (show (0 : ℝ) < K + K by positivity) k'.cast_nonneg w₁.cast_nonneg w₂.cast_nonneg

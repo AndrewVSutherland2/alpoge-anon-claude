@@ -114,26 +114,26 @@ theorem logBound_345 {k : Type} [Field k] [NumberField k] [Algebra k F] {d : ℕ
     factorialLog d x₀ e P ≤ (d + 1) * -Real.log (P (d.factorial : F)) +
       d * Real.log (4 * d * 4 ^ d) *
         ∑ q ∈ (Finset.range (d + 1)).filter Nat.Prime, -Real.log (P q) / Real.log q := by
-  obtain ⟨w, π, ⟨m, -, hMvPolynomialEqZero_2⟩, hπ, hEqnEqBy⟩ := he P
+  obtain ⟨w, π, ⟨m, -, argumentInProof_415⟩, hπ, hEqnEqBy⟩ := he P
   have hlt : P (d.factorial : F) < 1 := lt_of_le_of_ne (oneBound_61 P _) hP
   obtain ⟨q, hq, hNatDegreeStrictBound, realInProof_31⟩ := primeLtOne P (Nat.factorial_ne_zero d) hlt
   have hDvdFactorialIdentity : q ≤ d := hq.dvd_factorial.1 hNatDegreeStrictBound
   have hq0Impl : (q : F) ≠ 0 := Nat.cast_ne_zero.2 hq.ne_zero
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp [order] at hπ
   have complexInProof_7 : 0 < Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) := Real.log_pos (idealStrictBound w)
   have hPMembership : (e P : ℝ) * Real.log (Ideal.absNorm P.maximalIdeal.asIdeal) =
       m * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) := by
-    have h1 := logEqOrder P ((map_ne_zero (algebraMap k F)).2 hValueNeZero)
-    have h2 := logEqOrder w hValueNeZero
+    have h1 := logEqOrder P ((map_ne_zero (algebraMap k F)).2 argumentInProof_428)
+    have h2 := logEqOrder w argumentInProof_428
     rw [hEqnEqBy] at h1
     rw [hπ] at h2
     push_cast at h2
-    rw [← h1, hMvPolynomialEqZero_2, Real.log_pow, show Real.log (w π) =
+    rw [← h1, argumentInProof_415, Real.log_pow, show Real.log (w π) =
         -Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) by linarith]
     ring
-  have hqw : P (q : F) = w q ^ m := by simpa using hMvPolynomialEqZero_2 q
+  have hqw : P (q : F) = w q ^ m := by simpa using argumentInProof_415 q
   have hwq : w q < 1 := by
     by_contra hc
     push Not at hc

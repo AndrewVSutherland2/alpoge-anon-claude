@@ -101,8 +101,8 @@ theorem submoduleMatrixCore {d : ℕ} {θ : 𝓞 F} {f : ℤ[X]} {Δ : ℤ}
           _ = _ := by simp [mul_assoc]
       exact_mod_cast this
   obtain ⟨hsum, hNeInProof⟩ := sumDistinct_3 hT y l hvan
-  by_contra hAlgebraMapNeZero
-  refine hNeInProof hAlgebraMapNeZero (hrel _ (fun i => ?_) hsum)
+  by_contra argumentInProof_405
+  refine hNeInProof argumentInProof_405 (hrel _ (fun i => ?_) hsum)
   have h := sumLeLog Finset.univ (fun a : Fin d => l (i, a) • polynomialMvPolynomial_36 f θ a)
     (B := Real.log B + ((d + 1) * explicitBounds_13 d * Arithmetic.modularFormCard.logDiscr F + d))
     (by linarith [Real.log_nonneg integerInProof_17, (d.cast_nonneg : (0 : ℝ) ≤ d)]) fun a _ => by
@@ -189,7 +189,7 @@ theorem matrixNeArithmetic (d : ℕ) (μ : Type) [Fintype μ] [DecidableEq μ] :
   have hY0Impl : 0 ≤ Y := (valueNonneg_7 (y i₀)).trans (hY i₀)
   have hw1 : 1 ≤ w := Nat.one_le_iff_ne_zero.2 fun h => by simp [h] at hw; linarith
   have hLogLeR : (1 : ℝ) ≤ w := by exact_mod_cast hw1
-  have differentiableOnEqExp : 0 ≤ Real.log w := Real.log_nonneg hLogLeR
+  have argumentInProof_397 : 0 ≤ Real.log w := Real.log_nonneg hLogLeR
   set B : ℕ := ⌊Real.exp (L - C₁ * D)⌋₊
   obtain hB0 | hB1 := Nat.eq_zero_or_pos B
   ·

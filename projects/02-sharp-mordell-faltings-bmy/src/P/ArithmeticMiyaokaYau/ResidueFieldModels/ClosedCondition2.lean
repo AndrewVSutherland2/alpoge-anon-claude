@@ -20,14 +20,14 @@ theorem closedCondition_6 : ClosedCondition_15 := by
     apply hb
     rw [← hc, map_sum]
     simp [h]
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := hex
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ := hex
   obtain ⟨l, -, hl⟩ := Finset.exists_max_image Finset.univ
     (fun j => W.valuation (φ (δ (u j)))) ⟨analyticAtInProof, Finset.mem_univ _⟩
   have hNeInProof : φ (δ (u l)) ≠ 0 := by
     intro h0
     have h1 := hl analyticAtInProof (Finset.mem_univ _)
     rw [h0, map_zero] at h1
-    exact hAlgebraMapNeZero ((Valuation.zero_iff _).1 (le_antisymm h1 zero_le))
+    exact argumentInProof_405 ((Valuation.zero_iff _).1 (le_antisymm h1 zero_le))
   have infinitePlaceInProof_41 : ∀ j, φ (δ (u j)) / φ (δ (u l)) ∈ W := by
     intro j
     rw [← ValuationSubring.valuation_le_one_iff, map_div₀]

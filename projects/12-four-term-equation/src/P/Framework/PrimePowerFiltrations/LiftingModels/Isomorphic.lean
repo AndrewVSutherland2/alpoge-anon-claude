@@ -110,7 +110,7 @@ theorem Lift.distIdentity_11 (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') {L} 
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, integrableOnEqIoi, integrableOnEqIoi, ← matrixEqPow, ← matrixEqPow, ← matrixEqPow, ← matrixEqPow,
     hq.lowIdentity h hG hq hL, hq'.lowIdentity h hG hq' hL, hq.lowIdentity h hG hq' hL, matrixEqMeasure h hq.isBoundedWeight hq.isBoundedWeight hL,
     matrixEqMeasure h hq'.isBoundedWeight hq'.isBoundedWeight hL, matrixEqMeasure h hq.isBoundedWeight hq'.isBoundedWeight hL]
-theorem Lift.isomorphicImpl (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') (e : γ =ᵐ[logMeasure p] γ') {L} (hL : IsUniformLocal L) :
+theorem Lift.apply_eq_of_ae_eq (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') (e : γ =ᵐ[logMeasure p] γ') {L} (hL : IsUniformLocal L) :
     q L = q' L := by
   rw [← dist_eq_zero, hq.distIdentity_11 h hG hq' hL, ← sq_eq_zero_iff, distEqMeasure hq.isBoundedWeight hq'.isBoundedWeight hL h,
     integralEqZero_5 e]
@@ -211,7 +211,7 @@ theorem Lift.eNNRealLeMetric (hq : O.Lift ϱ γ q) {L} (hL : IsUniformLocal L) :
   have top := low _ (finsuppGeSubmoduleZMod_2 h hG 1 0).zModIff
   have neg := low _ (finsuppIdentity_8 (W := W) (1 : stableGLModPow p j) 0 ▸ (monoOffPar h hG 1 _).zModIff)
   have topInProof := (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) 0).topInProof (W := W)
-  have comapBoundZeroLeOneLe := (topInProof.sEqStep _).1 (FamElimInrDepNilData.topInProof_3 ((up.1.eqv.aevalEqU (submoduleZMod_15 d)).on is.ge))
+  have comapBoundZeroLeOneLe := (topInProof.sEqStep _).1 (RenamedBlock.topInProof_3 ((up.1.eqv.aevalEqU (submoduleZMod_15 d)).on is.ge))
   have le := topInProof.matrixNonpos (q (evenForm (column 1 0)))
   obtain ⟨m₁, m₂⟩ := O.eNNRealLeMetric h hG hq.isBoundedWeight 1 0 0
   have mG := up.2.2.2.2.1 _ (submoduleZMod_15 d)

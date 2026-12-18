@@ -177,16 +177,16 @@ private theorem injOnMinCoeff [Fintype σ] (d : ℕ) : Set.InjOn (minCoeff (σ :
     rw [hz p hp, hz q hq]
 
 
-private theorem powBoundInProof_675 (hG : ValuationCondition G) {x y : ℕ} (hxy : x ≤ y) : (x + 2) ^ (x + 2) ≤ G y :=
+private theorem powBoundInProof_675 (hG : IsGrowthFunction G) {x y : ℕ} (hxy : x ≤ y) : (x + 2) ^ (x + 2) ≤ G y :=
   ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))).trans (hG.2 y)
 
-private theorem yBound_2 (hG : ValuationCondition G) {x y : ℕ} (h : y ≤ (x + 2) ^ 2) : y ≤ G x :=
+private theorem yBound_2 (hG : IsGrowthFunction G) {x y : ℕ} (h : y ≤ (x + 2) ^ 2) : y ≤ G x :=
   h.trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans (powBoundInProof_675 hG le_rfl))
 
-private theorem xLeK (hG : ValuationCondition G) {x y a b : ℕ} (ha : a ≤ x + 2) (hb : b ≤ x + 2) (h : y ≤ a ^ b) : y ≤ G x :=
+private theorem xLeK (hG : IsGrowthFunction G) {x y a b : ℕ} (ha : a ≤ x + 2) (hb : b ≤ x + 2) (h : y ≤ a ^ b) : y ≤ G x :=
   h.trans (((Nat.pow_le_pow_left ha _).trans (Nat.pow_le_pow_right (by omega) hb)).trans (powBoundInProof_675 hG le_rfl))
 
-private theorem powBoundInProof_1616 (hG : ValuationCondition G) {n d : ℕ} (hnd : n ≤ d) : (2 ^ (d + 1) + 1) ^ ((d + 1) ^ n) ≤ G (G d) := by
+private theorem powBoundInProof_1616 (hG : IsGrowthFunction G) {n d : ℕ} (hnd : n ≤ d) : (2 ^ (d + 1) + 1) ^ ((d + 1) ^ n) ≤ G (G d) := by
   have h1 : (2 ^ (d + 1) + 1) ^ ((d + 1) ^ n) ≤ 2 ^ ((d + 2) * (d + 1) ^ n) := by
     rw [pow_mul]
     refine Nat.pow_le_pow_left ?_ _
@@ -203,7 +203,7 @@ private theorem powBoundInProof_1616 (hG : ValuationCondition G) {n d : ℕ} (hn
 
 private theorem addLePow_19 (Y : ℕ) : 3 * Y + 2 ≤ (Y + 2) ^ 2 := by nlinarith
 
-private theorem mulBoundInProof_401 (hG : ValuationCondition G) {X a b c d e : ℕ} (hX : 3 ≤ X) (ha : a ≤ X) (hb : b ≤ X) (hc : c ≤ X)
+private theorem mulBoundInProof_401 (hG : IsGrowthFunction G) {X a b c d e : ℕ} (hX : 3 ≤ X) (ha : a ≤ X) (hb : b ≤ X) (hc : c ≤ X)
     (hd : d ≤ X) (he : e ≤ X) : a * b * c * d * e ≤ G X := by
   refine xLeK hG (a := X) (b := 5) (by omega) (by omega) ?_
   have : X ^ 5 = X * X * X * X * X := by ring
@@ -236,7 +236,7 @@ end IdxSumTsubDistribTheory
 open IdxSumTsubDistribTheory
 
 variable {g M : ℕ}
-theorem mvPolynomialLeEqn {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
+theorem mvPolynomialLeEqn {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
     {s B A S : ℕ} (hP : LevelSizedElimConeData P s) (hsB : s ≤ B) (hBA : G^[7] B ≤ A) (hASImpl : G^[3] A ≤ S)
     (hgood : ArithmeticAbelianHeightsCondition_13 g M)
     (f : Fin B → MvPolynomial P.CardCarrier ℤ)
@@ -276,9 +276,9 @@ theorem mvPolynomialLeEqn {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ar
   have hIB : Fintype.card P.CardCarrier ≤ B := hIs.trans hsB
   have hCBound_2 : Fintype.card (CharZeroDerivationRankGermData g M) ≤ B :=
     (Fintype.card_le_of_injective _ Sum.inl_injective).trans hIB
-  have hitImpl : ∀ {i j : ℕ}, i ≤ j → G^[i] B ≤ G^[j] B := fun h => hG.powLeSize h le_rfl
+  have hitImpl : ∀ {i j : ℕ}, i ≤ j → G^[i] B ≤ G^[j] B := fun h => hG.iterate_mono h le_rfl
   have hMatrixBound_13 : B ≤ A := (hitImpl (Nat.zero_le 7)).trans hBA
-  have hPowEqHcast : A ≤ S := (hG.bLePow 3 A).trans hASImpl
+  have hPowEqHcast : A ≤ S := (hG.le_iterate 3 A).trans hASImpl
   have hPowIdentity_567 : G^[7] B ≤ S := hBA.trans hPowEqHcast
   obtain ⟨a₀, ha₀, hn⟩ : ∃ a₀ : ℕ, 1 ≤ a₀ ∧ ∀ F ∈ P.idealIdentity_3, (A ! ^ a₀) • F ∈ Ideal.span (Set.range f) := by
     obtain ⟨a₀, ha₀, h⟩ := oneLeIdeal P.idealIdentity_3 f (B !) hsatImpl
@@ -388,7 +388,7 @@ theorem mvPolynomialLeEqn {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ar
     refine boundedDegree ?_ h1
     have finsuppSingle_53 : B + B + B + Fintype.card (cardCarrier_2 P (chartImpl α).2.1) *
         (2 * B + Fintype.card (cardCarrier_2 P (chartImpl α).2.1)) ≤ G (G B) := by
-      refine le_trans ?_ (hG.1 (hG.valuationStrictBound_2 B).le)
+      refine le_trans ?_ (hG.1 (hG.lt_apply B).le)
       refine xLeK hG (x := B) (a := B + 2) (b := 3) (by omega) (by omega) ?_
       have h4 := Nat.mul_le_mul ht (Nat.add_le_add_left ht (2 * B))
       have h3 : B * (2 * B + B) + (B + B + B) ≤ (B + 2) ^ 3 := by nlinarith [Nat.zero_le (B ^ 3)]
@@ -403,10 +403,10 @@ theorem mvPolynomialLeEqn {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ar
   · intro α
     obtain ⟨submoduleGt_4, formHeightInProof_11⟩ := (eq.symm α).2.2.2.2.2.1
     choose efImpl hef using fun j => (hf j).2.2
-    obtain ⟨zilberPinkConjectureEqToL, hdm⟩ := matrixGtPderiv_4 (w := P.expBound)
+    obtain ⟨argumentInProof_167, hdm⟩ := matrixGtPderiv_4 (w := P.expBound)
       (fun j : cardCarrier_2 P (chartImpl α).2.1 => (j : P.CardCarrier)) (fun i => f ((eq.symm α).1.2.1 i))
       (fun i => efImpl ((eq.symm α).1.2.1 i)) fun i => hef _
-    refine ⟨0 + (4 ^ g + (g + 2) + arithmeticAbelianHeights_2 g + zilberPinkConjectureEqToL + submoduleGt_4), ?_⟩
+    refine ⟨0 + (4 ^ g + (g + 2) + arithmeticAbelianHeights_2 g + argumentInProof_167 + submoduleGt_4), ?_⟩
     rw [hΔ]
     exact (isWeightedHomogeneous_C _ _).mul ((((etaleInProof_15 _).mul (isHomogeneousTotalDegree_4 _)).mul (etaleInProof_14 _)).mul hdm |>.mul formHeightInProof_11)
   · intro α

@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 
 noncomputable section
 
@@ -167,7 +167,7 @@ private lemma cexpLeExp_2 (τ : Matrix (Fin g) (Fin g) ℂ) {lam R : ℝ}
         rw [← Real.exp_add]
         ring_nf
 
-public theorem lamLamBound_2 : MatrixSiegelCondition_136 := by
+public theorem lamLamBound_2 : ThetaDifferentiable := by
   intro g M τ hτ c
   obtain ⟨lam, hlam, hq⟩ := lamBound_15 _ hτ.2
   let shift : Fin g → ℝ := fun j => ((c.2 j : ℕ) : ℝ) / M
@@ -197,7 +197,7 @@ public theorem lamLamBound_2 : MatrixSiegelCondition_136 := by
       _ ≤ ‖z₀‖ + ‖x - z₀‖ := norm_le_norm_add_norm_sub' x z₀
       _ ≤ R := by rw [hSubmoduleConditionEqMaxSubmodule]; linarith
   have hz₀ : z₀ ∈ Metric.ball z₀ 1 := Metric.mem_ball_self one_pos
-  have rEqZero : Summable fun n => cexpInProof_5 τ (idx n) shift z₀ := by
+  have argumentInProof_438 : Summable fun n => cexpInProof_5 τ (idx n) shift z₀ := by
     have hC : 2 * π * R ≤ 2 * π * R + 1 := by linarith
     have hnorm : Summable fun n => ‖cexpInProof_5 τ (idx n) shift z₀‖ :=
       hprodImpl.of_nonneg_of_le (fun n => norm_nonneg _)
@@ -206,7 +206,7 @@ public theorem lamLamBound_2 : MatrixSiegelCondition_136 := by
   exact (hasFDerivAt_tsum_of_isPreconnected (hprodImpl.mul_left (2 * π)) Metric.isOpen_ball
     (convex_ball z₀ 1).isPreconnected
     (fun n x _ => hasFDerivAtGt τ (idx n) shift x)
-    (fun n x hx => cexpLeExp_2 τ hq _ _ x (hball x hx)) hz₀ rEqZero
+    (fun n x hx => cexpLeExp_2 τ hq _ _ x (hball x hx)) hz₀ argumentInProof_438
     hz₀).differentiableAt
 
 end Arithmetic.AbelianHeights

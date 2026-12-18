@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AlgebraicDependenceBounds.IsWeightedHomogeneousIsWeightedHomogeneousMonomial
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.EvalAlongWeightedLine
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.AutIsUnitIffAnd
 
 set_option autoImplicit false
@@ -96,24 +96,24 @@ theorem sumIdentity_56 {Y Q : Type} (a : Y → Q → ℂ) (b : ℕ) (hb : ∀ r 
 variable {A σ : Type} (Y : Set A) (w : σ → ℕ) (u : A → σ → ℂ)
 def addSubgroupLam : Set (σ → ℂ) := {v | ∃ y ∈ Y, ∃ l : ℂ, v = fun o => l ^ w o * u y o}
 def ZcImpl : Set (σ → ℂ) := {v | ∀ P, (∀ x ∈ addSubgroupLam Y w u, eval x P = 0) → eval v P = 0}
-def subringPadicAlgCl : Type := (coneImpl Y w u).range
-instance : CommRing (subringPadicAlgCl Y w u) := inferInstanceAs (CommRing (coneImpl Y w u).range)
-instance : Algebra ℂ (subringPadicAlgCl Y w u) := inferInstanceAs (Algebra ℂ (coneImpl Y w u).range)
-def polynomialMvPolynomial_6 : MvPolynomial σ ℂ →ₐ[ℂ] subringPadicAlgCl Y w u := (coneImpl Y w u).rangeRestrict
+def subringPadicAlgCl : Type := (evalAlongWeightedLine Y w u).range
+instance : CommRing (subringPadicAlgCl Y w u) := inferInstanceAs (CommRing (evalAlongWeightedLine Y w u).range)
+instance : Algebra ℂ (subringPadicAlgCl Y w u) := inferInstanceAs (Algebra ℂ (evalAlongWeightedLine Y w u).range)
+def polynomialMvPolynomial_6 : MvPolynomial σ ℂ →ₐ[ℂ] subringPadicAlgCl Y w u := (evalAlongWeightedLine Y w u).rangeRestrict
 variable {Y w u}
-theorem logHeightFinrank_5 {P : MvPolynomial σ ℂ} : polynomialMvPolynomial_6 Y w u P = 0 ↔ coneImpl Y w u P = 0 := by
+theorem logHeightFinrank_5 {P : MvPolynomial σ ℂ} : polynomialMvPolynomial_6 Y w u P = 0 ↔ evalAlongWeightedLine Y w u P = 0 := by
   exact ⟨congrArg Subtype.val, fun h => Subtype.ext h⟩
 theorem surjectiveInProof_7 : Function.Surjective (polynomialMvPolynomial_6 Y w u) := by
-  exact (coneImpl Y w u).rangeRestrict_surjective
+  exact (evalAlongWeightedLine Y w u).rangeRestrict_surjective
 theorem isDomainInProof (h : MvPolynomialEvalCondition_6 Y w u) (hY : Y.Nonempty) : IsDomain (subringPadicAlgCl Y w u) := by
   exact LtPowSelfAddOneLeExpTheory.mvPolynomialEqAdjoin h hY
 attribute [irreducible] polynomialMvPolynomial_6 subringPadicAlgCl
 theorem evalIff_5 {P : MvPolynomial σ ℂ} : polynomialMvPolynomial_6 Y w u P = 0 ↔ ∀ x ∈ addSubgroupLam Y w u, eval x P = 0 := by
-  have h : ∀ (y : Y) l, (coneImpl Y w u P y).eval l = eval (fun o => l ^ w o * u y o) P := fun y l => by
+  have h : ∀ (y : Y) l, (evalAlongWeightedLine Y w u P y).eval l = eval (fun o => l ^ w o * u y o) P := fun y l => by
     induction P using MvPolynomial.induction_on with
-    | C r => simp [coneImpl]
+    | C r => simp [evalAlongWeightedLine]
     | add p q hp hq => simp only [map_add, Pi.add_apply, Polynomial.eval_add, hp, hq]
-    | mul_X p o hp => rw [map_mul, map_mul, Pi.mul_apply, Polynomial.eval_mul, hp, coneImpl, aeval_X, eval_X,
+    | mul_X p o hp => rw [map_mul, map_mul, Pi.mul_apply, Polynomial.eval_mul, hp, evalAlongWeightedLine, aeval_X, eval_X,
         Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C]
   refine ⟨fun h0 => ?_, fun h0 => logHeightFinrank_5.2 (funext fun y => Polynomial.funext fun l => (h y l).trans
     ((h0 _ ⟨y, y.2, l, rfl⟩).trans Polynomial.eval_zero.symm))⟩
@@ -188,7 +188,7 @@ theorem aevalEquivEqMinpoly {e Δ : ℕ} [IsDomain (subringPadicAlgCl Y w u)] (h
   have natDegreeBound : ∀ F, polynomialMvPolynomial_6 Y w u (aeval g F) = 0 ↔ H ∣ F := fun F => by
     rw [← maxLeMaxRightMap, comp_aeval_apply]
     exact Eq.congr_left (congrArg (fun x => aeval x F) (funext fun o => by cases o <;> rfl))
-  obtain ⟨F, pairIdentity, -, f1, f2⟩ := countImpl hd k g hg
+  obtain ⟨F, pairIdentity, -, f1, f2⟩ := exists_weightedHomogeneous_relation hd k g hg
   refine ⟨hs, _, (Polynomial.natDegree_le_of_dvd (map_dvd (optionEquivLeft ℂ _) ((natDegreeBound F).1 (logHeightFinrank_5.2 f2)))
     ((map_ne_zero_iff _ (optionEquivLeft ℂ _).injective).2 pairIdentity)).trans ((natDegree_optionEquivLeft ℂ F).le.trans f1), H,
     ⟨prodEqMul, ?_, rfl, m1⟩, natDegreeBound⟩
@@ -275,7 +275,7 @@ theorem comp {π : Type} [Fintype π] {g : π → MvPolynomial σ ℂ} {d : π �
   have h1 : polynomialMvPolynomial_6 Y w u (∑ p, a p * g p) = polynomialMvPolynomial_6 Y w u P := by
     rw [← hc, map_sum]
     exact Finset.sum_congr rfl fun p _ => by rw [map_mul, ha]
-  have h2 : (coneImpl Y w u (∑ p, a p * g p) ⟨y, hy⟩).coeff N = (coneImpl Y w u P ⟨y, hy⟩).coeff N := by
+  have h2 : (evalAlongWeightedLine Y w u (∑ p, a p * g p) ⟨y, hy⟩).coeff N = (evalAlongWeightedLine Y w u P ⟨y, hy⟩).coeff N := by
     rw [← sub_eq_zero, ← map_sub, logHeightFinrank_5, map_sub, sub_eq_zero] at h1
     rw [h1]
   rw [aevalEqPolynomial_4 Y w u hP, Polynomial.coeff_mul_C, Polynomial.coeff_X_pow_self, one_mul, map_sum, Finset.sum_apply,

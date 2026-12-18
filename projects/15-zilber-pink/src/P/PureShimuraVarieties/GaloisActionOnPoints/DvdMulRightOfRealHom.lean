@@ -8,7 +8,7 @@ open Matrix Complex Filter Topology PureShimura.GaloisActionOnPoints.Ab
 open AutomorphicForms (adjoinEqA)
 open AutomorphicForms.P (arithmeticActionMembership arithmeticActionIdentity)
 open MonodromyFramework.AlgImpl (canonicalHeightsMulNonneg)
-variable {D : Dt} {K : HasDerivAtCondition D} (H : filterInProof_5) (lv : F.CanonicalHeightsImpl) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (bs : BSImpl) {k w r N M : ℕ} {x y : MatrixMvPolynomialCondition D.n ℝ} {c d : numberFieldHeight D}
+variable {D : Dt} {K : HasDerivAtCondition D} (H : filterInProof_5) (lv : F.MemCongruenceSubgroupIff) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (bs : BSImpl) {k w r N M : ℕ} {x y : MatrixMvPolynomialCondition D.n ℝ} {c d : numberFieldHeight D}
   {β γ : memPts D.n} {e : FlipCondition D.n ℝ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {a a' g : FlipCondition D.n ℚ} {f f' : DerivationMatrixCondition D}
 
 theorem subMembershipLePow (v : M ∣ N) : D.subMembership N ≤ D.subMembership M :=
@@ -32,7 +32,7 @@ theorem inj (subIdentity_4 : SubmoduleSpanCondition_4 D e) (q : SubsemiringDepSu
   have submoduleEqM : u = isAdicCompleteIdeal (a *ᵥ Pi.single j 1 - a' *ᵥ Pi.single j 1) := by
     rw [hu, L.matrixIdentity_8, L.matrixIdentity_8]
     exact funext fun _ => (Rat.cast_sub _ _).symm
-  have key : ∀ b, SubsemiringDepSubringCondition D b → ∀ v, (matrixInProof_4 b *ᵥ v) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ u = v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ u := fun b p v => by
+  have key : ∀ b, SubsemiringDepSubringCondition D b → ∀ v, (matrixInProof_4 b *ᵥ v) ⬝ᵥ killingMatrix D.L ℝ *ᵥ u = v ⬝ᵥ killingMatrix D.L ℝ *ᵥ u := fun b p v => by
     have : matrixInProof_4 b *ᵥ u = u := by rw [submoduleEqM, L.matrixIdentity_8, p.2 _ (submoduleEqM ▸ z)]
     conv_rhs => rw [← L.MvPolynomialIsHomogeneousCondition.isKillingDistinct (GaloisActionOnPoints.K.comapIdentity_6 p.1).1.2 (GaloisActionOnPoints.K.matrixEqOne_35 p.1), ← mulVec_mulVec, this, ← mulVec_mulVec,
       dotProduct_mulVec, vecMul_transpose]

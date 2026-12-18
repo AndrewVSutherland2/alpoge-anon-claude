@@ -182,7 +182,7 @@ theorem dimDistinct_3 (hdegImpl : IntermediateFieldAdjoinCondition_9) {q : ℕ} 
       _ = (cW ^ (m + 1)) ^ e := by rw [← pow_mul, mul_comm]
       _ < (2 ^ (K + 1)) ^ e := Nat.pow_lt_pow_left hK he0
       _ = 2 ^ (e * (K + 1)) := by rw [← pow_mul, mul_comm]
-  obtain ⟨φ, hConstantCoeffEqZero, hOneIdentity_17, hEqInProof_44, hφw⟩ := pNeNatDegree_7 s B hB hValuationSubringEqBy_3 K e hcardB
+  obtain ⟨φ, argumentInProof_407, hOneIdentity_17, hEqInProof_44, hφw⟩ := pNeNatDegree_7 s B hB hValuationSubringEqBy_3 K e hcardB
   set t₀ := g valuationSubringInProof_3
   have ht₀ : Polynomial.aeval π φ t₀ = 0 := by rw [polynomialIdentity_51 s π g hg, hφw, map_zero]
   have hPowEqMapNsmul : l ^ k • t₀ = g w₀ := by rw [← map_nsmul, hwk]
@@ -217,7 +217,7 @@ theorem dimDistinct_3 (hdegImpl : IntermediateFieldAdjoinCondition_9) {q : ℕ} 
     rfl
   have hgood : MvPolynomialTotalDegreeCondition_24 c ⇑(Polynomial.aeval π φ).toAddMonoidHom (CK * M ^ e) := hCK e φ hOneIdentity_17 hEqInProof_44
   have hle := hC (CK * M ^ e) (Polynomial.aeval π φ).toAddMonoidHom (Nat.mul_pos hNatDegree_4 (pow_pos hM0Impl _)) hgood
-    (by rw [hrange]; exact hcon φ hConstantCoeffEqZero) Θ
+    (by rw [hrange]; exact hcon φ argumentInProof_407) Θ
     (by
       intro t ht
       obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 ht

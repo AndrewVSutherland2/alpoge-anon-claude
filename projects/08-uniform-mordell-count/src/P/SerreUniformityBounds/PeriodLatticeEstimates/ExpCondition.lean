@@ -77,7 +77,7 @@ private lemma logBound_6 {T : ℕ} {l : ℝ} (hl : 0 < l) :
 
 theorem expCondition_7 : ExpCondition_28 := by
   intro p N T l w _ hl hw hwl hplImpl hT _ hNLeP hadmImpl
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hl1Impl : 1 ≤ l := by linarith
   have coefficientNormInProof : (1 : ℝ) ≤ T := le_trans (one_le_pow₀ hl1Impl) hT
   have hT0Impl : (0 : ℝ) ≤ T := Nat.cast_nonneg T
@@ -88,7 +88,7 @@ theorem expCondition_7 : ExpCondition_28 := by
   have hA0Impl : 0 ≤ 5 * modelInProof_9 p N T l w / exp (-(3 * l ^ 2 * T)) := by
     unfold modelInProof_9; positivity
   have hA := expBound_190 hl hw hwl hplImpl hNLeP hT
-  have hE := logBound_6 (T := T) hAlgebraMapNeZero
+  have hE := logBound_6 (T := T) argumentInProof_405
   have hu : l ^ 2 * (T / l ^ 5) * 10 ^ 24 ≤ T := by
     have h3 : (10 : ℝ) ^ 24 ≤ l ^ 3 := by
       calc (10 : ℝ) ^ 24 = (10 ^ 8) ^ 3 := by norm_num

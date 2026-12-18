@@ -38,65 +38,65 @@ theorem valueEqZero_12 (h : n ⊞₂ n' = 0) (a : ℝ≥0) : a • n ⊞₂ a �
 theorem matrixNonpos_2 (h : n ⊞₂ n' = 0) (z : X) : conePairing z n + conePairing z n' ≤ 0 := by
   simpa [h] using RadialMetricAction.matrixBound z n n'
 
-theorem IdealIndRenameBindData.symm (h : IdealIndRenameBindData n n' z) : IdealIndRenameBindData n' n z := (add_comm _ _).trans h
+theorem ConePairingsCancelAt.symm (h : ConePairingsCancelAt n n' z) : ConePairingsCancelAt n' n z := (add_comm _ _).trans h
 
-theorem evalIff_2 (n n' : X) : IdealIndRenameBindData n n' 0 := by simp [IdealIndRenameBindData]
+theorem evalIff_2 (n n' : X) : ConePairingsCancelAt n n' 0 := by simp [ConePairingsCancelAt]
 
-theorem matrixIdentitySmul (h : n ⊞₂ n' = 0) : IdealIndRenameBindData n n' n := by
-  simp [IdealIndRenameBindData, matrixEqPow, (matrixIdentity_21 h).2.1]
+theorem matrixIdentitySmul (h : n ⊞₂ n' = 0) : ConePairingsCancelAt n n' n := by
+  simp [ConePairingsCancelAt, matrixEqPow, (matrixIdentity_21 h).2.1]
 
-theorem IdealIndRenameBindData.smul (hz : IdealIndRenameBindData n n' z) (a : ℝ≥0) : IdealIndRenameBindData n n' (a • z) := by
-  simp_all [IdealIndRenameBindData, matrixIdentity_4, ← mul_add]
+theorem ConePairingsCancelAt.smul (hz : ConePairingsCancelAt n n' z) (a : ℝ≥0) : ConePairingsCancelAt n n' (a • z) := by
+  simp_all [ConePairingsCancelAt, matrixIdentity_4, ← mul_add]
 
-theorem IdealIndRenameBindData.stepCondition (hz : IdealIndRenameBindData n n' z) (a : ℝ≥0) : IdealIndRenameBindData (a • n) (a • n') z := by
-  simp_all [IdealIndRenameBindData, matrixIdentity_2, ← mul_add]
+theorem ConePairingsCancelAt.stepCondition (hz : ConePairingsCancelAt n n' z) (a : ℝ≥0) : ConePairingsCancelAt (a • n) (a • n') z := by
+  simp_all [ConePairingsCancelAt, matrixIdentity_2, ← mul_add]
 
-theorem IdealIndRenameBindData.box (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (hy : IdealIndRenameBindData n n' y) : IdealIndRenameBindData n n' (x ⊞₂ y) := by
-  unfold IdealIndRenameBindData at *
+theorem ConePairingsCancelAt.box (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (hy : ConePairingsCancelAt n n' y) : ConePairingsCancelAt n n' (x ⊞₂ y) := by
+  unfold ConePairingsCancelAt at *
   linarith [matrixBound_284 n x y, matrixBound_284 n' x y, matrixNonpos_2 h (x ⊞₂ y)]
 
-theorem isClosedInProof_6 (n n' : X) : IsClosed {z | IdealIndRenameBindData n n' z} :=
+theorem isClosedInProof_6 (n n' : X) : IsClosed {z | ConePairingsCancelAt n n' z} :=
   isClosed_eq ((continuousGtMatrix.comp (.prodMk_left n)).add (continuousGtMatrix.comp (.prodMk_left n')))
     continuous_const
 
-theorem isClosedProjIdentity (h : n ⊞₂ n' = 0) : IsCompleteCAT0.IsClosedConvexNonempty {z | IdealIndRenameBindData n n' z} :=
+theorem isClosedProjIdentity (h : n ⊞₂ n' = 0) : IsCompleteCAT0.IsClosedConvexNonempty {z | ConePairingsCancelAt n n' z} :=
   ⟨isClosedInProof_6 n n',
-    projIdentity_7 (fun a _ hz => IdealIndRenameBindData.smul hz a) (fun _ hx _ hy => IdealIndRenameBindData.box h hx hy),
+    projIdentity_7 (fun a _ hz => ConePairingsCancelAt.smul hz a) (fun _ hx _ hy => ConePairingsCancelAt.box h hx hy),
     ⟨0, evalIff_2 n n'⟩⟩
 
-theorem IdealIndRenameBindData.matrixIdentity_15 (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (hy : IdealIndRenameBindData n n' y) :
+theorem ConePairingsCancelAt.matrixIdentity_15 (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (hy : ConePairingsCancelAt n n' y) :
     conePairing n (x ⊞₂ y) = conePairing n x + conePairing n y := by
   have hSubNeSubNeZero_7 := hx.box h hy
-  unfold IdealIndRenameBindData at *
+  unfold ConePairingsCancelAt at *
   rw [matrixIdentity n (x ⊞₂ y), matrixIdentity n x, matrixIdentity n y]
   linarith [matrixBound_284 n x y, matrixBound_284 n' x y]
 
-theorem IdealIndRenameBindData.equivEqZero (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) : x ⊞₂ n ⊞₂ n' = x := by
+theorem ConePairingsCancelAt.equivEqZero (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) : x ⊞₂ n ⊞₂ n' = x := by
   have h' : n' ⊞₂ n = 0 := boxMidIdentityEq n n' ▸ h
   obtain ⟨sqrtLog_7, hnn, -⟩ := matrixIdentity_21 h
-  have e := IdealIndRenameBindData.matrixIdentity_15 h' hx.symm (matrixIdentitySmul h).symm
-  unfold IdealIndRenameBindData at hx
+  have e := ConePairingsCancelAt.matrixIdentity_15 h' hx.symm (matrixIdentitySmul h).symm
+  unfold ConePairingsCancelAt at hx
   have sq : radius (x ⊞₂ n ⊞₂ n') ^ 2 = radius x ^ 2 := by
     rw [powEqMatrix, powEqMatrix, sqrtLog_7]; linarith [matrixIdentity (x ⊞₂ n) n', matrixIdentity n' x, matrixIdentity n' n]
   refine (wIdentity (powLeftInjValueNonnegEq sq).ge ?_).symm
   rw [sq]; linarith [RadialMetricAction.matrixBound x x n, matrixEqPow x]
 
-theorem IdealIndRenameBindData.matrixBound (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (hz : IdealIndRenameBindData n n' z) :
+theorem ConePairingsCancelAt.matrixBound (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (hz : ConePairingsCancelAt n n' z) :
     conePairing z (x ⊞₂ n) = conePairing z x + conePairing z n := by
   have c := RadialMetricAction.matrixBound z (x ⊞₂ n) n'
   rw [hx.equivEqZero h] at c
-  unfold IdealIndRenameBindData at hz
+  unfold ConePairingsCancelAt at hz
   linarith [RadialMetricAction.matrixBound z x n]
 
-theorem IdealIndRenameBindData.distBound (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (hy : IdealIndRenameBindData n n' y) :
+theorem ConePairingsCancelAt.distBound (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (hy : ConePairingsCancelAt n n' y) :
     dist (x ⊞₂ n) (y ⊞₂ n) = dist x y := by
   refine le_antisymm (by simpa using RadialMetricAction.distBound x n y n) ?_
   simpa [hx.equivEqZero h, hy.equivEqZero h] using RadialMetricAction.distBound (x ⊞₂ n) n' (y ⊞₂ n) n'
 
-theorem IdealIndRenameBindData.elimInProof (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (hy : IdealIndRenameBindData n n' y) :
+theorem ConePairingsCancelAt.elimInProof (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (hy : ConePairingsCancelAt n n' y) :
     x ⊞₂ y ⊞₂ n = x ⊞₂ (y ⊞₂ n) := by
-  have e1 := IdealIndRenameBindData.matrixIdentity_15 h hx hy
-  have e2 := IdealIndRenameBindData.matrixBound h hy hx
+  have e1 := ConePairingsCancelAt.matrixIdentity_15 h hx hy
+  have e2 := ConePairingsCancelAt.matrixBound h hy hx
   have := powEqMatrix (x ⊞₂ y) n
   have := powEqMatrix x y
   have := matrixIdentity (x ⊞₂ y) n
@@ -111,36 +111,36 @@ theorem IdealIndRenameBindData.elimInProof (h : n ⊞₂ n' = 0) (hx : IdealIndR
     matrixIdentity (y ⊞₂ n) x, matrixIdentity (y ⊞₂ n) y, RadialMetricAction.matrixBound y y n, matrixEqPow y,
     matrixIdentity (y ⊞₂ n) n, RadialMetricAction.matrixBound n y n, matrixEqPow n]
 
-theorem IdealIndRenameBindData.addIdentity_25 (h : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (a b : ℝ≥0) :
+theorem ConePairingsCancelAt.addIdentity_25 (h : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (a b : ℝ≥0) :
     x ⊞₂ a • n ⊞₂ b • n = x ⊞₂ (a + b) • n ∧ x ⊞₂ (a + b) • n ⊞₂ b • n' = x ⊞₂ a • n := by
   have hb := valueEqZero_12 h b
-  have hxb : IdealIndRenameBindData (b • n) (b • n') x := hx.stepCondition b
-  have hab : IdealIndRenameBindData (b • n) (b • n') (a • n) := ((matrixIdentitySmul h).smul a).stepCondition b
+  have hxb : ConePairingsCancelAt (b • n) (b • n') x := hx.stepCondition b
+  have hab : ConePairingsCancelAt (b • n) (b • n') (a • n) := ((matrixIdentitySmul h).smul a).stepCondition b
   have first : x ⊞₂ a • n ⊞₂ b • n = x ⊞₂ (a + b) • n := by
     rw [hxb.elimInProof hb hab, addIdentity_5]
   exact ⟨first, first ▸ (hxb.box hb hab).equivEqZero hb⟩
 
-theorem matrixIdentityHnEq {m m' : X} (h : n ⊞₂ n' = 0) (hm : m ⊞₂ m' = 0) (h₁ : IdealIndRenameBindData n n' m)
-    (h₂ : IdealIndRenameBindData n n' m') :
-    (m ⊞₂ n) ⊞₂ (m' ⊞₂ n') = 0 ∧ ∀ z, IdealIndRenameBindData n n' z → IdealIndRenameBindData m m' z → IdealIndRenameBindData (m ⊞₂ n) (m' ⊞₂ n') z := by
+theorem matrixIdentityHnEq {m m' : X} (h : n ⊞₂ n' = 0) (hm : m ⊞₂ m' = 0) (h₁ : ConePairingsCancelAt n n' m)
+    (h₂ : ConePairingsCancelAt n n' m') :
+    (m ⊞₂ n) ⊞₂ (m' ⊞₂ n') = 0 ∧ ∀ z, ConePairingsCancelAt n n' z → ConePairingsCancelAt m m' z → ConePairingsCancelAt (m ⊞₂ n) (m' ⊞₂ n') z := by
   have h' : n' ⊞₂ n = 0 := boxMidIdentityEq n n' ▸ h
   have hn := matrixIdentitySmul h
   obtain ⟨nn, starNeZero, -⟩ := matrixIdentity_21 h
   obtain ⟨mm, hMatrixIdentity_254, -⟩ := matrixIdentity_21 hm
-  have k : conePairing n m + conePairing n m' = 0 := by rw [← IdealIndRenameBindData.matrixIdentity_15 h h₁ h₂, hm, matrixEqZero]
+  have k : conePairing n m + conePairing n m' = 0 := by rw [← ConePairingsCancelAt.matrixIdentity_15 h h₁ h₂, hm, matrixEqZero]
   have e₁ : conePairing m n + conePairing m n' = 0 := h₁
   have e₂ : conePairing m' n + conePairing m' n' = 0 := h₂
   have sq : radius (m' ⊞₂ n') ^ 2 = radius (m ⊞₂ n) ^ 2 := by
     rw [powEqMatrix, powEqMatrix, nn, mm]; linarith [matrixIdentity m' n, matrixIdentity n m]
-  have f1 := IdealIndRenameBindData.matrixBound h h₁ h₂
-  have f2 := IdealIndRenameBindData.matrixBound h' h₂.symm (h₁.box h hn).symm
-  have f3Impl := IdealIndRenameBindData.matrixIdentity_15 h' h₁.symm hn.symm
+  have f1 := ConePairingsCancelAt.matrixBound h h₁ h₂
+  have f2 := ConePairingsCancelAt.matrixBound h' h₂.symm (h₁.box h hn).symm
+  have f3Impl := ConePairingsCancelAt.matrixIdentity_15 h' h₁.symm hn.symm
   refine ⟨valueEqZero_68 (powLeftInjValueNonnegEq sq) ?_, ?_⟩
   · linarith [powEqMatrix m n, matrixIdentity (m ⊞₂ n) m', matrixIdentity (m ⊞₂ n) n', matrixIdentity m' m,
       matrixIdentity n' n, matrixIdentity n' m, matrixIdentity n m, matrixIdentity n m']
   · intro z hz hz'
-    rw [IdealIndRenameBindData, IdealIndRenameBindData.matrixBound h h₁ hz, IdealIndRenameBindData.matrixBound h' h₂.symm hz.symm]
-    unfold IdealIndRenameBindData at hz hz'
+    rw [ConePairingsCancelAt, ConePairingsCancelAt.matrixBound h h₁ hz, ConePairingsCancelAt.matrixBound h' h₂.symm hz.symm]
+    unfold ConePairingsCancelAt at hz hz'
     linarith
 end RadialMetricAction
 

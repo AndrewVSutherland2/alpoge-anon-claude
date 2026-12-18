@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -31,7 +31,7 @@ def ackMembership : NumberFieldToFunIdealModulusData K where
 
 end NumberFieldToFunIdealModulusData
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 noncomputable def heightOneSpectrumIcc_2 (K : Type*) [Field K] [NumberField K] (n : ℕ) : ℝ :=
   ∑ᶠ v : HeightOneSpectrum (𝓞 K), ∑ k ∈ Finset.Icc 1 n,
@@ -53,6 +53,6 @@ theorem mvPolynomialEqDiscr {s : ℂ} (hs : 1 < s.re) : mvPolynomialInProof_38 h
       Gammaℂ s ^ nrComplexPlaces K * dedekindZeta K s :=
   (hFE K).choose_spec.2.2 s hs
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
-end DeductionImpl
+end ClassFieldTheory

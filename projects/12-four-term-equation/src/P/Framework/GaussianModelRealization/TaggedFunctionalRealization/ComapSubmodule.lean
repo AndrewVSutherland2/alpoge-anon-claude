@@ -35,7 +35,7 @@ theorem relEqElim (a : ι → C) (b : κ → R) (b' : κ' → R) (q : Matrix ν 
       r.N (Sum.elim b b') a (fromRows p p' * q) := by
   rw [← ρ.rel_eq, ← ρ.rel_eq, Sum.comp_elim, matrixIdentity_195, relIdentity_61]
 
-theorem lowComapSubmodule (b₀ : infinitePlaceInProof → R) (m : Matrix μ ν ℚ) :
+theorem lowComap (b₀ : infinitePlaceInProof → R) (m : Matrix μ ν ℚ) :
     ((ρ.low b₀).pow μ).comap m = mvPolynomialIffEval (m.submatrix Prod.fst id) (ρ.K ∘ b₀ ∘ (Prod.snd : μ × infinitePlaceInProof → infinitePlaceInProof)) :=
   univInf m _
 end one
@@ -56,7 +56,7 @@ theorem SubMatrixRelEqCases.directSumSubmodules {X : ρ.Sub ν} {X' : ρ'.Sub ν
     (h' : SubMatrixRelEqCases ρ ρ' Y Y') : SubMatrixRelEqCases ρ ρ' (X.directSum Y) (X'.directSum Y') := by
   obtain ⟨a, b, q, p⟩ := h
   obtain ⟨a', b', q', p'⟩ := h'
-  simpa only [Sum.comp_elim, fromBlocksEqDirectSumSubmodules, fromBlocksEqDirectSumSubmodules_3, directSumSubmodulesIdentity_3] using
+  simpa only [Sum.comp_elim, fromBlocksEqDirectSum, fromBlocksEqDirectSum_3, directSumIdentity_3] using
     SubMatrixRelEqCases.mk (ρ := ρ) (ρ' := ρ') (Sum.elim a a') (Sum.elim b b') (fromBlocks q 0 0 q') (fromBlocks p 0 0 p')
 
 theorem SubMatrixRelEqCases.compElimInfAssoc {X : ρ.Sub ν} {X' : ρ'.Sub ν} (h : SubMatrixRelEqCases ρ ρ' X X') (b' : κ → R) (p' : Matrix κ ν ℚ) :
@@ -71,19 +71,19 @@ variable {A B : ρ.Sub ι} {A' B' : ρ'.Sub ι}
 theorem submoduleEqTop (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A') (hB : SubMatrixLowRelEqCases ρ ρ' b₀ B B') : SubMatrixLowRelEqCases ρ ρ' b₀ (A ⊔ B) (A' ⊔ B') := by
   obtain ⟨h, m⟩ := hA
   obtain ⟨h', m'⟩ := hB
-  simpa only [directSumSubmodulesIdentity, ← sup_sup_distrib_right] using SubMatrixLowRelEqCases.mk (b₀ := b₀) (h.directSumSubmodules h') (fromCols m m')
+  simpa only [directSumIdentity, ← sup_sup_distrib_right] using SubMatrixLowRelEqCases.mk (b₀ := b₀) (h.directSumSubmodules h') (fromCols m m')
 
 theorem map (t : Matrix κ ι ℚ) (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A') :
     SubMatrixLowRelEqCases ρ ρ' b₀ (A.map t ⊔ (ρ.low b₀).pow κ) (A'.map t ⊔ (ρ'.low b₀).pow κ) := by
   obtain ⟨h, m⟩ := hA
-  simpa only [Sub.subDirectSumSubmodules, Sub.hIdentity, sup_assoc, sup_eq_right.2 (arithmeticActionSumMemLe t _)] using
+  simpa only [Sub.map_sup, Sub.hIdentity, sup_assoc, sup_eq_right.2 (arithmeticActionSumMemLe t _)] using
     SubMatrixLowRelEqCases.mk (b₀ := b₀) h (t * m)
 
 theorem comapSubmodule (t : Matrix κ ι ℚ) {B : ρ.Sub κ} {B' : ρ'.Sub κ} (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A')
     (hB : SubMatrixLowRelEqCases ρ ρ' b₀ B B') : SubMatrixLowRelEqCases ρ ρ' b₀ (A ⊓ B.comap t) (A' ⊓ B'.comap t) := by
   obtain ⟨h, m⟩ := hA
   obtain ⟨h', m'⟩ := hB
-  rw [comapSubmoduleEqDirectSum, comapSubmoduleEqDirectSum, lowComapSubmodule, lowComapSubmodule]
+  rw [comapEqDirectSum, comapEqDirectSum, lowComap, lowComap]
   exact .mk ((h.directSumSubmodules h').compElimInfAssoc _ _) _
 
 theorem degreeOfLeN (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A') (hB : SubMatrixLowRelEqCases ρ ρ' b₀ B B') : SubMatrixLowRelEqCases ρ ρ' b₀ (A ⊓ B) (A' ⊓ B') := by
@@ -103,7 +103,7 @@ theorem SubMatrixRelEqCases.relDistinct {X : ρ.Sub ν} {X' : ρ'.Sub ν} (h : S
 theorem SubMatrixLowRelEqCases.relDistinct {A : ρ.Sub ι} {A' : ρ'.Sub ι} (h : SubMatrixLowRelEqCases ρ ρ' b₀ A A') :
     ρ.M.rel A ((ρ.low b₀).pow ι) ≠ ∞ := by
   obtain ⟨h, m⟩ := h
-  rw [ρ.M.rel_map, lowComapSubmodule]
+  rw [ρ.M.rel_map, lowComap]
   exact h.relDistinct _ _
 
 variable {c : ℝ≥0} (hN : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → R) (a : ι → C) (m : Matrix κ ι ℚ),
@@ -119,7 +119,7 @@ theorem SubMatrixRelEqCases.idealIdentity_5 {X : ρ.Sub ν} {X' : ρ'.Sub ν} (h
 theorem SubMatrixLowRelEqCases.relIdentity_94 {A : ρ.Sub ι} {A' : ρ'.Sub ι} (h : SubMatrixLowRelEqCases ρ ρ' b₀ A A') :
     ρ'.M.rel A' ((ρ'.low b₀).pow ι) = c * ρ.M.rel A ((ρ.low b₀).pow ι) := by
   obtain ⟨h, m⟩ := h
-  rw [ρ.M.rel_map, ρ'.M.rel_map, lowComapSubmodule, lowComapSubmodule]
+  rw [ρ.M.rel_map, ρ'.M.rel_map, lowComap, lowComap]
   exact h.idealIdentity_5 hN _ _
 
 theorem SubMatrixLowRelEqCases.idealIdentity_5 {A B : ρ.Sub ι} {A' B' : ρ'.Sub ι} (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A') (hB : SubMatrixLowRelEqCases ρ ρ' b₀ B B') :

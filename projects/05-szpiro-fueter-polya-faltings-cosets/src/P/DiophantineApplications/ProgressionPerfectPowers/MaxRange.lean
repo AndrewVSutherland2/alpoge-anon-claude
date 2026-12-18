@@ -86,11 +86,11 @@ private lemma dvdProdOfMemMemRangeLe {n d k : ℕ} (hn : 0 < n) (hd : 0 < d) (hk
   omega
 
 theorem nLeMaxRange {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparableCondition_6 K) {n d k y l : ℕ}
-    (h : IsPerfectPowerProgression n d k y l) (existsDenCast : 5 ≤ k ∨ (k = 4 ∧ 3 ≤ l)) :
+    (h : IsPerfectPowerProgression n d k y l) (argumentInProof_398 : 5 ≤ k ∨ (k = 4 ∧ 3 ≤ l)) :
     n ≤ powerProgressionBound K ∧ d ≤ powerProgressionBound K ∧ k ≤ powerProgressionBound K ∧ y ≤ powerProgressionBound K ∧
       l ≤ powerProgressionBound K := by
   have hk : k < maxInProof_75 (K 30 (600 ^ 30) 1) := kLtMax hK h
-  obtain ⟨hnB, hdB⟩ := nLePow_12 hK h existsDenCast
+  obtain ⟨hnB, hdB⟩ := nLePow_12 hK h argumentInProof_398
   unfold powerProgressionBound maxRange_9
   set k₀ := maxInProof_75 (K 30 (600 ^ 30) 1)
   set D := ∑ j ∈ Finset.range k₀, corollariesInProof_323 j (K j (j ^ j) 3)
@@ -101,8 +101,8 @@ theorem nLeMaxRange {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparable
   have hn : n ≤ D := hnB.trans hBD
   have hd : d ≤ D := hdB.trans hBD
   obtain ⟨hn0Impl, hd0Impl, -, hl, hy⟩ := h
-  have hAlgebraMapNeZero : l ≠ 0 := by omega
-  have hk2Impl : 2 ≤ k := by rcases existsDenCast with h5 | ⟨h4, -⟩ <;> omega
+  have argumentInProof_405 : l ≠ 0 := by omega
+  have hk2Impl : 2 ≤ k := by rcases argumentInProof_398 with h5 | ⟨h4, -⟩ <;> omega
   have hP : y ^ l ≤ X := by
     rw [← hy]
     calc progressionProduct n d k ≤ (k * max n d) ^ k := maxBound_20 n d k
@@ -111,9 +111,9 @@ theorem nLeMaxRange {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparable
   have hValueNeZero_24 : 2 ≤ y ^ l := hy ▸ dvdProdOfMemMemRangeLe hn0Impl hd0Impl hk2Impl
   have isUnitInProof_124 : 2 ≤ y := by
     rcases Nat.lt_or_ge y 2 with h | h
-    · interval_cases y <;> simp [zero_pow hAlgebraMapNeZero] at hValueNeZero_24
+    · interval_cases y <;> simp [zero_pow argumentInProof_405] at hValueNeZero_24
     · exact h
-  have distInProof_15 : y ≤ X := (Nat.le_self_pow hAlgebraMapNeZero y).trans hP
+  have distInProof_15 : y ≤ X := (Nat.le_self_pow argumentInProof_405 y).trans hP
   have hSumNeZero : l ≤ X := (Nat.lt_two_pow_self).le.trans ((Nat.pow_le_pow_left isUnitInProof_124 l).trans hP)
   omega
 
@@ -123,8 +123,8 @@ theorem finiteIicMaxRangeLe {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomS
   refine ((Set.finite_Iic (powerProgressionBound K)).prod ((Set.finite_Iic (powerProgressionBound K)).prod
     ((Set.finite_Iic (powerProgressionBound K)).prod ((Set.finite_Iic (powerProgressionBound K)).prod
       (Set.finite_Iic (powerProgressionBound K)))))).subset ?_
-  rintro ⟨n, d, k, y, l⟩ ⟨h, existsDenCast⟩
-  obtain ⟨hn, hd, hk, hy, hl⟩ := nLeMaxRange hK h existsDenCast
+  rintro ⟨n, d, k, y, l⟩ ⟨h, argumentInProof_398⟩
+  obtain ⟨hn, hd, hk, hy, hl⟩ := nLeMaxRange hK h argumentInProof_398
   simp only [Set.mem_prod, Set.mem_Iic]
   exact ⟨hn, hd, hk, hy, hl⟩
 

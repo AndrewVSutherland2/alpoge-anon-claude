@@ -7,14 +7,14 @@ open Matrix Complex Filter Topology Metric
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SiegelModularVarieties.SequenceOfBlowupsCondition
 
-private lemma oneBound_55 {u : ℂ} (hu : u ∈ HsInProof) : 1 ≤ zilberPinkHeightsIdentity u := by
+private lemma oneBound_55 {u : ℂ} (hu : u ∈ HsInProof) : 1 ≤ halfPlaneWeight u := by
   have hy : 0 < u.im := hu
   have h1 : u.im + 1 ≤ ‖u + I‖ := by
     have := Complex.abs_im_le_norm (u + I)
     simp only [add_im, I_im] at this
     linarith [le_abs_self (u.im + 1)]
   have h2 := mul_le_mul h1 h1 (by linarith) (norm_nonneg _)
-  unfold zilberPinkHeightsIdentity
+  unfold halfPlaneWeight
   rw [le_div_iff₀ hy]
   nlinarith
 
@@ -109,9 +109,9 @@ private lemma differentiableOnGtSym {g : ℕ} (β : ℂ → submoduleInProof_9 g
 
 private lemma symBound_8 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (β : ℂ → submoduleInProof_9 g) (hβ : AnalyticOnNhd ℂ β HsInProof)
     (hmapImpl : Set.MapsTo β HsInProof (submoduleInProof_11 g)) (w : Fin g → ℝ) {u : ℂ} (hu : u ∈ HsInProof) :
-    w ⬝ᵥ (sym (β I)).map im *ᵥ w ≤ zilberPinkHeightsIdentity u * (w ⬝ᵥ (sym (β u)).map im *ᵥ w) ∧
+    w ⬝ᵥ (sym (β I)).map im *ᵥ w ≤ halfPlaneWeight u * (w ⬝ᵥ (sym (β u)).map im *ᵥ w) ∧
     ‖(ofReal ∘ w) ⬝ᵥ sym (β u) *ᵥ (ofReal ∘ w)‖ ≤
-      zilberPinkHeightsIdentity u * (‖(ofReal ∘ w) ⬝ᵥ sym (β I) *ᵥ (ofReal ∘ w)‖ + w ⬝ᵥ (sym (β I)).map im *ᵥ w) := by
+      halfPlaneWeight u * (‖(ofReal ∘ w) ⬝ᵥ sym (β I) *ᵥ (ofReal ∘ w)‖ + w ⬝ᵥ (sym (β I)).map im *ᵥ w) := by
   have hk := oneBound_55 hu
   rcases eq_or_ne w 0 with rfl | hw
   · have h0 : (ofReal ∘ (0 : Fin g → ℝ)) = 0 := by
@@ -126,7 +126,7 @@ private lemma symBound_8 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (β : 
     rw [himImpl]
     simpa using hv'.2.dotProduct_mulVec_pos hw
   obtain ⟨h1, h2⟩ := hS f (differentiableOnGtSym β hβ _) hmaps u hu
-  have hkInProof : 0 < zilberPinkHeightsIdentity u := by linarith
+  have hkInProof : 0 < halfPlaneWeight u := by linarith
   rw [div_le_iff₀ hkInProof] at h1
   rw [← himImpl, ← himImpl]
   refine ⟨by linarith, ?_⟩
@@ -145,7 +145,7 @@ private lemma rangeBound_13 {n : Type} [Fintype n] (f : n → n → ℝ) (hf : �
 
 private lemma symIdentity_41 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (v0 : submoduleInProof_9 g) (hv0Impl : v0 ∈ submoduleInProof_11 g) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ β : ℂ → submoduleInProof_9 g, AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof (submoduleInProof_11 g) → β I = v0 →
-      ∀ u ∈ HsInProof, ∀ i j, ‖sym (β u) i j‖ ≤ zilberPinkHeightsIdentity u * K := by
+      ∀ u ∈ HsInProof, ∀ i j, ‖sym (β u) i j‖ ≤ halfPlaneWeight u * K := by
   have hSymIdentity_2 : (sym v0).IsSymm ∧ ((sym v0).map im).PosDef := hv0Impl
   let b : (Fin g → ℝ) → ℝ := fun w =>
     ‖(ofReal ∘ w) ⬝ᵥ sym v0 *ᵥ (ofReal ∘ w)‖ + w ⬝ᵥ (sym v0).map im *ᵥ w
@@ -154,15 +154,15 @@ private lemma symIdentity_41 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (v
   refine ⟨∑ i, ∑ j, (b (Pi.single i 1 + Pi.single j 1) + b (Pi.single i 1 - Pi.single j 1)),
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => add_nonneg (hb _) (hb _), ?_⟩
   intro β hβ hmapImpl hI u hu i j
-  have hq : ∀ w, ‖(ofReal ∘ w) ⬝ᵥ sym (β u) *ᵥ (ofReal ∘ w)‖ ≤ zilberPinkHeightsIdentity u * b w := fun w => by
+  have hq : ∀ w, ‖(ofReal ∘ w) ⬝ᵥ sym (β u) *ᵥ (ofReal ∘ w)‖ ≤ halfPlaneWeight u * b w := fun w => by
     simpa [hI] using (symBound_8 hS β hβ hmapImpl w hu).2
   have hu' : (sym (β u)).IsSymm ∧ ((sym (β u)).map im).PosDef := hmapImpl hu
   have h4 := singleEqMul_2 (sym (β u)) hu'.1 i j
   rw [← singleIdentity_178, ← singleIdentity_132] at h4
-  have hk : 0 ≤ zilberPinkHeightsIdentity u := zero_le_one.trans (oneBound_55 hu)
+  have hk : 0 ≤ halfPlaneWeight u := zero_le_one.trans (oneBound_55 hu)
   have hsum := rangeBound_13 (fun i j => b (Pi.single i 1 + Pi.single j 1) + b (Pi.single i 1 - Pi.single j 1))
     (fun _ _ => add_nonneg (hb _) (hb _)) i j
-  have h1 : 4 * ‖sym (β u) i j‖ ≤ zilberPinkHeightsIdentity u * (b (Pi.single i 1 + Pi.single j 1) +
+  have h1 : 4 * ‖sym (β u) i j‖ ≤ halfPlaneWeight u * (b (Pi.single i 1 + Pi.single j 1) +
       b (Pi.single i 1 - Pi.single j 1)) := by
     have e : ‖(4 : ℂ) * sym (β u) i j‖ = 4 * ‖sym (β u) i j‖ := by simp
     rw [← e, ← h4, mul_add]
@@ -172,7 +172,7 @@ private lemma symIdentity_41 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (v
 
 private lemma symIdentity_45 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (v0 : submoduleInProof_9 g) (hv0Impl : v0 ∈ submoduleInProof_11 g) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ β : ℂ → submoduleInProof_9 g, AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof (submoduleInProof_11 g) → β I = v0 →
-      ∀ u ∈ HsInProof, ∀ i j, |((sym (β u)).map im)⁻¹ i j| ≤ zilberPinkHeightsIdentity u * K := by
+      ∀ u ∈ HsInProof, ∀ i j, |((sym (β u)).map im)⁻¹ i j| ≤ halfPlaneWeight u * K := by
   have hSymIdentity_2 : (sym v0).IsSymm ∧ ((sym v0).map im).PosDef := hv0Impl
   let p : (Fin g → ℝ) → ℝ := fun w => w ⬝ᵥ ((sym v0).map im)⁻¹ *ᵥ w
   have hp : ∀ w, 0 ≤ p w := fun w => by
@@ -181,8 +181,8 @@ private lemma symIdentity_45 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (v
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => add_nonneg (hp _) (hp _), ?_⟩
   intro β hβ hmapImpl hI u hu i j
   have hu' : (sym (β u)).IsSymm ∧ ((sym (β u)).map im).PosDef := hmapImpl hu
-  have hk : 0 ≤ zilberPinkHeightsIdentity u := zero_le_one.trans (oneBound_55 hu)
-  have hle : ∀ z, z ⬝ᵥ (sym v0).map im *ᵥ z ≤ zilberPinkHeightsIdentity u * (z ⬝ᵥ (sym (β u)).map im *ᵥ z) := fun z => by
+  have hk : 0 ≤ halfPlaneWeight u := zero_le_one.trans (oneBound_55 hu)
+  have hle : ∀ z, z ⬝ᵥ (sym v0).map im *ᵥ z ≤ halfPlaneWeight u * (z ⬝ᵥ (sym (β u)).map im *ᵥ z) := fun z => by
     simpa [hI] using (symBound_8 hS β hβ hmapImpl z hu).1
   have hinv := mulBoundInProof_303 _ _ _ hk hu'.2 hSymIdentity_2.2 hle
   set M := ((sym (β u)).map im)⁻¹
@@ -198,7 +198,7 @@ private lemma symIdentity_45 (hS : DifferentiableOnMapsToCondition) {g : ℕ} (v
   have hb0Impl := hM0Impl (Pi.single i 1 - Pi.single j 1)
   have hpa := mul_nonneg hk (hp (Pi.single i 1 + Pi.single j 1))
   have hpb := mul_nonneg hk (hp (Pi.single i 1 - Pi.single j 1))
-  have h1 : 4 * |M i j| ≤ zilberPinkHeightsIdentity u * (p (Pi.single i 1 + Pi.single j 1) +
+  have h1 : 4 * |M i j| ≤ halfPlaneWeight u * (p (Pi.single i 1 + Pi.single j 1) +
       p (Pi.single i 1 - Pi.single j 1)) := by
     rw [← abs_of_pos (four_pos : (0 : ℝ) < 4), ← abs_mul, ← h4, abs_le]
     constructor <;> nlinarith
@@ -254,9 +254,9 @@ theorem subgroupInProof_51 : subgroupInProof_36 := by
   obtain ⟨K2, hK2, h2⟩ := symIdentity_45 hS v0 hv0Impl
   refine ⟨2 * ((g : ℝ) + 1) ^ 2 * (1 + K1 + K2) ^ 3, fun β hβ hmapImpl hI u hu i j => ?_⟩
   have hk := oneBound_55 hu
-  have hL : 1 ≤ zilberPinkHeightsIdentity u * (1 + K1 + K2) := by nlinarith
-  have hb : ∀ z : ℂ, ‖z‖ ≤ zilberPinkHeightsIdentity u * K1 → |z.re| ≤ zilberPinkHeightsIdentity u * (1 + K1 + K2) ∧
-      |z.im| ≤ zilberPinkHeightsIdentity u * (1 + K1 + K2) := fun z hz =>
+  have hL : 1 ≤ halfPlaneWeight u * (1 + K1 + K2) := by nlinarith
+  have hb : ∀ z : ℂ, ‖z‖ ≤ halfPlaneWeight u * K1 → |z.re| ≤ halfPlaneWeight u * (1 + K1 + K2) ∧
+      |z.im| ≤ halfPlaneWeight u * (1 + K1 + K2) := fun z hz =>
     ⟨(abs_re_le_norm z).trans (hz.trans (by nlinarith)),
       (abs_im_le_norm z).trans (hz.trans (by nlinarith))⟩
   have key := mulBoundCardFin (sym (β u)) _ hL

@@ -146,16 +146,16 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
     split_ifs with a
     · exact (Finset.mem_filter.1 a).2
     have b := hVNotMem _ (isUnitInProof_122 (evalIdentity j))
-    conv_lhs at b => rw [cd.scalarColumnImage e.hH.1 u, mulVec_smul]
+    conv_lhs at b => rw [cd.mulVec_single_eq_smul_single e.hH.1 u, mulVec_smul]
     exact by_contra fun z => a (Finset.mem_filter.2 ⟨Finset.mem_univ _, by
-      rw [cd.scalarColumnImage e.hH.1 u, smul_left_injective ℂ z (b.trans (one_smul _ _).symm), one_smul]⟩)⟩
+      rw [cd.mulVec_single_eq_smul_single e.hH.1 u, smul_left_injective ℂ z (b.trans (one_smul _ _).symm), one_smul]⟩)⟩
   have valuationLtOne_3 : ∀ j a, submoduleInProof_37 e.toLoc ((π *ᵥ Pi.single j 1) a) = (π.map (submoduleInProof_37 e.toLoc) *ᵥ evalIdentity j) a := fun j a => by simp
   have traceEqZero : subalgebraValuationSubring e.H π i := ⟨injectiveInProof_11 ((mulIdentity_33 _ _).trans (ext_iff_mulVec.2 fun x => (mulVec_mulVec _ _ _).symm.trans (hVNotMem _ (isUnitInProof_122 x)))),
     fun y => injectiveInProof_11 (by
       rw [mulIdentity_33, mulIdentity_33, show padicIntDistinct e (ad e.H.L e.W y) = ad e.H.L ℂ (submoduleInProof_37 e.toLoc ∘ y) from Matrix.ext fun a b =>
         show submoduleInProof_37 e.toLoc _ = _ by simp [ad, Matrix.sum_apply]]
       exact (cd _).eq), funext fun a => injectiveSubmodule e.toLoc (by
-        rw [valuationLtOne_3, hVNotMem _ ((Submodule.smul_mem_iff _ a₀).1 ⟨_, w2Impl, (mulVec_mulVec _ _ _).trans (q.scalarColumnImage a₀ f)⟩)]
+        rw [valuationLtOne_3, hVNotMem _ ((Submodule.smul_mem_iff _ a₀).1 ⟨_, w2Impl, (mulVec_mulVec _ _ _).trans (q.mulVec_single_eq_smul_single a₀ f)⟩)]
         by_cases b : a = i <;> simp [b])⟩
   obtain ⟨isOfFinOrderInProof_8, z1Impl, z2Impl⟩ := (valuationSubringInProof_3.2 p e.toLoc (by omega)).2.2
   obtain ⟨two, mapDomainEqDegree⟩ := (residue_ne_zero_iff_isUnit (2 : e.W)).1 (by
@@ -229,7 +229,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
       rw [s1, x1, subIdentity_40, sub_vecMul, smul_vecMul, ← sigmaInProof i k a₀, ← dotProduct_mulVec, q.evalEqFderiv sigmaInProof a₀ ci (r.arithmeticActionIdentity_3 k f₀)]
     · rw [← e.hH.2.2, ← e.hH.2.2, x1, singleIdentity_24, isHomogeneousIdentity, mul_zero, sub_zero]
   obtain ⟨measureInProof_22, rfl, x1, -⟩ := q.lift sigmaInProof ν₂
-  obtain ⟨θ, v, v1, v2, v3, gLePow, -, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := t.polynomialMvPolynomial r rangeLeStar flipCondition hT nm (measureInProof_22 := measureInProof_22) (fun a σ u => by
+  obtain ⟨θ, v, v1, v2, v3, gLePow, -, argumentInProof_181, v6, hCardEqCardFin⟩ := t.polynomialMvPolynomial r rangeLeStar flipCondition hT nm (measureInProof_22 := measureInProof_22) (fun a σ u => by
     have x0 := (sigmaInProof.inlIdentity_2 a₀ measureInProof_22).trans kroneckerMapEqTrace.1
     rcases submoduleExpSym σ with ⟨o, z, x2Impl, powBoundInProof_2⟩ | x2Impl
     · obtain rfl := d.iEqK_2 u (d.subalgebraInProof_32 powBoundInProof_2) f₀
@@ -239,7 +239,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
       refine (sigmaInProof.inlIdentity_2 o measureInProof_22).trans (kroneckerMapEqTrace.2 j (funext fun b => injectiveSubmodule e.toLoc ((valuationLtOne_3 j b).trans ((congrFun (hDetBoundMulVecLin _ ?_) b).trans (map_zero _).symm))))
       rintro _ ⟨z, powBoundInProof_2, rfl⟩
       have := fr.lm (S σ (e.P₀ *ᵥ evalIdentity k)) z
-      rw [x2Impl z powBoundInProof_2, mulVec_zero, d.evalIdentityIdentity_25 u f₀, mulVec_smul, mulVec_mulVec, q.scalarColumnImage o (q.valueNeZero_45 o ((d.sj σ).valueNeZero_45 u f₀)), smul_smul, map_smul,
+      rw [x2Impl z powBoundInProof_2, mulVec_zero, d.evalIdentityIdentity_25 u f₀, mulVec_smul, mulVec_mulVec, q.mulVec_single_eq_smul_single o (q.valueNeZero_45 o ((d.sj σ).valueNeZero_45 u f₀)), smul_smul, map_smul,
         LinearMap.smul_apply] at this
       exact (smul_eq_zero.1 this.symm).resolve_left (mul_ne_zero u o)
     · exact x1 a (funext fun j => by simpa using o j)) constantCoeffEqAdd
@@ -253,7 +253,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
     have powBoundInProof_2 : Commute (padicIntDistinct e (logBound_4 e.H₀ v)) (padicIntDistinct e (logBound_4 e.H₀ u)) := by
       change _ * _ = _ * _
       rw [← mulIdentity_33, ← mulIdentity_33, Decompositions.logBoundIdentity, Decompositions.logBoundIdentity, mul_comm]
-    have powBoundInProof_8 := (((isDedekindDomainHeightOneSpectrum g g1).mul_right powBoundInProof_2).mul_right (isDedekindDomainHeightOneSpectrum g' g2)).eq
+    have powBoundInProof_8 := (((argumentInProof_181 g g1).mul_right powBoundInProof_2).mul_right (argumentInProof_181 g' g2)).eq
     rw [castEqMatrix, castEqMatrix, t1, x2Impl]
     linear_combination (norm := noncomm_ring) e.P₀ * powBoundInProof_8 * e.P₀⁻¹            + e.P₀ * padicIntDistinct e (logBound_4 e.H₀ v) * d.natDegreeEqQ * g * padicIntDistinct e (logBound_4 e.H₀ u) * g' * e.P₀⁻¹ -
       e.P₀ * g * padicIntDistinct e (logBound_4 e.H₀ u) * g' * d.natDegreeEqQ * padicIntDistinct e (logBound_4 e.H₀ v) * e.P₀⁻¹

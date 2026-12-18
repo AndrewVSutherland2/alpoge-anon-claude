@@ -7,7 +7,7 @@ theorem valDual
     (topInProof_73 : BaseSubCondition_5) (hVInProof : ValuationConditionCondition_2) (topInProof_106 : BaseSubCondition_4) (topInProof_99 : SubFramesCondition) (topInProof_98 : ArithmeticConditionCondition_4)
     (topInProof_71 : ArithmeticAllDegreesFormCondition_2) (topInProof_120 : SubFramesCondition_2) (topInProof_85 : TowerConditionTowerCondition) (arithmeticCondition_179 : ArithmeticCondition_124) (topInProof_70 : MatrixFderivPositivityCondition)
     (topInProof_87 : CardConditionFramesCondition) (topInProof_127 : FramesBaseCondition) (topInProof_88 : GroundAvoidsCentersCondition_3) (topInProof_72 : CardConditionSchemeSettingCondition) (hVInProof_4 : ArithmeticAbelianHeightsCondition_5)
-    (topInProof_133 : ArithmeticAllDegreesFormCondition_29) (topInProof_125 : BaseLocalCondition_2) (topInProof_100 : AbcStatementRelativeInequalityAt) (topInProof_84 : BaseSubringCondition) (topInProof_103 : ArithmeticCondition_134) (topInProof_132 : BaseValuationConditionCondition)
+    (topInProof_133 : ArithmeticAllDegreesFormCondition_29) (topInProof_125 : BaseLocalCondition_2) (topInProof_100 : ExistsLocOfBase) (topInProof_84 : BaseSubringCondition) (topInProof_103 : ArithmeticCondition_134) (topInProof_132 : BaseValuationConditionCondition)
     (topInProof_117 : LiftEtaleCoordinatesCondition_2) (topInProof_107 : ValIsCMConditionCondition) (topInProof_104 : GroundAvoidsCentersCondition) (topInProof_134 : CardCarrierCondition) (topInProof_75 : BaseSubringCondition_2)
     (topInProof_124 : ValuationConditionJumpCondition_2) (topInProof_89 : BaseLocalCondition_4) (topInProof_111 : BaseLocalCondition_5) (topInProof_92 : BoundedDegreeCondition_6) (topInProof_122 : BaseLocalCondition_3)
     (topInProof_113 : BaseLocalCondition) (topInProof_123 : BaseTopCondition_3) (topInProof_121 : BaseTopCondition_2) (topInProof_108 : BaseTopCondition) (topInProof_74 : ConeTangentCondition)
@@ -51,7 +51,7 @@ theorem valDual
   have germInProof_18 : IdealIsPrimeCondition := topInProof_104 baseInProof_25 hTopInProof_33
   have optionEquivLeftInProof_7 : SubgroupEquivBoxPminData := topInProof_134 baseInProof_25 interInProof_2 hVolumeBound ihInProof_3 iSupConstZero_2 hTopInProof_16 germInProof_18
   have hTopInProof_30 : PlaceLocCondition := topInProof_75 baseInProof_25 interInProof_2 hVolumeBound ihInProof_3 germInProof_18
-  have hNatural : FixedDegreeImpl := topInProof_124 baseInProof_25 ihInProof_3 iSupConstZero_2 hTopInProof_10 hTopInProof_30
+  have hNatural : DegreeMinusHalfSquareStep := topInProof_124 baseInProof_25 ihInProof_3 iSupConstZero_2 hTopInProof_10 hTopInProof_30
   have hTopInProof_20 : SubMembershipProdsCondition := topInProof_89 baseInProof_25 hGaugeIdentity ihInProof_3 iSupConstZero_2 germInProof_18 hNatural
   have hTopInProof_4 : ProjectiveVarietiesMeasurableSet := topInProof_111 baseInProof_25 hTopInProof_33 hTopInProof_11 iSupConstZero_2 germInProof_18
   have dualInProof_79 : SubalgebraValuationSubringCondition := topInProof_92 formHeightImpl hTopInProof_8 hTopInProof_4 optionEquivLeftInProof_7
@@ -66,7 +66,7 @@ theorem valDual
   have hTopInProof_32 : PrimeSubfieldCondition_3 := topInProof_86 baseInProof_25 hTopInProof_40 hTopInProof_35 hTopInProof_31 hTopInProof_21 hTopInProof_15 hTop hFormHeightIdentity_9
   have arithmeticAbelianHeights_28 : DepMatrixCondition := topInProof_95 baseInProof_25 hTopInProof_35 ihInProof_3 iSupConstZero_2 hTopInProof_31 hTopInProof_21 hTopInProof_15 hTop hTopInProof_4 hTopInProof_25
   have hTopInProof_2 : AddSubgroupSubmoduleCondition := topInProof_131 skelInProof_2 hCardConditionIdentity_3 arithmeticAbelianHeights_28
-  have containsSpecialLinearLog : ContainsSpecialLinearImpl := topInProof_93 skelInProof_9 hTopInProof_32
+  have containsSpecialLinearLog : EffectiveOfPosSelfIntersection := topInProof_93 skelInProof_9 hTopInProof_32
   have hFormHeightIdentity_2 : ConeFintypeDecEqLabelData := topInProof_97 formHeightImpl containsSpecialLinearLog
   have hTopInProof_22 : SubmoduleSpanCondition_38 := topInProof_118 hSub
   have hTopInProof_34 : TopologicalSpaceLinearIndependent := topInProof_77 skelInProof_9 hTopInProof_22 skelInProof_2 hTopInProof_2
@@ -79,7 +79,7 @@ theorem valDual
   have argumentInProof_2 : MatrixDerivationCondition := topInProof_91 baseInProof_25 hGaugeIdentity hFilterConditionIdentity
   have hFormHeightIdentity_5 : CardCondition_66 := topInProof_115 formHeightImpl hCardConditionIdentity_3 hTopInProof_32
   have hFormHeightIdentity_6 : SubmoduleFinrankCondition_10 := topInProof_112 formHeightImpl skelInProof_9 hTopInProof_19 hMatrixIdentity_40 hTopInProof_36 argumentInProof_2 hTopInProof_14 hFormHeightIdentity_5
-  have boundsInProof : CountImpl := topInProof_119
+  have boundsInProof : ExistsLargeQuadraticSum := topInProof_119
   have hTopInProof_27 : MonomialOrderBasisCondition_4 := topInProof_114 boundsInProof hTopInProof_32
   have hTopInProof_24 : FinrankSubmoduleCondition_3 := topInProof_83 skelInProof_9 hTopInProof_19 hMatrixIdentity_40 hTopInProof_36 argumentInProof_2 hTopInProof_17 hTopInProof_27
   have hTopInProof_37 : SubmoduleFinrankCondition_9 := topInProof_116 hTopInProof_19 containsSpecialLinearLog

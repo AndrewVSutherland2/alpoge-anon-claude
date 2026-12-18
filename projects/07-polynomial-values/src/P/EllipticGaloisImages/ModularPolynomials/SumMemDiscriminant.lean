@@ -146,8 +146,8 @@ private lemma hasSumMemRange_2 {r : ℕ} {D : ℕ → ℤ}
     obtain ⟨k, hk⟩ := hdvd x hx
     obtain ⟨l, hl⟩ := hdvd y hy
     simp only [hk, hl, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hd)] at hxy
-    have existsDenCast : k = l := Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero ha) hxy
-    subst existsDenCast
+    have argumentInProof_398 : k = l := Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero ha) hxy
+    subst argumentInProof_398
     apply Subtype.ext
     change x = y
     omega

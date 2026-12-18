@@ -298,7 +298,7 @@ theorem CoreMatrixZModSubringQParamData.cardLeAnalyticOrderAt (h : CoreMatrixZMo
     (M := N₀ / 50000 * s.card) (by
       intro l hl S hS
       obtain ⟨hfin, hz⟩ := forall_and.mp (hasFiniteSupportEqZero ha hd ω H hdvd hl)
-      have hAlgebraMapNeZero : (l.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr l.factorial_ne_zero
+      have argumentInProof_405 : (l.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr l.factorial_ne_zero
       have hS' : HasSum (fun e : Fin 2 →₀ ℕ => MvPowerSeries.coeff e H *
           (((e 1).choose l : ℂ) * ω ^ (e 1 - l)) * u ^ (d * e 0 + a * (e 1 - l)))
           ((l.factorial : ℂ)⁻¹ * S) := by
@@ -309,7 +309,7 @@ theorem CoreMatrixZModSubringQParamData.cardLeAnalyticOrderAt (h : CoreMatrixZMo
         ring
       have h0 := sumEqZero_21 _ _ u hS'.summable hfin hz
       rw [hS'.tsum_eq] at h0
-      simpa [hAlgebraMapNeZero] using h0)
+      simpa [argumentInProof_405] using h0)
   have hq : AnalyticAt ℂ (qParam p) z₀ := by
     unfold qParam
     fun_prop

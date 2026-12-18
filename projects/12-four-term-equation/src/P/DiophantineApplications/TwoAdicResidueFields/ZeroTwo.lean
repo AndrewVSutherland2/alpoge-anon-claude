@@ -1,9 +1,9 @@
-import P.DiophantineApplications.PadicValuationGraphs.Complex
+import P.DiophantineApplications.PadicValuationGraphs.IsApproximateDerivation
 import P.DiophantineApplications.TwoAdicResidueFields.tacticC2
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 structure submoduleCompletion (κ : Type) [Field κ] where
   D : Type

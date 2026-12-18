@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ResToFinsetConsTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L) (p : valuationSubringInProof L)
@@ -32,4 +32,4 @@ theorem resEqMatrix {u u' y : h.W.M.F} (hu : QuantitativeCondition h u) (hu' : Q
   refine ⟨(hr.sEqStep _).2 (by linarith), hip, ?_⟩
   exact L2Filtration.distIdentityEq _ (fun S => (h.res p).finrankBoundPolynomialIdentity S) (h.res p).redEqTop y u hip
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ResToFinsetConsTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory

@@ -102,14 +102,14 @@ theorem mulIdentity_711 (c : ε ∈ prodGt L K) (i : ε * ε = ε) (h : u ∈ U 
     (fun a b m _ ⟨v, v1, v2, v3⟩ ⟨w, w1Impl, w2Impl, submoduleExpSym⟩ => ⟨v * w, mul_mem v1 w1Impl, by
       rw [← mul_assoc, v2, mulIdentity_274 c m, mul_assoc, w2Impl, ← mul_assoc, ← mulIdentity_274 c m, mul_assoc], by rw [← mul_assoc, v3, submoduleExpSym]⟩) h
 
-theorem detNeZero_4 (h : (isKillingDistinct L ℚ).det ≠ 0) : (isKillingDistinct L K).det ≠ 0 := by
-  have e : ∀ (S : Type) [CommRing S], (isKillingDistinct L S).det = ((isKillingDistinct L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct L ℤ)).symm
+theorem detNeZero_4 (h : (killingMatrix L ℚ).det ≠ 0) : (killingMatrix L K).det ≠ 0 := by
+  have e : ∀ (S : Type) [CommRing S], (killingMatrix L S).det = ((killingMatrix L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix L ℤ)).symm
   rw [e] at h ⊢
   exact Int.cast_ne_zero.2 (Int.cast_ne_zero.1 h)
-theorem valuationBound_6 (h : (isKillingDistinct L ℚ).det ≠ 0) {δ : FlipCondition n K} (d : ∀ x, ad L K (δ *ᵥ x) = δ * ad L K x - ad L K x * δ) : ∃ y, δ = ad L K y := by
+theorem valuationBound_6 (h : (killingMatrix L ℚ).det ≠ 0) {δ : FlipCondition n K} (d : ∀ x, ad L K (δ *ᵥ x) = δ * ad L K x - ad L K x * δ) : ∃ y, δ = ad L K y := by
   have u := (detNeZero_4 (K := K) h).isUnit
   let φ : MatrixMvPolynomialCondition n K →ₗ[K] K := traceLinearMap _ K K ∘ₗ LinearMap.mulRight K δ ∘ₗ PureShimura.L.matrixInProof_14 L K
-  obtain ⟨y, e⟩ : ∃ y, ∀ x, x ⬝ᵥ isKillingDistinct L K *ᵥ y = (ad L K x * δ).trace := ⟨(isKillingDistinct L K)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
+  obtain ⟨y, e⟩ : ∃ y, ∀ x, x ⬝ᵥ killingMatrix L K *ᵥ y = (ad L K x * δ).trace := ⟨(killingMatrix L K)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
     rw [mulVec_mulVec, mul_nonsing_inv _ u, one_mulVec]
     exact ((congrArg φ (pi_eq_sum_univ' x)).trans (by simp only [map_sum, _root_.map_smul]; rfl)).symm⟩
   refine ⟨y, ((isUnit_iff_isUnit_det _).2 u).mul_left_cancel (PureShimura.L.mvPolynomialIdentity_4 fun a b => ?_)⟩
@@ -119,17 +119,17 @@ theorem valuationBound_6 (h : (isKillingDistinct L ℚ).det ≠ 0) {δ : FlipCon
   simp only [mul_sub, sub_mul, trace_sub, ← mul_assoc, trace_mul_cycle (ad L K a) _ (ad L K b)] at this ⊢
   exact this.symm
 
-theorem bijectiveKer (h : (isKillingDistinct L ℚ).det ≠ 0) (h' : (isKillingDistinct L' ℚ).det ≠ 0) {E : Matrix (Fin m) (Fin n) K} (r : E.rank = m)
+theorem bijectiveKer (h : (killingMatrix L ℚ).det ≠ 0) (h' : (killingMatrix L' ℚ).det ≠ 0) {E : Matrix (Fin m) (Fin n) K} (r : E.rank = m)
     (e : ∀ x, E * ad L K x = ad L' K (E *ᵥ x) * E) : ∃ S : Matrix (Fin n) (Fin m) K, E * S = 1 ∧
       (∀ x, ad L K x * S = S * ad L' K (E *ᵥ x)) ∧ ∀ a, ad L K (S *ᵥ a) = S * ad L' K a * E := by
   have u := (detNeZero_4 (K := K) h).isUnit
   have u' := (isUnit_iff_isUnit_det _).2 (detNeZero_4 (K := K) h').isUnit
   have sj : Function.Surjective E.mulVec := (LinearMap.range_eq_top (f := E.mulVecLin)).1
     (Submodule.eq_top_of_finrank_eq (r.trans (Module.finrank_fin_fun K).symm))
-  obtain ⟨S, hS⟩ : ∃ S, isKillingDistinct L K * S = Eᵀ * isKillingDistinct L' K := ⟨_, mul_nonsing_inv_cancel_left _ _ u⟩
+  obtain ⟨S, hS⟩ : ∃ S, killingMatrix L K * S = Eᵀ * killingMatrix L' K := ⟨_, mul_nonsing_inv_cancel_left _ _ u⟩
   have a1 : ∀ x, ad L K x * S = S * ad L' K (E *ᵥ x) := fun x => by
-    rw [← nonsing_inv_mul_cancel_left _ (ad L K x * S) u, ← nonsing_inv_mul_cancel_left _ (S * _) u, ← Matrix.mul_assoc (isKillingDistinct L K),
-      ← Matrix.mul_assoc (isKillingDistinct L K), hS, ← neg_neg (isKillingDistinct L K * _), ← PureShimura.L.mulIdentity_13, Matrix.neg_mul, Matrix.mul_assoc (ad L K x)ᵀ, hS,
+    rw [← nonsing_inv_mul_cancel_left _ (ad L K x * S) u, ← nonsing_inv_mul_cancel_left _ (S * _) u, ← Matrix.mul_assoc (killingMatrix L K),
+      ← Matrix.mul_assoc (killingMatrix L K), hS, ← neg_neg (killingMatrix L K * _), ← PureShimura.L.mulIdentity_13, Matrix.neg_mul, Matrix.mul_assoc (ad L K x)ᵀ, hS,
       ← Matrix.mul_assoc (ad L K x)ᵀ, ← transpose_mul, e, transpose_mul, Matrix.mul_assoc Eᵀ, PureShimura.L.mulIdentity_13, Matrix.mul_neg Eᵀ, neg_neg,
       Matrix.mul_assoc Eᵀ]
   have a2 : ∀ a, ad L K (S *ᵥ a) = S * ad L' K a * E := fun a => ext_iff_mulVec.2 fun x => by
@@ -175,7 +175,7 @@ theorem subalgebraBound_3 {l : ℕ} {H : SubgroupZModCondition.SingleSubmoduleSp
     rw [exp_eq_sum c, PureShimura.L.matrixMapSmulEq, ChevalleyGroups.x, Ring.inverse_eq_inv, mul_smul, ← smul_pow]
     simp [Finset.sum_range_succ, ← Rat.cast_smul_eq_qsmul K]
 
-variable [IsAlgClosed K] (arithmeticActionIdentity_3 : SubLieCondition) (hk : (isKillingDistinct L ℚ).det ≠ 0)
+variable [IsAlgClosed K] (arithmeticActionIdentity_3 : SubLieCondition) (hk : (killingMatrix L ℚ).det ≠ 0)
 include arithmeticActionIdentity_3 hk
 theorem tor (a : MvPolynomialIsHomogeneousCondition L s) (t : matrixInProof_16 s) (φ : K → ℤ) (hφ : ∀ μ ∈ subringInProof_10 s, ∀ ν ∈ subringInProof_10 s, φ (μ * ν) = φ μ + φ ν) {z : K} (z0 : z ≠ 0) :
     ∃ τ ∈ U L K, ∀ (μ : K) v, s *ᵥ v = μ • v → τ *ᵥ v = z ^ φ μ • v := by

@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeLog2
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesSummable
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -73,7 +73,7 @@ theorem lSeriesLeLog (c : ℕ → ℂ) (m a b : ℕ) (Q : ℝ) (hQ : 1 ≤ Q)
   have hL := lSeriesLeMul c _ hc 2 (by norm_num)
   have hLogDerivGamma : -(LSeries c 2).re ≤ ‖LSeries c 2‖ :=
     (neg_le_abs _).trans (Complex.abs_re_le_norm _)
-  have differentiableOnEqExp := Real.log_two_lt_d9
+  have argumentInProof_397 := Real.log_two_lt_d9
   have hab : ((a + b : ℕ) : ℝ) = a + b := by push_cast; ring
   have e : (logLogDeriv m a b Q 2 - LSeries c 2).re = 3 / 2 * (m : ℝ) + Real.log Q / 2 +
       (a : ℝ) * (logDeriv Gammaℝ 2).re + (b : ℝ) * (logDeriv Gammaℝ (2 + 1)).re -
@@ -191,4 +191,4 @@ theorem sumLeLog_28 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : �
         push_cast; ring
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

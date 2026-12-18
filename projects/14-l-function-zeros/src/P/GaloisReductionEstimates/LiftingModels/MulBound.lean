@@ -10,7 +10,7 @@ public import P.LogMeasureWeights.ConePointAverages.PowIdentity
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -80,4 +80,4 @@ theorem mulBoundInProof_109 (hH : NeZeroMeasurableConditionCondition L) : ∃ c�
         add_le_add h0 (mul_le_mul sqrtLog_7 hd dist_nonneg         (Real.sqrt_nonneg _))
     _ = 6 * (4 * sc.T ^ (-9 : ℤ)) * √sc.T := by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

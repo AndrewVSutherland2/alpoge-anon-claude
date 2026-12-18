@@ -8,9 +8,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem indepFunGt {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ} {Q₂ Q elimInProof_9 : ℕ} [NeZero Q₂] [NeZero Q] [NeZero elimInProof_9]
     (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9)
@@ -19,4 +19,4 @@ theorem indepFunGt {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ
   obtain ⟨E, hE, hI⟩ := ArithmeticProofFramework.ResidueGeometry.isRatLeSqrt (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q₂) hU.1
   exact ⟨E, indepIff.2 ⟨hE, hU, hI⟩⟩
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2

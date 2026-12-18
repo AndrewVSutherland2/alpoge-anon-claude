@@ -57,7 +57,7 @@ theorem monicEqAlgebraMap [Fintype ι] (K : IntermediateField k L) [FiniteDimens
     fun φ ψ e => by_contra fun d => h ⟨(φ, ψ), d⟩ ?_⟩
   have s : ∀ (φ : L →ₐ[K] AlgebraicClosure L) (c : k) z, φ (c • z) = c • φ z := fun φ => map_smul (φ.restrictScalars k)
   simpa [Fintype.linearCombination_apply, smul_sub, sub_eq_zero, s] using e
-theorem condImpl (i : AlgebraicIndependent k y) [FiniteDimensional (adjoin k (Set.range y)) L] (p : (adjoin k (Set.range y))⟮θ⟯ = ⊤)
+theorem pderiv_mul_mem_of_isIntegral (i : AlgebraicIndependent k y) [FiniteDimensional (adjoin k (Set.range y)) L] (p : (adjoin k (Set.range y))⟮θ⟯ = ⊤)
     (h : ∀ O : ValuationSubring L, (∀ c, algebraMap k L c ∈ O) → (∀ j, y j ∈ O) → θ ∈ O ∧ a ∈ O) {χ : MvPolynomial (Option τ) k}
     (e : aeval (fun o => o.elim θ y) χ = 0) : ∃ A : MvPolynomial (Option τ) k,
       aeval (fun o => o.elim θ y) (pderiv none χ) * a = aeval (fun o => o.elim θ y) A := by
@@ -132,7 +132,7 @@ theorem sMemEval [Fintype ι] {x : ι → L} (evalEqSuccAbove : ∀ b : L, ∃ G
   refine ⟨bind₁ q (pderiv none ψ) * rename e r, (totalDegree_mul _ _).trans (Nat.add_le_add ((bindLeTotalDegree_4 fderivGt _).trans
     (Nat.mul_le_mul_right _ ((pderivLeTotalDegree_13 _ _).trans (c'.trans c)))) ((totalDegree_rename_le _ _).trans (by omega))), ?_, fun a h => ?_⟩
   · rw [map_mul, aeval_bind₁, ev, aeval_rename]; exact mul_ne_zero w tendstoGtAtTop
-  obtain ⟨A, s⟩ := condImpl (a := aeval (x ∘ e) r * a) i p (fun O c d => ⟨sum_mem fun j _ => by
+  obtain ⟨A, s⟩ := pderiv_mul_mem_of_isIntegral (a := aeval (x ∘ e) r * a) i p (fun O c d => ⟨sum_mem fun j _ => by
     rw [Algebra.smul_def]; exact mul_mem (c _) (hr O c d j), let ⟨j, t⟩ := h O c
       (O.valuation_le_one_iff _).1 (le_trans (by rw [map_mul, map_mul]; exact mul_le_mul_right t _)
         ((O.valuation_le_one_iff _).2 (hr O c d j)))⟩) v

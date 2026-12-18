@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open Parshin.SpecialisationHeights (avImpl)
 open scoped Classical
 
@@ -77,7 +77,7 @@ theorem valuationBound_6 (ol : CramerGeneratesSolutionsGlobalData) (minAnalyticA
 
 end LamMvPolynomialCondition
 
-open LamMvPolynomialCondition Parshin.DataImpl.SubringOrderExponentTestData in
+open LamMvPolynomialCondition Parshin.BranchFrames.SubringOrderExponentTestData in
 theorem wloHcardHunit : SubConditionLiftCondition_4 := by
   intro ol minAnalyticAt wlo wf wl relIndexNeZero en li gt
   have ⟨k, oneLtValuation, v, hp, t, sp⟩ := ol

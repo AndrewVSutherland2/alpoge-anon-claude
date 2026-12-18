@@ -41,7 +41,7 @@ theorem matrixInProof_19.natDegreeNeEval [FiniteDimensional ℝ E] (A : Matrix �
 end
 
 variable {D : Dt} {c : MatrixMvPolynomialCondition D.n ℝ}
-theorem isOpenMemTarget (h : c ∈ D.X) : ∀ᶠ y in 𝓝 c, y ∈ pts D.L → y ∈ D.X := by
+theorem isOpenMemTarget (h : c ∈ D.X) : ∀ᶠ y in 𝓝 c, y ∈ periodPoints D.L → y ∈ D.X := by
   have h0 := yMemPts h
   have cp : Continuous (addSubmonoidOneBound D.L c) := by unfold addSubmonoidOneBound matrixInProof_21; fun_prop
   have ce := (N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity.2 D).1
@@ -64,7 +64,7 @@ theorem isOpenMemTarget (h : c ∈ D.X) : ∀ᶠ y in 𝓝 c, y ∈ pts D.L → 
   rw [addSubmonoidOneBound, oneLeFinrank, p.sNeMass h0 rfl, ← p.sNeMass h0 t] at this
   have d := (hO.ge (b Y (le_of_add_le_add_left (this.trans a)))).resolve_left this.not_gt
   rw [Set.mem_preimage, mulVec_mulVec, matrixMapNegEq, mul_eq_one_comm.1 (expEqOne_2 _), one_mulVec] at d
-  rw [statement_eq_proof_type h0 k t d]
+  rw [eq_of_ad_sq_eq_of_det_ne_zero h0 k t d]
   exact expMembership Y h
 
 theorem aevalIdentity_12 {n : ℕ} {A : FlipCondition n ℝ} {v : MatrixMvPolynomialCondition n ℝ} {t : ℝ} (p : A *ᵥ A *ᵥ v = -v) (e : exp (t • A) *ᵥ v = v)
@@ -150,7 +150,7 @@ theorem aevalEqU : CharZeroIsAlgClosedCondition := fun D c h t z => by
   filter_upwards [u1, s1.eventually (primrecGtUnpair.and (b1Impl.and ((tendsto_nhdsWithin_iff.2
     ⟨a1.continuousAt.tendsto.mono_right (congrArg 𝓝 e1).le, b1Impl.mono gMemIdeal⟩).eventually o)))] with g k1Impl k2Impl a
   obtain ⟨v1, v2, v3⟩ := wittVector k1Impl k2Impl.1
-  refine ⟨_, k2Impl.2.2, (mvPolynomialBound_3 _ (v3 (MvPolynomialIsHomogeneousCondition.pts a.2 (mul_nonsing_inv g a.1) (yMemPts (gMemIdeal _ k2Impl.2.1)))) v2).symm.trans
+  refine ⟨_, k2Impl.2.2, (mvPolynomialBound_3 _ (v3 (MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints a.2 (mul_nonsing_inv g a.1) (yMemPts (gMemIdeal _ k2Impl.2.1)))) v2).symm.trans
     (congrArg (fun v => primrecGtUnpair_2 D.L c (π v)) (sub_eq_zero.1 (v1.2 rfl))), fun q m e => (mvPolynomialBound_3 q m.1 m.2.1).symm.trans
     (congrArg (fun v => primrecGtUnpair_2 D.L c (π v)) ((wittVector k1Impl m.2.2).1.1 (sub_eq_zero.2 ?_)).symm)⟩
   exact congrArg (equivPerm_2 c) ((congrArg (g *ᵥ ·) (mvPolynomialBound_3 q m.1 m.2.1)).trans e)

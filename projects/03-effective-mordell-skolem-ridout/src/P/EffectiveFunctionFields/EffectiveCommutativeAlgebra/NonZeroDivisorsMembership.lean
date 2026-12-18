@@ -84,7 +84,7 @@ private theorem mvPolynomialIdentity_667 {K ι : Type} [Field K] [CharZero K] (w
     exact (Ideal.unit_mul_mem_iff_mem _ hu).1 h1
   · exact Ideal.map_mono (Ideal.span_le.2 (by rintro _ ⟨j, rfl⟩; exact hf j))
 
-theorem nonZeroDivisorsMembership_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (arithmeticAllDegreesForm : SpecialLinearGroupData G)
+theorem nonZeroDivisorsMembership_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (arithmeticAllDegreesForm : SpecialLinearGroupData G)
     (updateInProof_19 : RegularImpl G) (E : FieldCharZeroCharZeroQuotData) {ι : Type} [Fintype ι] (w : ι → E.K) {s : ℕ} (hw : E.FamImpl s w) {A : Type}
     [CommRing A] (π : MvPolynomial ι ℤ →+* A) (hπ : Function.Surjective π) (hkerImpl : RingHom.ker π = evalEqZero_4 w)
     (l : ι) (hl : w l ≠ 0) (k : Type) [Field k] (hk : ((G (2 * G s))! : k) ≠ 0) :

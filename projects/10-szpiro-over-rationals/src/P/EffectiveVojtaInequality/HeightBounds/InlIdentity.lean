@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.HeightBounds.AdjugateEqPerm
+public import P.EffectiveVojtaInequality.HeightBounds.SelectedColumnDet
 
 @[expose] public section
 
@@ -14,7 +14,7 @@ theorem inlIdentity_39 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ 
     (hI : ∀ t, S.β (k.2.1 t) = S.β (.inl t))
     (hlead : ∀ s, lead (S.β (.inl s)) = s → k.2.1 s = k.1 (S.β (.inl s)))
     (hxb : ∀ s, x (k.1 (S.β (.inl s))) ≠ 0) (hu : ∀ t, S.inlInProof_8 lead x k t ≠ 0) :
-    adjugateEqPerm S v k.2.1 =
+    selectedColumnDet S v k.2.1 =
       (∏ s, x (k.1 (S.β (.inl s)))) * (∏ t, S.inlInProof_8 lead x k t) * S.matrixLead lead x v k := by
   classical
   set I := k.2.1

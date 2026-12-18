@@ -8,7 +8,7 @@ namespace Arithmetic.MilnorWood.TupleHeightInequality
 open CoversAndRothBounds Arithmetic.V.EffectiveForm
 
 theorem computableCondition_21 (p : BirationalData) (s : BoundCondition) (formsImpl : BasisDerivationCondition) : ComputableCondition_49 := by
-  have c := CurvesImpl.filterInProof_2
+  have c := SuperellipticBounds.filterInProof_2
   have h := (jumpGt p s univIdentity_4 c.finitePlace_8 (c.finitePlace_11 hrootsInjective univIdentity_4
     (pointsCondition_2 hrootsInjective univIdentity_4) c.finitePlace_8 (c.finitePlace_9 hrootsInjective)
     (c.finitePlace_7 hrootsInjective) c.curvesInProof) formsImpl (G := DivisorialModels.finrankBound_6)

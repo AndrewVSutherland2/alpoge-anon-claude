@@ -18,7 +18,7 @@ private lemma oneLeR (v : Fin 3) : 0 < coeffGt v := by
   fin_cases v <;> simp [coeffGt, A] <;> norm_num
 
 private lemma detIdentity_18 : det = 4 / 125 := by
-  simp only [det, artinLSeriesFilter_5, matrixInProof_123, artinLSeriesFilter_4]; norm_num
+  simp only [det, formConstCoeff, matrixInProof_123, formCrossCoeff]; norm_num
 
 private lemma detPos : 0 < det := by
   rw [detIdentity_18]; norm_num

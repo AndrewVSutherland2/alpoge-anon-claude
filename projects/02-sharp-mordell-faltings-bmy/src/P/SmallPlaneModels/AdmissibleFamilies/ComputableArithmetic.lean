@@ -3,17 +3,17 @@ public import P.SmallPlaneModels.SectionLatticeNorms.MulLePow
 
 @[expose] public section
 
-namespace Arithmetic.V.EffectiveForm.ValuationCondition
-variable {G : ℕ → ℕ} (h : ValuationCondition G) {i k l n b x : ℕ}
+namespace Arithmetic.V.EffectiveForm.IsGrowthFunction
+variable {G : ℕ → ℕ} (h : IsGrowthFunction G) {i k l n b x : ℕ}
 include h
 
-theorem xLeEffectiveForm_2 (hx : x ≤ EffectiveForm.jump^[k] G b) (existsDenCast : k ≤ l) : x ≤ EffectiveForm.jump^[l] G b := by
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le existsDenCast
-  exact hx.trans (h.jumpLeRoot k j b)
+theorem xLeEffectiveForm_2 (hx : x ≤ EffectiveForm.jump^[k] G b) (argumentInProof_398 : k ≤ l) : x ≤ EffectiveForm.jump^[l] G b := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le argumentInProof_398
+  exact hx.trans (h.jump_iterate_le_add k j b)
 
-theorem xLeEffectiveForm_4 (existsDenCast : k ≤ l) (hx : x ≤ EffectiveForm.jump^[k] G ((EffectiveForm.jump^[l] G)^[i] b)) : x ≤ (EffectiveForm.jump^[l] G)^[i + 1] b := by
+theorem xLeEffectiveForm_4 (argumentInProof_398 : k ≤ l) (hx : x ≤ EffectiveForm.jump^[k] G ((EffectiveForm.jump^[l] G)^[i] b)) : x ≤ (EffectiveForm.jump^[l] G)^[i + 1] b := by
   rw [Function.iterate_succ_apply']
-  exact h.xLeEffectiveForm_2 hx existsDenCast
+  exact h.xLeEffectiveForm_2 hx argumentInProof_398
 
 theorem xLeEffectiveForm (hn : n ≤ 10 ^ 9) (hx : x ≤ G^[n] b) : x ≤ EffectiveForm.jump G b :=
   hx.trans (h.powLeJump_2 (hn.trans (h.up (h.powBoundInProof_54 b) (by norm_num))))
@@ -22,9 +22,9 @@ theorem xLeEffectiveForm_3 (hn : n ≤ 10 ^ 9) (hx : x ≤ (EffectiveForm.jump^[
   rw [Function.iterate_succ_apply']
   exact (h.valuationConditionEffectiveForm k).xLeEffectiveForm hn hx
 
-theorem xLeEffectiveForm_5 (k : ℕ) (hx : x ≤ b) : x ≤ EffectiveForm.jump^[k] G b := hx.trans ((h.valuationConditionEffectiveForm k).valuationStrictBound_2 b).le
+theorem xLeEffectiveForm_5 (k : ℕ) (hx : x ≤ b) : x ≤ EffectiveForm.jump^[k] G b := hx.trans ((h.valuationConditionEffectiveForm k).lt_apply b).le
 
-end Arithmetic.V.EffectiveForm.ValuationCondition
+end Arithmetic.V.EffectiveForm.IsGrowthFunction
 
 namespace Arithmetic.CurveReduction
 open Arithmetic.V.EffectiveForm

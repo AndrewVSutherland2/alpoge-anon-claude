@@ -57,7 +57,7 @@ theorem isTranscendenceBasisIntermediate_6 {L K : Type} [Field L] [Field K] [Alg
 end trdegDual_2
 
 theorem trdegDual_2 : DualMatrixConditionCondition_2 := by
-  intro trdeg submonoidCondition_2 dual transport extend embed polynomialMvPolynomial_8 closed L K _ _ _ _ t p c y hX differentiableOnEqExp
+  intro trdeg submonoidCondition_2 dual transport extend embed polynomialMvPolynomial_8 closed L K _ _ _ _ t p c y hX argumentInProof_397
   have : CharZero L := (algebraMap L ℂ).charZero
   obtain ⟨n, τ, hτ⟩ := trdeg L K hX
   obtain ⟨D, hD⟩ := (dual L K n τ).1 hτ
@@ -79,7 +79,7 @@ theorem trdegDual_2 : DualMatrixConditionCondition_2 := by
       exact ⟨_, h.symm⟩
     have hFinrankIdentity_3 : ValuationSubringAlgebraMapCondition_2 (natDegreeIdentity ℂ (φ ∘ c) (fun a => φ ∘ y a)) := by
       intro O' hO'
-      obtain ⟨t', c', y', hc', heq⟩ := differentiableOnEqExp (O'.comap φ) (fun a => by
+      obtain ⟨t', c', y', hc', heq⟩ := argumentInProof_397 (O'.comap φ) (fun a => by
         obtain ⟨b, hb⟩ := hbase a
         show φ _ ∈ O'
         rw [← hb]

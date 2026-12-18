@@ -19,7 +19,7 @@ theorem sumEqZero_37 (σ : Std H) : PureShimuraBounds.Y.matrixInProof_7 ((PureSh
     ⟨of fun k k' => ∑ a, H.wt a k * H.wt a k', PureShimuraBounds.EffectiveWitnesses.natAbsLeMul_2 σ, fun x => funext fun k => by
       simp only [mulVec, dotProduct, of_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
       exact Finset.sum_comm.trans (Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring)⟩
-  have := PureShimuraBounds.EffectiveWitnesses.relativeInequalityAtSubring_2 bM
+  have := PureShimuraBounds.EffectiveWitnesses.sizeBoundAtSubring_2 bM
   refine ⟨M.det.natAbs, Int.natAbs_pos.2 fun z => ?_, fun r => ?_⟩
   · obtain ⟨x, x0, e⟩ := exists_mulVec_eq_zero_iff.2 z
     exact x0 (qEqZero_8 σ (by simpa only [hM, sum_dotProduct, sq, smul_dotProduct, smul_eq_mul, zero_dotProduct] using congrArg (· ⬝ᵥ x) e))

@@ -62,22 +62,22 @@ theorem mapMatrixEqUnits (t : ℝ) (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) : 
   refine StrictSupLeSupRightTheory.sIdentity_16 (T.scale_mem_C t _ hg) (T.map_mem_C g _ (T.scale_mem_C t S hS)) fun φ => ?_
   rw [StrictSupLeSupRightTheory.subIdentity_22 t φ hg, StrictSupLeSupRightTheory.monotoneSubmoduleSystemEq, StrictSupLeSupRightTheory.shiftIdentityMatrixEq t g (StrictSupLeSupRightTheory.hSMem _ hS) (StrictSupLeSupRightTheory.hSMem_2 _), StrictSupLeSupRightTheory.addIdentity_61,
     StrictSupLeSupRightTheory.monotoneSubmoduleSystemEq, StrictSupLeSupRightTheory.subIdentity_22 t φ hS]
-theorem comapSubmoduleIdentity_8 (t : ℝ) (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
+theorem comapIdentity_8 (t : ℝ) (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
     T.scale t (S ⊓ B.comap g) = T.scale t S ⊓ (T.scale t B).comap g := by
   have hs := T.inf_comap_mem_C g S hS B hB
   have ht := T.inf_comap_mem_C g _ (T.scale_mem_C t S hS) _ (T.scale_mem_C t B hB)
-  refine le_antisymm (le_inf (sBoundHSLe t hs hS inf_le_left) (SubmoduleSystem.Sub.comapSubmoduleIff.1 ?_))
-    ((iffMonotoneHS_2 t ht hs).2 (le_inf ((iffMonotoneHS_2 t ht hS).1 inf_le_left) (SubmoduleSystem.Sub.comapSubmoduleIff.1 ?_)))
+  refine le_antisymm (le_inf (sBoundHSLe t hs hS inf_le_left) (SubmoduleSystem.Sub.comapIff.1 ?_))
+    ((iffMonotoneHS_2 t ht hs).2 (le_inf ((iffMonotoneHS_2 t ht hS).1 inf_le_left) (SubmoduleSystem.Sub.comapIff.1 ?_)))
   · rw [← mapMatrixEqUnits t g hs]
-    exact sBoundHSLe t (T.map_mem_C g _ hs) hB (SubmoduleSystem.Sub.comapSubmoduleIff.2 inf_le_right)
+    exact sBoundHSLe t (T.map_mem_C g _ hs) hB (SubmoduleSystem.Sub.comapIff.2 inf_le_right)
   · rw [← mapMatrixEqUnits _ g ht]
-    exact (iffMonotoneHS_2 t (T.map_mem_C g _ ht) hB).1 (SubmoduleSystem.Sub.comapSubmoduleIff.2 inf_le_right)
-theorem directSumSubmodulesIdentity_7 (t : ℝ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
+    exact (iffMonotoneHS_2 t (T.map_mem_C g _ ht) hB).1 (SubmoduleSystem.Sub.comapIff.2 inf_le_right)
+theorem directSumIdentity_7 (t : ℝ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
     T.scale t (S.directSum B) = (T.scale t S).directSum (T.scale t B) := by
   classical
   have e : ∀ (X : T.Sub ι) (Y : T.Sub κ), X.directSum Y = X.map (Matrix.fromRows 1 0) ⊔ Y.map (Matrix.fromRows 0 1) :=
     fun X Y => by
-      rw [← SubmoduleSystem.Sub.directSumSubmodulesIdentity, Matrix.fromCols_fromRows_eq_fromBlocks, Matrix.fromBlocks_one, SubmoduleSystem.Sub.matrixEqS]
+      rw [← SubmoduleSystem.Sub.directSumIdentity, Matrix.fromCols_fromRows_eq_fromBlocks, Matrix.fromBlocks_one, SubmoduleSystem.Sub.matrixEqS]
   rw [e, e, supMemHSEq t (T.map_mem_C _ S hS) (T.map_mem_C _ B hB), mapMatrixEqUnits t _ hS, mapMatrixEqUnits t _ hB]
 private theorem supMembership {J : Type} (s : Finset J) {A : J → T.Sub ι} (h : ∀ j, A j ∈ T.C ι) :
     s.sup A ∈ T.C ι :=
@@ -90,7 +90,7 @@ private theorem supIdentity_19 (t : ℝ) {J : Type} (s : Finset J) {A : J → T.
 private theorem univIdentity_12 (n : T.Sub Unit) :
     n.pow ι = Finset.univ.sup fun j : ι => n.map (matrixInProof_76 ℤ fun _ : Unit => j).transpose := by
   classical
-  refine le_antisymm (le_trans (Finset.le_inf fun j _ x hx => SubmoduleSystem.Sub.comapSubmoduleIff_4.2 (SubmoduleSystem.Sub.aevalMemSubmodule_3.1 hx j))
+  refine le_antisymm (le_trans (Finset.le_inf fun j _ x hx => SubmoduleSystem.Sub.comapIff_4.2 (SubmoduleSystem.Sub.aevalMemSubmodule_3.1 hx j))
     (SubmoduleSystem.Sub.univLeB _ _ (matrixEqOne_16 ℤ ι) fun j =>
       Finset.le_sup (f := fun j : ι => n.map (matrixInProof_76 ℤ fun _ : Unit => j).transpose) (Finset.mem_univ j)))
     (Finset.sup_le fun j _ => ?_)

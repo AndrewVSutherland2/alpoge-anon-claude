@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationSpec
 import P.Framework.TensorValuations.LabelSpaceGeometry.DivNatMid
 
@@ -19,12 +19,12 @@ theorem distLeAdd_44 (a b : EuclideanPlane) : dist a b ≤ |a 0 - b 0| + |a 1 - 
   nlinarith [sq_abs (a 0 - b 0), sq_abs (a 1 - b 1),
     mul_nonneg (abs_nonneg (a 0 - b 0)) (abs_nonneg (a 1 - b 1))]
 
-theorem addBoundLe (s : LamDenseIsDenseLamData g) (i : Fin 2) : |withLpToLp_3 s i| ≤ 2 := DivNatRevTheory.addBoundLe s i
+theorem addBoundLe (s : GridCell g) (i : Fin 2) : |withLpToLp_3 s i| ≤ 2 := DivNatRevTheory.addBoundLe s i
 
-theorem isLeAddBoundLe (e : MeasureProdCondition g) (i : Fin 2) : |withLpToLp_2 e i| ≤ 2 :=
+theorem isLeAddBoundLe (e : GridEdge g) (i : Fin 2) : |withLpToLp_2 e i| ≤ 2 :=
   DivNatRevTheory.isLeAddBoundLe e i
 
-theorem fwdAbsSubComm (s : LamDenseIsDenseLamData g) (l : weierstrassCurveSubmodule) :
+theorem fwdAbsSubComm (s : GridCell g) (l : CellLeg) :
     |withLpToLp_3 s 0 - withLpToLp_2 (succCastSucc s l) 0| + |withLpToLp_3 s 1 - withLpToLp_2 (succCastSucc s l) 1| = 1 / g := by
   obtain ⟨i, b⟩ := l
   rw [DivNatRevTheory.midIdentity_6 s i, DivNatRevTheory.midIdentity_3, DivNatRevTheory.finCasesInProof_2]

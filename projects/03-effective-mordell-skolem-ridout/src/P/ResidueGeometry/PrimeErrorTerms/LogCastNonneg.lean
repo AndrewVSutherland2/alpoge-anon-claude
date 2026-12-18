@@ -39,7 +39,7 @@ theorem logCastNonneg : ContainsSpecialLinearLogCondition := by
     have p2 := hB.hPowLeJ
     have p3Impl : J ^ 2 ≤ J ^ 10 := pow_le_pow_right₀ (by linarith) (by norm_num)
     nlinarith
-  choose ζ' comapSubmodule_3 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
+  choose ζ' argumentInProof_175 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
     existsLam (hKN P h.1 h.2).2 hη.le (nonemptyIffNeEmptyEmpty h0 h1 hη existsCongr hL small)
       (lowIooSubsetIooSubset h0 h1 hη existsCongr low (high.trans h.1)) (cardBound_21 h0 h1 hη existsCongr) (lam := leCeilPrimes b J)
       fun l hl => (mem l hl).2.trans logBound_17
@@ -58,7 +58,7 @@ theorem logCastNonneg : ContainsSpecialLinearLogCondition := by
       PrimeNeZeroLamSideData (subringMembership J) Λ (leCeilPrimes b J) (adjoinRange_26 P) (ζ P) := by
     intro P h h'
     have hh : J ^ 10 ≤ ((P : ℕ) : ℝ) ∧ ((P : ℕ) : ℝ) ≤ 2 * J ^ 10 := ⟨h, h'⟩
-    exact (comapSubmodule_3 P hh).congr (by funext σ _; exact dif_pos hh) (by funext σ _; exact dif_pos hh)
+    exact (argumentInProof_175 P hh).congr (by funext σ _; exact dif_pos hh) (by funext σ _; exact dif_pos hh)
   exact ⟨⟨b, C, c₀, J, hA, hB, ζ, adjoinRange_26, logInProof_11, hPowBound_146⟩, rfl, rfl, rfl, rfl⟩
 
 end Arithmetic.E.PairMemDomUpperData

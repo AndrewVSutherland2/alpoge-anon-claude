@@ -1,5 +1,5 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.SublatticeSubCondition2
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 section
 
@@ -25,7 +25,7 @@ private theorem redBound_4 (A : ArithmeticGaussianGeometry) (d : ArakelovDegree 
   obtain ⟨le, index⟩ := A.map_red_le_and_rel_le P (Matrix.fromCols (1 : Matrix Unit Unit ℤ) 1) (ArithmeticGaussianGeometry.directSumSubspace U U')
   have bound := ENNReal.toReal_mono fin index
   rw [FiniteMassSubmoduleSystem.relEqSub le, ← ArithmeticGaussianGeometry.toRealIdentity, ← ArithmeticGaussianGeometry.matrixIdentity_86] at bound
-  simpa only [ArithmeticGaussianGeometry.directSumSubspace, cast, A.red_directSum, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, FiniteMassSubmoduleSystem.subCardEq]
+  simpa only [ArithmeticGaussianGeometry.directSumSubspace, cast, A.red_directSum, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS, FiniteMassSubmoduleSystem.subCardEq]
       using bound
 
 theorem boundRedBound : R1Impl := by

@@ -31,7 +31,7 @@ private theorem sumBound_32 {ι : Type} [Fintype ι] (A : ι → MixedSampleSpac
   rw [e]
   exact measureReal_biUnion_finset_le _ _
 
-private theorem artinLSeriesGt_3 {Γ Δ : Type} (f : Γ → Δ) (Z : MixedSampleSpace → Γ) : IsDeterminedBy (fun o => f (Z o)) Z :=
+private theorem isDeterminedBy_comp {Γ Δ : Type} (f : Γ → Δ) (Z : MixedSampleSpace → Γ) : IsDeterminedBy (fun o => f (Z o)) Z :=
   fun ω ω' h => by simp only [h]
 
 private theorem injectiveElimInr_10 {Pl rInProof_4 σ : Type} (e : InjectiveElimCondition Pl rInProof_4 σ) : Function.Injective (elimInr_18 e) := by
@@ -141,9 +141,9 @@ theorem existsNeZeroSubmodule_3 (c₁ : ℕ) :
       invFun := fun V => (fun α => V.1 α - ((V.2 α).val : ZMod (Q α)), V.2)
       left_inv := fun V => Prod.ext (funext fun α => by simp [zMod_2]) rfl
       right_inv := fun V => Prod.ext (funext fun α => by simp [zMod_2]) rfl }
-  have hU2Impl : IsUniformLocal (pairVariables ElimInlCondition Z) := ExportDependsOnTheory.submoduleIndep hU eqv
+  have argumentInProof_197 : IsUniformLocal (pairVariables ElimInlCondition Z) := ExportDependsOnTheory.submoduleIndep hU eqv
   obtain ⟨-, hZu, hIndepIdentity_4⟩ := indepIff.1 hU
-  obtain ⟨hBuImpl, -, hBZ⟩ := indepIff.1 hU2Impl
+  obtain ⟨hBuImpl, -, hBZ⟩ := indepIff.1 argumentInProof_197
   have locInProof_66 : IsUniformLocal (submoduleZMod_34 e Z) := GaloisConjugateShifts.SumComplSumCongrTheory.posGt_5 N (elimInr_18 e) hinj (fun β o => Z o β) hZu
   have hbasisInl : IsUniformLocal (submoduleZMod_34 e ElimInlCondition) := GaloisConjugateShifts.SumComplSumCongrTheory.posGt_5 Q (elimInr_18 e) hinj (fun β o => ElimInlCondition o β) hBuImpl
   have hIndepIdentity_147 : Indep (submoduleZMod_34 e Z) (submoduleZMod_34 e B') :=
@@ -253,9 +253,9 @@ theorem existsNeZeroSubmodule_3 (c₁ : ℕ) :
     funext x
     rcases x with π | i
     · simp only [Sum.elim_inl]
-      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement (squarefreeInProof_10 (e.lo π)) 1, one_smul]; rfl
+      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.window_spec (squarefreeInProof_10 (e.lo π)) 1, one_smul]; rfl
     · simp only [Sum.elim_inr]
-      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement (squarefreeInProof_10 (e (Sum.inr i))) 1, one_smul]; rfl
+      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.window_spec (squarefreeInProof_10 (e (Sum.inr i))) 1, one_smul]; rfl
   rw [prodMulDistribHprod]
   refine hdist.trans ?_
   have hSBound_3 : (100 : ℝ) ≤ sc.T ^ (c₁ + 1) := le_trans hT (le_self_pow₀ coefficientNormInProof (by omega))

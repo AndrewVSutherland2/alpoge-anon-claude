@@ -60,7 +60,7 @@ theorem zModBound_7 {σ Γ : Type} [Fintype σ] [DecidableEq σ] {Z : MixedSampl
     cases α <;> rfl
   ·
     have hloc : Loc (fun ω => E β ω ≠ submoduleInProof_2 m (V β) ω) :=
-      (Loc.evalEqZero (hE.1.comp fun t => t β) (hZImpl.rootSharpMordellConjecture (hV β))).comp fun p : ZMod m × ℤ => p.1 ≠ (p.2 : ZMod m)
+      (Loc.evalEqZero (hE.1.comp fun t => t β) (hZImpl.of_isDeterminedBy (hV β))).comp fun p : ZMod m × ℤ => p.1 ≠ (p.2 : ZMod m)
     have : (fun ω => (Option.elim (some β) (matrixInProof_7 ω) fun β => E₁ ω β) ≠ submoduleInProof_2 m (V β) ω) =
         moveVar g (fun ω => E β ω ≠ submoduleInProof_2 m (V β) ω) := by
       funext ω

@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition6
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFunctionDifferentiable
 
 public section
 
@@ -202,7 +202,7 @@ private theorem differentiableGt_8 {τ : Matrix (Fin g) (Fin g) ℂ}
       _ ≤ ‖z₀‖ + ‖x - z₀‖ := norm_le_norm_add_norm_sub' x z₀
       _ ≤ R := by rw [hSubmoduleConditionEqMaxSubmodule]; linarith
   have hz₀ : z₀ ∈ Metric.ball z₀ 1 := Metric.mem_ball_self one_pos
-  have rEqZero : Summable fun n => cexpInProof_5 τ (idx n) shift z₀ := by
+  have argumentInProof_438 : Summable fun n => cexpInProof_5 τ (idx n) shift z₀ := by
     have hC : 2 * π * R ≤ 2 * π * R + 1 := by linarith
     have hnorm : Summable fun n => ‖cexpInProof_5 τ (idx n) shift z₀‖ :=
       hprodImpl.of_nonneg_of_le (fun n => norm_nonneg _)
@@ -211,12 +211,12 @@ private theorem differentiableGt_8 {τ : Matrix (Fin g) (Fin g) ℂ}
   exact (hasFDerivAt_tsum_of_isPreconnected (hprodImpl.mul_left (2 * π)) Metric.isOpen_ball
     (convex_ball z₀ 1).isPreconnected
     (fun n x _ => hasFDerivAtGt τ (idx n) shift x)
-    (fun n x hx => cexpLeExp_2 τ hq _ _ x (hball x hx)) hz₀ rEqZero
+    (fun n x hx => cexpLeExp_2 τ hq _ _ x (hball x hx)) hz₀ argumentInProof_438
     hz₀).differentiableAt
 
 end idxInProof_3
 
-theorem differentiableGt_2 : MatrixSiegelCondition_122 :=
+theorem differentiableGt_2 : ThetaFunctionDifferentiable :=
   fun _ _ _ c hτ => differentiableGt_8 hτ.2 c
 
 end Arithmetic.AbelianHeights

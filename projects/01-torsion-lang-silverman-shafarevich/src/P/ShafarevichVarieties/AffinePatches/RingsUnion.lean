@@ -117,10 +117,10 @@ theorem starIdentityIdealMap : CramerGeneratesSolutionsGlobalData → CharZeroIn
         exact (congrArg₂ (· * ·) (M2 j t α i c) ((hδ c _).trans (congrArg (δ c) (hc β))) :)
       · rw [Subalgebra.coe_pow, hvImpl, map_pow, hO.1, one_pow]
   choose w a b fb hQ using key
-  obtain ⟨m', π, hAlgebraMapNeZero_2, hs⟩ := idealInProof_2 AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ inferInstance ⟨N, n, d, N', d', r, q, e', l, S⟩ (CardZModCondition s N d)
+  obtain ⟨m', π, argumentInProof_406, hs⟩ := idealInProof_2 AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ inferInstance ⟨N, n, d, N', d', r, q, e', l, S⟩ (CardZModCondition s N d)
     (Fin q') _ (fun x => Fin (w x)) u u' θ ϑ ν (valueEqZero_11 d F₁) G₁ P M a b B hp injectiveIdentity valuationLePow fb ⟨none, M0, hQ none⟩
   have zMod_11 : ∀ i, ((ackMembership τ₁ i : A) : E) = ackMembership (fun i => (τ₁ i : E)) i := fun i => Fin.cases rfl (fun _ => rfl) i
-  refine ⟨m', π, hAlgebraMapNeZero_2, fun O hO => ⟨?_, fun j valuationLtOne => ?_⟩⟩
+  refine ⟨m', π, argumentInProof_406, fun O hO => ⟨?_, fun j valuationLtOne => ?_⟩⟩
   · obtain ⟨μ, u1, primrecGtUnpair, wittVector⟩ := evalEqFderiv O hO
     obtain ⟨R, hR, iR⟩ := fderivIdentity O (of fun b i => D μ b (z μ i) / z μ i) primrecGtUnpair wittVector
     obtain ⟨k1Impl, k2Impl⟩ := hQ (some (.inl μ)) O u1

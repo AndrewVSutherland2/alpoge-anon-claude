@@ -66,7 +66,7 @@ private theorem ChartOpensParameterLinearData.mvPolynomialIdentity_10 (X : Chart
   obtain ⟨u, u₀, q⟩ := h
   let c := X.valuationConditionIff
   let d : ChartsAndUniformization.OverSpecOpensData A.X (Fin m) := ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩
-  exact (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.sizeBound d (algebraMap K AlgebraicNumbers) e (P := (X.valuationIdentity_6 x).hom) ((ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul d (X.valueIdentity x)).2
+  exact (ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.sizeBound d (algebraMap K AlgebraicNumbers) e (P := (X.valuationIdentity_6 x).hom) ((ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.smul d (X.valueIdentity x)).2
     ⟨Units.mk0 u⁻¹ (inv_ne_zero u₀), (eq_inv_smul_iff₀ u₀).2 q.symm⟩)).imp fun _ => And.left
 
 theorem ChartOpensParameterLinearData.qMemRange [NumberField K] (X : ChartOpensParameterLinearData A (e.comp (algebraMap K AlgebraicNumbers)) g k N m)
@@ -123,7 +123,7 @@ theorem ChartOpensParameterLinearData.qMemRange [NumberField K] (X : ChartOpensP
   let φ (R : MatrixMvPolynomialMatrixZeroLocus B) : MatrixMvPolynomialMatrixZeroLocus A := Additive.ofMul (R.hom ≫ u)
   have key {R : MatrixMvPolynomialMatrixZeroLocus B} {a} (h : Pt.map B e rfl R = F.exp (S (W a))) : Pt.map A e rfl (φ R) = X.valuationIdentity_6 (T a) := by
     obtain ⟨y, k⟩ : ∃ y, ch.AevalIdentityCondition R.xIdentity_2 y :=
-      ChartsAndUniformization.OverSpecOpensData.existsRelativeInequalityAt ⟨ch.1, ch.2, ch.3, ch.4, ch.5, ch.6, ch.7, ch.8⟩ R.xIdentity_2
+      ChartsAndUniformization.OverSpecOpensData.existsHasHomogeneousCoords ⟨ch.1, ch.2, ch.3, ch.4, ch.5, ch.6, ch.7, ch.8⟩ R.xIdentity_2
     have r := (rep a).2 ((coord R y _ h).1 k)
     obtain ⟨P, k'⟩ := X.mvPolynomialIdentity_10 r
     rw [show φ R = P from hu y R P k k']

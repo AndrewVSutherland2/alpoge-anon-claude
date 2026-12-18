@@ -181,11 +181,11 @@ def PrimeNumberFieldCondition_3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type
 def mvPolynomialMatrix : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [NumberField K] (ι : K →+* ℂ) τ (φ : matrixZMod_2 p)
   (j : K), 37 ≤ p → ι j = modularFormDiscriminant τ → AddBoundPderivGtSubmoduleAndData ι τ φ → CardFilterCondition p τ →
   mulIdentity_5 φ ^ 2 ≤ 10 ^ 50 * (finrank ℚ K + mulIdentity_5 φ * √(finrank ℚ K)) * (ht j + log p ^ 3 + mNePolynomial p j) + 100 * logDiscr_2 K
-def GenusBoxCondition : Prop := ∀ (F : Type) [Field F] [NumberField F] (W : WeierstrassCurve F) [W.IsElliptic] (p : ℕ)
+def ImageDichotomy : Prop := ∀ (F : Type) [Field F] [NumberField F] (W : WeierstrassCurve F) [W.IsElliptic] (p : ℕ)
   [Fact p.Prime], 37 ≤ p → GaloisImages.WithoutComplexMultiplication W → (GaloisImages.ContainsSpecialLinear W p → ¬(p : ℤ) ∣ discr F → GaloisImages.Full W p) ∧
   (¬GaloisImages.ContainsSpecialLinear W p ∨ GaloisImages.ZModPointsCondition W p → ∃ (K : Type) (_ : Field K) (_ : NumberField K) (ι : K →+* ℂ) (τ : ℍ) (φ : matrixZMod_2 p),
     finrank ℚ K ≤ 60 * finrank ℚ F ∧ AddBoundPderivGtSubmoduleAndData ι τ φ ∧ (φ.det = 0 → GaloisImages.PointsAddOrderOfCondition W p ∧ ¬GaloisImages.ZModPointsCondition W p))
-def SubTranscendentalCondition : Prop := NumberFieldHeightOneSpectrum_7 → Ext → ClosedConditionDimCondition_2 → GenusBoxCondition → AlgebraMapCondition_3 → Dual → ArithmeticCardConditionCarrier → PrimeNumberFieldCondition_3 → mvPolynomialMatrix → GaloisImages.PrimeDepDepData
+def SubTranscendentalCondition : Prop := NumberFieldHeightOneSpectrum_7 → Ext → ClosedConditionDimCondition_2 → ImageDichotomy → AlgebraMapCondition_3 → Dual → ArithmeticCardConditionCarrier → PrimeNumberFieldCondition_3 → mvPolynomialMatrix → GaloisImages.PrimeDepDepData
 
 end
 end LargeGaloisImage

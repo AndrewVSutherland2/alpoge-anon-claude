@@ -5,14 +5,14 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace ArithmeticAllDegreesFormCondition_2
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem xEqY_2 {L : Type*} [CompleteRankLattice L] {x y : L2Filtration L} (h : ∀ ε > 0, CondSuccCondition x y ε) : x = y := by
-  have le : ∀ {x y : L2Filtration L}, (∀ ε > 0, CondSuccCondition x y ε) → ∀ a, x.step a ≤ y.step a := fun {x y} h a => by
+theorem xEqY_2 {L : Type*} [CompleteRankLattice L] {x y : L2Filtration L} (h : ∀ ε > 0, ShiftClose x y ε) : x = y := by
+  have le : ∀ {x y : L2Filtration L}, (∀ ε > 0, ShiftClose x y ε) → ∀ a, x.step a ≤ y.step a := fun {x y} h a => by
     rw [y.left a]
     exact le_iInf₂ fun b hb => by simpa [sub_sub_cancel] using (h (a - b) (sub_pos.2 hb)).1 a
   exact L2Filtration.ext (funext fun a => le_antisymm (le h a) (le (fun ε hε => (h ε hε).symm) a))
@@ -74,11 +74,11 @@ theorem ruleZeta : ArithmeticAllDegreesFormCondition_2 := by
   have sub := hζ.sub E i a hE ha
   refine xEqY_2 fun ε hε => ?_
   obtain ⟨Φ, Ψ, hΦ, hΨ, -, hn'⟩ := isOpenMemTarget (ε / 2) (half_pos hε)
-  have h0 : CondSuccCondition (isHomogeneousInProof hΦ (ζ E a)) (ξ Z w a) (ε / 2) := by
+  have h0 : ShiftClose (isHomogeneousInProof hΦ (ζ E a)) (ξ Z w a) (ε / 2) := by
     have := hn' false
     rw [← base]
     simpa [L, b, Matrix.one_mul] using this
-  have h1 : CondSuccCondition (isHomogeneousInProof hΦ (ζ E a)) (ξ Z (w.submatrix i id) a') (ε / 2) := by
+  have h1 : ShiftClose (isHomogeneousInProof hΦ (ζ E a)) (ξ Z (w.submatrix i id) a') (ε / 2) := by
     have e : ζ E a = ξ E (S.map (Int.cast : ℤ → WittVectorSubfieldCarrier p)) a' := sub.trans pulled
     rw [e, ← hMulEqSubmatrix]
     simpa [L, b] using hn' true

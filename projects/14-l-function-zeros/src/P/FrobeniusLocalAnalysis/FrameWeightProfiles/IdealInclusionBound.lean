@@ -1,8 +1,8 @@
 module
 
-public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.FrobeniusChainProfiles
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
-public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.NLeMToNNRealLeToNNReal
+public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.LogToNNRealExcept
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.MatrixLePow
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.PowBound
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixLePow
@@ -18,15 +18,15 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem idealInclusionBound_6 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem idealInclusionBound_6 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (f : ι → MvPolynomialSubringCondition L) (n m F : ℕ) (Λ : ℝ) (q : ℕ) [NeZero q]
       (X : MixedSampleSpace → expIdentity E.w.D q) (a : ι) (τ : L ≃ₐ[ℚ] L) (i : ℕ), E.NLeMDepthLeDisjointNLeMData f n m F Λ → f a τ i ≠ 0 →
       IntegralIdentityLogCondition E.w E.sc m q → E.TopCondition m (2 * F) q → (q : ℝ) * E.Υ ≤ Real.exp (E.Z ^ 2) → IsUniformLocal X →
-      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i (f a τ i))) q X)
-          (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.toNNRealInProof_13 (E.localStarCondition (artinLSeriesLocalResolutionData_3 f) (E.logInProof_8 (τ, i))) F
+      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i (f a τ i))) q X)
+          (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.toNNRealInProof_13 (E.localStarCondition (familySum f) (E.logInProof_8 (τ, i))) F
             (E.logInProof_8 (τ, i)))) q X)) ≤
-        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i (f a τ i))) q X)
-          (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F)) q X)) +
+        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i (f a τ i))) q X)
+          (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (familySum f)) F)) q X)) +
           E.g.β * (E.Z ^ k)⁻¹ := by
   classical
   intro k
@@ -77,9 +77,9 @@ theorem idealInclusionBound_6 (hH : QuantitativeImpl.NeZeroMeasurableConditionCo
   have hred := h₁ E hCoeffMemExpBound f n m F Λ q X a τ i hI hfaImpl hAdm hPosIdentity hX
   have huv := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.powLeMatrix_5 E.ℛ hMatrixEqLeTrans (initInProof_2 hFV) (initInProof_2 hSubMemIdeal) hAdm hAdm hX hX
   have hwv := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.powLeMatrix_5 E.ℛ hMatrixEqLeTrans (initInProof_2 hContinuousIdentity) (initInProof_2 hSubMemIdeal) hAdm hAdm hX hX
-  have hdist : dist (E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.toNNRealInProof_13 (E.localStarCondition (artinLSeriesLocalResolutionData_3 f) (E.logInProof_8 (τ, i))) F
-      (E.logInProof_8 (τ, i)))) q X ⊞₂ E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (NLeMHantiTheory.artinLSeriesLocalResolutionData_11 E (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F
-        (E.logInProof_8 (τ, i)))) q X) (E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F)) q X) ≤
+  have hdist : dist (E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.toNNRealInProof_13 (E.localStarCondition (familySum f) (E.logInProof_8 (τ, i))) F
+      (E.logInProof_8 (τ, i)))) q X ⊞₂ E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (NLeMHantiTheory.logToNNRealExcept E (E.localStarCondition (familySum f)) F
+        (E.logInProof_8 (τ, i)))) q X) (E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (familySum f)) F)) q X) ≤
         E.sc.e * E.sc.T ^ 2 := by
     have hA' := initInProof_2 analyticAtInProof_74
     rw [hsplit] at hA' ⊢

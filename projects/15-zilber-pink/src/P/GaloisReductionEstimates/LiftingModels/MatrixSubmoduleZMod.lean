@@ -44,7 +44,7 @@ def submoduleZModMatrix (j : ℕ) (θ : ℝ≥0) (u : W.M.F) (i : ℕ) : W.M.F :
 
 def matrixSubmoduleZMod_2 (W : ResidueGaussianGeometry p) (j : ℕ) : W.M.F := truncEntropySum W (j + 1) (submoduleZMod_6 p j 0) ⊞₂ truncEntropySum W (j + 1) (submoduleZMod_6 p j 1)
 
-theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : GeneralPositionImpl (flatInProof p j a b) (submoduleZMod_60 p j a b) := by
+theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : IsUniformEncoding (flatInProof p j a b) (submoduleZMod_60 p j a b) := by
   unfold submoduleZMod_60
   exact (generalPositionSubmoduleZMod h).bijectiveGtSmoothCurve ((zMod_30 p (j + 1)).bijective.prodMap (zMod_30 p (j + 1)).bijective)
 
@@ -79,7 +79,7 @@ private theorem submoduleMatrixMono_2 {Z : MixedSampleSpace → ZMod (p ^ (j + 1
   ((submoduleMatrix_3 hZImpl).mono h).renamingZIdentity (generalPositionSubmoduleZMod hab).mvPolynomialEqZero
 
 private theorem submoduleZMod_99 (c c' : ZMod p) (a b : ℕ) :
-    IsDeterminedBy (natDegreeNeEval_2 c c' (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
+    IsDeterminedBy (digitwiseLinearCombination c c' (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
   xInProof_8 fun x y => (zMod_30 p (j + 1)).symm (c • zMod_30 p (j + 1) x + c' • zMod_30 p (j + 1) y)
 
 private theorem submoduleZMod_104 (a b : ℕ) : IsDeterminedBy (submoduleZMod_60 p j a b) (submoduleZMod_9 p j a b) := by
@@ -98,9 +98,9 @@ private theorem submoduleZModEqSpanRange (D : PrimeDigitModel W) : entropyFiltra
   exact leAntisymmSetoidBoundEq (submoduleZMod_104 0 1) (submoduleZMod_103 0 1)
 
 theorem SubmoduleMatrixCondition_3.submoduleZMod_91 (R : SubmoduleMatrixCondition_3 W j d Ξ hyInProof_2) {a b : ℕ} (ha : a < d) (hb : b < d) (hab : a ≠ b) :
-    L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (entropyFiltration W (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
+    L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (entropyFiltration W (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
-  have hU : IsUniformLocal (natDegreeNeEval_2 (1 : ZMod p) 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
+  have hU : IsUniformLocal (digitwiseLinearCombination (1 : ZMod p) 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
     (indepGt_5 (zModInjectiveIffBijective one_ne_zero 1 (generalPositionSubmoduleZMod hab).valuationIdentity_2)).1
   have h := R.zMod_3 D (fun _ => 1) (fun _ => IsBoundedWeight.const 1) _ hU fun i hi => by
     rw [zModIdentity_14 1 1 _ _ hi]
@@ -121,9 +121,9 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_35 (R : SubmoduleMatrixConditio
 
 theorem SubmoduleMatrixCondition_3.submoduleZModGt_11 (R : SubmoduleMatrixCondition_3 W j d Ξ hyInProof_2) (hp : 3 ≤ p) {a b : ℕ} (ha : a < d) (hb : b < d)
     (hab : a ≠ b) :
-    IsAsymptotic Ξ (entropyFiltration W fun ω => submoduleZMod_6 p j a ω + submoduleZMod_6 p j b ω) (entropyFiltration W (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
+    IsAsymptotic Ξ (entropyFiltration W fun ω => submoduleZMod_6 p j a ω + submoduleZMod_6 p j b ω) (entropyFiltration W (digitwiseLinearCombination 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
   have hU := (generalPositionSubmoduleZMod (p := p) (j := j) hab).valuationIdentity_2
-  have hP : IsUniformLocal (natDegreeNeEval_2 (1 : ZMod p) 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
+  have hP : IsUniformLocal (digitwiseLinearCombination (1 : ZMod p) 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
       (indepGt_5 (zModInjectiveIffBijective one_ne_zero 1 hU)).1
   have hS : IsUniformLocal fun ω => submoduleZMod_6 p j a ω + submoduleZMod_6 p j b ω := (indepGt_5 (addGt_2 hU)).1
   unfold IsAsymptotic
@@ -150,21 +150,21 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
     (disjointInProof_3 (by omega))
   have algebraMapIdeal : Indep (fun ω => submoduleZMod_6 p j 0 ω + submoduleZMod_6 p j m ω) (fun ω => submoduleZMod_6 p j 1 ω + submoduleZMod_6 p j m' ω) :=
     i0.mono (xInProof_8 (· + ·)) (xInProof_8 (· + ·))
-  have hEvalDistinctEqPull : Indep (natDegreeNeEval_2 (1 : ZMod p) 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m))
-      (natDegreeNeEval_2 (1 : ZMod p) 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m')) :=
+  have hEvalDistinctEqPull : Indep (digitwiseLinearCombination (1 : ZMod p) 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m))
+      (digitwiseLinearCombination (1 : ZMod p) 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m')) :=
     i0.mono (submoduleZMod_99 1 1 0 m) (submoduleZMod_99 1 1 1 m')
   have eSImpl : entropyFiltration W (fun ω => submoduleZMod_9 p j 0 1 ω + submoduleZMod_9 p j m m' ω) =
       entropyFiltration W (fun ω => submoduleZMod_6 p j 0 ω + submoduleZMod_6 p j m ω) ⊞₂ entropyFiltration W (fun ω => submoduleZMod_6 p j 1 ω + submoduleZMod_6 p j m' ω) :=
     (entropyFiltration_pair_and_orthogonal_of_indep algebraMapIdeal).1
   have eD : entropyFiltration W (fun ω => submoduleZMod_60 p j 0 1 ω + submoduleZMod_60 p j m m' ω) =
-      entropyFiltration W (natDegreeNeEval_2 (1 : ZMod p) 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m)) ⊞₂
-        entropyFiltration W (natDegreeNeEval_2 (1 : ZMod p) 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m')) := by
+      entropyFiltration W (digitwiseLinearCombination (1 : ZMod p) 1 (submoduleZMod_6 p j 0) (submoduleZMod_6 p j m)) ⊞₂
+        entropyFiltration W (digitwiseLinearCombination (1 : ZMod p) 1 (submoduleZMod_6 p j 1) (submoduleZMod_6 p j m')) := by
     rw [← (entropyFiltration_pair_and_orthogonal_of_indep hEvalDistinctEqPull).1]
     refine leAntisymmSetoidBoundEq (fun ω ω' h => ?_) (fun ω ω' h => ?_) <;>
       [have e := congrArg (Prod.map (zMod_30 p (j + 1)) (zMod_30 p (j + 1))) h;
         have e := congrArg (Prod.map (zMod_30 p (j + 1)).symm (zMod_30 p (j + 1)).symm) h] <;>
-      exact Prod.ext (by simpa [natDegreeNeEval_2, submoduleZMod_60] using congrArg Prod.fst e)
-        (by simpa [natDegreeNeEval_2, submoduleZMod_60] using congrArg Prod.snd e)
+      exact Prod.ext (by simpa [digitwiseLinearCombination, submoduleZMod_60] using congrArg Prod.fst e)
+        (by simpa [digitwiseLinearCombination, submoduleZMod_60] using congrArg Prod.snd e)
   have instFintypeInProof : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (entropyFiltration W (fun ω => submoduleZMod_60 p j 0 1 ω + submoduleZMod_60 p j m m' ω)) :=
     eD ▸ SubmoduleCardCondition_3.box _ (R.submoduleZMod_91 d0 hmdImpl (by omega)) _ (R.submoduleZMod_91 d1 hInfApply (by omega))
   have hLamEqLamSubmodule : IsAsymptotic Ξ (entropyFiltration W (fun ω => submoduleZMod_9 p j 0 1 ω + submoduleZMod_9 p j m m' ω))
@@ -179,21 +179,21 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
       IsDeterminedBy Z (pairVariables (submoduleZMod_9 p j 0 1) (submoduleZMod_9 p j m m')) →
       conePairing (entropyFiltration W Z) (negCoordinateFiltration W (flatInProof p j 0 1 ∪ flatInProof p j m m')) = -radius (entropyFiltration W Z) ^ 2 := by
     intro Γ Z hZImpl hf
-    have hon : (FamElimInrDepNilData.cardLeMul (flatInProof p j 0 1 ∪ flatInProof p j m m')).subringInProof_3 (entropyFiltration W Z) :=
+    have hon : (RenamedBlock.ofFinset (flatInProof p j 0 1 ∪ flatInProof p j m m')).subringInProof_3 (entropyFiltration W Z) :=
       subringInProof_29 dotProductInProof.is ((submoduleMatrix_3 hZImpl).mono hf)
     have := topInProof_4 hon
     rw [dotProductInProof.is.top (W := W), oneSmulDisjointEq] at this
     rw [radius_sq_entropyFiltration_eq_entropy (W := W) hZImpl, ← conePairing_eq_entropy_of_isDeterminedBy (W := W) dotProductInProof.valuationIdentity_2.1 hf]
-    unfold RadialMetricAction.IdealIndRenameBindData at this
+    unfold RadialMetricAction.ConePairingsCancelAt at this
     linarith [RadialMetricAction.matrixIdentity (entropyFiltration W Z) (negCoordinateFiltration W (flatInProof p j 0 1 ∪ flatInProof p j m m')),
       RadialMetricAction.matrixIdentity (entropyFiltration W Z) (entropyFiltration W (pairVariables (submoduleZMod_9 p j 0 1) (submoduleZMod_9 p j m m')))]
-  have liftInProof_8 : Loc fun ω => submoduleZMod_9 p j 0 1 ω + submoduleZMod_9 p j m m' ω := dotProductInProof.valuationIdentity_2.1.rootSharpMordellConjecture (xInProof_8 (· + ·))
+  have liftInProof_8 : Loc fun ω => submoduleZMod_9 p j 0 1 ω + submoduleZMod_9 p j m m' ω := dotProductInProof.valuationIdentity_2.1.of_isDeterminedBy (xInProof_8 (· + ·))
   have mvPolynomialLam : IsDeterminedBy (fun ω => submoduleZMod_60 p j 0 1 ω + submoduleZMod_60 p j m m' ω) (pairVariables (submoduleZMod_9 p j 0 1) (submoduleZMod_9 p j m m')) :=
     xInProof_8 fun x y =>
       Prod.map (zMod_30 p (j + 1)) (zMod_30 p (j + 1)) x + Prod.map (zMod_30 p (j + 1)) (zMod_30 p (j + 1)) y
   have tNotMem : IsAsymptotic Ξ (submoduleZMod_24 W j m m') (submoduleZModMatrix_2 W j m m') := by
     refine (matrixInProof_107 R.topInProof instFintypeInProof traceEqMul_2 hLamEqLamSubmodule (leAntisymmTransEq _ _)).2 (le_of_eq ?_)
-    rw [hSubmoduleLoc (dotProductInProof.valuationIdentity_2.1.rootSharpMordellConjecture mvPolynomialLam) mvPolynomialLam, hSubmoduleLoc liftInProof_8 (xInProof_8 (· + ·)), hLamEqLamSubmodule.castGtNeSec.2.1]
+    rw [hSubmoduleLoc (dotProductInProof.valuationIdentity_2.1.of_isDeterminedBy mvPolynomialLam) mvPolynomialLam, hSubmoduleLoc liftInProof_8 (xInProof_8 (· + ·)), hLamEqLamSubmodule.castGtNeSec.2.1]
   have hBoxIdentity_6 : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (submoduleZModMatrix_2 W j m m') := SubmoduleCardCondition_3.box _ instFintypeInProof _ traceEqMul_2
   have finrankInProof_3 : IsAsymptotic Ξ u b := by
     unfold IsAsymptotic; rwa [R.two 0 d0 1 d1 zero_ne_one u b (hu.renamingZIdentity hI.mvPolynomialEqZero) (hb.renamingZIdentity hI.mvPolynomialEqZero)]
@@ -210,7 +210,7 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
   have algebraMapInProof_157 : IsFixedByStabilizer (submoduleZMod_60 p j 0 1) b := hb.mono (submoduleZMod_103 0 1)
   have pu := topInProof_4 (subringInProof_29 hB hu)
   have pb := topInProof_4 (subringInProof_29 hB' algebraMapInProof_157)
-  unfold RadialMetricAction.IdealIndRenameBindData at pu pb
+  unfold RadialMetricAction.ConePairingsCancelAt at pu pb
   rw [hB.top, hNatDegreeLeN_3] at pu
   rw [hB'.top, hHBUnionIdentity, hSubmoduleZModIdentity_10] at pb
   refine ⟨(matrixInProof_107 R.topInProof cardFactorial (SubmoduleCardCondition_3.smul θ _ hBoxIdentity_6) finrankInProof_3 (subfieldGe tNotMem θ)).2 ?_,
@@ -246,7 +246,7 @@ theorem logHeightLeFinrank_3 (D : PrimeDigitModel W) (hp : 3 ≤ p) {γ γ' : �
   have h1 : ∀ i, IsBoundedWeight p ((fun _ => 1 : ℕ → ℝ → ℝ≥0) i) := fun _ => IsBoundedWeight.const 1
   have PolynomialEvalCondition := (zMod_64 (n := j + 1) D hγ θ).singleIdentity_2 (zMod_64 (n := j + 1) D hγ' θ)
   have hMatrixDistinct := singleIdentityEqSubmoduleZMod (j := j) D (γ ⊓ fun _ _ => θ) (γ' ⊓ fun _ _ => θ) 0 1
-  set PrimrecConstCondition := singleIdentity_2 (zMod_16 (n := j + 1) D (γ ⊓ fun _ _ => θ)) (zMod_16 D (γ' ⊓ fun _ _ => θ)) with hAevalEqZero
+  set PrimrecConstCondition := singleIdentity_2 (zMod_16 (n := j + 1) D (γ ⊓ fun _ _ => θ)) (zMod_16 D (γ' ⊓ fun _ _ => θ)) with argumentInProof_403
   have hb : digitFiltration D (j + 1) γ (submoduleZMod_6 p j 0) ⊞₂ digitFiltration D (j + 1) γ' (submoduleZMod_6 p j 1) =
       ξ ⊞₂ PrimrecConstCondition (submoduleZMod_60 p j 0 1) := by
     rw [hξ, hMatrixDistinct, ← (addEqMatrix D hα hα' hβ hβ' hU).1]

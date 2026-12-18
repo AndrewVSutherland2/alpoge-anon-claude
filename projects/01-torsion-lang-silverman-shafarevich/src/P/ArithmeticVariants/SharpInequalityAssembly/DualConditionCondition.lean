@@ -92,7 +92,7 @@ def MonotoneConditionCondition_8 : Prop := ∀ a G G', MatrixTranslateIsSymmPhas
 def MonotoneConditionTowerCondition : Prop := ∀ E a G G', MatrixTranslateIsSymmPhaseCases a G G' → PairMvPolynomialCondition_3 G → MvPolynomialCardCondition_61 E →
   PairCardCondition_3 (fun g => E (2 * (g + 1) ^ 4)) G'
 def MonotoneConditionTowerCondition_2 : Prop := MonotoneConditionCondition → NumberFieldFinitePlaceCondition_3 → PairNumberFieldCondition → IntermediateFieldSubmoduleMatrixData PairMvPolynomialCondition_3 → IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10 →
-  LangCondition_4 → ArithmeticCondition_160 → MonotoneConditionCondition_8 → MonotoneConditionTowerCondition → MonotoneCondition_6 → TowerCondition_6 →
+  BoundedAlgebraicRelation → ArithmeticCondition_160 → MonotoneConditionCondition_8 → MonotoneConditionTowerCondition → MonotoneCondition_6 → TowerCondition_6 →
   PairMvPolynomialCondition_8 (fun g => tower 3 (10 ^ 23 * (g + 1) ^ 60)) ArithmeticEffectiveFormCondition
 def DualConditionCondition_13 : Prop := DualCondition_2 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → ∀ E q, PairMvPolynomialCondition_8 E ArithmeticEffectiveFormCondition → PairMvPolynomialCondition_8 E q
 

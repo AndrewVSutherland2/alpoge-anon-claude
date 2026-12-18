@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ArithmeticPointsCondition
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField FieldOfModuli
 open scoped Classical
@@ -71,4 +71,4 @@ theorem algHgen : CombConditionCondition := by
   exact (evalEqPow.square Ω' F' X' ι d' a (by omega) (by rw [hcard, hgg]; omega)
     (fun l => (ha l).1)).1 hnfImpl q hq (fun l => h _ _ (ha l).1)
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

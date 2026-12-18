@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.BinaryFormValueBounds.LogCondition
+import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamE
 import P.AbcPolynomialMethod.ExplicitRoth.CoefficientNormLeSub
 
 section
@@ -61,7 +61,7 @@ theorem rothBound_of_reduced_approximations {d t : ℕ} (hd : 2 ≤ d) {C : ℝ}
         (y : ℝ) ^ (-(2 + 11 / (12 * ((t : ℝ) + 1)))) / ((d : ℝ) * coefficientNorm f * (coefficientNorm f + 1) ^ d) < |α - x /
             y|) :
     RothBoundAt d (1 / ((t : ℝ) + 1)) (((d : ℝ) + 4) * (C + 8 * ((d : ℝ) + 2) * ((t : ℝ) + 1))) := by
-  intro f hfd hirr α hα x y hy differentiableOnEqExp
+  intro f hfd hirr α hα x y hy argumentInProof_397
   have hYLeP : (0 : ℝ) < y := by exact_mod_cast hy
   have hy1 : (1 : ℝ) ≤ y := by exact_mod_cast hy
   have hF0 : optionEquivLeftEqAeval_2 (OneLeAbsCastAbsTheory.mvPolynomialInProof_191 d f) x y ≠ 0 :=
@@ -163,7 +163,7 @@ theorem approximationError_gt_of_binaryFormBounds {adm : ℕ → ℕ → ℝ →
         (Int.castRingHom ℚ)))
     {α : ℝ} (hα : Polynomial.aeval α f = 0) {x y : ℤ} (hy : 0 < y) (hxy : IsCoprime x y) (h1 : |α -
         x / y| ≤ 1)
-    (hY : (C (logInProof_29 d t) d (arithmeticRoth_9 t) : ℝ) * (1 + Real.log (coefficientNorm f)) ≤ Real.log y) :
+    (hY : (C (logInProof_29 d t) d (twelveFoldIndex t) : ℝ) * (1 + Real.log (coefficientNorm f)) ≤ Real.log y) :
     (y : ℝ) ^ (-(2 + 11 / (12 * ((t : ℝ) + 1)))) / ((d : ℝ) * coefficientNorm f * (coefficientNorm f + 1) ^ d) < |α - x / y|
         := by
   have hYLeP : (0 : ℝ) < y := by exact_mod_cast hy
@@ -171,16 +171,16 @@ theorem approximationError_gt_of_binaryFormBounds {adm : ℕ → ℕ → ℝ →
     have : (0 : ℝ) ≤ t := Nat.cast_nonneg t
     linarith
   have hD3EqAdd : (3 : ℝ) ≤ d := by exact_mod_cast hd
-  have hDerivativeIdentity_6 : 1 / (((arithmeticRoth_9 t : ℕ) : ℝ) + 1) = 1 / (12 * ((t : ℝ) + 1)) := by
-    rw [show ((arithmeticRoth_9 t : ℕ) : ℝ) + 1 = 12 * ((t : ℝ) + 1) by unfold arithmeticRoth_9; push_cast; ring]
+  have hDerivativeIdentity_6 : 1 / (((twelveFoldIndex t : ℕ) : ℝ) + 1) = 1 / (12 * ((t : ℝ) + 1)) := by
+    rw [show ((twelveFoldIndex t : ℕ) : ℝ) + 1 = 12 * ((t : ℝ) + 1) by unfold twelveFoldIndex; push_cast; ring]
   have hLogEqBy_128 : 1 / (12 * ((t : ℝ) + 1)) ≤ 1 / 12 :=
     one_div_le_one_div_of_le (by norm_num) (by linarith)
   have hAddIdentity_366 : 5 / (6 * ((t : ℝ) + 1)) ≤ 5 / 6 :=
     div_le_div_of_nonneg_left (by norm_num) (by norm_num) (by linarith)
-  have hkbImpl : 1 / (((arithmeticRoth_9 t : ℕ) : ℝ) + 1) ≤ (d : ℝ) - (2 + 5 / (6 * ((t : ℝ) + 1))) := by
+  have hkbImpl : 1 / (((twelveFoldIndex t : ℕ) : ℝ) + 1) ≤ (d : ℝ) - (2 + 5 / (6 * ((t : ℝ) + 1))) := by
     rw [hDerivativeIdentity_6]
     linarith
-  have hsum : (2 + 5 / (6 * ((t : ℝ) + 1))) + 1 / (((arithmeticRoth_9 t : ℕ) : ℝ) + 1) =
+  have hsum : (2 + 5 / (6 * ((t : ℝ) + 1))) + 1 / (((twelveFoldIndex t : ℕ) : ℝ) + 1) =
       2 + 11 / (12 * ((t : ℝ) + 1)) := by
     rw [hDerivativeIdentity_6]
     field_simp
@@ -203,15 +203,15 @@ theorem approximationError_gt_of_binaryFormBounds {adm : ℕ → ℕ → ℝ →
     rw [abs_of_pos hYLeP]
     exact le_max_right _ _
   have hMp : 0 < maxInProof_14 x y := lt_of_lt_of_le hYLeP hM
-  have hcondImpl : (C (logInProof_29 d t) d (arithmeticRoth_9 t) : ℝ) * (1 + Real.log (IsOpenIsConnectedCondition (OneLeAbsCastAbsTheory.mvPolynomialInProof_191
+  have hcondImpl : (C (logInProof_29 d t) d (twelveFoldIndex t) : ℝ) * (1 + Real.log (IsOpenIsConnectedCondition (OneLeAbsCastAbsTheory.mvPolynomialInProof_191
       d f))) ≤
       Real.log (maxInProof_14 x y) := by
     rw [OneLeAbsCastAbsTheory.mvPolynomialEqCoefficientNorm]
     exact hY.trans (Real.log_le_log hYLeP hM)
-  have hlowImpl := hC (logInProof_29 d t) d (arithmeticRoth_9 t) hn hd _ hK hkbImpl (OneLeAbsCastAbsTheory.mvPolynomialInProof_191 d f)
+  have hlowImpl := hC (logInProof_29 d t) d (twelveFoldIndex t) hn hd _ hK hkbImpl (OneLeAbsCastAbsTheory.mvPolynomialInProof_191 d f)
     ⟨OneLeAbsCastAbsTheory.mvPolynomialIsHomogeneous_12 hfd.le,
         OneLeAbsCastAbsTheory.squarefreeMvPolynomial hfd hirr⟩ x y hxy hF0 hcondImpl
-  set E : ℝ := (d : ℝ) - (2 + 5 / (6 * ((t : ℝ) + 1))) - 1 / (((arithmeticRoth_9 t : ℕ) : ℝ) + 1) with hBallIdentity_2
+  set E : ℝ := (d : ℝ) - (2 + 5 / (6 * ((t : ℝ) + 1))) - 1 / (((twelveFoldIndex t : ℕ) : ℝ) + 1) with hBallIdentity_2
   have hE0 : 0 ≤ E := by
     rw [hBallIdentity_2]
     linarith
@@ -317,7 +317,7 @@ theorem logInProof_124 {d : ℕ} (hd : 1 ≤ d) (t : ℕ) : IsRothExponentAdmiss
 
 theorem rothThresholds_of_binaryFormBounds : LogCondition_13 := by
   intro C hC d t hd
-  have h := rothBound_of_reduced_approximations (t := t) hd (C := (C (logInProof_29 d t) d (arithmeticRoth_9 t) : ℝ)) (Nat.cast_nonneg
+  have h := rothBound_of_reduced_approximations (t := t) hd (C := (C (logInProof_29 d t) d (twelveFoldIndex t) : ℝ)) (Nat.cast_nonneg
       _)
     (fun hD3EqAdd _ hfd hirr _ hα _ _ hy hxy h1 hY =>
       approximationError_gt_of_binaryFormBounds (adm := IsRothExponentAdmissible) hC (logInProof_124 (by omega) t) hD3EqAdd hfd hirr hα hy hxy h1 hY)

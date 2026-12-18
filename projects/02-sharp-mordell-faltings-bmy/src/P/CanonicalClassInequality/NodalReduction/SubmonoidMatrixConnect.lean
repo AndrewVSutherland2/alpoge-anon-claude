@@ -105,7 +105,7 @@ theorem submonoidMatrixConnect : EndConditionCardConditionCondition_2 := by
         MatrixLogIsOfFinAddOrderCondition β * M.lengthInProof β := by
       intro β hβ
       rw [hs, hs, (hlq β hβ).2]
-      have hAlgebraMapNeZero : lq β ≠ 0 := (hlq β hβ).1.ne'
+      have argumentInProof_405 : lq β ≠ 0 := (hlq β hβ).1.ne'
       have key : ((H (S.topInProof β).1 : ℚ) - H β.1) = (MatrixLogIsOfFinAddOrderCondition β : ℚ) * lq β := by
         rw [hH, hH, hK β hβ]
         simp only [hr, hw]

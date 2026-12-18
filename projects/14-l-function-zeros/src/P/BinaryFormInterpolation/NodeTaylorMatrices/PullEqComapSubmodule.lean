@@ -2,7 +2,7 @@ module
 
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.AevalIdentity
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.CastLEIff
 public import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.RangeEqMul
 
@@ -53,7 +53,7 @@ private theorem matrixEqSum_27 {ι κ μ : Type} [Fintype κ] (s : Matrix μ κ 
     (intMatrixCast ℚ s * intMatrixCast ℚ t) i j = ((∑ n, s i n * t n j : ℤ) : ℚ) := by
   simp [intMatrixCast, Matrix.mul_apply]
 
-theorem pullEqComapSubmodule (E : SupportMonomialDataMatrixDegData A k) (node : Fin k → ℤ) (hg : ∀ v, E.existsIsUnitFactorial v = zMod_9 (node v)) {R : ℕ}
+theorem pullEqComap (E : SupportMonomialDataMatrixDegData A k) (node : Fin k → ℤ) (hg : ∀ v, E.existsIsUnitFactorial v = zMod_9 (node v)) {R : ℕ}
     (hR : ∀ v, E.R v = R) :
     pull node R (subInProof_64 E.z R) = (E.sections (2 * R * k)).comap (intMatrixCast ℚ (matrixInProof_162 node R)) := by
   ext x

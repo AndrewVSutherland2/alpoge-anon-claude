@@ -1,7 +1,7 @@
 import P.DiophantineApplications.TwoAdicResidueFields.ZeroTwo
 
 namespace Arithmetic.TwoAdicEighthPowers
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 namespace submoduleCompletion
 variable {κ : Type} [Field κ] {G : submoduleCompletion κ} {t S x : κ} {k : ℕ}

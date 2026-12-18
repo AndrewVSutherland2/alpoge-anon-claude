@@ -265,8 +265,8 @@ theorem representationEquivFixingSubgroup [IsGalois K L] (M : IntermediateField 
     exact CoeffOfMulActionOfMulActionTheory.linearMapIdentity_44 _ _
   rw [homogeneousInProof_4 s hs, unfoldEqInProof_13 (M := N) _ hs, hchar, pow_one, mul_comm (s - 1)]
   congr 1
-  rw [← GalIsDedekindDomainTheory.expEqDedekindZeta (K := M) (L := N) hs,
-    ← GalIsDedekindDomainTheory.keyHeightOneSpectrum (M := N) (K := M) (fun _ => (1 : ℂ)) hs]
+  rw [← LogEulerProduct.expEqDedekindZeta (K := M) (L := N) hs,
+    ← LogEulerProduct.keyHeightOneSpectrum (M := N) (K := M) (fun _ => (1 : ℂ)) hs]
   rfl
 
 end

@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.ThetaFormComparison.ImLmToC
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S Kronecker
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof submoduleAddSubmonoid PrimesPminLogPminData)
 open OptimalSubvarieties (analyticAtIdentity bkImpl detEqFromCols mulMembership e3Impl subringInProof_9 subalgebraInProof_3 rankLeMinpoly matrixInProof_12 baseVarInProof mapMatrixIdentity_2)
@@ -56,7 +56,7 @@ theorem subalgebraFromBlocks {a b : Type} [DecidableEq a] [DecidableEq b] {q} {X
     change X i.1 j.1 * X i.2 j.2 - (1 : Matrix a a ℚ) i.1 j.1 * (1 : Matrix a a ℚ) i.2 j.2 = _
     simp only [Matrix.sub_apply]; ring
   exacts [sub_mem (zero_mem _) (zero_mem _), sub_mem (zero_mem _) (zero_mem _), h i j]
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ pts D)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ periodPoints D)
 include a
 section
 variable {e} {F : Fin r → Matrix (Fin n) (idealMvPowerSeries_2 g) ℚ} (hF : submonoidInProof_6 e F)
@@ -83,7 +83,7 @@ theorem mvPolynomialPosDef (m : μ ∈ hermitianDomain D μ₀) : (mvPolynomialI
   exact ((a.G.f.coefficientNormInProof_4 g).1 _ (vMembership_4 e m).1.1.2).2.2.1
 include h₀
 theorem mvPolynomialIdentity_282 (m : μ ∈ hermitianDomain D μ₀) {θ} (h : θ = fromBlocks (ofRealIdentity (rankLeMinpoly (e.σ μ).1) ⊗ₖ ofRealIdentity (rankLeMinpoly (e.σ μ).1)) 0 0 (matrixInProof_21 B.D.L (e.σ μ).2)) :
-    (mvPolynomialInProof_5 ℝ (fromBlocks ((-J (Fin g) ℚ) ⊗ₖ (-J (Fin g) ℚ)) 0 0 (-isKillingDistinct B.D.L ℚ)) * θ).PosDef ∧
+    (mvPolynomialInProof_5 ℝ (fromBlocks ((-J (Fin g) ℚ) ⊗ₖ (-J (Fin g) ℚ)) 0 0 (-killingMatrix B.D.L ℚ)) * θ).PosDef ∧
       θ * mvPolynomialInProof_5 ℝ (fromRows (submoduleMatrix_10 e) e.α) = mvPolynomialInProof_5 ℝ (fromRows (submoduleMatrix_10 e) e.α) * (1 + (2 : ℝ)⁻¹ • ad D.L ℝ (mvPolynomialInProof_22 μ) ^ 2) := by
   subst h
   have sq : ∀ {ι : Type} [Fintype ι] [DecidableEq ι] {N : Matrix ι ι ℝ} {A : Matrix ι (Fin n) ℝ}, N * A = A * ad D.L ℝ (mvPolynomialInProof_22 μ) →
@@ -93,7 +93,7 @@ theorem mvPolynomialIdentity_282 (m : μ ∈ hermitianDomain D μ₀) {θ} (h : 
   constructor
   · simp only [mvPolynomialEqFromBlocks, fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, ← mul_kronecker_mul]
     refine fromBlocksPosDef_2 ((mvPolynomialPosDef e a m).kronecker (mvPolynomialPosDef e a m)) ?_
-    rw [show mvPolynomialInProof_5 ℝ (-isKillingDistinct B.D.L ℚ) = -mvPolynomialInProof_5 ℝ (isKillingDistinct B.D.L ℚ) from Matrix.ext fun _ _ => Rat.cast_neg _, S.mvPolynomialIdentity_79, neg_mul]
+    rw [show mvPolynomialInProof_5 ℝ (-killingMatrix B.D.L ℚ) = -mvPolynomialInProof_5 ℝ (killingMatrix B.D.L ℚ) from Matrix.ext fun _ _ => Rat.cast_neg _, S.mvPolynomialIdentity_79, neg_mul]
     exact (connectedComponentIn_subset _ _ (vMembership_4 e m).1.2).2
   · rw [show mvPolynomialInProof_5 ℝ (fromRows (submoduleMatrix_10 e) e.α) = fromRows (mvPolynomialInProof_5 ℝ (submoduleMatrix_10 e)) (mvPolynomialInProof_5 ℝ e.α) by ext (i | i) j <;> rfl, fromBlocks_mul_fromRows, fromRows_mul]
     simp only [Matrix.zero_mul, add_zero, zero_add]
@@ -112,11 +112,11 @@ theorem mvPolynomialIdentity_282 (m : μ ∈ hermitianDomain D μ₀) {θ} (h : 
     · rw [← sq (N := ad B.D.L ℝ (mvPolynomialInProof_5 ℝ e.α *ᵥ mvPolynomialInProof_22 μ)) (mEqN fun φ => by rw [algebraMapEqMul_2, algebraMapEqMul_3, S.matrixIdentityMapNegEq, S.matrixIdentityMapNegEq, castHomIdentity_2, (e.colIdentity _).2.1]),
         iioInProof e m, matrixMapSmulEq, smul_pow, smul_smul, matrixInProof_21]
       norm_num
-theorem polynomialIdentity_2 : PrimesPminLogPminData fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (γ : submoduleAddSubmonoid g) δ, PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ → SiegelModularVarieties.CoreCondition M γ.1 1 → expSym M δ.1 1 →
+theorem polynomialIdentity_2 : PrimesPminLogPminData fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (γ : submoduleAddSubmonoid g) δ, PureShimura.IsAut B.D.L B.D.y₀ δ → SiegelModularVarieties.CoreCondition M γ.1 1 → expSym M δ.1 1 →
     mvPolynomialInProof_5 ℝ (derivationInProof γ.1) * ofRealIdentity (rankLeMinpoly (e.σ μ).1) = ofRealIdentity (rankLeMinpoly (e.σ μ').1) * mvPolynomialInProof_5 ℝ (derivationInProof γ.1) → (e.σ μ').2 = arithmeticAction δ (e.σ μ).2 → ∀ x,
       (∃ y, primrecEqAdd e y = derivationInProof γ.1 * primrecEqAdd e x * (derivationInProof γ.1)⁻¹ ∧ e.α *ᵥ y = algebraMapIffMul δ *ᵥ e.α *ᵥ x) ∧ derivationInProof γ.1 * idealSpan e x ∈ LinearMap.range (idealSpan e) := by
   obtain ⟨F, hF⟩ := projectiveVarieties e a
-  refine supportedBound (dvdMulRightDvdMulLeftGt (mulIdentity_680 (fromBlocks ((-J (Fin g) ℚ) ⊗ₖ (-J (Fin g) ℚ)) 0 0 (-isKillingDistinct B.D.L ℚ)) ?_ (fromRows (submoduleMatrix_10 e) e.α))
+  refine supportedBound (dvdMulRightDvdMulLeftGt (mulIdentity_680 (fromBlocks ((-J (Fin g) ℚ) ⊗ₖ (-J (Fin g) ℚ)) 0 0 (-killingMatrix B.D.L ℚ)) ?_ (fromRows (submoduleMatrix_10 e) e.α))
     (onePosAbsurdLt fun i => onePosAbsurdLt fun j => mvPolynomialIdentity_30 (-J (Fin g) ℚ) (isAlgClosedIsLocalRing e i * F j))) ?_
   · rw [fromBlocks_transpose, ← kroneckerMap_transpose, transpose_neg, transpose_neg, matrixCastEq, J_transpose]
     ext (i | i) (j | j) <;> simp
@@ -148,7 +148,7 @@ theorem mulMembership_39 {s} (h : s ∈ G D ℚ 2) : ValuationSubmonoidCondition
   rw [add_mulVec, one_mulVec, mulVecDotProductEq, mulIdentity_77 (idealSpanBinaryPolynomial h₀) x h, ← neg_smul, map_add, map_smul, natDegreeIdentity e a h₀ x, univIdentity_2 e a h,
     ((a.l.extInProof_7 g r).1 ℚ _ _ _ _ _ _ _ _ _).1, cjImpl a (one_mem _) _ _ _ _ _ (idealSpanIdentity_4 e a x).2.1]
   simp [bkImpl]
-theorem algebraMapIdentity_4 : PrimesPminLogPminData fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (β : submoduleAddSubmonoid (g + r)) δ, baseVarInProof β → PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ →
+theorem algebraMapIdentity_4 : PrimesPminLogPminData fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (β : submoduleAddSubmonoid (g + r)) δ, baseVarInProof β → PureShimura.IsAut B.D.L B.D.y₀ δ →
     SiegelModularVarieties.CoreCondition M (OptimalSubvarieties.coeffMembership β.1) 1 → (∀ i j, (M : ℤ) ∣ β.1 (e3Impl g r (.inl i)) (.inr (Fin.natAdd g j))) → expSym M δ.1 1 →
       e.σ μ' = (SiegelModularVarieties.arithmeticActionImpl β.1 (e.σ μ).1, arithmeticAction δ (e.σ μ).2) → ∃ γ, subalgebraInProof 1 γ ∧ ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) γ := by
   refine supportedBound (dvdMulRightDvdMulLeftGt (dvdMulRightDvdMulLeftGt (polynomialIdentity_2 e a h₀) (evalEqZero_7 e)) (Q := (2 ∣ ·)) ⟨2, two_pos, fun _ _ h => h⟩)
@@ -185,7 +185,7 @@ theorem algebraMapIdentity_4 : PrimesPminLogPminData fun M => ∀ μ ∈ hermiti
     rw [← sub_eq_iff_eq_add'.2 k2Impl]; exact sub_mem ⟨_, rfl⟩ (add_mem ⟨_, rfl⟩ (r2 _ submoduleInProof_8 _ (h _).2)))
   rw [← (pPImpl e a z).2.2] at hz
   have prodEqMul := prodEqMul (D := D) z
-  generalize BinaryPolynomialImpl D ℚ *ᵥ z = z at hz prodEqMul
+  generalize weightTwoProjector D ℚ *ᵥ z = z at hz prodEqMul
   obtain ⟨u, hu⟩ := mvPolynomialDistinct_10 e (β := mulMembership (derivationInProof γ.1) b 0) (δ := algebraMapIffMul δ) fun x => by
     obtain ⟨⟨y, y1Impl, y2⟩, hRLeY⟩ := h x
     obtain ⟨v, hvImpl⟩ := add_mem (sub_mem hRLeY (r1 y _ submoduleInProof_8)) (Submodule.smul_mem _ (-mapDomainEqDegree D ℚ x) submoduleInProof_8)
@@ -212,4 +212,4 @@ theorem algebraMapIdentity_4 : PrimesPminLogPminData fun M => ∀ μ ∈ hermiti
     ((subalgebraCast _).matrixIdentity_5 ?_) (subalgebraCast_2 c3Impl)), by simpa [e3Impl] using (mulMembership_39 e a h₀ prodEqMul).mul hu⟩
   · rw [hk]; push_cast; ring
   · simpa using i1Impl.add (submoduleEqElim.mono 2 (by simp))
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

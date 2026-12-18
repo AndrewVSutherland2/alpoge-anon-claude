@@ -1,7 +1,7 @@
 module
 
 public import P.GaloisReductionEstimates.LocalResidueTowers.ToNNReal
-public import P.GaloisReductionEstimates.LocalResidueTowers.FinrankBound
+public import P.GaloisReductionEstimates.LocalResidueTowers.DeltaPrefixHC
 
 @[expose] public section
 

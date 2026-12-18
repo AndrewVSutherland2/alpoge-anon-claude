@@ -181,7 +181,7 @@ theorem subringResidueIdentity (F : E.NeZeroSubmoduleExpIdentityMLeNData) : Meas
 
 theorem subringInProof_81 (F : E.NeZeroSubmoduleExpIdentityMLeNData) : MeasurableBddAboveCarrier.subringInProof_3 E.g F.m F.y := by
   refine IsGaloisNeZeroTheory_2.subringIdealInclusion E (fun τ j => ?_)
-  simp only [artinLSeriesLocalResolutionData]
+  simp only [singleAt]
   split_ifs
   · exact F.valuationLeOne_2.trans F.r_le
   · exact Nat.zero_le _
@@ -191,7 +191,7 @@ theorem subringInProof_113 (F : E.NeZeroSubmoduleExpIdentityMLeNData) : Measurab
   have hV := divPosMulPosLt F
   have hf := F.valuationLeOne_2
   have hr := F.r_le
-  simp only [Pi.add_apply, artinLSeriesLocalResolutionData]
+  simp only [Pi.add_apply, singleAt]
   split_ifs with h1 h2 <;> omega
 
 end TendstoFinsetSumCondition

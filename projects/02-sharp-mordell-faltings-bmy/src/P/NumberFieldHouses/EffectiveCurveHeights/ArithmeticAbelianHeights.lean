@@ -194,7 +194,7 @@ theorem rangeConstDerivative {cr : ℕ → ℕ → ℕ → ℕ} (hr : MvPolynomi
           ((i : ℝ) + 1) * max 1 (house (((matrixSubmoduleZMod.coeff (i + 1)).coeff m : 𝓞 F) : F)) :=
         max_le (one_le_mul_of_one_le_of_one_le hi1 (le_max_left _ _))
           (h1.trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (by positivity)))
-      have differentiableOnEqExp : Real.log ((i : ℝ) + 1) ≤ N := by
+      have argumentInProof_397 : Real.log ((i : ℝ) + 1) ≤ N := by
         have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < (i : ℝ) + 1 by positivity)
         have hiN : (i : ℝ) + 1 ≤ N := by exact_mod_cast hi
         linarith

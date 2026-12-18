@@ -84,7 +84,7 @@ theorem wordsMem : SmoothEtaleChartCondition_3 := by
     omega
   obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
   obtain ⟨f, rfl⟩ := (hbij t hsep).2 w
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hw0 (zero_smul _ _)
   have hreg : ∀ z, f / c z ∈ (e z).1 := fun z => by
@@ -92,14 +92,14 @@ theorem wordsMem : SmoothEtaleChartCondition_3 := by
     exact ((hc.2 z).2 f).mp (Submodule.mem_iInf _ |>.mp hw z)
   by_cases hW : (e y).1 = ⊤
   · refine ⟨1, one_pos, f, fun z => by rw [pow_one, mem]; exact hreg z, ?_⟩
-    refine ⟨div_ne_zero rEqZero (pow_ne_zero _ (hc.2 y).1), ?_, ?_⟩
+    refine ⟨div_ne_zero argumentInProof_438 (pow_ne_zero _ (hc.2 y).1), ?_, ?_⟩
     all_goals rw [mem, hW]; exact ValuationSubring.mem_top _
   · have : IsDiscreteValuationRing (e y).1 :=
       ((g.dimensionInProof_8 F C.field hov).2.2.2 (e y).1 (e y).2).1 hW |>.1
     obtain ⟨zzImpl, hzzImpl, hHdet_6⟩ := g.dimensionInProof_19 F C.field hov hff (e y).1 (e y).2 hW
     have hc0 := (hc.2 y).1
     obtain ⟨e₀, p, hp, hNeInProof, hmem, hinv⟩ := wordsMem.powDistinct_13 (e y).1 hzzImpl (hreg y)
-      (div_ne_zero rEqZero hc0)
+      (div_ne_zero argumentInProof_438 hc0)
     have hs : ∀ z, zzImpl ^ e₀ * f ^ p / c z ^ p = zzImpl ^ e₀ * (f / c z) ^ p := fun z => by
       rw [div_pow, mul_div_assoc]
     refine ⟨p, hp, zzImpl ^ e₀ * f ^ p, fun z => ?_, ?_⟩

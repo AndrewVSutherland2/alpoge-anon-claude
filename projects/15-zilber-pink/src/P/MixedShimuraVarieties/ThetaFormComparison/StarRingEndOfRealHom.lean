@@ -10,12 +10,12 @@ namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.RankTransposeToCTheory SubmoduleFinAttributeCandData
 open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData matrixInProof_36 matrixInProof_37 ofRealIdentity)
 open OptimalSubvarieties (analyticAtIdentity bkImpl subringInProof_9 subalgebraInProof_3 SubringSubalgebraCondition e3Impl matrixInProof_12 rankLeMinpoly)
-open MixedShimura.ProjectiveVarietiesImpl (isAlgClosedIsLocalRing submonoidInProof_6)
+open MixedShimura.SymplecticEmbedding (isAlgClosedIsLocalRing submonoidInProof_6)
 open MixedShimura.ComapIdentityIsGaloisCondition (toPArithmeticAction mulIdentity_775)
 variable {n g r : ℕ} {D : Datum n} {μ₀ μ x y : MatrixMvPolynomialCondition n ℂ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (e : RankMatrixCondition D μ₀ r B 𝔲) {A : FlipCondition n ℝ}
 
 theorem i2Impl : (2 * I : ℂ) ≠ 0 := mul_ne_zero two_ne_zero I_ne_zero
-theorem matrixEqDet_13 (l : SiegelModularVarieties.coefficientNormImpl) {τ τ' : Pt g} (t : τ ∈ SiegelModularVarieties.pNeEval g) (t' : τ' ∈ SiegelModularVarieties.pNeEval g) {γ : matrixSymplecticGroup g ℝ} (d : γ.det ^ 2 = 1)
+theorem matrixEqDet_13 (l : SiegelModularVarieties.ComplexStructureFacts) {τ τ' : Pt g} (t : τ ∈ SiegelModularVarieties.pNeEval g) (t' : τ' ∈ SiegelModularVarieties.pNeEval g) {γ : matrixSymplecticGroup g ℝ} (d : γ.det ^ 2 = 1)
     (h : matrixInProof_12 γ * matrixInProof_12 (ofRealIdentity τ') = matrixInProof_12 (ofRealIdentity τ) * matrixInProof_12 γ) :
     ‖(matrixInProof_36 τ * matrixInProof_12 γ * fromRows (1 : Pt g) (0 : Pt g)).det‖ ^ 2 * (τ'.map im).det = (τ.map im).det := by
   have c : ∀ τ ∈ SiegelModularVarieties.pNeEval g, matrixInProof_12 (ofRealIdentity τ) * matrixInProof_37 τ = I • matrixInProof_37 τ := fun τ t => (((l g).1 τ t).2.2.2.2 _).2 rfl
@@ -52,34 +52,34 @@ theorem matrixEqDet_13 (l : SiegelModularVarieties.coefficientNormImpl) {τ τ' 
   exact mul_left_cancel₀ (norm_ne_zero_iff.2 (pow_ne_zero g i2Impl)) (by linarith)
 
 theorem matrixEqStar_5 {m : ℕ} (X : Matrix (Fin m) (Fin n) ℝ) : matrixInProof_12 X *ᵥ star x = star (matrixInProof_12 X *ᵥ x) := by ext; simp [matrixInProof_12, mulVec, dotProduct]
-theorem subgroupEquivIdentity_13 (m : μ ∈ hermitianDomain D μ₀) : subgroupEquiv_4 D ℂ *ᵥ (μ + star μ) = -ofRealIdentity_3 ℂ D.w := by
+theorem subgroupEquivIdentity_13 (m : μ ∈ hermitianDomain D μ₀) : subgroupEquiv_4 D ℂ *ᵥ (μ + star μ) = -MixedShimura.cast ℂ D.w := by
   obtain ⟨y, v, s, h, hvImpl, hs, o⟩ := connectedComponentIn_subset _ _ m
   have := (subgroupEquivEqComapIdentity h hvImpl hs).1
   rw [← show μ = matrixMvPolynomial_3 D y v s from o, ← subgroupEquivIdentity_5 ofRealHom] at this
   erw [mulVec_add, ← subgroupEquivIdentity_5 ofRealHom, matrixEqStar_5, this]
-  ext; simp [comapIdentity, MixedShimura.ofRealIdentity_3]; ring
-theorem hi0Impl (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A) (o : subgroupEquiv_4 D ℂ *ᵥ y = 0) : subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 A *ᵥ y = 0 := by
+  ext; simp [comapIdentity, MixedShimura.cast]; ring
+theorem hi0Impl (h₀ : μ₀ ∈ periodPoints D) (h : IsAut D μ₀ A) (o : subgroupEquiv_4 D ℂ *ᵥ y = 0) : subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 A *ᵥ y = 0 := by
   have p := subgroupEquivIdentity_13 (mem_connectedComponentIn h₀)
   have p' := subgroupEquivIdentity_13 (matrixMembership_13 h (mem_connectedComponentIn h₀))
   rw [← matrixEqStar_5, ← mulVec_add] at p'
   generalize μ₀ + star μ₀ = x at p p'
-  have k : ∀ x z, subgroupEquiv_4 D ℂ *ᵥ x = -ofRealIdentity_3 ℂ D.w → subgroupEquiv_4 D ℂ *ᵥ ad D.L ℂ x *ᵥ z = 0 := fun x z p => by
-    rw [(singleIdentity_5 x z).1, p, matrixMapNegEq, neg_mulVec, show ad D.L ℂ (ofRealIdentity_3 ℂ D.w) *ᵥ _ = _ from matrixEqZero_4 z]; simp
+  have k : ∀ x z, subgroupEquiv_4 D ℂ *ᵥ x = -MixedShimura.cast ℂ D.w → subgroupEquiv_4 D ℂ *ᵥ ad D.L ℂ x *ᵥ z = 0 := fun x z p => by
+    rw [(singleIdentity_5 x z).1, p, matrixMapNegEq, neg_mulVec, show ad D.L ℂ (MixedShimura.cast ℂ D.w) *ᵥ _ = _ from matrixEqZero_4 z]; simp
   have d := mulEqSubring (D := D) (ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y)
   rw [k _ _ p, (singleIdentity_5 x _).2.1, p, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).1, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).2.1, matrixMapNegEq, neg_mulVec,
-    show ad D.L ℂ (ofRealIdentity_3 ℂ D.w) *ᵥ _ = _ from matrixEqOne_4 y, mulVec_zero] at d
+    show ad D.L ℂ (MixedShimura.cast ℂ D.w) *ᵥ _ = _ from matrixEqOne_4 y, mulVec_zero] at d
   have s := add_mem (prodEqMul (D := D) (ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y)) (prodEqMul y)
-  rw [show y = BinaryPolynomialImpl D ℂ *ᵥ ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y + BinaryPolynomialImpl D ℂ *ᵥ y - ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y by
+  rw [show y = weightTwoProjector D ℂ *ᵥ ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y + weightTwoProjector D ℂ *ᵥ y - ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y by
     linear_combination (norm := module) o - d - mulEqSubring (D := D) y, mulVec_sub, S.isCartanSubalgebraEqC h.2.2.1 s, (matrixIff_19.1 h.2.1).colIdentity, mulVec_sub, k _ _ p',
       (mulEqE s).1, sub_zero]
 theorem continuousAckBound : mvPolynomialInProof_5 ℂ e.α *ᵥ x = 0 ↔ subgroupEquiv_4 D ℂ * ad D.L ℂ x = 0 :=
   ⟨fun h => mEqN fun φ => by
-    rw [← mvPolynomialEqSubgroupEquiv, algebraMapEqMul_2, S.matrixIdentityMapNegEq, (ProjectiveVarietiesImpl.subgroupEquivIff e).1 (by rw [← castHomIdentity_2, h]; exact funext fun _ => map_zero φ), Matrix.map_zero _ (map_zero φ)],
-  fun h => xEqZero_5 fun φ => by rw [castHomIdentity_2, ProjectiveVarietiesImpl.subgroupEquivIff, ← S.matrixIdentityMapNegEq, ← algebraMapEqMul_2, mvPolynomialEqSubgroupEquiv, h, Matrix.map_zero _ (map_zero φ)]⟩
+    rw [← mvPolynomialEqSubgroupEquiv, algebraMapEqMul_2, S.matrixIdentityMapNegEq, (SymplecticEmbedding.subgroupEquivIff e).1 (by rw [← castHomIdentity_2, h]; exact funext fun _ => map_zero φ), Matrix.map_zero _ (map_zero φ)],
+  fun h => xEqZero_5 fun φ => by rw [castHomIdentity_2, SymplecticEmbedding.subgroupEquivIff, ← S.matrixIdentityMapNegEq, ← algebraMapEqMul_2, mvPolynomialEqSubgroupEquiv, h, Matrix.map_zero _ (map_zero φ)]⟩
 theorem mvPolynomialIdentity_56 (x : MatrixMvPolynomialCondition n ℂ) : mvPolynomialInProof_5 ℂ e.α * ad D.L ℂ x = ad B.D.L ℂ (mvPolynomialInProof_5 ℂ e.α *ᵥ x) * mvPolynomialInProof_5 ℂ e.α :=
   aEqB_2 fun y => by simpa only [mulVec_mulVec] using ComapIdentityIsGaloisCondition.mulVecMulVecColIdentityEq e x y
-theorem endInProof_2 (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A) : ∃ δ δ' : FlipCondition B.D.n ℂ, mvPolynomialInProof_5 ℂ e.α * matrixInProof_12 A = δ * mvPolynomialInProof_5 ℂ e.α ∧ δ * δ' = 1 ∧ MvPolynomialIsHomogeneousCondition B.D.L δ ∧ δᴴ = δᵀ := by
-  obtain ⟨s, hs⟩ := ProjectiveVarietiesImpl.freeAlgebraLePow e
+theorem endInProof_2 (h₀ : μ₀ ∈ periodPoints D) (h : IsAut D μ₀ A) : ∃ δ δ' : FlipCondition B.D.n ℂ, mvPolynomialInProof_5 ℂ e.α * matrixInProof_12 A = δ * mvPolynomialInProof_5 ℂ e.α ∧ δ * δ' = 1 ∧ MvPolynomialIsHomogeneousCondition B.D.L δ ∧ δᴴ = δᵀ := by
+  obtain ⟨s, hs⟩ := SymplecticEmbedding.freeAlgebraLePow e
   replace hs : mvPolynomialInProof_5 ℂ e.α * mvPolynomialInProof_5 ℂ s = 1 := by rw [← mvPolynomialIdentity_15, hs, mvPolynomialEqOne]
   obtain ⟨hm, i⟩ : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_12 A) ∧ matrixInProof_12 A * matrixInProof_12 A⁻¹ = 1 := ComapIdentityIsGaloisCondition.hmcImpl h
   have al : mvPolynomialInProof_5 ℂ e.α * matrixInProof_12 A = mvPolynomialInProof_5 ℂ e.α * matrixInProof_12 A * mvPolynomialInProof_5 ℂ s * mvPolynomialInProof_5 ℂ e.α := aEqB_2 fun v => by
@@ -101,7 +101,7 @@ theorem endInProof_2 (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D
 def comapIffValuation_3 (x : MatrixMvPolynomialCondition n ℂ) : subringInProof_9 g r ℂ := of fun i j => (mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) *ᵥ x) i
 theorem vIdentity_30 {c a v S} (h : toPArithmeticAction e ℂ x = analyticAtIdentity c a v S) : comapIffValuation_3 e x = v := mEqN fun φ => Matrix.ext fun i j => by
   have := congrFun (castHomIdentity_2 φ (isAlgClosedIsLocalRing e j) x) i
-  rw [ProjectiveVarietiesImpl.idealSpanIdentity_5] at this
+  rw [SymplecticEmbedding.idealSpanIdentity_5] at this
   exact this.trans ((congrFun₂ ((ComapIdentityIsGaloisCondition.linearCombinationApplyMatrixEq e φ.toAddMonoidHom x).trans (ComapIdentityIsGaloisCondition.convRhsPiEqSumUnivEq e _)) _ _).symm.trans (congrArg φ ((congrFun₂ h _ _).trans (RankTransposeToCTheory.inlIdentity_18 ..))))
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (existsUnivIdentityConvLhs : ∀ {x}, subgroupEquiv_4 D ℂ *ᵥ x = 0 → ∃ S, toPArithmeticAction e ℂ x = analyticAtIdentity 0 0 (comapIffValuation_3 e x) S)
 include a existsUnivIdentityConvLhs
@@ -124,9 +124,9 @@ theorem mvPolynomialEqInr (o : subgroupEquiv_4 D ℂ *ᵥ x = 0) (o' : subgroupE
     bkImpl, Matrix.sub_apply, ← transpose_apply ((comapIffValuation_3 e y)ᵀ * _ * _), transpose_mul, transpose_mul, J_transpose, transpose_transpose,
     Matrix.mul_assoc, Matrix.neg_mul, Matrix.mul_neg, neg_mulVec, dotProduct_neg, Matrix.neg_apply]
   exact (show ∀ t : ℂ, -t = 2⁻¹ * (-t - t) from fun _ => by ring) _
-theorem gam (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A) : ∃ γ : matrixSymplecticGroup g ℝ, γ.det ^ 2 = 1 ∧ (∀ x, subgroupEquiv_4 D ℂ *ᵥ x = 0 → comapIffValuation_3 e (matrixInProof_12 A *ᵥ x) = matrixInProof_12 γ * comapIffValuation_3 e x) ∧
+theorem gam (h₀ : μ₀ ∈ periodPoints D) (h : IsAut D μ₀ A) : ∃ γ : matrixSymplecticGroup g ℝ, γ.det ^ 2 = 1 ∧ (∀ x, subgroupEquiv_4 D ℂ *ᵥ x = 0 → comapIffValuation_3 e (matrixInProof_12 A *ᵥ x) = matrixInProof_12 γ * comapIffValuation_3 e x) ∧
     ∀ μ ∈ hermitianDomain D μ₀, matrixInProof_12 γ * matrixInProof_12 (ofRealIdentity (rankLeMinpoly (e.σ μ).1)) = matrixInProof_12 (ofRealIdentity (rankLeMinpoly (e.σ (matrixInProof_12 A *ᵥ μ)).1)) * matrixInProof_12 γ := by
-  obtain ⟨F, hF⟩ := ProjectiveVarietiesImpl.projectiveVarieties e a
+  obtain ⟨F, hF⟩ := SymplecticEmbedding.projectiveVarieties e a
   obtain ⟨γ, eγ⟩ : ∃ γ : matrixSymplecticGroup g ℝ, matrixInProof_12 γ = ∑ j, mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) * matrixInProof_12 A * mvPolynomialInProof_5 ℂ (F j) :=
     ⟨∑ j, mvPolynomialInProof_5 ℝ (isAlgClosedIsLocalRing e j) * A * mvPolynomialInProof_5 ℝ (F j), by ext; simp [matrixInProof_12, mvPolynomialInProof_5, mul_apply, Matrix.sum_apply]⟩
   have f1 : ∑ j, mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) * mvPolynomialInProof_5 ℂ (F j) = 1 := by
@@ -139,10 +139,10 @@ theorem gam (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A)
   have f3Impl : ∀ j v, mvPolynomialInProof_5 ℂ (F j) *ᵥ v ∈ G D ℂ 1 := fun j v => by
     rw [show F j = colIdentityMemValuationSubring D ℚ * F j from aEqB_2 fun v => by rw [← mulVec_mulVec, (subgroupEquivEqBinaryPolynomial (hF.2.1 j v)).2.1], mvPolynomialIdentity_15, mvPolynomialIdentity_71, ← mulVec_mulVec]
     exact matrixEqOne_4 _
-  have f4 : ∀ j, mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) * colIdentityMemValuationSubring D ℂ = mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) := fun j => by rw [← mvPolynomialIdentity_71, ← mvPolynomialIdentity_15, ProjectiveVarietiesImpl.mulIdentity_321 e a]
+  have f4 : ∀ j, mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) * colIdentityMemValuationSubring D ℂ = mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) := fun j => by rw [← mvPolynomialIdentity_71, ← mvPolynomialIdentity_15, SymplecticEmbedding.mulIdentity_321 e a]
   have gc : ∀ j x, subgroupEquiv_4 D ℂ *ᵥ x = 0 → matrixInProof_12 γ *ᵥ mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) *ᵥ x = mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) *ᵥ matrixInProof_12 A *ᵥ x := fun j x o => by
     conv_rhs => rw [← mulEqSubring (D := D) x, o, zero_add, mulVec_add, S.isCartanSubalgebraEqC h.2.2.1 (prodEqMul x), mulVec_add]
-    rw [← f4, ← mulVec_mulVec (BinaryPolynomialImpl D ℂ *ᵥ x), (mulEqE (prodEqMul x)).2.1, mulVec_zero, add_zero, f4, eγ, mulVec_mulVec, Matrix.sum_mul]
+    rw [← f4, ← mulVec_mulVec (weightTwoProjector D ℂ *ᵥ x), (mulEqE (prodEqMul x)).2.1, mulVec_zero, add_zero, f4, eγ, mulVec_mulVec, Matrix.sum_mul]
     rw [Finset.sum_eq_single j (fun k _ o => ?_) (by simp)] <;> rw [Matrix.mul_assoc, f2]
     exacts [by rw [if_pos rfl, mulVec_mulVec, mulVec_mulVec], by simp [o]]
   refine ⟨γ, ?_, fun x o => Matrix.ext fun i j => (congrFun (gc j x o) i).symm, fun μ m => aEqB_2 fun v => ?_⟩
@@ -156,12 +156,12 @@ theorem gam (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A)
   have m := mem_connectedComponentIn h₀
   generalize hK : ∑ j, (isAlgClosedIsLocalRing e j * F j)ᵀ * -J (Fin g) ℚ * (isAlgClosedIsLocalRing e j * F j) = K
   have pd : (mvPolynomialInProof_5 ℝ K * ofRealIdentity (rankLeMinpoly (e.σ μ₀).1)).PosDef := by
-    convert ProjectiveVarietiesImpl.posDefInProof_2 (ProjectiveVarietiesImpl.mvPolynomialPosDef e a m) (E := fun j => mvPolynomialInProof_5 ℝ (isAlgClosedIsLocalRing e j * F j))
+    convert SymplecticEmbedding.posDefInProof_2 (SymplecticEmbedding.mvPolynomialPosDef e a m) (E := fun j => mvPolynomialInProof_5 ℝ (isAlgClosedIsLocalRing e j * F j))
       ((map_sum (Rat.castHom ℝ).mapMatrix _ _).symm.trans (by rw [hF.1, map_one])) using 1
     rw [← hK, show mvPolynomialInProof_5 ℝ _ = _ from map_sum (Rat.castHom ℝ).mapMatrix _ _, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
     change mvPolynomialInProof_5 ℝ _ * _ = _
-    rw [mvPolynomialIdentity_15 _ (isAlgClosedIsLocalRing e j * F j), mvPolynomialIdentity_15 _ (-J _ ℚ), ProjectiveVarietiesImpl.mvPolynomialIdentity_111, mul_assoc, hF.mvPolynomialIdentity_103 a h₀ m]
+    rw [mvPolynomialIdentity_15 _ (isAlgClosedIsLocalRing e j * F j), mvPolynomialIdentity_15 _ (-J _ ℚ), SymplecticEmbedding.mvPolynomialIdentity_111, mul_assoc, hF.mvPolynomialIdentity_103 a h₀ m]
     simp only [mul_assoc]
   have mvPolynomialInProof : (mvPolynomialInProof_5 ℂ K).det ≠ 0 := by
     rw [← mapMatrixEqMvPolynomial ofRealHom, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
@@ -175,8 +175,8 @@ theorem gam (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A)
       rw [Finset.sum_eq_single j (fun k _ o => ?_) (by simp)] <;> simp only [← Matrix.mul_assoc (mvPolynomialInProof_5 ℂ (F j)), f2]
       exacts [by rw [if_pos trivial, ← Matrix.mul_assoc, ← Matrix.mul_assoc, f4], by simp [o.symm]]
     change _ ⬝ᵥ (_ * mvPolynomialInProof_5 ℂ _ * _) *ᵥ _ = _ ⬝ᵥ mvPolynomialInProof_5 ℂ _ *ᵥ _
-    rw [mvPolynomialIdentity_15 _ (isAlgClosedIsLocalRing e j * F j), mvPolynomialIdentity_15 _ (-J _ ℚ), ProjectiveVarietiesImpl.mvPolynomialIdentity_111, show mvPolynomialInProof_5 ℂ (-J (Fin g) ℚ) = -mvPolynomialInProof_5 ℂ (J (Fin g) ℚ) from
-      Matrix.ext fun _ _ => Rat.cast_neg _, ProjectiveVarietiesImpl.mvPolynomialIdentity_177, mvPolynomialIdentity_15, ← mul_assoc, ← mul_assoc, ← transpose_mul, mul_assoc _ _ (matrixInProof_12 γ), u]
+    rw [mvPolynomialIdentity_15 _ (isAlgClosedIsLocalRing e j * F j), mvPolynomialIdentity_15 _ (-J _ ℚ), SymplecticEmbedding.mvPolynomialIdentity_111, show mvPolynomialInProof_5 ℂ (-J (Fin g) ℚ) = -mvPolynomialInProof_5 ℂ (J (Fin g) ℚ) from
+      Matrix.ext fun _ _ => Rat.cast_neg _, SymplecticEmbedding.mvPolynomialIdentity_177, mvPolynomialIdentity_15, ← mul_assoc, ← mul_assoc, ← transpose_mul, mul_assoc _ _ (matrixInProof_12 γ), u]
     simp only [← mulVec_mulVec, dotProduct_mulVec x, vecMul_transpose]
     rw [mvPolynomialEqInr e a existsUnivIdentityConvLhs (o _) (o _), mvPolynomialEqInr e a existsUnivIdentityConvLhs (hi0Impl h₀ h (o _)) (hi0Impl h₀ h (o _)), ← (matrixIff_19.1 h.2.1).colIdentity, S.isCartanSubalgebraEqC h.2.2.1 (mulVecMulVecMulVecSmulMem_2 (f3Impl j x) (f3Impl j y))]
   replace k1Impl := congrArg det k1Impl

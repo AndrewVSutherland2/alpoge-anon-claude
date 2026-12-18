@@ -50,9 +50,9 @@ private theorem henselianLocalRing {R S : Type*} [CommRing R] [CommRing S]
     exact hb'
 
 theorem charZeroCharZeroOfInjectiveAlgebra_5 : ArithmeticAbelianHeightsCondition_123 := by
-  intro h L' K' _ _ _ _ F O isDiscreteValuationRingComap_4 hfin D hDF differentiableOnEqExp
+  intro h L' K' _ _ _ _ F O isDiscreteValuationRingComap_4 hfin D hDF argumentInProof_397
   obtain ⟨M, _, _, _, _, EvalElimCondition_2, E, derivationInProof_136, fixInProof_3, hFE, hDE, hHenselianLocalRing_2, hHenselianLocalRing, hLogIdentity_20⟩ :=
-    h L' K' F O isDiscreteValuationRingComap_4 hfin D hDF differentiableOnEqExp
+    h L' K' F O isDiscreteValuationRingComap_4 hfin D hDF argumentInProof_397
   have : CharZero K' := charZero_of_injective_algebraMap (algebraMap L' K').injective
   have : CharZero M := charZero_of_injective_algebraMap (algebraMap L' M).injective
   obtain ⟨α, hα⟩ := Field.exists_primitive_element F K'

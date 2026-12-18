@@ -49,7 +49,7 @@ theorem existsMatrixApplyNonneg : InvariantKernel.MvPolynomialTopCondition_80 :=
   have e : ∀ v, derivLogDeriv D x v = N (v - x) ^ 2 := fun v => (m.sq _).symm
   have hValuePos_3 := apply_nonneg N (v - x)
   have η : N (v - x) ≤ 1 / 20 := absLeOfSqLeSqPts (by rw [e] at hvImpl; push_cast at hvImpl; linarith)
-  have H : ∀ z ∈ D.X, -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) → N (z - x) ≤ 3 * N (v - x) := fun z hz l => by
+  have H : ∀ z ∈ D.X, -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) → N (z - x) ≤ 3 * N (v - x) := fun z hz l => by
     obtain ⟨-, a, b⟩ := topEqLam hz hx (Nat.lt_succ_self _)
     have c : (z - x) ⬝ᵥ matrixInProof_17 D.L x *ᵥ x ≤ N (z - x) * N (v - x) := le_trans (by
       rw [idealIdentity_4, matrixEqY, mulVec_sub, dotProduct_sub, sub_dotProduct z x (_ *ᵥ v)]; linarith) (abs_le.1 (m.kl (z - x) (v - x))).2
@@ -58,8 +58,8 @@ theorem existsMatrixApplyNonneg : InvariantKernel.MvPolynomialTopCondition_80 :=
     have := pow_le_pow_left₀ b (c.trans (mul_le_mul_of_nonneg_left η d)) 2
     by_contra o
     nlinarith
-  have cf : Continuous fun z => -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := (continuous_id.dotProduct continuous_const).neg
-  obtain ⟨y, ⟨hy, y1Impl⟩, aevalEqZero⟩ := (existsValuationSubringAlgebraMap (matrixPosDef h) ((1 + N x) ^ 2) (S := {z ∈ D.X | -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)})
+  have cf : Continuous fun z => -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := (continuous_id.dotProduct continuous_const).neg
+  obtain ⟨y, ⟨hy, y1Impl⟩, aevalEqZero⟩ := (existsValuationSubringAlgebraMap (matrixPosDef h) ((1 + N x) ^ 2) (S := {z ∈ D.X | -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)})
     ((isClosedIdentity D.mem).2.inter (isClosed_le cf continuous_const)) fun z hz => (m.sq z).ge.trans (pow_le_pow_left₀ (apply_nonneg _ _) (by
       have := map_add_le_add N (z - x) x
       rw [sub_add_cancel] at this
@@ -67,11 +67,11 @@ theorem existsMatrixApplyNonneg : InvariantKernel.MvPolynomialTopCondition_80 :=
   have h' := yMemPts hy
   have y2 := H y hy y1Impl
   have hRLeY : ad D.L ℝ y *ᵥ v = 0 := eq_zero_of_mulVec_eq_zero (detNeZero h) (dotProduct_eq_zero _ fun w => by
-    have : -((ad D.L ℝ w * 1 + 1 * 0) *ᵥ y ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) = 0 := ArithmeticBoundConditionCondition.existsMonicNatDegree (ad D.L ℝ w) 0 1
-      ⟨⟨fun M => -(M *ᵥ y ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v), fun A B => by rw [add_mulVec, add_dotProduct, neg_add]⟩, fun r A => by
+    have : -((ad D.L ℝ w * 1 + 1 * 0) *ᵥ y ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) = 0 := ArithmeticBoundConditionCondition.existsMonicNatDegree (ad D.L ℝ w) 0 1
+      ⟨⟨fun M => -(M *ᵥ y ⬝ᵥ killingMatrix D.L ℝ *ᵥ v), fun A B => by rw [add_mulVec, add_dotProduct, neg_add]⟩, fun r A => by
         simp only [smul_mulVec, smul_dotProduct, smul_neg, RingHom.id_apply]⟩ fun s => by
       rw [smul_zero, NormedSpace.exp_zero, mul_one, mul_one, ← matrixMapSmulEq]
-      refine (congrArg (fun z => -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)) (one_mulVec y)).trans_le ?_
+      refine (congrArg (fun z => -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)) (one_mulVec y)).trans_le ?_
       exact (le_total _ _).elim (fun o => aevalEqZero ⟨expMembership _ hy, o⟩) y1Impl.trans
     rwa [mul_one, mul_zero, add_zero, mulVecDotProductEq, neg_dotProduct, neg_neg, vecMulTransposeDotProductMulVecEq, neg_eq_zero, dotProduct_comm] at this)
   have maxInProof : ad D.L ℝ v *ᵥ y = 0 := by rw [mulVecDotProductEq, hRLeY, neg_zero]

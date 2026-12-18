@@ -268,11 +268,11 @@ theorem pairMvPolynomial : PairErrCondition_2 := by
   have hx1Impl : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
   have hX : pairInProof ≠ 0 := pairNeZero_2
   have hX1 : pairInProof - 1 ≠ 0 := pairNeZero
-  have hConstantCoeffEqZero : φ ⟨pairInProof_16.x 0, U.singleMemAntidiagonalTupleMem 0⟩ = 1 := by
+  have argumentInProof_407 : φ ⟨pairInProof_16.x 0, U.singleMemAntidiagonalTupleMem 0⟩ = 1 := by
     have e : (⟨pairInProof_16.x 0, U.singleMemAntidiagonalTupleMem 0⟩ : U.A) = 1 := Subtype.ext rfl
     rw [e, map_one]
   have hφ1 : φ ⟨pairInProof_16.x 1, U.singleMemAntidiagonalTupleMem 1⟩ = x := sumSubtypeAddSumSubtype_2
-  have rEqZero : φ ⟨mvPolynomialInProof_84 0, U.fMembership_4 0⟩ = (x - 1)⁻¹ := by
+  have argumentInProof_438 : φ ⟨mvPolynomialInProof_84 0, U.fMembership_4 0⟩ = (x - 1)⁻¹ := by
     have e : (⟨mvPolynomialInProof_84 0, U.fMembership_4 0⟩ : U.A) * (⟨pairInProof_16.x 1, U.singleMemAntidiagonalTupleMem 1⟩ - 1) = 1 :=
       Subtype.ext (show (pairInProof - 1)⁻¹ * (pairInProof - 1) = (1 : pairInProof_16.K) from inv_mul_cancel₀ hX1)
     have e' := congrArg φ e
@@ -290,12 +290,12 @@ theorem pairMvPolynomial : PairErrCondition_2 := by
     funext i
     change Fin 2 at i
     fin_cases i
-    exacts [hConstantCoeffEqZero, hφ1]
+    exacts [argumentInProof_407, hφ1]
   have hvalImpl : (fun i => φ ⟨mvPolynomialInProof_84 i, U.fMembership_4 i⟩) = (x * (x - 1))⁻¹ • ![x, 1] := by
     funext i
     fin_cases i
     · show φ ⟨mvPolynomialInProof_84 0, U.fMembership_4 0⟩ = (x * (x - 1))⁻¹ * x
-      rw [rEqZero]
+      rw [argumentInProof_438]
       field_simp
     · show φ ⟨mvPolynomialInProof_84 1, U.fMembership_4 1⟩ = (x * (x - 1))⁻¹ * 1
       rw [hf1, mul_one]
@@ -315,7 +315,7 @@ theorem pairMvPolynomial : PairErrCondition_2 := by
     exact hL2
   have key := hU F hd φ
   rw [hvalImpl, hL1Impl, hLogHeightIdentity_3] at key
-  have hT := pairLeLogarithmicRadical hx0 hx1 (fun i => φ ⟨pairInProof_16.x i, U.singleMemAntidiagonalTupleMem i⟩) hConstantCoeffEqZero hφ1
+  have hT := pairLeLogarithmicRadical hx0 hx1 (fun i => φ ⟨pairInProof_16.x i, U.singleMemAntidiagonalTupleMem i⟩) argumentInProof_407 hφ1
   have hFinrankIdentity : ht x = logHeight₁ x / d := by rw [ht, hd]
   rw [hFinrankIdentity]
   push_cast at key

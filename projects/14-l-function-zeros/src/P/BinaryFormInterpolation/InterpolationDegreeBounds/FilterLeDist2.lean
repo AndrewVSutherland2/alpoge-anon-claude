@@ -107,9 +107,9 @@ end IntegralSmulNnrealMeasureAeOfAeMapTheory
 
 variable {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmoduleSystem.{0} K}
 
-theorem valueNeZero_416 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) : onePointMatrix g ≠ 0 := by
+theorem valueNeZero_416 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) : firstRowKernelVector g ≠ 0 := by
   intro h
-  simp only [onePointMatrix, Prod.ext_iff, Prod.fst_zero, Prod.snd_zero, neg_eq_zero] at h
+  simp only [firstRowKernelVector, Prod.ext_iff, Prod.fst_zero, Prod.snd_zero, neg_eq_zero] at h
   apply hg
   rw [Matrix.det_fin_two, h.1, h.2]
   ring
@@ -120,7 +120,7 @@ theorem realIciGe (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) K} (hg
   have e : ((q : ℝ≥0) • (c.fiber p).rankMeasure).real (Set.Ici a) = (q : ℝ) * (c.fiber p).rankMeasure.real (Set.Ici a) := by
     simp [Measure.real, ENNReal.toReal_mul]
   rw [e, L2Filtration.rankMeasure_Ici_eq_val_step, FiniteMassSubmoduleSystem.subCardEq, FiniteMassSubmoduleSystem.subCardEq]
-  change (q : ℝ) * FiniteMassSubmoduleSystem.rank ((c.step a).fiber p) = FiniteMassSubmoduleSystem.rank ((c.step a).supportMemIdeal g q)
+  change (q : ℝ) * FiniteMassSubmoduleSystem.rank ((c.step a).fiber p) = FiniteMassSubmoduleSystem.rank ((c.step a).truncComap g q)
   rw [SaturatedFamily.tendstoNhdsUniqueEq _ hp, SaturatedFamily.mulIdentity_17 (hg := hg)]
 
 theorem filterLeDist (hM : M.mass = 1) (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0)
@@ -142,7 +142,7 @@ theorem filterLeDist (hM : M.mass = 1) (c : SaturatedFiltration M) {g : Matrix (
     refine (((SaturatedFiltration.tendstoGtMatrix_2 hg c a').const_mul (2 * (t : ℝ))).const_sub _).congr (fun q => ?_)
     simp only [hF]
   have hp := valueNeZero_416 hg
-  set f : M.F := c.fiber (onePointMatrix g) with hf
+  set f : M.F := c.fiber (firstRowKernelVector g) with hf
   have hfaImpl : dist (t • f) a' ≤ √T := by
     have hPowIdentityIdentity_2 : c.limUnderCofinite c = radius f ^ 2 := SaturatedFiltration.powIdentity_8 c hp
     have hcon : c.isIntegralToSubring g a' ≤ conePairing a' f := SaturatedFiltration.matrixBound_3 hg c a'

@@ -81,11 +81,11 @@ theorem meanHaveI_2 : DerivativeConditionCondition_5 := by
           apply IsDomainHenselianLocalRingCondition.ratFunc_16 L N.1 X P
           have := PlaceImpl.algebraMapInProof_3 P IsDomainHenselianLocalRingCondition.unfoldVAdd hh hw
           rw [hK0]; convert this using 1; ring
-        have differentiableOnEqExp : X.finrankBound P (X.D s / s) = (P.valuationIdentity s : L) := IsDomainHenselianLocalRingCondition.ratFunc_27 L N.1 X P s hs0
+        have argumentInProof_397 : X.finrankBound P (X.D s / s) = (P.valuationIdentity s : L) := IsDomainHenselianLocalRingCondition.ratFunc_27 L N.1 X P s hs0
         rw [hLe_54, add_mul, (IsDomainHenselianLocalRingCondition.ratFunc_13 L N.1 X P _ _ 0).1, (IsDomainHenselianLocalRingCondition.ratFunc_13 L N.1 X P (D s / s) 0 (φ b : L)).2,
           hreg, add_zero]
-        rw [show X.D = D from rfl] at differentiableOnEqExp
-        rw [differentiableOnEqExp]; push_cast; ring
+        rw [show X.D = D from rfl] at argumentInProof_397
+        rw [argumentInProof_397]; push_cast; ring
       · rw [← hls, hlg b s]
     rcases b.2.2 with hi | ⟨c, hc⟩
     ·

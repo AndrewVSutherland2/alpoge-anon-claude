@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.B.TopHidingTheory.Q
 open Matrix PureShimura PureShimura.L
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 
 variable {B j R : ℕ} {q : ℚ}
 theorem unfoldLogHeightEq (h : matrixInProof_38 B q) : matrixInProof_38 B q⁻¹ := by
@@ -19,11 +19,11 @@ theorem heightLeMul {ι : Type} {f : ι → ℚ} (s : Finset ι) (h : ∀ i, mat
   | empty => exact ⟨by simp, by simp⟩
   | cons a s ha ih => rw [Finset.prod_cons, Finset.card_cons, pow_succ']; exact matrixInProof_264 (h a) ih
 section
-variable {κ : Type} [Fintype κ] [DecidableEq κ] {M : Matrix κ κ ℚ} (g : ContainsSpecialLinearImpl R) (l : Fintype.card κ ≤ R) (h : ProjectiveVarietiesCondition_4 j R M)
+variable {κ : Type} [Fintype κ] [DecidableEq κ] {M : Matrix κ κ ℚ} (g : IsLarge R) (l : Fintype.card κ ≤ R) (h : ProjectiveVarietiesCondition_4 j R M)
 include g l h
 theorem subgroupDet : subgroupInProof_24 (j + 5) R M.det := by
   rw [det_apply]
-  refine subgroupInProof_24.mprInProof g (Fintype.card_perm (α := κ) ▸ (Le.subInProof_2 l).primrecGtFactorial) fun σ => ?_
+  refine subgroupInProof_24.mprInProof g (Fintype.card_perm (α := κ) ▸ (Le.subInProof_2 l).factorial) fun σ => ?_
   have : subgroupInProof_24 (j + 2) R (∏ i, M (σ i) i) := ⟨_, heightLeMul _ fun i => (h _ i).matrixAckMembership g, Le.pow (fun _ => le_rfl) (.subInProof_2 l)⟩
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with e | e <;> rw [e]
   · rwa [one_smul]

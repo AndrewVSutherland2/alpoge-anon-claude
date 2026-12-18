@@ -66,7 +66,7 @@ theorem SSImpl.starIdentity {g : FlipCondition n K} (h : SSImpl g) (c : K) {v : 
   obtain ⟨w, m, k⟩ := d v
   refine sub_eq_zero.1 (b (g *ᵥ v - c • v) ?_ (by simpa [sub_eq_zero, -map_sub] using e))
   exact (show _ = g *ᵥ v - c • v from k) ▸ q.sub_mem (a w m) (q.smul_mem c m)
-theorem existsIsNilpotentCommute (u : (isKillingDistinct L K).det ≠ 0) (h : MatrixMvPolynomialCondition n K) : ∃ (s : MatrixMvPolynomialCondition n K) (N : FlipCondition n K), SSImpl (ad L K s) ∧ IsNilpotent N ∧
+theorem existsIsNilpotentCommute (u : (killingMatrix L K).det ≠ 0) (h : MatrixMvPolynomialCondition n K) : ∃ (s : MatrixMvPolynomialCondition n K) (N : FlipCondition n K), SSImpl (ad L K s) ∧ IsNilpotent N ∧
     ad L K h = ad L K s + N ∧ ∀ x, Commute x (ad L K h) → Commute x N := by
   obtain ⟨m, m1, s, -, prodEqMul, s2, e⟩ := Module.End.exists_isNilpotent_isSemisimple (f := toLinAlgEquiv' (ad L K h))
   obtain ⟨N, rfl⟩ := toLinAlgEquiv'.surjective m
@@ -121,10 +121,10 @@ theorem aevalEqZero_16 {S : FlipCondition n K} (h : ∀ v, (∀ i : ℤ, ∃ w, 
       (toLinAlgEquiv' S - algebraMap K (Module.End K (MatrixMvPolynomialCondition n K)) i :)).2 fun w e => by_contra fun z => m (f.mem_toFinset.2
         (Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 (sub_eq_zero.1 e), z⟩))) _
     exact ⟨w, e.symm⟩
-theorem detNeZero_4 (u : (isKillingDistinct L ℚ).det ≠ 0) : (isKillingDistinct L K).det ≠ 0 := by
-  rw [show isKillingDistinct L K = (Rat.castHom K).mapMatrix (isKillingDistinct L ℚ) from Matrix.ext fun i j => by simp [isKillingDistinct], ← RingHom.map_det]
+theorem detNeZero_4 (u : (killingMatrix L ℚ).det ≠ 0) : (killingMatrix L K).det ≠ 0 := by
+  rw [show killingMatrix L K = (Rat.castHom K).mapMatrix (killingMatrix L ℚ) from Matrix.ext fun i j => by simp [killingMatrix], ← RingHom.map_det]
   exact (_root_.map_ne_zero _).2 u
-theorem xEqZero_19 (u : (isKillingDistinct L ℚ).det ≠ 0) {g : FlipCondition n K} (a : Lie.IsUnitCondition L g) : ∃ (s : FlipCondition n K) (e h : MatrixMvPolynomialCondition n K),
+theorem xEqZero_19 (u : (killingMatrix L ℚ).det ≠ 0) {g : FlipCondition n K} (a : Lie.IsUnitCondition L g) : ∃ (s : FlipCondition n K) (e h : MatrixMvPolynomialCondition n K),
     (∃ t : Finset ℤ, aeval (ad L K h) (∏ i ∈ t, (X - C i : ℤ[X])) = 0) ∧ ad L K h *ᵥ e = (2 : K) • e ∧ IsNilpotent (ad L K e) ∧
     g = s * exp (ad L K e) ∧ Commute s (ad L K h) ∧ Commute s (ad L K e) ∧ (e = 0 → SSImpl g) ∧
     (∀ x, Commute x g → Commute x (ad L K e)) ∧

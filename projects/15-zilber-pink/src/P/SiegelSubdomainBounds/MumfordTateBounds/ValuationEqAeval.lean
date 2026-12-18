@@ -13,7 +13,7 @@ variable {R R' a b j x : ℕ} {F : ℕ → ℕ} {D : Dt}
 theorem idealEqFinrank (h : a ≤ A j R) : a ≤ (x + 2) ^ A j R := h.trans (Nat.lt_pow_self (by omega)).le
 theorem aLePow {c : ℕ} (h : a ≤ (x + 2) ^ c) (l : c ≤ b) : a ≤ (x + 2) ^ b := h.trans (Nat.pow_le_pow_right (by omega) l)
 section
-variable (factorialBoundIdentity : ContainsSpecialLinearImpl R)
+variable (factorialBoundIdentity : IsLarge R)
 include factorialBoundIdentity
 theorem submoduleSubfield_2 (h : a ≤ SiegelOptimalBounds.E j R) (l : j ≤ 999 := by decide) : a ≤ A 3 R :=
   h.trans ((SiegelOptimalBounds.ackBound_12 (lt_ack_right 5 R).le j).trans ((ack_le_ack (Nat.le_succ 5)
@@ -41,7 +41,7 @@ theorem castLeMatrix (h : mvPowerSeries_3 D R) (l : R ≤ R') : mvPowerSeries_3 
   ⟨h.1.trans l, ⟨h.2.1.1.trans l, fun i k m => (h.2.1.2 i k m).trans (Nat.cast_le.2 l)⟩, subringMonoMatrix h.2.2 l⟩
 theorem ofNatLeNatCastNatAbs (h : mvPowerSeries_3 D R) : ValInvImpTheory.TotalDegreeCondition D R := ⟨h.2.1.1, fun i k m => Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (h.2.1.2 i k m))⟩
 theorem detBoundNatCastNatAbs (h : ValInvImpTheory.TotalDegreeCondition D R) (l : R ≤ R') : ValInvImpTheory.TotalDegreeCondition D R' := ⟨h.1.trans l, fun i k m => (h.2 i k m).trans l⟩
-theorem detBound_3 (h : ValInvImpTheory.TotalDegreeCondition D R) (i k) : |isKillingDistinct D.L ℤ i k| ≤ (D.n * (D.n * (R * R)) : ℕ) := by
+theorem detBound_3 (h : ValInvImpTheory.TotalDegreeCondition D R) (i k) : |killingMatrix D.L ℤ i k| ≤ (D.n * (D.n * (R * R)) : ℕ) := by
   have c : ∀ i j k, |D.L.c i j k| ≤ R := fun i j k => (Int.natCast_natAbs _).symm.trans_le (by exact_mod_cast h.2 i j k)
   have s : ∀ (f : Fin D.n → ℤ) (x : ℕ), (∀ i, |f i| ≤ x) → |∑ i, f i| ≤ (D.n * x : ℕ) := fun f x p =>
     (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun i _ => p i).trans_eq (by simp))

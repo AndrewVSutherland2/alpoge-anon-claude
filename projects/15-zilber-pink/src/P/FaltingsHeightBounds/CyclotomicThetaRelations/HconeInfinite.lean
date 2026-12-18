@@ -1,6 +1,6 @@
 module
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.RangeConditionCondition
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 public import P.FaltingsHeightBounds.ThetaAffineCharts.LamLamBound
 public import P.FaltingsHeightBounds.RelativeFaltingsHeight.EqZeroOrPosIsEmpty
 
@@ -343,7 +343,7 @@ private lemma valueNeZero_354 {L : Type} [Field L] {i : L →+* ℂ}
   | none => simpa using hrel z
   | some k => simp [hθ]
 
-theorem hconeInfinite (h : MatrixSiegelCondition_24) : MatrixSiegelCondition_128 := by
+theorem hconeInfinite (h : TwistedThetaRelationTrdeg) : ThetaQuotientsTranscendenceBasis := by
   intro g M hM τ hτ L _ _ i F _ _ ρ hcone hClosedBallMembership hgen I hW
   have : Infinite L := Infinite.of_injective (Nat.cast : ℕ → L) Nat.cast_injective
   have hc0 : ρ (X (I none)) ≠ 0 := valueNeZero_354 hcone I hW

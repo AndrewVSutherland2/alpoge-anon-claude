@@ -44,8 +44,8 @@ theorem algebraMapIdentity_18 : IdealMvPolynomialBaseDenData := by
     have : _root_.IsReduced (LocalizationAwayCarrier M k (p α i)) := (affine_isReduced_iff (.of _)).1 this
     refine (nilpotent_iff_mem_prime.2 fun J hJImpl => ?_).eq_zero
     obtain ⟨e, y, hAlgebraMapResidueField, -, q⟩ := specNeInsertDistinct M (algebraMap (LocalizationAwayCarrier M k (p α i)) J.ResidueField)
-    obtain ⟨y₀, xEqZero, -⟩ := (hP _ _).2 e y hAlgebraMapResidueField
-    obtain ⟨⟨z, subringInProof_8, hz⟩, -⟩ := h _ e y y₀ xEqZero
+    obtain ⟨y₀, argumentInProof_444, -⟩ := (hP _ _).2 e y hAlgebraMapResidueField
+    obtain ⟨⟨z, subringInProof_8, hz⟩, -⟩ := h _ e y y₀ argumentInProof_444
     obtain ⟨t, ht⟩ := hz α
     rw [← Ideal.algebraMap_residueField_eq_zero, ← RingHom.comp_apply, q, ht, smul_smul, coe_eval₂Hom,
       ChartsAndUniformization.evalIdentity_92 e hf, subringInProof_8, mul_zero]
@@ -58,10 +58,10 @@ theorem algebraMapIdentity_18 : IdealMvPolynomialBaseDenData := by
     intro F _ k α i t e y β hEqv_8 ne
     obtain ⟨t, rfl⟩ := Spec.map_surjective t
     obtain ⟨e', y', hAlgebraMapResidueField, n, q⟩ := specNeInsertDistinct M t.hom
-    obtain ⟨y₀, xEqZero, b₀, pr⟩ := (hP _ _).2 e y hEqv_8
+    obtain ⟨y₀, argumentInProof_444, b₀, pr⟩ := (hP _ _).2 e y hEqv_8
     obtain rfl : e' = e := congrArg CommRingCat.Hom.hom (Spec.map_injective (((hP _ _).2 e' y' hAlgebraMapResidueField).2.2.1.symm.trans b₀))
     obtain ⟨c, rfl⟩ := (pr _ _ hAlgebraMapResidueField).1 rfl
-    obtain ⟨⟨z, -, hz⟩, -⟩ := h _ e' y y₀ xEqZero
+    obtain ⟨⟨z, -, hz⟩, -⟩ := h _ e' y y₀ argumentInProof_444
     obtain ⟨s, hs⟩ := hz α
     obtain ⟨r, hr⟩ := hz β
     have v : ∀ j, eval₂ e' (c • y) (p α j) = c ^ d α * s * z j := fun j => by
@@ -87,8 +87,8 @@ theorem algebraMapIdentity_18 : IdealMvPolynomialBaseDenData := by
   have some : ∀ (F : Type) [Field F] (Q : Spec (.of F) ⟶ M.space.left), ∃ e y α, AlgebraMapHahnSeriesCondition M Q e y ∧
       (fun j => eval₂ e y (p α j)) ≠ 0 := fun F _ Q => by
     obtain ⟨e, y, hEqv_8⟩ := (hP F Q).1
-    obtain ⟨y₀, xEqZero, -⟩ := (hP F Q).2 e y hEqv_8
-    obtain ⟨α, hα⟩ := (h F e y y₀ xEqZero).2
+    obtain ⟨y₀, argumentInProof_444, -⟩ := (hP F Q).2 e y hEqv_8
+    obtain ⟨α, hα⟩ := (h F e y y₀ argumentInProof_444).2
     exact ⟨e, y, α, hEqv_8, Function.ne_iff.2 hα⟩
   have base : ∀ k α i, (Spec.map (CommRingCat.ofHom (u k α i)) ≫ M.chartImpl i) ≫ M.space.hom =
       iteratedPreimage M k (p α i) ≫ M.space.hom := fun k α i => by

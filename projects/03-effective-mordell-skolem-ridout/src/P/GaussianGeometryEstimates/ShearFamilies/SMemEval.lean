@@ -18,7 +18,7 @@ theorem unfoldMulLeMulOfNonnegRight {A : ArithmeticGaussianGeometry} {d : Arakel
 theorem sMemEval {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleInProof_16} {α γ : σ} {y : A.M.F} {ρ k H : ℕ}
     {N : Fin k → ℤ} {π' : ℝ} (F : BaseRedAlgebraMapOnFunData Z α γ y ρ k N H π') {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) (b C : ℕ)
     (J t X : ℝ) (a : σ × Fin n → ℝ≥0) (e p m : ℝ) (s : ℤ × ℤ)
-    (hN : PowBoundAddBoundLamSqLeData S b J t) (hB : ContainsSpecialLinearImpl n b C S.c₀ J t) (hClosedBallMembership : 0 ≤ X) (algebraicClosureInProof_18 : X ≤ t)
+    (hN : PowBoundAddBoundLamSqLeData S b J t) (hB : IsAdmissibleScale n b C S.c₀ J t) (hClosedBallMembership : 0 ≤ X) (algebraicClosureInProof_18 : X ≤ t)
     (ha : ∑ x, (a x : ℝ) ≤ X ^ 3) (hk0Impl : 0 < k) (realInProof_48 : (k : ℝ) ≤ X ^ 9) (hH : (H : ℝ) ≤ X ^ 10)
     (hρ : (ρ : ℝ) ≤ X ^ (b + 16)) (hD : d.D y ≤ J ^ (5 / 4 : ℝ)) (htsImpl : ht s ≤ J ^ (3 / 2 : ℝ))
     (hENNRealGt : eNNRealLeMetric n S.κ (fun j => a (α, j)) - eNNRealLeMetric n S.κ (fun j => a (γ, j)) ≤ n * S.κ)
@@ -150,7 +150,7 @@ theorem sMemEval {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [Deci
       have h1 : (e + 1) * (k : ℝ) = k * e + k := by ring
       rw [h1]
       linarith only [hr, hk1Impl]
-    obtain ⟨-, hκκ', -, hκ'⟩ := hN.zilberPinkHeightsIdentity
+    obtain ⟨-, hκκ', -, hκ'⟩ := hN.kappa_bounds
     obtain ⟨-, hcb⟩ := hN.hLamNonneg k (∑ x, (a x : ℝ)) (hku.trans (by rw [formallyUnramifiedInProof_5]; simpa using hIdealGtElim 1 20 (by norm_num)))
       (Finset.sum_nonneg fun x _ => (a x).coe_nonneg) (hau.trans (by rw [formallyUnramifiedInProof_5]; simpa using hIdealGtElim 1 20 (by norm_num)))
     have hL2 : (0 : ℝ) ≤ (S.lam : ℝ) ^ 2 := sq_nonneg _
@@ -176,10 +176,10 @@ theorem sMemEval {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [Deci
       calc 4 * ((k : ℝ) * ρ) * F.supportLeUniv S * u ^ 40 ≤ 4 * ((k : ℝ) * ρ) * u ^ 30 * u ^ 40 := by gcongr
         _ ≤ 4 * u ^ 2 * u ^ 30 * u ^ 40 := by gcongr
         _ = 4 * u ^ 72 := by ring
-    have differentiableOnEqExp : Real.log ((H : ℝ) + 1) ≤ H := by
+    have argumentInProof_397 : Real.log ((H : ℝ) + 1) ≤ H := by
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < H + 1 by positivity); linarith only [this]
     have hT : ht s + Real.log ((H : ℝ) + 1) ≤ 2 * u ^ 30 := by
-      have := hIdealGtElim 1 30 (by norm_num); rw [pow_one] at this; linarith only [this, hts', differentiableOnEqExp, valuationAeval]
+      have := hIdealGtElim 1 30 (by norm_num); rw [pow_one] at this; linarith only [this, hts', argumentInProof_397, valuationAeval]
     have h2 : 2 * ((k : ℝ) + 1) * (ht s + Real.log ((H : ℝ) + 1)) ≤ 8 * u ^ 31 := by
       calc 2 * ((k : ℝ) + 1) * (ht s + Real.log ((H : ℝ) + 1)) ≤ 2 * ((k : ℝ) + 1) * (2 * u ^ 30) := by gcongr
         _ ≤ 2 * (u + u) * (2 * u ^ 30) := by gcongr

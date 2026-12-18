@@ -15,7 +15,7 @@ theorem lowIdentity_11 (h : SubmoduleCondition s.H s.μ Λ Z) (k : SubmoduleCond
 theorem submoduleAddMemMem (h : submoduleAddSubmonoid s.H Λ q) (k : a ∈ continuousLinearMapProj_3 s Λ) : q *ᵥ a ∈ continuousLinearMapProj_3 s Λ := 
   show submoduleInProof_32 s.H Λ (q *ᵥ a) from h.valuationStrictBound (show submoduleInProof_32 s.H Λ a from k) fun _ b _ c => Λ.add_mem b c
 theorem matrixInProof_890 (k : a ∈ continuousLinearMapProj_3 s Λ) : SubmoduleCondition s.H s.μ Λ (matrixInProof_40 s.H s.μ ℂ *ᵥ a) :=
-  matrixMulVecDiagonal (by rw [mulVec_mulVec, SubmoduleSystem]) (submoduleAddMemMem (diagonalInProof_2 Λ.zero_mem _) k)
+  matrixMulVecDiagonal (by rw [mulVec_mulVec, weightProjection_mul_self]) (submoduleAddMemMem (diagonalInProof_2 Λ.zero_mem _) k)
 theorem matrixMembership_21 : Tn s Λ a ↔ ∀ Z, SubmoduleCondition s.H s.μ Λ Z → matrixInProof_40 s.H s.μ ℂ *ᵥ ex s.H (-Z) *ᵥ a ∈ continuousLinearMapProj_3 s Λ :=
   forall₂_congr fun Z _ => forall_congr' fun i => by
     rw [matrixInProof_40, mulVec_diagonal]; split_ifs with h <;> simp [h]
@@ -44,7 +44,7 @@ theorem zIdentity_61 (p : matrixInProof_9 s E Z x) (p' : matrixInProof_9 s E Z' 
 theorem submoduleEqIntegralBound : Submodule.span ℂ (comapIdentity '' (submoduleInProof_2 U : Set (MatrixMvPolynomialCondition D.n ℝ))) = integralBound U := le_antisymm (Submodule.span_le.2
   (Set.image_subset_iff.2 fun _ a => toCMemIntegralBound.2 fun φ => toRMemSubmodule.1 a (φ ∘ₗ ofRealAm.toLinearMap.restrictScalars ℚ)))
   (Submodule.span_mono (Set.image_subset_iff.2 fun _ a => ⟨_, submoduleMembership a, rfl⟩))
-theorem vMembership_17 (G : GeneralPositionImpl D U t y) {v : MatrixMvPolynomialCondition D.n ℂ} (m : v ∈ integralBound U) : v ∈ subInProof_11 D U t y := by
+theorem vMembership_17 (G : CentralInSubalgebraContainingCentralizer D U t y) {v : MatrixMvPolynomialCondition D.n ℂ} (m : v ∈ integralBound U) : v ∈ subInProof_11 D U t y := by
   have k : ∀ (b : MatrixMvPolynomialCondition D.n ℝ) (W : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ)), (∀ u ∈ U, comapIdentity (ad D.L ℝ b *ᵥ isAdicCompleteIdeal u) ∈ W) → ∀ v ∈ integralBound U,
       ad D.L ℂ (comapIdentity b) *ᵥ v ∈ W := fun b W h v m => (Submodule.span_le (p := W.comap (ad D.L ℂ (comapIdentity b)).mulVecLin)).2
     (Set.image_subset_iff.2 fun u a => by
@@ -71,7 +71,7 @@ theorem aevalNeElim (A : GeneralPositionMatrixCondition_2 s U t y Λ E) (l : Sub
   obtain ⟨b', g, e⟩ := A.2.2.ge (submoduleAddMemMem ((valuationLtOne s).submoduleIsUnitIffIsUnitDet l).2 c)
   rw [sub_eq_zero.1 ((mulVec_sub _ _ _).symm.trans ((k (b - b')).2 (by
     rw [mulVec_sub, mulVec_sub, mulVec_sub, e, mulVec_mulVec _ (ex s.H (-Z)) (ex s.H Z), (valuationLtOne s).unfoldExpNegEq l, one_mulVec,
-      mulVec_mulVec _ (matrixInProof_40 _ _ _) (matrixInProof_40 _ _ _), SubmoduleSystem, sub_self])))]
+      mulVec_mulVec _ (matrixInProof_40 _ _ _) (matrixInProof_40 _ _ _), weightProjection_mul_self, sub_self])))]
   exact submoduleEqIntegralBound.le (g.2 x n)
 theorem matrixSubset (A : GeneralPositionMatrixCondition_2 s U t y Λ E) (h : DerivationSubmoduleDiagonalCondition s.H Λ q) (f : AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q) : GeneralPositionMatrixCondition_2 s U t y Λ (q * E) :=
   ⟨A.1, matrixInProof_249 A.2.1 h.1 f, Set.Subset.antisymm (Set.forall_mem_image.2 fun b m => mulVec_mulVec b q E ▸
@@ -240,14 +240,14 @@ theorem submoduleSpanSubset : SubmoduleLieCondition := by
   exact W.smul_mem _ (lw _ (matrixInProof_890 ((hW v).2 n)))
 
 variable {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D C p} {P : Pt e}
-theorem matrixEqMul_66 {c x h} (a : RelativeInequalityAt P c x h) : ∃ E, matrixInProof_9 e.tosubmoduleInProof_7 E 0 P.y ∧ P.E = h * E := by
+theorem matrixEqMul_66 {c x h} (a : PresentedInChart P c x h) : ∃ E, matrixInProof_9 e.tosubmoduleInProof_7 E 0 P.y ∧ P.E = h * E := by
   obtain ⟨-, -, Q, ⟨d, -, α, k, b, -, g⟩, -, E, o, f⟩ := a
   obtain ⟨⟨i, m, -⟩, r, -⟩ := c.fr _ _ _ o
   have := matrixInProof_273 (s := e.tosubmoduleInProof_7) (E' := E * matrixInProof_3.idealEqFinrank α) ⟨m, by rwa [neg_zero, valueNeZero_15, Matrix.one_mul]⟩ (addIff k) (by
     rw [Matrix.mul_assoc, ← K.castEqMatrix, mulEqOne_3 k, K.singleIdentity_4, Matrix.mul_one])
   rw [b, ← mulIdentity_6, mulEqOne_2 k, adjoinIff] at this
   exact ⟨_, this, by rw [← g, f, Matrix.mul_assoc]⟩
-theorem matrixAevalIdentity {b γ} {Λ : ChevalleyGroups.LtImpl e.l} (B : BsImpl P b γ) (G : GeneralPositionImpl D U t P.y) (A : MvPolynomialTotalDegreeCondition_22 U t Λ P) : GeneralPositionMatrixCondition_2 e.tosubmoduleInProof_7 U t P.y Λ P.E := by
+theorem matrixAevalIdentity {b γ} {Λ : ChevalleyGroups.LtImpl e.l} (B : BsImpl P b γ) (G : CentralInSubalgebraContainingCentralizer D U t P.y) (A : MvPolynomialTotalDegreeCondition_22 U t Λ P) : GeneralPositionMatrixCondition_2 e.tosubmoduleInProof_7 U t P.y Λ P.E := by
   obtain ⟨h, -, -, f, m, c, x, a, -⟩ := B.2.1
   obtain ⟨E, o, r⟩ := matrixEqMul_66 a
   exact ⟨G, r ▸ matrixInProof_249 o (aevalIdentity_7 (Λ := ⊤) ⟨(intermediateFieldIff e.hH.1 _).lieInProof_4 m, fun _ _ _ => trivial⟩ _).1 (kerRange f _), A⟩

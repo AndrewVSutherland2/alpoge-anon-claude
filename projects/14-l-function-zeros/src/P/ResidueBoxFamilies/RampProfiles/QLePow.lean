@@ -35,7 +35,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
       (∀ α, (2 : ℝ) ^ (5 * sc.n) * (h * sc.T) ^ (2 * c₀) ≤ 2 ^ E α) ∧
       ∀ α, ∃ ζ' : NeZeroFamZModCellData w sc (2 ^ (5 * sc.n)) ((P α).of_applyInProof h η), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ' := by
   intro c₀
-  obtain ⟨hSide_6, hR⟩ := artinLSeriesGtOfApply c₀
+  obtain ⟨hSide_6, hR⟩ := frameConditions_of_regime c₀
   obtain ⟨hScIdentity_24, hL⟩ := ArtinLSeries.BoxShearEstimates.uLeLog_2 hH
   refine ⟨max hSide_6 hScIdentity_24, fun ce hce => ?_⟩
   obtain ⟨matrixInProof_11, hcR⟩ := hR ce (le_of_max_le_left hce)
@@ -49,7 +49,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
   have hLe_71 : η ≤ 1 / 10000 := hN.step.arithmeticPos
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ (by linarith : (1 : ℝ) ≤ sc.T)).trans hN.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ (by linarith : (1 : ℝ) ≤ sc.T)).trans hN.scales.hPowLeH
   have listHeightLog : 0 < h := by linarith
   have hByIdentity : ResidueFamilyEstimates.TendstoNhdsCondition sc :=
     (hcR c hMatrixEqLeTrans_3 Θ B x w sc h η n m τ M N e P E U listHeightLog hPowEqInjective (by linarith) hN).1
@@ -78,7 +78,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
     exact (sc.existsComputableEffectiveCase p0 hp0).1.trans (sc.existsComputableEffectiveCase p0 hp0).2
   have hMulEqOneLeMulOfOneLeOfOneLe : sc.T ≤ h * sc.T := by nlinarith
   have hLogEqLeMulOfOneLeLeft : h * sc.T ≤ (h * sc.T) ^ c := le_self_pow₀ (by linarith) (by omega)
-  have hTY : sc.T ≤ sc.Y := hMulEqOneLeMulOfOneLeOfOneLe.trans (hLogEqLeMulOfOneLeLeft.trans (hN.isDedekindDomainNeIsIntegral.mulBoundInProof_2.trans hLtOfMulLtMulLeft))
+  have hTY : sc.T ≤ sc.Y := hMulEqOneLeMulOfOneLeOfOneLe.trans (hLogEqLeMulOfOneLeLeft.trans (hN.scales.mulBoundInProof_2.trans hLtOfMulLtMulLeft))
   have hY0Impl : 0 < sc.Y := by linarith
   have hSubalgebraEqLeTrans_5 : 0 < h * sc.T := by linarith
   have hl2Impl := Real.log_two_gt_d9
@@ -105,7 +105,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
     (mul_le_mul_of_nonneg_right hLeMaxOfLeLeft hLogEqLogNonneg_62).trans (mul_le_mul_of_nonneg_left hLogEqLogLeLog_37 (by positivity))
   have hLogIdentity_401 : (c₀ : ℝ) * Real.log sc.T ≤ c₀ * Real.log (h * sc.T) :=
     mul_le_mul_of_nonneg_left hLogEqLogLeLog_37 (by positivity)
-  have differentiableOnEqExp : ∀ k : ℕ, Real.log (((2 ^ k : ℕ) : ℝ)) = k * Real.log 2 := by
+  have argumentInProof_397 : ∀ k : ℕ, Real.log (((2 ^ k : ℕ) : ℝ)) = k * Real.log 2 := by
     intro k
     push_cast
     rw [Real.log_pow]
@@ -151,10 +151,10 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
     linarith [hN.step.eta]
   have hm : m ≤ sc.n := by exact_mod_cast hN.natAbsLeSubgroup
   have hsup := hcSImpl c hLeTransIdentity_17 B x w sc h η m 0 (logInProof_3 η)
-    (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) (sc.T / 4) hN.isDedekindDomainNeIsIntegral hByIdentity hPowEqInjective (by linarith) hLogEqBy_27
+    (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) (sc.T / 4) hN.scales hByIdentity hPowEqInjective (by linarith) hLogEqBy_27
     (by simp only [Int.cast_zero, sub_zero]; linarith)
     (by simp only [Int.cast_zero, zero_mul, neg_zero, Real.exp_zero]; linarith)
-    (by simp only [Int.cast_zero, zero_mul, Real.exp_zero, mul_one]; exact hN.isDedekindDomainNeIsIntegral.hLe_13)
+    (by simp only [Int.cast_zero, zero_mul, Real.exp_zero, mul_one]; exact hN.scales.hLe_13)
     (hExpEqBy_13.trans (by linarith))
     (by simp only [sub_zero]; linarith)
     hm le_rfl le_rfl
@@ -188,21 +188,21 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
     push_cast
     linarith
   have hz1Impl : (m : ℝ) * Real.log 5 + cS * Real.log sc.T ≤ Real.log (((2 ^ (5 * sc.n) : ℕ) : ℝ)) := by
-    rw [differentiableOnEqExp, Nat.cast_mul, Nat.cast_ofNat]
+    rw [argumentInProof_397, Nat.cast_mul, Nat.cast_ofNat]
     linarith only [hLogIdentity_339, hLogIdentity_258, hLogIdentity_340, hAddBound_43]
   have hz2 : Real.log (((2 ^ (5 * sc.n) : ℕ) : ℝ)) ≤ sc.T / 4 := by
-    rw [differentiableOnEqExp, Nat.cast_mul, Nat.cast_ofNat]
+    rw [argumentInProof_397, Nat.cast_mul, Nat.cast_ofNat]
     linarith only [hLogIdentity_362, hPowBound_3, hLe_50]
   refine ⟨fun α => ?_, fun α => ?_, fun α => ?_, fun α Q _ hQ1Impl hQ2Impl => ?_, fun α => ⟨?_, ?_, ?_, ?_⟩,
     fun α => ?_, ?_, fun α => ?_, fun α => ?_⟩
   ·
     refine (hsup (P α) (hN.logInProof_80 α)).1 (2 ^ E α) ?_ ?_
-    · rw [differentiableOnEqExp]; exact hlo α
-    · rw [differentiableOnEqExp]; linarith [hEle α]
+    · rw [argumentInProof_397]; exact hlo α
+    · rw [argumentInProof_397]; linarith [hEle α]
   · push_cast
     rw [pow_add]
     exact mul_le_mul_of_nonneg_left h2n (by positivity)
-  · rw [differentiableOnEqExp]
+  · rw [argumentInProof_397]
     push_cast
     linarith [hEle α, hN.hLogBound_30]
   · have hQPos : (0 : ℝ) < Q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Q)
@@ -210,7 +210,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
       Real.log_le_log (by positivity) (by exact_mod_cast hQ1Impl)
     have hhi : Real.log Q ≤ Real.log  ((2 ^ (E α + 2 * sc.n + E α) : ℕ) : ℝ) :=
       Real.log_le_log hQPos (by rw [pow_add]; exact_mod_cast hQ2Impl)
-    rw [differentiableOnEqExp] at hScIdentity_5 hhi
+    rw [argumentInProof_397] at hScIdentity_5 hhi
     push_cast at hScIdentity_5 hhi
     refine (hsup (P α) (hN.logInProof_80 α)).1 Q ?_ ?_
     · linarith [hlo α]
@@ -218,10 +218,10 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
   · push_cast
     rw [pow_add]
     exact mul_le_mul_of_nonneg_left hPowEqBy_794 (by positivity)
-  · rw [differentiableOnEqExp]; push_cast; linarith [hLogEqBy_72 α]
-  · rw [differentiableOnEqExp]; push_cast; linarith [hEle α]
-  · rw [differentiableOnEqExp]; push_cast; linarith [hEle α]
-  · rw [differentiableOnEqExp]; linarith [hEle α]
+  · rw [argumentInProof_397]; push_cast; linarith [hLogEqBy_72 α]
+  · rw [argumentInProof_397]; push_cast; linarith [hEle α]
+  · rw [argumentInProof_397]; push_cast; linarith [hEle α]
+  · rw [argumentInProof_397]; linarith [hEle α]
   · rw [← Real.log_le_log_iff (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_pow, Real.log_pow]
     push_cast

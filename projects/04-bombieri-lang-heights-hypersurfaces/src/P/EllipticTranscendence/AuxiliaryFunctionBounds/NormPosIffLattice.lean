@@ -163,7 +163,7 @@ theorem hiiInProof_2 : IsogenyEstimates.TranscendenceMethod.A.InjectiveCardCondi
   refine ⟨summableGtNorm_10 L, ?_⟩
   have hA := hiiInProof L hL
   have hω := valueNeZero_87 L
-  have hValueNeZero_18 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr hω
+  have argumentInProof_431 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr hω
   set s := Real.sqrt 3 with hsdef
   have hs : s ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hs0 : 0 < s := Real.sqrt_pos.mpr (by norm_num)
@@ -209,7 +209,7 @@ theorem hiiInProof_2 : IsogenyEstimates.TranscendenceMethod.A.InjectiveCardCondi
           ∑ x ∈ S, (((max x.1.natAbs x.2.natAbs : ℕ) : ℝ))⁻¹ ^ 3 := by rw [Finset.mul_sum]
     _ ≤ (8 / (3 * s)) * ‖L.ω₁‖⁻¹ ^ 3 * (8 * (Real.pi ^ 2 / 6)) :=
         mul_le_mul_of_nonneg_left (maxLePow_26 S) hc
-    _ ≤ 21 * ‖L.ω₁‖⁻¹ ^ 3 := by nlinarith [pow_pos (inv_pos.mpr hValueNeZero_18) 3]
+    _ ≤ 21 * ‖L.ω₁‖⁻¹ ^ 3 := by nlinarith [pow_pos (inv_pos.mpr argumentInProof_431) 3]
 
 end IsogenyEstimates.TranscendenceMethod
 
@@ -297,7 +297,7 @@ open IsogenyEstimates.TranscendenceMethod.SqLeSqSqNormTheory
 theorem normPosIffLattice : IsogenyEstimates.TranscendenceMethod.A.PeriodPairLatticeCondition_21 := by
   intro L hL z hz hclImpl
   have hω := valueNeZero_87 L
-  have hValueNeZero_18 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr hω
+  have argumentInProof_431 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr hω
   have hExpBound_9 : ∀ w ∈ L.lattice, ‖w‖ ≤ 2 * ‖w - z‖ := by
     intro w hw
     have h1 := hclImpl w hw
@@ -316,7 +316,7 @@ theorem normPosIffLattice : IsogenyEstimates.TranscendenceMethod.A.PeriodPairLat
       intro w hw
       have := hclImpl _ hw
       rw [hz', show L.ω₁ * u - w * L.ω₁ = L.ω₁ * (u - w) by ring, norm_mul, norm_mul] at this
-      exact le_of_mul_le_mul_left this hValueNeZero_18
+      exact le_of_mul_le_mul_left this argumentInProof_431
     have m1 : (1 : ℂ) * L.ω₁ ∈ L.lattice := by simpa using L.ω₁_mem_lattice
     have prodEqMul : (-1 : ℂ) * L.ω₁ ∈ L.lattice := by simpa using L.lattice.neg_mem L.ω₁_mem_lattice
     have maxLeMaxRightMap : τ * L.ω₁ ∈ L.lattice := by rw [mul_comm, ← h2']; exact L.ω₂_mem_lattice

@@ -50,7 +50,7 @@ lemma prodLeCard_2 {I : Type} [Fintype I] {f : I → submoduleInProof_3} {n : �
 lemma polynomialLeCard_4 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ idealEqLog D (A b y) ≤ 2 ^ (2 * s)) (u σ) :
     CoeffSupportCondition i (i + 1) (polynomialInProof_2 A c y t u σ) ∧ idealEqLog D (polynomialInProof_2 A c y t u σ) ≤ 2 ^ (card J * (2 * s)) := by
   refine ⟨CoeffSupportCondition.inlMemInr fun j _ => ?_, prodLeCard_2 fun j => ?_⟩ <;> unfold existsMatrixTrace submoduleInProof_94 <;> split_ifs
-  exacts [(hA ..).1, (hA ..).1.mul (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio, (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio, (hA ..).2,
+  exacts [(hA ..).1, (hA ..).1.mul (SignTypeExactsCondition.adjoinEqTop _).epImpl, (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (SignTypeExactsCondition.adjoinEqTop _).epImpl, (hA ..).2,
     mulLeR_3 (hA ..).2 _, mulLeR_3 ((oneBound_3 _).trans (one_le_pow₀ one_le_two)) _]
 
 lemma rangeRenamingGt (h1 : ElimCondition A) (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ idealEqLog D (A b y) ≤ 2 ^ (2 * s))
@@ -68,7 +68,7 @@ lemma rangeRenamingGt (h1 : ElimCondition A) (hA : ∀ b y, CoeffSupportConditio
   have k := FilterExpCondition_2.inlMemInr fun κ : intermediateFieldInProof_6 x => constAevalIffGt
     (h3 κ.2 _ (iffRangeRenamingMatrix (L := Unit) h (fun j => (z j).1) e' κ).1) fun q => σ q.1 (κ.1, ⟨κ.2, q.2⟩)
   refine (addGtMul_2 k (fun _ => adjoinEqTop (rangeRenaming c ∧ ∀ j, U j = U (fderivIdentityInl c j)) * polynomialInProof_2 A c y t U σ)
-    (fun _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul ((polynomialLeCard_4 hA U σ).1.mono i.zero_le le_rfl))
+    (fun _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul ((polynomialLeCard_4 hA U σ).1.mono i.zero_le le_rfl))
     fun _ => mul_comm (polynomialInProof_2 A c y t U σ) _ ▸ mulLeR_3 (polynomialLeCard_4 hA U σ).2 _).congr (fun _ => ?_) fun _ _ => rfl
   rw [prodIdentity, intermediateFieldIff_2 h (fun j => (z j).1) (fun j => (z j).2.2) e']
 

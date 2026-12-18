@@ -13,7 +13,7 @@ open InvariantKernel hiding SubsemiringDepCoprimeCondition LocMeasureCondition_3
 abbrev connectedComponentInSubset_3 (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y ∈ D.X) : Dt := ⟨D.n, D.L, y, connectedComponentIn_subset _ _ hy⟩
 
 theorem connectedComponentInPtsEq (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y ∈ D.X) : (connectedComponentInSubset_3 D y hy).X = D.X := by
-  show connectedComponentIn (pts D.L) y = connectedComponentIn (pts D.L) D.y₀
+  show connectedComponentIn (periodPoints D.L) y = connectedComponentIn (periodPoints D.L) D.y₀
   exact (connectedComponentIn_eq hy).symm
 
 theorem mulGt_108 (D : Dt) (f g : MatrixMvPolynomialCondition D.n ℝ → ℂ) (hf : D.OpensDifferentiableAtToMulData f) (hg : D.OpensDifferentiableAtToMulData g) :
@@ -86,8 +86,8 @@ theorem mulIdentity_1266 (D D' : Dt) (g : Matrix (Fin D.n) (Fin D'.n) ℝ)
   | zero => exact ⟨0, Submodule.zero_mem _, by simp⟩
   | add a b _ _ ha hb =>
     obtain ⟨naturalInProof_63, hQa, singleIdentity⟩ := ha
-    obtain ⟨AlgebraicNumbersImpl, hQb, evalIdentity⟩ := hb
-    exact ⟨naturalInProof_63 + AlgebraicNumbersImpl, Submodule.add_mem _ hQa hQb, by rw [Matrix.mul_add, singleIdentity, evalIdentity, Matrix.add_mul]⟩
+    obtain ⟨argumentInProof_130, hQb, evalIdentity⟩ := hb
+    exact ⟨naturalInProof_63 + argumentInProof_130, Submodule.add_mem _ hQa hQb, by rw [Matrix.mul_add, singleIdentity, evalIdentity, Matrix.add_mul]⟩
   | smul r a _ ha =>
     obtain ⟨naturalInProof_63, hQa, singleIdentity⟩ := ha
     exact ⟨r • naturalInProof_63, Submodule.smul_mem _ r hQa, by rw [Matrix.mul_smul, singleIdentity, Matrix.smul_mul]⟩
@@ -205,8 +205,8 @@ theorem matrixIdentity_970 (D : Dt) (α : FlipCondition D.n ℚ) (hα : D.subsem
   | zero => exact ⟨0, Submodule.zero_mem _, by simp⟩
   | add a b _ _ ha hb =>
     obtain ⟨naturalInProof_63, hQa, singleIdentity⟩ := ha
-    obtain ⟨AlgebraicNumbersImpl, hQb, evalIdentity⟩ := hb
-    exact ⟨naturalInProof_63 + AlgebraicNumbersImpl, Submodule.add_mem _ hQa hQb, by rw [add_mul, mul_add, singleIdentity, evalIdentity]⟩
+    obtain ⟨argumentInProof_130, hQb, evalIdentity⟩ := hb
+    exact ⟨naturalInProof_63 + argumentInProof_130, Submodule.add_mem _ hQa hQb, by rw [add_mul, mul_add, singleIdentity, evalIdentity]⟩
   | smul r a _ ha =>
     obtain ⟨naturalInProof_63, hQa, singleIdentity⟩ := ha
     exact ⟨r • naturalInProof_63, Submodule.smul_mem _ r hQa, by rw [smul_mul_assoc, mul_smul_comm, singleIdentity]⟩
@@ -253,7 +253,7 @@ theorem existsMatrixMatrixCondition (hTR : FlipClosedCondition) (hMulDistinct_2 
     (hbc' : PrimeMatrixCondition D₀ D' ι' X' X') (hex' : matrixInProof_7 D' ι' t₀ t') (i : Fin 2) (y' : MatrixMvPolynomialCondition D'.n ℝ) (hy' : y' ∈ D'.X)
     (hRA : StarCastGtCondition D' (matrixInProof_6 (t' i))) (httImpl : t' i * t' i = 1) (intermediateFieldAdjoin_54 : aevalIff_2 (t' i) y' = y')
     (P : FlipCondition D'.n ℝ) (hPs : P ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D')) (hP0 : P ≠ 0) (logHeightInProof_11 : P * P = P)
-    (hW : ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D'.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D'.L ℝ *ᵥ x = 0 ∧
+    (hW : ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D'.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D'.L ℝ *ᵥ x = 0 ∧
       ∀ v ∈ D'.pp y', aevalIff_2 (t' i) v = v → ad D'.L ℝ v *ᵥ x ∈ W) → W = ⊥) :
     ∃ c, ∀ D ι X t, IsStarProjectionCondition D → D'.n = D.n → PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → MatrixCondition_45 c D X t i := by
   have hX₁ : (connectedComponentInSubset_3 D' y' hy').X = D'.X := connectedComponentInPtsEq D' y' hy'

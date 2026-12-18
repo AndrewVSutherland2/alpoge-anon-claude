@@ -74,18 +74,18 @@ private lemma isCoprimeLePow {G : ℕ → ℕ} (hsum : CastRingHomCoeffCondition
   push_cast at hdiff ⊢
   exact add_le_add expInProof_151 hdiff
 
-private lemma subgroupIffMatrix {G : ℕ → ℕ} (hG : ValuationCondition G) {n b : ℕ} (hn : n ≤ b) :
+private lemma subgroupIffMatrix {G : ℕ → ℕ} (hG : IsGrowthFunction G) {n b : ℕ} (hn : n ≤ b) :
     2 * n + 2 ≤ G^[2] b ∧ G (n + 1) ≤ G^[2] b ∧ G (n + 2 * n) ≤ G^[3] b ∧
       (n + 1) ^ 2 * G (n + 2 * n) ≤ G^[4] b ∧ G (n + 2 * n) + 2 ≤ G^[4] b := by
   have h0 : n ≤ G^[0] b := hn
   have h2 : 2 ≤ G^[1] b := (Nat.le_add_left 2 b).trans (hG.addBound_4 b)
-  have hn1 : n + 1 ≤ G^[1] b := (Nat.add_le_add_right hn 1).trans (hG.addLeMax 1 b)
-  have h2n : 2 * n ≤ G^[1] b := (by omega : 2 * n ≤ n + n).trans (hG.add_memInProof h0 h0)
-  have valuationIdentity_252 : n + 2 * n ≤ G^[2] b := hG.add_memInProof (hG.up h0 (by norm_num)) h2n
-  have hsq : (n + 1) ^ 2 ≤ G^[2] b := hG.derivIdealSheafIterate_pow_le hn1 h2
+  have hn1 : n + 1 ≤ G^[1] b := (Nat.add_le_add_right hn 1).trans (hG.add_le_iterate 1 b)
+  have h2n : 2 * n ≤ G^[1] b := (by omega : 2 * n ≤ n + n).trans (hG.add_le_iterate_succ h0 h0)
+  have valuationIdentity_252 : n + 2 * n ≤ G^[2] b := hG.add_le_iterate_succ (hG.up h0 (by norm_num)) h2n
+  have hsq : (n + 1) ^ 2 ≤ G^[2] b := hG.pow_le_iterate_succ hn1 h2
   have hN : G (n + 2 * n) ≤ G^[3] b := hG.powBoundInProof_4 valuationIdentity_252
-  exact ⟨hG.add_memInProof h2n h2, hG.powBoundInProof_4 hn1, hN, hG.mulLeMax (hG.up hsq (by norm_num)) hN,
-    hG.add_memInProof hN (hG.up h2 (by norm_num))⟩
+  exact ⟨hG.add_le_iterate_succ h2n h2, hG.powBoundInProof_4 hn1, hN, hG.mul_le_iterate_succ (hG.up hsq (by norm_num)) hN,
+    hG.add_le_iterate_succ hN (hG.up h2 (by norm_num))⟩
 
 theorem liftCondition_168 : LiftCondition_216 := by
   intro G G' hGG' hsum n hn φ H m hsq hH
@@ -95,17 +95,17 @@ theorem liftCondition_168 : LiftCondition_216 := by
     obtain ⟨h2n, hN1, hN, hSqrtEqSqrtLeSqrt_3, hN2⟩ := subgroupIffMatrix hG (Nat.le_add_right n H)
     have boundedDegree_138 : H ≤ G^[0] (n + H) := Nat.le_add_left H n
     have h2 : 2 ≤ G^[1] (n + H) := (Nat.le_add_left 2 _).trans (hG.addBound_4 _)
-    have hPowEqDerivIdealSheafIteratePowLe_2 : H ^ G (n + 1) ≤ G^[3] (n + H) := hG.derivIdealSheafIterate_pow_le (hG.up boundedDegree_138 (by norm_num)) hN1
-    have hHN : H ^ (G (n + 2 * n) + 2) ≤ G^[5] (n + H) := hG.derivIdealSheafIterate_pow_le (hG.up boundedDegree_138 (by norm_num)) hN2
+    have hPowEqDerivIdealSheafIteratePowLe_2 : H ^ G (n + 1) ≤ G^[3] (n + H) := hG.pow_le_iterate_succ (hG.up boundedDegree_138 (by norm_num)) hN1
+    have hHN : H ^ (G (n + 2 * n) + 2) ≤ G^[5] (n + H) := hG.pow_le_iterate_succ (hG.up boundedDegree_138 (by norm_num)) hN2
     have hK : (n + 1) ^ 2 * G (n + 2 * n) * H ^ (G (n + 2 * n) + 2) ≤ G^[6] (n + H) :=
-      hG.mulLeMax (hG.up hSqrtEqSqrtLeSqrt_3 (by norm_num)) hHN
-    have hA : G (n + 1) * H ^ G (n + 1) ≤ G^[4] (n + H) := hG.mulLeMax (hG.up hN1 (by norm_num)) hPowEqDerivIdealSheafIteratePowLe_2
+      hG.mul_le_iterate_succ (hG.up hSqrtEqSqrtLeSqrt_3 (by norm_num)) hHN
+    have hA : G (n + 1) * H ^ G (n + 1) ≤ G^[4] (n + H) := hG.mul_le_iterate_succ (hG.up hN1 (by norm_num)) hPowEqDerivIdealSheafIteratePowLe_2
     have hB : G (n + 1) * H ^ G (n + 1) * ((n + 1) ^ 2 * G (n + 2 * n) * H ^ (G (n + 2 * n) + 2)) ≤
-        G^[7] (n + H) := hG.mulLeMax (hG.up hA (by norm_num)) hK
-    have h2B := hG.mulLeMax (hG.up h2 (by norm_num)) hB
-    have hAddMemIdentity_6 := hG.add_memInProof h2B (hG.up ((by norm_num : 1 ≤ 2).trans h2) (by norm_num))
-    have hPowEqMulNonneg_7 := hG.derivIdealSheafIterate_pow_le hAddMemIdentity_6 (hG.up h2 (by norm_num))
-    have coeffInProof_52 := hG.add_memInProof (hG.up hN1 (by norm_num)) hPowEqMulNonneg_7
+        G^[7] (n + H) := hG.mul_le_iterate_succ (hG.up hA (by norm_num)) hK
+    have h2B := hG.mul_le_iterate_succ (hG.up h2 (by norm_num)) hB
+    have hAddMemIdentity_6 := hG.add_le_iterate_succ h2B (hG.up ((by norm_num : 1 ≤ 2).trans h2) (by norm_num))
+    have hPowEqMulNonneg_7 := hG.pow_le_iterate_succ hAddMemIdentity_6 (hG.up h2 (by norm_num))
+    have coeffInProof_52 := hG.add_le_iterate_succ (hG.up hN1 (by norm_num)) hPowEqMulNonneg_7
     rcases eq_or_ne m 0 with rfl | hm0
     · exact (isCoprimeLeAdd n φ hsq).trans (by exact_mod_cast hGG'.le h2n (by norm_num))
     by_cases hbig : (((n + 1) ^ 2 * G (n + 2 * n) * H ^ (G (n + 2 * n) + 2) : ℕ) : ℤ) < |m|

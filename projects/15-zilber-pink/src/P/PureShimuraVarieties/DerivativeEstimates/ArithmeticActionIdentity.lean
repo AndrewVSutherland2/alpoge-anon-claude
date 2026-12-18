@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.GaloisActionOnPoints.EvalEqProdRootsGrw
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.MatrixMulContinuousConst
 import P.PureShimuraVarieties.SiegelSets.BijLie
 import P.PureShimuraVarieties.HermitianSymmetricDomains.CenterInvariant
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
 import P.PureShimuraVarieties.HermitianSymmetricDomains.SurjectiveOfInjectiveSubMulVec
 import P.PureShimuraVarieties.ShimuraDatumOperations.Coord
@@ -34,9 +34,9 @@ theorem detMulMulVecMulVec (h : StarCastGtCondition D g) (h' : StarCastGtConditi
 theorem mulIdentity_64 (hy : y ∈ D.X) : ∃ g g', StarCastGtCondition D g ∧ StarCastGtCondition D g' ∧ g * g' = 1 ∧ g *ᵥ D.y₀ = y := by
   obtain ⟨Y, -, -, e⟩ := (lieInProof_3 _ D.L _ D.mem).2.2.2.2.2.1 y hy
   exact ⟨_, _, expMembership_2 D Y, expMembership_2 D (-Y), by rw [matrixMapNegEq]; exact expEqOne_2 _, e.symm⟩
-theorem idealIdentity_7 {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : StarCastGtCondition D (idealIdentity ℝ γ) :=
+theorem idealIdentity_7 {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) : StarCastGtCondition D (idealIdentity ℝ γ) :=
   ⟨⟨isUnit_det_of_right_inverse (idealIdentityIdentity γ).1, idealIdentityIdentity_3 h⟩, fun y hy => h.2.subset ⟨y, hy, rfl⟩⟩
-theorem idealIdentity_28 {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : StarCastGtCondition D (idealIdentity ℝ γ⁻¹) :=
+theorem idealIdentity_28 {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) : StarCastGtCondition D (idealIdentity ℝ γ⁻¹) :=
   inv_eq_right_inv (idealIdentityIdentity (R := ℝ) γ).1 ▸ AutomorphicForms.P.fderivIdentityMulNonsingInv (idealIdentity_7 h)
 theorem mulIdentity_309 {G G' : FlipCondition D.n ℂ} (a : IsUnitCondition D G) (e : G * G' = 1) (Z : MatrixMvPolynomialCondition D.n ℂ) : D.e2 (G *ᵥ Z) = G * (D.e2 Z * G') := by
   have e' := mul_eq_one_comm.1 e

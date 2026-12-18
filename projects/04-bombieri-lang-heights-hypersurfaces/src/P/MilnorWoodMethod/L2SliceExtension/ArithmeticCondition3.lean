@@ -104,8 +104,8 @@ theorem rangeEqIdeal : ArithmeticCondition_571 := by
   have hElimInrEqZMod : C.ClosedImpl v := (subringInProof_4.exact v hvImpl).2
   have hvc : ContinuousOn v C.mvPolynomialEqAdjoin := (subalgebraInProof_8.smooth (Space n) v hvs).1
   have hac : ContinuousOn a C.mvPolynomialEqAdjoin := (subalgebraInProof_8.smooth (Space n) a ha).1
-  obtain ⟨hbs, hbdImpl, hValueEqZero_18⟩ := subringInProof_4.natDegreeBound a ha
-  have hb0Impl : ∀ x ∈ C.mvPolynomialEqAdjoin, C.p x ∉ K → C.natDegreeBound a x = 0 := (hValueEqZero_18 K ⟨hKc, depInProof_135, ha0⟩).2.2
+  obtain ⟨hbs, hbdImpl, argumentInProof_421⟩ := subringInProof_4.natDegreeBound a ha
+  have hb0Impl : ∀ x ∈ C.mvPolynomialEqAdjoin, C.p x ∉ K → C.natDegreeBound a x = 0 := (argumentInProof_421 K ⟨hKc, depInProof_135, ha0⟩).2.2
   have hbc : ContinuousOn (C.natDegreeBound a) C.mvPolynomialEqAdjoin := (subalgebraInProof_8.smooth ℂ (C.natDegreeBound a) hbs).1
   have hpc : ∀ (g : Space n → ℝ), ContinuousOn g C.base → ContinuousOn (fun x => g (C.p x)) C.mvPolynomialEqAdjoin :=
     fun g hg => hg.comp hC.cont.continuousOn (fun x hx => hx)

@@ -9,7 +9,7 @@ namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Residue
 export _root_.ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory (dependsOnInProof)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
-export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (rootSharpMordellConjecture)
+export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (of_isDeterminedBy)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory
 export _root_.ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory (qBound submoduleInjective indepInProof_2)
@@ -41,7 +41,7 @@ omit [NeZero q] [NeZero q'] in
 theorem zModEqE {s : Sc} (B : Box q q') {E₀ : MixedSampleSpace → ZMod m} (h₀ : FilterPrimesPrimesCondition s E₀ (lieLeNorm B.Y)) :
     ∃ E : MixedSampleSpace → ZMod m, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧ Indep B.X (pairVariables B.Y E) ∧ ∀ v, moveVar (B.g v) E = E := by
   obtain ⟨E, U, hd, hu, -, hp, hf⟩ := disjointBound (Z := fun _ => ()) (V := submoduleInProof_2 m (lieLeNorm B.Y))
-    (Loc.rootSharpMordellConjecture (Z := B.Y) ⟨_, dependsOnCoord _ _⟩ fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) h₀.1
+    (Loc.of_isDeterminedBy (Z := B.Y) ⟨_, dependsOnCoord _ _⟩ fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) h₀.1
     ⟨h₀.1.1, ⟨∅, fun _ _ _ => rfl⟩, fun _ _ => by simp [eventProbability]⟩ B.I
   have hF : IsDeterminedBy E (pairVariables B.Y (submoduleSize U)) := fun ω ω' h => hf ω ω' (by simp_all [submoduleInProof_2, lieLeNorm, Prod.ext_iff])
   have hDerivativeIdentity_3 : Disjoint {coordIndex q B.naturalInProof_3} ({coordIndex q' B.naturalInProof_2} ∪ U) := Finset.disjoint_union_right.2
@@ -75,24 +75,24 @@ theorem zModLeSubmodule_5 {X : MixedSampleSpace → ZMod q} {Y : MixedSampleSpac
 end ResidueFamilyEstimates
 
 theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (k : ℕ),
-    k ≠ 0 → ∀ B : Box (s.logHeightLeFinrank_2 n C₀ (k + 1)) (s.logHeightLeFinrank_2 n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n),
+    k ≠ 0 → ∀ B : Box (s.powAddTwo n C₀ (k + 1)) (s.powAddTwo n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n),
       FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧ Indep B.X (pairVariables B.Y E) ∧ (∀ v, moveVar (B.g v) E = E) ∧ ∀ v ≤ s.boxSubmoduleZMod C₀ + 1,
       eventProbability (fun ω => finrankBound p.1 n (B.X ω) + ((v : ℤ) : ZMod _) * E ω ≠
         finrankBound p.1 n (mvPolynomialPolynomial_2 B.X (fun ω => v * lieLeNorm B.Y ω) ω)) ≤ s.J⁻¹ ^ 3 := by
   filter_upwards [arithmeticSubIff n (C₀ := C₀) (by omega), MatrixPosCardBitsData.hat, addLePow_8 n h₀, cBound 2]
     with s elimSym_2 submoduleZMod_124 hw hJImpl p k hk B
-  have : ∀ k, NeZero (s.logHeightLeFinrank_2 n C₀ k) := fun k => ⟨by have := s.leAddLeftLamIdentityLe n C₀ k; omega⟩
+  have : ∀ k, NeZero (s.powAddTwo n C₀ k) := fun k => ⟨by have := s.leAddLeftLamIdentityLe n C₀ k; omega⟩
   obtain ⟨hX, hY, hXY⟩ := indepIff.1 (B.valuationIdentity_2 (s.leAddLeftLamIdentityLe ..) (s.leAddLeftLamIdentityLe ..))
   obtain ⟨E₀, distInProof_12⟩ := submoduleZMod_124 (elimSym_2 _ B.Y (Nat.le_add_right_of_le (Nat.le_self_pow hk _)) hY) p
   obtain ⟨E, hE, hi, hg⟩ := zModEqE B distInProof_12
   refine ⟨E, hE, hi, hg, fun v hvImpl => (zModLeSubmodule_5 hX hXY v).trans ?_⟩
   have hx : s.J⁻¹ ≤ 1 / 2 := inv_le_of_inv_le₀ (by norm_num) (by rw [one_div, inv_inv]; exact hJImpl)
   have := (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hvImpl)
-    (Nat.cast_nonneg (s.logHeightLeFinrank_2 n C₀ k))) (Nat.cast_nonneg _)).trans (hw k)
+    (Nat.cast_nonneg (s.powAddTwo n C₀ k))) (Nat.cast_nonneg _)).trans (hw k)
   nlinarith [hE.2, mul_le_mul_of_nonneg_left hx (by positivity : (0 : ℝ) ≤ s.J⁻¹ ^ 3)]
 
 theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' →
     eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 → dist (T.q j L) (T.q j L') ≤ 1 := by
   filter_upwards [nLeLam 1, logBound_50 n C₀, lamBound_16, cBound 2, cLeLam 8]
     with s hf differentiableOnEqExp hw hJImpl hl p W _ T j hj L L' hL hL' hτ
@@ -108,7 +108,7 @@ theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submod
   nlinarith
 
 theorem distBound_64 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 →
     ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
     dist (polynomialInProof_2 T j E₁ E₂ c) ((polynomialInProof_2 T j E₁ E₂ c).truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [distBound_23 17, lamBound_16, evalEqDep (1600 * ((n : ℝ) + 1)), cLeLam 0, evalEqDep 0]

@@ -40,8 +40,8 @@ theorem submoduleSystemLeDirectSum (E : h.SupportMonomialDataMatrixExtData k) {s
     SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2)) ≤
       (subInProof_20 E s n (2 * ∑ v, s v + 1)).directSum
         (BinaryForms.piSubspace fun p : (Σ v, Fin (s v)) => (E.z p.1).step ((((n + 1) * s p.1 - (p.2 : ℕ) : ℤ)) : ℝ)) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity_2]
-  refine SubmoduleSystem.Sub.directSumSubmodulesBound (le_iInf fun v => submoduleSystemBound_4 E v _ _ fun i => ?_) ?_
+  rw [SubmoduleSystem.Sub.directSumIdentity_2]
+  refine SubmoduleSystem.Sub.directSumBound (le_iInf fun v => submoduleSystemBound_4 E v _ _ fun i => ?_) ?_
   · have h1 : W (n + 2) ≤ W (n + 1) := hW.anti (by omega)
     have h2 := hW.le v n
     have h3 : (E.z v).step ((n : ℝ) * s v) ≤ (E.z v).step (((n * s v : ℤ) : ℝ) - (i : ℝ)) :=

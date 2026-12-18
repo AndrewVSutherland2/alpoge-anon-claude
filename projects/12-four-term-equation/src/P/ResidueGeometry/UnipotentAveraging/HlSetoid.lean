@@ -120,14 +120,14 @@ def resLog {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A)
               2 * (Real.log J)⁻¹ ^ 5
 
 theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : ℝ} (h : d.NumberFieldAlgebraMapCondition C) {n C₀ m b c : ℕ} {C₁ J : ℝ} (h₀ : 10 ≤ C₀)
-    (scaledMinorValuationRatio : n ≤ m) (hMBound_15 : C₀ ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : 17 * 1755 ^ n + m + 5 ≤ b)
+    (aevalEqZero : n ≤ m) (hMBound_15 : C₀ ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : 17 * 1755 ^ n + m + 5 ≤ b)
     (hc : 1729 * 2 ^ n ≤ c)
     (hT : 10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ Real.log J) (finsuppSingle_53 : Real.log J ^ (b * c) ≤ J) :
     resLog d (fun p _ _ _ 𝒥 => LamSubmoduleCondition (p := p) 𝒥) n C₀ C₁ b
       (max (b * c) (10 * ((n + 4) * C₀ + 21))) J := by
   have two : 1 ≤ 2 ^ n := Nat.one_le_two_pow
   let K : subringInProof := ⟨m, b - 1, c, by omega, by omega⟩
-  have : Bd (n : ℝ) := ⟨Nat.cast_le.2 scaledMinorValuationRatio⟩
+  have : Bd (n : ℝ) := ⟨Nat.cast_le.2 aevalEqZero⟩
   have : Bd (C₀ : ℝ) := ⟨Nat.cast_le.2 hMBound_15⟩
   have : Bd C₁ := ⟨hMBound_14⟩
   have : Bd C := ⟨maxInProof_6⟩

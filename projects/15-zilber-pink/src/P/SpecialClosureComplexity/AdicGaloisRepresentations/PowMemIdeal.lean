@@ -16,15 +16,15 @@ theorem normLeN (hx : x ∈ D.X) (h : MvPolynomialIsHomogeneousCondition D.L η)
       (f.map (algebraMap ℤ ℂ)).Separable ∧ ∀ z : ℂ, aeval z f = 0 → ‖z‖ ≤ N := by
   obtain ⟨d, s⟩ : matrixInProof_16 (matrixInProof_8 η) ∧ ∀ μ ∈ spectrum ℂ (matrixInProof_8 η), ‖μ‖ = 1 := SpecialClosureComplexity.MaxStepsIsLeTheory.matrixIdentity_276 η ▸ topEqAlg (matrixPosDef (yMemPts hx)) (by
     have := congrArg matrixInProof_4 (h.isKillingDistinct (mul_nonsing_inv η u.isUnit))
-    rw [mulIdentity_4, mulIdentity_4, show matrixInProof_4 (isKillingDistinct D.L ℚ) = isKillingDistinct D.L ℝ from Matrix.ext fun _ _ => Rat.cast_intCast _] at this
+    rw [mulIdentity_4, mulIdentity_4, show matrixInProof_4 (killingMatrix D.L ℚ) = killingMatrix D.L ℝ from Matrix.ext fun _ _ => Rat.cast_intCast _] at this
     rw [matrixInProof_17, mul_neg, neg_mul, mul_assoc, mul_assoc, matrixInProof_21, ← ((Commute.one_right _).add_right ((c.pow_right 2).smul_right (2 : ℝ))).eq,
       ← mul_assoc, ← mul_assoc]
     exact congrArg (fun M => -(M * _)) this)
   refine ⟨d, fun N i => ((zMemSpectrum (matrixIdentity_676 N η ▸ d.subringLinearMap (Subalgebra.smul_mem _ (Algebra.self_mem_adjoin_singleton ℂ _) _))).2 i).imp
     fun f a => ⟨a.1, a.2.1, a.2.2.1, a.2.2.2.1, fun z t => ?_⟩⟩
-  obtain ⟨w, finsuppStrictBound, p, χ, q⟩ := vDistinct_2 ((Commute.refl (matrixInProof_8 η)).smul_left (N : ℂ)) (matrixIdentity_676 N η ▸ a.2.2.2.2 z t)
+  obtain ⟨w, argumentInProof_399, p, χ, q⟩ := vDistinct_2 ((Commute.refl (matrixInProof_8 η)).smul_left (N : ℂ)) (matrixIdentity_676 N η ▸ a.2.2.2.2 z t)
   rw [smul_mulVec, q, smul_smul] at p
-  rw [← smul_left_injective ℂ finsuppStrictBound p, norm_mul, s χ (specIffRange.2 ⟨w, finsuppStrictBound, q⟩), mul_one, Complex.norm_natCast]
+  rw [← smul_left_injective ℂ argumentInProof_399 p, norm_mul, s χ (specIffRange.2 ⟨w, argumentInProof_399, q⟩), mul_one, Complex.norm_natCast]
 
 theorem powMemIdeal (algebraMapIdentity_3 : CenLieCondition) : MatrixIsIntegralCondition := by
   classical

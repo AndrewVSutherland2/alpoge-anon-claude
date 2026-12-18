@@ -16,8 +16,8 @@ namespace IntegralPushTheory
 variable {Q : Type} [Fintype Q] [DecidableEq Q] {m h k q j : ℕ}
 
 omit [Fintype Q] in
-theorem integralInProof_27 (B : Fin j → (mvPolynomialMatrix (2 * m * h) → Fin k → Q) → ℚ)
-    (z : TendstoFinsetSumCondition m → Fin j → (mvPolynomialMatrix (2 * m * h) → Fin k → Q) × (Bool → Fin (h * k * q) → Q)) :
+theorem integralInProof_27 (B : Fin j → (BoundaryEdge (2 * m * h) → Fin k → Q) → ℚ)
+    (z : TendstoFinsetSumCondition m → Fin j → (BoundaryEdge (2 * m * h) → Fin k → Q) × (Bool → Fin (h * k * q) → Q)) :
     integralInProof (X := fun _ _ => _) (fun i => pushExistsTop q (B i)) z =
       integralInProof (X := fun _ _ => Fin k → Q) B (fun e i => (z (elimCenterInvariant (existsTop e)) i).1 e) *
         tensorPower j (wittVector_3 m (Fin (h * k * q) → Q)) fun v i => (z v i).2 :=
@@ -32,8 +32,8 @@ theorem wittVectorIdentity_101 {A : Type} [DecidableEq A] (z : TendstoFinsetSumC
   · obtain ⟨i, hi⟩ := not_forall.1 (mt forall_comm.1 h)
     exact prod_eq_zero (mem_univ i) (ite_eq_right hi)
 
-theorem existsEvalIdentityIntegral {L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ} {e b : ℝ} (hL : ArithmeticCondition L e b) (A A' : ℕ) (θ : ℝ) :
-    ∃ (θ₁ : ℝ) (Z : (TendstoFinsetSumCondition m → Fin j → (mvPolynomialMatrix (2 * m * h) → Fin k → Q) × (Bool → Fin (h * k * q) → Q)) → ℤ), ∀ z,
+theorem existsEvalIdentityIntegral {L : Fin 3 → (CellLeg → Q) → ℚ} {e b : ℝ} (hL : ArithmeticCondition L e b) (A A' : ℕ) (θ : ℝ) :
+    ∃ (θ₁ : ℝ) (Z : (TendstoFinsetSumCondition m → Fin j → (BoundaryEdge (2 * m * h) → Fin k → Q) × (Bool → Fin (h * k * q) → Q)) → ℤ), ∀ z,
       |θ * tensorPower j (pushExistsTop q (evalIdentity_9 (2 * m * h) (Fin k → Q))) z - θ₁ * ∑ τ ∈ comapBoundZeroLeOneLe (2 * m * h) k j A A',
         (integralInProof (X := fun _ _ => _) (fun i => pushExistsTop q (elimEqMatrix L (τ i))) z : ℝ) - Z z| ≤
       1 / 2 ^ A + 3 ^ (j * k * (2 * m * h) ^ 2) * e ^ A' * b ^ (j * k * (2 * m * h) ^ 2 - A') := by
@@ -58,7 +58,7 @@ theorem sumEqM {g A A' M : ℕ} {τ : Fin j → GeneratorsCondition g k} (hτ : 
     simp only [Fin.sum_univ_three] at hsum
     simp only [← sum_add_distrib, hsum, sum_const, card_univ, cardEqPow_8, smul_eq_mul, Fintype.card_fin]
     ring
-  obtain ⟨μ, hμ, hM'⟩ := sumEqM_2 (M := M) (fun p : Fin j × LamDenseIsDenseLamData g => (τ p.1 p.2 0 : ℕ))
+  obtain ⟨μ, hμ, hM'⟩ := sumEqM_2 (M := M) (fun p : Fin j × GridCell g => (τ p.1 p.2 0 : ℕ))
     (by rw [Fintype.sum_prod_type]; dsimp only; omega)
   refine ⟨fun i => ⟨(τ i, fun s => ⟨μ (i, s), (hμ (i, s)).trans_lt (τ i s 0).2⟩), fun s => hμ (i, s)⟩,
     fun _ => rfl, ?_⟩
@@ -74,12 +74,12 @@ theorem expBound_56 (g k j A A' : ℕ) : (#(comapBoundZeroLeOneLe g k j A A') : 
   ring
 
 theorem evalIdentityIdentity_31 {g : ℕ} {A B : Type} [DecidableEq A] [DecidableEq B] {f : A → B} (hf : Function.Injective f)
-    (x : mvPolynomialMatrix g → A) : evalIdentity_9 g B (fun e => f (x e)) = evalIdentity_9 g A x := by
+    (x : BoundaryEdge g → A) : evalIdentity_9 g B (fun e => f (x e)) = evalIdentity_9 g A x := by
   simp only [evalIdentity_9, hf.eq_iff]
 
 theorem existsEvalIdentity_2 [Nonempty Q] {ϱ n : ℕ} (hn : n ≤ h * k * j) :
-    ∃ r : (Fin n → (mvPolynomialMatrix (2 * m) → Fin ϱ → Q) × (Bool → Fin (ϱ * q) → Q)) →
-        Fin j → (mvPolynomialMatrix (2 * m * h) → Fin (k * ϱ) → Q) × (Bool → Fin (h * (k * ϱ) * q) → Q),
+    ∃ r : (Fin n → (BoundaryEdge (2 * m) → Fin ϱ → Q) × (Bool → Fin (ϱ * q) → Q)) →
+        Fin j → (BoundaryEdge (2 * m * h) → Fin (k * ϱ) → Q) × (Bool → Fin (h * (k * ϱ) * q) → Q),
       ∀ x, tensorPower n (srcStrictBound m (Fin ϱ → Q) (Fin (ϱ * q) → Q)) x =
         tensorPower j (pushExistsTop q (evalIdentity_9 (2 * m * h) (Fin (k * ϱ) → Q))) fun v => r (x v) := by
   obtain ⟨r, hr⟩ := existsTopGt (Q := Fin ϱ → Q) (a := 2 * m) hn

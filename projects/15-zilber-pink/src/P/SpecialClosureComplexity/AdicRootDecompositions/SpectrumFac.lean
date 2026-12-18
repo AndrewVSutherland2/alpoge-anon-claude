@@ -51,9 +51,9 @@ theorem cardInProof_70 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl D
   have g := genIdentity (a := D'.n * D'.n * D'.n) ((Set.encard_iUnion_le_of_fintype _).trans ((Finset.sum_le_card_nsmul _ _ _ fun j _ =>
     (evalIdentity j).1).trans_eq (by simp))) fun z m => (Set.mem_iUnion.1 m).elim fun j m => ⟨polynomialEqEval_3 (by
       convert algebraMapIdentity_94 (Y j) using 1; ext; simp) m, ((evalIdentity j).2 z m).1, fun σ => ((evalIdentity j).2 _ (cjImpl _ σ z m)).2⟩
-  have totalDegreeEqElim : ∀ D : Dt, 0 < (isKillingDistinct D.L ℤ).det.natAbs := fun D => Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
-    rw [show isKillingDistinct D.L ℚ = (isKillingDistinct D.L ℤ).map (Int.cast : ℤ → ℚ) from Matrix.ext fun i j => by simp [isKillingDistinct], ← Int.cast_det, z, Int.cast_zero])
-  refine ⟨(4 * D.n).factorial * ((isKillingDistinct D.L ℤ).det.natAbs * (isKillingDistinct D'.L ℤ).det.natAbs), _, _, g, f1, f2,
+  have totalDegreeEqElim : ∀ D : Dt, 0 < (killingMatrix D.L ℤ).det.natAbs := fun D => Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
+    rw [show killingMatrix D.L ℚ = (killingMatrix D.L ℤ).map (Int.cast : ℤ → ℚ) from Matrix.ext fun i j => by simp [killingMatrix], ← Int.cast_det, z, Int.cast_zero])
+  refine ⟨(4 * D.n).factorial * ((killingMatrix D.L ℤ).det.natAbs * (killingMatrix D'.L ℤ).det.natAbs), _, _, g, f1, f2,
     fun y y' U U' β e e' ψ N N' h h' t d d' => ?_⟩
   have s := integralBoundAevalIdentity dimInProof_2 h
   have s' := integralBoundAevalIdentity dimInProof_2 h'

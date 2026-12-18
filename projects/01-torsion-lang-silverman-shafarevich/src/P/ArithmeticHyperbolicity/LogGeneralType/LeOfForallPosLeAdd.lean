@@ -110,11 +110,11 @@ theorem leOfForallPosLeAdd : RegularCondition_3 := by
     rw [hIntegralIdentity]
     exact ballBound_5 hOneSmulIdentity.2.2 hr.2.le
   have hMulEqValueNonneg : 0 ≤ ballDetIdentity (fun z => Y (r * z)) := valueNonneg_145 _
-  have differentiableOnEqExp : 0 ≤ -Real.log r := neg_nonneg.mpr (Real.log_nonpos hr.1.le hr.2.le)
+  have argumentInProof_397 : 0 ≤ -Real.log r := neg_nonneg.mpr (Real.log_nonpos hr.1.le hr.2.le)
   have h1r : 0 ≤ 1 - r ^ 2 := by nlinarith [hr.1, hr.2]
   have hcd : |C.ballLog δ φ Y - C.ballLog δ φ (fun z => Y (r * z))| ≤
       |b| * ballDetIdentity Y * (-Real.log r) :=
-    hDifferentiableOnEqBy_2.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self b) hE0) differentiableOnEqExp)
+    hDifferentiableOnEqBy_2.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self b) hE0) argumentInProof_397)
   have hderImpl : deriv (fun z => Y (r * z)) 0 = (r : ℂ) • deriv Y 0 := by
     rw [deriv_comp_mul_left, mul_zero]
   have hr2Impl : ‖(r : ℂ)‖ ^ 2 = r ^ 2 := by
@@ -130,7 +130,7 @@ theorem leOfForallPosLeAdd : RegularCondition_3 := by
   have he1 := mul_le_mul_of_nonneg_left hMulEqJ hε.le
   have hm1 := min_le_left θ (η / 3)
   have hm2Impl := min_le_right θ (η / 3)
-  have hEMembership := mul_nonneg (mul_nonneg (abs_nonneg b) hE0) differentiableOnEqExp
+  have hEMembership := mul_nonneg (mul_nonneg (abs_nonneg b) hE0) argumentInProof_397
   have valuationAlgebraMap_5 : ∀ Z, C.NatAbsMinCondition x Z → C.mvPolynomialInProof_4 δ φ ε Z ≤ C.mvPolynomialInProof_4 δ φ ε (fun z => Y (r * z)) + θ := by
     intro Z hZImpl
     have := hHchar.2 Z hZImpl

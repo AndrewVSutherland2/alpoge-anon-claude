@@ -48,10 +48,10 @@ theorem idealEqLog {A : Type} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [
         ((IsLocalization.map_units (Localization.AtPrime (Ideal.span {π})) (⟨x, mt Ideal.mem_span_singleton.1 t⟩ : (Ideal.span {π}).primeCompl)).map ((algebraMap _ L).codRestrict V m)))) e))
   let _ := FractionRing.liftAlgebra A L
   have f := IsFractionRing.injective A (FractionRing A)
-  have hAlgebraMapNeZero_2 := (map_ne_zero_iff _ f).2 (pow_ne_zero r p.ne_zero)
+  have argumentInProof_406 := (map_ne_zero_iff _ f).2 (pow_ne_zero r p.ne_zero)
   have isIntegralInProof : IsIntegral (FractionRing A) z := by
     have := (i.tower_top (A := FractionRing A)).smul (algebraMap A (FractionRing A) (π ^ r))⁻¹
-    rwa [← algebraMap_smul (FractionRing A) (π ^ r), inv_smul_smul₀ hAlgebraMapNeZero_2] at this
+    rwa [← algebraMap_smul (FractionRing A) (π ^ r), inv_smul_smul₀ argumentInProof_406] at this
   have co : ∀ a : A, a ≠ 0 → IsIntegral A (a • z) → ∀ l, ∃ (b : A) (m : ℕ), algebraMap A (FractionRing A) b = (minpoly (FractionRing A) z).coeff l * algebraMap A _ (a ^ m) := fun a n t l => ⟨(minpoly A (a • z)).coeff l, (minpoly (FractionRing A) z).natDegree - l, by
     rw [← Polynomial.coeff_map, ← minpoly.isIntegrallyClosed_eq_field_fractions' (FractionRing A) t, ← algebraMap_smul (FractionRing A) a,
       IsIntegrallyClosed.minpoly_smul ((map_ne_zero_iff _ f).2 n) isIntegralInProof, Polynomial.coeff_scaleRoots, map_pow]⟩

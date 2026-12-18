@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.U
 open Matrix SubdomainZilberPink SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid idealMvPowerSeries_2 arithmeticActionImpl existsSurjectiveMapRingHom pNeEval ofRealIdentity toR SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition ModelSequenceOfBlowupsCondition SubmoduleIsHomogeneousCondition mvPolynomialInProof_18 NumberFieldFinrankCondition_7 matrixInProof_33)
-open PureShimura (LieLattice ad isKillingDistinct pts ArithmeticActionCondition_2)
-open SubdomainZilberPink.artinLSeries.N (mulSumProdUnivTwo cardIdentity_2 cardIdentityEqOne_2 cardIdentityIdentity_4 mapMulTraceIdentityEq cardIdentitySymplecticGroup arithmeticActionIdentity_77 intermediateFieldAdjoin_4 matrixIdentity_653 valueNonneg_239)
-open SubdomainZilberPink.artinLSeries.N renaming ad → cjImpl
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid idealMvPowerSeries_2 arithmeticActionImpl existsSurjectiveMapRingHom pNeEval ofRealIdentity toR SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition ModelSequenceOfBlowupsCondition SubmoduleIsHomogeneousCondition mvPolynomialInProof_18 NumberFieldFinrankCondition_7 matrixInProof_33)
+open PureShimura (LieLattice ad killingMatrix periodPoints IsAut)
+open SubdomainZilberPink.CliffordEmbedding.N (mulSumProdUnivTwo cardIdentity_2 cardIdentityEqOne_2 cardIdentityIdentity_4 mapMulTraceIdentityEq cardIdentitySymplecticGroup arithmeticActionIdentity_77 intermediateFieldAdjoin_4 matrixIdentity_653 valueNonneg_239)
+open SubdomainZilberPink.CliffordEmbedding.N renaming ad → cjImpl
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
 theorem den {κ : Type} [Fintype κ] (A : κ → matrixSymplecticGroup g ℚ) :
@@ -49,7 +49,7 @@ theorem index {G A : Type} [Group G] (H : Subgroup G) (f : G → A) (h : (Set.ra
 
 variable {c : UniformlyEncardCondition L J₀ g m}
 
-theorem polynomialMvPolynomial (l1 : coefficientNormImpl) {τ x} (h : c.subringMvPolynomial_3 τ x) (u) :
+theorem polynomialMvPolynomial (l1 : ComplexStructureFacts) {τ x} (h : c.subringMvPolynomial_3 τ x) (u) :
     ofRealIdentity τ * continuousLinearMapProj_2 ℝ c u * ofRealIdentity τ = -continuousLinearMapProj_2 ℝ c ((1 + (2 : ℝ) • ad L ℝ x ^ 2) *ᵥ u) := by
   have a := ((l1 g).1 τ h.1.1).1
   rw [h.2] at a ⊢
@@ -58,13 +58,13 @@ theorem polynomialMvPolynomial (l1 : coefficientNormImpl) {τ x} (h : c.subringM
     ← smul_mul_assoc 2 (continuousLinearMapProj_2 ℝ c _), ← matrixIdentity_208, two_smul, two_smul]
   linear_combination (norm := noncomm_ring) a * continuousLinearMapProj_2 ℝ c u + continuousLinearMapProj_2 ℝ c u * a
 
-theorem tendstoGtAtTop_2 (l1 : coefficientNormImpl) {τ x} (h : c.subringMvPolynomial_3 τ x) (w) : ofRealIdentity τ * lowOnePoint ℝ c w * ofRealIdentity τ = -lowOnePoint ℝ c w := by
+theorem tendstoGtAtTop_2 (l1 : ComplexStructureFacts) {τ x} (h : c.subringMvPolynomial_3 τ x) (w) : ofRealIdentity τ * lowOnePoint ℝ c w * ofRealIdentity τ = -lowOnePoint ℝ c w := by
   have a := ((l1 g).1 τ h.1.1).1
   rw [h.2] at a ⊢
   rw [← show lowOnePoint ℝ c w * c.matrixInProof_73 x = c.matrixInProof_73 x * _ from ((commuteInProof_5 c w x).smul_right 2).add_right (commuteInProof_14 c w _), mul_assoc, a,
     mul_neg_one]
 
-theorem idealIdentityIdentity_17 {γ} (h : ArithmeticActionCondition_2 L J₀ γ) (x) : (1 + (2 : ℝ) • ad L ℝ (idealIdentity ℝ γ *ᵥ x) ^ 2) * idealIdentity ℝ γ =
+theorem idealIdentityIdentity_17 {γ} (h : IsAut L J₀ γ) (x) : (1 + (2 : ℝ) • ad L ℝ (idealIdentity ℝ γ *ᵥ x) ^ 2) * idealIdentity ℝ γ =
     idealIdentity ℝ γ * (1 + (2 : ℝ) • ad L ℝ x ^ 2) := by
   rw [add_mul, mul_add, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, sq, sq, mul_assoc, ← idealIdentityIdentity_3 h, ← mul_assoc,
     ← idealIdentityIdentity_3 h, mul_assoc]
@@ -73,7 +73,7 @@ theorem aevalIdentity_2 (logLeMul : ModelSequenceOfBlowupsCondition) (x w) : Sub
   obtain ⟨s, a, b⟩ := (logLeMul g).2.1
   exact (b _).1 (Submodule.span_mono (Set.image_mono fun A h => (a A).2 (toSubringInProof_3 c logLeMul A h)) ((toRMemSubmodule c _).2 ⟨x, w, rfl⟩))
 
-theorem norm (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (p : J₀ ∈ pts L) : ∃ C : ℝ, ∀ γ, ArithmeticActionCondition_2 L J₀ γ → ∀ τ, c.subringMvPolynomial_3 τ (idealIdentity ℝ γ *ᵥ J₀) → ∀ i,
+theorem norm (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (p : J₀ ∈ periodPoints L) : ∃ C : ℝ, ∀ γ, IsAut L J₀ γ → ∀ τ, c.subringMvPolynomial_3 τ (idealIdentity ℝ γ *ᵥ J₀) → ∀ i,
     mulSumProdUnivTwo (ofRealIdentity τ) (continuousLinearMapProj_2 ℝ c (idealIdentity ℝ γ *ᵥ Pi.single i 1)) (continuousLinearMapProj_2 ℝ c (idealIdentity ℝ γ *ᵥ Pi.single i 1)) ≤ C := by
   obtain ⟨C, H⟩ := mulLeTrace p.2
   obtain ⟨T, hT⟩ : ∃ T : Matrix (Fin n) (Fin n) ℝ, ∀ u v, u ⬝ᵥ T *ᵥ v = (continuousLinearMapProj_2 ℝ c u * continuousLinearMapProj_2 ℝ c v).trace :=
@@ -82,12 +82,12 @@ theorem norm (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondit
       simp only [smul_mul_smul_comm, trace_sum, trace_smul, dotProduct, mulVec,
         Finset.mul_sum, of_apply, smul_eq_mul, toR, mul_assoc, mul_comm (v _)]⟩
   have subIsSymm := (conjTranspose_eq_transpose_of_trivial _).symm.trans p.2.1
-  refine ⟨C * ((isKillingDistinct L ℝ)⁻¹ * T).trace, fun γ a τ o i => ?_⟩
-  have k : ∀ u v, u ⬝ᵥ (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J₀ ^ 2)) * (idealIdentity ℝ γ⁻¹ * ((isKillingDistinct L ℝ)⁻¹ * T * idealIdentity ℝ γ))) *ᵥ v =
+  refine ⟨C * ((killingMatrix L ℝ)⁻¹ * T).trace, fun γ a τ o i => ?_⟩
+  have k : ∀ u v, u ⬝ᵥ (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J₀ ^ 2)) * (idealIdentity ℝ γ⁻¹ * ((killingMatrix L ℝ)⁻¹ * T * idealIdentity ℝ γ))) *ᵥ v =
       mulSumProdUnivTwo (ofRealIdentity τ) (continuousLinearMapProj_2 ℝ c (idealIdentity ℝ γ *ᵥ u)) (continuousLinearMapProj_2 ℝ c (idealIdentity ℝ γ *ᵥ v)) := fun u v => by
     rw [mulSumProdUnivTwo, polynomialMvPolynomial l1 o, neg_mul (continuousLinearMapProj_2 ℝ c _), trace_neg, ← hT, mulVec_mulVec u, idealIdentityIdentity_17 a, ← subIsSymm,
-      transpose_neg, transpose_mul, matrixCastEq, neg_mul, neg_mulVec, dotProduct_neg, mul_assoc, ← mul_assoc (isKillingDistinct L ℝ),
-      show isKillingDistinct L ℝ * idealIdentity ℝ γ⁻¹ = (idealIdentity ℝ γ)ᵀ * isKillingDistinct L ℝ by
+      transpose_neg, transpose_mul, matrixCastEq, neg_mul, neg_mulVec, dotProduct_neg, mul_assoc, ← mul_assoc (killingMatrix L ℝ),
+      show killingMatrix L ℝ * idealIdentity ℝ γ⁻¹ = (idealIdentity ℝ γ)ᵀ * killingMatrix L ℝ by
         conv_lhs => rw [← idealIdentityIdentity_4 a, mul_assoc, (idealIdentityIdentity γ).1, mul_one], mul_assoc, mul_assoc _ T,
       mul_nonsing_inv_cancel_left _ _ (detNeZero p).isUnit, ← mul_assoc, ← transpose_mul, ← mulVec_mulVec,
       dotProduct_mulVec, vecMul_transpose, mulVec_mulVec v]
@@ -99,7 +99,7 @@ theorem norm (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondit
   rw [← k, mulVec_single_one, single_one_dotProduct]
   exact this
 
-theorem idealIdentityArithmeticAction (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (red : SubmoduleIsHomogeneousCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (pt : FamIsAlgClosedCondition) : ForAllDataSubgroupCondition_2 := by
+theorem idealIdentityArithmeticAction (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (red : SubmoduleIsHomogeneousCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (pt : FamIsAlgClosedCondition) : ForAllDataSubgroupCondition_2 := by
   intro g n m L J₀ c p Γ a hΓ ha
   have o : ∀ γ : Γ, c.subringMvPolynomial_3 (a γ c.τ₀) (idealIdentity ℝ γ.1 *ᵥ J₀) := fun γ => ha γ _ _ (memMatrixMembership c l1)
   have sg : ∀ (δ : submoduleAddSubmonoid g), ∀ τ ∈ pNeEval g, arithmeticActionImpl δ.1 τ ∈ pNeEval g := fun δ τ s => by
@@ -180,7 +180,7 @@ theorem idealIdentityArithmeticAction (l1 : coefficientNormImpl) (l2Impl : Tends
       rfl
   · obtain ⟨r, tendstoGtAtTop, H⟩ := SiegelModularVarieties.ThetaGaloisAction.sumBound_22 p.2
     choose b hb using fun j => exists_nat_ge
-      ((-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J₀ ^ 2)) : Matrix _ _ ℝ) j j / r)
+      ((-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J₀ ^ 2)) : Matrix _ _ ℝ) j j / r)
     refine .of_finite_image (f := fun γ : Γ => γ.1.1) ((Set.Finite.pi' fun _ => Set.Finite.pi' fun j =>
       Set.finite_Icc (-b j : ℤ) (b j)).subset ?_) fun _ _ _ _ e => Subtype.ext (Units.ext e)
     rintro _ ⟨γ, h, rfl⟩ i j

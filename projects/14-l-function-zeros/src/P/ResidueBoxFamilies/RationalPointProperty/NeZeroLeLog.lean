@@ -56,12 +56,12 @@ private theorem neZeroLeLog_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMem
   have hSymbol_4 : ∀ α, (1 : ℝ) ≤ Q₀ α := fun α => (hQ1Impl α).trans (hHcell_4 α)
   haveI : ∀ α, NeZero (q' α) := fun α => ⟨Nat.pos_iff_ne_zero.1 (hCastPosIdentity_2 α)⟩
   haveI : ∀ α, NeZero (Q₀ α) := fun α => ⟨by have := hSymbol_4 α; intro h0; rw [h0] at this; norm_num at this⟩
-  set AlgebraicNumbersImpl : σ → ℕ := fun α => ⌈(Q₀ α : ℝ) * sc.T ^ 10⌉₊ with algebraicNumbers_28
+  set argumentInProof_130 : σ → ℕ := fun α => ⌈(Q₀ α : ℝ) * sc.T ^ 10⌉₊ with algebraicNumbers_28
   have hQb := fun α => powLeLog_9 (hSymbol_4 α) coefficientNormInProof 10
-  have hAlgebraicNumbersIdentity_11 : ∀ α, (1 : ℝ) ≤ AlgebraicNumbersImpl α := fun α =>
+  have hAlgebraicNumbersIdentity_11 : ∀ α, (1 : ℝ) ≤ argumentInProof_130 α := fun α =>
     le_trans (one_le_mul_of_one_le_of_one_le (hSymbol_4 α) (one_le_pow₀ coefficientNormInProof)) (hQb α).1
-  haveI : ∀ α, NeZero (AlgebraicNumbersImpl α) := fun α => ⟨by have := hAlgebraicNumbersIdentity_11 α; intro h0; rw [h0] at this; norm_num at this⟩
-  set valuationSubringInProof_4 : σ → ℕ := fun α => ⌈(AlgebraicNumbersImpl α : ℝ) * sc.T ^ 10⌉₊ with valuationSubringAlgebraicNumbers_2
+  haveI : ∀ α, NeZero (argumentInProof_130 α) := fun α => ⟨by have := hAlgebraicNumbersIdentity_11 α; intro h0; rw [h0] at this; norm_num at this⟩
+  set valuationSubringInProof_4 : σ → ℕ := fun α => ⌈(argumentInProof_130 α : ℝ) * sc.T ^ 10⌉₊ with valuationSubringAlgebraicNumbers_2
   have hQ2Impl := fun α => powLeLog_9 (hAlgebraicNumbersIdentity_11 α) coefficientNormInProof 10
   have hPowEqBy_81 : ∀ α, (1 : ℝ) ≤ valuationSubringInProof_4 α := fun α =>
     le_trans (one_le_mul_of_one_le_of_one_le (hAlgebraicNumbersIdentity_11 α) (one_le_pow₀ coefficientNormInProof)) (hQ2Impl α).1
@@ -69,11 +69,11 @@ private theorem neZeroLeLog_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMem
   have hLogLePow_12 : ∀ α, lo ≤ Real.log (Q α) := fun α => (hQl α).1
   have hLogEqLogNonneg_8 : ∀ α, lo ≤ Real.log (Q₀ α) := fun α =>
     (hLogLePow_12 α).trans (Real.log_le_log (by linarith [hQ1Impl α]) (hHcell_4 α))
-  have hHdisj : ∀ α, (Q₀ α : ℝ) ≤ AlgebraicNumbersImpl α := fun α =>
+  have hHdisj : ∀ α, (Q₀ α : ℝ) ≤ argumentInProof_130 α := fun α =>
     le_trans (le_mul_of_one_le_right (by linarith [hSymbol_4 α]) (one_le_pow₀ coefficientNormInProof)) (hQb α).1
-  have hAlgebraicNumbersIdentity_12 : ∀ α, (AlgebraicNumbersImpl α : ℝ) ≤ valuationSubringInProof_4 α := fun α =>
+  have hAlgebraicNumbersIdentity_12 : ∀ α, (argumentInProof_130 α : ℝ) ≤ valuationSubringInProof_4 α := fun α =>
     le_trans (le_mul_of_one_le_right (by linarith [hAlgebraicNumbersIdentity_11 α]) (one_le_pow₀ coefficientNormInProof)) (hQ2Impl α).1
-  have hLogIdentity_351 : ∀ α, lo ≤ Real.log (AlgebraicNumbersImpl α) := fun α =>
+  have hLogIdentity_351 : ∀ α, lo ≤ Real.log (argumentInProof_130 α) := fun α =>
     (hLogEqLogNonneg_8 α).trans (Real.log_le_log (by linarith [hSymbol_4 α]) (hHdisj α))
   have hLogIdentity_140 : ∀ α, lo ≤ Real.log (valuationSubringInProof_4 α) := fun α =>
     (hLogIdentity_351 α).trans (Real.log_le_log (by linarith [hAlgebraicNumbersIdentity_11 α]) (hAlgebraicNumbersIdentity_12 α))
@@ -84,16 +84,16 @@ private theorem neZeroLeLog_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMem
   have hLogEqBy_15 : lo + 1 ≤ U + 30 * Real.log sc.T := by
     have := mul_nonneg (Nat.cast_nonneg c₀ : (0 : ℝ) ≤ c₀) hL
     nlinarith
-  have hLogIdentity_246 : ∀ α, Real.log (AlgebraicNumbersImpl α) ≤ U + 30 * Real.log sc.T := fun α => by
+  have hLogIdentity_246 : ∀ α, Real.log (argumentInProof_130 α) ≤ U + 30 * Real.log sc.T := fun α => by
     have := (hQb α).2; have := hcellInProof_3 α; push_cast at *; linarith
   have hLogIdentity_365 : ∀ α, Real.log (valuationSubringInProof_4 α) ≤ U + 30 * Real.log sc.T := fun α => by
     have := (hQ2Impl α).2; have := (hQb α).2; have := hcellInProof_3 α; push_cast at *; linarith
   have hqQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α := hQ
   have hPowIdentity_753 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q₀ α := fun α => (hqQ α).trans (hHcell_4 α)
-  have hAlgebraicNumbersIdentity_15 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ AlgebraicNumbersImpl α := fun α => (hPowIdentity_753 α).trans (hHdisj α)
+  have hAlgebraicNumbersIdentity_15 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ argumentInProof_130 α := fun α => (hPowIdentity_753 α).trans (hHdisj α)
   have hRootMultiplicity_2 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ valuationSubringInProof_4 α := fun α => (hAlgebraicNumbersIdentity_15 α).trans (hAlgebraicNumbersIdentity_12 α)
   have e0 := hex Q₀ hPowIdentity_753 (fun α => ⟨hLogEqLogNonneg_8 α, by linarith [hcellInProof_3 α]⟩)
-  have evalIdentity := hex AlgebraicNumbersImpl hAlgebraicNumbersIdentity_15 (fun α => ⟨hLogIdentity_351 α, hLogIdentity_246 α⟩)
+  have evalIdentity := hex argumentInProof_130 hAlgebraicNumbersIdentity_15 (fun α => ⟨hLogIdentity_351 α, hLogIdentity_246 α⟩)
   have e2 := hex valuationSubringInProof_4 hRootMultiplicity_2 (fun α => ⟨hLogIdentity_140 α, hLogIdentity_365 α⟩)
   have J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (p α) := fun α => Classical.choice (e0 α).1
   have J₀' : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (fun m μ => p α m μ - θ) := fun α => Classical.choice (e0 α).2.2.1
@@ -107,7 +107,7 @@ private theorem neZeroLeLog_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMem
   have e3Impl : 0 ≤ oneInProof sc 4 := Real.rpow_nonneg (le_of_lt hT0Impl) _
   have h₀ := actInProof_3 (actUnivCard (h Q₀ hPowIdentity_753 (fun α => ⟨hLogEqLogNonneg_8 α, by linarith [hcellInProof_3 α]⟩) J₀) θ)
     (univCardGtCard e3Impl J₀ J₀' hCutEqMin)
-  have h₀' : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (univCard θ y)
+  have h₀' : Le zMod_2 (FamImpl.pi fun α => (J₀' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (univCard θ y)
       ((δ + 2 * oneInProof sc 4) * √(Fintype.card σ)) := actInProof h₀ (le_of_eq (by ring))
   have hq4 : ∀ α, (q α : ℝ) * sc.T ^ 4 ≤ Q α := fun α =>
     le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ coefficientNormInProof (by norm_num)) (by linarith [hq1Impl α])) (hqQ α)
@@ -122,7 +122,7 @@ theorem famGt_4 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ) �
     AlgebraMapCondition_2 sc (fun α => c • p α) (FamImpl.smul c y) lo U (c * δ + (1 + c) * oneInProof sc 1) := by
   intro Q _ hQ hQl J'
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
-  have differentiableOnEqExp : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
+  have argumentInProof_397 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
   have J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α) := fun α =>
     Classical.choice (hex Q hQ (fun α => ⟨(hQl α).1, by linarith [(hQl α).2]⟩) α)
   have h1 := actSmul (h Q hQ hQl J) c
@@ -153,7 +153,7 @@ theorem coefficientNormLeTrans_4 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.
     AlgebraMapCondition_2 sc (p + p') (add y y') lo U (δ + δ' + oneInProof sc 1) := by
   intro Q _ hQ hQl labOfApply
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
-  have differentiableOnEqExp : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
+  have argumentInProof_397 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
   have hMaxIdentity_14 : ∀ α, lo ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U + 30 * Real.log sc.T :=
     fun α => ⟨(hQl α).1, by linarith [(hQl α).2]⟩
   have J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α) := fun α => Classical.choice (hex Q hQ hMaxIdentity_14 α).1

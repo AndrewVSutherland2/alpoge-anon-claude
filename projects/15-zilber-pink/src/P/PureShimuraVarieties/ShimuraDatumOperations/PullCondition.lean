@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.AutomorphicForms
 open Matrix Complex Filter Topology Metric
 open SiegelModularVarieties (IdealIndRenameBindData ex)
-open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof zilberPinkHeightsIdentity AnalyticOnNhdMatrixCondition matrixInProof_35 PolynomialMvPolynomialCondition_2)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof halfPlaneWeight AnalyticOnNhdMatrixCondition matrixInProof_35 PolynomialMvPolynomialCondition_2)
 open MvPolynomial
 
 def AnalyticAtFderivCondition_2 {X κ : Type} [Fintype κ] {N : ℕ} (φ : (Fin N → ℂ) → X) (f : κ → X → ℂ) : Prop :=
@@ -61,10 +61,10 @@ def MvPolynomialIsHomogeneousCondition_60 : Prop := ∀ X N (A : InsertRangeCond
 def SubmoduleSubmoduleMinpolyIdentity_2 : Prop := FinrankSubmoduleCondition_2 → SubringCondition_31 → IsDomainIsIntegrallyClosedCondition → MvPolynomialIsHomogeneousCondition_60
 def SubmoduleSubmoduleMinpolyIdentity : Prop := ∀ (D : Dt) (M : ℕ) U y, 0 < M → 3 ∣ M → D.SubSubmoduleCondition U y → ∃ (k : ℕ) (A : SubmoduleFinTopVanishingIdealData (D.submoduleSubmodule U y) (D.minpolyIdentity U y)), 0 < k ∧
   ∀ j φ, (φ ∈ A.R j ↔ ∃ f, D.subringInProof_4 M (k * j) f ∧ φ = fun x => f x.1) ∧
-    (φ ∈ A.J j ↔ ∃ f, D.subringInProof_4 M (k * j) f ∧ (∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → LinearIndependentEvalCondition D (k * j) (idealInProof D γ (k * j) f)) ∧ φ = fun x => f x.1)
-def CanonicalHeightsSubmoduleCondition : Prop := SubmoduleIsHomogeneousCondition → N.EqvSymCondition → N.SubfieldCountableCondition → N.NumberFieldSubmoduleCondition → MinpolyIdentitySliceCondition → F.CanonicalHeightsImpl → F.LieSubmoduleCondition → F.LieSubmoduleSubmoduleCondition → F.SymplecticGroupSubDepCondition → F.RelBoundSubmoduleSubmoduleCondition → BasisAevalIdentityCondition → SubalgebraCastGtCondition → SubmoduleSubmoduleSubringCondition → IsCompactIsOpenCondition → SubmoduleSubmoduleMinpolyIdentity
+    (φ ∈ A.J j ↔ ∃ f, D.subringInProof_4 M (k * j) f ∧ (∀ γ, IsAut D.L D.y₀ γ → LinearIndependentEvalCondition D (k * j) (idealInProof D γ (k * j) f)) ∧ φ = fun x => f x.1)
+def CanonicalHeightsSubmoduleCondition : Prop := SubmoduleIsHomogeneousCondition → N.EqvSymCondition → N.SubfieldCountableCondition → N.NumberFieldSubmoduleCondition → MinpolyIdentitySliceCondition → F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.LieSubmoduleSubmoduleCondition → F.SymplecticGroupSubDepCondition → F.RelBoundSubmoduleSubmoduleCondition → BasisAevalIdentityCondition → SubalgebraCastGtCondition → SubmoduleSubmoduleSubringCondition → IsCompactIsOpenCondition → SubmoduleSubmoduleMinpolyIdentity
 def SubmoduleCanonicalHeightsCondition : Prop := F.LieSubmoduleCondition → SubalgebraCastGtCondition → submoduleInProof_10 → SubmoduleSubmoduleMinpolyIdentity → FinrankSubmoduleCondition_2 → F.SubringLinearIndependentCondition
-def PullCondition : Prop := SubmoduleIsHomogeneousCondition → N.EqvSymCondition → N.SubfieldCountableCondition → F.CanonicalHeightsImpl → F.LieSubmoduleCondition → MonodromyFramework.BasisDifferentiableCondition → MonodromyFramework.CharZeroCardCondition → MonodromyFramework.SubringMatrixCondition → BasisAevalIdentityCondition → SubalgebraCastGtCondition → submoduleInProof_10 → SubmoduleSubmoduleSubringCondition → IsCompactIsOpenCondition → ComputableUniformlyCondition → SubmoduleSubmoduleMinpolyIdentity →
+def PullCondition : Prop := SubmoduleIsHomogeneousCondition → N.EqvSymCondition → N.SubfieldCountableCondition → F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → MonodromyFramework.BasisDifferentiableCondition → MonodromyFramework.CharZeroCardCondition → MonodromyFramework.SubringMatrixCondition → BasisAevalIdentityCondition → SubalgebraCastGtCondition → submoduleInProof_10 → SubmoduleSubmoduleSubringCondition → IsCompactIsOpenCondition → ComputableUniformlyCondition → SubmoduleSubmoduleMinpolyIdentity →
   MvPolynomialIsHomogeneousCondition_60 → SubringBaseCondition
 
 end PureShimura.AutomorphicForms

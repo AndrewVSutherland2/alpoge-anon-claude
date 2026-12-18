@@ -44,7 +44,7 @@ theorem powLeLog_40 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : Tendsto
     [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] {Hc : ℝ} (hC : PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q Hc)
     (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ : Type} {B' : MixedSampleSpace → Box Q} {Z : MixedSampleSpace → Box N} (hBZ : IsUniformLocal (pairVariables B' Z)) {V : MixedSampleSpace → Γ}
     (hV : IsDeterminedBy V (pairVariables B' Z)) : radius (entropyFiltration w.A.toGaussianGeometry V) ^ 2 ≤ 2 * ∑ α, Real.log (Q α) := by
-  rw [radius_sq_entropyFiltration_eq_entropy (hBZ.1.rootSharpMordellConjecture hV)]
+  rw [radius_sq_entropyFiltration_eq_entropy (hBZ.1.of_isDeterminedBy hV)]
   refine ((logIdentityCardBoundLe hBZ.1 hV).trans_eq hBZ.H).trans ?_
   rw [logIdentity_205]
   have := Finset.sum_le_sum fun α (_ : α ∈ Finset.univ) => logBound_668 hC α
@@ -81,7 +81,7 @@ theorem boxGt_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   set matrixMorGt : ∀ α, FamImpl w (ZMod (Q α)) := fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hJInvIdentity
   set X : MixedSampleSpace → Box Q := fun o => zMod_2 (B' o) (Z o) with hDerivativeIdentity_3
   have hX : IsUniformLocal X := FamilyOperations.comapGt boxGtZMod (pairVariables B' Z) hBZ
-  set Y : MixedSampleSpace → Box Q := fun o => e.mvPolynomialDvdAeval u (X o) with differentiableOnBall_3
+  set Y : MixedSampleSpace → Box Q := fun o => e.boxShearEquiv u (X o) with differentiableOnBall_3
   have hY : IsUniformLocal Y := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
   have hU : ∀ α, IsUniformLocal fun o => Y o α := fun α => (iffCardSubmoduleIndep.mp hY).1 α
   have submoduleZMod_124 : (famBox e matrixMorGt u).Y X = ArtinLSeries.BoxNeZeroTheory_2.sumIdentity_5 (Finset.univ : Finset σ).toList (fun α => (matrixMorGt α).Y (fun o => Y o α)) := rfl
@@ -227,8 +227,8 @@ theorem lamGe :
     rw [hBZ.H, logIdentity_205]
     have := Finset.sum_le_sum fun α (_ : α ∈ Finset.univ) => logBound_668 hC α
     linarith
-  have hA := ArtinLSeries.BoxTileEstimates.DivInvEqMulInvLeOneOfOneLeTheory.lamIdentity_28 w (submoduleZMod_36 e v Z) (submoduleZMod_36 e v B') (hBZ.1.rootSharpMordellConjecture hfVImpl)
-    (hBZ.1.rootSharpMordellConjecture hHgVIdentity) hind hT hPowEqLeSelfPow_16 ((logIdentityCardBoundLe hBZ.1 hfVImpl).trans independentInProof_2) ((logIdentityCardBoundLe hBZ.1 hHgVIdentity).trans independentInProof_2) 0
+  have hA := ArtinLSeries.BoxTileEstimates.DivInvEqMulInvLeOneOfOneLeTheory.lamIdentity_28 w (submoduleZMod_36 e v Z) (submoduleZMod_36 e v B') (hBZ.1.of_isDeterminedBy hfVImpl)
+    (hBZ.1.of_isDeterminedBy hHgVIdentity) hind hT hPowEqLeSelfPow_16 ((logIdentityCardBoundLe hBZ.1 hfVImpl).trans independentInProof_2) ((logIdentityCardBoundLe hBZ.1 hHgVIdentity).trans independentInProof_2) 0
     (by simp only [NNReal.coe_zero]; exact pow_nonneg (by linarith [sc.maxBound]) 3)
   refine ⟨?_, hA.2⟩
   rw [(entropyFiltration_pair_and_orthogonal_of_indep (W := w.A.toGaussianGeometry) hind).1, boxIdentity]

@@ -5,7 +5,7 @@ import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition3
 set_option autoImplicit false
 
 noncomputable section
-namespace SiegelModularVarieties.SchemeSettingImpl
+namespace SiegelModularVarieties.ThetaCharacteristicMaps
 open Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 variable {g : ℕ}
@@ -207,4 +207,4 @@ theorem evalEqAlgebraMap_2 {ι : Type} (P : MvPolynomial ι ℂ) (v : ι → ℂ
   have := congrArg (fun q => Polynomial.coeff q k) hq
   simpa [Polynomial.coeff_monomial, Nat.lt_succ_iff, not_lt.1 hk] using this
 
-end SiegelModularVarieties.SchemeSettingImpl
+end SiegelModularVarieties.ThetaCharacteristicMaps

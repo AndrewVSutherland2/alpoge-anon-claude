@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex Filter Topology
@@ -33,16 +33,16 @@ private lemma lSeriesEqSubmodule_2 (a : ℕ → ℝ) (t : ℝ) :
 
 private lemma dedekindZetaEqExp_4 (K : Type) [Field K] [NumberField K] (t : ℝ) (ht : 1 < t) :
     ‖dedekindZeta K t‖ =
-      Real.exp (∑' n, submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log n) t n) := by
-  rw [InfinitePlaceIsDedekindDomainTheory.dedekindZetaEqExp (by simpa using ht)]
-  have hf : (fun n : ℕ ↦ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n : ℂ) / (Real.log n : ℂ)) =
-      fun n ↦ ((InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log n : ℝ) : ℂ) := by
+      Real.exp (∑' n, submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log n) t n) := by
+  rw [DedekindZetaLogDeriv.dedekindZetaEqExp (by simpa using ht)]
+  have hf : (fun n : ℕ ↦ (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n : ℂ) / (Real.log n : ℂ)) =
+      fun n ↦ ((DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log n : ℝ) : ℂ) := by
     funext n; push_cast; rfl
   rw [hf, lSeriesEqSubmodule_2, Complex.norm_exp_ofReal]
 
 private lemma logBound_506 (K : Type) [Field K] [NumberField K] (n : ℕ) :
-    InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log n ≤ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log 2 := by
-  have h0 := InfinitePlaceIsDedekindDomainTheory.valueNonneg_96 (K := K) n
+    DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log n ≤ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log 2 := by
+  have h0 := DedekindZetaLogDeriv.valueNonneg_96 (K := K) n
   have hl2Impl : 0 < Real.log 2 := Real.log_pos one_lt_two
   rcases Nat.lt_or_ge n 2 with hn | hn
   · have : Real.log n = 0 := by
@@ -52,30 +52,30 @@ private lemma logBound_506 (K : Type) [Field K] [NumberField K] (n : ℕ) :
   · exact div_le_div_of_nonneg_left h0 hl2Impl (Real.log_le_log two_pos (by exact_mod_cast hn))
 
 private lemma summableSubmodule (K : Type) [Field K] [NumberField K] (t : ℝ) (ht : 1 < t) :
-    Summable (submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log n) t) := by
-  have hs : Summable (submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n) t) := by
-    have h1 := InfinitePlaceIsDedekindDomainTheory.lSeriesSummable_2 (K := K) (s := (t : ℂ)) (by simpa using ht)
+    Summable (submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log n) t) := by
+  have hs : Summable (submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n) t) := by
+    have h1 := DedekindZetaLogDeriv.lSeriesSummable_2 (K := K) (s := (t : ℂ)) (by simpa using ht)
     unfold LSeriesSummable at h1
-    rw [show LSeries.term (fun n ↦ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n : ℂ)) (t : ℂ) =
-      fun n ↦ ((submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n) t n : ℝ) : ℂ) from
+    rw [show LSeries.term (fun n ↦ (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n : ℂ)) (t : ℂ) =
+      fun n ↦ ((submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n) t n : ℝ) : ℂ) from
         funext (lSeriesEqSubmodule _ t)] at h1
     exact Complex.summable_ofReal.mp h1
   refine Summable.of_nonneg_of_le (fun n ↦ ?_) (fun n ↦ ?_) (hs.div_const (Real.log 2))
   · unfold submoduleInProof_2
     split_ifs
     · exact le_rfl
-    · exact div_nonneg (div_nonneg (InfinitePlaceIsDedekindDomainTheory.valueNonneg_96 (K := K) n)
+    · exact div_nonneg (div_nonneg (DedekindZetaLogDeriv.valueNonneg_96 (K := K) n)
         (Real.log_natCast_nonneg n)) (Real.rpow_nonneg (Nat.cast_nonneg n) t)
   · unfold submoduleInProof_2
     split_ifs
     · simp
-    · rw [div_right_comm (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n) ((n : ℝ) ^ t)]
+    · rw [div_right_comm (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n) ((n : ℝ) ^ t)]
       exact div_le_div_of_nonneg_right (logBound_506 K n)
         (Real.rpow_nonneg (Nat.cast_nonneg n) t)
 
 private lemma idealBound_3 (K : Type) [Field K] [NumberField K]
     (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.asIdeal := by
-  obtain ⟨p, f, hp, hf, he⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+  obtain ⟨p, f, hp, hf, he⟩ := DedekindZetaLogDeriv.primeEqPow v
   rw [he]
   exact hp.two_le.trans (Nat.le_self_pow hf.ne' p)
 
@@ -180,26 +180,26 @@ private lemma submoduleBound_71 (K : Type) [Field K] [NumberField K]
 
 private lemma centerInvariant (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (d : ℝ) (hd : 0 ≤ d)
-    (h : ∀ n : ℕ, d * (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n - evalInProof_2 K S n) ≤ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 M n)
+    (h : ∀ n : ℕ, d * (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n - evalInProof_2 K S n) ≤ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 M n)
     (t : ℝ) (ht : 1 < t) :
-    d * (∑' n, submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log n) t n) - d * ∑' n, logHeightBound K S n ≤
-      ∑' n, submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 M n / Real.log n) t n := by
+    d * (∑' n, submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log n) t n) - d * ∑' n, logHeightBound K S n ≤
+      ∑' n, submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 M n / Real.log n) t n := by
   have hK := summableSubmodule K t ht
   have hM := summableSubmodule M t ht
   have hE : Summable (submoduleInProof_2 (fun n ↦ evalInProof_2 K S n / Real.log n) t) :=
     Summable.of_nonneg_of_le (submoduleNonneg_11 K S t) (submoduleBound_71 K S t ht.le) (summableInProof_16 K S)
   have algebraMapInProof_155 := hasSum_le (submoduleBound_71 K S t ht.le) hE.hasSum (summableInProof_16 K S).hasSum
-  have htermImpl : ∀ n, d * (submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log n) t n -
+  have htermImpl : ∀ n, d * (submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log n) t n -
       submoduleInProof_2 (fun n ↦ evalInProof_2 K S n / Real.log n) t n) ≤
-      submoduleInProof_2 (fun n ↦ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 M n / Real.log n) t n := by
+      submoduleInProof_2 (fun n ↦ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 M n / Real.log n) t n := by
     intro n
     unfold submoduleInProof_2
     split_ifs with hn
     · simp
-    · calc d * (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n / Real.log n / (n : ℝ) ^ t -
+    · calc d * (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n / Real.log n / (n : ℝ) ^ t -
             evalInProof_2 K S n / Real.log n / (n : ℝ) ^ t) =
-            d * (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n - evalInProof_2 K S n) / Real.log n / (n : ℝ) ^ t := by ring
-        _ ≤ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 M n / Real.log n / (n : ℝ) ^ t :=
+            d * (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n - evalInProof_2 K S n) / Real.log n / (n : ℝ) ^ t := by ring
+        _ ≤ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 M n / Real.log n / (n : ℝ) ^ t :=
           div_le_div_of_nonneg_right (div_le_div_of_nonneg_right (h n)
             (Real.log_natCast_nonneg n)) (Real.rpow_nonneg (Nat.cast_nonneg n) t)
   have hsum := hasSum_le htermImpl ((hK.hasSum.sub hE.hasSum).mul_left d) hM.hasSum
@@ -219,10 +219,10 @@ private lemma tendstoGtDedekindZetaResidue (L : Type) [Field L] [NumberField L] 
 
 theorem finrankEqOne_3 (K M : Type) [Field K] [NumberField K] [Field M]
     [NumberField M] [Algebra K M] (S : Finset (HeightOneSpectrum (𝓞 K)))
-    (h : ∀ n : ℕ, (Module.finrank K M : ℝ) * (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n -
+    (h : ∀ n : ℕ, (Module.finrank K M : ℝ) * (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n -
       ∑ v ∈ S, ∑ k ∈ Finset.Icc 1 n,
         if Ideal.absNorm v.asIdeal ^ k = n then Real.log (Ideal.absNorm v.asIdeal) else 0) ≤
-      InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 M n) :
+      DedekindZetaLogDeriv.heightOneSpectrumIcc_2 M n) :
     Module.finrank K M = 1 := by
   have hd1Impl : 0 < Module.finrank K M := Module.finrank_pos
   by_contra hNeInProof
@@ -261,4 +261,4 @@ theorem finrankEqOne_3 (K M : Type) [Field K] [NumberField K] [Field M]
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

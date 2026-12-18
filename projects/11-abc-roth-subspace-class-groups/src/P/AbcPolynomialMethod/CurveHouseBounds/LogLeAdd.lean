@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.CurveHouseBounds.Subring
 import P.AbcPolynomialMethod.CurveHouseBounds.SupportHouse
 import P.AbcPolynomialMethod.PowerBasisCoordinates.ProdEqNorm
-import P.AbcPolynomialMethod.NumberFieldAbcTriples.AbcStatementBound
+import P.AbcPolynomialMethod.NumberFieldAbcTriples.HeightUnderQuadraticMap
 import P.AbcPolynomialMethod.NumberFieldAbcTriples.FinrankEqNormFinrank
 import P.AbcPolynomialMethod.NumberFieldAbcTriples.PowLeMul
 
@@ -35,7 +35,7 @@ theorem logPos_12 (x : F) :
     intro h
     rw [h, Ideal.mem_bot] at hbIImpl
     exact hb0Impl hbIImpl
-  have differentiableOnEqExp : AbsNormFinrankPosTheory.normFinrank b =
+  have argumentInProof_397 : AbsNormFinrankPosTheory.normFinrank b =
       Real.log (Ideal.absNorm I : ℝ) + Real.log (Ideal.absNorm B : ℝ) := by
     rw [AbsNormFinrankPosTheory.normFinrank, ← Real.log_mul (by exact_mod_cast hI0) (by exact_mod_cast hB0),
       ← Nat.cast_mul, ← map_mul, ← hB, Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs]

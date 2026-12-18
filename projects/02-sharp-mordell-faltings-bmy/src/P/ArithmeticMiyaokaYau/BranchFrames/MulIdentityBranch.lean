@@ -3,12 +3,12 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+namespace Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
 
-theorem mulIdentityBranch (mulIdentity_5 : FrameDerivationCondition_3) (mapMulMulNeZeroEq : SpecialisationHeights.ModelCondition) (evalIdentity_4 : PointsImpl) (co : AbsoluteValueIsNonarchimedean) : FinrankFrameCondition := by
+theorem mulIdentityBranch (mulIdentity_5 : FrameDerivationCondition_3) (mapMulMulNeZeroEq : SpecialisationHeights.ModelCondition) (evalIdentity_4 : EvalAtPlaces) (co : AbsoluteValueIsNonarchimedean) : FinrankFrameCondition := by
   intro S k K _ _ _ _ D hD v hvImpl h1 ν n
   obtain ⟨c1, c2, c3Impl⟩ := co S k K D hD v hvImpl ν n
   choose ξ hξ using (mulIdentity_5 k K D.X S.s D.b hD.branch).1
@@ -70,4 +70,4 @@ theorem mulIdentityBranch (mulIdentity_5 : FrameDerivationCondition_3) (mapMulMu
   · rw [MatrixDimDimData.aevalIdentity_4, Real.log_le_iff_le_exp t0]
     exact max_le (Real.one_le_exp hθ) (Real.iSup_le ((op _ (Real.exp_pos _).le).mp h.op) (Real.exp_pos _).le)
 
-end Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+end Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData

@@ -1,6 +1,6 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 
-namespace Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+namespace Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory
 open Arithmetic.V Arithmetic.V.GrowthSteps
 open AbcStatement (tower)
 
@@ -137,4 +137,4 @@ theorem cardBound_18 (hSubmoduleLeM : MonotoneConditionCondition) {g m : ℕ} (h
   rw [h3]
   exact hR.trans (Nat.pow_le_pow_right (by norm_num) hSYImpl)
 
-end Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+end Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory

@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SemiabelianReduction.AbcAndLogarithmicRadicalBound
+import P.FaltingsHeightBounds.SemiabelianReduction.IntegralClosureAdjoin
 
 noncomputable section
 
@@ -92,8 +92,8 @@ theorem rangeEqAlgebraMap_3 {R Ω : Type*} [CommRing R] [Field Ω] [Algebra R Ω
     rw [show i - m = (i - (m + 1)) + 1 by omega, pow_succ]
     ring
 
-theorem isIntegralIdeal_3 (u : ValuationSubringIdealCondition_2 k) (P : Ideal (abc_and_logarithmicRadicalBound u)) [P.IsMaximal]
-    (x : abc_and_logarithmicRadicalBound u) : IsIntegral k (Ideal.Quotient.mk P x) := by
+theorem isIntegralIdeal_3 (u : ValuationSubringIdealCondition_2 k) (P : Ideal (integralClosureAdjoin u)) [P.IsMaximal]
+    (x : integralClosureAdjoin u) : IsIntegral k (Ideal.Quotient.mk P x) := by
   let p := P.under (Algebra.adjoin k {u})
   have : p.IsMaximal := inferInstance
   let _ : Field (Algebra.adjoin k {u} ⧸ p) := Ideal.Quotient.field p
@@ -103,12 +103,12 @@ theorem isIntegralIdeal_3 (u : ValuationSubringIdealCondition_2 k) (P : Ideal (a
   have : Module.Finite k (Algebra.adjoin k {u} ⧸ p) :=
     finite_of_finite_type_of_isJacobsonRing k _
   have : Algebra.IsIntegral k (Algebra.adjoin k {u} ⧸ p) := Algebra.IsIntegral.of_finite k _
-  have : Algebra.IsIntegral k (abc_and_logarithmicRadicalBound u ⧸ P) :=
+  have : Algebra.IsIntegral k (integralClosureAdjoin u ⧸ P) :=
     Algebra.IsIntegral.trans (Algebra.adjoin k {u} ⧸ p)
   exact Algebra.IsIntegral.isIntegral _
 
-theorem isAlgebraicMemP (u : ValuationSubringIdealCondition_2 k) (P : Ideal (abc_and_logarithmicRadicalBound u)) [hP : P.IsMaximal]
-    (x : abc_and_logarithmicRadicalBound u) : ∃ c : abc_and_logarithmicRadicalBound u, IsAlgebraic k c.1 ∧ x - c ∈ P := by
+theorem isAlgebraicMemP (u : ValuationSubringIdealCondition_2 k) (P : Ideal (integralClosureAdjoin u)) [hP : P.IsMaximal]
+    (x : integralClosureAdjoin u) : ∃ c : integralClosureAdjoin u, IsAlgebraic k c.1 ∧ x - c ∈ P := by
   have hint := isIntegralIdeal_3 u P x
   set f := minpoly k (Ideal.Quotient.mk P x) with hf
   have hfm : f.Monic := minpoly.monic hint
@@ -118,7 +118,7 @@ theorem isAlgebraicMemP (u : ValuationSubringIdealCondition_2 k) (P : Ideal (abc
     exact minpoly.aeval k _
   set g := f.map (algebraMap k (ValuationSubringIdealCondition_2 k)) with hg
   have hgm : g.Monic := hfm.map _
-  have oneLeExpExp : ∀ c ∈ g.roots, IsAlgebraic k c ∧ c ∈ abc_and_logarithmicRadicalBound u := by
+  have oneLeExpExp : ∀ c ∈ g.roots, IsAlgebraic k c ∧ c ∈ integralClosureAdjoin u := by
     intro c hc
     have hc0 : aeval c f = 0 := by
       rw [aeval_def, ← eval_map]; exact (mem_roots hgm.ne_zero).mp hc
@@ -126,17 +126,17 @@ theorem isAlgebraicMemP (u : ValuationSubringIdealCondition_2 k) (P : Ideal (abc
     exact ⟨halg, (isAlgebraic_iff_isIntegral.mp halg).tower_top⟩
   have heval : (aeval x f : ValuationSubringIdealCondition_2 k) = (g.roots.map (fun c => x.1 - c)).prod := by
     have h1 : (aeval x f : ValuationSubringIdealCondition_2 k) = aeval x.1 f :=
-      (aeval_algHom_apply (IsScalarTower.toAlgHom k (abc_and_logarithmicRadicalBound u) (ValuationSubringIdealCondition_2 k)) x f).symm
+      (aeval_algHom_apply (IsScalarTower.toAlgHom k (integralClosureAdjoin u) (ValuationSubringIdealCondition_2 k)) x f).symm
     rw [h1, aeval_def, ← eval_map, ← hg, (IsAlgClosed.splits g).eval_eq_prod_roots,
       hgm.leadingCoeff, one_mul]
   by_contra hNeInProof
   push Not at hNeInProof
-  let L : Multiset (abc_and_logarithmicRadicalBound u) :=
+  let L : Multiset (integralClosureAdjoin u) :=
     g.roots.attach.map (fun c => x - ⟨c.1, (oneLeExpExp c.1 c.2).2⟩)
   have hprodImpl : L.prod = aeval x f := by
     apply Subtype.ext
     rw [heval]
-    have := map_multiset_prod (abc_and_logarithmicRadicalBound u).val L
+    have := map_multiset_prod (integralClosureAdjoin u).val L
     simp only [Subalgebra.coe_val] at this
     rw [this, Multiset.map_map]
     show (g.roots.attach.map (fun c => x.1 - c.1)).prod = _
@@ -186,9 +186,9 @@ theorem isAlgebraicGtCoord (u : ValuationSubringIdealCondition_2 k) (hu : u = ex
   exact (IsFractionRing.isAlgebraic_iff (Algebra.adjoin k {u}) (IntermediateField.adjoin k {u})
     (ValuationSubringIdealCondition_2 k)).mpr hE
 
-theorem toRingHomIdentity (u : ValuationSubringIdealCondition_2 k) (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹) (P : Ideal (abc_and_logarithmicRadicalBound u))
+theorem toRingHomIdentity (u : ValuationSubringIdealCondition_2 k) (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹) (P : Ideal (integralClosureAdjoin u))
     (hP : P.IsMaximal) (x : ValuationSubringIdealCondition_2 k) :
-    ∃ g : (abc_and_logarithmicRadicalBound u)[X], aeval x g = 0 ∧ ∃ j, g.coeff j ∉ P := by
+    ∃ g : (integralClosureAdjoin u)[X], aeval x g = 0 ∧ ∃ j, g.coeff j ∉ P := by
   classical
   let powMemMem : Algebra.adjoin k {u} := ⟨u, Algebra.self_mem_adjoin_singleton k u⟩
   let castAddEqEval : k[X] →+* Algebra.adjoin k {u} := (aeval powMemMem).toRingHom
@@ -198,16 +198,16 @@ theorem toRingHomIdentity (u : ValuationSubringIdealCondition_2 k) (hu : u = exi
     rw [Algebra.adjoin_singleton_eq_range_aeval] at ha
     obtain ⟨q, hq⟩ := ha
     exact ⟨q, Subtype.ext ((finsuppSingle_54 q).trans hq)⟩
-  let ψ : k[X] →+* abc_and_logarithmicRadicalBound u := (algebraMap (Algebra.adjoin k {u}) (abc_and_logarithmicRadicalBound u)).comp castAddEqEval
+  let ψ : k[X] →+* integralClosureAdjoin u := (algebraMap (Algebra.adjoin k {u}) (integralClosureAdjoin u)).comp castAddEqEval
   have hψ : ∀ q, (ψ q : ValuationSubringIdealCondition_2 k) = aeval u q := finsuppSingle_54
   obtain ⟨g0Impl, hSplittingField, hRatFunc_15⟩ := isAlgebraicGtCoord u hu x
   obtain ⟨G, hG⟩ := Polynomial.map_surjective castAddEqEval hsurj g0Impl
   have hDetIdentityDistinct : G ≠ 0 := by rintro rfl; exact hSplittingField (by simp [← hG])
-  have hEvalNeZero : aeval x (G.map ψ) = 0 := by
+  have argumentInProof_412 : aeval x (G.map ψ) = 0 := by
     rw [← Polynomial.map_map, hG, aeval_def, eval₂_map]; exact hRatFunc_15
   have hc : G.content ≠ 0 := fun h => hDetIdentityDistinct (Polynomial.content_eq_zero_iff.mp h)
   have hAevalIdentity_72 : aeval x (G.primPart.map ψ) = 0 := by
-    have h := hEvalNeZero
+    have h := argumentInProof_412
     rw [Polynomial.eq_C_content_mul_primPart G, Polynomial.map_mul, Polynomial.map_C, aeval_mul,
       aeval_C] at h
     refine (mul_eq_zero.mp h).resolve_left ?_
@@ -230,16 +230,16 @@ theorem toRingHomIdentity (u : ValuationSubringIdealCondition_2 k) (hu : u = exi
   have hunit := Polynomial.isPrimitive_primPart G _ hdvd
   exact hNeTopDistinct (Ideal.eq_top_of_isUnit_mem _ (Submodule.IsPrincipal.generator_mem p') hunit)
 
-theorem abcAndLogarithmicRadicalBoundIff_2 (u : ValuationSubringIdealCondition_2 k) (P : Ideal (abc_and_logarithmicRadicalBound u)) (hP : P.IsMaximal)
-    (aevalEqEvalEval : ∀ x : ValuationSubringIdealCondition_2 k, ∃ g : (abc_and_logarithmicRadicalBound u)[X], aeval x g = 0 ∧ ∃ j, g.coeff j ∉ P) :
-    ∃ O : ValuationSubring (ValuationSubringIdealCondition_2 k), (∀ x, x ∈ O ↔ ∃ a b : abc_and_logarithmicRadicalBound u, b ∉ P ∧ x * b = a) ∧
-      ∀ x : abc_and_logarithmicRadicalBound u, x.1 ∈ O.nonunits ↔ x ∈ P := by
+theorem integralClosureAdjoinIff_2 (u : ValuationSubringIdealCondition_2 k) (P : Ideal (integralClosureAdjoin u)) (hP : P.IsMaximal)
+    (aevalEqEvalEval : ∀ x : ValuationSubringIdealCondition_2 k, ∃ g : (integralClosureAdjoin u)[X], aeval x g = 0 ∧ ∃ j, g.coeff j ∉ P) :
+    ∃ O : ValuationSubring (ValuationSubringIdealCondition_2 k), (∀ x, x ∈ O ↔ ∃ a b : integralClosureAdjoin u, b ∉ P ∧ x * b = a) ∧
+      ∀ x : integralClosureAdjoin u, x.1 ∈ O.nonunits ↔ x ∈ P := by
   obtain ⟨O, hSO, hMulIdentity_11⟩ := Ideal.image_subset_nonunits_valuationSubring
-    (A := (abc_and_logarithmicRadicalBound u).toSubring) (P : Ideal (abc_and_logarithmicRadicalBound u)) hP.ne_top
+    (A := (integralClosureAdjoin u).toSubring) (P : Ideal (integralClosureAdjoin u)) hP.ne_top
   set v := O.valuation with hvImpl
-  have hS : ∀ a : abc_and_logarithmicRadicalBound u, v a.1 ≤ 1 := fun a => (O.valuation_le_one_iff _).mpr (hSO a.2)
+  have hS : ∀ a : integralClosureAdjoin u, v a.1 ≤ 1 := fun a => (O.valuation_le_one_iff _).mpr (hSO a.2)
   have hPv : ∀ a ∈ P, v a.1 < 1 := fun a ha => O.mem_nonunits_iff.mp (hMulIdentity_11 ⟨a, ha, rfl⟩)
-  have hunit : ∀ a : abc_and_logarithmicRadicalBound u, a ∉ P → v a.1 = 1 := by
+  have hunit : ∀ a : integralClosureAdjoin u, a ∉ P → v a.1 = 1 := by
     intro a ha
     obtain ⟨b, c, hc, hbc⟩ := hP.exists_inv ha
     have h1 : v b.1 * v a.1 = 1 := by
@@ -250,7 +250,7 @@ theorem abcAndLogarithmicRadicalBoundIff_2 (u : ValuationSubringIdealCondition_2
     have : v b.1 * v a.1 < 1 :=
       lt_of_le_of_lt (mul_le_mul_left (hS b) _) (by rwa [one_mul])
     exact this.ne h1
-  have hmemS : ∀ z : ValuationSubringIdealCondition_2 k, IsIntegral (abc_and_logarithmicRadicalBound u) z → z ∈ abc_and_logarithmicRadicalBound u := fun z hz =>
+  have hmemS : ∀ z : ValuationSubringIdealCondition_2 k, IsIntegral (integralClosureAdjoin u) z → z ∈ integralClosureAdjoin u := fun z hz =>
     isIntegral_trans z hz
   refine ⟨O, fun x => ⟨fun hx => ?_, ?_⟩, fun x => ⟨fun hx => ?_, fun hx => hMulIdentity_11 ⟨x, hx, rfl⟩⟩⟩
   rotate_left
@@ -284,19 +284,19 @@ theorem abcAndLogarithmicRadicalBoundIff_2 (u : ValuationSubringIdealCondition_2
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hToNatEqToNatOfNonneg
   rw [hm] at hjJImpl isAbovePlace_4
   have hmn : m + 1 ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hjJImpl.1)
-  let y : abc_and_logarithmicRadicalBound u := ⟨_, hmemS _ (isIntegralMemRange g x hx0 hgx (m + 1))⟩
-  let t : abc_and_logarithmicRadicalBound u := ⟨_, hmemS _ (isIntegralMemRange g x hx0 hgx m)⟩
+  let y : integralClosureAdjoin u := ⟨_, hmemS _ (isIntegralMemRange g x hx0 hgx (m + 1))⟩
+  let t : integralClosureAdjoin u := ⟨_, hmemS _ (isIntegralMemRange g x hx0 hgx m)⟩
   have hyP : y ∈ P := by
     by_contra hyP
     have h1 := hunit y hyP
     have : v y.1 < 1 := by
       change v (∑ i ∈ (Finset.range (g.natDegree + 1)).filter (m + 1 < ·),
-        algebraMap (abc_and_logarithmicRadicalBound u) (ValuationSubringIdealCondition_2 k) (g.coeff i) * x ^ (i - (m + 1))) < 1
+        algebraMap (integralClosureAdjoin u) (ValuationSubringIdealCondition_2 k) (g.coeff i) * x ^ (i - (m + 1))) < 1
       refine Valuation.map_sum_lt _ one_ne_zero fun i hi => ?_
       have hi' := Finset.mem_filter.mp hi
       rw [map_mul, map_pow]
-      calc v (algebraMap (abc_and_logarithmicRadicalBound u) (ValuationSubringIdealCondition_2 k) (g.coeff i)) * v x ^ (i - (m + 1))
-          ≤ v (algebraMap (abc_and_logarithmicRadicalBound u) (ValuationSubringIdealCondition_2 k) (g.coeff i)) * 1 :=
+      calc v (algebraMap (integralClosureAdjoin u) (ValuationSubringIdealCondition_2 k) (g.coeff i)) * v x ^ (i - (m + 1))
+          ≤ v (algebraMap (integralClosureAdjoin u) (ValuationSubringIdealCondition_2 k) (g.coeff i)) * 1 :=
             mul_le_mul_right (pow_le_one' hvx _) _
         _ < 1 := by
             rw [mul_one]
@@ -309,9 +309,9 @@ theorem abcAndLogarithmicRadicalBoundIff_2 (u : ValuationSubringIdealCondition_2
 
 end ratFunc_57
 
-theorem ratFunc_57 : IdealAbcAndLogarithmicRadicalBound := by
+theorem ratFunc_57 : IdealIntegralClosureAdjoin := by
   intro k _ u P hu hP
   exact ⟨ratFunc_57.isAlgebraicMemP u P,
-    ratFunc_57.abcAndLogarithmicRadicalBoundIff_2 u P hP (ratFunc_57.toRingHomIdentity u hu P hP)⟩
+    ratFunc_57.integralClosureAdjoinIff_2 u P hP (ratFunc_57.toRingHomIdentity u hu P hP)⟩
 
 end Arithmetic.AbelianHeights.Semiabelian

@@ -85,12 +85,12 @@ theorem subalgebraLeCard {κ : ℕ} {ω : TotalDegreeRegularCondition} {g : Tend
     have hMem_24 : ℓ ≤ m := by
       have : 200 * ℓ ≤ (200 * ℓ) ^ κ := le_self_pow₀ hLogEqLeTrans (by omega)
       linarith [hR.hPowLeM]
-    have differentiableOnEqExp : (m : ℝ) * ℓ ^ 2 ≤ S := by
+    have argumentInProof_397 : (m : ℝ) * ℓ ^ 2 ≤ S := by
       have h3 : (m : ℝ) ^ 3 ≤ S := hCardEqCardLeUniv 3 (by omega)
       have : ℓ ^ 2 ≤ (m : ℝ) ^ 2 := pow_le_pow_left₀ hValueNonneg_25 hMem_24 2
       have e : (m : ℝ) ^ 3 = m * m ^ 2 := by ring
       nlinarith
-    refine ⟨h2, Real.log_natCast_nonneg q, le_trans h2 differentiableOnEqExp, fun P hP => ?_⟩
+    refine ⟨h2, Real.log_natCast_nonneg q, le_trans h2 argumentInProof_397, fun P hP => ?_⟩
     have hb : 1 ≤ 4 * ((m : ℝ) ^ 2 * wd) * S :=
       one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le (by norm_num) ha) hS1
     have hPowEqBy_6 : 4 * S ≤ 4 * ((m : ℝ) ^ 2 * wd) * S := by nlinarith

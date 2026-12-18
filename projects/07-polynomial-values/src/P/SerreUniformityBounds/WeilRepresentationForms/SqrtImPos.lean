@@ -70,12 +70,12 @@ theorem zModIntCastEqIntCastIffDvdSubEq_2 (κ : (Fin 3 → ℤ) → ℤ) (hper :
   have : v = w + 24 • k := funext fun i => by simp [hk i]
   rw [this, hper]
 
-theorem notLeOfDvdIntervalCases (p : ℕ) (hp : p.Prime) (memComplSingletonIff : 20 ≤ p) : ¬ p ∣ 48 := by
+theorem notLeOfDvdIntervalCases (p : ℕ) (hp : p.Prime) (argumentInProof_436 : 20 ≤ p) : ¬ p ∣ 48 := by
   intro h
   have := Nat.le_of_dvd (by norm_num) h
   interval_cases p <;> first | omega | exact absurd hp (by norm_num)
 
-theorem zModIdentity_42 (p n : ℕ) [Fact p.Prime] (κ : (Fin 3 → ℤ) → ℤ) (memComplSingletonIff : 20 ≤ p)
+theorem zModIdentity_42 (p n : ℕ) [Fact p.Prime] (κ : (Fin 3 → ℤ) → ℤ) (argumentInProof_436 : 20 ≤ p)
     (hκ : ZMODIsCoprimeCondition n κ) : ∃ K : ℂ, ∀ (x : Fin 3 → ZMod p) (t : Fin 3 → ZMod (24 * p)),
       ∑ c : Fin 3 → ZMod (24 * p),
         (if (fun i => ZMod.castHom (dvd_mul_left p 24) (ZMod p) (c i)) = x then
@@ -83,7 +83,7 @@ theorem zModIdentity_42 (p n : ℕ) [Fact p.Prime] (κ : (Fin 3 → ℤ) → ℤ
         K * κ (fun i => ((t i).val : ℤ)) *
           zModStdAddChar_4 (-2 * (x ⬝ᵥ fun i => ZMod.castHom (dvd_mul_left p 24) (ZMod p) (t i))) := by
   have hpr : p.Prime := Fact.out
-  have hnd := notLeOfDvdIntervalCases p hpr memComplSingletonIff
+  have hnd := notLeOfDvdIntervalCases p hpr argumentInProof_436
   have hcop : IsCoprime (24 : ℤ) p := by
     have : Nat.Coprime p 24 :=
       (Nat.Prime.coprime_iff_not_dvd hpr).mpr fun h => hnd (h.trans (by norm_num))
@@ -175,8 +175,8 @@ end SumNbijCpowNatMulTheory
 
 open SumNbijCpowNatMulTheory in
 theorem sqrtImPos (hp : PrimeZModCondition_23) (hs : NeZeroZModCondition) : PrimeZModCondition_26 := by
-  intro p n _ κ memComplSingletonIff _ hκ
-  obtain ⟨K, hK⟩ := zModIdentity_42 p n κ memComplSingletonIff hκ
+  intro p n _ κ argumentInProof_436 _ hκ
+  obtain ⟨K, hK⟩ := zModIdentity_42 p n κ argumentInProof_436 hκ
   refine ⟨K / (Real.sqrt ((24 * p : ℕ) : ℝ) : ℂ) ^ 3, fun τ x => ?_⟩
   have hτ : 0 < (τ : ℂ).im := τ.im_pos
   have hS : ((ModularGroup.S • τ : ℍ) : ℂ) = -1 / τ := by

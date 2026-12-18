@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Rules
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.hMap_21
-open Matrix Complex BinaryPolynomialImpl PureShimura.L
+open Matrix Complex MatrixLieAlgebras PureShimura.L
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 open Lie (colIdentity)
 
@@ -77,7 +77,7 @@ theorem comapIffValuation_2 (h : Real D U ρ y τ) :
     (submoduleIff (U := ⊤) (W := LinearMap.eqLocus r (matrixInProof_30 ρ ℝ))).2 (fun x _ => (a x).trans (matrixEqCast_3 ρ x).symm) yMemSubmodule
   exact this ▸ b
 
-theorem subringEqValuationSubring (l1 : SiegelModularVarieties.coefficientNormImpl) : SubmoduleMatrixCondition_6 := fun D g U ρ y τ h x a => ⟨by
+theorem subringEqValuationSubring (l1 : SiegelModularVarieties.ComplexStructureFacts) : SubmoduleMatrixCondition_6 := fun D g U ρ y τ h x a => ⟨by
   rw [matrixEqAdd_8, map_add, map_smul, ← comapIffValuation_2 h _ (wMembership h.1.1.2.2 x a), matrixInProof_17, neg_mul, neg_neg, mul_assoc,
     detIdentity_6 ((l1 g).1 _ h.2.1).1 (comapIffValuation_2 h x a), mul_neg, ← mul_assoc, matrixInProof_181, matrixMemSymplecticGroup_4 h x a]
   noncomm_ring, comapIffValuation_2 h x a⟩
@@ -116,7 +116,7 @@ theorem mulEqDiagonal_2 (h : y ∈ D.X) {x : MatrixMvPolynomialCondition D.n ℂ
     rw [← e, mulVec_mulVec, this, smul_mulVec]
 theorem matrixEqMapMatrix (t : ℂ ≃+* ℂ) (x : MatrixMvPolynomialCondition D.n ℂ) : matrixInProof_30 ρ ℂ (t ∘ x) = t.mapMatrix (matrixInProof_30 ρ ℂ x) := by
   ext a b; simp [matrixInProof_30, Fintype.linearCombination_apply, Matrix.sum_apply]
-theorem mvPolynomialEqAeval_2 (l1 : SiegelModularVarieties.coefficientNormImpl) (h : Real D U ρ y τ) {m : ℕ} (Φ : matrixSymplecticGroup g ℂ →ₐ[ℂ] FlipCondition m ℂ) : subMembershipSubalgebra y U (Φ.toLinearMap ∘ₗ matrixInProof_30 ρ ℂ) :=
+theorem mvPolynomialEqAeval_2 (l1 : SiegelModularVarieties.ComplexStructureFacts) (h : Real D U ρ y τ) {m : ℕ} (Φ : matrixSymplecticGroup g ℂ →ₐ[ℂ] FlipCondition m ℂ) : subMembershipSubalgebra y U (Φ.toLinearMap ∘ₗ matrixInProof_30 ρ ℂ) :=
   fun x a => ⟨fun z b => by
     have := congrArg Φ (submoduleEqMatrix_9 h x (integralBoundEqSubmodule_3.le a) z (integralBoundEqSubmodule_3.le b))
     rwa [map_sub, map_mul, map_mul] at this, fun e t => by

@@ -65,16 +65,16 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.sumGt_4 {w : PairMemDomUppe
       positivity
   have hnPImpl : ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
     intro P hP
-    obtain ⟨differentiableOnEqExp, hq⟩ := elimSym_2 α₀
+    obtain ⟨argumentInProof_397, hq⟩ := elimSym_2 α₀
     have h4 := hq P hP
     have hpos : (0 : ℝ) < (P : ℝ) ^ n := by
       have : (0 : ℝ) < (P : ℝ) := by exact_mod_cast P.2.pos
       positivity
-    have memComplSingletonIff : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS1
+    have argumentInProof_436 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS1
     have hle' : (P : ℝ) ^ n ≤ (q α₀ : ℝ) := by nlinarith
     calc (n : ℝ) * Real.log P = Real.log ((P : ℝ) ^ n) := by rw [Real.log_pow]
       _ ≤ Real.log (q α₀ : ℝ) := Real.log_le_log hpos hle'
-      _ ≤ S := differentiableOnEqExp
+      _ ≤ S := argumentInProof_397
   set t : σ → Nat.Primes → σ → ℕ → ℝ → ℝ≥0 :=
     fun α P β => if β = α then s α P else 0 with ht
   have hByIdentity_18 : ∀ α, MeasurableConditionCardCondition ω S n (t α) := by

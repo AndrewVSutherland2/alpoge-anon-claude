@@ -115,7 +115,7 @@ theorem castNonnegInlInr : DifferentiableExpCondition_6 := by
   have hPowIdentity_827 : (350 * N) ^ r ≤ (1000 * N) ^ r :=
     pow_le_pow_left₀ (by linarith only [inlInr]) (by linarith only [inlInr]) r
   have hm' : m / N = 1 / N * m := by ring
-  have rEqZero : (0 : ℝ) ≤ r.factorial := Nat.cast_nonneg _
+  have argumentInProof_438 : (0 : ℝ) ≤ r.factorial := Nat.cast_nonneg _
   have hExpEqExpPos : 0 ≤ Real.exp (1 / N * m) := (Real.exp_pos _).le
   have hp0 : (0 : ℝ) ≤ (1000 * N) ^ r := pow_nonneg (by linarith only [inlInr]) r
   obtain ⟨X, hX⟩ : ∃ X : ℕ, X = (10 ^ 20 * (n + 1) ^ 2) ^ (2000 * (n + 1)) := ⟨_, rfl⟩
@@ -150,6 +150,6 @@ theorem castNonnegInlInr : DifferentiableExpCondition_6 := by
   rw [hfac] at hC
   rw [hconst, hm']
   exact hC.trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul (mul_le_mul_of_nonneg_left hPowIdentity_827 rEqZero) hE hE0 (mul_nonneg rEqZero hp0)) hExpEqExpPos)
+    (mul_le_mul (mul_le_mul_of_nonneg_left hPowIdentity_827 argumentInProof_438) hE hE0 (mul_nonneg argumentInProof_438 hp0)) hExpEqExpPos)
 
 end Corollaries

@@ -1,5 +1,5 @@
 import P.ExplicitAbelianVarieties.GoodReduction.SubmoduleIdentity
-import P.ExplicitAbelianVarieties.GoodReduction.ComapSubmodule2
+import P.ExplicitAbelianVarieties.GoodReduction.Comap2
 
 section
 
@@ -279,7 +279,7 @@ theorem AddSubmonoidModelCondition.ext (M₀ : M ≠ 0) (hM : 16 * k * k ∣ M) 
     simp [e x hx]
   rwa [neg_one_smul, add_neg_eq_zero] at z
 
-theorem ComplexCondition_3.isomorphicImpl (h : X.ComplexCondition_3 σ F F') (h' : X.ComplexCondition_3 σ F F'')
+theorem ComplexCondition_3.unique (h : X.ComplexCondition_3 σ F F') (h' : X.ComplexCondition_3 σ F F'')
     (t : X.AddSubmonoidModelCondition F') (t' : X.AddSubmonoidModelCondition F'') : F' = F'' := by
   have M₀ : 16 * k * k ≠ 0 := by simp [X.ne_zero]
   refine t.ext M₀ dvd_rfl t' fun x hx => ?_
@@ -314,7 +314,7 @@ theorem actionIdentity :
     (∀ σ τ w, a (σ * τ) w = a σ (a τ w)) ∧ ∀ σ (c : ℂ) w, a σ (c • w) = σ.1 c • a σ w := by
   choose a ha using existsSubmodule_30 (X := X)
   have u : ∀ σ (w w' : X.submoduleInProof_263), X.ComplexCondition_3 σ w.1 w'.1 → a σ w = w' := fun σ w w' h =>
-    Subtype.ext ((ha σ w).isomorphicImpl h (a σ w).2.1 w'.2.1)
+    Subtype.ext ((ha σ w).unique h (a σ w).2.1 w'.2.1)
   exact ⟨fun σ => AddMonoidHom.mk' (a σ) fun w w' => u _ _ _ ((ha σ w).add (ha σ w')), ha,
     fun σ τ w => u _ _ _ ((ha τ w).trans (ha σ _)), fun σ c w => u _ _ _ ((ha σ w).smul c)⟩
 

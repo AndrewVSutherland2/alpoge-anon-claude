@@ -1,7 +1,7 @@
 import P.PointedCurveHeights.PointedCurveNormalForms.FramePre
 import P.PointedCurveHeights.RootDifferenceHeights.AlgebraMapLogHeightZero
 import P.PointedCurveHeights.RootDifferenceHeights.HeightOneSpectrumNatGenerator
-import P.PointedCurveHeights.SmoothPlaneCurves.CellsHcoverAdm
+import P.PointedCurveHeights.SmoothPlaneCurves.UnitClosedBallSubring
 import P.PointedCurveHeights.SmoothPlaneCurves.ProjectiveVarieties
 import P.PointedCurveHeights.SmoothPlaneCurves.CellsCoeffIdentity
 import P.PointedCurveHeights.SmoothPlaneCurves.DomainHP
@@ -46,7 +46,7 @@ theorem filterInProof_2 : BirationalData where
   grpProper_2 := cellsHcoverAdm
   pointed := cellsPosition
   pointedInProof_8 := fIdentityMeasureTor
-  szpiroCount := computableMap
+  plane_bounds_of_transfer := computableMap
 
 theorem factorialConditionMonicCondition : NumberFieldFinrankCondition_15 ∧ CellData ∧ GenusMaxCondition ∧ EffectiveCaseTorsionCondition ∧ NumberFieldCondition_18 := by
   have matIsHomogeneous : IsAlgClosedIsHomogeneousCondition := mvPolynomialIsHomogeneous_24
@@ -58,22 +58,22 @@ theorem factorialConditionMonicCondition : NumberFieldFinrankCondition_15 ∧ Ce
   have pointedInProof_5 : IsDomainIsDiscreteValuationRing := algebraMapInjective_4 lastIdentity
   have pairwiseEqInjOn : MeasurableSetAnalyticAtCondition := projectiveVarieties_7 matIsHomogeneous
   have pointedInProof_6 : IsHomogeneousIsSmoothFormCondition := hHLeOrGt matIsHomogeneous pairwiseEqInjOn
-  have pointedInProof_2 : IsHomogeneousEvalCondition_3 := cellsCoeffIdentity GenusImpl.NormalForms.framePre
+  have pointedInProof_2 : IsHomogeneousEvalCondition_3 := cellsCoeffIdentity PointedCurveNormalForms.NormalForms.framePre
   have position : IsAlgClosedIdealCondition_2 := integralRingHomMap pointedInProof_2
   have kernel : FamCardCondition := eqZeroOrPosTotalDegreeEqZeroIffEqC matIsHomogeneous
   have cech : SubmoduleFieldSubmoduleOfCarrier := hPInProof pointedInProof_2 kernel
-  have pointedInProof_3 : PlaneModelImpl := cechCoeff GenusImpl.NormalForms.framePre cech
+  have pointedInProof_3 : PlaneModelImpl := cechCoeff PointedCurveNormalForms.NormalForms.framePre cech
   have pointedInProof_4 : IsAlgClosedIsIntegrallyClosed := cellsCoeff
-    GenusImpl.NormalForms.framePre pointedInProof_2 kernel pointedInProof_3
-  have pointedInProof : IsDomainIsIntegrallyClosedCondition_2 := hdiscCoprime GenusImpl.NormalForms.framePre
-  have powOneAlgebraMap : NumberFieldCondition_19 := mapInvLeTotal GenusImpl.NormalForms.framePre pointedInProof
-  have grpProper_2 : NumberFieldCondition_18 := cellsHcoverAdm GenusImpl.NormalForms.framePre powOneAlgebraMap
+    PointedCurveNormalForms.NormalForms.framePre pointedInProof_2 kernel pointedInProof_3
+  have pointedInProof : IsDomainIsIntegrallyClosedCondition_2 := hdiscCoprime PointedCurveNormalForms.NormalForms.framePre
+  have powOneAlgebraMap : NumberFieldCondition_19 := mapInvLeTotal PointedCurveNormalForms.NormalForms.framePre pointedInProof
+  have grpProper_2 : NumberFieldCondition_18 := cellsHcoverAdm PointedCurveNormalForms.NormalForms.framePre powOneAlgebraMap
   have pointed : CellData := cellsPosition
-    GenusImpl.NormalForms.framePre pointedInProof_2 position pointedInProof_3 pointedInProof_4 pointedInProof powOneAlgebraMap
+    PointedCurveNormalForms.NormalForms.framePre pointedInProof_2 position pointedInProof_3 pointedInProof_4 pointedInProof powOneAlgebraMap
   have pointedInProof_8 : GenusMaxCondition := fIdentityMeasureTor
     CoversAndRothBounds.algebraMapLogHeightZero CoversAndRothBounds.univIdentity_4 discriminant pointedInProof_7 nodal pointedInProof_5 pointedInProof_6
     pointed
-  have szpiroCount : EffectiveCaseTorsionCondition := computableMap pointedInProof_8
-  exact ⟨discriminant, pointed, pointedInProof_8, szpiroCount, grpProper_2⟩
+  have argumentInProof_161 : EffectiveCaseTorsionCondition := computableMap pointedInProof_8
+  exact ⟨discriminant, pointed, pointedInProof_8, argumentInProof_161, grpProper_2⟩
 
 end Arithmetic.MilnorWood.PlaneCurves

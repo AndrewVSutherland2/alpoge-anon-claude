@@ -46,10 +46,10 @@ theorem liftEqIsUnit (cp : AddSubmonoidProjCondition) (hp : p.Prime) (r : IsRegu
   have d2 := map_dvd i (s a ((dvd_sub_right (d.mul_left _)).1 d1))
   rw [map_natCast] at d2
   exact (h4.pow k).dvd_mul_left.1 ((dvd_sub_left d2).1 d')
-theorem algebraicIndependentAlgebraic (r : IsRegular (p : A)) {φ₁ : SubmoduleSystemMatrixCondition 1 A →+* SubmoduleSystemMatrixCondition 1 A} {φ₂ : SubmoduleSystemMatrixCondition 2 A →+* SubmoduleSystemMatrixCondition 2 A} {axImpl : Fin 2 → SubmoduleSystemMatrixCondition 2 A →+* SubmoduleSystemMatrixCondition 1 A}
-    {pr : Fin 2 → SubmoduleSystemMatrixCondition 1 A →+* SubmoduleSystemMatrixCondition 2 A} (h : ∀ i, φ₁.comp (axImpl i) = (axImpl i).comp φ₂ ∧ constantCoeff.comp (axImpl i) = constantCoeff ∧
+theorem algebraicIndependentAlgebraic (r : IsRegular (p : A)) {φ₁ : FinMvPowerSeries 1 A →+* FinMvPowerSeries 1 A} {φ₂ : FinMvPowerSeries 2 A →+* FinMvPowerSeries 2 A} {axImpl : Fin 2 → FinMvPowerSeries 2 A →+* FinMvPowerSeries 1 A}
+    {pr : Fin 2 → FinMvPowerSeries 1 A →+* FinMvPowerSeries 2 A} (h : ∀ i, φ₁.comp (axImpl i) = (axImpl i).comp φ₂ ∧ constantCoeff.comp (axImpl i) = constantCoeff ∧
       (pr i).comp C = C ∧ ∀ j, (axImpl i).comp (pr j) = if i = j then RingHom.id _ else C.comp constantCoeff)
-    {U U' V U₁ flipCondition_15 V₁ : FlipCondition n (SubmoduleSystemMatrixCondition 1 A)} (a : MetricBallCondition p H μ Λ φ₁ G G' Γ U U' V) (b : MetricBallCondition p H μ Λ φ₁ G G' Γ U₁ flipCondition_15 V₁) :
+    {U U' V U₁ flipCondition_15 V₁ : FlipCondition n (FinMvPowerSeries 1 A)} (a : MetricBallCondition p H μ Λ φ₁ G G' Γ U U' V) (b : MetricBallCondition p H μ Λ φ₁ G G' Γ U₁ flipCondition_15 V₁) :
     ∃ S S' T, MetricBallCondition p H μ Λ φ₂ G G' Γ S S' T ∧ (S.map (axImpl 0) = U ∧ S'.map (axImpl 0) = U' ∧ T.map (axImpl 0) = V) ∧
       S.map (axImpl 1) = U₁ ∧ S'.map (axImpl 1) = flipCondition_15 ∧ T.map (axImpl 1) = V₁ := by
   obtain ⟨g, α, α', β, β', rfl, a, a1, a2, rfl, a3, rfl⟩ := a
@@ -57,16 +57,16 @@ theorem algebraicIndependentAlgebraic (r : IsRegular (p : A)) {φ₁ : Submodule
   obtain rfl := gIdentity_3 r e
   simp only [Set.forall_mem_insert, Set.forall_mem_singleton] at a b
   have toKInProof : ∀ i (M : FlipCondition n A), (M.map C).map (pr i) = M.map C := fun i M => congrArg (fun f : A →+* _ => M.map f) (h i).2.2.1
-  have ap : ∀ i j (M : FlipCondition n (SubmoduleSystemMatrixCondition 1 A)), (M.map (pr j)).map (axImpl i) = if i = j then M else (M.map constantCoeff).map C := fun i j M =>
-    (congrArg (fun f : SubmoduleSystemMatrixCondition 1 A →+* _ => M.map f) ((h i).2.2.2 j)).trans (by split_ifs <;> rfl)
+  have ap : ∀ i j (M : FlipCondition n (FinMvPowerSeries 1 A)), (M.map (pr j)).map (axImpl i) = if i = j then M else (M.map constantCoeff).map C := fun i j M =>
+    (congrArg (fun f : FinMvPowerSeries 1 A →+* _ => M.map f) ((h i).2.2.2 j)).trans (by split_ifs <;> rfl)
   have ofRealIdentity_2 : ∀ i (M : FlipCondition n A), (M.map C).map (axImpl i) = M.map C := fun i M => by rw [← toKInProof i M, ap, ite_eq_left rfl]
-  have k : ∀ u v : FlipCondition n (SubmoduleSystemMatrixCondition 1 A), DerivationSubmoduleDiagonalCondition H Λ u ∧ u.map constantCoeff = 1 → DerivationSubmoduleDiagonalCondition H Λ v ∧ v.map constantCoeff = 1 →
+  have k : ∀ u v : FlipCondition n (FinMvPowerSeries 1 A), DerivationSubmoduleDiagonalCondition H Λ u ∧ u.map constantCoeff = 1 → DerivationSubmoduleDiagonalCondition H Λ v ∧ v.map constantCoeff = 1 →
       (DerivationSubmoduleDiagonalCondition H Λ (u.map (pr 0) * v.map (pr 1)) ∧ (u.map (pr 0) * v.map (pr 1)).map constantCoeff = 1) ∧
       (u.map (pr 0) * v.map (pr 1)).map (axImpl 0) = u ∧ (u.map (pr 0) * v.map (pr 1)).map (axImpl 1) = v := fun u v a b => by
     have e0 : (u.map (pr 0) * v.map (pr 1)).map (axImpl 0) = u := by simp [Matrix.map_mul, ap, b.2, -Matrix.map_map]
     exact ⟨⟨addMemIsUnitNonsingInvIff (aevalIdentity_7 a.1 _) (aevalIdentity_7 b.1 _), by rw [← (h 0).2.1]; exact (congrArg (·.map constantCoeff) e0).trans a.2⟩, e0,
       by simp [Matrix.map_mul, ap, a.2, -Matrix.map_map]⟩
-  have q : ∀ (u u' v v' w : FlipCondition n (SubmoduleSystemMatrixCondition 1 A)) (z : FlipCondition n (SubmoduleSystemMatrixCondition 2 A)), (∀ i, w.map (pr i) = z) → u' * w = w * u → v' * w = w * v →
+  have q : ∀ (u u' v v' w : FlipCondition n (FinMvPowerSeries 1 A)) (z : FlipCondition n (FinMvPowerSeries 2 A)), (∀ i, w.map (pr i) = z) → u' * w = w * u → v' * w = w * v →
       u'.map (pr 0) * v'.map (pr 1) * z = z * (u.map (pr 0) * v.map (pr 1)) := fun u u' v v' w z e s t => by
     rw [mul_assoc, ← e 1, ← Matrix.map_mul, t, Matrix.map_mul, e, ← mul_assoc, ← e 0, ← Matrix.map_mul, s, Matrix.map_mul, mul_assoc]
   obtain ⟨c1, d1, f1⟩ := k _ _ a.1 b.1
@@ -79,7 +79,7 @@ theorem algebraicIndependentAlgebraic (r : IsRegular (p : A)) {φ₁ : Submodule
   generalize α'.map (pr 0) * γ'.map (pr 1) = x' at *
   generalize β.map (pr 0) * δ.map (pr 1) = y at *
   generalize β'.map (pr 0) * δ'.map (pr 1) = y' at *
-  have t : ∀ i, (y.map φ₂).map (axImpl i) = (y.map (axImpl i)).map φ₁ := fun i => (congrArg (fun f : SubmoduleSystemMatrixCondition 2 A →+* _ => y.map f) (h i).1).symm
+  have t : ∀ i, (y.map φ₂).map (axImpl i) = (y.map (axImpl i)).map φ₁ := fun i => (congrArg (fun f : FinMvPowerSeries 2 A →+* _ => y.map f) (h i).1).symm
   refine ⟨_, G'.map C * x' * y'⁻¹, _, ⟨g, x, x', y, y', rfl, by simp [c1, c2, c3Impl, ofNatCond], e1, e2, rfl,
     nonsing_inv_mul_cancel_right _ _ (analyticAtGtDet ofNatCond.1), rfl⟩, ?_⟩
   simp only [Matrix.map_mul, derivationSubmoduleIdentity, evalIff_3 (analyticAtGtDet ofNatCond.1), evalIff_3 (analyticAtGtDet (aevalIdentity_7 c3Impl.1 φ₂)), t, ofRealIdentity_2, d1, d2, d3, mulLePow, f1, f2, f3Impl, f4, true_and,
@@ -99,7 +99,7 @@ structure MatrixInjectivePolynomialSubringK1 : Prop extends MvPowerSeriesIsReduc
   injectivePolynomial : SubalgebraSubtypeCondition (rfl : BijOnClosedCondition = subringInProof_10 _) e
   liftPair : ∀ (B : Type) [CommRing B] (φ : B →+* B) N (G G' Γ : FlipCondition _ B), IsRegularIsAdicCompleteCondition p B → Lift p φ → IsSaturatedSubalgebraCondition p B → Pair p e.H e.μ ⊤ φ N G G' Γ →
     IsUnit (coeffEqSum e.H e.μ G) → IsUnit (coeffEqSum e.H e.μ G') → ∃ Z, SubmoduleCondition e.H e.μ ⊤ Z ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (ex e.H ((p : B) • Z) * constInProof φ G Γ N)
-  constantCoeffEqAlgebraMap : ∀ (φ : e.W →+* e.W) N G G' γ, Pair p e.H e.μ ⊤ φ N G G' γ → ∀ m (ψ : SubmoduleSystemMatrixCondition m e.W →+* SubmoduleSystemMatrixCondition m e.W) G₁ hScIdentity Γ, LiftDerivationConditionCondition p φ ψ →
+  constantCoeffEqAlgebraMap : ∀ (φ : e.W →+* e.W) N G G' γ, Pair p e.H e.μ ⊤ φ N G G' γ → ∀ m (ψ : FinMvPowerSeries m e.W →+* FinMvPowerSeries m e.W) G₁ hScIdentity Γ, LiftDerivationConditionCondition p φ ψ →
     MetricBallCondition p e.H e.μ ⊤ ψ G G' γ G₁ hScIdentity Γ → Pair p e.H e.μ ⊤ ψ N G₁ hScIdentity Γ
 theorem mulEqAdd (k : subringInProof_10 MvPowerSeriesIsReducedIdealRescale) (W : SubringMatrixCondition_11) (psImpl : PrimeLiftCondition) (cp : AddSubmonoidProjCondition) : subringInProof_10 MatrixInjectivePolynomialSubringK1 := (k.depGt (W.depGt (subringInProof_10.depGt (injectivePolynomial W psImpl) ((laurentPolynomial valuationIdentity).depGt (laurentPolynomial (mulEqSum psImpl)))))).mono
   fun _ ⟨κ, W, t, ⟨_, o⟩, _, u⟩ => ⟨κ, W, cp, t, o, fun φ N G G' γ a m ψ _ _ _ w b => ((u _ φ N G G' γ κ.pW a).2.2 m ψ _ _ _ w b).1⟩
@@ -128,8 +128,8 @@ theorem depInProof_6 (ok : InjectiveInlCondition e) (c : L.Coprime p) {a a' : ma
   exact J.injectivePolynomial ok L c a ha A j φ t N a' ha' κ m B i ψ β φ' x x' G₁ hScIdentity _ Y P l s bi f1 f2 f3Impl b b'
     (isUnitInProof_19 E.w P c₁ (J.submoduleInProof_116 ha P l b) (analyticAtGtDet k1Impl) k2Impl u) ⟨⟨J.submoduleInProof_116 ha P l b, J.submoduleInProof_116 ha' P l b'⟩, mvPolynomialInProof_115 (isAlgebraicValuation k1') q.up k1Impl,
       coeffMemW c₁ (coeffMemW q.mvPolynomialNeAeval (continuousAtGtOfReal c₁' (analyticAtGtDet k1')))⟩ y g h
-theorem existsSubmodulePhiReplace_2 {a : matrixInProof_3.EtaleCoordinates e.w 𝒞 e.s L} (ha : a ∈ e.𝒜 _) (r : subringPadicAlgCl e.toLoc) {φ₂ : SubmoduleSystemMatrixCondition 2 e.W →+* SubmoduleSystemMatrixCondition 2 e.W} (w : LiftDerivationConditionCondition p e.toRingHomSubtype φ₂)
-    {axImpl : SubmoduleSystemMatrixCondition 2 e.W →+* SubmoduleSystemMatrixCondition 1 e.W} (h1 : r.φ₁.comp axImpl = axImpl.comp φ₂) (h2 : constantCoeff.comp axImpl = constantCoeff) {G f k}
+theorem existsSubmodulePhiReplace_2 {a : matrixInProof_3.EtaleCoordinates e.w 𝒞 e.s L} (ha : a ∈ e.𝒜 _) (r : subringPadicAlgCl e.toLoc) {φ₂ : FinMvPowerSeries 2 e.W →+* FinMvPowerSeries 2 e.W} (w : LiftDerivationConditionCondition p e.toRingHomSubtype φ₂)
+    {axImpl : FinMvPowerSeries 2 e.W →+* FinMvPowerSeries 1 e.W} (h1 : r.φ₁.comp axImpl = axImpl.comp φ₂) (h2 : constantCoeff.comp axImpl = constantCoeff) {G f k}
     (wn : submoduleInProof_38 p e.H e.μ ⊤ G) (F : MatrixLiftCondition_3 a r.φ₁ (G.map axImpl) f k) : ∃ f₂ k₂, MatrixLiftCondition_3 a φ₂ G f₂ k₂ ∧ axImpl.comp f₂ = f ∧ k₂.map axImpl = k := by
   obtain ⟨φ₀, l₀, F⟩ := F
   have o := submoduleInProof_18.phiReplace e ha l₀
@@ -165,7 +165,7 @@ theorem depGtTwo (J : subringInProof_10 MatrixInjectivePolynomialSubringK1) (two
   obtain ⟨f, k, F₂, rfl, rfl⟩ := J.existsSubmodulePhiReplace_2 ha r w₂ (hx 0).1 (hx 0).2.1 p₂.wn.1 F
   obtain ⟨f', k', F₃, rfl, rfl⟩ := J.existsSubmodulePhiReplace_2 ha' r w₂ (hx 0).1 (hx 0).2.1 (comapIdentity_4 p₂.wn.2 (φ₂ ^ N)) ((powIdentity_62 (hx 0).1 N S').symm ▸ F')
   have cc : constantCoeff.comp (axImpl 1) = constantCoeff.comp (axImpl 0) := (hx 1).2.1.trans (hx 0).2.1.symm
-  have g : ∀ (R : Type) [CommRing R] (τ : SubmoduleSystemMatrixCondition 2 e.W →+* R) χ, RingHom.comp χ τ = τ.comp φ₂ → (k'.map τ)⁻¹ * constInProof χ (S.map τ) (T.map τ) N *
+  have g : ∀ (R : Type) [CommRing R] (τ : FinMvPowerSeries 2 e.W →+* R) χ, RingHom.comp χ τ = τ.comp φ₂ → (k'.map τ)⁻¹ * constInProof χ (S.map τ) (T.map τ) N *
       k.map τ = (k'⁻¹ * constInProof φ₂ S T N * k).map τ := fun R _ τ χ q => by
     rw [Matrix.map_mul, Matrix.map_mul, succMatrixEq q, evalIff_3 (analyticAtGtDet (topIff.1 F₃).1)]
   have linearIndependentInProof_56 := idealSpanIdealBound (J.depInProof_6 ok (c.pow_left 2) ha ha' (K.mulMemExistsSingle m' (K.existsSingleMembership J.submoduleSubgroup m)) (ringHomDFunLike r) (i := i.comp C) PB linearIndependentInProof_56 s₁ (RingHom.ext boundedDegreeMvPolynomial_6)
@@ -179,8 +179,8 @@ theorem depGtTwo (J : subringInProof_10 MatrixInjectivePolynomialSubringK1) (two
   replace linearIndependentInProof_56 : FrameCastCondition a a' N _ ((β₂.comp i).comp C) ((β₂.comp i).comp f) ((β₂.comp i).comp f') (Matrix.map _ (β₂.comp i)) := linearIndependentInProof_56
   rw [i₂, RingHom.comp_assoc C, ← (hx 1).2.2.1, ← RingHom.comp_assoc C, (hx 1).2.2.2, ite_eq_left rfl] at linearIndependentInProof_56
   exact ⟨P', Q', a, a', _, _, e1, e2, ha, ha', m, m', (axImpl 1).comp f, k.map (axImpl 1), (axImpl 1).comp f', k'.map (axImpl 1), rfl, rfl,
-    ⟨famLoc F₂ _ (hx 1).1, (congrArg (fun τ : SubmoduleSystemMatrixCondition 2 e.W →+* e.W => SubringSubmoduleCondition_2 a P' (τ.comp f) _ (k.map τ)) cc).mpr O⟩,
-    ⟨powIdentity_62 (hx 1).1 N S' ▸ famLoc F₃ _ (hx 1).1, (congrArg (fun τ : SubmoduleSystemMatrixCondition 2 e.W →+* e.W => SubringSubmoduleCondition_2 a' Q' (τ.comp f') _ (k'.map τ)) cc).mpr O'⟩,
+    ⟨famLoc F₂ _ (hx 1).1, (congrArg (fun τ : FinMvPowerSeries 2 e.W →+* e.W => SubringSubmoduleCondition_2 a P' (τ.comp f) _ (k.map τ)) cc).mpr O⟩,
+    ⟨powIdentity_62 (hx 1).1 N S' ▸ famLoc F₃ _ (hx 1).1, (congrArg (fun τ : FinMvPowerSeries 2 e.W →+* e.W => SubringSubmoduleCondition_2 a' Q' (τ.comp f') _ (k'.map τ)) cc).mpr O'⟩,
     (congrArg (ToLocCondition a a' r N _ ((axImpl 1).comp f) ((axImpl 1).comp f')) (g _ _ _ (hx 1).1)).mpr linearIndependentInProof_56⟩
 
 end PureShimura.PadicFrobenius.FrobeniusMatrices

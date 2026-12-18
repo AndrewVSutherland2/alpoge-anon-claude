@@ -938,7 +938,7 @@ theorem valuationLeB_2 (Ψ : IntermediateField k Ω) {σ : Type} (t : σ → Ω)
   by_contra hlt
   rw [not_le] at hlt
   have hl1Impl : 1 < O.valuation l := lt_of_le_of_lt hB hlt
-  have hAlgebraMapNeZero : l ≠ 0 := by
+  have argumentInProof_405 : l ≠ 0 := by
     rintro rfl
     rw [map_zero] at hl1Impl
     exact absurd hl1Impl (not_lt.2 zero_le)
@@ -947,7 +947,7 @@ theorem valuationLeB_2 (Ψ : IntermediateField k Ω) {σ : Type} (t : σ → Ω)
   have htwImpl : t = fun j => l * w j := by
     funext j
     simp only [w]
-    rw [mul_div_cancel₀ _ hAlgebraMapNeZero]
+    rw [mul_div_cancel₀ _ argumentInProof_405]
   have hxO : ∀ j, O.valuation (algebraMap Ψ Ω (x j)) ≤ 1 := fun j => (O.valuation_le_one_iff _).2 (hO (x j))
   have hwx : ∀ j, O.valuation (w j - algebraMap Ψ Ω (x j)) < 1 := by
     intro j
@@ -1937,7 +1937,7 @@ theorem isEquivValuationEq {F : Type} [Field F] (v₁ v₂ : Valuation F ℤᵐ�
     rw [exp_le_exp] at a4Impl
     congr 1
     omega
-  have hValueNeZero : π₁ ≠ 0 := by
+  have argumentInProof_428 : π₁ ≠ 0 := by
     rintro rfl
     simp at hπ₁
     exact exp_ne_zero hπ₁.symm
@@ -1988,7 +1988,7 @@ theorem isDiscreteValuationRingInProof_8 {K : Type} [Field K] [Algebra k K] (v :
   have hIsLocalRingIdentity_2 : π ∈ valuationSubringInProof_12 v := by
     rw [Valuation.mem_valuationSubring_iff, hπ, ← exp_zero, exp_le_exp]
     norm_num
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact exp_ne_zero hπ.symm
@@ -2032,7 +2032,7 @@ theorem isDiscreteValuationRingInProof_8 {K : Type} [Field K] [Algebra k K] (v :
       rw [← v.valuationIff_3 hx0, v.valuationIff_10]
       exact (Valuation.mem_valuationSubring_iff _ _).1 x.2
     refine ⟨(v.valuationIdentity (x : K)).toNat, ?_⟩
-    have hpn : π ^ (v.valuationIdentity (x : K)).toNat ≠ 0 := pow_ne_zero _ hValueNeZero
+    have hpn : π ^ (v.valuationIdentity (x : K)).toNat ≠ 0 := pow_ne_zero _ argumentInProof_428
     have hvalImpl : v.val ((x : K) / π ^ (v.valuationIdentity (x : K)).toNat) = 1 := by
       have hq : (x : K) / π ^ (v.valuationIdentity (x : K)).toNat ≠ 0 := div_ne_zero hx0 hpn
       rw [v.aevalEqC hq, v.valuationIdentityIdentity_2 hx0 hpn, PlaceImpl.orderIdentity_3, hordImpl, Int.toNat_of_nonneg hxo]
@@ -2215,14 +2215,14 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
     {σ : L →ₐ[K] Ω | O.comap σ.toRingHom = valuationSubringInProof_12 w}.ncard = e * finrankLeMinpoly ψ := by
   classical
   have hp0 := isLocalRingNeBot v
-  obtain ⟨submoduleInProof_12, hMvPolynomialEqZero_2, -⟩ := valuationIdentity_186 v (S := S) w e h
-  have hIsDedekindDomainIff : ∀ Q, Q ∈ IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S ↔
+  obtain ⟨submoduleInProof_12, argumentInProof_415, -⟩ := valuationIdentity_186 v (S := S) w e h
+  have argumentInProof_289 : ∀ Q, Q ∈ IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S ↔
       Q.IsPrime ∧ Q.LiesOver (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) := fun Q => by
     rw [IsDedekindDomain.mem_primesOverFinset_iff hp0]
     exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
   obtain ⟨y, hyP, hyQ⟩ := yNotMemQ (IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S)
-    submoduleInProof_12 (fun Q hQ => ⟨((hIsDedekindDomainIff Q).1 hQ).1, by
-      have := ((hIsDedekindDomainIff Q).1 hQ).2
+    submoduleInProof_12 (fun Q hQ => ⟨((argumentInProof_289 Q).1 hQ).1, by
+      have := ((argumentInProof_289 Q).1 hQ).2
       exact Ideal.ne_bot_of_liesOver_of_ne_bot hp0 Q⟩)
   have hyv : submoduleInProof_12.valuation L (algebraMap S L y) = exp (-1) := by
     rw [IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, hyP]
@@ -2231,7 +2231,7 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
     rw [h0, map_zero] at hyv
     exact exp_ne_zero hyv.symm
   have hwy : w.valuationIdentity (algebraMap S L y) = 1 := by
-    simp [PlaceImpl.valuationIdentity, hMvPolynomialEqZero_2, hyv]
+    simp [PlaceImpl.valuationIdentity, argumentInProof_415, hyv]
   have hordImpl : ∀ w' ∈ s, w' ≠ w → w'.valuationIdentity (algebraMap S L y) = 0 := by
     intro w' hw' hNeInProof
     obtain ⟨e', heImpl⟩ := (hs w').1 hw'
@@ -2240,9 +2240,9 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
       intro heq
       apply hNeInProof
       have h7 : P' = submoduleInProof_12 := IsDedekindDomain.HeightOneSpectrum.ext heq
-      exact PlaceImpl.ext (by rw [hP', hMvPolynomialEqZero_2, h7])
+      exact PlaceImpl.ext (by rw [hP', argumentInProof_415, h7])
     have hmem : P'.asIdeal ∈ IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S :=
-      (hIsDedekindDomainIff _).2 ⟨P'.isPrime, hScIdentity_5⟩
+      (argumentInProof_289 _).2 ⟨P'.isPrime, hScIdentity_5⟩
     have h1 : P'.valuation L (algebraMap S L y) = 1 :=
       (P'.valuation_eq_one_iff_notMem (K := L)).2 (hyQ _ hmem hPNeBot)
     simp [PlaceImpl.valuationIdentity, hP', h1]
@@ -2324,7 +2324,7 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
       ext r
       show r ∈ IsLocalRing.maximalIdeal (valuationSubringInProof_12 v) ↔ algebraMap (valuationSubringInProof_12 v) S r ∈ (IsLocalRing.maximalIdeal O).comap g
       rw [hQmem, complexInProof_16, hValuationIff_4, ValuationSubring.valuation_lt_one_iff, hValuationIff_7]
-    have hLogLePow_11 := (hIsDedekindDomainIff _).2 ⟨hQp, hIsLocalRingEqBy⟩
+    have hLogLePow_11 := (argumentInProof_289 _).2 ⟨hQp, hIsLocalRingEqBy⟩
     by_cases hYMemIsLocalRing : y ∈ (IsLocalRing.maximalIdeal O).comap g
     · exfalso
       have hQeq : (IsLocalRing.maximalIdeal O).comap g = submoduleInProof_12.asIdeal := by
@@ -2335,7 +2335,7 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
       have hAevalEqPow : valuationSubringInProof_12 w = IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime L submoduleInProof_12 := by
         rw [IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring]
         show w.val.valuationSubring = _
-        rw [hMvPolynomialEqZero_2]
+        rw [argumentInProof_415]
       rw [hAevalEqPow]
       refine ValuationSubring.eq_of_le_of_ne_top _ ?_ ?_
       · rintro x ⟨a, t, ht, rfl⟩

@@ -175,7 +175,7 @@ theorem matrixMatrixIdentity_6 (valuationLePow : GaloisActionOnPoints.ExistsPowM
     have hMulMemIdentity_7 := mul_mem (mul_mem (kl _ g0Impl) (kl _ matrixSingle)) (inv_mem (mul_mem (mul_mem condInrFilterGt kw) submatrixEqMul))
     rw [← memPtsIdentity, map_mul, ← inv_mul_cancel_right (memPts_2 l γ₀ * _) (g⁻¹ * W * v₀)] at hzInProof_3
     generalize memPts_2 l γ₀ * memPts_2 l (w (3 * j)) * (g⁻¹ * W * v₀)⁻¹ = measureInProof_22 at hMemPtsIdentity hMulMemIdentity_7 hzInProof_3
-    obtain ⟨ν, hNeInProof_2, hLeAddLeftIdentity⟩ := existsIntermediateFieldSubgroup matrixInProof_30 hMulMemIdentity_7
+    obtain ⟨ν, argumentInProof_195, hLeAddLeftIdentity⟩ := existsIntermediateFieldSubgroup matrixInProof_30 hMulMemIdentity_7
     obtain ⟨g', g1, g2⟩ := existsIntermediateFieldSubgroup matrixInProof_30 condInrFilterGt
     obtain ⟨v', -, v2⟩ := existsIntermediateFieldSubgroup matrixInProof_30 submatrixEqMul
     rw [Units.val_mul, matrixInProof_30.mulIdentity_46 hMulMemIdentity_7.2.2 (mul_mem (mul_mem condInrFilterGt kw) submatrixEqMul).2.2, Units.val_mul, matrixInProof_30.mulIdentity_46 (mul_mem condInrFilterGt kw).2.2 submatrixEqMul.2.2,
@@ -189,7 +189,7 @@ theorem matrixMatrixIdentity_6 (valuationLePow : GaloisActionOnPoints.ExistsPowM
       rw [← TorCondition.arithmeticActionIdentity, ← aevalIffEqArithmeticAction_4, ← aevalIffIdentity, ← aevalIffIdentity, Matrix.mul_assoc, ← gcdInProof_3, ← Matrix.mul_assoc, Units.val_mul]
     refine ⟨aevalIffIdentity b.1 ι _ ▸ hLocBoundIdentity.1.2 _ (hι.2 _ (arithmeticActionMembership g0Impl (arithmeticActionMembership matrixSingle axImpl.1))), _, sumCongrDotProductSmulEq c' inrAevalIff.1.1 b' hLowIff (qParamIff hLocBoundIdentity.1 (lieSubalgebraLieSpan _ hLocBoundIdentity)) cardLeIntermediateField gcdInProof_2 t0 dbImpl
       ((ExistsSubsetImageFiniteAndNonsingTheory.detIff hLocBoundIdentity).1 dbImpl) dt m0' finValuation.2 realInProof_50 hPowEqMulLeMulLeft (ext_iff_mulVec.2 fun v => by
-        rw [← mulVec_mulVec, hMulEqLeMulOfPosRight _ (by rw [mulVec_mulVec, elimIdentity_3, zero_mulVec]), mulVec_mulVec]) (Units.ext hzInProof_3) hNeInProof_2.2 (by
+        rw [← mulVec_mulVec, hMulEqLeMulOfPosRight _ (by rw [mulVec_mulVec, elimIdentity_3, zero_mulVec]), mulVec_mulVec]) (Units.ext hzInProof_3) argumentInProof_195.2 (by
           rw [hLeAddLeftIdentity, ← matrixInProof_30.xEqN, ← map_sub]; exact (matrixInProof_30.rangeLePow _).trans hMemPtsIdentity) g1.2 ⟨g1.1, matrixInProof_472 (g2 ▸ mvPolynomialIff _ auxTerm)⟩
       (Units.ext (show Commute v'.1 (canonicalHeights_3 t.1) from v2 ▸ commuteCanonicalHeights logLeNatAbs t1 matrixInProof_30 axImpl addBound_2 ht.1 finiteTypeEqSpec n2Impl (gMembership_9 k3 mv))) ?_, ?_⟩
     · rintro _ (rfl | rfl)

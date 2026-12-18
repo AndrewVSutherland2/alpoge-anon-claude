@@ -28,13 +28,13 @@ theorem famZMod_3 {j a c : ℕ} (h : SubIffFamCondition_3 d n C₀ j a c) : ∀�
   filter_upwards [h, coordBound n h₀] with s h elimSym_2 𝒮
   obtain ⟨G, hG, lift⟩ := h 𝒮 _ (elimSym_2 (ex n j) 0 (oneBound_19 n j)) (qBound _)
   obtain ⟨I, hI⟩ := existsImpSubsetRfl hG.fin
-  obtain ⟨l, hl⟩ := iNotMem (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (insert (coordIndex (s.logHeightLeFinrank_2 n C₀ (ex n j)) 0) I)
+  obtain ⟨l, hl⟩ := iNotMem (s.powAddTwo n C₀ (ex n j + 1)) (insert (coordIndex (s.powAddTwo n C₀ (ex n j)) 0) I)
   rw [Finset.mem_insert, not_or] at hl
   obtain ⟨B, hX, hY⟩ := jStrictBound (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) hl.1
   exact ⟨B, G, hG, by rwa [Box.Y, hY], I, hI, hX ▸ hl.2⟩
 
 theorem subIffFam : ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImpl A n C₀ s), ∀ j ≤ n, ∀ (k l : ℕ) (ε : ℝ) (G : A.M.F), 1 ≤ k →
-    ε < 1 → RedAlgebraMapMapAlgebraMapOnFunData 𝒮 ε ε G (fun p => (𝒮 p).T.G j) (lieLeNorm (coordVar (s.logHeightLeFinrank_2 n C₀ k) l)) → radius G ≤ 2 := by
+    ε < 1 → RedAlgebraMapMapAlgebraMapOnFunData 𝒮 ε ε G (fun p => (𝒮 p).T.G j) (lieLeNorm (coordVar (s.powAddTwo n C₀ k) l)) → radius G ≤ 2 := by
   filter_upwards [arithmeticSubIff_4 n h₀, oneBound_15 n, valuePos_13 h₀] with s hat hG hP 𝒮 j hj k l ε G hk hε lift
   obtain ⟨p, hp⟩ := EvalGtNcardCondition.jLeFinrank lift hε hP
   obtain ⟨E, hE⟩ := hat k l hk p
@@ -49,7 +49,7 @@ theorem submoduleMatrixLeLam_2 (k c : ℕ) (hk : 2 ≤ k) : ∃ C' : ℕ, ∀ᶠ
     ∃ w, IsRat d w (s.lam ^ k) (s.lam ^ C') ∧ dist w (projFixedByStabilizer B.X w) ≤ s.tiImpl 2 ∧
       radius w ≤ 3 * radius z + s.lam * s.t / 5 + 20 ∧ EvalGtNcardCondition (s.tiImpl 1) fun p =>
         let e := 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20
-        let u := countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
+        let u := boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
         dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e ∧ radius (polynomialIff u) ≤ e ∧ radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e := by
   obtain ⟨C₁, hQ⟩ := submoduleMatrixLeLam (n := n) hA h₀ k
   refine ⟨c + C₁ + 1, ?_⟩
@@ -59,7 +59,7 @@ theorem submoduleMatrixLeLam_2 (k c : ℕ) (hk : 2 ≤ k) : ∃ C' : ℕ, ∀ᶠ
   obtain ⟨w, hw, isOpenMemTarget, sqrtLog_7, red⟩ := hQ 𝒮 B z R _ valueNonpos hq hq' (by linarith [sq_nonneg s.t]) hz
     (by linarith [hs.oneLeLam k]) (by linarith) fix
   refine ⟨w, hw.mono ?_ ?_, isOpenMemTarget.trans (hs.powLePowOfLeOneInvPosLe_2 hk), sqrtLog_7.trans ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun _ h => h⟩
-  · linarith [hs.lamBound_10, hs.derivIdealSheafIterate_pow_le hk, hs.oneLeLam k]
+  · linarith [hs.lamBound_10, hs.lam_pow_le_lam_pow hk, hs.oneLeLam k]
   · linarith [hs.lamBound_7 (show c < c + C₁ + 1 by omega), hs.lamBound_7 (show C₁ < c + C₁ + 1 by omega),
       hs.oneLeLam (c + C₁ + 1)]
   · have : √(Real.log q + Real.log q') ≤ s.t / 10 := Real.sqrt_le_iff.2 ⟨by positivity, by nlinarith⟩

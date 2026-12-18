@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ArithmeticAbelianHeightsCondition4
+public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ThetaMapNearbyParams
 
 @[expose] public section
 

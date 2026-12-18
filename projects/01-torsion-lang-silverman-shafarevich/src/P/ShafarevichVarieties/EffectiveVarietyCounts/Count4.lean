@@ -72,7 +72,7 @@ theorem uniformPointsTop : C.ConductorGenConditionEffectiveData :=
   have existsCastSubmatrix := b.effectiveInProof rangeLeStar
   have ib := b.effectiveInProof_6 rangeLeStar
   have ge := UniformPoints.Top.uniformPointsGeneralPosition (UniformPoints.eraseEquivFin SmoothHypersurfaces.explicitBounds_15.logInProof_20)
-  ⟨rangeLeStar, e, nlImpl, l.conductor o e nlImpl (l.hMap_84 o e), l.shafarevichVarietiesIffRoot o e, l.genCondition o e, l.effectiveInProof_13 o e nlImpl,
+  ⟨rangeLeStar, e, nlImpl, l.conductor o e nlImpl (l.hMap_84 o e), l.local_jacobian_gen_iff_truncated o e, l.genCondition o e, l.effectiveInProof_13 o e nlImpl,
     l.effectiveInProof_12 o e (l.effectiveInProof_14 o e), l.effectiveInProof_14 o e, l.effectiveInProof_5 o e, l.effectiveInProof_10 o e, ib, existsCastSubmatrix, b.effectiveInProof_2 rangeLeStar, b.idealIdentity_8 rangeLeStar,
     b.effectiveInProof_11 rangeLeStar existsCastSubmatrix (b.effectiveInProof_2 rangeLeStar) (b.dualInProof_9 rangeLeStar) (b.hMap_118 rangeLeStar (b.hMap_153 rangeLeStar ib)) (b.hMap_138 rangeLeStar),
     valuationSubringMatrixCondition.injectiveMvPolynomial o uniformBoundsTop rangeLeStar.hMap_18, valuationSubringMatrixCondition.effectiveInProof_8 o uniformBoundsTop (valuationSubringMatrixCondition.aevalIdentityWittVector o) rangeLeStar.hMap_18,
@@ -86,7 +86,7 @@ theorem effectiveData_5 : C.EffectiveData :=
 theorem sizedArithmeticCondition : CharZeroIntermediateFieldCondition_17 :=
   sizedInProof_7 E.smoothHypersurfacesHeightTransfer.sized E.smoothHypersurfacesHeightTransfer.searchInProof_6 (arithmeticCondition_15 Arithmetic.BombieriLang.algebraicClosureInProof_3 SmoothHypersurfaces.explicitBounds_15.compactness)
 
-theorem arithmeticPoints_6 : PrimrecNumberFieldCondition := arithmeticPoints_2 primrecNatAdd isOpenCommMap (aevalElimMap isOpenCommMap) (inlInrPairIdentityMap E.smoothHypersurfacesHeightTransfer.searchInProof_5) Arithmetic.PointsImpl.towerCondition
+theorem arithmeticPoints_6 : PrimrecNumberFieldCondition := arithmeticPoints_2 primrecNatAdd isOpenCommMap (aevalElimMap isOpenCommMap) (inlInrPairIdentityMap E.smoothHypersurfacesHeightTransfer.searchInProof_5) Arithmetic.ExplicitTowerBounds.towerCondition
 
 end ProjectiveVarieties.K
 
@@ -101,7 +101,7 @@ theorem evalLtTaylor : CharZeroIntermediateFieldCondition_2 :=
     idealSheafData_3.1 K.fieldsArithmetic K.arithmeticPoints_6 B.resolveProjectiveVarieties.cutOutInWeight B.resolveProjectiveVarieties.bGt F.smoothHypersurfacesBGt
 
 theorem projectiveVarieties_2 : FieldCase.CharZeroIntermediateFieldCondition := (F.hyperbolicGtAck B.resolveProjectiveVarieties.bGt F.smoothHypersurfacesBGt).2.2
-  (K.GeneralPositionImpl.schemeSettingTop K.uniformPointsTop K.effectiveData_5 K.gaugeLevelCBMap (E.sizedHeightTransfer.search E.subalgebraMatrixCondition) B.smoothHypersurfacesExplicitBounds K.fieldsArithmetic K.sizedArithmeticCondition K.arithmeticPoints_6)
+  (K.GoodReductionCount.schemeSettingTop K.uniformPointsTop K.effectiveData_5 K.gaugeLevelCBMap (E.sizedHeightTransfer.search E.subalgebraMatrixCondition) B.smoothHypersurfacesExplicitBounds K.fieldsArithmetic K.sizedArithmeticCondition K.arithmeticPoints_6)
 
 theorem countImpl : GeneralTypeCase.CountImpl := (G.hyperbolicGtAck K.idealIdentity_36 K.chartAtInProof_2).1 projectiveVarieties_2
 

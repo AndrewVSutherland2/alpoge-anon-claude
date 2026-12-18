@@ -21,11 +21,11 @@ theorem denDvdQ {a b : ℕ} {A : Matrix (Fin a) (Fin b) ℚ} {k : ℕ} (p : 0 < 
     DenMatrixCondition N A := denIffCastRingHom.2 ⟨k, p, l, fun i j => let ⟨y, e⟩ := h (Pi.single j 1)
   Subring.mem_bot.2 ⟨y i, (congrFun e i).trans (by rw [singleIdentity_25]; simp)⟩⟩
 theorem traceEqMul (h : ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) (e : ψ * φ = 1) (q : ℚ) (u v) :
-    ((1 - q • (φ * ψ)) * ad D.L ℚ (φ *ᵥ u) * ad D.L ℚ (φ *ᵥ v)).trace = u ⬝ᵥ (φᵀ * isKillingDistinct D.L ℚ * φ - q • isKillingDistinct H.L ℚ) *ᵥ v := by
+    ((1 - q • (φ * ψ)) * ad D.L ℚ (φ *ᵥ u) * ad D.L ℚ (φ *ᵥ v)).trace = u ⬝ᵥ (φᵀ * killingMatrix D.L ℚ * φ - q • killingMatrix H.L ℚ) *ᵥ v := by
   rw [sub_mulVec, dotProduct_sub, smul_mulVec, dotProduct_smul, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose,
     traceIdentity, traceIdentity, sub_mul, sub_mul, trace_sub, one_mul, smul_mul_assoc, smul_mul_assoc, trace_smul, Matrix.mul_assoc φ,
     Matrix.mul_assoc φ, trace_mul_comm φ, Matrix.mul_assoc _ _ φ, ← h, ← Matrix.mul_assoc, Matrix.mul_assoc ψ, ← h, ← Matrix.mul_assoc, e, one_mul]
-theorem traceEqMul_2 (A B : FlipCondition D.n ℚ) (u v) : (1 * ad D.L ℚ (A *ᵥ u) * ad D.L ℚ (B *ᵥ v)).trace = u ⬝ᵥ (Aᵀ * isKillingDistinct D.L ℚ * B) *ᵥ v := by
+theorem traceEqMul_2 (A B : FlipCondition D.n ℚ) (u v) : (1 * ad D.L ℚ (A *ᵥ u) * ad D.L ℚ (B *ᵥ v)).trace = u ⬝ᵥ (Aᵀ * killingMatrix D.L ℚ * B) *ᵥ v := by
   rw [one_mul, ← traceIdentity, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose]
 variable (Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ matrixInProof_953 c₀ q)
 section
@@ -101,7 +101,7 @@ theorem matrixIdentity_91 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGal
     rw [normEqCastGt.valuationStrictBound w, ← mulVec_mulVec]
     refine (span_le (p := (D.aevalEqPolynomial _).comap (ω.mulVecLin ∘ₗ ι.mulVecLin ∘ₗ φ₀.mulVecLin))).2 ?_ ((topIdentity_41 Y.S.hom.1).ge (mem_top (x := matrixInProof_953 *ᵥ x)))
     rintro _ ⟨u, -, v, -, rfl⟩
-    refine subset_span ⟨_, mU ω w u, _, mU 1 coneImpl v, show ω *ᵥ ι *ᵥ φ₀ *ᵥ _ = _ from ?_⟩
+    refine subset_span ⟨_, mU ω w u, _, mU 1 one_mem_commutant v, show ω *ᵥ ι *ᵥ φ₀ *ᵥ _ = _ from ?_⟩
     rw [mulVec_mulVec v, (Y.S.hom.2.2 u).1, ← mulVec_mulVec, mulVec_mulVec _ ι, b.2.2.1, ← mulVec_mulVec, (Bc.ofRealIdentity_6 w).ad, one_mulVec,
       ← mulVec_mulVec])
   obtain ⟨H, Φ, i1Impl, i2Impl, i3Impl, i4Impl⟩ := Top.MulVecNegTopTheory.valueEqZero_126 addBound_3 sp inlEqMvPolynomial aevalEqPolynomial
@@ -154,18 +154,18 @@ theorem subalgebraIdentity_2 (Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ 
     (hm : ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ ∧ ad D.L ℝ (matrixInProof_4 ι *ᵥ c₀) *ᵥ isAdicCompleteIdeal (φ *ᵥ x) = 0)
     (y0Impl : matrixInProof_4 φ *ᵥ H.y₀ = matrixInProof_4 ι *ᵥ matrixInProof_4 φ₀ *ᵥ H₀.y₀) (evalDistinct : (fun x => aevalIff_2 φ x + matrixInProof_4 ι *ᵥ c₀) '' H.X = subgroupRingAut D (matrixInProof_6 l)) :
     MulNeZeroMapMulCondition D H l φ ψ (matrixInProof_4 ι *ᵥ c₀) q ∧ φ * (ψ * ι * φ₀) = ι * φ₀ ∧
-      ∀ N' X' : ℕ, DenMatrixCondition N' (ψ * ι * φ₀) → |(isKillingDistinct H.L ℤ).det| ≤ X' → PrimeMatrixCondition H₀ H (ψ * ι * φ₀) N' X' := by
+      ∀ N' X' : ℕ, DenMatrixCondition N' (ψ * ι * φ₀) → |(killingMatrix H.L ℤ).det| ≤ X' → PrimeMatrixCondition H₀ H (ψ * ι * φ₀) N' X' := by
   have f1 : ∀ u, ψ *ᵥ φ *ᵥ u = u := fun u => by rw [mulVec_mulVec, e2, one_mulVec]
   have inj : Function.Injective φ.mulVec := Function.LeftInverse.injective f1
   have pf : φ * ψ * φ = φ := by rw [Matrix.mul_assoc, e2, Matrix.mul_one]
   have e3Impl : φ * (ψ * ι * φ₀) = ι * φ₀ := by
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, normEqCastGt.1, Matrix.mul_assoc, Matrix.mul_assoc, Y.pairEqBase, Matrix.mul_one]
-  have k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ := sub_eq_zero.1 (mvPolynomialIdentity_4 fun u v => by
+  have k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ := sub_eq_zero.1 (mvPolynomialIdentity_4 fun u v => by
     have := traceEqZero_11 b s₀ s (submoduleZModEqCol.ackMembership.intermediateFieldGt (normEqCastGt.smul q)) normEqCastGt normEqCastGt (fun x y => by
       rw [← mulVec_mulVec, ← mulVec_mulVec, traceEqMul (fun x => (Y.S.hom.2.2 x).1) Y.pairEqBase, Y.k]; simp) (φ *ᵥ u) (φ *ᵥ v)
     rw [mulVec_mulVec, mulVec_mulVec, pf, traceEqMul (fun x => (hm x).1) e2] at this
     simpa using this)
-  have p : q • isKillingDistinct H.L ℚ * ψ = φᵀ * isKillingDistinct D.L ℚ := by
+  have p : q • killingMatrix H.L ℚ * ψ = φᵀ * killingMatrix D.L ℚ := by
     have := congrArg (φᵀ * ·) (mvPolynomialIdentity_4 (B := 0) fun u v => (traceEqMul_2 _ _ u v).symm.trans ((traceEqZero_11 b s₀ s .ackMembership normEqCastGt (submoduleZModEqCol.ackMembership.intermediateFieldGt normEqCastGt) (fun x y => by
       rw [traceEqMul_2, transpose_mul, Matrix.mul_assoc matrixInProof_953ᵀ, ← Y.p, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_sub, ← Matrix.mul_assoc matrixInProof_953, Y.pairEqBase]
       simp) u v).trans (by simp)))
@@ -182,7 +182,7 @@ theorem subalgebraIdentity_2 (Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ 
     f1 v ▸ gen b (P := P.comap ψ.mulVecLin) (fun ω w x => show ψ *ᵥ _ ∈ P by
       rw [← f1 (ψ *ᵥ _), mulVec_mulVec _ φ, normEqCastGt.valuationStrictBound w, ← mulVec_mulVec, ← e4]
       simpa only [← mulVec_mulVec] using h ω w _) (φ *ᵥ v)
-  have toAffinePoint : ∀ N' X' : ℕ, DenMatrixCondition N' ι' → |(isKillingDistinct H.L ℤ).det| ≤ X' → PrimeMatrixCondition H₀ H ι' N' X' := fun N' X' d o => ⟨d,
+  have toAffinePoint : ∀ N' X' : ℕ, DenMatrixCondition N' ι' → |(killingMatrix H.L ℤ).det| ≤ X' → PrimeMatrixCondition H₀ H ι' N' X' := fun N' X' d o => ⟨d,
     finrankLeMinpoly.2 fun u v e => finrankLeMinpoly.1 Y.S.hom.2.1 (finrankLeMinpoly.1 b.2.1 (by rw [← e4, ← e4]; exact congrArg _ e)), fun x => overEqLift inj (by
       rw [← Matrix.mul_assoc, e3Impl, Matrix.mul_assoc, (Y.S.hom.2.2 x).1, ← Matrix.mul_assoc, b.2.2.1, ← Matrix.mul_assoc φ, (hm _).1,
         Matrix.mul_assoc _ φ, e3Impl, e4, Matrix.mul_assoc]), fun y m => by

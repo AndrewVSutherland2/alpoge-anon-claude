@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 noncomputable section
 
@@ -53,9 +53,9 @@ private theorem periodicInProof_3 {u : ℂ → TopologicalSpaceCarrier k d n} {r
     (hx : ∀ θ, (x θ).1 = u (circleMap 0 r θ)) : Function.Periodic x (2 * Real.pi) := fun θ =>
   Subtype.ext (by rw [hx, hx, periodic_circleMap 0 r θ])
 
-private theorem circleMapIdentity_4 (fieldEqCorollaries : CurvesImpl) (filterTop_3 : EraseEraseData) (curvesCondition : AnalyticOnNhdUnivCondition_4)
+private theorem circleMapIdentity_4 (fieldEqCorollaries : RootMonodromyInputs) (filterTop_3 : EraseEraseData) (curvesCondition : AnalyticOnNhdUnivCondition_4)
     (curvesCondition_5 : ContinuousAllCondition) (curvesCondition_2 : ColAllCondition) (nestedInProof_17 : ColAllCondition_2) (Q : AllAllEqColData k d n)
-    (A : TowerConstantsImpl (AtTopMeasureCondition k (d + 2) n)) (Ω : Set (AtTopMeasureCondition k (d + 2) n)) (v : Fin k) (hQ : Q.ProdCoeSortCondition_2 A Ω v)
+    (A : CoveringTower (AtTopMeasureCondition k (d + 2) n)) (Ω : Set (AtTopMeasureCondition k (d + 2) n)) (v : Fin k) (hQ : Q.ProdCoeSortCondition_2 A Ω v)
     (u : ℂ → TopologicalSpaceCarrier k (d + 2) n) (hu : AnalyticAt ℂ u 0) (hgen : (u 0).CharZeroIntermediateFieldCondition) (hn : ¬(u 0).SubMatrixLowRelEqCases)
     (hg : ∀ᶠ s in 𝓝[≠] (0 : ℂ), (u s).ValuationCondition) {L : ℕ} {a : ℕ → ℝ} {β : ℕ → ℂ} (hCutEqMin : ArithmeticGeneratorsCondition (u 0) L a β) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ x : ℝ → AtTopMeasureCondition k (d + 2) n, x 0 ∈ Ω → (∀ θ, (x θ).1 = u (circleMap 0 r θ)) →

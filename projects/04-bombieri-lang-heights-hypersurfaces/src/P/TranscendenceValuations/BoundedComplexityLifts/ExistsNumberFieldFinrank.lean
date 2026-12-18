@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.BoundedComplexityLifts.KIdeal
 import P.TranscendenceValuations.BoundedComplexityLifts.SubIsSymm
 set_option autoImplicit false

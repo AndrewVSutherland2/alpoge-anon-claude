@@ -39,9 +39,9 @@ theorem idealEqLog {Y : Matrix (Fin r) (Fin r') K} (h : Function.Injective Y.mul
       by_cases q : a = j <;> simp [updateRow_apply, q]
     rw [of_apply, map_div₀, div_le_one p, cramer_transpose_apply, this]
     exact m _
-variable {w : ℕ → ℝ} (finsuppStrictBound : ∀ n, 0 ≤ w n) (hw : ∀ (ι : Type) [Fintype ι] (f : ι → K) (c : ℝ), 0 ≤ c → (∀ i, v (f i) ≤ c) → v (∑ i, f i) ≤ w (Fintype.card ι) * c)
+variable {w : ℕ → ℝ} (argumentInProof_399 : ∀ n, 0 ≤ w n) (hw : ∀ (ι : Type) [Fintype ι] (f : ι → K) (c : ℝ), 0 ≤ c → (∀ i, v (f i) ≤ c) → v (∑ i, f i) ≤ w (Fintype.card ι) * c)
   {W : ℝ} (hW : r' ≤ r → w r.factorial * w r ^ r' ≤ W)
-include finsuppStrictBound hw hW
+include argumentInProof_399 hw hW
 theorem ackMembership {A : Matrix (Fin r) (Fin r) K} {X Z : Matrix (Fin r) (Fin r') K} {M : Matrix (Fin r') (Fin r') K} {μ : Fin r → K} {n : Fin r → ℝ} {β : ℝ}
     (hn : ∀ i j, v (A i j) ≤ n i) (h : A * X = diagonal μ * A * (Z * M)) (z : ∀ i j, v (Z i j) ≤ 1) (b : ∀ I : Finset (Fin r), I.card = r' → ∏ i ∈ I, v (μ i) ≤ β)
     {J : Fin r' → Fin r} (d : (X.submatrix J id).det ≠ 0) : v A.det * v (X.submatrix J id).det ≤ W * (β * ∏ i, n i) * v M.det := by
@@ -59,13 +59,13 @@ theorem ackMembership {A : Matrix (Fin r) (Fin r) K} {X Z : Matrix (Fin r) (Fin 
     rw [map_mul]
     exact (mul_le_of_le_one_right (v.nonneg _) (z j a)).trans (hn i j)
   rw [← map_mul, detEqFromCols (h.trans (Matrix.mul_assoc _ Z M).symm) e, map_mul, det_apply']
-  refine mul_le_mul_of_nonneg_right ((hw _ _ (w r ^ r' * (β * ∏ i, n i)) (mul_nonneg (pow_nonneg (finsuppStrictBound r) _) inlInr_2) fun σ => ?_).trans ?_) (v.nonneg _)
+  refine mul_le_mul_of_nonneg_right ((hw _ _ (w r ^ r' * (β * ∏ i, n i)) (mul_nonneg (pow_nonneg (argumentInProof_399 r) _) inlInr_2) fun σ => ?_).trans ?_) (v.nonneg _)
   · have s : v ((Equiv.Perm.sign σ : ℤ) : K) = 1 := by rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with q | q <;> simp [q]
     rw [map_mul, s, one_mul, map_prod, Fintype.prod_sum_type, ← (σ.trans e).prod_comp n, Fintype.prod_sum_type, ← mul_assoc, ← mul_assoc]
     refine mul_le_mul ((prod_le_prod₀ (fun _ _ => v.nonneg _) fun a _ => p (e (σ (.inl a))) a).trans ?_) (prod_le_prod₀ (fun _ _ => v.nonneg _) fun k _ => hn _ _)
-      (prod_nonneg fun _ _ => v.nonneg _) (mul_nonneg (mul_nonneg (pow_nonneg (finsuppStrictBound r) _) ((prod_nonneg fun _ _ => v.nonneg _).trans (b' e))) (prod_nonneg fun _ _ => n0 _))
+      (prod_nonneg fun _ _ => v.nonneg _) (mul_nonneg (mul_nonneg (pow_nonneg (argumentInProof_399 r) _) ((prod_nonneg fun _ _ => v.nonneg _).trans (b' e))) (prod_nonneg fun _ _ => n0 _))
     rw [prod_mul_distrib, prod_mul_distrib, prod_const, card_univ, Fintype.card_fin, mul_assoc]
-    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (b' (σ.trans e)) (prod_nonneg fun _ _ => n0 _)) (pow_nonneg (finsuppStrictBound r) _)
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (b' (σ.trans e)) (prod_nonneg fun _ _ => n0 _)) (pow_nonneg (argumentInProof_399 r) _)
   · rw [Fintype.card_perm, Fintype.card_congr e, Fintype.card_fin, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right (hW (by simpa using Fintype.card_le_of_injective _ inj)) inlInr_2
 theorem rangeEqIdeal {A A' : Matrix (Fin r) (Fin r) K} {S T : Matrix (Fin r) (Fin r') K} {l l' : Fin r → K} {n n' : Fin r → ℝ} {α α' : ℝ} (hn : ∀ i j, v (A i j) ≤ n i)
@@ -81,10 +81,10 @@ theorem rangeEqIdeal {A A' : Matrix (Fin r) (Fin r) K} {S T : Matrix (Fin r) (Fi
     o (det_eq_zero_of_row_eq_zero i fun j => v.eq_zero.1 (((u i j).trans q).antisymm (v.nonneg _)))
   obtain ⟨J, j, Z, e, z⟩ := idealEqLog v t
   obtain ⟨J', j', Z', e', z'⟩ := idealEqLog v s
-  have a := ackMembership v finsuppStrictBound hw hW hn (g.trans (congrArg _ e')) z' (β := α⁻¹) (fun I q => by
+  have a := ackMembership v argumentInProof_399 hw hW hn (g.trans (congrArg _ e')) z' (β := α⁻¹) (fun I q => by
     simp only [Pi.inv_apply, map_inv₀, prod_inv_distrib]
     exact inv_anti₀ α0 (b I q).1) j
-  have a' := ackMembership v finsuppStrictBound hw hW hn' (h'.trans (congrArg _ e)) z (fun I q => (b I q).2) j'
+  have a' := ackMembership v argumentInProof_399 hw hW hn' (h'.trans (congrArg _ e)) z (fun I q => (b I q).2) j'
   have N := prod_pos fun i (_ : i ∈ univ) => pos hn d i
   have N' := prod_pos fun i (_ : i ∈ univ) => pos hn' d' i
   have c := mul_pos (v.pos d) (v.pos j)
@@ -98,7 +98,7 @@ theorem rangeEqIdeal {A A' : Matrix (Fin r) (Fin r) K} {S T : Matrix (Fin r) (Fi
   rw [Real.log_mul (v.pos d').ne' (v.pos j').ne', Real.log_mul o (v.pos j).ne', Real.log_mul submoduleInProof_24 (right_ne_zero_of_mul o),
     Real.log_mul (left_ne_zero_of_mul (right_ne_zero_of_mul o)) N'.ne', Real.log_prod fun i _ => (pos hn' d' i).ne'] at x'
   linarith
-omit finsuppStrictBound hw hW
+omit argumentInProof_399 hw hW
 theorem finiteDimensionalNeIsIntegral (ι : Type) [Fintype ι] (f : ι → K) (c : ℝ) (_ : 0 ≤ c) (h : ∀ i, v (f i) ≤ c) : v (∑ i, f i) ≤ (Fintype.card ι : ℝ) * c :=
   (v.sum_le _ _).trans ((sum_le_card_nsmul _ _ c fun i _ => h i).trans_eq (nsmul_eq_mul _ _))
 theorem sumLeMul (u : IsNonarchimedean v) (ι : Type) [Fintype ι] (f : ι → K) (c : ℝ) (c0 : 0 ≤ c) (h : ∀ i, v (f i) ≤ c) : v (∑ i, f i) ≤ 1 * c :=

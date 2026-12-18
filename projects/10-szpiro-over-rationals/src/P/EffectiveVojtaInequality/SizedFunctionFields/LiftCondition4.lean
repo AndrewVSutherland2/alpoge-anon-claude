@@ -12,7 +12,7 @@ private theorem algOfSize {τ K : Type} [CommRing K] {g g' : ℕ} {y : τ → K}
   obtain ⟨H, hH, hb, hz⟩ := hx
   exact ⟨H, hH, ⟨hb.1.trans h, hb.2.trans (Nat.pow_le_pow_right two_pos h)⟩, hz⟩
 
-private theorem addBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) _).trans (hG.2 b)
 
 private theorem isAlgebraicIntermediateField {τ K : Type} [Field K] [CharZero K] {y : τ → K}

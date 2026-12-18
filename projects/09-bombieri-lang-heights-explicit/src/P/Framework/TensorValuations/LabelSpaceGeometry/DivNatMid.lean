@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 
 @[expose] public section
 
@@ -86,7 +86,7 @@ theorem midMemIcc (n : Fin (2 * m * h)) :
   rw [div_le_div_iff₀ (by positivity) hm]
   nlinarith
 
-def toExtInProof_2 (i : Fin 2) (x r : Fin g) : LamDenseIsDenseLamData g := fun j => if j = i then x else r
+def toExtInProof_2 (i : Fin 2) (x r : Fin g) : GridCell g := fun j => if j = i then x else r
 
 @[simp] theorem toExtEqX (i : Fin 2) (x r : Fin g) : toExtInProof_2 i x r i = x := ite_eq_left rfl
 
@@ -98,7 +98,7 @@ theorem toExtIdentity {a : ℕ} (i : Fin 2) (x r : Fin (a * h)) : oneLeValuation
   simp only [oneLeValuation, toExtInProof_2]
   split_ifs <;> rfl
 
-theorem sumEqToExt (i : Fin 2) (f : LamDenseIsDenseLamData g → ℝ) : ∑ s, f s = ∑ r, ∑ x, f (toExtInProof_2 i x r) := by
+theorem sumEqToExt (i : Fin 2) (f : GridCell g → ℝ) : ∑ s, f s = ∑ r, ∑ x, f (toExtInProof_2 i x r) := by
   rw [← Fintype.sum_prod_type']
   refine Fintype.sum_equiv ⟨fun s => (s i.rev, s i), fun p => toExtInProof_2 i p.2 p.1, fun s => ?_, fun p => ?_⟩ _ _
     fun s => congrArg f ?_
@@ -106,34 +106,34 @@ theorem sumEqToExt (i : Fin 2) (f : LamDenseIsDenseLamData g → ℝ) : ∑ s, f
   · simp
   · funext j; fin_cases i <;> fin_cases j <;> rfl
 
-theorem midIdentity_6 (s : LamDenseIsDenseLamData g) (i : Fin 2) : withLpToLp_3 s = mvPolynomialEqAeval i (mid g (s i)) (mid g (s i.rev)) := by
+theorem midIdentity_6 (s : GridCell g) (i : Fin 2) : withLpToLp_3 s = mvPolynomialEqAeval i (mid g (s i)) (mid g (s i.rev)) := by
   ext j; fin_cases i <;> fin_cases j <;> rfl
 
-theorem midIdentity_13 (e : MeasureProdCondition g) : withLpToLp_2 e = mvPolynomialEqAeval e.1 (divNatInProof g e.2.1) (mid g e.2.2) := rfl
+theorem midIdentity_13 (e : GridEdge g) : withLpToLp_2 e = mvPolynomialEqAeval e.1 (divNatInProof g e.2.1) (mid g e.2.2) := rfl
 
-theorem midIdentity_3 (s : LamDenseIsDenseLamData g) (i : Fin 2) (b : Bool) :
+theorem midIdentity_3 (s : GridCell g) (i : Fin 2) (b : Bool) :
     withLpToLp_2 (succCastSucc s (i, b)) = mvPolynomialEqAeval i (divNatInProof g (if b then s i + 1 else s i)) (mid g (s i.rev)) := by
   cases b <;> rfl
 
-theorem addBoundLe (s : LamDenseIsDenseLamData g) (j : Fin 2) : |withLpToLp_3 s j| ≤ 2 := midBound_2 (s j)
+theorem addBoundLe (s : GridCell g) (j : Fin 2) : |withLpToLp_3 s j| ≤ 2 := midBound_2 (s j)
 
-theorem isLeAddBoundLe (e : MeasureProdCondition g) (j : Fin 2) : |withLpToLp_2 e j| ≤ 2 :=
+theorem isLeAddBoundLe (e : GridEdge g) (j : Fin 2) : |withLpToLp_2 e j| ≤ 2 :=
   divNatLe _ (divLeOfLeMulZeroLeTwoLe (Nat.lt_succ_iff.1 e.2.1.2)) (midBound_2 _) j
 
-theorem targetEqWithLp (α : LamDenseIsDenseLamData (2 * m)) (i : Fin 2) (b : Bool) : withLpToLp (target α (i, b)) =
+theorem targetEqWithLp (α : GridCell (2 * m)) (i : Fin 2) (b : Bool) : withLpToLp (target α (i, b)) =
     mvPolynomialEqAeval i ((α i : ℕ) / m - 1 + if b then 1 else -1) ((α i.rev : ℕ) / m - 1) := by
   have hm : (m : ℝ) ≠ 0 := by exact_mod_cast (show m ≠ 0 by have := (α i).pos; omega)
   ext j
   fin_cases i <;> fin_cases j <;> cases b <;> simp [withLpToLp, target, mvPolynomialEqAeval] <;> field_simp <;> ring
 
-theorem subIdentity_118 (e : mvPolynomialMatrix (2 * m)) :
+theorem subIdentity_118 (e : BoundaryEdge (2 * m)) :
     withLpToLp (elimCenterInvariant e) = mvPolynomialEqAeval e.1 (if e.2.1 then 1 else -1) ((e.2.2 : ℕ) / m - 1) := by
   have hm : (m : ℝ) ≠ 0 := by exact_mod_cast (show m ≠ 0 by have := e.2.2.pos; omega)
   obtain ⟨i, b, r⟩ := e
   ext j
   fin_cases i <;> fin_cases j <;> cases b <;> simp [withLpToLp, elimCenterInvariant, mvPolynomialEqAeval] <;> field_simp <;> ring
 
-theorem midIdentity_10 (e : mvPolynomialMatrix g) : withLpToLp_2 (lastInProof e) = mvPolynomialEqAeval e.1 (if e.2.1 then 1 else -1) (mid g e.2.2) := by
+theorem midIdentity_10 (e : BoundaryEdge g) : withLpToLp_2 (lastInProof e) = mvPolynomialEqAeval e.1 (if e.2.1 then 1 else -1) (mid g e.2.2) := by
   have hg : (g : ℝ) ≠ 0 := by exact_mod_cast e.2.2.pos.ne'
   obtain ⟨i, b, r⟩ := e
   rw [midIdentity_13]
@@ -142,7 +142,7 @@ theorem midIdentity_10 (e : mvPolynomialMatrix g) : withLpToLp_2 (lastInProof e)
   · simp only [lastInProof, divNatInProof, ite_true, Fin.val_last, mul_div_cancel_right₀ _ hg]
     norm_num
 
-theorem distBound_137 (e : mvPolynomialMatrix (2 * m * h)) : dist (withLpToLp_2 (lastInProof e)) (withLpToLp (elimCenterInvariant (existsTop e))) ≤ 1 / m := by
+theorem distBound_137 (e : BoundaryEdge (2 * m * h)) : dist (withLpToLp_2 (lastInProof e)) (withLpToLp (elimCenterInvariant (existsTop e))) ≤ 1 / m := by
   have hvImpl := midMemIcc e.2.2
   have hExistsTopEqDivNat : withLpToLp (elimCenterInvariant (existsTop e)) = mvPolynomialEqAeval e.1 (if e.2.1 then 1 else -1) ((e.2.2.divNat : ℕ) / m - 1) :=
     subIdentity_118 _
@@ -151,7 +151,7 @@ theorem distBound_137 (e : mvPolynomialMatrix (2 * m * h)) : dist (withLpToLp_2 
   rw [sub_self, abs_zero, zero_add, abs_of_nonneg hvImpl.1]
   exact hvImpl.2
 
-theorem distTarget (s : LamDenseIsDenseLamData (2 * m * h)) (l : weierstrassCurveSubmodule) :
+theorem distTarget (s : GridCell (2 * m * h)) (l : CellLeg) :
     |dist (withLpToLp_3 s) (withLpToLp (target (oneLeValuation s) l)) - 1| ≤ 2 / m := by
   obtain ⟨i, b⟩ := l
   have hu := midMemIcc (s i)

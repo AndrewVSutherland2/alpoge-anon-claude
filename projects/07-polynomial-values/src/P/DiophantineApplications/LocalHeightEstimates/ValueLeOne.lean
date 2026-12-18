@@ -150,12 +150,12 @@ private lemma ValueCondition_2.mul (hV : DerivationValuationCondition) (hw : IsN
   intro n
   induction n generalizing f g with
   | zero =>
-    have rEqZero : f ∈ O.1 ∧ w (valueImpl O f) ≤ 1 := hf 0
+    have argumentInProof_438 : f ∈ O.1 ∧ w (valueImpl O f) ≤ 1 := hf 0
     have hg0 : g ∈ O.1 ∧ w (valueImpl O g) ≤ 1 := hg 0
-    refine ⟨mul_mem rEqZero.1 hg0.1, ?_⟩
+    refine ⟨mul_mem argumentInProof_438.1 hg0.1, ?_⟩
     change w (valueImpl O (f * g)) ≤ 1
-    rw [(valueEqC hV O).2.1 _ rEqZero.1 _ hg0.1, map_mul]
-    nlinarith [rEqZero.2, hg0.2, w.nonneg (valueImpl O f), w.nonneg (valueImpl O g)]
+    rw [(valueEqC hV O).2.1 _ argumentInProof_438.1 _ hg0.1, map_mul]
+    nlinarith [argumentInProof_438.2, hg0.2, w.nonneg (valueImpl O f), w.nonneg (valueImpl O g)]
   | succ n ih =>
     rw [Function.iterate_succ_apply, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
     have h1 := ih hf hg.tendstoBound

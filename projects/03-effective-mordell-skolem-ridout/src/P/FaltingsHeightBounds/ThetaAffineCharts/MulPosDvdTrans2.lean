@@ -291,14 +291,14 @@ private theorem isLocalRingEqIdeal_2 {C : Type*} [CommRing C] [Algebra ℂ C] {n
         algebraMap C (Localization.AtPrime p) (x j - algebraMap ℂ C (c j))) := by
   classical
   let pairIdentity : MvPolynomial n ℂ →+* C := (MvPolynomial.aeval x).toRingHom
-  have rEqZero : ∀ j, pairIdentity (X j - MvPolynomial.C (c j)) = x j - algebraMap ℂ C (c j) := by
+  have argumentInProof_438 : ∀ j, pairIdentity (X j - MvPolynomial.C (c j)) = x j - algebraMap ℂ C (c j) := by
     intro j; simp [pairIdentity]
   set J : Ideal (MvPolynomial n ℂ) :=
     Ideal.span (Set.range fun j => (X j - MvPolynomial.C (c j) : MvPolynomial n ℂ)) with hJImpl
   have hJq : J ≤ p.comap pairIdentity := Ideal.span_le.mpr (by
     rintro _ ⟨j, rfl⟩
     change pairIdentity _ ∈ p
-    rw [rEqZero]; exact hxc j)
+    rw [argumentInProof_438]; exact hxc j)
   have realInProof_60 : p.comap pairIdentity = J := by
     refine le_antisymm (fun P hP => ?_) hJq
     have h1 := evalMemIdeal_7 c P
@@ -360,7 +360,7 @@ private theorem isLocalRingEqIdeal_2 {C : Type*} [CommRing C] [Algebra ℂ C] {n
   rw [← hmax, ← IsLocalization.AtPrime.map_eq_maximalIdeal (p.comap pairIdentity) subringInProof_35, Ideal.map_map,
     ← IsScalarTower.algebraMap_eq, realInProof_60, hJImpl, Ideal.map_span, ← Set.range_comp]
   refine congrArg Ideal.span (congrArg Set.range (funext fun j => ?_))
-  simp only [Function.comp_apply, hfSImpl, RingHom.comp_apply, rEqZero]
+  simp only [Function.comp_apply, hfSImpl, RingHom.comp_apply, argumentInProof_438]
   rfl
 
 private theorem isDomainFractionRing_2 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (hτ : SiegelImpl τ)
@@ -423,7 +423,7 @@ private theorem isDomainFractionRing_2 (M : ℕ) (τ : Matrix (Fin g) (Fin g) �
     rw [map_mul, ht0Impl]
     simpa [ev] using mul_ne_zero ha hJImpl
 
-theorem mulPosDvdTrans_5 : MatrixSiegelCondition_91 := by
+theorem mulPosDvdTrans_5 : LocalCoordsGenerateMaximalIdeal := by
   intro ofSymmApply hTr g
   obtain ⟨M₁, hM₁, hD⟩ := ofSymmApply g
   obtain ⟨M₂, hM₂, hT⟩ := hTr g

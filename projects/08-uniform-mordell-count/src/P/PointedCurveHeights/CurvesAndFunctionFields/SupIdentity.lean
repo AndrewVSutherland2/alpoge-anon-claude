@@ -450,14 +450,14 @@ theorem specIdentityIsDiscreteValuation : FilterConditionCondition_3 := by
     rw [hy', map_mul, map_pow, Γ.V.valuation_unit u, one_mul]
   refine ⟨isDiscreteValuationRingComap_4, ⟨Γ.ρ z, ht, specIdentityIsDiscreteValuation.adjoinIntegralClosure Γ hcVImpl hC hw het hloc z hz⟩, fun f => ?_,
     specIdentityIsDiscreteValuation.algebraMapIff_49 Γ hC, fun c' hc' hByIdentity_308 => ?_⟩
-  · by_cases rEqZero : f = 0
-    · exact ⟨0, by simp [rEqZero]⟩
+  · by_cases argumentInProof_438 : f = 0
+    · exact ⟨0, by simp [argumentInProof_438]⟩
     rcases Γ.V.mem_or_inv_mem f with h | h
-    · obtain ⟨n, hn⟩ := hpowImpl ⟨f, h⟩ fun h0 => rEqZero (congrArg Subtype.val h0)
+    · obtain ⟨n, hn⟩ := hpowImpl ⟨f, h⟩ fun h0 => argumentInProof_438 (congrArg Subtype.val h0)
       refine ⟨algebraMap M.O M.F π ^ n, ?_⟩
       rw [map_pow, ← IsScalarTower.algebraMap_apply, map_pow]
       exact hn
-    · obtain ⟨n, hn⟩ := hpowImpl ⟨f⁻¹, h⟩ fun h0 => rEqZero (inv_eq_zero.1 (congrArg Subtype.val h0))
+    · obtain ⟨n, hn⟩ := hpowImpl ⟨f⁻¹, h⟩ fun h0 => argumentInProof_438 (inv_eq_zero.1 (congrArg Subtype.val h0))
       refine ⟨(algebraMap M.O M.F π ^ n)⁻¹, ?_⟩
       rw [map_inv₀, map_pow, ← IsScalarTower.algebraMap_apply, map_inv₀, map_pow, ← inv_inv f,
         map_inv₀ Γ.V.valuation f⁻¹]

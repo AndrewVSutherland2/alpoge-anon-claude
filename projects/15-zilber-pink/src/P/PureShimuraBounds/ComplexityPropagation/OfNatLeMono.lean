@@ -13,13 +13,13 @@ variable {F G : Sc} {R R' k n : ℕ} {σ τ υ ι K K' : Type} {L : LieLattice n
 
 theorem monotoneSubmoduleCompletion (g : submoduleCompletion F) (R : ℕ) (h : k ≤ 9 := by omega) : A k R ≤ F R := (monotoneInProof_5 h R).trans (g.le R)
 theorem le1Impl (g : submoduleCompletion F) (R : ℕ) : R ≤ F R := monotoneSubmoduleCompletion g R (k := 0)
-theorem factorialBoundIdentity (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) : ContainsSpecialLinearImpl (F R) := b.trans (le1Impl g R)
-theorem submoduleCompletionMonotoneIterate (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b h).trans (monotoneSubmoduleCompletion g R)
+theorem factorialBoundIdentity (g : submoduleCompletion F) (b : IsLarge R) : IsLarge (F R) := b.trans (le1Impl g R)
+theorem submoduleCompletionMonotoneIterate (g : submoduleCompletion F) (b : IsLarge R) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b h).trans (monotoneSubmoduleCompletion g R)
 theorem up (g : submoduleCompletion F) (R j k : ℕ) (h : j ≤ k := by omega) : F^[j] R ≤ F^[k] R := Function.monotone_iterate_of_id_le (le1Impl g) h R
-theorem containsSpecialLinear_2 (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (k : ℕ) : ContainsSpecialLinearImpl (F^[k] R) := b.trans (up g R 0 k)
+theorem containsSpecialLinear_2 (g : submoduleCompletion F) (b : IsLarge R) (k : ℕ) : IsLarge (F^[k] R) := b.trans (up g R 0 k)
 theorem WithTopCondition.valuationBound_10 (h : WithTopCondition F G) (R k : ℕ) (l : k ≤ 99 := by omega) : F^[k] R ≤ G R := (up h.1 R k 99).trans (h.2 R)
 theorem WithTopCondition.valuationBoundContainsSpecialLe (h : WithTopCondition F G) (R : ℕ) : A 9 R ≤ G R := (h.1.le R).trans (h.valuationBound_10 R 1)
-theorem b2Impl (b : ContainsSpecialLinearImpl R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
+theorem b2Impl (b : IsLarge R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
 
 section
 variable (l : R ≤ R')
@@ -64,13 +64,13 @@ theorem algebraMapIff_2 (f : K →+* K') (h : IsAlgebraicSubringCondition R x) :
   (Polynomial.aeval_algHom_apply f.toIntAlgHom x P).trans ((congrArg _ p.2.2.2).trans (map_zero _))⟩
 theorem memLiftsLiftsIffCoeffLifts (f : K →+* K') (i : Function.Injective f) (h : IsAlgebraicSubringCondition R (f x)) : IsAlgebraicSubringCondition R x := h.imp fun P p => ⟨p.1, p.2.1, p.2.2.1,
   i (((Polynomial.aeval_algHom_apply f.toIntAlgHom x P).symm.trans p.2.2.2).trans (map_zero f).symm)⟩
-theorem filterIff_2 (b : ContainsSpecialLinearImpl R) : IsAlgebraicSubringCondition R (1 : K) := Int.cast_one (R := K) ▸ subringInProof_14 (Int.ofNat_le.2 (b2Impl b (k := 1))) (b2Impl b)
+theorem filterIff_2 (b : IsLarge R) : IsAlgebraicSubringCondition R (1 : K) := Int.cast_one (R := K) ▸ subringInProof_14 (Int.ofNat_le.2 (b2Impl b (k := 1))) (b2Impl b)
 theorem rBound_9 {c : ℤ} (h : IsAlgebraicSubringCondition R c) : |c| ≤ R := by
   simpa using ((denIsIntegral R c (algebraMapIff_2 (Int.castRingHom ℂ) h)).2.2.2.2.2.2 c (by simp)).2
-theorem submoduleSingle [DecidableEq σ] (b : ContainsSpecialLinearImpl R) (i : σ) : submoduleInProof_32 R (Pi.single i 1 : σ → K) := fun j => by
+theorem submoduleSingle [DecidableEq σ] (b : IsLarge R) (i : σ) : submoduleInProof_32 R (Pi.single i 1 : σ → K) := fun j => by
   rw [Pi.single_apply]; split_ifs; exacts [filterIff_2 b, subringCard (b2Impl b)]
 theorem subringInProof_5.map (f : K →+* K') {M : Matrix σ τ K} (h : subringInProof_5 R M) : subringInProof_5 R (M.map f) := fun i j => algebraMapIff_2 f (h i j)
-variable (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R)
+variable (g : submoduleCompletion F) (b : IsLarge R)
 include g b
 theorem subringMonoSubringCard_2 (h : IsAlgebraicSubringCondition R x) (h' : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (F R) (x + y) := subringMono (subringCard_3 h h' (b2Impl b)) (submoduleCompletionMonotoneIterate g b)
 theorem subringMonoSubringCard (h : IsAlgebraicSubringCondition R x) (h' : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (F R) (x * y) := subringMono (subringCard_2 h h' (b2Impl b)) (submoduleCompletionMonotoneIterate g b)
@@ -99,7 +99,7 @@ theorem submoduleDet [Fintype τ] [DecidableEq τ] (c : Fintype.card τ ≤ R) {
     exact ((Nat.factorial_le c).trans (isUnitFactorial R)).trans (powBoundInProof_27 (k := 1) (by omega) R)
   · rw [Int.isUnit_iff_abs_eq.1 (Units.isUnit _)]
     exact Int.ofNat_le.2 ((b2Impl b (k := 1)).trans (xLePow_2 4 R))
-theorem powBoundInProof_527 (h : k ≤ R) : 3 ^ k ≤ F R := (derivIdealSheafIterate_pow_le ((b2Impl b).trans (Nat.le_add_right _ _)) (h.trans (Nat.le_add_right _ _))).trans (submoduleCompletionMonotoneIterate g b (k := 1))
+theorem powBoundInProof_527 (h : k ≤ R) : 3 ^ k ≤ F R := (pow_le_of_le_add_two ((b2Impl b).trans (Nat.le_add_right _ _)) (h.trans (Nat.le_add_right _ _))).trans (submoduleCompletionMonotoneIterate g b (k := 1))
 theorem addBound_37 (h : k ≤ R) (h' : n ≤ R) : k + n ≤ F R := le_trans (show _ ≤ finrankEqSubmodule R by nlinarith [idealLeValuationBound R]) (submoduleCompletionMonotoneIterate g b (k := 1))
 omit b
 theorem subringInProof_73 (s : submoduleInProof_25 R L) {v : MatrixMvPolynomialCondition n K} (h : submoduleInProof_32 R v) : subringInProof_5 (F R) (ad L K v) := fun i j => by
@@ -107,11 +107,11 @@ theorem subringInProof_73 (s : submoduleInProof_25 R L) {v : MatrixMvPolynomialC
   exact sumMemMul g s.1 ((card_fin n).trans_le s.2.1) h fun a => subringInProof_14 (s.2.2 a i j) (b2Impl s.1)
 theorem submoduleInProof_215 (s : submoduleInProof_25 R L) {v w : MatrixMvPolynomialCondition n K} (h : submoduleInProof_32 R v) (h' : submoduleInProof_32 R w) : submoduleInProof_32 (F (F R)) (ad L K v *ᵥ w) :=
   submoduleInProof_157 g (factorialBoundIdentity g s.1) (((Fintype.card_fin n).trans_le s.2.1).trans (le1Impl g R)) (subringInProof_73 g s h) (h'.mono (le1Impl g R))
-theorem subringInProof_94 (s : submoduleInProof_25 R L) : subringInProof_5 (F^[3] R) (isKillingDistinct L K) := fun i j => by
+theorem subringInProof_94 (s : submoduleInProof_25 R L) : subringInProof_5 (F^[3] R) (killingMatrix L K) := fun i j => by
   have c := fun k => ((Fintype.card_fin n).trans_le s.2.1).trans (up g R 0 k)
   have := PureShimura.L.traceIdentity (L := L) (R := K) (Pi.single i 1) (Pi.single j 1)
   rw [single_one_dotProduct, mulVec_single_one] at this
-  exact (show isKillingDistinct L K i j = _ from this) ▸ sumMembership_12 g (containsSpecialLinear_2 g s.1 2) (c 2) fun a _ =>
+  exact (show killingMatrix L K i j = _ from this) ▸ sumMembership_12 g (containsSpecialLinear_2 g s.1 2) (c 2) fun a _ =>
     mulMemNonunits g (factorialBoundIdentity g s.1) (c 1) (subringInProof_73 g s (submoduleSingle s.1 i)) (subringInProof_73 g s (submoduleSingle s.1 j)) a a
 end
 theorem linearMapRange_3 {m : ℕ} {φ : Matrix (Fin n) (Fin m) ℚ} (h : subalgebraInProof_3 R φ) : SubringCoeffCondition R (LinearMap.range φ.mulVecLin) :=

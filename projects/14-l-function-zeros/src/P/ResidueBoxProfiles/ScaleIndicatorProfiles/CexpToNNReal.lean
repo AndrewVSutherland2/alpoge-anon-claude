@@ -8,31 +8,31 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
-open ArtinLSeries.CutOutInWeightImpl
+open ArtinLSeries.ProductFamilyEstimates
 
-theorem mulBoundInProof_343 (β : ℝ) (r : ℕ) : 60 * (r : ℝ) / β ≤ artinLSeriesCutOutInWeight β r := by
-  unfold artinLSeriesCutOutInWeight
+theorem mulBoundInProof_343 (β : ℝ) (r : ℕ) : 60 * (r : ℝ) / β ≤ stepCount β r := by
+  unfold stepCount
   exact Nat.le_ceil _
 
-theorem mulBoundInProof_358 {β : ℝ} (hβ : 0 < β) (r : ℕ) : 6 * (r : ℝ) ≤ β * artinLSeriesCutOutInWeight β r := by
+theorem mulBoundInProof_358 {β : ℝ} (hβ : 0 < β) (r : ℕ) : 6 * (r : ℝ) ≤ β * stepCount β r := by
   have h1 := (div_le_iff₀ hβ).1 (mulBoundInProof_343 β r)
   have h0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   nlinarith
 
 theorem maxLeMul_6 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hβ : 0 < β) (hβ' : β ≤ 1 / 20) {b : ℝ}
-    (hb1 : b ≤ 1) (l : ℕ) {μ : ℝ} (hμ : artinLSeriesCutOutInWeight_3 h * (1 + β) ≤ μ ∨ μ ≤ artinLSeriesCutOutInWeight_3 h * (1 - β / 2)) :
-    3 * artinLSeriesCutOutInWeight_3 h * ((r : ℝ) * b + artinLSeriesCutOutInWeight β r * b / 2) +
-        max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) ≤
-      (2 - β / 2) * artinLSeriesCutOutInWeight β r * artinLSeriesCutOutInWeight_3 h := by
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
+    (hb1 : b ≤ 1) (l : ℕ) {μ : ℝ} (hμ : centerScale h * (1 + β) ≤ μ ∨ μ ≤ centerScale h * (1 - β / 2)) :
+    3 * centerScale h * ((r : ℝ) * b + stepCount β r * b / 2) +
+        max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l) ≤
+      (2 - β / 2) * stepCount β r * centerScale h := by
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
   have hrrImpl := mulBoundInProof_358 hβ r
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-  have hValueNonneg_55 : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
-  set a := artinLSeriesCutOutInWeight_3 h
-  set r' := (artinLSeriesCutOutInWeight β r : ℝ)
+  have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  set a := centerScale h
+  set r' := (stepCount β r : ℝ)
   set T := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ)
   have hT0Impl : 0 ≤ T := le_max_left _ _
   have hSubmoduleLeH : T * (r' / 2 - l) ≤ T * (r' / 2) := by nlinarith
@@ -73,26 +73,26 @@ theorem maxLeMul_6 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hβ : 0 < β) (hβ' : β
       nlinarith
 
 theorem mulLeCexp_3 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hβ : 0 < β) (hβ' : β ≤ 1 / 20) (hr : 1 ≤ r) {b : ℝ}
-    (hb1 : b ≤ 1) (l : ℕ) {μ : ℝ} (hμ : artinLSeriesCutOutInWeight_3 h * (1 + β) ≤ μ ∨ μ ≤ artinLSeriesCutOutInWeight_3 h * (1 - β / 2)) :
+    (hb1 : b ≤ 1) (l : ℕ) {μ : ℝ} (hμ : centerScale h * (1 + β) ≤ μ ∨ μ ≤ centerScale h * (1 - β / 2)) :
     maxMin_4 h β r b (r * b) l μ ≤ cexpInProof_2 β r := by
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
+  have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
-  have hDominantModulusEqLtOfLeOfNe : 0 < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    rw [hρ]; have : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+  have hDominantModulusEqLtOfLeOfNe : 0 < (interpDenominator β r : ℝ) := by
+    rw [hρ]; have : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     linarith
   have hN := maxLeMul_6 (r := r) hh hβ hβ' hb1 l hμ
   unfold maxMin_4 cexpInProof_2
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have : (3 * artinLSeriesCutOutInWeight_3 h * ((r : ℝ) * b + artinLSeriesCutOutInWeight β r * b / 2) +
-        max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l)) * (3 * artinLSeriesCutOutInWeight_2 β r) ≤
-      (2 - β / 2) * artinLSeriesCutOutInWeight β r * artinLSeriesCutOutInWeight_3 h * (3 * artinLSeriesCutOutInWeight_2 β r) := by nlinarith
+  have : (3 * centerScale h * ((r : ℝ) * b + stepCount β r * b / 2) +
+        max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l)) * (3 * interpDenominator β r) ≤
+      (2 - β / 2) * stepCount β r * centerScale h * (3 * interpDenominator β r) := by nlinarith
   linarith
 
 theorem expConditionBound {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hβ' : β ≤ 1 / 20) {k : ℤ} (hI : ExpCondition_10 h η β k) :
     RampProfiles.ExpCondition_12 η β k ∧ 0 ≤ k ∧ k < logInProof_13 η := by
   obtain ⟨h1, h2⟩ := hI
-  unfold artinLSeriesCutOutInWeight_3 at h1 h2
+  unfold centerScale at h1 h2
   unfold measureUnitAddTorus at h2
   have e1 : 7 / 5 * (1 - β) ≤ Real.exp (k * η) := by
     by_contra hc
@@ -119,11 +119,11 @@ theorem expConditionBound {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hβ' : β
 
 theorem addLeMul_58 {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hLe_63 : η ≤ β / 100) (hβ' : β ≤ 1 / 20)
     {k : ℤ} (hI : ¬ ExpCondition_10 h η β k) :
-    artinLSeriesCutOutInWeight_3 h * (1 + β) ≤ measureUnitAddTorus h η k ∨ measureUnitAddTorus h η k ≤ artinLSeriesCutOutInWeight_3 h * (1 - β / 2) := by
+    centerScale h * (1 + β) ≤ measureUnitAddTorus h η k ∨ measureUnitAddTorus h η k ≤ centerScale h * (1 - β / 2) := by
   unfold ExpCondition_10 at hI
   rcases not_and_or.1 hI with h1 | h1
   · right
-    have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
+    have ha : 0 < centerScale h := by unfold centerScale; positivity
     have hexpImpl : Real.exp η ≤ 1 + β / 50 := by
       have := Real.abs_exp_sub_one_le (x := η) (by rw [abs_of_pos hη]; linarith)
       rw [abs_of_pos hη] at this
@@ -133,8 +133,8 @@ theorem addLeMul_58 {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hLe_63 : η ≤
       rw [mul_assoc, ← Real.exp_add]
       ring_nf
     rw [hsplit]
-    have h2 : h * Real.exp (k * η) ≤ artinLSeriesCutOutInWeight_3 h * (1 - β) := (not_le.1 h1).le
-    have h3 : h * Real.exp (k * η) * Real.exp η ≤ artinLSeriesCutOutInWeight_3 h * (1 - β) * (1 + β / 50) :=
+    have h2 : h * Real.exp (k * η) ≤ centerScale h * (1 - β) := (not_le.1 h1).le
+    have h3 : h * Real.exp (k * η) * Real.exp η ≤ centerScale h * (1 - β) * (1 + β / 50) :=
       mul_le_mul h2 hexpImpl (Real.exp_pos η).le (by nlinarith)
     have h4 : (1 - β) * (1 + β / 50) ≤ 1 - β / 2 := by nlinarith
     have h5 := mul_le_mul_of_nonneg_left h4 ha.le
@@ -145,7 +145,7 @@ theorem addLeMul_58 {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hLe_63 : η ≤
 theorem cexpNonneg_2 (β : ℝ) (hβ' : β ≤ 1 / 20) (r : ℕ) : 0 ≤ cexpInProof_2 β r := by
   unfold cexpInProof_2
   apply div_nonneg
-  · have : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+  · have : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     nlinarith
   · positivity
 
@@ -179,9 +179,9 @@ theorem cexpToNNReal_3 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh : 
   simp only [matrixInProof_145, PpImpl, matrixInProof_201, matrixInProof_167, idealInProof_3]
   split_ifs with hI hW hj
   · obtain ⟨-, hk0Impl, hk1Impl⟩ := expConditionBound hh hη hβ' hI
-    have hom : RampProfiles.logbPrimeSmul r η k₀ x.1.2 j k = RampProfiles.subringIdentity r x.1.2 j k := by
+    have hom : RampProfiles.rampMatrix r η k₀ x.1.2 j k = RampProfiles.subringIdentity r x.1.2 j k := by
       have hk1' : k < ⌈Real.log 2 / η⌉ := hk1Impl
-      unfold RampProfiles.logbPrimeSmul
+      unfold RampProfiles.rampMatrix
       simp [hk0Impl, hk1']
     rw [hom, toNNRealIdentity_31 (cexpNonneg_2 β hβ' r)]
     simp [RampProfiles.subringIdentity]
@@ -190,9 +190,9 @@ theorem cexpToNNReal_3 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh : 
     apply Real.toNNReal_le_toNNReal
     unfold cexpInProof_2
     apply div_le_div_of_nonneg_right _ (by positivity)
-    have : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+    have : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     nlinarith [mul_nonneg hβ.le this]
   · exact zero_tsub _
   · exact zero_tsub _
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

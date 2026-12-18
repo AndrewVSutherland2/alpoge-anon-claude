@@ -27,19 +27,19 @@ theorem IsAlgebraicCondition_2.aevalMemSubmodule {N : ℕ} {α : FlipCondition D
   exact ⟨⟨this, matrixIdentity_14 h.hom⟩, h.hom.2⟩
 theorem imLmEqReLm {n m : ℕ} {V : CoeffConstantZeroCondition n} {a : Fin m → MatrixMvPolynomialCondition n ℤ} {E : ℝ} (E1Impl : 1 ≤ E) (aevalEqZero : m ≤ n) (b : ∀ l i, |(a l i : ℝ)| ≤ E)
     (li : LinearIndependent ℚ fun l => zeroLocusGt (a l)) (sp : V ≤ Submodule.span ℚ (Set.range fun l => zeroLocusGt (a l))) {μ : Fin m → ℕ}
-    (valueNeZero_2 : ∀ l, 0 < μ l) {ξ : MatrixMvPolynomialCondition n ℂ} (h : ξ ∈ integralBound V) : ∃ w : Fin m → ℂ, (∑ l, (w l * μ l) • fun i => (a l i : ℂ)) = ξ ∧
+    (argumentInProof_443 : ∀ l, 0 < μ l) {ξ : MatrixMvPolynomialCondition n ℂ} (h : ξ ∈ integralBound V) : ∃ w : Fin m → ℂ, (∑ l, (w l * μ l) • fun i => (a l i : ℂ)) = ξ ∧
       ‖w‖ ≤ n * (n.factorial * E ^ n) * ‖ξ‖ := by
   have le : integralBound V ≤ Submodule.span ℂ (Set.range fun l i => (a l i : ℂ)) := Submodule.span_le.2 (by
     rintro _ ⟨x, hx, rfl⟩
     obtain ⟨r, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℚ).1 (sp hx)
     exact (Submodule.mem_span_range_iff_exists_fun ℂ).2 ⟨fun l => r l, funext fun i => by simp [comapIdentity, isAdicCompleteIdeal, zeroLocusGt, Finset.sum_apply]⟩)
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 (le h)
-  refine ⟨fun l => c l / μ l, Finset.sum_congr rfl fun l _ => by rw [div_mul_cancel₀ _ (Nat.cast_ne_zero.2 (valueNeZero_2 l).ne')],
+  refine ⟨fun l => c l / μ l, Finset.sum_congr rfl fun l _ => by rw [div_mul_cancel₀ _ (Nat.cast_ne_zero.2 (argumentInProof_443 l).ne')],
     le_trans ((pi_norm_le_iff_of_nonneg (norm_nonneg c)).2 fun l => ?_) ((normLeFactorial_3 a E1Impl b li c).trans (mul_le_mul_of_nonneg_right
       (mul_le_mul (Nat.cast_le.2 aevalEqZero) (mul_le_mul (Nat.cast_le.2 (Nat.factorial_le aevalEqZero)) (pow_le_pow_right₀ E1Impl aevalEqZero) (by positivity)
         (by positivity)) (by positivity) (by positivity)) (norm_nonneg _)))⟩
   rw [norm_div, Complex.norm_natCast]
-  exact (div_le_self (norm_nonneg _) (Nat.one_le_cast.2 (valueNeZero_2 l))).trans (norm_le_pi_norm c l)
+  exact (div_le_self (norm_nonneg _) (Nat.one_le_cast.2 (argumentInProof_443 l))).trans (norm_le_pi_norm c l)
 
 open Polynomial in
 theorem existsMvPolynomialSingle (c : MatrixIsOpenConvexIsConnectedData D) : ∃ k : ℕ, ∀ (κ : Type) [Fintype κ] (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) V y (E : ℝ) (Y m : ℕ) (a : Fin m → MatrixMvPolynomialCondition D.n ℤ),

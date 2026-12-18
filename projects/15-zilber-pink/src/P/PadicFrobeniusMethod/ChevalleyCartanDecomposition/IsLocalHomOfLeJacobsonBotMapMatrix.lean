@@ -199,8 +199,8 @@ theorem lamGtAdd_3 (reg : IsOfFinAddOrderLinearIndependent) : ForAllDataIsLocalR
         rw [mul_pow, ← map_pow, ← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, inv_pow, z1Impl]; simp)))))
   obtain ⟨d, d1, d2, d3, mulLePow⟩ : ∃ d, d = H.finrankEqSubmodule (fun j => ν j) ζ ∧ d ∈ G H Λ ⊤ ∧ τ.mapMatrix d = d ∧ d ^ e = 1 :=
     ⟨_, rfl, gMembership (Decompositions.subringMembership_5 _ _), by rw [mapMatrixEqUnits, z2Impl], by rw [univIdentitySupIdentityEq, z1Impl, singleIdentity_10]⟩
-  obtain ⟨d', valuationIdentity_8, valueEqZero_18, -⟩ := γ.mulEqOne d2
-  obtain ⟨k, k1Impl, -, k2Impl⟩ := γ.mulEqMapMatrix δ (maximalIdeal O) τ (fun a b => by simpa using add_mem (t2 a) b) (γ.submoduleBound_2 d2).1 valueEqZero_18
+  obtain ⟨d', valuationIdentity_8, argumentInProof_441, -⟩ := γ.mulEqOne d2
+  obtain ⟨k, k1Impl, -, k2Impl⟩ := γ.mulEqMapMatrix δ (maximalIdeal O) τ (fun a b => by simpa using add_mem (t2 a) b) (γ.submoduleBound_2 d2).1 argumentInProof_441
     (fun _ a => submoduleMembership_10 (γ.submoduleBound_2 d2).2 a (Decompositions.addMemMvPolynomialMem Λ)) (mul_mem hg valuationIdentity_8) (fun A _ _ J ρ sj r1 _ addBound zMod_4 y y1Impl p p' p1 p2 => by
       have hAlgebraMapIdentity_133 := γ.map (algebraMap O A)
       have s2 := mapMatrixMemTop (algebraMap O A) γ.two d2

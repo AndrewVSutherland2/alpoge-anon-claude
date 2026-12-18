@@ -91,7 +91,7 @@ theorem subringEqOne {F : ℕ → ℕ} (g : submoduleCompletion F) (grImpl : For
   obtain ⟨c, hc⟩ := (ch D R _ s le_rfl).1
   have intermediateFieldFrame : 65536 ≤ R := s.1
   have l₁ : 2 * R ≤ F R := (up (evalGtIdentity s.1 (j := 0) (coeffEqSupport s.1 (by omega)) le_rfl)).trans (g.le R)
-  have B : ContainsSpecialLinearImpl (F R) := intermediateFieldFrame.trans (by omega)
+  have B : IsLarge (F R) := intermediateFieldFrame.trans (by omega)
   have n : ∀ {j}, F R ≤ A j (F R) := powIdentity_2 le_rfl
   have k : ∀ {j a}, a ≤ 8 → a ≤ A j (F R) := fun h => coeffEqSupport B (by omega)
   have u : A 3 (F R) ^ 3 ≤ A 4 (F R) := finrankEqSubmodule B le_rfl (k (by omega))

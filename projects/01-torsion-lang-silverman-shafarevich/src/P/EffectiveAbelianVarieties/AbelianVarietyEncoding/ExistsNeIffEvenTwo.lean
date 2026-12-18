@@ -26,7 +26,7 @@ theorem SubgroupRingAutCoverCoverData.LinearMatrixCoverCoverData.existsNeIffEven
     {Ω T : Matrix (Fin g) (Fin g) ℂ} (mvPowerSeriesPderiv : subringMvPolynomial Ω) (linear : ∀ a, mapsToIdentity Ω (W a) = T *ᵥ mapsToIdentity Y.cover.Ω a)
     (integral : ∀ a, Y.cover.map a = 0 → ∃ l, W a = weierstrassPIdentity l) {j : ℕ}
     (form : ∀ a b, sym (U a) (U b) + sym (W a) (W b) = 4 ^ j * sym a b) :
-    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ j) (Y.evalDistinctEqComapSubmodule Y' U) G := by
+    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ j) (Y.graph Y' U) G := by
   obtain ⟨β, hβ⟩ := Function.ne_iff.1 (valuationIdentityNeZero mvPowerSeriesPderiv even_two two_ne_zero 0)
   rw [valuationIdentityEqIntermediate mvPowerSeriesPderiv] at hβ
   replace hβ : algebraicIndependentEqZero 1 (mvPolynomialEqAeval β) (intermediateFieldInProof Ω) 0 ≠ 0 := by simpa using hβ

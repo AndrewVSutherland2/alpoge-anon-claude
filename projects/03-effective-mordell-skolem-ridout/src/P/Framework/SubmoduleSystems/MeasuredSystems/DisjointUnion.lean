@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
 @[expose] public section
 
@@ -24,7 +24,7 @@ theorem InrInlCondition_4.disjointUnionImpl {Γ : M.Sub (Unit ⊕ Unit)} {f} (h 
 
 theorem InrInlCondition_4.derivativeEqHahnSeries {Γ : M.Sub (Unit ⊕ Unit)} {f} (h : InrInlCondition_4 Γ f) :
     Γ ⊓ Sub.comap (selImpl R Sum.inl) ⊥ = ⊥ := bot_unique fun x hx => by
-  have left : x (.inl ()) = 0 := congrFun (Sub.comapSubmoduleIff_2.1 hx.2) ()
+  have left : x (.inl ()) = 0 := congrFun (Sub.comapIff_2.1 hx.2) ()
   have right : x (.inr ()) = 0 := by rw [(h x).1 hx.1, left, map_zero]
   funext k
   cases k
@@ -34,7 +34,7 @@ theorem existsLinearMapProj {Γ : M.Sub (Unit ⊕ Unit)} (total : Γ.map (selImp
     (single : Γ ⊓ Sub.comap (selImpl R Sum.inl) ⊥ = ⊥) : ∃ f, InrInlCondition_4 Γ f := by
   let p : Γ.1 →ₗ[R] M.W := LinearMap.proj (Sum.inl ()) ∘ₗ Γ.1.subtype
   have inj : Function.Injective p := (injective_iff_map_eq_zero p).2 fun x hx =>
-    Subtype.ext (single.le ⟨x.2, Sub.comapSubmoduleIff_2.2 (funext fun _ => hx)⟩)
+    Subtype.ext (single.le ⟨x.2, Sub.comapIff_2.2 (funext fun _ => hx)⟩)
   have surj : Function.Surjective p := fun w => by
     have mem : (fun _ => w) ∈ (Γ.map (selImpl R Sum.inl)).1 := total.ge trivial
     obtain ⟨x, hx, e⟩ := Sub.selIff.1 mem
@@ -53,7 +53,7 @@ theorem InrInlCondition_4.eNNRealIdentity {Γ : M.Sub (Unit ⊕ Unit)} {f} (h : 
 def evalEqZero (Γ : M.Sub (Unit ⊕ Unit)) (a b : μ) : M.Sub μ := Γ.comap (selImpl R (Sum.elim (fun _ => a) fun _ => b))
 
 theorem InrInlCondition_4.iffSub_6 {Γ : M.Sub (Unit ⊕ Unit)} {f} (h : InrInlCondition_4 Γ f) {a b : μ} {x} :
-    x ∈ (evalEqZero Γ a b).1 ↔ x b = f (x a) := Sub.comapSubmoduleIff_2.trans (h _)
+    x ∈ (evalEqZero Γ a b).1 ↔ x b = f (x a) := Sub.comapIff_2.trans (h _)
 
 theorem appIdentity_50 (φ : M.Hom N) (Γ : M.Sub (Unit ⊕ Unit)) (a b : μ) :
     φ.app μ (evalEqZero Γ a b) = evalEqZero (φ.app _ Γ) a b := φ.app_comap _ Γ
@@ -114,14 +114,14 @@ variable {G : M.Sub (ι ⊕ κ)} {F : (ι → M.W) →ₗ[R] (κ → M.W)}
 include hG
 
 theorem submoduleSubEq (A : M.Sub ι) : (subInProof_128 G A).1 = A.1.map F := Submodule.ext fun y => Sub.selIff.trans
-  ⟨fun ⟨x, hx, e⟩ => ⟨_, Sub.comapSubmoduleIff_2.1 hx.2, ((hG x).1 hx.1).symm.trans e⟩,
-    fun ⟨x, hx, e⟩ => ⟨Sum.elim x y, ⟨(hG _).2 e.symm, Sub.comapSubmoduleIff_2.2 hx⟩, rfl⟩⟩
+  ⟨fun ⟨x, hx, e⟩ => ⟨_, Sub.comapIff_2.1 hx.2, ((hG x).1 hx.1).symm.trans e⟩,
+    fun ⟨x, hx, e⟩ => ⟨Sum.elim x y, ⟨(hG _).2 e.symm, Sub.comapIff_2.2 hx⟩, rfl⟩⟩
 
 theorem comapIdentity_12 (B : M.Sub κ) : (subInProof_126 G B).1 = B.1.comap F :=
   Submodule.ext fun y => Sub.selIff.trans
     ⟨by rintro ⟨x, hx, rfl⟩
-        exact Submodule.mem_comap.2 (Set.mem_of_eq_of_mem ((hG x).1 hx.1).symm (Sub.comapSubmoduleIff_2.1 hx.2)),
-      fun hy => ⟨Sum.elim y (F y), ⟨(hG _).2 rfl, Sub.comapSubmoduleIff_2.2 hy⟩, rfl⟩⟩
+        exact Submodule.mem_comap.2 (Set.mem_of_eq_of_mem ((hG x).1 hx.1).symm (Sub.comapIff_2.1 hx.2)),
+      fun hy => ⟨Sum.elim y (F y), ⟨(hG _).2 rfl, Sub.comapIff_2.2 hy⟩, rfl⟩⟩
 end
 
 theorem appIdentity_36 (φ : M.Hom N) (G : M.Sub (ι ⊕ κ)) (A : M.Sub ι) :
@@ -168,12 +168,12 @@ theorem recDistinct {A B : M.Sub Unit} (h : IsCompl A B) : ∃ (Γ : M.Sub (Unit
     InrInlCondition_4 Γ e ∧ ∀ w v, v = e w ↔ (fun _ => v) ∈ A.1 ∧ (fun _ => w - v) ∈ B.1 := by
   let Γ : M.Sub (Unit ⊕ Unit) := A.comap (selImpl R Sum.inr) ⊓ B.comap (selImpl R Sum.inl - selImpl R Sum.inr)
   have mem : ∀ x, x ∈ Γ.1 ↔ x ∘ Sum.inr ∈ A.1 ∧ x ∘ Sum.inl - x ∘ Sum.inr ∈ B.1 := fun x =>
-    and_congr Sub.comapSubmoduleIff_2 (by rw [SetLike.mem_coe, Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_8, arithmeticActionIdentity_7, arithmeticActionIdentity_7])
+    and_congr Sub.comapIff_2 (by rw [SetLike.mem_coe, Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_8, arithmeticActionIdentity_7, arithmeticActionIdentity_7])
   have total : Γ.map (selImpl R Sum.inl) = ⊤ := top_unique fun y hy => by
     obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 (h.sup_eq_top.ge hy)
     exact Sub.selIff.2 ⟨Sum.elim (a + b) a, (mem _).2 ⟨ha, by simpa using hb⟩, rfl⟩
   have single : Γ ⊓ Sub.comap (selImpl R Sum.inl) ⊥ = ⊥ := bot_unique fun x hx => by
-    have left : x ∘ Sum.inl = 0 := Sub.comapSubmoduleIff_2.1 hx.2
+    have left : x ∘ Sum.inl = 0 := Sub.comapIff_2.1 hx.2
     obtain ⟨ha, hb⟩ := (mem x).1 hx.1
     have right : x ∘ Sum.inr = 0 := h.inf_eq_bot.le ⟨ha, by simpa [left] using hb⟩
     funext k

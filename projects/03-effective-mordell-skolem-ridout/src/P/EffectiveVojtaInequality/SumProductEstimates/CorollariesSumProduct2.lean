@@ -77,7 +77,7 @@ private lemma logNonneg_86 (hL : MatrixLogCondition) (μ : matrixInProof_18 Ω) 
   have hMulMemAdjoin := InjEqLeAntisymmTheory.unfoldMatrixGt μ X Z Y
   have hn := (hL μ Z (fun ω => (Y ω, X ω)) X hμ).1
   have hZImpl := (hL μ Z Y Y hμ).2.1
-  have differentiableOnEqExp := (hL μ Z Y Y hμ).2.2.1
+  have argumentInProof_397 := (hL μ Z Y Y hμ).2.2.1
   have key : ∀ s : Finset Bool, Real.log (#s : ℝ) ≤ Real.log 2 := by
     intro s
     have hc : (#s : ℝ) ≤ 2 := by
@@ -87,7 +87,7 @@ private lemma logNonneg_86 (hL : MatrixLogCondition) (μ : matrixInProof_18 Ω) 
     rcases (Nat.cast_nonneg (α := ℝ) #s).lt_or_eq with h | h
     · exact Real.log_le_log h hc
     · rw [← h, Real.log_zero]; exact Real.log_nonneg (by norm_num)
-  have hLogIdentity_3 := differentiableOnEqExp.trans (key _)
+  have hLogIdentity_3 := argumentInProof_397.trans (key _)
   have e : μ.suppInProof X Y - μ.suppInProof X (fun ω => (Y ω, Z ω)) =
       μ.suppInProof Z Y - μ.suppInProof Z (fun ω => (Y ω, X ω)) := by linarith
   rw [e]

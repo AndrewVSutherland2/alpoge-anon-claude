@@ -7,7 +7,7 @@ import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCong
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
 import P.Framework.SubmoduleSystems.CAT0Geometry.ProdMkLeftHn
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
@@ -31,11 +31,11 @@ private theorem vIdentity_38 {Γ : Type} [Fintype Γ] (θ : ℝ≥0) {X : MixedS
   obtain ⟨B, hB⟩ := IndepIsDenseTheory.existsIndRangeIdentity hX
   have hFMemIntermediateField : IsFixedByStabilizer X (θ • entropyFiltration w.A.toGaussianGeometry X) := (submoduleMatrixIsClosed X).1.smul θ _ (submoduleMatrix_3 hX.1)
   have hu : IsFixedByStabilizer X (v ⊞₂ θ • entropyFiltration w.A.toGaussianGeometry X) := (submoduleMatrixIsClosed X).1.box _ hvImpl _ hFMemIntermediateField
-  rw [iocIdentity hB hu θ, ← FamElimInrDepNilData.Is.top (W := w.A.toGaussianGeometry) hB]
-  have hopImpl : B.top w.A.toGaussianGeometry ⊞₂ B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry = 0 := FamElimInrDepNilData.topInProof B
-  have hp : IdealIndRenameBindData (B.top w.A.toGaussianGeometry) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) v :=
+  rw [iocIdentity hB hu θ, ← RenamedBlock.Is.top (W := w.A.toGaussianGeometry) hB]
+  have hopImpl : B.top w.A.toGaussianGeometry ⊞₂ B.smulNegCoordinateFiltration w.A.toGaussianGeometry = 0 := RenamedBlock.topInProof B
+  have hp : ConePairingsCancelAt (B.top w.A.toGaussianGeometry) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) v :=
     LevelLift.topInProof_4 (LevelLift.subringInProof_29 hB hvImpl)
-  have h1 := (IdealIndRenameBindData.addIdentity_25 hopImpl hp 0 θ).2
+  have h1 := (ConePairingsCancelAt.addIdentity_25 hopImpl hp 0 θ).2
   rw [zero_add, RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop] at h1
   rw [h1]
   exact DependsOnIndATheory.projEqU (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 hvImpl (fun v _ => le_rfl) (matrixEqPow _).ge

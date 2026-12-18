@@ -1,5 +1,5 @@
 module
-public import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+public import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 public import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition10
 
@@ -10,14 +10,14 @@ open Arithmetic.V.EffectiveForm
 
 namespace ArithmeticVariantsCondition_48
 
-private theorem liftJump_3 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hG' : ∀ b, (jump^[8] G) b ≤ G' b) :
+private theorem liftJump_3 {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hG' : ∀ b, (jump^[8] G) b ≤ G' b) :
     Lift (jump^[3] G) G' := by
   refine ⟨hG.valuationConditionEffectiveForm 3, fun b => ?_⟩
   have h4 : jump^[4] G = jump (jump^[3] G) := Function.iterate_succ_apply' jump 3 G
   calc (jump^[3] G)^[99] b = (jump^[3] G)^[99 ^ 1] b := by rw [pow_one]
     _ ≤ jump (jump^[3] G) b := (hG.valuationConditionEffectiveForm 3).powLeJump (by   norm_num) b
     _ = jump^[4] G b := by rw [h4]
-    _ ≤ jump^[4 + 4] G b := hG.jumpLeRoot 4 4 b
+    _ ≤ jump^[4 + 4] G b := hG.jump_iterate_le_add 4 4 b
     _ ≤ G' b := hG' b
 
 end ArithmeticVariantsCondition_48

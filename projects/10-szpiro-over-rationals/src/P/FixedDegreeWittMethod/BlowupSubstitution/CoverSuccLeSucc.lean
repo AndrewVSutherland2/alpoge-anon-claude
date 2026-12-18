@@ -35,7 +35,7 @@ theorem cardBound_33 (Φ B : Type) [Fintype Φ] [Fintype B] {s b N : ℕ} (hs : 
   exact Nat.mul_le_mul (by omega) hp
 
 theorem liftCondition_9 : LiftCondition_13 submoduleExtInl := by
-  intro zilberPinkHeightsIdentity finrankBound_3 hV d G hKMembership_2 s S 𝓜 X b m J t L _ _ _ ϑ w β τ βi hs hsdImpl hdb hX hsmImpl hJImpl hat ht hw hsum
+  intro argumentInProof_168 finrankBound_3 hV d G hKMembership_2 s S 𝓜 X b m J t L _ _ _ ϑ w β τ βi hs hsdImpl hdb hX hsmImpl hJImpl hat ht hw hsum
   obtain ⟨𝒢, -, hbdImpl, cover⟩ := haveIRange (ArithmeticSubmoduleMatrixCarrier_2 d s S) S s b
   obtain ⟨𝓖, hCover_6, c, hspImpl, hc⟩ := cover X 𝓜 hsmImpl
   have hsbImpl : s ≤ b := hsdImpl.trans hdb

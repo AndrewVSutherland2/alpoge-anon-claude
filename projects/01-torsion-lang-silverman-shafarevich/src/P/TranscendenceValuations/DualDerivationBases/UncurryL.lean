@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ProjectiveEndomorphisms.Uniform
-import P.TranscendenceValuations.MordellLangCurves.RelativeInequalityAt
+import P.TranscendenceValuations.MordellLangCurves.IsGoodPlace
 import P.TranscendenceValuations.FunctionFieldHeights.ValuationIdentity
 set_option autoImplicit false
 
@@ -136,7 +136,7 @@ def InrInlCondition : Prop := ∀ σ (D : TwoFamGenSymData σ), ∃ (A : InrInlC
 def SubIffIsEmptyCondition : Prop := AddSubgroupRowCondition → IsAlgClosedIntermediateField → CardFiniteDimensionalCondition → subIff → InrInlCondition
 def SubfieldAddSubmonoidCondition : Prop := AddSubgroupRowCondition → IntermediateFieldCountableCondition → AffineHeightSubfieldCondition → InrInlCondition → ∀ σ, IsEmpty (TwoFamGenSymData σ)
 
-theorem abcStatementUniform (red : SubmoduleIsHomogeneousCondition) (idealEqLog : PtsTailGtCondition) (subgroupInProof_5 : AddSubgroupRowCondition) (sat : IsAlgClosedIntermediateField) (differentiableOnGtEval : IntermediateFieldCountableCondition) (vEqZero : MatrixIsHomogeneousCondition) (hb : AffineHeightSubfieldCondition) (stepSub : submoduleInProof_109) (loc : IsCompactSpanBoundCondition) (finInProof_2 : CharZeroFamCondition_3)
+theorem exists_preperiodic_encard_le (red : SubmoduleIsHomogeneousCondition) (idealEqLog : PtsTailGtCondition) (subgroupInProof_5 : AddSubgroupRowCondition) (sat : IsAlgClosedIntermediateField) (differentiableOnGtEval : IntermediateFieldCountableCondition) (vEqZero : MatrixIsHomogeneousCondition) (hb : AffineHeightSubfieldCondition) (stepSub : submoduleInProof_109) (loc : IsCompactSpanBoundCondition) (finInProof_2 : CharZeroFamCondition_3)
     (p3Impl : submoduleMatrixBinaryPolynomial) (det : CardFiniteDimensionalCondition) (cr : SubIffIsEmptyCondition) (en : SubfieldAddSubmonoidCondition) : UniformImpl := by_contra fun h => by
   obtain ⟨σ, ⟨D⟩⟩ := red h
   obtain ⟨D, c⟩ := idealEqLog σ D

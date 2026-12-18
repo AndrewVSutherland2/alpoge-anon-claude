@@ -4,38 +4,38 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace ratFuncAlgebraMap_2
 
-theorem aEqB_16 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h1 : logLeNatAbs a = logLeNatAbs b)
-    (h2 : primrecSucc a = primrecSucc b) : a = b := by
+theorem aEqB_16 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h1 : logSize a = logSize b)
+    (h2 : ValuationComplexes.ord a = ValuationComplexes.ord b) : a = b := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨y, rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte,
+  simp only [logSize, ValuationComplexes.ord, WithZero.coe_ne_zero, ↓reduceDIte,
     WithZero.unzero_coe, neg_inj] at h1 h2
   congr 1
   apply Multiplicative.toAdd.injective
   apply ofLex.injective
   exact Prod.ext h1 h2
 
-theorem primrecSuccIdentity {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : primrecSucc (a * b) = primrecSucc a + primrecSucc b := by
+theorem primrecSuccIdentity {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : ValuationComplexes.ord (a * b) = ValuationComplexes.ord a + ValuationComplexes.ord b := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨y, rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
   rw [← WithZero.coe_mul]
-  simp only [primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe,
+  simp only [ValuationComplexes.ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe,
     toAdd_mul]
   change -(ofLex (Multiplicative.toAdd x) + ofLex (Multiplicative.toAdd y)).2 = _
   simp only [Prod.snd_add]
   ring
 
-theorem normRightCongrRight : primrecSucc (1 : Γ) = 0 := by
+theorem normRightCongrRight : ValuationComplexes.ord (1 : Γ) = 0 := by
   have h := primrecSuccIdentity (a := 1) (b := 1) one_ne_zero one_ne_zero
   rw [one_mul] at h
   omega
 
-theorem primrecSuccIdentity_4 {a : Γ} (ha : a ≠ 0) : primrecSucc a⁻¹ = -primrecSucc a := by
+theorem primrecSuccIdentity_4 {a : Γ} (ha : a ≠ 0) : ValuationComplexes.ord a⁻¹ = -ValuationComplexes.ord a := by
   have h := primrecSuccIdentity ha (inv_ne_zero ha)
   rw [mul_inv_cancel₀ ha, normRightCongrRight] at h
   omega
@@ -103,9 +103,9 @@ theorem mulEqSubring (w : Valuation (RatFunc K) Γ) (c0 : K) (g : RatFunc K) :
 
 omit [IsAlgClosed K] in
 theorem powEqMax_3 (w : Valuation (RatFunc K) Γ) (t : RatFunc K) (e : ℤ) (he : e ≠ 0)
-    (ht : primrecSucc (w t) = e) (hd : ∀ g, g ≠ 0 → e ∣ primrecSucc (w g)) (A B : RatFunc K) :
+    (ht : ValuationComplexes.ord (w t) = e) (hd : ∀ g, g ≠ 0 → e ∣ ValuationComplexes.ord (w g)) (A B : RatFunc K) :
     w (A ^ 2 + t * B ^ 2) = max (w A ^ 2) (w t * w B ^ 2) := by
-  have fromBlocksEqCardIdentity : primrecSucc (w 0) = 0 := by simp [primrecSucc]
+  have fromBlocksEqCardIdentity : ValuationComplexes.ord (w 0) = 0 := by simp [ValuationComplexes.ord]
   have ht0Impl : t ≠ 0 := by
     rintro rfl
     exact he (ht.symm.trans fromBlocksEqCardIdentity)
@@ -121,7 +121,7 @@ theorem powEqMax_3 (w : Valuation (RatFunc K) Γ) (t : RatFunc K) (e : ℤ) (he 
   rw [← e1, ← e2]
   apply Valuation.map_add_of_distinct_val
   intro h
-  have h' := congrArg primrecSucc h
+  have h' := congrArg ValuationComplexes.ord h
   rw [e1, e2, pow_two, pow_two, primrecSuccIdentity hA' hA', primrecSuccIdentity ht' (mul_ne_zero hB' hB'),
     primrecSuccIdentity hB' hB', ht] at h'
   obtain ⟨k, hk⟩ := hd A hA
@@ -133,8 +133,8 @@ theorem powEqMax_3 (w : Valuation (RatFunc K) Γ) (t : RatFunc K) (e : ℤ) (he 
   · omega
 
 omit [IsAlgClosed K] in
-theorem algebraMapBound_36 (S : DualNumberInProof 2 K (RatFunc K) D) (hR : S.AlgOfSizeQuotOfSizeCondition) :
-    ∃ s : RatFunc K, S.finsuppStrictBound s ≤ 1 ∧ ∀ c : K, 1 ≤ S.finsuppStrictBound (s - algebraMap K (RatFunc K) c) := by
+theorem algebraMapBound_36 (S : DirectionalSystem 2 K (RatFunc K) D) (hR : S.HasGaussApproximation) :
+    ∃ s : RatFunc K, S.baseValuation s ≤ 1 ∧ ∀ c : K, 1 ≤ S.baseValuation (s - algebraMap K (RatFunc K) c) := by
   obtain ⟨s, hs, -⟩ := hR
   refine ⟨s, ?_, fun c => ?_⟩
   · have h := hs X
@@ -152,13 +152,13 @@ theorem algebraMapBound_36 (S : DualNumberInProof 2 K (RatFunc K) D) (hR : S.Alg
     refine le_trans ?_ (Finset.le_sup h1)
     simp [coeff_X]
 
-theorem existsMatrixIsUnit (S : DualNumberInProof 2 K (RatFunc K) D) (hR : S.AlgOfSizeQuotOfSizeCondition) :
-    ∃ a : K, ∀ c : K, S.finsuppStrictBound (RatFunc.X - algebraMap K (RatFunc K) a) ≤
-      S.finsuppStrictBound (RatFunc.X - algebraMap K (RatFunc K) c) := by
+theorem existsMatrixIsUnit (S : DirectionalSystem 2 K (RatFunc K) D) (hR : S.HasGaussApproximation) :
+    ∃ a : K, ∀ c : K, S.baseValuation (RatFunc.X - algebraMap K (RatFunc K) a) ≤
+      S.baseValuation (RatFunc.X - algebraMap K (RatFunc K) c) := by
   obtain ⟨s, hs1, hscImpl⟩ := algebraMapBound_36 S hR
   by_contra hNeInProof
   push Not at hNeInProof
-  set w := S.finsuppStrictBound
+  set w := S.baseValuation
   have hA : ∀ g : RatFunc K, g ≠ 0 → ∃ c : K, w (g - algebraMap K (RatFunc K) c) < w g := by
     refine hmMulNeZeroNe _ ?_ ?_ ?_ ?_
     · intro c hc
@@ -287,32 +287,32 @@ theorem powEqMax_6 (w : Valuation (RatFunc K) Γ) (h2 : w 2 < 1) (t : RatFunc K)
     · exact absurd h (not_le.mpr hlt)
   · rw [Valuation.map_add_of_distinct_val w (by rwa [e1, e2]), e1, e2]
 
-theorem existsMaxCondition (S : DualNumberInProof 2 K (RatFunc K) D) (hR : S.AlgOfSizeQuotOfSizeCondition) (d : S.Dir) :
+theorem existsMaxCondition (S : DirectionalSystem 2 K (RatFunc K) D) (hR : S.HasGaussApproximation) (d : S.Dir) :
     ∃ t, MaxCondition_4 (S.w d) t := by
   obtain ⟨s, hs1, hscImpl⟩ := algebraMapBound_36 S hR
   set w := S.w d
-  have fromBlocksEqCardIdentity : primrecSucc (w 0) = 0 := by simp [primrecSucc]
-  obtain ⟨c0, hc0⟩ : ∃ c0 : K, primrecSucc (w (RatFunc.X - algebraMap K (RatFunc K) c0)) ≠ 0 := by
+  have fromBlocksEqCardIdentity : ValuationComplexes.ord (w 0) = 0 := by simp [ValuationComplexes.ord]
+  obtain ⟨c0, hc0⟩ : ∃ c0 : K, ValuationComplexes.ord (w (RatFunc.X - algebraMap K (RatFunc K) c0)) ≠ 0 := by
     by_contra hNeInProof
     push Not at hNeInProof
-    have hz : ∀ g, g ≠ 0 → primrecSucc (w g) = 0 := by
+    have hz : ∀ g, g ≠ 0 → ValuationComplexes.ord (w g) = 0 := by
       refine hmMulNeZeroNe _ (fun c _ => S.const d c) hNeInProof ?_ ?_
       · intro g h hg hh e1 e2
         rw [map_mul, primrecSuccIdentity ((Valuation.ne_zero_iff w).mpr hg) ((Valuation.ne_zero_iff w).mpr hh),
           e1, e2, add_zero]
       · intro g hg e1
         rw [map_inv₀, primrecSuccIdentity_4 ((Valuation.ne_zero_iff w).mpr hg), e1, neg_zero]
-    have hw : ∀ g, w g = S.finsuppStrictBound g := by
+    have hw : ∀ g, w g = S.baseValuation g := by
       intro g
       by_cases hg : g = 0
       · simp [hg]
       exact aEqB_16 ((Valuation.ne_zero_iff w).mpr hg) ((Valuation.ne_zero_iff _).mpr hg)
-        (S.size d g) (by rw [hz g hg, S.hPrimrecSuccEqZero g])
+        (S.size d g) (by rw [hz g hg, S.ord_baseValuation_eq_zero g])
     obtain ⟨c, hc⟩ := S.value d s (by rw [hw]; exact hs1)
     rw [hw] at hc
     exact absurd (hscImpl c) (not_le.mpr hc)
-  set e := primrecSucc (w (RatFunc.X - algebraMap K (RatFunc K) c0)) with he
-  have hlinImpl : ∀ c : K, e ∣ primrecSucc (w (RatFunc.X - algebraMap K (RatFunc K) c)) := by
+  set e := ValuationComplexes.ord (w (RatFunc.X - algebraMap K (RatFunc K) c0)) with he
+  have hlinImpl : ∀ c : K, e ∣ ValuationComplexes.ord (w (RatFunc.X - algebraMap K (RatFunc K) c)) := by
     intro c
     have hx : RatFunc.X - algebraMap K (RatFunc K) c =
         (RatFunc.X - algebraMap K (RatFunc K) c0) + algebraMap K (RatFunc K) (c0 - c) := by
@@ -329,7 +329,7 @@ theorem existsMaxCondition (S : DualNumberInProof 2 K (RatFunc K) D) (hR : S.Alg
     · rw [h]
     · rw [h, S.const d]
       exact dvd_zero _
-  have hdvd : ∀ g, g ≠ 0 → e ∣ primrecSucc (w g) := by
+  have hdvd : ∀ g, g ≠ 0 → e ∣ ValuationComplexes.ord (w g) := by
     refine hmMulNeZeroNe _ (fun c _ => by rw [S.const d c]; exact dvd_zero _) hlinImpl ?_ ?_
     · intro g h hg hh e1 e2
       rw [map_mul, primrecSuccIdentity ((Valuation.ne_zero_iff w).mpr hg) ((Valuation.ne_zero_iff w).mpr hh)]
@@ -352,10 +352,10 @@ theorem ratFuncAlgebraMap_2 : IsAlgClosedCharZeroCondition_23 := by
   obtain ⟨a, ha⟩ := ratFuncAlgebraMap_2.existsMatrixIsUnit S hR
   have hDt : D (RatFunc.X - algebraMap K (RatFunc K) a) = 1 := by
     rw [map_sub, D.map_algebraMap, hD, sub_zero]
-  have hb := ratFuncAlgebraMap_2.ratFuncBound S.finsuppStrictBound hD a ha
-  have h2 : S.finsuppStrictBound 2 < 1 := by simpa using S.small
+  have hb := ratFuncAlgebraMap_2.ratFuncBound S.baseValuation hD a ha
+  have h2 : S.baseValuation 2 < 1 := by simpa using S.small
   refine ⟨RatFunc.X - algebraMap K (RatFunc K) a,
-    ⟨?_, ratFuncAlgebraMap_2.powEqMax_6 S.finsuppStrictBound h2 _ hDt hb, ratFuncAlgebraMap_2.mulEqSubring S.finsuppStrictBound a⟩, fun g => ?_⟩
+    ⟨?_, ratFuncAlgebraMap_2.powEqMax_6 S.baseValuation h2 _ hDt hb, ratFuncAlgebraMap_2.mulEqSubring S.baseValuation a⟩, fun g => ?_⟩
   · intro h
     rw [h, map_zero] at hDt
     exact zero_ne_one hDt

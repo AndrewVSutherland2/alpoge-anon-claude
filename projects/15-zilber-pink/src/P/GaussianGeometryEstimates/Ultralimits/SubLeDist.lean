@@ -1,5 +1,5 @@
 module
-public import P.GaussianGeometryEstimates.Ultralimits.ProjectiveVarietiesRealConditionData
+public import P.GaussianGeometryEstimates.Ultralimits.ShearWitness
 import P.GaussianGeometryEstimates.Ultralimits.PolynomialIdentity
 
 @[expose] public section
@@ -14,7 +14,7 @@ open RadialMetricAction
 namespace IndepCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 theorem distGt (hn : 0 < R.n) :
-    ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties) z (α γ : σ) w (𝔭 : valuationSubringInProof), α ≠ γ →
+    ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → IntVariableSeq) z (α γ : σ) w (𝔭 : valuationSubringInProof), α ≠ γ →
     R.LocMeasureCondition_2 Z z → (∀ᶠ i in (R.U : Filter ℕ), z γ i + 2 * Real.log (R.J i) ≤ z α i) → 𝔭.SubringLamCondition R →
     SubMembershipCondition (fun j => w (α, j)) (fun j => w (γ, j)) →
     (∃ lowOnePoint, R.MeasureUniformOnCondition (𝔭.natDegreeIdentity (Z α) (Z γ)) lowOnePoint) →
@@ -34,11 +34,11 @@ theorem distGt (hn : 0 < R.n) :
       / ((k : ℝ) + 1))) atTop (𝓝 0) := by
     simpa [div_eq_mul_inv] using (inv.const_mul (2 * (eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
       eNNRealLeMetric R.n S.κ fun j => w (γ, j)))).sqrt
-  have zilberPinkConjectureEqToL : Tendsto (fun k : ℕ => 𝔭.depth R * ((eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
+  have argumentInProof_167 : Tendsto (fun k : ℕ => 𝔭.depth R * ((eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
       eNNRealLeMetric R.n S.κ fun j => w (γ, j)) / ((k : ℝ) + 1))) atTop (𝓝 0) := by
     simpa [div_eq_mul_inv] using (inv.const_mul (eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
       eNNRealLeMetric R.n S.κ fun j => w (γ, j))).const_mul (𝔭.depth R)
-  obtain ⟨k, hk₁, hk₂⟩ := ((sq.eventually (gt_mem_nhds e2)).and (zilberPinkConjectureEqToL.eventually (gt_mem_nhds
+  obtain ⟨k, hk₁, hk₂⟩ := ((sq.eventually (gt_mem_nhds e2)).and (argumentInProof_167.eventually (gt_mem_nhds
       e2))).exists
   have tendstoGtCoeff : Tendsto (fun a => dist (S.K Z w) (S.inlConditionLeDist a (S.K Z w))) atTop (𝓝 0) := by
     simpa [dist_comm] using (S.tendstoGtAtTop_11 (S.K Z w)).dist (tendsto_const_nhds (x := S.K Z w))

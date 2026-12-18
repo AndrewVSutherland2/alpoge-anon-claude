@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -60,4 +60,4 @@ theorem PairMemDomUpperData.distEqCone_2 (w : PairMemDomUpperData L) {P : Nat.Pr
     dist (w.derivationInProof.lNeCard P n A E) (w.derivationInProof.lNeCard P n B E) ^ 2 = ∑ α, Cone.finrankZMod (P : ℕ) n (A α) (B α) := by
   exact w.derivationInProof.distEqCone_2 hP hA hB hE
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType
+import P.PureShimuraVarieties.HermitianSymmetricDomains.EqOfAdSqEqOfDetNeZero
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership
 import P.PureShimuraVarieties.ShimuraDatumOperations.Coord
 import P.PureShimuraVarieties.LieLattices.BallX
@@ -15,14 +15,14 @@ variable {n : ℕ} {D : Dt} {y y' b v : MatrixMvPolynomialCondition D.n ℝ} {w 
 def ofRealAmToLinearMap (n : ℕ) : MatrixMvPolynomialCondition n ℝ →ₗ[ℝ] MatrixMvPolynomialCondition n ℂ := ofRealAm.toLinearMap.compLeft _
 theorem continuousComapIdentity (x : MatrixMvPolynomialCondition n ℝ) : comapIdentity x = ofRealAmToLinearMap n x := rfl
 theorem comapIdentityIdentity_4 (x z : MatrixMvPolynomialCondition D.n ℝ) : D.ofRealIdentity_2 x *ᵥ comapIdentity z = comapIdentity (ad D.L ℝ x *ᵥ z) := by rw [Dt.ofRealIdentity_2, comapIdentityEqOfRealHom, comapIdentityEqOfReal]
-theorem yMemPts (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+theorem yMemPts (h : y ∈ D.X) : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 theorem connectedComponentInEqPtsEq (h : y ∈ D.X) : hermitianDomain D.L y = D.X := (connectedComponentIn_eq h).symm
-theorem iffMulVecLinApplyMulVecNeg (h : y ∈ pts D.L) : b ∈ D.pp y ↔ PpImpl D.L y b :=
+theorem iffMulVecLinApplyMulVecNeg (h : y ∈ periodPoints D.L) : b ∈ D.pp y ↔ PpImpl D.L y b :=
   ⟨fun ⟨z, e⟩ => e ▸ mulVecMulVecNegMulVec h z, fun p => ⟨-(ad D.L ℝ y *ᵥ b), by rw [mulVecLin_apply, mulVec_neg, iffMatrixAddMulVec.1 p, neg_neg]⟩⟩
 theorem lieIff_2 : b ∈ Lie.pp D.L y ↔ PpImpl D.L y b := by
   rw [iffMatrixAddMulVec, Lie.pp, LinearMap.mem_ker, mulVecLin_apply, add_mulVec, one_mulVec, pow_two, ← mulVec_mulVec, add_eq_zero_iff_neg_eq,
     eq_comm]
-theorem lieIdentity_4 (h : y ∈ pts D.L) : Lie.tailGt D.L y = fromBlocksIdentity D.L y := Set.ext fun b => (and_congr_left' lieIff_2).trans
+theorem lieIdentity_4 (h : y ∈ periodPoints D.L) : Lie.tailGt D.L y = fromBlocksIdentity D.L y := Set.ext fun b => (and_congr_left' lieIff_2).trans
   (and_congr_right fun p => by
     obtain ⟨c⟩ := mulEqOneCommMatrix (matrixPosDef h) (p.sym h)
     refine ⟨fun q => ?_, fun q => ?_⟩
@@ -37,7 +37,7 @@ theorem lieIdentity_4 (h : y ∈ pts D.L) : Lie.tailGt D.L y = fromBlocksIdentit
         aPosInProof (matrixPosDef h) q (by rw [sub_mulVec, k, one_mulVec]; module) d
       have := c.pos (1 - id ^ 2) fun a m => by
         obtain ⟨v, d, k⟩ := c.mulEqDiagonal_2 a m
-        have := mul_pos (l a v k d) (l _ _ (p.mulEqDiagonal_2 h k) fun q => d (by rw [← sumIffAeval h v, q, mulVec_zero]))
+        have := mul_pos (l a v k d) (l _ _ (p.mulEqDiagonal_2 h k) fun q => d (by rw [← mulVec_mulVec_eq_self h v, q, mulVec_zero]))
         change 0 < 1 - a ^ 2
         nlinarith
       rwa [map_sub, map_one, map_pow, c.id] at this)
@@ -58,11 +58,11 @@ theorem lieIdentity_2 (p : PpImpl D.L y b) : D.ofRealIdentity_2 y *ᵥ Lie.xiImp
 theorem continuousInProof_5 (e : D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ) : D.e2 ξ *ᵥ comapIdentity y = comapIdentity y + I • ξ := by
   have : ad D.L ℂ ξ *ᵥ comapIdentity y = I • ξ := by rw [mulVecDotProductEq, show ad D.L ℂ (comapIdentity y) *ᵥ ξ = _ from e, neg_smul, neg_neg]
   rw [Dt.e2, add_mulVec, add_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, this, mulVec_smul, valueEqZero_5, one_mulVec]; simp
-theorem expInProof_50 {Y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ pts D.L) (p : PpImpl D.L y Y) (q : PpImpl D.L y b) (e : ad D.L ℝ Y *ᵥ b = 0) :
+theorem expInProof_50 {Y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ periodPoints D.L) (p : PpImpl D.L y Y) (q : PpImpl D.L y b) (e : ad D.L ℝ Y *ᵥ b = 0) :
     PpImpl D.L (exp (ad D.L ℝ Y) *ᵥ y) b := by
   have k := (p.ex h).2.2.2 b e
   rw [iffMatrixAddMulVec, ← k, ← (p.ex h).1.colIdentity, ← (p.ex h).1.colIdentity, iffMatrixAddMulVec.1 q, mulVec_neg]
-theorem comapIdentityIdentity_16 (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) : D.ofRealIdentity_2 (primrecGtUnpair_2 D.L y b) *ᵥ (comapIdentity (primrecGtUnpair_2 D.L y b) - (comapIdentity y + I • Lie.xiImpl D.L y b)) =
+theorem comapIdentityIdentity_16 (h : y ∈ periodPoints D.L) (m : b ∈ fromBlocksIdentity D.L y) : D.ofRealIdentity_2 (primrecGtUnpair_2 D.L y b) *ᵥ (comapIdentity (primrecGtUnpair_2 D.L y b) - (comapIdentity y + I • Lie.xiImpl D.L y b)) =
     I • (comapIdentity (primrecGtUnpair_2 D.L y b) - (comapIdentity y + I • Lie.xiImpl D.L y b)) := by
   obtain ⟨Y, p, e, k⟩ := expIdentity_27 h m
   have q := comapIdentityIdentity_29 (expInProof_50 h p m.1 k)
@@ -83,14 +83,14 @@ theorem valueEqZero_1047 {Q G G' P : FlipCondition n ℂ} (q : (Q * G').PosDef) 
     (z : (G * P * G' * P) *ᵥ u = 0) : P *ᵥ u = 0 := by_contra fun d => (q.dotProduct_mulVec_pos d).ne' (by
   rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, show Pᴴ * (Q * G') * P = Q * G' * (G * P * G' * P) by
     linear_combination (norm := noncomm_ring) s * G' * P - Q * e * P * G' * P, ← mulVec_mulVec, z, mulVec_zero, dotProduct_zero])
-theorem mulIdentity_150 (h : y ∈ pts D.L) : D.pm y * D.pm y = D.pm y := by
+theorem mulIdentity_150 (h : y ∈ periodPoints D.L) : D.pm y * D.pm y = D.pm y := by
   have a : D.ofRealIdentity_2 y * D.ofRealIdentity_2 y ^ 2 = -D.ofRealIdentity_2 y := (pow_succ' _ 2).symm.trans (comapIdentityIdentity h)
   have a' : D.ofRealIdentity_2 y ^ 2 * D.ofRealIdentity_2 y = -D.ofRealIdentity_2 y := (pow_succ _ 2).symm.trans (comapIdentityIdentity h)
   have a2 : D.ofRealIdentity_2 y ^ 2 * D.ofRealIdentity_2 y ^ 2 = -D.ofRealIdentity_2 y ^ 2 := by linear_combination (norm := noncomm_ring) a' * D.ofRealIdentity_2 y
   simp only [Dt.pm, smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub, a, a', a2]
   rw [← pow_two]
   linear_combination (norm := module) (4 : ℂ)⁻¹ • I_mul_I • D.ofRealIdentity_2 y ^ 2
-theorem detNeZero_11 (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) :
+theorem detNeZero_11 (h : y ∈ periodPoints D.L) (m : b ∈ fromBlocksIdentity D.L y) :
     (D.pm (primrecGtUnpair_2 D.L y b) * D.pm y + (1 - D.pm (primrecGtUnpair_2 D.L y b)) * (1 - D.pm y)).det ≠ 0 := by
   obtain ⟨Y, p, k, -⟩ := expIdentity_27 h m
   have e := congrArg ofRealHom.mapMatrix (expEqOne_4 (ad D.L ℝ Y))
@@ -98,7 +98,7 @@ theorem detNeZero_11 (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) :
   have a : D.ofRealIdentity_2 (primrecGtUnpair_2 D.L y b) = _ := (comapIdentityEqOfRealHom _).trans (congrArg ofRealHom.mapMatrix (k ▸ (p.ex h).1.singleIdentity_3 (expEqOne_4 _) y))
   have s := congrArg ofRealHom.mapMatrix (show (ad D.L ℝ y)ᵀ * matrixInProof_17 D.L y = -(matrixInProof_17 D.L y * ad D.L ℝ y) by
     rw [matrixInProof_17]
-    linear_combination (norm := noncomm_ring) isKillingDistinct D.L ℝ * matrixIdentity_511 h.1 - isKillingDistinct D.L ℝ * matrixIdentity_213 h.1 - mulIdentity_13 (L := D.L) y * matrixInProof_21 D.L y)
+    linear_combination (norm := noncomm_ring) killingMatrix D.L ℝ * matrixIdentity_511 h.1 - killingMatrix D.L ℝ * matrixIdentity_213 h.1 - mulIdentity_13 (L := D.L) y * matrixInProof_21 D.L y)
   have t : ofRealHom.mapMatrix (ad D.L ℝ y) = D.ofRealIdentity_2 y := (comapIdentityEqOfRealHom y).symm
   have t' : ofRealHom.mapMatrix (ad D.L ℝ y)ᵀ = (D.ofRealIdentity_2 y)ᴴ := by rw [← t]; ext i j; simp
   simp only [map_mul, map_one, map_neg, t, t'] at e q a s
@@ -128,7 +128,7 @@ theorem detNeZero_11 (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) :
     rwa [mul_sub G, sub_mul, mul_one, e])
   rw [sub_mulVec, z1Impl, one_mulVec, sub_zero] at z2Impl
   exact d z2Impl
-theorem lieIdentity (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) : D.co y (primrecGtUnpair_2 D.L y b) = Lie.xiImpl D.L y b := by
+theorem lieIdentity (h : y ∈ periodPoints D.L) (m : b ∈ fromBlocksIdentity D.L y) : D.co y (primrecGtUnpair_2 D.L y b) = Lie.xiImpl D.L y b := by
   have a := (continuousInProof_10 (comapIdentityIdentity_16 h m)).1
   have c := (addIdentity_175 (D := D) (y := primrecGtUnpair_2 D.L y b) ((valueEqZero_5 _).trans (zero_smul ℂ _).symm)).1
   have x := wIdentity_4 (lieIdentity_2 m.1)
@@ -137,7 +137,7 @@ theorem lieIdentity (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) : D
   rw [mulVec_sub, mulVec_add, mulVec_smul, c] at a
   rw [add_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, sub_mulVec 1 (D.pm y), x, one_mulVec, sub_self, mulVec_zero]
   linear_combination (norm := module) -I • a - I_mul_I • D.pm (primrecGtUnpair_2 D.L y b) *ᵥ Lie.xiImpl D.L y b
-theorem xMembership_20 (h : y ∈ pts D.L) (m : b ∈ fromBlocksIdentity D.L y) : {x | PpImpl D.L y x → x ∈ fromBlocksIdentity D.L y} ∈ 𝓝 b := by
+theorem xMembership_20 (h : y ∈ periodPoints D.L) (m : b ∈ fromBlocksIdentity D.L y) : {x | PpImpl D.L y x → x ∈ fromBlocksIdentity D.L y} ∈ 𝓝 b := by
   refine Filter.mem_of_superset ((isCompact_sphere (0 : MatrixMvPolynomialCondition D.n ℝ) 1).eventually_forall_of_forall_eventually
     (P := fun x v => 0 < v ⬝ᵥ (matrixInProof_17 D.L y * (1 - ad D.L ℝ x)) *ᵥ v) fun v s => (isOpen_lt continuous_const (by fun_prop)).mem_nhds
       (m.2.dotProduct_mulVec_pos (Metric.ne_of_mem_sphere s one_ne_zero))) fun x a p => ⟨p, .of_dotProduct_mulVec_pos ?_ fun v d => ?_⟩

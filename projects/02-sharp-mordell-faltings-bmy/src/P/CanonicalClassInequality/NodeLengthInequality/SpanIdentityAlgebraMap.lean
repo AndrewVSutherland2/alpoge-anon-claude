@@ -85,7 +85,7 @@ theorem spanIdentity_157 (Ψ : Finset (K₀ × K₀)) :
     rw [Finset.coe_insert, span_insert, he, sup_left_comm, hzw, ← sup_assoc, complexInProof_12]
 
 theorem algebraMapDistinct_5 {K : Type*} [Field K] [Algebra K₀ K] (V : ValuationSubring K) (c : K)
-    (e₁ e₂ ω : K₀ × K₀) (b₁ b₂ : K₀) (hω : ω = b₁ • e₁ + b₂ • e₂) (hValueNeZero_18 : ω ≠ 0)
+    (e₁ e₂ ω : K₀ × K₀) (b₁ b₂ : K₀) (hω : ω = b₁ • e₁ + b₂ • e₂) (argumentInProof_431 : ω ≠ 0)
     (h₁ : algebraMap K₀ K b₁ / c ∈ V) (h₂ : algebraMap K₀ K b₂ / c ∈ V) :
     ∃ c₀ : K₀, c₀ ≠ 0 ∧ algebraMap K₀ K c₀ / c ∈ V ∧
       c₀⁻¹ • ω ∈ span V₀ {e₁} ⊔ span V₀ {e₂} := by
@@ -95,7 +95,7 @@ theorem algebraMapDistinct_5 {K : Type*} [Field K] [Algebra K₀ K] (V : Valuati
   by_cases hb₁ : b₁ = 0
   · have hb₂ : b₂ ≠ 0 := by
       rintro rfl
-      exact hValueNeZero_18 (by simp [hω, hb₁])
+      exact argumentInProof_431 (by simp [hω, hb₁])
     refine ⟨b₂, hb₂, h₂, ?_⟩
     have : b₂⁻¹ • ω = (0 : K₀) • e₁ + (1 : K₀) • e₂ := by
       rw [hω, hb₁, smul_add, smul_smul, smul_smul, inv_mul_cancel₀ hb₂, mul_zero]

@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.GaloisRepresentations
@@ -141,12 +141,12 @@ theorem castRingHomIdentity_32 {n : ℕ} (L : LieLattice n) (R : Type) [CommRing
   simpa [toFunMapAdd_37] using this
 
 theorem traceIdentity_94 {n : ℕ} (L : LieLattice n) (R : Type) [CommRing R] (x z : MatrixMvPolynomialCondition n R) :
-    x ⬝ᵥ (isKillingDistinct L R *ᵥ z) = (ad L R x * ad L R z).trace := by
+    x ⬝ᵥ (killingMatrix L R *ᵥ z) = (ad L R x * ad L R z).trace := by
   have ht : ∀ i j, ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map Int.cast).trace = ((L.c i * L.c j).trace : R) := by
     intro i j
     change ((Int.castRingHom R).mapMatrix (L.c i) * (Int.castRingHom R).mapMatrix (L.c j)).trace = _
     rw [← map_mul]; simp [Matrix.trace, Matrix.diag, map_sum, RingHom.mapMatrix_apply]
-  unfold isKillingDistinct ad
+  unfold killingMatrix ad
   simp only [dotProduct, mulVec, Matrix.of_apply, Finset.sum_mul, Finset.mul_sum, Matrix.smul_mul, Matrix.mul_smul,
     Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, ht]
   conv_rhs => rw [Finset.sum_comm]
@@ -164,7 +164,7 @@ theorem castRingHomIdentity_28 (D : Dt) (δ : memPts D.n) (hA : ∀ x, δ.1 * ad
   have hcomm : g * ad D.L ℝ y = ad D.L ℝ y * g := by rw [supportCoeff_37, hgy]
   have hconj : ∀ v, ad D.L ℝ (g *ᵥ v) = g * ad D.L ℝ v * gi := by
     intro v; rw [supportCoeff_37, Matrix.mul_assoc, h1, Matrix.mul_one]
-  have hB : ∀ u v, (g *ᵥ u) ⬝ᵥ (isKillingDistinct D.L ℝ *ᵥ (g *ᵥ v)) = u ⬝ᵥ (isKillingDistinct D.L ℝ *ᵥ v) := by
+  have hB : ∀ u v, (g *ᵥ u) ⬝ᵥ (killingMatrix D.L ℝ *ᵥ (g *ᵥ v)) = u ⬝ᵥ (killingMatrix D.L ℝ *ᵥ v) := by
     intro u v
     rw [traceIdentity_94, traceIdentity_94, hconj, hconj]
     have : g * ad D.L ℝ u * gi * (g * ad D.L ℝ v * gi) = g * (ad D.L ℝ u * ad D.L ℝ v * gi) := by
@@ -222,7 +222,7 @@ theorem powEqOne_62 {n : ℕ} (γ : memPts n) (B : ℕ) (hB : ∀ k : ℕ, ∀ i
 theorem oneIdentity_248 (D : Dt) (γ : memPts D.n) (hγ : γ ∈ D.subMembership 3) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y ∈ D.X) (h : arithmeticAction γ y = y) :
     γ = 1 := by
   have h3 := (mulEqExpSym_2 D 3 γ hγ).2
-  have hpts : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
+  have hpts : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
   obtain ⟨c, hc, hQ⟩ := normPos_8 (D.summableGtExp y) hpts.2
   have hpowImpl : ∀ k : ℕ, arithmeticAction (γ ^ k) y = y := by
     intro k; induction k with
@@ -529,11 +529,11 @@ theorem vIdentity_80 {ι : Type} [Fintype ι] [DecidableEq ι] (g : Matrix ι ι
         exact ⟨((m : ℤ) * m - 1) / 3, by omega⟩
       have hτ : τ = (3 : ℤ) • ((-((m : ℤ) • T) - t • 1) *ᵥ τ) := by
         funext i
-        have hValueNeZero_38 := congrFun h0 i
-        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hValueNeZero_38
+        have argumentInProof_434 := congrFun h0 i
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at argumentInProof_434
         simp only [Matrix.sub_mulVec, Matrix.neg_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply,
           Pi.sub_apply, Pi.neg_apply, smul_eq_mul]
-        linear_combination (m : ℤ) * hValueNeZero_38 - τ i * ht
+        linear_combination (m : ℤ) * argumentInProof_434 - τ i * ht
       have inlInProof_57 := valueEqZero_941 _ _ hτ
       have : (g - 1) *ᵥ v = 0 := inlInProof_57
       rw [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero] at this; exact this
@@ -577,7 +577,7 @@ theorem castHomIdentity_10 (D : Dt) (ω : FlipCondition D.n ℚ) (hω : ω ∈ W
 theorem castHomIdentity_8 (D : Dt) (ω : FlipCondition D.n ℚ) (hω : ω ∈ W.TrdegOverCondition_2 D) :
     ((Rat.castHom ℝ).mapMatrix ω)ᵀ * D.summableGtExp D.y₀ = D.summableGtExp D.y₀ * (Rat.castHom ℝ).mapMatrix ω := by
   set g := (Rat.castHom ℝ).mapMatrix ω with hg
-  have hk : gᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * g := by
+  have hk : gᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * g := by
     apply aEqB_105; intro x z
     rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose,
       traceIdentity_94, traceIdentity_94, castHomIdentity_10 D ω hω ℝ, castHomIdentity_10 D ω hω ℝ, ← Matrix.mul_assoc, ← castHomIdentity_11 D ω hω ℝ x,
@@ -594,7 +594,7 @@ theorem mulIdentity_898 {n : ℕ} (P : FlipCondition n ℝ) (hP : P.PosDef) : �
   classical
   set U := (hP.1.eigenvectorUnitary : FlipCondition n ℝ) with hUdef
   have extInProof : U * star U = 1 := Matrix.mem_unitaryGroup_iff.mp hP.1.eigenvectorUnitary.2
-  have hU2Impl : star U * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hP.1.eigenvectorUnitary.2
+  have argumentInProof_197 : star U * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hP.1.eigenvectorUnitary.2
   have hst : (star U)ᵀ = U := by rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial, Matrix.transpose_transpose]
   have hspImpl := hP.1.spectral_theorem
   rw [Unitary.conjStarAlgAut_apply] at hspImpl
@@ -611,7 +611,7 @@ theorem mulIdentity_898 {n : ℕ} (P : FlipCondition n ℝ) (hP : P.PosDef) : �
   · rw [Matrix.transpose_mul, Matrix.diagonal_transpose, hst, Matrix.mul_assoc, ← Matrix.mul_assoc (diagonal s),
       hss, ← Matrix.mul_assoc]
     exact hspImpl.symm
-  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (star U), hU2Impl, Matrix.one_mul, hsi]
+  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (star U), argumentInProof_197, Matrix.one_mul, hsi]
   · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (diagonal _), his, Matrix.one_mul, extInProof]
 
 theorem mulEqTrace_3 {n : ℕ} (P : FlipCondition n ℝ) (hP : P.PosDef) : ∃ K : ℝ, 0 ≤ K ∧ ∀ A : FlipCondition n ℝ, Aᵀ * P = P * A →
@@ -864,9 +864,9 @@ theorem canonicalHeights_48 {n : ℕ} (p N : ℕ) (hplImpl : ‖(p : ℚ_[l])‖
 theorem primeOut_13 : MatrixPrimeCondition := by
   intro D C k y R σ p v r₀ γ c EEImpl e x w 𝔱 δ₀ δ hp hγ hL l _ hl
   have hpp : p.Prime := v.hp.1
-  have hAlgebraMapNeZero : 0 < l := (Fact.out : l.Prime).pos
+  have argumentInProof_405 : 0 < l := (Fact.out : l.Prime).pos
   have basisInProof_18 : ∀ j : ℕ, SubgroupZModCondition.subringInProof p (3 * l ^ j) := fun j =>
-    ⟨Nat.mul_pos (by norm_num) (pow_pos hAlgebraMapNeZero j), dvd_mul_right 3 _,
+    ⟨Nat.mul_pos (by norm_num) (pow_pos argumentInProof_405 j), dvd_mul_right 3 _,
       Nat.coprime_mul_iff_left.mpr ⟨(Nat.coprime_primes Nat.prime_three hpp).mpr (by omega),
         Nat.Coprime.pow_left j ((Nat.coprime_primes (Fact.out) hpp).mpr hl)⟩⟩
   have hRangeNotMem : ∀ j j', j ≤ j' → 3 * l ^ j ∣ 3 * l ^ j' := fun j j' h => mul_dvd_mul_left 3 (pow_dvd_pow l h)

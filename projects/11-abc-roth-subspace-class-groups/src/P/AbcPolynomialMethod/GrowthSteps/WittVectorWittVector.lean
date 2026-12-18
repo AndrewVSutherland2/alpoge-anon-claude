@@ -82,11 +82,11 @@ private theorem evalEqPolynomial_7 [CharP A p] (g : Polynomial (WittVector p A))
 
 private theorem wittVector_110 [CharP A p] (g : Polynomial (WittVector p A)) {n : ℕ}
     (hn : 0 < n) {θ : WittVector p A} (h0 : SharpInequalityReduction.CoeffCondition_7 n (g.eval θ) 0)
-    (hu : IsUnit (((Polynomial.derivative g).eval θ).coeff 0)) {k l : ℕ} (existsDenCast : k ≤ l) :
+    (hu : IsUnit (((Polynomial.derivative g).eval θ).coeff 0)) {k l : ℕ} (argumentInProof_398 : k ≤ l) :
     SharpInequalityReduction.CoeffCondition_7 (n + k) (wittVector_80 g n θ l) (wittVector_80 g n θ k) := by
-  induction l, existsDenCast using Nat.le_induction with
+  induction l, argumentInProof_398 using Nat.le_induction with
   | base => exact fun _ _ => rfl
-  | succ l existsDenCast ih =>
+  | succ l argumentInProof_398 ih =>
     obtain ⟨h1, -, h3⟩ := evalEqPolynomial_7 g hn h0 hu l
     have s := (evalWittVector_11 g (by omega) h1 (h3 ▸ hu)).2
     exact fun i hi => (s i (by omega)).trans (ih i hi)

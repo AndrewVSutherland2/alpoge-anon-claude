@@ -1,6 +1,6 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateFieldAlgebraicClosure
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ExistsMatrixSiegel
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ExistsRegularThetaModel
 
 @[expose] public section
 
@@ -51,7 +51,7 @@ theorem topFormModel_4 : ArithmeticAbelianHeightsCondition_352 := by
   have d₂ : M₂ ∣ M := Dvd.dvd.trans ⟨M₁ * M₃ * M₄, by ring⟩ hdvd
   have d₃ : M₃ ∣ M := Dvd.dvd.trans ⟨M₁ * M₂ * M₄, by ring⟩ hdvd
   have rationalInProof_4 : M₄ ∣ M := Dvd.dvd.trans ⟨M₁ * M₂ * M₃, by ring⟩ hdvd
-  obtain ⟨a, ha, charZeroSubEqZero⟩ := hA M hM d₁ τ hτ L i y hy hζ hdefImpl F ρ hρ m m' hm hm'
+  obtain ⟨a, ha, argumentInProof_395⟩ := hA M hM d₁ τ hτ L i y hy hζ hdefImpl F ρ hρ m m' hm hm'
   obtain ⟨⟨c, -, hc⟩, hfin⟩ := hB M hM d₂ τ hτ L i y hy hζ hdefImpl F ρ hρ m' hm'
   have hNeInProof := hC M hM d₃ τ hτ L i y hy hζ hdefImpl F ρ hρ m' hm'
   have hvalImpl : ∀ w, m'.eReal_2 w ≠ ⊤ ∧ m'.eReal_2 w ≠ ⊥ := fun w =>
@@ -59,7 +59,7 @@ theorem topFormModel_4 : ArithmeticAbelianHeightsCondition_352 := by
   have hp : (m'.smul a ha).Regular := TopFormModel.smulRegular hmInProof_3 m' a ha hm'
   have hValuationIff : m.SubringGenCondition_3 (m'.smul a ha) := by
     change m.natDegreeIdentity = (m'.smul a ha).natDegreeIdentity
-    rw [hmInProof_2, charZeroSubEqZero]
+    rw [hmInProof_2, argumentInProof_395]
   have hExpBound_8 : ∀ s, m.eNNReal s = (m'.smul a ha).eNNReal s :=
     hD M hM rationalInProof_4 τ hτ L i y hy hζ hdefImpl F ρ hρ m (m'.smul a ha) hp hValuationIff
   rw [TopFormModel.eRealIdentity_3 kInProof_4 m (m'.smul a ha) hValuationIff hExpBound_8,

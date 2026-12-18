@@ -62,7 +62,7 @@ theorem zMemSubmodule (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) :
       v.toRingHom.comp (MvPowerSeries.map e.ι) (.X i) = v (.X i) := fun v i => congrArg v (MvPowerSeries.map_X _ _)
   have t3Impl : ∀ κ f, SubfieldWittVectorCondition C e.v M κ f → ∀ (A : ℝ) (B : ℕ), 0 < B → (∀ Z Q x F, SubmoduleCondition e.H e.μ Λ Z → subringInProof_5 e B Z → ElimInrCondition_2 U g Z Q →
       subsemiringMvPolynomial M k Q x F → logHeightLeFinrank_2 C e.v κ f x ≤ p ^ (-A)) → ∀ U' evalEqZero_5 g' y' E', Δ.subringInProof_3 ρ U' evalEqZero_5 g' → subsemiringMvPolynomial M k U' y' E' →
-        logHeightLeFinrank_2 C e.v κ f y' ≤ ρ ^ (A / B) := fun κ f b A B constantZeroImpl h U' evalEqZero_5 g' y' E' u' a' => by
+        logHeightLeFinrank_2 C e.v κ f y' ≤ ρ ^ (A / B) := fun κ f b A B argumentInProof_141 h U' evalEqZero_5 g' y' E' u' a' => by
     obtain ⟨G, hG⟩ := powerSeriesEqTeichmuller κ f b
     have v : ∀ (w : MvPowerSeries (Fin Δ.m) e.w.V →ₐ[e.w.V] e.w.V) Q g x F, Δ.subringInProof_3 ρ Q (w.toRingHom.comp
         (MvPowerSeries.map e.ι)) g → subsemiringMvPolynomial M k Q x F → logHeightLeFinrank_2 C e.v κ f x = e.v.ν (w G).1 := fun w Q g x F u a => by
@@ -70,10 +70,10 @@ theorem zMemSubmodule (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) :
       rw [powIdentity_234 this.1, this.2]
     obtain ⟨w, rfl⟩ := e2 ev u.2.1
     obtain ⟨w', rfl⟩ := e2 evalEqZero_5 u'.2.1
-    refine (v w' _ _ _ _ u' a').trans_le (e3Impl G w w' A ρ B constantZeroImpl ((pow_le_of_le_one (inv_pos.2 p0).le (r.trans u.2.2.2.1.le)
-      constantZeroImpl.ne').trans r) u.2.2.2.1 (fun i => ((congrArg e.v.ν (sub_eq_add_neg _ _)).trans_le (e.v.sumLeMul _ _)).trans (max_le
+    refine (v w' _ _ _ _ u' a').trans_le (e3Impl G w w' A ρ B argumentInProof_141 ((pow_le_of_le_one (inv_pos.2 p0).le (r.trans u.2.2.2.1.le)
+      argumentInProof_141.ne').trans r) u.2.2.2.1 (fun i => ((congrArg e.v.ν (sub_eq_add_neg _ _)).trans_le (e.v.sumLeMul _ _)).trans (max_le
         (gMemIdeal w' i ▸ u'.2.2.1 i) ((e.v.ν.map_neg _).trans_le (gMemIdeal w i ▸ u.2.2.1 i)))) fun w'' d => ?_)
-    obtain ⟨Z, Q, g'', l, s, q, n⟩ := ((nb U _ g u).2 r).2 B (w''.toRingHom.comp (MvPowerSeries.map e.ι)) constantZeroImpl
+    obtain ⟨Z, Q, g'', l, s, q, n⟩ := ((nb U _ g u).2 r).2 B (w''.toRingHom.comp (MvPowerSeries.map e.ι)) argumentInProof_141
       (fun x => (congrArg w'' (MvPowerSeries.map_C _ _)).trans (w''.commutes _)) fun i => by rw [gMemIdeal, gMemIdeal]; exact d i
     obtain ⟨x, F, b⟩ := (p1 M k U y E m a).2.1 Q q.1.1 n.2.2.2.2.2.2.1
     exact (v w'' _ _ _ _ n b).symm.trans_le (h Z Q x F l s q b)
@@ -102,7 +102,7 @@ theorem zMemSubmodule (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) :
     exact (map_mul _ _ _).trans_le (mul_le_of_le_one_right (e.v.ν.nonneg _) (sqrtBound_5 (v S)))
   refine ⟨fun S cl h Z w l t => ?_, fun κ f b => ⟨fun n o => t1 κ f b n (fun Z w _ t => (o.comp_tendsto
     (tendstoInProof_10 ln psImpl t)).trans ((subIdentity_154 ln psImpl t).norm_norm.pow n)) U' evalEqZero_5 g' y' E' u' a',
-      fun A B constantZeroImpl h => t3Impl κ f b A B constantZeroImpl h U' evalEqZero_5 g' y' E' u' a'⟩⟩
+      fun A B argumentInProof_141 h => t3Impl κ f b A B argumentInProof_141 h U' evalEqZero_5 g' y' E' u' a'⟩⟩
   have natDegreeEqQ := (nb U' evalEqZero_5 g' u').1
   have atTopMemSubMembership_2 := (p2 U' g' natDegreeEqQ).1 M k y' E' a'
   obtain ⟨k₀, wt⟩ := (C.base 3 three_pos dvd_rfl).1.full

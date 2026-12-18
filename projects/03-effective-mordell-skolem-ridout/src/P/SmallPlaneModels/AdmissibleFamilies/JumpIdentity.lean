@@ -19,7 +19,7 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {s : BasisBranchData} {d b : ℕ} {Ω : Type}
 
-theorem SizeLeSizeAdmissibleAdmissibleData.SizePolyCentreClassesData.jumpIdentity (hG : ValuationCondition G) (hT : LogConditionLeafData) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
+theorem SizeLeSizeAdmissibleAdmissibleData.SizePolyCentreClassesData.jumpIdentity (hG : IsGrowthFunction G) (hT : LogConditionLeafData) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
     {V : SizeLeSizeAdmissibleAdmissibleData s d Ω} (hV : V.SizePolyCentreClassesData b) :
     ∃ W : LamLogCardBoundAdmissibleData hT s d Ω, W.toSizeLeSizeAdmissibleAdmissibleData = V ∧ W.SizePolyCentreClassesData (jump^[6] G b) := by
   have hbbImpl : b ≤ jump^[5] G b := hG.xLeEffectiveForm_5 5 le_rfl

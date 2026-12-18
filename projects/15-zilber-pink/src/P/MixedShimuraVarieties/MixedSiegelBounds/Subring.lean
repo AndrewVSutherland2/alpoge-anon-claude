@@ -12,7 +12,7 @@ theorem subringInProof_236 (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMC
     (cutExistsInjective : SubringMvPolynomialCondition_2) (lc : MixedSiegelBounds.L.SubringNumberFieldCondition_4) :
     ∀ g M, subringInProof 8 g M → ∀ r R, repEqTop g r M R → ContainsSpecialLinearCharZero_6 g r M (SiegelOptimalBounds.E 42 R) := fun g M lv r R finiteTypeEqSpec => by
   have addLePow_2 : subringInProof 6 g M := ⟨lv.1, (Nat.factorial_dvd_factorial (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) _)).trans lv.2⟩
-  have hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R := (idealIdentity g M addLePow_2).pure.1.1.factorialBound.mono finiteTypeEqSpec.1
+  have hR : SiegelOptimalBounds.IsLarge R := (idealIdentity g M addLePow_2).pure.1.1.factorialBound.mono finiteTypeEqSpec.1
   refine goodRBound j2Impl withReducibleInProof_5 hValuationSubringGtPowerSeries c0 ci c2 p1 matrixInProof_30 h3 re aevalNeEval op subgroupInProof_2 decayLog f2 c1 X hCardBound_3 (idealIdentity g M addLePow_2) (hq g M lv.1) cutExistsInjective addLePow_2 finiteTypeEqSpec ?_
   rw [← SiegelOptimalBounds.addIdentity_3 40 1]
   exact lc _ M lv.adjoinIdentity_2 _ _ ⟨SiegelOptimalBounds.cardLeMinpoly 1 finiteTypeEqSpec.1, (add_add_add_comm g g r r).trans_le (MixedSiegelBounds.R.addBound_37 hR finiteTypeEqSpec.2 finiteTypeEqSpec.2)⟩

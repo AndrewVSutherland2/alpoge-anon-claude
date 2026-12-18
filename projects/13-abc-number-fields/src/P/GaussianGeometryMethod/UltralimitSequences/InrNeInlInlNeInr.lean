@@ -18,7 +18,7 @@ def ext {n : ℕ} (m : ℕ) (a : σ × Fin n → ℝ≥0) (p : (σ ⊕ Fin m × 
 def mvPolynomialIffAeval_2 {n : ℕ} (σ : Type) (y : Fin 2 → Fin n → ℝ≥0) (l : Fin m) (p : (σ ⊕ Fin m × Fin 2) × Fin n) : ℝ≥0 :=
   Sum.elim 0 (fun k => if k.1 = l then y k.2 p.2 else 0) p.1
 
-variable (W : ConeActMulActionDepthData R) {V : σ ⊕ Fin m × Fin 2 → submoduleProjectiveVarieties}
+variable (W : ConeActMulActionDepthData R) {V : σ ⊕ Fin m × Fin 2 → IntVariableSeq}
 
 theorem inlIdentity_28 (h : ConeActMulActionDepthData.FamImpl R V) (a : σ × Fin R.n → ℝ≥0) : W.K V (ext m a) = W.K (V ∘ Sum.inl) a :=
   W.locLamGt V Function.Embedding.inl _ h.1 h.2 (by rintro ⟨β | k, j⟩ hp <;> simp_all [ext])
@@ -30,7 +30,7 @@ theorem matrixEqMin_10 (h : ConeActMulActionDepthData.FamImpl R V) (y : Fin 2 �
     (by simp)]
   by_cases e : l = l' <;> simp [mvPolynomialIffAeval_2, e]
 
-theorem updateIdentity_11 [DecidableEq σ] {α : σ} {Z : submoduleProjectiveVarieties} (h : ConeActMulActionDepthData.FamImpl R V) (h' : ConeActMulActionDepthData.FamImpl R (update V (.inl α) Z))
+theorem updateIdentity_11 [DecidableEq σ] {α : σ} {Z : IntVariableSeq} (h : ConeActMulActionDepthData.FamImpl R V) (h' : ConeActMulActionDepthData.FamImpl R (update V (.inl α) Z))
     (y : Fin 2 → Fin R.n → ℝ≥0) (l : Fin m) : W.K (update V (.inl α) Z) (mvPolynomialIffAeval_2 σ y l) = W.K V (mvPolynomialIffAeval_2 σ y l) :=
   W.embeddingSubtypeEq h' h _ (by
     rintro (β | k) ⟨j, hj⟩
@@ -56,7 +56,7 @@ theorem elimGtLog {u : ℕ → ℕ} {z : σ → ℕ → ℝ} {α γ : σ} (hNeIn
       (.inl γ) where
   hPDistinct := Sum.inl_ne_inr
   hQDistinct_2 := Sum.inl_ne_inr
-  hNeInProof_3 := Sum.inl_injective.ne hNeInProof
+  alpha_ne_gamma := Sum.inl_injective.ne hNeInProof
   natDegreeEqEval := by simp
   hQDistinct := Sum.inr_ne_inl
   pair := by

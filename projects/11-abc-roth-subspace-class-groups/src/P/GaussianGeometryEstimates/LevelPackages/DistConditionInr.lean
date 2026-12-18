@@ -25,7 +25,7 @@ private theorem oneLePow_26 (h : ArithmeticPowBoundExpBoundValueData T s m) : 1 
 private theorem submatrixIdentityEqL_2 (h : T.ArithmeticBoundConditionCondition) (l : T.ι) : ∃ β : G.FamElimInrDepNilData T.dep, G.FamElimInrDepNilData.submatrixIdentity β = l :=
   ⟨⟨(l, 0), (h.dep l).1⟩, rfl⟩
 
-private theorem depLePow_12 (h : T.ArithmeticBoundConditionCondition) (U : Finset T.ι) : G.subgroupEquivEval T.dep U ≤ T.k ^ 2 := by
+private theorem depLePow_12 (h : T.ArithmeticBoundConditionCondition) (U : Finset T.ι) : G.coordIndexCountOver T.dep U ≤ T.k ^ 2 := by
   refine (Finset.card_le_univ _).trans ?_
   calc Fintype.card (G.FamElimInrDepNilData T.dep) ≤ Fintype.card (T.ι × Fin T.n) :=
         Fintype.card_le_of_injective (fun β => (β.1.1, ⟨β.1.2, β.2.trans_le (h.dep _).2⟩))
@@ -78,12 +78,12 @@ private theorem depInProof_118 (h : ArithmeticPowBoundExpBoundValueData T s m) {
   · simp only [G.UltrafilterTendstoAtTopRepData.isOpenMemTarget]
     split_ifs <;> simp
   · simp [G.UltrafilterTendstoAtTopRepData.isOpenMemTarget, hl]
-  have hnb : (G.subgroupEquivEval T.dep U : ℝ) ≤ (m : ℝ) ^ 2 := by
+  have hnb : (G.coordIndexCountOver T.dep U : ℝ) ≤ (m : ℝ) ^ 2 := by
     exact_mod_cast (depLePow_12 h.valueInProof_2 U).trans (Nat.pow_le_pow_left h.submoduleMatrixBound 2)
-  have hA : (G.subgroupEquivEval T.dep U : ℝ) * s.A ≤ (m : ℝ) ^ 2 * m :=
+  have hA : (G.coordIndexCountOver T.dep U : ℝ) * s.A ≤ (m : ℝ) ^ 2 * m :=
     mul_le_mul hnb h.powBoundInProof_5 s.cartanMatrixPosDef.le (sq_nonneg _)
   have : θ * s.N ≤ θ := mul_le_of_le_one_right hθ₀ h.expBound_3
-  have := mul_nonneg (Nat.cast_nonneg (G.subgroupEquivEval T.dep U)) s.cartanMatrixPosDef.le
+  have := mul_nonneg (Nat.cast_nonneg (G.coordIndexCountOver T.dep U)) s.cartanMatrixPosDef.le
   have := mul_nonneg hθ₀ s.valuePos_7.le
   exact powBoundInProof_1420 h (by simp only [G.UltrafilterTendstoAtTopRepData.isOpenMemTarget]; linarith)
     (by simp only [G.UltrafilterTendstoAtTopRepData.isOpenMemTarget]; nlinarith)

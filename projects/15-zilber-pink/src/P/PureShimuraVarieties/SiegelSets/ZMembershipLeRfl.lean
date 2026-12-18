@@ -16,7 +16,7 @@ theorem submoduleInProof_656 {κ : Type} [Fintype κ] {c c' : ℝ} {Q : Matrix �
   refine ⟨s, p, fun i j => (mul_le_mul_of_nonneg_right l (abs_nonneg _)).trans (b i j), fun v => le_trans ?_ (m v)⟩
   exact mul_le_mul_of_nonneg_right l (Finset.sum_nonneg fun i _ => mul_nonneg (p i).le (sq_nonneg _))
 
-theorem mulBoundMatrix (mulBoundInProof : aevalIdentityEqArithmeticAction) {κ : Type} [Fintype κ] [DecidableEq κ] {R : ℕ} (B : ContainsSpecialLinearImpl R) (c : Fintype.card κ ≤ R) (Q : Matrix κ κ ℝ)
+theorem mulBoundMatrix (mulBoundInProof : aevalIdentityEqArithmeticAction) {κ : Type} [Fintype κ] [DecidableEq κ] {R : ℕ} (B : IsLarge R) (c : Fintype.card κ ≤ R) (Q : Matrix κ κ ℝ)
     (Y P P' : Matrix κ κ ℤ) (χ : κ → ℝ) (ν : ℝ) (e : P * P' = 1) (w : submoduleInProof_3 (1 / R) ((matrixInProof_33 P)ᵀ * Q * matrixInProof_33 P) χ)
     (d : Q.det ≠ 0) (s : (matrixInProof_33 Y)ᵀ * Q = Q * matrixInProof_33 Y) (h0 : 0 < ν) (t : (matrixInProof_33 Y * matrixInProof_33 Y).trace ≤ ν) (i j : κ) :
     |((P' * Y * P) i j : ℝ)| ≤ A 1 R * ν :=
@@ -67,10 +67,10 @@ theorem detNeZero_52 {n : ℕ} (P : memPts n) : ((P.1.map (Int.cast : ℤ → �
 
 theorem containsSpecialLinearUnfoldMap (mulBoundInProof : aevalIdentityEqArithmeticAction) {D : Dt} {R b : ℕ} (s : mvPowerSeries_3 D R) (l : A 1 (2 * R) * (2 * D.n + 1) ≤ b) :
     ∀ P P' y, D.KillingFormToSubmoduleCondition P (1 / R) y → D.KillingFormToSubmoduleCondition P' (1 / R) y → subringMvPolynomial b (P⁻¹ * P') := fun P P' y ⟨hy, χ, w⟩ ⟨_, χ', w'⟩ => by
-  have B2Impl : ContainsSpecialLinearImpl (2 * R) := by have := s.1; unfold ContainsSpecialLinearImpl at this ⊢; omega
+  have B2Impl : IsLarge (2 * R) := by have := s.1; unfold IsLarge at this ⊢; omega
   have c2 : Fintype.card (Fin D.n ⊕ Fin D.n) ≤ 2 * R := by
     rw [Fintype.card_sum, Fintype.card_fin]; have := s.2.1.1; omega
-  have intermediateFieldFrame : (0 : ℝ) < R := by have := s.1; unfold ContainsSpecialLinearImpl at this; exact_mod_cast (show 0 < R by omega)
+  have intermediateFieldFrame : (0 : ℝ) < R := by have := s.1; unfold IsLarge at this; exact_mod_cast (show 0 < R by omega)
   have hc : (0 : ℝ) < 1 / R := by positivity
   have wbImpl := ((SiegelModularVarieties.kroneckerMapInProof (Fin D.n) (Fin D.n) _ _ _ hc w).2 _ _ w').2
   have hTransLeIdentity_7 := submoduleInProof_656 wbImpl (show (1 : ℝ) / ((2 * R : ℕ) : ℝ) ≤ 1 / R from one_div_le_one_div_of_le intermediateFieldFrame (by push_cast; linarith))
@@ -158,38 +158,38 @@ theorem matrixLeN_2 (mulBoundInProof : aevalIdentityEqArithmeticAction) {D : Dt}
   have B := s.1
   have nR : D.n ≤ R := s.2.1.1
   have matrixInProof_11 := s.2.1.2
-  have R1Impl : (1 : ℝ) ≤ R := by have := s.1; unfold ContainsSpecialLinearImpl at this; exact_mod_cast (show 1 ≤ R by omega)
-  have kroneckerMapEqTrace : matrixInProof_33 (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℝ := by ext; simp [matrixInProof_33, isKillingDistinct]
+  have R1Impl : (1 : ℝ) ≤ R := by have := s.1; unfold IsLarge at this; exact_mod_cast (show 1 ≤ R by omega)
+  have kroneckerMapEqTrace : matrixInProof_33 (killingMatrix D.L ℤ) = killingMatrix D.L ℝ := by ext; simp [matrixInProof_33, killingMatrix]
   have kkImpl : ∀ X : FlipCondition D.n ℤ, matrixInProof_33 (X ⊗ₖ X) = matrixInProof_33 X ⊗ₖ matrixInProof_33 X := fun X => by ext; simp [matrixInProof_33]
   have hc' : ∀ i j k, |D.L.c i j k| ≤ (R : ℤ) := matrixInProof_11
-  have hk : ∀ i j, |isKillingDistinct D.L ℤ i j| ≤ (D.n * (D.n * (R * R)) : ℕ) := fun i j => by
+  have hk : ∀ i j, |killingMatrix D.L ℤ i j| ≤ (D.n * (D.n * (R * R)) : ℕ) := fun i j => by
     show |(((D.L.c i * D.L.c j).trace : ℤ) : ℤ)| ≤ _
     exact traceLeMul_3 (fun a b => mulBoundInProof_410 (c := D.n) (by rw [Fintype.card_fin]) (hc' i) (hc' j) a b) (by rw [Fintype.card_fin])
   set algebraMapIdentity_6 := D.n * (D.n * (R * R)) with mvPolynomialOptionEquivPolynomial
-  have hKInclusion : ∀ i j, |(isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ) i j| ≤ (algebraMapIdentity_6 * algebraMapIdentity_6 + 1 : ℕ) := fun i j => by
+  have hKInclusion : ∀ i j, |(killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ) i j| ≤ (algebraMapIdentity_6 * algebraMapIdentity_6 + 1 : ℕ) := fun i j => by
     rw [kroneckerMap_apply, abs_mul]; push_cast
-    nlinarith [hk i.1 j.1, hk i.2 j.2, abs_nonneg (isKillingDistinct D.L ℤ i.1 j.1), abs_nonneg (isKillingDistinct D.L ℤ i.2 j.2)]
+    nlinarith [hk i.1 j.1, hk i.2 j.2, abs_nonneg (killingMatrix D.L ℤ i.1 j.1), abs_nonneg (killingMatrix D.L ℤ i.2 j.2)]
   set eK := (D.n * D.n).factorial * (algebraMapIdentity_6 * algebraMapIdentity_6 + 1) ^ (D.n * D.n) with hELeK
   have hCardEqCardProd : Fintype.card (Fin D.n × Fin D.n) = D.n * D.n := by rw [Fintype.card_prod, Fintype.card_fin]
-  have hd : |(isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ).det| ≤ eK := by have := detCard_3 hKInclusion; rwa [hCardEqCardProd] at this
-  have hK' : ∀ i j, |(isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ).adjugate i j| ≤ eK := fun i j => by
+  have hd : |(killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ).det| ≤ eK := by have := detCard_3 hKInclusion; rwa [hCardEqCardProd] at this
+  have hK' : ∀ i j, |(killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ).adjugate i j| ≤ eK := fun i j => by
     have := adjugateCard_3 hKInclusion (by omega) i j; rwa [hCardEqCardProd] at this
   have hB : ∀ i j, |matrixInProof_20 D.L ℤ i j| ≤ (R : ℤ) := fun i j => hc' _ _ _
   have hBt : ∀ i j, |(matrixInProof_20 D.L ℤ)ᵀ i j| ≤ (R : ℤ) := fun i j => hc' _ _ _
-  obtain ⟨d, K', d0, hK, hFinrankLeFactorial, hKK'⟩ : ∃ (d : ℤ) (K' : Matrix _ _ ℤ), d ≠ 0 ∧ (isKillingDistinct D.L ℝ ⊗ₖ isKillingDistinct D.L ℝ) * matrixInProof_33 K' = (d : ℝ) • 1 ∧
+  obtain ⟨d, K', d0, hK, hFinrankLeFactorial, hKK'⟩ : ∃ (d : ℤ) (K' : Matrix _ _ ℤ), d ≠ 0 ∧ (killingMatrix D.L ℝ ⊗ₖ killingMatrix D.L ℝ) * matrixInProof_33 K' = (d : ℝ) • 1 ∧
       |d| ≤ eK ∧ ∀ i j, |K' i j| ≤ eK :=
-    ⟨(isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ).det, adjugate (isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ), by
-      have : (isKillingDistinct D.L ℤ).det ≠ 0 := fun e => detNeZero (R := ℝ) D.mem (by rw [← kroneckerMapEqTrace, matrixInProof_33, ← Int.cast_det, e, Int.cast_zero])
+    ⟨(killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ).det, adjugate (killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ), by
+      have : (killingMatrix D.L ℤ).det ≠ 0 := fun e => detNeZero (R := ℝ) D.mem (by rw [← kroneckerMapEqTrace, matrixInProof_33, ← Int.cast_det, e, Int.cast_zero])
       rw [det_kronecker]; positivity, by
       rw [← kroneckerMapEqTrace, ← kkImpl, ← matrixIdentity_141, mul_adjugate]
-      generalize (isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ).det = e
+      generalize (killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ).det = e
       ext a b; simp only [matrixInProof_33, map_apply, Matrix.smul_apply, one_apply, smul_eq_mul]; split_ifs <;> simp, hd, hK'⟩
   set e1 := D.n * D.n * (eK * R) with he1
   have h1 : ∀ i j, |(K' * (matrixInProof_20 D.L ℤ)ᵀ) i j| ≤ e1 := mulBoundInProof_410 (by rw [hCardEqCardProd]) hKK' hBt
   set e2 := D.n * (e1 * algebraMapIdentity_6) with he2Impl
-  have h2 : ∀ i j, |(K' * (matrixInProof_20 D.L ℤ)ᵀ * isKillingDistinct D.L ℤ) i j| ≤ e2 := mulBoundInProof_410 (by rw [Fintype.card_fin]) h1 hk
+  have h2 : ∀ i j, |(K' * (matrixInProof_20 D.L ℤ)ᵀ * killingMatrix D.L ℤ) i j| ≤ e2 := mulBoundInProof_410 (by rw [Fintype.card_fin]) h1 hk
   set e := e2 + eK * R with he
-  obtain ⟨Ab, hA⟩ : ∃ Ab, Ab = fromBlocks 0 (-(K' * (matrixInProof_20 D.L ℤ)ᵀ * isKillingDistinct D.L ℤ)) (d • matrixInProof_20 D.L ℤ) 0 := ⟨_, rfl⟩
+  obtain ⟨Ab, hA⟩ : ∃ Ab, Ab = fromBlocks 0 (-(K' * (matrixInProof_20 D.L ℤ)ᵀ * killingMatrix D.L ℤ)) (d • matrixInProof_20 D.L ℤ) 0 := ⟨_, rfl⟩
   have hMatrixNonneg : ∀ i j, |Ab i j| ≤ e := by
     rw [hA]; rintro (i | i) (j | j)
     · simp
@@ -233,7 +233,7 @@ theorem matrixLeN_2 (mulBoundInProof : aevalIdentityEqArithmeticAction) {D : Dt}
     have matrixInProof_10 : A 1 (2 * R ^ 2) ≤ A 3 R := (ackMonoRightIterateLe matrixInProof_82).trans_eq ValInvImpTheory.addIdentity_4
     exact ValInvImpTheory.evalGtIdentity B (ValInvImpTheory.up matrixInProof_10) hAddIdentity_79
 
-  have Bc : ContainsSpecialLinearImpl (2 * R ^ 2) := by unfold ContainsSpecialLinearImpl at B ⊢; nlinarith
+  have Bc : IsLarge (2 * R ^ 2) := by unfold IsLarge at B ⊢; nlinarith
   have cc : Fintype.card ((Fin D.n × Fin D.n) ⊕ Fin D.n) ≤ 2 * R ^ 2 := by rw [hCardLeR_2]; nlinarith [Nat.mul_le_mul nR nR, Nat.le_mul_self R]
   refine ⟨A 1 (2 * R ^ 2) * (T + 1), hquotInProof_2, ?_⟩
   rintro P y ⟨hy, χ, w⟩ i j
@@ -247,9 +247,9 @@ theorem matrixLeN_2 (mulBoundInProof : aevalIdentityEqArithmeticAction) {D : Dt}
   have w2Impl := ((SiegelModularVarieties.kroneckerMapInProof _ _ _ _ χ hc w).2 _ χ w).1
   have submoduleExpSym := ((SiegelModularVarieties.kroneckerMapInProof _ _ _ _ _ m0 ((SiegelModularVarieties.kroneckerMapInProof _ Unit _ _ _ (pow_pos hc 2) w2Impl).1 _ m0 (min_le_right _ _))).2 _ χ
     ((SiegelModularVarieties.kroneckerMapInProof _ Unit _ _ _ hc w).1 _ m0 (min_le_left _ _))).2
-  have q : D.summableGtExp y = -((matrixInProof_21 D.L y)ᵀ * isKillingDistinct D.L ℝ) := by rw [idealInProof_2 p]; rfl
+  have q : D.summableGtExp y = -((matrixInProof_21 D.L y)ᵀ * killingMatrix D.L ℝ) := by rw [idealInProof_2 p]; rfl
   have subIsSymm : (D.summableGtExp y)ᵀ = D.summableGtExp y := (TorCondition.posDefInProof hy).1
-  have a1 : ((d : ℝ) • matrixInProof_20 D.L ℝ)ᵀ * D.summableGtExp y = (D.summableGtExp y ⊗ₖ D.summableGtExp y) * -(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * isKillingDistinct D.L ℝ) := by
+  have a1 : ((d : ℝ) • matrixInProof_20 D.L ℝ)ᵀ * D.summableGtExp y = (D.summableGtExp y ⊗ₖ D.summableGtExp y) * -(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * killingMatrix D.L ℝ) := by
     rw [q, show ∀ X : FlipCondition D.n ℝ, (-X) ⊗ₖ (-X) = X ⊗ₖ X from fun X => by ext; simp, mul_kronecker_mul, kroneckerMap_transpose,
       Matrix.mul_neg, Matrix.mul_neg, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.mul_assoc _ _ (matrixInProof_33 K'),
       hK, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, ← transpose_mul (matrixInProof_20 D.L ℝ), ← mapMatrixIff.1 (matrixInProof_71 p.1),
@@ -266,7 +266,7 @@ theorem matrixLeN_2 (mulBoundInProof : aevalIdentityEqArithmeticAction) {D : Dt}
       rw [det_fromBlocks_zero₂₁, det_kronecker]; positivity) (by
       have a2 := congrArg transpose a1
       rw [transpose_mul, transpose_mul, ← kroneckerMap_transpose, subIsSymm, transpose_transpose] at a2
-      rw [show matrixInProof_33 Ab = fromBlocks 0 (-(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * isKillingDistinct D.L ℝ)) ((d : ℝ) • matrixInProof_20 D.L ℝ) 0 by
+      rw [show matrixInProof_33 Ab = fromBlocks 0 (-(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * killingMatrix D.L ℝ)) ((d : ℝ) • matrixInProof_20 D.L ℝ) 0 by
         rw [hA, ← kroneckerMapEqTrace]; ext (a | a) (b | b) <;> simp [matrixInProof_33, matrixInProof_20, mul_apply, -zsmul_eq_mul]]
       simp only [fromBlocks_transpose, fromBlocks_multiply, transpose_zero, Matrix.mul_zero, Matrix.zero_mul, add_zero,
         zero_add, a1, a2]) (by positivity) ((le_abs_self _).trans (hTr.trans (Nat.cast_le.2 (Nat.le_succ T)))) (.inr i) (.inl j)).trans
@@ -286,7 +286,7 @@ theorem piFinsetEqPow {n M : ℕ} [NeZero M] : (Fintype.piFinset fun _ : Fin n =
   rw [Fintype.card_piFinset, Finset.prod_const, Fintype.card_piFinset, Finset.prod_const]
   simp only [Finset.card_univ, ZMod.card, Fintype.card_fin]
 
-theorem powLeB_5 {n R N M b b₁ : ℕ} (B : ContainsSpecialLinearImpl R) (nR : n ≤ R) (hN : N ≤ A 17 R) (matrixInProof_60 : M ≤ R) (l : A 22 R * b₁ ≤ b) :
+theorem powLeB_5 {n R N M b b₁ : ℕ} (B : IsLarge R) (nR : n ≤ R) (hN : N ≤ A 17 R) (matrixInProof_60 : M ≤ R) (l : A 22 R * b₁ ≤ b) :
     ((2 * N + 1) ^ (n * n)) ^ n * (b₁ * (M ^ n) ^ n) ≤ b := by
   have n0 : n ≤ A 0 R := nR
   have q0 : 2 * N ≤ A 18 R := ValInvImpTheory.evalGtIdentity B (ValInvImpTheory.coeffEqSupport B (by decide)) hN
@@ -316,12 +316,12 @@ theorem mulMemSubMembership_2 (mulBoundInProof : aevalIdentityEqArithmeticAction
   obtain ⟨Q, hQ1Impl, hQ2Impl⟩ : ∃ Q : memPts D.n → memPts D.n, (∀ P, β (Q P) = β P) ∧ ∀ P P', β P = β P' → Q P = Q P' :=
     ⟨fun P => Function.invFun β (β P), fun P => Function.invFun_eq ⟨P, rfl⟩, fun P P' e => by simp only [e]⟩
   have h1 : ∀ P, MvPolynomialIsHomogeneousCondition D.L (matrixInProof_33 (Q P * P⁻¹).1) := fun P => mapMatrixInProof (hm _ _ (hQ1Impl P))
-  choose Y z z1Impl z2Impl powMemAddSubmonoid using fun P => aevalIffImp _ _ _ D.mem _ ((h1 P).pts (idealIdentityIdentity _).1 D.mem)
+  choose Y z z1Impl z2Impl powMemAddSubmonoid using fun P => aevalIffImp _ _ _ D.mem _ ((h1 P).mulVec_mem_periodPoints (idealIdentityIdentity _).1 D.mem)
   have finCasesExacts := fun P => (powMemAddSubmonoid P).symm ▸ expMembership (Y P) (mem_connectedComponentIn (z1Impl P))
   have instValuationSubringStar : ∀ P y, D.KillingFormToSubmoduleCondition P (1 / R) y → ∀ i j, |β P i j| ≤ N := by rw [hβ]; exact str
   let cl : memPts D.n → Matrix (Fin D.n) (Fin D.n × Fin D.n) ℤ × (Fin D.n → ℝ) × (Fin D.n → Fin D.n → ZMod M) :=
     fun P => (β P, z P, fun i j => ((P.1 i j : ℤ) : ZMod M))
-  have hZImpl : {z ∈ pts D.L | matrixInProof_21 D.L z = matrixInProof_21 D.L D.y₀}.Finite := existsRangeAtTop D.mem
+  have hZImpl : {z ∈ periodPoints D.L | matrixInProof_21 D.L z = matrixInProof_21 D.L D.y₀}.Finite := existsRangeAtTop D.mem
   let T1 : Finset (Matrix (Fin D.n) (Fin D.n × Fin D.n) ℤ) :=
     Fintype.piFinset fun _ => Fintype.piFinset fun _ => Finset.Icc (-(N : ℤ)) N
   let SpanBoundArithmeticActionCondition : Finset (Fin D.n → Fin D.n → ZMod M) := Fintype.piFinset fun _ => Fintype.piFinset fun _ => Finset.univ
@@ -349,7 +349,7 @@ theorem mulMemSubMembership_2 (mulBoundInProof : aevalIdentityEqArithmeticAction
     have := fderivIdentityMulEqOneCommMem (h1 P') (idealIdentityIdentity _).1 D.mem (finCasesExacts P') (e2 ▸ finCasesExacts P)
     rw [hQ2Impl P' P e1.symm] at this
     rwa [mulVec_mulVec, matrixInProof_33, ← idealIdentityIdentity_2, _root_.mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left] at this
-  have auImpl : ArithmeticActionCondition_2 D.L D.y₀ (P' * P⁻¹) := ⟨a, Set.Subset.antisymm
+  have auImpl : IsAut D.L D.y₀ (P' * P⁻¹) := ⟨a, Set.Subset.antisymm
     (Set.image_subset_iff.2 fun _ h => connectedComponentInEqMulVecMem (mapMatrixInProof a) i D.mem m h) fun v h =>
       ⟨_, fderivIdentityMulEqOneCommMem (mapMatrixInProof a) i D.mem m h, by rw [arithmeticAction, mulVec_mulVec, i, one_mulVec]⟩⟩
   refine Subgroup.subset_closure ⟨auImpl, fun p q => ?_⟩
@@ -364,7 +364,7 @@ theorem zMembershipLeRfl {F : ℕ → ℕ} (g : submoduleCompletion F) (fromBloc
   have B := s.1
   have nR : D.n ≤ R := s.2.1.1
   have mvPolynomialInProof_96 : R ≤ F R := J.idLeG g R
-  have B1Impl : ContainsSpecialLinearImpl (F R) := le_trans B mvPolynomialInProof_96
+  have B1Impl : IsLarge (F R) := le_trans B mvPolynomialInProof_96
   have hDivNeZeroDistinct_5 : ∀ k, k ≤ 882 → A k (F R) ≤ b := fun k h => (ValInvImpTheory.leRflSuccLe g h).trans l
   have b0Impl : 0 < b := lt_of_lt_of_le (by decide) ((ValInvImpTheory.coeffEqSupport B1Impl (j := 0) (by decide) : 1 ≤ A 0 (F R)).trans (hDivNeZeroDistinct_5 0 (by decide)))
   refine ⟨posDefLtOfLtOfLeMem fromBlocksApply_6 s ?_, memConnectedComponentInMem_6 sz (le_trans (by decide) B1Impl) ?_ b0Impl, containsSpecialLinearUnfoldMap mulBoundInProof s ?_, mulMemSubMembership_2 mulBoundInProof s zzImpl ?_ b0Impl⟩

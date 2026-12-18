@@ -22,8 +22,8 @@ theorem forAllDataIntegralBound {F : ℕ → ℕ} (G : submoduleCompletion F) : 
     (fun a k => (matrixIdentity_8 δ a).trans (congrArg isAdicCompleteIdeal (t.2.1 a k))) factorialBoundIdentity.1.2.2
   have q := Z.SupMonoMaxSizeTheory.matrixIdentity_720 (L := D.L) (matrixIdentity_14 hm) ((mulIdentity_4 δ β).symm.trans ((congrArg matrixInProof_4 e).trans matrixEqOne)) c (Pi.single j 1)
   rw [fx] at q
-  obtain ⟨v, hvImpl⟩ : ∃ v, isKillingDistinct D.L ℝ *ᵥ v = Pi.single i 1 :=
-    ⟨(isKillingDistinct D.L ℝ)⁻¹ *ᵥ Pi.single i 1, by rw [mulVec_mulVec, mul_nonsing_inv _ (detNeZero D.mem).isUnit, one_mulVec]⟩
+  obtain ⟨v, hvImpl⟩ : ∃ v, killingMatrix D.L ℝ *ᵥ v = Pi.single i 1 :=
+    ⟨(killingMatrix D.L ℝ)⁻¹ *ᵥ Pi.single i 1, by rw [mulVec_mulVec, mul_nonsing_inv _ (detNeZero D.mem).isUnit, one_mulVec]⟩
   have k := (ForAllDataInProof.mvPolynomialEqLam _ ((sAImpl b).factorialBoundIdentity 40)).1 (fun s => ∀ u : MatrixMvPolynomialCondition D.n ℝ, u ⬝ᵥ D.summableGtExp c *ᵥ u = D.summableGtExp c j j → |u i| ≤ s) (mvPolynomialValuationSubring (sAImpl b) 40)
     ((eventually_ge_atTop (D.summableGtExp c j j * (v ⬝ᵥ matrixInProof_17 D.L c *ᵥ v) + 1)).mono fun s l u e => by
       have := Z.SupMonoMaxSizeTheory.powLeMatrix_27 (connectedComponentIn_subset _ _ factorialBoundIdentity.1.1) u v
@@ -34,8 +34,8 @@ theorem forAllDataIntegralBound {F : ℕ → ℕ} (G : submoduleCompletion F) : 
   replace k : |δ i j| ≤ ((sAImpl b).mvPolynomialInProof_3 41 : ℕ) := by exact_mod_cast k
   have n := Rat.coe_int_num_of_den_eq_one (totalDegreeIffEval i j).1
   have l : (sAImpl b).mvPolynomialInProof_3 42 ≤ casesZero F R := powBoundInProof_5 G (j := 42) (n := 99) (by decide) R
-  refine Z.SupMonoMaxSizeTheory.oneLeAbsPolynomial (u := r) (v := (r * δ i j).num) (Nat.cast_pos.2 tendstoGtAtTop) (Nat.cast_le.2 ((subgroupEquivEval (sAImpl b) r 42).trans l))
-    (le_trans ?_ (Nat.cast_le.2 ((subgroupEquivEval (sAImpl b) (r * (sAImpl b).mvPolynomialInProof_3 41) 42).trans l))) (by rw [n, Int.cast_natCast])
+  refine Z.SupMonoMaxSizeTheory.oneLeAbsPolynomial (u := r) (v := (r * δ i j).num) (Nat.cast_pos.2 tendstoGtAtTop) (Nat.cast_le.2 ((le_seq_of_le (sAImpl b) r 42).trans l))
+    (le_trans ?_ (Nat.cast_le.2 ((le_seq_of_le (sAImpl b) (r * (sAImpl b).mvPolynomialInProof_3 41) 42).trans l))) (by rw [n, Int.cast_natCast])
   have : |((r * δ i j).num : ℚ)| ≤ r * ((sAImpl b).mvPolynomialInProof_3 41 : ℕ) := by rw [n, abs_mul, Nat.abs_cast]; gcongr
   exact_mod_cast this
 

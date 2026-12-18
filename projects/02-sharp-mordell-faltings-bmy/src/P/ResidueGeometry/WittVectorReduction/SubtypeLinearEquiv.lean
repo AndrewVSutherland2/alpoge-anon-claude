@@ -7,15 +7,15 @@ open ArithmeticProofFramework.ResidueGeometry (VectorModPow stableGLModPow basis
 
 variable {p m : ℕ}
 
-private lemma submoduleSubsetSpanMem_3 {k l : ℕ} (existsDenCast : k ≠ l) : (basisVec k : VectorModPow p m) ∈ hyp (1 : stableGLModPow p m) l :=
-  Submodule.subset_span ⟨k, Set.mem_compl_singleton_iff.2 existsDenCast, rfl⟩
+private lemma submoduleSubsetSpanMem_3 {k l : ℕ} (argumentInProof_398 : k ≠ l) : (basisVec k : VectorModPow p m) ∈ hyp (1 : stableGLModPow p m) l :=
+  Submodule.subset_span ⟨k, Set.mem_compl_singleton_iff.2 argumentInProof_398, rfl⟩
 
 private lemma valueEqZero_405 {l : ℕ} {x : VectorModPow p m} (hx : x ∈ hyp (1 : stableGLModPow p m) l) : x l = 0 := by
   have hle : hyp (1 : stableGLModPow p m) l ≤ LinearMap.ker (Finsupp.lapply l) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨k, hk, rfl⟩
-    have existsDenCast : k ≠ l := Set.mem_compl_singleton_iff.1 hk
-    simp [ArithmeticProofFramework.ResidueGeometry.column, basisVec, existsDenCast]
+    have argumentInProof_398 : k ≠ l := Set.mem_compl_singleton_iff.1 hk
+    simp [ArithmeticProofFramework.ResidueGeometry.column, basisVec, argumentInProof_398]
   simpa using hle hx
 
 private lemma finsuppIdentity_47 {s : stableGLModPow p m} {i : ℕ} (hs : EquivSwapCondition s i) (k : ℕ) (c : ZMod (p ^ (m + 1))) :

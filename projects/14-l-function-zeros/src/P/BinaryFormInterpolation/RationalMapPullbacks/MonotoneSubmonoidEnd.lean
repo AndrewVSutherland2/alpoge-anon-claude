@@ -12,7 +12,7 @@ noncomputable section
 namespace ArtinLSeries.SubalgebraAbsoluteValueCondition
 open ArithmeticProofFramework ArithmeticProofFramework.BinaryForms ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
-section Curves
+section CurvesImpl
 
 variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
 
@@ -163,6 +163,6 @@ theorem submonoidEndBound_16 (hfg : IsCoprime f g) (hδ : 1 ≤ maxNatDegree f g
 def monotoneSubmonoidEnd (hfg : IsCoprime f g) (hδ : 1 ≤ maxNatDegree f g) (ξ : MonotoneCharZeroCondition p M) : MonotoneCharZeroCondition p M :=
   L2Filtration.mapRankPreserving ⟨submonoidEndValuationBound_2 f g hfg hδ, monotoneInProof_63 f g hfg hδ⟩ (submonoidEndOnePointEq_2 f g hfg hδ) (submonoidEnd_20 f g hfg hδ) ξ
 
-end Curves
+end CurvesImpl
 
 end ArtinLSeries.SubalgebraAbsoluteValueCondition

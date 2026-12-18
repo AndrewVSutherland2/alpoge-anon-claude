@@ -180,10 +180,10 @@ theorem integralIdentityEqRel (A B : N.L ι) :
 private theorem comapSubmoduleEqSubmoduleSystem_3 {μ : Type} [Fintype μ] [DecidableEq ι] {j : Matrix ι μ R}
     {p : Matrix κ ι R} {r : Matrix μ ι R} {s : Matrix ι κ R} (h₃ : j * r + s * p = 1)
     (h₄ : p * j = 0) (X : N.toSubmoduleSystem.Sub ι) : (X.comap j).map j = X ⊓ SubmoduleSystem.Sub.comap p ⊥ := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+  rw [SubmoduleSystem.Sub.comapEqSub, inf_comm]
   congr 1
   refine le_antisymm ?_ (SubmoduleSystem.Sub.iffIffConst.2 fun x hx => ?_)
-  · rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.comapEqV, h₄, SubmoduleSystem.Sub.comapSubmoduleEqTop]
+  · rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.comapEqV, h₄, SubmoduleSystem.Sub.comapEqTop]
   · have hp : arithmeticAction N.W p x = 0 := by simpa using SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.1 hx
     refine SubmoduleSystem.Sub.specIffTop.2 ⟨arithmeticAction N.W r x, by simp, ?_⟩
     simpa [arithmeticActionIdentity_5, arithmeticActionIdentity, hp] using   congrArg (fun t => arithmeticAction N.W t x) h₃
@@ -200,7 +200,7 @@ private theorem leAntisymmSubmoduleSystemEq_2 [DecidableEq κ] {p : Matrix κ ι
     simp [arithmeticActionEqSum, Finset.sum_apply]
   · calc U.pow κ = ((U.pow κ).map s).map p := by rw [SubmoduleSystem.Sub.hIdentity, h, SubmoduleSystem.Sub.matrixEqS]
       _ ≤ (U.pow ι).map p :=
-        SubmoduleSystem.Sub.monoIdentity p (SubmoduleSystem.Sub.comapSubmoduleIff.2 (SubmoduleSystem.Sub.comapSubmoduleIdentity_16 h U).ge)
+        SubmoduleSystem.Sub.monoIdentity p (SubmoduleSystem.Sub.comapIff.2 (SubmoduleSystem.Sub.comapIdentity_16 h U).ge)
 
 theorem integralIdentityEqDeg {μ : Type} [Fintype μ] [DecidableEq ι] [DecidableEq κ] [DecidableEq μ]
     (j : Matrix ι μ R) (p : Matrix κ ι R) (r : Matrix μ ι R) (s : Matrix ι κ R) (h₁ : r * j = 1)
@@ -219,11 +219,11 @@ theorem integralIdentityEqDeg {μ : Type} [Fintype μ] [DecidableEq ι] [Decidab
       ← ENNReal.toReal_add (relDistinct_28 (hp hX) (hp hD)) (relDistinct_28 (hj hX) (hj hD)),
       N.relIdentity_8 p hle, ← comapSubmoduleEqSubmoduleSystem_3 h₃ h₄, N.relIdentity_6 j]
   have hKSubsetO := key hO inf_le_right
-  rw [leAntisymmSubmoduleSystemEq_2 h₂, SubmoduleSystem.Sub.comapSubmoduleIdentity_16 h₁, integralIdentityEqZero, integralIdentityEqZero] at hKSubsetO
+  rw [leAntisymmSubmoduleSystemEq_2 h₂, SubmoduleSystem.Sub.comapIdentity_16 h₁, integralIdentityEqZero, integralIdentityEqZero] at hKSubsetO
   linarith [integralIdentityEqZero N ι, key hA inf_le_left,
     (integralIdentityEqRel_3 hA hO).trans (relIdentity_85 hA hO hD inf_le_left inf_le_right)]
 
-private theorem comapSubmoduleMembership_6 (e : κ ≃ ι) {X : N.toSubmoduleSystem.Sub κ} (hX : X ∈ N.L κ) :
+private theorem comapMembership_6 (e : κ ≃ ι) {X : N.toSubmoduleSystem.Sub κ} (hX : X ∈ N.L κ) :
     X.comap (selImpl R e) ∈ N.L ι := by
   classical
   exact (N.map_mem' (selImpl R e.symm) (selImpl R e)
@@ -232,7 +232,7 @@ private theorem comapSubmoduleMembership_6 (e : κ ≃ ι) {X : N.toSubmoduleSys
 private theorem submoduleSystemMembership_7 {J J' : Type} [Fintype J] [Fintype J'] (e : J ≃ J')
     (h : ∀ A : J → N.toSubmoduleSystem.Sub ι, (∀ j, A j ∈ N.L ι) → SubmoduleSystem.Sub.pi A ∈ N.L (ι × J))
     (A : J' → N.toSubmoduleSystem.Sub ι) (hA : ∀ j, A j ∈ N.L ι) : SubmoduleSystem.Sub.pi A ∈ N.L (ι × J') := by
-  convert comapSubmoduleMembership_6 ((Equiv.refl ι).prodCongr e) (h (A ∘ e) fun j => hA (e j)) using 1
+  convert comapMembership_6 ((Equiv.refl ι).prodCongr e) (h (A ∘ e) fun j => hA (e j)) using 1
   ext x
   simp [SubmoduleSystem.Sub.submoduleSystemIff, Function.comp_def, e.forall_congr_left]
 
@@ -240,11 +240,11 @@ private theorem submoduleSystemMembership_10 {J : Type} [Fintype J]
     (h : ∀ A : J → N.toSubmoduleSystem.Sub ι, (∀ j, A j ∈ N.L ι) → SubmoduleSystem.Sub.pi A ∈ N.L (ι × J))
     (A : Option J → N.toSubmoduleSystem.Sub ι) (hA : ∀ j, A j ∈ N.L ι) :
     SubmoduleSystem.Sub.pi A ∈ N.L (ι × Option J) := by
-  convert comapSubmoduleMembership_6 (((Equiv.refl ι).prodCongr (Equiv.optionEquivSumPUnit.{0} J)).trans
+  convert comapMembership_6 (((Equiv.refl ι).prodCongr (Equiv.optionEquivSumPUnit.{0} J)).trans
     ((Equiv.prodSumDistrib ι J PUnit).trans ((Equiv.refl _).sumCongr (Equiv.prodPUnit ι)))).symm
     (N.directSum_mem _ (h (A ∘ some) fun j => hA _) _ (hA none)) using 1
   ext x
-  rw [SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.submoduleSystemIff]
+  rw [SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.submoduleSystemIff]
   simp [Option.forall, and_comm]
 
 theorem comapMembership {J : Type} [Fintype J] {A : J → N.toSubmoduleSystem.Sub ι} (h : ∀ j, A j ∈ N.L ι) :
@@ -260,9 +260,9 @@ theorem comapMembership {J : Type} [Fintype J] {A : J → N.toSubmoduleSystem.Su
     simp [Subsingleton.elim x 0, zero_mem]
 
 theorem comapLinearMap {A : N.toSubmoduleSystem.Sub Unit} (h : A ∈ N.L Unit) : A.pow ι ∈ N.L ι := by
-  convert comapSubmoduleMembership_6 (Equiv.punitProd ι) (comapMembership (J := ι) fun _ => h) using 1
+  convert comapMembership_6 (Equiv.punitProd ι) (comapMembership (J := ι) fun _ => h) using 1
   ext x
-  rw [SubmoduleSystem.Sub.aevalMemSubmodule_3, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff]
+  rw [SubmoduleSystem.Sub.aevalMemSubmodule_3, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff]
   rfl
 end Laws
 end LatticeSystem

@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {B : Subalgebra ℂ ℂ⸨X⸩} {k d : ℕ} {φ f : B} {b : Fin k → B} {u : ComputableIrreducibleCondition k d}
   {Δ : MvPolynomial (Fin 1) ℂ} {x : ℂ × ℂ → B →ₐ[ℂ] ℂ}
@@ -19,7 +19,7 @@ private theorem MvPolynomialPosIndexPosIndexPosData.uniqueMemBallSelfNe (hE : Mv
   obtain ⟨⟨i, s⟩, ⟨hs, rfl⟩, -⟩ := hE.unique z ⟨h ▸ mem_ball_self hE.pos, hz.2⟩
   exact pow_ne_zero _ hs.1 (add_eq_left.1 ((hE.mem i s hs).2.symm.trans h))
 
-private theorem normGt_8 {F : ℂ → ℂ} {n : ℕ} (hF : CountImpl.ArithmeticCountCondition F n) :
+private theorem normGt_8 {F : ℂ → ℂ} {n : ℕ} (hF : L2RiemannRoch.ArithmeticCountCondition F n) :
     ∃ c : ℝ, ∃ ρ > 0, ∀ s ∈ arithmeticInProof_5 n ρ, ‖F s‖ ≤ c * ‖s‖ ^ n := by
   obtain ⟨c, hc⟩ := hF
   obtain ⟨δ, hδ, h⟩ := Metric.eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1 hc)
@@ -27,7 +27,7 @@ private theorem normGt_8 {F : ℂ → ℂ} {n : ℕ} (hF : CountImpl.ArithmeticC
   simpa using h (by simpa using lt_of_pow_lt_pow_left₀ n hδ.le hs.2) hs.1
 
 private theorem MvPolynomialPosIndexPosIndexPosData.ptsLeEval (hE : MvPolynomialPosIndexPosIndexPosData u Δ β e σ r) {h : ℂ × ℂ → ℂ}
-    (hh : ∀ i, CountImpl.ArithmeticCountCondition (fun s => h (σ i s)) (e i)) :
+    (hh : ∀ i, L2RiemannRoch.ArithmeticCountCondition (fun s => h (σ i s)) (e i)) :
     ∃ ρ > 0, ∃ M, ∀ z ∈ u.aevalEqAlgebraMap (ball β ρ), ‖h z * (z.1 - β)⁻¹‖ ≤ M := by
   choose c ρ hρ hc using fun i => normGt_8 (hh i)
   have logHeightLeFinrank : ∀ᶠ t in 𝓝 (0 : ℝ), t < r ∧ ∀ i, t < ρ i :=
@@ -43,7 +43,7 @@ private theorem MvPolynomialPosIndexPosIndexPosData.ptsLeEval (hE : MvPolynomial
   exact Finset.single_le_sum (f := fun i => |c i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
 
 theorem MvPolynomialPosIndexPosIndexPosData.dEqNatDegree (hE : MvPolynomialPosIndexPosIndexPosData u Δ β e σ r) (H : CoeffDegreeCondition φ f b u Δ x) (hM : TopologicalSpaceMvPolynomial)
-    {y : B} (hy : ∀ i, CountImpl.ArithmeticCountCondition (fun s => x (σ i s) y) (e i)) : ∃ y', y = (φ - algebraMap ℂ B β) * y' := by
+    {y : B} (hy : ∀ i, L2RiemannRoch.ArithmeticCountCondition (fun s => x (σ i s) y) (e i)) : ∃ y', y = (φ - algebraMap ℂ B β) * y' := by
   obtain ⟨aevalEqEvalEval, hring, hcongrImpl, -, hinv, -⟩ := hM 1 _ _ H.cardBound
   obtain ⟨hmodImpl, hbdImpl⟩ := (H.regular fun z => x z y).1 ⟨y, fun _ _ => rfl⟩
   have hlinImpl : (zModGtAdd u Δ).MvPolynomialEvalCondition_3 fun z => z.1 - β :=
@@ -70,7 +70,7 @@ theorem MvPolynomialPosIndexPosIndexPosData.dEqNatDegree (hE : MvPolynomialPosIn
     mul_left_comm, mul_inv_cancel₀ hNeInProof, mul_one, sub_self]
 
 theorem MvPolynomialPosIndexPosIndexPosData.aEqZero (hE : MvPolynomialPosIndexPosIndexPosData u Δ β e σ r) (H : CoeffDegreeCondition φ f b u Δ x) (hM : TopologicalSpaceMvPolynomial)
-    {c : Fin k → ℂ} (hc : ∀ i, CountImpl.ArithmeticCountCondition (fun s => ∑ a, c a * x (σ i s) (b a)) (e i)) : c = 0 := by
+    {c : Fin k → ℂ} (hc : ∀ i, L2RiemannRoch.ArithmeticCountCondition (fun s => ∑ a, c a * x (σ i s) (b a)) (e i)) : c = 0 := by
   obtain ⟨y', hy'⟩ := hE.dEqNatDegree H hM (y := ∑ a, aeval φ (C (c a)) * b a) fun i => by
     simpa only [map_sum, map_mul, aevalEqEval_5, eval_C] using hc i
   obtain ⟨q, hq, -⟩ := H.basis y'

@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.CexpIdentityTsumMulLeft
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.SummableMFourier
 public import P.ThetaIntegralModels.ThetaConstants.ProdGt
@@ -45,7 +45,7 @@ private lemma expEqOne_16 (N : ℕ) (s : Fin g → ℤ) (z : Fin g → ℂ) :
     expInProof_125 N (-s) z * expInProof_125 N s z = 1 := by
   rw [← expIdentity_284, neg_add_cancel, expEqOne_36]
 
-private lemma SummableExpCondition.isomorphicImpl {N : ℕ} (hN : N ≠ 0) {f : (Fin g → ℂ) → ℂ}
+private lemma SummableExpCondition.unique {N : ℕ} (hN : N ≠ 0) {f : (Fin g → ℂ) → ℂ}
     {a b : (Fin g → ℤ) → ℂ} (ha : SummableExpCondition N f a) (hb : SummableExpCondition N f b) : a = b := by
   have hsum : Summable fun m => ‖(a - b) m‖ := by
     refine ((ha 0).1.add (hb 0).1).of_nonneg_of_le (fun _ => norm_nonneg _) fun m => ?_
@@ -349,7 +349,7 @@ private lemma SummableExpCondition.mvPolynomialEqCoeff_2 {N : ℕ} (hN : N ≠ 0
     · rw [hf z]
       exact (((Equiv.addRight s).hasSum_iff
         (f := fun m => a m * expInProof_125 N m z)).mpr (ha z).2).mul_left _
-  exact congrFun (h1.isomorphicImpl hN h2) m
+  exact congrFun (h1.unique hN h2) m
 
 private lemma isHomogeneousEqEval_6 {N k : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ}
     {f : (Fin g → ℂ) → ℂ}
@@ -390,9 +390,9 @@ private lemma aIdentity_166 {N : ℕ} (hN : N ≠ 0) {f : (Fin g → ℂ) → �
     {a : (Fin g → ℤ) → ℂ} (ha : SummableExpCondition N f a) : arithmeticAbelianHeights_107 N f = a := by
   have h : ∃ a, SummableExpCondition N f a := ⟨a, ha⟩
   simp only [arithmeticAbelianHeights_107, h, ↓reduceDIte]
-  exact h.choose_spec.isomorphicImpl hN ha
+  exact h.choose_spec.unique hN ha
 
-theorem inlInrNe : MatrixSiegelCondition_25 := by
+theorem inlInrNe : ThetaFormsFinrankLe := by
   classical
   intro g N k τ hN hk hτ
   have inlInr : N ≠ 0 := hN.ne'
@@ -422,12 +422,12 @@ theorem inlInrNe : MatrixSiegelCondition_25 := by
         rfl }
   have hinj : Function.Injective Φ := by
     rw [injective_iff_map_eq_zero]
-    intro f rEqZero
+    intro f argumentInProof_438
     obtain ⟨G, hG, hfG⟩ := isHomogeneousEqEval_6 f.2
     have ha := hexpImpl f f.2
     have hres : ∀ r : Fin g → Fin (k * N ^ 2),
         arithmeticAbelianHeights_107 N (f : (Fin g → ℂ) → ℂ) (fun j => ((r j : ℕ) : ℤ)) = 0 :=
-      fun r => congrFun rEqZero r
+      fun r => congrFun argumentInProof_438 r
     have hqp : ∀ (p : Fin g → ℤ) (z : Fin g → ℂ),
         (f : (Fin g → ℂ) → ℂ) (z + toAffinePoint_3 τ (fun j => (N : ℤ) * p j) 0) =
           expInProof_45 N k τ p * expInProof_125 N (-fun j => ((k * N ^ 2 : ℕ) : ℤ) * p j) z *

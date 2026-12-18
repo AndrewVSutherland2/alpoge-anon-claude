@@ -135,7 +135,7 @@ theorem elimInrTransposeLinearEquivMem {N : ℕ} {d : toLexInProof B r → ℂ} 
 
 include a in
 theorem submoduleSubmoduleIdentity_10 (l2Impl : MinpolyIdentityIsOpenCondition) {U : CoeffConstantZeroCondition B.E.n} {N : ℕ} {v : toLexInProof B r → ℤ} (pj : B.E.AddSubmonoidFormIsHomogeneousData U N (zModMatrix v)) (hU : B.E.IntegralIdentityLogCondition U (B.filterInProof_4 p))
-    {𝔭 : SiegelModularVarieties.Lie (g + r)} (h1 : ∀ A, A ∈ 𝔭 ↔ OptimalSubvarieties.LowLieCondition A) (h2 : OptimalSubvarieties.SubSubmoduleCondition 𝔭 p.1) (h3 : OptimalSubvarieties.submoduleSubmodule 𝔭 p.1 = OptimalSubvarieties.detEqUniv g r)
+    {𝔭 : SiegelModularVarieties.Lie (g + r)} (h1 : ∀ A, A ∈ 𝔭 ↔ OptimalSubvarieties.LowLieCondition A) (h2 : OptimalSubvarieties.SubSubmoduleCondition 𝔭 p.1) (h3 : OptimalSubvarieties.submoduleSubmodule 𝔭 p.1 = OptimalSubvarieties.upperLeftSiegelDomain g r)
     (h : submoduleInProof_49 (intermediateFieldAlgebraicClosure B r) (fun e => v e) (contDiffAtEqFderiv p) Δ) : B.D.pm B.D.y₀ *ᵥ prodEqMul Δ = prodEqMul Δ ∧ Δ ∈ SubmoduleFinAttributeCandData.aevalNeElim (submoduleSubmodule (𝔭, U) p) p := by
   have instIsUltrametricDistMatrix := SubmoduleCondition_4.submoduleSubmoduleIdentity hU
   obtain ⟨-, -, -, -, -, -, s1, -, s2⟩ := b.addBound_3 _ U _ instIsUltrametricDistMatrix

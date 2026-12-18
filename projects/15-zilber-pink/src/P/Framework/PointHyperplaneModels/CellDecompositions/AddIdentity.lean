@@ -120,9 +120,9 @@ theorem appHz_4 (c : TopIntSmulSubData M) (φ : M.toSubmoduleSystem.Hom N.toSubm
     (hφ : ∀ A : M.Sub Unit, FiniteMassSubmoduleSystem.rank (M := N) (φ.app Unit A) = FiniteMassSubmoduleSystem.rank A) (c' : TopIntSmulSubData N)
     (hz : c'.z = FiniteMassSubmoduleSystem.mapFiltration φ hφ c.z) (hz' : c'.z' = FiniteMassSubmoduleSystem.mapFiltration φ hφ c.z') (y : M.F) :
     FiniteMassSubmoduleSystem.mapFiltration φ hφ (c.valueNonnegPolynomialLe.mapFiltration y) = c'.valueNonnegPolynomialLe.mapFiltration (FiniteMassSubmoduleSystem.mapFiltration φ hφ y) := by
-  have e : (submonoidEnd.coeffEqSupport (Frobenius.ackMembership K) y).hom φ hφ = submonoidEnd.coeffEqSupport _ (FiniteMassSubmoduleSystem.mapFiltration φ hφ y) :=
+  have e : (submonoidEnd.coeffEqSupport (Frobenius.identity K) y).hom φ hφ = submonoidEnd.coeffEqSupport _ (FiniteMassSubmoduleSystem.mapFiltration φ hφ y) :=
     L2Filtration.ext (funext fun _ => rfl)
-  have h := submonoidEnd.appHz (submonoidEnd.coeffEqSupport (Frobenius.ackMembership K) y) 0 OnePoint.infty c φ hφ c' hz hz'
+  have h := submonoidEnd.appHz (submonoidEnd.coeffEqSupport (Frobenius.identity K) y) 0 OnePoint.infty c φ hφ c' hz hz'
   rwa [e, submonoidEnd.submonoidEndComapBoundEq_2, submonoidEnd.submonoidEndComapBoundEq_2, eq_comm] at h
 
 variable (j : ℕ) (s : OnePoint K) (c : TopIntSmulSubData M)
@@ -152,7 +152,7 @@ variable {z} {n n' : M.F}
 theorem matrixIdentity_323 (hn : L2Filtration.IsOpposite n n') (hk : ∀ s, L2Filtration.PairingsCancelOnSteps n n' (z s))
     (h₁ : L2Filtration.PairingsCancelOnSteps c.z c.z' n) (h₂ : L2Filtration.PairingsCancelOnSteps c.z c.z' n') :
     conePairing ((univInvFun_2 z).subInProof_12 j s c) n = ∑ s, conePairing (z s) n ∧
-      conePairing (univInvFun_2 z) (submonoidEnd.coeffEqSupport _ n) = ∑ s, conePairing (z s) n ∧ IdealIndRenameBindData n n' ((univInvFun_2 z).subInProof_12 j s c) := by
+      conePairing (univInvFun_2 z) (submonoidEnd.coeffEqSupport _ n) = ∑ s, conePairing (z s) n ∧ ConePairingsCancelAt n n' ((univInvFun_2 z).subInProof_12 j s c) := by
   have : ∑ s, conePairing (z s) n + ∑ s, conePairing (z s) n' = 0 := by
     rw [← Finset.sum_add_distrib]; exact Finset.sum_eq_zero fun u _ => (hn.sEqStep (z u)).1 (hk u)
   have := matrixBound_81 z j s h₁

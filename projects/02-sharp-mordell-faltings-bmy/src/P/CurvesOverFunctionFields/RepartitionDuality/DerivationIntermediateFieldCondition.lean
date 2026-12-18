@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.FilterConditionLogBoundCond
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl.SupportSmulEqSmulDefTheory
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds.SupportSmulEqSmulDefTheory
 
 open Arithmetic.FunctionFieldCurves
 
@@ -99,4 +99,4 @@ theorem wMembership_18 (hspanImpl : Submodule.span Ω (existsMvPolynomialAeval_3
   have : j (comb b) - comb b = 0 := by rw [← hCombIdentity, hd0Impl, map_zero]
   exact sub_eq_zero.1 this
 
-end Arithmetic.FunctionFieldCurves.PointsImpl.SupportSmulEqSmulDefTheory
+end Arithmetic.FunctionFieldCurves.ModuliBounds.SupportSmulEqSmulDefTheory

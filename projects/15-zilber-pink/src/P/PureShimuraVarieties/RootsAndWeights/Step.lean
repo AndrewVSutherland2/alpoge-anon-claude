@@ -55,7 +55,7 @@ theorem triMapIntCastEq (j : Fin r) : B L (S σ (B L (P.e i) (P.f i))) (S σ (P.
 theorem hfSImpl : B L (S σ (B L (P.e i) (P.f i))) (S σ (P.f i)) = -(2 : ℂ) • S σ (P.f i) := by
   rw [← mulVecDotProductEq_2, (triImpl P).relIndexIdentity, (triImpl P).two, mapMulMulVecEq, map_neg, map_intCast]; simp
 include cm
-theorem step2Impl {y : MatrixMvPolynomialCondition n ℝ} (hy : y ∈ pts L) (a : ∀ z ∈ submoduleInProof_24 L P.e P.f, B L (comapIdentity y) (S σ z) = B L (comapIdentity J) (S σ z)) (m : P.μ σ i ≠ 0) :
+theorem step2Impl {y : MatrixMvPolynomialCondition n ℝ} (hy : y ∈ periodPoints L) (a : ∀ z ∈ submoduleInProof_24 L P.e P.f, B L (comapIdentity y) (S σ z) = B L (comapIdentity J) (S σ z)) (m : P.μ σ i ≠ 0) :
     (P.μ σ i : ℂ) ^ 2 = 1 ∧ 0 < (σ (P.c i)).re ∧ ∀ p q : ℝ, 0 < p → p ^ 2 - 4 * (σ (P.c i)).re * q ^ 2 = 1 → ∃ y' ∈ hermitianDomain L y,
       comapIdentity y' = comapIdentity y + (P.μ σ i * I / 2) • ((p - 1 : ℂ) • S σ (B L (P.e i) (P.f i)) -
         (2 * q : ℂ) • (S σ (P.e i) - ((σ (P.c i)).re : ℂ) • S σ (P.f i))) := by
@@ -64,7 +64,7 @@ theorem step2Impl {y : MatrixMvPolynomialCondition n ℝ} (hy : y ∈ pts L) (a 
   exact step1Impl hy (mulVecDotProductEq_2 σ (P.e i) (P.f i)).symm (by rw [triMapIntCastEq, t.two]; simp) (hfSImpl P σ i) (by rw [(t.toSubmoduleInProof_2 i).equivPerm cm, t.starIdentity_2, mapMulMulVecEq, rc])
     (by rw [((t.toSubmoduleInProof_2 i).colIdentity (t.memSupportIffCoeffSum i)).equivPerm cm, t.mvPolynomialPolynomial_2, map_neg]) (by rw [a _ (submoduleMembership_5 i), torsionPoints]) (by rw [a _ (submoduleMembership_9 i), hdfImpl P cm]) (valueNeZero_22 (t.canonicalHeights_2 i))
     (fun z => (map_ne_zero σ).2 (t.coeffEqF i) (by rw [← rc, z, ofReal_zero])) m
-theorem canonicalHeights_28 (hJImpl : J ∈ pts L) (m1 : (P.μ σ i : ℂ) ^ 2 = 1) : idealInProof_8 L (P.e i) ∧ idealInProof_8 L (P.f i) := by
+theorem canonicalHeights_28 (hJImpl : J ∈ periodPoints L) (m1 : (P.μ σ i : ℂ) ^ 2 = 1) : idealInProof_8 L (P.e i) ∧ idealInProof_8 L (P.f i) := by
   have t := triImpl P
   rcases mul_self_eq_one_iff.1 ((sq _).symm.trans m1) with k | k
   · have a := (powEqZero_7 hJImpl ((hdfImpl P cm σ i).trans (by rw [k, mul_one]))).cjImpl σ.symm
@@ -106,8 +106,8 @@ theorem evalIffAeval {c : ℂ} (subalgebraMatrixOfReal : c ∈ E) (cr : star c =
     exact ⟨by by_contra! h; nlinarith, by linear_combination 4 * (ρ l).re * k⟩
 end
 
-theorem ackMembership (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.FullImpl) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) :
-    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ (∀ j, P'.μ σ₀ j = P.μ σ₀ j - A j i * P.μ σ₀ i) ∧
+theorem ackMembership (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ periodPoints L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.ConjugatesCommute) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) :
+    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ (∀ j, P'.μ σ₀ j = P.μ σ₀ j - A j i * P.μ σ₀ i) ∧
       ∀ σ, ¬ valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
   by_cases m0 : P.μ σ₀ i = 0
   · exact ⟨J, mem_connectedComponentIn hJImpl, P, F, by simp [m0], fun _ _ => rfl⟩
@@ -182,8 +182,8 @@ theorem ackMembership (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pt
     simp only [Pi.neg_apply]
     split_ifs <;> ring
 
-theorem matrixNeNatAbs (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.FullImpl) (σ₀ : valuationSubringArithmeticAction) {μ : Fin r → ℤ} (w : TwoNegCondition A (P.μ σ₀) μ) :
-    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ P'.μ σ₀ = μ ∧ ∀ σ, ¬ valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
+theorem matrixNeNatAbs (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ periodPoints L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.ConjugatesCommute) (σ₀ : valuationSubringArithmeticAction) {μ : Fin r → ℤ} (w : TwoNegCondition A (P.μ σ₀) μ) :
+    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ P'.μ σ₀ = μ ∧ ∀ σ, ¬ valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
   obtain ⟨m, o, rfl⟩ := w
   induction o with
   | z => exact ⟨J, mem_connectedComponentIn hJImpl, P, F, by simp, fun _ _ => rfl⟩
@@ -197,7 +197,7 @@ theorem matrixNeNatAbs (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ p
 theorem move : IsAlgClosedCharZeroCondition_3 := fun n L J hJImpl E r A P cm F μ w h => by
   classical
   obtain ⟨θ, hEMembership_2, -, hStarIdentity, valuationSubringInProof_117, T, T1, T2Impl⟩ := mvPolynomialIffValuation cm
-  have ind : ∀ T' ⊆ T, ∃ y ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L y E A ⊤, P'.FullImpl ∧ ∀ σ ∈ T, P'.μ σ = if σ ∈ T' then μ σ else P.μ σ :=
+  have ind : ∀ T' ⊆ T, ∃ y ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L y E A ⊤, P'.ConjugatesCommute ∧ ∀ σ ∈ T, P'.μ σ = if σ ∈ T' then μ σ else P.μ σ :=
     fun T' => by
     induction T' using Finset.induction_on with
     | empty => exact fun _ => ⟨J, mem_connectedComponentIn hJImpl, P, F, by simp⟩

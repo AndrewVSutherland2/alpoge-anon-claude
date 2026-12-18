@@ -1,11 +1,11 @@
 import P.DiophantineApplications.DirectionalValuations.EdgeDir
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
-theorem DualNumberInProof.notLtAbsurdLe {p : ℕ} (S : DualNumberInProof p K F D) (d : S.Dir) {g h : F} (H : S.w d g ≤ S.w d h) : S.finsuppStrictBound g ≤ S.finsuppStrictBound h :=
+theorem DualNumberInProof.notLtAbsurdLe {p : ℕ} (S : DirectionalSystem p K F D) (d : S.Dir) {g h : F} (H : S.w d g ≤ S.w d h) : S.baseValuation g ≤ S.baseValuation h :=
   not_lt.1 fun c => absurd H (not_le.2 (DualNumberInProof.eqOrNeZeroLtIffLt S d c))
 
 theorem maxIdentity_3 {w : Valuation F Γ} {u : Fin 4 → F} {i : Fin 4} : w (u i) = maxCoordinateValuation w u ↔ ∀ j, w (u j) ≤ w (u i) :=
@@ -16,32 +16,32 @@ theorem existsExistsMemEqSupUniv_2 (w : Valuation F Γ) (u : Fin 4 → F) : ∃ 
   have ⟨j, _, hj⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun i => w (u i)
   ⟨j, hj.symm⟩
 
-theorem maxIdentityAlgebraMapEq {u : Fin 4 → F} (hu : ∀ i, u i ≠ 0) (S : DualNumberInProof 2 K F D) (hm : ¬ MatrixAlgCondition u S) {i : Fin 4}
-    (hi : S.finsuppStrictBound (u i) = maxCoordinateValuation S.finsuppStrictBound u) (d : S.Dir) : S.w d (u i) = maxCoordinateValuation (S.w d) u := by
+theorem maxIdentityAlgebraMapEq {u : Fin 4 → F} (hu : ∀ i, u i ≠ 0) (S : DirectionalSystem 2 K F D) (hm : ¬ MatrixAlgCondition u S) {i : Fin 4}
+    (hi : S.baseValuation (u i) = maxCoordinateValuation S.baseValuation u) (d : S.Dir) : S.w d (u i) = maxCoordinateValuation (S.w d) u := by
   refine maxIdentity_3.2 fun j => ?_
-  obtain ⟨c, hc⟩ : ∃ c : K, S.finsuppStrictBound (u j / u i - algebraMap K F c) < 1 := by
+  obtain ⟨c, hc⟩ : ∃ c : K, S.baseValuation (u j / u i - algebraMap K F c) < 1 := by
     by_contra h; exact hm ⟨i, j, hi, fun c hc => h ⟨c, hc⟩⟩
   have pos : ∀ w : Valuation F Γ, 0 < w (u i) := fun w => zero_lt_iff.2 (by simp [hu i])
-  have h0 : S.finsuppStrictBound (u j / u i) ≤ 1 := by rw [map_div₀, div_le_one₀ (pos _)]; exact maxIdentity_3.1 hi j
-  have h1 : S.finsuppStrictBound (algebraMap K F c) ≤ 1 := by
-    simpa using S.finsuppStrictBound.map_sub_le h0 hc.le
+  have h0 : S.baseValuation (u j / u i) ≤ 1 := by rw [map_div₀, div_le_one₀ (pos _)]; exact maxIdentity_3.1 hi j
+  have h1 : S.baseValuation (algebraMap K F c) ≤ 1 := by
+    simpa using S.baseValuation.map_sub_le h0 hc.le
   have h2 : S.w d (algebraMap K F c) ≤ 1 := by
     rcases eq_or_ne (algebraMap K F c) 0 with z | n
     · simp [z]
     rw [multiplicativeIff (by simpa using n) one_ne_zero] at h1 ⊢
-    rw [S.size, S.const]; rwa [S.hPrimrecSuccEqZero] at h1
+    rw [S.size, S.const]; rwa [S.ord_baseValuation_eq_zero] at h1
   have h3 : S.w d (u j / u i - algebraMap K F c) < 1 := by
     simpa using DualNumberInProof.eqOrNeZeroLtIffLt S d (h := 1) (by simpa using hc)
   have h4 : S.w d (u j / u i) ≤ 1 := by simpa using (S.w d).map_add_le h3.le h2
   rwa [map_div₀, div_le_one₀ (pos _)] at h4
 
-theorem ValuationEvalCondition.atTopAlgebraMap {u : Fin 4 → F} {B : Set F} (C : ValuationEvalCondition D B fun δ q => univImageUniv D δ q u) (s : SubMatrixRelEqCases D u)
-    (hB : algebraMapIdentity u ⊆ B) : ∃ x, MatrixAlgCondition u (C.S x) := by
+theorem ValuationEvalCondition.atTopAlgebraMap {u : Fin 4 → F} {B : Set F} (C : ValuationEvalCondition D B fun δ q => univImageUniv D δ q u) (s : FourTermSolution D u)
+    (hB : baseSet u ⊆ B) : ∃ x, MatrixAlgCondition u (C.S x) := by
   by_contra h
   push_neg at h
-  obtain ⟨i, hi⟩ := existsExistsMemEqSupUniv_2 (C.S C.root).finsuppStrictBound u
+  obtain ⟨i, hi⟩ := existsExistsMemEqSupUniv_2 (C.S C.root).baseValuation u
   have pos : ∀ w : Valuation F Γ, 0 < w (u i) := fun w => zero_lt_iff.2 (by simp [s.ne i])
-  have all := C.cardBound (fun x => (C.S x).finsuppStrictBound (u i) = maxCoordinateValuation (C.S x).finsuppStrictBound u) (fun e e' he hx => maxIdentity_3.2 fun j => by
+  have all := C.cardBound (fun x => (C.S x).baseValuation (u i) = maxCoordinateValuation (C.S x).baseValuation u) (fun e e' he hx => maxIdentity_3.2 fun j => by
     obtain ⟨-, -, l, -, t⟩ := C.edge e e' he
     have := (t _ (getMemUnivImage (by norm_num) (List.mem_append_left _ (levelSevenMembership D _ u j))
       (List.mem_append_left _ (levelSevenMembership D _ u i)) (s.ne i))).2.2
@@ -58,15 +58,15 @@ theorem ValuationEvalCondition.atTopAlgebraMap {u : Fin 4 → F} {B : Set F} (C 
 theorem ValuationEvalCondition.mulIdentity_10 {B : Set F} {T : (F → F) → (F → F) → Set F} (C : ValuationEvalCondition D B T) (g : F) (hg : ∀ δ q, g ∈ T δ q)
     (k : ℤ) (P : (Σ x, (C.S x).Dir) → Prop)
     (keep : ∀ e e', C.Edge e e' → C.height e'.1 < C.height e.1 → P e → ∀ d, P ⟨e'.1, d⟩)
-    (topIdentity : ∀ e, P e → (∃ e', C.Edge e e') ∨ k ∣ primrecSucc ((C.S e.1).w e.2 g)) (x : C.V) :
-    ∀ d, d ∉ C.evalInProof_2 x → P ⟨x, d⟩ → k ∣ primrecSucc ((C.S x).w d g) := by
+    (topIdentity : ∀ e, P e → (∃ e', C.Edge e e') ∨ k ∣ ord ((C.S e.1).w e.2 g)) (x : C.V) :
+    ∀ d, d ∉ C.evalInProof_2 x → P ⟨x, d⟩ → k ∣ ord ((C.S x).w d g) := by
   induction' hn : C.height x using Nat.strong_induction_on with n ih generalizing x
   intro d hd hp
   refine (topIdentity _ hp).elim (fun ⟨⟨y, d'⟩, he⟩ => ?_) id
   obtain ⟨ex, lt⟩ := (C.side _ _ he).resolve_left hd
   obtain ⟨-, -, l, -, t⟩ := C.edge _ _ he
-  have o : primrecSucc ((C.S y).w d' g) = -primrecSucc ((C.S x).w d g) := (t g (hg _ _)).1
-  have fin : (Function.support fun a => primrecSucc ((C.S y).w a g)).Finite := (C.S y).fin g
+  have o : ord ((C.S y).w d' g) = -ord ((C.S x).w d g) := (t g (hg _ _)).1
+  have fin : (Function.support fun a => ord ((C.S y).w a g)).Finite := (C.S y).fin g
   have sum := (C.S y).sum g
   rw [finsum_eq_sum_of_support_subset _ (s := insert d' (fin.toFinset.erase d')) (fun a ha => by
     by_cases c : a = d' <;> simp_all), Finset.sum_insert (by simp), o, neg_add_eq_zero] at sum

@@ -12,10 +12,10 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 
 section Bounds
 
-private theorem addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega : b + 2 ≠ 0) (b + 2)).trans (hG.2 b)
 
-private theorem powBoundInProof_1956 {G : ℕ → ℕ} (hG : ValuationCondition G) {b : ℕ} (hb : 1 ≤ b) :
+private theorem powBoundInProof_1956 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b : ℕ} (hb : 1 ≤ b) :
     b ^ 3 + 6 * b ^ 2 + 12 * b + 8 ≤ G b :=
   calc b ^ 3 + 6 * b ^ 2 + 12 * b + 8 = (b + 2) ^ 3 := by ring
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (Nat.succ_pos _) (by omega : 3 ≤ b + 2)

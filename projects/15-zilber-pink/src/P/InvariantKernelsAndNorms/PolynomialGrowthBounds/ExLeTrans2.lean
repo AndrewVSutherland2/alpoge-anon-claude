@@ -8,14 +8,14 @@ open Matrix Complex PureShimura.L PureShimura.InvariantKernel PureShimura.Automo
 open W (TrdegOverCondition_2 matrixInProof_6 aevalIff_2 IsStarProjectionCondition PrimeMatrixCondition DenMatrixCondition matrixInProof_7 SecNilIsNilpotentSecData submoduleAddSubmonoid subgroupRingAut subgroupInProof_4 CardCondition PowLePowRightOneLeTwoCondition)
 open AutomorphicForms (adjoinEqA BasisAevalIdentityCondition)
 open SiegelModularVarieties (Pt matrixSymplecticGroup)
-def matrixInProof_3 (g M : ℕ) : Prop := ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → ContainsSpecialLinearImpl D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
+def matrixInProof_3 (g M : ℕ) : Prop := ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → HasNonscalarCommutant D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
   ∀ D ι r τ B 𝒥 Γ d k, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι B B → submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → d ≤ B →
     SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
 def SubalgebraCondition_13 (g M : ℕ) : Prop := ∀ q p b c₁, 0 < b → ArithmeticActionDenCondition g M b → FinrankConditionDimCondition fun c D B _ t => ∀ r τ 𝒥 Γ k,
   submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ →
   (∀ i B' l, KInProof D B' (t i) l → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ (B + B') c₁ l k) → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} {t₀ : Fin 2 → FlipCondition D₀.n ℚ} (W : subgroupInProof D₀ t₀)
-variable (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrixCondition_5) (expMemC_2 : SubsemiringDepAevalIffCondition_3) (addBoundMvPolynomial : MatrixSubsemiringDepCondition) (C : CutOutInWeightImpl D₀ y₀ t₀) (n : ℕ)
+variable (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrixCondition_5) (expMemC_2 : SubsemiringDepAevalIffCondition_3) (addBoundMvPolynomial : MatrixSubsemiringDepCondition) (C : FixingInvolutionPair D₀ y₀ t₀) (n : ℕ)
 include mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C
 theorem ackMembership (i : Fin 2) : ∃ π > 0, ∀ g M N q a b c, matrixInProof_3 g M → SubalgebraCondition_13 g M → SubmonoidEndIntermediateField_4 n g N → 0 < N → 0 < a → 0 < b → ArithmeticActionDenCondition g M (N * b) → ∃ e,
     ∀ D ι X (t : Fin 2 → _) α l r τ 𝒥 M' k, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → submonoidInProof_4 D X α → l * α = α * t i → 0 < M' →
@@ -75,13 +75,13 @@ theorem gen (cn : BasisAevalIdentityCondition) (mu : SubringSubalgebraCondition_
         (∀ γ ∈ D.subMembership 3, ∀ T y, aevalIff_2 l y = y → SecNilIsNilpotentSecData D T y → ∃ φ, DetToRCondition ((X + B + T + 2) ^ c) (τ i l y)
           (τ i (isAlgebraicIff γ * l * isAlgebraicIff γ⁻¹) (arithmeticAction γ y)) φ) ∧ AevalIffMatrixCondition W i (α i l * ι) l (τ i l) (X + B) c) →
       ∀ β : ℝ, ((X + M + k + B + T + 2 : ℕ) : ℝ) ^ e ≤ β → ∃ F, FamImpl D (aevalIff_2 ι y₀) t η (D.subMembership M) B T (w * k) β F := by
-  choose π hAlgebraMapNeZero_2 one using ackMembership W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C n
+  choose π argumentInProof_406 one using ackMembership W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C n
   obtain ⟨M₀, m0, h⟩ := dvdMulRightDvdMulLeftGt (dvdMulRightDvdMulLeftGt (mu g) (dvdOfMulRightDvdDvdOfMulLeftDvdMap g)) (dvdMulRightDvdMulLeftGt (minpolyIdentity g) (inr g))
   obtain ⟨⟨⟨⟨b₁, b1Impl, submoduleInProof_8⟩, -⟩, dvdOfMulRightDvdDvdOfMulLeftDvdMap⟩, minpolyIdentity, inr⟩ := h M₀ m0 dvd_rfl
   obtain ⟨p₀, b₀, p0, b0Impl, maxNumInProof⟩ := maxNumInProof n g q
   obtain ⟨N, inlInr_2, onePosOneMul_2⟩ := onePosOneMul_2 n g
   replace onePosOneMul_2 : SubmonoidEndIntermediateField_4 n g N := fun D l r τ B q p b 𝒥 a s h u ⟨v, C, C0, e⟩ => onePosOneMul_2 D l r τ B q p b 𝒥 C a s h v u C0 e
-  have pp := mul_pos b1Impl (Finset.prod_pos fun j (_ : j ∈ Finset.univ) => hAlgebraMapNeZero_2 j)
+  have pp := mul_pos b1Impl (Finset.prod_pos fun j (_ : j ∈ Finset.univ) => argumentInProof_406 j)
   choose a singleIdentity using fun j => (((Finset.dvd_prod_of_mem π (Finset.mem_univ j)).mul_left b₁).mul_left p₀)
   replace submoduleInProof_8 : ArithmeticActionDenCondition g M₀ (N * (b₀ * (b₁ * ∏ j, π j))) := fun δ s τ u v w => by
     rw [show N * (b₀ * (b₁ * ∏ j, π j)) = b₁ * (N * b₀ * ∏ j, π j) by ring, ← mul_assoc, pow_mul, submoduleInProof_8 δ s τ u v w, ← pow_mul]
@@ -179,8 +179,8 @@ theorem evalIdentityGen (cn : BasisAevalIdentityCondition) (mu : SubringSubalgeb
   obtain ⟨W, evalIdentity_61⟩ := evalIdentity_61 D₀ y₀ t₀ cr
   obtain ⟨c, q, η, hValuePos_3, evalIdentity_61⟩ := evalIdentity_61 n
   obtain ⟨_, _, _, _, _, _, C⟩ := cr
-  choose w finsuppStrictBound e h using fun g => gen W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C.cut n cn mu withLpEqStar maxNumInProof onePosOneMul_2 inlIdentity_10 dvdOfMulRightDvdDvdOfMulLeftDvdMap minpolyIdentity inr c g q
-  have p := Finset.prod_pos fun g (_ : g ∈ Finset.range (c + 1)) => finsuppStrictBound g
+  choose w argumentInProof_399 e h using fun g => gen W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C.cut n cn mu withLpEqStar maxNumInProof onePosOneMul_2 inlIdentity_10 dvdOfMulRightDvdDvdOfMulLeftDvdMap minpolyIdentity inr c g q
+  have p := Finset.prod_pos fun g (_ : g ∈ Finset.range (c + 1)) => argumentInProof_399 g
   refine ⟨(∏ g ∈ Finset.range (c + 1), w g + 1 + 2) * ∑ g ∈ Finset.range (c + 1), e g, ⟨_, η⟩, ⟨p, hValuePos_3⟩,
     fun D ι X t s totalDegreeIffEval toAffinePoint ex M k B T M0 M3Impl => ?_⟩
   obtain ⟨g, gc, α, r, τ, topEquivFin, pl⟩ := evalIdentity_61 D ι X t B s totalDegreeIffEval toAffinePoint ex

@@ -16,9 +16,9 @@ open Classical in
 def IsLocalizationAwayCondition : Prop := SubmonoidEndCondition fun D C ζ => ∀ (m₀ n N e M X : ℕ) (K : Type) [Field K] [CharZero K] [IsAlgClosed K] (j : K →+* ℂ)
   (Ψ : Finset K) (t : Fin n → K) (b : Option (Fin (C.r 3)) → K) c₀, ∀ p ∈ D.X, 0 < N → 0 < e → 0 < M → C.θ 3 p c₀ ≠ 0 →
   IsTranscendenceBasis ℚ t → (∀ o, b o ∈ insert 0 Ψ ∧ j (b o) = M * o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ p)) →
-  PureShimuraBounds.ContainsSpecialLinearImpl X → C.r 3 + m₀ + n + N + e + M + Ψ.card < X → PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringValuationCondition_3 C ζ m₀ X → (∀ ψ ∈ Ψ, PureShimuraBounds.IdealMvPolynomialCondition_6.subringInProof_5 t (N * ψ) X) →
+  PureShimuraBounds.IsLarge X → C.r 3 + m₀ + n + N + e + M + Ψ.card < X → PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringValuationCondition_3 C ζ m₀ X → (∀ ψ ∈ Ψ, PureShimuraBounds.IdealMvPolynomialCondition_6.subringInProof_5 t (N * ψ) X) →
   ∀ a m (I : CardZModCondition C m) (s : K → Fin m) (s' : Fin n → Fin m) x (k : snocLast) [NumberField k] (y : Fin m → k) (P : ℕ) (𝒬 : valuationSubringInProof),
-    DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → RelativeInequalityAt I ζ x (fun i => y i) → SiegelOptimalBounds.E 9 X ≤ P → y I.z ≠ 0 →
+    DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → EncodesThetaRatios I ζ x (fun i => y i) → SiegelOptimalBounds.E 9 X ≤ P → y I.z ≠ 0 →
     (∀ f : MvPolynomial ↥(insert 0 Ψ) ℤ, aeval Subtype.val f = 0 → aeval (fun ψ => y (s ψ.1)) f = 0) →
     (∀ o, y (s (b o)) = M * y (o.elim I.ζ (I.u false))) → (∀ i, y (s (t i)) = y I.z ^ a (t i) * y (s' i)) →
     (∀ O, 𝒬 O → let w := O.comap (algebraMap k ℂ); (∀ i, y i ∈ w) ∧
@@ -45,7 +45,7 @@ theorem mulIdentity_221 (uniformPoints_3 : SubringSpanBoundCondition) (hm : MvPo
   have h3 : matrixMvPolynomial_41.card ≤ B := hΨ ▸ (@Finset.card_insert_le _ _ (_) _).trans (by omega)
   have cr : Fintype.card (Fin (C.r 3)) ≤ B := by rw [Fintype.card_fin]; omega
   obtain ⟨q, hq, eq⟩ := PureShimuraBounds.IdealMvPolynomialCondition_6.evalEqZero_28 hB (T := t) (a := fun c => N * b (some c)) cr fun c => h2 _ (hb _).1
-  obtain ⟨W, ofNatCond, dvdRflAlg, rootsInProof_2, v0, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := ackBound hB (N := N) (M := M) (n := n) (by omega) (by omega) (by omega)
+  obtain ⟨W, ofNatCond, dvdRflAlg, rootsInProof_2, v0, v1, v2, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := ackBound hB (N := N) (M := M) (n := n) (by omega) (by omega) (by omega)
   generalize E 1 B = c1 at hq v1
   have x1 := (PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (X := W) e).mul .idImpl
   have x2Impl := x1.mul .idImpl
@@ -56,7 +56,7 @@ theorem mulIdentity_221 (uniformPoints_3 : SubringSpanBoundCondition) (hm : MvPo
   have h4 := ((((PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (X := W) (N * M)).add (PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.idImpl.pow B)).add (x1.add (x2Impl.mul x2Impl))).add
     ((powBoundInProof_2.mul powBoundInProof_2).mul (((z1Impl.mul z1Impl).mul (z1Impl.mul z1Impl)).add ((z1Impl.add (PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (X := W) 1)).mul z1Impl)))).ex rootsInProof_2
   rw [gLePow] at h4
-  generalize E 9 B = mkHu at isDedekindDomainHeightOneSpectrum hCardEqCardFin
+  generalize E 9 B = mkHu at argumentInProof_181 hCardEqCardFin
   refine fun a m I s s' x k _ y P 𝒬 tow hI ht' loc countablePolynomial z0 r1 r2 addBound hQ =>
     ⟨fun O h => ?_, fun l Y Λ lp Pl hMap_6 => ?_⟩
   · obtain ⟨c, -, π, i, i0, -, d, -, f⟩ := hQ O h

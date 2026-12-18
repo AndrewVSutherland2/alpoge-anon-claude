@@ -76,10 +76,10 @@ theorem mvPolynomialFactorial : ArithmeticRelativeFormCondition_8 := by
     rw [show aeval γ (ξ i) = ((d.factorial : ℚ) ^ (d + 1).factorial ^ 2) • aeval γ (𝒮.get i) by
       convert aevalIdentity_113 (hξ i) γ <;> exact Subsingleton.elim _ _] at h
     exact (smul_eq_zero.1 h).resolve_left (pow_ne_zero _ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero d)))
-  · intro f hf rEqZero
+  · intro f hf argumentInProof_438
     obtain ⟨i, rfl⟩ := List.mem_iff_get.1 hf
     have hx : aeval a (ξ i) = c * aeval a (𝒮.get i) := aevalIdentity_285 (hξ i) a
-    refine ⟨⟨i, by rw [hx]; exact mul_ne_zero hc rEqZero⟩, hx, fun b => ?_⟩
+    refine ⟨⟨i, by rw [hx]; exact mul_ne_zero hc argumentInProof_438⟩, hx, fun b => ?_⟩
     have hd' : ∀ l, aeval a (pderiv l (ξ i)) = c * aeval a (pderiv l (𝒮.get i)) := fun l =>
       aevalIdentity_285 (pderivIdentity_6 (hξ i) l) a
     simp only [Matrix.of_apply, hx, hd', valuationIdentity_9, mul_assoc, ← Finset.mul_sum]

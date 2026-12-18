@@ -10,7 +10,7 @@ namespace ZeroFreeHalfPlane
 
 theorem quantitativeInProof_29 : EvalDistinctExpSymCondition.NumberFieldIsGaloisCondition_14 := fun L _ _ _ δ hValueNonneg hδ =>
   weightedPrimeSumBound_of_truncated (primeConditionPrimeDiscr L) hValueNonneg hδ.le
-    (Field.QuantitativeImpl.lamQuantitativeMaxLt L (Field.QuantitativeImpl.arithDegree Field.QuantitativeImpl.galoisPrimeEstimateInputs L) δ hValueNonneg hδ)
+    (Field.GaloisPrimeEstimates.lamQuantitativeMaxLt L (Field.GaloisPrimeEstimates.arithDegree Field.GaloisPrimeEstimates.galoisPrimeEstimateInputs L) δ hValueNonneg hδ)
 
 theorem resolveLeftQuantitative : NeZeroDirichletCharacterCondition_2 :=
   EvalDistinctExpSymCondition.resolveLeft quantitativeInProof_29 valDual

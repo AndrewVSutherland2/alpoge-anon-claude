@@ -16,7 +16,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensiona
     {e : algebraicClosureInProof →+* ℂ}
   {ι : Type} [Fintype ι] {Λ : AddSubgroup E} {f : E → ι → ℂ} {K : intermediateFieldAlgebraicClosure_2}
 
-theorem existsZeroSmulEval_2 (h : SiegelAlgebraMapCondition e Λ f) {g : RingAut algebraicClosureInProof}
+theorem existsZeroSmulEval_2 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {g : RingAut algebraicClosureInProof}
     {σ : RingAut ℂ} (hσ : ∀ x, σ (e x) = e (g x))
     (h₁ : ∀ z (n : ℕ), n ≠ 0 → n • z ∈ Λ → ∃ w, ExplicitBoundsCondition_8 f σ z w)
     (h₂ : ∀ w w' (n : ℕ), n ≠ 0 → n • w ∈ Λ → n • w' ∈ Λ →
@@ -58,7 +58,7 @@ theorem existsZeroSmulEval_2 (h : SiegelAlgebraMapCondition e Λ f) {g : RingAut
     ((subIff_30 (h.pow 2) (two (z := T ![z, z']) (w := ![v, w']) hvImpl b)).1 k 0
       trivial)
 
-theorem rangeIdentity_299 (h : SiegelAlgebraMapCondition e Λ f) {Q : Type} [AddCommGroup Q]
+theorem rangeIdentity_299 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {Q : Type} [AddCommGroup Q]
     {L : AddSubgroup Q} (r : Q →+ E)
     (ker : ∀ a, r a ∈ Λ ↔ a ∈ L) (gEqInl : ∀ z (n : ℕ), n ≠ 0 → n • z ∈ Λ → ∃ a, r a = z)
     (den : ∀ a, ∃ n : ℕ, n ≠ 0 ∧ n • a ∈ L) (Φ : algebraicClosureInProof_2 K →* AddMonoid.End (Q ⧸ L))
@@ -162,7 +162,7 @@ theorem zIdentity_52 (h : IsSymmPosDefCondition Ω) (z : Fin g →
   exact ⟨a, by rw [hP]⟩
 
 theorem addSubgroupInProof_47 (h : AlgebraicClosureMatrixExpConstrData e Ω c ε θ) :
-    SiegelAlgebraMapCondition e (addSubgroupInProof_20 Ω) (expInProof_24 4 Ω) := by
+    IsProjectiveEmbeddingWithAlgTorsion e (addSubgroupInProof_20 Ω) (expInProof_24 4 Ω) := by
   obtain ⟨P, hP⟩ := h.sg.existsToFunMapAdd
   obtain ⟨Λ, m, k⟩ := addSubgroupIff_6 h.sg
   obtain rfl : Λ = addSubgroupInProof_20 Ω := AddSubgroup.ext fun z => by

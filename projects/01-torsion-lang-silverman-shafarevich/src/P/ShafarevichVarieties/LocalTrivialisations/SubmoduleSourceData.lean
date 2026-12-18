@@ -129,7 +129,7 @@ def ProjectiveVarietiesMatrixCondition_2 : Prop := ProjectiveVarietiesCondition_
 def ProjectiveVarietiesCondition_57 : Prop := ProjectiveVarietiesCondition_62 fun n _ d a _ _ θ => ∃ c, ProjectiveVarieties.PosContContinuousOnAnalyticOnNhdData n d a 0 c θ
 def ProjectiveVarietiesCondition_55 : Prop := ProjectiveVarietiesCondition_62 fun n _ d a _ _ θ => ConeEvalCondition n d a 0 θ
 
-structure SubmoduleZModSourceData : Prop extends PostCarrier where
+structure SubmoduleZModSourceData : Prop extends DerivedHypotheses where
   (xNeZeroIsHomogeneousXNotMem : PosDefMatrixCondition) (injectiveNeSubmatrix : TopologicalSpaceAddSubmonoid) (logLeSubmodule : AddSubmonoidProjectiveVarieties) (finitePlaceLeHeight : AddSubmonoidIsOpenCondition) (aLeCard : AddSubmonoidProjectiveVarieties_2) (NumberFieldValuationCondition_3 : EtaleCoordinatesSourceCondition) (submoduleZMod_5 : AddSubmonoidIsHomogeneousCondition)
   (sourceInProof_5 : ContDiffAtDifferentiableAtCondition) (sourceInProof : MetricSpaceTopologicalSpaceCondition) (hMap_16 : AddSubmonoidEtaleCoordinates) (hMap_33 : AddSubmonoidProjectiveVarieties_4) (hMap_43 : AddSubmonoidCoeffCondition_2) (hMap_28 : fractionRingSubalgebraOpens_2) (sourceInProof_2 : NormedAddCommGroupNormedSpace_13)
 
@@ -156,7 +156,7 @@ structure SubmoduleSourceData : Prop where
   hMap_82 : SubmonoidConditionSourceData → ProjectiveVarietiesMatrixCondition_2 → ProjectiveVarietiesCondition_57
   hMap_59 : SubmonoidConditionSourceData → ProjectiveVarietiesCondition_55
 
-theorem SubmoduleZModSourceData_2.submoduleZMod_94 (R : SubmoduleZModSourceData_2) (o : PostCarrier) : SubmoduleZModSourceData :=
+theorem SubmoduleZModSourceData_2.submoduleZMod_94 (R : SubmoduleZModSourceData_2) (o : DerivedHypotheses) : SubmoduleZModSourceData :=
   have co := R.NumberFieldValuationCondition_3 R.sourceInProof_2
   have polynomialMvPolynomial_3 := R.submoduleZMod_5 R.xNeZeroIsHomogeneousXNotMem R.injectiveNeSubmatrix R.logLeSubmodule R.finitePlaceLeHeight co
   have cl := R.hMap_16 R.xNeZeroIsHomogeneousXNotMem R.injectiveNeSubmatrix
@@ -165,12 +165,12 @@ theorem SubmoduleZModSourceData_2.submoduleZMod_94 (R : SubmoduleZModSourceData_
 
 theorem SubmoduleSourceData.mvPolynomialIsHomogeneous_2 (R : SubmoduleSourceData) (o : SubmoduleZModSourceData) (a : ℕ) (ha : 0 < a) : ProjectiveVarieties.ProjectiveVarietiesCondition_4 a 0 := by
   intro N n d J _
-  have c : MvPolynomialEvalCondition_2 := o.toPostCarrier.toBinaryPolynomialSourceConditionSub.toMvPolynomialEvalCondition_2
-  have finsuppStrictBound := R.submoduleInProof_24 c
+  have c : MvPolynomialEvalCondition_2 := o.toDerivedHypotheses.toBinaryPolynomialSourceConditionSub.toMvPolynomialEvalCondition_2
+  have argumentInProof_399 := R.submoduleInProof_24 c
   have w2Impl := R.IsOpenConvexCondition c
   have valuationMapAddEqOfLtLeftEq := R.hMap_51 c w2Impl (R.IdealMvPolynomialCondition_2 c w2Impl)
-  have w : SubmonoidConditionSourceData := ⟨o, R.uniformPointsIffValuationSubring c finsuppStrictBound, w2Impl, R.InlIdentityReprCondition c finsuppStrictBound w2Impl, R.IdealMvPolynomialCondition_2 c w2Impl, R.hMap_35 c finsuppStrictBound, valuationMapAddEqOfLtLeftEq, R.OverIndepCondition c w2Impl, R.hMap_4 o,
-    R.submonoidCondition_3 o (R.hMap_4 o) (R.hMap_6 o) (R.hMap_26 o) (R.hMap_35 c finsuppStrictBound) (R.ContainsSpecialLinearCardCondition_7 c finsuppStrictBound) valuationMapAddEqOfLtLeftEq⟩
+  have w : SubmonoidConditionSourceData := ⟨o, R.uniformPointsIffValuationSubring c argumentInProof_399, w2Impl, R.InlIdentityReprCondition c argumentInProof_399 w2Impl, R.IdealMvPolynomialCondition_2 c w2Impl, R.hMap_35 c argumentInProof_399, valuationMapAddEqOfLtLeftEq, R.OverIndepCondition c w2Impl, R.hMap_4 o,
+    R.submonoidCondition_3 o (R.hMap_4 o) (R.hMap_6 o) (R.hMap_26 o) (R.hMap_35 c argumentInProof_399) (R.ContainsSpecialLinearCardCondition_7 c argumentInProof_399) valuationMapAddEqOfLtLeftEq⟩
   obtain ⟨θ, hθ⟩ := R.hMap_98 w n N d a J
   obtain ⟨κ, hκ⟩ := R.hMap_82 w (R.hMap_97 w) n N d a J θ ha hθ
   exact ⟨κ, θ, hκ, R.hMap_59 w n N d a J θ ha hθ⟩

@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.SpanUniv
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {σ : Type} [Fintype σ] [DecidableEq σ]
@@ -252,4 +252,4 @@ theorem zModGt_5 {h : SubmoduleMaskElimMaskData L} {s : σ → ℝ≥0} {s₀ : 
     exact add_right_cancel h3
   rw [leAntisymmSetoidBoundEq f1 f2]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

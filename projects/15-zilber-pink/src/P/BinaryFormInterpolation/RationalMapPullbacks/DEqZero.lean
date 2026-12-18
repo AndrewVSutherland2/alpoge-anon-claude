@@ -121,7 +121,7 @@ theorem dEqZero_2 {k : ℕ} (m m' : Fin k → K × K) (s c : Fin k → ℕ) (hm 
   induction i using Nat.strong_induction_on with
   | _ i ih =>
   intro hi
-  have hAlgebraMapNeZero : natDegreeLinearLe (m v) ≠ 0 := by
+  have argumentInProof_405 : natDegreeLinearLe (m v) ≠ 0 := by
     intro h0
     have := congrArg (coeff · 1) h0
     simp [natDegreeLinearLe] at this
@@ -154,7 +154,7 @@ theorem dEqZero_2 {k : ℕ} (m m' : Fin k → K × K) (s c : Fin k → ℕ) (hm 
       linear_combination h
     rw [e]
     exact (dvd_neg).2 (dvd_add hD (Finset.dvd_sum hR))
-  rw [pow_succ, mul_dvd_mul_iff_left (pow_ne_zero i hAlgebraMapNeZero)] at h0
+  rw [pow_succ, mul_dvd_mul_iff_left (pow_ne_zero i argumentInProof_405)] at h0
   have hcop : IsCoprime (natDegreeLinearLe (m v)) (natDegreeLinearLe (m' v) ^ (c v - i) *
       ∏ u ∈ Finset.univ.erase v, natDegreeLinearLe (m u) ^ (3 * s u)) :=
     ((hmm' v).pow_right).mul_right (IsCoprime.prod_right fun u hu =>

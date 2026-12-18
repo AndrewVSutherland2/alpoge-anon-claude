@@ -9,15 +9,15 @@ open SubgroupZModCondition (MatrixSubmoduleArithmeticAction subringInProof Eqv i
 theorem existsLog (isAdicCompleteIdeal_2 hCoeffIdentity_6 c₀ : ℕ) : ∃ d, ∀ (X : ℝ) (r N B : ℕ), 2 ≤ X → ((B + 2 : ℕ) : ℝ) ≤ X → 0 < r → 0 < N → 0 < c₀ →
     Real.log r ≤ X ^ isAdicCompleteIdeal_2 → N ≤ (B + 2) ^ hCoeffIdentity_6 → Le X (Real.log (r * N * c₀ : ℕ)) d :=
   ⟨_, fun X r N B hX hB tendstoGtAtTop n0 c0 hr hN => ((Le.add (i := isAdicCompleteIdeal_2) ⟨hX, Real.log_natCast_nonneg r, hr⟩
-    ((Le.valuationIdentity_7 (i := 1) ⟨hX, Nat.cast_nonneg _, by rwa [pow_one]⟩ hCoeffIdentity_6).nonnegativeInProof hN)).add (Le.c hX c₀)).subringLinearMap (Real.log_natCast_nonneg _) (by
+    ((Le.valuationIdentity_7 (i := 1) ⟨hX, Nat.cast_nonneg _, by rwa [pow_one]⟩ hCoeffIdentity_6).of_natCast_le hN)).add (Le.c hX c₀)).subringLinearMap (Real.log_natCast_nonneg _) (by
       rw [Nat.cast_mul, Nat.cast_mul, Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity)]
       linarith [Real.log_le_self (N.cast_nonneg (α := ℝ)), Real.log_le_self (c₀.cast_nonneg (α := ℝ))])⟩
 theorem existsLog_3 (r₀ hCoeffIdentity_6 dvdRflMk ofNatCond_2 cS : ℕ) : ∃ d, ∀ (Z : ℝ) (p B N m N' : ℕ), Le Z p 1 → Le Z (B + 2 : ℕ) 1 → N ≤ (B + 2) ^ hCoeffIdentity_6 →
     m ≤ p ^ ofNatCond_2 → (N' : ℝ) ≤ (N * p + Real.log (((r₀ * N) ^ (r₀ * N * p) ^ dvdRflMk) ^ m : ℕ)) ^ cS → Le Z N' d :=
   ⟨_, fun Z p B N m N' hp hB hN hm h =>
-    have n := (hB.valuationIdentity_7 hCoeffIdentity_6).nonnegativeInProof hN
+    have n := (hB.valuationIdentity_7 hCoeffIdentity_6).of_natCast_le hN
     have a := (Le.c hp.1 r₀).dNotMemAdjoin n
-    (((n.mul hp).add (((((a.dNotMemAdjoin hp).valuationIdentity_7 dvdRflMk).dNotMemAdjoin ((hp.valuationIdentity_7 ofNatCond_2).nonnegativeInProof hm)).dNotMemAdjoin a).subringLinearMap (Real.log_natCast_nonneg _)
+    (((n.mul hp).add (((((a.dNotMemAdjoin hp).valuationIdentity_7 dvdRflMk).dNotMemAdjoin ((hp.valuationIdentity_7 ofNatCond_2).of_natCast_le hm)).dNotMemAdjoin a).subringLinearMap (Real.log_natCast_nonneg _)
       (by rw [← pow_mul]; exact logBound_111 _ _))).pow cS).subringLinearMap N'.cast_nonneg h⟩
 theorem existsCountablePolynomialMatrix (d₀ hCoeffIdentity_6 cN countablePolynomial cH ratFunc_6 isAdicCompleteSpan continuousGtFderiv c matrixInProof_11 cBImpl : ℕ) : ∃ d, ∀ (Z : ℝ) (p B N N' b f : ℕ), 1 < p → Le Z p 1 → Le Z (B + 2 : ℕ) 1 →
     N ≤ (B + 2) ^ hCoeffIdentity_6 → Le Z N' d₀ → p ^ b ≤ (N' * p) ^ cN → f ≤ p ^ countablePolynomial → ∀ n, n = countablePolynomial * (b + 1) → ∀ N₀,
@@ -25,13 +25,13 @@ theorem existsCountablePolynomialMatrix (d₀ hCoeffIdentity_6 cN countablePolyn
       (N₀ + 2) ^ continuousGtFderiv * p ^ c + ((N₀ + 2) ^ continuousGtFderiv + (c + 1) * (f * matrixInProof_11)) + (N * p) ^ cBImpl : ℕ) d :=
   ⟨_, fun Z p B N N' b f h1 hp hB hN h' hb hf n e N₀ e' =>
     have k := Le.c hp.1
-    have existsIsUnitFactorial_2 : Le Z (p ^ n : ℕ) _ := (((((h'.dNotMemAdjoin hp).valuationIdentity_7 cN).nonnegativeInProof hb).dNotMemAdjoin hp).valuationIdentity_7 countablePolynomial).nonnegativeInProof (by rw [e, ← pow_succ, ← pow_mul, mul_comm])
-    have p2 : Le Z (p ^ (2 * n) : ℕ) _ := (existsIsUnitFactorial_2.valuationIdentity_7 2).nonnegativeInProof (by rw [← pow_mul, mul_comm])
-    have n0 : Le Z N₀ _ := ((p2.dNotMemAdjoin h').dNotMemAdjoin p2).nonnegativeInProof e'.le
+    have existsIsUnitFactorial_2 : Le Z (p ^ n : ℕ) _ := (((((h'.dNotMemAdjoin hp).valuationIdentity_7 cN).of_natCast_le hb).dNotMemAdjoin hp).valuationIdentity_7 countablePolynomial).of_natCast_le (by rw [e, ← pow_succ, ← pow_mul, mul_comm])
+    have p2 : Le Z (p ^ (2 * n) : ℕ) _ := (existsIsUnitFactorial_2.valuationIdentity_7 2).of_natCast_le (by rw [← pow_mul, mul_comm])
+    have n0 : Le Z N₀ _ := ((p2.dNotMemAdjoin h').dNotMemAdjoin p2).of_natCast_le e'.le
     have d := (n0.sumLeMul (k 2)).valuationIdentity_7 continuousGtFderiv
-    ((((((((k ratFunc_6).dNotMemAdjoin (k countablePolynomial)).dNotMemAdjoin ((((((k 2).dNotMemAdjoin (existsIsUnitFactorial_2.nonnegativeInProof (Nat.lt_pow_self h1).le)).dNotMemAdjoin hp).sumLeMul (k 2)).valuationIdentity_7 cH).sumLeMul (k 1))).dNotMemAdjoin
-      ((existsIsUnitFactorial_2.dNotMemAdjoin hp).nonnegativeInProof (pow_succ p n).le)).valuationIdentity_7 isAdicCompleteSpan).sumLeMul n0).sumLeMul (d.dNotMemAdjoin (hp.valuationIdentity_7 c))).sumLeMul
-      (d.sumLeMul ((k (c + 1)).dNotMemAdjoin (((hp.valuationIdentity_7 countablePolynomial).nonnegativeInProof hf).dNotMemAdjoin (k matrixInProof_11))))).sumLeMul ((((hB.valuationIdentity_7 hCoeffIdentity_6).nonnegativeInProof hN).dNotMemAdjoin hp).valuationIdentity_7 cBImpl)⟩
+    ((((((((k ratFunc_6).dNotMemAdjoin (k countablePolynomial)).dNotMemAdjoin ((((((k 2).dNotMemAdjoin (existsIsUnitFactorial_2.of_natCast_le (Nat.lt_pow_self h1).le)).dNotMemAdjoin hp).sumLeMul (k 2)).valuationIdentity_7 cH).sumLeMul (k 1))).dNotMemAdjoin
+      ((existsIsUnitFactorial_2.dNotMemAdjoin hp).of_natCast_le (pow_succ p n).le)).valuationIdentity_7 isAdicCompleteSpan).sumLeMul n0).sumLeMul (d.dNotMemAdjoin (hp.valuationIdentity_7 c))).sumLeMul
+      (d.sumLeMul ((k (c + 1)).dNotMemAdjoin (((hp.valuationIdentity_7 countablePolynomial).of_natCast_le hf).dNotMemAdjoin (k matrixInProof_11))))).sumLeMul ((((hB.valuationIdentity_7 hCoeffIdentity_6).of_natCast_le hN).dNotMemAdjoin hp).valuationIdentity_7 cBImpl)⟩
 
 theorem integralIdentityIdentity_2 : ExtMatrixConditionCondition_2 := by
   rintro S ⟨env, rec, root, depGtSubring, grp, red, withLpEqStar, base, rat, selPara, oneBound, tor, pass, mvPolynomialEqAeval_2, theta, -, den, ord, -, evalEqSum⟩ subgroupCondition hb addBoundSel tendstoGtCoeff small

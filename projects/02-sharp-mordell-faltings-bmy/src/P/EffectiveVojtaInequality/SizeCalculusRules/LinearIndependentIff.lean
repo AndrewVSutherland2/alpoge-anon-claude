@@ -6,16 +6,16 @@ public import P.EffectiveVojtaInequality.SizeCalculusRules.Count
 namespace Arithmetic.V.EffectiveForm.SizeCalculus
 open MvPolynomial
 
-private theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {k l : ℕ} (existsDenCast : k ≤ l) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {k l : ℕ} (argumentInProof_398 : k ≤ l) (b : ℕ) :
     G^[k] b ≤ G^[l] b := by
-  refine monotone_nat_of_le_succ (f := fun j => G^[j] b) (fun j => ?_) existsDenCast
+  refine monotone_nat_of_le_succ (f := fun j => G^[j] b) (fun j => ?_) argumentInProof_398
   rw [Function.iterate_succ_apply']
   exact bBound_2 hG _
 
-private theorem addBound_114 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b + 1 ≤ G b :=
+private theorem addBound_114 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b + 1 ≤ G b :=
   calc 2 * b + 1 ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b

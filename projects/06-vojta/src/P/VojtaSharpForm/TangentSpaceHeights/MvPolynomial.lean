@@ -350,7 +350,7 @@ theorem dimSize : DualConditionLiftConditionCondition_2 := by
     rw [← hV] at this
     omega
   have hLogEqLogLeLog : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ X))
-  have hAbcStatementEqBy_6 : ∀ α, AbcStatement.ht (MvPolynomialCarrier_3.coeff α) ≤ D * Real.log X := by
+  have argumentInProof_219 : ∀ α, AbcStatement.ht (MvPolynomialCarrier_3.coeff α) ≤ D * Real.log X := by
     intro α
     rw [mvPolynomialCastRingHom_7, MvPolynomial.coeff_map, eq_intCast]
     have hle : (MatrixRootCondition.coeff α).natAbs ≤ X ^ D := by
@@ -363,7 +363,7 @@ theorem dimSize : DualConditionLiftConditionCondition_2 := by
   have hcard : card (Option (Fin r)) ≤ 2 * a + 1 := by
     rw [Fintype.card_option, Fintype.card_fin]
     omega
-  have hLogIdentity_70 := hFH a D ℚ (Option (Fin r)) MvPolynomialCarrier_3 W (D * Real.log X) hcard hMapZeroDistinct_10 hTotalDegreeEqSupMono hAbcStatementEqBy_6 hWP hW1Impl
+  have hLogIdentity_70 := hFH a D ℚ (Option (Fin r)) MvPolynomialCarrier_3 W (D * Real.log X) hcard hMapZeroDistinct_10 hTotalDegreeEqSupMono argumentInProof_219 hWP hW1Impl
   generalize hG : (GrowthSteps.arithmeticInProof a)^[81] = G at hLogIdentity_70
   have hBaseMembership : ∀ b, G b ≤ (a + b + 2) ^ (a + 11) ^ (2 * 81) := by
     intro b

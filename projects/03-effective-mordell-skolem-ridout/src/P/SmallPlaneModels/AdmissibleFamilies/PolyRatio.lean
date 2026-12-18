@@ -39,7 +39,7 @@ theorem ValuationFilterCondition_3.mono {m n : ℕ} (h : C.ValuationFilterCondit
 
 end PairHeightOneSpectrumRangeLaData
 
-theorem SizeLeSizeAdmissibleAdmissibleData.SizePolyCentreClassesData.jumpInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : BasisBranchData} {d b : ℕ} {Ω : Type}
+theorem SizeLeSizeAdmissibleAdmissibleData.SizePolyCentreClassesData.jumpInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s : BasisBranchData} {d b : ℕ} {Ω : Type}
     (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b) {V : SizeLeSizeAdmissibleAdmissibleData s d Ω} (hV : V.SizePolyCentreClassesData b) (o : Ω) :
     (V.C o).ValuationFilterCondition_3 (V.J o) (jump^[5] G b) := by
   have hg : 2 ≤ s.σ.g := s.σ.two_le

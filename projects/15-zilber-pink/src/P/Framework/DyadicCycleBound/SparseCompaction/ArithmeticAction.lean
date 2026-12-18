@@ -17,7 +17,7 @@ noncomputable section
 attribute [local instance] Val.aevalEqZero_2
 
 abbrev snocLast (submoduleSubmonoidEnd Kv : Type) := (Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv
-abbrev arithmeticActionImpl {submoduleSubmonoidEnd Kv : Type} : snocLast submoduleSubmonoidEnd Kv := .inl (.inl true)
+abbrev flagIndex {submoduleSubmonoidEnd Kv : Type} : snocLast submoduleSubmonoidEnd Kv := .inl (.inl true)
 
 section
 variable {J P V submoduleSubmonoidEnd Kv : Type} [Fintype J] {S : J → F} {ν : J → P}
@@ -31,10 +31,10 @@ lemma sumEqSingleMulEqZeroOfLeftEq (h : Set.InjOn ν {i | S i = 1}) {i : J} (hi 
 lemma valueEqZero_673 {p : P} (h : ¬ ∃ i, S i = 1 ∧ ν i = p) (v : J → F) : existsMatrixFull S ν v p = 0 :=
   sum_eq_zero fun j _ => by rw [valueEqZero_9 fun e => h ⟨j, e⟩, zero_mul]
 
-lemma oneIdentity_42 {x : P × snocLast submoduleSubmonoidEnd Kv → F} (h : ∀ i, x (i, arithmeticActionImpl) ≠ 1) : PrImpl x = 1 :=
+lemma oneIdentity_42 {x : P × snocLast submoduleSubmonoidEnd Kv → F} (h : ∀ i, x (i, flagIndex) ≠ 1) : PrImpl x = 1 :=
   oneIdentity_2 ⟨fun i hi => absurd hi (h i), fun i _ m => absurd m.1 (h i)⟩
 
-lemma arithmeticActionProdIdentityGt (x : J × snocLast submoduleSubmonoidEnd Kv → F) (hS : ∀ i, S i = x (i, arithmeticActionImpl))
+lemma arithmeticActionProdIdentityGt (x : J × snocLast submoduleSubmonoidEnd Kv → F) (hS : ∀ i, S i = x (i, flagIndex))
     (h : Set.InjOn ν {i | S i = 1}) :
     PrImpl (fun p : P × snocLast submoduleSubmonoidEnd Kv => existsMatrixFull S ν (fun i => x (i, p.2)) p.1) = PrImpl x := by
   rw [prodIdentity_6 (K := Unit) (fun _ => x) _ (fun _ => ν) (fun p hp => by_contra fun n =>
@@ -60,25 +60,25 @@ lemma submoduleIdentity_79 : ∃ c, ∀ (a j k κ : ℕ) (J submoduleSubmonoidEn
     card J ≤ 2 ^ j * a → a ≤ 2 ^ k → 0 < a → κ ≤ j →
     ∃ (J₁ : Type) (_ : Fintype J₁) (Y : (J × snocLast submoduleSubmonoidEnd Kv → F) → J₁ × snocLast submoduleSubmonoidEnd Kv → F),
       card J₁ ≤ c * (j + 1) * 2 ^ κ * a ∧
-      (∀ x, MvPolynomialSubringCondition a κ (wt fun i => x (i, arithmeticActionImpl)) → PrImpl (Y x) = PrImpl x) ∧
+      (∀ x, MvPolynomialSubringCondition a κ (wt fun i => x (i, flagIndex)) → PrImpl (Y x) = PrImpl x) ∧
       submoduleInProof_4 (c * (j + 1) ^ 2 * 2 ^ j * a * (card submoduleSubmonoidEnd + card Kv + k + 1))
-        fun x => Sum.elim (fun _ : Unit => adjoinEqTop (MvPolynomialSubringCondition a κ (wt fun i => x (i, arithmeticActionImpl)))) (Y x) := by
+        fun x => Sum.elim (fun _ : Unit => adjoinEqTop (MvPolynomialSubringCondition a κ (wt fun i => x (i, flagIndex)))) (Y x) := by
   obtain ⟨c, hc⟩ := isIntegralToSubring
   refine ⟨60 * c + 300, fun a j k κ J submoduleSubmonoidEnd Kv _ _ _ hJImpl ha a0 hκ => ?_⟩
   obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le hκ
   have hJ' : card J ≤ 2 ^ i * (2 ^ κ * a) := hJImpl.trans_eq (by rw [pow_add]; ring)
   obtain ⟨J₁, _, ν, c1, c2, c3Impl⟩ := hc J (snocLast submoduleSubmonoidEnd Kv) i (2 ^ κ * a) (κ + k) hJ'
     (by rw [pow_add]; exact Nat.mul_le_mul_left _ ha)
-  refine ⟨J₁, inferInstance, fun x => if MvPolynomialSubringCondition a κ (wt fun i => x (i, arithmeticActionImpl)) then
-      fun q => existsMatrixFull (fun i => x (i, arithmeticActionImpl)) (ν fun i => x (i, arithmeticActionImpl)) (fun i => x (i, q.2)) q.1
+  refine ⟨J₁, inferInstance, fun x => if MvPolynomialSubringCondition a κ (wt fun i => x (i, flagIndex)) then
+      fun q => existsMatrixFull (fun i => x (i, flagIndex)) (ν fun i => x (i, flagIndex)) (fun i => x (i, q.2)) q.1
     else 0, ?_, fun x hx => ?_, ?_⟩
   · exact c1.trans (by rw [← mul_assoc]; gcongr <;> omega)
   · simp only [hx, ↓reduceIte]; exact arithmeticActionProdIdentityGt x (fun _ => rfl) (c2 _ hx.le)
   unfold submoduleInProof_4
-  refine submoduleInProof_14.mono (submoduleInProof_14.mul (submoduleGtAct_3 (act := fun z i => z (.inl (i, arithmeticActionImpl)))
+  refine submoduleInProof_14.mono (submoduleInProof_14.mul (submoduleGtAct_3 (act := fun z i => z (.inl (i, flagIndex)))
     (o := fun z => z (.inr (.inl ()))) (fun _ => CompCondition.existsArithmeticAbelianHeights _) (CompCondition.existsArithmeticAbelianHeights _) hJImpl ha hκ)
     (submoduleIdentity_8 (CompCondition.existsArithmeticAbelianHeights (.inr (.inl ())))
-    (submoduleGt_5 c3Impl (Sum.elim (fun j => .inl (j, arithmeticActionImpl)) fun q => Sum.elim (fun j => .inl (j, q.2))
+    (submoduleGt_5 c3Impl (Sum.elim (fun j => .inl (j, flagIndex)) fun q => Sum.elim (fun j => .inl (j, q.2))
       (fun p => .inr (.inr (p, q.2))) q.1))
     (submoduleGt_8 (f := fun z q => z (.inr (.inr q))) (g := fun _ _ => 0) (fun _ => CompCondition.existsArithmeticAbelianHeights _)
       fun _ => (CompCondition.existsArithmeticAbelianHeights (.inr (.inl ()))).map fun _ => 0))) ?_ fun z => ?_
@@ -104,7 +104,7 @@ lemma submoduleIdentity_79 : ∃ c, ∀ (a j k κ : ℕ) (J submoduleSubmonoidEn
         rcases t with _ | q; exacts [a, b q]⟩
     simp only [submoduleInProof_163, mulIdentity_11, key, Sum.elim_inl, Sum.elim_inr]
     refine propextExactsEq ?_
-    by_cases hC : MvPolynomialSubringCondition a κ (wt fun i => z (.inl (i, arithmeticActionImpl))) <;>
+    by_cases hC : MvPolynomialSubringCondition a κ (wt fun i => z (.inl (i, flagIndex))) <;>
       by_cases ho : z (.inr (.inl ())) = 1 <;>
       simp [hC, ho, MvPolynomialSubringCondition.le, existsMatrixFull, funext_iff, Prod.forall]
 

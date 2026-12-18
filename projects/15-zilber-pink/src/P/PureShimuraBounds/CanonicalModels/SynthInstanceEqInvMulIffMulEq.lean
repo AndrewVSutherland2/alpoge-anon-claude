@@ -8,7 +8,7 @@ set_option synthInstance.maxHeartbeats 400000
 namespace PureShimuraBounds.CanonicalModels.MaxSizeSynthInstanceTheory
 open PureShimura PureShimuraBounds.K Matrix MvPolynomial
 open InvariantKernel.J (subMembership_6 maxIdentity)
-variable {D : Dt} {κ : Type} [Fintype κ] {F : ℕ → ℕ} {M w r j k R B Z : ℕ} (lv : PureShimura.F.CanonicalHeightsImpl) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition)
+variable {D : Dt} {κ : Type} [Fintype κ] {F : ℕ → ℕ} {M w r j k R B Z : ℕ} (lv : PureShimura.F.MemCongruenceSubgroupIff) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition)
 
 theorem submoduleMatrix_10 (g : submoduleCompletion F) (h : k ≤ A 1 B) : k ≤ F B := h.trans ((monotoneIterateOfIdLeLtAckRightLe_2 (by omega) B).trans (g.le B))
 theorem ixImpl (g : submoduleCompletion F) (s : mvPowerSeries_3 D B) (m : subringInProof M B) : M ^ D.n ^ 2 ≤ F B :=
@@ -20,7 +20,7 @@ theorem subringEqOne (g : submoduleCompletion F) (q : SubgroupSubgroupOfCarrier 
     (∀ y, subgroupEquiv_3 D (F (F B)) y → u y = 0) → ∀ y ∈ D.X, u y = 0 :=
   q.subringEqOne (F B) (b.trans (succHG g B)) _ k l u (memPtsCastLe (maxIdentity lv m.1) (ixImpl g (ofNatLeSubsemiringDep q.sd b) m)) (subMembership_6 h)
 include boundedDegreePolynomial it ho
-theorem oneNeZeroZeroLe {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {f : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒞 : MatrixMvPolynomialCondition D.n ℝ → Prop} (p : 0 < M) (z : ContainsSpecialLinearImpl Z)
+theorem oneNeZeroZeroLe {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {f : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒞 : MatrixMvPolynomialCondition D.n ℝ → Prop} (p : 0 < M) (z : IsLarge Z)
     (l : r ≤ Z ∧ j ≤ Z ∧ Fintype.card κ ≤ Z) (W : mvPolynomialInProof_2.submoduleInProof_3 D M η w) (m : ∀ i, D.subringInProof_4 M (w * j) (f · i)) (d : TrdegOverCondition D (w * j) f)
     (s : ∀ k ≤ w * j + w * j, ∀ u, D.subringInProof_4 M k u → (∀ y, 𝒞 y → u y = 0) → ∀ y ∈ D.X, u y = 0)
     (v : ∀ y, 𝒞 y → y ∈ D.X ∧ expAevalIdentity Z (η y) ∧ expAevalIdentity Z (f y)) : TotalDegreeMatrixCondition D (IsAlgebraicSubringCondition (A 4 Z)) j η f := by
@@ -30,7 +30,7 @@ theorem oneNeZeroZeroLe {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → 
   obtain ⟨i₀, n₀⟩ := Function.ne_iff.1 (v y₀ c₀).2.2.1
   choose σ hValueNonneg_29 σ1 using fun y : {y // 𝒞 y} => (v y y.2).2.1.2
   choose τ mvPowerSeriesConstantCoeff_5 hOneBound_28 using fun y : {y // 𝒞 y} => (v y y.2).2.2.2
-  choose P colIdentityMemValuationSubring BinaryPolynomialImpl using fun i => (W.2 j _).1 (m i)
+  choose P colIdentityMemValuationSubring argumentInProof_136 using fun i => (W.2 j _).1 (m i)
   obtain ⟨x, hx⟩ : ∃ x : {y // 𝒞 y} → Fin r → ℂ, ∀ y, x y = fun i => σ y * η y i := ⟨_, fun _ => rfl⟩
   obtain ⟨u, hu⟩ : ∃ u : {y // 𝒞 y} → κ → ℂ, ∀ y i, u y i = τ y * f y i := ⟨_, fun _ _ => rfl⟩
   have : mulIdentity (cardGt z) r 0 := ⟨l.1⟩
@@ -43,7 +43,7 @@ theorem oneNeZeroZeroLe {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → 
       (∀ y i i', eval (x y) (valuationLtOne_3 (c.2 i)) * u y i' = eval (x y) (valuationLtOne_3 (c.2 i')) * u y i) ∧ eval (x ⟨y₀, c₀⟩) (valuationLtOne_3 (c.2 i₀)) ≠ 0 := addSubmonoidImp z
   have cc : contDiffAtEqFderiv ℂ (κ → subringInProof_17 (Fin r) j → ℂ) ≤ A 1 Z := containsSpecialLinearIntermediate z _
   have e0 : ∀ y i, eval (x y) (valuationLtOne_3 fun μ : subringInProof_17 (Fin r) j => (P i).coeff (finsuppAntidiagIffDegree μ)) = σ y ^ j * f y i := fun y i => by
-    rw [subringEqP (colIdentityMemValuationSubring i).totalDegree_le, hx, hom (colIdentityMemValuationSubring i), ← BinaryPolynomialImpl i y (v y y.2).1]
+    rw [subringEqP (colIdentityMemValuationSubring i).totalDegree_le, hx, hom (colIdentityMemValuationSubring i), ← argumentInProof_136 i y (v y y.2).1]
   obtain ⟨c, ⟨c1, c2, c3Impl⟩, ofNatCond⟩ := (ForAllDataInProof.intermediateFieldInProof_10 Unit _ (A 1 Z) ((sAImpl z).factorialBoundIdentity 1) (Nat.zero_le _) cc _ supportEqUpdate () () (fun i μ => (P i).coeff (finsuppAntidiagIffDegree μ))
     ⟨fun i μ => by_contra fun n => μ.2 (colIdentityMemValuationSubring i n), fun y i i' => by simp only [e0, hu]; ring,
       (e0 _ _).trans_ne (mul_ne_zero (pow_ne_zero _ (hValueNonneg_29 _)) n₀)⟩).1
@@ -68,7 +68,7 @@ theorem oneNeZeroZeroLe {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → 
   exact ⟨t⁻¹, fun i => valuationLtOne_3 (c i), inv_ne_zero t0, fun i => ⟨hm i, (matrixInProof_211 (fun μ => al (i, μ, ())) ((containsSpecialLinearIntermediate z _).trans (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) Z))).2,
     fun y q => (eq_inv_mul_iff_mul_eq₀ t0).2 (congrFun (ht y q) i).symm⟩⟩
 theorem analyticAtLtMvPolynomial (g : submoduleCompletion F) : SubringCardCondition_4 F := fun D R q B b M w r η j κ _ f m l u v isHomogeneousIdentity d v' => by
-  have z : ContainsSpecialLinearImpl B := le_trans q.sd.1 b
+  have z : IsLarge B := le_trans q.sd.1 b
   have a : B ≤ F (F B) := (succHG g _).trans (succHG g _)
   have a' := a.trans (succHG g _)
   have : mulIdentity (cardGt z) w 0 := ⟨le_trans (by omega) l⟩

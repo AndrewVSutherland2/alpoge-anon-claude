@@ -120,11 +120,11 @@ theorem rangeEqIdeal (adj : OneTraceCondition) (L : EvenAevalIdentityValuationDa
   have valuePos_20 : ((n : ℕ) : ℤ) ≠ 0 := Int.natCast_ne_zero.2 n.ne_zero
   obtain ⟨E, hE⟩ := mNePolynomial
   have nd := (adj Γ ι L χ E ⊤ hE).2
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := proj (n : ℕ) H
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := proj (n : ℕ) H
   obtain ⟨x0, hx0⟩ : ∃ x0 : Matrix ι ι ℤ, adjoinEqA (ZMod n) x0 = P :=
     ⟨P.map fun a => ((a.val : ℕ) : ℤ), by ext i j; simp⟩
   obtain ⟨N, inlInr_2, hEqInProof_56, hN⟩ := avg n (valuationLeCard n H) (stabInProof_27 L n H st)
-  obtain ⟨y, hy, grpOverEqSpan, ty⟩ := hN _ (fromBlocksInProof_12 H x0 (by rw [hx0]; exact colIdentityMemValuationSubring) (by rw [hx0]; exact BinaryPolynomialImpl))
+  obtain ⟨y, hy, grpOverEqSpan, ty⟩ := hN _ (fromBlocksInProof_12 H x0 (by rw [hx0]; exact colIdentityMemValuationSubring) (by rw [hx0]; exact argumentInProof_136))
   obtain ⟨A, B, C, D, rfl⟩ : ∃ A B C D, y = fromBlocks A B C D := ⟨_, _, _, _, (fromBlocks_toBlocks y).symm⟩
   obtain ⟨-, hB, hC, -⟩ := (gEqSubring L A B C D).1 hy
   have he : (n : ℕ) • C - B - ((n : ℕ) * N) • (1 : Matrix ι ι ℤ) ∈ Hom L L ⊤ :=

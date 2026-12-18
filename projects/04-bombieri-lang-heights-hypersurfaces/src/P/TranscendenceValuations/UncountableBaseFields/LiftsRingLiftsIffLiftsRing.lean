@@ -274,9 +274,9 @@ theorem sMemEval (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (unif
     rw [map_div₀, map_mul]
     rfl
 
-theorem uniformPoints_24 (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (uniformPoints_16 : UniformPoints.W.AddSubgroupPreCondition) (evalEqFderiv : UniformPoints.W.SubringCharZeroCondition) (canonicalHeights_19 : UniformPoints.W.GroundNumberFieldCondition_4) (finSuccEquivGtScalarColumnImage : UniformPoints.W.MvPolynomialTotalDegreeCondition_26) (eta : UniformBounds.ValuationSubringPolynomialCondition) : UniformPoints.W.SubmoduleCondition_28 := by
+theorem uniformPoints_24 (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (uniformPoints_16 : UniformPoints.W.AddSubgroupPreCondition) (evalEqFderiv : UniformPoints.W.SubringCharZeroCondition) (canonicalHeights_19 : UniformPoints.W.GroundNumberFieldCondition_4) (argumentInProof_177 : UniformPoints.W.MvPolynomialTotalDegreeCondition_26) (eta : UniformBounds.ValuationSubringPolynomialCondition) : UniformPoints.W.SubmoduleCondition_28 := by
   intro n s B al k K _ _ _ _ z θ T uniformPointsSucc
-  obtain ⟨p, p0, pd, hp⟩ := finSuccEquivGtScalarColumnImage k K n s z θ T uniformPointsSucc
+  obtain ⟨p, p0, pd, hp⟩ := argumentInProof_177 k K n s z θ T uniformPointsSucc
   obtain ⟨evalEqOne, tb, top, -⟩ := uniformPointsSucc
   obtain ⟨a, b⟩ := ackBound (s + 2) (Nat.le_add_left _ _)
   refine sMemEval uniformPoints_23 uniformPoints_16 evalEqFderiv canonicalHeights_19 eta (F := adjoin k (range (z ∘ Fin.succ))) al (by omega) (by omega) b (y := fun i => ⟨z i.succ, subset_adjoin _ _ ⟨i, rfl⟩⟩) (fun _ => rfl) tb

@@ -11,36 +11,36 @@ open SiegelOptimalBounds hiding matrixInProof_46
 open SiegelModularVarieties.IntegralClosureBounds hiding PbImpl mvPolynomialInProof_87 mvPolynomialIdentity_57 mvPolynomialMemA
 
 theorem monoLam_3 {j X a : ℕ} (h : Le j X a) : Le (j + 5) X (rtImpl a) :=
-  (Le.pow (j := j + 3) ((h.add (Le.mvPolynomialOfNat (a := 2) (by decide))).mono (by omega)) (Le.mvPolynomialOfNat (a := 3) (by decide))).lamInProof_2 (by
+  (Le.pow (j := j + 3) ((h.add (Le.of_le_65536' (a := 2) (by decide))).mono (by omega)) (Le.of_le_65536' (a := 3) (by decide))).lamInProof_2 (by
     unfold rtImpl; nlinarith [Nat.zero_le a, Nat.zero_le (a * a)])
-theorem expIdentity_5 {X a : ℕ} (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (h : Le 99 X a := by
+theorem expIdentity_5 {X a : ℕ} (hX : SiegelOptimalBounds.IsLarge X) (h : Le 99 X a := by
     repeat' first
-      | exact SiegelOptimalBounds.Le.subInProof_2 le_rfl | exact SiegelOptimalBounds.Le.subInProof_2 (by assumption) | exact SiegelOptimalBounds.Le.mvPolynomialOfNat (by decide)
+      | exact SiegelOptimalBounds.Le.subInProof_2 le_rfl | exact SiegelOptimalBounds.Le.subInProof_2 (by assumption) | exact SiegelOptimalBounds.Le.of_le_65536' (by decide)
       | with_reducible apply PureShimuraBounds.IdealMvPolynomialCondition_6.monoLam_3 | with_reducible apply SiegelOptimalBounds.Le.pow | with_reducible apply SiegelOptimalBounds.Le.mul
-      | with_reducible apply SiegelOptimalBounds.Le.add | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial | exact SiegelOptimalBounds.Le.subInProof_2 (by omega)) : a ≤ E 1 X :=
+      | with_reducible apply SiegelOptimalBounds.Le.add | with_reducible apply SiegelOptimalBounds.Le.factorial | exact SiegelOptimalBounds.Le.subInProof_2 (by omega)) : a ≤ E 1 X :=
   integralBoundEqMin hX h
 theorem singleIdentity : ContainsSpecialLinearCharZero := fun j R _ h => (ackBound_12 (lt_ack_right 5 R).le j).trans (ack_le_ack (Nat.le_succ 5) (h.trans
   ((ackBound_12 (lt_ack_right 5 R).le 1).trans ((ack_succ_right_le_ack_succ_left 5 (R + 1)).trans (ack_mono_right 6 (lt_ack_right 6 R))))))
 theorem rBound_3 (k R : ℕ) : R ≤ A k R := Function.id_le_iterate_of_id_le (fun n => (lt_ack_right 6 n).le) k R
 theorem addIdentity_4 (j k R : ℕ) : A j (A k R) = A (j + k) R := (Function.iterate_add_apply _ _ _ _).symm
-theorem reindexFromBlocks {X : ℕ} (h : SiegelOptimalBounds.ContainsSpecialLinearImpl X) : 9 ≤ X := le_trans (by norm_num) h
+theorem reindexFromBlocks {X : ℕ} (h : SiegelOptimalBounds.IsLarge X) : 9 ≤ X := le_trans (by norm_num) h
 
 def valuationSubringInProof (j X : ℕ) (f : ℕ → ℕ) : Prop := ∃ c, Le j X c ∧ addSubgroupInProof_6 c f
 namespace valuationSubringInProof
 variable {j j' X a : ℕ} {f f' : ℕ → ℕ}
 theorem const (a : ℕ) (h : a ≤ X := by omega) : valuationSubringInProof 0 X fun _ => a := ⟨a, .subInProof_2 h, .const a⟩
-theorem idImpl : valuationSubringInProof 0 X fun P => P := ⟨1, .ackBound, .idImpl⟩
+theorem idImpl : valuationSubringInProof 0 X fun P => P := ⟨1, .of_le_65536, .idImpl⟩
 theorem mul (h : valuationSubringInProof j X f) (h' : valuationSubringInProof j' X f') : valuationSubringInProof (max j j' + 1) X fun P => f P * f' P :=
   let ⟨_, a, b⟩ := h; let ⟨_, c, d⟩ := h'; ⟨_, (a.mono (le_max_left _ _)).add (c.mono (le_max_right _ _)), b.mul d⟩
 theorem add (h : valuationSubringInProof j X f) (h' : valuationSubringInProof j' X f') : valuationSubringInProof (max j j' + 1) X fun P => f P + f' P :=
-  let ⟨_, a, b⟩ := h; let ⟨_, c, d⟩ := h'; ⟨_, ((a.mono (le_max_left _ _)).max (c.mono (le_max_right _ _))).add .ackBound, b.add d⟩
+  let ⟨_, a, b⟩ := h; let ⟨_, c, d⟩ := h'; ⟨_, ((a.mono (le_max_left _ _)).max (c.mono (le_max_right _ _))).add .of_le_65536, b.add d⟩
 theorem pow (h : valuationSubringInProof j X f) (n : ℕ) (l : n ≤ X := by omega) : valuationSubringInProof (j + 1) X fun P => f P ^ n :=
   let ⟨_, a, b⟩ := h; ⟨_, a.mul (.subInProof_2 l), b.pow n⟩
 theorem rtImpl (h : valuationSubringInProof j X f) : valuationSubringInProof (j + 2) X fun P => hMap_9.rtImpl (f P) :=
   let ⟨_, a, b⟩ := h
-  ⟨_, ((a.max (.mvPolynomialOfNat (a := 2) (by decide))).add .ackBound).mul (.mvPolynomialOfNat (a := 3) (by decide)), fun P l => le_trans
+  ⟨_, ((a.max (.of_le_65536' (a := 2) (by decide))).add .of_le_65536).mul (.of_le_65536' (a := 3) (by decide)), fun P l => le_trans
     (by unfold hMap_9.rtImpl; nlinarith [Nat.zero_le (f P), Nat.zero_le (f P * f P)]) (((b.add (.const 2)).pow 3) P l)⟩
-theorem ex (h : valuationSubringInProof j X f) (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (l : j ≤ 99 := by decide) : ∀ P, 2 ≤ P → f P ≤ P ^ E 1 X := fun P p =>
+theorem ex (h : valuationSubringInProof j X f) (hX : SiegelOptimalBounds.IsLarge X) (l : j ≤ 99 := by decide) : ∀ P, 2 ≤ P → f P ≤ P ^ E 1 X := fun P p =>
   let ⟨_, a, b⟩ := h; (b P p).trans (Nat.pow_le_pow_right (by omega) (integralBoundEqMin hX (a.mono l)))
 end valuationSubringInProof
 
@@ -76,23 +76,23 @@ theorem mulMemNonunits {p q : Polynomial (MvPolynomial σ ℤ)} (h : MonicNatDeg
 theorem subringInProof_5.mono (h : subringInProof_5 T a X) (l : X ≤ Y) : subringInProof_5 T a Y := h.imp fun _ h => ⟨natDegreeScaleRoots h.1 l, h.2⟩
 theorem subringInProof_5.up (h : subringInProof_5 T a X) (k : ℕ) : subringInProof_5 T a (E k X) := h.mono (rBound k X)
 theorem subringInProof_5.inrFIff (h : subringInProof_5 T a X) : a ∈ subringInProof_15 T := let ⟨p, u, e⟩ := h; subringIffIsIntegralElem.2 ⟨p, u.1, e⟩
-theorem adjoinIffIdeal (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (h : hMap_9.matrixInProof_9 f X) : subringInProof_5 T (aeval T f) X := ⟨Polynomial.X - Polynomial.C f, ⟨Polynomial.monic_X_sub_C f,
+theorem adjoinIffIdeal (hX : SiegelOptimalBounds.IsLarge X) (h : hMap_9.matrixInProof_9 f X) : subringInProof_5 T (aeval T f) X := ⟨Polynomial.X - Polynomial.C f, ⟨Polynomial.monic_X_sub_C f,
   (Polynomial.natDegree_X_sub_C f).le.trans (by have := reindexFromBlocks hX; omega), fun k => by
     rcases k with _ | _ | k
     · intro t ρ u v; simpa using h t ρ u v
     · simpa using matrixMvPolynomial_19 (σ := σ) (Y := X)
     · simpa [Polynomial.coeff_X, Polynomial.coeff_C] using matrixMvPolynomial_17 (σ := σ) (Y := X)⟩, by simp [mvPolynomialInProof_8]⟩
-theorem subringInProof_151 (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (i : σ) : subringInProof_5 T (T i) X := by
+theorem subringInProof_151 (hX : SiegelOptimalBounds.IsLarge X) (i : σ) : subringInProof_5 T (T i) X := by
   simpa using adjoinIffIdeal (T := T) hX (matrixInProof_46 (matrixMvPolynomial_2 i) (by have := reindexFromBlocks hX; omega))
-theorem subringInProof_105 (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) : subringInProof_5 T 0 X := by simpa using adjoinIffIdeal (T := T) hX matrixMvPolynomial_17
-theorem subringInProof_168 (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) {n : ℕ} (h : n ≤ X) : subringInProof_5 T n X := by simpa using adjoinIffIdeal (T := T) hX (matrixMvPolynomial_9 (c := n) h)
+theorem subringInProof_105 (hX : SiegelOptimalBounds.IsLarge X) : subringInProof_5 T 0 X := by simpa using adjoinIffIdeal (T := T) hX matrixMvPolynomial_17
+theorem subringInProof_168 (hX : SiegelOptimalBounds.IsLarge X) {n : ℕ} (h : n ≤ X) : subringInProof_5 T n X := by simpa using adjoinIffIdeal (T := T) hX (matrixMvPolynomial_9 (c := n) h)
 theorem subringInProof_5.supportEqAlgebraMap {T' : τ → L} (h : subringInProof_5 T a X) (e : σ → τ) (r : ∀ i, T' (e i) = T i) : subringInProof_5 T' a X := by
   obtain ⟨p, u, z⟩ := h
   refine ⟨p.map (rename e).toRingHom, ⟨u.1.map _, Polynomial.natDegree_map_le.trans u.2.1, fun k => ?_⟩, ?_⟩
   · rw [Polynomial.coeff_map]; exact matrixRename e (u.2.2 k)
   · rw [Polynomial.eval₂_map, ← z]; congr 1
     exact ringHom_ext' (RingHom.ext_int _ _) fun i => by simp [mvPolynomialInProof_8, r]
-theorem lead (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) {q : Polynomial (MvPolynomial σ ℤ)} (d : q.natDegree ≤ X) (h : ∀ k, hMap_9.matrixInProof_9 (q.coeff k) X)
+theorem lead (hX : SiegelOptimalBounds.IsLarge X) {q : Polynomial (MvPolynomial σ ℤ)} (d : q.natDegree ≤ X) (h : ∀ k, hMap_9.matrixInProof_9 (q.coeff k) X)
     (e : q.eval₂ (mvPolynomialInProof_8 T) a = 0) : subringInProof_5 T (mvPolynomialInProof_8 T q.leadingCoeff * a) (E 1 X) := by
   obtain z | z := Nat.eq_zero_or_pos q.natDegree
   · rw [Polynomial.eq_C_of_natDegree_eq_zero z, Polynomial.eval₂_C] at e
@@ -136,7 +136,7 @@ theorem subringTotalDegree (hT : IsTranscendenceBasis ℚ T) (h : PowLePowRightO
     by rw [← Polynomial.eval_map, e, Polynomial.eval_map, ← Polynomial.aeval_def, minpoly.aeval]⟩
 theorem mulIdentityCard : SubringComapIdentityCondition := by
   intro σ τ L _ _ _ _ _ T w a X ν hX c hValuePos_28 hν hw ⟨q, hq, e⟩
-  replace hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X := hX
+  replace hX : SiegelOptimalBounds.IsLarge X := hX
   classical
   obtain ⟨K, _, _, _, x, hx⟩ : ∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : IsAlgClosed K) (x : σ → K),
       IsTranscendenceBasis ℚ x := by
@@ -171,7 +171,7 @@ theorem mulIdentityCard : SubringComapIdentityCondition := by
   rw [_root_.funext hφ, algebraMapInProof_2 φ (pow_mem (natCast_mem _ _) _) b1Impl, valuationEqUnder φ (natCast_mem _ _), padicValNatIdentity, b3Impl] at this
   exact ⟨P, p1, this⟩
 section
-variable (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X)
+variable (hX : SiegelOptimalBounds.IsLarge X)
 include hX
 theorem subringInProof_5.algebraicIndependentEqZero [Fintype τ] {w : τ → L} (h : subringInProof_5 w a X) (c : Fintype.card τ ≤ X) (hw : ∀ i, subringInProof_5 T (w i) X) : subringInProof_5 T a (E 1 X) := by
   simpa using mulIdentityCard σ τ L T w a X 1 hX c one_pos (by have := reindexFromBlocks hX; omega) (by simpa using hw) h

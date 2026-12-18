@@ -82,7 +82,7 @@ theorem distLeMatrix_6 (w : PairMemDomUpperData) (P : Nat.Primes) (h7 : 7 ≤ (P
         simp [h0, h1]
       exact (hsupp _ m μ h1).1.le
     · exact (hsupp _ m μ h0).1.le
-  have hw := inrZMOD (w.sys P h7) j b N w.fueterPolyaConjectureStatement hT hn hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN (hNcard ▸ hk)
+  have hw := inrZMOD (w.sys P h7) j b N w.window_spec hT hn hcard hb hMatrixBound_2 hsupp hint hOnePointNotMemN (hNcard ▸ hk)
     (lo := 1) (hi := matrixInProof_20) (fun m μ hd => ⟨⟨hR1Bound m μ hd, (hMatrixBound m μ hd).1⟩, by rw [hNcard]; exact (hMatrixBound m μ hd).2.1,
       (hMatrixBound m μ hd).2.2⟩) one_pos hOneLeMatrix le_rfl E hE
   dsimp only at hw

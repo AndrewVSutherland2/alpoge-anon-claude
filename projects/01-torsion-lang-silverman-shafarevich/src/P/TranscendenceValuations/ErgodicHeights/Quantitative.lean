@@ -57,7 +57,7 @@ def CosSinDistCondition : Prop := ∀ N d, 2 ≤ d → ∀ Y : Set (LstSubgroupC
 def MatrixHcritCondition : Prop := ∀ N d, 2 ≤ d → ∀ (D : ℕ) (b : ℝ), ∃ T : Finset (LstSubgroupCondition N d → AlgebraicClosureCarrier),
   ∀ f ∈ mvPolynomialMatrix N d AlgebraicClosureCarrier \ matrixInProof_322 N d AlgebraicClosureCarrier, IntermediateFieldFiniteDimensional f D → (hcrit f ≤ b ∨ MvPolynomialEvalCondition_33 f) → ∃ t ∈ T, ClosedConditionDimCondition_2 f t
 
-def QuantitativeImpl : Prop := TendstoHeightPushCondition ∧ MvPolynomialEvalCondition_18 ∧ IsAlgClosedCharZeroCondition_2 ∧ HcritMatrixCondition ∧ CosSinDistCondition ∧ MatrixHcritCondition
+def CriticalHeightComparison : Prop := TendstoHeightPushCondition ∧ MvPolynomialEvalCondition_18 ∧ IsAlgClosedCharZeroCondition_2 ∧ HcritMatrixCondition ∧ CosSinDistCondition ∧ MatrixHcritCondition
 
 def TendstoHeightCondition_2 : Prop := ∀ d, 2 ≤ d → ∀ f ∈ mvPolynomialMatrix 1 d AlgebraicClosureCarrier, ∀ (c : Fin (2 * d - 2) → Fin 2 → AlgebraicClosureCarrier),
   arithmeticEqMvPolynomial f = ∏ j, (C (c j 1) * X 0 - C (c j 0) * X 1) →

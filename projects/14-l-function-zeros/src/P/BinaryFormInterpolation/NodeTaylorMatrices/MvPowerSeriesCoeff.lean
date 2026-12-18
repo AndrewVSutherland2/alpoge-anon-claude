@@ -261,7 +261,7 @@ theorem nodeLePow {H : ℕ} (hH : 1 ≤ H) (hn : ∀ v, |node v| ≤ H) (b : ℕ
     have a4Impl : (0 : ℤ) ≤ (3 * H) ^ (k' + 1) := pow_nonneg hM _
     nlinarith [mul_le_mul_of_nonneg_left (a3.trans hg) a4Impl]
   refine (coeffBound_44 (by linarith : (1 : ℤ) ≤ 2 * H) _ _).trans (hd.trans ?_)
-  have rEqZero : 0 ≤ mvPowerSeriesCoeff_2 (2 * (H : ℤ)) f := valueNonneg_401 (by linarith) f
+  have argumentInProof_438 : 0 ≤ mvPowerSeriesCoeff_2 (2 * (H : ℤ)) f := valueNonneg_401 (by linarith) f
   have c1 : 1 + (3 * (H : ℤ)) ^ (k' + 1) ≤ (4 * H) ^ (k' + 1) := by
     have h5 := pow_add_pow_le hM h0 (by omega : k' + 1 ≠ 0)
     have h6Impl : (1 : ℤ) ≤ (H : ℤ) ^ (k' + 1) := one_le_pow₀ h1
@@ -272,7 +272,7 @@ theorem nodeLePow {H : ℕ} (hH : 1 ≤ H) (hn : ∀ v, |node v| ≤ H) (b : ℕ
     pow_le_pow_left₀ hM (by linarith) _
   calc (1 + (3 * (H : ℤ)) ^ (k' + 1)) * mvPowerSeriesCoeff_2 (2 * (H : ℤ)) f
       ≤ (4 * (H : ℤ)) ^ (k' + 1) * (4 * H) ^ (2 * (b' + 1) * (k' + 1)) :=
-        mul_le_mul c1 (hfnImpl.trans c2) rEqZero (pow_nonneg (by linarith) _)
+        mul_le_mul c1 (hfnImpl.trans c2) argumentInProof_438 (pow_nonneg (by linarith) _)
     _ = (4 * (H : ℤ)) ^ ((k' + 1) + 2 * (b' + 1) * (k' + 1)) := (pow_add _ _ _).symm
     _ ≤ (4 * (H : ℤ)) ^ (20 * (k' + 1) * (b' + 1)) :=
         pow_le_pow_right₀ (by linarith) (by nlinarith [Nat.zero_le (k' * b')])

@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.NumberFieldIsGalois
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Term
 public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.SomeAndTrue
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LogPos
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
@@ -42,8 +42,8 @@ theorem submoduleGt_111 (F : E.LocalLogConditionRLeTopLeData) : IsUniformLocal f
   funext ω α
   cases α <;> rfl
 
-theorem flat (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
-    ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ i < F.S.r, artinLSeriesLocalResolutionData_7 F i ∈ 𝒦) ∧ F.spanUniv_14 ∈ 𝒦 := by
+theorem flat (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+    ∃ 𝒦 : Set E.w.W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ i < F.S.r, term F i ∈ 𝒦) ∧ F.spanUniv_14 ∈ 𝒦 := by
   refine ⟨0, fun E _ F => ?_⟩
   have hU := submoduleGt_111 F
   obtain ⟨hXIdentity_5, overIndep_2⟩ := iffCardSubmoduleIndep.1 hU
@@ -61,7 +61,7 @@ theorem flat (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ 
   have : E.w.W.IsDense := Ext.isDense E.w.toExt
   obtain ⟨𝒦, spanInProof_19, hmem, -⟩ := matrixConditionMembership (W := E.w.W) overIndep_2 hx
   refine ⟨𝒦, spanInProof_19, fun i hi => ?_, ?_⟩
-  · unfold artinLSeriesLocalResolutionData_7
+  · unfold term
     rw [dif_pos hi]
     exact hmem (Sum.inr ⟨i, hi⟩)
   · unfold LocalResolutionData.LocalLogConditionRLeTopLeData.spanUniv_14

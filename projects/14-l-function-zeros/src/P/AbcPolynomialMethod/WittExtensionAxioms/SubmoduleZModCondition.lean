@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.WittLinearExtension
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases SubmoduleZModSubfieldModulesData CondSuccCondition subgroupSub)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases SubmoduleZModSubfieldModulesData ShiftClose subgroupSub)
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p]
 
@@ -41,7 +41,7 @@ structure BaseSubmoduleZModBotData (ζ : BotStepLinesCases W n) (ξ : SubmoduleZ
     IsUniformLocal (fun ω α => ∑ β, (L α β : ZMod (p ^ n)) * Z β ω) → OrthonormalCondition w →
     ξ (fun α ω => ∑ β, (L α β : ZMod (p ^ n)) * Z β ω) w a = ξ Z (w * L.map (Int.cast : ℤ → WittVectorSubfieldCarrier p)) a
   zMod_5 : ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (WittVectorSubfieldCarrier p)) a
-    (g : subgroupEquiv), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • ξ Z w a = ξ (fun α => moveVar g (Z α)) w a
+    (g : mixedRenamingGroup), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • ξ Z w a = ξ (fun α => moveVar g (Z α)) w a
   add : ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (WittVectorSubfieldCarrier p)) a b,
     IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → ξ Z w (a + b) = ξ Z w a ⊞₂ ξ Z w b
   smul : ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (WittVectorSubfieldCarrier p))
@@ -69,6 +69,6 @@ def SubmoduleZModCondition_4 (ξ : SubmoduleZModCarrier W n) : Prop :=
     ∃ E : σ → MixedSampleSpace → ZMod (p ^ n), IsUniformLocal (fun ω α => E α ω) ∧ ∀ ε > 0,
       ∃ (Φ Ψ : W.M.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ) (hΨ : FiniteMassSubmoduleSystem.SubAppCondition Ψ),
         (∀ y, PrimePowerModules.isHomogeneousInProof hΦ (PrimePowerModules.isHomogeneousInProof hΨ y) = y) ∧
-        ∀ i, CondSuccCondition (PrimePowerModules.isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * w) (a i)) ε
+        ∀ i, ShiftClose (PrimePowerModules.isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * w) (a i)) ε
 
 end ArtinLSeries.WittLinearExtension

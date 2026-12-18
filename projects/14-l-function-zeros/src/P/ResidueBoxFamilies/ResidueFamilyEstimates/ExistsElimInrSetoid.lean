@@ -19,7 +19,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 theorem existsElimInrSetoid {Γ : Type} [Fintype Γ] {Θ : Type} (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) (g : ℕ → Γ → Θ)
     (hg : ∀ i j, i ≤ j → ∀ a b, g j a = g j b → g i a = g i b) :
-    ∃ 𝒦 : Set w.A.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => g i (X o)) ∈ 𝒦 := by
+    ∃ 𝒦 : Set w.A.M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => g i (X o)) ∈ 𝒦 := by
   obtain ⟨I, hI⟩ := hX.1
   set Y : ℕ → SamplePartition MixedAlphabetIndex := fun i => Setoid.ker fun o => g i (X o) with hY
   have hon : ∀ i, (Y i).IsSupportedOn I := by

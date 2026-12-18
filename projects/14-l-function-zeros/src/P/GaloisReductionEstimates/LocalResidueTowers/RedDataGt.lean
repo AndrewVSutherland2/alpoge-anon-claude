@@ -7,9 +7,9 @@ public import P.GaloisReductionEstimates.LocalResidueTowers.PosOfNeZeroNeZero
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.SubSumMatrixCases
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.SubSumMatrixCases
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 variable (S : LogCondition_3)
 
@@ -113,4 +113,4 @@ theorem redDataGt : IsDeterminedBy (fun ω (j : Fin S.r) => L.H j ω) (fun ω =>
   funext j c
   simp only [RedData.H, RedData.posOfNeZero, hV, hA]
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.SubSumMatrixCases
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.SubSumMatrixCases

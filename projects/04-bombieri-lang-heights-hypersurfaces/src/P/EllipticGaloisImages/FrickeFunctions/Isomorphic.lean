@@ -13,9 +13,9 @@ private lemma qParamEqW {p : ℕ} [NeZero p] {w : ℂ} (hw0 : w ≠ 0) (hw1 : �
   have hp : (0 : ℝ) < p := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p)
   have himImpl : 0 < (invQParam p w).im := by
     rw [im_invQParam]
-    have differentiableOnEqExp : Real.log ‖w‖ < 0 := Real.log_neg (norm_pos_iff.2 hw0) hw1
+    have argumentInProof_397 : Real.log ‖w‖ < 0 := Real.log_neg (norm_pos_iff.2 hw0) hw1
     have h2π : 0 < 2 * π := by positivity
-    exact mul_pos_of_neg_of_neg (div_neg_of_neg_of_pos (neg_neg_of_pos hp) h2π) differentiableOnEqExp
+    exact mul_pos_of_neg_of_neg (div_neg_of_neg_of_pos (neg_neg_of_pos hp) h2π) argumentInProof_397
   exact ⟨⟨invQParam p w, himImpl⟩, qParam_right_inv hp.ne' hw0⟩
 
 private lemma MDiffHasSumCondition.summableGtCoeff {p A : ℕ} [NeZero p] {f : ℍ → ℂ} {φ : ℕ → ℂ}
@@ -40,7 +40,7 @@ private lemma MDiffHasSumCondition.summableGtCoeff {p A : ℕ} [NeZero p] {f : �
         field_simp
     _ ≤ C * (‖z‖ ^ n / ‖w‖ ^ n) := by gcongr
 
-theorem MDiffHasSumCondition.isomorphicImpl {p A : ℕ} [NeZero p] {f : ℍ → ℂ} {φ φ' : ℕ → ℂ}
+theorem MDiffHasSumCondition.unique {p A : ℕ} [NeZero p] {f : ℍ → ℂ} {φ φ' : ℕ → ℂ}
     (h : MDiffHasSumCondition p A f φ) (h' : MDiffHasSumCondition p A f φ') : φ = φ' := by
   set ψ := φ - φ' with hψ
   have hzeroImpl : ∀ w : ℂ, w ≠ 0 → ‖w‖ < 1 → ∑' n, ψ n * w ^ n = 0 := by
@@ -248,7 +248,7 @@ theorem polynomialGt_2 (formalMultilinearSeries_3 : CorollariesCondition_7) {p :
   have h₁ := hP.shift A
   have h₂ := ha.shift M
   rw [Nat.add_comm A M] at h₂
-  have hu := h₁.isomorphicImpl h₂
+  have hu := h₁.unique h₂
   have hu' : ∀ n, (if A ≤ n then c (n - A) else 0) = (if M ≤ n then a (n - M) else 0) := by
     intro n
     have hn := congrFun hu n

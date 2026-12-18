@@ -82,7 +82,7 @@ end ReplaceNormAddLeOfLeTheory
 
 open ReplaceNormAddLeOfLeTheory in
 theorem algebraMapProveClosedDistanceMap : InrGtFlowData → IsDomainIsLocalRingCondition → ValuationSubringIdealCondition_2 → ValuationSubringSubgroupCondition := by
-  intro k algebraMapInProof_7 proveClosedDistanceConstraints s N n d a b K _ O F mu
+  intro k algebraMapInProof_7 argumentInProof_154 s N n d a b K _ O F mu
   have ssImpl : ∀ (L : Type) [Field L] (G : LieSubmoduleSubmoduleCondition_2 s N L), inrBound (colLeSpan d G) = colLeSpan d G := fun L _ G => (k.sat N L _).2.1
   refine ⟨fun z => ⟨?_, fun m => ⟨⟨fun _ => trivial, ?_⟩, ?_⟩⟩, aevalEqMove k mu, fun ⟨⟨p1, α, p2⟩, m⟩ =>
     ⟨⟨⟨p1, α, p2⟩, _, ?_, algebraMapInProof_7 N n d a b O _ m fun u f u0 h => ?_, m.canonical⟩, fun u g u1 h => ?_, fun L _ _ O' e => ?_⟩⟩
@@ -99,7 +99,7 @@ theorem algebraMapProveClosedDistanceMap : InrGtFlowData → IsDomainIsLocalRing
           rwa [map_map, show ψ.comp (⊤ : ValuationSubring K).subtype = RingHom.id _ from rfl, map_id] at this
     have := ((k.sat N K _).2.2.2.2.2.2 _ ψ).2.2.2.2 n d a b m
     rwa [e, inrBoundEqComap k.sat _ (ssImpl K F)] at this
-  · rw [(proveClosedDistanceConstraints N K K O O (RingHom.id O) _ fun _ => rfl).1, ssImpl]
+  · rw [(argumentInProof_154 N K K O O (RingHom.id O) _ fun _ => rfl).1, ssImpl]
   · rw [Ideal.mem_comap, map_mul, map_C] at h
     exact (Ideal.unit_mul_mem_iff_mem _ ((Ne.isUnit fun z => u0 (Subtype.ext z)).map C)).1 h
   · obtain ⟨u0, primrecGtUnpair, -⟩ := (maximalIdealEqOne O).1 u1
@@ -135,6 +135,6 @@ theorem algebraMapProveClosedDistanceMap : InrGtFlowData → IsDomainIsLocalRing
       have e1 : colLeSpan d (map (algebraMap K L) F) = (colLeSpan d F).map (map (algebraMap K L)) := by
         rw [colLeSpan, colLeSpan, genIdentity_18 k.valueEqZero_11, (k.field N K L _).2.1]
       have := ((k.sat N O _).2.2.2.2.2.2 _ f).2.2.2.2 n d a b m
-      rwa [← (proveClosedDistanceConstraints N K L O O' f _ fun _ => rfl).2, ← e1, inrBoundEqComap k.sat _ (ssImpl L _)] at this
+      rwa [← (argumentInProof_154 N K L O O' f _ fun _ => rfl).2, ← e1, inrBoundEqComap k.sat _ (ssImpl L _)] at this
 
 end ProjectiveVarieties

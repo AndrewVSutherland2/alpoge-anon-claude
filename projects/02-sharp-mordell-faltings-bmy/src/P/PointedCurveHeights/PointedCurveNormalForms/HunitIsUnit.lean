@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 open CoeffNsmulSingleZeroMulEqSmulTheory
 
@@ -99,7 +99,7 @@ theorem hunitIsUnit_3 : ArithmeticGenusCondition_29 := by
   have hUnitIdentity : ∀ l, (D l).map ρ = ρ (↑hu.unit⁻¹ : R) • MvPolynomial.aeval
       ![arithmeticGenus_2 (C.map ρ) l.1, addMembership_3 (C.map ρ) l.2] (MvPolynomial.pderiv 1 (MvPolynomial.map ρ (F l.1 l.2))) := by
     intro l
-    rw [denInProof_12, BaseChange.submoduleSystemIdentity_3, mvPolynomialIdentity_107, baseChangeMapAddEq, addMembershipIdentity, MvPolynomial.pderiv_map]
+    rw [denInProof_12, BaseChange.laurentSeries_map_smul, mvPolynomialIdentity_107, baseChangeMapAddEq, addMembershipIdentity, MvPolynomial.pderiv_map]
   have key : ∀ l, χ ⟨(D l).map ρ, BaseChange.adjoinInductionMemMem ρ (hD l)⟩ = ρ (↑hu.unit⁻¹ : R) *
       MvPolynomial.eval ![χ ⟨arithmeticGenus_2 (C.map ρ) l.1, addMemFMembershipMem l.1⟩, χ ⟨addMembership_3 (C.map ρ) l.2, addMembershipMembership l.2⟩]
         (MvPolynomial.pderiv 1 (MvPolynomial.map ρ (F l.1 l.2))) := by
@@ -117,4 +117,4 @@ theorem hunitIsUnit_3 : ArithmeticGenusCondition_29 := by
   have hNeInProof : ρ (↑hu.unit⁻¹ : R) ≠ 0 := ((Units.isUnit _).map ρ).ne_zero
   simp only [key, ne_eq, mul_eq_zero, hNeInProof, false_or, Prod.exists]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

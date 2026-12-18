@@ -212,7 +212,7 @@ theorem heightConjectureIffRoot (C : AddSubgroupIsOpenDifferentiableOn κ θ) : 
   exact ⟨normSeminorm ℝ G, fun u => (real_inner_self_eq_norm_sq u).symm⟩
 
 omit [LieRing G] [LieAlgebra ℝ G] in
-theorem addBound_473 {S : G → Prop} {φ ν : G → ℝ} {B c : ℝ} (n : ∀ u, 0 ≤ ν u) (constantZeroImpl : 0 ≤ B) (c0 : 0 ≤ c) (a : ∀ u, S u → φ u ≤ B * ν u)
+theorem addBound_473 {S : G → Prop} {φ ν : G → ℝ} {B c : ℝ} (n : ∀ u, 0 ≤ ν u) (argumentInProof_141 : 0 ≤ B) (c0 : 0 ≤ c) (a : ∀ u, S u → φ u ≤ B * ν u)
     (s : ∀ b, 0 ≤ b → (∀ u, S u → φ u ≤ b * ν u) → ∀ u, S u → φ u ≤ (b / 2 + c) * ν u) (m : S u) : φ u ≤ (1 + 2 * c) * ν u := by
   have k : ∀ j : ℕ, ∀ u, S u → φ u ≤ (B / 2 ^ j + 2 * c) * ν u := fun j => by
     induction j with
@@ -290,7 +290,7 @@ theorem powBoundInProof_510 (P : Pt κ θ y) (T : SpanBoundArithmeticActionCondi
         by_contra! g
         nlinarith [sq_nonneg (b / 2 - z), mul_self_lt_mul_self (by positivity : 0 ≤ b / 2 + z) (by linarith : b / 2 + z < φ - z)]) m).trans
       (by linarith [finsuppAntidiagIffDegree (i := 0) (j := 3) (by norm_num) (n0 u)])
-  have finsuppStrictBound : ∀ {u}, ⁅h, u⁆ = (0 : ℝ) • u → p u ≤ 6 * c ^ 4 * ν u ∧ q u ≤ 13 * c ^ 4 * ν u := fun {u} m => by
+  have argumentInProof_399 : ∀ {u}, ⁅h, u⁆ = (0 : ℝ) • u → p u ≤ 6 * c ^ 4 * ν u ∧ q u ≤ 13 * c ^ 4 * ν u := fun {u} m => by
     have m' := T.up m
     rw [add_zero] at m'
     have a := triImpl u
@@ -303,7 +303,7 @@ theorem powBoundInProof_510 (P : Pt κ θ y) (T : SpanBoundArithmeticActionCondi
     have m' := T.up m
     have k := hJumpBound v (T.factorialBound T.he m' (by norm_num))
     have a : q ⁅v, ⁅e, v⁆⁆ ≤ 13 * c ^ 4 * (c * (ν v * (c * ν v))) :=
-      (finsuppStrictBound (by simpa [show (-1 : ℝ) + (2 + -1) = 0 by norm_num] using addIdentity_108 m m')).2.trans (by gcongr; exact (colIdentity _ _).trans (by gcongr; exact ne v))
+      (argumentInProof_399 (by simpa [show (-1 : ℝ) + (2 + -1) = 0 by norm_num] using addIdentity_108 m m')).2.trans (by gcongr; exact (colIdentity _ _).trans (by gcongr; exact ne v))
     have b : p ⁅e, v⁆ ≤ c * (c * ν v) := (hi m' (by norm_num)).trans (by gcongr; exact ne v)
     rcases t0.eq_or_lt with rfl | t1
     · rw [zero_mul]; positivity
@@ -322,7 +322,7 @@ theorem powBoundInProof_510 (P : Pt κ θ y) (T : SpanBoundArithmeticActionCondi
     rw [add_zero] at m'
     have b : p w ≤ 9 * (c ^ 5 * ν w) * (1 + t) := by
       have x := (w2Impl m').trans (show _ ≤ 5 * c ^ 3 * (c * (c * ν w)) by gcongr; exact (ne _).trans (by gcongr; exact ne w))
-      have x' := (finsuppStrictBound m).1.trans (show _ ≤ 6 * c ^ 4 * (c * ν w) by gcongr; exact ne w)
+      have x' := (argumentInProof_399 m).1.trans (show _ ≤ 6 * c ^ 4 * (c * ν w) by gcongr; exact ne w)
       linarith [triImpl w, mul_le_mul_of_nonneg_left x t0, mul_le_mul_of_nonneg_left x' t0, finsuppAntidiagIffDegree (i := 1) (j := 5) (by norm_num) (n0 w),
         mul_nonneg (pow_nonneg c0 5) (n0 w), mul_nonneg (mul_nonneg (pow_nonneg c0 5) (n0 w)) t0]
     rw [castIdentity a (by norm_num), zpow_neg, zpow_ofNat, mul_inv_le_iff₀ (by positivity)]
@@ -334,7 +334,7 @@ theorem powBoundInProof_510 (P : Pt κ θ y) (T : SpanBoundArithmeticActionCondi
       finsuppAntidiagIffDegree (i := 2) (j := 10) (by norm_num) s0, finsuppAntidiagIffDegree (i := 7) (j := 10) (by norm_num) (mul_nonneg t0 s0),
       mul_nonneg (pow_nonneg c0 10) s0, mul_nonneg (pow_nonneg c0 10) (mul_nonneg t0 s0)]
   · rw [zpow_zero, mul_one, ← hq]
-    linarith [pow_le_pow_left₀ (q0 w) (finsuppStrictBound a).2 2, finsuppAntidiagIffDegree (i := 8) (j := 10) (by norm_num) s0, mul_nonneg (pow_nonneg c0 10) s0]
+    linarith [pow_le_pow_left₀ (q0 w) (argumentInProof_399 a).2 2, finsuppAntidiagIffDegree (i := 8) (j := 10) (by norm_num) s0, mul_nonneg (pow_nonneg c0 10) s0]
   · have b := w1Impl (v := ⁅f, w⁆) (by rw [T.totalDegreeIffEval a]; norm_num)
     rw [T.leibnizLieFactorialBoundEq a one_pos, one_smul] at b
     rw [castIdentity a one_ne_zero, zpow_one]

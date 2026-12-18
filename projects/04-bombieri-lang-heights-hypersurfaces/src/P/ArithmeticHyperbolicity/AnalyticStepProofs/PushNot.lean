@@ -17,8 +17,8 @@ theorem pushNotInProof_6 : ArithmeticHyperbolicCondition_23 := by
   have hlt : ∀ j, O.valuation (subalgebraMetric ξ t (G j)) < O.valuation (subalgebraMetric ξ t (F a0)) :=
     fun j => (hNeInProof j).trans_le (ha0 a1 (Finset.mem_univ _))
   have hv0Impl : O.valuation (subalgebraMetric ξ t (F a0)) ≠ 0 := ne_bot_of_gt (hlt j0Impl)
-  have rEqZero : subalgebraMetric ξ t (F a0) ≠ 0 := fun h0 => hv0Impl (by rw [h0, map_zero])
-  refine pairIdentitySubalgebraMetric hD (fun B _ _ _ _ => isReducedTensorProduct k B) hZImpl hc hB O hO a0 rEqZero
+  have argumentInProof_438 : subalgebraMetric ξ t (F a0) ≠ 0 := fun h0 => hv0Impl (by rw [h0, map_zero])
+  refine pairIdentitySubalgebraMetric hD (fun B _ _ _ _ => isReducedTensorProduct k B) hZImpl hc hB O hO a0 argumentInProof_438
     (fun a => ?_) (fun j => ?_)
   · rw [← O.valuation_le_one_iff, map_div₀]
     exact div_le_one_of_le₀ (ha0 a (Finset.mem_univ _)) zero_le

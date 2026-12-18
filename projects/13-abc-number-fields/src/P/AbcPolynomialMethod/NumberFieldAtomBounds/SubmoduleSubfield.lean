@@ -22,7 +22,7 @@ theorem zMembership_9 {K σ A : Type} [Field K] [CommRing A] [Algebra K A]
   rw [e, map_smul]
   exact Z.smul_mem _ (h a ha)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {L V : Type} [Fintype L] [DecidableEq L] {p : ℕ} [Fact p.Prime] {dep : L → ℕ} {N : ℝ}
   {y : V → L → WittVectorSubfieldCarrier p}
 
@@ -52,7 +52,7 @@ theorem qMemSubmoduleSubfield {w : submoduleInProof_6 (IhCases L V)} {l : List (
     obtain ⟨h1, h2⟩ := submoduleSubfieldIffDep_2.1 (hl x List.mem_cons_self)
     obtain ⟨h0, h3⟩ := submoduleSubfieldIffDep_2.1 (ih fun x hx => hl x (List.mem_cons_of_mem _ hx))
     exact submoduleSubfieldIffDep_2.2 ⟨h1, h2, h3⟩
-end CMFieldPropertiesImpl
+end Auxiliary
 
 theorem submoduleSubfieldBound_3 {ι κ : Type} [Fintype ι] [Fintype κ] {n s k : ℕ} {p : ℕ}
     [Fact p.Prime] {N : ℝ}
@@ -134,7 +134,7 @@ theorem cardHk : ArithmeticAllDegreesFormCondition_40 := by
   intro i hij P hP R hR1 hR2Impl
   subst hij
   have hs : 0 < s := i.pos
-  have hNeInProof_2 := mul_le_mul_of_nonneg_right (sqrtBound_5 hk hs (show (i : ℕ) + 1 ≤ s from i.2)) inlInr.le
+  have argumentInProof_195 := mul_le_mul_of_nonneg_right (sqrtBound_5 hk hs (show (i : ℕ) + 1 ≤ s from i.2)) inlInr.le
   have hValuePos_28 := mul_le_mul_of_nonneg_right (sqrtBound_5 hk hs i.2.le) inlInr.le
   have hqm : mvPolynomialGt k * maxInProof_6 k s (i + 1) N + intermediateFieldIoc_2 k s (i + 1) * N ≤ intermediateFieldIoc_2 k s i * N := by
     have := mul_le_mul_of_nonneg_left (hm i) (valuePos_40 hk).le

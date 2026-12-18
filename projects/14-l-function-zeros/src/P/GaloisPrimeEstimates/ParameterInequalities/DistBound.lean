@@ -9,7 +9,7 @@ public import P.GaloisReductionEstimates.FiltrationReduction.ResIdentity
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -26,8 +26,8 @@ theorem distBound_46 (w : PairMemDomUpperData L) {Γ : Type} {Z : MixedSampleSpa
   have hδ₁ : 1 / t ≤ 1 := by rw [div_le_one ht0Impl]; exact ht
   obtain ⟨y₀, hy₀, hd₀, -⟩ := isRatLePrimes w hZImpl hσ hδ hδ₁ hH
   obtain ⟨z, N, hf, hN, hNle, -, hD, hDistStrictBound⟩ := supportMonomialLeDist_2 w hy₀ ht
-  have differentiableOnEqExp : σ / (1 / t) = σ * t := by field_simp
-  rw [differentiableOnEqExp] at hNle
+  have argumentInProof_397 : σ / (1 / t) = σ * t := by field_simp
+  rw [argumentInProof_397] at hNle
   have realInProof_33 : N ≤ R₀ := by
     have : (N : ℝ) ≤ R₀ := by nlinarith
     exact_mod_cast this
@@ -66,4 +66,4 @@ theorem distBound_46 (w : PairMemDomUpperData L) {Γ : Type} {Z : MixedSampleSpa
   · rw [PairMemDomUpperData.polynomialIdentityIffValuation w hP]
     exact pairInProof_27 (w.pairNode P hP)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

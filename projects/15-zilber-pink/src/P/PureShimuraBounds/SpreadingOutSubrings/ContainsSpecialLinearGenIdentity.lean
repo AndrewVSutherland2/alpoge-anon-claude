@@ -44,7 +44,7 @@ theorem existsSubsemiringDep (pt : FamIsAlgClosedCondition) (a : submoduleInProo
 theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicYData} (matInProof_16 : Is o 1 C₀ 3 m) {ε : m.κ ≃ Fin (C.r 3)} (is : Is o 1 C 3 m)
     (li : MulSemiringActionCarrier.ProjectiveVarietiesCondition_3 C o m ε) {r : ℕ} (a : Fin r → submoduleInProof_22 o m H 𝒬 E₀) (u0 : ∀ i, (a i).u ≠ 0) (hk : ∀ i j, DenEqvCondition (a i) (a j)) {K : IntegralAffineCharts.dualNumber}
     (submoduleZMod_8 : FiniteDimensional ℚ K) (j : K →+* AlgebraicNumbersImpl) (hj : ∀ a, (j a).1 = a) (hKMembership_4 : C.ζ 3 ∈ K) {ξ : 𝓞 K} {d₀ N₀ N' R₀ : ℕ}
-    {ϑ : Fin 2 → AlgebraicNumbersImpl} (d0 : 0 < d₀) (n0 : 0 < N₀) (v1 : d₀ ∣ N₀) (v2 : 2 ∣ N₀) (v3 : (isKillingDistinct s.L ℤ).det.natAbs ∣ N₀) (gLePow : N' ∣ N₀)
+    {ϑ : Fin 2 → AlgebraicNumbersImpl} (d0 : 0 < d₀) (n0 : 0 < N₀) (v1 : d₀ ∣ N₀) (v2 : 2 ∣ N₀) (v3 : (killingMatrix s.L ℤ).det.natAbs ∣ N₀) (gLePow : N' ∣ N₀)
     (t0 : ϑ 0 = j ξ) (t1 : ϑ 1 = (d₀ : AlgebraicNumbersImpl)⁻¹) (cs : ∀ i, ↑(a i).cs = range ϑ) {O : Subring AlgebraicNumbersImpl} (hO : O = .closure (range ϑ))
     (genIdentity : ∀ b : 𝓞 K, j b ∈ O) (evalEqFderiv : ∀ c ∈ m.χ, ∃ (k : ℕ) (b : Fin r → T.R), (∀ i, b i ∈ Algebra.adjoin O (range m.z)) ∧
       m.optionEquivLeftEqZero c ^ k = ∑ i, b i * (a i).u) (ρ : ∀ i, Fin 2 ⊕ Option m.κ → (a i).A)
@@ -116,7 +116,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
           (δ ((a i).I 0)) (κ ∘ γ)) (d₀ * d₁ i))) z).trans
           (map_intCast (algebraMap ℚ T.F) z).symm) fun e => (hasImpl i e).1)) (existsSubsemiringDep pt (a i) (u0 i))
   clear e1 e2
-  have detBound : ∀ (S : Type) [CommRing S], (isKillingDistinct s.L S).det = ((isKillingDistinct s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct s.L ℤ)).symm
+  have detBound : ∀ (S : Type) [CommRing S], (killingMatrix s.L S).det = ((killingMatrix s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix s.L ℤ)).symm
   obtain ⟨a₀, hE⟩ := powIdentity_228 κ (hMulIdentity_508 N₀ v1) (E := ⋃ i, ((Q i).coeffs ∪ ⋃ q, (b q i).coeffs)) (Set.toFinite _) (by
     have : ∀ P : MvPolynomial (Fin (C.r 3)) AlgebraicNumbersImpl, (∀ e, P.coeff e ∈ O) → (P.coeffs : Set AlgebraicNumbersImpl) ⊆ Subring.closure (range ϑ) :=
       fun P h z p => by obtain ⟨e, -, rfl⟩ := MvPolynomial.mem_coeffs_iff.1 p; exact hO.le (h e)
@@ -133,7 +133,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
   choose b' hb' using fun q i => natDegreeEqQ (b q i) i ((subset_iUnion (fun q => ((b q i).coeffs : Set AlgebraicNumbersImpl)) q).trans subset_union_right)
   choose L ev hL lieLeNorm using (va T).1 ⊥
   choose π hπ _ using (va T).2.1
-  choose ζ hζ using fun g l => (T.rangeIff _).2 ⟨1, _, _, subgroupInProof.matrixInProof_130 (g := g⁻¹) (m.z1Impl (ε.symm l)), T.hNeInProof_2.2, rfl⟩
+  choose ζ hζ using fun g l => (T.rangeIff _).2 ⟨1, _, _, subgroupInProof.matrixInProof_130 (g := g⁻¹) (m.z1Impl (ε.symm l)), T.nu_ne_zero_and_weight_one.2, rfl⟩
   choose c hc1 hc2Impl using fun i i' g => hk i i' g (π g) (hπ g)
   have R := fun i => coeffIffRange i N₀ n0 v1
   let algebraicNumbersOfBijective : T.G → T.F ≃ₐ[AlgebraicNumbersImpl] T.F := fun g => .ofBijective ⟨π g, fun q => T.φ.injective ((hπ g _).trans (by
@@ -153,7 +153,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
     rw [map_one] at this
     exact this.trans (by rw [← map_one o.mat, integrableGt]; simp)
   have wf : ∀ i, W.f i = δ (ε.symm i) ∘ m.z ∘ ε.symm := fun i => funext fun l => T.φ.injective ((map_div₀ _ _ _).trans (by
-    rw [z1Impl, z1Impl, div_div_div_cancel_right₀ (valueNeZero_63 T.hNeInProof_2.1), Function.comp_apply, Function.comp_apply, hδ _ _ _ (m.z1Impl _), pow_one]))
+    rw [z1Impl, z1Impl, div_div_div_cancel_right₀ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1), Function.comp_apply, Function.comp_apply, hδ _ _ _ (m.z1Impl _), pow_one]))
   have mvPolynomialAddBound : ∀ i P, eval₂ W.κ (W.f i) P = δ (ε.symm i) (aeval (m.z ∘ ε.symm) (MvPolynomial.map κ P)) := fun i P => by
     rw [wf, MvPolynomial.comp_aeval_apply, MvPolynomial.aeval_def, MvPolynomial.eval₂_map]; rfl
   have isUnitInProof : ∀ i, aeval (m.z ∘ ε.symm) (MvPolynomial.map κ (W.U i)) = N₂ * (a i).u ^ (k i + 1) := fun i => by
@@ -163,7 +163,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
   have sl : ∀ i x, W.S i ≤ W.L (o.pr x) ↔ T.ev x (a i).u ≠ 0 := fun i x => ⟨fun h => valueNeZero_109 _ (hδ _) (u0 i) fun f p =>
     ⟨_, (sigmaInProof x f _).1 ⟨subalgebraLeftNeZeroOfMulMem o x, h ((R i).2.1 p), rfl⟩⟩, fun h => (R i).2.2.1 _ (fun f p => ((sigmaInProof x f _).2 (valInProof_2
       ((((pt T m _).1 _).2.1 x h).choose_spec.2 ⟨f, p⟩))).2.1) fun q _ => ((sigmaInProof x _ _).2 (valAlgebraMap ⊥ x q)).2.1⟩
-  have polynomialInProof : ∀ i x (e : W.S i →+* ℂ), W.Pt (o.pr x) e → (a i).RelativeInequalityAt x (e.comp (Subring.inclusion (R i).2.1)) := fun i x e h => by
+  have polynomialInProof : ∀ i x (e : W.S i →+* ℂ), W.Pt (o.pr x) e → (a i).IsEvalAt x (e.comp (Subring.inclusion (R i).2.1)) := fun i x e h => by
     obtain ⟨e', p⟩ := ((pt T m _).1 _).2.1 x ((sl i x).1 fun f p => (h ⟨f, p⟩).2.1)
     exact ⟨p.1, fun f => cIdentity_3 (valInProof_2 (p.2 f)) ((sigmaInProof x _ _).1 (h (Subring.inclusion (R i).2.1 f))) ▸ p.2 f⟩
   have un := fun i => isUnitInProof_26 (subInProof_6 (a i).tocontinuousOnFinsetSum (δ ((a i).I 0)) (κ ∘ γ)) n0
@@ -179,7 +179,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
     exact algebraMapInProof_40 (B' := subringMvPolynomial (subInProof_6 (a i).tocontinuousOnFinsetSum (δ ((a i).I 0)) (κ ∘ γ)) N₀) gLePow (st i).1
   have q4Impl : IntegralAffineCharts.periodPair_4 o m ε W (.refl _) := ⟨⟨is, li, rfl⟩, algebraicNumbersEqAlgebraMap_2, sigmaInProof,
     fun g f => (congrArg (fun g => T.φ (π g f)) (integrableGt g)).trans (hπ g f), fun g l =>
-      (congrArg (fun g => T.φ (ζ g l) * T.ι T.ν) (integrableGt g)).trans (by rw [hζ, div_mul_cancel₀ _ (valueNeZero_63 T.hNeInProof_2.1)])⟩
+      (congrArg (fun g => T.φ (ζ g l) * T.ι T.ν) (integrableGt g)).trans (by rw [hζ, div_mul_cancel₀ _ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1)])⟩
   have q5 : ∀ i, ∃ e, (W.U i).IsHomogeneous e := fun i => ⟨_, ((MvPolynomial.isHomogeneous_X _ _).mul
     (.prod _ _ (fun _ => 1) fun _ _ => MvPolynomial.isHomogeneous_X _ _)).mul (.of_map (f := κ) (j.injective.comp
       RingOfIntegers.coe_injective) ((congrArg (MvPolynomial.IsHomogeneous · _) (hQ' i)).mpr ((hQ i).C_mul _)))⟩
@@ -202,7 +202,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
       fun i => ⟨?_, ?_, q5 i, A i, hA i, dvd_mul_right _ _⟩, fun B p i z => ⟨(a₀ + 1) * 2, M (B, i), b' (B, i), ?_⟩,
       fun i => ⟨q3Impl i, q1Impl i, q2Impl i, fun _ _ => rfl, fun κ' h => evalEtale κ' (q3Impl i)
         ((injectiveIff_4 κ' _ h fun e => (hasImpl i e).1).2 (algebraicIndependentElim i))⟩,
-      fun i p e hp e0 F _ _ _ x h => ?_, fun i y e h => ?_, fun i y e₀ w h subringInProof_25 finsuppStrictBound => ?_, fun i i' d α h => ?_⟩⟩
+      fun i p e hp e0 F _ _ _ x h => ?_, fun i y e h => ?_, fun i y e₀ w h subringInProof_25 argumentInProof_399 => ?_, fun i i' d α h => ?_⟩⟩
   · rw [isWeightedHomogeneousIffFilter, wf, show W.i i = ε _ from rfl, ε.symm_apply_apply, ← Function.comp_assoc, ε.symm.surjective.range_comp, hN]
     exact ((R i).2.2.2.2 _ (u0 i)).trans (subringIdentity_3 n0 _ _ a₀)
   · rw [isWeightedHomogeneousIffFilter]
@@ -234,7 +234,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
     rw [o.eqv, e, t] at this
     exact (congrArg ((a i).E _ * ·) (Matrix.ext fun _ _ => (Rat.cast_intCast _).symm)).trans this
   · obtain ⟨x, rfl⟩ := o.im.1.ge (h 0).1
-    obtain ⟨e₁, h1⟩ := (a i).constantCoeffEqAlgebraMap x w (polynomialInProof i x _ h).1 subringInProof_25 finsuppStrictBound
+    obtain ⟨e₁, h1⟩ := (a i).constantCoeffEqAlgebraMap x w (polynomialInProof i x _ h).1 subringInProof_25 argumentInProof_399
     have : ∀ z, ∃ e : W.S i →+* ℂ, T.ev (o.sec (w z)) (a i).u ≠ 0 → W.Pt (o.pr (o.sec (w z))) e := fun z => by
       by_cases q : T.ev (o.sec (w z)) (a i).u ≠ 0
       exacts [⟨(W.ev _).comp (Subring.inclusion ((sl i _).2 q)), fun _ f => ⟨subalgebraLeftNeZeroOfMulMem o _, _, rfl⟩⟩, ⟨e₀, (absurd · q)⟩]
@@ -274,7 +274,7 @@ open ComplexityBounds (up le1Impl factorialBoundIdentity containsSpecialLinear_2
 theorem containsSpecialLinearGenIdentity {F : ℕ → ℕ} (g : PureShimuraBounds.submoduleCompletion F) (pt : FamIsAlgClosedCondition) (vb : AlgebraicNumbersSubringCondition_2 F) (existsNumberFieldFinrank : ContainsSpecialLinearElimCard_3 F) (algebraMapInProof_10 : AlgebraMapLocalizationCondition F) (sl : SubsemiringDepAlgebraMapCondition F) : SubringFactorialCondition (casesZero F) :=
     fun T D o C₀ m matInProof_16 C ε R s l H ν 𝒬 E₀ is li smImpl sh coeffEqSign al => by
   classical
-  have b : ContainsSpecialLinearImpl R := smImpl.2.1.1.1
+  have b : IsLarge R := smImpl.2.1.1.1
   obtain ⟨ξ, d₀, d0, d1, genIdentity, el, cl, differentiableOnIdentity⟩ := existsNumberFieldFinrank (F R) (factorialBoundIdentity g b)
   have hKMembership_4 : C.ζ 3 ∈ M.existsSingle_2 (F R) := IntermediateField.subset_adjoin _ _ (AckLeAckLtAckRightTheory.subringMono al (le1Impl g R))
   obtain ⟨R₂, e2⟩ : ∃ x, F (F R) = x := ⟨_, rfl⟩
@@ -290,10 +290,10 @@ theorem containsSpecialLinearGenIdentity {F : ℕ → ℕ} (g : PureShimuraBound
   have powerSeriesCardLe : F (F R₅) ≤ casesZero F R := by rw [← e5, ← e4, ← e3Impl, ← e2]; exact ComplexityBounds.up g R 7 99
   have argumentInProof_5 := le1Impl g R₅
   have dimInProof_3 := le1Impl g (F R₅)
-  have detBound : |(isKillingDistinct s.L ℤ).det| ≤ R₄ := by
+  have detBound : |(killingMatrix s.L ℤ).det| ≤ R₄ := by
     rw [← e4, ← e3Impl, ← e2]
     exact rBound_9 (submoduleDet g (containsSpecialLinear_2 g b 3) (((Fintype.card_fin _).trans_le sh.sz.1.1).trans (ComplexityBounds.up g R 0 3)) (subringInProof_94 g ⟨b, sh.sz.1⟩))
-  have mvPolynomialInProof := Int.natAbs_pos.2 (Int.cast_ne_zero.1 ((Int.cast_det (R := ℚ) (isKillingDistinct s.L ℤ)).trans_ne (sh.hasFDerivAtIdentity.1 ▸ sh.hasFDerivAtIdentity.2.1.isKillingDistinct)))
+  have mvPolynomialInProof := Int.natAbs_pos.2 (Int.cast_ne_zero.1 ((Int.cast_det (R := ℚ) (killingMatrix s.L ℤ)).trans_ne (sh.hasFDerivAtIdentity.1 ▸ sh.hasFDerivAtIdentity.2.1.isKillingDistinct)))
   have hZModIdentity_8 : 2 ≤ R := b2Impl b
   rw [e2] at d1 genIdentity el differentiableOnIdentity
   refine ⟨F R, by omega, R₅.factorial, by omega, l1, R₅.factorial_pos, Nat.factorial_dvd_factorial (by omega), ?_⟩

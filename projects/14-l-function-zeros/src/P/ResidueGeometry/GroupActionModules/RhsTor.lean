@@ -27,7 +27,7 @@ omit [Fact p.Prime] in
 theorem aevalIdentityIdentity_3 (g : stableGLModPow p m) (v : VectorModPow p m) : valuationStrictBound g (aevalIdentity_2 v) = aevalIdentity_2 (g.1 v) := PrimePowerModules.aevalIdentityIdentity_3 g v
 
 omit [Fact p.Prime] in
-theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : ConstantHAbcStatementCondition (Finsupp.single a 1) (aevalIdentity_2 v) :=
+theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : IsHomogeneous (Finsupp.single a 1) (aevalIdentity_2 v) :=
   leAntisymmLeISupOfLe (c := 0) <| (Submodule.span_singleton_le_iff_mem _ _).2 <| valueEqZero_110.2 fun l hl => by
     rcases eq_or_ne l a with rfl | h
     · exact hvImpl
@@ -64,16 +64,16 @@ theorem aevalIdentityGt_6 {a : ℕ} {v : ι → VectorModPow p m} (fin : (Set.ra
   simp only [e]
   exact (X.subringConditionFinsupp (h i₀)).evalEqZero_3 _
 
-theorem torIdentity {N : MatrixZModCondition Ω} {y : Ω.F} (h : N.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
+theorem torIdentity {N : OppositeFiltrationPair Ω} {y : Ω.F} (h : N.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     subgroupSub (N.tor p D t) • y = y :=
-  subgroupSubEqX fun c => MatrixZModCondition.stabInProof (h c) _
+  subgroupSubEqX fun c => OppositeFiltrationPair.stabInProof (h c) _
 
 theorem commutePowBound {g : stableGLModPow p m} {k : ℕ →₀ ℤ} (h : SubringSubmoduleSubfieldCondition g k k) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     Commute (X.a g) (subgroupSub ((X.powBoundInProof_16 k).tor p D t)) := by
   show _ * _ = _ * _
   rw [X.torEqSubfield, X.subfieldEqPowBound h]
 
-theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClosure p)ˣ) {s : ℕ → ι → (mvPolynomialMatrix Ω)ˣ} {v : ι → VectorModPow p m}
+theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClosure p)ˣ) {s : ℕ → ι → (systemEndAlgebra Ω)ˣ} {v : ι → VectorModPow p m}
     (fin : (Set.range v).Finite) (v0 : ∀ i, v i 0 = 0) (va : ∀ i, v i a = 0)
     (s0 : ∀ D i, (X.nlImpl 0).CommuteIsHomogeneousCondition (s D i).1) (mulBoundInProof : ∀ D i, (X.nlImpl a).CommuteIsHomogeneousCondition (s D i).1)
     (toNNRealInProof : ∀ D i, Commute (X.a (submoduleInProof_42 0 (basisVec a))) (subgroupSub (s D i))) :
@@ -89,7 +89,7 @@ theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClo
     simp [Finsupp.single_apply, ha, ha.symm, v0]
   have ea' : ∀ i, (basisVec 0 + (basisVec a + v i) : VectorModPow p m) a = 1 := fun i => by
     simp [Finsupp.single_apply, ha, ha.symm, va]
-  have isNonarchimedeanFactorial : ∀ D i, (X.nlImpl a).DifferentiableOnIccCondition (subgroupSub (s D i) • X.ζ (aevalIdentity_2 (basisVec 0 + v i))) := fun D i =>
+  have isNonarchimedeanFactorial : ∀ D i, (X.nlImpl a).PairingsCancelOnSteps (subgroupSub (s D i) • X.ζ (aevalIdentity_2 (basisVec 0 + v i))) := fun D i =>
     (mulBoundInProof D i).comapBound (X.powBoundInProof_24 (aevalIdentity_59 _) (finsuppSingle_20 (singleIdentity i)))
   have x0 : AtTopOfForallCondition (X.nlImpl 0) p fun D i => subgroupSub (s D i) • X.ζ (aevalIdentity_2 (basisVec 0 + v i)) :=
     (aevalIdentityGt_6 X (powLeAck (basisVec 0 + ·)) e0).mvPolynomialIdentity s0
@@ -119,7 +119,7 @@ theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClo
 
 section Right
 open Classical in
-def mulEqIsOfFinOrder (𝔞 : List (ℕ × (ι → PrimeFieldClosure p))) (D : ℕ) (i : ι) : (mvPolynomialMatrix Ω)ˣ :=
+def mulEqIsOfFinOrder (𝔞 : List (ℕ × (ι → PrimeFieldClosure p))) (D : ℕ) (i : ι) : (systemEndAlgebra Ω)ˣ :=
   (𝔞.map fun l => if h : l.2 i = 0 then 1 else (X.nlImpl l.1).tor p D (Units.mk0 _ h)).prod
 open Classical in
 def inlIdentity (m : ℕ) (𝔞 : List (ℕ × (ι → PrimeFieldClosure p))) (i : ι) : VectorModPow p m :=
@@ -157,7 +157,7 @@ theorem inlIdentityEqZMod {a : ℕ} (h : ∀ l ∈ 𝔞, l.1 ≠ a) (i : ι) : i
     · rw [inlIdentityEqSubmoduleSubfield hl, Finsupp.add_apply, ih, add_zero]
       simp [Finsupp.single_apply, h l (by simp)]
 
-theorem prodInductionMemMap {P : (mvPolynomialMatrix Ω)ˣ → Prop} (one : P 1) (mul : ∀ u u', P u → P u' → P (u * u'))
+theorem prodInductionMemMap {P : (systemEndAlgebra Ω)ˣ → Prop} (one : P 1) (mul : ∀ u u', P u → P u' → P (u * u'))
     {D : ℕ} (tor : ∀ l ∈ 𝔞, ∀ t, P ((X.nlImpl l.1).tor p D t)) (i : ι) : P (mulEqIsOfFinOrder X 𝔞 D i) := by
   unfold mulEqIsOfFinOrder
   refine List.prod_induction P mul one fun u hu => ?_

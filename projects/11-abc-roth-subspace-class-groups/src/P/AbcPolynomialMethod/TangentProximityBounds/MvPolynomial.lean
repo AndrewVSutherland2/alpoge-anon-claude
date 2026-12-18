@@ -357,16 +357,16 @@ theorem hcardCardPosIff_2 : LiftCondition_6 := by
     cardGtElim_2 p T ρ x l a _ hx ha hFinrankIdentity (mul_nonneg (Nat.cast_nonneg _) hr0) hsum
   have hSubringEqBy_5 : subringInProof_20 ≤ G^[1] g := by
     rw [hJImpl]
-    exact hG.add_memInProof (i := 0) hcard hg1
+    exact hG.add_le_iterate_succ (i := 0) hcard hg1
   have h4 : D ≤ G^[4] g :=
-    hG.derivIdealSheafIterate_pow_le (hG.add_memInProof (hG.mulLeMax hSubringEqBy_5 (hG.bLePow 1 g)) (hG.up (i := 0) hg1 (by norm_num)))
+    hG.pow_le_iterate_succ (hG.add_le_iterate_succ (hG.mul_le_iterate_succ hSubringEqBy_5 (hG.le_iterate 1 g)) (hG.up (i := 0) hg1 (by norm_num)))
       (hG.up (i := 0) hcard (by norm_num))
-  have h5 : D + 1 ≤ G^[5] g := hG.add_memInProof h4 (hG.up (i := 0) hg1 (by norm_num))
+  have h5 : D + 1 ≤ G^[5] g := hG.add_le_iterate_succ h4 (hG.up (i := 0) hg1 (by norm_num))
   have h7 : g₁ ≤ G^[7] g :=
-    hG.add_memInProof (hG.derivIdealSheafIterate_pow_le h5 (hG.up hSubringEqBy_5 (by norm_num)))
-      (hG.mulLeMax (hG.up hSubringEqBy_5 (by norm_num)) (hG.mulLeMax h4 (hG.bLePow 4 g)))
+    hG.add_le_iterate_succ (hG.pow_le_iterate_succ h5 (hG.up hSubringEqBy_5 (by norm_num)))
+      (hG.mul_le_iterate_succ (hG.up hSubringEqBy_5 (by norm_num)) (hG.mul_le_iterate_succ h4 (hG.le_iterate 4 g)))
   have hlev : G g₁ ≤ G' g := hL.le (hG.powBoundInProof_4 h7) (by norm_num)
-  have hdegImpl : subringInProof_20 * D ≤ G' g := hL.le (hG.mulLeMax (hG.up hSubringEqBy_5 (by norm_num)) h4) (by norm_num)
+  have hdegImpl : subringInProof_20 * D ≤ G' g := hL.le (hG.mul_le_iterate_succ (hG.up hSubringEqBy_5 (by norm_num)) h4) (by norm_num)
   exact ⟨H, hH0, coeffInProof_60.trans hdegImpl,
     fun α => (hSumElim_2 α).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hlev) hr0), hSumElim⟩
 

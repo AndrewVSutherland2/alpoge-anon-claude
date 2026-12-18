@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.RelativeInequalityAt
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.SmallRelationInCharts
 
 noncomputable section
 
@@ -40,7 +40,7 @@ theorem top {k ι : Type} [Field k] [Finite ι] (v : AbsoluteValue k ℝ) (a : �
   exact ⟨i, hi, (v.pos h).trans_le (le i₀), le⟩
 
 theorem surjectiveIffValuation (hC : MonoMonicConditionCharZeroProjData) {k : Type} [Field k] [CharZero k] {r m n N : ℕ} {y : ℕ → k} {f : k} (hl : IntermediateFieldSubmoduleRangeData r y)
-    (hf : f ≠ 0) (h : RelativeInequalityAt r y m n N f) (v : AbsoluteValue k ℝ) :
+    (hf : f ≠ 0) (h : SmallRelationInCharts r y m n N f) (v : AbsoluteValue k ℝ) :
     Real.log (v ((N + 1).factorial * f)) + (m * n + 1 : ℕ) * Real.log (⨆ i : Fin r, v (y (2 * i + 1))) ≤
       (m * n : ℕ) * Real.log (⨆ i : Fin r, v (y (2 * i))) + n * Real.log (max 1 (⨆ i : Fin (2 * r), v (y i))) +
         (N + 2).factorial ∧ (IsNonarchimedean v →
@@ -106,7 +106,7 @@ theorem injectiveIdentityHf : DataLamConditionCondition := by
     simp only [Function.comp]
     field_simp
     simp
-  rw [relativeInequalityAtIff_2 σ hC hy] at h
+  rw [smallRelationInChartsIff_2 σ hC hy] at h
   obtain ⟨E, _, _, _, T, hE⟩ := algebraMapEqZero_2 hP (Option (Fin (2 * r)))
     fun o => o.elim ((N + 1).factorial * f) fun i => y i
   have hA := (hP.sum E T (Fin r) (fun i => y (2 * i + 1)) fun i => hE (some ⟨2 * i + 1, by omega⟩)).1

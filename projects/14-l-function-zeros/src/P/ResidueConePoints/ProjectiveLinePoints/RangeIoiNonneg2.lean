@@ -104,7 +104,7 @@ theorem rangeIoiNonneg_2 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P �
     (hlo : 0 < lo) (hlh : lo ≤ hi) (hhi : hi ≤ matrixInProof_20) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (hτ : 0 ≤ τ) (hLe_10 : τ ≤ matrixInProof_981) (hCardBound_5 : 8 * Fintype.card (Option (σ₀ ⊕ σ₁)) * matrixInProof_981 ≤ 1 / 2)
-    (hc : Function.Injective c) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (hc : Function.Injective c) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective fun v => (c v : ZMod P))
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
@@ -143,10 +143,10 @@ theorem rangeIoiNonneg_2 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P �
         simp [hXIdentity_2]
       have hSupport : ∀ α m μ, b α m μ ≠ 0 → 1 < μ ∧ μ < (P : ℕ) := fun α m μ h =>
         ⟨(hsupp α m μ h).1, lt_of_lt_of_le (hsupp α m μ h).2 (realInProof_4 P errInProof_14)⟩
-      have hwb := inrZMOD (w.sys P h7) j b N w.fueterPolyaConjectureStatement (by linarith only [hT]) (hn P errInProof_14) hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN
+      have hwb := inrZMOD (w.sys P h7) j b N w.window_spec (by linarith only [hT]) (hn P errInProof_14) hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN
         (by rw [hNBound_5]; exact hk) (by rw [hNBound_5]; exact hMatrixBound) hlo hlh hhi E hE.1
       have h2 := hwb.2.1 (c v)
-      rw [(rangeIoiIdentity w.fueterPolyaConjectureStatement b hb hSupport).1] at h2
+      rw [(rangeIoiIdentity w.window_spec b hb hSupport).1] at h2
       have hLeq : L = (w.core P).evalEqZero_2 (coneSubmoduleZMod (w.sys P h7) n b E none (some (.inr j)) (c v)) := by
         rw [hL, PairMemDomUpperData.coreIdentity w P h7]
         rfl
@@ -154,7 +154,7 @@ theorem rangeIoiNonneg_2 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P �
     · have h0 : L = 0 := by
         rw [hL]
         unfold PairMemDomUpperData.lNeCard
-        exact spanEqZero_3 fun α _ => by simp [PairMemDomUpperData.coneImpl, h7]
+        exact spanEqZero_3 fun α _ => by simp [PairMemDomUpperData.localDigitFiltration, h7]
       rw [h0]
       have : radius (0 : (w.A.res P).M.F) = 0 := dist_self _
       rw [this]

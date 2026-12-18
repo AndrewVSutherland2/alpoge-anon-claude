@@ -243,14 +243,14 @@ theorem IsSymmPosDefCondition.aEqAdd_2 (h : IsSymmPosDefCondition Ω)
     fun l => by
     change Real.log ‖X (explicitBounds_2 l)‖ = 0
     rw [hExpIdentityIdentity, expEqOne_7, Real.log_one]
-  have artinLSeries_9 : ∀ x, ‖X x‖ = 1 := fun x => by
+  have argumentInProof_133 : ∀ x, ‖X x‖ = 1 := fun x => by
     have : Real.log ‖X x‖ = 0 := LinearMap.congr_fun inlInr_2 x
     rw [← Real.exp_log (norm_pos_iff.2 (xNeZeroIsHomogeneousXNotMem x)), this, Real.exp_zero]
   have hInterOfIsOpenLeft : ∀ x, X x = 1 := fun x => by
     have := D2.apply_eq_apply_of_bounded
       ((Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 1)).subset (by
         rintro _ ⟨z, rfl⟩
-        simp [artinLSeries_9])) (P x) (P 0)
+        simp [argumentInProof_133])) (P x) (P 0)
     simpa [injectiveNeSubmatrix] using this
   have I : ∀ l, ∃ k : ℤ, explicitBounds (a - a') (explicitBounds_2 l) = k :=
     fun l => rEqK_2 (by rw [← hExpIdentityIdentity, hInterOfIsOpenLeft])

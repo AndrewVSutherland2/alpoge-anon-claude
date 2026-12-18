@@ -26,14 +26,14 @@ theorem aBound_21 {a μ : ℝ} (ha : 0 ≤ a) (e : ℕ) (hμ : μ < 0.76 * a) : 
   have := abs_nonneg (a - e * μ)
   exact max_le ha (by linarith)
 
-theorem artinLSeriesBound_5 (i : Fin (r + 1)) : ArtinLSeries.ProjectiveLineCones.matrixZMod r i ≤ r / 2 := by
+theorem centered_le_half (i : Fin (r + 1)) : ArtinLSeries.ProjectiveLineCones.matrixZMod r i ≤ r / 2 := by
   unfold ArtinLSeries.ProjectiveLineCones.matrixZMod
   have : (0 : ℝ) ≤ (i : ℕ) := Nat.cast_nonneg _
   linarith
 
 theorem measurableSetDep (a : ℝ) {B : Set ℝ} (hB : MeasurableSet B) (e : ℕ) :
     MeasurableSet (depInProof_20 a B e) := by
-  unfold depInProof_20 artinLSeries_5
+  unfold depInProof_20 tailSet
   refine (hB.diff ?_).inter ?_
   · exact measurableSet_Ici
   · exact measurableSet_lt (Continuous.measurable (by fun_prop)) (Continuous.measurable (by fun_prop))
@@ -42,10 +42,10 @@ theorem measurableSetInProof_6 (a lo : ℝ) {B : Set ℝ} (hB : MeasurableSet B)
     MeasurableSet (rangeFilterDep a lo B) := by
   unfold rangeFilterDep
   refine (MeasurableSet.union ?_ (Finset.measurableSet_biUnion _ fun e _ => measurableSetDep a hB e)).compl
-  unfold artinLSeries_5
+  unfold tailSet
   exact measurableSet_Ici
 
-theorem artinLSeries_23 (L : PolynomialAPosMeasurableCondition p n) : MeasurableConditionCondition n (indicatorMatrixZMod r L.a L.b L.c) :=
+theorem measurableCondition_indicatorMatrix (L : PolynomialAPosMeasurableCondition p n) : MeasurableConditionCondition n (indicatorMatrixZMod r L.a L.b L.c) :=
   ArtinLSeries.IndicatorProfiles.CoeZeroMeasurableSetTheory.nNRealCoeNonneg_2 L
 
 theorem depIndicatorPolynomial (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ} (hB : MeasurableSet B) (e : ℕ) :
@@ -70,13 +70,13 @@ theorem depIndicatorPolynomial (L : PolynomialAPosMeasurableCondition p n) {B : 
     · apply Real.toNNReal_le_toNNReal
       have hABound_4 : μ < 0.76 * (L.a : ℝ) := by
         have h := hμ.1.2
-        simp only [artinLSeries_5, Set.mem_setOf_eq, not_le] at h
+        simp only [tailSet, Set.mem_setOf_eq, not_le] at h
         exact h
       have hc : (L.c m μ : ℝ) ≤ Bc := by exact_mod_cast hBc m μ
       have hg0 := valueNonneg_316 (L.a : ℝ) e μ
       have hg := aBound_21 ha e hABound_4
       have h1 : continuousLinearMapProj_3 L.a e μ * ArtinLSeries.ProjectiveLineCones.matrixZMod r i ≤ continuousLinearMapProj_3 L.a e μ * (r / 2) :=
-        mul_le_mul_of_nonneg_left (artinLSeriesBound_5 i) hg0
+        mul_le_mul_of_nonneg_left (centered_le_half i) hg0
       have h2 : continuousLinearMapProj_3 L.a e μ * (r / 2) ≤ L.a * (r / 2) := mul_le_mul_of_nonneg_right hg (by positivity)
       have h3 : (L.a : ℝ) * L.c m μ ≤ L.a * Bc := mul_le_mul_of_nonneg_left hc ha
       have h4 : (0 : ℝ) ≤ L.a * r := mul_nonneg ha hr

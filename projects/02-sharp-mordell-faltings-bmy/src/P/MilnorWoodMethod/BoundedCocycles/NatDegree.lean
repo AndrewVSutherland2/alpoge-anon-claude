@@ -13,7 +13,7 @@ private theorem contDiffOnInProof_9 {U : Set ℂ} {w : ℂ → ℝ} (hU : IsOpen
   (hw.fderiv_of_isOpen hU (by norm_num)).clm_comp contDiffOn_const
 
 private theorem differentiableAtFderivEq {U : Set ℂ} {w : ℂ → ℝ} {t : ℂ} (hU : IsOpen U) (hw : ContDiffOn ℝ 2 w U)
-    (ht : t ∈ U) : fderivInProof_7 (fderivContinuousLinearMap_2 w) t = relativeInequalityAtDet w t := by
+    (ht : t ∈ U) : fderivInProof_7 (fderivContinuousLinearMap_2 w) t = laplacian w t := by
   have hD : DifferentiableAt ℝ (fderiv ℝ w) t :=
     ((hw.fderiv_of_isOpen hU (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiableOn one_ne_zero t ht).differentiableAt
       (hU.mem_nhds ht)
@@ -22,7 +22,7 @@ private theorem differentiableAtFderivEq {U : Set ℂ} {w : ℂ → ℝ} {t : �
   have hF : fderiv ℝ (fderivContinuousLinearMap_2 w) t = Φ.comp (fderiv ℝ (fderiv ℝ w) t) := by
     rw [e]
     exact (Φ.hasFDerivAt.comp t hD.hasFDerivAt).fderiv
-  simp [fderivInProof_7, relativeInequalityAtDet, hF, Φ]
+  simp [fderivInProof_7, laplacian, hF, Φ]
 
 private theorem jumpIdentity_3 (w : ℂ → ℝ) :
     jumpInProof_2 (fun t => fderivContinuousLinearMap_2 w t) = jumpInProof_2 (fun t v => fderiv ℝ w t (-I * v)) := by
@@ -189,8 +189,8 @@ private theorem addLtNorm (S : Finset ℂ) : ∃ ρ > 0, ∀ r : Option ℂ → 
 private theorem integrableOnLeAdd (hG : ContDiffOnIntegrableOnCondition) (hE : ContDiffOnOInclusionCondition) {S : Finset ℂ} {w : ℂ → ℝ} {δ : ℝ}
     (h : ContDiffOnLogCondition_2 S w δ) {ε ρ : ℝ} (hε : 0 < ε) (hρ : 0 < ρ) :
     ∃ r : Option ℂ → ℝ, (∀ β, 0 < r β ∧ r β < ρ) ∧
-      IntegrableOn (relativeInequalityAtDet w) (ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b)) ∧
-      ∫ t in ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b), relativeInequalityAtDet w t ≤ 4 * Real.pi * δ + ε := by
+      IntegrableOn (laplacian w) (ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b)) ∧
+      ∫ t in ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b), laplacian w t ≤ 4 * Real.pi * δ + ε := by
   obtain ⟨hw2Impl, -, a, C, hw⟩ := h
   have hS : IsOpen ((↑S : Set ℂ)ᶜ) := S.finite_toSet.isClosed.isOpen_compl
   have hw1 : ContDiffOn ℝ 1 w (↑S)ᶜ := hw2Impl.of_le (by norm_num)
@@ -215,7 +215,7 @@ private theorem integrableOnLeAdd (hG : ContDiffOnIntegrableOnCondition) (hE : C
   choose r hr0 hRStrictBound_2 hABound_2 using key
   have hsepImpl := hsep r fun β => ⟨hr0 β, (hRStrictBound_2 β).trans_le (min_le_right _ _)⟩
   obtain ⟨hint, heq⟩ := hG S (fderivContinuousLinearMap_2 w) r (contDiffOnInProof_9 hS hw2Impl) hr0 hsepImpl
-  have hcongrImpl : EqOn (fderivInProof_7 (fderivContinuousLinearMap_2 w)) (relativeInequalityAtDet w) (ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b)) :=
+  have hcongrImpl : EqOn (fderivInProof_7 (fderivContinuousLinearMap_2 w)) (laplacian w) (ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b)) :=
     fun t ht => differentiableAtFderivEq hS hw2Impl (ballMembership_10 hr0 ht)
   refine ⟨r, fun β => ⟨hr0 β, (hRStrictBound_2 β).trans_le (min_le_left _ _)⟩,
     hint.congr_fun hcongrImpl (measurableSetMemBall S r), ?_⟩
@@ -230,8 +230,8 @@ private theorem integrableOnLeAdd (hG : ContDiffOnIntegrableOnCondition) (hE : C
 theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
   intro hG hE S w δ h
   have hmSImpl : MeasurableSet ((↑S : Set ℂ)ᶜ) := S.finite_toSet.isClosed.isOpen_compl.measurableSet
-  have hnn : ∀ t ∈ (↑S : Set ℂ)ᶜ, 0 ≤ relativeInequalityAtDet w t := fun t ht => h.2.1 t ht
-  have hmeas : Measurable (relativeInequalityAtDet w) := by
+  have hnn : ∀ t ∈ (↑S : Set ℂ)ᶜ, 0 ≤ laplacian w t := fun t ht => h.2.1 t ht
+  have hmeas : Measurable (laplacian w) := by
     have h1 : Continuous fun L : ℂ →L[ℝ] ℂ →L[ℝ] ℝ => L 1 1 := by fun_prop
     have h2 : Continuous fun L : ℂ →L[ℝ] ℂ →L[ℝ] ℝ => L I I := by fun_prop
     exact (h1.measurable.comp (measurable_fderiv ℝ (fderiv ℝ w))).add
@@ -239,17 +239,17 @@ theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
   have hδ : 0 ≤ 4 * Real.pi * δ := by
     refine le_of_forall_pos_le_add fun ε hε => ?_
     obtain ⟨r, hr, -, hle⟩ := integrableOnLeAdd hG hE h hε one_pos
-    have : 0 ≤ ∫ t in ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b), relativeInequalityAtDet w t :=
+    have : 0 ≤ ∫ t in ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b), laplacian w t :=
       setIntegral_nonneg (measurableSetMemBall S r)
         fun t ht => hnn t (ballMembership_10 (fun β => (hr β).1) ht)
     linarith
   have hseq : ∀ n : ℕ, ∃ r : Option ℂ → ℝ, (∀ β, 0 < r β ∧ r β < 1 / ((n : ℝ) + 1)) ∧
-      IntegrableOn (relativeInequalityAtDet w) (ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b)) ∧
-      ∫ t in ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b), relativeInequalityAtDet w t ≤ 4 * Real.pi * δ + 1 / ((n : ℝ) + 1) :=
+      IntegrableOn (laplacian w) (ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b)) ∧
+      ∫ t in ball 0 (r none)⁻¹ \ ⋃ b ∈ S, ball b (r b), laplacian w t ≤ 4 * Real.pi * δ + 1 / ((n : ℝ) + 1) :=
     fun n => integrableOnLeAdd hG hE h (by positivity) (by positivity)
   choose r hr hint hle using hseq
   set R : ℕ → Set ℂ := fun n => ball 0 (r n none)⁻¹ \ ⋃ b ∈ S, ball b (r n b) with hR
-  set F : ℂ → ENNReal := fun t => ENNReal.ofReal (relativeInequalityAtDet w t) with hF
+  set F : ℂ → ENNReal := fun t => ENNReal.ofReal (laplacian w t) with hF
   have hsub : ∀ n, R n ⊆ (↑S)ᶜ := fun n => ballMembership_10 fun β => (hr n β).1
   have finsuppSingle_53 : ∀ c > 0, ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) < c := fun c hc =>
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (gt_mem_nhds hc)
@@ -284,7 +284,7 @@ theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
           calc ∫⁻ t in (↑S)ᶜ, (R n).indicator F t ≤ ∫⁻ t, (R n).indicator F t :=
                 setLIntegral_le_lintegral _ _
             _ = ∫⁻ t in R n, F t := lintegral_indicator (measurableSetMemBall S (r n)) _
-            _ = ENNReal.ofReal (∫ t in R n, relativeInequalityAtDet w t) :=
+            _ = ENNReal.ofReal (∫ t in R n, laplacian w t) :=
                 (ofReal_integral_eq_lintegral_ofReal (hint n)
                   ((ae_restrict_iff' (measurableSetMemBall S (r n))).2
                     (Eventually.of_forall fun t ht => hnn t (hsub n ht)))).symm
@@ -292,9 +292,9 @@ theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
       _ = ENNReal.ofReal (4 * Real.pi * δ) := by
           refine Tendsto.liminf_eq (ENNReal.tendsto_ofReal ?_)
           simpa using (tendsto_const_nhds (x := 4 * Real.pi * δ)).add tendsto_one_div_add_atTop_nhds_zero_nat
-  have hae : 0 ≤ᵐ[volume.restrict (↑S : Set ℂ)ᶜ] relativeInequalityAtDet w :=
+  have hae : 0 ≤ᵐ[volume.restrict (↑S : Set ℂ)ᶜ] laplacian w :=
     (ae_restrict_iff' hmSImpl).2 (Eventually.of_forall hnn)
-  have hint' : IntegrableOn (relativeInequalityAtDet w) (↑S)ᶜ :=
+  have hint' : IntegrableOn (laplacian w) (↑S)ᶜ :=
     ⟨hmeas.aestronglyMeasurable, (hasFiniteIntegral_iff_ofReal hae).2 (hENNRealIdentity_4.trans_lt ENNReal.ofReal_lt_top)⟩
   refine ⟨hint', ?_⟩
   rw [integral_eq_lintegral_of_nonneg_ae hae hmeas.aestronglyMeasurable]

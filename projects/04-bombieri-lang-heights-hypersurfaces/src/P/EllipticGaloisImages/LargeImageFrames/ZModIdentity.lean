@@ -93,7 +93,7 @@ theorem zModIdentity_151 (hVC : WeierstrassCurveVariableChange) {K F : Type} [Fi
     jInvIdentity_2 W _
   have hc₄ : (V.baseChange (AlgebraicClosure F)).c₄ ≠ 0 := fun h ↦ hMulLeAdd <|
     (algebraMap F (AlgebraicClosure F)).injective <| by rw [← hjW, ← hJInvIdentity_6, jInv, h, map_zero]; simp
-  have hValueNeZero_19 : (V.baseChange (AlgebraicClosure F)).c₆ ≠ 0 := fun h ↦ hj₁ <|
+  have argumentInProof_432 : (V.baseChange (AlgebraicClosure F)).c₆ ≠ 0 := fun h ↦ hj₁ <|
     (algebraMap F (AlgebraicClosure F)).injective <| by
       have hrel := (V.baseChange (AlgebraicClosure F)).c_relation
       rw [h] at hrel
@@ -117,7 +117,7 @@ theorem zModIdentity_151 (hVC : WeierstrassCurveVariableChange) {K F : Type} [Fi
     have hC' : C.map (σ : AlgebraicClosure F →+* AlgebraicClosure F) • V.baseChange (AlgebraicClosure F) =
         W.baseChange (AlgebraicClosure F) := by
       rw [← hTIdentity, WeierstrassCurve.map_variableChange, hC, hLocGt_2]
-    exact powIdentity_314 hc₄ hValueNeZero_19 hC hC'
+    exact powIdentity_314 hc₄ argumentInProof_432 hC hC'
   let hKEquiv : (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) → (AlgebraicClosure F →ₐ[K] AlgebraicClosure F) :=
     fun σ ↦ (σ : AlgebraicClosure F →ₐ[F] AlgebraicClosure F).restrictScalars K
   have hA : ∀ σ Q, baseChangeAlgebraicClosure_2 (pointsAlgebraicClosure V (ρ σ) Q) = WeierstrassCurve.Affine.Point.map (W' := V) (hKEquiv σ) (baseChangeAlgebraicClosure_2 Q) := by

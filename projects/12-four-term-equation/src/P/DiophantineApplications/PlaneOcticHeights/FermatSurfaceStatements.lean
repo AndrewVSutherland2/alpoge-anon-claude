@@ -57,7 +57,7 @@ def HeightLe {F : Type} [Field F] [NumberField F] (n N : ℕ) (c x : Fin 4 → F
 def OffLines : Prop := ∀ (F : Type) [Field F] [NumberField F] (N : ℕ), 7 ≤ N → N ≠ 8 → ∀ c x : Fin 4 → F,
   (∀ i, c i ≠ 0) → ∑ i, c i * x i ^ N = 0 → (∀ i j, i ≠ j → c i * x i ^ N + c j * x j ^ N ≠ 0) → HeightLe 29 N c x
 
-section Curves
+section CurvesImpl
 variable (k : Type) [Field k]
 
 def IsNonconstantTuple {L : Type} [Field L] [Algebra k L] (a : Fin 4 → L) : Prop := ∃ i j, Transcendental k (a i / a j)
@@ -82,7 +82,7 @@ def fermatLines (N : ℕ) : Set (Set (Fin 4 → k)) :=
 def octicExtraCurves : Set (Set (Fin 4 → k)) :=
   {C | ∃ (j : Fin 3) (δ β γ : k), δ ^ 2 = -2 ∧ β ^ 8 = 4 ∧ γ ^ 8 = 4 ∧ C = {x | IsOnQuadricPair δ β γ (x ∘ pairSwap j)}}
 
-end Curves
+end CurvesImpl
 
 def LowGenusFermatClassification : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (N : ℕ), 7 ≤ N →
   lowGenusCurves k N = if N = 8 then fermatLines k N ∪ octicExtraCurves k else fermatLines k N

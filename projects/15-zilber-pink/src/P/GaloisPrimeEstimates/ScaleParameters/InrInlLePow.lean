@@ -118,11 +118,11 @@ theorem addLeLog_8 {T X R₀ β inrInl K n : ℝ} (hT : 100 ≤ T) (hX : inrInl 
   refine ⟨by nlinarith, ?_, ?_, ?_⟩
   · set S := (K * n + 1) * (R₀ + 2)
     set N := K * n + 1
-    have differentiableOnEqExp : Real.log (2 * S / X⁻¹) ≤ 2 * S * X := by
+    have argumentInProof_397 : Real.log (2 * S / X⁻¹) ≤ 2 * S * X := by
       rw [div_inv_eq_mul]; exact Real.log_le_self (by positivity)
     have h1 : N * (β * T * R₀) ≤ 2 * β * T ^ 3 * R₀ := by nlinarith [mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ β) (by linarith : (0:ℝ) ≤ T)) (by linarith : (0:ℝ) ≤ R₀)]
     have h2 : 2000 * N * S * Real.log (2 * S / X⁻¹) ≤ 2000 * N * S * (2 * S * X) :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
     have h3 : 2000 * N * S * (2 * S * X) ≤ 2000 * (2 * T ^ 2) * (6 * T ^ 2 * R₀) * (2 * (6 * T ^ 2 * R₀) * X) := by
       gcongr
     have h4 : 2 * β * T ^ 3 * R₀ + 2000 * (2 * T ^ 2) * (6 * T ^ 2 * R₀) * (2 * (6 * T ^ 2 * R₀) * X) ≤

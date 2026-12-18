@@ -36,15 +36,15 @@ theorem addLeAck_7 (g : ℕ) : 65536 + g ≤ ack 5 (g + 14) := by
   generalize 2 ^ g = y at h3 ⊢
   omega
 
-theorem valuationConditionAlgebraMap (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
+theorem valuationConditionAlgebraMap (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
     (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : SubMembershipValuationCondition := by
   intro g M hM hd
   obtain ⟨hred, hbase, hconj, heightLeFinrank, hrel⟩ := nontrivialTensorProduct
-  obtain ⟨R, hR, hg, hA⟩ : ∃ R, ContainsSpecialLinearImpl R ∧ g ≤ R ∧ E 4 R ≤ ack 5 (g + 99) := ⟨65536 + g, Nat.le_add_right _ _,
+  obtain ⟨R, hR, hg, hA⟩ : ∃ R, IsLarge R ∧ g ≤ R ∧ E 4 R ≤ ack 5 (g + 99) := ⟨65536 + g, Nat.le_add_right _ _,
     Nat.le_add_left _ _, (ackBound_16 (addLeAck_7 g) 4).trans (ack_le_ack le_rfl (by omega))⟩
   have natDegreeBound : ∀ a, 0 < a → a ≤ E 4 R → a ∣ M := fun a h0 h => (Nat.dvd_factorial h0 (h.trans hA)).trans hd
   have varsX_2 : E 4 R ≤ M := hA.trans ((Nat.self_le_factorial _).trans (Nat.le_of_dvd hM hd))
-  have bM : ContainsSpecialLinearImpl M := (hR.E 4).mono varsX_2
+  have bM : IsLarge M := (hR.E 4).mono varsX_2
   have intermediateFieldInProof_7 : g ≤ M := (cardLeMinpoly 4 hg).trans varsX_2
   have tendstoGtAtTop := polynomialIdentityPos g
   have r1 := mulBoundInProof_14 hR hg

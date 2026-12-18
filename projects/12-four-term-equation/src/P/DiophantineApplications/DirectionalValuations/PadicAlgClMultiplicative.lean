@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 open Classical
 
 
@@ -80,8 +80,8 @@ def mvPolynomialPadicAlgCl_5 {p : ℕ} [Fact p.Prime] (c a : PadicAlgCl p) : MvP
 def GermPadicAlgClCondition {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F} {z : F} {c : PadicAlgCl p}
     (H : EtaleCoordinates l D z c) (b : Bool) (w : Valuation F Γ) : Prop :=
-  H.Germ b w ∧ IsHomogeneousSubalgebraCondition p w (H.δ 0) ∧
-    (∀ g, ∃ t : PadicAlgCl p, logLeNatAbs (w g) = Real.log ‖t‖ ∧ (t = 0 ↔ g = 0)) ∧
+  H.Germ b w ∧ IsApproximateDerivation p w (H.δ 0) ∧
+    (∀ g, ∃ t : PadicAlgCl p, logSize (w g) = Real.log ‖t‖ ∧ (t = 0 ↔ g = 0)) ∧
     ∀ g, w g ≤ 1 → ∃ t : PadicAlgCl p, w (g - algebraMap _ F t) < 1
 
 structure LiftCondition_17 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
@@ -700,26 +700,26 @@ theorem algebraMapNeZero_34 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algeb
     norm_num at hdegImpl
 
 theorem multiplicativeIdentity_29 (γ : Γ) (h : γ ≠ 0) :
-    γ = ((Multiplicative.ofAdd (toLex (logLeNatAbs γ, -primrecSucc γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+    γ = ((Multiplicative.ofAdd (toLex (logSize γ, -ord γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   induction γ using WithZero.recZeroCoe with
   | zero => exact absurd rfl h
   | coe m =>
-    simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_neg]
+    simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_neg]
     rfl
 
-theorem oneStrictBound_74 {γ : Γ} (hl : logLeNatAbs γ < 0) : γ < 1 := by
+theorem oneStrictBound_74 {γ : Γ} (hl : logSize γ < 0) : γ < 1 := by
   rcases eq_or_ne γ 0 with h | h
   · simp [h]
   rw [multiplicativeIdentity_29 γ h, WithZero.coe_lt_one, ← ofAdd_zero, Multiplicative.ofAdd_lt]
-  show toLex (logLeNatAbs γ, -primrecSucc γ) < toLex ((0 : ℝ), (0 : ℤ))
+  show toLex (logSize γ, -ord γ) < toLex ((0 : ℝ), (0 : ℤ))
   rw [Prod.Lex.toLex_lt_toLex]
   exact Or.inl hl
 
-theorem oneBound_366 {γ : Γ} (ho : primrecSucc γ = 0) (hl : logLeNatAbs γ ≤ 0) : γ ≤ 1 := by
+theorem oneBound_366 {γ : Γ} (ho : ord γ = 0) (hl : logSize γ ≤ 0) : γ ≤ 1 := by
   rcases eq_or_ne γ 0 with h | h
   · simp [h]
   rw [multiplicativeIdentity_29 γ h, WithZero.coe_le_one, ← ofAdd_zero, Multiplicative.ofAdd_le]
-  show toLex (logLeNatAbs γ, -primrecSucc γ) ≤ toLex ((0 : ℝ), (0 : ℤ))
+  show toLex (logSize γ, -ord γ) ≤ toLex ((0 : ℝ), (0 : ℤ))
   rw [Prod.Lex.toLex_le_toLex]
   rcases hl.lt_or_eq with h1 | h1
   · exact Or.inl h1
@@ -873,11 +873,11 @@ theorem aLtNorm_2 {p : ℕ} [Fact p.Prime] (A : ℝ) (hA : A < 1) :
     rw [PadicAlgCl.valuation_p] at h
     rw [← h]
     simp
-  have hAlgebraMapNeZero : 0 < ‖(p : PadicAlgCl p)‖ := by rw [hpn]; positivity
+  have argumentInProof_405 : 0 < ‖(p : PadicAlgCl p)‖ := by rw [hpn]; positivity
   have hl1Impl : ‖(p : PadicAlgCl p)‖ < 1 := by
     rw [hpn, div_lt_one (by linarith)]
     linarith
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hAlgebraMapNeZero (max_lt hA one_pos)
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one argumentInProof_405 (max_lt hA one_pos)
   have hn0Impl : n ≠ 0 := by
     rintro rfl
     rw [pow_zero] at hn
@@ -899,14 +899,14 @@ theorem primrecSuccEqAlgebraMap {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] {l : PadicAlgCl p → PadicAlgCl p}
     {D : Derivation (PadicAlgCl p) F F} {z : F} {c : PadicAlgCl p} (H : EtaleCoordinates l D z c) (b : Bool)
     (w : Valuation F Γ) (hg : H.Germ b w) (t : PadicAlgCl p) (ht : t ≠ 0) :
-    primrecSucc (w (algebraMap (PadicAlgCl p) F t)) = 0 ∧
-      logLeNatAbs (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
+    ord (w (algebraMap (PadicAlgCl p) F t)) = 0 ∧
+      logSize (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
   obtain ⟨hb, hG⟩ := hg
   have hAlgebraMapNeMapNeZero_3 : algebraMap (PadicAlgCl p) F t ≠ 0 := (map_ne_zero _).mpr ht
   obtain ⟨r, hr1, hr⟩ := hG _ hAlgebraMapNeMapNeZero_3
   have key : ∀ σ : PadicAlgCl p, max r ‖c‖ < ‖σ‖ → ‖σ‖ < 1 →
-      Real.log ‖t‖ = logLeNatAbs (w (algebraMap (PadicAlgCl p) F t)) +
-        primrecSucc (w (algebraMap (PadicAlgCl p) F t)) * Real.log ‖σ‖ := by
+      Real.log ‖t‖ = logSize (w (algebraMap (PadicAlgCl p) F t)) +
+        ord (w (algebraMap (PadicAlgCl p) F t)) * Real.log ‖σ‖ := by
     intro σ hAdjoinRootIdentity hMapZeroDistinct
     have hCardIdentity_9 : ‖c‖ < ‖σ‖ := lt_of_le_of_lt (le_max_right _ _) hAdjoinRootIdentity
     have hNormEqLtOfLeOfLt_6 : r < ‖σ‖ := lt_of_le_of_lt (le_max_left _ _) hAdjoinRootIdentity
@@ -939,49 +939,49 @@ theorem primrecSuccEqAlgebraMap {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
   have k1Impl := key σ1 h1a h1b
   have k2Impl := key σ2 (lt_trans h1a h2aImpl) h2b
   have hNormEqLtOfLeOfLt_3 : 0 < ‖σ1‖ := lt_of_le_of_lt (le_trans (norm_nonneg c) (le_max_right r _)) h1a
-  have differentiableOnEqExp : Real.log ‖σ1‖ < Real.log ‖σ2‖ := Real.log_lt_log hNormEqLtOfLeOfLt_3 h2aImpl
-  have ho : (primrecSucc (w (algebraMap (PadicAlgCl p) F t)) : ℝ) = 0 := by
-    have h3 : (primrecSucc (w (algebraMap (PadicAlgCl p) F t)) : ℝ) *
+  have argumentInProof_397 : Real.log ‖σ1‖ < Real.log ‖σ2‖ := Real.log_lt_log hNormEqLtOfLeOfLt_3 h2aImpl
+  have ho : (ord (w (algebraMap (PadicAlgCl p) F t)) : ℝ) = 0 := by
+    have h3 : (ord (w (algebraMap (PadicAlgCl p) F t)) : ℝ) *
         (Real.log ‖σ2‖ - Real.log ‖σ1‖) = 0 := by linarith
     rcases mul_eq_zero.mp h3 with h | h
     · exact h
     · linarith
-  have ho' : primrecSucc (w (algebraMap (PadicAlgCl p) F t)) = 0 := by exact_mod_cast ho
+  have ho' : ord (w (algebraMap (PadicAlgCl p) F t)) = 0 := by exact_mod_cast ho
   refine ⟨ho', ?_⟩
   rw [ho] at k1Impl
   linarith
 
 theorem projEqMultiplicative (γ : Γ) (h : γ ≠ 0) :
-    proj γ = ((Multiplicative.ofAdd (toLex (logLeNatAbs γ, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+    proj γ = ((Multiplicative.ofAdd (toLex (logSize γ, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp [proj, basePoint, logLeNatAbs, WithZero.unzero_coe]
+  simp [proj, basePoint, logSize, WithZero.unzero_coe]
 
-theorem primrecSuccEqZero_44 (γ : Γ) : primrecSucc (proj γ) = 0 := by
+theorem primrecSuccEqZero_44 (γ : Γ) : ord (proj γ) = 0 := by
   by_cases h : γ = 0
   · subst h
-    simp [primrecSucc]
+    simp [ord]
   · rw [projEqMultiplicative γ h]
-    simp [primrecSucc, WithZero.unzero_coe]
+    simp [ord, WithZero.unzero_coe]
 
 theorem quotientCarrierValuation {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F}
     {α : PadicAlgCl p} {X Y Z zp : F} {etaleCoordinates_18 : EtaleCoordinates l D (X / Y) (α⁻¹ ^ 3)} {etaleCoordinates_19 : EtaleCoordinates l D zp (α⁻¹ ^ 3)}
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep (p := p) q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w) :
-    finsuppStrictBound w (p : F) < 1 ∧ (∀ g, primrecSucc (finsuppStrictBound w g) = 0) ∧
+    finsuppStrictBound w (p : F) < 1 ∧ (∀ g, ord (finsuppStrictBound w g) = 0) ∧
     (∀ g, ∃ c : PadicAlgCl p, finsuppStrictBound w g = finsuppStrictBound w (algebraMap (PadicAlgCl p) F c)) ∧
-    IsHomogeneousSubalgebraCondition p (finsuppStrictBound w) ((HdImpl (ackMembership p)).δ 0) ∧ ∀ d (c : PadicAlgCl p), primrecSucc (w d (algebraMap (PadicAlgCl p) F c)) = 0 := by
+    IsApproximateDerivation p (finsuppStrictBound w) ((HdImpl (ackMembership p)).δ 0) ∧ ∀ d (c : PadicAlgCl p), ord (w d (algebraMap (PadicAlgCl p) F c)) = 0 := by
   have hG1Impl := h.padicAlgCl_16 (ackMembership p)
   have hw0 : ∀ g, finsuppStrictBound w g = proj (w (some (some (ackMembership p))) g) := fun g => rfl
-  have hconst : ∀ d (t : PadicAlgCl p), t ≠ 0 → primrecSucc (w d (algebraMap (PadicAlgCl p) F t)) = 0 ∧
-      logLeNatAbs (w d (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
+  have hconst : ∀ d (t : PadicAlgCl p), t ≠ 0 → ord (w d (algebraMap (PadicAlgCl p) F t)) = 0 ∧
+      logSize (w d (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
     intro d t ht
     rcases d with _ | _ | q
     · exact primrecSuccEqAlgebraMap _ _ _ h.matrixIdentity_579.1 t ht
     · exact primrecSuccEqAlgebraMap _ _ _ h.padicAlgCl_15.1 t ht
     · exact primrecSuccEqAlgebraMap _ _ _ (h.padicAlgCl_16 q).1 t ht
-  have hValuationIff : ∀ g g', g ≠ 0 → g' ≠ 0 → logLeNatAbs (w (some (some (ackMembership p))) g) =
-      logLeNatAbs (w (some (some (ackMembership p))) g') →
+  have hValuationIff : ∀ g g', g ≠ 0 → g' ≠ 0 → logSize (w (some (some (ackMembership p))) g) =
+      logSize (w (some (some (ackMembership p))) g') →
       finsuppStrictBound w g = finsuppStrictBound w g' := by
     intro g g' hg hg' he
     rw [hw0, hw0, projEqMultiplicative _ ((Valuation.ne_zero_iff _).mpr hg),
@@ -1037,7 +1037,7 @@ theorem quotientCarrierValuation {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [
         _ = _ := by rw [map_mul]
   · intro d t
     by_cases ht : t = 0
-    · simp [ht, primrecSucc]
+    · simp [ht, ord]
     · exact (hconst d t ht).1
 
 
@@ -1048,42 +1048,42 @@ theorem multiplicativeIdentity_19 (γ : Γ) (h : γ ≠ 0) :
   exact ⟨(ofLex (Multiplicative.toAdd a)).1, (ofLex (Multiplicative.toAdd a)).2, by simp⟩
 
 theorem multiplicativeEqR_2 (r : ℝ) (k : ℤ) :
-    logLeNatAbs ((Multiplicative.ofAdd (toLex (r, k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = r := by
-  simp [logLeNatAbs]
+    logSize ((Multiplicative.ofAdd (toLex (r, k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = r := by
+  simp [logSize]
 
 theorem primrecSuccIdentity_26 (r : ℝ) (k : ℤ) :
-    primrecSucc ((Multiplicative.ofAdd (toLex (r, k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -k := by
-  simp [primrecSucc]
+    ord ((Multiplicative.ofAdd (toLex (r, k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -k := by
+  simp [ord]
 
-theorem mulEqAdd_132 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) : logLeNatAbs (γ * δ) = logLeNatAbs γ + logLeNatAbs δ := by
+theorem mulEqAdd_132 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) : logSize (γ * δ) = logSize γ + logSize δ := by
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
   obtain ⟨r', k', rfl⟩ := multiplicativeIdentity_19 δ hδ
   rw [← WithZero.coe_mul, ← ofAdd_add, ← toLex_add]
   simp only [Prod.mk_add_mk, multiplicativeEqR_2]
 
-theorem primrecSuccIdentity_93 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) : primrecSucc (γ * δ) = primrecSucc γ + primrecSucc δ := by
+theorem primrecSuccIdentity_93 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) : ord (γ * δ) = ord γ + ord δ := by
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
   obtain ⟨r', k', rfl⟩ := multiplicativeIdentity_19 δ hδ
   rw [← WithZero.coe_mul, ← ofAdd_add, ← toLex_add]
   simp only [Prod.mk_add_mk, primrecSuccIdentity_26]
   ring
 
-theorem withZeroCoeInvEq (γ : Γ) : logLeNatAbs γ⁻¹ = -logLeNatAbs γ := by
+theorem withZeroCoeInvEq (γ : Γ) : logSize γ⁻¹ = -logSize γ := by
   by_cases hγ : γ = 0
-  · subst hγ; simp [logLeNatAbs]
+  · subst hγ; simp [logSize]
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
   rw [← WithZero.coe_inv, ← ofAdd_neg, ← toLex_neg]
   simp only [Prod.neg_mk, multiplicativeEqR_2]
 
-theorem powEqMul_80 (γ : Γ) (hγ : γ ≠ 0) (n : ℕ) : logLeNatAbs (γ ^ n) = n * logLeNatAbs γ := by
+theorem powEqMul_80 (γ : Γ) (hγ : γ ≠ 0) (n : ℕ) : logSize (γ ^ n) = n * logSize γ := by
   induction n with
   | zero => rw [pow_zero, Nat.cast_zero, zero_mul]; exact multiplicativeEqR_2 0 0
   | succ n ih =>
     rw [pow_succ, mulEqAdd_132 _ _ (pow_ne_zero _ hγ) hγ, ih]
     push_cast; ring
 
-theorem iffHkWithZero (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) (h1 : primrecSucc γ = 0) (h2 : primrecSucc δ = 0) :
-    γ < δ ↔ logLeNatAbs γ < logLeNatAbs δ := by
+theorem iffHkWithZero (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) (h1 : ord γ = 0) (h2 : ord δ = 0) :
+    γ < δ ↔ logSize γ < logSize δ := by
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
   obtain ⟨r', k', rfl⟩ := multiplicativeIdentity_19 δ hδ
   rw [primrecSuccIdentity_26] at h1 h2
@@ -1094,8 +1094,8 @@ theorem iffHkWithZero (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) (h1 : primr
     toAdd_ofAdd, toAdd_ofAdd, Prod.Lex.toLex_lt_toLex]
   simp
 
-theorem hkEq (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) (h1 : primrecSucc γ = 0) (h2 : primrecSucc δ = 0)
-    (h : logLeNatAbs γ = logLeNatAbs δ) : γ = δ := by
+theorem hkEq (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) (h1 : ord γ = 0) (h2 : ord δ = 0)
+    (h : logSize γ = logSize δ) : γ = δ := by
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
   obtain ⟨r', k', rfl⟩ := multiplicativeIdentity_19 δ hδ
   rw [primrecSuccIdentity_26] at h1 h2
@@ -1105,24 +1105,24 @@ theorem hkEq (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) (h1 : primrecSucc γ
   subst hk hk' h
   rfl
 
-theorem projIdentity_16 (γ : Γ) : logLeNatAbs (proj γ) = logLeNatAbs γ := by
+theorem projIdentity_16 (γ : Γ) : logSize (proj γ) = logSize γ := by
   by_cases hγ : γ = 0
-  · subst hγ; simp [logLeNatAbs]
+  · subst hγ; simp [logSize]
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
-  simp [proj, basePoint, logLeNatAbs]
+  simp [proj, basePoint, logSize]
 
-theorem primrecSuccEqZero_50 (γ : Γ) : primrecSucc (proj γ) = 0 := by
+theorem primrecSuccEqZero_50 (γ : Γ) : ord (proj γ) = 0 := by
   by_cases hγ : γ = 0
-  · subst hγ; simp [primrecSucc]
+  · subst hγ; simp [ord]
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
-  simp [proj, basePoint, primrecSucc]
+  simp [proj, basePoint, ord]
 
-theorem valueEqZero_1358 : logLeNatAbs (1 : Γ) = 0 := multiplicativeEqR_2 0 0
+theorem valueEqZero_1358 : logSize (1 : Γ) = 0 := multiplicativeEqR_2 0 0
 
-theorem primrecSuccEqZero_116 : primrecSucc (1 : Γ) = 0 := by
+theorem primrecSuccEqZero_116 : ord (1 : Γ) = 0 := by
   exact primrecSuccIdentity_26 0 0
 
-theorem oneStrictBound_131 (γ : Γ) (hγ : γ ≠ 0) (h : logLeNatAbs γ < 0 ∨ (logLeNatAbs γ = 0 ∧ 0 < primrecSucc γ)) :
+theorem oneStrictBound_131 (γ : Γ) (hγ : γ ≠ 0) (h : logSize γ < 0 ∨ (logSize γ = 0 ∧ 0 < ord γ)) :
     γ < 1 := by
   obtain ⟨r, k, rfl⟩ := multiplicativeIdentity_19 γ hγ
   rw [multiplicativeEqR_2, primrecSuccIdentity_26] at h
@@ -1159,7 +1159,7 @@ theorem primrecSuccIdentity_146 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [A
     (H : EtaleCoordinates l D z c) (b : Bool) (w : Valuation F Γ) (hG : H.Germ b w) (ρ : ℕ → PadicAlgCl p)
     (L : ℝ) (hL : L < 0) (hadm : ∀ n, IntegralIdentityLogCondition c 0 (ρ n))
     (hend : ∀ n : ℕ, Real.log ‖if b then ρ n else c / ρ n‖ = L / (n + 1)) :
-    ∀ g, g ≠ 0 → ∃ N : ℕ, ∀ n ≥ N, logLeNatAbs (H.v 0 (ρ n) g) = logLeNatAbs (w g) + primrecSucc (w g) * (L / (n + 1)) := by
+    ∀ g, g ≠ 0 → ∃ N : ℕ, ∀ n ≥ N, logSize (H.v 0 (ρ n) g) = logSize (w g) + ord (w g) * (L / (n + 1)) := by
   intro g hg
   obtain ⟨r, hr1, hr⟩ := hG.2 g hg
   have hpos : ∀ n : ℕ, ‖(if b then ρ n else c / ρ n)‖ = Real.exp (L / (n + 1)) := by
@@ -1189,9 +1189,9 @@ theorem primrecSuccIdentity_146 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [A
       exact Real.exp_lt_exp.mpr key
     rw [hr (ρ n) (hadm n) hlt, hend n]
 
-theorem subEqMax_3 {F : Type} [Field F] (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (y u : F) (hy : y ≠ 0) (hu : u ≠ 0) (h : logLeNatAbs (v y) ≠ logLeNatAbs (v u)) :
-    logLeNatAbs (v (y - u)) = max (logLeNatAbs (v y)) (logLeNatAbs (v u)) := by
+theorem subEqMax_3 {F : Type} [Field F] (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (y u : F) (hy : y ≠ 0) (hu : u ≠ 0) (h : logSize (v y) ≠ logSize (v u)) :
+    logSize (v (y - u)) = max (logSize (v y)) (logSize (v u)) := by
   have hy' : v y ≠ 0 := (Valuation.ne_zero_iff v).mpr hy
   have hu' : v u ≠ 0 := (Valuation.ne_zero_iff v).mpr hu
   rcases lt_or_gt_of_ne h with h1 | h1
@@ -1202,12 +1202,12 @@ theorem subEqMax_3 {F : Type} [Field F] (v : Valuation F Γ) (hr : ∀ g, primre
 
 theorem algebraMapEqLog_6 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     (v : ℕ → Valuation F Γ) (w : Valuation F Γ) (L : ℝ) (hL : L < 0)
-    (hr : ∀ n g, primrecSucc (v n g) = 0)
-    (hk : ∀ n t, logLeNatAbs (v n (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (y : F) (k : ℝ) (hk1Impl : k = 1 ∨ k = -1) (hy : ∀ n : ℕ, logLeNatAbs (v n y) = k * (L / (n + 1)))
+    (hr : ∀ n g, ord (v n g) = 0)
+    (hk : ∀ n t, logSize (v n (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (y : F) (k : ℝ) (hk1Impl : k = 1 ∨ k = -1) (hy : ∀ n : ℕ, logSize (v n y) = k * (L / (n + 1)))
     (hNeInProof : ∀ t, y - algebraMap (PadicAlgCl p) F t ≠ 0)
-    (hW : ∀ g, g ≠ 0 → ∃ N : ℕ, ∀ n ≥ N, logLeNatAbs (v n g) = logLeNatAbs (w g) + primrecSucc (w g) * (L / (n + 1))) :
-    ∀ t, logLeNatAbs (w (y - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖) := by
+    (hW : ∀ g, g ≠ 0 → ∃ N : ℕ, ∀ n ≥ N, logSize (v n g) = logSize (w g) + ord (w g) * (L / (n + 1))) :
+    ∀ t, logSize (w (y - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖) := by
   intro t
   obtain ⟨N, hN⟩ := hW _ (hNeInProof t)
   have hx : ∀ n : ℕ, L / ((n : ℝ) + 1) < 0 := fun n => div_neg_of_neg_of_pos hL (by positivity)
@@ -1218,7 +1218,7 @@ theorem algebraMapEqLog_6 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
     rw [max_eq_left zero_le_one, Real.log_one]
     exact aIdentity_192 _ _ 0 k L hL N (fun n hn => by rw [← hN n hn, hy n]; ring)
   have hsub : ∀ n : ℕ, k * (L / (n + 1)) ≠ Real.log ‖t‖ →
-      logLeNatAbs (v n (y - algebraMap (PadicAlgCl p) F t)) = max (k * (L / (n + 1))) (Real.log ‖t‖) := by
+      logSize (v n (y - algebraMap (PadicAlgCl p) F t)) = max (k * (L / (n + 1))) (Real.log ‖t‖) := by
     intro n hn
     rw [subEqMax_3 (v n) (hr n) y _ hy0 (by simpa using ht) (by rw [hy n, hk n]; exact hn),
       hy n, hk n]
@@ -1227,7 +1227,7 @@ theorem algebraMapEqLog_6 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
   · have h1 : ‖t‖ < 1 := (Real.log_neg_iff htposImpl).mp hb
     rw [max_eq_left h1.le, Real.log_one]
     obtain ⟨M, hM⟩ := exists_nat_gt (L / Real.log ‖t‖)
-    refine aIdentity_192 (logLeNatAbs (w (y - algebraMap (PadicAlgCl p) F t))) (primrecSucc (w (y -
+    refine aIdentity_192 (logSize (w (y - algebraMap (PadicAlgCl p) F t))) (ord (w (y -
         algebraMap (PadicAlgCl p) F t))) 0 k L hL (max N M) (fun n hn => ?_)
     have hnN : n ≥ N := le_trans (le_max_left _ _) hn
     have hNLeAdd : (M : ℝ) ≤ n := by exact_mod_cast le_trans (le_max_right _ _) hn
@@ -1248,18 +1248,18 @@ theorem algebraMapEqLog_6 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
       · linarith [norm_nonneg t]
     rw [h1, max_self, Real.log_one]
     rcases hk1Impl with rfl | rfl
-    · refine aIdentity_192 (logLeNatAbs (w (y - algebraMap (PadicAlgCl p) F t))) (primrecSucc (w (y -
+    · refine aIdentity_192 (logSize (w (y - algebraMap (PadicAlgCl p) F t))) (ord (w (y -
         algebraMap (PadicAlgCl p) F t))) 0 0 L hL N (fun n hn => ?_)
       have hkx : 1 * (L / (n + 1)) < Real.log ‖t‖ := by rw [hb]; linarith [hx n]
       rw [← hN n hn, hsub n (ne_of_lt hkx), max_eq_right hkx.le, hb]; ring
-    · refine aIdentity_192 (logLeNatAbs (w (y - algebraMap (PadicAlgCl p) F t))) (primrecSucc (w (y -
+    · refine aIdentity_192 (logSize (w (y - algebraMap (PadicAlgCl p) F t))) (ord (w (y -
         algebraMap (PadicAlgCl p) F t))) 0 (-1) L hL N (fun n hn => ?_)
       have hkx : Real.log ‖t‖ < -1 * (L / (n + 1)) := by rw [hb]; linarith [hx n]
       rw [← hN n hn, hsub n (ne_of_gt hkx), max_eq_left hkx.le]; ring
   · have h1 : 1 < ‖t‖ := (Real.log_pos_iff htposImpl.le).mp hb
     rw [max_eq_right h1.le]
     obtain ⟨M, hM⟩ := exists_nat_gt (-L / Real.log ‖t‖)
-    refine aIdentity_192 (logLeNatAbs (w (y - algebraMap (PadicAlgCl p) F t))) (primrecSucc (w (y -
+    refine aIdentity_192 (logSize (w (y - algebraMap (PadicAlgCl p) F t))) (ord (w (y -
         algebraMap (PadicAlgCl p) F t))) _ 0 L hL (max N M) (fun n hn => ?_)
     have hnN : n ≥ N := le_trans (le_max_left _ _) hn
     have hNLeAdd : (M : ℝ) ≤ n := by exact_mod_cast le_trans (le_max_right _ _) hn
@@ -1276,10 +1276,10 @@ theorem algebraMapEqLog_6 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
     rw [← hN n hnN, hsub n (ne_of_lt hkx), max_eq_right hkx.le]; ring
 
 theorem oneStrictBound_132 {F : Type} [Field F] (v : ℕ → Valuation F Γ) (w : Valuation F Γ)
-    (L : ℝ) (hL : L < 0) (hr : ∀ n g, primrecSucc (v n g) = 0) (g : F) (hg : g ≠ 0) (N : ℕ)
-    (hN : ∀ n ≥ N, logLeNatAbs (v n g) = logLeNatAbs (w g) + primrecSucc (w g) * (L / (n + 1))) (hlt : ∀ n, v n g < 1) :
+    (L : ℝ) (hL : L < 0) (hr : ∀ n g, ord (v n g) = 0) (g : F) (hg : g ≠ 0) (N : ℕ)
+    (hN : ∀ n ≥ N, logSize (v n g) = logSize (w g) + ord (w g) * (L / (n + 1))) (hlt : ∀ n, v n g < 1) :
     w g < 1 := by
-  have hneg : ∀ n ≥ N, logLeNatAbs (w g) + primrecSucc (w g) * (L / (n + 1)) < 0 := by
+  have hneg : ∀ n ≥ N, logSize (w g) + ord (w g) * (L / (n + 1)) < 0 := by
     intro n hn
     rw [← hN n hn]
     have h0 : v n g ≠ 0 := (Valuation.ne_zero_iff _).mpr hg
@@ -1287,29 +1287,29 @@ theorem oneStrictBound_132 {F : Type} [Field F] (v : ℕ → Valuation F Γ) (w 
     rwa [valueEqZero_1358] at this
   have hw : w g ≠ 0 := (Valuation.ne_zero_iff _).mpr hg
   apply oneStrictBound_131 _ hw
-  rcases lt_trichotomy (logLeNatAbs (w g)) 0 with h | h | h
+  rcases lt_trichotomy (logSize (w g)) 0 with h | h | h
   · exact Or.inl h
   · refine Or.inr ⟨h, ?_⟩
     have h1 := hneg N le_rfl
     rw [h, zero_add] at h1
     have hx : L / ((N : ℝ) + 1) < 0 := div_neg_of_neg_of_pos hL (by positivity)
-    have : (0 : ℝ) < primrecSucc (w g) := by
+    have : (0 : ℝ) < ord (w g) := by
       by_contra hc
       push Not at hc
       nlinarith
     exact_mod_cast this
   · exfalso
-    obtain ⟨M, hM⟩ := exists_nat_gt (|(primrecSucc (w g) : ℝ) * L| / logLeNatAbs (w g))
+    obtain ⟨M, hM⟩ := exists_nat_gt (|(ord (w g) : ℝ) * L| / logSize (w g))
     have h1 := hneg (max N M) (le_max_left _ _)
     have hMaxEqMaxLe : (M : ℝ) ≤ (max N M : ℕ) := by exact_mod_cast le_max_right N M
     set n : ℕ := max N M
     have hpos : (0 : ℝ) < n + 1 := by positivity
-    have h2 : |(primrecSucc (w g) : ℝ) * L| < logLeNatAbs (w g) * (n + 1) := by
+    have h2 : |(ord (w g) : ℝ) * L| < logSize (w g) * (n + 1) := by
       rw [div_lt_iff₀ h] at hM; nlinarith
-    have h3 : -|(primrecSucc (w g) : ℝ) * L| ≤ (primrecSucc (w g) : ℝ) * L := neg_abs_le _
-    have h4 : (primrecSucc (w g) : ℝ) * (L / (n + 1)) = (primrecSucc (w g) : ℝ) * L / (n + 1) := by ring
+    have h3 : -|(ord (w g) : ℝ) * L| ≤ (ord (w g) : ℝ) * L := neg_abs_le _
+    have h4 : (ord (w g) : ℝ) * (L / (n + 1)) = (ord (w g) : ℝ) * L / (n + 1) := by ring
     rw [h4] at h1
-    have h5 : (primrecSucc (w g) : ℝ) * L / (n + 1) * (n + 1) = (primrecSucc (w g) : ℝ) * L := by field_simp
+    have h5 : (ord (w g) : ℝ) * L / (n + 1) * (n + 1) = (ord (w g) : ℝ) * L := by field_simp
     nlinarith
 
 theorem linearCombinationLeTransEq {F : Type} [Field F] (v : Valuation F Γ) (η φ : F) (hη : v η < 1)
@@ -1331,7 +1331,7 @@ theorem linearCombinationLeTransEq {F : Type} [Field F] (v : Valuation F Γ) (η
 
 theorem logIdentity_225 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {D : Derivation (PadicAlgCl p) F F} {z : F} {c : PadicAlgCl p} (H : submoduleInProof_22 D z c)
-    (ρ : PadicAlgCl p) (h : IntegralIdentityLogCondition c 0 ρ) : logLeNatAbs (H.v 0 ρ z) = Real.log ‖ρ‖ := by
+    (ρ : PadicAlgCl p) (h : IntegralIdentityLogCondition c 0 ρ) : logSize (H.v 0 ρ z) = Real.log ‖ρ‖ := by
   have hg := H.algebraicIndependentIdentity 0 ρ h Polynomial.X
   simp only [Polynomial.aeval_X, Polynomial.support_X, Finset.sup_singleton, Polynomial.coeff_X_one,
     map_zero, sub_zero, map_one] at hg
@@ -1341,19 +1341,19 @@ theorem logIdentity_225 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
   rw [hg, H.norm]
 
 theorem logIdentity_237 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
-    (v : Valuation F Γ) (hr : ∀ g, primrecSucc (v g) = 0)
-    (hk : ∀ t, logLeNatAbs (v (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (zp η' s ζ : F) (c ρ : PadicAlgCl p) (hPowEqPolynomial_2 : logLeNatAbs (v zp) = Real.log ‖ρ‖) (algebraMapInProof_148 : ‖ρ‖ < 1)
+    (v : Valuation F Γ) (hr : ∀ g, ord (v g) = 0)
+    (hk : ∀ t, logSize (v (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (zp η' s ζ : F) (c ρ : PadicAlgCl p) (hPowEqPolynomial_2 : logSize (v zp) = Real.log ‖ρ‖) (algebraMapInProof_148 : ‖ρ‖ < 1)
     (kInProof : ρ ≠ 0) (hc : c ≠ 0) (hη : v η' < 1) (hValueNonneg_21 : η' ≠ 0)
     (heq : η' = algebraMap (PadicAlgCl p) F c / zp * (1 + zp) ^ 2 + 2 * η' ^ 2 - η' ^ 3)
     (hs : s * η' * (1 + zp) = 1 - η') (hζ : ζ * (1 + zp) = zp * (1 - η')) :
-    logLeNatAbs (v s) = Real.log ‖ρ‖ - Real.log ‖c‖ ∧ v ζ < 1 := by
+    logSize (v s) = Real.log ‖ρ‖ - Real.log ‖c‖ ∧ v ζ < 1 := by
   have hDominantModulusEqLtOfLeOfNe : 0 < ‖ρ‖ := norm_pos_iff.mpr kInProof
   have hLogEqLogNeg : Real.log ‖ρ‖ < 0 := Real.log_neg hDominantModulusEqLtOfLeOfNe algebraMapInProof_148
   have hZpDistinct : zp ≠ 0 := by
     rintro rfl
     rw [Valuation.map_zero] at hPowEqPolynomial_2
-    have : logLeNatAbs (0 : Γ) = 0 := by simp [logLeNatAbs]
+    have : logSize (0 : Γ) = 0 := by simp [logSize]
     linarith
   have hValuationEqOne_3 : v zp ≠ 0 := (Valuation.ne_zero_iff v).mpr hZpDistinct
   have hOneNeZeroIdentity_4 : v zp < 1 := (iffHkWithZero _ _ hValuationEqOne_3 one_ne_zero (hr _)
@@ -1365,7 +1365,7 @@ theorem logIdentity_237 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
   have oneLeExpExp := linearCombinationLeTransEq v η' _ hη hValueNonneg_21 heq
   have hvc : v (algebraMap (PadicAlgCl p) F c) ≠ 0 := (Valuation.ne_zero_iff v).mpr (by simpa using
       hc)
-  have hLogIdentity_68 : logLeNatAbs (v η') = Real.log ‖c‖ - Real.log ‖ρ‖ := by
+  have hLogIdentity_68 : logSize (v η') = Real.log ‖c‖ - Real.log ‖ρ‖ := by
     rw [oneLeExpExp, Valuation.map_mul, Valuation.map_div, Valuation.map_pow, hAddEqMapOneAddOfLt, one_pow, mul_one,
       div_eq_mul_inv, mulEqAdd_132 _ _ hvc (inv_ne_zero hValuationEqOne_3), withZeroCoeInvEq, hk,
           hPowEqPolynomial_2]
@@ -1375,7 +1375,7 @@ theorem logIdentity_237 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
     rwa [Valuation.map_mul, Valuation.map_mul, hAddEqMapOneAddOfLt, hAckMembershipIdentity_3, mul_one] at this
   have hvs : v s ≠ 0 := by intro h0; rw [h0, zero_mul] at hs'; exact zero_ne_one hs'
   have hValuationDistinct_36 : v η' ≠ 0 := (Valuation.ne_zero_iff v).mpr hValueNonneg_21
-  have hsum := congrArg logLeNatAbs hs'
+  have hsum := congrArg logSize hs'
   rw [mulEqAdd_132 _ _ hvs hValuationDistinct_36, valueEqZero_1358, hLogIdentity_68] at hsum
   refine ⟨by linarith, ?_⟩
   have := congrArg v hζ
@@ -1384,29 +1384,29 @@ theorem logIdentity_237 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
 
 theorem algebraMapEqLog_9 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     (v : ℕ → Valuation F Γ) (w : Valuation F Γ) (L : ℝ) (hL : L < 0)
-    (hk : ∀ n t, logLeNatAbs (v n (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (hW : ∀ g, g ≠ 0 → ∃ N : ℕ, ∀ n ≥ N, logLeNatAbs (v n g) = logLeNatAbs (w g) + primrecSucc (w g) * (L / (n + 1))) :
-    ∀ t, logLeNatAbs (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
+    (hk : ∀ n t, logSize (v n (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (hW : ∀ g, g ≠ 0 → ∃ N : ℕ, ∀ n ≥ N, logSize (v n g) = logSize (w g) + ord (w g) * (L / (n + 1))) :
+    ∀ t, logSize (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
   intro t
   by_cases ht : t = 0
-  · subst ht; simp [logLeNatAbs]
+  · subst ht; simp [logSize]
   obtain ⟨N, hN⟩ := hW (algebraMap (PadicAlgCl p) F t) (by simpa using ht)
-  exact aIdentity_192 (logLeNatAbs (w (algebraMap (PadicAlgCl p) F t)))
-    (primrecSucc (w (algebraMap (PadicAlgCl p) F t))) _ 0 L hL N (fun n hn => by rw [← hN n hn, hk]; ring)
+  exact aIdentity_192 (logSize (w (algebraMap (PadicAlgCl p) F t)))
+    (ord (w (algebraMap (PadicAlgCl p) F t))) _ 0 L hL N (fun n hn => by rw [← hN n hn, hk]; ring)
 
 theorem logIdentity_234 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     (w : Valuation F Γ) (s η : F) (c : PadicAlgCl p) (hc : c ≠ 0)
-    (hC : ∀ t, logLeNatAbs (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (hS : ∀ t, logLeNatAbs (w (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
+    (hC : ∀ t, logSize (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (hS : ∀ t, logSize (w (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
     (hNeInProof : ∀ t, s - algebraMap (PadicAlgCl p) F t ≠ 0) (hη : w η < 1) (hValueNonneg_21 : η ≠ 0)
     (heq : η = algebraMap (PadicAlgCl p) F c / s * (1 + s) ^ 2 + 2 * η ^ 2 - η ^ 3) :
-    logLeNatAbs (w η) = Real.log ‖c‖ := by
+    logSize (w η) = Real.log ‖c‖ := by
   have oneLeExpExp := linearCombinationLeTransEq w η _ hη hValueNonneg_21 heq
   have hs0 : s ≠ 0 := by simpa using hNeInProof 0
   have h1s : 1 + s = s - algebraMap (PadicAlgCl p) F (-1) := by simp; ring
   have hAddDistinct_25 : 1 + s ≠ 0 := by rw [h1s]; exact hNeInProof _
-  have hls : logLeNatAbs (w s) = 0 := by simpa using hS 0
-  have hAddIdentity_198 : logLeNatAbs (w (1 + s)) = 0 := by rw [h1s, hS]; simp
+  have hls : logSize (w s) = 0 := by simpa using hS 0
+  have hAddIdentity_198 : logSize (w (1 + s)) = 0 := by rw [h1s, hS]; simp
   have hvc : w (algebraMap (PadicAlgCl p) F c) ≠ 0 := (Valuation.ne_zero_iff w).mpr (by simpa using
       hc)
   have hws : w s ≠ 0 := (Valuation.ne_zero_iff w).mpr hs0
@@ -1447,17 +1447,17 @@ theorem algebraMapIdentity_398 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Al
   linear_combination Z * hsum
 
 
-theorem valueEqZero_1252 : logLeNatAbs (1 : Γ) = 0 :=
-  show logLeNatAbs ((Multiplicative.ofAdd (toLex ((0 : ℝ), (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = 0 from
+theorem valueEqZero_1252 : logSize (1 : Γ) = 0 :=
+  show logSize ((Multiplicative.ofAdd (toLex ((0 : ℝ), (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = 0 from
     multiplicativeEqR_2 0 0
 
-theorem primrecSuccEqZero_69 : primrecSucc (1 : Γ) = 0 := by
+theorem primrecSuccEqZero_69 : ord (1 : Γ) = 0 := by
   have h := primrecSuccIdentity_26 0 0
   rw [neg_zero] at h
   exact h
 
 theorem oneBound_421 {F : Type} [Field F] (ω : Valuation F Γ)
-    (hr : ∀ g, primrecSucc (ω g) = 0) (x : F) (h : logLeNatAbs (ω x) ≤ 0) : ω x ≤ 1 := by
+    (hr : ∀ g, ord (ω g) = 0) (x : F) (h : logSize (ω x) ≤ 0) : ω x ≤ 1 := by
   by_cases hx : x = 0
   · simp [hx]
   by_contra hc
@@ -1468,15 +1468,15 @@ theorem oneBound_421 {F : Type} [Field F] (ω : Valuation F Γ)
   linarith
 
 theorem oneStrictBound_48 {F : Type} [Field F] (ω : Valuation F Γ)
-    (hr : ∀ g, primrecSucc (ω g) = 0) (x : F) (h : logLeNatAbs (ω x) < 0) : ω x < 1 := by
+    (hr : ∀ g, ord (ω g) = 0) (x : F) (h : logSize (ω x) < 0) : ω x < 1 := by
   by_cases hx : x = 0
   · simp [hx]
   exact (iffHkWithZero (ω x) 1 ((Valuation.ne_zero_iff ω).mpr hx) one_ne_zero (hr x)
     primrecSuccEqZero_69).mpr (by rw [valueEqZero_1252]; exact h)
 
 theorem valuationNeZeroIffEq_6 {F : Type} [Field F] (inlEqZero inrEqOne : Valuation F Γ)
-    (hr1 : ∀ g, primrecSucc (inlEqZero g) = 0) (hr2Impl : ∀ g, primrecSucc (inrEqOne g) = 0) (x : F)
-    (h : logLeNatAbs (inlEqZero x) = logLeNatAbs (inrEqOne x)) : inlEqZero x = inrEqOne x := by
+    (hr1 : ∀ g, ord (inlEqZero g) = 0) (hr2Impl : ∀ g, ord (inrEqOne g) = 0) (x : F)
+    (h : logSize (inlEqZero x) = logSize (inrEqOne x)) : inlEqZero x = inrEqOne x := by
   by_cases hx : x = 0
   · simp [hx]
   exact hkEq _ _ ((Valuation.ne_zero_iff _).mpr hx)
@@ -1635,7 +1635,7 @@ theorem powBoundInProof_1753 {F : Type} [Field F] (ω : Valuation F Γ) (a η : 
     · exact ω.map_add_le (ω.map_add_le (hSqrtEqSqrtNonneg η le_rfl) lamInProof_91) (hSqrtEqSqrtNonneg e ih1)
 
 theorem powStrictBound_52 {F : Type} [Field F] (ω : Valuation F Γ)
-    (hr : ∀ g, primrecSucc (ω g) = 0) (x z : F) (hx : logLeNatAbs (ω x) < 0) (hz : z ≠ 0) :
+    (hr : ∀ g, ord (ω g) = 0) (x z : F) (hx : logSize (ω x) < 0) (hz : z ≠ 0) :
     ∃ N : ℕ, ∀ n, N ≤ n → ω x ^ (n + 1) < ω z := by
   have hzzImpl : ω z ≠ 0 := (Valuation.ne_zero_iff ω).mpr hz
   by_cases hx0 : x = 0
@@ -1643,27 +1643,27 @@ theorem powStrictBound_52 {F : Type} [Field F] (ω : Valuation F Γ)
     rw [hx0, ω.map_zero, zero_pow (Nat.succ_ne_zero n)]
     exact zero_lt_iff.mpr hzzImpl
   have hxz : ω x ≠ 0 := (Valuation.ne_zero_iff ω).mpr hx0
-  obtain ⟨N, hN⟩ := exists_nat_gt (logLeNatAbs (ω z) / logLeNatAbs (ω x))
+  obtain ⟨N, hN⟩ := exists_nat_gt (logSize (ω z) / logSize (ω x))
   refine ⟨N, fun n hn => ?_⟩
   rw [← ω.map_pow, iffHkWithZero _ _ ((Valuation.ne_zero_iff ω).mpr (pow_ne_zero _ hx0))
     hzzImpl (hr _) (hr _), ω.map_pow, powEqMul_80 _ hxz]
   have hNBound_4 : (N : ℝ) ≤ n := by exact_mod_cast hn
-  have h1 : logLeNatAbs (ω z) / logLeNatAbs (ω x) < ((n + 1 : ℕ) : ℝ) := by push_cast; linarith
+  have h1 : logSize (ω z) / logSize (ω x) < ((n + 1 : ℕ) : ℝ) := by push_cast; linarith
   rw [div_lt_iff_of_neg hx] at h1
   linarith
 
 theorem algebraMapBound_37 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] {s η : F} {c : PadicAlgCl p} (hc : ‖c‖ < 1)
     (transcendentalAlgebraMap_9 : Transcendental (PadicAlgCl p) s) (ω : Valuation F Γ)
-    (hr : ∀ g, primrecSucc (ω g) = 0) (hk : ∀ t, logLeNatAbs (ω (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (hs : ∀ t, logLeNatAbs (ω (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
-    (he : logLeNatAbs (ω η) < 0) :
+    (hr : ∀ g, ord (ω g) = 0) (hk : ∀ t, logSize (ω (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (hs : ∀ t, logSize (ω (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
+    (he : logSize (ω η) < 0) :
     ω s = 1 ∧ (∀ t : PadicAlgCl p, ‖t‖ ≤ 1 → ω (algebraMap (PadicAlgCl p) F t) ≤ 1) ∧
       ω (algebraMap (PadicAlgCl p) F c / s) ≤ 1 ∧ ω η ≤ 1 := by
   have hs0 : s ≠ 0 := by
     rintro rfl
     exact transcendentalAlgebraMap_9 (isAlgebraic_zero)
-  have heightLeFinrank : logLeNatAbs (ω s) = 0 := by
+  have heightLeFinrank : logSize (ω s) = 0 := by
     have h := hs 0
     simpa using h
   have h1 : ω s = 1 := hkEq _ _ ((Valuation.ne_zero_iff ω).mpr hs0) one_ne_zero
@@ -1679,9 +1679,9 @@ theorem mvPolynomialLePow_15 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     (transcendentalAlgebraMap_9 : Transcendental (PadicAlgCl p) s)
     (oneLeExpExp : η = algebraMap (PadicAlgCl p) F c / s * (1 + s) ^ 2 + 2 * η ^ 2 - η ^ 3)
     (ω : Valuation F Γ)
-    (hr : ∀ g, primrecSucc (ω g) = 0) (hk : ∀ t, logLeNatAbs (ω (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (hs : ∀ t, logLeNatAbs (ω (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
-    (he : logLeNatAbs (ω η) < 0) (M : MvPolynomial (Fin 3) (PadicAlgCl p)) (hM : ∀ m, ‖M.coeff m‖ ≤ 1)
+    (hr : ∀ g, ord (ω g) = 0) (hk : ∀ t, logSize (ω (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (hs : ∀ t, logSize (ω (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
+    (he : logSize (ω η) < 0) (M : MvPolynomial (Fin 3) (PadicAlgCl p)) (hM : ∀ m, ‖M.coeff m‖ ≤ 1)
     (N : ℕ) :
     ω (MvPolynomial.aeval ![s, algebraMap (PadicAlgCl p) F c / s, η] M -
       MvPolynomial.aeval ![s, algebraMap (PadicAlgCl p) F c / s,
@@ -1710,12 +1710,12 @@ theorem algebraMapPadicAlgClEq_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [
     {s η : F} {c : PadicAlgCl p} (hc : ‖c‖ < 1) (transcendentalAlgebraMap_9 : Transcendental (PadicAlgCl p) s)
     (oneLeExpExp : η = algebraMap (PadicAlgCl p) F c / s * (1 + s) ^ 2 + 2 * η ^ 2 - η ^ 3)
     (padicAlgCl_22 : SubElimCondition s c η) (inlEqZero inrEqOne : Valuation F Γ)
-    (hr1 : ∀ g, primrecSucc (inlEqZero g) = 0) (hk1Impl : ∀ t, logLeNatAbs (inlEqZero (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (hs1 : ∀ t, logLeNatAbs (inlEqZero (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
-    (he1 : logLeNatAbs (inlEqZero η) < 0)
-    (hr2Impl : ∀ g, primrecSucc (inrEqOne g) = 0) (hk2Impl : ∀ t, logLeNatAbs (inrEqOne (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
-    (hs2Impl : ∀ t, logLeNatAbs (inrEqOne (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
-    (he2Impl : logLeNatAbs (inrEqOne η) < 0) :
+    (hr1 : ∀ g, ord (inlEqZero g) = 0) (hk1Impl : ∀ t, logSize (inlEqZero (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (hs1 : ∀ t, logSize (inlEqZero (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
+    (he1 : logSize (inlEqZero η) < 0)
+    (hr2Impl : ∀ g, ord (inrEqOne g) = 0) (hk2Impl : ∀ t, logSize (inrEqOne (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    (hs2Impl : ∀ t, logSize (inrEqOne (s - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖))
+    (he2Impl : logSize (inrEqOne η) < 0) :
     ∀ g, inlEqZero g = inrEqOne g := by
   intro g
   by_cases hg : g = 0
@@ -1751,9 +1751,9 @@ theorem algebraMapPadicAlgClEq_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [
     mul_mem hAlgebraMapIdentity_161 (pow_mem (add_mem (one_mem _) hSMembership_2) 2)
   have key : ∀ M : MvPolynomial (Fin 3) (PadicAlgCl p), (∀ m, ‖M.coeff m‖ ≤ 1) →
       MvPolynomial.aeval x M ≠ 0 → inlEqZero (MvPolynomial.aeval x M) = inrEqOne (MvPolynomial.aeval x M) := by
-    intro M hM hAevalEqZero
-    obtain ⟨submoduleMatrix, hN1⟩ := powStrictBound_52 inlEqZero hr1 η _ he1 hAevalEqZero
-    obtain ⟨N2, hN2⟩ := powStrictBound_52 inrEqOne hr2Impl η _ he2Impl hAevalEqZero
+    intro M hM argumentInProof_403
+    obtain ⟨submoduleMatrix, hN1⟩ := powStrictBound_52 inlEqZero hr1 η _ he1 argumentInProof_403
+    obtain ⟨N2, hN2⟩ := powStrictBound_52 inrEqOne hr2Impl η _ he2Impl argumentInProof_403
     set y : Fin 3 → F := ![s, algebraMap (PadicAlgCl p) F c / s,
       padicAlgCl_20 (algebraMap (PadicAlgCl p) F c / s * (1 + s) ^ 2) (max submoduleMatrix N2)] with hy
     have hyS : MvPolynomial.aeval y M ∈ IntermediateField.adjoin (PadicAlgCl p) {s} := by
@@ -1782,7 +1782,7 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {α : PadicAlgCl p} {X Y Z zp : F} {etaleCoordinates_18 : EtaleCoordinates l D (X / Y) (α⁻¹ ^ 3)} {etaleCoordinates_19 : EtaleCoordinates l D zp (α⁻¹ ^ 3)}
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep (p := p) q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w) :
-    ∀ d g, logLeNatAbs (w d g) = logLeNatAbs (finsuppStrictBound w g) := by
+    ∀ d g, logSize (w d g) = logSize (finsuppStrictBound w g) := by
   intro d g
   have hB := algebraMapNeZero_34 h.triImpl h.factorialBound
   have hBLtP := algebraMapNeZero_34 h.padicAlgCl_19 h.factorialBound
@@ -1797,7 +1797,7 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
   have hL : Real.log ‖α⁻¹‖ < 0 := Real.log_neg hEPos he1
   choose π hπ using fun n : ℕ => IsAlgClosed.exists_pow_nat_eq (α⁻¹) (Nat.succ_pos n)
   have hRingHomIdentity_6 : ∀ n : ℕ, ‖π n‖ ^ (n + 1) = ‖α⁻¹‖ := fun n => by rw [← norm_pow, hπ n]
-  have hValueNeZero : ∀ n, π n ≠ 0 := fun n h0 => he0 (by rw [← hπ n, h0, zero_pow (Nat.succ_ne_zero n)])
+  have argumentInProof_428 : ∀ n, π n ≠ 0 := fun n h0 => he0 (by rw [← hπ n, h0, zero_pow (Nat.succ_ne_zero n)])
   have primrecSuccPolynomial : ∀ n, ‖π n‖ < 1 := fun n =>
     (pow_lt_one_iff_of_nonneg (norm_nonneg _) (Nat.succ_ne_zero n)).mp (by rw [hRingHomIdentity_6 n]; exact he1)
   have hNormEqPadicAlgCl : ∀ n, ‖α⁻¹‖ ≤ ‖π n‖ := fun n => by
@@ -1812,15 +1812,15 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     simpa using this
   have hc0 : α⁻¹ ^ 3 ≠ 0 := pow_ne_zero _ he0
   have hPowIdentity_621 : ∀ n, IntegralIdentityLogCondition (α⁻¹ ^ 3) 0 (π n) := fun n =>
-    ⟨Or.inr rfl, hValueNeZero n, primrecSuccPolynomial n, by
+    ⟨Or.inr rfl, argumentInProof_428 n, primrecSuccPolynomial n, by
       rw [norm_zero, max_eq_right (norm_nonneg _)]; exact lt_of_lt_of_le hc3 (hNormEqPadicAlgCl n)⟩
   have hPadicAlgClIdentity_3 : ∀ n, IntegralIdentityLogCondition (0 : PadicAlgCl p) 0 (π n) := fun n =>
-    ⟨Or.inr rfl, hValueNeZero n, primrecSuccPolynomial n, by
-      rw [norm_zero, max_eq_right (norm_nonneg _)]; exact norm_pos_iff.mpr (hValueNeZero n)⟩
+    ⟨Or.inr rfl, argumentInProof_428 n, primrecSuccPolynomial n, by
+      rw [norm_zero, max_eq_right (norm_nonneg _)]; exact norm_pos_iff.mpr (argumentInProof_428 n)⟩
   have hPowIdentity_410 : ∀ n, IntegralIdentityLogCondition (α⁻¹ ^ 3) 0 (α⁻¹ ^ 3 / π n) := fun n => by
-    refine ⟨Or.inr rfl, div_ne_zero hc0 (hValueNeZero n), ?_, ?_⟩
-    · rw [norm_div, div_lt_one (norm_pos_iff.mpr (hValueNeZero n))]; exact lt_of_lt_of_le hc3 (hNormEqPadicAlgCl n)
-    · rw [norm_zero, max_eq_right (norm_nonneg _), norm_div, lt_div_iff₀ (norm_pos_iff.mpr (hValueNeZero n))]
+    refine ⟨Or.inr rfl, div_ne_zero hc0 (argumentInProof_428 n), ?_, ?_⟩
+    · rw [norm_div, div_lt_one (norm_pos_iff.mpr (argumentInProof_428 n))]; exact lt_of_lt_of_le hc3 (hNormEqPadicAlgCl n)
+    · rw [norm_zero, max_eq_right (norm_nonneg _), norm_div, lt_div_iff₀ (norm_pos_iff.mpr (argumentInProof_428 n))]
       have := norm_pos_iff.mpr hc0
       nlinarith [primrecSuccPolynomial n]
   have gAImpl := primrecSuccIdentity_146 etaleCoordinates_18 true (w none) h.matrixIdentity_579.1 π _ hL hPowIdentity_621
@@ -1843,8 +1843,8 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
       Matrix.tail_cons] at this
     rw [map_pow]; exact this
-  have key : ∀ d, (∀ t, logLeNatAbs (w d (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖) ∧
-      (∀ t, logLeNatAbs (w d (X / Y - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖)) ∧
+  have key : ∀ d, (∀ t, logSize (w d (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖) ∧
+      (∀ t, logSize (w d (X / Y - algebraMap (PadicAlgCl p) F t)) = Real.log (max 1 ‖t‖)) ∧
       w d (Z / algebraMap (PadicAlgCl p) F α) < 1 := by
     rintro (_ | _ | q)
     · refine ⟨algebraMapEqLog_9 (fun n => etaleCoordinates_18.v 0 (π n)) _ _ hL (fun n t => etaleCoordinates_18.norm 0 (π n)
@@ -1875,10 +1875,10 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
         (etaleCoordinates_19.norm 0 _) zp _ (X / Y) (Z / algebraMap (PadicAlgCl p) F α) (α⁻¹ ^ 3) (α⁻¹ ^ 3 / π n)
         (logIdentity_225 etaleCoordinates_19.tosubmoduleInProof_22 _ (hPowIdentity_410 n)) (hPowIdentity_410 n).2.2.1 (hPowIdentity_410 n).2.1 hc0
         (h.algebraMapPadicAlgCl_6.small 0 _ (hPowIdentity_410 n)) hY' hbasisInr hs hζ
-      have hy : ∀ n : ℕ, logLeNatAbs (etaleCoordinates_19.v 0 (α⁻¹ ^ 3 / π n) (X / Y)) = -1 * (Real.log ‖α⁻¹‖ / (n + 1))
+      have hy : ∀ n : ℕ, logSize (etaleCoordinates_19.v 0 (α⁻¹ ^ 3 / π n) (X / Y)) = -1 * (Real.log ‖α⁻¹‖ / (n + 1))
           := by
         intro n
-        rw [(hinImpl n).1, norm_div, Real.log_div (norm_ne_zero_iff.mpr hc0) (norm_ne_zero_iff.mpr (hValueNeZero
+        rw [(hinImpl n).1, norm_div, Real.log_div (norm_ne_zero_iff.mpr hc0) (norm_ne_zero_iff.mpr (argumentInProof_428
             n)),
           hLogIdentity_322]
         ring
@@ -1891,7 +1891,7 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       exact oneStrictBound_132 (fun n => etaleCoordinates_19.v 0 (α⁻¹ ^ 3 / π n)) _ _ hL (fun n g => etaleCoordinates_19.real
           0 _ g) _
         hValueNonneg_21 N hN (fun n => (hinImpl n).2)
-    · have hy : ∀ n : ℕ, logLeNatAbs ((HdImpl q).v 0 (π n) (X / Y - algebraMap (PadicAlgCl p) F (rep q))) =
+    · have hy : ∀ n : ℕ, logSize ((HdImpl q).v 0 (π n) (X / Y - algebraMap (PadicAlgCl p) F (rep q))) =
           1 * (Real.log ‖α⁻¹‖ / (n + 1)) := fun n => by
         rw [one_mul]; exact (logIdentity_225 (HdImpl q).tosubmoduleInProof_22 (π n) (hPadicAlgClIdentity_3 n)).trans (hLogIdentity_322 n)
       have hne' : ∀ t, X / Y - algebraMap (PadicAlgCl p) F (rep q) - algebraMap (PadicAlgCl p) F t
@@ -1912,11 +1912,11 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
             n) g) _
           hValueNonneg_21 N hN (fun n => (h.algebraMapPadicAlgCl_9 q).small 0 (π n) (hPadicAlgClIdentity_3 n))
   have hc : ‖α⁻¹ ^ 3‖ < 1 := lt_trans hc3 he1
-  have nice : ∀ d, (∀ g, primrecSucc ((w d).map proj monotoneProj g) = 0) ∧
-      (∀ t, logLeNatAbs ((w d).map proj monotoneProj (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖) ∧
-      (∀ t, logLeNatAbs ((w d).map proj monotoneProj (X / Y - algebraMap (PadicAlgCl p) F t)) =
+  have nice : ∀ d, (∀ g, ord ((w d).map proj monotoneProj g) = 0) ∧
+      (∀ t, logSize ((w d).map proj monotoneProj (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖) ∧
+      (∀ t, logSize ((w d).map proj monotoneProj (X / Y - algebraMap (PadicAlgCl p) F t)) =
         Real.log (max 1 ‖t‖)) ∧
-      logLeNatAbs ((w d).map proj monotoneProj (Z / algebraMap (PadicAlgCl p) F α)) < 0 := by
+      logSize ((w d).map proj monotoneProj (Z / algebraMap (PadicAlgCl p) F α)) < 0 := by
     intro d
     obtain ⟨hC, hS, hE⟩ := key d
     refine ⟨fun g => by rw [Valuation.map_apply]; exact primrecSuccEqZero_50 _,
@@ -1927,7 +1927,7 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     exact Real.log_neg (norm_pos_iff.mpr hc0) hc
   obtain ⟨a1, a2, a3, a4Impl⟩ := nice d
   obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl⟩ := nice (some (some (ackMembership p)))
-  have e := congrArg logLeNatAbs (algebraMapPadicAlgClEq_2 hc transcendentalAlgebraMap_9 oneLeExpExp h.algebraMapPadicAlgCl_4 _ _ a1 a2 a3 a4Impl b1Impl b2Impl b3Impl b4Impl g)
+  have e := congrArg logSize (algebraMapPadicAlgClEq_2 hc transcendentalAlgebraMap_9 oneLeExpExp h.algebraMapPadicAlgCl_4 _ _ a1 a2 a3 a4Impl b1Impl b2Impl b3Impl b4Impl g)
   rw [Valuation.map_apply, Valuation.map_apply, projIdentity_16, projIdentity_16] at e
   rw [show finsuppStrictBound w g = proj (w (some (some (ackMembership p))) g) from rfl, projIdentity_16]
   exact e
@@ -1935,15 +1935,15 @@ theorem quotientCarrierValuation_3 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
 def multiplicativeOfAdd_6 (r : ℝ) : Γ :=
   ((Multiplicative.ofAdd (toLex (r, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
 
-theorem rIdentity_24 (r : ℝ) : logLeNatAbs (multiplicativeOfAdd_6 r) = r := by
-  simp [logLeNatAbs, multiplicativeOfAdd_6]
+theorem rIdentity_24 (r : ℝ) : logSize (multiplicativeOfAdd_6 r) = r := by
+  simp [logSize, multiplicativeOfAdd_6]
 
 theorem valueNeZero_671 (r : ℝ) : multiplicativeOfAdd_6 r ≠ 0 := WithZero.coe_ne_zero
 
-theorem aIdentity_137 {a : Γ} (ha : a ≠ 0) (h : primrecSucc a = 0) :
-    a = multiplicativeOfAdd_6 (logLeNatAbs a) := by
+theorem aIdentity_137 {a : Γ} (ha : a ≠ 0) (h : ord a = 0) :
+    a = multiplicativeOfAdd_6 (logSize a) := by
   obtain ⟨u, rfl⟩ : ∃ u : Multiplicative (ℝ ×ₗ ℤ), a = u := ⟨_, (WithZero.coe_unzero ha).symm⟩
-  simp only [primrecSucc, logLeNatAbs, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_eq_zero] at h ⊢
+  simp only [ord, logSize, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_eq_zero] at h ⊢
   unfold multiplicativeOfAdd_6
   congr 1
   apply Multiplicative.toAdd.injective
@@ -1970,19 +1970,19 @@ theorem iffLtIffNotGe_3 {r s : ℝ} : multiplicativeOfAdd_6 r < multiplicativeOf
 
 theorem oneIdentity_225 : multiplicativeOfAdd_6 0 = 1 := rfl
 
-theorem projIdentity_20 {a : Γ} (ha : a ≠ 0) : proj a = multiplicativeOfAdd_6 (logLeNatAbs a) := by
+theorem projIdentity_20 {a : Γ} (ha : a ≠ 0) : proj a = multiplicativeOfAdd_6 (logSize a) := by
   obtain ⟨u, rfl⟩ : ∃ u : Multiplicative (ℝ ×ₗ ℤ), a = u := ⟨_, (WithZero.coe_unzero ha).symm⟩
-  simp [proj, basePoint, logLeNatAbs, multiplicativeOfAdd_6]
+  simp [proj, basePoint, logSize, multiplicativeOfAdd_6]
 
-theorem projIdentity_28 (a : Γ) : logLeNatAbs (proj a) = logLeNatAbs a := by
+theorem projIdentity_28 (a : Γ) : logSize (proj a) = logSize a := by
   by_cases ha : a = 0
   · subst ha; simp
   · rw [projIdentity_20 ha, rIdentity_24]
 
-theorem primrecSuccEqZero_23 (a : Γ) : primrecSucc (proj a) = 0 := by
+theorem primrecSuccEqZero_23 (a : Γ) : ord (proj a) = 0 := by
   by_cases ha : a = 0
-  · subst ha; simp [primrecSucc]
-  · rw [projIdentity_20 ha]; simp [primrecSucc, multiplicativeOfAdd_6]
+  · subst ha; simp [ord]
+  · rw [projIdentity_20 ha]; simp [ord, multiplicativeOfAdd_6]
 
 theorem normDistinct_6 (p : ℕ) [Fact p.Prime] (r : ℝ) (hr : r < 1) :
     ∃ ρ : PadicAlgCl p, ρ ≠ 0 ∧ ‖ρ‖ < 1 ∧ r < ‖ρ‖ := by
@@ -2022,16 +2022,16 @@ theorem padicAlgCl_12 {p : ℕ} [Fact p.Prime] {ρ : PadicAlgCl p} (h0 : ρ ≠ 
   exact norm_pos_iff.2 h0
 
 theorem algebraMapEqLog_5 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
-    {u : Valuation F Γ} (subgroupZMod_3 : ∀ g, primrecSucc (u g) = 0)
-    (hlg : ∀ t : PadicAlgCl p, logLeNatAbs (u (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    {u : Valuation F Γ} (subgroupZMod_3 : ∀ g, ord (u g) = 0)
+    (hlg : ∀ t : PadicAlgCl p, logSize (u (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
     {t : PadicAlgCl p} (ht : t ≠ 0) :
     u (algebraMap (PadicAlgCl p) F t) = multiplicativeOfAdd_6 (Real.log ‖t‖) := by
   rw [← hlg t]
   exact aIdentity_137 ((Valuation.ne_zero_iff u).2 ((map_ne_zero _).2 ht)) (subgroupZMod_3 _)
 
 theorem algebraMapBound_28 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
-    {u : Valuation F Γ} (subgroupZMod_3 : ∀ g, primrecSucc (u g) = 0)
-    (hlg : ∀ t : PadicAlgCl p, logLeNatAbs (u (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    {u : Valuation F Γ} (subgroupZMod_3 : ∀ g, ord (u g) = 0)
+    (hlg : ∀ t : PadicAlgCl p, logSize (u (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
     {s t : PadicAlgCl p} (h : ‖s‖ ≤ ‖t‖) :
     u (algebraMap (PadicAlgCl p) F s) ≤ u (algebraMap (PadicAlgCl p) F t) := by
   by_cases hs : s = 0
@@ -2046,12 +2046,12 @@ theorem algebraMapBound_28 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebr
 theorem bBound_33 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F} {z : F}
     {H : EtaleCoordinates l D z 0} {W : Valuation F Γ} (hG : H.Germ true W) {g : F} (hg : g ≠ 0) {B : ℝ}
-    (hB : ∀ ρ, IntegralIdentityLogCondition (0 : PadicAlgCl p) 0 ρ → logLeNatAbs (H.v 0 ρ g) ≤ B) : logLeNatAbs (W g) ≤ B := by
+    (hB : ∀ ρ, IntegralIdentityLogCondition (0 : PadicAlgCl p) 0 ρ → logSize (H.v 0 ρ g) ≤ B) : logSize (W g) ≤ B := by
   obtain ⟨r, hr1, hr⟩ := hG.2 g hg
   by_contra hcon
   push Not at hcon
-  set k : ℝ := (primrecSucc (W g) : ℝ)
-  set ε : ℝ := (logLeNatAbs (W g) - B) / (|k| + 1) with hPowIdentity_24
+  set k : ℝ := (ord (W g) : ℝ)
+  set ε : ℝ := (logSize (W g) - B) / (|k| + 1) with hPowIdentity_24
   have hk1Impl : 0 < |k| + 1 := by positivity
   have hε : 0 < ε := div_pos (by linarith) hk1Impl
   obtain ⟨ρ, kInProof, algebraMapInProof_148, hρr⟩ := normDistinct_6 p (max r (Real.exp (-ε)))
@@ -2065,7 +2065,7 @@ theorem bBound_33 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicA
   have hB' := hB ρ hadm
   have hk : -(|k| * ε) ≤ k * Real.log ‖ρ‖ := by
     rcases abs_cases k with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> nlinarith
-  have h3 : |k| * ε < logLeNatAbs (W g) - B := by
+  have h3 : |k| * ε < logSize (W g) - B := by
     rw [hPowIdentity_24, mul_div_assoc', div_lt_iff₀ hk1Impl]
     nlinarith [abs_nonneg k]
   linarith
@@ -2073,13 +2073,13 @@ theorem bBound_33 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicA
 theorem bBound_24 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F} {z : F}
     {H : EtaleCoordinates l D z 0} {W : Valuation F Γ} (hG : H.Germ true W) {g : F} (hg : g ≠ 0) {B : ℝ}
-    (N : ℕ) (hB : ∀ ρ, IntegralIdentityLogCondition (0 : PadicAlgCl p) 0 ρ → B + N * Real.log ‖ρ‖ ≤ logLeNatAbs (H.v 0 ρ g)) :
-    B ≤ logLeNatAbs (W g) := by
+    (N : ℕ) (hB : ∀ ρ, IntegralIdentityLogCondition (0 : PadicAlgCl p) 0 ρ → B + N * Real.log ‖ρ‖ ≤ logSize (H.v 0 ρ g)) :
+    B ≤ logSize (W g) := by
   obtain ⟨r, hr1, hr⟩ := hG.2 g hg
   by_contra hcon
   push Not at hcon
-  set k : ℝ := (primrecSucc (W g) : ℝ)
-  set ε : ℝ := (B - logLeNatAbs (W g)) / (|k - N| + 1) with hPowIdentity_24
+  set k : ℝ := (ord (W g) : ℝ)
+  set ε : ℝ := (B - logSize (W g)) / (|k - N| + 1) with hPowIdentity_24
   have hk1Impl : 0 < |k - N| + 1 := by positivity
   have hε : 0 < ε := div_pos (by linarith) hk1Impl
   obtain ⟨ρ, kInProof, algebraMapInProof_148, hρr⟩ := normDistinct_6 p (max r (Real.exp (-ε)))
@@ -2093,7 +2093,7 @@ theorem bBound_24 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicA
   have hB' := hB ρ hadm
   have hk : k * Real.log ‖ρ‖ - N * Real.log ‖ρ‖ ≤ |k - N| * ε := by
     rcases abs_cases (k - N) with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> nlinarith
-  have h3 : |k - N| * ε < B - logLeNatAbs (W g) := by
+  have h3 : |k - N| * ε < B - logSize (W g) := by
     rw [hPowIdentity_24, mul_div_assoc', div_lt_iff₀ hk1Impl]
     nlinarith [abs_nonneg (k - N)]
   linarith
@@ -2101,10 +2101,10 @@ theorem bBound_24 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicA
 theorem algebraMapEqLog_10 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F} {z : F}
     {H : EtaleCoordinates l D z 0} {W : Valuation F Γ} (hG : H.Germ true W)
-    (hc : ∀ t : PadicAlgCl p, primrecSucc (W (algebraMap (PadicAlgCl p) F t)) = 0) (t : PadicAlgCl p) :
-    logLeNatAbs (W (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
+    (hc : ∀ t : PadicAlgCl p, ord (W (algebraMap (PadicAlgCl p) F t)) = 0) (t : PadicAlgCl p) :
+    logSize (W (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
   by_cases ht : t = 0
-  · subst ht; simp [logLeNatAbs]
+  · subst ht; simp [logSize]
   have hg : algebraMap (PadicAlgCl p) F t ≠ 0 := (map_ne_zero _).2 ht
   obtain ⟨r, hr1, hr⟩ := hG.2 _ hg
   obtain ⟨ρ, kInProof, algebraMapInProof_148, hρr⟩ := normDistinct_6 p r hr1
@@ -2117,7 +2117,7 @@ theorem polynomialEqLog_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
     {H : EtaleCoordinates l D z 0} {W : Valuation F Γ} (hG : H.Germ true W)
     (hz : Transcendental (PadicAlgCl p) z) (P : Polynomial (PadicAlgCl p)) (n1 : ℕ)
     (hn1 : n1 ∈ P.support) (hmax : ∀ n ∈ P.support, ‖P.coeff n‖ ≤ ‖P.coeff n1‖) :
-    logLeNatAbs (W (Polynomial.aeval z P)) = Real.log ‖P.coeff n1‖ := by
+    logSize (W (Polynomial.aeval z P)) = Real.log ‖P.coeff n1‖ := by
   have hP : P ≠ 0 := by
     rintro rfl
     simp at hn1
@@ -2189,7 +2189,7 @@ theorem logBound_522 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
     {H : EtaleCoordinates l D z 0} {W : Valuation F Γ} (hG : H.Germ true W) {η : F} (hη : η ≠ 0)
     {c : PadicAlgCl p} (hc : c ≠ 0)
     (h : ∀ ρ, IntegralIdentityLogCondition (0 : PadicAlgCl p) 0 ρ → H.v 0 ρ η ≤ H.v 0 ρ (algebraMap (PadicAlgCl p) F c)) :
-    logLeNatAbs (W η) ≤ Real.log ‖c‖ := by
+    logSize (W η) ≤ Real.log ‖c‖ := by
   apply bBound_33 hG hη
   intro ρ hρ
   have h1 := h ρ hρ
@@ -2199,7 +2199,7 @@ theorem logBound_522 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
   exact h1
 
 theorem monotoneProjMapMax {p : ℕ} {F : Type} [Field F] {u w' : Valuation F Γ} {δ : F → F}
-    (hu : IsHomogeneousSubalgebraCondition p u δ) (h : ∀ g, proj (u g) = w' g) : IsHomogeneousSubalgebraCondition p w' δ := by
+    (hu : IsApproximateDerivation p u δ) (h : ∀ g, proj (u g) = w' g) : IsApproximateDerivation p w' δ := by
   refine ⟨fun g k => ?_, fun g k => ?_, ?_⟩
   · simp only [← h]
     rw [← monotoneProj.map_max, ← map_mul]
@@ -2212,8 +2212,8 @@ theorem monotoneProjMapMax {p : ℕ} {F : Type} [Field F] {u w' : Valuation F Γ
     exact monotoneProj hu.prime
 
 theorem oneBound_287 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]
-    {u : Valuation F Γ} (subgroupZMod_3 : ∀ g, primrecSucc (u g) = 0)
-    (hlg : ∀ t : PadicAlgCl p, logLeNatAbs (u (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
+    {u : Valuation F Γ} (subgroupZMod_3 : ∀ g, ord (u g) = 0)
+    (hlg : ∀ t : PadicAlgCl p, logSize (u (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖)
     {z η : F} (hgzImpl : ∀ (P : Polynomial (PadicAlgCl p)) (n1 : ℕ), n1 ∈ P.support →
       (∀ n ∈ P.support, ‖P.coeff n‖ ≤ ‖P.coeff n1‖) →
       u (Polynomial.aeval z P) = multiplicativeOfAdd_6 (Real.log ‖P.coeff n1‖))
@@ -2337,13 +2337,13 @@ theorem quotientCarrierValuation_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
   have hE := quotientCarrierValuation_3 h
   have hG := (h.padicAlgCl_16 (ackMembership p)).1
   have hPolynomialGtAlgebraMap : ∀ g, finsuppStrictBound w g = proj (w (some (some (ackMembership p))) g) := fun g => rfl
-  have subgroupZMod_3 : ∀ g, primrecSucc (finsuppStrictBound w g) = 0 := mDifferentiableAt.2.1
+  have subgroupZMod_3 : ∀ g, ord (finsuppStrictBound w g) = 0 := mDifferentiableAt.2.1
   have hPadicAlgCl_12 := algebraMapEqLog_10 hG (mDifferentiableAt.2.2.2.2 _)
-  have hlg : ∀ t : PadicAlgCl p, logLeNatAbs (finsuppStrictBound w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
+  have hlg : ∀ t : PadicAlgCl p, logSize (finsuppStrictBound w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
     intro t
     rw [hPolynomialGtAlgebraMap, projIdentity_28, hPadicAlgCl_12]
   have hz := hEt.free
-  have hEvalEqZero : ∀ (P : Polynomial (PadicAlgCl p)) (n1 : ℕ), n1 ∈ P.support →
+  have argumentInProof_411 : ∀ (P : Polynomial (PadicAlgCl p)) (n1 : ℕ), n1 ∈ P.support →
       (∀ n ∈ P.support, ‖P.coeff n‖ ≤ ‖P.coeff n1‖) →
       finsuppStrictBound w (Polynomial.aeval (X / Y - algebraMap (PadicAlgCl p) F (rep (ackMembership p))) P) =
         multiplicativeOfAdd_6 (Real.log ‖P.coeff n1‖) := by
@@ -2365,7 +2365,7 @@ theorem quotientCarrierValuation_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       exact le_antisymm zero_le bot_le
     obtain ⟨n1, hn1, hmax⟩ := Finset.exists_max_image P.support (fun n => ‖P.coeff n‖)
       (Polynomial.support_nonempty.2 hP)
-    rw [hEvalEqZero P n1 hn1 hmax]
+    rw [argumentInProof_411 P n1 hn1 hmax]
     have hc1 : P.coeff n1 ≠ 0 := Polynomial.mem_support_iff.1 hn1
     apply le_antisymm
     · rw [← algebraMapEqLog_5 subgroupZMod_3 hlg hc1]
@@ -2375,7 +2375,7 @@ theorem quotientCarrierValuation_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       rw [← algebraMapEqLog_5 subgroupZMod_3 hlg hc1]
       exact algebraMapBound_28 subgroupZMod_3 hlg (hmax n hn)
   have hz1Impl : finsuppStrictBound w (X / Y - algebraMap (PadicAlgCl p) F (rep (ackMembership p))) ≤ 1 := by
-    have h1 := hEvalEqZero Polynomial.X 1 (by rw [Polynomial.support_X]; exact Finset.mem_singleton_self 1)
+    have h1 := argumentInProof_411 Polynomial.X 1 (by rw [Polynomial.support_X]; exact Finset.mem_singleton_self 1)
       (by
         intro n hn
         rw [Polynomial.support_X, Finset.mem_singleton] at hn
@@ -2417,7 +2417,7 @@ theorem quotientCarrierValuation_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       (HdImpl (ackMembership p)).v 0 ρ (Z / algebraMap (PadicAlgCl p) F α) ≤
         (HdImpl (ackMembership p)).v 0 ρ (algebraMap (PadicAlgCl p) F (α⁻¹ ^ 3)) := by
     intro ρ hρ
-    have hPrimrecSuccEqZero_8 := (HdImpl (ackMembership p)).real 0 ρ
+    have argumentInProof_418 := (HdImpl (ackMembership p)).real 0 ρ
     have hAckMembershipIdentity_2 := (HdImpl (ackMembership p)).norm 0 ρ
     have kInProof : ρ ≠ 0 := hρ.2.1
     have h1 := (HdImpl (ackMembership p)).algebraicIndependentIdentity 0 ρ hρ Polynomial.X
@@ -2427,11 +2427,11 @@ theorem quotientCarrierValuation_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       (Valuation.ne_zero_iff _).2 ((map_ne_zero _).2 kInProof)
     rw [map_div₀, div_eq_one_iff_eq hLamBound_4] at h1
     have hzlImpl : (HdImpl (ackMembership p)).v 0 ρ (X / Y - algebraMap (PadicAlgCl p) F (rep (ackMembership p))) < 1 := by
-      rw [h1, algebraMapEqLog_5 hPrimrecSuccEqZero_8 hAckMembershipIdentity_2 kInProof, ← oneIdentity_225, iffLtIffNotGe_3]
+      rw [h1, algebraMapEqLog_5 argumentInProof_418 hAckMembershipIdentity_2 kInProof, ← oneIdentity_225, iffLtIffNotGe_3]
       exact Real.log_neg (norm_pos_iff.2 kInProof) hρ.2.2.1
     have ha0 : rep (ackMembership p) ≠ 0 := norm_ne_zero_iff.1 (by rw [repEqOne_2]; exact one_ne_zero)
     have ha1Impl : (HdImpl (ackMembership p)).v 0 ρ (algebraMap (PadicAlgCl p) F (rep (ackMembership p))) = 1 := by
-      rw [algebraMapEqLog_5 hPrimrecSuccEqZero_8 hAckMembershipIdentity_2 ha0, repEqOne_2, Real.log_one, oneIdentity_225]
+      rw [algebraMapEqLog_5 argumentInProof_418 hAckMembershipIdentity_2 ha0, repEqOne_2, Real.log_one, oneIdentity_225]
     have hs : (HdImpl (ackMembership p)).v 0 ρ (X / Y) = 1 := by
       have h3 := Valuation.map_add_eq_of_lt_right ((HdImpl (ackMembership p)).v 0 ρ)
         (x := X / Y - algebraMap (PadicAlgCl p) F (rep (ackMembership p)))
@@ -2466,7 +2466,7 @@ theorem quotientCarrierValuation_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       simp
     rw [projIdentity_20 ((Valuation.ne_zero_iff _).2 hg), hE d' g,
       ← aIdentity_137 ((Valuation.ne_zero_iff _).2 hg) (subgroupZMod_3 g)]
-  have hDetFinThree_3 : IsHomogeneousSubalgebraCondition p (finsuppStrictBound w) (quotientCarrier_6 etaleCoordinates_18 etaleCoordinates_19 HdImpl d) := by
+  have hDetFinThree_3 : IsApproximateDerivation p (finsuppStrictBound w) (quotientCarrier_6 etaleCoordinates_18 etaleCoordinates_19 HdImpl d) := by
     rcases d with _ | _ | q
     · exact monotoneProjMapMax h.matrixIdentity_579.2.1 (hproj none)
     · exact monotoneProjMapMax h.padicAlgCl_15.2.1 (hproj (some none))
@@ -2479,13 +2479,13 @@ theorem quotientCarrierValuation_2 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     · exact ((HdImpl (ackMembership p)).coeffEqSupport 0 t).trans (etaleCoordinates_19.coeffEqSupport 0 t).symm
     · exact ((HdImpl (ackMembership p)).coeffEqSupport 0 t).trans ((HdImpl q).coeffEqSupport 0 t).symm
   exact hU p F D _ _ _ (finsuppStrictBound w) ((HdImpl (ackMembership p)).δ 0) (quotientCarrier_6 etaleCoordinates_18 etaleCoordinates_19 HdImpl d) hEt (h.hAlgebraMapEqPadicAlgCl (ackMembership p)) hDz
-    subgroupZMod_3 hlg mvPolynomialInProof_1021 (oneBound_287 subgroupZMod_3 hlg hEvalEqZero hz1Impl hAlgebraMapEqBy_20) mDifferentiableAt.2.2.2.1 hDetFinThree_3 hagreeImpl
+    subgroupZMod_3 hlg mvPolynomialInProof_1021 (oneBound_287 subgroupZMod_3 hlg argumentInProof_411 hz1Impl hAlgebraMapEqBy_20) mDifferentiableAt.2.2.2.1 hDetFinThree_3 hagreeImpl
 
-theorem iffWithZeroNeZeroIffExists_4 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (elimSubmodule : primrecSucc a = 0)
-    (rangeLeStar : primrecSucc b = 0) : a ≤ b ↔ logLeNatAbs a ≤ logLeNatAbs b := by
+theorem iffWithZeroNeZeroIffExists_4 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (elimSubmodule : ord a = 0)
+    (rangeLeStar : ord b = 0) : a ≤ b ↔ logSize a ≤ logSize b := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨y, rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
-  simp only [primrecSucc, logLeNatAbs, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_eq_zero] at elimSubmodule rangeLeStar ⊢
+  simp only [ord, logSize, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_eq_zero] at elimSubmodule rangeLeStar ⊢
   rw [WithZero.coe_le_coe, ← Multiplicative.toAdd_le, Prod.Lex.le_iff]
   constructor
   · rintro (h | ⟨h, _⟩)
@@ -2496,17 +2496,17 @@ theorem iffWithZeroNeZeroIffExists_4 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (e
     · exact Or.inl h
     · exact Or.inr ⟨h, by rw [elimSubmodule, rangeLeStar]⟩
 
-theorem iffNotLeElimSubmodule (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (elimSubmodule : primrecSucc a = 0)
-    (rangeLeStar : primrecSucc b = 0) : a < b ↔ logLeNatAbs a < logLeNatAbs b := by
+theorem iffNotLeElimSubmodule (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (elimSubmodule : ord a = 0)
+    (rangeLeStar : ord b = 0) : a < b ↔ logSize a < logSize b := by
   rw [← not_le, ← not_le, iffWithZeroNeZeroIffExists_4 b a hb ha rangeLeStar elimSubmodule]
 
-theorem primrecSuccIdentity_125 : logLeNatAbs (1 : Γ) = 0 ∧ primrecSucc (1 : Γ) = 0 := by
-  constructor <;> simp [logLeNatAbs, primrecSucc, ← WithZero.coe_one, WithZero.unzero_coe]
+theorem primrecSuccIdentity_125 : logSize (1 : Γ) = 0 ∧ ord (1 : Γ) = 0 := by
+  constructor <;> simp [logSize, ord, ← WithZero.coe_one, WithZero.unzero_coe]
 
 theorem projEqPrimrecSucc (γ : Γ) (h : γ ≠ 0) :
-    logLeNatAbs (proj γ) = logLeNatAbs γ ∧ primrecSucc (proj γ) = 0 ∧ proj γ ≠ 0 := by
+    logSize (proj γ) = logSize γ ∧ ord (proj γ) = 0 ∧ proj γ ≠ 0 := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp [proj, basePoint, logLeNatAbs, primrecSucc, WithZero.unzero_coe]
+  simp [proj, basePoint, logSize, ord, WithZero.unzero_coe]
 
 theorem aLtNorm_3 {p : ℕ} [Fact p.Prime] (A : ℝ) (hA : A < 1) :
     ∃ σ : PadicAlgCl p, A < ‖σ‖ ∧ ‖σ‖ < 1 := by
@@ -2516,11 +2516,11 @@ theorem aLtNorm_3 {p : ℕ} [Fact p.Prime] (A : ℝ) (hA : A < 1) :
     rw [PadicAlgCl.valuation_p] at h
     rw [← h]
     simp
-  have hAlgebraMapNeZero : 0 < ‖(p : PadicAlgCl p)‖ := by rw [hpn]; positivity
+  have argumentInProof_405 : 0 < ‖(p : PadicAlgCl p)‖ := by rw [hpn]; positivity
   have hl1Impl : ‖(p : PadicAlgCl p)‖ < 1 := by
     rw [hpn, div_lt_one (by linarith)]
     linarith
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hAlgebraMapNeZero (max_lt hA one_pos)
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one argumentInProof_405 (max_lt hA one_pos)
   have hn0Impl : n ≠ 0 := by
     rintro rfl
     rw [pow_zero] at hn
@@ -2542,9 +2542,9 @@ theorem subStrictBound_19 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] {l : PadicAlgCl p → PadicAlgCl p}
     {D : Derivation (PadicAlgCl p) F F} {z : F} (H : EtaleCoordinates l D z 0) (w : Valuation F Γ)
     (hw : H.Germ true w) (f : F) (hf : f ≠ 0) (ε : ℝ) (hε : 0 < ε) :
-    ∃ σ : PadicAlgCl p, IntegralIdentityLogCondition 0 0 σ ∧ |logLeNatAbs (H.v 0 σ f) - logLeNatAbs (w f)| < ε := by
+    ∃ σ : PadicAlgCl p, IntegralIdentityLogCondition 0 0 σ ∧ |logSize (H.v 0 σ f) - logSize (w f)| < ε := by
   obtain ⟨r, hr1, hr⟩ := hw.2 f hf
-  set m : ℝ := (primrecSucc (w f) : ℝ) with hm
+  set m : ℝ := (ord (w f) : ℝ) with hm
   have hδ : 0 < ε / (|m| + 1) := by positivity
   obtain ⟨σ, hAdjoinRootIdentity, hMapZeroDistinct⟩ := aLtNorm_3 (p := p) (max r (Real.exp (-(ε / (|m| + 1)))))
     (max_lt hr1 (by
@@ -2570,7 +2570,7 @@ theorem subStrictBound_19 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
       rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
       nlinarith [abs_nonneg m]
     linarith
-  have h4 : logLeNatAbs (w f) + m * Real.log ‖σ‖ - logLeNatAbs (w f) = m * Real.log ‖σ‖ := by ring
+  have h4 : logSize (w f) + m * Real.log ‖σ‖ - logSize (w f) = m * Real.log ‖σ‖ := by ring
   rw [h4]
   exact key
 
@@ -2578,10 +2578,10 @@ theorem lBound_20 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] {l : PadicAlgCl p → PadicAlgCl p}
     {D : Derivation (PadicAlgCl p) F F} {z : F} (H : EtaleCoordinates l D z 0) (w : Valuation F Γ)
     (hw : H.Germ true w) (f : F) (hf : f ≠ 0) (L : ℝ)
-    (hL : ∀ σ, IntegralIdentityLogCondition 0 0 σ → logLeNatAbs (H.v 0 σ f) ≤ L) : logLeNatAbs (w f) ≤ L := by
+    (hL : ∀ σ, IntegralIdentityLogCondition 0 0 σ → logSize (H.v 0 σ f) ≤ L) : logSize (w f) ≤ L := by
   by_contra hc
   rw [not_le] at hc
-  obtain ⟨σ, hσ, h1⟩ := subStrictBound_19 H w hw f hf (logLeNatAbs (w f) - L) (by linarith)
+  obtain ⟨σ, hσ, h1⟩ := subStrictBound_19 H w hw f hf (logSize (w f) - L) (by linarith)
   have h2 := hL σ hσ
   rw [abs_lt] at h1
   linarith [h1.1]
@@ -2590,16 +2590,16 @@ theorem lBound_18 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] {l : PadicAlgCl p → PadicAlgCl p}
     {D : Derivation (PadicAlgCl p) F F} {z : F} (H : EtaleCoordinates l D z 0) (w : Valuation F Γ)
     (hw : H.Germ true w) (f : F) (hf : f ≠ 0) (L : ℝ)
-    (hL : ∀ σ, IntegralIdentityLogCondition 0 0 σ → L ≤ logLeNatAbs (H.v 0 σ f)) : L ≤ logLeNatAbs (w f) := by
+    (hL : ∀ σ, IntegralIdentityLogCondition 0 0 σ → L ≤ logSize (H.v 0 σ f)) : L ≤ logSize (w f) := by
   by_contra hc
   rw [not_le] at hc
-  obtain ⟨σ, hσ, h1⟩ := subStrictBound_19 H w hw f hf (L - logLeNatAbs (w f)) (by linarith)
+  obtain ⟨σ, hσ, h1⟩ := subStrictBound_19 H w hw f hf (L - logSize (w f)) (by linarith)
   have h2 := hL σ hσ
   rw [abs_lt] at h1
   linarith [h1.2]
 
-theorem iffOneNeZero (γ : Γ) (h0 : γ ≠ 0) (ho : primrecSucc γ = 0) :
-    (γ ≤ 1 ↔ logLeNatAbs γ ≤ 0) ∧ (γ < 1 ↔ logLeNatAbs γ < 0) ∧ (1 ≤ γ ↔ 0 ≤ logLeNatAbs γ) := by
+theorem iffOneNeZero (γ : Γ) (h0 : γ ≠ 0) (ho : ord γ = 0) :
+    (γ ≤ 1 ↔ logSize γ ≤ 0) ∧ (γ < 1 ↔ logSize γ < 0) ∧ (1 ≤ γ ↔ 0 ≤ logSize γ) := by
   obtain ⟨l1, oneMemPow⟩ := primrecSuccIdentity_125
   refine ⟨?_, ?_, ?_⟩
   · rw [iffWithZeroNeZeroIffExists_4 γ 1 h0 one_ne_zero ho oneMemPow, l1]
@@ -2732,14 +2732,14 @@ theorem pNePolynomial_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
   set H := HdImpl (ackMembership p) with hH
   set w1Impl := w (some (some (ackMembership p))) with hw1
   have hW : ∀ f, finsuppStrictBound w f = proj (w1Impl f) := fun f => rfl
-  have hPadicAlgCl_9 : ∀ f, f ≠ 0 → (finsuppStrictBound w f ≤ 1 ↔ logLeNatAbs (w1Impl f) ≤ 0) ∧ (finsuppStrictBound w f < 1 ↔ logLeNatAbs (w1Impl f) < 0) ∧
-      (1 ≤ finsuppStrictBound w f ↔ 0 ≤ logLeNatAbs (w1Impl f)) := by
+  have hPadicAlgCl_9 : ∀ f, f ≠ 0 → (finsuppStrictBound w f ≤ 1 ↔ logSize (w1Impl f) ≤ 0) ∧ (finsuppStrictBound w f < 1 ↔ logSize (w1Impl f) < 0) ∧
+      (1 ≤ finsuppStrictBound w f ↔ 0 ≤ logSize (w1Impl f)) := by
     intro f hf
     obtain ⟨h1, h2, h3⟩ := projEqPrimrecSucc _ ((Valuation.ne_zero_iff _).mpr hf)
     rw [hW, ← h1]
     exact iffOneNeZero _ h3 h2
-  have hPadicAlgCl_16 : ∀ σ f, f ≠ 0 → (H.v 0 σ f ≤ 1 ↔ logLeNatAbs (H.v 0 σ f) ≤ 0) ∧
-      (H.v 0 σ f < 1 ↔ logLeNatAbs (H.v 0 σ f) < 0) ∧ (1 ≤ H.v 0 σ f ↔ 0 ≤ logLeNatAbs (H.v 0 σ f)) :=
+  have hPadicAlgCl_16 : ∀ σ f, f ≠ 0 → (H.v 0 σ f ≤ 1 ↔ logSize (H.v 0 σ f) ≤ 0) ∧
+      (H.v 0 σ f < 1 ↔ logSize (H.v 0 σ f) < 0) ∧ (1 ≤ H.v 0 σ f ↔ 0 ≤ logSize (H.v 0 σ f)) :=
     fun σ f hf => iffOneNeZero _ ((Valuation.ne_zero_iff _).mpr hf) (H.real 0 σ f)
   have hle : ∀ f, (∀ σ, IntegralIdentityLogCondition 0 0 σ → H.v 0 σ f ≤ 1) → finsuppStrictBound w f ≤ 1 := by
     intro f hf
@@ -2754,7 +2754,7 @@ theorem pNePolynomial_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
   have hlt : ∀ f, f ≠ 0 → finsuppStrictBound w f < 1 → ∃ σ, IntegralIdentityLogCondition 0 0 σ ∧ H.v 0 σ f < 1 := by
     intro f h0 hf
     rw [(hPadicAlgCl_9 f h0).2.1] at hf
-    obtain ⟨σ, hσ, h1⟩ := subStrictBound_19 H w1Impl hG f h0 (-(logLeNatAbs (w1Impl f))) (by linarith)
+    obtain ⟨σ, hσ, h1⟩ := subStrictBound_19 H w1Impl hG f h0 (-(logSize (w1Impl f))) (by linarith)
     refine ⟨σ, hσ, (hPadicAlgCl_16 σ f h0).2.1.mpr ?_⟩
     rw [abs_lt] at h1
     linarith [h1.2]
@@ -2951,7 +2951,7 @@ theorem pNePolynomial_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
   obtain ⟨ContainsSpecialLinearCharZero, hEAImpl⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, η] A := ⟨_, rfl⟩
   obtain ⟨EB, algebraMapInProof_155⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, η] B := ⟨_, rfl⟩
   obtain ⟨A0Impl, hA0Impl⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, 0] A := ⟨_, rfl⟩
-  obtain ⟨constantZeroImpl, hB0'⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, 0] B := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_141, hB0'⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, 0] B := ⟨_, rfl⟩
   rw [← hEAImpl, ← algebraMapInProof_155] at hu
   rw [← algebraMapInProof_155] at supportCoeff_38 hMvPolynomialDistinct_28
   rw [← hA0Impl] at hMvPolynomialIdentity_114 hMvPolynomialDistinct_9
@@ -2971,52 +2971,52 @@ theorem pNePolynomial_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
     rw [map_mul, hcomp, aevalEqEvalEval, ← hB0', map_zero] at h1
     exact mul_ne_zero hQz hMvPolynomialDistinct_16 h1
   · rw [map_mul, map_mul, hcomp, hcomp, aevalEqEvalEval, aevalEqEvalEval, ← hA0Impl, ← hB0']
-    have key : g * (Polynomial.aeval z1Impl Q * constantZeroImpl) / (Polynomial.aeval z1Impl P * A0Impl) - 1 =
-        ((ContainsSpecialLinearCharZero - A0Impl) * constantZeroImpl - A0Impl * (EB - constantZeroImpl)) / (EB * A0Impl) := by
-      have h1 : g * (Polynomial.aeval z1Impl Q * constantZeroImpl) / (Polynomial.aeval z1Impl P * A0Impl) =
-          g * Polynomial.aeval z1Impl Q / Polynomial.aeval z1Impl P * constantZeroImpl / A0Impl := by
+    have key : g * (Polynomial.aeval z1Impl Q * argumentInProof_141) / (Polynomial.aeval z1Impl P * A0Impl) - 1 =
+        ((ContainsSpecialLinearCharZero - A0Impl) * argumentInProof_141 - A0Impl * (EB - argumentInProof_141)) / (EB * A0Impl) := by
+      have h1 : g * (Polynomial.aeval z1Impl Q * argumentInProof_141) / (Polynomial.aeval z1Impl P * A0Impl) =
+          g * Polynomial.aeval z1Impl Q / Polynomial.aeval z1Impl P * argumentInProof_141 / A0Impl := by
         ring
       rw [h1, hu]
       field_simp
       ring
     rw [key, map_div₀, map_mul, supportCoeff_38, hMvPolynomialIdentity_114, mul_one, div_one]
-    calc finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * constantZeroImpl - A0Impl * (EB - constantZeroImpl))
-        ≤ max (finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * constantZeroImpl)) (finsuppStrictBound w (A0Impl * (EB - constantZeroImpl))) := Valuation.map_sub _ _ _
+    calc finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * argumentInProof_141 - A0Impl * (EB - argumentInProof_141))
+        ≤ max (finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * argumentInProof_141)) (finsuppStrictBound w (A0Impl * (EB - argumentInProof_141))) := Valuation.map_sub _ _ _
       _ < 1 := by
         rw [map_mul, map_mul, hMvPolynomialIdentity_115, hMvPolynomialIdentity_114, mul_one, one_mul]
         exact max_lt locInProof_63 hlowerEq
 
 theorem multiplicativeIdentity_24 (γ : Γ) (h : γ ≠ 0) :
-    γ = ((Multiplicative.ofAdd (toLex (logLeNatAbs γ, -primrecSucc γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+    γ = ((Multiplicative.ofAdd (toLex (logSize γ, -ord γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_neg]
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, neg_neg]
   rfl
 
 theorem mulEqPrimrecSucc_9 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) :
-    logLeNatAbs (γ * δ) = logLeNatAbs γ + logLeNatAbs δ ∧ primrecSucc (γ * δ) = primrecSucc γ + primrecSucc δ := by
+    logSize (γ * δ) = logSize γ + logSize δ ∧ ord (γ * δ) = ord γ + ord δ := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp hγ
   obtain ⟨b, rfl⟩ := WithZero.ne_zero_iff_exists.mp hδ
   rw [← WithZero.coe_mul]
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
     Prod.fst_add, Prod.snd_add, neg_add, and_self]
 
 theorem primrecSuccIff_69 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) :
-    γ < δ ↔ logLeNatAbs γ < logLeNatAbs δ ∨ (logLeNatAbs γ = logLeNatAbs δ ∧ primrecSucc δ < primrecSucc γ) := by
+    γ < δ ↔ logSize γ < logSize δ ∨ (logSize γ = logSize δ ∧ ord δ < ord γ) := by
   rw [multiplicativeIdentity_24 γ hγ, multiplicativeIdentity_24 δ hδ, WithZero.coe_lt_coe,
     ← Multiplicative.toAdd_lt]
   simp only [toAdd_ofAdd, Prod.Lex.toLex_lt_toLex, neg_lt_neg_iff]
   rw [← multiplicativeIdentity_24 γ hγ, ← multiplicativeIdentity_24 δ hδ]
 
-theorem primrecSuccIdentity_38 : logLeNatAbs (1 : Γ) = 0 ∧ primrecSucc (1 : Γ) = 0 := by
-  simp only [logLeNatAbs, primrecSucc, one_ne_zero, dite_false]
+theorem primrecSuccIdentity_38 : logSize (1 : Γ) = 0 ∧ ord (1 : Γ) = 0 := by
+  simp only [logSize, ord, one_ne_zero, dite_false]
   exact ⟨rfl, rfl⟩
 
 theorem primrecSuccIff_60 (γ : Γ) (hγ : γ ≠ 0) :
-    γ < 1 ↔ logLeNatAbs γ < 0 ∨ (logLeNatAbs γ = 0 ∧ 0 < primrecSucc γ) := by
+    γ < 1 ↔ logSize γ < 0 ∨ (logSize γ = 0 ∧ 0 < ord γ) := by
   rw [primrecSuccIff_69 γ 1 hγ one_ne_zero, primrecSuccIdentity_38.1, primrecSuccIdentity_38.2]
 
 theorem primrecSuccIff_14 (γ : Γ) (hγ : γ ≠ 0) :
-    1 < γ ↔ 0 < logLeNatAbs γ ∨ (logLeNatAbs γ = 0 ∧ primrecSucc γ < 0) := by
+    1 < γ ↔ 0 < logSize γ ∨ (logSize γ = 0 ∧ ord γ < 0) := by
   rw [primrecSuccIff_69 1 γ one_ne_zero hγ, primrecSuccIdentity_38.1, primrecSuccIdentity_38.2]
   constructor
   · rintro (h | ⟨h1, h2⟩)
@@ -3054,8 +3054,8 @@ theorem primrecSuccIdentity_203 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {z : F} {c : PadicAlgCl p} (H : EtaleCoordinates l D z c) (b : Bool)
     (w : Valuation F Γ) (hG : H.Germ b w) (g : F) (hg : g ≠ 0) (A : ℝ) (B : ℤ) (m : ℝ)
     (hm : m < 1) (hA : ∀ ρ, IntegralIdentityLogCondition c 0 ρ → m < ‖if b then ρ else c / ρ‖ →
-      logLeNatAbs (H.v 0 ρ g) = A + B * Real.log ‖if b then ρ else c / ρ‖) :
-    logLeNatAbs (w g) = A ∧ primrecSucc (w g) = B := by
+      logSize (H.v 0 ρ g) = A + B * Real.log ‖if b then ρ else c / ρ‖) :
+    logSize (w g) = A ∧ ord (w g) = B := by
   obtain ⟨r, hr, hρ⟩ := hG.2 g hg
   have hc := H.thin
   have key : ∀ t : PadicAlgCl p, max (max m r) ‖c‖ < ‖t‖ → ‖t‖ < 1 →
@@ -3101,10 +3101,10 @@ theorem primrecSuccIdentity_203 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
   rw [hn2] at e2 f2
   have hpos : 0 < ‖t1‖ := lt_of_le_of_lt (le_trans (norm_nonneg c) (le_max_right _ _)) h11Impl
   have hx : Real.log ‖t1‖ < Real.log ‖t2‖ := Real.log_lt_log hpos hValuationIdentity_11
-  have hBSubsetO : ((B : ℝ) - primrecSucc (w g)) * (Real.log ‖t2‖ - Real.log ‖t1‖) = 0 := by
+  have hBSubsetO : ((B : ℝ) - ord (w g)) * (Real.log ‖t2‖ - Real.log ‖t1‖) = 0 := by
     linear_combination f2 - e2 - f1 + e1
   rcases mul_eq_zero.mp hBSubsetO with h | h
-  · have hB : (primrecSucc (w g) : ℝ) = B := by linarith
+  · have hB : (ord (w g) : ℝ) = B := by linarith
     refine ⟨?_, by exact_mod_cast hB⟩
     rw [hB] at f1
     linarith
@@ -3145,8 +3145,8 @@ theorem algebraMapEqLog_8 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F}
     {z : F} {c : PadicAlgCl p} (H : EtaleCoordinates l D z c) (b : Bool)
     (w : Valuation F Γ) (hG : H.Germ b w) (t : PadicAlgCl p) (ht : t ≠ 0) :
-    logLeNatAbs (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ ∧
-      primrecSucc (w (algebraMap (PadicAlgCl p) F t)) = 0 := by
+    logSize (w (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ ∧
+      ord (w (algebraMap (PadicAlgCl p) F t)) = 0 := by
   have := primrecSuccIdentity_203 H b w hG (algebraMap (PadicAlgCl p) F t) (by simpa using ht)
     (Real.log ‖t‖) 0 0 zero_lt_one
     (fun ρ _ _ => by simp [H.norm])
@@ -3157,7 +3157,7 @@ theorem primrecSuccEqNorm {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F}
     {z : F} {c : PadicAlgCl p} (H : EtaleCoordinates l D z c) (w : Valuation F Γ)
     (hG : H.Germ true w) (b : PadicAlgCl p) (hz : z - algebraMap (PadicAlgCl p) F b ≠ 0) :
-    primrecSucc (w (z - algebraMap (PadicAlgCl p) F b)) = if ‖b‖ < 1 then 1 else 0 := by
+    ord (w (z - algebraMap (PadicAlgCl p) F b)) = if ‖b‖ < 1 then 1 else 0 := by
   by_cases hb : ‖b‖ < 1
   · simp only [hb, ↓reduceIte]
     refine (primrecSuccIdentity_203 H true w hG _ hz 0 1 ‖b‖ hb ?_).2
@@ -3180,7 +3180,7 @@ theorem logIdentity_242 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F]
     {l : PadicAlgCl p → PadicAlgCl p} {D : Derivation (PadicAlgCl p) F F}
     {z : F} {c : PadicAlgCl p} (H : EtaleCoordinates l D z c) (w : Valuation F Γ)
-    (hG : H.Germ false w) (hz : z ≠ 0) : logLeNatAbs (w z) = Real.log ‖c‖ ∧ primrecSucc (w z) = -1 := by
+    (hG : H.Germ false w) (hz : z ≠ 0) : logSize (w z) = Real.log ‖c‖ ∧ ord (w z) = -1 := by
   have hc0 : c ≠ 0 := hG.1 rfl
   refine primrecSuccIdentity_203 H false w hG z hz (Real.log ‖c‖) (-1) 0 zero_lt_one ?_
   intro ρ hA _
@@ -3284,7 +3284,7 @@ theorem primrecSuccIdentity_72 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {etaleCoordinates_19 : EtaleCoordinates l D zp (α⁻¹ ^ 3)}
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w) :
-    logLeNatAbs (w (some none) (X / Y)) = 0 ∧ primrecSucc (w (some none) (X / Y)) = -1 := by
+    logSize (w (some none) (X / Y)) = 0 ∧ ord (w (some none) (X / Y)) = -1 := by
   have hG := h.padicAlgCl_15.1
   have hsum := h.padicAlgCl_19.sum
   have hprodImpl := h.padicAlgCl_19.prod
@@ -3306,7 +3306,7 @@ theorem primrecSuccIdentity_72 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
   set u := algebraMap (PadicAlgCl p) F (α⁻¹ ^ 3) / zp with hu
   set η := Y / A with hη
   have hu0 : u ≠ 0 := div_ne_zero (by simpa using hc) hPowEqPolynomial_2
-  have hvu : logLeNatAbs (v u) = 0 ∧ primrecSucc (v u) = 1 := by
+  have hvu : logSize (v u) = 0 ∧ ord (v u) = 1 := by
     have e : u * zp = algebraMap (PadicAlgCl p) F (α⁻¹ ^ 3) := div_mul_cancel₀ _ hPowEqPolynomial_2
     have m := mulEqPrimrecSucc_9 (v u) (v zp) ((Valuation.ne_zero_iff v).mpr hu0)
       ((Valuation.ne_zero_iff v).mpr hPowEqPolynomial_2)
@@ -3348,8 +3348,8 @@ theorem primrecSuccIdentity_72 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     · exact hAddDistinct_12 (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h')
   have hNonnegativeEqMatrixSubfield : v η ≠ 0 := (Valuation.ne_zero_iff v).mpr hValueNonneg_21
   have hSubNeValuation_2 : v (1 - η) ≠ 0 := (Valuation.ne_zero_iff v).mpr hAckMembershipIdentity_3
-  have hvalImpl : logLeNatAbs (v η) + (logLeNatAbs (v (1 - η)) + logLeNatAbs (v (1 - η))) = 0 ∧
-      primrecSucc (v η) + (primrecSucc (v (1 - η)) + primrecSucc (v (1 - η))) = 1 := by
+  have hvalImpl : logSize (v η) + (logSize (v (1 - η)) + logSize (v (1 - η))) = 0 ∧
+      ord (v η) + (ord (v (1 - η)) + ord (v (1 - η))) = 1 := by
     have hl := congrArg v hidImpl
     rw [map_mul, map_mul, pow_two, pow_two, map_mul, map_mul, hSubDistinct, one_mul, mul_one] at hl
     have m1 := mulEqPrimrecSucc_9 (v (1 - η)) (v (1 - η)) hSubNeValuation_2 hSubNeValuation_2
@@ -3387,7 +3387,7 @@ theorem primrecSuccEqQuotientCarrier {p : ℕ} [Fact p.Prime] {F : Type} [Field 
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w)
     (r : PadicAlgCl p) (d : Option (Option (QuotientCarrier_2 p))) :
-    primrecSucc (w d (X / Y - algebraMap (PadicAlgCl p) F r)) = quotientCarrier_9 r d := by
+    ord (w d (X / Y - algebraMap (PadicAlgCl p) F r)) = quotientCarrier_9 r d := by
   have hz : X / Y - algebraMap (PadicAlgCl p) F r ≠ 0 := fun h0 =>
     h.triImpl.free (by rw [sub_eq_zero.mp h0]; exact isAlgebraic_algebraMap r)
   rcases d with _ | _ | q
@@ -3446,7 +3446,7 @@ theorem algebraMapNePrimrecSucc_5 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w)
     (M : Multiset (PadicAlgCl p)) :
     (M.map fun r => X / Y - algebraMap (PadicAlgCl p) F r).prod ≠ 0 ∧
-      ∀ d, primrecSucc (w d (M.map fun r => X / Y - algebraMap (PadicAlgCl p) F r).prod) =
+      ∀ d, ord (w d (M.map fun r => X / Y - algebraMap (PadicAlgCl p) F r).prod) =
         (M.map fun r => quotientCarrier_9 r d).sum := by
   induction M using Multiset.induction_on with
   | empty =>
@@ -3469,7 +3469,7 @@ theorem polynomialNePrimrecSucc {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w)
     (P : Polynomial (PadicAlgCl p)) (hP : P ≠ 0) :
-    Polynomial.aeval (X / Y) P ≠ 0 ∧ ∀ d, primrecSucc (w d (Polynomial.aeval (X / Y) P)) =
+    Polynomial.aeval (X / Y) P ≠ 0 ∧ ∀ d, ord (w d (Polynomial.aeval (X / Y) P)) =
       (P.roots.map fun r => quotientCarrier_9 r d).sum := by
   have e : Polynomial.aeval (X / Y) P = algebraMap (PadicAlgCl p) F P.leadingCoeff *
       (P.roots.map fun r => X / Y - algebraMap (PadicAlgCl p) F r).prod := by
@@ -3506,11 +3506,11 @@ theorem primrecSuccEqZero_66 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w)
     (P Q : Polynomial (PadicAlgCl p)) (hP : P ≠ 0) (hQ : Q ≠ 0) :
-    {d | primrecSucc (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) ≠ 0}.Finite ∧
-      ∑ᶠ d, primrecSucc (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) = 0 := by
+    {d | ord (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) ≠ 0}.Finite ∧
+      ∑ᶠ d, ord (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) = 0 := by
   obtain ⟨hP0, hNatDegreeLeN⟩ := polynomialNePrimrecSucc h P hP
   obtain ⟨hAevalGtElim, hNatDegreeLeN_2⟩ := polynomialNePrimrecSucc h Q hQ
-  have key : ∀ d, primrecSucc (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) =
+  have key : ∀ d, ord (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) =
       (P.roots.map fun r => quotientCarrier_9 r d).sum -
         (Q.roots.map fun r => quotientCarrier_9 r d).sum := by
     intro d
@@ -3525,7 +3525,7 @@ theorem primrecSuccEqZero_66 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
   obtain ⟨f2, s2⟩ := supportEqZero_7 (p := p) Q.roots
   constructor
   · change (Function.support fun d =>
-      primrecSucc (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q))).Finite
+      ord (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q))).Finite
     rw [funext key]
     exact (f1.union f2).subset (Function.support_sub _ _)
   · rw [finsum_congr key, finsum_sub_distrib f1 f2, s1, s2, sub_zero]
@@ -3536,8 +3536,8 @@ theorem qNePrimrecSucc {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (P
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w) :
     ∀ P Q : Polynomial (PadicAlgCl p), P ≠ 0 → Q ≠ 0 →
-      {d | primrecSucc (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) ≠ 0}.Finite ∧
-      ∑ᶠ d, primrecSucc (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) = 0 ∧
+      {d | ord (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) ≠ 0}.Finite ∧
+      ∑ᶠ d, ord (w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q)) = 0 ∧
       ((∀ d, w d (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q) ≤ 1) →
         ∃ c : PadicAlgCl p, finsuppStrictBound w (Polynomial.aeval (X / Y) P / Polynomial.aeval (X / Y) Q -
           algebraMap (PadicAlgCl p) F c) < 1) := by
@@ -3570,7 +3570,7 @@ theorem qNePrimrecSucc {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (P
   have hD := quotientCarrierValuation h
   by_contra hcon
   have hw0 : finsuppStrictBound w g ≠ 0 := (Valuation.ne_zero_iff _).mpr hg0
-  have hL : 0 ≤ logLeNatAbs (finsuppStrictBound w g) := by
+  have hL : 0 ≤ logSize (finsuppStrictBound w g) := by
     by_contra hneg
     push Not at hneg
     exact hcon ((primrecSuccIff_60 _ hw0).mpr (Or.inl hneg))
@@ -3588,7 +3588,7 @@ theorem qNePrimrecSucc {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (P
       have e' : algebraMap (PadicAlgCl p) F t = f - g := by rw [hg]; ring
       rw [e']
       exact (Valuation.map_sub _ _ _).trans (max_le (hle _) hgt.le)
-    have hl1Impl : logLeNatAbs (w (some none) (algebraMap (PadicAlgCl p) F t)) ≤ 0 := by
+    have hl1Impl : logSize (w (some none) (algebraMap (PadicAlgCl p) F t)) ≤ 0 := by
       by_contra hc
       push Not at hc
       exact not_lt.mpr h1 ((primrecSuccIff_14 _ hn').mpr (Or.inl hc))
@@ -3600,32 +3600,32 @@ theorem qNePrimrecSucc {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (P
       exact lt_irrefl _ h'
   have hle' : ∀ d, w d g ≤ 1 := fun d =>
     (Valuation.map_sub _ _ _).trans (max_le (hle d) (hct d))
-  have hlg : ∀ d, logLeNatAbs (w d g) = 0 ∧ 0 ≤ primrecSucc (w d g) := by
+  have hlg : ∀ d, logSize (w d g) = 0 ∧ 0 ≤ ord (w d g) := by
     intro d
     have hn : w d g ≠ 0 := (Valuation.ne_zero_iff _).mpr hg0
     have h1 : ¬ 1 < w d g := not_lt.mpr (hle' d)
     rw [primrecSuccIff_14 _ hn] at h1
-    have hl : logLeNatAbs (w d g) = 0 :=
+    have hl : logSize (w d g) = 0 :=
       le_antisymm (not_lt.mp fun hc => h1 (Or.inl hc)) (by rw [hE d]; exact hL)
     exact ⟨hl, not_lt.mp fun hc => h1 (Or.inr ⟨hl, hc⟩)⟩
-  have hpos : 0 < primrecSucc (w (some none) g) := by
+  have hpos : 0 < ord (w (some none) g) := by
     have hn : w (some none) g ≠ 0 := (Valuation.ne_zero_iff _).mpr hg0
     rcases (primrecSuccIff_60 _ hn).mp hgt with h' | ⟨_, h'⟩
     · linarith [(hlg (some none)).1]
     · exact h'
-  have hfsImpl : (Function.support fun d => primrecSucc (w d g)).Finite := hfin'
+  have hfsImpl : (Function.support fun d => ord (w d g)).Finite := hfin'
   rw [finsum_eq_sum _ hfsImpl] at hsum'
   have hmem : some none ∈ hfsImpl.toFinset := hfsImpl.mem_toFinset.mpr (ne_of_gt hpos)
-  have := Finset.single_le_sum (f := fun d => primrecSucc (w d g)) (fun d _ => (hlg d).2) hmem
+  have := Finset.single_le_sum (f := fun d => ord (w d g)) (fun d _ => (hlg d).2) hmem
   simp only at this
   omega
 
-theorem valueNeg_7 {γ : Γ} (h0 : γ ≠ 0) (subgroupZMod_3 : primrecSucc γ = 0) (h1 : γ < 1) : logLeNatAbs γ < 0 := by
+theorem valueNeg_7 {γ : Γ} (h0 : γ ≠ 0) (subgroupZMod_3 : ord γ = 0) (h1 : γ < 1) : logSize γ < 0 := by
   induction γ using WithZero.recZeroCoe with
   | zero => exact absurd rfl h0
   | coe a =>
-    have hPrimrecSuccEqZero_8 : (ofLex (Multiplicative.toAdd a)).2 = 0 := by simpa [primrecSucc] using subgroupZMod_3
-    simp only [logLeNatAbs, WithZero.coe_ne_zero, WithZero.unzero_coe] at ⊢
+    have argumentInProof_418 : (ofLex (Multiplicative.toAdd a)).2 = 0 := by simpa [ord] using subgroupZMod_3
+    simp only [logSize, WithZero.coe_ne_zero, WithZero.unzero_coe] at ⊢
     rw [← WithZero.coe_one, WithZero.coe_lt_coe, ← Multiplicative.toAdd_lt, toAdd_one,
       Prod.Lex.lt_iff] at h1
     rcases h1 with h | ⟨_, h⟩
@@ -3633,11 +3633,11 @@ theorem valueNeg_7 {γ : Γ} (h0 : γ ≠ 0) (subgroupZMod_3 : primrecSucc γ = 
     · simp only [ofLex_zero, Prod.snd_zero] at h
       omega
 
-theorem oneStrictBound_125 {γ : Γ} (h0 : γ ≠ 0) (hlg : logLeNatAbs γ < 0) : γ < 1 := by
+theorem oneStrictBound_125 {γ : Γ} (h0 : γ ≠ 0) (hlg : logSize γ < 0) : γ < 1 := by
   induction γ using WithZero.recZeroCoe with
   | zero => exact absurd rfl h0
   | coe a =>
-    simp only [logLeNatAbs, WithZero.coe_ne_zero, WithZero.unzero_coe] at hlg
+    simp only [logSize, WithZero.coe_ne_zero, WithZero.unzero_coe] at hlg
     rw [← WithZero.coe_one, WithZero.coe_lt_coe, ← Multiplicative.toAdd_lt, toAdd_one,
       Prod.Lex.lt_iff]
     left
@@ -3683,16 +3683,16 @@ theorem algebraMapLtOne_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
     {α : PadicAlgCl p} {X Y Z zp : F} {etaleCoordinates_18 : EtaleCoordinates l D (X / Y) (α⁻¹ ^ 3)} {etaleCoordinates_19 : EtaleCoordinates l D zp (α⁻¹ ^ 3)}
     {HdImpl : ∀ q : QuotientCarrier_2 p, EtaleCoordinates l D (X / Y - algebraMap (PadicAlgCl p) F (rep q)) 0}
     {w : Option (Option (QuotientCarrier_2 p)) → Valuation F Γ} (h : LiftCondition_17 α X Y Z zp etaleCoordinates_18 etaleCoordinates_19 HdImpl w) :
-    (∀ g, {d | primrecSucc (w d g) ≠ 0}.Finite) ∧ (∀ g, ∑ᶠ d, primrecSucc (w d g) = 0) ∧
+    (∀ g, {d | ord (w d g) ≠ 0}.Finite) ∧ (∀ g, ∑ᶠ d, ord (w d g) = 0) ∧
     ∀ g, (∀ d, w d g ≤ 1) → ∃ c : PadicAlgCl p, finsuppStrictBound w (g - algebraMap (PadicAlgCl p) F c) < 1 := by
   refine ⟨fun g => ?_, fun g => ?_, fun g hg => ?_⟩
   · by_cases hg : g = 0
-    · subst hg; simp [primrecSucc]
+    · subst hg; simp [ord]
     · obtain ⟨P, Q, hP, hQ, -, -, hw⟩ := pNePolynomial_2 h g hg
       simp_rw [hw]
       exact (qNePrimrecSucc h P Q hP hQ).1
   · by_cases hg : g = 0
-    · subst hg; simp [primrecSucc]
+    · subst hg; simp [ord]
     · obtain ⟨P, Q, hP, hQ, -, -, hw⟩ := pNePolynomial_2 h g hg
       simp_rw [hw]
       exact (qNePrimrecSucc h P Q hP hQ).2.1
@@ -3717,17 +3717,17 @@ theorem algebraMapLtOne_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
     exact Valuation.map_add_lt _ hgr hc
 
 theorem ofLexIdentity_16 (x : Multiplicative (ℝ ×ₗ ℤ)) :
-    logLeNatAbs (x : Γ) = (ofLex (Multiplicative.toAdd x)).1 ∧
-      primrecSucc (x : Γ) = -(ofLex (Multiplicative.toAdd x)).2 := by
-  constructor <;> simp [logLeNatAbs, primrecSucc]
+    logSize (x : Γ) = (ofLex (Multiplicative.toAdd x)).1 ∧
+      ord (x : Γ) = -(ofLex (Multiplicative.toAdd x)).2 := by
+  constructor <;> simp [logSize, ord]
 
-theorem primrecSuccEqZero_158 : primrecSucc (0 : Γ) = 0 := by simp [primrecSucc]
+theorem primrecSuccEqZero_158 : ord (0 : Γ) = 0 := by simp [ord]
 
-theorem primrecSuccEqZero_126 : primrecSucc (1 : Γ) = 0 := by
+theorem primrecSuccEqZero_126 : ord (1 : Γ) = 0 := by
   rw [← WithZero.coe_one, (ofLexIdentity_16 1).2]
   simp
 
-theorem oneStrictBound_32 {γ : Γ} (hl : logLeNatAbs γ = 0) (ho : 0 < primrecSucc γ) : γ < 1 := by
+theorem oneStrictBound_32 {γ : Γ} (hl : logSize γ = 0) (ho : 0 < ord γ) : γ < 1 := by
   have hγ : γ ≠ 0 := by
     rintro rfl
     rw [primrecSuccEqZero_158] at ho
@@ -3855,7 +3855,7 @@ theorem isRootInProof_8 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
     (hs : u (s - algebraMap (PadicAlgCl p) F s0) < 1) {g : F} {n : ℕ}
     {A : ℕ → Polynomial (PadicAlgCl p)}
     (hsum : ∑ k ∈ Finset.range (n + 1), Polynomial.aeval s (A k) * g ^ k = 0)
-    (subgroupZMod_3 : primrecSucc (u g) ≠ 0) : (A 0 * A n).IsRoot s0 := by
+    (subgroupZMod_3 : ord (u g) ≠ 0) : (A 0 * A n).IsRoot s0 := by
   by_contra hr
   simp only [Polynomial.IsRoot.def, Polynomial.eval_mul, mul_eq_zero, not_or] at hr
   have h1 : u g ≠ 1 := fun h => subgroupZMod_3 (by rw [h]; exact primrecSuccEqZero_126)
@@ -3887,7 +3887,7 @@ theorem famSubalgebra {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pa
     {α : PadicAlgCl p} {v : Fin 3 → F} {etaleCoordinates_18 : ∀ j : Fin 3, EtaleCoordinates l D (v j / v (j + 1)) (α⁻¹ ^ 3)}
     {HdImpl : ∀ (j : Fin 3) (q : QuotientCarrier_2 p), EtaleCoordinates l D (v j / v (j + 1) - algebraMap (PadicAlgCl p) F (rep (p := p) q)) 0}
     (h : FamImpl α v etaleCoordinates_18 HdImpl) :
-    ∀ g : F, {i | ∃ a, subalgebraInProof (padicAlgCl_3 α i) a ∧ primrecSucc ((etaleCoordinates_17 etaleCoordinates_18 HdImpl i).u a g) ≠ 0}.Finite := by
+    ∀ g : F, {i | ∃ a, subalgebraInProof (padicAlgCl_3 α i) a ∧ ord ((etaleCoordinates_17 etaleCoordinates_18 HdImpl i).u a g) ≠ 0}.Finite := by
   intro g
   classical
   by_cases hg : g = 0
@@ -3912,7 +3912,7 @@ theorem famSubalgebra {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pa
   | none => exact ⟨(j, none), by simp, rfl⟩
   | some q =>
     change subalgebraInProof 0 a at ha
-    change primrecSucc ((HdImpl j q).u a g) ≠ 0 at subgroupZMod_3
+    change ord ((HdImpl j q).u a g) ≠ 0 at subgroupZMod_3
     obtain ⟨hplImpl, hordImpl⟩ := (HdImpl j q).place a ha
     have hs : (HdImpl j q).u a (v j / v (j + 1) - algebraMap (PadicAlgCl p) F (rep q + a)) < 1 := by
       have he : v j / v (j + 1) - algebraMap (PadicAlgCl p) F (rep q + a) =
@@ -3947,11 +3947,11 @@ theorem famSubalgebra {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pa
     show (j, some (cls (rep q + a))) = (j, some q)
     rw [hc]
 
-theorem oneIdentity_412 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) (ho : primrecSucc γ = 0) : γ = 1 := by
+theorem oneIdentity_412 {γ : Γ} (h0 : γ ≠ 0) (hl : logSize γ = 0) (ho : ord γ = 0) : γ = 1 := by
   induction γ using WithZero.recZeroCoe with
   | zero => exact absurd rfl h0
   | coe g =>
-    simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hl ho
+    simp only [logSize, ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hl ho
     have h2 : ofLex (Multiplicative.toAdd g) = (0, 0) := Prod.ext hl (by simpa using ho)
     have hg : g = 1 := by
       apply Multiplicative.toAdd.injective
@@ -3961,12 +3961,12 @@ theorem oneIdentity_412 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) (ho 
     rw [hg]
     rfl
 
-theorem primrecSuccEqZero_22 : primrecSucc (1 : Γ) = 0 := by
-  simp [primrecSucc]
+theorem primrecSuccEqZero_22 : ord (1 : Γ) = 0 := by
+  simp [ord]
   rfl
 
-theorem primrecSuccEqZero_135 : primrecSucc (0 : Γ) = 0 := by
-  simp [primrecSucc]
+theorem primrecSuccEqZero_135 : ord (0 : Γ) = 0 := by
+  simp [ord]
 
 theorem algebraMapEqOne_65 {K F : Type} [Field K] [Field F] [Algebra K F] {u : Valuation F Γ}
     (hu : PlaceImpl K u) {c : K} (hc : c ≠ 0) : u (algebraMap K F c) = 1 :=
@@ -4055,7 +4055,7 @@ theorem oneBound_348 {K F : Type} [Field K] [Field F] [Algebra K F] (u : Valuati
   exact lt_irrefl _ hsum
 
 theorem gDistinct_2 {F : Type} [Field F] {u : Valuation F Γ} {g : F}
-    (hg : primrecSucc (u g) ≠ 0) : g ≠ 0 ∧ u g ≠ 1 := by
+    (hg : ord (u g) ≠ 0) : g ≠ 0 ∧ u g ≠ 1 := by
   constructor
   · rintro rfl
     rw [map_zero, primrecSuccEqZero_135] at hg
@@ -4212,7 +4212,7 @@ theorem famPlace {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAl
     {α : PadicAlgCl p} {v : Fin 3 → F} {etaleCoordinates_18 : ∀ j : Fin 3, EtaleCoordinates l D (v j / v (j + 1)) (α⁻¹ ^ 3)}
     {HdImpl : ∀ (j : Fin 3) (q : QuotientCarrier_2 p), EtaleCoordinates l D (v j / v (j + 1) - algebraMap (PadicAlgCl p) F (rep (p := p) q)) 0}
     (h : FamImpl α v etaleCoordinates_18 HdImpl) :
-    ∀ u, PlaceImpl (PadicAlgCl p) u → (∃ g, primrecSucc (u g) ≠ 0) →
+    ∀ u, PlaceImpl (PadicAlgCl p) u → (∃ g, ord (u g) ≠ 0) →
       ∃ i a, subalgebraInProof (padicAlgCl_3 α i) a ∧ ∀ g, u g ≤ 1 ↔ (etaleCoordinates_17 etaleCoordinates_18 HdImpl i).u a g ≤ 1 := by
   intro u hu hnt
   obtain ⟨g0Impl, hg0⟩ := hnt
@@ -4428,14 +4428,14 @@ theorem padicAlgCl_6 : CardConditionCondition_36 := by
         matrixIdentity_579 := hW (j, none) true (by simp)
         padicAlgCl_15 := hW (j + 2, none) false (fun _ => hc0)
         padicAlgCl_16 := fun q => hW (j, some q) true (by simp) }
-  let S : Fin 3 → DualNumberInProof p (PadicAlgCl p) F D := fun j =>
-    { finsuppStrictBound := CyclicRatioAtlas.finsuppStrictBound (matrixSingle j)
+  let S : Fin 3 → DirectionalSystem p (PadicAlgCl p) F D := fun j =>
+    { baseValuation := CyclicRatioAtlas.finsuppStrictBound (matrixSingle j)
       δ0 := (HdImpl j (CyclicRatioAtlas.ackMembership p)).δ 0
       Dir := Option (Option (CyclicRatioAtlas.QuotientCarrier_2 p))
       w := matrixSingle j
       δ := CyclicRatioAtlas.quotientCarrier_6 (etaleCoordinates_18 j) (etaleCoordinates_18 (j + 2)) (HdImpl j)
       small := (CyclicRatioAtlas.quotientCarrierValuation (hAr j)).1
-      hPrimrecSuccEqZero := (CyclicRatioAtlas.quotientCarrierValuation (hAr j)).2.1
+      ord_baseValuation_eq_zero := (CyclicRatioAtlas.quotientCarrierValuation (hAr j)).2.1
       size := CyclicRatioAtlas.quotientCarrierValuation_3 (hAr j)
       const := (CyclicRatioAtlas.quotientCarrierValuation (hAr j)).2.2.2.2
       scale := (CyclicRatioAtlas.quotientCarrierValuation (hAr j)).2.2.1
@@ -4447,7 +4447,7 @@ theorem padicAlgCl_6 : CardConditionCondition_36 := by
       fin := (CyclicRatioAtlas.algebraMapLtOne_4 (hAr j)).1
       sum := (CyclicRatioAtlas.algebraMapLtOne_4 (hAr j)).2.1
       regular := (CyclicRatioAtlas.algebraMapLtOne_4 (hAr j)).2.2
-      subgroupEquivIdentity := (CyclicRatioAtlas.quotientCarrierValuation (hAr j)).2.2.2.1
+      base_isApproximateDerivation := (CyclicRatioAtlas.quotientCarrierValuation (hAr j)).2.2.2.1
       ap := by
         rintro (_ | _ | q)
         · exact (hAr j).matrixIdentity_579.2.1

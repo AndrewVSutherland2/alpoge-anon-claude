@@ -206,7 +206,7 @@ private lemma supportLeTotalDegree {τ : Type} [Fintype τ] {g : ℕ} (q : MvPol
         exact h
     _ = (g + 1) ^ Fintype.card τ := by simp [Finset.card_univ]
 
-private lemma bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀ k x, x ≤ G^[k] x
+private lemma bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) : ∀ k x, x ≤ G^[k] x
   | 0, _ => le_rfl
   | k + 1, x => by
     rw [Function.iterate_succ_apply']

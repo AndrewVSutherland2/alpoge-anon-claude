@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.ActAevalIff
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
 
 @[expose] public section
@@ -82,7 +82,7 @@ theorem cardCongrSubtypeEquiv {Γ' Γ Δ : Type} [Fintype Γ'] [Fintype Γ] [Fin
   congr 1
   exact Nat.card_congr (e.subtypeEquiv fun _ => Iff.rfl)
 
-theorem comapSubmodule_18 {σ Γ' Δ' : Type} [Fintype σ] [DecidableEq σ] [Fintype Γ'] [Fintype Δ'] [DecidableEq Γ'] {q q₁ : σ → ℕ}
+theorem comap_le_comap_of_act {σ Γ' Δ' : Type} [Fintype σ] [DecidableEq σ] [Fintype Γ'] [Fintype Δ'] [DecidableEq Γ'] {q q₁ : σ → ℕ}
     [∀ α, NeZero (q α)] [∀ α, NeZero (q₁ α)] {y : FamImpl w (∀ α, ZMod (q α))} {η : FamImpl w (∀ α, ZMod (q₁ α))}
     {δ S Λ e τ : ℝ} (h : Le zMod_2 y η δ) (hmodImpl : distLeAdd y S Λ e) {f : Γ' → ∀ α, ZMod (q α)} (hf : SubmoduleCondition_3 f)
     {g : Δ' → ∀ α, ZMod (q₁ α)} (hg : SubmoduleCondition_3 g) {act' zModSubmoduleCondition : Γ' → Δ' → Γ'}
@@ -90,10 +90,10 @@ theorem comapSubmodule_18 {σ Γ' Δ' : Type} [Fintype σ] [DecidableEq σ] [Fin
     (hcomm : ∀ a d, f (act' a d) = zMod_2 (f a) (g d)) (isSymmInProof_32 : 0 ≤ τ) (hτ₁ : τ ≤ 1)
     (hτ : ((Finset.univ.filter fun p : Γ' × Δ' => zModSubmoduleCondition p.1 p.2 ≠ act' p.1 p.2).card : ℝ) ≤
       τ * (Fintype.card Γ' * Fintype.card Δ')) :
-    Le zModSubmoduleCondition (FamilyOperations.comapSubmodule f hf y) (FamilyOperations.comapSubmodule g hg η) (δ + e + Λ * toFunToLex τ S) := by
+    Le zModSubmoduleCondition (FamilyOperations.comap f hf y) (FamilyOperations.comap g hg η) (δ + e + Λ * toFunToLex τ S) := by
   have h1 := actGt h hg
-  have h2 := ActHcommTheory.actComapSubmodule h1 hf h' hcomm
-  exact actInProof_9 h2 h'' isSymmInProof_32 hτ₁ (by convert hτ) (comapSubmodule_4 hf hmodImpl)
+  have h2 := ActHcommTheory.actComap h1 hf h' hcomm
+  exact actInProof_9 h2 h'' isSymmInProof_32 hτ₁ (by convert hτ) (distLeAdd_comap hf hmodImpl)
 
 section ZModCarrier
 
@@ -161,11 +161,11 @@ theorem zModGt_89 {y : FamImpl w (∀ α, ZMod (q α))} {η : FamImpl w (∀ α,
       rw [zModEqAdd_21 _ _ (hno α).2, zModEqAdd_21 _ _ (hno α).1]
       push_cast
       ring)
-  have hc := comapSubmodule_18 h hmodImpl (zModGt_91 (q := q) (q' := q')) (zModGt_91 (q := q₁) (q' := q₁')) hb' hbImpl hcomm
+  have hc := comap_le_comap_of_act h hmodImpl (zModGt_91 (q := q) (q' := q')) (zModGt_91 (q := q₁) (q' := q₁')) hb' hbImpl hcomm
     isSymmInProof_32 hτ₁ hsub
-  rw [show famZMod_5 1 q' y = distDistBound 1 Prod.snd (FamilyOperations.comapSubmodule _ (zModGt_91 (q := q) (q' := q')) y) from
+  rw [show famZMod_5 1 q' y = distDistBound 1 Prod.snd (FamilyOperations.comap _ (zModGt_91 (q := q) (q' := q')) y) from
       yIdentity_10 fun _ => rfl,
-    show famZMod_5 1 q₁' η = distDistBound 1 Prod.snd (FamilyOperations.comapSubmodule _ (zModGt_91 (q := q₁) (q' := q₁')) η) from
+    show famZMod_5 1 q₁' η = distDistBound 1 Prod.snd (FamilyOperations.comap _ (zModGt_91 (q := q₁) (q' := q₁')) η) from
       yIdentity_10 fun _ => rfl]
   exact actInProof_17 hc 1 Prod.snd Prod.snd (fun e a => zMod_2 a e) (fun e => (bijectiveGt_3 e).1) fun _ _ => rfl
 
@@ -215,11 +215,11 @@ theorem zModGt_87 (θ : ℝ≥0) {y : FamImpl w (∀ α, ZMod (q α))} {η : Fam
       rw [zModEqAdd_21 _ _ (hno α).2, zModEqAdd_21 _ _ (hno α).1]
       push_cast
       ring)
-  have hc := comapSubmodule_18 h hmodImpl (zModGt_104 (q := q) (q' := q')) (zModGt_104 (q := q₁) (q' := q₁')) hb' hbImpl hcomm
+  have hc := comap_le_comap_of_act h hmodImpl (zModGt_104 (q := q) (q' := q')) (zModGt_104 (q := q₁) (q' := q₁')) hb' hbImpl hcomm
     isSymmInProof_32 hτ₁ hsub
-  rw [show famZMod_7 θ q' y = distDistBound θ Prod.snd (FamilyOperations.comapSubmodule _ (zModGt_104 (q := q) (q' := q')) y) from
+  rw [show famZMod_7 θ q' y = distDistBound θ Prod.snd (FamilyOperations.comap _ (zModGt_104 (q := q) (q' := q')) y) from
       yIdentity_10 fun _ => rfl,
-    show famZMod_7 θ q₁' η = distDistBound θ Prod.snd (FamilyOperations.comapSubmodule _ (zModGt_104 (q := q₁) (q' := q₁')) η) from
+    show famZMod_7 θ q₁' η = distDistBound θ Prod.snd (FamilyOperations.comap _ (zModGt_104 (q := q₁) (q' := q₁')) η) from
       yIdentity_10 fun _ => rfl]
   have hb : ∀ {Q Q₁ : σ → ℕ} (e : ∀ α, ZMod (Q₁ α)), Function.Injective fun a : (∀ α, ZMod (Q α)) => zMod_2 a e :=
     fun e => (bijectiveGt_3 e).1

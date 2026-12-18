@@ -98,10 +98,10 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 def famInProof_7 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q : Fin (m + 1) → ℕ} [∀ i, NeZero (Q i)] {a : ℕ → ℝ → ℝ≥0}
     (J : ∀ i, w.AtTopMeasureCondition sc (Q i) a) : SpecAlgebraicClosureCarrier → FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q)
-  | some b => FamilyOperations.comapSubmodule (existsEquivPerm b) (cardOfBijectiveCardCongrGt (bijectiveInProof b))
-      (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)
-  | none => FamilyOperations.comapSubmodule matrixZMod_12 (cardOfBijectiveCardCongrGt bijectiveMatrixZMod)
-      (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (J (Fin.rev α.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+  | some b => FamilyOperations.comap (existsEquivPerm b) (cardOfBijectiveCardCongrGt (bijectiveInProof b))
+      (FamImpl.pi fun α : matrixInProof_2 κ m => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+  | none => FamilyOperations.comap matrixZMod_12 (cardOfBijectiveCardCongrGt bijectiveMatrixZMod)
+      (FamImpl.pi fun α : matrixInProof_2 κ m => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (J (Fin.rev α.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl)
 
 def zMod_19 {κ m N : ℕ} {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {Q : Fin (m + 1) → ℕ} (c : ℤ) (B : AffineHeightSubfieldCondition (κ := κ) Q)
     (x : CoeffEvalCondition 𝓔 N) : AffineHeightSubfieldCondition (κ := κ) Q :=
@@ -132,9 +132,9 @@ theorem zModToFun {κ m N : ℕ} [NeZero N] {𝓔 : Finset (matrixInProof_2 κ m
 def arithmeticSearchHeights {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) {Q : Fin (m + 1) → ℕ} [∀ i, NeZero (Q i)]
     (J : ∀ α : matrixInProof_2 κ m, FamImpl w (ZMod (Q α.2))) : FamImpl w (CoeffEvalCondition 𝓔 N) :=
   FamImpl.proj (FamilyOperations.distDistBound 1 Prod.fst
-    (FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun (FamImpl.productSubmodules J)))
+    (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun (FamImpl.pi J)))
 
-structure PairFilterLogUpdateCommData (C c : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (ε Θ : ℝ) (r κ m N : ℕ) (ϖ : ℝ≥0) (i₀ kl hMap : ℕ) :
+structure PairFilterLogUpdateCommData (C c : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (ε Θ : ℝ) (r κ m N : ℕ) (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ) :
     Prop where
   ε_pos : 0 < ε
   cardDepLe : ε ≤ 1 / 10
@@ -151,9 +151,9 @@ structure PairFilterLogUpdateCommData (C c : ℕ) (sc : UltrafilterTendstoAtTopR
   sizeLePow_2 : (C : ℝ) ≤ Θ
   hPowBound_7 : Θ ^ c ≤ sc.T
   nBound_2 : kl ≤ i₀
-  hAddBound_4 : i₀ + hMap ≤ g.K
+  hAddBound_4 : i₀ + argumentInProof_413 ≤ g.K
   hExpIdentity : (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η))
-  hLogIdentity : hMap = ⌈Real.log 2 / g.η⌉₊
+  hLogIdentity : argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊
   finCasesEq : kl = ⌈Real.log ε⁻¹ / g.η⌉₊
   posCardLe : ((C : ℝ) / ε) ^ r * sc.T ^ c ≤ N
   hLogBound_19 : Real.log N ≤ Θ

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.EvalDistinctElim
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.StepGeneratedClosure
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.Bound
 
 @[expose] public section
@@ -106,12 +106,12 @@ theorem SubSupportMonomialCondition.primesENNRealLeX {S : A.M.Sub (ι ⊕ κ)} (
   rw [elimEqAdd_2]
   linarith [hs.resolve_left h0, hs'.resolve_left h1]
 
-theorem SubSupportMonomialCondition.evalDistinctElim {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι}
+theorem SubSupportMonomialCondition.of_rationalImage {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι}
     {β : ℝ} (hab : ∀ k i, g k i ≠ 0 → Real.log |(g k i : ℝ)| ≤ α - β)
     (h : A.SubSupportMonomialCondition (rationalImage g S) β s) :
     A.SubSupportMonomialCondition S α (s + (A.globalImageDefectENNReal g S).toReal - logRowSupportCost g) := by
   obtain ⟨n, U, a, X, y, hU, hc, hs⟩ := h
-  obtain ⟨X', y', hX, hy, hc'⟩ := SubNilIsEmptyNilCases.evalDistinctElim (a := fun _ => α) (b := fun _ => β) hg hab hc
+  obtain ⟨X', y', hX, hy, hc'⟩ := SubNilIsEmptyNilCases.of_rationalImage (a := fun _ => α) (b := fun _ => β) hg hab hc
   refine equivFinHc (U := Sum.elim (fun _ : κ => ⊥) U) (a := Sum.elim (fun _ => β) a)
     (Sum.forall.2 ⟨fun _ => A.subMembership_3, hU⟩) (hc'.reindexImpl (Equiv.sumAssoc ι κ (Fin n))
       (by rw [AnalyticOnNhdBallMapsToKroneckerData.equivIdentity_6, AnalyticOnNhdBallMapsToKroneckerData.elimIdentity_5, AnalyticOnNhdBallMapsToKroneckerData.subEqBot_6]) (by simp))

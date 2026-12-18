@@ -12,11 +12,11 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.ResDistTriangleTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem monoDistTriangle {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {y : w.W.M.F} {x x' : ∀ P : Nat.Primes, (w.A.res P).M.F}
+theorem monoDistTriangle {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {y : w.W.M.F} {x x' : ∀ P : Nat.Primes, (w.A.res P).M.F}
     {e δ η ε : ℝ} (hc : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (hx : ∀ P ∈ ω.S, dist (x P) (x' P) ≤ η) (hη : 0 ≤ η)
     (hle : δ + η ≤ ε) : PrimeAlgebraicNumbersPadicAlgClMul w ω y x' e ε := by
   obtain ⟨g, hg0, hgeImpl, hm⟩ := hc

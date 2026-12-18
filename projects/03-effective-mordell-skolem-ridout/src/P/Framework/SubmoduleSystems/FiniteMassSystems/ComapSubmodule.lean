@@ -132,7 +132,7 @@ theorem arithmeticActionIdentity_57 (t : Matrix κ ι K) (A : M.Sub ι) :
   rw [matrixIdentity_234, subIdentity_30] at h
   exact (SubmoduleSystemBasisSubmoduleRetData.toAffinePoint _ _).hcEq_2 h
 
-theorem comapSubmoduleEqComap_2 (t : Matrix κ ι K) (B : M.Sub κ) :
+theorem comapEqComap_2 (t : Matrix κ ι K) (B : M.Sub κ) :
     toAffinePoint K' (B.comap t).1 = (toAffinePoint K' B.1).comap (arithmeticAction _ (t.map (algebraMap K K'))) := by
   refine Submodule.ext fun y => forall_congr' fun l => iff_of_eq (congrArg (· ∈ B.1) (funext fun k => ?_))
   simp [arithmeticActionEqSum]

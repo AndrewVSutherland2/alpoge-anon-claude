@@ -12,7 +12,7 @@ theorem powerSeriesMulPos (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVe
     {V} (t : D.valuationPrimes V D.y₀) (s : D.submoduleSubmodule V D.y₀ = D.X) (h : diagonalFMembership e π) (coeffIffRange : ∀ v, π *ᵥ v ∈ V) {n : Fin D.n → ℕ} {c : ∀ i, Fin (n i) → ℚ}
     {g : ∀ i, Fin (n i) → FlipCondition D.n ℚ} {γ : ∀ i, Fin (n i) → memPts D.n} (hg : ∀ i, ∑ j, c i j • g i j = ad D.L ℚ (π *ᵥ Pi.single i 1))
     (gcdInProof_2 : ∀ i j, γ i j ∈ D.subMembership 3) (gcdInProof_3 : ∀ i j, algebraMapIffMul (γ i j) - 1 = g i j) {N₀ : ℕ} (inlInr_2 : 0 < N₀) {C : ∀ i, Fin (n i) → FlipCondition D.n ℤ}
-    (hC : ∀ i j, isAlgebraicIff ℚ (C i j) = (N₀ * c i j) • (isKillingDistinct D.L ℚ)⁻¹) : SubgroupSubMembershipCondition_2 D e N₀ := by
+    (hC : ∀ i j, isAlgebraicIff ℚ (C i j) = (N₀ * c i j) • (killingMatrix D.L ℚ)⁻¹) : SubgroupSubMembershipCondition_2 D e N₀ := by
   intro M ν M0 M3Impl T H
   have powerSeries := mul_pos inlInr_2 M0
   have SpanBoundArithmeticActionCondition : 3 ∣ N₀ * M := dvd_mul_of_dvd_right M3Impl _
@@ -89,7 +89,7 @@ theorem powerSeriesMulPos (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVe
     exact (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ N).1 ((a3.trans a2).trans (map_intCast _ _)).symm
   · have := congrArg det (MvPolynomialIsHomogeneousCondition.isKillingDistinct w1Impl.2 (mul_nonsing_inv _ w1Impl.1))
     rw [det_mul, det_mul, det_transpose, mul_right_comm, ← padicAlgCl_2.map_det, ← map_mul,
-      show isKillingDistinct D.L continuousOnFinsetSum = (algebraMap ℚ continuousOnFinsetSum).mapMatrix (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ continuousOnFinsetSum) _).symm,
+      show killingMatrix D.L continuousOnFinsetSum = (algebraMap ℚ continuousOnFinsetSum).mapMatrix (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ continuousOnFinsetSum) _).symm,
       ← RingHom.map_det] at this
     obtain ⟨m, a1, a2⟩ := (f1.and (j0Impl (y := 1) ((((detNeZero D.mem).isUnit.map (algebraMap ℚ continuousOnFinsetSum)).mul_right_cancel
       (this.trans (one_mul _).symm)).trans (map_one padicAlgCl_2).symm) a)).exists

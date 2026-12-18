@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.CoversAndRothBounds
 
 open NumberField Height Module Polynomial
 
-theorem maxHdisc : RothUniformConditionCondition_4 := by
+theorem maxHdisc : MonicRootDiffBoundOfMinDiscr := by
   intro hS hD d ε hε
   obtain ⟨B, hB⟩ := hD d ε hε
   refine ⟨max B 0, fun f hm hdegImpl hdisc α hα β hβ => ?_⟩

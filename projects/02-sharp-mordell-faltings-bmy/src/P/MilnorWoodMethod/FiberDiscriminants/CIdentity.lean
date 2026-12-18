@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem cIdentity_19 {R : Type} [CommRing R] {k : ℕ} {φ f : R⸨X⸩} (hφ : CoeffCondition_2 k φ) (hf : CoeffCondition_2 (k + 1) f) :
     ∃ e : CardZModCondition k → R, ∀ (ρ : R →+* ℂ) (A : Subalgebra ℂ ℂ⸨X⸩) (φ' f' : A) (c : CardZModCondition k → ℂ), φ'.1 = φ.map ρ →

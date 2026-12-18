@@ -22,7 +22,7 @@ theorem zModGtAdd : ∃ C : ℝ, 1 ≤ C ∧ ∀ (r κ : ℕ), 1 ≤ κ →
         ∑ v, coeffGt v * ∑ i : Fin r,
             ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (r + 1) → ZMod N) =>
               fun (k : Fin κ) (l : Fin ((i : ℕ) + 1)) =>
-                toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
+                toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
           r * ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (r + 1) → ZMod N) => ω) +
             κ * (subringInProof_13 r : ℝ) * gam + r * (Real.log (4 * (((r + 1) * κ : ℕ) : ℝ)) + 4) := by
   obtain ⟨C0, hC0Impl, hQ⟩ := matrixBound_226
@@ -109,22 +109,22 @@ theorem zModGtAdd : ∃ C : ℝ, 1 ≤ C ∧ ∀ (r κ : ℕ), 1 ≤ κ →
   have hR0Impl : R ≠ 0 := hIdealEqPosOfNeZero.ne'
   have realInProof_33 : 0 < (N : ℝ) * R := mul_pos (by linarith) hIdealEqPosOfNeZero
   have h1 := SpaceMvPolynomialIsCoveringMapOnData.coeffGtLeIntermediateField (Ω := E × (Fin κ → Fin (r + 1) → ZMod N)) (κ := κ)
-    (fun ω => artinLSeriesFilter (N := N) ω.1.1 ω.2) realInProof_33
+    (fun ω => residueEncoding (N := N) ω.1.1 ω.2) realInProof_33
   beta_reduce at h1
   refine h1.trans ?_
   have hper : ∀ ω : E × (Fin κ → Fin (r + 1) → ZMod N),
-      SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (artinLSeriesFilter (N := N) ω.1.1 ω.2 k l : ℝ)) / (2 * ((N : ℝ) * R) ^ 2) ≤
+      SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (residueEncoding (N := N) ω.1.1 ω.2 k l : ℝ)) / (2 * ((N : ℝ) * R) ^ 2) ≤
         SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (ω.1.1 k l : ℝ)) / (2 * R ^ 2) + 1 / 4 := by
     intro ω
     set y : Fin κ → Fin (r + 1) → ℝ := fun k l => (ω.1.1 k l : ℝ) with hy
     set u : Fin κ → Fin (r + 1) → ℝ := fun k l => ((ω.2 k l).val : ℝ) / N with hu
-    have hT : (fun k l => (artinLSeriesFilter (N := N) ω.1.1 ω.2 k l : ℝ)) = (N : ℝ) • (y + u) := by
+    have hT : (fun k l => (residueEncoding (N := N) ω.1.1 ω.2 k l : ℝ)) = (N : ℝ) • (y + u) := by
       funext k l
       have e : (N : ℝ) * (((ω.2 k l).val : ℝ) / N) = (ω.2 k l).val := by field_simp
-      simp only [artinLSeriesFilter, hy, hu, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+      simp only [residueEncoding, hy, hu, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
       push_cast
       rw [mul_add, e]
-    have hLogLePow_11 : SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (artinLSeriesFilter (N := N) ω.1.1 ω.2 k l : ℝ)) =
+    have hLogLePow_11 : SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (residueEncoding (N := N) ω.1.1 ω.2 k l : ℝ)) =
         (N : ℝ) ^ 2 * SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (y + u) := by
       rw [hT, SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldIdentity_24]
     obtain ⟨X, hX2, hXe⟩ := SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldIdentity_31 r κ y u
@@ -179,7 +179,7 @@ theorem zModGtAdd : ∃ C : ℝ, 1 ≤ C ∧ ∀ (r κ : ℕ), 1 ≤ κ →
   have hcardB : (0 : ℝ) < Fintype.card (Fin κ → Fin (r + 1) → ZMod N) := by
     exact_mod_cast Fintype.card_pos
   have hZMod_7 : (∑ ω : E × (Fin κ → Fin (r + 1) → ZMod N),
-      SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (artinLSeriesFilter (N := N) ω.1.1 ω.2 k l : ℝ)) / (2 * ((N : ℝ) * R) ^ 2)) /
+      SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (residueEncoding (N := N) ω.1.1 ω.2 k l : ℝ)) / (2 * ((N : ℝ) * R) ^ 2)) /
         (Fintype.card (E × (Fin κ → Fin (r + 1) → ZMod N)) : ℝ) ≤
       (∑ y ∈ E, SpaceMvPolynomialIsCoveringMapOnData.intermediateFieldInProof_8 r κ (fun k l => (y k l : ℝ)) / (2 * R ^ 2)) / E.card + 1 / 4 := by
     have hsum := Finset.sum_le_sum fun ω (_ : ω ∈ Finset.univ) => hper ω

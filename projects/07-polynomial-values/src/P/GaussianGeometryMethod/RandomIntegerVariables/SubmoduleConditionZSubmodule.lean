@@ -14,7 +14,7 @@ def SubmoduleSizedCondition_3 : Prop := ∀ {σ : Type} [Fintype σ] (Z : σ →
   LocMeasureCondition Z z π → ∀ α, SizedImpl (Z α) (z α) π
 
 def SubmoduleSubgroupEquivCondition_9 : Prop := ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_16) (z : σ → ℝ) (π : ℝ),
-  LocMeasureCondition Z z π → ∀ g : subgroupEquiv, LocMeasureCondition (submoduleInProof_21 g Z) z π
+  LocMeasureCondition Z z π → ∀ g : mixedRenamingGroup, LocMeasureCondition (submoduleInProof_21 g Z) z π
 
 def SubmoduleLocCondition_6 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_16) (z : σ → ℝ) (π π' : ℝ),
   LocMeasureCondition Z z π → (∀ α, Loc (Z' α)) → subalgebraMvPolynomial Z Z' π' → LocMeasureCondition Z' z (π + π')
@@ -44,14 +44,14 @@ def SubmoduleDisjointCondition_4 : Prop := ∀ {σ τ : Type} [Fintype σ] [Fint
   (∀ α, DependsOn (Z' α) (K : Set MixedAlphabetIndex)) → castGtNeSec Z = castGtNeSec Z' → castGtNeSec (Sum.elim Z V) = castGtNeSec (Sum.elim Z' V')
 
 def SubmoduleDependsOnCondition_4 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_16) (I : Finset MixedAlphabetIndex) (π : ℝ),
-  (∀ α, DependsOn (Z α) (I : Set MixedAlphabetIndex)) → (∀ α, DependsOn (Z' α) (I : Set MixedAlphabetIndex)) → fderivEqAdd (castGtNeSec Z) (castGtNeSec Z') ≤ π →
-  ∃ g : subgroupEquiv, Renaming g.1 I ∧ subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' π
+  (∀ α, DependsOn (Z α) (I : Set MixedAlphabetIndex)) → (∀ α, DependsOn (Z' α) (I : Set MixedAlphabetIndex)) → tvDist (castGtNeSec Z) (castGtNeSec Z') ≤ π →
+  ∃ g : mixedRenamingGroup, Renaming g.1 I ∧ subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' π
 
 def SubmoduleLocCondition_5 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_16) (π : ℝ),
-  (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) → fderivEqAdd (castGtNeSec Z) (castGtNeSec Z') ≤ π → ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' π
+  (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) → tvDist (castGtNeSec Z) (castGtNeSec Z') ≤ π → ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' π
 
 def SubmoduleSizedCondition : Prop := ∀ (X : submoduleInProof_16) (x π : ℝ), SizedImpl X x π → 0 ≤ x →
-  ∃ g : subgroupEquiv, eventProbability (fun ω => moveVar g (ResidueGeometry.submoduleInProof_60 x 0) ω ≠ X ω) ≤ π
+  ∃ g : mixedRenamingGroup, eventProbability (fun ω => moveVar g (ResidueGeometry.submoduleInProof_60 x 0) ω ≠ X ω) ≤ π
 
 def SubmoduleExpCondition : Prop := ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_16) (z : σ → ℝ) (π : ℝ), LocMeasureCondition Z z π →
   ∀ Q : σ → ℕ, (∀ α, 1 ≤ Q α) → MeasureSubgroupEquivCondition Z Q (π + ∑ α, if Q α = 1 then 0 else 2 * (Q α : ℝ) / Real.exp (z α))
@@ -67,7 +67,7 @@ def NeZeroSubmoduleCondition_4 : Prop := ∀ {σ : Type} [Fintype σ] [Decidable
   (p π : ℝ), ZModCondition q Z E p → subalgebraMvPolynomial Z Z' π → ZModCondition q Z' E (p + π)
 
 def NeZeroSubmoduleCondition_7 : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (q : ℕ) [NeZero q] (Z : σ → submoduleInProof_16) (E : σ → MixedSampleSpace → ZMod q) (p : ℝ),
-  ZModCondition q Z E p → (∀ α, Loc (Z α)) → ∀ g : subgroupEquiv, ZModCondition q (submoduleInProof_21 g Z) (fun α => moveVar g (E α)) p
+  ZModCondition q Z E p → (∀ α, Loc (Z α)) → ∀ g : mixedRenamingGroup, ZModCondition q (submoduleInProof_21 g Z) (fun α => moveVar g (E α)) p
 
 def NeZeroSubmoduleCondition_8 : Prop := ∀ {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ] (q : ℕ) [NeZero q]
   (Z : σ → submoduleInProof_16) (E : σ → MixedSampleSpace → ZMod q) (p : ℝ) (Y : τ → submoduleInProof_16) (Φ : (σ → ZMod q) →+ (τ → ZMod q)),
@@ -96,10 +96,10 @@ def NeZeroSubmoduleCondition_2 : Prop := ∀ {σ : Type} [Fintype σ] [Decidable
 def NeZeroSubmoduleCondition_11 : Prop := ∀ {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ] (q : ℕ) [NeZero q]
   (Z : σ → submoduleInProof_16) (E : σ → MixedSampleSpace → ZMod q) (p : ℝ), ZModCondition q Z E p → ∀ e : τ ↪ σ, ZModCondition q (Z ∘ e) (E ∘ e) p
 
-def SubmoduleSubgroupEquivCondition_8 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_16) (π : ℝ) (g : subgroupEquiv),
+def SubmoduleSubgroupEquivCondition_8 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_16) (π : ℝ) (g : mixedRenamingGroup),
   (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) → subalgebraMvPolynomial Z Z' π → subalgebraMvPolynomial (submoduleInProof_21 g Z) (submoduleInProof_21 g Z') π
 
-def SubgroupEquivSubmoduleCondition_2 : Prop := ∀ {σ : Type} (g g' : subgroupEquiv) (Z : σ → submoduleInProof_16), submoduleInProof_21 (g * g') Z = submoduleInProof_21 g (submoduleInProof_21 g' Z)
+def SubgroupEquivSubmoduleCondition_2 : Prop := ∀ {σ : Type} (g g' : mixedRenamingGroup) (Z : σ → submoduleInProof_16), submoduleInProof_21 (g * g') Z = submoduleInProof_21 g (submoduleInProof_21 g' Z)
 
 def SubmoduleCondition_55 : Prop := ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_16) (z : σ → ℝ) (π π' : ℝ), LocMeasureCondition Z z π → π ≤ π' → LocMeasureCondition Z z π'
 
@@ -107,7 +107,7 @@ def SubmoduleExpCondition_3 : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq 
   ∀ (α γ : σ), α ≠ γ → ∀ χ : ℤ, LocMeasureCondition (submoduleInProof_42 Z α γ 1 χ) z (π + 2 * |(χ : ℝ)| * Real.exp (z γ - z α))
 
 def SubmoduleSubgroupEquivCondition_5 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_16) (z : σ → ℝ) (π π' : ℝ),
-  LocMeasureCondition Z z π → LocMeasureCondition Z' z π' → ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' (π + π')
+  LocMeasureCondition Z z π → LocMeasureCondition Z' z π' → ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' (π + π')
 
 def SubmoduleConditionZSubmodule : Prop :=
   SubmoduleCondition_46 ∧ SubmoduleSizedCondition_3 ∧ SubmoduleSubgroupEquivCondition_9 ∧ SubmoduleLocCondition_6 ∧ SubmoduleCondition_30 ∧ SubmoduleSizedCondition_2 ∧ SubmoduleDependsOnCondition_2 ∧ SubmoduleDisjointCondition ∧ SubmoduleDisjointCondition_2 ∧ SubmoduleSubgroupEquivCondition_8 ∧ SubgroupEquivSubmoduleCondition_2 ∧

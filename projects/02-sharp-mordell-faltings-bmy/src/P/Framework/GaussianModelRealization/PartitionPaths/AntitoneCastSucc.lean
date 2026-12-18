@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.GaussianModels.GramRead
-public import P.Framework.GaussianModelRealization.PartitionPaths.UniformDyadicSamples
+public import P.Framework.GaussianModelRealization.PartitionPaths.SymbolAssignment
 import P.Framework.GaussianModelRealization.PartitionPaths.ElimInr
 
 @[expose] public section
@@ -17,9 +17,9 @@ theorem elimInrEqZero_2 (I : Finset BinaryIndex) : partitionEntropy I (⊤ : Sam
   simp
 
 open Classical in
-private theorem densStrictBound (Y : SamplePartition BinaryIndex) (a : MatrixAckData I) :
-    (0 : ℝ) < dens (univ.filter fun b : MatrixAckData I => Y (extendByZero I a) (extendByZero I b)) := by
-  have : (univ.filter fun b : MatrixAckData I => Y (extendByZero I a) (extendByZero I b)).Nonempty := ⟨a, by simp⟩
+private theorem densStrictBound (Y : SamplePartition BinaryIndex) (a : SymbolAssignment I) :
+    (0 : ℝ) < dens (univ.filter fun b : SymbolAssignment I => Y (extendByZero I a) (extendByZero I b)) := by
+  have : (univ.filter fun b : SymbolAssignment I => Y (extendByZero I a) (extendByZero I b)).Nonempty := ⟨a, by simp⟩
   exact_mod_cast this.dens_pos
 
 private theorem valuationBoundGt (ω : SampleSpace BinaryIndex) : coordinatePartition I ω (extendByZero I fun n => ω n) :=
@@ -27,8 +27,8 @@ private theorem valuationBoundGt (ω : SampleSpace BinaryIndex) : coordinatePart
 
 theorem univFilterLt {Y Y' : SamplePartition BinaryIndex} (hY : Y.IsSupportedOn I) (h : Y < Y') : partitionEntropy I Y' < partitionEntropy I Y := by
   classical
-  have hsub : ∀ a : MatrixAckData I, (univ.filter fun b : MatrixAckData I => Y (extendByZero I a) (extendByZero I b)) ⊆
-      univ.filter fun b : MatrixAckData I => Y' (extendByZero I a) (extendByZero I b) := fun a b hb => by
+  have hsub : ∀ a : SymbolAssignment I, (univ.filter fun b : SymbolAssignment I => Y (extendByZero I a) (extendByZero I b)) ⊆
+      univ.filter fun b : SymbolAssignment I => Y' (extendByZero I a) (extendByZero I b) := fun a b hb => by
     simp only [mem_filter, mem_univ, true_and] at hb ⊢
     exact h.le hb
   obtain ⟨ω, ω', h', hn⟩ : ∃ ω ω', Y' ω ω' ∧ ¬Y ω ω' := by
@@ -41,8 +41,8 @@ theorem univFilterLt {Y Y' : SamplePartition BinaryIndex} (hY : Y.IsSupportedOn 
   · refine neg_le_neg (Real.log_le_log (densStrictBound Y a) ?_)
     exact_mod_cast dens_le_dens (hsub a)
   · refine neg_lt_neg (Real.log_lt_log (densStrictBound Y _) ?_)
-    have : (univ.filter fun b : MatrixAckData I => Y (extendByZero I fun n => ω n) (extendByZero I b)) ⊂
-        univ.filter fun b : MatrixAckData I => Y' (extendByZero I fun n => ω n) (extendByZero I b) := by
+    have : (univ.filter fun b : SymbolAssignment I => Y (extendByZero I fun n => ω n) (extendByZero I b)) ⊂
+        univ.filter fun b : SymbolAssignment I => Y' (extendByZero I fun n => ω n) (extendByZero I b) := by
       refine (ssubset_iff_of_subset (hsub _)).2 ⟨fun n => ω' n, ?_, ?_⟩
       · simp only [mem_filter, mem_univ, true_and]
         exact Y'.trans (Y'.symm (hY' (valuationBoundGt ω))) (Y'.trans h' (hY' (valuationBoundGt ω')))
@@ -182,7 +182,7 @@ theorem PrimesPminLogPminData.valuationBound_16 (h : c.PrimesPminLogPminData x �
   exact this
 
 open Classical in
-theorem PrimesPminLogPminData.univStrictBound (h : c.PrimesPminLogPminData x ξ) : RenamingCondition_2 x ((univ.image ξ).filter (0 < ·)) := by
+theorem PrimesPminLogPminData.univStrictBound (h : c.PrimesPminLogPminData x ξ) : JumpsWithin x ((univ.image ξ).filter (0 < ·)) := by
   refine ⟨fun e he => (mem_filter.1 he).2, fun s t hs hst hE => ?_⟩
   obtain ⟨m, hm, hi⟩ := h.eq s hs
   obtain ⟨m', hm', hi'⟩ := h.eq t (hs.trans_le hst)
@@ -198,7 +198,7 @@ theorem PrimesPminLogPminData.univStrictBound (h : c.PrimesPminLogPminData x ξ)
     · rfl
   rw [hm, hm', hmm]
 
-theorem PrimesPminLogPminData.eMembership_2 (h : c.PrimesPminLogPminData x ξ) {E : Finset ℝ} (hE : RenamingCondition_2 x E) {i : Fin c.q} (hi : 0 < ξ i) :
+theorem PrimesPminLogPminData.eMembership_2 (h : c.PrimesPminLogPminData x ξ) {E : Finset ℝ} (hE : JumpsWithin x E) {i : Fin c.q} (hi : 0 < ξ i) :
     ξ i ∈ E := by
   by_contra hn
   have logHeightLeFinrank : ∀ᶠ t in 𝓝[>] ξ i, ∀ e ∈ E, e < ξ i ∨ t ≤ e := (eventually_all_finset E).2 fun e he => by

@@ -98,7 +98,7 @@ theorem overSpec {A₀ A : Type} [CommRing A₀] [CommRing A] [IsDomain A] [IsIn
 
 open MvPolynomial (pderiv) in
 theorem isIntegralAdjoin_5 : SubringConditionCoeffCondition := fun _ _ uniformPoints_14 e => ⟨0, fun R _ _ V x δ 𝔇 d h Δ ν m φ κ ⟨rk, R₀, x0, bMemV, cjImpl⟩ hφ =>
-  isDedekindDomainNeIsIntegral h subringInProof_41 fun Ω F F₀ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e₁ e₀ => by
+  of_algebraTower h subringInProof_41 fun Ω F F₀ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e₁ e₀ => by
   obtain ⟨E, _, _, le, mem⟩ := overSpec (aMemRange_2 (σ := Fin (e + 1)) subringInProof_41 cMemSubring) Ω F F₀ (Δ := Δ) (ν := ν) ⟨R₀.toSubsemiring, fun p =>
     (Algebra.adjoin_le_iff.2 (Set.range_subset_iff.2 x0)) ((Algebra.adjoin_range_eq_range_aeval ℂ x).ge ⟨p, (RingHom.congr_fun e₁ p).symm⟩)⟩
     φ (fun b _ => by simpa only [aeval_def, e₁] using pNeNatDegree_6 (T := ⊤) rk (b := b) trivial)

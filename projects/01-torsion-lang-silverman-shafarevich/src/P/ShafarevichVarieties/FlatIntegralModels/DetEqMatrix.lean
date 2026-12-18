@@ -58,12 +58,12 @@ theorem differentialEqAevalAeval (δ : Derivation k L L) {B : Subalgebra k L} (�
 
 theorem mvPolynomialIffMatrix (δ : Derivation k L L) {B : Subalgebra k L} (φ : A →+* L) {x : σ → L} (h0 : ∀ c, φ c ∈ B) (hφ : ∀ c, δ (φ c) ∈ B) (hx : ∀ j, x j ∈ B)
     {c : ℕ} (F : Fin c → MvPolynomial σ A) (κ : Fin c → σ) (hF : ∀ i, eval₂ φ x (F i) = 0) {μ : L}
-    (e : μ = eval₂ φ x (Matrix.of fun i j => pderiv (κ j) (F i)).det) (valueNeZero_2 : μ ≠ 0) (hμ : μ⁻¹ ∈ B) (off : ∀ j, j ∉ range κ → δ (x j) ∈ B) :
+    (e : μ = eval₂ φ x (Matrix.of fun i j => pderiv (κ j) (F i)).det) (argumentInProof_443 : μ ≠ 0) (hμ : μ⁻¹ ∈ B) (off : ∀ j, j ∉ range κ → δ (x j) ∈ B) :
     (∀ j, δ (x j) ∈ B) ∧ δ μ⁻¹ ∈ B := by
   have ev : ∀ f, eval₂ φ x f ∈ B := fun f => eval₂_mem (fun _ _ => h0 _) hx
   obtain ⟨Q, hQ⟩ : ∃ Q, Q = Matrix.of fun i j => pderiv (κ j) (F i) := ⟨_, rfl⟩
   rw [← hQ] at e
-  have inj : Function.Injective κ := fun i j u => by_contra fun n => valueNeZero_2 (by
+  have inj : Function.Injective κ := fun i j u => by_contra fun n => argumentInProof_443 (by
     rw [e, Matrix.det_zero_of_column_eq n fun r => by simp [hQ, u], eval₂_zero])
   have row : ∀ i, ∑ j, eval₂ φ x (Q i j) * δ (x (κ j)) ∈ B := fun i => by
     have u := differentialEqAevalAeval δ φ hφ hx (F i)
@@ -84,7 +84,7 @@ theorem mvPolynomialIffMatrix (δ : Derivation k L L) {B : Subalgebra k L} (φ :
     simp only [Finset.mul_sum _ _ (eval₂ φ x _), ← mul_assoc] at u
     rw [Finset.sum_comm] at u
     simp only [← Finset.sum_mul, v, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at u
-    rwa [inv_mul_cancel_left₀ valueNeZero_2] at u
+    rwa [inv_mul_cancel_left₀ argumentInProof_443] at u
   refine ⟨all, ?_⟩
   rw [Derivation.leibniz_inv]
   refine mul_mem (neg_mem (pow_mem hμ 2)) ?_

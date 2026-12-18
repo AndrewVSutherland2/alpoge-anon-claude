@@ -71,8 +71,8 @@ theorem distLeMul_58 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {a : 
         ring
     have d₁ := h₁ _ hRootMultiplicity
     have d₂ := h₂ E idealSpan_49
-    have hcone : w.coneImpl P sc.n a (fun o => c - E o) = w.coneImpl P sc.n a E := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a (fun o => c - E o) = w.localDigitFiltration P sc.n a E := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       congr 1
       have hneg := ZeroFreeHalfPlane.Cone.spanRangeIdentity_13 (w.sys P h7) J.of_applyInProof hSubEqEquiv
       have hnuImpl : IsUniformLocal fun o => -(c - E o) := IsUniformLocal.comp hSubEqEquiv (ResidueGeometry.uniqueApplySymmApply (Equiv.neg (ZMod m)))
@@ -89,8 +89,8 @@ theorem distLeMul_58 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {a : 
       rw [← hneg]
       exact dist_le_zero.mp hmodImpl
     calc dist (w.A.reduceFiltration P (J.Y fun o => -B o)) (w.A.reduceFiltration P (J.Y B))
-        ≤ dist (w.A.reduceFiltration P (J.Y fun o => -B o)) (w.coneImpl P sc.n a fun o => c - E o) +
-          dist (w.coneImpl P sc.n a fun o => c - E o) (w.A.reduceFiltration P (J.Y B)) := dist_triangle _ _ _
+        ≤ dist (w.A.reduceFiltration P (J.Y fun o => -B o)) (w.localDigitFiltration P sc.n a fun o => c - E o) +
+          dist (w.localDigitFiltration P sc.n a fun o => c - E o) (w.A.reduceFiltration P (J.Y B)) := dist_triangle _ _ _
       _ ≤ sc.e + sc.e := by
           refine add_le_add d₁ ?_
           rw [hcone, dist_comm]; exact d₂

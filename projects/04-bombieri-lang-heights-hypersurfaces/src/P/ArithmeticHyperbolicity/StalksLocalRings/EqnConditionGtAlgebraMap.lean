@@ -31,12 +31,12 @@ theorem aevalIdentity_495 (D : Derivation k K K) (x : Fin N → K) (G : MvPolyno
     ring
 
 theorem aevalEqZero_119 (w : DerivationCarrier k K) (x : Fin N → K) {G : MvPolynomial (Fin N) k}
-    {e : ℕ} (hG : G.IsHomogeneous e) (hEvalNeZero : aeval x G = 0) :
+    {e : ℕ} (hG : G.IsHomogeneous e) (argumentInProof_412 : aeval x G = 0) :
     ∑ l, arithmeticHyperbolic_3 w (x l) * aeval x (pderiv l G) = 0 := by
   have h1 := aevalIdentity_495 w.1 x G
   have h2 := congrArg (aeval x) hG.sum_X_mul_pderiv
-  simp only [map_sum, map_mul, aeval_X, map_nsmul, hEvalNeZero, nsmul_zero] at h2
-  rw [hEvalNeZero, map_zero] at h1
+  simp only [map_sum, map_mul, aeval_X, map_nsmul, argumentInProof_412, nsmul_zero] at h2
+  rw [argumentInProof_412, map_zero] at h1
   simp only [arithmeticHyperbolic_3, add_mul, Finset.sum_add_distrib]
   calc ∑ l, w.1 (x l) * aeval x (pderiv l G) + ∑ l, w.2 * x l * aeval x (pderiv l G)
       = (∑ l, aeval x (pderiv l G) * w.1 (x l)) + w.2 * ∑ l, x l * aeval x (pderiv l G) := by
@@ -54,13 +54,13 @@ theorem mvPolynomialEqAeval_23 (y : Fin N → ℂ) (F : MvPolynomial (Fin N) k) 
 
 theorem eqnConditionGtAlgebraMap {n R : ℕ} {x : Fin N → K} (C₀ : Cone N n)
     (G : Fin C₀.count → MvPolynomial (Fin N) k) (hG : ∀ j, C₀.eqn j = map (algebraMap k ℂ) (G j))
-    (hEvalNeZero : ∀ j, ∃ e, (G j).IsHomogeneous e ∧ aeval x (G j) = 0) {y : Space N}
+    (argumentInProof_412 : ∀ j, ∃ e, (G j).IsHomogeneous e ∧ aeval x (G j) = 0) {y : Space N}
     (hy : ∀ (H : MvPolynomial (Fin N) k) (e : ℕ), H.IsHomogeneous e → aeval x H = 0 → aeval y H = 0)
     {F : Fin R → Fin N → MvPolynomial (Fin N) k} {iooCarrier : ℕ} (hF : ∀ i l, (F i l).IsHomogeneous iooCarrier)
     {ν : Fin R → DerivationCarrier k K} (hstalk : ∀ i l, aeval x (F i l) = arithmeticHyperbolic_3 (ν i) (x l)) (c : Space R) :
     C₀.EqnCondition y (sumEqRange (fun i l => map (algebraMap k ℂ) (F i l)) y c) := by
   intro j
-  obtain ⟨e, he, hx⟩ := hEvalNeZero j
+  obtain ⟨e, he, hx⟩ := argumentInProof_412 j
   have hi : ∀ i, ∑ l, aeval y (pderiv l (G j)) * aeval y (F i l) = 0 := by
     intro i
     have hH : (∑ l, F i l * pderiv l (G j)).IsHomogeneous (iooCarrier + (e - 1)) :=

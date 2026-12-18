@@ -69,7 +69,7 @@ theorem valuationBound_69 [IsDiscreteValuationRing O] {π : O} (hπ : Irreducibl
     (hu : ∀ l, u l ≠ 0) :
     ∃ w : Fin n → K, (∀ l, w l ∈ O) ∧ O.valuation (π : K) * O.valuation (integralIdentity D u) ≤ O.valuation (arithmeticEqMvPolynomial D w) := by
   classical
-  have hValueNeZero : (π : K) ≠ 0 := fun h => hπ.ne_zero (Subtype.ext h)
+  have argumentInProof_428 : (π : K) ≠ 0 := fun h => hπ.ne_zero (Subtype.ext h)
   choose a e he using fun l => xEqPow_4 O hπ (hu l)
   let ε : Fin n → K := fun l => ((e l : O) : K)
   have hε0 : ∀ l, ε l ≠ 0 := fun l h => (e l).ne_zero (Subtype.ext h)
@@ -80,7 +80,7 @@ theorem valuationBound_69 [IsDiscreteValuationRing O] {π : O} (hπ : Irreducibl
   have hrows : (fun i j => D j (u i) / u i : Fin n → Fin n → K) = r + fun l => c l • p := by
     funext i j
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    rw [he i, mulEqAdd_10 (D j) (zpow_ne_zero _ hValueNeZero) (hε0 i), powEqMul_22 (D j) hValueNeZero]
+    rw [he i, mulEqAdd_10 (D j) (zpow_ne_zero _ argumentInProof_428) (hε0 i), powEqMul_22 (D j) argumentInProof_428]
     simp only [r, p, c]
     ring
   let w : Finset (Fin n) → Fin n → K := fun s l => if l ∈ s then ε l else π
@@ -149,7 +149,7 @@ theorem valuationBound_69 [IsDiscreteValuationRing O] {π : O} (hπ : Irreducibl
           rw [map_prod]
           exact Finset.prod_eq_one fun l _ => hValuationEqValuationUnit l
         have hc : O.valuation (c l₀) ≤ 1 := (O.valuation_le_one_iff _).2 (intCast_mem O (a l₀))
-        have hValuationEqZeroLtIff_4 : O.valuation (π : K) ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+        have hValuationEqZeroLtIff_4 : O.valuation (π : K) ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
         rw [hprodImpl, map_mul, map_mul, map_inv₀, map_mul, hv1, mul_one, mul_left_comm,
           mul_left_comm (O.valuation (π : K)), mul_inv_cancel₀ hValuationEqZeroLtIff_4, mul_one]
         exact mul_le_of_le_one_left' hc

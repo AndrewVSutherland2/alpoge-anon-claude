@@ -35,9 +35,9 @@ theorem gIdentity_18 (hq : 2 ≤ q) {g g' : mixedRenamingGroup} {I : Finset Mixe
   refine inv_injective (Subtype.ext (Equiv.ext fun ω => funext fun n => ?_))
   by_cases hn : n ∈ I
   · obtain ⟨l, rfl, e⟩ := h n hn
-    have statement_eq_proof_type : Setoid.ker (coordVar q l) (g.1.symm ω) (g'.1.symm ω) := congrFun e ω
-    rw [coordInProof hq l] at statement_eq_proof_type
-    exact ElimCondition.valuationBoundIff.1 statement_eq_proof_type _ (Finset.mem_singleton_self _)
+    have argumentInProof_159 : Setoid.ker (coordVar q l) (g.1.symm ω) (g'.1.symm ω) := congrFun e ω
+    rw [coordInProof hq l] at argumentInProof_159
+    exact ElimCondition.valuationBoundIff.1 argumentInProof_159 _ (Finset.mem_singleton_self _)
   · exact (ElimCondition.iffElimCondition.1 (hg.fderivIdentity.1 ω) n hn).trans (ElimCondition.iffElimCondition.1 (hg'.fderivIdentity.1 ω) n hn).symm
 
 theorem sumIdentity_217 {ι : ℕ ↪ ℕ} {g : mixedRenamingGroup} {a : ℕ →₀ ZMod q} {f : ℕ → MixedSampleSpace → ZMod q}

@@ -85,12 +85,12 @@ theorem logLeFinrank [Fintype τ] {E : Type} [Field E] [Algebra k E] [Algebra E 
     ⟨AlgebraicClosure E, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
   have := charZero_of_injective_algebraMap (algebraMap k Ω).injective
   have fin := aevalDistinct_5 h al (valuationEqOne_8.map' (f := IsScalarTower.toAlgHom k E Ω) (algebraMap E Ω).injective)
-  have zilberPinkConjectureEqToL : ∀ A : MvPolynomial ι k, (map (algebraMap k Ω) A).totalDegree ≤ A.totalDegree := fun A => Finset.sup_mono (support_map_subset _ _)
+  have argumentInProof_167 : ∀ A : MvPolynomial ι k, (map (algebraMap k Ω) A).totalDegree ≤ A.totalDegree := fun A => Finset.sup_mono (support_map_subset _ _)
   obtain ⟨T', d, eT⟩ : ∃ T' : Set (MvPolynomial ι Ω), (∀ A ∈ T', A.totalDegree ≤ c) ∧ ∀ x, (∀ A ∈ T', eval x A = 0) ↔
       (∀ A ∈ T, aeval x A = 0) ∧ ∀ i, aeval x (p i) = algebraMap E Ω (u i) * aeval x (q i) := by
     refine ⟨map (algebraMap k Ω) '' T ∪ range fun i => map (algebraMap k Ω) (p i) - C (algebraMap E Ω (u i)) * map (algebraMap k Ω) (q i), ?_, fun x => ?_⟩
     · rintro _ (⟨A, m, rfl⟩ | ⟨i, rfl⟩)
-      exacts [(zilberPinkConjectureEqToL A).trans (natDegreeLeIffCoeffEqZeroCoeffEq A m), (totalDegree_sub _ _).trans (max_le ((zilberPinkConjectureEqToL _).trans (dp i)) ((totalDegree_mul _ _).trans (by simpa using (zilberPinkConjectureEqToL _).trans (dq i))))]
+      exacts [(argumentInProof_167 A).trans (natDegreeLeIffCoeffEqZeroCoeffEq A m), (totalDegree_sub _ _).trans (max_le ((argumentInProof_167 _).trans (dp i)) ((totalDegree_mul _ _).trans (by simpa using (argumentInProof_167 _).trans (dq i))))]
     · simp only [mem_union, or_imp, forall_and, forall_mem_image, forall_mem_range, map_sub, map_mul, eval_map, eval_C, aeval_def, sub_eq_zero]
   have ev : ∀ (φ : L →ₐ[E] Ω) (P : MvPolynomial ι k), aeval (φ ∘ ξ) P = φ (aeval ξ P) := fun φ P => (comp_aeval_apply ξ (φ.restrictScalars k) P).symm
   have inj : Function.Injective fun φ : L →ₐ[E] Ω => φ ∘ ξ := fun φ ψ s => AlgHom.ext fun x => DFunLike.congr_fun

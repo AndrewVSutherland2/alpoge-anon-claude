@@ -16,12 +16,12 @@ def iteratedTower : ℕ → ℕ → ℕ
   | 0, x => x
   | k + 1, x => 2 ^ iteratedTower k x
 
-def zilberPinkHeightsIdentity (B : ℕ) : ℕ := 10 ^ 58 * (B + 4)
+def boundExponent (B : ℕ) : ℕ := 10 ^ 58 * (B + 4)
 
 def Bd (n δ B e : ℕ) (A : ℝ) (D : ℕ) : ℝ :=
   (iteratedTower 40 (n + δ + B + e + 2 ^ 16) : ℝ) * (2 * A * D) ^ ((1 : ℝ) / e)
 
-def EncArrTopEncData (n δ B e : ℕ) (A : ℝ) (D : ℕ) : ℝ := (2 * A * D * Bd n δ B e A D) ^ zilberPinkHeightsIdentity B
+def EncArrTopEncData (n δ B e : ℕ) (A : ℝ) (D : ℕ) : ℝ := (2 * A * D * Bd n δ B e A D) ^ boundExponent B
 
 def IntermediateFieldFiniteDimensional {n : ℕ} (δ : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)) : Prop :=
   ∀ i k : Fin n, i ≠ k → ∃ G : MvPolynomial (Fin 2) ℂ, G ≠ 0 ∧ G.totalDegree ≤ δ ∧

@@ -14,7 +14,7 @@ def matrixZMod (z : Fin n → K) : MvPolynomial (Fin n) K →ₐ[K] Polynomial (
 def ddImpl (u : Fin n → K) : MvPolynomial (Fin n) K →ₐ[K] Polynomial (MvPolynomial (Fin n) K) :=
   aeval fun i => Polynomial.C (X i) + Polynomial.C (C (u i)) * Polynomial.X
 def box (n : ℕ) (K : Type) [Field K] (H : ℕ) : Submodule K (MvPolynomial (Fin n) K) := restrictDegree (Fin n) K H
-def CutOutInWeightImpl (Z : Set (Fin n → K)) (δ : ℕ) : Prop :=
+def DegreeClosureFinite (Z : Set (Fin n → K)) (δ : ℕ) : Prop :=
   {w : Fin n → K | ∀ f : MvPolynomial (Fin n) K, f.totalDegree ≤ δ → (∀ z ∈ Z, eval z f = 0) → eval w f = 0}.Finite
 
 variable {z : Fin n → K} {P Q : MvPolynomial (Fin n) K}
@@ -444,7 +444,7 @@ theorem boxMembership_5 [IsAlgClosed K] (a : Ideal (MvPolynomial (Fin n) K))
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [map_smul, Ideal.Quotient.mkₐ_eq_mk, hL]
 
-theorem reduce [IsAlgClosed K] {Z : Set (Fin n → K)} {δ : ℕ} (h : CutOutInWeightImpl Z δ) : ∃ c, ∀ (M : ℕ) (P : MvPolynomial (Fin n) K),
+theorem reduce [IsAlgClosed K] {Z : Set (Fin n → K)} {δ : ℕ} (h : DegreeClosureFinite Z δ) : ∃ c, ∀ (M : ℕ) (P : MvPolynomial (Fin n) K),
     ∃ Q ∈ box n K (δ * M + c), ∀ z ∈ Z, P - Q ∈ idealMvPolynomial z ^ M := by
   classical
   let S : Set (MvPolynomial (Fin n) K) :=
@@ -480,7 +480,7 @@ theorem reduce [IsAlgClosed K] {Z : Set (Fin n → K)} {δ : ℕ} (h : CutOutInW
   simp only [SetLike.mem_coe, idealMvPolynomial, RingHom.mem_ker]
   exact hf.2 z hz
 
-theorem jumpImpl (hn : 0 < n) (Z : Finset (Fin n → K)) (x H : ℕ)
+theorem finrank_add_card_mul_pow_le (hn : 0 < n) (Z : Finset (Fin n → K)) (x H : ℕ)
     (hH : ∀ P : MvPolynomial (Fin n) K, ∃ Q ∈ box n K H, ∀ z ∈ Z, P - Q ∈ idealMvPolynomial z ^ (n * x))
     (V V' : Submodule K (MvPolynomial (Fin n) K)) [FiniteDimensional K V] (hle : V' ≤ V)
     (hV' : ∀ P ∈ V', ∀ z ∈ Z, P ∈ idealMvPolynomial z ^ (n * x)) (Ψ : MvPolynomial (Fin n) K) (hΨ : ∀ z ∈ Z, eval z Ψ ≠ 0)
@@ -586,7 +586,7 @@ theorem mulMemOfReal (hn : 0 < n) (a : ℕ) (ha : 0 < a) : ∃ κ : ℕ, 0 < κ 
   have := finiteDimensionalBox (K := K) (n := n) (2 * n * a * (x * D) + (a * n * κ + 1) * (x * D))
   have hinj : Function.Injective (LinearMap.mulLeft K Φ) := fun p q h =>
     mul_left_cancel₀ hΦ h
-  have hj := jumpImpl hn Z (κ * x) ((a * n * κ + 1) * (x * D)) hH
+  have hj := finrank_add_card_mul_pow_le hn Z (κ * x) ((a * n * κ + 1) * (x * D)) hH
     (box n K (2 * n * a * (x * D) + (a * n * κ + 1) * (x * D)))
     (Submodule.map (LinearMap.mulLeft K Φ) (box n K ((a * n * κ + 1) * (x * D))))
     (by
@@ -731,7 +731,7 @@ theorem differentialEqAevalAeval (hn : 0 < n) (a : ℕ) (ha : 0 < a) : ∃ κ L 
       obtain ⟨u, j, hj, hNeInProof⟩ := evalNeZero_72 (Finset.mem_filter.mp hz).2
       exact ⟨_, Submodule.subset_span ⟨u, j, hj, rfl⟩, hNeInProof⟩
     have := hFiniteDimensionalEqSubmodule (n * (κ * x i))
-    have hj := jumpImpl hn Z' (x i) N hH (V (n * (κ * x i))) (V (n * x i))
+    have hj := finrank_add_card_mul_pow_le hn Z' (x i) N hH (V (n * (κ * x i))) (V (n * x i))
       (hMonotoneOnEqVariationOnFromTo _ _ hle) hV' Ψ hΨ fun Q hQ => Submodule.mul_mem_mul hMemRestrictDegree_2 hQ
     have := hFiniteDimensionalEqSubmodule (n * x (i + 1))
     have hmono : Module.finrank K (V (n * (κ * x i))) ≤ Module.finrank K (V (n * x (i + 1))) :=
@@ -770,7 +770,7 @@ theorem differentialEqAevalAeval (hn : 0 < n) (a : ℕ) (ha : 0 < a) : ∃ κ L 
 theorem valueEqZero_22 (n a d : ℕ) (hd : 2 ≤ d) : ∃ L : ℕ, ∀ (K : Type) [Field K] [IsAlgClosed K] (Φ : MvPolynomial (Fin n) K) (N : ℕ)
     (Z : ℕ → Finset (Fin n → K)) (τ : ℕ → ℕ), 0 < N → Φ.totalDegree ≤ N →
     (∀ i ≤ L, d ^ (i * n) ≤ a * (Z i).card ∧ N ≤ a * τ i * d ^ i ∧ (∀ z ∈ Z i, Φ ∈ idealMvPolynomial z ^ τ i) ∧
-      CutOutInWeightImpl (Z i : Set (Fin n → K)) (a * d ^ i)) → Φ = 0 := by
+      DegreeClosureFinite (Z i : Set (Fin n → K)) (a * d ^ i)) → Φ = 0 := by
   classical
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · refine ⟨0, ?_⟩

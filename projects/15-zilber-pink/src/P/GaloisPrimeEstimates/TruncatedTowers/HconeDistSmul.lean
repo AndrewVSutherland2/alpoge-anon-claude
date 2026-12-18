@@ -120,7 +120,7 @@ theorem PairMemDomUpperData.spanGt {σ : Type} [Fintype σ] [DecidableEq σ] {ι
     PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono (w := w) hLamMembership hSLeSubmoduleCompletion hHt (by nlinarith), ?_⟩
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) s (fun _ => ε₀)
     (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm (Z i)) →
-      dist (w.A.reduceFiltration P ((J i).Y (Z i))) (w.coneImpl P sc.n (a (e i)) E) ≤ e₀)
+      dist (w.A.reduceFiltration P ((J i).Y (Z i))) (w.localDigitFiltration P sc.n (a (e i)) E) ≤ e₀)
     fun i hi => (J i).names (Z i) (hZImpl i hi)
   simp only [Finset.sum_const, nsmul_eq_mul] at hCardEqStep
   have hsN : (s.card : ℝ) ≤ N := by exact_mod_cast hs
@@ -129,12 +129,12 @@ theorem PairMemDomUpperData.spanGt {σ : Type} [Fintype σ] [DecidableEq σ] {ι
   rintro P _ ⟨hn, hm⟩ E hE hEV
   have hHyx := evalAddMonoidHomZMod hE
   rw [← w.spanIdentity_20 P sc.n a ha E hE s e he ha0]
-  calc dist (w.A.reduceFiltration P (boxSum s fun i => (J i).Y (Z i))) (boxSum s fun i => w.coneImpl P sc.n (a (e i)) (E (e i)))
+  calc dist (w.A.reduceFiltration P (boxSum s fun i => (J i).Y (Z i))) (boxSum s fun i => w.localDigitFiltration P sc.n (a (e i)) (E (e i)))
       ≤ dist (w.A.reduceFiltration P (boxSum s fun i => (J i).Y (Z i))) (boxSum s fun i => w.A.reduceFiltration P ((J i).Y (Z i))) +
           dist (boxSum s fun i => w.A.reduceFiltration P ((J i).Y (Z i)))
-            (boxSum s fun i => w.coneImpl P sc.n (a (e i)) (E (e i))) := dist_triangle _ _ _
+            (boxSum s fun i => w.localDigitFiltration P sc.n (a (e i)) (E (e i))) := dist_triangle _ _ _
     _ ≤ (20 * N * e₀ + sc.e / 2) +
-          ∑ i ∈ s, dist (w.A.reduceFiltration P ((J i).Y (Z i))) (w.coneImpl P sc.n (a (e i)) (E (e i))) :=
+          ∑ i ∈ s, dist (w.A.reduceFiltration P ((J i).Y (Z i))) (w.localDigitFiltration P sc.n (a (e i)) (E (e i))) :=
         add_le_add hm (distBound_7 _ _ _)
     _ ≤ (20 * N * e₀ + sc.e / 2) + ∑ i ∈ s, e₀ := by
         gcongr with i hi
@@ -168,14 +168,14 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.g {σ : Type} [Fintype σ] [D
       rw [e1, hgEImpl α]
       exact hEV α
     have h1 := hQ E' hEImpl hByIdentity_25
-    have hcone : ∀ α, w.coneImpl P sc.n (a α) (E α) = g • w.coneImpl P sc.n (a α) (E' α) := by
+    have hcone : ∀ α, w.localDigitFiltration P sc.n (a α) (E α) = g • w.localDigitFiltration P sc.n (a α) (E' α) := by
       intro α
-      simp only [PairMemDomUpperData.coneImpl]
+      simp only [PairMemDomUpperData.localDigitFiltration]
       split_ifs with h7
       · rw [← (w.core P).submoduleLocEq g, (ZeroFreeHalfPlane.Cone.spanRange_4 (w.sys P h7) (ha α)).eqv g (E' α) ((hHyx α).locInProof g⁻¹), hgEImpl α]
       · exact (valueEqZero_4 g).symm
-    have prodMulDistribHprod : (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α)) =
-        g • boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E' α) := by
+    have prodMulDistribHprod : (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α)) =
+        g • boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E' α) := by
       rw [spanIdentity_2]; simp only [hcone]
     rw [resIdentity_7 P g x, prodMulDistribHprod, _root_.dist_smul]
     exact h1
@@ -197,8 +197,8 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.filterLeDist {σ : Type} [Fin
     have h1 := hx E hE fun α => (hEV α).trans (by linarith)
     have h2 := hx' E hE fun α => (submoduleBound_26 (E α) (V α) (V' α)).trans (by linarith [hEV α, hVV α])
     calc dist (w.A.reduceFiltration P x) (w.A.reduceFiltration P x')
-        ≤ dist (w.A.reduceFiltration P x) (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α)) +
-            dist (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α)) (w.A.reduceFiltration P x') := dist_triangle _ _ _
+        ≤ dist (w.A.reduceFiltration P x) (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α)) +
+            dist (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α)) (w.A.reduceFiltration P x') := dist_triangle _ _ _
       _ ≤ sc.e + sc.e := add_le_add h1 (by rw [dist_comm]; exact h2)
       _ = 2 * sc.e := by ring
   have hS : sc.G + 2 * (sc.e / 4) ≤ sc.G + sc.e / 2 := by linarith

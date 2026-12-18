@@ -297,15 +297,15 @@ open CountingFields NumberField IsDedekindDomain Finset CycleTypeRingOfIntegersT
 theorem multisetEquivEquiv : NumberFieldIsGaloisCondition_41 := by
   intro K L _ _ _ _ _ w p σ hp hAevalEqPow hσ
   classical
-  have hidx : multisetEquiv K σ = ((Equiv.Perm.cycleType (α := K →ₐ[ℚ] L)
+  have hidx : embeddingPermutationIndex K σ = ((Equiv.Perm.cycleType (α := K →ₐ[ℚ] L)
       (AlgEquiv.arrowCongr AlgEquiv.refl σ)).map (· - 1)).sum := by
-    unfold multisetEquiv
+    unfold embeddingPermutationIndex
     congr!
   have h0 := cycleTypeLeCard (AlgEquiv.arrowCongr AlgEquiv.refl σ : Equiv.Perm (K →ₐ[ℚ] L))
     (fun _ => ()) fun _ => rfl
   rcases isEmpty_or_nonempty (K →ₐ[ℚ] L) with hE | hNeInProof
   · rw [Fintype.card_eq_zero] at h0
-    have h2 : multisetEquiv K σ = 0 := by omega
+    have h2 : embeddingPermutationIndex K σ = 0 := by omega
     rw [h2, pow_zero]
     exact one_dvd _
   obtain ⟨τ₀⟩ := hNeInProof
@@ -375,7 +375,7 @@ theorem multisetEquivEquiv : NumberFieldIsGaloisCondition_41 := by
     have he : 0 < q.1.ramificationIdx ℤ := Ideal.ramificationIdx_pos _ ℤ
     obtain ⟨k, hk⟩ : ∃ k, q.1.ramificationIdx ℤ = k + 1 := ⟨q.1.ramificationIdx ℤ - 1, by omega⟩
     rw [hk, Nat.add_sub_cancel, add_mul, one_mul]
-  have hle : multisetEquiv K σ ≤ ∑ q : (Ideal.span {(p : ℤ)}).primesOver (𝓞 K),
+  have hle : embeddingPermutationIndex K σ ≤ ∑ q : (Ideal.span {(p : ℤ)}).primesOver (𝓞 K),
       (q.1.ramificationIdx ℤ - 1) * q.1.inertiaDeg ℤ := by
     rw [hidx]
     omega

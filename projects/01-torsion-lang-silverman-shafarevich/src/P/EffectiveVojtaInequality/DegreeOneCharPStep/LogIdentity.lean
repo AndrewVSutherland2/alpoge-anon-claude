@@ -73,7 +73,7 @@ end Height
 theorem evalLeAdd_7 {V : Type} (P : MvPolynomial V ℤ) : ∃ A : ℝ, 0 ≤ A ∧
     ∀ (F : Type) [Field F] [NumberField F] (x : V → F) (L : ℝ), 0 ≤ L → (∀ v, ht (x v) ≤ L) →
       ht (eval₂ (Int.castRingHom F) x P) ≤ A * (L + 1) := by
-  have differentiableOnEqExp : (0 : ℝ) ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_397 : (0 : ℝ) ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   induction P using MvPolynomial.induction_on with
   | C a =>
     refine ⟨a.natAbs * Real.log 2, by positivity, fun F _ _ x L hL _ => ?_⟩
@@ -90,7 +90,7 @@ theorem evalLeAdd_7 {V : Type} (P : MvPolynomial V ℤ) : ∃ A : ℝ, 0 ≤ A �
     have h := addLeLog_2 (eval₂ (Int.castRingHom F) x p) (eval₂ (Int.castRingHom F) x q)
     have h1 := hp F x L hL hx
     have h2 := hq F x L hL hx
-    have h3 : Real.log 2 ≤ Real.log 2 * (L + 1) := le_mul_of_one_le_right differentiableOnEqExp (by linarith)
+    have h3 : Real.log 2 ≤ Real.log 2 * (L + 1) := le_mul_of_one_le_right argumentInProof_397 (by linarith)
     linear_combination h + h1 + h2 + h3
   | mul_X p v hp =>
     obtain ⟨expAevalIdentity, hFinsumNonneg, hp⟩ := hp
@@ -112,7 +112,7 @@ theorem derivationLeAdd_2 {γ ι : Type} (P : MvPolynomial (γ ⊕ ι) ℤ) : �
 theorem addBound_239 {γ ι : Type} (P : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)) : ∃ A : ℝ, 0 ≤ A ∧
     ∀ (F : Type) [Field F] [NumberField F] (c : γ → F) (x : ι → F) (ϑ : F) (L : ℝ), 0 ≤ L → (∀ g, ht (c g) ≤ L) →
       (∀ l, ht (x l) ≤ L) → ht ϑ ≤ L → ht (evalDerivation c x ϑ P) ≤ A * (L + 1) := by
-  have differentiableOnEqExp : (0 : ℝ) ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_397 : (0 : ℝ) ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   induction P using Polynomial.induction_on with
   | C a =>
     obtain ⟨A, hA0Impl, hA⟩ := derivationLeAdd_2 a
@@ -130,7 +130,7 @@ theorem addBound_239 {γ ι : Type} (P : Polynomial (MvPolynomial (γ ⊕ ι) �
     have h := addLeLog_2 (evalDerivation c x ϑ p) (evalDerivation c x ϑ q)
     have h1 := hp F c x ϑ L hL hc hx hValuePos_4
     have h2 := hq F c x ϑ L hL hc hx hValuePos_4
-    have h3 : Real.log 2 ≤ Real.log 2 * (L + 1) := le_mul_of_one_le_right differentiableOnEqExp (by linarith)
+    have h3 : Real.log 2 ≤ Real.log 2 * (L + 1) := le_mul_of_one_le_right argumentInProof_397 (by linarith)
     linear_combination h + h1 + h2 + h3
   | monomial m a hp =>
     obtain ⟨A, hA0Impl, hA⟩ := hp

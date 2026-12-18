@@ -3,7 +3,7 @@ import P.VarietiesOverNumberFields.LogWronskianCovers.LiftCondition
 import P.VarietiesOverNumberFields.LogWronskianCovers.UnfoldPrime
 import P.VarietiesOverNumberFields.LogWronskianCovers.ErrImp
 import P.VarietiesOverNumberFields.KaehlerDifferentials.HspanHprimHrank2
-import P.VarietiesOverNumberFields.LogWronskianCovers.ScalarColumnImage
+import P.VarietiesOverNumberFields.LogWronskianCovers.FinMod
 import P.VarietiesOverNumberFields.LogWronskianCovers.HsmoothXNe
 import P.VarietiesOverNumberFields.LogWronskianCovers.MvPolynomial
 

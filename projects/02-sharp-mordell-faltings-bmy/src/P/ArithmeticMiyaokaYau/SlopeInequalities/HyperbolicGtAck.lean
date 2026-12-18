@@ -28,7 +28,7 @@ theorem subgroupInProof_28 : NumberFieldHeightOneSpectrum :=
   ⟨PowBoundAddBoundLamSqLeData.valDualIndex, NodalReduction.done, Inter.done, LatticeChernInequality.done, CanonicalClassInequality.done, Val.bGt, Loc.done⟩
 
 theorem haveIPrimePolynomialIdentity : PlaceValCorePlaceData :=
-  ⟨haveIPrime, cardMap, fun c p v m => valInProof_11 c p v v.polynomialIdentity_7 m.pole, sMemEval, SpecialisationHeights.bGt, UnivFilterCondition.bGt, DataImpl.done, addSubgroupInProof_22⟩
+  ⟨haveIPrime, cardMap, fun c p v m => valInProof_11 c p v v.polynomialIdentity_7 m.pole, sMemEval, SpecialisationHeights.bGt, UnivFilterCondition.bGt, BranchFrames.done, addSubgroupInProof_22⟩
 
 theorem interDone : ArithmeticConditionCondition_7 ∧ BasisSubmoduleCondition ∧ BasisBoundConditionCondition :=
   ⟨Inter.done evalEqPow (NodalReduction.done evalEqPow), LatticeChernInequality.done evalEqPow PowBoundAddBoundLamSqLeData.valDualIndex⟩
@@ -36,7 +36,7 @@ theorem interDone : ArithmeticConditionCondition_7 ∧ BasisSubmoduleCondition �
 theorem matrixRadicalArrGt (s : SubElimCondition.CharZeroIntermediateFieldCondition_10) : MvPolynomialIsHomogeneousCondition_6 := subgroupInProof_28.smoothHypersurfacesExplicitBounds evalEqPow s
 
 theorem subgroupVariants (s : SubElimCondition.CharZeroIntermediateFieldCondition_10) (d : IntermediateFieldAdjoinCondition_3) : NumberFieldWeierstrassCurveCondition_5 ∧ NumberFieldFinrankCondition_44 :=
-  differentialEqAevalAeval subgroupInProof_28 haveIPrimePolynomialIdentity evalEqPow (FunctionFieldCurves.VariantsImpl.done FunctionFieldCurves.detGtFromBlocks).2.2.1
+  differentialEqAevalAeval subgroupInProof_28 haveIPrimePolynomialIdentity evalEqPow (FunctionFieldCurves.DifferentialDegreeFormula.done FunctionFieldCurves.detGtFromBlocks).2.2.1
     (ModuliHeights.HeightDuality.done evalEqPow.spanRange_3 evalEqPow.aevalEqAlgebraMap evalEqPow.heightInProof_3) s d
 
 theorem compactnessRegSpecialise (k : Scheme.CMFieldPropertiesCentreSmoothCurve) (w : SmoothCurve.PerfectFieldIsAlgebraicCondition) : ConeFintypeDecEqLabelData.DomIntegralIdentityFinFaceData :=
@@ -44,7 +44,7 @@ theorem compactnessRegSpecialise (k : Scheme.CMFieldPropertiesCentreSmoothCurve)
   have c := haveIPrimePolynomialIdentity.valInProof_3 evalEqPow.aevalEqAlgebraMap haveIPrime v (cardMap haveIPrime)
   have p := Scheme.evalEqUniv_2 k evalEqPow.aevalEqAlgebraMap
   ⟨evalEqPow.aevalEqAlgebraMap, v, Val.algebraMapHtdef Val.taylorIdentityGaussNormEqZeroIff, haveIPrime, c, hpreimageSubHbound evalEqPow.aevalEqAlgebraMap c.eq, coeffInProof_12 evalEqPow.aevalEqAlgebraMap haveIPrime, k, w,
-    p.schemeInProof_5, p.schemeInProof_10, p.detIdentityLeM, p.schemeInProof_8, p.schemeInProof_3, p.schemeInProof_4, p.schemeInProof_9, p.schemeInProof_6, p.towerImpl, p.valuationConditionIff,
+    p.schemeInProof_5, p.schemeInProof_10, p.detIdentityLeM, p.schemeInProof_8, p.schemeInProof_3, p.schemeInProof_4, p.schemeInProof_9, p.schemeInProof_6, p.common_extension, p.valuationConditionIff,
     p.schemeInProof_11, p.schemeInProof_7⟩
 
 theorem pairIdentityIsAlgebraicZero (k : Scheme.CMFieldPropertiesCentreSmoothCurve) (w : SmoothCurve.PerfectFieldIsAlgebraicCondition) : NumberFieldSmoothCurveCondition_4 := (ConeFintypeDecEqLabelData.done (compactnessRegSpecialise k w)).1

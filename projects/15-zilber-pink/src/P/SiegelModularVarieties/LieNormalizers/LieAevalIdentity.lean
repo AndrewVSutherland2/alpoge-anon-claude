@@ -9,7 +9,7 @@ open Matrix Complex SiegelModularVarieties
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
-theorem andCongrRightCharpolyIdentityEq : PrimrecConstCondition (EEImpl g r) = detEqUniv g r := Set.ext fun T => and_congr_right' (by rw [mulEqSubmatrix_4])
+theorem andCongrRightCharpolyIdentityEq : PrimrecConstCondition (EEImpl g r) = upperLeftSiegelDomain g r := Set.ext fun T => and_congr_right' (by rw [mulEqSubmatrix_4])
 theorem charpolyIdentity_2 (T : Pt (g + r)) : vEqZero T = finrankIdentity (EEImpl g r * (EEImpl g r)ᵀ) T :=
   depIdentity_6 T _ (fun _ i => by simp) fun _ j => by simp [low]
 theorem matrixIdentity_28 (𝔨 : Lie (g + r)) (T : Pt (g + r)) : {T' ∈ PrimrecConstCondition (EEImpl g r) | -I • grImpl T' - -I • grImpl T ∈ aevalIdentity_2 𝔨} = OptimalSubvarieties.submoduleSubmodule 𝔨 T := by

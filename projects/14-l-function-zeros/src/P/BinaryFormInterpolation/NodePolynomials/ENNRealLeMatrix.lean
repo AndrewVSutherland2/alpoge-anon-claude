@@ -95,7 +95,7 @@ theorem grpOverBound_22 (ℓ : Nat.Primes) {b : ℕ} (hb : 1 ≤ b) (finiteIndex
     have h0 : ((A.realize ℓ ((B (2 * F.intermediateFieldFrame - t * b)).b e)).map (lift F (t * b) e)).map
         (matrixInProof_332 F b (s * b)) = ⊥ := by
       rw [SubmoduleSystem.Sub.hIdentity, matrixEqZero_117 F hsbImpl e, matrixEqBot_9]
-    exact SubmoduleSystem.Sub.comapSubmoduleIff_3.1 h0.le
+    exact SubmoduleSystem.Sub.comapIff_3.1 h0.le
 
 theorem eNNRealBound_53 (u : Finset ℕ) (f : ℕ → ℝ) :
     ENNReal.ofReal (∑ t ∈ u, f t) ≤ ∑ t ∈ u, ENNReal.ofReal (f t) := by

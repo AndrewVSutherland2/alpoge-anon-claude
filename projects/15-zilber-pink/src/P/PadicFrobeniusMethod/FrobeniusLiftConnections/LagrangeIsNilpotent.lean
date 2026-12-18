@@ -140,7 +140,7 @@ theorem submoduleInProof_3.aevalEqZero_2 (i : ∀ t ∈ O, ValuationSubringValua
   rw [Pi.add_apply, Pi.smul_apply, nsmul_eq_mul] at a
   omega⟩
 
-theorem reflImpl (u : (isKillingDistinct L K).det ≠ 0) (i : ∀ t ∈ O, ValuationSubringValuationCondition L s t) (c : ∀ t ∈ O, submoduleInProof_3 L O 0 t) (w : submoduleInProof_3 L O χ e) (m : t ∈ O) (z : χ t ≠ 0) :
+theorem reflImpl (u : (killingMatrix L K).det ≠ 0) (i : ∀ t ∈ O, ValuationSubringValuationCondition L s t) (c : ∀ t ∈ O, submoduleInProof_3 L O 0 t) (w : submoduleInProof_3 L O χ e) (m : t ∈ O) (z : χ t ≠ 0) :
     ∃ r ∈ U L K, ∃ k, submoduleInProof_3 L O 0 k ∧ ad L K k *ᵥ e = (2 : K) • e ∧ ∀ t ∈ O, r *ᵥ t = t - (χ t : K) • k := by
   classical
   have oneLeMulOfOneLeOfOneLe_2 := w.aevalEqZero_2 i c m z
@@ -206,7 +206,7 @@ theorem reflImpl (u : (isKillingDistinct L K).det ≠ 0) (i : ∀ t ∈ O, Valua
   rw [← mulVec_mulVec, ← mulVec_mulVec, isNilpotentEqAdd oneLeMulOfOneLeOfOneLe_2 (x := t), isNilpotentEqAdd realInProof_41, isNilpotentEqAdd oneLeMulOfOneLeOfOneLe_2] <;>
     simp only [mulVec_add, mulVec_neg, mulVec_smul, t1, t2, g1, g2, e1, valueEqZero_5, mulVecDotProductEq e g, mulVec_zero] <;> module
 
-theorem bound (u : (isKillingDistinct L K).det ≠ 0) (i : ∀ t ∈ O, ValuationSubringValuationCondition L s t) (c : ∀ t ∈ O, submoduleInProof_3 L O 0 t) (o : ∀ t ∈ O, ∃ w ∈ U L K, w *ᵥ h = t) :
+theorem bound (u : (killingMatrix L K).det ≠ 0) (i : ∀ t ∈ O, ValuationSubringValuationCondition L s t) (c : ∀ t ∈ O, submoduleInProof_3 L O 0 t) (o : ∀ t ∈ O, ∃ w ∈ U L K, w *ᵥ h = t) :
     O.card ≤ (n + 1) ^ n := by
   classical
   obtain ⟨b, b1Impl, b2Impl, b3Impl⟩ := exists_linearIndependent K {x | ∃ χ, submoduleInProof_3 L O χ x}
@@ -234,8 +234,8 @@ theorem bound (u : (isKillingDistinct L K).det ≠ 0) (i : ∀ t ∈ O, Valuatio
 theorem arithmeticActionIdentity_3 : SubLieCondition := by
   refine fun n L u => ⟨_, Nat.factorial_pos ((n + 1) ^ n), fun K _ _ h z z0 ⟨s, hs⟩ => ?_⟩
   classical
-  replace u : (isKillingDistinct L K).det ≠ 0 := by
-    rw [show isKillingDistinct L K = (Rat.castHom K).mapMatrix (isKillingDistinct L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← RingHom.map_det]
+  replace u : (killingMatrix L K).det ≠ 0 := by
+    rw [show killingMatrix L K = (Rat.castHom K).mapMatrix (killingMatrix L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← RingHom.map_det]
     exact (_root_.map_ne_zero _).2 u
   replace hs : ValuationSubringValuationCondition L s h := by
     rw [← aeval_map_algebraMap K] at hs

@@ -132,7 +132,7 @@ theorem isEmptyOrNonemptyInl : TopologicalSpaceIsCoveringMapOn := by
   refine ⟨k, e, fun i s => (y i).1 (e i * log s), fun i => ⟨(he i).1, continuousOnGtLog_2 hr (y i).2.1 (hp i),
     hq' i⟩, fun x hx => existsUnique_of_exists_of_unique ?_ ?_⟩
   · have hx0 : exp (log (q x)) = q x := exp_log hx.2
-    obtain ⟨G, ⟨hG, hEvalNeZero⟩, -⟩ := xIdentity_184 hr hq y₀ ((expIffDistNonneg hr).1 (hx0.symm ▸ hx)) hx0.symm
+    obtain ⟨G, ⟨hG, argumentInProof_412⟩, -⟩ := xIdentity_184 hr hq y₀ ((expIffDistNonneg hr).1 (hx0.symm ▸ hx)) hx0.symm
     obtain ⟨i, ⟨m, hm⟩, -⟩ := hy ⟨G, hG⟩
     have he0 : (e i : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (he i).1.ne'
     refine ⟨(i, exp ((log (q x) + m * (2 * Real.pi * I)) / e i)), ⟨exp_ne_zero _, ?_⟩, ?_⟩
@@ -140,7 +140,7 @@ theorem isEmptyOrNonemptyInl : TopologicalSpaceIsCoveringMapOn := by
       simpa using hx.1
     · dsimp only
       rw [logEqMul_3 (hp i), mul_div_cancel₀ _ he0, ← addIdentity_624, hm]
-      exact hEvalNeZero
+      exact argumentInProof_412
   · rintro ⟨i, s⟩ ⟨j, t⟩ ⟨hs, hsx⟩ ⟨ht, htx⟩
     dsimp only at hs hsx ht htx
     have hst : exp (e j * log t) = exp (e i * log s) := by

@@ -31,7 +31,7 @@ theorem submoduleBound_44 {S submoduleInProof_35 T z L : ℝ} (k : ℕ) (hS : 10
   have hx1 : 1 ≤ 2 * (L * (2 * submoduleInProof_35 * S ^ k + 2)) / (S ^ 10)⁻¹ := by
     rw [div_inv_eq_mul]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * (L * (2 * submoduleInProof_35 * S ^ k + 2)) / (S ^ 10)⁻¹) := Real.log_nonneg hx1
-  have differentiableOnEqExp : Real.log (2 * (L * (2 * submoduleInProof_35 * S ^ k + 2)) / (S ^ 10)⁻¹) ≤ Real.log (16 * submoduleInProof_35 * S ^ (k + 17)) :=
+  have argumentInProof_397 : Real.log (2 * (L * (2 * submoduleInProof_35 * S ^ k + 2)) / (S ^ 10)⁻¹) ≤ Real.log (16 * submoduleInProof_35 * S ^ (k + 17)) :=
     Real.log_le_log (by linarith) hx
   have hLogIdentity_3 : Real.log (16 * submoduleInProof_35 * S ^ (k + 17)) = Real.log 16 + Real.log submoduleInProof_35 + ((k : ℝ) + 17) * Real.log S := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity), Real.log_pow]

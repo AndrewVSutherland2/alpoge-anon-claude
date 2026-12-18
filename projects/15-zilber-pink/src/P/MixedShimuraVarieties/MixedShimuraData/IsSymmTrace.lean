@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 import P.MixedShimuraVarieties.MixedShimuraData.Forms
 import P.MixedShimuraVarieties.MixedShimuraData.ReLmImLm
 import P.MixedShimuraVarieties.MixedShimuraData.ToRowsPosSemidef
@@ -11,7 +11,7 @@ namespace MixedShimura.SiegelModel.Cc
 open Matrix Complex PureShimura MixedShimura.SeparatingForms
 open SiegelModularVarieties (matrixSymplecticGroup Pt SubringIsHomogeneousOneData ofRealIdentity spanBound)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (sym isTranscendenceBasisEqTrdeg)
-open OptimalSubvarieties (detEqUniv analyticAtIdentity subringInProof_9 subalgebraInProof_3 e3Impl matrixInProof_12 rankLeMinpoly morGt ssImpl distBound_6 elimAddCases inlIdentity)
+open OptimalSubvarieties (upperLeftSiegelDomain analyticAtIdentity subringInProof_9 subalgebraInProof_3 e3Impl matrixInProof_12 rankLeMinpoly morGt ssImpl lowerRightBlock elimAddCases inlIdentity)
 open OptimalSubvarieties.JacobiForms (valuationSubringInProof_5 submoduleInProof_61 SubalgebraEndIdemSupportIdentityData evalGtIdentity charPIsLocalRing)
 variable {n g r M k : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {T : Pt (g + r)} {μ₀ μ s : MatrixMvPolynomialCondition n ℂ}
   {m m' : subalgebraInProof_3 r ℚ} {f : Pt (g + r) → ℂ}
@@ -49,14 +49,14 @@ theorem sIdentity_22 {R : Type} [Field R] {c : R} {a : matrixSymplecticGroup g R
   ext; simp [constantCoeffEqAdd, analyticAtIdentity, OptimalSubvarieties.detEqFromCols]
 def subMemSubmodule (ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ) (m : subalgebraInProof_3 r ℚ) : MatrixMvPolynomialCondition n ℚ := fun i => -(m * constantCoeffEqAdd (ρ (Pi.single i 1))).trace
 theorem inlIdentity_2 (K : Type) [Field K] [CharZero K] (s : MatrixMvPolynomialCondition n K) :
-    ofRealIdentity_3 K (subMemSubmodule ρ m) ⬝ᵥ s = -(m.map (Rat.cast : ℚ → K) * constantCoeffEqAdd (finrankLeMinpoly ρ K s)).trace := by
+    cast K (subMemSubmodule ρ m) ⬝ᵥ s = -(m.map (Rat.cast : ℚ → K) * constantCoeffEqAdd (finrankLeMinpoly ρ K s)).trace := by
   rw [finrankLeMinpoly, Fintype.linearCombination_apply, show constantCoeffEqAdd (∑ i, s i • (ρ (Pi.single i 1)).map (Rat.cast : ℚ → K)) =
     ∑ i, s i • constantCoeffEqAdd ((ρ (Pi.single i 1)).map (Rat.cast : ℚ → K)) by ext; simp [constantCoeffEqAdd, Matrix.sum_apply], Matrix.mul_sum, trace_sum,
     ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Matrix.mul_smul, trace_smul, smul_eq_mul, ← mul_neg, mul_comm]
   congr 1
-  simp [ofRealIdentity_3, subMemSubmodule, Matrix.trace, Matrix.mul_apply, constantCoeffEqAdd]
+  simp [cast, subMemSubmodule, Matrix.trace, Matrix.mul_apply, constantCoeffEqAdd]
 theorem traceIdentity_86 (x : MatrixMvPolynomialCondition n ℚ) : subMemSubmodule ρ m ⬝ᵥ x = -(m * constantCoeffEqAdd (ρ x)).trace := by
   rw [show ρ x = finrankLeMinpoly ρ ℚ x from ((congrArg ρ (pi_eq_sum_univ' x)).trans (by simp only [map_sum, map_smul]; rfl)).trans
     (Fintype.linearCombination_apply _ _ _).symm]
@@ -67,12 +67,12 @@ include toAffinePoint pb
 theorem mIdentity_41 (h : m.IsSymm) (h' : m'.IsSymm) (e : subMemSubmodule ρ m = subMemSubmodule ρ m') : m = m' :=
   OptimalSubvarieties.JacobiForms.normDFunLikeEq h h' (MonoidHom.ext fun S => by
     obtain ⟨s, u⟩ := ((toAffinePoint n g r 𝔲 D ρ pb ℂ).2.1 _).2 ⟨0, 0, 0, _, by simp [SubringIsHomogeneousOneData], isSymm_add_transpose_self S.toAdd, rfl⟩
-    have := (inlIdentity_2 ℂ s).symm.trans ((congrArg (ofRealIdentity_3 ℂ · ⬝ᵥ s) e).trans (inlIdentity_2 ℂ s))
+    have := (inlIdentity_2 ℂ s).symm.trans ((congrArg (cast ℂ · ⬝ᵥ s) e).trans (inlIdentity_2 ℂ s))
     rw [u, sIdentity_22, neg_inj] at this
     exact congrArg OptimalSubvarieties.eeImpl this)
 include a
-theorem isSymmRelativeInequalityAt (h : RelativeInequalityAt ρ T μ) (u : s ∈ grImpl D.L D.w ℂ 2) :
-    (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s)).IsSymm ∧ RelativeInequalityAt ρ (T + distBound_6 g (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s))) (isUnitIffEval D s *ᵥ μ) := by
+theorem isSymmComplexStructureMatches (h : ComplexStructureMatches ρ T μ) (u : s ∈ grImpl D.L D.w ℂ 2) :
+    (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s)).IsSymm ∧ ComplexStructureMatches ρ (T + lowerRightBlock g (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s))) (isUnitIffEval D s *ᵥ μ) := by
   obtain ⟨-, b2Impl, b3Impl, -, -, phiInProof⟩ := toAffinePoint n g r 𝔲 D ρ pb ℂ
   have m1 := (a.l.extInProof_7 g r).1 ℂ
   obtain ⟨S, e⟩ := (phiInProof s).1 u
@@ -95,28 +95,28 @@ theorem isSymmRelativeInequalityAt (h : RelativeInequalityAt ρ T μ) (u : s ∈
   · simp
   · module
 theorem matrixGt_7 (nlImpl : ValuationSubringVolumeCondition) {t : FrameMatrix D μ₀ → Fin (g + r) → Fin (g + r) → ℂ} (subIsSymm : ∀ F, (Matrix.of (t F)).IsSymm)
-    (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, RelativeInequalityAt ρ T μ) (ht : ∀ T μ, RelativeInequalityAt ρ T μ → ∀ F, IsFrame D μ₀ μ F → Matrix.of (t F) = T ∧ AnalyticAt ℂ t F)
-    (tr : ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ T μ T', RelativeInequalityAt ρ T μ → RelativeInequalityAt ρ T' (a.map ofReal *ᵥ μ) → (ssImpl T').map im = (ssImpl T).map im)
-    (auImpl : ∀ μ ∈ hermitianDomain D μ₀, ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ i j, |a i j| + |a⁻¹ i j| ≤ C * (1 + ‖a.map ofReal *ᵥ μ‖) ^ N)
+    (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatches ρ T μ) (ht : ∀ T μ, ComplexStructureMatches ρ T μ → ∀ F, IsFrame D μ₀ μ F → Matrix.of (t F) = T ∧ AnalyticAt ℂ t F)
+    (tr : ∀ a, IsAut D μ₀ a → ∀ T μ T', ComplexStructureMatches ρ T μ → ComplexStructureMatches ρ T' (a.map ofReal *ᵥ μ) → (ssImpl T').map im = (ssImpl T).map im)
+    (auImpl : ∀ μ ∈ hermitianDomain D μ₀, ∃ (C : ℝ) (N : ℕ), ∀ a, IsAut D μ₀ a → ∀ i j, |a i j| + |a⁻¹ i j| ≤ C * (1 + ‖a.map ofReal *ᵥ μ‖) ^ N)
     (w : valuationSubringInProof_5 M k m f) : FrameAnalyticOnDetBijOnData D μ₀ 0 (subMemSubmodule ρ m) fun F => f (Matrix.of (t F)) := by
   refine ⟨fun F ⟨μ, h⟩ => ?_, fun μ F h b d => ?_, fun s u μ F h => ?_, fun μ F h => ?_⟩ <;> obtain ⟨T, hT⟩ := (pt μ).1 h.1 <;>
     obtain ⟨e, analyticAtGtPolynomial⟩ := ht T μ hT F h
   · have A : AnalyticAt ℂ (fun v => f (sym v)) (isTranscendenceBasisEqTrdeg T) := OptimalSubvarieties.UniformizingMaps.Q.continuousOnMemBall _ _ (a.valuationBound g r).1 (w.differentiableAtGtTop.comp (f := fun v i j => sym v i j)
       (fun v _ => (AnalyticAt.pi fun i => AnalyticAt.pi fun j => SiegelModularVarieties.SequenceOfBlowupsCondition.analyticAtGtSym analyticAt_id i j).differentiableAt.differentiableWithinAt)
-      fun v h => h) _ (show sym (isTranscendenceBasisEqTrdeg T) ∈ detEqUniv g r by rw [SiegelModularVarieties.SequenceOfBlowupsCondition.symIdentity_2 hT.1.1]; exact hT.1)
+      fun v h => h) _ (show sym (isTranscendenceBasisEqTrdeg T) ∈ upperLeftSiegelDomain g r by rw [SiegelModularVarieties.SequenceOfBlowupsCondition.symIdentity_2 hT.1.1]; exact hT.1)
     have := A.comp_of_eq' (f := fun F => isTranscendenceBasisEqTrdeg (Matrix.of (t F)))
       (AnalyticAt.pi fun p => analyticAt_pi_iff.1 (analyticAt_pi_iff.1 analyticAtGtPolynomial p.1.1) p.1.2) (congrArg isTranscendenceBasisEqTrdeg e)
     simp only [fun F => SiegelModularVarieties.SequenceOfBlowupsCondition.symIdentity_2 (subIsSymm F)] at this
     exact this.analyticWithinAt
   · rw [pow_zero, mul_one, e]
     exact congrArg f (ht T μ hT _ (matrixMulAssoc_5 d h)).1
-  · obtain ⟨s1, v⟩ := isSymmRelativeInequalityAt a toAffinePoint pb hT (neg_mem (show s ∈ S.G D ℂ 2 from u))
+  · obtain ⟨s1, v⟩ := isSymmComplexStructureMatches a toAffinePoint pb hT (neg_mem (show s ∈ S.G D ℂ 2 from u))
     refine (congrArg f (ht _ _ v _ (matrixMulAssoc_2 (addMulVecOneMulVec u) (detNeZero_10 u) ((pt _).2 ⟨_, v⟩)
       (by rwa [mulVec_mulVec, normIdentityLeAntisymmEq u, one_mulVec]))).1).trans ?_
     rw [e, w.idx T hT.1 _ s1, charPIsLocalRing, ← neg_neg (Matrix.trace _), ← inlIdentity_2, dotProduct_neg, neg_neg]
-  choose μ' e1 f1 using fun b : {b // ArithmeticActionCondition_2 D μ₀ b} => castInProof_14 b.2 h
+  choose μ' e1 f1 using fun b : {b // IsAut D μ₀ b} => castInProof_14 b.2 h
   choose T' h' using fun b => (pt _).1 (f1 b).1
-  let z := fun b : {b // ArithmeticActionCondition_2 D μ₀ b} => b.1.map ofReal *ᵥ μ
+  let z := fun b : {b // IsAut D μ₀ b} => b.1.map ofReal *ᵥ μ
   have i1Impl : ∀ i j, (fun b => b.1⁻¹ i j) ∈ S.PbImpl z := fun i j => (auImpl μ h.1).imp fun _ q => q.imp fun _ q b =>
     (le_add_of_nonneg_left (abs_nonneg _)).trans (q b.1 b.2 i j)
   have i2Impl : ∀ i j, (fun b => |ofRealIdentity (rankLeMinpoly (T' b)) i j|) ∈ S.PbImpl z := fun i j => (S.sumMembership_47 z fun p => S.sumMembership_47 z fun q => mul_mem (i1Impl p q)
@@ -163,7 +163,7 @@ theorem coeffIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (toAffinePoin
   have inj : Set.InjOn (subMemSubmodule ρ) u.support := fun x b y b' => mIdentity_41 toAffinePoint pb (q x b).1 (q y b').1
   have li := inj.leftInvOn_invFunOn
   choose! P hP using fun μ => (pt μ).1
-  have un : ∀ T μ, RelativeInequalityAt ρ T μ → P μ = T := fun T μ h =>
+  have un : ∀ T μ, ComplexStructureMatches ρ T μ → P μ = T := fun T μ h =>
     ((ht _ μ (hP μ ((pt μ).2 ⟨T, h⟩))).2.1 _ (ht T μ h).1).1.symm.trans ((ht T μ h).2.1 _ (ht T μ h).1).1
   refine ⟨fun μ => (∑ x ∈ u.support, u x) (P μ), ⟨0, u.support.image (subMemSubmodule ρ),
     fun χ F => u (Function.invFunOn (subMemSubmodule ρ) u.support χ) (Matrix.of (t F)), Finset.forall_mem_image.2 fun x b => ⟨?_,

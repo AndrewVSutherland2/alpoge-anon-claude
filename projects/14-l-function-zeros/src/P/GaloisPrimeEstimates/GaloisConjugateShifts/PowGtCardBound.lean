@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.PrimesIsGaloisTheory
 
-open ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem cardBoundIdentity_7 (c t : ℝ≥0) (j : ℕ) (x : ℝ≥0) : cardBound_2 (c * t) j (c * x) = c * cardBound_2 t j x := by
   unfold cardBound_2
@@ -59,10 +59,10 @@ theorem powGtCardBound_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCon
     linarith
   have hCardEqBy_97 : ∀ α : σ × Fin (2 ^ r), ∀ P ∈ ω.S, (Fintype.card w.D : ℝ) * (P : ℝ) ^ n * S ^ 20 ≤ Q₁ α.1 := by
     intro α P hP
-    have memComplSingletonIff : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ (by linarith)
+    have argumentInProof_436 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ (by linarith)
     have := h12 α.1
     have := hbig α.1 P hP
-    have : (Q₂ α.1 : ℝ) ≤ Q₂ α.1 * S ^ 20 := le_mul_of_one_le_right (Nat.cast_nonneg _) memComplSingletonIff
+    have : (Q₂ α.1 : ℝ) ≤ Q₂ α.1 * S ^ 20 := le_mul_of_one_le_right (Nat.cast_nonneg _) argumentInProof_436
     linarith
   have hAlgebraMapEqIntermediateField : (s : ℝ) ≤ S := by linarith
   have frameInProof_3 : B ≤ 3 * G := by linarith
@@ -89,10 +89,10 @@ theorem powGtCardBound_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCon
     intro x
     rw [hfst x]
     rcases x with x | x
-    · have memComplSingletonIff : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ (by linarith)
+    · have argumentInProof_436 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ (by linarith)
       have := h12 x.1
       have := h01Impl x.1
-      have : (Q₁ x.1 : ℝ) ≤ Q₁ x.1 * S ^ 20 := le_mul_of_one_le_right (Nat.cast_nonneg _) memComplSingletonIff
+      have : (Q₁ x.1 : ℝ) ≤ Q₁ x.1 * S ^ 20 := le_mul_of_one_le_right (Nat.cast_nonneg _) argumentInProof_436
       simp only [Sum.elim_inl]
       linarith
     · exact h12 x.1
@@ -106,7 +106,7 @@ theorem powGtCardBound_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCon
     rintro P (⟨α, j⟩ | ⟨α, j⟩) τ m μ
     · simp only [Sum.elim_inl, sumIdentityEqInl, inlEqMul, minEqCardBound]
     · simp only [Sum.elim_inr, sumIdentityEqInr, inrEqAdd, cardBoundIdentity_2]
-  refine monoInProof_16 (artinLSeries_43 h3 fun P _ => ?_) (by linarith) (by
+  refine monoInProof_16 (congr_weights h3 fun P _ => ?_) (by linarith) (by
     have : (3 : ℝ) / S = 1 / S + 2 / S := by ring
     linarith)
   funext i m μ

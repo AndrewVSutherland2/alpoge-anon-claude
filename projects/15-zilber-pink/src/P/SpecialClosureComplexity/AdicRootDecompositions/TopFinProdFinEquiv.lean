@@ -14,7 +14,7 @@ theorem valueEqZero_104 : NumberFieldIsTotallyRealCondition := by
   obtain ⟨ω, hω⟩ := h.subringIdentity
   obtain ⟨ι, hι⟩ := h.mvPolynomialEqElimSubmodule (k := D₀.n) 1
   rw [Matrix.map_one _ (map_zero _) (map_one _), mul_one] at hι
-  have pt := fun y (p : y ∈ pts D₀.L) => h.mvPolynomialEqAeval l hι p
+  have pt := fun y (p : y ∈ periodPoints D₀.L) => h.mvPolynomialEqAeval l hι p
   have gen : ∀ f x, P *ᵥ Top.U.subIffIdeal F (ω f *ᵥ isAlgebraicIff ι *ᵥ x) = ε *ᵥ (f • Top.U.subIffIdeal F x) := fun f x => by
     rw [← mvPolynomialIdentity_22, ← mvPolynomialIdentity_22, mulVec_mulVec, hω, mulVec_mulVec, Matrix.smul_mul, hι, smul_mulVec, mulVec_smul]
   have supportEqUpdate : ∀ x w, P *ᵥ Top.U.subIffIdeal F x = ε *ᵥ w → x = ∑ i, ω (w i) *ᵥ isAlgebraicIff ι *ᵥ Pi.single i 1 := fun x w q => h.xEqY_12 (by
@@ -88,11 +88,11 @@ theorem valueEqZero_104 : NumberFieldIsTotallyRealCondition := by
     rw [← aevalMatrixEq (algebraMap ℚ ℂ), Matrix.sum_apply]
     exact ((congrArg (algebraMap ℚ ℂ) this).trans (trace_eq_sum_embeddings ℂ)).trans
       (Fintype.sum_equiv (RingHom.equivRatAlgHom F ℂ).symm _ _ fun _ => rfl)
-  · obtain ⟨b, e⟩ := isIntegralFinrank (t := (isKillingDistinct D₀.L F *ᵥ P *ᵥ Top.U.subIffIdeal F (Pi.single k 1)) i) fun b => by
+  · obtain ⟨b, e⟩ := isIntegralFinrank (t := (killingMatrix D₀.L F *ᵥ P *ᵥ Top.U.subIffIdeal F (Pi.single k 1)) i) fun b => by
       obtain ⟨u, hu⟩ := h.gEqInl (Pi.single i b)
       rw [show elimSubmodule F ∘ Pi.single i b = Pi.single i (b : F) from funext fun a => by
         by_cases q : a = i <;> simp [Pi.single_apply, q]] at hu
-      exact ⟨u ⬝ᵥ (isKillingDistinct L' ℤ).col k, by rw [← h.evalIdentity_3 l hu, mulVec_single_one]; simp [dotProduct, zeroLocusGt, isKillingDistinct]⟩
+      exact ⟨u ⬝ᵥ (killingMatrix L' ℤ).col k, by rw [← h.evalIdentity_3 l hu, mulVec_single_one]; simp [dotProduct, zeroLocusGt, killingMatrix]⟩
     rw [singleIdentity_27, mulVec_mulVec, mulVec_single_one] at e
     exact (show _ = (b : F) from e) ▸ b.isIntegral_coe
 

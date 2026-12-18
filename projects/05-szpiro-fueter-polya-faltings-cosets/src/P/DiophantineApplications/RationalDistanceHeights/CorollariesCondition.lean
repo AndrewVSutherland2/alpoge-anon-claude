@@ -5,7 +5,7 @@ public import P.DiophantineApplications.EffectiveNumberFieldBounds.CorollariesCo
 
 noncomputable section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open NumberField IsDedekindDomain Module Polynomial AbcStatement
 
@@ -109,4 +109,4 @@ def CorollariesCondition_688 : Prop :=
 
 def CorollariesCondition_626 : Prop := InfiniteMetricCondition → EuclideanSpaceDistConditionCondition_6
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

@@ -21,39 +21,39 @@ private lemma polynomialNeZero_8 {d : Type} (P : Polynomial (MvPolynomial d ℂ)
   exact hw key.symm
 
 theorem polynomialDerivative_2 : MvPolynomialEvalCondition_15 := by
-  intro hC0Impl extInProof_31 g m d e _ _ _ U Q finsuppStrictBound q0 aevalElim_16
+  intro hC0Impl extInProof_31 g m d e _ _ _ U Q argumentInProof_399 q0 aevalElim_16
   classical
   obtain ⟨hh, mvPowerSeriesPderiv, oneLeExpExp⟩ := aevalElim_16
-  have hderImpl : ∀ j, subInProof_4 (Polynomial.derivative (Q.P j)) finsuppStrictBound (Sum.elim (U.x q0.1) q0.2 j) ≠ 0 :=
-    fun j => polynomialNeZero_8 _ _ (Q.sep j) finsuppStrictBound _ hh (oneLeExpExp j)
-  choose y analyticAtPiIff hMulDistinct_4 _ analyticAtPiIff_2 using fun j => hC0Impl d (Q.P j) finsuppStrictBound _ (oneLeExpExp j) (hderImpl j)
+  have hderImpl : ∀ j, subInProof_4 (Polynomial.derivative (Q.P j)) argumentInProof_399 (Sum.elim (U.x q0.1) q0.2 j) ≠ 0 :=
+    fun j => polynomialNeZero_8 _ _ (Q.sep j) argumentInProof_399 _ hh (oneLeExpExp j)
+  choose y analyticAtPiIff hMulDistinct_4 _ analyticAtPiIff_2 using fun j => hC0Impl d (Q.P j) argumentInProof_399 _ (oneLeExpExp j) (hderImpl j)
   obtain ⟨f, hf⟩ := U.imm q0.1 mvPowerSeriesPderiv
   have hAnalyticAtEqAnalyticAtPiIff : AnalyticAt ℂ U.x q0.1 := U.analyticAtGtPolynomial q0.1 mvPowerSeriesPderiv
   have hAnalyticAtIdentity_2 : AnalyticAt ℂ (fun v (p : matrixInProof_34 g) => U.x v (f p)) q0.1 :=
     analyticAt_pi_iff.mpr fun p => analyticAt_pi_iff.mp hAnalyticAtEqAnalyticAtPiIff (f p)
   obtain ⟨ψ, hHleftHright, hψφ, -⟩ := extInProof_31 (matrixInProof_34 g) (fun v p => U.x v (f p)) q0.1 hAnalyticAtIdentity_2 hf
-  have hinImpl : (fun w (p : matrixInProof_34 g) => y (Sum.inl (f p)) w) finsuppStrictBound = fun p => U.x q0.1 (f p) := by
+  have hinImpl : (fun w (p : matrixInProof_34 g) => y (Sum.inl (f p)) w) argumentInProof_399 = fun p => U.x q0.1 (f p) := by
     funext p
     exact hMulDistinct_4 (Sum.inl (f p))
   refine ⟨fun w => (ψ (fun p => y (Sum.inl (f p)) w), fun k => y (Sum.inr k) w), ?_, ?_, ?_⟩
   · refine AnalyticAt.prod (hHleftHright.comp_of_eq (analyticAt_pi_iff.mpr fun p => analyticAtPiIff _) hinImpl) ?_
     exact analyticAt_pi_iff.mpr fun k => analyticAtPiIff _
   · refine Prod.ext ?_ (funext fun k => hMulDistinct_4 (Sum.inr k))
-    show ψ ((fun w (p : matrixInProof_34 g) => y (Sum.inl (f p)) w) finsuppStrictBound) = q0.1
+    show ψ ((fun w (p : matrixInProof_34 g) => y (Sum.inl (f p)) w) argumentInProof_399) = q0.1
     rw [hinImpl]
     exact hψφ.self_of_nhds
   · have hcont : ∀ j, ContinuousAt
-        (fun p : (d → ℂ) × ZModTailDistSigData g e => (p.1, Sum.elim (U.x p.2.1) p.2.2 j)) (finsuppStrictBound, q0) := by
+        (fun p : (d → ℂ) × ZModTailDistSigData g e => (p.1, Sum.elim (U.x p.2.1) p.2.2 j)) (argumentInProof_399, q0) := by
       intro j
       refine continuousAt_fst.prodMk ?_
       cases j with
       | inl i =>
-        exact ((analyticAt_pi_iff.mp hAnalyticAtEqAnalyticAtPiIff i).continuousAt).comp (x := (finsuppStrictBound, q0))
+        exact ((analyticAt_pi_iff.mp hAnalyticAtEqAnalyticAtPiIff i).continuousAt).comp (x := (argumentInProof_399, q0))
           (f := fun p : (d → ℂ) × ZModTailDistSigData g e => p.2.1) continuous_snd.fst.continuousAt
       | inr k =>
         exact ((continuous_apply k).comp continuous_snd.snd).continuousAt
     have hroots := Filter.eventually_all.2 fun j => Filter.Tendsto.eventually (hcont j) (analyticAtPiIff_2 j)
-    have hback := Filter.Tendsto.eventually (continuous_snd.fst.tendsto (finsuppStrictBound, q0)) hψφ
+    have hback := Filter.Tendsto.eventually (continuous_snd.fst.tendsto (argumentInProof_399, q0)) hψφ
     filter_upwards [hroots, hback] with p hp hAevalIdentity_45 hs
     have key : ∀ j, Sum.elim (U.x p.2.1) p.2.2 j = y j p.1 := fun j => hp j (hs.2.2 j)
     refine Prod.ext ?_ (funext fun k => key (Sum.inr k))

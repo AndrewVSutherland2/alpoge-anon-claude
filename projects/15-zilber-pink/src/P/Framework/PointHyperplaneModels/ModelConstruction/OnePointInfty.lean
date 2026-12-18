@@ -67,7 +67,7 @@ theorem OnePointZModCondition.topSetoidMembershipEq (hz : OnePointZModCondition 
   have o : L2Filtration.IsOpposite (σ.d.mapFiltration ((B.ofWeight ψ).F (evalEqZero_13 s))) (σ.d.mapFiltration ((B.ofWeight ψ).H (pointCovector s))) :=
     σ.topInProof (_, _) hg
   rw [PerfectRingOnePointTheory.submoduleIdentityEqvEq _ s, (σ.continuousContinuousEq hg (inlSetoid B ψ ψ s)).1,
-    IdealIndRenameBindData.matrixBound o ((o.sEqStep _).1 (matrixIdentity_36 σ.d o (inlSetoid B ψ ψ s)).1)
+    ConePairingsCancelAt.matrixBound o ((o.sEqStep _).1 (matrixIdentity_36 σ.d o (inlSetoid B ψ ψ s)).1)
       ((o.sEqStep _).1 (matrixIdentity_36 σ.d o (hz.comapBound ψ s)).1), (hz.matrixIdentity_1291 σ ψ s).1, add_zero]
 theorem OnePointZModCondition.setoidBound_6 (hz : OnePointZModCondition B z) (σ : MvPolynomialSmallAevalIsLeftData (setoidInProof_18 B)) (ψ s) :
     conePairing (σ.d.mapFiltration (z s)) (σ.d.mapFiltration (B.ofWeight ψ).V) / 2 ≤
@@ -77,8 +77,8 @@ theorem OnePointZModCondition.setoidBound_6 (hz : OnePointZModCondition B z) (σ
     σ.topInProof (_, _) hg
   have cardBound_4 := (o.sEqStep _).1 (matrixIdentity_36 σ.d o (inlSetoid B ψ ψ s)).1
   have mulLeCast := (o.sEqStep _).1 (matrixIdentity_36 σ.d o (hz.comapBound ψ s)).1
-  have e := IdealIndRenameBindData.matrixBound (x := σ.d.mapFiltration ((B.ofWeight ψ).F (pointVector s))) (z := σ.d.mapFiltration (z s)) o.symm
-    (by unfold IdealIndRenameBindData; linarith) (by unfold IdealIndRenameBindData; linarith)
+  have e := ConePairingsCancelAt.matrixBound (x := σ.d.mapFiltration ((B.ofWeight ψ).F (pointVector s))) (z := σ.d.mapFiltration (z s)) o.symm
+    (by unfold ConePairingsCancelAt; linarith) (by unfold ConePairingsCancelAt; linarith)
   rw [hz.topSetoidMembershipEq σ ψ s, PointHyperplaneModel.pointFiltration, matrixEq, matrixIdentity_2,
     (σ.continuousContinuousEq hg (inlSetoid B ψ ψ s)).2, e, (hz.matrixIdentity_1291 σ ψ s).2]
   push_cast; linarith

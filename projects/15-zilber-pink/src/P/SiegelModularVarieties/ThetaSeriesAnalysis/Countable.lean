@@ -2,7 +2,7 @@ import P.SiegelModularVarieties.ThetaSeriesAnalysis.All
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.Lim
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.MvPolynomialEqT
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.SymAbsSubAbsLeAbsSub
-import P.SiegelModularVarieties.ThetaSeriesAnalysis.ProveClosedDistanceConstraints
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.AnalyticOnNhdAndFderivIsPolynomial
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.MvPolynomialIffHyperfilter
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.ContDiffPiAdj
 

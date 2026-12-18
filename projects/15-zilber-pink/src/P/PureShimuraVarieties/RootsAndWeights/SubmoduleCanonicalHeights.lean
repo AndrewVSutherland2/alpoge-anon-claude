@@ -15,7 +15,7 @@ variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : dualNumber} {ι
   {z : FlipCondition m ℝ} {n : valuationSubringArithmeticAction → ℤ} {K : SchemeBranchSmoothCurveIntegralData E} {γ : Matrix (Fin m) ι ℂ} {α δ : ℂ} {X : valuationSubringArithmeticAction → PrimrecConstCondition ι} {c : FlipCondition m ℂ}
 
 open NormedSpace in
-theorem expIdentity_192 {k : ℕ} {L : LieLattice k} {J y : MatrixMvPolynomialCondition k ℝ} {t : FlipCondition k ℝ} (hJImpl : J ∈ pts L) (hy : y ∈ hermitianDomain L J) (b : MvPolynomialIsHomogeneousCondition L t) (s : t * t = 1)
+theorem expIdentity_192 {k : ℕ} {L : LieLattice k} {J y : MatrixMvPolynomialCondition k ℝ} {t : FlipCondition k ℝ} (hJImpl : J ∈ periodPoints L) (hy : y ∈ hermitianDomain L J) (b : MvPolynomialIsHomogeneousCondition L t) (s : t * t = 1)
     (u : t *ᵥ J = J) (v : t *ᵥ y = y) : ∃ Y, t *ᵥ Y = Y ∧ y = exp (ad L ℝ Y) *ᵥ J := by
   obtain ⟨Y, p, -, rfl⟩ := (lieInProof_3 _ L J hJImpl).2.2.2.2.2.1 y hy
   replace p : PureShimura.L.PpImpl L J Y := by
@@ -74,7 +74,7 @@ theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E 
     have y := k.matrixInProof_4 (subIffIdeal ℂ ((1 + t) *ᵥ Pi.single l 1))
     exact congrArg _ (k.f.inj (w.mul y) (y.mul w) (by
       rw [← matrixIdentity_420, ← ofRealIdentity_7, v _ (by rw [mulVec_mulVec, mul_add, s, mul_one, add_comm]), ofRealIdentity_7]) (.refl ℂ) :)
-  have hJImpl : J ∈ pts D.L := connectedComponentIn_subset _ _ R.mem.1
+  have hJImpl : J ∈ periodPoints D.L := connectedComponentIn_subset _ _ R.mem.1
   have ht : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_6 t) := Top.U.SubalgebraMatrixCondition_2.ofRealIdentity_3 ℝ iso.2.2.1
   obtain ⟨Y, algebraMapTrace, rfl⟩ := expIdentity_192 hJImpl ((connectedComponentIn_eq R.mem.1).le hy) ht
     ((Top.U.mvPolynomialIdentity_15 t t).symm.trans (s ▸ Top.U.mvPolynomialEqOne)) fromRowsEqMul ty

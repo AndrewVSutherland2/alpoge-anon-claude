@@ -82,7 +82,7 @@ end Val
 def submoduleRatFunc (c : K) (z : ℤ → Submodule K W) : Submodule K (RatFunc K ⊗[K] W) :=
   Submodule.span K {w | ∃ (a : ℤ), ∃ r ∈ idealMvPowerSeries (c : OnePoint K), ∃ x ∈ z a, w = aevalIdentity c ^ (-a) • r ⊗ₜ x}
 
-section submoduleRatFunc
+section logSampleCard
 variable {c : K} {z z' : ℤ → Submodule K W}
 theorem aevalIdentityMembership_3 (a : ℤ) {r : RatFunc K} (hr : r ∈ idealMvPowerSeries (c : OnePoint K)) {x : W} (hx : x ∈ z a) :
     aevalIdentity c ^ (-a) • r ⊗ₜ x ∈ submoduleRatFunc c z := Submodule.subset_span ⟨a, r, hr, x, hx, rfl⟩
@@ -114,7 +114,7 @@ theorem aevalIdentityMemOnePoint_4 (anti : Antitone z) {a : ℤ} {φ : Module.Du
   rcases le_or_gt a a' with ha | ha
   · simp [hφ x (anti ha hx)]
   · exact (idealMvPowerSeries _).mul_mem (aevalIdentityMemOnePoint c (by omega)) ((idealMvPowerSeries _).smul_mem hr _)
-end submoduleRatFunc
+end logSampleCard
 
 structure mvPowerSeries_2 {k : ℕ} (b : Fin k → K) (z : Fin k → ℤ → Submodule K W) (c : ℤ) (w : RatFunc K ⊗[K] W) : Prop where
   node : ∀ v, w ∈ submoduleRatFunc (b v) (z v)

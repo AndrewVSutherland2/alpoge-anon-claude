@@ -8,7 +8,7 @@ namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix Complex SymplecticEmbeddingZilberPink.B PureShimura.mvPolynomialInProof_2 Filter Topology Metric
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 toLexInProof submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity den spanBound polynomialMvPolynomial adjoinLeSubmodule IdealIndRenameBindData)
 open SiegelModularVarieties.colIdentityMemValuationSubring (fractionRingAlgebraMap matrixIff coreCondition mulEqOne_16)
-theorem spanBoundGt (a2 : SiegelModularVarieties.submoduleMatrix_4) (st : SiegelModularVarieties.SubgroupOverCondition) (lc : SiegelModularVarieties.IsCompactSpanBoundCondition) (j2Impl : SiegelModularVarieties.SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (matrixInProof_8 : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleSymCondition) (isHomogeneousIdentity : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (lv : F.CanonicalHeightsImpl) {g N D ρ π 𝒯}
+theorem spanBoundGt (a2 : SiegelModularVarieties.submoduleMatrix_4) (st : SiegelModularVarieties.SubgroupOverCondition) (lc : SiegelModularVarieties.IsCompactSpanBoundCondition) (j2Impl : SiegelModularVarieties.SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (matrixInProof_8 : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleSymCondition) (isHomogeneousIdentity : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (lv : F.MemCongruenceSubgroupIff) {g N D ρ π 𝒯}
     (s : InjectiveLinearMapCondition D ρ π) (maxLeMaxRightMap : 3 ∣ N) (lamIdentity : SiegelModularVarieties.MatrixZModCondition g N 𝒯) : ∃ (Λ : _) (k r : ℕ) (H : _ → ℂ) (t : _ → Pt g), (∀ τ ∈ pNeEval g, t (π τ) = τ) ∧
       (∀ y ∈ D.X, H y ≠ 0) ∧ SubgroupMemPtsMvPolynomialDerivData D N Λ k fun y (I : Fin r → toLexInProof g N) => H y * ∏ l, spanBound N (t y) (I l) := by
   classical
@@ -24,7 +24,7 @@ theorem spanBoundGt (a2 : SiegelModularVarieties.submoduleMatrix_4) (st : Siegel
     let ⟨τ, u, q⟩ := h.bij.2.2 m; q ▸ a τ u
   obtain ⟨im, H, h1, p, q, p0, q0, h2⟩ := h.wt ht fr isHomogeneousIdentity
   obtain ⟨r, hr⟩ : ∃ r, r + 1 = 2 * e * q := ⟨_, Nat.succ_pred_eq_of_pos (by positivity)⟩
-  obtain ⟨Φ, f1, f2⟩ : ∃ Φ : submoduleAddSubmonoid g →* memPts D.n, (∀ β, ArithmeticActionCondition_2 D.L D.y₀ (Φ β)) ∧ ∀ β, subgroupInProof b β.1 (Φ β).1 := by
+  obtain ⟨Φ, f1, f2⟩ : ∃ Φ : submoduleAddSubmonoid g →* memPts D.n, (∀ β, IsAut D.L D.y₀ (Φ β)) ∧ ∀ β, subgroupInProof b β.1 (Φ β).1 := by
     choose Φ f1 f2 using h.existsIsAlgebraic l2Impl
     exact ⟨.mk' Φ fun β δ => Units.ext ((f2 _).toPIdentity h.inj (mulEqOne_16 _) ((f2 β).mul (f2 δ))), f1, f2⟩
   have le : (adjoinLeSubmodule g N).map Φ ≤ D.subMembership N := by

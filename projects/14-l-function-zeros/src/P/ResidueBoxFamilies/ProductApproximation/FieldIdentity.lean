@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogLeLogIffPowLeTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogLeLogIffPowLeTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -55,7 +55,7 @@ theorem fieldIdentity : ∀ c' : ℕ, ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ,
     have := Real.exp_one_lt_d9
     linarith
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hs.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hs.scales.hPowLeH
   have hLogBound_37 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
   have hLogLeS_3 : 0 ≤ Real.log h := Real.log_nonneg hh1Impl
   have hhT : Real.log (h * sc.T) = Real.log h + Real.log sc.T :=
@@ -109,4 +109,4 @@ theorem fieldIdentity : ∀ c' : ℕ, ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ,
     rw [hsplit]
     exact mul_le_mul_of_nonneg_right hk2Impl (by positivity)
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogLeLogIffPowLeTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogLeLogIffPowLeTheory

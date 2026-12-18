@@ -424,7 +424,7 @@ theorem infinitePlaceMvPolynomial : ArithmeticSubmoduleMatrixCondition_24 := by
     have hsum := Finset.sum_le_sum htermImpl
     have hInfEqNormPosIff : 0 < ‖τ (𝒜.toSubmoduleAlg c t ϑ 𝒜.inf)‖ := norm_pos_iff.2 ((map_ne_zero τ).2 (hbv _))
     have hLamIdentity : 0 < |(DepMatrixCarrier (.inr (.inr 1)) : ℝ)| := abs_pos.2 (by exact_mod_cast hCls_7)
-    have differentiableOnEqExp : Real.log |(DepMatrixCarrier (.inr (.inr 1)) : ℝ)| ≤ Real.log 2 + Real.log ‖τ (𝒜.toSubmoduleAlg c t ϑ 𝒜.inf)‖ := by
+    have argumentInProof_397 : Real.log |(DepMatrixCarrier (.inr (.inr 1)) : ℝ)| ≤ Real.log 2 + Real.log ‖τ (𝒜.toSubmoduleAlg c t ϑ 𝒜.inf)‖ := by
       rw [← Real.log_mul two_ne_zero hInfEqNormPosIff.ne']
       exact Real.log_le_log hLamIdentity hCls_5
     have hl2Impl : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith

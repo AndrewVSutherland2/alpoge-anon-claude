@@ -1,10 +1,10 @@
 module
 public import P.GaloisGeometryBaseChange.ResidueStepBounds.AevalIdentity
 public import P.GaloisGeometryBaseChange.ResidueStepBounds.MulLeMatrix
-public import P.GaloisGeometryBaseChange.BaseChangeData.HSPrimesENNRealNe
+public import P.GaloisGeometryBaseChange.BaseChangeData.DirectSumIdentity92
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogCardLeAdd
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.ComapMatrixEq
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 
 @[expose] public section
@@ -36,8 +36,8 @@ theorem resLeToReal (p : valuationSubringInProof L) {S S' : h.W.M.Sub Unit} (hS 
   have hA1 : (h.res p).red S ⊔ (h.res p).red S' ≤ (h.res p).red (S ⊔ S') :=
     sup_le ((h.res p).red.mono le_sup_left) ((h.res p).red.mono le_sup_right)
   have hc := (h.res p).matrixSub_3 (toidealMvPowerSeries (Matrix.fromCols (1 : Matrix Unit Unit ℤ) 1)) (S.directSum S')
-  rw [IsoMapSumProdDistribTheory.toFInProof, IsoMapSumProdDistribTheory.directSumSubmodulesIdentity_9, (h.res p).polynomialIdentityIdentity_3,
-    IsoMapSumProdDistribTheory.matrixFromCols_4, IsoMapSumProdDistribTheory.directSumSubmodulesIdentity_9, ← IsoMapSumProdDistribTheory.matrixIdentity_194] at hc
+  rw [IsoMapSumProdDistribTheory.toFInProof, IsoMapSumProdDistribTheory.directSumIdentity_9, (h.res p).polynomialIdentityIdentity_3,
+    IsoMapSumProdDistribTheory.matrixFromCols_4, IsoMapSumProdDistribTheory.directSumIdentity_9, ← IsoMapSumProdDistribTheory.matrixIdentity_194] at hc
   have ht := ENNReal.toReal_mono (IsoMapSumProdDistribTheory.hSPrimesENNRealNe h S S' hS hS' p) hc
   rw [FiniteMassSubmoduleSystem.relIdentity_4] at ht
   unfold RealValuedLattice.rel at ht

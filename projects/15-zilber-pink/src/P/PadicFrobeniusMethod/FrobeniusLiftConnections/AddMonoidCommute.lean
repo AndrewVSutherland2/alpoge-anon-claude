@@ -68,13 +68,13 @@ open filterInProof
 variable (a : addSubgroupLam R n m) (F : filterInProof A) {F' : filterInProof A'} (x : R →+* A) (u : Fin m → A) {δ : KillKillData A}
 def existsFderivContDiff (i : Fin m) : AddMonoid.End R := (a.d i).toLinearMap.toAddMonoidHom
 @[simp] theorem addMonoidEndEq (i : Fin m) (f : R) : a.existsFderivContDiff i f = a.d i f := rfl
-def subgroupEquivEval (i : Fin m) : AddMonoid.End (n → R) := AddMonoidHom.mk' (fun v => a.d i ∘ v + v ᵥ* a.B i) fun v w => by
+def connectionOp (i : Fin m) : AddMonoid.End (n → R) := AddMonoidHom.mk' (fun v => a.d i ∘ v + v ᵥ* a.B i) fun v w => by
   ext; simp only [add_vecMul, Pi.add_apply, Function.comp_apply, map_add]; ring
-theorem addIdentity_414 (i : Fin m) (v : n → R) : a.subgroupEquivEval i v = a.d i ∘ v + v ᵥ* a.B i := rfl
+theorem addIdentity_414 (i : Fin m) (v : n → R) : a.connectionOp i v = a.d i ∘ v + v ᵥ* a.B i := rfl
 theorem mulEqSubring (i j : Fin m) : Commute (a.existsFderivContDiff i) (a.existsFderivContDiff j) := AddMonoidHom.ext (a.mvPolynomialNeAeval i j)
 theorem mulEqAdd_6 {k : Type} (δ : KillKillData A) (M : Matrix k n A) (N : Matrix n n A) : (M * N).map δ = M.map δ * N + M * N.map δ := by
   ext i j; simp [mul_apply, Finset.sum_add_distrib, add_comm, mul_comm]
-theorem commuteInProof (i j : Fin m) : Commute (a.subgroupEquivEval i) (a.subgroupEquivEval j) := AddMonoidHom.ext fun v => funext fun c => by
+theorem commuteInProof (i j : Fin m) : Commute (a.connectionOp i) (a.connectionOp j) := AddMonoidHom.ext fun v => funext fun c => by
   have e := fun i j => congrFun (congrFun (mulEqAdd_6 (a.d i) (of fun _ : Unit => v) (a.B j)) ()) c
   have := congrFun (congrArg (v ᵥ* ·) (a.evalEqZero_7 i j)) c
   change ∀ i j, a.d i ((v ᵥ* a.B j) c) = (a.d i ∘ v ᵥ* a.B j) c + (v ᵥ* (a.B j).map (a.d i)) c at e
@@ -109,13 +109,13 @@ def idealSpan_4 : R →+* A where
   map_mul' := a.mulIdentity_1267 F x u a.mulEqSubring (fun i f w => ((a.d i).leibniz f w).trans ((add_comm _ _).trans (congrArg (· + _)
     (mul_comm _ _)))) (map_mul x)
 def la (b : n) : (n → R) →+ A := (x : R →+ A).comp (Pi.evalAddMonoidHom _ b)
-def Y : Matrix n n A := of fun c b => F.T a.subgroupEquivEval u (la x b) (Pi.single c 1)
+def Y : Matrix n n A := of fun c b => F.T a.connectionOp u (la x b) (Pi.single c 1)
 theorem idealSpanEqAdd {t : Fin m → R} (h : ∀ i j, a.d i (t j) = if i = j then 1 else 0) (j : Fin m) :
     a.idealSpan_4 F x u (t j) = x (t j) + F.π * u j := (a.xLeSubring_3 F x u (s := {j}) fun i => by simp [h]).trans (by simp)
 theorem idealSpanEqX_2 : a.idealSpan_4 F x 0 = x := RingHom.ext (F.minIdentity _)
 theorem oneIdentity_7 : a.Y F x 0 = 1 := Matrix.ext fun c b => (F.minIdentity _ _).trans (by
   by_cases e : c = b <;> simp [la, e, one_apply])
-theorem idealSpanIdentity_42 (v : n → R) (b : n) : F.T a.subgroupEquivEval u (la x b) v = (a.idealSpan_4 F x u ∘ v ᵥ* a.Y F x u) b := by
+theorem idealSpanIdentity_42 (v : n → R) (b : n) : F.T a.connectionOp u (la x b) v = (a.idealSpan_4 F x u ∘ v ᵥ* a.Y F x u) b := by
   conv_lhs => rw [pi_eq_sum_univ' v, map_sum]
   refine Finset.sum_congr rfl fun c _ => a.mulIdentity_1267 F x u a.commuteInProof (fun i f w => funext fun c => ?_) (fun f w => map_mul x _ _) _ _
   simp [addIdentity_414, smul_vecMul, mul_add, mul_comm, add_assoc, add_left_comm]
@@ -137,7 +137,7 @@ theorem idealSpanIdentity_14 (r : F.subalgebraInProof_5 δ) {α : Fin m → A} (
     simp [la, addIdentity_414, vecMul, dotProduct, mul_add, Finset.mul_sum, mul_comm, mul_left_comm]
   · rw [Finset.sum_mul, Matrix.sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [smul_mul_assoc, idealSpanIdentity_42, show a.subgroupEquivEval j (Pi.single c 1) = a.B j c by ext i; by_cases e : i = c <;> simp [addIdentity_414, e]]; rfl
+    rw [smul_mul_assoc, idealSpanIdentity_42, show a.connectionOp j (Pi.single c 1) = a.B j c by ext i; by_cases e : i = c <;> simp [addIdentity_414, e]]; rfl
 theorem mulMembership_42 {Γ : Subring (A × A')} {M N : Matrix n n A} {M' N' : Matrix n n A'} (h : ∀ i j, (M i j, M' i j) ∈ Γ)
     (k : ∀ i j, (N i j, N' i j) ∈ Γ) (i j : n) : ((M * N) i j, (M' * N') i j) ∈ Γ := by
   rw [mul_apply, mul_apply, prod_mk_sum]; exact sum_mem fun c _ => mul_mem (h i c) (k c j)
@@ -151,7 +151,7 @@ theorem gen (b : addSubgroupLam R' n m') (η : R' →+* R) (t : Fin m' → R) (h
   obtain ⟨V, hV⟩ : ∃ V : Fin m' → A⟦X⟧, ∀ k, F.psImpl.matrixInProof_121 (ringHomGt_2 r1) (mvPolynomialPolynomial_3 u) (fun I => C (x (finrankEqSubmodule a.existsFderivContDiff I (t k)))) = V k := ⟨_, fun _ => rfl⟩
   have mvPolynomialBound : F.submoduleResidueField F.psImpl (grImpl C) := subEqZeroElim _ (fun k z n => by
     rw [psImpl, RingHom.mem_ker, map_C, Ideal.Quotient.eq_zero_iff_mem.2 n, map_zero]) rfl
-  have valueEqZero_27 : ∀ k, (C (u₀ k) + V k, u₀ k) ∈ grImpl constantCoeff := fun k => by
+  have argumentInProof_442 : ∀ k, (C (u₀ k) + V k, u₀ k) ∈ grImpl constantCoeff := fun k => by
     have := F.existsZModIsOfFinAddOrder.matrixInProof_121 (ringHomGt_2 r1) r1 (fun _ => constantCoeffMembership_2 _) (constantCoeffMembership (u := u)) fun I => constantCoeffMembership_2 (x (finrankEqSubmodule a.existsFderivContDiff I (t k)))
     rw [hV, matrixEqMul_53, tendstoGtAtTop, zero_mul] at this
     simpa using add_mem (constantCoeffMembership_2 (u₀ k)) this
@@ -164,7 +164,7 @@ theorem gen (b : addSubgroupLam R' n m') (η : R' →+* R) (t : Fin m' → R) (h
   obtain ⟨a1, a2⟩ := a.idealSpanIdentity_14 (u := mvPolynomialPolynomial_3 u) (x := C.comp x) F.comapInProof (α := 0) fun f => (derivativeIdentity _).trans (by simp)
   obtain ⟨b1Impl, b2Impl⟩ := b.idealSpanIdentity_14 (u := fun k => C (u₀ k) + V k) (x := C.comp y) F.comapInProof (α := 0) fun f => (derivativeIdentity _).trans (by simp)
   obtain ⟨a3, a4Impl⟩ := a.idealSpanMembership_2 F.existsZModIsOfFinAddOrder (x := C.comp x) (x' := x) (constantCoeffMembership (u := u)) fun _ => constantCoeffMembership_2 _
-  obtain ⟨b3Impl, b4Impl⟩ := b.idealSpanMembership_2 F.existsZModIsOfFinAddOrder (x := C.comp y) (x' := y) valueEqZero_27 fun _ => constantCoeffMembership_2 _
+  obtain ⟨b3Impl, b4Impl⟩ := b.idealSpanMembership_2 F.existsZModIsOfFinAddOrder (x := C.comp y) (x' := y) argumentInProof_442 fun _ => constantCoeffMembership_2 _
   obtain ⟨ackBound_2, ackBound_3⟩ := a.idealSpanMembership_2 F.existsNumberFieldSubalgebra (x := C.comp x) (x' := x) (singleInProof_4 (u := u)) fun _ => F.powerSeriesEqAeval _
   obtain ⟨pointSubmoduleLePow, phiInProof⟩ := b.idealSpanMembership_2 F.existsNumberFieldSubalgebra (x := C.comp y) (x' := y) Vleft fun _ => F.powerSeriesEqAeval _
   have Vright : ∀ k, diagonalEqSubmoduleZMod (a.idealSpan_4 F.psImpl (C.comp x) (mvPolynomialPolynomial_3 u) (t k)) = F.psImpl.π * diagonalEqSubmoduleZMod (C (u₀ k) + V k) := fun k => by

@@ -63,7 +63,7 @@ theorem matrixIdentity_161 (h : Compatible X Y) {s t} (hst : s ≠ t) : conePair
 theorem setoidEqPow (X : PointHyperplaneModel a) (s) : radius (X.pointFiltration s) ^ 2 = pairing X X / 2 := by
   rw [← matrixEqPow, matrixIdentity_193 X.topConstSmul]
 
-theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : IdealIndRenameBindData (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) :=
+theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : ConePairingsCancelAt (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) :=
   ((Y.setoidInProof_4 hst).sEqStep _).1 (h.setoidInProof_9 hst).1
 
 theorem distIdentity_57 (h : Compatible X Y) (s) :

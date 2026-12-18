@@ -180,7 +180,7 @@ theorem hcardCard_11 : ExplicitBoundsCountingFieldsBounds := by
     have : 0 < card σ := Fintype.card_pos_iff.mpr ⟨i⟩
     omega
   have ha' : (1 : ℝ) ≤ a := by exact_mod_cast ha
-  have hBLeSubmoduleSystem : (9 * ((c : ℝ) + 1) * (81 * (a : ℝ) ^ 3 + 1)) ^ (8 * a ^ 2) ≤ J := by
+  have argumentInProof_276 : (9 * ((c : ℝ) + 1) * (81 * (a : ℝ) ^ 3 + 1)) ^ (8 * a ^ 2) ≤ J := by
     have h1 : (9 * (c + 1) * (81 * a ^ 3 + 1)) ^ (8 * a ^ 2) ≤
         (m + 2) ^ maxInProof_16 (243 * a ^ 3 + 2) :=
       (ExplicitBoundsCountingFieldsBounds.powLeMax_59 ha hc).trans (Nat.pow_le_pow_left (by omega) _)
@@ -193,7 +193,7 @@ theorem hcardCard_11 : ExplicitBoundsCountingFieldsBounds := by
   have hb1 : (1 : ℝ) ≤ 9 * ((c : ℝ) + 1) * (81 * (a : ℝ) ^ 3 + 1) := by nlinarith
   have ha2Impl : 0 < a ^ 2 := pow_pos (by omega) 2
   have hn : 8 * a ^ 2 ≠ 0 := by omega
-  have hJB : 9 * ((c : ℝ) + 1) * (81 * (a : ℝ) ^ 3 + 1) ≤ J := (le_self_pow₀ hb1 hn).trans hBLeSubmoduleSystem
+  have hJB : 9 * ((c : ℝ) + 1) * (81 * (a : ℝ) ^ 3 + 1) ≤ J := (le_self_pow₀ hb1 hn).trans argumentInProof_276
   have hJ0Impl : 0 < J := by linarith
   have ha0 : (a : ℝ) ≠ 0 := (by linarith : (0 : ℝ) < a).ne'
   obtain ⟨u, hu⟩ : ∃ u : ℝ, u = J / (8 * (a : ℝ) ^ 2) := ⟨_, rfl⟩

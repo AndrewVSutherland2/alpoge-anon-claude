@@ -8,7 +8,7 @@ namespace MixedShimuraBounds.AdjContDiffPiTheory
 open MixedSiegelBounds MixedSiegelBounds.C SiegelModularVarieties SiegelOptimalBounds SiegelOptimalBounds.P SiegelOptimalBounds.DeprecatedContDiffTheory Matrix Complex Finset
 open MixedSiegelBounds.C.GroundNumberFieldCondition_5 hiding symInProof topEqLam
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 matrixInProof_34 sym isTranscendenceBasisEqTrdeg)
-open OptimalSubvarieties (detEqUniv rankLeMinpoly)
+open OptimalSubvarieties (upperLeftSiegelDomain rankLeMinpoly)
 open MaxSynthPendingDepthDifferentiableTheory (submoduleInProof_4 SubringPullCondition_3 pull W)
 open PureShimuraBounds.PolydiscPointCounting (V)
 open scoped ContDiff
@@ -71,7 +71,7 @@ theorem mulIdentity_830 (schemeSetting : ExpSymExpCondition) (elimEqMonomial : I
     (rangeExacts : SubmoduleDenCondition_2) (degreeEqPow : SubmoduleCardCondition_2) (lim : SubringCharZeroCondition_2) {M b R B : ℕ} (valuationLtOne : SiegelOptimalBounds.ValuationCondition (g + 1) M b) (hb : b ≤ R) (hr : g + r + a ≤ R) (hB : E 4 R ≤ B) :
     ∃ (I : Type) (_ : Fintype I) (_ : DecidableEq I) (L : List (submoduleInProof_4 I)) (Y : (I → ℝ) → Pt (g + r)) (z : (I → ℝ) → V a) (s : submoduleExt I),
       Fintype.card I ≤ B ∧ SubmoduleCardCondition_3 L 14 B ∧ PureShimuraBounds.PolydiscPointCounting.LtAckRightAckMonoRightTheory.BsImpl L z B ∧ (Function.Injective fun t => (Y t, z t)) ∧
-      (∀ t, Y t ∈ detEqUniv g r ∧ s t ≠ 0) ∧ (∀ p, CondSuccCondition R p → ∀ w ∈ PureShimuraBounds.PolydiscPointCounting.submoduleInProof_39 a, ∃ t, Y t = p ∧ z t = w) ∧
+      (∀ t, Y t ∈ upperLeftSiegelDomain g r ∧ s t ≠ 0) ∧ (∀ p, CondSuccCondition R p → ∀ w ∈ PureShimuraBounds.PolydiscPointCounting.submoduleInProof_39 a, ∃ t, Y t = p ∧ z t = w) ∧
       (∀ i j, StdElimCondition L B fun t => Y t i j) ∧ ∀ k, StdElimCondition L B fun t => s t * OptimalSubvarieties.co M (Y t) k := by
   classical
   have hM : submoduleInProof_23 g M := ⟨(succPowLePowRightLe 3 (by omega)).trans valuationLtOne.low, dvd_trans ⟨16, rfl⟩ valuationLtOne.dvd⟩

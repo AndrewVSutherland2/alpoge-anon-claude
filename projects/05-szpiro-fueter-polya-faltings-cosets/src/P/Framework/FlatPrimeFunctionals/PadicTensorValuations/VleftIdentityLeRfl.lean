@@ -16,7 +16,7 @@ theorem logLeAdd_22 (C : LiouvilleFlatCertificate) {T : (∀ v, X v) → ℚ} (h
     (hG : Flat.Vleft y ≤ G) (hG0Impl : 0 < G) (intermediateFieldAdjoin_53 : SecNilIsNilpotentSecData T y (C.F.val (labelledTensor T y) - specCommRingCat_9) (Real.log A.card - j))
     (hh : ∀ a, open Classical in ∑ x with x t = a, |(T x : ℝ)| ≤ Real.exp h)
     (S : Finset ℕ) (hS : ∀ ℓ ∈ S, ℓ.Prime) (z : ℕ → SInfData V) :
-    ∑ ℓ ∈ S, Real.log ℓ * (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) ≤
+    ∑ ℓ ∈ S, Real.log ℓ * (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) ≤
       h + j := by
   have _ : Nonempty V := ⟨t⟩
   obtain ⟨w, hw⟩ := SInfData.prodIdentity_13 fun ℓ : S => z ℓ
@@ -54,15 +54,15 @@ theorem logLeAdd_5 (C : LiouvilleFlatCertificate) {T : (∀ v, X v) → ℚ} (hT
     ∑ ℓ ∈ S, Real.log ℓ * (C.F.val (labelledTensor T y) - sInfPolynomial C.F.toTensorValuation ℓ G T y) ≤ h + j := by
   refine le_of_forall_pos_le_add fun δ hδ => ?_
   obtain ⟨ε, hε, hεδ⟩ := exists_pos_mul_lt hδ (∑ ℓ ∈ S, Real.log ℓ)
-  have hz (ℓ : ℕ) : ∃ z : SInfData V, isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y) <
+  have hz (ℓ : ℕ) : ∃ z : SInfData V, asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y) <
       sInfPolynomial C.F.toTensorValuation ℓ G T y + ε := by
     obtain ⟨_, ⟨z, rfl⟩, hz⟩ := Real.lt_sInf_add_pos
-      (s := {r | ∃ z : SInfData V, r = isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y)})
+      (s := {r | ∃ z : SInfData V, r = asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y)})
       ⟨_, ⟨0, Fin.elim0, Fin.elim0⟩, rfl⟩ hε
     exact ⟨z, hz⟩
   choose z hz using hz
   have hsum : ∑ ℓ ∈ S, Real.log ℓ * (C.F.val (labelledTensor T y) - sInfPolynomial C.F.toTensorValuation ℓ G T y) ≤ ∑ ℓ ∈ S, (Real.log ℓ *
-      (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) + Real.log ℓ * ε) := by
+      (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) + Real.log ℓ * ε) := by
     refine sum_le_sum fun ℓ _ => ?_
     rw [← mul_add, C.F.mul _ _ y h0 (z ℓ).valueNeZero_31]
     exact mul_le_mul_of_nonneg_left (by linarith [hz ℓ]) (Real.log_natCast_nonneg ℓ)

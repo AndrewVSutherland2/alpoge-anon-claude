@@ -1,6 +1,6 @@
 module
 
-public import P.GaussianGeometryMethod.UltralimitSequences.TowerConstants
+public import P.GaussianGeometryMethod.UltralimitSequences.StepShiftsMem
 public import P.GaussianGeometryMethod.UltralimitSequences.IsCMCondition
 import P.GaussianGeometryMethod.UltralimitSequences.SqrtBound
 
@@ -38,7 +38,7 @@ private theorem powBoundInProof_174 {m v T : ℝ} (hm : 0 ≤ m) (hvImpl : 0 < v
 namespace DistGtValuationSubringFilterDepth
 variable {R : UltrafilterFilterAtTopUniformOnData} {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c)
 set_option linter.unusedVariables false in
-theorem filterLeMvPolynomial (hn : 0 < R.n) (d : BaseRedAlgebraMapOnFunData R) : ∃ C : ℝ, ∀ (N : ℕ → ℕ), R.FilterExpCondition_2 (coeffEqSupport N) → (∀ i, 0 < N i) → ∀ ε > 0,
+theorem filterLeMvPolynomial (hn : 0 < R.n) (d : BaseRedAlgebraMapOnFunData R) : ∃ C : ℝ, ∀ (N : ℕ → ℕ), R.FilterExpCondition_2 (castNatSeq N) → (∀ i, 0 < N i) → ∀ ε > 0,
     ∃ τ : W.toConeActMulActionDepthData.CharZeroInjectiveCondition, (∀ k, ∀ᶠ i in (R.U : Filter ℕ), Nat.Coprime (τ.u k i) (N i)) ∧ τ.bound ≤ ε ∧
       τ.m * τ.𝔞 ≤ C ∧ ∀ x, W.submoduleRatFunc d x - ε * idealEqLog x ≤ τ.mvPolynomialInProof_4 x := by
   set T := ∑ k, d.t k
@@ -80,9 +80,9 @@ theorem distNonnegLeOfForallPosLeAddLe_2 (hn : 0 < R.n) (d : BaseRedAlgebraMapOn
     linarith
   linarith [W.hMvPolynomialLeBound τ x, mvPolynomialInProof_4 x, mul_le_mul_of_nonneg_right bound hx]
 
-theorem matrixBound_68 (hn : 0 < R.n) {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} {z : σ → ℕ → ℝ}
+theorem matrixBound_68 (hn : 0 < R.n) {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} {z : σ → ℕ → ℝ}
     (h : ∀ α, R.MeasureUniformOnCondition (Z α) (z α)) {t : σ → ℝ}
-    (ht : ∀ α, 0 ≤ t α ∧ t α ≤ R.logHeightLeFinrank_2 (z α)) (hu : R.subfieldInProof_2 Z t) (x : W.X) :
+    (ht : ∀ α, 0 ≤ t α ∧ t α ≤ R.scaledUltralimit (z α)) (hu : R.subfieldInProof_2 Z t) (x : W.X) :
     ∑ α, t α * matrixInProof x (W.toConeActMulActionDepthData.ζ 1 (Z α)) ≤ W.D x := by
   classical
   let e : ∀ k : {α // 0 < t α}, Unit ≃ {α // id α = k} := fun k =>
@@ -105,8 +105,8 @@ theorem matrixBound_68 (hn : 0 < R.n) {σ : Type} [Fintype σ] {Z : σ → submo
   rw [← W.toConeActMulActionDepthData.toEmbeddingAbsurdGt (ConeActMulActionDepthData.FamImpl.famInProof_2 (hElimGt k)) (e k)]
   rfl
 
-theorem sumIdentity_75 (hn : 0 < R.n) {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (w : σ × Fin R.n → ℝ≥0) :
-    W.D (W.K Z w) = ∑ α, eNNRealLeMetric R.n W.κ (fun j => w (α, j)) * R.logHeightLeFinrank_2 (z α) := by
+theorem sumIdentity_75 (hn : 0 < R.n) {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (w : σ × Fin R.n → ℝ≥0) :
+    W.D (W.K Z w) = ∑ α, eNNRealLeMetric R.n W.κ (fun j => w (α, j)) * R.scaledUltralimit (z α) := by
   refine le_antisymm (W.toConeActMulActionDepthData.sumBound_48 h.addGtLog h.cardCompTendsto w) (le_trans (le_of_eq ?_)
     (W.matrixBound_68 hn h.addGtLog (fun α => ⟨(h.2.1 α).valueNonneg_55.1, le_rfl⟩) h.detNeAlgebraMap _))
   exact Finset.sum_congr rfl fun α _ => by rw [W.toConeActMulActionDepthData.matrixIdentity_218 (ConeActMulActionDepthData.FamImpl.famInProof_2 h), mul_comm]

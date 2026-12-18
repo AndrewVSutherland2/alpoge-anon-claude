@@ -5,7 +5,7 @@ noncomputable section
 namespace SymplecticEmbeddingZilberPink.matrixInProof_7
 open Matrix Complex SymplecticEmbeddingZilberPink.B
 open SiegelModularVarieties (matrixSymplecticGroup pNeEval OfRealFromRowsCondition)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension ArithmeticActionCondition_2 DimCondition)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension IsAut Arithmetic)
 
 section
 variable {n : ℕ} (L : LieLattice n) (J₀ : Fin n → ℝ)
@@ -15,7 +15,7 @@ lemma arithmeticActionIdentity (γ δ : GL (Fin n) ℤ) : PureShimura.arithmetic
 lemma arithmeticActionEqEval : PureShimura.arithmeticAction (1 : GL (Fin n) ℤ) = id := funext fun x => (congrArg (· *ᵥ x) idealIdentityEqOne).trans (one_mulVec x)
 
 def submoduleMembership_2 : Subgroup (GL (Fin n) ℤ) where
-  carrier := {γ | ArithmeticActionCondition_2 L J₀ γ}
+  carrier := {γ | IsAut L J₀ γ}
   one_mem' := ⟨fun x => by simp, by rw [arithmeticActionEqEval, Set.image_id]⟩
   mul_mem' := fun {γ δ} a b => ⟨fun x => by
     rw [Units.val_mul, mul_assoc, b.1, ← mul_assoc, a.1, mulVec_mulVec, mul_assoc],
@@ -26,7 +26,7 @@ def submoduleMembership_2 : Subgroup (GL (Fin n) ℤ) where
     rw [Units.inv_mul_eq_iff_eq_mul, ← mul_assoc, this, Units.mul_inv_cancel_right], by
     conv_lhs => rw [← a.2, ← Set.image_comp, ← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval, Set.image_id]⟩
 
-theorem instConjActToConjAct : DimCondition L J₀ (submoduleMembership_2 L J₀) :=
+theorem instConjActToConjAct : Arithmetic L J₀ (submoduleMembership_2 L J₀) :=
   ⟨fun _ h => h, {1}, Set.finite_singleton _, fun γ h => ⟨1, rfl, by rwa [inv_one, one_mul]⟩⟩
 end
 
@@ -42,9 +42,9 @@ lemma singleIdentity_3 {R : Type} [CommRing R] (x : Fin 3 → R) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [ad, isSl2TripleInProof, Fin.sum_univ_three, mul_comm]
 
-lemma castFinCasesEq : isKillingDistinct isSl2TripleInProof ℝ = !![0, 0, 4; 0, 8, 0; 4, 0, 0] := by
-  have : isKillingDistinct isSl2TripleInProof ℤ = !![0, 0, 4; 0, 8, 0; 4, 0, 0] := by decide
-  rw [show isKillingDistinct isSl2TripleInProof ℝ = (isKillingDistinct isSl2TripleInProof ℤ).map (Int.cast : ℤ → ℝ) from rfl, this]
+lemma castFinCasesEq : killingMatrix isSl2TripleInProof ℝ = !![0, 0, 4; 0, 8, 0; 4, 0, 0] := by
+  have : killingMatrix isSl2TripleInProof ℤ = !![0, 0, 4; 0, 8, 0; 4, 0, 0] := by decide
+  rw [show killingMatrix isSl2TripleInProof ℝ = (killingMatrix isSl2TripleInProof ℤ).map (Int.cast : ℤ → ℝ) from rfl, this]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -53,12 +53,12 @@ lemma singleIdentityFinCasesEq : ad isSl2TripleInProof ℝ J₀ = !![0, 1, 0; -1
   ext i j
   fin_cases i <;> fin_cases j <;> simp [J₀] <;> norm_num
 
-theorem zModIff : J₀ ∈ pts isSl2TripleInProof := by
+theorem zModIff : J₀ ∈ periodPoints isSl2TripleInProof := by
   refine ⟨?_, ?_⟩
   · rw [singleIdentityFinCasesEq, pow_three]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [mul_apply, Fin.sum_univ_three] <;> norm_num
-  · rw [show -(isKillingDistinct isSl2TripleInProof ℝ * (1 + (2 : ℝ) • ad isSl2TripleInProof ℝ J₀ ^ 2)) = diagonal ![4, 8, 4] by
+  · rw [show -(killingMatrix isSl2TripleInProof ℝ * (1 + (2 : ℝ) • ad isSl2TripleInProof ℝ J₀ ^ 2)) = diagonal ![4, 8, 4] by
       rw [singleIdentityFinCasesEq, castFinCasesEq, pow_two, one_fin_three]
       ext i j
       fin_cases i <;> fin_cases j <;> simp [mul_apply, Fin.sum_univ_three] <;> norm_num]
@@ -120,12 +120,12 @@ lemma mulIdentity_1522 (t : R) (x : Fin 3 → R) : U t * ad isSl2TripleInProof R
   fin_cases i <;> fin_cases j <;> simp [U, mul_apply, mulVec, dotProduct, Fin.sum_univ_three] <;> ring
 end
 
-lemma ptsMembership_7 (t : ℝ) {x : Fin 3 → ℝ} (h : x ∈ pts isSl2TripleInProof) : U t *ᵥ x ∈ pts isSl2TripleInProof := by
+lemma ptsMembership_7 (t : ℝ) {x : Fin 3 → ℝ} (h : x ∈ periodPoints isSl2TripleInProof) : U t *ᵥ x ∈ periodPoints isSl2TripleInProof := by
   have a : U t * U (-t) = 1 := by rw [nsmulAddAddZero, add_neg_cancel, xIdentity_71]
   have u : IsUnit (U t) := isUnit_iff_exists.2 ⟨_, a, by rw [nsmulAddAddZero, neg_add_cancel, xIdentity_71]⟩
   have s : ∀ k : ℕ, U t * ad isSl2TripleInProof ℝ x ^ k = ad isSl2TripleInProof ℝ (U t *ᵥ x) ^ k * U t := fun k =>
     SemiconjBy.pow_right (mulIdentity_1522 t x) k
-  have k : star (U t) * isKillingDistinct isSl2TripleInProof ℝ * U t = isKillingDistinct isSl2TripleInProof ℝ := by
+  have k : star (U t) * killingMatrix isSl2TripleInProof ℝ * U t = killingMatrix isSl2TripleInProof ℝ := by
     rw [castFinCasesEq]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [U, mul_apply, Fin.sum_univ_three] <;> ring
@@ -146,7 +146,7 @@ lemma continuousMatrixMulVecMem (t : ℝ) {x : Fin 3 → ℝ} (h : x ∈ hermiti
 def V (k : ℤ) : GL (Fin 3) ℤ :=
   ⟨U k, U (-k), by rw [nsmulAddAddZero, add_neg_cancel, xIdentity_71], by rw [nsmulAddAddZero, neg_add_cancel, xIdentity_71]⟩
 
-lemma arithmeticActionFinCases_2 (k : ℤ) : ArithmeticActionCondition_2 isSl2TripleInProof J₀ (V k) := by
+lemma arithmeticActionFinCases_2 (k : ℤ) : IsAut isSl2TripleInProof J₀ (V k) := by
   have e : ∀ x, PureShimura.arithmeticAction (V k) x = U (k : ℝ) *ᵥ x := fun x => congrArg (· *ᵥ x) (by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [V, U])
@@ -156,8 +156,8 @@ lemma arithmeticActionFinCases_2 (k : ℤ) : ArithmeticActionCondition_2 isSl2Tr
     exact continuousMatrixMulVecMem _ h
   · rw [e, mulVec_mulVec, nsmulAddAddZero, add_neg_cancel, xIdentity_71, one_mulVec]
 
-theorem ex : ∃ (L : LieLattice 3) (J₀ : Fin 3 → ℝ) (Γ : Subgroup (GL (Fin 3) ℤ)), J₀ ∈ pts L ∧
-    (∃ g m, Nonempty (UniformlyEncardCondition L J₀ g m)) ∧ DimCondition L J₀ Γ ∧ complexDimension L J₀ = 1 ∧ (Γ : Set (GL (Fin 3) ℤ)).Infinite :=
+theorem ex : ∃ (L : LieLattice 3) (J₀ : Fin 3 → ℝ) (Γ : Subgroup (GL (Fin 3) ℤ)), J₀ ∈ periodPoints L ∧
+    (∃ g m, Nonempty (UniformlyEncardCondition L J₀ g m)) ∧ Arithmetic L J₀ Γ ∧ complexDimension L J₀ = 1 ∧ (Γ : Set (GL (Fin 3) ℤ)).Infinite :=
   ⟨isSl2TripleInProof, J₀, submoduleMembership_2 _ _, zModIff, ⟨1, 0, ⟨valuationIdentity_6⟩⟩, instConjActToConjAct _ _, addEqSub, Set.infinite_of_injective_forall_mem (f := V)
     (fun _ _ h => congrArg (fun γ : GL (Fin 3) ℤ => γ.1 1 2) h) arithmeticActionFinCases_2⟩
 

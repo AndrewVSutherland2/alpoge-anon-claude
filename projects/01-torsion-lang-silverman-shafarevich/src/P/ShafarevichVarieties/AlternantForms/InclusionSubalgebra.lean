@@ -80,11 +80,11 @@ theorem bound {p q : ℕ} (a : Fin p → ℕ) (B : Fin p → ℝ) (y : Fin (q + 
     g ≤ (p.factorial * (∑ b, |B b|) ^ (2 * p)) * ∑ i, ‖y i ^ ((∑ b, a b) * p)‖ ^ 2 := by
   obtain ⟨i, hi⟩ := Finite.exists_max fun i => ‖y i‖
   have R1Impl : 1 ≤ ‖y i‖ := by simpa [y0Impl] using hi 0
-  have constantZeroImpl : 0 ≤ ∑ b, |B b| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have argumentInProof_141 : 0 ≤ ∑ b, |B b| := Finset.sum_nonneg fun _ _ => abs_nonneg _
   refine (hg ((∑ b, |B b|) * ‖y i‖ ^ ∑ b, a b) fun b => (hvImpl _ R1Impl hi b).trans ?_).trans ?_
   · refine mul_le_mul ((le_abs_self _).trans (Finset.single_le_sum (f := fun b => |B b|) (fun _ _ => abs_nonneg _)
       (Finset.mem_univ b))) (pow_le_pow_right₀ R1Impl (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ b)))
-      (by positivity) constantZeroImpl
+      (by positivity) argumentInProof_141
   · rw [mul_pow, ← mul_assoc]
     refine mul_le_mul_of_nonneg_left (le_trans (le_of_eq ?_) (Finset.single_le_sum
       (f := fun i => ‖y i ^ ((∑ b, a b) * p)‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ i))) (by positivity)
@@ -92,7 +92,7 @@ theorem bound {p q : ℕ} (a : Fin p → ℕ) (B : Fin p → ℝ) (y : Fin (q + 
     congr 1
     ring
 
-theorem valueImpl (A' A : Subalgebra k E) (le : A' ≤ A) {L : Type} [Field L] [Algebra k L] (φ : A →ₐ[k] L) (e x : A') (z : A)
+theorem algHom_eq_inv_mul_of_eq_mul (A' A : Subalgebra k E) (le : A' ≤ A) {L : Type} [Field L] [Algebra k L] (φ : A →ₐ[k] L) (e x : A') (z : A)
     (he : φ.comp (Subalgebra.inclusion le) e ≠ 0) (h : (x : E) = e * z) :
     φ z = (φ.comp (Subalgebra.inclusion le) e)⁻¹ * φ.comp (Subalgebra.inclusion le) x := by
   have : Subalgebra.inclusion le x = Subalgebra.inclusion le e * z := Subtype.ext h

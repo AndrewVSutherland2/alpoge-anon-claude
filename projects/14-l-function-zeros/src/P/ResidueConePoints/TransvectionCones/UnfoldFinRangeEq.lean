@@ -15,12 +15,12 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} (c : Core W)
 
-theorem submoduleIdentityTopEq {Γ : Type} {B : FamElimInrDepNilData} {G : MixedSampleSpace → Γ} (hB : B.Is G) (hG : Loc G) (ϱ : ℝ≥0) (y : c.W'.M.F) :
+theorem submoduleIdentityTopEq {Γ : Type} {B : RenamedBlock} {G : MixedSampleSpace → Γ} (hB : B.Is G) (hG : Loc G) (ϱ : ℝ≥0) (y : c.W'.M.F) :
     c.evalEqZero_2 (toExtLeMatrix c.W' B ϱ y) = toExtLeMatrix W B ϱ (c.evalEqZero_2 y) := by
-  simp only [toExtLeMatrix, c.coneIdentityMatrixEq, c.isometryDistEqEq, FamElimInrDepNilData.existsCharZeroIsAlgClosed, c.submoduleLocEq, ZeroFreeHalfPlane.submoduleIdentity_10 c B.I,
-    FamElimInrDepNilData.Is.top (W := c.W') hB, FamElimInrDepNilData.Is.top (W := W) hB, c.rangeStepEq hG]
+  simp only [toExtLeMatrix, c.coneIdentityMatrixEq, c.isometryDistEqEq, RenamedBlock.smulNegCoordinateFiltration, c.submoduleLocEq, ZeroFreeHalfPlane.submoduleIdentity_10 c B.I,
+    RenamedBlock.Is.top (W := c.W') hB, RenamedBlock.Is.top (W := W) hB, c.rangeStepEq hG]
 
-theorem unfoldFinRangeEq {r : ℕ} (B : Fin (r + 1) → FamElimInrDepNilData) {Γ : Fin (r + 1) → Type} {G : ∀ l, MixedSampleSpace → Γ l}
+theorem unfoldFinRangeEq {r : ℕ} (B : Fin (r + 1) → RenamedBlock) {Γ : Fin (r + 1) → Type} {G : ∀ l, MixedSampleSpace → Γ l}
     (hB : ∀ l, (B l).Is (G l)) (hG : ∀ l, Loc (G l)) (ϱ : ℝ≥0) (y : c.W'.M.F) :
     c.evalEqZero_2 (finRangeReverse c.W' B ϱ y) = finRangeReverse W B ϱ (c.evalEqZero_2 y) := by
   unfold finRangeReverse

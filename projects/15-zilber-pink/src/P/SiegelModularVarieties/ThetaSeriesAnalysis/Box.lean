@@ -34,7 +34,7 @@ theorem symInProof (mvPolynomialEqT : CardAlgOfSizeCondition) {τ : Pt g} (h : I
 theorem topEqLam {M R b : ℕ} (valuationLtOne : SiegelOptimalBounds.ValuationCondition (g + 1) M b) (hb : b ≤ R) {n o : ℕ}
     (hn : n ≤ (g + 1) ^ 2 * M ^ (2 * g) + 2) (ho : o ≤ R * R + 1) : 2 * (6 * (g + 2) ^ 2) < M ∧ 9 * (R * R) ≤ E 4 R ∧
       o * (M ^ (g + g) * ((g + 1) * (g + 1)) + M ^ (g + g) * ((g + 1) * (g + 1)) + n) + o ≤ E 4 R := by
-  have hR : ContainsSpecialLinearImpl R := valuationLtOne.factorialBound.mono hb
+  have hR : IsLarge R := valuationLtOne.factorialBound.mono hb
   have h1 : g + 2 < 2 ^ (g + 2) := Nat.lt_two_pow_self
   have h2 : 2 ^ (4 + (g + 2) * 2) ≤ iteratedTower 2 (g + 1 + 8) := Nat.pow_le_pow_right two_pos (by
     show _ ≤ 2 ^ (g + 2 + 7); rw [pow_add 2 (g + 2)]; omega)
@@ -44,10 +44,10 @@ theorem topEqLam {M R b : ℕ} (valuationLtOne : SiegelOptimalBounds.ValuationCo
   have m : M ^ (2 * g) ≤ R := (Nat.pow_le_pow_right (by omega) (by omega)).trans (valuationLtOne.le.2.trans hb)
   have a : ∀ j, Le j R R := fun _ => Le.subInProof_2 le_rfl
   have g1 : Le 0 R (g + 1) := Le.subInProof_2 (valuationLtOne.subalgebraBound_2.trans hb)
-  have oneMemPow : Le 2 R o := (Le.add ((a 0).mul (a 0)) Le.ackBound : Le 2 R (R * R + 1)).lamInProof_2 ho
+  have oneMemPow : Le 2 R o := (Le.add ((a 0).mul (a 0)) Le.of_le_65536 : Le 2 R (R * R + 1)).lamInProof_2 ho
   have m1 : Le 2 R (M ^ (g + g) * ((g + 1) * (g + 1))) := (Le.subInProof_2 (two_mul g ▸ m)).mul (g1.mul g1)
-  have n1 : Le 4 R n := (Le.add (Le.mul (Le.pow g1 Le.ackBound) (Le.subInProof_2 m)) Le.ackBound : Le 4 R ((g + 1) ^ 2 * M ^ (2 * g) + 2)).lamInProof_2 hn
-  exact ⟨by omega, up (integralBoundEqMin hR (Le.mul Le.ackBound ((a 0).mul (a 0)) : Le 2 R (9 * (R * R))).mono),
+  have n1 : Le 4 R n := (Le.add (Le.mul (Le.pow g1 Le.of_le_65536) (Le.subInProof_2 m)) Le.of_le_65536 : Le 4 R ((g + 1) ^ 2 * M ^ (2 * g) + 2)).lamInProof_2 hn
+  exact ⟨by omega, up (integralBoundEqMin hR (Le.mul Le.of_le_65536 ((a 0).mul (a 0)) : Le 2 R (9 * (R * R))).mono),
     up (integralBoundEqMin hR (((oneMemPow.mono (k := 5)).mul (((m1.add m1).mono (k := 4)).add n1)).add (oneMemPow.mono (k := 6))).mono)⟩
 
 theorem gen (schemeSetting : ExpSymExpCondition) (elimEqMonomial : IntermediateFieldInrInlCondition) (mvPolynomialSubring : SubmoduleNonnegativeCondition) (adj : OneTraceCondition) (casesOnInProof_4 : SubmoduleSubmoduleExtCondition) (schemeSettingLim : SubmoduleSymCondition_3) (mvPolynomialEqT : CardAlgOfSizeCondition) (nz : subgroupInProof_19) (rangeExacts : SubmoduleDenCondition_2) (degreeEqPow : SubmoduleCardCondition_2)

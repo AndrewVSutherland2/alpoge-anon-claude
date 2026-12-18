@@ -30,10 +30,10 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
   have hderImpl : (derivative p).eval y0Impl ≠ 0 := fun h => by
     have := (one_lt_rootMultiplicity_iff_isRoot hp0).mpr ⟨oneLeExpExp, h⟩
     omega
-  choose g hg constantHImpl using fun j => (F.coeff j).2
+  choose g hg argumentInProof_140 using fun j => (F.coeff j).2
   set d := F.natDegree
   set G : ℂ × ℂ → ℂ := fun v => ∑ j ∈ Finset.range (d + 1), g j v.1 * v.2 ^ j with hGdef
-  have hPolynomialEqZero_2 : AnalyticAt ℂ G (0, y0Impl) := by
+  have argumentInProof_417 : AnalyticAt ℂ G (0, y0Impl) := by
     have h := Finset.analyticAt_sum (𝕜 := ℂ) (c := ((0 : ℂ), y0Impl))
       (f := fun j (v : ℂ × ℂ) => g j v.1 * v.2 ^ j) (Finset.range (d + 1))
       (fun j _ => by
@@ -44,7 +44,7 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
     simp [G, Finset.sum_apply]
   have hgvImpl : ∀ j, g j 0 = ev (F.coeff j) := fun j => by
     have hvImpl : ev (F.coeff j) = Germ.valueRingHom ((F.coeff j : idealMvPowerSeries) : EvalEvalCondition) := rfl
-    rw [hvImpl, ← constantHImpl j]
+    rw [hvImpl, ← argumentInProof_140 j]
     rfl
   have hG0Impl : ∀ y, G (0, y) = p.eval y := by
     intro y
@@ -52,7 +52,7 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
       (lt_of_le_of_lt natDegree_map_le (Nat.lt_succ_self _))]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [coeff_map, hgvImpl j]
-  have differentiableAtInProof_33 : HasFDerivAt G (fderiv ℂ G (0, y0Impl)) (0, y0Impl) := hPolynomialEqZero_2.differentiableAt.hasFDerivAt
+  have differentiableAtInProof_33 : HasFDerivAt G (fderiv ℂ G (0, y0Impl)) (0, y0Impl) := argumentInProof_417.differentiableAt.hasFDerivAt
   have hcomp : HasFDerivAt (fun y => G (0, y))
       (fderiv ℂ G (0, y0Impl) ∘L ContinuousLinearMap.inr ℂ ℂ ℂ) y0Impl :=
     differentiableAtInProof_33.comp y0Impl (hasFDerivAt_prodMk_right (0 : ℂ) y0Impl)
@@ -64,7 +64,7 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
   have hinv : (fderiv ℂ G (0, y0Impl) ∘L ContinuousLinearMap.inr ℂ ℂ ℂ).IsInvertible := by
     rw [hcomp.unique hpd]
     exact continuousLinearMapSmulRight hderImpl
-  have hc : ContDiffAt ℂ ω G (0, y0Impl) := hPolynomialEqZero_2.contDiffAt
+  have hc : ContDiffAt ℂ ω G (0, y0Impl) := argumentInProof_417.contDiffAt
   have existsIsUnitFactorial_2 : (ω : WithTop ℕ∞) ≠ 0 := by simp
   set ψ := hc.implicitFunction existsIsUnitFactorial_2 hinv
   have hAnalyticAtEqContDiffAtImplicit : AnalyticAt ℂ ψ 0 := (hc.contDiffAt_implicitFunction existsIsUnitFactorial_2 hinv).analyticAt
@@ -92,7 +92,7 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
   show idealMvPowerSeries.subtype (∑ j ∈ Finset.range (d + 1), F.coeff j * mk ψ hAnalyticAtEqContDiffAtImplicit ^ j) = idealMvPowerSeries.subtype 0
   rw [map_sum, map_zero, ← key, hexpImpl]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_mul, map_pow, constantHImpl j]
+  rw [map_mul, map_pow, argumentInProof_140 j]
   rfl
 
 end JInvariantUnlikelyIntersections.P.CoeEqGermTheory

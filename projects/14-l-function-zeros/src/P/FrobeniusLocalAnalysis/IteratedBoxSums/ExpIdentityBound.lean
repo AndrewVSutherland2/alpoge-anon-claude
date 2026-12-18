@@ -24,8 +24,8 @@ theorem leRflExpIdentityGt_2 {E : LocalResolutionData L} (F : E.LocalLogConditio
       ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) × (Fin F.S.r → expIdentity E.w.D F.S.ForAllDataFrameCondition) ≃
       ((Fin F.S.r → expIdentity E.w.D F.S.ForAllDataFrameCondition) × ((j : Fin F.S.r) → expIdentity E.w.D (F.S.N j))) ×
         ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) :=
-    { toFun := fun p => ((p.2.2, fun j => p.1 j - LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j)), p.2.1)
-      invFun := fun q => (fun j => q.1.2 j + LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1.1 j), q.2, q.1.1)
+    { toFun := fun p => ((p.2.2, fun j => p.1 j - ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j)), p.2.1)
+      invFun := fun q => (fun j => q.1.2 j + ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1.1 j), q.2, q.1.1)
       left_inv := fun p => by
         obtain ⟨a, b, c⟩ := p
         simp only [sub_add_cancel]
@@ -48,7 +48,7 @@ theorem finrankBoundEqZMod_12 {E : LocalResolutionData L} (F : E.LocalLogConditi
   funext c
   rw [Pi.add_apply, NatCastZmodValPropTheory.finrankBoundEqZMod, NatCastZmodValPropTheory.finrankBoundEqZMod, NatCastZmodValPropTheory.zModIdentity_70 d,
     NatCastZmodValPropTheory.zModIdentity_70 d]
-  simp only [Zd, LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12, Pi.sub_apply, map_sub, map_natCast, sub_add_cancel]
+  simp only [Zd, ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12, Pi.sub_apply, map_sub, map_natCast, sub_add_cancel]
 
 theorem expIdentityBound : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     ∃ Ê : Fin F.S.r → MixedSampleSpace → expIdentity E.w.D (E.P ^ F.r),

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.RelInfComm
 
 @[expose] public section
@@ -24,22 +24,22 @@ theorem smulIff {q : R} {S : M.Sub ι} {y} : y ∈ (S.smul q).1 ↔ ∃ x ∈ S.
 theorem smulLeS (q : R) (S : M.Sub ι) : S.smul q ≤ S := fun _ hy =>
   let ⟨_, hx, e⟩ := smulIff.1 hy
   e ▸ S.1.smul_mem q hx
-theorem smulIdentity_12 (q : R) (S S' : M.Sub ι) : (S ⊔ S').smul q = S.smul q ⊔ S'.smul q := subDirectSumSubmodules _ S S'
+theorem smulIdentity_12 (q : R) (S S' : M.Sub ι) : (S ⊔ S').smul q = S.smul q ⊔ S'.smul q := map_sup _ S S'
 theorem smulEqS (S : M.Sub ι) : S.smul 1 = S := by classical rw [smulEqMatrix, one_smul, matrixEqS]
 theorem smulIdentity_13 (p q : R) (S : M.Sub ι) : S.smul (p * q) = (S.smul q).smul p := by
   classical simp only [smulEqMatrix, hIdentity, Matrix.smul_mul, Matrix.one_mul, smul_smul]
 theorem smulIdentity_8 (q : R) (t : Matrix κ ι R) (S : M.Sub ι) : (S.map t).smul q = (S.smul q).map t := by
   classical simp only [smulEqMatrix, hIdentity, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
-theorem directSumSubmodulesEqSmul (q : R) (S : M.Sub ι) (B : M.Sub κ) : (S.directSum B).smul q = (S.smul q).directSum (B.smul q) := by
+theorem directSumEqSmul (q : R) (S : M.Sub ι) (B : M.Sub κ) : (S.directSum B).smul q = (S.smul q).directSum (B.smul q) := by
   classical
-  rw [smulEqMatrix, smulEqMatrix, smulEqMatrix, ← directSumSubmodulesIdentity_6, ← fromBlocks_one, fromBlocks_smul, smul_zero, smul_zero]
+  rw [smulEqMatrix, smulEqMatrix, smulEqMatrix, ← directSumIdentity_6, ← fromBlocks_one, fromBlocks_smul, smul_zero, smul_zero]
 theorem smulIdentity_11 (q : R) (U : M.Sub Unit) : (U.pow ι).smul q = (U.smul q).pow ι := by
   refine aEqB fun y => ?_
   simp only [smulIff, aevalMemSubmodule_3]
   refine ⟨fun ⟨x, hx, e⟩ i => ⟨_, hx i, e ▸ rfl⟩, fun h => ?_⟩
   choose x hx e using h
   exact ⟨fun i => x i (), hx, funext fun i => congrFun (e i) ()⟩
-theorem comapSubmoduleEqSmul [DecidableEq κ] {q : R} (t : Matrix κ ι R) {S : M.Sub ι} {B : M.Sub κ}
+theorem comapEqSmul [DecidableEq κ] {q : R} (t : Matrix κ ι R) {S : M.Sub ι} {B : M.Sub κ}
     (h : (S.map t ⊔ B) ⊓ comap (q • (1 : Matrix κ κ R)) ⊥ = ⊥) :
     (S ⊓ B.comap t).smul q = S.smul q ⊓ (B.smul q).comap t := by
   refine aEqB fun y => ?_
@@ -79,13 +79,13 @@ theorem submoduleEqTop (h : T.LocSubmoduleCondition_2 q t S) (h' : T.LocSubmodul
 theorem map (h : T.LocSubmoduleCondition_2 q t S) (g : Matrix κ ι ℤ) : T.LocSubmoduleCondition_2 q t (S.map g) :=
   ⟨T.map_mem_C g S h.mem, by rw [smulIdentity_8, h.eq, mapMatrixEqUnits t g h.mem]⟩
 theorem directSumSubmodules (h : T.LocSubmoduleCondition_2 q t S) {B : T.Sub κ} (h' : T.LocSubmoduleCondition_2 q t B) : T.LocSubmoduleCondition_2 q t (S.directSum B) :=
-  ⟨T.directSum_mem_C S h.mem B h'.mem, by rw [directSumSubmodulesEqSmul, h.eq, h'.eq, directSumSubmodulesIdentity_7 t h.mem h'.mem]⟩
+  ⟨T.directSum_mem_C S h.mem B h'.mem, by rw [directSumEqSmul, h.eq, h'.eq, directSumIdentity_7 t h.mem h'.mem]⟩
 theorem pow {U : T.Sub Unit} (h : T.LocSubmoduleCondition_2 q t U) (ι : Type) [Fintype ι] : T.LocSubmoduleCondition_2 q t (U.pow ι) :=
   ⟨comapLinearMap h.mem, by rw [SubmoduleSystem.Sub.smulIdentity_11, h.eq, univIdentitySupIdentityEq t h.mem]⟩
 
 variable (ho : T.LocSubmoduleCondition_2 q t T.o)
 include ho
-theorem comapSubmoduleEqBot_7 [DecidableEq ι] (h : T.LocSubmoduleCondition_2 q t S) : S ⊓ SubmoduleSystem.Sub.comap (q • (1 : Matrix ι ι ℤ)) ⊥ = ⊥ := by
+theorem inf_comap_smul_one_bot_eq_bot [DecidableEq ι] (h : T.LocSubmoduleCondition_2 q t S) : S ⊓ SubmoduleSystem.Sub.comap (q • (1 : Matrix ι ι ℤ)) ⊥ = ⊥ := by
   refine le_bot_iff.1 (sBound (T.inf_comap_mem_C _ S h.mem ⊥ (T.bot_mem' ι)) (T.bot_mem' ι) fun φ => ?_)
   have hB := (ho.pow ι).finrankEqSubmodule φ
   have hS := h.submoduleEqTop hB
@@ -98,7 +98,7 @@ theorem comapSubmodule_2 (h : T.LocSubmoduleCondition_2 q t S) (g : Matrix κ ι
     T.LocSubmoduleCondition_2 q t (S ⊓ B.comap g) := by
   classical
   exact ⟨T.inf_comap_mem_C g S h.mem B h'.mem, by
-    rw [comapSubmoduleEqSmul g (ho.comapSubmoduleEqBot_7 ((h.map g).submoduleEqTop h')), h.eq, h'.eq, comapSubmoduleIdentity_8 t g h.mem h'.mem]⟩
+    rw [comapEqSmul g (ho.inf_comap_smul_one_bot_eq_bot ((h.map g).submoduleEqTop h')), h.eq, h'.eq, comapIdentity_8 t g h.mem h'.mem]⟩
 theorem eval {A : Type} {U : A → T.Sub Unit} (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a)) (e : GenDirectSumSubmodulesMatrixSubCases ℤ A ι) :
     T.LocSubmoduleCondition_2 q t (e.eval U) := by
   induction e with
@@ -106,7 +106,7 @@ theorem eval {A : Type} {U : A → T.Sub Unit} (hU : ∀ a, T.LocSubmoduleCondit
   | directSumSubmodules _ _ ih ih' => exact ih.directSumSubmodules ih'
   | map g _ _ ih => exact ih.map g
   | elimFromRows g _ _ ih ih' => exact ho.comapSubmodule_2 ih g ih'
-theorem leAntisymmGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.GeneralPositionImpl U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
+theorem leAntisymmGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.DenselyGenerates U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
     (hS : S ∈ T.L ι) : T.LocSubmoduleCondition_2 q t S := by
   have hC := T.L_le_C ι hS
   refine ⟨hC, le_antisymm ?_ ?_⟩
@@ -119,7 +119,7 @@ theorem leAntisymmGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem
   · rw [hE.eq, relEqENNReal t hE.mem hC]
   · rw [hE.eq, relEqENNReal t hC hE.mem]
   · exact T.relBound_5 _ _ _
-theorem smulGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.GeneralPositionImpl U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
+theorem smulGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.DenselyGenerates U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
     (hS : S ∈ T.C ι) : T.LocSubmoduleCondition_2 q t S := by
   have hw : ∀ φ, (T.subInProof φ S).smul q = T.scale t (T.subInProof φ S) := fun φ => (ho.leAntisymmGen gen hU (isomMem φ hS)).eq
   have hq := smulMembership q hS

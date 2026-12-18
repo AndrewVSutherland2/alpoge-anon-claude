@@ -24,9 +24,9 @@ theorem ofComplexIdentity_7 {h i j : ℕ} (hh : 0 < h) {γ δ : SL(2, ℤ)}
     ofComplexInProof_5 h i (γ • τ) = δ • ofComplexInProof_5 h j τ := by
   have mulIdentity_22 := congrFun (congrFun hm 0) 0
   have hPermIdentity := congrFun (congrFun hm 0) 1
-  have subNeZero := congrFun (congrFun hm 1) 0
+  have argumentInProof_440 := congrFun (congrFun hm 1) 0
   have e11 := congrFun (congrFun hm 1) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at mulIdentity_22 hPermIdentity subNeZero e11
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at mulIdentity_22 hPermIdentity argumentInProof_440 e11
   have hD : ((γ 1 0 : ℂ) * τ + γ 1 1) ≠ 0 := by
     have := UpperHalfPlane.denom_ne_zero (Matrix.SpecialLinearGroup.mapGL ℝ γ) τ
     simpa [UpperHalfPlane.denom] using this
@@ -37,9 +37,9 @@ theorem ofComplexIdentity_7 {h i j : ℕ} (hh : 0 < h) {γ δ : SL(2, ℤ)}
   have hh' : (h : ℂ) ≠ 0 := by exact_mod_cast hh.ne'
   have hSecondIdentity_4 : δ 1 1 = γ 1 1 - j * γ 1 0 := by
     apply mul_left_cancel₀ botInProof_2
-    linear_combination -e11 + (j : ℤ) * subNeZero
+    linear_combination -e11 + (j : ℤ) * argumentInProof_440
   have hAddEqAddBound : ((δ 0 0 : ℤ) : ℂ) = γ 0 0 + i * γ 1 0 := by exact_mod_cast mulIdentity_22.symm
-  have valuePosOneNeZero : ((δ 1 0 : ℤ) : ℂ) = h * γ 1 0 := by exact_mod_cast subNeZero.symm
+  have valuePosOneNeZero : ((δ 1 0 : ℤ) : ℂ) = h * γ 1 0 := by exact_mod_cast argumentInProof_440.symm
   have arithmeticConstantTuple_3 : ((δ 1 1 : ℤ) : ℂ) = γ 1 1 - j * γ 1 0 := by exact_mod_cast hSecondIdentity_4
   have hLtInProof_14 : (h : ℂ) * (δ 0 1 : ℤ) = γ 0 1 + i * γ 1 1 - (γ 0 0 + i * γ 1 0) * j := by
     rw [← mulIdentity_22] at hPermIdentity

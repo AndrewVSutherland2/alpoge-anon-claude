@@ -1,6 +1,6 @@
 module
 
-public import P.LogMeasureWeights.ConePointApproximation.ArtinLSeriesCondition
+public import P.LogMeasureWeights.ConePointApproximation.WeightNormSqSum
 public import P.LogMeasureWeights.ConePointApproximation.SubfieldSubmonoidEnd
 
 @[expose] public section
@@ -103,7 +103,7 @@ theorem cardLeMatrix_12 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
         (fun i => spanRange S n (σ • d i) (F i))) ⊞₂ e)
     (s : OnePoint (ZMod p))
     (hhs : 8 * √(n : ℝ) * radius (fibZMod p N z s) ≤ p) :
-    N.card * σ * (∑ π, artinLSeries_11 p n (a π) (c π) + ∑ i, cardEqT p n (d i) (d i)) - ∑ π, rangeMeasure_2 p n (a π) (c π) -
+    N.card * σ * (∑ π, weightNormSqSum p n (a π) (c π) + ∑ i, cardEqT p n (d i) (d i)) - ∑ π, rangeMeasure_2 p n (a π) (c π) -
         2 * Fintype.card Pl ≤
       conePairing (fibZMod p N z s)
         (boxSum Finset.univ (Sum.elim (fun π => labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s)
@@ -136,7 +136,7 @@ theorem cardLeMatrix_12 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
     · exact submoduleMatrix_104 S (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.measurableCondition_7 σ (ha π)) (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.measurableCondition_7 σ (hc π)) (U1Impl π)
         (hOnePoint π) v
     · exact (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.submoduleMatrixSpanRange_2 S (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.measurableCondition_7 σ (hd i)) (U2Impl i)).mono (hByIdentity_103 i)
-  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * artinLSeries_11 p n (a π) (c π) - rangeMeasure_2 p n (a π) (c π) - 2 ≤
+  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * weightNormSqSum p n (a π) (c π) - rangeMeasure_2 p n (a π) (c π) - 2 ≤
       conePairing (fibZMod p N z s) (labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s) := by
     intro π
     rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -144,7 +144,7 @@ theorem cardLeMatrix_12 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
         unfold labSpanRange lab
         rw [ZeroFreeHalfPlane.Cone.MeasurableConstEqvTheory.spanRangeEqZero_2, ZeroFreeHalfPlane.Cone.MeasurableConstEqvTheory.spanRangeEqZero_2, boxEqTop]
       rw [hl]
-      simp [artinLSeries_11, rangeMeasure_2, cardEqT]
+      simp [weightNormSqSum, rangeMeasure_2, cardEqT]
     · have hp' : 16 * (n : ℝ) ^ 2 * (N.card + 1) * hi ≤ p := by
         have h0 : (0 : ℝ) ≤ 16 * (n : ℝ) ^ 2 * hi := by positivity
         nlinarith
@@ -153,7 +153,7 @@ theorem cardLeMatrix_12 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
           obtain ⟨e, he, hSubringMemDep⟩ := hz v hvImpl
           rw [hSubringMemDep]
           exact submonoidEndBound_11 hT η' hplImpl _ _ (algebraMapIdentity_40 v) (Sum.inl π) he) s hhs
-      have h0 : ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.coneRange_2 p n σ lo hi (a π) (c π) 0 = σ * artinLSeries_11 p n (a π) (c π) := rfl
+      have h0 : ArtinLSeries.BoxTileEstimates.ClauseZeroTsubTheory.coneRange_2 p n σ lo hi (a π) (c π) 0 = σ * weightNormSqSum p n (a π) (c π) := rfl
       rw [Finset.sum_const, nsmul_eq_mul, h0] at h
       have h1 : rangeMeasure_2 p n (a π) (c π) =
           ∑ m ∈ Finset.range n, ∫ μ in windowRange p, ((a π m μ : ℝ) - c π m μ) * μ ∂logMeasure p := rfl

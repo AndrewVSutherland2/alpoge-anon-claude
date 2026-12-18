@@ -1,22 +1,22 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.MvPolynomialMatrixLoc
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.PlanarTensorFamilyLoc
 
 @[expose] public section
 
 open Finset
 noncomputable section
-namespace ArithmeticProofFramework.FlatRealization.mvPolynomialMatrix
+namespace ArithmeticProofFramework.FlatRealization.PlanarTensorFamily
 variable {A ι P : Type} [Fintype ι] [Fintype P]
 
 open Classical in
-def supIdentity (a : ι → mvPolynomialMatrix A) (i : ι) (y : ∀ l, (a i).X l) : ∀ o, (detEqFromCols a).X o :=
+def supIdentity (a : ι → PlanarTensorFamily A) (i : ι) (y : ∀ l, (a i).X l) : ∀ o, (glue a).X o :=
   Option.rec i fun p =>
     Function.update (fun j (l : (a j).L) => (none : Option ((a j).X l))) i (fun l => some (y l))
       p.1 p.2
 
 section emb
-variable {a : ι → mvPolynomialMatrix A} {i j : ι} (y : ∀ l, (a i).X l)
+variable {a : ι → PlanarTensorFamily A} {i j : ι} (y : ∀ l, (a i).X l)
 
 open Classical in
 theorem supIdentityIdentity_4 (l) : supIdentity a i y (some ⟨i, l⟩) = some (y l) := by
@@ -26,7 +26,7 @@ open Classical in
 theorem supIdentityEqNone (h : j ≠ i) (l) : supIdentity a i y (some ⟨j, l⟩) = none := by
   simp [supIdentity, Function.update_of_ne h]; rfl
 
-theorem iffSupIdentity {z : ∀ o, (detEqFromCols a).X o} : z = supIdentity a i y ↔
+theorem iffSupIdentity {z : ∀ o, (glue a).X o} : z = supIdentity a i y ↔
     z none = i ∧ (∀ j l, j ≠ i → z (some ⟨j, l⟩) = none) ∧ ∀ l, z (some ⟨i, l⟩) = some (y l) := by
   refine ⟨by rintro rfl; exact ⟨rfl, fun j l h => supIdentityEqNone y h l, supIdentityIdentity_4 y⟩, fun ⟨h0, h1, h2⟩ => ?_⟩
   funext o
@@ -40,42 +40,42 @@ theorem injectiveSupIdentity : Function.Injective (supIdentity a i) := by
   exact fun y y' h => funext fun l =>
     Option.some_injective _ ((supIdentityIdentity_4 y l).symm.trans ((congrFun h _).trans (supIdentityIdentity_4 y' l)))
 
-theorem supIdentityIdentity_3 : (detEqFromCols a).supportLeUniv (supIdentity a i y) = (a i).supportLeUniv y := by
-  show ∑ o : Option (Σ j, (a j).L), (detEqFromCols a).wt o (supIdentity a i y o) + 0 = _
+theorem supIdentityIdentity_3 : (glue a).totalWeight (supIdentity a i y) = (a i).totalWeight y := by
+  show ∑ o : Option (Σ j, (a j).L), (glue a).wt o (supIdentity a i y o) + 0 = _
   rw [Fintype.sum_option, Fintype.sum_sigma, sum_eq_single i (fun j _ h => sum_eq_zero fun l _ =>
-    (congrArg ((detEqFromCols a).wt _) (supIdentityEqNone y h l)).trans rfl) (by simp), add_zero, add_comm]
+    (congrArg ((glue a).wt _) (supIdentityEqNone y h l)).trans rfl) (by simp), add_zero, add_comm]
   exact congrArg₂ (· + ·)
-    (sum_congr rfl fun l _ => (congrArg ((detEqFromCols a).wt _) (supIdentityIdentity_4 y l)).trans rfl) rfl
+    (sum_congr rfl fun l _ => (congrArg ((glue a).wt _) (supIdentityIdentity_4 y l)).trans rfl) rfl
 end emb
 
-theorem supIdentityIdentity_2 (a : ι → mvPolynomialMatrix A) (ω : ι × A) (z) :
-    (detEqFromCols a).T ω z = ∑ y, aevalIdentity_3 (z = supIdentity a ω.1 y) * (a ω.1).T ω.2 y := by
+theorem supIdentityIdentity_2 (a : ι → PlanarTensorFamily A) (ω : ι × A) (z) :
+    (glue a).T ω z = ∑ y, aevalIdentity_3 (z = supIdentity a ω.1 y) * (a ω.1).T ω.2 y := by
   simp only [iffSupIdentity, aevalIdentityIdentity_4, mul_assoc]
-  simp only [detEqFromCols, kroneckerMapTraceEnd.recInProof, aevalIdentityIdentity_5, mul_sum]
+  simp only [glue, WeightedLabelledTensor.recInProof, aevalIdentityIdentity_5, mul_sum]
 
-theorem supIdentityIdentity_10 (a : ι → mvPolynomialMatrix A) (i : ι) (ω : A) (y) :
-    (detEqFromCols a).T (i, ω) (supIdentity a i y) = (a i).T ω y := by
+theorem supIdentityIdentity_10 (a : ι → PlanarTensorFamily A) (i : ι) (ω : A) (y) :
+    (glue a).T (i, ω) (supIdentity a i y) = (a i).T ω y := by
   rw [supIdentityIdentity_2]; simp only [injectiveSupIdentity.eq_iff, aevalIdentityIdentity_7]
 
-theorem strictMonoEqValuation {a : ι → mvPolynomialMatrix A} {ω : ι × A} {z} (h : (detEqFromCols a).T ω z ≠ 0) :
+theorem strictMonoEqValuation {a : ι → PlanarTensorFamily A} {ω : ι × A} {z} (h : (glue a).T ω z ≠ 0) :
     ∃ y, z = supIdentity a ω.1 y := by
   rw [supIdentityIdentity_2] at h
   obtain ⟨y, -, hy⟩ := exists_ne_zero_of_sum_ne_zero h
   exact ⟨y, aevalIdentityIffP.1 (left_ne_zero_of_mul hy)⟩
 
-theorem valueEqZero_88 {a : ι → mvPolynomialMatrix A} {ω : ι × A} {z : ∀ o, (detEqFromCols a).X o} (h : z none ≠ ω.1) :
-    (detEqFromCols a).T ω z = 0 := by
+theorem valueEqZero_88 {a : ι → PlanarTensorFamily A} {ω : ι × A} {z : ∀ o, (glue a).X o} (h : z none ≠ ω.1) :
+    (glue a).T ω z = 0 := by
   exact if_neg h
 
-theorem sumIdentity_91 [Fintype A] (a : ι → mvPolynomialMatrix A) (f : ι × A → ℚ) (z : ∀ o, (detEqFromCols a).X o) :
-    ∑ α, f α * (detEqFromCols a).T α z = ∑ ω, f (z none, ω) * (detEqFromCols a).T (z none, ω) z := by
+theorem sumIdentity_91 [Fintype A] (a : ι → PlanarTensorFamily A) (f : ι × A → ℚ) (z : ∀ o, (glue a).X o) :
+    ∑ α, f α * (glue a).T α z = ∑ ω, f (z none, ω) * (glue a).T (z none, ω) z := by
   rw [Fintype.sum_prod_type]
   exact Finset.sum_eq_single (show ι from z none) (fun b _ hb => sum_eq_zero fun ω _ => by
     rw [valueEqZero_88 (ω := (b, ω)) (Ne.symm hb), mul_zero]) fun h => absurd (mem_univ _) h
 
-theorem supIdentityMembership (a : ι → mvPolynomialMatrix A) (i : ι) :
-    (fun z y => aevalIdentity_3 (z = supIdentity a i y)) ∈ submonoidInProof_11 (detEqFromCols a).X (a i).X (detEqFromCols a).d (a i).d := by
-  refine aevalIdentityMemSubmonoid (detEqFromCols a).d (fun o z y => z o = supIdentity a i y o) (fun o x₁ x₂ y₁ y₂ h h' => ?_)
+theorem supIdentityMembership (a : ι → PlanarTensorFamily A) (i : ι) :
+    (fun z y => aevalIdentity_3 (z = supIdentity a i y)) ∈ submonoidInProof_11 (glue a).X (a i).X (glue a).d (a i).d := by
+  refine aevalIdentityMemSubmonoid (glue a).d (fun o z y => z o = supIdentity a i y o) (fun o x₁ x₂ y₁ y₂ h h' => ?_)
     fun _ _ => funext_iff
   have : supIdentity a i y₁ o = supIdentity a i y₂ o := by
     rcases o with _ | ⟨j, l⟩
@@ -86,30 +86,30 @@ theorem supIdentityMembership (a : ι → mvPolynomialMatrix A) (i : ι) :
   dsimp only
   rw [h o rfl, this]
 
-theorem comapSubmoduleLoc (a : ι → mvPolynomialMatrix A) (i : ι) : ((detEqFromCols a).comapSubmodule (Prod.mk i)).Loc (a i) := by
+theorem comapLoc (a : ι → PlanarTensorFamily A) (i : ι) : ((glue a).comap (Prod.mk i)).Loc (a i) := by
   exact ⟨_, supIdentityMembership a i, fun ω z => supIdentityIdentity_2 a (i, ω) z, fun ω z y _ h => by
     obtain rfl := aevalIdentityIffP.1 h; exact (supIdentityIdentity_3 y).le⟩
 
-theorem locComapSubmodule_2 (a : ι → mvPolynomialMatrix A) (i : ι) : (a i).Loc ((detEqFromCols a).comapSubmodule (Prod.mk i)) := by
+theorem locComap_2 (a : ι → PlanarTensorFamily A) (i : ι) : (a i).Loc ((glue a).comap (Prod.mk i)) := by
   refine Loc.locInProof_5 (P := fun _ => ∀ l, (a i).X l) (fun _ => supIdentity a i) (fun ω => (a i).T ω)
     (fun ω => supIdentityIdentity_2 a (i, ω)) (submonoidMembership_3 (supIdentityMembership a i)) (fun ω x => ?_) fun ω x y _ h => ?_
   · simp only [injectiveSupIdentity.eq_iff, aevalIdentityIdentity_8]
   · obtain rfl := injectiveSupIdentity (aevalIdentityIffP.1 h); exact (supIdentityIdentity_3 _).ge
 
-theorem Loc.locInProof_28 {a : ι → mvPolynomialMatrix A} {e : mvPolynomialMatrix (ι × A)} (n : ∀ i, (∀ l, (a i).X l) → ∀ l, e.X l)
+theorem Loc.locInProof_28 {a : ι → PlanarTensorFamily A} {e : PlanarTensorFamily (ι × A)} (n : ∀ i, (∀ l, (a i).X l) → ∀ l, e.X l)
     (hT : ∀ ω x, e.T ω x = ∑ y, aevalIdentity_3 (x = n ω.1 y) * (a ω.1).T ω.2 y)
-    (hw : ∀ i y, e.supportLeUniv (n i y) ≤ (a i).supportLeUniv y)
-    {J : Type} [Finite J] (z : J → EuclideanPlane) (R : J → (∀ l, e.X l) → (∀ o, (detEqFromCols a).X o) → Prop)
-    (hR : ∀ j, ProdCoeSortCondition e.d (detEqFromCols a).d (z j) (R j))
+    (hw : ∀ i y, e.totalWeight (n i y) ≤ (a i).totalWeight y)
+    {J : Type} [Finite J] (z : J → EuclideanPlane) (R : J → (∀ l, e.X l) → (∀ o, (glue a).X o) → Prop)
+    (hR : ∀ j, ProdCoeSortCondition e.d (glue a).d (z j) (R j))
     (h : ∀ i y x, (∀ j, R j x (supIdentity a i y)) ↔ x = n i y) :
-    e.Loc (detEqFromCols a) := by
+    e.Loc (glue a) := by
   refine Loc.locInProof_5 (P := fun ω => ∀ l, (a ω.1).X l) (fun ω => supIdentity a ω.1) (fun ω => (a ω.1).T ω.2)
     (supIdentityIdentity_2 a) (aevalIdentityMemSubmonoid z R hR fun _ _ => Iff.rfl) (fun ω x => ?_) fun ω x y _ hK => ?_
   · rw [hT]; simp only [h]
   · obtain rfl := (h _ _ _).1 (aevalIdentityIffP.1 hK); exact (hw _ y).trans (supIdentityIdentity_3 y).ge
 
-theorem comapSubmoduleGt (a : ι → mvPolynomialMatrix A) (g : P → ι) :
-    ((detEqFromCols a).comapSubmodule (Prod.map g id)).Loc (detEqFromCols fun p => a (g p)) := by
+theorem comapGt (a : ι → PlanarTensorFamily A) (g : P → ι) :
+    ((glue a).comap (Prod.map g id)).Loc (glue fun p => a (g p)) := by
   refine Loc.locInProof_28 (fun p => supIdentity a (g p)) (fun ω => supIdentityIdentity_2 a _) (fun p y => (supIdentityIdentity_3 y).le)
     (fun j : Option ((Σ p, (a (g p)).L) ⊕ Σ i, (a i).L) =>
       j.elim 0 (Sum.elim (fun q => (a (g q.1)).d q.2) fun q => (a q.1).d q.2))
@@ -148,33 +148,33 @@ open Classical in
 private def comapEqValuation {Y Y' : Type} (B : Y → Y' → ℚ) (Q : Y × Y' → Prop) : ℚ :=
   if h : ∃ p, Q p then B h.choose.1 h.choose.2 else 0
 
-private def PropextCondition_2 (a : ι → mvPolynomialMatrix A) (i : ι) (z : EuclideanPlane) (x : ∀ o, (detEqFromCols a).X o) : Prop :=
+private def PropextCondition_2 (a : ι → PlanarTensorFamily A) (i : ι) (z : EuclideanPlane) (x : ∀ o, (glue a).X o) : Prop :=
   (z = 0 → x none = i) ∧ ∀ l, (a i).d l = z → x (some ⟨i, l⟩) ≠ none
 
-private def PropextCondition (a : ι → mvPolynomialMatrix A) (i : ι) (z : EuclideanPlane) (x : ∀ o, (detEqFromCols a).X o) (y : ∀ l, (a i).X l) :
+private def PropextCondition (a : ι → PlanarTensorFamily A) (i : ι) (z : EuclideanPlane) (x : ∀ o, (glue a).X o) (y : ∀ l, (a i).X l) :
     Prop :=
   ∀ l, (a i).d l = z → x (some ⟨i, l⟩) = some (y l)
 
-private def PropextCondition_3 (a : ι → mvPolynomialMatrix A) (i : ι) (z : EuclideanPlane) (x : ∀ o, (detEqFromCols a).X o) : Prop :=
+private def PropextCondition_3 (a : ι → PlanarTensorFamily A) (i : ι) (z : EuclideanPlane) (x : ∀ o, (glue a).X o) : Prop :=
   ∀ l, (a i).d l = z → x (some ⟨i, l⟩) = none
 
-private def aevalIdentityPropextCondition (a a' : ι → mvPolynomialMatrix A) (i : ι)
+private def aevalIdentityPropextCondition (a a' : ι → PlanarTensorFamily A) (i : ι)
     (B : (∀ l, (a i).X l) → (∀ l, (a' i).X l) → ℚ) (z : EuclideanPlane)
-    (x : ∀ o, (detEqFromCols a).X o) (x' : ∀ o, (detEqFromCols a').X o) : ℚ :=
+    (x : ∀ o, (glue a).X o) (x' : ∀ o, (glue a').X o) : ℚ :=
   aevalIdentity_3 (PropextCondition_2 a' i z x') * comapEqValuation B (fun p => PropextCondition a i z x p.1 ∧ PropextCondition a' i z x' p.2) +
     aevalIdentity_3 (¬PropextCondition_2 a' i z x') * aevalIdentity_3 (PropextCondition_3 a i z x)
 
 section factor
-variable {a a' : ι → mvPolynomialMatrix A} {i : ι} {B : (∀ l, (a i).X l) → (∀ l, (a' i).X l) → ℚ} {z : EuclideanPlane}
+variable {a a' : ι → PlanarTensorFamily A} {i : ι} {B : (∀ l, (a i).X l) → (∀ l, (a' i).X l) → ℚ} {z : EuclideanPlane}
 
-private theorem forallCongrImpCongrRightEq {x₁ x₂ : ∀ o, (detEqFromCols a).X o} (h : ∀ o, (detEqFromCols a).d o = z → x₁ o = x₂ o) :
+private theorem forallCongrImpCongrRightEq {x₁ x₂ : ∀ o, (glue a).X o} (h : ∀ o, (glue a).d o = z → x₁ o = x₂ o) :
     PropextCondition_2 a i z x₁ = PropextCondition_2 a i z x₂ ∧ PropextCondition a i z x₁ = PropextCondition a i z x₂ ∧
       PropextCondition_3 a i z x₁ = PropextCondition_3 a i z x₂ := by
   have e : ∀ l, (a i).d l = z → x₁ (some ⟨i, l⟩) = x₂ (some ⟨i, l⟩) := fun l => h (some ⟨i, l⟩)
   have e0 : z = 0 → x₁ none = x₂ none := fun hz => h none hz.symm
   refine ⟨?_, funext fun y => ?_, ?_⟩ <;> simp +contextual only [PropextCondition_2, PropextCondition, PropextCondition_3, e, e0]
 
-private theorem propextInProof : ProdCoeSortCondition (detEqFromCols a).d (detEqFromCols a').d z (aevalIdentityPropextCondition a a' i B z) := by
+private theorem propextInProof : ProdCoeSortCondition (glue a).d (glue a').d z (aevalIdentityPropextCondition a a' i B z) := by
   intro x₁ x₂ x₁' x₂' h h'
   obtain ⟨-, e₁, e₂⟩ := forallCongrImpCongrRightEq (i := i) h
   obtain ⟨s, e₁', -⟩ := forallCongrImpCongrRightEq (i := i) h'
@@ -212,13 +212,13 @@ private theorem existsDiteEqRightFactor {x} {y'} (h : aevalIdentityPropextCondit
   · exact absurd rfl h
 end factor
 
-theorem inlImpRight {a a' : ι → mvPolynomialMatrix A} (h : ∀ i, (a i).CramerGeneratesSolutionsGlobalData (a' i)) : (detEqFromCols a).CramerGeneratesSolutionsGlobalData (detEqFromCols a') := by
+theorem inlImpRight {a a' : ι → PlanarTensorFamily A} (h : ∀ i, (a i).CramerGeneratesSolutionsGlobalData (a' i)) : (glue a).CramerGeneratesSolutionsGlobalData (glue a') := by
   rintro (_ | ⟨i, l⟩)
   · exact Or.inl rfl
   · exact (h i l).imp id fun ⟨l', h'⟩ => ⟨some ⟨i, l'⟩, h'⟩
 
-theorem locInProof_46 {a a' : ι → mvPolynomialMatrix A} (ho : ∀ i, (a i).CramerGeneratesSolutionsGlobalData (a' i)) (h : ∀ i, (a i).Loc (a' i)) :
-    (detEqFromCols a).Loc (detEqFromCols a') := by
+theorem locInProof_46 {a a' : ι → PlanarTensorFamily A} (ho : ∀ i, (a i).CramerGeneratesSolutionsGlobalData (a' i)) (h : ∀ i, (a i).Loc (a' i)) :
+    (glue a).Loc (glue a') := by
   classical
   choose K hK hT hw using h
   let Z i := insert 0 (univ.image (a' i).d)
@@ -226,7 +226,7 @@ theorem locInProof_46 {a a' : ι → mvPolynomialMatrix A} (ho : ∀ i, (a i).Cr
     mem_insert.2 ((ho i l).imp id fun ⟨l', h⟩ => mem_image.2 ⟨l', mem_univ _, h⟩)
   choose B hB depInProof_135 using fun i => prodIdentity_27 (hK i) (Z i) (mem_insert_self 0 _) (hZImpl i)
     fun l => mem_insert_of_mem (mem_image_of_mem _ (mem_univ l))
-  let L (x : ∀ o, (detEqFromCols a).X o) (x' : ∀ o, (detEqFromCols a').X o) :=
+  let L (x : ∀ o, (glue a).X o) (x' : ∀ o, (glue a').X o) :=
     aevalIdentity_3 (x none = x' none) * ∏ i, ∏ z ∈ Z i, aevalIdentityPropextCondition a a' i (B i z) z x x'
   have hE : ∀ i y y', L (supIdentity a i y) (supIdentity a' i y') = K i y y' := fun i y y' => by
     have h0 : supIdentity a i y none = supIdentity a' i y' none := rfl
@@ -256,15 +256,15 @@ theorem locInProof_46 {a a' : ι → mvPolynomialMatrix A} (ho : ∀ i, (a i).Cr
     · obtain ⟨y, rfl⟩ := hx
       rw [supIdentityIdentity_10, hT i ω y]
       exact sum_congr rfl fun y' _ => by rw [hE]
-    · rw [show (detEqFromCols a).T (i, ω) x = 0 from by_contra fun h0 => hx (strictMonoEqValuation h0)]
+    · rw [show (glue a).T (i, ω) x = 0 from by_contra fun h0 => hx (strictMonoEqValuation h0)]
       exact (sum_eq_zero fun y' _ => by rw [not_not.1 (mt (hL i x y') hx), zero_mul]).symm
   · rintro ⟨i, ω⟩ x y' hc hx
     obtain ⟨y, rfl⟩ := hL i x y' hx
     exact (supIdentityIdentity_3 y).trans_le ((hw i ω y y' hc ((hE i y y').symm ▸ hx)).trans (supIdentityIdentity_3 y').ge)
 
-theorem relationReflTransGen {a a' : ι → mvPolynomialMatrix A} (h : ∀ i, (a i).ZXCondition (a' i)) : (detEqFromCols a).ZXCondition (detEqFromCols a') := by
-  exact (relationGt_2 (fun _ => MatrixTranslateIsSymmPhaseCases.reflImpl) h).lift detEqFromCols fun _ _ hs => locIff.2
+theorem relationReflTransGen {a a' : ι → PlanarTensorFamily A} (h : ∀ i, (a i).ZXCondition (a' i)) : (glue a).ZXCondition (glue a') := by
+  exact (relationGt_2 (fun _ => MatrixTranslateIsSymmPhaseCases.reflImpl) h).lift glue fun _ _ hs => locIff.2
     ⟨inlImpRight fun i => (locIff.1 (hs i)).1,
       locInProof_46 (fun i => (locIff.1 (hs i)).1) fun i => (locIff.1 (hs i)).2⟩
 
-end ArithmeticProofFramework.FlatRealization.mvPolynomialMatrix
+end ArithmeticProofFramework.FlatRealization.PlanarTensorFamily

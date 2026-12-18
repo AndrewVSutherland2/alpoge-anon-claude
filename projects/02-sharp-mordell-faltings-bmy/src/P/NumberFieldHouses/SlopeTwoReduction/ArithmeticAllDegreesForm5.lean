@@ -61,7 +61,7 @@ private theorem infinitePlaceDistinct_3 (hB : NumberFieldFractionalIdealConditio
     (hT : ∀ v, 0 < T v)
     (hsum : finrank ℚ F * (Real.log (3 * finrankExp F) + normFinrank c) ≤ ∑ v, (v.mult : ℝ) * Real.log (T v)) :
     ∃ u : 𝓞 F, c ∣ u ∧ u ≠ 0 ∧ ∀ v : InfinitePlace F, T v / 3 ≤ v (u : F) ∧ v (u : F) ≤ T v := by
-  have hμ : 0 < finrankExp F := by linarith [(Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1]
+  have hμ : 0 < finrankExp F := by linarith [(Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1]
   have h3μ : (0 : ℝ) < 3 * finrankExp F := by positivity
   set N : InfinitePlace F → ℝ := fun v => T v / (3 * finrankExp F) with hXIdentity_2
   have hN : ∀ v, 0 < N v := fun v => div_pos (hT v) h3μ
@@ -72,7 +72,7 @@ private theorem infinitePlaceDistinct_3 (hB : NumberFieldFractionalIdealConditio
     have hpos : (0 : ℝ) < |((Algebra.norm ℤ c : ℤ) : ℝ)| :=
       abs_pos.2 (by exact_mod_cast Algebra.norm_ne_zero_iff.mpr hc)
     rw [Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs,
-      ← Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldNormFinrankCondition.logEqFinrank c hc, Real.exp_log hpos]
+      ← Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldNormFinrankCondition.logEqFinrank c hc, Real.exp_log hpos]
   have hprodImpl : ((Ideal.absNorm (Ideal.span {c}) : ℕ) : ℝ) ≤ ∏ w, N w ^ w.mult := by
     have h1 : ∏ w, N w ^ w.mult = Real.exp (∑ w, (w.mult : ℝ) * Real.log (N w)) := by
       rw [Real.exp_sum]; refine Finset.prod_congr rfl fun w _ => ?_
@@ -104,7 +104,7 @@ open MvPolynomialNatDegreeCondition_2 in
 theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
   intro hB F _ _ x Δ ν hx0 hx1 hΔ hν hFormHeightIdentity
   have hP : Arithmetic.BinaryForms.NumberFieldFinrankCondition_40 := Arithmetic.BinaryForms.hySumAddDistrib Arithmetic.F.finrankCastPos_2
-  have hC := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg
+  have hC := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg
   have hμ : 2 ≤ finrankExp F := (hC F).2.1
   have h3μ : (0 : ℝ) < 3 * finrankExp F := by linarith
   have hmult : (∑ w : InfinitePlace F, (w.mult : ℝ)) = finrank ℚ F := by
@@ -118,7 +118,7 @@ theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
   subst hxe
   have hQ : (q : F) ≠ 0 := by exact_mod_cast hq
   have hp : p ≠ 0 := by rintro rfl; apply hx0; simp
-  obtain ⟨p₁, q₁, hq₁, hpq, hM, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.infinitePlaceMax hB hP hC F p q hq
+  obtain ⟨p₁, q₁, hq₁, hpq, hM, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.infinitePlaceMax hB hP hC F p q hq
   have hMulIdentity_251 : (p₁ : F) * q = q₁ * p := by exact_mod_cast hpq
   have hQ₁ : (q₁ : F) ≠ 0 := by exact_mod_cast hq₁
   have hp₁ : p₁ ≠ 0 := by
@@ -154,7 +154,7 @@ theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
       rw [Real.log_mul h3μ.ne' (Real.exp_pos _).ne', Real.log_exp]
     rw [e]
     exact Real.log_le_log (hM0Impl w) (hM3 w)
-  have hArithmeticIdentity_2 := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F Δ Δ hΔ hΔ
+  have hArithmeticIdentity_2 := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F Δ Δ hΔ hΔ
   have h4 : Real.log 4 ≤ 2 * Real.log (3 * finrankExp F) := by
     have := Real.log_le_log (by norm_num) (show (4 : ℝ) ≤ (3 * finrankExp F) ^ 2 by nlinarith)
     rw [Real.log_pow] at this; push_cast at this; linarith
@@ -210,7 +210,7 @@ theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
     have singleIdentity : ((u * (q₁ - 2 * p₁) : 𝓞 F) : F) = (u : F) * ((q₁ : F) - 2 * p₁) := by rw [← hc2Impl]; norm_cast
     have evalIdentity : ((u * q₁ : 𝓞 F) : F) = (u : F) * q₁ := by norm_cast
     rw [singleIdentity, evalIdentity, map_mul, map_mul, ← mul_max_of_nonneg _ _ (valueNonneg_135 w _)]
-    have hAevalEqZero : M w ≤ max (w ((q₁ : F) - 2 * p₁)) (w (q₁ : F)) := by
+    have argumentInProof_403 : M w ≤ max (w ((q₁ : F) - 2 * p₁)) (w (q₁ : F)) := by
       rw [hENNRealIdentity]
       refine max_le ?_ (le_max_right _ _)
       have h1 := subLeMax w (q₁ : F) ((q₁ : F) - 2 * p₁)
@@ -224,18 +224,18 @@ theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
     calc Real.exp (θ - 5) = Real.exp θ / Real.exp 5 := Real.exp_sub _ _
       _ ≤ Real.exp θ / 12 := div_le_div_of_nonneg_left (Real.exp_pos _).le (by norm_num) expBound_238
       _ ≤ w (u : F) * M w := hlowImpl
-      _ ≤ _ := mul_le_mul_of_nonneg_left hAevalEqZero (valueNonneg_135 w _)
+      _ ≤ _ := mul_le_mul_of_nonneg_left argumentInProof_403 (valueNonneg_135 w _)
   · have hClosedBallMembership : u * (2 * q₁) ≠ 0 := mul_ne_zero hu0 (mul_ne_zero h2 hq₁)
     have hIdealEqBy_2 : Ideal.span {u * (2 * p₁), u * (2 * q₁)} ≤ Ideal.span {u * (q₁ - 2 * p₁), u * q₁} := by
       rw [Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
       exact ⟨Ideal.mem_span_pair.2 ⟨-1, 1, by ring⟩, Ideal.mem_span_pair.2 ⟨0, 2, by ring⟩⟩
     have hIdealEqBy : 0 < Ideal.absNorm (Ideal.span {u * (2 * p₁), u * (2 * q₁)}) := by
-      exact_mod_cast Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldInfinitePlaceCondition_10.idealStrictBound_2 hClosedBallMembership
+      exact_mod_cast Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldInfinitePlaceCondition_10.idealStrictBound_2 hClosedBallMembership
     have hNle : (Ideal.absNorm (Ideal.span {u * (q₁ - 2 * p₁), u * q₁}) : ℝ) ≤
         Ideal.absNorm (Ideal.span {u * (2 * p₁), u * (2 * q₁)}) := by
       exact_mod_cast Nat.le_of_dvd hIdealEqBy (Ideal.absNorm_dvd_absNorm_of_le hIdealEqBy_2)
     have hpos : (0 : ℝ) < Ideal.absNorm (Ideal.span {u * (q₁ - 2 * p₁), u * q₁}) :=
-      Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldInfinitePlaceCondition_10.idealStrictBound_2 (mul_ne_zero hu0 hq₁)
+      Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldInfinitePlaceCondition_10.idealStrictBound_2 (mul_ne_zero hu0 hq₁)
     have key := hP F (u * (2 * p₁)) (u * (2 * q₁)) hClosedBallMembership
     have logHeightLeNum : ((u * (2 * p₁) : 𝓞 F) : F) / ((u * (2 * q₁) : 𝓞 F) : F) = (p : F) / q := by
       have e1 : ((u * (2 * p₁) : 𝓞 F) : F) = (u : F) * (2 * p₁) := by rw [← hc2Impl]; norm_cast

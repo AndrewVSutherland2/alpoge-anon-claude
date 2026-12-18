@@ -7,7 +7,7 @@ namespace Arithmetic.ConstantTuple
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 open ContainsSpecialLinearNumberField
 
-namespace PlaceImpl
+namespace BottomCoordinate
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {L : Type} {dep : L → ℕ} {ω : L → ℝ}
 
 def bottomImpl (l : L) (h : 0 < dep l) : elimInr dep := ⟨(l, 0), h⟩
@@ -82,8 +82,8 @@ theorem subgroupMemSubmoduleDep {T : Finset (subgroupInProof ι κ φ s)} (hT : 
     add_sub_cancel_left]
   have := SigDepTheory.qMemSubmoduleDep_5 (depMembership_13 (p := p) (K := ResidueGeometry.PrimeFieldClosure p) (ω := valuationLtOne_2 T) h0 rfl 1)
   rwa [pow_one, Nat.cast_one, one_mul, valuationLtOne_2, if_pos (hT l)] at this
-end PlaceImpl
-open PlaceImpl GeometryPlace
+end BottomCoordinate
+open BottomCoordinate GeometryPlace
 
 theorem sizedSupLeSupRight_2 : CardMvPolynomialCondition_7 := by
   intro h1f ι κ φ _ _ _ n s k _ _ _ ofNatCond ofNatCond_2 _ z ρ u p _ N y' hu _ _ hy i f gg E A DA _ hE hA hN

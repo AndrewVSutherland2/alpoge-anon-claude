@@ -1,6 +1,6 @@
 module
 public import P.EffectiveHeightBounds.FormHeights.AlgebraMap3
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth6
+public import P.EffectiveHeightBounds.FormHeights.SimultaneousApproximationForms
 
 @[expose] public section
 

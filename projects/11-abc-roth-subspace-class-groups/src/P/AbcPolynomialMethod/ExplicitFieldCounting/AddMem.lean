@@ -122,21 +122,21 @@ theorem sqrtBound {G G' : ℕ → ℕ} (h : Lift G G') {g d : ℕ} (hd : d ≤ g
   have hg : (g + 2) ^ 2 ≤ G^[1] g := hG.powBoundInProof_33 (i := 0) le_rfl (by omega)
   have hs : d * d + 1 + 1 ≤ G^[2] g :=
       hG.up (le_trans (by nlinarith [Nat.mul_le_mul hd hd]) hg) (by norm_num)
-  have hn : d ^ d ≤ G^[2] g := hG.up (hG.derivIdealSheafIterate_pow_le h₀ h₀) (by norm_num)
-  have hf : d.factorial ≤ G^[2] g := hG.up (hG.factorialLeExp h₀) (by norm_num)
-  have h₃ : 3 * d ^ d ≤ G^[3] g := hG.mulLeMax (hc (by norm_num)) hn
-  have h₄ : d.factorial + 5 ≤ G^[3] g := hG.add_memInProof hf (hc (by norm_num))
+  have hn : d ^ d ≤ G^[2] g := hG.up (hG.pow_le_iterate_succ h₀ h₀) (by norm_num)
+  have hf : d.factorial ≤ G^[2] g := hG.up (hG.factorial_le_iterate_succ h₀) (by norm_num)
+  have h₃ : 3 * d ^ d ≤ G^[3] g := hG.mul_le_iterate_succ (hc (by norm_num)) hn
+  have h₄ : d.factorial + 5 ≤ G^[3] g := hG.add_le_iterate_succ hf (hc (by norm_num))
   have h₅ : (d.factorial + 5 + 3 * d ^ d) * d ^ d ≤ G^[5] g :=
-      hG.mulLeMax (hG.add_memInProof h₄ h₃) (hG.up hn (by norm_num))
+      hG.mul_le_iterate_succ (hG.add_le_iterate_succ h₄ h₃) (hG.up hn (by norm_num))
   have h₆ : 4 + 3 * d ^ d ≤ G^[5] g :=
-      hG.up (hG.add_memInProof (hG.up (hc (by norm_num)) (by norm_num)) h₃) (by norm_num)
-  refine ⟨h.le (hG.powBoundInProof_4 hg) (by norm_num), h.le (hG.derivIdealSheafIterate_pow_le hs hn) (by norm_num),
-    h.le (le_trans (by omega) h₄) (by norm_num), h.le (hG.add_memInProof hn (hc (by norm_num)))
+      hG.up (hG.add_le_iterate_succ (hG.up (hc (by norm_num)) (by norm_num)) h₃) (by norm_num)
+  refine ⟨h.le (hG.powBoundInProof_4 hg) (by norm_num), h.le (hG.pow_le_iterate_succ hs hn) (by norm_num),
+    h.le (le_trans (by omega) h₄) (by norm_num), h.le (hG.add_le_iterate_succ hn (hc (by norm_num)))
         (by norm_num),
-    h.le (hG.derivIdealSheafIterate_pow_le hn (hc (by norm_num))) (by norm_num), h.le (le_trans (by omega) hs)
+    h.le (hG.pow_le_iterate_succ hn (hc (by norm_num))) (by norm_num), h.le (le_trans (by omega) hs)
         (by norm_num), ?_⟩
   rw [show 2 + (d.factorial + 3) = d.factorial + 5 by omega]
-  exact h.le (hG.add_memInProof h₆ h₅) (by norm_num)
+  exact h.le (hG.add_le_iterate_succ h₆ h₅) (by norm_num)
 
 end ExplicitBounds.CountingFieldsBounds.AbsoluteValueDualNumberTheory.LiftExplicitBoundsCondition
 

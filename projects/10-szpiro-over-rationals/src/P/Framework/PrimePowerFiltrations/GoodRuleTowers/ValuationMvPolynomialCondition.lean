@@ -56,17 +56,17 @@ private theorem mulIdentity_343 (h : IsAdmissibleWindow p η l) (k : ℕ) {μ : 
       |(k * windowTent η l μ : ℝ) - k * indicatorMeasurableSetLe_2 η l k μ| ≤ 2 * hiEnd η l * windowIndicator η l μ ∧
       |(expEqPow_2 k (indicatorMeasurableSetLe_2 η l k) μ : ℝ) - k * indicatorMeasurableSetLe_2 η l k μ| ≤ hiEnd η l * windowIndicator η l μ ∧
       |(existsDifferentiableExp (indicatorMeasurableSetLe_2 η l k) μ : ℝ) - 0| ≤ hiEnd η l * windowIndicator η l μ := by
-  have valueNeZero_2 : 0 < μ := zero_lt_one.trans_le hμ.1
+  have argumentInProof_443 : 0 < μ := zero_lt_one.trans_le hμ.1
   have hi0Impl : 0 ≤ hiEnd η l := mul_nonneg (by linarith [h.two_le_l]) (by linarith [h.eta_pos])
   obtain ⟨small, supp⟩ := h.memLowLe μ
   by_cases factorialBound : 2 * μ ≤ k * (windowTent η l μ : ℝ)
   · have e : indicatorMeasurableSetLe_2 η l k μ = windowTent η l μ := Set.indicator_of_mem (s := {μ | 2 * μ ≤ k * (windowTent η l μ : ℝ)}) factorialBound _
     have hw : μ ∈ window η l := supp.1 (pos_of_ne_zero fun e₀ => by rw [e₀] at factorialBound; simp at factorialBound; linarith)
-    obtain ⟨a, b⟩ := mulIdentity_124 (γ := indicatorMeasurableSetLe_2 η l k) valueNeZero_2 (e ▸ factorialBound)
+    obtain ⟨a, b⟩ := mulIdentity_124 (γ := indicatorMeasurableSetLe_2 η l k) argumentInProof_443 (e ▸ factorialBound)
     have low : η * l / 2 ≤ lo η l := by rw [lo]; nlinarith [h.two_le_l, h.eta_pos, h.eta_lt]
     rw [a, b, e, indicatorBaseEqOne hw]
     refine ⟨.inr ⟨factorialBound, small.trans (low.trans hw.1.le)⟩, by simpa using hi0Impl, ?_, ?_⟩ <;>
-      simpa [abs_of_pos valueNeZero_2] using hw.2.le
+      simpa [abs_of_pos argumentInProof_443] using hw.2.le
   · have e : indicatorMeasurableSetLe_2 η l k μ = 0 := Set.indicator_of_notMem (s := {μ | 2 * μ ≤ k * (windowTent η l μ : ℝ)}) factorialBound _
     obtain ⟨a, b⟩ := toNNRealToNNRealLeIffLeCoeEq (k := k) e
     rw [a, b, e]
@@ -154,11 +154,11 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
     refine (logHeightBound_3 h mvPolynomialInProof μ).trans_eq' (congrArg _ ?_)
     simp only [Pi.smul_apply, smul_eq_mul, NNReal.coe_mul, NNReal.coe_inv, NNReal.coe_natCast, hc, (coneAckMembershipNe μ).2.2]
     ring
-  have finsuppStrictBound : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
+  have argumentInProof_399 : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
   refine (sq_le_sq₀ dist_nonneg (div_nonneg (mul_nonneg h.eta_pos.le (Real.sqrt_nonneg _)) mvPolynomialInProof.le)).1 ?_
   rw [distIdentity_33 O.Z ind (on.smul _) (off.smul _) l₀.isBoundedWeight l₁.isBoundedWeight]
   refine (add_le_add (pow_le_pow_left₀ dist_nonneg b₀ 2) (pow_le_pow_left₀ dist_nonneg b₁ 2)).trans_eq ?_
-  rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt finsuppStrictBound, Real.sq_sqrt (by linarith)]
+  rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt argumentInProof_399, Real.sq_sqrt (by linarith)]
   ring
 
 theorem distCard {q : PrimePowerFiltrationRule W (j + 1)} (hq : O.Lift (hiEndNNReal η l) (windowTent η l) q) (g : stableGLModPow p j) (C : Finset (OnePoint (ZMod p))) (s) :

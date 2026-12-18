@@ -6,7 +6,7 @@ noncomputable section
 namespace UniformBounds.RegSpanRangeEqISupTheory
 open GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Submodule Set
 
-theorem cardIdentity (coeffMembership : UniformBounds.OverRelativeInequalityAtCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) : UniformBounds.GeneralTypeCardCondition := by
+theorem cardIdentity (coeffMembership : UniformBounds.OverBoundedByJacobianPowCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) : UniformBounds.GeneralTypeCardCondition := by
   classical
   intro Ω R _ _ _ _ fg κ _ _ y D isHomogeneousIdentity gt
   obtain ⟨Z₀, hZImpl⟩ := id fg

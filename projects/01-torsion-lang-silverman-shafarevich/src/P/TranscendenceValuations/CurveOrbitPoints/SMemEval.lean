@@ -86,18 +86,18 @@ theorem sMemEval (hV : DerivationIsAlgebraicCondition) (aevalDistinct_2 : SpanAd
     exact (hz _ (Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_image_of_mem J
       (Finset.mem_univ o))))).2.trans (congrArg Subtype.val b1Impl)
   have xNeZeroIsHomogeneousXNotMem := fun i => n0 _ (x0 i)
-  have finsuppStrictBound : (w n 0 : σ.Q) = 1 := (hw n 0).trans (div_self (xNeZeroIsHomogeneousXNotMem 0))
+  have argumentInProof_399 : (w n 0 : σ.Q) = 1 := (hw n 0).trans (div_self (xNeZeroIsHomogeneousXNotMem 0))
   obtain ⟨c, c1, c2⟩ := hG σ z fun g hg => (hz g (Finset.mem_union_left _ hg)).imp_right fun h =>
     (hE _).1 (Set.mem_of_eq_of_mem h (Subtype.prop _))
   have c3Impl : σ.mvPolynomialIffHyperfilter c ≤ m n := by
     have h1 := σ.multiplicativeIff (fun o => z.val (eval₂Hom φ ξ (𝓗 o))) (fun i => (w n i : σ.Q)) (fun h => one_ne_zero (by
       have := (v1 (.inl 0)).symm.trans (congrFun h (.inl 0))
-      rwa [show aevalIdentity_5 n (𝓗 (.inl 0)) = X 0 from ackBound_3 0, aeval_X, finsuppStrictBound] at this)) 1 D one_ne_zero fun O hO => by
+      rwa [show aevalIdentity_5 n (𝓗 (.inl 0)) = X 0 from ackBound_3 0, aeval_X, argumentInProof_399] at this)) 1 D one_ne_zero fun O hO => by
       rw [map_one, one_mul, pow_one]
       refine Finset.sup_le fun o _ => ?_
       beta_reduce
       rw [v1]
-      refine valuationLeValueGroup_4 hO (le_trans (by rw [finsuppStrictBound, map_one]) (Finset.le_sup (f := fun i => O.valuation (w n i : σ.Q))
+      refine valuationLeValueGroup_4 hO (le_trans (by rw [argumentInProof_399, map_one]) (Finset.le_sup (f := fun i => O.valuation (w n i : σ.Q))
         (Finset.mem_univ 0))) ((a1 o).2.trans_le ?_)
       rcases o with i | l | p
       exacts [(totalDegree_X i).trans_le D1, (totalDegree_C _).trans_le (Nat.zero_le _), hD _ _]

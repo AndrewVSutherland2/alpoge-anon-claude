@@ -1,10 +1,10 @@
 import P.SiegelModularVarieties.SiegelSpaceAction.SymFromRows
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties SiegelModularVarieties.IntegralClosureBounds Filter Topology MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 open MixedSiegelBounds.H (comapIdentity)
 variable {ι σ : Type}
 
@@ -42,7 +42,7 @@ theorem analyticAtGtEval [Fintype ι] {y : ℂ → ι → ℂ} (h : AnalyticAt �
   ((Complex.analyticAt_iff_eventually_differentiableAt.1 h).mono fun _ a => (hasDerivAtGtAeval_6 a.hasDerivAt f).differentiableAt)
 theorem addIff_12 {F : Type} [Field F] {X X' Z : ℕ} {z : ι → F} {I : σ → ι} {P} (h : HasDerivAtCondition X Z z I P) (l : X ≤ X') : HasDerivAtCondition X' Z z I P :=
   ⟨h.ind, fun j => (h.sz j).mono l, h.root, h.sep, h.free⟩
-theorem addBound_457 {X : ℕ} (h : ContainsSpecialLinearImpl X) : X + X * X ≤ iteratedTower 4 X := ((Le.subInProof_2 le_rfl).add ((Le.subInProof_2 (j := 2) le_rfl).mul (Le.subInProof_2 le_rfl))) h
+theorem addBound_457 {X : ℕ} (h : IsLarge X) : X + X * X ≤ iteratedTower 4 X := ((Le.subInProof_2 le_rfl).add ((Le.subInProof_2 (j := 2) le_rfl).mul (Le.subInProof_2 le_rfl))) h
 theorem aevalIdentity_672 [Fintype ι] {k : OptimalSubvarieties.ThetaGaloisOrbits.snocLast} (z : ι → k) (f : MvPolynomial ι ℤ) : aeval (comapIdentity z) f = ((aeval z f : k) : ℂ) :=
   (aevalIdentity_96 (v := z) (algebraMap k ℂ) f).1.symm
 
@@ -53,7 +53,7 @@ theorem tanPairIdentity (p3Impl : subIff) (gen : SubfieldSubringCondition) : MvP
   obtain ⟨ρ, n, J, I, P, -, ch, -⟩ := valuationConditionIff (γ := Empty) st.adjoinLeSubmodule (le_trans (by norm_num) st.factorialBound)
     (idealQuotient.trans (SiegelOptimalBounds.xBound 40 Y)) Empty.elim
   obtain ⟨q, q1Impl, q2Impl, q3Impl, -⟩ := gen _ _ k (iteratedTower 5 Y) _ z _ P (addIff_12 ch ((addBound_457 st.factorialBound).trans (st.le.trans (SiegelOptimalBounds.xBound 5 Y))))
-    (toNNRealInProof_4.mapDomainEqDegree 5) (st.card.trans (idealQuotient.trans (SiegelOptimalBounds.xBound 5 Y))) (by rw [SiegelOptimalBounds.addIdentity_19]; exact SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by norm_num) Y)
+    (toNNRealInProof_4.iteratedTower 5) (st.card.trans (idealQuotient.trans (SiegelOptimalBounds.xBound 5 Y))) (by rw [SiegelOptimalBounds.addIdentity_19]; exact SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by norm_num) Y)
   replace q3Impl := q3Impl 𝒟 fun j => q2Impl _ (fun t r r1 r2 => ?_) (by
     rw [aevalIdentity_210]; exact tan _ (submoduleRename ((ch.sz j).mono (addBound_457 st.factorialBound)) _) (by rw [aeval_rename, ch.root]))
   · have maxMatrix : AnalyticAt ℂ y 0 := Complex.analyticAt_iff_eventually_differentiableAt.2 (hy.mono fun _ a => a.differentiableAt)

@@ -1,12 +1,12 @@
 import P.IntegralShimuraModels.FrobeniusCongruences.ThreePosCoprimeOneLeft
-import P.IntegralShimuraModels.FrobeniusCongruences.StatementEqProofType
+import P.IntegralShimuraModels.FrobeniusCongruences.ConjInvMulEntriesMem
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FrobeniusCongruences.addSubgroupLam
 open Matrix PureShimura.GradedRingModels PureShimura.HeckeFrobenius PureShimura.L PureShimuraBounds.M.hMap_23
 open PureShimuraBounds (IsAlgebraicSubringCondition submoduleCompletion casesZero)
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
 variable {D : Dt} {c : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} {p d d' R j : ℕ} {v : valuationSubringInProof p} {g a : FlipCondition D.n ℚ} {F : ℕ → ℕ}
 
 theorem diagonalIdentity_9 (pderivGt : PureShimuraBounds.M.matrixInProof_72 F) (h : PureShimuraBounds.M.KerIsOfFinAddOrderRangeKerData D c 𝔱 R) : ∃ (E E' : FlipCondition D.n ℂ) (w : Fin D.n → ℤ), E' * E = 1 ∧ (∀ i j, IsAlgebraicSubringCondition (F R) (E i j)) ∧
@@ -56,7 +56,7 @@ theorem submoduleLeMul_3 {k : ℕ} (t : ℂ) (q a : FlipCondition D.n ℂ) (Ξ :
   simpa only [submoduleInProof_6, zero_add, add_zero, Fintype.card_fin] using finrankPos this.det
 def TotalDegreeCondition (F : ℕ → ℕ) (R j : ℕ) {l m : Type} (M : Matrix l m ℂ) : Prop := ∀ a b, IsAlgebraicSubringCondition (F^[j] R) (M a b)
 section
-variable (grImpl : submoduleCompletion F) (B : PureShimuraBounds.ContainsSpecialLinearImpl R) {l m n : Type} {M M' : Matrix l m ℂ}
+variable (grImpl : submoduleCompletion F) (B : PureShimuraBounds.IsLarge R) {l m n : Type} {M M' : Matrix l m ℂ}
 include grImpl
 theorem ackBound_7 {j' : ℕ} (h : j ≤ j' := by omega) : F^[j] R ≤ F^[j'] R := Function.monotone_iterate_of_id_le grImpl.auxTerm h R
 theorem TotalDegreeCondition.up (h : TotalDegreeCondition F R j M) {j' : ℕ} (e : j ≤ j' := by omega) : TotalDegreeCondition F R j' M := fun a b => (h a b).up (ackBound_7 grImpl e)
@@ -79,7 +79,7 @@ theorem TotalDegreeCondition.fderivIdentity {E E' : Matrix m m ℂ} (h : TotalDe
 theorem TotalDegreeCondition.det {E : Matrix m m ℂ} (h : TotalDegreeCondition F R j E) : IsAlgebraicSubringCondition (F^[j + 1] R) E.det :=
   (grImpl.analyticAtGtDet h (cd.trans (ackBound_7 (j := 0) grImpl)) (factorialBoundIdentity grImpl B j)).up (Function.iterate_succ_apply' F j R).ge
 end
-theorem submoduleInProof_597 (grImpl : submoduleCompletion F) (B : PureShimuraBounds.ContainsSpecialLinearImpl R) (n : D.n ≤ R) {q a : FlipCondition D.n ℂ} (h : TotalDegreeCondition F R 3 q) (k : TotalDegreeCondition F R 2 a) (t : ℂ) :
+theorem submoduleInProof_597 (grImpl : submoduleCompletion F) (B : PureShimuraBounds.IsLarge R) (n : D.n ≤ R) {q a : FlipCondition D.n ℂ} (h : TotalDegreeCondition F R 3 q) (k : TotalDegreeCondition F R 2 a) (t : ℂ) :
     IsAlgebraicSubringCondition (F^[8] R) (submoduleInProof_6 D.L t q a 0) := by
   have cd : Fintype.card (Fin D.n) ≤ R := by simpa using n
   have r := (TotalDegreeCondition.ackMembership grImpl B).intermediateFieldGt grImpl B h
@@ -91,20 +91,20 @@ theorem constantZeroCard (ch : N.EqvSymCondition) (t1 : ContainsSpecialLinearCom
   classical
   have b := z.2.1
   have m : c ∈ D.X := b.1.1
-  have constantZeroImpl := z.1.1
+  have argumentInProof_141 := z.1.1
   have nR : D.n ≤ R := z.1.2.1.1
   have cn : Fintype.card (Fin D.n) ≤ R := by simpa using nR
   obtain ⟨E, E', w, i, rangeNatDegree_23, w1Impl, e, hδ⟩ := diagonalIdentity_9 pderivGt z
   replace rangeNatDegree_23 : TotalDegreeCondition F R 1 E := rangeNatDegree_23
-  have hTor := rangeNatDegree_23.fderivIdentity grImpl constantZeroImpl cn i
+  have hTor := rangeNatDegree_23.fderivIdentity grImpl argumentInProof_141 cn i
   obtain ⟨k, ε, detBound, f⟩ := cardEqAlgebraMap i w1Impl e m
-  have qq : TotalDegreeCondition F R 3 (D.pm c) := f ▸ TotalDegreeCondition.mul grImpl constantZeroImpl (by simpa using (detBound.trans ((Nat.div_le_self _ 2).trans (rank_le_width _))).trans nR)
+  have qq : TotalDegreeCondition F R 3 (D.pm c) := f ▸ TotalDegreeCondition.mul grImpl argumentInProof_141 (by simpa using (detBound.trans ((Nat.div_le_self _ 2).trans (rank_le_width _))).trans nR)
     (fun _ _ => rangeNatDegree_23.up grImpl (j' := 2) (by decide) _ _) fun _ _ => hTor _ _
   obtain ⟨s₀, s1, s2, s3Impl⟩ := ce D c 𝔱 R z
   let J := {x // x ∈ s₀}
   let a : J → {α // ∃ d, DenEqvCondition D D d α} := fun j => ⟨j.1, (s2 _ j.2).2⟩
   have matrixInProof_10 : ∀ j, TotalDegreeCondition F R 1 (idealEqFinrank (a j).1) := fun j x y => PureShimuraBounds.M.pNeNatDegree_3 ((s2 _ j.2).1 x y)
-  have hMatrixIdentity_156 := fun j => (matrixInProof_10 j).fderivIdentity grImpl constantZeroImpl cn (mulEqOne_15 (a j).2.choose_spec)
+  have hMatrixIdentity_156 := fun j => (matrixInProof_10 j).fderivIdentity grImpl argumentInProof_141 cn (mulEqOne_15 (a j).2.choose_spec)
   have constantCoeffEqAdd : ∀ {S : Subring ℂ}, ColDetAbsoluteValueColData S E → ColDetAbsoluteValueColData S E' → ColDetAbsoluteValueColData S (E.submatrix id ε) ∧ ColDetAbsoluteValueColData S (E'.submatrix ε id) ∧ ColDetAbsoluteValueColData S (D.pm c) := fun r r' =>
     ⟨fun _ _ => r _ _, fun _ _ => r' _ _, f ▸ ColDetAbsoluteValueColData.mul (fun _ _ => r _ _) fun _ _ => r' _ _⟩
   generalize E.submatrix id ε = Ξ at *
@@ -118,19 +118,19 @@ theorem constantZeroCard (ch : N.EqvSymCondition) (t1 : ContainsSpecialLinearCom
   have T := U 1 _ (tor D c 𝔱 M R z M0 CoreConditionGeneralPosition) (by decide)
   have U' := U 1 _ (PureShimuraBounds.M.primeImp s3Impl) (by decide)
   have factorialBound : M + Fintype.card J * (Finset.univ.sup fun j => (Q j).totalDegree) < p := by
-    have B1Impl : PureShimuraBounds.ContainsSpecialLinearImpl (F R) := factorialBoundIdentity grImpl constantZeroImpl 1
+    have B1Impl : PureShimuraBounds.IsLarge (F R) := factorialBoundIdentity grImpl argumentInProof_141 1
     exact U 2 _ (PureShimuraBounds.M.withReducibleLeRfl_4 (PureShimuraBounds.M.impPrimeFactorialPosLt _) ((PureShimuraBounds.ValInvImpTheory.ad B1Impl (PureShimuraBounds.ValInvImpTheory.powIdentity_2 (CoreConditionGeneralPosition.trans (grImpl.auxTerm R))) (PureShimuraBounds.ValInvImpTheory.evalGtIdentity B1Impl (PureShimuraBounds.ValInvImpTheory.powIdentity_2 (by simpa [J] using s1))
       ((Finset.sup_le fun j _ => submoduleLeMul_3 _ _ _ _).trans (PureShimuraBounds.ValInvImpTheory.evalGtIdentity (j := 0) B1Impl (PureShimuraBounds.K.P.starIdentity B1Impl) (nR.trans (grImpl.auxTerm R)))))).trans grImpl.iterateAttributeLe)) (by decide)
-  have algebraMapEqSingle : ∀ {x : ℂ}, IsAlgebraicSubringCondition (F^[2] R) x → x ∈ subringInProof_27 v := fun h => U 3 _ (PureShimuraBounds.M.withReducibleLeRfl_4 (fkImpl.subringGt_5 h (factorialBoundIdentity grImpl constantZeroImpl 2))
+  have algebraMapEqSingle : ∀ {x : ℂ}, IsAlgebraicSubringCondition (F^[2] R) x → x ∈ subringInProof_27 v := fun h => U 3 _ (PureShimuraBounds.M.withReducibleLeRfl_4 (fkImpl.subringGt_5 h (factorialBoundIdentity grImpl argumentInProof_141 2))
     (max_le (ackBound_7 grImpl) (Function.iterate_succ_apply' F 2 R).ge)) (by decide)
   have matrixZModEqEval : ColDetAbsoluteValueColData (subringInProof_27 v) E := fun x y => algebraMapEqSingle (rangeNatDegree_23.up grImpl (by decide) x y)
   have hSubringIdentity_19 : ColDetAbsoluteValueColData (subringInProof_27 v) E' := fun x y => algebraMapEqSingle (hTor x y)
-  have comapInProof_2 : vanishingIdealMvPolynomial (subringInProof_27 v) (Complex.I • comapIdentity c) := fun x => algebraMapEqSingle ((grImpl.addMemIsUnitNonsingInvIff (PureShimuraBounds.K.P.polynomialMonomial constantZeroImpl 1 (by decide) (by simp)) (comapIdentity_13 z.2.2.1 x) constantZeroImpl).up
+  have comapInProof_2 : vanishingIdealMvPolynomial (subringInProof_27 v) (Complex.I • comapIdentity c) := fun x => algebraMapEqSingle ((grImpl.addMemIsUnitNonsingInvIff (PureShimuraBounds.K.P.polynomialMonomial argumentInProof_141 1 (by decide) (by simp)) (comapIdentity_13 z.2.2.1 x) argumentInProof_141).up
     (ackBound_7 (j := 1) grImpl))
-  have r2 : (2 : ℂ)⁻¹ ∈ subringInProof_27 v := algebraMapEqSingle (PureShimuraBounds.K.P.polynomialMonomial (factorialBoundIdentity grImpl constantZeroImpl 2) 16 le_rfl (by norm_num))
+  have r2 : (2 : ℂ)⁻¹ ∈ subringInProof_27 v := algebraMapEqSingle (PureShimuraBounds.K.P.polynomialMonomial (factorialBoundIdentity grImpl argumentInProof_141 2) 16 le_rfl (by norm_num))
   have aevalMemSubmodule : ∀ j, (ColDetAbsoluteValueColData (subringInProof_27 v) (idealEqFinrank (a j).1) ∧ ColDetAbsoluteValueColData (subringInProof_27 v) (idealEqFinrank (a j).1⁻¹)) ∧ v.V.valuation (submoduleInProof_6 D.L 2⁻¹ (D.pm c) (idealEqFinrank (a j).1⁻¹) 0) = 1 := fun j =>
     ⟨⟨fun x y => algebraMapEqSingle ((matrixInProof_10 j).up grImpl (by decide) x y), fun x y => algebraMapEqSingle (hMatrixIdentity_156 j x y)⟩,
-      U 8 _ (PureShimuraBounds.M.valuationEqOne_43 (submoduleInProof_597 grImpl constantZeroImpl nR qq (hMatrixIdentity_156 j) _) (aMemIntermediateField ch m (a j).2.choose_spec).2.2.2) (by decide)⟩
+      U 8 _ (PureShimuraBounds.M.valuationEqOne_43 (submoduleInProof_597 grImpl argumentInProof_141 nR qq (hMatrixIdentity_156 j) _) (aMemIntermediateField ch m (a j).2.choose_spec).2.2.2) (by decide)⟩
   obtain ⟨hAevalIff_4, hSubmoduleIff, aevalIff_2⟩ := constantCoeffEqAdd matrixZModEqEval hSubringIdentity_19
   obtain ⟨l, fl, ul⟩ := hδ p v δ ty
   obtain ⟨j₀, hk⟩ := ty.1
@@ -191,7 +191,7 @@ theorem constantZeroCard (ch : N.EqvSymCondition) (t1 : ContainsSpecialLinearCom
     obtain ⟨⟨_, r⟩, r1, hOfRealEqDet⟩ := ha z.1
     choose t t1 t2 using fun n => xEqMul_2 hp (sub_mem (hSubmoduleIff.inlIdentity x' n) (hSubmoduleIff.inlIdentity x n)) ((isLocalRingIffValuation (u x' n - u x n)).1 (by
       rw [map_sub, sub_eq_zero]; exact congrFun (y'.trans y.symm) n))
-    have := statement_eq_proof_type ch m (mulApplyOfRealAdd r g) (mulApplyOfRealAdd r g') hk (subringLeToSubring_2 r2) mvPolynomialIff (by
+    have := conj_inv_mul_entries_mem ch m (mulApplyOfRealAdd r g) (mulApplyOfRealAdd r g') hk (subringLeToSubring_2 r2) mvPolynomialIff (by
       rw [Matrix.mul_inv_rev, castEqMatrix]; exact ((subringInProof_76 hp o (addIff g)).mul hOfRealEqDet).le subringLeToSubring_2) (castEqMatrix .. ▸ (r1.mul (subringInProof_76 hp o' g')).le subringLeToSubring_2)
       (fun n => subringLeToSubring_2 (x n)) (fun n => subringLeToSubring_2 (x' n)) (by
         rw [neg_add_eq_sub, ← (aMemIntermediateField ch m (mulApplyOfRealAdd r g)).1, ← (aMemIntermediateField ch m (mulApplyOfRealAdd r g')).1, ← f, ← mulVec_mulVec, ← mulVec_mulVec, ← mulVec_sub,

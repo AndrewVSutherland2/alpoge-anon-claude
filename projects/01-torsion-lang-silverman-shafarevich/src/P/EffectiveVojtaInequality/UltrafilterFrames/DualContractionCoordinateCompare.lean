@@ -16,7 +16,7 @@ public import P.EffectiveVojtaInequality.UltrafilterFrames.UnfoldCoordinate
 
 namespace Arithmetic.V.CharZeroCondition
 
-theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition :=
+theorem dualContractionCoordinateCompare : PairInequalityOfAuxPolynomial :=
   dualContraction sumBoundUniv finCasesLogHeight finitePlaceUniv absoluteValueLogMax aevalDistinctMapProd ofFiniteRename
     rangeAlgebraicIndependent dualHaveI coordinateCompare pointExchange hopenSucc unfoldCoordinate
 

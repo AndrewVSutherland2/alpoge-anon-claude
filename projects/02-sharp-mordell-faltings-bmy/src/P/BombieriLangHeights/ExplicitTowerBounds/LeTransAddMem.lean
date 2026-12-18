@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.DivisorialModels.IteEqRightOfEqFalseEqFalse
 
 @[expose] public section
@@ -47,13 +47,13 @@ theorem aevalNeZero_8 (hG : lamInProof a G) {g s : ℕ} {P : Pair} {T : Fin P.n 
   have ha : AlgOfSize (G g) (P.x ∘ T) (aeval P.x (P.g j)) :=
     (hG.field P.K P.n (P.x ∘ T) hT.1 hT.2.1).quot g (Fin (P.M + 1)) P.x _ hcard hP.2.2.1 hq
   have h0 : z.val (aeval P.x (P.g j)) ≠ 0 := left_ne_zero_of_mul_eq_one (hG.valuationNeZero hT.1.1 hs hz ha hj)
-  rwa [(LiftLangCondition.mvPolynomialIdentity_16 z P.x hx (P.g j)).2] at h0
+  rwa [(LiftFormValueInequality.mvPolynomialIdentity_16 z P.x hx (P.g j)).2] at h0
 
 end ErrCoreCondition
 
 open ErrCoreCondition in
 theorem leTransAddMem : ErrCoreCondition := by
-  intro hPL hC a G G' hS errInProof_14 analyticAtInProof_74 g j s N E P T m k r f hT distCone hD hf rEqZero hs F _ _ z hz
+  intro hPL hC a G G' hS errInProof_14 analyticAtInProof_74 g j s N E P T m k r f hT distCone hD hf argumentInProof_438 hs F _ _ z hz
   have hG := hS.1
   obtain ⟨hlev, hHcs_11, hjs, hG1Impl⟩ := powLeLog hS hs
   have hMvPolynomialEqZero : G g ≤ s := le_trans (by have := hG.add_memInProof (G g); omega) hHcs_11
@@ -70,21 +70,21 @@ theorem leTransAddMem : ErrCoreCondition := by
   have hloc : ∀ w : Place F, ∃ u, OrthonormalCondition s P T u ∧ a1 w - k * a2 w ≤
       m * (log (w.norm (z.val (P.matrixDet u))) - normNormFinrank w (z.val ∘ u) + mt w) + (m + 1) * B w +
         c w / ((j₁ : ℝ) + 1) :=
-    fun w => analyticAtInProof_74 g j₁ s N E P T m k r f hT distCone hD hf rEqZero (by rw [hj₁]; exact hlev) F z w hz
+    fun w => analyticAtInProof_74 g j₁ s N E P T m k r f hT distCone hD hf argumentInProof_438 (by rw [hj₁]; exact hlev) F z w hz
   obtain ⟨-, hPowEqBy_16⟩ := errInProof_14 g P T m k r f hT distCone hD
   obtain ⟨hcf, hcs⟩ := hPowEqBy_16 F z (CompleteVarieties.LiftCondition_4.liftCondition_20 hMvPolynomialEqZero hz.specIdentity)
   have hcs' : ∑ᶠ w, c w ≤ G g * (finrank ℚ F + logHeight (z.val ∘ P.x)) := hcs
-  have ha1Impl : a1.support.Finite ∧ ∑ᶠ w, a1 w = logHeight (z.val ∘ f) := LiftLangCondition_4.placeEqLogHeight hPL (z.val ∘ f)
+  have ha1Impl : a1.support.Finite ∧ ∑ᶠ w, a1 w = logHeight (z.val ∘ f) := LiftFormHeightOfPlaceSum.placeEqLogHeight hPL (z.val ∘ f)
   have ha2Impl : a2.support.Finite ∧ ∑ᶠ w, a2 w = logHeight (z.val ∘ P.x) :=
-    LiftLangCondition_4.placeEqLogHeight hPL (z.val ∘ P.x)
+    LiftFormHeightOfPlaceSum.placeEqLogHeight hPL (z.val ∘ P.x)
   have hSupportEqSupportGt : mt.support.Finite :=
-    LiftLangCondition_4.supportGt_4 hC P _ (aevalNeZero_8 hG hT distCone.1 hHcs_11 hz.specIdentity)
-  have hSumEqFinrank_2 : ∑ᶠ w, mt w = finrank ℚ F * P.heightOneSpectrumValuation (z.val ∘ P.x) := LiftLangCondition_4.sumEqFinrank_2 hC P _
-  have hBf : B.support.Finite := LiftLangCondition_4.placeGtLog_2 hPL _
+    LiftFormHeightOfPlaceSum.supportGt_4 hC P _ (aevalNeZero_8 hG hT distCone.1 hHcs_11 hz.specIdentity)
+  have hSumEqFinrank_2 : ∑ᶠ w, mt w = finrank ℚ F * P.heightOneSpectrumValuation (z.val ∘ P.x) := LiftFormHeightOfPlaceSum.sumEqFinrank_2 hC P _
+  have hBf : B.support.Finite := LiftFormHeightOfPlaceSum.placeGtLog_2 hPL _
   have hX : 0 ≤ logHeight (z.val ∘ P.x) := by
     refine CompleteVarieties.LiftCondition_4.logHeightNonneg hPL _ 0 ?_
     show z.val (P.x 0) = 1
-    rw [P.x_zero, LiftLangCondition.pointEq z (one_mem _)]
+    rw [P.x_zero, LiftFormValueInequality.pointEq z (one_mem _)]
     exact map_one z.φ
   have hLogBound_38 : 0 ≤ log ((N : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast N.one_le)
   set S := a1.support ∪ a2.support ∪ c.support ∪ mt.support ∪ B.support with hSd
@@ -93,19 +93,19 @@ theorem leTransAddMem : ErrCoreCondition := by
     simp only [hSd, Set.mem_union, Function.mem_support, not_or, not_not] at hw
     tauto
   have e1 : ∑ w ∈ hSfLeMul.toFinset, a1 w = logHeight (z.val ∘ f) := by
-    rw [← LiftLangCondition_4.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).1]
+    rw [← LiftFormHeightOfPlaceSum.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).1]
     exact ha1Impl.2
   have e2 : ∑ w ∈ hSfLeMul.toFinset, a2 w = logHeight (z.val ∘ P.x) := by
-    rw [← LiftLangCondition_4.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.1]
+    rw [← LiftFormHeightOfPlaceSum.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.1]
     exact ha2Impl.2
   have e3Impl : ∑ w ∈ hSfLeMul.toFinset, c w ≤ G g * (finrank ℚ F + logHeight (z.val ∘ P.x)) := by
-    rw [← LiftLangCondition_4.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.2.1]
+    rw [← LiftFormHeightOfPlaceSum.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.2.1]
     exact hcs'
   have e4 : ∑ w ∈ hSfLeMul.toFinset, mt w = finrank ℚ F * P.heightOneSpectrumValuation (z.val ∘ P.x) := by
-    rw [← LiftLangCondition_4.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.2.2.1]
+    rw [← LiftFormHeightOfPlaceSum.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.2.2.1]
     exact hSumEqFinrank_2
   have e5 : ∑ w ∈ hSfLeMul.toFinset, B w = 2 * finrank ℚ F * log ((N : ℕ) : ℝ) := by
-    rw [← LiftLangCondition_4.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.2.2.2]
+    rw [← LiftFormHeightOfPlaceSum.sumEqToFinset hSfLeMul fun w hw => (hz0Impl w hw).2.2.2.2]
     exact hN N
   set rangeInProof_4 := logHeight (z.val ∘ f)
   set X := logHeight (z.val ∘ P.x)
@@ -176,7 +176,7 @@ theorem leTransAddMem : ErrCoreCondition := by
       rw [sub_le_iff_le_add, div_le_iff₀ hM]
       linarith
     have hl := hz.frames (N * N) ℓ hSupportEqSubset_2 hbound
-    rw [LiftLangCondition_4.sumEqToFinset hSfLeMul hValueNonneg_25] at hl
+    rw [LiftFormHeightOfPlaceSum.sumEqToFinset hSfLeMul hValueNonneg_25] at hl
     have hsplit : ∑ w ∈ hSfLeMul.toFinset, ℓ w =
         (rangeInProof_4 - k * X - (∑ w ∈ hSfLeMul.toFinset, c w) / ((j₁ : ℝ) + 1)) / m - d * algebraMapIdentity_3 := by
       rw [← e1, ← e2, ← e4]

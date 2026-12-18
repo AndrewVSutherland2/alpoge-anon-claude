@@ -34,7 +34,7 @@ theorem mulMemTop_2 : PadicFrobenius.SubalgebraCondition_8 := fun la ta n l H σ
   obtain ⟨k2Impl, k3, k4⟩ := mulIdentity_117 finiteIndexInProof_23 k1Impl
   have valuationSubringInProof_117 := mulEqOne_6 (powIdentity_13 (H := H) ν E.v) k3
   have r' : ϱ⁻¹ = k⁻¹ * H.finrankEqSubmodule (-ν) E.v * g⁻¹.map E.ι := inv_eq_right_inv (r ▸ mulEqOne_6 (oneIdentity_15 E.ι g2) valuationSubringInProof_117)
-  obtain ⟨t, t1, t2, k₀, t3Impl, univPiFinset, z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := subgroupEquivEval E valuationSubringInProof_117 (w := w) (by
+  obtain ⟨t, t1, t2, k₀, t3Impl, univPiFinset, z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := exists_conj_diag_factorization E valuationSubringInProof_117 (w := w) (by
     rwa [r', r, Matrix.map_mul, MvPolynomialTotalDegreeCondition, mul_assoc, overEqLift (oneIdentity_15 E.ι continuousLinearMapInProof)] at hw) γ hν k1Impl rfl m1 prodEqMul maxLeMaxRightMap (fun i f => f.2) (by omega)
   replace t3Impl := biSupMonoComapLe inf_le_left t3Impl
   obtain ⟨q1Impl, q2Impl, q3Impl⟩ := mulIdentity_117 hBsInProof (mul_mem t3Impl s1)
@@ -57,7 +57,7 @@ theorem mulMemTop_2 : PadicFrobenius.SubalgebraCondition_8 := fun la ta n l H σ
   have valuationSubringMembership : ProjectiveVarietiesCondition H w' (s.map E.ι) := fun i j f => (congrArg E.ι (s2 i j f)).trans E.ι.map_zero
   refine ⟨_, h1, ⟨_, mul_mem (mul_mem q1Impl y1Impl) (sg (mul_mem (biSupMonoComapLe inf_le_left univPiFinset) s1)), ?_⟩, subringIff_6 (A := E.O.toSubring)
     (M := (p : F) • _).1 ?_, fun j a b => pl j a (submonoidEndIff.1 b), powMemToSubring E γ h h1 (a _ (.inl rfl)) bs ?_ y2 hRLeY pl rfl, s.map E.ι,
-    ⟨diffHj le_top (toSubringMembership_2 E γ s1), fun j f => (valuationSubringMembership.ex finiteIndexInProof_23 (toSubringMembership_2 E γ s1) j).imp fun i e => valuationSubringMembership.scalarColumnImage f e.1⟩, _,
+    ⟨diffHj le_top (toSubringMembership_2 E γ s1), fun j f => (valuationSubringMembership.ex finiteIndexInProof_23 (toSubringMembership_2 E γ s1) j).imp fun i e => valuationSubringMembership.apply_eq_zero_of_ne f e.1⟩, _,
     mul_mem (mul_mem (toSubringMembership_2 E γ q1Impl) (biSupMonoComapLe inf_le_left z1Impl)) (toSubringMembership_2 E γ s1), submonoidEndIff.2 ?_, ?_⟩
   · rw [← subalgebraToRingHomEq E μ, Matrix.mul_inv_rev g, ← bs]
     simp only [mul_assoc, ← Matrix.map_mul, s2.finrankEqSubmodule s3Impl, overEqLift (mulEqOne_24 _ _)]

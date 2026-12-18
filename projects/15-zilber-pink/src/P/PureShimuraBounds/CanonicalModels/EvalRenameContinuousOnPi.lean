@@ -137,14 +137,14 @@ omit c in
 theorem evalIdentity_39 (E : RankMatrixCondition D M w z Δ) (S : IsSymmSubCondition M w z wt u ι) {κ : Type} {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {k : ℕ} (subringInProof_505 : ∀ i, D.subringInProof_4 M (k * 1) (θ · i))
     {v : σ → ℂ} (hvImpl : v ∈ ZcImpl D.X wt u) : ∃ v' ∈ ZcImpl D.X (Sum.elim (fun o => w * wt o) fun _ => k) fun y => Sum.elim (u y) (θ y),
       ∀ o, eval v' (X (.inl o)) = v o := by
-  have finsuppStrictBound := E.pos.2.2.2.1
+  have argumentInProof_399 := E.pos.2.2.2.1
   have := up (Y := D.X) (w := Sum.elim (fun o => w * wt o) fun _ : κ => k) (u := fun y => Sum.elim (u y) (θ y))
     fun o : σ => (X (Sum.inl o) : MvPolynomial (σ ⊕ κ) ℂ)
   refine this (fun T hT hs => gen T fun o => ?_) v fun F hF => hvImpl F ?_
   · cases o with
     | inl o => exact hs o
     | inr i =>
-      refine subringIdentity_3 hT finsuppStrictBound ?_
+      refine subringIdentity_3 hT argumentInProof_399 ?_
       rw [← map_pow (polynomialMvPolynomial_6 D.X _ _)]
       refine tMembership_2 (a := w) (k := k) (g := fun i : Fin r => (X (Sum.inl (ι i)) : MvPolynomial (σ ⊕ κ) ℂ)) (fun i => ?_) ?_ ?_ hT
         fun i => hs (ι i)
@@ -157,7 +157,7 @@ theorem evalIdentity_39 (E : RankMatrixCondition D M w z Δ) (S : IsSymmSubCondi
         simp only [map_pow, eval_X, Sum.elim_inl, Sum.elim_inr, S.eq]
         exact E.int M k _ E.pos.2.1 this
   · rintro _ ⟨y, hy, l, rfl⟩
-    obtain ⟨l, rfl⟩ := IsAlgClosed.exists_pow_nat_eq l finsuppStrictBound
+    obtain ⟨l, rfl⟩ := IsAlgClosed.exists_pow_nat_eq l argumentInProof_399
     have := evalIff_5.1 hF _ ⟨y, hy, l, rfl⟩
     rw [evalIdentity_19] at this
     simpa only [eval_X, Sum.elim_inl, pow_mul] using this
@@ -168,7 +168,7 @@ theorem subalgebraInProof_5.evalDistinct [Fintype σ] (bs : SubringBaseCondition
   obtain ⟨r', θ, 𝒯, b⟩ := bs D M E.pos.2.1 E.pos.2.2.1
   obtain ⟨k, mvPolynomialInProof, hk⟩ := b.full
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero mvPolynomialInProof.ne'
-  have finsuppStrictBound := E.pos.2.2.2.1
+  have argumentInProof_399 := E.pos.2.2.2.1
   have subringInProof_505 : ∀ i, D.subringInProof_4 M ((k + 1) * 1) (θ · i) := fun i => (hk 1 _).2 ⟨X i, isHomogeneous_X _ i, fun _ _ => (eval_X _).symm⟩
   set w' : σ ⊕ Fin r' → ℕ := Sum.elim (fun o => w * wt o) fun _ => k + 1 with hw'
   set u' : MatrixMvPolynomialCondition D.n ℝ → σ ⊕ Fin r' → ℂ := fun y => Sum.elim (u y) (θ y) with hu'

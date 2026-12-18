@@ -13,7 +13,7 @@ theorem oneLePowSuccPosLe_2 (d r : ℕ) : (5 : ℝ) ≤ arithmeticInProof_18 d r
     nlinarith [h1, Nat.zero_le ((d + 1) * r ^ 4)]
   exact_mod_cast h
 
-theorem hderivLiftFinrank (hderivLift : NumberFieldLogDiscrCondition) (hBd : BoundedDegreeImpl) (hunitInProof_10 : RedData) : NumberFieldLmulCharpolyCondition arithmeticInProof_18 := by
+theorem hderivLiftFinrank (hderivLift : NumberFieldLogDiscrCondition) (hBd : ArchimedeanBoundedReduction) (hunitInProof_10 : RedData) : NumberFieldLmulCharpolyCondition arithmeticInProof_18 := by
   intro F _ _ d r hd hr δ x hValueNonneg hδ1 _ _ hMatrixBound hbig
   subst hd
   have hl : 1 ≤ logDiscr F := hderivLift F

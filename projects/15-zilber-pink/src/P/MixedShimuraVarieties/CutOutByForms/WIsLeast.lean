@@ -116,14 +116,14 @@ theorem all (fx : subgroupRingAut) (ext : IntegralClosureBounds.PtsMatrixConditi
     ((deg c).2 Y hS.top hY)
   have bkImpl : Le 5 c (kkImpl (Fintype.card κ)) := by
     have := hn.trans hc
-    exact Le.mul (Le.pow .ackBound (Le.mul (Le.add (.subInProof_2 this) .ackBound) (Le.add (.subInProof_2 this) .ackBound)))
-      (Le.pow (Le.add (.subInProof_2 this) .ackBound) .ackBound)
+    exact Le.mul (Le.pow .of_le_65536 (Le.mul (Le.add (.subInProof_2 this) .of_le_65536) (Le.add (.subInProof_2 this) .of_le_65536)))
+      (Le.pow (Le.add (.subInProof_2 this) .of_le_65536) .of_le_65536)
   have isUnitComap := fun W => @univCard A κ _ Y θ 𝒯 fx finsuppAntidiagIffDegree W
   have co := fun δ => @ncardCard_2 A κ _ Y θ 𝒯 fx finsuppAntidiagIffDegree _ δ hE
   have sl := fun W => @slice A κ _ Y θ 𝒯 fx ext finsuppAntidiagIffDegree detLaw W
   obtain ⟨β, hMatrixGtIdentity_2, hAevalEqDFunLike, hCardEqPolynomialIdentity⟩ : ∃ β, Le 9 c β ∧ ((c + 2) ^ c) ^ kkImpl (Fintype.card κ) + 1 ≤ β ∧ c + 2 ≤ β :=
-    ⟨_ + (c + 2), Le.add (Le.add (Le.pow (Le.pow (Le.add (.subInProof_2 le_rfl) .ackBound) (.subInProof_2 le_rfl)) bkImpl.mono) .ackBound)
-      (Le.add (.subInProof_2 le_rfl) .ackBound), Nat.le_add_right _ _, Nat.le_add_left _ _⟩
+    ⟨_ + (c + 2), Le.add (Le.add (Le.pow (Le.pow (Le.add (.subInProof_2 le_rfl) .of_le_65536) (.subInProof_2 le_rfl)) bkImpl.mono) .of_le_65536)
+      (Le.add (.subInProof_2 le_rfl) .of_le_65536), Nat.le_add_right _ _, Nat.le_add_left _ _⟩
   generalize ((c + 2) ^ c) ^ kkImpl (Fintype.card κ) = b at co hAevalEqDFunLike
   generalize kkImpl (Fintype.card κ) = k at mvPolynomialInProof bkImpl isUnitComap co sl
   have k1Impl : k ≠ 0 := by rintro rfl; simp at mvPolynomialInProof
@@ -295,11 +295,11 @@ theorem all (fx : subgroupRingAut) (ext : IntegralClosureBounds.PtsMatrixConditi
     omega
   intro μ hμ 𝒢 h𝒢 a d H ha
   have DerivationMvPowerSeriesCondition := NumberFieldFinrankCondition_4.aIdentity ha
-  have aevalEqZero := main (R + 1) μ (integralBoundEqMin hR (Le.add (.subInProof_2 hμ) (Le.add (.subInProof_2 le_rfl) .ackBound))) 𝒢 h𝒢 a d H ha
+  have aevalEqZero := main (R + 1) μ (integralBoundEqMin hR (Le.add (.subInProof_2 hμ) (Le.add (.subInProof_2 le_rfl) .of_le_65536))) 𝒢 h𝒢 a d H ha
     (Nat.lt_succ_of_le ((Submodule.finrank_le _).trans (by simpa using hn)))
   have boundedDegreeRename_2 : Le 20 c (γ ^ 3 ^ (R + 1)) := by
     rw [hγ]
-    repeat' first | exact Le.subInProof_2 hc | exact Le.subInProof_2 le_rfl | exact Le.mono bkImpl (by decide) | exact Le.mono hMatrixGtIdentity_2 (by decide) | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow
+    repeat' first | exact Le.subInProof_2 hc | exact Le.subInProof_2 le_rfl | exact Le.mono bkImpl (by decide) | exact Le.mono hMatrixGtIdentity_2 (by decide) | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow
   generalize γ ^ 3 ^ (R + 1) = m at aevalEqZero boundedDegreeRename_2
   have fl := Nat.floor_le (pow_nonneg (show (0 : ℝ) ≤ d + H + 2 by linarith) m)
   have ofRealIdentity : ∀ W S, _ → _ → EncArrTopEncData S ⌊(d + H + 2 : ℝ) ^ m⌋₊ := fun W S a b =>

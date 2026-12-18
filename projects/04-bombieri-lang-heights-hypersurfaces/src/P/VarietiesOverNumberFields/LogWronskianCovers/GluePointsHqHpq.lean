@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.LogWronskianCovers.BoundaryEq
 public import P.VarietiesOverNumberFields.LogWronskianCovers.NumberFieldLogarithmicRadical
 public import P.VarietiesOverNumberFields.LogWronskianCovers.Derivation
 public import P.VarietiesOverNumberFields.LogWronskianCovers.MvPolynomial
-public import P.VarietiesOverNumberFields.LogWronskianCovers.ScalarColumnImage
+public import P.VarietiesOverNumberFields.LogWronskianCovers.FinMod
 public import P.VarietiesOverNumberFields.LogWronskianCovers.HsmoothXNe
 public import P.VarietiesOverNumberFields.LogWronskianCovers.UnfoldPoints
 

@@ -31,12 +31,12 @@ private theorem powerSeriesEqMvPolynomial (hz : CoeffSubfieldCondition k z) (ht 
   obtain ⟨hDegree_7, -⟩ := valuationIdentityDistinct_6 hz hb1
   have hdb := (valuationIdentityDistinct_6 hz hb1).2
   obtain ⟨w, derivationInProof_133⟩ : ∃ w, w * derivationRatFunc k z b = h := ⟨_, div_mul_cancel₀ h hDegree_7⟩
-  have finsuppStrictBound : w ≠ 0 := by
+  have argumentInProof_399 : w ≠ 0 := by
     rintro rfl
     exact h0 (by rw [← derivationInProof_133, zero_mul])
   have hwP : 0 ≤ P.valuationIdentity w := by
     have h1 := (valuationIdentityIff_3 h0).1 hh P
-    rw [← derivationInProof_133, P.orderIdentity_2 finsuppStrictBound hDegree_7, hdb] at h1
+    rw [← derivationInProof_133, P.orderIdentity_2 argumentInProof_399 hDegree_7, hdb] at h1
     omega
   have hH : 0 < ((natDegreeBound k t)⁻).degree := degreePos ht
   obtain ⟨m, hm⟩ : ∃ m : ℕ, 2 * (genusImpl k L : ℤ) + ((natDegreeBound k w)⁻).degree ≤ m :=
@@ -56,10 +56,10 @@ private theorem powerSeriesEqMvPolynomial (hz : CoeffSubfieldCondition k z) (ht 
     sub_zero, neg_zero] at hMemSingletonSelfIdentity
   have hSubLeSelfIdentity_2 : a ∈ pImpl (m • (natDegreeBound k t)⁻) := withZeroExpLeExpLe (sub_le_self _ (negPart_nonneg _)) hALeL
   have hMulEqBy_158 : a * w ∈ pImpl (m • (natDegreeBound k t)⁻) := by
-    refine (valuationIdentityIff_3 (mul_ne_zero a0 finsuppStrictBound)).2 fun Q => ?_
+    refine (valuationIdentityIff_3 (mul_ne_zero a0 argumentInProof_399)).2 fun Q => ?_
     have h1 := (valuationIdentityIff_3 a0).1 hALeL Q
     rw [Finsupp.sub_apply, maxIdentity_58] at h1
-    rw [Q.orderIdentity_2 a0 finsuppStrictBound]
+    rw [Q.orderIdentity_2 a0 argumentInProof_399]
     have h2 := le_max_left (-Q.valuationIdentity w) 0
     omega
   refine ⟨a, ((subalgebraIff_2 t0 m).1 hSubLeSelfIdentity_2).1, by rw [P.subtypeIdentity a0, hMemSingletonSelfIdentity, neg_zero,

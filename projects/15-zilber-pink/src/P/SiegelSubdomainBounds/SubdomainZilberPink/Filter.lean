@@ -11,7 +11,7 @@ variable {g w M k : ℕ} {𝔥 : Lie g} {G : Type} [Group G] {a : G → Pt g →
   {𝒯 : Finset (Finset (toLexInProof g M))} {f : Pt g → ℂ}
 
 structure filterInProof_5 : Prop where
-  l1 : coefficientNormImpl
+  l1 : ComplexStructureFacts
   l2Impl : TendstoFilterCondition
   dimInProof_5 : LieSubmoduleSubmoduleCondition_3
   s4Impl : mvPolynomialInProof_18
@@ -109,7 +109,7 @@ theorem arithmeticActionNonneg (H : filterInProof_5) (S : mvPolynomialInProof_2 
   rw [← n2Impl] at fin
   haveI := (H.a2 g M 𝒯 S.maxIdentity).2.2.1
   obtain ⟨C, n, hC⟩ := hf.matrixEqFinitePlace
-  obtain ⟨B, constantZeroImpl, hB⟩ := detNonneg (g := g) H.s4Impl hc
+  obtain ⟨B, argumentInProof_141, hB⟩ := detNonneg (g := g) H.s4Impl hc
   choose K K0 hK using fun γ : submoduleAddSubmonoid g => traceLePow_4 (matrixInProof_65 γ⁻¹) (matrixInProof_65 γ⁻¹)⁻¹
   let φ : submoduleAddSubmonoid g → Set (Pt g) × (submoduleAddSubmonoid g ⧸ adjoinLeSubmodule g M) := fun γ => (arithmeticActionImpl γ.1 '' existsSurjectiveMapRingHom 𝔥, γ)
   obtain ⟨L, hL⟩ := ((fin.prod Set.finite_univ).image fun x => K (Function.invFun φ x)).bddAbove
@@ -138,7 +138,7 @@ theorem sqrtBound (H : filterInProof_5) (S : mvPolynomialInProof_2 𝔥 a j w G�
       ‖spanBound M τ‖ ^ 4 * (τ.map im).det ≤ C * (1 + t) ^ g := by
   obtain ⟨M0, -, c₁, c, η, hc, cc, -, red, -, bs⟩ := id S.maxIdentity
   obtain ⟨C, n, C0, hC⟩ := arithmeticActionNonneg H S hf hc
-  obtain ⟨B, constantZeroImpl, hB⟩ := detNonneg (g := g) H.s4Impl hc
+  obtain ⟨B, argumentInProof_141, hB⟩ := detNonneg (g := g) H.s4Impl hc
   obtain ⟨D, δ, δ0, hD⟩ := bs.decay
   have p1 : 0 ≤ C * (B / δ ^ 4) ^ (w * k) := by positivity
   have p2 : 0 ≤ |D| / δ ^ 4 ^ g := by positivity

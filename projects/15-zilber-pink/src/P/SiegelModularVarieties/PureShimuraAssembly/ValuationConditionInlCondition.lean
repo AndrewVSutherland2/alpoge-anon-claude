@@ -31,7 +31,7 @@ theorem aevalIdentity_895 {S : UltrafilterNumberFieldPosGermData} {ι : Type} (x
     rw [← hp]; rfl
 
 theorem charZeroCharZeroOfInjectiveRingHom (h0 : submoduleField) (matrixInProof_17 : intermediateFieldInProof_16) : SubfieldDerivationCondition := by
-  intro S k₀ ν β _ _ κ _ ρ a n ξ δ finiteIndexInProof_24 x e supportLeLog w valueEqZero_48 hO aevalLeMul hδ hW finsuppStrictBound hl ε ε0
+  intro S k₀ ν β _ _ κ _ ρ a n ξ δ finiteIndexInProof_24 x e supportLeLog w valueEqZero_48 hO aevalLeMul hδ hW argumentInProof_399 hl ε ε0
   classical
   have : CharZero S.G := charZero_of_injective_ringHom
     ((Germ.coeRingHom (S.𝒰 : Filter ℕ)).comp (Pi.constRingHom ℕ ℂ)).injective
@@ -53,7 +53,7 @@ theorem charZeroCharZeroOfInjectiveRingHom (h0 : submoduleField) (matrixInProof_
       (Finset.sum_le_sum fun l _ => h l).trans ((le_abs_self _).trans (by linarith))⟩
   obtain ⟨η, hValuePos_3, hη⟩ : ∃ η : ℝ, 0 < η ∧ (a + 1) * (η * C₀) = ε / 2 := ⟨ε / 2 / (a + 1) / C₀, by positivity, by field_simp⟩
   obtain ⟨𝓗, C, fin, z0, matrixInProof_17⟩ := matrixInProof_17 _ _ P η hValuePos_3
-  have lim := (((S.factorialBound.const_mul C).add (finsuppStrictBound.add ((tendsto_finsetSum Finset.univ fun i _ => y2 i).const_mul 2))).const_mul
+  have lim := (((S.factorialBound.const_mul C).add (argumentInProof_399.add ((tendsto_finsetSum Finset.univ fun i _ => y2 i).const_mul 2))).const_mul
     (a : ℝ)).add (small S (a * (ρ + r) + n))
   simp only [mul_zero, add_zero, Finset.sum_const_zero] at lim
   have ch : ∀ i j, ∀ᶠ m in (S.𝒰 : Filter ℕ), ∑ l, finiteIndexInProof_24 i (I l) m * aeval (X · m) (pderiv (.inl (.inl l)) (P j)) +

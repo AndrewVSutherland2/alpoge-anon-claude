@@ -30,7 +30,7 @@ theorem indicatorIdentityEqToNNReal {e e' : MixedSampleSpace → ZMod p} (he : I
     fin_cases α <;> simp [E, pairVariables]
   obtain ⟨B, hRangeIdentity_58, hByIdentity_3⟩ := IsUniformLocal.rangeIdentity he hZImpl
   have hB : B.Is fun ω α => E α ω := by
-    unfold FamElimInrDepNilData.Is at hRangeIdentity_58 ⊢
+    unfold RenamedBlock.Is at hRangeIdentity_58 ⊢
     rw [← hRangeIdentity_58]
     ext a b
     change (fun α => E α a) = (fun α => E α b) ↔ pairVariables e e' a = pairVariables e e' b
@@ -98,7 +98,7 @@ theorem indicatorIdentityEqToNNReal {e e' : MixedSampleSpace → ZMod p} (he : I
     obtain ⟨𝒦, -, hmem, hK, -⟩ := D.flat (E := fun (_ : Unit) => onePointZMod (p := p) e e' s) hu
     have hx := hK _ (hmem γ () hγ)
     refine ⟨hx.1, IsFixedByStabilizer.on hx.2 ?_⟩
-    unfold FamElimInrDepNilData.SetoidKerCondition
+    unfold RenamedBlock.SetoidKerCondition
     rw [← hRangeIdentity_58]
     intro a b hab
     change pairVariables e e' a = pairVariables e e' b at hab
@@ -122,7 +122,7 @@ theorem indicatorIdentityEqToNNReal {e e' : MixedSampleSpace → ZMod p} (he : I
       exact OnePoint.infty_ne_coe _ h2
   have hpos : ∀ v ∈ N, ∀ γ, IsBoundedWeight p γ → OnePointMeasurableRealToNNRealTheory.ElimInrCondition_2 B' γ (y v) := by
     intro v hvImpl γ hγ s
-    have hoff : B.subalgebraMvPolynomial W (y v) := IsFixedByStabilizer.existsMvPolynomialAeval (hy v hvImpl) hByIdentity_3
+    have hoff : B.InvSmulStepsMemDisjointStepClosure W (y v) := IsFixedByStabilizer.existsMvPolynomialAeval (hy v hvImpl) hByIdentity_3
     constructor
     · have h := hon s γ hγ
       change 0 ≤ conePairing (y v) (B'.F γ (pointVector s))

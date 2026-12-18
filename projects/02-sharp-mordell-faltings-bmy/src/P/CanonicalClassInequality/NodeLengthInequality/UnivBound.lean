@@ -3,7 +3,7 @@ import P.CanonicalClassInequality.NodeLengthInequality.ToFunMatrixZMod
 
 noncomputable section
 
-namespace Arithmetic.Parshin.CanonicalClassInequality.PointsImpl
+namespace Arithmetic.Parshin.CanonicalClassInequality.DualSpannedByPlaceEvals
 
 open Module FunctionFieldCurves
 open scoped NNReal Classical
@@ -76,7 +76,7 @@ theorem univBound (hK : SchemeBranchSmoothCurveIntegralData) (hB : ElimInrCondit
   have hmem := ((hsk.2.2.2.2.2.1 2 (M.push 0) (M.ratFuncEqTop X 2 q')
     (fun β _ => by rw [M.pushEqZero]; rfl)).mp hsecImpl).1 i
   rw [M.pushEqZero, add_zero] at hmem
-  have rEqZero : M.ratFuncEqTop X 2 q' i ≠ 0 := (hM.toValuationAlgebraMapInjRedData.redIff (hle i)).mp honeImpl
+  have argumentInProof_438 : M.ratFuncEqTop X 2 q' i ≠ 0 := (hM.toValuationAlgebraMapInjRedData.redIff (hle i)).mp honeImpl
   have hzeroImpl : ∀ P ∈ T i, 1 - 2 * (S.X i).K P ≤ P.valuationIdentity (M.ratFuncEqTop X 2 q' i) := by
     intro P hP
     have expInProof_153 : (⟨i, P⟩ : S.endInProof) ∈ Finset.univ.sigma T := Finset.mem_sigma.mpr ⟨Finset.mem_univ _, hP⟩
@@ -118,11 +118,11 @@ theorem univBound (hK : SchemeBranchSmoothCurveIntegralData) (hB : ElimInrCondit
     have hgen := (hsk.2.2.1 ⟨i, P⟩)
     have hcusp : S.wittVectorRangeBound i P = 0 := by simp [hsk.2.1 i P, hPowBound_87]
     have hg0 : M.ratFuncEqTop X 2 q' i * S.gen ⟨i, P⟩ ^ (2 : ℤ) * u ≠ 0 :=
-      mul_ne_zero (mul_ne_zero rEqZero (zpow_ne_zero _ hgen.1)) hu0
+      mul_ne_zero (mul_ne_zero argumentInProof_438 (zpow_ne_zero _ hgen.1)) hu0
     have h1 := (P.iffAlgebraMap hC hgeImpl).mp hDetDistinct
     rw [P.valuationIdentityIff hg0] at h1
     have hM' := hC.unfoldVAdd L (S.K i)
-    rw [hM' P _ _ (mul_ne_zero rEqZero (zpow_ne_zero _ hgen.1)) hu0, hM' P _ _ rEqZero (zpow_ne_zero _ hgen.1),
+    rw [hM' P _ _ (mul_ne_zero argumentInProof_438 (zpow_ne_zero _ hgen.1)) hu0, hM' P _ _ argumentInProof_438 (zpow_ne_zero _ hgen.1),
       P.valuationIdentityIdentity hC.unfoldVAdd hgen.1] at h1
     change P.valuationIdentity u = 0 at hu
     have hgen2 : P.valuationIdentity (S.gen ⟨i, P⟩) = (S.X i).K P + S.wittVectorRangeBound i P := hgen.2
@@ -143,7 +143,7 @@ theorem univBound (hK : SchemeBranchSmoothCurveIntegralData) (hB : ElimInrCondit
       have hcusp : S.wittVectorRangeBound i P = 0 := by simp [hsk.2.1 i P, hT i P hP]
       omega
     · rcases hP0 with h | h
-      · exact absurd h rEqZero
+      · exact absurd h argumentInProof_438
       · simp at h
         omega
   have hdegImpl : ((2 : ℤ) • (S.X i).K + (2 : ℤ) • S.wittVectorRangeBound i - ∑ P ∈ T i, Finsupp.single P 1).asIdealEqP < 0 := by
@@ -153,6 +153,6 @@ theorem univBound (hK : SchemeBranchSmoothCurveIntegralData) (hB : ElimInrCondit
     have := hcard i
     omega
   rw [hC.arithmeticCondition_5 L (S.K i) _ hdegImpl] at hlength
-  exact rEqZero ((Submodule.mem_bot L).mp hlength)
+  exact argumentInProof_438 ((Submodule.mem_bot L).mp hlength)
 
-end Arithmetic.Parshin.CanonicalClassInequality.PointsImpl
+end Arithmetic.Parshin.CanonicalClassInequality.DualSpannedByPlaceEvals

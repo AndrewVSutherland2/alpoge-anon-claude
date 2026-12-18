@@ -38,11 +38,11 @@ theorem powBoundInProof_565 {valuationSubringRatFunc_4 O₁ : FamIsClosedIInterD
   have indep := fun n => ZModTailDistSigData.matrixLeMul_5 valuationSubringRatFunc_4.one hc (Φ n) (intermediateFieldAlgebraicNumbers n) (Ψ n)
   obtain ⟨T, ⟨E⟩⟩ := existsDiagAct (hyperfilter ℕ) O₁.dataAt
   have one : ∀ _ : ℕ, O₁.M.mass = 1 := fun _ => O₁.one
-  obtain ⟨Φ', ⟨artinLSeries_15, hbl⟩, ⟨hArtinLSeries_8, hsigImpl⟩, hK, -⟩ := ZModTailDistSigData.existsLimSig E hε fun n => (Φ n).map valuationSubringRatFunc_4.one j
+  obtain ⟨Φ', ⟨argumentInProof_170, hbl⟩, ⟨argumentInProof_244, hsigImpl⟩, hK, -⟩ := ZModTailDistSigData.existsLimSig E hε fun n => (Φ n).map valuationSubringRatFunc_4.one j
   obtain ⟨toAffinePoint_50, ⟨hSrc_11, hbq⟩, ⟨hSrc_8, hSrc_4⟩, -⟩ :=
     ZModTailDistSigData.existsLimSig (E.finrankBound (rankLeMinpoly p)) hε fun n => (Ψ n).map valuationSubringRatFunc_4.one (j.finrankBound (rankLeMinpoly p))
   refine ⟨T.src, E.i, Φ', fun k => hK _ fun n => (Φ n).valuationConditionElimInr valuationSubringRatFunc_4.one j (comapBoundZeroLeOneLe n k), ?_⟩
-  simp only [ZModTailDistSigData.sigEqSigEq, ZModTailDistSigData.sigIdentity, SubAppZModLeComapData.finrankBoundIdentity_6] at artinLSeries_15 hbl hArtinLSeries_8 hsigImpl hSrc_11 hbq hSrc_8 hSrc_4
+  simp only [ZModTailDistSigData.sigEqSigEq, ZModTailDistSigData.sigIdentity, SubAppZModLeComapData.finrankBoundIdentity_6] at argumentInProof_170 hbl argumentInProof_244 hsigImpl hSrc_11 hbq hSrc_8 hSrc_4
   replace hbq : toAffinePoint_50.fromBlocksIdentity = E.U.lim fun n => j.linearMapIff (Ψ n).fromBlocksIdentity := hbq
   replace hSrc_4 : toAffinePoint_50.sig = E.U.lim fun n => j.linearMapIff (Ψ n).sig := hSrc_4
   obtain ⟨w, hw⟩ : ∃ w, w = T.src.a.smul (subgroupZMod_5 p 0 1) toAffinePoint_50.fromBlocksIdentity := ⟨_, rfl⟩
@@ -55,11 +55,11 @@ theorem powBoundInProof_565 {valuationSubringRatFunc_4 O₁ : FamIsClosedIInterD
     have lim := hε.mul (E.U.tendstoGtLam one hSrc_11)
     rw [zero_mul] at lim
     rw [hbl, hWEqLim]
-    refine le_of_tendsto_of_tendsto' (E.U.tendstoGtLim one artinLSeries_15 mapDomainEqDegree) lim fun n => ?_
+    refine le_of_tendsto_of_tendsto' (E.U.tendstoGtLim one argumentInProof_170 mapDomainEqDegree) lim fun n => ?_
     simpa only [matrixIdentity_146, coneIdentityDistEqEq_2] using indep n
   have col : radius w ^ 2 ≤ conePairing Φ'.sig w := by
     have lim := (E.U.tendstoGtLim one hSrc_8 hSrc_11).sub hε
-    have lim' := E.U.tendstoGtLim one hArtinLSeries_8 mapDomainEqDegree
+    have lim' := E.U.tendstoGtLim one argumentInProof_244 mapDomainEqDegree
     rw [sub_zero, ← hSrc_4, ← hbq, toAffinePoint_50.matrixEqPow_9, ← minAnalyticAt] at lim
     rw [← hsigImpl, ← hWEqLim] at lim'
     refine le_of_tendsto_of_tendsto' lim lim' fun n => ?_

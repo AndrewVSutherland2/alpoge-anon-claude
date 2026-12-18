@@ -63,11 +63,11 @@ private lemma OpensCondition.mul {W : SpaceMvPolynomialIsCoveringMapOnData X n} 
     _ = C * C' * (1 + detIdentity (W.p x)) ^ (b + b') := by ring
 
 private lemma OpensCondition.pow {W : SpaceMvPolynomialIsCoveringMapOnData X n} {φ : X → ℝ} (hφ : OpensCondition W φ)
-    (hConstantCoeffEqZero : ∀ x ∈ W.Ω, 0 ≤ φ x) (k : ℕ) : OpensCondition W fun x => φ x ^ k := by
+    (argumentInProof_407 : ∀ x ∈ W.Ω, 0 ≤ φ x) (k : ℕ) : OpensCondition W fun x => φ x ^ k := by
   induction k with
   | zero => exact OpensCondition.mono (OpensCondition.const W zero_le_one) fun x _ => by simp
   | succ k ih =>
-    exact OpensCondition.mono (OpensCondition.mul ih hφ hConstantCoeffEqZero) fun x _ => le_of_eq (pow_succ _ _)
+    exact OpensCondition.mono (OpensCondition.mul ih hφ argumentInProof_407) fun x _ => le_of_eq (pow_succ _ _)
 
 private lemma OpensCondition.add {W : SpaceMvPolynomialIsCoveringMapOnData X n} {φ ψ : X → ℝ} (hφ : OpensCondition W φ)
     (hψ : OpensCondition W ψ) : OpensCondition W fun x => φ x + ψ x := by

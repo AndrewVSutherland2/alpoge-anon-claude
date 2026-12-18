@@ -35,18 +35,18 @@ abbrev swap (X : A.M.Sub (ι ⊕ ι')) : A.M.Sub (ι' ⊕ ι) := reindexSubspace
 
 theorem swapIdentity_2 (S : A.M.Sub ι) (S' : A.M.Sub ι') : swap (directSumSubspace S S') = directSumSubspace S' S := by
   ext x
-  simp only [swap, iffSub, directSumSubmodulesIffInl]
+  simp only [swap, iffSub, directSumIffInl]
   exact and_comm
 theorem swapEqSubmoduleSystem (S : A.M.Sub ι) (S' : A.M.Sub ι') (t : Matrix κ ι ℚ) (t' : Matrix κ ι' ℚ) :
     swap (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t t') ⊥) =
       directSumSubspace S' S ⊓ SubmoduleSystem.Sub.comap (fromCols t' t) ⊥ := by
   ext x
-  simp only [swap, iffSub, subMatrixEq, Submodule.mem_inf, directSumSubmodulesIffInl, submoduleSystemIffArithmeticAction, subEqBot_3,
+  simp only [swap, iffSub, subMatrixEq, Submodule.mem_inf, directSumIffInl, submoduleSystemIffArithmeticAction, subEqBot_3,
     Submodule.mem_bot, arithmeticActionIdentity_6]
   constructor <;> rintro ⟨⟨h₁, h₂⟩, h₃⟩ <;> exact ⟨⟨h₂, h₁⟩, by rwa [add_comm]⟩
 theorem submoduleSystemSub_6 {S : A.M.Sub ι} (hS : A.IsStepGenerated S) (t : Matrix κ ι ℚ) :
     A.IsStepGenerated (S ⊓ SubmoduleSystem.Sub.comap t ⊥) :=
-  submoduleSystemInf hS (comapSubmoduleSub t subInProof_21)
+  submoduleSystemInf hS (comapSub t subInProof_21)
 
 omit [Fintype ι] [Fintype ι'] [Fintype κ] [Fintype κ'] in
 theorem fromBlocksInProof_3 {a : Matrix κ ι ℚ} {b : Matrix κ ι' ℚ} {c : Matrix κ' ι ℚ}
@@ -134,9 +134,9 @@ theorem cardBound_107 [DecidableEq ι] (hS : A.IsStepGenerated S) {g s : Matrix 
   have himgImpl := d.rationalImage (matrixInProof_195 g) S hS hinj
   have hlg := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker g S
   rw [hK, FiniteMassSubmoduleSystem.rank_bot, add_zero] at hlg
-  have differentiableOnEqExp := mul_le_mul_of_nonneg_left (logBound_428 hg) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
+  have argumentInProof_397 := mul_le_mul_of_nonneg_left (logBound_428 hg) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
   have hrows := cardBound_11 (matrixInProof_195 g)
-  rw [ArakelovDegree.rationalMapDegreeDefect, ArakelovDegree.integralMapDegreeDefect, ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage, hu, comapSubmoduleIdentity_6 hc.isUnit, hK,
+  rw [ArakelovDegree.rationalMapDegreeDefect, ArakelovDegree.integralMapDegreeDefect, ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage, hu, comapIdentity_6 hc.isUnit, hK,
     d.degEqZero, smulMemMapSmulEq hc.isUnit, ← hlg]
   rw [ArithmeticGaussianGeometry.rationalImage, hu, smulMemMapSmulEq hc.isUnit] at himgImpl
   linarith
@@ -160,7 +160,7 @@ theorem matrixLeCard [DecidableEq ι] {X : A.M.Sub (ι ⊕ ι')} (hX : A.IsStepG
       lamBinEntropy (Fintype.card ι + Fintype.card ι') := by
   have hk : ArithmeticGaussianGeometry.restrictedKernel (projLeftMatrix ι ι') X = directSumSubspace ⊥ (ArithmeticGaussianGeometry.flat X) := by
     ext x
-    simp only [ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.flat, matrixIdentity_379, subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl,
+    simp only [ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.flat, matrixIdentity_379, subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumIffInl,
       subEqBot_3, Submodule.mem_bot, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero, add_zero, arithmeticActionCastRingHom]
     constructor
     · rintro ⟨hx, h₀⟩
@@ -171,7 +171,7 @@ theorem matrixLeCard [DecidableEq ι] {X : A.M.Sub (ι ⊕ ι')} (hX : A.IsStepG
   have hCutEqMin := d.cut X hX
   have h₂ := logBound_161 (Fintype.card (ι ⊕ ι'))
   rw [Fintype.card_sum] at hCutEqMin h₂
-  rw [← matrixIdentity_379, d.integralIdentityIdentity_4 hX, ArakelovDegree.integralMapDegreeDefect, hk, d.directSum _ _ subInProof_21 (comapSubmoduleSub _ hX),
+  rw [← matrixIdentity_379, d.integralIdentityIdentity_4 hX, ArakelovDegree.integralMapDegreeDefect, hk, d.directSum _ _ subInProof_21 (comapSub _ hX),
     d.degEqZero]
   have hs : ArithmeticGaussianGeometry.rationalImage (projLeftMatrix ι ι') X = ArithmeticGaussianGeometry.firstProjection X := rfl
   rw [hs]
@@ -195,7 +195,7 @@ theorem fromColsEqSubmoduleSystem [DecidableEq ι] (hS : A.IsStepGenerated S) (h
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols t t') = d.rationalMapDegreeDefect S' t' -
       d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t t') ⊥)
         (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) := by
-  rw [← swapEqFromCols d (submoduleSystemDirectSumSubmodules hS hS'), swapIdentity_2, d.matrixEqSubmoduleSystem hS' hS t' t h, ← swapEqSubmoduleSystem,
+  rw [← swapEqFromCols d (submoduleSystemDirectSumSubmodules hS hS'), swapIdentity_2, d.rationalMapDegreeDefect_fromCols hS' hS t' t h, ← swapEqSubmoduleSystem,
     swapEqFromCols d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') _)]
 private theorem fromColsIdentity_9 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t' : Matrix κ ι' ℚ) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols (0 : Matrix κ ι ℚ) t') = d.rationalMapDegreeDefect S' t' := by
@@ -217,7 +217,7 @@ theorem mulEqSub_3 [DecidableEq ι] (hS : A.IsStepGenerated S) (p : Matrix κ ι
     (h : S ⊓ SubmoduleSystem.Sub.comap (p * g) ⊥ ≤ SubmoduleSystem.Sub.comap (g - 1) ⊥) :
     d.rationalMapDegreeDefect S (p * g) = d.rationalMapDegreeDefect S g + d.rationalMapDegreeDefect (S.map g : A.M.Sub ι) p := by
   have hK := submoduleSystemSub_6 hS (p * g)
-  have := d.submoduleSystemEqSub_2 hS p g
+  have := d.rationalMapDegreeDefect_mul hS p g
   rwa [d.huSubmoduleSystemEq hK h, d.matrixEqZero_11 hK, add_zero] at this
 theorem fromColsIdentity (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t' : Matrix κ ι' ℚ) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols (0 : Matrix κ ι ℚ) t') = d.rationalMapDegreeDefect S' t' :=
@@ -231,7 +231,7 @@ theorem fromRowsIdentity_3 (hS : A.IsStepGenerated S) (t : Matrix κ ι ℚ) :
   · ext x
     have h₀ : (fun k : Empty => x (.inr k)) ∈ (⊥ : A.M.Sub Empty).1 :=
       (Submodule.mem_bot ℚ).2 (funext fun k => k.elim)
-    rw [iffSub, directSumSubmodulesIffInl]
+    rw [iffSub, directSumIffInl]
     exact (and_iff_left h₀).symm
   · ext (k | k) (j | j) <;> first | exact j.elim | simp
 end FromColsCardSumTheory

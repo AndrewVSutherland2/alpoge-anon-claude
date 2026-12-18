@@ -155,7 +155,7 @@ theorem powBoundInProof_1114 {N : Finset (OnePoint (ZMod p))} (hN : N.card = 3) 
     linarith
   · obtain ⟨i, h1, h2⟩ := sumBound_214 (wt p ω e) hN h hD
     have hBallEqBy : (matrixIdentityOnePoint (wt p ω e) N f g : ℝ) ≤ (p : ℝ) ^ i := by exact_mod_cast h1
-    have hAddNeZero_3 : (matrixIdentityOnePoint (wt p ω e) N f g : ℝ) ≤ ∑ v ∈ N, (wt p ω e v : ℝ) - 2 * (p : ℝ) ^ i := by
+    have argumentInProof_401 : (matrixIdentityOnePoint (wt p ω e) N f g : ℝ) ≤ ∑ v ∈ N, (wt p ω e v : ℝ) - 2 * (p : ℝ) ^ i := by
       exact_mod_cast h2
     rcases lt_or_ge i e with hi | hi
     · have hpi : (p : ℝ) ^ i * p ≤ (p : ℝ) ^ e := by

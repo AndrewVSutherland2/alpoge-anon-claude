@@ -37,7 +37,7 @@ theorem MatrixFilterCondition.integralIdentityGt_2 (h : MatrixFilterCondition a 
   refine .aInProof (K := Fintype.card ρ + 3) (by positivity) fun ε hε => ?_
   filter_upwards [h, full, algebraicNumbersIffAdjoin, n ε hε, (X.cardGt_2.add X'.cardGt_2).logBound_25 hε] with J h full algebraicNumbersIffAdjoin n lamBinEntropy
   have := d.optionEquivLeftEqZero (X.word J) (X'.word J) (Real.exp_pos _) n (t := t J) (t' := t' J)
-    (comapSubmoduleIff_3.2 fun x hx => (h x hx).1)
+    (comapIff_3.2 fun x hx => (h x hx).1)
     (fun x hx => by rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_8, arithmeticActionIdentity, (h x hx).2, sub_self])
     (full.trans algebraicNumbersIffAdjoin.symm)
   rw [algebraicNumbersIffAdjoin, subEqCard, Real.log_exp] at this
@@ -60,7 +60,7 @@ theorem integralIdentityGt {s : X'.matrixSymplecticGroup ρ'} (w : X'.matrixSymp
   unfold integralIdentity
   linarith
 
-theorem submoduleSystemSubEq {ι ι' : Type} [Fintype ι] [Fintype ι'] (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'}
+theorem rationalMapDegreeDefect_reindex {ι ι' : Type} [Fintype ι] [Fintype ι'] (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'}
     (hS : A.IsStepGenerated S) {t : Matrix ρ ι ℚ} {t' : Matrix ρ ι' ℚ} (hm : ∀ x, x ∈ S'.1 ↔ x ∘ e ∈ S.1)
     (ht : ∀ k i, t' k (e i) = t k i) : d.rationalMapDegreeDefect S' t' = d.rationalMapDegreeDefect S t := by
   have key : ∀ z : ι → A.M.W, arithmeticAction A.M.W (reindexMatrix ℚ e) z = fun k => z (e.symm k) :=

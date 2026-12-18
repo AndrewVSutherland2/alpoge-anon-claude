@@ -7,7 +7,7 @@ import P.GaloisPrimeEstimates.ParameterInequalities.EvalGtNcardConditionMono
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -21,7 +21,7 @@ theorem PairMemDomUpperData.FamilyCondition.inlConditionLeDist {w : PairMemDomUp
     w.PrimesIsRatCondition ω S n a V (20 * ν * Real.sqrt (1 + Real.log (ν * S)) + 2) B (e + 1 / S) := by
   have hS : (100 : ℝ) ≤ S := hreg.1.1
   have hS0 : (0 : ℝ) ≤ S := by linarith
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h
   have ht' := ht
   unfold PairMemDomUpperData.lamInProof at ht'
   classical
@@ -38,7 +38,7 @@ theorem PairMemDomUpperData.FamilyCondition.inlConditionLeDist {w : PairMemDomUp
     obtain ⟨hu, hpr⟩ := hE P hP
     exact And.intro hu fun α => (hpr α).trans (by linarith)
   have hR : S ^ 3 ≤ S ^ 7 := pow_le_pow_right₀ (by linarith) (by norm_num)
-  refine w.sqrtLog_2 hreg ht hy hR hν hPowBound_82 sqrtLog_7 E hMap_7 rEqZero he hfe ?_
+  refine w.sqrtLog_2 hreg ht hy hR hν hPowBound_82 sqrtLog_7 E hMap_7 argumentInProof_438 he hfe ?_
   have hQ : ∀ P ∈ ω.S, dist (w.polynomialIdentity P y) (w.derivationInProof.lNeCard P n (a P) (E P)) ≤ f P + S⁻¹ ^ 2 := by
     intro P hP
     have h1 := hf P hP (E P) (hE P hP)
@@ -47,4 +47,4 @@ theorem PairMemDomUpperData.FamilyCondition.inlConditionLeDist {w : PairMemDomUp
   exact TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ (TotalDegreeRegularCondition.arithmeticInProof_4 _ hQ) (pow_nonneg (inv_nonneg.mpr hS0) 9)
     fun _ _ hP => hP
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

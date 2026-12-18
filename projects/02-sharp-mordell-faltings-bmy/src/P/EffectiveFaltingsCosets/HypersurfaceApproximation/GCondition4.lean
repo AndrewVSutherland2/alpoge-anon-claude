@@ -60,7 +60,7 @@ theorem mvPolynomialIdentity_3 {K F τ : Type} [Field K] [Field F] (z : Arithmet
   rw [h1, mvPolynomialIdentity_7]
   exact congrArg (fun v => aeval v q) (funext fun i => by rw [Arithmetic.V.PointImpl.val, dif_pos (ht i)])
 
-theorem gBound_9 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') {g m d : ℕ} (hgm : g ≤ m)
+theorem gBound_9 {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') {g m d : ℕ} (hgm : g ≤ m)
     (hm : G^[50] m ≤ G' g) : g ≤ G^[4] m ∧ G (G^[4] m) ≤ G'' g ∧
       G (G^[4] m) * G^[4] m * G^[30] (m + d) + G (G^[4] m + d) ≤ G'' (g + d) := by
   have hG := hJImpl.1
@@ -138,7 +138,7 @@ theorem generatedCotangentIdentity {k k' : Type} [Field k] [Field k'] (f : k →
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p i hp => cases i <;> simp [hp]
 
-theorem placeFinrankLeLogHeight {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G)
+theorem placeFinrankLeLogHeight {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') (hT : BallEtaleSizedIteratesData G)
     (hFPImpl : NumberFieldMvPolynomialCondition_54) (logMax_19 : CharZeroCardCondition_2 G G') (hBallMembership_3 : PointCondition_2 G) (mDifferentiableAt : CharZeroIsAlgClosedCondition_31 G)
     (hTSubsetIcc : PointSupportMatrixCondition G) (hTsubH : CharZeroLamCondition G) (hDE : FamGenCondition_3 G) (hPW : CharZeroMvPolynomialCondition_20 G) (S : UltrafilterTendstoTendstoCharZero)
     (hΛ : ∀ b, S.ω.Λ b = ∅) {g : ℕ} {θ : S.k} (hS : S.GenCardCondition g θ) (K : Type) [Field K] [Algebra S.k K]
@@ -151,7 +151,7 @@ theorem placeFinrankLeLogHeight {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditi
       G'' g * ∑ w ∈ V, Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) +
         atSum G'' g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨hlt, -, -, hiterImpl, hsum, -⟩ := iterateSuccPos G hG
   set algebraMapInl_3 : Fin (S.r + 1) → S.E := fun l => algebraMap F S.E (x l) with finitePlace_28
   have hAevalEqAlgebraMap_14 : ∀ p : MvPolynomial (Fin (S.r + 1)) S.k, aeval algebraMapInl_3 p = algebraMap F S.E (aeval x p) := fun p => by

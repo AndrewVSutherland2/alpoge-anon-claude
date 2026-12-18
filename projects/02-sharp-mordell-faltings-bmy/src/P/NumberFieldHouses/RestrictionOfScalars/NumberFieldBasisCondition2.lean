@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.AllDegreesAbc.ScalarColumnImage
+import P.AbcPolynomialMethod.AllDegreesAbc.LocalBoxSumDefect
 
 open scoped NNReal ENNReal BigOperators
 noncomputable section
@@ -135,14 +135,14 @@ def NumberFieldBasisCondition_13 : Prop := ∀ (A : ArithmeticGaussianGeometry) 
   Nonempty (NumberFieldDegSubDegData d B)
 
 theorem frobGood (basis : NumberFieldCondition_13) (power : ClosedCondition_3) (act : ClosedSubgroupEquivCondition) (intermediateFieldAlgebraicNumbers : BasisCondition)
-    (filterLocal : BasisConditionNumberFieldCondition) (char : NumberFieldNormFinrankCondition_2) (prime : NumberFieldPrimesCondition_2) (uniformMordellCountSharpEqRoot : SubConditionCondition) (equivPerm : ArithmeticAllDegreesFormCondition_48)
+    (filterLocal : BasisConditionNumberFieldCondition) (char : NumberFieldNormFinrankCondition_2) (prime : NumberFieldPrimesCondition_2) (argumentInProof_166 : SubConditionCondition) (equivPerm : ArithmeticAllDegreesFormCondition_48)
     (mulBoundInProof : ArithmeticAllDegreesFormCondition_43) (pderivGt : ArithmeticAllDegreesFormCondition_42) (rw : ArithmeticAllDegreesFormCondition_38) (submoduleInProof_2 : ArithmeticAllDegreesFormCondition_49) (arith : ClosedConditionSubConditionCondition_2)
     (degree : NumberFieldBasisCondition_13) : NumberFieldCondition_33 := by
   intro A d 𝔽 _ _ frob
   obtain ⟨ω, good⟩ := basis 𝔽
   obtain ⟨E⟩ := filterLocal intermediateFieldAlgebraicNumbers A.toGaussianGeometry 𝔽 ω
-  have all := mulBoundInProof uniformMordellCountSharpEqRoot (equivPerm char uniformMordellCountSharpEqRoot)
-  obtain ⟨B, ⟨parInProof_2⟩⟩ := arith power act A 𝔽 ω E (uniformMordellCountSharpEqRoot A 𝔽 ω E) (all A 𝔽 ω E) (pderivGt prime all A 𝔽 ω E frob) (rw A 𝔽 ω E)
+  have all := mulBoundInProof argumentInProof_166 (equivPerm char argumentInProof_166)
+  obtain ⟨B, ⟨parInProof_2⟩⟩ := arith power act A 𝔽 ω E (argumentInProof_166 A 𝔽 ω E) (all A 𝔽 ω E) (pderivGt prime all A 𝔽 ω E frob) (rw A 𝔽 ω E)
     (submoduleInProof_2 prime A 𝔽 ω E)
   exact ⟨B, degree A d 𝔽 ω B good parInProof_2⟩
 

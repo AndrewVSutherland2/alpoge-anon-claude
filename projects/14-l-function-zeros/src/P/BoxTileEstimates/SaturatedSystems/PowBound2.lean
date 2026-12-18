@@ -7,7 +7,7 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
 
 open ZeroFreeHalfPlane
 
@@ -108,4 +108,4 @@ theorem powBoundInProof_559 (A : ℕ) : ∃ c : ℕ, ∀ (sc : UltrafilterTendst
     linarith
   linarith
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory

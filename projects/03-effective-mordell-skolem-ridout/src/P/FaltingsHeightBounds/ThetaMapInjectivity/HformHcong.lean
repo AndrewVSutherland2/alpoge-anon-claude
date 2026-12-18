@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition6
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFunctionDifferentiable
 
 @[expose] public section
 

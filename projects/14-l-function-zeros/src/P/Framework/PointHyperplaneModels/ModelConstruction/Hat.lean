@@ -21,7 +21,7 @@ variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] [Infinite K] [CharP K p] 
   [Algebra (ZMod p) K]
 variable {M N : FiniteMassSubmoduleSystem.{0} K} {a : Action (eventuallyFixingGL p) M} {b : Action (eventuallyFixingGL p) N} {Y : PointHyperplaneModel a} (Φ : ZModTailDistSigData Y 0)
 def hat : M.F := Φ.H₀ ⊞₂ ((p : ℝ≥0) / (p + 1)) • Y.h 0
-theorem topLeAntisymm : IdealIndRenameBindData (Y.f 0) (Y.h 0) Φ.H₀ := by
+theorem topLeAntisymm : ConePairingsCancelAt (Y.f 0) (Y.h 0) Φ.H₀ := by
   have h := Φ.comapBoundZeroLeOneLe 0 (by norm_num)
   rw [polynomialMvPolynomial_2] at h; exact le_antisymm (Y.antipodal.matrixNonpos _) (by linarith)
 
@@ -54,8 +54,8 @@ theorem comapBoundTopEq {u : N.F} (hu : L2Filtration.PairingsCancelOnSteps (Y'.f
   set t : ℝ≥0 := (p : ℝ≥0) / (p + 1)
   have ht := (ho.smul t).symm
   have key := ht.matrixBound (x := d.linearMapIff Φ.H₀) (z := u)
-    (ht.iffStepAddComm.2 (by simp only [IdealIndRenameBindData, matrixIdentity_2]; linear_combination t * (e₁ + e₂ + hp)))
-    (ht.iffStepAddComm.2 (by simp only [IdealIndRenameBindData, matrixIdentity_2]; linear_combination t * hu'))
+    (ht.iffStepAddComm.2 (by simp only [ConePairingsCancelAt, matrixIdentity_2]; linear_combination t * (e₁ + e₂ + hp)))
+    (ht.iffStepAddComm.2 (by simp only [ConePairingsCancelAt, matrixIdentity_2]; linear_combination t * hu'))
   have hb := antisymmMatrixBoundEq d.toLaxHom (x := Φ.H₀) (y := t • Y.h 0) (by
     rw [matrixEq, matrixIdentity_2, matrixIdentity_2]; exact (congrArg _ e₂).le)
   rw [matrixEq] at hb
@@ -97,9 +97,9 @@ theorem boxGt : (p ^ 2 + p + 1) * (Y.aevalIdentity_4 - p * radius (Y.f 0) ^ 2) �
 variable {X : PointHyperplaneModel a} {X' : PointHyperplaneModel b} (hX : d.NullCondition X X') (B : SpectralRepresentation X')
   (hK : polynomialMvPolynomial_2 (X.f 2) (X.h 2) Φ.H₀ ≤ 0)
 include hX hK in
-theorem finrankBoundIdentity_36 (δ) : conePairing (d.linearMapIff Φ.H₀) (((B.finrankBound hN succSuccInjective).ofWeight δ).f 1) = 0 ∧
-    conePairing (d.linearMapIff Φ.H₀) (((B.finrankBound hN succSuccInjective).ofWeight δ).h 1) = 0 := by
-  have signIdentity := fun t => (B.finrankBound hN succSuccInjective).matrixIdentity_400 hN 1 ((d.linearMapIff Φ.H₀).step t) (fun v φ hφ h0 hvImpl => by
+theorem finrankBoundIdentity_36 (δ) : conePairing (d.linearMapIff Φ.H₀) (((B.reindex hN succSuccInjective).ofWeight δ).f 1) = 0 ∧
+    conePairing (d.linearMapIff Φ.H₀) (((B.reindex hN succSuccInjective).ofWeight δ).h 1) = 0 := by
+  have signIdentity := fun t => (B.reindex hN succSuccInjective).matrixIdentity_400 hN 1 ((d.linearMapIff Φ.H₀).step t) (fun v φ hφ h0 hvImpl => by
     have hu : zMod_14 succSuccInjective v ≠ 0 := fun h => hvImpl (by rw [← zModIdentity_18 succSuccInjective, h, map_zero])
     have ho := X'.valueEqZero_32 (hφ.finsuppLcomapDomain succSuccInjective) (d := zMod_14 succSuccInjective v) (by rwa [zModIdentity_18])
     rw [hX.F hu, hX.H (hφ.finsuppLcomapDomain succSuccInjective)] at ho
@@ -111,7 +111,7 @@ theorem finrankBoundIdentity_36 (δ) : conePairing (d.linearMapIff Φ.H₀) (((B
     matrixEqZero_31 (fun t => (signIdentity t).2) (valueEqZero_89 _ (eventuallyGtAtTopMono 1))⟩
 
 include hM in
-theorem powBoundInProof_218 (d : ZModSubAppLeComapData a b) (B₁ : SpectralRepresentation (X'.finrankBound succSuccInjective)) (c) :
+theorem powBoundInProof_218 (d : ZModSubAppLeComapData a b) (B₁ : SpectralRepresentation (X'.reindex succSuccInjective)) (c) :
     linearIndependentInProof B₁ (existsSubmoduleAnalyticAt (b.comp (valuationEqOne_7 p succSuccInjective)) (d.linearMapIff (hat Φ))) c ≤
       p * ((p + 1) ^ 2 * radius (Y.f 0) ^ 2 / 4 + Y.S ^ 2 / 2 - (p + 1) * Φ.g -
         radius ((B₁.ofWeight c).f 0) ^ 2) := by
@@ -120,37 +120,37 @@ theorem powBoundInProof_218 (d : ZModSubAppLeComapData a b) (B₁ : SpectralRepr
 
 variable {γ : BoundedWeight (p := p)} (hγ : d.NullCondition Y (B.ofWeight γ))
 include hX hK hγ in
-theorem initConditionFinrankBound : InitCondition (B.finrankBound hN succSuccInjective) (d.linearMapIff (hat Φ)) := by
+theorem initConditionFinrankBound : InitCondition (B.reindex hN succSuccInjective) (d.linearMapIff (hat Φ)) := by
   intro δ
   have h₀ := finrankBoundIdentity_36 Φ hN hX B hK δ
   simp only [SpectralRepresentation.finrankBoundIdentity_3, coeffIdentity_10, finrankBoundIdentity_2] at h₀ ⊢
   exact ⟨(addIdentity_588 Φ hγ (B.topBoxCondition δ γ) 1).trans h₀.1, (addIdentity_517 Φ hγ (B.topBoxCondition δ γ) 1).trans h₀.2⟩
 
-theorem finrankBoundIdentity_47 (δ) : ((B.finrankBound hN succSuccInjective).ofWeight δ).f 0 = (B.ofWeight δ).f 1 := by
+theorem finrankBoundIdentity_47 (δ) : ((B.reindex hN succSuccInjective).ofWeight δ).f 0 = (B.ofWeight δ).f 1 := by
   rw [SpectralRepresentation.finrankBoundIdentity_3, coeffIdentity_10]; rfl
 
 include hγ in
-theorem finrankBoundIdentity_29 : γ.measureLogbPrime B.m = (p + 1) ^ 2 * radius (Y.f 0) ^ 2 / 2 -
-    2 * (p + 1) * pairing ((B.finrankBound hN succSuccInjective).ofWeight γ) ((B.finrankBound hN succSuccInjective).ofWeight γ.primeLogbPrime) +
-      2 * radius (((B.finrankBound hN succSuccInjective).ofWeight γ.primeLogbPrime).f 0) ^ 2 := by
-  have hf : radius (((B.finrankBound hN succSuccInjective).ofWeight γ).f 0) = radius (Y.f 0) := by
+theorem finrankBoundIdentity_29 : γ.roundingDeviationSq B.m = (p + 1) ^ 2 * radius (Y.f 0) ^ 2 / 2 -
+    2 * (p + 1) * pairing ((B.reindex hN succSuccInjective).ofWeight γ) ((B.reindex hN succSuccInjective).ofWeight γ.roundUp) +
+      2 * radius (((B.reindex hN succSuccInjective).ofWeight γ.roundUp).f 0) ^ 2 := by
+  have hf : radius (((B.reindex hN succSuccInjective).ofWeight γ).f 0) = radius (Y.f 0) := by
     rw [finrankBoundIdentity_47, powIdentity_12 _ (valueNeZero_3 1), hγ.1]
     exact matrixIdentityLipschitzWithEq d.toLaxHom _
-  have e : γ.measureLogbPrime B.m =
-      2 * ∫ μ, (((p : ℝ) + 1) / 2 * γ.1 μ - 1 * γ.primeLogbPrime.1 μ) ^ 2 ∂B.m := by
-    rw [BoundedWeight.measureLogbPrime, ← integral_const_mul]
+  have e : γ.roundingDeviationSq B.m =
+      2 * ∫ μ, (((p : ℝ) + 1) / 2 * γ.1 μ - 1 * γ.roundUp.1 μ) ^ 2 ∂B.m := by
+    rw [BoundedWeight.roundingDeviationSq, ← integral_const_mul]
     exact B.integralIdentity_9 fun μ hμ => by rw [icoCoeToNNReal γ hμ]; ring
-  have h := (B.finrankBound hN succSuccInjective).constMul ((p + 1) / 2) 1 γ γ.primeLogbPrime
+  have h := (B.reindex hN succSuccInjective).constMul ((p + 1) / 2) 1 γ γ.roundUp
   rw [SpectralRepresentation.finrankBoundIdentity_5] at h; rw [e, h]; simp only [pairing, matrixEqPow, hf]; ring
 
 include hM hN hX hK hγ
-theorem tendstoAtTop_4 : Y.S ^ 2 = γ.measureLogbPrime B.m := by
+theorem tendstoAtTop_4 : Y.S ^ 2 = γ.roundingDeviationSq B.m := by
   have hp : (0 : ℝ) < p := Nat.cast_pos.2 (Fact.out : p.Prime).pos
-  have hupImpl : Y.S ^ 2 ≤ γ.measureLogbPrime B.m := by
+  have hupImpl : Y.S ^ 2 ≤ γ.roundingDeviationSq B.m := by
     rw [← B.powIdentity_49 hN γ]
     exact pow_le_pow_left₀ (valueNonneg _) (matrixIdentitySetoidLe hM hγ) 2
   have h₁ := (initConditionFinrankBound Φ hN hX B hK hγ).exactsInlIcoSmul hN γ
-  have h₂ := powBoundInProof_218 Φ hM d (B.finrankBound hN succSuccInjective) γ.primeLogbPrime
+  have h₂ := powBoundInProof_218 Φ hM d (B.reindex hN succSuccInjective) γ.roundUp
   have h₃ := mul_le_mul_of_nonneg_left (powBoundInProof_706 Φ hγ) (by positivity : (0 : ℝ) ≤ p + 1)
   have h₄ := finrankBoundIdentity_29 hN B hγ
   rw [finrankBoundIdentity_47 hN B γ] at h₁
@@ -158,22 +158,22 @@ theorem tendstoAtTop_4 : Y.S ^ 2 = γ.measureLogbPrime B.m := by
   exact le_antisymm hupImpl (by linarith)
 
 omit hγ in
-theorem constEqPow {l : ℝ≥0} (hl : LogbPrimePrimeCondition p B.m l) (hγ : d.NullCondition Y (B.ofWeight (.const l))) :
-    radius ((B.ofWeight (BoundedWeight.const l).primeLogbPrime).f 1) ^ 2 ≤
-            conePairing (d.linearMapIff Φ.H₀) ((B.ofWeight (BoundedWeight.const l).primeLogbPrime).f 1) ∧
-      radius ((B.ofWeight (BoundedWeight.const l).primeLogbPrime).f 1) ^ 2 =
+theorem constEqPow {l : ℝ≥0} (hl : IsRoundingGeneric p B.m l) (hγ : d.NullCondition Y (B.ofWeight (.const l))) :
+    radius ((B.ofWeight (BoundedWeight.const l).roundUp).f 1) ^ 2 ≤
+            conePairing (d.linearMapIff Φ.H₀) ((B.ofWeight (BoundedWeight.const l).roundUp).f 1) ∧
+      radius ((B.ofWeight (BoundedWeight.const l).roundUp).f 1) ^ 2 =
         (p + 1) ^ 2 * radius (Y.f 0) ^ 2 / 4 + Y.S ^ 2 / 2 - (p + 1) * Φ.g := by
   have hS := tendstoAtTop_4 Φ hM hN hX B hK hγ
   have hx := finrankBoundIdentity_29 hN B hγ
   have hI := powBoundInProof_706 Φ hγ
   rw [← finrankBoundIdentity_47 hN B] at hI
-  have hl' : LogbPrimePrimeCondition p (B.finrankBound hN succSuccInjective).m l := by rwa [SpectralRepresentation.finrankBoundIdentity_5]
-  have hcap := powBoundInProof_218 Φ hM d (B.finrankBound hN succSuccInjective) (BoundedWeight.const l).primeLogbPrime
+  have hl' : IsRoundingGeneric p (B.reindex hN succSuccInjective).m l := by rwa [SpectralRepresentation.finrankBoundIdentity_5]
+  have hcap := powBoundInProof_218 Φ hM d (B.reindex hN succSuccInjective) (BoundedWeight.const l).roundUp
   have e := ((initConditionFinrankBound Φ hN hX B hK hγ).constEqZero_5 hN hl'
     (E := (p + 1) * radius (Y.f 0) ^ 2 / 2 - Φ.g -
-      pairing ((B.finrankBound hN succSuccInjective).ofWeight (.const l)) ((B.finrankBound hN succSuccInjective).ofWeight (BoundedWeight.const l).primeLogbPrime)) (by linarith)
+      pairing ((B.reindex hN succSuccInjective).ofWeight (.const l)) ((B.reindex hN succSuccInjective).ofWeight (BoundedWeight.const l).roundUp)) (by linarith)
     (hcap.trans_eq (by rw [hS, hx]; ring)))
-  rw [finrankBoundIdentity_47 hN B, addIdentity_588 Φ hγ (B.topBoxCondition (BoundedWeight.const l).primeLogbPrime _) 0] at e
+  rw [finrankBoundIdentity_47 hN B, addIdentity_588 Φ hγ (B.topBoxCondition (BoundedWeight.const l).roundUp _) 0] at e
   rw [finrankBoundIdentity_47 hN B] at hx
   exact ⟨e.1, by rw [hS, hx]; linear_combination (-(p : ℝ) - 1) * e.2⟩
 

@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SparseCompaction.AddGtCard
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -81,4 +81,4 @@ lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {V
     exact ⟨⟨g1, fun g => ⟨fun _ _ => inlIdentity_35 .., (e g).2⟩⟩, g2, fun g => (e g).1⟩
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

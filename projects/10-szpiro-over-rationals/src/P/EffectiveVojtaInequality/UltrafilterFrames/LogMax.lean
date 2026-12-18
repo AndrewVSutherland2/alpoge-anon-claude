@@ -94,7 +94,7 @@ theorem absoluteValueLogMax : NumberFieldAbsoluteValueCondition_2 := by
     · have := hbound (InfinitePlace.mk (Classical.arbitrary _)).1 (a (InfinitePlace.mk (Classical.arbitrary _)))
       rw [← h, zero_mul, zero_mul] at this
       exact absurd this (lt_irrefl 0)
-  have differentiableOnEqExp : ∀ (w : AbsoluteValue F ℝ) β, Real.log (w (j β)) ≤
+  have argumentInProof_397 : ∀ (w : AbsoluteValue F ℝ) β, Real.log (w (j β)) ≤
       Real.log N + logMax_3 y w + Real.log (w (j' (c w β))) - Real.log (w ψ) := by
     intro w β
     have h1 : Real.log (w (ψ * j β)) ≤ Real.log ((N : ℝ) * Real.exp (logMax_3 y w) * w (j' (c w β))) :=
@@ -166,7 +166,7 @@ theorem absoluteValueLogMax : NumberFieldAbsoluteValueCondition_2 := by
     have hI : ∑ v : InfinitePlace F, (v.mult : ℝ) * Real.log (v (j (a v))) ≤
         ∑ v : InfinitePlace F, (v.mult : ℝ) *
           (Real.log N + logMax_3 y v.1 + Real.log (v (j' (c v.1 (a v)))) - Real.log (v ψ)) :=
-      Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (differentiableOnEqExp v.1 (a v)) (Nat.cast_nonneg _)
+      Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (argumentInProof_397 v.1 (a v)) (Nat.cast_nonneg _)
     have hIe : ∑ v : InfinitePlace F, (v.mult : ℝ) *
           (Real.log N + logMax_3 y v.1 + Real.log (v (j' (c v.1 (a v)))) - Real.log (v ψ)) =
         ∑ v : InfinitePlace F, (v.mult : ℝ) * Real.log N + ∑ v : InfinitePlace F, (v.mult : ℝ) * logMax_3 y v.1 +

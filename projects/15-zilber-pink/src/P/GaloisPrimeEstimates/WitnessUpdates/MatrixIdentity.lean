@@ -12,26 +12,26 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem matrixIdentity_319 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ) {ν : Type} [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
-    (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) (hinj : Function.Injective pos)
-    (hpos : ∀ α, K.CardLogCondition (AlgebraicNumbersImpl (pos α))) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω)
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
+    (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (hinj : Function.Injective pos)
+    (hpos : ∀ α, K.CardLogCondition (argumentInProof_130 (pos α))) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω)
     (indepInProof_38 : IsUniformLocal (fun o => ((fun γ => X γ o), (fun α => W α o)))) :
-    conePairing (w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow hpos) fun α => X (pos α)))
+    conePairing (w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow hpos) fun α => X (pos α)))
              (w.resInProof p (Λ.mvPolynomialEqAeval (submoduleExpIdentity w X pos W))) =
-      conePairing (w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow hpos) (submoduleExpIdentity_15 w X pos W)))
+      conePairing (w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow hpos) (submoduleExpIdentity_15 w X pos W)))
         (w.resInProof p (Λ.mvPolynomialEqAeval X)) := by
   classical
   obtain ⟨algebraicClosureInProof_18, hWt, overIndep_2⟩ := indepIff.mp indepInProof_38
   have hXLeExp : ∀ γ, IsUniformLocal (X γ) := (iffCardSubmoduleIndep.mp algebraicClosureInProof_18).1
-  let expIdentityAlgebraicNumbers_2 : (κ → expIdentity w.D ω) → ∀ γ, expIdentity w.D (AlgebraicNumbersImpl γ) := fun u γ =>
-    if h : ∃ α, pos α = γ then expIdentity_2 (w.linearIndependentMemSubmodule 1) (AlgebraicNumbersImpl γ) (lieLeNorm (w.linearIndependentMemSubmodule 1) (u h.choose)) else 0
+  let expIdentityAlgebraicNumbers_2 : (κ → expIdentity w.D ω) → ∀ γ, expIdentity w.D (argumentInProof_130 γ) := fun u γ =>
+    if h : ∃ α, pos α = γ then expIdentity_2 (w.linearIndependentMemSubmodule 1) (argumentInProof_130 γ) (lieLeNorm (w.linearIndependentMemSubmodule 1) (u h.choose)) else 0
   obtain ⟨g, hg, hgW⟩ := locIdentity_5 algebraicClosureInProof_18 overIndep_2 fun u => Equiv.addRight (expIdentityAlgebraicNumbers_2 u)
   have hGDivisibility : ∀ γ, moveVar g (X γ) = submoduleExpIdentity w X pos W γ := by
     intro γ
@@ -69,8 +69,8 @@ theorem matrixIdentity_319 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultraf
       simp [moveVar, Equiv.Perm.inv_def]
     rw [← h]
     exact (hXLeExp (pos α)).locInProof g⁻¹
-  have hu : g • K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow hpos) (submoduleExpIdentity_15 w X pos W) =
-      K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow hpos) fun α => X (pos α) := by
+  have hu : g • K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow hpos) (submoduleExpIdentity_15 w X pos W) =
+      K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow hpos) fun α => X (pos α) := by
     simp only [PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne, spanIdentity_2]
     congr 1
     funext α
@@ -82,4 +82,4 @@ theorem matrixIdentity_319 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultraf
     rw [Λ.eqv γ g (X γ) (hXLeExp γ), hGDivisibility γ]
   rw [← hu, ← hvImpl, GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, SubmoduleMaskElimMaskData.resIdentity_5, SubmoduleMaskElimMaskData.resIdentity_5, GaussianGeometry.matrixIdentity_34]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4

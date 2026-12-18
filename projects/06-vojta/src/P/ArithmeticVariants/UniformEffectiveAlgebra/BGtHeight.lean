@@ -1,9 +1,9 @@
 import P.ArithmeticVariants.SharpInequalityAssembly.IntegerSimpleRootIffGateData
 import P.ArithmeticVariants.UniformEffectiveAlgebra.AddBoundIdLeIterateOfIdLe
-import P.ArithmeticVariants.UniformEffectiveAlgebra.LangCondition2
+import P.ArithmeticVariants.UniformEffectiveAlgebra.RootHeightLeParamHeight
 import P.ArithmeticVariants.UniformEffectiveAlgebra.AevalHspan
 import P.ArithmeticVariants.UniformEffectiveAlgebra.HstepNatDegree
-import P.ArithmeticVariants.UniformEffectiveAlgebra.LangCondition
+import P.ArithmeticVariants.UniformEffectiveAlgebra.FactorHeightBound
 import P.ArithmeticVariants.UniformEffectiveAlgebra.IteratedPreimage
 import P.ArithmeticVariants.UniformEffectiveAlgebra.FractionRingMvPolynomial
 import P.ArithmeticVariants.UniformEffectiveAlgebra.Reindex
@@ -17,11 +17,11 @@ open Arithmetic.V.GrowthSteps
 theorem bGtHeight (bGt : MonotoneConditionCondition) : BGtHeightRootFramesData where
   bGt := bGt
   height := addBoundIdLeIterateOfIdLe
-  root := langCondition_3
+  root := rootHeightLeParamHeight
   kernel := aevalHspan
   inverse := hstepNatDegree
   parameters := hcardBoundedDegree
-  factor := langCondition_2
+  factor := factorHeightBound
   generator := hstepHquot fractionRingMvPolynomial_2 charZeroCharZeroOfInjectiveAlgebra_4 aevalElim_4
   model := Arithmetic.Variants.Toolkit.UniformEffectiveAlgebra.arithmeticInProof_32
 

@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -139,7 +139,7 @@ def NumberFieldFinitePlaceCondition_48 : Prop :=
 
 def CharZeroAevalCondition_4 : Prop :=
   ∀ (F : Type) [Field F] [CharZero F] (G : ℤ[X]) (l : F), G ≠ 0 → aeval l G = 0 →
-    affineHeightImpl l ≤ Real.log (supportCoeff_7 G) + Real.log G.natDegree
+    absoluteLogHeight l ≤ Real.log (supportCoeff_7 G) + Real.log G.natDegree
 
 def DivisorsCardCondition_3 : Prop :=
   ∀ n : ℕ, n.divisors.card ^ 3 ≤ 64 * n

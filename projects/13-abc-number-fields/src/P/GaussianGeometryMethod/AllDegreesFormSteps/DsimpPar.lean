@@ -476,7 +476,7 @@ theorem dsimpPar : ArithmeticAllDegreesFormCondition_51 := by
       exact mul_le_mul_of_nonneg_right h2 hz0Impl
     have hV1 : (1 : ℝ) ≤ V := by exact_mod_cast (show 1 ≤ V by omega)
     exact hD.trans (exceptionalLeLogHeight hSigma hMulIdentity_199 hLeSelfPowIdentity_12 S₀.hValueNonneg_3
-      (hpre.num.zilberPinkHeightsIdentity.2.1.trans hpre.num.zilberPinkHeightsIdentity.2.2.2) hIdealEqBy.le hV1 hz0Impl hzUImpl hENNRealGt)
+      (hpre.num.kappa_bounds.2.1.trans hpre.num.kappa_bounds.2.2.2) hIdealEqBy.le hV1 hz0Impl hzUImpl hENNRealGt)
   · obtain ⟨B, hBcard, hB⟩ := hunitInProof_4
     refine ⟨S.W.filter fun P => P.1 ∈ B, ?_, fun P hP logHeightInProof_8 => ⟨?_, fun H hH => ?_⟩⟩
     · have hdim : (0 : ℝ) ≤ A.dim := zero_le_one.trans A.one_le_dim

@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem linearMapEqDet_2 {k : ℕ} (M : Matrix (Fin k) (Fin k) ℂ[X]) (hM : M.det ≠ 0) :
     Module.rank ℂ ((Fin k → ℂ[X]) ⧸ LinearMap.range M.vecMulLinear) = M.det.natDegree := by

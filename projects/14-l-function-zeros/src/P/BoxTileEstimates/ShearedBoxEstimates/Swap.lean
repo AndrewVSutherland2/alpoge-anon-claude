@@ -83,13 +83,13 @@ theorem swap (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   have hNeZeroBound : ∀ {M : σ → ℕ} [∀ α, NeZero (M α)], (∀ α, Real.log (M α) ≤ sc.T / 100) →
       ∀ V : MixedSampleSpace → Box M, Loc V → H (submoduleZMod_34 e V) ≤ sc.T ^ 2 := by
     intro M _ hM V hV
-    have hL : Loc (submoduleZMod_34 e V) := hV.rootSharpMordellConjecture (hfo V)
+    have hL : Loc (submoduleZMod_34 e V) := hV.of_isDeterminedBy (hfo V)
     refine le_trans (ZeroFreeHalfPlane.logBound_3 hL) ?_
     rw [Fintype.card_pi]
     simp only [ZMod.card]
     rw [Nat.cast_prod, Real.log_prod (fun x _ => Nat.cast_ne_zero.mpr (NeZero.ne _))]
-    have differentiableOnEqExp : ∀ x : Pl ⊕ rInProof_4, Real.log (M (elimInr_18 e x)) ≤ sc.T / 100 := fun x => hM _
-    refine le_trans (Finset.sum_le_sum fun x _ => differentiableOnEqExp x) ?_
+    have argumentInProof_397 : ∀ x : Pl ⊕ rInProof_4, Real.log (M (elimInr_18 e x)) ≤ sc.T / 100 := fun x => hM _
+    refine le_trans (Finset.sum_le_sum fun x _ => argumentInProof_397 x) ?_
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     have hOneLeC_3 : (Fintype.card (Pl ⊕ rInProof_4) : ℝ) ≤ sc.T := by
       have h := hCS.card_le

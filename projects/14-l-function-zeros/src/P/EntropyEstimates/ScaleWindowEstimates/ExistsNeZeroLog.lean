@@ -64,7 +64,7 @@ private theorem factorialLePow_2 {T e δ ε : ℝ} (hT : 100 ≤ T) (he : e ≤ 
 
 private theorem rangeIoiMatrix {w : ZeroFreeHalfPlane.PairMemDomUpperData} {s : UltrafilterTendstoAtTopRepData} {Q₀ q : ℕ} [NeZero Q₀] [NeZero q] {a : ℕ → ℝ → ℝ≥0}
     (J₀ : w.AtTopMeasureCondition s Q₀ a) (B₀ : MixedSampleSpace → ZMod Q₀) (X : MixedSampleSpace → ZMod q) (hBX : IsUniformLocal (pairVariables B₀ X))
-    (hqQ : (q : ℝ) ≤ Q₀) (differentiableOnEqExp : Real.log Q₀ ≤ s.T / 2) {δ ε : ℝ}
+    (hqQ : (q : ℝ) ≤ Q₀) (argumentInProof_397 : Real.log Q₀ ≤ s.T / 2) {δ ε : ℝ}
     (hd : dist (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B₀)
       (projFixedByStabilizer X (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B₀) ⊞₂ entropyFiltration w.A.toGaussianGeometry B₀) ≤ δ)
     (submoduleZMod_126 : conePairing (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X))) (entropyFiltration w.A.toGaussianGeometry B₀) ≤ ε) (hε : 0 ≤ ε) :
@@ -205,21 +205,21 @@ private theorem matrixLeRangeIoi (w : ZeroFreeHalfPlane.PairMemDomUpperData) {s 
     rw [htop, radius_sq_entropyFiltration_eq_entropy hX.1, IsUniformLocal.H hX, ZMod.card]
     exact hq
   have h1 := J₀.powLeMatrix_3 w hV B sqrtLog_7
-  have ihInProof_2 : B.top w.A.toGaussianGeometry ⊞₂ B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry = 0 := B.topInProof
+  have ihInProof_2 : B.top w.A.toGaussianGeometry ⊞₂ B.smulNegCoordinateFiltration w.A.toGaussianGeometry = 0 := B.topInProof
   have h2 := matrixBound (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B₀) (B.top w.A.toGaussianGeometry)
-    (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
+    (B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
   rw [ihInProof_2, matrixEqZero, htop] at h2
-  have h3 := matrixBound (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X))) (entropyFiltration w.A.toGaussianGeometry B₀)
-  have h4 : conePairing (entropyFiltration w.A.toGaussianGeometry B₀) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = 0 := by
-    have hk : L2Filtration.PairingsCancelOnSteps (B.top w.A.toGaussianGeometry) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (entropyFiltration w.A.toGaussianGeometry B₀) :=
-      FamElimInrDepNilData.lamInProof_4 (IsFixedByStabilizer.existsMvPolynomialAeval (submoduleMatrix_3 hB.1) hoff)
+  have h3 := matrixBound (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X))) (entropyFiltration w.A.toGaussianGeometry B₀)
+  have h4 : conePairing (entropyFiltration w.A.toGaussianGeometry B₀) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = 0 := by
+    have hk : L2Filtration.PairingsCancelOnSteps (B.top w.A.toGaussianGeometry) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (entropyFiltration w.A.toGaussianGeometry B₀) :=
+      RenamedBlock.lamInProof_4 (IsFixedByStabilizer.existsMvPolynomialAeval (submoduleMatrix_3 hB.1) hoff)
     have h5 := (L2Filtration.IsOpposite.sEqStep B.topInProof _).1 hk
     have h0 : conePairing (entropyFiltration w.A.toGaussianGeometry B₀) (entropyFiltration w.A.toGaussianGeometry X) = 0 := (entropyFiltration_pair_and_orthogonal_of_indep hi).2
     rw [htop] at h5
     linarith
-  rw [matrixIdentity (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X))),
-    matrixIdentity (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (entropyFiltration w.A.toGaussianGeometry B₀), h4,
-    matrixIdentity (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)] at h3
+  rw [matrixIdentity (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X))),
+    matrixIdentity (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (entropyFiltration w.A.toGaussianGeometry B₀), h4,
+    matrixIdentity (B.smulNegCoordinateFiltration w.A.toGaussianGeometry)] at h3
   linarith
 
 theorem existsNeZeroLog_17 (hS : NeZeroMeasurableConditionCondition) :

@@ -164,8 +164,8 @@ theorem existsHXCDistinct (hG : DepLamAllDepData) (hC : ConeIsCompactCondition) 
           refine Real.circleAverage_mono (circleIntegrable_const _ _ _) hφc fun z hz => ?_
           rw [abs_one] at hz
           exact (abs_le.1 (hHbIdentity (W z) (hFrMembership z (sphere_subset_closedBall hz)).1).1).1
-    have hConstantCoeffEqZero : φ (W 0) ≤ hPowBound_110 := (abs_le.1 (hHbIdentity (W 0) (hFrMembership 0 (mem_closedBall_self zero_le_one)).1).1).2
-    rw [hPolynomialGtAlgebraMap] at hConstantCoeffEqZero ⊢
+    have argumentInProof_407 : φ (W 0) ≤ hPowBound_110 := (abs_le.1 (hHbIdentity (W 0) (hFrMembership 0 (mem_closedBall_self zero_le_one)).1).1).2
+    rw [hPolynomialGtAlgebraMap] at argumentInProof_407 ⊢
     linarith
   have hE : 0 ≤ ballDetIdentity Y := setIntegral_nonneg measurableSet_ball fun z _ =>
     div_nonneg (detIdentityNonneg _) (detIdentityNonneg _)
@@ -181,13 +181,13 @@ theorem existsHXCDistinct (hG : DepLamAllDepData) (hC : ConeIsCompactCondition) 
   have hr0 : 0 < r := Real.exp_pos _
   have hr1 : r < 1 := by rw [hr, ← Real.exp_zero]; exact Real.exp_lt_exp.2 (by linarith)
   have hs : r * r ∈ Ioo (0 : ℝ) 1 := ⟨mul_pos hr0 hr0, by nlinarith⟩
-  have differentiableOnEqExp : -Real.log (r * r) = 2 * t := by
+  have argumentInProof_397 : -Real.log (r * r) = 2 * t := by
     rw [Real.log_mul hr0.ne' hr0.ne', hr, Real.log_exp]
     ring
   have hDifferentiableOnEqBy_2 := (algebraMapInProof_157 x Y hX' (r * r) hs).2.2
-  rw [differentiableOnEqExp] at hDifferentiableOnEqBy_2
+  rw [argumentInProof_397] at hDifferentiableOnEqBy_2
   have hk := key r ⟨hr0, hr1⟩
-  have hValueEqZero_18 : derivOfComplex * ballDetIdentity Y * (2 * t) ≤ K * (2 * t) :=
+  have argumentInProof_421 : derivOfComplex * ballDetIdentity Y * (2 * t) ≤ K * (2 * t) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hE) (by linarith)
   have hAevalGt_2 : K * (2 * t) ≤ θ := by nlinarith
   have habs := (abs_sub_le_iff.1 hDifferentiableOnEqBy_2).2

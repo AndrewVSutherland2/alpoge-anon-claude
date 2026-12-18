@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -34,7 +34,7 @@ theorem existsNeZeroSubmodule_6 (hS : NeZeroMeasurableConditionCondition) (c₁ 
   obtain ⟨cS, hN⟩ := ArtinLSeries.BoxTileEstimates.BoxOneLeSqrtTheory.sIdentity_40 hS c₁
   obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.BoxTileEstimates.neZeroIdentity hS (max cS 1) (le_max_right _ _)
   refine ⟨max cS mvPolynomialBound, fun c hc w sc g hR hG Pl rInProof_4 σ _ _ _ _ e st m l L q₀ N Q _ _ H hsetImpl J u hu B' Z hBZ => ?_⟩
-  obtain ⟨sc₂, Q₂, hQ₂, J₂, hω, hn, hlo, hY, hT, he, hG₂, hτ, hR₂, hexpImpl, differentiableOnEqExp, hMatrixBound⟩ :=
+  obtain ⟨sc₂, Q₂, hQ₂, J₂, hω, hn, hlo, hY, hT, he, hG₂, hτ, hR₂, hexpImpl, argumentInProof_397, hMatrixBound⟩ :=
     hC c (le_of_max_le_right hc) w sc g hR hG e st m l L q₀ N Q H hsetImpl
   have hle : ∀ α, (Q α : ℝ) * sc.T ^ c ≤ Q₂ α := by
     intro α
@@ -60,6 +60,6 @@ theorem existsNeZeroSubmodule_6 (hS : NeZeroMeasurableConditionCondition) (c₁ 
   · exact IsFixedByStabilizer.mono ((famBox e (fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).fix _ hW)
       (fun o o' h => congrArg (fun p : Box Q₂ × Box N => zMod_2 p.1 p.2) h)
   · exact hN c (le_of_max_le_left hc) w sc g hR hG e st m l L q₀ N Q H hsetImpl J u hu sc₂ Q₂ J₂
-      hω hn hlo hY hT he hG₂ hτ (max cS 1) (le_max_left _ _) hR₂ hle differentiableOnEqExp hMatrixBound B' Z D hU
+      hω hn hlo hY hT he hG₂ hτ (max cS 1) (le_max_left _ _) hR₂ hle argumentInProof_397 hMatrixBound B' Z D hU
 
 end ArtinLSeries.BoxTileEstimates.BoxIndicatorApplyLeTheory

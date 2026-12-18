@@ -21,7 +21,7 @@ theorem logHeightBound_35 {F : Type*} [Field F] [NumberField F] {n : ℕ}
   rw [h]
   exact logHeight_comp_le _ _
 
-theorem powBoundInProof_1076 {G : ℕ → ℕ} (hG : ValuationCondition G) {g d b M : ℕ} (hd : d ≤ g) (hb : b ≤ g)
+theorem powBoundInProof_1076 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g d b M : ℕ} (hd : d ≤ g) (hb : b ≤ g)
     (hM : M ≤ g) :
     (3 ^ b * (2 * (2 ^ d * 9 ^ (b * d)) + 1) ^ (d + 1) * d) ^ (M + 1) ≤ G^[99] g := by
   obtain ⟨-, -, -, hmono, hclImpl, h9Impl, -⟩ := iterateSuccPos G hG

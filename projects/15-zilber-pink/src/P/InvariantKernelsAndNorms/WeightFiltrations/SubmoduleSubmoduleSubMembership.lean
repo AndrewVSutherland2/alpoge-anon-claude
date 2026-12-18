@@ -15,8 +15,8 @@ variable {D : Dt} {γ : memPts D.n}
 theorem arithmeticActionIdentity_4 (γ δ : memPts D.n) (x : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction γ (arithmeticAction δ x) = arithmeticAction (γ * δ) x :=
   (mulVec_mulVec _ _ _).trans (congrArg (· *ᵥ x) (idealIdentityIdentity_2 γ δ).symm)
 theorem arithmeticActionEqX_3 (x : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction 1 x = x := (congrArg (· *ᵥ x) L.idealIdentityEqOne).trans (one_mulVec x)
-theorem arithmeticActionMembership_3 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) : arithmeticAction γ x ∈ D.X := h.2.subset ⟨x, hx, rfl⟩
-theorem mulIdentity_1051 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (Z : MatrixMvPolynomialCondition D.n ℂ) : D.e2 (adjoinEqA D γ *ᵥ Z) * adjoinEqA D γ = adjoinEqA D γ * D.e2 Z := by
+theorem arithmeticActionMembership_3 (h : IsAut D.L D.y₀ γ) {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) : arithmeticAction γ x ∈ D.X := h.2.subset ⟨x, hx, rfl⟩
+theorem mulIdentity_1051 (h : IsAut D.L D.y₀ γ) (Z : MatrixMvPolynomialCondition D.n ℂ) : D.e2 (adjoinEqA D γ *ᵥ Z) * adjoinEqA D γ = adjoinEqA D γ * D.e2 Z := by
   have e : ad D.L ℂ (adjoinEqA D γ *ᵥ Z) * adjoinEqA D γ = adjoinEqA D γ * ad D.L ℂ Z := ((mulEqArithmeticAction h).1.2 Z).symm
   rw [Dt.e2, Dt.e2, add_mul, add_mul, mul_add, mul_add, smul_mul_assoc, mul_smul_comm, sq, sq, mul_assoc, e, ← mul_assoc,
     e, one_mul, mul_one, mul_assoc]
@@ -25,18 +25,18 @@ theorem sumEqIdealIdentity (R : Type) [CommRing R] (γ : memPts D.n) {m : ℕ} (
   rw [mulVec_sum]
   exact Finset.sum_congr rfl fun j _ => by
     rw [mulVec_smul]; congr 1; exact funext fun i => RingHom.map_mulVec (Int.castRingHom R) γ.1 (N j) i
-theorem subringExtSubring (auImpl : SubfieldCountableCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) (z : Fin a.m → ℂ) {x y : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X)
+theorem subringExtSubring (auImpl : SubfieldCountableCondition) (h : IsAut D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) (z : Fin a.m → ℂ) {x y : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X)
     (t : D.subringInProof_7 (a.subringExt z) x y) : IsUnitCondition D (D.e2 (adjoinEqA D γ *ᵥ a.subringExt z)) ∧ D.subringInProof_7 (adjoinEqA D γ *ᵥ a.subringExt z) (arithmeticAction γ x) (arithmeticAction γ y) := by
   have a1 : IsUnitCondition D (D.e2 (adjoinEqA D γ *ᵥ a.subringExt z)) := by
     rw [← mul_nonsing_inv_cancel_right (adjoinEqA D γ) (D.e2 _) (mulEqArithmeticAction h).1.1, mulIdentity_1051 h]
     exact mulAssocMulNonsingInvCancelLeft (mulAssocMulNonsingInvCancelLeft (mulEqArithmeticAction h).1 (subringExt_2 auImpl a z)) (N.AddEqOfEqSubTransposePowTheory.mulEqLie (mulEqArithmeticAction h).1 (mul_nonsing_inv _ (mulEqArithmeticAction h).1.1))
   exact ⟨a1, (mulIdentity_6 auImpl hx (mulEqArithmeticAction h).1 ((mulEqArithmeticAction h).2.2 x hx) a1).2
     (mulIdentity_1051 h _ ▸ (mulIdentity_6 auImpl hx (subringExt_2 auImpl a z) t (mulEqArithmeticAction h).1).1 ((mulEqArithmeticAction h).2.2 y t.1))⟩
-theorem applySymmApplyUnfoldEq (auImpl : SubfieldCountableCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) {z : Fin a.m → ℂ} (hz : ∀ j, 0 ≤ (z j).im)
+theorem applySymmApplyUnfoldEq (auImpl : SubfieldCountableCondition) (h : IsAut D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) {z : Fin a.m → ℂ} (hz : ∀ j, 0 ≤ (z j).im)
     {x y : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X) (t : D.subringInProof_7 (adjoinEqA D γ *ᵥ a.subringExt z) (arithmeticAction γ x) y) : ∃ y', D.subringInProof_7 (a.subringExt z) x y' ∧ y = arithmeticAction γ y' :=
   (a.pos z hz x hx).imp fun _ t' => ⟨t', (trdegIdentity auImpl (arithmeticActionMembership_3 h hx) (subringExtSubring auImpl h a z hx t').1 t).symm.trans
     (trdegIdentity auImpl (arithmeticActionMembership_3 h hx) (subringExtSubring auImpl h a z hx t').1 (subringExtSubring auImpl h a z hx t').2)⟩
-def arithmeticActionImage (auImpl : SubfieldCountableCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) : D.IsCompactIndLinearIndependentYData where
+def arithmeticActionImage (auImpl : SubfieldCountableCondition) (h : IsAut D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) : D.IsCompactIndLinearIndependentYData where
   m := a.m
   N j := γ.1 *ᵥ a.N j
   K := arithmeticAction γ '' a.K
@@ -57,9 +57,9 @@ def arithmeticActionImage (auImpl : SubfieldCountableCondition) (h : ArithmeticA
     obtain ⟨y, t', rfl⟩ := applySymmApplyUnfoldEq auImpl h a (z := fun j => I * t j) (fun j => by simpa using ht j) (a.existsValuationSubringAlgebraMap.2 hx) tr
     exact (congrArg _ (mulVec_add _ _ _).symm).trans_le (((LinearMap.toContinuousLinearMap (idealIdentity ℝ γ).mulVecLin).le_opNorm
       _).trans (mul_le_mul_of_nonneg_left (hB t ht x hx y t') (norm_nonneg _)))
-theorem subringExtIdentity (auImpl : SubfieldCountableCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) (z : Fin a.m → ℂ) :
+theorem subringExtIdentity (auImpl : SubfieldCountableCondition) (h : IsAut D.L D.y₀ γ) (a : D.IsCompactIndLinearIndependentYData) (z : Fin a.m → ℂ) :
     (arithmeticActionImage auImpl h a).subringExt z = adjoinEqA D γ *ᵥ a.subringExt z := sumEqIdealIdentity ℂ γ a.N z
-theorem idealInProof_40 (auImpl : SubfieldCountableCondition) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (h' : ArithmeticActionCondition_2 D.L D.y₀ γ⁻¹) {a : D.IsCompactIndLinearIndependentYData} {k f}
+theorem idealInProof_40 (auImpl : SubfieldCountableCondition) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (h : IsAut D.L D.y₀ γ) (h' : IsAut D.L D.y₀ γ⁻¹) {a : D.IsCompactIndLinearIndependentYData} {k f}
     (l : SubmoduleCondition a k f) : SubmoduleCondition (arithmeticActionImage auImpl h a) k (idealInProof D γ⁻¹ k f) := by
   obtain ⟨ε, ε0, l⟩ := l
   obtain ⟨-, C, c, hC⟩ := (subringInProof_501 D).2.1 (adjoinEqA D γ⁻¹)
@@ -85,7 +85,7 @@ theorem idealInProof_40 (auImpl : SubfieldCountableCondition) (cn : BasisAevalId
 def SubmoduleSubmoduleSubMembership : Prop := ∀ (D : Dt) (M : ℕ) U y, 0 < M → D.SubSubmoduleCondition U y → ∃ 𝒞 : Set D.IsCompactIndLinearIndependentYData, 𝒞.Finite ∧
   (∀ x ∈ D.submoduleSubmodule U y, ∃ γ ∈ D.subMembership M, ∃ a ∈ 𝒞, arithmeticAction γ x ∈ a.set) ∧
   ∀ a ∈ 𝒞, a.K ⊆ D.submoduleSubmodule U y ∧ (∀ j, zeroLocusGt (a.N j) ∈ U) ∧ ∃ k f, 0 < k ∧ D.subringInProof_4 M k f ∧ SubmoduleCondition a k f
-theorem redSubMembership (red : SubmoduleIsHomogeneousCondition) (auImpl : SubfieldCountableCondition) (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (submoduleInProof_37 : F.RelBoundSubmoduleSubmoduleCondition) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (bp : SubmoduleSubmoduleSubringCondition) : SubmoduleSubmoduleSubMembership := by
+theorem redSubMembership (red : SubmoduleIsHomogeneousCondition) (auImpl : SubfieldCountableCondition) (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (submoduleInProof_37 : F.RelBoundSubmoduleSubmoduleCondition) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (bp : SubmoduleSubmoduleSubringCondition) : SubmoduleSubmoduleSubMembership := by
   intro D M U y M0 h
   obtain ⟨c, PP, c0, red⟩ := red D
   have ia := fun γ : D.subMembership 3 => (((lv D 3).1 γ.1).1 γ.2).1

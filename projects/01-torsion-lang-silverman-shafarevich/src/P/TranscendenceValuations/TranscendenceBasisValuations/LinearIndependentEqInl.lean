@@ -7,7 +7,7 @@ namespace submoduleInProof_65.CeilDivOneCeilDivZeroTheory
 open IntermediateField ValuationHeightToolkit UniformBounds GT Set UniformBoundedness.ReductionModP.J
 open Fintype (card)
 
-theorem linearIndependentEqInl (submoduleInProof_693 : submoduleInProof_65.DerivationAckMembershipCondition_2) (submoduleInProof_192 : submoduleInProof_65.SubalgebraAckMembershipCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) : submoduleInProof_65.MatrixSubmoduleCondition_2 := by
+theorem linearIndependentEqInl (submoduleInProof_693 : submoduleInProof_65.DerivationAckMembershipCondition_2) (submoduleInProof_192 : submoduleInProof_65.SubalgebraAckMembershipCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) : submoduleInProof_65.MatrixSubmoduleCondition_2 := by
   intro Ω R _ _ _ _ ι _ J x hx logLeNatAbs _ _ _ q t n y D _ tb co _
   refine ⟨fun I I' L L' _ _ _ _ _ e' e α O _ => ?_, ?_, submoduleInProof_693 Ω R ι J x hx logLeNatAbs n y D co, fun m m0 r g hg => ?_⟩
   · refine congrArg (fun P : Prop => @ite ℕ P (Classical.propDecidable P) 1 0) (propext ⟨fun h i => ?_, fun h i => ?_⟩)

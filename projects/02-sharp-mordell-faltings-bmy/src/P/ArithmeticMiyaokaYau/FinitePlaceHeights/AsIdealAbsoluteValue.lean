@@ -113,7 +113,7 @@ theorem valuationEqAlgebraMap (P : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) 
   · exact hsP h
   · exact hN h
 
-theorem valueImpl (P : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) (f : AbsoluteValue F ℝ)
+theorem abv_eq_pow_of_mul_eq (P : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) (f : AbsoluteValue F ℝ)
     (hle : ∀ y : 𝓞 F, f y ≤ 1) (hlt : ∀ y : 𝓞 F, f y < 1 ↔ y ∈ P.asIdeal)
     {π x s z : 𝓞 F} {k : ℕ} (hs : s ∉ P.asIdeal) (hz : z ∉ P.asIdeal)
     (h : s * x = π ^ k * z) :
@@ -155,10 +155,10 @@ theorem closedSubmodule : ArithmeticCondition_58 := by
   obtain ⟨π, primrecSuccPolynomial, hAsIdealNotMem⟩ := Ideal.exists_mem_pow_notMem_pow_succ P.asIdeal P.ne_bot
     P.isPrime.ne_top 1
   rw [pow_one] at primrecSuccPolynomial
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact hAsIdealNotMem (Submodule.zero_mem _)
-  have hIdealIdentity_10 : (π : F) ≠ 0 := by exact_mod_cast hValueNeZero
+  have hIdealIdentity_10 : (π : F) ≠ 0 := by exact_mod_cast argumentInProof_428
   have hValuationDistinct_5 : 0 < w π ∧ w π < 1 := ⟨w.pos hIdealIdentity_10, (valuationInProof_86 π).mpr primrecSuccPolynomial⟩
   have hExpIdentity_14 : 0 < l.1 π ∧ l.1 π < 1 := ⟨l.1.pos hIdealIdentity_10, (hlt π).mpr primrecSuccPolynomial⟩
   have key : ∀ a : F, l.1 a < 1 → w a < 1 := by
@@ -172,10 +172,10 @@ theorem closedSubmodule : ArithmeticCondition_58 := by
       simp at ha0
     obtain ⟨toSubringInProof, sc, zc, hscImpl, hzcImpl, hc⟩ := closedSubmodule.valuationEqAlgebraMap P primrecSuccPolynomial hAsIdealNotMem hc0
     obtain ⟨detBound, sd, cardIdentityEqZero, hsdImpl, distMvPolynomial, hdd⟩ := closedSubmodule.valuationEqAlgebraMap P primrecSuccPolynomial hAsIdealNotMem hd0Impl
-    have lc := closedSubmodule.valueImpl P l.1 hll hlt hscImpl hzcImpl hc
-    have ld := closedSubmodule.valueImpl P l.1 hll hlt hsdImpl distMvPolynomial hdd
-    have analyticAtEqDet := closedSubmodule.valueImpl P w hle valuationInProof_86 hscImpl hzcImpl hc
-    have wd := closedSubmodule.valueImpl P w hle valuationInProof_86 hsdImpl distMvPolynomial hdd
+    have lc := closedSubmodule.abv_eq_pow_of_mul_eq P l.1 hll hlt hscImpl hzcImpl hc
+    have ld := closedSubmodule.abv_eq_pow_of_mul_eq P l.1 hll hlt hsdImpl distMvPolynomial hdd
+    have analyticAtEqDet := closedSubmodule.abv_eq_pow_of_mul_eq P w hle valuationInProof_86 hscImpl hzcImpl hc
+    have wd := closedSubmodule.abv_eq_pow_of_mul_eq P w hle valuationInProof_86 hsdImpl distMvPolynomial hdd
     rw [map_div₀, lc, ld, div_lt_one (pow_pos hExpIdentity_14.1 _)] at ha
     have hk : detBound < toSubringInProof := (pow_lt_pow_iff_right_of_lt_one₀ hExpIdentity_14.1 hExpIdentity_14.2).mp ha
     rw [map_div₀, analyticAtEqDet, wd, div_lt_one (pow_pos hValuationDistinct_5.1 _)]

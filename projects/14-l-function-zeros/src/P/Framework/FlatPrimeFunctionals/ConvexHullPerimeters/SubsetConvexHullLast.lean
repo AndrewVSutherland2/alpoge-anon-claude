@@ -75,7 +75,7 @@ theorem topIdentityEqRootIff (hE : ∀ a ∈ E, 0 < a) : topIdentity E = rootIff
 theorem univEqRootIff {y : ℝ} (hy : ∀ a ∈ E, a ≤ y) : univ = rootIff_4 E y := by
   ext ((_ | _) | a) <;> simp [inlMemRootIff, inrIff_6, hy]
 
-theorem valueNonneg_31 (j : ℕ) : 0 ≤ derivMemW j := Real.sqrt_nonneg _
+theorem valueNonneg_31 (j : ℕ) : 0 ≤ dyadicScale j := Real.sqrt_nonneg _
 
 private theorem segmentMembership {a y : ℝ} (ha : 0 < a) (hy : a ≤ y) (w : ℝ) :
     (!₂[a * w, 0] : EuclideanPlane) ∈ segment ℝ 0 !₂[y * w, 0] := by
@@ -99,9 +99,9 @@ include hE
 
 theorem vleftEqPow_3 (hL : 0 ≤ L) (hy : y = 0 ∨ y ∈ E) :
     Vleft (fun v : rootIff_4 E y => inlInr_8 E j L v) =
-      (L + y * derivMemW j + √(L ^ 2 + (y * derivMemW j) ^ 2)) / 2 := by
-  have hw : 0 ≤ y * derivMemW j := mul_nonneg (hy.elim (·.ge) fun h => (hE y h).le) (valueNonneg_31 j)
-  trans Vleft ![(0 : EuclideanPlane), !₂[0, L], !₂[y * derivMemW j, 0]]
+      (L + y * dyadicScale j + √(L ^ 2 + (y * dyadicScale j) ^ 2)) / 2 := by
+  have hw : 0 ≤ y * dyadicScale j := mul_nonneg (hy.elim (·.ge) fun h => (hE y h).le) (valueNonneg_31 j)
+  trans Vleft ![(0 : EuclideanPlane), !₂[0, L], !₂[y * dyadicScale j, 0]]
   · apply le_antisymm <;> apply vleftBound
     · rintro ⟨(_ | _) | a, hvImpl⟩
       · exact subset_convexHull ℝ _ ⟨0, rfl⟩
@@ -121,8 +121,8 @@ theorem vleftEqPow_3 (hL : 0 ≤ L) (hy : y = 0 ∨ y ∈ E) :
     add_left_comm, add_assoc]
 
 theorem vleftLeMul (hy0 : 0 ≤ y) (hy : ∀ a ∈ E, a ≤ y) :
-    Vleft (fun v : algebraMapIdentity E => inlInr_8 E j L v) ≤ y * derivMemW j := by
-  refine (vleftBound _ ![(0 : EuclideanPlane), !₂[y * derivMemW j, 0]] ?_).trans_eq ?_
+    Vleft (fun v : algebraMapIdentity E => inlInr_8 E j L v) ≤ y * dyadicScale j := by
+  refine (vleftBound _ ![(0 : EuclideanPlane), !₂[y * dyadicScale j, 0]] ?_).trans_eq ?_
   · rintro ⟨(_ | _) | a, hvImpl⟩
     · exact subset_convexHull ℝ _ ⟨0, rfl⟩
     · simp [algebraMapIdentity] at hvImpl
@@ -141,13 +141,13 @@ variable {j} {φ : GNonnegMonoGNonnegData (MoveCarrier E)} (h : InlVleftConditio
   (he : CoeffCondition E n e) (hL : 0 < L)
 include h he hL
 
-theorem addLeRootIff (k : Fin (n + 1)) : L + e k * derivMemW j / 2 ≤ φ.g (rootIff_4 E (e k)) ∧
-    φ.g (rootIff_4 E (e k)) ≤ L + e k * derivMemW j / 2 + (e (Fin.last n) * derivMemW j) ^ 2 / (4 * L) := by
+theorem addLeRootIff (k : Fin (n + 1)) : L + e k * dyadicScale j / 2 ≤ φ.g (rootIff_4 E (e k)) ∧
+    φ.g (rootIff_4 E (e k)) ≤ L + e k * dyadicScale j / 2 + (e (Fin.last n) * dyadicScale j) ^ 2 / (4 * L) := by
   rw [h _ (inlMemRootIff _), vleftEqPow_3 he.aIdentity j hL.le (he.inlSuccMem k)]
-  have h1 : L ≤ √(L ^ 2 + (e k * derivMemW j) ^ 2) :=
+  have h1 : L ≤ √(L ^ 2 + (e k * dyadicScale j) ^ 2) :=
     Real.le_sqrt_of_sq_le (le_add_of_nonneg_right (sq_nonneg _))
-  have h2 := (powBoundInProof_105 (x := e k * derivMemW j) hL).2
-  have h3 : (e k * derivMemW j) ^ 2 / (2 * L) / 2 ≤ (e (Fin.last n) * derivMemW j) ^ 2 / (4 * L) := by
+  have h2 := (powBoundInProof_105 (x := e k * dyadicScale j) hL).2
+  have h3 : (e k * dyadicScale j) ^ 2 / (2 * L) / 2 ≤ (e (Fin.last n) * dyadicScale j) ^ 2 / (4 * L) := by
     rw [div_div, show 2 * L * 2 = 4 * L by ring]
     exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (mul_nonneg (he.valueNonneg_3 k) (valueNonneg_31 j))
       (mul_le_mul_of_nonneg_right (he.mono.monotone (Fin.le_last k)) (valueNonneg_31 j)) 2) (by linarith)
@@ -158,16 +158,16 @@ theorem topIdentityEqRootIff : φ.g (topIdentity E) = L := by
     zero_mul, zero_pow two_ne_zero, add_zero, add_zero, Real.sqrt_sq hL.le]
   ring
 
-theorem univLeLast : φ.g univ ≤ L + e (Fin.last n) * derivMemW j := by
+theorem univLeLast : φ.g univ ≤ L + e (Fin.last n) * dyadicScale j := by
   have hX := mul_nonneg (he.valueNonneg_3 (Fin.last n)) (valueNonneg_31 j)
   rw [ArbitraryCatTheory.univEqRootIff he.aLeLast, h _ (inlMemRootIff _),
     vleftEqPow_3 he.aIdentity j hL.le (he.inlSuccMem _)]
-  have : √(L ^ 2 + (e (Fin.last n) * derivMemW j) ^ 2) ≤ L + e (Fin.last n) * derivMemW j :=
+  have : √(L ^ 2 + (e (Fin.last n) * dyadicScale j) ^ 2) ≤ L + e (Fin.last n) * dyadicScale j :=
     Real.sqrt_le_iff.2 ⟨by linarith, by nlinarith⟩
   linarith
 
 omit hL in
-theorem lastBound : φ.g (algebraMapIdentity E) ≤ e (Fin.last n) * derivMemW j := by
+theorem lastBound : φ.g (algebraMapIdentity E) ≤ e (Fin.last n) * dyadicScale j := by
   rw [h _ inlMembership_2]
   exact vleftLeMul he.aIdentity j (he.valueNonneg_3 _) he.aLeLast
 

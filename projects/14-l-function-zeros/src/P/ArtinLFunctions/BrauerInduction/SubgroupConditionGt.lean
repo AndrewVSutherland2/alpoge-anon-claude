@@ -44,7 +44,7 @@ theorem cardIdentity_166 (π : H →* Q) (hπ : Function.Surjective π) (K : Sub
 
 theorem comapIdentity_30 (π : H →* Q) (hπ : Function.Surjective π) (K : Subgroup Q)
     (ψ : K →* ℂˣ) (h : H) :
-    artinLSeries_3 (K.comap π) (ψ.comp (π.subgroupComap K)) h = artinLSeries_3 K ψ (π h) := by
+    inducedLinearCharacter (K.comap π) (ψ.comp (π.subgroupComap K)) h = inducedLinearCharacter K ψ (π h) := by
   obtain ⟨G, hG⟩ : ∃ G : Q → ℂ, ∀ y, G y =
       if hy : y⁻¹ * π h * y ∈ K then (ψ ⟨y⁻¹ * π h * y, hy⟩ : ℂ) else 0 :=
     ⟨_, fun _ => rfl⟩
@@ -63,7 +63,7 @@ theorem comapIdentity_30 (π : H →* Q) (hπ : Function.Surjective π) (K : Sub
       ∑ y : Q, (if hy : y⁻¹ * π h * y ∈ K then (ψ ⟨y⁻¹ * π h * y, hy⟩ : ℂ) else 0) :=
     Finset.sum_congr rfl fun y _ => hG y
   have hN : (Nat.card π.ker : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
-  simp only [artinLSeries_3, subtypeToMonoidHom]
+  simp only [inducedLinearCharacter, subtypeToMonoidHom]
   rw [Finset.sum_congr rfl fun x _ => key x, sumEqCard_18 π hπ G, ← hS,
     cardIdentity_166 π hπ K]
   push_cast

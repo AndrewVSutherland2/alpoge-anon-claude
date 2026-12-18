@@ -8,7 +8,7 @@ namespace PureShimuraBounds.ComplexityBounds.MapBindKerTheory
 open PureShimura PureShimura.L PureShimura.matrixInProof_3.TopAdjoinIUnionTheory Matrix Submodule Set PureShimuraBounds.AckLeAckLtAckRightTheory
 open PureShimura.LT.A (idealEqFinrank)
 open PureShimuraBounds.K.ForAllDataInProof (denIsIntegral detIdentity_2 intermediateFieldSubalgebraGt_2 intermediateFieldInProof_11)
-open PureShimuraBounds.K (sAImpl mulIdentity CsImpl mvPolynomialValuationSubring subgroupEquivEval powBoundInProof_5)
+open PureShimuraBounds.K (sAImpl mulIdentity CsImpl mvPolynomialValuationSubring le_seq_of_le powBoundInProof_5)
 variable {F G : Sc} {R n m : ℕ} {U V : CoeffConstantZeroCondition n}
 
 theorem submoduleInProof_572 {x : MatrixMvPolynomialCondition n ℚ} (h : submoduleInProof_32 R x) : submoduleInProof_32 R (idealEqFinrank x) := fun i => algebraMapIff_2 (Rat.castHom ℂ) (h i)
@@ -18,11 +18,11 @@ theorem toc (h : SubringCoeffCondition R U) : integralBound U ≤ span ℂ {x �
   (integralBoundLeSpan h).trans (span_mono (by rintro _ ⟨x, p, rfl⟩; exact ⟨integralBoundIff.2 p.1, submoduleInProof_572 p.2⟩))
 theorem subgroupZModFactorial (h : SubringCoeffCondition R U) : AdelicGaloisAction.SubmoduleSpanCondition U (R.factorial * R) := subgroupZMod_77 h R.factorial_pos fun _ p i => cardEqAlgebraMap (p i)
 section
-variable (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R)
+variable (g : submoduleCompletion F) (b : IsLarge R)
 include g b
-theorem pairEqBase : R.factorial ≤ F R := (subgroupEquivEval (sAImpl b) _ 9).trans (g.le R)
-theorem pairEqInt : R.factorial * R ≤ F R := (subgroupEquivEval (sAImpl b) _ 9).trans (g.le R)
-theorem f3Impl : R * (R.factorial * R) ≤ F R := (subgroupEquivEval (sAImpl b) _ 9).trans (g.le R)
+theorem pairEqBase : R.factorial ≤ F R := (le_seq_of_le (sAImpl b) _ 9).trans (g.le R)
+theorem pairEqInt : R.factorial * R ≤ F R := (le_seq_of_le (sAImpl b) _ 9).trans (g.le R)
+theorem f3Impl : R * (R.factorial * R) ≤ F R := (le_seq_of_le (sAImpl b) _ 9).trans (g.le R)
 variable (l : n ≤ R)
 include l
 theorem cardFinTransLe_4 {T : Set (MatrixMvPolynomialCondition n ℂ)} (t : ∀ l ∈ T, submoduleInProof_32 R l) (h : ∀ x, x ∈ U ↔ ∀ l ∈ T, l ⬝ᵥ idealEqFinrank x = 0) : SubringCoeffCondition (F R) U := by
@@ -54,7 +54,7 @@ theorem mulIdentityCardGtGt {a} (h : {a | a ^ 3 = -a ∧ ∀ x : Fin n → ℂ, 
   have : mulIdentity (sAImpl b) n 0 := ⟨l⟩
   have : CsImpl ℂ (sAImpl b) C 0 := ⟨fun y => c y.1 y.2.1 y.2.2.1⟩
   have d : ElimCardValuationSubringCondition (A 40 R) fun a : Matrix (Fin n) (Fin n) ℂ => a ^ 3 = -a ∧ ∀ x : Fin n → ℂ, a * ∑ i, x i • C i = (∑ i, x i • C i) * a := mvPolynomialValuationSubring (sAImpl b) 40
-  exact fun i j => subringMono (submoduleMatrix_5.logLeFinrank (b.trans (rBound_3 40 R)) (subgroupEquivEval (sAImpl b) _ 40) d h p (i, j, ())) ((addIdentity_4 3 40 R).le.trans (powBoundInProof_5 g (by omega) R))
+  exact fun i j => subringMono (submoduleMatrix_5.logLeFinrank (b.trans (rBound_3 40 R)) (le_seq_of_le (sAImpl b) _ 40) d h p (i, j, ())) ((addIdentity_4 3 40 R).le.trans (powBoundInProof_5 g (by omega) R))
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem evalLeMul_2 (l' : m ≤ R) {u : Fin m → Fin n → ℂ} (k : ∀ i, submoduleInProof_32 R (u i)) {x}
@@ -66,14 +66,14 @@ theorem evalLeMul_2 (l' : m ≤ R) {u : Fin m → Fin n → ℂ} (k : ∀ i, sub
   have : CsImpl ℂ (sAImpl b) C 0 := ⟨fun y => c y.1 y.2.1 y.2.2.1⟩
   have : CsImpl ℂ (sAImpl b) u 0 := ⟨fun y => k y.1 y.2.1⟩
   have d : ElimCardValuationSubringCondition (A 40 R) fun x : Fin n → ℂ => (∃ s : Fin m → ℂ, ∑ k, s k • u k = x) ∧ (∑ i, x i • C i) ^ 3 = -∑ i, x i • C i := mvPolynomialValuationSubring (sAImpl b) 40
-  exact fun i => subringMono (submoduleMatrix_5.logLeFinrank (b.trans (rBound_3 40 R)) (subgroupEquivEval (sAImpl b) _ 40) d h p (i, ())) ((addIdentity_4 3 40 R).le.trans (powBoundInProof_5 g (by omega) R))
+  exact fun i => subringMono (submoduleMatrix_5.logLeFinrank (b.trans (rBound_3 40 R)) (le_seq_of_le (sAImpl b) _ 40) d h p (i, ())) ((addIdentity_4 3 40 R).le.trans (powBoundInProof_5 g (by omega) R))
 end
 section
 variable {D : Dt} {U : CoeffConstantZeroCondition D.n} (g : submoduleCompletion F) (s : submoduleInProof_25 R D.L)
 include s
 theorem castInProof_11 {K : Type} [CommRing K] (i) : subringInProof_5 R ((D.L.c i).map (Int.cast : ℤ → K)) := fun j k => subringInProof_14 (s.2.2 i j k) (b2Impl s.1)
 include g
-theorem subringInProof_94 {K : Type} [CommRing K] : subringInProof_5 (F (F R)) (isKillingDistinct D.L K) := fun i j => algebraMapIff_2 (Int.castRingHom K)
+theorem subringInProof_94 {K : Type} [CommRing K] : subringInProof_5 (F (F R)) (killingMatrix D.L K) := fun i j => algebraMapIff_2 (Int.castRingHom K)
   (sumMembership_12 g (factorialBoundIdentity g s.1) (((Finset.card_fin _).trans_le s.2.1).trans (le1Impl g R)) fun k _ =>
     mulMemNonunits g s.1 ((Fintype.card_fin _).trans_le s.2.1) (castInProof_11 (K := ℤ) s i) (castInProof_11 s j) k k)
 theorem idealIdentity_3 (h : ∀ x, ∀ z ∈ U, ad D.L ℚ x *ᵥ z ∈ U) : SubringCoeffCondition (F^[7] R) U := by
@@ -98,7 +98,7 @@ theorem factorialInProof_179 {N} (d : D.MatrixSubmoduleCondition U N) : D.Matrix
   obtain ⟨z, p, -⟩ := (denIffCastRingHom d.1).1 d i
   have e := linearIndependentEqInl k (fun _ => And.left) h i
   have c := (Fintype.card_fin _).trans_le s.2.1
-  have v : ∀ x : {x ∈ U | submoduleInProof_32 R x}, submoduleInProof_32 (F^[3] R) (idealEqFinrank (isKillingDistinct D.L ℚ *ᵥ x)) := fun x =>
+  have v : ∀ x : {x ∈ U | submoduleInProof_32 R x}, submoduleInProof_32 (F^[3] R) (idealEqFinrank (killingMatrix D.L ℚ *ᵥ x)) := fun x =>
     submoduleInProof_572 (submoduleInProof_157 g (containsSpecialLinear_2 g s.1 2) (c.trans (up g R 0 2)) (subringInProof_94 g s) (x.2.2.mono (up g R 0 2)))
   obtain ⟨w, a, o⟩ := (natDegreeNeEval g.le (F^[3] R) _ _ _ _ ⊤ (containsSpecialLinear_2 g s.1 3) (c.trans (up g R 0 3)) (by
     rintro (l | x); exacts [(t l l.2).mono (up g R 1 3), v x]) (by rintro (l | x); exacts [subringCard (b2Impl (containsSpecialLinear_2 g s.1 3)), v x i])).2 z ((e z).2 p)
@@ -123,7 +123,7 @@ theorem linearIndependentMemSubmodule : NumberFieldMulVecCondition G := fun R σ
   obtain ⟨m, l, u, p, i, q⟩ := evalEqZero_3 f s
   have : mulIdentity (sAImpl b) {z : ℂ | IsAlgebraicSubringCondition R z}.ncard 1 := ⟨k⟩
   have : mulIdentity (sAImpl b) (Fintype.card σ) 0 := ⟨c⟩
-  replace l : m ≤ F R := l.trans ((subgroupEquivEval (sAImpl b) _ 9).trans (g.le R))
+  replace l : m ≤ F R := l.trans ((le_seq_of_le (sAImpl b) _ 9).trans (g.le R))
   obtain ⟨t, a, j, e⟩ := linearIndependentEqSpan (S := S) i (fun k => subset_span (p k)) (F (F R)).factorial_pos fun x o => by
     obtain ⟨z, r⟩ := q x o
     obtain ⟨w, r', v⟩ := (natDegreeNeEval g.le (F R) (Fin m) σ (of u)ᵀ x ⊤ (factorialBoundIdentity g b) ((Fintype.card_fin m).trans_le l)

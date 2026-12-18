@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvLogAbsTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvLogAbsTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -18,10 +18,10 @@ def ElimNeZeroCondition_8 : Prop :=
   ∀ C' : ℝ, ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {q₁ elimInProof_9 q₂ : ℕ} [NeZero q₁] [NeZero elimInProof_9] [NeZero q₂],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ → (q₂ : ℝ) * sc.T ^ 10 ≤ elimInProof_9 → zc ≤ Real.log q₁ →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ → (q₂ : ℝ) * sc.T ^ 10 ≤ elimInProof_9 → zc ≤ Real.log q₁ →
     zc ≤ Real.log q₂ → Real.log q₁ ≤ z →
     ∃ Q₂ Q FixMemMvPolynomialSymplecticGroup : ℕ, 0 < Q₂ ∧ 0 < Q ∧ 0 < FixMemMvPolynomialSymplecticGroup ∧
-      4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup ∧ h * sc.T ^ 2 * Q₂ ≤ Q ∧ sc.T ^ C' * elimInProof_9 ≤ Q ∧
+      4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup ∧ h * sc.T ^ 2 * Q₂ ≤ Q ∧ sc.T ^ C' * elimInProof_9 ≤ Q ∧
       10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q ∧ 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q₂ ∧
       envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup ∧ Real.log FixMemMvPolynomialSymplecticGroup + Real.log h + 40 * Real.log sc.T ≤ US ∧ Real.log FixMemMvPolynomialSymplecticGroup ≤ US ∧
       2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) ∧ zc ≤ Real.log elimInProof_9 ∧ envInProof ≤ Real.log Q ∧ zc ≤ Real.log Q₂ ∧
@@ -213,7 +213,7 @@ theorem maxElim_2 : ElimNeZeroCondition_8 := by
   have hC : C' * Real.log sc.T ≤ u := by
     have hcCImpl : C' ≤ ((max 16000 ⌈C'⌉₊ : ℕ) : ℝ) :=
       le_trans (Nat.le_ceil C') (by exact_mod_cast le_max_right _ _)
-    have differentiableOnEqExp : ((max 16000 ⌈C'⌉₊ : ℕ) : ℝ) * Real.log sc.T ≤ Real.log h := by
+    have argumentInProof_397 : ((max 16000 ⌈C'⌉₊ : ℕ) : ℝ) * Real.log sc.T ≤ Real.log h := by
       rw [← Real.log_pow]
       exact Real.log_le_log (by positivity) hR.env.maxBound
     have hL0Impl : 0 ≤ Real.log sc.T := by linarith
@@ -236,4 +236,4 @@ theorem maxElim_2 : ElimNeZeroCondition_8 := by
   exact ⟨fun x => Classical.choice ((hR.logInProof_10 (matrixInProof_93 (β := β) h η k₀ x)
     (matrixLog_5 hN _ (Nat.lt_succ_iff.mp x.2.isLt))).1 FixMemMvPolynomialSymplecticGroup h6Impl h8Impl)⟩
 
-end ArtinLSeries.CutOutInWeightImpl.EnvLogAbsTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvLogAbsTheory

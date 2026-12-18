@@ -74,7 +74,7 @@ theorem matrixInProof_2.aevalIdentity_5 (N : matrixInProof_2 c D) (c0 : 0 < c) (
         generalize c + derivLogDeriv D x z = B
         ring
     _ ≤ _ := by gcongr
-theorem subgroupEquivEval {t : ι → ℂ} {a : ℂ} {B : ℝ} (h : HasSum t a) (b : ∀ s : Finset ι, ∑ i ∈ s, ‖t i‖ ≤ B) : ‖a‖ ≤ B :=
+theorem norm_le_of_hasSum_of_sum_norm_le {t : ι → ℂ} {a : ℂ} {B : ℝ} (h : HasSum t a) (b : ∀ s : Finset ι, ∑ i ∈ s, ‖t i‖ ≤ B) : ‖a‖ ≤ B :=
   (h.norm_le_of_bounded (summable_of_sum_le (fun _ => norm_nonneg _) b).hasSum fun _ => le_rfl).trans
     (Real.tsum_le_of_sum_le (fun _ => norm_nonneg _) b)
 theorem powBoundInProof_562 {g : ℝ} (g0Impl : 0 ≤ g) (g1 : g ≤ 1) : g ^ k ≤ √(g ^ k) :=
@@ -82,7 +82,7 @@ theorem powBoundInProof_562 {g : ℝ} (g0Impl : 0 ≤ g) (g1 : g ≤ 1) : g ^ k 
 
 variable (cn : BasisAevalIdentityCondition) (normLeR : ModelClosedConditionCondition)
 include cn
-theorem arithmeticActionIdentity_37 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : derivLogDeriv D (arithmeticAction γ x) (arithmeticAction γ y) = derivLogDeriv D x y := by
+theorem arithmeticActionIdentity_37 (h : IsAut D.L D.y₀ γ) : derivLogDeriv D (arithmeticAction γ x) (arithmeticAction γ y) = derivLogDeriv D x y := by
   have a := ((cn D).2.2.1 γ h).1
   rw [subIdentity_110, subIdentity_110, arithmeticAction, arithmeticAction, ← mulVec_sub, AutomorphicForms.P.matrixIdentity_77 a, mulVec_mulVec, mul_assoc, nonsing_inv_mul_cancel_right _ _ a.1,
     ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, mulVec_mulVec, nonsing_inv_mul _ a.1, one_mulVec]

@@ -60,11 +60,11 @@ private theorem valuationEqOne_120 {e : Fin (S.r + 1) → S.E} (he : S.FamIsAlge
 
 private theorem valuationLeOneIffMulMem {e : Fin (S.r + 1) → S.E} (he : S.FamIsAlgebraicCondition O e) {t : S.E}
     (ht : O.valuation t = 1) : S.FamIsAlgebraicCondition O (t • e) := by
-  obtain ⟨he, o, ho, hMulEqZero_10⟩ := he
+  obtain ⟨he, o, ho, argumentInProof_414⟩ := he
   have hOMembership_3 : t ∈ O := (O.valuation_le_one_iff t).1 ht.le
   refine ⟨fun l => mul_mem hOMembership_3 (he l), o, ho, ?_⟩
   change O.valuation (t * e o) = 1
-  rw [map_mul, ht, hMulEqZero_10, one_mul]
+  rw [map_mul, ht, argumentInProof_414, one_mul]
 
 private theorem constInProof_3 {p : S.G.Point S.E} {x : Fin (S.r + 1) → S.E} (hx : p.SrcCompatAevalIffTgtData x) {t : S.E} (ht : t ≠ 0) :
     p.SrcCompatAevalIffTgtData (t • x) := by

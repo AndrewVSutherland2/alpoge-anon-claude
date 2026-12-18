@@ -5,7 +5,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 section
 variable {ι κ : Type} {s : ℕ}
@@ -20,9 +20,9 @@ def mvPolynomialInProof_76 {R : Type} [CommSemiring R] (w : ι → ℕ) (E : ℕ
   ∑ a ∈ U.support, monomial (Finsupp.mapDomain Sum.inl a + Finsupp.single (aevalIff_5 : ArithmeticCarrier ι Unit s) (E - Finsupp.weight w a))
     (U.coeff a)
 
-def relativeLogHeightImpl {R : Type} [CommRing R] (n k : ℕ) (τ : ι → ℝ) (E : κ → ℕ) (ρ : κ → MvPolynomial ι R) (u : ℕ → ι) :
+def homogenizedSystem {R : Type} [CommRing R] (n k : ℕ) (τ : ι → ℝ) (E : κ → ℕ) (ρ : κ → MvPolynomial ι R) (u : ℕ → ι) :
     ArithmeticCarrier_3 κ Unit s → MvPolynomial (ArithmeticCarrier ι Unit s) R
-  | Sum.inl i => mvPolynomialInProof_76 (zilberPinkHeightsIdentity n k τ) (E i) (ρ i)
+  | Sum.inl i => mvPolynomialInProof_76 (varWeight n k τ) (E i) (ρ i)
   | Sum.inr ((j, f), a) => (![X (Sum.inl (u j)) - X (inrInProof j f 0) * X (inrInProof j f 1),
       X (inrInProof j f 2) * X aevalIff_5 + X (inrInProof j f 3) * X (inrInProof j f 0) - 1] : Fin 2 → MvPolynomial (ArithmeticCarrier ι Unit s) R) a
 end
@@ -41,13 +41,13 @@ def inlInr_19 (n k q : ℕ) (J : ℝ) (z : ι → 𝓞 F) (u : ℕ → ι) (c : 
       (q : 𝓞 F) ^ (logMvPolynomial n k q J + eeInProof q (z (u j)) + 1) - c j * z (u j), c j] : Fin 4 → 𝓞 F) a
 
 def inlInr_20 (n k q : ℕ) (J : ℝ) (τ : ι → ℝ) (z : ι → 𝓞 F) (u : ℕ → ι) : ArithmeticCarrier ι Unit s → ℕ
-  | Sum.inl l => logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => logMvPolynomial n k q J * varWeight n k τ l
   | Sum.inr (Sum.inl _) => logMvPolynomial n k q J
-  | Sum.inr (Sum.inr ((j, _), a)) => (![eeInProof q (z (u j)), logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ (u j), eeInProof q (z (u j)) + 1,
+  | Sum.inr (Sum.inr ((j, _), a)) => (![eeInProof q (z (u j)), logMvPolynomial n k q J * varWeight n k τ (u j), eeInProof q (z (u j)) + 1,
       logMvPolynomial n k q J + 1] : Fin 4 → ℕ) a
 
 def supportSup_2 (n k : ℕ) (τ : ι → ℝ) (ρ : κ → MvPolynomial ι (𝓞 F)) (i : κ) : ℕ :=
-  (ρ i).support.sup fun a => Finsupp.weight (zilberPinkHeightsIdentity n k τ) a
+  (ρ i).support.sup fun a => Finsupp.weight (varWeight n k τ) a
 end Field
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization

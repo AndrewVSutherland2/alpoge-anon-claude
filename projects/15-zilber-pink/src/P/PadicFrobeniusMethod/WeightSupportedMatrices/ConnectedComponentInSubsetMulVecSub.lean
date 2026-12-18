@@ -25,7 +25,7 @@ theorem matrixMvPolynomial_5 : matrixInProof_9 s E 0 y ↔ y ∈ D.X ∧ (∃ S,
 theorem xEqY_83 (a : matrixInProof_9 s E Z x) (b : matrixInProof_9 s E Z y) : x = y := by
   obtain ⟨m, ⟨S, h⟩, u⟩ := matrixMvPolynomial_5.1 (matrixIff_9.2 a)
   obtain ⟨k, -, v⟩ := matrixMvPolynomial_5.1 (matrixIff_9.2 b)
-  have := congrArg (S *ᵥ ·) ((v.statement_eq_proof_type matrixIdentity_497.1 (h.cbImpl k) _).1 (v.intermediateFieldGt u))
+  have := congrArg (S *ᵥ ·) ((v.iff_of_sub_mem matrixIdentity_497.1 (h.cbImpl k) _).1 (v.intermediateFieldGt u))
   simp only [← (h.smulMulVecSubMulVecEq _ _).1, sub_sub_sub_cancel_left] at this
   rw [mulVec_sub S, h.starIdentity_2 m, h.starIdentity_2 k, show comapIdentity x - comapIdentity y = comapIdentity (x - y) from funext fun _ => (ofReal_sub _ _).symm] at this
   exact sub_eq_zero.1 (valueEqZero_298 (mvPolynomialInProof_6.wt (comapIdentity_5 (connectedComponentIn_subset _ _ k)) this))
@@ -35,7 +35,7 @@ theorem matrixInProof_249 (p : matrixInProof_9 s E 0 y) (a : Lie.IsUnitCondition
   have k := (mvPolynomialIff_10 a.2 e).1 f
   refine matrixMvPolynomial_5.2 ⟨m, ⟨_, h.subgroupEquiv_2 a.2 e⟩, ?_⟩
   simpa only [mulVec_sub, sub_add_sub_cancel, mulVec_mulVec] using
-    k.add ((k.statement_eq_proof_type matrixIdentity_497.1 (MvPolynomialIsHomogeneousCondition.cbImpl a.2 e matrixIdentity_497.1) _).2 (MvPolynomialIsHomogeneousCondition.up a.2 e u))
+    k.add ((k.iff_of_sub_mem matrixIdentity_497.1 (MvPolynomialIsHomogeneousCondition.cbImpl a.2 e matrixIdentity_497.1) _).2 (MvPolynomialIsHomogeneousCondition.up a.2 e u))
 theorem lieEqMul (p : matrixInProof_9 s E 0 y) (p' : matrixInProof_9 s E' 0 y) : ∃ q, Lie.IsUnitCondition s.H.L q ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q ∧ E' = q * E := by
   obtain ⟨m, ⟨S, h⟩, u⟩ := matrixMvPolynomial_5.1 p
   obtain ⟨-, ⟨S', h'⟩, u'⟩ := matrixMvPolynomial_5.1 p'
@@ -46,8 +46,8 @@ theorem lieEqMul (p : matrixInProof_9 s E 0 y) (p' : matrixInProof_9 s E' 0 y) :
   have w := a.up e u
   rw [mulVec_sub, ← mulVec_mulVec (E *ᵥ _), k] at w
   exact ⟨_, ⟨IsUnit.of_mul_eq_one _ e, a⟩, (mvPolynomialIff_10 a e).2 (by
-    simpa only [sub_sub_sub_cancel_right] using u'.intermediateFieldGt ((u'.statement_eq_proof_type matrixIdentity_497.1 (h'.cbImpl m) _).2
-      ((w.statement_eq_proof_type (a.cbImpl e matrixIdentity_497.1) (h'.cbImpl m) _).1 w))), ext_iff_mulVec.2 fun v =>
+    simpa only [sub_sub_sub_cancel_right] using u'.intermediateFieldGt ((u'.iff_of_sub_mem matrixIdentity_497.1 (h'.cbImpl m) _).2
+      ((w.iff_of_sub_mem (a.cbImpl e matrixIdentity_497.1) (h'.cbImpl m) _).1 w))), ext_iff_mulVec.2 fun v =>
         (k v).symm.trans ((mulVec_mulVec _ _ _).trans (mulVec_mulVec _ _ _))⟩
 theorem matrixSingle_2 {d α} (h : DenEqvCondition D D d α) : MvPolynomialIsHomogeneousCondition D.L (idealEqFinrank α) ∧ ∀ y, comapIdentity (algebraicIndependentEqZero α y) = idealEqFinrank α *ᵥ comapIdentity y := by
   rw [← show (matrixInProof_4 α).map ofReal = idealEqFinrank α from Matrix.ext fun i j => ofReal_ratCast _]
@@ -139,7 +139,7 @@ theorem vIdentity_3 (p : matrixInProof_9 s E 0 y) : ∃ g : MatrixMvPolynomialCo
   have e1 := h.liftIdentity_2.trans ((congrArg _ e).trans liftEqOne)
   have e2 := mul_eq_one_comm.1 e1
   have g := h.liftInProof_20 a
-  refine ⟨fun v => ⟨by rw [mulVec_mulVec, e1, one_mulVec], by rw [mulVec_mulVec, e2, one_mulVec], (mvPolynomialInProof_6.statement_eq_proof_type
+  refine ⟨fun v => ⟨by rw [mulVec_mulVec, e1, one_mulVec], by rw [mulVec_mulVec, e2, one_mulVec], (mvPolynomialInProof_6.iff_of_sub_mem
     (comapIdentity_5 (connectedComponentIn_subset _ _ k.1)) (g.cbImpl e1 (comapIdentity_5 (connectedComponentIn_subset _ _ m))) b v).trans
       ⟨fun c => ?_, fun c => ?_⟩⟩, b⟩
   · have := (g.fderivIdentity e1).up e2 c

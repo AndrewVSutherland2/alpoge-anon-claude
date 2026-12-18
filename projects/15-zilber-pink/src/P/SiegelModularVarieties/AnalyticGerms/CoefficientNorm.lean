@@ -92,8 +92,8 @@ def rangeInclusion (l : ℕ) : submoduleInProof_4 (EncArrTopEncData g) :=
 def eeImpl (k : ℕ) : submoduleInProof_4 (EncArrTopEncData g) := ∏ l ∈ range k, rangeInclusion l
 def ddImpl (k : Fin g) : submoduleInProof_4 (EncArrTopEncData g) := fun t => (eeImpl (k + 1) t)⁻¹
 def pointSubmodule_2 (i j : Fin g) : submoduleInProof_4 (EncArrTopEncData g) := fun t => iioInProof (fun a b => isUnitIffEval a b t) (fun k => ddImpl k t) i j
-def coefficientNormImpl (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => (1 + t l * t l)⁻¹) ++ []
-def TendstoFilterCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => arctan (t l)) ++ coefficientNormImpl g
+def arctanDerivs (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => (1 + t l * t l)⁻¹) ++ []
+def TendstoFilterCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => arctan (t l)) ++ arctanDerivs g
 def SubmoduleFinrankCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := univ.toList.map ddImpl ++ TendstoFilterCondition g
 def ModelSequenceOfBlowupsCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun (p : ConstVarSaturationData g) t => exp (-(2 * π) * pointSubmodule_2 p.1.1 p.1.2 t)) ++ SubmoduleFinrankCondition g
 
@@ -166,7 +166,7 @@ theorem addMemContDiff (g : ℕ) : MvPolynomialReflMoveIntegerCases (g + 14) (Mo
   have c1 := addMemContDiff_2 (L := []) (α := 0) (D := 2) (u := fun l (t : EncArrTopEncData g → ℝ) => 1 + t l * t l) (h := fun s => s⁻¹)
     ⟨trivial, by simp⟩ (fun l => add_mem (supportedMembership 1) (A.mulMemIteratedPreimage (co _ l) (co _ l)))
     (fun l t => hasDerivAtGtContDiffAt (by nlinarith [mul_self_nonneg (t l)])) (fun _ => mulMemPow_4) univ.toList
-  have c2 := addMemContDiff_2 (L := coefficientNormImpl g) (q := fun l t => (1 + t l * t l)⁻¹) (h := arctan) c1 (co _)
+  have c2 := addMemContDiff_2 (L := arctanDerivs g) (q := fun l t => (1 + t l * t l)⁻¹) (h := arctan) c1 (co _)
     (fun l t => ⟨sq (t l) ▸ hasDerivAt_arctan' _, contDiff_arctan.contDiffAt⟩)
     (fun l => up one_le_two (w1Impl (List.mem_cons_of_mem _ (univMembership_5 (fun l (t : EncArrTopEncData g → ℝ) => (1 + t l * t l)⁻¹) l))))
     univ.toList
@@ -181,7 +181,7 @@ theorem cardLeMul_5 (g : ℕ) : Fintype.card (ConstVarSaturationData g) ≤ g * 
 
 theorem addBound_262 (g : ℕ) : (ModelSequenceOfBlowupsCondition g).length ≤ 5 * (g * g) + g := by
   have := cardLeMul_5 g
-  simp only [ModelSequenceOfBlowupsCondition, SubmoduleFinrankCondition, TendstoFilterCondition, coefficientNormImpl, List.length_append, List.length_map, length_toList, card_univ, Fintype.card_sum,
+  simp only [ModelSequenceOfBlowupsCondition, SubmoduleFinrankCondition, TendstoFilterCondition, arctanDerivs, List.length_append, List.length_map, length_toList, card_univ, Fintype.card_sum,
     Fintype.card_fin, List.length_nil]
   omega
 
@@ -217,7 +217,7 @@ theorem pointSubmoduleIdentity_2 {ν Y : Fin g → Fin g → ℝ} {d : Fin g →
     have := abs_le.1 (h i i le_rfl)
     rw [n1] at this
     constructor <;> linarith [this.1, this.2]
-  have finsuppStrictBound : ∀ i, 0 < valuationLtOne_5 Y i i := fun i => by linarith [(w i).1, hη i, d0 i]
+  have argumentInProof_399 : ∀ i, 0 < valuationLtOne_5 Y i i := fun i => by linarith [(w i).1, hη i, d0 i]
   let D : ℕ → ℝ := fun k => k.casesOn 1 fun k => if h : k < g then valuationLtOne_5 Y ⟨k, h⟩ ⟨k, h⟩ else 1
   have D1 : ∀ i : Fin g, D (i + 1) = valuationLtOne_5 Y i i := fun i => dif_pos i.2
   have D2 : ∀ i : Fin g, 0 < D i ∧ D i < 4 * valuationLtOne_5 Y i i := by
@@ -225,12 +225,12 @@ theorem pointSubmoduleIdentity_2 {ν Y : Fin g → Fin g → ℝ} {d : Fin g →
     · exact ⟨one_pos, show (1 : ℝ) < _ by linarith [(w ⟨0, hk⟩).1, hη ⟨0, hk⟩, d2 ⟨0, hk⟩ rfl]⟩
     · have hk' := Nat.lt_of_succ_lt hk
       rw [show D (⟨k + 1, hk⟩ : Fin g) = _ from D1 ⟨k, hk'⟩]
-      exact ⟨finsuppStrictBound _, by linarith [(w ⟨k, hk'⟩).2, (w ⟨k + 1, hk⟩).1, hη ⟨k + 1, hk⟩, d1 ⟨k, hk'⟩ ⟨k + 1, hk⟩ rfl, d0 ⟨k + 1, hk⟩]⟩
+      exact ⟨argumentInProof_399 _, by linarith [(w ⟨k, hk'⟩).2, (w ⟨k + 1, hk⟩).1, hη ⟨k + 1, hk⟩, d1 ⟨k, hk'⟩ ⟨k + 1, hk⟩ rfl, d0 ⟨k + 1, hk⟩]⟩
   let t : EncArrTopEncData g → ℝ := fun l => tan (π / 2 * l.elim X fun p =>
     if p.1.1 = p.1.2 then D p.1.1 / valuationLtOne_5 Y p.1.1 p.1.1 / 2 - 1 else valuationLtOne_5 Y p.1.1 p.1.2 / valuationLtOne_5 Y p.1.1 p.1.1)
   have r : ∀ i : Fin g, rangeInclusion i t = D i / valuationLtOne_5 Y i i := fun i => by
-    have a := div_pos (D2 i).1 (finsuppStrictBound i)
-    have b := (div_lt_iff₀ (finsuppStrictBound i)).2 (D2 i).2
+    have a := div_pos (D2 i).1 (argumentInProof_399 i)
+    have b := (div_lt_iff₀ (argumentInProof_399 i)).2 (D2 i).2
     rw [rangeInclusion, dif_pos i.2]
     simp only [t, Sum.elim_inr, if_true, Fin.eta]
     rw [tanEqU (abs_lt.2 ⟨by linarith, by linarith⟩)]
@@ -243,19 +243,19 @@ theorem pointSubmoduleIdentity_2 {ν Y : Fin g → Fin g → ℝ} {d : Fin g →
   have e1 : ∀ i, ddImpl i t = valuationLtOne_5 Y i i := fun i => by rw [ddImpl, e _ i.2, inv_inv, D1]
   have e2 : ∀ i j, i ≤ j → isUnitIffEval i j t = valuationLtOne_5 Y i j / valuationLtOne_5 Y i i := fun i j hij => by
     rcases hij.eq_or_lt with rfl | l
-    · rw [div_self (finsuppStrictBound i).ne']; exact (aevalIdentity t).one i
+    · rw [div_self (argumentInProof_399 i).ne']; exact (aevalIdentity t).one i
     · rw [isUnitIffEval, dif_pos l]
       simp only [t, Sum.elim_inr, if_neg l.ne]
       refine tanEqU ?_
       have a := abs_sub_abs_le_abs_sub (valuationLtOne_5 Y i j) (d i * ν i j)
       rw [abs_mul, abs_of_pos (d0 i)] at a
-      rw [abs_div, abs_of_pos (finsuppStrictBound i), div_lt_one (finsuppStrictBound i)]
+      rw [abs_div, abs_of_pos (argumentInProof_399 i), div_lt_one (argumentInProof_399 i)]
       linarith [h i j hij, (w i).1, hη i, d0 i, mul_le_mul_of_nonneg_left (n2Impl i j l) (d0 i).le]
   refine ⟨t, fun p => tanEqU (hX p), e1, fun i j hij => ?_⟩
-  rw [pointSubmodule_2, iioIdentity_4 (aevalIdentity t), e1, e2 i j hij, mul_div_cancel₀ _ (finsuppStrictBound i).ne', logIdentity_16, sub_add_eq_add_sub, sub_eq_iff_eq_add, add_right_inj]
+  rw [pointSubmodule_2, iioIdentity_4 (aevalIdentity t), e1, e2 i j hij, mul_div_cancel₀ _ (argumentInProof_399 i).ne', logIdentity_16, sub_add_eq_add_sub, sub_eq_iff_eq_add, add_right_inj]
   refine sum_congr rfl fun k hk => ?_
   have hk := (mem_Iio.1 hk).le
-  rw [e1, e2 k i hk, e2 k j (hk.trans hij), mul_div_cancel₀ _ (finsuppStrictBound k).ne', mul_div_assoc]
+  rw [e1, e2 k i hk, e2 k j (hk.trans hij), mul_div_cancel₀ _ (argumentInProof_399 k).ne', mul_div_assoc]
 
 theorem fderivPointSubmodule {t ξ : EncArrTopEncData g → ℝ} {Λ : ℝ} (h1 : ∀ i j, |fderiv ℝ (isUnitIffEval i j) t ξ| ≤ Λ)
     (h2 : ∀ k : Fin g, |fderiv ℝ (eeImpl (k + 1)) t ξ| ≤ Λ) (i j : Fin g) :

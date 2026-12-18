@@ -11,9 +11,9 @@ open NumberField IsDedekindDomain Real Module Polynomial AbcStatement
 
 theorem hcountNeZero : SeparableAevalNcardCondition := by
   intro f hf hcountImpl
-  have rEqZero : f ≠ 0 := hf.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
   set g : ℂ[X] := f.map (algebraMap ℚ ℂ) with hg
-  have hg0 : g ≠ 0 := (Polynomial.map_ne_zero_iff (algebraMap ℚ ℂ).injective).mpr rEqZero
+  have hg0 : g ≠ 0 := (Polynomial.map_ne_zero_iff (algebraMap ℚ ℂ).injective).mpr argumentInProof_438
   have oneLeExpExp : ∀ z : ℂ, z ∈ g.roots ↔ aeval z f = 0 := fun z => by
     rw [mem_roots hg0, IsRoot.def, hg, eval_map_algebraMap]
   have hfin : {z : ℂ | aeval z f = 0 ∧ ∀ q : ℚ, (q : ℂ) ≠ z}.Finite :=
@@ -26,7 +26,7 @@ theorem hcountNeZero : SeparableAevalNcardCondition := by
     push Not at h
     have hmem : z ∈ {z : ℂ | aeval z f = 0 ∧ ∀ q : ℚ, (q : ℂ) ≠ z} := by
       refine ⟨(oneLeExpExp z).mp hz, fun q hq => h q ?_ (by simpa using hq)⟩
-      rw [mem_roots rEqZero, IsRoot.def]
+      rw [mem_roots argumentInProof_438, IsRoot.def]
       apply (algebraMap ℚ ℂ).injective
       rw [← aeval_algebraMap_apply_eq_algebraMap_eval, map_zero, (by simpa using hq : algebraMap ℚ ℂ q = z)]
       exact (oneLeExpExp z).mp hz
@@ -43,7 +43,7 @@ theorem hcountNeZero : SeparableAevalNcardCondition := by
       _ = Multiset.card g.roots := (IsAlgClosed.card_roots_eq_natDegree).symm
       _ ≤ Multiset.card (f.roots.map (algebraMap ℚ ℂ)) := Multiset.card_le_card hle
       _ = Multiset.card f.roots := Multiset.card_map _ _
-  refine ⟨f.leadingCoeff, f.roots.toFinset, leadingCoeff_ne_zero.mpr rEqZero, ?_⟩
+  refine ⟨f.leadingCoeff, f.roots.toFinset, leadingCoeff_ne_zero.mpr argumentInProof_438, ?_⟩
   rw [Finset.prod_eq_multiset_prod, Multiset.toFinset_val, (nodup_roots hf).dedup]
   exact (C_leadingCoeff_mul_prod_multiset_X_sub_C hcard).symm
 

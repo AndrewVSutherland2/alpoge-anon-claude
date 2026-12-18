@@ -175,7 +175,7 @@ theorem differentiableAtEqToP {n m : ℕ} {D₀ D : Fin n → Derivation k L L} 
   exact mul_le_mul' (O.valuation_le_one a) le_rfl
 
 open UniformBounds UniformBoundedness.ReductionModP.J IntermediateField in
-theorem existsMvPolynomialIdeal (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) : UniformPoints.SubmoduleFilterCondition := by
+theorem existsMvPolynomialIdeal (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) : UniformPoints.SubmoduleFilterCondition := by
   obtain ⟨c₁, h₁, rel⟩ := rel
   obtain ⟨c₂, h₂, uniformPoints_12⟩ := uniformPoints_12
   refine ⟨_, aevalIdentity_5 h₁ h₂, fun σ => ⟨by have := valuationStrictBound_2 (B := σ + 2 + c₁ σ + c₂ (σ + c₁ σ)) le_rfl; omega, ?_⟩⟩

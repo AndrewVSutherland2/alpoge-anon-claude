@@ -29,7 +29,7 @@ private theorem detEqOne_13 (μ : Type) [Fintype μ] [DecidableEq μ] : (matrixI
         Matrix.of_apply]
   rw [h, Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, Matrix.det_one, mul_one]
 
-theorem localResolutionDataMatrix_5 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) (hYIdentity_2 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataMatrix_5 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) (hYIdentity_2 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
       ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m : ℕ) (f f' : MvPolynomialSubringCondition L) (q : ι → ℕ) [∀ i, NeZero (q i)]
         (X : ∀ i, MixedSampleSpace → expIdentity E.w.D (q i)), (Fintype.card ι : ℝ) ≤ E.Z ^ κ → 1 ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n →
         (∀ τ j, f τ j ≤ m) → (∀ τ j, f' τ j ≤ m) → E.LogCondition_4 f f' →

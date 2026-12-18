@@ -67,7 +67,7 @@ private lemma powBoundInProof_609 {δ : ℝ} (hδ : 0 < δ) {t r : ℕ} (ht : 1 
       mul_inv_cancel_left₀ hδ.ne' δ⁻¹]
   nlinarith [mul_le_mul_of_nonneg_left (h2.trans h4) h0.le]
 
-private lemma dsimpInProof_2 {𝓦 : ZeroRelativeInequalityAtSubmodule} {z : ℕ} (β : Bd z Λ) :
+private lemma dsimpInProof_2 {𝓦 : TensorClass} {z : ℕ} (β : Bd z Λ) :
     subsemiringMvPolynomial (𝓦 := 𝓦) (3 * β.1) (fun _ : Unit => id) (fun _ => β.valuationInProof_2) fun x =>
       adjoinEqTop (∀ j : Fin z, j < β.1 → x β.2.1.1 (β.2.2 false j) = x β.2.1.2 (β.2.2 true j)) := by
   dsimp only [Bd.valuationInProof_2]
@@ -102,7 +102,7 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
     Nat.succ_le_succ ((Nat.div_le_self ..).trans (sum_le_card_nsmul _ _ _ fun b _ => by
       have := hK q b o ω; unfold Bd.valuationInProof_2; split_ifs <;> omega))
   have := mvPolynomialInProof_2.rw (SubmoduleParSubalgebraMatrixBindData := fun _ _ => 1) (en := fun _ : Fin (∑ q, r q) => id) (N' := 3 * submoduleInProof_38) wittVector_6 hvImpl
-    (fun q o => MonoCondition.productSubmodules (ν := (ν q · o)) (hν q · o))
+    (fun q o => MonoCondition.pi (ν := (ν q · o)) (hν q · o))
     (fun q n x => ∏ b, adjoinEqTop (∀ j : Fin 𝒜.z, j < (n b).1 → x (n b).2.1.1 ((n b).2.2 false j) =
       x (n b).2.1.2 ((n b).2.2 true j))) (fun q n p => if p < r q then (∑ b, (n b).valuationInProof_2) / r q + 1 else 0)
     (fun q n => ∑ b, 3 * (n b).1) (fun q o ω => ⟨fun p => ?_, ?_, subsemiringMvPolynomial.split (subsemiringMvPolynomial.inlMemInr
@@ -111,7 +111,7 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
       (h.congr fun ω a => by simp [prodIdentity])
   · refine ⟨R, _, _, _, fun k b j => .inr ((k.1, b), .inl (k.2.castLE (hle _), j)),
       fun k o ω => (∑ b, (ν k.1 b o ω).valuationInProof_2) / r k.1 + 1, lab, V, le_rfl, hV,
-      (this.mono (by omega) (by simp; omega)).congr fun ω a => ?_, fun k o => ((MonoCondition.productSubmodules (hν k.1 · o)).map
+      (this.mono (by omega) (by simp; omega)).congr fun ω a => ?_, fun k o => ((MonoCondition.pi (hν k.1 · o)).map
       fun n => (∑ b, (n b).valuationInProof_2) / r k.1 + 1).mono (by omega), fun k o ω => (ht k.1 o ω).trans (by omega),
       fun ω hω => ?_⟩
     ·

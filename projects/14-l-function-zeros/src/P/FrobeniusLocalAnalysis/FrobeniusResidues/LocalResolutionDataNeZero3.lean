@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataStar
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FrameIdentity
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ZMODLtPow
-public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrobeniusResidues.OtherIndices
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ExpIdentityBound2
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixLePow
@@ -24,7 +24,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-theorem localResolutionDataNeZero_7 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataNeZero_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ) (x y : ι)
       (i j Q : ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z))
       (τ τ' : L ≃ₐ[ℚ] L) (j₁ j₂ : ℕ),
@@ -37,7 +37,7 @@ theorem localResolutionDataNeZero_7 (hH : QuantitativeImpl.NeZeroMeasurableCondi
       F' (j + 1) = Function.update (F' j) τ' (Function.update (F' j τ') j₂ (F' j τ' j₂ + 1)) →
       RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ)) =
         RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ')) →
-    |radius (E.S.polynomialIdentity (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) ^ 2 - radius (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F' (t z).2)) q X)) ^ 2| ≤ (E.Z ^ k)⁻¹ := by
+    |radius (E.S.polynomialIdentity (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) ^ 2 - radius (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F' (t z).2)) q X)) ^ 2| ≤ (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨subalgebraMatrixOfReal, hMulLeJ⟩ := ArtinLSeries.LocalResolutionData.OfPredFalseMeasureRealEmptyTheory.MeasurableSetNNRealTheory.powBoundInProof_97 (L := L) (κ + k + 1)
   refine ⟨subalgebraMatrixOfReal + 2, ?_⟩
@@ -47,14 +47,14 @@ theorem localResolutionDataNeZero_7 (hH : QuantitativeImpl.NeZeroMeasurableCondi
   have hEBound := hMulLeJ E (hE.mono (by omega))
   have hchain : ∀ l, l ≤ r₂ → E.MvPolynomialReflMoveIntegerCases m l (F' l) := fun l hl =>
     ⟨F', ⟨hch'.1, fun i' hi' => hch'.2.1 i' (by omega), fun i' hi' => hch'.2.2 i' (by omega)⟩, rfl⟩
-  have hValueEqZero_22 : ∀ z, IsUniformLocal (X z) := fun z => ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := X)).1 hX).1 z
+  have argumentInProof_423 : ∀ z, IsUniformLocal (X z) := fun z => ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := X)).1 hX).1 z
   have key : ∀ b : ι → MeasurableBddAboveCarrier L, (∀ z, MeasurableBddAboveCarrier.subringInProof_3 E.g m (b z)) →
       |radius (E.S.polynomialIdentity (E.spanUniv b q X)) ^ 2 - ∑ z, ArtinLSeries.rangeIoi_5 m (b z) (b z)| ≤
         (Fintype.card ι : ℝ) * (E.sc.e * E.sc.T ^ 2) := by
     intro b hb
     have hT : ∀ z, ArtinLSeries.lamInProof E.w E.sc E.matrixInProof_11 E.B m (b z) := fun z => ⟨hm1, hmn, E.g, E.logBound, E.hMulLeB, hb z⟩
-    have hN : ∀ z, IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.topInProof_2 _ (hT z) (hadm z) (hValueEqZero_22 z)
-    have hstalk : ∀ z, IsFixedByStabilizer (X z) (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.fix _ (hT z) (hadm z) (hValueEqZero_22 z)
+    have hN : ∀ z, IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.topInProof_2 _ (hT z) (hadm z) (argumentInProof_423 z)
+    have hstalk : ∀ z, IsFixedByStabilizer (X z) (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.fix _ (hT z) (hadm z) (argumentInProof_423 z)
     have h1 : radius (E.S.polynomialIdentity (E.spanUniv b q X)) ^ 2 =
         ∑ z, conePairing (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := by
       rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S, ← RadialMetricAction.matrixEqPow]
@@ -63,19 +63,19 @@ theorem localResolutionDataNeZero_7 (hH : QuantitativeImpl.NeZeroMeasurableCondi
     rw [h1, ← Finset.sum_sub_distrib]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     refine (Finset.sum_le_sum fun z _ =>
-      ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ (by omega) hc2Impl (hT z) (hT z) (hadm z) (hValueEqZero_22 z)).trans ?_
+      ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ (by omega) hc2Impl (hT z) (hT z) (hadm z) (argumentInProof_423 z)).trans ?_
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have hon : ∀ z, MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.idealInclusion (F' (t z).2)) := fun z =>
     ArtinLSeries.NeCommMeasurableSetBiUnionTheory.subringIdealInclusion_2 E (hchain _ (hle z).2)
-  have hswap : artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y =
+  have hswap : swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y =
       fun z => E.idealInclusion (F' (t (Equiv.swap x y z)).2) := by
     funext z
-    simp only [artinLSeriesLocalResolutionData_5, Equiv.swap_apply_def]
+    simp only [swapEntries, Equiv.swap_apply_def]
     split_ifs <;> rfl
   have hA := key _ hon
-  have hB := key (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) (by rw [hswap]; exact fun z => hon _)
-  have hsum : ∑ z, ArtinLSeries.rangeIoi_5 m (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y z)
-      (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y z) =
+  have hB := key (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) (by rw [hswap]; exact fun z => hon _)
+  have hsum : ∑ z, ArtinLSeries.rangeIoi_5 m (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y z)
+      (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y z) =
       ∑ z, ArtinLSeries.rangeIoi_5 m (E.idealInclusion (F' (t z).2)) (E.idealInclusion (F' (t z).2)) := by
     rw [hswap]
     exact Equiv.sum_comp (Equiv.swap x y) (fun z => ArtinLSeries.rangeIoi_5 m (E.idealInclusion (F' (t z).2)) (E.idealInclusion (F' (t z).2)))

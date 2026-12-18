@@ -101,8 +101,8 @@ theorem valueNonneg_391 {k' : ℕ} {A : ArithmeticGaussianGeometry} (D' : Binary
 theorem errNonneg : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovDegree A) (k : ℕ) (F : NodeInterpolation.NodeInjInjectiveNodeData A k) (a H k' : ℕ)
     (D' : BinaryForms.Data A.M k') (b : ℕ) (err totalDegreeEqElim : ℝ),
     1 ≤ a → 1 ≤ H → (∀ v, |F.node v| ≤ H) → (∀ w v, F.u a w v ≠ 0) → 2 ≤ k' → 1 ≤ b → b ∣ 2 * F.intermediateFieldFrame →
-    (∀ v, D'.subalgebraMvPolynomial (onePointMatrix (F.E.g v))) → 0 ≤ totalDegreeEqElim → 0 ≤ err →
-    (∀ v, dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (onePointMatrix (F.E.g v))) ≤ totalDegreeEqElim) →
+    (∀ v, D'.subalgebraMvPolynomial (firstRowKernelVector (F.E.g v))) → 0 ≤ totalDegreeEqElim → 0 ≤ err →
+    (∀ v, dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (firstRowKernelVector (F.E.g v))) ≤ totalDegreeEqElim) →
     (∀ (ℓ : Nat.Primes) (q : ℕ), ∑ v : ZMod ℓ, ZeroFreeHalfPlane.ValuationLamCondition ℓ D'.saturatedFiltration v q ≤ err) →
     ∃ w : Fin k, d.D (F.E.ringHomBound (atTopElim (F.mvPolynomialEqAeval a w))) ≤
       ∑ v, d.D (F.E.z v) + Real.log a * F.endInProof +
@@ -129,10 +129,10 @@ theorem errNonneg : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arake
   have hS := sumLeLog_19 F H hH elimNode
   have hb0Impl : (0 : ℝ) ≤ b := Nat.cast_nonneg b
   have hA : 6 * ((2 * F.intermediateFieldFrame : ℕ) : ℝ) * ∑ v, F.submoduleRatFunc v *
-      (2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (onePointMatrix (F.E.g v))) + b) ≤
+      (2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (firstRowKernelVector (F.E.g v))) + b) ≤
       12 * F.intermediateFieldFrame * k ^ 2 * Real.log (2 * H) * (2 * totalDegreeEqElim + b) := by
     have h1 : ∑ v, F.submoduleRatFunc v *
-        (2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (onePointMatrix (F.E.g v))) + b) ≤
+        (2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (firstRowKernelVector (F.E.g v))) + b) ≤
         (∑ v, F.submoduleRatFunc v) * (2 * totalDegreeEqElim + b) := by
       rw [Finset.sum_mul]
       exact Finset.sum_le_sum fun v _ =>

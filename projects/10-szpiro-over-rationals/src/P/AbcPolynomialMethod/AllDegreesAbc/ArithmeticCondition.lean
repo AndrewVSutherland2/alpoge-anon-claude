@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition2
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -41,7 +41,7 @@ def PrimeRestrictSupportCondition : Prop := ∀ (ι φ : Type) [Fintype ι] [Fin
   (K : Type) [Field K] (P : idealMvPowerSeries K (fun _ : ι => n)),
   aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ restrictSupport K {a | a (tendstoAtTop n hn) = 0} ∧
   aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ submoduleDep p _ K algebraicIndependent_2 0 ∧
-  (∀ d e : ℝ, P ∈ submoduleDep p _ K 1 d → P ∈ submoduleDep p _ K (fun l => (zilberPinkHeightsIdentity n k τ l : ℝ)) e →
+  (∀ d e : ℝ, P ∈ submoduleDep p _ K 1 d → P ∈ submoduleDep p _ K (fun l => (varWeight n k τ l : ℝ)) e →
     aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ submoduleDep p _ K (inlInr_3 n k τ) (e + (n - 1) * d) ∧
     aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ submoduleDep p _ K 1 (n * d)) ∧
   ∀ U : MvPolynomial ι ℤ, aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ (grpOver p _ K (MvPolynomial.map (Int.castRingHom K) U)) =
@@ -50,14 +50,14 @@ def PrimeRestrictSupportCondition : Prop := ∀ (ι φ : Type) [Fintype ι] [Fin
 def MvPolynomialPrimeCondition_6 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (hn : 0 < n) (τ : ι → ℝ)
   (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime] (i : κ), ∀ j < n,
   (WittVector.map (aevalIdentityInl_3 (s := s) (φ := φ) p (ResidueGeometry.PrimeFieldClosure p) n k τ).toRingHom (subfieldInProof_49 p n ρ i)).coeff j =
-    (wittVector_5 p (ResidueGeometry.PrimeFieldClosure p) n (supportSup (zilberPinkHeightsIdentity n k τ) (ρ i)) *
-      aeval (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) n) (hom (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (ρ i)) (ρ i))).coeff j ∧
+    (wittVector_5 p (ResidueGeometry.PrimeFieldClosure p) n (supportSup (varWeight n k τ) (ρ i)) *
+      aeval (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) n) (hom (s := s) (varWeight n k τ) (supportSup (varWeight n k τ) (ρ i)) (ρ i))).coeff j ∧
   pNeTotalDegree (ResidueGeometry.PrimeFieldClosure p) n hn ((subfieldInProof_16 (s := s) p n k τ ρ u (Sum.inl i)).coeff j) =
-    (aeval (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) n) (hom (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (ρ i)) (ρ i))).coeff j
+    (aeval (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) n) (hom (s := s) (varWeight n k τ) (supportSup (varWeight n k τ) (ρ i)) (ρ i))).coeff j
 
 def MvPolynomialPrimeCondition_8 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (τ : ι → ℝ)
   (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime] (i : κ), ∀ j < n,
-  (subfieldInProof_16 (s := s) p n k τ ρ u (Sum.inl i)).coeff j ∈ submoduleInProof_111 p (ResidueGeometry.PrimeFieldClosure p) n k τ (supportSup (zilberPinkHeightsIdentity n k τ) (ρ i) * p ^ j)
+  (subfieldInProof_16 (s := s) p n k τ ρ u (Sum.inl i)).coeff j ∈ submoduleInProof_111 p (ResidueGeometry.PrimeFieldClosure p) n k τ (supportSup (varWeight n k τ) (ρ i) * p ^ j)
 
 def MvPolynomialPrimeCondition_11 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (hn : 0 < n), n ≤ k →
   ∀ (τ : ι → ℝ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime],
@@ -100,17 +100,17 @@ def MvPolynomialPrimeCondition_5 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [F
       grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_53 n k τ ρ u i)) ∧
     ((subfieldInProof_16 (s := s) p n k τ ρ u i).coeff 0) ^ p ^ (n - 1) ∈ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (subfieldInProof_16 (s := s) p n k τ ρ u)
 
-def LangCondition_2 : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → MvPolynomialPrimeCondition_5 → NumberFieldGermCondition
+def WittSubstDegreeBound : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → MvPolynomialPrimeCondition_5 → NumberFieldGermCondition
 
 def CardMvPolynomialCondition_19 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
   Fintype.card φ ≤ k → 0 < n → n ≤ k →
-  ∀ (AevalIdentitySubmoduleSystem : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ →
-  (∀ l, 0 ≤ τ l ∧ (zilberPinkHeightsIdentity n k τ l : ℝ) ≤ mvPolynomialSupport n k * τ l + 1 ∧ zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2) ∧
+  ∀ (argumentInProof_169 : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
+    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ →
+  (∀ l, 0 ≤ τ l ∧ (varWeight n k τ l : ℝ) ≤ mvPolynomialSupport n k * τ l + 1 ∧ varWeight n k τ l ≤ (n + 1) * k ^ 2) ∧
   (∀ i < s, 0 ≤ γ i ∧ γ i ≤ (k : ℝ) ^ 2 / 4 ∧ (mvPolynomialSupport n k : ℝ) * γ i + n * k ≤ arithmeticInProof_15 n k γ i ∧
     n * k + arithmeticInProof_15 n k γ i ≤ arithmeticInProof_29 n k ∧ subgroupInProof_14 n k * arithmeticInProof_15 n k γ i ≤ inrAevalIff_2 k γ i) ∧
   4 * arithmeticInProof_29 n k + 2 * k ≤ traceEqMul k
 
 def ArithmeticCondition_330 : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → MvPolynomialPrimeCondition_11 → NumberFieldGermCondition → MvPolynomialPrimeCondition_4 → MvPolynomialPrimeCondition_5 → CardMvPolynomialCondition_19 → CardMvPolynomialCondition_10
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.fEqFinrank
 open Matrix PureShimura PureShimura.L Complex
-open OptimalSubvarieties (submoduleInProof_88 isGaloisLeFinrank Closed Subvariety chains dim defect ZilberPinkHolds)
+open OptimalSubvarieties (submoduleInProof_88 hull Closed Subvariety chains dim defect ZilberPinkHolds)
 
 section
 variable {A : Type} {X : Set A} {𝓕 : Set (A → ℂ)} {subMembershipSubalgebra : Set A → Prop} {R : A → A → Prop} {N : ℕ} {V W W' : Set A}
@@ -84,18 +84,18 @@ theorem castHomIdentity_2 (φ : ℂ →ₗ[ℚ] ℚ) (A : Matrix (Fin n) (Fin n)
   funext fun i => by simp [mulVec, dotProduct, ← Rat.smul_def]
 section
 variable {K : Type} [Field K] [CharZero K] {s v : Fin n → K}
-theorem algebraMapIdentity_14 (x : Fin n → ℚ) : ad D.L K (ofRealIdentity_3 K x) = (ad D.L ℚ x).map Rat.cast := by
-  ext; simp [ad, ofRealIdentity_3, Matrix.sum_apply]
-theorem matrixMemSubmoduleCompletion {s : Fin n → ℚ} {k : ℕ} (h : s ∈ grImpl D.L D.w ℚ k) : ofRealIdentity_3 K s ∈ grImpl D.L D.w K k := funext fun i => by
-  simpa [algebraMapIdentity_14, ofRealIdentity_3, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → K) (congrFun h i)
-theorem submoduleSubmodule (h : s ∈ grImpl D.L D.w K 2) : ad D.L K s * ad D.L K (ofRealIdentity_3 K D.w) = 0 ∧
-    ad D.L K (ofRealIdentity_3 K D.w) * ad D.L K s = (2 : K) • ad D.L K s := by
+theorem algebraMapIdentity_14 (x : Fin n → ℚ) : ad D.L K (cast K x) = (ad D.L ℚ x).map Rat.cast := by
+  ext; simp [ad, cast, Matrix.sum_apply]
+theorem matrixMemSubmoduleCompletion {s : Fin n → ℚ} {k : ℕ} (h : s ∈ grImpl D.L D.w ℚ k) : cast K s ∈ grImpl D.L D.w K k := funext fun i => by
+  simpa [algebraMapIdentity_14, cast, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → K) (congrFun h i)
+theorem submoduleSubmodule (h : s ∈ grImpl D.L D.w K 2) : ad D.L K s * ad D.L K (cast K D.w) = 0 ∧
+    ad D.L K (cast K D.w) * ad D.L K s = (2 : K) • ad D.L K s := by
   have d := congrArg (Rat.castHom K).mapMatrix D.deg
   rw [map_mul, map_mul, map_sub, map_sub, map_one, map_ofNat, map_zero,
     show (Rat.castHom K).mapMatrix (ad D.L ℚ D.w) = _ from (algebraMapIdentity_14 D.w).symm] at d
-  have e := mulIdentity_3 (L := D.L) (ofRealIdentity_3 K D.w) s
-  rw [show ad D.L K (ofRealIdentity_3 K D.w) *ᵥ s = _ from h, matrixMapSmulEq, Nat.cast_ofNat, eq_sub_iff_add_eq] at e
-  generalize ad D.L K (ofRealIdentity_3 K D.w) = W at d e
+  have e := mulIdentity_3 (L := D.L) (cast K D.w) s
+  rw [show ad D.L K (cast K D.w) *ᵥ s = _ from h, matrixMapSmulEq, Nat.cast_ofNat, eq_sub_iff_add_eq] at e
+  generalize ad D.L K (cast K D.w) = W at d e
   generalize ad D.L K s = S at e
   have e' : W * S = S * (W + 2) := by rw [← e, two_smul]; noncomm_ring
   have a : S * ((W + 2) * (W + 1) * W) = 0 := by
@@ -108,7 +108,7 @@ theorem submoduleSubmodule (h : s ∈ grImpl D.L D.w K 2) : ad D.L K s * ad D.L 
   exact ⟨z, by rw [← e, z, add_zero]⟩
 theorem valueEqZero_1422 (h : s ∈ grImpl D.L D.w K 2) {k : ℕ} (a : v ∈ grImpl D.L D.w K (k + 1)) : ad D.L K s *ᵥ v = 0 :=
   (smul_eq_zero_iff_right (Nat.cast_ne_zero (R := K).2 k.succ_ne_zero)).1 (by
-    rw [← mulVec_smul, ← show ad D.L K (ofRealIdentity_3 K D.w) *ᵥ v = _ from a, mulVec_mulVec, (submoduleSubmodule h).1, zero_mulVec])
+    rw [← mulVec_smul, ← show ad D.L K (cast K D.w) *ᵥ v = _ from a, mulVec_mulVec, (submoduleSubmodule h).1, zero_mulVec])
 theorem valueEqZero_1231 (h : s ∈ grImpl D.L D.w K 2) {k : ℕ} (a : v ∈ grImpl D.L D.w K (k + 1)) (x : Fin n → K) :
     ad D.L K s *ᵥ ad D.L K v *ᵥ x = 0 := by
   rw [arithmeticEqMvPolynomial, valueEqZero_1422 h a, mulVecDotProductEq v, valueEqZero_1422 (s := ad D.L K s *ᵥ x) ((mulVec_mulVec _ _ _).trans (by
@@ -118,13 +118,13 @@ theorem colLeSpan {s : Fin n → ℚ} (m : s ∈ D.u) (z : Fin n → ℚ) : ad D
   have h : ad D.L ℚ D.w *ᵥ s = (2 : ℚ) • s := D.low m
   have w : ad D.L ℚ s * ad D.L ℚ D.w = 0 := (submoduleSubmodule (D.low m)).1
   have c := fun x (a : ad D.L ℚ D.w *ᵥ x = 0) b => D.cen x (a.trans (by simp)) b s (D.low m)
-  by_cases k : D.w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ D.w = 0
+  by_cases k : D.w ⬝ᵥ killingMatrix D.L ℚ *ᵥ D.w = 0
   · rw [(smul_eq_zero_iff_right two_ne_zero).1 (h.symm.trans (c _ (valueEqZero_5 _) k)), valueEqZero, zero_mulVec]; exact zero_mem _
   obtain ⟨x, x1, x2Impl⟩ : ∃ x, ad D.L ℚ D.w *ᵥ x = 0 ∧ ad D.L ℚ s *ᵥ x = (2 : ℚ) • ad D.L ℚ s *ᵥ z :=
     ⟨((ad D.L ℚ D.w - 1) * (ad D.L ℚ D.w - 2)) *ᵥ z, by rw [mulVec_mulVec, ← mul_assoc, D.deg, zero_mulVec], by
       rw [mulVec_mulVec, ← mul_assoc, mul_sub _ _ 1, w, zero_sub, mul_one, neg_mul, mul_sub, w, zero_sub, neg_neg, mul_two,
         add_mulVec, two_smul]⟩
-  have := c (x - (x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ D.w / D.w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ D.w) • D.w) (by
+  have := c (x - (x ⬝ᵥ killingMatrix D.L ℚ *ᵥ D.w / D.w ⬝ᵥ killingMatrix D.L ℚ *ᵥ D.w) • D.w) (by
     rw [mulVec_sub, mulVec_smul, x1, valueEqZero_5, smul_zero, sub_zero]) (by
     rw [sub_dotProduct, smul_dotProduct, smul_eq_mul, div_mul_cancel₀ _ k, sub_self])
   rw [subIdentity, matrixMapSmulEq, sub_mulVec, smul_mulVec, h, mulVecDotProductEq, x2Impl, sub_eq_zero] at this
@@ -133,22 +133,22 @@ theorem algebraicIndependentEqZero (h : μ ∈ hermitianDomain D μ₀) {s : Fin
   rw [add_mulVec, one_mulVec, mulVecDotProductEq, add_right_inj]
   refine (Submodule.span_le (p := LinearMap.eqLocus (-(ad D.L ℂ μ).mulVecLin) LinearMap.id)).2 ?_ m
   rintro _ ⟨s, m, rfl⟩
-  refine (mulVecDotProductEq (ofRealIdentity_3 ℂ s) μ).symm.trans ?_
+  refine (mulVecDotProductEq (cast ℂ s) μ).symm.trans ?_
   obtain ⟨J, v, t, j, a, b, rfl⟩ := connectedComponentIn_subset _ _ h
   have q := matrixMemSubmoduleCompletion (K := ℂ) (D.low m)
-  have c : ∀ x : Fin n → ℚ, comapIdentity (ofRealIdentity_3 ℝ x) = ofRealIdentity_3 ℂ x := fun x => funext fun _ => ofReal_ratCast _
+  have c : ∀ x : Fin n → ℚ, comapIdentity (cast ℝ x) = cast ℂ x := fun x => funext fun _ => ofReal_ratCast _
   have a' : comapIdentity v ∈ grImpl D.L D.w ℂ (0 + 1) := by
     change _ = _
-    rw [← c, comapIdentityEqOfRealHom, ← comapIdentityEqOfReal, show ad D.L ℝ (ofRealIdentity_3 ℝ D.w) *ᵥ v = _ from a]; simp
+    rw [← c, comapIdentityEqOfRealHom, ← comapIdentityEqOfReal, show ad D.L ℝ (cast ℝ D.w) *ᵥ v = _ from a]; simp
   have e : (1 + ad D.L ℝ v + (2 : ℝ)⁻¹ • ad D.L ℝ v ^ 2).map ofReal =
       1 + ad D.L ℂ (comapIdentity v) * (1 + (2 : ℂ)⁻¹ • ad D.L ℂ (comapIdentity v)) := by
     rw [comapIdentityEqOfRealHom, mul_add, mul_one, mul_smul_comm, pow_two, add_assoc]
     ext i k; simp [mul_apply, one_apply, apply_ite ofReal]
   rw [e, ← mulVec_mulVec, add_mulVec, one_mulVec, mulVec_add, valueEqZero_1231 q (k := 1) b, add_zero, add_mulVec, one_mulVec, mulVec_add,
-    ← mulVec_mulVec, valueEqZero_1231 q a', add_zero, show (fun i => -I * J i - D.w i / 2) = -I • comapIdentity J - (2 : ℂ)⁻¹ • ofRealIdentity_3 ℂ D.w from
-      funext fun i => by simp [comapIdentity, ofRealIdentity_3, div_eq_inv_mul], mulVec_sub, mulVec_smul, mulVec_smul, mulVecDotProductEq _ (ofRealIdentity_3 ℂ D.w),
-    show ad D.L ℂ (ofRealIdentity_3 ℂ D.w) *ᵥ ofRealIdentity_3 ℂ s = _ from q, mulVecDotProductEq, comapIdentityEqOfRealHom, ← c s, ← comapIdentityEqOfReal, j.2.2.2 _ (matrixMemSubmoduleCompletion (D.low m)), c]
-  ext i; simp [comapIdentity, ofRealIdentity_3]
+    ← mulVec_mulVec, valueEqZero_1231 q a', add_zero, show (fun i => -I * J i - D.w i / 2) = -I • comapIdentity J - (2 : ℂ)⁻¹ • cast ℂ D.w from
+      funext fun i => by simp [comapIdentity, cast, div_eq_inv_mul], mulVec_sub, mulVec_smul, mulVec_smul, mulVecDotProductEq _ (cast ℂ D.w),
+    show ad D.L ℂ (cast ℂ D.w) *ᵥ cast ℂ s = _ from q, mulVecDotProductEq, comapIdentityEqOfRealHom, ← c s, ← comapIdentityEqOfReal, j.2.2.2 _ (matrixMemSubmoduleCompletion (D.low m)), c]
+  ext i; simp [comapIdentity, cast]
 theorem ratFuncEqTop (p : Fin n → ℂ) : Eqv D Γ p p := ⟨1, one_mem _, 0, zero_mem _, by simp [valueEqZero]⟩
 
 theorem eqvCondition_2 : EqvCondition := fun n D μ₀ _ Γ a _ => by
@@ -192,7 +192,7 @@ theorem eqvCondition_2 : EqvCondition := fun n D μ₀ _ Γ a _ => by
 
 theorem spanBound_16 : 1 ∈ forms D μ₀ Γ := ⟨0, {0}, fun _ _ => 1, by
   simp only [Finset.mem_singleton, forall_eq, implies_true, and_true]
-  exact ⟨analyticOn_const, by simp, by simp, by simp [OptimalSubvarieties.eeImpl, ofRealIdentity_3, dotProduct], fun _ _ _ => ⟨1, by simp⟩⟩, by simp⟩
+  exact ⟨analyticOn_const, by simp, by simp, by simp [OptimalSubvarieties.eeImpl, cast, dotProduct], fun _ _ _ => ⟨1, by simp⟩⟩, by simp⟩
 theorem mulMemUnivSubgroup : ∀ F ∈ forms D μ₀ Γ, ∀ G ∈ forms D μ₀ Γ, F * G ∈ forms D μ₀ Γ := by
   classical
   rintro F ⟨k, s, f, f1, f2⟩ G ⟨l, t, g, g1, g2⟩
@@ -213,7 +213,7 @@ theorem mulMemUnivSubgroup : ∀ F ∈ forms D μ₀ Γ, ∀ G ∈ forms D μ₀
     · rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun p m => by
         rw [(q p m).1.index z a μ B h, (q p m).2.1.index z a μ B h, mul_mul_mul_comm, ← (q p m).2.2,
-          show ofRealIdentity_3 ℂ (p.1 + p.2) = ofRealIdentity_3 ℂ p.1 + ofRealIdentity_3 ℂ p.2 from funext fun _ => Rat.cast_add _ _, add_dotProduct]
+          show cast ℂ (p.1 + p.2) = cast ℂ p.1 + cast ℂ p.2 from funext fun _ => Rat.cast_add _ _, add_dotProduct]
         simp only [OptimalSubvarieties.eeImpl, mul_add, exp_add]
     choose! C hC using fun p m => (q p m).1.bdd μ B h
     choose! C' hC' using fun p m => (q p m).2.1.bdd μ B h

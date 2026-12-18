@@ -7,7 +7,7 @@ namespace PureShimura.HeckeWronskians.PbImpl
 open Matrix MvPolynomial PureShimura.H PureShimura.N PureShimura.N.LeOrderSmulMonomialOneEqTheory PureShimuraBounds.submoduleInProof_11.matrixInProof_59
 open Finsupp (degree)
 open SiegelModularVarieties.IntegralClosureBounds (PbImpl submoduleInProof_10)
-open PureShimuraBounds.K (mulIdentity subgroupEquivEval sAImpl)
+open PureShimuraBounds.K (mulIdentity le_seq_of_le sAImpl)
 theorem zEqZero_18 (K : snocLast) [FiniteDimensional ℚ K] {D₀ : ℕ} (d0 : 0 < D₀)
     (hD : ∀ z ∈ K, z ∈ Submodule.span ℚ {ω | mvPowerSeries_3 K D₀ ω}) :
     ∃ (T : ℂ →+ ℂ) (c : ℕ), c = Module.finrank ℚ K + 2 * D₀ ∧ (∀ x z, (∀ τ : ℂ ≃+* ℂ, τ x = x) → T (z * x) = T z * x) ∧
@@ -75,7 +75,7 @@ theorem submoduleInProof_460 : PureShimuraBounds.submoduleInProof_11.FiniteDimen
   have : mulIdentity (sAImpl b) d₀ 0 := ⟨k2Impl⟩
   have : mulIdentity (sAImpl b) r 0 := ⟨l⟩
   obtain ⟨c₀, e₀, smImpl⟩ := sumEqZero_11 K k3 k4
-  have : mulIdentity (sAImpl b) c₀ 2 := ⟨e₀ ▸ subgroupEquivEval _ _ _⟩
+  have : mulIdentity (sAImpl b) c₀ 2 := ⟨e₀ ▸ le_seq_of_le _ _ _⟩
   clear e₀
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card (K →ₐ[ℚ] ℂ) = n := ⟨_, rfl⟩
   obtain ⟨m, hm⟩ : ∃ m : ℕ → ℕ, m = fun W => n * W * (W * (n * W) + 1) ^ r := ⟨_, rfl⟩
@@ -83,13 +83,13 @@ theorem submoduleInProof_460 : PureShimuraBounds.submoduleInProof_11.FiniteDimen
   have pm : MvPolynomialMulIdentityCondition (sAImpl b) 8 m := by
     rw [hm]
     repeat' with_reducible first
-      | exact MvPolynomialMulIdentityCondition.const (subgroupEquivEval _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (subgroupEquivEval _ _ _)
+      | exact MvPolynomialMulIdentityCondition.const (le_seq_of_le _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (le_seq_of_le _ _ _)
   obtain ⟨c, _, hc⟩ : MulIdentityMvPolynomialCondition (sAImpl b) 28 fun W =>
       m W + (2 * m W + 2 * (c₀ + 2 * (3 * W * (2 * (n * W) + 2 * (W * (n * W)))))) * (m W + 1) *
       (n * W + 1) + W * (n * W) + n * W := MvPolynomialMulIdentityCondition.ex (by
     repeat' with_reducible first
-      | exact pm.up (by decide) | exact MvPolynomialMulIdentityCondition.const (subgroupEquivEval _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (nb _ _ _))
-  refine ⟨c + n, subgroupEquivEval (sAImpl b) _ 30, fun A _ _ N R ι t f j d M H p h p1 p2 p3Impl primrecGtPair => ?_⟩
+      | exact pm.up (by decide) | exact MvPolynomialMulIdentityCondition.const (le_seq_of_le _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (nb _ _ _))
+  refine ⟨c + n, le_seq_of_le (sAImpl b) _ 30, fun A _ _ N R ι t f j d M H p h p1 p2 p3Impl primrecGtPair => ?_⟩
   obtain ⟨D₁, D0Impl, D1, hD⟩ := powPos h
   have p0 : 0 < D₁ * 2 ^ M := by positivity
   replace hD := fun a m => (hD a m).up ((dvd_mul_right D₁ (2 ^ M)).trans (dvd_pow_self _ one_ne_zero)) (pow_pos p0 1)

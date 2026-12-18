@@ -122,7 +122,7 @@ theorem xMemIdeal_8 {k : Type} [Field k] (A : Ideal (MvPolynomial ι k)) (U H : 
 
 end Helpers
 
-theorem xMemIdeal_3 (G : ℕ → ℕ) (hG : ValuationCondition G) (hL : CharZeroIntermediateFieldCondition_2 G) (hR : SpecialLinearGroupData G) (E : FieldCharZeroCharZeroQuotData) (g s : ℕ) (ι : Type)
+theorem xMemIdeal_3 (G : ℕ → ℕ) (hG : IsGrowthFunction G) (hL : CharZeroIntermediateFieldCondition_2 G) (hR : SpecialLinearGroupData G) (E : FieldCharZeroCharZeroQuotData) (g s : ℕ) (ι : Type)
     [Fintype ι] (w : ι → E.K) (u : MvPolynomial ι ℤ) (hw : E.FamImpl g w) (hs : G g + g + 2 ≤ s) (c : Polynomial ℤ)
     (hc : Polynomial.aeval (aeval w u) c = 0) (h₀ h' : MvPolynomial ι ℤ) (hh₀ : Bounded s h₀) (hh' : Bounded s h')
     (hreg : ∀ x : MvPolynomial ι ℚ, mvPolynomialInProof_39 ℚ h' * x ∈

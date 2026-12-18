@@ -1,16 +1,16 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.SaturatedSystems.TransitionMap
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp3
 public import P.ResidueBoxFamilies.RationalPointProperty.ExistsLogExp
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp
-public import P.BoxTileEstimates.SaturatedSystems.RationalPointFromBlocks
+public import P.BoxTileEstimates.SaturatedSystems.PadicIntDistinctLeFour
 public import P.ResidueBoxProfiles.RampProfileBounds.FullGtCore
 public import P.BoxTileEstimates.SaturatedSystems.ZModGtCone
 public import P.BoxTileEstimates.SaturatedSystems.IsSaturatedPolynomial
-public import P.BoxTileEstimates.SaturatedSystems.NeZeroLeLog
+public import P.BoxTileEstimates.SaturatedSystems.LamConditionZero
 public import P.BoxTileEstimates.SaturatedSystems.MvPolynomial
 public import P.ResidueBoxFamilies.UniformVariables.ZModGtCard2
 public import P.BoxTileEstimates.SaturatedSystems.PowBound3
@@ -22,11 +22,11 @@ public import P.GaloisPrimeEstimates.ScaleParameters.ExistsNeZeroMeasurableCondi
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.HQQHchainTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.HQQHchainTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 set_option maxHeartbeats 800000 in
-theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
+theorem order (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
     ∃ A' c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
@@ -37,10 +37,10 @@ theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFree
     ∀ f : ℕ → ℕ, (∀ i, f i ≤ sc.n) →
       (∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) →
       (sc.ω.EvalGtNcardCondition (Θ ^ (-(A' : ℝ))) fun P =>
-        DistSubmoduleCondition (Θ ^ (-(A' : ℝ))) (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k (IsSaturatedImpl.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
+        DistSubmoduleCondition (Θ ^ (-(A' : ℝ))) (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
           (fun E => coreInProof sc.n ϖ (r - k) k g f P (submoduleZMod_63 k (r - k) E))) →
       sc.ω.EvalGtNcardCondition (Θ ^ (-(A : ℝ))) fun P =>
-        DistSubmoduleCondition (Θ ^ (-(A : ℝ))) (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k (IsSaturatedImpl.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
+        DistSubmoduleCondition (Θ ^ (-(A : ℝ))) (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
           (coreInProof sc.n ϖ r 0 g f P) := by
   obtain ⟨cS, extInProof_4⟩ := existsLogExp_3
   obtain ⟨cBImpl, hSB⟩ := existsLogExp_2
@@ -84,7 +84,7 @@ theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFree
   have hZBound_4 : 100 ≤ Z := by linarith
   have hPowEqPowMul_3 : Z ^ 1000000 ≤ sc.T := by rw [spaceInProof_38, ← pow_mul]; exact mΘ _ (by omega)
   have hMem_26 : Z ≤ sc.T ^ (1 / 1000 : ℝ) :=
-    ContainsSpecialLinearImpl.nLePow_3 (N := 1000) (by norm_num) (by linarith) coefficientNormInProof
+    Rescaling.nLePow_3 (N := 1000) (by norm_num) (by linarith) coefficientNormInProof
       (by rw [spaceInProof_38, ← pow_mul]; exact mΘ _ (by omega)) (by norm_num)
   have hLogEqLogLeSubOneOfPos_2 : ∀ x : ℝ, x ≤ K * Θ → x ≤ Z := fun x hx => by linarith
   have logInProof_150 : Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith
@@ -144,8 +144,8 @@ theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFree
   obtain ⟨hMatrixHc, subsetInsert⟩ := ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.fullGtCore (Φ := Unit) (r := r) hT q₀ (10 * r) hc'
     (ToListSingletonMeasurableFromNatTheory.measurableCondition_37 k g hf) (ToListSingletonMeasurableFromNatTheory.oneBound_115 h1 hk g f) J' hnm hPowEqBy_520
     (fun _ => hLogIdentity_320)
-  have hRingHomIdentity_11 : ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-      (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k (IsSaturatedImpl.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f)))) (20 * ResidueFamilyEstimates.oneInProof sc 6) :=
+  have hRingHomIdentity_11 : ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f)))) (20 * ResidueFamilyEstimates.oneInProof sc 6) :=
     RpowLeRpowOfNonposRpowMulNatCastTheory.monoInProof_17 (RpowLeRpowOfNonposRpowMulNatCastTheory.monoLeRfl_9 hMatrixHc fun P E hE =>
       ToListSingletonMeasurableFromNatTheory.mulGeMatrix h1 hk g hf P hE) (by linarith)
   have sY := extInProof_4 w sc g hRS (mG cS (by omega)) hT (hSubsetAdjoinIdentity_3 cS (by omega)) Θ r (r - k) k h1 hmkImpl hrn realInProof_61 hmarkedImpl
@@ -164,11 +164,11 @@ theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFree
   obtain ⟨hvu, hu1⟩ := RpowLeRpowOfNonposRpowMulNatCastTheory.powBoundInProof_704 hmarkedImpl A
   have hv0Impl : 0 ≤ Θ ^ (-((A + 5 : ℕ) : ℝ)) := by positivity
   have hD : sc.ω.EvalGtNcardCondition (1 / 4) fun P => DistSubmoduleCondition (Θ ^ (-((A + 5 : ℕ) : ℝ)))
-      (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k (IsSaturatedImpl.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P) (derivationGtGt_2 P) :=
+      (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P) (derivationGtGt_2 P) :=
     TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω hHyp (by linarith) fun P hP h => by
       rw [hyS P hP]
       exact h
-  have hUp := ContainsSpecialLinearImpl.up (σ := Unit × Fin (r + 1)) (Q := fun _ => q₀) (q := fun _ => Q') hT he hPowIdentity_953 hZBound_4 hPowEqPowMul_3 hLogIdentity_198
+  have hUp := Rescaling.up (σ := Unit × Fin (r + 1)) (Q := fun _ => q₀) (q := fun _ => Q') hT he hPowIdentity_953 hZBound_4 hPowEqPowMul_3 hLogIdentity_198
     hMulBound_29 tendstoAtTop_25 hLocEqZ (fun _ => hdivImpl _ _ (by linarith)) (fun _ => hLogEqLogLeSubOneOfPos_2 _ hHQQ_11) (fun _ => hdivImpl _ _ hq₀)
     (fun _ => hLogEqLogLeSubOneOfPos_2 _ hHQQ_9) (by linarith) hOLePow hRationalPointIdentity_3 cardInProof_8
     (fun P => ToListSingletonMeasurableFromNatTheory.eqvCore_2 g hf P) hEqvEqBy hRingHomIdentity_11 hHQQ_2 hD
@@ -188,7 +188,7 @@ theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFree
     linarith
   have hchain := RpowLeRpowOfNonposRpowMulNatCastTheory.mulBoundInProof_231 hT hMem_26 realInProof_42 (Real.sqrt_nonneg _) hsq
   have hAlgebraMapIdentity_52 := FamilyOperations.actInProof pderivInProof_11 (show _ ≤ 2 * Θ ^ (-((A + 5 : ℕ) : ℝ)) + 300 * ResidueFamilyEstimates.oneInProof sc 6 by linarith)
-  have hDn := ContainsSpecialLinearImpl.transitionMapImpl (σ := Unit × Fin (r + 1)) (Q := fun _ => q₀) (q := fun _ => q') hT he hPowIdentity_953 hZBound_4 hPowEqPowMul_3
+  have hDn := Rescaling.transitionMapImpl (σ := Unit × Fin (r + 1)) (Q := fun _ => q₀) (q := fun _ => q') hT he hPowIdentity_953 hZBound_4 hPowEqPowMul_3
     hLogIdentity_198 hMulBound_29 tendstoAtTop_25 hLocEqZ (fun _ => hdivImpl _ _ (by linarith)) (fun _ => hLogEqLogLeSubOneOfPos_2 _ frameIterateAddApply)
     (fun _ => hdivImpl _ _ ((mul_le_mul_of_nonneg_right realInProof_164 hT0Impl.le).trans hq₀)) (fun _ => hLogEqLogLeSubOneOfPos_2 _ hHQQ_9) hAlgebraMapIdentity_52 hOLePow hRationalPointIdentity_3 mvPolynomialSupport
     (fun P => ToListSingletonMeasurableFromNatTheory.eqvCore_2 g hf P) (fun P => SysMeasurableSumTheory.eqvCore sc.n ϖ r 0 g hf P) hRingHomIdentity_11 onePointValuationBound
@@ -196,4 +196,4 @@ theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFree
   intro E E' hE
   exact (hP E E' hE).trans (by linarith)
 
-end ArtinLSeries.FullImpl.HQQHchainTheory
+end ArtinLSeries.CoreApproximation.HQQHchainTheory

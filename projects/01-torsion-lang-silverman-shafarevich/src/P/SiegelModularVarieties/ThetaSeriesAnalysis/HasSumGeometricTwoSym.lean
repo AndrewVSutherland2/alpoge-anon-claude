@@ -10,19 +10,19 @@ variable {g : ℕ} {v : submoduleInProof_9 g}
 
 def kkImpl (L : ℝ) (a : Fin g → ℝ) (n : Fin g → ℤ) (i j : Fin g) : ℝ := (a i + L * n i) * (a j + L * n j) - a i * a j
 
-theorem centerInvariant (hvImpl : v ∈ mvPowerSeries g) {L : ℝ} (hL : (nonnegativeInProof g : ℝ) ^ 4 ≤ L) {a : Fin g → ℝ} (ha : ∀ j, |a j| ≤ 3) (n : Fin g → ℤ) :
+theorem centerInvariant (hvImpl : v ∈ mvPowerSeries g) {L : ℝ} (hL : (siegelSetConst g : ℝ) ^ 4 ≤ L) {a : Fin g → ℝ} (ha : ∀ j, |a j| ≤ 3) (n : Fin g → ℤ) :
     ∃ Z : ℝ, (n ≠ 0 → L ≤ Z) ∧ ∑ i, |(n i : ℝ)| ≤ Z ∧ (∀ j, L * |(n j : ℝ)| * matrixInProof_43 v j j ^ 2 ≤ Z ^ 3) ∧
-      13 * Z ≤ ∑ i, ∑ j, kkImpl L a n i j * matrixInProof_43 v i j ∧ ∀ i j, nonnegativeInProof g ^ 2 * |kkImpl L a n i j| ≤ L ^ 2 * Z ∧
-        nonnegativeInProof g ^ 2 * (|kkImpl L a n i j| * min (matrixInProof_43 v i i) (matrixInProof_43 v j j) ^ 2) ≤ Z ^ 5 := by
-  obtain ⟨hNeInProof_2, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
+      13 * Z ≤ ∑ i, ∑ j, kkImpl L a n i j * matrixInProof_43 v i j ∧ ∀ i j, siegelSetConst g ^ 2 * |kkImpl L a n i j| ≤ L ^ 2 * Z ∧
+        siegelSetConst g ^ 2 * (|kkImpl L a n i j| * min (matrixInProof_43 v i i) (matrixInProof_43 v j j) ^ 2) ≤ Z ^ 5 := by
+  obtain ⟨argumentInProof_195, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
   have yp := matrixPos_11 hvImpl
   have spanUniv_3 : ∀ i j, matrixInProof_43 v i j = matrixInProof_43 v j i := fun i j => congrArg im (symIdentity_16 v i j)
-  have hq : ∑ i, matrixInProof_43 v i i * (n i : ℝ) ^ 2 ≤ nonnegativeInProof g * ∑ i, (n i : ℝ) * ∑ j, matrixInProof_43 v i j * n j := by
+  have hq : ∑ i, matrixInProof_43 v i i * (n i : ℝ) ^ 2 ≤ siegelSetConst g * ∑ i, (n i : ℝ) * ∑ j, matrixInProof_43 v i j * n j := by
     by_cases h : (fun i => (n i : ℝ)) = 0
     · simp [show ∀ i, (n i : ℝ) = 0 from congrFun h]
     · exact (hvImpl.2.2.1 _ h).le
   obtain ⟨h1, h2, -⟩ := hvImpl
-  generalize (nonnegativeInProof g : ℝ) = ν at *
+  generalize (siegelSetConst g : ℝ) = ν at *
   generalize matrixInProof_43 v = y at *
   have hPowIdentity_77 : 65536 * ν ≤ ν ^ 2 := by nlinarith
   have hPowEqLeTrans_100 : 7 * ν ^ 2 ≤ L := le_trans (by nlinarith) hL
@@ -80,7 +80,7 @@ theorem centerInvariant (hvImpl : v ∈ mvPowerSeries g) {L : ℝ} (hL : (nonneg
         ((le_of_eq (by ring)).trans (mul_le_mul_of_nonneg_right hL q2Impl))
       rw [mul_left_comm]
       refine mul_le_mul_of_nonneg_left ?_ (by linarith)
-      nlinarith [mul_le_mul_of_nonneg_right hPowIdentity_77 S0, mul_le_mul_of_nonneg_right hLeAddLeftIdentity S0, mul_le_mul_of_nonneg_right hNeInProof_2 S0]
+      nlinarith [mul_le_mul_of_nonneg_right hPowIdentity_77 S0, mul_le_mul_of_nonneg_right hLeAddLeftIdentity S0, mul_le_mul_of_nonneg_right argumentInProof_195 S0]
     · rw [show kkImpl L a n i j * y i j = L * (L * (n i * (y i j * n j)) + a i * n j * y i j + a j * n i * y i j) by
         unfold kkImpl; ring]
       exact mul_le_mul_of_nonneg_left (by linarith [spanUniv_3 i j ▸ c2 i j, c2 j i]) (by linarith)
@@ -123,10 +123,10 @@ theorem prodBound_35 {f : Fin g → ℂ} {w : Fin g → ℝ} {E : ℝ} (h : ∀ 
 theorem nonnegativeBoundNonnegative : ProdSymCondition := by
   intro g Λ a b l hΛ ha hl v hvImpl
   classical
-  obtain ⟨hNeInProof_2, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
-  have hL : (nonnegativeInProof g : ℝ) ^ 4 ≤ Λ := (pow_le_pow_right₀ (by linarith) (by norm_num)).trans
-    (show (nonnegativeInProof g : ℝ) ^ 16 ≤ Λ by exact_mod_cast (nonnegativeBound_6 g).2.2.2.trans hΛ)
-  have L2 : 2 * (nonnegativeInProof g : ℝ) ≤ Λ := le_trans (by nlinarith) ((pow_le_pow_right₀ (by linarith) (show 2 ≤ 4 by norm_num)).trans hL)
+  obtain ⟨argumentInProof_195, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
+  have hL : (siegelSetConst g : ℝ) ^ 4 ≤ Λ := (pow_le_pow_right₀ (by linarith) (by norm_num)).trans
+    (show (siegelSetConst g : ℝ) ^ 16 ≤ Λ by exact_mod_cast (nonnegativeBound_6 g).2.2.2.trans hΛ)
+  have L2 : 2 * (siegelSetConst g : ℝ) ≤ Λ := le_trans (by nlinarith) ((pow_le_pow_right₀ (by linarith) (show 2 ≤ 4 by norm_num)).trans hL)
   have hLNonneg : (0 : ℝ) < Λ := by linarith
   choose p hp _ using minIdentity_3 (g := g)
   obtain ⟨ℓ, hℓ⟩ : ∃ ℓ : (Fin g → ℤ) → submoduleInProof_9 g →L[ℂ] ℂ, ∀ n u, ℓ n u = Real.pi * I * ∑ i, ∑ j, kkImpl Λ a n i j * sym u i j :=
@@ -153,9 +153,9 @@ theorem nonnegativeBoundNonnegative : ProdSymCondition := by
   have submoduleInProof_24 : 0 ≤ (l.map fun j => (matrixInProof_43 v j j ^ 2)⁻¹).prod := List.prod_nonneg (by
     simp only [List.forall_mem_map]; intros; positivity)
   obtain ⟨Φ, s, hΦ, hs, hn⟩ := aMemIntermediateField g
-  have nlImpl : ∀ n u (t : ℝ), 0 ≤ t → (∀ i j, nonnegativeInProof g ^ 2 * (|kkImpl Λ a n i j| * ‖sym u i j‖) ≤ t) → ‖ℓ n u‖ ≤ t := fun n u t t0 h => by
+  have nlImpl : ∀ n u (t : ℝ), 0 ≤ t → (∀ i j, siegelSetConst g ^ 2 * (|kkImpl Λ a n i j| * ‖sym u i j‖) ≤ t) → ‖ℓ n u‖ ≤ t := fun n u t t0 h => by
     rw [hℓ, norm_mul, norm_mul, norm_I, mul_one, norm_real, Real.norm_of_nonneg Real.pi_pos.le]
-    refine (mul_le_mul Real.pi_le_four (norm_sum_le_of_le _ fun i _ => norm_sum_le_of_le (n := fun _ => t / nonnegativeInProof g ^ 2) _
+    refine (mul_le_mul Real.pi_le_four (norm_sum_le_of_le _ fun i _ => norm_sum_le_of_le (n := fun _ => t / siegelSetConst g ^ 2) _
       fun j _ => (le_div_iff₀' (by positivity)).2 (by rw [norm_mul, norm_real]; exact h i j)) (norm_nonneg _)
       (by norm_num)).trans ?_
     simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -200,7 +200,7 @@ theorem nonnegativeBoundNonnegative : ProdSymCondition := by
   have fin : W * (Real.exp Λ)⁻¹ * s ≤ W / Λ := by
     rw [mul_assoc, div_eq_mul_inv]
     refine mul_le_mul_of_nonneg_left ((inv_mul_le_iff₀ (Real.exp_pos _)).2 ((le_mul_inv_iff₀ hLNonneg).2 ?_)) submoduleInProof_24
-    have : (4 : ℝ) ^ g ≤ nonnegativeInProof g := by exact_mod_cast (nonnegativeBound_6 g).2.1
+    have : (4 : ℝ) ^ g ≤ siegelSetConst g := by exact_mod_cast (nonnegativeBound_6 g).2.1
     nlinarith [Real.quadratic_le_exp_of_nonneg hLNonneg.le, mul_le_mul_of_nonneg_right (hs.trans this) hLNonneg.le,
       mul_le_mul_of_nonneg_right L2 hLNonneg.le]
   have P0 : ∀ n, 0 ≤ W * (Real.exp Λ)⁻¹ * Φ n := fun n => mul_nonneg (by positivity) (le_trans (by positivity) (hn n))

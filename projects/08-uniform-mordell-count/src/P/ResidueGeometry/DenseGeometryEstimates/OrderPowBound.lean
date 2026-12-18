@@ -48,8 +48,8 @@ private theorem bMembershipEqPow (h : 0 ≤ sumIffAeval s) : (bMembership n a s 
   Real.coe_toNNReal _ (by positivity)
 
 omit K in
-private theorem powLeAdd_14 (hJImpl : 6 ≤ s.J) (k : ℕ) : 2 * (s.logHeightLeFinrank_2 n 10 k : ℝ) * s.J ^ 45 ≤ s.logHeightLeFinrank_2 n 10 (k + 1) := by
-  simp only [Sc.logHeightLeFinrank_2]
+private theorem powLeAdd_14 (hJImpl : 6 ≤ s.J) (k : ℕ) : 2 * (s.powAddTwo n 10 k : ℝ) * s.J ^ 45 ≤ s.powAddTwo n 10 (k + 1) := by
+  simp only [Sc.powAddTwo]
   push_cast
   have hJ1 : 1 ≤ s.J := by linarith
   have hB : s.J ^ 60 ≤ (s.algebraMapIdentity n 10 : ℝ) := by
@@ -72,7 +72,7 @@ omit K in
 private theorem cardLePow (hJImpl : 3 ≤ s.J) :
     (size n s 0 : ℝ) ≤ s.J ^ ((10 * n + 61) * (3 * n + 51) + 1) := by
   have hJ1 : 1 ≤ s.J := by linarith
-  simp only [size, Sc.logHeightLeFinrank_2, Nat.sub_zero]
+  simp only [size, Sc.powAddTwo, Nat.sub_zero]
   push_cast
   have hb : (s.algebraMapIdentity n 10 : ℝ) ≤ s.J ^ (10 * n + 61) := by
     have h1 := Nat.ceil_lt_add_one (by positivity : (0 : ℝ) ≤ s.J ^ ((n + 4) * 10 + 20))
@@ -141,11 +141,11 @@ theorem orderPowBound : SubringBMembershipCondition := by
   · have hs := cardLePow (n := n) (s := s) (by linarith)
     have hpos : (0 : ℝ) < size n s 0 := by
       have := Sc.leAddLeftLamIdentityLe s n 10 (3 * n + 51 - 0); simp only [size]; positivity
-    have differentiableOnEqExp := (Real.log_le_log hpos hs).trans_eq (Real.log_pow _ _)
+    have argumentInProof_397 := (Real.log_le_log hpos hs).trans_eq (Real.log_pow _ _)
     have hM : (((10 * n + 61) * (3 * n + 51) + 1 : ℕ) : ℝ) * Real.log s.J ≤
         (((10 * n + 61) * (3 * n + 51) + 1 : ℕ) : ℝ) * sumIffAeval s :=
       mul_le_mul_of_nonneg_left h.ok.2.2.2 (Nat.cast_nonneg _)
-    push_cast at hM differentiableOnEqExp
+    push_cast at hM argumentInProof_397
     have aevalEqEvalEval : 400 * (n : ℝ) * ((10 * n + 61) * (3 * n + 51) + 1) ≤ sumIffAeval s := by
       have := powBoundInProof_869 h
       nlinarith [mul_nonneg (mul_nonneg (n.cast_nonneg : (0 : ℝ) ≤ n) n.cast_nonneg) n.cast_nonneg,

@@ -43,7 +43,7 @@ theorem arithmeticActionIdentity_23 {e : ℕ} (j : Fin e) (x : Fin e → M.W) : 
 
 variable {g : Matrix (Fin 2) (Fin 2) K} (𝔟 : SaturatedFamily M) (s : ℤ → M.Sub Unit) {n : ℕ} {N : ℤ}
 
-def freeAlgebraLePow (g : Matrix (Fin 2) (Fin 2) K) (n : ℕ) (N : ℤ) : M.Sub (Fin n) := 𝔟.supportMemIdeal g n ⊓ subInProof s n N
+def freeAlgebraLePow (g : Matrix (Fin 2) (Fin 2) K) (n : ℕ) (N : ℤ) : M.Sub (Fin n) := 𝔟.truncComap g n ⊓ subInProof s n N
 
 theorem infLeRightLe : freeAlgebraLePow 𝔟 s g n N ≤ subInProof s n N := inf_le_right
 
@@ -51,8 +51,8 @@ variable (hg : g.det ≠ 0)
 include hg
 
 theorem addIff_23 {x : Fin n → M.W} :
-    (Fin.cons 0 x : Fin (n + 1) → M.W) ∈ (𝔟.supportMemIdeal g (n + 1)).1 ↔ x ∈ (𝔟.supportMemIdeal g n).1 := by
-  rw [← arithmeticActionCons, ← submoduleSystemIffArithmeticAction, 𝔟.comapSubmoduleIdentity_12 hg]
+    (Fin.cons 0 x : Fin (n + 1) → M.W) ∈ (𝔟.truncComap g (n + 1)).1 ↔ x ∈ (𝔟.truncComap g n).1 := by
+  rw [← arithmeticActionCons, ← submoduleSystemIffArithmeticAction, 𝔟.comapIdentity_12 hg]
 
 theorem addEqPow_7 (h : s (N + 1) = ⊥) :
     freeAlgebraLePow 𝔟 s g (n + 1) (N + 1) = (freeAlgebraLePow 𝔟 s g n N).map (polyMulMatrix (X ^ 1) n (n + 1)) := by
@@ -75,7 +75,7 @@ theorem truncIdentity_10 (h : s (N - n) = ⊤) :
     rw [submoduleSystemIffArithmeticAction, arithmeticActionEqCastLE n.le_succ, primeLePow, primeLePow, Fin.forall_fin_succ']
     simp only [Fin.val_last, h, wMemSub, and_true]
     rfl
-  rw [freeAlgebraLePow, e, comapSubmoduleIdentity_2, 𝔟.truncIdentity hg n.le_succ, freeAlgebraLePow]
+  rw [freeAlgebraLePow, e, comapIdentity_2, 𝔟.truncIdentity hg n.le_succ, freeAlgebraLePow]
 
 theorem addIdentity_572 (h : s (N + 1) = ⊥) : FiniteMassSubmoduleSystem.rank (freeAlgebraLePow 𝔟 s g (n + 1) (N + 1)) = FiniteMassSubmoduleSystem.rank (freeAlgebraLePow 𝔟 s g n N) := by
   rw [addEqPow_7 𝔟 s hg h, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (polyMulMatrix (X ^ 1) n (n + 1)) (freeAlgebraLePow 𝔟 s g n N),
@@ -88,7 +88,7 @@ theorem addIdentity_617 (h : s (N - n) = ⊤) : FiniteMassSubmoduleSystem.rank (
     · simp only [Fin.val_last, h, wMemSub]
     · exact (show x i.castSucc = 0 from congrFun hx i) ▸ Submodule.zero_mem _
   have h₁ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K n (n + 1)) (freeAlgebraLePow 𝔟 s g (n + 1) N)
-  have h₂ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K n (n + 1)) (𝔟.supportMemIdeal g (n + 1))
+  have h₂ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K n (n + 1)) (𝔟.truncComap g (n + 1))
   rw [truncIdentity_10 𝔟 s hg h, freeAlgebraLePow, inf_assoc, inf_eq_right.2 ker] at h₁
   rw [𝔟.truncIdentity hg n.le_succ, 𝔟.mulIdentity_17 hg, 𝔟.mulIdentity_17 hg] at h₂
   push_cast at h₂

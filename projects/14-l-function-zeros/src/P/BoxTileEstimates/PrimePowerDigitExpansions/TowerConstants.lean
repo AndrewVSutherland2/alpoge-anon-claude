@@ -31,7 +31,7 @@ theorem iEqJ_24 {g : TendstoFinsetSumCondition} {i j : ℕ} {μ : ℝ} (hi : μ 
   · exact key h hi hj
   · exact key h hj hi
 
-def towerConstants_16 (g : TendstoFinsetSumCondition) (l L m : ℕ) (hK : l + L ≤ g.K) : TowerConstantsImpl g L where
+def towerConstants_16 (g : TendstoFinsetSumCondition) (l L m : ℕ) (hK : l + L ≤ g.K) : AntitoneWindowProfile g L where
   finiteTypeEqSpec := fun i => if i < l + L then m else 0
   anti := by
     intro i j hij
@@ -63,9 +63,9 @@ theorem towerConstantsEqIco (g : TendstoFinsetSumCondition) (l L m : ℕ) (hK : 
         if_neg (fun h => by rw [Finset.mem_Ico] at h; omega)]
   · rw [if_neg h1, if_neg (by omega), if_neg (fun h => by rw [Finset.mem_Ico] at h; omega)]
 
-theorem cardBoundIdentity_12 {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {n i₀ d : ℕ} {μ : ℝ} (hmem : μ ∈ g.tendstoGtElimDistinct i₀)
+theorem cardBoundIdentity_12 {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {n i₀ d : ℕ} {μ : ℝ} (hmem : μ ∈ g.tendstoGtElimDistinct i₀)
     (hi : i₀ < n) : t.rangeCardBound n d μ = if d < t.cardBound_2 i₀ then 1 else 0 := by
-  unfold TowerConstantsImpl.rangeCardBound
+  unfold AntitoneWindowProfile.rangeCardBound
   rw [Finset.sum_eq_single_of_mem i₀ (Finset.mem_range.mpr hi)]
   · split_ifs
     · exact Set.indicator_of_mem hmem _
@@ -75,9 +75,9 @@ theorem cardBoundIdentity_12 {g : TendstoFinsetSumCondition} {L : ℕ} (t : Towe
     · exact Set.indicator_of_notMem (fun h' => hj (iEqJ_24 h' hmem)) _
     · rfl
 
-theorem valueEqZero_1329 {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {n d : ℕ} {μ : ℝ}
+theorem valueEqZero_1329 {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {n d : ℕ} {μ : ℝ}
     (h' : ∀ i < n, μ ∉ g.tendstoGtElimDistinct i) : t.rangeCardBound n d μ = 0 := by
-  unfold TowerConstantsImpl.rangeCardBound
+  unfold AntitoneWindowProfile.rangeCardBound
   refine Finset.sum_eq_zero fun i hi => ?_
   split_ifs
   · exact Set.indicator_of_notMem (h' i (Finset.mem_range.mp hi)) _
@@ -100,9 +100,9 @@ theorem existsNeZeroPrime_2 (hS : NeZeroMeasurableConditionCondition) : ∃ cF :
   intro w sc g hAddLeFoldl q₀ _ hq hLogLePow_13 l L hAlgebraMapEqLL hIcoInclusion a m hm ha ha1Impl _ haw k hmkImpl hlowImpl hupImpl sinInProof_4
   have subIff_4 : (towerConstants_16 g l L m hAlgebraMapEqLL).n ≤ m := towerConstantsLeM g l L m hAlgebraMapEqLL
   have hAevalIdentity_40 : ((towerConstants_16 g l L m hAlgebraMapEqLL).trunc (towerConstants_16 g l L m hAlgebraMapEqLL).n).of_applyInProof =
-      (towerConstants_16 g l L m hAlgebraMapEqLL).rangeCardBound g.K := TowerConstantsImpl.truncIdentity_5 _
+      (towerConstants_16 g l L m hAlgebraMapEqLL).rangeCardBound g.K := AntitoneWindowProfile.truncIdentity_5 _
   have hIs : MeasurableCondition sc.n ((towerConstants_16 g l L m hAlgebraMapEqLL).trunc (towerConstants_16 g l L m hAlgebraMapEqLL).n).of_applyInProof :=
-    TowerConstantsImpl.measurableConditionTrunc _ (subIff_4.trans hm)
+    AntitoneWindowProfile.measurableConditionTrunc _ (subIff_4.trans hm)
   have hdiscInProof_2 : g.LamCondition ((towerConstants_16 g l L m hAlgebraMapEqLL).trunc (towerConstants_16 g l L m hAlgebraMapEqLL).n).of_applyInProof := by
     rw [hAevalIdentity_40]
     refine ⟨fun d i hi μ hμ μ' hμ' => ?_, fun d μ hμ => valueEqZero_1329 _ hμ⟩

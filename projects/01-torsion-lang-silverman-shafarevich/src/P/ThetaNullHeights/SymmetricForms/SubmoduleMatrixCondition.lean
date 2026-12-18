@@ -7,7 +7,7 @@ noncomputable section
 namespace Arithmetic.AbelianHeights.ThetaNullHeight.LiftCondition
 open MvPolynomial Arithmetic.V.EffectiveForm NumberField Height Module Fintype Matrix
 
-def ValuationConditionConeCondition : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → BallEtaleSizedIteratesData G → ∀ (s e g : ℕ) (𝒞 : Cone) (𝓗 : ConeFintypeDecEqLabelData 𝒞 g) (E : FieldCharZeroCharZeroQuotData)
+def ValuationConditionConeCondition : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → BallEtaleSizedIteratesData G → ∀ (s e g : ℕ) (𝒞 : Cone) (𝓗 : ConeFintypeDecEqLabelData 𝒞 g) (E : FieldCharZeroCharZeroQuotData)
   [DecidableEq E.τ] (F : Type) [Field F] [CharZero F] (w : 𝒞.θ ⊕ 𝒞.η → E.K) (a₀ : 𝒞.θ) (T : E.τ → 𝒞.θ)
   (aevalEqPolynomial : E.τ → Derivation ℚ E.K E.K) (x : 𝒞.θ ⊕ 𝒞.η → F) (v : E.τ → 𝒞.θ ⊕ 𝒞.η → F) (E₀ : Fin g → 𝓗.E) (f₀ : 𝒞.Φ),
   𝓗.SizedImpl s → s ≤ e → FilterCondition e E w (.inl a₀) (.inl ∘ T) aevalEqPolynomial x v → 𝓗.AevalIsUnitCondition x → aeval x (𝓗.D E₀) ≠ 0 →
@@ -15,14 +15,14 @@ def ValuationConditionConeCondition : Prop := ∀ G : ℕ → ℕ, ValuationCond
     (𝓗.AevalIsUnitCondition w ∧ aeval w (𝓗.D E₀) ≠ 0 ∧ aeval w (𝒞.W f₀) ≠ 0 ∧
       ∀ t, ConeFintypeDecEqLabelData.EqnCondition 𝒞 x (v t) ∧ v t (.inl a₀) = 0 ∧ ∀ t', v t (.inl (T t')) = if t = t' then 1 else 0)
 
-def ValuationConditionConeCondition_2 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → BallEtaleSizedIteratesData G → ∀ (s e g : ℕ) (𝒞 : Cone) (𝓗 : ConeFintypeDecEqLabelData 𝒞 g) (E : FieldCharZeroCharZeroQuotData)
+def ValuationConditionConeCondition_2 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → BallEtaleSizedIteratesData G → ∀ (s e g : ℕ) (𝒞 : Cone) (𝓗 : ConeFintypeDecEqLabelData 𝒞 g) (E : FieldCharZeroCharZeroQuotData)
   [DecidableEq E.τ] (F : Type) [Field F] [CharZero F] (w : 𝒞.θ ⊕ 𝒞.η → E.K) (a₀ : 𝒞.θ) (T : E.τ → 𝒞.θ)
   (aevalEqPolynomial : E.τ → Derivation ℚ E.K E.K) (x : 𝒞.θ ⊕ 𝒞.η → F) (v : E.τ → 𝒞.θ ⊕ 𝒞.η → F),
   𝓗.SizedImpl s → s ≤ e → FilterCondition e E w (.inl a₀) (.inl ∘ T) aevalEqPolynomial x v → Exceptional (G^[9] e) (x ∘ .inl ∘ T) ∨
     ∃ (k : ℕ) (col : Fin k → E.τ × 𝓗.E), MatrixGtColCondition (fun c q => 𝓗.conjIdentity w a₀ (fun l => aevalEqPolynomial q.1 (w l)) c q.2) col ∧
       MatrixGtColCondition (fun c q => 𝓗.conjIdentity x a₀ (v q.1) c q.2) col
 
-def ValuationConditionNumberField_4 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → BallEtaleSizedIteratesData G → ∀ (e : ℕ) (E : FieldCharZeroCharZeroQuotData) (ι F : Type) [Fintype ι]
+def ValuationConditionNumberField_4 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → BallEtaleSizedIteratesData G → ∀ (e : ℕ) (E : FieldCharZeroCharZeroQuotData) (ι F : Type) [Fintype ι]
   [Field F] [NumberField F] (w : ι → E.K) (x : ι → F), IsEmpty E.τ → E.FamImpl e w → Specialises w x →
     logHeight x ≤ G^[9] e * finrank ℚ F
 

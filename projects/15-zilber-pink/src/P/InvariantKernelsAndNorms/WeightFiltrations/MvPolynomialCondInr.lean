@@ -1,7 +1,7 @@
 import P.InvariantKernelsAndNorms.WeightFiltrations.PowEqRange
 import P.InvariantKernelsAndNorms.SymplecticHeckeMatrices.FintypeLinearCombinationInjectiveHasDerivAt
 import P.InvariantKernelsAndNorms.WeightFiltrations.SubmoduleSubmoduleSubMembership
-import P.PureShimuraVarieties.HermitianSymmetricDomains.Count
+import P.PureShimuraVarieties.HermitianSymmetricDomains.SumDivPowLeOfCardLe
 
 set_option autoImplicit false
 noncomputable section

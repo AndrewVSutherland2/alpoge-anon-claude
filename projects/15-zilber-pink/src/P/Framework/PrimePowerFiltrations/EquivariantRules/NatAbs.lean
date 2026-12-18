@@ -134,7 +134,7 @@ theorem matrixCondition_32 {x : PartitionPath MixedAlphabetIndex} (h : x.IsFinit
   have homogeneousComponentMemMove : ∀ i, g i • W.F x = W.F (PartitionPath.move (g i : Equiv.Perm MixedSampleSpace) x) :=
     fun i => W.moveIdentity (g i) ⟨I, hI⟩
   have hsum : ∀ n, ∃ y : PartitionPath MixedAlphabetIndex, y.IsFiltrationOn ((Finset.range n).biUnion J) ∧
-      ResidueGeometry.succBoxMem (fun i => g i • W.F x) n = W.F y := by
+      ResidueGeometry.partialBoxSum (fun i => g i • W.F x) n = W.F y := by
     intro n; induction n with
     | zero => exact ⟨PartitionPath.zero, PartitionPath.aevalIff_6, by rw [W.valueEqZero_25]; rfl⟩
     | succ n ih =>
@@ -149,7 +149,7 @@ theorem matrixCondition_32 {x : PartitionPath MixedAlphabetIndex} (h : x.IsFinit
   exact W.matrixEqZero_14 hy (hgx N) (disjointRange hJImpl N)
 
 theorem matrixEqZero_87 {I : Finset MixedAlphabetIndex} {x : PartitionPath MixedAlphabetIndex} (h : x.IsFiltrationOn I) {y : W.M.F}
-    (hy : StepIntegrableCondition W I y) : conePairing (W.F x) y = 0 := by
+    (hy : StepsMemDisjointStepClosure W I y) : conePairing (W.F x) y = 0 := by
   refine matrixEqZero_31 (matrixCondition_32 ⟨I, h⟩) (moveIdentity_13 h) ?_ hy
   rintro U ⟨I', hd, x', b, -, hx', rfl⟩
   rw [matrixEqMul_18 fun a => by rw [inf_comm, mul_comm]; exact stepIdentity_84 h hx' hd a b,
@@ -189,7 +189,7 @@ theorem natAbsStep {I : Finset MixedAlphabetIndex} {y : W.M.F} (h : RenamingDisj
   rw [natAbsIdentity_24, ← stepEqAct_2, h g I' hg hd]
 
 theorem matrixIdentity_660 {I : Finset MixedAlphabetIndex} {x : PartitionPath MixedAlphabetIndex} (h : x.IsFiltrationOn I) (a : ℝ) {y z : W.M.F}
-    (hy : StepIntegrableCondition W I y) (hz : StepIntegrableCondition W I z) :
+    (hy : StepsMemDisjointStepClosure W I y) (hz : StepsMemDisjointStepClosure W I z) :
     conePairing (natAbsInProof_14 ((W.F x).step a)) (y ⊞₂ z) =
       conePairing (natAbsInProof_14 ((W.F x).step a)) y + conePairing (natAbsInProof_14 ((W.F x).step a)) z := by
   have hF : conePairing (W.F x) (y ⊞₂ z) = conePairing (W.F x) y + conePairing (W.F x) z := by
@@ -203,24 +203,24 @@ theorem matrixConditionNatAbs {I : Finset MixedAlphabetIndex} {x : PartitionPath
   obtain ⟨g, J, hJImpl, hgx⟩ := pairwiseGtDisjoint_3 h
   have hz : ∀ i, g i • natAbsInProof_14 ((W.F x).step a) = natAbsInProof_14 ((W.F (PartitionPath.move (g i) x)).step a) :=
     fun i => by rw [natAbsIdentity_24, W.act_step_eq_step_move (g i) x a ⟨I, h⟩]
-  have off : ∀ {N i}, i ≠ N → StepIntegrableCondition W (J N) (g i • natAbsInProof_14 ((W.F x).step a)) := fun hi => by
+  have off : ∀ {N i}, i ≠ N → StepsMemDisjointStepClosure W (J N) (g i • natAbsInProof_14 ((W.F x).step a)) := fun hi => by
     rw [hz]
     exact RenamingDisjointCondition.existsMvPolynomialAeval (natAbsStep (moveIdentity_4 (hgx _)) a) (hJImpl hi.symm)
   refine rNonposRoot g fun N => ?_
   rw [matrixIdentity, hz N]
   suffices ∀ n ≤ N, conePairing (natAbsInProof_14 ((W.F (PartitionPath.move (g N) x)).step a))
-      (ResidueGeometry.succBoxMem (fun i => g i • natAbsInProof_14 ((W.F x).step a)) n) = 0 from this N le_rfl
+      (ResidueGeometry.partialBoxSum (fun i => g i • natAbsInProof_14 ((W.F x).step a)) n) = 0 from this N le_rfl
   intro n hn
   induction n with
   | zero => exact matrixEqZero _
   | succ n ih =>
-    rw [ResidueGeometry.succBoxMem, matrixIdentity_660 (hgx N) a
+    rw [ResidueGeometry.partialBoxSum, matrixIdentity_660 (hgx N) a
       (SmulBoxSpanDisjointUnionRightData.succBoxMem (isClosedInProof_5 _).1 fun i hi => off (by omega))
       (off (by omega)), ih (by omega), hz n,
       matrixEqZero_119 (stepIdentity_84 (hgx N) (hgx n) (hJImpl (by omega)) a a), add_zero]
 
 theorem stepWord {I : Finset MixedAlphabetIndex} {U : W.M.Sub Unit} (hU : U ∈ stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration W.F I)
-    {S : W.M.Sub ι} (hS : StepIntegrableCondition_2 W I S) : rank (M := W.M) (S ⊓ U.pow ι) = rank S * rank U := by
+    {S : W.M.Sub ι} (hS : MemDisjointStepClosure W I S) : rank (M := W.M) (S ⊓ U.pow ι) = rank S * rank U := by
   obtain ⟨x, a, -, hx, rfl⟩ := hU
   set X := SubmoduleSystem.Sub.pow ι ((W.F x).step a)
   set l := rank ((W.F x).step a)
@@ -241,7 +241,7 @@ theorem stepWord {I : Finset MixedAlphabetIndex} {U : W.M.Sub Unit} (hU : U ∈ 
       rw [word B hB]; ring)]
 
 theorem matrixEqZero_36 {I : Finset MixedAlphabetIndex} {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x)
-    (hy : StepIntegrableCondition W I y) : conePairing x y = 0 := by
+    (hy : StepsMemDisjointStepClosure W I y) : conePairing x y = 0 := by
   refine matrixEqZero_31 hN hx (fun U hU => ?_) hy
   obtain ⟨I', hd, hU⟩ := hU
   rw [matrixEqMul_18 (fun a => ?_), valueEqZero_92 hN, mul_zero]

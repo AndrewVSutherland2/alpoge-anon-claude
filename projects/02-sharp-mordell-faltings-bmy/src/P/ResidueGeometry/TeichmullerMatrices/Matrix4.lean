@@ -5,7 +5,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (CondSuccCondition subgroupSub MatrixZModCondition)
+open ArithmeticProofFramework.PrimePowerModules (ShiftClose subgroupSub OppositeFiltrationPair)
 
 namespace SubmoduleZModCondition_6
 
@@ -48,12 +48,12 @@ theorem matrixInProof_434 [NeZero p] {σ : Type} [Fintype σ] [DecidableEq σ] (
   rw [e]
   exact (Pi.basisFun (ResidueGeometry.PrimeFieldClosure p) σ).linearIndependent.units_smul u
 
-theorem yIdentity_6 (lim : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} (N : MatrixZModCondition M) {y z : M.F} (hy : N.DifferentiableOnIccCondition y)
+theorem yIdentity_6 (lim : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} (N : OppositeFiltrationPair M) {y z : M.F} (hy : N.PairingsCancelOnSteps y)
     (s : ℕ → (ResidueGeometry.PrimeFieldClosure p)ˣ) (h : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (s D)) • y) z) : z = y := by
   have fix : (fun D => subgroupSub (N.tor p D (s D)) • y) = fun _ => y :=
-    funext fun D => ArithmeticProofFramework.PrimePowerModules.subgroupSubEqX fun a => MatrixZModCondition.stabInProof (hy a) _
+    funext fun D => ArithmeticProofFramework.PrimePowerModules.subgroupSubEqX fun a => OppositeFiltrationPair.stabInProof (hy a) _
   rw [fix] at h
-  have const : AtTopCondition_2 p (fun _ => y) y := ⟨0, .of_forall fun _ => CondSuccCondition.reflImpl y (by simp)⟩
+  have const : AtTopCondition_2 p (fun _ => y) y := ⟨0, .of_forall fun _ => ShiftClose.reflImpl y (by simp)⟩
   exact (lim p M fun _ => y).2.1 z y h const
 
 end SubmoduleZModCondition_6

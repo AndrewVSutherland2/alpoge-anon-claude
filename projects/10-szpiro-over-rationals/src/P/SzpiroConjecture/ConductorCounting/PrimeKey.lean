@@ -59,13 +59,13 @@ private lemma componentCountEqValuation (iffInProof_4 : PrimeWeierstrassCurveCon
     (hred : CorollariesConductorCountCondition p A B) (hD : negCubicDiscr A B ≠ 0) {W : WeierstrassCurve ℤ_[p]}
     {κ : KodairaSymbol} (hW : IsModelOf W ((shortWeierstrass A B).baseChange ℚ_[p]))
     (hκ : IsTateFormImpl W κ) : corollariesInProof_14 p A B + κ.componentCountImpl = W.Δ.valuation + 1 := by
-  obtain ⟨u, hu, hc₄, hValueNeZero_19, hΔ⟩ := uNePow hW
+  obtain ⟨u, hu, hc₄, argumentInProof_432, hΔ⟩ := uNePow hW
   have weierstrassCurve_32 : W.Δ ≠ 0 := fun h ↦ by simp [h, hu, hD] at hΔ
   have hNormIdentity_24 : ‖(48 : ℚ_[p])‖ = 1 := by simpa using normEqOne_46 hp 4 1
   have hNormIdentity_44 : ‖(864 : ℚ_[p])‖ = 1 := by simpa using normEqOne_46 hp 5 3
   have hNormIdentity_42 : ‖(16 : ℚ_[p])‖ = 1 := by simpa using normEqOne_46 hp 4 0
   have hNormIdentity_40 : ‖(W.c₄ : ℚ_[p])‖ = ‖u‖ ^ 4 * ‖(A : ℚ_[p])‖ := by simp [hc₄, hNormIdentity_24]
-  have hNormIdentity_41 : ‖(W.c₆ : ℚ_[p])‖ = ‖u‖ ^ 6 * ‖(B : ℚ_[p])‖ := by simp [hValueNeZero_19, hNormIdentity_44]
+  have hNormIdentity_41 : ‖(W.c₆ : ℚ_[p])‖ = ‖u‖ ^ 6 * ‖(B : ℚ_[p])‖ := by simp [argumentInProof_432, hNormIdentity_44]
   have hPowBound_105 : ‖(W.Δ : ℚ_[p])‖ = ‖u‖ ^ 12 * ‖(negCubicDiscr A B : ℚ_[p])‖ := by simp [hΔ, hNormIdentity_42]
   obtain ⟨-, h₀, h₁, h₂⟩ := iffInProof_4 p hp W κ weierstrassCurve_32 hκ
   rcases lt_trichotomy ‖u‖ 1 with hlt | heq | hgt

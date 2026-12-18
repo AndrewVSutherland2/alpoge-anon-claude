@@ -80,10 +80,10 @@ theorem unfoldHa : MvPolynomialInjectiveCondition := by
   · rw [mul_sub, coeff_sub]
     have h1 := finsuppSingle_53 _ (renameIdentity_24 he F a m)
     have h2 := finsuppSingle_53 _ (renameIdentity_24 he F a' m)
-    have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+    have argumentInProof_397 : Real.log 2 ≤ 1 := by
       have := Real.log_two_lt_d9
       linarith
-    have h3 := mul_le_mul_of_nonneg_left differentiableOnEqExp hAevalGtElim
+    have h3 := mul_le_mul_of_nonneg_left argumentInProof_397 hAevalGtElim
     have h4 := mul_le_mul_of_nonneg_left (arithmeticBound_21 ((rename e F * monomial a 1).coeff m)
       ((rename e F * monomial a' 1).coeff m)) hAevalGtElim
     nlinarith

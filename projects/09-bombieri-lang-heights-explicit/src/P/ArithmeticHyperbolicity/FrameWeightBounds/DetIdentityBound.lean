@@ -110,8 +110,8 @@ theorem ptsLeFderiv (fderivInProof_19 : DepLamAllDepData) (hclosedInProof_3 : Co
       η z ≠ 0 → X z ∈ C.pts →
         -(β : ℝ) * measurableEqCons (X z) (deriv X z) ≤ fderivInProof (fun t => Real.log (distBound_4 (matrixInProof_115 c (X t)) (η t))) z 1 := by
   obtain ⟨b, hb0Impl, hb⟩ := ToConeComplexOrderTheory.derivLeFderiv hclosedInProof_3 toConeInProof hc
-  refine ⟨⌈b⌉₊ + 1, le_add_self, fun X η z hX hη hValueNonneg_21 hValueEqZero_22 => le_trans ?_ (hb X η z hX hη hValueNonneg_21 hValueEqZero_22)⟩
-  have hf : 0 ≤ measurableEqCons (X z) (deriv X z) := (((fderivInProof_19 N 0).2 (X z) hValueEqZero_22.1).2 (deriv X z)).2.1
+  refine ⟨⌈b⌉₊ + 1, le_add_self, fun X η z hX hη hValueNonneg_21 argumentInProof_423 => le_trans ?_ (hb X η z hX hη hValueNonneg_21 argumentInProof_423)⟩
+  have hf : 0 ≤ measurableEqCons (X z) (deriv X z) := (((fderivInProof_19 N 0).2 (X z) argumentInProof_423.1).2 (deriv X z)).2.1
   have : b ≤ ((⌈b⌉₊ + 1 : ℕ) : ℝ) := by push_cast; linarith [Nat.le_ceil b]
   nlinarith
 
@@ -188,13 +188,13 @@ theorem detIdentityBound_2 (hL : SpaceContDiffAtCondition) (hG : ClosedBallContD
     have h1 := (hqCImpl t ht').log (hCastPosIdentity t ht').ne'
     have h2 := (hnCImpl t ht').log (hContDiffEqContDiffId t ht').ne'
     rw [hu, addIdentity_29 h1 (contDiffAt_const.mul h2), mulIdentity_61 _ h2]
-    have differentiableOnEqExp : fderivInProof (fun s => Real.log (detIdentity (X s))) t 1 = measurableEqCons (X t) (deriv X t) := by
+    have argumentInProof_397 : fderivInProof (fun s => Real.log (detIdentity (X s))) t 1 = measurableEqCons (X t) (deriv X t) := by
       have hf : ContDiffAt ℝ 2 (fun y : Space N => Real.log (detIdentity y)) (X t) :=
         contDiffGt.contDiffAt.log (hContDiffEqContDiffId t ht').ne'
       have h3 := hL.2.1 ℂ (Space N) (fun y => Real.log (detIdentity y)) X t 1 hf (hAnalyticOnNhdIdentity_3 t ht')
       rw [show (fun s => Real.log (detIdentity (X s))) = (fun y : Space N => Real.log (detIdentity y)) ∘ X from rfl, h3]
       exact (((fderivInProof_19 N 0).2 (X t) (hXne t ht')).2 (deriv X t)).1
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     have hValueNonneg_21 : η t ≠ 0 := by
       intro h0
       have h4 := hCastPosIdentity t ht'

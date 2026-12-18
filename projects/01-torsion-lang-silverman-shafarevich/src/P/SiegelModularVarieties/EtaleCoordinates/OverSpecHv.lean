@@ -86,13 +86,13 @@ private lemma symIdentity_69 (coreInProof_43 : IntermediateFieldAnalyticAtCondit
     have prodEqMul : A * MatrixSuccCondition * (Aᵀ * MatrixSuccCondition) = -1 := by rw [← mul_assoc, hA, hJcImpl, castMatrixEqMatrix_4, J_squared]
     rw [m1, prodEqMul, neg_mulVec, neg_mulVec, one_mulVec, smul_neg, neg_inj] at h
     exact h
-  have hMvPolynomialEqZero_2 : fromRows (sym v') (1 : Pt g) *ᵥ (j *ᵥ inrSubmodule (sym v) y) =
+  have argumentInProof_415 : fromRows (sym v') (1 : Pt g) *ᵥ (j *ᵥ inrSubmodule (sym v) y) =
       fromRows (sym v') (1 : Pt g) *ᵥ (κ • inrSubmodule (sym v') (A *ᵥ y)) := by
     rw [hX, hX', mulVec_add, mulVec_smul, smul_add, smul_smul, intermediateFieldAdjoin_53 y, mul_div_assoc] at modInProof
     rw [mulVec_mulVec, ← hP, ← mulVec_mulVec, mulVec_smul]
     exact add_right_cancel modInProof
   funext i
-  have := congrFun hMvPolynomialEqZero_2 (Sum.inr i)
+  have := congrFun argumentInProof_415 (Sum.inr i)
   simpa [fromRows_mulVec] using this
 
 theorem overSpecHv : SymInrSubmoduleCondition := by

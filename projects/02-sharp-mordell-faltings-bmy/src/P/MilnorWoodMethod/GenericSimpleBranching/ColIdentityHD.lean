@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem colIdentityHD : ArithmeticCondition_560 := by
   intro existsCastSubmatrix dl colIdentity A γ k d φ f u hA hk ⟨hφ, hf, he, hD⟩

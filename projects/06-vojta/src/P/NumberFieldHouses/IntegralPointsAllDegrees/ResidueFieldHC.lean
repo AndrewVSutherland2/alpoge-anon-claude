@@ -14,7 +14,7 @@ theorem addLeExp_6 {F : Type} [Field F] [NumberField F] {j : ℕ}
     (hj : j ≤ Module.finrank ℚ F) : 2 * ((j : ℝ) + 1) ≤ Real.exp (2 * cfInProof_2 F) := by
   have hd1Impl : (1 : ℝ) ≤ Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hjR : (j : ℝ) ≤ Module.finrank ℚ F := by exact_mod_cast hj
-  have differentiableOnEqExp := Real.log_nonneg hd1Impl
+  have argumentInProof_397 := Real.log_nonneg hd1Impl
   have hr := AllDegreesForm.valueNonneg_11 F
   have he1 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   have he2Impl : (4 : ℝ) ≤ Real.exp 2 := by
@@ -52,16 +52,16 @@ theorem residueFieldHC : ModelInProof := by
   have hfe := AllDegreesForm.oneBound_11 (F := F)
   have hArithmeticEqSumNonneg : ∀ f : F[X], 0 ≤ Arithmetic.D.hU f := fun f => Finset.sum_nonneg fun _ _ => Arithmetic.D.PairFilterLogUpdateCommData.abcStatementNonneg_3 _
   have hToNNRealEqCoeToNNReal_4 : 0 ≤ matrixInProof_188 G := Finset.sum_nonneg fun i _ => hArithmeticEqSumNonneg _
-  set constantZeroImpl : ℝ := matrixInProof_188 G + 2 * cfInProof_2 F with constantZeroInProof_9
-  have hB0 : 0 ≤ constantZeroImpl := by rw [constantZeroInProof_9]; linarith
+  set argumentInProof_141 : ℝ := matrixInProof_188 G + 2 * cfInProof_2 F with constantZeroInProof_9
+  have hB0 : 0 ≤ argumentInProof_141 := by rw [constantZeroInProof_9]; linarith
   have h0 : house (0 : F) = 0 := by simpa using house_intCast (K := F) 0
   set S := (algebraMap (𝓞 F) F).range with hS
   set c : F := (m : F) with hCEqAdd
   have hinj : Function.Injective (algebraMap (𝓞 F) F) := FaithfulSMul.algebraMap_injective _ _
   have hc : c ≠ 0 := fun h => hm0 (hinj (by rw [map_zero]; exact h))
   have hmSImpl : c ∈ S := ⟨m, rfl⟩
-  have hContDiffOnIdentity : house c ≤ Real.exp constantZeroImpl := (Arithmetic.D.NumberFieldDenMvPolynomialCofData.houseLeExp m).trans (Real.exp_le_exp.2 hlm)
-  have hCoeffMemSubring : ∀ i k, c * (G.coeff i).coeff k ∈ S ∧ house (c * (G.coeff i).coeff k) ≤ Real.exp constantZeroImpl := by
+  have hContDiffOnIdentity : house c ≤ Real.exp argumentInProof_141 := (Arithmetic.D.NumberFieldDenMvPolynomialCofData.houseLeExp m).trans (Real.exp_le_exp.2 hlm)
+  have hCoeffMemSubring : ∀ i k, c * (G.coeff i).coeff k ∈ S ∧ house (c * (G.coeff i).coeff k) ≤ Real.exp argumentInProof_141 := by
     intro i k
     by_cases hmem : (⟨i, k⟩ : (_ : ℕ) × ℕ) ∈ G.support.sigma fun i => (G.coeff i).support
     · obtain ⟨hy1, hy2⟩ := hy _ hmem
@@ -77,9 +77,9 @@ theorem residueFieldHC : ModelInProof := by
       exact ⟨S.zero_mem, (Real.exp_pos _).le⟩
   have hNatDegreeEqNatDegreeCMulLe : (C (C c) * G).natDegree ≤ N := (natDegree_C_mul_le _ _).trans hdegImpl.le
   have hCoeffMembership_3 : ∀ i k, c * ((mvPolynomialDvdAeval (l : F) G).coeff i).coeff k ∈ S ∧
-      house (c * ((mvPolynomialDvdAeval (l : F) G).coeff i).coeff k) ≤ (N + 1) * ((2 * (l + 1)) ^ N * Real.exp constantZeroImpl) := by
+      house (c * ((mvPolynomialDvdAeval (l : F) G).coeff i).coeff k) ≤ (N + 1) * ((2 * (l + 1)) ^ N * Real.exp argumentInProof_141) := by
     intro i k
-    have h := coeffLePow_3 (l := l) S hNatDegreeEqNatDegreeCMulLe (Real.exp_pos constantZeroImpl).le
+    have h := coeffLePow_3 (l := l) S hNatDegreeEqNatDegreeCMulLe (Real.exp_pos argumentInProof_141).le
       (fun i k => by rw [coeff_C_mul, coeff_C_mul]; exact (hCoeffMemSubring i k).1)
       (fun i k => by rw [coeff_C_mul, coeff_C_mul]; exact (hCoeffMemSubring i k).2) i k
     rwa [mulIdentity_251, polynomialIdentity_15, coeff_C_mul, coeff_C_mul] at h
@@ -116,10 +116,10 @@ theorem residueFieldHC : ModelInProof := by
       · exact S.zero_mem
     · rw [hcoefImpl, coeff_eq_zero_of_natDegree_lt (p := submonoidInProof) (n := i) (by omega), map_zero, coeff_zero, zero_mul]
       exact S.zero_mem
-  set B1Impl : ℝ := (N + 1) * ((2 * (l + 1)) ^ N * Real.exp constantZeroImpl) with hB1
+  set B1Impl : ℝ := (N + 1) * ((2 * (l + 1)) ^ N * Real.exp argumentInProof_141) with hB1
   have hTaylorOne_2 : 0 ≤ B1Impl := by positivity
   have logMax_18 : ∀ i k, i < N → house ((SubringMvPolynomialCondition.coeff i).coeff k) ≤
-      ((a * N : ℕ) + 1) * ((2 * (j + 1)) ^ (a * N) * B1Impl) * Real.exp constantZeroImpl ^ (N - 1) := by
+      ((a * N : ℕ) + 1) * ((2 * (j + 1)) ^ (a * N) * B1Impl) * Real.exp argumentInProof_141 ^ (N - 1) := by
     intro i k hi
     rw [hfac i k hi]
     refine (house_mul_le _ _).trans (mul_le_mul ?_ ?_ (house_nonneg _) (by positivity))
@@ -141,7 +141,7 @@ theorem residueFieldHC : ModelInProof := by
     have hb1 : 9 * ((a : ℝ) * N) ≤ algebraMapIdentity a N 1 := by rw [hbase]; nlinarith
     have hTaylorOne : (1 : ℝ) ≤ algebraMapIdentity a N 1 := by linarith
     exact hb1.trans (le_self_pow₀ hTaylorOne (by norm_num))
-  set E : ℝ := a * N + a * N * (2 * cfInProof_2 F) + N + N * (1 + Real.log (l + 1)) + N * constantZeroImpl with hE
+  set E : ℝ := a * N + a * N * (2 * cfInProof_2 F) + N + N * (1 + Real.log (l + 1)) + N * argumentInProof_141 with hE
   have hEX : E ≤ 9 * ((a : ℝ) * N) * X := by
     have hfX : cfInProof_2 F ≤ X := by rw [hX]; linarith
     have hSumNeZero : Real.log ((l : ℝ) + 1) ≤ X := by rw [hX]; linarith
@@ -155,7 +155,7 @@ theorem residueFieldHC : ModelInProof := by
     have frameInProof_6 : (N : ℝ) * cfInProof_2 F ≤ N * X := mul_le_mul_of_nonneg_left hfX (by linarith)
     rw [hE, constantZeroInProof_9]
     nlinarith
-  have hprodImpl : ((a * N : ℕ) + 1) * ((2 * (j + 1)) ^ (a * N) * B1Impl) * Real.exp constantZeroImpl ^ (N - 1) ≤
+  have hprodImpl : ((a * N : ℕ) + 1) * ((2 * (j + 1)) ^ (a * N) * B1Impl) * Real.exp argumentInProof_141 ^ (N - 1) ≤
       Real.exp (algebraMapIdentity a N 1 ^ 3 * X) := by
     have e1 : ((a * N : ℕ) : ℝ) + 1 ≤ Real.exp (a * N) := by
       have := Real.add_one_le_exp ((a * N : ℕ) : ℝ)
@@ -174,15 +174,15 @@ theorem residueFieldHC : ModelInProof := by
         exact mul_le_mul_of_nonneg_right he1 (by positivity)
       rw [Real.exp_nat_mul]
       exact pow_le_pow_left₀ (by positivity) h2 N
-    have e5 : Real.exp constantZeroImpl * Real.exp constantZeroImpl ^ (N - 1) = Real.exp (N * constantZeroImpl) := by
+    have e5 : Real.exp argumentInProof_141 * Real.exp argumentInProof_141 ^ (N - 1) = Real.exp (N * argumentInProof_141) := by
       rw [← pow_succ', Nat.sub_add_cancel hN1, Real.exp_nat_mul]
-    calc ((a * N : ℕ) + 1) * ((2 * (j + 1)) ^ (a * N) * B1Impl) * Real.exp constantZeroImpl ^ (N - 1)
+    calc ((a * N : ℕ) + 1) * ((2 * (j + 1)) ^ (a * N) * B1Impl) * Real.exp argumentInProof_141 ^ (N - 1)
         = (((a * N : ℕ) : ℝ) + 1) * (2 * ((j : ℝ) + 1)) ^ (a * N) * ((N : ℝ) + 1) * (2 * ((l : ℝ) + 1)) ^ N *
-            (Real.exp constantZeroImpl * Real.exp constantZeroImpl ^ (N - 1)) := by
+            (Real.exp argumentInProof_141 * Real.exp argumentInProof_141 ^ (N - 1)) := by
           rw [hB1]
           ring
       _ ≤ Real.exp (a * N) * Real.exp (a * N * (2 * cfInProof_2 F)) * Real.exp N *
-            Real.exp (N * (1 + Real.log (l + 1))) * Real.exp (N * constantZeroImpl) := by
+            Real.exp (N * (1 + Real.log (l + 1))) * Real.exp (N * argumentInProof_141) := by
           rw [e5]
           gcongr
       _ = Real.exp E := by

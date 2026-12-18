@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -30,7 +30,7 @@ theorem rLePow_3 : ∃ c : ℕ, ∀ {h₀ : ℕ} {w : ZeroFreeHalfPlane.PairMemD
     ∀ s : mvPolynomialInProof_2 w sc h η (matrixInProof_374 h₀ P) q D R o ε,
       ∃ s' : mvPolynomialInProof_2 w sc h η (matrixInProof_171 h₀ P) q D R o (ε + Real.sqrt (m * ((k₁ - k₀ : ℤ) * η) / 2 ^ h₀) + o₁ sc),
         s'.y = s.y ∧ ∀ δ : ℝ, ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η (matrixInProof_374 h₀ P)) s.y lo U δ →
-          ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η (matrixInProof_171 h₀ P)) s'.y lo (U - 5 * Real.log sc.T) (2 * δ + ResidueFamilyEstimates.artinLSeries_4 sc) := by
+          ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η (matrixInProof_171 h₀ P)) s'.y lo (U - 5 * Real.log sc.T) (2 * δ + ResidueFamilyEstimates.tRpowNegInv27 sc) := by
   obtain ⟨c, hc⟩ := dBound_6
   refine ⟨c, ?_⟩
   intro h₀ w sc h η m k₀ k₁ lo U zc z σ _ _ P q _ D R o ε S S₁ realInProof_39 hT he hS hP hh hη hk hzcImpl hz hz1Impl hcard
@@ -69,4 +69,4 @@ theorem rLePow_3 : ∃ c : ℕ, ∀ {h₀ : ℕ} {w : ZeroFreeHalfPlane.PairMemD
     exact ⟨(hS _ (matrixInProof_474 h₀ hP x)).1 (Q x) (hQ x).1 (by linarith [(hQ x).2]),
       (hS _ (matrixInProof_405 h₀ hP x)).1 (Q x) (hQ x).1 (by linarith [(hQ x).2])⟩
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

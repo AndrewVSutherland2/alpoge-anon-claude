@@ -46,18 +46,18 @@ theorem aevalElim {c : MatrixMvPolynomialCondition D.n ℂ} (h : elimAddCases D 
     rw [mulVec_smul, show (Pi.single i 1 : MatrixMvPolynomialCondition D.n ℂ) = comapIdentity (Pi.single i 1) from funext fun k => by
       simp [comapIdentity, Pi.single_apply, apply_ite ofReal]]
     exact N.smul_mem _ ((congrArg (elimAddCases D) (mulIdentity_3 c _)).mpr (comapIdentity_35 a _))
-  have p : x ∈ pts D.L := connectedComponentIn_subset _ _ m
+  have p : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ m
   have cbImpl := comapIdentity_5 p
   have hvImpl : ∀ a, homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ a = I • ad D.L ℂ (comapIdentity x) *ᵥ a := fun a => smul_mulVec _ _ _
-  have sk : ∀ a b, a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ b = -((homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ a) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ b) := fun a b => by
+  have sk : ∀ a b, a ⬝ᵥ killingMatrix D.L ℂ *ᵥ homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ b = -((homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ a) ⬝ᵥ killingMatrix D.L ℂ *ᵥ b) := fun a b => by
     rw [hvImpl, hvImpl, smul_dotProduct, vecMulTransposeDotProductMulVecEq, mulVec_smul, dotProduct_smul, smul_neg, neg_neg]
-  have oneMemPow : ∀ c ∈ N, ∀ v, homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ v = -v → v ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ c = 0 := fun c a v e => by
+  have oneMemPow : ∀ c ∈ N, ∀ v, homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ v = -v → v ⬝ᵥ killingMatrix D.L ℂ *ᵥ c = 0 := fun c a v e => by
     have k := sk (ad D.L ℂ c *ᵥ v) (comapIdentity x)
     rw [mvPolynomialInProof_6.wt cbImpl (a x m v (by
       simp only [mvPolynomialInProof_6, noncommRing, smul_mulVec, sub_mulVec, ← mulVec_mulVec, e, mulVec_neg]; module)), hvImpl, valueEqZero_5, smul_zero,
       mulVec_zero, dotProduct_zero, neg_dotProduct, neg_neg, vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, mulVec_neg, dotProduct_neg, neg_neg] at k
     rw [← neg_neg (v ⬝ᵥ _), ← neg_dotProduct, ← e, ← sk, hvImpl, mulVec_smul, dotProduct_smul, ← k, smul_zero]
-  have nd : ∀ q, (∀ z, z ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ q = 0) → q = 0 := fun q k => eq_zero_of_mulVec_eq_zero (detNeZero p)
+  have nd : ∀ q, (∀ z, z ⬝ᵥ killingMatrix D.L ℂ *ᵥ q = 0) → q = 0 := fun q k => eq_zero_of_mulVec_eq_zero (detNeZero p)
     (funext fun i => (single_one_dotProduct i _).symm.trans (k _))
   have d1 : homogeneousComponentEqBind D.L (comapIdentity x) *ᵥ c ∈ N := by
     rw [hvImpl, mulVecDotProductEq]; exact N.smul_mem _ (neg_mem (id c h _))
@@ -89,7 +89,7 @@ theorem memConnectedComponentInMem_3 (ch : N.EqvSymCondition) (auImpl : N.Subfie
     have c3Impl := ((auImpl D).2.2 _ y0Impl).2.1 _ c1
     have g := powThreeMulVecMulVec c3Impl
     have i := mulEqOne_20 c3Impl
-    have t := mvPolynomialInProof_6.statement_eq_proof_type (comapIdentity_5 (connectedComponentIn_subset _ _ m)) (g.cbImpl i (comapIdentity_5 D.mem)) (by
+    have t := mvPolynomialInProof_6.iff_of_sub_mem (comapIdentity_5 (connectedComponentIn_subset _ _ m)) (g.cbImpl i (comapIdentity_5 D.mem)) (by
       rw [mvPolynomialInProof_6, ← comapIdentityIdentity_2]; exact c2.2)
     refine ⟨fun v a => ?_, fun v a => (t _).2 (g.up i a), i⟩
     have := (g.fderivIdentity i).up (mul_eq_one_comm.1 i) ((t v).1 a)

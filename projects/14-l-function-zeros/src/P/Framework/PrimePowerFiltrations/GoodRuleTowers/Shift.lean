@@ -26,7 +26,7 @@ section PlaceSumIdentityCondition
 
 variable (C : Finset (OnePoint (ZMod p))) {z z' : OnePoint (ZMod p) → M.F} (s : OnePoint (ZMod p))
 
-private theorem invFunInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.IdealIndRenameBindData n n' (z v)) :
+private theorem invFunInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.ConePairingsCancelAt n n' (z v)) :
     ∀ v ∈ C.map (onePointEmbedding p), L2Filtration.PairingsCancelOnSteps n n' (z (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) := by
   intro v hvImpl
   obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hvImpl
@@ -48,14 +48,14 @@ theorem sumBound_10 (u : M.F) : ∑ v ∈ C, conePairing (z v) u ≤ conePairing
   refine le_of_eq_of_le ?_ (matrixBound_6 _ _ _ _ u)
   simp only [Finset.sum_map, invFunEqU]
 
-theorem invFunCard {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.IdealIndRenameBindData n n' (z v)) :
-    RadialMetricAction.IdealIndRenameBindData n n' (fibZMod p C z s) := by
+theorem invFunCard {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.ConePairingsCancelAt n n' (z v)) :
+    RadialMetricAction.ConePairingsCancelAt n n' (fibZMod p C z s) := by
   unfold fibZMod
   refine (L2Filtration.IsOpposite.iffStepAddComm hn).1 (onePointLab _ _ _ _ hn fun v hvImpl => ?_)
   obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hvImpl
   rw [invFunEqU]; exact (L2Filtration.IsOpposite.iffStepAddComm hn).2 (hk u hu)
 
-theorem cardIdentity_36 {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.IdealIndRenameBindData n n' (z v)) (c : ℝ≥0) :
+theorem cardIdentity_36 {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.ConePairingsCancelAt n n' (z v)) (c : ℝ≥0) :
     fibZMod p C (fun v => z v ⊞₂ c • n) s = fibZMod p C z s ⊞₂ ((C.card : ℝ≥0) * c) • n := by
   unfold fibZMod
   have := sumIdentity_6 p _ (fun v => z (Function.invFun (onePointEmbedding p) v)) (onePointEmbedding p s) hn (fun v hvImpl => by
@@ -68,9 +68,9 @@ end PlaceSumIdentityCondition
 structure KeepKeepData (n₀ n₀' n₁ n₁' : M.F) : Prop where
   hValueEqZero_7 : n₀ ⊞₂ n₀' = 0
   hValueEqZero_2 : n₁ ⊞₂ n₁' = 0
-  keep : RadialMetricAction.IdealIndRenameBindData n₀ n₀' n₁
+  keep : RadialMetricAction.ConePairingsCancelAt n₀ n₀' n₁
 
-def KeepCondition (n₀ n₀' n₁ n₁' x : M.F) : Prop := RadialMetricAction.IdealIndRenameBindData n₀ n₀' x ∧ RadialMetricAction.IdealIndRenameBindData n₁ n₁' x
+def KeepCondition (n₀ n₀' n₁ n₁' x : M.F) : Prop := RadialMetricAction.ConePairingsCancelAt n₀ n₀' x ∧ RadialMetricAction.ConePairingsCancelAt n₁ n₁' x
 
 namespace KeepKeepData
 
@@ -78,46 +78,46 @@ variable {n₀ n₀' n₁ n₁' x y : M.F} (T : KeepKeepData n₀ n₀' n₁ n�
 
 include T
 
-private theorem boxKeep_2 (hx : RadialMetricAction.IdealIndRenameBindData n₀ n₀' x) (c : ℝ≥0) : RadialMetricAction.IdealIndRenameBindData n₀ n₀' (x ⊞₂ c • n₁) :=
-  IdealIndRenameBindData.box T.hValueEqZero_7 hx (T.keep.smul c)
+private theorem boxKeep_2 (hx : RadialMetricAction.ConePairingsCancelAt n₀ n₀' x) (c : ℝ≥0) : RadialMetricAction.ConePairingsCancelAt n₀ n₀' (x ⊞₂ c • n₁) :=
+  ConePairingsCancelAt.box T.hValueEqZero_7 hx (T.keep.smul c)
 
 theorem boxOnePoint (hx : KeepCondition n₀ n₀' n₁ n₁' x) (hy : KeepCondition n₀ n₀' n₁ n₁' y) : KeepCondition n₀ n₀' n₁ n₁' (x ⊞₂ y) := by
-  exact ⟨IdealIndRenameBindData.box T.hValueEqZero_7 hx.1 hy.1, IdealIndRenameBindData.box T.hValueEqZero_2 hx.2 hy.2⟩
+  exact ⟨ConePairingsCancelAt.box T.hValueEqZero_7 hx.1 hy.1, ConePairingsCancelAt.box T.hValueEqZero_2 hx.2 hy.2⟩
 
 theorem boxKeep {C : Finset (OnePoint (ZMod p))} {z : OnePoint (ZMod p) → M.F}
     (hz : ∀ v ∈ C, KeepCondition n₀ n₀' n₁ n₁' (z v)) (s) : KeepCondition n₀ n₀' n₁ n₁' (fibZMod p C z s) := by
   exact ⟨invFunCard C s T.hValueEqZero_7 fun v hvImpl => (hz v hvImpl).1, invFunCard C s T.hValueEqZero_2 fun v hvImpl => (hz v hvImpl).2⟩
 
-theorem shift (hx : RadialMetricAction.IdealIndRenameBindData n₀ n₀' x) (c : ℝ≥0) : x ⊞₂ c • (n₀ ⊞₂ n₁) = x ⊞₂ c • n₁ ⊞₂ c • n₀ := by
-  rw [boxIdentity, boxMidIdentityEq (c • n₀), (IdealIndRenameBindData.elimInProof (valueEqZero_12 T.hValueEqZero_7 c) (hx.stepCondition c) ((T.keep.smul c).stepCondition c)).symm]
+theorem shift (hx : RadialMetricAction.ConePairingsCancelAt n₀ n₀' x) (c : ℝ≥0) : x ⊞₂ c • (n₀ ⊞₂ n₁) = x ⊞₂ c • n₁ ⊞₂ c • n₀ := by
+  rw [boxIdentity, boxMidIdentityEq (c • n₀), (ConePairingsCancelAt.elimInProof (valueEqZero_12 T.hValueEqZero_7 c) (hx.stepCondition c) ((T.keep.smul c).stepCondition c)).symm]
 
 theorem elimInProof (hx : KeepCondition n₀ n₀' n₁ n₁' x) (hy : KeepCondition n₀ n₀' n₁ n₁' y) (c : ℝ≥0) :
     x ⊞₂ y ⊞₂ c • (n₀ ⊞₂ n₁) = x ⊞₂ (y ⊞₂ c • (n₀ ⊞₂ n₁)) := by
-  rw [T.shift (IdealIndRenameBindData.box T.hValueEqZero_7 hx.1 hy.1), T.shift hy.1, IdealIndRenameBindData.elimInProof (valueEqZero_12 T.hValueEqZero_2 c) (hx.2.stepCondition c)
-    (hy.2.stepCondition c), IdealIndRenameBindData.elimInProof (valueEqZero_12 T.hValueEqZero_7 c) (hx.1.stepCondition c)
-    ((IdealIndRenameBindData.box T.hValueEqZero_7 hy.1 (T.keep.smul c)).stepCondition c)]
+  rw [T.shift (ConePairingsCancelAt.box T.hValueEqZero_7 hx.1 hy.1), T.shift hy.1, ConePairingsCancelAt.elimInProof (valueEqZero_12 T.hValueEqZero_2 c) (hx.2.stepCondition c)
+    (hy.2.stepCondition c), ConePairingsCancelAt.elimInProof (valueEqZero_12 T.hValueEqZero_7 c) (hx.1.stepCondition c)
+    ((ConePairingsCancelAt.box T.hValueEqZero_7 hy.1 (T.keep.smul c)).stepCondition c)]
 
 theorem distBound (hx : KeepCondition n₀ n₀' n₁ n₁' x) (hy : KeepCondition n₀ n₀' n₁ n₁' y) (c : ℝ≥0) :
     dist (x ⊞₂ c • (n₀ ⊞₂ n₁)) (y ⊞₂ c • (n₀ ⊞₂ n₁)) = dist x y := by
-  rw [T.shift hx.1, T.shift hy.1, IdealIndRenameBindData.distBound (valueEqZero_12 T.hValueEqZero_7 c) ((IdealIndRenameBindData.box T.hValueEqZero_7 hx.1 (T.keep.smul c)).stepCondition c)
-    ((IdealIndRenameBindData.box T.hValueEqZero_7 hy.1 (T.keep.smul c)).stepCondition c), IdealIndRenameBindData.distBound (valueEqZero_12 T.hValueEqZero_2 c) (hx.2.stepCondition c)
+  rw [T.shift hx.1, T.shift hy.1, ConePairingsCancelAt.distBound (valueEqZero_12 T.hValueEqZero_7 c) ((ConePairingsCancelAt.box T.hValueEqZero_7 hx.1 (T.keep.smul c)).stepCondition c)
+    ((ConePairingsCancelAt.box T.hValueEqZero_7 hy.1 (T.keep.smul c)).stepCondition c), ConePairingsCancelAt.distBound (valueEqZero_12 T.hValueEqZero_2 c) (hx.2.stepCondition c)
     (hy.2.stepCondition c)]
 
 theorem shiftElimEq (hx : KeepCondition n₀ n₀' n₁ n₁' x) (hy : KeepCondition n₀ n₀' n₁ n₁' y) (c : ℝ≥0) :
     (c • n₀ ⊞₂ x) ⊞₂ (c • n₁ ⊞₂ y) = x ⊞₂ y ⊞₂ c • (n₀ ⊞₂ n₁) := by
-  rw [T.shift (IdealIndRenameBindData.box T.hValueEqZero_7 hx.1 hy.1), boxMidIdentityEq (c • n₀) x, boxMidIdentityEq (c • n₁) y, boxMidIdentityEq (x ⊞₂ c • n₀),
-    ← IdealIndRenameBindData.elimInProof (valueEqZero_12 T.hValueEqZero_7 c) ((IdealIndRenameBindData.box T.hValueEqZero_7 hy.1 (T.keep.smul c)).stepCondition c) (hx.1.stepCondition c),
-    boxMidIdentityEq (y ⊞₂ c • n₁) x, ← IdealIndRenameBindData.elimInProof (valueEqZero_12 T.hValueEqZero_2 c) (hx.2.stepCondition c) (hy.2.stepCondition c)]
+  rw [T.shift (ConePairingsCancelAt.box T.hValueEqZero_7 hx.1 hy.1), boxMidIdentityEq (c • n₀) x, boxMidIdentityEq (c • n₁) y, boxMidIdentityEq (x ⊞₂ c • n₀),
+    ← ConePairingsCancelAt.elimInProof (valueEqZero_12 T.hValueEqZero_7 c) ((ConePairingsCancelAt.box T.hValueEqZero_7 hy.1 (T.keep.smul c)).stepCondition c) (hx.1.stepCondition c),
+    boxMidIdentityEq (y ⊞₂ c • n₁) x, ← ConePairingsCancelAt.elimInProof (valueEqZero_12 T.hValueEqZero_2 c) (hx.2.stepCondition c) (hy.2.stepCondition c)]
 
-theorem topSetoidMembershipEq (hx : RadialMetricAction.IdealIndRenameBindData n₀ n₀' x) : conePairing x (n₀ ⊞₂ n₁) = conePairing x n₀ + conePairing x n₁ := by
-  rw [boxMidIdentityEq, IdealIndRenameBindData.matrixBound T.hValueEqZero_7 T.keep hx, add_comm]
+theorem topSetoidMembershipEq (hx : RadialMetricAction.ConePairingsCancelAt n₀ n₀' x) : conePairing x (n₀ ⊞₂ n₁) = conePairing x n₀ + conePairing x n₁ := by
+  rw [boxMidIdentityEq, ConePairingsCancelAt.matrixBound T.hValueEqZero_7 T.keep hx, add_comm]
 
 theorem cardIdentity_31 {C : Finset (OnePoint (ZMod p))} {z : OnePoint (ZMod p) → M.F}
     (hz : ∀ v ∈ C, KeepCondition n₀ n₀' n₁ n₁' (z v)) (c : ℝ≥0) (s) :
     fibZMod p C (fun v => z v ⊞₂ c • (n₀ ⊞₂ n₁)) s = fibZMod p C z s ⊞₂ ((C.card : ℝ≥0) * c) • (n₀ ⊞₂ n₁) := by
   rw [memMapInvFunEq (z' := fun v => z v ⊞₂ c • n₁ ⊞₂ c • n₀) C s fun v hvImpl => T.shift (hz v hvImpl).1 c]
   have h1 := cardIdentity_36 (z := fun v => z v ⊞₂ c • n₁) C s T.hValueEqZero_7
-    (fun v hvImpl => IdealIndRenameBindData.box T.hValueEqZero_7 (hz v hvImpl).1 (T.keep.smul c)) c
+    (fun v hvImpl => ConePairingsCancelAt.box T.hValueEqZero_7 (hz v hvImpl).1 (T.keep.smul c)) c
   have h2 := cardIdentity_36 (z := z) C s T.hValueEqZero_2 (fun v hvImpl => (hz v hvImpl).2) c
   rw [h1, h2, ← T.shift (T.boxKeep hz s).1]
 
@@ -129,8 +129,8 @@ theorem valueEqZero_115 {n n' : M.F} (hn : n ⊞₂ n' = 0) {C : Finset (OnePoin
   have h2 := sumBound_10 C s n' (z := z)
   rw [Finset.sum_eq_zero fun v hvImpl => (h v hvImpl).1] at h1
   rw [Finset.sum_eq_zero fun v hvImpl => (h v hvImpl).2] at h2
-  have h3 := invFunCard C s hn fun v hvImpl => (by simp [RadialMetricAction.IdealIndRenameBindData, (h v hvImpl).1, (h v hvImpl).2] : RadialMetricAction.IdealIndRenameBindData n n' (z v))
-  unfold RadialMetricAction.IdealIndRenameBindData at h3; linarith
+  have h3 := invFunCard C s hn fun v hvImpl => (by simp [RadialMetricAction.ConePairingsCancelAt, (h v hvImpl).1, (h v hvImpl).2] : RadialMetricAction.ConePairingsCancelAt n n' (z v))
+  unfold RadialMetricAction.ConePairingsCancelAt at h3; linarith
 
 theorem constMeasure : IsBoundedWeight p 0 := by
   exact IsBoundedWeight.const 0

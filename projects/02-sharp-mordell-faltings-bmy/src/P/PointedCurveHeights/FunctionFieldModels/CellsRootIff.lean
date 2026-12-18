@@ -9,7 +9,7 @@ open NumberField Module IntermediateField IsLocalRing IsDedekindDomain.HeightOne
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field.LaurentSeriesOrderTheory
-open GenusImpl GenusImpl.NormalForms PlaneCurves.NumberFieldMvPolynomialCondition_88
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms PlaneCurves.NumberFieldMvPolynomialCondition_88
 
 section
 variable {R S : Type} [CommRing R] [CommRing S] (ρ : R →+* S)
@@ -213,8 +213,8 @@ theorem cellsRootIff_4 (cells : TopIntSmulSubData) (algebraicIndependentIdentity
     have h := isIntegrallyClosedInProof_5 s.genusInProof _ hC ((discr _ (algebraMap F (AlgebraicClosure F))).1 ⟨(), by simp⟩)
     rw [← hΦ] at h
     exact .of_equiv (Φ.subalgebraMap A).symm.toRingEquiv
-  obtain ⟨genusImpl, order, regular⟩ := degreeLeGenus F _ g _ A hA.2 closed mvPolynomialEqEval
-  refine ⟨_, inferInstance, inferInstance, _, genusImpl, order, regular, fun w hw => ?_⟩
+  obtain ⟨argumentInProof_179, order, regular⟩ := degreeLeGenus F _ g _ A hA.2 closed mvPolynomialEqEval
+  refine ⟨_, inferInstance, inferInstance, _, argumentInProof_179, order, regular, fun w hw => ?_⟩
   obtain ⟨O, D, μ, Ψ, hO, hD, logLam, iso⟩ := good w hw
   let τ : O →+* valuationSubringAtPrime F w.maximalIdeal :=
     O.subtype.codRestrict _ fun a => (valuationSubringAtPrimeIff w _).2 ((hO _).1 a.2)

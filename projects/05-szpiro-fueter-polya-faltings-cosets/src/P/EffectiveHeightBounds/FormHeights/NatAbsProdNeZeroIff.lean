@@ -1,6 +1,6 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth2
+public import P.EffectiveHeightBounds.FormHeights.ManyTermAbcCorollarySteps
+public import P.EffectiveHeightBounds.FormHeights.SubspaceExamplesOverRationals
 public import P.EffectiveVojtaInequality.HeightBounds.FinitePlaceEquivHeightOneSpectrum
 
 @[expose] public section
@@ -72,7 +72,7 @@ theorem natAbsProdNeZeroIff : UnivGcdCondition_7 := by
   have hm0 : (∏ j, (a j).natAbs) ≠ 0 :=
     Finset.prod_ne_zero_iff.2 fun j _ => Int.natAbs_ne_zero.2 (ha0 j)
   refine ⟨?_, ?_, ?_, fun i => ?_⟩
-  · have hw : ∀ w : InfinitePlace ℚ, infiniteNorm w (fun i => (a i : ℚ)) ^ w.mult = arithmeticRoth_4 a := fun w => by
+  · have hw : ∀ w : InfinitePlace ℚ, infiniteNorm w (fun i => (a i : ℚ)) ^ w.mult = intSupNorm a := fun w => by
       rw [multEqOne_2, pow_one, infiniteNormIdentity_2]
     unfold affineHeight relativeLogHeight
     rw [finprod_congr fun v => finiteNormEqOne_4 v a hg, finprod_one, mul_one,

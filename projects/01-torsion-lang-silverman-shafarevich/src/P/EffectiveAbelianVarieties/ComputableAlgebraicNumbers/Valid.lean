@@ -4,7 +4,7 @@ namespace ComputableAlgebraicNumbers.ToReREPredTheory
 
 set_option linter.unusedSimpArgs false in
 theorem isAdicCompleteIdeal_3 {axImpl : ℕ → BaseIntNotPairCases} {φ : BaseIntNotPairCases} {τ : U → Prop}
-    (h : ∀ k, submoduleResidueField (fun n => (axImpl n).encodeBound_2) φ.encodeBound_2 k → IsSaturatedImpl τ k) :
+    (h : ∀ k, submoduleResidueField (fun n => (axImpl n).encodeBound_2) φ.encodeBound_2 k → SatisfiesClause τ k) :
     ∃ (Ω : Type) (_ : Field Ω) (P O : Set Ω), (∀ n v, (axImpl n).ValuationConditionConjCondition P O v) ∧
       ¬ φ.ValuationConditionConjCondition P O fun _ => 0 := by
   have : Nonempty VarNatNegPairCases := ⟨.nat 0⟩

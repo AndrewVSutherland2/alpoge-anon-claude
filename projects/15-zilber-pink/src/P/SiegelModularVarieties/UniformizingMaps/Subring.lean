@@ -20,7 +20,7 @@ theorem subMembership {M L : ℕ} (hL : 0 < L) (h : M ∣ L) : ∃ ι : toLexInP
   exact ⟨fun c i => ⟨c i * q, Nat.mul_lt_mul_of_pos_right (c i).2 hq⟩, fun T o c => by simp only [co, e]⟩
 
 theorem coeffMembershipIdentity_2 (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) : ∃ γ₀ : submoduleAddSubmonoid g, γ₀.1 = coeffMembership γ.1 ∧
-    ∀ T ∈ detEqUniv g r, rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T) ∧ arithmeticActionImpl γ₀.1 (rankLeMinpoly T) ∈ pNeEval g ∧ (den γ.1 T).det ≠ 0 ∧
+    ∀ T ∈ upperLeftSiegelDomain g r, rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T) ∧ arithmeticActionImpl γ₀.1 (rankLeMinpoly T) ∈ pNeEval g ∧ (den γ.1 T).det ≠ 0 ∧
       (den γ₀.1 (rankLeMinpoly T)).det ≠ 0 ∧ (∀ i a, den γ.1 T (Fin.natAdd g i) a = (1 : Pt (g + r)) (Fin.natAdd g i) a) ∧
       ∀ a b, den γ.1 T (Fin.castAdd r a) (Fin.castAdd r b) = den γ₀.1 (rankLeMinpoly T) a b := by
   obtain ⟨q1Impl, γ₀, -, -, q2Impl, -⟩ := (prodEqMul g r).2.2.1 γ hγ
@@ -58,7 +58,7 @@ theorem valuationBoundGood : MatrixSubmoduleCondition_14 := by
   have B := submoduleInProof_8 g r L c 𝒯 good
   obtain ⟨op, -, 𝓗, hH, -, -, hcoImpl, -⟩ := valuationBound g r
   obtain ⟨ι, hι⟩ := subMembership (g := g) (r := r) good.maxIdentity.1 ((dvd_pow_self M two_ne_zero).trans hL)
-  have nu : ∀ T ∈ detEqUniv g r, co M T (none, c₀) = spanBound M (rankLeMinpoly T) c₀ :=
+  have nu : ∀ T ∈ upperLeftSiegelDomain g r, co M T (none, c₀) = spanBound M (rankLeMinpoly T) c₀ :=
     fun T hT => (((b1Impl g r).1 T hT).2.2.2 M (none, c₀)).2
   have differentiableOnGtEval : ∀ v ∈ submoduleZModIdentity g r, spanBound M (rankLeMinpoly (sym v)) c₀ ≠ 0 → ∀ κ,
       DifferentiableAt ℂ (fun x => F.totalDegreeEqAeval (co M) (none, c₀) (sym x) κ) v := fun v hvImpl h0 κ =>
@@ -142,12 +142,12 @@ theorem valuationBoundGood : MatrixSubmoduleCondition_14 := by
           (some ⟨(i, i), le_rfl⟩, k i) = F.totalDegreeEqAeval (co M) (none, c₀) (sym v) (some ⟨(i, i), le_rfl⟩, k i) *
             exp (2 * Real.pi * I * (subringInProof_90 i' i i i / 2) * t) := fun t => by
         obtain ⟨-, a2, -, a4Impl⟩ := (maxLeMaxRightMap g r).1 _ hvImpl
-        have ackBound_2 : t • subringInProof_90 (Fin.natAdd g i') (Fin.natAdd g i) = distBound_6 g (t • subringInProof_90 i' i) := by
+        have ackBound_2 : t • subringInProof_90 (Fin.natAdd g i') (Fin.natAdd g i) = lowerRightBlock g (t • subringInProof_90 i' i) := by
           have ne : ∀ (j : Fin r) (p : Fin g), Fin.natAdd g j ≠ Fin.castAdd r p := fun j p e =>
             Sum.inr_ne_inl (finSumFinEquiv.injective (a₁ := .inr j) (a₂ := .inl p) e)
           ext p q
           induction p using Fin.addCases <;> induction q using Fin.addCases <;>
-            simp [distBound_6, subringInProof_90, Matrix.single_apply, ne, mul_add]
+            simp [lowerRightBlock, subringInProof_90, Matrix.single_apply, ne, mul_add]
         obtain ⟨c1, c2, c3Impl, ofNatCond, -⟩ := (maxLeMaxRightMap g r).2.1 (rankLeMinpoly (sym v)) hvImpl.2 (morGt (sym v)) _ (a2.add ((subringIsSymm i' i).smul t))
         have matrixInProof_91 : (fun j => (inlIdentity (some ⟨(i, i), le_rfl⟩) j : ℂ)) = Pi.single i 1 := funext fun j => by
           simp [inlIdentity, Pi.single_apply, apply_ite (Rat.cast : ℚ → ℂ)]

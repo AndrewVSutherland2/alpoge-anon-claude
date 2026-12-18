@@ -8,7 +8,7 @@ variable [Arithmetic.ScaleRegime.subringInProof]
 open RadialMetricAction
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : ℝ} {n C₀ : ℕ} (𝒢 : ∀ s, Arithmetic.ScaleRegime.FamImpl A n C₀ s → Prop)
 def _root_.Arithmetic.E.DenseGeometryEstimates.ArithmeticSubIffCondition_2 (j a c : ℕ) : Prop := ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ 𝒮 : Arithmetic.ScaleRegime.FamImpl A n C₀ s, 𝒢 s 𝒮 →
-  ∀ V : MixedSampleSpace → ℤ, MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n C₀ (ex n j)) → ∃ y, IsRat d y (Arithmetic.ScaleRegime.sumIffAeval s + 1) (s.lam ^ c) ∧
+  ∀ V : MixedSampleSpace → ℤ, MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n C₀ (ex n j)) → ∃ y, IsRat d y (Arithmetic.ScaleRegime.sumIffAeval s + 1) (s.lam ^ c) ∧
     Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (Arithmetic.ScaleRegime.erImpl s a) (Arithmetic.ScaleRegime.erImpl s a) y (fun p => (𝒮 p).T.G j) V
 def _root_.Arithmetic.E.DenseGeometryEstimates.ArithmeticSubIffCondition (C₁ : ℝ) (j a c : ℕ) : Prop := ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ 𝒮 : Arithmetic.ScaleRegime.FamImpl A n C₀ s,
   𝒢 s 𝒮 → ∀ z : ℝ, 10 * s.logSubIff n C₀ ≤ z → z ≤ C₁ * s.J → Arithmetic.ScaleRegime.IsRatValuationIdentityCondition d 𝒮 (fun p => (𝒮 p).T.G j) z
@@ -34,7 +34,7 @@ theorem _root_.Arithmetic.E.DenseGeometryEstimates.zLeLam {j a c : ℕ} (hj : j 
   have hL := submoduleInProof_83 (J := s.J) (z := z) (by linarith) (by linarith) 0
   have one : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ := le_trans (one_le_mul_of_one_le_of_one_le
     (one_le_pow₀ (by linarith [one_le_pow₀ (n := C₀) hJImpl])) (one_le_pow₀ hJImpl)) hbase
-  have size : Real.exp z ≤ s.logHeightLeFinrank_2 n C₀ (ex n j) :=
+  have size : Real.exp z ≤ s.powAddTwo n C₀ (ex n j) :=
     calc Real.exp z ≤ Real.exp ((30 : ℕ) * s.logSubIff n C₀) := Real.exp_le_exp.2 (by exact_mod_cast hz')
       _ = (s.algebraMapIdentity n C₀ : ℝ) ^ 30 := by rw [Real.exp_nat_mul, Sc.logSubIff, Real.exp_log (by linarith)]
       _ ≤ (s.algebraMapIdentity n C₀ : ℝ) ^ ex n j := pow_le_pow_right₀ one (by unfold ex; omega)

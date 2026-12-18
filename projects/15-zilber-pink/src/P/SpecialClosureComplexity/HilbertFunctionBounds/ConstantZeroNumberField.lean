@@ -48,7 +48,7 @@ theorem heightLogHeight [Algebra K L] [Module.Finite K L] (j : L →+* ℂ) {x :
   rw [← mulHeight₁_div_eq_mulHeight, map_mul, Algebra.norm_algebraMap, mul_div_cancel_left₀ _ n, mulHeight₁_pow,
     pow_right_comm] at this
   exact le_of_pow_le_pow_left₀ Module.finrank_pos.ne' (pow_nonneg ((norm_nonneg _).trans ((h _ (.inl rfl)).2 (.refl ℂ))) _) this
-theorem constantZeroNumberField : IntermediateFieldFiniteDimensional_8 := fun r => ⟨r + 2, fun k x B f constantZeroImpl h => by
+theorem constantZeroNumberField : IntermediateFieldFiniteDimensional_8 := fun r => ⟨r + 2, fun k x B f argumentInProof_141 h => by
   have : NumberField k := { to_finiteDimensional := f }
   have a : ∀ i, mulHeight₁ (⟨x i, (h i).1⟩ : k) ≤ Real.exp (finrank ℚ k * B) := fun i => by
     obtain ⟨d, d0, c⟩ := (h i).2
@@ -61,7 +61,7 @@ theorem constantZeroNumberField : IntermediateFieldFiniteDimensional_8 := fun r 
   have b : ∀ t : ℕ, t ≤ 2 ^ r → t * (finrank ℚ k * B) ≤ (finrank ℚ k + B + 2) ^ (r + 2) := fun t c => by
     rw [pow_add]
     exact mul_le_mul ((show (t : ℝ) ≤ 2 ^ r by exact_mod_cast c).trans (pow_le_pow_left₀ zero_le_two (by linarith) r))
-      (by nlinarith [mul_nonneg D0Impl constantZeroImpl]) (by positivity) (by positivity)
+      (by nlinarith [mul_nonneg D0Impl argumentInProof_141]) (by positivity) (by positivity)
   refine ⟨∏ i, s i, prod_pos fun i _ => Nat.pos_of_ne_zero (s0 i), ?_, fun i => ⟨?_, fun σ => ?_⟩⟩
   · rw [Nat.cast_prod, Real.log_prod fun i _ => Nat.cast_ne_zero.2 (s0 i)]
     refine (sum_le_card_nsmul _ _ _ fun i _ => (Real.log_le_iff_le_exp (Nat.cast_pos.2 (Nat.pos_of_ne_zero (s0 i)))).2

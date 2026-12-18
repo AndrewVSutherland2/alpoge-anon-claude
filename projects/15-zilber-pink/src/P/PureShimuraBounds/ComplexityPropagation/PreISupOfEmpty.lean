@@ -54,7 +54,7 @@ theorem pre (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (g : su
   exact al j
 theorem selImpl (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : WithTopCondition F G) (submoduleEqM : GenNeBotCondition F) (residueEqZero : PrimrecSubringCondition F) : ValuationSubringTranscendental G := fun D R s sl => by
   have g := h.1
-  have k2Impl : ∀ 𝔱, matrixInProof_3.ContainsSpecialLinearImpl D D.y₀ 𝔱 → MatrixContainsSpecialLinearCondition_2 (G R) D D.y₀ 𝔱 := let ⟨_, _, al⟩ := sl; fun 𝔱 b =>
+  have k2Impl : ∀ 𝔱, matrixInProof_3.IsAdaptedMaximalAbelian D D.y₀ 𝔱 → MatrixContainsSpecialLinearCondition_2 (G R) D D.y₀ 𝔱 := let ⟨_, _, al⟩ := sl; fun 𝔱 b =>
     ⟨submoduleMono (h.valuationBound_10 R 0) s, b, (aevalIffIdentity_16 a2 al b).symm ▸ (aevalIff_58 g al s).mono (h.valuationBound_10 R 2), (submoduleIff_6.1 s).2.mono (h.valuationBound_10 R 0)⟩
   have k4 := fun E (p : submoduleInProof_22 D E) al n0 => (pre (p := p) a2 g submoduleEqM residueEqZero s al n0).mono (h.valuationBound_10 R 5)
   refine ⟨(factorialBound a2 D sl).imp k2Impl, k2Impl, D.n.eq_zero_or_pos.elim (fun n0 => ?_) fun n0 => sl.imp fun E ⟨p, al⟩ => k4 E p al n0, k4⟩

@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ArithmeticPointsCondition
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField FieldOfModuli
 
@@ -180,8 +180,8 @@ theorem submoduleEqTop_2 (hk : SchemeBranchSmoothCurveIntegralData) (hvImpl : Fi
   let v : K → E → Ω := fun c e => e c
   have hV : Submodule.span Ω (Set.range v) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨φ, hConstantCoeffEqZero, hφ⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
-    apply hConstantCoeffEqZero
+    obtain ⟨φ, argumentInProof_407, hφ⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+    apply argumentInProof_407
     have hli := (linearIndependent_monoidHom K Ω).comp (fun e : E => e.toRingHom.toMonoidHom)
       fun e₁ e₂ h => AlgHom.ext fun x => DFunLike.congr_fun h x
     rw [Fintype.linearIndependent_iff] at hli
@@ -217,4 +217,4 @@ theorem submoduleSubfieldZMod_3 : ArithmeticAllDegreesFormCondition_29 := by
   exact ⟨OfRingEquivApplyAutInvTheory.algebraMapIffLogBound hk hg hG, OfRingEquivApplyAutInvTheory.submoduleEqTop_2 hk hvImpl hg hG,
     fun ι _ f hf hM => OfRingEquivApplyAutInvTheory.linearIndependentInProof_21 hk hg hG ι f hf hM⟩
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

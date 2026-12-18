@@ -79,7 +79,7 @@ def AlgSpanBoundCondition : Prop := ∀ g (M : ℕ), 4 ∣ M → 0 < M → ∃ c
 def colIdentityMemValuationSubring : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (E : Matrix ι ι ℤ) J (f : (ι → ℝ) → ℂ) (β a : ℝ) (q w : ι → ℝ) (R : ℕ),
   OpensDifferentiableAtToMulData E J f → (∀ x, ‖f x‖ ≤ β) → 0 ≤ detIdentity E J w → 60 * R * detIdentity E J w ≤ 1 →
   (∀ j : ℤ, |a + j| ≤ R → f (q + (a + j) • w) = 0) → ∀ t : ℝ, |t| ≤ R → ‖f (q + t • w)‖ ≤ β * Real.exp (-(R / 2))
-def BinaryPolynomialImpl : Prop := ∀ (K : snocLast) [NumberField K] [IsGalois ℚ K] (G R : Type) [Group G] [Fintype G] [Fintype R]
+def DetLiouvilleBound : Prop := ∀ (K : snocLast) [NumberField K] [IsGalois ℚ K] (G R : Type) [Group G] [Fintype G] [Fintype R]
   (s : G →* (K ≃ₐ[ℚ] K)) (d r : ℕ) (x : Fin r → R → K) (A : Matrix (Fin r) (Fin r) K) (η : ℝ) (γ : G → ℝ),
   Module.finrank ℚ K ≤ d * Nat.card s.range → A.det ≠ 0 → 0 ≤ η →
   (∀ i j (v : AbsoluteValue K ℝ), v (A i j) ≤ ⨆ a, v (x j a)) → (∀ j, sInfAlg (fun a => (x j a : ℂ)) ≤ η) →

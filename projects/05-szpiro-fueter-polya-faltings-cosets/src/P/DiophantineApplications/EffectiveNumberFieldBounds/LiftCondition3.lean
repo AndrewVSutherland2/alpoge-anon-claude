@@ -123,20 +123,20 @@ theorem liftCondition_140 : LiftCondition_68 := by
     isUnit_C.2 (Finset.prod_ne_zero_iff.2 fun p hp => hc _ (hr p hp)).isUnit
   refine ⟨∏ p ∈ s, φ (r p), ?_, ?_, ?_⟩
   · obtain ⟨h₁, h₂⟩ := natDegreeLeCard_8 s (fun p => φ (r p)) fun p hp => hφ _ (hr p hp)
-    have hg : g ≤ G^[2] g := hG.1.bLePow 2 g
+    have hg : g ≤ G^[2] g := hG.1.le_iterate 2 g
     have h1 : 1 ≤ G^[2] g := le_trans (by norm_num) (hG.1.powBoundInProof_7 g)
     have h2 : 2 ≤ G^[2] g := le_trans (by norm_num) (hG.1.powBoundInProof_7 g)
-    have h₃ : g + 1 ≤ G^[3] g := hG.1.add_memInProof hg h1
-    have h₄ : 2 * (g + 1) ≤ G^[4] g := hG.1.mulLeMax (hG.1.up h2 (by norm_num)) h₃
-    have h₅ : 2 * (g + 1) * g ≤ G^[5] g := hG.1.mulLeMax h₄ (hG.1.up hg (by norm_num))
+    have h₃ : g + 1 ≤ G^[3] g := hG.1.add_le_iterate_succ hg h1
+    have h₄ : 2 * (g + 1) ≤ G^[4] g := hG.1.mul_le_iterate_succ (hG.1.up h2 (by norm_num)) h₃
+    have h₅ : 2 * (g + 1) * g ≤ G^[5] g := hG.1.mul_le_iterate_succ h₄ (hG.1.up hg (by norm_num))
     have monicInProof_33 : G m ≤ G^[7] g :=
-      hG.1.powBoundInProof_4 (hG.1.add_memInProof h₅ (hG.1.up h1 (by norm_num)))
+      hG.1.powBoundInProof_4 (hG.1.add_le_iterate_succ h₅ (hG.1.up h1 (by norm_num)))
     have hB : (G m + 1) * G m ≤ G^[9] g :=
-      hG.1.mulLeMax (hG.1.add_memInProof monicInProof_33 (hG.1.up h1 (by norm_num))) (hG.1.up monicInProof_33 (by norm_num))
+      hG.1.mul_le_iterate_succ (hG.1.add_le_iterate_succ monicInProof_33 (hG.1.up h1 (by norm_num))) (hG.1.up monicInProof_33 (by norm_num))
     have hs' : s.card ≤ G^[8] g := hG.1.up (hs.trans hg) (by norm_num)
-    refine ⟨h₁.trans (hG.le (hG.1.mulLeMax hs' (hG.1.up monicInProof_33 (by norm_num))) (by norm_num)),
+    refine ⟨h₁.trans (hG.le (hG.1.mul_le_iterate_succ hs' (hG.1.up monicInProof_33 (by norm_num))) (by norm_num)),
       fun n => (h₂ n).trans ?_⟩
-    exact_mod_cast hG.le (hG.1.derivIdealSheafIterate_pow_le hB (hG.1.up hs' (by norm_num))) (by norm_num)
+    exact_mod_cast hG.le (hG.1.pow_le_iterate_succ hB (hG.1.up hs' (by norm_num))) (by norm_num)
   · rw [hmapImpl]
     exact hsepImpl.mul_unit hunit
   · have hcast : (Int.castRingHom F) = (algebraMap ℚ F).comp (Int.castRingHom ℚ) :=

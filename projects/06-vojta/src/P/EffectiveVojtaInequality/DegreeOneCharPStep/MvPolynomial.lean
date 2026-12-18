@@ -273,15 +273,15 @@ theorem mvPolynomialMkSingle_2 (𝒜 : UniformlyEncardCondition γ ι ζ φ) (A 
 theorem sqrtBound_3 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
     20 * ((2 * (g + 1) ^ 3 + 2) * (2 * (g + 1) ^ 3 + 2)) ≤ G' g := by
   have hPowEqLeTrans_2 : 1000 ≤ G^[2] g := hG.1.powBoundInProof_7 g
-  have a1 : g + 1 ≤ G^[1] g := hG.1.valuationStrictBound_2 g
+  have a1 : g + 1 ≤ G^[1] g := hG.1.lt_apply g
   have a2 : g + 1 ≤ G^[2] g := hG.1.up a1 (by norm_num)
-  have a3 : (g + 1) ^ 3 ≤ G^[3] g := hG.1.derivIdealSheafIterate_pow_le a2 ((by norm_num : 3 ≤ 1000).trans hPowEqLeTrans_2)
+  have a3 : (g + 1) ^ 3 ≤ G^[3] g := hG.1.pow_le_iterate_succ a2 ((by norm_num : 3 ≤ 1000).trans hPowEqLeTrans_2)
   have b3Impl : 2 ≤ G^[3] g := hG.1.up ((by norm_num : 2 ≤ 1000).trans hPowEqLeTrans_2) (by norm_num)
-  have a4Impl : 2 * (g + 1) ^ 3 ≤ G^[4] g := hG.1.mulLeMax b3Impl a3
-  have ackBound_2 : 2 * (g + 1) ^ 3 + 2 ≤ G^[5] g := hG.1.add_memInProof a4Impl (hG.1.up b3Impl (by norm_num))
-  have ackBound_3 := hG.1.mulLeMax ackBound_2 ackBound_2
+  have a4Impl : 2 * (g + 1) ^ 3 ≤ G^[4] g := hG.1.mul_le_iterate_succ b3Impl a3
+  have ackBound_2 : 2 * (g + 1) ^ 3 + 2 ≤ G^[5] g := hG.1.add_le_iterate_succ a4Impl (hG.1.up b3Impl (by norm_num))
+  have ackBound_3 := hG.1.mul_le_iterate_succ ackBound_2 ackBound_2
   have a7 : 20 * ((2 * (g + 1) ^ 3 + 2) * (2 * (g + 1) ^ 3 + 2)) ≤ G^[7] g :=
-    hG.1.mulLeMax (hG.1.up ((by norm_num : 20 ≤ 1000).trans hPowEqLeTrans_2) (by norm_num)) ackBound_3
+    hG.1.mul_le_iterate_succ (hG.1.up ((by norm_num : 20 ≤ 1000).trans hPowEqLeTrans_2) (by norm_num)) ackBound_3
   exact hG.le a7 (by norm_num)
 
 end LiftCondition_125

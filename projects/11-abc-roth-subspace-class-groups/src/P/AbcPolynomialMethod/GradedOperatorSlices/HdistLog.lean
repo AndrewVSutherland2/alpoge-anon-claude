@@ -8,7 +8,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (intermediateFieldAlgebraicClosure SubalgebraEndIdemSupportIdentityData aevalEqZero_3 fIff)
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials (ProjectiveVarietiesCondition elimInr idealMvPowerSeries finsuppWeight submoduleDep_10 submoduleDep_9 valuationLtOne_2)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {ι V : Type} {L : Type*} [Lattice L]
 
 private theorem evalBoundInProof_20 (f : IhCases ι V → L) (w : V) (ws : List V) (T : Finset ι)
@@ -37,7 +37,7 @@ private theorem forAllData_25 (q : IhCases ι V → Prop) (w : V) (ws : List V) 
   | cons u us ih =>
     simp only [List.map_cons, List.foldr_cons, submoduleInProof_6.ForAllDataInProof]
     exact ⟨h u, ih⟩
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section Cells
 variable {p : ℕ} {ι : Type} {dep : ι → ℕ}

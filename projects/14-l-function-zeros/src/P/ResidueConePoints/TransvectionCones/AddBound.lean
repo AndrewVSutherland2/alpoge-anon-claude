@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 public import P.GaloisPrimeEstimates.PrimeFamilies.LamMatrix
 
 @[expose] public section

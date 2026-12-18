@@ -4,8 +4,8 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 
 @[expose] public section
 
@@ -91,16 +91,16 @@ theorem logIdentity_113 (c₀ c : ℕ) : ∃ c' : ℕ, ∀ c'' : ℕ, c' ≤ c''
   have hLogIdentity_125 : Real.log ε₁⁻¹ ≤ Θ := by
     have := Real.log_le_sub_one_of_pos hDivPosIdentity_2
     linarith
-  set kl := ⌈Real.log ε₁⁻¹ / η⌉₊ with existsDenCast
-  set hMap := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
+  set kl := ⌈Real.log ε₁⁻¹ / η⌉₊ with argumentInProof_398
+  set argumentInProof_413 := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
   have hLogEqCeilLtAddOne_3 : (kl : ℝ) < Real.log ε₁⁻¹ / η + 1 := Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_81 hη.le)
-  have hLogEqCeilLtAddOne_5 : (hMap : ℝ) < Real.log 2 / η + 1 := Nat.ceil_lt_add_one (div_nonneg hLogEqLogPos_12.le hη.le)
+  have hLogEqCeilLtAddOne_5 : (argumentInProof_413 : ℝ) < Real.log 2 / η + 1 := Nat.ceil_lt_add_one (div_nonneg hLogEqLogPos_12.le hη.le)
   have hMulEqMulNonneg_89 : 0 ≤ (kl : ℝ) * η := mul_nonneg (Nat.cast_nonneg _) hη.le
   have hLogEqBy_137 : (kl : ℝ) * η ≤ Real.log ε₁⁻¹ + η := by
     have := mul_lt_mul_of_pos_right hLogEqCeilLtAddOne_3 hη
     rw [add_mul, div_mul_cancel₀ _ hη.ne'] at this
     linarith
-  have hLogEqBy_69 : (hMap : ℝ) * η ≤ Real.log 2 + η := by
+  have hLogEqBy_69 : (argumentInProof_413 : ℝ) * η ≤ Real.log 2 + η := by
     have := mul_lt_mul_of_pos_right hLogEqCeilLtAddOne_5 hη
     rw [add_mul, div_mul_cancel₀ _ hη.ne'] at this
     linarith
@@ -109,11 +109,11 @@ theorem logIdentity_113 (c₀ c : ℕ) : ∃ c' : ℕ, ∀ c'' : ℕ, c' ≤ c''
       _ = ε₁⁻¹ * Real.exp η := by rw [Real.exp_add, Real.exp_log hDivPosIdentity_2]
       _ ≤ Θ * 2 := mul_le_mul hLe_78 hExpEqBy_10 (Real.exp_pos _).le hFrameIdentity_4
       _ = 2 * Θ := mul_comm _ _
-  have hExpEqBy_76 : Real.exp ((hMap : ℝ) * η) ≤ 4 := by
-    calc Real.exp ((hMap : ℝ) * η) ≤ Real.exp (Real.log 2 + η) := Real.exp_le_exp.mpr hLogEqBy_69
+  have hExpEqBy_76 : Real.exp ((argumentInProof_413 : ℝ) * η) ≤ 4 := by
+    calc Real.exp ((argumentInProof_413 : ℝ) * η) ≤ Real.exp (Real.log 2 + η) := Real.exp_le_exp.mpr hLogEqBy_69
       _ = 2 * Real.exp η := by rw [Real.exp_add, Real.exp_log (by norm_num)]
       _ ≤ 4 := by linarith
-  have hOneLeMul_2 : ((kl + hMap : ℕ) : ℝ) ≤ sc.T := by
+  have hOneLeMul_2 : ((kl + argumentInProof_413 : ℕ) : ℝ) ≤ sc.T := by
     push_cast
     have a1 : Real.log ε₁⁻¹ / η ≤ Θ * Θ := by
       rw [div_eq_mul_inv]
@@ -123,10 +123,10 @@ theorem logIdentity_113 (c₀ c : ℕ) : ∃ c' : ℕ, ∀ c'' : ℕ, c' ≤ c''
       calc Real.log 2 * η⁻¹ ≤ 1 * Θ := mul_le_mul hln2.le hPowBound_98 (inv_nonneg.mpr hη.le) zero_le_one
         _ = Θ := one_mul _
     nlinarith
-  have expInProof_150 : Real.exp (((kl + hMap : ℕ) : ℝ) * η) ≤ sc.T := by
+  have expInProof_150 : Real.exp (((kl + argumentInProof_413 : ℕ) : ℝ) * η) ≤ sc.T := by
     push_cast
     rw [add_mul, Real.exp_add]
-    calc Real.exp ((kl : ℝ) * η) * Real.exp ((hMap : ℝ) * η) ≤ (2 * Θ) * 4 :=
+    calc Real.exp ((kl : ℝ) * η) * Real.exp ((argumentInProof_413 : ℝ) * η) ≤ (2 * Θ) * 4 :=
           mul_le_mul hExpEqBy_89 hExpEqBy_76 (Real.exp_pos _).le (by linarith)
       _ ≤ sc.T := by linarith
   have effectiveForm_25 : h * Real.exp (-((kl : ℝ) * η)) * Real.exp ((kl : ℝ) * η) = h := by
@@ -135,8 +135,8 @@ theorem logIdentity_113 (c₀ c : ℕ) : ∃ c' : ℕ, ∀ c'' : ℕ, c' ≤ c''
     mul_le_of_le_one_right hLtOfLtOfLeIdentity_3.le (Real.exp_le_one_iff.mpr (by linarith))
   have filterInProof_54 : 0 < h * Real.exp (-((kl : ℝ) * η)) := mul_pos hLtOfLtOfLeIdentity_3 (Real.exp_pos _)
   have hhT : (1 : ℝ) ≤ h * sc.T := one_le_mul_of_one_le_of_one_le hh1Impl coefficientNormInProof
-  obtain ⟨g, hHIdentity, hEqInProof_45, hToNatIdentity⟩ : ∃ g : TendstoFinsetSumCondition, g.β = h * Real.exp (-((kl : ℝ) * η)) ∧ g.η = η ∧ g.K = kl + hMap :=
-    ⟨⟨h * Real.exp (-((kl : ℝ) * η)), η, kl + hMap, filterInProof_54, hη, by linarith [hSt.arithmeticPos]⟩, rfl, rfl, rfl⟩
+  obtain ⟨g, hHIdentity, hEqInProof_45, hToNatIdentity⟩ : ∃ g : TendstoFinsetSumCondition, g.β = h * Real.exp (-((kl : ℝ) * η)) ∧ g.η = η ∧ g.K = kl + argumentInProof_413 :=
+    ⟨⟨h * Real.exp (-((kl : ℝ) * η)), η, kl + argumentInProof_413, filterInProof_54, hη, by linarith [hSt.arithmeticPos]⟩, rfl, rfl, rfl⟩
   have logInProof_149 : g.β * sc.T ≤ h * sc.T := by
     rw [hHIdentity]
     exact mul_le_mul_of_nonneg_right formHeightInProof_10 hLtOfLtOfLeIdentity.le

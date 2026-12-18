@@ -79,11 +79,11 @@ private theorem distLeMul_92 {Γ Δ : Type} [Fintype Γ] {D : MixedSampleSpace �
       (fun ω ω' he => by
         simp only [pairVariables, Prod.mk.injEq] at he ⊢
         exact ⟨he.2.2, he.1⟩)
-  have differentiableOnEqExp : Real.log ((Finset.univ : Finset Γ).card : ℝ) ≤ h := by rw [Finset.card_univ]; exact hh
-  have k1Impl := subLePow h₁ hZNotMemLattice Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr differentiableOnEqExp
+  have argumentInProof_397 : Real.log ((Finset.univ : Finset Γ).card : ℝ) ≤ h := by rw [Finset.card_univ]; exact hh
+  have k1Impl := subLePow h₁ hZNotMemLattice Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr argumentInProof_397
   have hpr' : (eventProbability fun o => C₂ o ≠ C₁ o) ≤ τ := by
     simpa only [ne_comm] using hpr
-  have k2Impl := subLePow h₂ dependsOnInProof_15 Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr' differentiableOnEqExp
+  have k2Impl := subLePow h₂ dependsOnInProof_15 Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr' argumentInProof_397
   rw [← e1] at k1Impl
   rw [← e2] at k2Impl
   have hk0Impl : 0 ≤ toFunToLex τ h := Real.sqrt_nonneg _
@@ -97,7 +97,7 @@ private theorem distLeMul_92 {Γ Δ : Type} [Fintype Γ] {D : MixedSampleSpace �
 theorem zModGtRestrict (ρ : ℝ≥0) (y : FamImpl w (∀ α, ZMod (q α))) {q'' : σ → ℕ} [∀ α, NeZero (q'' α)]
     {S : ℝ} (hS : Real.log (∏ α, (q α : ℝ)) ≤ S) :
     Le (fun (a : ∀ α, ZMod (q' α)) (d : ∀ α, ZMod (q'' α)) => zMod_2 a d) (restrictImpl ρ q' y)
-      (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α))))
+      (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α))))
       (2 * ρ * toFunToLex (∑ α, (q'' α : ℝ) / q' α) S) := by
   classical
   refine ⟨fun d => ⟨fun a a' he => funext fun α => ?_, fun c => ⟨fun α => c α - ((d α).val : ZMod (q' α)), ?_⟩⟩,
@@ -207,9 +207,9 @@ theorem zModGtRestrict (ρ : ℝ≥0) (y : FamImpl w (∀ α, ZMod (q α))) {q''
     · obtain ⟨h1, h2⟩ := Prod.mk.inj h
       refine Prod.ext h1 (funext fun α => ?_)
       simp only [hC'', h1, h2]
-  set P := (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).Y D with hPdef
-  have hSubmoduleMatrixEqFam : IsFixedByStabilizer D P := (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).fix D hValuationEqOne
-  have hFamIdentity_9 : P.firstMoment = 0 := (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).mean D hValuationEqOne
+  set P := (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).Y D with hPdef
+  have hSubmoduleMatrixEqFam : IsFixedByStabilizer D P := (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).fix D hValuationEqOne
+  have hFamIdentity_9 : P.firstMoment = 0 := (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).mean D hValuationEqOne
   have hPeq : P = ρ • entropyFiltration w.A.toGaussianGeometry D := by
     have hpi := (iffCardSubmoduleIndep (E := fun α o => D o α)).1 hValuationEqOne
     show (boxSum Finset.univ fun α => ρ • entropyFiltration w.A.toGaussianGeometry (fun o => D o α)) = ρ • entropyFiltration w.A.toGaussianGeometry D

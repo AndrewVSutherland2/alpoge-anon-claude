@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.GaussianModels.ValueNonneg
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.Reindex
-import P.Framework.GaussianModelRealization.GaussianModels.UnivInductionOnGt
+import P.Framework.GaussianModelRealization.GaussianModels.ColumnImageBound4
 
 @[expose] public section
 

@@ -70,9 +70,9 @@ theorem finrankBound_106 (bGt : NumberFieldMaxCondition) (rootInProof : NumberFi
     · simp [hx0, Real.exp_nonneg]
     · have hpos : 0 < v x := InfinitePlace.pos_iff.2 hx0
       have habs := (rootInProof F).2 x hx0 v
-      have differentiableOnEqExp : Real.log (v x) ≤ finrank ℚ F * B :=
+      have argumentInProof_397 : Real.log (v x) ≤ finrank ℚ F * B :=
         (le_abs_self _).trans (habs.trans (mul_le_mul_of_nonneg_left hx (by positivity)))
-      exact (Real.log_le_iff_le_exp hpos).1 differentiableOnEqExp
+      exact (Real.log_le_iff_le_exp hpos).1 argumentInProof_397
   rw [hy, map_mul, Real.exp_add]
   exact mul_le_mul hn hxv (apply_nonneg v x) (Real.exp_nonneg _)
 
@@ -277,7 +277,7 @@ theorem bGtCommon_3 : ArithmeticVariantsCondition_79 := by
     linarith
   have hMulIdentity_484 : 0 ≤ X₀ * J := by positivity
   have hAevalIdentity_37 : logDiscr F ≤ (X₀ + 1) * J := by linarith
-  obtain ⟨U, M, x, hU, hM, hPolynomialIdentity_2, extInProof_2, hxI, hAevalEqZero, hnorm⟩ :=
+  obtain ⟨U, M, x, hU, hM, hPolynomialIdentity_2, extInProof_2, hxI, argumentInProof_403, hnorm⟩ :=
     hKQ F hd L₀ L ((X₀ + 1) * J) hnGe hAevalIdentity_37 (by linarith)
   have hStarRingEndIdentity_2 : varLocalHeight U ≤ hMaxLeMaxRight_4 * ((X₀ + 1) * J) := hPolynomialIdentity_2.trans (mul_le_mul_of_nonneg_right hMaxLeMaxRight (by positivity))
   have hLogDiscrEqMulLeMulOfNonnegRight : varLocalHeight M ≤ hMaxLeMaxRight_4 * logDiscr F := extInProof_2.trans (mul_le_mul_of_nonneg_right hMaxLeMaxRight (by linarith))
@@ -288,7 +288,7 @@ theorem bGtCommon_3 : ArithmeticVariantsCondition_79 := by
   have hPowEqZeroLe : 0 ≤ hPowEqBy_3 * J := by positivity
   have hxB : varLocalHeight x ≤ Y * J := by
     have h1 := finrankBound_18 bGt x U hU
-    rw [mul_comm x U, ← hAevalEqZero, hd'] at h1
+    rw [mul_comm x U, ← argumentInProof_403, hd'] at h1
     have h2 := mulLeAdd_4 bGt M L₀
     have h3 : ((d : ℝ) - 1) * varLocalHeight U ≤ d * (hMaxLeMaxRight_4 * ((X₀ + 1) * J)) := by
       have h5 := valueNonneg_7 bGt U
@@ -301,7 +301,7 @@ theorem bGtCommon_3 : ArithmeticVariantsCondition_79 := by
   obtain ⟨g, μ, hxg, hg, hμ⟩ := hMulDistinct_2 F hd L₀ L x (Y * J) hnGe (by linarith) (by linarith)
     (fun f => (hlowerEq f).trans (by linarith)) hxB hxI
   have hidImpl : (M : F) * Θ = U * (∑ f, (g f : F) * n₀ f ^ A / β f + μ * Θ) := by
-    have h := congrArg (fun t : 𝓞 F => (t : F)) hAevalEqZero
+    have h := congrArg (fun t : 𝓞 F => (t : F)) argumentInProof_403
     simp only [hxg, map_add, map_sum, map_mul, ← RingOfIntegers.coe_eq_algebraMap] at h
     rw [hMulIdentity_121] at h
     simp only [hLF] at h

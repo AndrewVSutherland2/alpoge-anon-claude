@@ -7,7 +7,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace ArithmeticAllDegreesFormCondition_10
 
@@ -73,7 +73,7 @@ theorem hruleZeta : ArithmeticAllDegreesFormCondition_10 := by
       (radius (ξ Z w a) + radius (ξ Z w b)) * ε + 1 * ε * ε := by
     intro ε hε _
     obtain ⟨Φ, Ψ, hΦ, hΨ, _, hN⟩ := valuationAlgebraMap_5 ε hε
-    have hIsHomogeneousGe : ∀ c : σ × Fin n → ℝ≥0, CondSuccCondition (isHomogeneousInProof hΦ (ξ E 1 c)) (ξ Z w c) ε →
+    have hIsHomogeneousGe : ∀ c : σ × Fin n → ℝ≥0, ShiftClose (isHomogeneousInProof hΦ (ξ E 1 c)) (ξ Z w c) ε →
         dist (isHomogeneousInProof hΦ (ζ E c)) (ξ Z w c) ≤ ε := fun c h => by
       rw [hrule.base E c hE] at h
       exact (hNlt p W.M fun _ => isHomogeneousInProof hΦ (ζ E c)).2.2 _ _ ε W.mass hε.le h
@@ -100,14 +100,14 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace ArithmeticAllDegreesFormCondition_2
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem xEqY_2 {L : Type*} [CompleteRankLattice L] {x y : L2Filtration L} (h : ∀ ε > 0, CondSuccCondition x y ε) : x = y := by
-  have le : ∀ {x y : L2Filtration L}, (∀ ε > 0, CondSuccCondition x y ε) → ∀ a, x.step a ≤ y.step a := fun {x y} h a => by
+theorem xEqY_2 {L : Type*} [CompleteRankLattice L] {x y : L2Filtration L} (h : ∀ ε > 0, ShiftClose x y ε) : x = y := by
+  have le : ∀ {x y : L2Filtration L}, (∀ ε > 0, ShiftClose x y ε) → ∀ a, x.step a ≤ y.step a := fun {x y} h a => by
     rw [y.left a]
     exact le_iInf₂ fun b hb => by simpa [sub_sub_cancel] using (h (a - b) (sub_pos.2 hb)).1 a
   exact L2Filtration.ext (funext fun a => le_antisymm (le h a) (le (fun ε hε => (h ε hε).symm) a))
@@ -172,11 +172,11 @@ theorem ruleZeta : ArithmeticAllDegreesFormCondition_2 := by
   have sub := hζ.sub E i a hE ha
   refine xEqY_2 fun ε hε => ?_
   obtain ⟨Φ, Ψ, hΦ, hΨ, -, hn'⟩ := isOpenMemTarget (ε / 2) (half_pos hε)
-  have h0 : CondSuccCondition (isHomogeneousInProof hΦ (ζ E a)) (ξ Z w a) (ε / 2) := by
+  have h0 : ShiftClose (isHomogeneousInProof hΦ (ζ E a)) (ξ Z w a) (ε / 2) := by
     have := hn' false
     rw [← base]
     simpa [L, b, Matrix.one_mul] using this
-  have h1 : CondSuccCondition (isHomogeneousInProof hΦ (ζ E a)) (ξ Z (w.submatrix i id) a') (ε / 2) := by
+  have h1 : ShiftClose (isHomogeneousInProof hΦ (ζ E a)) (ξ Z (w.submatrix i id) a') (ε / 2) := by
     have e : ζ E a = ξ E (S.map (Int.cast : ℤ → WittVectorSubfieldCarrier p)) a' := sub.trans pulled
     rw [e, ← hMulEqSubmatrix]
     simpa [L, b] using hn' true
@@ -195,7 +195,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace MatrixIsUnitCondition
 
@@ -209,9 +209,9 @@ theorem isUnitWittVector {σ : Type} [Fintype σ] [DecidableEq σ] (M : Matrix �
   exact Matrix.linearIndependent_rows_of_isUnit unit
 
 theorem xEqY_2 (hNlt : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F}
-    (h : ∀ ε > 0, CondSuccCondition x y ε) : x = y := by
+    (h : ∀ ε > 0, ShiftClose x y ε) : x = y := by
   have hx : AtTopCondition_2 p (fun _ => x) x := ⟨0, Eventually.of_forall fun _ => by
-    simpa using PrimePowerModules.CondSuccCondition.reflImpl x le_rfl⟩
+    simpa using PrimePowerModules.ShiftClose.reflImpl x le_rfl⟩
   have hy : AtTopCondition_2 p (fun _ => x) y := ⟨1, Eventually.of_forall fun D =>
     h _ (by have : (0 : ℝ) < (p : ℝ) ^ D :=
               pow_pos (by exact_mod_cast (Fact.out : p.Prime).pos) D; positivity)⟩
@@ -227,13 +227,13 @@ theorem hruleHbase : MatrixIsUnitCondition := by
     (fun b => by cases b
                  · exact isUnitWittVector 1 (by simp)
                  · exact isUnitWittVector M hM)
-  have statement_eq_proof_type : ξ E M a = ξ E 1 a := (hbase E hE).trans (hrule.base E a hE).symm
+  have argumentInProof_159 : ξ E M a = ξ E 1 a := (hbase E hE).trans (hrule.base E a hE).symm
   refine xEqY_2 hNlt fun ε hε => ?_
   obtain ⟨Φ, Ψ, hΦ, hΨ, -, hi⟩ := valuationAlgebraMap_5 (ε / 2) (half_pos hε)
   have top := hi true
   have bot := hi false
   simp only [Bool.cond_true, Bool.cond_false, Matrix.one_mul] at top bot
-  rw [statement_eq_proof_type] at top
+  rw [argumentInProof_159] at top
   simpa using (top.symm.trans bot)
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
@@ -249,7 +249,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (CondSuccCondition subgroupSub MatrixZModCondition)
+open ArithmeticProofFramework.PrimePowerModules (ShiftClose subgroupSub OppositeFiltrationPair)
 
 namespace SubmoduleZModCondition_6
 
@@ -298,14 +298,14 @@ theorem matrixInProof_434 [NeZero p] {σ : Type} [Fintype σ] [DecidableEq σ] (
   rw [e]
   exact (Pi.basisFun (ResidueGeometry.PrimeFieldClosure p) σ).linearIndependent.units_smul u
 
-theorem yIdentity_6 (lim : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} (N : MatrixZModCondition M) {y z : M.F}
-    (hy : N.DifferentiableOnIccCondition y)
+theorem yIdentity_6 (lim : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} (N : OppositeFiltrationPair M) {y z : M.F}
+    (hy : N.PairingsCancelOnSteps y)
     (s : ℕ → (ResidueGeometry.PrimeFieldClosure p)ˣ) (h : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (s D)) • y) z) :
         z = y := by
   have fix : (fun D => subgroupSub (N.tor p D (s D)) • y) = fun _ => y :=
-    funext fun D => ArithmeticProofFramework.PrimePowerModules.subgroupSubEqX fun a => MatrixZModCondition.stabInProof (hy a) _
+    funext fun D => ArithmeticProofFramework.PrimePowerModules.subgroupSubEqX fun a => OppositeFiltrationPair.stabInProof (hy a) _
   rw [fix] at h
-  have const : AtTopCondition_2 p (fun _ => y) y := ⟨0, .of_forall fun _ => CondSuccCondition.reflImpl y (by simp)⟩
+  have const : AtTopCondition_2 p (fun _ => y) y := ⟨0, .of_forall fun _ => ShiftClose.reflImpl y (by simp)⟩
   exact (lim p M fun _ => y).2.1 z y h const
 
 end SubmoduleZModCondition_6

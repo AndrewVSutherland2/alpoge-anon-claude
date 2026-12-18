@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.MatchingTransfer.ArithmeticAction
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -330,4 +330,4 @@ theorem cardLeFactorial (hk : card J < 2 ^ n) : ∃ π : Equiv.Perm J, NameSpanC
 end InlRoleUniqGrindData
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

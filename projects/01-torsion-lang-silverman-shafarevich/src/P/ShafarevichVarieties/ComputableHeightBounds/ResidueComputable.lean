@@ -94,7 +94,7 @@ theorem elimIdentityElimMap : CramerGeneratesSolutionsGlobalData → SizedSizedT
   have v2 : (d + 1) ^ card (elimInr s N) ≤ (σ + 1) ^ (σ * σ + σ) := (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) v1)
   have v3 : 0 < (σ + 1) ^ (σ * σ + σ) := by positivity
   have gLePow : c.factorial ≤ σ.factorial := Nat.factorial_le cN
-  have isDedekindDomainHeightOneSpectrum : ∀ j : Fin e ⊕ (Fin c → Fin e) × (Fin c → Fin N), disjointCen c d j ≤ σ * σ + σ := Sum.forall.2 ⟨fun _ => (by omega : d ≤ _),
+  have argumentInProof_181 : ∀ j : Fin e ⊕ (Fin c → Fin e) × (Fin c → Fin N), disjointCen c d j ≤ σ * σ + σ := Sum.forall.2 ⟨fun _ => (by omega : d ≤ _),
     fun _ => (Nat.mul_le_mul cN (by omega : d - 1 ≤ σ)).trans le_self_add⟩
   have v6 : ∀ x ≤ e + 1, ∀ y ≤ σ, x ^ y ≤ p := fun x a y b => hp ▸ (Nat.pow_le_pow_left a _).trans (Nat.pow_le_pow_right (by omega) b)
   have hCardEqCardFin : ∀ x ≤ e, card (subringInProof_17 N x) ≤ p := fun x a => (isTranscendenceBasisEqTrdeg _ fun α h => kBound_8 ⟨α, h⟩).trans (v6 _ (by omega) _ (by rw [Fintype.card_fin]; omega))
@@ -139,7 +139,7 @@ theorem elimIdentityElimMap : CramerGeneratesSolutionsGlobalData → SizedSizedT
     replace rk := (((o.gen N O _ _).2.2.2 _ (IsLocalRing.residue O)).2.2.1 c).1 rk
     rw [show toAffinePoint (IsLocalRing.residue O) (valueEqZero_11 d F₀) = valueEqZero_11 d (map (IsLocalRing.residue O) F₀) from funext fun β => MvPolynomial.ext _ _ fun α => by
       rw [toAffinePoint, hτ, coeff_map, coeff_map, hτ]] at rk
-    exact yEqZero_3 _ _ fun α => (((o.gen N _ _ _).2.1 _ hm).2.2 _ (elimInProof_5 _ N (by omega) _ _ _ _ (fun j => ⟨hm j, isDedekindDomainHeightOneSpectrum j⟩) (notSubringGen c ζ grImpl injectiveIdentity (un O h).2 (mu O F₀ q) rk) e (by omega) _
+    exact yEqZero_3 _ _ fun α => (((o.gen N _ _ _).2.1 _ hm).2.2 _ (elimInProof_5 _ N (by omega) _ _ _ _ (fun j => ⟨hm j, argumentInProof_181 j⟩) (notSubringGen c ζ grImpl injectiveIdentity (un O h).2 (mu O F₀ q) rk) e (by omega) _
       (isHomogeneous_monomial _ (finsuppAntidiagIffDegree.1 α.2))) e (isHomogeneous_monomial _ (finsuppAntidiagIffDegree.1 α.2))).imp fun _ x => ⟨fun j => (x.1 j).1, x.2⟩
   obtain ⟨y, y1Impl, y2⟩ := mvPolynomialEqRange (c := C') (Sum.elim (Sum.elim (fun α : F.support => F.coeff α) fun i : Fin (d + 1) => ((i : ℕ) : K))
     (Sum.elim (Function.uncurry B₁) (Function.uncurry B₂))) (by
@@ -150,7 +150,7 @@ theorem elimIdentityElimMap : CramerGeneratesSolutionsGlobalData → SizedSizedT
   refine ⟨e, by omega, y, ⟨fun α => or_iff_not_imp_left.2 fun q => y1Impl (.inl (.inl ⟨α, mem_support_iff.2 q⟩)), fun t q => ((ζ t q : ℕ) : K), fun r t => B₁ t r,
     fun t => ⟨fun q => .inr (y1Impl (.inl (.inr (ζ t q)))), fun r => .inr (y1Impl (.inr (.inl (t, r))))⟩, MapMonomialFinrankOfPiTheory.matrixIffEval.2 fun r r' => ?_, fun l => ⟨_, fun j => ⟨(subringMonomial _).totalDegree_le.trans
       (Nat.sub_le _ _), fun γ => (idealEqFinrank _ γ).imp_right fun ⟨β, q⟩ => q ▸ y1Impl (.inr (.inr (⟨j, β⟩, _)))⟩, X_pow_eq_monomial.trans (bindEqAdd _ _ (fun j => ⟨hom c ζ o aMemIntermediateField.valueEqZero_17 j,
-        Nat.sub_add_cancel ((isDedekindDomainHeightOneSpectrum j).trans (by omega))⟩) e2 ⟨.single l e, finsuppAntidiagIffDegree.2 (Finsupp.degree_single _ _)⟩)⟩⟩, fun i => ?_⟩
+        Nat.sub_add_cancel ((argumentInProof_181 j).trans (by omega))⟩) e2 ⟨.single l e, finsuppAntidiagIffDegree.2 (Finsupp.degree_single _ _)⟩)⟩⟩, fun i => ?_⟩
   · simpa only [Matrix.mul_apply, Matrix.one_apply, matrixEqOne_4, Matrix.of_apply, mul_comm, eq_comm] using congrFun (congrFun e1 r') r
   have D1 : (1 : ℝ) ≤ |(discr K : ℝ)| := by exact_mod_cast Int.one_le_abs (discr_ne_zero K)
   generalize |(discr K : ℝ)| = D at r1 r2 D1 ⊢

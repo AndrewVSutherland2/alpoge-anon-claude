@@ -13,7 +13,7 @@ open MvPolynomial
 variable {g : ℕ}
 
 private theorem zeroLocusInclusion (g M : ℕ) :
-    matrixSiegel g M ⊆ zeroLocus ℂ (idealMvPolynomial_10 g M) :=
+    universalThetaCone g M ⊆ zeroLocus ℂ (idealMvPolynomial_10 g M) :=
   fun x hx _ hp => (mem_vanishingIdeal_iff.1 hp) x hx
 
 private theorem oneSmulEq_4 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (z₀ : Fin g → ℂ) :

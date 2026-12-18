@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.HaveICharP
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 inrInProof aevalIff_5 traceEqMul subfieldInProof_16 mvPolynomialInProof_53 inrInl_9 haveICharP_3 finsuppEqOne_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 inrInProof aevalIff_5 traceEqMul subfieldInProof_16 mvPolynomialInProof_53 inrInl_9 haveICharP_3 finsuppEqOne_2)
 
 private theorem coeffMemAdd {σ ι : Type} (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (m k' : ℕ)
     (hk : 1 ≤ k') (r : Pt p σ (idealMvPowerSeries K fun _ : ι => m + 1)) (i : σ) :
@@ -31,9 +31,9 @@ private theorem coeffMemAdd {σ ι : Type} (p : ℕ) [Fact p.Prime] (K : Type) [
 
 private theorem relativeLogHeightEqSubfield {ι κ : Type} (n s k : ℕ) (τ : ι → ℝ) (u : ℕ → ι) (p : ℕ) [Fact p.Prime]
     (ρ : κ → MvPolynomial ι (WittVectorSubfieldCarrier p)) (E : κ → ℕ) (j : Fin s) :
-    evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u) (Sum.inr ((j, ()), 1)) =
+    evalWittVector_2 p n (homogenizedSystem n k τ E ρ u) (Sum.inr ((j, ()), 1)) =
       subfieldInProof_16 (κ := Empty) (φ := Unit) (s := s) p n k τ Empty.elim (mvPolynomialInProof_138 u) (Sum.inr ((j, ()), 1)) := by
-  simp [evalWittVector_2, relativeLogHeightImpl, subfieldInProof_16, mvPolynomialInProof_53]
+  simp [evalWittVector_2, homogenizedSystem, subfieldInProof_16, mvPolynomialInProof_53]
 
 theorem oneLePowUnfold : PrimeMvPolynomialCondition_23 := by
   intro ι κ _ _ n s k hn hk τ u p _ ρ E j
@@ -44,7 +44,7 @@ theorem oneLePowUnfold : PrimeMvPolynomialCondition_23 := by
       omega
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
     simpa only [Nat.add_sub_cancel] using
-      coeffMemAdd p (ResidueGeometry.PrimeFieldClosure p) m (traceEqMul k) hkH (evalWittVector_2 p (m + 1) (relativeLogHeightImpl (m + 1) k τ E ρ u))
+      coeffMemAdd p (ResidueGeometry.PrimeFieldClosure p) m (traceEqMul k) hkH (evalWittVector_2 p (m + 1) (homogenizedSystem (m + 1) k τ E ρ u))
         (Sum.inr ((j, ()), 1))
   · rw [relativeLogHeightEqSubfield]
     exact haveICharP_3 ι Empty Unit n s k hn τ Empty.elim (mvPolynomialInProof_138 u) p j () a G

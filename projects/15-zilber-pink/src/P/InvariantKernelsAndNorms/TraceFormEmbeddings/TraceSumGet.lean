@@ -91,11 +91,11 @@ lemma surjectiveMvPolynomial {N X : ℕ} (b : PrimeMatrixCondition D₀ D ι N X
           Submodule.smul_mem _ _ (p trivial)) yMemSubmodule
 lemma existsMemIsUnit {π κ : Matrix (Fin D.n) (Fin D₀.n) ℝ} (a : matrixInProof_40 D e) (injectiveIdentity : ∀ v, ∃ u, π *ᵥ u = e *ᵥ v) (epImpl : e * π = π)
     (p1 : ∀ u, π * ad D₀.L ℝ u = ad D.L ℝ (κ *ᵥ u) * π) (p2 : ∀ u, ad D.L ℝ (π *ᵥ u) = e * ad D.L ℝ (κ *ᵥ u))
-    (y1Impl : κ *ᵥ D₀.y₀ ∈ pts D.L) (polynomialMvPolynomial : π * matrixInProof_21 D₀.L D₀.y₀ = matrixInProof_21 D.L (κ *ᵥ D₀.y₀) * π) : ∃ s, Sc D₀ D π e s := by
+    (y1Impl : κ *ᵥ D₀.y₀ ∈ periodPoints D.L) (polynomialMvPolynomial : π * matrixInProof_21 D₀.L D₀.y₀ = matrixInProof_21 D.L (κ *ᵥ D₀.y₀) * π) : ∃ s, Sc D₀ D π e s := by
   have u0 := (detNeZero (R := ℝ) D₀.mem).isUnit
-  have cn : ∀ {A B : Matrix (Fin D₀.n) (Fin D.n) ℝ}, isKillingDistinct D₀.L ℝ * A = isKillingDistinct D₀.L ℝ * B → A = B := fun k => by
-    simpa only [nonsing_inv_mul_cancel_left _ _ u0] using congrArg ((isKillingDistinct D₀.L ℝ)⁻¹ * ·) k
-  obtain ⟨s, hs⟩ : ∃ s : Matrix (Fin D₀.n) (Fin D.n) ℝ, isKillingDistinct D₀.L ℝ * s = πᵀ * isKillingDistinct D.L ℝ := ⟨_, mul_nonsing_inv_cancel_left _ _ u0⟩
+  have cn : ∀ {A B : Matrix (Fin D₀.n) (Fin D.n) ℝ}, killingMatrix D₀.L ℝ * A = killingMatrix D₀.L ℝ * B → A = B := fun k => by
+    simpa only [nonsing_inv_mul_cancel_left _ _ u0] using congrArg ((killingMatrix D₀.L ℝ)⁻¹ * ·) k
+  obtain ⟨s, hs⟩ : ∃ s : Matrix (Fin D₀.n) (Fin D.n) ℝ, killingMatrix D₀.L ℝ * s = πᵀ * killingMatrix D.L ℝ := ⟨_, mul_nonsing_inv_cancel_left _ _ u0⟩
   have s1 : ∀ u, s * ad D.L ℝ (κ *ᵥ u) = ad D₀.L ℝ u * s := fun u => cn (neg_injective (by
     rw [← Matrix.mul_assoc, hs, Matrix.mul_assoc, ← Matrix.mul_neg, ← mulIdentity_13, ← Matrix.mul_assoc, ← transpose_mul, ← p1,
       transpose_mul, Matrix.mul_assoc, ← hs, ← Matrix.mul_assoc, mulIdentity_13, Matrix.neg_mul, Matrix.mul_assoc]))
@@ -148,7 +148,7 @@ lemma cardIdentity {N X : ℕ} (s₀ : IsStarProjectionCondition D₀) (s₁ : I
   obtain ⟨r, e, p, e1, o⟩ := valueEqZero_81 D
   choose s hs using fun i => bijectiveKer b (p i)
   refine ⟨r, e, s, p, e1, o, hs, fun f hf => ?_⟩
-  have k : isKillingDistinct D₀.L ℝ * ∑ i, s i * (e i * matrixInProof_4 ι) = (matrixInProof_4 ι)ᵀ * isKillingDistinct D.L ℝ * matrixInProof_4 ι := mvPolynomialIdentity_4 fun u v => by
+  have k : killingMatrix D₀.L ℝ * ∑ i, s i * (e i * matrixInProof_4 ι) = (matrixInProof_4 ι)ᵀ * killingMatrix D.L ℝ * matrixInProof_4 ι := mvPolynomialIdentity_4 fun u v => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u _ᵀ, vecMul_transpose, traceIdentity, traceIdentity, sum_mulVec,
       sumIdentity_2, ← one_mul (ad D.L ℝ (matrixInProof_4 ι *ᵥ v)), ← e1, Finset.sum_mul, Finset.mul_sum, Finset.mul_sum, trace_sum, trace_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -156,8 +156,8 @@ lemma cardIdentity {N X : ℕ} (s₀ : IsStarProjectionCondition D₀) (s₁ : I
       ← Matrix.mul_assoc (ad D.L ℝ _), ← Matrix.mul_assoc (ad D.L ℝ _), (p i).1, Matrix.mul_assoc (e i),
       ← matrixIdentity_14 (α := ι) ⟨b.2.2.1, b.2.2.2.1⟩, ← mul_assoc, (hs i).pm.1]
     simp only [Matrix.mul_assoc]
-  have matrixInProof_58 : ∀ D : Dt, matrixInProof_4 (isKillingDistinct D.L ℚ) = isKillingDistinct D.L ℝ := fun D => Matrix.ext fun _ _ => Rat.cast_intCast _
-  obtain ⟨w, hw⟩ : ∃ w : FlipCondition D₀.n ℚ, matrixInProof_4 w = ∑ i, s i * (e i * matrixInProof_4 ι) := ⟨(isKillingDistinct D₀.L ℚ)⁻¹ * (ιᵀ * isKillingDistinct D.L ℚ * ι),
+  have matrixInProof_58 : ∀ D : Dt, matrixInProof_4 (killingMatrix D.L ℚ) = killingMatrix D.L ℝ := fun D => Matrix.ext fun _ _ => Rat.cast_intCast _
+  obtain ⟨w, hw⟩ : ∃ w : FlipCondition D₀.n ℚ, matrixInProof_4 w = ∑ i, s i * (e i * matrixInProof_4 ι) := ⟨(killingMatrix D₀.L ℚ)⁻¹ * (ιᵀ * killingMatrix D.L ℚ * ι),
     ((isUnit_iff_isUnit_det _).2 (detNeZero (R := ℝ) D₀.mem).isUnit).mul_left_cancel (by
       rw [k, ← matrixInProof_58, ← mulIdentity_4, mul_nonsing_inv_cancel_left _ _ (detNeZero D₀.mem).isUnit, mulIdentity_4, mulIdentity_4, matrixInProof_58]; rfl)⟩
   have c := matrixInProof_40.logLeFinrank (fun i => (hs i).pm) hf

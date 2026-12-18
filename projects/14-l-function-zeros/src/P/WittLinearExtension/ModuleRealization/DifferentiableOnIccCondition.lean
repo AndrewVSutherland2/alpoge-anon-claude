@@ -184,11 +184,11 @@ theorem hclosureHcong : PrimeSubmoduleSubfieldCondition := by
     · exact Finsupp.mem_support_iff.1 ha (hFInProof_2 _ hf)
   let w : Matrix Unit v.support (WittVectorSubfieldCarrier p) := fun _ l => v l
   have hw : OrthonormalCondition w := by
-    obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := hvImpl
+    obtain ⟨analyticAtInProof, argumentInProof_405⟩ := hvImpl
     rw [OrthonormalCondition, linearIndependent_unique_iff]
     intro h
-    have h0 := congrFun h ⟨analyticAtInProof, Finsupp.mem_support_iff.2 hAlgebraMapNeZero.ne_zero⟩
-    exact (hAlgebraMapNeZero.map WittVector.constantCoeff).ne_zero (by simpa [WittVector.constantCoeff_apply, w] using h0)
+    have h0 := congrFun h ⟨analyticAtInProof, Finsupp.mem_support_iff.2 argumentInProof_405.ne_zero⟩
+    exact (argumentInProof_405.map WittVector.constantCoeff).ne_zero (by simpa [WittVector.constantCoeff_apply, w] using h0)
   obtain ⟨i, g, hg, mulLeAdd⟩ := hclosureImpl p v.support Unit w hw
   have hQ := (hIndepGt_3 p (m + 1) (Option v.support) (DifferentiableOnIccCondition ν C)
     (fun a b c hab => matrixTransvection hν hF hcong homogeneousComponentMemMove hab c) (fun a t => diagonalUpdate hν hF evalEqNatDegree a t)

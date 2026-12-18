@@ -150,7 +150,7 @@ theorem rEqZero_16 (addBound_3 : F.LieSubmoduleCondition) : ∃ (R : Type) (_ : 
   have : r.map (e x) = 0 := Polynomial.funext fun t => by simpa using h x t
   exact (Polynomial.coeff_map (e x : ρ.range →+* ℂ) n).symm.trans (by rw [this]; rfl)
 local notation "𝔸" => MvPolynomial (Fin (existsFderivContDiff D + 1)) ℂ
-theorem powIdentity_161 (addBound_3 : F.LieSubmoduleCondition) (finsuppStrictBound : 0 < w) (m : ∀ i, (s · i) ∈ subalgebraInProof_6 D) (id : AlgebraicIndependentIntermediate D.X s) : ∃ (B : Type) (_ : CommRing B) (_ : IsDomain B)
+theorem powIdentity_161 (addBound_3 : F.LieSubmoduleCondition) (argumentInProof_399 : 0 < w) (m : ∀ i, (s · i) ∈ subalgebraInProof_6 D) (id : AlgebraicIndependentIntermediate D.X s) : ∃ (B : Type) (_ : CommRing B) (_ : IsDomain B)
     (_ : Algebra ℂ B) (_ : Algebra 𝔸 B) (_ : IsScalarTower ℂ 𝔸 B) (_ : Algebra.IsIntegral 𝔸 B) (_ : FaithfulSMul 𝔸 B)
     (ev : D.X → ℂ → B →ₐ[ℂ] ℂ), (∀ a b, (∀ x t, ev x t a = ev x t b) → a = b) ∧ (∀ Q x t, ev x t (algebraMap 𝔸 B Q) = eval (t ^ w • s x) Q) ∧
       ∀ k, ∀ f ∈ subalgebraInProof_6 D, Int D.X Set.univ k (fun x => f x ^ w) s → ∃ b, ∀ x t, ev x t b = t ^ k * f x := by
@@ -163,10 +163,10 @@ theorem powIdentity_161 (addBound_3 : F.LieSubmoduleCondition) (finsuppStrictBou
     (faithfulSMul_iff_algebraMap_injective _ _).2 ((injective_iff_map_eq_zero _).2 fun Q z => ?_), fun x t => (ev x t).comp
       ((integralClosure 𝔸 R).val.restrictScalars ℂ), fun a b h => Subtype.ext (sub_eq_zero.1 (h2 _ fun x t =>
         (map_sub _ _ _).trans (sub_eq_zero.2 (h x t)))), e, fun k f o ⟨P, p1, p2, p3Impl⟩ =>
-          ⟨⟨hat k ⟨f, o⟩, IsIntegral.of_pow finsuppStrictBound ⟨P, p1, h2 _ fun x t => ?_⟩⟩, h1 _ _⟩⟩
+          ⟨⟨hat k ⟨f, o⟩, IsIntegral.of_pow argumentInProof_399 ⟨P, p1, h2 _ fun x t => ?_⟩⟩, h1 _ _⟩⟩
   · rw [← MvPolynomial.sum_homogeneousComponent Q]
     refine Finset.sum_eq_zero fun j _ => id j _ (MvPolynomial.homogeneousComponent_isHomogeneous j Q) fun y q =>
-      IntermediateFieldAdjoinCondition.aevalEqZero_27 (η := s y) finsuppStrictBound (Polynomial.funext fun t => ?_) j
+      IntermediateFieldAdjoinCondition.aevalEqZero_27 (η := s y) argumentInProof_399 (Polynomial.funext fun t => ?_) j
     refine (aevalIdentity_41 (Polynomial.aeval t) _ Q).trans (Eq.trans ?_ ((e Q ⟨y, q⟩ t).symm.trans (by
       rw [show algebraMap 𝔸 R Q = 0 from congrArg Subtype.val z, map_zero, Polynomial.eval_zero])))
     exact congrArg (eval · Q) (funext fun i => by simp [mul_comm])

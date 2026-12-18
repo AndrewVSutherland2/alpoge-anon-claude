@@ -141,9 +141,9 @@ theorem existsZModExpPeriod (h : AlgebraicNumbersMatrixIntermediate e Ω c E θ)
         obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective x
         obtain ⟨b, hb⟩ := QuotientAddGroup.mk_surjective (ψ g' a)
         obtain ⟨d, hd⟩ := QuotientAddGroup.mk_surjective (ψ g b)
-        obtain ⟨μ, valueNeZero_2, p⟩ := (key g' a b).1 hb.symm
+        obtain ⟨μ, argumentInProof_443, p⟩ := (key g' a b).1 hb.symm
         obtain ⟨ν, hValuePos_28, q⟩ := (key g b d).1 hd.symm
-        refine ((key (g * g') a d).2 ⟨g.1 μ * ν, mul_ne_zero ((map_ne_zero g.1).2 valueNeZero_2) hValuePos_28,
+        refine ((key (g * g') a d).2 ⟨g.1 μ * ν, mul_ne_zero ((map_ne_zero g.1).2 argumentInProof_443) hValuePos_28,
           funext fun i => ?_⟩).trans (hd.trans (congrArg (ψ g) hb))
         change g.1 (g'.1 _) = _
         have p' := congrFun p i

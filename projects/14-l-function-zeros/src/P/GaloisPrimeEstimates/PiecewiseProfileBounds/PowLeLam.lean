@@ -185,13 +185,13 @@ private lemma sqrtBound_16 {S : ℝ} (hS : 100 ≤ S) :
   have e2 : S ^ 2 = S * S := by ring
   have e3Impl : S ^ 3 = S * S ^ 2 := by ring
   have e4 : S ^ 4 = S * S ^ 3 := by ring
-  have subNeZero : S ^ 10 = S ^ 5 * S ^ 5 := by ring
+  have argumentInProof_440 : S ^ 10 = S ^ 5 * S ^ 5 := by ring
   have frameInProof_12 : (100 : ℝ) ^ 5 ≤ S ^ 5 := pow_le_pow_left₀ (by norm_num) hS 5
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [e2]; exact mul_le_mul_of_nonneg_right hS hS0
   · rw [e3Impl]; exact mul_le_mul_of_nonneg_right hS (by positivity)
   · rw [e4]; exact mul_le_mul_of_nonneg_right hS (by positivity)
-  · rw [subNeZero]; exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+  · rw [argumentInProof_440]; exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
 
 theorem logBound_42 {S G σ t₀ lam k ρ₀ B : ℝ} {Hn : ℕ} (hS : 100 ≤ S) (hSLeSubmoduleCompletion : S ^ 50 ≤ G)
     (hLogLeS_2 : Real.log G ≤ S) (hσ : 1 ≤ σ) (ballInProof_13 : σ ≤ S) (hHn : Real.log Hn ≤ S) (hk : 0 ≤ k) (hKMembership_2 : k ≤ G)

@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.GaloisActionOnPoints.ScalarColumnImage
+import P.PureShimuraVarieties.GaloisActionOnPoints.TransposeMulApplyEqMulVec
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +22,7 @@ theorem SubmoduleSubmoduleConditionCondition.e2 {x : MatrixMvPolynomialCondition
   simp only [Dt.e2, sq, mul_add, add_mul, mul_one, one_mul, mul_smul_comm, smul_mul_assoc, mul_assoc, mulIdentity_62 a, a, b, zero_mul, mul_zero,
     smul_zero, add_zero, and_self]
 include p
-theorem eRImpl : e * R (g * (epImpl K * Jᵀ)) (g * (K.B * J')) = 0 ∧ (R' (g * (epImpl K * Jᵀ)) (g * (K.B * J')))ᵀ * isKillingDistinct D.L ℂ * e = 0 :=
+theorem eRImpl : e * R (g * (epImpl K * Jᵀ)) (g * (K.B * J')) = 0 ∧ (R' (g * (epImpl K * Jᵀ)) (g * (K.B * J')))ᵀ * killingMatrix D.L ℂ * e = 0 :=
   mulIdentity_560 m.c (by rw [mulIdentity_62 p.eg.1, mulIdentity_62 (m.epImpl K).1, Matrix.zero_mul]) (by rw [mulIdentity_62 p.eg.1, mulIdentity_62 (m.epImpl K).2.1, Matrix.zero_mul])
 theorem mvPolynomialPolynomial_3 : let S := S' (g * (epImpl K * Jᵀ)) (g * (K.B * J')); e * S = 0 ∧ S * e = 0 ∧ e * (g * Ψ * g') = e ∧ g * Ψ * g' * e = e ∧
     S * (g * Ψ * g') = 1 - e ∧ g * Ψ * g' * S = 1 - e := by
@@ -47,7 +47,7 @@ theorem ackMembership : subgroupEquiv K e g J J' * matrixInProof_466 K e Ψ g g'
 theorem rel (q : Pt e g₂ g₂' J₂ centerInvariantMatrix) (h : MvPolynomialIsHomogeneousCondition D.L z) (u : z * z' = 1) (hs : g₂ * (epImpl K * J₂ᵀ) = z * (g * (epImpl K * Jᵀ)))
     (hy : g₂ *ᵥ comapIdentity D.y₀ = z *ᵥ g *ᵥ comapIdentity D.y₀) : e * z = z * e ∧ subgroupEquiv K e g₂ J₂ centerInvariantMatrix = (z * (1 - e) + e) * subgroupEquiv K e g J J' ∧
       matrixInProof_466 K e Ψ g₂ g₂' J₂ centerInvariantMatrix * (z * (1 - e) + e) = matrixInProof_466 K e Ψ g g' J J' ∧
-        (z * (1 - e) + e)ᵀ * isKillingDistinct D.L ℂ * (z * (1 - e) + e) = isKillingDistinct D.L ℂ := by
+        (z * (1 - e) + e)ᵀ * killingMatrix D.L ℂ * (z * (1 - e) + e) = killingMatrix D.L ℂ := by
   have lamSubmodule := mul_eq_one_comm.1 q.gg
   have ht : g₂ * (K.B * centerInvariantMatrix) = z * (g * (K.B * J')) := by
     obtain ⟨k, hk⟩ : ∃ k, k = g₂' * (z * g) := ⟨_, rfl⟩
@@ -60,7 +60,7 @@ theorem rel (q : Pt e g₂ g₂' J₂ centerInvariantMatrix) (h : MvPolynomialIs
       simp only [Dt.pm, sq, mul_smul_comm, smul_mul_assoc, mul_sub, sub_mul, mul_assoc, mulIdentity_62 isNonarchimedeanFactorial, isNonarchimedeanFactorial]
     have flipCondition : epImpl K * J₂ᵀ = k * (epImpl K * Jᵀ) := by rw [hk, Matrix.mul_assoc, Matrix.mul_assoc, ← hs, mulIdentity_62 lamSubmodule, Matrix.one_mul]
     have ackBound_6 : J₂ * (K.A * k) = J * K.A := by
-      have := congrArg (fun M => Mᵀ * (isKillingDistinct D.L ℂ * k)) flipCondition
+      have := congrArg (fun M => Mᵀ * (killingMatrix D.L ℂ * k)) flipCondition
       rw [mul_assoc] at kkImpl
       simpa only [transpose_mul, transpose_transpose, Matrix.mul_assoc, kkImpl, mulIdentity_62 (mulIdentity_503 K), mulIdentity_503] using this
     have ak' : K.A * k = centerInvariantMatrix * (J * K.A) := by rw [← ackBound_6, mulIdentity_62 q.jjImpl, Matrix.one_mul]
@@ -86,7 +86,7 @@ theorem rel (q : Pt e g₂ g₂' J₂ centerInvariantMatrix) (h : MvPolynomialIs
   have ringHomEqMatrix : (1 - e) * e = 0 := by rw [sub_mul, one_mul, m.eeImpl, sub_self]
   have valuationSubringValuation : z * (1 - e) = (1 - e) * z := by rw [mul_sub, sub_mul, ez, mul_one, one_mul]
   have mulLeCast := h.isKillingDistinct u
-  have finiteTypeEqSpec : (1 - e)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * (1 - e) := by rw [transpose_sub, transpose_one, sub_mul, mulIdentity_615 m.c, mul_sub, one_mul, mul_one]
+  have finiteTypeEqSpec : (1 - e)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (1 - e) := by rw [transpose_sub, transpose_one, sub_mul, mulIdentity_615 m.c, mul_sub, one_mul, mul_one]
   refine ⟨ez, ?_, ?_, ?_⟩
   · rw [mul_fromCols, (mulIdentity_725 h).1, Matrix.add_mul, Matrix.mul_assoc z, Matrix.sub_mul, c1, Matrix.one_mul, sub_zero, add_zero, add_mul,
       mul_assoc, ringHomEqMatrix, mul_zero, zero_add, m.eeImpl]
@@ -95,14 +95,14 @@ theorem rel (q : Pt e g₂ g₂' J₂ centerInvariantMatrix) (h : MvPolynomialIs
     rw [fromRows_mul, mul_add e, d1, zero_add, m.eeImpl, Matrix.mul_assoc _ σ₂, mul_add, t, b4Impl, Matrix.mul_add, c3Impl, add_zero, (mulIdentity_725 h).2,
       transpose_mul, Matrix.mul_assoc _ zᵀ, Matrix.mul_assoc _ (zᵀ * _), mulIdentity_62 mulLeCast, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
       Matrix.mul_sub, c2, Matrix.mul_one, sub_zero]
-  · have t : (z * (1 - e))ᵀ * isKillingDistinct D.L ℂ * e = 0 := by rw [valuationSubringValuation, transpose_mul, mul_assoc, mul_assoc, mulIdentity_62 finiteTypeEqSpec, mul_assoc, ringHomEqMatrix, mul_zero, mul_zero]
+  · have t : (z * (1 - e))ᵀ * killingMatrix D.L ℂ * e = 0 := by rw [valuationSubringValuation, transpose_mul, mul_assoc, mul_assoc, mulIdentity_62 finiteTypeEqSpec, mul_assoc, ringHomEqMatrix, mul_zero, mul_zero]
     rw [transpose_add, add_mul, add_mul, mul_add, t, mulIdentity_615 m.c, mul_assoc _ e, mul_add e, d1, zero_add, m.eeImpl, transpose_mul,
       mul_assoc _ zᵀ, mul_assoc _ (zᵀ * _), mulIdentity_62 mulLeCast, mulIdentity_62 finiteTypeEqSpec, mul_assoc, mul_sub (1 - e), ringHomEqMatrix, add_zero, ← mul_add]
     simp
 theorem filterInProof_4 (v : MatrixMvPolynomialCondition D.n ℂ) : ((∃ u, g *ᵥ epImpl K *ᵥ u = v) ↔ ∃ u, (subgroupEquiv K e g J J' * matrixInProof_59 K) *ᵥ u = v) ∧
     (K.A *ᵥ g' *ᵥ v = 0 ↔ ∃ u, (subgroupEquiv K e g J J' * matrixInProof_121 K) *ᵥ u = v) := by
   have u := mul_eq_one_comm.1 p.gg
-  have a : subgroupEquiv K e g J J' * matrixInProof_59 K = g * (epImpl K * (Jᵀ * (K.Bᵀ * isKillingDistinct D.L ℂ))) := by
+  have a : subgroupEquiv K e g J J' * matrixInProof_59 K = g * (epImpl K * (Jᵀ * (K.Bᵀ * killingMatrix D.L ℂ))) := by
     simp only [subgroupEquiv, R, matrixInProof_59, fromCols_mul_fromRows, Matrix.mul_zero, add_zero, Matrix.mul_assoc]
   have t : K.A * (g' * subgroupEquiv K e g J J') = fromCols (fromCols (fromCols 0 J') 0) 0 := by
     rw [subgroupEquiv, (mulIdentity_725 p.hm).1, mul_fromCols, mulIdentity_62 u, Matrix.one_mul, mul_fromCols, mulEqFromCols, ← p.eg.2, mulIdentity_62 u, one_mul, (m.epImpl K).2.2]

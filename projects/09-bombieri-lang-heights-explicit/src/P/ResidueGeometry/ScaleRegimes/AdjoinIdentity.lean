@@ -88,7 +88,7 @@ theorem adjoinIdentity_2 (C₁ : ℝ) (κ : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc i
       ⟨_, htlImpl, hLamEqDivEqMulInv⟩ ht hnPImpl 𝒮 j k hj hk zeroLeCardDistinct α z ε₁ ε₂ D₁ D₂ hz hzJ hα hα' h₁ h₂ hε hPowBound_73 hPowBound_75
   have hk' : (5 : ℝ) ≤ k := by exact_mod_cast hk
   have hJImpl : 8 ≤ s.J := ht.trans (htlImpl.trans hLamEqDivEqMulInv)
-  obtain ⟨hQ, -, differentiableOnEqExp⟩ := oneLeLog (show 0 ≤ z by linarith)
+  obtain ⟨hQ, -, argumentInProof_397⟩ := oneLeLog (show 0 ≤ z by linarith)
   have hk₀ : (0 : ℝ) ≤ 1 / k := by positivity
   have hk₁ : (1 : ℝ) / k ≤ 1 / 5 := by gcongr
   have m₁ : α - 1 / k ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩

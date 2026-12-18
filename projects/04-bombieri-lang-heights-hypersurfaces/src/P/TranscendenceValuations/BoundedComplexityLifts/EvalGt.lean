@@ -25,13 +25,13 @@ theorem FamImpl.algebraMapMemEval (F : FamImpl g y w) {σ : Type} [Fintype σ] (
   replace s : EffectiveEliminationInputs.EffectiveForm.Bounded K P := boundedDegree_10 s
   have rootsInProof_2 : EffectiveEliminationInputs.EffectiveForm.Bounded (3 * (K + 1) ^ Nat.card (Option σ) + K) W := ⟨((totalDegree_le_of_dvd_of_isDomain d o).trans s.1).trans (Nat.le_add_left _ _),
     (supportLeCard o d s.1).trans (by rw [pow_add 2]; exact Nat.mul_le_mul_left _ s.2)⟩
-  refine ⟨aeval p W, boundedDegree_10 ((fromBlocksIdentity _ κ _ k W 0).2.2.2.2.2.2.2.2.2.2.2.1 rootsInProof_2 p fun i => (b i).1) ?_, (polynomialIdentity_3 (aeval w : _ →ₐ[ℤ] L).toRingHom p W).trans z,
+  refine ⟨aeval p W, boundedDegree_10 ((boundedPolynomialClosure _ κ _ k W 0).2.2.2.2.2.2.2.2.2.2.2.1 rootsInProof_2 p fun i => (b i).1) ?_, (polynomialIdentity_3 (aeval w : _ →ₐ[ℤ] L).toRingHom p W).trans z,
     a p fun i => (b i).2⟩
   have := xBound_2 0 K
-  have : k ≤ T 0 K := cardLeMinpoly 0
-  have : Nat.card (Option σ) ≤ T 0 K := cardLeMinpoly 0 (by rw [Nat.card_eq_fintype_card]; omega)
-  refine cMFieldProperties 8 0 ?_
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow
+  have : k ≤ T 0 K := le_T_of_le 0
+  have : Nat.card (Option σ) ≤ T 0 K := le_T_of_le 0 (by rw [Nat.card_eq_fintype_card]; omega)
+  refine le_T_of_tower_bound 8 0 ?_
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow
 theorem FamImpl.sMemEval (F : FamImpl g y w) (n : ℕ) : ∀ (k : ℕ) (σ : Type) [Fintype σ] (p : σ → MvPolynomial κ ℤ), card σ = n → n ≤ g → 3 * g + 5 ≤ k →
     (∀ i, EffectiveEliminationInputs.EffectiveForm.Bounded k (p i) ∧ constantCoeff (p i) = 0) → (AtTopHQCondition fun i => aeval w (p i)) →
     ∃ R : MvPolynomial κ ℤ, EffectiveEliminationInputs.EffectiveForm.Bounded (T 8 (k ^ (8 * (3 * g + 2) ^ 3 + 1) ^ n)) R ∧ aeval w R = 0 ∧ constantCoeff R ≠ 0 := by
@@ -50,7 +50,7 @@ theorem FamImpl.sMemEval (F : FamImpl g y w) (n : ℕ) : ∀ (k : ℕ) (σ : Typ
     · obtain ⟨j', i'⟩ := algebraicIndependentGt_3 (u := fun i => aeval w (p i)) j i
       obtain ⟨R, r, s⟩ := F.algebraMapMemEval (p ∘ Equiv.optionSubtypeNe j') (by rw [Fintype.card_option, cd]; exact l) h (fun _ => b _)
         (fun O q => let ⟨l, m⟩ := f O q; ⟨(Equiv.optionSubtypeNe j').symm l, by simpa only [Function.comp_apply, Equiv.apply_symm_apply] using m⟩) i'
-      exact ⟨R, boundedDegree_10 r (unfoldContainsSpecialLinearLe le_rfl (Nat.pow_le_pow_right (by omega) (Nat.le_self_pow n.succ_ne_zero _))), s⟩
+      exact ⟨R, boundedDegree_10 r (T_mono le_rfl (Nat.pow_le_pow_right (by omega) (Nat.le_self_pow n.succ_ne_zero _))), s⟩
     · obtain ⟨μ, o, s, e⟩ := F.mvPolynomialEqZero (k := k) (u := fun i : {i // i ≠ j} => aeval w (p i) / aeval w (p j))
         (fun i => if z : aeval w (p j) = 0 then ⟨0, 1, b0Impl, b1Impl, by simp, by simp [z]⟩ else
         ⟨p i, p j, (b _).1, (b _).1, z, mul_div_cancel₀ _ z⟩) (by omega) (by rw [cd]; omega) i
@@ -66,6 +66,6 @@ theorem evalGt : CharZeroFamCondition_2 := by
   obtain ⟨R, b, r⟩ := F.sMemEval _ (3 * g + 5) κ X rfl (by omega) le_rfl (fun i => ⟨boundedDegree_10 (mvPolynomialBound_3 i), by simp⟩) (by simp only [aeval_X]; exact f)
   refine ⟨R, boundedDegree_10 b (boxInProof (addBound_16 (k := 10) (x := g) ?_)), r⟩
   have x : ∀ {j}, Le j (T 0 g) g := .subInProof_2 (xBound_2 0 g)
-  exact cMFieldProperties 10 0 (.pow (.add (.mul .ackBound x) .ackBound) (.pow (.add (.mul .ackBound (.pow (.add (.mul .ackBound x) .ackBound) .ackBound)) .ackBound) (.subInProof_2 (cardLeMinpoly 0))))
+  exact le_T_of_tower_bound 10 0 (.pow (.add (.mul .of_le_65536 x) .of_le_65536) (.pow (.add (.mul .of_le_65536 (.pow (.add (.mul .of_le_65536 x) .of_le_65536) .of_le_65536)) .of_le_65536) (.subInProof_2 (le_T_of_le 0))))
 
 end EffectiveElimination.B

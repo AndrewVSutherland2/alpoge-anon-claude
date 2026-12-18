@@ -437,11 +437,11 @@ theorem matrixInProof_636 : NumberFieldHeightOneSpectrum_84 := by
     obtain ⟨hz, hl, hm⟩ := h
     have hordImpl : valuationIdentity q ω.1 + valuationIdentity q ω.2.2 = valuationIdentity q ω'.1 + valuationIdentity q ω'.2.2 := by
       rw [← orderIdentity_2 q (hNeInProof _ ha) (hDDistinct _ hc), ← orderIdentity_2 q (hNeInProof _ ha') (hDDistinct _ hc'), hz]
-    have charZeroSubEqZero : filterBoundFilter_4 ω.1 = filterBoundFilter_4 ω'.1 := filterBoundIdentity σ.A' σ.lam (valuationIdentity q) (Quotient.exact hl)
+    have argumentInProof_395 : filterBoundFilter_4 ω.1 = filterBoundFilter_4 ω'.1 := filterBoundIdentity σ.A' σ.lam (valuationIdentity q) (Quotient.exact hl)
     have hmcImpl : filterBoundFilter_3 ω.2.2 = filterBoundFilter_3 ω'.2.2 := filterBoundIdentity C σ.mu (valuationIdentity q) (Quotient.exact hm)
     simp only [Prod.mk.injEq]
     refine ⟨hl, hm, ?_⟩
-    rw [charZeroSubEqZero, hmcImpl]
+    rw [argumentInProof_395, hmcImpl]
     linarith
   have hValuePos_53 : ∀ (s : ℤ) (ρ : ℝ), s = 1 ∨ s = -1 → 0 < ρ →
       (matrixInProof_18.iocLeB σ.A').suppInProof (fun a => ρ < ((s * (valuationIdentity q a - filterBoundFilter_4 a) : ℤ) : ℝ))

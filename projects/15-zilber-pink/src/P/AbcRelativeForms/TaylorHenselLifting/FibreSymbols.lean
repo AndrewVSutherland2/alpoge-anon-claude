@@ -82,16 +82,16 @@ structure IntegerSimpleRootIffGateData : Prop where
   tangent : ArithmeticRelativeFormCondition_2
   constantCoeffEqAlgebraMap : MvPolynomialAevalCondition_18
   next : LiftCardConditionCondition
-  zero : LangCondition_7
+  zero : IsolatedZeroHeightOfRootHeight
   relation : ArithmeticRelativeFormCondition_6
   matrixCard : NumberFieldMatrixCondition_6
   height : NumberFieldFinrankCondition_26
   mono : NumberFieldMatrixCondition_3
-  step : AbcRelativeFixedDegreeCondition_2
+  step : CharpolyHypersurfaceOfSteps
   algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
   normLeEval : TowerFactorialCondition
 
-theorem clearTaylorExpansion (s : MaxFieldWideLeafData) (a : ℕ) : ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
+theorem clearTaylorExpansion (s : MaxFieldWideLeafData) (a : ℕ) : HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
   have up : ∀ i j, i < j → MatrixTranslateIsSymmPhaseCases a (existsLogCard a i) (existsLogCard a j) := fun _ _ h => bGtPowLePowRight arithmeticInProof_17 h
   have clear := WittTaylorExpansion.aevalIdentity_54 arithmeticSubmoduleMatrix
   have root := powBoundArithmetic a _ _ (up 0 1 (by norm_num))

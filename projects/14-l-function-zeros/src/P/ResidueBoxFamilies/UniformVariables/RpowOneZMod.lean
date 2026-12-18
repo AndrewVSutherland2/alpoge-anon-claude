@@ -148,13 +148,13 @@ private theorem univLeCard_23 {σ : Type} [Fintype σ] [DecidableEq σ] {Q q p :
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ}
   [∀ α, NeZero (q α)] {p : σ → ℕ → ℝ → ℝ≥0} {lo U δ : ℝ}
 
-private theorem mulBoundInProof_412 (hT : TendstoNhdsCondition sc) : 6 * oneInProof sc 1 ≤ artinLSeries_4 sc := by
+private theorem mulBoundInProof_412 (hT : TendstoNhdsCondition sc) : 6 * oneInProof sc 1 ≤ tRpowNegInv27 sc := by
   have hcoordEach_2 : (10 : ℝ) ^ 4 ≤ sc.T := le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) hT.1
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by norm_num) hcoordEach_2
   have coefficientNormInProof : 1 ≤ sc.T := le_trans (by norm_num) hcoordEach_2
   have e1 : oneInProof sc 1 = sc.T ^ (-(1 / 3 : ℝ)) := by unfold oneInProof; norm_num
-  have e3Impl : artinLSeries_4 sc = sc.T ^ (8 / 27 : ℝ) * sc.T ^ (-(1 / 3 : ℝ)) := by
-    unfold artinLSeries_4 oneInProof
+  have e3Impl : tRpowNegInv27 sc = sc.T ^ (8 / 27 : ℝ) * sc.T ^ (-(1 / 3 : ℝ)) := by
+    unfold tRpowNegInv27 oneInProof
     rw [← Real.rpow_add hT0Impl]
     norm_num
   have h6Impl : (6 : ℝ) ≤ sc.T ^ (8 / 27 : ℝ) := by
@@ -232,7 +232,7 @@ theorem logInProof_104 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
     (hex : ∀ (Q : σ → ℕ) [∀ α, NeZero (Q α)], (∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α) →
       (∀ α, lo ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U) →
       ∀ α, Nonempty (w.AtTopMeasureCondition sc (Q α) (p α)) ∧ Nonempty (w.AtTopMeasureCondition sc (Q α) (p' α)))
-    (h : AlgebraMapCondition_2 sc p y lo U δ) : AlgebraMapCondition_2 sc p' y lo (U - 5 * Real.log sc.T) (2 * δ + artinLSeries_4 sc) := by
+    (h : AlgebraMapCondition_2 sc p y lo U δ) : AlgebraMapCondition_2 sc p' y lo (U - 5 * Real.log sc.T) (2 * δ + tRpowNegInv27 sc) := by
 
   classical
   intro Q _ hQq negYInProof J'
@@ -279,7 +279,7 @@ theorem logInProof_104 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have MatrixCenDecData : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α) := fun α =>
     Classical.choice (hex Q hQq (fun α => ⟨(negYInProof α).1, mvPowerSeriesPderiv_2 α⟩) α).1
   have h₂ := h Q hQq (fun α => ⟨(negYInProof α).1, mvPowerSeriesPderiv_2 α⟩) MatrixCenDecData
-  have h₁ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun α => (MatrixCenDecData α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+  have h₁ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun α => (MatrixCenDecData α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (Real.sqrt (∑ _α : σ, oneInProof sc 1 ^ 2)) :=
     ArtinLSeries.FamilyOperations.actGt_2 fun α => zMod_131 (hp α) (J₀ α) (MatrixCenDecData α) (hPowEqLeCeil_13 α) hT (logInProof_167 α)
   set M : ℝ := (Fintype.card σ : ℝ) with hMdefImpl
@@ -331,7 +331,7 @@ theorem logInProof_104 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have hsq : Real.sqrt (∑ _α : σ, oneInProof sc 1 ^ 2) = oneInProof sc 1 * √M := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul hM0Impl, Real.sqrt_sq he0,
       mul_comm]
-  have h₀ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
+  have h₀ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
       ((2 * δ + 4 * oneInProof sc 1) * √M) := by
     refine ArtinLSeries.FamilyOperations.actInProof hc ?_
     rw [hsq]

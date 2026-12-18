@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.B.TopHidingTheory
 open Matrix PureShimura PureShimura.L
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 
 variable {B j R : ℕ} {q : ℚ}
 theorem unfoldLogHeightEq (h : matrixInProof_38 B q) : matrixInProof_38 B q⁻¹ := by
@@ -20,11 +20,11 @@ theorem heightLeMul {ι : Type} {f : ι → ℚ} (s : Finset ι) (h : ∀ i, mat
   | empty => exact ⟨by simp, by simp⟩
   | cons a s ha ih => rw [Finset.prod_cons, Finset.card_cons, pow_succ']; exact matrixInProof_264 (h a) ih
 section
-variable {κ : Type} [Fintype κ] [DecidableEq κ] {M : Matrix κ κ ℚ} (g : ContainsSpecialLinearImpl R) (l : Fintype.card κ ≤ R) (h : ProjectiveVarietiesCondition_4 j R M)
+variable {κ : Type} [Fintype κ] [DecidableEq κ] {M : Matrix κ κ ℚ} (g : IsLarge R) (l : Fintype.card κ ≤ R) (h : ProjectiveVarietiesCondition_4 j R M)
 include g l h
 theorem subgroupDet : subgroupInProof_24 (j + 5) R M.det := by
   rw [det_apply]
-  refine subgroupInProof_24.mprInProof g (Fintype.card_perm (α := κ) ▸ (Le.subInProof_2 l).primrecGtFactorial) fun σ => ?_
+  refine subgroupInProof_24.mprInProof g (Fintype.card_perm (α := κ) ▸ (Le.subInProof_2 l).factorial) fun σ => ?_
   have : subgroupInProof_24 (j + 2) R (∏ i, M (σ i) i) := ⟨_, heightLeMul _ fun i => (h _ i).matrixAckMembership g, Le.pow (fun _ => le_rfl) (.subInProof_2 l)⟩
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with e | e <;> rw [e]
   · rwa [one_smul]
@@ -43,10 +43,10 @@ theorem natDegreeNeEval : CardCondition_2 := fun a b _ _ R A g la lb h => by
   have t : ∀ j, ProjectiveVarietiesCondition_4 j R (A.submatrix id f)ᵀ := fun j x y => m j y x
   exact ⟨_, e, fun x y => subgroupInProof_24.polynomialIdentity_2 (k := 0) g (ProjectiveVarietiesCondition_4.mul g (l.trans lb) (ProjectiveVarietiesCondition_4.mul g (l.trans lb) (fun x y => ProjectiveVarietiesCondition_4.ackMembership x (f y))
     (invDefInverseEqInv g (l.trans lb) (ProjectiveVarietiesCondition_4.mul g la (t 0) (m 0)))) (t _) x y)⟩
-theorem cardFinTransLe {n R' : ℕ} {L : LieLattice n} (s : MatrixDerivationCondition L R') (g : ContainsSpecialLinearImpl R) (l : R' ≤ R) {v : MatrixMvPolynomialCondition n ℚ} (h : ∀ i, subgroupInProof_24 j R (v i)) :
+theorem cardFinTransLe {n R' : ℕ} {L : LieLattice n} (s : Small L R') (g : IsLarge R) (l : R' ≤ R) {v : MatrixMvPolynomialCondition n ℚ} (h : ∀ i, subgroupInProof_24 j R (v i)) :
     ProjectiveVarietiesCondition_4 (j + 4) R (ad L ℚ v) := ProjectiveVarietiesCondition_4.mprInProof g ((Fintype.card_fin n).trans_le (s.1.trans l)) fun i => ProjectiveVarietiesCondition_4.smul (h i) fun x y =>
   .subInProof_2 (mulHeightLeFinrank ((s.2 i x y).trans (Nat.cast_le.2 l)) (lt_of_lt_of_le (by norm_num) g)) le_rfl
-theorem continuousLinearMapProj (lin : CardCondition_2) {a : Type} [Fintype a] {n k : ℕ} (g : ContainsSpecialLinearImpl R) (la : Fintype.card a ≤ E k R) (l : n ≤ R) {A : Matrix a (Fin n) ℚ}
+theorem continuousLinearMapProj (lin : CardCondition_2) {a : Type} [Fintype a] {n k : ℕ} (g : IsLarge R) (la : Fintype.card a ≤ E k R) (l : n ≤ R) {A : Matrix a (Fin n) ℚ}
     (h : ∀ x y, matrixInProof_38 (E k R) (A x y)) : ∃ π : FlipCondition n ℚ, ProjectiveVarietiesCondition_4 6 (E (k + 1) R) π ∧ (∀ i, A *ᵥ πᵀ i = 0) ∧ ∀ (K : Type) [Field K] [CharZero K]
       (v : MatrixMvPolynomialCondition n K), A.map (Rat.castHom K) *ᵥ v = 0 → v = ∑ i, v i • fun x => (πᵀ i x : K) := by
   obtain ⟨G, e, p⟩ := lin a _ _ A (g.E k) la ((Fintype.card_fin n).trans_le (SiegelOptimalBounds.cardLeMinpoly k l)) h
@@ -62,16 +62,16 @@ theorem commuteRefl : CardConditionSubmonoidEndCondition := fun lin D R ⟨g, s,
   obtain ⟨v, hvImpl⟩ : ∃ v : MatrixMvPolynomialCondition D.n ℚ, ∀ i, (a i / (R ^ 8 : ℕ) : ℚ) = v i := ⟨_, fun _ => rfl⟩
   have p : ∀ i, subgroupInProof_24 4 R (v i) := fun i => ⟨_, matrixIffNatAbs.2 ⟨a i, _, a1 i, pow_pos (lt_of_lt_of_le (by norm_num) g) 8,
     (Nat.le_mul_of_pos_right _ (lt_of_lt_of_le (by norm_num) g)).trans (Nat.le_succ _), (hvImpl i).symm⟩,
-    (((Le.subInProof_2 (j := 0) le_rfl).pow .ackBound).mul (.subInProof_2 le_rfl)).add .ackBound⟩
+    (((Le.subInProof_2 (j := 0) le_rfl).pow .of_le_65536).mul (.subInProof_2 le_rfl)).add .of_le_65536⟩
   simp only [hvImpl] at a2
   obtain ⟨x, x1, -, x2Impl, powBoundInProof_2⟩ := SupportMonomialDegCondition.valueEqZero_705 D y m (isAdicCompleteIdeal v) (by
     have := isOpenMemTarget g s.1 (c := fun i => (D.L.c i).map Int.cast) (fun i j k => by rw [map_apply]; exact_mod_cast s.2 i j k) b (w := isAdicCompleteIdeal v - y) a2
-    rwa [show (of fun i j => _) = isKillingDistinct D.L ℝ from Matrix.ext fun i j => by simp [isKillingDistinct, trace, mul_apply]] at this)
+    rwa [show (of fun i j => _) = killingMatrix D.L ℝ from Matrix.ext fun i j => by simp [killingMatrix, trace, mul_apply]] at this)
   have c := (Fintype.card_fin D.n).trans_le s.1
   obtain ⟨π, p1, p2, p3Impl⟩ := continuousLinearMapProj lin (k := 1) g (SiegelOptimalBounds.cardLeMinpoly 1 c) s.1 fun x y => subgroupInProof_24.polynomialIdentity_2 (k := 0) g (cardFinTransLe s g le_rfl p x y)
   obtain ⟨u, u1, primrecGtUnpair, wittVector⟩ := continuousLinearMapProj lin (k := 3) (A := of fun (i : Option (Fin D.n) × Fin D.n) => ad D.L ℚ (i.1.elim v πᵀ) i.2) g
     (SiegelOptimalBounds.up (j := 1) (SiegelOptimalBounds.integralBoundEqMin g (by
-      rw [Fintype.card_prod, Fintype.card_option]; exact (((Le.subInProof_2 (j := 0) c).add .ackBound).mul (.subInProof_2 c)).mono))) s.1 fun i k =>
+      rw [Fintype.card_prod, Fintype.card_option]; exact (((Le.subInProof_2 (j := 0) c).add .of_le_65536).mul (.subInProof_2 c)).mono))) s.1 fun i k =>
     subgroupInProof_24.polynomialIdentity_2 g (cardFinTransLe (j := 6) s (g.E 2) (SiegelOptimalBounds.rBound 2 R) (fun l => by
       rcases i with ⟨_ | i, _⟩
       exacts [.subInProof_2 (subgroupInProof_24.polynomialIdentity_2 (k := 0) g (p l)) (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe one_le_two R), p1 l i]) i.2 k)

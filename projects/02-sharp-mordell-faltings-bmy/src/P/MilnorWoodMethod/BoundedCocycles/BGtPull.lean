@@ -51,8 +51,8 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
   obtain ⟨O, τ, hτ, hO, hSubgroupIdentity⟩ := hfr.2.2.1 (σ ξ) mvPowerSeriesPderiv
   have hloc := (hfr.2.1 O τ hτ).2.2 _ hO
   rw [hSubgroupIdentity] at hloc
-  have hValueNeZero_17 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
-  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← hValueNeZero_17]; exact hLogBound_36.symm
+  have argumentInProof_430 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
+  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← argumentInProof_430]; exact hLogBound_36.symm
   have gam_3 : Differentiable ℂ fun ζ : Space 1 => L.1 + ζ 0 • L.2 := by fun_prop
   have ht : Tendsto σ (𝓝 ξ) (𝓝[π ⁻¹' U.Ω] (σ ξ)) :=
     tendsto_nhdsWithin_iff.2 ⟨cardInProof_127.continuousAt (hO'.mem_nhds hξ),

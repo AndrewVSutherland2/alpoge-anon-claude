@@ -3,7 +3,7 @@ import P.NumberFieldHouses.RestrictionOfScalars.TowerGt
 import P.NumberFieldHouses.RestrictionOfScalars.PointsExplicitInequalities
 
 namespace Arithmetic.IntegralPoints.AllDegrees
-open AllDegreesForm AllDegreesForm.KeepKeepData E E.LamIdentityAbcStatementCondition Module
+open AllDegreesForm AllDegreesForm.KeepKeepData E E.ConstantTowerBounds Module
 open SubIffFamCondition_2 (belowInProof_4)
 open TowerConstantsImpl (belowInProof_3)
 

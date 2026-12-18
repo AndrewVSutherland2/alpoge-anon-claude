@@ -169,18 +169,18 @@ theorem polynomialLePos [Nonempty V] [Nonempty Z₀] {G : ℝ} (hG : Flat.Vleft 
     F.val (labelledTensor (submoduleInProof_149 t T T₀ s (insert i H)) (D.elimPos_2 y)) ≤
       U + sinInProof (D.pos '' {a | D.optionInProof a = some i}) * Real.log (Fintype.card Z₀) + G * Real.log 2 := by
   have hg : F.g (D.elimPos_2 y) ≤ G := (F.vleftBound_3 _).trans hG
-  have differentiableOnEqExp := Real.log_natCast_nonneg (Fintype.card Z₀)
+  have argumentInProof_397 := Real.log_natCast_nonneg (Fintype.card Z₀)
   have hLogIdentity_3 : 0 < Real.log 2 := Real.log_pos one_lt_two
   have hG2Impl : 0 ≤ G * Real.log 2 := mul_nonneg ((F.valueNonneg_17 _).trans hg) hLogIdentity_3.le
   have hV : 0 ≤ sinInProof (D.pos '' {a | D.optionInProof a = some i}) * Real.log (Fintype.card Z₀) :=
-    mul_nonneg (valueNonneg_37 (Set.toFinite _).isBounded) differentiableOnEqExp
+    mul_nonneg (valueNonneg_37 (Set.toFinite _).isBounded) argumentInProof_397
   set R := (-1 : ℚ) • ∑ ι, submoduleInProof_360 t T T₀ s H i ι with hR
   have hsum : submoduleInProof_149 t T T₀ s (insert i H) = rangeConditionImage t T T₀ s H i + R := by
     rw [submoduleIdentity_103 t T T₀ s H i hD, hR, neg_one_smul, add_neg_cancel_right]
   have hCoeToNNRealIdentity_3 : R ≠ 0 → F.val (labelledTensor R (D.elimPos_2 y)) ≤ U := fun h => by
     have := F.infinitePlaceLeLogHeight _ (D.elimPos_2 y) (polynomialLeSub t T T₀ s hD hi F y hU) (right_ne_zero_of_smul h)
     rw [hR, F.smul (by norm_num)]
-    linarith [mul_le_mul_of_nonneg_right hg differentiableOnEqExp]
+    linarith [mul_le_mul_of_nonneg_right hg argumentInProof_397]
   rw [hsum] at h0 ⊢
   by_cases hI : rangeConditionImage t T T₀ s H i = 0
   · rw [hI, zero_add] at h0 ⊢

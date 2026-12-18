@@ -1,5 +1,5 @@
 import P.ArtinLFunctions.ArtinHolomorphy.ExtendedRiemannHypothesis
 import P.ArtinLFunctions.ArtinHolomorphy.RegularizedArtinHolomorphy
-import P.ArtinLFunctions.ArtinHolomorphy.DeductionArtinLSeries
+import P.ArtinLFunctions.ArtinHolomorphy.RayClassGRH
 import P.ArtinLFunctions.ArtinHolomorphy.DedekindCompositum
-import P.ArtinLFunctions.ArtinHolomorphy.ArtinLSeriesClosed
+import P.ArtinLFunctions.ArtinHolomorphy.AnalyticOrderAtEqFinrankInvariants

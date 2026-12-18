@@ -31,10 +31,10 @@ theorem charZeroValuation : ArithmeticLocCondition_9 := by
   have hoff : B.offDiag.Nonempty := ⟨(b ⟨0, hs.1⟩, b ⟨1, hs.2⟩), Finset.mem_offDiag.mpr
     ⟨Finset.mem_image_of_mem _ (Finset.mem_univ _), Finset.mem_image_of_mem _ (Finset.mem_univ _),
       fun h => absurd (congrArg Fin.val (hb.inj h)) (by simp)⟩⟩
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ y : PlaceImpl Ω F, y.oneLeFinrank 0 X.x → X.K y ≠ 0 → y.val X.x ∈ B := fun y h1 h2 => by
+  have argumentInProof_385 : ∀ y : PlaceImpl Ω F, y.oneLeFinrank 0 X.x → X.K y ≠ 0 → y.val X.x ∈ B := fun y h1 h2 => by
     obtain ⟨i, hi⟩ := hb.hasDerivAtEqEta y h1 h2
     exact Finset.mem_image.mpr ⟨i, Finset.mem_univ _, hi⟩
-  obtain ⟨S, M, hM, hV, -⟩ := T.evalEqPow.tree L Ω F β.1 hvImpl X B hoff isDedekindDomainHeightOneSpectrum_8
+  obtain ⟨S, M, hM, hV, -⟩ := T.evalEqPow.tree L Ω F β.1 hvImpl X B hoff argumentInProof_385
   have K := T.evalEqPow.heightInProof_4 L Ω F β.1 S M.toValuationRedRedData hvImpl hM.toValuationAlgebraMapInjRedData
   have cn := T.evalEqPow.form.sSupInProof L Ω F t hB X β S M hM.pre (w : ℤ) (Int.natCast_nonneg w) φ hφ
   have bdd : BddAbove (Set.range fun π : Fin s × Fin s => valuationLtIsAlgebraic (fun a => (β.1 a : ℝ)) X b w φ (b π.1) (β.1 (b π.1 - b π.2))) :=

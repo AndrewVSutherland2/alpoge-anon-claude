@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 
 set_option autoImplicit false
 noncomputable section
@@ -129,7 +129,7 @@ theorem step1Impl (box : TrdegSubmoduleCondition_4) (elimEqMonomial : Intermedia
     Algebra.trdeg F K = d → submoduleInProof_39 F D μ → submoduleInProof_19 F D d μ →
       ∃ E : IntermediateField F K, NumberFieldHeightOneSpectrum E K ∧ (∃ d' < d, Algebra.trdeg E K = (d' : ℕ)) ∧ submoduleInProof_39 E D (μ + (μ + 1) * c) := by
   obtain ⟨c, hc⟩ := box n
-  refine ⟨c, fun k F K σ _ _ _ _ _ _ _ _ _ _ z D f gt g d μ totalDegreeIffEval e ⟨w, finsuppStrictBound, N, inlInr_2, hNMembership_2, B⟩ ⟨m, b, b0Impl, submoduleInProof_8, L⟩ => ?_⟩
+  refine ⟨c, fun k F K σ _ _ _ _ _ _ _ _ _ _ z D f gt g d μ totalDegreeIffEval e ⟨w, argumentInProof_399, N, inlInr_2, hNMembership_2, B⟩ ⟨m, b, b0Impl, submoduleInProof_8, L⟩ => ?_⟩
   have := zeroLocusGt k F
   have R := uniformBounds_3 k K f.fg σ z D f
   obtain ⟨i, i0, ne, ge⟩ := (R 0).2.2.2.2.2 gt

@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 import P.ClassFieldTheory.LSeriesContinuation.IsRealInfinitePlace
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -74,13 +74,13 @@ private def mulNeZeroNumberField (S : FractionalIdeal (𝓞 K)⁰ K) (p : mixedE
   ⟨(p.2 : K) * p.1, mulMemS_2 S p.2 p.1.2.1,
     mul_ne_zero (NumberField.Units.coe_ne_zero _) (aNeZero_8 p.1.2.2)⟩
 
-private def abcStatementPair (S : FractionalIdeal (𝓞 K)⁰ K) (g : fundamentalConeInProof S → mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ)
+private def coneUnitsToNonzeroTorsion (S : FractionalIdeal (𝓞 K)⁰ K) (g : fundamentalConeInProof S → mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ)
     (hg : ∀ b, ((g b).2 : K) * (g b).1 = b) (p : mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ) :
     fundamentalConeInProof S × torsion K :=
   (mulNeZeroNumberField S p, ⟨p.2⁻¹ * (g (mulNeZeroNumberField S p)).2,
     mulMemTorsion (g (mulNeZeroNumberField S p)).1.2.2 p.1.2.2 (hg (mulNeZeroNumberField S p))⟩)
 
-private def bombieriLangHeightsAbcStatement (S : FractionalIdeal (𝓞 K)⁰ K) (g : fundamentalConeInProof S → mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ)
+private def nonzeroTorsionToConeUnits (S : FractionalIdeal (𝓞 K)⁰ K) (g : fundamentalConeInProof S → mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ)
     (q : fundamentalConeInProof S × torsion K) : mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ :=
   (⟨((q.2 : (𝓞 K)ˣ) : K) * (g q.1).1, mulMemS_2 S _ (g q.1).1.2.1, by
       rw [← mixedEmbeddingIdentity_4]
@@ -95,19 +95,19 @@ private theorem mulIdentity_1157 (ζ ε0 : (𝓞 K)ˣ) : (ε0 * ζ⁻¹)⁻¹ * 
 
 private def latticeInProof_2 (S : FractionalIdeal (𝓞 K)⁰ K) (g : fundamentalConeInProof S → mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ)
     (hg : ∀ b, ((g b).2 : K) * (g b).1 = b) : mixedEmbeddingFundamentalCone_2 S × (𝓞 K)ˣ ≃ fundamentalConeInProof S × torsion K where
-  toFun := abcStatementPair S g hg
-  invFun := bombieriLangHeightsAbcStatement S g
+  toFun := coneUnitsToNonzeroTorsion S g hg
+  invFun := nonzeroTorsionToConeUnits S g
   left_inv p := by
     refine Prod.ext (Subtype.ext ?_) ?_
     · exact mulEqA_9 (hg (mulNeZeroNumberField S p))
     · exact mulIdentity_895 p.2 (g (mulNeZeroNumberField S p)).2
   right_inv q := by
-    have h1 : mulNeZeroNumberField S (bombieriLangHeightsAbcStatement S g q) = q.1 := by
+    have h1 : mulNeZeroNumberField S (nonzeroTorsionToConeUnits S g q) = q.1 := by
       apply Subtype.ext
       change (((g q.1).2 * (q.2 : (𝓞 K)ˣ)⁻¹ : (𝓞 K)ˣ) : K) * (((q.2 : (𝓞 K)ˣ) : K) * (g q.1).1) = q.1
       rw [mulIdentity_1565, hg]
     refine Prod.ext h1 (Subtype.ext ?_)
-    change (bombieriLangHeightsAbcStatement S g q).2⁻¹ * (g (mulNeZeroNumberField S (bombieriLangHeightsAbcStatement S g q))).2 = (q.2 : (𝓞 K)ˣ)
+    change (nonzeroTorsionToConeUnits S g q).2⁻¹ * (g (mulNeZeroNumberField S (nonzeroTorsionToConeUnits S g q))).2 = (q.2 : (𝓞 K)ˣ)
     rw [h1]
     exact mulIdentity_1157 _ _
 
@@ -133,4 +133,4 @@ theorem torsionOrderEqMixedEmbedding (S : FractionalIdeal (𝓞 K)⁰ K) (F : K 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

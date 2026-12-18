@@ -113,13 +113,13 @@ theorem matrixLeSubMembership (h : ℝ) :
   rw [matrixIdentity_725]
   refine bBound_7 ?_
   rintro ⟨i | i, j | j⟩ <;> simp only [Function.comp, Sum.elim_inl, Sum.elim_inr, subMembership, Tag.mul, add_zero, zero_add]
-  · refine le_sup_of_le_left (le_sup_of_le_left (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j))))
+  · refine le_sup_of_le_left (le_sup_of_le_left (le_trans ?_ (columnImageBound_4 _ _ (i, j))))
     exact le_rfl
-  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_left (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j)))))
+  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_left (le_trans ?_ (columnImageBound_4 _ _ (i, j)))))
     exact le_rfl
-  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_right (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j)))))
+  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_right (le_trans ?_ (columnImageBound_4 _ _ (i, j)))))
     exact le_rfl
-  · refine le_sup_of_le_right (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j)))
+  · refine le_sup_of_le_right (le_trans ?_ (columnImageBound_4 _ _ (i, j)))
     exact le_rfl
 
 variable {v v'}
@@ -174,7 +174,7 @@ theorem subMembershipIdentity_15 (hs : r.LocSubmoduleCondition_2) (hm : TagMatri
 end join
 
 omit [Fintype ι] in
-theorem tagEqSubMembership (h : ℝ) (a : ι → C) : Tag.existsCharZeroIsAlgClosed ∘ subMembership h a = subMembership (-h) a := rfl
+theorem tagEqSubMembership (h : ℝ) (a : ι → C) : Tag.neg ∘ subMembership h a = subMembership (-h) a := rfl
 
 theorem subMembershipIdentity_28 (r : CardMonoCondition C R) (b : κ → C) (a : ι → R) (m : Matrix κ ι ℚ) :
     r.matrixGeneralLinearGroup.N (subMembership 0 b) (subMembership 0 a) m = r.N (subMembership 0 a) (subMembership 0 b) m.transpose := by
@@ -182,7 +182,7 @@ theorem subMembershipIdentity_28 (r : CardMonoCondition C R) (b : κ → C) (a :
 
 theorem TagMatrixCondition_5.matrixGeneralLinearGroup (h : TagMatrixCondition_5 r₁ r₂ r) : TagMatrixCondition_5 r₁.matrixGeneralLinearGroup r₂.matrixGeneralLinearGroup r.matrixGeneralLinearGroup := fun b a m b' a' m' => by
   rw [r.tagIdentity, r₁.tagIdentity, r₂.tagIdentity, ← h, Matrix.kroneckerMap_transpose]
-  congr 1 <;> funext i <;> simp [Tag.existsCharZeroIsAlgClosed, Tag.mul, add_comm]
+  congr 1 <;> funext i <;> simp [Tag.neg, Tag.mul, add_comm]
 
 theorem ElimMatrixCondition_2.matrixGeneralLinearGroup {r : CardMonoCondition C R} {c₀ : C} {r₀ : R} {b : κ → R} {v : Matrix κ μ ℚ} (h : ElimMatrixCondition_2 r c₀ r₀ b v) :
     ElimMatrixCondition_3 r.matrixGeneralLinearGroup r₀ c₀ b v.transpose := fun c hc => by
@@ -190,7 +190,7 @@ theorem ElimMatrixCondition_2.matrixGeneralLinearGroup {r : CardMonoCondition C 
     Matrix.transpose_transpose, Matrix.transpose_one, h c hc]
 
 theorem tagElim {r : CardMonoCondition C R} {τ t₀ : R} (h : r.TagMatrixCondition_2 τ t₀) : r.matrixGeneralLinearGroup.TagMatrixCondition τ t₀ := fun b a m c => by
-  have e : ∀ τ : R, (Tag.existsCharZeroIsAlgClosed ∘ fun o : Option _ => o.elim ⟨τ, c⟩ a) = fun o => o.elim ⟨τ, -c⟩ (Tag.existsCharZeroIsAlgClosed ∘ a) :=
+  have e : ∀ τ : R, (Tag.neg ∘ fun o : Option _ => o.elim ⟨τ, c⟩ a) = fun o => o.elim ⟨τ, -c⟩ (Tag.neg ∘ a) :=
     fun τ => funext fun o => by cases o <;> rfl
   rw [r.tagIdentity, r.tagIdentity, e, e]
   exact h _ _ _ _

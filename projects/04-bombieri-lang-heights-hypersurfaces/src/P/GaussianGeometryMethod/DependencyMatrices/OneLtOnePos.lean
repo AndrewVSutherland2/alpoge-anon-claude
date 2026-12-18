@@ -10,7 +10,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
   intro _ A d T K a Q' y e hK hQ hV
   have hq : (1 : ℝ) < ((a.q : ℕ) : ℝ) := by exact_mod_cast a.q.2.one_lt
   have hq0Impl : (0 : ℝ) < ((a.q : ℕ) : ℝ) := one_pos.trans hq
-  have differentiableOnEqExp : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos hq
+  have argumentInProof_397 : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos hq
   have hJImpl : 0 ≤ K.J := hK.valuePos_3.le
   have hQR : (K.Q : ℝ) ^ 12 ≤ (Q' : ℝ) := by exact_mod_cast hQ
   have isCoprimeIdeal_4 : K.J / (Q' : ℝ) ≤ K.J / (K.Q : ℝ) ^ 12 := div_le_div_of_nonneg_left hJImpl (hK.powStrictBound_2 12) hQR
@@ -39,7 +39,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
     have hk : 0 ≤ (1 : ℝ) / (T.k : ℝ) := by positivity
     have h3 : (e v l : ℝ) * Real.log ((a.q : ℕ) : ℝ) ≤ (a.PrimrecConstCondition l : ℝ) * Real.log ((a.q : ℕ) : ℝ) := by
       nlinarith
-    exact_mod_cast le_of_mul_le_mul_right h3 differentiableOnEqExp
+    exact_mod_cast le_of_mul_le_mul_right h3 argumentInProof_397
   refine ⟨he, fun v l => ?_, ?_, fun v hvImpl => ?_⟩
   ·
     show |((polynomialMvPolynomial_4 (a.q : ℕ) a.PrimrecConstCondition y e v l : ℤ) : ℝ)| ≤ ((a.q : ℕ) : ℝ) ^ a.PrimrecConstCondition l * Real.exp (K.J / (K.Q : ℝ) ^ 12)

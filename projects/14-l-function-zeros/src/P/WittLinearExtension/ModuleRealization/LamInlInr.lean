@@ -37,7 +37,7 @@ private theorem prodIdentityStep {I : Finset MixedAlphabetIndex} {x x' : W.M.F} 
   ring
 
 private theorem submoduleSize_5 {I : Finset MixedAlphabetIndex} {x x' : W.M.F} (h : L2Filtration.IsOpposite x x') (hx : RenamingDisjointCondition I x)
-    (hx' : RenamingDisjointCondition I x') {S : W.M.Sub Unit} (hS : StepIntegrableCondition_2 W I S) : L2Filtration.PairingsCancelAt x x' S := by
+    (hx' : RenamingDisjointCondition I x') {S : W.M.Sub Unit} (hS : MemDisjointStepClosure W I S) : L2Filtration.PairingsCancelAt x x' S := by
   have shift : ∀ {U : W.M.Sub Unit},
       L2Filtration.PairingsCancelAt x x' U ↔ L2Filtration.PairingsCancelAt (x.shift (-x.firstMoment)) (x'.shift (-(-x.firstMoment))) U := fun {U} => by
     rw [L2Filtration.PairingsCancelAt, L2Filtration.PairingsCancelAt, L2Filtration.matrixIdentity_26, L2Filtration.matrixIdentity_26]
@@ -54,6 +54,6 @@ theorem lamInlInr : PrimeNeZeroCondition_18 := by
   refine hy W.M φ hφ n fun N hN => ?_
   rw [hζ N hN.inlInr_11]
   obtain ⟨d, on⟩ := S.existsElimInrLam ok hN
-  exact fun t => PrimeNeZeroCondition_18.submoduleSize_5 n.topInProof up totalDegreeIffEval (on.existsMvPolynomialAeval disjointElimBind t)
+  exact fun t => PrimeNeZeroCondition_18.submoduleSize_5 n.isOpposite up totalDegreeIffEval (on.existsMvPolynomialAeval disjointElimBind t)
 
 end ArtinLSeries.WittLinearExtension.ModuleRealization.IsAlgClosedCharZeroCondition

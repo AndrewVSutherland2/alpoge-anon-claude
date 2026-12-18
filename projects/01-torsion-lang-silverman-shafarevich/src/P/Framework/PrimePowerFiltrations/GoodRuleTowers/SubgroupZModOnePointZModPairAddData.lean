@@ -134,18 +134,18 @@ theorem labIdentity_5 {q y : PrimePowerFiltrationRule W (j + 1)} (hq : Eqv q) (h
   induction s using OnePoint.rec <;> rfl
 
 variable [W.IsDense]
-theorem depDependsOn {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : stableGLModPow p j) : (matrixZModSubgroupZMod evenEmbedding g 0).subalgebraMvPolynomial W (x (evenForm (column g 1))) := by
+theorem depDependsOn {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : stableGLModPow p j) : (matrixZModSubgroupZMod evenEmbedding g 0).InvSmulStepsMemDisjointStepClosure W (x (evenForm (column g 1))) := by
   have u := (indepIff.1 (submoduleZModFinrankIdentity_4 (1 : stableGLModPow p j))).2.1
   have e : x (evenForm (column g 1)) = stableGLToRenaming _ evenEmbedding g • x (evenForm (column 1 1)) := by
     rw [hx _ _ u, matrixZModIdentity_2 evenEmbedding (powBoundInProof_21 p j)]
     rfl
-  rw [e, FamElimInrDepNilData.subalgebraMvPolynomial, matrixZModSubgroupZMod, inv_smul_smul]
+  rw [e, RenamedBlock.InvSmulStepsMemDisjointStepClosure, matrixZModSubgroupZMod, inv_smul_smul]
   refine ((hx.aevalEqU u).renamingZIdentity (I := {coordIndex (p ^ (j + 1)) (evenEmbedding 1)}) fun ω ω' h => ?_).existsMvPolynomialAeval
     (Finset.disjoint_singleton.2 fun e => zero_ne_one (evenEmbedding.injective (congrArg Prod.snd e)))
   rw [finrankLeTotalDegree, coordVar, coordVar, h _ (by simp)]
-theorem SubmoduleDependsOnCondition.existsMvPolynomialAeval {y : W.M.F} (hy : SubmoduleDependsOnCondition p j y) (i : ℕ) : (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).subalgebraMvPolynomial W y := by
+theorem SubmoduleDependsOnCondition.existsMvPolynomialAeval {y : W.M.F} (hy : SubmoduleDependsOnCondition p j y) (i : ℕ) : (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).InvSmulStepsMemDisjointStepClosure W y := by
   obtain ⟨I, hI, off⟩ := hy
-  rw [FamElimInrDepNilData.subalgebraMvPolynomial, matrixZModSubgroupZMod, map_one, inv_one, one_smul]
+  rw [RenamedBlock.InvSmulStepsMemDisjointStepClosure, matrixZModSubgroupZMod, map_one, inv_one, one_smul]
   exact hI.existsMvPolynomialAeval (by simp [off])
 
 end ArithmeticProofFramework.ResidueGeometry.OnePointIcoTheory

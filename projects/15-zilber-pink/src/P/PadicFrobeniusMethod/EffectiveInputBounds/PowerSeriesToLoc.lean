@@ -12,8 +12,8 @@ theorem coeffEqSupport {R : Type} [CommRing R] (φ : R →+* PowerSeries ℂ) {a
   rw [← e]; exact congrArg _ (PowerSeries.constantCoeff_C r).symm
 theorem aevalIdentity_55 {s : submoduleInProof_7} {m : ℕ} {R R' A A' : Type} [CommRing R] [CommRing R'] [CommRing A] [CommRing A'] {t : Fin m → R} {B t' B'}
     {ψ : R →+* PowerSeries A} {Z} (G : TwoFamGenSymData s.H s.μ A) (τ : A →+* A') (ι : R' →+* R)
-    (e : ∀ i, ι (t' i) = t i ∧ ∀ c, ι (B' i c) = B i c) (h : SubMatrixRelEqCases s t B ψ Z) :
-    SubMatrixRelEqCases s t' B' ((PowerSeries.map τ).comp (ψ.comp ι)) (τ ∘ Z) := by
+    (e : ∀ i, ι (t' i) = t i ∧ ∀ c, ι (B' i c) = B i c) (h : HasFundamentalSolution s t B ψ Z) :
+    HasFundamentalSolution s t' B' ((PowerSeries.map τ).comp (ψ.comp ι)) (τ ∘ Z) := by
   obtain ⟨Y, a, b, c⟩ := h
   have d : ∀ f : PowerSeries A, (f.map τ).derivativeFun = f.derivativeFun.map τ := fun f => PowerSeries.ext fun i =>
     (PowerSeries.coeff_derivative _ i).trans ((congrArg τ (PowerSeries.coeff_derivative f i)).trans (by simp)).symm
@@ -41,10 +41,10 @@ theorem idealSpan_32 (h3 : 3 < p) (o : Δ.subringInProof_3 ρ U ev g) {t : e.w.V
 theorem NormedAddCommGroupNormedSpaceAddData.on (E : NormedAddCommGroupNormedSpaceAddData e) (N : mulIdentity_60 e.toLoc Δ.a (subMemSubmodule Δ.c) Δ.F Δ.k⁻¹) (r1 : (p : ℝ)⁻¹ ≤ ρ) (o : Δ.subringInProof_3 ρ U ev g) {Y Z}
     (y : PrimrecPrimrecRelCondition e.H Δ.a (Ideal.span {(p : e.w.V)}) ev evalEqZero_5 Y) (t : ad e.H.L _ Z ^ 3 = 0) (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (ex e.H (-Z) * 1 * Y⁻¹)) :
     (∃ Q, ElimInrCondition_2 U g (morGt e Z) Q) ∧ ∀ Q, ElimInrCondition_2 U g (morGt e Z) Q → Δ.subringInProof_3 ρ Q evalEqZero_5 (g * comapIffValuation e Y⁻¹) := by
-  obtain ⟨r, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ := o
+  obtain ⟨r, v1, v2, v3, gLePow, argumentInProof_181⟩ := o
   have w := E.elimBound.2 p e.toLoc
   have ackBound_6 : DerivationSubmoduleDiagonalCondition e.H ⊤ Δ.k := ⟨Δ.iso.1, fun _ _ _ => trivial⟩
-  obtain ⟨Y', y', -⟩ := ((E.K ⊤).ty _ _ _ (subalgebraSubring isDedekindDomainHeightOneSpectrum.1) _ _ _ (ev.comp Δ.F) (evalEqZero_5.comp Δ.F) E.idealSpan fun f => y.1 _).1
+  obtain ⟨Y', y', -⟩ := ((E.K ⊤).ty _ _ _ (subalgebraSubring argumentInProof_181.1) _ _ _ (ev.comp Δ.F) (evalEqZero_5.comp Δ.F) E.idealSpan fun f => y.1 _).1
   have q := N _ _ _ _ _ Y Y' E.idealSpan y.1 y y'
   rw [evalIff_3 (analyticAtGtDet ackBound_6), evalIff_3 (analyticAtGtDet ackBound_6)] at q
   replace q := congrArg (·⁻¹) q
@@ -54,7 +54,7 @@ theorem NormedAddCommGroupNormedSpaceAddData.on (E : NormedAddCommGroupNormedSpa
   have gi := mul_mem gLePow ((E.subgroupEquiv_2 e.ι (E.subgroupEquiv_2 e.ι (matrixValuationSubring.isOpenMemTarget (map_natCast e.ι _ ▸ isUnitMemMaximalIdeal.map e.ι) ay.1 ay.2)).2.1).2.2 e.w.V.subtype)
   have pf := perfectFieldResidueField (x := e.ι) (x' := evalEqZero_5.comp MvPowerSeries.C) w.2.2.2.1 w.2.2.2.2.1.2 E.v fun x => by rw [← v1]; exact y.1 _
   rw [mul_one] at fl
-  refine (E.mk' t (E.subgroupEquiv_2 (e.K.subtype.comp e.W.subtype) gLePow).1.1.1 (aevalIdentity_7 ackBound_6 ev) (kerRange Δ.iso.2.1 _) isDedekindDomainHeightOneSpectrum y' (by
+  refine (E.mk' t (E.subgroupEquiv_2 (e.K.subtype.comp e.W.subtype) gLePow).1.1.1 (aevalIdentity_7 ackBound_6 ev) (kerRange Δ.iso.2.1 _) argumentInProof_181 y' (by
     rw [mul_assoc, q, ← mul_assoc]; exact mulEqSubmodule fl (kerRange Δ.iso.2.1 _))).imp_right fun m Q s =>
     ⟨powBoundInProof_82 E.submoduleSubgroup r s.1.1, DFunLike.congr_fun pf, fun j => ?_, v3, gi, ?_⟩
   · rw [← sub_add_cancel (evalEqZero_5 _) (ev (X j))]
@@ -115,17 +115,17 @@ theorem mulLePow_8 (lx : MatrixLieCondition_2) (matrixMulVec : DerivationConditi
       (mulNonsingInvCancelRightMulAssoc f4 (analyticAtGtDet ackBound_6)) _ (supportEqUpdate o.pad.1 w.2.2.2.1 w.2.2.2.2.1.2 MvPowerSeries.C (Δ.a.d i))
   clear h1 h2 w
   refine ⟨fun natDegreeEqQ => ?_, fun ρ U ev g v => ⟨⟨(E.subgroupEquiv_2 (e.K.subtype.comp e.W.subtype) v.2.2.2.2.1).1.1.1, _, _, _, (aevalIdentity_7 ackBound_6 ev).1, kerRange f2 _,
-    v.2.2.2.2.2⟩, fun r1 => ⟨fun z Q s psImpl m => ?_, fun B evalEqZero_5 constantZeroImpl w1Impl w2Impl => ?_⟩⟩⟩
+    v.2.2.2.2.2⟩, fun r1 => ⟨fun z Q s psImpl m => ?_, fun B evalEqZero_5 argumentInProof_141 w1Impl w2Impl => ?_⟩⟩⟩
   · have := mulIdentityAdjoinIff (E.eq finrankEqProd natDegreeEqQ ⟨natDegreeEqQ.1, _, _, _, (aevalIdentity_7 ackBound_6 (e.ι.comp constantCoeff)).1, kerRange f2 _, u⟩)
     exact ⟨e.ι.comp constantCoeff, polynomialIdentityIffValuation finrankEqProd.1 this, fun x => congrArg e.ι (constantCoeff_C x), fun j => by simp, zero_lt_one,
-      (E.subgroupEquiv_2 e.W.subtype i).2.2 e.K.subtype, relativeInequalityAtIff u this⟩
+      (E.subgroupEquiv_2 e.W.subtype i).2.2 e.K.subtype, presentedInChartIff u this⟩
   · obtain ⟨Z, rfl, t⟩ := evalEqZero_16 s
     rw [pow_one] at psImpl m
     have t := contDiffAtGtFderiv t p
-    obtain ⟨evalEqZero_5, Y, -, y, -, f'⟩ := subgroupEquivEval K o E.idealSpan ev (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) (submoduleInProof_32.existsCharZeroIsAlgClosed fun i z => m i fun q => z (Subtype.ext q))) isUnitOneDiagonal)
+    obtain ⟨evalEqZero_5, Y, -, y, -, f'⟩ := exists_congr_lift_factor K o E.idealSpan ev (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) (submoduleInProof_32.existsCharZeroIsAlgClosed fun i z => m i fun q => z (Subtype.ext q))) isUnitOneDiagonal)
       (mulDivisibility_2 oneApplyNeAckMembership)
     exact ⟨evalEqZero_5, _, (E.on N r1 v y t f').2 Q psImpl⟩
-  obtain ⟨B, rfl⟩ := Nat.exists_eq_add_one.2 constantZeroImpl
+  obtain ⟨B, rfl⟩ := Nat.exists_eq_add_one.2 argumentInProof_141
   have pd := idealSpan_21 mvPolynomialIsHomogeneous E.submoduleSubgroup E.v B
   obtain ⟨⟨Y, y, -⟩, y'⟩ := K.ty _ _ _ o _ _ _ ev evalEqZero_5 pd (idealSpan_32 E.submoduleSubgroup v (pow_ne_zero _ valuationBound_7) w1Impl fun i => rootsIffNatDegree.2 ((w2Impl i).trans (powIdentity_168 _).ge))
   obtain ⟨Z, ⟨z, fl⟩, -⟩ := (K.idealIdentity _ _ _ o _ _ _ ev pd).2 Y (y' Y y).1 fun i j l => by
@@ -150,7 +150,7 @@ theorem sumBoundExistsPowLtOfLtOne (lx : MatrixLieCondition_2) : CardConditionSu
     obtain rfl : r = e.s.low k := by_contra fun q => v (Pi.single_eq_of_ne q _)
     have := e.hH.2.2 (e.s.low k); rw [(e.s.low k).2] at this; omega, trivial⟩
   have t := (pow_three _).trans (G.triImpl z z z)
-  obtain ⟨ψ, Y, -, y, ay, fl⟩ := subgroupEquivEval K (subalgebraSubring u.1) (factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup pa) (MvPowerSeries.C.comp x)
+  obtain ⟨ψ, Y, -, y, ay, fl⟩ := exists_congr_lift_factor K (subalgebraSubring u.1) (factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup pa) (MvPowerSeries.C.comp x)
     (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft G (powEqZero_4 (contDiffAtGtFderiv t p)) fun _ _ => trivial) (aevalIdentity_7 a MvPowerSeries.C)) (mulDivisibility_2 (kerRange f _))
   have key : ∀ {A : Type} [CommRing A] (τ : _ →+* A) (ι : e.w.V →+* A), τ.comp MvPowerSeries.C = ι →
       PrimrecPrimrecRelCondition e.H (subMemSubmodule c) (Ideal.span {(p : A)}) (ι.comp x) (τ.comp ψ) (Y.map τ) ∧
@@ -215,7 +215,7 @@ theorem aevalNeIdeal : YUConditionCondition := fun _ _ _ lx uniformPoints_7 base
   have lo := lx D _ _ _ (matrixInProof_451 o)
   obtain ⟨q, -, rfl⟩ := mulIdentity_384 lx (matrixInProof_451 o) (matrixInProof_451 finiteIndexInProof_14)
   rw [← Matrix.mul_assoc _ q] at r ln
-  have u := r.2.elim fun _ v => relativeInequalityAt matrixInProof_8 v.2 (mulMemExistsSingle (kMemSubmonoid L.2.1 v.1) r.1) o
+  have u := r.2.elim fun _ v => presentedInChart_of_eq matrixInProof_8 v.2 (mulMemExistsSingle (kMemSubmonoid L.2.1 v.1) r.1) o
   obtain ⟨j, a, f, v⟩ := E.aevalIdentity_5 u u₀
   rw [v, mul_assoc, show j₀.map _ * comapIffValuation e j = _ from (map_mul (comapIffValuation e) _ _).symm] at r ln u
   replace a := addMemIsUnitNonsingInvIff (Λ := ⊤) ⟨a₀, fun _ _ _ => trivial⟩ a
@@ -242,7 +242,7 @@ theorem aevalNeIdeal : YUConditionCondition := fun _ _ _ lx uniformPoints_7 base
     exact ⟨⟨m, z, fun j => v j ▸ Subtype.property _, g.aevalIdentity_3.imp fun T b => ⟨b.1, fun j m => v j ▸
       (e.w.V.valuation_eq_one_iff _).1 ((b.2 j m).map (x.comp ι))⟩⟩, v⟩
   have nb : ∀ ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V, (∃ Q, ElimInrCondition_2 P h ((ev .X).1 • morGt e ((p : e.w.V) • Z)) Q) ∧
-      ∀ Q, ElimInrCondition_2 P h ((ev .X).1 • morGt e ((p : e.w.V) • Z)) Q → ∃ h', RelativeInequalityAt Q c (ev.toRingHom.comp ψ) h' := fun ev => by
+      ∀ Q, ElimInrCondition_2 P h ((ev .X).1 • morGt e ((p : e.w.V) • Z)) Q → ∃ h', PresentedInChart Q c (ev.toRingHom.comp ψ) h' := fun ev => by
     obtain ⟨Y, y, f'⟩ := hEvalIdentity_13 ev
     rw [show (ev .X).1 • morGt e ((p : e.w.V) • Z) = morGt e ((ev .X * p) • Z) from funext fun _ => (mul_assoc _ _ _).symm]
     exact (E.mk' (contDiffAtGtFderiv t _) i a f u y (insertDistinctDetMul (by

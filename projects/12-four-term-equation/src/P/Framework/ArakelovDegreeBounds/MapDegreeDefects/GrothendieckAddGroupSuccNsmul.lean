@@ -97,7 +97,7 @@ theorem SubmoduleCondition_48.optionEquivLeftEqAeval_3 {a b : subsemiringDep A} 
 theorem SubmoduleCondition_48.indepFunGt {u : subsemiringDep A} {h : ℝ} (hu : DependsOnMeasureCondition u h) : SubmoduleCondition_48 (grImpl u) (-h) :=
   ⟨0, 0, u, 0, 0, h, .aevalIff, hu, by simp, by simp⟩
 
-theorem SubmoduleCondition_48.existsCharZeroIsAlgClosed (t : subsemiringDep A) : SubmoduleCondition_48 (-grImpl t) 0 := ⟨0, 0, 0, t, 0, 0, .aevalIff, .aevalIff, by simp, by simp⟩
+theorem SubmoduleCondition_48.neg_grImpl (t : subsemiringDep A) : SubmoduleCondition_48 (-grImpl t) 0 := ⟨0, 0, 0, t, 0, 0, .aevalIff, .aevalIff, by simp, by simp⟩
 
 theorem SubmoduleCondition_48.eNonpos {γ : ℝ} (h : SubmoduleCondition_48 (0 : submoduleCompletion A) γ) : γ ≤ 0 := by
   obtain ⟨a, b, u, t, v, h, h₁, h₂, e, h₃⟩ := h

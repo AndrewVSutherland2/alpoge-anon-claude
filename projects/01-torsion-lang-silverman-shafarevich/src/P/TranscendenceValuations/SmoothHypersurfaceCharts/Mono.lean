@@ -11,7 +11,7 @@ theorem primrecInProof_3.mono {k K : Type} [Field k] [Field K] [Algebra k K] {O 
   exact ⟨q, z, t, fun i => ⟨(a i).1, h (a i).2⟩, b⟩
 
 theorem indBasMap : SmoothHypersurfacesProjectiveData → IsAlgebraicAdjoinCondition_2 → AlgebraicClosureValuationSubring → TrdegConditionValuationSubring_2 → NumberFieldMvPolynomialCondition_5 → CharZeroAlgebraicIndependent_4 → SubalgebraIsFractionRingCondition_5 := by
-  intro o bkImpl tb rangeLeStar cbImpl lc K _ _ p m c A _ τ π fg indInProof ind hAlgebraMapNeZero_2 fr
+  intro o bkImpl tb rangeLeStar cbImpl lc K _ _ p m c A _ τ π fg indInProof ind argumentInProof_406 fr
   obtain ⟨E, τ, π, q, y, rfl, rfl, bas, top, ty, pyImpl⟩ :=
     primrecInProof_3.algebraMapIdentity τ π ind (lc AlgebraicClosureCarrier K p m τ π fg ind fun O hO => primrecInProof_3.mono (subset_univ _) (fr O hO))
   obtain ⟨r, hr⟩ := primrecInProof_3.trdegEqR fg E
@@ -24,7 +24,7 @@ theorem indBasMap : SmoothHypersurfacesProjectiveData → IsAlgebraicAdjoinCondi
     (fun O hO => primrecInProof_3.mono (fun z hz h => by obtain ⟨ν, h⟩ := mem_iUnion.1 h; exact hz ⟨ν, (optionEquivLeftInProof_2 ν O h).1⟩) (fr O hO))
   have alg := bas.isAlgebraic_field
   obtain ⟨M, M0, g, g0Impl, hg⟩ := bkImpl AlgebraicClosureCarrier E p q τ D y μ F fixedFieldMemIcc p τ alg
-    (tb AlgebraicClosureCarrier E p q τ D y μ F fixedFieldMemIcc p m τ π primrecInProof_3.intermediateFieldInProof_68 alg (fun e => hAlgebraMapNeZero_2 (by rw [e]; funext I; exact map_zero _)) tm) p τ
+    (tb AlgebraicClosureCarrier E p q τ D y μ F fixedFieldMemIcc p m τ π primrecInProof_3.intermediateFieldInProof_68 alg (fun e => argumentInProof_406 (by rw [e]; funext I; exact map_zero _)) tm) p τ
   have one : ∀ i, SmoothHypersurfaces.ackMembership (algebraMap E K ∘ τ) i = algebraMap E K (SmoothHypersurfaces.ackMembership τ i) ∧ SmoothHypersurfaces.ackMembership τ i ∈ insert 1 (range τ) ∧ SmoothHypersurfaces.ackMembership τ i ≠ 0 :=
     fun i => Fin.cases ⟨(map_one _).symm, Or.inl rfl, one_ne_zero⟩ (fun j => ⟨rfl, Or.inr ⟨j, rfl⟩, bas.1.ne_zero j⟩) i
   refine ⟨M, algebraMap E K g, M0, (map_ne_zero _).2 g0Impl, fun O hO => ?_, fun ν δ hδ i => ?_⟩

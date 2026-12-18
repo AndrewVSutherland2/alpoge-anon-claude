@@ -163,7 +163,7 @@ theorem matrixZModIdentity_17 (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) (ho : S
     matrixZMod T S = matrixZMod T (S.map g) + matrixZMod T (S ⊓ SubmoduleSystem.Sub.comap g ⊥) := by
   have e : T.rel (S ⊓ SubmoduleSystem.Sub.comap g ⊥) (T.scale 1 S) =
       T.rel (S ⊓ SubmoduleSystem.Sub.comap g ⊥) (T.scale 1 (S ⊓ SubmoduleSystem.Sub.comap g ⊥)) := by
-    rw [comapSubmoduleIdentity_8 1 g hS (T.bot_mem' κ), subEqBot_4]
+    rw [comapIdentity_8 1 g hS (T.bot_mem' κ), subEqBot_4]
     exact T.relIdentity_3 (by rw [inf_comm (T.scale 1 S), ← inf_assoc, inf_right_idem])
   rw [matrixZMod, T.relIdentity_8 g (T.scale_le 1 zero_le_one S hS), e, ← mapMatrixEqUnits 1 g hS, ENNReal.toReal_add
     (relDistinct_27 (T.map_mem_C g S hS) (monoIdentityLe g ho) zero_le_one)

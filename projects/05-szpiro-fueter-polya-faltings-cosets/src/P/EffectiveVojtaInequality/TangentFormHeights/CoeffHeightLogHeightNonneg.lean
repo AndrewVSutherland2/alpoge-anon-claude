@@ -87,7 +87,7 @@ theorem logBound_5 {q m R : ℕ} (hq : 0 < q) (hm : 0 < m) (hR : R ≤ (factoria
         rw [← pow_add]
         congr 1
         omega
-  have differentiableOnEqExp : Real.log R ≤ (R : ℝ) ^ 2 := by
+  have argumentInProof_397 : Real.log R ≤ (R : ℝ) ^ 2 := by
     have hl : Real.log R ≤ R := Real.log_le_self (Nat.cast_nonneg R)
     have hR2Impl : (R : ℝ) ≤ (R : ℝ) ^ 2 := by
       rcases Nat.eq_zero_or_pos R with h | h
@@ -97,7 +97,7 @@ theorem logBound_5 {q m R : ℕ} (hq : 0 < q) (hm : 0 < m) (hR : R ≤ (factoria
     linarith
   have h1Impl : ((R - 1 : ℕ) : ℝ) ≤ factorialMvPolynomial_4 q m := by exact_mod_cast h1
   have h2' : 3 * (R : ℝ) ^ 2 ≤ factorialMvPolynomial_4 q m := by exact_mod_cast h2
-  nlinarith [mul_le_mul_of_nonneg_right h1Impl hc, mul_le_mul_of_nonneg_left differentiableOnEqExp hd,
+  nlinarith [mul_le_mul_of_nonneg_right h1Impl hc, mul_le_mul_of_nonneg_left argumentInProof_397 hd,
     mul_le_mul_of_nonneg_left h2' hd]
 
 end ArithmeticCondition_549

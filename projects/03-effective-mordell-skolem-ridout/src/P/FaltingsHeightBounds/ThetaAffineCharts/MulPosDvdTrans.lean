@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 
 noncomputable section
 
@@ -27,7 +27,7 @@ private lemma mvPolynomialIff_27 {τ : Matrix (Fin g) (Fin g) ℂ} {L : Type} [F
   rw [← RingHom.mem_ker, hρ, idealMvPolynomial_3, RingHom.mem_ker, funext_iff]
   simp only [mvPolynomialIdentity_613, Pi.zero_apply]
 
-private lemma continuousGtMvPolynomial_3 (hAn : MatrixSiegelCondition) {τ : Matrix (Fin g) (Fin g) ℂ}
+private lemma continuousGtMvPolynomial_3 (hAn : ThetaEntireInZ) {τ : Matrix (Fin g) (Fin g) ℂ}
     (hτ : SiegelImpl τ) {L : Type} [Field L] (i : L →+* ℂ) (P : MvPolynomial (CharZeroDerivationRankGermData g M) L) :
     Continuous fun z => MvPolynomial.eval₂ i (fun c => expInProof_2 M τ z c) P := by
   have h : (fun z => MvPolynomial.eval₂ i (fun c => expInProof_2 M τ z c) P) =
@@ -38,7 +38,7 @@ private lemma continuousGtMvPolynomial_3 (hAn : MatrixSiegelCondition) {τ : Mat
   exact (MvPolynomial.continuous_eval _).comp
     (continuous_pi fun c => continuousOn_univ.mp (hAn g M τ hτ c).continuousOn)
 
-private lemma equivEqMvPolynomial (hAn : MatrixSiegelCondition) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivEqMvPolynomial (hAn : ThetaEntireInZ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) {L : Type} [Field L] (i : L →+* ℂ)
     {F : Type} [Field F] [Algebra L F] (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F)
     (hρ : RingHomKerCondition L i τ M F ρ) (P₀ Q₀ : MvPolynomial (CharZeroDerivationRankGermData g M) L) :
@@ -112,7 +112,7 @@ private lemma intermediateFieldIdentity_36 {L : Type} [Field L] (hM : 0 < M) {F 
   simp only [expInProof_10, expInProof_10]
   exact div_div_div_cancel_right₀ hd _ _
 
-private lemma analyticOnNhdDistinct (hAn : MatrixSiegelCondition) {τ : Matrix (Fin g) (Fin g) ℂ}
+private lemma analyticOnNhdDistinct (hAn : ThetaEntireInZ) {τ : Matrix (Fin g) (Fin g) ℂ}
     (hτ : SiegelImpl τ) (b : CharZeroDerivationRankGermData g M) (I : Fin g → CharZeroDerivationRankGermData g M) :
     AnalyticOnNhd ℂ (fun z => (Matrix.of fun j k : Fin g =>
       fderiv ℂ (fun z => expInProof_2 M τ z (I j) / expInProof_2 M τ z b) z

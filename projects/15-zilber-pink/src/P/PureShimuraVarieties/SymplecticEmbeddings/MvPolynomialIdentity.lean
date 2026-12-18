@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Subring
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.MvPolynomialTotalDegreeCondition_6
-open Matrix PureShimura.L BinaryPolynomialImpl
+open Matrix PureShimura.L MatrixLieAlgebras
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {l : ℕ} [Fact l.Prime] {m M : ℕ}
@@ -54,25 +54,25 @@ theorem mvPolynomialNeAeval (c : numberFieldHeight y U ρ i) {b} (m : b ∈ rule
   rw [map_mul, map_mul _ (c.ρ' x), subInProof_38 c m, e]
   simp only [mul_assoc, Units.inv_mul_cancel_left]
   rw [← mul_assoc (matrixInProof_10 _ b), this, mul_assoc])
-theorem residueEqZero (l1 : SiegelModularVarieties.coefficientNormImpl) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (h : Real D U ρ y τ) {Γ : Subring ℚ} (m : ∀ x ∈ U, (∀ j, x j ∈ Γ) → ρ x ∈ Γ.matrix) :
+theorem residueEqZero (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (h : Real D U ρ y τ) {Γ : Subring ℚ} (m : ∀ x ∈ U, (∀ j, x j ∈ Γ) → ρ x ∈ Γ.matrix) :
     subsemiringMvPolynomial y U Γ ρ :=
   ⟨fun x e => (h.2.2.2.1 x e).2, ⟨_, ((l1 g).1 τ h.2.1).2.2.1, fun x e => (tendstoGtAtTop D g U ρ y τ h x e).1⟩, m⟩
 
-theorem matrixInProof_12 (l1 : SiegelModularVarieties.coefficientNormImpl) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (h : TwoFamGenSymData y U ρ τ i m M) (n : ¬l ∣ m) (c : numberFieldHeight y U ρ i) : subsemiringMvPolynomial y U (subringInProof_37 l) c.ρ' :=
+theorem matrixInProof_12 (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (h : TwoFamGenSymData y U ρ τ i m M) (n : ¬l ∣ m) (c : numberFieldHeight y U ρ i) : subsemiringMvPolynomial y U (subringInProof_37 l) c.ρ' :=
   residueEqZero l1 tendstoGtAtTop c.re fun x e o => by
     obtain ⟨z, a, b, f⟩ := valuationLtOne_9 (l := l) c e
     show matrixInProof_10 ℚ_[l] _ ∈ subringMatrix_5 l
     rw [f]; exact mul_mem (mul_mem (c.int l).1.1 (matrixMemSubringMatrix h n a (b o))) (c.int l).1.2
-theorem submoduleSubsetSpan (l1 : SiegelModularVarieties.coefficientNormImpl) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (h : TwoFamGenSymData y U ρ τ i m M) (n : ¬l ∣ m) : subsemiringMvPolynomial y U (subringInProof_37 l) ρ := residueEqZero l1 tendstoGtAtTop h.un.re fun x e o =>
+theorem submoduleSubsetSpan (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (h : TwoFamGenSymData y U ρ τ i m M) (n : ¬l ∣ m) : subsemiringMvPolynomial y U (subringInProof_37 l) ρ := residueEqZero l1 tendstoGtAtTop h.un.re fun x e o =>
   (congrArg (· ∈ subringMatrix_5 l) (matrixEqCast ρ _ x)).mp (matrixMemSubringMatrix h n (Submodule.subset_span ⟨x, e, rfl⟩) o)
 theorem elimInProof_5 (c : numberFieldHeight y U ρ i) {b} (e : b ∈ rulesImpl U ρ i) (o : b ∈ (subringInProof_37 l).matrix) : c.γ.1 * b * c.γ⁻¹.1 ∈ (subringInProof_37 l).matrix := by
   show matrixInProof_10 ℚ_[l] _ ∈ subringMatrix_5 l
   rw [subInProof_38 c e]; exact mul_mem (mul_mem (c.int l).1.1 o) (c.int l).1.2
 
-theorem mvPolynomialIdentity_8 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (l1 : SiegelModularVarieties.coefficientNormImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) : IsHomogeneousAevalCondition := fun D g => by
+theorem mvPolynomialIdentity_8 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (l1 : SiegelModularVarieties.ComplexStructureFacts) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) : IsHomogeneousAevalCondition := fun D g => by
   obtain ⟨_, r1⟩ := r1 D g
   refine ⟨mvPolynomialBound D.n (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) + Fintype.card (idealMvPowerSeries_2 g) ^ 2 * (Fintype.card (idealMvPowerSeries_2 g)).factorial + 2 +
-    ∑ p : Fin D.n × Fin D.n, ((isKillingDistinct D.L ℚ)⁻¹ p.1 p.2).den, fun y U ρ τ i m M N h totalDegreeIffEval c₁ c₂ l _ n T hT => ?_⟩
+    ∑ p : Fin D.n × Fin D.n, ((killingMatrix D.L ℚ)⁻¹ p.1 p.2).den, fun y U ρ τ i m M N h totalDegreeIffEval c₁ c₂ l _ n T hT => ?_⟩
   have u := fun (a : ℕ) e => show (a : ℚ)⁻¹ ∈ subringInProof_37 l from a.eq_zero_or_pos.elim (fun o => by simp [o]) fun o =>
     subringMembership_30 fun d => n (((d.trans (Nat.dvd_factorial o e)).mul_right _).mul_right _)
   have nm : ¬l ∣ m := fun d => n ((d.mul_left _).mul_right _)

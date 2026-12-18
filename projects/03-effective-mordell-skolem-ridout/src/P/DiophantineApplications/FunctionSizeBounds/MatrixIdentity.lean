@@ -41,11 +41,11 @@ lemma natDegreeLeCoeff_9 {p q : F[X]} {a b : ℕ} {E₁ E₂ : ℝ} (hp : p.natD
       Finset.sum_le_sum fun x _ => (mulLeAdd_5 _ _).trans (add_le_add (hp' _) (hq' _))
     rw [Finset.sum_const, Finset.Nat.card_antidiagonal, nsmul_eq_mul] at hsum
     rw [Finset.Nat.card_antidiagonal]
-    have differentiableOnEqExp : Real.log ((k + 1 : ℕ) : ℝ) ≤ k + 1 := by
+    have argumentInProof_397 : Real.log ((k + 1 : ℕ) : ℝ) ≤ k + 1 := by
       have := Real.log_le_self (x := ((k + 1 : ℕ) : ℝ)) (by positivity); push_cast at this ⊢
       linarith
     have hk' : (k : ℝ) ≤ a + b := by exact_mod_cast hk
-    push_cast at hsum differentiableOnEqExp ⊢
+    push_cast at hsum argumentInProof_397 ⊢
     nlinarith
 
 lemma natDegreeLeCard_7 {ι : Type*} (s : Finset ι) (f : ι → F[X]) {d D : ℕ} {E : ℝ}
@@ -115,14 +115,14 @@ lemma detBound_17 {N : ℕ} (M : Matrix (Fin N) (Fin N) F[X]) {d : ℕ} {E : ℝ
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
       nsmul_eq_mul] at hsum
     rw [Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
-    have differentiableOnEqExp : Real.log (N.factorial : ℝ) ≤ N.factorial := Real.log_le_self (by positivity)
+    have argumentInProof_397 : Real.log (N.factorial : ℝ) ≤ N.factorial := Real.log_le_self (by positivity)
     have hf : (1 : ℝ) ≤ N.factorial := by
       exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero N)
     have hE1 : 0 ≤ 1 + E := by linarith
     nlinarith [mul_le_mul hf hx zero_le_one (by positivity : (0:ℝ) ≤ N.factorial)]
 
 omit [NumberField F] [Field K] [Algebra F K] in
-lemma factorialLePow_33 {G : ℕ → ℕ} (hG : ValuationCondition G) {N d : ℕ} (hN : N ≤ 2 * d) :
+lemma factorialLePow_33 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {N d : ℕ} (hN : N ≤ 2 * d) :
     3 * N * N.factorial * (3 * (N * d + 1)) ^ N ≤ G^[3] d ∧ N * d ≤ G^[3] d ∧ d ≤ G^[3] d := by
   have hb : ∀ b, b ≤ G b := fun b =>
     (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
@@ -155,7 +155,7 @@ lemma factorialLePow_33 {G : ℕ → ℕ} (hG : ValuationCondition G) {N d : ℕ
   · exact (by nlinarith : N * d ≤ w).trans (hb w)
   · exact ((by nlinarith : d ≤ w)).trans (hb w)
 
-lemma matrixIdentity_53 {G : ℕ → ℕ} (hG : ValuationCondition G) {P A : F[X][X]} {t y : K} {d : ℕ} {h : ℝ}
+lemma matrixIdentity_53 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {P A : F[X][X]} {t y : K} {d : ℕ} {h : ℝ}
     (hM : IsModel P t y) (hP : SizePolyCentreClassesData P d h) (hA : SizePolyCentreClassesData A d h) (h0 : 0 ≤ h) (hA0Impl : mvPolynomialInProof_21 t y A ≠ 0) :
     ∃ (V : F[X][X]) (R : F[X]), R ≠ 0 ∧ SizePolyCentreClassesData V (G^[3] d) (G^[3] d * (1 + h)) ∧
       SizePolyCentreClassesData (C R) (G^[3] d) (G^[3] d * (1 + h)) ∧
@@ -261,7 +261,7 @@ lemma matrixIdentity_53 {G : ℕ → ℕ} (hG : ValuationCondition G) {P A : F[X
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
     rw [Finset.card_univ, Fintype.card_fin]
     have hm : (P.natDegree : ℝ) ≤ N := by exact_mod_cast Nat.le_add_right _ _
-    have differentiableOnEqExp : Real.log (P.natDegree : ℝ) ≤ P.natDegree := Real.log_le_self (by positivity)
+    have argumentInProof_397 : Real.log (P.natDegree : ℝ) ≤ P.natDegree := Real.log_le_self (by positivity)
     have hfinalImpl : (N : ℝ) + N * (2 * N.factorial * x * (1 + h)) ≤ G^[3] d * (1 + h) := by
       have e1 : 1 ≤ (N.factorial : ℝ) * x * (1 + h) := by nlinarith
       have e2 : (N : ℝ) ≤ N * (N.factorial * x * (1 + h)) :=

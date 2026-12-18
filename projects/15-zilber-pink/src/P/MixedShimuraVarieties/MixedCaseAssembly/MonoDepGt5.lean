@@ -31,11 +31,11 @@ theorem eMembership_12 {n : Type} [Fintype n] [DecidableEq n] {E : Subfield ℂ}
   have : σ = E.subtype.mapMatrix (A' * B'⁻¹) := by rw [map_mul, eA, ← h, Matrix.mul_assoc, e1, Matrix.mul_one]
   rw [this]; exact ((A' * B'⁻¹) i j).2
 theorem submoduleSubmoduleContainsSpecial {M n ω : ℕ} {𝒥 : MatrixCoeffCarrier g r M} (K : Subfield ℂ) (ε : Bool) (i j : Fin (g + r)) :
-    submoduleSubmodule_2 K fun x : ContainsSpecialLinearImpl 𝒥 n ω → ℂ => natDegreeNeEval x ε i j := (submoduleSubmodule_2.existsArithmeticAbelianHeights _).add (submoduleSubmodule_2.mprInProof _ fun _ => (submoduleSubmodule_2.existsArithmeticAbelianHeights _).mul (submoduleSubmodule_2.existsArithmeticAbelianHeights _))
+    submoduleSubmodule_2 K fun x : GermIndex 𝒥 n ω → ℂ => natDegreeNeEval x ε i j := (submoduleSubmodule_2.existsArithmeticAbelianHeights _).add (submoduleSubmodule_2.mprInProof _ fun _ => (submoduleSubmodule_2.existsArithmeticAbelianHeights _).mul (submoduleSubmodule_2.existsArithmeticAbelianHeights _))
 theorem andCongr {G : ℕ} {α : matrixSymplecticGroup G ℚ} {𝔩 lieInProof_138 𝔨 lieComap : Lie G} (h : numberFieldHeight α 𝔩 lieInProof_138) (h' : numberFieldHeight α 𝔨 lieComap) : numberFieldHeight α (𝔩 ⊓ 𝔨) (lieInProof_138 ⊓ lieComap) :=
   fun A => and_congr (h A) (h' A)
 
-theorem evalGtElim (k : ConjData) {M n ω : ℕ} {𝒥 : MatrixCoeffCarrier g r M} {x : ContainsSpecialLinearImpl 𝒥 n ω → ℂ}
+theorem evalGtElim (k : ConjData) {M n ω : ℕ} {𝒥 : MatrixCoeffCarrier g r M} {x : GermIndex 𝒥 n ω → ℂ}
     (tan : ∀ P, Over 𝒥.k₀ P → eval (fun k => x (inl k)) P = 0 → ∀ j,
       ∑ k, eval (fun k => x (inl k)) (pderiv k P) * Sum.elim (fun k => x (inr (inl (j, k)))) (fun _ => 0) k = 0)
     (inv : ∀ j j', ∑ k, x (inr (inr (inr (j, k)))) * x (inr (inl (j', inr (inl k)))) = if j = j' then 1 else 0) :
@@ -72,15 +72,15 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
   have fderivGt := b.conjInProof_4 g r M c 𝒯 hg
   obtain ⟨⟨finiteSet, hm⟩, hd⟩ := b.conjInProof_5 g r M c 𝒯 hg
   have pl := fun p : ℕ → Pt (g + r) => tendstoGtAtTop_22 g r M c 𝒯 hg F.AlgebraicNumbersImpl 𝒰 p inferInstance le_rfl
-  have hAlgebraicNumbersIdentity_7 : ∀ 𝔲 (D : distLeAdd g r M 𝔲), ∀ T ∈ detEqUniv g r, D.aevalLeMul T = finrankLeMinpoly F.AlgebraicNumbersImpl (D.θ T) := fun 𝔲 D T hT =>
+  have hAlgebraicNumbersIdentity_7 : ∀ 𝔲 (D : distLeAdd g r M 𝔲), ∀ T ∈ upperLeftSiegelDomain g r, D.aevalLeMul T = finrankLeMinpoly F.AlgebraicNumbersImpl (D.θ T) := fun 𝔲 D T hT =>
     (((fderivGt 𝔲 D).2.1 F.AlgebraicNumbersImpl).2.2 T hT).2.2.1 inferInstance
-  have pc : ∀ γ ∈ subgroupInProof_5 g r M, ∀ T ∈ detEqUniv g r, IdealIndRenameBindData (co M T) (co M (arithmeticActionImpl γ.1 T)) := fun γ h => ((submoduleInProof_8.mem γ).1 h).2
+  have pc : ∀ γ ∈ subgroupInProof_5 g r M, ∀ T ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (co M T) (co M (arithmeticActionImpl γ.1 T)) := fun γ h => ((submoduleInProof_8.mem γ).1 h).2
   obtain ⟨𝒥, measurableSetInProof_35, ev⟩ := (Ultrafilter.eventually_exists_mem_iff (f := 𝒰) (P := fun 𝒥 m => ∃ ω ∈ Set.Iic (minpolyIdentity 𝔮 (p 0)),
       ∃ T x, Germ D 𝔮 (p m) 𝒥.k₀ 𝒥 z ω S T x) hMulIdentity_540).1 (Eventually.of_forall fun m => by
     have := idealIdentity hg hs hu mulIdentity_62 S1 NumberFieldIndepConditionCondition (hp m).1
     rwa [(hp m).2, (hp 0).1.minpolyIdentityIdentity l (hp m).1] at this)
   obtain ⟨ω, -, ev⟩ := (Ultrafilter.eventually_exists_mem_iff (Set.finite_Iic _)).1 ev
-  obtain ⟨X, hT, valuationLtIsAlgebraic⟩ := existsFilter_4 (α := Pt (g + r) × (ContainsSpecialLinearImpl 𝒥 (z + Module.finrank ℚ 𝔲) ω → ℂ)) (P := fun y => y.1 ∈ detEqUniv g r)
+  obtain ⟨X, hT, valuationLtIsAlgebraic⟩ := existsFilter_4 (α := Pt (g + r) × (GermIndex 𝒥 (z + Module.finrank ℚ 𝔲) ω → ℂ)) (P := fun y => y.1 ∈ upperLeftSiegelDomain g r)
     (Q := fun m y => Germ D 𝔮 (p m) 𝒥.k₀ 𝒥 z ω S y.1 y.2) (ev.mono fun m ⟨T, x, h⟩ => ⟨(T, x), h.adm.1, h⟩)
   obtain ⟨T, x, rfl⟩ : ∃ (T : ℕ → _) (x : ℕ → _), X = fun m => (T m, x m) := ⟨fun m => (X m).1, fun m => (X m).2, rfl⟩
   simp only at hT valuationLtIsAlgebraic
@@ -102,8 +102,8 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     have hideal := (hp m).2
     refine ⟨?_, by omega⟩
     by_contra hNeInProof
-    have BinaryPolynomialImpl := (G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model).2 (fderivGt 𝔲 D).1 F.AlgebraicNumbersImpl inferInstance
-    have : D.aevalLeMul (T m) < D.aevalLeMul (p m) := ((G.f.submoduleMatrix_13 _ _ _ (D.noeth G)).2.2.2.2 _ (BinaryPolynomialImpl _ (hT m)).1).2 _ (BinaryPolynomialImpl _ (hp m).1.1).1
+    have argumentInProof_136 := (G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model).2 (fderivGt 𝔲 D).1 F.AlgebraicNumbersImpl inferInstance
+    have : D.aevalLeMul (T m) < D.aevalLeMul (p m) := ((G.f.submoduleMatrix_13 _ _ _ (D.noeth G)).2.2.2.2 _ (argumentInProof_136 _ (hT m)).1).2 _ (argumentInProof_136 _ (hp m).1.1).1
       (sub.ssubset_of_ne hNeInProof)
     omega
   obtain ⟨⟨ξ, hξ⟩, addBound_87⟩ := k.conjInProof_10 _ 𝒥.k₀ 𝒰 x 𝒥.logLeFinrank.1
@@ -114,7 +114,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
       ((valuationLtIsAlgebraic.and (((submoduleSubmodule_2.ev o fun _ => submoduleSubmodule_2.existsArithmeticAbelianHeights _).mvPolynomialIffHyperfilter hξ).1 h)).mono fun m y => y.1.tan P o y.2 j))
     fun j j' => (((submoduleSubmodule_2.mprInProof _ fun _ => (submoduleSubmodule_2.existsArithmeticAbelianHeights _).mul (submoduleSubmodule_2.existsArithmeticAbelianHeights _)).eq (submoduleSubmodule_2.const (by
       split_ifs; exacts [one_mem _, zero_mem _])) hξ).2 (valuationLtIsAlgebraic.mono fun m y => y.inv j j'))
-  obtain ⟨T₁, m1, e1, 𝔫, n1, n2Impl, toNNRealSubmodule, ⟨T₀, finsuppStrictBound, t0⟩, addLePow⟩ := hMulIdentity_542 𝒥 measurableSetInProof_35 _ (fun i => ξ (inl (inl i))) KillKillData C c1 c3Impl (by omega)
+  obtain ⟨T₁, m1, e1, 𝔫, n1, n2Impl, toNNRealSubmodule, ⟨T₀, argumentInProof_399, t0⟩, addLePow⟩ := hMulIdentity_542 𝒥 measurableSetInProof_35 _ (fun i => ξ (inl (inl i))) KillKillData C c1 c3Impl (by omega)
     (fun P o hP j => by
       simp only [ofNatCond]
       refine ((submoduleSubmodule_2.ev o (e := fun x => Sum.elim (fun i => x (inl (inl i))) fun i => x (inr (inl (j, i))))
@@ -144,7 +144,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     change toFunDistBound g r _ ∈ _
     rw [map_sum]
     refine sum_mem fun i _ => ?_
-    have subIsSymm : (distBound_6 g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i)))).IsSymm := by
+    have subIsSymm : (lowerRightBlock g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i)))).IsSymm := by
       simpa using (distBoundEqMorGt l oneMemPow (S := (Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i)))
         ((((D.symm _ (S1 i)).map _).map _).smul _)).1.1.sub oneMemPow.1
     have := l2Impl _ ((isSymmInProof_15 l n1 (hMultiEqMatrix (Fin.natAdd z i))).sub subIsSymm) (by
@@ -176,9 +176,9 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
       simp only [y.val]
       exact congrFun (congrFun y.rel i) j
   have natDegreeEqEval := pc γ hγ T₁ oneMemPow
-  have w1Impl : arithmeticActionImpl γ.1 T₀ ∈ submoduleSubmodule 𝔟 (arithmeticActionImpl γ.1 T₁) := univPiFinset ▸ Set.mem_image_of_mem _ finsuppStrictBound
+  have w1Impl : arithmeticActionImpl γ.1 T₀ ∈ submoduleSubmodule 𝔟 (arithmeticActionImpl γ.1 T₁) := univPiFinset ▸ Set.mem_image_of_mem _ argumentInProof_399
   have hBLeMax : ∀ c i, co M (arithmeticActionImpl γ.1 T₀) i / co M (arithmeticActionImpl γ.1 T₀) c ∈ C := fun c i => by
-    rw [smulApplySmulEqMulEq_7 (pc γ hγ T₀ finsuppStrictBound.1)]; exact t0 c i
+    rw [smulApplySmulEqMulEq_7 (pc γ hγ T₀ argumentInProof_399.1)]; exact t0 c i
   have L2 := L1.evalIffAeval aMembership.1 (D.coeffMembershipIdentity_2 G l hγ oneMemPow)
   have nb := t3Impl n1
   generalize arithmeticActionImpl γ.1 T₀ = T₂ at w1Impl hBLeMax
@@ -193,7 +193,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     obtain ⟨Z, -, hZImpl⟩ := z1Impl q₀ x2Impl.1
     obtain ⟨s1, -, -, Sf, -, cardGt⟩ := z2Impl Z q₀ hZImpl
     obtain ⟨synthInstanceCheckSynthOrder, valuationSubringMembership⟩ := cardGt.self_of_nhdsWithin x2Impl.1
-    have y : q₀ + distBound_6 g (Matrix.of (Sf q₀)) ∈ submoduleSubmodule (detNeAlgebraMap g subInProof_23) q₀ := by
+    have y : q₀ + lowerRightBlock g (Matrix.of (Sf q₀)) ∈ submoduleSubmodule (detNeAlgebraMap g subInProof_23) q₀ := by
       rw [(((l.extInProof_3 g r).2.2 _ x2Impl.1).2.2.2.2.2 subInProof_23 D₁.symm).2.2.2]; exact ⟨_, synthInstanceCheckSynthOrder, rfl⟩
     exact ⟨_, ((l.extInProof_12 g r 𝔟 q nb).2.1 q₀ x1).2.1 ▸ submoduleSubmoduleInclusion (s.le.2.2.2.trans inf_le_right) _ y,
       x2Impl.submoduleSubmoduleIff.1 (submoduleSubmoduleInclusion (s.le.2.2.2.trans inf_le_left) _ y), (z2Impl Z _ (s1 y)).2.2.1 valuationSubringMembership⟩
@@ -228,7 +228,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
         exact mem_algebraicClosure_iff.2 (isAlgebraicInProof_5 (SetLike.le_def.1 le_sup_right
           (Subfield.subset_closure ⟨_, rfl⟩)))).2 c₁ i)
   have valuationIdentity_2 := ((k.conjInProof_10 _ 𝒥.k₀ 𝒰 y 𝒥.logLeFinrank.1).2 _ (hy.comp inr)).1
-  obtain ⟨a'', measureInProof_2, singleIdentity⟩ := existsFilter_4 (𝒰 := 𝒰) (P := fun a => a ∈ detEqUniv g r)
+  obtain ⟨a'', measureInProof_2, singleIdentity⟩ := existsFilter_4 (𝒰 := 𝒰) (P := fun a => a ∈ upperLeftSiegelDomain g r)
     (Q := fun m a => co M a c₁ ≠ 0 ∧ F.totalDegreeEqAeval (co M) c₁ a = y m) (by
       filter_upwards [valuationIdentity_2, ((submoduleSubmodule_2.existsArithmeticAbelianHeights c₁).eq (submoduleSubmodule_2.const (one_mem _)) (hy.comp inr)).1 (div_self h₁),
         ((submoduleSubmodule_2.inlMemInr U fun i => submoduleSubmodule_2.existsArithmeticAbelianHeights i).evalIffFilter (hy.comp inr)).1 (Finset.prod_ne_zero_iff.2 fun i hi =>
@@ -250,7 +250,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
   choose Q q1Impl q2Impl q3Impl using fun i => overEqEval k.extInProof_83 (K := F.AlgebraicNumbersImpl) (x := fun i => ξ (inl (inl (inr (inl i)))))
     (y := F.totalDegreeEqAeval (co M) c₁ q' i) fun E hE _ hx => (chain E hE q (yMemSubmoduleSubmodule _ aMembership.1) _ q0 fun i => (totalDegreeGt i).symm ▸ hx i).2 c₁ i
   have valuationLtOne_3 : ∀ i {P : MvPolynomial (Option (elimAddCases g r M)) ℂ}, Over F.AlgebraicNumbersImpl P → submoduleSubmodule_2 𝒥.k₀
-      fun v : ContainsSpecialLinearImpl 𝒥 (z + Module.finrank ℚ 𝔲) ω ⊕ elimAddCases g r M → ℂ =>
+      fun v : GermIndex 𝒥 (z + Module.finrank ℚ 𝔲) ω ⊕ elimAddCases g r M → ℂ =>
         eval (fun o => o.elim (v (inr i)) fun j => v (inl (inl (inl (inr (inl j)))))) P := fun i P o =>
     submoduleSubmodule_2.ev (o.mono hExistsSingleMembership) fun o => by cases o <;> exact submoduleSubmodule_2.existsArithmeticAbelianHeights _
   have hMulEqZero_12 : ∀ᶠ m in (𝒰 : Filter ℕ), ∀ i, y m i ∈ F.AlgebraicNumbersImpl := by

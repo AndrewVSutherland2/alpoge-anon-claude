@@ -22,7 +22,7 @@ noncomputable section
 namespace ArithmeticProofFramework.Ultralimits
 
 def IndepCondition.leAddRightGood {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) (hn : 0 < R.n) {a b c : ℕ → ℕ}
-    (h : ∀ i, 0 < a i ∧ a i ≤ b i ∧ a i + b i = c i ∧ Nat.Coprime (a i) (b i)) (hc : R.FilterExpCondition_2 (coeffEqSupport c)) :
+    (h : ∀ i, 0 < a i ∧ a i ≤ b i ∧ a i + b i = c i ∧ Nat.Coprime (a i) (b i)) (hc : R.FilterExpCondition_2 (castNatSeq c)) :
     DistGtValuationSubringFilterDepth R a b c :=
   have hac : ∀ i, 0 < a i ∧ a i ≤ c i := fun i => ⟨(h i).1, (h i).2.2.1 ▸ Nat.le_add_right _ _⟩
   { toConeActMulActionDepthData := S.valuationLePow_3
@@ -37,7 +37,7 @@ def IndepCondition.leAddRightGood {R : UltrafilterFilterAtTopUniformOnData} (S :
     valueEqZero_252 := S.valueEqZero_252
     valuationSubringIdentity_3 := S.valuationSubringIdentity_3 hac hc
     subLeValuationSubring := S.subLeValuationSubring
-    UniformBoundsImpl := S.mvPolynomialLeValuationSubring h hc
+    local_terms_sum_le := S.mvPolynomialLeValuationSubring h hc
     κ₁ := S.κ₁
     filterLeLog := S.filterLeLog hn }
 

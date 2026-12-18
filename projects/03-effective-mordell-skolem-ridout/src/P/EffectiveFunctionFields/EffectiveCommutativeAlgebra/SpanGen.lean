@@ -79,7 +79,7 @@ theorem sumIdentity_349 {m g : ℕ} (e : Fin m → E.K) (β : Fin m → Fin g �
   simp only [Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
-theorem algOfSizeIffSubmodule (hTR : MvPolynomialTraceCondition) (hG : ValuationCondition G) (hS : PairFilterLogUpdateCommData G) (hK : FamCardCondition G) {g : ℕ}
+theorem algOfSizeIffSubmodule (hTR : MvPolynomialTraceCondition) (hG : IsGrowthFunction G) (hS : PairFilterLogUpdateCommData G) (hK : FamCardCondition G) {g : ℕ}
     {z : Fin g → E.K} {D : MvPolynomial E.τ ℤ} {O : Subring E.K} (hz : E.FamImpl g z) (hD : Bounded g D)
     (hD0 : D ≠ 0) (hO : (O : Set E.K) = Submodule.span (subalgebraInProof_16 E.y) (Set.range z))
     (hint : ∀ x ∈ gen (Sum.elim E.y z), IsIntegral (subalgebraInProof_16 E.y) x → aeval E.y D * x ∈ O) :
@@ -97,7 +97,7 @@ theorem algOfSizeIffSubmodule (hTR : MvPolynomialTraceCondition) (hG : Valuation
     · exact h
   have hz0Impl := hz.2.2 ⟨0, hg⟩
   have hPowEqAeval : ∀ i, AlgOfSize (G g) E.y (E.y i) := (phiInProof_4 E g _ _ hz0Impl hz0Impl).2.2.2.2.1
-  have hle : ∀ i j, i ≤ j → G^[i] g ≤ G^[j] g := fun i j hij => hG.powLeSize hij le_rfl
+  have hle : ∀ i j, i ≤ j → G^[i] g ≤ G^[j] g := fun i j hij => hG.iterate_mono hij le_rfl
   have hτ : Fintype.card E.τ ≤ g := hz.1
   have hy : ∀ n, 1 ≤ n → ∀ i, AlgOfSize (G^[n] g) E.y (E.y i) := fun n hn i =>
     algOfSize (hPowEqAeval i) (hle 1 n hn)
@@ -123,7 +123,7 @@ theorem algOfSizeIffSubmodule (hTR : MvPolynomialTraceCondition) (hG : Valuation
       (hτ.trans (hle 0 2 (by norm_num))) hθs hAevalIdentityIdentity_3 (mul_mem (hInlIdentity_31 k) (hInlIdentity_31 l))
       (algOfSize (phiInProof_4 E g _ _ (hz.2.2 k) (hz.2.2 l)).2.1 (hle 1 2 (by norm_num)))
     rwa [← Function.iterate_add_apply] at h
-  have h2g : 2 * g ≤ G g := by rw [two_mul]; exact hG.add_memInProof (i := 0) le_rfl le_rfl
+  have h2g : 2 * g ≤ G g := by rw [two_mul]; exact hG.add_le_iterate_succ (i := 0) le_rfl le_rfl
   have hdd : ∀ i, AlgOfSize (G^[2] g) E.y (aeval E.y (pderiv i D)) := fun i =>
     algOfSizeAeval hR E hPowEqAeval (boundedDegree (boundedDegreeMvPolynomial_5 hD i) h2g)
   have hd : AlgOfSize (G^[2] g) E.y (aeval E.y D) :=
@@ -132,15 +132,15 @@ theorem algOfSizeIffSubmodule (hTR : MvPolynomialTraceCondition) (hG : Valuation
   have h8Impl : G (G^[7] g) = G^[8] g := (Function.iterate_succ_apply' G 7 g).symm
   have hcard1 : Fintype.card (Fin g ⊕ (Fin g × E.τ)) ≤ G^[8] g := by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
-    have h1 : g * Fintype.card E.τ ≤ G^[1] g := hG.mulLeMax (i := 0) le_rfl hτ
-    have h2 : g + g * Fintype.card E.τ ≤ G^[2] g := hG.add_memInProof (hle 0 1 (by norm_num)) h1
+    have h1 : g * Fintype.card E.τ ≤ G^[1] g := hG.mul_le_iterate_succ (i := 0) le_rfl hτ
+    have h2 : g + g * Fintype.card E.τ ≤ G^[2] g := hG.add_le_iterate_succ (hle 0 1 (by norm_num)) h1
     exact h2.trans (hle 2 8 (by norm_num))
   have hcard2 : Fintype.card ((Fin g ⊕ (Fin g × E.τ)) × (Fin g × E.τ)) ≤ G^[8] g := by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
-    have h1 : g * Fintype.card E.τ ≤ G^[1] g := hG.mulLeMax (i := 0) le_rfl hτ
-    have h2 : g + g * Fintype.card E.τ ≤ G^[2] g := hG.add_memInProof (hle 0 1 (by norm_num)) h1
+    have h1 : g * Fintype.card E.τ ≤ G^[1] g := hG.mul_le_iterate_succ (i := 0) le_rfl hτ
+    have h2 : g + g * Fintype.card E.τ ≤ G^[2] g := hG.add_le_iterate_succ (hle 0 1 (by norm_num)) h1
     have h3 : (g + g * Fintype.card E.τ) * (g * Fintype.card E.τ) ≤ G^[3] g :=
-      hG.mulLeMax h2 (h1.trans (hle 1 2 (by norm_num)))
+      hG.mul_le_iterate_succ h2 (h1.trans (hle 1 2 (by norm_num)))
     exact h3.trans (hle 3 8 (by norm_num))
   have hfv : E.FamImpl (G^[8] g) (elimInProof_148 E (fun k l => intermediateFieldAdjoin_20 E θ (z k * z l))
       (fun i => aeval E.y (pderiv i D)) (aeval E.y D)) := by
@@ -166,7 +166,7 @@ theorem algOfSizeIffSubmodule (hTR : MvPolynomialTraceCondition) (hG : Valuation
       simpa [Function.iterate_succ_apply'] using h') (hg.trans_le (hle 0 11 (by norm_num)))
     refine algOfSize h ?_
     rw [Fintype.card_fin, show G^[13] g = G (G^[12] g) from Function.iterate_succ_apply' G 12 g]
-    exact hG.1 (hG.add_memInProof le_rfl (hle 0 11 (by norm_num)))
+    exact hG.1 (hG.add_le_iterate_succ le_rfl (hle 0 11 (by norm_num)))
   refine ⟨fun r => ∑ k, aeval E.y (b r (Sum.inl k)) * z k, hj, fun x => ?_⟩
   rw [sumIdentity_332]
   constructor

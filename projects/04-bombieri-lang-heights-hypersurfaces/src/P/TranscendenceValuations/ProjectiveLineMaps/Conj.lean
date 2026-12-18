@@ -48,8 +48,8 @@ theorem mvPolynomialIdentity_556 (M : Matrix (Fin 2) (Fin 2) K) (P : MvPolynomia
 theorem mvPolynomialEqMatrix_5 (u : GL (Fin 2) K) (f : ProjectiveLineEndomorphism K de) (w : Fin 2 → K) (i : Fin 2) :
     MvPolynomial.eval w (conjugateForms u f.F f.G i) =
       (u : Matrix (Fin 2) (Fin 2) K).mulVec
-        (f.arithmeticActionImpl (((u⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).mulVec w)) i := by
-  simp [conjugateForms, mvPolynomialIdentity_556, ProjectiveLineEndomorphism.arithmeticActionImpl, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+        (f.evalVec (((u⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).mulVec w)) i := by
+  simp [conjugateForms, mvPolynomialIdentity_556, ProjectiveLineEndomorphism.evalVec, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 theorem mvPolynomialEqAlgebraMap_22 (u : GL (Fin 2) K) (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → AlgebraicClosure K)
     (i : Fin 2) :
@@ -102,24 +102,24 @@ def conj (f : ProjectiveLineEndomorphism K de) (u : GL (Fin 2) K) : ProjectiveLi
   no_common_zero v hvImpl := mvPolynomialDistinct_31 u f v hvImpl
 
 theorem conjEqMatrix (f : ProjectiveLineEndomorphism K de) (u : GL (Fin 2) K) (w : Fin 2 → K) :
-    (conj f u).arithmeticActionImpl w = (u : Matrix (Fin 2) (Fin 2) K).mulVec
-      (f.arithmeticActionImpl (((u⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).mulVec w)) := by
+    (conj f u).evalVec w = (u : Matrix (Fin 2) (Fin 2) K).mulVec
+      (f.evalVec (((u⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).mulVec w)) := by
   funext i
   fin_cases i
   · exact mvPolynomialEqMatrix_5 u f w 0
   · exact mvPolynomialEqMatrix_5 u f w 1
 
 theorem conjEqMatrix_2 (f : ProjectiveLineEndomorphism K de) (u : GL (Fin 2) K) (v : Fin 2 → K) :
-    (conj f u).arithmeticActionImpl ((u : Matrix (Fin 2) (Fin 2) K).mulVec v) =
-      (u : Matrix (Fin 2) (Fin 2) K).mulVec (f.arithmeticActionImpl v) := by
+    (conj f u).evalVec ((u : Matrix (Fin 2) (Fin 2) K).mulVec v) =
+      (u : Matrix (Fin 2) (Fin 2) K).mulVec (f.evalVec v) := by
   rw [conjEqMatrix, Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec]
 
 theorem conjEqMatrix_3 (f : ProjectiveLineEndomorphism K de) (u : GL (Fin 2) K) (v : Fin 2 → K) (n : ℕ) :
-    (conj f u).arithmeticActionImpl^[n] ((u : Matrix (Fin 2) (Fin 2) K).mulVec v) =
-      (u : Matrix (Fin 2) (Fin 2) K).mulVec (f.arithmeticActionImpl^[n] v) := by
+    (conj f u).evalVec^[n] ((u : Matrix (Fin 2) (Fin 2) K).mulVec v) =
+      (u : Matrix (Fin 2) (Fin 2) K).mulVec (f.evalVec^[n] v) := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [Function.iterate_succ_apply', ih, conjEqMatrix_2, ← Function.iterate_succ_apply' f.arithmeticActionImpl]
+  | succ n ih => rw [Function.iterate_succ_apply', ih, conjEqMatrix_2, ← Function.iterate_succ_apply' f.evalVec]
 
 theorem conjEqMul_4 [Infinite K] (f : ProjectiveLineEndomorphism K de) (u u' : GL (Fin 2) K) :
     conjugateForms u' (conj f u).F (conj f u).G = conjugateForms (u' * u) f.F f.G := by
@@ -181,15 +181,15 @@ theorem conjSizeIdentity (hM3 : mvPolynomialInProof_2.M3Impl) : mvPolynomialInPr
   have hpowImpl : Tendsto (fun n : ℕ => (de : ℝ) ^ n) atTop atTop :=
     tendsto_pow_atTop_atTop_of_one_lt hDeBound
   have h0 : Tendsto (fun n : ℕ =>
-      logHeight ((u : Matrix (Fin 2) (Fin 2) K).mulVec (f.arithmeticActionImpl^[n] v)) / (de : ℝ) ^ n -
-        logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n) atTop (𝓝 0) := by
+      logHeight ((u : Matrix (Fin 2) (Fin 2) K).mulVec (f.evalVec^[n] v)) / (de : ℝ) ^ n -
+        logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n) atTop (𝓝 0) := by
     refine squeeze_zero_norm (fun n => ?_) ((tendsto_const_nhds : Tendsto (fun _ : ℕ => B) atTop (𝓝 B)).div_atTop hpowImpl)
     have hp : (0 : ℝ) < (de : ℝ) ^ n := pow_pos (by linarith) n
     rw [← sub_div, Real.norm_eq_abs, abs_div, abs_of_pos hp]
     exact div_le_div_of_nonneg_right (hB _) hp.le
   have h2 := ht.add h0
   rw [add_zero] at h2
-  have h3 : Tendsto (fun n : ℕ => logHeight ((conj f u).arithmeticActionImpl^[n]
+  have h3 : Tendsto (fun n : ℕ => logHeight ((conj f u).evalVec^[n]
       ((u : Matrix (Fin 2) (Fin 2) K).mulVec v)) / (de : ℝ) ^ n) atTop (𝓝 (hvImpl f v)) := by
     refine h2.congr (fun n => ?_)
     rw [conjEqMatrix_3]

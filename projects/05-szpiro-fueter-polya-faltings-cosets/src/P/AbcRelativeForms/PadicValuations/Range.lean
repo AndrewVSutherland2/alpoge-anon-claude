@@ -92,14 +92,14 @@ theorem subgroupIff_6 {g : L ≃ₐ[ℚ] L} : g ∈ subgroupInProof_117 w ↔ Va
 
 theorem valuationEqExp_6 {g : L ≃ₐ[ℚ] L} (hg : ValuationCondition_2 w g) {π : L}
     (hπ : w.valuation L π = exp (-1)) : w.valuation L (g π) = exp (-1) := by
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact exp_ne_zero hπ.symm
   have key : ∀ f : L ≃ₐ[ℚ] L, ValuationCondition_2 w f → w.valuation L (f π) ≤ exp (-1) := fun f hf =>
     aLeWithZero (valuationLtOne_81 hf (by rw [hπ]; exact withZeroLtOne))
-  obtain ⟨a, ha⟩ := xEqExp_2 ((Valuation.ne_zero_iff _).2 ((map_ne_zero g).2 hValueNeZero))
-  obtain ⟨b, hb⟩ := xEqExp_2 ((Valuation.ne_zero_iff _).2 ((map_ne_zero g⁻¹).2 hValueNeZero))
+  obtain ⟨a, ha⟩ := xEqExp_2 ((Valuation.ne_zero_iff _).2 ((map_ne_zero g).2 argumentInProof_428))
+  obtain ⟨b, hb⟩ := xEqExp_2 ((Valuation.ne_zero_iff _).2 ((map_ne_zero g⁻¹).2 argumentInProof_428))
   have h1 : a ≤ -1 := exp_le_exp.1 (ha ▸ key g hg)
   have h2 : b ≤ -1 := exp_le_exp.1 (hb ▸ key g⁻¹ (orderOfPowSucc hg))
   have hs : g (g⁻¹ π / π) = π / g π := by
@@ -114,7 +114,7 @@ theorem valuationEqExp_6 {g : L ≃ₐ[ℚ] L} (hg : ValuationCondition_2 w g) {
 theorem valuationIdentity_236 {g : L ≃ₐ[ℚ] L} (hg : ValuationCondition_2 w g) (y : L) :
     w.valuation L (g y) = w.valuation L y := by
   obtain ⟨π, hπ⟩ := w.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact exp_ne_zero hπ.symm
@@ -222,7 +222,7 @@ theorem rangeIdentity_179 {h : L ≃ₐ[ℚ] L} {m : ℕ} (hm : (m : L) ≠ 0) (
     inv_mul_cancel₀ hm, one_mul]
 
 theorem injectiveSubgroupValuation {q : ℕ} (hw : Over w q) (hcard : Nat.card (L ≃ₐ[ℚ] L) < q) {π : L}
-    (hπ : w.valuation L π = exp (-1)) (hValueNeZero : π ≠ 0) : Function.Injective (subgroupValuation w π hValueNeZero) := by
+    (hπ : w.valuation L π = exp (-1)) (argumentInProof_428 : π ≠ 0) : Function.Injective (subgroupValuation w π argumentInProof_428) := by
   rw [injective_iff_map_eq_one]
   intro h hχ
   have hHIPos : ValuationCondition_2 w (h : L ≃ₐ[ℚ] L) := subgroupIff_6.1 h.2
@@ -243,7 +243,7 @@ theorem injectiveSubgroupValuation {q : ℕ} (hw : Over w q) (hcard : Nat.card (
     exact powZeroUnfoldEquiv hHIPos j y hy
   have infinitePlaceInProof_41 : ∀ j : ℕ, w.valuation L (((h : L ≃ₐ[ℚ] L) ^ j) π / π - 1) < 1 := by
     intro j
-    have := valuationLtOne_179 π hValueNeZero (g := h ^ j) (by rw [map_pow, hχ, one_pow])
+    have := valuationLtOne_179 π argumentInProof_428 (g := h ^ j) (by rw [map_pow, hχ, one_pow])
     simpa using this
   set p := rangeInProof_111 (h : L ≃ₐ[ℚ] L) (orderOf (h : L ≃ₐ[ℚ] L)) π with hp
   have hValuationEqBy_41 : w.valuation L (π - p) ≤ exp (-1) * exp (-1) := by
@@ -328,12 +328,12 @@ theorem Arithmetic.WittVectorMethod.NumberFieldSide.arithmeticSubmoduleMatrix_53
   unfold Arithmetic.WittVectorMethod.NumberFieldSide.NumberFieldIsGaloisCondition_17
   intro L _ _ _ w q hw hcard
   obtain ⟨π, hπ⟩ := w.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact exp_ne_zero hπ.symm
   haveI : IsCyclic (subgroupInProof_117 w) :=
-    isCyclic_of_injective_ringHom (subgroupValuation w π hValueNeZero) (injectiveSubgroupValuation hw hcard hπ hValueNeZero)
+    isCyclic_of_injective_ringHom (subgroupValuation w π argumentInProof_428) (injectiveSubgroupValuation hw hcard hπ argumentInProof_428)
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := subgroupInProof_117 w)
   refine ⟨g, ?_⟩
   unfold SubgroupZpowersCondition

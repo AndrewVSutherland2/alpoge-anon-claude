@@ -23,7 +23,7 @@ theorem ringHomBound (l2Impl : MinpolyIdentityIsOpenCondition) (expLeNorm : IsOp
     ⟨0, c3Impl, Filter.eventually_of_mem (c1.mem_nhds c3Impl) fun w m => let ⟨γ, u, δ, v, p, o, e⟩ := s (ofNatCond.le ⟨w, m, rfl⟩)
       ⟨_, ⟨(γ, δ), ⟨OptimalSubvarieties.baseVarInProof_2 a.l u, subMembershipLePow x₀.lv _ h3 v⟩, rfl⟩, p, o, e.symm⟩⟩
   replace v := (ofNatCond.ge.trans v).trans (t γ u).2.1.le
-  exact v.trans (statement_eq_proof_type a l1 subIsSymm (t γ u).1 (v n1) (t γ u).2.2.le).le
+  exact v.trans (slice_eq_of_mem_of_dim_le a l1 subIsSymm (t γ u).1 (v n1) (t γ u).2.2.le).le
 
 theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationCondition g M c₀ 𝒯) (D : OptimalSubvarieties.distLeAdd g r M 𝔲) {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} (n0 : ∀ y ∈ B.D.X, θ y ≠ 0)
     (M0 : 0 < M) {Θ : B.P r → κ' → ℂ} (finsuppAntidiagIffDegree : ∀ x ∈ B.X r, ∀ z ∈ B.X r, IdealIndRenameBindData (Θ x) (Θ z) ↔ z ∈ fixedFieldMemIcc M (submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) x))
@@ -66,7 +66,7 @@ theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationConditio
     obtain ⟨b3Impl, -, -, _, -, b4Impl⟩ := s2 W _ b2Impl
     obtain ⟨z, z1Impl, z2Impl⟩ : ∃ z ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) p, z.1 ∈ W.Z := ⟨(_, p.2), ⟨(((a.l.extInProof_3 g r).2.2 _ m.1).2.2.2.2.2 𝔲 D.symm).2.2.2.ge
       ⟨_, (b4Impl.self_of_nhdsWithin m.1).1, rfl⟩, Set.mem_of_eq_of_mem (congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2)
-        (by ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6])) (TorCondition.yMemSubmoduleSubmodule (filterMembership m))⟩, (b4Impl.self_of_nhdsWithin m.1).2⟩
+        (by ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock])) (TorCondition.yMemSubmoduleSubmodule (filterMembership m))⟩, (b4Impl.self_of_nhdsWithin m.1).2⟩
     obtain ⟨powMemAddSubmonoid, -, finCasesExacts⟩ := subfieldInProof_23 a l1 D.symm m z1Impl
     obtain ⟨γ, g1, δ, g2, continuousLinearMapInProof⟩ := red z powMemAddSubmonoid
     obtain ⟨⟨γ', subgroupInProof_2, decayLog, liftExistsNatGe⟩, δ', impLieMem, subDep_3, finrankPosTransLe⟩ := And.intro (hΓ γ g1).2 (t2 δ g2)
@@ -148,8 +148,8 @@ theorem monoDepGt_2 (y₀ : SubgroupZModSpanIdentityDerivation) (l2Impl : Minpol
         n hV hε).imp fun C h s hs k N F n1 hF => ?_
       obtain ⟨γ₁, i₁, δ₁, d₁, r₁⟩ := red s hs
       refine h ⟨_, r₁⟩ k ⌊N⌋₊ N F n1 (Nat.floor_le (by linarith)) fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
-      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := hF p m
-      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
+      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := hF p m
+      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, argumentInProof_181, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
         z u γ₁ γ i₁ i δ₁ d₁ δ d).imp fun _ w => ⟨w.1, rangePolynomialIdentityLe w.2.1 (Nat.pow_le_pow_right (by omega) n.le_succ), w.2.2⟩
     refine (evalEqSuccAbove _ _ (submoduleSubmoduleGt_2 a l1 D.symm fun β _ δ ε hε => toSubtypeValuationIdentity c0 hε ltMinMin cn M0 h3 hb PP) 0 hV hε).imp fun C h k N F n1 hF =>
       h () k N N F (Nat.one_le_cast.2 n1) le_rfl fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩

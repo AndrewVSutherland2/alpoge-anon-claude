@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IsKillingLieAlgebra
 
 set_option autoImplicit false
 
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open LieModule LieAlgebra Module LieAlgebra.IsKilling
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -185,8 +185,8 @@ theorem linearMapEqQ {K 𝔤 M : Type} [Field K] [IsAlgClosed K] [CharZero K] [L
     rw [← htop, iSup_le_iff]
     intro χ w hw
     by_cases hχ : χ.IsZero
-    · have hValueEqZero_20 : (χ : H → K) = 0 := hχ
-      have hw0 : w ∈ rootSpace H (0 : H → K) := by rw [← hValueEqZero_20]; exact hw
+    · have argumentInProof_422 : (χ : H → K) = 0 := hχ
+      have hw0 : w ∈ rootSpace H (0 : H → K) := by rw [← argumentInProof_422]; exact hw
       rw [rootSpace_zero_eq K 𝔤 H] at hw0
       have hwH : w ∈ H := hw0
       have hmem : (⟨w, hwH⟩ : H) ∈ Submodule.span K (Set.range (rootSystem H).coroot) := by
@@ -364,4 +364,4 @@ theorem unfoldLinearMap : DifferentiableBoundCondition := by
   apply (algebraMap F K).injective
   rw [← LinearMap.det_baseChange, hdetImpl, map_ratCast]
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

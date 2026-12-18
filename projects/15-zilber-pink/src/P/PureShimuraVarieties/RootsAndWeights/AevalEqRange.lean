@@ -1,12 +1,12 @@
 import P.PureShimuraVarieties.RootsAndWeights.RanDiagonal
 import P.PureShimuraVarieties.RootsAndWeights.ValueEqZero
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.LT.A
 open Matrix PureShimura.L PureShimura.Lie Complex
-open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 subringInProof_5 SingleSubmoduleCondition subringInProof artinLSeriesFilter AdImpl SubringContainsSpecialLinear)
+open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 subringInProof_5 SingleSubmoduleCondition subringInProof TransverseInvolutions AdImpl SubringContainsSpecialLinear)
 open PureShimura.W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2)
 open PureShimura.InvariantKernel (matrixInProof_8)
 variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : IntermediateField ℚ ℂ} {ι : Type} [Fintype ι] [DecidableEq ι] {h : ι → ℂ} {ν : valuationSubringArithmeticAction → ι → ℤ}
@@ -104,7 +104,7 @@ theorem comapIdentityEqValuationSubring (σ : valuationSubringArithmeticAction) 
 variable (l : subringInProof E h ν 𝔪 submoduleInProof_681 U)
 include l
 theorem wEqBot_2 (e : ∀ x, ρ (matrixInProof_8 t *ᵥ x) = fderivEqAdd U * ρ x * fderivEqAdd U) : ∃ P ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D), P ≠ 0 ∧ P * P = P ∧
-    ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧
+    ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧
       ∀ v ∈ D.pp J, aevalIff_2 t v = v → ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥ := by
   have hJImpl := yMemPts R.mem.1
   obtain ⟨σ, hσ⟩ := l.nd
@@ -173,7 +173,7 @@ theorem mulEqOne_35 : ∃ t, (∀ x, ρ (matrixInProof_8 t *ᵥ x) = fderivEqAdd
   have hq : Top.U.SubalgebraMatrixCondition_2 D.L D.L t := fun x => ext_iff_mulVec.2 fun v => injectiveInProof_12 (by simp only [← mulVec_mulVec, mulVecDotProductEq_4, matrixIdentity_333 t, hb])
   refine ⟨t, e', ⟨(rank_of_isUnit t (IsUnit.of_mul_eq_one _ t1)).trans (Fintype.card_fin _), rfl, hq, fun y a => ?_⟩, t1,
     fun ω a => ?_, tj⟩
-  · have := Top.U.hyConnectedComponentInMem (L := D.L) (L' := D.L) (α := matrixInProof_4 t) (fun y => MvPolynomialIsHomogeneousCondition.pts (hq.ofRealIdentity_3 ℝ) ((mulIdentity_4 t t).symm.trans
+  · have := Top.U.hyConnectedComponentInMem (L := D.L) (L' := D.L) (α := matrixInProof_4 t) (fun y => MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (hq.ofRealIdentity_3 ℝ) ((mulIdentity_4 t t).symm.trans
       ((congrArg matrixInProof_4 t1).trans matrixEqOne))) ((connectedComponentInEqPtsEq R.mem.1).ge a)
     rwa [show matrixInProof_4 t *ᵥ J = J from tj, connectedComponentInEqPtsEq R.mem.1] at this
   · obtain ⟨f, -, -, b⟩ := starEqMatrix R a

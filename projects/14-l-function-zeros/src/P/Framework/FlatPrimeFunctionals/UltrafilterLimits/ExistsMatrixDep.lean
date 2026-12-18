@@ -58,14 +58,14 @@ private theorem logBound_354 {k m lo hi A B : ℝ} (hk : 2 ≤ k) (hm : 0 < m) (
   constructor <;> linarith
 
 private theorem unionBound (hd : Disjoint I I') {n : ℕ} {e : Fin (n + 1) → ℝ} (he : CoeffCondition E n e) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ j, #(I ∪ I') ≤ j → ∀ x x' : PartitionPath BinaryIndex, LocalImpl (I ∪ I') E x →
-      LocalImpl (I ∪ I') E x' → x.IsFiltrationOn I → x'.IsFiltrationOn I' →
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ j, #(I ∪ I') ≤ j → ∀ x x' : PartitionPath BinaryIndex, IsStepFiltration (I ∪ I') E x →
+      IsStepFiltration (I ∪ I') E x' → x.IsFiltrationOn I → x'.IsFiltrationOn I' →
         ioiLogUniv (x.add x') (I ∪ I') j ≤ ioiLogUniv x I j + ioiLogUniv x' I' j ∧
-        ioiLogUniv x I j + ioiLogUniv x' I' j ≤ ioiLogUniv (x.add x') (I ∪ I') j + K * (derivMemW j * (j + 1)) := by
+        ioiLogUniv x I j + ioiLogUniv x' I' j ≤ ioiLogUniv (x.add x') (I ∪ I') j + K * (dyadicScale j * (j + 1)) := by
   obtain ⟨C, hC⟩ := subringLeLogUniv I I' hd
   refine ⟨e (Fin.last n) * |C| / 2, by have := he.valueNonneg_3 (Fin.last n); positivity,
     fun j hj x x' hx hx' hxI hIccEqHx => ?_⟩
-  have hS (y) (hy : LocalImpl (I ∪ I') E y) :=
+  have hS (y) (hy : IsStepFiltration (I ∪ I') E y) :=
     succIdentity hy.1.1 e he.mono he.zero (he.image ▸ hy.2.2)
   have hs (α : Fin n) := he.mono (Fin.castSucc_lt_succ (i := α))
   have hpos (α : Fin n) : 0 < e α.succ := (he.valueNonneg_3 _).trans_lt (hs α)
@@ -78,8 +78,8 @@ private theorem unionBound (hd : Disjoint I I') {n : ℕ} {e : Fin (n + 1) → �
   · refine mul_le_mul_of_nonneg_left (sum_le_sum fun α _ => ?_) (by positivity)
     rw [← mul_add, haddImpl α]
     exact mul_le_mul_of_nonneg_left (hPosIdentity_7 α).1 (sub_nonneg.2 (hs α).le)
-  · have h3 : e (Fin.last n) * |C| / 2 * (derivMemW j * (j + 1)) =
-        derivMemW j / 2 * ∑ α : Fin n, (e α.succ - e α.castSucc) * (|C| * (j + 1)) := by
+  · have h3 : e (Fin.last n) * |C| / 2 * (dyadicScale j * (j + 1)) =
+        dyadicScale j / 2 * ∑ α : Fin n, (e α.succ - e α.castSucc) * (|C| * (j + 1)) := by
       rw [← sum_mul, he.rangeIdentity_28]; ring
     rw [h3, ← mul_add, ← sum_add_distrib]
     refine mul_le_mul_of_nonneg_left (sum_le_sum fun α _ => ?_) (by positivity)
@@ -89,18 +89,18 @@ private theorem unionBound (hd : Disjoint I I') {n : ℕ} {e : Fin (n + 1) → �
     linarith [(hPosIdentity_7 α).2]
 
 theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ → PartitionPath BinaryIndex}
-    {x' : PartitionPath BinaryIndex} (hx : ∀ i, LocalImpl (I ∪ I') E (x i)) (hx' : LocalImpl (I ∪ I') E x')
+    {x' : PartitionPath BinaryIndex} (hx : ∀ i, IsStepFiltration (I ∪ I') E (x i)) (hx' : IsStepFiltration (I ∪ I') E x')
     (h : ∀ i, (x i).IsFiltrationOn I) (h' : x'.IsFiltrationOn I') :
     ∃ K K' : ℝ, ∀ (j : ℕ) (L : ℝ) (C : RealDepData ρ κ E) (β : κ → ℝ), #(I ∪ I') + 1 ≤ j → 0 < L →
       InlVleftCondition C.φ j L →
       |(C.matrixDep_2 (cMFieldProperties_5 (fun i => (x i).add x') (I ∪ I') E j) fun i =>
           β i - ioiLogUniv ((x i).add x') (I ∪ I') j) -
-        C.matrixDep_2 (cMFieldProperties_5 x I E j) fun i => β i - ioiLogUniv (x i) I j + L * (submoduleRatFunc (I ∪ I') j - submoduleRatFunc I j)| ≤
-      L * (2 / 2 ^ j) + K * (derivMemW j * (j + 1)) + K' / L := by
+        C.matrixDep_2 (cMFieldProperties_5 x I E j) fun i => β i - ioiLogUniv (x i) I j + L * (logSampleCard (I ∪ I') j - logSampleCard I j)| ≤
+      L * (2 / 2 ^ j) + K * (dyadicScale j * (j + 1)) + K' / L := by
   obtain ⟨n, e, he⟩ := strictMonoEqUniv hx'.2.2.1
   obtain ⟨K, hK0, hK⟩ := unionBound hd he
   obtain ⟨c, hc⟩ := equivLtCard subset_union_left subset_union_right hd Subset.rfl
-  refine ⟨K + e (Fin.last n) * c, e (Fin.last n) ^ 2 * Real.log (Fintype.card (MatrixAckData I')),
+  refine ⟨K + e (Fin.last n) * c, e (Fin.last n) ^ 2 * Real.log (Fintype.card (SymbolAssignment I')),
     fun j L C β hj hL hC => ?_⟩
   have hj' : #(I ∪ I') ≤ j := by omega
   have hCardLeCardIdentity_2 := (card_le_card subset_union_right).trans hj'
@@ -125,7 +125,7 @@ theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ
     nlinarith [Real.log_two_lt_d9, (by positivity : (0 : ℝ) ≤ j * c), (by positivity : (0 : ℝ) ≤ c)]
   have hY := he.valueNonneg_3 (Fin.last n)
   have := valueNonneg_31 j
-  have := Real.log_natCast_nonneg (Fintype.card (MatrixAckData I'))
+  have := Real.log_natCast_nonneg (Fintype.card (SymbolAssignment I'))
   have hKj := fun i => hK j hj' (x i) x' (hx i) hx' (h i) h'
   rw [abs_sub_le_iff]
   constructor
@@ -135,18 +135,18 @@ theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ
     simp only [hC.topIdentityEqRootIff he hL, sub_add_cancel, hγ] at up
     refine sub_le_iff_le_add'.2 (up.trans (C.matrixDepBound_3 _ (by positivity) fun i => ?_))
     have := mul_le_mul (hC.lastBound he) logInProof_153 (Real.log_natCast_nonneg m) (by positivity)
-    simp only [submoduleRatFunc] at *
+    simp only [logSampleCard] at *
     linarith [(hKj i).2, mul_le_mul_of_nonneg_left lc.2 hL.le]
   · have totalDegreeIffEval := C.matrixDepBound_4 τ hτ (fun _ _ => Prod.ext_iff.2) hLoNonneg_2
       (fun ⟨a, a'⟩ => by convert (hcnt a a').1)
-      (fun i => β i - ioiLogUniv (x i) I j + L * (submoduleRatFunc (I ∪ I') j - submoduleRatFunc I j) - γ - L * Real.log lo)
+      (fun i => β i - ioiLogUniv (x i) I j + L * (logSampleCard (I ∪ I') j - logSampleCard I j) - γ - L * Real.log lo)
     simp only [hC.topIdentityEqRootIff he hL, sub_add_cancel, hγ] at totalDegreeIffEval
     refine sub_le_iff_le_add'.2 (totalDegreeIffEval.trans (C.matrixDepBound_3 _ (by positivity) fun i => ?_))
     have := mul_le_mul_of_nonneg_right (hC.univLeLast he hL) (Real.log_natCast_nonneg m)
-    have : 0 ≤ K * (derivMemW j * (j + 1)) + e (Fin.last n) ^ 2 * Real.log (Fintype.card (MatrixAckData I')) / L :=
+    have : 0 ≤ K * (dyadicScale j * (j + 1)) + e (Fin.last n) ^ 2 * Real.log (Fintype.card (SymbolAssignment I')) / L :=
       by positivity
-    simp only [submoduleRatFunc] at *
+    simp only [logSampleCard] at *
     linarith [(hKj i).1, mul_le_mul_of_nonneg_left lc.1 hL.le,
-      mul_le_mul_of_nonneg_left logInProof_153 (by positivity : 0 ≤ e (Fin.last n) * derivMemW j)]
+      mul_le_mul_of_nonneg_left logInProof_153 (by positivity : 0 ≤ e (Fin.last n) * dyadicScale j)]
 
 end ArithmeticProofFramework.FlatRealization.ArbitraryCatTheory

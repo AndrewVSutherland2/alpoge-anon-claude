@@ -125,8 +125,8 @@ theorem jLtLog : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.SupportMonomialDa
     unfold lamBinEntropy
     push_cast
     have hl : Real.log (2 * ((j : ℝ) + 1 + 1)) ≤ ℓ := Real.log_le_log (by positivity) (by nlinarith)
-    have hAlgebraMapNeZero : 0 ≤ Real.log (2 * ((j : ℝ) + 1 + 1)) := Real.log_nonneg (by linarith)
-    exact mul_le_mul hjm hl hAlgebraMapNeZero (by positivity)
+    have argumentInProof_405 : 0 ≤ Real.log (2 * ((j : ℝ) + 1 + 1)) := Real.log_nonneg (by linarith)
+    exact mul_le_mul hjm hl argumentInProof_405 (by positivity)
   have hLogEqBy : Real.log (Fintype.card h.D) ≤ ℓ := Real.log_le_log (by linarith) (by nlinarith)
   have hLogEqLogNonneg_19 : 0 ≤ Real.log (Fintype.card h.D) := Real.log_nonneg hd
   have hLdNonneg : ((j : ℝ) + 1 + 1) * Real.log (Fintype.card h.D) ≤ 2 * m * ℓ :=
@@ -145,10 +145,10 @@ theorem jLtLog : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.SupportMonomialDa
         _ ≤ (4 * Fintype.card h.D * m) * (4 * Fintype.card h.D * m) :=
             mul_le_mul_of_nonneg_right (by linarith) (by linarith)
         _ = (4 * Fintype.card h.D * m) ^ 2 := by ring
-    have hAlgebraMapNeZero : 0 ≤ Real.log (4 * Fintype.card h.D * ((j : ℝ) + 1)) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (4 * Fintype.card h.D * ((j : ℝ) + 1)) := Real.log_nonneg (by linarith)
     calc continuousGtFderiv * ((j : ℝ) + 1) * Real.log (4 * Fintype.card h.D * ((j : ℝ) + 1))
         ≤ continuousGtFderiv * (2 * m) * (2 * ℓ) :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hj1 hDNonneg) hl hAlgebraMapNeZero (by positivity)
+          mul_le_mul (mul_le_mul_of_nonneg_left hj1 hDNonneg) hl argumentInProof_405 (by positivity)
       _ = 4 * continuousGtFderiv * m * ℓ := by ring
   linarith
 

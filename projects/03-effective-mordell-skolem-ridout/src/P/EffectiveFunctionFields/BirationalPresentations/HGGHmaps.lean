@@ -58,7 +58,7 @@ private theorem iccEqCard_3 (g : ℕ) [Fintype ι] [DecidableEq ι] :
   have : (2 ^ g + 1 - -2 ^ g : ℤ) = ((2 ^ (g + 1) + 1 : ℕ) : ℤ) := by push_cast; ring
   rw [this, Int.toNat_natCast]
 
-private theorem finsuppLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) {c g : ℕ} (hc : c ≤ g) :
+private theorem finsuppLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) {c g : ℕ} (hc : c ≤ g) :
     (2 ^ (g + 1) + 1) ^ ((g + 1) ^ c) ≤ G (G g) := by
   have h1 : 2 ^ (g + 1) ≤ (g + 2) ^ (g + 1) := Nat.pow_le_pow_left (by omega) _
   have h2 : 1 ≤ (g + 2) ^ (g + 1) := Nat.one_le_pow _ _ (by omega)

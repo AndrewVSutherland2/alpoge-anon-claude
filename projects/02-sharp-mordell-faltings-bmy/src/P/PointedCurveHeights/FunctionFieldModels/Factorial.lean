@@ -4,9 +4,9 @@ import P.PointedCurveHeights.FunctionFieldModels.EvalReflect
 import P.PointedCurveHeights.SmoothPlaneCurves.FactorialConditionMonicCondition
 
 namespace Arithmetic.MilnorWood
-open GenusImpl.NormalForms (framePre)
+open PointedCurveNormalForms.NormalForms (framePre)
 
-theorem Field.placeDistinct : Field.SchemeSettingImpl :=
+theorem Field.placeDistinct : Field.PointedCurveGoodReduction :=
   Field.schemeSetting_8 (Field.filterInProof_2.top framePre CoversAndRothBounds.univIdentity_4).1 (PlaneCurves.filterInProof_2.pointedInProof framePre)
     (PlaneCurves.filterInProof_2.powOneAlgebraMap framePre (PlaneCurves.filterInProof_2.pointedInProof framePre))
 

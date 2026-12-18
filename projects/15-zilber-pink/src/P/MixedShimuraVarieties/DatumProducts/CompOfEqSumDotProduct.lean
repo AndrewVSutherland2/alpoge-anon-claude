@@ -5,23 +5,23 @@ set_option linter.all false
 noncomputable section
 namespace MixedShimura.ComapIdentityIsGaloisCondition
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MixedShimura.ModelSequenceOfBlowupsCondition
-open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity coefficientNormImpl matrixInProof_36 matrixInProof_37)
+open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_36 matrixInProof_37)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (isTranscendenceBasisEqTrdeg sym)
-open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv subringInProof_9 subalgebraInProof_3 e3Impl)
+open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl upperLeftSiegelDomain subringInProof_9 subalgebraInProof_3 e3Impl)
 variable {n : ℕ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {χ χ' : MatrixMvPolynomialCondition n ℚ} {φ φ' : MatrixMvPolynomialCondition n ℂ → ℂ}
-abbrev logHeightLeFinrank_2 (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (a : {a // ArithmeticActionCondition_2 D μ₀ a}) : ℝ := ∑ i, ∑ j, |a.1 i j|
+abbrev logHeightLeFinrank_2 (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (a : {a // IsAut D μ₀ a}) : ℝ := ∑ i, ∑ j, |a.1 i j|
 structure TwoFamGenSymData (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (χ : MatrixMvPolynomialCondition n ℚ) (φ : MatrixMvPolynomialCondition n ℂ → ℂ) : Prop where
   ho : ∃ f : FrameMatrix D μ₀ → ℂ, ∀ μ F, IsFrame D μ₀ μ F → AnalyticAt ℂ f F ∧ f F = φ μ
   subInProof_6 : ∀ μ ∈ hermitianDomain D μ₀, (fun a => φ (matrixInProof_12 a.1⁻¹ *ᵥ μ)) ∈ PbImpl (logHeightLeFinrank_2 D μ₀)
-  ixImpl : ∀ s ∈ G D ℂ 2, ∀ μ ∈ hermitianDomain D μ₀, φ ((1 + ad D.L ℂ (-s)) *ᵥ μ) = OptimalSubvarieties.eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s) * φ μ
-theorem oneIdentity_132 (s : MatrixMvPolynomialCondition n ℂ) : OptimalSubvarieties.eeImpl (ofRealIdentity_3 ℂ 0 ⬝ᵥ s) = 1 := by simp [OptimalSubvarieties.eeImpl, ofRealIdentity_3, dotProduct]
+  ixImpl : ∀ s ∈ G D ℂ 2, ∀ μ ∈ hermitianDomain D μ₀, φ ((1 + ad D.L ℂ (-s)) *ᵥ μ) = OptimalSubvarieties.eeImpl (cast ℂ χ ⬝ᵥ s) * φ μ
+theorem oneIdentity_132 (s : MatrixMvPolynomialCondition n ℂ) : OptimalSubvarieties.eeImpl (cast ℂ 0 ⬝ᵥ s) = 1 := by simp [OptimalSubvarieties.eeImpl, cast, dotProduct]
 theorem TwoFamGenSymData.c (c : ℂ) : TwoFamGenSymData D μ₀ 0 fun _ => c :=
   ⟨⟨fun _ => c, fun _ _ _ => ⟨analyticAt_const, rfl⟩⟩, fun _ _ => (PbImpl _).algebraMap_mem c, fun _ _ _ _ => by rw [oneIdentity_132, one_mul]⟩
 theorem TwoFamGenSymData.mul (h : TwoFamGenSymData D μ₀ χ φ) (h' : TwoFamGenSymData D μ₀ χ' φ') : TwoFamGenSymData D μ₀ (χ + χ') fun μ => φ μ * φ' μ :=
   ⟨h.ho.elim fun f p => h'.ho.elim fun f' q => ⟨f * f', fun μ F m => ⟨(p μ F m).1.mul (q μ F m).1,
     congrArg₂ (· * ·) (p μ F m).2 (q μ F m).2⟩⟩,
     fun μ m => mul_mem (h.subInProof_6 μ m) (h'.subInProof_6 μ m), fun s a μ m => by
-      rw [h.ixImpl s a μ m, h'.ixImpl s a μ m, show ofRealIdentity_3 ℂ (χ + χ') = ofRealIdentity_3 ℂ χ + ofRealIdentity_3 ℂ χ' from funext fun _ => Rat.cast_add _ _, add_dotProduct,
+      rw [h.ixImpl s a μ m, h'.ixImpl s a μ m, show cast ℂ (χ + χ') = cast ℂ χ + cast ℂ χ' from funext fun _ => Rat.cast_add _ _, add_dotProduct,
         OptimalSubvarieties.eeImpl, OptimalSubvarieties.eeImpl, OptimalSubvarieties.eeImpl, mul_add, Complex.exp_add, mul_mul_mul_comm]⟩
 theorem TwoFamGenSymData.mprInProof {ι : Type} (t : Finset ι) {φ : ι → MatrixMvPolynomialCondition n ℂ → ℂ} (h : ∀ i ∈ t, TwoFamGenSymData D μ₀ χ (φ i)) : TwoFamGenSymData D μ₀ χ fun μ => ∑ i ∈ t, φ i μ :=
   Finset.sum_fn t φ ▸ Finset.sum_induction φ (TwoFamGenSymData D μ₀ χ) (fun _ _ h h' => ⟨h.ho.elim fun f p => h'.ho.elim fun f' q =>
@@ -38,9 +38,9 @@ theorem TwoFamGenSymData.optionEquivLeftEqZero {ι : Type} {χ : ι → MatrixMv
     induction β i with
     | zero => simpa using TwoFamGenSymData.c 1
     | succ k ikImpl => simpa only [pow_succ, succ_nsmul] using ikImpl.mul (h i)
-variable (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D)
+variable (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ periodPoints D)
 include auImpl h₀
-theorem matrixMembership_35 (a : {a // ArithmeticActionCondition_2 D μ₀ a}) {μ} (m : μ ∈ hermitianDomain D μ₀) : matrixInProof_12 a.1⁻¹ *ᵥ μ ∈ hermitianDomain D μ₀ :=
+theorem matrixMembership_35 (a : {a // IsAut D μ₀ a}) {μ} (m : μ ∈ hermitianDomain D μ₀) : matrixInProof_12 a.1⁻¹ *ᵥ μ ∈ hermitianDomain D μ₀ :=
   ((auImpl n D μ₀ h₀).1 _ _ a.2 a.2).2.2.2.2.le ⟨μ, m, rfl⟩
 theorem TwoFamGenSymData.isIntegralIdeal (h : TwoFamGenSymData D μ₀ χ φ) : ∃ f, FrameAnalyticOnDetBijOnData D μ₀ 0 χ f ∧ ∀ μ F, IsFrame D μ₀ μ F → f F = φ μ := by
   obtain ⟨f, p⟩ := h.ho
@@ -59,7 +59,7 @@ theorem matrixGt_80 {μ} (m : μ ∈ hermitianDomain D μ₀) : ConstAlgebraMapM
   have k : PrimrecConstCondition (PbImpl (logHeightLeFinrank_2 D μ₀)) fun a => matrixInProof_12 a.1 := fun i j => ⟨1, 1, fun a => (norm_real _).trans_le (by
     rw [one_mul, pow_one, Real.norm_eq_abs]; linarith [oneLeTrace (fun i j => abs_nonneg (a.1 i j)) i j, le_abs_self (logHeightLeFinrank_2 D μ₀ a)])⟩
   have p := ((evalIdentity_12 1).add (normedFieldEqNorm fun i => k.zMod_7.singleIdentity_8 (.const μ) toLin'.toLinearMap (LinearMap.proj i))).finrankEqSubmodule C N
-  exact (PrimrecConstCondition.zMod_7 (F := fun a : {a // ArithmeticActionCondition_2 D μ₀ a} => matrixInProof_12 a.1⁻¹) fun i j => p.le fun a => (norm_real _).trans_le
+  exact (PrimrecConstCondition.zMod_7 (F := fun a : {a // IsAut D μ₀ a} => matrixInProof_12 a.1⁻¹) fun i j => p.le fun a => (norm_real _).trans_le
     ((le_add_of_nonneg_left (abs_nonneg _)).trans (b a.1 a.2 i j))).singleIdentity_8 (.const μ) toLin'.toLinearMap
 omit auImpl h₀ in
 theorem differentiableAtGtTop {κ : Type} [Fintype κ] {p : MatrixMvPolynomialCondition n ℂ → κ → ℂ} (h : ∀ k, (fun z => p z.1 k) ∈
@@ -73,13 +73,13 @@ variable {g r : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvar
 def comapDistinct (v : MatrixMvPolynomialCondition r ℚ) (i : Fin n) : ℚ := -(v ⬝ᵥ constantCoeffEqAdd (e.ρ (Pi.single i 1)) *ᵥ v) / 2
 omit auImpl h₀ in
 theorem comapDistinctIdentity_3 {R : Type} [Field R] [CharZero R] (v : MatrixMvPolynomialCondition r ℚ) (s : MatrixMvPolynomialCondition n R) :
-    ofRealIdentity_3 R (comapDistinct e v) ⬝ᵥ s = -(ofRealIdentity_3 R v ⬝ᵥ constantCoeffEqAdd (toPArithmeticAction e R s) *ᵥ ofRealIdentity_3 R v) / 2 := by
+    cast R (comapDistinct e v) ⬝ᵥ s = -(cast R v ⬝ᵥ constantCoeffEqAdd (toPArithmeticAction e R s) *ᵥ cast R v) / 2 := by
   rw [show constantCoeffEqAdd (toPArithmeticAction e R s) = ∑ i, s i • mvPolynomialInProof_5 R (constantCoeffEqAdd (e.ρ (Pi.single i 1))) by
     ext; simp [constantCoeffEqAdd, toPArithmeticAction, mvPolynomialInProof_5, Fintype.linearCombination_apply, Matrix.sum_apply], sum_mulVec, dotProduct_sum, ← Finset.sum_neg_distrib,
     Finset.sum_div]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_mulVec, dotProduct_smul, mvPolynomialIdentity_34]
-  simp only [ofRealIdentity_3, comapDistinct, dotProduct, smul_eq_mul]
+  simp only [cast, comapDistinct, dotProduct, smul_eq_mul]
   push_cast; ring
 include a x
 theorem comapDistinctGt (M : ℕ) (k) : TwoFamGenSymData D μ₀ (comapDistinct e (OptimalSubvarieties.inlIdentity k.1)) fun μ => OptimalSubvarieties.co M (e.σ μ).1 k := by

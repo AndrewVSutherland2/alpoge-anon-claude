@@ -8,7 +8,7 @@ open Filter hiding curry
 open Topology Polynomial Function
 open SiegelModularVarieties.SequenceOfBlowupsCondition (MvPolynomialTotalDegreeCondition_2 subInProof_4)
 open SiegelModularVarieties.GaloisOrbitLemmas.I (MvPolynomialMemEvalIsPrimeData mvPolynomialLeFinrank)
-open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9 IooCarrierCondition SubMatrixRelEqCases exactsSubmoduleIdentity submoduleIdentity_12)
+open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9 IooCarrierCondition IsSolutionAt exactsSubmoduleIdentity submoduleIdentity_12)
 variable {g : MatrixMvPolynomialMatrixZeroLocus} {μ d e E : Type} [Fintype μ] [Fintype d] [Fintype e] [NormedAddCommGroup E] [NormedSpace ℂ E]
   {h : MvPolynomial d ℂ} {S : Set (inrIdentitySubmodule g d e)} {Q : MvPolynomialTotalDegreeCondition_2 d e} {𝒞 : Set ((d → ℂ) × (e → ℂ))} {a : ℕ}
 
@@ -18,7 +18,7 @@ def KInProof (Ω : Set (submoduleInProof_9 g)) (x : submoduleInProof_9 g → E) 
 theorem lift (caImpl : MonodromyFramework.SubmoduleCharZeroCondition_2) (U : IooCarrierCondition g μ) (hs : MonodromyFramework.SubmoduleLiftCondition U) {v₀} (h : v₀ ∈ U.Ω) : KInProof U.Ω U.x v₀ := by
   let Q : MvPolynomialTotalDegreeCondition_2 μ (μ ⊕ Empty) := ⟨fun j => X - C (j.elim MvPolynomial.X Empty.elim), 1, one_ne_zero,
     fun j => by rw [leadingCoeff_X_sub_C], fun j => ⟨0, 1, by simp⟩⟩
-  have hQ : ∀ v ∈ U.Ω, SubMatrixRelEqCases U Q (U.x v) (v, Empty.elim) := fun v hvImpl =>
+  have hQ : ∀ v ∈ U.Ω, IsSolutionAt U Q (U.x v) (v, Empty.elim) := fun v hvImpl =>
     ⟨by simp [Q], hvImpl, by rintro (j | ⟨⟨⟩⟩); simp [subInProof_4, Q]⟩
   obtain ⟨σ, s1, -, s2⟩ := caImpl g μ μ Empty U Q _ _ (hQ v₀ h)
   have k : ∀ᶠ v in 𝓝 v₀, (σ (U.x v)).1 = v := by

@@ -17,7 +17,7 @@ theorem sSupBound_16 (φ : GNonnegMonoGNonnegData V) {X Y : V → Type} [∀ v, 
     (h1 : ∀ x, (∀ v, p v (x v)) → S x = T fun v => f v (x v)) (h2 : ∀ x, ¬(∀ v, p v (x v)) → S x = 0) (h0 : S ≠ 0)
     {ws : ∀ v, X v → ℝ} {wt : ∀ v, Y v → ℝ} (hw : ∀ v a, ws v a ≤ wt v (f v a)) : φ.sSupInProof_2 S ws ≤ φ.sSupInProof_2 T wt := by
   have h : PolynomialCondition S (fun x => ∑ v, ws v (x v)) T fun z => ∑ v, wt v (z v) :=
-    (PolynomialCondition.reflImpl _ _).comapSubmodule f p h1 h2 fun _ _ => sum_le_sum fun _ _ => hw _ _
+    (PolynomialCondition.reflImpl _ _).comap f p h1 h2 fun _ _ => sum_le_sum fun _ _ => hw _ _
   refine φ.sBound_5 h0 fun n τ hp => φ.addLeMul_5 (PolynomialCondition.zMemRange (fun _ a => a) ws ?_) hp
   simpa only [sum_comm (γ := Fin n)] using h.finrankEqSubmodule n
 

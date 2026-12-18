@@ -36,7 +36,7 @@ theorem localResolutionDataSubmodule : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : L
   obtain ⟨k3, c3Impl, h3⟩ := OfPredFalseMeasureRealEmptyTheory.localResolutionDataSubmodule_6 (L := L) κ (k + 1)
   obtain ⟨k4, ofNatCond, h4⟩ := OfPredFalseMeasureRealEmptyTheory.localResolutionDataSubmodule_4 (L := L) κ (k + 1)
   refine ⟨max (max k1Impl k2Impl) (max k3 k4), max (max c1 c2) (max c3Impl ofNatCond), ?_⟩
-  intro E hE ι _ _ m r e s₀ s₁ b X Y H T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb hR0Impl hR1 hRb hS hS' hU
+  intro E hE ι _ _ m r e s₀ s₁ b X Y H T hι hr hreImpl hs argumentInProof_438 argumentInProof_425 hf1 hHf1Identity hfb hR0Impl hR1 hRb hS hS' hU
   have hZ0 : 0 < E.Z := by linarith [E.hZBound]
   have hZ1 : (1 : ℝ) ≤ E.Z := by linarith [E.hZBound]
   have hInsertNotMem : ∀ {j : ℕ}, j ≤ max (max k1Impl k2Impl) (max k3 k4) → ∀ {a : MeasurableBddAboveCarrier L},
@@ -44,13 +44,13 @@ theorem localResolutionDataSubmodule : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : L
     fun hj _ ha => LocalResolutionData.NeZeroSubmoduleCondition.mono le_rfl le_rfl
       (inv_anti₀ (pow_pos hZ0 _) (pow_le_pow_right₀ hZ1 hj)) ha
   obtain ⟨H', hU'⟩ := OfPredFalseMeasureRealEmptyTheory.existsSubmodule (Θ := expIdentity E.w.D (E.P ^ (e - r) * E.Υ ^ 4)) _ hU
-  have e1 := h1 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
+  have e1 := h1 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs argumentInProof_438 argumentInProof_425 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
     (fun z => hInsertNotMem (by simp) (hRb z)) hS hS' hU'
-  have e2 := h2 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
+  have e2 := h2 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs argumentInProof_438 argumentInProof_425 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
     (fun z => hInsertNotMem (by simp) (hRb z)) hS hS' hU'
-  have e3Impl := h3 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
+  have e3Impl := h3 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs argumentInProof_438 argumentInProof_425 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
     (fun z => hInsertNotMem (by simp) (hRb z)) hS hS' hU'
-  have e4 := h4 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
+  have e4 := h4 E (hE.mono (by simp)) m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs argumentInProof_438 argumentInProof_425 hf1 hHf1Identity hfb (hInsertNotMem (by simp) hR0Impl) (hInsertNotMem (by simp) hR1)
     (fun z => hInsertNotMem (by simp) (hRb z)) hS hS' hU'
   have hPowEqPowAdd : 4 * (E.Z ^ (k + 1))⁻¹ ≤ (E.Z ^ k)⁻¹ := by
     rw [pow_succ, mul_inv]

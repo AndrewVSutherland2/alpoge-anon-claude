@@ -32,9 +32,9 @@ theorem numberFieldProdAbsEqOne : NumberFieldInfinitePlaceCondition_32 := by
     intro h0
     rw [h0, mul_zero] at h
     exact zero_ne_one h
-  have differentiableOnEqExp := congrArg Real.log h
+  have argumentInProof_397 := congrArg Real.log h
   rw [Real.log_one, Real.log_mul (Finset.prod_ne_zero_iff.mpr fun W _ => hinf W) hfin,
-    Real.log_prod (fun W _ => hinf W), NumberFieldInfinitePlaceCondition_32.logEqFinitePlace hM] at differentiableOnEqExp
-  simpa [Real.log_pow] using differentiableOnEqExp
+    Real.log_prod (fun W _ => hinf W), NumberFieldInfinitePlaceCondition_32.logEqFinitePlace hM] at argumentInProof_397
+  simpa [Real.log_pow] using argumentInProof_397
 
 end Arithmetic.RelativeForm

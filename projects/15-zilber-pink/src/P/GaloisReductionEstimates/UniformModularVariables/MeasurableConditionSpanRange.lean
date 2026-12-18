@@ -5,7 +5,7 @@ import P.ResidueConePoints.ProfileSpans.SpanRangeIdentity
 import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
 import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ICondition
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
@@ -59,10 +59,10 @@ theorem binEntropyBound_7 {n : ℕ} {Dv : MixedSampleSpace → ZMod (p ^ n)} (hD
     rw [ZMod.card, Nat.cast_pow, Real.log_pow]
   have hmono : Real.binEntropy (eventProbability fun o => Dv o ≠ 0) ≤ Real.binEntropy (4 * τ) :=
     Real.binEntropy_strictMonoOn.monotoneOn ⟨hq0Impl, by norm_num; linarith⟩ ⟨by linarith, by norm_num; linarith⟩ hq
-  have differentiableOnEqExp : 0 ≤ (n : ℝ) * Real.log p :=
+  have argumentInProof_397 : 0 ≤ (n : ℝ) * Real.log p :=
     mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le))
   rw [hcard] at h
-  nlinarith [mul_le_mul_of_nonneg_right hq differentiableOnEqExp]
+  nlinarith [mul_le_mul_of_nonneg_right hq argumentInProof_397]
 
 theorem sqrtBinEntropy (S : PrimePowerFiltrationSystem D) {n : ℕ} {I₀ : Finset MixedAlphabetIndex} {V : Fin 2 → MixedSampleSpace → ℤ}
     (hV : ∀ i, DependsOn (V i) (I₀ : Set MixedAlphabetIndex)) {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} {τ : ℝ} (hE : SubmoduleCondition_2 τ E V)

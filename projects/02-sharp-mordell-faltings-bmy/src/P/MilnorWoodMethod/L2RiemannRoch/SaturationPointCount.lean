@@ -5,7 +5,7 @@ noncomputable section
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 open Hyperbolic (Space detIdentity)
 
 def EndSubmoduleCondition_4 : Prop := ∀ (M ι : Type) [AddCommGroup M] [Module ℂ M] [Fintype ι] (T : ι → Module.End ℂ M)
@@ -156,4 +156,4 @@ theorem BirationalData.top (s : BirationalData) (l : ModelCondition) (x : EtaleC
   have adjunction := s.adjunction l countInProof_2 countInProof_7
   exact ⟨saturationInProof_4, componentsInProof, saturationInProof_2, saturationInProof_3, saturationInProof, adjunction, separation⟩
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

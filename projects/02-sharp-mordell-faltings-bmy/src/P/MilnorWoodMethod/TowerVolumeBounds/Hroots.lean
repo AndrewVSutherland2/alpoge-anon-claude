@@ -209,7 +209,7 @@ private lemma mvPolynomialIdentity_503 (l : ModelCondition) {Q : MvPolynomial (F
   simp [mul_comm]
 
 theorem hrootsInProof : GeneratorsConditionCondition_3 := by
-  intro l c E instNoIndexOfNat al uniformPointsSucc n X _ A U V J κ θ hU hκ hθ isDedekindDomainHeightOneSpectrum_8 hENNRealGt hUV η hη
+  intro l c E instNoIndexOfNat al uniformPointsSucc n X _ A U V J κ θ hU hκ hθ argumentInProof_385 hENNRealGt hUV η hη
   have hUs : U.MvPolynomialEvalCondition := hU.1
   have hVs : V.MvPolynomialEvalCondition := hUV.1
   have hVU : V.Ω ⊆ U.Ω := by
@@ -226,7 +226,7 @@ theorem hrootsInProof : GeneratorsConditionCondition_3 := by
     rw [div_le_iff₀ (add_pos_of_nonneg_of_pos (div_nonneg (by positivity) hη.le) one_pos)]
     have h1 : 2 * |V.sSupEvalIdentity θ| / η * η = 2 * |V.sSupEvalIdentity θ| := div_mul_cancel₀ _ hη.ne'
     nlinarith [le_abs_self (V.sSupEvalIdentity θ)]
-  obtain ⟨h, hInrIdentity_8, listHeightLog, logHeightLeFinrank⟩ := isDedekindDomainHeightOneSpectrum_8
+  obtain ⟨h, hInrIdentity_8, listHeightLog, logHeightLeFinrank⟩ := argumentInProof_385
   obtain ⟨Q, hAevalGtElim, hQ⟩ := mvPolynomialEqZero_80 l hV (hUV.2.2.2.1 h hInrIdentity_8)
     (valueNeZero_193 l hU hUV hInrIdentity_8 listHeightLog)
   filter_upwards [logHeightLeFinrank m] with j hj

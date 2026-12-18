@@ -23,7 +23,7 @@ def AddSubmonoidFormIsHomogeneousData (𝔩 : Lie g) (N : ℕ) (v : DerivationCo
 def numberFieldHeight (α : matrixSymplecticGroup g ℚ) (𝔩 lieInProof_138 : Lie g) : Prop := ∀ A, A ∈ 𝔩 ↔ α * A * α⁻¹ ∈ lieInProof_138
 def aevalEqZero_2 (S : Matrix (Fin g) (Fin g) ℝ) : matrixSymplecticGroup g ℝ := fromBlocks 0 S 0 0
 
-def coefficientNormImpl : Prop := ∀ g, (∀ τ ∈ pNeEval g, ofRealIdentity τ * ofRealIdentity τ = -1 ∧ SubringIsHomogeneousOneData (ofRealIdentity τ) ∧ (matrixInProof_17 τ).PosDef ∧ (matrixInProof_17 τ).det = 1 ∧
+def ComplexStructureFacts : Prop := ∀ g, (∀ τ ∈ pNeEval g, ofRealIdentity τ * ofRealIdentity τ = -1 ∧ SubringIsHomogeneousOneData (ofRealIdentity τ) ∧ (matrixInProof_17 τ).PosDef ∧ (matrixInProof_17 τ).det = 1 ∧
   ∀ A, OfRealFromRowsCondition τ A ↔ A = ofRealIdentity τ) ∧ Set.InjOn ofRealIdentity (pNeEval g) ∧ ContinuousOn ofRealIdentity (pNeEval g) ∧ (pNeEval g).Nonempty
 def TendstoFilterCondition : Prop := ∀ g, (∀ (γ : matrixSymplecticGroup g ℤ) τ, arithmeticActionImpl γ τ = castToBlocks (derivationInProof γ) τ) ∧
   (∀ γ : submoduleAddSubmonoid g, derivationInProof γ.1 ∈ symplecticGroup (Fin g) ℚ ∧ ∀ τ ∈ pNeEval g, (den γ.1 τ).det ≠ 0 ∧

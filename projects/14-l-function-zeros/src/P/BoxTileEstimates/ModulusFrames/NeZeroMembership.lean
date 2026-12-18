@@ -223,16 +223,16 @@ theorem neZeroMembership (hH : NeZeroMeasurableConditionCondition) : ∃ c₀ : 
     calc 100 * sc.e * sc.T ≤ 100 * (sc.T ^ 2)⁻¹ * sc.T := by gcongr
       _ = 100 / sc.T := by field_simp
       _ ≤ 1 := by rw [div_le_one (by linarith)]; exact hT
-  have hArtinLSeriesIdentity_3 := ArtinLSeries.MeanDisjointFilterTheory.DisjointFilterToNNRealZeroTheory.cardBound_17 w (fun k : σ × Fin N => J k.1) (fun k => hfr.tiles k.1) hAdjoinMembership_2 he
+  have argumentInProof_266 := ArtinLSeries.MeanDisjointFilterTheory.DisjointFilterToNNRealZeroTheory.cardBound_17 w (fun k : σ × Fin N => J k.1) (fun k => hfr.tiles k.1) hAdjoinMembership_2 he
     (fun k ω => onePointSubfield_5 N ch q q' submoduleInProof_35 (C ω, Z ω) k) hXv
-  rw [Fintype.card_prod, Fintype.card_fin] at hArtinLSeriesIdentity_3
+  rw [Fintype.card_prod, Fintype.card_fin] at argumentInProof_266
   have hSqrtBound_2 : radius (y.Y fun ω k => onePointSubfield_5 N ch q q' submoduleInProof_35 (C ω, Z ω) k) ≤
       Real.sqrt (((Fintype.card σ * N : ℕ) : ℝ) * (z + 1)) + ε * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ) := by
     have h1 := ArtinLSeries.BoxShearEstimates.SqrtEqZeroNodesTheory.distBound_74 (y.Y fun ω k => onePointSubfield_5 N ch q q' submoduleInProof_35 (C ω, Z ω) k)
       (w.spanUniv_7 N J fun k ω => onePointSubfield_5 N ch q q' submoduleInProof_35 (C ω, Z ω) k)
     have h2 : radius (w.spanUniv_7 N J fun k ω => onePointSubfield_5 N ch q q' submoduleInProof_35 (C ω, Z ω) k) ≤
         Real.sqrt (((Fintype.card σ * N : ℕ) : ℝ) * (z + 1)) := by
-      exact hArtinLSeriesIdentity_3
+      exact argumentInProof_266
     linarith
   obtain ⟨matroidInProof_2, hRS, hLogInProof_16, hDt⟩ := hquotInProof_2 c cardInProof_126 sc g S z hmid σ N a q Ω hfr hσ R D o ε (∑ j, Real.log (Q j))
     (N * ∑ j, Real.log (Q j) * ∑ α ∈ A j, rangeIoi_8 sc.n (a α))

@@ -97,8 +97,8 @@ theorem zModIdentity_172 {K : Type} [Field K] (W : GaussianGeometry K) {q m : �
 
 theorem PairMemDomUpperData.matrixEqCone_3 (P : Nat.Primes) [Fact (P : ℕ).Prime] (hP : 7 ≤ (P : ℕ)) {n : ℕ}
     {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Δ : Type} {Z : MixedSampleSpace → Δ}
-    (hEZ : Indep E Z) : conePairing (entropyFiltration (w.A.res P) (pairVariables E Z)) (w.coneImpl P n a E) = ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a := by
-  unfold PairMemDomUpperData.coneImpl
+    (hEZ : Indep E Z) : conePairing (entropyFiltration (w.A.res P) (pairVariables E Z)) (w.localDigitFiltration P n a E) = ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a := by
+  unfold PairMemDomUpperData.localDigitFiltration
   rw [dif_pos hP]
   have hL : Loc (pairVariables E Z) := Loc.evalEqZero hEZ.1 hEZ.2.1
   rw [← (w.core P).rangeStepEq hL, ((w.core P).isometryDistEqEq_2 _ _).1]
@@ -139,9 +139,9 @@ theorem mulBoundInProof_23 {τ₀ T e : ℝ} (hT : 100 ≤ T) (he : 0 < e) (he1 
 theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc q a)
     {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) {P : Nat.Primes} (hP : P ∈ sc.ω.S)
     (hQ : ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm X) →
-      dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) ≤ sc.e) :
-    ∃ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) ≤ sc.e ∧
-      |conePairing (entropyFiltration (w.A.res P) X) (w.coneImpl P sc.n a E) - rangeIoi_2 sc.n a| ≤
+      dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) ≤ sc.e) :
+    ∃ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) ≤ sc.e ∧
+      |conePairing (entropyFiltration (w.A.res P) X) (w.localDigitFiltration P sc.n a E) - rangeIoi_2 sc.n a| ≤
         (radius (J.Y X) + sc.e) * (4 * sc.e / sc.T) := by
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   haveI : NeZero ((P : ℕ) ^ sc.n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
@@ -172,7 +172,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 {sc : UltrafilterT
   have naturalInProof_35 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P hP
   have hIndepEqIndepIff_3 : Indep E polynomialNode := (indepIff.mp hGt_9).2.2
   have hResEqMatrixIdentity := w.matrixEqCone_3 P naturalInProof_35 J.of_applyInProof (submoduleSubmoduleHA hGt_9) hIndepEqIndepIff_3
-  rw [coneEqRangeIoi w.fueterPolyaConjectureStatement P J.of_applyInProof.1 J.supp hPropDecidable, ← zModIdentity_172 (w.A.res P) E polynomialNode] at hResEqMatrixIdentity
+  rw [coneEqRangeIoi w.window_spec P J.of_applyInProof.1 J.supp hPropDecidable, ← zModIdentity_172 (w.A.res P) E polynomialNode] at hResEqMatrixIdentity
   have hLocEqDec : Loc (fun ω => (((E ω).val + (P : ℕ) ^ sc.n * (polynomialNode ω : ℕ) : ℕ) : ZMod q)) :=
     hGt_9.1.comp fun p : ZMod ((P : ℕ) ^ sc.n) × Fin (q / (P : ℕ) ^ sc.n) =>
       (((p.1.val + (P : ℕ) ^ sc.n * (p.2 : ℕ) : ℕ)) : ZMod q)
@@ -184,17 +184,17 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 {sc : UltrafilterT
     linarith
   have hAnalyticOnNhdEqHdiff := distLeMul_3 (w.A.res P) hX.1 hLocEqDec hFinrankBoundIdentity hPowEqBy_71 hcard
   have hfsImpl := mulBoundInProof_23 hT he he1 (by positivity) (le_trans inlInProof_57 hAddEqLeTrans)
-  have hnc : radius (w.coneImpl P sc.n a E) ≤ radius (J.Y X) + sc.e := by
-    have htriImpl := dist_triangle (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
-    have h1Impl : dist (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by
+  have hnc : radius (w.localDigitFiltration P sc.n a E) ≤ radius (J.Y X) + sc.e := by
+    have htriImpl := dist_triangle (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
+    have h1Impl : dist (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by
       rw [dist_comm]; exact hQ E (idealSpan_49.mono inlInProof_57)
     have hr : radius (w.A.reduceFiltration P (J.Y X)) = radius (J.Y X) := ArithmeticGaussianGeometry.resIdentity_3 P _
-    have hc0 : radius (w.coneImpl P sc.n a E) = dist (w.coneImpl P sc.n a E) 0 := rfl
+    have hc0 : radius (w.localDigitFiltration P sc.n a E) = dist (w.localDigitFiltration P sc.n a E) 0 := rfl
     have hr0 : radius (w.A.reduceFiltration P (J.Y X)) = dist (w.A.reduceFiltration P (J.Y X)) 0 := rfl
     linarith
-  have habs := ArithmeticProofFramework.RadialMetricAction.matrixLeDist_2 (w.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X)
+  have habs := ArithmeticProofFramework.RadialMetricAction.matrixLeDist_2 (w.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X)
     (entropyFiltration (w.A.res P) fun ω => (((E ω).val + (P : ℕ) ^ sc.n * (polynomialNode ω : ℕ) : ℕ) : ZMod q))
-  rw [matrixIdentity (w.coneImpl P sc.n a E), matrixIdentity (w.coneImpl P sc.n a E), hResEqMatrixIdentity] at habs
+  rw [matrixIdentity (w.localDigitFiltration P sc.n a E), matrixIdentity (w.localDigitFiltration P sc.n a E), hResEqMatrixIdentity] at habs
   have hd : dist (entropyFiltration (w.A.res P) X)
       (entropyFiltration (w.A.res P) fun ω => (((E ω).val + (P : ℕ) ^ sc.n * (polynomialNode ω : ℕ) : ℕ) : ZMod q)) ≤ 4 * sc.e / sc.T := by
     have : 2 * binEntropyBound ((((P : ℕ) ^ sc.n : ℕ) : ℝ) / q) sc.T ≤ 2 * (2 * sc.e / sc.T) := by linarith
@@ -202,7 +202,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.zModBound_3 {sc : UltrafilterT
       _ ≤ 2 * (2 * sc.e / sc.T) := this
       _ = 4 * sc.e / sc.T := by ring
   have hMatrixNonneg : 0 ≤ radius (J.Y X) + sc.e := by have := valueNonneg (J.Y X); linarith
-  calc _ ≤ radius (w.coneImpl P sc.n a E) * dist (entropyFiltration (w.A.res P) X)
+  calc _ ≤ radius (w.localDigitFiltration P sc.n a E) * dist (entropyFiltration (w.A.res P) X)
         (entropyFiltration (w.A.res P) fun ω => (((E ω).val + (P : ℕ) ^ sc.n * (polynomialNode ω : ℕ) : ℕ) : ZMod q)) := habs
     _ ≤ (radius (J.Y X) + sc.e) * (4 * sc.e / sc.T) :=
       mul_le_mul hnc hd dist_nonneg hMatrixNonneg

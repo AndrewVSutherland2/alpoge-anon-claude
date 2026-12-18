@@ -4,36 +4,36 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace mapOfNatAlgebraMap
 
 section
 
-theorem multiplicativeIdentity_6 (γ : Γ) (h : γ ≠ 0) (h0 : logLeNatAbs γ = 0) :
-    γ = ((Multiplicative.ofAdd (toLex ((0:ℝ), -primrecSucc γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+theorem multiplicativeIdentity_6 (γ : Γ) (h : γ ≠ 0) (h0 : logSize γ = 0) :
+    γ = ((Multiplicative.ofAdd (toLex ((0:ℝ), -ValuationComplexes.ord γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at h0 ⊢
+  simp only [logSize, ValuationComplexes.ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at h0 ⊢
   congr 1
   apply Multiplicative.toAdd.injective
   apply ofLex.injective
   ext <;> simp [h0]
 
-theorem primrecSuccIdentity_2 (γ : Γ) (n : ℕ) : primrecSucc (γ ^ n) = n * primrecSucc γ := by
+theorem primrecSuccIdentity_2 (γ : Γ) (n : ℕ) : ValuationComplexes.ord (γ ^ n) = n * ValuationComplexes.ord γ := by
   rcases eq_or_ne γ 0 with rfl | h
   · rcases n with _ | n
-    · simp only [pow_zero, primrecSucc]
+    · simp only [pow_zero, ValuationComplexes.ord]
       split_ifs with h
       · simp
       · exact rfl
-    · simp [primrecSucc]
+    · simp [ValuationComplexes.ord]
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
   rw [← WithZero.coe_pow]
-  simp only [primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_pow]
+  simp only [ValuationComplexes.ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_pow]
   simp
 
-theorem powEqMultiplicative (γ : Γ) (h : γ ≠ 0) (h0 : logLeNatAbs γ = 0) (h1 : primrecSucc γ = 1) (n : ℤ) :
+theorem powEqMultiplicative (γ : Γ) (h : γ ≠ 0) (h0 : logSize γ = 0) (h1 : ValuationComplexes.ord γ = 1) (n : ℤ) :
     γ ^ n = ((Multiplicative.ofAdd (toLex ((0:ℝ), -n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   rw [multiplicativeIdentity_6 γ h h0, h1, ← WithZero.coe_zpow, ← ofAdd_zsmul]
   congr 1
@@ -43,14 +43,14 @@ theorem powEqMultiplicative (γ : Γ) (h : γ ≠ 0) (h0 : logLeNatAbs γ = 0) (
 
 variable {F : Type} [Field F] {v : Valuation F Γ} {t : F}
 
-theorem algebraMapNeZero_7 (ht : primrecSucc (v t) = 1) : v t ≠ 0 := by
-  intro h; rw [h] at ht; simp [primrecSucc] at ht
+theorem algebraMapNeZero_7 (ht : ValuationComplexes.ord (v t) = 1) : v t ≠ 0 := by
+  intro h; rw [h] at ht; simp [ValuationComplexes.ord] at ht
 
-theorem primrecSuccEqN_2 (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1) (n : ℤ) : primrecSucc (v t ^ n) = n := by
+theorem primrecSuccEqN_2 (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1) (n : ℤ) : ValuationComplexes.ord (v t ^ n) = n := by
   rw [powEqMultiplicative _ (algebraMapNeZero_7 ht) (hvImpl t) ht n]
-  simp [primrecSucc]
+  simp [ValuationComplexes.ord]
 
-theorem oneStrictBound_119 (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1) : v t < 1 := by
+theorem oneStrictBound_119 (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1) : v t < 1 := by
   have := powEqMultiplicative _ (algebraMapNeZero_7 ht) (hvImpl t) ht 1
   rw [zpow_one] at this
   rw [this, ← WithZero.coe_one, WithZero.coe_lt_coe, ← ofAdd_zero, Multiplicative.ofAdd_lt]
@@ -58,12 +58,12 @@ theorem oneStrictBound_119 (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrec
   rw [Prod.Lex.toLex_lt_toLex]
   right; exact ⟨rfl, by norm_num⟩
 
-theorem aevalEqC (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1) {g : F} (hg : g ≠ 0) :
-    v g = v t ^ primrecSucc (v g) := by
+theorem aevalEqC (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1) {g : F} (hg : g ≠ 0) :
+    v g = v t ^ ValuationComplexes.ord (v g) := by
   rw [powEqMultiplicative _ (algebraMapNeZero_7 ht) (hvImpl t) ht, ← multiplicativeIdentity_6 _ ((map_ne_zero v).mpr hg) (hvImpl g)]
 
-theorem valuationIffComap (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1) {g : F} (hg : g ≠ 0) (n : ℤ) :
-    v g ≤ v t ^ n ↔ n ≤ primrecSucc (v g) := by
+theorem valuationIffComap (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1) {g : F} (hg : g ≠ 0) (n : ℤ) :
+    v g ≤ v t ^ n ↔ n ≤ ValuationComplexes.ord (v g) := by
   rw [aevalEqC hvImpl ht hg, zpow_le_zpow_iff_right_of_lt_one₀ (zero_lt_iff.mpr (algebraMapNeZero_7 ht))
       (oneStrictBound_119 hvImpl ht),
     ← aevalEqC hvImpl ht hg]
@@ -75,15 +75,15 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {v : Valuation F Γ} {t : F}
 
 structure padicAlgCl (D : Derivation K F F) (δ q : F → F) (v : Valuation F Γ) (t : F) : Prop where
-  wIdentity_5 : ∀ g, logLeNatAbs (v g) = 0
-  ht : primrecSucc (v t) = 1
-  hD : ∀ g, D g ≠ 0 → (0 ≤ primrecSucc (v g) → 0 ≤ primrecSucc (v (D g))) ∧ -1 ≤ primrecSucc (v (D g)) - primrecSucc (v g)
+  wIdentity_5 : ∀ g, logSize (v g) = 0
+  ht : ValuationComplexes.ord (v t) = 1
+  hD : ∀ g, D g ≠ 0 → (0 ≤ ValuationComplexes.ord (v g) → 0 ≤ ValuationComplexes.ord (v (D g))) ∧ -1 ≤ ValuationComplexes.ord (v (D g)) - ValuationComplexes.ord (v g)
   hδ : ∀ g, v (δ g) ≤ v g
   hq : ∀ g, v (q g) ≤ v g ^ 2
   two : v 2 = 1
 
 section
-variable (ht : primrecSucc (v t) = 1) (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
+variable (ht : ValuationComplexes.ord (v t) = 1) (hvImpl : ∀ g, logSize (v g) = 0)
 include ht hvImpl
 
 theorem boundedDegreeRename_2 {x y : F} {a b : ℤ} (hx : v x ≤ v t ^ a) (hy : v y ≤ v t ^ b) :
@@ -107,9 +107,9 @@ theorem equivPerm_5 {x : F} {a : ℤ} (hx : v x ≤ v t ^ a) (n : ℕ) : v (x ^ 
   rw [map_pow, mul_comm, zpow_mul, zpow_natCast]
   exact pow_le_pow_left₀ zero_le hx n
 
-theorem primrecSuccBound_23 {g : F} (hg : g ≠ 0) : v g ≤ v t ^ primrecSucc (v g) := le_of_eq (aevalEqC hvImpl ht hg)
+theorem primrecSuccBound_23 {g : F} (hg : g ≠ 0) : v g ≤ v t ^ ValuationComplexes.ord (v g) := le_of_eq (aevalEqC hvImpl ht hg)
 
-theorem primrecSuccBound_5 {g : F} (hg : g ≠ 0) : v g⁻¹ ≤ v t ^ (-primrecSucc (v g)) := by
+theorem primrecSuccBound_5 {g : F} (hg : g ≠ 0) : v g⁻¹ ≤ v t ^ (-ValuationComplexes.ord (v g)) := by
   rw [map_inv₀, aevalEqC hvImpl ht hg, zpow_neg, primrecSuccEqN_2 hvImpl ht]
 
 end
@@ -132,7 +132,7 @@ theorem mulSumProdUnivTwo (e : padicAlgCl D δ q v t) (g : F) : v (q g / g ^ 2) 
   exact (div_le_one₀ (zero_lt_iff.mpr ((map_ne_zero v).mpr (pow_ne_zero 2 hg)))).mpr
     (by rw [map_pow]; exact e.hq g)
 
-theorem subringIdentityLePow (e : padicAlgCl D δ q v t) {g : F} (hg : g ≠ 0) (n : ℤ) (hn : 1 ≤ n ∨ (0 ≤ n ∧ primrecSucc (v g) = 0)) :
+theorem subringIdentityLePow (e : padicAlgCl D δ q v t) {g : F} (hg : g ≠ 0) (n : ℤ) (hn : 1 ≤ n ∨ (0 ≤ n ∧ ValuationComplexes.ord (v g) = 0)) :
     v (subringIdentity D g) ≤ v t ^ (-n) := by
   unfold subringIdentity
   by_cases hCastSuccIdentity : D g = 0
@@ -170,7 +170,7 @@ section
 variable {F : Type} [Field F]
 
 theorem monoIdentity_7 {L : List F} {x : F} (hx : x ∈ L) {N : ℕ} (n : ℤ) (hn : |n| ≤ N) :
-    x ^ n ∈ univImage N L := by
+    x ^ n ∈ boundedLaurentMonomials N L := by
   obtain ⟨i, rfl⟩ := List.mem_iff_get.mp hx
   refine ⟨fun j => if j = i then n else 0, fun j => ?_, ?_⟩
   · show |(if j = i then n else 0)| ≤ _
@@ -184,9 +184,9 @@ theorem monoEqSubmodule_3 {L : List F} (e : Fin L.length → ℤ) (h : ∏ i, L.
   by_contra he
   exact h (Finset.prod_eq_zero (Finset.mem_univ i) (by rw [hi]; exact zero_zpow _ he))
 
-theorem monoIdentity_3 {L : List F} {a b : ℕ} {g h : F} (hg : g ∈ univImage a L) (hh : h ∈ univImage b L)
+theorem monoIdentity_3 {L : List F} {a b : ℕ} {g h : F} (hg : g ∈ boundedLaurentMonomials a L) (hh : h ∈ boundedLaurentMonomials b L)
     (g0Impl : g ≠ 0)
-    (h0 : h ≠ 0) : g * h ∈ univImage (a + b) L := by
+    (h0 : h ≠ 0) : g * h ∈ boundedLaurentMonomials (a + b) L := by
   obtain ⟨e, he, rfl⟩ := hg
   obtain ⟨e', heImpl, rfl⟩ := hh
   refine ⟨e + e', fun i => ?_, ?_⟩
@@ -199,7 +199,7 @@ theorem monoIdentity_3 {L : List F} {a b : ℕ} {g h : F} (hg : g ∈ univImage 
     · simp only [Pi.add_apply]; rw [zpow_add₀ hi]
 
 theorem localResolutionDataMatrix {L : List F} {a b : ℕ} (hab : a ≤ b) {g : F}
-    (hg : g ∈ univImage a L) : g ∈ univImage b L := by
+    (hg : g ∈ boundedLaurentMonomials a L) : g ∈ boundedLaurentMonomials b L := by
   obtain ⟨e, he, rfl⟩ := hg
   exact ⟨e, fun i => (he i).trans (by exact_mod_cast hab), rfl⟩
 
@@ -209,20 +209,20 @@ section
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {v w : Valuation F Γ} {t : F} {L : List F}
 
-theorem addGtMonomial {x : F} (hx : x ∈ L) : x ∈ univImage 400 L := by
+theorem addGtMonomial {x : F} (hx : x ∈ L) : x ∈ boundedLaurentMonomials 400 L := by
   have := monoIdentity_7 hx (N := 400) 1 (by norm_num)
   rwa [zpow_one] at this
 
-theorem primrecSuccIdentity_5 (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
-    primrecSucc (v (x / y)) = primrecSucc (v x) - primrecSucc (v y) := by
+theorem primrecSuccIdentity_5 (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
+    ValuationComplexes.ord (v (x / y)) = ValuationComplexes.ord (v x) - ValuationComplexes.ord (v y) := by
   rw [map_div₀, aevalEqC hvImpl ht hx, aevalEqC hvImpl ht hy, ← zpow_sub₀ (algebraMapNeZero_7 ht)]
   simp only [primrecSuccEqN_2 hvImpl ht]
 
-theorem submatrixLeTrace (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1)
-    (hT : ∀ g ∈ univImage 400 L, primrecSucc (w g) = primrecSucc (v g) ∧ (w g ≤ 1 → v g ≤ 1))
+theorem submatrixLeTrace (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1)
+    (hT : ∀ g ∈ boundedLaurentMonomials 400 L, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧ (w g ≤ 1 → v g ≤ 1))
     {x y : F} (hx : x ∈ L) (hy : y ∈ L) (x0 : x ≠ 0) (y0Impl : y ≠ 0) (hxy : w x ≤ w y) :
-    primrecSucc (v y) ≤ primrecSucc (v x) := by
-  have hm : x * y ^ (-1 : ℤ) ∈ univImage 400 L := by
+    ValuationComplexes.ord (v y) ≤ ValuationComplexes.ord (v x) := by
+  have hm : x * y ^ (-1 : ℤ) ∈ boundedLaurentMonomials 400 L := by
     have := monoIdentity_3 (monoIdentity_7 hx (N := 1) 1 (by norm_num)) (monoIdentity_7 hy (N := 1) (-1)
         (by norm_num))
       (zpow_ne_zero _ x0) (zpow_ne_zero _ y0Impl)
@@ -236,20 +236,20 @@ theorem submatrixLeTrace (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSu
     div_le_one₀ (zero_lt_iff.mpr ((map_ne_zero v).mpr y0Impl))] at hv1
   rwa [aevalEqC hvImpl ht y0Impl, valuationIffComap hvImpl ht x0] at hv1
 
-theorem trdegIdentity (hT : ∀ g ∈ univImage 400 L, primrecSucc (w g) = primrecSucc (v g) ∧ (w g ≤ 1 → v g ≤ 1))
-    {x y : F} (hx : x ∈ L) (hy : y ∈ L) (hxy : w x = w y) : primrecSucc (v x) = primrecSucc (v y) := by
+theorem trdegIdentity (hT : ∀ g ∈ boundedLaurentMonomials 400 L, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧ (w g ≤ 1 → v g ≤ 1))
+    {x y : F} (hx : x ∈ L) (hy : y ∈ L) (hxy : w x = w y) : ValuationComplexes.ord (v x) = ValuationComplexes.ord (v y) := by
   rw [← (hT x (addGtMonomial hx)).1, ← (hT y (addGtMonomial hy)).1, hxy]
 
-theorem existsValuationAlgebraMap (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1)
-    (hT : ∀ g ∈ univImage 400 L, primrecSucc (w g) = primrecSucc (v g) ∧ (w g ≤ 1 → v g ≤ 1))
-    {X : F} (hX : X ∈ univImage 400 L) (xNeZeroIsHomogeneousXNotMem : X ≠ 0) {N : ℤ} (hN : v X ≤ v t ^ N) : N ≤ primrecSucc (w X) := by
+theorem existsValuationAlgebraMap (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1)
+    (hT : ∀ g ∈ boundedLaurentMonomials 400 L, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧ (w g ≤ 1 → v g ≤ 1))
+    {X : F} (hX : X ∈ boundedLaurentMonomials 400 L) (xNeZeroIsHomogeneousXNotMem : X ≠ 0) {N : ℤ} (hN : v X ≤ v t ^ N) : N ≤ ValuationComplexes.ord (w X) := by
   rw [(hT X hX).1]; exact (valuationIffComap hvImpl ht xNeZeroIsHomogeneousXNotMem N).mp hN
 
 theorem powMemUnivImage_4 (u : Fin 4 → F) (hu : ∀ i, u i ∈ L) (u0 : ∀ i, u i ≠ 0) {M : F} (hM : M ∈ L)
     (M0 : M ≠ 0)
     (k : ℕ) (hk : k ≤ 8) :
     u 0 ^ (2 : ℤ) * u 1 ^ (2 : ℤ) * u 2 ^ (2 : ℤ) * u 3 ^ (2 : ℤ) * M ^ (7 : ℤ) * u 0 ^ (-(k : ℤ))
-      ∈ univImage 400 L := by
+      ∈ boundedLaurentMonomials 400 L := by
   have s := fun i (n : ℤ) => monoIdentity_7 (hu i) (N := n.natAbs) n (by simp)
   have z := fun i (n : ℤ) => zpow_ne_zero n (u0 i)
   have h := monoIdentity_3 (monoIdentity_3 (monoIdentity_3 (monoIdentity_3 (monoIdentity_3 (s 0 2) (s 1 2) (z 0 2) (z 1 2))
@@ -272,8 +272,8 @@ theorem subDivisibility_14 (m : Fin 4 → ℤ) (h1 : 7 ∣ m 1 - m 0) (h2 : 7 �
   rwa [sub_sub_sub_cancel_right] at this
 
 theorem addIdentity_976 (m : Fin 4 → ℤ) (h : ∃ j, ∀ i, m i = m j ∨ m j + 7 ≤ m i) :
-    ∃ scaledMinorValuationRatio, (m 0 = scaledMinorValuationRatio ∨ scaledMinorValuationRatio + 7 ≤ m 0) ∧ (m 1 = scaledMinorValuationRatio ∨ scaledMinorValuationRatio + 7 ≤ m 1) ∧ (m 2 = scaledMinorValuationRatio ∨ scaledMinorValuationRatio + 7 ≤ m 2) ∧
-      (m 3 = scaledMinorValuationRatio ∨ scaledMinorValuationRatio + 7 ≤ m 3) ∧ (m 0 = scaledMinorValuationRatio ∨ m 1 = scaledMinorValuationRatio ∨ m 2 = scaledMinorValuationRatio ∨ m 3 = scaledMinorValuationRatio) := by
+    ∃ aevalEqZero, (m 0 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 0) ∧ (m 1 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 1) ∧ (m 2 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 2) ∧
+      (m 3 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 3) ∧ (m 0 = aevalEqZero ∨ m 1 = aevalEqZero ∨ m 2 = aevalEqZero ∨ m 3 = aevalEqZero) := by
   obtain ⟨j, hj⟩ := h
   refine ⟨m j, hj 0, hj 1, hj 2, hj 3, ?_⟩
   fin_cases j <;> simp
@@ -285,19 +285,19 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {v w : Valuation F Γ} {t : F} {L : List F}
   {D : Derivation K F F} {δ q : F → F}
 
-theorem primrecSuccIdentity_227 (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (ht : primrecSucc (v t) = 1) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
-    primrecSucc (v (-x / y)) = primrecSucc (v x) - primrecSucc (v y) := by
+theorem primrecSuccIdentity_227 (hvImpl : ∀ g, logSize (v g) = 0) (ht : ValuationComplexes.ord (v t) = 1) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
+    ValuationComplexes.ord (v (-x / y)) = ValuationComplexes.ord (v x) - ValuationComplexes.ord (v y) := by
   rw [neg_div, Valuation.map_neg, primrecSuccIdentity_5 hvImpl ht hx hy]
 
 theorem subringIdentityLePrimrecSucc (e : padicAlgCl D δ q v t) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
-    v (subringIdentity D (x / y)) ≤ v t ^ (-(if primrecSucc (v x) = primrecSucc (v y) then 0 else 1 : ℤ)) := by
+    v (subringIdentity D (x / y)) ≤ v t ^ (-(if ValuationComplexes.ord (v x) = ValuationComplexes.ord (v y) then 0 else 1 : ℤ)) := by
   apply subringIdentityLePow e (div_ne_zero hx hy)
   split_ifs with h
   · right; rw [primrecSuccIdentity_5 e.wIdentity_5 e.ht hx hy]; omega
   · left; rfl
 
 theorem subringIdentityLePrimrecSucc_2 (e : padicAlgCl D δ q v t) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
-    v (subringIdentity D (-x / y)) ≤ v t ^ (-(if primrecSucc (v x) = primrecSucc (v y) then 0 else 1 : ℤ)) := by
+    v (subringIdentity D (-x / y)) ≤ v t ^ (-(if ValuationComplexes.ord (v x) = ValuationComplexes.ord (v y) then 0 else 1 : ℤ)) := by
   have : subringIdentity D (-x / y) = subringIdentity D (x / y) := by
     unfold subringIdentity; rw [neg_div, map_neg, neg_div_neg_eq]
   rw [this]; exact subringIdentityLePrimrecSucc e hx hy
@@ -309,15 +309,15 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {v w : Valuation F Γ} {t : F} {L : List F}
   {D : Derivation K F F} {δ q : F → F}
 
-theorem primrecSuccNonneg_54 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univImage 400 L, primrecSucc (w g) = primrecSucc (v g) ∧
+theorem primrecSuccNonneg_54 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ boundedLaurentMonomials 400 L, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧
     (w g ≤ 1 → v g ≤ 1))
     (u : Fin 4 → F) (hNeInProof : ∀ i, u i ≠ 0) (hL : ∀ i, u i ∈ L) (hM : prodMemF D δ q u ∈ L)
     (hmax : w (u 0) = maxCoordinateValuation w u)
-    (isIntegralInProof_181 : ∃ j, ∀ i, primrecSucc (v (u i)) = primrecSucc (v (u j)) ∨ primrecSucc (v (u j)) + 7 ≤ primrecSucc (v (u i)))
+    (isIntegralInProof_181 : ∃ j, ∀ i, ValuationComplexes.ord (v (u i)) = ValuationComplexes.ord (v (u j)) ∨ ValuationComplexes.ord (v (u j)) + 7 ≤ ValuationComplexes.ord (v (u i)))
     (hX : (∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0 ≠ 0) :
-    0 ≤ primrecSucc (w ((∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0)) ∧
-    (primrecSucc (w ((∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0)) = 0 →
-      ∀ i j, 7 ∣ primrecSucc (v (u i)) - primrecSucc (v (u j))) := by
+    0 ≤ ValuationComplexes.ord (w ((∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0)) ∧
+    (ValuationComplexes.ord (w ((∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0)) = 0 →
+      ∀ i j, 7 ∣ ValuationComplexes.ord (v (u i)) - ValuationComplexes.ord (v (u j))) := by
   have hvImpl := e.wIdentity_5; have ht := e.ht
   have hM0Impl : prodMemF D δ q u ≠ 0 := by
     intro h; apply hX; simp [h]
@@ -327,15 +327,15 @@ theorem primrecSuccNonneg_54 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   have h2 : (∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0 =
       u 0 ^ 2 * u 1 ^ 2 * u 2 ^ 2 * u 3 ^ 2 * prodMemF D δ q u ^ 7 * (u 0)⁻¹ ^ 8 := by
     rw [Fin.prod_univ_four]; field_simp
-  have hXm : (∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0 ∈ univImage 400 L := by
+  have hXm : (∏ i, u i) ^ 2 * (prodMemF D δ q u / u 0) ^ 7 / u 0 ∈ boundedLaurentMonomials 400 L := by
     rw [h1]; exact powMemUnivImage_4 u hL hNeInProof hM hM0Impl 8 (by norm_num)
-  have hminImpl : ∀ j, primrecSucc (v (u 0)) ≤ primrecSucc (v (u j)) := fun j =>
+  have hminImpl : ∀ j, ValuationComplexes.ord (v (u 0)) ≤ ValuationComplexes.ord (v (u j)) := fun j =>
     submatrixLeTrace hvImpl ht hT (hL j) (hL 0) (hNeInProof j) (hNeInProof 0)
       (hmax ▸ Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ j))
-  obtain ⟨scaledMinorValuationRatio, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => primrecSucc (v (u i))) isIntegralInProof_181
+  obtain ⟨aevalEqZero, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
   have m1 := hminImpl 1; have prodEqMul := hminImpl 2; have maxLeMaxRightMap := hminImpl 3
-  set n : ℤ := if primrecSucc (v (u 1)) = primrecSucc (v (u 3)) ∧ primrecSucc (v (u 2)) = primrecSucc (v (u 3)) then 0 else 1 with hn
-  have hn' : (n = 0 ∧ primrecSucc (v (u 1)) = primrecSucc (v (u 3)) ∧ primrecSucc (v (u 2)) = primrecSucc (v (u 3))) ∨ n = 1 := by
+  set n : ℤ := if ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ ValuationComplexes.ord (v (u 2)) = ValuationComplexes.ord (v (u 3)) then 0 else 1 with hn
+  have hn' : (n = 0 ∧ ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ ValuationComplexes.ord (v (u 2)) = ValuationComplexes.ord (v (u 3))) ∨ n = 1 := by
     rw [hn]; split_ifs with h
     · exact Or.inl ⟨rfl, h⟩
     · exact Or.inr rfl
@@ -352,7 +352,7 @@ theorem primrecSuccNonneg_54 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   rw [← h2] at hb
   have hfin := existsValuationAlgebraMap hvImpl ht hT hXm hX hb
   push_cast at hfin
-  refine ⟨by omega, fun h0 => subDivisibility_14 (fun i => primrecSucc (v (u i))) ?_ ?_ ?_⟩ <;> omega
+  refine ⟨by omega, fun h0 => subDivisibility_14 (fun i => ValuationComplexes.ord (v (u i))) ?_ ?_ ?_⟩ <;> omega
 
 end
 
@@ -361,22 +361,22 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {v w : Valuation F Γ} {t : F} {L : List F}
   {D : Derivation K F F} {δ q : F → F}
 
-theorem primrecSuccNonneg_28 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univImage 400 L, primrecSucc (w g) = primrecSucc (v g) ∧
+theorem primrecSuccNonneg_28 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ boundedLaurentMonomials 400 L, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧
     (w g ≤ 1 → v g ≤ 1))
     (u : Fin 4 → F) (hNeInProof : ∀ i, u i ≠ 0) (hL : ∀ i, u i ∈ L)
     (hM : u 0 * prodMemF D δ q (u ∘ Equiv.swap 0 2) / u 2 ^ 2 + subringIdentity D (u 1 / u 3) * gam D u / u 2 ∈ L)
     (memAppendLeft : w (u 2) = maxCoordinateValuation w u) (memAppendLeft_2 : w (u 3) = maxCoordinateValuation w u)
-    (isIntegralInProof_181 : ∃ j, ∀ i, primrecSucc (v (u i)) = primrecSucc (v (u j)) ∨ primrecSucc (v (u j)) + 7 ≤ primrecSucc (v (u i)))
+    (isIntegralInProof_181 : ∃ j, ∀ i, ValuationComplexes.ord (v (u i)) = ValuationComplexes.ord (v (u j)) ∨ ValuationComplexes.ord (v (u j)) + 7 ≤ ValuationComplexes.ord (v (u i)))
     (hX : (∏ i, u i) ^ 2 *
       (u 0 * prodMemF D δ q (u ∘ Equiv.swap 0 2) / u 2 ^ 2 + subringIdentity D
           (u 1 / u 3) * gam D u / u 2) ^ 7 / u 0 ≠ 0) :
-    0 ≤ primrecSucc (w ((∏ i, u i) ^ 2 *
+    0 ≤ ValuationComplexes.ord (w ((∏ i, u i) ^ 2 *
       (u 0 * prodMemF D δ q (u ∘ Equiv.swap 0 2) / u 2 ^ 2 + subringIdentity D
           (u 1 / u 3) * gam D u / u 2) ^ 7 / u 0)) ∧
-    (primrecSucc (w ((∏ i, u i) ^ 2 *
+    (ValuationComplexes.ord (w ((∏ i, u i) ^ 2 *
       (u 0 * prodMemF D δ q (u ∘ Equiv.swap 0 2) / u 2 ^ 2 + subringIdentity D
           (u 1 / u 3) * gam D u / u 2) ^ 7 / u 0)) = 0 →
-      ∀ i j, 7 ∣ primrecSucc (v (u i)) - primrecSucc (v (u j))) := by
+      ∀ i j, 7 ∣ ValuationComplexes.ord (v (u i)) - ValuationComplexes.ord (v (u j))) := by
   have hvImpl := e.wIdentity_5; have ht := e.ht
   set M := u 0 * prodMemF D δ q (u ∘ Equiv.swap 0 2) / u 2 ^ 2 + subringIdentity D
       (u 1 / u 3) * gam D u / u 2 with hMdefImpl
@@ -388,30 +388,30 @@ theorem primrecSuccNonneg_28 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   have h2 : (∏ i, u i) ^ 2 * M ^ 7 / u 0 =
       u 0 ^ 2 * u 1 ^ 2 * u 2 ^ 2 * u 3 ^ 2 * M ^ 7 * (u 0)⁻¹ ^ 1 := by
     rw [Fin.prod_univ_four]; field_simp
-  have hXm : (∏ i, u i) ^ 2 * M ^ 7 / u 0 ∈ univImage 400 L := by
+  have hXm : (∏ i, u i) ^ 2 * M ^ 7 / u 0 ∈ boundedLaurentMonomials 400 L := by
     rw [h1]; exact powMemUnivImage_4 u hL hNeInProof hM hM0Impl 1 (by norm_num)
-  have hminImpl : ∀ j, primrecSucc (v (u 2)) ≤ primrecSucc (v (u j)) := fun j =>
+  have hminImpl : ∀ j, ValuationComplexes.ord (v (u 2)) ≤ ValuationComplexes.ord (v (u j)) := fun j =>
     submatrixLeTrace hvImpl ht hT (hL j) (hL 2) (hNeInProof j) (hNeInProof 2)
       (memAppendLeft ▸ Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ j))
-  have hminImpl_2 : ∀ j, primrecSucc (v (u 3)) ≤ primrecSucc (v (u j)) := fun j =>
+  have hminImpl_2 : ∀ j, ValuationComplexes.ord (v (u 3)) ≤ ValuationComplexes.ord (v (u j)) := fun j =>
     submatrixLeTrace hvImpl ht hT (hL j) (hL 3) (hNeInProof j) (hNeInProof 3)
       (memAppendLeft_2 ▸ Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ j))
-  obtain ⟨scaledMinorValuationRatio, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => primrecSucc (v (u i))) isIntegralInProof_181
+  obtain ⟨aevalEqZero, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
   have m0 := hminImpl 0; have m1 := hminImpl 1; have maxLeMaxRightMap := hminImpl 3; have prodEqMul := hminImpl_2 2
   have hMulMemAdjoin : prodMemF D δ q (u ∘ Equiv.swap 0 2) = natDegreeIdentity D δ q (-u 1 / u 3) (-u 0 / u 3) := by
     simp [prodMemF, Equiv.swap_apply_of_ne_of_ne]
-  set n1 : ℤ := if primrecSucc (v (u 1)) = primrecSucc (v (u 3)) ∧ primrecSucc (v (u 0)) = primrecSucc (v (u 3)) then 0 else 1 with hn1
-  have hLeTransIdentity_3 : (n1 = 0 ∧ primrecSucc (v (u 1)) = primrecSucc (v (u 3)) ∧ primrecSucc (v (u 0)) = primrecSucc (v (u 3))) ∨ n1 = 1 := by
+  set n1 : ℤ := if ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ ValuationComplexes.ord (v (u 0)) = ValuationComplexes.ord (v (u 3)) then 0 else 1 with hn1
+  have hLeTransIdentity_3 : (n1 = 0 ∧ ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ ValuationComplexes.ord (v (u 0)) = ValuationComplexes.ord (v (u 3))) ∨ n1 = 1 := by
     rw [hn1]; split_ifs with h
     · exact Or.inl ⟨rfl, h⟩
     · exact Or.inr rfl
-  set n2Impl : ℤ := if primrecSucc (v (u 1)) = primrecSucc (v (u 3)) then 0 else 1 with hn2
-  have hStepIdentity_5 : (n2Impl = 0 ∧ primrecSucc (v (u 1)) = primrecSucc (v (u 3))) ∨ n2Impl = 1 := by
+  set n2Impl : ℤ := if ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) then 0 else 1 with hn2
+  have hStepIdentity_5 : (n2Impl = 0 ∧ ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3))) ∨ n2Impl = 1 := by
     rw [hn2]; split_ifs with h
     · exact Or.inl ⟨rfl, h⟩
     · exact Or.inr rfl
-  set toNNRealSubmodule : ℤ := if primrecSucc (v (u 0)) = primrecSucc (v (u 1)) then 0 else 1 with hn3
-  have hPrimrecSuccIdentity_47 : (toNNRealSubmodule = 0 ∧ primrecSucc (v (u 0)) = primrecSucc (v (u 1))) ∨ toNNRealSubmodule = 1 := by
+  set toNNRealSubmodule : ℤ := if ValuationComplexes.ord (v (u 0)) = ValuationComplexes.ord (v (u 1)) then 0 else 1 with hn3
+  have hPrimrecSuccIdentity_47 : (toNNRealSubmodule = 0 ∧ ValuationComplexes.ord (v (u 0)) = ValuationComplexes.ord (v (u 1))) ∨ toNNRealSubmodule = 1 := by
     rw [hn3]; split_ifs with h
     · exact Or.inl ⟨rfl, h⟩
     · exact Or.inr rfl
@@ -423,14 +423,14 @@ theorem primrecSuccNonneg_28 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
     · split_ifs <;> omega
     · split_ifs <;> omega
   have coefficientNormInProof : v (u 0 * prodMemF D δ q (u ∘ Equiv.swap 0 2) / u 2 ^ 2) ≤
-      v t ^ (primrecSucc (v (u 0)) + (-n1 + -n1) + 2 * -primrecSucc (v (u 2))) := by
+      v t ^ (ValuationComplexes.ord (v (u 0)) + (-n1 + -n1) + 2 * -ValuationComplexes.ord (v (u 2))) := by
     rw [div_eq_mul_inv, ← inv_pow]
     exact boundedDegreeRename_2 ht hvImpl (boundedDegreeRename_2 ht hvImpl (primrecSuccBound_23 ht hvImpl (hNeInProof 0)) hf) (equivPerm_5 ht hvImpl (primrecSuccBound_5 ht hvImpl (hNeInProof 2)) 2)
   have hgam : v (gam D u) ≤ v t ^ (-toNNRealSubmodule) := by
     unfold gam
     refine boundedDegreePolynomial ht hvImpl (subringIdentityLePrimrecSucc e (hNeInProof 0) (hNeInProof 1)) (subringIdentityLePrimrecSucc e (hNeInProof 2) (hNeInProof 3)) le_rfl ?_
     split_ifs <;> omega
-  have hT2Impl : v (subringIdentity D (u 1 / u 3) * gam D u / u 2) ≤ v t ^ (-n2Impl + -toNNRealSubmodule + -primrecSucc (v (u 2))) := by
+  have hT2Impl : v (subringIdentity D (u 1 / u 3) * gam D u / u 2) ≤ v t ^ (-n2Impl + -toNNRealSubmodule + -ValuationComplexes.ord (v (u 2))) := by
     rw [div_eq_mul_inv]
     exact boundedDegreeRename_2 ht hvImpl (boundedDegreeRename_2 ht hvImpl (subringIdentityLePrimrecSucc e (hNeInProof 1) (hNeInProof 3)) hgam) (primrecSuccBound_5 ht hvImpl (hNeInProof 2))
   have hE := boundedDegreePolynomial ht hvImpl coefficientNormInProof hT2Impl (min_le_left _ _) (min_le_right _ _)
@@ -441,7 +441,7 @@ theorem primrecSuccNonneg_28 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   rw [← h2] at hb
   have hfin := existsValuationAlgebraMap hvImpl ht hT hXm hX hb
   push_cast at hfin
-  refine ⟨by omega, fun h0 => subDivisibility_14 (fun i => primrecSucc (v (u i))) ?_ ?_ ?_⟩ <;> omega
+  refine ⟨by omega, fun h0 => subDivisibility_14 (fun i => ValuationComplexes.ord (v (u i))) ?_ ?_ ?_⟩ <;> omega
 
 end
 
@@ -450,16 +450,16 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {v w : Valuation F Γ} {t : F} {L : List F}
   {D : Derivation K F F} {δ q : F → F}
 
-theorem primrecSuccNonneg_48 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univImage 400 L, primrecSucc (w g) = primrecSucc (v g) ∧
+theorem primrecSuccNonneg_48 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ boundedLaurentMonomials 400 L, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧
     (w g ≤ 1 → v g ≤ 1))
     (u : Fin 4 → F) (hNeInProof : ∀ i, u i ≠ 0) (hsum : ∑ i, u i = 0) (h01Impl : u 0 + u 1 ≠ 0)
         (hL : ∀ i, u i ∈ L)
     (hAddMemL : u 0 + u 1 ∈ L) (hM : gam_3 D δ q u ∈ L) (hN : CondSuccCondition D w u)
-    (isIntegralInProof_181 : ∃ j, ∀ i, primrecSucc (v (u i)) = primrecSucc (v (u j)) ∨ primrecSucc (v (u j)) + 7 ≤ primrecSucc (v (u i)))
+    (isIntegralInProof_181 : ∃ j, ∀ i, ValuationComplexes.ord (v (u i)) = ValuationComplexes.ord (v (u j)) ∨ ValuationComplexes.ord (v (u j)) + 7 ≤ ValuationComplexes.ord (v (u i)))
     (hX : (∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0 ≠ 0) :
-    0 ≤ primrecSucc (w ((∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0)) ∧
-    (primrecSucc (w ((∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0)) = 0 →
-      ∀ i j, 7 ∣ primrecSucc (v (u i)) - primrecSucc (v (u j))) := by
+    0 ≤ ValuationComplexes.ord (w ((∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0)) ∧
+    (ValuationComplexes.ord (w ((∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0)) = 0 →
+      ∀ i j, 7 ∣ ValuationComplexes.ord (v (u i)) - ValuationComplexes.ord (v (u j))) := by
   have hvImpl := e.wIdentity_5; have ht := e.ht
   obtain ⟨-, hn1, hn3⟩ := hN
   have hM0Impl : gam_3 D δ q u ≠ 0 := by
@@ -470,9 +470,9 @@ theorem primrecSuccNonneg_48 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   have h2 : (∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0 =
       u 0 ^ 2 * u 1 ^ 2 * u 2 ^ 2 * u 3 ^ 2 * gam_3 D δ q u ^ 7 * (u 0)⁻¹ ^ 8 := by
     rw [Fin.prod_univ_four]; field_simp
-  have hXm : (∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0 ∈ univImage 400 L := by
+  have hXm : (∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0 ∈ boundedLaurentMonomials 400 L := by
     rw [h1]; exact powMemUnivImage_4 u hL hNeInProof hM hM0Impl 8 (by norm_num)
-  obtain ⟨scaledMinorValuationRatio, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => primrecSucc (v (u i))) isIntegralInProof_181
+  obtain ⟨aevalEqZero, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
   rw [Fin.sum_univ_four] at hsum
   have hw01 : w (u 0) = w (u 1) := by
     have := w.map_sub_eq_of_lt_right hn1
@@ -486,21 +486,21 @@ theorem primrecSuccNonneg_48 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   have epsInProof_12 := trdegIdentity hT (hL 2) (hL 3) hMapDivIdentity_3
   have s1 := submatrixLeTrace hvImpl ht hT hAddMemL (hL 1) h01Impl (hNeInProof 1) hn1.le
   have s3Impl := submatrixLeTrace hvImpl ht hT hAddMemL (hL 3) h01Impl (hNeInProof 3) hn3.le
-  set s := primrecSucc (v (u 0 + u 1))
-  set instIsUltrametricDistMatrix : ℤ := if primrecSucc (v (u 1)) = primrecSucc (v (u 3)) then 0 else 1 with hnU
-  have hPrimrecSuccIdentity_27 : (instIsUltrametricDistMatrix = 0 ∧ primrecSucc (v (u 1)) = primrecSucc (v (u 3))) ∨ instIsUltrametricDistMatrix = 1 := by
+  set s := ValuationComplexes.ord (v (u 0 + u 1))
+  set instIsUltrametricDistMatrix : ℤ := if ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) then 0 else 1 with hnU
+  have hPrimrecSuccIdentity_27 : (instIsUltrametricDistMatrix = 0 ∧ ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3))) ∨ instIsUltrametricDistMatrix = 1 := by
     rw [hnU]; split_ifs with h
     · exact Or.inl ⟨rfl, h⟩
     · exact Or.inr rfl
-  set nb : ℤ := if s = primrecSucc (v (u 3)) then 0 else 1 with hnb
-  set hLamEqLamSubmodule : ℤ := if primrecSucc (v (u 1)) = primrecSucc (v (u 3)) ∧ s = primrecSucc (v (u 3)) then 0 else 1 with hAddBound_16
-  have hFinitePlace : (hLamEqLamSubmodule = 0 ∧ primrecSucc (v (u 1)) = primrecSucc (v (u 3)) ∧ s = primrecSucc (v (u 3))) ∨ hLamEqLamSubmodule = 1 := by
+  set nb : ℤ := if s = ValuationComplexes.ord (v (u 3)) then 0 else 1 with hnb
+  set hLamEqLamSubmodule : ℤ := if ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ s = ValuationComplexes.ord (v (u 3)) then 0 else 1 with hAddBound_16
+  have hFinitePlace : (hLamEqLamSubmodule = 0 ∧ ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ s = ValuationComplexes.ord (v (u 3))) ∨ hLamEqLamSubmodule = 1 := by
     rw [hAddBound_16]; split_ifs with h
     · exact Or.inl ⟨rfl, h⟩
     · exact Or.inr rfl
   have hb0Impl : (u 0 + u 1) / u 3 ≠ 0 := div_ne_zero h01Impl (hNeInProof 3)
   have hU0Impl : -u 1 / u 3 ≠ 0 := div_ne_zero (neg_ne_zero.mpr (hNeInProof 1)) (hNeInProof 3)
-  have hvb : v ((u 0 + u 1) / u 3) ≤ v t ^ (s - primrecSucc (v (u 3))) := by
+  have hvb : v ((u 0 + u 1) / u 3) ≤ v t ^ (s - ValuationComplexes.ord (v (u 3))) := by
     have := primrecSuccBound_23 ht hvImpl hb0Impl; rwa [primrecSuccIdentity_5 hvImpl ht h01Impl (hNeInProof 3)] at this
   have hSubringIdentityEqLam : v (subringIdentity D (-u 1 / u 3)) ≤ v t ^ (-instIsUltrametricDistMatrix) := subringIdentityLePrimrecSucc_2 e (hNeInProof 1) (hNeInProof 3)
   have hSubringIdentityIdentity_3 : v (subringIdentity D ((u 0 + u 1) / u 3)) ≤ v t ^ (-nb) := subringIdentityLePrimrecSucc e h01Impl (hNeInProof 3)
@@ -517,8 +517,8 @@ theorem primrecSuccNonneg_48 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   have hAddIdentity_307 : v (1 + (u 0 + u 1) / u 3) = 1 := by
     rw [h1b, aevalEqC hvImpl ht (div_ne_zero (neg_ne_zero.mpr (hNeInProof 2)) (hNeInProof 3)),
       primrecSuccIdentity_227 hvImpl ht (hNeInProof 2) (hNeInProof 3), epsInProof_12, sub_self, zpow_zero]
-  have hA : v (gam_3 D δ q u) ≤ v t ^ (min (2 * (s - primrecSucc (v (u 3))) + (-hLamEqLamSubmodule + -hLamEqLamSubmodule))
-      (s - primrecSucc (v (u 3)) + -instIsUltrametricDistMatrix + -hLamEqLamSubmodule)) := by
+  have hA : v (gam_3 D δ q u) ≤ v t ^ (min (2 * (s - ValuationComplexes.ord (v (u 3))) + (-hLamEqLamSubmodule + -hLamEqLamSubmodule))
+      (s - ValuationComplexes.ord (v (u 3)) + -instIsUltrametricDistMatrix + -hLamEqLamSubmodule)) := by
     unfold gam_3
     simp only
     rw [map_div₀, map_pow, hAddIdentity_307, one_pow, div_one]
@@ -530,7 +530,7 @@ theorem primrecSuccNonneg_48 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ univIma
   rw [← h2] at hb
   have hfin := existsValuationAlgebraMap hvImpl ht hT hXm hX hb
   push_cast at hfin
-  refine ⟨by omega, fun h0 => subDivisibility_14 (fun i => primrecSucc (v (u i))) ?_ ?_ ?_⟩ <;> omega
+  refine ⟨by omega, fun h0 => subDivisibility_14 (fun i => ValuationComplexes.ord (v (u i))) ?_ ?_ ?_⟩ <;> omega
 
 end
 
@@ -548,9 +548,9 @@ theorem mapOfNatAlgebraMap : ForAllDataPrimrecSuccCondition := by
         have := hPl.2 2
         rw [map_ofNat] at this
         rw [this, zpow_zero] }
-  set L := rangeEqTop D (S.δ d) u ++ (Finset.univ : Finset (Equiv.Perm (Fin 4))).toList.flatMap
+  set L := testGenerators D (S.δ d) u ++ (Finset.univ : Finset (Equiv.Perm (Fin 4))).toList.flatMap
     fun σ => gamEquiv D (S.δ d) (q d) (u ∘ σ) with hLdef
-  have hT : ∀ g ∈ univImage 400 L, primrecSucc (S.w d g) = primrecSucc (v g) ∧ (S.w d g ≤ 1 → v g ≤ 1) := hTr
+  have hT : ∀ g ∈ boundedLaurentMonomials 400 L, ValuationComplexes.ord (S.w d g) = ValuationComplexes.ord (v g) ∧ (S.w d g ≤ 1 → v g ≤ 1) := hTr
   have hValueNonneg_33 : ∀ i, u i ∈ L := by
     intro i
     exact List.mem_append_left _ (List.mem_append_left _ (List.mem_append_left _
@@ -566,7 +566,7 @@ theorem mapOfNatAlgebraMap : ForAllDataPrimrecSuccCondition := by
   have hMemAppendLeft := isIntegralInProof_181 v hPl ⟨t, ht⟩
   obtain ⟨j1Impl, -, hj1⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty (fun i => v
       (u i))
-  have hMulEqNNReal_2 : ∀ i, primrecSucc (v (u i)) = primrecSucc (v (u j1Impl)) ∨ primrecSucc (v (u j1Impl)) + 7 ≤ primrecSucc (v (u i)) := by
+  have hMulEqNNReal_2 : ∀ i, ValuationComplexes.ord (v (u i)) = ValuationComplexes.ord (v (u j1Impl)) ∨ ValuationComplexes.ord (v (u j1Impl)) + 7 ≤ ValuationComplexes.ord (v (u i)) := by
     intro i; have := hMemAppendLeft i; simp only [valuationIdentity, maxCoordinateValuation, hj1] at this; omega
   obtain ⟨j0Impl, -, hj0⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty (fun i => S.w d
       (u i))
@@ -579,14 +579,14 @@ theorem mapOfNatAlgebraMap : ForAllDataPrimrecSuccCondition := by
     have hL' : ∀ i, (u ∘ σ) i ∈ L := fun i => hValueNonneg_33 _
     have hsum' : ∑ i, (u ∘ σ) i = 0 := (Equiv.sum_comp σ u).trans arithmeticLevelSeven_35.eq
     have hMapDivIdentity : (u ∘ σ) 0 + (u ∘ σ) 1 ≠ 0 := arithmeticLevelSeven_35.off _ _ (σ.injective.ne (by decide))
-    have hPrimrecSuccIdentity_34 : ∃ j, ∀ i, primrecSucc (v ((u ∘ σ) i)) = primrecSucc (v ((u ∘ σ) j)) ∨
-        primrecSucc (v ((u ∘ σ) j)) + 7 ≤ primrecSucc (v ((u ∘ σ) i)) :=
+    have hPrimrecSuccIdentity_34 : ∃ j, ∀ i, ValuationComplexes.ord (v ((u ∘ σ) i)) = ValuationComplexes.ord (v ((u ∘ σ) j)) ∨
+        ValuationComplexes.ord (v ((u ∘ σ) j)) + 7 ≤ ValuationComplexes.ord (v ((u ∘ σ) i)) :=
       ⟨σ.symm j1Impl, fun i => by simp only [Function.comp, Equiv.apply_symm_apply]; exact hMulEqNNReal_2 (σ i)⟩
     have hX : (∏ i, (u ∘ σ) i) ^ 2 * E ^ 7 / (u ∘ σ) 0 ≠ 0 := by
       intro h; apply hValuationLeOne; simp only [isUnitIffEval]; rw [h]; simp
-    have key : 0 ≤ primrecSucc (S.w d ((∏ i, (u ∘ σ) i) ^ 2 * E ^ 7 / (u ∘ σ) 0)) ∧
-        (primrecSucc (S.w d ((∏ i, (u ∘ σ) i) ^ 2 * E ^ 7 / (u ∘ σ) 0)) = 0 →
-          ∀ i j, 7 ∣ primrecSucc (v ((u ∘ σ) i)) - primrecSucc (v ((u ∘ σ) j))) := by
+    have key : 0 ≤ ValuationComplexes.ord (S.w d ((∏ i, (u ∘ σ) i) ^ 2 * E ^ 7 / (u ∘ σ) 0)) ∧
+        (ValuationComplexes.ord (S.w d ((∏ i, (u ∘ σ) i) ^ 2 * E ^ 7 / (u ∘ σ) 0)) = 0 →
+          ∀ i j, 7 ∣ ValuationComplexes.ord (v ((u ∘ σ) i)) - ValuationComplexes.ord (v ((u ∘ σ) j))) := by
       rcases hIs with ⟨hN, hE⟩ | ⟨-, ⟨hmax, hE⟩ | ⟨-, hm2Impl, hMBound, hE⟩⟩
       · rw [hE] at hX ⊢
         exact mapOfNatAlgebraMap.primrecSuccNonneg_48 e hT _ hne' hsum' hMapDivIdentity hL' (hL2 _ _) (hL3 σ _
@@ -595,8 +595,8 @@ theorem mapOfNatAlgebraMap : ForAllDataPrimrecSuccCondition := by
         exact mapOfNatAlgebraMap.primrecSuccNonneg_54 e hT _ hne' hL' (hL3 σ _ (by simp [gamEquiv])) hmax hPrimrecSuccIdentity_34 hX
       · rw [hE] at hX ⊢
         exact mapOfNatAlgebraMap.primrecSuccNonneg_28 e hT _ hne' hL' (hL3 σ _ (by simp [gamEquiv])) hm2Impl hMBound hPrimrecSuccIdentity_34 hX
-    have hnuImpl : primrecSucc (isUnitIffEval (S.w d) (u ∘ σ) E) =
-        7 * primrecSucc (S.w d ((∏ i, (u ∘ σ) i) ^ 2 * E ^ 7 / (u ∘ σ) 0)) := by
+    have hnuImpl : ValuationComplexes.ord (isUnitIffEval (S.w d) (u ∘ σ) E) =
+        7 * ValuationComplexes.ord (S.w d ((∏ i, (u ∘ σ) i) ^ 2 * E ^ 7 / (u ∘ σ) 0)) := by
       unfold isUnitIffEval; rw [mapOfNatAlgebraMap.primrecSuccIdentity_2]; push_cast; ring
     rw [hnuImpl]
     refine ⟨by omega, fun h0 i => ?_⟩

@@ -321,10 +321,10 @@ theorem scIdentity_6 (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ tagInP
       _ = (S ^ 13)⁻¹ * sc.T ^ 2 := by ring
       _ ≤ (S ^ 13)⁻¹ * sc.T ^ r := mul_le_mul_of_nonneg_left hTr hSn
   refine ⟨sc', rfl, rfl, rfl, separableInProof_20 c₀ (by omega), separableInProof_20 tagInProof_10 (by omega), scInProof_8, fun X hX => ?_⟩
-  have hArtinLSeriesIdentity_3 : w.spanUniv_7 N J X = w.spanUniv_7 N IsSymmMatrixCondition_2 X := by
+  have argumentInProof_266 : w.spanUniv_7 N J X = w.spanUniv_7 N IsSymmMatrixCondition_2 X := by
     simp only [PairMemDomUpperData.spanUniv_7, PairMemDomUpperData.spanUniv_2, hJSubsetIci]
   have hreg := spanIdentity_102 w N L F scInProof_8 (L : ℝ≥0)⁻¹ (fun α V => hF α V) X hX
-  rw [hArtinLSeriesIdentity_3, ← hreg]
+  rw [argumentInProof_266, ← hreg]
   have htermImpl : ∀ kkImpl : σ × Fin N, dist ((IsSymmMatrixCondition_2 kkImpl.1).Y (X kkImpl)) ((F kkImpl.1).Y (X kkImpl)) ^ 2 ≤ 2 * (S ^ 13)⁻¹ := by
     intro kkImpl
     have hBoundedDegreeIdentity : IsUniformLocal (X kkImpl) := (iffCardSubmoduleIndep.mp hX).1 kkImpl

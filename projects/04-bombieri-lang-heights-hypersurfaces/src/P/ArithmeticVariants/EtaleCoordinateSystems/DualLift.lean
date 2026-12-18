@@ -8,15 +8,15 @@ noncomputable section
 namespace Arithmetic.V.EffectiveLogDerivatives.mvPolynomialMatrix.EtaleCoordinatesCharZeroCondition
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) (b + 2))).trans (hG.2 b)
 
-theorem mulBoundInProof_35 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b := by
+theorem mulBoundInProof_35 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b := by
   have h1 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 : 2 * b ≤ (b + 2) ^ 2 := by nlinarith
   exact (h2.trans h1).trans (hG.2 b)
 
-theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
@@ -260,7 +260,7 @@ theorem dualLiftInProof : DualConditionLiftCondition := by
     intro y
     have := congrArg (fun d : Derivation ℚ X.K K₁ => d y) h0
     simpa [sub_eq_zero] using this
-  let 𝒯 : TowerConstantsImpl X.K K₁ X.s :=
+  let 𝒯 : TranscendenceBasisDerivations X.K K₁ X.s :=
     { κ := X.κ, T := X.T, basis := X.basis, isAlgebraicAdjoin := hIsAlgebraicEqBy_2, D := D,
       vertical := fun a y hy => hDv a _ (hκ₁ y hy), dual := hDd }
   have hgen : ∀ e ≥ g, Exceptional (G' e) (X.z.val ∘ X.y) ∨ AlgOfSizeCondition e (algebraMap X.K K₁ ∘ X.y) z := by

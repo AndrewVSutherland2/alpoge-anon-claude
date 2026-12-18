@@ -34,15 +34,15 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
   have depInProof_51 : N.up = S.G (gam U) (m + 1) (m + 1) E := by
     rw [hNu, S.lamEqWittVector (Submodule.fg_span_singleton _), ← addEqSpan,
       S.wittVectorEqAdd hγ (show SubgroupZModFinrankIdentityCondition (basisVec 1 : VectorModPow p m) from finrankIdentity_4 1 1) le_rfl]
-  have hGamIdentity_8 : N'.totalDegreeIffEval = S.co (gam U) lam (o + 1) V ⊞₂ lam • negCoordinateFiltration W I₀ :=
+  have hGamIdentity_8 : N'.down = S.co (gam U) lam (o + 1) V ⊞₂ lam • negCoordinateFiltration W I₀ :=
     lamHunif_5.trans (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).1
-  have hGamIdentity_10 : N.totalDegreeIffEval = S.co (gam U) lam (m + 1) E ⊞₂ lam • negCoordinateFiltration W I₁ :=
+  have hGamIdentity_10 : N.down = S.co (gam U) lam (m + 1) E ⊞₂ lam • negCoordinateFiltration W I₁ :=
     hNdImpl.trans (lamSubmoduleSubfield p W Dg S U lam m ι 1 hU hI ok).1
   have cVImpl := coneLam S hγ hV lam
   have subalgebraMatrixOfReal := coneLam S hγ hE lam
   have gVImpl := coneInProof_11 S hγ hV
   have inlInProof_2 := coneInProof_11 S hγ hE
-  have totalDegreeIffEval : N'.totalDegreeIffEval ⊞₂ N.totalDegreeIffEval =
+  have totalDegreeIffEval : N'.down ⊞₂ N.down =
       (S.co (gam U) lam (o + 1) V ⊞₂ S.co (gam U) lam (m + 1) E) ⊞₂ lam • negCoordinateFiltration W (I₀ ∪ I₁) := by
     rw [hGamIdentity_8, hGamIdentity_10, UnionSdiffOfSubsetDisjointSdiffTheory.lamSubmoduleIdentity_2 hd (cVImpl.2.renamingZIdentity mvPolynomialInProof_44) (subalgebraMatrixOfReal.2.renamingZIdentity contDiffAtInProof)]
   have top : (S.G (gam U) (o + 1) (o + 1) V ⊞₂ S.G (gam U) (m + 1) (m + 1) E) ⊞₂
@@ -99,7 +99,7 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
       RenamingDisjointCondition (I₀ ∪ I₁) (S.co (gam U) lam (o + 1) V ⊞₂ S.co (gam U) lam (m + 1) E) :=
     ⟨AddEquivToEquivTheory.topEqv (S.lamInProof_15 hγ lam (o + 1)) (S.lamInProof_15 hγ lam (m + 1)) (indepIff.2 ⟨hV, hE, hIndepEqMvPolynomial_2⟩),
       (isClosedInProof _).1.box _ (cVImpl.2.renamingZIdentity (mvPolynomialInProof_44.mono hUnionEqCoeSubset)) _ (subalgebraMatrixOfReal.2.renamingZIdentity (contDiffAtInProof.mono hUnionEqCoeSubset_2))⟩
-  obtain ⟨-, -, -, comapBound⟩ := pointSubmoduleMatrixCondition (B := FamElimInrDepNilData.cardLeMul (I₀ ∪ I₁)) ⟨hxc.1, subringIff_3.2 hxc.2⟩ (subringIff_3.2 hx)
+  obtain ⟨-, -, -, comapBound⟩ := pointSubmoduleMatrixCondition (B := RenamedBlock.ofFinset (I₀ ∪ I₁)) ⟨hxc.1, subringIff_3.2 hxc.2⟩ (subringIff_3.2 hx)
     (by rw [topEqSubmoduleSize_2]; exact top)
   rw [zMod_14, depInProof_51, totalDegreeIffEval, ← oneSmulSubringEq]
   have hConeIdentity_10 := (coneInProof_11 S hγ hYSubsetMulAction).2

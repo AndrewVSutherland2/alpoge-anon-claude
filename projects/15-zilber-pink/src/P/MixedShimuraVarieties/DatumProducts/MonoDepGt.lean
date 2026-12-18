@@ -8,7 +8,7 @@ namespace MixedShimura.T
 open Matrix PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition SubmoduleFinAttributeCandData
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open SiegelModularVarieties.F (ClosedImpl isHomogeneousIdentity AlgebraicNumbersImpl)
-open OptimalSubvarieties (boundedDegreeMembership detEqUniv co detNeAlgebraMap)
+open OptimalSubvarieties (boundedDegreeMembership upperLeftSiegelDomain co detNeAlgebraMap)
 open OptimalSubvarieties.C (invNeZeroSmulSmul)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r M : ℕ}
@@ -43,7 +43,7 @@ theorem inrBound {T} (t : T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlg
   refine congrArg (fun τ => degreeOfEqMinpoly B.e (B.π τ) _) (show OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl γ.1 T) = _ from ?_)
   rw [e]
   ext i j
-  simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6]
+  simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock]
 include a x b m h in
 theorem zMembership_16 : z ∈ B.X r ∧ IdealIndRenameBindData (intermediateFieldIdentity 𝒟.θ θ p) (intermediateFieldIdentity 𝒟.θ θ z) := by
   obtain ⟨γ, u, δ, v, _, rfl, rfl⟩ := h
@@ -174,7 +174,7 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
     ((continuous_fst.matrix_submatrix _ _).prodMk (by fun_prop))) (commuteRefl _ _ B₂ M c₂ fderivGtValuationBound hg₂ _ _ ((mapDomainEqDegree _ _).2 t)) fun Z h => ?_
   obtain ⟨w, i, rfl, -⟩ := sp Z (((ad _ ((mapDomainEqDegree _ _).2 t)).2 Z).1 h.1)
   have j := toSubringMembership i
-  obtain ⟨c1, c2⟩ := (SubmoduleSystem.iffForallAndAndAndAndComm valuationLtOne_3).1 h.2.2
+  obtain ⟨c1, c2⟩ := (ShimuraDatumOperations.iffForallAndAndAndAndComm valuationLtOne_3).1 h.2.2
   have q := fun i j => le (h.2.1 i j)
   rw [subringInProof_20 w j] at q
   obtain ⟨v, hvImpl⟩ := (submoduleInProof_8.off _ j.1.1).2 none

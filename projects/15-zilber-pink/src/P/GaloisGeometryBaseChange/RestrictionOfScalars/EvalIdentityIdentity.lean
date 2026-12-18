@@ -15,11 +15,11 @@ open ArithmeticProofFramework
 
 namespace SymmCompSelfSelfCompSymmTheory_2
 
-theorem directSumSubmodulesIdentity_21 {R : Type} [CommRing R] {M : SubmoduleSystem R} {ι ι' κ κ' : Type} [Fintype ι] [Fintype ι']
+theorem directSumIdentity_21 {R : Type} [CommRing R] {M : SubmoduleSystem R} {ι ι' κ κ' : Type} [Fintype ι] [Fintype ι']
     [Fintype κ] [Fintype κ'] (t : Matrix κ ι R) (u : Matrix κ' ι' R) (A : M.Sub ι) (B : M.Sub ι') :
     (A.directSum B).map (Matrix.fromBlocks t 0 0 u) = (A.map t).directSum (B.map u) := by
   ext y
-  simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumIffInl]
   constructor
   · rintro ⟨x, ⟨hx1, hx2⟩, rfl⟩
     refine ⟨⟨_, hx1, ?_⟩, ⟨_, hx2, ?_⟩⟩
@@ -76,12 +76,12 @@ variable {P : Nat.Primes} (ι : 𝓞 L →+* AlgebraicClosureZMod P)
 theorem evalIdentityIdentity_28 {κ' : Type} [Fintype κ'] [DecidableEq κ'] (S : evalIdentity_4.W.M.Sub κ) (S' : evalIdentity_4.W.M.Sub κ') :
     evalIdentity_4.e (κ ⊕ κ') (S.directSum S') =
       ((evalIdentity_4.e κ S).directSum (evalIdentity_4.e κ' S')).map (selImpl ℚ (Equiv.sumProdDistrib κ κ' D)) := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (s := selImpl ℚ (Equiv.sumProdDistrib κ κ' D).symm)
+  rw [SubmoduleSystem.Sub.comapIdentity (s := selImpl ℚ (Equiv.sumProdDistrib κ κ' D).symm)
     (by rw [selIdentity, Equiv.symm_comp_self, oneIdentity_6])
     (by rw [selIdentity, Equiv.self_comp_symm, oneIdentity_6])]
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, map_inf, evalIdentity_4.matrixSub, evalIdentity_4.matrixSub, SymmCompSelfSelfCompSymmTheory_2.selIdentity_4, SymmCompSelfSelfCompSymmTheory_2.selIdentity_4]
+  rw [SubmoduleSystem.Sub.directSumEqComap, map_inf, evalIdentity_4.matrixSub, evalIdentity_4.matrixSub, SymmCompSelfSelfCompSymmTheory_2.selIdentity_4, SymmCompSelfSelfCompSymmTheory_2.selIdentity_4]
   ext x
-  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.directSumIffInl]
   exact Iff.rfl
 
 theorem matrixIdentity_825 {κ' : Type} [Fintype κ'] [DecidableEq κ'] :
@@ -105,7 +105,7 @@ theorem evalIdentityIdentity_23 (hb : ∀ j, b j = (ω j : L)) {κ' : Type} [Fin
     evalIdentity_4.resSub ω ι (S.directSum S') = (evalIdentity_4.resSub ω ι S).directSum (evalIdentity_4.resSub ω ι S') := by
   simp only [NumberFieldBasisFinrankActData.resSub]
   rw [evalIdentity_4.evalIdentityIdentity_28 S S', SymmCompSelfSelfCompSymmTheory_2.redIdentity_18, A.red_directSum, SubmoduleSystem.Sub.hIdentity, matrixIdentity_825 ω ι,
-    SymmCompSelfSelfCompSymmTheory_2.directSumSubmodulesIdentity_21]
+    SymmCompSelfSelfCompSymmTheory_2.directSumIdentity_21]
 
 end NumberFieldBasisFinrankActData
 

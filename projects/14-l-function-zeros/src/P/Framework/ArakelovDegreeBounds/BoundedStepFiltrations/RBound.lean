@@ -91,8 +91,8 @@ theorem addEqEvalDistinct (hp : E.subalgebraMvPolynomial (atTopElim p)) (j : ℕ
       linear_combination -h
   have hm : intMatrixCast ℚ (linearMulMatrix p.2 (-p.1) j) = linearMulMatrix (p.2 : ℚ) (-(p.1 : ℚ)) j := by
     rw [castRingHomEq_4, Int.cast_neg]
-  rw [restrictedKernel, rationalImage, castRingHomEq, hm, submoduleSystemSub_2 hp.1, ← BinaryForms.Data.comapSubmoduleIdentity_5 E.toData hneg j,
-      comapSubmoduleEqSub, inf_comm]
+  rw [restrictedKernel, rationalImage, castRingHomEq, hm, submoduleSystemSub_2 hp.1, ← BinaryForms.Data.comapIdentity_5 E.toData hneg j,
+      comapEqSub, inf_comm]
   rfl
 
 theorem evalDistinctEqStep (hp : E.subalgebraMvPolynomial (atTopElim p)) (j : ℕ) :

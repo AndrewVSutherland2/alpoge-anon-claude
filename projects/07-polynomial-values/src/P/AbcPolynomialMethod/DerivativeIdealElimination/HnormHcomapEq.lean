@@ -310,7 +310,7 @@ private theorem submoduleLeRestrictScalars_3 (hg : 0 < g) (prodMulDistribHprod :
       I.restrictScalars (MvPolynomial φ L) ⊔ submoduleMvPolynomial_9 w g (submoduleMvPolynomial_15 mvPolynomialInProof_1027 U) ((s + 1) * g - 1) := by
   let T : Submodule (MvPolynomial φ L) (MvPolynomial φ (Polynomial (MvPolynomial φ L))) := Submodule.span _
     ((Submodule.span L (submodulePolynomial U a : Set (Polynomial (MvPolynomial φ L)))).map (polynomialMvPolynomial_40 mvPolynomialInProof_1027).toLinearMap : Set _)
-  have hIsDedekindDomainIff : ∀ y ∈ Submodule.span L (submodulePolynomial U a : Set (Polynomial (MvPolynomial φ L))), polynomialMvPolynomial_40 mvPolynomialInProof_1027 y ∈ T :=
+  have argumentInProof_289 : ∀ y ∈ Submodule.span L (submodulePolynomial U a : Set (Polynomial (MvPolynomial φ L))), polynomialMvPolynomial_40 mvPolynomialInProof_1027 y ∈ T :=
     fun y hy => Submodule.subset_span (Submodule.mem_map_of_mem hy)
   have hMaxIdentity : ∀ n, T ^ n ≤ submoduleMvPolynomial_9 w g (submoduleMvPolynomial_15 mvPolynomialInProof_1027 U) (n * g) := by
     intro n
@@ -327,7 +327,7 @@ private theorem submoduleLeRestrictScalars_3 (hg : 0 < g) (prodMulDistribHprod :
         rw [polynomialEqMvPolynomial_5]; ring
       simp only [SetLike.mem_coe]
       rw [hY]
-      exact Submodule.sub_mem_sup (hIsDedekindDomainIff _ (Submodule.subset_span (Submodule.mem_sup_left
+      exact Submodule.sub_mem_sup (argumentInProof_289 _ (Submodule.subset_span (Submodule.mem_sup_left
         (Submodule.subset_span ⟨v, rfl⟩))))
         (mvPolynomialMembership_18 _ _ _ (posOfNeZeroMulZero mvPolynomialInProof_1027 w g a hg prodMulDistribHprod hlead v))
     · rintro _ ⟨q, hq, rfl⟩
@@ -335,7 +335,7 @@ private theorem submoduleLeRestrictScalars_3 (hg : 0 < g) (prodMulDistribHprod :
       have e : mvPolynomialPolynomial_15 (K := K) mvPolynomialInProof_1027 q = polynomialMvPolynomial_40 mvPolynomialInProof_1027 (Polynomial.monomial 1 q) := by
         rw [polynomialIdentity_56]; rfl
       rw [e]
-      exact hIsDedekindDomainIff _ (Submodule.subset_span (Submodule.mem_sup_right (Submodule.mem_map_of_mem hq)))
+      exact argumentInProof_289 _ (Submodule.subset_span (Submodule.mem_sup_right (Submodule.mem_map_of_mem hq)))
   have coefficientNormMvPolynomial : T ^ (s + 1) ≤ I.restrictScalars (MvPolynomial φ L) ⊔ submoduleMvPolynomial_9 w g (submoduleMvPolynomial_15 mvPolynomialInProof_1027 U) ((s + 1) * g - 1) := by
     refine (Submodule.span_pow _ _).le.trans ((Submodule.span_mono (Submodule.pow_subset_pow _)).trans ?_)
     rw [← Submodule.map_pow, Submodule.span_le]

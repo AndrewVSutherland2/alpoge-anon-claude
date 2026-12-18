@@ -21,12 +21,12 @@ def FractionRingMvPolynomialCarrier (R : ℕ) : snocLast := .adjoin ℚ {z | IsA
 def MatrixLogIsOfFinAddOrderCondition (K : snocLast) (R : ℕ) : Prop := FiniteDimensional ℚ K ∧ Module.finrank ℚ K ≤ R ∧
   ∃ d ≤ R, 0 < d ∧ ∀ z ∈ K, z ∈ Submodule.span ℚ {ω | adjoinFiniteDimensional K d ω}
 
-def ContainsSpecialLinearIsGalois : Prop := ∀ R, ContainsSpecialLinearImpl R → MatrixLogIsOfFinAddOrderCondition (FractionRingMvPolynomialCarrier R) (A 9 R) ∧ IsGalois ℚ (FractionRingMvPolynomialCarrier R) ∧ (∀ z, IsAlgebraicSubringCondition R z → adjoinFiniteDimensional (FractionRingMvPolynomialCarrier R) (R + 1).factorial z) ∧
+def ContainsSpecialLinearIsGalois : Prop := ∀ R, IsLarge R → MatrixLogIsOfFinAddOrderCondition (FractionRingMvPolynomialCarrier R) (A 9 R) ∧ IsGalois ℚ (FractionRingMvPolynomialCarrier R) ∧ (∀ z, IsAlgebraicSubringCondition R z → adjoinFiniteDimensional (FractionRingMvPolynomialCarrier R) (R + 1).factorial z) ∧
   ∃ θ, IsAlgebraicSubringCondition (A 1 R) θ ∧ IsIntegral ℤ θ ∧ ℚ⟮θ⟯ = FractionRingMvPolynomialCarrier R
-def MvPolynomialCardCondition_6 : Prop := ∀ R (f : Polynomial ℤ), ContainsSpecialLinearImpl R → f.natDegree ≤ R → (∀ i, |f.coeff i| ≤ R) → f.Monic → 0 < f.natDegree →
+def MvPolynomialCardCondition_6 : Prop := ∀ R (f : Polynomial ℤ), IsLarge R → f.natDegree ≤ R → (∀ i, |f.coeff i| ≤ R) → f.Monic → 0 < f.natDegree →
   Le R 30 (valuationLePow fun h : PolynomialMonicCondition_5 ∧ f.Monic ∧ 0 < f.natDegree ∧ (f.map (Int.castRingHom ℚ)).Separable => h.1 f h.2.1 h.2.2.1 h.2.2.2)
 def MatrixConditionMvPolynomialCondition : Prop := MatrixCondition_27 fun Ω _ _ N submoduleInProof_30 => ∀ (ι : Type) [Fintype ι] (n : ℕ) (G : ι → Ω) (b b' : Fin n → ι) (P : MvPolynomial ι ℂ)
-  (Q : ι → Fin n → MvPolynomial ι ℂ) (l : ℂ) (Λ : Fin N → ℂ) (K : snocLast) (R d : ℕ), ContainsSpecialLinearImpl R → MatrixLogIsOfFinAddOrderCondition K R → Fintype.card ι + n + N ≤ R →
+  (Q : ι → Fin n → MvPolynomial ι ℂ) (l : ℂ) (Λ : Fin N → ℂ) (K : snocLast) (R d : ℕ), IsLarge R → MatrixLogIsOfFinAddOrderCondition K R → Fintype.card ι + n + N ≤ R →
   0 < d → d ≤ R → (P.totalDegree ≤ R ∧ ∀ t r, (Q t r).totalDegree ≤ R) → (∀ ν, adjoinFiniteDimensional K d (P.coeff ν) ∧ ∀ t r, adjoinFiniteDimensional K d ((Q t r).coeff ν)) →
   adjoinFiniteDimensional K d l → (∀ a, adjoinFiniteDimensional K d (Λ a) ∧ ∀ r, adjoinFiniteDimensional K d (submoduleInProof_30.supportMemIdeal [a] (G (b r)))) → (∀ t, adjoinFiniteDimensional K d (submoduleInProof_30.ev (G t))) → submoduleInProof_30.ev (aeval G P) = 1 →
   (∀ a t, aeval G P * submoduleInProof_30.d a (G t) = ∑ r, aeval G (Q t r) * submoduleInProof_30.d a (G (b r))) →
@@ -34,20 +34,20 @@ def MatrixConditionMvPolynomialCondition : Prop := MatrixCondition_27 fun Ω _ _
   (∀ w : List (Fin N), 2 ≤ w.length →
     ((l * (w.map Λ).prod) • (1 : FlipCondition n ℂ) - of fun r s => submoduleInProof_30.ev (aeval G (Q (b' r) s))).det ≠ 0) →
   Le R 40 fun c => ∀ M, PureShimura.N.TotalDegreeCondition K (submoduleInProof_30.matrixNeZero G M) (2 ^ (M + 2) ^ c)
-def MatrixConditionIsDomainCondition : Prop := MatrixCondition_27 fun Ω _ _ N submoduleInProof_30 => IsDomain Ω → submoduleInProof_30.Loc → ∀ (κ : Type) [Fintype κ] (φ : κ → Ω) (I : Fin (N + 1) → κ) R, ContainsSpecialLinearImpl R →
+def MatrixConditionIsDomainCondition : Prop := MatrixCondition_27 fun Ω _ _ N submoduleInProof_30 => IsDomain Ω → submoduleInProof_30.Loc → ∀ (κ : Type) [Fintype κ] (φ : κ → Ω) (I : Fin (N + 1) → κ) R, IsLarge R →
   Fintype.card κ + N ≤ R → submoduleInProof_30.ev (submoduleInProof_30.matrixMvPolynomial (φ ∘ I)).det ≠ 0 → (∀ a, ∃ e ≤ R, ∃ P : MvPolynomial (Option (Fin (N + 1))) ℂ, P ≠ 0 ∧
     P.IsHomogeneous e ∧ aeval (fun o : Option _ => φ (o.elim a I)) P = 0) →
   Le R 30 fun c => ∀ e (P : MvPolynomial κ ℂ), P.IsHomogeneous e → submoduleInProof_30.Flat (c * e) (aeval φ P) → aeval φ P = 0
-def FiniteDimensionalMatrixCondition : Prop := ∀ R K r, ContainsSpecialLinearImpl R → MatrixLogIsOfFinAddOrderCondition K R → r ≤ R → Le R 30 (valuationLePow fun h : PureShimura.HeckeWronskians.FiniteDimensionalMatrixCondition ∧ FiniteDimensional ℚ K => h.1 K r h.2)
-def ElimCardSubCondition : Prop := ∀ R K N k, ContainsSpecialLinearImpl R → N + k ≤ R → Le R 30 (valuationLePow fun h : PureShimura.HeckeWronskians.ElimCardSubCondition => h K N k)
+def FiniteDimensionalMatrixCondition : Prop := ∀ R K r, IsLarge R → MatrixLogIsOfFinAddOrderCondition K R → r ≤ R → Le R 30 (valuationLePow fun h : PureShimura.HeckeWronskians.FiniteDimensionalMatrixCondition ∧ FiniteDimensional ℚ K => h.1 K r h.2)
+def ElimCardSubCondition : Prop := ∀ R K N k, IsLarge R → N + k ≤ R → Le R 30 (valuationLePow fun h : PureShimura.HeckeWronskians.ElimCardSubCondition => h K N k)
 
-def MatrixDimCondition : Prop := ∀ (R N : ℕ) (J W : FlipCondition (N + 1) ℂ) (T : FlipCondition N ℂ), ContainsSpecialLinearImpl R → N < R → (∀ i j, IsAlgebraicSubringCondition R (J i j)) → (∀ i, IsAlgebraicSubringCondition R (W i 0)) → W.det ≠ 0 →
+def MatrixDimCondition : Prop := ∀ (R N : ℕ) (J W : FlipCondition (N + 1) ℂ) (T : FlipCondition N ℂ), IsLarge R → N < R → (∀ i j, IsAlgebraicSubringCondition R (J i j)) → (∀ i, IsAlgebraicSubringCondition R (W i 0)) → W.det ≠ 0 →
   J * W = W * detEqFromCols 1 0 T → ⨆ μ, Module.End.eigenspace T.mulVecLin μ = ⊤ → (T - 1).det ≠ 0 →
   ∃ (P : FlipCondition N ℂ) (Λ : Fin N → ℂ), P.det ≠ 0 ∧ T * P = P * diagonal Λ ∧ (∀ a, IsAlgebraicSubringCondition (A 30 R) (Λ a)) ∧ ∀ i j, IsAlgebraicSubringCondition (A 30 R) ((W * detEqFromCols 1 0 P) i j)
 def addSubgroupLam {κ : Type} (Z : (κ → ℂ) → Prop) : Prop := ∀ p, Z p → ∀ s : ℂ, s ≠ 0 → Z (s • p)
-def MvPolynomialCardCondition : Prop := ∀ (κ τ : Type) [Fintype κ] [Fintype τ] (Z : (κ → ℂ) → Prop) (u : τ → κ) R, ContainsSpecialLinearImpl R → Fintype.card κ + Fintype.card τ ≤ R →
+def MvPolynomialCardCondition : Prop := ∀ (κ τ : Type) [Fintype κ] [Fintype τ] (Z : (κ → ℂ) → Prop) (u : τ → κ) R, IsLarge R → Fintype.card κ + Fintype.card τ ≤ R →
   ElimCardValuationSubringCondition R Z → addSubgroupLam Z → (∃ P ≠ 0, ∀ p, Z p → eval (p ∘ u) P = 0) → Le R 20 fun e => ∃ P ≠ 0, P.IsHomogeneous e ∧ ∀ p, Z p → eval (p ∘ u) P = 0
-def ContainsSpecialLinearCardCondition_38 : Prop := ∀ (σ : Type) [Fintype σ] (𝓕 : Set ((σ → ℂ) → ℂ)) (g : (σ → ℂ) → ℂ) R, ContainsSpecialLinearImpl R → Fintype.card σ ≤ R →
+def ContainsSpecialLinearCardCondition_38 : Prop := ∀ (σ : Type) [Fintype σ] (𝓕 : Set ((σ → ℂ) → ℂ)) (g : (σ → ℂ) → ℂ) R, IsLarge R → Fintype.card σ ≤ R →
   (∀ f ∈ insert g 𝓕, addSubmonoidInProof ℂ R f) → (∀ x, (∀ i, IsAlgebraic ℚ (x i)) → (∀ f ∈ 𝓕, f x = 0) → g x = 0) →
   ∀ O : ValuationSubring ℂ, O.valuation ((A 9 R).factorial : ℂ) = 1 → ∀ x, (∀ i, x i ∈ O) → (∀ f ∈ 𝓕, O.valuation (f x) < 1) →
     O.valuation (g x) < 1
@@ -55,7 +55,7 @@ def AevalIsDomainCondition {Ω ι : Type} [CommRing Ω] [Algebra ℂ Ω] {N : �
     (Q : ι → Fin (N + 1) → MvPolynomial ι ℂ) : Prop := submoduleInProof_30.ev (aeval G P) = 1 ∧ ∀ t, aeval G P * G t = ∑ r, aeval G (Q t r) * G (b r) ∧
   ∀ a, aeval G P * submoduleInProof_30.d a (G t) = ∑ r, aeval G (Q t r) * submoduleInProof_30.d a (G (b r))
 def MatrixConditionSubmoduleCondition : Prop := MatrixCondition_27 fun Ω _ _ N submoduleInProof_30 => IsDomain Ω → ∀ (ι : Type) [Fintype ι] (G : ι → Ω) (b : Fin (N + 1) → ι) (Z : (ι → ℂ) → Prop) R j P Q,
-  ContainsSpecialLinearImpl R → Fintype.card ι + N + j < R → ElimCardValuationSubringCondition R Z → addSubgroupLam Z →
+  IsLarge R → Fintype.card ι + N + j < R → ElimCardValuationSubringCondition R Z → addSubgroupLam Z →
   (∀ e (f : MvPolynomial ι ℂ), f.IsHomogeneous e → (aeval G f = 0 ↔ ∀ p, Z p → eval p f = 0)) → (submoduleInProof_30.matrixMvPolynomial (G ∘ b)).det ≠ 0 →
   (∀ t, ∃ e, ∃ f : MvPolynomial (Option (Fin (N + 1))) ℂ, f ≠ 0 ∧ f.IsHomogeneous e ∧ aeval (fun o : Option _ => G (o.elim t b)) f = 0) →
   (∀ t, IsAlgebraicSubringCondition R (submoduleInProof_30.ev (G t))) → (P.IsHomogeneous j ∧ ∀ t r, (Q t r).IsHomogeneous j) → AevalIsDomainCondition submoduleInProof_30 G b P Q →

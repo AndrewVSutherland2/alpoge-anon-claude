@@ -167,7 +167,7 @@ theorem isFiniteMeasureGtIndicatorIdentity (hE : IsUniformLocal fun ω α => E �
 variable {Ω : Type} [MeasurableSpace Ω] {ν : Measure Ω} [IsFiniteMeasure ν] {Φ : L2Filtration.Flat (W.M.Sub Unit) ν}
 
 theorem integralEqZero (hγ : IsBoundedWeight p γ) (he : IsUniformLocal e) {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) {y z : W.M.F}
-    (xEqZero : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0) (aevalMembership : conePairing (D.weightedFiltration γ e) z = 0) {f g h : Ω → ℝ}
+    (argumentInProof_444 : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0) (aevalMembership : conePairing (D.weightedFiltration γ e) z = 0) {f g h : Ω → ℝ}
     (submatrixInProof : Φ.Rep f (D.weightedFiltration γ e)) (ry : Φ.Rep g y) (algebraMapEqSingle : Φ.Rep h z) {F : ℝ × ℝ → ℝ} (hF : Measurable F)
     (int : Integrable (fun ω => f ω * F (g ω, h ω)) ν) : ∫ ω, f ω * F (g ω, h ω) ∂ν = 0 := by
   have pos : ∀ u : W.M.F, IsFixedByStabilizer Z u → 0 ≤ conePairing u (D.weightedFiltration γ e) := fun u hu =>
@@ -175,18 +175,18 @@ theorem integralEqZero (hγ : IsBoundedWeight p γ) (he : IsUniformLocal e) {Δ 
   have steps : ∀ u : W.M.F, IsFixedByStabilizer Z u → conePairing (D.weightedFiltration γ e) u = 0 → ∀ a, conePairing (L2Filtration.ofLatticeElement (u.step a)) (D.weightedFiltration γ e) = 0 :=
     fun u hu h0 => L2Filtration.matrixEqZero_44 ((D.eqvRefl hγ).isCentered e he).eNNRealLeBall
       (fun a => by simpa using pos _ (hu.submoduleMatrixStep hu a a).1) ((matrixIdentity _ _).trans h0)
-  exact L2Filtration.Flat.integralEqZero submatrixInProof ry algebraMapEqSingle (fun a b => pos _ (xEqZero.submoduleMatrixStep subringInProof_8 a b).1)
-    (fun a b => pos _ (xEqZero.submoduleMatrixStep subringInProof_8 a b).2) (steps y xEqZero matrixIndicatorIdentity) (steps z subringInProof_8 aevalMembership) hF int
+  exact L2Filtration.Flat.integralEqZero submatrixInProof ry algebraMapEqSingle (fun a b => pos _ (argumentInProof_444.submoduleMatrixStep subringInProof_8 a b).1)
+    (fun a b => pos _ (argumentInProof_444.submoduleMatrixStep subringInProof_8 a b).2) (steps y argumentInProof_444 matrixIndicatorIdentity) (steps z subringInProof_8 aevalMembership) hF int
 
 theorem indicatorIdentityIdentity_4 (hγ : IsBoundedWeight p γ) (he : IsUniformLocal e) {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) {y z : W.M.F}
-    (xEqZero : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0) (aevalMembership : conePairing (D.weightedFiltration γ e) z = 0) {f g h : Ω → ℝ}
+    (argumentInProof_444 : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0) (aevalMembership : conePairing (D.weightedFiltration γ e) z = 0) {f g h : Ω → ℝ}
     (submatrixInProof : Φ.Rep f (D.weightedFiltration γ e)) (ry : Φ.Rep g y) (algebraMapEqSingle : Φ.Rep h z) (a : ℝ) :
     L2Filtration.univIci (D.weightedFiltration γ e ⊞₂ y) z a = L2Filtration.univIci (D.weightedFiltration γ e) z a + L2Filtration.univIci y z a := by
   have hA : MeasurableSet (h ⁻¹' Set.Ici a) := Φ.measurableGtENNReal algebraMapEqSingle measurableSet_Ici
   have cut : ∀ ω, f ω * (Set.univ ×ˢ Set.Ici a).indicator Prod.fst (g ω, h ω) =
       (h ⁻¹' Set.Ici a).indicator (fun ω => f ω * g ω) ω := fun ω => by
     by_cases hω : a ≤ h ω <;> simp [hω]
-  have := D.integralEqZero hγ he hZImpl xEqZero subringInProof_8 matrixIndicatorIdentity aevalMembership submatrixInProof ry algebraMapEqSingle
+  have := D.integralEqZero hγ he hZImpl argumentInProof_444 subringInProof_8 matrixIndicatorIdentity aevalMembership submatrixInProof ry algebraMapEqSingle
     (measurable_fst.indicator (MeasurableSet.univ.prod measurableSet_Ici (t := Set.Ici a)))
     (by simp only [cut]; exact ((Φ.memLp submatrixInProof).integrable_mul (Φ.memLp ry)).indicator hA)
   simp only [cut] at this

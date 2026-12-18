@@ -54,7 +54,7 @@ theorem intermediateFieldEqTop_9 (W : ι → C) : IntermediateField.adjoin ℚ (
   obtain ⟨z', hz', hzzImpl⟩ := hz
   exact (Subtype.ext hzzImpl : z' = z) ▸ hz'
 
-def rootSharpMordellConjecture_2 (W : ι → C) {n : ℕ} (aevalEqPolynomial : Basis (Fin n) (gen W) (Derivation ℚ (gen W) (gen W))) : Pair where
+def pairOfGenerators (W : ι → C) {n : ℕ} (aevalEqPolynomial : Basis (Fin n) (gen W) (Derivation ℚ (gen W) (gen W))) : Pair where
   K := gen W
   M := Fintype.card ι
   x := imLmEqReLm W

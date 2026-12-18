@@ -16,31 +16,31 @@ def phaseInProof_9 (g n : ℕ) : ℕ :=
   4 * (MvPolynomialTotalDegreeCondition_20.arithmeticAbelianHeights_15 g ((g + g) * n) + MvPolynomialTotalDegreeCondition_20.arithmeticExplicitInequalities (g + g) n + n + 1)
 
 open Arithmetic.V.EffectiveForm in
-theorem powBoundInProof_882 {G : ℕ → ℕ} (h : ValuationCondition G) (g n : ℕ) : phaseInProof_9 g n ≤ G^[50] (g + n) := by
+theorem powBoundInProof_882 {G : ℕ → ℕ} (h : IsGrowthFunction G) (g n : ℕ) : phaseInProof_9 g n ≤ G^[50] (g + n) := by
   set b := g + n
-  have hg : ∀ i, g ≤ G^[i] b := fun i => (Nat.le_add_right g n).trans (h.bLePow i b)
-  have hn : ∀ i, n ≤ G^[i] b := fun i => (Nat.le_add_left n g).trans (h.bLePow i b)
+  have hg : ∀ i, g ≤ G^[i] b := fun i => (Nat.le_add_right g n).trans (h.le_iterate i b)
+  have hn : ∀ i, n ≤ G^[i] b := fun i => (Nat.le_add_left n g).trans (h.le_iterate i b)
   have hc : ∀ i c, c ≤ 1000 → c ≤ G^[i + 2] b := fun i c hc =>
-    hc.trans ((h.powBoundInProof_7 b).trans (h.powLeSize (by omega) le_rfl))
-  have h1 : g + g ≤ G^[3] b := h.add_memInProof (hg 2) (hg 2)
-  have h2 : (g + g) * n ≤ G^[4] b := h.mulLeMax (h.up h1 le_rfl) (hn 3)
-  have h3 : g + (g + g) * n ≤ G^[5] b := h.add_memInProof (hg 4) h2
-  have h4 : g + (g + g) * n + 4 ≤ G^[6] b := h.add_memInProof h3 (hc 3 4 (by norm_num))
-  have h5 : 4 * (g + (g + g) * n + 4) ≤ G^[7] b := h.mulLeMax (hc 4 4 (by norm_num)) h4
+    hc.trans ((h.powBoundInProof_7 b).trans (h.iterate_mono (by omega) le_rfl))
+  have h1 : g + g ≤ G^[3] b := h.add_le_iterate_succ (hg 2) (hg 2)
+  have h2 : (g + g) * n ≤ G^[4] b := h.mul_le_iterate_succ (h.up h1 le_rfl) (hn 3)
+  have h3 : g + (g + g) * n ≤ G^[5] b := h.add_le_iterate_succ (hg 4) h2
+  have h4 : g + (g + g) * n + 4 ≤ G^[6] b := h.add_le_iterate_succ h3 (hc 3 4 (by norm_num))
+  have h5 : 4 * (g + (g + g) * n + 4) ≤ G^[7] b := h.mul_le_iterate_succ (hc 4 4 (by norm_num)) h4
   have h6Impl : 2 ^ (4 * (g + (g + g) * n + 4)) ≤ G^[8] b := h.powLeExp h5
-  have h7 : (g + 1)! ≤ G^[4] b := h.factorialLeExp (h.add_memInProof (hg 2) (hc 0 1 (by norm_num)))
+  have h7 : (g + 1)! ≤ G^[4] b := h.factorial_le_iterate_succ (h.add_le_iterate_succ (hg 2) (hc 0 1 (by norm_num)))
   have h8Impl : MvPolynomialTotalDegreeCondition_20.arithmeticAbelianHeights_15 g ((g + g) * n) ≤ G^[9] b := by
     unfold MvPolynomialTotalDegreeCondition_20.arithmeticAbelianHeights_15
-    exact h.mulLeMax h6Impl (h.up h7 (by omega))
-  have h9Impl : n + 1 ≤ G^[3] b := h.add_memInProof (hn 2) (hc 0 1 (by norm_num))
-  have h10Impl : (n + 1) * (g + g) ≤ G^[4] b := h.mulLeMax h9Impl h1
+    exact h.mul_le_iterate_succ h6Impl (h.up h7 (by omega))
+  have h9Impl : n + 1 ≤ G^[3] b := h.add_le_iterate_succ (hn 2) (hc 0 1 (by norm_num))
+  have h10Impl : (n + 1) * (g + g) ≤ G^[4] b := h.mul_le_iterate_succ h9Impl h1
   have h11Impl : MvPolynomialTotalDegreeCondition_20.arithmeticExplicitInequalities (g + g) n ≤ G^[5] b := by
     unfold MvPolynomialTotalDegreeCondition_20.arithmeticExplicitInequalities
-    exact h.derivIdealSheafIterate_pow_le (h.up h9Impl (by omega)) h10Impl
-  have h12 := h.add_memInProof h8Impl (h.up h11Impl (by omega))
-  have h13 := h.add_memInProof h12 (hn 10)
-  have depCondition_6 := h.add_memInProof h13 (hc 9 1 (by norm_num))
-  have depInProof_131 := h.mulLeMax (hc 10 4 (by norm_num)) depCondition_6
+    exact h.pow_le_iterate_succ (h.up h9Impl (by omega)) h10Impl
+  have h12 := h.add_le_iterate_succ h8Impl (h.up h11Impl (by omega))
+  have h13 := h.add_le_iterate_succ h12 (hn 10)
+  have depCondition_6 := h.add_le_iterate_succ h13 (hc 9 1 (by norm_num))
+  have depInProof_131 := h.mul_le_iterate_succ (hc 10 4 (by norm_num)) depCondition_6
   unfold phaseInProof_9
   exact h.up depInProof_131 (by norm_num)
 

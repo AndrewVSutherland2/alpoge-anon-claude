@@ -252,7 +252,7 @@ theorem mulNeZeroProdNeZeroIff_2 : NumberFieldLogCondition_11 := by
   have hkInProof : (0 : ℝ) < k := by linarith
   refine ⟨fun j hj => ?_, mul_ne_zero hM (Finset.prod_ne_zero_iff.mpr fun j _ => (hm j).1), ?_⟩
   · obtain ⟨hgk, hγ, hCardLeG_3⟩ := hXMemBound j hj
-    obtain ⟨-, hbal_2, differentiableOnEqExp, -⟩ := hm ⟨j, hj⟩
+    obtain ⟨-, hbal_2, argumentInProof_397, -⟩ := hm ⟨j, hj⟩
     have hptImpl : elimInProof_25 z U V (inrInl_11 u s j) = U ⟨j, hj⟩ := by simp [inrInl_11, hj, elimInProof_25]
     rw [hptImpl]
     refine ⟨?_, hbal_2, div_nonneg hγ zero_le_two, ?_⟩

@@ -85,19 +85,19 @@ theorem finrankBound {f g : A[X]} (a : f ∈ F S k) (b : g ∈ F S k) {m : ℕ} 
 variable {Γ Γ' K : Type} [LinearOrderedCommGroupWithZero Γ] [LinearOrderedCommGroupWithZero Γ'] [Field K]
 section
 variable (w : Valuation A Γ) (w' : Valuation A Γ')
-def GeneralPositionImpl (f : A[X]) (y : A) : Prop := ∀ k, w (f.coeff k * y ^ k) ≤ w (f.eval y)
+def NoCancellation (f : A[X]) (y : A) : Prop := ∀ k, w (f.coeff k * y ^ k) ≤ w (f.eval y)
 def ValuationCondition (U : Finset A) : Prop := ∀ x ∈ U, ∀ y ∈ U, (w x ≤ w y ↔ w' x ≤ w' y)
-def CutOutInWeightImpl (U : Finset A) (η : A) : Prop := w η ≠ 0 ∧ w' η ≠ 0 ∧ ∀ x ∈ U, ∀ y ∈ U, (w (x * η) ≤ w y ↔ w' (x * η) ≤ w' y) ∧
+def SameOrderOnMul (U : Finset A) (η : A) : Prop := w η ≠ 0 ∧ w' η ≠ 0 ∧ ∀ x ∈ U, ∀ y ∈ U, (w (x * η) ≤ w y ↔ w' (x * η) ≤ w' y) ∧
   (w y ≤ w (x * η) ↔ w' y ≤ w' (x * η))
 variable {w w'} {f g : A[X]}
 theorem ValuationCondition.mono (h : ValuationCondition w w' (T S l)) (a : k ≤ l) : ValuationCondition w w' (T S k) := fun x p y q => h x (subringInProof_34.mono p a) y (subringInProof_34.mono q a)
-theorem GeneralPositionImpl.mul (a : GeneralPositionImpl w f y) (b : GeneralPositionImpl w g y) : GeneralPositionImpl w (f * g) y := fun k => by
+theorem NoCancellation.mul (a : NoCancellation w f y) (b : NoCancellation w g y) : NoCancellation w (f * g) y := fun k => by
   rw [coeff_mul, Finset.sum_mul, eval_mul, map_mul]
   refine w.map_sum_le fun i m => ?_
   rw [← Finset.HasAntidiagonal.mem_antidiagonal.1 m, pow_add, mul_mul_mul_comm, map_mul]
   exact mul_le_mul' (a _) (b _)
-theorem generalPosition_13 : GeneralPositionImpl w (C x) y := fun k => by rw [coeff_C]; split_ifs with h <;> simp [h]
-theorem generalPosition_10 (h : w y ≤ w (y - x)) : GeneralPositionImpl w (X - C x) y := fun k => by
+theorem generalPosition_13 : NoCancellation w (C x) y := fun k => by rw [coeff_C]; split_ifs with h <;> simp [h]
+theorem generalPosition_10 (h : w y ≤ w (y - x)) : NoCancellation w (X - C x) y := fun k => by
   rcases k with _ | _ | k
   · simpa using w.map_sub_le h le_rfl
   · simpa using h
@@ -105,7 +105,7 @@ theorem generalPosition_10 (h : w y ≤ w (y - x)) : GeneralPositionImpl w (X - 
 theorem valuationBound (f : A[X]) (y : A) : ∃ l ≤ f.natDegree, w (f.eval y) ≤ w (f.coeff l * y ^ l) := by
   obtain ⟨l, a, b⟩ := (Finset.range (f.natDegree + 1)).exists_max_image (fun l => w (f.coeff l * y ^ l)) (by simp)
   exact ⟨l, Finset.mem_range_succ_iff.1 a, eval_eq_sum_range (p := f) y ▸ w.map_sum_le b⟩
-theorem optionEquivLeftEqZero {D : ℕ} (g : ValuationCondition w w' (T S j)) (c : CutOutInWeightImpl w w' (T S (j + D.factorial)) (y ^ D.factorial)) {a b : A} (p : a ∈ T S j) (q : b ∈ T S j)
+theorem optionEquivLeftEqZero {D : ℕ} (g : ValuationCondition w w' (T S j)) (c : SameOrderOnMul w w' (T S (j + D.factorial)) (y ^ D.factorial)) {a b : A} (p : a ∈ T S j) (q : b ∈ T S j)
     (hk : k ≤ D) (hl : l ≤ D) : w (a * y ^ k) ≤ w (b * y ^ l) ↔ w' (a * y ^ k) ≤ w' (b * y ^ l) := by
   obtain ⟨c1, c2, c⟩ := c
   rw [map_pow, pow_ne_zero_iff D.factorial_ne_zero, ← zero_lt_iff] at c1 c2
@@ -139,14 +139,14 @@ theorem hl2Impl (h : 0 < k) : k + 5 + 2 ^ k ≤ E k := by
   rw [E, pow_add]; omega
 theorem derivativeEqCoeff (x : ℕ) : E x = 2 ^ (x + 2) := rfl
 attribute [irreducible] T E
-theorem ext (h : ValuationCondition w w' (T S (5 ^ k))) (c : CutOutInWeightImpl w w' (T S (5 ^ k + (2 ^ k).factorial)) (y ^ (2 ^ k).factorial)) (p : f ∈ F S k)
-    (q : g ∈ F S k) (a : GeneralPositionImpl w f y ∧ GeneralPositionImpl w' f y) (b : GeneralPositionImpl w g y ∧ GeneralPositionImpl w' g y) : w (f.eval y) ≤ w (g.eval y) ↔ w' (f.eval y) ≤ w' (g.eval y) := by
+theorem ext (h : ValuationCondition w w' (T S (5 ^ k))) (c : SameOrderOnMul w w' (T S (5 ^ k + (2 ^ k).factorial)) (y ^ (2 ^ k).factorial)) (p : f ∈ F S k)
+    (q : g ∈ F S k) (a : NoCancellation w f y ∧ NoCancellation w' f y) (b : NoCancellation w g y ∧ NoCancellation w' g y) : w (f.eval y) ≤ w (g.eval y) ↔ w' (f.eval y) ≤ w' (g.eval y) := by
   have m := fun i l (s : i ≤ f.natDegree) (t : l ≤ g.natDegree) => optionEquivLeftEqZero h c ((co p).2 i) ((co q).2 l) (s.trans (co p).1) (t.trans (co q).1)
   exact ⟨fun e => let ⟨i, s, s'⟩ := valuationBound f y; let ⟨l, t, t'⟩ := valuationBound g y; s'.trans (((m i l s t).1 ((a.1 i).trans (e.trans t'))).trans (b.2 l)),
     fun e => let ⟨i, s, s'⟩ := valuationBound f y; let ⟨l, t, t'⟩ := valuationBound g y; s'.trans (((m i l s t).2 ((a.2 i).trans (e.trans t'))).trans (b.1 l))⟩
 end
 variable {v : Valuation K Γ}
-theorem evalEqMonomial {π : A →+* K} {f : A[X]} (h : GeneralPositionImpl v (f.map π) (π y)) : GeneralPositionImpl (v.comap π) f y := fun k => by
+theorem evalEqMonomial {π : A →+* K} {f : A[X]} (h : NoCancellation v (f.map π) (π y)) : NoCancellation (v.comap π) f y := fun k => by
   simpa [eval_map, eval₂_at_apply] using h k
 theorem prodIff {s : Multiset ι} {a b : ι → Γ} (h : ∀ i ∈ s, a i ≠ 0 ∧ a i ≤ b i) : (s.map a).prod < (s.map b).prod ↔ ∃ i ∈ s, a i < b i := by
   refine ⟨fun l => by_contra fun q => l.ne (congrArg _ (Multiset.map_congr rfl fun i m => (h i m).2.eq_of_not_lt fun t => q ⟨i, m, t⟩)), ?_⟩
@@ -156,10 +156,10 @@ theorem prodIff {s : Multiset ι} {a b : ι → Γ} (h : ∀ i ∈ s, a i ≠ 0 
   exact mul_lt_mul_of_lt_of_le_of_pos_of_nonneg l (Multiset.prod_map_le_prod_map _ _ fun i m => (h.2 i m).2)
     (zero_lt_iff.2 (Multiset.prod_ne_zero fun q => let ⟨i, m, e⟩ := Multiset.mem_map.1 q; (h.2 i m).1 e)) zero_le
 variable [IsAlgClosed K]
-theorem generalPosition_15 {f : K[X]} {y : K} (h : ∀ r ∈ f.roots, v y ≤ v (y - r)) : GeneralPositionImpl v f y :=
-  (IsAlgClosed.splits f).eq_prod_roots ▸ generalPosition_13.mul (Multiset.prod_induction (GeneralPositionImpl v · y) _ (fun _ _ => .mul) generalPosition_13
+theorem generalPosition_15 {f : K[X]} {y : K} (h : ∀ r ∈ f.roots, v y ≤ v (y - r)) : NoCancellation v f y :=
+  (IsAlgClosed.splits f).eq_prod_roots ▸ generalPosition_13.mul (Multiset.prod_induction (NoCancellation v · y) _ (fun _ _ => .mul) generalPosition_13
     (Multiset.forall_mem_map_iff.2 fun r m => generalPosition_10 (h r m)))
-theorem comapEqValuation {η : K} (z : η ≠ 0) {N : ℕ} (n : N ≠ 0) (𝓕 : Finset K[X]) : ∃ y, v (y ^ N) = v η ∧ ∀ f ∈ 𝓕, GeneralPositionImpl v f y := by
+theorem comapEqValuation {η : K} (z : η ≠ 0) {N : ℕ} (n : N ≠ 0) (𝓕 : Finset K[X]) : ∃ y, v (y ^ N) = v η ∧ ∀ f ∈ 𝓕, NoCancellation v f y := by
   obtain ⟨c, rfl⟩ := IsAlgClosed.exists_pow_nat_eq η n.bot_lt
   replace z : v c ≠ 0 := by simpa [n] using z
   let R := (insert 0 (𝓕.biUnion fun f => f.roots.toFinset)).filter (v · ≤ v c)
@@ -197,7 +197,7 @@ theorem mapDomainInProof (oneLtValuation : ∃ ρ, 1 < v ρ) (L U : Finset K) (z
 
 variable (oneLtValuation : ∃ ρ, 1 < v ρ)
 include oneLtValuation
-theorem subfieldIdentity_2 {N : ℕ} (n : N ≠ 0) (U : Finset K) (𝓕 : Finset K[X]) : ∃ y, (∀ f ∈ 𝓕, GeneralPositionImpl v f y) ∧ y ≠ 0 ∧ (∀ x ∈ U, x ≠ 0 → v y < v x) ∧
+theorem subfieldIdentity_2 {N : ℕ} (n : N ≠ 0) (U : Finset K) (𝓕 : Finset K[X]) : ∃ y, (∀ f ∈ 𝓕, NoCancellation v f y) ∧ y ≠ 0 ∧ (∀ x ∈ U, x ≠ 0 → v y < v x) ∧
     ∀ a ∈ U, ∀ b ∈ U, (v (a * y ^ N) ≤ v b ↔ v a ≤ v 0 ∨ ¬ v b ≤ v 0) ∧ (v b ≤ v (a * y ^ N) ↔ v b ≤ v 0) := by
   obtain ⟨m, m0, -, h⟩ := mapDomainInProof oneLtValuation ∅ ((insert 1 (U ∪ U / U)).erase 0) (fun _ => Finset.ne_of_mem_erase) (by simp)
   obtain ⟨y, e, g⟩ := comapEqValuation (v := v) m0 one_ne_zero 𝓕
@@ -212,7 +212,7 @@ theorem subfieldIdentity_2 {N : ℕ} (n : N ≠ 0) (U : Finset K) (𝓕 : Finset
     (h (b / a) (by simp [a0, b0Impl, Finset.div_mem_div q p]))
   rw [map_div₀, lt_div_iff₀' (v.pos_iff.2 a0)] at this
   simp [b0Impl, this, this.le]
-theorem isOpenMemTarget (N : ℕ) (U : Finset K) (𝓕 : Finset K[X]) : ∃ y, (∀ f ∈ 𝓕, GeneralPositionImpl v f y) ∧ y ≠ 0 ∧ v y < 1 ∧
+theorem isOpenMemTarget (N : ℕ) (U : Finset K) (𝓕 : Finset K[X]) : ∃ y, (∀ f ∈ 𝓕, NoCancellation v f y) ∧ y ≠ 0 ∧ v y < 1 ∧
     ∀ a ∈ U, ∀ b ∈ U, v a < v b → ∀ m ≤ N + 3, v a < v b * v y ^ m := by
   obtain ⟨m, m0, h, h'⟩ := mapDomainInProof oneLtValuation ((U / U).filter (v · < 1)) {1} (by simp) (by simp)
   obtain ⟨y, e, g⟩ := comapEqValuation (v := v) m0 (N + 2).succ_ne_zero 𝓕
@@ -282,14 +282,14 @@ theorem resultantIffRoots (π : A →+* K) {P : A[X]} (z : P.map π ≠ 0) {s : 
     (hp : p = pp s (C ω) (·.1 + C ε) (·.2 + C ε)) (hq : q = atTopElim s τ (C ω) (·.1 + C ε) (·.2 + C ε)) (d : p.natDegree ≤ D ∧ q.natDegree ≤ D) :
     v (π (P.resultant p (P.map π).natDegree D)) < v (π (P.resultant q (P.map π).natDegree D)) ↔
       ∃ r ∈ (P.map π).roots, ∀ i ∈ s, τ i ↔ v (i.1.eval₂ π r) ≤ v (i.2.eval₂ π r) := by
-  obtain ⟨⟨e0, e1⟩, finsuppStrictBound, w1Impl, w2Impl⟩ := And.intro he hw
+  obtain ⟨⟨e0, e1⟩, argumentInProof_399, w1Impl, w2Impl⟩ := And.intro he hw
   have u : ∀ x ∈ valuationBound_9 π P s, v (x + π ε) = max (v x) (v (π ε)) := fun x m => (eq_or_ne x 0).elim (fun e => by simp [e])
     fun e => v.map_add_of_distinct_val (e1 x m e).ne'
   have n : ∀ x ∈ valuationBound_9 π P s, x + π ε ≠ 0 := fun x m => v.pos_iff.1 (u x m ▸ lt_max_of_lt_right (v.pos_iff.2 e0))
   have c : ∀ r ∈ (P.map π).roots, ∀ i ∈ s, i.1.eval₂ π r ∈ valuationBound_9 π P s ∧ i.2.eval₂ π r ∈ valuationBound_9 π P s := fun r m i t =>
     ⟨Finset.mem_image₂_of_mem (Finset.mem_union_left _ (Finset.mem_image_of_mem _ t)) (Multiset.mem_toFinset.2 m),
       Finset.mem_image₂_of_mem (Finset.mem_union_right _ (Finset.mem_image_of_mem _ t)) (Multiset.mem_toFinset.2 m)⟩
-  have k := fun r m => centerInvariant τ finsuppStrictBound w1Impl fun i t => ⟨n _ (c r m i t).1, n _ (c r m i t).2, fun l => w2Impl _ (Finset.add_mem_add (c r m i t).2
+  have k := fun r m => centerInvariant τ argumentInProof_399 w1Impl fun i t => ⟨n _ (c r m i t).1, n _ (c r m i t).2, fun l => w2Impl _ (Finset.add_mem_add (c r m i t).2
     (Finset.mem_singleton_self _)) _ (Finset.add_mem_add (c r m i t).1 (Finset.mem_singleton_self _)) l⟩
   have e : ∀ r, (p.map π).eval r = pp s (π ω) (·.1.eval₂ π r + π ε) (·.2.eval₂ π r + π ε) ∧
       (q.map π).eval r = atTopElim s τ (π ω) (·.1.eval₂ π r + π ε) (·.2.eval₂ π r + π ε) := fun r => by
@@ -308,8 +308,8 @@ variable {K' : Type} [Field K'] [IsAlgClosed K'] {v' : Valuation K' Γ'} {S : Fi
 variable (v v') in
 abbrev TwoFamGenSymData (S : Finset (K × K')) (d : ℕ) : Prop := ValuationCondition (v.comap (.fst K K')) (v'.comap (.snd K K')) (T S d)
 omit [IsAlgClosed K] [IsAlgClosed K'] in
-theorem countableLeIntermediateField (h : TwoFamGenSymData v v' S (E (E (E d)))) {y : K × K'} (c : CutOutInWeightImpl (v.comap (.fst K K')) (v'.comap (.snd K K')) (T S (5 ^ d + (2 ^ d).factorial))
-    (y ^ (2 ^ d).factorial)) (a : ∀ f ∈ (F S d).image (map (.fst K K')), GeneralPositionImpl v f y.1) (b : ∀ f ∈ (F S d).image (map (.snd K K')), GeneralPositionImpl v' f y.2) :
+theorem countableLeIntermediateField (h : TwoFamGenSymData v v' S (E (E (E d)))) {y : K × K'} (c : SameOrderOnMul (v.comap (.fst K K')) (v'.comap (.snd K K')) (T S (5 ^ d + (2 ^ d).factorial))
+    (y ^ (2 ^ d).factorial)) (a : ∀ f ∈ (F S d).image (map (.fst K K')), NoCancellation v f y.1) (b : ∀ f ∈ (F S d).image (map (.snd K K')), NoCancellation v' f y.2) :
     TwoFamGenSymData v v' (insert y S) d := fun x p' z q' => by
   obtain ⟨f, p, rfl⟩ := ev p'
   obtain ⟨g, q, rfl⟩ := ev q'
@@ -412,7 +412,7 @@ theorem coeffEqSign (h : TwoFamGenSymData v v' S (E3 (E3 (E3 (E (E3 (d + 1))))))
       simp [e _ p.1.1, e _ p.1.2]) (v.ne_zero_iff.2 (pow_ne_zero N y0Impl))
   obtain ⟨y', b1Impl, b2Impl⟩ := comapEqValuation (v := v') n (hN ▸ Nat.factorial_ne_zero _ : N ≠ 0) ((F U (d + 1)).image (map (.snd K K')))
   have t : ∀ x ∈ T (insert (y + z, y' + z') S) d, ∃ f ∈ F U (d + 1), f.eval (y, y') = x ∧
-      GeneralPositionImpl (v.comap (.fst K K')) f (y, y') ∧ GeneralPositionImpl (v'.comap (.snd K K')) f (y, y') := fun x p' => by
+      NoCancellation (v.comap (.fst K K')) f (y, y') ∧ NoCancellation (v'.comap (.snd K K')) f (y, y') := fun x p' => by
     obtain ⟨f, p, rfl⟩ := ev p'
     have : f.comp (X + C (z, z')) ∈ F U (d + 1) := add_comm 1 d ▸ push (compRingHom _) (Finset.forall_mem_insert _ _ _ |>.2
       ⟨by simpa using add xMembership_2 (subalgebraMatrixGt (by simp [← hU])), Finset.forall_mem_image.2 fun x m => by simpa using subalgebraMatrixGt (by simp [← hU, m])⟩) p

@@ -27,35 +27,35 @@ theorem arithmeticActionIdentity_65 {W : Type u} [AddCommGroup W] [Module R W] {
   classical
   simp [arithmeticActionEqSum, supportLeCard, Matrix.one_apply, Fintype.sum_prod_type, ite_smul]
 
-section FamElimInrDepNilData
+section RenamedBlock
 variable {M N : SubmoduleSystem.{u} R}
 def detEqFromCols (Y : J → M.Sub ι) : M.Sub (ι × Unit × J) :=
   (Sub.pi Y).comap (selImpl R fun p : ι × J => (p.1, (), p.2))
 
 theorem iffIffSubSub {Y : J → M.Sub ι} {x} :
     x ∈ (detEqFromCols Y).1 ↔ ∀ j, (fun i => x (i, (), j)) ∈ (Y j).1 :=
-  Sub.comapSubmoduleIff_2.trans Sub.submoduleSystemIff
+  Sub.comapIff_2.trans Sub.submoduleSystemIff
 
 private theorem subIdentity_151 (Y : J → M.Sub ι) :
     detEqFromCols Y = (Sub.pi Y).map (selImpl R fun q : ι × Unit × J => (q.1, q.2.2)) := by
   classical
-  exact (Sub.comapSubmoduleIdentity ((selIdentity _ _).trans oneIdentity_6) ((selIdentity _ _).trans oneIdentity_6) _).symm
+  exact (Sub.comapIdentity ((selIdentity _ _).trans oneIdentity_6) ((selIdentity _ _).trans oneIdentity_6) _).symm
 
 theorem monotoneSubLe {Y Z : J → M.Sub ι} (h : ∀ j, Y j ≤ Z j) : detEqFromCols Y ≤ detEqFromCols Z :=
   Sub.monotoneSetoid _ (Sub.subBound_5 h)
 
 theorem subGt_2 (Y Z : J → M.Sub ι) : detEqFromCols (fun j => Y j ⊓ Z j) = detEqFromCols Y ⊓ detEqFromCols Z := by
-  simp only [detEqFromCols, Sub.subIdentity_8, Sub.comapSubmoduleIdentity_3]
+  simp only [detEqFromCols, Sub.subIdentity_8, Sub.comapIdentity_3]
 
 theorem leAntisymmSupLeGt (Y Z : J → M.Sub ι) : detEqFromCols (fun j => Y j ⊔ Z j) = detEqFromCols Y ⊔ detEqFromCols Z := by
-  simp only [subIdentity_151, Sub.subIdentity_10, Sub.subDirectSumSubmodules]
+  simp only [subIdentity_151, Sub.subIdentity_10, Sub.map_sup]
 
 theorem subIdentity_29 (U : J → M.Sub Unit) : (Sub.pi U).mvPolynomialIffEval ι = detEqFromCols fun j => (U j).pow ι := by
   ext x
   simp only [Sub.subIff_7, Sub.submoduleSystemIff, iffIffSubSub, Sub.aevalMemSubmodule_3]
   exact forall_comm
 
-theorem comapSubmoduleIdentity_29 (t : Matrix κ ι R) (Y : J → M.Sub κ) : detEqFromCols (fun j => (Y j).comap t) =
+theorem comapIdentity_29 (t : Matrix κ ι R) (Y : J → M.Sub κ) : detEqFromCols (fun j => (Y j).comap t) =
     (detEqFromCols Y).comap (supportLeCard (Unit × J) t) := by
   ext x
   simp only [iffIffSubSub, Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_65]
@@ -78,19 +78,19 @@ theorem appIdentity_21 (φ : M.Hom N) (Y : J → M.Sub ι) :
 def transitionMapImpl (X : M.Sub (ι × Unit)) : M.Sub ι := X.comap (selImpl R Prod.fst)
 
 theorem transitionMapIff {X : M.Sub (ι × Unit)} {x} :
-    x ∈ (transitionMapImpl X).1 ↔ (fun p : ι × Unit => x p.1) ∈ X.1 := Sub.comapSubmoduleIff_2
+    x ∈ (transitionMapImpl X).1 ↔ (fun p : ι × Unit => x p.1) ∈ X.1 := Sub.comapIff_2
 
 private theorem transitionMapEqSel (X : M.Sub (ι × Unit)) :
     transitionMapImpl X = X.map (selImpl R fun i : ι => (i, ())) := by
   classical
-  exact (Sub.comapSubmoduleIdentity ((selIdentity _ _).trans oneIdentity_6) ((selIdentity _ _).trans oneIdentity_6) _).symm
+  exact (Sub.comapIdentity ((selIdentity _ _).trans oneIdentity_6) ((selIdentity _ _).trans oneIdentity_6) _).symm
 
 theorem transitionMapBound {X Y : M.Sub (ι × Unit)} (h : X ≤ Y) : transitionMapImpl X ≤ transitionMapImpl Y := Sub.monotoneSetoid _ h
 
-theorem transitionMapIdentity_2 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊓ Y) = transitionMapImpl X ⊓ transitionMapImpl Y := Sub.comapSubmoduleIdentity_3 _ _ _
+theorem transitionMapIdentity_2 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊓ Y) = transitionMapImpl X ⊓ transitionMapImpl Y := Sub.comapIdentity_3 _ _ _
 
 theorem transitionMapIdentity_3 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊔ Y) = transitionMapImpl X ⊔ transitionMapImpl Y := by
-  simp only [transitionMapEqSel, Sub.subDirectSumSubmodules]
+  simp only [transitionMapEqSel, Sub.map_sup]
 
 theorem transitionMapIdentity_5 (U : M.Sub Unit) : transitionMapImpl (U.mvPolynomialIffEval ι) = U.pow ι := by
   ext x
@@ -98,7 +98,7 @@ theorem transitionMapIdentity_5 (U : M.Sub Unit) : transitionMapImpl (U.mvPolyno
 
 theorem transitionMapEqS (S : M.Sub ι) : transitionMapImpl (S.comap (selImpl R fun i => (i, ()))) = S := by
   ext
-  exact transitionMapIff.trans Sub.comapSubmoduleIff_2
+  exact transitionMapIff.trans Sub.comapIff_2
 
 private theorem arithmeticActionIdentity_183 {W : Type u} [AddCommGroup W] [Module R W] (t : Matrix κ ι R)
     (x : ι → W) : arithmeticAction W (supportLeCard Unit t) (fun p : ι × Unit => x p.1) = fun p => arithmeticAction W t x p.1 :=
@@ -118,17 +118,17 @@ theorem transitionMapIdentity (t : Matrix κ ι R) (X : M.Sub (ι × Unit)) :
       funext fun k => (arithmeticActionIdentity_65 t x k ()).symm.trans (congrFun hxy (k, ()))⟩
   · rintro ⟨z, hz, rfl⟩
     exact ⟨_, hz, arithmeticActionIdentity_183 t z⟩
-end FamElimInrDepNilData
+end RenamedBlock
 
 section absSubNonpos
 open FiniteMassSubmoduleSystem
 variable {M : FiniteMassSubmoduleSystem.{u} R}
 
 theorem equivRefl_6 (Y : J → M.Sub ι) : rank (M := M) (detEqFromCols Y) = ∑ j, rank (Y j) :=
-  (comapSubmoduleSel (M := M) ((Equiv.refl ι).prodCongr (Equiv.punitProd J)).symm _).trans (submoduleSystemEqSum Y)
+  (comapSel (M := M) ((Equiv.refl ι).prodCongr (Equiv.punitProd J)).symm _).trans (submoduleSystemEqSum Y)
 
 theorem tendstoBound_4 (X : M.Sub (ι × Unit)) : rank (M := M) (transitionMapImpl X) = rank X :=
-  comapSubmoduleSel (M := M) (Equiv.prodPUnit ι) X
+  comapSel (M := M) (Equiv.prodPUnit ι) X
 
 variable {A B : M.Sub κ} {hBA : B ≤ A} {h : M.rel A B ≠ ∞}
 theorem liftBound_5 (S : (M.toCompleteMeasuredSubmoduleSystem.sNeMass A B hBA h).Sub ι) : B.mvPolynomialIffEval ι ≤ CompleteMeasuredSubmoduleSystem.lift S :=

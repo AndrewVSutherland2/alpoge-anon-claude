@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.AlgebraicCoordinates.T
 open Matrix PureShimura.IsAlgebraicSubringCondition_2.Q PureShimura.AlgebraicCoordinates.K
 open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition matrixInProof_7 MvPolynomialAnalyticOnNhdCondition LamDetCondition EtaleCoordinates)
-open InvariantKernel (CutOutInWeightImpl)
+open InvariantKernel (FixingInvolutionPair)
 open InvariantKernel.J (arithmeticActionIff)
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} {t₀ : Fin 2 → FlipCondition D₀.n ℚ} {n w₀ C₀ : ℕ} {S : EvenAevalIdentityValuationData}
 
@@ -23,7 +23,7 @@ theorem logBound_7 {N q a b ν L e : ℕ} (inlInr_2 : 0 < N) (q0 : 0 < q) (a0 : 
   exact pow_le_pow_left₀ (by positivity) (mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg _) k1Impl 2) (k b) b.cast_nonneg
     (by positivity)) e
 
-theorem mvPolynomialIff (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (colIdentity : ElimMvPolynomialCondition) (aevalMemSubmodule : MvPolynomialAnalyticOnNhdCondition S) (hk : LamDetCondition) (avImpl : FixedLocusForms.IsNoetherianRingSubmoduleCondition) (mulIdentity_9 : FixedLocusForms.EvalInlCondition) (cut : CutOutInWeightImpl D₀ y₀ t₀) (submoduleInProof_2 : MvPolynomialTotalDegreeCondition_18 t₀ n w₀)
+theorem mvPolynomialIff (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (colIdentity : ElimMvPolynomialCondition) (aevalMemSubmodule : MvPolynomialAnalyticOnNhdCondition S) (hk : LamDetCondition) (avImpl : FixedLocusForms.IsNoetherianRingSubmoduleCondition) (mulIdentity_9 : FixedLocusForms.EvalInlCondition) (cut : FixingInvolutionPair D₀ y₀ t₀) (submoduleInProof_2 : MvPolynomialTotalDegreeCondition_18 t₀ n w₀)
     (valuationLtOne : ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C₀) : ∃ C, C₀ ≤ C ∧ ∀ s, subalgebraInProof_3 C s → ∀ D ι t M w r (z : _ → Fin r → ℂ) D' ι' t' M' w' r' (z' : _ → Fin r' → ℂ)
       (E : Dt) p q, AdImpl t₀ n D ι (s 0) t M → TwoFamGenSymData w₀ S C₀ D t M (s 0) w z → AdImpl t₀ n D' ι' (s 0) t' M' →
       TwoFamGenSymData w₀ S C₀ D' t' M' (s 0) w' z' → 0 < D.n / D'.n → IsStarProjectionCondition E → E.n = D.n → PrimeMatrixCondition D' E p 1 (s 1) →
@@ -75,7 +75,7 @@ theorem mvPolynomialIff (addBound_2 : MonodromyFramework.BasisDifferentiableCond
   simp only [eeImpl] at isHomogeneousIdentity it
   generalize D.n / D'.n = e at e0 le isHomogeneousIdentity it ⊢
   obtain ⟨-, -, -, hCardPos, hCardPos_2⟩ := cardInProof_2.pos
-  obtain ⟨-, -, -, finsuppStrictBound, hPosInProof_3⟩ := eD.pos
+  obtain ⟨-, -, -, argumentInProof_399, hPosInProof_3⟩ := eD.pos
   obtain ⟨-, -, -, hNormIdentity_3, hPosInProof_2⟩ := hLeRfl_6.pos
   have m1 := Q.m 5 6 (a := M') (b := 3 * q') (by omega) (by omega)
   have prodEqMul := Q.m 2 3 (a := e) (b := heightOneSpectrum_37) (by omega) (by omega)
@@ -116,8 +116,8 @@ theorem mvPolynomialIff (addBound_2 : MonodromyFramework.BasisDifferentiableCond
   have lb : ((s 2 : ℝ) + s 18 + Real.log ((q * N * matrixInProof_10 : ℕ) * ν) + 2) ^ c₁ ≤ s' 3 := by
     have k1Impl := Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le primeWittVector)
     have k2Impl := Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le vIdentity_4)
-    generalize (isKillingDistinct D.L ℤ).det.natAbs = a at placeMax_2 k1Impl
-    generalize (isKillingDistinct E.L ℤ).det.natAbs = b at placeMax_2 k2Impl
+    generalize (killingMatrix D.L ℤ).det.natAbs = a at placeMax_2 k1Impl
+    generalize (killingMatrix E.L ℤ).det.natAbs = b at placeMax_2 k2Impl
     have b1Impl := Q.m 1 2 (a := a) (b := b) (by omega) (by omega)
     have b2Impl := Q.m 2 3 (a := a * b) (b := M * 3) (by omega) (by omega)
     have b3Impl := Q.p 0 1 (a := D.n) (c := 2) (by omega)
@@ -151,9 +151,9 @@ theorem mvPolynomialIff (addBound_2 : MonodromyFramework.BasisDifferentiableCond
   rw [show heightOneSpectrum_37 * (e * w) = w * (e * heightOneSpectrum_37) by ring]
   exact ⟨_, (submoduleInProof_44 D').mul_mem ((submoduleInProof_44 D').smul_mem ((submoduleInProof_44 D').pow_mem hj w) ρ') (bijPullIffGt L.lieInProof_3 L.lieInProof_6 c' subalgebraMatrixOfReal
     (L.matrixIdentity_14 ⟨bp'.2.2.1, bp'.2.2.2.1⟩) bp'.2.2.2.1 hj'),
-    leRflMulPow (mulCommLeOfEq (leRflMulPow SpanBoundArithmeticActionCondition lb) (leRflMulPow T2Impl expLeNorm) z2Impl z1Impl hCardPos finsuppStrictBound hNormIdentity_3 (mul_pos e0 hCardPos)) linearIndependentInProof_56⟩
+    leRflMulPow (mulCommLeOfEq (leRflMulPow SpanBoundArithmeticActionCondition lb) (leRflMulPow T2Impl expLeNorm) z2Impl z1Impl hCardPos argumentInProof_399 hNormIdentity_3 (mul_pos e0 hCardPos)) linearIndependentInProof_56⟩
 
-theorem comapEqValuation (cut : CutOutInWeightImpl D₀ y₀ t₀) (valuationLtOne : ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C₀) (D : Dt) (M : ℕ) : ∃ (r : ℕ) (z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ), ∀ ι X, IsStarProjectionCondition D →
+theorem comapEqValuation (cut : FixingInvolutionPair D₀ y₀ t₀) (valuationLtOne : ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C₀) (D : Dt) (M : ℕ) : ∃ (r : ℕ) (z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ), ∀ ι X, IsStarProjectionCondition D →
     D.n ≤ n → PrimeMatrixCondition D₀ D ι X X → 0 < M → 3 ∣ M → M ≤ X → ∃ ι₀ t w, AdImpl t₀ n D ι₀ (X + n) t M ∧ TwoFamGenSymData w₀ S C₀ D t M (X + n) w z := by
   classical
   have ad : ∀ ι X, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι X X → 0 < M → 3 ∣ M → M ≤ X → ∃ ι t, AdImpl t₀ n D ι (X + n) t M :=
@@ -169,12 +169,12 @@ theorem comapEqValuation (cut : CutOutInWeightImpl D₀ y₀ t₀) (valuationLtO
 theorem top (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : HImageDisjointAckConditionCondition := by
   rintro S colIdentity em starIdentity_2 zp logDetEqMax aevalMemSubmodule la ch hk re fa avImpl mulIdentity_9 D₀ ⟨y₀, t₀, cr⟩ n
   classical
-  have cut : CutOutInWeightImpl D₀ y₀ t₀ := let ⟨_, _, _, _, _, _, h⟩ := cr; h.cut
-  obtain ⟨w₀, finsuppStrictBound, zp⟩ := valuePos_153 zp cr n
+  have cut : FixingInvolutionPair D₀ y₀ t₀ := let ⟨_, _, _, _, _, _, h⟩ := cr; h.cut
+  obtain ⟨w₀, argumentInProof_399, zp⟩ := valuePos_153 zp cr n
   have starIdentity_2 := matrixCondition_49 (n := n) colIdentity starIdentity_2 cut
-  have em := matrixInj_2 em cut finsuppStrictBound zp
+  have em := matrixInj_2 em cut argumentInProof_399 zp
   have submoduleInProof_2 := submoduleEqZero_3 colIdentity re zp em (matrixInProof_576 colIdentity zp starIdentity_2)
-  obtain ⟨C₀, valuationLtOne⟩ := intermediateFieldIff colIdentity logDetEqMax cut.existsMvPolynomialIdeal.2.1 zp starIdentity_2 em submoduleInProof_2 (valuationRelativeInequalityAt colIdentity la (matrixInProof_576 colIdentity zp starIdentity_2))
+  obtain ⟨C₀, valuationLtOne⟩ := intermediateFieldIff colIdentity logDetEqMax cut.existsMvPolynomialIdeal.2.1 zp starIdentity_2 em submoduleInProof_2 (exists_bounded_derivative_values colIdentity la (matrixInProof_576 colIdentity zp starIdentity_2))
   obtain ⟨C₁, hInjectiveDistinct, mvPolynomialIff⟩ := mvPolynomialIff addBound_2 colIdentity aevalMemSubmodule hk avImpl mulIdentity_9 cut submoduleInProof_2 valuationLtOne
   obtain ⟨c₁, ch⟩ := ch n
   obtain ⟨c₂, fa⟩ := fa n

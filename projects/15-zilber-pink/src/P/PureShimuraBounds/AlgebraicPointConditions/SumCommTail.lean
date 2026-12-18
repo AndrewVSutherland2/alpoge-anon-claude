@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.CenterInvariant
-import P.MixedShimuraVarieties.DatumProducts.ProveClosedDistanceConstraints
+import P.MixedShimuraVarieties.DatumProducts.InvariantClosedIffProductFormClosed
 import P.PureShimuraBounds.AlgebraicPointConditions.HImageDisjoint
 
 set_option autoImplicit false

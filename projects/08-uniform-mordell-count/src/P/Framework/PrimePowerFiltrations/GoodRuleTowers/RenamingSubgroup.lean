@@ -62,7 +62,7 @@ theorem unfoldExactsEq (P) {S : Subgroup mixedRenamingGroup} {N : ℕ} (θ : Fin
 
 private theorem powBoundInProof_183 {l R N : ℝ} {c : ℕ} (hl : 3 ≤ l) (h0 : 0 ≤ R) (hR : R ≤ l ^ c)
     (hN : l ^ (5 * c + 1) ≤ N) : 3 * (R ^ 2 / N) / l⁻¹ ^ c ≤ (l⁻¹ ^ c) ^ 2 := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have inlInr : 0 < N := lt_of_lt_of_le (by positivity) hN
   calc 3 * (R ^ 2 / N) / l⁻¹ ^ c ≤ l * ((l ^ c) ^ 2 / l ^ (5 * c + 1)) / l⁻¹ ^ c := by gcongr
     _ = (l⁻¹ ^ c) ^ 2 := by

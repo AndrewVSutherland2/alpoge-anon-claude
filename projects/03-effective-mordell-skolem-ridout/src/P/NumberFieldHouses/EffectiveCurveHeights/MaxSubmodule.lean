@@ -7,15 +7,15 @@ open ArithmeticProofFramework
 
 theorem modelPowBound_3 (model : HasBinaryGaussianModel) (varArithmetic : VarRepInlConditionLiouvilleData) (st : BirationalData) {T : FinDecDepRulesData} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} {m Q' : ℕ}
     {J t : ℝ} (hyp : AtomRulesTheory.OrderReductionHypotheses T s m) (tol : (100 * m ^ 3) ^ 12 ≤ Q') (elimInProof_170 : ((100 * m ^ 3 : ℕ) : ℝ) ^ 200 ≤ t)
-    (hT : 10 ^ 6 * ((maxInProof_2 2000 T.n : ℝ) + 1) ^ 3 ≤ t) (hK : t ^ maxSubmodule 2000 T.n ≤ J) (differentiableOnEqExp : Real.log J ≤ t) :
+    (hT : 10 ^ 6 * ((maxInProof_2 2000 T.n : ℝ) + 1) ^ 3 ≤ t) (hK : t ^ maxSubmodule 2000 T.n ≤ J) (argumentInProof_397 : Real.log J ≤ t) :
     AtomRulesTheory.ArithmeticPrimeCondition T s m Q' J := by
   obtain ⟨finsuppAntidiagIffDegree⟩ := model
   obtain ⟨A⟩ := nonempty_arithmeticGaussianGeometry_of_binaryModel finsuppAntidiagIffDegree
   obtain ⟨d⟩ := nonempty_arakelovDegree A
   obtain ⟨-, n0, hQ, hMulLeQ⟩ := powBoundInProof_74 hyp
   have c : (2000 : ℝ) ≤ (2000 : ℕ) := by norm_num
-  obtain ⟨s₁, s₂⟩ := st.liouvilleInProof_18 varArithmetic T.n _ _ _ _ J t (LeFloorIffPrimesTheory.cRkRange c hT hK differentiableOnEqExp).1 hQ hMulLeQ elimInProof_170
-  obtain ⟨S, num, factorialBound, sizes, -⟩ := LeFloorIffPrimesTheory.containsSpecialLinearIdentity d (DoubleFactorialPiLeFourTheory.degLog_2 d) c hT hK differentiableOnEqExp _ s₁ s₂
+  obtain ⟨s₁, s₂⟩ := st.liouvilleInProof_18 varArithmetic T.n _ _ _ _ J t (LeFloorIffPrimesTheory.cRkRange c hT hK argumentInProof_397).1 hQ hMulLeQ elimInProof_170
+  obtain ⟨S, num, factorialBound, sizes, -⟩ := LeFloorIffPrimesTheory.containsSpecialLinearIdentity d (DoubleFactorialPiLeFourTheory.degLog_2 d) c hT hK argumentInProof_397 _ s₁ s₂
   exact varArithmetic_2 varArithmetic st ⟨num, factorialBound, hQ, n0, hMulLeQ, elimInProof_170, sizes⟩ hyp tol
 
 def maxSubmodule_2 (n m : ℕ) : ℕ := (100 * m ^ 3) ^ (200 * maxSubmodule 2000 n ^ 2)

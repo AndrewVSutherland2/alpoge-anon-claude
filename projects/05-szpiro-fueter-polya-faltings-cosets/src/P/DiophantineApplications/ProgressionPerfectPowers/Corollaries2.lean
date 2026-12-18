@@ -42,7 +42,7 @@ private lemma valuePos_149 {n : ℕ} (d k : ℕ) (hn : 0 < n) : 0 < progressionP
   Finset.prod_pos fun _ _ => lt_of_lt_of_le hn (Nat.le_add_right _ _)
 
 theorem nLePow_12 {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparableCondition_6 K) {n d k y l : ℕ}
-    (h : IsPerfectPowerProgression n d k y l) (existsDenCast : 5 ≤ k ∨ (k = 4 ∧ 3 ≤ l)) :
+    (h : IsPerfectPowerProgression n d k y l) (argumentInProof_398 : 5 ≤ k ∨ (k = 4 ∧ 3 ≤ l)) :
     n ≤ corollariesInProof_323 k (K k (k ^ k) 3) ∧ d ≤ corollariesInProof_323 k (K k (k ^ k) 3) := by
   set c : ℕ := K k (k ^ k) 3 with hCEqAdd
   obtain ⟨hn, hd, hnd, hl, hy⟩ := h
@@ -51,20 +51,20 @@ theorem nLePow_12 {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparableCo
   have hMultiplicityEqBy : (1 : ℝ) ≤ m := by exact_mod_cast hm1
   have hmpos : (0 : ℝ) < m := by linarith
   have logInProof_159 : (2 : ℝ) ≤ l := by exact_mod_cast hl
-  have hAlgebraMapNeZero : l ≠ 0 := by omega
+  have argumentInProof_405 : l ≠ 0 := by omega
   have hk1Impl : (1 : ℝ) ≤ k := by
     have : 1 ≤ k := by omega
     exact_mod_cast this
   have hlowImpl := maxLeCard_2 hK k 3 (s := Finset.range k) subset_rfl hn hnd
   rw [Finset.card_range] at hlowImpl
   have hprodImpl : (∏ t ∈ Finset.range k, (n + t * d)) = y ^ l := hy
-  rw [hprodImpl, naturalRadicalIdentity_3 y hAlgebraMapNeZero, ← Nat.cast_max, ← hm, ← hCEqAdd] at hlowImpl
+  rw [hprodImpl, naturalRadicalIdentity_3 y argumentInProof_405, ← Nat.cast_max, ← hm, ← hCEqAdd] at hlowImpl
   have ltTransPolynomialIdentityLt : (1 : ℝ) / ((3 : ℕ) + 1) = 1 / 4 := by norm_num
   rw [ltTransPolynomialIdentityLt] at hlowImpl
   have hypos : 0 < y := by
     rcases Nat.eq_zero_or_pos y with h0 | h0
     · have := valuePos_149 d k hn
-      rw [hy, h0, zero_pow hAlgebraMapNeZero] at this
+      rw [hy, h0, zero_pow argumentInProof_405] at this
       exact absurd this (lt_irrefl 0)
     · exact h0
   have hyR : (naturalRadical y : ℝ) ≤ y := by exact_mod_cast naturalRadicalLeY hypos
@@ -73,14 +73,14 @@ theorem nLePow_12 {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparableCo
   have hPowIdentity_345 : (y : ℝ) ^ l ≤ ((k : ℝ) * m) ^ k := by exact_mod_cast hPowEqMaxBound
   have hMaxBound_3 : (y : ℝ) ≤ ((k : ℝ) * m) ^ ((k : ℝ) / l) := by
     calc (y : ℝ) = ((y : ℝ) ^ l) ^ ((l : ℝ)⁻¹) :=
-          (Real.pow_rpow_inv_natCast (Nat.cast_nonneg y) hAlgebraMapNeZero).symm
+          (Real.pow_rpow_inv_natCast (Nat.cast_nonneg y) argumentInProof_405).symm
       _ ≤ (((k : ℝ) * m) ^ k) ^ ((l : ℝ)⁻¹) :=
           Real.rpow_le_rpow (by positivity) hPowIdentity_345 (by positivity)
       _ = ((k : ℝ) * m) ^ ((k : ℝ) / l) := by
           rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity), div_eq_mul_inv]
   have hDivLeSelfIdentity_5 : (k : ℝ) / l ≤ k := div_le_self (Nat.cast_nonneg k) (by linarith)
   have hexpImpl : (1 : ℝ) / 4 ≤ (k : ℝ) - 2 - 1 / 4 - k / l := by
-    rcases existsDenCast with h5 | ⟨h4, h3⟩
+    rcases argumentInProof_398 with h5 | ⟨h4, h3⟩
     · have hFiniteIic : (5 : ℝ) ≤ k := by exact_mod_cast h5
       have : (k : ℝ) / l ≤ k / 2 :=     div_le_div_of_nonneg_left (Nat.cast_nonneg k) (by norm_num) logInProof_159
       linarith

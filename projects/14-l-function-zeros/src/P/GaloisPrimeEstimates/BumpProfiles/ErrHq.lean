@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.BumpProfiles.ErrHq2
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 namespace MvPolynomialReflMoveIntegerCases
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
@@ -25,4 +25,4 @@ theorem errHq {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S 
   linarith
 
 end MvPolynomialReflMoveIntegerCases
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

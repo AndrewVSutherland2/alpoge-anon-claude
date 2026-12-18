@@ -1,7 +1,7 @@
 module
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Shift
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 @[expose] public section
 
@@ -27,7 +27,7 @@ theorem addEqEvalDistinct_2 (h₀ : E.subalgebraMvPolynomial (0, 1)) (e : ℕ) :
   have hbot := BinaryForms.submoduleSystemSub_2 (M := A.M) (p := ((0 : ℚ), (1 : ℚ))) (by simp) e
   simp only [neg_zero] at hbot
   simp only [restrictedKernel, rationalImage, matrixIdentity_116, Int.cast_zero, hbot, matrixIdentity_388]
-  rw [← BinaryForms.Data.comapSubmoduleIdentity_5 (D := E.toData) hoff e, SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+  rw [← BinaryForms.Data.comapIdentity_5 (D := E.toData) hoff e, SubmoduleSystem.Sub.comapEqSub, inf_comm]
 
 theorem degBoundInProof_5 {e : ℕ} {S : A.M.Sub (Fin e)} (hS : A.IsStepGenerated S) :
     d.deg (rationalImage (renameLeAdd e) S) ≤ d.deg S + 2 * lamBinEntropy (2 * e + 1) := by
@@ -78,10 +78,10 @@ theorem logBound_9 {R H : ℕ} (hR : 1 ≤ R) (hH : 1 ≤ H) :
     have h := one_le_mul_of_one_le_of_one_le expInProof_149 hR1
     nlinarith [le_mul_of_one_le_left (by positivity : (0 : ℝ) ≤ R) expInProof_149,
       mul_le_mul h h zero_le_one (by positivity)]
-  have differentiableOnEqExp := Real.log_le_log (by positivity) toIntegerInProof
-  simp only [lamBinEntropy, Real.log_pow] at differentiableOnEqExp ⊢
-  push_cast at differentiableOnEqExp ⊢
-  nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity : (0 : ℝ) ≤ 32 * R ^ 2)]
+  have argumentInProof_397 := Real.log_le_log (by positivity) toIntegerInProof
+  simp only [lamBinEntropy, Real.log_pow] at argumentInProof_397 ⊢
+  push_cast at argumentInProof_397 ⊢
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity : (0 : ℝ) ≤ 32 * R ^ 2)]
 
 def rangeInProof_2 (ℓ : Nat.Primes) : ℝ := ∑ e ∈ Finset.range (2 * E.sumR), A.localImageDefect ℓ (ev 0 (e + 1)) (E.sections (e + 1))
 

@@ -225,8 +225,8 @@ theorem valuationBound_6 (p : Set (ι → k) → Prop) (hp : ∀ Z W, W ⊆ Z �
     obtain ⟨B1Impl, h1⟩ := ih (δ + c * 2)
     obtain ⟨e, he⟩ := evalDistinct (k := k) (ι := ι) (σ := ι ⊕ ι) (κ := ι) logHeightBound (δ + c * 2 + 1)
     obtain ⟨B2Impl, h2⟩ := H e
-    obtain ⟨constantZeroImpl, h0⟩ := H δ
-    refine ⟨constantZeroImpl + B1Impl + B2Impl + e + 1 + B1Impl, fun Z R hZImpl completionInProof_5 tendstoGtAtTop hc hR => ?_⟩
+    obtain ⟨argumentInProof_141, h0⟩ := H δ
+    refine ⟨argumentInProof_141 + B1Impl + B2Impl + e + 1 + B1Impl, fun Z R hZImpl completionInProof_5 tendstoGtAtTop hc hR => ?_⟩
     have sub : ∀ S, S ≠ 0 → S.totalDegree < c → TwoFamGenSymData B1Impl {x ∈ Z | psImpl u x S = 0} := fun S s0 hS => h1 _ S
       (fun x hx => ⟨hZImpl x fun A a b => hx A (by omega) fun y hy => b y hy.1, valueEqZero_770 u (fun y hy => hy.2) fun A a => hx A (by omega)⟩)
       (hp _ _ (fun _ => And.left) completionInProof_5) s0 hS fun _ => And.right
@@ -244,7 +244,7 @@ theorem valuationBound_6 (p : Set (ι → k) → Prop) (hp : ∀ Z W, W ⊆ Z �
         simp only [ev, evalEqMonomial, eval_X, Sum.elim_inl, Sum.elim_inr, exists_and_right, ← and_assoc, exists_eq_right', Ne, ← not_forall, ← evalIff_40] at this
         exact fun x hx => this x fun A a b => hx A a fun y hy => hy A b
       have le : AevalMatrixCondition {x ∈ Z | psImpl u x (pderiv none R) ≠ 0} ⊆ Z := fun x hx => hZImpl x fun A _ b => hx A fun y hy => b y hy.1
-      have g : TwoFamGenSymData (constantZeroImpl + B1Impl + B2Impl + e + 1) (AevalMatrixCondition {x ∈ Z | psImpl u x (pderiv none R) ≠ 0}) := by
+      have g : TwoFamGenSymData (argumentInProof_141 + B1Impl + B2Impl + e + 1) (AevalMatrixCondition {x ∈ Z | psImpl u x (pderiv none R) ≠ 0}) := by
         by_cases d : MvPolynomialInlCarrier u {x ∈ Z | psImpl u x (pderiv none R) ≠ 0}
         · exact (h2 _ addBound_2 (hp _ _ le completionInProof_5) (d.imp fun q hq => ⟨hq.1, fun x hx => valueEqZero_770 u hq.2 fun A _ => hx A⟩)).mono (by omega)
         · obtain ⟨⟨x, hx⟩, i2Impl⟩ := vanishingIdealEqIdeal u ir.prime (fun x hx => ⟨hR x hx.1, hx.2⟩) d
@@ -259,7 +259,7 @@ theorem valuationBound_6 (p : Set (ι → k) → Prop) (hp : ∀ Z W, W ⊆ Z �
       have d1 := aIdentity a0 ha
       have d2 := aIdentity b0Impl hb
       rw [totalDegree_mul_of_isDomain a0 b0Impl] at hc
-      convert ((sub a a0 (by omega)).mvPolynomialNeAeval_2 (sub b b0Impl (by omega))).mono (show _ ≤ constantZeroImpl + B1Impl + B2Impl + e + 1 + B1Impl by omega) using 1
+      convert ((sub a a0 (by omega)).mvPolynomialNeAeval_2 (sub b b0Impl (by omega))).mono (show _ ≤ argumentInProof_141 + B1Impl + B2Impl + e + 1 + B1Impl by omega) using 1
       exact Set.Subset.antisymm (fun x hx => (mul_eq_zero.1 ((map_mul _ a b).symm.trans (hR x hx))).imp (And.intro hx) (And.intro hx))
         (Set.union_subset (fun _ => And.left) fun _ => And.left)
 

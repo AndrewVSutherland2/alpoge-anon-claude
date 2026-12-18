@@ -28,7 +28,7 @@ theorem keySubgroupEquiv (hV : SubmoduleConditionZSubmodule) : SubmoduleInjectiv
       botInProof_3, hEx⟩ := hV
   intro A σ _ _ Z z α γ y ρ k H N π hC hαγ hinj hle hH hfin hint
   classical
-  have key : ∀ v, ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (submoduleInProof_42 Z α γ 1 (N v))
+  have key : ∀ v, ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (submoduleInProof_42 Z α γ 1 (N v))
       (2 * π + 2 * H * Real.exp (z γ - z α)) := by
     intro v
     have h1 := botInProof_3 Z z π hC α γ hαγ (N v)
@@ -43,7 +43,7 @@ theorem keySubgroupEquiv (hV : SubmoduleConditionZSubmodule) : SubmoduleInjectiv
     convert hg using 1
     ring
   choose g0Impl hg0 using key
-  let g : Fin k → subgroupEquiv := fun v => if N v = 0 then 1 else g0Impl v
+  let g : Fin k → mixedRenamingGroup := fun v => if N v = 0 then 1 else g0Impl v
   have hb : ∀ v, (N v).natAbs ≤ H := fun v => by
     have := hle v
     rw [← Int.natCast_natAbs] at this

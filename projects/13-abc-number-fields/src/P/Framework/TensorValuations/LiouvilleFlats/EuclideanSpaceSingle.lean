@@ -13,9 +13,9 @@ namespace ArithmeticProofFramework
 
 theorem MaxCondition_2.finsuppEqAdd {O : MemConstMaxMaxData} (h : MaxCondition_2 O) : FlatCondition_2 O := by
   obtain ⟨F, hF, hlt⟩ := h
-  obtain ⟨Q, G, i, rfl, hG⟩ := F.comapSubmoduleIdentity_43 hF
+  obtain ⟨Q, G, i, rfl, hG⟩ := F.comapIdentity_43 hF
   refine ComputableIrreducibleCondition.notForallNotLe (fun hno => hlt.not_ge ?_) hG
-  simpa only [TensorValuation.comapSubmoduleIdentity_4, G.orCommEq (i 2) (i 3)] using hno.distBound_43 (i 0) (i 1) (i 2) (i 3)
+  simpa only [TensorValuation.comapIdentity_4, G.orCommEq (i 2) (i 3)] using hno.distBound_43 (i 0) (i 1) (i 2) (i 3)
 
 noncomputable def euclideanSpaceSingle (l : Fin 2 × Bool) : EuclideanPlane :=
   !₂[0, -3] + EuclideanSpace.single l.1 (if l.2 then 8 else -8)
@@ -97,8 +97,8 @@ theorem posBound (κ : ℝ) (hκ : 0 < κ) : ∃ γ > 0, ∀ (Λ : Type) (pos : 
   obtain ⟨δ, hδ, hδ1, hδ2, hLe_58⟩ : ∃ δ > (0 : ℝ), δ ≤ 1 / 2 ∧ δ ≤ κ / 34 ∧ δ ≤ (κ / 2) ^ 2 / 816 :=
     ⟨min (1 / 2) (min (κ / 34) ((κ / 2) ^ 2 / 816)), by positivity, min_le_left .., le_min_iff.1 (min_le_right ..)⟩
   refine ⟨δ ^ 2 / 32, by positivity, fun Λ pos e he O G hG hd hs => ?_⟩
-  obtain ⟨Q, G', ι, rfl, hG'⟩ := G.comapSubmoduleIdentity_43 hG
-  simp only [TensorValuation.comapSubmoduleIdentity_4] at hd hs
+  obtain ⟨Q, G', ι, rfl, hG'⟩ := G.comapIdentity_43 hG
+  simp only [TensorValuation.comapIdentity_4] at hd hs
   obtain ⟨F', h1, h2, h3⟩ := posBound_9 pos e he G' ι hδ hδ1 (half_pos hκ).le (by linarith) hd hs
   refine ⟨F', h1 O hG', h2, fun x N hN hx => (h3 x N hN hx).trans (add_le_add le_rfl ?_)⟩
   obtain ⟨A, -, hA⟩ := hN

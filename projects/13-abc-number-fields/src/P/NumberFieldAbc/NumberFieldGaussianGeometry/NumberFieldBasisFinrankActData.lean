@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.AllDegreesAbc.ScalarColumnImage
+import P.AbcPolynomialMethod.AllDegreesAbc.LocalBoxSumDefect
 
 open scoped NNReal ENNReal BigOperators
 noncomputable section

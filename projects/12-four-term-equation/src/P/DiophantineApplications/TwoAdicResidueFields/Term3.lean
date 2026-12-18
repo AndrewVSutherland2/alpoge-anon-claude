@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.TacticOfNat
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial IntermediateField
 
 theorem cNeValuation {k L G : Type} [Field k] [IsAlgClosed k] [Field L] [Algebra k L] [LinearOrderedCommGroupWithZero G]
     (v : Valuation L G) (hk : ∀ c : k, c ≠ 0 → v (algebraMap k L c) = 1) {y : L}
@@ -132,7 +132,7 @@ theorem mulIdentity_1143 (h : PairSpaceCondition D) {x y z : F} (hx : x ≠ 0) (
   exact ⟨⟨c, (div_eq_iff hz).1 hc⟩, d, (div_eq_iff hz).1 hd⟩
 theorem oneIdentity_289 (W : FourTermEighthPowers.FrameGenusCondition) (h : PairSpaceCondition D) {a : Fin 4 → F} (e : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8)
     (hc : ∀ j, ¬ ∀ i, ∃ c, a i = ι c * a j) (h1 : a 0 ^ 8 ≠ a 1 ^ 8) (h2 : a 0 ^ 8 ≠ a 2 ^ 8)
-    (h3 : a 0 ^ 8 + a 3 ^ 8 ≠ 0) : FourTermEighthPowers.SubMatrixRelEqCases D a ∧ ∀ u, PlaceImpl K u → ∃ g, u g ≤ 1 ∧ u (D g) = 1 := by
+    (h3 : a 0 ^ 8 + a 3 ^ 8 ≠ 0) : FourTermEighthPowers.EighthPowerSolution D a ∧ ∀ u, PlaceImpl K u → ∃ g, u g ≤ 1 ∧ u (D g) = 1 := by
   have four : ∀ {P : Fin 4 → Prop}, P 0 → P 1 → P 2 → P 3 → ∀ i, P i := fun a b c d i => by
     fin_cases i
     exacts [a, b, c, d]
@@ -198,9 +198,9 @@ theorem notOrHc : ArithmeticCondition_168 := by
     rw [b] at this
     rw [one_div, ← this]; congr 1
   obtain ⟨σ, α, A, B, C, E, e0, e1, e2, e3Impl, e4, e5, e6⟩ := hO _ F D _ 1 n2Impl q1Impl q2Impl q3Impl S
-  have tm : ∀ i, algebraMapIff (fun i => j (a i)) i = j (algebraMapIff a i) := fun i => by fin_cases i <;> simp [algebraMapIff]
-  have sq : ∀ i, algebraMapIff a i ^ 2 = a i ^ 16 := fun i => by fin_cases i <;> simp [algebraMapIff] <;> ring
-  have rtImpl : ∀ {X : F} (i), (X ^ 8) ^ 2 = j (algebraMapIff a i) ^ 2 → ∃ r, X = j r := fun {X} i b => by
+  have tm : ∀ i, signedEighthPowers (fun i => j (a i)) i = j (signedEighthPowers a i) := fun i => by fin_cases i <;> simp [signedEighthPowers]
+  have sq : ∀ i, signedEighthPowers a i ^ 2 = a i ^ 16 := fun i => by fin_cases i <;> simp [signedEighthPowers] <;> ring
+  have rtImpl : ∀ {X : F} (i), (X ^ 8) ^ 2 = j (signedEighthPowers a i) ^ 2 → ∃ r, X = j r := fun {X} i b => by
     obtain ⟨c, hc⟩ := xIdentity_223 (K := PadicAlgCl 2) (x := X / j (a i)) (c := 1) (n := 16) (by norm_num) (by
       rw [div_pow, map_one, div_eq_one_iff_eq (pow_ne_zero _ (S.ne i)), ← map_pow, ← sq, map_pow, ← b]; ring)
     obtain ⟨r, hr⟩ := totalDegreeIffEval c

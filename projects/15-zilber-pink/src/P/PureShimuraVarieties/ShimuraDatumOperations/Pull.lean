@@ -43,7 +43,7 @@ theorem adjoinLeSubmodule {φ : Module.End ℝ (FlipCondition D.n ℝ)} {Λ : Se
   fun _ m => (Submodule.span_le (p := (submoduleInProof_67 Λ).comap φ)).2 (Set.image_subset_iff.2 h) m
 theorem arithmeticActionIdentity_9 (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_4 (algebraMapIffMul γ) *ᵥ y = arithmeticAction γ y :=
   congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
-theorem powIdentity_46 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (c2 : F.C2Impl) {B : Set (MatrixMvPolynomialCondition D.n ℝ)} {U : CoeffConstantZeroCondition D.n}
+theorem powIdentity_46 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (c2 : F.C2Impl) {B : Set (MatrixMvPolynomialCondition D.n ℝ)} {U : CoeffConstantZeroCondition D.n}
     (n : B.Nonempty) (h : ∀ y ∈ B, D.SubSubmoduleCondition U y ∧ B ⊆ D.submoduleSubmodule U y) :
     ∃ Z, (∀ y ∈ B, y - Z ∈ submoduleInProof_2 U) ∧ ∀ γ ∈ D.subMembership 3, arithmeticAction γ '' B = B → arithmeticAction γ Z = Z := by
   obtain ⟨y, m⟩ := n

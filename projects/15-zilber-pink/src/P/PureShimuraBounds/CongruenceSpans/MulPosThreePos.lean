@@ -7,7 +7,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
 open PureShimura.matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero ActValidCondition valuationSubringInProof MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition submoduleAddSubmonoid)
 
 open LieAlgebra LieModule in
@@ -163,7 +163,7 @@ theorem matSubMembership {T : subgroupInProof} {D : Dt} {o : SubgroupMatRangeMat
 theorem mkHuLieClosure : FullConditionCondition := by
   classical
   intro auImpl mkHu lieClosure detMatrix sg fr ta st sp colIdentity primeInProof injectiveIdentity D C
-  obtain ⟨T, o, m, is⟩ := towerImpl detMatrix C
+  obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix C
   obtain ⟨b1Impl, b2Impl, -, -, pointSubmoduleLePow⟩ := colIdentity T D D o 1 C m (hk1Impl D) is
   obtain ⟨ζ, matrixInProof_62, primeInProof⟩ := primeInProof T D D o 1 C m (hk1Impl D) is
   obtain ⟨c, -, cm⟩ := closure_nonempty_iff.1 ⟨_, (lieClosure D).2.2 ⊤ _ ⟨mem_connectedComponentIn D.mem, fun _ _ _ _ => trivial, yMemSubmodule⟩⟩

@@ -227,7 +227,7 @@ theorem abcStatementLtLog (X b d : ℕ) (F : Type) [Field F] [NumberField F] (x�
 theorem monotoneCondition_2 : MonotoneCondition_2 NumberFieldFinrankCondition_28 := by
   refine ⟨arithmeticSubmoduleMatrix_4, fun G _ hG X b d F _ _ x₀ hd hX hb S ↦ ?_⟩
   refine (abcStatementLtLog X b d F x₀ hd hX hb S).trans_le ?_
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (show 1 ≤ X by omega))
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hG b) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (show 1 ≤ X by omega))
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hG b) argumentInProof_397
 
 end ExplicitBounds.SharpInequalityReduction

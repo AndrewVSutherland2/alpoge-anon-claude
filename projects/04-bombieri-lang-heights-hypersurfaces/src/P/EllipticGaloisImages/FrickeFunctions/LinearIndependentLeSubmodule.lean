@@ -33,7 +33,7 @@ theorem RedAlgebraMapMapAlgebraMapOnFunData.linearIndependentLeSubmodule {p : �
     intro i j
     constructor
     · intro h
-      have h' := MDiffHasSumCondition.isomorphicImpl (hL.expansion i) (by rw [h]; exact hL.expansion j)
+      have h' := MDiffHasSumCondition.unique (hL.expansion i) (by rw [h]; exact hL.expansion j)
       funext k
       exact Subtype.ext (congrFun h' k)
     · intro h

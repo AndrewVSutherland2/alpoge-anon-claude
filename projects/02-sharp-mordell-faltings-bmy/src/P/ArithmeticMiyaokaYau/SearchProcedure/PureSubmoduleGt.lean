@@ -27,6 +27,6 @@ theorem pureSubmoduleGt : TopConditionLamConditionCondition := by
     var := ackBoundGt_2 L
     zero := submoduleEqZero_4 hG L
     subst := submoduleGt_52 hG L SL
-    statement_eq_proof_type := hRKey leRflLtPowSelf }
+    invariant := hRKey leRflLtPowSelf }
 
 end Arithmetic.EffectiveFormImpl

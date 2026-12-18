@@ -65,11 +65,11 @@ theorem xBound_6 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) {σ :
   have hvImpl : ∀ α, v α ∈ {z : A.M.F | z.firstMoment = 0 ∧ ResidueGeometry.IsFixedByStabilizer (T α) z} :=
     fun α => matrixConditionMembership_2 (hL α) (hXMembershipIdentity α) (s α)
   have haVImpl : ∀ α, ResidueGeometry.IsFixedByStabilizer (X'' α) (a α) :=
-    fun α => (submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).rootSharpMordellConjecture (hXEqSubmoduleInjective α)))
+    fun α => (submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).of_isDeterminedBy (hXEqSubmoduleInjective α)))
   have hvX : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (v α) :=
-    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).rootSharpMordellConjecture (hXMembershipIdentity α)))).mono (hEV α)
+    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).of_isDeterminedBy (hXMembershipIdentity α)))).mono (hEV α)
   have hValuationLtOne_3 : ∀ α, ResidueGeometry.IsFixedByStabilizer (pairVariables (X'' α) (Y₀ α)) (v α) :=
-    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).rootSharpMordellConjecture (hXMembershipIdentity α)))).mono (hXIdentity_12 α)
+    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).of_isDeterminedBy (hXMembershipIdentity α)))).mono (hXIdentity_12 α)
   set ψ : (σ → A.M.F) → ℝ := fun x => (A.pl ℓ).b y ((A.pl ℓ).isUnitIffEval (boxSum Finset.univ x ⊞₂ r)) with hψ
   have s₁ := spanBound_7 hI ℓ eReal_10 hIndepGt hr hr0 hy0 ha haVImpl i₁ subalgebraMatrixGt s
   have cellsInProof_27 : -(Fintype.card σ * s₀ * o) ≤ ∑ α, (s α : ℝ) * conePairing y (entropyFiltration A.toGaussianGeometry (C α)) := by

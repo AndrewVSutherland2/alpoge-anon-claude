@@ -157,7 +157,7 @@ private theorem primrecSuccNonneg_7 {K : RealDepData A n} (hN : K.LamLowDepData)
     have := hN.powBoundInProof_20 (x := 1) zero_le_one (i := 4) (j := 60) (by norm_num)
     linarith
   have hq4 := (hN.powStrictBound_2 4).ne'
-  have hAlgebraMapNeZero := hN.lamStrictBound.ne'
+  have argumentInProof_405 := hN.lamStrictBound.ne'
   have hr₁' : 2 * (2 * K.erImpl 4) / K.lam = 4 * (1 / (K.Q : ℝ) ^ 4) := by
     rw [RealDepData.LamLowDepData.lamIdentity_4]
     field_simp

@@ -24,7 +24,7 @@ theorem traceMemSpan {Q A B : FlipCondition n ℝ} (h : Q.PosDef) (e : Aᵀ * Q 
     m0 (trace_mul_conjTranspose_self_eq_zero_iff.1 e)
 theorem cardEqMinpoly (c : ad L ℝ J ^ 3 = -ad L ℝ J) (β : LinearMap.BilinForm ℝ (MatrixMvPolynomialCondition n ℝ)) (s : ∀ u v, β u v = β v u)
     (i : ∀ x u v, β (ad L ℝ x *ᵥ u) v = -β u (ad L ℝ x *ᵥ v)) (p : ∀ u ≠ 0, 0 < -β u (matrixInProof_21 L J *ᵥ u))
-    (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ pts L := by
+    (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ periodPoints L := by
   obtain ⟨B, rfl⟩ := toBilin'.surjective β
   simp only [toBilin'_apply'] at s i p
   have a : ∀ x, (ad L ℝ x)ᵀ * B = -(B * ad L ℝ x) := fun x => mvPolynomialIdentity_4 fun u v => by
@@ -75,7 +75,7 @@ theorem canonicalHeights_2 (p) : R.h p ≠ 0 := fun z => by
   obtain ⟨_, _, _, -, a, -⟩ := R.torsionPoints (RingEquiv.refl ℂ)
   simpa [z] using (a p).2
 include R in
-theorem mvPolynomialEqAeval (cm : FiniteDimensionalStarCondition E) (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ pts L := by
+theorem mvPolynomialEqAeval (cm : FiniteDimensionalStarCondition E) (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ periodPoints L := by
   have := cm.1
   obtain ⟨K⟩ := toSubfieldFinBasis E
   choose a η ε _ b c using fun t => R.torsionPoints (K.s t)
@@ -144,7 +144,7 @@ theorem cartanMatrixInProof_4 : TwoNegPosLieSubalgebraData (CartanMatrix.A r) :=
 theorem InlCondition.fullEqSingle (R : InlCondition L J E (Fin (r + 1))) (cm : FiniteDimensionalStarCondition E) (tendstoGtAtTop : 0 < r)
     (surjectiveMulVec : ∀ p q, p ≠ q → ∃ x : MatrixMvPolynomialCondition n ℂ, (∀ k, x k ∈ E) ∧ R.ρ x = single p q 1 ∧ x ∈ R.subringInProof_3)
     (aevalEqSpan : ∀ W : Submodule ℂ (MatrixMvPolynomialCondition n ℂ), (∀ σ : ℂ ≃+* ℂ, ∀ x ∈ R.subringInProof_3, σ ∘ x ∈ W) → ∀ x, x ∈ W) :
-    ∃ P : IntermediateFieldMatrixSubmoduleData L J E (CartanMatrix.A r) ⊤, P.FullImpl ∧ ∀ i, R.ρ (P.e i) = single i.castSucc i.succ 1 ∧ P.e i ∈ R.subringInProof_3 := by
+    ∃ P : IntermediateFieldMatrixSubmoduleData L J E (CartanMatrix.A r) ⊤, P.ConjugatesCommute ∧ ∀ i, R.ρ (P.e i) = single i.castSucc i.succ 1 ∧ P.e i ∈ R.subringInProof_3 := by
   choose e e1 e2 e3Impl using fun i : Fin r => surjectiveMulVec _ _ i.castSucc_lt_succ.ne
   choose f f1 f2 f3Impl using fun i : Fin r => surjectiveMulVec _ _ i.castSucc_lt_succ.ne'
   choose a η ε _ b c using R.torsionPoints
@@ -211,7 +211,7 @@ theorem InlCondition.mvPolynomialIffAeval_2 (R : InlCondition L J E ι) {κ τ :
 
 theorem InlCondition.injectiveIdentity {D : Dt} (R : InlCondition D.L D.y₀ E (Fin (r + 1))) (cm : FiniteDimensionalStarCondition E) (tendstoGtAtTop : 0 < r) (z : D.y₀ ≠ 0) :
     ∃ (D' : Dt) (α : Matrix (Fin D'.n) (Fin D.n) ℚ), KInProof D D' α 0 ∧ D'.y₀ = matrixInProof_4 α *ᵥ D.y₀ ∧ Function.Injective α.mulVec ∧
-      ∃ P : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E (CartanMatrix.A r) ⊤, (P.FullImpl ∧ ∃ σ, P.μ σ ≠ 0) ∧ ∃ R' : InlCondition D'.L D'.y₀ E (Fin (r + 1)),
+      ∃ P : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E (CartanMatrix.A r) ⊤, (P.ConjugatesCommute ∧ ∃ σ, P.μ σ ≠ 0) ∧ ∃ R' : InlCondition D'.L D'.y₀ E (Fin (r + 1)),
         R'.h = R.h ∧ (∀ x, R'.ρ (mvPolynomialInProof_5 ℂ α *ᵥ x) = R.ρ x) ∧ (∀ N ∈ M.injectiveIdentity E R.h, ∃ x, R'.ρ (subIffIdeal ℂ x) = N) ∧
           ∀ i, R'.ρ (P.e i) = single i.castSucc i.succ 1 ∧ P.e i ∈ R'.subringInProof_3 := by
   have := cm.1
@@ -267,7 +267,7 @@ theorem InlCondition.injectiveIdentity {D : Dt} (R : InlCondition D.L D.y₀ E (
 
 def RangeMatrixCondition_2 : Prop := ∀ (D : Dt) E r A (P : IntermediateFieldMatrixSubmoduleData D.L D.y₀ E (r := r) A ⊤), FiniteDimensionalStarCondition E → D.y₀ ≠ 0 → Ab A (Set.range P.μ) →
   ∃ (D' : Dt) (α : Matrix (Fin D'.n) (Fin D.n) ℚ), KInProof D D' α 0 ∧ D'.y₀ = matrixInProof_4 α *ᵥ D.y₀ ∧ Function.Injective α.mulVec ∧
-    ∃ r', 2 ≤ r' ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E (CartanMatrix.A r') ⊤, P'.FullImpl ∧ ∃ σ, P'.μ σ ≠ 0
+    ∃ r', 2 ≤ r' ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E (CartanMatrix.A r') ⊤, P'.ConjugatesCommute ∧ ∃ σ, P'.μ σ ≠ 0
 theorem infinitePlaceDistinct : RangeMatrixCondition_2 := fun D E _ _ P cm z differentiableOnIdentity => by
   obtain ⟨s, a, ⟨R⟩⟩ := rep P D.mem cm differentiableOnIdentity
   have := a.card_pos

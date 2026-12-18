@@ -18,18 +18,18 @@ theorem existsTopBound (h2 : v 2 < 1) (F : IntermediateField ℚ k) {a p q r c e
   have hc : c ≠ 0 := fun h => by simp [h] at c₀
   have small : ∀ x, v x < v c → v (x / c) < 1 := fun x hx => by rwa [map_div₀, div_lt_one₀ c₀]
   have int : ∀ x, v x < v c → x / c ∈ v.integer := fun x hx => (small x hx).le
-  have relativeInequalityAt_6 : ∀ x ∈ v.integer, v (1 / c * x) < 1 := fun x hx => by
+  have argumentInProof_183 : ∀ x ∈ v.integer, v (1 / c * x) < 1 := fun x hx => by
     rw [map_mul]
     exact (mul_le_of_le_one_right' hx).trans_lt (small 1 h1)
   have hg : v (c ^ 3 + p * c ^ 2 + q * c + r) = v c ^ 3 := by
     have := v.map_one_add_of_lt (v.map_add_lt (small p hp)
-      (relativeInequalityAt_6 _ (add_mem (int q hq) (mul_mem (int r hr) (int 1 h1)))))
+      (argumentInProof_183 _ (add_mem (int q hq) (mul_mem (int r hr) (int 1 h1)))))
     rw [← mul_one (v c ^ 3), ← this, ← map_pow, ← map_mul]
     congr 1
     field_simp
     ring
   have hN : v (c ^ 4 - 2 * q * c ^ 2 - 8 * r * c + q ^ 2 - 4 * p * r) = v c ^ 4 := by
-    have := v.map_one_add_of_lt (relativeInequalityAt_6 _ (sub_mem (mul_mem (int 1 h1) (sub_mem (sub_mem (pow_mem (int q hq) 2)
+    have := v.map_one_add_of_lt (argumentInProof_183 _ (sub_mem (mul_mem (int 1 h1) (sub_mem (sub_mem (pow_mem (int q hq) 2)
       (mul_mem (ofNat_mem _ 4) (mul_mem (int p hp) (int r hr)))) (mul_mem (ofNat_mem _ 8) (int r hr))))
       (mul_mem (ofNat_mem _ 2) (int q hq))))
     rw [← mul_one (v c ^ 4), ← this, ← map_pow, ← map_mul]
@@ -100,9 +100,9 @@ theorem valuedValuation [IsAlgClosed k] [Algebra.IsAlgebraic ℚ k] {f : k[X]} (
   obtain ⟨c, ⟨cF, e', iooCarrier, heImpl⟩, hc⟩ := Set.exists_max_image _ v fin ⟨b / 2, hF (by simp), e, hF (by simp), he⟩
   have lt : ∀ x ∈ ({1, p, q, r} : Set k), v x < v c := fun x hx =>
     ((hb x hx).trans_lt factorialBound).trans_le (hc _ ⟨hF (by simp), e, hF (by simp), he⟩)
-  obtain ⟨c', hAlgebraicClosureIdentity, e'', directSumInProof, h, relativeInequalityAt_6⟩ := existsTopBound v h2 F ha (hF (by simp)) (hF (by simp)) (hF (by simp)) cF iooCarrier
+  obtain ⟨c', hAlgebraicClosureIdentity, e'', directSumInProof, h, argumentInProof_183⟩ := existsTopBound v h2 F ha (hF (by simp)) (hF (by simp)) (hF (by simp)) cF iooCarrier
     (heImpl.trans (val c)) (lt 1 (by simp)) (lt p (by simp)) (lt q (by simp)) (lt r (by simp))
-  exact relativeInequalityAt_6.not_ge (hc c' ⟨hAlgebraicClosureIdentity, e'', directSumInProof, h.trans (val c').symm⟩)
+  exact argumentInProof_183.not_ge (hc c' ⟨hAlgebraicClosureIdentity, e'', directSumInProof, h.trans (val c').symm⟩)
 
 omit [CharZero k] in
 theorem qEqNatDegree (f : k[X]) (P : MvPolynomial (Fin 2) k) : ∃ a b : k[X], ∀ (A : Type) [CommRing A] [Algebra k A]

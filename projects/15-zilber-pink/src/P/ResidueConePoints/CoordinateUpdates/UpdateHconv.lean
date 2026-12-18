@@ -91,7 +91,7 @@ theorem insertIdentity_7 (N : Finset (OnePoint (ZMod p))) {v : OnePoint (ZMod p)
     exact hfix a ha
   exact insertIdentity_2 p (Finset.map ρ N) (Function.extend ρ z 0) hw hT aevalInProof_82 hi hCastToBlocks updateInProof_20 t (ρ r)
 
-section OnePointZModCondition
+section SampleClassTuple
 variable {n : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁] (j : σ₁)
   (b : Option (σ₀ ⊕ σ₁) → ℕ → ℝ → ℝ≥0)
 
@@ -121,6 +121,6 @@ theorem insertIdentity_3 (N : Finset (OnePoint (ZMod p))) {v : OnePoint (ZMod p)
         (t • entropyFiltration W T)) r) ^ 2 + (t : ℝ) ^ 2 * H R :=
   insertIdentity_7 N hvImpl _ hT aevalInProof_82 hi (fun w _ => submoduleMatrixOnePoint_2 S j b hb hE hEZ w) updateInProof_20 t r
 
-end OnePointZModCondition
+end SampleClassTuple
 
 end ZeroFreeHalfPlane.MeasurableIndicatorConstIffMemMapTheory

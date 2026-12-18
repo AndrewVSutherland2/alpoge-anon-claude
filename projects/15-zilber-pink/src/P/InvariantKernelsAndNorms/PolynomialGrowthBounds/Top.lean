@@ -10,17 +10,17 @@ noncomputable section
 namespace PureShimuraBounds.SizeBounds.MvPolynomialContainsSpecialLinear
 open PureShimura Matrix
 open PureShimura.W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition)
-open K (mulIdentity subgroupEquivEval)
+open K (mulIdentity le_seq_of_le)
 open CanonicalModels.MvPolynomialContainsSpecialLinear (linearIndependentGtSubmodule posSep impSubringMono)
 variable {D : Dt} {R : ℕ}
-theorem detNatAbs (p : 0 < R) (k : |(isKillingDistinct D.L ℤ).det| ≤ R) : PrimeMatrixCondition D D 1 R R :=
+theorem detNatAbs (p : 0 < R) (k : |(killingMatrix D.L ℤ).det| ≤ R) : PrimeMatrixCondition D D 1 R R :=
   ⟨⟨1, one_pos, p, fun i j => by rw [one_apply]; split_ifs <;> rfl⟩, rank_one.trans (Fintype.card_fin _),
     fun x => by rw [one_mul, mul_one, one_mulVec], fun y m => Set.mem_of_eq_of_mem ((congrArg (· *ᵥ y) L.matrixEqOne).trans (one_mulVec y)) m, k,
     fun x _ => Submodule.subset_span ⟨1, x, fun _ => (one_mul _).trans (mul_one _).symm, by rw [one_mulVec, one_mulVec]⟩⟩
 
 variable [Sc] {F : ℕ → ℕ}
 variable (F) in
-def Top : Prop := ∀ h ≤ 104, ∀ R, ContainsSpecialLinearImpl R → ValuationSubringValuationCondition (mvPolynomialInProof_3 h) R ≤ F R
+def Top : Prop := ∀ h ≤ 104, ∀ R, IsLarge R → ValuationSubringValuationCondition (mvPolynomialInProof_3 h) R ≤ F R
 variable (K : Top F)
 include K
 theorem subfieldSubmoduleCompletion (h : InvariantKernel.MatrixSubringCondition_2) : MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubmodule_5 F := fun D R s a =>
@@ -29,10 +29,10 @@ theorem subfieldInProof_21 (h : InvariantKernel.MvPolynomialTopCondition_44) : M
   ((h n).matrixAckMembership ⟨l, trivial⟩).imp fun _ u => ⟨le_trans u.1 (K 56 (by omega) R b), u.2⟩
 variable (g : submoduleCompletion F) (emb : InvariantKernel.MvPolynomialSubringCondition_14) (subringEqOne : InvariantKernel.MvPolynomialTopCondition_29) (evalNeZero_5 : AevalIdentityDenseConditionCondition.MvPolynomialTopCondition_38)
 include g emb subringEqOne evalNeZero_5
-theorem isAlgebraicIff (c : ComplexityBounds.PlaceValuationIdentityCondition R D) (k : |(isKillingDistinct D.L ℤ).det| ≤ R) : CanonicalModels.addSubgroupInProof_12 (casesZero F) D R := by
+theorem isAlgebraicIff (c : ComplexityBounds.PlaceValuationIdentityCondition R D) (k : |(killingMatrix D.L ℤ).det| ≤ R) : CanonicalModels.addSubgroupInProof_12 (casesZero F) D R := by
   obtain ⟨y, t, c⟩ := c
   obtain ⟨cr, cardIdentity_2⟩ := addSubgroupInProof_46 c
-  have addBound_2 : InvariantKernel.CutOutInWeightImpl D y t := let ⟨_, _, _, _, _, _, d⟩ := cr; d.cut
+  have addBound_2 : InvariantKernel.FixingInvolutionPair D y t := let ⟨_, _, _, _, _, _, d⟩ := cr; d.cut
   have sd := submoduleIff_6.1 cardIdentity_2.1.1.1
   have n : D.n ≤ R := sd.2.1.1
   have ratFuncEqTop : R ≤ F R := (PureShimuraBounds.K.P.rBound_3 9 R).trans (g.le R)
@@ -40,9 +40,9 @@ theorem isAlgebraicIff (c : ComplexityBounds.PlaceValuationIdentityCondition R D
   have ex : W.matrixInProof_7 D 1 t t := fun i => ⟨(mul_one _).trans (one_mul _).symm, (addBound_2.inv i).2.2.1⟩
   obtain ⟨c₁, l₁, h₁⟩ := (subringEqOne D y t addBound_2 D.n).matrixAckMembership ⟨cardIdentity_2.1, n, trivial⟩
   obtain ⟨c₃, l₃, h₃⟩ := (evalNeZero_5 D y t cr D.n).matrixAckMembership ⟨cardIdentity_2, n, trivial⟩
-  obtain ⟨w₀, l₀, finsuppStrictBound, h₃⟩ := h₃.matrixAckMembership ⟨cardIdentity_2, n, trivial⟩
+  obtain ⟨w₀, l₀, argumentInProof_399, h₃⟩ := h₃.matrixAckMembership ⟨cardIdentity_2, n, trivial⟩
   replace l₀ : w₀ ≤ F R := le_trans l₀ (K 104 (by omega) R sd.1)
-  obtain ⟨c₂, l₂, h₂⟩ := (emb w₀ finsuppStrictBound D y t addBound_2 D.n).matrixAckMembership (R := F R) ⟨(ZcImpl D y t).mono cardIdentity_2.1 ratFuncEqTop, n.trans ratFuncEqTop, l₀⟩
+  obtain ⟨c₂, l₂, h₂⟩ := (emb w₀ argumentInProof_399 D y t addBound_2 D.n).matrixAckMembership (R := F R) ⟨(ZcImpl D y t).mono cardIdentity_2.1 ratFuncEqTop, n.trans ratFuncEqTop, l₀⟩
   replace l₁ : c₁ ≤ F R := le_trans l₁ (K 56 (by omega) R sd.1)
   replace l₃ : c₃ ≤ F R := le_trans l₃ (K 104 (by omega) R sd.1)
   replace l₂ : c₂ ≤ F (F R) := le_trans l₂ (K 56 (by omega) _ (le_trans sd.1 ratFuncEqTop))
@@ -60,9 +60,9 @@ theorem isAlgebraicIff (c : ComplexityBounds.PlaceValuationIdentityCondition R D
     have : mulIdentity s c₃ 1 := ⟨l₃.trans ((g.mono b).trans (e 1).ge)⟩
     have : mulIdentity s c₂ 2 := ⟨l₂.trans ((g.mono (g.mono b)).trans (e 2).ge)⟩
     rw [show casesZero F B = s.mvPolynomialInProof_3 99 from (e 99).symm]
-    refine ⟨subgroupEquivEval s _ _, subgroupEquivEval s _ _, fun w u => ?_⟩
-    have : mulIdentity s w 3 := ⟨u.trans (subgroupEquivEval s _ _)⟩
-    exact ⟨subgroupEquivEval s _ _, (ack_mono_right 6 (subgroupEquivEval s _ 9)).trans ((mulBoundInProof 1 9 1 (by omega)).trans s.up)⟩
+    refine ⟨le_seq_of_le s _ _, le_seq_of_le s _ _, fun w u => ?_⟩
+    have : mulIdentity s w 3 := ⟨u.trans (le_seq_of_le s _ _)⟩
+    exact ⟨le_seq_of_le s _ _, (ack_mono_right 6 (le_seq_of_le s _ 9)).trans ((mulBoundInProof 1 9 1 (by omega)).trans s.up)⟩
   refine ⟨t 0, fun B b => ⟨fun Γ j l f u v => h₁ Γ B j _ f u (N B b j l).1 v, fun M L => ?_⟩⟩
   obtain ⟨w, d, em⟩ := h₂ M L.1 L.2.1
   refine ⟨w, fun r z u v => posSep (em r z u v) (N B b M L.2.2).2.1, fun B' b' => ?_⟩

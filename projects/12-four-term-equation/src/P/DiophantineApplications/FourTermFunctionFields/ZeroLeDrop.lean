@@ -3,7 +3,7 @@ import P.DiophantineApplications.FourTermFunctionFields.ArithmeticCondition2
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields.DropZeroLeTheory
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
 
 macro "mon" : tactic => `(tactic| (apply Additive.ofMul.injective; simp only [ofMul_mul, ofMul_pow]; module))
 
@@ -113,7 +113,7 @@ theorem powIdentity_823 (hb : ∀ i, b i ≠ 0) : polynomialMvPolynomial_6 D b =
     simp only [subringIdentity]; field_simp; ring
   rw [e, polynomialMvPolynomial_6, wt]; field_simp
 
-theorem addIdentity_273 (s : LevelSeven.SubMatrixRelEqCases D b) (m : Fin 4) : (∀ i, subMemSubmodule b m i ≠ 0) ∧ subMemSubmodule b m 0 + subMemSubmodule b m 1 + subMemSubmodule b m 2 + subMemSubmodule b m 3 = 0 ∧
+theorem addIdentity_273 (s : LevelSeven.FourTermSolution D b) (m : Fin 4) : (∀ i, subMemSubmodule b m i ≠ 0) ∧ subMemSubmodule b m 0 + subMemSubmodule b m 1 + subMemSubmodule b m 2 + subMemSubmodule b m 3 = 0 ∧
     polynomialMvPolynomial_6 D (subMemSubmodule b m) = polynomialMvPolynomial_6 D b := by
   have e := s.eq
   rw [Fin.sum_univ_four] at e
@@ -139,7 +139,7 @@ theorem addIdentity_273 (s : LevelSeven.SubMatrixRelEqCases D b) (m : Fin 4) : (
 theorem ackGt {x y : F} {N : Γ} (hy : w y ≤ N) (h : w (x + y) < N) (e : w x = N) : w y = N :=
   hy.eq_of_not_lt fun z => h.ne (by rw [Valuation.map_add_eq_of_lt_left _ (e ▸ z), e])
 
-theorem subringEqSupport (s : LevelSeven.SubMatrixRelEqCases D b) (h : w (b 0 + b 1) < maxCoordinateValuation w b) : TotalDegreeCondition w b (maxCoordinateValuation w b) := by
+theorem subringEqSupport (s : LevelSeven.FourTermSolution D b) (h : w (b 0 + b 1) < maxCoordinateValuation w b) : TotalDegreeCondition w b (maxCoordinateValuation w b) := by
   have le : ∀ i, w (b i) ≤ maxCoordinateValuation w b := fun i => Finset.le_sup (f := fun i => w (b i)) (Finset.mem_univ i)
   have h' : w (b 2 + b 3) < maxCoordinateValuation w b := by
     have e := s.eq
@@ -180,7 +180,7 @@ theorem TotalDegreeCondition.toPIdentity {m m' : Fin 4} (s : w (DropZeroLeTheory
     first | rfl | exact (lt_asymm s s').elim | exact absurd a'.2.1 a.1.ne | exact absurd a'.2.2 a.1.ne
 
 theorem TotalDegreeCondition.sumIdentityUnfoldEq {m : Fin 4} (s : w (DropZeroLeTheory.subMemSubmodule b m 0) < w (DropZeroLeTheory.subMemSubmodule b m 1)) :
-    DropZeroLeTheory.subMemSubmodule b m = if w (b 2) = w (b 3) then sumIdentityUnfoldEq w b else existsFrameFlat (sumIdentityUnfoldEq w b) := by
+    DropZeroLeTheory.subMemSubmodule b m = if w (b 2) = w (b 3) then sumIdentityUnfoldEq w b else swapCoordinatePairs (sumIdentityUnfoldEq w b) := by
   have a := (h.subMemSubmodule m).sumIdentity_13 s
   have e := a.2.1.trans a.2.2.symm
   unfold LevelSeven.sumIdentityUnfoldEq
@@ -206,7 +206,7 @@ theorem notLtLeAntisymmEq (z : ¬ ∃ m, w (subMemSubmodule b m 0) < w (subMemSu
   rw [if_neg (show ¬ w (b 1) < w (b 0) from (a 1).not_gt), if_neg (show ¬ w (b 3) < w (b 2) from (a 3).not_gt)]
   rfl
 
-theorem TotalDegreeCondition.pNeNatDegree_2 {c : Fin 4 → F} (hc : c ∈ [LevelSeven.sumIdentityUnfoldEq w b, existsFrameFlat (LevelSeven.sumIdentityUnfoldEq w b)]) (n : w (c 0) ≠ w (c 1)) :
+theorem TotalDegreeCondition.pNeNatDegree_2 {c : Fin 4 → F} (hc : c ∈ [LevelSeven.sumIdentityUnfoldEq w b, swapCoordinatePairs (LevelSeven.sumIdentityUnfoldEq w b)]) (n : w (c 0) ≠ w (c 1)) :
     ∃ m, w (DropZeroLeTheory.subMemSubmodule b m 0) < w (DropZeroLeTheory.subMemSubmodule b m 1) ∧ c = DropZeroLeTheory.subMemSubmodule b m := by
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
   by_cases z : ∃ m, w (DropZeroLeTheory.subMemSubmodule b m 0) < w (DropZeroLeTheory.subMemSubmodule b m 1)
@@ -243,8 +243,8 @@ theorem aLeOne {x y : F} (e : w x ≤ w y) : w (x / y) ≤ 1 := by
   rw [map_div₀]; exact div_le_one_of_le₀ e zero_le'
 
 omit [CharZero F] in
-theorem lamIdentity_51 (s : LevelSeven.SubMatrixRelEqCases D u) (h : One D w δ u L Θ) {m : Fin 4} (z : w (subMemSubmodule u m 0) < w (subMemSubmodule u m 1)) :
-    subMemSubmodule u m ∈ [sumIdentityUnfoldEq w u, existsFrameFlat (sumIdentityUnfoldEq w u)] ∧ zzImpl D w u = finCasesExacts D w (subMemSubmodule u m) ∧ w (lam D (subMemSubmodule u m)) = L ∧
+theorem lamIdentity_51 (s : LevelSeven.FourTermSolution D u) (h : One D w δ u L Θ) {m : Fin 4} (z : w (subMemSubmodule u m 0) < w (subMemSubmodule u m 1)) :
+    subMemSubmodule u m ∈ [sumIdentityUnfoldEq w u, swapCoordinatePairs (sumIdentityUnfoldEq w u)] ∧ zzImpl D w u = finCasesExacts D w (subMemSubmodule u m) ∧ w (lam D (subMemSubmodule u m)) = L ∧
       SubDegLowFlagData D w δ (subMemSubmodule u m) Θ := by
   have r := (subringEqSupport s h.2.1).sumIdentityUnfoldEq z
   have n : ∀ i, sumIdentityUnfoldEq w u i ≠ 0 := fun _ => s.ne _

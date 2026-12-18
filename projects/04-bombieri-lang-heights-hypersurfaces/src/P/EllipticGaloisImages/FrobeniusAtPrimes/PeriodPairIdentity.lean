@@ -209,10 +209,10 @@ theorem periodPairIdentity_4 (hT : KroneckerSymmetricSeparationData) {K L : Type
   set fromBlocksInProof_2 := algebraMap L M (algebraMap K L (jInv W)) with fromBlocksAlgebraMap
   have hMapNeZeroDistinct : ιM fromBlocksInProof_2 = modularFormDiscriminant τ := by
     have h1 : ιM fromBlocksInProof_2 = ι (algebraMap K L (jInv W)) := RingHom.congr_fun algebraMapInProof_164 _
-    have hValueNeZero_15 : (W.map (ι.comp (algebraMap K L))).Δ ≠ 0 := by
+    have argumentInProof_429 : (W.map (ι.comp (algebraMap K L))).Δ ≠ 0 := by
       rw [WeierstrassCurve.map_Δ]
       exact (map_ne_zero _).2 hΔ
-    rw [h1, jInvIdentity hT.periodPair_7 _ hValueNeZero_15 Λ hΛ τ complexInProof_17]
+    rw [h1, jInvIdentity hT.periodPair_7 _ argumentInProof_429 Λ hΛ τ complexInProof_17]
     simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
   have hValuationEqBy_3 : V fromBlocksInProof_2 ≤ 1 := by
     have : w.asIdeal.LiesOver q.asIdeal := ⟨hw.symm⟩

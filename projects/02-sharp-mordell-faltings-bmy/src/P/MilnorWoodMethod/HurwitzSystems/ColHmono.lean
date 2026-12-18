@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 namespace Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof
 open TranspositionSystems
@@ -69,11 +69,11 @@ private lemma prodIdentity_61 {G : Type} [Group G] (hW : Order.UnitCardIdentityL
 end Circular
 
 theorem colHmono : CMFieldPropertiesCondition_9 := by
-  intro uniformMordellCountSharpEqRoot hO d V _ _ ε m col φ l hm hdvd hmono hφ hl hfix i v
-  have hC := uniformMordellCountSharpEqRoot.normalFormInProof_3
-  have hW := uniformMordellCountSharpEqRoot.arithmeticCondition_4
-  have hN := uniformMordellCountSharpEqRoot.arithmeticCondition_23
-  have hF := uniformMordellCountSharpEqRoot.arithmeticCondition_20
+  intro argumentInProof_166 hO d V _ _ ε m col φ l hm hdvd hmono hφ hl hfix i v
+  have hC := argumentInProof_166.normalFormInProof_3
+  have hW := argumentInProof_166.arithmeticCondition_4
+  have hN := argumentInProof_166.arithmeticCondition_23
+  have hF := argumentInProof_166.arithmeticCondition_20
   by_contra hclImpl
   obtain ⟨h, hCardEqBy_2, hoff⟩ := hO d V ε (elimEqMatrix col i) v hclImpl
   have step : ∀ ψ : MulAut (Order.DualNumberInProof (d + 2)), (∃ col', Monotone col' ∧ GenColCondition col' m ψ) → ∀ g,

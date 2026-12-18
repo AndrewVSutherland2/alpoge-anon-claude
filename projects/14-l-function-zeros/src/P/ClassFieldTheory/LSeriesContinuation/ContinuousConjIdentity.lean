@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.LSeriesContinuation.ExpConjIdentity
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -87,4 +87,4 @@ theorem continuousConjIdentity_2 (β : mixedSpace K) : Continuous fun z ↦ conj
   unfold conjIdentity
   fun_prop
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

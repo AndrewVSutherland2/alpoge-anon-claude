@@ -43,9 +43,9 @@ theorem logLeFinrank_5 {F : Type} [Field F] [NumberField F] (R : ℕ) (hR : 0 < 
     rw [this, Algebra.norm_algebraMap]
     push_cast
     rw [abs_of_nonneg (by positivity)]
-  have differentiableOnEqExp : ∑ w ∈ U, -Real.log (w (R : F)) = finrank ℚ F * Real.log R := by
+  have argumentInProof_397 : ∑ w ∈ U, -Real.log (w (R : F)) = finrank ℚ F * Real.log R := by
     rw [Finset.sum_neg_distrib, ← Real.log_prod fun w _ => (hpos w).ne', hnorm, Real.log_inv, neg_neg,
       Real.log_pow]
-  exact hT.trans differentiableOnEqExp.le
+  exact hT.trans argumentInProof_397.le
 
 end Corollaries.LogCotangent.CorollariesLogCotangentCondition_21

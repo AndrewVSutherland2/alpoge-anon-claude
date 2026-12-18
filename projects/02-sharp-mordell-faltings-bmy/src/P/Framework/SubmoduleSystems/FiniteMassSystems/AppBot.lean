@@ -93,12 +93,12 @@ namespace FiniteMassSubmoduleSystem
 variable {R : Type} [CommRing R] {M : FiniteMassSubmoduleSystem.{u} R} {ι : Type} [Fintype ι]
 variable {C : ∀ (ι : Type) [Fintype ι], Set (M.Sub ι)}
 
-theorem submoduleSystemGt_3 (h : SubmoduleSystem.SubBotInfAppData C) : SubmoduleSystem.SubBotInfAppData fun ι _ => RealValuedLattice.isAlgClosedIsLocalRing (L := M.Sub ι) (C ι) where
+theorem submoduleSystemGt_3 (h : SubmoduleSystem.SubBotInfAppData C) : SubmoduleSystem.SubBotInfAppData fun ι _ => RealValuedLattice.rankClosure (L := M.Sub ι) (C ι) where
   bot ι _ := RealValuedLattice.sInclusion_2 _ (h.bot ι)
   inf a b := RealValuedLattice.infClosedInProof (fun _ a _ b => h.inf a b) a b
   sup a b := RealValuedLattice.supClosedInProof (fun _ a _ b => h.sup a b) a b
   map t A a ε hε := let ⟨B, hB, d⟩ := a ε hε; ⟨B.map t, h.map t hB, (subBound_7 t A B).trans_lt d⟩
-  comap t A a ε hε := let ⟨B, hB, d⟩ := a ε hε; ⟨B.comap t, h.comap t hB, (comapSubmoduleBound t A B).trans_lt d⟩
+  comap t A a ε hε := let ⟨B, hB, d⟩ := a ε hε; ⟨B.comap t, h.comap t hB, (comapBound t A B).trans_lt d⟩
 
 theorem relGt (h : SubmoduleSystem.SubBotInfAppData C) :
     SubmoduleSystemRelSubRelMapData_2 h.linearIndependentEqInl fun A B => M.rel (h.mvPolynomialIdentity_12.app _ A) (h.mvPolynomialIdentity_12.app _ B) where
@@ -108,14 +108,14 @@ theorem relGt (h : SubmoduleSystem.SubBotInfAppData C) :
   rel_map t A B := by rw [h.mvPolynomialIdentity_12.appIdentity_3, h.mvPolynomialIdentity_12.app_map, h.mvPolynomialIdentity_12.app_comap, M.rel_map]
 
 theorem bMembership_5 {s : Set (M.Sub ι)} {A : ℕ → M.Sub ι} {B : M.Sub ι} (hA : ∀ n, A n ∈ s)
-    (h : Tendsto (fun n => M.rel (A n) B + M.rel B (A n)) atTop (𝓝 0)) : B ∈ RealValuedLattice.isAlgClosedIsLocalRing s := fun ε hε => by
+    (h : Tendsto (fun n => M.rel (A n) B + M.rel B (A n)) atTop (𝓝 0)) : B ∈ RealValuedLattice.rankClosure s := fun ε hε => by
   obtain ⟨n, hn⟩ := (h.eventually (gt_mem_nhds (ENNReal.ofReal_pos.2 hε))).exists
   refine ⟨A n, hA n, ?_⟩
   rw [relEqENNReal_2, relEqENNReal_2, ← ENNReal.ofReal_add (RealValuedLattice.relNonneg ..) (RealValuedLattice.relNonneg ..),
     ENNReal.ofReal_lt_ofReal_iff hε] at hn
   rwa [RealValuedLattice.supCommInfCommEq, RealValuedLattice.relIdentity_2]
 
-theorem subRel (h : SubmoduleSystem.SubBotInfAppData C) (hc : ∀ ι [Fintype ι], RealValuedLattice.isAlgClosedIsLocalRing (L := M.Sub ι) (C ι) ⊆ C ι) : StrictSubRelRelMapData_2
+theorem subRel (h : SubmoduleSystem.SubBotInfAppData C) (hc : ∀ ι [Fintype ι], RealValuedLattice.rankClosure (L := M.Sub ι) (C ι) ⊆ C ι) : StrictSubRelRelMapData_2
     (MeasuredSubmoduleSystem.subringLinearMap h.linearIndependentEqInl (fun A B => M.rel (h.mvPolynomialIdentity_12.app _ A) (h.mvPolynomialIdentity_12.app _ B)) (relGt h)) where
   strict e := M.strict e
   complete := MeasuredSubmoduleSystem.cauchySeqTendstoConstNhds fun ι _ A hA => by

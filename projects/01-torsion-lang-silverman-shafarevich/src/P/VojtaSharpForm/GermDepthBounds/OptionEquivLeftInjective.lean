@@ -58,7 +58,7 @@ end GermCondition_5
 
 open GermCondition_5 in
 theorem optionEquivLeftInjective : GermCondition_5 := by
-  intro F _ 𝒢 a X L f hR hf rEqZero hvImpl
+  intro F _ 𝒢 a X L f hR hf argumentInProof_438 hvImpl
   obtain ⟨hA, P, hP0, hPs, hPe⟩ := hf
   obtain ⟨-, -, hX, hH⟩ := hR
   set p := optionEquivLeft ℤ (Fin 𝒢.s) P with hp
@@ -78,7 +78,7 @@ theorem optionEquivLeftInjective : GermCondition_5 := by
     rw [aevalEqOptionEquivLeft_8] at hPe
     rw [hQ]
     rw [← hp, hq, Polynomial.eval₂_mul, Polynomial.eval₂_X_pow] at hPe
-    exact (mul_eq_zero.mp hPe).resolve_left (pow_ne_zero _ rEqZero)
+    exact (mul_eq_zero.mp hPe).resolve_left (pow_ne_zero _ argumentInProof_438)
   have hmem : ∀ o : Option (Fin 𝒢.s), o.elim f 𝒢.T ∈ 𝒢.z.A := by
     intro o; cases o
     · exact hA

@@ -57,12 +57,12 @@ def NumberFieldDerivationCondition_7 (G : ℕ → ℕ) : Prop := ∀ (F K : Type
       (∀ h ∈ 𝒲, MvPolynomial.eval (fun p : M × φ => valueImpl (x p.1) (Φ p.2)) h ≠ 0) ∧
       MvPolynomial.eval (fun i => valueImpl (x i) t) R ≠ 0
 
-def ValuationConditionCondition_26 : Prop := DerivationValuationCondition → ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → NumberFieldMvPolynomialCondition_98 →
-  ∀ G, ValuationCondition G → SubmonoidConditionRepCondition G → NumberFieldDerivationCondition_10 G^[40]
+def ValuationConditionCondition_26 : Prop := DerivationValuationCondition → GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → NumberFieldMvPolynomialCondition_98 →
+  ∀ G, IsGrowthFunction G → SubmonoidConditionRepCondition G → NumberFieldDerivationCondition_10 G^[40]
 
-def ValuationConditionCondition_32 : Prop := DerivationValuationCondition → ValuationConditionJumpCondition → ∀ G, ValuationCondition G → SubmonoidConditionRepCondition G → NumberFieldDerivationCondition_7 G^[40]
+def ValuationConditionCondition_32 : Prop := DerivationValuationCondition → GrowthIterationLaws → ∀ G, IsGrowthFunction G → SubmonoidConditionRepCondition G → NumberFieldDerivationCondition_7 G^[40]
 
-def LiftConditionCondition_18 : Prop := ValuationConditionJumpCondition → DerivationPointCondition_2 → CorollariesCurvesCondition_13 → NumberFieldMvPolynomialCondition_98 → ValuationConditionCondition_26 →
+def LiftConditionCondition_18 : Prop := GrowthIterationLaws → DerivationPointCondition_2 → CorollariesCurvesCondition_13 → NumberFieldMvPolynomialCondition_98 → ValuationConditionCondition_26 →
   ValuationConditionCondition_32 → LiftCondition_85
 
 end Corollaries.Curves

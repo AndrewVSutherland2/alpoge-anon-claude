@@ -15,7 +15,7 @@ open scoped Nat
 
 theorem hcompHrank (hI : PrimesSubgroupEquivCondition) (hGNotMemIdeal : NumberFieldHeightOneSpectrum_48) (hU : NumberFieldAlgebraMapCondition_2) :
     NumberFieldHeightOneSpectrum_51 := by
-  intro L K L' K' _ _ _ _ _ _ _ _ _ _ g δ l w w' u π t O hl valuationInProof_86 hMapAlgebraMapIdentity hfin hdegImpl hcomp isAbovePlace_4 hValueNeZero primrecSuccPolynomial hValuationEqBy_22
+  intro L K L' K' _ _ _ _ _ _ _ _ _ _ g δ l w w' u π t O hl valuationInProof_86 hMapAlgebraMapIdentity hfin hdegImpl hcomp isAbovePlace_4 argumentInProof_428 primrecSuccPolynomial hValuationEqBy_22
     ht hgen kInProof_3 hres hrank
   classical
   have hsq : ∀ c : L, algebraMap K K' (algebraMap L K c) = algebraMap L' K' (algebraMap L L' c) :=
@@ -55,7 +55,7 @@ theorem hcompHrank (hI : PrimesSubgroupEquivCondition) (hGNotMemIdeal : NumberFi
       exact WithZero.exp_lt_exp.2 (by norm_num)
     have hNormEqPadicAlgCl : w.valuation L π = WithZero.exp (-1 : ℤ) := by
       have hle : WithZero.exp (-1 : ℤ) ≤ w.valuation L π := hValueNeZero_16 ▸ hValuationEqBy_22 valuedInProof (hValueNeZero_16 ▸ h01Impl)
-      have hNeInProof : w.valuation L π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+      have hNeInProof : w.valuation L π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
       have hlt := primrecSuccPolynomial
       rw [← WithZero.exp_log hNeInProof] at hle hlt ⊢
       rw [← WithZero.exp_zero] at hlt
@@ -75,7 +75,7 @@ theorem hcompHrank (hI : PrimesSubgroupEquivCondition) (hGNotMemIdeal : NumberFi
   set τ := O.valuation T with hτ
   have hadmImpl : T ^ δ ! = P := by rw [hT, ← map_pow, ht, hP, hsq]
   have hAlgebraMapMemIdentity : τ ^ δ ! = O.valuation P := by rw [hτ, ← map_pow, hadmImpl]
-  have hP0 : P ≠ 0 := by simpa [hP] using hValueNeZero
+  have hP0 : P ≠ 0 := by simpa [hP] using argumentInProof_428
   have hlt1 : ∀ c : L', w'.valuation L' c < 1 → O.valuation (algebraMap L' K' c) < 1 := by
     intro c hc
     rcases eq_or_ne c 0 with rfl | hc0
@@ -153,7 +153,7 @@ theorem hcompHrank (hI : PrimesSubgroupEquivCondition) (hGNotMemIdeal : NumberFi
     ring
   have hPowIffZpowRightStrictAnti : ∀ a b : ℤ, τ ^ a ≤ τ ^ b ↔ b ≤ a := fun a b => (zpow_right_strictAnti₀ inlInProof_57 hτ1).le_iff_ge
   have hex : ∃ d : ℕ, 0 < d ∧ ∃ y : K, y ≠ 0 ∧ O.valuation (algebraMap K K' y) = τ ^ (d : ℤ) :=
-    ⟨δ !, hN, algebraMap L K π, (_root_.map_ne_zero _).2 hValueNeZero, by rw [zpow_natCast, hAlgebraMapMemIdentity]⟩
+    ⟨δ !, hN, algebraMap L K π, (_root_.map_ne_zero _).2 argumentInProof_428, by rw [zpow_natCast, hAlgebraMapMemIdentity]⟩
   set d := Nat.find hex with hd
   obtain ⟨hd0Impl, ϖ, hValueNeZero_16, hϖ⟩ := Nat.find_spec hex
   have hdivImpl : ∀ y : K, y ≠ 0 → ∃ m : ℤ, O.valuation (algebraMap K K' y) = τ ^ ((d : ℤ) * m) := by
@@ -178,7 +178,7 @@ theorem hcompHrank (hI : PrimesSubgroupEquivCondition) (hGNotMemIdeal : NumberFi
       exact Nat.find_min hex (show (n % d).toNat < d by omega)
         ⟨by omega, _, div_ne_zero hy (zpow_ne_zero _ hValueNeZero_16), hz⟩
   obtain ⟨e, hde⟩ : d ∣ δ ! := by
-    obtain ⟨m, hm⟩ := hdivImpl _ ((_root_.map_ne_zero (algebraMap L K)).2 hValueNeZero)
+    obtain ⟨m, hm⟩ := hdivImpl _ ((_root_.map_ne_zero (algebraMap L K)).2 argumentInProof_428)
     rw [← hAlgebraMapMemIdentity, ← zpow_natCast] at hm
     have h1 := hinj hm
     have hm0 : 0 < m := by
@@ -260,7 +260,7 @@ theorem hcompHrank (hI : PrimesSubgroupEquivCondition) (hGNotMemIdeal : NumberFi
     nlinarith
   have hExpBound_8 : ∀ y : K', y ≠ 0 → ∃ n : ℕ, O.valuation (algebraMap K K' ϖ) ^ n < O.valuation y := by
     intro y hy
-    have hq0Impl : algebraMap L L' π ≠ 0 := (_root_.map_ne_zero _).2 hValueNeZero
+    have hq0Impl : algebraMap L L' π ≠ 0 := (_root_.map_ne_zero _).2 argumentInProof_428
     obtain ⟨k, hk⟩ := (hrank _ hq0Impl ((isAbovePlace_4 π).2 primrecSuccPolynomial)).1 y⁻¹
     have h1 := (O.valuation_le_one_iff _).2 hk
     rw [map_mul, map_inv₀, map_pow, ← hsq, mul_inv_le_iff₀ (hpos _ hy), one_mul, map_pow] at h1

@@ -23,7 +23,7 @@ import P.CurvesOverFunctionFields.PluriformReduction.ValCondition
 
 namespace Arithmetic.FunctionFieldCurves.VertexZpowNeZeroTheory
 
-theorem done : GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition ∧ (GenusConditionEtaleCoordinates_2 → GenusConditionSubmoduleCondition) :=
+theorem done : ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition ∧ (GenusConditionEtaleCoordinates_2 → GenusConditionSubmoduleCondition) :=
   valDual regAlgebraMap groundCondition_21 groundCondition_19 comapAlgebraMap_3 groundCondition_23 submoduleCompletionRangeBound groundCondition_10 groundCondition_12 submoduleCompletionFill placeInProof_6 submoduleCompletionRangeBound_2 derivationMk_2
     dualContractionCoordinateCompare valCondition_2 groundCondition_4 submoduleCompletionMean submoduleCompletionVertex oneNeZeroMapOne groundCondition_18 submoduleCompletionMvPolynomial_2 groundCondition_22
 

@@ -125,7 +125,7 @@ open Polynomial WeierstrassCurve.Affine IsogenyEstimates.TranscendenceMethod.U I
 theorem hsurjPeriodPair : IsogenyEstimates.TranscendenceMethod.U.PeriodPairLIdentityCondition_5 := by
   intro l L hf β hβ hMulMemLattice_3
   obtain ⟨haddImpl, hkerImpl, hsurj⟩ := arrIdentityIffLattice l L hf
-  obtain ⟨hAlgebraMapNeZero, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
+  obtain ⟨argumentInProof_405, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
   set L' := periodPair_26 L β hβ with hL'
   have hlength := latticeLePeriodPair L β hβ hMulMemLattice_3
   have hfin := arrIdentity_2 l L L' haddImpl hkerImpl hlength

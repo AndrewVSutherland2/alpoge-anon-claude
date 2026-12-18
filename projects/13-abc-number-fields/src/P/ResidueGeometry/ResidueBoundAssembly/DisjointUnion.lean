@@ -45,7 +45,7 @@ def SumIdentityDistCondition (V : ResidueGaussianGeometry p) (t η l ν : ℝ) (
   ∀ g, g = hZImpl p (fun v : Fin ⌈l⌉₊ => ((v : ℕ) : ℤ) + 1) (fun v => q (((v : ℕ) : ℤ) + 1)) σ →
     (⌈l⌉₊ * ν) ^ 2 - 2 * ⌈l⌉₊ * sumIdentity_22 η l ≤ radius g ^ 2 ∧ dist g ((⌈l⌉₊ : ℝ≥0) • q σ) ≤ 3 * l / t
 
-def aevalNeIdeal {W : ResidueGaussianGeometry p} {n : ℕ} {l η : ℝ} (T : TowerConstantsImpl W n l η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n))
+def aevalNeIdeal {W : ResidueGaussianGeometry p} {n : ℕ} {l η : ℝ} (T : DigitLevelRules W n l η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n))
     (σ : ℤ) : W.M.F :=
   lab T j 1 (isHomogeneousMemAlgebraMap E₁ E₂ σ) E₂
 end Prime

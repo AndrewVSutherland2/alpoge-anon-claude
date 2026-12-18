@@ -20,42 +20,42 @@ private theorem aDivisibility {p : ℕ} {z : ℤ} (hz : z ≠ 0) (h : z.natAbs <
   rw [Int.natAbs_natCast] at hd'
   exact absurd (Nat.le_of_dvd (Int.natAbs_pos.2 hz) hd') (not_le.2 h)
 
-private theorem sqrtBound_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {b x : ℕ} (hx : x ≤ 10 ^ 9) : x ≤ G^[3] b :=
+private theorem sqrtBound_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x : ℕ} (hx : x ≤ 10 ^ 9) : x ≤ G^[3] b :=
   hx.trans (hG.powBoundInProof_54 b)
 
-private theorem logBound_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {b g ρ s m : ℕ} (hg : g ≤ G^[3] b) (hρ : ρ ≤ G^[3] b)
+private theorem logBound_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b g ρ s m : ℕ} (hg : g ≤ G^[3] b) (hρ : ρ ≤ G^[3] b)
     (hs : s ≤ G^[3] b) (hm : m ≤ G^[3] b) :
     100 * m * ((ρ + 1) * g ^ s) * (2000 * g * s ^ 3) ^ s ≤ G^[7] b := by
-  have x₁ : 100 * m ≤ G^[4] b := hG.mulLeMax (sqrtBound_6 hG (by norm_num)) hm
+  have x₁ : 100 * m ≤ G^[4] b := hG.mul_le_iterate_succ (sqrtBound_6 hG (by norm_num)) hm
   have x₂ : (ρ + 1) * g ^ s ≤ G^[5] b :=
-    hG.mulLeMax (hG.add_memInProof hρ (sqrtBound_6 hG (by norm_num))) (hG.derivIdealSheafIterate_pow_le hg hs)
+    hG.mul_le_iterate_succ (hG.add_le_iterate_succ hρ (sqrtBound_6 hG (by norm_num))) (hG.pow_le_iterate_succ hg hs)
   have x₃ : 2000 * g * s ^ 3 ≤ G^[5] b :=
-    hG.mulLeMax (hG.mulLeMax (sqrtBound_6 hG (by norm_num)) hg) (hG.derivIdealSheafIterate_pow_le hs (sqrtBound_6 hG (by norm_num)))
-  exact hG.mulLeMax (hG.mulLeMax (hG.up x₁ (by norm_num)) x₂) (hG.derivIdealSheafIterate_pow_le x₃ (hG.up hs (by norm_num)))
+    hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (sqrtBound_6 hG (by norm_num)) hg) (hG.pow_le_iterate_succ hs (sqrtBound_6 hG (by norm_num)))
+  exact hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.up x₁ (by norm_num)) x₂) (hG.pow_le_iterate_succ x₃ (hG.up hs (by norm_num)))
 
-private theorem degreeLeTotalDegree {G : ℕ → ℕ} (hG : ValuationCondition G) {b g s c : ℕ} (hg : g ≤ G^[3] b) (hs : s ≤ G^[3] b)
+private theorem degreeLeTotalDegree {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b g s c : ℕ} (hg : g ≤ G^[3] b) (hs : s ≤ G^[3] b)
     (hc : c ≤ G^[7] b) : 27 * g * s ^ 2 * (4 * c) ≤ G^[10] b :=
-  hG.mulLeMax (hG.mulLeMax (hG.mulLeMax (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) (hG.up hg (by norm_num)))
-    (hG.derivIdealSheafIterate_pow_le (hG.up hs (by norm_num)) (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num))))
-    (hG.up (hG.mulLeMax (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) hc) (by norm_num))
+  hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) (hG.up hg (by norm_num)))
+    (hG.pow_le_iterate_succ (hG.up hs (by norm_num)) (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num))))
+    (hG.up (hG.mul_le_iterate_succ (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) hc) (by norm_num))
 
-private theorem factorialBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {b g s c l : ℕ} (hg : g ≤ G^[3] b) (hs : s ≤ G^[3] b)
+private theorem factorialBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b g s c l : ℕ} (hg : g ≤ G^[3] b) (hs : s ≤ G^[3] b)
     (hc : c ≤ G^[7] b) (hl : l ≤ G^[3] b) :
     2 ^ l + 1 + (2 ^ l * s * (l + 4 * c) + 4 * c) + max (s * (l + 4 * c + 1))
       (max (27 * g * s ^ 2 * (4 * c) + 4 * (2 ^ l * s * (l + 4 * c) + 4 * c)) (2 * 2 ^ l)) ≤ G^[14] b := by
   have e : 2 ^ l ≤ G^[4] b := hG.powLeExp hl
-  have hMapOfNatIdentity : 4 * c ≤ G^[8] b := hG.mulLeMax (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) hc
-  have n : 2 ^ l + 1 ≤ G^[5] b := hG.add_memInProof e (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num))
-  have lc : l + 4 * c ≤ G^[9] b := hG.add_memInProof (hG.up hl (by norm_num)) hMapOfNatIdentity
+  have hMapOfNatIdentity : 4 * c ≤ G^[8] b := hG.mul_le_iterate_succ (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) hc
+  have n : 2 ^ l + 1 ≤ G^[5] b := hG.add_le_iterate_succ e (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num))
+  have lc : l + 4 * c ≤ G^[9] b := hG.add_le_iterate_succ (hG.up hl (by norm_num)) hMapOfNatIdentity
   have w : 2 ^ l * s * (l + 4 * c) + 4 * c ≤ G^[11] b :=
-    hG.add_memInProof (hG.mulLeMax (hG.up (hG.mulLeMax e (hG.up hs (by norm_num))) (by norm_num)) lc) (hG.up hMapOfNatIdentity (by norm_num))
+    hG.add_le_iterate_succ (hG.mul_le_iterate_succ (hG.up (hG.mul_le_iterate_succ e (hG.up hs (by norm_num))) (by norm_num)) lc) (hG.up hMapOfNatIdentity (by norm_num))
   have k₁ : s * (l + 4 * c + 1) ≤ G^[11] b :=
-    hG.mulLeMax (hG.up hs (by norm_num)) (hG.add_memInProof lc (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)))
+    hG.mul_le_iterate_succ (hG.up hs (by norm_num)) (hG.add_le_iterate_succ lc (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)))
   have k₂ : 27 * g * s ^ 2 * (4 * c) + 4 * (2 ^ l * s * (l + 4 * c) + 4 * c) ≤ G^[13] b :=
-    hG.add_memInProof (hG.up (degreeLeTotalDegree hG hg hs hc) (by norm_num))
-      (hG.mulLeMax (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) w)
-  have k₃ : 2 * 2 ^ l ≤ G^[5] b := hG.mulLeMax (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) e
-  exact hG.add_memInProof (hG.up (hG.add_memInProof (hG.up n (by norm_num)) w) (by norm_num))
+    hG.add_le_iterate_succ (hG.up (degreeLeTotalDegree hG hg hs hc) (by norm_num))
+      (hG.mul_le_iterate_succ (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) w)
+  have k₃ : 2 * 2 ^ l ≤ G^[5] b := hG.mul_le_iterate_succ (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) e
+  exact hG.add_le_iterate_succ (hG.up (hG.add_le_iterate_succ (hG.up n (by norm_num)) w) (by norm_num))
     (max_le (hG.up k₁ (by norm_num)) (max_le k₂ (hG.up k₃ (by norm_num))))
 
 theorem locHGG : PrimeSubmoduleMatrixCondition := by
@@ -69,22 +69,22 @@ theorem locHGG : PrimeSubmoduleMatrixCondition := by
   have hsB : s + card B ≤ g₀ := by have := hB.1; omega
   have atoms : ∀ b, g₀ ≤ b → g ≤ G^[3] b ∧ s ≤ G^[3] b ∧ c' ≤ G^[7] b := by
     intro b hb
-    have hBaseMembership : G^[1] g₀ ≤ G^[3] b := hG.powLeSize (by norm_num) hb
+    have hBaseMembership : G^[1] g₀ ≤ G^[3] b := hG.iterate_mono (by norm_num) hb
     have hg : g ≤ G^[3] b := (le_trans (Nat.le_add_right _ _) hNatAbsEqBy).trans hBaseMembership
-    have hs' : s ≤ G^[3] b := (by omega : s ≤ b).trans (hG.bLePow 3 b)
+    have hs' : s ≤ G^[3] b := (by omega : s ≤ b).trans (hG.le_iterate 3 b)
     refine ⟨hg, hs', ?_⟩
     rw [hc']
     exact logBound_6 hG hg ((le_trans (Nat.le_add_left _ _) hNatAbsEqBy).trans hBaseMembership) hs'
-      ((by omega : card B ≤ b).trans (hG.bLePow 3 b))
+      ((by omega : card B ≤ b).trans (hG.le_iterate 3 b))
   refine ⟨27 * g * s ^ 2 * (4 * c'), 4 * c', ?_, fun l => ?_⟩
   · obtain ⟨hg, hs', hc⟩ := atoms g₀ le_rfl
-    exact hL.le (hG.add_memInProof (degreeLeTotalDegree hG hg hs' hc)
-      (hG.up (hG.mulLeMax (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) hc) (by norm_num))) (by norm_num)
+    exact hL.le (hG.add_le_iterate_succ (degreeLeTotalDegree hG hg hs' hc)
+      (hG.up (hG.mul_le_iterate_succ (hG.up (sqrtBound_6 hG (by norm_num)) (by norm_num)) hc) (by norm_num))) (by norm_num)
   obtain ⟨hg, hs', hc⟩ := atoms (g₀ + l) (Nat.le_add_right _ _)
   refine ⟨2 ^ l + 1, 2 ^ l * s * (l + 4 * c') + 4 * c',
     max (s * (l + 4 * c' + 1))
       (max (27 * g * s ^ 2 * (4 * c') + 4 * (2 ^ l * s * (l + 4 * c') + 4 * c')) (2 * 2 ^ l)),
-    hL.le (factorialBound_2 hG hg hs' hc ((Nat.le_add_left _ _).trans (hG.bLePow 3 _))) (by norm_num),
+    hL.le (factorialBound_2 hG hg hs' hc ((Nat.le_add_left _ _).trans (hG.le_iterate 3 _))) (by norm_num),
     Nat.succ_pos _, fun A I hI p _ hp c hc => ?_⟩
   have hk := lt_of_le_of_lt (le_max_left _ _) hp
   have hLamMembership := lt_of_le_of_lt (le_max_right _ _) hp

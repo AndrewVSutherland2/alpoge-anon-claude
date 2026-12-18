@@ -57,7 +57,7 @@ theorem eNNRealOfRealZeroGt {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Meas
         digitFiltration D (j + 1) (fun i => ZeroFreeHalfPlane.aevalEqRange p (c i)) (LevelLift.submoduleZMod_6 p j 1)) := by
   have g0Impl := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 0
   have g1 := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 1
-  have mulVecMulVecMulVecSmulMem : LevelLift.GeneralPositionImpl (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
+  have mulVecMulVecMulVecSmulMem : LevelLift.IsUniformEncoding (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
   have hd : Disjoint ({LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 0} : Finset MixedAlphabetIndex) {LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 1} := by
     rw [Finset.disjoint_singleton]
     exact fun h => absurd (LevelLift.iffInjectivePrime.1 h) (by norm_num)
@@ -70,7 +70,7 @@ theorem eNNRealOfRealZeroGt {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Meas
   have hMetricIdentity_4 := spanRange_5 (D := D) (j := j + 1) (indicatorMeasurableSetIoo hc)
   have fx : IsFixedByStabilizer (LevelLift.submoduleZMod_6 p j 0) (spanRange S (j + 1) a (LevelLift.submoduleZMod_6 p j 0)) := (spanRange_4 S ha).eqv.aevalEqU u0
   have fx' : IsFixedByStabilizer (LevelLift.submoduleZMod_6 p j 1) (spanRange S (j + 1) c (LevelLift.submoduleZMod_6 p j 1)) := (spanRange_4 S hc).eqv.aevalEqU u1
-  have xEqZero := ny.eqv.aevalEqU u0
+  have argumentInProof_444 := ny.eqv.aevalEqU u0
   have closeInProof := hMetricIdentity_4.eqv.aevalEqU u1
   have xNeZeroIsHomogeneousXNotMem := LevelLift.matrixConditionMatrix (W := W) u0
   have injectiveNeSubmatrix := LevelLift.matrixConditionMatrix (W := W) u1
@@ -80,7 +80,7 @@ theorem eNNRealOfRealZeroGt {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Meas
     have h := matrixGt_8 S ha u0
     unfold ResidueGeometry.IsAsymptotic at h ⊢
     rw [R.two 0 (by norm_num) 1 (by norm_num) (by norm_num) _ _ (mulVecMulVecMulVecSmulMem.renamingZIdentity (fx.mono submoduleInjective))
-      (mulVecMulVecMulVecSmulMem.renamingZIdentity (xEqZero.mono submoduleInjective)), boxMidIdentityEq, ResidueGeometry.iInfCongrConeEq powBoundInProof_48 injectiveNeSubmatrix.1 injectiveNeSubmatrix.2 xNeZeroIsHomogeneousXNotMem.2 fx xEqZero]
+      (mulVecMulVecMulVecSmulMem.renamingZIdentity (argumentInProof_444.mono submoduleInjective)), boxMidIdentityEq, ResidueGeometry.iInfCongrConeEq powBoundInProof_48 injectiveNeSubmatrix.1 injectiveNeSubmatrix.2 xNeZeroIsHomogeneousXNotMem.2 fx argumentInProof_444]
     exact h
   have n1 : ResidueGeometry.IsAsymptotic Ξ (spanRange S (j + 1) c (LevelLift.submoduleZMod_6 p j 1))
       (digitFiltration D (j + 1) (fun i => ZeroFreeHalfPlane.aevalEqRange p (c i)) (LevelLift.submoduleZMod_6 p j 1)) := by
@@ -93,7 +93,7 @@ theorem eNNRealOfRealZeroGt {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Meas
   have k1Impl := R.zMod_3 D _ (indicatorMeasurableSetIoo hc) _ u1 fun i _ ω ω' h => by simpa using congrFun h 1
   have hMatrixGtSubmoduleZMod : conePairing (digitFiltration D (j + 1) (fun i => ZeroFreeHalfPlane.aevalEqRange p (a i)) (LevelLift.submoduleZMod_6 p j 0))
       (digitFiltration D (j + 1) (fun i => ZeroFreeHalfPlane.aevalEqRange p (c i)) (LevelLift.submoduleZMod_6 p j 1)) = 0 := by
-    have h := LevelLift.matrixIdentity_27 hLinearMapKer (ny.isCentered _ u0) xEqZero xEqY_8 closeInProof
+    have h := LevelLift.matrixIdentity_27 hLinearMapKer (ny.isCentered _ u0) argumentInProof_444 xEqY_8 closeInProof
     rwa [boxEqTop, matrixEqZero_2] at h
   have hMatrixIdentity_86 : conePairing (spanRange S (j + 1) a (LevelLift.submoduleZMod_6 p j 0)) (spanRange S (j + 1) c (LevelLift.submoduleZMod_6 p j 1)) = 0 := by
     have h := LevelLift.matrixIdentity_27 hLinearMapKer ((spanRange_4 S ha).isCentered _ u0) fx xEqY_8 fx'
@@ -102,7 +102,7 @@ theorem eNNRealOfRealZeroGt {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Meas
   unfold ResidueGeometry.IsAsymptotic at hn ⊢
   rw [R.two 0 (by norm_num) 1 (by norm_num) (by norm_num) _ _
     (mulVecMulVecMulVecSmulMem.renamingZIdentity (submoduleMatrixGt (fx.mono submoduleInjective) (fx'.mono submoduleInjective_2)))
-    (mulVecMulVecMulVecSmulMem.renamingZIdentity (submoduleMatrixGt (xEqZero.mono submoduleInjective) (closeInProof.mono submoduleInjective_2)))] at hn
+    (mulVecMulVecMulVecSmulMem.renamingZIdentity (submoduleMatrixGt (argumentInProof_444.mono submoduleInjective) (closeInProof.mono submoduleInjective_2)))] at hn
   exact hn
 
 theorem spanUnivIdentity_2 (n : ℕ) (a c : ℕ → ℝ → ℝ≥0) (E₀ E₁ : MixedSampleSpace → ZMod (p ^ n)) :
@@ -145,7 +145,7 @@ theorem spanRangeIdentity_22 {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Mea
         spanRange S (j + 1) (fun i μ => c i μ - θ) (LevelLift.submoduleZMod_6 p j 1) := by
   have g0Impl := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 0
   have g1 := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 1
-  have mulVecMulVecMulVecSmulMem : LevelLift.GeneralPositionImpl (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
+  have mulVecMulVecMulVecSmulMem : LevelLift.IsUniformEncoding (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
   have symbolInProof_5 : Disjoint ({LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 0} : Finset MixedAlphabetIndex) {LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 1} := by
     rw [Finset.disjoint_singleton]
     exact fun h => absurd (LevelLift.iffInjectivePrime.1 h) (by norm_num)
@@ -167,9 +167,9 @@ theorem spanRangeIdentity_22 {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Mea
   set u := spanRange S (j + 1) a (LevelLift.submoduleZMod_6 p j 0) ⊞₂ spanRange S (j + 1) c (LevelLift.submoduleZMod_6 p j 1) with starProjectionInProof
   set v := spanRange S (j + 1) (fun i μ => a i μ - θ) (LevelLift.submoduleZMod_6 p j 0) ⊞₂
       spanRange S (j + 1) (fun i μ => c i μ - θ) (LevelLift.submoduleZMod_6 p j 1) with gramSchmidtNormedInProof_2
-  have hAddBound_18 : ∀ i : ℕ, ∃ B : FamElimInrDepNilData, B.Is (LevelLift.submoduleZMod_9 p j 0 1) ∧ LevelLift.submoduleZModMatrix j θ u i = u ⊞₂ θ • B.existsCharZeroIsAlgClosed W := by
+  have hAddBound_18 : ∀ i : ℕ, ∃ B : RenamedBlock, B.Is (LevelLift.submoduleZMod_9 p j 0 1) ∧ LevelLift.submoduleZModMatrix j θ u i = u ⊞₂ θ • B.smulNegCoordinateFiltration W := by
     intro i
-    have idealIdentity : LevelLift.GeneralPositionImpl (LevelLift.flatInProof p j (2 * i + 2) (2 * i + 3)) (LevelLift.submoduleZMod_9 p j (2 * i + 2) (2 * i + 3)) :=
+    have idealIdentity : LevelLift.IsUniformEncoding (LevelLift.flatInProof p j (2 * i + 2) (2 * i + 3)) (LevelLift.submoduleZMod_9 p j (2 * i + 2) (2 * i + 3)) :=
       LevelLift.generalPositionSubmoduleZMod (by omega)
     have hd : Disjoint (LevelLift.flatInProof p j 0 1) (LevelLift.flatInProof p j (2 * i + 2) (2 * i + 3)) :=
       LevelLift.disjointInProof_3 ⟨by omega, by omega, by omega, by omega⟩
@@ -223,9 +223,9 @@ theorem spanRangeIdentity_22 {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Mea
     simp only [cardEqT, weightInner, subIdentity_180, Pi.sub_apply]
   obtain ⟨B, hB, hs⟩ := hAddBound_18 0
   have htop : B.top W = entropyFiltration W (LevelLift.submoduleZMod_9 p j 0 1) := by
-    unfold FamElimInrDepNilData.top entropyFiltration
-    rw [show B.existsArithmeticAbelianHeights = Setoid.ker (LevelLift.submoduleZMod_9 p j 0 1) from Eq.symm hB]
-  have hsum : B.top W ⊞₂ B.existsCharZeroIsAlgClosed W = 0 := by
+    unfold RenamedBlock.top entropyFiltration
+    rw [show B.movedCoordinatePartition = Setoid.ker (LevelLift.submoduleZMod_9 p j 0 1) from Eq.symm hB]
+  have hsum : B.top W ⊞₂ B.smulNegCoordinateFiltration W = 0 := by
     rw [boxMidIdentityEq]
     exact LevelLift.topEqZero B
   have hip : conePairing (LevelLift.submoduleZModMatrix j θ u 0) v = conePairing u v - θ * conePairing (B.top W) v := by

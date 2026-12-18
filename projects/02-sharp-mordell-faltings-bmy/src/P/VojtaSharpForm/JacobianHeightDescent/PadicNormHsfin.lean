@@ -280,7 +280,7 @@ theorem detLeElim (hP : NumberFieldPlaceCondition) {ι κ : Type} [Fintype ι] [
         _ = 1 := Finset.prod_const_one
         _ ≤ exp (logInProof κ x Λ (some q)) := one_le_exp (by simp only [logInProof, Option.elim]; linarith)
     · push Not at hgood
-      obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := hgood
+      obtain ⟨analyticAtInProof, argumentInProof_405⟩ := hgood
       set n : κ → ℚ := fun j => if b = some j then 0 else (padicValRat q (x (I j)) : ℚ) with hn
       set Z : Matrix κ κ ℚ := Matrix.of fun a j => A a j - c a * n j with hZImpl
       have hA : A = Z - replicateCol Unit c * -(replicateRow Unit n) := by
@@ -319,7 +319,7 @@ theorem detLeElim (hP : NumberFieldPlaceCondition) {ι κ : Type} [Fintype ι] [
         _ = ((q : ℕ) : ℝ) := by simp [Fintype.prod_sum_type]
         _ = exp (log (q : ℕ)) := (exp_log (by linarith)).symm
         _ ≤ exp (logInProof κ x Λ (some q)) := by
-          refine exp_le_exp.mpr ((logBound_490 q (hx analyticAtInProof) hAlgebraMapNeZero).trans ?_)
+          refine exp_le_exp.mpr ((logBound_490 q (hx analyticAtInProof) argumentInProof_405).trans ?_)
           simp only [logInProof, Option.elim, zero_add]
           exact Finset.single_le_sum (f := fun l => |log (elimPadicNorm (some q) (x l))|) (fun _ _ => abs_nonneg _)
             (Finset.mem_univ analyticAtInProof)

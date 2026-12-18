@@ -73,7 +73,7 @@ lemma submoduleInProof_22.mono (H : submoduleInProof_22 frameInProof i c p f g) 
 lemma submoduleInProof_22.subringLinearMap (H : SubmoduleCardCondition_4 s α a f g) : submoduleInProof_22 frameInProof i c ⟨0, 0, s, α, a⟩ f g := by
   obtain ⟨A, _, L, r, hA, hL, hs, hr, e⟩ := H
   exact ⟨A, _, L, r, hA, StarCastGtCondition.lift' (V := Val.aevalEqZero_2) (fun t => Empty.elim t) hL,
-    fun x => ⟨by simpa using (hs x).filterLeB, (hs x).maxWronskianRatio⟩, hr,
+    fun x => ⟨by simpa using (hs x).filterLeB, (hs x).epImpl⟩, hr,
     fun h => (SubmoduleSpanCondition_3.reflImpl _).congr (fun z _ _ => e z) fun _ _ _ => rfl⟩
 
 lemma submoduleInProof_22.trans (H : submoduleInProof_22 frameInProof i c p f g) (H' : submoduleInProof_22 frameInProof (i + p.maxWronskianRatio) (c + (p.S + p.cm) * 2 ^ T) q g k) :
@@ -110,10 +110,10 @@ lemma submoduleInProof_22.both (H : submoduleInProof_22 frameInProof i c p f g) 
     hL.supportEqAlgebraMap _, fun x => hn _, ?_, fun h => ?_⟩
   · rintro (j | j)
     exacts [.existsArithmeticAbelianHeights _, (hr j).supportEqAlgebraMap _]
-  · have comapSubmodule_3 := SubmoduleSpanCondition_3.frameGtSum_2 (c := c) (m := 0) (hR h)
+  · have argumentInProof_175 := SubmoduleSpanCondition_3.frameGtSum_2 (c := c) (m := 0) (hR h)
       (fun (z : zMod T → κ' ⊕ ι → F) (_ : Unit) => k fun g j => z g (.inl j)) (fun z _ g j => z g (.inr j))
-      (fun z _ => (hk _).maxWronskianRatio) fun z => by simpa using (hk _).filterLeB
-    refine comapSubmodule_3.congr (fun z _ _ => ?_) fun z _ _ => ?_
+      (fun z _ => (hk _).epImpl) fun z => by simpa using (hk _).filterLeB
+    refine argumentInProof_175.congr (fun z _ _ => ?_) fun z _ _ => ?_
     · simp only [DyadicCycleBound.both, Fintype.sum_unique]
     · simp only [DyadicCycleBound.both, Fintype.sum_unique, hOwnEqElim, Sum.elim_inl, Sum.elim_inr, mul_sum, mul_left_comm]
 end
@@ -152,7 +152,7 @@ theorem frameInProof_50 [Val] {frameInProof : Frame} {𝓛 : MatrixSubmoduleSrcD
   refine ⟨_, hR h, fun x => ⟨(sumBound_2 _ _).trans (sumLePow_19 hA fun u => ?_), CoeffSupportCondition.mprInProof fun u _ => ?_⟩,
     fun i h1 h2 => ?_⟩
   · exact mulLeCard.trans ((mul_le_of_le_one_right (valueNonneg _ _) (hg _).filterLeB).trans (hn _).1)
-  · exact (hn _).2.mul (hg _).maxWronskianRatio
+  · exact (hn _).2.mul (hg _).epImpl
   let own (x : (𝓛.submonoidEnd_2 ⊕ Bool × Empty) ⊕ A → F) (j : 𝓛.submonoidEnd_2 ⊕ A) : F := x (j.map .inl id)
   have hOwnEqElim_2 z a b u g : own (Sum.elim (algebraicIndependentAlgebraic (T := 𝓛.T) z a b g) u) = Sum.elim (z g) u := by ext (j | j) <;> rfl
   refine (Box.primesENNRealLeX (S := Empty) (e := 0) (m := p.cm) (fun x => L fun g => own (x g)) (fun x => ρ (own x))

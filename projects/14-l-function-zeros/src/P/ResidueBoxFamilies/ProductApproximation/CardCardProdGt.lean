@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -20,7 +20,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [D
 
 theorem famIdentity_5 {Γ : Fin N × σ → Type} [∀ p, Fintype (Γ p)] (G : ∀ p, FamImpl w (Γ p))
     (Z : MixedSampleSpace → ∀ p, Γ p) (hZImpl : IsUniformLocal Z) :
-    (FamImpl.productSubmodules G).Y Z = (FamImpl.productSubmodules fun i : Fin N => FamImpl.productSubmodules fun α : σ => G (i, α)).Y fun o i α => Z o (i, α) := by
+    (FamImpl.pi G).Y Z = (FamImpl.pi fun i : Fin N => FamImpl.pi fun α : σ => G (i, α)).Y fun o i α => Z o (i, α) := by
   obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun p o => Z o p)).mp hZImpl
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership hI (x := fun p => (G p).Y fun o => Z o p)
     fun p => ⟨matrixCondition_4 w.A.prod ((G p).mean _ (hU p)), (G p).fix _ (hU p)⟩
@@ -44,7 +44,7 @@ theorem cardCardProdGt {sc : UltrafilterTendstoAtTopRepData} {p : σ → ℕ →
   intro Q _ hQ hLogEqMulLeMulOfNonnegLeft J
   have hCardIdentity_6 : (Fintype.card (Fin N × σ) : ℝ) = ((N * Fintype.card σ : ℕ) : ℝ) := by
     rw [Fintype.card_prod, Fintype.card_fin]
-  have hi : ∀ i : Fin N, Le zMod_2 (FamImpl.productSubmodules fun α => (J (i, α)).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
+  have hi : ∀ i : Fin N, Le zMod_2 (FamImpl.pi fun α => (J (i, α)).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
       (δ * Real.sqrt (Fintype.card σ)) := fun i =>
     hA (fun α => Q (i, α)) (fun α => hQ (i, α)) (fun α => hLogEqMulLeMulOfNonnegLeft (i, α)) fun α => J (i, α)
   have hpi := OfNatNeZeroOfNatTheory.actGt_2 hi
@@ -77,4 +77,4 @@ theorem cardCardProdGt {sc : UltrafilterTendstoAtTopRepData} {p : σ → ℕ →
   rw [famIdentity_5 _ A hYMembership, famIdentity_5 _ (fun o => zMod_2 (A o) (X o)) hact]
   exact key.trans_eq ((sqrtIdentity_13 N _ h0).trans (by rw [hCardIdentity_6]))
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

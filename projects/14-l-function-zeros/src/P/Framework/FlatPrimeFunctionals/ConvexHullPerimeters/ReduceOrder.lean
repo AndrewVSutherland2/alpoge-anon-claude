@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.FlatPrimeFunctionals.ConvexHullPerimeters.ExistsFlat
-public import P.Framework.TensorValuations.LabelledTensors.ComapSubmodule
+public import P.Framework.TensorValuations.LabelledTensors.Comap
 import P.Framework.FlatPrimeFunctionals.ConvexHullPerimeters.PosProdPUnit
 import P.Framework.FlatPrimeFunctionals.ConvexHullPerimeters.NodeBound
 
@@ -81,8 +81,8 @@ theorem nodeBound [Nonempty V] {T : FamImpl B Z W V X} (h0 : T ≠ 0) (y : V →
     (s : ℝ) (r : B → ℝ) (h : ∀ n : ℕ, NodePolynomialCondition F (T.finrankEqSubmodule n) (ι ∘ y) node (ι ∘ pos) (n * s) r) :
     ∃ ψ : FamNodeData P₀ B G, ψ.StrictDerivationCondition F ι id ∧ ψ.val T y ≤ s ∧
       ∀ b, ψ.I b (fun a : {a // node a = b} => pos a) ≤ r b :=
-  TensorFamilyValuation.nodeBound hG0Impl (F := F.comapSubmodule ι) hG h0 y node pos s r fun n M _ ArithmeticActionDenCondition u θ hNeInProof => by
-    rw [TensorValuation.comapSubmoduleIdentity_14, Sum.comp_elim]; exact h n M ArithmeticActionDenCondition u θ hNeInProof
+  TensorFamilyValuation.nodeBound hG0Impl (F := F.comap ι) hG h0 y node pos s r fun n M _ ArithmeticActionDenCondition u θ hNeInProof => by
+    rw [TensorValuation.comapIdentity_14, Sum.comp_elim]; exact h n M ArithmeticActionDenCondition u θ hNeInProof
 
 theorem inlLeS {J : Type} [Fintype J] (p₀ : P₀) {T : FamImpl B Z W V X} (h0 : T ≠ 0)
     (y : V → P₀ ⊕ J) (s : ℝ)
@@ -90,7 +90,7 @@ theorem inlLeS {J : Type} [Fintype J] (p₀ : P₀) {T : FamImpl B Z W V X} (h0 
       F.val (labelledTensor (isLeftInProof_2 y φ ((T.finrankEqSubmodule n).fderivEqMul u θ)) fun v => ι ((y v).elim id fun _ => p₀)) ≤
         n * s) :
     ∃ ψ : FamNodeData (P₀ ⊕ J) B G, ψ.StrictDerivationCondition F ι Sum.inl ∧ ψ.val T y ≤ s :=
-  TensorFamilyValuation.inlLeS hG0Impl (F := F.comapSubmodule ι) hG p₀ h0 y s h
+  TensorFamilyValuation.inlLeS hG0Impl (F := F.comap ι) hG p₀ h0 y s h
 end ext
 
 end ArithmeticProofFramework.FlatRealization

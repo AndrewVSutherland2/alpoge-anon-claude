@@ -89,7 +89,7 @@ theorem dataNeLog_2 :
   by_contra hni
   rw [hform.monic.irreducible_iff_natDegree] at hni
   push Not at hni
-  obtain ⟨f, g, hf, hg, hfg, rEqZero, hg0⟩ := hni fun h1 => by
+  obtain ⟨f, g, hf, hg, hfg, argumentInProof_438, hg0⟩ := hni fun h1 => by
     have := hform.deg; rw [h1, natDegree_one] at this; omega
   obtain ⟨hd0Impl, hcaseImpl⟩ := derivativeDistinct (PrimeFieldClosure p) p a N _ (CurvesImpl.mvPolynomialPolynomial_5 f)
       (CurvesImpl.mvPolynomialPolynomial_5 g)

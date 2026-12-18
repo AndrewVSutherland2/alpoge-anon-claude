@@ -1,6 +1,6 @@
 module
 public import P.SmallPlaneModels.SectionLatticeNorms.FrameCarrier
-public import P.SmallPlaneModels.SectionLatticeNorms.AbcAndLogarithmicRadicalBound
+public import P.SmallPlaneModels.SectionLatticeNorms.UMemIntegralClosureAtPlace2
 public import P.SmallPlaneModels.SectionLatticeNorms.PowMemTailGt
 
 @[expose] public section
@@ -40,7 +40,7 @@ theorem factorialMemTailGt_2 (hE : S.SubmoduleDegreeLeFrameTrivData E k n D)
     refine tailGtIffFrame.2 ⟨E.smul_mem _ hE1, fun c hc => ?_⟩
     have hu := hint c hc
     rw [map_smul]
-    refine Frame.abcAndLogarithmicRadicalBound_3 hu hr0 hr.le (hE.degree_le c) fun j hj => ?_
+    refine Frame.inv_smul_mem_integralClosureAtPlace hu hr0 hr.le (hE.degree_le c) fun j hj => ?_
     obtain ⟨q, rfl⟩ := Nat.exists_eq_add_of_lt (hj.trans_le (hE.degree_le c))
     have hw : (S.frame c).AddSubmonoidTotalDegreeCondition D ((S.frame c).triv k s) := hE.isBounded c s hs
     have hg : ∀ a, (S.frame c).AddSubmonoidTotalDegreeCondition D ((S.frame c).triv k (f a)) := fun a => hE.isBounded c _ (hfE a)

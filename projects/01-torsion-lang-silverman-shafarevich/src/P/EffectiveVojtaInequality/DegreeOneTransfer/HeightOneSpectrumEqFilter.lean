@@ -32,7 +32,7 @@ theorem uNeIdeal (bGt : NumberFieldMaxCondition) (finrankCastPos : NumberFieldId
   have hd : 0 ≤ d := by positivity
   have hD' : (D : F) ≠ 0 := valueNeZero_409 hD
   have hζ' : (ζ : F) ≠ 0 := valueNeZero_409 hValueNonneg_2
-  have differentiableOnEqExp : ∀ w : InfinitePlace F, Real.log (w ((ζ * D : 𝓞 F) : F)) = Real.log (w (ζ : F)) + Real.log (w (D : F)) := by
+  have argumentInProof_397 : ∀ w : InfinitePlace F, Real.log (w ((ζ * D : 𝓞 F) : F)) = Real.log (w (ζ : F)) + Real.log (w (D : F)) := by
     intro w
     rw [show ((ζ * D : 𝓞 F) : F) = (ζ : F) * (D : F) by push_cast; rfl, map_mul,
       Real.log_mul (InfinitePlace.pos_iff.mpr hζ').ne' (InfinitePlace.pos_iff.mpr hD').ne']
@@ -40,7 +40,7 @@ theorem uNeIdeal (bGt : NumberFieldMaxCondition) (finrankCastPos : NumberFieldId
       Real.log (w ((ζ * D : 𝓞 F) : F)) ≤ varLocalHeight D + 2 * d * logDiscr F := by
     intro w
     have h := abs_le.mp (hζ w)
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     simp only [t] at h
     constructor <;> linarith [h.1, h.2]
   have hPolynomialNeFindSpec : ζ * D ≠ 0 := mul_ne_zero hValueNonneg_2 hD

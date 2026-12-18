@@ -9,9 +9,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.NeZeroZModTheory
+namespace ArtinLSeries.ProductFamilyEstimates.NeZeroZModTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.CutOutInWeightImpl.IsAlgebraicCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProductFamilyEstimates.IsAlgebraicCondition
 
 private theorem indepIffMonoGt_2 {Γ Δ Δ' : Type} [Fintype Γ] [Fintype Δ] [Fintype Δ'] {A : MixedSampleSpace → Γ}
     {X : MixedSampleSpace → Δ'} (f : Δ' → Δ) (h : IsUniformLocal (pairVariables A X)) (hf : IsUniformLocal fun o => f (X o)) :
@@ -36,7 +36,7 @@ private theorem actGt_10 {w : PairMemDomUpperData} {Γ Δ Δ' : Type} [Fintype �
 
 private theorem famEqPush {w : PairMemDomUpperData} {Γ Δ : Type} [Fintype Γ] [Fintype Δ] (y : FamImpl w (Γ × Δ))
     (X : MixedSampleSpace → Δ) :
-    (FamImpl.proj y).Y X = (push (FamilyOperations.comapSubmodule (Equiv.prodComm Δ Γ) (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply _) y)).Y X := by
+    (FamImpl.proj y).Y X = (push (FamilyOperations.comap (Equiv.prodComm Δ Γ) (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply _) y)).Y X := by
   by_cases hU : ∃ U : MixedSampleSpace → Γ, IsUniformLocal (pairVariables X U)
   · rw [FamImpl.projIdentity_3 y hU.choose X (indepIff_3 hU.choose_spec)]
     show _ = submoduleInProof_145 _ X
@@ -63,8 +63,8 @@ theorem submoduleInProof_478 {w : PairMemDomUpperData} {σ₁ σ₀ : Type} [Fin
     rw [dite_eq_right (hk k)]
   have h1 := actGt_10 h (zMod_74 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35)
     (zModGt_28 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35)
-    (y.comapSubmodule (zMod_74 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35) (zModGt_28 N _ q _ submoduleInProof_35)) (fun _ _ => rfl)
-  have h2 := actInProof_6 h1 ((FamImpl.filterLocal (Γ := ZModSubmoduleCarrier N (univFilter_16 σ₁ σ₀) q submoduleInProof_35) ρ).comapSubmodule Prod.fst
+    (y.comap (zMod_74 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35) (zModGt_28 N _ q _ submoduleInProof_35)) (fun _ _ => rfl)
+  have h2 := actInProof_6 h1 ((FamImpl.filterLocal (Γ := ZModSubmoduleCarrier N (univFilter_16 σ₁ σ₀) q submoduleInProof_35) ρ).comap Prod.fst
     (helpersGt N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35))
   have h3 := actGt h2 (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply
     (Equiv.prodComm (ZModCarrier_4 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q')) (ZModSubmoduleCarrier N (univFilter_16 σ₁ σ₀) q submoduleInProof_35)))
@@ -86,4 +86,4 @@ theorem submoduleInProof_478 {w : PairMemDomUpperData} {σ₁ σ₀ : Type} [Fin
   have hl := ZMod.val_lt (d (Sum.inl k.1, k.2))
   simpa [isClosedLe, univFilter_16] using hl
 
-end ArtinLSeries.CutOutInWeightImpl.NeZeroZModTheory
+end ArtinLSeries.ProductFamilyEstimates.NeZeroZModTheory

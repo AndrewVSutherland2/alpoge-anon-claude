@@ -23,7 +23,7 @@ private lemma mvPolynomialIdentity_178 {K : Type} [Field K] [CharZero K] {ι : T
     mvPolynomialIdentity_9 (k := ℚ) x d (map (algebraMap ℤ ℚ) q)
 
 open Matrix in
-theorem existsMvPolynomialCard {G : ℕ → ℕ} (hG : ValuationCondition G) {g : ℕ} {k : Type} [Field k]
+theorem existsMvPolynomialCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g : ℕ} {k : Type} [Field k]
     [NumberField k] {θ : k} {ι : Type} [Fintype ι] {ρ : ι → MvPolynomial (Fin (r + 1)) k}
     (ω : MvPolynomialHomogeneousIsData_2 ρ) (hdata : IntermediateFieldAdjoinCondition_2 g θ ρ ω) {qs : MvPolynomial (Option (Fin (r + 1))) ℤ}
     {e : ℕ} {F : Type} [Field F] [Algebra k F] {z : Fin (r + 1) → F} {o : Fin (r + 1)}

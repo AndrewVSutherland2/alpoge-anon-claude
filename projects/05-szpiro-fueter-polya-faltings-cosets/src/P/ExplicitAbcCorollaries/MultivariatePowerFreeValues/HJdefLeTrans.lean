@@ -55,7 +55,7 @@ theorem hJdefLeTrans : CorollariesCondition_91 := by
     linarith
   obtain ⟨X₀, hValuationIdentity_3⟩ := eventually_atTop.1 logHeightLeFinrank
   refine ⟨X₀, fun X hX f u v D a H hf hdegImpl hcoefImpl hrootsInProof_8 ha haHImpl hH => ?_⟩
-  obtain ⟨hHzpos_2, hLogLeAbcStatement, maxNonnegative_9, hRatFuncEqHahnSeries⟩ := hValuationIdentity_3 X hX
+  obtain ⟨hHzpos_2, argumentInProof_292, maxNonnegative_9, hRatFuncEqHahnSeries⟩ := hValuationIdentity_3 X hX
   have hClosedBallMembership : 0 < X := by linarith
   have hCastNonnegIdentity_8 : (0 : ℝ) ≤ H := Nat.cast_nonneg _
   have hUnderIdentity : ∀ p : ℕ, H < p * z → X ^ (η / 2) < p := by

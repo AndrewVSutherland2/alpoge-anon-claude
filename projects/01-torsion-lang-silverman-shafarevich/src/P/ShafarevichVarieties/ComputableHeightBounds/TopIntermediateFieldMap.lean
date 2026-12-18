@@ -18,7 +18,7 @@ theorem submoduleMatrix_9.toRingHomEqFinrank {K : Type} [Field K] {c p : ℕ} (q
     simp
 
 theorem topIntermediateFieldMap : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → SpaceAnalyticAtCondition → CharZeroIntermediateFieldCondition_29 := by
-  intro o e ex ι K _ _ _ p m y τ π top algebraicIndependentElim hAlgebraMapNeZero_2 h
+  intro o e ex ι K _ _ _ p m y τ π top algebraicIndependentElim argumentInProof_406 h
   classical
   obtain ⟨q₀, ξ, δ, tb, e1, e2⟩ := ex K p τ (top ▸ IntermediateField.fg_adjoin_of_finite (Set.finite_range y)) algebraicIndependentElim
   choose q z t h1 h2 h3 using fun O : {O : ValuationSubring K // Over ℚ O} => h O.1 O.2
@@ -79,7 +79,7 @@ theorem topIntermediateFieldMap : CramerGeneratesSolutionsGlobalData → SizedSi
     with b a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe E
   refine ⟨_, a3, Q, a4Impl, c, ackBound_2, m, ackBound_3, fun a => finSumFinEquiv (.inl a), ξ ∘ finSumFinEquiv.symm, Z, fun l a => δ (finSumFinEquiv.symm a) (Z l), T, π,
     fun P _ w => (isTranscendenceBasisInProof_33.1.restrictScalars (R := ℤ) (algebraMap ℤ ℚ).injective_int).eq_zero_of_aeval_eq_zero P w, finSumFinEquiv.injective.comp Sum.inl_injective,
-    funext fun a => (e1 a).symm.trans (congrArg ξ (finSumFinEquiv.symm_apply_apply _).symm), hAlgebraMapNeZero_2, a7, fun i => ⟨isTranscendenceBasisInProof_33.1.ne_zero i, ackBound_5 _⟩, fun l => ⟨z0 l, valuationBoundContainsSpecialLe l⟩, fun h a i => ?_, a1, a2⟩
+    funext fun a => (e1 a).symm.trans (congrArg ξ (finSumFinEquiv.symm_apply_apply _).symm), argumentInProof_406, a7, fun i => ⟨isTranscendenceBasisInProof_33.1.ne_zero i, ackBound_5 _⟩, fun l => ⟨z0 l, valuationBoundContainsSpecialLe l⟩, fun h a i => ?_, a1, a2⟩
   refine (maxLeMaxRightMap h a fun x => δ (finSumFinEquiv.symm i) x / x).trans ((h2 (ε h) _ a).symm.trans ?_)
   rw [← e1, e2]
   exact if_congr finSumFinEquiv.symm_apply_eq rfl rfl

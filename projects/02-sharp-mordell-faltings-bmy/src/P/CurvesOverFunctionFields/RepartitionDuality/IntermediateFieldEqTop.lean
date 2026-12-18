@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ArithmeticPointsCondition
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl.ExtendScalarsAdjoinMapTheory
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds.ExtendScalarsAdjoinMapTheory
 
 open IntermediateField
 
@@ -59,4 +59,4 @@ theorem intermediateFieldEqTop_7 {K W : Type} [Field K] [Field W] [Algebra K W] 
   obtain ⟨z, hz, hzy⟩ := (IntermediateField.mem_map _).mp hm
   rwa [show z = ⟨y, hy⟩ from Subtype.ext hzy] at hz
 
-end Arithmetic.FunctionFieldCurves.PointsImpl.ExtendScalarsAdjoinMapTheory
+end Arithmetic.FunctionFieldCurves.ModuliBounds.ExtendScalarsAdjoinMapTheory

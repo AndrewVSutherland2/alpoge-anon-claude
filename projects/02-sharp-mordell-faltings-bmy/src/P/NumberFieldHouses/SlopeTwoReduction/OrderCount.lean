@@ -4,7 +4,7 @@ import P.NumberFieldHouses.SlopeTwoReduction.BirationalData
 import P.NumberFieldHouses.RestrictionOfScalars.InequalityFixedDegree
 
 namespace Arithmetic.Flat.One
-open E.LamIdentityAbcStatementCondition Arithmetic.AllDegreesForm.KeepKeepData BinaryForms BinaryForms.MonicCondition
+open E.ConstantTowerBounds Arithmetic.AllDegreesForm.KeepKeepData BinaryForms BinaryForms.MonicCondition
 open SubIffFamCondition_2 (belowInProof_4)
 open TowerConstantsImpl (belowInProof_3)
 

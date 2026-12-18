@@ -96,7 +96,7 @@ theorem addIdentity_383 : pairing L G = pairing G G + pairing B G ∧ pairing L 
 
 omit [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K] in
 theorem setoidIdentity_24 {c e} (hce : c ≠ e) : G.pointFiltration c = L.pointFiltration c ⊞₂ B.pointFiltration e := by
-  rw [h.setoidInProof, IdealIndRenameBindData.equivEqZero (B.setoidInProof_4 hce) (setoidInProof_6 h.1 hce)]
+  rw [h.setoidInProof, ConePairingsCancelAt.equivEqZero (B.setoidInProof_4 hce) (setoidInProof_6 h.1 hce)]
 
 include hw
 

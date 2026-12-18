@@ -19,7 +19,7 @@ variable {p : ℕ} [Fact p.Prime] {n r : ℕ} [NeZero (p ^ n)] {ν Θ D : Type} 
 
 theorem distLePow_37 {W : ResidueGaussianGeometry p} {S : ℝ} (hS : 100 ≤ S) (hq₁ : (p : ℝ) ^ n * S ^ 80 ≤ q₁)
     (X : Fin (r + 1) × ν → MixedSampleSpace → D → ZMod q₁) {T : MixedSampleSpace → Θ} (hU : IsUniformLocal (pairVariables (fun o x => X x o) T))
-    (differentiableOnEqExp : Real.log (Fintype.card ((Fin (r + 1) × ν → D → ZMod q₁) × Θ)) ≤ S ^ 2)
+    (argumentInProof_397 : Real.log (Fintype.card ((Fin (r + 1) × ν → D → ZMod q₁) × Θ)) ≤ S ^ 2)
     (F₀ : Fin (r + 1) × ν → MixedSampleSpace → D → ZMod (p ^ n)) (Q : Fin (r + 1) × ν → MixedSampleSpace → D → Fin (q₁ / p ^ n))
     (hAevalEqDerivation : IsUniformLocal (pairVariables (pairVariables (fun o x => F₀ x o) fun o x => Q x o) T))
     (hpr : eventProbability (fun o => ∃ x j, X x o j ≠ mulEqSubring (p ^ n) q₁ (F₀ x o j) (Q x o j)) ≤ S ^ (-78 : ℝ))
@@ -107,7 +107,7 @@ theorem distLePow_37 {W : ResidueGaussianGeometry p} {S : ℝ} (hS : 100 ≤ S) 
     · rw [h0]
       simp only [Nat.cast_zero, Real.log_zero]
       positivity
-    · exact (Real.log_le_log (by exact_mod_cast h0) (by exact_mod_cast hcle)).trans differentiableOnEqExp
+    · exact (Real.log_le_log (by exact_mod_cast h0) (by exact_mod_cast hcle)).trans argumentInProof_397
   have hLogNonneg : 0 ≤ Real.log (Fintype.card (Θ × ({x : Fin (r + 1) × ν // x.1 < l} → D → ZMod q₁)) : ℕ) :=
     Real.log_natCast_nonneg _
   set a : ℝ := S ^ (-14 : ℝ) with ha

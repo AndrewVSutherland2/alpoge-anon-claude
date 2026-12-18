@@ -36,11 +36,11 @@ theorem logBound_72 : -log (1 - exp (-log 2 / 4)) ≤ 3 * log 2 - 0.2143 := by
   have hu : (0.1591 : ℝ) ≤ 1 - exp (-log 2 / 4) := by linarith
   have hValuationEqZeroLtIff_2 : 0 < 1 - exp (-log 2 / 4) := by linarith
   have hinv : (8 * (1 - exp (-log 2 / 4)))⁻¹ ≤ (8 * (0.1591 : ℝ))⁻¹ := by gcongr
-  have differentiableOnEqExp := log_le_sub_one_of_pos (inv_pos.mpr (by positivity :
+  have argumentInProof_397 := log_le_sub_one_of_pos (inv_pos.mpr (by positivity :
     (0 : ℝ) < 8 * (1 - exp (-log 2 / 4))))
   rw [log_inv, log_mul (by norm_num) hValuationEqZeroLtIff_2.ne', show (8 : ℝ) = 2 ^ 3 by norm_num,
-    log_pow] at differentiableOnEqExp
-  norm_num at hinv differentiableOnEqExp ⊢
+    log_pow] at argumentInProof_397
+  norm_num at hinv argumentInProof_397 ⊢
   linarith
 
 private theorem addLeMul_32 (t s : ℝ) (ht : 5 ≤ t) (hs : 1.44269 ≤ s) :
@@ -53,7 +53,7 @@ theorem logLogPos_4 : LogCondition_15 := by
   have hHarmonic := log_two_lt_d9
   have ht0Impl : (5 : ℝ) ≤ t := by exact_mod_cast ht
   have hRangeEqHarmonic := logLtHarmonic h
-  have differentiableOnEqExp := logBound_72
+  have argumentInProof_397 := logBound_72
   set ℓ := log 2
   have hD : -((4 * t * (h + 3) : ℕ) : ℝ) / (4 * t / ℓ) = -((h : ℝ) + 3) * ℓ := by
     field_simp; push_cast; ring
@@ -71,7 +71,7 @@ theorem logLogPos_4 : LogCondition_15 := by
           mul_le_mul_of_nonneg_left hRangeEqHarmonic.le (by positivity)
   have valuationWithZero_4 : 4 * (t : ℝ) * s * (-log (1 - exp (-ℓ / 4))) ≤ 12 * t - 0.8572 * t * s :=
     calc 4 * (t : ℝ) * s * (-log (1 - exp (-ℓ / 4))) ≤ 4 * (t : ℝ) * s * (3 * ℓ - 0.2143) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       _ = 12 * t - 0.8572 * t * s := by linear_combination (12 * (t : ℝ)) * hMulEqInvMulCancel
   unfold ParWidthFactorialBoundTestData expLog_2
   have h8Impl : ((2 : ℕ) : ℝ) ^ h * exp (-((h : ℝ) + 3) * ℓ) = 1 / 8 := by

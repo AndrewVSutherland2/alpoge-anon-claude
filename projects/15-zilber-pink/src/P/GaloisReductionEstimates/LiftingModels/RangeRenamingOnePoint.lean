@@ -3,7 +3,7 @@ module
 public import P.GaloisReductionEstimates.LiftingModels.OnePointZMod
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
-export _root_.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData (isClosedInProof_4)
+export _root_.ArithmeticProofFramework.ResidueGeometry.RenamedBlock (isClosedInProof_4)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 export _root_.ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory (dependsOnSubmoduleSize zIdentity_4)
@@ -79,7 +79,7 @@ private theorem sizeZModEq {q l : ℕ} (hq : 2 ≤ q) {ω ω' : MixedSampleSpace
   exact Fin.ext this
 
 theorem depDependsOn {g : stableGLModPow p j} {i : ℕ} {σ : Type} [Fintype σ] (ι : σ → ℕ) (hι : ∀ α, ι α ≠ i)
-    {y : W.M.F} (hy : IsFixedByStabilizer (fun ω α => evenForm (column g (ι α)) ω) y) : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y := by
+    {y : W.M.F} (hy : IsFixedByStabilizer (fun ω α => evenForm (column g (ι α)) ω) y) : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y := by
   classical
   refine ((hy.smul (stableGLToRenaming (p ^ (j + 1)) evenEmbedding g)⁻¹).renamingZIdentity
     (I := Finset.univ.image fun α => coordIndex (p ^ (j + 1)) (evenEmbedding (ι α)))
@@ -91,11 +91,11 @@ theorem depDependsOn {g : stableGLModPow p j} {i : ℕ} {σ : Type} [Fintype σ]
     exact fun α _ e => hι α (evenEmbedding.injective (congrArg Prod.snd e))
 
 theorem monoInProof_12 {g : stableGLModPow p j} {i l : ℕ} (hl : l ≠ i) {y : W.M.F} (hy : IsFixedByStabilizer (evenForm (column g l)) y) :
-    (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y :=
+    (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y :=
   depDependsOn (σ := Unit) (fun _ => l) (fun _ => hl) (hy.mono fun _ _ e => congrFun e ())
 
 theorem monoSetoid {g : stableGLModPow p j} {i : ℕ} (hg : ∀ l < i, column g l = basisVec l) {y : W.M.F}
-    (hy : IsFixedByStabilizer (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding i)) y) : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y := by
+    (hy : IsFixedByStabilizer (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding i)) y) : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y := by
   refine depDependsOn (σ := Fin i) Fin.val (fun α => α.2.ne)
     (hy.mono fun x x' e => funext fun ⟨n, hn⟩ => ?_)
   obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hn
@@ -106,14 +106,14 @@ theorem monoSetoid {g : stableGLModPow p j} {i : ℕ} (hg : ∀ l < i, column g 
 
 theorem fixMatrixZMod {g : stableGLModPow p j} {i n : ℕ} (hg : stableGL.ActsBelow g n) (hi : i < n) {I : Finset MixedAlphabetIndex}
     (hI : Disjoint (coordIndices (p ^ (j + 1)) evenEmbedding n) I) {y : W.M.F} (hy : RenamingDisjointCondition I y) :
-    (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W y := by
+    (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W y := by
   have e : (stableGLToRenaming (p ^ (j + 1)) evenEmbedding g)⁻¹ • y = y := hy _ _ (renamingMatrixZMod evenEmbedding powBoundInProof_21 hg).fderivIdentity hI.symm
-  show StepIntegrableCondition W {coordIndex _ _} ((stableGLToRenaming _ evenEmbedding g)⁻¹ • y)
+  show StepsMemDisjointStepClosure W {coordIndex _ _} ((stableGLToRenaming _ evenEmbedding g)⁻¹ • y)
   rw [e]
   exact hy.existsMvPolynomialAeval (Finset.disjoint_singleton_left.2 (Finset.disjoint_left.1 hI (iffDisjointDisjointRight.2 hi)))
 
-theorem matrixIdentity_362 {B : FamElimInrDepNilData} {x y u : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.subalgebraMvPolynomial W y)
-    (hu : B.subalgebraMvPolynomial W u) : conePairing (x ⊞₂ y) u = conePairing y u := by
+theorem matrixIdentity_362 {B : RenamedBlock} {x y u : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.InvSmulStepsMemDisjointStepClosure W y)
+    (hu : B.InvSmulStepsMemDisjointStepClosure W u) : conePairing (x ⊞₂ y) u = conePairing y u := by
   have hK : SmulBoxSpanDisjointUnionRightData (Set.range fun c : ℝ≥0 => c • x) := ⟨⟨0, RadialMetricAction.valueEqZero_3 x⟩,
     by rintro c _ ⟨c', rfl⟩; exact ⟨c * c', mul_smul c c' x⟩,
     by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩; exact ⟨a + b, (addIdentity_5 a b x).symm⟩⟩
@@ -125,7 +125,7 @@ theorem matrixIdentity_362 {B : FamElimInrDepNilData} {x y u : W.M.F} (hN : IsPo
 
 theorem isFiniteMeasureGtIndicatorIdentity (g : stableGLModPow p j) (s : Finset ℕ) {x : ℕ → W.M.F}
     (hx : ∀ l, IsPolarToInvariants (x l) ∧ IsFixedByStabilizer (evenForm (column g l)) (x l)) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ l ∈ s, x l ∈ 𝒦 := by
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ l ∈ s, x l ∈ 𝒦 := by
   obtain ⟨𝒦, spanInProof_19, hx', -⟩ := matrixConditionMembership (σ := s) (Z := fun α => evenForm (column g α))
     (iffCardSubmoduleIndep.1 (submoduleZModGt g (Function.Embedding.subtype _))).2 (x := fun α => x α) fun α => hx α
   exact ⟨𝒦, spanInProof_19, fun l hl => hx' ⟨l, hl⟩⟩
@@ -171,8 +171,8 @@ theorem matrixConditionSubmoduleZMod_3 {a : VectorModPow p j} (ha : reduceModP a
 theorem powEqMul_5 {a : VectorModPow p j} (ha : reduceModP a ≠ 0) : radius (G.up (j + 1) (evenForm a)) ^ 2 = j * windowMass η :=
   IsGoodRule.powEqFinrank h hG ((submoduleZMod_15 ha).comp (polynomialIdentityZMod (Nat.le_succ j)))
 
-theorem eraseInProof (g : stableGLModPow p j) (i : ℕ) (s : Finset ℕ) : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W (columnBoxSum G g (s.erase i)) :=
-  (FamElimInrDepNilData.isClosedInProof_4 _).1.spanInProof fun l hl =>
+theorem eraseInProof (g : stableGLModPow p j) (i : ℕ) (s : Finset ℕ) : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W (columnBoxSum G g (s.erase i)) :=
+  (RenamedBlock.isClosedInProof_4 _).1.spanInProof fun l hl =>
     monoInProof_12 (Finset.ne_of_mem_erase hl) (matrixConditionSubmoduleZMod h hG (zModNeZero g l)).2
 
 theorem rangeRenamingEqSubmoduleZMod (g : stableGLModPow p j) (i : ℕ) : ∀ᶠ n in atTop,
@@ -193,7 +193,7 @@ theorem onePointEqSubmoduleZMod (g : stableGLModPow p j) (i : ℕ) :
   simp only [Finset.mem_singleton, ite_true]
   exact congrArg _ (spanIdentity fun l hl => by simp [Finset.ne_of_mem_erase hl])
 
-theorem matrixIdentity_132 {g : stableGLModPow p j} {i : ℕ} {u : W.M.F} (hu : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W u) : ∀ᶠ n in atTop,
+theorem matrixIdentity_132 {g : stableGLModPow p j} {i : ℕ} {u : W.M.F} (hu : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W u) : ∀ᶠ n in atTop,
     conePairing (subspaceFiltration G (Submodule.span (ZMod p) {reduceModP (column g i)}) n) u = conePairing (coordBoxSum G n) u ∧
     conePairing (columnBoxSum G g ((Finset.range n).erase i)) u = conePairing (coordBoxSum G n) u := by
   filter_upwards [rangeRenamingEqSubmoduleZMod h hG g i, onePointEqSubmoduleZMod h hG g i] with n hV hz

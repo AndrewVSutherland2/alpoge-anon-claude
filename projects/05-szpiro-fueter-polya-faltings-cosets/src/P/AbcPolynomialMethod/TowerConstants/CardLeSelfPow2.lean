@@ -75,7 +75,7 @@ theorem cardIdentityPowBound (hL : LogCardCondition_2) {T : FinDecDepRulesData} 
           Nat.mul_le_mul (le_trans (by norm_num) (Nat.pow_le_pow_left hQ 3)) (Nat.pow_le_pow_left h₁ 3)
       _ = Q ^ 9 := by ring
       _ ≤ Q ^ 200 := Nat.pow_le_pow_right (by omega) (by norm_num)
-  obtain ⟨t, elimInProof_170, hK, differentiableOnEqExp⟩ := genEqAlgebraMap (Q := ((100 * m ^ 3 : ℕ) : ℝ)) (J := J)
+  obtain ⟨t, elimInProof_170, hK, argumentInProof_397⟩ := genEqAlgebraMap (Q := ((100 * m ^ 3 : ℕ) : ℝ)) (J := J)
     (by exact_mod_cast le_trans (by norm_num) hQ) k1Impl
     ((Nat.cast_le.2 (maxLePow_17 hQ hMulLeQ)).trans_eq (Nat.cast_pow _ _))
     ((Nat.cast_pow _ _).symm.trans_le ((Nat.cast_le.2 low).trans hJImpl))
@@ -85,8 +85,8 @@ theorem cardIdentityPowBound (hL : LogCardCondition_2) {T : FinDecDepRulesData} 
     refine le_trans (le_of_eq ?_) (Nat.cast_le.2 expIdentity)
     push_cast
     norm_num
-  obtain ⟨s₁, s₂⟩ := filterInProof_2.liouvilleInProof_18 varArithmetic T.n _ _ _ _ J t (containsSpecialLinearMax_2 hT hK differentiableOnEqExp) hQ hMulLeQ elimInProof_170
-  obtain ⟨S, num, factorialBound, sizes⟩ := hL d (DoubleFactorialPiLeFourTheory.degLog_2 d) T.n J t _ n0 hT hK differentiableOnEqExp s₁ s₂
+  obtain ⟨s₁, s₂⟩ := filterInProof_2.liouvilleInProof_18 varArithmetic T.n _ _ _ _ J t (containsSpecialLinearMax_2 hT hK argumentInProof_397) hQ hMulLeQ elimInProof_170
+  obtain ⟨S, num, factorialBound, sizes⟩ := hL d (DoubleFactorialPiLeFourTheory.degLog_2 d) T.n J t _ n0 hT hK argumentInProof_397 s₁ s₂
   exact varArithmetic_2 varArithmetic filterInProof_2 ⟨num, factorialBound, hQ, n0, hMulLeQ, elimInProof_170, sizes⟩ hyp
     (Nat.pow_le_pow_right (by omega) (by omega))
 
@@ -94,11 +94,11 @@ open AtomRulesTheory in
 theorem filterHxSubmodule {T : FinDecDepRulesData} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} {m Q : ℕ} {J : ℝ} (hH : OrderReductionHypotheses T s m) (hJ0Impl : 0 ≤ J)
     (hF : ArithmeticPrimeCondition T s m Q J) : PrimeNeZeroCondition_75 T s m Q J := by
   have hIntegrableOnEqBy := filterInProof.hxSubmodule filterInProof.atomSup
-  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokRelativeInequalityAt relativeInequalityAtDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
-  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
+  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokAtom atomDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
+  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 atomDistCondition hokAtom cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
+  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup atomDistCondition hokAtom cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
     filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.uniformMordellCountSharpEqRoot relAbsSub
+  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.ruleTerms_spec relAbsSub
   have hT := hH.wf
   intro M hM hMJ
   obtain ⟨q, hq, hMStrictBound, hq2Impl, hqyImpl⟩ := hF M hM hMJ
@@ -137,7 +137,7 @@ theorem filterHxSubmodule {T : FinDecDepRulesData} {s : PrimePowerModules.Ultraf
   exact ht.trans (add_le_add le_rfl he)
 
 open AtomRulesTheory in
-theorem cardLeSelfPow : AbcStatementRelativeInequalityAt_3 := by
+theorem cardLeSelfPow : RuleCriterionBudgetOfPrimeFamilies := by
   intro hL T a hT hτ hι hn
   have hk : 1 ≤ T.k := hT.card.2.2
   have hPowLeT_2 : T.k + 1 ≤ 20 * T.k ^ 4 := (eqZeroOrPosLeSelfPow T.k 1 (2 * T.k * 1) 1 1 hk rfl (by norm_num) le_rfl (by norm_num)).1
@@ -156,7 +156,7 @@ theorem cardLeSelfPow : AbcStatementRelativeInequalityAt_3 := by
   obtain ⟨hkN, hPowBound_4, hkp, hDifferentiableOnEqPullIff⟩ :=
     eqZeroOrPos_2 T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) p s.N σ hk rfl hSqrtEqSqrtLeSqrt hsN hMinpolyIdentity_5 hCardEqLeAddRight
   refine ⟨p, hp, s.N * σ, hHkillMvPolynomial, hkp, hkN, hPowBound_4, fun y' hy' => ?_⟩
-  obtain ⟨hAlgebraMapNeZero, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
+  obtain ⟨argumentInProof_405, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
   have injectiveAlgebraMap_26 := hR y' hy'
   have hdpImpl := tauArithmeticNonneg T _ J q y e hT hIdealEqBy hV
   intro r hr
@@ -170,7 +170,7 @@ theorem cardLeSelfPow : AbcStatementRelativeInequalityAt_3 := by
     have : (0 : ℝ) ≤ T.k := Nat.cast_nonneg _
     linarith
   obtain ⟨hC0Impl, hC⟩ := sumCondition r.pl (fun f => Arithmetic.intLogHeight (y r.z f.ϖ) / J * f.g) T.k (3 * T.k) hlen (by positivity) hc
-  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl hAlgebraMapNeZero hC0Impl hC hValueNonneg_24 hKBound_4
+  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl argumentInProof_405 hC0Impl hC hValueNonneg_24 hKBound_4
   have hRelDepIdentity : 0 < G.relDep s ζ E σ := by
     by_contra h
     push_neg at h

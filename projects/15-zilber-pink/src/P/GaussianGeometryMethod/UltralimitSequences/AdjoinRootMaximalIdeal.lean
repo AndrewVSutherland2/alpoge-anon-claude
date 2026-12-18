@@ -12,17 +12,17 @@ open UltrafilterFilterAtTopUniformOnData
 
 variable {R : UltrafilterFilterAtTopUniformOnData} {τ : Type} [Fintype τ]
 
-theorem belowInProof_2 {Y : submoduleProjectiveVarieties} {N N' : ℕ → ℝ} (h : R.BelowInProof Y N) {u : uniformOnInProof}
+theorem belowInProof_2 {Y : IntVariableSeq} {N N' : ℕ → ℝ} (h : R.BelowInProof Y N) {u : IntSeq}
     (hu : ∀ᶠ i in (R.U : Filter ℕ), |(u i : ℝ)| * N i ≤ N' i) : R.BelowInProof (u • Y) N' := by
   refine FilterRealCondition.mono' h (Eventually.of_forall fun _ => measureReal_nonneg) (hu.mono fun i hi => ?_)
   refine measureReal_mono fun ω (hω : N' i < _) => ?_
   simp only [mulIdentity_127, Int.cast_mul, abs_mul] at hω
   exact lt_of_mul_lt_mul_left (hi.trans_lt hω) (abs_nonneg _)
 
-theorem expGt_4 {Z : submoduleProjectiveVarieties} {V : τ → submoduleProjectiveVarieties} (l : ∀ i, Loc (Z i)) (l' : ∀ β i, Loc (V β i))
+theorem expGt_4 {Z : IntVariableSeq} {V : τ → IntVariableSeq} (l : ∀ i, Loc (Z i)) (l' : ∀ β i, Loc (V β i))
     (h : R.ProdRealCondition Z V) (β : τ) :
     R.FilterRealCondition fun i =>
-      fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, V β i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (V β i))) := by
+      tvDist (productUniformMeasure.map fun ω => (Z i ω, V β i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (V β i))) := by
   refine FilterRealCondition.mono h (fun _ => valueNonneg_27 _ _) fun i => ?_
   have hV := measurableGt_2 (l' · i)
   have key := ciSupLeMapMeasureRealApplyLe (productUniformMeasure.map fun ω => (Z i ω, fun α => V α i ω))
@@ -32,32 +32,32 @@ theorem expGt_4 {Z : submoduleProjectiveVarieties} {V : τ → submoduleProjecti
     Measure.map_map Measurable.of_discrete hV] at key
   exact key
 
-theorem addGtOneMul {Z : submoduleProjectiveVarieties} {z} {V : τ → submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition Z z) (l : ∀ β i, Loc (V β i))
-    (hi : R.ProdRealCondition Z V) (u : uniformOnInProof) (β : τ)
+theorem addGtOneMul {Z : IntVariableSeq} {z} {V : τ → IntVariableSeq} (h : R.MeasureUniformOnCondition Z z) (l : ∀ β i, Loc (V β i))
+    (hi : R.ProdRealCondition Z V) (u : IntSeq) (β : τ)
     (hb : R.BelowInProof (u • V β) fun i => Real.exp (z i) / R.J i) :
     R.MeasureUniformOnCondition (Z + u • V β) z ∧ R.ProdRealCondition (Z + u • V β) V :=
   addGt_9 h l hi (fun i x => u i * x β) ⟨1, by simp only [one_mul]; exact hb⟩
 
-theorem measureRealNonneg_2 {Z Z' : submoduleProjectiveVarieties} {z} (h : R.MeasureUniformOnCondition Z z) (l : ∀ i, Loc (Z' i))
+theorem measureRealNonneg_2 {Z Z' : IntVariableSeq} {z} (h : R.MeasureUniformOnCondition Z z) (l : ∀ i, Loc (Z' i))
     (e : R.RealCondition_2 Z Z') : R.MeasureUniformOnCondition Z' z :=
   LocMeasureCondition_2.monoValueNonneg_2 h (fun _ => l) (monoValueNonneg_3 h.1 (fun _ => l) fun _ => e)
 
-theorem realCondition_2 (V : submoduleProjectiveVarieties) {Z Z' : submoduleProjectiveVarieties} (e : R.RealCondition_2 Z Z') : R.RealCondition_2 (V + Z) (V + Z') := by
+theorem realCondition_2 (V : IntVariableSeq) {Z Z' : IntVariableSeq} (e : R.RealCondition_2 Z Z') : R.RealCondition_2 (V + Z) (V + Z') := by
   simpa only [RealCondition_2, Pi.add_apply, ne_eq, add_right_inj] using e
 
-theorem finCasesInProof {X Y : submoduleProjectiveVarieties} {x y} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y]) :
+theorem finCasesInProof {X Y : IntVariableSeq} {x y} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y]) :
     R.LocMeasureCondition_2 ![Y, X] ![y, x] := by
   convert h.comp (Equiv.swap (0 : Fin 2) 1).toEmbedding using 1 <;>
     funext j <;> fin_cases j <;> rfl
 
-theorem measureRealNonneg {Z : submoduleProjectiveVarieties} {z} {V : τ → submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition Z z) (l : ∀ β i, Loc (V β i))
+theorem measureRealNonneg {Z : IntVariableSeq} {z} {V : τ → IntVariableSeq} (h : R.MeasureUniformOnCondition Z z) (l : ∀ β i, Loc (V β i))
     (hi : R.ProdRealCondition Z V) (β : τ) {v} (hvImpl : R.MeasureUniformOnCondition (V β) v) : R.LocMeasureCondition_2 ![Z, V β] ![z, v] := by
   have ho := LocMeasureCondition_2.option hvImpl h (hi.comp (h.1 ()) l fun (_ : Unit) _ x => x β)
   let e : Fin 2 ↪ Option Unit :=
     ⟨![none, some ()], fun a b hab => by fin_cases a <;> fin_cases b <;> simp_all⟩
   convert ho.comp e using 1 <;> funext j <;> fin_cases j <;> rfl
 
-theorem finInfLeExp {u : uniformOnInProof} (hu : ∀ i, 0 ≤ u i) {z : ℕ → ℕ → ℝ} {r : ℕ}
+theorem finInfLeExp {u : IntSeq} (hu : ∀ i, 0 ≤ u i) {z : ℕ → ℕ → ℝ} {r : ℕ}
     (h : ∀ α < r, ∀ᶠ i in (R.U : Filter ℕ),
       R.J i * u i * Real.exp (z (α + 1) i) ≤ Real.exp (z α i)) :
     ∀ᶠ i in (R.U : Filter ℕ), |((u ^ r) i : ℝ)| * Real.exp (z r i) ≤ Real.exp (z 0 i) := by
@@ -82,7 +82,7 @@ theorem finInfLeExp {u : uniformOnInProof} (hu : ∀ i, 0 ≤ u i) {z : ℕ → 
   simpa [Pi.pow_apply, abs_pow, abs_of_nonneg hu'] using hi
 
 theorem finInfNonneg (𝔭 : valuationSubringInProof) (i : ℕ) : 0 ≤ 𝔭.finInf i := by
-  cases 𝔭 <;> simp [valuationSubringInProof.finInf, coeffEqSupport]
+  cases 𝔭 <;> simp [valuationSubringInProof.finInf, castNatSeq]
 
 noncomputable abbrev zModGtSub (R : UltrafilterFilterAtTopUniformOnData) (i : ℕ) : ℝ := Real.log (2 * R.J i ^ 2 * R.P₀ i)
 
@@ -98,10 +98,10 @@ theorem expEqPow_3 {i : ℕ} (hJImpl : 1 ≤ R.J i) : Real.exp (zModGtSub R i) =
   Real.exp_log (by linarith [oneLePow_5 hJImpl])
 
 theorem tendstoGtFilter_2 : Tendsto (fun i => zModGtSub R i / R.J i) (R.U : Filter ℕ) (𝓝 0) := by
-  have differentiableOnEqExp := (Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp
+  have argumentInProof_397 := (Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp
     (tendstoFilter (R := R))).const_mul 13
-  rw [mul_zero] at differentiableOnEqExp
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds differentiableOnEqExp ?_ ?_ <;>
+  rw [mul_zero] at argumentInProof_397
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds argumentInProof_397 ?_ ?_ <;>
     filter_upwards [tendstoFilter.eventually_ge_atTop 4] with i hJImpl
   · exact div_nonneg (Real.log_nonneg (oneLePow_5 (by linarith))) (by linarith)
   have hP : (R.P₀ i : ℝ) ≤ 2 * R.J i ^ 10 := by
@@ -139,7 +139,7 @@ theorem finInProof_4 (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof 
   refine ⟨hP.mono fun i hi => (Finset.mem_filter.1 hi).2.two_le, ⟨11, ?_⟩, fun _ h => by cases h⟩
   filter_upwards [hP, tendstoFilter.eventually_ge_atTop 2] with i hi hJImpl
   rw [show (11 : ℝ) * R.J i = ((11 : ℕ) : ℝ) * R.J i by norm_num, Real.exp_nat_mul]
-  simp only [coeffEqSupport, valuationSubringInProof.u, Int.cast_natCast, Nat.abs_cast]
+  simp only [castNatSeq, valuationSubringInProof.u, Int.cast_natCast, Nat.abs_cast]
   exact (powBoundInProof_1905 hi hJImpl).trans (pow_le_pow_left₀ (by linarith)
     (by linarith [Real.add_one_le_exp (R.J i)]) 11)
 
@@ -158,22 +158,22 @@ theorem oneLeExp (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) {
         nlinarith [show R.logInProof_17 i = Real.log (R.J i) ^ 2 from rfl,
           Real.log_nonneg (by linarith : (1 : ℝ) ≤ R.J i)])
 
-def adjoinRootMaximalIdeal (Q : ℕ → ℕ) (X X₂ : submoduleProjectiveVarieties) : submoduleProjectiveVarieties := fun i ω => (X₂ i ω - X i ω) / Q i
+def adjoinRootMaximalIdeal (Q : ℕ → ℕ) (X X₂ : IntVariableSeq) : IntVariableSeq := fun i ω => (X₂ i ω - X i ω) / Q i
 
-theorem locInProof_20 (Q : ℕ → ℕ) {X X₂ : submoduleProjectiveVarieties} (l : ∀ i, Loc (X i)) (l₂ : ∀ i, Loc (X₂ i)) (i : ℕ) :
+theorem locInProof_20 (Q : ℕ → ℕ) {X X₂ : IntVariableSeq} (l : ∀ i, Loc (X i)) (l₂ : ∀ i, Loc (X₂ i)) (i : ℕ) :
     Loc (adjoinRootMaximalIdeal Q X X₂ i) :=
   ((l₂ i).evalEqZero (l i)).comp fun p => (p.1 - p.2) / (Q i : ℤ)
 
-theorem realCondition {Q : ℕ → ℕ} {X X₂ : submoduleProjectiveVarieties} (h : R.RealZMODCondition Q X X₂) :
-    R.RealCondition_2 X₂ (X + coeffEqSupport Q • adjoinRootMaximalIdeal Q X X₂) := by
+theorem realCondition {Q : ℕ → ℕ} {X X₂ : IntVariableSeq} (h : R.RealZMODCondition Q X X₂) :
+    R.RealCondition_2 X₂ (X + castNatSeq Q • adjoinRootMaximalIdeal Q X X₂) := by
   refine FilterRealCondition.mono h (fun _ => measureReal_nonneg) fun i => measureReal_mono fun ω hω => ?_
   simp only [Set.mem_ofPred_eq] at hω ⊢
   intro hc
   apply hω
-  simp only [Pi.add_apply, mulIdentity_127, adjoinRootMaximalIdeal, coeffEqSupport, Int.mul_ediv_cancel' hc.dvd]
+  simp only [Pi.add_apply, mulIdentity_127, adjoinRootMaximalIdeal, castNatSeq, Int.mul_ediv_cancel' hc.dvd]
   ring
 
-theorem belowInProof_6 (Q : ℕ → ℕ) {X X₂ : submoduleProjectiveVarieties} {z} (h : R.MeasureUniformOnCondition X z) (h₂ : R.MeasureUniformOnCondition X₂ z)
+theorem belowInProof_6 (Q : ℕ → ℕ) {X X₂ : IntVariableSeq} {z} (h : R.MeasureUniformOnCondition X z) (h₂ : R.MeasureUniformOnCondition X₂ z)
     {N : ℕ → ℝ} (hN : ∀ᶠ i in (R.U : Filter ℕ), 2 * Real.exp (z i) ≤ N i) :
     R.BelowInProof (adjoinRootMaximalIdeal Q X X₂) N := by
   refine FilterRealCondition.mono' (h.finitePlaceEqFinrank.add h₂.finitePlaceEqFinrank) (Eventually.of_forall fun _ => measureReal_nonneg)

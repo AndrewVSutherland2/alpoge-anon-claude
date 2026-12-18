@@ -21,7 +21,7 @@ theorem matrixInProof_149 {w₁ w₂ v₁ v₂ : S.TorCondition} (h : S.CondSucc
   IsBigO.trans_isLittleO (.of_bound' (.of_forall fun _ =>
     (Real.norm_of_nonneg dist_nonneg).trans_le ((RadialMetricAction.distBound _ _ _ _).trans (le_abs_self _)))) (h.add h')
 
-theorem rootFilterPrimesGt {Z : Unit → submoduleProjectiveVarieties} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
+theorem rootFilterPrimesGt {Z : Unit → IntVariableSeq} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
     S.CondSuccCondition (fun p => S.ζ p (E p) a) fun p => S.ζ p (E' p) a := by
   have root : (fun p => √(ResidueGeometry.H fun ω => E p () ω - E' p () ω)) =o[R.filterPrimes] fun _ => (1 : ℝ) :=
     (isLittleO_one_iff ℝ).2 (by simpa using (tendstoGtFilterPrimes h h').sqrt)

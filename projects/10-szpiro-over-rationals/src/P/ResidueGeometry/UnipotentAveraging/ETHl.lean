@@ -122,7 +122,7 @@ def resLog {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A)
 theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : ℝ} (h : d.NumberFieldAlgebraMapCondition C) {n C₀ m b c : ℕ} {C₁ J t : ℝ} (h₀ : 10 ≤ C₀)
     (aevalEqZero : n ≤ m) (hMBound_15 : C₀ ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : 17 * 1755 ^ n + m + 5 ≤ b)
     (hc : 1729 * 2 ^ n ≤ c)
-    (hT : 10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ t) (finsuppSingle_53 : t ^ (b * c) ≤ J) (differentiableOnEqExp : Real.log J ≤ t) :
+    (hT : 10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ t) (finsuppSingle_53 : t ^ (b * c) ≤ J) (argumentInProof_397 : Real.log J ≤ t) :
     resLog d (fun p _ _ _ 𝒥 => LamSubmoduleCondition (p := p) 𝒥) n C₀ C₁ b
       (max (b * c) (10 * ((n + 4) * C₀ + 21))) J t := by
   have two : 1 ≤ 2 ^ n := Nat.one_le_two_pow
@@ -143,7 +143,7 @@ theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : �
         _ ≤ t ^ (b - 1) * t / 2 := by gcongr; linarith
         _ = t ^ b / 2 := by rw [← pow_succ, Nat.sub_add_cancel (by omega)]
         _ ≤ l := hl
-    refine ⟨hT, hpowImpl, ?_, differentiableOnEqExp⟩
+    refine ⟨hT, hpowImpl, ?_, argumentInProof_397⟩
     calc l ^ c ≤ (t ^ b) ^ c := pow_le_pow_left₀ (le_trans (by positivity) hpowImpl) hl' c
       _ ≤ J := by rwa [← pow_mul]
   have H := fun l hl hl' => all ⟨J, l⟩ (ok l hl hl')

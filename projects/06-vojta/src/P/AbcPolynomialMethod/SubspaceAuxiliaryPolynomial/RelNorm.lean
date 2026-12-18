@@ -15,8 +15,8 @@ open ArithmeticProofFramework.PrimePowerModules.RadicalEqProdPrimeFactorsRadical
 abbrev LtImpl (r : ℕ) : Type := Fin 11 ⊕ Fin 3 ⊕ Fin 3 × Fin (r ^ 2 + 1)
 namespace LtImpl
 variable {r : ℕ}
-abbrev coeffGt : LtImpl r := .inl 0
-abbrev equivPerm_2 : LtImpl r := .inl 1
+abbrev aPowerBase : LtImpl r := .inl 0
+abbrev bPowerBase : LtImpl r := .inl 1
 abbrev aevalEqCoeff : LtImpl r := .inl 2
 abbrev b0Impl : LtImpl r := .inl 3
 abbrev a : LtImpl r := .inl 4
@@ -33,10 +33,10 @@ end LtImpl
 def finrankEqSubmodule (r : ℕ) (v : Fin 3) : MvPolynomial (LtImpl r) ℤ := ∏ j, X (LtImpl.u v j) ^ ex r j
 def mvPolynomialInProof_4 (r : ℕ) : MvPolynomial (LtImpl r) ℤ := ∏ v, ∏ j, X (LtImpl.u v j) ^ (ex r j - 1)
 def rel (r : ℕ) : Fin 7 → MvPolynomial (LtImpl r) ℤ :=
-  ![X LtImpl.aevalEqCoeff - finrankEqSubmodule r 0 * (finrankEqSubmodule r 2 * X (LtImpl.q 1) + X LtImpl.equivPerm_2 ^ r * finrankEqSubmodule r 1 * X (LtImpl.q 2)),
-    X LtImpl.b0Impl - finrankEqSubmodule r 1 * (finrankEqSubmodule r 2 * X (LtImpl.q 0) - X LtImpl.coeffGt ^ r * finrankEqSubmodule r 0 * X (LtImpl.q 2)),
-    X LtImpl.a - X LtImpl.coeffGt ^ r * X LtImpl.aevalEqCoeff,
-    X LtImpl.b - X LtImpl.equivPerm_2 ^ r * X LtImpl.b0Impl,
+  ![X LtImpl.aevalEqCoeff - finrankEqSubmodule r 0 * (finrankEqSubmodule r 2 * X (LtImpl.q 1) + X LtImpl.bPowerBase ^ r * finrankEqSubmodule r 1 * X (LtImpl.q 2)),
+    X LtImpl.b0Impl - finrankEqSubmodule r 1 * (finrankEqSubmodule r 2 * X (LtImpl.q 0) - X LtImpl.aPowerBase ^ r * finrankEqSubmodule r 0 * X (LtImpl.q 2)),
+    X LtImpl.a - X LtImpl.aPowerBase ^ r * X LtImpl.aevalEqCoeff,
+    X LtImpl.b - X LtImpl.bPowerBase ^ r * X LtImpl.b0Impl,
     X LtImpl.c - (X LtImpl.a + X LtImpl.b),
     X LtImpl.m - (X LtImpl.s * X LtImpl.b + X LtImpl.t * X LtImpl.a),
     X LtImpl.maxLeRange - mvPolynomialInProof_4 r]
@@ -50,7 +50,7 @@ def germFilter (d s l m κ : ℕ) : ℕ → ℕ
   | 0 => submoduleInProof_26 m * (l - (2 * s + 1))
   | j + 1 => subgroupEquiv d κ (j + 1)
 def gam (d r s l m κ : ℕ) (τ : LtImpl r → ℝ) : ℕ → ℝ
-  | 0 => d * submoduleInProof_26 m * ((τ LtImpl.aevalEqCoeff + τ LtImpl.b0Impl) * (l + s) + (τ LtImpl.coeffGt + τ LtImpl.equivPerm_2) * (l + 2 * s * r))
+  | 0 => d * submoduleInProof_26 m * ((τ LtImpl.aevalEqCoeff + τ LtImpl.b0Impl) * (l + s) + (τ LtImpl.aPowerBase + τ LtImpl.bPowerBase) * (l + 2 * s * r))
   | j + 1 => d * κ * max (τ LtImpl.a) (max (τ LtImpl.b) (τ LtImpl.c)) +
       ((d - 1) * τ LtImpl.c + τ LtImpl.m) * ∑ i ∈ Finset.range (j + 1), (subgroupEquiv d κ (i + 1) : ℝ)
 def powEqMul (d r s l m κ : ℕ) : ℕ := 100 * d * r ^ 4 * (submoduleInProof_26 m * (l + s + 1) + subgroupEquiv d κ (d + 1))
@@ -82,7 +82,7 @@ structure RelAevalAllRelData (d r : ℕ) (δ h o : ℝ) (z : LtImpl r → 𝓞 F
   ne : z LtImpl.c ≠ 0 ∧ z LtImpl.m ≠ 0
   all : ∀ x, varLocalHeight (z x) ≤ 10 * d * h
   factorialBound : ∀ x ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.a, LtImpl.b, LtImpl.c} : Set (LtImpl r)), varLocalHeight (z x) ≤ h + o
-  unit : varLocalHeight (z LtImpl.coeffGt) ≤ h / r + o ∧ varLocalHeight (z LtImpl.equivPerm_2) ≤ h / r + o
+  unit : varLocalHeight (z LtImpl.aPowerBase) ≤ h / r + o ∧ varLocalHeight (z LtImpl.bPowerBase) ≤ h / r + o
   small : varLocalHeight (z LtImpl.m) ≤ o
   notBallCountable : d * (h - o) ≤ intLogHeight (Algebra.norm ℤ (z LtImpl.c))
   lo : d * (varLocalHeight (z LtImpl.aevalEqCoeff) + varLocalHeight (z LtImpl.b0Impl) + h * (δ - 6 / r) - o) ≤ intLogHeight (Algebra.norm ℤ (z LtImpl.maxLeRange))

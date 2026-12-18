@@ -89,22 +89,22 @@ theorem fieldExchangeField {field exchange coords : ℕ → ℕ} (hF : HermiteCo
 theorem transLeLog : HermiteCondition arithmeticSubmoduleMatrix_4 NumberFieldFinrankCondition_28 := by
   intro G hG X b d F _ _ x₀ hd hX hb S
   refine (abcStatementLtLog X b d F x₀ hd hX hb S).trans_le ?_
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (show 1 ≤ X by omega))
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hG b) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (show 1 ≤ X by omega))
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hG b) argumentInProof_397
 
-theorem abcStatementGtFinrankBound {zilberPinkHeightsIdentity algebraicIndependentGtIdeal height data : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hV : ModelCardCondition zilberPinkHeightsIdentity finrankBound_3)
+theorem abcStatementGtFinrankBound {argumentInProof_168 algebraicIndependentGtIdeal height data : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hV : ModelCardCondition argumentInProof_168 finrankBound_3)
     (hD : HermiteCondition algebraicIndependentGtIdeal ArithmeticSubmoduleMatrixCondition_2) (hH : HermiteCondition height NumberFieldLmulCharpolyCondition_2) (hA : HermiteCondition data NumberFieldLmulCharpolyCondition_3) (hP : NumberFieldIsGaloisCondition_2)
     (d n : ℕ) :
-    AbcStatement.SharpInequalityAt d (1 / (n + 1)) (finrankBound_6 (towerInProof_5 algebraicIndependentGtIdeal height data fun b => zilberPinkHeightsIdentity (submoduleExtInl b))
+    AbcStatement.SharpInequalityAt d (1 / (n + 1)) (finrankBound_6 (towerInProof_5 algebraicIndependentGtIdeal height data fun b => argumentInProof_168 (submoduleExtInl b))
       (fun b m => 2 * finrankBoundSize submoduleExtInl finrankBound_3 b m) d n) := by
-  have hle : ∀ b, algebraicIndependentGtIdeal b + arithmeticSubmoduleMatrix_4 b + height b + data b + zilberPinkHeightsIdentity (submoduleExtInl b) + 100 * (b + 1) ^ 5 ≤
-      towerInProof_5 algebraicIndependentGtIdeal height data (fun b => zilberPinkHeightsIdentity (submoduleExtInl b)) b := fun b =>
-    Finset.single_le_sum (f := fun i => algebraicIndependentGtIdeal i + arithmeticSubmoduleMatrix_4 i + height i + data i + zilberPinkHeightsIdentity (submoduleExtInl i) +
+  have hle : ∀ b, algebraicIndependentGtIdeal b + arithmeticSubmoduleMatrix_4 b + height b + data b + argumentInProof_168 (submoduleExtInl b) + 100 * (b + 1) ^ 5 ≤
+      towerInProof_5 algebraicIndependentGtIdeal height data (fun b => argumentInProof_168 (submoduleExtInl b)) b := fun b =>
+    Finset.single_le_sum (f := fun i => algebraicIndependentGtIdeal i + arithmeticSubmoduleMatrix_4 i + height i + data i + argumentInProof_168 (submoduleExtInl i) +
       100 * (i + 1) ^ 5) (fun _ _ => Nat.zero_le _) (Finset.self_mem_range_succ b)
-  have hmono : Monotone (towerInProof_5 algebraicIndependentGtIdeal height data fun b => zilberPinkHeightsIdentity (submoduleExtInl b)) := fun _ _ h =>
+  have hmono : Monotone (towerInProof_5 algebraicIndependentGtIdeal height data fun b => argumentInProof_168 (submoduleExtInl b)) := fun _ _ h =>
     Finset.sum_le_sum_of_subset (Finset.range_mono (Nat.succ_le_succ h))
-  have hsum : ∀ b, algebraicIndependentGtIdeal b + arithmeticSubmoduleMatrix_4 b + height b + data b + zilberPinkHeightsIdentity (submoduleExtInl b) ≤
-      towerInProof_5 algebraicIndependentGtIdeal height data (fun b => zilberPinkHeightsIdentity (submoduleExtInl b)) b := fun b => (Nat.le_add_right _ _).trans (hle b)
+  have hsum : ∀ b, algebraicIndependentGtIdeal b + arithmeticSubmoduleMatrix_4 b + height b + data b + argumentInProof_168 (submoduleExtInl b) ≤
+      towerInProof_5 algebraicIndependentGtIdeal height data (fun b => argumentInProof_168 (submoduleExtInl b)) b := fun b => (Nat.le_add_right _ _).trans (hle b)
   exact abcStatementGtSize hV liftCondition_9 finrankBoundNotLe hmono (fun b => (Nat.le_add_left _ _).trans (hle b))
     (fun b => (Nat.le_add_left _ _).trans (hsum b)) (hD _ fun b => le_trans (by omega) (hsum b))
     (transLeLog _ fun b => le_trans (by omega) (hsum b)) (hH _ fun b => le_trans (by omega) (hsum b))

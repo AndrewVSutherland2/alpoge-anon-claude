@@ -26,7 +26,7 @@ theorem oneLeIffNeZeroNeZero_2 {E : LocalResolutionData L} {m r e : ℕ} (h0 : E
   · exact h23.trans ((Nat.le_mul_of_pos_right _ hOneBound_29).trans a3)
   · exact h23.trans a3.le
 
-theorem artinLSeriesLocalResolutionData_12 {E : LocalResolutionData L} {m q q' : ℕ} {a b : MeasurableBddAboveCarrier L} (ha : E.MatrixPosCardBitsData m a q) (hb : E.MatrixPosCardBitsData m b q') :
+theorem matrixPosCardBitsData_of_modulus {E : LocalResolutionData L} {m q q' : ℕ} {a b : MeasurableBddAboveCarrier L} (ha : E.MatrixPosCardBitsData m a q) (hb : E.MatrixPosCardBitsData m b q') :
     E.MatrixPosCardBitsData m a q' :=
   ⟨ha.1, ha.2.1, ha.2.2.1, ha.2.2.2.1, hb.2.2.2.2⟩
 

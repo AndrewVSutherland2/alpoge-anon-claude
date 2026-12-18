@@ -102,8 +102,8 @@ theorem mapNeZeroIffInjective : ArithmeticSchemeSettingCondition_11 := by
   intro aevalEqEvalEval Z hZImpl
   obtain ⟨e, he⟩ := aevalEqEvalEval 0
   obtain ⟨g, hg0, hValueEqZero_21⟩ := xNotMemBasicOpen Z hZImpl
-  have rEqZero : e g ≠ 0 := (map_ne_zero_iff e e.injective).2 hg0
-  refine ⟨e g * Polynomial.C (e g).leadingCoeff⁻¹, Polynomial.monic_mul_leadingCoeff_inv rEqZero, ?_⟩
+  have argumentInProof_438 : e g ≠ 0 := (map_ne_zero_iff e e.injective).2 hg0
+  refine ⟨e g * Polynomial.C (e g).leadingCoeff⁻¹, Polynomial.monic_mul_leadingCoeff_inv argumentInProof_438, ?_⟩
   intro F _ _ P s hs hAddLeZ
   let x : schemeInProof_2 := P.pt
   let s' : schemeInProof_2.presheaf.stalk x := s

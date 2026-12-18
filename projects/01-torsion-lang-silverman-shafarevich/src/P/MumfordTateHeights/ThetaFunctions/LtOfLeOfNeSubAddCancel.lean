@@ -53,7 +53,7 @@ theorem yEqZero_18 {Q Y : matrixSymplecticGroup g ℝ} (hQ : Q.PosDef) (h : (Y�
   exact Matrix.ext fun i j => by_contra fun h0 => (hQ.dotProduct_mulVec_pos (x := fun i => Y i j)
     fun h => h0 (congrFun h i)).ne' (congrFun (congrFun this j) j)
 
-theorem matrixBound_250 (h1 : coefficientNormImpl) (𝔫 : Lie g) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
+theorem matrixBound_250 (h1 : ComplexStructureFacts) (𝔫 : Lie g) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
     ∃ τ₁ ∈ submoduleSubmodule 𝔫 τ, ∀ τ' ∈ submoduleSubmodule 𝔫 τ, (matrixInProof_17 τ₁).trace ≤ (matrixInProof_17 τ').trace := by
   let K : Set (matrixSymplecticGroup g ℝ) := {Q | (Qᴴ = Q ∧ ∀ x, 0 ≤ star x ⬝ᵥ Q *ᵥ x) ∧
     J (Fin g) ℝ * Q * (J (Fin g) ℝ * Q) = -1 ∧ J (Fin g) ℝ * Q - ofRealIdentity τ ∈ submoduleInProof_2 𝔫 ∧ Q.trace ≤ (matrixInProof_17 τ).trace}
@@ -75,7 +75,7 @@ theorem matrixBound_250 (h1 : coefficientNormImpl) (𝔫 : Lie g) {τ : Pt g} (h
   rw [show matrixInProof_17 τ₁ = Q by simp [matrixInProof_17, e, ← mul_assoc, J_squared]]
   exact (le_total _ _).elim (fun h => hminImpl (hm τ' h' h)) hQ.2.2.2.trans
 
-theorem existsMonicNatDegree (h1 : coefficientNormImpl) (h6Impl : GrpOverDetCondition) (h7 : IsSymmMatrixCondition) (h8Impl : LieSubmoduleSubmoduleCondition_5) {𝔫 : Lie g} {τ : Pt g} (h : SubSubmoduleCondition 𝔫 τ)
+theorem existsMonicNatDegree (h1 : ComplexStructureFacts) (h6Impl : GrpOverDetCondition) (h7 : IsSymmMatrixCondition) (h8Impl : LieSubmoduleSubmoduleCondition_5) {𝔫 : Lie g} {τ : Pt g} (h : SubSubmoduleCondition 𝔫 τ)
     (hm : ∀ τ' ∈ submoduleSubmodule 𝔫 τ, (matrixInProof_17 τ).trace ≤ (matrixInProof_17 τ').trace) {Y : matrixSymplecticGroup g ℝ} (hY : Y ∈ submoduleInProof_2 𝔫)
     (ha : ofRealIdentity τ * Y + Y * ofRealIdentity τ = 0) : 0 ≤ (J (Fin g) ℝ * (ofRealIdentity τ * Y)).trace := by
   obtain ⟨a1, a2, a3, -, ⟨O, hO, e⟩, -, a4Impl⟩ := h6Impl g τ h.1
@@ -111,7 +111,7 @@ theorem existsMonicNatDegree (h1 : coefficientNormImpl) (h6Impl : GrpOverDetCond
   rw [mul_add, trace_add] at c3Impl
   linarith
 
-theorem linearIndependentIff (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) (h6Impl : GrpOverDetCondition) (h7 : IsSymmMatrixCondition) (h8Impl : LieSubmoduleSubmoduleCondition_5) (h9Impl : LieSubmoduleSubmoduleCondition) : LieCastCondition :=
+theorem linearIndependentIff (h1 : ComplexStructureFacts) (h3 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) (h6Impl : GrpOverDetCondition) (h7 : IsSymmMatrixCondition) (h8Impl : LieSubmoduleSubmoduleCondition_5) (h9Impl : LieSubmoduleSubmoduleCondition) : LieCastCondition :=
     fun g 𝔫 τ X t h hX ht H => by
   obtain ⟨τ₁, m1, prodEqMul⟩ := matrixBound_250 h1 𝔫 h.1
   obtain ⟨n1, e, -⟩ := (h9Impl g 𝔫 τ h).2.1 τ₁ m1
@@ -153,7 +153,7 @@ theorem linearIndependentIff (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCo
       J (Fin g) ℝ * Y * ha, trace_smul] at k5
   exact yEqZero_18 hValuationSubringGtPowerSeries (by simpa [hX.ne'] using k5)
 
-theorem derivationMulIdentity (h1 : coefficientNormImpl) (traceInProof_7 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (toRInProof_4 : LieSubmoduleSubmoduleCondition) (toRInProof_3 : LieSubmoduleSubmoduleCondition_3) : IntermediateFieldAlgebraicCondition_3 :=
+theorem derivationMulIdentity (h1 : ComplexStructureFacts) (traceInProof_7 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (toRInProof_4 : LieSubmoduleSubmoduleCondition) (toRInProof_3 : LieSubmoduleSubmoduleCondition_3) : IntermediateFieldAlgebraicCondition_3 :=
     fun g 𝔫 t τ₁ τ₂ h hw p1 p2 => by
   obtain ⟨𝔷, z1Impl, z2Impl⟩ := (h4 g).2.2.2.1 {derivationInProof t}
   obtain ⟨j1Impl, -, j2Impl, -⟩ := (h1 g).1 τ₁ h.1
@@ -164,7 +164,7 @@ theorem derivationMulIdentity (h1 : coefficientNormImpl) (traceInProof_7 : Submo
   rw [matrixInProof_17, matrixInProof_17]
   linear_combination (norm := noncomm_ring) J (Fin g) ℝ * (j1Impl - hValuationSubringGtPowerSeries - k)
 
-theorem ltOfLeOfNeSubAddCancel (h1 : coefficientNormImpl) (h4 : ModelSequenceOfBlowupsCondition) (h10Impl : LieValuationPrimesCondition) : PrimesIntegralIdentityCondition := fun g 𝔫 t τ τ₁ h hm h0 hw p => by
+theorem ltOfLeOfNeSubAddCancel (h1 : ComplexStructureFacts) (h4 : ModelSequenceOfBlowupsCondition) (h10Impl : LieValuationPrimesCondition) : PrimesIntegralIdentityCondition := fun g 𝔫 t τ τ₁ h hm h0 hw p => by
   obtain ⟨𝔷, z1Impl, z2Impl⟩ := (h4 g).2.2.2.1 {derivationInProof t}
   have k := ((h4 g).2.2.2.2 τ₁ hw.1).2
   refine lt_of_le_of_ne (k _ (sub_add_cancel (ofRealIdentity τ₁) (ofRealIdentity τ) ▸ add_mem (submoduleBound hm hw.2)

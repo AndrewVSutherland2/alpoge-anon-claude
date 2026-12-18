@@ -113,7 +113,7 @@ private theorem submoduleDep_14 (hN : K.LamLowDepData) (Z : toLexInProof K dep �
   rw [e1, e2]
   simp [subalgebraMvPolynomial, ArithmeticProofFramework.ResidueGeometry.eventProbability, hN.arithmeticOrder.1.le]
 
-private theorem submoduleMatrixDep_2 (depInProof_133 : DepFinrankIdentityInlDepData K dep τ) {R : DepSubmoduleSubgroupEquivDepData K dep τ} {g : subgroupEquiv}
+private theorem submoduleMatrixDep_2 (depInProof_133 : DepFinrankIdentityInlDepData K dep τ) {R : DepSubmoduleSubgroupEquivDepData K dep τ} {g : mixedRenamingGroup}
     {z : ι → K.C → ℤ} {p : ℝ} (h : subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) p) :
     subalgebraMvPolynomial (submoduleInProof_21 g R.F) (eNNRealIdentity (matrixDep_3 K dep z) R.F) p := by
   have hmapImpl := Arithmetic.E.arithmeticElimInr.2.2.2.2.1 _ _ _ h
@@ -130,7 +130,7 @@ theorem varArithmeticDep : DepConditionCondition_3 := by
   have hR := injectiveAlgebraMap_26 K dep τ hN hS
   have depInProof_133 := modMonomialInProof K dep τ hN hS
   refine ⟨fun l => mulLeRangeInclusion hN hS hR hg l, ?_⟩
-  have hex : ∀ z : ι → K.C → ℤ, ∃ g : subgroupEquiv, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) 2 z →
+  have hex : ∀ z : ι → K.C → ℤ, ∃ g : mixedRenamingGroup, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) 2 z →
       subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) K.π := by
     intro z
     by_cases hz : ExpLogCondition K q (fun l => m * rangeInclusion K τ l) 2 z

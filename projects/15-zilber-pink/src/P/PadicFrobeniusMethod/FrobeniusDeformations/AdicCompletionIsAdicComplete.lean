@@ -21,7 +21,7 @@ def mvPolynomialEqDet (d : ℕ) : r.O := p * r.τ⁻¹.1 ^ d
 theorem powIdentity_61 (d k : ℕ) : mvPolynomialEqDet r (d + k) * r.τ.1 ^ k = mvPolynomialEqDet r d := by
   rw [mvPolynomialEqDet, mvPolynomialEqDet, pow_add, mul_assoc, mul_assoc, ← mul_pow, Units.inv_mul, one_pow, mul_one]
 theorem up (d : ℕ) : mvPolynomialEqDet r d * r.τ.1 ^ d = p := by rw [mvPolynomialEqDet, mul_assoc, ← mul_pow, Units.inv_mul, one_pow, mul_one]
-theorem polynomialMvPolynomial (d : ℕ) : ∃ θ : SubmoduleSystemMatrixCondition 1 (SubmoduleSystemMatrixCondition 1 e.W) →+* r.O, (∀ s F, θ (C s + X 0 * F) = r.ι s + mvPolynomialEqDet r d * θ F) ∧ r.A d = θ.range :=
+theorem polynomialMvPolynomial (d : ℕ) : ∃ θ : FinMvPowerSeries 1 (FinMvPowerSeries 1 e.W) →+* r.O, (∀ s F, θ (C s + X 0 * F) = r.ι s + mvPolynomialEqDet r d * θ F) ∧ r.A d = θ.range :=
   let ⟨θ, a, b, c⟩ := r.mem d; ⟨θ, fun s F => by rw [map_add, map_mul, b, ← a]; rfl, c⟩
 theorem powMembershipPowMemMem (d : ℕ) (s) : r.ι s ∈ r.A d := let ⟨_, a, b⟩ := polynomialMvPolynomial r d; b ▸ ⟨_, (a s 0).trans (by simp)⟩
 theorem powMemMem (d : ℕ) : mvPolynomialEqDet r d ∈ r.A d := let ⟨_, a, b⟩ := polynomialMvPolynomial r d; b ▸ ⟨_, (a 0 1).trans (by simp)⟩
@@ -36,7 +36,7 @@ theorem measureInProof_8 (T : Set r.O) (h : ∀ y ∈ T, ∃ s, ∃ y' ∈ T, y 
   obtain ⟨θ, a, b⟩ := polynomialMvPolynomial r d
   choose s n hn q using h
   let casesZero : T → T := fun y => ⟨n y y.2, hn y y.2⟩
-  let F : T → SubmoduleSystemMatrixCondition 1 (SubmoduleSystemMatrixCondition 1 e.W) := fun y m => s _ (casesZero^[m 0] y).2
+  let F : T → FinMvPowerSeries 1 (FinMvPowerSeries 1 e.W) := fun y m => s _ (casesZero^[m 0] y).2
   have cf : ∀ y k, coeff (Finsupp.single 0 k) (F y) = s _ (casesZero^[k] y).2 := fun y k =>
     congrArg (fun k => s _ (casesZero^[k] y).2) (Finsupp.single_eq_same (a := (0 : Fin 1)) (b := k))
   have iooCarrier : ∀ y, F y = C (s _ y.2) + X 0 * F (casesZero y) := fun y => MvPowerSeries.ext fun m => by
@@ -53,8 +53,8 @@ theorem mono : Monotone r.A := fun d d' l y => measureInProof_8 r (r.A d) fun y 
   obtain ⟨s, y', a, b⟩ := matrixAckMembership r h
   exact ⟨s, _, mul_mem (powMembership r d k) a, by rw [← mul_assoc, powIdentity_61, b]⟩
 include r in
-theorem aevalIdentity_23 (psImpl : PrimeLiftCondition) (B : Type) [CommRing B] {z : B} (h : IsAdicComplete (Ideal.span {z}) B) (f : SubmoduleSystemMatrixCondition 1 e.W →+* B) :
-    ∃ g : SubmoduleSystemMatrixCondition 1 (SubmoduleSystemMatrixCondition 1 e.W) →+* B, ∀ s F, g (C s + X 0 * F) = f s + z * g F := by
+theorem aevalIdentity_23 (psImpl : PrimeLiftCondition) (B : Type) [CommRing B] {z : B} (h : IsAdicComplete (Ideal.span {z}) B) (f : FinMvPowerSeries 1 e.W →+* B) :
+    ∃ g : FinMvPowerSeries 1 (FinMvPowerSeries 1 e.W) →+* B, ∀ s F, g (C s + X 0 * F) = f s + z * g F := by
   have a := psImpl p 1 e.W e.toRingHomSubtype e.v.hp.1 r.finrankEqSubmodule.1.1 r.finrankEqSubmodule.1.2.1
   obtain ⟨g, ⟨b, c⟩, -⟩ := (psImpl p 1 _ r.φ₁ e.v.hp.1 a.2.2.1 (a.2.1 _ r.finrankEqSubmodule.1)).2.2.2.2.1 B _ h f (fun _ => z)
     fun _ => Ideal.mem_span_singleton_self z
@@ -72,9 +72,9 @@ theorem isAdicCompleteIdeal_2 (d : ℕ) : IsAdicComplete (Ideal.span {(⟨mvPoly
   toIsPrecomplete := by
     obtain ⟨θ, -, a, b⟩ := r.mem d
     letI := (θ.codRestrict (r.A d) fun F => b.ge ⟨F, rfl⟩).toAlgebra
-    have sj : Function.Surjective (Algebra.linearMap (SubmoduleSystemMatrixCondition 1 (SubmoduleSystemMatrixCondition 1 e.W)) (r.A d)) := fun y => (b.le y.2).imp fun _ => Subtype.ext
+    have sj : Function.Surjective (Algebra.linearMap (FinMvPowerSeries 1 (FinMvPowerSeries 1 e.W)) (r.A d)) := fun y => (b.le y.2).imp fun _ => Subtype.ext
     have := (IsPrecomplete.map_algebraMap_iff (S := r.A d)).2 ((AdicCompletion.of_surjective_iff (M := r.A d)
-      (I := Ideal.span (Set.range (X : _ → SubmoduleSystemMatrixCondition 1 (SubmoduleSystemMatrixCondition 1 e.W))))).1 fun x => by
+      (I := Ideal.span (Set.range (X : _ → FinMvPowerSeries 1 (FinMvPowerSeries 1 e.W))))).1 fun x => by
         obtain ⟨x, rfl⟩ := AdicCompletion.map_surjective _ sj x
         obtain ⟨x, rfl⟩ := AdicCompletion.of_surjective _ _ x
         exact ⟨_, rfl⟩)
@@ -105,7 +105,7 @@ theorem valuationEqOne_2 (y : r.O) : ∃ j s, (p : r.O) ∣ r.τ.1 ^ j * y - r.�
 theorem inrBound {s z} (h : r.ι s = p * z) : ∃ s', z = r.ι s' := by
   obtain ⟨s', rfl⟩ := r.ringHomDFunLike.2.2.2 s ⟨z, h⟩
   exact ⟨s', (r.ringHomDFunLike.1.1.left (by simpa only [map_mul, map_natCast] using h)).symm⟩
-theorem detNeAlgebraMap {v : SubmoduleSystemMatrixCondition 1 e.W} (h : IsUnit v) (m : y ∈ r.A d) : ∃ w : (r.A d)ˣ, w.1.1 = r.ι v + mvPolynomialEqDet r d * y :=
+theorem detNeAlgebraMap {v : FinMvPowerSeries 1 e.W} (h : IsUnit v) (m : y ∈ r.A d) : ∃ w : (r.A d)ˣ, w.1.1 = r.ι v + mvPolynomialEqDet r d * y :=
   (isUnitInProof_6 (isAdicCompleteIdeal_2 r d) (x := ⟨_, add_mem (powMembershipPowMemMem r d v) (mul_mem (powMemMem r d) m)⟩) (h.map (r.ι.codRestrict _ (powMembershipPowMemMem r d)))
     ⟨⟨y, m⟩, Subtype.ext (add_sub_cancel_left _ _)⟩).imp fun _ => congrArg Subtype.val
 theorem isAlgebraicFieldIntermediateField (wt : SubringCountableCondition) (m : y ∈ r.A d) (h : ¬ (p : r.O) ∣ y) : ∃ i, ∃ w : (r.A (d + i))ˣ, y = r.τ.1 ^ i * w.1.1 := by

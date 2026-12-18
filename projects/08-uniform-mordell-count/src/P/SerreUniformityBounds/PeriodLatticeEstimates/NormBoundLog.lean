@@ -61,8 +61,8 @@ private lemma weierstrassPLeNorm_3 (hT : WeierstrassCurveToAffineCondition_3) (h
     (Λ : PeriodPair) (hΔ : Λ.g₂ ^ 3 - 27 * Λ.g₃ ^ 2 = 6 ^ 12) (z : ℂ) (hz : z ∉ Λ.lattice)
     (hMulMemLattice_2 : 2 * z ∈ Λ.lattice) :
     ‖6 * Λ.weierstrassP z ^ 2 - Λ.g₂ / 2‖ ≤ 10 ^ 20 * (1 + ‖Λ.g₂‖) ^ 2 := by
-  have hValueNeZero_15 : Λ.g₂ ^ 3 - 27 * Λ.g₃ ^ 2 ≠ 0 := by rw [hΔ]; norm_num
-  obtain ⟨h, h0⟩ := hW Λ z 2 hValueNeZero_15 hz (by rw [Nat.cast_ofNat]; exact hMulMemLattice_2)
+  have argumentInProof_429 : Λ.g₂ ^ 3 - 27 * Λ.g₃ ^ 2 ≠ 0 := by rw [hΔ]; norm_num
+  obtain ⟨h, h0⟩ := hW Λ z 2 argumentInProof_429 hz (by rw [Nat.cast_ofNat]; exact hMulMemLattice_2)
   have hc : (Λ.g₂ / 108) ^ 3 - (Λ.g₃ / 216) ^ 2 = 1728 := by linear_combination hΔ / 1259712
   have hx := hT _ _ _ _ 2 h hc (by norm_num) h0
   have ha := norm_nonneg Λ.g₂
@@ -121,21 +121,21 @@ private lemma mulLeLog_19 (hS : WeierstrassCurvePeriodPairCondition_3) (hD : Per
   rw [heq] at step2Impl
   have hMap_12 : 0 ≤ B ^ 5 := by positivity
   have key : Real.exp (π * y) ≤ 10 ^ 41 * B ^ 5 := by linarith
-  have differentiableOnEqExp := Real.log_le_log (Real.exp_pos _) key
-  rw [Real.log_exp, Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (Real.exp_pos _) key
+  rw [Real.log_exp, Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow] at argumentInProof_397
   have h10Impl : Real.log 10 ≤ 3 := by
     rw [Real.log_le_iff_le_exp (by norm_num), show (3 : ℝ) = (3 : ℕ) * 1 by norm_num,
       Real.exp_nat_mul]
     have hx : (2.7 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
     calc (10 : ℝ) ≤ 2.7 ^ 3 := by norm_num
       _ ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) hx 3
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   linarith
 
 theorem normBoundLog : CorollariesCondition_184 := by
   intro hS hD hT hW hP Λ hred hΔ
   refine ⟨?_, normBoundInProof_158 hS Λ hΔ⟩
-  have differentiableOnEqExp : 0 ≤ Real.log (1 + ‖Λ.g₂‖) := Real.log_nonneg (by linarith [norm_nonneg Λ.g₂])
+  have argumentInProof_397 : 0 ≤ Real.log (1 + ‖Λ.g₂‖) := Real.log_nonneg (by linarith [norm_nonneg Λ.g₂])
   have hn := (Complex.norm_le_abs_re_add_abs_im (Λ.ω₂ / Λ.ω₁)).trans
     (add_le_add_left hred.2 |(Λ.ω₂ / Λ.ω₁).im|)
   rcases lt_or_ge |(Λ.ω₂ / Λ.ω₁).im| 1 with hy | hy

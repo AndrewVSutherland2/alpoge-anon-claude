@@ -53,10 +53,10 @@ theorem polynomialCondition_3 {f q G : ℚ[X]} {e H : ℕ} (hG0Impl : G ≠ 0) (
   have hφ : Function.Injective φ := Int.cast_injective
   have ha' : (a : ℚ) ≠ 0 := by exact_mod_cast ha0.ne'
   have hb' : (b : ℚ) ≠ 0 := by exact_mod_cast hb0Impl.ne'
-  have rEqZero : f ≠ 0 := by rintro rfl; exact hG0Impl (by simp [← h])
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; exact hG0Impl (by simp [← h])
   have hF0 : F ≠ 0 := by
     rintro rfl
-    exact mul_ne_zero (C_ne_zero.2 ha') rEqZero (by rw [← hF, Polynomial.map_zero])
+    exact mul_ne_zero (C_ne_zero.2 ha') argumentInProof_438 (by rw [← hF, Polynomial.map_zero])
   have hB0 : B ≠ 0 := by
     rintro rfl
     exact mul_ne_zero (C_ne_zero.2 hb') hG0Impl (by rw [← hB, Polynomial.map_zero])
@@ -94,8 +94,8 @@ theorem polynomialCondition_3 {f q G : ℚ[X]} {e H : ℕ} (hG0Impl : G ≠ 0) (
     have hl : (F.leadingCoeff.natAbs : ℤ) ≤ H := by
       rw [← Int.abs_eq_natAbs]
       exact hFH _
-    have hAlgebraMapNeZero : 0 < F.leadingCoeff.natAbs := Int.natAbs_pos.2 (leadingCoeff_ne_zero.2 hF0)
-    exact (Nat.le_of_dvd hAlgebraMapNeZero hd).trans (by exact_mod_cast hl)
+    have argumentInProof_405 : 0 < F.leadingCoeff.natAbs := Int.natAbs_pos.2 (leadingCoeff_ne_zero.2 hF0)
+    exact (Nat.le_of_dvd argumentInProof_405 hd).trans (by exact_mod_cast hl)
   have flatVleft_3 : ((κ.natAbs : ℕ) : ℚ) = κ := by
     rw [Nat.cast_natAbs, abs_of_nonneg hLogEqSqrtNonneg]
   have key : C (((κ.natAbs * b : ℕ)) : ℚ) * q = C (a : ℚ) * R.map φ := by

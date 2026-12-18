@@ -47,9 +47,9 @@ theorem algebraicIndependentIdentity (pr : P.IsPrime) (h0 : ∀ f m, f.IsHomogen
   have e1 : ev (C π) / ev 1 = p := by rw [map_one, div_one, hp]
   have pS : p ∈ S := (hS _).2 ⟨_, _, 0, isHomogeneous_C _ π, isHomogeneous_one _ _, o, e1.symm⟩
   have x0 := mt (h0 _ 1 (isHomogeneous_X _ l)) toExtInProof
-  have existsNumberFieldFinrank : ∀ w ≠ 0, ∃ (k : ℕ) (u : R), u ∈ S ∧ u⁻¹ ∈ S ∧ (w = p ^ k * u ∨ w⁻¹ = p ^ (k + 1) * u) := fun w finsuppStrictBound => by
+  have existsNumberFieldFinrank : ∀ w ≠ 0, ∃ (k : ℕ) (u : R), u ∈ S ∧ u⁻¹ ∈ S ∧ (w = p ^ k * u ∨ w⁻¹ = p ^ (k + 1) * u) := fun w argumentInProof_399 => by
     obtain ⟨f, g, m, a, b, g0Impl, rfl⟩ := al w
-    have pairIdentity := (div_ne_zero_iff.1 finsuppStrictBound).1
+    have pairIdentity := (div_ne_zero_iff.1 argumentInProof_399).1
     obtain ⟨k, e, F, a1, a2, a3⟩ := ord f m a pairIdentity
     obtain ⟨k', e', G, b1Impl, b2Impl, b3Impl⟩ := ord g m b g0Impl
     have n : ∀ {s H}, H ∉ P → X l ^ s * H ∉ P := fun c h => (pr.mem_or_mem h).elim (fun h => toExtInProof (pr.mem_of_pow_mem _ h)) c

@@ -1,4 +1,4 @@
-import P.MumfordTateHeights.EffectiveLieBounds.WittVector
+import P.MumfordTateHeights.EffectiveLieBounds.ThetaSeriesWithCharacteristics
 import P.SiegelModularVarieties.EtaleCoordinates.SymFderiv
 
 set_option autoImplicit false
@@ -45,7 +45,7 @@ theorem castAddIdentity_9 {R : Type} [CommRing R] (u v : Fin (g + r) → R) :
   Fin.sum_univ_add _
 
 theorem inlInrEqMatrixLog {T : Pt (g + r)} (hT : T.IsSymm) (y : idealMvPowerSeries_2 (g + r) → ℚ) (n : Fin g → ℤ) :
-    inlInr_98 T y n = coeffIdentityWittVector (rankLeMinpoly T) (submoduleMatrixProjectiveVarieties (matrixLog y)) (zzImpl T *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (ofRealIdentity_4 y))) n *
+    inlInr_98 T y n = thetaSummandWithCharacteristics (rankLeMinpoly T) (submoduleMatrixProjectiveVarieties (matrixLog y)) (zzImpl T *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (ofRealIdentity_4 y))) n *
       ex (fderivEqZero (submoduleMatrixProjectiveVarieties (ofRealIdentity_4 y)) ⬝ᵥ (T.submatrix (Fin.natAdd g) (Fin.natAdd g) *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (ofRealIdentity_4 y)) + fderivEqZero (submoduleMatrixProjectiveVarieties (bbImpl y))) / 2) := by
   have e1 : fderivEqZero (mvPolynomialEqDet y n) ∘ Fin.castAdd r = ofRealEqOne n - coeffIdentity_3 (submoduleMatrixProjectiveVarieties (matrixLog y)) := by
     funext i; simp only [fderivEqZero, mvPolynomialEqDet, Function.comp, Fin.addCases_left, ofReal_sub, ofReal_intCast]; rfl
@@ -57,7 +57,7 @@ theorem inlInrEqMatrixLog {T : Pt (g + r)} (hT : T.IsSymm) (y : idealMvPowerSeri
       T.submatrix (Fin.natAdd g) (Fin.natAdd g) *ᵥ (u ∘ Fin.natAdd g) := fun u => funext fun i => by
     refine (castAddIdentity_9 _ _).trans (congrArg (· + _) (Finset.sum_congr rfl fun k _ => ?_))
     exact congrArg (· * _) (hT.apply _ _)
-  rw [inlInr_98, coeffIdentityWittVector, ← addEqMul, ofReal_add, ofReal_div, sumIdentity_90, sumIdentity_90, castAddIdentity_9, castAddIdentity_9 (fderivEqZero (mvPolynomialEqDet y n)),
+  rw [inlInr_98, thetaSummandWithCharacteristics, ← addEqMul, ofReal_add, ofReal_div, sumIdentity_90, sumIdentity_90, castAddIdentity_9, castAddIdentity_9 (fderivEqZero (mvPolynomialEqDet y n)),
     castAddIdentity_9 (fderivEqZero (submoduleMatrixProjectiveVarieties (y ∘ .inr))), e4, e5, e1, e2, e3Impl,
     show fderivEqZero (submoduleMatrixProjectiveVarieties (y ∘ .inl)) ∘ Fin.castAdd r = coeffEqConstantCoeff (submoduleMatrixProjectiveVarieties (matrixLog y)) from rfl,
     show fderivEqZero (submoduleMatrixProjectiveVarieties (y ∘ .inr)) ∘ Fin.castAdd r = coeffIdentity_3 (submoduleMatrixProjectiveVarieties (matrixLog y)) from rfl,
@@ -69,18 +69,18 @@ theorem inlInrEqMatrixLog {T : Pt (g + r)} (hT : T.IsSymm) (y : idealMvPowerSeri
   simp only [dotProduct_add, neg_dotProduct, h]
   push_cast; ring
 
-theorem summableGtInlInr {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
+theorem summableGtInlInr {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
     Summable fun n => ‖inlInr_98 T y n‖ := by
-  have e : ∀ (x : idealMvPowerSeries_2 g → ℝ) z n, coeffIdentityWittVector (rankLeMinpoly T) x z n =
+  have e : ∀ (x : idealMvPowerSeries_2 g → ℝ) z n, thetaSummandWithCharacteristics (rankLeMinpoly T) x z n =
       ThetaGaloisAction.term (rankLeMinpoly T) (Sum.elim (coeffEqConstantCoeff x + z) (coeffIdentity_3 x)) n * ex (-(coeffIdentity_3 x ⬝ᵥ z) / 2) := fun x z n => by
     show _ = ex ((ofRealEqOne n - coeffIdentity_3 x) ⬝ᵥ rankLeMinpoly T *ᵥ (ofRealEqOne n - coeffIdentity_3 x) / 2 + (ofRealEqOne n - coeffIdentity_3 x) ⬝ᵥ (coeffEqConstantCoeff x + z) +
       coeffIdentity_3 x ⬝ᵥ (coeffEqConstantCoeff x + z) / 2) * _
-    rw [coeffIdentityWittVector, ← addEqMul, dotProduct_add (coeffIdentity_3 x)]
+    rw [thetaSummandWithCharacteristics, ← addEqMul, dotProduct_add (coeffIdentity_3 x)]
     congr 1; ring
   simp only [inlInrEqMatrixLog hT.1, e, norm_mul]
   exact ((ThetaGaloisAction.summableGtTerm hT.2 _).mul_right _).mul_right _
 
-theorem morGtIdentity_16 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (m : Fin r → ℝ) : finSumFinEquivInProof (rankLeMinpoly T) (morGt T *ᵥ m) = zzImpl T *ᵥ fderivEqZero m := by
+theorem morGtIdentity_16 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (m : Fin r → ℝ) : finSumFinEquivInProof (rankLeMinpoly T) (morGt T *ᵥ m) = zzImpl T *ᵥ fderivEqZero m := by
   have hu : IsUnit ((rankLeMinpoly T).map im).det := hT.2.2.det_pos.ne'.isUnit
   refine funext fun j => Complex.ext ((congrFun (inlIdentity_67 _ _) j).trans ?_) ((congrFun (inrIdentity_26 _ _) j).trans ?_)
   · show ((((zzImpl T).map re - (rankLeMinpoly T).map re * (((rankLeMinpoly T).map im)⁻¹ * (zzImpl T).map im)) *ᵥ m) -
@@ -91,7 +91,7 @@ theorem morGtIdentity_16 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (m : Fin r 
     rw [mulVec_mulVec, Matrix.mul_neg, neg_mulVec, neg_neg, mul_nonsing_inv_cancel_left _ _ hu]
     simp [mulVec, dotProduct, im_sum, fderivEqZero]
 
-theorem matrixLogIdentity_2 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
+theorem matrixLogIdentity_2 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
     linearIndependentEqInl T y = valuationStrictBound_2 (rankLeMinpoly T) (submoduleMatrixProjectiveVarieties (matrixLog y)) (morGt T *ᵥ submoduleMatrixProjectiveVarieties (ofRealIdentity_4 y)) *
       ex (fderivEqZero (submoduleMatrixProjectiveVarieties (ofRealIdentity_4 y)) ⬝ᵥ (ssImpl T *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (ofRealIdentity_4 y)) + fderivEqZero (submoduleMatrixProjectiveVarieties (bbImpl y))) / 2) := by
   rw [inlInrIdentity_5, tsum_congr (inlInrEqMatrixLog hT.1 y), tsum_mul_right, iioIdentity (τ := rankLeMinpoly T) hT.2.1, morGtIdentity_16 hT, mul_comm (ex _), mul_assoc,
@@ -101,11 +101,11 @@ theorem matrixLogIdentity_2 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (y : ide
   have h1 : m ⬝ᵥ (Vᵀ * zzImpl T) *ᵥ m = V *ᵥ m ⬝ᵥ zzImpl T *ᵥ m := by rw [← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
   have h2 : m ⬝ᵥ ((zzImpl T)ᵀ * V) *ᵥ m = V *ᵥ m ⬝ᵥ zzImpl T *ᵥ m := by
     rw [← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, dotProduct_comm]
-  refine congrArg (wittVector_6 _ _ _ * ex ·) ?_
+  refine congrArg (thetaSeriesWithCharacteristics _ _ _ * ex ·) ?_
   simp only [add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul, h1, h2, smul_eq_mul]
   ring
 
-theorem matrixGt_44 (hA : SequenceOfBlowupsCondition.NormedAddCommGroupNormedSpace_7) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
+theorem matrixGt_44 (hA : SequenceOfBlowupsCondition.NormedAddCommGroupNormedSpace_7) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
     AnalyticAt ℂ (fun T' : Fin (g + r) → Fin (g + r) → ℂ => linearIndependentEqInl (Matrix.of T') y) T := by
   obtain ⟨lam, hl, hY⟩ := ThetaGaloisAction.sumBound_22 hT.2.2
   let ℓ : (Fin g → ℤ) → (Fin (g + r) → Fin (g + r) → ℂ) →L[ℂ] ℂ := fun n => LinearMap.toContinuousLinearMap
@@ -134,7 +134,7 @@ theorem matrixGt_44 (hA : SequenceOfBlowupsCondition.NormedAddCommGroupNormedSpa
     simp only [sq_abs, Finset.card_univ, Fintype.card_fin]
     exact mul_le_mul (by exact_mod_cast Nat.le_succ _) (le_of_eq (Finset.sum_congr rfl fun _ _ => sq _))
       (by positivity) (by positivity)
-  have hT₁ : T - (I * (lam / 2 : ℝ)) • (1 : Pt (g + r)) ∈ detEqUniv g r := by
+  have hT₁ : T - (I * (lam / 2 : ℝ)) • (1 : Pt (g + r)) ∈ upperLeftSiegelDomain g r := by
     have hs : (T - (I * (lam / 2 : ℝ)) • (1 : Pt (g + r))).IsSymm := hT.1.sub (isSymm_one.smul _)
     have e1 : ((T - (I * (lam / 2 : ℝ)) • (1 : Pt (g + r))).submatrix (Fin.castAdd r) (Fin.castAdd r)).map im =
         (T.submatrix (Fin.castAdd r) (Fin.castAdd r)).map im - (lam / 2) • 1 := by

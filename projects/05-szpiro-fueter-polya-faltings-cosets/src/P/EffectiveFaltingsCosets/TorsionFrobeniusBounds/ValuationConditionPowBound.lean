@@ -25,15 +25,15 @@ theorem algOfSizeGtAlgebraMap {C Ω α β : Type} [Field C] [Field Ω] [Algebra 
     cases o <;> rfl
   rw [e, aeval_algebraMap_apply, hz, map_zero]
 
-theorem powBoundInProof_1730 {G G' : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G G') (g : ℕ) : G^[4] (2 * g) ≤ G' g := by
+theorem powBoundInProof_1730 {G G' : ℕ → ℕ} (h : JumpLift 1 G G') (g : ℕ) : G^[4] (2 * g) ≤ G' g := by
   have hG := h.1
   have h2 : 2 * g ≤ G g := by
     have h1 := hG.2 g
     have h3 : (g + 2) ^ 2 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     nlinarith
-  calc G^[4] (2 * g) ≤ G^[4] (G g) := hG.powLeSize le_rfl h2
+  calc G^[4] (2 * g) ≤ G^[4] (G g) := hG.iterate_mono le_rfl h2
     _ = G^[5] g := (Function.iterate_succ_apply G 4 g).symm
-    _ ≤ G^[G^[99] g] g := hG.powLeSize (by have := hG.addLeMax 99 g; omega) le_rfl
+    _ ≤ G^[G^[99] g] g := hG.iterate_mono (by have := hG.add_le_iterate 99 g; omega) le_rfl
     _ ≤ G' g := by simpa only [Function.iterate_one, jump] using h.2 g
 
 end GConditionCondition_3
@@ -41,16 +41,16 @@ end GConditionCondition_3
 open GConditionCondition_3 in
 theorem valuationConditionPowBound : GConditionCondition_3 := by
   intro hsub halImpl G G' hJImpl hT hspecInProof S g θ hS Ω C _ _ _ _ _ _ _ _ _ _ _ _ _ P o ξ Γ
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hL : SizeCalculus.ModelCondition G := hT.1
   have hle : G^[4] (2 * g) ≤ G' g := powBoundInProof_1730 hJImpl g
-  have hmono : ∀ i j, i ≤ j → G^[i] (2 * g) ≤ G^[j] (2 * g) := fun i j hij => hG.powLeSize hij le_rfl
+  have hmono : ∀ i j, i ≤ j → G^[i] (2 * g) ≤ G^[j] (2 * g) := fun i j hij => hG.iterate_mono hij le_rfl
   obtain ⟨Q, η, hη, hQ, hSupportMembership_2, hspec⟩ := UltrafilterTendstoTendstoCharZero.CharZeroPointLamGData.existsPointAevalCondition S hG hspecInProof Γ
   obtain ⟨t, ht⟩ := UltrafilterTendstoTendstoCharZero.CharZeroPointLamGData.derivationEqAlgebraMap S Γ
   obtain ⟨H, hH, hdropHyp⟩ := UltrafilterTendstoTendstoCharZero.CharZeroPointLamGData.supportMatrixIdentity_3 S hsub halImpl Γ t ht hη hQ hspec
   have hvImpl : AlgebraicIndependent ℚ (Sum.elim (fun i => algebraMap C Ω (Γ.u i)) fun t : Γ.T => ξ t) :=
     Γ.basis.1
-  have hgm : g ≤ G^[2] (2 * g) := (by omega : g ≤ 2 * g).trans (hG.bLePow 2 _)
+  have hgm : g ≤ G^[2] (2 * g) := (by omega : g ≤ 2 * g).trans (hG.le_iterate 2 _)
   have hAlgOfSizeGt : ∀ l, AlgOfSize (G^[2] (2 * g)) (Sum.elim (fun i => algebraMap C Ω (Γ.u i)) fun t : Γ.T => ξ t)
       (ξ l) := fun l => (Γ.size l).mono hgm
   have hQs := S.G.pointGtHIdentityGt S.homogeneous (IsScalarTower.toAlgHom S.k C Ω) hQ
@@ -61,7 +61,7 @@ theorem valuationConditionPowBound : GConditionCondition_3 := by
   have hcard : Fintype.card (Fin Γ.a ⊕ Γ.T) ≤ G (G^[2] (2 * g)) ∧ S.r + 1 ≤ G (G^[2] (2 * g)) := by
     have h0 := Γ.card
     have h1 : Γ.T.card ≤ S.r + 1 := by simpa using Finset.card_le_univ Γ.T
-    have h3 : 2 * g ≤ G (G^[2] (2 * g)) := hG.bLePow 3 (2 * g)
+    have h3 : 2 * g ≤ G (G^[2] (2 * g)) := hG.le_iterate 3 (2 * g)
     simp only [Fintype.card_sum, Fintype.card_fin, Fintype.card_coe]
     omega
   obtain ⟨T', hHP_13, hHP_18⟩ := S.algebraicIndependentGtAlgOfSize hL.dependent hG hvImpl hcard.1 z hcard.2 hzs

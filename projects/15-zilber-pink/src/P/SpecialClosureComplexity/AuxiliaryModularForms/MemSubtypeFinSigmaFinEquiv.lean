@@ -103,10 +103,10 @@ theorem mulIdentityNatAbs (mvPolynomialLeFinrank : ElimInrAckCondition) (autInPr
   · rw [← algebraMapIdentity_50 dl ⟨_, mvPolynomialBound_2 (sub hb)⟩, ← difPosCastEq, (isHomogeneousIdentity _ _ (spanIffMvPolynomial finrankIdentity_2 finrankIdentity_2.ddImpl.1)).1.2 γ g y u.1, e, mul_zero]
 
 set_option maxHeartbeats 1000000 in
-theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isDomainInProof_2 isDomainFin singleIdentity_6 elimEqMonomial memSubtype_2 autInProof_2 singleIdentity_5 compContinuousWithinAt_2 memSubtype proveClosedDistanceConstraints span abs signIdentityMatrix n => by
+theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isDomainInProof_2 isDomainFin singleIdentity_6 elimEqMonomial memSubtype_2 autInProof_2 singleIdentity_5 compContinuousWithinAt_2 memSubtype argumentInProof_154 span abs signIdentityMatrix n => by
   choose c₂ isDomainFin using isDomainFin
   obtain ⟨C₂, hC⟩ := ((Set.finite_le_nat n).image c₂).bddAbove
-  obtain ⟨⟨_, memSubtype⟩, ⟨c₁, proveClosedDistanceConstraints⟩, ⟨_, span⟩, ⟨c₃, abs⟩, c₄, signIdentityMatrix⟩ := And.intro (memSubtype n) (And.intro (proveClosedDistanceConstraints n) (And.intro (span n)
+  obtain ⟨⟨_, memSubtype⟩, ⟨c₁, argumentInProof_154⟩, ⟨_, span⟩, ⟨c₃, abs⟩, c₄, signIdentityMatrix⟩ := And.intro (memSubtype n) (And.intro (argumentInProof_154 n) (And.intro (span n)
     (And.intro (abs n) (signIdentityMatrix n))))
   obtain ⟨c, hc⟩ := mNePolynomial ((2 * (2 * .X + 2 * .X ^ c₁ + n ^ 2 * .X) ^ C₂ + 2 + (.X + 1) * .X) + .X * (.X * (2 * .X ^ c₄)) ^ n * .X ^ c₃ +
     .X * ((n + 1) * (.X ^ c₁ * .X ^ n ^ 2)))
@@ -114,10 +114,10 @@ theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isD
   refine ⟨c, fun D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval ch fixInProof_5 sub finiteSet_5 d Z R m k₀ hp differentiableOnIdentity lt => ?_⟩
   obtain ⟨x, δ, dl, finrankIdentity_2⟩ := singleIdentity_5 D Γ M w Ξ Y s 𝔇 β h ch
   obtain ⟨jt, primrecSucc⟩ := memSubtype D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
-  obtain ⟨Δ, hMultiEqMatrix, cl⟩ := proveClosedDistanceConstraints D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
+  obtain ⟨Δ, hMultiEqMatrix, cl⟩ := argumentInProof_154 D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
   obtain ⟨q, q0, span⟩ := span D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
   replace abs := abs D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval ch fixInProof_5 sub d differentiableOnIdentity
-  obtain ⟨finsuppStrictBound, w1Impl, d1, hz, nz⟩ := logHeightLeFinrank_2 ch
+  obtain ⟨argumentInProof_399, w1Impl, d1, hz, nz⟩ := logHeightLeFinrank_2 ch
   obtain ⟨lv, valueEqZero_22, y2, mvPolynomialBound_2, al⟩ := ch.subMembership
   obtain ⟨x', δ', hSymbol_58, hSingleIdentityEmb⟩ := singleIdentity_5 D _ M w Ξ Y s 𝔇 β h ⟨ch.emb, ch.analyticAtLeTrans, ⟨lv.1, lv.2.1, lv.2.2.1.trans lv.2.2.2, le_rfl⟩, valueEqZero_22, y2, mvPolynomialBound_2, al⟩
   obtain rfl : x = x' := funext fun i => Subtype.ext ((dl i).1.trans (hSymbol_58 i).1.symm)
@@ -186,7 +186,7 @@ theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isD
     (span k (hk ▸ (hj ▸ dvd_mul_right q _).mul_left _)) (fun r a z b u => (primrecSucc r b _).2 (hΛ r a z _ (Finset.mem_subtype.1 u))) fun i => by
       obtain ⟨-, hyInProof_2, a1, a2, a3⟩ := (degreeEqSum_2 _).1 (𝒯.equivFin.symm i).2
       obtain ⟨f, p1, p2⟩ := signIdentityMatrix D Γ M Z hyInProof_2 totalDegreeIffEval lv a2 j₀ (w * k) (le_trans (by
-        rw [hk, mul_comm 2, mul_assoc]; exact Nat.mul_le_mul_left _ (by omega)) (Nat.le_mul_of_pos_left k finsuppStrictBound))
+        rw [hk, mul_comm 2, mul_assoc]; exact Nat.mul_le_mul_left _ (by omega)) (Nat.le_mul_of_pos_left k argumentInProof_399))
       choose r r1 r2 using fun i => mk lv (p1 i)
       have li : LinearIndependent ℂ ((E (𝒯.equivFin.symm i)).mkQ ∘ r) := Fintype.linearIndependent_iff.2 fun a z =>
         congrFun (p2 a fun b hb => by

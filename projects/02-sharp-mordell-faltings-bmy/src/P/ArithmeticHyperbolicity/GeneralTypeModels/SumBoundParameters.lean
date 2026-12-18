@@ -150,12 +150,12 @@ theorem sumBoundParameters : EtaleCoordinatesOrderCondition := by
   have hu0 : (u : K) ≠ 0 := by simpa using hu.1
   have arithmeticInProof_373 : O.valuation (u : K) < 1 := (comapIffValuation_15 (algebraMap E K) O u).1 hu.valuationLtOne_8
   obtain ⟨j, hj⟩ := hdisc _ hu0
-  have hValueNeZero : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hπ.1
+  have argumentInProof_428 : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hπ.1
   have primrecSuccPolynomial : O.valuation π < 1 := hπ.valuationLtOne_8
   have hjposImpl : 0 ≤ j := by
     by_contra hneg
     push Not at hneg
-    have := one_le_zpow_of_nonpos₀ (zero_lt_iff.2 hValueNeZero) primrecSuccPolynomial.le hneg.le
+    have := one_le_zpow_of_nonpos₀ (zero_lt_iff.2 argumentInProof_428) primrecSuccPolynomial.le hneg.le
     rw [← hj] at this
     exact absurd arithmeticInProof_373 (not_lt.2 this)
   obtain ⟨e0, rfl⟩ := Int.eq_ofNat_of_zero_le hjposImpl
@@ -172,7 +172,7 @@ theorem sumBoundParameters : EtaleCoordinatesOrderCondition := by
   · obtain ⟨ha, hinImpl⟩ := aLeMul_7 (l := 1) (w := 1) (by rw [hμ]; simp) hENNRealIdentity_10
     refine mul_mem ?_ (hElimIdentity_15 _)
     rw [← O.valuation_le_one_iff]
-    refine xLeOne_4 hValueNeZero primrecSuccPolynomial.le (N := a * e0 + ∑ _e : Fin m, 1) (M := m * e0) ?_
+    refine xLeOne_4 argumentInProof_428 primrecSuccPolynomial.le (N := a * e0 + ∑ _e : Fin m, 1) (M := m * e0) ?_
       (valuationBound_96 O _ (fun _ => 1) hj (heq J) hOneBound_27 fun i e => ?_)
     · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
         mul_one] at hinImpl ⊢

@@ -1,6 +1,6 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
-import P.GaussianGeometryMethod.RandomIntegerVariables.LocProductSubmodules
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.GaussianGeometryMethod.RandomIntegerVariables.JointlySizedStability
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 open MeasureTheory
 open scoped NNReal BigOperators
@@ -38,7 +38,7 @@ theorem updateEqZMod (α : σ) (f : (σ → ℤ) → ℤ) (hf : DependsOn f ({α
     rw [updateInProof_8, Function.update_of_ne b.2]
 
 theorem haveIIsProbabilityMeasureLe (α : σ) (μ ν : Measure (σ → ℤ)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
-    fderivEqAdd μ ν ≤ fderivEqAdd (μ.map (zMod_72 α)) (ν.map (zMod_72 α)) := by
+    tvDist μ ν ≤ tvDist (μ.map (zMod_72 α)) (ν.map (zMod_72 α)) := by
   haveI : IsProbabilityMeasure (μ.map (zMod_72 α)) := isProbabilityMeasureInProof_2 Measurable.of_discrete
   haveI : IsProbabilityMeasure (ν.map (zMod_72 α)) := isProbabilityMeasureInProof_2 Measurable.of_discrete
   have h := ciSupLeMapMeasureRealApplyLe (μ.map (zMod_72 α)) (ν.map (zMod_72 α)) (zMod_41 α)
@@ -79,7 +79,7 @@ theorem inlInrAbsNonneg : SubmoduleDependsOnCondition_2 := by
   refine ⟨fun β => ?_, ?_⟩
   · by_cases hβ : β = α
     · rw [hβ, Function.update_self]
-      exact (ResidueGeometry.Loc.productSubmodules h.1).comp fun v : σ → ℤ => v α + f v
+      exact (ResidueGeometry.Loc.pi h.1).comp fun v : σ → ℤ => v α + f v
     · rw [Function.update_of_ne hβ]
       exact h.1 β
   have hPowEqMatrix : castGtNeSec (Function.update Z α fun ω => Z α ω + f fun β => Z β ω) = (castGtNeSec Z).map (updateInProof_8 α f) := by
@@ -97,9 +97,9 @@ theorem inlInrAbsNonneg : SubmoduleDependsOnCondition_2 := by
   haveI : IsProbabilityMeasure ((Measure.pi fun β => measureInProof_4 (z β)).map (updateInProof_8 α f)) :=
     isProbabilityMeasureInProof_2 Measurable.of_discrete
   rw [hPowEqMatrix]
-  have h1 : fderivEqAdd ((castGtNeSec Z).map (updateInProof_8 α f)) ((Measure.pi fun β => measureInProof_4 (z β)).map (updateInProof_8 α f)) ≤ π :=
+  have h1 : tvDist ((castGtNeSec Z).map (updateInProof_8 α f)) ((Measure.pi fun β => measureInProof_4 (z β)).map (updateInProof_8 α f)) ≤ π :=
     (ciSupLeMapMeasureRealApplyLe _ _ _).trans h.2
-  have h2 : fderivEqAdd ((Measure.pi fun β => measureInProof_4 (z β)).map (updateInProof_8 α f)) (Measure.pi fun β => measureInProof_4 (z β)) ≤
+  have h2 : tvDist ((Measure.pi fun β => measureInProof_4 (z β)).map (updateInProof_8 α f)) (Measure.pi fun β => measureInProof_4 (z β)) ≤
       2 * N / Real.exp (z α) := by
     refine (haveIIsProbabilityMeasureLe α _ _).trans ?_
     have e : ((Measure.pi fun β => measureInProof_4 (z β)).map (updateInProof_8 α f)).map (zMod_72 α) =

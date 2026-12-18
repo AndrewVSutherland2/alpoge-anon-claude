@@ -26,19 +26,19 @@ theorem mvPolynomialIff (x : ℕ) : A 9 (ackermannBound x) ≤ ackermannBound (x
   exact (J.ackBound_14 6 9 _).trans ((this 9 7 _).trans ((ack_mono_left _ (by decide)).trans_eq (ack_succ_succ 19 (x + 9)).symm))
 theorem algebraMapMemV {x y : ℕ} (h : x < y) : ackermannBound x + 1 ≤ ackermannBound y := ack_strictMono_right 20 (Nat.add_lt_add_right h 9)
 attribute [local irreducible] A ackermannBound
-variable (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix)
 include lv fr ho
 theorem isHomogeneousMemAlgebraMap {D : Dt} {r k : ℕ} {θ : Fin r → FrameMatrix D.L D.y₀ → ℂ} {Γ} (le : Γ ≤ D.subMembership 1) (h : ∀ i, IsForm D.L D.y₀ Γ k (θ i)) :
     ∃ φ, ∀ y ∈ D.X, cone D.L D.y₀ θ {y} = NeIffEvalMvPolynomialTheory.addSubgroupLam {y} φ := by
   obtain ⟨d, d0, derivationRatFunc_2, up', -⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
   choose φ _ p2 using fun i => up' _ _ (h i)
-  have finsuppStrictBound := fun y F h => pow_ne_zero k (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero k (d0 y F h)
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → (φ · y) = d F ^ k • (θ · F) := fun y F h => funext fun i => (p2 i y F h).symm.trans (mul_comm _ _)
   refine ⟨fun y i => φ i y, fun y u => Set.ext fun x => ⟨?_, ?_⟩⟩
   · rintro ⟨_, rfl, F, h, s, s0, e⟩
-    exact ⟨_, rfl, _, div_ne_zero s0 (finsuppStrictBound _ F h), by beta_reduce; rw [f3Impl _ F h, smul_smul, div_mul_cancel₀ _ (finsuppStrictBound _ F h)]; exact e⟩
+    exact ⟨_, rfl, _, div_ne_zero s0 (argumentInProof_399 _ F h), by beta_reduce; rw [f3Impl _ F h, smul_smul, div_mul_cancel₀ _ (argumentInProof_399 _ F h)]; exact e⟩
   · rintro ⟨_, rfl, s, s0, e⟩
-    exact (derivationRatFunc_2 _ u).elim fun F h => ⟨_, rfl, F, h, _, mul_ne_zero s0 (finsuppStrictBound _ F h), by beta_reduce at e; rw [e, f3Impl _ F h, smul_smul]; rfl⟩
+    exact (derivationRatFunc_2 _ u).elim fun F h => ⟨_, rfl, F, h, _, mul_ne_zero s0 (argumentInProof_399 _ F h), by beta_reduce at e; rw [e, f3Impl _ F h, smul_smul]; rfl⟩
 include isHomogeneousIdentity evalEqOne n1
 theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap mapDomainEqDegree leCiSupBddAboveRangeLe n L J M s m sl M0 M3Impl l Γ ixImpl r' Θ isOfFinOrderInProof_8 m₀ => by
   obtain ⟨R, R1Impl, k, B, r, θ, ζ, 𝒬, lamBinEntropy, finsuppAntidiagIffDegree, q1Impl, q2Impl⟩ := mapDomainEqDegree n L J M s m sl M0 M3Impl l Γ ixImpl r' Θ isOfFinOrderInProof_8 m₀
@@ -65,11 +65,11 @@ theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap mapDomainEqDegree l
     exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero _ (left_ne_zero_of_smul (e ▸ a)))
   have submatrixIdentity_16 : ProjectiveModel L J Θ (Γ ⊓ congruenceSubgroup L J M) (ackermannBound s) ζ := ⟨lamBinEntropy.card.trans R1Impl.le, lamBinEntropy.form.imp fun _ u => ⟨u.1, u.2.1.trans R1Impl.le, u.2.2⟩, lamBinEntropy.ne,
     lamBinEntropy.sep, lamBinEntropy.alg.imp fun _ u => ⟨u.1, castLeSubmoduleCompletion u.2.1 R1Impl.le, u.2.2⟩, lamBinEntropy.eqn.imp fun _ => Exists.imp fun _ u => ⟨fun P p => castLeSubmoduleCompletion (u.1 P p) R1Impl.le, u.2⟩⟩
-  suffices h : _ ∧ _ from ⟨ζ, submatrixIdentity_16, h.1, h.2, zilberPinkHeightsEqToL (D := ⟨n, L, J, m⟩) lv fr ho isHomogeneousIdentity evalEqOne n1 isUnitComap sl.1 M0 ixImpl submatrixIdentity_16 h.1 h.2⟩
+  suffices h : _ ∧ _ from ⟨ζ, submatrixIdentity_16, h.1, h.2, optimalHeights_of_modelBound (D := ⟨n, L, J, m⟩) lv fr ho isHomogeneousIdentity evalEqOne n1 isUnitComap sl.1 M0 ixImpl submatrixIdentity_16 h.1 h.2⟩
   have b0Impl : 65536 ≤ R := B
   refine ⟨fun V c => ⟨isUnitComap n L J r' Θ _ _ ζ Γ V lamBinEntropy inf_le_left c, fun δ d e K e0 f z matrixInProof_23 => ?_⟩, fun Γ' a S => ⟨fun ω c => ?_, (el Γ' a S).2⟩⟩
   · have kkImpl := fun P p i d => IntermediateField.adjoin_simple_le_iff.2 z ((q1Impl P p i).2 d)
-    have comapIffValuation : UniformlyEncardCondition L J θ (Γ ⊓ congruenceSubgroup L J M) Θ K R := ⟨lamBinEntropy.form.imp fun _ u => ⟨u.2.1, u.2.2.1⟩, lamBinEntropy.sep, fun σ fx y u => by
+    have comapIffValuation : CompatibleSeparatingForms L J θ (Γ ⊓ congruenceSubgroup L J M) Θ K R := ⟨lamBinEntropy.form.imp fun _ u => ⟨u.2.1, u.2.2.1⟩, lamBinEntropy.sep, fun σ fx y u => by
       obtain ⟨𝓔, 𝓧, -, eq⟩ := lamBinEntropy.eqn
       have w := fun P x => aevalEqSupport (ι := Fin r') σ (fx ζ z) x P
       obtain ⟨y₀, a, b⟩ := z1Impl y u
@@ -115,12 +115,12 @@ theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap mapDomainEqDegree l
   have IsDomainIsDiscreteValuationRing_3 : R ≤ ackermannBound (ω + R) := le_add_self.trans (sBound_7 _)
   beta_reduce at p x ⊢
   generalize ackermannBound (ω + R) = N, ackermannBound (ω + ackermannBound s) = E' at E IsDomainIsDiscreteValuationRing_3 p x ⊢
-  have BN : ContainsSpecialLinearImpl N := B.trans IsDomainIsDiscreteValuationRing_3
+  have BN : IsLarge N := B.trans IsDomainIsDiscreteValuationRing_3
   have B' := factorialBound (j := 4) BN
   obtain ⟨-, -, ξ, a1, -, -, a3, -⟩ := ForAllDataInProof.detIdentity_2 _ {z | IsAlgebraicSubringCondition (A 4 N) z} B' fun _ h => h
   have e : A 1 (A 4 N) ≤ A 1 (A 4 N) := le_rfl
   have e' : A 5 (A 4 N) ≤ E' := addIdentity_4.le.trans E
-  refine ⟨ξ, algebraMapEqZero_3 (AckLeAckLtAckRightTheory.subringMono a1 ((ValInvImpTheory.up e).trans e')), {H | TotalDegreeCondition E' H ∧ ∀ v ∈ fixedFieldMemIcc (congruenceSubgroup L J M) S, ∀ x ∈ cone L J Θ {v},
+  refine ⟨ξ, algebraMapEqZero_3 (AckLeAckLtAckRightTheory.subringMono a1 ((ValInvImpTheory.up e).trans e')), {H | SizeAtMost E' H ∧ ∀ v ∈ fixedFieldMemIcc (congruenceSubgroup L J M) S, ∀ x ∈ cone L J Θ {v},
     aeval (fun o => o.elim ξ x) H = 0}, fun _ => And.left, Set.ext fun v => ⟨fun h => ⟨(y.le h).1, fun H g => g.2 v h⟩, fun h =>
       y.ge ⟨h.1, fun G g => ?_⟩⟩⟩
   obtain ⟨G', g1, g2⟩ := matrixEqAeval_2 BN (finsuppAntidiagIffDegree.card.trans IsDomainIsDiscreteValuationRing_3) (NeIffEvalMvPolynomialTheory.AddRightCommCompHasStrictFDerivAtTheory.valuationSubringCardGt BN p.1 p.2.1 p.2.2) (x G g)

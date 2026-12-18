@@ -2,7 +2,7 @@ module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogCardLeAdd
 public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.Matrix
-public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.SumLeSubmoduleSystem
+public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.RankComapEqSub
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.ExistsAlgebraMapMatrix
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LamLeHeight
 
@@ -145,14 +145,14 @@ theorem logLeFinrank_4 : ∃ c : ℝ, ∀ {k : ℕ} (E : h.SupportMonomialDataMa
       ring
     have hle := Finset.sum_le_sum fun P (hP : P ∈ T) =>
       mul_le_mul_of_nonneg_left
-        (ToRealSumSumProdDistribTheory.sumLeSubmoduleSystem h P E hW (s.filter fun p => p.1.P = P)
+        (ToRealSumSumProdDistribTheory.sum_rank_sub_le_localImageDefect h P E hW (s.filter fun p => p.1.P = P)
           (fun p hp => (Finset.mem_filter.1 hp).2) e g (fun p hp => hg p (Finset.mem_filter.1 hp).1))
         (div_nonneg (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)) (by positivity) :
           0 ≤ Real.log (P : ℕ) / (Fintype.card h.D : ℝ))
     have heq : ∑ P ∈ T, Real.log (P : ℕ) / (Fintype.card h.D : ℝ) *
-          h.A.localImageDefect P (RedDisjointEmptyLeftTheory.evalDistinctElim (idealMemAdjoin h.ω (matrixInProof_182 E.existsIsUnitFactorial E.R e)))
+          h.A.localImageDefect P (RedDisjointEmptyLeftTheory.graphMatrix (idealMemAdjoin h.ω (matrixInProof_182 E.existsIsUnitFactorial E.R e)))
             (SubmoduleSystem.Sub.directSum ⊤ (h.e (RedDisjointEmptyLeftTheory.TruncCarrier E.R) (RedDisjointEmptyLeftTheory.lam E.z E.R))) =
-        (∑ P ∈ T, Real.log (P : ℕ) * h.A.localImageDefect P (RedDisjointEmptyLeftTheory.evalDistinctElim (idealMemAdjoin h.ω (matrixInProof_182 E.existsIsUnitFactorial E.R e)))
+        (∑ P ∈ T, Real.log (P : ℕ) * h.A.localImageDefect P (RedDisjointEmptyLeftTheory.graphMatrix (idealMemAdjoin h.ω (matrixInProof_182 E.existsIsUnitFactorial E.R e)))
             (SubmoduleSystem.Sub.directSum ⊤ (h.e (RedDisjointEmptyLeftTheory.TruncCarrier E.R) (RedDisjointEmptyLeftTheory.lam E.z E.R)))) /
           (Fintype.card h.D : ℝ) := by
       rw [Finset.sum_div]

@@ -29,18 +29,18 @@ variable {Q : Type} {ρ φ ψ : Q → ℝ}
 theorem submoduleCompletion.mono (h : submoduleCompletion ρ ψ) (l : ∀ q, φ q ≤ ψ q) : submoduleCompletion ρ φ := h.imp fun _ h => h.imp fun _ h => ⟨h.1, fun q => (l q).trans (h.2 q)⟩
 theorem submoduleCompletion.const (c : ℝ) : submoduleCompletion ρ fun _ => c := ⟨|c|, 0, abs_nonneg c, fun _ => by simpa using le_abs_self c⟩
 theorem submoduleCompletion.add (r : ∀ q, 1 ≤ ρ q) (h : submoduleCompletion ρ φ) (g : submoduleCompletion ρ ψ) : submoduleCompletion ρ fun q => φ q + ψ q := by
-  obtain ⟨B, a, constantZeroImpl, h⟩ := h
+  obtain ⟨B, a, argumentInProof_141, h⟩ := h
   obtain ⟨C, b, C0, g⟩ := g
-  refine ⟨B + C, a + b, add_nonneg constantZeroImpl C0, fun q => ?_⟩
+  refine ⟨B + C, a + b, add_nonneg argumentInProof_141 C0, fun q => ?_⟩
   rw [add_mul]
-  exact add_le_add ((h q).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (r q) le_self_add) constantZeroImpl))
+  exact add_le_add ((h q).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (r q) le_self_add) argumentInProof_141))
     ((g q).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (r q) le_add_self) C0))
 theorem submoduleCompletion.mul (r : ∀ q, 1 ≤ ρ q) (h : submoduleCompletion ρ φ) (g : submoduleCompletion ρ ψ) (p : ∀ q, 0 ≤ ψ q) : submoduleCompletion ρ fun q => φ q * ψ q := by
-  obtain ⟨B, a, constantZeroImpl, h⟩ := h
+  obtain ⟨B, a, argumentInProof_141, h⟩ := h
   obtain ⟨C, b, C0, g⟩ := g
-  refine ⟨B * C, a + b, mul_nonneg constantZeroImpl C0, fun q => ?_⟩
+  refine ⟨B * C, a + b, mul_nonneg argumentInProof_141 C0, fun q => ?_⟩
   rw [pow_add, mul_mul_mul_comm]
-  exact mul_le_mul (h q) (g q) (p q) (mul_nonneg constantZeroImpl (pow_nonneg (zero_le_one.trans (r q)) a))
+  exact mul_le_mul (h q) (g q) (p q) (mul_nonneg argumentInProof_141 (pow_nonneg (zero_le_one.trans (r q)) a))
 theorem submoduleCompletion.mprInProof (r : ∀ q, 1 ≤ ρ q) {ι : Type} (s : Finset ι) {f : ι → Q → ℝ} (h : ∀ i, submoduleCompletion ρ (f i)) : submoduleCompletion ρ fun q => ∑ i ∈ s, f i q := by
   classical
   induction s using Finset.induction_on with
@@ -49,8 +49,8 @@ theorem submoduleCompletion.mprInProof (r : ∀ q, 1 ≤ ρ q) {ι : Type} (s : 
     simp only [Finset.sum_insert hi]
     exact (h i).add r ih
 theorem submoduleCompletion.pow (h : submoduleCompletion ρ φ) (p : ∀ q, 0 ≤ φ q) (k : ℕ) : submoduleCompletion ρ fun q => φ q ^ k := by
-  obtain ⟨B, a, constantZeroImpl, h⟩ := h
-  refine ⟨B ^ k, a * k, pow_nonneg constantZeroImpl k, fun q => ?_⟩
+  obtain ⟨B, a, argumentInProof_141, h⟩ := h
+  refine ⟨B ^ k, a * k, pow_nonneg argumentInProof_141 k, fun q => ?_⟩
   rw [pow_mul, ← mul_pow]
   exact pow_le_pow_left₀ (p q) (h q) k
 
@@ -158,11 +158,11 @@ theorem pNeNatDegree_2 (fr : ∀ s, ∃ a b, π b ≠ 0 ∧ π a = π b * s) {ξ
     (m : ℕ) : ∃ f g, π g ≠ 0 ∧ ∀ z, (∀ f, π f = 0 → eval z f = 0) → ∀ r : ℂ, (∀ (η : Fin n → ℂ) (s : ℂ), (∀ S, polynomialMvPolynomial_3 ξ t S = 0 → polynomialMvPolynomial_3 η s S = 0) →
       polynomialMvPolynomial_3 η s c ≠ 0 → (fun i => polynomialMvPolynomial_3 η s (S i) / polynomialMvPolynomial_3 η s c) = z → polynomialMvPolynomial_3 η s F = polynomialMvPolynomial_3 η s c ^ m * r) → eval z f = eval z g * r := by
   choose a b b0Impl differentiableOnIdentity using fr
-  obtain ⟨w, finsuppStrictBound, hw⟩ : ∃ w, π w ≠ 0 ∧ ∀ o : Option (Option (Fin n)), b (o.elim (polynomialMvPolynomial_3 ξ t c)⁻¹ fun o => o.elim t ξ) ∣ w :=
+  obtain ⟨w, argumentInProof_399, hw⟩ : ∃ w, π w ≠ 0 ∧ ∀ o : Option (Option (Fin n)), b (o.elim (polynomialMvPolynomial_3 ξ t c)⁻¹ fun o => o.elim t ξ) ∣ w :=
     ⟨∏ o : Option (Option (Fin n)), b (o.elim (polynomialMvPolynomial_3 ξ t c)⁻¹ fun o => o.elim t ξ), by
       rw [map_prod]
       exact Finset.prod_ne_zero_iff.2 fun _ _ => b0Impl _, fun o => Finset.dvd_prod_of_mem _ (Finset.mem_univ o)⟩
-  obtain ⟨R, hR, pt⟩ := SmoothHypersurfaces.hMap_26.detLog π finsuppStrictBound
+  obtain ⟨R, hR, pt⟩ := SmoothHypersurfaces.hMap_26.detLog π argumentInProof_399
   have mem : ∀ s, b s ∣ w → s ∈ R := fun s ⟨r, hr⟩ => (hR _).2 ⟨1, a s * r, by
     rw [pow_one, hr, map_mul, map_mul, differentiableOnIdentity]
     ring⟩
@@ -174,7 +174,7 @@ theorem pNeNatDegree_2 (fr : ∀ s, ∃ a b, π b ≠ 0 ∧ π a = π b * s) {ξ
   obtain ⟨prodEqMul, submonoidInProof, hG⟩ := (hR _).1 (polynomialMvPolynomial_3 finiteIndexInProof t' c ^ m).2
   refine ⟨hcoordEach * w ^ (prodEqMul + 1), submonoidInProof * w ^ (m1 + 1), ?_, fun z hz r H => ?_⟩
   · rw [map_mul, map_pow, hG]
-    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ finsuppStrictBound) (pow_ne_zero m c0)) (pow_ne_zero _ finsuppStrictBound)
+    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ argumentInProof_399) (pow_ne_zero m c0)) (pow_ne_zero _ argumentInProof_399)
   by_cases wz : eval z w = 0
   · simp [wz]
   obtain ⟨ev, logHeightLeFinrank⟩ := pt (aeval z) hz wz

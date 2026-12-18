@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.ValuationSubringValuationCondition
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 open NormalForms (TopIntSmulSubData)
 open RootMonodromy (MonicNatDegreeCondition AnalyticAtSeparableCondition)
 
@@ -56,4 +56,4 @@ theorem filterCells (orderInProof : TopologicalSpaceMeromorphicAt) (cells : TopI
   have genusRootArithmetic : CellFiniteTypeCondition := h.genusRootArithmetic orderInProof cells cellsInProof arithmeticCondition_7 cellsInProof_2 cellsInProof_3 cellsInProof_6 formsImpl size cellsInProof_25 cellsInProof_22
   exact genusRootArithmetic
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

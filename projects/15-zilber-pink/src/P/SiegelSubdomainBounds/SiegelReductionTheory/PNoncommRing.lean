@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.SymplecticEmbeddings.Clear
-import P.MumfordTateHeights.ThetaFunctions.StatementEqProofType
+import P.MumfordTateHeights.ThetaFunctions.ExistsSubCommuteOfSliceEq
 import P.MumfordTateHeights.ThetaFunctions.LinearCombinationTraceSingleMul
 import P.MumfordTateHeights.ThetaFunctions.FractionRingAlgebraMap
 import P.MumfordTateHeights.ThetaFunctions.Shift

@@ -49,7 +49,7 @@ def BaseConditionSubmoduleCondition : Prop := BaseCondition fun D M _ _ θ => Si
 def IdealMvPolynomialCondition_8 : Prop := BaseCondition fun D M _ _ θ => ∀ V, SiegelModularVarieties.F.Subvariety D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) V → ∃ 𝒰 : Set (CoeffConstantZeroCondition D.n), 𝒰.Finite ∧
   ∀ W, SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) (submoduleInProof_61 D M) V W → ∃ U ∈ 𝒰, ∃ y, D.SubSubmoduleCondition U y ∧
     IsLeast {S | submoduleInProof_61 D M S ∧ W ⊆ S} (fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule U y))
-def UniqCondition : Prop := MatrixCondition_13 → BasisDifferentiableCondition → ValuationConditionInlCondition → ValuationConditionSubCondition → MinpolyIdentityFderivGtCondition → MetricBallCondition_2 → MvPolynomialCardCondition → BaseConditionSubmoduleCondition → SequenceOfBlowupsCondition → CharZeroFamCondition → F.CanonicalHeightsImpl → F.SymplecticGroupSubDepCondition → IdealMvPolynomialCondition_8
+def UniqCondition : Prop := MatrixCondition_13 → BasisDifferentiableCondition → ValuationConditionInlCondition → ValuationConditionSubCondition → MinpolyIdentityFderivGtCondition → MetricBallCondition_2 → MvPolynomialCardCondition → BaseConditionSubmoduleCondition → SequenceOfBlowupsCondition → CharZeroFamCondition → F.MemCongruenceSubgroupIff → F.SymplecticGroupSubDepCondition → IdealMvPolynomialCondition_8
 def ForAllDataOverCondition : Prop := SubringBaseCondition → SequenceOfBlowupsCondition → CharZeroFamCondition → CharZeroFamCondition_2 → MetricBallCondition_2 → BaseConditionSubmoduleCondition → IdealMvPolynomialCondition_8 → SubComapBoundInfLeDepData
 
 end PureShimura.G

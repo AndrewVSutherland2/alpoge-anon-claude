@@ -5,7 +5,7 @@ public import P.LogMeasureWeights.WeightFamilyBounds.DistEqFinrankZMod
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SubgroupZModOnePointZModPairAddData
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.StableGL
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.OnePointForallMemMap
@@ -90,9 +90,9 @@ theorem toNNRealLePow_3 (v : ℤ) (g : mixedRenamingGroup) :
       (1 / 2 + e.toNNReal) • (g • negCoordinateFiltration W I₀))) ≤ 8 * t * M ^ 2 := by
   have ht0Impl : 0 ≤ t := F.hyps.valuePos_5.le
   rw [valuationIdentity_3, Real.coe_toNNReal _ ht0Impl]
-  have h1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.spanLeCard (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 ⊞₂ entropyFiltration W (submoduleInProof_96 Y N' v))
+  have h1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.radius_box_le_add (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 ⊞₂ entropyFiltration W (submoduleInProof_96 Y N' v))
     ((1 / 2 + e.toNNReal) • (g • negCoordinateFiltration W I₀))
-  have h2 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.spanLeCard (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136) (entropyFiltration W (submoduleInProof_96 Y N' v))
+  have h2 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.radius_box_le_add (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136) (entropyFiltration W (submoduleInProof_96 Y N' v))
   rw [valuationIdentity_3, OnePointIcoTheory.distSmulEqvEq, F.submoduleSizeIdentity_6] at h1
   have h3 := F.powBoundInProof_310
   have h4 := F.hSubmoduleLeM v

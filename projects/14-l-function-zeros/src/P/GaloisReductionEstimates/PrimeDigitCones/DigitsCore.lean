@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Core
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.PrimeDigitModel
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
@@ -82,7 +82,7 @@ structure PairMemDomUpperData where
   d : ArakelovDegree A
   bGt : d.NumberFieldAlgebraMapCondition 2000
   exact : PreservesStepJoinsAtPrimes A
-  fueterPolyaConjectureStatement : IooCondition
+  window_spec : IooCondition
   core : ∀ P : Nat.Primes, Core (A.res P)
   digits : ∀ P : Nat.Primes, PrimeDigitModel (p := (P : ℕ)) (core P).W'
   sys : ∀ P : Nat.Primes, 7 ≤ (P : ℕ) → ArithmeticProofFramework.PrimePowerModules.PrimePowerFiltrationSystem (digits P)
@@ -90,7 +90,7 @@ structure PairMemDomUpperData where
 namespace PairMemDomUpperData
 variable (w : PairMemDomUpperData)
 
-def coneImpl (P : Nat.Primes) (n : ℕ) (a : ℕ → ℝ → ℝ≥0) (E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : (w.A.res P).M.F :=
+def localDigitFiltration (P : Nat.Primes) (n : ℕ) (a : ℕ → ℝ → ℝ≥0) (E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : (w.A.res P).M.F :=
   if h : 7 ≤ (P : ℕ) then (w.core P).evalEqZero_2 (spanRange (w.sys P h) n a E) else 0
 
 def indicatorIdentity (P : Nat.Primes) (γ : ℝ → ℝ≥0) (e : MixedSampleSpace → ZMod (P : ℕ)) : (w.A.res P).M.F :=
@@ -100,7 +100,7 @@ def IsHomogeneousSubalgebraCondition (x : w.A.M.F) (R B e : ℝ) : Prop := ∃ y
 
 def NameSpanChartKindData (ω : TotalDegreeRegularCondition) (n : ℕ) (a : ℕ → ℝ → ℝ≥0) {q : ℕ} (X : MixedSampleSpace → ZMod q) (x : w.A.M.F) (e τ ε : ℝ) :
     Prop :=
-  ω.EvalGtNcardCondition ε fun P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), ZModCondition_2 τ E (lieLeNorm X) → dist (w.A.reduceFiltration P x) (w.coneImpl P n a E) ≤ e
+  ω.EvalGtNcardCondition ε fun P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), ZModCondition_2 τ E (lieLeNorm X) → dist (w.A.reduceFiltration P x) (w.localDigitFiltration P n a E) ≤ e
 
 structure NeZeroSubmoduleZModDigitsData (ω : TotalDegreeRegularCondition) (q : ℕ) [NeZero q] (n : ℕ) (a : ℕ → ℝ → ℝ≥0) (R B e τ ε : ℝ) where
   Y : (MixedSampleSpace → ZMod q) → w.A.M.F

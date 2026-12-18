@@ -57,16 +57,16 @@ private theorem algOfSize_82 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition
   have hm := (algOfSizeNatAbs hL hi (algOfSize_2 hg) (algOfSize_2 hg)).2.2.2.2
   exact ⟨by simpa using hm 0 (by simp), by simpa using hm 1 (by simpa using Nat.one_le_two_pow)⟩
 
-private theorem algOfSize_39 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hD : EtaleCoordinatesDerivationCondition G) {X : EtaleCoordinates}
+private theorem algOfSize_39 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hD : EtaleCoordinatesDerivationCondition G) {X : EtaleCoordinates}
     {g r : ℕ} {v : Fin r → Derivation ℚ X.K X.K} (hX : X.CardNatAbsCondition g) (hvImpl : X.LinearIndependentCondition g v) {f : X.K}
     (hf : AlgOfSize g X.y f) (a : Fin r) : AlgOfSize (G^[3] g) X.y (v a f / f) := by
-  have hf₁ : AlgOfSize (G g) X.y f := algOfSize (hG.valuationStrictBound_2 g).le hf
+  have hf₁ : AlgOfSize (G g) X.y f := algOfSize (hG.lt_apply g).le hf
   have hvf : AlgOfSize (G (G g)) X.y (v a f) :=
-    algOfSize (hG.valuationStrictBound_2 _).le ((hD X g (Fin r) v hX hvImpl).2.1 a f hf)
+    algOfSize (hG.lt_apply _).le ((hD X g (Fin r) v hX hvImpl).2.1 a f hf)
   rw [div_eq_mul_inv]
   exact (algOfSizeNatAbs hL hX.indep hvf (algOfSizeNatAbs hL hX.indep hf₁ hf₁).2.2.2.1).2.1
 
-private theorem algOfSize_83 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {X : EtaleCoordinates}
+private theorem algOfSize_83 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {X : EtaleCoordinates}
     (hi : AlgebraicIndependent ℚ X.y) {g r : ℕ} (hg : 1 ≤ g) (hr : 2 * r ≤ G g)
     (M N : Matrix (Fin r) (Fin r) X.K) (γ : Fin r → X.K) (hM : M.det ≠ 0)
     (hMs : ∀ a k, AlgOfSize g X.y (M a k)) (hNsImpl : ∀ a k, AlgOfSize g X.y (N a k))
@@ -95,7 +95,7 @@ private theorem algOfSize_83 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL :
   have hxk : x k = A.det⁻¹ * (A.updateCol (Sum.inl k) b).det := by
     simpa [Matrix.cramer_apply] using congrFun hy (Sum.inl k)
   obtain ⟨h0, h1⟩ := algOfSize_82 hL hi hg
-  have up : ∀ {z : X.K}, AlgOfSize g X.y z → AlgOfSize (G g) X.y z := fun hz => algOfSize (ValuationCondition.valuationStrictBound_2 hG g).le hz
+  have up : ∀ {z : X.K}, AlgOfSize g X.y z → AlgOfSize (G g) X.y z := fun hz => algOfSize (IsGrowthFunction.lt_apply hG g).le hz
   have hAs : ∀ p q, AlgOfSize (G g) X.y (A p q) := by
     intro p q
     rcases p with a | l <;> rcases q with c | c
@@ -114,7 +114,7 @@ private theorem algOfSize_83 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL :
     rw [Matrix.updateCol_apply]
     split_ifs; exacts [hbs p, hAs p q]
   have hinv : AlgOfSize (G (G (G g))) X.y A.det⁻¹ := (algOfSizeNatAbs hL hi hdetImpl hdetImpl).2.2.2.1
-  have hAlgOfSizeEqValuationCondition : AlgOfSize (G (G (G g))) X.y (A.updateCol (Sum.inl k) b).det := algOfSize (ValuationCondition.valuationStrictBound_2 hG _).le hZModEqBy_6
+  have hAlgOfSizeEqValuationCondition : AlgOfSize (G (G (G g))) X.y (A.updateCol (Sum.inl k) b).det := algOfSize (IsGrowthFunction.lt_apply hG _).le hZModEqBy_6
   show AlgOfSize (G (G (G (G g)))) X.y (x k)
   rw [hxk]
   exact (algOfSizeNatAbs hL hi hinv hAlgOfSizeEqValuationCondition).2.1
@@ -133,10 +133,10 @@ private theorem matrixMulVecGt_3 {K : Type} [Field K] (z : Arithmetic.V.PointImp
   exact Finset.sum_congr rfl fun k _ => Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.algebraMapInProof_2 z (hM a k) (hx k)
 
 private theorem valuationConditionBound {G G₁ H G' : ℕ → ℕ} (hA : LiftCondition_17 G G₁ H G') :
-    ValuationCondition G ∧ ValuationCondition H ∧ (∀ b, G^[99] b ≤ G₁ b) ∧ (∀ n b, G^[n] b ≤ H^[n] b) ∧ ∀ b, H^[99] b ≤ G' b := by
+    IsGrowthFunction G ∧ IsGrowthFunction H ∧ (∀ b, G^[99] b ≤ G₁ b) ∧ (∀ n b, G^[n] b ≤ H^[n] b) ∧ ∀ b, H^[99] b ≤ G' b := by
   obtain ⟨⟨hG, hPreimageIdentity⟩, hHsize_11, hH, hPowBound_114⟩ := hA
   have hle : ∀ b, G b ≤ H b := fun b =>
-    (hG.powLeSize (i := 1) (j := 99) (by norm_num) le_rfl).trans ((hPreimageIdentity b).trans (hHsize_11 b))
+    (hG.iterate_mono (i := 1) (j := 99) (by norm_num) le_rfl).trans ((hPreimageIdentity b).trans (hHsize_11 b))
   refine ⟨hG, hH, hPreimageIdentity, fun n => ?_, hPowBound_114⟩
   induction n with
   | zero => exact fun b => le_rfl
@@ -145,43 +145,43 @@ private theorem valuationConditionBound {G G₁ H G' : ℕ → ℕ} (hA : LiftCo
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact (hle _).trans (hH.1 (ih b))
 
-private theorem powBoundInProof_1849 {H G' : ℕ → ℕ} (hH : ValuationCondition H) (hPowBound_114 : ∀ b, H^[99] b ≤ G' b) {X : EtaleCoordinates} {g : ℕ} {J : ℝ}
+private theorem powBoundInProof_1849 {H G' : ℕ → ℕ} (hH : IsGrowthFunction H) (hPowBound_114 : ∀ b, H^[99] b ≤ G' b) {X : EtaleCoordinates} {g : ℕ} {J : ℝ}
     (hX : X.DisjointSubgroupEquivCondition G' g J) : ((H^[99] g : ℕ) : ℝ) ≤ J ∧ 0 ≤ J ∧ 1 ≤ J := by
   obtain ⟨-, -, g', hg', hs, -⟩ := hX
-  have h₁ : H^[99] g ≤ G' g' := (hH.powLeSize le_rfl hg').trans (hPowBound_114 g')
+  have h₁ : H^[99] g ≤ G' g' := (hH.iterate_mono le_rfl hg').trans (hPowBound_114 g')
   have h₂ : ((H^[99] g : ℕ) : ℝ) ≤ J := le_trans (by exact_mod_cast h₁) hs.1
-  have h₄ : (1 : ℝ) ≤ J := le_trans (by exact_mod_cast le_trans (by omega) (hH.addLeMax 99 g)) h₂
+  have h₄ : (1 : ℝ) ≤ J := le_trans (by exact_mod_cast le_trans (by omega) (hH.add_le_iterate 99 g)) h₂
   exact ⟨h₂, by linarith, h₄⟩
 
-private theorem hGHsizeLeRfl (hGHsize : EtaleCoordinatesValuationCondition) {G G' : ℕ → ℕ} (values : DerivationValuationCondition G) (hG : ValuationCondition G) {X : EtaleCoordinates}
+private theorem hGHsizeLeRfl (hGHsize : EtaleCoordinatesValuationCondition) {G G' : ℕ → ℕ} (values : DerivationValuationCondition G) (hG : IsGrowthFunction G) {X : EtaleCoordinates}
     {g k : ℕ} {J : ℝ} (hGG' : ∀ b ≥ g, G^[k + 4] b ≤ G' b) (hX : X.DisjointSubgroupEquivCondition G' g J) :
     X.IntermediateFieldValMaskMaskData (G^[k] g) (G (G^[k] g)) J ∧ X.DisjointSubgroupEquivCondition G (G^[k + 1] g) J := by
   have hD : X.DisjointSubgroupEquivCondition G (G^[k + 1] g) J :=
-    hGHsize G G' X g (G^[k + 1] g) (k + 1) J hG (hG.bLePow _ _) le_rfl
+    hGHsize G G' X g (G^[k + 1] g) (k + 1) J hG (hG.le_iterate _ _) le_rfl
       (fun b hb => by simpa [show k + 1 + 3 = k + 4 by omega] using hGG' b hb) hX
   obtain ⟨-, -, hslImpl, hgen⟩ := (values X (G^[k + 1] g) J).1 hD
   have hJImpl : 0 ≤ J := let ⟨_, _, _, _, hs, _⟩ := hX; le_trans (Nat.cast_nonneg _) hs.1
   have he : G (G^[k] g) = G^[k + 1] g := (Function.iterate_succ_apply' G k g).symm
-  exact ⟨⟨sizeBound_2 (hG.bLePow k g) hX.1, mulLeMulOfNonnegRight_2 (hG.bLePow k g) hJImpl hX.2.1, he ▸ hslImpl,
+  exact ⟨⟨sizeBound_2 (hG.le_iterate k g) hX.1, mulLeMulOfNonnegRight_2 (hG.le_iterate k g) hJImpl hX.2.1, he ▸ hslImpl,
     he ▸ hgen⟩, hD⟩
 
-private theorem powBoundInProof_522 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r n : ℕ} (hr : r ≤ g) (hn : n ≤ g) :
+private theorem powBoundInProof_522 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g r n : ℕ} (hr : r ≤ g) (hn : n ≤ g) :
     n ^ r ≤ G^[1] g :=
   (Nat.pow_le_pow_left (by omega) r).trans ((Nat.pow_le_pow_right (by omega) (by omega :
     r ≤ g + 2)).trans (hG.2 g))
 
-private theorem addLePow_38 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J) (hr : r ≤ g)
+private theorem addLePow_38 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g r n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J) (hr : r ≤ g)
     (hn : n ≤ g) : 2 * (g * J + r + ((n ^ r * r : ℕ) : ℝ) * ((G^[9] g : ℕ) * J)) ≤ ((G^[12] g : ℕ) : ℝ) * J := by
   have hP : n ^ r * r ≤ G^[9] g :=
-    hG.up (hG.mulLeMax (powBoundInProof_522 hG hr hn) (hr.trans (hG.bLePow 1 g))) (by norm_num)
-  have hP' : n ^ r * r * G^[9] g ≤ G^[10] g := hG.mulLeMax hP le_rfl
+    hG.up (hG.mul_le_iterate_succ (powBoundInProof_522 hG hr hn) (hr.trans (hG.le_iterate 1 g))) (by norm_num)
+  have hP' : n ^ r * r * G^[9] g ≤ G^[10] g := hG.mul_le_iterate_succ hP le_rfl
   have h2 : 2 ≤ G^[1] g := by
     have := hG.addBound_4 g
     simp only [Function.iterate_one]; omega
-  have h2g : 2 * g ≤ G^[10] g := hG.up (hG.mulLeMax h2 (hG.bLePow 1 g)) (by norm_num)
-  have hs : 2 * g + n ^ r * r * G^[9] g ≤ G^[11] g := hG.add_memInProof h2g hP'
+  have h2g : 2 * g ≤ G^[10] g := hG.up (hG.mul_le_iterate_succ h2 (hG.le_iterate 1 g)) (by norm_num)
+  have hs : 2 * g + n ^ r * r * G^[9] g ≤ G^[11] g := hG.add_le_iterate_succ h2g hP'
   have hN : 2 * (2 * g + n ^ r * r * G^[9] g) ≤ G^[12] g :=
-    hG.mulLeMax (hG.up h2 (by norm_num)) hs
+    hG.mul_le_iterate_succ (hG.up h2 (by norm_num)) hs
   have hLogBound : ((2 * (2 * g + n ^ r * r * G^[9] g) : ℕ) : ℝ) ≤ ((G^[12] g : ℕ) : ℝ) := by exact_mod_cast hN
   have hJ0Impl : (0 : ℝ) ≤ J := by linarith
   have hRLeJ_2 : (r : ℝ) ≤ g * J := by
@@ -192,7 +192,7 @@ private theorem addLePow_38 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r n
     _ = ((2 * (2 * g + n ^ r * r * G^[9] g) : ℕ) : ℝ) * J := by push_cast; ring
     _ ≤ ((G^[12] g : ℕ) : ℝ) * J := mul_le_mul_of_nonneg_right hLogBound hJ0Impl
 
-private theorem powLeAdd_34 {G H : ℕ → ℕ} (hH : ValuationCondition H) (hGH : ∀ n b, G^[n] b ≤ H^[n] b)
+private theorem powLeAdd_34 {G H : ℕ → ℕ} (hH : IsGrowthFunction H) (hGH : ∀ n b, G^[n] b ≤ H^[n] b)
     {g g₁ : ℕ} {J : ℝ} (hg₁ : g₁ ≤ H (G^[12] g)) (hJImpl : ((H^[99] g : ℕ) : ℝ) ≤ J) :
     3 / 2 * ((G (G^[10] g₁) : ℕ) : ℝ) ≤ J / (g + 1) := by
   have ha : G (G^[10] g₁) ≤ H^[24] g := by
@@ -204,10 +204,10 @@ private theorem powLeAdd_34 {G H : ℕ → ℕ} (hH : ValuationCondition H) (hGH
       exact hH.1 (hGH 12 g)
     have h2 := (hH.1.iterate 11) h1
     rwa [← Function.iterate_add_apply] at h2
-  have hg : g + 1 ≤ H^[24] g := le_trans (by omega) (hH.addLeMax 24 g)
-  have h2 : 2 ≤ H^[25] g := le_trans (by omega) (hH.addLeMax 25 g)
-  have hm : (g + 1) * H^[24] g ≤ H^[25] g := hH.mulLeMax hg le_rfl
-  have hm2Impl : 2 * ((g + 1) * H^[24] g) ≤ H^[99] g := hH.up (hH.mulLeMax h2 hm) (by norm_num)
+  have hg : g + 1 ≤ H^[24] g := le_trans (by omega) (hH.add_le_iterate 24 g)
+  have h2 : 2 ≤ H^[25] g := le_trans (by omega) (hH.add_le_iterate 25 g)
+  have hm : (g + 1) * H^[24] g ≤ H^[25] g := hH.mul_le_iterate_succ hg le_rfl
+  have hm2Impl : 2 * ((g + 1) * H^[24] g) ≤ H^[99] g := hH.up (hH.mul_le_iterate_succ h2 hm) (by norm_num)
   have hRealEqTrue : (2 : ℝ) * ((g + 1) * ((G (G^[10] g₁) : ℕ) : ℝ)) ≤ J := by
     have h3 : ((2 * ((g + 1) * G (G^[10] g₁)) : ℕ) : ℝ) ≤ ((H^[99] g : ℕ) : ℝ) := by
       exact_mod_cast (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left (g + 1) ha)).trans hm2Impl
@@ -218,20 +218,20 @@ private theorem powLeAdd_34 {G H : ℕ → ℕ} (hH : ValuationCondition H) (hGH
   have hx : (0 : ℝ) ≤ ((G (G^[10] g₁) : ℕ) : ℝ) := Nat.cast_nonneg _
   nlinarith
 
-private theorem powBoundInProof_1062 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r n g₁ : ℕ} (hr : r ≤ g) (hn : n ≤ g)
+private theorem powBoundInProof_1062 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g r n g₁ : ℕ} (hr : r ≤ g) (hn : n ≤ g)
     (hg₁ : G^[12] g ≤ g₁) : n + n ^ r * (r * r * 2) ≤ G^[8] g₁ := by
   have hpowImpl := powBoundInProof_522 hG hr hn
   have h2 : 2 ≤ G^[1] g := by
     have := hG.addBound_4 g
     simp only [Function.iterate_one]; omega
-  have hrrImpl : r * r ≤ G^[1] g := hG.mulLeMax (i := 0) (by simpa using hr) (by simpa using hr)
-  have hPowEqLeSelfPow_17 : r * r * 2 ≤ G^[2] g := hG.mulLeMax hrrImpl h2
-  have hp : n ^ r * (r * r * 2) ≤ G^[3] g := hG.mulLeMax (hG.up hpowImpl (by norm_num)) hPowEqLeSelfPow_17
+  have hrrImpl : r * r ≤ G^[1] g := hG.mul_le_iterate_succ (i := 0) (by simpa using hr) (by simpa using hr)
+  have hPowEqLeSelfPow_17 : r * r * 2 ≤ G^[2] g := hG.mul_le_iterate_succ hrrImpl h2
+  have hp : n ^ r * (r * r * 2) ≤ G^[3] g := hG.mul_le_iterate_succ (hG.up hpowImpl (by norm_num)) hPowEqLeSelfPow_17
   have hs : n + n ^ r * (r * r * 2) ≤ G^[4] g :=
-    hG.add_memInProof (hG.up (i := 0) (by simpa using hn) (by norm_num)) hp
-  exact (hG.up hs (by norm_num : 4 ≤ 12)).trans (hg₁.trans (hG.bLePow 8 g₁))
+    hG.add_le_iterate_succ (hG.up (i := 0) (by simpa using hn) (by norm_num)) hp
+  exact (hG.up hs (by norm_num : 4 ≤ 12)).trans (hg₁.trans (hG.le_iterate 8 g₁))
 
-private theorem valuationBound_57 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 4 * x + 2 ≤ G x := by
+private theorem valuationBound_57 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 4 * x + 2 ≤ G x := by
   have h1 : 4 * x + 2 ≤ (x + 2) ^ 2 := by nlinarith
   have h2 : (x + 2) ^ 2 ≤ (x + 2) ^ (x + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   exact h1.trans (h2.trans (hG.2 x))
@@ -246,14 +246,14 @@ private theorem mulIdentity_1480 {K : Type} [Field K] (z : Arithmetic.V.PointImp
   rw [Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.algebraMapEqSum z _ _ fun l _ => z.A.mul_mem (hM a l) (hN l k)]
   exact Finset.sum_congr rfl fun l _ => Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.algebraMapInProof_2 z (hM a l) (hN l k)
 
-private theorem algOfSizeGen_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {X : EtaleCoordinates}
+private theorem algOfSizeGen_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {X : EtaleCoordinates}
     (hi : AlgebraicIndependent ℚ X.y) {n : ℕ} (hn : 1 ≤ n) {a b : X.K} (ha : AlgOfSize n X.y a)
     (hb : AlgOfSize n X.y b) : AlgOfSize (G^[2] n) X.y (a / b) ∧ AlgOfSize (G^[3] n) X.y (1 + a / b) := by
   have hinv : AlgOfSize (G n) X.y b⁻¹ := (algOfSizeNatAbs hL hi hb hb).2.2.2.1
-  have ha' : AlgOfSize (G n) X.y a := algOfSize (hG.valuationStrictBound_2 n).le ha
+  have ha' : AlgOfSize (G n) X.y a := algOfSize (hG.lt_apply n).le ha
   have hdivImpl : AlgOfSize (G (G n)) X.y (a / b) := by
     rw [div_eq_mul_inv]; exact (algOfSizeNatAbs hL hi ha' hinv).2.1
-  exact ⟨hdivImpl, (algOfSizeNatAbs hL hi (algOfSize (hG.valuationStrictBound_2 _).le (algOfSize_82 hL hi hn).2) hdivImpl).1⟩
+  exact ⟨hdivImpl, (algOfSizeNatAbs hL hi (algOfSize (hG.lt_apply _).le (algOfSize_82 hL hi hn).2) hdivImpl).1⟩
 
 theorem hGHsizeScheme : BoundConditionCondition := by
   intro hGHsize schemeInProof_4 singleInProof_7 hGHsizeScheme_3 G G₁ H G' hA hGGIndep hGHsizeScheme_2 values foldrInProof_3 shortHGG_2 matrixCard matrixEqFinitePlace mvPolynomialInProof_4 adjoin
@@ -261,7 +261,7 @@ theorem hGHsizeScheme : BoundConditionCondition := by
   obtain ⟨hG, hH, hPreimageIdentity, hGH, hPowBound_114⟩ := valuationConditionBound hA
   obtain ⟨hJumpIdentity_2, hJ0Impl, hJ1⟩ := powBoundInProof_1849 hH hPowBound_114 algebraMapInProof_156
   have hGG' : ∀ k ≤ 99, ∀ b, G^[k] b ≤ G' b := fun k hk b =>
-    (hGH k b).trans ((hH.powLeSize hk le_rfl).trans (hPowBound_114 b))
+    (hGH k b).trans ((hH.iterate_mono hk le_rfl).trans (hPowBound_114 b))
   obtain ⟨pNat_3, -⟩ := hGHsizeLeRfl (k := 8) hGHsize values hG (fun b _ => hGG' 12 (by norm_num) b) algebraMapInProof_156
   have hsize : X.CardNatAbsCondition g := algebraMapInProof_156.1
   have hi : AlgebraicIndependent ℚ X.y := hsize.indep
@@ -269,20 +269,20 @@ theorem hGHsizeScheme : BoundConditionCondition := by
     have h1 := (foldrInProof_3 X g (Fin r) v hsize hvImpl.1).1
     have := hsize.card_le; rw [Fintype.card_fin] at h1; omega
   have hgen : ∀ x, AlgOfSize (G^[8] g) X.y x → x ∈ X.z.A := fun x hx =>
-    pNat_3.2.2.2 x (algOfSize (hG.valuationStrictBound_2 _).le hx)
+    pNat_3.2.2.2 x (algOfSize (hG.lt_apply _).le hx)
   have hAevalEqAlgebraMap_3 := (values X (G^[8] g) J).2 pNat_3
   have hNormLeX : ∀ f : X.K, f ∈ Φ → ∀ a, AlgOfSize (G^[3] g) X.y (v a f / f) := fun f hf a =>
     algOfSize_39 hG hGGIndep foldrInProof_3 hsize hvImpl.1 (hΦ.1.2 f hf) a
   have hMatrixIdentity_167 : ∀ f : Fin r → X.K, (∀ k, f k ∈ Φ) → ∀ a k, matrixInProof_224 v f a k ∈ X.z.A := fun f hf a k =>
-    hgen _ (algOfSize (hG.powLeSize (by norm_num) le_rfl) (hNormLeX _ (hf k) a))
+    hgen _ (algOfSize (hG.iterate_mono (by norm_num) le_rfl) (hNormLeX _ (hf k) a))
   have hGenEqHcard : ∀ f : Fin r → X.K, (∀ k, f k ∈ Φ) → matrixDet_2 v f ≠ 0 →
       ((matrixInProof_224 v f).map X.z.val).det ≠ 0 := by
     intro f hf hj
     rw [← Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.detEqMatrix X.z _ (hMatrixIdentity_167 f hf)]
     have hs : AlgOfSize (G (G^[3] g)) X.y (matrixInProof_224 v f).det :=
       (hGGIndep.2.1 (indepInProof_4 X hi) (G^[3] g) (Fin r)).2 (M := (matrixInProof_224 v f : Matrix (Fin r) (Fin r) X.K))
-        (by rw [Fintype.card_fin]; exact hrs.trans (hG.bLePow 3 g)) fun a k => hNormLeX _ (hf k) a
-    exact (hAevalEqAlgebraMap_3 _ (algOfSize (hG.powLeSize (i := 4) (j := 8) (by norm_num) le_rfl) hs)).1 hj
+        (by rw [Fintype.card_fin]; exact hrs.trans (hG.le_iterate 3 g)) fun a k => hNormLeX _ (hf k) a
+    exact (hAevalEqAlgebraMap_3 _ (algOfSize (hG.iterate_mono (i := 4) (j := 8) (by norm_num) le_rfl) hs)).1 hj
   obtain ⟨θ, hθ, hEqInProof_42⟩ := hform
   obtain ⟨f₀, hHsize_13, hHsize_12, hf₀, -⟩ := hEqInProof_42 none
   have hHsize_4 : ∀ k, f₀ k ∈ Φ := fun k => (hHsize_12 k).1
@@ -302,14 +302,14 @@ theorem hGHsizeScheme : BoundConditionCondition := by
     have hAlgOfSizeEqBy_19 : ∀ f : Fin r → X.K, (∀ i, f i ∈ Φ) → ∀ k l,
         AlgOfSize (G^[8] g) X.y (((matrixInProof_224 v f₀)⁻¹ * matrixInProof_224 v f) k l) := by
       intro f hf k l
-      have h4 := hG.bLePow 4 g
-      have h1 : 1 ≤ G^[3] g := le_trans (by omega) (hG.addLeMax 3 g)
+      have h4 := hG.le_iterate 4 g
+      have h1 : 1 ≤ G^[3] g := le_trans (by omega) (hG.add_le_iterate 3 g)
       have hc := algOfSize_82 hGGIndep hi h1
-      have hs := algOfSize_83 hG hGGIndep hi (g := G^[4] g) (le_trans (by omega) (hG.addLeMax 4 g))
+      have hs := algOfSize_83 hG hGGIndep hi (g := G^[4] g) (le_trans (by omega) (hG.add_le_iterate 4 g))
         (le_trans (by omega : 2 * r ≤ 4 * G^[4] g + 2) (valuationBound_57 hG _)) (matrixInProof_224 v f₀) (matrixInProof_224 v f)
         (Pi.single l 1) hMatrixDistinct_10
-        (fun a i => algOfSize (hG.valuationStrictBound_2 _).le (hNormLeX _ (hHsize_4 i) a))
-        (fun a i => algOfSize (hG.valuationStrictBound_2 _).le (hNormLeX _ (hf i) a))
+        (fun a i => algOfSize (hG.lt_apply _).le (hNormLeX _ (hHsize_4 i) a))
+        (fun a i => algOfSize (hG.lt_apply _).le (hNormLeX _ (hf i) a))
         (fun i => by
           rcases eq_or_ne i l with rfl | h
           · rw [Pi.single_eq_same]; exact hc.2
@@ -357,24 +357,24 @@ theorem hGHsizeScheme : BoundConditionCondition := by
   have hPowIdentity_444 : ∀ k, ht (ω k) ≤ ((G^[12] g : ℕ) : ℝ) * J := fun k => by
     linarith [hCardEqBy_130 k, hCardEqBy_130 i₀, addLePow_38 hG hJ1 hrs hΦ.1.1 (r := r), logBound_11 (c₀ k) (c₀ i₀)]
   have hPowIdentity_192 : X.DisjointSubgroupEquivCondition H (G^[12] g) J :=
-    hGHsize H G' X g (G^[12] g) 12 J hH (hG.bLePow 12 g) (hGH 12 g)
-      (fun b _ => (hH.powLeSize (by norm_num) le_rfl).trans (hPowBound_114 b)) algebraMapInProof_156
+    hGHsize H G' X g (G^[12] g) 12 J hH (hG.le_iterate 12 g) (hGH 12 g)
+      (fun b _ => (hH.iterate_mono (by norm_num) le_rfl).trans (hPowBound_114 b)) algebraMapInProof_156
   have hcard : card {k : Fin r // k ≠ i₀} ≤ G^[12] g :=
-    (Fintype.card_subtype_le _).trans (by rw [Fintype.card_fin]; exact hrs.trans (hG.bLePow 12 g))
+    (Fintype.card_subtype_le _).trans (by rw [Fintype.card_fin]; exact hrs.trans (hG.le_iterate 12 g))
   obtain ⟨X', ε, g₁, ⟨a, hAdjoinHcard_2, hAdjoinHcard⟩, hAlgebraicClosureEqBy_2, hPowIdentity_92, maxNonnegative_10⟩ := adjoin X (G^[12] g) J _ ω hcard hPowIdentity_444 hPowIdentity_192
   obtain ⟨hSizeDimIdentity, hHGHsizeValues⟩ := hGHsizeLeRfl (k := 10) hGHsize values hG
-    (fun b _ => (hG.powLeSize (by norm_num) le_rfl).trans (hPreimageIdentity b)) maxNonnegative_10
+    (fun b _ => (hG.iterate_mono (by norm_num) le_rfl).trans (hPreimageIdentity b)) maxNonnegative_10
   have hsize' : X'.CardNatAbsCondition g₁ := maxNonnegative_10.1
   have hi' : AlgebraicIndependent ℚ X'.y := hsize'.indep
-  have hg₁ : 1 ≤ g₁ := le_trans (by have := hG.addLeMax 12 g; omega) hAlgebraicClosureEqBy_2
-  have hLeTransIdentity_15 : g + 12 ≤ g₁ := (hG.addLeMax 12 g).trans hAlgebraicClosureEqBy_2
+  have hg₁ : 1 ≤ g₁ := le_trans (by have := hG.add_le_iterate 12 g; omega) hAlgebraicClosureEqBy_2
+  have hLeTransIdentity_15 : g + 12 ≤ g₁ := (hG.add_le_iterate 12 g).trans hAlgebraicClosureEqBy_2
   have hgen' : ∀ x, AlgOfSize (G^[10] g₁) X'.y x → x ∈ X'.z.A := fun x hx =>
-    hSizeDimIdentity.2.2.2 x (algOfSize (hG.valuationStrictBound_2 _).le hx)
+    hSizeDimIdentity.2.2.2 x (algOfSize (hG.lt_apply _).le hx)
   have hHsize_7 : ∀ x ∈ X.z.A, X'.z.val (ε.j x) = X.z.val x := fun x hx => (ε.val x hx).2
   let γ : Fin r → X'.K := fun k => if h : k = i₀ then 1 else X'.w (a ⟨k, h⟩)
   have hAlgOfSizeIdentity_35 : ∀ k, AlgOfSize (G g₁) X'.y (γ k) := fun k => by
     simp only [γ]; split_ifs
-    exacts [(algOfSize_82 hGGIndep hi' hg₁).2, algOfSize (hG.valuationStrictBound_2 g₁).le (hsize'.size.2.1 _)]
+    exacts [(algOfSize_82 hGGIndep hi' hg₁).2, algOfSize (hG.lt_apply g₁).le (hsize'.size.2.1 _)]
   have hMulIdentity_204 : ∀ k, X'.z.val (γ k) * c₀ i₀ = c₀ k := fun k => by
     simp only [γ]; split_ifs with h
     · subst h; rw [Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.valuationEqOne, one_mul]
@@ -396,11 +396,11 @@ theorem hGHsizeScheme : BoundConditionCondition := by
       exact (h k).1)
     refine hAdjoinHcard u hkill (fun x => by rw [hc x, hc0]; simp) fun t => ?_
     simpa only [γ, dite_eq_right t.2] using (h t.1).2
-  have hHsize : r ≤ G g₁ := hrs.trans ((by omega : g ≤ g₁).trans (hG.valuationStrictBound_2 g₁).le)
+  have hHsize : r ≤ G g₁ := hrs.trans ((by omega : g ≤ g₁).trans (hG.lt_apply g₁).le)
   obtain ⟨powIdentity_6, cn, b, hruImpl, hcnImpl, hPowEqBy_272, hspanImpl, hArithmeticIdentity_5, hkerImpl, hMatrixIdentity_20, hradImpl, hdetImpl⟩ :=
-    matrixCard X' (G g₁) r r' v' (fun k => ε.j (f₀ k)) γ (sizeBound_2 (hG.valuationStrictBound_2 g₁).le hsize')
-      (arithmeticInProof_55 (by have := hG.valuationStrictBound_2 g₁; omega) hHsurjScheme_2) hHsize
-      (fun i => ⟨algOfSize ((by omega : g ≤ g₁).trans (hG.valuationStrictBound_2 g₁).le)
+    matrixCard X' (G g₁) r r' v' (fun k => ε.j (f₀ k)) γ (sizeBound_2 (hG.lt_apply g₁).le hsize')
+      (arithmeticInProof_55 (by have := hG.lt_apply g₁; omega) hHsurjScheme_2) hHsize
+      (fun i => ⟨algOfSize ((by omega : g ≤ g₁).trans (hG.lt_apply g₁).le)
         (ε.size g _ (hΦ.1.2 _ (hHsize_4 i))), hAlgOfSizeIdentity_35 i⟩)
       (hinv hvImpl) ⟨i₀, dite_eq_left rfl⟩ carrierInProof_18 hsep
   let LieSubmoduleSubmoduleCondition_2 : (Fin r → X.K) → Matrix (Fin r) (Fin r) X'.K := fun f => (matrixInProof_224 v f).map ε.j
@@ -409,11 +409,11 @@ theorem hGHsizeScheme : BoundConditionCondition := by
     simp only [finiteIndexInProof_23]
     rw [mulVec_mulVec, mul_nonsing_inv _ (isUnit_iff_ne_zero.2 (matrixNeZero_35 ε.j v f hf)), one_mulVec]
   have hAlgOfSizeIdentity_33 : ∀ f : Fin r → X.K, (∀ k, f k ∈ Φ) → ∀ a k, AlgOfSize (G g₁) X'.y (LieSubmoduleSubmoduleCondition_2 f a k) :=
-    fun f hf a k => algOfSize ((hG.powLeSize (by norm_num : 3 ≤ 12) le_rfl).trans
-      (hAlgebraicClosureEqBy_2.trans (hG.valuationStrictBound_2 g₁).le)) (ε.size _ _ (hNormLeX _ (hf k) a))
+    fun f hf a k => algOfSize ((hG.iterate_mono (by norm_num : 3 ≤ 12) le_rfl).trans
+      (hAlgebraicClosureEqBy_2.trans (hG.lt_apply g₁).le)) (ε.size _ _ (hNormLeX _ (hf k) a))
   have hMatrixDetDistinct_6 : ∀ f : Fin r → X.K, (∀ k, f k ∈ Φ) → matrixDet_2 v f ≠ 0 →
       ∀ k, AlgOfSize (G^[5] g₁) X'.y (finiteIndexInProof_23 f k) := fun f hf castGt_2 k =>
-    algOfSize_83 hG hGGIndep hi' (g := G g₁) (le_trans hg₁ (hG.valuationStrictBound_2 g₁).le)
+    algOfSize_83 hG hGGIndep hi' (g := G g₁) (le_trans hg₁ (hG.lt_apply g₁).le)
       (le_trans (by omega) (valuationBound_57 hG (G g₁))) (LieSubmoduleSubmoduleCondition_2 f) (LieSubmoduleSubmoduleCondition_2 f₀) γ (matrixNeZero_35 ε.j v f castGt_2)
       (hAlgOfSizeIdentity_33 f hf) (hAlgOfSizeIdentity_33 f₀ hHsize_4) hAlgOfSizeIdentity_35 k
   let 𝒢 : Finset (Fin r → Φ) := by
@@ -424,7 +424,7 @@ theorem hGHsizeScheme : BoundConditionCondition := by
     classical exact Φ.image ε.j ∪ 𝒢.biUnion fun F => Finset.univ.biUnion fun kl => {q F kl, 1 + q F kl}
   have hS' : FormsNcardCondition (G^[8] g₁) X'.y S' := by
     classical
-    have hSubDepLtOne : g ≤ G^[8] g₁ := (by omega : g ≤ g₁).trans (hG.bLePow 8 g₁)
+    have hSubDepLtOne : g ≤ G^[8] g₁ := (by omega : g ≤ g₁).trans (hG.le_iterate 8 g₁)
     refine ⟨?_, fun x hx => ?_⟩
     · refine (Finset.card_union_le _ _).trans ?_
       refine le_trans (add_le_add Finset.card_image_le (Finset.card_biUnion_le.trans ?_))
@@ -442,19 +442,19 @@ theorem hGHsizeScheme : BoundConditionCondition := by
       · obtain ⟨F, hF, h⟩ := Finset.mem_biUnion.1 h
         obtain ⟨kl, -, h⟩ := Finset.mem_biUnion.1 h
         have hs := hMatrixDetDistinct_6 (fun k => (F k : X.K)) (fun k => (F k).2) (Finset.mem_filter.1 hF).2
-        obtain ⟨h1, h2⟩ := algOfSizeGen_3 hG hGGIndep hi' (n := G^[5] g₁) (hg₁.trans (hG.bLePow 5 g₁))
+        obtain ⟨h1, h2⟩ := algOfSizeGen_3 hG hGGIndep hi' (n := G^[5] g₁) (hg₁.trans (hG.le_iterate 5 g₁))
           (hs kl.1) (hs kl.2)
         rcases Finset.mem_insert.1 h with rfl | h
-        · exact algOfSize (hG.powLeSize (i := 7) (j := 8) (by norm_num) le_rfl) h1
+        · exact algOfSize (hG.iterate_mono (i := 7) (j := 8) (by norm_num) le_rfl) h1
         · rw [Finset.mem_singleton.1 h]; exact h2
-  obtain ⟨Φ', hSizeBoundHsize, hSizeBoundHsize_2⟩ := hGHsizeScheme_3 X' (G^[8] g₁) S' (sizeBound_2 (hG.bLePow 8 g₁) hsize') hS'
+  obtain ⟨Φ', hSizeBoundHsize, hSizeBoundHsize_2⟩ := hGHsizeScheme_3 X' (G^[8] g₁) S' (sizeBound_2 (hG.le_iterate 8 g₁) hsize') hS'
   have hPowEqUnfold : X'.CharZeroCondition_2 (G^[10] g₁) Φ' := unfoldInProof_2 ((valuationBound_57 hG _).trans
-    (hG.powLeSize (i := 9) (j := 10) (by norm_num) le_rfl)) hSizeBoundHsize
+    (hG.iterate_mono (i := 9) (j := 10) (by norm_num) le_rfl)) hSizeBoundHsize
   have hGood : ∀ f ∈ Φ, ε.j f ∈ Φ' := fun f hf => hSizeBoundHsize_2 _ (by
     classical
     exact Finset.mem_union_left _ (Finset.mem_image_of_mem _ hf)) ((map_ne_zero ε.j).2 (hΦ.2.1 f hf))
   have hPowEqLtTwoPowSelf : X'.LinearIndependentCondition (G^[10] g₁) b := arithmeticInProof_55
-    (hG.powLeSize (i := 2) (j := 10) (by norm_num) le_rfl) hPowEqBy_272
+    (hG.iterate_mono (i := 2) (j := 10) (by norm_num) le_rfl) hPowEqBy_272
   have hOverBound : ∀ w, ∃ f γ' : Fin r → X'.K, (∀ x, aevalInProof_2 f γ' (b x) = aevalInProof_2 (fun k => ε.j (f₀ k)) γ (b x)) ∧
       (∀ k l, (γ' k / γ' l = 0 ∨ γ' k / γ' l ∈ Φ') ∧ (1 + γ' k / γ' l = 0 ∨ 1 + γ' k / γ' l ∈ Φ')) ∧
       ∀ k, f k ∈ Φ' ∧ X'.CharZeroCondition_4 E w (f k) ∧ AlgOfSize (G^[10] g₁) X'.y (γ' k) ∧
@@ -465,9 +465,9 @@ theorem hGHsizeScheme : BoundConditionCondition := by
     let F : Fin r → Φ := fun k => ⟨f k, hHsize_2 k⟩
     have hF : F ∈ 𝒢 := by simpa only [𝒢, Finset.mem_filter, Finset.mem_univ, true_and] using hf
     have hHsize_6 : ∀ k, finiteIndexInProof_23 f k ∈ X'.z.A := fun k =>
-      hgen' _ (algOfSize (hG.powLeSize (i := 5) (j := 10) (by norm_num) le_rfl) (hMatrixDetDistinct_6 f hHsize_2 hf k))
+      hgen' _ (algOfSize (hG.iterate_mono (i := 5) (j := 10) (by norm_num) le_rfl) (hMatrixDetDistinct_6 f hHsize_2 hf k))
     have hCardIdentity_25 : ∀ k, γ k ∈ X'.z.A := fun k =>
-      hgen' _ (algOfSize (hG.powLeSize (i := 1) (j := 10) (by norm_num) le_rfl) (hAlgOfSizeIdentity_35 k))
+      hgen' _ (algOfSize (hG.iterate_mono (i := 1) (j := 10) (by norm_num) le_rfl) (hAlgOfSizeIdentity_35 k))
     have hHfIdentity_2 : ∀ f' : Fin r → X.K, (∀ k, f' k ∈ Φ) → ∀ a k, LieSubmoduleSubmoduleCondition_2 f' a k ∈ X'.z.A := fun f' hf' a k =>
       (ε.val _ (hMatrixIdentity_167 f' hf' a k)).1
     have hHsize_5 : ∀ f' : Fin r → X.K, (∀ k, f' k ∈ Φ) →
@@ -501,16 +501,16 @@ theorem hGHsizeScheme : BoundConditionCondition := by
       exact ⟨mem _ (Finset.mem_insert_self _ _), mem _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))⟩
     · exact hGood _ (hHsize_2 k)
     · intro p hp hE
-      rw [hHsize_7 _ (hgen _ (algOfSize (hG.bLePow 8 g) (hΦ.1.2 _ (hHsize_2 k))))]
+      rw [hHsize_7 _ (hgen _ (algOfSize (hG.le_iterate 8 g) (hΦ.1.2 _ (hHsize_2 k))))]
       exact (hfc k).2.1 p hp hE
-    · exact algOfSize (hG.powLeSize (i := 5) (j := 10) (by norm_num) le_rfl) (hMatrixDetDistinct_6 f hHsize_2 hf k)
+    · exact algOfSize (hG.iterate_mono (i := 5) (j := 10) (by norm_num) le_rfl) (hMatrixDetDistinct_6 f hHsize_2 hf k)
     · rw [hcoefImpl k]
       exact (hfc k).2.2
   have hSphereMembership := mvPolynomialInProof_4 X' E Φ' (G^[10] g₁) r powIdentity_6 cn (fun k => ε.j (f₀ k)) γ b (c₀ i₀) Λ J hSizeDimIdentity hPowEqUnfold hPowEqLtTwoPowSelf
-    (hHsize.trans (hG.powLeSize (i := 1) (j := 10) (by norm_num) le_rfl))
-    (fun i => ⟨algOfSize ((by omega : g ≤ g₁).trans (hG.bLePow 10 g₁))
+    (hHsize.trans (hG.iterate_mono (i := 1) (j := 10) (by norm_num) le_rfl))
+    (fun i => ⟨algOfSize ((by omega : g ≤ g₁).trans (hG.le_iterate 10 g₁))
         (ε.size g _ (hΦ.1.2 _ (hHsize_4 i))),
-      algOfSize (hG.powLeSize (i := 1) (j := 10) (by norm_num) le_rfl) (hAlgOfSizeIdentity_35 i)⟩)
+      algOfSize (hG.iterate_mono (i := 1) (j := 10) (by norm_num) le_rfl) (hAlgOfSizeIdentity_35 i)⟩)
     hi₀ (by rw [hspanImpl]; exact hinv hvImpl) hkerImpl hMatrixIdentity_20 hradImpl hdetImpl hOverBound
   let e := Fintype.equivFin ((Fin powIdentity_6 ⊕ Fin cn) ⊕ Unit)
   have hspan' : Submodule.span X'.K (Set.range fun a => b (e.symm a)) = Submodule.span X'.K (Set.range b) :=
@@ -518,16 +518,16 @@ theorem hGHsizeScheme : BoundConditionCondition := by
   have hPowIdentity_602 : X'.LinearIndependentCondition (G^[10] g₁) fun a => b (e.symm a) :=
     ⟨fun a => hPowEqLtTwoPowSelf.1 _, hPowEqLtTwoPowSelf.2.1.comp _ e.symm.injective, fun a i => hPowEqLtTwoPowSelf.2.2 _ i⟩
   have hMulBound_24 : G^[8] g ≤ G^[10] g₁ :=
-    (hG.powLeSize (by norm_num : 8 ≤ 12) le_rfl).trans (hAlgebraicClosureEqBy_2.trans (hG.bLePow 10 g₁))
+    (hG.iterate_mono (by norm_num : 8 ≤ 12) le_rfl).trans (hAlgebraicClosureEqBy_2.trans (hG.le_iterate 10 g₁))
   have hValueNonneg_35 := matrixEqFinitePlace X X' ε E Φ Φ' r _ (G^[8] g) (G^[10] g₁) v (fun a => b (e.symm a)) J hMulBound_24 pNat_3 hSizeDimIdentity
-    (unfoldInProof_2 (hG.bLePow 8 g) hΦ) hPowEqUnfold hGood (arithmeticInProof_55 (hG.bLePow 8 g) hvImpl.1) hPowIdentity_602
+    (unfoldInProof_2 (hG.le_iterate 8 g) hΦ) hPowEqUnfold hGood (arithmeticInProof_55 (hG.le_iterate 8 g) hvImpl.1) hPowIdentity_602
     (fun u => by rw [hspan', hspanImpl]; exact hHsurjScheme u)
   have hvol := (shortHGG_2 X' E Φ' (G^[10] g₁) _ (fun a => b (e.symm a)) J hSizeDimIdentity hPowEqUnfold hPowIdentity_602).2.2.2 _ b hPowEqLtTwoPowSelf hspan'.symm
   have hconst := powLeAdd_34 hH hGH hPowIdentity_92 hJumpIdentity_2
   refine ⟨X', Φ', powIdentity_6, G^[11] g₁, fun a => b (.inl (.inl a)), hruImpl,
-    (by have := hG.bLePow 11 g₁; omega), hHGHsizeValues, unfoldInProof_2 (hG.powLeSize (by norm_num) le_rfl) hPowEqUnfold,
+    (by have := hG.le_iterate 11 g₁; omega), hHGHsizeValues, unfoldInProof_2 (hG.iterate_mono (by norm_num) le_rfl) hPowEqUnfold,
     ⟨⟨fun a => hPowEqLtTwoPowSelf.1 _, hPowEqLtTwoPowSelf.2.1.comp _ (Sum.inl_injective.comp Sum.inl_injective),
-      fun a i => algOfSize (hG.powLeSize (by norm_num) le_rfl) (hPowEqLtTwoPowSelf.2.2 _ i)⟩,
+      fun a i => algOfSize (hG.iterate_mono (by norm_num) le_rfl) (hPowEqLtTwoPowSelf.2.2 _ i)⟩,
       fun a a' => hArithmeticIdentity_5 _ (Submodule.subset_span ⟨a, rfl⟩) _ (Submodule.subset_span ⟨a', rfl⟩)⟩, ?_⟩
   have hn : ((cn : ℝ) + 2) ≤ 2 * r := by exact_mod_cast hcnImpl
   have key : 2 * min Λ (r * Λ) ≤ (cn + 2) * Λ := by

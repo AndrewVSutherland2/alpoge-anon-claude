@@ -1,8 +1,8 @@
 import P.ResidueGeometry.ScaleRegimes.SubIffFamCondition
-import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
+import P.ResidueGeometry.ScaleRegimes.ScaleInequalitiesAndSampling
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
 import P.ResidueGeometry.ScaleRegimes.SitesLam2
-import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe2
+import P.ResidueGeometry.ScaleRegimes.ScaleRegimeInequalities
 import P.ResidueGeometry.ScaleRegimes.SubIffFamCondition2
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
 
@@ -29,15 +29,15 @@ end toAffinePoint_2
 def _root_.Arithmetic.ScaleRegime.MatrixDerivationCondition (s : Sc) (q : ℕ) : Prop := 400 * Real.log q ≤ (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2
 theorem _root_.Arithmetic.ScaleRegime.coordBound (n : ℕ) (h₀ : 10 ≤ C₀)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ k l, 1 ≤ k →
-    MatrixPosCardBitsData s n C₀ (lieLeNorm (coordVar (s.logHeightLeFinrank_2 n C₀ k) l)) := by
+    MatrixPosCardBitsData s n C₀ (lieLeNorm (coordVar (s.powAddTwo n C₀ k) l)) := by
   filter_upwards [Arithmetic.ScaleRegime.arithmeticSubIff n (C₀ := C₀) (by omega),
     Arithmetic.ScaleRegime.oneBound_31 n (C₀ := C₀) (by omega)] with s elimSym_2 hb k l hk
   refine elimSym_2 _ _ (le_trans ?_ (prodLeDegree hb hk)) (coordInProof_3 (s.leAddLeftLamIdentityLe n C₀ k) l)
-  simp [Sc.logHeightLeFinrank_2]
+  simp [Sc.powAddTwo]
 theorem _root_.Arithmetic.ScaleRegime.oneBound_15 (n : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2,
         ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p}
-    (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
+    (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
   filter_upwards [Arithmetic.ScaleRegime.subIff_6,
     Arithmetic.ScaleRegime.powBoundInProof_19 n 0 0 (Arithmetic.ScaleRegime.xLeSubring_2 (n : ℝ))] with s hs hn p _ _ W T j hj E hE
   rw [← sq_le_one_iff₀ (valueNonneg _), (T.hPowEqMul j hj E hE).1]
@@ -72,8 +72,8 @@ theorem _root_.Arithmetic.ScaleRegime.dLeIsRat (c : ℕ)
   rw [hs.lamIdentity, ← pow_succ'] at hOutDistinct
   have hl := hs.lamStrictBound
   have ht := hs.valuePos_5
-  obtain ⟨v, hvImpl, isOpenMemTarget, red⟩ := prodMulDistribHprod u _ _ _ _ _ hu hOutDistinct (hR.trans (hs.derivIdealSheafIterate_pow_le (by omega)))
-    (by linarith [hs.lamBound_10, hs.derivIdealSheafIterate_pow_le (show 2 ≤ c + 2 by omega),
+  obtain ⟨v, hvImpl, isOpenMemTarget, red⟩ := prodMulDistribHprod u _ _ _ _ _ hu hOutDistinct (hR.trans (hs.lam_pow_le_lam_pow (by omega)))
+    (by linarith [hs.lamBound_10, hs.lam_pow_le_lam_pow (show 2 ≤ c + 2 by omega),
           show 0 < s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2 by positivity])
     (hD.trans (hs.powBoundInProof_52)) (by linarith [hs.powBoundInProof_52])
   refine ⟨v, hvImpl.mono le_rfl ?_, ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun p hp => ?_⟩
@@ -84,7 +84,7 @@ theorem _root_.Arithmetic.ScaleRegime.dLeIsRat (c : ℕ)
       rw [valuationIdentity_3, hs.lamIdentity]
       gcongr
       linarith [distBound_15 F (entropyFiltration A.toGaussianGeometry W)]
-    linarith [distBound_15 v (u ⊞₂ s.lamIdentity • F), spanLeCard u (s.lamIdentity • F), hs.oneBound_14 (c + 2),
+    linarith [distBound_15 v (u ⊞₂ s.lamIdentity • F), radius_box_le_add u (s.lamIdentity • F), hs.oneBound_14 (c + 2),
         hs.lamEqOne]
   · have hred : dist (A.reduceFiltration p.1 (s.lamIdentity • F)) (s.lamIdentity • entropyFiltration (A.res p.1) W) ≤ 1 := by
       rw [ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity, hs.lamIdentity, ← resIdentity_4 p.1 hW.1, ← hs.lamEqOne]

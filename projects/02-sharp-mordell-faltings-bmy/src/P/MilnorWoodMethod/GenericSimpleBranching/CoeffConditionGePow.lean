@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem injectiveAeval_10 {T : ℂ⸨X⸩} (hT : CoeffCondition_2 1 T) :
     Function.Injective (aeval T : ℂ[X] →ₐ[ℂ] ℂ⸨X⸩) := by
@@ -61,7 +61,7 @@ theorem coeffConditionGePow (existsCastSubmatrix : IsAdmissibleSubalgebraConditi
   have hg : Module.rank ℂ (ℂ[X] ⧸ Subalgebra.toSubmodule A₁) = g := by
     have h := ((existsCastSubmatrix.2 B 0 hB).2.2.1 A i _ (hrank.symm.trans (Module.finrank_eq_rank ℂ _).symm)).1
     rw [zero_add] at h
-    rw [hA.isomorphicImpl h, Module.finrank_eq_rank]
+    rw [hA.unique h, Module.finrank_eq_rank]
   have hx : ∀ t : ℂ, (∀ y : ℂ[X], (∀ z, y * z ∈ A₁) → y.eval t = 0) →
       ((aeval t).comp (Ψ.symm : B →ₐ[ℂ] ℂ[X])).comp (Subalgebra.inclusion i) ∈ arithmeticInProof_45 A B := fun t ht y hy => by
     simpa using ht _ (hmul y hy)

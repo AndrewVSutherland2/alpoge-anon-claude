@@ -57,7 +57,7 @@ theorem logCondition_23 : CorollariesCondition_260 := fun K hK ↦
     powIdentityAddIdentity totalWeightLog
 
 theorem corollariesInProof_510 (K : ℕ → ℕ) (hK : ∀ n : ℕ, NaturalInequalityAt (1 / ((n : ℝ) + 1)) (K n)) :
-    PrimeConditionIsOfFinAddOrder_2 (jumpVojtaConst (maxSzpiroIndex_2 K 1)) :=
+    PrimeConditionIsOfFinAddOrder_2 (canonicalHeightLowerConst (maxSzpiroIndex_2 K 1)) :=
   eraseImageHcountHMdef_3 _ (maxMaxBound _ (corollariesInProof_93 K hK))
 
 theorem corollariesInProof_463 (K : ℕ → ℕ)

@@ -169,7 +169,7 @@ theorem subringMvPolynomial.dimBound (h : subringMvPolynomial Ω) {k : ℕ} (hk 
         simpa using congrFun hg r)
   simpa using this.fintype_card_le_finrank
 
-theorem subringMvPolynomial.isomorphicImpl (h : subringMvPolynomial Ω) {F : V n → ℂ} (hF : OpensDifferentiableAtToMulData Ω 1 F)
+theorem subringMvPolynomial.exists_eq_smul_theta (h : subringMvPolynomial Ω) {F : V n → ℂ} (hF : OpensDifferentiableAtToMulData Ω 1 F)
     (hl : ∀ l, algebraicIndependentEqZero 1 (weierstrassPIdentity l) F = (-1 : ℂ) ^ (l.1 ⬝ᵥ l.2) • F) : ∃ c : ℂ, F = c • intermediateFieldInProof Ω := by
   have h1 : ∀ i : Fin 2, OpensDifferentiableAtToMulData Ω 1 (![F, intermediateFieldInProof Ω] i) := Fin.forall_fin_two.2 ⟨hF, h.differentiableAtGtTop⟩
   have h2 : ∀ i : Fin 2, IsAlgebraicInlIdentityCondition 1 (![F, intermediateFieldInProof Ω] i) :=

@@ -26,17 +26,17 @@ theorem measurableLeLog {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ �
       (eVariationOn (fun u => rangeTarget γ ψ u0 T Δ R τ u - target γ ψ u0 T τ u)
         (Set.Icc 0 T)).toReal ≤ 20 * (1 + |γ|) * (1 + logInProof_27 u0 T) := by
   have hT : 0 ≤ T := le_trans (by positivity) hRT
-  have hValueEqZero_27 : 0 < u0 := by linarith
+  have argumentInProof_426 : 0 < u0 := by linarith
   have hM : 0 ≤ logInProof_27 u0 T :=
-    mul_nonneg hValueEqZero_27.le (Real.log_nonneg (by have := div_nonneg hT hValueEqZero_27.le; linarith))
+    mul_nonneg argumentInProof_426.le (Real.log_nonneg (by have := div_nonneg hT argumentInProof_426.le; linarith))
   have hV := IccAddIccCompEVariationOnLeTheory.eVariationOnLeENNReal_2 (γ := γ) hψ hu0 hValueNonneg_26 hLe_59 hRT hTR τ
   refine ⟨(NormExpIMulOfRealSubOneLeMonoFunTheory.measurableInProof_15 γ ψ u0 T Δ R τ).sub
       (NormExpIMulOfRealSubOneLeMonoFunTheory.measurableTarget γ ψ u0 T τ), fun u => ?_,
     IntegralMonoOnOfLeIooMonoFunTheory.rangeTargetLeLog (γ := γ) hψ hu0 hValueNonneg_26 hLe_59 hRT hTR τ,
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hV,
     ENNReal.toReal_le_of_le_ofReal (by positivity) hV⟩
-  obtain ⟨h1, h2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.valueNonneg_146 (γ := γ) hψ hValueEqZero_27 T hValueNonneg_26 R τ u
-  obtain ⟨h3, -, h4⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.targetNonneg (γ := γ) hψ hValueEqZero_27 T τ u
+  obtain ⟨h1, h2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.valueNonneg_146 (γ := γ) hψ argumentInProof_426 T hValueNonneg_26 R τ u
+  obtain ⟨h3, -, h4⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.targetNonneg (γ := γ) hψ argumentInProof_426 T τ u
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 theorem targetIdentity {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ ≤ 1) {u0 T : ℝ} (hu0 : 0 < u0)

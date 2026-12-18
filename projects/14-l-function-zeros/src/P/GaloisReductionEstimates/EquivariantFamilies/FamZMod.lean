@@ -5,10 +5,10 @@ public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 public import P.ResidueBoxFamilies.CoefficientNets.DifferentialEqAevalAeval
@@ -53,14 +53,14 @@ section Step
 variable {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
   {Γ Θ : Type} [Fintype Γ] [Fintype Θ]
 
-private theorem spanIdentity_162 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (α : σ) (u : σ → w.A.M.F)
+private theorem spanIdentity_162 {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (α : σ) (u : σ → w.A.M.F)
     (hu : ∀ β, u β ∈ 𝒦) : boxSum Finset.univ u = u α ⊞₂ boxSum (Finset.univ.erase α) u := by
   rw [← Finset.insert_erase (Finset.mem_univ α)]
   rw [spanIdentity_4 spanInProof_19 (Finset.notMem_erase α _) (fun i _ => hu i)]
   rw [Finset.insert_erase (Finset.mem_univ α)]
 
 omit [Fintype σ] in
-private theorem submoduleMatrixSpan_3 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) {Δ : Type} {Z : MixedSampleSpace → Δ} (s : Finset σ)
+private theorem submoduleMatrixSpan_3 {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) {Δ : Type} {Z : MixedSampleSpace → Δ} (s : Finset σ)
     (u : σ → w.A.M.F) (hu : ∀ β, u β ∈ 𝒦) (hf : ∀ β ∈ s, IsFixedByStabilizer Z (u β)) : IsFixedByStabilizer Z (boxSum s u) := by
   induction s using Finset.induction_on with
   | empty => rw [spanEqZero]; exact MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z
@@ -69,9 +69,9 @@ private theorem submoduleMatrixSpan_3 {𝒦 : Set w.A.M.F} (spanInProof_19 : Smu
     exact ENNRealIsDenseTheory.submoduleMatrixGt (hf a (Finset.mem_insert_self a s)) (ih fun β hβ => hf β (Finset.mem_insert_of_mem hβ))
 
 omit [Fintype σ] [DecidableEq σ] in
-private theorem matrixConditionSpan_7 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (hN : ∀ y ∈ 𝒦, IsPolarToInvariants y) (s : Finset σ)
+private theorem matrixConditionSpan_7 {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (hN : ∀ y ∈ 𝒦, IsPolarToInvariants y) (s : Finset σ)
     (u : σ → w.A.M.F) (hu : ∀ β, u β ∈ 𝒦) : IsPolarToInvariants (boxSum s u) :=
-  hN _ (SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun i _ => hu i)
+  hN _ (IsPairingAdditiveCone.spanMembership spanInProof_19 fun i _ => hu i)
 
 theorem distLeAdd_28 (K : ∀ α, FamImpl w (ZMod (q α))) (α : σ) {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc (q α) a)
     (hK : (K α).Y = J.Y) (c : Γ → Θ) (hcard : (Fintype.card Θ : ℝ) ≤ Real.exp sc.T) (κ : Θ → ℤ)
@@ -81,8 +81,8 @@ theorem distLeAdd_28 (K : ∀ α, FamImpl w (ZMod (q α))) (α : σ) {a : ℕ �
       lieLeNorm (fun o => U o α + ((κ (c (X o)) : ℤ) : ZMod (q α))) o) ≤ p)
     (hInrGt_2 : eventProbability (fun o => lieLeNorm (fun o => U o α + ((κ (c (X o)) : ℤ) : ZMod (q α))) o ≠
       κ (c (X o)) + lieLeNorm (fun o => U o α) o) ≤ sc.τ / 4) :
-    dist ((FamImpl.productSubmodules K).Y U ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => c (X o)))
-      ((FamImpl.productSubmodules K).Y U' ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => c (X o))) ≤
+    dist ((FamImpl.pi K).Y U ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => c (X o)))
+      ((FamImpl.pi K).Y U' ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => c (X o))) ≤
       50 * sc.e + (20 * sc.e + 20 * binEntropyBound (2 * p + 2 * sc.τ) sc.T) := by
   classical
   set V : MixedSampleSpace → ZMod (q α) := fun o => U o α + ((κ (c (X o)) : ℤ) : ZMod (q α)) with hVdef
@@ -122,10 +122,10 @@ theorem distLeAdd_28 (K : ∀ α, FamImpl w (ZMod (q α))) (α : σ) {a : ℕ �
     IsFixedByStabilizer.mono ((K β).fix _ (hUc β)) (fun o o' h => by
       have := congrFun h ⟨β, Finset.ne_of_mem_erase hβ⟩
       simpa [spaceInProof_38] using this)
-  have hPU : (FamImpl.productSubmodules K).Y U = (J.Y fun o => U o α) ⊞₂ sumMemSubmodule_2 := by
+  have hPU : (FamImpl.pi K).Y U = (J.Y fun o => U o α) ⊞₂ sumMemSubmodule_2 := by
     show boxSum Finset.univ (fun β => (K β).Y fun o => U o β) = _
     rw [spanIdentity_162 spanInProof_19 α _ hmem, hK]
-  have hPU' : (FamImpl.productSubmodules K).Y U' = (J.Y fun o => U' o α) ⊞₂ sumMemSubmodule_2 := by
+  have hPU' : (FamImpl.pi K).Y U' = (J.Y fun o => U' o α) ⊞₂ sumMemSubmodule_2 := by
     show boxSum Finset.univ (fun β => (K β).Y fun o => U' o β) = _
     rw [spanIdentity_162 midInProof_3 α _ hmemImpl, hK, hSpanIdentity_14]
   have hunit : dist (J.Y V ⊞₂ F) (J.Y (fun o => U o α) ⊞₂ F) ≤ 50 * sc.e := by
@@ -164,7 +164,7 @@ def zMod_121 (f : Γ₀ → ∀ α, ZMod (q' α)) (act : Γ₀ → Γ → Γ₀)
     ∀ α, ZMod (q' α) :=
   fun α => if α ∈ S then f (act a x) α else f a α
 
-theorem actComapSubmodule_4 (f : Γ₀ → ∀ α, ZMod (q' α)) (hbal_2 : SubmoduleCondition_3 f) (hCardIdentity_30 : Fintype.card Γ₀ = Fintype.card (∀ α, ZMod (q' α)))
+theorem actComap_4 (f : Γ₀ → ∀ α, ZMod (q' α)) (hbal_2 : SubmoduleCondition_3 f) (hCardIdentity_30 : Fintype.card Γ₀ = Fintype.card (∀ α, ZMod (q' α)))
     (act : Γ₀ → Γ → Γ₀) (hact : ∀ x, Function.Bijective fun a => act a x)
     (L : Finset σ) (K : ∀ α, FamImpl w (ZMod (q' α))) (hK0 : ∀ α ∉ L, K α = FamilyOperations.aevalIff)
     (a : σ → ℕ → ℝ → ℝ≥0) (J : ∀ α, w.AtTopMeasureCondition sc (q' α) (a α)) (hMulNonneg_4 : ∀ α ∈ L, (K α).Y = (J α).Y)
@@ -177,7 +177,7 @@ theorem actComapSubmodule_4 (f : Γ₀ → ∀ α, ZMod (q' α)) (hbal_2 : Submo
     (hInrGt_2 : ∀ (A : MixedSampleSpace → Γ₀) (X : MixedSampleSpace → Γ), IsUniformLocal (pairVariables A X) → ∀ α ∈ L,
       eventProbability (fun o => lieLeNorm (fun o => f (A o) α + ((κ α (c (X o)) : ℤ) : ZMod (q' α))) o ≠
         κ α (c (X o)) + lieLeNorm (fun o => f (A o) α) o) ≤ sc.τ / 4) :
-    Le act (FamilyOperations.comapSubmodule f hbal_2 (FamImpl.productSubmodules K)) (famInProof_11 1 g)
+    Le act (FamilyOperations.comap f hbal_2 (FamImpl.pi K)) (famInProof_11 1 g)
       (L.card * (50 * sc.e + (20 * sc.e + 20 * binEntropyBound (2 * p + 2 * sc.τ) sc.T))) := by
   classical
   refine ⟨hact, fun A X modInProof => ?_⟩
@@ -197,9 +197,9 @@ theorem actComapSubmodule_4 (f : Γ₀ → ∀ α, ZMod (q' α)) (hbal_2 : Submo
       refine (Fintype.bijective_iff_injective_and_card _).2 ⟨hi, ?_⟩
       simp only [Fintype.card_prod, hCardIdentity_30]
     exact IsUniformLocal.comp modInProof (uniqueApplySymmApply (Equiv.ofBijective _ hb))
-  have hstepImpl : ∀ S ⊆ L, dist ((FamImpl.productSubmodules K).Y (fun o => zMod_121 f act ∅ (A o) (X o)) ⊞₂
+  have hstepImpl : ∀ S ⊆ L, dist ((FamImpl.pi K).Y (fun o => zMod_121 f act ∅ (A o) (X o)) ⊞₂
       entropyFiltration w.A.toGaussianGeometry (fun o => c (X o)))
-      ((FamImpl.productSubmodules K).Y (fun o => zMod_121 f act S (A o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => c (X o))) ≤
+      ((FamImpl.pi K).Y (fun o => zMod_121 f act S (A o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => c (X o))) ≤
       S.card * δ₁ := by
     intro S
     induction S using Finset.induction_on with
@@ -220,7 +220,7 @@ theorem actComapSubmodule_4 (f : Γ₀ → ∀ α, ZMod (q' α)) (hbal_2 : Submo
       exact (dist_triangle _ _ _).trans (add_le_add h1 h2)
   have h0 : (fun o => zMod_121 f act ∅ (A o) (X o)) = fun o => f (A o) := by
     funext o α; simp [zMod_121]
-  have hL : (FamImpl.productSubmodules K).Y (fun o => zMod_121 f act L (A o) (X o)) = (FamImpl.productSubmodules K).Y (fun o => f (act (A o) (X o))) := by
+  have hL : (FamImpl.pi K).Y (fun o => zMod_121 f act L (A o) (X o)) = (FamImpl.pi K).Y (fun o => f (act (A o) (X o))) := by
     show boxSum Finset.univ _ = boxSum Finset.univ _
     refine spanIdentity fun β _ => ?_
     by_cases hβ : β ∈ L
@@ -228,8 +228,8 @@ theorem actComapSubmodule_4 (f : Γ₀ → ∀ α, ZMod (q' α)) (hbal_2 : Submo
     · rw [hK0 β hβ]; rfl
   have hmainImpl := hstepImpl L le_rfl
   rw [h0, hL] at hmainImpl
-  show dist ((FamImpl.productSubmodules K).Y (fun o => f (A o)) ⊞₂ (famInProof_11 (w := w) 1 g).Y X)
-    ((FamImpl.productSubmodules K).Y (fun o => f (act (A o) (X o))) ⊞₂ (famInProof_11 (w := w) 1 g).Y X) ≤ _
+  show dist ((FamImpl.pi K).Y (fun o => f (A o)) ⊞₂ (famInProof_11 (w := w) 1 g).Y X)
+    ((FamImpl.pi K).Y (fun o => f (act (A o) (X o))) ⊞₂ (famInProof_11 (w := w) 1 g).Y X) ≤ _
   rw [hSubLeMul]
   exact hmainImpl
 
@@ -250,9 +250,9 @@ theorem uEqV_19 {𝒦 : Set w.A.M.F} {u v : w.A.M.F} (hu : u ∈ 𝒦) (hvImpl :
 variable {κ m : ℕ} {q : Fin κ × Fin (m + 1) → ℕ} [∀ α, NeZero (q α)]
 
 def famZMod_21 (K : ∀ α : Fin κ × Fin (m + 1), FamImpl w (ZMod (q α))) (i' : ℕ) : FamImpl w (∀ α, ZMod (q α)) :=
-  FamImpl.productSubmodules fun α => if (α.2 : ℕ) ≤ i' then K α else FamilyOperations.aevalIff
+  FamImpl.pi fun α => if (α.2 : ℕ) ≤ i' then K α else FamilyOperations.aevalIff
 
-theorem spanIdentity_164 {Γ : Type} [Fintype Γ] {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (t : ℕ → FamImpl w Γ)
+theorem spanIdentity_164 {Γ : Type} [Fintype Γ] {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (t : ℕ → FamImpl w Γ)
     (X : MixedSampleSpace → Γ) (n : ℕ) (hu : ∀ i < n, (t i).Y X ∈ 𝒦) :
     (differentialEqAevalAeval t n).Y X = boxSum (Finset.range n) fun i => (t i).Y X := by
   induction n with
@@ -267,7 +267,7 @@ theorem spanIdentity_164 {Γ : Type} [Fintype Γ] {𝒦 : Set w.A.M.F} (spanInPr
     rw [ih (fun i hi => hu i (by omega)), boxMidIdentityEq]
 
 theorem famGt_10 (K : ∀ α : Fin κ × Fin (m + 1), FamImpl w (ZMod (q α))) :
-    FamilyOperations.CondSuccCondition (FamImpl.productSubmodules fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (K α)) (differentialEqAevalAeval (famZMod_21 K) m) 0 := by
+    FamilyOperations.CondSuccCondition (FamImpl.pi fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (K α)) (differentialEqAevalAeval (famZMod_21 K) m) 0 := by
   classical
   intro X hX
   obtain ⟨hXc, singleInProof_50⟩ := (iffCardSubmoduleIndep (E := fun α o => X o α)).1 hX
@@ -289,15 +289,15 @@ theorem famGt_10 (K : ∀ α : Fin κ × Fin (m + 1), FamImpl w (ZMod (q α))) :
     show boxSum Finset.univ (fun α => (if (α.2 : ℕ) ≤ i' then K α else FamilyOperations.aevalIff).Y fun o => X o α) = _
     exact spanIdentity fun α _ => hlowImpl i' α
   have hFamZModIdentity_2 : ∀ i', (famZMod_21 K i').Y X ∈ 𝒦 := fun i' => by
-    rw [hpi]; exact SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun α _ => hByIdentity_522 i' α
+    rw [hpi]; exact IsPairingAdditiveCone.spanMembership spanInProof_19 fun α _ => hByIdentity_522 i' α
   rw [spanIdentity_164 spanInProof_19 _ X m fun i _ => hFamZModIdentity_2 i]
-  have hL : (FamImpl.productSubmodules fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (K α)).Y X =
+  have hL : (FamImpl.pi fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (K α)).Y X =
       boxSum Finset.univ fun α => ((m : ℝ≥0) - (α.2 : ℕ)) • (K α).Y (fun o => X o α) := rfl
   rw [hL]
   have hLLeM : (boxSum Finset.univ fun α => ((m : ℝ≥0) - (α.2 : ℕ)) • (K α).Y (fun o => X o α)) ∈ 𝒦 :=
-    SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun α _ => spanInProof_19.smul _ _ (hmem α)
+    IsPairingAdditiveCone.spanMembership spanInProof_19 fun α _ => spanInProof_19.smul _ _ (hmem α)
   have isLtInProof_6 : (boxSum (Finset.range m) fun i => (famZMod_21 K i).Y X) ∈ 𝒦 :=
-    SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun i _ => hFamZModIdentity_2 i
+    IsPairingAdditiveCone.spanMembership spanInProof_19 fun i _ => hFamZModIdentity_2 i
   rw [uEqV_19 hLLeM isLtInProof_6 ?_, dist_self]
   intro z hz
   rw [IndepIsDenseTheory.matrixIdentity_40 spanInProof_19 hz (fun α _ => spanInProof_19.smul _ _ (hmem α)),

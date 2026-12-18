@@ -50,11 +50,11 @@ theorem existsAddIffMulPos (cn : AutomorphicForms.BasisAevalIdentityCondition) (
 
 theorem baseThreePos_6 (aut : SiegelModularVarieties.F.SubfieldCountableCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (sl : AdelicGaloisAction.SL) (factorialBoundIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (fn : YUCondition) (finrankEqProd : MvPolynomialTotalDegreeCondition_11)
     (polynomialMvPolynomial : ∃ e w w' : ℕ, 0 < e ∧ 0 < w ∧ 0 < w' ∧ e + w + w' ≤ c ∧ ∀ N : ℕ, 0 < N → ∃ d, d ≠ 0 ∧
-      PowLePowRightOneLeTwoCondition ((_root_.Real.log N + 2) ^ c) d ∧ ∀ α, PrimeMatrixCondition D D α N ((isKillingDistinct D.L ℤ).det.natAbs + 3) → (∀ i k, (α i k).den ∣ N) → ∃ j, D.OpensDifferentiableAtToMulData j ∧
+      PowLePowRightOneLeTwoCondition ((_root_.Real.log N + 2) ^ c) d ∧ ∀ α, PrimeMatrixCondition D D α N ((killingMatrix D.L ℤ).det.natAbs + 3) → (∀ i k, (α i k).den ∣ N) → ∃ j, D.OpensDifferentiableAtToMulData j ∧
         KeepKeepData D.X ((_root_.Real.log N + 2) ^ c) d w w' (fun y i => j y * C.θ 3 (W.aevalIff_2 α y) i ^ e) (C.θ 3))
     (powMemAddSubmonoid : IsAlgebraicSubringCondition R (C.ζ 3)) (nm' : ∀ k, (∀ i, D.subringInProof_4 3 k fun y => C.θ 3 y i) → ∃ ζ, IsAlgebraicSubringCondition R ζ ∧ mulIdentity C k ζ)
     (p : ℕ) [Fact p.Prime] (v : MatrixSubmoduleArithmeticAction p) (j : ℕ) (l : 2 < p) : CoeffWeightedHomogeneousComponent C v j ((j * p + 2) ^ (2 * (R * R) + 2 + c)) := by
-  obtain ⟨e₀, w, w', e0, finsuppStrictBound, w1Impl, -, t⟩ := polynomialMvPolynomial
+  obtain ⟨e₀, w, w', e0, argumentInProof_399, w1Impl, -, t⟩ := polynomialMvPolynomial
   obtain ⟨k, wt⟩ := (C.base 3 three_pos dvd_rfl).1.full
   obtain ⟨ζ, z1Impl, z2Impl⟩ := nm' k (subringGt_2 wt)
   obtain ⟨f1, n1⟩ := subalgebraLeFinrank z1Impl
@@ -96,8 +96,8 @@ theorem baseThreePos_6 (aut : SiegelModularVarieties.F.SubfieldCountableConditio
       ((AlgebraicCoordinates.K.submoduleInProof_44 D).pow_mem hJImpl _) ((AlgebraicCoordinates.K.submoduleInProof_44 D).pow_mem (AutomorphicForms.P.castGtMembership cn _).1 _)) (R := fun y => submoduleInProof_30 C k α y v' ^ (e₀ * w)) (A := A ^ (e₀ * w))
     (e := e₀ * w) (e' := w') (v'.ν.pos d1) (fun y m => by
       have r := submodulePos (C := C) (k := k) (v := v') cn a m
-      have i1Impl := powBoundInProof_897 v' t1 finsuppStrictBound w1Impl m
-      have i2Impl := powBoundInProof_897 v' t2 w1Impl finsuppStrictBound m
+      have i1Impl := powBoundInProof_897 v' t1 argumentInProof_399 w1Impl m
+      have i2Impl := powBoundInProof_897 v' t2 w1Impl argumentInProof_399 m
       rw [injectiveIdentity _ (W.aevalIff_2 α y) (a.2.1.2 y m)] at i1Impl i2Impl
       have powBoundInProof_3 := v'.ν.pos (castGtDistinct_2 cn a m).1
       have addLePow := (valuePos_17 (C := C) v' m).1
@@ -120,11 +120,11 @@ theorem baseThreePos_6 (aut : SiegelModularVarieties.F.SubfieldCountableConditio
     linarith
   have colIdentityMemValuationSubring := one_le_pow₀ (n := (j * p + 2) ^ (2 * (R * R) + 2 + c)) (show (1 : ℝ) ≤ p by linarith)
   generalize (p : ℝ) ^ (_ : ℕ) = P at factorialBound colIdentityMemValuationSubring ⊢
-  have fin : submoduleInProof_30 C k α x v' ≤ P * submoduleInProof_30 C k α x' v' := le_of_pow_le_pow_left₀ (mul_pos e0 finsuppStrictBound).ne' (by positivity) (by
+  have fin : submoduleInProof_30 C k α x v' ≤ P * submoduleInProof_30 C k α x' v' := le_of_pow_le_pow_left₀ (mul_pos e0 argumentInProof_399).ne' (by positivity) (by
     rw [mul_pow]
     refine (le_mul_of_one_le_left (pow_pos (submodulePos cn a q) _).le factorialBound).trans ?_
     rw [mul_assoc]
-    exact mul_le_mul (le_self_pow₀ colIdentityMemValuationSubring (mul_pos e0 finsuppStrictBound).ne') o (mul_pos (pow_pos (v'.ν.pos d1) _) (pow_pos (submodulePos cn a q) _)).le
+    exact mul_le_mul (le_self_pow₀ colIdentityMemValuationSubring (mul_pos e0 argumentInProof_399).ne') o (mul_pos (pow_pos (v'.ν.pos d1) _) (pow_pos (submodulePos cn a q) _)).le
       (by positivity))
   have := (r1.trans fin).trans (mul_le_mul_of_nonneg_left r2 (zero_le_one.trans colIdentityMemValuationSubring))
   rwa [submoduleInProof_30, submoduleInProof_30, ← mul_div_assoc, div_le_div_iff₀ (cardStrictBound_2 cn h m) (cardStrictBound_2 cn h m'), mul_assoc P] at this

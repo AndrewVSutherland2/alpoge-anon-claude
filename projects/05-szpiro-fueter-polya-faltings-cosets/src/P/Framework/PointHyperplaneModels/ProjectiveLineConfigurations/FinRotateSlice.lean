@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.AddSubmonoidFormIsHomogeneousData
-public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.ScalarColumnImage
+public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.SymPowColumn
 
 @[expose] public section
 

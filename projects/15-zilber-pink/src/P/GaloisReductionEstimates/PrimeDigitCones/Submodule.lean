@@ -36,12 +36,12 @@ theorem submoduleInProof_203 {r s u : ℕ} [NeZero r] {Γ : Type} [Fintype Γ] (
   have hs0 : 0 < s := by
     obtain ⟨v, hvImpl, _⟩ := hψ (F (fun _ => 0))
     omega
-  refine ⟨hloc.rootSharpMordellConjecture fun ω ω' h => ?_, fun c => ?_⟩
+  refine ⟨hloc.of_isDeterminedBy fun ω ω' h => ?_, fun c => ?_⟩
   · simp only [pairVariables, Prod.mk.injEq] at h
     simp only [submoduleInProof_212, h.1, h.2]
   obtain ⟨v₀, hv₀, hHuniq, huniq⟩ := hψ c
   have hB : Loc fun ω => s * u ≤ (X ω).val ∧ F ω = c :=
-    hloc.rootSharpMordellConjecture fun ω ω' h => by simp only [pairVariables, Prod.mk.injEq] at h; simp only [h.1, h.2]
+    hloc.of_isDeterminedBy fun ω ω' h => by simp only [pairVariables, Prod.mk.injEq] at h; simp only [h.1, h.2]
   have hsplit : eventProbability (fun ω => submoduleInProof_212 s u ψ X F ω = c) =
       eventProbability (fun ω => (X ω).val < s * u ∧ (X ω).val % s = v₀) +
         eventProbability (fun ω => s * u ≤ (X ω).val ∧ F ω = c) := by

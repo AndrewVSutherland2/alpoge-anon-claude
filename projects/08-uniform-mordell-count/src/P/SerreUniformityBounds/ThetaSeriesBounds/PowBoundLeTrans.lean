@@ -299,9 +299,9 @@ theorem powBoundLeTrans_2 : PrimeModularGroupCondition := by
     have : (94 : ℝ) ≤ p := le_trans (by norm_num) hbig
     exact_mod_cast this
   have hp0 : (0 : ℝ) < p := by linarith [show (0 : ℝ) < 2 ^ 64 by norm_num]
-  have differentiableOnEqExp : 1 ≤ log p := by
+  have argumentInProof_397 : 1 ≤ log p := by
     rw [Real.le_log_iff_exp_le hp0]; linarith [exp_one_lt_d9]
-  have ht : 1 ≤ τ.im := le_trans (one_le_pow₀ differentiableOnEqExp) hτ
+  have ht : 1 ≤ τ.im := le_trans (one_le_pow₀ argumentInProof_397) hτ
   have ha : 1 / (8 * (p : ℝ)) ≤ π * τ.im / (24 * p) := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     have h3 : 3 ≤ π * τ.im := by nlinarith [pi_gt_three]

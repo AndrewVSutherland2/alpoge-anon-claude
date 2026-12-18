@@ -25,10 +25,10 @@ private theorem boundedDegree_137 {g g' : ℕ} {σ : Type} {P : MvPolynomial σ 
     Bounded g' P :=
   ⟨hP.1.trans h, hP.2.trans (Nat.pow_le_pow_right two_pos h)⟩
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le (by omega : b < b + 2) ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀ n b, n + b ≤ G^[n] b
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) : ∀ n b, n + b ≤ G^[n] b
   | 0, b => by simp
   | n + 1, b => by
     rw [Function.iterate_succ_apply]
@@ -36,10 +36,10 @@ private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀ n b, 
     have := bStrictBound hG b
     omega
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {n m : ℕ} (h : n ≤ m) (b : ℕ) : G^[n] b ≤ G^[m] b :=
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {n m : ℕ} (h : n ≤ m) (b : ℕ) : G^[n] b ≤ G^[m] b :=
   Function.monotone_iterate_of_id_le (fun x => (bStrictBound hG x).le) h b
 
-private theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {n : ℕ} (hn : n ≤ 99) (b : ℕ) :
+private theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {n : ℕ} (hn : n ≤ 99) (b : ℕ) :
     G^[n] b ≤ G' b := by
   have h := hJImpl.2 b
   rw [Function.iterate_one] at h
@@ -88,7 +88,7 @@ theorem algOfSizeDep_2 {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (h�
     ⟨X l, X b, boundedDegreeMvPolynomial l hg, boundedDegreeMvPolynomial b hg, by rw [aeval_X]; exact hb, by rw [aeval_X, aeval_X, mul_div_cancel₀ _ hb]⟩
   exact (hT.1.2.1 (depIndep hΦ) g (Fin (r + 1))).1 ξ (ξ l / ξ b) (fun l => (hΦ.2.2.2.2.2.2 l).1) hq
 
-theorem algOfSizeAeval {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (hG : ValuationCondition G) (hΦ : Φ.GenCardCondition g c U T) {b : Fin (r + 1)}
+theorem algOfSizeAeval {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (hG : IsGrowthFunction G) (hΦ : Φ.GenCardCondition g c U T) {b : Fin (r + 1)}
     (hb : ξ b ≠ 0) {p : MvPolynomial (Fin (r + 1)) k} (hp : MvPolynomialBoundedDegreeCondition_7 g c p) :
     AlgOfSize (G (G g)) (depInProof_14 c U ξ T) (aeval (fun l => ξ l / ξ b) p) := by
   obtain ⟨q, hq, rfl⟩ := hp
@@ -102,10 +102,10 @@ theorem algOfSizeAeval {G : ℕ → ℕ} (hT : BallEtaleSizedIteratesData G) (hG
   · exact algOfSize hle (algOfSizeDep hΦ j)
   · exact algOfSizeDep_2 hT hΦ hb l
 
-theorem powBoundLe_2 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) : G (G g) ≤ G' g :=
+theorem powBoundLe_2 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g : ℕ) : G (G g) ≤ G' g :=
   powBoundInProof_38 hJImpl (n := 2) (by omega) g
 
-theorem powLeSize {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (g : ℕ) :
+theorem powLeSize {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') (g : ℕ) :
     G'^[9] g ≤ G'' g ∧ G (G'^[9] g) ≤ G'' g := by
   refine ⟨powBoundInProof_38 hJ' (by omega) g, le_trans ?_ (powBoundInProof_38 hJ' (n := 10) (by omega) g)⟩
   rw [Function.iterate_succ_apply']

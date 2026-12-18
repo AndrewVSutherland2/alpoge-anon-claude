@@ -165,7 +165,7 @@ theorem finitePlaceLeHeight {L : Type} [Field L] [NumberField L] {ι : Type} [Fi
     exact Set.Finite.biUnion (Set.toFinite _) (fun p hp => FinitePlace.hasFiniteMulSupport hp)
   have hLa : ∀ w ∉ E, ∀ i, X.isUnitIffEval w.1 M i = 1 := by
     intro w hw i
-    obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ : ∃ l, M i l ≠ 0 := Function.ne_iff.mp (mulLeAdd i)
+    obtain ⟨analyticAtInProof, argumentInProof_405⟩ : ∃ l, M i l ≠ 0 := Function.ne_iff.mp (mulLeAdd i)
     have : Nonempty ι := ⟨analyticAtInProof⟩
     have honeImpl : ∀ l, M i l ≠ 0 → w.1 (M i l) = 1 := by
       intro l hl
@@ -177,7 +177,7 @@ theorem finitePlaceLeHeight {L : Type} [Field L] [NumberField L] {ι : Type} [Fi
       by_cases hl : M i l = 0
       · simp [hl]
       · exact (honeImpl l hl).le
-    · exact (honeImpl analyticAtInProof hAlgebraMapNeZero).symm.le.trans (X.leCiSupOfLeLeRflLe w.1 M i analyticAtInProof)
+    · exact (honeImpl analyticAtInProof argumentInProof_405).symm.le.trans (X.leCiSupOfLeLeRflLe w.1 M i analyticAtInProof)
   have hh : ∀ T : Finset (FinitePlace L), E ⊆ ↑T → ∀ i, Height.logHeight (M i) =
       ∑ v : InfinitePlace L, (v.mult : ℝ) * Real.log (X.isUnitIffEval v.1 M i) +
         ∑ w ∈ T, Real.log (X.isUnitIffEval w.1 M i) := by

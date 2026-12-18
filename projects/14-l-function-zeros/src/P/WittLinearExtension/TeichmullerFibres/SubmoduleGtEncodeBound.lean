@@ -29,6 +29,6 @@ theorem submoduleGtEncodeBound (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok :
   show L2Filtration.IsOpposite (coneAevalIdentity S (m + 1) (submoduleInProof_86 r (m + 1) (gam U)) (fun ω α => isHomogeneousIdentity ι (basisVec (α : ℕ) : VectorModPow p m) ω) 0)
     (FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 (-((r : ℤ) • ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (1 : ℤ)))).up)
   rw [hNormLeT_2, X.powBoundIdentity]
-  exact FiniteMassSubmoduleSystem.coneInProof_5 _ _ (X.powBoundInProof_16 _).topInProof
+  exact FiniteMassSubmoduleSystem.coneInProof_5 _ _ (X.powBoundInProof_16 _).isOpposite
 
 end ArtinLSeries.ProjectiveLineCones.IsOpenIsDenseTheory_2.RevPermApplyRevRevTheory

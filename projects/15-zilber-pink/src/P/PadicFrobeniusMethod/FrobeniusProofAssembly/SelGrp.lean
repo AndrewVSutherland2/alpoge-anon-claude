@@ -24,7 +24,7 @@ theorem powBoundInProof_1132 (s c₁ c₂ : ℕ) : PureShimuraBounds.Y.matrixInP
 variable [Fact p.Prime]
 omit [Fact p.Prime] in
 theorem selGrp_8 (grp : MvPolynomialTopCondition_7) (withLpEqStar : MvPolynomialTopCondition_21) (logPos_2 : MvPolynomialTopCondition_37) (rat : MvPolynomialTopCondition_20) (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition)
-    (valuationBound_5 : PureShimuraBounds.EffectiveWitnesses.AnalyticAtFderivCondition_3) (ch : NumberFieldDifferentiableOnCondition → E.MatrixTopCondition_2) : MvPolynomialTopCondition_143 := fun valuationSubringValuation D C g selImpl => by
+    (valuationBound_5 : PureShimuraBounds.EffectiveWitnesses.AnalyticAtFderivCondition_3) (ch : UniformZeroFreeStrip → E.MatrixTopCondition_2) : MvPolynomialTopCondition_143 := fun valuationSubringValuation D C g selImpl => by
   obtain ⟨c₀, c0, grp⟩ := grp D C g selImpl
   obtain ⟨c1, -, withLpEqStar⟩ := withLpEqStar D C g selImpl
   obtain ⟨c2, -, logPos_2⟩ := logPos_2 D C g selImpl

@@ -8,7 +8,7 @@ namespace PureShimura.AlgebraicCoordinates.H.X
 open MvPolynomial W V K
 open BaseChangeLmulCharpolyBaseChangeTheory (subringInProof_16)
 open SiegelModularVarieties.F (AlgebraicNumbersImpl)
-theorem submoduleGtPow_4 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {e c₁ c₂ c₃ diagonalInProof_6 : ℕ} {c₄ : ℝ} (_ : e ≤ submoduleInProof_30) (_ : c₁ ≤ submoduleInProof_30) (_ : c₂ ≤ submoduleInProof_30) (_ : c₃ ≤ submoduleInProof_30) (s : |c₄| ≤ submoduleInProof_30) (_ : diagonalInProof_6 ≤ submoduleInProof_30) :
+theorem submoduleGtPow_4 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {e c₁ c₂ c₃ diagonalInProof_6 : ℕ} {c₄ : ℝ} (_ : e ≤ submoduleInProof_30) (_ : c₁ ≤ submoduleInProof_30) (_ : c₂ ≤ submoduleInProof_30) (_ : c₃ ≤ submoduleInProof_30) (s : |c₄| ≤ submoduleInProof_30) (_ : diagonalInProof_6 ≤ submoduleInProof_30) :
     PureShimuraBounds.ContainsSpecialLinearCardCondition_7.PbImpl (PureShimuraBounds.A 30 submoduleInProof_30) fun x => b3Impl (b1Impl e ((x + 2) ^ c₁ + x)) (b2Impl c₂ c₃ diagonalInProof_6 ((x + 2) ^ c₁ + x)) |c₄| ((x + 2) ^ c₁ + x) := by
   obtain ⟨Y, hy, e⟩ : ∃ Y, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.PbImpl (PureShimuraBounds.A 3 submoduleInProof_30) Y ∧ ∀ x, (x + 2) ^ c₁ + x = Y x := ⟨_, by
     show PureShimuraBounds.ContainsSpecialLinearCardCondition_7.PbImpl _ fun x => (x + 2) ^ c₁ + x
@@ -20,7 +20,7 @@ namespace PureShimura.AlgebraicCoordinates.H.X
 open MvPolynomial W V K
 open BaseChangeLmulCharpolyBaseChangeTheory (subringInProof_16)
 open SiegelModularVarieties.F (AlgebraicNumbersImpl)
-theorem subalgebraSubringClosedBall {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (derivationRatFunc_2 : CharZeroIsAlgClosedCondition_14) {n : ℕ} (h0 : n ≤ submoduleInProof_30) (cl : ∀ e ≤ n, ∃ c : ℝ, |c| ≤ submoduleInProof_30 ∧ MvPolynomialSubringCondition e c) (rk : ∃ c ≤ submoduleInProof_30, CardMonoCondition c)
+theorem subalgebraSubringClosedBall {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (derivationRatFunc_2 : CharZeroIsAlgClosedCondition_14) {n : ℕ} (h0 : n ≤ submoduleInProof_30) (cl : ∀ e ≤ n, ∃ c : ℝ, |c| ≤ submoduleInProof_30 ∧ MvPolynomialSubringCondition e c) (rk : ∃ c ≤ submoduleInProof_30, CardMonoCondition c)
     (rtImpl : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : SubringElimCondition => h n) c) (pt : ∀ e ≤ n, ∃ c ≤ submoduleInProof_30, SubfieldIntermediateFieldCondition e c) (natDegreeEqQ : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : H.FrameCardCondition => h n) c) :
     ∃ c ≤ PureShimuraBounds.A 30 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MatrixAckCondition => h n) c := by
   choose! c₃ s₃ pt using pt
@@ -33,12 +33,12 @@ theorem subalgebraSubringClosedBall {submoduleInProof_30 : ℕ} (factorialBoundI
   replace rtImpl := fun D => rtImpl D
   obtain ⟨c, s₀, hc⟩ : ∃ c ≤ PureShimuraBounds.A 30 submoduleInProof_30, ∀ e ≤ n, c₁ ≤ c ∧ ∀ x : ℝ, x ≥ 0 → |b3Impl (b1Impl e ((x + 2) ^ c₁ + x)) (b2Impl c₂ (c₃ e) diagonalInProof_6 ((x + 2) ^ c₁ + x)) |c₄ e|
       ((x + 2) ^ c₁ + x)| ≤ (x + 2) ^ c := ⟨_, le_rfl, fun e l => ⟨PureShimuraBounds.ValInvImpTheory.powIdentity_2 s₁, submoduleGtPow_4 factorialBoundIdentity (l.trans h0) s₁ s₂ (s₃ e l) (s₄ e l) s₅⟩⟩
-  refine ⟨c, s₀, fun D D' r r' M M' w w' z z' Δ β β' lam mvPolynomialInProof_1020 B L ν hn hn' hM hM' constantZeroImpl hLNonneg hValuePos_28 E E' la la' => ?_⟩
+  refine ⟨c, s₀, fun D D' r r' M M' w w' z z' Δ β β' lam mvPolynomialInProof_1020 B L ν hn hn' hM hM' argumentInProof_141 hLNonneg hValuePos_28 E E' la la' => ?_⟩
   have en : existsFderivContDiff D ≤ n := ((Nat.div_le_self _ _).trans (Matrix.rank_le_width _)).trans hn
   clear s₀ s₁ s₂ s₃ s₄ s₅ h0 factorialBoundIdentity
   obtain ⟨h1, h2⟩ := hc (existsFderivContDiff D) (((Nat.div_le_self _ _).trans (Matrix.rank_le_width _)).trans hn)
-  obtain ⟨Q, A, q, d, l⟩ := natDegreeEqQ D r M w z Δ hn hM E β lam B constantZeroImpl (lamLeExp la (Nat.pow_le_pow_right (by omega) h1))
-  obtain ⟨Q', A', q', d', l'⟩ := natDegreeEqQ D' r' M' w' z' Δ hn' hM' E' β' mvPolynomialInProof_1020 B constantZeroImpl (lamLeExp la' (Nat.pow_le_pow_right (by omega) h1))
+  obtain ⟨Q, A, q, d, l⟩ := natDegreeEqQ D r M w z Δ hn hM E β lam B argumentInProof_141 (lamLeExp la (Nat.pow_le_pow_right (by omega) h1))
+  obtain ⟨Q', A', q', d', l'⟩ := natDegreeEqQ D' r' M' w' z' Δ hn' hM' E' β' mvPolynomialInProof_1020 B argumentInProof_141 (lamLeExp la' (Nat.pow_le_pow_right (by omega) h1))
   obtain ⟨cd, k⟩ := ex adjoinIffDetMatrix la.1
   obtain ⟨hContDiffOnEqBy, k'⟩ := ex adjoinIffDetMatrix la'.1
   have p0 : 0 ≤ Real.log (L * ν) := by exact_mod_cast Real.log_natCast_nonneg (L * ν)

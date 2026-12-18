@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -55,7 +55,7 @@ theorem matrixBound_84 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTop
   have hdist : dist (w.pderivIdentity J X) (w.pderivIdentity J' X') ≤ (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * (20 * sc.e) := by
     refine (distBound_7 _ _ _).trans ?_
     calc ∑ τ ∈ Finset.univ, dist ((J τ).Y X) ((J' τ).Y X') ≤ ∑ sumLeSum ∈ (Finset.univ : Finset (L ≃ₐ[ℚ] L)), 20 * sc.e :=
-          Finset.sum_le_sum fun τ _ => ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.AtTopMeasureCondition.distLeMul_12 w (J τ) hc (J' τ) hX hX' (hlab τ)
+          Finset.sum_le_sum fun τ _ => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.AtTopMeasureCondition.distLeMul_12 w (J τ) hc (J' τ) hX hX' (hlab τ)
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have hL : Loc (f ∘ w.submoduleInProof_5 1 X) := (w.locInProof_17 1 hX.1).comp f
   have hL' : Loc (f ∘ w.submoduleInProof_5 1 X') := (w.locInProof_17 1 hX'.1).comp f
@@ -86,4 +86,4 @@ theorem matrixBound_84 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTop
   rw [← cardIdentity_22 w]
   nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

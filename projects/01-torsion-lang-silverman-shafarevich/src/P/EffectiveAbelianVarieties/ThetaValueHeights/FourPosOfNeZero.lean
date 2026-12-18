@@ -30,7 +30,7 @@ theorem fourPosOfNeZero (red : PrimeMatrixCondition_11) {X : SubgroupRingAutMatr
   obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective Q
   have m₀ : m ≠ 0 := by rintro rfl; exact hm (dvd_zero p)
   have ht : m • t ∈ X.lattice := (QuotientAddGroup.eq_zero_iff _).1 (by rw [QuotientAddGroup.mk_nsmul]; exact hQ)
-  obtain ⟨t', mv⟩ := X.relativeInequalityAtGtInl σ (n := 2 * m) (by positivity) t
+  obtain ⟨t', mv⟩ := X.exists_matrixAlgCondition σ (n := 2 * m) (by positivity) t
   have act : X.action σ (t : ZmultiplesCarrier (Fin g) ⧸ X.lattice) = t' := by
     have h₁ := MatrixAlgCondition.actionInProof (by positivity) (one_dvd _) mv
     rwa [MatrixAlgCondition, Nat.cast_one, inv_one, one_smul, one_smul] at h₁

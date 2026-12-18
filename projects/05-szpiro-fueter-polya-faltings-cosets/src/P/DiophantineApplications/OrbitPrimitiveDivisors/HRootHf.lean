@@ -1,7 +1,7 @@
 module
 public import P.DiophantineApplications.OrbitPrimitiveDivisors.FinrankConditionCondition
 import P.DiophantineApplications.SuperellipticHeights.HeightOneSpectrum
-import P.DiophantineApplications.OrbitPrimitiveDivisors.FinCasesAbcStatement
+import P.DiophantineApplications.OrbitPrimitiveDivisors.ProjectiveHeightOfQuotient
 import P.DiophantineApplications.OrbitPrimitiveDivisors.FormHomogeneous
 
 @[expose] public section
@@ -27,15 +27,15 @@ private theorem finrankBound_8 {G G' : ℕ → ℕ} (h : Lift G G') (g : ℕ) :
       (2 * (G (g + 10) + 1) * G (g + 10) + 1)) + 2) ≤ G' g := by
   have hG := h.1
   have h10Impl : 10 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-  have h1 : g + 10 ≤ G^[3] g := hG.add_memInProof (hG.bLePow 2 g) h10Impl
+  have h1 : g + 10 ≤ G^[3] g := hG.add_le_iterate_succ (hG.le_iterate 2 g) h10Impl
   have h2 : G (g + 10) ≤ G^[4] g := hG.powBoundInProof_4 h1
   have h3 : G (G (g + 10)) ≤ G^[5] g := hG.powBoundInProof_4 h2
   have h4 : G (g + 10) ≤ G^[5] g := hG.up h2 (by norm_num)
-  have h5 : G g ≤ G^[5] g := hG.up (hG.powBoundInProof_4 (hG.bLePow 0 g)) (by norm_num)
-  have h6Impl : g ≤ G^[5] g := hG.bLePow 5 g
+  have h5 : G g ≤ G^[5] g := hG.up (hG.powBoundInProof_4 (hG.le_iterate 0 g)) (by norm_num)
+  have h6Impl : g ≤ G^[5] g := hG.le_iterate 5 g
   have h7 : 1 ≤ G^[5] g := hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 g)) (by norm_num)
   have h8Impl : 37 ≤ G^[6] g := hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 g)) (by norm_num)
-  have h9Impl : 37 * (G^[5] g * G^[5] g) ≤ G^[7] g := hG.mulLeMax h8Impl (hG.mulLeMax le_rfl le_rfl)
+  have h9Impl : 37 * (G^[5] g * G^[5] g) ≤ G^[7] g := hG.mul_le_iterate_succ h8Impl (hG.mul_le_iterate_succ le_rfl le_rfl)
   refine h.le (i := 7) (le_trans ?_ h9Impl) (by norm_num)
   nlinarith [Nat.mul_le_mul h4 h4]
 
@@ -130,7 +130,7 @@ theorem hRootHf : LiftNumberFieldCondition_5 := by
     have : (0 : ℝ) ≤ G (G (g + 10)) := Nat.cast_nonneg _
     have : (0 : ℝ) ≤ G (g + 10) := Nat.cast_nonneg _
     linarith
-  have hg2 : g ≤ G (g + 10) := (by omega : g ≤ g + 10).trans (hG.valuationStrictBound_2 (g + 10)).le
+  have hg2 : g ≤ G (g + 10) := (by omega : g ≤ g + 10).trans (hG.lt_apply (g + 10)).le
   have oneLeExpExp := (hRootHzero_2 (G (g + 10)) P hg2 hPb hP.2.1 a hPa).1
   have coeffInProof_54 : (2 : ℝ) ≤ P.natDegree - 3 := by
     have : (5 : ℝ) ≤ P.natDegree := by exact_mod_cast hdegImpl

@@ -80,7 +80,7 @@ theorem mulVecAddAbel (h : TwoNegCondition A μ ν) (h' : TwoNegCondition A ν �
   | s w i _ a =>
     convert SingleLieSubalgebraCases.s _ i a using 1
     rw [add_assoc, add_vecMul, vecMul_transpose A v, sub_sub]
-theorem box {U} (P : IntermediateFieldMatrixSubmoduleData L J E A U) (a : J ∈ pts L) (σ) : P.μ σ ∈ Set.Icc (-1 : Fin r → ℤ) 1 := by
+theorem box {U} (P : IntermediateFieldMatrixSubmoduleData L J E A U) (a : J ∈ periodPoints L) (σ) : P.μ σ ∈ Set.Icc (-1 : Fin r → ℤ) 1 := by
   have : ∀ i, -1 ≤ P.μ σ i ∧ P.μ σ i ≤ 1 := fun i => by
     have e : ad L ℂ (comapIdentity J) *ᵥ _ = _ := P.torsionPoints σ i
     have c := congrArg (· *ᵥ (σ ∘ P.e i)) (comapIdentityIdentity a)
@@ -94,9 +94,9 @@ theorem box {U} (P : IntermediateFieldMatrixSubmoduleData L J E A U) (a : J ∈ 
     simp only [mul_eq_zero] at this
     omega
   exact ⟨fun i => (this i).1, fun i => (this i).2⟩
-theorem existsFull (mv : IsAlgClosedCharZeroCondition_3) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (F : P.FullImpl) {a : ℂ} (ha : a ∈ E)
+theorem existsFull (mv : IsAlgClosedCharZeroCondition_3) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (F : P.ConjugatesCommute) {a : ℂ} (ha : a ∈ E)
     (a0 : ∀ σ : ℂ ≃+* ℂ, (σ a).im ≠ 0) (t : (ℂ ≃+* ℂ) → Fin r → ℤ) (ht : ∀ σ σ', (∀ a ∈ E, σ a = σ' a) → t σ = t σ') :
-    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧
+    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧
       (0 < (σ a).im → TwoNegCondition A (P.μ σ) (t σ) → P'.μ σ = t σ) := by
   classical
   let w := fun σ => if TwoNegCondition A (P.μ σ) (t σ) then t σ else P.μ σ
@@ -119,8 +119,8 @@ theorem existsFull (mv : IsAlgClosedCharZeroCondition_3) (P : IntermediateFieldM
       exact w2Impl _ _ h
   exact ⟨J', b, P', f, fun σ => e ▸ ⟨q σ, fun x y => by simp only [w, if_pos x, if_pos y]⟩⟩
 theorem existsMatrixPts (mv : IsAlgClosedCharZeroCondition_3) (r : ℕ) : ∃ k : ℕ, ∀ {n} {L : LieLattice n} {J E E'} {A : Matrix (Fin r) (Fin r) ℤ} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤),
-    J ∈ pts L → FiniteDimensionalStarCondition E' → FiniteDimensionalStarCondition E → E' ≤ E → k * finrank ℚ E' ≤ finrank ℚ E → P.FullImpl →
-    (∀ σ σ' : ℂ ≃+* ℂ, (∀ a ∈ E', σ a = σ' a) → P.μ σ = P.μ σ') → ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧
+    J ∈ periodPoints L → FiniteDimensionalStarCondition E' → FiniteDimensionalStarCondition E → E' ≤ E → k * finrank ℚ E' ≤ finrank ℚ E → P.ConjugatesCommute →
+    (∀ σ σ' : ℂ ≃+* ℂ, (∀ a ∈ E', σ a = σ' a) → P.μ σ = P.μ σ') → ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧
       ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧ ∀ ν, TwoNegCondition A (P.μ σ) ν → ∃ σ', P'.μ σ' = ν := by
   obtain ⟨k, f, -, hf⟩ := (Set.finite_Icc (-1 : Fin r → ℤ) 1).fin_param
   refine ⟨k, fun {n L J E E' A} P j valuationBound_23 cm le hk F h => ?_⟩
@@ -141,12 +141,12 @@ theorem existsMatrixPts (mv : IsAlgClosedCharZeroCondition_3) (r : ℕ) : ∃ k 
       rw [PullBindCondition.conj P σ _ fun _ _ => rfl]; exact negMemMemOfEqOfMemGt w)
     exact ⟨σ'.trans starRingAut, by rw [PullBindCondition.conj P' σ' _ fun _ _ => rfl, x, neg_neg]⟩
   · exact p σ ν s w
-def submoduleInProof_286 {D : Dt} (P : IntermediateFieldMatrixSubmoduleData D.L D.y₀ E A ⊤) (cm : FiniteDimensionalStarCondition E) (t : P.FullImpl ∧ Aᵀ = A ∧ 2 ≤ r ∧ ∃ σ, P.μ σ ≠ 0) : submoduleInProof_22 D E :=
+def submoduleInProof_286 {D : Dt} (P : IntermediateFieldMatrixSubmoduleData D.L D.y₀ E A ⊤) (cm : FiniteDimensionalStarCondition E) (t : P.ConjugatesCommute ∧ Aᵀ = A ∧ 2 ≤ r ∧ ∃ σ, P.μ σ ≠ 0) : submoduleInProof_22 D E :=
   ⟨1, fun _ => r, fun _ => A, fun _ => ⊤, fun _ => P, cm, ⟨iSup_const, fun _ _ h => absurd (Subsingleton.elim _ _) h⟩, fun _ => t⟩
 theorem existsMatrixFinrank (hc : PtsBijOnCondition) (ext : PtsMatrixCondition_2) (mv : IsAlgClosedCharZeroCondition_3) (r : ℕ) : ∃ k : ℕ, ∀ {D : Dt} {E E'} {A : Matrix (Fin r) (Fin r) ℤ}
     (P : IntermediateFieldMatrixSubmoduleData D.L D.y₀ E' A ⊤), FiniteDimensionalStarCondition E' → FiniteDimensionalStarCondition E → E' ≤ E → k * finrank ℚ E' ≤ finrank ℚ E →
     ∃ (D' : Dt) (φ : Matrix (Fin D'.n) (Fin D.n) ℤ), RankMatrixCondition D'.L D.L φ ∧ KInProof D D' (φ.map (Int.cast : ℤ → ℚ)) 0 ∧
-      SubfieldWittVectorCondition D' (LinearMap.range (φ.map (Int.cast : ℤ → ℚ)).mulVecLin) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E A ⊤, P'.FullImpl ∧
+      SubfieldWittVectorCondition D' (LinearMap.range (φ.map (Int.cast : ℤ → ℚ)).mulVecLin) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E A ⊤, P'.ConjugatesCommute ∧
         ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧ ∀ ν, TwoNegCondition A (P.μ σ) ν → ∃ σ', P'.μ σ' = ν := by
   obtain ⟨k, hk⟩ := existsMatrixPts mv r
   refine ⟨k, fun {D E E' A} P valuationBound_23 cm le h => ?_⟩
@@ -171,9 +171,9 @@ theorem up (hc : PtsBijOnCondition) (ext : PtsMatrixCondition_2) (mv : IsAlgClos
   choose Q q _ using fun j => spanMembership_2 (J' := (F j).y₀) (U' := ⊤) (p.P j) (s j).continuousLinearMapProj (by rw [← e]; exact matrixInProof_486 (s j).continuousLinearMapProj _)
     (fun l z => ((p.P j).mem l).1 (by
       rw [← PullBindCondition.aevalEqU (p.P j) (β := ι j * π j) (fun x a => by rw [← mulVec_mulVec, f j x a]) l, mvPolynomialIdentity_15, ← mulVec_mulVec, z,
-        mulVec_zero])) (eq_top_iff.2 fun x _ => ⟨_, g j x, (s j).productSubmodules x⟩)
+        mulVec_zero])) (eq_top_iff.2 fun x _ => ⟨_, g j x, (s j).leftInverse_mulVec x⟩)
   choose k hk using existsMatrixFinrank hc ext mv
-  refine ⟨∑ j, k (p.r j), fun E cm le h => cardLeMinpoly cm (fun j => (s j).hom (e j)) (fun j x => ⟨_, (s j).productSubmodules x⟩) (fun x a y _ => ?_)
+  refine ⟨∑ j, k (p.r j), fun E cm le h => cardLeMinpoly cm (fun j => (s j).hom (e j)) (fun j x => ⟨_, (s j).leftInverse_mulVec x⟩) (fun x a y _ => ?_)
     fun j => ?_⟩
   · have : ⨆ j, p.U j ≤ LinearMap.ker (ad D.L ℚ x).mulVecLin := iSup_le fun j u b => by
       rw [LinearMap.mem_ker, mulVecLin_apply, ← f j u b, mulVec_mulVec, (s j).algebraicIndependentElim, a, valueEqZero, Matrix.mul_zero, zero_mulVec]
@@ -218,7 +218,7 @@ theorem decInjectiveIdentity : LiePtsConditionCondition := fun hc _ fullEqSingle
   obtain ⟨r, E, r1, r2, cm, sp, e⟩ := factorialBound (Finset.univ.image E') (G₀.n + ∑ j, k j) fun E h => by
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 h
     exact (p j).some.cm
-  obtain ⟨D', β, x, y, q, w⟩ := cardLeMinpoly cm (fun j => (d.smImpl j).hom (d.y0Impl j)) (fun j x => ⟨_, (d.smImpl j).productSubmodules x⟩) (fun x h y _ => by
+  obtain ⟨D', β, x, y, q, w⟩ := cardLeMinpoly cm (fun j => (d.smImpl j).hom (d.y0Impl j)) (fun j x => ⟨_, (d.smImpl j).leftInverse_mulVec x⟩) (fun x h y _ => by
     rw [xEqY_27 d.sum (x := x) (y := 0) fun j => (h j).trans (mulVec_zero _).symm,
       show isAdicCompleteIdeal (0 : MatrixMvPolynomialCondition G₀.n ℚ) = 0 from funext fun _ => Rat.cast_zero, mulVec_zero]) fun j =>
     have t := e _ (Finset.mem_image_of_mem E' (Finset.mem_univ j))

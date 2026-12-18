@@ -133,7 +133,7 @@ theorem binaryPolynomialLam {P : cardCharZero n} {S : Finset (Fin n)} {i k i' k'
       · exact hc
     have hcard := cardLeMul_8 subringMvPolynomial m W hcvImpl 3 hB
     have coefficientNormInProof : (1 : ℝ) ≤ T := by linarith
-    have differentiableOnEqExp : Real.log (T / (1 / 8)) ^ 2 ≤ 16 * (2 / (3 * ε)) ^ 2 * (T : ℝ) ^ (3 * ε) := by
+    have argumentInProof_397 : Real.log (T / (1 / 8)) ^ 2 ≤ 16 * (2 / (3 * ε)) ^ 2 * (T : ℝ) ^ (3 * ε) := by
       have e8 : (T : ℝ) / (1 / 8) = 8 * T := by ring
       have h4 : Real.log ((T : ℝ) ^ 4) = 4 * Real.log T := by
         rw [Real.log_pow]; norm_num
@@ -154,7 +154,7 @@ theorem binaryPolynomialLam {P : cardCharZero n} {S : Finset (Fin n)} {i k i' k'
           mul_le_mul_of_nonneg_right hm (by norm_num)
       _ ≤ (Cc * (1 / 8 : ℝ)⁻¹ ^ 2 * (16 * (2 / (3 * ε)) ^ 2 * (T : ℝ) ^ (3 * ε))) * 3 := by
           apply mul_le_mul_of_nonneg_right _ (by norm_num)
-          exact mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg hSumNonnegIdentity_4 (by positivity))
+          exact mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg hSumNonnegIdentity_4 (by positivity))
       _ = _ := by rw [Nat.cast_zero, zero_add, mul_one]; ring
   | succ w ih =>
     intro hw δ hδ
@@ -265,7 +265,7 @@ theorem binaryPolynomialLam {P : cardCharZero n} {S : Finset (Fin n)} {i k i' k'
       have h2 : (T : ℝ) ^ ε ≠ 0 := hte.ne'
       field_simp
       ring
-    have differentiableOnEqExp : Real.log (T / (T : ℝ) ^ (-(2 * (antidiagonalTupleInProof (8 * (2 ^ 39 * δ ^ 8)) ε : ℝ) + 2))) =
+    have argumentInProof_397 : Real.log (T / (T : ℝ) ^ (-(2 * (antidiagonalTupleInProof (8 * (2 ^ 39 * δ ^ 8)) ε : ℝ) + 2))) =
         (2 * (antidiagonalTupleInProof (8 * (2 ^ 39 * δ ^ 8)) ε : ℝ) + 3) * Real.log T := by
       rw [Real.log_div hLtOfLtOfLeIdentity.ne' hValueNonneg_21.ne', Real.log_rpow hLtOfLtOfLeIdentity]
       ring
@@ -287,7 +287,7 @@ theorem binaryPolynomialLam {P : cardCharZero n} {S : Finset (Fin n)} {i k i' k'
       _ = Cc * (4 / (min realInProof_37 (1 / 2)) ^ 2 * (T : ℝ) ^ (2 * ε)) *
             ((2 * (antidiagonalTupleInProof (8 * (2 ^ 39 * δ ^ 8)) ε : ℝ) + 3) ^ 2 * Real.log T ^ 2) *
             ((3 + |C'|) * (T : ℝ) ^ (3 * ε * ((w : ℝ) + 1))) := by
-          rw [hr2Impl, differentiableOnEqExp]; ring
+          rw [hr2Impl, argumentInProof_397]; ring
       _ ≤ Cc * (4 / (min realInProof_37 (1 / 2)) ^ 2 * (T : ℝ) ^ (2 * ε)) *
             ((2 * (antidiagonalTupleInProof (8 * (2 ^ 39 * δ ^ 8)) ε : ℝ) + 3) ^ 2 * ((2 / ε) ^ 2 * (T : ℝ) ^ ε)) *
             ((3 + |C'|) * (T : ℝ) ^ (3 * ε * ((w : ℝ) + 1))) := by

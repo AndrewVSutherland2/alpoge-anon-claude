@@ -175,7 +175,7 @@ theorem qParamEqX {h : ℝ} (hh : 0 < h) {x : ℝ} (hx : 0 < x) (hx1 : x < 1) :
     linear_combination (2 * π * a / h : ℂ) * hI - hk
   rw [UpperHalfPlane.coe_mk, qParam, hexpImpl, ← Complex.ofReal_exp, Real.exp_log hx]
 
-theorem HasSumMvPowerSeriesCondition.isomorphicImpl {A : ℕ} {R : ℍ → ℍ → ℂ}
+theorem HasSumMvPowerSeriesCondition.unique {A : ℕ} {R : ℍ → ℍ → ℂ}
     {S₁ S₂ : MvPowerSeries (Fin 2) (subringInProof_6 p)} (h₁ : HasSumMvPowerSeriesCondition A R S₁)
     (h₂ : HasSumMvPowerSeriesCondition A R S₂) : S₁ = S₂ := by
   obtain ⟨Y₁, h₁⟩ := h₁

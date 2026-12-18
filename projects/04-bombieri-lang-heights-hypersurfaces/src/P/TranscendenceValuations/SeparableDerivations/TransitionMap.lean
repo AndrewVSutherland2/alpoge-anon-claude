@@ -77,14 +77,14 @@ theorem valuationBound_73 (ι : S⟦X⟧ →+* M) (inj : Function.Injective ι) 
     exact .of_mul_eq_one ⟨_, m⟩ (Subtype.ext (mul_inv_cancel₀ fun z => n (by rw [show x = 0 from Subtype.ext z, map_zero])))
   refine ⟨O, φ, a, b, ⟨fun x u => loc x u.ne_zero⟩, fun π h => ?_⟩
   have xNeZeroIsHomogeneousXNotMem : ι X ≠ 0 := fun z => X_ne_zero (inj (z.trans (map_zero ι).symm))
-  have hAlgebraMapNeZero_2 : π ≠ 0 := fun z => xNeZeroIsHomogeneousXNotMem (by rw [← h, z, map_zero])
+  have argumentInProof_406 : π ≠ 0 := fun z => xNeZeroIsHomogeneousXNotMem (by rw [← h, z, map_zero])
   obtain ⟨m, r⟩ := a π X h
-  refine ⟨hAlgebraMapNeZero_2, (O.valuation_lt_one_iff ⟨π, m⟩).1 fun u => (u.map φ).ne_zero (r.trans constantCoeff_X), fun x l => ?_⟩
+  refine ⟨argumentInProof_406, (O.valuation_lt_one_iff ⟨π, m⟩).1 fun u => (u.map φ).ne_zero (r.trans constantCoeff_X), fun x l => ?_⟩
   have inlInProof := (O.valuation_le_one_iff x).1 l.le
   obtain ⟨g, p, q⟩ := b ⟨x, inlInProof⟩
   obtain ⟨g', rfl⟩ := X_dvd_iff.2 (q.symm.trans (not_not.1 fun n => (O.valuation_lt_one_iff ⟨x, inlInProof⟩).2 l (loc _ n)))
   obtain ⟨m', -⟩ := a (x / π) g' (by rw [map_div₀, h, show e x = _ from p, map_mul, mul_div_cancel_left₀ _ xNeZeroIsHomogeneousXNotMem])
-  exact (O.valuation_le_iff x π).2 ⟨⟨_, m'⟩, div_mul_cancel₀ x hAlgebraMapNeZero_2⟩
+  exact (O.valuation_le_iff x π).2 ⟨⟨_, m'⟩, div_mul_cancel₀ x argumentInProof_406⟩
 open MvPolynomial in
 theorem valuationEqOne_13 [Algebra k L] [Algebra k S] [Finite I] (O : ValuationSubring L) (φ : O →+* S) (loc : IsLocalHom φ) (hc : ∀ c : k, ∃ h, φ ⟨algebraMap k L c, h⟩ = algebraMap k S c)
     (u : I → L) (r : I → S) (hu : ∀ i, ∃ h, φ ⟨u i, h⟩ = r i) (i₀ : I) (tendstoGtAtTop : r i₀ = 0) (u0 : u i₀ ≠ 0) (f : J → I) (singleMembership : Function.Injective f) (fr : ∀ i ≠ i₀, i ∈ range f)
@@ -359,7 +359,7 @@ theorem mvPolynomialEqRange [Algebra Ω L] [CharZero S] {ι : S⟦X⟧ →+* M} 
   simp only [map_mul, map_inv₀, map_pow, map_natCast, e2]
   rw [mul_assoc, inv_mul_cancel_left₀ (pow_ne_zero _ xNeZeroIsHomogeneousXNotMem)]
 theorem adjoinEqTrdeg_3 [CharZero k] [Algebra Q F] [Algebra k F] [Algebra F K] [Algebra k K] [IsScalarTower k F K] {σ β κ : Type} [Fintype σ] [Fintype β] [Fintype κ]
-    (submoduleZMod_2 : (⊤ : IntermediateField Q F).FG) (submoduleZMod_8 : (⊤ : IntermediateField k K).FG) {z : σ → F} (tendstoGtAtTop_2 : IsTranscendenceBasis k z) {s : β → F} (existsSubalgebraIsAlgebraic : IsTranscendenceBasis Q s)
+    (argumentInProof_439 : (⊤ : IntermediateField Q F).FG) (submoduleZMod_8 : (⊤ : IntermediateField k K).FG) {z : σ → F} (tendstoGtAtTop_2 : IsTranscendenceBasis k z) {s : β → F} (existsSubalgebraIsAlgebraic : IsTranscendenceBasis Q s)
     {y : κ → K} (ty : IsTranscendenceBasis F y) (τ : F →ₐ[k] MvPowerSeries σ F) (mvPowerSeriesConstantCoeff_5 : ∀ f, MvPowerSeries.constantCoeff (τ f) = f)
     (mvPowerSeries_51 : ∀ i, τ (z i) = MvPowerSeries.C (z i) + MvPowerSeries.X i) (ω : σ → ℕ) (hω : ∀ i, 0 < ω i) :
     ∃ (Ω L S : Type) (_ : Field Ω) (_ : Field L) (_ : Field S) (_ : Algebra Q Ω) (_ : Algebra k Ω) (_ : Algebra Ω L) (_ : Algebra Q L) (_ : Algebra k L) (_ : IsScalarTower Q Ω L)
@@ -410,7 +410,7 @@ theorem adjoinEqTrdeg_3 [CharZero k] [Algebra Q F] [Algebra k F] [Algebra F K] [
     rw [← evalEqSuccAbove]
     exact fg_adjoin_of_finite (finite_singleton _)
   have injectiveIdentity := subMembership_14 φ loc mvPowerSeries_4 (range_subset_iff.2 fun i => (submatrixInProof i).elim fun _ q => ⟨_, q⟩) fun a => (rj a).elim fun _ q => ⟨_, q⟩
-  refine ⟨Ω, L, S, letIResidueField_2, iL, algebraMapIdeal, hSubmoduleFiniteIndex_2, hSubmoduleFiniteIndex_7, hSubmoduleFiniteIndex_4, hSubmoduleFiniteIndex_5, hSubmoduleFiniteIndex, w1Impl, w2Impl, hSubmoduleFiniteIndex_3, hSubmoduleFiniteIndex_6, hSubmoduleFiniteIndex_8, submoduleExpSym, submoduleInProof_20, O, φ, t, ξ, finiteIndexInProof, j, ⟨tj, tr⟩, x1, intermediateFieldInProof_27 (intermediateFieldInProof_27 submoduleZMod_2 permInProof_13) (intermediateFieldInProof_47 j tj submoduleZMod_8), hIsTranscendenceBasisEqIs, hEvalEqBy, natDegreeBound, un _ e2,
+  refine ⟨Ω, L, S, letIResidueField_2, iL, algebraMapIdeal, hSubmoduleFiniteIndex_2, hSubmoduleFiniteIndex_7, hSubmoduleFiniteIndex_4, hSubmoduleFiniteIndex_5, hSubmoduleFiniteIndex, w1Impl, w2Impl, hSubmoduleFiniteIndex_3, hSubmoduleFiniteIndex_6, hSubmoduleFiniteIndex_8, submoduleExpSym, submoduleInProof_20, O, φ, t, ξ, finiteIndexInProof, j, ⟨tj, tr⟩, x1, intermediateFieldInProof_27 (intermediateFieldInProof_27 argumentInProof_439 permInProof_13) (intermediateFieldInProof_47 j tj submoduleZMod_8), hIsTranscendenceBasisEqIs, hEvalEqBy, natDegreeBound, un _ e2,
     injectiveIdentity, loc, powIdentity_18, submoduleInProof_2, submatrixInProof, rj, Subset.antisymm ?_ ?_, algebraicIndependentElim, fun V => ?_, fun U a γ n u c hU aevalEqZero => ?_⟩
   · rintro _ ⟨f, rfl⟩
     obtain ⟨h, q⟩ := matrixZModEqEval_2 f

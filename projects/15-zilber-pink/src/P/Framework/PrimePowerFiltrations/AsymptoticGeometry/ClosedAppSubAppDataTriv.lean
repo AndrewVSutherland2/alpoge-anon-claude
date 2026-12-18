@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.SubmoduleSystemSub
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.UltralimitFiltration
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.DistIdentity
 import P.Framework.SubmoduleSystems.FiniteMassSystems.UltrafilterLeAtTop
 
@@ -22,9 +22,9 @@ theorem distIdentity_62 {M : FiniteMassSubmoduleSystem.{u} R} {V x y : M.F} (e :
   exact distIdentity_54 (by simp only [matrixIdentity_4, e, mul_add])
 
 private theorem tendstoDist_2 {I : Type} {𝒰 : Ultrafilter I} {L : I → Type u} [∀ i, CompleteRankLattice (L i)]
-    {N : Type u} [CompleteRankLattice N] (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N) {x x' : ∀ i, L2Filtration (L i)} (hx : L2Filtration.FilterDistCondition 𝒰 x)
+    {N : Type u} [CompleteRankLattice N] (U : CompleteRankLattice.Ultraproduct 𝒰 L N) {x x' : ∀ i, L2Filtration (L i)} (hx : L2Filtration.FilterDistCondition 𝒰 x)
     (hx' : L2Filtration.FilterDistCondition 𝒰 x') (h : ∀ᶠ i in (𝒰 : Filter I), L2Filtration.IsOpposite (x i) (x' i)) :
-    L2Filtration.IsOpposite (U.mvPolynomialIffHyperfilter x) (U.mvPolynomialIffHyperfilter x') := by
+    L2Filtration.IsOpposite (U.ultralimitFiltration x) (U.ultralimitFiltration x') := by
   classical
   let y : ∀ i, L2Filtration (L i) := fun i => if L2Filtration.IsOpposite (x i) (x' i) then x i else 0
   let y' : ∀ i, L2Filtration (L i) := fun i => if L2Filtration.IsOpposite (x i) (x' i) then x' i else 0

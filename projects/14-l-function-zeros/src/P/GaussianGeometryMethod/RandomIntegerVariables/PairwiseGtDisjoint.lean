@@ -47,7 +47,7 @@ private theorem primeInProof_17 {i P : ℕ} (h : P ∈ R.subInProof i) : P.Prime
   (Finset.mem_filter.1 h).2
 
 private theorem tendstoIff_5 {A : Set (ℕ × ℕ)} :
-    A ∈ R.algebraMapGt ↔ Tendsto (R.ncardCard A) (R.U : Filter ℕ) (𝓝 0) := Iff.rfl
+    A ∈ R.primeDensityFilter ↔ Tendsto (R.ncardCard A) (R.U : Filter ℕ) (𝓝 0) := Iff.rfl
 
 open Classical in
 private noncomputable def filterInProof_10 (A : Set (ℕ × ℕ)) (i : ℕ) : Finset ℕ :=
@@ -70,13 +70,13 @@ private theorem powNonneg (A : Set (ℕ × ℕ)) (i : ℕ) : 0 ≤ R.ncardCard A
   positivity
 
 private theorem aMembership_36 {A : Set (ℕ × ℕ)}
-    (h : ∀ᶠ i in (R.U : Filter ℕ), ∀ P ∈ R.subInProof i, (i, P) ∈ A) : A ∈ R.algebraMapGt := by
+    (h : ∀ᶠ i in (R.U : Filter ℕ), ∀ P ∈ R.subInProof i, (i, P) ∈ A) : A ∈ R.primeDensityFilter := by
   refine R.tendstoIff_5.2 (tendsto_const_nhds.congr' (h.mono fun i hi => ?_))
   rw [ncardCardEqFilter, Finset.card_eq_zero.2 (Finset.eq_empty_of_forall_notMem fun P hP =>
     (R.filterIff_17.1 hP).2 (hi P (R.filterIff_17.1 hP).1))]
   simp
 
-instance : R.algebraMapGt.NeBot := by
+instance : R.primeDensityFilter.NeBot := by
   refine ⟨fun hbot => ?_⟩
   have h0 : Tendsto (R.ncardCard ∅) (R.U : Filter ℕ) (𝓝 0) := R.tendstoIff_5.1 (by rw [hbot]; exact mem_bot)
   have h1 : Tendsto (R.ncardCard ∅) (R.U : Filter ℕ) (𝓝 1) := by
@@ -87,18 +87,18 @@ instance : R.algebraMapGt.NeBot := by
 
 instance : R.filterPrimes.NeBot := by
   refine comap_neBot fun A hA => ?_
-  have hprime : {p : ℕ × ℕ | p.2.Prime} ∈ R.algebraMapGt :=
+  have hprime : {p : ℕ × ℕ | p.2.Prime} ∈ R.primeDensityFilter :=
     R.aMembership_36 (Eventually.of_forall fun _ _ hP => R.primeInProof_17 hP)
   obtain ⟨p, hCoeffMemComap, hp⟩ := nonempty_of_mem (inter_mem hA hprime)
   exact ⟨(p.1, ⟨p.2, hp⟩), hCoeffMemComap⟩
 
-theorem tendstoFilter_4 : Tendsto Prod.fst R.algebraMapGt (R.U : Filter ℕ) :=
+theorem tendstoFilter_4 : Tendsto Prod.fst R.primeDensityFilter (R.U : Filter ℕ) :=
   fun _ hS => R.aMembership_36 (Eventually.mono hS fun _ hi _ _ => hi)
 
 theorem tendstoFilterPrimes : Tendsto Prod.fst R.filterPrimes (R.U : Filter ℕ) :=
   R.tendstoFilter_4.comp tendsto_comap
 
-theorem aMembershipEventuallyMem : ∀ᶠ p in R.algebraMapGt, p.2 ∈ R.subInProof p.1 :=
+theorem aMembershipEventuallyMem : ∀ᶠ p in R.primeDensityFilter, p.2 ∈ R.subInProof p.1 :=
   R.aMembership_36 (Eventually.of_forall fun _ _ hP => hP)
 
 theorem primeLePow {i P : ℕ} (h : P ∈ R.subInProof i) (hJImpl : 1 ≤ R.J i) :
@@ -111,7 +111,7 @@ theorem primeLePow {i P : ℕ} (h : P ∈ R.subInProof i) (hJImpl : 1 ≤ R.J i)
   exact_mod_cast (hhi.trans (by simp [P₀]; linarith) : (P : ℝ) ≤ 2 * (R.P₀ i : ℝ))
 
 theorem filterPrimesIffPrime {q : ℕ × Nat.Primes → Prop} :
-    (∀ᶠ p in R.filterPrimes, q p) ↔ ∀ᶠ p in R.algebraMapGt, ∀ h : p.2.Prime, q (p.1, ⟨p.2, h⟩) := by
+    (∀ᶠ p in R.filterPrimes, q p) ↔ ∀ᶠ p in R.primeDensityFilter, ∀ h : p.2.Prime, q (p.1, ⟨p.2, h⟩) := by
   refine eventually_comap.trans (eventually_congr (Eventually.of_forall fun b => ?_))
   refine ⟨fun H h => H _ rfl, ?_⟩
   rintro H ⟨i, P, hP⟩ rfl
@@ -119,7 +119,7 @@ theorem filterPrimesIffPrime {q : ℕ × Nat.Primes → Prop} :
 
 theorem tendstoIffSqueezeZeroNotMem (supportLeLog : ℕ → Finset ℕ) (δ : ℕ → ℝ) (hδ : Tendsto δ (R.U : Filter ℕ) (𝓝 0))
     (h : ∀ᶠ i in (R.U : Filter ℕ), ((supportLeLog i).card : ℝ) ≤ δ i * (R.subInProof i).card) :
-    ∀ᶠ p in R.algebraMapGt, p.2 ∉ supportLeLog p.1 := by
+    ∀ᶠ p in R.primeDensityFilter, p.2 ∉ supportLeLog p.1 := by
   refine squeeze_zero' (Eventually.of_forall (R.powNonneg _)) ?_ hδ
   filter_upwards [h, R.cardStrictBound_8] with i hi hpos
   rw [ncardCardEqFilter, div_le_iff₀ hpos]
@@ -128,7 +128,7 @@ theorem tendstoIffSqueezeZeroNotMem (supportLeLog : ℕ → Finset ℕ) (δ : �
 
 private theorem tendstoConstNhdsDivAtTopNotMem (supportLeLog : ℕ → Finset ℕ) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ᶠ i in (R.U : Filter ℕ), ((supportLeLog i).card : ℝ) ≤ C * R.J i ^ 8) :
-    ∀ᶠ p in R.algebraMapGt, p.2 ∉ supportLeLog p.1 := by
+    ∀ᶠ p in R.primeDensityFilter, p.2 ∉ supportLeLog p.1 := by
   refine R.tendstoIffSqueezeZeroNotMem supportLeLog (fun i => 100 * C / R.J i)
     (tendsto_const_nhds.div_atTop (R.hJImpl.mono_left R.hU)) ?_
   filter_upwards [h, R.oneLeCard_5] with i hi ⟨hJImpl, hc⟩
@@ -137,12 +137,12 @@ private theorem tendstoConstNhdsDivAtTopNotMem (supportLeLog : ℕ → Finset �
     _ = 100 * C / R.J i * (R.J i ^ 9 / 100) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left hc (by positivity)
 
-theorem filterMembership_3 (A : ℕ → Set (ℕ × ℕ)) (hA : ∀ m, A m ∈ R.algebraMapGt) :
-    ∃ 𝒢 : ℕ → Finset ℕ, (∀ i, 𝒢 i ⊆ R.subInProof i) ∧ {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.algebraMapGt ∧
+theorem filterMembership_3 (A : ℕ → Set (ℕ × ℕ)) (hA : ∀ m, A m ∈ R.primeDensityFilter) :
+    ∃ 𝒢 : ℕ → Finset ℕ, (∀ i, 𝒢 i ⊆ R.subInProof i) ∧ {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.primeDensityFilter ∧
       ∀ m, ∀ᶠ i in (R.U : Filter ℕ), ∀ P ∈ 𝒢 i, (i, P) ∈ A m := by
   classical
   let B : ℕ → Set (ℕ × ℕ) := fun n => {p | ∀ k ≤ n, p ∈ A k}
-  have hB : ∀ n, B n ∈ R.algebraMapGt := fun n =>
+  have hB : ∀ n, B n ∈ R.primeDensityFilter := fun n =>
     (eventually_all_finite (Set.finite_le_nat n)).2 fun k _ => hA k
   obtain ⟨m, hm, hdiag⟩ := tendstoBound_2 R.U R.hU (fun n i => R.ncardCard (B n) i ≤ 1 / (n + 1))
     fun n => (R.tendstoIff_5.1 (hB n)).eventually (ge_mem_nhds (by positivity))
@@ -161,7 +161,7 @@ theorem filterMembership_3 (A : ℕ → Set (ℕ × ℕ)) (hA : ∀ m, A m ∈ R
 
 theorem powBoundInProof_579 (f : ℕ → ℕ → ℝ) (h0 : ∀ i P, 0 ≤ f i P)
     (h : ∀ᶠ i in (R.U : Filter ℕ), ∑ P ∈ R.subInProof i, f i P * Real.log P ≤ R.J i ^ 4) :
-    ∀ᶠ p in R.algebraMapGt, f p.1 p.2 ≤ 1 / R.J p.1 ^ 2 := by
+    ∀ᶠ p in R.primeDensityFilter, f p.1 p.2 ≤ 1 / R.J p.1 ^ 2 := by
   let supportLeLog : ℕ → Finset ℕ := fun i => (R.subInProof i).filter fun P => 1 / R.J i ^ 2 < f i P
   have valuationCondition_94 := R.tendstoConstNhdsDivAtTopNotMem supportLeLog (C := 2) (by norm_num) ?_
   · filter_upwards [valuationCondition_94, R.aMembershipEventuallyMem] with p h1 h2
@@ -174,8 +174,8 @@ theorem powBoundInProof_579 (f : ℕ → ℕ → ℝ) (h0 : ∀ i P, 0 ≤ f i P
   rw [e] at hc
   nlinarith [pow_le_pow_right₀ hJImpl (by norm_num : 6 ≤ 8)]
 
-theorem logLeSubmodule_2 (u : uniformOnInProof) (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
-    ∀ᶠ p in R.algebraMapGt, ¬ (p.2 : ℤ) ∣ u p.1 := by
+theorem logLeSubmodule_2 (u : IntSeq) (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
+    ∀ᶠ p in R.primeDensityFilter, ¬ (p.2 : ℤ) ∣ u p.1 := by
   obtain ⟨C, hC⟩ := hu
   have valuationCondition_94 := R.tendstoConstNhdsDivAtTopNotMem (fun i => (u i).natAbs.primeFactors) (C := 2 * |C|)
     (by positivity) ?_
@@ -206,11 +206,11 @@ theorem powBoundInProof_58 (f : ℕ → Nat.Primes → ℝ) (h0 : ∀ᶠ i in (R
   congr 1
   exact max_eq_left (hi0Impl _)
 
-theorem filterPrimes_2 (u : uniformOnInProof) (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
+theorem filterPrimes_2 (u : IntSeq) (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
     ∀ᶠ p in R.filterPrimes, ¬ ((p.2 : ℕ) : ℤ) ∣ u p.1 :=
   R.filterPrimesIffPrime.2 ((R.logLeSubmodule_2 u hu h0).mono fun _ hp _ => hp)
 
-private theorem powLeCard_10 (S : ℕ → Finset ℕ) (hS : {p : ℕ × ℕ | p.2 ∈ S p.1} ∈ R.algebraMapGt) :
+private theorem powLeCard_10 (S : ℕ → Finset ℕ) (hS : {p : ℕ × ℕ | p.2 ∈ S p.1} ∈ R.primeDensityFilter) :
     ∀ᶠ i in (R.U : Filter ℕ), R.J i ^ 9 / 200 ≤ (S i).card := by
   filter_upwards [R.tendstoIff_5.1 hS |>.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)),
     R.oneLeCard_5, R.cardStrictBound_8] with i hi ⟨_, hc⟩ hpos
@@ -251,7 +251,7 @@ private theorem addLePow_98 (m : ℕ) (w : ℝ) :
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (le_abs_self w) hJ0Impl) hm]
 
 theorem pairwiseGtDisjoint_2 (𝒢 : ℕ → Finset ℕ) (h𝒢 : ∀ i, 𝒢 i ⊆ R.subInProof i)
-    (hm : {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.algebraMapGt) (N : ℕ → ℕ) (hN : R.FilterExpCondition_2 (coeffEqSupport N))
+    (hm : {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.primeDensityFilter) (N : ℕ → ℕ) (hN : R.FilterExpCondition_2 (castNatSeq N))
     (h0 : ∀ i, 0 < N i) (m : ℕ) {w : ℝ} (hw : 0 < w) :
     ∃ Ps : Fin m → ℕ → Finset ℕ, (∀ b i, Ps b i ⊆ 𝒢 i) ∧
       (∀ i, Pairwise fun b b' => Disjoint (Ps b i) (Ps b' i)) ∧
@@ -260,10 +260,10 @@ theorem pairwiseGtDisjoint_2 (𝒢 : ℕ → Finset ℕ) (h𝒢 : ∀ i, 𝒢 i 
   classical
   let S : ℕ → Finset ℕ := fun i => (𝒢 i).filter fun P => ¬ P ∣ N i
   let L : ℕ → ℝ := fun i => Real.log (2 * R.J i ^ 10)
-  have hS : {p : ℕ × ℕ | p.2 ∈ S p.1} ∈ R.algebraMapGt := by
-    have inlInr : ∀ᶠ i in (R.U : Filter ℕ), coeffEqSupport N i ≠ 0 :=
+  have hS : {p : ℕ × ℕ | p.2 ∈ S p.1} ∈ R.primeDensityFilter := by
+    have inlInr : ∀ᶠ i in (R.U : Filter ℕ), castNatSeq N i ≠ 0 :=
       Eventually.of_forall fun i => Int.natCast_ne_zero.2 (h0 i).ne'
-    filter_upwards [hm, R.logLeSubmodule_2 (coeffEqSupport N) hN inlInr] with p h1 h2
+    filter_upwards [hm, R.logLeSubmodule_2 (castNatSeq N) hN inlInr] with p h1 h2
     exact Finset.mem_filter.2 ⟨h1, fun hd => h2 (Int.natCast_dvd_natCast.2 hd)⟩
   have key : ∀ i, ∃ B : Fin m → Finset ℕ, (∀ b, B b ⊆ S i) ∧
       (Pairwise fun b b' => Disjoint (B b) (B b')) ∧

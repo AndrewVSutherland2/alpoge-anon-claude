@@ -62,10 +62,10 @@ theorem castMatrixMemSubmoduleMatrix {B : Submodule ℚ (subringInProof_9 g r �
 end
 
 theorem valueEqZero_1149 (u1 : U1Impl) {a b : ℂ → ℝ} {u : ℂ} (hb : AnalyticAt ℝ b u)
-    (h : ∀ᶠ z in 𝓝 u, ∀ w, fderiv ℝ b z (I * w) = fderiv ℝ a z w) : relativeInequalityAtDet a u = 0 := by
+    (h : ∀ᶠ z in 𝓝 u, ∀ w, fderiv ℝ b z (I * w) = fderiv ℝ a z w) : laplacian a u = 0 := by
   have h1 : ∀ w, (fun z => fderiv ℝ a z w) =ᶠ[𝓝 u] fun z => fderiv ℝ b z (I * w) := fun w =>
     h.mono fun z hz => (hz w).symm
-  rw [relativeInequalityAtDet, (h1 1).fderiv_eq, (h1 I).fderiv_eq]
+  rw [laplacian, (h1 1).fderiv_eq, (h1 I).fderiv_eq]
   exact congrFun (congrFun (matrixEqZero_101 u1 (f := fun z => of fun _ _ : Unit => b z) fun _ _ _ hx => hx ▸ hb) ()) ()
 
 theorem differentiableAtGtAdd_5 {a b : ℂ → ℝ} {u : ℂ} (ha : DifferentiableAt ℝ a u) (hb : DifferentiableAt ℝ b u)
@@ -179,7 +179,7 @@ theorem spanBoundHconn_2 : IdealConditionRangeCondition := by
           rw [linearMapIdApplyEq (hspImpl p0 hp0 _ hm) W.inv]
           rw [← traceIdentity_33] at h3 h4
           have h6Impl : traceMvPolynomial (matrixCardIdentity (X.pr (β u).2.1)) (X.v (β u).2.1 - y) (X.v (β u).2.1 - y) ≤
-              (2 * C + 2 * traceMvPolynomial (matrixCardIdentity (X.pr (β u).2.1)) y y) * zilberPinkHeightsIdentity u := by
+              (2 * C + 2 * traceMvPolynomial (matrixCardIdentity (X.pr (β u).2.1)) y y) * halfPlaneWeight u := by
             have := le_mul_of_one_le_right h4 hk
             simp only [traceIdentity_33, transpose_add, transpose_sub, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
               Matrix.mul_sub, trace_add, trace_sub] at h2 h5 this ⊢

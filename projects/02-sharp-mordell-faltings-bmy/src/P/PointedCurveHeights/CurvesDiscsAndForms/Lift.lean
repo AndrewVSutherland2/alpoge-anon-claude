@@ -154,7 +154,7 @@ theorem cellsInProof_13 (hG : NodalFamilyLemmas.PowersChainRestrictData) (hE : O
       ∀ k, ∀ a ∈ I, ψ k a = 0 := ⟨_, (injectiveGtToAlgHom M).comp hEvalEqZero_2, fun k a ha => by simp [hk₀ k a ha]⟩
   obtain ⟨a₀, ha₀, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h0
   obtain ⟨f₀, hf₀⟩ := existsRangeAdjoinLe j a₀
-  have rEqZero : f₀ ≠ 0 := fun e => ha0 (Subtype.ext (by simpa [e] using hf₀.symm))
+  have argumentInProof_438 : f₀ ≠ 0 := fun e => ha0 (Subtype.ext (by simpa [e] using hf₀.symm))
   rw [← hd]
   refine ⟨fun n σ => ?_, M, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
   · obtain ⟨i, j', L, χ, hχ, hvImpl, hz⟩ := injectiveEqZero hG hE σ hj hI
@@ -164,7 +164,7 @@ theorem cellsInProof_13 (hG : NodalFamilyLemmas.PowersChainRestrictData) (hE : O
       have hJImpl : ∀ a ∈ I, up L.ring a ∈ RingHom.ker θ := fun a ha => by
         rw [RingHom.mem_ker, ← zModIdentity_63, hθ, hk k a ha]
       have hpr : (RingHom.ker θ).IsPrime := RingHom.ker_isPrime θ
-      obtain ⟨Δ, h, h', hΔ⟩ := hG.topFilter_5 E σ.C σ.x j' (RingHom.ker θ) L.above (fun e => rEqZero (by
+      obtain ⟨Δ, h, h', hΔ⟩ := hG.topFilter_5 E σ.C σ.x j' (RingHom.ker θ) L.above (fun e => argumentInProof_438 (by
         have h1 := hJImpl a₀ ha₀
         rw [e, Ideal.mem_bot] at h1
         simpa [h1] using L.liftEq hf₀)) hpr.isRadical
@@ -195,7 +195,7 @@ theorem cellsInProof_13 (hG : NodalFamilyLemmas.PowersChainRestrictData) (hE : O
   · have hw' : w ≠ (e₀ P.x).valuationLtOne_4 := fun h => P.off (by rw [← hx, ← h]; exact hw)
     have hz := (L.ringHomIffBind hG hj hI hw').1 hw
     have c1 : ∀ y ∈ ({w} : Finset C'.X), IsClosed {y} := by
-      simpa using isClosedInProof_25 hG ((map_ne_zero i).2 rEqZero) (hz _ _ hf₀ ha₀)
+      simpa using isClosedInProof_25 hG ((map_ne_zero i).2 argumentInProof_438) (hz _ _ hf₀ ha₀)
     have c2 : (e₀ P.x).valuationLtOne_4 ∉ ({w} : Finset C'.X) := by simpa using hw'.symm
     obtain ⟨J, hJImpl, -, hInlIdentity_7, hJInvIdentity, hJpImpl, -⟩ := derivativeEqHahnSeries hG L.above c1 c2
     obtain ⟨N, _, _, _, θ, -, -, -, hθ, -⟩ := MarkedCurves.EqnLocallyOpensToBaseData.isReducedIdeal_2 M _ J hInlIdentity_7 hJInvIdentity

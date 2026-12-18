@@ -139,7 +139,7 @@ theorem mvPolynomialLePow_25 {n s : ℕ} (hn : n ≤ s) : (mvPolynomialInProof_3
     _ ≤ (2 ^ (s + 2)) ^ ((s + 1) ^ s) := Nat.pow_le_pow_right (by positivity)
         ((univImageLePow_4 n s).trans (Nat.pow_le_pow_right (by omega) hn))
 
-theorem boundedDegreeEqMul {G : ℕ → ℕ} (hG : ValuationCondition G) {n s : ℕ} (hn : n ≤ s) :
+theorem boundedDegreeEqMul {G : ℕ → ℕ} (hG : IsGrowthFunction G) {n s : ℕ} (hn : n ≤ s) :
     ∃ H : MvPolynomial (Fin n) ℤ, H ≠ 0 ∧ Bounded (G^[4] s) H ∧
       ∀ c : MvPolynomial (Fin n) ℤ, c ≠ 0 → Bounded s c →
         ∃ c', Bounded (G^[4] s) c' ∧ H = c * c' := by
@@ -148,11 +148,11 @@ theorem boundedDegreeEqMul {G : ℕ → ℕ} (hG : ValuationCondition G) {n s : 
   have hT : T.card * s ≤ G^[4] s := by
     have h1 : s + 2 ≤ G^[1] s := by rw [Function.iterate_one]; exact hG.addBound_4 s
     have h2 : 2 ^ (s + 2) ≤ G^[2] s := hG.powLeExp h1
-    have h3 : (s + 1) ^ s ≤ G^[2] s := hG.derivIdealSheafIterate_pow_le (by omega) (by omega)
-    have h4 : (2 ^ (s + 2)) ^ ((s + 1) ^ s) ≤ G^[3] s := hG.derivIdealSheafIterate_pow_le h2 h3
+    have h3 : (s + 1) ^ s ≤ G^[2] s := hG.pow_le_iterate_succ (by omega) (by omega)
+    have h4 : (2 ^ (s + 2)) ^ ((s + 1) ^ s) ≤ G^[3] s := hG.pow_le_iterate_succ h2 h3
     have h5 : T.card ≤ G^[3] s :=
       ((Finset.card_filter_le _ _).trans (mvPolynomialLePow_25 hn)).trans h4
-    exact hG.mulLeMax h5 (hG.bLePow 3 s)
+    exact hG.mul_le_iterate_succ h5 (hG.le_iterate 3 s)
   have hprodImpl : ∀ S ⊆ T, Bounded (S.card * s) (∏ c ∈ S, c) := fun S hS =>
     (boundedDegree_2 (Fin n) (MvPolynomial (Fin n) ℤ) s s 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 S (fun c => c)
       (fun c hc => ((Finset.mem_filter.mp (hS hc)).2.2)) |>.2
@@ -171,7 +171,7 @@ theorem avoidsCenters : AvoidsCentersCondition := by
   intro G G' hL s n hn
   obtain ⟨H, hH0, boundedDegree_138, hdivImpl⟩ := avoidsCenters.boundedDegreeEqMul hL.1 hn
   have h4 : G^[4] s ≤ G' s := hL.le le_rfl (by norm_num)
-  have h5 : G^[4] s + s ≤ G' s := hL.le (hL.1.add_memInProof (i := 4) le_rfl (hL.1.bLePow 4 s))
+  have h5 : G^[4] s + s ≤ G' s := hL.le (hL.1.add_le_iterate_succ (i := 4) le_rfl (hL.1.le_iterate 4 s))
     (by norm_num)
   have hmono : ∀ {g g' : ℕ} {P : MvPolynomial (Fin n) ℤ}, g ≤ g' → Bounded g P → Bounded g' P :=
     fun {g g' P} => (boundedDegree_2 (Fin n) (Fin n) g g' P P).1

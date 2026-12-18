@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
-import P.ShafarevichVarieties.RegularPluriforms.ProveClosedDistanceConstraints2
+import P.ShafarevichVarieties.RegularPluriforms.ExistsIsAlgClosedIsTranscendenceBasis
 import P.ShafarevichVarieties.RegularPluriforms.FieldRangeEqTopTopUnique
 import P.ShafarevichVarieties.AffinePatches.AlgebraicIndependentDerivation
 import P.ShafarevichVarieties.SmallHeightTwists.AlgebraicClosureExistsDegreeEqOfMemLifts
@@ -24,7 +24,7 @@ theorem generalTypeAdjoin [CharZero K] [Algebra K Ω] [Algebra K R] [Algebra Ω 
   have : IsScalarTower K Ω R' := .of_algebraMap_eq fun _ => rfl
   exact o.sub K Ω R' R ⟨j, valuationEqMatrix.1⟩ h f ⟨fun a => isAlgebraic_algebraMap (⟨a, valuationEqMatrix.2.1.ge mem_top⟩ : adjoin Ω (range j))⟩
 
-theorem existsSubalgebraDistCondition (sp : Spec) [CharZero E] [IsAlgClosed E] [Algebra E Ω] [Algebra E R₀] [Algebra Ω R'] {j : R₀ →+* R'} (fg : UniformBounds.IntermediateFieldCharZeroCondition E R₀)
+theorem exists_specialization (sp : Spec) [CharZero E] [IsAlgClosed E] [Algebra E Ω] [Algebra E R₀] [Algebra Ω R'] {j : R₀ →+* R'} (fg : UniformBounds.IntermediateFieldCharZeroCondition E R₀)
     (valuationEqMatrix : AlgebraMapIntermediateFieldCondition (algebraMap E Ω) j) {G : J → AddSubmonoidSubmoduleCarrier N Ω} (evalEqZero_3 : IsHomogeneousGenCondition n d 0 0 G) {x : Fin N → R'} {l : Fin N} (xl : x l = 1)
     (top : adjoin Ω (range x) = ⊤) (on : ∀ i, aeval x (G i) = 0) : ∃ T : Set Ω, T.Finite ∧ ∀ (B : Subalgebra E Ω) (G₀ : J → AddSubmonoidSubmoduleCarrier N B),
       T ⊆ B → toAffinePoint (B.val : B →+* Ω) G₀ = G → ∀ σ : B →ₐ[E] E, ∃ x' : Fin N → R₀,
@@ -56,12 +56,12 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
         (O.comap (algebraMap K Ω)).valuation z = 1} τ π := by
   obtain rfl : inst = DivisionRing.toRatAlgebra := Subsingleton.elim _ _
   have := IsAlgClosure.isAlgClosed K (K := Ω)
-  obtain ⟨E, τ', _, hE, tb, hPowIdentity_20⟩ := proveClosedDistanceConstraints (τ := algebraMap K Ω ∘ τ) (ind.map' (f := IsScalarTower.toAlgHom ℚ K Ω) (algebraMap K Ω).injective)
+  obtain ⟨E, τ', _, hE, tb, hPowIdentity_20⟩ := exists_isAlgClosed_isTranscendenceBasis (τ := algebraMap K Ω ∘ τ) (ind.map' (f := IsScalarTower.toAlgHom ℚ K Ω) (algebraMap K Ω).injective)
   obtain ⟨l₀, n0⟩ := Function.ne_iff.1 pt.1.1
   have t1 := genIdentity valuationEqMatrix.1 valuationEqMatrix.2.1 (CardCondition_7.idealEqLog n0 pt.2)
   have lamGt_3 := valuationEqMatrix.2.2.trans tr
   obtain ⟨R₀, _, _, j₀, fg, hLamGt_3, -, g₀⟩ := morSubalgebraEndGt n p E Ω R' τ' lamGt_3 (hPowIdentity_20.symm ▸ differentiableOnGtEval)
-  obtain ⟨T₁, f1, h1⟩ := existsSubalgebraDistCondition o sp fg hLamGt_3 (up o (algebraMap K Ω) evalEqZero_3) (l := l₀) ((congrArg j (inv_mul_cancel₀ n0)).trans (map_one j)) t1
+  obtain ⟨T₁, f1, h1⟩ := exists_specialization o sp fg hLamGt_3 (up o (algebraMap K Ω) evalEqZero_3) (l := l₀) ((congrArg j (inv_mul_cancel₀ n0)).trans (map_one j)) t1
     fun i => by
       have := congrArg j ((CardCondition_7.submoduleMemSubring (evalEqZero_3.1 i) (x l₀)⁻¹ x).trans (mul_eq_zero_of_right _ (show aeval x (G i) = 0 from pt.1.2 (G i) (Ideal.subset_span ⟨i, rfl⟩))))
       rw [map_zero, aeval_def, eval₂_comp_left, show j.comp (algebraMap K R) = (algebraMap Ω R').comp (algebraMap K Ω) from
@@ -90,7 +90,7 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
   choose x' hx using h1 B G₀ (subset_union_left.trans hB) hG
   obtain ⟨σ, hσ⟩ : ∃ σ : Option (Σ l ν, Fin (r l ν)) → B →ₐ[E] E, ∀ l ν h, σ (some ⟨l, ν, h⟩) = φ l ν h :=
     ⟨fun a => a.elim σ₀ fun u => φ u.1 u.2.1 u.2.2, fun _ _ _ => rfl⟩
-  obtain ⟨m, π, hAlgebraMapNeZero_2, core⟩ := ci N n d p E Ω R₀ J _ τ' (fun h => toAffinePoint (σ h : B →+* E) G₀) (fun h => x' (σ h)) p0 (existsInjectiveIsTranscendenceBasis _ _ tb)
+  obtain ⟨m, π, argumentInProof_406, core⟩ := ci N n d p E Ω R₀ J _ τ' (fun h => toAffinePoint (σ h : B →+* E) G₀) (fun h => x' (σ h)) p0 (existsInjectiveIsTranscendenceBasis _ _ tb)
     (hLamGt_3.2.2.symm.trans lamGt_3) (g₀ (generalTypeAdjoin o valuationEqMatrix ((congrArg IntermediateField.FG t1).mp (fg_adjoin_of_finite (finite_range _))) g)) ((comapInProof E Ω R₀ R' j₀ fg hLamGt_3 n p).1.2 le)
     fun h => hx (σ h)
   have e1 : ∀ a, algebraMap E Ω (τ' a) = algebraMap K Ω (τ a) := congrFun hPowIdentity_20
@@ -101,7 +101,7 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
   have pMemIdeal : ∀ O : ValuationSubring Ω, Over ℚ (O.comap (algebraMap K Ω)) → Over ℚ O := fun O h a => by
     rw [IsScalarTower.algebraMap_apply ℚ K Ω]
     exact h a
-  refine ⟨m, π, hAlgebraMapNeZero_2, fun O hO => ?_⟩
+  refine ⟨m, π, argumentInProof_406, fun O hO => ?_⟩
   by_cases h : (∀ i, y i ∈ O.comap (algebraMap K Ω)) ∧ SubtypeCondition (N - (n + 1)) (O.comap (algebraMap K Ω)) G
   · obtain ⟨k1Impl, l, k2Impl⟩ := (e.good K _ G evalEqZero_3.1).1 h.2
     obtain ⟨k2Impl, k3, k4⟩ := matrixCondition_9.valuationIff_5.1 k2Impl
@@ -153,9 +153,9 @@ theorem specInProof_12 : RingsProductRootAdaptData → ProjectiveVarietiesCondit
     rw [e, one_mul]
     unfold singleIdentity_2
     exact sum_mem fun _ _ => mul_mem O.one_mem (prod_mem fun t _ => t.elim0)
-  obtain ⟨m, π, hAlgebraMapNeZero_2, h⟩ := derivativeEqSubmodule.rangeEqIdeal o eeImpl sp comapInProof morSubalgebraEndGt ci pu gc topIdentity_2 (inst := AlgebraicClosure.instAlgebra K) (o.smoothHypersurfaces_6 ℚ K)
+  obtain ⟨m, π, argumentInProof_406, h⟩ := derivativeEqSubmodule.rangeEqIdeal o eeImpl sp comapInProof morSubalgebraEndGt ci pu gc topIdentity_2 (inst := AlgebraicClosure.instAlgebra K) (o.smoothHypersurfaces_6 ℚ K)
     top evalEqZero_3 pt tr g valuationEqMatrix p0 ind differentiableOnGtEval le
-  obtain ⟨r, f, pairIdentity, hn⟩ := o.hMap_71 ℚ K p m τ π hAlgebraMapNeZero_2
+  obtain ⟨r, f, pairIdentity, hn⟩ := o.hMap_71 ℚ K p m τ π argumentInProof_406
   refine ⟨p, r, τ, f, ind, pairIdentity, differentiableOnGtEval, fun O pMemIdeal => hn O _ ?_⟩
   rintro O' rfl
   exact h O' pMemIdeal

@@ -71,7 +71,7 @@ theorem liftIdentity_23 : ∃ X : κ → Matrix m m ℂ, (∀ k, (X k)ᴴ = -X k
     exact this (colIdentity i j)) cr i j
   simpa only [Matrix.sum_apply, Matrix.smul_apply, Matrix.zero_apply] using congrFun (congrFun this a) b
 include al
-theorem injectiveNotMemRange (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) (li : LinearIndependent ℂ X₀) (W : Submodule ℂ (m → ℂ)) (h : ∀ k, ∀ v ∈ W, X₀ k *ᵥ v ∈ W) :
+theorem injectiveNotMemRange (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (li : LinearIndependent ℂ X₀) (W : Submodule ℂ (m → ℂ)) (h : ∀ k, ∀ v ∈ W, X₀ k *ᵥ v ∈ W) :
     ∃ C, IsCompl W C ∧ ∀ p, ∀ v ∈ C, lift ℂ X₀ p *ᵥ v ∈ C := by
   let f := (Matrix.toLinAlgEquiv' : Matrix m m ℂ ≃ₐ[ℂ] _)
   have hb : ∀ i j, ⁅f (X₀ i), f (X₀ j)⁆ = ∑ k, (c i j k : ℂ) • f (X₀ k) := fun i j => by
@@ -105,7 +105,7 @@ theorem injectiveNotMemRange (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondit
   | mul a b p q => exact fun v a => by rw [map_mul, ← mulVec_mulVec]; exact p _ (q v a)
   | add a b p q => exact fun v a => by rw [map_add, add_mulVec]; exact add_mem (p v a) (q v a)
 
-theorem aevalIdentity (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) (li : LinearIndependent ℂ X₀) {v₀ : m → ℂ} (injectiveIdentity : ∀ v, ∃ p, lift ℂ X₀ p *ᵥ v₀ = v)
+theorem aevalIdentity (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (li : LinearIndependent ℂ X₀) {v₀ : m → ℂ} (injectiveIdentity : ∀ v, ∃ p, lift ℂ X₀ p *ᵥ v₀ = v)
     (sp : ∀ p, lift ℂ X₀ p *ᵥ v₀ = 0 → lift ℂ X₀ p = 0) :
     ∃ H : Matrix m m ℂ, H.PosDef ∧ ∀ k, (X₀ k)ᴴ * H = -(H * X₀ k) := by
   obtain ⟨X, sk, h⟩ := liftIdentity_23 subIffAsIdeal pf colIdentity

@@ -72,7 +72,7 @@ private theorem distLeAdd_53 (hab : ∀ m μ, a m μ ≤ b m μ) {Q q Q₂ : ℕ
   have hIndepIdentity_71 : Indep E (pairVariables B X) := hEi
   have hScIdentity_7 : IsUniformLocal E := squarefreeInProof_10
   set MvPolynomialSubringCondition_2 := entropyFiltration w.A.toGaussianGeometry B with distCone
-  have hArtinLSeriesIdentity_21 : MvPolynomialSubringCondition_2.firstMoment = 0 := ArtinLSeries.FamilyOperations.valueEqZero_63 B hB.1
+  have argumentInProof_260 : MvPolynomialSubringCondition_2.firstMoment = 0 := ArtinLSeries.FamilyOperations.valueEqZero_63 B hB.1
   have hSubmoduleMatrixEqSubmodule_6 : IsFixedByStabilizer (pairVariables B X) MvPolynomialSubringCondition_2 := LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 (ExportDependsOnTheory.submoduleInjective B X) (submoduleMatrix_3 hB.1)
   have hPrimeIdentity : IsFixedByStabilizer (pairVariables B X) (ζ.Y X) := LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 (ExportDependsOnTheory.submoduleInjective_2 B X) (ζ.fix X hX)
   have hSubmoduleMatrixEqFix_7 : IsFixedByStabilizer (pairVariables B X) (Jb.Y C) := LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 hByIdentity_445 (Jb.fix C hCuImpl)
@@ -222,7 +222,7 @@ theorem equivAddRight (hab : ∀ m μ, a m μ ≤ b m μ) {Q q : ℕ} [NeZero Q]
   have hIndepIffIdentity_34 : IsUniformLocal (pairVariables W₀ A) := indepIff.2 ⟨hW, hA, hAMembership⟩
   have hIndepIffIdentity_24 : IsUniformLocal (pairVariables W₀ A') := indepIff.2 ⟨hW, hIndep_8, hIndepIdentity_19⟩
   set submoduleInProof_72 := entropyFiltration w.A.toGaussianGeometry W₀ with hFW
-  have hSubmoduleEqArtinLSeries : submoduleInProof_72.firstMoment = 0 := ArtinLSeries.FamilyOperations.valueEqZero_63 W₀ hW.1
+  have argumentInProof_368 : submoduleInProof_72.firstMoment = 0 := ArtinLSeries.FamilyOperations.valueEqZero_63 W₀ hW.1
   have hSubmoduleMatrixEqSubmodule : IsFixedByStabilizer (pairVariables W₀ A) submoduleInProof_72 := LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 (ExportDependsOnTheory.submoduleInjective W₀ A) (submoduleMatrix_3 hW.1)
   have hSubmoduleMatrixEqSubmodule_2 : IsFixedByStabilizer (pairVariables W₀ A') submoduleInProof_72 := LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 (ExportDependsOnTheory.submoduleInjective W₀ A') (submoduleMatrix_3 hW.1)
   have fx : IsFixedByStabilizer (pairVariables A X) (J.Y A ⊞₂ ζ.Y X) :=
@@ -236,10 +236,10 @@ theorem equivAddRight (hab : ∀ m μ, a m μ ≤ b m μ) {Q q : ℕ} [NeZero Q]
   have c0 := distIdentity_89 (w := w) hZModLoc.symm valuationBound hMem_32 fx fx' (submoduleMatrix_3 hW.1)
   rw [← c0]
   have g1 : (J.Y A ⊞₂ ζ.Y X) ⊞₂ submoduleInProof_72 = (J.Y A ⊞₂ submoduleInProof_72) ⊞₂ ζ.Y X :=
-    matrixConditionMatrixConditionEq_3 hIndepIdentity_143 (J.mean A hA) hSubmoduleEqArtinLSeries
+    matrixConditionMatrixConditionEq_3 hIndepIdentity_143 (J.mean A hA) argumentInProof_368
       (LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 (ExportDependsOnTheory.submoduleInjective_2 W₀ A) (J.fix A hA)) hSubmoduleMatrixEqSubmodule (ζ.fix X hX)
   have g2 : (J.Y A' ⊞₂ ζ.Y X) ⊞₂ submoduleInProof_72 = (J.Y A' ⊞₂ submoduleInProof_72) ⊞₂ ζ.Y X :=
-    matrixConditionMatrixConditionEq_3 hIndepIdentity_111 (J.mean A' hIndep_8) hSubmoduleEqArtinLSeries
+    matrixConditionMatrixConditionEq_3 hIndepIdentity_111 (J.mean A' hIndep_8) argumentInProof_368
       (LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 (ExportDependsOnTheory.submoduleInjective_2 W₀ A') (J.fix A' hIndep_8)) hSubmoduleMatrixEqSubmodule_2 (ζ.fix X hX)
   rw [g1, g2]
   have hc1 := hIndep_13.cell Q₂ hQ₂ hLogBound_134 indepInProof_51 W₀ A hIndepIffIdentity_34
@@ -269,9 +269,9 @@ theorem equivAddRight (hab : ∀ m μ, a m μ ≤ b m μ) {Q q : ℕ} [NeZero Q]
     simp only at h1 h2
     simp only [Z', mvPolynomialPolynomial_2, lieLeNorm, h1, h2]
   have continuousLinearMapInProof : (indepInProof_51.Y Z ⊞₂ ζ.Y X) ⊞₂ submoduleInProof_72 = (indepInProof_51.Y Z ⊞₂ submoduleInProof_72) ⊞₂ ζ.Y X :=
-    matrixConditionMatrixConditionEq_3 hIndepIdentity_143 (indepInProof_51.mean Z hIndep_5) hSubmoduleEqArtinLSeries (LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 hByIdentity_189 (indepInProof_51.fix Z hIndep_5)) hSubmoduleMatrixEqSubmodule (ζ.fix X hX)
+    matrixConditionMatrixConditionEq_3 hIndepIdentity_143 (indepInProof_51.mean Z hIndep_5) argumentInProof_368 (LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 hByIdentity_189 (indepInProof_51.fix Z hIndep_5)) hSubmoduleMatrixEqSubmodule (ζ.fix X hX)
   have subgroupInProof_2 : (indepInProof_51.Y Z' ⊞₂ ζ.Y X) ⊞₂ submoduleInProof_72 = (indepInProof_51.Y Z' ⊞₂ submoduleInProof_72) ⊞₂ ζ.Y X :=
-    matrixConditionMatrixConditionEq_3 hIndepIdentity_111 (indepInProof_51.mean Z' hIndep_7) hSubmoduleEqArtinLSeries (LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 hByIdentity_771 (indepInProof_51.fix Z' hIndep_7)) hSubmoduleMatrixEqSubmodule_2
+    matrixConditionMatrixConditionEq_3 hIndepIdentity_111 (indepInProof_51.mean Z' hIndep_7) argumentInProof_368 (LeSqrtPowLePowIffLeftTheory.submoduleMatrix_45 hByIdentity_771 (indepInProof_51.fix Z' hIndep_7)) hSubmoduleMatrixEqSubmodule_2
       (ζ.fix X hX)
   have polynomialPadicAlgCl_2 := distLeAdd_53 hab indepInProof_52 indepInProof_51 (ζ := ζ) hQ hLogBound_77 hQ₂ hT hIndepIffIdentity_36
   obtain ⟨hIndepZMod_3, -⟩ := Indep.mvPolynomialDvdAeval hIndep_5 setoidInProof_19 fun x : ZMod q => Equiv.addRight (((x.val : ℤ)) : ZMod Q₂)

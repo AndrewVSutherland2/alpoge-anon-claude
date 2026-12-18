@@ -34,8 +34,8 @@ end
 def ClosedIsLeastCondition (X : Set A) (X' : Set A') (θ : A' → κ → ℂ) (σ : A → A') (setInProof_3 : Set A' → Prop) (setInProof_8 : Set (A → ℂ))
     (setInProof_10 : Set A → Prop) (R : A → A → Prop) (𝒟 : Set (Set A)) : Prop := ∀ V, F.ClosedImpl X setInProof_8 V →
   F.ClosedImpl X (F.isHomogeneousIdentity fun p => θ (σ p)) V ∧ ∀ W₀, F.Optimal X setInProof_8 setInProof_10 V W₀ →
-    (∃ W', F.Optimal X' (F.isHomogeneousIdentity θ) setInProof_3 (up X' θ σ V) W' ∧ W₀ = isGaloisLeFinrank R {p ∈ X | σ p ∈ W'} ∧ ∀ D ∈ 𝒟,
-      IsLeast {S | setInProof_3 S ∧ W' ⊆ S} (up X' θ σ D) → IsLeast {S | setInProof_10 S ∧ W₀ ⊆ S} (isGaloisLeFinrank R D)) ∧
+    (∃ W', F.Optimal X' (F.isHomogeneousIdentity θ) setInProof_3 (up X' θ σ V) W' ∧ W₀ = hull R {p ∈ X | σ p ∈ W'} ∧ ∀ D ∈ 𝒟,
+      IsLeast {S | setInProof_3 S ∧ W' ⊆ S} (up X' θ σ D) → IsLeast {S | setInProof_10 S ∧ W₀ ⊆ S} (hull R D)) ∧
     ∀ p ∈ W₀, ∃ W', F.Optimal X' (F.isHomogeneousIdentity θ) setInProof_3 (up X' θ σ V) W' ∧ σ p ∈ W' ∧ F.dim X' (F.isHomogeneousIdentity θ) W' = F.dim X setInProof_8 W₀
 
 theorem topIdentity_21 (n1 : F.submoduleMatrix) (k3 : F.subgroupInProof_7) (tr : BijOnClosedCondition) {G : Type} [Group G] {a : G → A → A}
@@ -51,7 +51,7 @@ theorem topIdentity_21 (n1 : F.submoduleMatrix) (k3 : F.subgroupInProof_7) (tr :
       ∀ γ ∈ Γ, ∀ p ∈ X, f p = 0 → f (a γ p) = 0)
     (f2 : ∀ h ∈ F.isHomogeneousIdentity θ, ∃ f ∈ setInProof_8, ∀ p ∈ X, f p = 0 ↔ ∃ γ ∈ Γ, h (σ (a γ p)) = 0)
     (𝒟 : Set (Set A)) (dX : ∀ D ∈ 𝒟, D ⊆ X ∧ ∀ γ ∈ Γ, a γ '' D ∈ 𝒟)
-    (s0 : ∀ S, setInProof_10 S ↔ ∃ D ∈ 𝒟, S = isGaloisLeFinrank R D)
+    (s0 : ∀ S, setInProof_10 S ↔ ∃ D ∈ 𝒟, S = hull R D)
     (s1 : ∀ S' ⊆ up X' θ σ X, setInProof_3 S' ↔ ∃ D ∈ 𝒟, S' = up X' θ σ D) :
     ClosedIsLeastCondition X X' θ σ setInProof_3 setInProof_8 setInProof_10 R 𝒟 := by
   classical
@@ -80,7 +80,7 @@ theorem topIdentity_21 (n1 : F.submoduleMatrix) (k3 : F.subgroupInProof_7) (tr :
     ⟨by rw [← ((ac p hp).2 γ hγ).2 _ (Γ.inv_mem hγ), inv_mul_cancel, (ac p hp).1],
       by rw [← ((ac p hp).2 _ (Γ.inv_mem hγ)).2 _ hγ, mul_inv_cancel, (ac p hp).1]⟩
   have am : ∀ γ ∈ Γ, ∀ p ∈ X, a γ p ∈ X := fun γ hγ p hp => ((ac p hp).2 γ hγ).1
-  have hs : ∀ W ⊆ X, isGaloisLeFinrank R W = F.inrBound a Γ W := fun W s => Set.ext fun q =>
+  have hs : ∀ W ⊆ X, hull R W = F.inrBound a Γ W := fun W s => Set.ext fun q =>
     ⟨fun ⟨p, hp, h⟩ => let ⟨γ, x, y⟩ := (hR p (s hp) q).1 h; ⟨γ, x, p, hp, y⟩,
       fun ⟨γ, x, p, hp, y⟩ => ⟨p, hp, (hR p (s hp) q).2 ⟨γ, x, y⟩⟩⟩
   have ssImpl : ∀ W ⊆ X, W ⊆ F.inrBound a Γ W := fun W s p hp => ⟨1, Γ.one_mem, p, hp, (ac p (s hp)).1.symm⟩

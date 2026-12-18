@@ -165,7 +165,7 @@ theorem valuationLeOne_18 (a : subringInProof_4 z D) : evalInProof D z = 1 := by
     ext i j; rw [of_apply, a.dual, one_apply]
   rw [evalInProof, this, det_one]
 
-theorem valuationBound_141 (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (a : subringInProof_4 z D) {u : Fin n → E} {i : Fin n} (d : IsTranscendenceBasisValuation k O u i) (h : IooCarrierCondition O (u i)) {u' : Fin n → E}
+theorem valuationBound_141 (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (a : subringInProof_4 z D) {u : Fin n → E} {i : Fin n} (d : IsTranscendenceBasisValuation k O u i) (h : IooCarrierCondition O (u i)) {u' : Fin n → E}
     (m : ∀ j, u' j ∈ O) : O.valuation (evalInProof D u') ≤ O.valuation (evalInProof D u) := by
   simpa using ((uniformBounds_2 k E a.fg _ z D a O (uniformBounds k E a.fg _ O u i d).1).2.1 u i 1 (evalInProof D u') 1 d h).1 ⟨u', m, by simp⟩
 
@@ -181,7 +181,7 @@ theorem factorialBound {μ : ValuationSubring E → ℕ} {x : Fin l → E} {M : 
   rw [← div_eq_inv_mul, le_div_iff₀ p]
   exact le
 
-theorem detNeLog (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (a : subringInProof_4 z D) {u : Fin n → E} {i : Fin n} (d : IsTranscendenceBasisValuation k O u i) {ord : E → ℤ}
+theorem detNeLog (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (a : subringInProof_4 z D) {u : Fin n → E} {i : Fin n} (d : IsTranscendenceBasisValuation k O u i) {ord : E → ℤ}
     (h : ValuationOrdCondition O (u i) ord) {L : Type} [Field L] [Algebra E L] {v : AbsoluteValue L ℝ} {w : ℝ}
     (hπ : v (algebraMap E L (u i)) = Real.exp (-w))
     (hvImpl : ∀ a b, v (algebraMap E L a) ≤ v (algebraMap E L b) ↔ O.valuation a ≤ O.valuation b) {u' : Fin n → E} {i' : Fin n}
@@ -209,7 +209,7 @@ theorem detNeLog (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : Updat
   push_cast
   ring
 
-theorem valuationLePow_3 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (subMembership : SubringSubCondition) (a : subringInProof_4 z D) {P : Type} (O : P → ValuationSubring E) (u : P → Fin n → E)
+theorem valuationLePow_3 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (subMembership : SubringSubCondition) (a : subringInProof_4 z D) {P : Type} (O : P → ValuationSubring E) (u : P → Fin n → E)
     (i : P → Fin n) (hd : ∀ p, IsTranscendenceBasisValuation k (O p) (u p) (i p) ∧ IooCarrierCondition (O p) (u p (i p))) (hf : ∀ f, {p | f ∉ O p}.Finite)
     (hk : {p | ¬ ∀ j, DifferentiableOnIccCondition (D j) (O p) univ}.Finite) (ν : P → ℕ) (hν : {p | ν p ≠ 1}.Finite) (x : Fin l → E)
     (al : Algebra.IsAlgebraic (adjoin k (range x)) E) :
@@ -217,7 +217,7 @@ theorem valuationLePow_3 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds
       (∀ p, (O p).valuation (SmoothHypersurfaces.ackMembership x (t p)) = ht x (O p)) ∧ (∀ f ≠ 0, ∃ γ ∈ Γ, ∀ p, γ p = ord p f) ∧
       (∀ p, H p = -ord p (SmoothHypersurfaces.ackMembership x (t p))) ∧ (∀ p, K p = -ord p (evalInProof D (u p)) + (1 - 1 / ν p)) ∧ 0 ≤ H ∧
       (∀ p, ∃ γ ∈ Γ, ∃ c : ℕ, Finsupp.single p 1 ≤ γ + c • H) ∧ ∀ N : ℕ, ∀ γ ∈ Γ, H ≤ γ + N • K → ∃ g ≠ 0, ∀ j p π, IooCarrierCondition (O p) π →
-        RelativeInequalityAt D (O p) N (g * SmoothHypersurfaces.ackMembership x j * π ^ (N - N ⌈/⌉ ν p)) 1 := by
+        BoundedByJacobianPow D (O p) N (g * SmoothHypersurfaces.ackMembership x j * π ^ (N - N ⌈/⌉ ν p)) 1 := by
   classical
   have natDegreeBound := fun p => uniformBounds k E a.fg _ (O p) (u p) (i p) (hd p).1
   choose ord ho using fun p => existsOrd (natDegreeBound p).1.1 (hd p).2

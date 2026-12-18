@@ -143,8 +143,8 @@ theorem submoduleConditionWittVectorMap {c1 c2 : ℕ} (h1 : subgroupSubalgebra_9
 theorem matrixRadicalDecreasingBy : PureShimuraBounds.H.UniqCondition := fun powBoundLeTrans bp two ind evalEqZero_3 g1 D R c₀ d _ z analyticAtInProof => by
   have factorialBoundIdentity := z.factorialBound
   obtain ⟨⟨_, l1, eq⟩, ⟨_, l2Impl, aevalEqSpan⟩, ⟨_, expLeNorm, gp⟩, ⟨_, logLeMul, genMulMembership⟩, ⟨_, addBound_3, en⟩, ⟨_, addLePow_2, ch⟩, _, powerSeriesCardLe, genIdentity⟩ := g1 D R c₀ z analyticAtInProof
-  obtain ⟨_, argumentInProof_5, bp⟩ := PureShimuraBounds.H.langSilvermanConjectureCanonical (bp R factorialBoundIdentity)
-  obtain ⟨_, dimInProof_3, two⟩ := PureShimuraBounds.H.langSilvermanConjectureCanonical (two R factorialBoundIdentity)
+  obtain ⟨_, argumentInProof_5, bp⟩ := PureShimuraBounds.H.exists_le_A_of_exists_le_E (bp R factorialBoundIdentity)
+  obtain ⟨_, dimInProof_3, two⟩ := PureShimuraBounds.H.exists_le_A_of_exists_le_E (two R factorialBoundIdentity)
   obtain ⟨_, dimInProof_2, us⟩ := z.us
   refine ⟨_, ?_, submoduleConditionWittVectorMap (submoduleInProof_182 powBoundLeTrans ind bp (ackBoundTwo two) ch (mapsToBall us) (eqvBall us) (expPos _ _ _))
     (existsFullValuationSubring evalEqZero_3 eq genMulMembership (existsSubmonoidClosure aevalEqSpan gp) en genIdentity) d⟩

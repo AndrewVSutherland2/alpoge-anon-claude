@@ -20,7 +20,7 @@ theorem existsNumberFieldSubmoduleSubmodule (a : SubmoduleFrameSubalgebraEmbGrap
   refine ⟨isUnitComap + c, e, fun p T 𝔥 N k _ pm subgroupInProof a1 a2 a3 mk N' le => ?_⟩
   have e1 : B.filterInProof_4 (T, p.2) = B.filterInProof_4 p := by
     obtain ⟨s, -, rfl⟩ := (((a.l.extInProof_3 g r).2.2 _ pm.1).2.2.2.2.2 𝔲 hu).2.2.2.le subgroupInProof
-    exact congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2) (Matrix.ext fun i j => by simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6])
+    exact congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2) (Matrix.ext fun i j => by simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock])
   have z := filterMembership_2 pm
   obtain ⟨N₁, n1, n2Impl⟩ := ofRealIdentity _ _ z (degEqZero k (e1 ▸ mk))
   obtain ⟨U, u1, primrecGtUnpair, wittVector⟩ := (((TorCondition.mulIdentityAndCongrRight b.lv b.addBound_3 b.dimInProof_3 b.mulVecLinArithmeticAction b.alg _ 3 _ _ _ three_pos dvd_rfl (Z.subringInProof.b3Impl (S.C B.E)) rfl).2 _ z).2.2 _).1 n2Impl

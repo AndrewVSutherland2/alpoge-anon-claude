@@ -79,8 +79,8 @@ theorem ConeCondition.constantCoeffEqAdd {c : R} {Y : matrixSymplecticGroup ((g 
 theorem coneCondition_20 : ConeCondition (-1 : R) (pp g r R - atTopElim g r R) :=
   ⟨by rw [SubringIsHomogeneousOneData, transpose_sub, diagonalTransposeOneApplyEq, diagonalTransposeOneApplyEq_2, mul_sub, addIdentity_467, toRIdentity_9]; noncomm_ring, by rw [sub_mul, mulEqZero_26, mulIdentity_408]; simp⟩
 end
-theorem frameInProof.fromRowsEq (F : frameInProof) {T : Bool → Pt (g + r)} (h : ∀ j, T j ∈ detEqUniv g r) :
-    boundedDegreeMembership (T false) (T true) ∈ detEqUniv (g + g) (r + r) ∧ grImpl (boundedDegreeMembership (T false) (T true)) = mvPolynomialIdentity_20 fun j => grImpl (T j) :=
+theorem frameInProof.fromRowsEq (F : frameInProof) {T : Bool → Pt (g + r)} (h : ∀ j, T j ∈ upperLeftSiegelDomain g r) :
+    boundedDegreeMembership (T false) (T true) ∈ upperLeftSiegelDomain (g + g) (r + r) ∧ grImpl (boundedDegreeMembership (T false) (T true)) = mvPolynomialIdentity_20 fun j => grImpl (T j) :=
   have k := (F.hCardBound_3 g r g r).1 (T false) (T true)
   ⟨k.1.2 ⟨h _, h _⟩, k.2.2 (k.1.2 ⟨h _, h _⟩)⟩
 section
@@ -228,8 +228,8 @@ theorem aevalDistinct (F : frameInProof) : SubmoduleFinrankCondition_2 := fun g 
     have mvPolynomialInProof := M.pure.key false true (submonoidClosure (π true) (π false) Set.univ 1)
       (fun γ => mulMemSubmonoidClosure (Submonoid.subset_closure trivial)) _ ⟨T, hT, rfl⟩ _ ⟨T', hT', rfl⟩ _ (spanInsertMemSubmodule yMemSubmonoidClosure)
     rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, ← subIdentity_36] at mvPolynomialInProof
-    obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := F.expGt_5 ms'
-    have hw : w ∈ closedBallMembership 𝔲 (s true) := F.lieLeL ms' u ((le_sup_left : OptimalSubvarieties.subDep _ ≤ lieInProof_2 𝔲 _) finsuppStrictBound)
+    obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := F.expGt_5 ms'
+    have hw : w ∈ closedBallMembership 𝔲 (s true) := F.lieLeL ms' u ((le_sup_left : OptimalSubvarieties.subDep _ ≤ lieInProof_2 𝔲 _) argumentInProof_399)
     generalize grImpl (T true) - grImpl (T' true) - (grImpl (T false) - grImpl (T' false)) = x at *
     generalize ofRealIdentity (rankLeMinpoly (T true)) - ofRealIdentity (rankLeMinpoly (T' true)) - (ofRealIdentity (rankLeMinpoly (T false)) - ofRealIdentity (rankLeMinpoly (T' false))) = x₀ at *
     have s3Impl : ∀ A ∈ closedBallMembership 𝔲 (s true), x * matrixInProof_23 ℂ A - matrixInProof_23 ℂ A * x ∈ OptimalSubvarieties.integralBound (closedBallMembership 𝔲 (s true)) := fun A hA => by
@@ -264,7 +264,7 @@ theorem aevalDistinct (F : frameInProof) : SubmoduleFinrankCondition_2 := fun g 
     exact algebraMapIff_5.2 fun l => F.aMembership_17 ms' u (aevalIff_7.2 ⟨_, x1.matrixIdentity_5 l⟩) (normalizerIffMul_2.2 fun A hA => by
       have := algebraMapIff_5.1 (s3Impl A hA) l
       rwa [subIdentity_76, toCEqMul_2, toCEqMul] at this)
-  have cc : ∀ j, ContinuousOn (fun τ : Bool → Pt (g + r) => grImpl (τ j)) {τ | ∀ j, τ j ∈ detEqUniv g r} := fun j =>
+  have cc : ∀ j, ContinuousOn (fun τ : Bool → Pt (g + r) => grImpl (τ j)) {τ | ∀ j, τ j ∈ upperLeftSiegelDomain g r} := fun j =>
     F.continuousAtInProof_2.comp (continuous_apply j).continuousOn fun τ h => h j
   have := ((((continuousOn_const.sub (cc true)).sub (continuousOn_const.sub (cc false))) (fun _ => b)
     fun _ => hb).mono M.mem).mem_closure cl key

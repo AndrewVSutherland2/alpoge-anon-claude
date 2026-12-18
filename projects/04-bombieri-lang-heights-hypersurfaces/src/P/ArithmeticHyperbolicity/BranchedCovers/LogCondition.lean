@@ -1,4 +1,4 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 
 noncomputable section
 
@@ -61,7 +61,7 @@ private lemma mvPolynomialInProof_851 (m d : ℕ) (a : Fin (m + 1)) (i : Fin (d 
   | succ i => exact isHomogeneous_X _ _
 
 theorem logCondition_8 : LogCondition_33 := by
-  intro differentiableOnEqExp k K _ _ _ _ n d y ⟨W⟩ htrImpl hy h0 h1
+  intro argumentInProof_397 k K _ _ _ _ n d y ⟨W⟩ htrImpl hy h0 h1
   let Y₀ := modelInProof_45 W y hy h0 h1
   let D : ℕ := ∑ i : Fin (d + 2), ∑ _j ∈ Finset.univ.erase i, 1
   let g : Fin (W.M + 1) → MvPolynomial (Fin (Y₀.M + 1)) k := fun a => completionIdentity (mvPolynomialInProof_350 W.M d a)
@@ -82,7 +82,7 @@ theorem logCondition_8 : LogCondition_33 := by
   have hhom : ∀ a, (g a).IsHomogeneous D := fun a =>
     IsHomogeneous.prod _ _ _ fun i _ => IsHomogeneous.prod _ _ _ fun j _ =>
       (mvPolynomialInProof_851 _ _ _ _).sub (mvPolynomialInProof_851 _ _ _ _)
-  obtain ⟨Y, hY⟩ := differentiableOnEqExp k K Y₀ n (W.M + 1) D g htrImpl hhom
+  obtain ⟨Y, hY⟩ := argumentInProof_397 k K Y₀ n (W.M + 1) D g htrImpl hhom
     ⟨0, by rw [hvalImpl]; exact mul_ne_zero (pow_ne_zero _ (W.x_ne _)) hMatrixBound⟩
   refine ⟨Y, fun b => ⟨(hY b).1.formallySmooth, fun q hq => ?_⟩⟩
   obtain ⟨b₀, hle, hb⟩ := (hY b).2

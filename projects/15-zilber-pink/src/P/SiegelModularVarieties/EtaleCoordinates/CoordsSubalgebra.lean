@@ -39,21 +39,21 @@ private theorem noZeroDivisorsSubalgebra {E : Type} [NormedAddCommGroup E]
   obtain ⟨hs, ht⟩ := hNeInProof
   obtain ⟨F, hF, -, iooCarrier⟩ := s.2
   obtain ⟨G, hG, -, hDLeG⟩ := t.2
-  obtain ⟨finsuppStrictBound, hw0⟩ : ∃ w : D, F w ≠ 0 := by
+  obtain ⟨argumentInProof_399, hw0⟩ : ∃ w : D, F w ≠ 0 := by
     by_contra h
     push Not at h
     exact hs (Subtype.ext (funext fun w => by simp [iooCarrier, h]))
-  have mvPolynomialEval_42 : G =ᶠ[𝓝 (finsuppStrictBound : E)] 0 := by
-    filter_upwards [(hF finsuppStrictBound finsuppStrictBound.2).continuousAt.eventually_ne hw0, hD.mem_nhds finsuppStrictBound.2] with w h1 h2
+  have mvPolynomialEval_42 : G =ᶠ[𝓝 (argumentInProof_399 : E)] 0 := by
+    filter_upwards [(hF argumentInProof_399 argumentInProof_399.2).continuousAt.eventually_ne hw0, hD.mem_nhds argumentInProof_399.2] with w h1 h2
     have hprodImpl := congrFun (congrArg Subtype.val hst) ⟨w, h2⟩
     simp only [Subalgebra.coe_mul, Pi.mul_apply, iooCarrier, hDLeG, ZeroMemClass.coe_zero, Pi.zero_apply,
       mul_eq_zero] at hprodImpl
     exact hprodImpl.resolve_left h1
-  have hG0Impl := hG.eqOn_zero_of_preconnected_of_eventuallyEq_zero hc finsuppStrictBound.2 mvPolynomialEval_42
+  have hG0Impl := hG.eqOn_zero_of_preconnected_of_eventuallyEq_zero hc argumentInProof_399.2 mvPolynomialEval_42
   exact ht (Subtype.ext (funext fun w => by simpa [hDLeG] using hG0Impl w.2))
 
 theorem coordsSubalgebra : InlInrElimCondition := by
-  intro h0 E _ _ d κ D a ξ φ R hD hc ha hξ ⟨finsuppStrictBound, hw0, hR⟩ oneLeExpExp
+  intro h0 E _ _ d κ D a ξ φ R hD hc ha hξ ⟨argumentInProof_399, hw0, hR⟩ oneLeExpExp
   classical
   have hdom := noZeroDivisorsSubalgebra a h0 hD hc
   let coords : d → subalgebraInProof_190 D a h0 := fun i =>
@@ -90,11 +90,11 @@ theorem coordsSubalgebra : InlInrElimCondition := by
   set f := R.map (MvPolynomial.aeval rangeEqTop).toRingHom with hf
   have hPreEqConstantCoeff : ∀ w, f.map (point w) = R.map (MvPolynomial.eval (ξ w)) := fun w => by
     rw [hf, Polynomial.map_map, submoduleSpanInProof_54]
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h
     apply hR
-    rw [← hPreEqConstantCoeff ⟨finsuppStrictBound, hw0⟩, h, Polynomial.map_zero]
-  obtain ⟨g, hg0, q, hq⟩ := Polynomial.exists_dvd_map_of_isAlgebraic (R := MvPolynomial d ℂ) rEqZero
+    rw [← hPreEqConstantCoeff ⟨argumentInProof_399, hw0⟩, h, Polynomial.map_zero]
+  obtain ⟨g, hg0, q, hq⟩ := Polynomial.exists_dvd_map_of_isAlgebraic (R := MvPolynomial d ℂ) argumentInProof_438
   refine ⟨g, hg0, fun w hw => ?_⟩
   have hmapImpl := congrArg (fun p => (p.map (point ⟨w, hw⟩)).eval (φ w)) hq
   simp only [Polynomial.map_map, hcoords, Polynomial.map_mul, Polynomial.eval_mul, hPreEqConstantCoeff] at hmapImpl

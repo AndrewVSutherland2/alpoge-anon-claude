@@ -44,7 +44,7 @@ theorem genEqAeval (x : submonoidEnd_2 Λ M) (h : ringHomEqSupport x ≠ ∞) {�
   exact ⟨g, hg, 𝔠, (BiSupAddNonemptyIoiTheory.genIff hc).2 hd, hq⟩
 theorem addBound_63 (x y : submonoidEnd_2 Λ M) : ringHomEqSupport (x ⊔ y) + ringHomEqSupport (x ⊓ y) ≤ ringHomEqSupport x + ringHomEqSupport y :=
   BiSupAddNonemptyIoiTheory.addBound_63 ..
-theorem drop (x y : submonoidEnd_2 (Frobenius.ackMembership K) M) (T : Finset (OnePoint K)) :
+theorem drop (x y : submonoidEnd_2 (Frobenius.identity K) M) (T : Finset (OnePoint K)) :
     ringHomEqSupport (x ⊔ y) + ringHomEqSupport (x ⊓ y) + ∑ s ∈ T, ENNReal.ofReal (val (x.1 s ⊓ y.1 s) - val (x ⊓ y)) ≤
       ringHomEqSupport x + ringHomEqSupport y :=
   BiSupAddNonemptyIoiTheory.drop ..
@@ -62,7 +62,7 @@ theorem subBound_11 (s : OnePoint K) {x y : submonoidEnd_2 Λ M} (h : y ≤ x) {
   (genCondition_6 s z).monotoneGtAdd (genCondition_6 s z') h hz
 theorem matrixIdentity_154 (s : OnePoint K) {z : M.F} {a : ℝ} (h₀ : z.step a = ⊤)
     (h₁ : ∀ b > a + 1, z.step b = ⊥)
-    (x : submonoidEnd_2 (Frobenius.ackMembership K) M) : isIntegralToSubring s z x = conePairing (L2Filtration.ofLatticeElement (x.1 s)) z :=
+    (x : submonoidEnd_2 (Frobenius.identity K) M) : isIntegralToSubring s z x = conePairing (L2Filtration.ofLatticeElement (x.1 s)) z :=
   (genCondition_6 s z).matrixIdentity_59 h₀ h₁ x
 end submonoidEnd_2
 end BinaryForms

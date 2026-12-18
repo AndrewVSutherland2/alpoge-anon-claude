@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqIdeal
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqTsumAbsNormCpowNeg
 public import Mathlib.NumberTheory.EulerProduct.ExpLog
 public import Mathlib.NumberTheory.PrimeCounting
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
@@ -191,6 +191,6 @@ theorem expEqDedekindZeta_2 {w : ℂ} (hw : 1 < w.re) :
       -Complex.log (1 - (absNorm P.1 : ℂ) ^ (-w))) = dedekindZeta K w := by
   rw [← primesEqIdeal_2 K w,
     EulerProduct.exp_tsum_primes_log_eq_tsum (summableInProof_9 K hw), sumEqIdeal K w,
-    dedekindZetaEqIdeal K hw]
+    dedekindZeta_eq_tsum_absNorm_cpow_neg K hw]
 
 end ZeroFreeHalfPlane

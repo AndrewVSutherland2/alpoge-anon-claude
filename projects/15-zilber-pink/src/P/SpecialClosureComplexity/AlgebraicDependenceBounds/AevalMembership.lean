@@ -8,7 +8,7 @@ open MvPolynomial W W.LtPowSelfAddOneLeExpTheory A K
 def subringIdentity {e : ℕ} (s : Fin (e + 1) → ℂ) (a G : ℂ) (m : ℕ) (o : Option (Option (Fin e))) : ℂ :=
   o.elim (G / s 0 ^ m) (·.elim (a / s 0) fun j => s j.succ / s 0)
 
-theorem evalNeZero_8 {α : Type} {Y : Set α} {e : ℕ} {s : α → Fin (e + 1) → ℂ} (h : AlgebraicIndependentIntermediate Y s) (F : MvPolynomial (Fin e) ℂ)
+theorem eq_zero_of_forall_eval_div_eq_zero {α : Type} {Y : Set α} {e : ℕ} {s : α → Fin (e + 1) → ℂ} (h : AlgebraicIndependentIntermediate Y s) (F : MvPolynomial (Fin e) ℂ)
     (k : ∀ x ∈ Y, s x 0 ≠ 0 → eval (fun j => s x j.succ / s x 0) F = 0) : F = 0 := by
   obtain ⟨N, R, a, b⟩ : ∃ N, ∃ R : MvPolynomial (Fin (e + 1)) ℂ, R.IsHomogeneous N ∧ ∀ x : Fin (e + 1) → ℂ, x 0 ≠ 0 →
       eval x R = x 0 ^ N * eval (fun j => x j.succ / x 0) F := by

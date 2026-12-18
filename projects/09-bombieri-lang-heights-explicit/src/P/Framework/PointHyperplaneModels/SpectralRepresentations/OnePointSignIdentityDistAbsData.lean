@@ -34,7 +34,7 @@ theorem matrixBound_157 (hw : submoduleInProof_80 N y m w) {v} (hvImpl : v ∈ N
     (η : MonotoneCharZeroCondition p M) : θ * conePairing w η ≤ submonoidEnd.isIntegralToSubring v (θ • y v) η := by
   have hIcoMembership : (θ : ℝ) ≤ 1 := hθ
   have hd : dist (y v) (θ • y v) = (1 - θ) * m := by
-    have := dist_smul_smul_eq_abs_sub 1 θ (y v)
+    have := dist_smul_smul_eq_abs_sub_mul 1 θ (y v)
     rwa [one_smul, NNReal.coe_one, abs_of_nonneg (by linarith), ← radius, hn] at this
   have h₁ := mul_le_mul_of_nonneg_left (hd ▸ distBound_218 hw hvImpl (θ • y v)) θ.coe_nonneg
   have h₂ := matrixLeSub_5 (s := v) (z := 0) (z' := θ • y v) (ξ := θ • w) (by
@@ -141,7 +141,7 @@ variable {f t : ℝ} {β : ℝ≥0} (h : OnePointSignIdentityDistAbsData N (fun 
 include hy in
 omit [Infinite K] in
 private theorem distEqMul_8 {v} (hvImpl : v ∈ N) : dist (y v) (β • y v) = |1 - (β : ℝ)| * m := by
-  have := dist_smul_smul_eq_abs_sub 1 β (y v)
+  have := dist_smul_smul_eq_abs_sub_mul 1 β (y v)
   rwa [one_smul, NNReal.coe_one, ← radius, hy v hvImpl] at this
 include h hy hx ht
 private theorem OnePointSignIdentityDistAbsData.powIdentity_241 {v} (hvImpl : v ∈ N) : d ^ 2 = β ^ 2 * m ^ 2 + f - 2 * β * t := by

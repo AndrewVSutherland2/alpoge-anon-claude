@@ -185,7 +185,7 @@ theorem intermediateFieldFiniteDimensional [CharZero K] [Finite σ] (top : Subfi
 theorem pre [CharZero K] [CharZero L] [Finite σ] [Algebra K L] [FiniteDimensional K L] (ind : AlgebraicIndependent ℚ u)
     (top : Subfield.closure (Set.range u) = ⊤) (O : ValuationSubring L) (q : ∀ c : ℚ, (c : L) ∈ O) (smImpl : O.valuation (algebraMap K L (u i)) < 1)
     (ga : ∀ P : MvPolynomial {j // j ≠ i} ℚ, P ≠ 0 → O.valuation (aeval (fun j => algebraMap K L (u j.1)) P) = 1) {G M : Submodule ℚ L}
-    {H : ℕ → Submodule ℚ L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) (isHomogeneousIdentity : M.FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (finsuppStrictBound : w ≠ 0)
+    {H : ℕ → Submodule ℚ L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) (isHomogeneousIdentity : M.FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (argumentInProof_399 : w ≠ 0)
     (hy : (∀ g ∈ G, O.valuation g < O.valuation w) ∨ ((∀ g ∈ G, O.valuation g ≤ O.valuation w) ∧ ∀ r ∈ I, ∀ η ∈ H r,
       O.valuation (η * J * algebraMap K L (u i)) ^ s < O.valuation w ^ r)) (idealIdentity : g ∈ M)
     (supportLeLog : O.valuation w ≤ O.valuation (g * J * algebraMap K L (u i)) ^ s) : ∃ (A : ValuationSubring K) (h : L) (n : ℕ) (m : Finset L) (κ : K)
@@ -198,7 +198,7 @@ theorem pre [CharZero K] [CharZero L] [Finite σ] [Algebra K L] [FiniteDimension
       (algebraMap K L).toRatAlgHom P)).trans (ga P n)
     exact (((O.comap (algebraMap K L)).valuation_le_one_iff _).2 ((O.valuation_le_one_iff _).1 e.le)).eq_of_not_lt fun z =>
       e.not_lt ((comapIffValuation_8 ..).1 z)
-  obtain ⟨h, n, N, ⟨m, rfl⟩, oneLtValuation, n1, n2Impl⟩ := sMemEval O q un I fg baseSuppIdentity s0 finsuppStrictBound hy supportLeLog
+  obtain ⟨h, n, N, ⟨m, rfl⟩, oneLtValuation, n1, n2Impl⟩ := sMemEval O q un I fg baseSuppIdentity s0 argumentInProof_399 hy supportLeLog
   obtain ⟨Λ, hΛ⟩ : ∃ Λ : L →ₗ[ℚ] K, ∀ x, Λ x = Algebra.trace K L (h * J * x) :=
     ⟨((Algebra.trace K L).toAddMonoidHom.comp (AddMonoidHom.mulLeft _)).toRatLinearMap, fun _ => rfl⟩
   obtain ⟨_, ⟨g₁, m₁, rfl⟩, valuationBound⟩ := valuationBound_51 (O.comap (algebraMap K L)) (fun c : ℚ => show algebraMap K L (c : K) ∈ O from

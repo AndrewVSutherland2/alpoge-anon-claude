@@ -7,7 +7,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquiv
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -101,4 +101,4 @@ theorem algebraMapLog {N : ℕ} (hN : 1 ≤ N) (Ps : Finset (valuationSubringInP
     linarith
 
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

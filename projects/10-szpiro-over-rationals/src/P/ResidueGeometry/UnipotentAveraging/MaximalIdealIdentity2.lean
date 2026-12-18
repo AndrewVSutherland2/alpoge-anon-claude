@@ -26,14 +26,14 @@ theorem aevalIdentity_8 {j : ℕ} (hj : j < n) (a' : ℕ) :
   obtain ⟨l, y, hy, shadow⟩ := h 𝒮
   obtain ⟨yo, shadow⟩ := existsEpsilonMono shadow
   have hl := hs.lamStrictBound
-  obtain ⟨l', ne⟩ := mDistinct (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) (coordIndex (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) l)
+  obtain ⟨l', ne⟩ := mDistinct (s.powAddTwo n C₀ (ex n (j + 1) + 1)) (coordIndex (s.powAddTwo n C₀ (ex n j + 1)) l)
   obtain ⟨B, rfl, -⟩ := jStrictBound (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) ne
   have hXY := B.valuationIdentity_2 (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _)
   obtain ⟨hX, hY, ind⟩ := indepIff.1 hXY
   have hW : IsUniformLocal (mvPolynomialPolynomial_2 B.X (lieLeNorm B.Y)) :=
     indepEquiv hX (ind.mono (fun _ _ e => e) fun _ _ e => congrArg (fun x => (x.val : ℤ)) e)
   obtain ⟨w, hw, hSmall_7⟩ := rangeInProof_117 𝒮 B.Y _ y (fun p => yo p B.X) hY.1 hW (small _ (sumLeCard n j)) hy
-  have isRelPrimeBind := hcop 𝒮 w _ _ (fun p => projFixedByStabilizer B.Y (s.matrixZMod r • yo p B.X ⊞₂ s.lamIdentity • entropyFiltration (𝒮 p).W (mvPolynomialPolynomial_2 B.X (lieLeNorm B.Y)))) hw le_rfl
+  have isRelPrimeBind := hcop 𝒮 w _ _ (fun p => projFixedByStabilizer B.Y (s.tPowNNReal r • yo p B.X ⊞₂ s.lamIdentity • entropyFiltration (𝒮 p).W (mvPolynomialPolynomial_2 B.X (lieLeNorm B.Y)))) hw le_rfl
     (by linarith [hs.powBoundInProof_72])
   refine ⟨B.naturalInProof_2, w, hw, ((shadow.depGt hSmall_7).depGt isRelPrimeBind).mono ?_ ?_⟩
   · linarith [hs.addBound_26 a', hs.powLePowOfLeOneInvPosLe (show a' + 1 ≤ a₁ + a' + 2 + r by omega), hs.valuePos_4 (a' + 1),
@@ -68,7 +68,7 @@ theorem castAddEqV {j : ℕ} (hj : j < n) (a' : ℕ) :
   obtain ⟨yh, shadow⟩ := existsEpsilonMono shadow
   have hl := hs.lamStrictBound
   have hq := s.leAddLeftLamIdentityLe n C₀ (ex n (j + 1) + 1)
-  obtain ⟨l', ne⟩ := mDistinct (s.logHeightLeFinrank_2 n C₀ 1) (coordIndex (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) l)
+  obtain ⟨l', ne⟩ := mDistinct (s.powAddTwo n C₀ 1) (coordIndex (s.powAddTwo n C₀ (ex n (j + 1) + 1)) l)
   obtain ⟨B, rfl, -⟩ := jStrictBound hq (s.leAddLeftLamIdentityLe n C₀ _) ne
   obtain ⟨G, hG, lift⟩ := h' 𝒮 (lieLeNorm B.Y) (mulEqCard 1 B.naturalInProof_2 le_rfl)
     fun ω => (qBound _ ω).trans (by exact_mod_cast prodLeDegree base (oneBound_19 n j))
@@ -76,8 +76,8 @@ theorem castAddEqV {j : ℕ} (hj : j < n) (a' : ℕ) :
   rw [hs.lamIdentity, ← pow_succ'] at hPowLeG_3
   have range : 4 * (s.lam * (s.t + 1)) ≤ s.lam ^ 4 := by
     have : s.lam * (s.t + 1) ≤ s.lam * s.t ^ 2 := by gcongr; linarith [hs.mulLePow_10, hs.t]
-    linarith [hs.lamBound_10, hs.derivIdealSheafIterate_pow_le (show 2 ≤ 4 by omega), hs.oneLeLam 2]
-  have hc := hs.derivIdealSheafIterate_pow_le (show c ≤ c + 1 by omega)
+    linarith [hs.lamBound_10, hs.lam_pow_le_lam_pow (show 2 ≤ 4 by omega), hs.oneLeLam 2]
+  have hc := hs.lam_pow_le_lam_pow (show c ≤ c + 1 by omega)
   obtain ⟨z, hz, -, hRedEqVerts⟩ := prodMulDistribHprod y _ _ _ _ _ hy hPowLeG_3 le_rfl (by linarith [hs.oneLeLam 4])
     (by linarith [hs.powBoundInProof_52]) (by linarith [hs.powBoundInProof_52])
   have height : s.lam ^ c + s.lam ^ (c + 1) + s.lam ^ C₁ ≤ s.lam ^ (c + C₁ + 2) := by
@@ -86,9 +86,9 @@ theorem castAddEqV {j : ℕ} (hj : j < n) (a' : ℕ) :
   have hValueNonposSubmoduleMatrix : ∀ p, ∃ valueNonpos : (𝒮 p).W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) valueNonpos ∧ (SubmoduleSubmoduleConditionCondition (𝒮 p).T j δ (yh p) →
       (∀ E₁ E₂, FilterPrimesPrimesCondition s E₁ (lieLeNorm B.X) → FilterPrimesPrimesCondition s E₂ (lieLeNorm B.Y) →
         dist valueNonpos (yh p E₁ ⊞₂ s.lamIdentity • (𝒮 p).T.G j E₂) ≤ 4 * δ + 1) ∧
-      (δ ≤ s.erImpl a₁ * s.lam → radius (polynomialIff (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B valueNonpos)) ≤ s.erImpl a₁ * s.lam →
-        radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B valueNonpos))) ≤ s.erImpl a₁ * s.lam → ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.submoduleZMod_5) →
-        dist (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B valueNonpos)) ((𝒮 p).T.q j E) ≤ s.erImpl (a' + 1) * s.lam)) := fun p => by
+      (δ ≤ s.erImpl a₁ * s.lam → radius (polynomialIff (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B valueNonpos)) ≤ s.erImpl a₁ * s.lam →
+        radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B valueNonpos))) ≤ s.erImpl a₁ * s.lam → ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.submoduleZMod_5) →
+        dist (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B valueNonpos)) ((𝒮 p).T.q j E) ≤ s.erImpl (a' + 1) * s.lam)) := fun p => by
     by_cases mid : SubmoduleSubmoduleConditionCondition (𝒮 p).T j δ (yh p)
     · exact (hloc p (𝒮 p).W (𝒮 p).T j hj B δ _ mid).imp fun _ h => ⟨h.1, fun _ => h.2⟩
     · exact ⟨0, submoduleMatrix_12 _, fun h => absurd h mid⟩
@@ -132,7 +132,7 @@ theorem maximalIdealIdentity_2 {j : ℕ} (hj : j < n) (a' : ℕ) :
   have hl := hs.lamStrictBound
   have hq := s.leAddLeftLamIdentityLe n C₀ (ex n (j + 1) + 1)
   obtain ⟨I, hI⟩ := mulEqCard.1
-  obtain ⟨g, l', indepFunGt, move⟩ := locEqCoord (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) l I
+  obtain ⟨g, l', indepFunGt, move⟩ := locEqCoord (s.powAddTwo n C₀ (ex n (j + 1) + 1)) l I
   have lift' := lift.g (fun p => ((𝒮 p).T.hLtInProof_2 j hj).eqv) (locInProof_13 (coordInProof_3 hq l).1) g
   rw [show moveVar g (lieLeNorm (coordVar _ l)) = lieLeNorm (coordVar _ l') from congrArg lieLeNorm move] at lift'
   have hX := coordInProof_3 hq l'

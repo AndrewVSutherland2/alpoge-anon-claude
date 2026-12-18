@@ -16,7 +16,7 @@ import P.PointedCurveHeights.DiscFormComparison.HdiscHspan
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation
 
-theorem filterInProof_2 : BirationalData where
+theorem filterInProof_2 : PolarFormBoundSteps where
   convergentInProof_3 := hahnSeriesCoeff
   clear := avoidsCenters
   convergentInProof_2 := hdiscHclear
@@ -27,7 +27,7 @@ theorem filterInProof_2 : BirationalData where
   convergentInProof_7 := hdiscHspan
 
 theorem factorialConditionMonicCondition : ArithmeticGeneratorsCondition_9 ∧ ArithmeticGeneratorsCondition_4 :=
-  filterInProof_2.top GenusImpl.NormalForms.framePre (DiscFormComparison.cellsHCring GenusImpl.NormalForms.framePre) DiscFormComparison.localSubringOfPrime DiscFormComparison.subalgebraHopen
+  filterInProof_2.top PointedCurveNormalForms.NormalForms.framePre (DiscFormComparison.cellsHCring PointedCurveNormalForms.NormalForms.framePre) DiscFormComparison.localSubringOfPrime DiscFormComparison.subalgebraHopen
     DiscFormComparison.memBallZeroIffHs DiscFormComparison.arithmeticInProof_97 DiscFormComparison.projectiveVarietiesMap
 
 end Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation

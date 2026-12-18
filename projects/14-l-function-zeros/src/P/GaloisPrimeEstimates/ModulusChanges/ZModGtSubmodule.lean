@@ -9,7 +9,7 @@ public import P.GaloisPrimeEstimates.ModulusChanges.GaloisHuniq
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -66,4 +66,4 @@ theorem zModGtSubmodule {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid) (n
     funext i
     simp only [congrFun hF' i.1]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory

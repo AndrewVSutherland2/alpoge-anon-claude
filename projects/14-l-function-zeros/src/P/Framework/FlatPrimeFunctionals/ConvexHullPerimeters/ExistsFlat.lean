@@ -283,7 +283,7 @@ theorem existsFlat_3 (F : Flat) (h : F.IsPositivelyHomogeneous) : ∃ G : Flat, 
     rw [distIdentity_35, dist_eq_norm, normEqPow]; congr 1; simp; ring
   have hs : ∀ (t : ℝ) (p : EuclideanPlane), r (t • p) = t • r p := fun t p => by
     ext i; fin_cases i <;> simp [r]
-  refine ⟨⟨F.toTensorValuation.comapSubmodule r, fun p q => by rw [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, hr]⟩, fun x t ht => ?_,
+  refine ⟨⟨F.toTensorValuation.comap r, fun p q => by rw [TensorValuation.comapIdentity_4, F.d_eq_dist, hr]⟩, fun x t ht => ?_,
     fun x => rfl⟩
   change F.val _ = t * F.val _
   simp only [Function.comp_def, hs]

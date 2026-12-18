@@ -27,7 +27,7 @@ def CharZeroIsAlgClosedCondition_5 : Prop := elimInr fun {K} _ A _ => ∀ e g (�
 def AlgebraicMatrixCondition_3 : Prop := ∀ (F α : Type) [Field F] [Fintype α] [DecidableEq α] (i : F →+* Algebraic) (G : differentiableAtDeriv F) (t : matrixInProof_55 α (MvPolynomialAevalCondition i G))
   U, InjectiveRangeCondition_2 t → Dual t t U → HasEndRing G ℤ → ∀ a ∈ U, ∃ k : ℤ, a = k • 1
 def ElimInrFrameCondition_10 : Prop := elimInr fun A _ => ∀ g (Φ : frameInProof A g) M X, g = 1 → 0 < M → M ≤ X → MatrixZModCondition Φ.L M → CardZModCondition Φ.L X → MultiplicativeZModCondition X A
-def ContainsSpecialLinearCondition_20 : Prop := ∀ R X m, SiegelOptimalBounds.ContainsSpecialLinearImpl R → (∀ n ≤ R, (X + 1) ^ (n ^ 2 + 1) ≤ finrankEqSubmodule 1 R X) ∧ X * X ^ 4 ≤ finrankEqSubmodule 1 R X ∧
+def ContainsSpecialLinearCondition_20 : Prop := ∀ R X m, SiegelOptimalBounds.IsLarge R → (∀ n ≤ R, (X + 1) ^ (n ^ 2 + 1) ≤ finrankEqSubmodule 1 R X) ∧ X * X ^ 4 ≤ finrankEqSubmodule 1 R X ∧
   SiegelOptimalBounds.E 1 R * X * X ≤ finrankEqSubmodule 2 R X ∧ SiegelOptimalBounds.E 1 R * X ≤ finrankEqSubmodule 2 R X ∧
     finrankEqSubmodule 60 R ((SiegelOptimalBounds.E 1 R * X * (X * m)) ^ 2) ≤ (SiegelOptimalBounds.E 1 R * X * X * m + 2) ^ SiegelOptimalBounds.E 61 R
 

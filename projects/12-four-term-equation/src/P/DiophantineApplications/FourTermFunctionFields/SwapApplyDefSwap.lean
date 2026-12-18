@@ -4,12 +4,12 @@ noncomputable section
 
 namespace Arithmetic.FourTermFunctionFields
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 open Equiv
 
 namespace arithmeticInProof_248
 
-def logHeightLeFinrank_2 (γ : Γ) : ℝ := if γ = 0 then 0 else Real.exp (logLeNatAbs γ)
+def logHeightLeFinrank_2 (γ : Γ) : ℝ := if γ = 0 then 0 else Real.exp (logSize γ)
 
 def normLeBoundedContinuousFunction {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F) (δ : F → F)
     (U g : F) : F :=
@@ -22,14 +22,14 @@ def MaxCondition_41 {F : Type} [Field F] (N : F → ℝ) (δ : F → F) : Prop :
 def wt {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 → F) : ℝ :=
   (logHeightLeFinrank_2 (w (b 0)) * logHeightLeFinrank_2 (w (b 1))) ^ (1 / 4 : ℝ) / logHeightLeFinrank_2 (maxCoordinateValuation w b) ^ (1 / 2 : ℝ)
 
-def zilberPinkHeightsIdentity (t θ : ℝ) : ℝ := max (max (t * θ ^ (1 / 7 : ℝ)) θ) t
+def boundFactor (t θ : ℝ) : ℝ := max (max (t * θ ^ (1 / 7 : ℝ)) θ) t
 
 def arithmeticInProof_306 {F : Type} [Field F] (N : F → ℝ) (b : Fin 4 → F) : F :=
   if N (b 0) < N (b 1) then 1 / 7 else 0
 
 def SubgroupEquivSubmoduleCondition {K F : Type} [Field K] [Field F] [Algebra K F] (N : F → ℝ) (D : Derivation K F F)
     (δ : F → F) (b : Fin 4 → F) (ω ω' t θ : ℝ) : ℝ :=
-  max (t * θ) (max (ω * N (pointSubmodule_2 D δ b (arithmeticInProof_306 N b))) (ω' * N (pointSubmodule_2 D δ (existsFrameFlat b) (arithmeticInProof_306 N (existsFrameFlat b)))))
+  max (t * θ) (max (ω * N (pointSubmodule_2 D δ b (arithmeticInProof_306 N b))) (ω' * N (pointSubmodule_2 D δ (swapCoordinatePairs b) (arithmeticInProof_306 N (swapCoordinatePairs b)))))
 
 def PairFilterLogUpdateCommData {K F : Type} [Field K] [Field F] [Algebra K F] (N : F → ℝ) (D : Derivation K F F)
     (δ : F → F) (b : Fin 4 → F) (ω ω' t θ κ : ℝ) : Prop :=
@@ -48,12 +48,12 @@ theorem multiplicativeIdentity_9 {γ : Γ} (h : γ ≠ 0) :
   rfl
 
 theorem multiplicativeEqR_4 (r : ℝ) (n : ℤ) :
-    logLeNatAbs ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = r := by
-  simp [logLeNatAbs]
+    logSize ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = r := by
+  simp [logSize]
 
 theorem primrecSuccIdentity_170 (r : ℝ) (n : ℤ) :
-    primrecSucc ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -n := by
-  simp [primrecSucc]
+    ValuationComplexes.ord ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -n := by
+  simp [ValuationComplexes.ord]
 
 theorem multiplicativeIdentity_31 (r r' : ℝ) (n n' : ℤ) :
     ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) *
@@ -62,7 +62,7 @@ theorem multiplicativeIdentity_31 (r r' : ℝ) (n n' : ℤ) :
   rw [← WithZero.coe_mul, ← ofAdd_add]
   rfl
 
-theorem mulEqAdd_169 {γ η : Γ} (hγ : γ ≠ 0) (hη : η ≠ 0) : logLeNatAbs (γ * η) = logLeNatAbs γ + logLeNatAbs η := by
+theorem mulEqAdd_169 {γ η : Γ} (hγ : γ ≠ 0) (hη : η ≠ 0) : logSize (γ * η) = logSize γ + logSize η := by
   obtain ⟨r, n, rfl⟩ := multiplicativeIdentity_9 hγ
   obtain ⟨r', n', rfl⟩ := multiplicativeIdentity_9 hη
   rw [multiplicativeIdentity_31, multiplicativeEqR_4, multiplicativeEqR_4, multiplicativeEqR_4]
@@ -107,7 +107,7 @@ theorem iffUnfoldAbsurd (a : Γ) : logHeightLeFinrank_2 a = 0 ↔ a = 0 := by
   · exact ⟨fun _ => h, fun _ => rfl⟩
   · exact ⟨fun e => absurd e (Real.exp_ne_zero _), fun e => absurd e h⟩
 
-theorem withZeroCoeLeCoeLe {γ η : Γ} (hγ : γ ≠ 0) (hη : η ≠ 0) (h : γ ≤ η) : logLeNatAbs γ ≤ logLeNatAbs η := by
+theorem withZeroCoeLeCoeLe {γ η : Γ} (hγ : γ ≠ 0) (hη : η ≠ 0) (h : γ ≤ η) : logSize γ ≤ logSize η := by
   obtain ⟨r, n, rfl⟩ := multiplicativeIdentity_9 hγ
   obtain ⟨r', n', rfl⟩ := multiplicativeIdentity_9 hη
   rw [multiplicativeEqR_4, multiplicativeEqR_4]
@@ -134,11 +134,11 @@ theorem maxIdentity_83 (a b : Γ) : logHeightLeFinrank_2 (max a b) = max (logHei
   · rw [max_eq_right h, max_eq_right (eqOrNeValueNonnegLe h)]
   · rw [max_eq_left h, max_eq_left (eqOrNeValueNonnegLe h)]
 
-theorem iffIfNegExpEqExp {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : logLeNatAbs a = logLeNatAbs b ↔ logHeightLeFinrank_2 a = logHeightLeFinrank_2 b := by
+theorem iffIfNegExpEqExp {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : logSize a = logSize b ↔ logHeightLeFinrank_2 a = logHeightLeFinrank_2 b := by
   rw [logHeightLeFinrank_2, logHeightLeFinrank_2, if_neg ha, if_neg hb]
   exact Real.exp_eq_exp.symm
 
-theorem aLeB_40 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (ho : primrecSucc a = primrecSucc b)
+theorem aLeB_40 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (ho : ValuationComplexes.ord a = ValuationComplexes.ord b)
     (hs : logHeightLeFinrank_2 a ≤ logHeightLeFinrank_2 b) : a ≤ b := by
   rw [logHeightLeFinrank_2, logHeightLeFinrank_2, if_neg ha, if_neg hb, Real.exp_le_exp] at hs
   obtain ⟨r, n, rfl⟩ := multiplicativeIdentity_9 ha
@@ -150,7 +150,7 @@ theorem aLeB_40 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (ho : primrecSucc a = p
   · exact Or.inl h
   · exact Or.inr ⟨h, by omega⟩
 
-theorem aNePrimrecSucc (r : ℝ) (hr : 0 < r) : ∃ a : Γ, a ≠ 0 ∧ primrecSucc a = 0 ∧ logHeightLeFinrank_2 a = r := by
+theorem aNePrimrecSucc (r : ℝ) (hr : 0 < r) : ∃ a : Γ, a ≠ 0 ∧ ValuationComplexes.ord a = 0 ∧ logHeightLeFinrank_2 a = r := by
   refine ⟨((Multiplicative.ofAdd (toLex (Real.log r, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ),
     WithZero.coe_ne_zero, ?_, ?_⟩
   · rw [primrecSuccIdentity_170, neg_zero]
@@ -178,7 +178,7 @@ theorem isNonarchimedeanIdentity_6 (F : Type) [Field F] (w : Valuation F Γ) :
     fun g h => addLeMax_23 w g h, fun g => rfl⟩
 
 theorem maxConditionGt (F : Type) [Field F] (w : Valuation F Γ) (δ : F → F)
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) : MaxCondition_41 (fun g => logHeightLeFinrank_2 (w g)) δ := by
+    (hA : IsApproximateDerivation 2 w δ) : MaxCondition_41 (fun g => logHeightLeFinrank_2 (w g)) δ := by
   refine ⟨fun g h => ?_, fun g h => ?_, ?_⟩
   · have := eqOrNeValueNonnegLe (hA.add g h)
     simp only [Nat.cast_ofNat] at this
@@ -199,7 +199,7 @@ theorem existsMemEqSupUnivLe (F : Type) [Field F] (w : Valuation F Γ) (b : Fin 
   · exact Finset.le_sup (f := fun i => w (b i)) (Finset.mem_univ j)
 
 theorem eqOrNeIfNegEq (K F : Type) [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (S : DualNumberInProof 2 K F D) (d : S.Dir) (g : F) : logHeightLeFinrank_2 (S.w d g) = logHeightLeFinrank_2 (S.finsuppStrictBound g) := by
+    (S : DirectionalSystem 2 K F D) (d : S.Dir) (g : F) : logHeightLeFinrank_2 (S.w d g) = logHeightLeFinrank_2 (S.baseValuation g) := by
   rcases eq_or_ne g 0 with rfl | hg
   · simp
   rw [logHeightLeFinrank_2, logHeightLeFinrank_2, if_neg ((Valuation.ne_zero_iff _).2 hg), if_neg ((Valuation.ne_zero_iff _).2 hg),
@@ -210,17 +210,17 @@ theorem aNeZero_9 :
     (∀ (a : Γ) (n : ℕ), logHeightLeFinrank_2 (a ^ n) = logHeightLeFinrank_2 a ^ n) ∧ (∀ a : Γ, 0 ≤ logHeightLeFinrank_2 a) ∧
     (∀ a : Γ, logHeightLeFinrank_2 a = 0 ↔ a = 0) ∧ (∀ a b : Γ, a ≤ b → logHeightLeFinrank_2 a ≤ logHeightLeFinrank_2 b) ∧
     (∀ a b : Γ, logHeightLeFinrank_2 a < logHeightLeFinrank_2 b → a < b) ∧ (∀ a b : Γ, logHeightLeFinrank_2 (max a b) = max (logHeightLeFinrank_2 a) (logHeightLeFinrank_2 b)) ∧
-    (∀ a b : Γ, a ≠ 0 → b ≠ 0 → (logLeNatAbs a = logLeNatAbs b ↔ logHeightLeFinrank_2 a = logHeightLeFinrank_2 b)) ∧
-    (∀ a b : Γ, a ≠ 0 → b ≠ 0 → primrecSucc a = primrecSucc b → logHeightLeFinrank_2 a ≤ logHeightLeFinrank_2 b → a ≤ b) ∧
-    (∀ r : ℝ, 0 < r → ∃ a : Γ, a ≠ 0 ∧ primrecSucc a = 0 ∧ logHeightLeFinrank_2 a = r) ∧
+    (∀ a b : Γ, a ≠ 0 → b ≠ 0 → (logSize a = logSize b ↔ logHeightLeFinrank_2 a = logHeightLeFinrank_2 b)) ∧
+    (∀ a b : Γ, a ≠ 0 → b ≠ 0 → ValuationComplexes.ord a = ValuationComplexes.ord b → logHeightLeFinrank_2 a ≤ logHeightLeFinrank_2 b → a ≤ b) ∧
+    (∀ r : ℝ, 0 < r → ∃ a : Γ, a ≠ 0 ∧ ValuationComplexes.ord a = 0 ∧ logHeightLeFinrank_2 a = r) ∧
     (∀ (F : Type) [Field F] (w : Valuation F Γ),
       ∃ N : AbsoluteValue F ℝ, IsNonarchimedean N ∧ ∀ g, N g = logHeightLeFinrank_2 (w g)) ∧
     (∀ (F : Type) [Field F] (w : Valuation F Γ) (δ : F → F),
-      IsHomogeneousSubalgebraCondition 2 w δ → MaxCondition_41 (fun g => logHeightLeFinrank_2 (w g)) δ) ∧
+      IsApproximateDerivation 2 w δ → MaxCondition_41 (fun g => logHeightLeFinrank_2 (w g)) δ) ∧
     (∀ (F : Type) [Field F] (w : Valuation F Γ) (b : Fin 4 → F),
       (∃ i, maxCoordinateValuation w b = w (b i)) ∧ ∀ j, w (b j) ≤ maxCoordinateValuation w b) ∧
     (∀ (K F : Type) [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-      (S : DualNumberInProof 2 K F D) d g, logHeightLeFinrank_2 (S.w d g) = logHeightLeFinrank_2 (S.finsuppStrictBound g)) := by
+      (S : DirectionalSystem 2 K F D) d g, logHeightLeFinrank_2 (S.w d g) = logHeightLeFinrank_2 (S.baseValuation g)) := by
   exact ⟨mulIdentity_1487, eqOrNeMulIdentityEq, powIdentity_965, valueNonneg_398,
     iffUnfoldAbsurd, fun _ _ h => eqOrNeValueNonnegLe h, fun _ _ h => aLtB_12 h,
     maxIdentity_83, fun _ _ ha hb => iffIfNegExpEqExp ha hb,
@@ -314,7 +314,7 @@ theorem maxSubringIdentity {K F : Type} [Field K] [Field F] [Algebra K F] (D : D
       (∀ i, b i ≠ 0) → lam D b ≠ 0 → N c ≤ 1 →
       N (pointSubmodule_2 D δ' b c - pointSubmodule_2 D δ b c) ≤ N 2 * max (N (tA D b)) (N (adjoinEqA D b c))) ∧
     (∀ b : Fin 4 → F, (∀ i, b i ≠ 0) → lam D b ≠ 0 →
-      N (normLeBoundedContinuousFunction D δ (b 1 / b 3) (subringIdentity D (b 2 / b 3) / lam D b) + pointSubmodule_2 D δ (existsFrameFlat b) 0) ≤
+      N (normLeBoundedContinuousFunction D δ (b 1 / b 3) (subringIdentity D (b 2 / b 3) / lam D b) + pointSubmodule_2 D δ (swapCoordinatePairs b) 0) ≤
         N 2 * max (N (subringIdentity D (b 2 / b 3) / lam D b))
           (N (D (subringIdentity D (b 2 / b 3) / lam D b) / lam D b))) := by
   obtain ⟨h0, h1, hneg⟩ := addIdentity_659 N δ hδ
@@ -386,13 +386,13 @@ theorem maxSubringIdentity {K F : Type} [Field K] [Field F] [Algebra K F] (D : D
           _ = _ := by rw [max_comm]
   · intro b hb hl
     have hx : b 1 / b 3 ≠ 0 := div_ne_zero (hb 1) (hb 3)
-    have hx' : existsFrameFlat b 1 / existsFrameFlat b 3 = (b 1 / b 3)⁻¹ := by simp [existsFrameFlat]
-    have ha' : existsFrameFlat b 0 / existsFrameFlat b 1 = b 2 / b 3 := by simp [existsFrameFlat]
-    have expInProof_154 : lam D (existsFrameFlat b) = -lam D b := by
+    have hx' : swapCoordinatePairs b 1 / swapCoordinatePairs b 3 = (b 1 / b 3)⁻¹ := by simp [swapCoordinatePairs]
+    have ha' : swapCoordinatePairs b 0 / swapCoordinatePairs b 1 = b 2 / b 3 := by simp [swapCoordinatePairs]
+    have expInProof_154 : lam D (swapCoordinatePairs b) = -lam D b := by
       unfold lam; rw [hx', subringIdentityIdentity_53 D _ hx]
-    have hEquivEqMul : tA D (existsFrameFlat b) = -(subringIdentity D (b 2 / b 3) / lam D b) := by
+    have hEquivEqMul : tA D (swapCoordinatePairs b) = -(subringIdentity D (b 2 / b 3) / lam D b) := by
       unfold tA; rw [ha', expInProof_154, div_neg]
-    have e : normLeBoundedContinuousFunction D δ (b 1 / b 3) (subringIdentity D (b 2 / b 3) / lam D b) + pointSubmodule_2 D δ (existsFrameFlat b) 0 =
+    have e : normLeBoundedContinuousFunction D δ (b 1 / b 3) (subringIdentity D (b 2 / b 3) / lam D b) + pointSubmodule_2 D δ (swapCoordinatePairs b) 0 =
         (δ (-(subringIdentity D (b 2 / b 3) / lam D b)) + δ (subringIdentity D (b 2 / b 3) / lam D b)) -
         ((b 1 / b 3) * δ (b 1 / b 3)⁻¹ + δ (b 1 / b 3) / (b 1 / b 3)) *
           (D (subringIdentity D (b 2 / b 3) / lam D b) / lam D b) := by
@@ -448,8 +448,8 @@ theorem lamEqPow_4 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivatio
 
 theorem equivIdentity_56 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (δ : F → F) (b : Fin 4 → F) (c : F) (hb : ∀ i, b i ≠ 0) (hl : lam D b ≠ 0) :
-    (∑ i, b i = 0 → tA D (existsFrameFlat b) = (b 0 * tA D b + (b 0 + b 1)) / b 2 ∧
-      adjoinEqA D (existsFrameFlat b) 1 = -(b 0 / b 2) * adjoinEqA D b 1) ∧
+    (∑ i, b i = 0 → tA D (swapCoordinatePairs b) = (b 0 * tA D b + (b 0 + b 1)) / b 2 ∧
+      adjoinEqA D (swapCoordinatePairs b) 1 = -(b 0 / b 2) * adjoinEqA D b 1) ∧
     (1 + tA D b ≠ 0 → tA D (b ∘ Equiv.swap (0 : Fin 4) 1) = -(tA D b / (1 + tA D b)) ∧
       adjoinEqA D (b ∘ Equiv.swap (0 : Fin 4) 1) c =
         -(adjoinEqA D b 1 / (1 + tA D b) ^ 3) + (c - 1) * (tA D b / (1 + tA D b)) ^ 2) ∧
@@ -466,12 +466,12 @@ theorem equivIdentity_56 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Der
   have h2 := hb 2
   have h3 := hb 3
   obtain ⟨analyticAtInProof, t0, d0⟩ := lamEqPow_4 D b hb
-  have ha : ∀ i, existsFrameFlat b i ≠ 0 := by
-    intro i; fin_cases i <;> simp [existsFrameFlat, hb]
-  obtain ⟨l1, t1, d1⟩ := lamEqPow_4 D (existsFrameFlat b) ha
-  have hSwapApplyDef_14 : existsFrameFlat b 0 = b 2 := rfl
-  have hSwapApplyDef_2 : existsFrameFlat b 1 = b 3 := rfl
-  have hSwapApplyDef_27 : existsFrameFlat b 3 = b 1 := rfl
+  have ha : ∀ i, swapCoordinatePairs b i ≠ 0 := by
+    intro i; fin_cases i <;> simp [swapCoordinatePairs, hb]
+  obtain ⟨l1, t1, d1⟩ := lamEqPow_4 D (swapCoordinatePairs b) ha
+  have hSwapApplyDef_14 : swapCoordinatePairs b 0 = b 2 := rfl
+  have hSwapApplyDef_2 : swapCoordinatePairs b 1 = b 3 := rfl
+  have hSwapApplyDef_27 : swapCoordinatePairs b 3 = b 1 := rfl
   rw [hSwapApplyDef_14, hSwapApplyDef_2, hSwapApplyDef_27] at t1 d1
   rw [hSwapApplyDef_2, hSwapApplyDef_27] at l1
   obtain ⟨q, hNatDegreeStrictBound⟩ : ∃ q, q = D (b 1) * b 3 - b 1 * D (b 3) := ⟨_, rfl⟩
@@ -541,7 +541,7 @@ theorem equivIdentity_56 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Der
     rw [padEtaleLam_2, padEtaleLam_3] at expLeNorm
     obtain ⟨s, hsdImpl⟩ : ∃ s, s = D (b 1) * b 2 - b 1 * D (b 2) := ⟨_, rfl⟩
     rw [← hsdImpl] at t3Impl d3 expLeNorm
-    have htBImpl : subringIdentity D (b 2 / b 3) / lam D b = -tA D (existsFrameFlat b) := by
+    have htBImpl : subringIdentity D (b 2 / b 3) / lam D b = -tA D (swapCoordinatePairs b) := by
       rw [t1, analyticAtInProof]
       unfold subringIdentity
       rw [powIdentity_891 D _ _ h3]
@@ -591,11 +591,11 @@ theorem pointSubmoduleLeMax_10 {K F : Type} [Field K] [Field F] [Algebra K F] (D
     (N : AbsoluteValue F ℝ) (hN : IsNonarchimedean N) (δ : F → F) (hδ : MaxCondition_41 N δ)
     (u : Fin 4 → F) (hs : ∑ i, u i = 0) (hu : ∀ i, u i ≠ 0) (hn : ∀ i, N (u i) = N (u 3))
     (hl : lam D u ≠ 0) :
-    N (u 1 / u 3 * pointSubmodule_2 D δ u 0 - pointSubmodule_2 D δ (existsFrameFlat u) 0 -
-        (1 + tA D u + tA D (existsFrameFlat u)) * normLeBoundedContinuousFunction D δ (u 1 / u 3) ((u 0 + u 1) / u 3) -
-        (u 0 + u 1) / u 3 * (pointSubmodule_2 D δ u 0 + pointSubmodule_2 D δ (existsFrameFlat u) 0)) ≤
-      N 2 * max (max (N (tA D u)) (N (tA D (existsFrameFlat u))))
-        (max (N ((u 0 + u 1) / u 3)) (N (D (tA D (existsFrameFlat u)) / lam D u))) := by
+    N (u 1 / u 3 * pointSubmodule_2 D δ u 0 - pointSubmodule_2 D δ (swapCoordinatePairs u) 0 -
+        (1 + tA D u + tA D (swapCoordinatePairs u)) * normLeBoundedContinuousFunction D δ (u 1 / u 3) ((u 0 + u 1) / u 3) -
+        (u 0 + u 1) / u 3 * (pointSubmodule_2 D δ u 0 + pointSubmodule_2 D δ (swapCoordinatePairs u) 0)) ≤
+      N 2 * max (max (N (tA D u)) (N (tA D (swapCoordinatePairs u))))
+        (max (N ((u 0 + u 1) / u 3)) (N (D (tA D (swapCoordinatePairs u)) / lam D u))) := by
   obtain ⟨⟨hValueNonneg, hδ1, -⟩, hmul, haddImpl, hAddGt, hinv, -, -⟩ := maxSubringIdentity D N hN δ hδ
   obtain ⟨hC, -, -, -⟩ := equivIdentity_56 D δ u 0 hu hl
   have hPowBound_4 : 0 < N (u 3) := N.pos (hu 3)
@@ -608,12 +608,12 @@ theorem pointSubmoduleLeMax_10 {K F : Type} [Field K] [Field F] [Algebra K F] (D
     (hN _ _).trans (max_le (by rw [map_one]) hs1)
   have hU0Impl : u 1 / u 3 ≠ 0 := div_ne_zero (hu 1) (hu 3)
   have hsum : u 0 + u 1 + u 2 + u 3 = 0 := by rw [← hs, Fin.sum_univ_four]
-  have hY' : pointSubmodule_2 D δ (existsFrameFlat u) 0 = normLeBoundedContinuousFunction D δ (u 1 / u 3)⁻¹ (tA D (existsFrameFlat u)) := by
-    have a1 : existsFrameFlat u 1 = u 3 := rfl
-    have a3 : existsFrameFlat u 3 = u 1 := rfl
+  have hY' : pointSubmodule_2 D δ (swapCoordinatePairs u) 0 = normLeBoundedContinuousFunction D δ (u 1 / u 3)⁻¹ (tA D (swapCoordinatePairs u)) := by
+    have a1 : swapCoordinatePairs u 1 = u 3 := rfl
+    have a3 : swapCoordinatePairs u 3 = u 1 := rfl
     simp only [pointSubmodule_2, normLeBoundedContinuousFunction, lam, a1, a3, inv_div, zero_mul, add_zero]
   have key := addIdentity_1180 (normLeBoundedContinuousFunction D δ (u 1 / u 3)) (u 1 / u 3) ((u 0 + u 1) / u 3) (u 0 / u 3)
-    (u 2 / u 3) (tA D u) (tA D (existsFrameFlat u)) (pointSubmodule_2 D δ u 0) (pointSubmodule_2 D δ (existsFrameFlat u) 0)
+    (u 2 / u 3) (tA D u) (tA D (swapCoordinatePairs u)) (pointSubmodule_2 D δ u 0) (pointSubmodule_2 D δ (swapCoordinatePairs u) 0)
     (by rw [add_div]; ring)
     (by field_simp [hu 3]; linear_combination hsum)
     (hAddGt _ hU0Impl hl)
@@ -621,18 +621,18 @@ theorem pointSubmoduleLeMax_10 {K F : Type} [Field K] [Field F] [Algebra K F] (D
     (by simp only [normLeBoundedContinuousFunction, hValueNonneg, map_zero, zero_div, mul_zero, sub_zero])
     (by rw [(hC hs).1]; field_simp [hu 2, hu 3])
   rw [key]
-  set M := max (max (N (tA D u)) (N (tA D (existsFrameFlat u))))
-    (max (N ((u 0 + u 1) / u 3)) (N (D (tA D (existsFrameFlat u)) / lam D u))) with hM
+  set M := max (max (N (tA D u)) (N (tA D (swapCoordinatePairs u))))
+    (max (N ((u 0 + u 1) / u 3)) (N (D (tA D (swapCoordinatePairs u)) / lam D u))) with hM
   have t0 : 0 ≤ N 2 := N.nonneg 2
   have hA : N (tA D u) ≤ M := le_max_left _ _ |>.trans (le_max_left _ _)
-  have hA' : N (tA D (existsFrameFlat u)) ≤ M := le_max_right _ _ |>.trans (le_max_left _ _)
+  have hA' : N (tA D (swapCoordinatePairs u)) ≤ M := le_max_right _ _ |>.trans (le_max_left _ _)
   have hS : N ((u 0 + u 1) / u 3) ≤ M := le_max_left _ _ |>.trans (le_max_right _ _)
-  have hDD : N (D (tA D (existsFrameFlat u)) / lam D u) ≤ M := le_max_right _ _ |>.trans (le_max_right _ _)
+  have hDD : N (D (tA D (swapCoordinatePairs u)) / lam D u) ≤ M := le_max_right _ _ |>.trans (le_max_right _ _)
   have hM0Impl : 0 ≤ M := (N.nonneg _).trans hA
   have T1 : N ((1 + (u 0 + u 1) / u 3) *
-      (normLeBoundedContinuousFunction D δ (u 1 / u 3) (tA D (existsFrameFlat u)) - pointSubmodule_2 D δ (existsFrameFlat u) 0)) ≤ N 2 * M := by
+      (normLeBoundedContinuousFunction D δ (u 1 / u 3) (tA D (swapCoordinatePairs u)) - pointSubmodule_2 D δ (swapCoordinatePairs u) 0)) ≤ N 2 * M := by
     rw [map_mul, hY', AbsoluteValue.map_sub]
-    have := hinv (u 1 / u 3) (tA D (existsFrameFlat u)) hU0Impl hl
+    have := hinv (u 1 / u 3) (tA D (swapCoordinatePairs u)) hU0Impl hl
     calc _ ≤ 1 * (N 2 * M) := by
           apply mul_le_mul h1s (this.trans (mul_le_mul_of_nonneg_left hDD t0))
             (N.nonneg _) zero_le_one
@@ -640,7 +640,7 @@ theorem pointSubmoduleLeMax_10 {K F : Type} [Field K] [Field F] [Algebra K F] (D
   have hm1 : N (normLeBoundedContinuousFunction D δ (u 1 / u 3) 1) ≤ N 2 := by
     simp only [normLeBoundedContinuousFunction, Derivation.map_one_eq_zero, mul_zero, zero_div, sub_zero]
     exact hδ1
-  have T2Impl : N (tA D (existsFrameFlat u) * (normLeBoundedContinuousFunction D δ (u 1 / u 3) 1 +
+  have T2Impl : N (tA D (swapCoordinatePairs u) * (normLeBoundedContinuousFunction D δ (u 1 / u 3) 1 +
       (normLeBoundedContinuousFunction D δ (u 1 / u 3) (u 2 / u 3 + (1 + (u 0 + u 1) / u 3)) -
         normLeBoundedContinuousFunction D δ (u 1 / u 3) (u 2 / u 3) -
         normLeBoundedContinuousFunction D δ (u 1 / u 3) (1 + (u 0 + u 1) / u 3)) +
@@ -653,9 +653,9 @@ theorem pointSubmoduleLeMax_10 {K F : Type} [Field K] [Field F] [Algebra K F] (D
     have e6 := (haddImpl (u 1 / u 3) 1 ((u 0 + u 1) / u 3)).trans
       (mul_le_of_le_one_right t0 (max_le (map_one N).le hs1))
     exact (addLeSub_5 N hN (addLeSub_5 N hN hm1 e5).1 e6).1
-  have SpanBoundArithmeticActionCondition : N (normLeBoundedContinuousFunction D δ (u 1 / u 3) (u 2 / u 3 * tA D (existsFrameFlat u)) -
-      u 2 / u 3 * normLeBoundedContinuousFunction D δ (u 1 / u 3) (tA D (existsFrameFlat u)) -
-      tA D (existsFrameFlat u) * normLeBoundedContinuousFunction D δ (u 1 / u 3) (u 2 / u 3)) ≤ N 2 * M := by
+  have SpanBoundArithmeticActionCondition : N (normLeBoundedContinuousFunction D δ (u 1 / u 3) (u 2 / u 3 * tA D (swapCoordinatePairs u)) -
+      u 2 / u 3 * normLeBoundedContinuousFunction D δ (u 1 / u 3) (tA D (swapCoordinatePairs u)) -
+      tA D (swapCoordinatePairs u) * normLeBoundedContinuousFunction D δ (u 1 / u 3) (u 2 / u 3)) ≤ N 2 * M := by
     refine (hmul _ _ _).trans (mul_le_mul_of_nonneg_left ?_ t0)
     rw [hq 2, one_mul]; exact hA'
   have ArithmeticActionSpanBoundCondition : N (tA D u * (normLeBoundedContinuousFunction D δ (u 1 / u 3) (u 0 / u 3 + u 1 / u 3) -
@@ -1055,7 +1055,7 @@ theorem pointSubmoduleLeMax_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D 
   have hyc := pointSubmoduleEqMul_2 D δ b c' hb hl h2
   have hε : N (δ (b 1 / b 2) / (b 1 / b 2) - δ (b 1 / b 3) / (b 1 / b 3) +
       δ (b 2 / b 3) / (b 2 / b 3)) ≤ N 2 := by
-    have hU2Impl : b 1 / b 2 ≠ 0 := div_ne_zero hB1 hB2
+    have argumentInProof_197 : b 1 / b 2 ≠ 0 := div_ne_zero hB1 hB2
     have hvImpl : b 2 / b 3 ≠ 0 := div_ne_zero hB2 frameInProof_3
     have hU : b 1 / b 3 ≠ 0 := div_ne_zero hB1 frameInProof_3
     have hm := hδ.2.1 (b 1 / b 2) (b 2 / b 3)
@@ -1111,21 +1111,21 @@ theorem pointSubmoduleLeMax_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D 
       · exact mul_le_mul hε hZT (N.nonneg _) (N.nonneg _)
 
 theorem xLeMul_11 (x t θ : ℝ) (ht : 0 ≤ t) (hθ : 0 ≤ θ)
-    (h : x ^ 7 ≤ max (t ^ 7 * (θ ^ 2) ^ 4) ((θ ^ 2) ^ 7)) : x ≤ zilberPinkHeightsIdentity t θ * θ := by
+    (h : x ^ 7 ≤ max (t ^ 7 * (θ ^ 2) ^ 4) ((θ ^ 2) ^ 7)) : x ≤ boundFactor t θ * θ := by
   have hr : (θ ^ (1 / 7 : ℝ)) ^ 7 = θ := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hθ]; norm_num
   have hr0 : 0 ≤ θ ^ (1 / 7 : ℝ) := Real.rpow_nonneg hθ _
-  have hk1Impl : t * θ ^ (1 / 7 : ℝ) ≤ zilberPinkHeightsIdentity t θ := le_trans (le_max_left _ _) (le_max_left _ _)
-  have hk2Impl : θ ≤ zilberPinkHeightsIdentity t θ := le_trans (le_max_right _ _) (le_max_left _ _)
-  have hk0Impl : 0 ≤ zilberPinkHeightsIdentity t θ := le_trans hθ hk2Impl
+  have hk1Impl : t * θ ^ (1 / 7 : ℝ) ≤ boundFactor t θ := le_trans (le_max_left _ _) (le_max_left _ _)
+  have hk2Impl : θ ≤ boundFactor t θ := le_trans (le_max_right _ _) (le_max_left _ _)
+  have hk0Impl : 0 ≤ boundFactor t θ := le_trans hθ hk2Impl
   refine le_of_pow_le_pow_left₀ (n := 7) (by norm_num) (mul_nonneg hk0Impl hθ) (le_trans h ?_)
   refine max_le ?_ ?_
   · calc t ^ 7 * (θ ^ 2) ^ 4 = (t * θ ^ (1 / 7 : ℝ) * θ) ^ 7 := by
           rw [mul_pow, mul_pow, hr]; ring
-      _ ≤ (zilberPinkHeightsIdentity t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg (mul_nonneg ht hr0) hθ)
+      _ ≤ (boundFactor t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg (mul_nonneg ht hr0) hθ)
           (mul_le_mul_of_nonneg_right hk1Impl hθ) 7
   · calc (θ ^ 2) ^ 7 = (θ * θ) ^ 7 := by ring
-      _ ≤ (zilberPinkHeightsIdentity t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg hθ hθ)
+      _ ≤ (boundFactor t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg hθ hθ)
           (mul_le_mul_of_nonneg_right hk2Impl hθ) 7
 
 theorem powLeMax_29 (a m T P Q : ℝ) (ha0 : 0 ≤ a) (ha : a ≤ 1) (hm0 : 0 < m) (hm : m ≤ 1)
@@ -1154,11 +1154,11 @@ theorem powLeMax_29 (a m T P Q : ℝ) (ha0 : 0 ≤ a) (ha : a ≤ 1) (hm0 : 0 < 
 theorem addStrictBound_31 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) (Θ : Γ) (hb : ∀ i, b i ≠ 0)
     (hb01 : b 0 + b 1 ≠ 0) (hl : lam D b ≠ 0) (h2 : w 2 < 1) (hΘ : Θ ≠ 0) (hTBound_3 : Θ < 1)
-    (memComplSingletonIff : (2 : F) ≠ 0) (hs : w (b 0) ≤ w (b 1)) (h3 : w (b 3) = maxCoordinateValuation w b) (hH : SubDegLowFlagData D w δ b Θ)
-    (hPrimrecSuccEqZero_11 : primrecSucc Θ = 0) :
+    (argumentInProof_436 : (2 : F) ≠ 0) (hs : w (b 0) ≤ w (b 1)) (h3 : w (b 3) = maxCoordinateValuation w b) (hH : SubDegLowFlagData D w δ b Θ)
+    (hPrimrecSuccEqZero_11 : ValuationComplexes.ord Θ = 0) :
     Real.sqrt (logHeightLeFinrank_2 Θ) ^ 2 ≤ logHeightLeFinrank_2 (w (b 1)) / logHeightLeFinrank_2 (w (b 3)) ∧
-    logHeightLeFinrank_2 (w ((b 0 + b 1) / b 3)) ≤ zilberPinkHeightsIdentity (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
-    wt w b * logHeightLeFinrank_2 (w (tA D b)) ≤ zilberPinkHeightsIdentity (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
+    logHeightLeFinrank_2 (w ((b 0 + b 1) / b 3)) ≤ boundFactor (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
+    wt w b * logHeightLeFinrank_2 (w (tA D b)) ≤ boundFactor (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
     logHeightLeFinrank_2 (w (b 0 / b 1)) ^ 2 * logHeightLeFinrank_2 (w (mvPolynomialInProof_56 D δ b)) ^ 14 ≤ max (logHeightLeFinrank_2 (w 2) ^ 7) (logHeightLeFinrank_2 (w (b 0 / b 1)) ^ 2) ∧
     (logHeightLeFinrank_2 (w (b 0)) = logHeightLeFinrank_2 (w (b 1)) → logHeightLeFinrank_2 (w (tA D b)) < 1) ∧
     (logHeightLeFinrank_2 (w (b 0 + b 1)) < logHeightLeFinrank_2 (w (b 1)) →
@@ -1174,7 +1174,7 @@ theorem addStrictBound_31 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
   have hValuePos_26 : 0 ≤ Real.sqrt (logHeightLeFinrank_2 Θ) := Real.sqrt_nonneg _
   have ht0Impl : 0 ≤ logHeightLeFinrank_2 (w 2) := hnn _
   have ht1Impl : logHeightLeFinrank_2 (w 2) ≤ 1 := hOneLeSz ▸ hmono _ _ h2.le
-  have hPrimrecSuccIdentity_4 : primrecSucc (1 : Γ) = 0 := by simp [primrecSucc]; rfl
+  have hPrimrecSuccIdentity_4 : ValuationComplexes.ord (1 : Γ) = 0 := by simp [ValuationComplexes.ord]; rfl
   have hOneStrictBound_2 : logHeightLeFinrank_2 Θ < 1 := by
     by_contra hc
     have h1 : (1 : Γ) ≤ Θ :=
@@ -1268,13 +1268,13 @@ theorem mulLeOne_22 (a b : ℝ) (ha : a ≤ 1) (hb0Impl : 0 ≤ b) (hb : b ≤ 1
   (mul_le_mul ha hb hb0Impl zero_le_one).trans_eq (one_mul 1)
 
 theorem powPos_27 (t θ : ℝ) (ht1Impl : t < 1) (hθ : 0 < θ) (hOneLeExp : θ < 1) (ht0Impl : 0 ≤ t) :
-    0 < zilberPinkHeightsIdentity t θ ∧ zilberPinkHeightsIdentity t θ < 1 ∧ t ^ 2 ≤ zilberPinkHeightsIdentity t θ ∧ θ ≤ zilberPinkHeightsIdentity t θ ∧ θ < 1 ∧ 0 ≤ t := by
+    0 < boundFactor t θ ∧ boundFactor t θ < 1 ∧ t ^ 2 ≤ boundFactor t θ ∧ θ ≤ boundFactor t θ ∧ θ < 1 ∧ 0 ≤ t := by
   have h7 : θ ^ (1 / 7 : ℝ) ≤ 1 := Real.rpow_le_one hθ.le hOneLeExp.le (by norm_num)
   have hPowEqLeTrans_26 : 0 ≤ θ ^ (1 / 7 : ℝ) := Real.rpow_nonneg hθ.le _
   refine ⟨lt_of_lt_of_le hθ (le_trans (le_max_right _ _) (le_max_left _ _)), ?_,
     le_trans (by nlinarith) (le_max_right _ _), le_trans (le_max_right _ _) (le_max_left _ _), hOneLeExp,
     ht0Impl⟩
-  unfold zilberPinkHeightsIdentity
+  unfold boundFactor
   refine max_lt (max_lt ?_ hOneLeExp) ht1Impl
   nlinarith [mul_le_mul_of_nonneg_left h7 ht0Impl]
 
@@ -1296,16 +1296,16 @@ theorem subringIdentityIdentity_204 {K F : Type} [Field K] [Field F] [Algebra K 
   rw [Derivation.leibniz_inv, smul_eq_mul]
   field_simp
 
-theorem bIdentity_47 {F : Type} (b : Fin 4 → F) : existsFrameFlat (existsFrameFlat b) = b := by
+theorem bIdentity_47 {F : Type} (b : Fin 4 → F) : swapCoordinatePairs (swapCoordinatePairs b) = b := by
   funext i; fin_cases i <;> rfl
 
 theorem arithmeticEq_30 {F : Type} (b : Fin 4 → F) :
-    existsFrameFlat b 0 = b 2 ∧ existsFrameFlat b 1 = b 3 ∧ existsFrameFlat b 2 = b 0 ∧ existsFrameFlat b 3 = b 1 :=
+    swapCoordinatePairs b 0 = b 2 ∧ swapCoordinatePairs b 1 = b 3 ∧ swapCoordinatePairs b 2 = b 0 ∧ swapCoordinatePairs b 3 = b 1 :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 theorem lamIdentity_81 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (b : Fin 4 → F) (hb : ∀ i, b i ≠ 0) : lam D (existsFrameFlat b) = -lam D b := by
-  have : existsFrameFlat b 1 / existsFrameFlat b 3 = (b 1 / b 3)⁻¹ := by
+    (b : Fin 4 → F) (hb : ∀ i, b i ≠ 0) : lam D (swapCoordinatePairs b) = -lam D b := by
+  have : swapCoordinatePairs b 1 / swapCoordinatePairs b 3 = (b 1 / b 3)⁻¹ := by
     simp only [arithmeticEq_30, inv_div]
   unfold lam
   rw [this, subringIdentityIdentity_204 D _ (div_ne_zero (hb 1) (hb 3))]
@@ -1328,17 +1328,17 @@ theorem powPosPos {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
     (B : Fin 4 → F) (hs : ∑ i, B i = 0) (hB : ∀ i, B i ≠ 0) (hl : lam D B ≠ 0)
     (h2 : (2 : F) ≠ 0) (θ ω : ℝ) (ht1Impl : N 2 < 1) (hθ : 0 < θ) (hValueNeZero_35 : θ < 1)
     (h01Impl : N (B 0) ≤ N (B 1)) (h13 : N (B 1) ≤ N (B 3)) (h23 : N (B 2) = N (B 3))
-    (hValueNeZero_18 : 0 ≤ ω) (hω : ω ^ 4 = N (B 0) / N (B 3) * (N (B 1) / N (B 3)))
+    (argumentInProof_431 : 0 ≤ ω) (hω : ω ^ 4 = N (B 0) / N (B 3) * (N (B 1) / N (B 3)))
     (g1 : θ ^ 2 ≤ N (B 1) / N (B 3))
-    (g2 : N ((B 0 + B 1) / B 3) ≤ zilberPinkHeightsIdentity (N 2) θ * θ)
-    (continuousLinearMapInProof : ω * N (tA D B) ≤ zilberPinkHeightsIdentity (N 2) θ * θ)
+    (g2 : N ((B 0 + B 1) / B 3) ≤ boundFactor (N 2) θ * θ)
+    (continuousLinearMapInProof : ω * N (tA D B) ≤ boundFactor (N 2) θ * θ)
     (subgroupInProof_2 : N (B 0 / B 1) ^ 2 * N (mvPolynomialInProof_56 D δ B) ^ 14 ≤ max (N 2 ^ 7) (N (B 0 / B 1) ^ 2))
     (decayLog : N (B 0) = N (B 1) → N (tA D B) < 1)
-    (hz : ω * N (adjoinEqA D B (if N (B 0) < N (B 1) then 1 / 7 else 1)) ≤ zilberPinkHeightsIdentity (N 2) θ * θ) :
-    PairFilterLogUpdateCommData N D δ B ω 1 (N 2) θ (zilberPinkHeightsIdentity (N 2) θ) ∧ PairFilterLogUpdateCommData N D δ (existsFrameFlat B) 1 ω (N 2) θ (zilberPinkHeightsIdentity (N 2) θ) := by
+    (hz : ω * N (adjoinEqA D B (if N (B 0) < N (B 1) then 1 / 7 else 1)) ≤ boundFactor (N 2) θ * θ) :
+    PairFilterLogUpdateCommData N D δ B ω 1 (N 2) θ (boundFactor (N 2) θ) ∧ PairFilterLogUpdateCommData N D δ (swapCoordinatePairs B) 1 ω (N 2) θ (boundFactor (N 2) θ) := by
   obtain ⟨hk0Impl, hk1Impl, zeroLeCardDistinct, hAlgebraMapEqBy_15, hOneLeExp, ht0Impl⟩ := powPos_27 (N 2) θ ht1Impl hθ hValueNeZero_35 (N.nonneg 2)
   set t := N 2 with ht
-  set κ := zilberPinkHeightsIdentity t θ with hκ
+  set κ := boundFactor t θ with hκ
   obtain ⟨⟨hValueNonneg, hδ1, hSwapApplyDef_37⟩, hmul, haddImpl, hAddGt, hinv, -, -⟩ := maxSubringIdentity D N hN δ hδ
   have n0 : 0 < N (B 3) := N.pos (hB 3)
   have hB0 := hB 0
@@ -1354,7 +1354,7 @@ theorem powPosPos {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
   have hMulNeZeroIffIdentity : x0 ≤ x1 := div_le_div_of_nonneg_right h01Impl n0.le
   have hx1 : x1 ≤ 1 := (div_le_one n0).2 h13
   have hNameInProof_2 : x0 ≤ ω := by
-    refine le_of_pow_le_pow_left₀ (n := 4) (by norm_num) hValueNeZero_18 ?_
+    refine le_of_pow_le_pow_left₀ (n := 4) (by norm_num) argumentInProof_431 ?_
     rw [hω]
     have h3 : x0 ^ 3 ≤ x1 := (pow_le_of_le_one hx0 (hMulNeZeroIffIdentity.trans hx1) (by norm_num)).trans hMulNeZeroIffIdentity
     calc x0 ^ 4 = x0 * x0 ^ 3 := by ring
@@ -1460,19 +1460,19 @@ theorem powPosPos {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
   obtain ⟨hcomapImpl, -, -, -⟩ := equivIdentity_56 D δ B 1 hB hl
   obtain ⟨hHcomap_3, hMulEqBy_263⟩ := hcomapImpl hs
   have sumCondition_5 : ∀ r, x0 * N (tA D B) ≤ r → N ((B 0 + B 1) / B 3) ≤ r →
-      N (tA D (existsFrameFlat B)) ≤ r := by
+      N (tA D (swapCoordinatePairs B)) ≤ r := by
     intro r h1 h2'
     rw [hHcomap_3, add_div]
     refine addLeR N hN _ _ r ?_ ?_
     · rw [mul_div_right_comm, map_mul, map_div₀, h23]; exact h1
     · calc N ((B 0 + B 1) / B 2) = N ((B 0 + B 1) / B 3) := by rw [map_div₀, map_div₀, h23]
         _ ≤ r := h2'
-  have hMulIdentity_340 : N (tA D (existsFrameFlat B)) ≤ κ * θ :=
+  have hMulIdentity_340 : N (tA D (swapCoordinatePairs B)) ≤ κ * θ :=
     sumCondition_5 _ ((mul_le_mul_of_nonneg_right hNameInProof_2 (N.nonneg _)).trans continuousLinearMapInProof) g2
-  have hLeOfLtIdentity : N (tA D (existsFrameFlat B)) < 1 := lt_of_le_of_lt hMulIdentity_340 hMulEqMulLtMul
-  have hLamIdentity_10 : lam D (existsFrameFlat B) ≠ 0 := by
+  have hLeOfLtIdentity : N (tA D (swapCoordinatePairs B)) < 1 := lt_of_le_of_lt hMulIdentity_340 hMulEqMulLtMul
+  have hLamIdentity_10 : lam D (swapCoordinatePairs B) ≠ 0 := by
     rw [lamIdentity_81 D B hB]; exact neg_ne_zero.2 hl
-  have hBc : ∀ i, existsFrameFlat B i ≠ 0 := by
+  have hBc : ∀ i, swapCoordinatePairs B i ≠ 0 := by
     intro i; fin_cases i
     exacts [hB 2, hB 3, hB 0, hB 1]
   refine ⟨⟨hl, continuousLinearMapInProof, hz, ?_, ?_⟩, ⟨hLamIdentity_10, ?_, ?_, ?_, ?_⟩⟩
@@ -1486,7 +1486,7 @@ theorem powPosPos {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
     · rw [map_div₀, aevalInProof_81, div_one]; exact algebraMapInProof_147
     · exact continuousLinearMapInProof.trans (mul_le_mul_of_nonneg_left hOneLeExp.le hk0Impl.le)
   · rw [one_mul]; exact hMulIdentity_340
-  · have hif : (if N (existsFrameFlat B 0) < N (existsFrameFlat B 1) then (1 / 7 : F) else 1) = 1 :=
+  · have hif : (if N (swapCoordinatePairs B 0) < N (swapCoordinatePairs B 1) then (1 / 7 : F) else 1) = 1 :=
       (ite_eq_right_of_eq_false _ _
         (eq_false (by show ¬ N (B 2) < N (B 3); rw [h23]; exact lt_irrefl _)))
     rw [hif, hMulEqBy_263, one_mul, map_mul, AbsoluteValue.map_neg, map_div₀, h23]
@@ -1516,11 +1516,11 @@ theorem powPosPos {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
       exact (mul_le_mul_of_nonneg_right hNameInProof_2 (N.nonneg _)).trans hz
   · intro _
     refine ⟨hLeOfLtIdentity, ?_⟩
-    have hj := mvPolynomialIdentity_511 D δ (existsFrameFlat B) hBc hLamIdentity_10 h2
+    have hj := mvPolynomialIdentity_511 D δ (swapCoordinatePairs B) hBc hLamIdentity_10 h2
     simp only [arithmeticEq_30] at hj
     rw [hj, map_div₀, aevalInProof_81, div_one, show B 3 / B 1 = (B 1 / B 3)⁻¹ from (inv_div _ _).symm]
     have e := hinv (B 1 / B 3) (B 2 / B 3) hU (by rwa [hSubringIdentityEqLam])
-    have hDv : D (B 2 / B 3) / subringIdentity D (B 1 / B 3) = -(B 2 / B 3 * tA D (existsFrameFlat B)) := by
+    have hDv : D (B 2 / B 3) / subringIdentity D (B 1 / B 3) = -(B 2 / B 3 * tA D (swapCoordinatePairs B)) := by
       simp only [tA, arithmeticEq_30, lamIdentity_81 D B hB]
       rw [hSubringIdentityEqLam]; unfold subringIdentity; field_simp
     rw [hDv, AbsoluteValue.map_neg, map_mul, aevalInProof_81, one_mul] at e
@@ -1545,14 +1545,14 @@ theorem powPosPos {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
       have hPowEqMul_2 : ω ^ 2 = x1 := by
         have h4 : (ω ^ 2) ^ 2 = x1 ^ 2 := by rw [← pow_mul, hω, hx]; ring
         exact (pow_left_inj₀ (sq_nonneg ω) (by positivity) two_ne_zero).1 h4
-      have hLeOfPowLePowLeftIdentity : θ ≤ ω := le_of_pow_le_pow_left₀ two_ne_zero hValueNeZero_18 (by rw [hPowEqMul_2]; exact g1)
+      have hLeOfPowLePowLeftIdentity : θ ≤ ω := le_of_pow_le_pow_left₀ two_ne_zero argumentInProof_431 (by rw [hPowEqMul_2]; exact g1)
       refine sumCondition_5 _ ?_ (g2.trans (mul_le_mul_of_nonneg_left hLeOfPowLePowLeftIdentity hk0Impl.le))
       calc x0 * N (tA D B) ≤ ω ^ 2 * N (tA D B) := mul_le_mul_of_nonneg_right hPowEqBy_525 (N.nonneg _)
         _ = ω * (ω * N (tA D B)) := by ring
-        _ ≤ ω * (κ * θ) := mul_le_mul_of_nonneg_left continuousLinearMapInProof hValueNeZero_18
+        _ ≤ ω * (κ * θ) := mul_le_mul_of_nonneg_left continuousLinearMapInProof argumentInProof_431
         _ ≤ κ * ω := by
           rw [mul_left_comm]
-          exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hValueNeZero_18 hOneLeExp.le) hk0Impl.le
+          exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_right argumentInProof_431 hOneLeExp.le) hk0Impl.le
 
 theorem isNonarchimedeanAddEqMaxOfNeEq {F : Type} [Field F] (N : AbsoluteValue F ℝ) (hN : IsNonarchimedean N)
     (a b : F) (m : ℝ) (hab : N a ≤ N b) (hs : N (a + b) < m) (hb : N b = m) : N a = N b := by
@@ -1570,10 +1570,10 @@ theorem unfoldEquivLe_3 {F : Type} [Field F] (w : Valuation F Γ) (u : Fin 4 →
 
 theorem powEqMul_69 {F : Type} [Field F] (w : Valuation F Γ) (N : AbsoluteValue F ℝ)
     (complexInProof_7 : ∀ g, N g = logHeightLeFinrank_2 (w g)) (T : Fin 4 → F) (hT : ∀ i, T i ≠ 0)
-    (hn : logHeightLeFinrank_2 (maxCoordinateValuation w T) = N (T 3)) (hn' : logHeightLeFinrank_2 (maxCoordinateValuation w (existsFrameFlat T)) = N (T 3))
+    (hn : logHeightLeFinrank_2 (maxCoordinateValuation w T) = N (T 3)) (hn' : logHeightLeFinrank_2 (maxCoordinateValuation w (swapCoordinatePairs T)) = N (T 3))
     (h23 : N (T 2) = N (T 3)) :
     0 ≤ wt w T ∧ wt w T ^ 4 = N (T 0) / N (T 3) * (N (T 1) / N (T 3)) ∧
-      wt w (existsFrameFlat T) = 1 := by
+      wt w (swapCoordinatePairs T) = 1 := by
   have n0 : 0 < N (T 3) := N.pos (hT 3)
   unfold wt
   rw [hn, hn']
@@ -1611,9 +1611,9 @@ theorem mulBoundInProof_357 {K F : Type} [Field K] [Field F] [Algebra K F]
     (hθ : 0 ≤ θ) (hTBound_9 : t ≤ κ)
     (hω : ω ^ 4 = N (T 0) / N (T 3) * (N (T 1) / N (T 3))) (h23 : N (T 2) = N (T 3))
     (valuationInProof_93 : N (T 0) = N (T 1))
-    (hz : N (existsFrameFlat T 0 * existsFrameFlat T 1 * existsFrameFlat T 3 *
-      adjoinEqA D (existsFrameFlat T) (if N (existsFrameFlat T 0) < N (existsFrameFlat T 1) then 1 / 7 else 1) ^ 4 /
-        existsFrameFlat T 2 ^ 3) ≤ t ^ 4 * θ ^ 4) :
+    (hz : N (swapCoordinatePairs T 0 * swapCoordinatePairs T 1 * swapCoordinatePairs T 3 *
+      adjoinEqA D (swapCoordinatePairs T) (if N (swapCoordinatePairs T 0) < N (swapCoordinatePairs T 1) then 1 / 7 else 1) ^ 4 /
+        swapCoordinatePairs T 2 ^ 3) ≤ t ^ 4 * θ ^ 4) :
     ω * N (adjoinEqA D T (if N (T 0) < N (T 1) then 1 / 7 else 1)) ≤ κ * θ := by
   have hT0Impl : N (T 0) ≠ 0 := (N.pos (hT 0)).ne'
   have coefficientNormMvPolynomial : N (T 3) ≠ 0 := (N.pos (hT 3)).ne'
@@ -1631,29 +1631,29 @@ theorem valueNeZero_586 (K F : Type) [Field K] [CharZero K] [Field F] [Algebra K
   have h := (map_ne_zero (algebraMap K F)).2 (two_ne_zero : (2 : K) ≠ 0)
   rwa [map_ofNat] at h
 
-theorem oneStrictBound_79 (Θ : Γ) (hΘ : Θ ≠ 0) (hPrimrecSuccEqZero_11 : primrecSucc Θ = 0) (h1 : Θ < 1) : logHeightLeFinrank_2 Θ < 1 := by
+theorem oneStrictBound_79 (Θ : Γ) (hΘ : Θ ≠ 0) (hPrimrecSuccEqZero_11 : ValuationComplexes.ord Θ = 0) (h1 : Θ < 1) : logHeightLeFinrank_2 Θ < 1 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, subgroupZMod_3, -, -, -, -, -⟩ := aNeZero_9
-  have hPrimrecSuccIdentity_4 : primrecSucc (1 : Γ) = 0 := by simp [primrecSucc]; rfl
+  have hPrimrecSuccIdentity_4 : ValuationComplexes.ord (1 : Γ) = 0 := by simp [ValuationComplexes.ord]; rfl
   by_contra hc
   have h1Impl : (1 : Γ) ≤ Θ :=
     subgroupZMod_3 1 Θ one_ne_zero hΘ (by rw [hPrimrecSuccEqZero_11, hPrimrecSuccIdentity_4]) (by rw [oneIdentity_207]; exact not_lt.1 hc)
   exact absurd (lt_of_le_of_lt h1Impl h1) (lt_irrefl _)
 
 theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (u : Fin 4 → F) (hu : LevelSeven.SubMatrixRelEqCases D u) (S : DualNumberInProof 2 K F D) (L Θ : Γ)
+    (D : Derivation K F F) (u : Fin 4 → F) (hu : LevelSeven.FourTermSolution D u) (S : DirectionalSystem 2 K F D) (L Θ : Γ)
     (hN : Arithmetic.FourTermFunctionFields.PrimrecSuccOneCondition u S L Θ) (hZImpl : Arithmetic.FourTermFunctionFields.DirPrimrecSuccCondition u S Θ) :
-    logHeightLeFinrank_2 (S.finsuppStrictBound 2) < 1 ∧ 0 < Real.sqrt (logHeightLeFinrank_2 Θ) ∧ (Real.sqrt (logHeightLeFinrank_2 Θ) < 1 ∧ 0 < logHeightLeFinrank_2 (S.finsuppStrictBound 2)) ∧
-    zilberPinkHeightsIdentity (logHeightLeFinrank_2 (S.finsuppStrictBound 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) < 1 ∧
-    ∀ b ∈ [sumIdentityUnfoldEq S.finsuppStrictBound u, existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)],
-      logHeightLeFinrank_2 (S.finsuppStrictBound (b 0)) ≤ logHeightLeFinrank_2 (S.finsuppStrictBound (b 1)) ∧ logHeightLeFinrank_2 (S.finsuppStrictBound (b 2)) ≤ logHeightLeFinrank_2 (S.finsuppStrictBound (b 3)) ∧
-      PairFilterLogUpdateCommData (fun g => logHeightLeFinrank_2 (S.finsuppStrictBound g)) D S.δ0 b (wt S.finsuppStrictBound b) (wt S.finsuppStrictBound (existsFrameFlat b)) (logHeightLeFinrank_2 (S.finsuppStrictBound 2))
-        (Real.sqrt (logHeightLeFinrank_2 Θ)) (zilberPinkHeightsIdentity (logHeightLeFinrank_2 (S.finsuppStrictBound 2)) (Real.sqrt (logHeightLeFinrank_2 Θ))) := by
+    logHeightLeFinrank_2 (S.baseValuation 2) < 1 ∧ 0 < Real.sqrt (logHeightLeFinrank_2 Θ) ∧ (Real.sqrt (logHeightLeFinrank_2 Θ) < 1 ∧ 0 < logHeightLeFinrank_2 (S.baseValuation 2)) ∧
+    boundFactor (logHeightLeFinrank_2 (S.baseValuation 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) < 1 ∧
+    ∀ b ∈ [sumIdentityUnfoldEq S.baseValuation u, swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u)],
+      logHeightLeFinrank_2 (S.baseValuation (b 0)) ≤ logHeightLeFinrank_2 (S.baseValuation (b 1)) ∧ logHeightLeFinrank_2 (S.baseValuation (b 2)) ≤ logHeightLeFinrank_2 (S.baseValuation (b 3)) ∧
+      PairFilterLogUpdateCommData (fun g => logHeightLeFinrank_2 (S.baseValuation g)) D S.δ0 b (wt S.baseValuation b) (wt S.baseValuation (swapCoordinatePairs b)) (logHeightLeFinrank_2 (S.baseValuation 2))
+        (Real.sqrt (logHeightLeFinrank_2 Θ)) (boundFactor (logHeightLeFinrank_2 (S.baseValuation 2)) (Real.sqrt (logHeightLeFinrank_2 Θ))) := by
   obtain ⟨hHmono_25, -, hHmono_20, hUnfoldIdentity_4, hHmono_18, hmono, -, hHmono_19, -, hHmono_21, -, hHmono_29, hScInProof_6, hHmono_26, -⟩ :=
     aNeZero_9
-  obtain ⟨N, hNa, complexInProof_7⟩ := hHmono_29 F S.finsuppStrictBound
-  have hfunImpl : (fun g => logHeightLeFinrank_2 (S.finsuppStrictBound g)) = ⇑N := funext fun g => (complexInProof_7 g).symm
-  have hδ : MaxCondition_41 N S.δ0 := by have h := hScInProof_6 F S.finsuppStrictBound S.δ0 S.subgroupEquivIdentity; rwa [hfunImpl] at h
-  have hle : ∀ g h : F, S.finsuppStrictBound g ≤ S.finsuppStrictBound h ↔ N g ≤ N h := by
+  obtain ⟨N, hNa, complexInProof_7⟩ := hHmono_29 F S.baseValuation
+  have hfunImpl : (fun g => logHeightLeFinrank_2 (S.baseValuation g)) = ⇑N := funext fun g => (complexInProof_7 g).symm
+  have hδ : MaxCondition_41 N S.δ0 := by have h := hScInProof_6 F S.baseValuation S.δ0 S.base_isApproximateDerivation; rwa [hfunImpl] at h
+  have hle : ∀ g h : F, S.baseValuation g ≤ S.baseValuation h ↔ N g ≤ N h := by
     intro g h
     refine ⟨fun hgh => by rw [complexInProof_7, complexInProof_7]; exact hmono _ _ hgh, fun hgh => ?_⟩
     by_cases hg : g = 0
@@ -1661,12 +1661,12 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
     by_cases hh : h = 0
     · rw [hh, map_zero] at hgh; exact absurd (N.pos hg) (not_lt.2 hgh)
     exact hHmono_21 _ _ ((Valuation.ne_zero_iff _).2 hg) ((Valuation.ne_zero_iff _).2 hh)
-      (by rw [S.hPrimrecSuccEqZero, S.hPrimrecSuccEqZero]) (by rw [← complexInProof_7, ← complexInProof_7]; exact hgh)
-  have hlt : ∀ g h : F, S.finsuppStrictBound g < S.finsuppStrictBound h ↔ N g < N h := by
+      (by rw [S.ord_baseValuation_eq_zero, S.ord_baseValuation_eq_zero]) (by rw [← complexInProof_7, ← complexInProof_7]; exact hgh)
+  have hlt : ∀ g h : F, S.baseValuation g < S.baseValuation h ↔ N g < N h := by
     intro g h; rw [← not_le, ← not_le, hle]
-  have heqv : ∀ g h : F, S.finsuppStrictBound g = S.finsuppStrictBound h ↔ N g = N h := by
+  have heqv : ∀ g h : F, S.baseValuation g = S.baseValuation h ↔ N g = N h := by
     intro g h; rw [le_antisymm_iff, le_antisymm_iff, hle, hle]
-  have finsuppSingle_53 : S.finsuppStrictBound 2 < 1 := by simpa using S.small
+  have finsuppSingle_53 : S.baseValuation 2 < 1 := by simpa using S.small
   obtain ⟨hL0Impl, -, hFrameIdentity_4, hEdge_9, hTBound_3, hOne, -⟩ := hN
   obtain ⟨hlam, hSwapApplyDef_39, argumentInProof_16, hSwapApplyDef_36⟩ := hOne
   have ht1Impl : N 2 < 1 := by
@@ -1681,12 +1681,12 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
     (Real.sqrt_lt_sqrt (hUnfoldIdentity_4 Θ) (oneStrictBound_79 Θ hFrameIdentity_4 hEdge_9 hTBound_3)).trans_eq Real.sqrt_one
   set θ := Real.sqrt (logHeightLeFinrank_2 Θ) with hDifferentiableAtEqDifferentiable
   obtain ⟨hk0Impl, hk1Impl, zeroLeCardDistinct, hAlgebraMapEqBy_15, hOneLeExp, ht0Impl⟩ := powPos_27 (N 2) θ ht1Impl hθ hValueNeZero_35 (N.nonneg 2)
-  have hTBound_9 : N 2 ≤ zilberPinkHeightsIdentity (N 2) θ := le_max_right _ _
+  have hTBound_9 : N 2 ≤ boundFactor (N 2) θ := le_max_right _ _
   have ofMulPow_2 : (2 : F) ≠ 0 := valueNeZero_586 K F
   simp only [← complexInProof_7]
   refine ⟨ht1Impl, hθ, ⟨hValueNeZero_35, N.pos ofMulPow_2⟩, hk1Impl, ?_⟩
-  obtain ⟨hLeTransIdentity_44, hLeTransIdentity_57, hSwapApplyDef_40, hSwapApplyDef_33⟩ := unfoldEquivLe_3 S.finsuppStrictBound u
-  set B := sumIdentityUnfoldEq S.finsuppStrictBound u with hBd
+  obtain ⟨hLeTransIdentity_44, hLeTransIdentity_57, hSwapApplyDef_40, hSwapApplyDef_33⟩ := unfoldEquivLe_3 S.baseValuation u
+  set B := sumIdentityUnfoldEq S.baseValuation u with hBd
   have hAddEqSumUnivFour : u 0 + u 1 + u 2 + u 3 = 0 := by rw [← hu.eq, Fin.sum_univ_four]
   have hBDistinct : ∀ i, B i ≠ 0 := fun i => hu.ne _
   have hAddIdentity_258 : B 0 + B 1 = u 0 + u 1 := by
@@ -1701,16 +1701,16 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
     rw [Fin.sum_univ_four]; linear_combination hAddIdentity_258 + hAddIdentity_388 + hAddEqSumUnivFour
   have hAddNeOff_3 : B 0 + B 1 ≠ 0 := hAddIdentity_258 ▸ hu.off 0 1 (by decide)
   have hAddNeOff_5 : B 2 + B 3 ≠ 0 := hAddIdentity_388 ▸ hu.off 2 3 (by decide)
-  have hSwapApplyDef_7 : maxCoordinateValuation S.finsuppStrictBound B = maxCoordinateValuation S.finsuppStrictBound u := by
+  have hSwapApplyDef_7 : maxCoordinateValuation S.baseValuation B = maxCoordinateValuation S.baseValuation u := by
     rw [maxIdentity_113, maxIdentity_113]
     rcases hLeTransIdentity_44 with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> rcases hLeTransIdentity_57 with ⟨h2, h3⟩ | ⟨h2, h3⟩ <;>
       rw [h0, h1, h2, h3] <;> ac_rfl
-  have hSymbol_9 : maxCoordinateValuation S.finsuppStrictBound (existsFrameFlat B) = maxCoordinateValuation S.finsuppStrictBound B := by
+  have hSymbol_9 : maxCoordinateValuation S.baseValuation (swapCoordinatePairs B) = maxCoordinateValuation S.baseValuation B := by
     rw [maxIdentity_113, maxIdentity_113]; simp only [arithmeticEq_30]; ac_rfl
-  obtain ⟨⟨k, hk⟩, -⟩ := hHmono_26 F S.finsuppStrictBound u
-  have hSwapApplyDef_18 : logHeightLeFinrank_2 (maxCoordinateValuation S.finsuppStrictBound u) = N (u k) := by rw [hk, ← complexInProof_7]
+  obtain ⟨⟨k, hk⟩, -⟩ := hHmono_26 F S.baseValuation u
+  have hSwapApplyDef_18 : logHeightLeFinrank_2 (maxCoordinateValuation S.baseValuation u) = N (u k) := by rw [hk, ← complexInProof_7]
   have hMatrixBound_2 : ∀ j, N (B j) ≤ N (u k) := fun j =>
-    (hle _ _).1 (by rw [← hk, ← hSwapApplyDef_7]; exact (hHmono_26 F S.finsuppStrictBound B).2 j)
+    (hle _ _).1 (by rw [← hk, ← hSwapApplyDef_7]; exact (hHmono_26 F S.baseValuation B).2 j)
   have hSubNeSubNeZero : N (B 0 + B 1) < N (u k) := by
     rw [hAddIdentity_258]; exact (hlt _ _).1 (hk ▸ hSwapApplyDef_39)
   have hAddEqValuation_3 : N (B 2 + B 3) < N (u k) := by
@@ -1721,7 +1721,7 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
   have hEquivEqBy_3 : N (B 2) ≤ N (B 3) := (hle _ _).1 hSwapApplyDef_33
   have hlB : lam D B ≠ 0 := fun h => hL0Impl (by rw [← hlam, h, map_zero])
   obtain ⟨hZ0, -⟩ := hZImpl
-  have hInrEqElim : logHeightLeFinrank_2 (zzImpl D S.finsuppStrictBound u) ≤ N 2 ^ 4 * θ ^ 4 := by
+  have hInrEqElim : logHeightLeFinrank_2 (zzImpl D S.baseValuation u) ≤ N 2 ^ 4 * θ ^ 4 := by
     have h := hmono _ _ hZ0
     rw [hHmono_25, hHmono_20, hHmono_20, ← complexInProof_7, ← hSqrtEqSqSqrt_3] at h
     refine h.trans (le_of_eq ?_)
@@ -1729,38 +1729,38 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
   unfold zzImpl at hInrEqElim
   have hmBImpl : N (u k) = max (N (B 0)) (max (N (B 1)) (max (N (B 2)) (N (B 3)))) := by
     rw [← hSwapApplyDef_18, ← hSwapApplyDef_7, maxIdentity_113, hHmono_19, hHmono_19, hHmono_19, ← complexInProof_7, ← complexInProof_7, ← complexInProof_7, ← complexInProof_7]
-  have hLamDistinct_2 : lam D (existsFrameFlat B) ≠ 0 := by
+  have hLamDistinct_2 : lam D (swapCoordinatePairs B) ≠ 0 := by
     rw [lamIdentity_81 D B hBDistinct]; exact neg_ne_zero.2 hlB
-  have hSwapApplyDef_15 : ∀ i, existsFrameFlat B i ≠ 0 := by
+  have hSwapApplyDef_15 : ∀ i, swapCoordinatePairs B i ≠ 0 := by
     intro i; fin_cases i
     exacts [hBDistinct 2, hBDistinct 3, hBDistinct 0, hBDistinct 1]
-  have hSumIdentity_64 : ∑ i, existsFrameFlat B i = 0 := by
+  have hSumIdentity_64 : ∑ i, swapCoordinatePairs B i = 0 := by
     rw [Fin.sum_univ_four] at hBEqDep ⊢
     simp only [arithmeticEq_30]
     linear_combination hBEqDep
-  have hmem : ∀ b, b ∈ [B, existsFrameFlat B] → b = B ∨ b = existsFrameFlat B := by
+  have hmem : ∀ b, b ∈ [B, swapCoordinatePairs B] → b = B ∨ b = swapCoordinatePairs B := by
     intro b hb; simpa using hb
   by_cases hc : N (B 3) = N (u k)
   ·
     have h23 : N (B 2) = N (B 3) := isNonarchimedeanAddEqMaxOfNeEq N hNa (B 2) (B 3) _ hEquivEqBy_3 hAddEqValuation_3 hc
-    have hMapDivIdentity_3 : S.finsuppStrictBound (u 2) = S.finsuppStrictBound (u 3) := by
+    have hMapDivIdentity_3 : S.baseValuation (u 2) = S.baseValuation (u 3) := by
       rw [heqv]
       rcases hLeTransIdentity_57 with ⟨h2, h3⟩ | ⟨h2, h3⟩
       · rw [← h2, ← h3]; exact h23
       · rw [← h2, ← h3]; exact h23.symm
     rw [(ite_eq_left_of_eq_true _ _ (eq_true hMapDivIdentity_3))] at hInrEqElim
-    have hn : logHeightLeFinrank_2 (maxCoordinateValuation S.finsuppStrictBound B) = N (B 3) := by rw [hSwapApplyDef_7, hSwapApplyDef_18, hc]
-    have hn' : logHeightLeFinrank_2 (maxCoordinateValuation S.finsuppStrictBound (existsFrameFlat B)) = N (B 3) := by rw [hSymbol_9, hn]
-    obtain ⟨hValueNeZero_18, hω, hwc⟩ := powEqMul_69 S.finsuppStrictBound N complexInProof_7 B hBDistinct hn hn' h23
+    have hn : logHeightLeFinrank_2 (maxCoordinateValuation S.baseValuation B) = N (B 3) := by rw [hSwapApplyDef_7, hSwapApplyDef_18, hc]
+    have hn' : logHeightLeFinrank_2 (maxCoordinateValuation S.baseValuation (swapCoordinatePairs B)) = N (B 3) := by rw [hSymbol_9, hn]
+    obtain ⟨argumentInProof_431, hω, hwc⟩ := powEqMul_69 S.baseValuation N complexInProof_7 B hBDistinct hn hn' h23
     have hz := mulBoundInProof_465 D N B hBDistinct (N 2) θ _ _ ht0Impl hθ.le hTBound_9 hω h23 _
       (by unfold finCasesExacts at hInrEqElim; simp only [← complexInProof_7, hlt] at hInrEqElim; exact hInrEqElim)
-    have h3 : S.finsuppStrictBound (B 3) = maxCoordinateValuation S.finsuppStrictBound B :=
-      le_antisymm ((hHmono_26 F S.finsuppStrictBound B).2 3) (by rw [hSwapApplyDef_7, hk]; exact (hle _ _).2 hc.ge)
+    have h3 : S.baseValuation (B 3) = maxCoordinateValuation S.baseValuation B :=
+      le_antisymm ((hHmono_26 F S.baseValuation B).2 3) (by rw [hSwapApplyDef_7, hk]; exact (hle _ _).2 hc.ge)
     obtain ⟨g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog, -⟩ :=
-      addStrictBound_31 D S.finsuppStrictBound S.δ0 B Θ hBDistinct hAddNeOff_3 hlB finsuppSingle_53 hFrameIdentity_4 hTBound_3 ofMulPow_2 hSwapApplyDef_40 h3 argumentInProof_16 hEdge_9
+      addStrictBound_31 D S.baseValuation S.δ0 B Θ hBDistinct hAddNeOff_3 hlB finsuppSingle_53 hFrameIdentity_4 hTBound_3 ofMulPow_2 hSwapApplyDef_40 h3 argumentInProof_16 hEdge_9
     simp only [← complexInProof_7] at g1 g2 continuousLinearMapInProof subgroupInProof_2 decayLog
-    have polynomialPadicAlgCl_2 := powPosPos D N hNa S.δ0 hδ B hBEqDep hBDistinct hlB ofMulPow_2 θ (wt S.finsuppStrictBound B) ht1Impl hθ hValueNeZero_35
-      hSwapApplyDef (hc ▸ hMatrixBound_2 1) h23 hValueNeZero_18 hω g1 g2 continuousLinearMapInProof subgroupInProof_2 decayLog hz
+    have polynomialPadicAlgCl_2 := powPosPos D N hNa S.δ0 hδ B hBEqDep hBDistinct hlB ofMulPow_2 θ (wt S.baseValuation B) ht1Impl hθ hValueNeZero_35
+      hSwapApplyDef (hc ▸ hMatrixBound_2 1) h23 argumentInProof_431 hω g1 g2 continuousLinearMapInProof subgroupInProof_2 decayLog hz
     intro b hb
     rcases hmem b hb with rfl | rfl
     · exact ⟨hSwapApplyDef, hEquivEqBy_3, by rw [hwc]; exact polynomialPadicAlgCl_2.1⟩
@@ -1773,16 +1773,16 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
       · rw [hm2Impl, h]
       · exact absurd (hm2Impl.trans h).symm hc
     have h01Impl : N (B 0) = N (B 1) := isNonarchimedeanAddEqMaxOfNeEq N hNa (B 0) (B 1) _ hSwapApplyDef hSubNeSubNeZero hSwapApplyDef_23
-    set T := existsFrameFlat B with argumentInProof
+    set T := swapCoordinatePairs B with argumentInProof
     have hSwapApplyDef_22 : N (T 2) = N (T 3) := h01Impl
-    have hn : logHeightLeFinrank_2 (maxCoordinateValuation S.finsuppStrictBound T) = N (T 3) := by rw [hSymbol_9, hSwapApplyDef_7, hSwapApplyDef_18]; exact hSwapApplyDef_23.symm
-    have hn' : logHeightLeFinrank_2 (maxCoordinateValuation S.finsuppStrictBound (existsFrameFlat T)) = N (T 3) := by
+    have hn : logHeightLeFinrank_2 (maxCoordinateValuation S.baseValuation T) = N (T 3) := by rw [hSymbol_9, hSwapApplyDef_7, hSwapApplyDef_18]; exact hSwapApplyDef_23.symm
+    have hn' : logHeightLeFinrank_2 (maxCoordinateValuation S.baseValuation (swapCoordinatePairs T)) = N (T 3) := by
       rw [bIdentity_47, hSwapApplyDef_7, hSwapApplyDef_18]; exact hSwapApplyDef_23.symm
-    obtain ⟨hValueNeZero_18, hω, hwc⟩ := powEqMul_69 S.finsuppStrictBound N complexInProof_7 T hSwapApplyDef_15 hn hn' hSwapApplyDef_22
+    obtain ⟨argumentInProof_431, hω, hwc⟩ := powEqMul_69 S.baseValuation N complexInProof_7 T hSwapApplyDef_15 hn hn' hSwapApplyDef_22
     rw [bIdentity_47] at hwc
-    have hz : wt S.finsuppStrictBound T * N (adjoinEqA D T (if N (T 0) < N (T 1) then 1 / 7 else 1)) ≤
-        zilberPinkHeightsIdentity (N 2) θ * θ := by
-      by_cases hMapDivIdentity_3 : S.finsuppStrictBound (u 2) = S.finsuppStrictBound (u 3)
+    have hz : wt S.baseValuation T * N (adjoinEqA D T (if N (T 0) < N (T 1) then 1 / 7 else 1)) ≤
+        boundFactor (N 2) θ * θ := by
+      by_cases hMapDivIdentity_3 : S.baseValuation (u 2) = S.baseValuation (u 3)
       · rw [(ite_eq_left_of_eq_true _ _ (eq_true hMapDivIdentity_3))] at hInrEqElim
         have valuationInProof_93 : N (T 0) = N (T 1) := by
           show N (B 2) = N (B 3)
@@ -1790,7 +1790,7 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
           rcases hLeTransIdentity_57 with ⟨h2, h3⟩ | ⟨h2, h3⟩
           · rw [h2, h3]; exact hMapDivIdentity_3
           · rw [h2, h3]; exact hMapDivIdentity_3.symm
-        have e : sumIdentityUnfoldEq S.finsuppStrictBound u = existsFrameFlat T := (bIdentity_47 B).symm
+        have e : sumIdentityUnfoldEq S.baseValuation u = swapCoordinatePairs T := (bIdentity_47 B).symm
         rw [e] at hInrEqElim
         unfold finCasesExacts at hInrEqElim
         simp only [← complexInProof_7, hlt] at hInrEqElim
@@ -1800,36 +1800,36 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
         unfold finCasesExacts at hInrEqElim
         simp only [← complexInProof_7, hlt] at hInrEqElim
         exact mulBoundInProof_465 D N T hSwapApplyDef_15 (N 2) θ _ _ ht0Impl hθ.le hTBound_9 hω hSwapApplyDef_22 _ hInrEqElim
-    have h3 : S.finsuppStrictBound (T 3) = maxCoordinateValuation S.finsuppStrictBound T :=
-      le_antisymm ((hHmono_26 F S.finsuppStrictBound T).2 3)
+    have h3 : S.baseValuation (T 3) = maxCoordinateValuation S.baseValuation T :=
+      le_antisymm ((hHmono_26 F S.baseValuation T).2 3)
         (by rw [hSymbol_9, hSwapApplyDef_7, hk]; exact (hle _ _).2 hSwapApplyDef_23.ge)
     obtain ⟨g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog, -⟩ :=
-      addStrictBound_31 D S.finsuppStrictBound S.δ0 T Θ hSwapApplyDef_15 hAddNeOff_5 hLamDistinct_2 finsuppSingle_53 hFrameIdentity_4 hTBound_3 ofMulPow_2 hSwapApplyDef_33 h3 hSwapApplyDef_36 hEdge_9
+      addStrictBound_31 D S.baseValuation S.δ0 T Θ hSwapApplyDef_15 hAddNeOff_5 hLamDistinct_2 finsuppSingle_53 hFrameIdentity_4 hTBound_3 ofMulPow_2 hSwapApplyDef_33 h3 hSwapApplyDef_36 hEdge_9
     simp only [← complexInProof_7] at g1 g2 continuousLinearMapInProof subgroupInProof_2 decayLog
-    have polynomialPadicAlgCl_2 := powPosPos D N hNa S.δ0 hδ T hSumIdentity_64 hSwapApplyDef_15 hLamDistinct_2 ofMulPow_2 θ (wt S.finsuppStrictBound T) ht1Impl hθ
-      hValueNeZero_35 hEquivEqBy_3 ((hMatrixBound_2 3).trans hSwapApplyDef_23.ge) hSwapApplyDef_22 hValueNeZero_18 hω g1 g2 continuousLinearMapInProof subgroupInProof_2 decayLog hz
+    have polynomialPadicAlgCl_2 := powPosPos D N hNa S.δ0 hδ T hSumIdentity_64 hSwapApplyDef_15 hLamDistinct_2 ofMulPow_2 θ (wt S.baseValuation T) ht1Impl hθ
+      hValueNeZero_35 hEquivEqBy_3 ((hMatrixBound_2 3).trans hSwapApplyDef_23.ge) hSwapApplyDef_22 argumentInProof_431 hω g1 g2 continuousLinearMapInProof subgroupInProof_2 decayLog hz
     rw [bIdentity_47] at polynomialPadicAlgCl_2
     intro b hb
     rcases hmem b hb with rfl | rfl
     · exact ⟨hSwapApplyDef, hEquivEqBy_3, by rw [hwc]; exact polynomialPadicAlgCl_2.2⟩
     · exact ⟨hEquivEqBy_3, hSwapApplyDef, by rw [bIdentity_47, hwc]; exact polynomialPadicAlgCl_2.1⟩
 
-theorem primrecSuccIdentity_132 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) : primrecSucc (a * b) = primrecSucc a + primrecSucc b := by
+theorem primrecSuccIdentity_132 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) : ValuationComplexes.ord (a * b) = ValuationComplexes.ord a + ValuationComplexes.ord b := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨y, rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
-  simp [primrecSucc, ← WithZero.coe_mul]
+  simp [ValuationComplexes.ord, ← WithZero.coe_mul]
   ring
 
 theorem ltOfLeOfLtZeroLeLt_2 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (S : DualNumberInProof 2 K F D) (x y : F) (h : S.finsuppStrictBound x < S.finsuppStrictBound y) : logHeightLeFinrank_2 (S.finsuppStrictBound x) < logHeightLeFinrank_2 (S.finsuppStrictBound y) := by
+    (S : DirectionalSystem 2 K F D) (x y : F) (h : S.baseValuation x < S.baseValuation y) : logHeightLeFinrank_2 (S.baseValuation x) < logHeightLeFinrank_2 (S.baseValuation y) := by
   obtain ⟨-, -, -, hnn, hz, -, -, -, -, hle, -⟩ := aNeZero_9
-  have hy : S.finsuppStrictBound y ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le h)
+  have hy : S.baseValuation y ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le h)
   by_contra hc
   push Not at hc
-  by_cases hx : S.finsuppStrictBound x = 0
+  by_cases hx : S.baseValuation x = 0
   · rw [hx, (hz 0).2 rfl] at hc
     exact hy ((hz _).1 (le_antisymm hc (hnn _)))
-  · exact absurd (hle _ _ hy hx (by rw [S.hPrimrecSuccEqZero, S.hPrimrecSuccEqZero]) hc) (not_le.2 h)
+  · exact absurd (hle _ _ hy hx (by rw [S.ord_baseValuation_eq_zero, S.ord_baseValuation_eq_zero]) hc) (not_le.2 h)
 
 theorem mIdentity_43 {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 → F) (m : Γ)
     (hb : ∀ i, w (b i) = m) : maxCoordinateValuation w b = m :=
@@ -1845,28 +1845,28 @@ theorem oneIdentity_411 {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 →
   exact div_self (Real.rpow_pos_of_pos hpos _).ne'
 
 theorem lamIdentity_78 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (h1 : u 1 ≠ 0) (h3 : u 3 ≠ 0) : lam D (existsFrameFlat u) = -lam D u := by
+    (u : Fin 4 → F) (h1 : u 1 ≠ 0) (h3 : u 3 ≠ 0) : lam D (swapCoordinatePairs u) = -lam D u := by
   have h := D.leibniz (u 1 / u 3) (u 3 / u 1)
   rw [show u 1 / u 3 * (u 3 / u 1) = 1 by field_simp, Derivation.map_one_eq_zero, smul_eq_mul,
     smul_eq_mul] at h
-  have e1 : existsFrameFlat u 1 = u 3 := rfl
-  have e3Impl : existsFrameFlat u 3 = u 1 := rfl
+  have e1 : swapCoordinatePairs u 1 = u 3 := rfl
+  have e3Impl : swapCoordinatePairs u 3 = u 1 := rfl
   simp only [lam, subringIdentity]
   rw [e1, e3Impl]
   rw [div_eq_mul_inv, div_eq_mul_inv (D (u 1 / u 3)), inv_div, inv_div]
   linear_combination -h
 
 theorem sumUnivFourLinearCombinationEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    (S : DualNumberInProof 2 K F D) (u : Fin 4 → F) (hs : ∑ i, u i = 0) (hu : ∀ i, u i ≠ 0)
-    (h01Impl : S.finsuppStrictBound (u 0 + u 1) < maxCoordinateValuation S.finsuppStrictBound u) (hM : MatrixAlgCondition u S) : ∀ i, S.finsuppStrictBound (u i) = maxCoordinateValuation S.finsuppStrictBound u := by
-  have h23 : S.finsuppStrictBound (u 2 + u 3) < maxCoordinateValuation S.finsuppStrictBound u := by
+    (S : DirectionalSystem 2 K F D) (u : Fin 4 → F) (hs : ∑ i, u i = 0) (hu : ∀ i, u i ≠ 0)
+    (h01Impl : S.baseValuation (u 0 + u 1) < maxCoordinateValuation S.baseValuation u) (hM : MatrixAlgCondition u S) : ∀ i, S.baseValuation (u i) = maxCoordinateValuation S.baseValuation u := by
+  have h23 : S.baseValuation (u 2 + u 3) < maxCoordinateValuation S.baseValuation u := by
     have e : u 2 + u 3 = -(u 0 + u 1) := by
       rw [Fin.sum_univ_four] at hs
       linear_combination hs
     rw [e, Valuation.map_neg]
     exact h01Impl
-  have pair : ∀ a b : F, S.finsuppStrictBound (a + b) < maxCoordinateValuation S.finsuppStrictBound u → S.finsuppStrictBound a = maxCoordinateValuation S.finsuppStrictBound u →
-      S.finsuppStrictBound b = maxCoordinateValuation S.finsuppStrictBound u := by
+  have pair : ∀ a b : F, S.baseValuation (a + b) < maxCoordinateValuation S.baseValuation u → S.baseValuation a = maxCoordinateValuation S.baseValuation u →
+      S.baseValuation b = maxCoordinateValuation S.baseValuation u := by
     intro a b hab ha
     have e : b = (a + b) + -a := by ring
     rw [e, Valuation.map_add_eq_of_lt_right _ (by rwa [Valuation.map_neg, ha]),
@@ -1874,34 +1874,34 @@ theorem sumUnivFourLinearCombinationEq {K F : Type} [Field K] [Field F] [Algebra
   by_contra hNeInProof
   push Not at hNeInProof
   obtain ⟨k, hk⟩ := hNeInProof
-  have key : (S.finsuppStrictBound (u 0) = maxCoordinateValuation S.finsuppStrictBound u ∨ S.finsuppStrictBound (u 1) = maxCoordinateValuation S.finsuppStrictBound u) →
-      (S.finsuppStrictBound (u 2) = maxCoordinateValuation S.finsuppStrictBound u ∨ S.finsuppStrictBound (u 3) = maxCoordinateValuation S.finsuppStrictBound u) → False := by
+  have key : (S.baseValuation (u 0) = maxCoordinateValuation S.baseValuation u ∨ S.baseValuation (u 1) = maxCoordinateValuation S.baseValuation u) →
+      (S.baseValuation (u 2) = maxCoordinateValuation S.baseValuation u ∨ S.baseValuation (u 3) = maxCoordinateValuation S.baseValuation u) → False := by
     intro h1 h2
-    have a0 : S.finsuppStrictBound (u 0) = maxCoordinateValuation S.finsuppStrictBound u := h1.elim id (pair _ _ (by rwa [add_comm]))
-    have a1 : S.finsuppStrictBound (u 1) = maxCoordinateValuation S.finsuppStrictBound u := pair _ _ h01Impl a0
-    have a2 : S.finsuppStrictBound (u 2) = maxCoordinateValuation S.finsuppStrictBound u := h2.elim id (pair _ _ (by rwa [add_comm]))
-    have a3 : S.finsuppStrictBound (u 3) = maxCoordinateValuation S.finsuppStrictBound u := pair _ _ h23 a2
+    have a0 : S.baseValuation (u 0) = maxCoordinateValuation S.baseValuation u := h1.elim id (pair _ _ (by rwa [add_comm]))
+    have a1 : S.baseValuation (u 1) = maxCoordinateValuation S.baseValuation u := pair _ _ h01Impl a0
+    have a2 : S.baseValuation (u 2) = maxCoordinateValuation S.baseValuation u := h2.elim id (pair _ _ (by rwa [add_comm]))
+    have a3 : S.baseValuation (u 3) = maxCoordinateValuation S.baseValuation u := pair _ _ h23 a2
     fin_cases k
     all_goals first | exact hk a0 | exact hk a1 | exact hk a2 | exact hk a3
   obtain ⟨i, j, hi, hj⟩ := hM
-  suffices hc : ∃ c : K, S.finsuppStrictBound (u j / u i - algebraMap K F c) < 1 by
+  suffices hc : ∃ c : K, S.baseValuation (u j / u i - algebraMap K F c) < 1 by
     obtain ⟨c, hc⟩ := hc
     exact hj c hc
-  have hn0Impl : maxCoordinateValuation S.finsuppStrictBound u ≠ 0 := by
+  have hn0Impl : maxCoordinateValuation S.baseValuation u ≠ 0 := by
     rw [← hi]
     exact (Valuation.ne_zero_iff _).2 (hu i)
-  have hlt : ∀ x : F, S.finsuppStrictBound x < maxCoordinateValuation S.finsuppStrictBound u → S.finsuppStrictBound (x / u i) < 1 := by
+  have hlt : ∀ x : F, S.baseValuation x < maxCoordinateValuation S.baseValuation u → S.baseValuation (x / u i) < 1 := by
     intro x hx
     rw [Valuation.map_div, hi, div_lt_one₀ (lt_of_le_of_ne zero_le (Ne.symm hn0Impl))]
     exact hx
-  by_cases hjn : S.finsuppStrictBound (u j) = maxCoordinateValuation S.finsuppStrictBound u
+  by_cases hjn : S.baseValuation (u j) = maxCoordinateValuation S.baseValuation u
   · by_cases hij : j = i
     · subst hij
       refine ⟨1, ?_⟩
       rw [div_self (hu j), map_one, sub_self, Valuation.map_zero]
       exact zero_lt_one
     · refine ⟨-1, ?_⟩
-      have hsum : S.finsuppStrictBound (u j + u i) < maxCoordinateValuation S.finsuppStrictBound u := by
+      have hsum : S.baseValuation (u j + u i) < maxCoordinateValuation S.baseValuation u := by
         fin_cases i <;> fin_cases j
         all_goals first
           | exact absurd rfl hij
@@ -1925,70 +1925,70 @@ theorem sumUnivFourLinearCombinationEq {K F : Type} [Field K] [Field F] [Algebra
       exact hlt _ hsum
   · refine ⟨0, ?_⟩
     rw [map_zero, sub_zero]
-    exact hlt _ (lt_of_le_of_ne (Finset.le_sup (f := fun i => S.finsuppStrictBound (u i)) (Finset.mem_univ j))
+    exact hlt _ (lt_of_le_of_ne (Finset.le_sup (f := fun i => S.baseValuation (u i)) (Finset.mem_univ j))
       hjn)
 
 theorem primrecSuccEqMax_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (S : DualNumberInProof 2 K F D) (δ : F → F) (b : Fin 4 → F) (m : Γ) (hm : m ≠ 0)
-    (hb : ∀ i, S.finsuppStrictBound (b i) = m) :
-    primrecSucc (maxInProof D S.finsuppStrictBound δ b) = 0 ∧ logHeightLeFinrank_2 (maxInProof D S.finsuppStrictBound δ b) = logHeightLeFinrank_2 (S.finsuppStrictBound (pointSubmodule_2 D δ b 0)) ^ 4 := by
+    (S : DirectionalSystem 2 K F D) (δ : F → F) (b : Fin 4 → F) (m : Γ) (hm : m ≠ 0)
+    (hb : ∀ i, S.baseValuation (b i) = m) :
+    ValuationComplexes.ord (maxInProof D S.baseValuation δ b) = 0 ∧ logHeightLeFinrank_2 (maxInProof D S.baseValuation δ b) = logHeightLeFinrank_2 (S.baseValuation (pointSubmodule_2 D δ b 0)) ^ 4 := by
   obtain ⟨hmul, hdivImpl, hpowImpl, hnn, hz, -⟩ := aNeZero_9
   have hpos : 0 < logHeightLeFinrank_2 m := lt_of_le_of_ne (hnn m) (fun h => hm ((hz m).1 h.symm))
-  have hc : ¬ S.finsuppStrictBound (b 0) < S.finsuppStrictBound (b 1) := by rw [hb, hb]; exact lt_irrefl _
-  have hnA := mIdentity_43 S.finsuppStrictBound b m hb
+  have hc : ¬ S.baseValuation (b 0) < S.baseValuation (b 1) := by rw [hb, hb]; exact lt_irrefl _
+  have hnA := mIdentity_43 S.baseValuation b m hb
   refine ⟨?_, ?_⟩
   · unfold maxInProof
     rw [hnA, ← hb 0, ← map_pow, ← Valuation.map_div]
-    exact S.hPrimrecSuccEqZero _
+    exact S.ord_baseValuation_eq_zero _
   · unfold maxInProof
     rw [if_neg hc, hnA, hdivImpl, hpowImpl, map_mul, map_mul, map_pow, hmul, hmul, hpowImpl, hb 0, hb 1]
     field_simp
 
 theorem powLeMatrix_35 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (u : Fin 4 → F) (hu : LevelSeven.SubMatrixRelEqCases D u) (S : DualNumberInProof 2 K F D) (L Θ : Γ)
+    (D : Derivation K F F) (u : Fin 4 → F) (hu : LevelSeven.FourTermSolution D u) (S : DirectionalSystem 2 K F D) (L Θ : Γ)
     (hN : Arithmetic.FourTermFunctionFields.PrimrecSuccOneCondition u S L Θ) (hZImpl : Arithmetic.FourTermFunctionFields.DirPrimrecSuccCondition u S Θ) :
-    MatrixAlgCondition u S → S.finsuppStrictBound 2 ^ 4 * Θ ^ 2 ≤ matrixInProof_43 D S.finsuppStrictBound S.δ0 u := by
+    MatrixAlgCondition u S → S.baseValuation 2 ^ 4 * Θ ^ 2 ≤ matrixInProof_43 D S.baseValuation S.δ0 u := by
   intro hM
   have inlInr := hN
   obtain ⟨-, -, hFrameIdentity_4, hEdge_9, hTBound_3, ⟨-, h01Impl, argumentInProof_16, -⟩, -⟩ := inlInr
   obtain ⟨hmul, -, hpowImpl, hnn, hz, -, -, hmax, -, hle, -, habs, hap, -⟩ := aNeZero_9
-  obtain ⟨ValuationSubringRelativeInequality, hna, aevalInProof_81⟩ := habs F S.finsuppStrictBound
+  obtain ⟨ValuationSubringRelativeInequality, hna, aevalInProof_81⟩ := habs F S.baseValuation
   have hallImpl := sumUnivFourLinearCombinationEq S u hu.eq hu.ne h01Impl hM
-  have hAlgebraMapEqBy_5 : ∀ i, S.finsuppStrictBound (existsFrameFlat u i) = maxCoordinateValuation S.finsuppStrictBound u := by
+  have hAlgebraMapEqBy_5 : ∀ i, S.baseValuation (swapCoordinatePairs u i) = maxCoordinateValuation S.baseValuation u := by
     intro i
-    fin_cases i <;> simp [existsFrameFlat, hallImpl]
-  have hLtIrreflStrictBound : sumIdentityUnfoldEq S.finsuppStrictBound u = u := by simp [sumIdentityUnfoldEq, hallImpl]
-  have hSwapApplyDef_6 : sumIdentityUnfoldEq S.finsuppStrictBound (existsFrameFlat u) = existsFrameFlat u := by simp [sumIdentityUnfoldEq, hAlgebraMapEqBy_5]
-  have hn0Impl : maxCoordinateValuation S.finsuppStrictBound u ≠ 0 := by
+    fin_cases i <;> simp [swapCoordinatePairs, hallImpl]
+  have hLtIrreflStrictBound : sumIdentityUnfoldEq S.baseValuation u = u := by simp [sumIdentityUnfoldEq, hallImpl]
+  have hSwapApplyDef_6 : sumIdentityUnfoldEq S.baseValuation (swapCoordinatePairs u) = swapCoordinatePairs u := by simp [sumIdentityUnfoldEq, hAlgebraMapEqBy_5]
+  have hn0Impl : maxCoordinateValuation S.baseValuation u ≠ 0 := by
     rw [← hallImpl 0]
     exact (Valuation.ne_zero_iff _).2 (hu.ne 0)
   obtain ⟨ht1Impl, hValuePos_26, hValueNeZero_35, hOneStrictBound_3, hb⟩ := sqrtStrictBound_3 K F D u hu S L Θ hN hZImpl
   rw [hLtIrreflStrictBound] at hb argumentInProof_16
   obtain ⟨-, -, factInProof_2⟩ := hb u (by simp)
-  obtain ⟨-, -, hIsRatBound⟩ := hb (existsFrameFlat u) (by simp)
-  rw [oneIdentity_411 S.finsuppStrictBound u _ hn0Impl hallImpl] at factInProof_2
-  rw [oneIdentity_411 S.finsuppStrictBound (existsFrameFlat u) _ hn0Impl hAlgebraMapEqBy_5] at hIsRatBound
+  obtain ⟨-, -, hIsRatBound⟩ := hb (swapCoordinatePairs u) (by simp)
+  rw [oneIdentity_411 S.baseValuation u _ hn0Impl hallImpl] at factInProof_2
+  rw [oneIdentity_411 S.baseValuation (swapCoordinatePairs u) _ hn0Impl hAlgebraMapEqBy_5] at hIsRatBound
   obtain ⟨hlam, htA, -, -, -⟩ := factInProof_2
   obtain ⟨-, hEquivEqMul, hZModEqSpan, -, -⟩ := hIsRatBound
-  have hc' : ¬ logHeightLeFinrank_2 (S.finsuppStrictBound (existsFrameFlat u 0)) < logHeightLeFinrank_2 (S.finsuppStrictBound (existsFrameFlat u 1)) := by
+  have hc' : ¬ logHeightLeFinrank_2 (S.baseValuation (swapCoordinatePairs u 0)) < logHeightLeFinrank_2 (S.baseValuation (swapCoordinatePairs u 1)) := by
     rw [hAlgebraMapEqBy_5, hAlgebraMapEqBy_5]
     exact lt_irrefl _
   simp only [one_mul] at htA hEquivEqMul hZModEqSpan
   rw [if_neg hc'] at hZModEqSpan
-  have h2 : S.finsuppStrictBound 2 < 1 := by simpa using S.small
-  obtain ⟨-, hsG, -, -, -, hMatrixGt_2⟩ := addStrictBound_31 D S.finsuppStrictBound S.δ0 u Θ hu.ne (hu.off 0 1 (by decide))
+  have h2 : S.baseValuation 2 < 1 := by simpa using S.small
+  obtain ⟨-, hsG, -, -, -, hMatrixGt_2⟩ := addStrictBound_31 D S.baseValuation S.δ0 u Θ hu.ne (hu.off 0 1 (by decide))
     hlam h2 hFrameIdentity_4 hTBound_3 (valueNeZero_586 K F) (by rw [hallImpl, hallImpl]) (hallImpl 3) argumentInProof_16 hEdge_9
-  have hSwapApplyDef_18 : logHeightLeFinrank_2 (maxCoordinateValuation S.finsuppStrictBound u) ≠ 0 := fun h => hn0Impl ((hz _).1 h)
+  have hSwapApplyDef_18 : logHeightLeFinrank_2 (maxCoordinateValuation S.baseValuation u) ≠ 0 := fun h => hn0Impl ((hz _).1 h)
   have hSwapApplyDef_26 := hMatrixGt_2 (ltOfLeOfLtZeroLeLt_2 S _ _ (by rw [hallImpl 1]; exact h01Impl))
   rw [hallImpl 1, hallImpl 3, div_self hSwapApplyDef_18, Real.sqrt_one, mul_one] at hSwapApplyDef_26
   have hPowBound_86 : MaxCondition_41 ValuationSubringRelativeInequality S.δ0 := by
-    have h := hap F S.finsuppStrictBound S.δ0 S.subgroupEquivIdentity
-    rwa [show (fun g => logHeightLeFinrank_2 (S.finsuppStrictBound g)) = ⇑ValuationSubringRelativeInequality from funext fun g => (aevalInProof_81 g).symm] at h
+    have h := hap F S.baseValuation S.δ0 S.base_isApproximateDerivation
+    rwa [show (fun g => logHeightLeFinrank_2 (S.baseValuation g)) = ⇑ValuationSubringRelativeInequality from funext fun g => (aevalInProof_81 g).symm] at h
   have hD := pointSubmoduleLeMax_10 D ValuationSubringRelativeInequality hna S.δ0 hPowBound_86 u hu.eq hu.ne (fun i => by rw [aevalInProof_81, aevalInProof_81, hallImpl, hallImpl])
     hlam
   simp only [← aevalInProof_81] at htA hEquivEqMul hZModEqSpan hsG hSwapApplyDef_26 hValueNeZero_35 hOneStrictBound_3 ht1Impl
   set θ := Real.sqrt (logHeightLeFinrank_2 Θ) with eNNRealOfReal_14
-  set κ := zilberPinkHeightsIdentity (ValuationSubringRelativeInequality 2) θ with hLogIdentity_6
+  set κ := boundFactor (ValuationSubringRelativeInequality 2) θ with hLogIdentity_6
   have hValueNonneg_22 : 0 ≤ κ := le_trans hValuePos_26.le (le_trans (le_max_right _ _) (le_max_left _ _))
   have ht0Impl : 0 < ValuationSubringRelativeInequality 2 := hValueNeZero_35.2
   have hOneLeExp : θ < 1 := hValueNeZero_35.1
@@ -2001,35 +2001,35 @@ theorem powLeMatrix_35 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Fiel
   have hInrEqRename : ∀ x y r, ValuationSubringRelativeInequality x < r → ValuationSubringRelativeInequality y < r → ValuationSubringRelativeInequality (x - y) < r := fun x y r hx hy => by
     rw [sub_eq_add_neg]
     exact (hna _ _).trans_lt (max_lt hx (by rwa [hneg]))
-  have hdd : ValuationSubringRelativeInequality (D (tA D (existsFrameFlat u)) / lam D u) ≤ κ * θ := by
-    have e : D (tA D (existsFrameFlat u)) / lam D u =
-        -(adjoinEqA D (existsFrameFlat u) 1 - tA D (existsFrameFlat u) - tA D (existsFrameFlat u) ^ 2) := by
+  have hdd : ValuationSubringRelativeInequality (D (tA D (swapCoordinatePairs u)) / lam D u) ≤ κ * θ := by
+    have e : D (tA D (swapCoordinatePairs u)) / lam D u =
+        -(adjoinEqA D (swapCoordinatePairs u) 1 - tA D (swapCoordinatePairs u) - tA D (swapCoordinatePairs u) ^ 2) := by
       rw [adjoinEqA, lamIdentity_78 D u (hu.ne 1) (hu.ne 3), div_neg]
       ring
     rw [e, hneg]
     refine hsub _ _ _ (hsub _ _ _ hZModEqSpan hEquivEqMul) ?_
     rw [AbsoluteValue.map_pow]
-    nlinarith [ValuationSubringRelativeInequality.nonneg (tA D (existsFrameFlat u))]
+    nlinarith [ValuationSubringRelativeInequality.nonneg (tA D (swapCoordinatePairs u))]
   have hU : ValuationSubringRelativeInequality (u 1 / u 3) = 1 := by
     rw [map_div₀, aevalInProof_81, aevalInProof_81, hallImpl, hallImpl, div_self hSwapApplyDef_18]
-  have hc1 : ValuationSubringRelativeInequality (1 + tA D u + tA D (existsFrameFlat u)) = 1 := by
-    have hlt1 : ValuationSubringRelativeInequality (tA D u + tA D (existsFrameFlat u)) < ValuationSubringRelativeInequality 1 := by
+  have hc1 : ValuationSubringRelativeInequality (1 + tA D u + tA D (swapCoordinatePairs u)) = 1 := by
+    have hlt1 : ValuationSubringRelativeInequality (tA D u + tA D (swapCoordinatePairs u)) < ValuationSubringRelativeInequality 1 := by
       rw [AbsoluteValue.map_one]
       exact lt_of_le_of_lt ((hna _ _).trans (max_le htA hEquivEqMul)) sinInProof_6
     rw [add_assoc, IsNonarchimedean.add_eq_left_of_lt hneg hlt1 hna, AbsoluteValue.map_one]
   set Y := pointSubmodule_2 D S.δ0 u 0 with hAlgebraMapEqAeval
-  set Y' := pointSubmodule_2 D S.δ0 (existsFrameFlat u) 0 with updateLimUnder
+  set Y' := pointSubmodule_2 D S.δ0 (swapCoordinatePairs u) 0 with updateLimUnder
   set M := normLeBoundedContinuousFunction D S.δ0 (u 1 / u 3) ((u 0 + u 1) / u 3) with hMdefImpl
   have hY : ValuationSubringRelativeInequality 2 * θ ≤ max (ValuationSubringRelativeInequality Y) (ValuationSubringRelativeInequality Y') := by
     by_contra hcon
     push Not at hcon
     have hHahnSeriesIdentity := lt_of_le_of_lt (le_max_left _ _) hcon
     have hOneIdentity_12 := lt_of_le_of_lt (le_max_right _ _) hcon
-    have e : (1 + tA D u + tA D (existsFrameFlat u)) * M =
+    have e : (1 + tA D u + tA D (swapCoordinatePairs u)) * M =
         u 1 / u 3 * Y - Y' - (u 0 + u 1) / u 3 * (Y + Y') -
-          (u 1 / u 3 * Y - Y' - (1 + tA D u + tA D (existsFrameFlat u)) * M -
+          (u 1 / u 3 * Y - Y' - (1 + tA D u + tA D (swapCoordinatePairs u)) * M -
             (u 0 + u 1) / u 3 * (Y + Y')) := by ring
-    have hlt : ValuationSubringRelativeInequality ((1 + tA D u + tA D (existsFrameFlat u)) * M) < ValuationSubringRelativeInequality 2 * θ := by
+    have hlt : ValuationSubringRelativeInequality ((1 + tA D u + tA D (swapCoordinatePairs u)) * M) < ValuationSubringRelativeInequality 2 * θ := by
       rw [e]
       refine hInrEqRename _ _ _ (hInrEqRename _ _ _ (hInrEqRename _ _ _ ?_ hOneIdentity_12) ?_) ?_
       · rw [AbsoluteValue.map_mul, hU, one_mul]
@@ -2044,35 +2044,35 @@ theorem powLeMatrix_35 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Fiel
     rw [AbsoluteValue.map_mul, hc1, one_mul, hSwapApplyDef_26] at hlt
     exact lt_irrefl _ hlt
   have hyuImpl := primrecSuccEqMax_2 D S S.δ0 u _ hn0Impl hallImpl
-  have hya := primrecSuccEqMax_2 D S S.δ0 (existsFrameFlat u) _ hn0Impl hAlgebraMapEqBy_5
-  have hyyImpl : matrixInProof_43 D S.finsuppStrictBound S.δ0 u = max (maxInProof D S.finsuppStrictBound S.δ0 u) (maxInProof D S.finsuppStrictBound S.δ0 (existsFrameFlat u)) := by
+  have hya := primrecSuccEqMax_2 D S S.δ0 (swapCoordinatePairs u) _ hn0Impl hAlgebraMapEqBy_5
+  have hyyImpl : matrixInProof_43 D S.baseValuation S.δ0 u = max (maxInProof D S.baseValuation S.δ0 u) (maxInProof D S.baseValuation S.δ0 (swapCoordinatePairs u)) := by
     simp only [matrixInProof_43, maxMatrix, hLtIrreflStrictBound, hSwapApplyDef_6]
   have hT0Impl : 0 ≤ ValuationSubringRelativeInequality 2 * θ := mul_nonneg ht0Impl.le hValuePos_26.le
-  have hMatrixEqBy_41 : (ValuationSubringRelativeInequality 2 * θ) ^ 4 ≤ logHeightLeFinrank_2 (matrixInProof_43 D S.finsuppStrictBound S.δ0 u) := by
+  have hMatrixEqBy_41 : (ValuationSubringRelativeInequality 2 * θ) ^ 4 ≤ logHeightLeFinrank_2 (matrixInProof_43 D S.baseValuation S.δ0 u) := by
     rw [hyyImpl, hmax, hyuImpl.2, hya.2, ← aevalInProof_81, ← aevalInProof_81]
     rcases le_max_iff.1 hY with h | h
     · exact (pow_le_pow_left₀ hT0Impl h 4).trans (le_max_left _ _)
     · exact (pow_le_pow_left₀ hT0Impl h 4).trans (le_max_right _ _)
-  have hAlgOfSizeEqBy_8 : logHeightLeFinrank_2 (S.finsuppStrictBound 2 ^ 4 * Θ ^ 2) = (ValuationSubringRelativeInequality 2 * θ) ^ 4 := by
+  have hAlgOfSizeEqBy_8 : logHeightLeFinrank_2 (S.baseValuation 2 ^ 4 * Θ ^ 2) = (ValuationSubringRelativeInequality 2 * θ) ^ 4 := by
     rw [hmul, hpowImpl, hpowImpl, ← aevalInProof_81, mul_pow, show θ ^ 4 = (θ ^ 2) ^ 2 by ring, eNNRealOfReal_14,
       Real.sq_sqrt (hnn Θ)]
   have hPowEqPowPos_34 : 0 < (ValuationSubringRelativeInequality 2 * θ) ^ 4 := pow_pos (mul_pos ht0Impl hValuePos_26) 4
-  have hL0Impl : S.finsuppStrictBound 2 ^ 4 * Θ ^ 2 ≠ 0 := by
+  have hL0Impl : S.baseValuation 2 ^ 4 * Θ ^ 2 ≠ 0 := by
     intro h
     rw [h, (hz 0).2 rfl] at hAlgOfSizeEqBy_8
     linarith
-  have hR0Impl : matrixInProof_43 D S.finsuppStrictBound S.δ0 u ≠ 0 := by
+  have hR0Impl : matrixInProof_43 D S.baseValuation S.δ0 u ≠ 0 := by
     intro h
     rw [h, (hz 0).2 rfl] at hMatrixEqBy_41
     linarith
-  have hPrimrecSuccEqDivOne : primrecSucc (S.finsuppStrictBound 2 ^ 4 * Θ ^ 2) = 0 := by
-    have memComplSingletonIff : S.finsuppStrictBound 2 ^ 4 ≠ 0 := left_ne_zero_of_mul hL0Impl
-    rw [primrecSuccIdentity_132 _ _ memComplSingletonIff (pow_ne_zero _ hFrameIdentity_4), ← map_pow, S.hPrimrecSuccEqZero, pow_two,
+  have hPrimrecSuccEqDivOne : ValuationComplexes.ord (S.baseValuation 2 ^ 4 * Θ ^ 2) = 0 := by
+    have argumentInProof_436 : S.baseValuation 2 ^ 4 ≠ 0 := left_ne_zero_of_mul hL0Impl
+    rw [primrecSuccIdentity_132 _ _ argumentInProof_436 (pow_ne_zero _ hFrameIdentity_4), ← map_pow, S.ord_baseValuation_eq_zero, pow_two,
       primrecSuccIdentity_132 _ _ hFrameIdentity_4 hFrameIdentity_4, hEdge_9]
     rfl
-  have hPrimrecSuccIdentity_36 : primrecSucc (matrixInProof_43 D S.finsuppStrictBound S.δ0 u) = 0 := by
+  have hPrimrecSuccIdentity_36 : ValuationComplexes.ord (matrixInProof_43 D S.baseValuation S.δ0 u) = 0 := by
     rw [hyyImpl]
-    rcases max_choice (maxInProof D S.finsuppStrictBound S.δ0 u) (maxInProof D S.finsuppStrictBound S.δ0 (existsFrameFlat u)) with h | h <;> rw [h]
+    rcases max_choice (maxInProof D S.baseValuation S.δ0 u) (maxInProof D S.baseValuation S.δ0 (swapCoordinatePairs u)) with h | h <;> rw [h]
     · exact hyuImpl.1
     · exact hya.1
   exact hle _ _ hL0Impl hR0Impl (by rw [hPrimrecSuccEqDivOne, hPrimrecSuccIdentity_36]) (hAlgOfSizeEqBy_8 ▸ hMatrixEqBy_41)
@@ -2155,7 +2155,7 @@ theorem maxIdentity_109 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
     (b : Fin 4 → F) (hs : ∑ i, b i = 0) (hb : ∀ i, b i ≠ 0) (h01Impl : N (b 0) ≤ N (b 1))
     (h23 : N (b 2) ≤ N (b 3)) (t θ κ ω ω' : ℝ) (ht : N 2 = t) (ht1Impl : t < 1) (hθ : 0 < θ)
     (hValueNeZero_35 : θ < 1 ∧ 0 < t) (hValueNonneg_22 : 0 ≤ κ) (hκ : κ < 1) (hω : 0 ≤ ω) (hScIdentity_4 : 0 ≤ ω')
-    (hS : PairFilterLogUpdateCommData N D δ b ω ω' t θ κ) (hS' : PairFilterLogUpdateCommData N D δ (existsFrameFlat b) ω' ω t θ κ)
+    (hS : PairFilterLogUpdateCommData N D δ b ω ω' t θ κ) (hS' : PairFilterLogUpdateCommData N D δ (swapCoordinatePairs b) ω' ω t θ κ)
     (π : Equiv.Perm (Fin 4)) (hπ : π = 1 ∨ (π = Equiv.swap 0 1 ∧ N (b 0) = N (b 1))) (c : F)
     (hc : c = 1 / 7 ∨ (c = 0 ∧ N (b 0) = N (b 1))) :
     max (ω * N (pointSubmodule_2 D δ' (b ∘ π) c)) (κ * SubgroupEquivSubmoduleCondition N D δ b ω ω' t θ) =
@@ -2396,8 +2396,8 @@ theorem equivIdentity_25 {F : Type} (b : Fin 4 → F) :
   simp [Equiv.swap_apply_def]
 
 theorem arithmeticEq_33 {F : Type} (b : Fin 4 → F) :
-    existsFrameFlat b 0 = b 2 ∧ existsFrameFlat b 1 = b 3 ∧ existsFrameFlat b 2 = b 0 ∧ existsFrameFlat b 3 = b 1 := by
-  simp [existsFrameFlat]
+    swapCoordinatePairs b 0 = b 2 ∧ swapCoordinatePairs b 1 = b 3 ∧ swapCoordinatePairs b 2 = b 0 ∧ swapCoordinatePairs b 3 = b 1 := by
+  simp [swapCoordinatePairs]
 
 theorem mvPolynomialEqMul_30 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (δ : F → F) (u : Fin 4 → F) (hu : ∀ i, u i ≠ 0) (hl : lam D u ≠ 0) (h2 : (2 : F) ≠ 0) :
@@ -2414,7 +2414,7 @@ theorem lamIdentity_118 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
     (N : AbsoluteValue F ℝ) (hN : IsNonarchimedean N) (δ : F → F) (hδ : MaxCondition_41 N δ)
     (b : Fin 4 → F) (hb : ∀ i, b i ≠ 0) (h01Impl : N (b 0) ≤ N (b 1)) (t θ κ ω ω' : ℝ)
     (ht : N 2 = t) (ht1Impl : t < 1) (hθ : 0 < θ) (hValueNonneg_22 : 0 ≤ κ) (hκ : κ < 1) (hω : 0 ≤ ω)
-    (hScIdentity_4 : 0 ≤ ω') (hS : PairFilterLogUpdateCommData N D δ b ω ω' t θ κ) (hS' : PairFilterLogUpdateCommData N D δ (existsFrameFlat b) ω' ω t θ κ)
+    (hScIdentity_4 : 0 ≤ ω') (hS : PairFilterLogUpdateCommData N D δ b ω ω' t θ κ) (hS' : PairFilterLogUpdateCommData N D δ (swapCoordinatePairs b) ω' ω t θ κ)
     (h23 : N (b 2) = N (b 3)) (c : F) (hc : c = 1 / 7 ∨ (c = 0 ∧ N (b 0) = N (b 1)))
     (h2 : (2 : F) ≠ 0) :
     lam D (b ∘ Equiv.swap (2 : Fin 4) 3) = lam D b * (1 - subringIdentity D (b 2 / b 3) / lam D b) ∧
@@ -2430,16 +2430,16 @@ theorem lamIdentity_118 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
   have ac := arithmeticEq_33 b
   have equivPerm := equivIdentity_25 b
   have t0 : 0 ≤ t := ht ▸ N.nonneg 2
-  have hSwapApplyDef_17 : N (existsFrameFlat b 0) = N (existsFrameFlat b 1) := by rw [ac.1, ac.2.1, h23]
+  have hSwapApplyDef_17 : N (swapCoordinatePairs b 0) = N (swapCoordinatePairs b 1) := by rw [ac.1, ac.2.1, h23]
   have hSwapApplyDef_5 := (hHS_6 hSwapApplyDef_17).1
-  have hL' : lam D (existsFrameFlat b) = -lam D b := by
+  have hL' : lam D (swapCoordinatePairs b) = -lam D b := by
     unfold lam
     rw [ac.2.1, ac.2.2.2, subringIdentityIdentity_61 D _ _ (hb 3) (hb 1), subringIdentityIdentity_61 D _ _ (hb 1) (hb 3)]
     ring
-  have hEquivEqMul : tA D (existsFrameFlat b) = -(subringIdentity D (b 2 / b 3) / lam D b) := by
+  have hEquivEqMul : tA D (swapCoordinatePairs b) = -(subringIdentity D (b 2 / b 3) / lam D b) := by
     unfold tA; rw [hL', ac.1, ac.2.1, div_neg]
   have hSubringIdentityIdentity_5 : D (subringIdentity D (b 2 / b 3) / lam D b) / lam D b =
-      adjoinEqA D (existsFrameFlat b) 1 + subringIdentity D (b 2 / b 3) / lam D b - (subringIdentity D (b 2 / b 3) / lam D b) ^ 2 := by
+      adjoinEqA D (swapCoordinatePairs b) 1 + subringIdentity D (b 2 / b 3) / lam D b - (subringIdentity D (b 2 / b 3) / lam D b) ^ 2 := by
     unfold adjoinEqA; rw [hEquivEqMul, hL', map_neg, neg_div_neg_eq]; ring
   have hLamIdentity_25 : lam D (b ∘ Equiv.swap (2 : Fin 4) 3) =
       lam D b * (1 - subringIdentity D (b 2 / b 3) / lam D b) := by
@@ -2450,9 +2450,9 @@ theorem lamIdentity_118 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
     rw [subringIdentityIdentity_61 D _ _ (hb 1) (hb 3), subringIdentityIdentity_61 D _ _ (hb 2) (hb 3)]
     ring
   have hZInProof : t * θ ≤ SubgroupEquivSubmoduleCondition N D δ b ω ω' t θ := le_max_left _ _
-  have hAddEqCeilLtAddOne_4 : arithmeticInProof_306 N (existsFrameFlat b) = 0 := by
+  have hAddEqCeilLtAddOne_4 : arithmeticInProof_306 N (swapCoordinatePairs b) = 0 := by
     unfold arithmeticInProof_306; simp only [hSwapApplyDef_17, lt_self_iff_false, ↓reduceIte]
-  have hElimSubmoduleIdentity : ω' * N (pointSubmodule_2 D δ (existsFrameFlat b) 0) ≤ SubgroupEquivSubmoduleCondition N D δ b ω ω' t θ := by
+  have hElimSubmoduleIdentity : ω' * N (pointSubmodule_2 D δ (swapCoordinatePairs b) 0) ≤ SubgroupEquivSubmoduleCondition N D δ b ω ω' t θ := by
     unfold SubgroupEquivSubmoduleCondition; rw [hAddEqCeilLtAddOne_4]; exact (le_max_right _ _).trans (le_max_right _ _)
   generalize hL : lam D b = L at *
   generalize htBImpl : subringIdentity D (b 2 / b 3) / L = tB at *
@@ -2470,7 +2470,7 @@ theorem lamIdentity_118 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
     have := hCells_3; rwa [hEquivEqMul, AbsoluteValue.map_neg] at this
   have hPowEqBy_454 : ω' * N (tB ^ 2) ≤ κ * θ := by
     rw [pow_two]; exact mulLeM_12 N _ _ _ _ hScIdentity_4 hNeZeroIffExists_2 hAbsoluteValueIdentity_3.le
-  have hz' : ω' * N (adjoinEqA D (existsFrameFlat b) 1) ≤ κ * θ := by
+  have hz' : ω' * N (adjoinEqA D (swapCoordinatePairs b) 1) ≤ κ * θ := by
     have := hEvalDistinct_2; simp only [hSwapApplyDef_17, lt_self_iff_false, ↓reduceIte] at this; exact this
   have hDerivativeEqPos : ω' * N (D tB / L) ≤ κ * θ := by
     rw [hSubringIdentityIdentity_5]
@@ -2528,10 +2528,10 @@ theorem lamIdentity_118 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
   rw [hL, htBImpl] at sumFinsuppEquivProdFinsuppInProof_2
   have hMatrixGt_2 : ω' * N (normLeBoundedContinuousFunction D δ (b 1 / b 3) tB) ≤ SubgroupEquivSubmoduleCondition N D δ b ω ω' t θ := by
     have e : normLeBoundedContinuousFunction D δ (b 1 / b 3) tB =
-        (normLeBoundedContinuousFunction D δ (b 1 / b 3) tB + pointSubmodule_2 D δ (existsFrameFlat b) 0) - pointSubmodule_2 D δ (existsFrameFlat b) 0 := by ring
+        (normLeBoundedContinuousFunction D δ (b 1 / b 3) tB + pointSubmodule_2 D δ (swapCoordinatePairs b) 0) - pointSubmodule_2 D δ (swapCoordinatePairs b) 0 := by ring
     rw [e]
     refine mulLeM_11 N hN _ _ _ _ hScIdentity_4 ?_ hElimSubmoduleIdentity
-    calc ω' * N (normLeBoundedContinuousFunction D δ (b 1 / b 3) tB + pointSubmodule_2 D δ (existsFrameFlat b) 0)
+    calc ω' * N (normLeBoundedContinuousFunction D δ (b 1 / b 3) tB + pointSubmodule_2 D δ (swapCoordinatePairs b) 0)
         ≤ ω' * (t * max (N tB) (N (D tB / L))) := by
           rw [← ht]; exact mul_le_mul_of_nonneg_left sumFinsuppEquivProdFinsuppInProof_2 hScIdentity_4
       _ = t * max (ω' * N tB) (ω' * N (D tB / L)) := by
@@ -2663,7 +2663,7 @@ theorem maxIdentity_96 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriv
     (b : Fin 4 → F) (hs : ∑ i, b i = 0) (hb : ∀ i, b i ≠ 0) (h01Impl : N (b 0) ≤ N (b 1))
     (h23 : N (b 2) ≤ N (b 3)) (t θ κ ω ω' : ℝ) (ht : N 2 = t) (ht1Impl : t < 1) (hθ : 0 < θ)
     (hValueNeZero_35 : θ < 1 ∧ 0 < t) (hValueNonneg_22 : 0 ≤ κ) (hκ : κ < 1) (hω : 0 ≤ ω) (hScIdentity_4 : 0 ≤ ω')
-    (hS : PairFilterLogUpdateCommData N D δ b ω ω' t θ κ) (hS' : PairFilterLogUpdateCommData N D δ (existsFrameFlat b) ω' ω t θ κ)
+    (hS : PairFilterLogUpdateCommData N D δ b ω ω' t θ κ) (hS' : PairFilterLogUpdateCommData N D δ (swapCoordinatePairs b) ω' ω t θ κ)
     (π : Equiv.Perm (Fin 4))
     (hπ : (π = Equiv.swap 2 3 ∧ N (b 2) = N (b 3)) ∨
       (π = Equiv.swap 0 1 * Equiv.swap 2 3 ∧ N (b 0) = N (b 1) ∧ N (b 2) = N (b 3))) (c : F)
@@ -2831,25 +2831,25 @@ theorem maxIdentity_96 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deriv
       map_div₀, hu1, div_one]
 
 
-theorem bIdentity_43 {F : Type} (b : Fin 4 → F) : existsFrameFlat (existsFrameFlat b) = b := by
+theorem bIdentity_43 {F : Type} (b : Fin 4 → F) : swapCoordinatePairs (swapCoordinatePairs b) = b := by
   funext i; fin_cases i <;> rfl
 
 theorem finCasesEquivEq_6 {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 → F) :
-    sumIdentityUnfoldEq w (existsFrameFlat b) = existsFrameFlat (sumIdentityUnfoldEq w b) := by
+    sumIdentityUnfoldEq w (swapCoordinatePairs b) = swapCoordinatePairs (sumIdentityUnfoldEq w b) := by
   funext i
   by_cases h1 : w (b 1) < w (b 0) <;> by_cases h3 : w (b 3) < w (b 2) <;>
-    fin_cases i <;> simp [sumIdentityUnfoldEq, existsFrameFlat, h1, h3, Equiv.swap_apply_def]
+    fin_cases i <;> simp [sumIdentityUnfoldEq, swapCoordinatePairs, h1, h3, Equiv.swap_apply_def]
 
 theorem permIdentity_3 {F : Type} [Field F] (w : Valuation F Γ) (v : Fin 4 → F) :
-    (∃ σ : Perm (Fin 4), sumIdentityUnfoldEq w v = v ∘ σ) ∧ ∃ σ : Perm (Fin 4), existsFrameFlat (sumIdentityUnfoldEq w v) = v ∘ σ := by
+    (∃ σ : Perm (Fin 4), sumIdentityUnfoldEq w v = v ∘ σ) ∧ ∃ σ : Perm (Fin 4), swapCoordinatePairs (sumIdentityUnfoldEq w v) = v ∘ σ := by
   obtain ⟨σ, hσ⟩ : ∃ σ : Perm (Fin 4), sumIdentityUnfoldEq w v = v ∘ σ := ⟨_ * _, rfl⟩
   refine ⟨⟨σ, hσ⟩, σ * (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3), ?_⟩
-  have e : existsFrameFlat (sumIdentityUnfoldEq w v) =
+  have e : swapCoordinatePairs (sumIdentityUnfoldEq w v) =
       sumIdentityUnfoldEq w v ∘ ⇑(Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 : Perm (Fin 4)) := by
-    funext i; fin_cases i <;> simp [existsFrameFlat, Equiv.Perm.mul_apply, Equiv.swap_apply_def]
+    funext i; fin_cases i <;> simp [swapCoordinatePairs, Equiv.Perm.mul_apply, Equiv.swap_apply_def]
   rw [e, hσ]; rfl
 
-theorem iffPushNegLtOfLeOfLt {F : Type} [Field F] (w : Valuation F Γ) (subgroupZMod_3 : ∀ g, primrecSucc (w g) = 0)
+theorem iffPushNegLtOfLeOfLt {F : Type} [Field F] (w : Valuation F Γ) (subgroupZMod_3 : ∀ g, ValuationComplexes.ord (w g) = 0)
     (a b : F) : w a < w b ↔ logHeightLeFinrank_2 (w a) < logHeightLeFinrank_2 (w b) := by
   obtain ⟨-, -, -, h0, hz, -, hlt, -, -, hHmono_21, -⟩ := aNeZero_9
   refine ⟨fun hab => ?_, hlt _ _⟩
@@ -2894,7 +2894,7 @@ theorem maxEqPointSubmodule {K F : Type} [Field K] [Field F] [Algebra K F] (D : 
   ring
 
 theorem equivIdentity_27 {F : Type} [Field F] (w w' : Valuation F Γ)
-    (heightLeFinrank : ∀ g, logHeightLeFinrank_2 (w' g) = logHeightLeFinrank_2 (w g)) (subgroupZMod_3 : ∀ g, primrecSucc (w g) = 0) (b : Fin 4 → F) :
+    (heightLeFinrank : ∀ g, logHeightLeFinrank_2 (w' g) = logHeightLeFinrank_2 (w g)) (subgroupZMod_3 : ∀ g, ValuationComplexes.ord (w g) = 0) (b : Fin 4 → F) :
     ∃ π : Perm (Fin 4), sumIdentityUnfoldEq w' b = sumIdentityUnfoldEq w b ∘ π ∧
       ((π = 1 ∨ (π = Equiv.swap 0 1 ∧ logHeightLeFinrank_2 (w (sumIdentityUnfoldEq w b 0)) = logHeightLeFinrank_2 (w (sumIdentityUnfoldEq w b 1)))) ∨
        ((π = Equiv.swap 2 3 ∧ logHeightLeFinrank_2 (w (sumIdentityUnfoldEq w b 2)) = logHeightLeFinrank_2 (w (sumIdentityUnfoldEq w b 3))) ∨
@@ -2947,7 +2947,7 @@ theorem equivIdentity_27 {F : Type} [Field F] (w w' : Valuation F Γ)
             Or.inl (Or.inl rfl)⟩
 
 theorem equivEqPointSubmodule {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w w' : Valuation F Γ) (heightLeFinrank : ∀ g, logHeightLeFinrank_2 (w' g) = logHeightLeFinrank_2 (w g)) (subgroupZMod_3 : ∀ g, primrecSucc (w g) = 0)
+    (w w' : Valuation F Γ) (heightLeFinrank : ∀ g, logHeightLeFinrank_2 (w' g) = logHeightLeFinrank_2 (w g)) (subgroupZMod_3 : ∀ g, ValuationComplexes.ord (w g) = 0)
     (δ' : F → F) (b : Fin 4 → F) :
     ∃ π : Perm (Fin 4), ∃ c : F,
       ((π = 1 ∨ (π = Equiv.swap 0 1 ∧ logHeightLeFinrank_2 (w (sumIdentityUnfoldEq w b 0)) = logHeightLeFinrank_2 (w (sumIdentityUnfoldEq w b 1)))) ∨
@@ -2990,22 +2990,22 @@ theorem equivEqPointSubmodule {K F : Type} [Field K] [Field F] [Algebra K F] (D 
 
 
 theorem yNePrimrecSucc_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (u : Fin 4 → F) (hu : LevelSeven.SubMatrixRelEqCases D u) (S : DualNumberInProof 2 K F D) (L Θ : Γ)
+    (D : Derivation K F F) (u : Fin 4 → F) (hu : LevelSeven.FourTermSolution D u) (S : DirectionalSystem 2 K F D) (L Θ : Γ)
     (hN : Arithmetic.FourTermFunctionFields.PrimrecSuccOneCondition u S L Θ) (hZImpl : Arithmetic.FourTermFunctionFields.DirPrimrecSuccCondition u S Θ) :
-    ∃ Y, Y ≠ 0 ∧ primrecSucc Y = 0 ∧ Y < max (matrixInProof_43 D S.finsuppStrictBound S.δ0 u) (S.finsuppStrictBound 2 ^ 4 * Θ ^ 2) ∧
-      ∀ d, ∀ b ∈ [u, existsFrameFlat u],
-        logLeNatAbs (max (maxMatrix D (S.w d) (S.δ d) b) Y) = logLeNatAbs (max (maxMatrix D S.finsuppStrictBound S.δ0 b) Y) := by
+    ∃ Y, Y ≠ 0 ∧ ValuationComplexes.ord Y = 0 ∧ Y < max (matrixInProof_43 D S.baseValuation S.δ0 u) (S.baseValuation 2 ^ 4 * Θ ^ 2) ∧
+      ∀ d, ∀ b ∈ [u, swapCoordinatePairs u],
+        logSize (max (maxMatrix D (S.w d) (S.δ d) b) Y) = logSize (max (maxMatrix D S.baseValuation S.δ0 b) Y) := by
   obtain ⟨hmul, -, hpowImpl, h0, -, -, hlt, hmax, hlg, -, hex, habs, happ, -, hstar⟩ := aNeZero_9
   obtain ⟨ht1Impl, hθ, hValueNeZero_35, hκ, hH⟩ := sqrtStrictBound_3 K F D u hu S L Θ hN hZImpl
-  obtain ⟨N, hSwapApplyDef_38, complexInProof_7⟩ := habs F S.finsuppStrictBound
-  set t := logHeightLeFinrank_2 (S.finsuppStrictBound 2) with adicAbvAddLeMax_2
+  obtain ⟨N, hSwapApplyDef_38, complexInProof_7⟩ := habs F S.baseValuation
+  set t := logHeightLeFinrank_2 (S.baseValuation 2) with adicAbvAddLeMax_2
   set θ := Real.sqrt (logHeightLeFinrank_2 Θ) with hpqInProof
-  set κ := zilberPinkHeightsIdentity t θ with algebraMapIntermediateField_7
-  have hEvalEqNorm : (⇑N : F → ℝ) = fun g => logHeightLeFinrank_2 (S.finsuppStrictBound g) := funext complexInProof_7
+  set κ := boundFactor t θ with algebraMapIntermediateField_7
+  have hEvalEqNorm : (⇑N : F → ℝ) = fun g => logHeightLeFinrank_2 (S.baseValuation g) := funext complexInProof_7
   have ht : N 2 = t := complexInProof_7 2
   have htposImpl : 0 < t := hValueNeZero_35.2
   have hLtOfLtOfLeIdentity_5 : 0 < κ := lt_of_lt_of_le hθ (le_trans (le_max_right _ _) (le_max_left _ _))
-  have hValueNonneg : MaxCondition_41 N S.δ0 := by rw [hEvalEqNorm]; exact happ F S.finsuppStrictBound S.δ0 S.subgroupEquivIdentity
+  have hValueNonneg : MaxCondition_41 N S.δ0 := by rw [hEvalEqNorm]; exact happ F S.baseValuation S.δ0 S.base_isApproximateDerivation
   have hMulEqLeMulOfOneLeRight : ∀ d, MaxCondition_41 N (S.δ d) := fun d => by
     have e : (fun g => logHeightLeFinrank_2 (S.w d g)) = (⇑N : F → ℝ) :=
       funext fun g => (hstar K F D S d g).trans (complexInProof_7 g).symm
@@ -3017,37 +3017,37 @@ theorem yNePrimrecSucc_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Fi
     rw [hmul] at e
     simpa only [complexInProof_7, Nat.cast_ofNat] using e
   have hcyImpl : ∀ B : Fin 4 → F,
-      arithmeticInProof_306 (⇑N) B = if S.finsuppStrictBound (B 0) < S.finsuppStrictBound (B 1) then (1 / 7 : F) else 0 := fun B => by
-    unfold arithmeticInProof_306; rw [complexInProof_7, complexInProof_7]; exact if_congr (iffPushNegLtOfLeOfLt S.finsuppStrictBound S.hPrimrecSuccEqZero _ _).symm rfl rfl
-  have hRangeInclusion : ∀ b, logHeightLeFinrank_2 (maxMatrix D S.finsuppStrictBound S.δ0 b) = (wt S.finsuppStrictBound (sumIdentityUnfoldEq S.finsuppStrictBound b) *
-      N (pointSubmodule_2 D S.δ0 (sumIdentityUnfoldEq S.finsuppStrictBound b) (arithmeticInProof_306 (⇑N) (sumIdentityUnfoldEq S.finsuppStrictBound b)))) ^ 4 := fun b => by
-    rw [hcyImpl, complexInProof_7]; exact maxEqPointSubmodule D S.finsuppStrictBound S.δ0 (sumIdentityUnfoldEq S.finsuppStrictBound b)
+      arithmeticInProof_306 (⇑N) B = if S.baseValuation (B 0) < S.baseValuation (B 1) then (1 / 7 : F) else 0 := fun B => by
+    unfold arithmeticInProof_306; rw [complexInProof_7, complexInProof_7]; exact if_congr (iffPushNegLtOfLeOfLt S.baseValuation S.ord_baseValuation_eq_zero _ _).symm rfl rfl
+  have hRangeInclusion : ∀ b, logHeightLeFinrank_2 (maxMatrix D S.baseValuation S.δ0 b) = (wt S.baseValuation (sumIdentityUnfoldEq S.baseValuation b) *
+      N (pointSubmodule_2 D S.δ0 (sumIdentityUnfoldEq S.baseValuation b) (arithmeticInProof_306 (⇑N) (sumIdentityUnfoldEq S.baseValuation b)))) ^ 4 := fun b => by
+    rw [hcyImpl, complexInProof_7]; exact maxEqPointSubmodule D S.baseValuation S.δ0 (sumIdentityUnfoldEq S.baseValuation b)
   simp only [← complexInProof_7] at hH
-  have valuationAeval := hH (sumIdentityUnfoldEq S.finsuppStrictBound u) (by simp)
-  have hAnalyticOnNhdEqIsOpenBall := hH (existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)) (by simp)
-  have hPowIdentity_9 := bIdentity_43 (sumIdentityUnfoldEq S.finsuppStrictBound u)
+  have valuationAeval := hH (sumIdentityUnfoldEq S.baseValuation u) (by simp)
+  have hAnalyticOnNhdEqIsOpenBall := hH (swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u)) (by simp)
+  have hPowIdentity_9 := bIdentity_43 (sumIdentityUnfoldEq S.baseValuation u)
   rw [hPowIdentity_9] at hAnalyticOnNhdEqIsOpenBall
-  obtain ⟨coreInProof_2, hMc⟩ : ∃ M, M = SubgroupEquivSubmoduleCondition N D S.δ0 (sumIdentityUnfoldEq S.finsuppStrictBound u) (wt S.finsuppStrictBound (sumIdentityUnfoldEq S.finsuppStrictBound u))
-      (wt S.finsuppStrictBound (existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u))) t θ := ⟨_, rfl⟩
+  obtain ⟨coreInProof_2, hMc⟩ : ∃ M, M = SubgroupEquivSubmoduleCondition N D S.δ0 (sumIdentityUnfoldEq S.baseValuation u) (wt S.baseValuation (sumIdentityUnfoldEq S.baseValuation u))
+      (wt S.baseValuation (swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u))) t θ := ⟨_, rfl⟩
   have hMPos : 0 < coreInProof_2 := by
     rw [hMc]; simp only [SubgroupEquivSubmoduleCondition]; exact lt_of_lt_of_le (mul_pos htposImpl hθ) (le_max_left _ _)
   have hMulEqMulPos_13 : 0 ≤ κ * coreInProof_2 := (mul_pos hLtOfLtOfLeIdentity_5 hMPos).le
-  have key : ∀ B ∈ [sumIdentityUnfoldEq S.finsuppStrictBound u, existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)], ∀ b, sumIdentityUnfoldEq S.finsuppStrictBound b = B → ∀ d,
-      ∃ X : ℝ, 0 ≤ X ∧ logHeightLeFinrank_2 (maxMatrix D (S.w d) (S.δ d) b) = (wt S.finsuppStrictBound B * X) ^ 4 ∧
-        max (wt S.finsuppStrictBound B * X) (κ * coreInProof_2) =
-          max (wt S.finsuppStrictBound B * N (pointSubmodule_2 D S.δ0 B (arithmeticInProof_306 (⇑N) B))) (κ * coreInProof_2) := by
+  have key : ∀ B ∈ [sumIdentityUnfoldEq S.baseValuation u, swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u)], ∀ b, sumIdentityUnfoldEq S.baseValuation b = B → ∀ d,
+      ∃ X : ℝ, 0 ≤ X ∧ logHeightLeFinrank_2 (maxMatrix D (S.w d) (S.δ d) b) = (wt S.baseValuation B * X) ^ 4 ∧
+        max (wt S.baseValuation B * X) (κ * coreInProof_2) =
+          max (wt S.baseValuation B * N (pointSubmodule_2 D S.δ0 B (arithmeticInProof_306 (⇑N) B))) (κ * coreInProof_2) := by
     intro B hB b hStepEqLeISup d
     obtain ⟨σ, hσ⟩ : ∃ σ : Perm (Fin 4), B = u ∘ σ := by
-      obtain ⟨⟨σ, hσ⟩, ⟨σ', hσ'⟩⟩ := permIdentity_3 S.finsuppStrictBound u
+      obtain ⟨⟨σ, hσ⟩, ⟨σ', hσ'⟩⟩ := permIdentity_3 S.baseValuation u
       rcases List.mem_pair.mp hB with rfl | rfl
       exacts [⟨σ, hσ⟩, ⟨σ', hσ'⟩]
     have hs : ∑ i, B i = 0 := by
       rw [hσ]; simp only [Function.comp_apply]; rw [Equiv.sum_comp σ u]; exact hu.eq
     have complexInProof_10 : ∀ i, B i ≠ 0 := fun i => by rw [hσ]; exact hu.ne (σ i)
     have hfacts : N (B 0) ≤ N (B 1) ∧ N (B 2) ≤ N (B 3) ∧
-        PairFilterLogUpdateCommData N D S.δ0 B (wt S.finsuppStrictBound B) (wt S.finsuppStrictBound (existsFrameFlat B)) t θ κ ∧
-        PairFilterLogUpdateCommData N D S.δ0 (existsFrameFlat B) (wt S.finsuppStrictBound (existsFrameFlat B)) (wt S.finsuppStrictBound B) t θ κ ∧
-        SubgroupEquivSubmoduleCondition N D S.δ0 B (wt S.finsuppStrictBound B) (wt S.finsuppStrictBound (existsFrameFlat B)) t θ = coreInProof_2 := by
+        PairFilterLogUpdateCommData N D S.δ0 B (wt S.baseValuation B) (wt S.baseValuation (swapCoordinatePairs B)) t θ κ ∧
+        PairFilterLogUpdateCommData N D S.δ0 (swapCoordinatePairs B) (wt S.baseValuation (swapCoordinatePairs B)) (wt S.baseValuation B) t θ κ ∧
+        SubgroupEquivSubmoduleCondition N D S.δ0 B (wt S.baseValuation B) (wt S.baseValuation (swapCoordinatePairs B)) t θ = coreInProof_2 := by
       rcases List.mem_pair.mp hB with rfl | rfl
       · exact ⟨valuationAeval.1, valuationAeval.2.1, valuationAeval.2.2, hAnalyticOnNhdEqIsOpenBall.2.2, hMc.symm⟩
       · rw [hPowIdentity_9]
@@ -3055,7 +3055,7 @@ theorem yNePrimrecSucc_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Fi
         rw [hMc]; simp only [SubgroupEquivSubmoduleCondition, hPowIdentity_9]; congr 1; exact max_comm _ _
     obtain ⟨h01Impl, h23, hS, hS', hZInProof⟩ := hfacts
     obtain ⟨π, c, hπ, hc, hy⟩ :=
-      equivEqPointSubmodule D S.finsuppStrictBound (S.w d) (hstar K F D S d) S.hPrimrecSuccEqZero (S.δ d) b
+      equivEqPointSubmodule D S.baseValuation (S.w d) (hstar K F D S d) S.ord_baseValuation_eq_zero (S.δ d) b
     rw [hStepEqLeISup] at hπ hc hy
     refine ⟨N (pointSubmodule_2 D (S.δ d) (B ∘ π) c), N.nonneg _, ?_, ?_⟩
     · rw [← complexInProof_7] at hy; exact hy
@@ -3083,16 +3083,16 @@ theorem yNePrimrecSucc_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Fi
       show t ^ 4 * (θ ^ 2) ^ 2 = (t * θ) ^ 4 by ring,
       maxIdentity_155 _ _ (le_max_of_le_left (mul_nonneg (valueNonneg_440 _ _) (N.nonneg _)))
         (mul_pos htposImpl hθ).le, max_comm (max _ _) (t * θ)]
-    have e : max (t * θ) (max (wt S.finsuppStrictBound (sumIdentityUnfoldEq S.finsuppStrictBound u) *
-        N (pointSubmodule_2 D S.δ0 (sumIdentityUnfoldEq S.finsuppStrictBound u) (arithmeticInProof_306 (⇑N) (sumIdentityUnfoldEq S.finsuppStrictBound u))))
-        (wt S.finsuppStrictBound (existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)) *
-          N (pointSubmodule_2 D S.δ0 (existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)) (arithmeticInProof_306 (⇑N) (existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)))))) = coreInProof_2 := by
+    have e : max (t * θ) (max (wt S.baseValuation (sumIdentityUnfoldEq S.baseValuation u) *
+        N (pointSubmodule_2 D S.δ0 (sumIdentityUnfoldEq S.baseValuation u) (arithmeticInProof_306 (⇑N) (sumIdentityUnfoldEq S.baseValuation u))))
+        (wt S.baseValuation (swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u)) *
+          N (pointSubmodule_2 D S.δ0 (swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u)) (arithmeticInProof_306 (⇑N) (swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u)))))) = coreInProof_2 := by
       rw [hMc]; rfl
     rw [e, mul_pow]
     exact mul_lt_of_lt_one_left (pow_pos hMPos 4) (pow_lt_one₀ hLtOfLtOfLeIdentity_5.le hκ (by norm_num))
   · intro d b hb
     apply (hlg _ _ (hNeInProof _) (hNeInProof _)).mpr
-    have hb' : sumIdentityUnfoldEq S.finsuppStrictBound b ∈ [sumIdentityUnfoldEq S.finsuppStrictBound u, existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)] := by
+    have hb' : sumIdentityUnfoldEq S.baseValuation b ∈ [sumIdentityUnfoldEq S.baseValuation u, swapCoordinatePairs (sumIdentityUnfoldEq S.baseValuation u)] := by
       rcases List.mem_pair.mp hb with rfl | rfl
       · simp
       · rw [finCasesEquivEq_6]; simp

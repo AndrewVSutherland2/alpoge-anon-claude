@@ -58,7 +58,7 @@ theorem distLePow_35 {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 ≤ ε)
   have : Nonempty E.S.surjectiveIffValuation.T.toLatticeSystem.X := ⟨E.S.isUnitIffEval 0⟩
   have hs : (Finset.univ : Finset (Fin F.M)).Nonempty := ⟨⟨0, F.addBound_30⟩, Finset.mem_univ _⟩
   have hcard : ((Finset.univ : Finset (Fin F.M)).card : ℝ) = F.M := by simp
-  refine LocalImpl.MetricSpaceDivPowTheory.distLePow_38 E.S.surjectiveIffValuation hs F.matrixInProof_23 F.subgroupEquiv_3 F.commuteIdentity
+  refine ResidueTowers.MetricSpaceDivPowTheory.distLePow_38 E.S.surjectiveIffValuation hs F.matrixInProof_23 F.subgroupEquiv_3 F.commuteIdentity
     (fun j _ => ⟨E.S.surjectiveIffValuation.integralIdentityMem _, integralIdentityEqZero_5 _⟩) F.valueNonneg_370 hδ hε (E.A).2 (fun j _ => hc j)
     (by rw [hcard]; exact spanUniv_33) (fun j _ => hβ j) ⟨E.S.surjectiveIffValuation.integralIdentityMem _, integralIdentityEqZero_5 _⟩ (fun j _ => ?_)
   exact (F.distBound_283 j).trans (mul_le_mul_of_nonneg_left (hc j) (E.A).2)

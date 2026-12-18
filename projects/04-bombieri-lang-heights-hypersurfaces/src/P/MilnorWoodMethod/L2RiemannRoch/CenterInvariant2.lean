@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -174,4 +174,4 @@ theorem measurableSpaceInProof : SpaceMeasurableCondition := by
   simp only [Set.mem_univ_pi, mem_closedBall, dist_zero_right]
   exact fun i => (norm_le_pi_norm a i).trans hR
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

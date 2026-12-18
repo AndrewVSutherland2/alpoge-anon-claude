@@ -5,12 +5,12 @@ public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictGtCard
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLeCard
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsGoodCell
 public import P.ResidueBoxFamilies.RationalPointProperty.ExpBound
 public import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 
@@ -26,13 +26,13 @@ namespace ArtinLSeries.Base.SubringMatrixCondition_2.MPosExistsPrimeLtAndLeTwoMu
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates ArtinLSeries.RampProfiles ArtinLSeries.Filter
 
 theorem wLeMatrix_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ c₀ : ℕ, ∀ C c : ℕ, c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ),
-    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ),
+    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R →
     ∀ (W : ℕ) [NeZero W], (16 / ε) ^ m * sc.T ^ c ≤ W → W ≤ N →
-    ∃ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), ∀ α, NeZeroSubmoduleZModData (ζ α) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.logLeArtinLSeries hH
+    ∃ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η), ∀ α, NeZeroSubmoduleZModData (ζ α) := by
+  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.exists_goodCell hH
   refine ⟨mvPolynomialBound, fun ce hce => ⟨max mvPolynomialBound 2, fun C c hc => ?_⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R hS W _ hW hWDvdN
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS W _ hW hWDvdN
   have hcCImpl : mvPolynomialBound ≤ c := le_trans (le_max_left _ _) hc
   have hc2Impl : 2 ≤ c := le_trans (le_max_right _ _) hc
   have hLe_50 : (100 : ℝ) ≤ Θ := hS.leTransLe
@@ -44,13 +44,13 @@ theorem wLeMatrix_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have hε0 : 0 < ε := hS.ε_pos
   obtain ⟨-, -, hPowBound_72, -⟩ := hS.wide
-  have hAddBound_15 : (1 : ℝ) ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap).β := (one_le_pow₀ coefficientNormInProof).trans hPowBound_72
-  have logInProof_149 : (1 : ℝ) ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap).β * sc.T :=
+  have hAddBound_15 : (1 : ℝ) ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl argumentInProof_413).β := (one_le_pow₀ coefficientNormInProof).trans hPowBound_72
+  have logInProof_149 : (1 : ℝ) ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl argumentInProof_413).β * sc.T :=
     one_le_mul_of_one_le_of_one_le hAddBound_15 coefficientNormInProof
   have he : sc.e ≤ (sc.T ^ mvPolynomialBound)⁻¹ := by
-    rw [hS.isDedekindDomainNeIsIntegral.fderivEqElim]
+    rw [hS.scales.fderivEqElim]
     exact inv_anti₀ (pow_pos hT0Impl _) (pow_le_pow_right₀ coefficientNormInProof hce)
-  have hG : ((expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap).β * sc.T) ^ mvPolynomialBound ≤ sc.G :=
+  have hG : ((expMulPos h η hS.hh hS.hη hS.existsCongr kl argumentInProof_413).β * sc.T) ^ mvPolynomialBound ≤ sc.G :=
     (pow_le_pow_right₀ logInProof_149 hcCImpl).trans hS.hExistsCongrBound
   have hByIdentity_449 : (1 : ℝ) ≤ 4 / ε := by
     rw [le_div_iff₀ hε0]; linarith [hS.cardDepLe]
@@ -71,7 +71,7 @@ theorem wLeMatrix_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
   have hMulLeMulOfNonnegLeftIdentity_3 : (q₀ : ℝ) ≤ sc.T := by linarith
   have expInProof_148 : (q₀ : ℝ) ≤ 16 / ε :=
     hByIdentity_802.trans ((div_le_div_iff_of_pos_right hε0).2 (by norm_num))
-  have hexpImpl : Real.exp (((kl + hMap : ℕ) : ℝ) * η) ≤ (q₀ : ℝ) * (1 - 1 / sc.T) := by
+  have hexpImpl : Real.exp (((kl + argumentInProof_413 : ℕ) : ℝ) * η) ≤ (q₀ : ℝ) * (1 - 1 / sc.T) := by
     have h1 := NatCastCeilEqCeilToNNRealOneTheory.expBound_134 hS.hη hS.existsCongr hε0 hS.cardDepLe hS.hLogIdentity hS.finCasesEq
     have h2 : (3 : ℝ) / 4 ≤ 1 - 1 / sc.T := by
       have : 1 / sc.T ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hcoordEach_2
@@ -90,12 +90,12 @@ theorem wLeMatrix_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
     have hW1Impl : (1 : ℝ) ≤ W := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne W)
     have h1 : Real.log W ≤ Real.log N := Real.log_le_log (by linarith) (by exact_mod_cast hWDvdN)
     linarith [hS.expBound_3]
-  have key : ∀ α : matrixInProof_2 κ m, ∃ ζ : NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), NeZeroSubmoduleZModData ζ := by
+  have key : ∀ α : matrixInProof_2 κ m, ∃ ζ : NeZeroFamZModCellData w sc W ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η), NeZeroSubmoduleZModData ζ := by
     intro α
     obtain ⟨hon, hst, hle, -⟩ :=
       NatCastCeilEqCeilToNNRealOneTheory.ofApplyLeLog hS.hh hS.hη hS.existsCongr hε0 hS.cardDepLe hS.m_pos hS.hLogIdentity hS.finCasesEq (α.2 : ℕ)
-    refine hC w sc (expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap) ⟨⟨he, hS.hExistsCongrBound_2⟩, ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory.coefficientNormOneLePow hS.wide hcCImpl⟩ hG
-      q₀ hq₀ hMulLeMulOfNonnegLeftIdentity_3 0 (kl + hMap) (zero_add _).le hexpImpl _ m hS.natAbsLeSubgroup hst hle hon ?_ W hqW hMvPolynomialPrimeCompl
+    refine hC w sc (expMulPos h η hS.hh hS.hη hS.existsCongr kl argumentInProof_413) ⟨⟨he, hS.hExistsCongrBound_2⟩, ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory.coefficientNormOneLePow hS.wide hcCImpl⟩ hG
+      q₀ hq₀ hMulLeMulOfNonnegLeftIdentity_3 0 (kl + argumentInProof_413) (zero_add _).le hexpImpl _ m hS.natAbsLeSubgroup hst hle hon ?_ W hqW hMvPolynomialPrimeCompl
     intro j μ hNeInProof
     by_contra hno
     apply hNeInProof

@@ -21,7 +21,7 @@ def PrimesScaleCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Ara
   (∀ P ∈ primesInProof_5 W.scale, ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (α γ : σ)
     (a : σ × Fin n → ℝ≥0) (k : ℕ), α ≠ γ → SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) →
     2 * k + 8 ≤ ⌈W.scale ^ 10⌉₊ →
-    ArithmeticCondition_5 (W.matrixNeZero P) (zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3) α γ a k (W.subringMembershipScale_2 k (∑ q, (a q : ℝ)))) ∧
+    ArithmeticCondition_5 (W.matrixNeZero P) (windowSecondMoment W.scale W.subringMembershipScale_3) α γ a k (W.subringMembershipScale_2 k (∑ q, (a q : ℝ)))) ∧
   ∀ (k : ℕ) (s : ℝ), (k : ℝ) ≤ W.scale → 0 ≤ s → s ≤ W.scale →
     0 ≤ W.subringMembershipScale_2 k s ∧
       W.subringMembershipScale_2 k s ≤ n * ((leCeilPrimes W.naturalInProof_14 W.scale : ℕ) : ℝ) ^ 2 / (2 * W.logScale_3 ^ 2)
@@ -67,12 +67,12 @@ private theorem powBoundInProof_425 {J : ℝ} {P : Nat.Primes} (hP : P ∈ prime
   obtain ⟨h₁, h₂⟩ := Finset.mem_Icc.mp (Finset.mem_filter.mp (Finset.mem_subtype.mp hP)).1
   exact ⟨h₁, Nat.ceil_le.mp h₁, (Nat.le_floor_iff (by positivity)).mp h₂⟩
 
-private theorem lamNonneg_12 {n k t J lam zilberPinkHeightsIdentity m s P : ℝ} (hn : 0 ≤ n) (hnt : n ≤ t)
-    (ht : 20 ≤ t) (htJ : t ^ 7 ≤ J) (realInProof_51 : 0 ≤ zilberPinkHeightsIdentity) (hLamBound_10 : zilberPinkHeightsIdentity ≤ 2 / 5 * lam ^ 2) (hm : 0 ≤ m)
+private theorem lamNonneg_12 {n k t J lam argumentInProof_168 m s P : ℝ} (hn : 0 ≤ n) (hnt : n ≤ t)
+    (ht : 20 ≤ t) (htJ : t ^ 7 ≤ J) (realInProof_51 : 0 ≤ argumentInProof_168) (hLamBound_10 : argumentInProof_168 ≤ 2 / 5 * lam ^ 2) (hm : 0 ≤ m)
     (hm' : m ≤ 2 * t ^ 2) (hk : 0 ≤ k) (hk' : k ≤ J) (hs : 0 ≤ s) (hs' : s ≤ J)
     (hP : J ^ 10 ≤ P) :
-    0 ≤ t⁻¹ ^ 2 * (n * zilberPinkHeightsIdentity) + 2 * n * k * (2 + 2 * n + n * s) * (m + 1) ^ 2 * lam ^ 2 / P ∧
-      t⁻¹ ^ 2 * (n * zilberPinkHeightsIdentity) + 2 * n * k * (2 + 2 * n + n * s) * (m + 1) ^ 2 * lam ^ 2 / P ≤
+    0 ≤ t⁻¹ ^ 2 * (n * argumentInProof_168) + 2 * n * k * (2 + 2 * n + n * s) * (m + 1) ^ 2 * lam ^ 2 / P ∧
+      t⁻¹ ^ 2 * (n * argumentInProof_168) + 2 * n * k * (2 + 2 * n + n * s) * (m + 1) ^ 2 * lam ^ 2 / P ≤
         n * lam ^ 2 / (2 * t ^ 2) := by
   have ht₀ : 0 < t := by linarith
   have hJImpl : 20 ≤ J := ht.trans ((le_self_pow₀ (by linarith) (by norm_num)).trans htJ)
@@ -91,7 +91,7 @@ private theorem lamNonneg_12 {n k t J lam zilberPinkHeightsIdentity m s P : ℝ}
             _ ≤ J ^ 7 := by gcongr
       _ = J ^ 10 := by ring
       _ ≤ P := hP
-  have h₁ : t⁻¹ ^ 2 * (n * zilberPinkHeightsIdentity) ≤ n * (2 / 5 * lam ^ 2) / t ^ 2 := by
+  have h₁ : t⁻¹ ^ 2 * (n * argumentInProof_168) ≤ n * (2 / 5 * lam ^ 2) / t ^ 2 := by
     rw [inv_pow, ← div_eq_inv_mul]
     gcongr
   have h₂ : 2 * n * k * (2 + 2 * n + n * s) * (m + 1) ^ 2 * lam ^ 2 / P ≤

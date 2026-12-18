@@ -23,8 +23,8 @@ def MatrixSymplecticGroupCondition_16 : Prop :=
             h (τ, z) * ε c * expInProof_2 M τ z c
 
 def ArithmeticAbelianHeightsCondition_343 : Prop :=
-  MatrixIsSymmCondition_2 → MatrixSiegelCondition_67 → MatrixSiegelCondition_48 → MatrixSiegelCondition_52 →
-    MatrixSiegelCondition_32 → MatrixSiegelCondition_17 → MatrixSiegelCondition_36 →
-    MatrixSymplecticGroupCondition_16 → MatrixSiegelCondition_41 → MatrixSiegelCondition_142
+  MatrixIsSymmCondition_2 → ThetaTorsionMatchExtends → ThetaMatchHolomorphicLift → ThetaMatchLiftQuasiPeriodic →
+    QuasiPeriodicEntireMapIsAffine → ThetaFiberIsLatticeCoset → AffineThetaMatchSymplectic →
+    MatrixSymplecticGroupCondition_16 → ExistsCongruentThetaNullNeZero → ThetaMapFiberNearbyParams
 
 end Arithmetic.AbelianHeights

@@ -52,10 +52,10 @@ theorem cardBound_227 {Ω α : Type*} [Fintype Ω] [Nonempty Ω] (Y : Ω → α)
     have hp : 0 < p := hPPos a ha
     have hp' : p ≠ 0 := hp.ne'
     have hx : 0 < Real.exp (-Φ a) / (Z * p) := div_pos (Real.exp_pos _) (mul_pos hAlgebraMapEqBy_3 hp)
-    have differentiableOnEqExp := Real.log_le_sub_one_of_pos hx
+    have argumentInProof_397 := Real.log_le_sub_one_of_pos hx
     rw [Real.log_div (Real.exp_pos _).ne' (mul_pos hAlgebraMapEqBy_3 hp).ne', Real.log_exp,
-      Real.log_mul hAlgebraMapEqBy_3.ne' hp.ne'] at differentiableOnEqExp
-    have h2 := mul_le_mul_of_nonneg_left differentiableOnEqExp hp.le
+      Real.log_mul hAlgebraMapEqBy_3.ne' hp.ne'] at argumentInProof_397
+    have h2 := mul_le_mul_of_nonneg_left argumentInProof_397 hp.le
     have h3 : p * (Real.exp (-Φ a) / (Z * p) - 1) = Real.exp (-Φ a) / Z - p := by
       field_simp
     rw [h3] at h2

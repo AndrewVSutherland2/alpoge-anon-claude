@@ -117,8 +117,8 @@ theorem sqrtBound_16 {T Θ N o : ℝ} (hT : 100 ≤ T) (hΘ : 100 ≤ Θ) (hPowB
       _ = w ^ 9000 := one_mul _
   · rw [e4, div_eq_mul_inv 5 T, hPointSubmoduleBound]; exact X.trans algebraMapIdentity_6
   · rw [e4, div_eq_mul_inv 5 T, hPointSubmoduleBound]; exact X.trans (by linarith)
-  · have subNeZero : T ^ (1 / 1000 : ℝ) = u ^ 10 := by rw [← hupImpl 10]; norm_num
-    rw [subNeZero]
+  · have argumentInProof_440 : T ^ (1 / 1000 : ℝ) = u ^ 10 := by rw [← hupImpl 10]; norm_num
+    rw [argumentInProof_440]
     calc 2 * N * Θ ^ 2 ≤ 2 * u ^ 5 * u ^ 2 :=
           mul_le_mul (mul_le_mul_of_nonneg_left extInProof_19 (by norm_num)) (pow_le_pow_left₀ hFrameIdentity_4 hMulLeU 2)
             (by positivity) (mul_nonneg (by norm_num) (pow_nonneg hu0.le 5))

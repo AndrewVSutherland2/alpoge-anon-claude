@@ -57,7 +57,7 @@ theorem eNNRealIdentity {S : Type} [Fintype S] {P : S → ValuationSubring K} (i
   exact ⟨_, by simp only [map_pow, map_prod, a, Finset.prod_const_one, one_pow], fun s' e => q ⟨s', e⟩⟩
 variable [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K} {μ : ValuationSubring K → ℕ} {ν m : ℕ} {g g' : K} {γ γ' : O.ValueGroup}
 variable (D ν O m g γ) in
-def subringInProof_2 : Prop := ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ ν) γ
+def subringInProof_2 : Prop := ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O m (g * π ^ ν) γ
 omit [CharZero k] in
 theorem subringInProof_2.smul (a : subringInProof_2 O D ν m g γ) (l : O.valuation h * γ ≤ γ') (e : g' = h * g) : subringInProof_2 O D ν m g' γ' := fun π u => by
   rw [e, mul_assoc]
@@ -66,7 +66,7 @@ omit [CharZero k] in
 theorem subringInProof_2.smImpl {γ : O.ValueGroup} (a : subringInProof_2 O D ν m g γ) (l : h ∈ O) (e : g' = h * g) : subringInProof_2 O D ν m g' γ := a.smul (mul_le_of_le_one_left' ((O.valuation_le_one_iff h).2 l)) e
 variable (f : subringInProof_4 z D)
 include f
-theorem subringIffValuation (uniformBounds_2 : RelativeInequalityAtCardCondition) (d : KillKillData k O) {u : σ → K} {i : σ} (v : IsTranscendenceBasisValuation k O u i) (w : IooCarrierCondition O (u i)) (e : μ O = 0) :
+theorem subringIffValuation (uniformBounds_2 : BoundedByJacobianPowCardCondition) (d : KillKillData k O) {u : σ → K} {i : σ} (v : IsTranscendenceBasisValuation k O u i) (w : IooCarrierCondition O (u i)) (e : μ O = 0) :
     subringInProof_2 O D (m - m ⌈/⌉ μ O) m g 1 ↔ O.valuation (g * u i ^ m) ≤ O.valuation (evalInProof D u ^ m) := by
   have a := fun g => (uniformBounds_2 k K f.fg σ z D f O d).2.1 u i m g 1 v w
   rw [e, ceilDiv_zero, Nat.sub_zero, map_pow, ← one_mul (O.valuation (evalInProof D u) ^ m)]
@@ -100,7 +100,7 @@ theorem existsMvPolynomialIdeal (natDegreeBound : UpdateSubringCondition) (b : K
     exact c' τ r'
   refine ⟨u, A, C, q, p, ⟨n, Finset.subset_union_left.trans s, fun U o w x => singleMembership U o fun τ r => (U.valuation_le_one_iff τ).1 ?_⟩, a, c⟩
   simpa only [map_mul, map_pow, x, one_pow, one_mul] using (U.valuation_le_one_iff _).2 (w _ (s (Finset.mem_union_right _ (Finset.mem_image_of_mem _ r))))
-theorem sMemEval (natDegreeBound : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (b : K) (tr : Transcendental k b) (hb : ∀ O, μ O ≠ 0 → b ∈ O) (e : ℕ) (T : ValuationSubring K → Finset K) (hT : ∀ O, ∀ t ∈ T O, t ∈ O)
+theorem sMemEval (natDegreeBound : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (b : K) (tr : Transcendental k b) (hb : ∀ O, μ O ≠ 0 → b ∈ O) (e : ℕ) (T : ValuationSubring K → Finset K) (hT : ∀ O, ∀ t ∈ T O, t ∈ O)
     (T₀ : Finset K) (singleMembership : ∀ O, KillKillData k O → (∀ t ∈ T₀, t ∈ O) → μ O = 1) (factorialBoundIdentity : ∀ Φ : Set K, Φ.Finite → ∃ m > 0, ∃ t ≠ 0, ∀ φ ∈ Φ, subalgebraInProof_8 D μ m (fun _ => 1) (φ * t))
     (𝒢 : Set (ValuationSubring K)) (valuationEqOne_13 : ∀ O ∈ 𝒢, ∃ (u : σ → K) (i : σ), IsTranscendenceBasisValuation k O u i) (fin : {O ∈ 𝒢 | μ O = 0}.Finite) (R : ℕ → Submodule k K) (fg : ∀ m, (R m).FG)
     (coeffIffRange : ∀ m, ∀ g ∈ R m, subalgebraInProof_8 D μ m (fun _ => 1) g) (pu : ∀ m g, (∀ O ∈ 𝒢, subringInProof_2 O D (m - m ⌈/⌉ μ O) m g 1) → g ∈ R m) (N : Finset K → (σ → K) → σ → ValuationSubring K → Prop)
@@ -135,13 +135,13 @@ theorem sMemEval (natDegreeBound : UpdateSubringCondition) (uniformBounds_2 : Re
   obtain ⟨O, rfl⟩ : ∃ O : {O ∈ 𝒢 | μ O = 0}, O.1 = U := ⟨⟨U, s, z⟩, rfl⟩
   have analyticAtGtPolynomial := fun g => subringIffValuation (m := m) (g := g) f uniformBounds_2 (comapInProof _ s) (v O) (w O) z
   have le := (analyticAtGtPolynomial _).1 (p _ s 1 x)
-  have hAlgebraMapNeZero_2 := (w O).1
-  have n0 : 1 * t * u O (i O) ^ m ≠ 0 := mul_ne_zero (mul_ne_zero one_ne_zero t0) (pow_ne_zero _ hAlgebraMapNeZero_2)
+  have argumentInProof_406 := (w O).1
+  have n0 : 1 * t * u O (i O) ^ m ≠ 0 := mul_ne_zero (mul_ne_zero one_ne_zero t0) (pow_ne_zero _ argumentInProof_406)
   have j0Impl : evalInProof D (u O) ^ m ≠ 0 := fun y => n0 (by simpa only [y, map_zero, le_zero_iff, map_eq_zero] using le)
   obtain ⟨j, argInProof⟩ := finrankEqSubmodule (comapInProof _ s) (w O) ((O.1.valuation_le_one_iff _).1 ((map_div₀ _ _ _).trans_le (div_le_one_of_le₀ le zero_le))) (div_ne_zero n0 j0Impl)
   have e0 : O.1.valuation (t / u O (i O) ^ j * u O (i O) ^ m) = O.1.valuation (evalInProof D (u O) ^ m) := by
     rw [show t / u O (i O) ^ j * u O (i O) ^ m = 1 * t * u O (i O) ^ m / evalInProof D (u O) ^ m / u O (i O) ^ j * evalInProof D (u O) ^ m by field_simp, map_mul, map_div₀, argInProof, map_pow,
-      div_self (pow_ne_zero _ ((map_ne_zero _).2 hAlgebraMapNeZero_2)), one_mul]
+      div_self (pow_ne_zero _ ((map_ne_zero _).2 argumentInProof_406)), one_mul]
   have a0 := (analyticAtGtPolynomial _).2 e0.le
   have mulNotMemNonunits : u O (i O) ∈ O.1 := (O.1.valuation_le_one_iff _).1 (w O).2.1.le
   rcases le_or_gt (C O) j with l | l

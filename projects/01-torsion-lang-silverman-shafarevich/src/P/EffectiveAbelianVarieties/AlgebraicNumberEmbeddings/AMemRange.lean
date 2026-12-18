@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.Invariant
+import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.IsGaloisAlgebraicNumbers
 import P.EffectiveAbelianVarieties.EtaleCoordinates.EtaleCoordinates
 
 namespace AllData
@@ -44,7 +44,7 @@ theorem strictMonoEqValuation : Nonempty (AlgebraicNumbers →+* ℂ) := by
   exact ⟨(IsAlgClosed.lift : AlgebraicNumbers →ₐ[ℚ] ℂ)⟩
 
 theorem aMemRange [NumberField K] {z : AlgebraicNumbers} (h : ∀ g : DualCondition K, g.1 z = z) : z ∈ K := by
-  have := C2Impl.detIdentityLeM K
+  have := C2Impl.isGalois_algebraicNumbers K
   have h1 : z ∈ (⊥ : IntermediateField K AlgebraicNumbers) := by
     rw [← InfiniteGalois.fixedField_fixingSubgroup ⊥, IntermediateField.fixingSubgroup_bot]
     intro g

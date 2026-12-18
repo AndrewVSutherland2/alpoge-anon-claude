@@ -56,7 +56,7 @@ theorem algOfSizeAeval {G : ℕ → ℕ} (toSInProof : SizeCalculus.AlgOfSizeQuo
   simpa using boundedDegreeMvPolynomial_22 (σ := ι) (g := g) 1 (by simp [Nat.one_le_two_pow])
 
 theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTranscendentalCondition_13) (hC : TranscendentalPolynomialCondition)
-    (hD : ValuationConditionArithmetic_5) {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G) (E : FieldCharZeroCharZeroQuotData) (s ρ : ℕ)
+    (hD : ValuationConditionArithmetic_5) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G) (E : FieldCharZeroCharZeroQuotData) (s ρ : ℕ)
     {ι α β : Type} [Fintype ι] [Fintype α] [Fintype β] [Nonempty E.τ] (w : ι → E.K) (θ : α → ι) (u : β → ι)
     (T : E.τ → α) (hw : E.FamImpl s w) (hcard : card α + card β + ρ ≤ s) (expInProof_156 : w ∘ θ ∘ T = E.y)
     (honeImpl : ∃ a, w (θ a) = 1) (hu : w ∘ u ≠ 0) (L : Type) [Field L] [CharZero L] [Algebra E.K L] (Z : L)
@@ -99,22 +99,22 @@ theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTra
   have hquot : ∀ (p : MvPolynomial (Option ι) ℤ), Bounded (s + 3) p → AlgOfSize (G (s + 3)) E'.y (aeval lt p) :=
     fun p hp => algOfSizeAeval toSInProof E' lt hAlgOfSizeIdentity_53 p hp
   set g1 := G^[4] s with hg1
-  have hAddEqValuationCondition : G (s + 3) ≤ g1 := ValuationCondition.powBoundInProof_4 hG (i := 3) (ValuationCondition.addLeMax hG 3 s)
-  have hOneLeSqrtIdentity : s ≤ g1 := ValuationCondition.bLePow hG 4 s
+  have hAddEqValuationCondition : G (s + 3) ≤ g1 := IsGrowthFunction.powBoundInProof_4 hG (i := 3) (IsGrowthFunction.add_le_iterate hG 3 s)
+  have hOneLeSqrtIdentity : s ≤ g1 := IsGrowthFunction.le_iterate hG 4 s
   have hCardinalEqCard : Fintype.card E'.τ ≤ g1 := by
     change Fintype.card (Option E.τ) ≤ g1
     rw [Fintype.card_option]
-    exact (Nat.succ_le_succ hw.1).trans ((ValuationCondition.addLeMax hG 1 s).trans (ValuationCondition.powLeSize hG (by norm_num) le_rfl))
+    exact (Nat.succ_le_succ hw.1).trans ((IsGrowthFunction.add_le_iterate hG 1 s).trans (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl))
   have hCardEqBy_21 : Fintype.card (β × α × α) ≤ g1 := by
     rw [Fintype.card_prod, Fintype.card_prod, ← mul_assoc]
     have h1 : Fintype.card β * Fintype.card α ≤ G^[1] s :=
-      ValuationCondition.mulLeMax hG (i := 0) (by simp; omega) (by simp; omega)
+      IsGrowthFunction.mul_le_iterate_succ hG (i := 0) (by simp; omega) (by simp; omega)
     have h2 : Fintype.card β * Fintype.card α * Fintype.card α ≤ G^[2] s :=
-      ValuationCondition.mulLeMax hG h1 (by have := ValuationCondition.bLePow hG 1 s; omega)
-    exact h2.trans (ValuationCondition.powLeSize hG (by norm_num) le_rfl)
+      IsGrowthFunction.mul_le_iterate_succ hG h1 (by have := IsGrowthFunction.le_iterate hG 1 s; omega)
+    exact h2.trans (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl)
   have cardInProof_137 : Fintype.card (Option ι) ≤ g1 := by
     rw [Fintype.card_option]
-    exact (Nat.succ_le_succ hw.2.1).trans ((ValuationCondition.addLeMax hG 1 s).trans (ValuationCondition.powLeSize hG (by norm_num) le_rfl))
+    exact (Nat.succ_le_succ hw.2.1).trans ((IsGrowthFunction.add_le_iterate hG 1 s).trans (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl))
   have hPrimeIdentity_5 : E'.FamImpl g1 pr := ⟨hCardinalEqCard, hCardEqBy_21, fun q => algOfSize hAddEqValuationCondition (by rw [← hAevalIdentity_111]; exact hquot _ (hspImpl q))⟩
   have hFamIdentity_23 : ∀ k, g1 ≤ k → E'.FamImpl k xs := fun k hk => ⟨hCardinalEqCard.trans hk, cardInProof_137.trans hk, fun o =>
     algOfSize (hAddEqValuationCondition.trans hk) (by rw [← hAevalIdentity_208]; exact hquot _ (hBoundedDegreeEqBy_7 o))⟩
@@ -153,7 +153,7 @@ theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTra
       rw [algebraicIndependent_unique_type_iff]
       exact fun h => h (hIsAlgebraicEqIsIntegral o)
     obtain ⟨P, hPb, hP0, i, hPi⟩ := hMem_2 E' (G g1) (Fin (n + 2)) Unit t (fun _ => xs o) hFtImpl
-      ⟨hFtImpl.1, by rw [Fintype.card_unit]; have := ValuationCondition.valuationStrictBound_2 hG g1; omega, fun _ => ((hFamIdentity_23 (G g1) (ValuationCondition.valuationStrictBound_2 hG g1).le).2.2 o)⟩ hnot
+      ⟨hFtImpl.1, by rw [Fintype.card_unit]; have := IsGrowthFunction.lt_apply hG g1; omega, fun _ => ((hFamIdentity_23 (G g1) (IsGrowthFunction.lt_apply hG g1).le).2.2 o)⟩ hnot
     cases i
     rw [addBoundCls] at hP0 hPi ⊢
     exact hB E.K L Z hZImpl (n + 2) (G (G g1)) a (c o) P hAlgebraicIndependentIdentity_27 hPb hP0 hPi
@@ -177,7 +177,7 @@ theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTra
       rw [hDEqCof o, map_mul, mul_assoc]
     rw [h2, h1]
   obtain ⟨nn, hnn, hprim⟩ := hPL E' (G g1) (Fin (n + 2)) (Option ι) t xs hFtImpl
-    (hFamIdentity_23 (G g1) (ValuationCondition.valuationStrictBound_2 hG g1).le) hIsAlgebraicEqIsIntegral
+    (hFamIdentity_23 (G g1) (IsGrowthFunction.lt_apply hG g1).le) hIsAlgebraicEqIsIntegral
   obtain ⟨F, monicInProof_34, hScaleRootsCof⟩ := degreeEqZero hAlgebraicIndependentIdentity_4 x' nn (fun o => (W o).scaleRoots (cof o))
     (fun o => (hQ o).1) (fun o => (hQ o).2)
   set y : L := ∑ o, (nn o : L) * x' o with hy
@@ -191,8 +191,8 @@ theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTra
     simp only [algebraMapInProof_213, map_mul, map_intCast]
     ring
   have hIsHomogeneousEqBy := hC E.K L Z hZImpl (n + 2) (mvPolynomialInProof_20 + 1) a b F monicInProof_34 (by intro P; rw [← hyb, ← addBoundCls]; exact hScaleRootsCof P)
-  obtain ⟨N, submoduleInProof_12, inlInr, hNle, hMvPolynomialEqZero_2⟩ := polynomialEqZero_4 hG hInt quotInProof_4 E' (G g1) (n + 2) t hFtImpl pr
-    (hCardEqBy_21.trans (ValuationCondition.valuationStrictBound_2 hG g1).le) (fun q => algOfSize (ValuationCondition.valuationStrictBound_2 hG g1).le (hPrimeIdentity_5.2.2 q)) hEmptyElim_2
+  obtain ⟨N, submoduleInProof_12, inlInr, hNle, argumentInProof_415⟩ := polynomialEqZero_4 hG hInt quotInProof_4 E' (G g1) (n + 2) t hFtImpl pr
+    (hCardEqBy_21.trans (IsGrowthFunction.lt_apply hG g1).le) (fun q => algOfSize (IsGrowthFunction.lt_apply hG g1).le (hPrimeIdentity_5.2.2 q)) hEmptyElim_2
   set fpImpl : Fin (n + 2) → MvPolynomial (Option ι) ℤ := fun j => ∑ q, C (ℓ j q) * sp q with hfp
   have hAevalEqMapSum : ∀ j, aeval lt (fpImpl j) = t j := fun j => by simp [hfp, ht, hAevalIdentity_111, map_sum]
   set Y : MvPolynomial (Option ι) ℤ := aeval fpImpl d * ∑ o, C (nn o : ℤ) * normEqCastGt o with hY
@@ -229,9 +229,9 @@ theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTra
       rw [this]
       exact div_mem (hIntermediateFieldEqHprim _) (hIntermediateFieldEqHprim _)
   have it : ∀ k, G (G^[k] s) = G^[k + 1] s := fun k => (Function.iterate_succ_apply' G k s).symm
-  have up : ∀ {x i j : ℕ}, x ≤ G^[i] s → i ≤ j → x ≤ G^[j] s := fun hx hij => ValuationCondition.up hG hx hij
-  have sumBound_34 : ∀ k, s ≤ G^[k] s := fun k => ValuationCondition.bLePow hG k s
-  have s3Impl : s + 3 ≤ G^[3] s := ValuationCondition.addLeMax hG 3 s
+  have up : ∀ {x i j : ℕ}, x ≤ G^[i] s → i ≤ j → x ≤ G^[j] s := fun hx hij => IsGrowthFunction.up hG hx hij
+  have sumBound_34 : ∀ k, s ≤ G^[k] s := fun k => IsGrowthFunction.le_iterate hG k s
+  have s3Impl : s + 3 ≤ G^[3] s := IsGrowthFunction.add_le_iterate hG 3 s
   have hG1Impl : G g1 = G^[5] s := it 4
   have hG2Impl : G (G g1) = G^[6] s := by rw [hG1Impl, it]
   have hfpb : ∀ j, Bounded (G^[7] s) (fpImpl j) := fun j => by
@@ -239,23 +239,23 @@ theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTra
       fun q _ => boundedDegree_25 (boundedDegreeMvPolynomial_22 _ ((hℓ j q).trans (by rw [hG1Impl]; exact Nat.lt_two_pow_self.le))) (hspImpl q)
     refine boundedDegree_15 ?_ (boundedDegreeMembership_9 Finset.univ _ htermImpl).1
     rw [Finset.card_univ]
-    exact ValuationCondition.add_memInProof hG (ValuationCondition.add_memInProof hG (i := 5) le_rfl (up s3Impl (by norm_num))) (up hCardEqBy_21 (by norm_num))
+    exact IsGrowthFunction.add_le_iterate_succ hG (IsGrowthFunction.add_le_iterate_succ hG (i := 5) le_rfl (up s3Impl (by norm_num))) (up hCardEqBy_21 (by norm_num))
   have hdb : Bounded (G^[7] s) d := by
     refine boundedDegree_15 ?_ (boundedDegreeMembership_9 Finset.univ h fun o _ => coneInProof_47 o).2
     rw [Finset.card_univ, hG2Impl]
-    exact ValuationCondition.mulLeMax hG (up cardInProof_137 (by norm_num)) le_rfl
+    exact IsGrowthFunction.mul_le_iterate_succ hG (up cardInProof_137 (by norm_num)) le_rfl
   have hBoundedDegreeEqBy_3 : Bounded (G^[9] s) (aeval fpImpl d) := by
     refine boundedDegree_15 ?_ ((boundedDegree_2 (Fin (n + 2)) (Option ι) (G^[7] s) (G^[7] s) d 0).2.2.2.2.2.2.2.2.2.2.2.1
       hdb fpImpl hfpb)
-    exact ValuationCondition.add_memInProof hG (i := 8) (up le_rfl (by norm_num)) (ValuationCondition.mulLeMax hG le_rfl le_rfl)
+    exact IsGrowthFunction.add_le_iterate_succ hG (i := 8) (up le_rfl (by norm_num)) (IsGrowthFunction.mul_le_iterate_succ hG le_rfl le_rfl)
   have hsbImpl : Bounded (G^[8] s) (∑ o, C (nn o : ℤ) * normEqCastGt o) := by
     have htermImpl : ∀ o ∈ (Finset.univ : Finset (Option ι)), Bounded (G^[6] s + (s + 3)) (C (nn o : ℤ) * normEqCastGt o) :=
       fun o _ => boundedDegree_25 (boundedDegreeMvPolynomial_22 _ ((hnn o).trans (by rw [hG2Impl]; exact Nat.lt_two_pow_self.le))) (hBoundedDegreeEqBy_7 o)
     refine boundedDegree_15 ?_ (boundedDegreeMembership_9 Finset.univ _ htermImpl).1
     rw [Finset.card_univ]
-    exact ValuationCondition.add_memInProof hG (ValuationCondition.add_memInProof hG (i := 6) le_rfl (up s3Impl (by norm_num))) (up cardInProof_137 (by norm_num))
+    exact IsGrowthFunction.add_le_iterate_succ hG (IsGrowthFunction.add_le_iterate_succ hG (i := 6) le_rfl (up s3Impl (by norm_num))) (up cardInProof_137 (by norm_num))
   have hYbEqLam : Bounded (G^[10] s) Y :=
-    boundedDegree_15 (ValuationCondition.add_memInProof hG (i := 9) le_rfl (up le_rfl (by norm_num))) (boundedDegree_25 hBoundedDegreeEqBy_3 hsbImpl)
+    boundedDegree_15 (IsGrowthFunction.add_le_iterate_succ hG (i := 9) le_rfl (up le_rfl (by norm_num))) (boundedDegree_25 hBoundedDegreeEqBy_3 hsbImpl)
   have hLeMaxRightIdentity_20 : AlgOfSize (G^[11] s) E'.y y := by
     rw [← topInProof_64, ← it]
     exact algOfSizeAeval toSInProof E' lt (fun o => algOfSize (sumBound_34 10) (hMulEqAlgebraMap o)) Y hYbEqLam
@@ -269,21 +269,21 @@ theorem existsCone_2 (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTra
     have h1 : mvPolynomialInProof_20 ≤ Fintype.card (Option ι) * G^[6] s := by
       rw [mvPolynomialInProof_1073, ← hG2Impl]
       simpa [Finset.card_univ] using Finset.sum_le_card_nsmul Finset.univ e _ fun o _ => he o
-    exact ValuationCondition.add_memInProof hG (h1.trans (ValuationCondition.mulLeMax hG (up cardInProof_137 (by norm_num)) le_rfl))
+    exact IsGrowthFunction.add_le_iterate_succ hG (h1.trans (IsGrowthFunction.mul_le_iterate_succ hG (up cardInProof_137 (by norm_num)) le_rfl))
       (up (hs1.trans (sumBound_34 0)) (by norm_num))
   have hN : N ≤ G^[14] s := by have := hNle; rwa [hG1Impl, ← Function.iterate_add_apply] at this
   have hSubmoduleIdentity_128 : ∀ q, NatDegreeBoundedDegreeCondition (G^[14] s) (submoduleInProof_12 q) := fun q => by
-    have := (hMvPolynomialEqZero_2 q).2.1; rwa [hG1Impl, ← Function.iterate_add_apply] at this
+    have := (argumentInProof_415 q).2.1; rwa [hG1Impl, ← Function.iterate_add_apply] at this
   have toS : ∀ {x k : ℕ}, x ≤ G^[k] s → k ≤ 99 ^ 2 → x ≤ G^[99 ^ 2] s := fun hx hk => up hx hk
   have hsize : n + (mvPolynomialInProof_20 + 1) + N ≤ G^[99 ^ 2] s :=
-    toS (ValuationCondition.add_memInProof hG (i := 14) (ValuationCondition.add_memInProof hG (i := 13) (up (i := 5) (by omega) (by norm_num))
+    toS (IsGrowthFunction.add_le_iterate_succ hG (i := 14) (IsGrowthFunction.add_le_iterate_succ hG (i := 13) (up (i := 5) (by omega) (by norm_num))
       (up hed (by norm_num))) hN) (by norm_num)
   refine ⟨n, ⟨⟨mvPolynomialInProof_20 + 1, F, ℓ, N, y, Y, 1,
     ⟨hsize, boundedDegree_35 (toS le_rfl (by norm_num)) modelInProof_49,
       fun j q => (hℓ j q).trans (toS (le_of_eq hG1Impl) (by norm_num)),
       boundedDegree_15 (toS le_rfl (by norm_num)) hYbEqLam, boundedDegreeMvPolynomial_22 1 (by rw [Int.natAbs_one]; exact Nat.one_le_two_pow)⟩,
     ⟨Nat.succ_pos _, inlInr, by rw [map_one]; exact one_ne_zero⟩, monicInProof_34, hIsHomogeneousEqBy, hAlgebraicIndependentIdentity_4, hScaleRootsCof,
-    fun q => ⟨submoduleInProof_12 q, (hMvPolynomialEqZero_2 q).1, boundedDegree_35 (toS le_rfl (by norm_num)) (hSubmoduleIdentity_128 q), (hMvPolynomialEqZero_2 q).2.2⟩,
+    fun q => ⟨submoduleInProof_12 q, (argumentInProof_415 q).1, boundedDegree_35 (toS le_rfl (by norm_num)) (hSubmoduleIdentity_128 q), (argumentInProof_415 q).2.2⟩,
     ⟨by rw [map_one, map_one, one_mul]; exact topInProof_64.symm, hIntermediateFieldEqBy_14⟩⟩⟩⟩
 
 public theorem hgoodLevel (hA : CharZeroTranscendentalCondition_15) (hB : CharZeroTranscendentalCondition_13) (hC : TranscendentalPolynomialCondition)

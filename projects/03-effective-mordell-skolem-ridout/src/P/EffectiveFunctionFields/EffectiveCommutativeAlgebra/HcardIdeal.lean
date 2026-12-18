@@ -43,7 +43,7 @@ theorem hcardIdeal : LiftRegularCondition_2 := by
     exact Ideal.sum_mem _ fun j _ => Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨j, rfl⟩)
   have hle : N ≤ G' g := by
     refine hL.le (i := 2) ?_ (by norm_num)
-    exact hMulBound_25.trans (hL.1.powBoundInProof_4 (i := 1) (hL.1.addLeMax 1 g))
+    exact hMulBound_25.trans (hL.1.powBoundInProof_4 (i := 1) (hL.1.add_le_iterate 1 g))
   obtain ⟨k, hk⟩ := Nat.dvd_factorial hN hle
   rw [hk, Nat.cast_mul]
   exact Ideal.mul_mem_right _ _ hmem

@@ -2,7 +2,7 @@ module
 public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ArithmeticAbelianHeightsCondition
 public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition
 public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition2
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 
 @[expose] public section
 
@@ -62,7 +62,7 @@ def CoprimeToEmbeddingCondition : Prop :=
     ∀ σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M, (∀ c, σ c = modLt hM k c) →
     ∀ T : Finset (CharZeroDerivationRankGermData g M), BijOnCondition M T → BijOnCondition M (T.map σ.toEmbedding)
 
-def MatrixSiegelCondition_39 : Prop :=
+def ThetaProportionalOfNullsProportional : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ τ₁ τ₂ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ₁ → SiegelImpl τ₂ → ExpCondition_9 M τ₁ τ₂ →
       ∀ z, ∃ z', ExpCondition_8 M τ₁ τ₂ z z'
@@ -78,12 +78,12 @@ def CoprimeMatrixCondition_4 (g M : ℕ) (hM : 0 < M) : Prop :=
             r • fun c => expInProof_14 M k c * expInProof_2 M τ' z' (σ c)
 
 def ArithmeticAbelianHeightsCondition_163 : Prop :=
-  ZeroLocusEvalCondition → MatrixSiegelCondition_2 → CoprimeToEmbeddingCondition → MatrixSiegelCondition_12 →
-    MatrixSiegelCondition_39 → ExpModLtCondition →
+  ZeroLocusEvalCondition → ExistsQuarterCharThetaNullProdNeZero → CoprimeToEmbeddingCondition → ThetaVectorNeZero →
+    ThetaProportionalOfNullsProportional → ExpModLtCondition →
     ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
       CoprimeMatrixCondition g M hM → CoprimeMatrixCondition_4 g M hM
 
-def MatrixSiegelCondition_140 : Prop :=
+def ThetaRelationScaleInvariant : Prop :=
   ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M)
     (ε : CharZeroDerivationRankGermData g M → ℂ), 1 ≤ g → 0 < M → SiegelImpl τ →
     ∀ P : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ,
@@ -100,7 +100,7 @@ def ArithmeticAbelianHeightsCondition_100 : Prop :=
   ∀ (M : ℕ) (hM : 0 < M), CoprimeExpCondition 0 M hM
 
 def ArithmeticAbelianHeightsCondition_101 : Prop :=
-  MatrixSiegelCondition_140 → MatrixSiegelCondition_19 → MatrixSiegelCondition_24 → IdealMvPolynomialCondition_29 →
+  ThetaRelationScaleInvariant → TwistedThetaRelationIdealPrime → TwistedThetaRelationTrdeg → IdealMvPolynomialCondition_29 →
     IdealMvPolynomialCondition_51 → ∀ (g M : ℕ) (hM : 0 < M), 1 ≤ g → 2 ≤ M → 2 ∣ M →
       CoprimeMatrixCondition_4 g M hM → CoprimeExpCondition g M hM
 

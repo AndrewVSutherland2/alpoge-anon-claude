@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.NormalCrossingCharts.TowerConstants
+import P.MilnorWoodMethod.NormalCrossingCharts.CoveringTower
 
 noncomputable section
 
@@ -19,7 +19,7 @@ def SpaceMvPolynomialIsCoveringMapOnData.ValuationSubringMvPolynomial (U : Space
   (∀ i, σ i ∈ U.isBoundedAtImInftyGtModularForm ((k : ℝ) • Λ)) → ∃ C : ℝ, ∀ x₀ ∈ U.Ω, ∃ f, U.OpensDifferentiableAtToMulData f ∧
     (∀ x ∈ U.Ω, ‖f x‖ ^ 2 ≤ C * Real.exp (Λ x + c * U.α x)) ∧ sNeMass σ x₀ ^ (k : ℝ)⁻¹ * Real.exp (c * U.α x₀) ≤ ‖f x₀‖ ^ 2
 
-structure TowerConstantsImpl.IsOpenIndepCondition (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X n) (ψ κ θ : X → ℝ) (m : ℕ) : Prop where
+structure CoveringTower.IsOpenIndepCondition (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X n) (ψ κ θ : X → ℝ) (m : ℕ) : Prop where
   dimKer : U.IsConnectedCondition
   pos : 0 < m
   bound : A.NumberFieldFinrankCondition_5 U ψ
@@ -31,7 +31,7 @@ structure TowerConstantsImpl.IsOpenIndepCondition (A : TowerConstantsImpl X) (U 
   rangeMemNonunits : ∀ v, A.GenusConditionDerivationCondition U κ (U.normLeBoundedContinuousFunction ((m : ℝ) • ψ) κ v)
   exact : ∃ c : ℕ, ∀ v, U.ValuationSubringMvPolynomial (U.normLeBoundedContinuousFunction ((m : ℝ) • ψ) κ v) c
 
-def TopologicalSpaceTowerConstants_3 : Prop := ∀ (n m : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
-  (ψ κ θ : X → ℝ), A.IsOpenIndepCondition U ψ κ θ m → ∀ ε > (0 : ℝ), U.EffectiveFormImpl (κ - ψ + ε • U.α)
+def TopologicalSpaceTowerConstants_3 : Prop := ∀ (n m : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
+  (ψ κ θ : X → ℝ), A.IsOpenIndepCondition U ψ κ θ m → ∀ ε > (0 : ℝ), U.IsEffective (κ - ψ + ε • U.α)
 
 end Arithmetic.MilnorWood

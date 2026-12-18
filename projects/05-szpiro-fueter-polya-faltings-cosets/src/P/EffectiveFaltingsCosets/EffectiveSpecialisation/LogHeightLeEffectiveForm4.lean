@@ -14,10 +14,10 @@ noncomputable section
 namespace Corollaries.GeneratedCotangent.AevalMvPowerSeriesTheory
 open NumberField Height Module MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem bBound_2 {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_2 {G : ℕ → ℕ} (filterInProof_55 : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (filterInProof_55.2 b)
 
-private theorem effectiveFormBound_2 {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (m : ℕ) : G m ≤ EffectiveFormImpl.effectiveForm_4 G m := by
+private theorem effectiveFormBound_2 {G : ℕ → ℕ} (filterInProof_55 : IsGrowthFunction G) (m : ℕ) : G m ≤ EffectiveFormImpl.effectiveForm_4 G m := by
   have h : m ≤ EffectiveFormImpl.effectiveForm m :=
     (Nat.le_add_right m 2).trans (Nat.le_self_pow (by positivity) _)
   exact filterInProof_55.1 (h.trans ((bBound_2 filterInProof_55 _).trans (bBound_2 filterInProof_55 _)))
@@ -39,7 +39,7 @@ private theorem aevalEqAlgebraMap_59 {ι R K : Type} [CommRing R] [Algebra ℤ R
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp => simp [hp]
 
-theorem logHeightLeEffectiveForm_3 {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (logHeightInProof_12 : SizeCalculus.ModelCondition G) {k : Type}
+theorem logHeightLeEffectiveForm_3 {G : ℕ → ℕ} (filterInProof_55 : IsGrowthFunction G) (logHeightInProof_12 : SizeCalculus.ModelCondition G) {k : Type}
     [Field k] [NumberField k] {r : ℕ} {carrierInProof_17 : Type} {ρ : carrierInProof_17 → MvPolynomial (Fin (r + 1)) k}
     (ω : MvPolynomialHomogeneousIsData_2 ρ) {F : Type} [Field F] [NumberField F] [Algebra k F] (z : Fin (r + 1) → F)
     {ι : Type} [Fintype ι] (T : Finset ι) (mvPolynomialInProof_19 : ι → MvPolynomial ι ℤ) (x : ι → F)
@@ -138,7 +138,7 @@ theorem logHeightLeEffectiveForm_3 {G : ℕ → ℕ} (filterInProof_55 : Valuati
   have oneLeExpExp := logHeightLeFinrank_34 A hA (fun I => aeval x (P I)) I₀ hP₀ (z l) hAevalDistinct_41 hLogEqInfinitePlace
   have hh := logHeight_nonneg (fun I => aeval x (P I))
   have hd : (0 : ℝ) ≤ finrank ℚ F := Nat.cast_nonneg _
-  have differentiableOnEqExp : Real.log ((L : ℝ) + 1) ≤ EffectiveFormImpl.effectiveForm_4 G m := by
+  have argumentInProof_397 : Real.log ((L : ℝ) + 1) ≤ EffectiveFormImpl.effectiveForm_4 G m := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < L + 1 by positivity)
     have hL' : (L : ℝ) ≤ EffectiveFormImpl.effectiveForm_4 G m := by exact_mod_cast hL
     linarith
@@ -147,7 +147,7 @@ theorem logHeightLeEffectiveForm_3 {G : ℕ → ℕ} (filterInProof_55 : Valuati
     linarith
   have hS : (0 : ℝ) ≤ EffectiveFormImpl.effectiveForm_4 G m := Nat.cast_nonneg _
   have h1 : (finrank ℚ F : ℝ) * Real.log (L + 1) ≤ finrank ℚ F * EffectiveFormImpl.effectiveForm_4 G m :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp hd
+    mul_le_mul_of_nonneg_left argumentInProof_397 hd
   have h2 : (EffectiveFormImpl.effectiveForm_4 G m : ℝ) * finrank ℚ F * Real.log 2 ≤ EffectiveFormImpl.effectiveForm_4 G m * finrank ℚ F :=
     mul_le_of_le_one_right (mul_nonneg hS hd) hLogIdentity_3
   nlinarith

@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.LocalDegreesAtPrimes.FinrankAndSaturationBounds.IdealInclusionBound
 
 @[expose] public section
@@ -29,11 +29,11 @@ theorem lamInProof_34 (𝒰 : Ultrafilter ℕ) (h𝒰 : (𝒰 : Filter ℕ) ≤ 
     (hlam : Tendsto lam 𝒰 atTop) (hu : ∃ c : ℝ, ∀ᶠ J in (𝒰 : Filter ℕ), (lam J : ℝ) ^ 2 ≤ c * Real.log (u J)) :
     Nonempty (d.UltrafilterLamPlaceClsData 𝒰 u lam) := by
   let σ : UltrafilterFilterAtTopExpNonnegData := ⟨𝒰, h𝒰, fun J => lam J * Real.log (u J), tendstoGtLam_20 hlam hu⟩
-  have hl : SubMatrixWordWordData.SignIdentityWittVectorCondition σ lam := ⟨hlam, hu.imp fun c hc => hc.mono fun J hJImpl =>
+  have hl : SubMatrixWordWordData.ScaleGrowth σ lam := ⟨hlam, hu.imp fun c hc => hc.mono fun J hJImpl =>
     (show (lam J : ℝ) ^ 3 ≤ c * (lam J * Real.log (u J)) by
       nlinarith [mul_le_mul_of_nonneg_left hJImpl (Nat.cast_nonneg (lam J) : (0 : ℝ) ≤ lam J)])⟩
   obtain ⟨subalgebraInProof_9⟩ := (SubMatrixWordWordData.linearIndependentEqInl d σ).localResolutionDataNeZero_2
-  obtain ⟨𝔏, _, ⟨𝔘⟩⟩ : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.UltrafilterSubmoduleSystemProduct σ.𝒰 (fun _ => A.M.Sub Unit) N) :=
+  obtain ⟨𝔏, _, ⟨𝔘⟩⟩ : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.Ultraproduct σ.𝒰 (fun _ => A.M.Sub Unit) N) :=
     CompleteRankLattice.subGt σ.𝒰 _ 1 fun _ => A.mass.le
   obtain ⟨a, ha⟩ := SubMatrixWordWordData.subEqApp subalgebraInProof_9
   obtain ⟨mv, algebraMapInProof_147⟩ := a.existsToFunInvFun
@@ -61,7 +61,7 @@ theorem lamInProof_34 (𝒰 : Ultrafilter ℕ) (h𝒰 : (𝒰 : Filter ℕ) ≤ 
     tendstoGtLam_10 := fun _ _ hy => SubMatrixWordWordData.tendstoGtLam_10 𝔘 hl hy
     idealInclusionIdentity_7 := fun _ _ _ hy hz => SubMatrixWordWordData.idealInclusionIdentity_7 𝔘 hl hy hz
     tendstoGtDist_4 := fun _ _ _ ξ hy hz => SubMatrixWordWordData.tendstoGtDist_4 𝔘 hl hy hz ξ
-    artinLSeriesEq := fun c y g hy => (existsMatrixFull g c y hy L2Point.o).1.trans (algebraMapInProof_147 g _).symm
+    realizeCentered_equivariant := fun c y g hy => (existsMatrixFull g c y hy L2Point.o).1.trans (algebraMapInProof_147 g _).symm
     sumCongrEq := fun c y g n hy => (congrArg ((SubMatrixWordWordData.surjectiveIffValuation subalgebraInProof_9 𝔘).b _) (algebraMapInProof_147 g n)).trans (existsMatrixFull g c y hy n).2
     naturalInProof_18 := fun _ _ _ _ _ x _ h hx => by
       have hx' : Tendsto (fun J => lam J * Real.log |(x J : ℝ)| / σ.u J) σ.𝒰 (𝓝 _) :=

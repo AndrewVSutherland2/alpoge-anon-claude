@@ -33,7 +33,7 @@ theorem mulIdentity_716 (h : CommuteIsHomogeneousCondition φ G G' g) : constInP
   rfl
 theorem polynomialConditionArithmetic (d : FrobeniusMatrices.TwoFamGenSymData H μ A) {f : A →+* B} (i : Function.Injective f) {g : FlipCondition n B} (a : IsUnitCondition H.L g) (e : Γ.map f = (p : B) ^ N • g) :
     mvPolynomialInProof_6 p H ⊤ N Γ := by
-  refine ⟨fun x => Matrix.map_injective i ?_, ⟨(isKillingDistinct H.L A)⁻¹ * (Γᵀ * isKillingDistinct H.L A), Matrix.map_injective i ?_⟩, fun _ _ _ => trivial⟩
+  refine ⟨fun x => Matrix.map_injective i ?_, ⟨(killingMatrix H.L A)⁻¹ * (Γᵀ * killingMatrix H.L A), Matrix.map_injective i ?_⟩, fun _ _ _ => trivial⟩
   · simp only [Matrix.map_smul' _ _ _ (map_mul f), Matrix.map_mul, ← algebraMapIdentity_2, ← ringHomMapMulVecEq, e, smul_mulVec, L.matrixMapSmulEq, smul_mul_assoc,
       mul_smul_comm, a.2, map_pow, map_natCast]
   · simp only [Matrix.map_smul' _ _ _ (map_mul f), Matrix.map_mul, evalIff_3 d.k, transpose_map, e, mapMatrixIdentity_6, transpose_smul, smul_mul_assoc,
@@ -110,7 +110,7 @@ def MatrixSubmoduleCondition_9 : Prop := SubgroupTopCondition_2 fun {D _ p _} e 
 theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSubring : IsHausdorffCondition) (un : IsIntegralComapCondition) (la : IsAlgClosedLaurentSeriesCondition) (fb : MvPolynomialSubringCondition_2) (cm : RingHomLiftCondition) (lw : SubringLiftCondition) (lt : SubmoduleCondition_11) (mulIdentity_5 : PairCondition_5) (matrixInProof_23 : MatrixLiftCondition_2) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition)
     (tj : RingHomIsUnitCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (ch : DetCondition_2) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (lamGt : MatrixAnalyticOnNhdCondition) (sp : PolynomialNatDegreeCondition) : MatrixSubmoduleCondition_9 :=
   submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cm)) <| submoduleAbsLeGt (toE (toP lw)) <| submoduleAbsLeGt (toE lt) <| submoduleAbsLeGt (toE (toP mulIdentity_5)) <| submoduleAbsLeGt algebIdentityImpGt <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt unitsEqMul <|
-    submoduleAbsLeGt psImpl <| submoduleAbsLeGt tj <| submoduleAbsLeGt coeffIffRange <| submoduleAbsLeGt ch <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt sp <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ sp _ lamGt _ isHomogeneousIdentity _ ch _ coeffIffRange _ tj _ psImpl _ unitsEqMul _ matrixInProof_23
+    submoduleAbsLeGt psImpl <| submoduleAbsLeGt tj <| submoduleAbsLeGt coeffIffRange <| submoduleAbsLeGt ch <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt sp <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ sp _ lamGt _ isHomogeneousIdentity _ ch _ coeffIffRange _ tj _ psImpl _ unitsEqMul _ matrixInProof_23
       _ valuationLtOne _ mulIdentity_5 _ lt _ lw _ cm _ fb M countableMvPolynomial a m O _ j φ o k _ _ ρ N x G G' Γ s z P matrixInProof ⟨isLocalizationAway_4, la', F⟩ h wn h' withLpEqStar c => by
   have o' := ringHomInProof_2 o
   have up : ∀ (T : Type) [CommRing T] ψ (i : O →+* T) (g : FlipCondition _ T), PrimeAlgebraicNumbersCondition p φ ψ i → IsUnitCondition e.H.L g → mvPolynomialInProof_6 p e.H ⊤ N (Γ.map i * g) := fun T _ ψ i g u q => by
@@ -176,7 +176,7 @@ theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSu
   choose g₂ hg using fun r t => un.2 p O T φ ψ ι (g' r t) mvPolynomialIsHomogeneous o' u' fun T' _ χ γ γ' d _ d' => congrFun₂ (key T' χ γ γ' d d').2 r t
   obtain rfl : (of g₂).map ι = g' := Matrix.ext hg
   rw [← Matrix.map_mul] at P₁ f3Impl
-  obtain ⟨⟨abcAndLogarithmicRadicalBound_7, lb⟩, cardFactorial⟩ := matrixInProof_23 _ b submoduleInProof_8
+  obtain ⟨⟨argumentInProof_201, lb⟩, cardFactorial⟩ := matrixInProof_23 _ b submoduleInProof_8
   obtain ⟨⟨G₂, decayLog, -⟩, -⟩ := fb _ _ _ (cardFactorial _ lb).1 O φ x' o.1 o.2.1
   refine ⟨b, submoduleInProof_8, κ, hExistsSingleMembership_2, x', of g₂, G₂, fun r => matrixMvPolynomial_9 (fun r => ⟨r, rfl⟩) (RingHom.IsIntegralElem.of_map f.injective
     ((ltOfLeOfNeSubAddCancel _).1 ((DFunLike.congr_fun t3Impl (x' r)) ▸ isIntegralZMod r))), ⟨isUnitInProof_34 o.1 o.2.2.2 u'.2.1.ne_top ι a2.1.1, fun r => Matrix.map_injective ijImpl (by
@@ -191,10 +191,10 @@ theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSu
     Matrix.map_mul, mul_assoc _ _ G, ← d2]
   simp only [mul_assoc]
 
-theorem arrGt_2 : MatrixRangeCondition_3 := langSilvermanConjectureCanonical fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_2
-theorem adjoinEqIntermediateField : MatrixRangeCondition := langSilvermanConjectureCanonical fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_4
+theorem arrGt_2 : MatrixRangeCondition_3 := largePrimes_of_forall_gt_three fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_2
+theorem adjoinEqIntermediateField : MatrixRangeCondition := largePrimes_of_forall_gt_three fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_4
 theorem maxLeRange (w : SubringCountableCondition) (psImpl : InjectiveCondition) (hc : FiniteIndexCondition) (ex : MatrixSubmoduleCondition_9) (lamGt : MatrixAnalyticOnNhdCondition) (arrGt : ExistsSinglePowerSeriesCondition) : RangeAlgebraMapCondition :=
-  submoduleAbsLeGt psImpl <| submoduleAbsLeGt hc <| submoduleAbsLeGt ex <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt arrGt <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ _ _ arrGt _ lamGt _ ex _ hc _ psImpl => ⟨ex, lamGt, arrGt,
+  submoduleAbsLeGt psImpl <| submoduleAbsLeGt hc <| submoduleAbsLeGt ex <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt arrGt <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ _ _ arrGt _ lamGt _ ex _ hc _ psImpl => ⟨ex, lamGt, arrGt,
     fun M countableMvPolynomial a m O _ j φ o N a' m' κ x x' Γ h => by
       have := mvPolynomialEqAdjoin o.1 o.2.2.2
       have := charZeroFractionRing w o.1 o.2.2.2 j

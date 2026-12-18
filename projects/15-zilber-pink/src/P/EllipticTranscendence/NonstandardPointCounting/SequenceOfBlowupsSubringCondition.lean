@@ -49,19 +49,19 @@ structure ModelFrameSequenceOfBlowupsEmbData {M : ModelInProof} (frameInProof : 
     frameInProof.h m x = frameInProof.h m x₀ → frameInProof.galInProof_2 m x = frameInProof.galInProof_2 m x₀ → frameInProof.zeta m x = frameInProof.zeta m x₀ → x = x₀
 
 def SequenceOfBlowupsSubmoduleCondition (M : ModelInProof) (T : ℕ → ℝ) : Prop :=
-  ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), UnlikelyIntersections.GL.submoduleInProof_26 T → SubringCondition_2 M S g → ContainsSpecialLinearImpl T S → UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S →
+  ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), UnlikelyIntersections.GL.submoduleInProof_26 T → SubringCondition_2 M S g → PolynomiallyLarge T S → UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S →
     ∀ (Pm : M.ι → ℕ → MvPolynomial M.ι ℂ) (δ : ℕ), (∀ e m, (Pm e m).totalDegree ≤ δ) →
     (∀ e, subringInProof_3 S (fun m x => MvPolynomial.eval (matrixInProof_81 (g m x)) (Pm e m) = 0)) →
-    ∃ (S' : SequenceOfBlowups_2 M.K 0) (frameInProof : ModelEmbZetaZetaData M), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ModelFrameSequenceOfBlowupsEmbData frameInProof T S' g (UnlikelyIntersections.GL.Loc T S) Pm
+    ∃ (S' : SequenceOfBlowups_2 M.K 0) (frameInProof : ModelEmbZetaZetaData M), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ModelFrameSequenceOfBlowupsEmbData frameInProof T S' g (UnlikelyIntersections.GL.Loc T S) Pm
 
 def ModelSequenceOfBlowupsCondition_6 : Prop :=
   ∀ (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (Λ : Submodule ℚ (Fin M.K → ℚ))
     (Pm : M.ι → ℕ → MvPolynomial M.ι ℂ) (frameInProof : ModelEmbZetaZetaData M),
     UnlikelyIntersections.GL.submoduleInProof_26 T → ModelFrameSequenceOfBlowupsEmbData frameInProof T S g Λ Pm →
-    (ContainsSpecialLinearImpl T S → ContainsSpecialLinearImpl T (frameInProof.toRingHomInProof S)) ∧
+    (PolynomiallyLarge T S → PolynomiallyLarge T (frameInProof.toRingHomInProof S)) ∧
     (∀ (k : ℕ) (finiteIndexInProof_26 : Fin k → M.ι), subringInProof_3 (frameInProof.toRingHomInProof S) (AnalyticAtCondition_4 T (frameInProof.eg ∘ finiteIndexInProof_26))) ∧
-    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → ContainsSpecialLinearImpl T S' →
-      ArgCondition_2 (frameInProof.pull S S') S ∧ ContainsSpecialLinearImpl T (frameInProof.pull S S')
+    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → PolynomiallyLarge T S' →
+      ArgCondition_2 (frameInProof.pull S S') S ∧ PolynomiallyLarge T (frameInProof.pull S S')
 
 def ModelSequenceOfBlowupsCondition_5 : Prop :=
   ∀ (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (Λ : Submodule ℚ (Fin M.K → ℚ))
@@ -92,7 +92,7 @@ def SubgroupModelCondition_3 : Prop :=
   subgroupInProof_6 → ∀ (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (Λ : Submodule ℚ (Fin M.K → ℚ))
     (Pm : M.ι → ℕ → MvPolynomial M.ι ℂ) (frameInProof : ModelEmbZetaZetaData M) (k : ℕ) (finiteIndexInProof_26 : Fin k → M.ι),
     UnlikelyIntersections.GL.submoduleInProof_26 T → SubringCondition_2 M S g → ModelFrameSequenceOfBlowupsEmbData frameInProof T S g Λ Pm → FilterVarsCondition S g Pm (Finset.univ.image finiteIndexInProof_26) →
-    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → ContainsSpecialLinearImpl T S' →
+    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → PolynomiallyLarge T S' →
       subringInProof_3 S' (UnlikelyIntersections.GL.AnalyticAtDerivCondition_2 frameInProof.f frameInProof.h (frameInProof.eg ∘ finiteIndexInProof_26)) → False
 
 def SubgroupModelCondition_2 : Prop :=
@@ -101,15 +101,15 @@ def SubgroupModelCondition_2 : Prop :=
     (finiteIndexInProof_26 : Fin k → M.ι) (δ : ℕ), ModelSubalgebraMvPolynomialEmbData M → 1 ≤ k → Function.Injective finiteIndexInProof_26 → UnlikelyIntersections.GL.submoduleInProof_26 T →
     SubringCondition_2 M S g → ModelFrameSequenceOfBlowupsEmbData frameInProof T S g Λ Pm → FilterVarsCondition S g Pm (Finset.univ.image finiteIndexInProof_26) → 1 ≤ δ →
     (∀ e m, (Pm e m).totalDegree ≤ δ) →
-    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → ContainsSpecialLinearImpl T S' →
+    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → PolynomiallyLarge T S' →
       subringInProof_3 S' (UnlikelyIntersections.GL.AnalyticAtCondition_5 frameInProof.f frameInProof.h (frameInProof.eg ∘ finiteIndexInProof_26)) →
-      ∃ (S'' : SequenceOfBlowups_2 M.K 0) (g' : ZetaCarrier_2 M), ArgCondition_2 S'' (frameInProof.pull S S') ∧ ContainsSpecialLinearImpl T S'' ∧
+      ∃ (S'' : SequenceOfBlowups_2 M.K 0) (g' : ZetaCarrier_2 M), ArgCondition_2 S'' (frameInProof.pull S S') ∧ PolynomiallyLarge T S'' ∧
         SubringCondition_2 M S'' g' ∧ FilterCondition_10 S'' g'
 
 def ModelSequenceOfBlowupsCondition_4 : Prop :=
   TendstoFilterCondition_5 → ∀ (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (k : ℕ) (J0Impl : Finset M.ι),
-    UnlikelyIntersections.GL.submoduleInProof_26 T → SubringCondition_2 M S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g k → J0Impl.card = k →
-    ∃ S' : SequenceOfBlowups_2 M.K 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ (ZetaCondition S' g J0Impl ∨
+    UnlikelyIntersections.GL.submoduleInProof_26 T → SubringCondition_2 M S g → PolynomiallyLarge T S → CardCondition_29 S g k → J0Impl.card = k →
+    ∃ S' : SequenceOfBlowups_2 M.K 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ (ZetaCondition S' g J0Impl ∨
       ∃ (Pm : M.ι → ℕ → MvPolynomial M.ι ℂ) (δ : ℕ), 1 ≤ δ ∧
         (∀ e m, (Pm e m).totalDegree ≤ δ) ∧
         (∀ e, subringInProof_3 S' (fun m x => MvPolynomial.eval (matrixInProof_81 (g m x)) (Pm e m) = 0)) ∧
@@ -711,7 +711,7 @@ theorem frameHS_4 : SubgroupModelCondition_2 := by
   have hcov : ∀ᶠ m in filterInProof_5, ∀ x ∈ frameInProof.pull S S' m, ∃ i, x ∈ subalgebraValuationSubring i m :=
     Filter.Eventually.of_forall fun m x hx =>
       ⟨⟨col m x, Nat.lt_succ_of_le (min_le_right _ _)⟩, Finset.mem_filter.2 ⟨hx, rfl⟩⟩
-  have hContainsSpecialLinearEqBy : ContainsSpecialLinearImpl T (frameInProof.pull S S') := by
+  have hContainsSpecialLinearEqBy : PolynomiallyLarge T (frameInProof.pull S S') := by
     obtain ⟨η, hη, hc⟩ := containsSpecialLinearLog
     refine ⟨η, hη, hc.mono fun m hm => le_trans hm ?_⟩
     have hsub : S' m ⊆ (frameInProof.pull S S' m).image (frameInProof.emb m) := by
@@ -803,12 +803,12 @@ theorem filterConditionFrame {M : ModelInProof} {T : ℕ → ℝ} {S : SequenceO
   · exact ⟨0, fun x hx => absurd ⟨x, hx⟩ hn⟩
 
 def SequenceOfBlowupsSubringCondition (M : ModelInProof) (T : ℕ → ℝ) : Prop :=
-  ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → ContainsSpecialLinearImpl T S → FilterCondition_10 S g → False
+  ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → PolynomiallyLarge T S → FilterCondition_10 S g → False
 
 theorem finitePlaceLeInfinitePlace (M : ModelInProof) (T : ℕ → ℝ) (hM : ModelSubalgebraMvPolynomialEmbData M) (fr : SequenceOfBlowupsSubmoduleCondition M T) (kill : SequenceOfBlowupsSubringCondition M T)
     (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (J0Impl : Finset M.ι) (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) (hR : SubringCondition_2 M S g)
-    (hB : ContainsSpecialLinearImpl T S) (hK : CardCondition_29 S g J0Impl.card) :
-    ∃ S' : SequenceOfBlowups_2 M.K 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ZetaCondition S' g J0Impl := by
+    (hB : PolynomiallyLarge T S) (hK : CardCondition_29 S g J0Impl.card) :
+    ∃ S' : SequenceOfBlowups_2 M.K 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ZetaCondition S' g J0Impl := by
   classical
   have pf := UnlikelyIntersections.F.FderivZeroOfNotDifferentiableAtTheory.tendstoFilter_3
   obtain ⟨S1, hs1, hB1, hc1⟩ := hcardMvPolynomial_2 pf M T S g J0Impl.card J0Impl hT hR hB hK rfl
@@ -857,9 +857,9 @@ theorem finitePlaceLeInfinitePlace (M : ModelInProof) (T : ℕ → ℝ) (hM : Mo
     exact (kill S'' g' hR'' locB hC'').elim
 
 theorem algebraMapIdentity_4 (M : ModelInProof) (T : ℕ → ℝ) (hM : ModelSubalgebraMvPolynomialEmbData M) (fr : SequenceOfBlowupsSubmoduleCondition M T) (kill : SequenceOfBlowupsSubringCondition M T)
-    (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) (hR : SubringCondition_2 M S g) (hB : ContainsSpecialLinearImpl T S) : False := by
+    (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) (hR : SubringCondition_2 M S g) (hB : PolynomiallyLarge T S) : False := by
   classical
-  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 M.K 0), SubringCondition_2 M S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g k → False := by
+  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 M.K 0), SubringCondition_2 M S g → PolynomiallyLarge T S → CardCondition_29 S g k → False := by
     intro k
     induction k with
     | zero =>
@@ -869,7 +869,7 @@ theorem algebraMapIdentity_4 (M : ModelInProof) (T : ℕ → ℝ) (hM : ModelSub
     | succ k ih =>
       intro S hR hB hK
       have step : ∀ 𝒥 : Finset (Finset M.ι), (∀ J ∈ 𝒥, J.card = k + 1) →
-          ∃ (S' : SequenceOfBlowups_2 M.K 0) (δ : ℕ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ 1 ≤ δ ∧
+          ∃ (S' : SequenceOfBlowups_2 M.K 0) (δ : ℕ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ 1 ≤ δ ∧
             ∀ J ∈ 𝒥, FilterMvPolynomialCondition δ S' g J := by
         intro 𝒥
         refine Finset.induction_on 𝒥 ?_ ?_

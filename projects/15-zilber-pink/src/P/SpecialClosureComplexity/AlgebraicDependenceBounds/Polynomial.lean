@@ -10,9 +10,9 @@ open W (PowLePowRightOneLeTwoCondition CardCondition SubmoduleMvPolynomialCondit
 variable {A κ : Type} {Y : Set A} {k k' : ℕ} {a : A → κ → ℂ} {f : A → ℂ}
 
 def polynomialInProof_5 (Y : Set A) (k : ℕ) (f : A → ℂ) : Y → Polynomial ℂ := fun y => Polynomial.X ^ k * Polynomial.C (f y)
-theorem evalIdentity_35 (h : W.Int Y Set.univ k f a) : IsIntegral (coneImpl Y 1 a).range (polynomialInProof_5 Y k f) :=
-  let ⟨P, m, e⟩ := monicEqZero_9 h; ⟨P.map (coneImpl Y 1 a).rangeRestrict.toRingHom, m.map _, (Polynomial.eval₂_map _ _ _).trans e⟩
-theorem evalEqZero_21 (h : IsIntegral (coneImpl Y 1 a).range (polynomialInProof_5 Y k f)) : W.Int Y Set.univ k f a := by
+theorem evalIdentity_35 (h : W.Int Y Set.univ k f a) : IsIntegral (evalAlongWeightedLine Y 1 a).range (polynomialInProof_5 Y k f) :=
+  let ⟨P, m, e⟩ := monicEqZero_9 h; ⟨P.map (evalAlongWeightedLine Y 1 a).rangeRestrict.toRingHom, m.map _, (Polynomial.eval₂_map _ _ _).trans e⟩
+theorem evalEqZero_21 (h : IsIntegral (evalAlongWeightedLine Y 1 a).range (polynomialInProof_5 Y k f)) : W.Int Y Set.univ k f a := by
   obtain ⟨p, hp, he⟩ := h
   choose q hq using fun m => (p.coeff m).2
   rw [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ, hp.coeff_natDegree, map_one, one_mul, Finset.sum_range] at he
@@ -67,18 +67,18 @@ theorem adjoinEqTop {e : ℕ} {b : A → Fin e → ℂ} (mvPolynomialInProof : 0
     (ir : MvPolynomialEvalCondition_6 Y (Sum.elim 1 fun _ => k') fun y => Sum.elim (a y) fun j => b y j ^ k) (hb : AlgebraicIndependentIntermediate Y b)
     (hi : ∀ j, W.Int Y Set.univ k' (b · j ^ k) a) : ∃ J : Fin e → κ, AlgebraicIndependentIntermediate Y fun y => a y ∘ J := by
   haveI := W.LtPowSelfAddOneLeExpTheory.mvPolynomialEqAdjoin ir ne
-  set φ := coneImpl Y (Sum.elim 1 fun _ => k') fun y => Sum.elim (a y) fun j => b y j ^ k with piTensorProductInProof
-  have ev : ∀ {τ : Type} (g : τ → κ ⊕ Fin e) P, (aeval (fun o => φ.rangeRestrict (X (g o))) P).1 = coneImpl Y (Sum.elim 1 (fun _ => k') ∘ g)
+  set φ := evalAlongWeightedLine Y (Sum.elim 1 fun _ => k') fun y => Sum.elim (a y) fun j => b y j ^ k with piTensorProductInProof
+  have ev : ∀ {τ : Type} (g : τ → κ ⊕ Fin e) P, (aeval (fun o => φ.rangeRestrict (X (g o))) P).1 = evalAlongWeightedLine Y (Sum.elim 1 (fun _ => k') ∘ g)
       (fun y => Sum.elim (a y) (fun j => b y j ^ k) ∘ g) P := fun g P =>
     (comp_aeval_apply (fun o => φ.rangeRestrict (X (g o))) φ.range.val P).trans (congrArg (aeval · P) (funext fun o => aeval_X _ (g o)))
   have fractionRingMvPolynomial_13 : AlgebraicIndependent ℂ fun j => φ.rangeRestrict (X (.inr j)) := algebraicIndependent_iff.2 fun P z => by
-    have z : coneImpl Y (fun _ => k') (fun y j => b y j ^ k) P = 0 := (ev .inr P).symm.trans (congrArg _ z)
-    have c : ∀ y P, Polynomial.expand ℂ k' (coneImpl Y 1 b (expand k P) y) = Polynomial.expand ℂ k (coneImpl Y (fun _ => k') (fun y j => b y j ^ k) P y) :=
+    have z : evalAlongWeightedLine Y (fun _ => k') (fun y j => b y j ^ k) P = 0 := (ev .inr P).symm.trans (congrArg _ z)
+    have c : ∀ y P, Polynomial.expand ℂ k' (evalAlongWeightedLine Y 1 b (expand k P) y) = Polynomial.expand ℂ k (evalAlongWeightedLine Y (fun _ => k') (fun y j => b y j ^ k) P y) :=
       fun y P => by
         induction P using MvPolynomial.induction_on with
-        | C c => simp [coneImpl]
+        | C c => simp [evalAlongWeightedLine]
         | add _ _ i i' => simp only [map_add, Pi.add_apply, i, i']
-        | mul_X _ j i => simp only [map_mul, Pi.mul_apply, i]; refine congrArg _ ?_; simp only [coneImpl, expand_X, map_pow, aeval_X, Pi.pow_apply, map_mul,
+        | mul_X _ j i => simp only [map_mul, Pi.mul_apply, i]; refine congrArg _ ?_; simp only [evalAlongWeightedLine, expand_X, map_pow, aeval_X, Pi.pow_apply, map_mul,
             Polynomial.expand_X, Polynomial.expand_C, Pi.one_apply]; ring
     refine expand_injective mvPolynomialInProof ((sum_homogeneousComponent _).symm.trans ((Finset.sum_eq_zero fun j _ => hb j _
       (homogeneousComponent_isHomogeneous _ _) fun y u => (coneEqEval Y 1 b _ ⟨y, u⟩ j).symm.trans ?_).trans (map_zero _).symm))
@@ -119,7 +119,7 @@ theorem finrankBound : YUConditionCondition_2 := fun colIdentity li n => by
   obtain ⟨c, hc⟩ := SpecialClosureComplexity.PrimrecPredEncCondition.evalLePow_4 ((1 + .X) * (4 * ((2 * .X ^ 2 + 2 * .X) ^ c₁ + .X + .X ^ (1 + n ^ 2 + 2 * n)) + .X) ^ ∑ e ∈ Finset.range (n + 1), c₂ e +
     (.X * (.X ^ (1 + n ^ 2 + 2 * n) + .X) ^ ∑ e ∈ Finset.range (n + 1), c₂ e + 2 * .X ^ 2))
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_one] at hc
-  refine ⟨c, fun D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E k k' m m' r' a b u S B constantZeroImpl mvPolynomialInProof hValuePos_43 hAddIdentity_32 starIdentity_2 fa fb valuationEqOne_8 sp it ⟨I, ib⟩ b0Impl hS => ?_⟩
+  refine ⟨c, fun D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E k k' m m' r' a b u S B argumentInProof_141 mvPolynomialInProof hValuePos_43 hAddIdentity_32 starIdentity_2 fa fb valuationEqOne_8 sp it ⟨I, ib⟩ b0Impl hS => ?_⟩
   obtain ⟨β, hβ⟩ := (colIdentity D).1
   obtain ⟨cd, ch⟩ := ex colIdentity hβ
   have M0 := E.pos.2.1
@@ -139,7 +139,7 @@ theorem finrankBound : YUConditionCondition_2 := fun colIdentity li n => by
   have sqrtInProof_3 : (Δ + 2 : ℝ) ≤ Δ + B + 2 := by linarith
   have hPowEqLeMulOfOneLeLeft : B ≤ Δ + B + 2 := by linarith
   generalize Δ + B + 2 = T at h1 sqrtInProof_3 hPowEqLeMulOfOneLeLeft ⊢
-  have powerSeries : 0 ≤ T := constantZeroImpl.trans hPowEqLeMulOfOneLeLeft
+  have powerSeries : 0 ≤ T := argumentInProof_141.trans hPowEqLeMulOfOneLeLeft
   have sqrtInProof_5 : (((Δ + 2) ^ g : ℕ) : ℝ) ≤ T ^ g := by push_cast; gcongr
   have kkImpl : k * k' + 1 ≤ (Δ + 2) ^ 2 := by have := Nat.mul_le_mul (show k ≤ Δ by omega) (show k' ≤ Δ by omega); nlinarith
   have primeInProof : ∀ l, D.subringInProof_4 M (k * k') (u · l) := fun l => (sp _).2 ⟨Pi.single l 1, by simp⟩
@@ -157,7 +157,7 @@ theorem finrankBound : YUConditionCondition_2 := fun colIdentity li n => by
       ⟨starIdentity_2.1, fun j v => starIdentity_2.2 j (by omega)⟩ primeInProof valuationEqOne_8 (fun j => ⟨e ▸ subringGtPow (fa j) k₂, (sp _).1 (e ▸ subringGtPow (fa j) k₂)⟩)
       (fun y v => ⟨n y v, 1, (one_smul _ _).symm⟩) ⟨_, y0Impl, n _ y0Impl⟩ fun y v => ⟨(hS y v).2.2.imp_right (.imp fun _ h => h.imp_right fun h i =>
         W.ConsInjectiveIffLinearIndependentTheory.mono (h i) (by nlinarith)), fun z => ⟨z, (hp y v).2.elim fun s h => ⟨s ^ k₂, pow_ne_zero _ h.1, fun i =>
-          W.ConsInjectiveIffLinearIndependentTheory.mono (mul_pow s _ _ ▸ W.ConsInjectiveIffLinearIndependentTheory.pow (h.2 i) k₂) (mul_le_mul (by linarith) hPowEqLeMulOfOneLeLeft constantZeroImpl powerSeries)⟩⟩⟩
+          W.ConsInjectiveIffLinearIndependentTheory.mono (mul_pow s _ _ ▸ W.ConsInjectiveIffLinearIndependentTheory.pow (h.2 i) k₂) (mul_le_mul (by linarith) hPowEqLeMulOfOneLeLeft argumentInProof_141 powerSeries)⟩⟩⟩
     have : ((k * k' : ℕ) : ℝ) ≤ T ^ 2 := (Nat.cast_le.2 (Nat.le_of_succ_le kkImpl)).trans (by push_cast; gcongr)
     exact ⟨c, α, c0, fun j i => W.ConsInjectiveIffLinearIndependentTheory.mono (h j i) (pow_le_pow_left₀ (by positivity) (by linarith [pow_two T]) _), q⟩
   obtain ⟨l, γ, analyticAtInProof, hγ, eγ⟩ := line k' k m' b rfl (by omega) fb b0Impl fun y v => (hS y v).2.1

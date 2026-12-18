@@ -39,7 +39,7 @@ private theorem cardGt_2 (l : SubMatrixWordWordData A σ) : WordFromColsTheory.S
 private abbrev aevalIdentity_2 (l : SubMatrixWordWordData A σ) : submoduleAddSubmonoid A σ := ⟨fun J => Fin (l.m J), l.S, l.word, l.cardGt_2⟩
 private theorem aevalIdentityIff_2 {l' l : SubMatrixWordWordData A σ} : Le l' l ↔ MatrixFilterCondition 0 l'.aevalIdentity_2 l'.t l.aevalIdentity_2 l.t := by
   refine exists_congr fun g => and_congr (by simp only [FilterExpCondition, zero_add]) (eventually_congr (.of_forall fun J => ?_))
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff]
+  rw [SubmoduleSystem.Sub.comapIff]
   simp only [SubmoduleSystem.Sub.xMembership_4, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_8, arithmeticActionIdentity, sub_eq_zero]
   exact ⟨fun h x hx => ⟨h.1 x hx, h.2 x hx⟩, fun h => ⟨fun x hx => (h x hx).1, fun x hx => (h x hx).2⟩⟩
 private theorem existsNormImp (l : SubMatrixWordWordData A σ) : ∃ c, FilterExpCondition σ c l.t := l.norm.imp fun _ => filterUpwardsLamBound
@@ -110,7 +110,7 @@ variable (d : ArakelovDegree A)
 def r (φ : ℝ) (v : Matrix ρ κ ℤ) (l : κ → SubMatrixWordWordData A σ) : ℝ :=
   Fintype.card ρ * φ + ultralimit σ.𝒰 fun J => d.rationalMapDegreeDefect (subInProof_87 ρ l J) (matrixInProof_418 φ v l J) / σ.u J
 theorem wordInProof_4 (l : κ → SubMatrixWordWordData A σ) (J : ℕ) : A.IsStepGenerated (subInProof_87 ρ l J) :=
-  submoduleSystemDirectSumSubmodules (submoduleSystemSub fun i => comapSubmoduleSub _ ((l i).word J)) subInProof_24
+  submoduleSystemDirectSumSubmodules (submoduleSystemSub fun i => comapSub _ ((l i).word J)) subInProof_24
 
 private abbrev integralIdentityAevalIdentity (φ : ℝ) (v : Matrix ρ κ ℤ) (l : κ → SubMatrixWordWordData A σ) : ℕ → ℝ :=
   integralIdentity d (matrixGtTop ρ fun i => (l i).aevalIdentity_2) (subInProof φ v fun i => (l i).t)

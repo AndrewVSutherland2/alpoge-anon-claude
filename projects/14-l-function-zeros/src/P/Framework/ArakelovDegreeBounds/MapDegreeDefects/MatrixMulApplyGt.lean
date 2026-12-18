@@ -34,7 +34,7 @@ theorem iffIff {S S' : M.Sub ι} {x : ι → M.W} : x ∈ (S ⊓ S').1 ↔ x ∈
 
 theorem subIff_3 {x : ι → M.W} : x ∈ (⊥ : M.Sub ι).1 ↔ x = 0 := Submodule.mem_bot R
 
-theorem directSumSubmodulesIffInl {S : M.Sub ι} {S' : M.Sub κ} {x : ι ⊕ κ → M.W} :
+theorem directSumIffInl {S : M.Sub ι} {S' : M.Sub κ} {x : ι ⊕ κ → M.W} :
     x ∈ (S.directSum S').1 ↔ (fun i => x (.inl i)) ∈ S.1 ∧ (fun k => x (.inr k)) ∈ S'.1 := Iff.rfl
 
 omit [Fintype ι] in

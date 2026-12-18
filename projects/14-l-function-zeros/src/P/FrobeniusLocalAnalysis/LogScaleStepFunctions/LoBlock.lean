@@ -228,7 +228,7 @@ end Block
 
 theorem logPos_22 {η' : ℝ} (hη : 0 < η') (hOneBound_22 : η' ≤ 1 / 10) :
     0 < logInProof_59 η' ∧ η' * logInProof_59 η' ≤ Real.log 2 := by
-  have differentiableOnEqExp : (69 : ℝ) / 100 < Real.log 2 := lt_trans (by norm_num) Real.log_two_gt_d9
+  have argumentInProof_397 : (69 : ℝ) / 100 < Real.log 2 := lt_trans (by norm_num) Real.log_two_gt_d9
   have h1 : 1 ≤ Real.log 2 / η' := by rw [le_div_iff₀ hη]; linarith
   refine ⟨Nat.floor_pos.2 h1, ?_⟩
   have h2 : (logInProof_59 η' : ℝ) ≤ Real.log 2 / η' := Nat.floor_le (le_trans zero_le_one h1)
@@ -238,7 +238,7 @@ theorem logPos_22 {η' : ℝ} (hη : 0 < η') (hOneBound_22 : η' ≤ 1 / 10) :
 theorem logLeMul_3 {η' L : ℝ} (hη : 0 < η') (hOneBound_22 : η' ≤ 1 / 10) (hL : 2 ≤ L) :
     (logInProof_54 η' L : ℝ) ≤ 3 * L := by
   obtain ⟨hW, -⟩ := logPos_22 hη hOneBound_22
-  have differentiableOnEqExp : (69 : ℝ) / 100 < Real.log 2 := lt_trans (by norm_num) Real.log_two_gt_d9
+  have argumentInProof_397 : (69 : ℝ) / 100 < Real.log 2 := lt_trans (by norm_num) Real.log_two_gt_d9
   have hWl : Real.log 2 / η' < (logInProof_59 η' : ℝ) + 1 := Nat.lt_floor_add_one _
   have hMemOfIsOpenOfClosureSingletonEq : (59 : ℝ) / 100 ≤ η' * logInProof_59 η' := by
     have := (div_lt_iff₀ hη).1 hWl

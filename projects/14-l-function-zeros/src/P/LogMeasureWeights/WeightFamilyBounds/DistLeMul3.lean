@@ -7,7 +7,7 @@ public import P.LogMeasureWeights.WeightFamilyBounds.DistLeMul2
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} {IsSymmSubCondition : PrimePowerFiltrationSystem D} {n : ℕ}
@@ -60,7 +60,7 @@ theorem distLeMul_16 (F : SubmoduleZModLamOnePointData IsSymmSubCondition n subm
     ∃ y : W.M.F, SubmoduleMatrixSubmoduleSize y ∧ dist (toNNRealInProof_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 t e I₀ G (Lv ∘ ν) θ)
       (t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n)
           (fun o => submoduleZMod_135 o + ((sl (ν θ.1) : ℤ) : ZMod (p ^ n)) * submoduleZMod_136 o) ⊞₂ spanRange IsSymmSubCondition n om submoduleZMod_136) ⊞₂ y) ⊞₂
-        (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (⟨(θ.2 : mixedRenamingGroup), I₀⟩ : FamElimInrDepNilData).existsCharZeroIsAlgClosed W)) ≤ t * η := by
+        (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (⟨(θ.2 : mixedRenamingGroup), I₀⟩ : RenamedBlock).smulNegCoordinateFiltration W)) ≤ t * η := by
   have hom : MeasurableCondition n om := by
     refine Cone.CoeMaxCoeMinTheory.measurableCondition_4 F.hyps.of_applyInProof ?_
     have h1 := F.hyps.hNBound
@@ -78,4 +78,4 @@ theorem distLeMul_16 (F : SubmoduleZModLamOnePointData IsSymmSubCondition n subm
     rw [← hvImpl, ← (AlgebraicNumbersMatrixIntermediate.spanRangeIdentity_12 IsSymmSubCondition F.hw hom F.valuationIdentity_2).2, spanRangeIdentity_11 IsSymmSubCondition F.valuationIdentity_2 hom]
     exact distLeMul_32 F θ _ AlgebraicNumbersMatrixIntermediate.valuationIff_2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

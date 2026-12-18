@@ -90,7 +90,7 @@ theorem submoduleZModIdentity_29 [W.IsDense] {Γ : Type} {Z : MixedSampleSpace �
 end Defs
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ}
-  {T : TowerConstantsImpl W n lam η}
+  {T : DigitLevelRules W n lam η}
   {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q] {δ m : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hy : Eqv yo)
   (hP : SubmoduleZModIndepLamData T j δ m yo) (hm : 2 * (p : ℝ) ^ (n + 1) ≤ m) (l ρ : ℝ≥0)
 
@@ -102,7 +102,7 @@ private theorem valueNonneg_149 (E : MixedSampleSpace → ZMod (p ^ n)) (ω : Mi
   exact ⟨by positivity, by exact_mod_cast this⟩
 
 omit [NeZero p] in
-private theorem derivIdealSheafIterate_pow_le : (p : ℝ) ^ n ≤ (p : ℝ) ^ (n + 1) :=
+private theorem pow_le_pow_succ : (p : ℝ) ^ n ≤ (p : ℝ) ^ (n + 1) :=
   pow_le_pow_right₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt.le) (by omega)
 
 omit [Fact p.Prime] [NeZero p] in
@@ -146,7 +146,7 @@ theorem distBound_253 {Δ : Type} {X : MixedSampleSpace → ZMod q} {A : MixedSa
     exact (pow_dvd_pow (p : ℤ) hj).trans (by exact_mod_cast h)
   · have := valueNonneg_149 E ω
     have := size ω
-    have := derivIdealSheafIterate_pow_le (p := p) (n := n)
+    have := pow_le_pow_succ (p := p) (n := n)
     rw [Int.cast_sub, abs_le]
     constructor <;> linarith
 
@@ -163,7 +163,7 @@ private theorem distBound_264 {s : ℕ} (hs : s ≤ p) {E E' : MixedSampleSpace 
     have : (s : ℝ) * lieLeNorm E' ω ≤ (p : ℝ) ^ (n + 1) := by
       rw [pow_succ']
       exact mul_le_mul (by exact_mod_cast hs) h'.2.le h'.1 (Nat.cast_nonneg p)
-    have := derivIdealSheafIterate_pow_le (p := p) (n := n)
+    have := pow_le_pow_succ (p := p) (n := n)
     have := (Nat.cast_nonneg s : (0 : ℝ) ≤ s)
     push_cast
     constructor <;> nlinarith

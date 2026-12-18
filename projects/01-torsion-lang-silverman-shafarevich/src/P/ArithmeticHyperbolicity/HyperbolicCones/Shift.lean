@@ -83,8 +83,8 @@ private lemma fderivIdentity_142 {N n : ℕ} (C : Cone N n) (hC : ConeIsCompactC
       ∃ y ∈ C.pts ∩ S, f y + shift p y = 0 ∧ ∀ V, C.EqnCondition y V → fderiv ℝ (f + shift p) y V = 0} = 0 := by
   obtain ⟨-, -, hloc⟩ := hC N n C
   obtain ⟨-, ⟨V₀, locInl⟩, -, hparImpl, hcov⟩ := hloc y₀ hy₀
-  obtain ⟨χ, hEvalSubringEqZero, hValueEqZero_20, hShift_3⟩ := hparImpl V₀ locInl
-  have hEqInProof_49 : χ 0 = y₀ := by simpa [spaceInProof] using congrFun hValueEqZero_20 0
+  obtain ⟨χ, hEvalSubringEqZero, argumentInProof_422, hShift_3⟩ := hparImpl V₀ locInl
+  have hEqInProof_49 : χ 0 = y₀ := by simpa [spaceInProof] using congrFun argumentInProof_422 0
   set U := interior {t | AnalyticAt ℂ χ t ∧ C.OrthonormalCondition (χ t) (spaceInProof χ t)}
   have hU0Impl : U ∈ 𝓝 0 := interior_mem_nhds.2 (hEvalSubringEqZero.eventually_analyticAt.and hShift_3)
   have hUt : ∀ t ∈ U, AnalyticAt ℂ χ t ∧ C.OrthonormalCondition (χ t) (spaceInProof χ t) := fun t ht =>

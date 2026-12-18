@@ -11,7 +11,7 @@ namespace UltrafilterFilterAtTopUniformOnData
 variable {R : UltrafilterFilterAtTopUniformOnData} {Q Q' : (ℕ → ℕ) → Prop}
 
 def FilterCondition (R : UltrafilterFilterAtTopUniformOnData) (Q : (ℕ → ℕ) → Prop) : Prop :=
-  ∃ A ∈ R.algebraMapGt, ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), (i, P i) ∈ A) → Q P
+  ∃ A ∈ R.primeDensityFilter, ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), (i, P i) ∈ A) → Q P
 
 namespace FilterCondition
 
@@ -49,7 +49,7 @@ theorem tailGt {ι : Type*} {s : Set ι} (hs : s.Countable) {Q : ι → (ℕ →
   exact (all (Q := fun (t : s) => Q t) fun t => h t t.2).mono fun P hP t ht => hP ⟨t, ht⟩
 
 theorem jLeFinrank (h : R.FilterCondition Q) : ∃ 𝒢 : ℕ → Finset ℕ, (∀ i, 𝒢 i ⊆ R.subInProof i) ∧
-    {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.algebraMapGt ∧ ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ 𝒢 i) → Q P := by
+    {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.primeDensityFilter ∧ ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ 𝒢 i) → Q P := by
   obtain ⟨A, hA, hQ⟩ := h
   obtain ⟨𝒢, hIcoInclusion, h𝒢, hinImpl⟩ := R.filterMembership_3 (fun _ => A) fun _ => hA
   exact ⟨𝒢, hIcoInclusion, h𝒢, fun P hP => hQ P ((hP.and (hinImpl 0)).mono fun i hi => hi.2 _ hi.1)⟩
@@ -58,7 +58,7 @@ end FilterCondition
 theorem primesIdentity {q : ℕ × Nat.Primes → Prop} (h : ∀ᶠ p in R.filterPrimes, q p) : R.FilterCondition fun P =>
     ∃ ℓ : ℕ → Nat.Primes, ∀ᶠ i in (R.U : Filter ℕ), P i = ℓ i ∧ q (i, ℓ i) := by
   classical
-  have hprime : ∀ᶠ p in R.algebraMapGt, p.2.Prime := R.aMembershipEventuallyMem.mono fun _ hp => (Finset.mem_filter.1 hp).2
+  have hprime : ∀ᶠ p in R.primeDensityFilter, p.2.Prime := R.aMembershipEventuallyMem.mono fun _ hp => (Finset.mem_filter.1 hp).2
   refine ⟨_, hprime.and (R.filterPrimesIffPrime.1 h), fun P hP => ?_⟩
   refine ⟨fun i => if hi : (P i).Prime then ⟨P i, hi⟩ else ⟨2, Nat.prime_two⟩, hP.mono fun i hi => ?_⟩
   obtain ⟨hp, hq⟩ : (P i).Prime ∧ ∀ h : (P i).Prime, q (i, ⟨P i, h⟩) := hi
@@ -78,7 +78,7 @@ theorem finInProof_4 {P : ℕ → ℕ} (h : ∀ᶠ i in (R.U : Filter ℕ), P i 
   have hsplit : Real.exp (11 * R.J i) = Real.exp (R.J i) * Real.exp (R.J i) ^ 10 := by
     rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
   rw [hsplit]
-  simp only [valuationSubringInProof.u, coeffEqSupport, Int.cast_natCast, Nat.abs_cast]
+  simp only [valuationSubringInProof.u, castNatSeq, Int.cast_natCast, Nat.abs_cast]
   nlinarith [pow_nonneg (show (0 : ℝ) ≤ R.J i by linarith) 10]
 
 theorem filterConditionGtFin : R.FilterCondition fun P => (valuationSubringInProof.fin P).SubringLamCondition R := filterConditionGtFilter.mono fun _ => finInProof_4

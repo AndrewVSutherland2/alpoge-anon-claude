@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.GenerateRelationTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.GenerateRelationTheory
 open NormalForms
 
 theorem coeffCondition_76 {R : Type} [CommRing R] {Ψ : R⸨X⸩ ≃ₐ[R] R⸨X⸩} (hΨ : CoeffCondition_4 1 Ψ) {j : ℕ}
@@ -73,4 +73,4 @@ theorem monicEqZero (cells : TopIntSmulSubData) {L : Type} [Field L] {g : ℕ} (
     (fromBlocksIdentity.2.1 j hj) (fromBlocksIdentity.2.1 (j + 1) (by omega))).2.2.2 g D' inferInstance hD' (hmem j) (hmem (j + 1))
   exact ⟨F, hF, mvPolynomialInProof_220 Ψ hF⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.GenerateRelationTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.GenerateRelationTheory

@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.HeckeFrobenius
 open Matrix MvPowerSeries PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition submoduleAddSubmonoid Bd subfieldInProof_2 ValuationSubringIdealCondition lamInProof IntermediateFieldIsAlgebraic OverValuationCondition_2 SubmoduleSubmoduleValuationCondition SubMembershipCoprimeRedUData)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition submoduleAddSubmonoid Bd subfieldInProof_2 ValuationSubringIdealCondition lamInProof IntermediateFieldIsAlgebraic OverValuationCondition_2 SubmoduleSubmoduleValuationCondition SubMembershipCoprimeRedUData)
 
 theorem valuationEqOne_168 (V : ValuationSubring ℂ) {p d : ℕ} (hp : p.Prime)
     (hV : V.valuation (p : ℂ) < 1) (hd : ¬ p ∣ d) : V.valuation (d : ℂ) = 1 := by
@@ -244,11 +244,11 @@ theorem matrixInProof_697 {T : subgroupInProof} (hG : ∀ f : T.R, (∀ x, T.ev 
       · intro i hi hNeInProof; exact key i hi (by omega)
       · intro h; exact absurd (Finset.mem_range.2 hAddLeN.2) h
     rw [hf']; exact hu (N - j) s x
-  · have rEqZero : f = 0 := by
+  · have argumentInProof_438 : f = 0 := by
       rw [hfu]
       refine Finset.sum_eq_zero fun i hi => key i hi ?_
       intro h; apply hAddLeN; have := Finset.mem_range.1 hi; constructor <;> omega
-    rw [rEqZero]; simp
+    rw [argumentInProof_438]; simp
 
 theorem matrixInProof_758 {T : subgroupInProof} (hG : ∀ f : T.R, (∀ x, T.ev x f = 0) → f = 0) (m : T.AlgebraicNumbersMatrixIntermediate) (I : toLexInProof m) :
     T.matrixInProof_16 (T.k * (T.n + 1) + 1) (m.J I) := by
@@ -271,7 +271,7 @@ theorem matrixInProof_758 {T : subgroupInProof} (hG : ∀ f : T.R, (∀ x, T.ev 
       have hc : T.ι f' / T.ι g' * T.ι g' = T.ι f' := div_mul_cancel₀ _ hNeInProof
       linear_combination (T.ι (m.z (I 0)) ^ (T.k * (T.n + 1)) * T.ι T.ν) * hc
     have hdegImpl : T.matrixInProof_16 (1 * (T.k * (T.n + 1)) + 1 + j) (m.z (I 0) ^ (T.k * (T.n + 1)) * T.ν * f') :=
-      matrixInProof_806 (matrixInProof_806 (matrixInProof_776 (m.z1Impl _) _) T.hNeInProof_2.2) hf'
+      matrixInProof_806 (matrixInProof_806 (matrixInProof_776 (m.z1Impl _) _) T.nu_ne_zero_and_weight_one.2) hf'
     have := matrixInProof_697 hG hg' hg0 hdegImpl hP
     have he2Impl : 1 * (T.k * (T.n + 1)) + 1 + j - j = T.k * (T.n + 1) + 1 := by omega
     rwa [he2Impl] at this
@@ -378,14 +378,14 @@ theorem hfInProof_2 : FullConditionMatrixCondition_3 := by
   refine valuationLtOne_83 v.V l a g ha (fun e => coeff (.single e 1) (τ f)) ?_ b hsum
   intro i
   obtain ⟨u, hu⟩ := Set.mem_iUnion.1 (hg i)
-  obtain ⟨wittVectorSubfield_16, Δ', -, hValueNeZero_15⟩ := (secInProof_5 D (S.C D) M T o m hM h3 hIs).1 r M u.1
+  obtain ⟨wittVectorSubfield_16, Δ', -, argumentInProof_429⟩ := (secInProof_5 D (S.C D) M T o m hM h3 hIs).1 r M u.1
   have hvan : AevalNormCondition v.V Δ' x₀ (f * f) := by
     intro η hη t ht
-    have existsCongr : η ∈ Δ := (hΔ η).2 ((hValueNeZero_15 η).1 hη).1
+    have existsCongr : η ∈ Δ := (hΔ η).2 ((argumentInProof_429 η).1 hη).1
     have := hfVImpl η existsCongr t ht
     rw [map_mul, Valuation.map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_right' this.le) this
-  obtain ⟨g0Impl, hg0, -, hW⟩ := (h1 (u, I)).2 Δ' j j hValueNeZero_15 f hfB f hfB hfDImpl hfDImpl
+  obtain ⟨g0Impl, hg0, -, hW⟩ := (h1 (u, I)).2 Δ' j j argumentInProof_429 f hfB f hfB hfDImpl hfDImpl
     (fun y I' τ' h => ⟨hfI y I' τ' h, hfI y I' τ' h⟩) hvan
   have hSec_2 : g0Impl = f := by simpa using hg0
   subst hSec_2

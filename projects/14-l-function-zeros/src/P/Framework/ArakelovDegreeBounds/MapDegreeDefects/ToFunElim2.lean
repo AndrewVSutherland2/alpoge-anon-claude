@@ -58,7 +58,7 @@ theorem elimIdentity_55 (S : A.M.Sub (ι ⊕ κ)) :
 theorem evalDistinctIdentity_12 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     restrictedKernel s (rationalImage t S) = rationalImage t (restrictedKernel (s * t) S) := by
   dsimp only [restrictedKernel, rationalImage]
-  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2]
 
 section flatInProof_18
 variable {p : Matrix (ι ⊕ κ') (ι ⊕ κ) ℤ} {q : Matrix κ' κ ℤ}

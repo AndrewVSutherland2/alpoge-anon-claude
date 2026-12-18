@@ -1,0 +1,4 @@
+packet	kind	key	note
+c-05	second check: not an identifier	decl:ProjectiveVarieties.Hodge.LieCastCondition.arithmeticActionImpl	The name the second check proposed has a non-ASCII letter; the name is settled in reconcile2.tsv (iota_N_and_iota_h).
+c-15	second check: not an identifier	decl:ComputableAlgebraicNumbers.TotalDegreeCondition.heightImpl	The name the second check proposed has a non-ASCII digit; the name is settled in reconcile2.tsv (mulHeight1_le).
+h-65	copy follows the original	decl:ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.SupportedEqSpanSingleSupportSingleTheory.subSubmoduleSystemGt	The copy of the framework inside another namespace takes the decision made for the original, as the merge does by rule; reported for the record.

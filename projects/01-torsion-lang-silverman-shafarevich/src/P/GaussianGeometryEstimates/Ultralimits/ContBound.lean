@@ -25,7 +25,7 @@ private theorem boundNonneg (τ : S.valuationLePow_3.CharZeroInjectiveCondition)
   · exact mul_nonneg (by positivity) (S.valueNonneg_235 τ hm)
 
 private theorem pairwiseEqValuationBound (τ : S.valuationLePow_3.CharZeroInjectiveCondition) :
-    ∃ (g : ProjectiveVarietiesImpl) (I : Fin τ.m → ℕ → Finset MixedAlphabetIndex) (n : Fin τ.m → S.MvPolynomialAevalCondition),
+    ∃ (g : RenamingSeq) (I : Fin τ.m → ℕ → Finset MixedAlphabetIndex) (n : Fin τ.m → S.MvPolynomialAevalCondition),
       (∀ i, Pairwise fun k k' => Disjoint (I k i) (I k' i)) ∧ ∀ k, S.IntegralIdentityFilterCondition (τ.u k) (n k) ∧
         S.mvPolynomialEqAeval (τ.u k) (n k) = τ.pt k ∧ ∀ i, ∀ ℓ ∈ valueEqZero_7 (τ.u k i), ∀ h ∈ adjoinLeSubmodule (coordinatePartition (I k i)),
           (g i * h * (g i)⁻¹) • n k i ℓ = n k i ℓ := by
@@ -113,15 +113,15 @@ theorem ssImpl (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (x : S.X) : 
   rw [least] at this
   linarith
 
-private theorem monoLeTrans {a c : ℕ → ℕ} (hc : R.FilterExpCondition_2 (coeffEqSupport c)) (h : ∀ i, a i ≤ c i) : R.FilterExpCondition_2 (coeffEqSupport a) := by
+private theorem monoLeTrans {a c : ℕ → ℕ} (hc : R.FilterExpCondition_2 (castNatSeq c)) (h : ∀ i, a i ≤ c i) : R.FilterExpCondition_2 (castNatSeq a) := by
   obtain ⟨C, hC⟩ := hc
   refine ⟨C, hC.mono fun i hi => le_trans ?_ hi⟩
   simpa using h i
 
 theorem mvPolynomialLeValuationSubring {a b c : ℕ → ℕ} (h : ∀ i, 0 < a i ∧ a i ≤ b i ∧ a i + b i = c i ∧ Nat.Coprime (a i) (b i))
-    (hc : R.FilterExpCondition_2 (coeffEqSupport c)) : ∀ (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (A₀ A₁ : ℝ≥0) (z₀ z₁ existsEqNegOfNatSmul y : S.X),
+    (hc : R.FilterExpCondition_2 (castNatSeq c)) : ∀ (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (A₀ A₁ : ℝ≥0) (z₀ z₁ existsEqNegOfNatSmul y : S.X),
     (∀ k, ∀ᶠ i in (R.U : Filter ℕ), Nat.Coprime (τ.u k i) (a i * b i * c i * (a i + c i))) →
-    z₀ ∈ S.isBoundedAtImInftyGtModularForm A₀ → z₁ ∈ S.isBoundedAtImInftyGtModularForm A₀ → existsEqNegOfNatSmul ∈ S.isBoundedAtImInftyGtModularForm A₀ → y ∈ S.isBoundedAtImInftyGtModularForm A₁ →
+    z₀ ∈ S.integerStepWithin A₀ → z₁ ∈ S.integerStepWithin A₀ → existsEqNegOfNatSmul ∈ S.integerStepWithin A₀ → y ∈ S.integerStepWithin A₁ →
     -S.D y + τ.mvPolynomialInProof_4 y + S.tendstoGtMvPolynomial a y z₀ + S.tendstoGtMvPolynomial b y z₁ + S.tendstoGtMvPolynomial c y existsEqNegOfNatSmul + S.infLog a c y z₀ ≤
       (valuationSubringInProof.fin c).depth R * (idealEqLog y * (S.SSImpl z₀ z₁ existsEqNegOfNatSmul + idealEqLog y) + 9 * A₁ ^ 2) +
       ((S.D z₀ - τ.mvPolynomialInProof_4 z₀) + (S.D z₁ - τ.mvPolynomialInProof_4 z₁) + (S.D existsEqNegOfNatSmul - τ.mvPolynomialInProof_4 existsEqNegOfNatSmul)) + 2 * (3 * A₀ + A₁) * τ.bound := by
@@ -181,7 +181,7 @@ theorem mvPolynomialLeValuationSubring {a b c : ℕ → ℕ} (h : ∀ i, 0 < a i
   have := ge_of_tendsto (cont.tendsto.mono_left nhdsWithin_le_nhds)
     (eventually_nhdsWithin_of_forall (s := Set.Ioi 0) le)
   have := mul_nonneg (S.boundNonneg τ) (show 0 ≤ 3 * (A₀ : ℝ) + A₁ by positivity)
-  change _ ≤ R.logHeightLeFinrank_2 (fun i => Real.log (c i)) * (RadialMetricAction.radius y.1 * (_ + RadialMetricAction.radius y.1) + _) + _ + _
+  change _ ≤ R.scaledUltralimit (fun i => Real.log (c i)) * (RadialMetricAction.radius y.1 * (_ + RadialMetricAction.radius y.1) + _) + _ + _
   linarith
 
 end IndepCondition

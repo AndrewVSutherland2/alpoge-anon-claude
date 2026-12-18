@@ -38,9 +38,9 @@ theorem belowAlgebraMap : ArithmeticRelativeFormCondition_17 := by
   choose t ht hdegImpl using hSLeUniv
   have hfkImpl : (0 : ℝ) < finrank ℚ k := Nat.cast_pos.2 Module.finrank_pos
   have hFLNePolynomial : (0 : ℝ) < finrank ℚ L := Nat.cast_pos.2 Module.finrank_pos
-  have differentiableOnEqExp := supportGtLog_3 hM
+  have argumentInProof_397 := supportGtLog_3 hM
   obtain ⟨S, hS0, hLogIdentity_10⟩ := sumIdentity_316 below t ht (fun W => β W + Real.log (W M))
-      ((hβ.union differentiableOnEqExp).subset
+      ((hβ.union argumentInProof_397).subset
     (Function.support_add _ _))
   refine ⟨S, fun w => finrank ℚ k / finrank ℚ L * ∑ W ∈ t w, (β W + Real.log (W M)),
     fun w => finrank ℚ k / (finrank ℚ L * w.mult) * ∑ W : InfinitePlace L,
@@ -63,7 +63,7 @@ theorem belowAlgebraMap : ArithmeticRelativeFormCondition_17 := by
             (W.mult : ℝ) * Real.log (W M) := by
       simp only [mul_add, Finset.sum_add_distrib]
     have h0 := hLP L M hM
-    rw [hInfinitePlaceMult, ← Finset.mul_sum, hLogIdentity_10, finsum_add_distrib hβ differentiableOnEqExp, hsplit]
+    rw [hInfinitePlaceMult, ← Finset.mul_sum, hLogIdentity_10, finsum_add_distrib hβ argumentInProof_397, hsplit]
     calc (finrank ℚ k : ℝ) * G = finrank ℚ k / finrank ℚ L * (finrank ℚ L * G) := by field_simp
       _ ≤ finrank ℚ k / finrank ℚ L * (∑ᶠ W, β W + ∑ W : InfinitePlace L, (W.mult : ℝ) * β' W) :=
         mul_le_mul_of_nonneg_left hG (by positivity)
@@ -139,14 +139,14 @@ theorem orderIff_6 {K : Type} [Field K] [NumberField K] (w : FinitePlace K) {x :
 theorem logBound_2 {k F : Type} [Field k] [NumberField k] [Field F] [NumberField F] [Algebra k F]
     {e : FinitePlace F → ℤ} (he : FinitePlaceOrderCondition k e) (P : FinitePlace F) : 1 ≤ e P := by
   obtain ⟨w, π, ⟨m, hm, hP⟩, hπ, hPe⟩ := he P
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp [order] at hπ
-  have hw : w π < 1 := (orderIff_6 w hValueNeZero).2 (by rw [hπ]; exact one_pos)
+  have hw : w π < 1 := (orderIff_6 w argumentInProof_428).2 (by rw [hπ]; exact one_pos)
   have hlt : P (algebraMap k F π) < 1 := by
     rw [hP]
     exact pow_lt_one₀ (apply_nonneg w π) hw hm.ne'
-  have h := (orderIff_6 P ((map_ne_zero _).2 hValueNeZero)).1 hlt
+  have h := (orderIff_6 P ((map_ne_zero _).2 argumentInProof_428)).1 hlt
   rw [hPe] at h
   exact h
 
@@ -158,7 +158,7 @@ theorem finitePlaceIsUnramifiedIn (hR : NumberFieldFinitePlaceCondition_5) {k F 
     [NumberField F]
     [Algebra k F] {e : FinitePlace F → ℤ} (he : FinitePlaceOrderCondition k e) : {P | 2 ≤ e P}.Finite := by
   by_contra hT
-  have differentiableOnEqExp : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have argumentInProof_397 : 0 < Real.log 2 := Real.log_pos one_lt_two
   obtain ⟨s, hs, hcard⟩ := Set.Infinite.exists_subset_card_eq hT
     (⌈(finrank ℚ F * cfInProof F) / Real.log 2⌉₊ + 1)
   have hsum := hR k F s e (fun P _ => he P)
@@ -171,7 +171,7 @@ theorem finitePlaceIsUnramifiedIn (hR : NumberFieldFinitePlaceCondition_5) {k F 
   have hle := Finset.card_nsmul_le_sum s _ _ htermImpl
   rw [hcard, nsmul_eq_mul] at hle
   have hc := Nat.le_ceil ((finrank ℚ F * cfInProof F) / Real.log 2)
-  rw [div_le_iff₀ differentiableOnEqExp] at hc
+  rw [div_le_iff₀ argumentInProof_397] at hc
   push_cast at hle
   nlinarith
 
@@ -244,7 +244,7 @@ private lemma valuationIdentityLeMin_2 {k F L ι : Type} [Field k] [NumberField 
   have hτ : ∀ z, w z = ‖τ z‖ := fun z => by
     rw [hw]
     exact (InfinitePlace.norm_embedding_eq W (ψ a z)).symm
-  have differentiableOnEqExp : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
+  have argumentInProof_397 : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
       w (algebraMap k F (valuationIdentity_9 (lmulCharpoly k d x₀) ((C * v) b) f)) ≤ 1 := by
     intro f hf
     by_cases hz : MvPolynomial.aeval (lmulCharpoly k d x₀) f = 0
@@ -258,7 +258,7 @@ private lemma valuationIdentityLeMin_2 {k F L ι : Type} [Field k] [NumberField 
   have hfac : max 1 (w (d.factorial : F))⁻¹ = 1 := by
     rw [hτ, map_natCast, Complex.norm_natCast]
     exact max_eq_left (inv_le_one_of_one_le₀ (Nat.one_le_cast.2 (Nat.factorial_pos d)))
-  have key := (hSB k F w d x₀ ((C * v) b) γ hd h0 h1 hγ (Or.inr ⟨τ, hτ⟩) differentiableOnEqExp).1
+  have key := (hSB k F w d x₀ ((C * v) b) γ hd h0 h1 hγ (Or.inr ⟨τ, hτ⟩) argumentInProof_397).1
   rw [hfac, mul_one, hw, hw, hw, map_sub, map_one] at key
   exact key
 
@@ -339,8 +339,8 @@ theorem logHentry : ArithmeticVariantsCondition_21 := by
         (fun t => ?_) hc ?_
     · obtain ⟨γ, hγ⟩ := subgroupSubgroupEquiv_5 fun b' => t * C b b'
       exact ⟨γ, by rwa [mulEqSum_8]⟩
-    · intro f hf rEqZero
-      obtain ⟨l, hxl, hVl⟩ := withTopInProof_4 f hf rEqZero
+    · intro f hf argumentInProof_438
+      obtain ⟨l, hxl, hVl⟩ := withTopInProof_4 f hf argumentInProof_438
       have h1 : (C * V) b l / x l = valuationIdentity_9 (lmulCharpoly k d x₀) ((C * v) b) f := by
         rw [mulEqSum_6, valuationIdentityIdentity_29]
         simp only [hVl]

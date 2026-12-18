@@ -100,19 +100,19 @@ theorem matrixEqPow_9 : conePairing Φ.sig Φ.fromBlocksIdentity = radius Φ.fro
   have mvPolynomialInProof : X.IsBalancedAt 0 Φ.H₀ := genInProof_6 Φ (by norm_num)
   have h01Impl : X.IsBalancedAt 1 (X.h 0) := X.topConstSmul.inlInProof_21 X (i := 1) (j := 0) (by norm_num)
   have cardFactorial := sumMatrixStep (genZeroLeTwo Φ) (zModMatrix_5 Φ (genInProof_6 Φ le_rfl) 0)
-  have hMap := sumMatrixStep o.constSmulConst h01Impl
+  have argumentInProof_413 := sumMatrixStep o.constSmulConst h01Impl
   have flipCondition : X.IsBalancedAt 0 Φ.sig := o.stepInProof mvPolynomialInProof (o.smulStep
     (o.stepInProof o.constSmulConst (X.topConstSmul.inlInProof_21 X (i := 0) (j := 1) (by norm_num))) T)
   have A : conePairing Φ.sig Φ.fromBlocksIdentity = _ := o.symm.matrixIdentity_151 (genZeroLeTwo Φ).symm flipCondition.symm T
   have B : conePairing Φ.b Φ.sig = _ := X.zeroNeOneSub.symm.matrixIdentity_151 (atTopTop Φ).1.symm cardFactorial.1.symm T
-  have C : conePairing (X.h 0) Φ.sig = _ := X.zeroNeOneSub.symm.matrixIdentity_151 (atTopTop Φ).1.symm hMap.1.symm T
+  have C : conePairing (X.h 0) Φ.sig = _ := X.zeroNeOneSub.symm.matrixIdentity_151 (atTopTop Φ).1.symm argumentInProof_413.1.symm T
   have D := (eqOrNeElim X 1).matrixIdentity_61 h01Impl
   have E := o.matrixIdentity_61 o.constSmulConst
   rw [X.conePairing_H_H_eq_zero] at D
   rw [matrixEqPow, o.addMonoidAlgebraEqSupport] at E
   have hg : conePairing Φ.H₀ (X.f 0) = Φ.g + (p + 1) * radius (X.f 0) ^ 2 / 2 := by unfold ZModTailDistSigData.g; ring
   rw [A, matrixIdentity Φ.sig, B, matrixIdentity Φ.sig, C, matrixIdentity Φ.b, matrixEqPow_2 Φ (valueNeZero_3 0),
-    X.zeroNeOneSub.matrixIdentity_61 cardFactorial.1, cardFactorial.2, X.zeroNeOneSub.matrixIdentity_61 hMap.1, hMap.2, matrixIdentity (X.h 0), o.matrixIdentity_61 mvPolynomialInProof,
+    X.zeroNeOneSub.matrixIdentity_61 cardFactorial.1, cardFactorial.2, X.zeroNeOneSub.matrixIdentity_61 argumentInProof_413.1, argumentInProof_413.2, matrixIdentity (X.h 0), o.matrixIdentity_61 mvPolynomialInProof,
     (matrixIdentity_355 Φ (genInProof_6 Φ le_rfl) 0).1,
     matrixEqPow_15 Φ, hg, powIdentity_130 Φ]
   simp only [T]
@@ -178,7 +178,7 @@ theorem appBound (hb : radius Φ.fromBlocksIdentity ^ 2 ≤ X.S ^ 2 / 2) {a' : A
       (p ^ 2 + 1) * radius (Q.F (e p 0)) ^ 2 ≤ matrixInProof_54 (fun s => Q.F (pointVector s)) ^ 2 ∧
       dist (Q.F (e p 0)) ((((p : ℝ≥0) + 1) / 2) • c.linearMapIff (X.f 1)) ^ 2 = X.S ^ 2 / 2 ∧
       ∀ G : PointHyperplaneModel a, Φ.AtTopCondition_3 G 0 →
-        ∃ G' : PointHyperplaneModel a', c.NullCondition (G.finrankBound succSuccInjective) G' ∧ Q.AtTopCondition_3 G' := by
+        ∃ G' : PointHyperplaneModel a', c.NullCondition (G.reindex succSuccInjective) G' ∧ Q.AtTopCondition_3 G' := by
   have hbl : radius Φ.fromBlocksIdentity ^ 2 = X.S ^ 2 / 2 := le_antisymm hb (powBoundInProof_176 Φ hM)
   have h01Impl : conePairing (valuationSubringInProof Φ c b' (e p 0)) (valuationSubringInProof Φ c b' (e p 1)) = 0 :=
     le_antisymm (matrixNonpos_4 Φ hc hb') (by linarith [powLeMatrix_25 Φ hM hc hb'])
@@ -208,11 +208,11 @@ theorem appBound (hb : radius Φ.fromBlocksIdentity ^ 2 ≤ X.S ^ 2 / 2) {a' : A
     push_cast
     ring
   · intro G hG
-    have ho : L2Filtration.IsOpposite ((G.finrankBound succSuccInjective).f 0) ((G.finrankBound succSuccInjective).h 0) := eqOrNeElim _ 0
-    have hkbImpl : (G.finrankBound succSuccInjective).IsBalancedAt 0 Φ.b := by
+    have ho : L2Filtration.IsOpposite ((G.reindex succSuccInjective).f 0) ((G.reindex succSuccInjective).h 0) := eqOrNeElim _ 0
+    have hkbImpl : (G.reindex succSuccInjective).IsBalancedAt 0 Φ.b := by
       simpa [PointHyperplaneModel.IsBalancedAt] using
         ((AtTopCondition_3.zModEqMatrix Φ hG).2 (e p 0) (coordFunctional p 0) (eventuallyGtAtTopMono 0) (by simp)).1
-    have hH : ∀ i ≤ 1, (G.finrankBound succSuccInjective).IsBalancedAt 0 (Φ.H (e p i)) := fun i hi => by
+    have hH : ∀ i ≤ 1, (G.reindex succSuccInjective).IsBalancedAt 0 (Φ.H (e p i)) := fun i hi => by
       interval_cases i
       · simpa [PointHyperplaneModel.IsBalancedAt] using AtTopCondition_3.genInProof_6 Φ hG (i := 1) (by norm_num)
       · simpa [PointHyperplaneModel.IsBalancedAt] using (zModEqZero_5 Φ (AtTopCondition_3.genInProof_6 Φ hG le_rfl) (valueNeZero_3 1)

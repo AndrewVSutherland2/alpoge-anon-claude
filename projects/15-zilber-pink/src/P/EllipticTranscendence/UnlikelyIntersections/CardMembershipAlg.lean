@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.PfaffianZeroCounting.SzpiroCount
+import P.EllipticTranscendence.PfaffianZeroCounting.PfaffianZeroCountBounds
 import P.EllipticTranscendence.UnlikelyIntersections.PowerSeriesEqTeichmuller
 import P.EllipticTranscendence.UnlikelyIntersections.PowBound
 import P.EllipticTranscendence.UnlikelyIntersections.MatrixDetFinTwo
@@ -14,7 +14,7 @@ import P.EllipticTranscendence.UnlikelyIntersections.HpOut
 import P.EllipticTranscendence.UnlikelyIntersections.InrSummableExpSummable
 import P.EllipticTranscendence.UnlikelyIntersections.PiecewiseNormSq
 import P.EllipticTranscendence.UnlikelyIntersections.PhiHpq
-import P.EllipticTranscendence.UnlikelyIntersections.DerivIdealSheafIteratePowLe2
+import P.EllipticTranscendence.UnlikelyIntersections.IteratedDegreeTowerBound
 import P.EllipticTranscendence.UnlikelyIntersections.NormalizedDerivOfComplexDerivative
 import P.EllipticTranscendence.UnlikelyIntersections.SubgroupHrankMap
 import P.EllipticTranscendence.UnlikelyIntersections.MemRestrictTotalDegreePhi

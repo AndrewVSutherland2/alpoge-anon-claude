@@ -28,7 +28,7 @@ private theorem hIdentity_8 {N : Finset (OnePoint K)} {y y' : OnePoint K → One
   dist_le_zero.1 ((H.filterLeDist H').trans (Finset.sum_nonpos fun v hvImpl => by rw [e v hvImpl, dist_self]))
 
 private theorem submoduleEqSubmonoidEnd [DecidableEq (OnePoint K)] {a b c : OnePoint K} (hab : a ≠ b)
-    (hac : a ≠ c) (hbc : b ≠ c) {n n' z : OneCoordFiltration M} (hn : L2Filtration.IsOpposite n n') (hz : IdealIndRenameBindData n n' z)
+    (hac : a ≠ c) (hbc : b ≠ c) {n n' z : OneCoordFiltration M} (hn : L2Filtration.IsOpposite n n') (hz : ConePairingsCancelAt n n' z)
     {y : OnePoint K → OneCoordFiltration M} (ha : y a = n) (hb : y b = n') (hc : y c = z) :
     submoduleInProof_34 p {a, b, c} y = submonoidEnd.coeffEqSupport _ z := by
   let w₀ : OnePoint K → OneCoordFiltration M := fun v => if v = c then z else 0
@@ -36,9 +36,9 @@ private theorem submoduleEqSubmonoidEnd [DecidableEq (OnePoint K)] {a b c : OneP
   let β : OnePoint K → ℝ≥0 := fun v => if v = b then 1 else 0
   let w₁ : OnePoint K → OneCoordFiltration M := fun v => w₀ v ⊞₂ α v • n
   let w₂ : OnePoint K → OneCoordFiltration M := fun v => w₁ v ⊞₂ β v • n'
-  have p₀ : ∀ v, IdealIndRenameBindData n n' (w₀ v) := fun v => by
+  have p₀ : ∀ v, ConePairingsCancelAt n n' (w₀ v) := fun v => by
     by_cases h : v = c <;> simp [w₀, h, hz, evalIff_2]
-  have p₁ : ∀ v, IdealIndRenameBindData n n' (w₁ v) := fun v => (p₀ v).box hn ((matrixIdentitySmul hn).smul _)
+  have p₁ : ∀ v, ConePairingsCancelAt n n' (w₁ v) := fun v => (p₀ v).box hn ((matrixIdentitySmul hn).smul _)
   have H₀ : submonoidEnd.DegMatrixCondition {a, b, c} w₀ (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing K p) z) := by
     refine ⟨submonoidEndValuationBound z, fun ξ hξ => ?_, ?_⟩
     · simpa [submonoidEnd.TotalDegreeTopCondition, hab, hac, hbc, w₀, submonoidEnd.valueEqZero_29] using addLeMatrix p hbc 0 z hξ
@@ -71,7 +71,7 @@ theorem logPos_3 [DecidableEq (OnePoint K)] {a b c : OnePoint K} (hab : a ≠ b)
   simp [submonoidEnd.TotalDegreeTopCondition, hab, hac, hbc, hab.symm, hac.symm, hbc.symm, add_assoc]
 
 theorem powLeMatrix_8 {a b c : OnePoint K} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) {n n' z : OneCoordFiltration M}
-    (hn : L2Filtration.IsOpposite n n') (hz : IdealIndRenameBindData n n' z) {ξ : MonotoneCharZeroCondition p M} (hξ : ξ.MatrixSubmonoidEndCondition) :
+    (hn : L2Filtration.IsOpposite n n') (hz : ConePairingsCancelAt n n' z) {ξ : MonotoneCharZeroCondition p M} (hξ : ξ.MatrixSubmonoidEndCondition) :
     submonoidEnd.isIntegralToSubring a n ξ + submonoidEnd.isIntegralToSubring b n' ξ + submonoidEnd.isIntegralToSubring c z ξ - ξ.ringHomEqSupport ≤ conePairing ξ (submonoidEnd.coeffEqSupport _ z) := by
   classical
   obtain ⟨l, ha, hb, hc, hl⟩ := logPos_3 (p := p) hab hac hbc n n' z
@@ -117,7 +117,7 @@ structure Frame (η : MonotoneCharZeroCondition p M) (a b c : OnePoint K) (n n' 
 namespace Frame
 variable {η : MonotoneCharZeroCondition p M} {a b c : OnePoint K} {n n' y z : OneCoordFiltration M}
 
-theorem matrixBound_147 (h : Frame η a b c n n' y) (hz : IdealIndRenameBindData n n' z) {ε : ℝ≥0} (hε : 0 < ε) :
+theorem matrixBound_147 (h : Frame η a b c n n' y) (hz : ConePairingsCancelAt n n' z) {ε : ℝ≥0} (hε : 0 < ε) :
     conePairing y z ≤ conePairing η (submonoidEnd.coeffEqSupport _ z) + ε * radius z ^ 2 / 2 := by
   have hy : radius η = radius y := by rw [← submonoidEnd.matrixIdentityMatrixEq (s := c), zIdentity_19 h.full]
   have h₁ := powLeMatrix_8 h.differentiableOnIdentity h.ac h.toAffinePoint h.topInProof (hz.smul ε) h.fin
@@ -131,7 +131,7 @@ theorem matrixBound_147 (h : Frame η a b c n n' y) (hz : IdealIndRenameBindData
   refine le_of_mul_le_mul_left ?_ (show (0 : ℝ) < ε from hε)
   nlinarith [sq_nonneg (radius y - dist y (ε • z)), h.dg]
 
-theorem matrixIdentity_67 (h : Frame η a b c n n' y) (hz : IdealIndRenameBindData n n' z) : conePairing η (submonoidEnd.coeffEqSupport _ z) = conePairing y z := by
+theorem matrixIdentity_67 (h : Frame η a b c n n' y) (hz : ConePairingsCancelAt n n' z) : conePairing η (submonoidEnd.coeffEqSupport _ z) = conePairing y z := by
   refine le_antisymm ?_ (le_of_forall_pos_le_add fun e he => ?_)
   · simpa [submonoidEnd.zIdentity_3, zIdentity_19 h.full] using
       submonoidEnd.matrixBound_5 (ξ := η) (η := submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing K p) z) (s := c)
@@ -143,7 +143,7 @@ theorem matrixIdentity_67 (h : Frame η a b c n n' y) (hz : IdealIndRenameBindDa
       nlinarith
     linarith
 
-theorem subIdentity_13 (h : Frame η a b c n n' y) (hz : IdealIndRenameBindData n n' z) :
+theorem subIdentity_13 (h : Frame η a b c n n' y) (hz : ConePairingsCancelAt n n' z) :
     submonoidEnd.isIntegralToSubring a z η = submonoidEnd.isIntegralToSubring a n η + conePairing y (z ⊞₂ n') := by
   have hip := h.matrixIdentity_67 (hz.box h.topInProof (matrixIdentitySmul h.topInProof.symm).symm)
   refine le_antisymm ?_ ?_

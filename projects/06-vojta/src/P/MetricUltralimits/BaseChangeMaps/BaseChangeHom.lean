@@ -55,8 +55,8 @@ theorem appCard [Fintype K] {M : FiniteMassSubmoduleSystem.{0} K} {N : FiniteMas
   simp only [Matrix.of_apply, Matrix.map_apply]
   rw [leftMulMatrixIdentity_3]
 
-theorem existsMatrixSub_2 [Fintype K] {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T} (r : NumberFieldFinrankCondition A b K) :
-    ∃ r' : NumberFieldFinrankCondition A b K', ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι K') (S : A.M.Sub ι),
+theorem existsMatrixSub_2 [Fintype K] {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T} (r : GaussianGeometryReduction A b K) :
+    ∃ r' : GaussianGeometryReduction A b K', ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι K') (S : A.M.Sub ι),
       FiniteMassSubmoduleSystem.rank (M := r'.res.M) ((r'.red S).map (t.map fun x => x ^ Fintype.card K)) =
         FiniteMassSubmoduleSystem.rank (M := r'.res.M) ((r'.red S).map t) := by
   obtain ⟨N, ⟨B⟩⟩ := r.res.M.existsBaseChange (K' := K')
